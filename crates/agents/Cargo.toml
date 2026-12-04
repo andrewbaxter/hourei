@@ -1,0 +1,22 @@
+[package]
+name = "horei-agents"
+description = "Runs encoding agents: prompts a model with a provision, compiles its Lean, feeds errors back, records results"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "horei-agents"
+path = "src/main.rs"
+
+[dependencies]
+horei-api = { path = "../api" }
+horei-eval = { path = "../eval" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { version = "4", features = ["derive", "env"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+htwrap = "0.18"
+loga = "0.5"
+http = "1"

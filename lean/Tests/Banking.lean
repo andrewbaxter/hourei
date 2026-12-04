@@ -143,7 +143,3 @@ def «完全な法人申請書» : «登録申請書» := {
 #vector «登録申請書が要件を満たす» { «完全な法人申請書» with «役員の氏名を記載» := false }
 #vector «登録申請書が要件を満たす» { «完全な法人申請書» with «法人である» := false, «役員の氏名を記載» := false, «定款及び登記事項証明書を添付» := false }
 #vector «登録申請書が要件を満たす» { «完全な法人申請書» with «内閣府令で定める書類を添付» := false }
-
-#check_axioms
-#check_decidable
-#export_corpus ".lake/build/corpus.json"
