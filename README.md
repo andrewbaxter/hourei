@@ -5,11 +5,17 @@ tied to the exact element of the official e-Gov text it implements. The Lean
 environment is the single source of truth; the explorer, forms, translations and
 progress reports are all derived from it by export.
 
+This repository holds the law: the Lean library and encodings, the pinned
+statute snapshots, the IR contract (`horei-api`), the reference interpreter
+(`horei-eval`, checked against Lean) and the encoding agents. The explorer, the
+MCP server and the deployment live in
+[hourei-web](https://github.com/andrewbaxter/hourei-web), which takes this
+repository as a flake input (corpus, snapshots, and the two crates by path).
+
 Status: library, first encoding (Banking Act, Chapter 7-6 registration rules),
-IR export, Rust interpreter checked against Lean, static explorer with forms,
-MCP server (stdio and HTTP), bring-your-own-key assistant in the explorer,
-agent runner with a compile-and-feed-back loop (tested with canned answers; not
-yet run against the API).
+IR export, Rust interpreter checked against Lean, agent runner with a
+compile-and-feed-back loop (tested with canned answers; not yet run against
+the API).
 
 ## Layout
 
@@ -30,19 +36,10 @@ lean/                 Lake project
 crates/
   api/                serde mirror of the export: the contract with everything downstream
   eval/               IR interpreter (partial inputs → needed inputs), forms, vector check
-  cli/                `horei`: check-vectors, list, form, eval, site
-  explorer/           the explorer application (wasm): pages in Rust, calling presentation components
-                      build.rs describes every component once → Rust glue + site/style_export.d.ts
-  server/             `horei-server`: MCP over stdio or HTTP (htwrap), static host for the site
   agents/             `horei-agents`: encoding agents — prompt, build, feed back, record
-  deploy/             `horei-deploy`: the Cloud Run deployment as an adastra graph (Google provider via exterra)
 agents/               GUIDE.md (the agents' instructions); state.json and transcripts/ are generated
-deploy/               state.sanitized.json (committed by CI after each production apply); providers/ is generated
-site/                 presentation layer: style.js (components + CSS-in-JS), style_test.js + index_test.html
-                      (mock pages), ai.js (SDK loop), style_export.d.ts (generated contract); data/, pkg/ generated
 snapshots/<lawId>/    pinned e-Gov XML the encodings were written against
-nix/providers.nix     the Terraform provider pinned by version and checksum
-flake.nix             Lean toolchain, crane builds (native, wasm, deploy staged separately), checks, site, image
+flake.nix             Lean build and corpus export (packages.corpus), crane build, checks
 ```
 
 ## How it fits together
@@ -61,45 +58,10 @@ flake.nix             Lean toolchain, crane builds (native, wasm, deploy staged 
    (citation, term, type, docstring, source lines, dependencies, IR), vectors.
 5. **Rust.** `horei-eval` interprets the IR. Inputs may be unknown; connectives
    short-circuit around unknowns and the result lists exactly the inputs that
-   still matter, which is what the forms ask for next. `horei check-vectors`
-   (and `cargo test`, and `nix flake check`) fail if the interpreter disagrees
+   still matter, which is what the forms ask for next. `cargo test` (and
+   `nix flake check`) fails if the interpreter disagrees
    with Lean on any vector.
-6. **Explorer.** `horei site` turns snapshots plus the export into JSON; the
-   static page shows each law with coverage status per element, a Lean button
-   per element (or "not yet encoded"), term links from statute text to
-   definitions, declaration pages with source, dependency graph and a form that
-   evaluates the rule in the browser. UI follows the browser locale (English or
-   Japanese) and falls back to Japanese. The split follows sunwet: the
-   application is Rust compiled to wasm (`crates/explorer`), the components
-   are JavaScript with their CSS attached (`site/style.js`), the contract
-   between them is a `Func` list in `crates/explorer/build.rs` that generates
-   both the Rust call glue and `site/style_export.d.ts`, and
-   `site/index_test.html#<page>` renders every page from mock data for
-   reviewing style without data, wasm or a server. `tsc -p site` checks the
-   components against the declaration; a Rust test fails when the committed
-   declaration is stale.
-
-7. **MCP.** `horei-server` exposes the corpus to AI assistants: `list_laws`,
-   `list_rules`, `search` (statute text and declarations), `get_provision`,
-   `get_declaration`, `get_form`, `evaluate`, plus each law as a resource. It
-   reads the directory `horei site` writes, so hosted and local servers see
-   exactly what the explorer shows. `mcp-stdio` is for local clients; `serve`
-   answers MCP at `/mcp` (streamable HTTP, stateless) and serves the explorer
-   from `--static`. The explorer's "AI integration" page carries VS Code and
-   Cursor install links, the Claude Code command and a config snippet for the
-   hosted URL. No database yet: the corpus fits in memory, and search is a
-   scan; `good-ormning` comes in when there is state to keep.
-
-8. **Browser assistant.** The explorer's "AI assistant" page takes an Anthropic
-   API key (kept in `sessionStorage`, gone when the tab closes) and runs a
-   streaming tool-use loop in the page with the same seven tools as the MCP
-   server, implemented in JavaScript over the loaded data and the wasm
-   interpreter. Requests go straight from the browser to the API with the
-   user's key; nothing passes through the site's host. The SDK is loaded from
-   esm.sh at a pinned version only when that page is opened, so the rest of the
-   site has no third-party runtime dependency.
-
-9. **Agents.** `horei-agents plan <lawId>` lists articles with unencoded
+6. **Agents.** `horei-agents plan <lawId>` lists articles with unencoded
    elements. `horei-agents run <lawId> <article>` sends the guide, the law's
    existing vocabulary and the article text (every element prefixed with its
    citation path) to a model, writes the two files it returns into the Lake
@@ -122,62 +84,6 @@ flake.nix             Lean toolchain, crane builds (native, wasm, deploy staged 
    there so two workers cannot land clashing names. Token use is recorded per
    task and summed by `status`.
 
-10. **Deployment** (`crates/deploy`). The explorer and the MCP endpoint are one
-    Cloud Run service running `horei-server` from the image `nix build .#image`
-    produces (`horei-server --static site` plus `/mcp`). The infrastructure is
-    an [adastra](https://github.com/andrewbaxter/adastra) graph: the Cloud Run,
-    Artifact Registry and IAM APIs, a Docker repository, the pushed image, a
-    runtime service account with no roles (`<name>-run`), and the service
-    (public through `invoker_iam_disabled`, which needs no `allUsers`
-    binding and so survives domain-restricted sharing). Google resources come from the
-    Terraform provider through exterra; `nix/providers.nix` pins the provider
-    by version and checksum and the deploy crate's `build.rs` reads its schema
-    to generate typed node builders, so the provider is fetched once and cached
-    like any other store path (in CI the whole nix store is cached between
-    runs). The pushed image is a custom resource: the archive's store hash is
-    the tag, `skopeo` pushes it and reads back the digest, and the service runs
-    the digest, so a rebuilt image replaces the pushed image and updates the
-    service in one apply. Replaced images stay in the registry (earlier
-    revisions still name them, for rollback; Artifact Registry also refuses to
-    delete tagged manifests); the repository's cleanup policy keeps the newest
-    ten and prunes older ones a day after upload, and destroying the repository
-    removes the rest. State is kept in a GCS bucket through adastra's GCS store
-    (generation-conditional writes and a lock object).
-    After `apply`, `destroy` and `refresh` the program writes a *sanitized*
-    state, every sensitive value replaced by a salted hash, next to the state
-    in the bucket and to `deploy/state.sanitized.json`; CI commits that file,
-    and pull requests run `diff --against deploy/state.sanitized.json` and post
-    the result as a comment (and in the job summary), with no access to the
-    real state. There are no keys: CI authenticates with GitHub's OIDC token
-    through workload identity federation (`google-github-actions/auth`) as
-    `hourei-ci@hourei-513313`, which is Owner of the production project and an
-    object user on `gs://global-513313-adastra-states/hourei/`, where the
-    state lives (`hourei/state.json`, `.lock`, `.sanitized.json`). The pool,
-    provider (accepting only this repository's ID), account and bucket are
-    managed outside this repository; the workflow names them in its `env`, so
-    CI needs no secrets or variables. The auth step yields a credentials file,
-    which the state store (adastra reads `GOOGLE_APPLICATION_CREDENTIALS`,
-    refreshing as needed) and the provider use, and an access token
-    (`GOOGLE_OAUTH_ACCESS_TOKEN`) for pushing the image. Pull requests from
-    forks get no OIDC token and skip the diff. With `--domain` (CI:
-    `hourei.isandrew.com`, the apex of zone `hourei-isandrew-com` in
-    `global-513313`, delegated from `isandrew.com`) the graph also proves
-    ownership (a Site Verification token in a TXT record, then the verified
-    web resource, which needs the `siteverification` OAuth scope), maps the
-    domain to the service with a Cloud Run domain mapping (free, with a
-    managed certificate), and points A/AAAA records at Google's front end,
-    since a zone apex cannot hold a CNAME. Organization policy must allow
-    the Cloud Run, Artifact Registry and IAM APIs in the project; Cloud Run
-    pulls from Artifact Registry only.
-    Costs are kept down without a CDN: the service scales to zero and is
-    capped at `--max-instances` (default 3); `nix build .#site` puts every
-    asset except `index.html` under `_/<content hash>/` and writes brotli and
-    gzip copies next to each compressible file, and `horei-server` serves
-    `_/` as `immutable` for a year, everything else with `no-cache` and an
-    ETag (so `index.html` is a 304 until a deploy changes it), picking the
-    precompressed copy from `Accept-Encoding`. A cold visit transfers about a
-    tenth of the uncompressed size; a repeat visit, one revalidation.
-
 ## Conventions
 
 **Names.** Everything the library provides is English (`Date`, `provision`,
@@ -190,7 +96,8 @@ split is a rule, not a preference.
 **Citations.** Every `def`, `theorem`, `structure` and `inductive` in a `Law`
 module carries `@[provision "52_61_5/1/1/3"]`: article, paragraph, item and
 subitems as e-Gov `Num` values. The linter rejects uncited declarations and
-`horei site` rejects citations that match no element of the snapshot. The
+the site generator in
+[hourei-web](https://github.com/andrewbaxter/hourei-web) rejects citations that match no element of the snapshot. The
 instrument is named once per file:
 
 ```lean
@@ -223,53 +130,14 @@ them.
 ## Build
 
 ```sh
-nix develop                      # Lean 4.35, Rust with wasm target, wasm-bindgen
+nix develop                      # Lean, Rust
 cd lean && lake build            # library, encodings, tests, checks, .lake/build/corpus.json
 cd .. && cargo test              # interpreter vs Lean vectors (reads lean/.lake/build/corpus.json)
-cargo run -p horei -- check-vectors
-cargo run -p horei -- form '«銀行法».«登録拒否事由»'
-cargo run -p horei -- site       # site/data from snapshots/ and the corpus
-cargo build --release -p horei-explorer --target wasm32-unknown-unknown
-wasm-bindgen --target web --out-dir site/pkg --out-name horei \
-  "$(cargo metadata --format-version 1 | jq -r .target_directory)/wasm32-unknown-unknown/release/horei_explorer.wasm"
-python3 -m http.server -d site   # open http://localhost:8000/ (and /index_test.html#atoms for the style pages)
-tsc -p site                      # components vs the generated declaration
-cargo run -p horei-server -- --data site/data serve --static site   # same, plus MCP at /mcp
-cargo run -p horei-server -- --data site/data mcp-stdio             # for local MCP clients
 cargo run -p horei-agents -- plan 356AC0000000059 --article 52_61    # what is left to encode
 ANTHROPIC_API_KEY=… cargo run -p horei-agents -- run 356AC0000000059 52_61_7
+nix build .#corpus               # the export, as hourei-web consumes it
+nix flake check                  # Lean build, differential tests, clippy, fmt
 ```
-
-Deploying (the dev shell sets `HOREI_PROVIDERS`; outside it, `nix build .#providers`
-and point `HOREI_PROVIDERS` at the result, or symlink it to `deploy/providers`):
-
-```sh
-# No keys: the state store uses gcloud application default credentials (or
-# GOOGLE_APPLICATION_CREDENTIALS); the provider and the image push use a token.
-export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)
-export HOREI_GCP_PROJECT=P HOREI_STATE_BUCKET=B HOREI_STATE_KEY=prefix/state   # bucket must exist
-nix build .#image .#horei-deploy -o out               # out = the image archive, out-1/bin/horei-deploy
-out-1/bin/horei-deploy --image "$(readlink -f out)" diff
-out-1/bin/horei-deploy --image "$(readlink -f out)" apply
-out-1/bin/horei-deploy url
-out-1/bin/horei-deploy --image "$(readlink -f out)" diff --against deploy/state.sanitized.json  # what CI does on PRs
-out-1/bin/horei-deploy destroy
-```
-
-Testing without a registry or a bucket: `--image-ref us-docker.pkg.dev/cloudrun/container/hello`
-runs a public image instead of pushing one, and `--state-file state.json` keeps
-the state locally. `cargo test -p horei-deploy` covers the graph with mock
-resources and the sanitized round trip; with `fake-gcs-server`, `registry`
-(distribution) and `skopeo` on PATH (the dev shell) it also exercises the GCS
-store and, given `HOREI_TEST_IMAGE=$(nix build .#image --print-out-paths)`,
-pushes the real image into a throwaway local registry.
-
-Or all at once: `nix build .#site` produces the deployable directory, and
-`nix flake check` runs the Lean build, the differential tests, the deployment
-tests, clippy and fmt. CI uploads the site (with coverage metrics in
-`data/index.json`) as a build artifact, comments the deployment diff on pull
-requests, and on `main` applies to production and commits the sanitized state;
-metrics are never committed.
 
 Fetching a snapshot:
 
