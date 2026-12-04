@@ -1,20 +1,28 @@
 //! `horei-agents`: turns unencoded provisions into Lean with a model in a
 //! checker loop. The model gets the guide, the vocabulary already defined for
 //! the law, and the provision's text with citation paths; its answer is
-//! written into the Lake project and built; errors and linter warnings go
-//! back to it; on success the exported vectors are run through the Rust
-//! interpreter as well. Everything it did is kept as a transcript for review.
+//! written into a Lake project and built; errors and linter warnings go back
+//! to it; on success the exported vectors are run through the Rust interpreter
+//! as well. Everything it did is kept as a transcript for review.
+//!
+//! Cost control: the guide and the law's vocabulary are sent as cached system
+//! blocks; `--model` takes a ladder (`claude-haiku-5-5,claude-sonnet-5-5`) and
+//! a stronger model only takes over, with the whole conversation so far, after
+//! the cheaper one has used its attempts; the review pass can use yet another
+//! model. `queue --workers N` runs N articles at once, each in its own copy of
+//! the Lake tree, and integrates each success into the main tree serially.
 
 use anyhow::{anyhow, bail, Context, Result};
-use clap::{Parser, Subcommand};
+use clap::{Args, Parser, Subcommand};
 use horei_api::Export;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
 
 mod claude;
-use claude::{Backend, Client, Message};
+use claude::{cached_block, tokens, Backend, Client, Message};
 
 #[derive(Parser)]
 #[command(name = "horei-agents", about = "Encoding agents for the Horei corpus")]
@@ -32,12 +40,54 @@ struct Cli {
     cmd: Cmd,
 }
 
+#[derive(Args, Clone)]
+struct ModelOpts {
+    /// Attempts per model before escalating to the next one in the ladder.
+    #[arg(long, default_value_t = 3)]
+    attempts: usize,
+    /// Comma-separated ladder, cheapest first.
+    #[arg(
+        long,
+        env = "HOREI_MODELS",
+        default_value = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5"
+    )]
+    model: String,
+    /// Model for the back-translation review; defaults to the last in the ladder.
+    #[arg(long, env = "HOREI_REVIEW_MODEL")]
+    review_model: Option<String>,
+    #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
+    api_key: Option<String>,
+    #[arg(
+        long,
+        env = "ANTHROPIC_BASE_URL",
+        default_value = "https://api.anthropic.com"
+    )]
+    base_url: String,
+    /// Skip the back-translation review pass.
+    #[arg(long)]
+    no_review: bool,
+}
+
+impl ModelOpts {
+    fn ladder(&self) -> Vec<String> {
+        self.model
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect()
+    }
+    fn reviewer(&self) -> String {
+        self.review_model
+            .clone()
+            .unwrap_or_else(|| self.ladder().last().cloned().unwrap_or_default())
+    }
+}
+
 #[derive(Subcommand)]
 enum Cmd {
     /// List articles of a law that are not (fully) encoded, largest first.
     Plan {
         law: String,
-        /// Only articles whose number starts with this.
         #[arg(long)]
         article: Option<String>,
     },
@@ -45,29 +95,14 @@ enum Cmd {
     Run {
         law: String,
         article: String,
-        #[arg(long, default_value_t = 4)]
-        attempts: usize,
-        #[arg(long, env = "ANTHROPIC_MODEL", default_value = "claude-opus-5-5")]
-        model: String,
-        #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
-        api_key: Option<String>,
-        #[arg(
-            long,
-            env = "ANTHROPIC_BASE_URL",
-            default_value = "https://api.anthropic.com"
-        )]
-        base_url: String,
-        /// Use this file as the model's answer instead of calling the API (for
-        /// exercising the loop).
+        #[command(flatten)]
+        models: ModelOpts,
+        /// Use this file as the model's answer instead of calling the API.
         #[arg(long)]
         fake_response: Option<PathBuf>,
-        /// Skip the back-translation review pass.
-        #[arg(long)]
-        no_review: bool,
     },
-    /// Encode every article of a law that still has unencoded elements, largest
-    /// first, one at a time (Lake builds share one tree). Already recorded
-    /// tasks are skipped unless --retry-failed.
+    /// Encode every article of a law that still has unencoded elements,
+    /// largest first. Recorded tasks are skipped unless --retry-failed.
     Queue {
         law: String,
         #[arg(long)]
@@ -76,34 +111,32 @@ enum Cmd {
         limit: Option<usize>,
         #[arg(long)]
         retry_failed: bool,
-        #[arg(long, default_value_t = 4)]
-        attempts: usize,
-        #[arg(long, env = "ANTHROPIC_MODEL", default_value = "claude-opus-5-5")]
-        model: String,
-        #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
-        api_key: Option<String>,
-        #[arg(
-            long,
-            env = "ANTHROPIC_BASE_URL",
-            default_value = "https://api.anthropic.com"
-        )]
-        base_url: String,
+        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
+        #[arg(long, default_value_t = 1)]
+        workers: usize,
+        #[command(flatten)]
+        models: ModelOpts,
+        /// Canned answer for every task (exercises workers and integration without a key).
         #[arg(long)]
-        no_review: bool,
+        fake_response: Option<PathBuf>,
     },
-    /// Print the prompt that `run` would send for an article, without calling anything.
+    /// Print the prompt that `run` would send for an article.
     Prompt { law: String, article: String },
-    /// Show recorded tasks.
+    /// Show recorded tasks and token totals.
     Status,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 struct Task {
     law_id: String,
     article: String,
     module: String,
     status: String,
     attempts: usize,
+    /// Model that produced the accepted answer (or the last one tried).
+    model: String,
+    input_tokens: u64,
+    output_tokens: u64,
     updated: String,
     note: String,
 }
@@ -114,11 +147,11 @@ struct State {
 }
 
 fn now() -> String {
-    let secs = std::time::SystemTime::now()
+    std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
-        .as_secs();
-    format!("{secs}")
+        .as_secs()
+        .to_string()
 }
 
 fn load_state(dir: &Path) -> State {
@@ -134,7 +167,10 @@ fn save_state(dir: &Path, st: &State) -> Result<()> {
     Ok(())
 }
 
-fn upsert(st: &mut State, t: Task) {
+/// Read-modify-write under the shared lock so workers do not clobber each other.
+fn record(shared: &Shared, t: Task) -> Result<()> {
+    let _g = shared.lock.lock().unwrap();
+    let mut st = load_state(&shared.agents);
     if let Some(e) = st
         .tasks
         .iter_mut()
@@ -144,6 +180,13 @@ fn upsert(st: &mut State, t: Task) {
     } else {
         st.tasks.push(t);
     }
+    save_state(&shared.agents, &st)
+}
+
+struct Shared {
+    agents: PathBuf,
+    /// Serialises writes to the main Lake tree and to state.json.
+    lock: Mutex<()>,
 }
 
 struct Corpus {
@@ -223,6 +266,14 @@ impl Corpus {
         }
     }
 
+    fn article_text(&self, article: &str) -> Result<String> {
+        let node = Self::find(&self.law["root"], article)
+            .ok_or_else(|| anyhow!("no article {article} in {}", self.law_id))?;
+        let mut text = String::new();
+        Self::render(node, 0, &mut text);
+        Ok(text)
+    }
+
     fn count(n: &Value, status: &str) -> usize {
         let me = usize::from(n.get("status").and_then(|s| s.as_str()) == Some(status));
         me + n
@@ -239,10 +290,12 @@ impl Corpus {
             .iter()
             .find(|i| i.law_id == self.law_id)
         {
-            let kw = kind_keyword(i.kind);
             return format!(
-                "instrument \"{}\" \"{}\" \"{kw}\" \"{}\"",
-                i.law_id, i.revision_id, i.title
+                "instrument \"{}\" \"{}\" \"{}\" \"{}\"",
+                i.law_id,
+                i.revision_id,
+                kind_keyword(i.kind),
+                i.title
             );
         }
         let kind: Option<horei_api::SourceKind> = self
@@ -330,21 +383,20 @@ fn extract(text: &str) -> Result<(String, String)> {
     Ok((module, tests))
 }
 
+/// Where a module's files go in a Lake tree, and the import lines that wire it in.
 struct Placement {
-    module_file: PathBuf,
-    tests_file: PathBuf,
+    module_rel: PathBuf,
+    tests_rel: PathBuf,
     law_import: String,
     tests_import: String,
 }
 
-fn placement(lean: &Path, law_id: &str, module: &str) -> Placement {
+fn placement(law_id: &str, module: &str) -> Placement {
     Placement {
-        module_file: lean
-            .join("Law")
+        module_rel: Path::new("Law")
             .join(format!("L{law_id}"))
             .join(format!("{module}.lean")),
-        tests_file: lean
-            .join("Tests")
+        tests_rel: Path::new("Tests")
             .join("Agents")
             .join(format!("L{law_id}_{module}.lean")),
         law_import: format!("import Law.L{law_id}.{module}"),
@@ -359,7 +411,6 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
     }
     let mut lines: Vec<&str> = s.lines().collect();
     lines.push(line);
-    // keep imports together and sorted at the top; comments stay where they are
     let (mut imports, rest): (Vec<&str>, Vec<&str>) =
         lines.into_iter().partition(|l| l.starts_with("import "));
     imports.sort();
@@ -381,30 +432,32 @@ fn remove_import(file: &Path, line: &str) -> Result<()> {
     Ok(())
 }
 
-fn install(lean: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
-    std::fs::create_dir_all(p.module_file.parent().unwrap())?;
-    std::fs::create_dir_all(p.tests_file.parent().unwrap())?;
-    std::fs::write(&p.module_file, module)?;
-    std::fs::write(&p.tests_file, tests)?;
-    add_import(&lean.join("Law.lean"), &p.law_import)?;
-    add_import(&lean.join("Tests").join("Agents.lean"), &p.tests_import)?;
+fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
+    let m = tree.join(&p.module_rel);
+    let t = tree.join(&p.tests_rel);
+    std::fs::create_dir_all(m.parent().unwrap())?;
+    std::fs::create_dir_all(t.parent().unwrap())?;
+    std::fs::write(&m, module)?;
+    std::fs::write(&t, tests)?;
+    add_import(&tree.join("Law.lean"), &p.law_import)?;
+    add_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
     Ok(())
 }
 
-fn uninstall(lean: &Path, p: &Placement) -> Result<()> {
-    let _ = std::fs::remove_file(&p.module_file);
-    let _ = std::fs::remove_file(&p.tests_file);
-    remove_import(&lean.join("Law.lean"), &p.law_import)?;
-    remove_import(&lean.join("Tests").join("Agents.lean"), &p.tests_import)?;
+fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
+    let _ = std::fs::remove_file(tree.join(&p.module_rel));
+    let _ = std::fs::remove_file(tree.join(&p.tests_rel));
+    remove_import(&tree.join("Law.lean"), &p.law_import)?;
+    remove_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
     Ok(())
 }
 
 /// Run `lake build`; return the diagnostics that concern the new files (and
 /// any error at all), or an empty string when the build is clean.
-fn lake_build(lean: &Path, p: &Placement) -> Result<String> {
+fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
     let out = std::process::Command::new("lake")
         .arg("build")
-        .current_dir(lean)
+        .current_dir(tree)
         .output()
         .context("running lake (is it on PATH?)")?;
     let text = format!(
@@ -413,16 +466,8 @@ fn lake_build(lean: &Path, p: &Placement) -> Result<String> {
         String::from_utf8_lossy(&out.stderr)
     );
     let mine = [
-        p.module_file
-            .strip_prefix(lean)
-            .unwrap()
-            .to_string_lossy()
-            .to_string(),
-        p.tests_file
-            .strip_prefix(lean)
-            .unwrap()
-            .to_string_lossy()
-            .to_string(),
+        p.module_rel.to_string_lossy().to_string(),
+        p.tests_rel.to_string_lossy().to_string(),
     ];
     let mut keep = Vec::new();
     let mut capturing = false;
@@ -434,10 +479,7 @@ fn lake_build(lean: &Path, p: &Placement) -> Result<String> {
         if is_diag {
             capturing = (line.starts_with("error") || line.contains(": error"))
                 || mine.iter().any(|m| line.contains(m.as_str()));
-            // lake's own summary lines are noise
-            if line.starts_with("error: build failed")
-                || line.contains("Some required targets logged failures")
-            {
+            if line.starts_with("error: build failed") {
                 capturing = false;
             }
         } else if line.starts_with('✔')
@@ -470,41 +512,43 @@ fn lake_build(lean: &Path, p: &Placement) -> Result<String> {
 
 /// After a clean build: the interpreter must agree with Lean on every vector,
 /// and every new declaration must have IR.
-fn post_checks(lean: &Path, module_file: &Path) -> Result<String> {
-    let corpus = std::fs::read_to_string(lean.join(".lake/build/corpus.json"))
+fn post_checks(tree: &Path, p: &Placement) -> Result<String> {
+    let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json"))
         .context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
+    let module = p
+        .module_rel
+        .with_extension("")
+        .to_string_lossy()
+        .replace(['/', '\\'], ".");
     let mut problems = Vec::new();
-    let rel = module_file.strip_prefix(lean).unwrap().with_extension("");
-    let module = rel.to_string_lossy().replace(['/', '\\'], ".");
     for d in export.decls.iter().filter(|d| d.module == module) {
         if let Some(e) = &d.ir_error {
             problems.push(format!("`{}` does not compile to the IR: {e}", d.name));
         }
     }
     for m in horei_eval::check_vectors(&export) {
-        problems.push(format!("interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment", m.source, m.expected, m.got));
+        problems.push(format!(
+            "interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment",
+            m.source, m.expected, m.got
+        ));
     }
     Ok(problems.join("\n"))
 }
 
-fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(String, String)> {
-    let node = Corpus::find(&c.law["root"], article)
-        .ok_or_else(|| anyhow!("no article {article} in {}", c.law_id))?;
-    let mut text = String::new();
-    Corpus::render(node, 0, &mut text);
+/// System blocks (cached: the guide, then the law's vocabulary) and the user
+/// message for one article.
+fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(Value, String)> {
+    let text = c.article_text(article)?;
     let (vocab, modules) = c.vocabulary();
     let imports = modules
         .iter()
         .map(|m| format!("import {m}"))
         .collect::<Vec<_>>()
         .join("\n");
-    let user = format!(
-        "# Task\n\nEncode the following article of {title} ({law_id}) as the module `{module}` in namespace `{ns}`.\n\n\
-## Instrument line to use verbatim\n\n```lean\n{instr}\n```\n\n\
-## Existing definitions for this law (import and reuse; do not redefine)\n\n{imports_hint}\n{vocab}\n\n\
-## The article (each element prefixed with its citation path)\n\n{text}\n\
-## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
+    let law_block = format!(
+        "# Law: {title} ({law_id})\n\nNamespace: `{ns}`\n\nInstrument line to use verbatim:\n```lean\n{instr}\n```\n\n\
+## Existing definitions for this law (import and reuse; do not redefine)\n\n{imports_hint}\n{vocab}\n",
         title = c.law["title"].as_str().unwrap_or(""),
         law_id = c.law_id,
         ns = c.namespace(),
@@ -512,34 +556,46 @@ fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(
         imports_hint = if imports.is_empty() { "(none yet)".to_string() } else { format!("```lean\n{imports}\n```") },
         vocab = if vocab.is_empty() { "(none yet)".to_string() } else { vocab },
     );
-    Ok((guide.to_string(), user))
+    let user = format!(
+        "# Task\n\nEncode the following article as the module `{module}`.\n\n\
+## The article (each element prefixed with its citation path)\n\n{text}\n\
+## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
+        law_id = c.law_id,
+    );
+    Ok((json!([cached_block(guide), cached_block(&law_block)]), user))
 }
 
-async fn run(
-    cli: &Cli,
-    law: &str,
-    article: &str,
-    attempts: usize,
-    client: Client,
-    review: bool,
-) -> Result<()> {
-    let c = Corpus::load(&cli.data, law)?;
+struct RunCtx<'a> {
+    cli: &'a Cli,
+    shared: &'a Shared,
+    client: &'a Client,
+    models: &'a ModelOpts,
+    /// Lake tree to build in (a worker copy or the main tree).
+    tree: PathBuf,
+    /// When building in a copy: the main tree to integrate successes into.
+    integrate_into: Option<PathBuf>,
+}
+
+async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
+    let law = c.law_id.as_str();
     let module = module_name(article);
-    let guide = std::fs::read_to_string(cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
-    let (system, user) = task_prompt(&c, article, &module, &guide)?;
-    let p = placement(&cli.lean, law, &module);
-    let mut state = load_state(&cli.agents);
+    let guide =
+        std::fs::read_to_string(ctx.cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
+    let (system, user) = task_prompt(c, article, &module, &guide)?;
+    let p = placement(law, &module);
+    let ladder = ctx.models.ladder();
+    if ladder.is_empty() {
+        bail!("empty model ladder");
+    }
     let mut task = Task {
         law_id: law.into(),
         article: article.into(),
         module: module.clone(),
         status: "running".into(),
-        attempts: 0,
         updated: now(),
-        note: String::new(),
+        ..Default::default()
     };
-    upsert(&mut state, task.clone());
-    save_state(&cli.agents, &state)?;
+    record(ctx.shared, task.clone())?;
 
     let mut messages = vec![Message {
         role: "user".into(),
@@ -549,65 +605,104 @@ async fn run(
         json!({"law_id": law, "article": article, "module": module, "system": system, "turns": []});
     let mut outcome = Err(anyhow!("no attempts"));
     let mut last_problems = String::new();
-    for attempt in 1..=attempts {
-        task.attempts = attempt;
-        eprintln!(
-            "[{law} {article}] attempt {attempt}/{attempts}: asking {}",
-            client.model
-        );
-        let reply = client.complete(&system, &messages, 32000).await?;
-        let text = reply.text();
-        transcript["turns"].as_array_mut().unwrap().push(json!({"request_last": messages.last(), "reply": text, "stop_reason": reply.stop_reason, "usage": reply.usage}));
-        messages.push(Message {
-            role: "assistant".into(),
-            content: json!(text),
-        });
-        if reply.stop_reason.as_deref() == Some("max_tokens") {
-            messages.push(Message { role: "user".into(), content: json!("Your answer was cut off at max_tokens. Resend both complete blocks, more concisely.") });
-            continue;
-        }
-        let (module_src, tests_src) = match extract(&text) {
-            Ok(x) => x,
-            Err(e) => {
-                messages.push(Message { role: "user".into(), content: json!(format!("{e}. Resend exactly two fenced blocks, ```lean module and ```lean tests, complete.")) });
+    'ladder: for model in &ladder {
+        task.model = model.clone();
+        for attempt in 1..=ctx.models.attempts {
+            task.attempts += 1;
+            eprintln!(
+                "[{law} {article}] {model} attempt {attempt}/{} (total {})",
+                ctx.models.attempts, task.attempts
+            );
+            let reply = ctx
+                .client
+                .complete(model, &system, &messages, 32000)
+                .await?;
+            let (i, o) = tokens(&reply.usage);
+            task.input_tokens += i;
+            task.output_tokens += o;
+            let text = reply.text();
+            transcript["turns"].as_array_mut().unwrap().push(json!({"model": model, "request_last": messages.last(), "reply": text, "stop_reason": reply.stop_reason, "usage": reply.usage}));
+            messages.push(Message {
+                role: "assistant".into(),
+                content: json!(text),
+            });
+            if reply.stop_reason.as_deref() == Some("max_tokens") {
+                messages.push(Message { role: "user".into(), content: json!("Your answer was cut off at max_tokens. Resend both complete blocks, more concisely.") });
                 continue;
             }
-        };
-        install(&cli.lean, &p, &module_src, &tests_src)?;
-        eprintln!("[{law} {article}] lake build");
-        let diags = lake_build(&cli.lean, &p)?;
+            let (module_src, tests_src) = match extract(&text) {
+                Ok(x) => x,
+                Err(e) => {
+                    messages.push(Message { role: "user".into(), content: json!(format!("{e}. Resend exactly two fenced blocks, ```lean module and ```lean tests, complete.")) });
+                    continue;
+                }
+            };
+            install(&ctx.tree, &p, &module_src, &tests_src)?;
+            eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
+            let diags = lake_build(&ctx.tree, &p)?;
+            let problems = if diags.is_empty() {
+                post_checks(&ctx.tree, &p)?
+            } else {
+                diags
+            };
+            if problems.is_empty() {
+                outcome = Ok((module_src, tests_src));
+                break 'ladder;
+            }
+            eprintln!(
+                "[{law} {article}] {} lines of problems",
+                problems.lines().count()
+            );
+            last_problems = problems.clone();
+            uninstall(&ctx.tree, &p)?;
+            messages.push(Message { role: "user".into(), content: json!(format!("The build reported:\n```\n{problems}\n```\nFix these and resend both complete blocks.")) });
+        }
+        if ladder.len() > 1 {
+            eprintln!("[{law} {article}] escalating past {model}");
+        }
+    }
+
+    // Integrate a worker-tree success into the main tree, serially, and
+    // confirm it builds there too (another worker may have landed a clash).
+    if let (Ok((module_src, tests_src)), Some(main)) = (&outcome, &ctx.integrate_into) {
+        let _g = ctx.shared.lock.lock().unwrap();
+        install(main, &p, module_src, tests_src)?;
+        eprintln!("[{law} {article}] integrating into {}", main.display());
+        let diags = lake_build(main, &p)?;
         let problems = if diags.is_empty() {
-            post_checks(&cli.lean, &p.module_file)?
+            post_checks(main, &p)?
         } else {
             diags
         };
-        if problems.is_empty() {
-            outcome = Ok(());
-            break;
+        if !problems.is_empty() {
+            uninstall(main, &p)?;
+            last_problems = format!("integration into the main tree failed:\n{problems}");
+            outcome = Err(anyhow!("integration failed"));
         }
-        eprintln!(
-            "[{law} {article}] {} lines of problems",
-            problems.lines().count()
-        );
-        last_problems = problems.clone();
-        uninstall(&cli.lean, &p)?;
-        messages.push(Message { role: "user".into(), content: json!(format!("The build reported:\n```\n{problems}\n```\nFix these and resend both complete blocks.")) });
     }
 
-    match outcome {
-        Ok(()) => {
+    match &outcome {
+        Ok(_) => {
             task.status = "done".into();
-            task.note = format!("{} installed", p.module_file.display());
-            if review {
-                eprintln!("[{law} {article}] review pass");
-                let module_src = std::fs::read_to_string(&p.module_file)?;
-                let node = Corpus::find(&c.law["root"], article).unwrap();
-                let mut text = String::new();
-                Corpus::render(node, 0, &mut text);
+            task.note = format!("{} installed", p.module_rel.display());
+            if !ctx.models.no_review {
+                let reviewer = ctx.models.reviewer();
+                eprintln!("[{law} {article}] review pass with {reviewer}");
+                let module_src = std::fs::read_to_string(
+                    ctx.integrate_into
+                        .as_deref()
+                        .unwrap_or(&ctx.tree)
+                        .join(&p.module_rel),
+                )?;
+                let text = c.article_text(article)?;
                 let q = format!("Below is a Lean encoding and the statute text it claims to encode.\n\n1. Translate the Lean back into plain Japanese legal prose, definition by definition.\n2. Then list every point where the Lean is narrower, broader, or silent compared with the statute text, citing paths. Say 相違なし if none.\n\n## Lean\n```lean\n{module_src}\n```\n\n## Statute\n{text}");
-                let r = client
+                let r = ctx
+                    .client
                     .complete(
-                        "You review formalisations of Japanese statutes. Be exact and terse.",
+                        &reviewer,
+                        &json!(
+                            "You review formalisations of Japanese statutes. Be exact and terse."
+                        ),
                         &[Message {
                             role: "user".into(),
                             content: json!(q),
@@ -615,7 +710,10 @@ async fn run(
                         16000,
                     )
                     .await?;
-                transcript["review"] = json!(r.text());
+                let (i, o) = tokens(&r.usage);
+                task.input_tokens += i;
+                task.output_tokens += o;
+                transcript["review"] = json!({"model": reviewer, "text": r.text()});
             }
         }
         Err(e) => {
@@ -628,18 +726,21 @@ async fn run(
         }
     }
     task.updated = now();
-    std::fs::create_dir_all(cli.agents.join("transcripts"))?;
-    let tpath = cli
+    std::fs::create_dir_all(ctx.cli.agents.join("transcripts"))?;
+    let tpath = ctx
+        .cli
         .agents
         .join("transcripts")
         .join(format!("{law}-{article}.json"));
     transcript["status"] = json!(task.status);
+    transcript["tokens"] = json!({"input": task.input_tokens, "output": task.output_tokens});
     std::fs::write(&tpath, serde_json::to_string_pretty(&transcript)?)?;
-    upsert(&mut state, task.clone());
-    save_state(&cli.agents, &state)?;
+    record(ctx.shared, task.clone())?;
     eprintln!(
-        "[{law} {article}] {} — transcript {}",
+        "[{law} {article}] {} ({} in / {} out tokens) — transcript {}",
         task.status,
+        task.input_tokens,
+        task.output_tokens,
         tpath.display()
     );
     if task.status != "done" {
@@ -648,20 +749,16 @@ async fn run(
     Ok(())
 }
 
-fn backend(
-    api_key: &Option<String>,
-    base_url: &str,
-    fake_response: &Option<PathBuf>,
-) -> Result<Backend> {
+fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
     Ok(match fake_response {
         Some(f) => Backend::Fake {
             text: std::fs::read_to_string(f).with_context(|| format!("reading {}", f.display()))?,
         },
         None => Backend::Api {
-            key: api_key.clone().ok_or_else(|| {
+            key: m.api_key.clone().ok_or_else(|| {
                 anyhow!("set ANTHROPIC_API_KEY or --api-key (or use --fake-response)")
             })?,
-            base: base_url.trim_end_matches('/').to_string(),
+            base: m.base_url.trim_end_matches('/').to_string(),
         },
     })
 }
@@ -701,8 +798,30 @@ fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, Strin
     rows
 }
 
+/// A fresh copy of the main Lake tree (build cache included) for one worker.
+fn worker_tree(agents: &Path, main: &Path, i: usize) -> Result<PathBuf> {
+    let dir = agents.join("work").join(i.to_string());
+    let tree = dir.join("lean");
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir)?;
+    let st = std::process::Command::new("cp")
+        .arg("-r")
+        .arg(main)
+        .arg(&tree)
+        .status()
+        .context("cp -r of the Lake tree")?;
+    if !st.success() {
+        bail!("copying {} to {} failed", main.display(), tree.display());
+    }
+    Ok(tree)
+}
+
 fn main() -> Result<()> {
-    let cli = Cli::parse();
+    let cli = Arc::new(Cli::parse());
+    let shared = Shared {
+        agents: cli.agents.clone(),
+        lock: Mutex::new(()),
+    };
     match &cli.cmd {
         Cmd::Plan { law, article } => {
             let c = Corpus::load(&cli.data, law)?;
@@ -716,18 +835,84 @@ fn main() -> Result<()> {
                 println!("{none:>4}/{total:<4} {path:<14} {title}");
             }
         }
+        Cmd::Prompt { law, article } => {
+            let c = Corpus::load(&cli.data, law)?;
+            let guide =
+                std::fs::read_to_string(cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
+            let (system, user) = task_prompt(&c, article, &module_name(article), &guide)?;
+            println!(
+                "=== system\n{}\n=== user\n{user}",
+                serde_json::to_string_pretty(&system)?
+            );
+        }
+        Cmd::Status => {
+            let st = load_state(&cli.agents);
+            let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+            let (mut i, mut o) = (0u64, 0u64);
+            for t in &st.tasks {
+                *counts.entry(t.status.as_str()).or_default() += 1;
+                i += t.input_tokens;
+                o += t.output_tokens;
+            }
+            println!(
+                "{} tasks: {}; tokens in={} out={}",
+                st.tasks.len(),
+                counts
+                    .iter()
+                    .map(|(k, v)| format!("{k}={v}"))
+                    .collect::<Vec<_>>()
+                    .join(", "),
+                i,
+                o
+            );
+            for t in &st.tasks {
+                println!(
+                    "{:<7} {:<16} {:<12} {:<18} attempts={} in={} out={} {}",
+                    t.status,
+                    t.law_id,
+                    t.article,
+                    t.model,
+                    t.attempts,
+                    t.input_tokens,
+                    t.output_tokens,
+                    t.note
+                );
+            }
+        }
+        Cmd::Run {
+            law,
+            article,
+            models,
+            fake_response,
+        } => {
+            let c = Corpus::load(&cli.data, law)?;
+            let client = Client {
+                backend: backend(models, fake_response)?,
+                log: loga::Log::new_root(loga::INFO),
+            };
+            let ctx = RunCtx {
+                cli: &cli,
+                shared: &shared,
+                client: &client,
+                models,
+                tree: cli.lean.clone(),
+                integrate_into: None,
+            };
+            let rt = tokio::runtime::Builder::new_multi_thread()
+                .enable_all()
+                .build()?;
+            rt.block_on(run(&ctx, &c, article))?;
+        }
         Cmd::Queue {
             law,
             article,
             limit,
             retry_failed,
-            attempts,
-            model,
-            api_key,
-            base_url,
-            no_review,
+            workers,
+            models,
+            fake_response,
         } => {
-            let c = Corpus::load(&cli.data, law)?;
+            let c = Arc::new(Corpus::load(&cli.data, law)?);
             let state = load_state(&cli.agents);
             let todo: Vec<String> = plan(&c, article)
                 .into_iter()
@@ -744,91 +929,76 @@ fn main() -> Result<()> {
                 })
                 .take(limit.unwrap_or(usize::MAX))
                 .collect();
-            eprintln!("queue: {} articles", todo.len());
-            let rt = tokio::runtime::Builder::new_multi_thread()
-                .enable_all()
-                .build()?;
-            let mut done = 0;
-            let mut failed = 0;
-            for path in todo {
-                let client = Client {
-                    model: model.clone(),
-                    backend: backend(api_key, base_url, &None)?,
-                    log: loga::Log::new_root(loga::INFO),
-                };
-                match rt.block_on(run(&cli, law, &path, *attempts, client, !*no_review)) {
-                    Ok(()) => done += 1,
-                    Err(e) => {
-                        failed += 1;
-                        eprintln!("[{law} {path}] {e}");
+            let workers = (*workers).max(1).min(todo.len().max(1));
+            eprintln!(
+                "queue: {} articles, {workers} worker(s), models {}",
+                todo.len(),
+                models.model
+            );
+            let client = Arc::new(Client {
+                backend: backend(models, fake_response)?,
+                log: loga::Log::new_root(loga::INFO),
+            });
+            let queue = Arc::new(Mutex::new(std::collections::VecDeque::from(todo)));
+            let shared = Arc::new(shared);
+            let cli = cli.clone();
+            let models = Arc::new(models.clone());
+            let mut handles = Vec::new();
+            for w in 0..workers {
+                let (c, client, queue, shared, cli, models) = (
+                    c.clone(),
+                    client.clone(),
+                    queue.clone(),
+                    shared.clone(),
+                    cli.clone(),
+                    models.clone(),
+                );
+                handles.push(std::thread::spawn(move || -> (usize, usize) {
+                    let (tree, integrate_into) = if workers == 1 {
+                        (cli.lean.clone(), None)
+                    } else {
+                        match worker_tree(&cli.agents, &cli.lean, w) {
+                            Ok(t) => (t, Some(cli.lean.clone())),
+                            Err(e) => {
+                                eprintln!("worker {w}: {e}");
+                                return (0, 0);
+                            }
+                        }
+                    };
+                    let rt = tokio::runtime::Builder::new_current_thread()
+                        .enable_all()
+                        .build()
+                        .unwrap();
+                    let ctx = RunCtx {
+                        cli: &cli,
+                        shared: &shared,
+                        client: &client,
+                        models: &models,
+                        tree,
+                        integrate_into,
+                    };
+                    let (mut done, mut failed) = (0, 0);
+                    loop {
+                        let next = queue.lock().unwrap().pop_front();
+                        let Some(path) = next else { break };
+                        match rt.block_on(run(&ctx, &c, &path)) {
+                            Ok(()) => done += 1,
+                            Err(e) => {
+                                failed += 1;
+                                eprintln!("[{} {path}] {e}", c.law_id);
+                            }
+                        }
                     }
-                }
+                    (done, failed)
+                }));
+            }
+            let (mut done, mut failed) = (0, 0);
+            for h in handles {
+                let (d, f) = h.join().map_err(|_| anyhow!("worker panicked"))?;
+                done += d;
+                failed += f;
             }
             println!("queue finished: {done} done, {failed} failed");
-        }
-        Cmd::Prompt { law, article } => {
-            let c = Corpus::load(&cli.data, law)?;
-            let guide =
-                std::fs::read_to_string(cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
-            let (system, user) = task_prompt(&c, article, &module_name(article), &guide)?;
-            println!(
-                "=== system ({} chars)\n{system}\n=== user\n{user}",
-                system.len()
-            );
-        }
-        Cmd::Status => {
-            let st = load_state(&cli.agents);
-            let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
-            for t in &st.tasks {
-                *counts.entry(t.status.as_str()).or_default() += 1;
-            }
-            println!(
-                "{} tasks: {}",
-                st.tasks.len(),
-                counts
-                    .iter()
-                    .map(|(k, v)| format!("{k}={v}"))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            );
-            for t in &st.tasks {
-                println!(
-                    "{:<7} {:<16} {:<12} attempts={} {}",
-                    t.status, t.law_id, t.article, t.attempts, t.note
-                );
-            }
-        }
-        Cmd::Run {
-            law,
-            article,
-            attempts,
-            model,
-            api_key,
-            base_url,
-            fake_response,
-            no_review,
-        } => {
-            let backend = match fake_response {
-                Some(f) => Backend::Fake {
-                    text: std::fs::read_to_string(f)
-                        .with_context(|| format!("reading {}", f.display()))?,
-                },
-                None => Backend::Api {
-                    key: api_key.clone().ok_or_else(|| {
-                        anyhow!("set ANTHROPIC_API_KEY or --api-key (or use --fake-response)")
-                    })?,
-                    base: base_url.trim_end_matches('/').to_string(),
-                },
-            };
-            let client = Client {
-                model: model.clone(),
-                backend,
-                log: loga::Log::new_root(loga::INFO),
-            };
-            let rt = tokio::runtime::Builder::new_multi_thread()
-                .enable_all()
-                .build()?;
-            rt.block_on(run(&cli, law, article, *attempts, client, !*no_review))?;
         }
     }
     Ok(())

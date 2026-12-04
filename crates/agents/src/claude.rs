@@ -43,15 +43,31 @@ pub enum Backend {
 }
 
 pub struct Client {
-    pub model: String,
     pub backend: Backend,
     pub log: loga::Log,
 }
 
+/// A cacheable system block.
+pub fn cached_block(text: &str) -> Value {
+    json!({"type": "text", "text": text, "cache_control": {"type": "ephemeral"}})
+}
+
+/// Input/output token totals from a reply's `usage`, cache reads included in input.
+pub fn tokens(usage: &Value) -> (u64, u64) {
+    let g = |k: &str| usage.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
+    (
+        g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens"),
+        g("output_tokens"),
+    )
+}
+
 impl Client {
+    /// `system` is either a string or an array of text blocks (so stable
+    /// prefixes can carry `cache_control`).
     pub async fn complete(
         &self,
-        system: &str,
+        model: &str,
+        system: &Value,
         messages: &[Message],
         max_tokens: u64,
     ) -> Result<Reply> {
@@ -63,7 +79,7 @@ impl Client {
             }),
             Backend::Api { key, base } => {
                 let body = json!({
-                    "model": self.model,
+                    "model": model,
                     "max_tokens": max_tokens,
                     "thinking": {"type": "adaptive"},
                     "system": system,
