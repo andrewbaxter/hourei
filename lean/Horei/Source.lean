@@ -1,0 +1,89 @@
+import Lean.Data.Json
+
+/-!
+# Source references
+
+Every encoded rule points at the exact element of a legal text it implements.
+References use e-Gov's own `Num` attributes (for example article `"52_61_5"`,
+paragraph `1`, item `1`, subitems `[3, 2]`), so a reference resolves to one XML
+element in the pinned snapshot without any character offsets.
+-/
+
+namespace Horei
+
+/-- The tier of authority a source has. Statute binds everyone; administrative
+guidance records how one authority reads a term when it is the one applying it;
+case law and local ordinances are included so references can be qualified now. -/
+inductive SourceKind where
+  | constitution      -- 憲法
+  | act               -- 法律
+  | cabinetOrder      -- 政令
+  | ordinance         -- 府省令
+  | rule              -- 規則
+  | publicNotice      -- 告示
+  | localOrdinance    -- 条例
+  | adminGuidance     -- 行政指導 (監督指針、ガイドライン、パブコメ回答 …)
+  | caseLaw           -- 判例
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+/-- A legal instrument, identified the way e-Gov identifies it. `revisionId` pins
+the exact revision the encoding was written against. -/
+structure Instrument where
+  kind : SourceKind
+  lawId : String
+  revisionId : String
+  title : String := ""
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+/-- A reference to one element of a legal text: article, then optionally
+paragraph, item and nested subitems, all as e-Gov `Num` values. -/
+structure Provision where
+  instrument : Instrument
+  article : String
+  paragraph : Option Nat := none
+  item : Option Nat := none
+  subitems : List Nat := []
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+/-- Parse `"52_61_5/1/1/3/2"` into article, paragraph, item and subitems. -/
+def Provision.parsePath (instrument : Instrument) (path : String) : Except String Provision := do
+  match path.splitOn "/" with
+  | [] => throw "empty provision path"
+  | article :: rest =>
+    if article.isEmpty then throw "empty article number"
+    let nums ← rest.mapM fun s =>
+      match s.toNat? with
+      | some n => pure n
+      | none => throw s!"not a number in provision path: {s}"
+    match nums with
+    | [] => pure { instrument, article }
+    | [paragraph] => pure { instrument, article, paragraph := some paragraph }
+    | paragraph :: item :: subitems =>
+      pure { instrument, article, paragraph := some paragraph, item := some item, subitems }
+
+/-- Render back to the `"52_61_5/1/1/3/2"` form. -/
+def Provision.path (p : Provision) : String :=
+  let tail := (p.paragraph.toList ++ p.item.toList ++ p.subitems).map toString
+  String.intercalate "/" (p.article :: tail)
+
+/-- Status of a term. -/
+inductive TermStatus where
+  /-- An ordinary term defined (or used with its plain meaning) in the source. -/
+  | defined
+  /-- Open-textured (「適切」「相当」…): the source leaves it to judgment. The
+  encoding exposes it as an input until some authority's reading is encoded. -/
+  | openTextured
+  /-- Delegated (「内閣府令で定める」…): defined by another instrument that is
+  not yet encoded. -/
+  | delegated
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+/-- A term record attached to a symbol: the Japanese term as it appears in the
+source, translations keyed by locale, and the term's status. -/
+structure Term where
+  source : String
+  translations : List (String × String) := []
+  status : TermStatus := .defined
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+end Horei

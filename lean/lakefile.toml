@@ -1,0 +1,12 @@
+name = "horei"
+version = "0.1.0"
+defaultTargets = ["Horei", "Law", "Tests"]
+
+[[lean_lib]]
+name = "Horei"
+
+[[lean_lib]]
+name = "Law"
+
+[[lean_lib]]
+name = "Tests"

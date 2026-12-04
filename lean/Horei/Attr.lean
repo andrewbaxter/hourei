@@ -1,0 +1,119 @@
+import Lean
+import Horei.Source
+
+/-!
+# Attributes and commands used by law modules
+
+* `instrument "法令ID" "改正ID" "法律" "題名"` — once per file, names the
+  instrument the following declarations encode. Recorded persistently (so the
+  exporter lists it) and as the current instrument for `provision`.
+* `@[provision "52_61_5/1/1/3/2"]` — the provision a declaration implements, as
+  an e-Gov `Num` path: article / paragraph / item / subitems.
+* `@[term "電子決済等代行業" en "electronic payment intermediary services"]` —
+  the source term and translations for a symbol. Reserved key `status` with
+  value `"open"` marks an open-textured term and `"delegated"` a delegated one.
+
+Everything this library provides is named in English; everything that comes
+from a statute is named in Japanese. Lean only accepts ASCII and Greek-like
+letters in bare identifiers, so law modules write «guillemet-quoted» Japanese
+identifiers. Attribute keywords must be identifier-like (Lean parses the first
+keyword of an attribute as a non-reserved symbol), which rules out Japanese
+attribute names outright.
+-/
+
+open Lean Elab Command
+
+namespace Horei
+
+/-- The instrument currently being encoded, set by `instrument`. Not persisted. -/
+initialize currentInstrumentExt : EnvExtension (Option Instrument) ←
+  registerEnvExtension (pure none)
+
+/-- Every instrument registered with `instrument`, persisted across imports. -/
+initialize instrumentsExt : SimplePersistentEnvExtension Instrument (Array Instrument) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := fun arr l => if arr.contains l then arr else arr.push l
+    addImportedFn := fun arrs =>
+      arrs.foldl (init := #[]) fun acc a =>
+        a.foldl (init := acc) fun acc l => if acc.contains l then acc else acc.push l
+  }
+
+def SourceKind.ofKeyword? (s : String) : Option SourceKind :=
+  match s with
+  | "憲法" => some .constitution
+  | "法律" => some .act
+  | "政令" => some .cabinetOrder
+  | "府省令" => some .ordinance
+  | "規則" => some .rule
+  | "告示" => some .publicNotice
+  | "条例" => some .localOrdinance
+  | "行政指導" => some .adminGuidance
+  | "判例" => some .caseLaw
+  | _ => none
+
+syntax (name := registerInstrumentCmd) "instrument " str str str (str)? : command
+
+@[command_elab registerInstrumentCmd] def elabRegisterInstrument : CommandElab := fun stx => do
+  match stx with
+  | `(instrument $id:str $rev:str $kind:str $[$title:str]?) =>
+    let some k := SourceKind.ofKeyword? kind.getString
+      | throwErrorAt kind "unknown source kind {kind.getString}; expected one of 憲法 法律 政令 府省令 規則 告示 条例 行政指導 判例"
+    let inst : Instrument := { kind := k, lawId := id.getString, revisionId := rev.getString,
+                               title := (title.map (·.getString)).getD "" }
+    modifyEnv fun env => instrumentsExt.addEntry (currentInstrumentExt.setState env (some inst)) inst
+  | _ => throwUnsupportedSyntax
+
+/-- All registered instruments, imported and local. -/
+def registeredInstruments (env : Environment) : Array Instrument :=
+  let local_ := instrumentsExt.getState env
+  (instrumentsExt.getEntries env).foldl (init := local_) fun acc l =>
+    if acc.contains l then acc else acc.push l
+
+syntax (name := provision) "provision " str : attr
+
+initialize provisionAttr : ParametricAttribute Provision ←
+  registerParametricAttribute {
+    name := `provision
+    descr := "the provision (article/paragraph/item/subitems, e-Gov Num values) this declaration implements"
+    getParam := fun _ stx => do
+      match stx with
+      | `(attr| provision $path:str) =>
+        let some inst := currentInstrumentExt.getState (← getEnv)
+          | throwError "provision: no current instrument; put `instrument \"法令ID\" \"改正ID\" \"法律\"` at the top of the file"
+        match Provision.parsePath inst path.getString with
+        | .ok p => pure p
+        | .error e => throwErrorAt path "provision: {e}"
+      | _ => throwError "unexpected provision attribute syntax"
+  }
+
+syntax (name := term) "term " str (ident str)* : attr
+
+initialize termAttr : ParametricAttribute Term ←
+  registerParametricAttribute {
+    name := `term
+    descr := "source term, translations by locale, and term status (status \"open\" | \"delegated\" | \"defined\")"
+    getParam := fun _ stx => do
+      match stx with
+      | `(attr| term $src:str $[$keys:ident $vals:str]*) =>
+        let mut t : Term := { source := src.getString }
+        for k in keys, v in vals do
+          if k.getId == `status then
+            match v.getString with
+            | "open" => t := { t with status := .openTextured }
+            | "delegated" => t := { t with status := .delegated }
+            | "defined" => t := { t with status := .defined }
+            | other => throwErrorAt v "term status: unknown status {other}; expected open, delegated or defined"
+          else
+            t := { t with translations := t.translations ++ [(k.getId.toString, v.getString)] }
+        pure t
+      | _ => throwError "unexpected term attribute syntax"
+  }
+
+/-- Every constant in the environment carrying a `provision` or `term` attribute. -/
+def annotatedConstants (env : Environment) : Array (Name × Option Provision × Option Term) :=
+  env.constants.fold (init := #[]) fun acc n _ =>
+    let p := provisionAttr.getParam? env n
+    let t := termAttr.getParam? env n
+    if p.isSome || t.isSome then acc.push (n, p, t) else acc
+
+end Horei
