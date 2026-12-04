@@ -1,0 +1,12 @@
+[package]
+name = "horei-eval"
+description = "Interpreter for the Horei IR: evaluates encoded rules with complete or partial inputs, derives form schemas, checks itself against Lean's test vectors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horei-api = { path = "../api" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

@@ -1,5 +1,7 @@
 import Lean
 import Horei.Attr
+import Horei.IR
+import Horei.Vectors
 
 /-!
 # Export
@@ -26,12 +28,31 @@ structure DeclExport where
   deps : Array String
   /-- def, theorem, inductive, ctor, … -/
   kind : String
+  /-- Executable form, when the body lies in the IR fragment. -/
+  ir : Option IR.Decl
+  /-- Why there is no IR, when there is none and the kind would admit one. -/
+  irError : Option String
+  /-- First and last line of the declaration in `module`'s source file. -/
+  range : Option (Nat × Nat)
+  /-- The declaration's source text (docstring included), for display. -/
+  source : Option String
   deriving Lean.ToJson, Lean.FromJson
 
 structure Export where
   instruments : Array Instrument
   decls : Array DeclExport
+  vectors : Array Vector
   deriving Lean.ToJson, Lean.FromJson
+
+/-- Lines `[first, last]` (1-based, inclusive) of a module's source file. -/
+def sourceLines (mod : Name) (first last : Nat) : CommandElabM (Option String) := do
+  -- Lake exports LEAN_SRC_PATH during builds; the current directory covers
+  -- plain `lean` runs from the package root.
+  let sp : SearchPath := (← getSrcSearchPath) ++ [⟨"."⟩]
+  let some path ← sp.findWithExt "lean" mod | return none
+  let contents ← IO.FS.readFile path
+  let lines := contents.splitOn "\n"
+  return some (String.intercalate "\n" ((lines.drop (first - 1)).take (last - first + 1)))
 
 private def kindOf : ConstantInfo → String
   | .defnInfo _ => "def"
@@ -57,14 +78,26 @@ def buildExport : CommandElabM Export := do
       let fmt ← ppExpr ci.type
       pure fmt.pretty
     let doc ← findDocString? env n
-    let modName := match env.getModuleIdxFor? n with
-      | some idx => env.header.moduleNames[idx.toNat]!.toString
-      | none => env.mainModule.toString
+    let mod := match env.getModuleIdxFor? n with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => env.mainModule
+    let (ir, irError) ← liftTermElabM do
+      try
+        pure (← IR.compileDecl n, none)
+      catch ex =>
+        pure (none, some (← ex.toMessageData.toString))
+    let ranges ← findDeclarationRanges? n
+    let range := ranges.map fun r => (r.range.pos.line, r.range.endPos.line)
+    let source ← match range with
+      | some (a, b) => sourceLines mod a b
+      | none => pure none
     decls := decls.push {
-      name := n.toString, module := modName, provision := p, term := t, type := ty,
-      doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci }
+      name := n.toString, module := mod.toString, provision := p, term := t, type := ty,
+      doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
+      ir, irError, range, source }
   return { instruments := registeredInstruments env,
-           decls := decls.qsort (fun a b => a.name < b.name) }
+           decls := decls.qsort (fun a b => a.name < b.name),
+           vectors := registeredVectors env }
 
 syntax (name := exportCmd) "#export_corpus " str : command
 
@@ -73,7 +106,7 @@ syntax (name := exportCmd) "#export_corpus " str : command
   | `(#export_corpus $path:str) =>
     let out ← buildExport
     IO.FS.writeFile path.getString (toJson out).pretty
-    logInfo m!"#export_corpus: wrote {out.decls.size} declarations, {out.instruments.size} instruments to {path.getString}"
+    logInfo m!"#export_corpus: wrote {out.decls.size} declarations, {out.instruments.size} instruments, {out.vectors.size} vectors to {path.getString}"
   | _ => throwUnsupportedSyntax
 
 end Horei
