@@ -65,6 +65,32 @@ enum Cmd {
         #[arg(long)]
         no_review: bool,
     },
+    /// Encode every article of a law that still has unencoded elements, largest
+    /// first, one at a time (Lake builds share one tree). Already recorded
+    /// tasks are skipped unless --retry-failed.
+    Queue {
+        law: String,
+        #[arg(long)]
+        article: Option<String>,
+        #[arg(long)]
+        limit: Option<usize>,
+        #[arg(long)]
+        retry_failed: bool,
+        #[arg(long, default_value_t = 4)]
+        attempts: usize,
+        #[arg(long, env = "ANTHROPIC_MODEL", default_value = "claude-opus-5-5")]
+        model: String,
+        #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
+        api_key: Option<String>,
+        #[arg(
+            long,
+            env = "ANTHROPIC_BASE_URL",
+            default_value = "https://api.anthropic.com"
+        )]
+        base_url: String,
+        #[arg(long)]
+        no_review: bool,
+    },
     /// Print the prompt that `run` would send for an article, without calling anything.
     Prompt { law: String, article: String },
     /// Show recorded tasks.
@@ -622,41 +648,65 @@ async fn run(
     Ok(())
 }
 
+fn backend(
+    api_key: &Option<String>,
+    base_url: &str,
+    fake_response: &Option<PathBuf>,
+) -> Result<Backend> {
+    Ok(match fake_response {
+        Some(f) => Backend::Fake {
+            text: std::fs::read_to_string(f).with_context(|| format!("reading {}", f.display()))?,
+        },
+        None => Backend::Api {
+            key: api_key.clone().ok_or_else(|| {
+                anyhow!("set ANTHROPIC_API_KEY or --api-key (or use --fake-response)")
+            })?,
+            base: base_url.trim_end_matches('/').to_string(),
+        },
+    })
+}
+
+/// Articles with unencoded elements, most unencoded first: `(none, total, path, title)`.
+fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
+    let mut rows: Vec<(usize, usize, String, String)> = c
+        .articles()
+        .into_iter()
+        .filter(|a| {
+            prefix
+                .as_ref()
+                .map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str()))
+                .unwrap_or(true)
+        })
+        .map(|a| {
+            let none = Corpus::count(a, "none");
+            let total = ["cited", "covered", "partial", "none"]
+                .iter()
+                .map(|s| Corpus::count(a, s))
+                .sum::<usize>();
+            let title = ["title", "caption"]
+                .iter()
+                .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
+                .collect::<Vec<_>>()
+                .join("　");
+            (
+                none,
+                total,
+                a["path"].as_str().unwrap_or("").to_string(),
+                title,
+            )
+        })
+        .filter(|(none, _, _, _)| *none > 0)
+        .collect();
+    rows.sort_by_key(|a| std::cmp::Reverse(a.0));
+    rows
+}
+
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match &cli.cmd {
         Cmd::Plan { law, article } => {
             let c = Corpus::load(&cli.data, law)?;
-            let mut rows: Vec<(usize, usize, String, String)> = c
-                .articles()
-                .into_iter()
-                .filter(|a| {
-                    article
-                        .as_ref()
-                        .map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str()))
-                        .unwrap_or(true)
-                })
-                .map(|a| {
-                    let none = Corpus::count(a, "none");
-                    let total = ["cited", "covered", "partial", "none"]
-                        .iter()
-                        .map(|s| Corpus::count(a, s))
-                        .sum::<usize>();
-                    let title = ["title", "caption"]
-                        .iter()
-                        .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
-                        .collect::<Vec<_>>()
-                        .join("　");
-                    (
-                        none,
-                        total,
-                        a["path"].as_str().unwrap_or("").to_string(),
-                        title,
-                    )
-                })
-                .filter(|(none, _, _, _)| *none > 0)
-                .collect();
-            rows.sort_by_key(|a| std::cmp::Reverse(a.0));
+            let rows = plan(&c, article);
             println!(
                 "{} articles with unencoded elements in {}",
                 rows.len(),
@@ -665,6 +715,56 @@ fn main() -> Result<()> {
             for (none, total, path, title) in rows {
                 println!("{none:>4}/{total:<4} {path:<14} {title}");
             }
+        }
+        Cmd::Queue {
+            law,
+            article,
+            limit,
+            retry_failed,
+            attempts,
+            model,
+            api_key,
+            base_url,
+            no_review,
+        } => {
+            let c = Corpus::load(&cli.data, law)?;
+            let state = load_state(&cli.agents);
+            let todo: Vec<String> = plan(&c, article)
+                .into_iter()
+                .map(|(_, _, path, _)| path)
+                .filter(|path| {
+                    match state
+                        .tasks
+                        .iter()
+                        .find(|t| &t.law_id == law && &t.article == path)
+                    {
+                        None => true,
+                        Some(t) => t.status == "failed" && *retry_failed,
+                    }
+                })
+                .take(limit.unwrap_or(usize::MAX))
+                .collect();
+            eprintln!("queue: {} articles", todo.len());
+            let rt = tokio::runtime::Builder::new_multi_thread()
+                .enable_all()
+                .build()?;
+            let mut done = 0;
+            let mut failed = 0;
+            for path in todo {
+                let client = Client {
+                    model: model.clone(),
+                    backend: backend(api_key, base_url, &None)?,
+                    log: loga::Log::new_root(loga::INFO),
+                };
+                match rt.block_on(run(&cli, law, &path, *attempts, client, !*no_review)) {
+                    Ok(()) => done += 1,
+                    Err(e) => {
+                        failed += 1;
+                        eprintln!("[{law} {path}] {e}");
+                    }
+                }
+            }
+            println!("queue finished: {done} done, {failed} failed");
         }
         Cmd::Prompt { law, article } => {
             let c = Corpus::load(&cli.data, law)?;
