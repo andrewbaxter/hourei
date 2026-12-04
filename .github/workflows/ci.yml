@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  NIX_CONFIG: experimental-features = nix-command flakes
+
+jobs:
+  # The Lean build (library, encodings, decide cases, theorems, linters,
+  # axiom checks, export), the interpreter against every Lean vector, clippy
+  # and fmt. The nix store is cached between runs.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+      - run: nix flake check -L
+      - run: nix build -L .#corpus -o corpus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus
+          path: corpus/corpus.json
