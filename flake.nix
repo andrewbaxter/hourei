@@ -28,7 +28,13 @@
         # corpus.json, the export everything downstream reads.
         corpus = pkgs.stdenv.mkDerivation {
           name = "hourei-corpus";
-          src = ./lean;
+          # Without a local build's .lake: this repository is SHA-256, which
+          # nix's git fetcher cannot read, so the flake is used as `path:.`,
+          # and that copies untracked files too.
+          src = pkgs.lib.cleanSourceWith {
+            src = ./lean;
+            filter = path: _: baseNameOf path != ".lake";
+          };
           nativeBuildInputs = [ pkgs.lean4 ];
           buildPhase = ''
             export HOME=$TMPDIR

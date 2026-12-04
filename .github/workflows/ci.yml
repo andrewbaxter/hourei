@@ -24,8 +24,10 @@ jobs:
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'Cargo.lock', 'lean/lake-manifest.json') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
-      - run: nix flake check -L
-      - run: nix build -L .#corpus -o corpus
+      # `path:.`: the repository is SHA-256, which nix's git fetcher (libgit2)
+      # cannot open.
+      - run: nix flake check -L path:.
+      - run: nix build -L path:.#corpus -o corpus
       - uses: actions/upload-artifact@v4
         with:
           name: corpus
