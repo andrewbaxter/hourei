@@ -68,6 +68,9 @@ pub enum TermStatus {
     Defined,
     OpenTextured,
     Delegated,
+    /// A term the using instrument borrows; declared in the module of the
+    /// instrument that governs it, over an input, until that one is encoded.
+    External,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -433,6 +436,45 @@ pub struct FormField {
     #[serde(default)]
     pub doc: Option<String>,
     pub kind: FieldKind,
+    /// What this input is, independent of the rule being asked: the
+    /// structure that owns it and its field name. Two inputs with the same
+    /// fact about the same subject are the same question.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fact: Option<Fact>,
+    /// Terms decided by this input alone (see [`FieldTerm`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub terms: Vec<FieldTerm>,
+}
+
+/// The identity of a leaf input: a field of a facts structure.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Fact {
+    /// The structure declaring the field, by full name. Its provision is the
+    /// input's citation.
+    pub owner: String,
+    pub field: String,
+}
+
+impl std::fmt::Display for Fact {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}.{}", self.owner, self.field)
+    }
+}
+
+/// A term whose definition reads one input and nothing else, so that asking
+/// the input is asking about the term. This is how a term that is open,
+/// delegated or external (not decided by anything encoded) shows up in a
+/// form; once its definition is encoded it reads finer inputs and attaches to
+/// those instead.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FieldTerm {
+    /// The declaration carrying the term.
+    pub decl: String,
+    pub term: Term,
+    #[serde(default)]
+    pub provision: Option<Provision>,
 }
 
 /// The result of evaluating a rule with possibly incomplete inputs.
@@ -444,6 +486,13 @@ pub struct Evaluation {
     /// Inputs that were consulted and found unknown, most specific only (a
     /// record is not listed when one of its fields is). Empty when `value` is known.
     pub needed: Vec<InputPath>,
+    /// The subset of `needed` to ask now: inputs not sitting behind a
+    /// condition that is itself still unknown. In `A ∧ B` and `A → B` with
+    /// `A` unknown, `B`'s inputs wait until `A` is answered (if `A` turns out
+    /// false they are never asked); alternatives (`∨`, list elements) are
+    /// asked side by side.
+    #[serde(default)]
+    pub next: Vec<InputPath>,
     /// Rules (annotated constants) consulted along the way, for citation.
     pub consulted: Vec<String>,
 }

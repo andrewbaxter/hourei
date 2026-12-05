@@ -47,6 +47,25 @@ Rules:
   fields, each with a docstring quoting the statutory language it stands for.
   Enumerations are `inductive` with argument-less constructors. No functions in
   fields, no `String`, no `Prop` fields.
+- **Fields are leaves.** A field is a question put to a person, and their
+  answers are kept and reused across rules, so every field must be a fact
+  that nothing encoded decides and that no other field decides:
+  - *Never a field for a term that has a definition.* If a cited definition
+    decides it, call the definition. A form built from your structure then asks
+    what the definition asks.
+  - *Never a second field for a fact that already has one.* A fact about a
+    person, an act or a document belongs to the structure for that subject.
+    Take the existing structure as a parameter or a field (`«人» : «民法».«人»`)
+    instead of restating `«法人である» : Bool` in yours; the same field of the
+    same structure is the same question wherever it is asked.
+  - *No two fields that can contradict each other.* Alternatives that exclude
+    one another are one enumeration field (`個人 | 内国法人 | 外国法人`), not
+    several `Bool`s, so an impossible combination cannot be entered.
+  - *Facts that matter only in one case sit behind that case.* Group them in
+    their own structure (`«法人としての事実»`, `«個人としての事実»`) and guard
+    every use with the case (`«民法».«法人» x.«人» ∧ …`). They are then neither
+    asked nor able to change the result when the case does not apply. Do not
+    use `Option` for "does not apply": `none` would silently pass.
 - **Rules are `Prop`-valued `def`s** over those structures, built only from
   `∧ ∨ ¬ →`, `∃ x ∈ list, …`, `∀ x ∈ list, …`, `=`, `<`, `≤`, field access,
   `unless'`, `notYetElapsedYears`, `withinDaysBefore`, `Option.toList` and
@@ -60,6 +79,22 @@ Rules:
   `status "delegated"` when another instrument defines it (「内閣府令で定める」
   「政令で定める」). Both stay a Bool input on the facts structure with a docstring
   saying which instrument will refine it. Never resolve them yourself.
+- **A term nothing encoded decides is a definition over one input.** For a
+  delegated term, write the cited definition that reads the input and nothing
+  else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
+  and use the definition, never the field, in rules. The forms label the input
+  with the term, and encoding the ordinance later means replacing that one
+  body.
+- **Terms the statute borrows.** 法人, 外国法人, 個人 and the like are not
+  defined by the statute you are encoding. Use the definitions in the module
+  of the instrument that governs them (`«民法».«法人»`,
+  `Law/L129AC0000000089/Persons.lean`), which are `status "external"`
+  placeholders over an input until that instrument is encoded. If the term you
+  need has no placeholder yet, do not add a field for it: say so in the module
+  header and stop, so the placeholder is added once, in the right module.
+- **Conditions first.** In `A ∧ B` and `A → B` put the condition that decides
+  whether the rest applies (「法人である場合において」) on the left. The forms
+  ask `A` first and ask for `B`'s facts only if `A` leaves the matter open.
 - **Mirror the statute's structure.** One definition per 号/イロハ where that is
   how the text is organised; a 項 that lists alternatives becomes a disjunction
   of the item definitions. Keep the docstring of each definition a faithful
