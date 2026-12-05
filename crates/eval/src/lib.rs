@@ -892,6 +892,7 @@ pub fn enum_ctors(export: &Export, ty: &str) -> Option<Vec<Ctor>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use horei_api::Selection;
 
     fn load() -> Export {
         let path = std::env::var("HOREI_CORPUS").unwrap_or_else(|_| {
@@ -907,6 +908,161 @@ mod tests {
             )
         });
         Export::from_json(&s).expect("corpus.json does not match horei-api types")
+    }
+
+    /// The made-up statute with amendments and bills (`lean/Fixture`), exported
+    /// beside the corpus.
+    fn load_fixture() -> Export {
+        let path = match std::env::var("HOREI_CORPUS") {
+            Ok(p) => std::path::Path::new(&p).with_file_name("fixture.json"),
+            Err(_) => concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../lean/.lake/build/fixture.json"
+            )
+            .into(),
+        };
+        let s = std::fs::read_to_string(&path).unwrap_or_else(|e| {
+            panic!(
+                "cannot read {}: {e}. Run `lake build` in lean/.",
+                path.display()
+            )
+        });
+        Export::from_json(&s).expect("fixture.json does not match horei-api types")
+    }
+
+    fn examinee(age: u64, disqualified: bool, trained: Option<bool>) -> Value {
+        let mut fields = vec![
+            ("年齢", Value::Nat(age)),
+            ("欠格", Value::Bool(disqualified)),
+        ];
+        if let Some(t) = trained {
+            fields.push(("講習修了", Value::Bool(t)));
+        }
+        rec("«試験法».«受験者»", &fields)
+    }
+
+    fn passes(corpus: &Export, x: Value, mark: u64) -> Value {
+        let mut inputs = BTreeMap::new();
+        inputs.insert("x".to_string(), x);
+        inputs.insert("点".to_string(), Value::Nat(mark));
+        Interpreter::new(corpus)
+            .evaluate("«試験法».«合格»", &inputs)
+            .unwrap()
+            .value
+    }
+
+    #[test]
+    fn every_view_agrees_with_lean() {
+        for export in [load(), load_fixture()] {
+            for v in &export.views {
+                let corpus = export.view(&v.id).unwrap();
+                let bad = check_vectors(&corpus);
+                assert!(
+                    bad.is_empty(),
+                    "{}: {}",
+                    v.id,
+                    serde_json::to_string_pretty(&bad).unwrap()
+                );
+                let interp = Interpreter::new(&corpus);
+                for d in &corpus.decls {
+                    if matches!(d.ir, Some(Decl::Function { .. })) {
+                        interp
+                            .form(&d.name)
+                            .unwrap_or_else(|e| panic!("{}: {}: {e}", v.id, d.name));
+                    }
+                    for dep in &d.deps {
+                        assert!(
+                            corpus.decl(dep).is_some(),
+                            "{}: {} uses {dep}, which the view does not have",
+                            v.id,
+                            d.name
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_date_selects_the_law_in_force() {
+        let export = load_fixture();
+        assert!(!export.views.iter().all(|v| v.vectors.is_empty()));
+        let id = |date: &str| export.in_force(date).map(|v| v.id.as_str());
+        assert_eq!(id("2021-12-31"), None);
+        assert_eq!(id("2022-04-01"), Some("令和四年改正"));
+        assert_eq!(id("2024-03-31"), Some("令和四年改正"));
+        assert_eq!(id("2030-01-01"), Some("令和六年改正"));
+
+        // Age 19: enough until 2022, not after. The rule that changed is the
+        // age requirement; the pass rule was rebuilt on top of it.
+        let young = examinee(19, false, None);
+        assert_eq!(passes(&export, young.clone(), 60), Value::Bool(true));
+        let y2022 = export.view("令和四年改正").unwrap();
+        assert_eq!(passes(&y2022, young, 60), Value::Bool(false));
+
+        // From 2024 the course is a new fact: unknown until answered.
+        let y2024 = export.view("令和六年改正").unwrap();
+        assert_eq!(
+            passes(&y2024, examinee(30, false, None), 60),
+            Value::Unknown
+        );
+        assert_eq!(
+            passes(&y2024, examinee(30, false, Some(true)), 60),
+            Value::Bool(true)
+        );
+        let form = Interpreter::new(&y2024).form("«試験法».«合格»").unwrap();
+        let facts = serde_json::to_string(&form).unwrap();
+        assert!(facts.contains("講習修了"), "{facts}");
+        // The statute that borrows the rule follows it, and is cited at the
+        // revision the view has.
+        let licence = y2024.decl("«免許法».«免許を受けられる»").unwrap();
+        assert_eq!(licence.module, "Fixture.Licence");
+        let revision = |c: &Export| {
+            let d = c.decl("«試験法».«合格»").unwrap();
+            d.provision.as_ref().unwrap().instrument.revision_id.clone()
+        };
+        assert_eq!(revision(&export), "20200401_000000000000000");
+        assert_eq!(revision(&y2024), "20240401_FIXTUREA002");
+    }
+
+    #[test]
+    fn bills_combine_or_conflict() {
+        let export = load_fixture();
+        let bills: Vec<&str> = export.bills().map(|v| v.id.as_str()).collect();
+        assert_eq!(bills.len(), 3, "{bills:?}");
+        assert_eq!(export.with_bills(&[]), Selection::Enacted);
+
+        let trained = examinee(30, false, Some(true));
+        let barred = examinee(30, true, Some(true));
+        let Selection::View(mark) = export.with_bills(&["合格点法案"]) else {
+            panic!("the pass mark bill has a view")
+        };
+        let mark = export.view(&mark.id).unwrap();
+        assert_eq!(passes(&mark, trained.clone(), 65), Value::Bool(false));
+        assert_eq!(passes(&mark, barred.clone(), 70), Value::Bool(false));
+
+        // Two independent bills: each one's change holds in the combination.
+        let Selection::View(both) = export.with_bills(&["欠格廃止法案", "合格点法案"])
+        else {
+            panic!("independent bills combine")
+        };
+        assert!(both.removed.contains(&"«試験法».«欠格でない»".to_string()));
+        let both = export.view(&both.id).unwrap();
+        assert!(both.decl("«試験法».«欠格でない»").is_none());
+        assert_eq!(passes(&both, barred.clone(), 65), Value::Bool(false));
+        assert_eq!(passes(&both, barred, 70), Value::Bool(true));
+
+        // Two bills rewriting the same rule do not, with or without a third.
+        for choice in [
+            vec!["合格点法案", "筆記免除法案"],
+            vec!["合格点法案", "筆記免除法案", "欠格廃止法案"],
+        ] {
+            let Selection::Conflict(c) = export.with_bills(&choice) else {
+                panic!("{choice:?} should conflict")
+            };
+            assert!(c.reason.contains("合格"), "{}", c.reason);
+        }
+        assert_eq!(export.with_bills(&["no such bill"]), Selection::NotBuilt);
     }
 
     #[test]

@@ -1,6 +1,6 @@
 name = "horei"
 version = "0.1.0"
-defaultTargets = ["Horei", "Law", "Tests"]
+defaultTargets = ["Horei", "Law", "Tests", "Fixture"]
 
 [[lean_lib]]
 name = "Horei"
@@ -10,3 +10,6 @@ name = "Law"
 
 [[lean_lib]]
 name = "Tests"
+
+[[lean_lib]]
+name = "Fixture"

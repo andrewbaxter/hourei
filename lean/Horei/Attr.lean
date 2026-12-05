@@ -42,6 +42,11 @@ initialize instrumentsExt : SimplePersistentEnvExtension Instrument (Array Instr
         a.foldl (init := acc) fun acc l => if acc.contains l then acc else acc.push l
   }
 
+/-- Inside an amendment: the revisions it gives the laws it amends. `instrument`
+adds to this instead of to the corpus-wide list while it is set. -/
+initialize revisingExt : EnvExtension (Option (Array Instrument)) ←
+  registerEnvExtension (pure none)
+
 def SourceKind.ofKeyword? (s : String) : Option SourceKind :=
   match s with
   | "憲法" => some .constitution
@@ -64,7 +69,11 @@ syntax (name := registerInstrumentCmd) "instrument " str str str (str)? : comman
       | throwErrorAt kind "unknown source kind {kind.getString}; expected one of 憲法 法律 政令 府省令 規則 告示 条例 行政指導 判例"
     let inst : Instrument := { kind := k, lawId := id.getString, revisionId := rev.getString,
                                title := (title.map (·.getString)).getD "" }
-    modifyEnv fun env => instrumentsExt.addEntry (currentInstrumentExt.setState env (some inst)) inst
+    modifyEnv fun env =>
+      let env := currentInstrumentExt.setState env (some inst)
+      match revisingExt.getState env with
+      | some revised => revisingExt.setState env (some ((revised.filter (·.lawId != inst.lawId)).push inst))
+      | none => instrumentsExt.addEntry env inst
   | _ => throwUnsupportedSyntax
 
 /-- All registered instruments, imported and local. -/
