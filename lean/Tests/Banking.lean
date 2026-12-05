@@ -122,17 +122,30 @@ example : «登録を拒否されない» «基準日» { «清廉な法人» wi
 /-- A business relaying payment instructions for depositors is 電子決済等代行業,
 and an unregistered one breaches 52-61-2. -/
 def «指図伝達» : «行為» := {
-  «預金口座の預金者の委託を受けている» := true
-  «預金等口座の預金者等の委託を受けている» := false
+  «委託者» := .«預金者»
   «電子情報処理組織を使用する» := true
   «為替取引の指図の伝達を受け銀行に伝達する» := true
-  «指図の内容のみの伝達は内閣府令で定める方法による» := true
+  «指図の内容のみの伝達である» := false
+  «内容のみの伝達が内閣府令で定める方法による» := false
   «口座情報を銀行から取得し預金者等に提供する» := false
   «内閣府令で定める除外行為に該当する» := false }
 
 example : «電子決済等代行業» [«指図伝達»] := by decide
 example : ¬ «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := false, «営む行為» := [«指図伝達»] } := by decide
 example : «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] } := by decide
+
+/-- Relaying only the content of an instruction counts only by the ordinance's
+method; when the whole instruction is relayed the method is not asked. -/
+example : ¬ «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true } := by decide
+example : «第一号行為» { «指図伝達» with
+    «指図の内容のみの伝達である» := true, «内容のみの伝達が内閣府令で定める方法による» := true } := by decide
+
+/-- A depositor is also a 預金者等: one answer serves both items, and an
+installment-savings-only customer reaches item (ii) but not item (i). -/
+example : «預金者等の委託を受けている» «指図伝達» := by decide
+example : ¬ «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» } := by decide
+example : «第二号行為» { «指図伝達» with
+    «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true } := by decide
 
 /-- The ordinance carve-out removes an act from the definition. -/
 example : ¬ «電子決済等代行業» [{ «指図伝達» with «内閣府令で定める除外行為に該当する» := true }] := by decide
@@ -189,6 +202,9 @@ def «除外された指図伝達» : «行為» := { «指図伝達» with «�
 #vector «登録義務を満たす» «登録業者»
 #vector «第一号行為» «指図伝達»
 #vector «第二号行為» «指図伝達»
+#vector «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true }
+#vector «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» }
+#vector «第二号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true }
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«銀行法の登録の取消し», ⟨2022, 1, 1⟩⟩]
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«外国法令による同種の登録の取消し», ⟨2021, 12, 4⟩⟩]
 def «完全な法人申請書» : «登録申請書» := {

@@ -1233,8 +1233,39 @@ mod tests {
         let interp = Interpreter::new(&export);
         let fn_ = "«銀行法».«第一号行為»";
         let r = interp.evaluate(fn_, &BTreeMap::new()).unwrap();
-        assert_eq!(names(&r.next), ["x.預金口座の預金者の委託を受けている"]);
-        assert_eq!(r.needed.len(), 4);
+        assert_eq!(names(&r.next), ["x.委託者"]);
+        // The ordinance's method is asked only once the relay is known to be
+        // of the content alone, and never when it is not.
+        let act = |fields: &[(&str, Value)]| {
+            let mut all = vec![
+                (
+                    "委託者",
+                    Value::Ctor {
+                        ty: "«銀行法».«委託者»".into(),
+                        name: "預金者".into(),
+                    },
+                ),
+                ("電子情報処理組織を使用する", Value::Bool(true)),
+                (
+                    "為替取引の指図の伝達を受け銀行に伝達する",
+                    Value::Bool(true),
+                ),
+            ];
+            all.extend(fields.iter().cloned());
+            let mut inputs = BTreeMap::new();
+            inputs.insert("x".to_string(), rec("«銀行法».«行為»", &all));
+            interp.evaluate(fn_, &inputs).unwrap()
+        };
+        let r = act(&[]);
+        assert_eq!(names(&r.next), ["x.指図の内容のみの伝達である"]);
+        let r = act(&[("指図の内容のみの伝達である", Value::Bool(false))]);
+        assert_eq!(r.value, Value::Bool(true));
+        assert!(r.needed.is_empty());
+        let r = act(&[("指図の内容のみの伝達である", Value::Bool(true))]);
+        assert_eq!(
+            names(&r.next),
+            ["x.内容のみの伝達が内閣府令で定める方法による"]
+        );
     }
 
     /// Form inputs carry their identity and the terms they alone decide.
