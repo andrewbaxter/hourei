@@ -68,6 +68,9 @@ pub enum TermStatus {
     Defined,
     OpenTextured,
     Delegated,
+    /// A term the using instrument borrows; declared in the module of the
+    /// instrument that governs it, over an input, until that one is encoded.
+    External,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -250,6 +253,74 @@ pub struct Vector {
     pub source: String,
 }
 
+/// A test that does not elaborate under a view, with Lean's reason.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FailedTest {
+    pub source: String,
+    pub reason: String,
+}
+
+/// The law with some change sets applied, stored as differences from the
+/// base: an enacted amendment from its 施行日, a bill, or bills together.
+/// Declarations keep the names they have in the base, so a declaration (and a
+/// fact asked about it) is the same one in every view. Lean elaborated every
+/// view; [`Export::view`] turns one into an ordinary corpus.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct View {
+    pub id: String,
+    /// The amending act's 法令ID, or whatever identifies the bill.
+    pub source: String,
+    pub title: String,
+    /// 施行日 as `YYYY-MM-DD`; absent for a bill.
+    #[serde(default)]
+    pub date: Option<String>,
+    /// Ids of the change sets applied, earliest first.
+    #[serde(default)]
+    pub members: Vec<String>,
+    /// For bills taken together: the bills.
+    #[serde(default)]
+    pub combines: Vec<String>,
+    /// Every instrument at the revision this view has it.
+    #[serde(default)]
+    pub instruments: Vec<Instrument>,
+    /// Declarations that differ from the base: replaced, added, or rebuilt
+    /// because something they use changed.
+    #[serde(default)]
+    pub decls: Vec<DeclExport>,
+    /// Base declarations that are not part of this view.
+    #[serde(default)]
+    pub removed: Vec<String>,
+    #[serde(default)]
+    pub vectors: Vec<Vector>,
+    #[serde(default)]
+    pub failed: Vec<FailedTest>,
+}
+
+impl View {
+    /// A bill, or bills together: not in force on any date.
+    pub fn is_pending(&self) -> bool {
+        self.date.is_none()
+    }
+}
+
+/// Bills that cannot be taken together.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Conflict {
+    pub members: Vec<String>,
+    pub reason: String,
+}
+
+/// What a choice of bills comes to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Selection<'a> {
+    /// No bills: enacted law.
+    Enacted,
+    View(&'a View),
+    Conflict(&'a Conflict),
+    /// Lean was not asked to build this combination.
+    NotBuilt,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Export {
     #[serde(default)]
@@ -258,6 +329,12 @@ pub struct Export {
     pub decls: Vec<DeclExport>,
     #[serde(default)]
     pub vectors: Vec<Vector>,
+    /// Other states of the law than the base. Empty in a corpus made by
+    /// [`Export::view`], which already is one of them.
+    #[serde(default)]
+    pub views: Vec<View>,
+    #[serde(default)]
+    pub conflicts: Vec<Conflict>,
 }
 
 impl Export {
@@ -272,6 +349,91 @@ impl Export {
     /// Name → declaration, for interpreters.
     pub fn index(&self) -> BTreeMap<&str, &DeclExport> {
         self.decls.iter().map(|d| (d.name.as_str(), d)).collect()
+    }
+
+    /// The view in force on `date` (`YYYY-MM-DD`): the latest dated amendment
+    /// that had taken effect. `None` is the base, the law as first encoded.
+    pub fn in_force(&self, date: &str) -> Option<&View> {
+        self.views
+            .iter()
+            .filter(|v| v.date.as_deref().is_some_and(|d| d <= date))
+            .max_by(|a, b| a.date.cmp(&b.date))
+    }
+
+    /// Bills: pending change sets, not combinations of them.
+    pub fn bills(&self) -> impl Iterator<Item = &View> {
+        self.views
+            .iter()
+            .filter(|v| v.is_pending() && v.combines.is_empty())
+    }
+
+    /// The view of the given bills applied together to enacted law.
+    pub fn with_bills(&self, bills: &[&str]) -> Selection<'_> {
+        let mut want: Vec<&str> = bills.to_vec();
+        want.sort_unstable();
+        want.dedup();
+        let same = |members: &[String]| {
+            let mut have: Vec<&str> = members.iter().map(String::as_str).collect();
+            have.sort_unstable();
+            have == want
+        };
+        match want.as_slice() {
+            [] => Selection::Enacted,
+            [one] => match self.bills().find(|v| v.id == *one) {
+                Some(v) => Selection::View(v),
+                None => Selection::NotBuilt,
+            },
+            _ => {
+                if let Some(v) = self.views.iter().find(|v| same(&v.combines)) {
+                    return Selection::View(v);
+                }
+                // A conflict among some of the bills rules out any larger choice.
+                let clash = self
+                    .conflicts
+                    .iter()
+                    .filter(|c| c.members.iter().all(|m| want.contains(&m.as_str())))
+                    .min_by_key(|c| c.members.len());
+                match clash {
+                    Some(c) => Selection::Conflict(c),
+                    None => Selection::NotBuilt,
+                }
+            }
+        }
+    }
+
+    /// The corpus as view `id` has it: an ordinary corpus, with the view's
+    /// declarations in place of the base's and every citation at the view's
+    /// revision of its instrument.
+    pub fn view(&self, id: &str) -> Option<Export> {
+        let view = self.views.iter().find(|v| v.id == id)?;
+        let mut decls: BTreeMap<&str, DeclExport> = self
+            .decls
+            .iter()
+            .filter(|d| !view.removed.contains(&d.name))
+            .map(|d| (d.name.as_str(), d.clone()))
+            .collect();
+        for d in &view.decls {
+            decls.insert(d.name.as_str(), d.clone());
+        }
+        let mut decls: Vec<DeclExport> = decls.into_values().collect();
+        for d in &mut decls {
+            if let Some(p) = &mut d.provision {
+                if let Some(i) = view
+                    .instruments
+                    .iter()
+                    .find(|i| i.law_id == p.instrument.law_id)
+                {
+                    p.instrument = i.clone();
+                }
+            }
+        }
+        Some(Export {
+            instruments: view.instruments.clone(),
+            decls,
+            vectors: view.vectors.clone(),
+            views: Vec::new(),
+            conflicts: Vec::new(),
+        })
     }
 }
 
@@ -433,6 +595,45 @@ pub struct FormField {
     #[serde(default)]
     pub doc: Option<String>,
     pub kind: FieldKind,
+    /// What this input is, independent of the rule being asked: the
+    /// structure that owns it and its field name. Two inputs with the same
+    /// fact about the same subject are the same question.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fact: Option<Fact>,
+    /// Terms decided by this input alone (see [`FieldTerm`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub terms: Vec<FieldTerm>,
+}
+
+/// The identity of a leaf input: a field of a facts structure.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Fact {
+    /// The structure declaring the field, by full name. Its provision is the
+    /// input's citation.
+    pub owner: String,
+    pub field: String,
+}
+
+impl std::fmt::Display for Fact {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}.{}", self.owner, self.field)
+    }
+}
+
+/// A term whose definition reads one input and nothing else, so that asking
+/// the input is asking about the term. This is how a term that is open,
+/// delegated or external (not decided by anything encoded) shows up in a
+/// form; once its definition is encoded it reads finer inputs and attaches to
+/// those instead.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FieldTerm {
+    /// The declaration carrying the term.
+    pub decl: String,
+    pub term: Term,
+    #[serde(default)]
+    pub provision: Option<Provision>,
 }
 
 /// The result of evaluating a rule with possibly incomplete inputs.
@@ -444,6 +645,13 @@ pub struct Evaluation {
     /// Inputs that were consulted and found unknown, most specific only (a
     /// record is not listed when one of its fields is). Empty when `value` is known.
     pub needed: Vec<InputPath>,
+    /// The subset of `needed` to ask now: inputs not sitting behind a
+    /// condition that is itself still unknown. In `A ∧ B` and `A → B` with
+    /// `A` unknown, `B`'s inputs wait until `A` is answered (if `A` turns out
+    /// false they are never asked); alternatives (`∨`, list elements) are
+    /// asked side by side.
+    #[serde(default)]
+    pub next: Vec<InputPath>,
     /// Rules (annotated constants) consulted along the way, for citation.
     pub consulted: Vec<String>,
 }

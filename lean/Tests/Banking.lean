@@ -22,15 +22,37 @@ def «清廉な役員» : «自然人» := {
   «受けた廃止命令» := []
   «受けた罰金刑» := [] }
 
-def «清廉な法人» : «登録申請者» := {
-  «法人である» := true
-  «外国法人である» := false
+def «内国法人» : «民法».«人» := { «種別» := .«内国法人» }
+def «外国法人» : «民法».«人» := { «種別» := .«外国法人» }
+def «個人» : «民法».«人» := { «種別» := .«個人» }
+
+/-- The terms other instruments borrow partition a person's kind. -/
+example : «民法».«法人» «内国法人» ∧ ¬ «民法».«外国法人» «内国法人» ∧ ¬ «民法».«個人» «内国法人» := by decide
+example : «民法».«法人» «外国法人» ∧ «民法».«外国法人» «外国法人» ∧ ¬ «民法».«個人» «外国法人» := by decide
+example : ¬ «民法».«法人» «個人» ∧ ¬ «民法».«外国法人» «個人» ∧ «民法».«個人» «個人» := by decide
+
+/-- 個人 is exactly "not a 法人", and a 外国法人 is always a 法人: the contradictory
+answers a flat pair of yes/no inputs allowed cannot be written down. -/
+theorem «個人は法人でない» (p : «民法».«人») : «民法».«個人» p ↔ ¬ «民法».«法人» p := by
+  cases p with | mk k => cases k <;> simp [«民法».«個人», «民法».«法人»]
+
+theorem «外国法人は法人» (p : «民法».«人») (h : «民法».«外国法人» p) : «民法».«法人» p := by
+  unfold «民法».«外国法人» at h; unfold «民法».«法人»; exact Or.inr h
+
+def «法人申請者の事実» : «法人である申請者の事実» := {
   «日本における代表者を定めている» := true
-  «役員» := [«清廉な役員», «清廉な役員»]
+  «役員» := [«清廉な役員», «清廉な役員»] }
+
+def «個人申請者の事実» : «個人である申請者の事実» := {
   «外国に住所を有する» := false
   «日本における代理人を定めている» := false
   «業を適正に行えない者として内閣府令で定める者» := false
-  «個人としての事実» := none
+  «本人» := «清廉な役員» }
+
+def «清廉な法人» : «登録申請者» := {
+  «人» := «内国法人»
+  «法人としての事実» := «法人申請者の事実»
+  «個人としての事実» := «個人申請者の事実»
   «内閣府令で定める基準に適合する財産的基礎を有する» := true
   «適正かつ確実に遂行する体制の整備が行われている» := true
   «受けた登録取消し処分» := []
@@ -44,37 +66,86 @@ example : «登録を拒否されない» «基準日» «清廉な法人» := b
 def «前科のある役員» : «自然人» :=
   { «清廉な役員» with «拘禁刑以上の刑の執行終了等の日» := some ⟨2022, 12, 4⟩ }
 
-example : «登録拒否事由» «基準日» { «清廉な法人» with «役員» := [«清廉な役員», «前科のある役員»] } := by decide
+def «前科役員法人» : «登録申請者» :=
+  { «清廉な法人» with «法人としての事実» := { «法人申請者の事実» with «役員» := [«清廉な役員», «前科のある役員»] } }
+
+example : «登録拒否事由» «基準日» «前科役員法人» := by decide
 
 /-- Five years and a day later the same officer is no longer a ground. -/
-example : «登録を拒否されない» ⟨2027, 12, 5⟩ { «清廉な法人» with «役員» := [«前科のある役員»] } := by decide
+def «前科役員のみの法人» : «登録申請者» :=
+  { «清廉な法人» with «法人としての事実» := { «法人申請者の事実» with «役員» := [«前科のある役員»] } }
+
+example : «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人» := by decide
 
 /-- A foreign corporation without a representative in Japan is refused. -/
-example : «登録拒否事由» «基準日»
-    { «清廉な法人» with «外国法人である» := true, «日本における代表者を定めている» := false } := by decide
+def «外国法人_代表者なし» : «登録申請者» :=
+  { «清廉な法人» with
+    «人» := «外国法人»
+    «法人としての事実» := { «法人申請者の事実» with «日本における代表者を定めている» := false } }
+
+example : «登録拒否事由» «基準日» «外国法人_代表者なし» := by decide
+
+/-- A domestic corporation is not asked for a representative in Japan: the
+same missing representative is no ground for it. -/
+example : «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人» := «内国法人» } := by decide
 
 /-- An individual applicant who lives abroad with no agent in Japan is refused,
 and the corporate-only grounds do not fire for them. -/
-example : «登録拒否事由» «基準日»
-    { «清廉な法人» with «法人である» := false, «個人としての事実» := some «清廉な役員»,
-                     «外国に住所を有する» := true } := by decide
+def «在外個人_代理人なし» : «登録申請者» :=
+  { «清廉な法人» with
+    «人» := «個人»
+    «個人としての事実» := { «個人申請者の事実» with «外国に住所を有する» := true } }
 
-example : ¬ «第二号該当» «基準日» { «清廉な法人» with «法人である» := false } := by decide
+example : «登録拒否事由» «基準日» «在外個人_代理人なし» := by decide
+example : «第三号該当» «基準日» «在外個人_代理人なし» := by decide
+
+/-- Facts on the side that does not apply never matter: an individual whose
+"officers" include a disqualified person is not caught by 第二号, and a
+corporation whose individual-side facts say "lives abroad, no agent" is not
+caught by 第三号. -/
+example : ¬ «第二号該当» «基準日»
+    { «前科役員法人» with «人» := «個人» } := by decide
+example : ¬ «第三号該当» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» } := by decide
+example : «登録を拒否されない» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» } := by decide
+
+/-- 第三号ロ and 第三号ハ each suffice for an individual. -/
+example : «登録拒否事由» «基準日»
+    { «清廉な法人» with
+      «人» := «個人»
+      «個人としての事実» := { «個人申請者の事実» with «業を適正に行えない者として内閣府令で定める者» := true } } := by decide
+example : «登録拒否事由» «基準日»
+    { «清廉な法人» with
+      «人» := «個人»
+      «個人としての事実» := { «個人申請者の事実» with «本人» := «前科のある役員» } } := by decide
+example : «登録を拒否されない» «基準日» { «清廉な法人» with «人» := «個人» } := by decide
 
 /-- A business relaying payment instructions for depositors is 電子決済等代行業,
 and an unregistered one breaches 52-61-2. -/
 def «指図伝達» : «行為» := {
-  «預金口座の預金者の委託を受けている» := true
-  «預金等口座の預金者等の委託を受けている» := false
+  «委託者» := .«預金者»
   «電子情報処理組織を使用する» := true
   «為替取引の指図の伝達を受け銀行に伝達する» := true
-  «指図の内容のみの伝達は内閣府令で定める方法による» := true
+  «指図の内容のみの伝達である» := false
+  «内容のみの伝達が内閣府令で定める方法による» := false
   «口座情報を銀行から取得し預金者等に提供する» := false
   «内閣府令で定める除外行為に該当する» := false }
 
 example : «電子決済等代行業» [«指図伝達»] := by decide
 example : ¬ «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := false, «営む行為» := [«指図伝達»] } := by decide
 example : «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] } := by decide
+
+/-- Relaying only the content of an instruction counts only by the ordinance's
+method; when the whole instruction is relayed the method is not asked. -/
+example : ¬ «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true } := by decide
+example : «第一号行為» { «指図伝達» with
+    «指図の内容のみの伝達である» := true, «内容のみの伝達が内閣府令で定める方法による» := true } := by decide
+
+/-- A depositor is also a 預金者等: one answer serves both items, and an
+installment-savings-only customer reaches item (ii) but not item (i). -/
+example : «預金者等の委託を受けている» «指図伝達» := by decide
+example : ¬ «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» } := by decide
+example : «第二号行為» { «指図伝達» with
+    «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true } := by decide
 
 /-- The ordinance carve-out removes an act from the definition. -/
 example : ¬ «電子決済等代行業» [{ «指図伝達» with «内閣府令で定める除外行為に該当する» := true }] := by decide
@@ -88,25 +159,20 @@ theorem «除外行為は業を構成しない» (x : «行為») (h : «除外�
 
 /-- General property: a clean record can only be refused on the non-record grounds. -/
 theorem «処分歴なし法人の拒否事由» (d : Date) (x : «登録申請者»)
-    («h法人» : x.«法人である» = true)
-    («h代表» : x.«外国法人である» = false)
-    («h役員» : x.«役員» = [])
+    («h法人» : x.«人».«種別» = .«内国法人»)
+    («h役員» : x.«法人としての事実».«役員» = [])
     («h処分» : x.«受けた登録取消し処分» = []) («h命令» : x.«受けた廃止命令» = []) («h罰金» : x.«受けた罰金刑» = [])
     («h虚偽» : x.«申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» = false) :
     «登録拒否事由» d x ↔ («イ_財産的基礎を有しない» x ∨ «ロ_体制の整備が行われていない» x) := by
   simp [«登録拒否事由», «第一号該当», «第二号該当», «第三号該当», «ハ_五年内の登録取消し»,
-        «ニ_五年内の廃止命令», «ホ_五年内の罰金刑», «h法人», «h代表», «h役員», «h処分», «h命令», «h罰金», «h虚偽»]
+        «ニ_五年内の廃止命令», «ホ_五年内の罰金刑», «民法».«法人», «民法».«外国法人», «民法».«個人»,
+        «h法人», «h役員», «h処分», «h命令», «h罰金», «h虚偽»]
 
 /-! ## Vectors for the IR interpreter
 
 The same cases as above, recorded as data so the interpreter can be checked
 against Lean's evaluation. -/
 
-def «前科役員法人» : «登録申請者» := { «清廉な法人» with «役員» := [«清廉な役員», «前科のある役員»] }
-def «外国法人_代表者なし» : «登録申請者» :=
-  { «清廉な法人» with «外国法人である» := true, «日本における代表者を定めている» := false }
-def «在外個人_代理人なし» : «登録申請者» :=
-  { «清廉な法人» with «法人である» := false, «個人としての事実» := some «清廉な役員», «外国に住所を有する» := true }
 def «未登録業者» : «者» := { «第五十二条の六十一の二の登録を受けている» := false, «営む行為» := [«指図伝達»] }
 def «登録業者» : «者» := { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] }
 def «除外された指図伝達» : «行為» := { «指図伝達» with «内閣府令で定める除外行為に該当する» := true }
@@ -114,11 +180,21 @@ def «除外された指図伝達» : «行為» := { «指図伝達» with «�
 #vector «登録を拒否されない» «基準日» «清廉な法人»
 #vector «登録拒否事由» «基準日» «清廉な法人»
 #vector «登録拒否事由» «基準日» «前科役員法人»
-#vector «登録を拒否されない» ⟨2027, 12, 5⟩ { «清廉な法人» with «役員» := [«前科のある役員»] }
+#vector «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人»
 #vector «登録拒否事由» «基準日» «外国法人_代表者なし»
 #vector «登録拒否事由» «基準日» «在外個人_代理人なし»
-#vector «第二号該当» «基準日» { «清廉な法人» with «法人である» := false }
+#vector «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人» := «内国法人» }
+#vector «第二号該当» «基準日» { «前科役員法人» with «人» := «個人» }
 #vector «第三号該当» «基準日» «在外個人_代理人なし»
+#vector «第三号該当» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» }
+#vector «登録を拒否されない» «基準日» { «清廉な法人» with «人» := «個人» }
+#vector «民法».«法人» «内国法人»
+#vector «民法».«法人» «外国法人»
+#vector «民法».«法人» «個人»
+#vector «民法».«外国法人» «内国法人»
+#vector «民法».«外国法人» «外国法人»
+#vector «民法».«個人» «個人»
+#vector «民法».«個人» «外国法人»
 #vector «電子決済等代行業» [«指図伝達»]
 #vector «電子決済等代行業» [«除外された指図伝達»]
 #vector «電子決済等代行業» []
@@ -126,10 +202,12 @@ def «除外された指図伝達» : «行為» := { «指図伝達» with «�
 #vector «登録義務を満たす» «登録業者»
 #vector «第一号行為» «指図伝達»
 #vector «第二号行為» «指図伝達»
+#vector «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true }
+#vector «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» }
+#vector «第二号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true }
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«銀行法の登録の取消し», ⟨2022, 1, 1⟩⟩]
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«外国法令による同種の登録の取消し», ⟨2021, 12, 4⟩⟩]
 def «完全な法人申請書» : «登録申請書» := {
-  «法人である» := true
   «商号名称又は氏名を記載» := true
   «役員の氏名を記載» := true
   «営業所又は事務所の名称及び所在地を記載» := true
@@ -139,7 +217,8 @@ def «完全な法人申請書» : «登録申請書» := {
   «業務の内容及び方法を記載した書類を添付» := true
   «内閣府令で定める書類を添付» := true }
 
-#vector «登録申請書が要件を満たす» «完全な法人申請書»
-#vector «登録申請書が要件を満たす» { «完全な法人申請書» with «役員の氏名を記載» := false }
-#vector «登録申請書が要件を満たす» { «完全な法人申請書» with «法人である» := false, «役員の氏名を記載» := false, «定款及び登記事項証明書を添付» := false }
-#vector «登録申請書が要件を満たす» { «完全な法人申請書» with «内閣府令で定める書類を添付» := false }
+#vector «登録申請書が要件を満たす» «内国法人» «完全な法人申請書»
+#vector «登録申請書が要件を満たす» «内国法人» { «完全な法人申請書» with «役員の氏名を記載» := false }
+#vector «登録申請書が要件を満たす» «外国法人» { «完全な法人申請書» with «定款及び登記事項証明書を添付» := false }
+#vector «登録申請書が要件を満たす» «個人» { «完全な法人申請書» with «役員の氏名を記載» := false, «定款及び登記事項証明書を添付» := false }
+#vector «登録申請書が要件を満たす» «内国法人» { «完全な法人申請書» with «内閣府令で定める書類を添付» := false }

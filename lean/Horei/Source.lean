@@ -76,6 +76,11 @@ inductive TermStatus where
   /-- Delegated (「内閣府令で定める」…): defined by another instrument that is
   not yet encoded. -/
   | delegated
+  /-- External: a term this instrument uses but does not define (「法人」
+  「外国法人」…), declared in the module of the instrument that governs it as
+  a placeholder over an input. Encoding that instrument replaces the
+  placeholder's body, and every rule using the term follows. -/
+  | external
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 /-- A term record attached to a symbol: the Japanese term as it appears in the

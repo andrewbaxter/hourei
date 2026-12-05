@@ -32,7 +32,8 @@ def registeredVectors (env : Environment) : Array Vector :=
 
 syntax (name := vectorCmd) "#vector " term : command
 
-@[command_elab vectorCmd] def elabVector : CommandElab := fun stx => do
+/-- Registered in `Horei.History`, which records the command before running it. -/
+def elabVector : CommandElab := fun stx => do
   match stx with
   | `(#vector $t:term) =>
     let v ← liftTermElabM do

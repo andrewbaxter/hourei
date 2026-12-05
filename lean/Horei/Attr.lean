@@ -6,12 +6,16 @@ import Horei.Source
 
 * `instrument "法令ID" "改正ID" "法律" "題名"` — once per file, names the
   instrument the following declarations encode. Recorded persistently (so the
-  exporter lists it) and as the current instrument for `provision`.
+  exporter lists it) and as the current instrument for `provision`. An empty
+  改正ID marks an instrument that is not pinned to a snapshot yet: its module
+  holds only `status "external"` placeholders for terms other instruments use.
 * `@[provision "52_61_5/1/1/3/2"]` — the provision a declaration implements, as
   an e-Gov `Num` path: article / paragraph / item / subitems.
 * `@[term "電子決済等代行業" en "electronic payment intermediary services"]` —
   the source term and translations for a symbol. Reserved key `status` with
-  value `"open"` marks an open-textured term and `"delegated"` a delegated one.
+  value `"open"` marks an open-textured term, `"delegated"` a delegated one and
+  `"external"` a placeholder for a term another, not yet encoded, instrument
+  governs.
 
 Everything this library provides is named in English; everything that comes
 from a statute is named in Japanese. Lean only accepts ASCII and Greek-like
@@ -38,6 +42,11 @@ initialize instrumentsExt : SimplePersistentEnvExtension Instrument (Array Instr
         a.foldl (init := acc) fun acc l => if acc.contains l then acc else acc.push l
   }
 
+/-- Inside an amendment: the revisions it gives the laws it amends. `instrument`
+adds to this instead of to the corpus-wide list while it is set. -/
+initialize revisingExt : EnvExtension (Option (Array Instrument)) ←
+  registerEnvExtension (pure none)
+
 def SourceKind.ofKeyword? (s : String) : Option SourceKind :=
   match s with
   | "憲法" => some .constitution
@@ -60,7 +69,11 @@ syntax (name := registerInstrumentCmd) "instrument " str str str (str)? : comman
       | throwErrorAt kind "unknown source kind {kind.getString}; expected one of 憲法 法律 政令 府省令 規則 告示 条例 行政指導 判例"
     let inst : Instrument := { kind := k, lawId := id.getString, revisionId := rev.getString,
                                title := (title.map (·.getString)).getD "" }
-    modifyEnv fun env => instrumentsExt.addEntry (currentInstrumentExt.setState env (some inst)) inst
+    modifyEnv fun env =>
+      let env := currentInstrumentExt.setState env (some inst)
+      match revisingExt.getState env with
+      | some revised => revisingExt.setState env (some ((revised.filter (·.lawId != inst.lawId)).push inst))
+      | none => instrumentsExt.addEntry env inst
   | _ => throwUnsupportedSyntax
 
 /-- All registered instruments, imported and local. -/
@@ -91,7 +104,7 @@ syntax (name := term) "term " str (ident str)* : attr
 initialize termAttr : ParametricAttribute Term ←
   registerParametricAttribute {
     name := `term
-    descr := "source term, translations by locale, and term status (status \"open\" | \"delegated\" | \"defined\")"
+    descr := "source term, translations by locale, and term status (status \"open\" | \"delegated\" | \"external\" | \"defined\")"
     getParam := fun _ stx => do
       match stx with
       | `(attr| term $src:str $[$keys:ident $vals:str]*) =>
@@ -101,8 +114,9 @@ initialize termAttr : ParametricAttribute Term ←
             match v.getString with
             | "open" => t := { t with status := .openTextured }
             | "delegated" => t := { t with status := .delegated }
+            | "external" => t := { t with status := .external }
             | "defined" => t := { t with status := .defined }
-            | other => throwErrorAt v "term status: unknown status {other}; expected open, delegated or defined"
+            | other => throwErrorAt v "term status: unknown status {other}; expected open, delegated, external or defined"
           else
             t := { t with translations := t.translations ++ [(k.getId.toString, v.getString)] }
         pure t

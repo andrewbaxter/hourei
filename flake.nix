@@ -43,6 +43,8 @@
           installPhase = ''
             mkdir -p $out
             cp .lake/build/corpus.json $out/
+            # The made-up statute with a history that the view tests run on.
+            cp .lake/build/fixture.json $out/
           '';
         };
 

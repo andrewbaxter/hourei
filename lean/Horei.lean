@@ -5,4 +5,5 @@ import Horei.Date
 import Horei.Check
 import Horei.IR
 import Horei.Vectors
+import Horei.History
 import Horei.Export
