@@ -11,6 +11,10 @@ import Horei.Source
   holds only `status "external"` placeholders for terms other instruments use.
 * `@[provision "52_61_5/1/1/3/2"]` — the provision a declaration implements, as
   an e-Gov `Num` path: article / paragraph / item / subitems.
+* `@[applies "52_45/5" reading "所属銀行の業務" "外国銀行代理業務"]` — 準用: the
+  provision the declaration applies (prefix `"法令ID:"` across laws) and each
+  読み替え stated by the applying provision. Used together with `provision`,
+  which cites the applying provision.
 * `@[term "電子決済等代行業" en "electronic payment intermediary services"]` —
   the source term and translations for a symbol. Reserved key `status` with
   value `"open"` marks an open-textured term, `"delegated"` a delegated one and
@@ -121,6 +125,30 @@ initialize termAttr : ParametricAttribute Term ←
             t := { t with translations := t.translations ++ [(k.getId.toString, v.getString)] }
         pure t
       | _ => throwError "unexpected term attribute syntax"
+  }
+
+syntax (name := applies) "applies " str ("reading " str str)* : attr
+
+initialize appliesAttr : ParametricAttribute Application ←
+  registerParametricAttribute {
+    name := `applies
+    descr := "準用: the provision this declaration applies (\"52_45/5\", or \"法令ID:52_45/5\" across laws) and its 読み替え (reading \"A\" \"B\")"
+    getParam := fun _ stx => do
+      match stx with
+      | `(attr| applies $target:str $[reading $froms:str $tos:str]*) =>
+        let some inst := currentInstrumentExt.getState (← getEnv)
+          | throwError "applies: no current instrument; put `instrument \"法令ID\" \"改正ID\" \"法律\"` at the top of the file"
+        let (lawId, path) := match target.getString.splitOn ":" with
+          | [lawId, path] => (lawId, path)
+          | _ => (inst.lawId, target.getString)
+        if lawId.isEmpty then throwErrorAt target "applies: empty 法令ID"
+        if let .error e := Provision.parsePath inst path then throwErrorAt target "applies: {e}"
+        let readings := (froms.zip tos).toList.map fun (a, b) => (a.getString, b.getString)
+        for (a, b) in readings do
+          if a.isEmpty || b.isEmpty || a == b then
+            throwErrorAt target "applies: a reading replaces a non-empty wording with a different one"
+        pure { lawId, path, readings }
+      | _ => throwError "unexpected applies attribute syntax"
   }
 
 /-- Every constant in the environment carrying a `provision` or `term` attribute. -/

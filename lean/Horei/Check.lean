@@ -11,7 +11,7 @@ import Horei.IR
   behind it.
 * Linter `linter.irRequired`: a cited `def`, `structure` or `inductive` whose
   body falls outside the IR fragment cannot be evaluated outside Lean; the
-  linter says so at the declaration instead of leaving it to the export.
+  ordinary build rejects it at the declaration instead of only exporting an error.
 * `#check_decidable`: every cited `def` returning `Prop` must have a
   `Decidable` instance, or neither `decide` nor the forms can run it. (A
   command rather than a linter because the instance is declared after the
@@ -33,7 +33,7 @@ register_option linter.citationRequired : Bool := {
 
 register_option linter.irRequired : Bool := {
   defValue := true
-  descr := "warn when a cited definition does not compile to the Horei IR"
+  descr := "reject a cited definition that does not compile to the Horei IR"
 }
 
 /-- Declaration kinds that need a citation. Instances and examples do not. -/
@@ -73,7 +73,7 @@ def citationRequiredLinter : Linter where
     if getLinterValue linter.irRequired (← getLinterOptions) then
       let r ← liftTermElabM <| try IR.compileDecl n *> pure none catch ex => pure (some (← ex.toMessageData.toString))
       if let some msg := r then
-        logLint linter.irRequired declId
+        logErrorAt declId
           m!"`{n}` does not compile to the IR, so it cannot be evaluated outside Lean: {msg}"
 
 initialize addLinter citationRequiredLinter

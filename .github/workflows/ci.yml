@@ -8,8 +8,20 @@ on:
 permissions:
   contents: read
 
+# Pushes to main run one at a time, in order; while one runs, only the newest
+# waiting push is kept. So content is published in commit order and an older
+# commit never replaces a newer one. Pull requests run in parallel.
+concurrency:
+  group: ${{ github.event_name == 'push' && format('main-{0}', github.ref) || format('pr-{0}', github.run_id) }}
+  cancel-in-progress: false
+
 env:
-  NIX_CONFIG: experimental-features = nix-command flakes
+  # Where the explorer's content is published; the web server follows its
+  # latest.json. Not secrets: CI authenticates through GitHub's OIDC token
+  # (workload identity federation), so no keys are stored anywhere.
+  HOREI_CONTENT: gs://hourei-513313-content
+  GCP_WIF_PROVIDER: projects/458669694072/locations/global/workloadIdentityPools/github/providers/github
+  GCP_SERVICE_ACCOUNT: hourei-ci@hourei-513313.iam.gserviceaccount.com
 
 jobs:
   # The Lean build (library, encodings, decide cases, theorems, linters,
@@ -22,13 +34,42 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
-      # `path:.`: the repository is SHA-256, which nix's git fetcher (libgit2)
-      # cannot open.
-      - run: nix flake check -L path:.
-      - run: nix build -L path:.#corpus -o corpus
+      # Plain Nix, no flake: the repository is SHA-256, which flakes' git
+      # fetcher cannot read; default.nix takes its source from the checkout.
+      - run: nix-build -A checks
+      - run: nix-build -A corpus -o corpus
       - uses: actions/upload-artifact@v4
         with:
           name: corpus
           path: corpus/corpus.json
+
+  # On main, after the checks: generate the explorer's data (failing on any
+  # citation that matches no element) and publish it. The site shows it within
+  # a minute, without a web deploy. A failure here fails the run.
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+      - run: nix-build -A site-data -o site-data
+      - run: nix-build -A horei-site -o horei-site
+      - run: horei-site/bin/horei-site publish --data site-data --to "$HOREI_CONTENT" --source "$GITHUB_SHA"
+        env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}

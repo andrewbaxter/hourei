@@ -66,6 +66,21 @@ def Provision.path (p : Provision) : String :=
   let tail := (p.paragraph.toList ++ p.item.toList ++ p.subitems).map toString
   String.intercalate "/" (p.article :: tail)
 
+/-- 準用: the declaration applies another provision to a different subject,
+with the substituted wording (読み替え) the applying provision states. The
+applied provision's definitions are called with the substituted subject; this
+record says which provision that is and how its wording reads here, so the
+explorer can show the applied text as it reads. -/
+structure Application where
+  /-- 法令ID of the applied provision (the declaration's own instrument unless
+  the 準用 crosses laws). -/
+  lawId : String
+  /-- The applied provision, as a `Provision.path` (`"52_45/5"`). -/
+  path : String
+  /-- Each 「A」とあるのは「B」と読み替える, as `(A, B)`, in the order stated. -/
+  readings : List (String × String) := []
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
 /-- Status of a term. -/
 inductive TermStatus where
   /-- An ordinary term defined (or used with its plain meaning) in the source. -/

@@ -27,9 +27,16 @@ use claude::{cached_block, tokens, Backend, Client, Message};
 #[derive(Parser)]
 #[command(name = "horei-agents", about = "Encoding agents for the Horei corpus")]
 struct Cli {
-    /// Directory written by `horei site` (corpus.json, law/*.json).
-    #[arg(long, env = "HOREI_DATA", default_value = "site/data")]
-    data: PathBuf,
+    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
+    #[arg(
+        long,
+        env = "HOREI_CORPUS",
+        default_value = "lean/.lake/build/corpus.json"
+    )]
+    corpus: PathBuf,
+    /// Directory of e-Gov XML snapshots.
+    #[arg(long, default_value = "snapshots")]
+    snapshots: PathBuf,
     /// The Lake project.
     #[arg(long, default_value = "lean")]
     lean: PathBuf,
@@ -91,6 +98,12 @@ enum Cmd {
         #[arg(long)]
         article: Option<String>,
     },
+    /// Report IR capability failures and recorded capability-blocked tasks.
+    Capabilities {
+        /// Emit the complete report as JSON instead of human-readable text.
+        #[arg(long)]
+        json: bool,
+    },
     /// Encode one article: prompt, build, feed back errors, record.
     Run {
         law: String,
@@ -102,7 +115,7 @@ enum Cmd {
         fake_response: Option<PathBuf>,
     },
     /// Encode every article of a law that still has unencoded elements,
-    /// largest first. Recorded tasks are skipped unless --retry-failed.
+    /// largest first. Recorded tasks are skipped unless explicitly retried.
     Queue {
         law: String,
         #[arg(long)]
@@ -111,6 +124,9 @@ enum Cmd {
         limit: Option<usize>,
         #[arg(long)]
         retry_failed: bool,
+        /// Retry capability-blocked tasks after the required IR support lands.
+        #[arg(long)]
+        retry_blocked: bool,
         /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
         #[arg(long, default_value_t = 1)]
         workers: usize,
@@ -196,16 +212,13 @@ struct Corpus {
 }
 
 impl Corpus {
-    fn load(data: &Path, law_id: &str) -> Result<Self> {
+    fn load(corpus: &Path, snapshots: &Path, law_id: &str) -> Result<Self> {
         let export = Export::from_json(
-            &std::fs::read_to_string(data.join("corpus.json")).context("corpus.json")?,
-        )?;
-        let law: Value = serde_json::from_str(
-            &std::fs::read_to_string(data.join("law").join(format!("{law_id}.json")))
-                .with_context(|| {
-                    format!("no law {law_id} under {}; run `horei site`", data.display())
-                })?,
-        )?;
+            &std::fs::read_to_string(corpus)
+                .with_context(|| format!("reading {}", corpus.display()))?,
+        )
+        .with_context(|| format!("reading {}", corpus.display()))?;
+        let law = horei_site::law_json(snapshots, &export, law_id)?;
         Ok(Corpus {
             export,
             law,
@@ -223,9 +236,12 @@ impl Corpus {
             .find_map(|c| Self::find(c, path))
     }
 
+    /// The units of work: articles, and 別表 (whose rows are citable).
+    /// Other appendices are forms (様式), published only as images or PDF.
     fn articles(&self) -> Vec<&Value> {
         fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
-            if n.get("tag").and_then(|t| t.as_str()) == Some("Article") && n.get("path").is_some() {
+            let tag = n.get("tag").and_then(|t| t.as_str());
+            if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
                 out.push(n);
                 return;
             }
@@ -511,8 +527,9 @@ fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
 }
 
 /// After a clean build: the interpreter must agree with Lean on every vector,
-/// and every new declaration must have IR.
-fn post_checks(tree: &Path, p: &Placement) -> Result<String> {
+/// every new declaration must have IR, and every citation of the law must
+/// name an element of its snapshot.
+fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str) -> Result<String> {
     let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json"))
         .context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
@@ -527,6 +544,13 @@ fn post_checks(tree: &Path, p: &Placement) -> Result<String> {
             problems.push(format!("`{}` does not compile to the IR: {e}", d.name));
         }
     }
+    let (_, snapshot, unknown) = horei_site::law_tree(snapshots, &export, law_id)?;
+    for path in unknown {
+        problems.push(format!(
+            "citation `@[provision \"{path}\"]` matches no element of {} (use a path shown in the task)",
+            snapshot.display()
+        ));
+    }
     for m in horei_eval::check_vectors(&export) {
         problems.push(format!(
             "interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment",
@@ -534,6 +558,152 @@ fn post_checks(tree: &Path, p: &Placement) -> Result<String> {
         ));
     }
     Ok(problems.join("\n"))
+}
+
+fn capability_kind(diagnostic: &str) -> Option<&'static str> {
+    const DIAGNOSTICS: &[(&str, &str)] = &[
+        ("recursive helper", "recursion"),
+        ("unbounded quantifier", "unbounded-quantifier"),
+        ("dependent function type", "runtime-type"),
+        ("type abstraction", "higher-order-function"),
+        ("partial application", "higher-order-function"),
+        ("partial structure constructor", "higher-order-function"),
+        ("match pattern", "pattern-matching"),
+        ("match patterns from", "pattern-matching"),
+        ("incomplete match", "pattern-matching"),
+        ("unexpected matcher type", "pattern-matching"),
+        (
+            "call to unannotated, non-builtin constant",
+            "library-operation",
+        ),
+        ("unsupported type", "runtime-type"),
+        ("unsupported term", "runtime-expression"),
+        ("unreduced rational literal", "numeric-literal"),
+    ];
+    DIAGNOSTICS
+        .iter()
+        .find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind))
+}
+
+fn runtime_capability_block(problems: &str) -> Option<String> {
+    problems
+        .lines()
+        .find(|line| line.contains("IR") && capability_kind(line).is_some())
+        .map(|line| format!("blocked by runtime capability: {}", line.trim()))
+}
+
+#[derive(Serialize)]
+struct CapabilityIssue {
+    declaration: String,
+    law_id: Option<String>,
+    provision: Option<String>,
+    kind: Option<&'static str>,
+    diagnostic: String,
+}
+
+#[derive(Serialize)]
+struct BlockedCapability {
+    law_id: String,
+    article: String,
+    note: String,
+}
+
+#[derive(Serialize)]
+struct KnownLimit {
+    capability: &'static str,
+    detail: &'static str,
+}
+
+#[derive(Serialize)]
+struct CapabilityReport {
+    declarations: usize,
+    ir_errors: usize,
+    issues: Vec<CapabilityIssue>,
+    blocked_tasks: Vec<BlockedCapability>,
+    known_limits: Vec<KnownLimit>,
+    note: &'static str,
+}
+
+fn capability_report(export: &Export, state: &State) -> CapabilityReport {
+    let issues: Vec<CapabilityIssue> = export
+        .decls
+        .iter()
+        .filter_map(|d| {
+            let diagnostic = d.ir_error.as_ref()?;
+            let provision = d.provision.as_ref();
+            Some(CapabilityIssue {
+                declaration: d.name.clone(),
+                law_id: provision.map(|p| p.instrument.law_id.clone()),
+                provision: provision.map(|p| p.path()),
+                kind: capability_kind(diagnostic),
+                diagnostic: diagnostic.clone(),
+            })
+        })
+        .collect();
+    let blocked_tasks = state
+        .tasks
+        .iter()
+        .filter(|t| t.status == "blocked")
+        .map(|t| BlockedCapability {
+            law_id: t.law_id.clone(),
+            article: t.article.clone(),
+            note: t.note.clone(),
+        })
+        .collect();
+    let known_limits = [
+        ("recursion", "Cited and uncited recursion is supported (uncited recursive functions, library ones included, become helpers specialised to their instances and generic in type variables); a recursive helper used at an open instance (`[BEq α]` of a polymorphic rule) is blocked; evaluation stops after 20,000 nested calls natively, 1,000 in the browser."),
+        ("quantifiers", "Quantifiers need a bound: x ∈ xs, x < n, x ≤ n, o = some x, x = v, or a finite type (Bool, an enumeration); a quantifier over all naturals, integers or dates is blocked."),
+        ("inductive-indices", "Indices of inductive families are erased: values and evaluation are exact, but a form offers every constructor whatever the index."),
+        ("library-operations", "An unregistered library operation needs explicit, differentially tested semantics."),
+        ("source-modeling", "Tables (in articles and 別表, whose rows are citable) reach the model row by row; figures and forms (様式) e-Gov publishes only as images or PDF have no text, so a document's conformity to one is an input."),
+        ("calendar-periods", "Civil Code periods (民法 第百四十条〜第百四十三条), day/month/year arithmetic and holiday roll-forward are supported; time-of-day periods (hours) and holiday calendars as built-in data are not."),
+        ("collections", "Only lists are supported; arrays, sets, maps, strings and List.Nodup-style predicates over Pairwise are not."),
+    ]
+    .into_iter()
+    .map(|(capability, detail)| KnownLimit {
+        capability,
+        detail,
+    })
+    .collect();
+    CapabilityReport {
+        declarations: export.decls.len(),
+        ir_errors: issues.len(),
+        issues,
+        blocked_tasks,
+        known_limits,
+        note: "Observed failures and documented limits only; this is not a proof that every unencoded provision is supported.",
+    }
+}
+
+fn print_capability_report(report: &CapabilityReport) {
+    println!(
+        "{} declarations; {} IR errors; {} blocked tasks",
+        report.declarations,
+        report.ir_errors,
+        report.blocked_tasks.len()
+    );
+    for issue in &report.issues {
+        println!(
+            "IR {:<24} {} {}{}",
+            issue.kind.unwrap_or("unclassified"),
+            issue.law_id.as_deref().unwrap_or(""),
+            issue.declaration,
+            issue
+                .provision
+                .as_deref()
+                .map(|p| format!(" [{p}]"))
+                .unwrap_or_default()
+        );
+        println!("  {}", issue.diagnostic);
+    }
+    for task in &report.blocked_tasks {
+        println!("BLOCKED {} {} — {}", task.law_id, task.article, task.note);
+    }
+    println!("Known remaining limits (not exhaustive):");
+    for limit in &report.known_limits {
+        println!("- {}: {}", limit.capability, limit.detail);
+    }
+    println!("{}", report.note);
 }
 
 /// System blocks (cached: the guide, then the law's vocabulary) and the user
@@ -576,7 +746,13 @@ struct RunCtx<'a> {
     integrate_into: Option<PathBuf>,
 }
 
-async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum RunStatus {
+    Done,
+    Blocked,
+}
+
+async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
     let law = c.law_id.as_str();
     let module = module_name(article);
     let guide =
@@ -605,6 +781,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
         json!({"law_id": law, "article": article, "module": module, "system": system, "turns": []});
     let mut outcome = Err(anyhow!("no attempts"));
     let mut last_problems = String::new();
+    let mut capability_block = None;
     'ladder: for model in &ladder {
         task.model = model.clone();
         for attempt in 1..=ctx.models.attempts {
@@ -641,7 +818,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
             eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
             let diags = lake_build(&ctx.tree, &p)?;
             let problems = if diags.is_empty() {
-                post_checks(&ctx.tree, &p)?
+                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law)?
             } else {
                 diags
             };
@@ -655,6 +832,10 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
             );
             last_problems = problems.clone();
             uninstall(&ctx.tree, &p)?;
+            if let Some(blocked) = runtime_capability_block(&problems) {
+                capability_block = Some(blocked);
+                break 'ladder;
+            }
             messages.push(Message { role: "user".into(), content: json!(format!("The build reported:\n```\n{problems}\n```\nFix these and resend both complete blocks.")) });
         }
         if ladder.len() > 1 {
@@ -670,12 +851,13 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
         eprintln!("[{law} {article}] integrating into {}", main.display());
         let diags = lake_build(main, &p)?;
         let problems = if diags.is_empty() {
-            post_checks(main, &p)?
+            post_checks(main, &p, &ctx.cli.snapshots, law)?
         } else {
             diags
         };
         if !problems.is_empty() {
             uninstall(main, &p)?;
+            capability_block = runtime_capability_block(&problems);
             last_problems = format!("integration into the main tree failed:\n{problems}");
             outcome = Err(anyhow!("integration failed"));
         }
@@ -717,12 +899,18 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
             }
         }
         Err(e) => {
-            task.status = "failed".into();
-            task.note = if last_problems.is_empty() {
-                e.to_string()
+            if let Some(blocked) = &capability_block {
+                task.status = "blocked".into();
+                task.note = blocked.clone();
+                transcript["capability_block"] = json!(blocked);
             } else {
-                last_problems.lines().next().unwrap_or("").to_string()
-            };
+                task.status = "failed".into();
+                task.note = if last_problems.is_empty() {
+                    e.to_string()
+                } else {
+                    last_problems.lines().next().unwrap_or("").to_string()
+                };
+            }
         }
     }
     task.updated = now();
@@ -743,10 +931,13 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<()> {
         task.output_tokens,
         tpath.display()
     );
+    if capability_block.is_some() {
+        return Ok(RunStatus::Blocked);
+    }
     if task.status != "done" {
         bail!("task failed after {} attempts", task.attempts);
     }
-    Ok(())
+    Ok(RunStatus::Done)
 }
 
 fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
@@ -798,6 +989,15 @@ fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, Strin
     rows
 }
 
+fn should_run(task: Option<&Task>, retry_failed: bool, retry_blocked: bool) -> bool {
+    match task {
+        None => true,
+        Some(task) => {
+            (task.status == "failed" && retry_failed) || (task.status == "blocked" && retry_blocked)
+        }
+    }
+}
+
 /// A fresh copy of the main Lake tree (build cache included) for one worker.
 fn worker_tree(agents: &Path, main: &Path, i: usize) -> Result<PathBuf> {
     let dir = agents.join("work").join(i.to_string());
@@ -824,7 +1024,7 @@ fn main() -> Result<()> {
     };
     match &cli.cmd {
         Cmd::Plan { law, article } => {
-            let c = Corpus::load(&cli.data, law)?;
+            let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let rows = plan(&c, article);
             println!(
                 "{} articles with unencoded elements in {}",
@@ -835,8 +1035,21 @@ fn main() -> Result<()> {
                 println!("{none:>4}/{total:<4} {path:<14} {title}");
             }
         }
+        Cmd::Capabilities { json } => {
+            let export = Export::from_json(
+                &std::fs::read_to_string(&cli.corpus)
+                    .with_context(|| format!("reading {}", cli.corpus.display()))?,
+            )
+            .with_context(|| format!("reading {}", cli.corpus.display()))?;
+            let report = capability_report(&export, &load_state(&cli.agents));
+            if *json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                print_capability_report(&report);
+            }
+        }
         Cmd::Prompt { law, article } => {
-            let c = Corpus::load(&cli.data, law)?;
+            let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let guide =
                 std::fs::read_to_string(cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
             let (system, user) = task_prompt(&c, article, &module_name(article), &guide)?;
@@ -885,7 +1098,7 @@ fn main() -> Result<()> {
             models,
             fake_response,
         } => {
-            let c = Corpus::load(&cli.data, law)?;
+            let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let client = Client {
                 backend: backend(models, fake_response)?,
                 log: loga::Log::new_root(loga::INFO),
@@ -908,24 +1121,25 @@ fn main() -> Result<()> {
             article,
             limit,
             retry_failed,
+            retry_blocked,
             workers,
             models,
             fake_response,
         } => {
-            let c = Arc::new(Corpus::load(&cli.data, law)?);
+            let c = Arc::new(Corpus::load(&cli.corpus, &cli.snapshots, law)?);
             let state = load_state(&cli.agents);
             let todo: Vec<String> = plan(&c, article)
                 .into_iter()
                 .map(|(_, _, path, _)| path)
                 .filter(|path| {
-                    match state
-                        .tasks
-                        .iter()
-                        .find(|t| &t.law_id == law && &t.article == path)
-                    {
-                        None => true,
-                        Some(t) => t.status == "failed" && *retry_failed,
-                    }
+                    should_run(
+                        state
+                            .tasks
+                            .iter()
+                            .find(|t| &t.law_id == law && &t.article == path),
+                        *retry_failed,
+                        *retry_blocked,
+                    )
                 })
                 .take(limit.unwrap_or(usize::MAX))
                 .collect();
@@ -953,7 +1167,7 @@ fn main() -> Result<()> {
                     cli.clone(),
                     models.clone(),
                 );
-                handles.push(std::thread::spawn(move || -> (usize, usize) {
+                handles.push(std::thread::spawn(move || -> (usize, usize, usize) {
                     let (tree, integrate_into) = if workers == 1 {
                         (cli.lean.clone(), None)
                     } else {
@@ -961,7 +1175,7 @@ fn main() -> Result<()> {
                             Ok(t) => (t, Some(cli.lean.clone())),
                             Err(e) => {
                                 eprintln!("worker {w}: {e}");
-                                return (0, 0);
+                                return (0, 0, 0);
                             }
                         }
                     };
@@ -977,29 +1191,113 @@ fn main() -> Result<()> {
                         tree,
                         integrate_into,
                     };
-                    let (mut done, mut failed) = (0, 0);
+                    let (mut done, mut blocked, mut failed) = (0, 0, 0);
                     loop {
                         let next = queue.lock().unwrap().pop_front();
                         let Some(path) = next else { break };
                         match rt.block_on(run(&ctx, &c, &path)) {
-                            Ok(()) => done += 1,
+                            Ok(RunStatus::Done) => done += 1,
+                            Ok(RunStatus::Blocked) => blocked += 1,
                             Err(e) => {
                                 failed += 1;
                                 eprintln!("[{} {path}] {e}", c.law_id);
                             }
                         }
                     }
-                    (done, failed)
+                    (done, blocked, failed)
                 }));
             }
-            let (mut done, mut failed) = (0, 0);
+            let (mut done, mut blocked, mut failed) = (0, 0, 0);
             for h in handles {
-                let (d, f) = h.join().map_err(|_| anyhow!("worker panicked"))?;
+                let (d, b, f) = h.join().map_err(|_| anyhow!("worker panicked"))?;
                 done += d;
+                blocked += b;
                 failed += f;
             }
-            println!("queue finished: {done} done, {failed} failed");
+            println!("queue finished: {done} done, {blocked} blocked, {failed} failed");
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn unsupported_ir_is_a_capability_block() {
+        let problems = "error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String";
+        assert_eq!(
+            runtime_capability_block(problems).as_deref(),
+            Some("blocked by runtime capability: error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String")
+        );
+    }
+
+    #[test]
+    fn ordinary_encoding_errors_still_retry() {
+        for problems in [
+            "error: unknown identifier «税額»",
+            "`«税額»` does not compile to the IR: projection of non-structure Bad",
+            "interpreter disagrees with Lean on #vector",
+        ] {
+            assert_eq!(runtime_capability_block(problems), None);
+        }
+    }
+
+    #[test]
+    fn capability_report_includes_ir_and_recorded_task_failures() {
+        let export = Export {
+            decls: vec![horei_api::DeclExport {
+                name: "«法».«再帰»".into(),
+                module: "Law.L1.Art1".into(),
+                type_: "Nat".into(),
+                kind: "def".into(),
+                provision: None,
+                term: None,
+                applies: None,
+                doc: None,
+                deps: vec![],
+                ir: None,
+                ir_error: Some("recursive helper «法».«再帰» is outside the IR".into()),
+                range: None,
+                source: None,
+            }],
+            ..Default::default()
+        };
+        let state = State {
+            tasks: vec![Task {
+                law_id: "1".into(),
+                article: "1".into(),
+                status: "blocked".into(),
+                note: "recursive helper".into(),
+                ..Default::default()
+            }],
+        };
+        let report = capability_report(&export, &state);
+        assert_eq!(report.declarations, 1);
+        assert_eq!(report.ir_errors, 1);
+        assert_eq!(report.issues[0].kind, Some("recursion"));
+        assert_eq!(report.blocked_tasks.len(), 1);
+        assert!(!report.known_limits.is_empty());
+        assert!(serde_json::to_value(&report).unwrap()["note"]
+            .as_str()
+            .unwrap()
+            .contains("not a proof"));
+        assert_eq!(
+            capability_kind("unsupported match pattern Unit.unit"),
+            Some("pattern-matching")
+        );
+    }
+
+    #[test]
+    fn blocked_tasks_resume_only_when_requested() {
+        let task = Task {
+            status: "blocked".into(),
+            ..Default::default()
+        };
+        assert!(!should_run(Some(&task), false, false));
+        assert!(!should_run(Some(&task), true, false));
+        assert!(should_run(Some(&task), false, true));
+        assert!(should_run(None, false, false));
+    }
 }

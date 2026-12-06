@@ -1,0 +1,26 @@
+[package]
+name = "horei-site"
+description = "Generates the explorer's data from the corpus and statute snapshots, and publishes it as immutable versions behind a manifest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "horei-site"
+path = "src/main.rs"
+
+[dependencies]
+horei-api = { path = "../api" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { version = "4", features = ["derive", "env"] }
+roxmltree = "0.21"
+tokio = { version = "1", features = ["rt", "fs", "macros"] }
+htwrap = "0.18"
+loga = "0.5"
+http = "1"
+http-body-util = "0.1"
+bytes = "1"
+percent-encoding = "2"
+sha2 = "0.11"

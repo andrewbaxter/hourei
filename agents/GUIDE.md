@@ -37,16 +37,22 @@ Rules:
   `@[provision "<article>/<paragraph>/<item>/<subitem>…"]` using e-Gov `Num`
   values exactly as given in the task (`52_61_5/1/1/3`). Cite the narrowest
   element that the declaration implements. A declaration with no citation is
-  rejected.
+  rejected. Appendices are cited by their title (`別表第一`), a 別表's rows by
+  number as shown in the task (`別表第一/3`; the heading row is 1).
 - **Names.** Statute content is Japanese in «guillemets»: `«登録申請者»`,
   `«第一号該当»`. Field names, binders and hypothesis names too. Library names
   (`Date`, `unless'`, `notYetElapsedYears`) are English. Never invent English
   names for statutory concepts.
 - **Facts are structures of plain data.** Model the facts a decision needs as a
-  `structure` with `Bool`, `Nat`, `Date`, `Option _`, `List _` and enumeration
-  fields, each with a docstring quoting the statutory language it stands for.
-  Enumerations are `inductive` with argument-less constructors. No functions in
-  fields, no `String`, no `Prop` fields.
+  `structure` with `Bool`, `Nat`, `Int`, `Rat`, `Date`, `Option _`, `List _`,
+  pairs `α × β` and inductive fields, each with a docstring quoting the
+  statutory language it stands for. Inductive constructors may carry plain-data
+  arguments; put mutually exclusive alternatives in one inductive. Structures
+  and inductives may take type parameters (`structure «組» (α β : Type)`). No
+  functions in fields, no `String`, no `Prop` fields (a proof field stating an
+  invariant is allowed but never asked). Indices of an indexed family are
+  erased from the forms, which then offer every constructor; prefer a
+  parameter or a plain field.
 - **Fields are leaves.** A field is a question put to a person, and their
   answers are kept and reused across rules, so every field must be a fact
   that nothing encoded decides and that no other field decides:
@@ -65,20 +71,62 @@ Rules:
     their own structure (`«法人としての事実»`, `«個人としての事実»`) and guard
     every use with the case (`«民法».«法人» x.«人» ∧ …`). They are then neither
     asked nor able to change the result when the case does not apply. Do not
-    use `Option` for "does not apply": `none` would silently pass.
-- **Rules are `Prop`-valued `def`s** over those structures, built only from
-  `∧ ∨ ¬ →`, `∃ x ∈ list, …`, `∀ x ∈ list, …`, `=`, `<`, `≤`, field access,
-  `unless'`, `notYetElapsedYears`, `withinDaysBefore`, `Option.toList` and
-  calls to other cited definitions. Nothing else compiles to the IR; the
-  linter tells you when you stray.
+    use `Option.none` as a false predicate. A value calculation may return
+    `none` when the encoded provision defines a known absent/N/A result.
+- **Definitions may return propositions or plain values.** Build them from
+  `∧ ∨ ¬ →`, `if` (also `if h : …`), `=`, `≠`, `<`, `≤`, `==`/`!=` on types
+  with `deriving DecidableEq` (never `deriving BEq` alone: a non-lawful `==` is
+  rejected), `Nat`/`Int`/`Rat` `+ - * / %`, natural-number exponentiation,
+  `min`, `max`, negation, field access, and calls to other cited definitions.
+  Proofs (`h` in `if h : …`, `match h : …`, `xs[i]'h`, `∀ h : p, q`) are
+  erased; using one as data is rejected.
+  **Quantifiers** need a bound the interpreter can enumerate: `∀ x ∈ xs, …`
+  and `∃ x ∈ xs, …`; `∀ i < n, …`/`∃ i, i ≤ n ∧ …` over naturals;
+  `∀ v, o = some v → …`/`∃ v, o = some v ∧ …` over an option; `∃ x, x = v ∧ …`;
+  or a finite type (`∀ b : Bool`, `∀ k : «区分»` over an enumeration whose
+  constructors carry no data; core Lean has no `Fintype`, so give its
+  `Decidable` instance with `decidable_of_iff` over the listed constructors).
+  A quantifier over all naturals, integers or dates is a capability error.
+  **Lists:** membership `x ∈ [a, b]` and `x ∈ xs` (the natural reading of
+  「次の各号のいずれかに該当する」 over an enumeration), `map`, `filter`,
+  `foldl`, `foldr`, `sum`, `length`, `isEmpty`, `any`, `all`, `contains`,
+  `count`, `countP`, `find?`, `head?`, `getLast?`, `max?`, `min?`, `++`,
+  `xs[i]?`, `xs[i]'h`, `reverse`, `take`, `drop`, `takeWhile`, `zip`,
+  `lookup`, `filterMap`, `flatMap`, `replicate`, `eraseDups`, `mergeSort`,
+  `List.range`, `List.range'` and other library functions defined by
+  recursion. **Options:** `map`, `bind`, `getD`, `toList`, `isSome`, `isNone`,
+  `any`, `all`. Only lists are supported as collections (no `Array`, sets,
+  maps or strings).
+  **Functions** may be passed as lambdas, cited definitions or partial
+  applications (`«二度適用» («件数を足す» x) 1`), and a cited definition may
+  take a function parameter (it is then called by other rules, never asked
+  in a form).
+  **Matches** are ordered (the first matching arm wins, as in Lean) on one or
+  more values, with nested constructor, structure (`⟨a, _⟩`), pair, numeric
+  literal and `n + 1` patterns, wildcards, `x@p` and `match h : e with`.
+  **Recursion:** cited direct and mutual recursion compile through Lean's
+  equational lemmas; an uncited recursive helper (yours or the library's) is
+  compiled the same way, specialised to the instances it is used at (it may
+  stay generic in a type variable, but not in an instance such as `[BEq α]`). Evaluation stops after 20,000 nested
+  calls (1,000 in the browser); prefer folds for very long lists.
+  Speculative recursion on an unknown input stops conservatively at a
+  repeated call instead of looping. Dates and periods: see **Dates, periods,
+  duties and sanctions** below. Never use `Float`.
+- **Numbers are exact and arbitrary precision.** Natural subtraction truncates at
+  zero. Signed `/` and `%` use Lean's Euclidean convention. Rational division by
+  zero is zero. Use exact decimal syntax (`0.05`), fractions, casts,
+  `Rat.floor`, `Rat.ceil`, `Rat.abs`, `mkRat`, `Rat.divInt`, `Int.toNat` and
+  `Int.natAbs` as appropriate. Encode every statutory rounding rule explicitly;
+  do not assume a display or currency convention. Nothing outside the supported
+  fragment compiles to the IR; the build rejects a cited declaration that strays.
 - **Every `Prop` definition gets a `Decidable` instance** right after it:
   `instance (x : «T») : Decidable («P» x) := by unfold «P»; infer_instance`.
 - **Terms.** On the definition that introduces a statutory term add
   `@[term "<日本語>" en "<English>"]`. Add `status "open"` when the statute
   leaves the meaning to judgment (「適切」「相当」「必要と認められる」) and
   `status "delegated"` when another instrument defines it (「内閣府令で定める」
-  「政令で定める」). Both stay a Bool input on the facts structure with a docstring
-  saying which instrument will refine it. Never resolve them yourself.
+  「政令で定める」). Both stay plain-data inputs of the appropriate type with a
+  docstring saying which instrument will refine them. Never resolve them yourself.
 - **A term nothing encoded decides is a definition over one input.** For a
   delegated term, write the cited definition that reads the input and nothing
   else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
@@ -92,20 +140,98 @@ Rules:
   placeholders over an input until that instrument is encoded. If the term you
   need has no placeholder yet, do not add a field for it: say so in the module
   header and stop, so the placeholder is added once, in the right module.
-- **Conditions first.** In `A ∧ B` and `A → B` put the condition that decides
-  whether the rest applies (「法人である場合において」) on the left. The forms
-  ask `A` first and ask for `B`'s facts only if `A` leaves the matter open.
+- **Conditions first.** In `A ∧ B`, `A → B` and `if A then … else …` put the
+  condition that decides whether the rest applies (「法人である場合において」)
+  first. The forms ask `A` before facts used only in the guarded calculation.
 - **Mirror the statute's structure.** One definition per 号/イロハ where that is
   how the text is organised; a 項 that lists alternatives becomes a disjunction
   of the item definitions. Keep the docstring of each definition a faithful
   paraphrase of the provision, in Japanese.
-- **Scope.** Encode substantive conditions (who may, who must, what disqualifies).
-  Do not encode procedural duties of the authority (notify within N days,
-  publish, keep a register) or penalties; say in the module header that they are
-  left out so the coverage report shows them as not encoded.
+- **Scope.** Encode the whole assigned article: substantive conditions, amounts,
+  procedural duties (including duties of authorities), and penalties, using the
+  vocabulary in **Dates, periods, duties and sanctions**. Do not
+  silently omit a part because it is procedural or monetary. If the available
+  types or operations cannot represent it faithfully, leave that diagnostic in
+  the build; the runner records a resumable capability block instead of accepting
+  an approximation.
+- **準用 (applying other provisions).** When a provision says 「第X条の規定は、
+  Yについて準用する。この場合において、「A」とあるのは「B」と読み替える」:
+  - Use the applied provision's existing definitions; do not copy their text
+    into new definitions. If they are not encoded yet, say so in the module
+    header and stop at the 準用 provision rather than encoding them here.
+  - Write one cited definition per applied provision, citing the 準用 provision
+    with `provision` and naming the applied one with `applies`:
+    `@[provision "52_2_10/1", applies "52_45/5" reading "所属銀行の業務" "外国銀行代理業務"]`.
+    List every 読み替え the text states, in order. Across laws, prefix the
+    法令ID: `applies "335AC0000000025:209_4/3"`.
+  - Its body calls the applied definition with Y's facts. When Y's facts have a
+    different structure from the original subject's, build the original
+    structure from Y's facts in that body (a structure literal with each field
+    read from Y), so the applied rule runs unchanged.
+  - When a 読み替え changes a number or a condition the applied definition
+    hard-codes, the applied definition cannot simply be called: write the
+    applied rule over the substituted wording, still citing it with `applies`,
+    and keep it next to the 準用 provision.
+  - 「必要な技術的読替えは、政令で定める」 is a delegated term: a `status
+    "delegated"` placeholder, like any other delegation.
+- **Tables, figures and forms.** A table in the task text is shown row by row,
+  cells separated by ` ｜ ` (a cell spanning several rows is repeated in each).
+  Encode a table's content as data or as one definition per row, citing the
+  rows of a 別表. A figure or form (様式) e-Gov publishes only as an image or
+  PDF is shown as `［図・様式：本文データなし…］`: its content is not
+  available, so whether a document follows the form is a `Bool` input whose
+  docstring names the form; never guess its content.
 - **Do not edit other modules.** If you need a fact that an existing structure
   lacks, define a new structure in your module and say so in the header.
 - **No `sorry`, no `native_decide`, no `axiom`, no `unsafe`, no `partial`.**
+
+## Dates, periods, duties and sanctions
+
+Periods follow the Civil Code (民法 第百四十条〜第百四十三条) unless the statute
+says otherwise: the first day is not counted when the event happens during the
+day, months and years run by the calendar, and a period ends the day before the
+応当日 (or on the last day of a month that has none).
+
+- `Date.addDays`, `Date.subDays`, `Date.addMonths`, `Date.addYears` (both clamp
+  to the month's last day), `Date.daysInMonth`, `Date.valid`, `Date.weekday`
+  (0 Sunday … 6 Saturday), `Date.ordinal` (day number, for differences).
+- `Period`: `.days n`, `.weeks n`, `.months n`, `.years n` (「三月」 is
+  `.months 3`, 「六月以内の期間」 is a cited `def … : Period := .months 6`).
+- `Period.lastDay event p`: the last day of 「eventから p」 (first day not counted).
+  `Period.endFrom first p` when the period starts at midnight on `first`
+  (「施行の日から」 and the like, where the first day counts).
+- `withinPeriod event p asOf`: 「eventから p 以内」 on `asOf`, both ends included.
+  `notYetElapsedYears event n asOf`: 「eventから n 年を経過しない」.
+  `withinDaysBefore`: 「dから n 日以内に ref」.
+- `Date.rollForward d holidays weekendsClosed`: the first open day on or after
+  `d`. Use it only where the statute (or 民法 第百四十二条, or
+  行政機関の休日に関する法律 第二条 for filings with an authority) moves a
+  deadline off a holiday; the holiday list is an input on the facts structure.
+
+**Duties** (「…しなければならない」) are cited definitions from the facts to
+`Option Deadline`: `none` when the duty does not arise, `some d` when it does.
+Who owes it, to whom and what act it requires are in the citation, `@[term]`
+and docstring. Deadlines:
+
+- `Deadline.within event p` — 「…の日から三十日以内に」 (`.days 30`);
+  `.onOrBefore date` for a fixed last day.
+- `.inAdvanceOf event` — 「あらかじめ」.
+- `.withoutDelay` 「遅滞なく」, `.promptly` 「速やかに」, `.immediately` 「直ちに」 —
+  open-textured: whether they were met is a `Bool` input with a docstring
+  saying so, never computed.
+
+Whether a duty was met is a separate cited `Prop`, typically
+`∀ d ∈ («届出義務» x).toList, ∃ f ∈ x.«届出日».toList, d.metBy f x.«遅滞なく届け出た» = true`.
+
+**Sanctions.** A penal provision (罰則) is a cited `Prop` saying the offence is
+made out, and a cited definition returning the `Sanction` it carries:
+`.criminal (imprisonmentMaxMonths) (fineMaxYen) (cumulative)` with months
+(三年 = 36), yen, and `cumulative := true` for 「又はこれを併科する」, or
+`.administrativeFine maxYen` for 過料. 「三年以下の拘禁刑若しくは三百万円以下の罰金に処し、
+又はこれを併科する」 (銀行法 第六十一条) is `.criminal (some 36) (some 3000000) true`.
+Corporate liability (両罰規定, 銀行法 第六十四条第一項: 「その行為者を罰するほか、
+その法人に対して…罰金刑を科する」) is its own cited definition returning the
+sanction on the corporation.
 
 ## The tests
 
@@ -123,10 +249,11 @@ example : ¬ «登録拒否事由» ⟨2026, 12, 4⟩ «…» := by decide
 #vector «登録拒否事由» ⟨2026, 12, 4⟩ «…»
 ```
 
-Rules: at least one positive and one negative case per top-level rule; one
+Rules: at least one positive and one negative case per top-level predicate; one
 case per 号 showing that it alone triggers the rule; boundary cases for every
-period (the day the period ends and the day after). Cases must be fully
-determined literals (no free variables), so `decide` can run them.
+period and amount (the period's last day and the day after, month ends,
+29 February). Use `#vector` for calculated values and N/A cases too. Cases
+must be fully determined literals (no free variables) so Lean can reduce them.
 
 ## When the law changes
 
@@ -191,6 +318,19 @@ end_amendment
 
 `lean/Fixture` is a made-up statute with two amendments and three bills, kept
 as a working example and as the test of this machinery.
+
+## Capability blocks
+
+`horei-agents capabilities` reports declarations without IR, tasks already
+blocked by missing runtime support, and the documented remaining limits. Add
+`--json` for automation. This inventory is not a pre-translation proof for
+unencoded provisions: previously unseen constructs can still block.
+
+A capability diagnostic is not an invitation to simplify the law. Stop with the
+diagnostic intact. The runner stops the model ladder, records a resumable
+`blocked` task and skips it on later queues. After the IR or legal model gains
+the required capability, `queue --retry-blocked` resumes it. Ordinary encoding
+errors still go back to the model normally.
 
 ## Style
 

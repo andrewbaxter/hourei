@@ -601,7 +601,8 @@ private def intercept : CommandElab := fun stx => do
   elabAndRecord stx
 
 @[command_elab Lean.Parser.Command.declaration] def interceptDeclaration : CommandElab := intercept
-@[command_elab Horei.vectorCmd] def interceptVector : CommandElab := fun stx => do
+@[command_elab Lean.Parser.Command.mutual] def interceptMutual : CommandElab := intercept
+@[command_elab Horei.vectorCmd] unsafe def interceptVector : CommandElab := fun stx => do
   if (← getScope).opts.getBool rawOption || (← getEnv).mainModule.getRoot == `Horei then elabVector stx
   else elabAndRecord stx
 

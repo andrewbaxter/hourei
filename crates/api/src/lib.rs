@@ -9,6 +9,42 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+mod number;
+pub use number::{Int, Nat, Rat};
+
+/// The version of the export format (IR included) this crate reads; Lean's
+/// `Horei.IR.version` writes it. Bump both together whenever the export gains
+/// something an older reader cannot handle (a new expression, pattern or type
+/// form, a new required field). A reader refuses a newer export with
+/// [`ExportError::Version`] instead of misreading it; older exports stay
+/// readable.
+pub const IR_VERSION: u32 = 2;
+
+/// The version of the explorer's data format besides the export: the law
+/// trees, indexes and views `horei-site generate` writes. Bump it whenever
+/// that output changes in a way an older explorer cannot render (a field it
+/// needs renamed or removed, a different file layout); additions an older
+/// explorer ignores need no bump. Published content records it, and the site
+/// refuses a newer one, as with [`IR_VERSION`].
+pub const SITE_VERSION: u32 = 1;
+
+/// Exports written before the version was recorded.
+fn first_ir_version() -> u32 {
+    1
+}
+
+/// Why an export could not be read.
+#[derive(Debug, thiserror::Error)]
+pub enum ExportError {
+    #[error("not a corpus export of this format: {0}")]
+    Json(#[from] serde_json::Error),
+    #[error(
+        "the corpus uses IR version {found}, but this program reads up to version {supported}; \
+         it must be rebuilt against the hourei that wrote the corpus"
+    )]
+    Version { found: u32, supported: u32 },
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SourceKind {
@@ -82,17 +118,108 @@ pub struct Term {
     pub status: TermStatus,
 }
 
+/// `Horei.Application`: a provision applied (準用) with substituted wording.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Application {
+    /// 法令ID of the applied provision.
+    pub law_id: String,
+    /// The applied provision's path (`"52_45/5"`).
+    pub path: String,
+    /// Each 「A」とあるのは「B」と読み替える, as `(A, B)`.
+    #[serde(default)]
+    pub readings: Vec<(String, String)>,
+}
+
 /// Types of the IR (`Horei.IR.Ty`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Ty {
     Bool,
     Nat,
+    Int,
+    Rat,
     Date,
     Prop,
-    Option { elem: Box<Ty> },
-    List { elem: Box<Ty> },
-    Named { name: String },
+    Option {
+        elem: Box<Ty>,
+    },
+    List {
+        elem: Box<Ty>,
+    },
+    /// A structure or inductive, applied to its type parameters.
+    Named {
+        name: String,
+        #[serde(default)]
+        args: Vec<Ty>,
+    },
+    /// A type parameter of the enclosing declaration.
+    Var {
+        name: String,
+    },
+    /// A function (closures passed to helpers and higher-order rules).
+    Fn {
+        params: Vec<Ty>,
+        ret: Box<Ty>,
+    },
+}
+
+impl Ty {
+    /// Replace type parameters by the types given for them.
+    pub fn subst(&self, params: &[String], args: &[Ty]) -> Ty {
+        match self {
+            Ty::Var { name } => params
+                .iter()
+                .position(|p| p == name)
+                .and_then(|i| args.get(i))
+                .cloned()
+                .unwrap_or_else(|| self.clone()),
+            Ty::Option { elem } => Ty::Option {
+                elem: Box::new(elem.subst(params, args)),
+            },
+            Ty::List { elem } => Ty::List {
+                elem: Box::new(elem.subst(params, args)),
+            },
+            Ty::Named { name, args: inner } => Ty::Named {
+                name: name.clone(),
+                args: inner.iter().map(|t| t.subst(params, args)).collect(),
+            },
+            Ty::Fn { params: ps, ret } => Ty::Fn {
+                params: ps.iter().map(|t| t.subst(params, args)).collect(),
+                ret: Box::new(ret.subst(params, args)),
+            },
+            _ => self.clone(),
+        }
+    }
+}
+
+/// Patterns of the IR (`Horei.IR.Pattern`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Pattern {
+    Any,
+    Bind {
+        name: String,
+    },
+    Ctor {
+        name: String,
+        fields: Vec<Pattern>,
+    },
+    Nat {
+        value: Nat,
+    },
+    Int {
+        value: Int,
+    },
+    Rat {
+        numerator: Int,
+        denominator: Nat,
+    },
+    /// `name@pattern`: bind the whole value and match it.
+    Alias {
+        name: String,
+        pattern: Box<Pattern>,
+    },
 }
 
 /// Expressions of the IR (`Horei.IR.Expr`).
@@ -106,7 +233,14 @@ pub enum Expr {
         value: bool,
     },
     NatLit {
-        value: u64,
+        value: Nat,
+    },
+    IntLit {
+        value: Int,
+    },
+    RatLit {
+        numerator: Int,
+        denominator: Nat,
     },
     Date {
         year: u64,
@@ -117,6 +251,13 @@ pub enum Expr {
         target: Box<Expr>,
         field: String,
     },
+    Ite {
+        condition: Box<Expr>,
+        #[serde(rename = "thenBranch")]
+        then_branch: Box<Expr>,
+        #[serde(rename = "elseBranch")]
+        else_branch: Box<Expr>,
+    },
     And {
         left: Box<Expr>,
         right: Box<Expr>,
@@ -126,6 +267,9 @@ pub enum Expr {
         right: Box<Expr>,
     },
     Not {
+        operand: Box<Expr>,
+    },
+    Neg {
         operand: Box<Expr>,
     },
     Implies {
@@ -148,6 +292,38 @@ pub enum Expr {
         left: Box<Expr>,
         right: Box<Expr>,
     },
+    Add {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Sub {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Mul {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Div {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Mod {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Pow {
+        base: Box<Expr>,
+        exponent: Box<Expr>,
+    },
+    Min {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    Max {
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
     Call {
         #[serde(rename = "fn")]
         fn_: String,
@@ -163,9 +339,37 @@ pub enum Expr {
         over: Box<Expr>,
         body: Box<Expr>,
     },
+    Map {
+        var: String,
+        over: Box<Expr>,
+        body: Box<Expr>,
+    },
+    Filter {
+        var: String,
+        over: Box<Expr>,
+        body: Box<Expr>,
+    },
+    Fold {
+        acc: String,
+        var: String,
+        init: Box<Expr>,
+        over: Box<Expr>,
+        body: Box<Expr>,
+    },
+    OptionBind {
+        var: String,
+        value: Box<Expr>,
+        body: Box<Expr>,
+    },
+    Cases {
+        targets: Vec<Expr>,
+        arms: Vec<(Vec<Pattern>, Expr)>,
+    },
     Ctor {
         ty: String,
         name: String,
+        #[serde(default)]
+        args: Vec<Expr>,
     },
     None,
     Some {
@@ -174,9 +378,24 @@ pub enum Expr {
     List {
         elems: Vec<Expr>,
     },
+    Cons {
+        head: Box<Expr>,
+        tail: Box<Expr>,
+    },
     Record {
         ty: String,
         fields: Vec<(String, Expr)>,
+    },
+    /// `fun params => body`, a closure over the variables in scope.
+    Lam {
+        params: Vec<String>,
+        body: Box<Expr>,
+    },
+    /// Application of a closure.
+    App {
+        #[serde(rename = "fn")]
+        fn_: Box<Expr>,
+        args: Vec<Expr>,
     },
 }
 
@@ -199,16 +418,24 @@ pub struct Ctor {
     pub name: String,
     #[serde(default)]
     pub doc: Option<String>,
+    #[serde(default)]
+    pub fields: Vec<Param>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Decl {
+    /// `params` are the type parameters that field types refer to as
+    /// [`Ty::Var`].
     Structure {
         fields: Vec<Field>,
+        #[serde(default)]
+        params: Vec<String>,
     },
     Enum {
         ctors: Vec<Ctor>,
+        #[serde(default)]
+        params: Vec<String>,
     },
     Function {
         params: Vec<Param>,
@@ -226,6 +453,9 @@ pub struct DeclExport {
     pub provision: Option<Provision>,
     #[serde(default)]
     pub term: Option<Term>,
+    /// 準用: the provision this declaration applies, with its 読み替え.
+    #[serde(default)]
+    pub applies: Option<Application>,
     #[serde(rename = "type")]
     pub type_: String,
     #[serde(default)]
@@ -248,7 +478,7 @@ pub struct Vector {
     #[serde(rename = "fn")]
     pub fn_: String,
     pub args: Vec<Expr>,
-    pub expected: bool,
+    pub expected: Expr,
     #[serde(default)]
     pub source: String,
 }
@@ -321,8 +551,11 @@ pub enum Selection<'a> {
     NotBuilt,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Export {
+    /// The format version (see [`IR_VERSION`]).
+    #[serde(rename = "irVersion", default = "first_ir_version")]
+    pub ir_version: u32,
     #[serde(default)]
     pub instruments: Vec<Instrument>,
     #[serde(default)]
@@ -337,9 +570,37 @@ pub struct Export {
     pub conflicts: Vec<Conflict>,
 }
 
+impl Default for Export {
+    fn default() -> Self {
+        Export {
+            ir_version: IR_VERSION,
+            instruments: Vec::new(),
+            decls: Vec::new(),
+            vectors: Vec::new(),
+            views: Vec::new(),
+            conflicts: Vec::new(),
+        }
+    }
+}
+
 impl Export {
-    pub fn from_json(s: &str) -> serde_json::Result<Self> {
-        serde_json::from_str(s)
+    /// Read an export, refusing one written in a newer format than this
+    /// program knows.
+    pub fn from_json(s: &str) -> Result<Self, ExportError> {
+        #[derive(Deserialize)]
+        struct Version {
+            #[serde(rename = "irVersion", default = "first_ir_version")]
+            ir_version: u32,
+        }
+        // The version first: a newer export may not parse as this format.
+        let Version { ir_version } = serde_json::from_str(s)?;
+        if ir_version > IR_VERSION {
+            return Err(ExportError::Version {
+                found: ir_version,
+                supported: IR_VERSION,
+            });
+        }
+        Ok(serde_json::from_str(s)?)
     }
 
     pub fn decl(&self, name: &str) -> Option<&DeclExport> {
@@ -428,6 +689,7 @@ impl Export {
             }
         }
         Some(Export {
+            ir_version: self.ir_version,
             instruments: view.instruments.clone(),
             decls,
             vectors: view.vectors.clone(),
@@ -445,17 +707,139 @@ pub struct Date {
     pub day: u64,
 }
 
+/// `Horei.Date.isLeapYear`
+pub fn is_leap_year(year: u64) -> bool {
+    year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400))
+}
+
+/// `Horei.Date.daysInMonth`: 0 for a month outside 1–12.
+pub fn days_in_month(year: u64, month: u64) -> u64 {
+    match month {
+        2 if is_leap_year(year) => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        1..=12 => 31,
+        _ => 0,
+    }
+}
+
+/// `Horei.Date.daysBeforeMonth`
+fn days_before_month(year: u64, month: u64) -> u128 {
+    let ordinary = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let index = month.saturating_sub(1) as usize;
+    ordinary.get(index).copied().unwrap_or(0) as u128 + u128::from(month > 2 && is_leap_year(year))
+}
+
 impl Date {
     /// `Horei.Date.key`
     pub fn key(self) -> u64 {
         self.year * 10000 + self.month * 100 + self.day
     }
+    /// `Horei.Date.ordinal`
+    pub fn ordinal(self) -> u128 {
+        let y = self.year.saturating_sub(1) as u128;
+        let days_before_year = y * 365 + y / 4 - y / 100 + y / 400;
+        days_before_year + days_before_month(self.year, self.month) + self.day as u128
+    }
+    /// `Horei.Date.ofOrdinal`
+    pub fn from_ordinal(n: u128) -> Date {
+        let days = n.saturating_sub(1);
+        let c400 = days / 146097;
+        let r = days % 146097;
+        let c100 = (r / 36524).min(3);
+        let r = r - c100 * 36524;
+        let c4 = r / 1461;
+        let r = r % 1461;
+        let c1 = (r / 365).min(3);
+        let day_of_year = r - c1 * 365;
+        let year = (400 * c400 + 100 * c100 + 4 * c4 + c1 + 1) as u64;
+        let month = (2..=12)
+            .filter(|&m| days_before_month(year, m) <= day_of_year)
+            .count() as u64
+            + 1;
+        Date {
+            year,
+            month,
+            day: (day_of_year - days_before_month(year, month) + 1) as u64,
+        }
+    }
+    /// `Horei.Date.valid`
+    pub fn valid(self) -> bool {
+        self.year >= 1 && self.day >= 1 && self.day <= days_in_month(self.year, self.month)
+    }
+    /// `Horei.Date.addDays`
+    pub fn add_days(self, n: u128) -> Date {
+        Date::from_ordinal(self.ordinal() + n)
+    }
+    /// `Horei.Date.subDays`
+    pub fn sub_days(self, n: u128) -> Date {
+        Date::from_ordinal(self.ordinal().saturating_sub(n))
+    }
+    /// `Horei.Date.addMonths`: the same day, or the month's last day.
+    pub fn add_months(self, n: u64) -> Date {
+        let total = self.month.saturating_sub(1) + n;
+        let year = self.year + total / 12;
+        let month = total % 12 + 1;
+        Date {
+            year,
+            month,
+            day: self.day.min(days_in_month(year, month)),
+        }
+    }
     /// `Horei.Date.addYears`
     pub fn add_years(self, n: u64) -> Date {
-        Date {
-            year: self.year + n,
-            ..self
+        self.add_months(12 * n)
+    }
+    /// `Horei.Date.weekday`: 0 Sunday … 6 Saturday.
+    pub fn weekday(self) -> u64 {
+        (self.ordinal() % 7) as u64
+    }
+    /// `Horei.Date.rollForward`
+    pub fn roll_forward(self, holidays: &[Date], weekends_closed: bool) -> Date {
+        let closed =
+            |d: Date| holidays.contains(&d) || (weekends_closed && matches!(d.weekday(), 0 | 6));
+        let mut d = self;
+        for _ in 0..2 * holidays.len() + 3 {
+            if !closed(d) {
+                break;
+            }
+            d = d.add_days(1);
         }
+        d
+    }
+}
+
+/// `Horei.Period`
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Period {
+    Days(u128),
+    Weeks(u128),
+    Months(u64),
+    Years(u64),
+}
+
+impl Period {
+    /// `Horei.Period.endFrom`: the last day of the period whose first counted
+    /// day is `first`.
+    pub fn end_from(self, first: Date) -> Date {
+        let by_months = |n: u64| {
+            let target = first.add_months(n);
+            if first.day <= days_in_month(target.year, target.month) {
+                target.sub_days(1)
+            } else {
+                target
+            }
+        };
+        match self {
+            Period::Days(n) => first.add_days(n).sub_days(1),
+            Period::Weeks(n) => first.add_days(7 * n).sub_days(1),
+            Period::Months(n) => by_months(n),
+            Period::Years(n) => by_months(12 * n),
+        }
+    }
+    /// `Horei.Period.lastDay`: counted from an event during `event`'s day.
+    pub fn last_day(self, event: Date) -> Date {
+        self.end_from(event.add_days(1))
     }
 }
 
@@ -467,7 +851,9 @@ impl Date {
 pub enum Value {
     Unknown,
     Bool(bool),
-    Nat(u64),
+    Nat(Nat),
+    Int(Int),
+    Rat(Rat),
     Date(Date),
     None,
     Some(Box<Value>),
@@ -475,6 +861,8 @@ pub enum Value {
     Ctor {
         ty: String,
         name: String,
+        #[serde(default)]
+        args: Vec<Value>,
     },
     Record {
         ty: String,
@@ -581,11 +969,26 @@ impl std::fmt::Display for InputPath {
 pub enum FieldKind {
     Bool,
     Nat,
+    Int,
+    Rat,
     Date,
-    Enum { ty: String, ctors: Vec<Ctor> },
-    Option { inner: Box<FormField> },
-    List { elem: Box<FormField> },
-    Record { ty: String, fields: Vec<FormField> },
+    /// `ctors` have their field types instantiated with `args`.
+    Enum {
+        ty: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        args: Vec<Ty>,
+        ctors: Vec<Ctor>,
+    },
+    Option {
+        inner: Box<FormField>,
+    },
+    List {
+        elem: Box<FormField>,
+    },
+    Record {
+        ty: String,
+        fields: Vec<FormField>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -654,4 +1057,64 @@ pub struct Evaluation {
     pub next: Vec<InputPath>,
     /// Rules (annotated constants) consulted along the way, for citation.
     pub consulted: Vec<String>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Every valid date from year 1 to 2800 (seven 400-year cycles): day
+    /// numbers are consecutive, `from_ordinal` inverts `ordinal`, adding a
+    /// day steps to the next valid date, and weekdays cycle.
+    #[test]
+    fn calendar_round_trips() {
+        let mut expected = 1u128;
+        for year in 1..=2800 {
+            for month in 1..=12 {
+                for day in 1..=days_in_month(year, month) {
+                    let d = Date { year, month, day };
+                    assert!(d.valid());
+                    assert_eq!(d.ordinal(), expected, "{d:?}");
+                    assert_eq!(Date::from_ordinal(expected), d);
+                    assert_eq!(d.weekday() as u128, expected % 7);
+                    if expected > 1 {
+                        assert_eq!(d.sub_days(1).add_days(1), d);
+                    }
+                    expected += 1;
+                }
+            }
+        }
+        assert!(!Date {
+            year: 2023,
+            month: 2,
+            day: 29
+        }
+        .valid());
+        assert!(!Date {
+            year: 2024,
+            month: 0,
+            day: 1
+        }
+        .valid());
+    }
+
+    #[test]
+    fn civil_code_periods() {
+        let d = |year, month, day| Date { year, month, day };
+        // 民法 第百四十条・第百四十三条: from an event on 31 January, one month
+        // runs from 1 February and ends the day before 1 March.
+        assert_eq!(Period::Months(1).last_day(d(2026, 1, 31)), d(2026, 2, 28));
+        // No 応当日 (31 February): the last day of February.
+        assert_eq!(Period::Months(1).last_day(d(2026, 1, 30)), d(2026, 2, 28));
+        assert_eq!(Period::Years(5).last_day(d(2021, 12, 4)), d(2026, 12, 4));
+        assert_eq!(Period::Years(1).last_day(d(2024, 2, 29)), d(2025, 2, 28));
+        assert_eq!(Period::Days(30).last_day(d(2026, 1, 1)), d(2026, 1, 31));
+        assert_eq!(Period::Months(1).end_from(d(2026, 4, 1)), d(2026, 4, 30));
+        // Saturday 5 December 2026 rolls to Monday 7 December, or past it.
+        assert_eq!(d(2026, 12, 5).roll_forward(&[], true), d(2026, 12, 7));
+        assert_eq!(
+            d(2026, 12, 5).roll_forward(&[d(2026, 12, 7)], true),
+            d(2026, 12, 8)
+        );
+    }
 }

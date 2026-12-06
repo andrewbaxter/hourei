@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/api", "crates/eval", "crates/agents"]
+members = ["crates/api", "crates/eval", "crates/agents", "crates/site"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,3 +12,6 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 anyhow = "1"
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"

@@ -26,6 +26,8 @@ structure DeclExport where
   module : String
   provision : Option Provision
   term : Option Term
+  /-- 準用: the provision this declaration applies, with its 読み替え. -/
+  applies : Option Application := none
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -81,6 +83,8 @@ structure ConflictExport where
   deriving Lean.ToJson, Lean.FromJson
 
 structure Export where
+  /-- `IR.version`: readers refuse an export newer than they know. -/
+  irVersion : Nat := IR.version
   instruments : Array Instrument
   decls : Array DeclExport
   vectors : Array Vector
@@ -108,9 +112,25 @@ private def kindOf : ConstantInfo → String
   | .opaqueInfo _ => "opaque"
   | .quotInfo _ => "quot"
 
-/-- Export one annotated constant. `origin` is the constant as it was written:
-a declaration rebuilt for a view has its source where the original is. -/
-def exportDecl (annotated : NameSet) (n origin : Name) : CommandElabM (Option DeclExport) := do
+/-- A recursive helper's specialisation, exported next to the declarations that
+call it (without a citation, like the library types). -/
+def helperExport (key : String) (c : Name) (ir : IR.Decl) : CommandElabM DeclExport := do
+  let env ← getEnv
+  let mod := match env.getModuleIdxFor? c with
+    | some idx => env.header.moduleNames[idx.toNat]!
+    | none => env.mainModule
+  let ty ← liftTermElabM do
+    pure (← ppExpr (← getConstInfo c).type).pretty
+  return {
+    name := key, module := mod.toString, provision := none, term := none, type := ty,
+    doc := ← findDocString? env c, deps := #[], kind := "helper", ir := some ir,
+    irError := none, range := none, source := none }
+
+/-- Export one annotated constant, with the recursive helpers its IR calls.
+`origin` is the constant as it was written: a declaration rebuilt for a view
+has its source where the original is. -/
+def exportDecl (annotated : NameSet) (n origin : Name) :
+    CommandElabM (Option (DeclExport × Array DeclExport)) := do
   let env ← getEnv
   let some ci := env.find? n | return none
   let p := provisionAttr.getParam? env n
@@ -125,20 +145,28 @@ def exportDecl (annotated : NameSet) (n origin : Name) : CommandElabM (Option De
   let mod := match env.getModuleIdxFor? origin with
     | some idx => env.header.moduleNames[idx.toNat]!
     | none => env.mainModule
-  let (ir, irError) ← liftTermElabM do
+  let (ir, irError, helpers) ← liftTermElabM do
     try
-      pure (← IR.compileDecl n, none)
+      let (ir, helpers) ← IR.compileDeclWithHelpers n
+      pure (ir, none, helpers)
     catch ex =>
-      pure (none, some (← ex.toMessageData.toString))
+      pure (none, some (← ex.toMessageData.toString), #[])
+  let helpers ← helpers.mapM fun (key, c, ir) => helperExport key c ir
   let ranges ← findDeclarationRanges? origin
   let range := ranges.map fun r => (r.range.pos.line, r.range.endPos.line)
   let source ← match range with
     | some (a, b) => sourceLines mod a b
     | none => pure none
-  return some {
-    name := n.toString, module := mod.toString, provision := p, term := t, type := ty,
+  return some ({
+    name := n.toString, module := mod.toString, provision := p, term := t,
+    applies := appliesAttr.getParam? env n, type := ty,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
-    ir, irError, range, source }
+    ir, irError, range, source }, helpers)
+
+/-- Add helpers not yet present (by name). -/
+private def addHelpers (decls : Array DeclExport) (helpers : Array DeclExport) : Array DeclExport :=
+  helpers.foldl (init := decls) fun acc h =>
+    if acc.any (·.name == h.name) then acc else acc.push h
 
 /-- Remove change-set namespaces from every string of a JSON value, so that a
 view's declarations carry the names they have in the base. -/
@@ -156,13 +184,15 @@ private def renamed [ToJson α] [FromJson α] (prefixes : Array String) (x : α)
 def buildExport : CommandElabM Export := do
   let env ← getEnv
   let h ← History.getState
-  let consts := annotatedConstants env
+  let consts := annotatedConstants env ++
+    (IR.libraryTypes.toArray.map fun n => (n, (none : Option Provision), (none : Option Term)))
   let annotated : NameSet := consts.foldl (init := {}) fun s (n, _, _) => s.insert n
   -- The base: everything not written in, or rebuilt for, a change set.
   let mut decls : Array DeclExport := #[]
   for (n, _, _) in consts do
     unless h.logical n == n do continue
-    if let some d ← exportDecl annotated n n then decls := decls.push d
+    if let some (d, hs) ← exportDecl annotated n n then
+      decls := addHelpers (decls.push d) hs
   let mut vectors : Array Vector := #[]
   for rid in h.order do
     if let some r := h.recs.find? rid then
@@ -187,8 +217,12 @@ def buildExport : CommandElabM Export := do
         provided := provided.insert n
         if b.view.isAnonymous then continue
         unless annotated.contains (b.view ++ n) do continue
-        if let some d ← exportDecl annotated (b.view ++ n) (r.view ++ n) then changed := changed.push d
-    let removed := decls.filterMap fun d => if provided.contains d.name.toName then none else some d.name
+        if let some (d, hs) ← exportDecl annotated (b.view ++ n) (r.view ++ n) then
+          changed := addHelpers (changed.push d) hs
+    let removed := decls.filterMap fun d =>
+      if provided.contains d.name.toName || IR.libraryTypes.contains d.name.toName ||
+          d.kind == "helper" then none
+      else some d.name
     let failed := v.failed.foldl (init := #[]) fun acc rid reason =>
       match h.recs.find? rid with
       | some r => acc.push { source := (r.stx.reprint.getD "").trimAscii.toString, reason : FailedTest }

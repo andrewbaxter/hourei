@@ -1,0 +1,142 @@
+# The builds, as plain Nix (no flake: this repository uses SHA-256 object
+# IDs, which flakes' git fetcher cannot read, so everything here takes its
+# source from the working tree).
+#
+#   nix-build -A corpus          the Lean build and its export
+#   nix-build -A site-data       the explorer's data (fails on a citation with no element)
+#   nix-build -A checks          every check (-A checks.views for one)
+#   nix-build -A horei-site      / horei-agents: the programs
+#
+# To move a pin, change its revision and set its hash from
+# `nix-prefetch-url --unpack <url>` (or build once with an empty hash and
+# take the one the error reports).
+{
+  system ? builtins.currentSystem,
+}:
+let
+  nixpkgs = builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz";
+    sha256 = "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=";
+  };
+  crane = builtins.fetchTarball {
+    url = "https://github.com/ipetkov/crane/archive/5b11710bb76ad7a97764dc630775a89d34d8c019.tar.gz";
+    sha256 = "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=";
+  };
+  pkgs = import nixpkgs { inherit system; };
+  lib = pkgs.lib;
+  # nixpkgs' Rust toolchain.
+  craneLib = import crane { inherit pkgs; };
+
+  # The Lean build: compiles the library and every encoding, runs the tests
+  # (`decide` cases, theorems, linters, axiom checks) and writes corpus.json,
+  # the export everything downstream reads.
+  corpus = pkgs.stdenv.mkDerivation {
+    name = "hourei-corpus";
+    # Without a local build's .lake.
+    src = lib.cleanSourceWith {
+      src = ./lean;
+      filter = path: _: baseNameOf path != ".lake";
+    };
+    nativeBuildInputs = [ pkgs.lean4 ];
+    buildPhase = ''
+      export HOME=$TMPDIR
+      lake build
+    '';
+    installPhase = ''
+      mkdir -p $out
+      cp .lake/build/corpus.json $out/
+      # The made-up statute with a history that the view tests run on.
+      cp .lake/build/fixture.json $out/
+    '';
+  };
+
+  src = craneLib.cleanCargoSource ./.;
+  args = {
+    inherit src;
+    strictDeps = true;
+    pname = "hourei";
+    version = "0.1.0";
+  };
+  deps = craneLib.buildDepsOnly args;
+  agents = craneLib.buildPackage (
+    args
+    // {
+      pname = "horei-agents";
+      cargoArtifacts = deps;
+      cargoExtraArgs = "-p horei-agents";
+      # The differential tests need the corpus; they run in checks.rust.
+      doCheck = false;
+    }
+  );
+  site = craneLib.buildPackage (
+    args
+    // {
+      pname = "horei-site";
+      cargoArtifacts = deps;
+      cargoExtraArgs = "-p horei-site";
+      doCheck = false;
+    }
+  );
+  # The explorer's data for the corpus: what CI publishes. Generating it fails
+  # when a citation matches no element of its snapshot.
+  siteData = pkgs.runCommand "hourei-site-data" { nativeBuildInputs = [ site ]; } ''
+    horei-site generate --corpus ${corpus}/corpus.json --snapshots ${./snapshots} --out $out
+  '';
+
+  checks = {
+    lean = corpus;
+    site = siteData;
+    # Amendments and bills, on the made-up statute: every view gets its own
+    # data, and every citation resolves in the text of the revision the view
+    # names.
+    views = pkgs.runCommand "hourei-views-check" { nativeBuildInputs = [ site ]; } ''
+      horei-site generate --corpus ${corpus}/fixture.json \
+        --snapshots ${./lean/Fixture/snapshots} --out $out
+      test -f "$out/view/令和六年改正/index.json"
+    '';
+    # The interpreter agrees with Lean on every #vector, every rule has a
+    # form, and the fixture's citations name elements of its snapshots.
+    rust = craneLib.cargoTest (
+      args
+      // {
+        cargoArtifacts = deps;
+        HOREI_CORPUS = "${corpus}/corpus.json";
+        HOREI_FIXTURE_SNAPSHOTS = "${./lean/Fixture/snapshots}";
+      }
+    );
+    clippy = craneLib.cargoClippy (
+      args
+      // {
+        cargoArtifacts = deps;
+        cargoClippyExtraArgs = "--all-targets -- --deny warnings";
+      }
+    );
+    fmt = craneLib.cargoFmt args;
+  };
+in
+{
+  inherit corpus;
+  site-data = siteData;
+  horei-agents = agents;
+  horei-site = site;
+  # Every check, as one thing to build; each is also an attribute of it.
+  checks = lib.extendDerivation true checks (
+    pkgs.linkFarm "hourei-checks" (lib.mapAttrsToList (name: path: { inherit name path; }) checks)
+  );
+  shell = pkgs.mkShell {
+    packages = [
+      pkgs.lean4
+      pkgs.cargo
+      pkgs.rustc
+      pkgs.clippy
+      pkgs.rustfmt
+      pkgs.python3
+      pkgs.curl
+      pkgs.jq
+    ];
+    shellHook = ''
+      echo "lean: $(lean --version 2>/dev/null || echo unavailable)"
+      echo "Lean project: ./lean (lake build)   Rust: cargo test   All: nix-build -A checks"
+    '';
+  };
+}

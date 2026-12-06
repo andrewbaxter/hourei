@@ -10,3 +10,9 @@ horei-api = { path = "../api" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+num-bigint = { workspace = true }
+num-rational = { workspace = true }
+num-traits = { workspace = true }
+
+[dev-dependencies]
+roxmltree = "0.21"
