@@ -21,7 +21,7 @@ env:
   # (workload identity federation), so no keys are stored anywhere.
   HOREI_CONTENT: gs://hourei-513313-content
   GCP_WIF_PROVIDER: projects/458669694072/locations/global/workloadIdentityPools/github/providers/github
-  GCP_SERVICE_ACCOUNT: hourei-ci@hourei-513313.iam.gserviceaccount.com
+  GCP_SERVICE_ACCOUNT: hourei-publish@hourei-513313.iam.gserviceaccount.com
 
 jobs:
   # The Lean build (library, encodings, decide cases, theorems, linters,
