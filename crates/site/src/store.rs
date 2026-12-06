@@ -200,8 +200,10 @@ enum Auth {
     Metadata(Mutex<Option<(String, Instant)>>),
 }
 
+// `service-accounts`, plural: GCE's metadata server also answers the singular
+// alias, but Cloud Run's answers only the documented plural path (404 else).
 const METADATA_TOKEN: &str =
-    "http://metadata.google.internal/computeMetadata/v1/instance/service-account/default/token";
+    "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token";
 
 fn limits() -> htwrap::htreq::Limits {
     htwrap::htreq::Limits::default()
