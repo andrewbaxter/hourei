@@ -91,12 +91,13 @@ let
     lean = corpus;
     site = siteData;
     # Amendments and bills, on the made-up statute: every view gets its own
-    # data, and every citation resolves in the text of the revision the view
+    # data (and search index), and every citation resolves in the text of the revision the view
     # names.
     views = pkgs.runCommand "hourei-views-check" { nativeBuildInputs = [ site ]; } ''
       horei-site generate --corpus ${corpus}/fixture.json \
         --snapshots ${./lean/Fixture/snapshots} --out $out
       test -f "$out/view/令和六年改正/index.json"
+      test -f "$out/view/令和六年改正/search/root.json"
     '';
     # The interpreter agrees with Lean on every #vector, every rule has a
     # form, and the fixture's citations name elements of its snapshots.
