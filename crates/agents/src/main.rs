@@ -120,7 +120,6 @@ enum Cmd {
         article: String,
         #[command(flatten)]
         models: ModelOpts,
-        /// Use this file as the model's answer instead of calling the API.
         #[arg(long)]
         fake_response: Option<PathBuf>,
     },
@@ -142,7 +141,6 @@ enum Cmd {
         workers: usize,
         #[command(flatten)]
         models: ModelOpts,
-        /// Canned answer for every task (exercises workers and integration without a key).
         #[arg(long)]
         fake_response: Option<PathBuf>,
     },

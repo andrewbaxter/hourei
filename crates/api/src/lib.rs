@@ -515,8 +515,6 @@ pub struct View {
     /// Every instrument at the revision this view has it.
     #[serde(default)]
     pub instruments: Vec<Instrument>,
-    /// Declarations that differ from the base: replaced, added, or rebuilt because
-    /// something they use changed.
     #[serde(default)]
     pub decls: Vec<DeclExport>,
     /// Base declarations that are not part of this view.

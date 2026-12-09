@@ -88,9 +88,13 @@ pub fn tokens(usage: &Value) -> (u64, u64) {
 }
 
 impl Client {
-    /// `system` is either a string or an array of text blocks (so stable prefixes can
-    /// carry `cache_control`).
-    pub async fn complete(&self, model: &str, system: &Value, messages: &[Message], max_tokens: u64) -> Result<Reply> {
+    pub async fn complete(
+        &self,
+        model: &str,
+        system: &Value,
+        messages: &[Message],
+        max_tokens: u64,
+    ) -> Result<Reply> {
         return match &self.backend {
             Backend::Fake { text } => Ok(Reply {
                 content: vec![json!({

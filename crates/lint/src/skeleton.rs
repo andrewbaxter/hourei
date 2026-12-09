@@ -426,11 +426,14 @@ impl Skeleton {
         if let Some(r) = block(answer, "readings") {
             for line in r.lines().filter(|l| !l.trim().is_empty()) {
                 let line = line.trim().trim_start_matches("-- ").trim_start_matches("reading ");
-
-                // Only lines naming an ambiguity count; anything else is a comment.
-                let Some(c) = self.choices.iter().filter(|c| line.starts_with(c.id.as_str())).max_by_key(|c| c.id.len()) else {
-                    continue;
-                };
+                let Some(c) =
+                    self
+                        .choices
+                        .iter()
+                        .filter(|c| line.starts_with(c.id.as_str()))
+                        .max_by_key(|c| c.id.len()) else {
+                        continue;
+                    };
                 let id = c.id.as_str();
                 let rest = line[id.len()..].trim_start_matches([':', ' ', '=']).trim();
                 let n_end = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
@@ -1285,9 +1288,12 @@ pub fn skeleton(
                             break 'deadline (".continuing".into(), true, None);
                         };
                         let standing = deadline == ".continuing";
-
-                        // Fields are questions asked across the corpus: full labels.
-                        let flabel = format!("{}{}", path_label(&dpath), dlabel.strip_prefix(&local_label(&dpath)).unwrap_or(""));
+                        let flabel =
+                            format!(
+                                "{}{}",
+                                path_label(&dpath),
+                                dlabel.strip_prefix(&local_label(&dpath)).unwrap_or("")
+                            );
                         let cond = if g.is_empty() {
                             "True".to_owned()
                         } else {

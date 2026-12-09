@@ -900,9 +900,11 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    /// Match the fields of a structure value (or of a structure that is unknown as a
-    /// whole) against a constructor pattern's fields.
-    fn match_fields(&self, patterns: &[Pattern], fields: &[Val]) -> Result<Option<(Env, bool, Option<InputPath>)>> {
+    fn match_fields(
+        &self,
+        patterns: &[Pattern],
+        fields: &[Val],
+    ) -> Result<Option<(Env, bool, Option<InputPath>)>> {
         let mut bindings = Vec::new();
         let mut unknown = false;
         let mut unknown_path = None;

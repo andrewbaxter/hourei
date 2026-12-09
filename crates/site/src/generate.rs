@@ -80,7 +80,6 @@ pub struct LawFile {
     pub revision_id: String,
     pub law_num: String,
     pub title: String,
-    /// e-Gov `LawType`, mapped onto `SourceKind` where it fits.
     pub kind: Option<horei_api::SourceKind>,
     pub root: Node,
 }
@@ -490,9 +489,10 @@ fn emit(
         let (snapshot, enacted_text) = match (exact, standing_in, candidates.as_slice()) {
             (Some(s), _, _) => (*s, false),
             (None, Some(s), _) => (*s, true),
-            // One snapshot and no better match: the law as pinned, as before there were
-            // revisions to choose between.
-            (None, None, [only]) => (*only, enacted.is_some() && wanted.is_some_and(|i| i.revision_id.is_empty())),
+            (None, None, [only]) => (
+                *only,
+                enacted.is_some() && wanted.is_some_and(|i| i.revision_id.is_empty()),
+            ),
             (None, None, _) => {
                 problems.push(
                     format!(
