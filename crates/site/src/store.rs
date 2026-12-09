@@ -418,6 +418,8 @@ impl Gcs {
                 expires_in: u64,
             }
 
+            // `service-accounts`, plural: GCE's metadata server also answers the singular
+            // alias, but Cloud Run's answers only the documented plural path (404 else).
             let url: Uri =
                 "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
                     .parse()
