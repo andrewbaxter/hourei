@@ -1,12 +1,10 @@
 //! `horei-site`: generate the explorer's data and publish it.
 use {
+    aargvark::Aargvark,
     anyhow::{
         Context,
         Result,
-    },
-    clap::{
-        Parser,
-        Subcommand,
+        anyhow,
     },
     horei_site::{
         publish::{
@@ -19,64 +17,67 @@ use {
 };
 
 //# genemichaels-norm-skip
-#[derive(Parser)]
-#[command(
-    name = "horei-site",
-    about = "Generate the explorer's data from the corpus and the statute snapshots, and publish it"
-)]
-struct Cli {
-    #[command(subcommand)]
-    cmd: Cmd,
-}
-
-//# genemichaels-norm-skip
-#[derive(Subcommand)]
+#[derive(Aargvark)]
+#[vark(break_help)]
 enum Cmd {
     /// Write the data directory (corpus.json, index.json, law/, view/). Fails when a
     /// citation matches no element of its snapshot.
     Generate {
-        /// corpus.json written by `#export_corpus`.
-        #[arg(long, default_value = "lean/.lake/build/corpus.json")]
-        corpus: PathBuf,
-        /// Directory of e-Gov XML snapshots.
-        #[arg(long, default_value = "snapshots")]
-        snapshots: PathBuf,
-        #[arg(long)]
+        corpus: Option<PathBuf>,
+        snapshots: Option<PathBuf>,
+        #[vark(flag = "--out")]
         out: PathBuf,
     },
     /// Publish a generated data directory as the current version.
     Publish {
-        /// The data directory `generate` wrote.
-        #[arg(long)]
+        #[vark(flag = "--data")]
         data: PathBuf,
-        /// `gs://<bucket>` or a directory.
-        #[arg(long, env = "HOREI_CONTENT")]
-        to: String,
-        /// What the data was generated from (the commit).
-        #[arg(long, env = "GITHUB_SHA", default_value = "")]
-        source: String,
-        /// Versions to keep, the new one included.
-        #[arg(long, default_value_t = 10)]
-        keep: usize,
+        to: Option<String>,
+        source: Option<String>,
+        keep: Option<usize>,
     },
     /// Print the current manifest.
     Latest {
-        /// `gs://<bucket>` or a directory.
-        #[arg(long, env = "HOREI_CONTENT")]
-        from: String,
+        from: Option<String>,
     },
 }
 
+fn flag_or_env(flag: Option<String>, env: &str) -> Result<Option<String>> {
+    if flag.is_some() {
+        return Ok(flag);
+    }
+    match std::env::var(env) {
+        Ok(v) => return Ok(Some(v)),
+        Err(std::env::VarError::NotPresent) => return Ok(None),
+        Err(e) => return Err(anyhow!("${env}: {e}")),
+    }
+}
+
 fn main() -> Result<()> {
-    let cli = Cli::parse();
+    let cmd = aargvark::vark::<Cmd>();
     let rt =
         tokio::runtime::Builder::new_current_thread().enable_all().build().context("starting the async runtime")?;
-    match cli.cmd {
+    match cmd {
         Cmd::Generate { corpus, snapshots, out } => {
+            let corpus =
+                nonempty_path(
+                    "--corpus",
+                    corpus.unwrap_or_else(|| PathBuf::from("lean/.lake/build/corpus.json")),
+                )?;
+            let snapshots = nonempty_path("--snapshots", snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?;
+            let out = nonempty_path("--out", out)?;
             horei_site::generate(&snapshots, &corpus, &out)?;
             println!("wrote {}", out.display());
         },
         Cmd::Publish { data, to, source, keep } => {
+            let data = nonempty_path("--data", data)?;
+            let to =
+                flag_or_env(
+                    to,
+                    "HOREI_CONTENT",
+                )?.ok_or_else(|| anyhow!("the following required arguments were not provided: --to <TO>"))?;
+            let source = flag_or_env(source, "GITHUB_SHA")?.unwrap_or_default();
+            let keep = keep.unwrap_or(10);
             let store = Store::parse(&to)?;
             match rt.block_on(publish::publish(&store, &data, &source, keep))? {
                 Published::Unchanged(m) => {
@@ -97,6 +98,11 @@ fn main() -> Result<()> {
             }
         },
         Cmd::Latest { from } => {
+            let from =
+                flag_or_env(
+                    from,
+                    "HOREI_CONTENT",
+                )?.ok_or_else(|| anyhow!("the following required arguments were not provided: --from <FROM>"))?;
             let store = Store::parse(&from)?;
             match rt.block_on(publish::latest(&store))? {
                 Some((m, _)) => println!("{}", serde_json::to_string_pretty(&m)?),
@@ -105,4 +111,11 @@ fn main() -> Result<()> {
         },
     }
     return Ok(());
+}
+
+fn nonempty_path(flag: &str, path: PathBuf) -> Result<PathBuf> {
+    if path.as_os_str().is_empty() {
+        return Err(anyhow!("a value is required for '{flag}' but none was supplied"));
+    }
+    return Ok(path);
 }

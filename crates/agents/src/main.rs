@@ -91,16 +91,15 @@ mod tests {
 }
 
 use {
+    aargvark::{
+        Aargvark,
+        traits_impls::NotFlag,
+    },
     anyhow::{
         Context,
         Result,
         anyhow,
         bail,
-    },
-    clap::{
-        Args,
-        Parser,
-        Subcommand,
     },
     claude::{
         Backend,
@@ -149,6 +148,16 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
     out.push('\n');
     std::fs::write(file, out)?;
     return Ok(());
+}
+
+//# genemichaels-norm-skip
+#[derive(Aargvark)]
+struct Args {
+    corpus: Option<PathBuf>,
+    snapshots: Option<PathBuf>,
+    lean: Option<PathBuf>,
+    agents: Option<PathBuf>,
+    cmd: Cmd,
 }
 
 fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
@@ -277,68 +286,53 @@ struct CapabilityReport {
 }
 
 //# genemichaels-norm-skip
-#[derive(Parser)]
-#[command(name = "horei-agents", about = "Encoding agents for the Horei corpus")]
 struct Cli {
-    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
-    #[arg(long, env = "HOREI_CORPUS", default_value = "lean/.lake/build/corpus.json")]
     corpus: PathBuf,
-    /// Directory of e-Gov XML snapshots.
-    #[arg(long, default_value = "snapshots")]
     snapshots: PathBuf,
-    /// The Lake project.
-    #[arg(long, default_value = "lean")]
     lean: PathBuf,
-    /// Where state, transcripts and the guide live.
-    #[arg(long, default_value = "agents")]
     agents: PathBuf,
-    #[command(subcommand)]
-    cmd: Cmd,
 }
 
 //# genemichaels-norm-skip
-#[derive(Subcommand)]
+#[derive(Aargvark)]
+#[vark(break_help)]
 enum Cmd {
     /// List articles of a law that are not (fully) encoded, largest first.
     Plan {
         law: String,
-        #[arg(long)]
         article: Option<String>,
     },
     /// Report IR capability failures and recorded capability-blocked tasks.
     Capabilities {
-        /// Emit the complete report as JSON instead of human-readable text.
-        #[arg(long)]
-        json: bool,
+        json: Option<()>,
     },
     /// Encode one article: prompt, build, feed back errors, record.
     Run {
         law: String,
         article: String,
-        #[command(flatten)]
-        models: ModelOpts,
-        #[arg(long)]
+        attempts: Option<usize>,
+        model: Option<String>,
+        review_model: Option<String>,
+        api_key: Option<String>,
+        base_url: Option<String>,
+        no_review: Option<()>,
         fake_response: Option<PathBuf>,
     },
     /// Encode every article of a law that still has unencoded elements, largest first.
     /// Recorded tasks are skipped unless explicitly retried.
     Queue {
         law: String,
-        #[arg(long)]
         article: Option<String>,
-        #[arg(long)]
         limit: Option<usize>,
-        #[arg(long)]
-        retry_failed: bool,
-        /// Retry capability-blocked tasks after the required IR support lands.
-        #[arg(long)]
-        retry_blocked: bool,
-        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
-        #[arg(long, default_value_t = 1)]
-        workers: usize,
-        #[command(flatten)]
-        models: ModelOpts,
-        #[arg(long)]
+        retry_failed: Option<()>,
+        retry_blocked: Option<()>,
+        workers: Option<usize>,
+        attempts: Option<usize>,
+        model: Option<String>,
+        review_model: Option<String>,
+        api_key: Option<String>,
+        base_url: Option<String>,
+        no_review: Option<()>,
         fake_response: Option<PathBuf>,
     },
     /// Print the prompt that `run` would send for an article.
@@ -351,7 +345,7 @@ enum Cmd {
     /// path), also print the parse of its elements.
     Lint {
         law: String,
-        article: Option<String>,
+        article: Vec<NotFlag>,
     },
     /// Show recorded tasks and token totals.
     Status,
@@ -465,6 +459,17 @@ impl Corpus {
     }
 }
 
+fn flag_or_env(flag: Option<String>, env: &str) -> Result<Option<String>> {
+    if flag.is_some() {
+        return Ok(flag);
+    }
+    match std::env::var(env) {
+        Ok(v) => return Ok(Some(v)),
+        Err(std::env::VarError::NotPresent) => return Ok(None),
+        Err(e) => return Err(anyhow!("${env}: {e}")),
+    }
+}
+
 fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
     let m = tree.join(&p.module_rel);
     let t = tree.join(&p.tests_rel);
@@ -549,12 +554,24 @@ fn load_state(dir: &Path) -> State {
 }
 
 fn main() -> Result<()> {
-    let cli = Arc::new(Cli::parse());
+    let args = aargvark::vark::<Args>();
+    let cli = Arc::new(Cli {
+        corpus: nonempty_path(
+            "--corpus",
+            args
+                .corpus
+                .or_else(|| std::env::var_os("HOREI_CORPUS").map(PathBuf::from))
+                .unwrap_or_else(|| PathBuf::from("lean/.lake/build/corpus.json")),
+        )?,
+        snapshots: nonempty_path("--snapshots", args.snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?,
+        lean: nonempty_path("--lean", args.lean.unwrap_or_else(|| PathBuf::from("lean")))?,
+        agents: nonempty_path("--agents", args.agents.unwrap_or_else(|| PathBuf::from("agents")))?,
+    });
     let shared = Shared {
         agents: cli.agents.clone(),
         lock: Mutex::new(()),
     };
-    match &cli.cmd {
+    match &args.cmd {
         Cmd::Plan { law, article } => {
             let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let rows = plan(&c, article);
@@ -571,7 +588,7 @@ fn main() -> Result<()> {
                     ).with_context(|| format!("reading {}", cli.corpus.display()))?,
                 ).with_context(|| format!("reading {}", cli.corpus.display()))?;
             let report = capability_report(&export, &load_state(&cli.agents));
-            if *json {
+            if json.is_some() {
                 println!("{}", serde_json::to_string_pretty(&report)?);
             } else {
                 println!(
@@ -603,7 +620,10 @@ fn main() -> Result<()> {
         Cmd::Lint { law, article } => {
             let cli: &Cli = &cli;
             let law_id: &str = law;
-            let article: Option<&str> = article.as_deref();
+            if let Some(extra) = article.get(1) {
+                bail!("unexpected argument '{}' found", extra.0);
+            }
+            let article: Option<&str> = article.first().map(|a| a.0.as_str());
             let export =
                 Export::from_json(
                     &std::fs::read_to_string(
@@ -753,7 +773,9 @@ fn main() -> Result<()> {
                 );
             }
         },
-        Cmd::Run { law, article, models, fake_response } => {
+        Cmd::Run { law, article, attempts, model, review_model, api_key, base_url, no_review, fake_response } => {
+            let models = &model_opts(attempts, model, review_model, api_key, base_url, no_review)?;
+            let fake_response = &fake_response.clone().map(|p| nonempty_path("--fake-response", p)).transpose()?;
             let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let client = Client {
                 backend: backend(models, fake_response)?,
@@ -770,26 +792,42 @@ fn main() -> Result<()> {
             let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
             rt.block_on(run(&ctx, &c, article))?;
         },
-        Cmd::Queue { law, article, limit, retry_failed, retry_blocked, workers, models, fake_response } => {
+        Cmd::Queue {
+            law,
+            article,
+            limit,
+            retry_failed,
+            retry_blocked,
+            workers,
+            attempts,
+            model,
+            review_model,
+            api_key,
+            base_url,
+            no_review,
+            fake_response,
+        } => {
+            let models = model_opts(attempts, model, review_model, api_key, base_url, no_review)?;
+            let fake_response = &fake_response.clone().map(|p| nonempty_path("--fake-response", p)).transpose()?;
             let c = Arc::new(Corpus::load(&cli.corpus, &cli.snapshots, law)?);
             let state = load_state(&cli.agents);
             let todo: Vec<String> = plan(&c, article).into_iter().map(|(_, _, path, _)| path).filter(|path| {
                 return should_run(
                     state.tasks.iter().find(|t| &t.law_id == law && &t.article == path),
-                    *retry_failed,
-                    *retry_blocked,
+                    retry_failed.is_some(),
+                    retry_blocked.is_some(),
                 );
             }).take(limit.unwrap_or(usize::MAX)).collect();
-            let workers = (*workers).max(1).min(todo.len().max(1));
+            let workers = workers.unwrap_or(1).max(1).min(todo.len().max(1));
             eprintln!("queue: {} articles, {workers} worker(s), models {}", todo.len(), models.model);
             let client = Arc::new(Client {
-                backend: backend(models, fake_response)?,
+                backend: backend(&models, fake_response)?,
                 log: loga::Log::new_root(loga::INFO),
             });
             let queue = Arc::new(Mutex::new(std::collections::VecDeque::from(todo)));
             let shared = Arc::new(shared);
             let cli = cli.clone();
-            let models = Arc::new(models.clone());
+            let models = Arc::new(models);
             let mut handles = Vec::new();
             for w in 0 .. workers {
                 let (c, client, queue, shared, cli, models) =
@@ -870,24 +908,37 @@ fn main() -> Result<()> {
     return Ok(());
 }
 
+fn model_opts(
+    attempts: &Option<usize>,
+    model: &Option<String>,
+    review_model: &Option<String>,
+    api_key: &Option<String>,
+    base_url: &Option<String>,
+    no_review: &Option<()>,
+) -> Result<ModelOpts> {
+    return Ok(ModelOpts {
+        attempts: attempts.unwrap_or(3),
+        model: flag_or_env(
+            model.clone(),
+            "HOREI_MODELS",
+        )?.unwrap_or_else(|| "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5".to_string()),
+        review_model: flag_or_env(review_model.clone(), "HOREI_REVIEW_MODEL")?,
+        api_key: flag_or_env(api_key.clone(), "ANTHROPIC_API_KEY")?,
+        base_url: flag_or_env(
+            base_url.clone(),
+            "ANTHROPIC_BASE_URL",
+        )?.unwrap_or_else(|| "https://api.anthropic.com".to_string()),
+        no_review: no_review.is_some(),
+    });
+}
+
 //# genemichaels-norm-skip
-#[derive(Args, Clone)]
 struct ModelOpts {
-    /// Attempts per model before escalating to the next one in the ladder.
-    #[arg(long, default_value_t = 3)]
     attempts: usize,
-    /// Comma-separated ladder, cheapest first.
-    #[arg(long, env = "HOREI_MODELS", default_value = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5")]
     model: String,
-    /// Model for the back-translation review; defaults to the last in the ladder.
-    #[arg(long, env = "HOREI_REVIEW_MODEL")]
     review_model: Option<String>,
-    #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
     api_key: Option<String>,
-    #[arg(long, env = "ANTHROPIC_BASE_URL", default_value = "https://api.anthropic.com")]
     base_url: String,
-    /// Skip the back-translation review pass.
-    #[arg(long)]
     no_review: bool,
 }
 
@@ -899,6 +950,13 @@ impl ModelOpts {
 
 fn module_name(article: &str) -> String {
     format!("Art{}", article.replace(['-', '/'], "_"))
+}
+
+fn nonempty_path(flag: &str, path: PathBuf) -> Result<PathBuf> {
+    if path.as_os_str().is_empty() {
+        return Err(anyhow!("a value is required for '{flag}' but none was supplied"));
+    }
+    return Ok(path);
 }
 
 fn now() -> String {
