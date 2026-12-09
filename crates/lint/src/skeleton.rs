@@ -33,7 +33,6 @@ use {
 };
 
 const DIGITS: [&str; 10] = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
-const IROHA: &str = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス";
 
 pub fn kanji(mut n: u64) -> String {
     if n == 0 {
@@ -85,7 +84,7 @@ pub fn path_label(path: &str) -> String {
     for (k, sub) in parts.iter().skip(3).enumerate() {
         let n: usize = sub.parse().unwrap_or(0);
         if k == 0 {
-            if let Some(c) = IROHA.chars().nth(n.saturating_sub(1)) {
+            if let Some(c) = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス".chars().nth(n.saturating_sub(1)) {
                 s.push(c);
                 continue;
             }
@@ -223,9 +222,6 @@ pub struct Skeleton {
     pub opens: String,
 }
 
-const DECLARATIONS: &str = "-- DECLARATIONS: types the facts need go here\n";
-const FIELDS: &str = "  -- FIELDS: add the plain facts the leaves need\n";
-
 /// The text of a fenced block tagged `tag` (「`` ```leaves ``」 or 「`` ```lean leaves ``」).
 fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
     let start =
@@ -237,39 +233,6 @@ fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
     }
     let end = body.find("\n```").unwrap_or(body.len());
     return Some(&body[..end]);
-}
-
-/// Splits Lean source into top-level declarations, each with what it declares (an
-/// `instance` stays with the declaration before it).
-fn chunks(src: &str) -> Vec<(Option<String>, String)> {
-    let mut out: Vec<(Option<String>, String)> = Vec::new();
-    for para in src.split("\n\n") {
-        if para.trim().is_empty() {
-            continue;
-        }
-        let name = para.lines().find_map(|l| {
-            let l = l.trim_start();
-            let rest =
-                ["def ", "theorem ", "abbrev ", "structure ", "inductive "]
-                    .iter()
-                    .find_map(|k| l.strip_prefix(k))?;
-            let a = rest.find('«')?;
-            let z = rest[a..].find('»')? + a;
-            return Some(rest[a + '«'.len_utf8() .. z].to_owned());
-        });
-        let starts_instance = para.trim_start().starts_with("instance") || para.trim_start().starts_with("deriving");
-        match out.last_mut() {
-            Some(last) if
-                starts_instance ||
-                    name.is_none() && !para.trim_start().starts_with("/-") &&
-                        !para.trim_start().starts_with("@[") => {
-                last.1.push_str("\n\n");
-                last.1.push_str(para);
-            },
-            _ => out.push((name, para.to_owned())),
-        }
-    }
-    return out;
 }
 
 /// Test cases from a fenced `cases` block:
@@ -385,13 +348,17 @@ impl Skeleton {
 
     /// The module with its holes, as shown to the model.
     pub fn text(&self) -> String {
-        return self.render(&self.fields, DECLARATIONS, FIELDS, &self.parts);
+        return self.render(
+            &self.fields,
+            "-- DECLARATIONS: types the facts need go here\n",
+            "  -- FIELDS: add the plain facts the leaves need\n",
+            &self.parts,
+        );
     }
 
     fn render(&self, fields: &[String], declarations: &str, field_marker: &str, parts: &[Part]) -> String {
         let mut out = self.head.clone();
         out.push_str(declarations);
-        out.push_str(&self.facts_head());
         for f in fields {
             out.push_str(f);
         }
@@ -403,10 +370,6 @@ impl Skeleton {
         }
         out.push_str(&self.foot);
         return out;
-    }
-
-    fn facts_head(&self) -> String {
-        return String::new();
     }
 
     /// The module from an answer giving the holes (`` ```leaves ``), and optionally
@@ -482,7 +445,37 @@ impl Skeleton {
         }
 
         // Whole declarations to replace, and new ones.
-        let replacements = block(answer, "replace").map(chunks).unwrap_or_default();
+        let replacements = block(answer, "replace").map(|src| {
+            let mut out: Vec<(Option<String>, String)> = Vec::new();
+            for para in src.split("\n\n") {
+                if para.trim().is_empty() {
+                    continue;
+                }
+                let name = para.lines().find_map(|l| {
+                    let l = l.trim_start();
+                    let rest =
+                        ["def ", "theorem ", "abbrev ", "structure ", "inductive "]
+                            .iter()
+                            .find_map(|k| l.strip_prefix(k))?;
+                    let a = rest.find('«')?;
+                    let z = rest[a..].find('»')? + a;
+                    return Some(rest[a + '«'.len_utf8() .. z].to_owned());
+                });
+                let starts_instance =
+                    para.trim_start().starts_with("instance") || para.trim_start().starts_with("deriving");
+                match out.last_mut() {
+                    Some(last) if
+                        starts_instance ||
+                            name.is_none() && !para.trim_start().starts_with("/-") &&
+                                !para.trim_start().starts_with("@[") => {
+                        last.1.push_str("\n\n");
+                        last.1.push_str(para);
+                    },
+                    _ => out.push((name, para.to_owned())),
+                }
+            }
+            return out;
+        }).unwrap_or_default();
         let mut used = BTreeSet::new();
         let mut parts = Vec::new();
         for p in &self.parts {
@@ -586,20 +579,6 @@ struct Builder<'a> {
     inhabit: BTreeSet<String>,
 }
 
-/// A defined term the text names as a person or thing (「電子決済等代行業者」), as a
-/// truth-valued definition over one structure.
-fn term_definition<'e>(export: &'e Export, word: &str) -> Option<&'e DeclExport> {
-    return export.decls.iter().find(|d| {
-        return d.provision.is_some() &&
-            (short(&d.name) == word || d.term.as_ref().is_some_and(|t| t.source == word)) &&
-            matches!(&d.ir, Some(Decl::Function {
-                ret: Ty::Prop | Ty::Bool,
-                params,
-                ..
-            }) if matches !(params.first().map(|p| &p.ty), Some(Ty::Named { .. })));
-    });
-}
-
 impl Builder<'_> {
     fn fresh(&mut self, base: &str) -> String {
         let mut name = base.to_owned();
@@ -670,18 +649,6 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
         return marker;
     }
 
-    /// A text hole (an English gloss): `⟪E2⟫`.
-    fn text_hole(&mut self, what: &str) -> String {
-        let id = format!("E{}", self.holes.len() + 1);
-        let marker = format!("⟪{id}⟫");
-        self.holes.push(Hole {
-            id: id,
-            marker: marker.clone(),
-            what: what.to_owned(),
-        });
-        return marker;
-    }
-
     /// Records an ambiguity: a choice for the model where nothing settles it.
     fn ambiguity(&mut self, path: &str, a: &parse::Ambiguity) {
         let k = self.ambiguity_count.entry(path.to_owned()).or_default();
@@ -720,54 +687,6 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
         format!("«{name}» x")
     }
 
-    /// 「内閣府令で定める場合」: a delegated term over one input, fully mechanical.
-    fn delegated(&mut self, path: &str, text: &str) -> Option<String> {
-        let words = ["内閣府令で定める", "政令で定める", "省令で定める", "規則で定める", "命令で定める"];
-        let w = words.iter().find(|w| text.contains(*w))?;
-        let core = name_from(text);
-
-        // Only a bare delegated category (「内閣府令で定める場合」), not a clause that merely
-        // mentions one.
-        if !core.starts_with(w) || core.chars().count() > w.chars().count() + 6 {
-            return None;
-        }
-        let field = format!("{}の{core}に該当する", path_label(path));
-        let by = match *w {
-            "内閣府令で定める" => "Cabinet Office Ordinance",
-            "政令で定める" => "Cabinet Order",
-            "省令で定める" => "ministerial ordinance",
-            _ => "subordinate rules",
-        };
-        let what = core[w.len()..].trim_start_matches('も').trim_start_matches('の');
-        let what = if what.contains("場合") {
-            "cases"
-        } else if what.contains("事項") {
-            "matters"
-        } else if what.contains("行為") {
-            "acts"
-        } else if what.contains("者") {
-            "persons"
-        } else {
-            "what is"
-        };
-        let en = format!("{what} specified by {by}");
-        let access =
-            self.field(
-                &field,
-                "Bool",
-                &format!("「{core}」に該当するか（{}の委任事項。定められるまでは入力）。", &w[..w.len() - "で定める".len()]),
-            );
-        let name =
-            self.prop(
-                path,
-                &format!("term \"{core}\" en \"{en}\" status \"delegated\""),
-                &format!("{}_{core}", local_label(path)),
-                &format!("{}: 「{core}」（委任事項）。", local_label(path)),
-                &access,
-            );
-        return Some(format!("«{name}» x"));
-    }
-
     /// Who the rule binds or is about, when the corpus has no definition for it: a
     /// leaf, so the rule still asks (「銀行は、…してはならない」 binds a bank only). Authorities
     /// and non-persons (「前項の契約には」) are skipped.
@@ -786,7 +705,18 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
     /// (「電子決済等代行業者が…」「電子決済等代行業者は」).
     fn participant(&mut self, word: &str, role: &str) -> Option<String> {
         let word = word.trim_start_matches("当該").trim_start_matches("その");
-        let d = term_definition(self.export, word)?;
+        let d = {
+            let export: &Export = self.export;
+            export.decls.iter().find(|d| {
+                return d.provision.is_some() &&
+                    (short(&d.name) == word || d.term.as_ref().is_some_and(|t| t.source == word)) &&
+                    matches!(&d.ir, Some(Decl::Function {
+                        ret: Ty::Prop | Ty::Bool,
+                        params,
+                        ..
+                    }) if matches !(params.first().map(|p| &p.ty), Some(Ty::Named { .. })));
+            })
+        }?;
         let Some(Decl::Function { params, .. }) = &d.ir else {
             return None
         };
@@ -848,7 +778,55 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
             parts.push(format!("({joined})"));
             return parts.join(" ∧ ");
         }
-        if let Some(d) = self.delegated(path, text) {
+        let delegated = 'delegated: {
+            let words = ["内閣府令で定める", "政令で定める", "省令で定める", "規則で定める", "命令で定める"];
+            let Some(w) = words.iter().find(|w| text.contains(*w)) else {
+                break 'delegated None;
+            };
+            let core = name_from(text);
+
+            // Only a bare delegated category (「内閣府令で定める場合」), not a clause that merely
+            // mentions one.
+            if !core.starts_with(w) || core.chars().count() > w.chars().count() + 6 {
+                break 'delegated None;
+            }
+            let field = format!("{}の{core}に該当する", path_label(path));
+            let by = match *w {
+                "内閣府令で定める" => "Cabinet Office Ordinance",
+                "政令で定める" => "Cabinet Order",
+                "省令で定める" => "ministerial ordinance",
+                _ => "subordinate rules",
+            };
+            let what = core[w.len()..].trim_start_matches('も').trim_start_matches('の');
+            let what = if what.contains("場合") {
+                "cases"
+            } else if what.contains("事項") {
+                "matters"
+            } else if what.contains("行為") {
+                "acts"
+            } else if what.contains("者") {
+                "persons"
+            } else {
+                "what is"
+            };
+            let en = format!("{what} specified by {by}");
+            let access =
+                self.field(
+                    &field,
+                    "Bool",
+                    &format!("「{core}」に該当するか（{}の委任事項。定められるまでは入力）。", &w[..w.len() - "で定める".len()]),
+                );
+            let name =
+                self.prop(
+                    path,
+                    &format!("term \"{core}\" en \"{en}\" status \"delegated\""),
+                    &format!("{}_{core}", local_label(path)),
+                    &format!("{}: 「{core}」（委任事項）。", local_label(path)),
+                    &access,
+                );
+            break 'delegated Some(format!("«{name}» x"));
+        };
+        if let Some(d) = delegated {
             return d;
         }
 
@@ -884,77 +862,6 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
         parts.push(self.leaf(path, text, ""));
         return parts.join(" ∧ ");
     }
-
-    /// The deadline, whether it is open-textured, and the definition of the day the
-    /// period starts from (a filing before it is no filing).
-    fn deadline(&mut self, path: &str, label: &str, s: &Sentence) -> (String, bool, Option<String>) {
-        let filing = ["届け出", "提出", "申請", "報告"].iter().any(|v| s.predicate.contains(v));
-        let authority = ["内閣総理大臣", "大臣", "長官", "知事", "行政庁"].iter().any(|a| s.text.contains(&format!("{a}に")));
-        for t in &s.times {
-            match t {
-                Time::WithoutDelay => return (".withoutDelay".into(), true, None),
-                Time::Promptly => return (".promptly".into(), true, None),
-                Time::Immediately => return (".immediately".into(), true, None),
-                Time::Always => return (".continuing".into(), true, None),
-                Time::InAdvance => {
-                    return (
-                        format!(".inAdvanceOf ({})", self.hole("the date of the act this must precede")),
-                        false,
-                        None,
-                    )
-                },
-                Time::Before(what) => {
-                    return (format!(".inAdvanceOf ({})", self.hole(&format!("the date of 「{what}」"))), false, None)
-                },
-                Time::By(what) => return (
-                    format!(".onOrBefore ({})", self.hole(&format!("the date 「{what}」"))),
-                    false,
-                    None,
-                ),
-                Time::Within { from, n, unit } => {
-                    let period = match unit.as_str() {
-                        "日" => format!(".days {n}"),
-                        "週" | "週間" => format!(".weeks {n}"),
-                        "月" | "箇月" | "か月" | "ヶ月" => format!(".months {n}"),
-                        "年" => format!(".years {n}"),
-                        _ => continue,
-                    };
-                    let from = from.clone().unwrap_or_else(|| "the event".into());
-                    let start = self.fresh(&format!("{label}の起算日"));
-                    let hole = self.hole(&format!("the date of 「{from}」"));
-                    let facts = &self.facts;
-                    let text =
-                        format!(
-                            "/-- {label}: 期間の起算点となる日（「{from}」）。 -/\n@[provision \"{path}\"]\ndef «{start}» (x : «{facts}») : Date :=\n  {hole}\n"
-                        );
-                    self.decls.push(Part {
-                        name: Some(start.clone()),
-                        choice: None,
-                        text: text,
-                    });
-                    let start = format!("«{start}» x");
-                    let last = format!("(Period.lastDay ({start}) ({period}))");
-                    if filing && authority && unit == "日" {
-                        let holidays =
-                            self.field(
-                                "行政機関の休日",
-                                "List Date",
-                                "提出先の行政機関の休日（行政機関の休日に関する法律第一条。期限の末日が休日に当たるときは翌開庁日に延びる。同法第二条）。",
-                            );
-                        return (
-                            format!(".between ({start}) (Date.rollForward {last} {holidays} true)"),
-                            false,
-                            Some(start),
-                        );
-                    }
-                    return (format!(".between ({start}) {last}"), false, Some(start));
-                },
-                Time::Elapsed { .. } => { },
-            }
-        }
-        let _ = path;
-        return (".continuing".into(), true, None);
-    }
 }
 
 /// How a paragraph uses its items.
@@ -968,64 +875,6 @@ struct Items {
     members: Vec<String>,
     /// For members: whether one suffices (行為 one may not do) or all are needed.
     any: bool,
-}
-
-fn items_of(b: &mut Builder<'_>, p: &Node) -> Items {
-    let mut out = Items::default();
-    let item_nodes: Vec<&Node> = p.children.iter().filter(|c| c.tag == "Item").collect();
-    if item_nodes.is_empty() {
-        return out;
-    }
-    let text = parse::strip_parens(&p.text).outer;
-    let per_item = text.contains("当該各号に定める") || text.contains("それぞれ当該各号");
-    let conditional = text.contains("各号のいずれか") || text.contains("各号に該当") || text.contains("各号に掲げる場合");
-    let mut earlier: Vec<String> = Vec::new();
-    for it in item_nodes {
-        let Some(path) = it.path.clone() else {
-            continue
-        };
-        let columns: Vec<String> =
-            it.text.split(['\n', '　']).map(str::trim).filter(|c| !c.is_empty()).map(str::to_owned).collect();
-        let first = columns.first().cloned().unwrap_or_default();
-        let label = local_label(&path);
-        let subitems: Vec<String> =
-            it
-                .children
-                .iter()
-                .filter_map(|s| Some(format!("{} {}", s.path.clone()?, one_line(&s.text))))
-                .collect();
-        let note = if subitems.is_empty() {
-            String::new()
-        } else {
-            format!("細分: {}", subitems.join(" / "))
-        };
-        let body = b.hole(&format!("「{}」{}", one_line(&first), if note.is_empty() {
-            String::new()
-        } else {
-            format!(" ({note})")
-        }));
-        for a in parse::phrase(&it.text).ambiguities {
-            b.ambiguity(&path, &a);
-        }
-        let residual = first.starts_with('前') && first.contains("に掲げるもののほか");
-        let body = if residual && !earlier.is_empty() {
-            let prev: Vec<String> = earlier.iter().map(|n| format!("«{n}» x")).collect();
-            format!("¬ ({}) ∧\n  {body}", prev.join(" ∨ "))
-        } else {
-            body
-        };
-        let name = b.prop(&path, "", &label, &format!("{label}: 「{}」", one_line(&it.text)), &body);
-        earlier.push(name.clone());
-        if per_item && columns.len() > 1 {
-            out.cases.push((path.clone(), name, columns[1..].join(" ")));
-        } else if conditional || per_item {
-            out.conditions.push(name);
-        } else {
-            out.members.push(name);
-        }
-    }
-    out.any = text.contains("行為") && !text.contains("事項");
-    return out;
 }
 
 fn segments_of(s: &Sentence, kinds: &[SegmentKind]) -> Vec<String> {
@@ -1161,7 +1010,69 @@ pub fn skeleton(
                 ),
             );
         }
-        let items = items_of(&mut b, p);
+        let items = 'items: {
+            let mut out = Items::default();
+            let item_nodes: Vec<&Node> = p.children.iter().filter(|c| c.tag == "Item").collect();
+            if item_nodes.is_empty() {
+                break 'items out;
+            }
+            let text = parse::strip_parens(&p.text).outer;
+            let per_item = text.contains("当該各号に定める") || text.contains("それぞれ当該各号");
+            let conditional = text.contains("各号のいずれか") || text.contains("各号に該当") || text.contains("各号に掲げる場合");
+            let mut earlier: Vec<String> = Vec::new();
+            for it in item_nodes {
+                let Some(path) = it.path.clone() else {
+                    continue
+                };
+                let columns: Vec<String> =
+                    it
+                        .text
+                        .split(['\n', '　'])
+                        .map(str::trim)
+                        .filter(|c| !c.is_empty())
+                        .map(str::to_owned)
+                        .collect();
+                let first = columns.first().cloned().unwrap_or_default();
+                let label = local_label(&path);
+                let subitems: Vec<String> =
+                    it
+                        .children
+                        .iter()
+                        .filter_map(|s| Some(format!("{} {}", s.path.clone()?, one_line(&s.text))))
+                        .collect();
+                let note = if subitems.is_empty() {
+                    String::new()
+                } else {
+                    format!("細分: {}", subitems.join(" / "))
+                };
+                let body = b.hole(&format!("「{}」{}", one_line(&first), if note.is_empty() {
+                    String::new()
+                } else {
+                    format!(" ({note})")
+                }));
+                for a in parse::phrase(&it.text).ambiguities {
+                    b.ambiguity(&path, &a);
+                }
+                let residual = first.starts_with('前') && first.contains("に掲げるもののほか");
+                let body = if residual && !earlier.is_empty() {
+                    let prev: Vec<String> = earlier.iter().map(|n| format!("«{n}» x")).collect();
+                    format!("¬ ({}) ∧\n  {body}", prev.join(" ∨ "))
+                } else {
+                    body
+                };
+                let name = b.prop(&path, "", &label, &format!("{label}: 「{}」", one_line(&it.text)), &body);
+                earlier.push(name.clone());
+                if per_item && columns.len() > 1 {
+                    out.cases.push((path.clone(), name, columns[1..].join(" ")));
+                } else if conditional || per_item {
+                    out.conditions.push(name);
+                } else {
+                    out.members.push(name);
+                }
+            }
+            out.any = text.contains("行為") && !text.contains("事項");
+            break 'items out;
+        };
         let defined: Vec<String> =
             items.conditions.iter().cloned().chain(items.cases.iter().map(|(_, n, _)| n.clone())).collect();
         if !defined.is_empty() {
@@ -1293,7 +1204,86 @@ pub fn skeleton(
                         }
                     }
                     for (dpath, dlabel, g, who) in duties {
-                        let (deadline, open, start) = b.deadline(&dpath, &dlabel, s);
+                        let (deadline, open, start): (String, bool, Option<String>) = 'deadline: {
+                            let path: &str = &dpath;
+                            let label: &str = &dlabel;
+                            let filing = ["届け出", "提出", "申請", "報告"].iter().any(|v| s.predicate.contains(v));
+                            let authority =
+                                ["内閣総理大臣", "大臣", "長官", "知事", "行政庁"]
+                                    .iter()
+                                    .any(|a| s.text.contains(&format!("{a}に")));
+                            for t in &s.times {
+                                match t {
+                                    Time::WithoutDelay => break 'deadline (".withoutDelay".into(), true, None),
+                                    Time::Promptly => break 'deadline (".promptly".into(), true, None),
+                                    Time::Immediately => break 'deadline (".immediately".into(), true, None),
+                                    Time::Always => break 'deadline (".continuing".into(), true, None),
+                                    Time::InAdvance => {
+                                        break 'deadline (
+                                            format!(
+                                                ".inAdvanceOf ({})",
+                                                b.hole("the date of the act this must precede")
+                                            ),
+                                            false,
+                                            None,
+                                        )
+                                    },
+                                    Time::Before(what) => {
+                                        break 'deadline (
+                                            format!(".inAdvanceOf ({})", b.hole(&format!("the date of 「{what}」"))),
+                                            false,
+                                            None,
+                                        )
+                                    },
+                                    Time::By(what) => break 'deadline (
+                                        format!(".onOrBefore ({})", b.hole(&format!("the date 「{what}」"))),
+                                        false,
+                                        None,
+                                    ),
+                                    Time::Within { from, n, unit } => {
+                                        let period = match unit.as_str() {
+                                            "日" => format!(".days {n}"),
+                                            "週" | "週間" => format!(".weeks {n}"),
+                                            "月" | "箇月" | "か月" | "ヶ月" => format!(".months {n}"),
+                                            "年" => format!(".years {n}"),
+                                            _ => continue,
+                                        };
+                                        let from = from.clone().unwrap_or_else(|| "the event".into());
+                                        let start = b.fresh(&format!("{label}の起算日"));
+                                        let hole = b.hole(&format!("the date of 「{from}」"));
+                                        let facts = &b.facts;
+                                        let text =
+                                            format!(
+                                                "/-- {label}: 期間の起算点となる日（「{from}」）。 -/\n@[provision \"{path}\"]\ndef «{start}» (x : «{facts}») : Date :=\n  {hole}\n"
+                                            );
+                                        b.decls.push(Part {
+                                            name: Some(start.clone()),
+                                            choice: None,
+                                            text: text,
+                                        });
+                                        let start = format!("«{start}» x");
+                                        let last = format!("(Period.lastDay ({start}) ({period}))");
+                                        if filing && authority && unit == "日" {
+                                            let holidays =
+                                                b.field(
+                                                    "行政機関の休日",
+                                                    "List Date",
+                                                    "提出先の行政機関の休日（行政機関の休日に関する法律第一条。期限の末日が休日に当たるときは翌開庁日に延びる。同法第二条）。",
+                                                );
+                                            break 'deadline (
+                                                format!(".between ({start}) (Date.rollForward {last} {holidays} true)"),
+                                                false,
+                                                Some(start),
+                                            );
+                                        }
+                                        break 'deadline (format!(".between ({start}) {last}"), false, Some(start));
+                                    },
+                                    Time::Elapsed { .. } => { },
+                                }
+                            }
+                            let _ = path;
+                            break 'deadline (".continuing".into(), true, None);
+                        };
                         let standing = deadline == ".continuing";
 
                         // Fields are questions asked across the corpus: full labels.
@@ -1411,7 +1401,17 @@ def «{duty}» (x : «{facts}») : Option Deadline :=\n  if {cond}\n  then some 
                             .and_then(|a| Some(t[a + '「'.len_utf8() .. t[a..].find('」')? + a].to_owned()))
                             .unwrap_or_else(|| name_from(t));
                     let body = b.leaf(&path, &s.text, "定義の内容");
-                    let en = b.text_hole(&format!("English gloss of 「{term}」"));
+                    let en = {
+                        let what: &str = &format!("English gloss of 「{term}」");
+                        let id = format!("E{}", b.holes.len() + 1);
+                        let marker = format!("⟪{id}⟫");
+                        b.holes.push(Hole {
+                            id: id,
+                            marker: marker.clone(),
+                            what: what.to_owned(),
+                        });
+                        marker
+                    };
                     b.prop(&path, &format!("term \"{term}\" en \"{en}\""), &term, &doc, &body);
                 },
                 Modality::Penalty => {

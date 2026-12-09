@@ -40,8 +40,6 @@ const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem
 /// Appendices of the main provision (別表, 別記, 様式, 書式, 別図, 付録), citable by their
 /// title (`別表第一`); a 別表's rows by number (`別表第一/3`).
 const APPENDICES: [&str; 6] = ["AppdxTable", "AppdxNote", "AppdxStyle", "AppdxFormat", "AppdxFig", "Appdx"];
-const CONTAINERS: [&str; 7] =
-    ["Part", "Chapter", "Section", "Subsection", "Division", "MainProvision", "SupplProvision"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -85,22 +83,6 @@ pub struct LawFile {
     /// e-Gov `LawType`, mapped onto `SourceKind` where it fits.
     pub kind: Option<horei_api::SourceKind>,
     pub root: Node,
-}
-
-/// e-Gov's `LawType` attribute on `<Law>` → our source tier.
-fn kind_of(law_type: &str) -> Option<horei_api::SourceKind> {
-    use horei_api::SourceKind::*;
-
-    return Some(match law_type {
-        "Constitution" => Constitution,
-        "Act" => Act,
-        "CabinetOrder" => CabinetOrder,
-        "ImperialOrder" => CabinetOrder,
-        "MinisterialOrdinance" => Ordinance,
-        "Rule" => Rule,
-        "Misc" => PublicNotice,
-        _ => return None,
-    });
 }
 
 #[derive(Debug, Serialize)]
@@ -166,31 +148,6 @@ fn text_of(n: roxmltree::Node) -> String {
     return s.trim().to_string();
 }
 
-/// A table cell's text: its sentences (and item titles) separated, rather than run
-/// together.
-fn cell_text(n: roxmltree::Node) -> String {
-    let parts: Vec<String> = n.descendants().filter(|d| {
-        return d.is_element() && {
-            let t = d.tag_name().name();
-            t == "Sentence" || t.ends_with("Title")
-        };
-    }).map(text_of).filter(|t| !t.is_empty()).collect();
-    return if parts.is_empty() {
-        text_of(n)
-    } else {
-        parts.join("　")
-    };
-}
-
-/// What a figure stands for: e-Gov publishes figures and forms (様式) as images or
-/// PDF, outside the XML text.
-fn figure_note(n: roxmltree::Node) -> String {
-    return match n.attribute("src").filter(|s| !s.is_empty()) {
-        Some(src) => format!("［図・様式：本文データなし（{src}）］"),
-        None => "［図・様式：本文データなし（PDF のみ）］".to_string(),
-    };
-}
-
 fn child_text(n: roxmltree::Node, tag: &str) -> Option<String> {
     return n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty());
 }
@@ -201,103 +158,24 @@ struct Builder<'a> {
 }
 
 impl Builder<'_> {
-    fn status(&self, path: &str) -> Status {
-        return if self.cited.contains_key(path) {
-            Status::Cited
-        } else if self.cited.keys().any(|c| path.starts_with(&format!("{c}/"))) {
-            Status::Covered
-        } else if self.cited.keys().any(|c| c.starts_with(&format!("{path}/"))) {
-            Status::Partial
-        } else {
-            Status::None
-        };
-    }
-
     fn mark(&mut self, path: &Option<String>) -> (Option<Status>, Vec<String>) {
         return match path {
             Some(p) => {
                 self.all_paths.insert(p.clone());
-                (Some(self.status(p)), self.cited.get(p).cloned().unwrap_or_default())
+                (Some({
+                    let path: &str = p;
+                    if self.cited.contains_key(path) {
+                        Status::Cited
+                    } else if self.cited.keys().any(|c| path.starts_with(&format!("{c}/"))) {
+                        Status::Covered
+                    } else if self.cited.keys().any(|c| c.starts_with(&format!("{path}/"))) {
+                        Status::Partial
+                    } else {
+                        Status::None
+                    }
+                }), self.cited.get(p).cloned().unwrap_or_default())
             },
             None => (None, vec![]),
-        };
-    }
-
-    /// A table as rows of cells (`a ｜ b ｜ c`), with cells spanning several rows or
-    /// columns repeated or padded so columns line up. Rows of a 別表 are citable as
-    /// `<別表>/<row>`.
-    fn table(&mut self, n: roxmltree::Node, prefix: Option<&str>) -> Node {
-        let is_row = |d: &roxmltree::Node| d.has_tag_name("TableRow") || d.has_tag_name("TableHeaderRow");
-        let is_cell = |d: &roxmltree::Node| {
-            return d.has_tag_name("TableColumn") || d.has_tag_name("TableHeaderColumn");
-        };
-        let span = |d: roxmltree::Node, a: &str| {
-            return d.attribute(a).and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).max(1);
-        };
-
-        // Per column: the text of a cell spanning down, and the rows it still covers.
-        let mut spans: Vec<(String, usize)> = Vec::new();
-        let mut rows = Vec::new();
-        for (i, row) in n.descendants().filter(is_row).enumerate() {
-            let mut cells = Vec::new();
-            let mut own = row.children().filter(is_cell);
-            let mut col = 0;
-            loop {
-                if col < spans.len() && spans[col].1 > 0 {
-                    spans[col].1 -= 1;
-                    cells.push(spans[col].0.clone());
-                    col += 1;
-                    continue;
-                }
-                let Some(cell) = own.next() else {
-                    break
-                };
-                let text = cell_text(cell);
-                for k in 0 .. span(cell, "colspan") {
-                    let t = if k == 0 {
-                        text.clone()
-                    } else {
-                        String::new()
-                    };
-                    if spans.len() <= col {
-                        spans.resize(col + 1, (String::new(), 0));
-                    }
-                    spans[col] = (t.clone(), span(cell, "rowspan") - 1);
-                    cells.push(t);
-                    col += 1;
-                }
-            }
-            for carried in spans.iter_mut().skip(col) {
-                if carried.1 > 0 {
-                    carried.1 -= 1;
-                    cells.push(carried.0.clone());
-                }
-            }
-            let num = (i + 1).to_string();
-            let path = prefix.map(|p| format!("{p}/{num}"));
-            let (status, decls) = self.mark(&path);
-            rows.push(Node {
-                tag: "TableRow".into(),
-                num: Some(num),
-                path: path,
-                title: None,
-                caption: None,
-                text: cells.join(" ｜ "),
-                status: status,
-                decls: decls,
-                children: vec![],
-            });
-        }
-        return Node {
-            tag: "Table".into(),
-            num: None,
-            path: None,
-            title: child_text(n, "TableStructTitle"),
-            caption: None,
-            text: String::new(),
-            status: None,
-            decls: vec![],
-            children: rows,
         };
     }
 
@@ -332,7 +210,16 @@ impl Builder<'_> {
         let child_prefix = path.as_deref().or(prefix);
         for c in n.children().filter(|c| c.is_element()) {
             let ct = c.tag_name().name();
-            if CITABLE.contains(&ct) || CONTAINERS.contains(&ct) {
+            if CITABLE.contains(&ct) ||
+                [
+                    "Part",
+                    "Chapter",
+                    "Section",
+                    "Subsection",
+                    "Division",
+                    "MainProvision",
+                    "SupplProvision",
+                ].contains(&ct) {
                 children.push(self.build(c, child_prefix, in_main));
             } else if ct == "TableStruct" {
                 let rows = if appendix {
@@ -340,7 +227,96 @@ impl Builder<'_> {
                 } else {
                     None
                 };
-                children.push(self.table(c, rows));
+                children.push({
+                    let n = c;
+                    let prefix = rows;
+                    let is_row =
+                        |d: &roxmltree::Node| d.has_tag_name("TableRow") || d.has_tag_name("TableHeaderRow");
+                    let is_cell = |d: &roxmltree::Node| {
+                        return d.has_tag_name("TableColumn") || d.has_tag_name("TableHeaderColumn");
+                    };
+                    let span = |d: roxmltree::Node, a: &str| {
+                        return d.attribute(a).and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).max(1);
+                    };
+
+                    // Per column: the text of a cell spanning down, and the rows it still covers.
+                    let mut spans: Vec<(String, usize)> = Vec::new();
+                    let mut rows = Vec::new();
+                    for (i, row) in n.descendants().filter(is_row).enumerate() {
+                        let mut cells = Vec::new();
+                        let mut own = row.children().filter(is_cell);
+                        let mut col = 0;
+                        loop {
+                            if col < spans.len() && spans[col].1 > 0 {
+                                spans[col].1 -= 1;
+                                cells.push(spans[col].0.clone());
+                                col += 1;
+                                continue;
+                            }
+                            let Some(cell) = own.next() else {
+                                break
+                            };
+                            let text = {
+                                let n = cell;
+                                let parts: Vec<String> = n.descendants().filter(|d| {
+                                    return d.is_element() && {
+                                        let t = d.tag_name().name();
+                                        t == "Sentence" || t.ends_with("Title")
+                                    };
+                                }).map(text_of).filter(|t| !t.is_empty()).collect();
+                                if parts.is_empty() {
+                                    text_of(n)
+                                } else {
+                                    parts.join("　")
+                                }
+                            };
+                            for k in 0 .. span(cell, "colspan") {
+                                let t = if k == 0 {
+                                    text.clone()
+                                } else {
+                                    String::new()
+                                };
+                                if spans.len() <= col {
+                                    spans.resize(col + 1, (String::new(), 0));
+                                }
+                                spans[col] = (t.clone(), span(cell, "rowspan") - 1);
+                                cells.push(t);
+                                col += 1;
+                            }
+                        }
+                        for carried in spans.iter_mut().skip(col) {
+                            if carried.1 > 0 {
+                                carried.1 -= 1;
+                                cells.push(carried.0.clone());
+                            }
+                        }
+                        let num = (i + 1).to_string();
+                        let path = prefix.map(|p| format!("{p}/{num}"));
+                        let (status, decls) = self.mark(&path);
+                        rows.push(Node {
+                            tag: "TableRow".into(),
+                            num: Some(num),
+                            path: path,
+                            title: None,
+                            caption: None,
+                            text: cells.join(" ｜ "),
+                            status: status,
+                            decls: decls,
+                            children: vec![],
+                        });
+                    }
+                    Node {
+                        tag: "Table".into(),
+                        num: None,
+                        path: None,
+                        title: child_text(n, "TableStructTitle"),
+                        caption: None,
+                        text: String::new(),
+                        status: None,
+                        decls: vec![],
+                        children: rows,
+                    }
+                });
             } else if ct.ends_with("Struct") || ct == "List" {
                 // lists, figures, forms: their text as an untyped child, and a note for content
                 // that exists only as an image or PDF
@@ -351,7 +327,10 @@ impl Builder<'_> {
                         path: None,
                         title: None,
                         caption: None,
-                        text: figure_note(fig),
+                        text: match fig.attribute("src").filter(|s| !s.is_empty()) {
+                            Some(src) => format!("［図・様式：本文データなし（{src}）］"),
+                            None => "［図・様式：本文データなし（PDF のみ）］".to_string(),
+                        },
                         status: None,
                         decls: vec![],
                         children: vec![],
@@ -402,7 +381,20 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
     let title = find("LawTitle").map(text_of).with_context(|| format!("no LawTitle in the snapshot of {law_id}"))?;
     let body = find("LawBody").context("no LawBody")?;
     let kind = export.instruments.iter().find(|i| i.law_id == law_id).map(|i| i.kind).or_else(|| {
-        return find("Law").and_then(|l| l.attribute("LawType")).and_then(kind_of);
+        return find("Law").and_then(|l| l.attribute("LawType")).and_then(|law_type| {
+            use horei_api::SourceKind::*;
+
+            return Some(match law_type {
+                "Constitution" => Constitution,
+                "Act" => Act,
+                "CabinetOrder" => CabinetOrder,
+                "ImperialOrder" => CabinetOrder,
+                "MinisterialOrdinance" => Ordinance,
+                "Rule" => Rule,
+                "Misc" => PublicNotice,
+                _ => return None,
+            });
+        });
     });
     let mut cited: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for d in &export.decls {

@@ -172,10 +172,6 @@ fn function(d: &DeclExport) -> Option<(&Vec<horei_api::Param>, &Ty, &horei_api::
     };
 }
 
-fn is_deadline(ty: &Ty) -> bool {
-    matches!(ty, Ty::Option { elem } if matches !(&**elem, Ty::Named { name, .. } if name.ends_with("Deadline")))
-}
-
 fn is_truth(ty: &Ty) -> bool {
     matches!(ty, Ty::Prop | Ty::Bool)
 }
@@ -452,7 +448,13 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 continue;
             }
             let duties: Vec<&str> = here_users.iter().copied().filter(|n| {
-                return export.decl(n).and_then(function).is_some_and(|(_, ret, _)| is_deadline(ret));
+                return export.decl(n).and_then(function).is_some_and(|(_, ret, _)| {
+                    matches!(
+                        ret,
+                        Ty::Option { elem }
+                        if matches !(&**elem, Ty::Named { name, .. } if name.ends_with("Deadline"))
+                    )
+                });
             }).collect();
             if matches!(m, Modality::Duty | Modality::Effort) && duties.is_empty() {
                 add(
@@ -729,7 +731,7 @@ pub fn coverage(law: &LawIndex<'_>, prefix: Option<&str>) -> Coverage {
         }
     }
     let mut endings: Vec<(String, usize)> = endings.into_iter().collect();
-    endings.sort_by(|a, b| b.1.cmp(&a.1));
+    endings.sort_by_key(|e| std::cmp::Reverse(e.1));
     endings.truncate(15);
     c.unknown_endings = endings;
     return c;

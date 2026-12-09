@@ -68,15 +68,6 @@ struct Here {
     item: Option<u64>,
 }
 
-fn here(path: &str) -> Here {
-    let mut parts = path.split('/');
-    return Here {
-        article: parts.next().map(str::to_owned),
-        paragraph: parts.next().and_then(|p| p.parse().ok()),
-        item: parts.next().and_then(|p| p.parse().ok()),
-    };
-}
-
 struct Cursor<'a> {
     chars: &'a [char],
     i: usize,
@@ -170,7 +161,14 @@ fn is_ideograph(c: char) -> bool {
 /// All references in `text` (parenthetical contents included).
 pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     let chars: Vec<char> = text.chars().collect();
-    let me = here(&ctx.here);
+    let me = {
+        let mut parts = ctx.here.split('/');
+        Here {
+            article: parts.next().map(str::to_owned),
+            paragraph: parts.next().and_then(|p| p.parse().ok()),
+            item: parts.next().and_then(|p| p.parse().ok()),
+        }
+    };
     let article_index = |a: &str| ctx.articles.iter().position(|x| x == a);
     let mut out: Vec<Ref> = Vec::new();
 

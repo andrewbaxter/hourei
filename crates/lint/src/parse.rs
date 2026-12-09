@@ -199,7 +199,7 @@ fn head_noun(s: &str) -> &str {
             .char_indices()
             .filter(|(_, c)| "たるのいがをにでとしは、".contains(*c))
             .map(|(i, c)| i + c.len_utf8())
-            .last()
+            .next_back()
             .unwrap_or(0);
     return &s[cut..];
 }
@@ -221,11 +221,6 @@ impl Coord {
         };
     }
 }
-
-/// Larger connectors first: 並びに joins groups joined by 及び, 又は chooses between
-/// groups chosen by 若しくは. Between the and- and or-families the conventions fix no
-/// order; 又は is taken as the outer one and the mix is reported.
-const CONNECTORS: [(&str, bool); 4] = [("並びに", true), ("又は", false), ("及び", true), ("若しくは", false)];
 
 /// Parses the coordination of a phrase (parentheticals removed), returning the
 /// tree and what is ambiguous about it.
@@ -329,7 +324,10 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
 
 fn coord_at(s: &str, level: usize) -> Coord {
     let s = s.trim_matches(|c| c == '、' || c == '，' || c == ' ' || c == '　');
-    for (i, (connector, all)) in CONNECTORS.iter().enumerate().skip(level) {
+    for (
+        i,
+        (connector, all),
+    ) in [("並びに", true), ("又は", false), ("及び", true), ("若しくは", false)].iter().enumerate().skip(level) {
         // 「Aし、又はB」: a connector after a comma joins larger parts than the same connector
         // without one, so split there first.
         let with_comma = split_top(s, &format!("、{connector}"));
@@ -417,144 +415,6 @@ impl Modality {
     pub fn is_duty(self) -> bool {
         matches!(self, Modality::Duty | Modality::Effort | Modality::Prohibition)
     }
-}
-
-fn modality(predicate: &str) -> Option<Modality> {
-    let p = predicate.trim_end_matches('。');
-    let ends = |xs: &[&str]| xs.iter().any(|x| p.ends_with(x));
-    return Some(if ends(&["しなければならない", "なければならない", "責務を有する"]) {
-        if p.contains("努め") {
-            Modality::Effort
-        } else {
-            Modality::Duty
-        }
-    } else if ends(&["てはならない", "ではならない"]) {
-        Modality::Prohibition
-    } else if ends(&["ことができない", "ことはできない"]) {
-        Modality::Inability
-    } else if ends(&["ことができる", "差し支えない", "なくてもよい"]) {
-        Modality::Permission
-    } else if ends(&["この限りでない", "この限りではない"]) {
-        Modality::Exception
-    } else if ends(&["適用しない", "適用せず"]) {
-        Modality::NonApplication
-    } else if ends(&["準用する", "適用する"]) {
-        Modality::Application
-    } else if ends(&["をいう", "という"]) {
-        Modality::Definition
-    } else if ends(&["とみなす", "と推定する"]) {
-        Modality::Deeming
-    } else if ends(&["効力を失う"]) {
-        Modality::Lapse
-    } else if ends(&["に処する", "を科する", "を併科する", "追徴する", "没収する"]) {
-        Modality::Penalty
-    } else if ends(&["で定める", "に委任する", "が定める"]) {
-        Modality::Delegation
-    } else if ends(&["効力を生じない"]) {
-        Modality::NoEffect
-    } else if ends(&["を要しない"]) {
-        Modality::Exemption
-    } else if ends(
-        &["責任を負う", "責任を負わない", "義務を負う", "義務を負わない", "責めに任じない", "責めに任ずる", "責に任ずる", "責めを負う", "責任を免れる", "責を免れる"],
-    ) {
-        Modality::Liability
-    } else if ends(&["足りる"]) {
-        Modality::Sufficiency
-    } else if ends(&["を妨げない", "妨げるものではない", "影響されることはない", "変更されることはない"]) {
-        Modality::Saving
-    } else if ends(
-        &["権利を有する", "権利を有しない", "権利義務を有する", "代表権を有しない", "権限を有する", "権限を有しない", "議決権を有する", "議決権を有しない", "受ける権利を有する"],
-    ) {
-        Modality::Entitlement
-    } else if ends(
-        &[
-            "効力を生ずる",
-            "効力を生じる",
-            "効力を有する",
-            "効力を有しない",
-            "効力を妨げられない",
-            "消滅する",
-            "満了する",
-            "終了する",
-            "解散する",
-            "解散しない",
-            "承継する",
-            "職を失う",
-            "完成しない",
-            "帰属する",
-            "移転する",
-            "失効する",
-            "成立する",
-            "成立しない",
-            "となる",
-            "を取得する",
-            "取得しない",
-            "脱退する",
-            "無効とする",
-            "取り消すことができる",
-            "生ずる",
-            "存在する",
-            "回復する",
-        ],
-    ) {
-        Modality::Effect
-    } else if ends(&["罰する"]) {
-        Modality::Penalty
-    } else if ends(&["準ずる", "例による"]) {
-        Modality::Application
-    } else if ends(
-        &[
-            "とする",
-            "ものとする",
-            "による",
-            "に限る",
-            "を含む",
-            "を除く",
-            "同じ",
-            "同様とする",
-            "同様である",
-            "に従う",
-            "算入しない",
-            "算入する",
-            "計算する",
-            "切り捨てる",
-            "通算する",
-            "これを定める",
-            "置く",
-            "任命する",
-            "選任する",
-            "充てる",
-            "決定する",
-            "総理する",
-            "属する",
-            "専属する",
-            "ことがない",
-            "行う",
-            "掲示する",
-            "公示する",
-            "公告する",
-            "確定する",
-            "起算する",
-            "控除する",
-            "代表する",
-            "招集する",
-            "組織する",
-            "掌理する",
-            "つかさどる",
-            "指揮監督する",
-            "決する",
-            "定める",
-            "充当する",
-            "始める",
-            "及ぶ",
-            "してする",
-            "制定する",
-        ],
-    ) {
-        Modality::Stipulation
-    } else {
-        return None;
-    });
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -753,44 +613,6 @@ pub fn paren_kind(p: &str) -> ParenKind {
     };
 }
 
-const CONDITION_ENDS: [&str; 12] =
-    ["場合において", "場合には", "場合は", "ときは", "とき", "においては", "に当たつては", "に当たっては", "にあつては", "にあっては", "については", "ては"];
-
-fn segment_kind(seg: &str, have_subject: bool) -> SegmentKind {
-    let ends = |xs: &[&str]| xs.iter().any(|x| seg.ends_with(x));
-    return if ends(&["を除き", "を除くほか", "を除いて", "にかかわらず"]) {
-        SegmentKind::Exclusion
-    } else if ends(&["でなければ"]) {
-        SegmentKind::NegativeCondition
-    } else if ends(&CONDITION_ENDS) {
-        SegmentKind::Condition
-    } else if ends(&["遅滞なく", "あらかじめ", "直ちに", "速やかに", "以内に", "までに", "前に", "常に"]) {
-        SegmentKind::Time
-    } else if ends(&["ところにより", "により", "に従い", "に従つて", "に従って", "によつて", "によって"]) {
-        SegmentKind::Manner
-    } else if ends(&["に対し", "に対して"]) {
-        SegmentKind::Target
-    } else if ends(&["のほか", "するほか", "とともに", "に加え", "に加えて"]) {
-        SegmentKind::Besides
-    } else if ends(&["ため", "よう", "ように"]) {
-        SegmentKind::Purpose
-    } else if ends(&["であつて", "であって"]) {
-        SegmentKind::Qualifier
-    } else if seg.ends_with("」と") {
-        SegmentKind::Reading
-    } else if !have_subject && seg.ends_with('は') {
-        SegmentKind::Subject
-    } else if ends(&["ごとに", "の間は", "までの間", "を目途として", "において", "について", "に関し", "に関して"]) {
-        SegmentKind::Condition
-    } else if ends(&["を勘案し", "とみなして", "みなして", "を付して", "を示して", "に応じ", "に応じて"]) {
-        SegmentKind::Manner
-    } else if ends(&["し", "せ", "え", "て", "り", "け", "め", "ち", "き", "かつ"]) {
-        SegmentKind::Action
-    } else {
-        SegmentKind::Other
-    };
-}
-
 /// Time expressions in `s` (parentheticals removed).
 pub fn times(s: &str) -> Vec<Time> {
     let mut out = Vec::new();
@@ -871,112 +693,6 @@ pub fn times(s: &str) -> Vec<Time> {
     return out;
 }
 
-fn parse_one(text: &str, role: Role) -> Sentence {
-    let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
-    let text = text.as_str();
-    let stripped = strip_parens(text);
-    let mut outer = stripped.outer.trim_end_matches('。').to_string();
-    for prefix in ["ただし、", "この場合において、"] {
-        if let Some(rest) = outer.strip_prefix(prefix) {
-            outer = rest.to_string();
-        }
-    }
-    let raw = split_top(&outer, "、");
-
-    // A clause continued by a connector belongs to the clause before it.
-    let mut parts: Vec<String> = Vec::new();
-    for p in raw {
-        let continues = ["又は", "若しくは", "及び", "並びに", "かつ"].iter().any(|c| p.starts_with(c));
-        match parts.last_mut() {
-            Some(last) if continues => {
-                last.push('、');
-                last.push_str(&p);
-            },
-            _ => parts.push(p),
-        }
-    }
-
-    // Clauses ending in a verb's continuative form (「…し、」「…り、」) before the last are
-    // part of the predicate unless they end a known frame.
-    let predicate = parts.pop().unwrap_or_default();
-    let mut segments = Vec::new();
-    let mut subject = None;
-    let mut ambiguities = Vec::new();
-    for p in parts {
-        let kind = segment_kind(&p, subject.is_some());
-        if kind == SegmentKind::Subject {
-            let (tree, notes) = coord(p.trim_end_matches('は'));
-            subject = Some(tree);
-            ambiguities.extend(notes);
-        }
-        segments.push(Segment {
-            kind: kind,
-            text: p,
-        });
-    }
-
-    // A subject can also open the predicate clause: 「Xは、…」 was split above;
-    // 「Xは…しなければならない」 without a comma is left in it.
-    let modality = modality(&predicate);
-    let (_, notes) = coord(&predicate);
-    ambiguities.extend(notes);
-    for s in &segments {
-        if matches!(s.kind, SegmentKind::Condition | SegmentKind::Other) {
-            ambiguities.extend(coord(&s.text).1);
-        }
-    }
-    let duty = matches!(modality, Some(Modality::Duty | Modality::Effort));
-    let act = matches!(modality, Some(Modality::Prohibition | Modality::Inability));
-    for s in &segments {
-        if s.kind == SegmentKind::Condition && (duty || act) &&
-            ["に関し", "に関して", "について"].iter().any(|e| s.text.ends_with(e)) {
-            ambiguities.push(Ambiguity {
-                kind: AmbiguityKind::ConditionOrScope,
-                phrase: s.text.clone(),
-                readings: vec![
-                    "says what the rule concerns; not a condition for it to apply".into(),
-                    "a condition: the rule applies only to conduct in that connection".into(),
-                ],
-                default: Some(if duty {
-                    0
-                } else {
-                    1
-                }),
-                basis: Basis::Heuristic,
-            });
-        }
-    }
-    for t in times(&stripped.outer) {
-        if let Time::Before(what) = t {
-            ambiguities.push(Ambiguity {
-                kind: AmbiguityKind::Before,
-                phrase: format!("{what}前に"),
-                readings: vec![
-                    "before the act, so an earlier act on the same day counts (Deadline.inAdvanceOf: on or before that day)".into(),
-                    "no later than the day before the act".into(),
-                ],
-                default: Some(0),
-                basis: Basis::Open,
-            });
-        }
-    }
-    ambiguities.extend(paren_attachments(text));
-    return Sentence {
-        role: role,
-        text: text.to_string(),
-        times: times(&stripped.outer),
-        parens: stripped.parens.iter().map(|p| Paren {
-            kind: paren_kind(p),
-            text: p.clone(),
-        }).collect(),
-        segments: segments,
-        predicate: predicate,
-        modality: modality,
-        subject: subject,
-        ambiguities: ambiguities,
-    };
-}
-
 /// Parses a provision's sentence text (paragraph or article body) into its
 /// sentences: the main one, a proviso (ただし), a latter part (この場合において).
 pub fn sentences(text: &str) -> Vec<Sentence> {
@@ -1015,7 +731,307 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
         } else {
             Role::Main
         };
-        return parse_one(s, role);
+        let text: &str = s;
+        let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
+        let text = text.as_str();
+        let stripped = strip_parens(text);
+        let mut outer = stripped.outer.trim_end_matches('。').to_string();
+        for prefix in ["ただし、", "この場合において、"] {
+            if let Some(rest) = outer.strip_prefix(prefix) {
+                outer = rest.to_string();
+            }
+        }
+        let raw = split_top(&outer, "、");
+
+        // A clause continued by a connector belongs to the clause before it.
+        let mut parts: Vec<String> = Vec::new();
+        for p in raw {
+            let continues = ["又は", "若しくは", "及び", "並びに", "かつ"].iter().any(|c| p.starts_with(c));
+            match parts.last_mut() {
+                Some(last) if continues => {
+                    last.push('、');
+                    last.push_str(&p);
+                },
+                _ => parts.push(p),
+            }
+        }
+
+        // Clauses ending in a verb's continuative form (「…し、」「…り、」) before the last are
+        // part of the predicate unless they end a known frame.
+        let predicate = parts.pop().unwrap_or_default();
+        let mut segments = Vec::new();
+        let mut subject = None;
+        let mut ambiguities = Vec::new();
+        for p in parts {
+            let kind = {
+                let seg: &str = &p;
+                let have_subject = subject.is_some();
+                let ends = |xs: &[&str]| xs.iter().any(|x| seg.ends_with(x));
+                if ends(&["を除き", "を除くほか", "を除いて", "にかかわらず"]) {
+                    SegmentKind::Exclusion
+                } else if ends(&["でなければ"]) {
+                    SegmentKind::NegativeCondition
+                } else if ends(
+                    &[
+                        "場合において",
+                        "場合には",
+                        "場合は",
+                        "ときは",
+                        "とき",
+                        "においては",
+                        "に当たつては",
+                        "に当たっては",
+                        "にあつては",
+                        "にあっては",
+                        "については",
+                        "ては",
+                    ],
+                ) {
+                    SegmentKind::Condition
+                } else if ends(&["遅滞なく", "あらかじめ", "直ちに", "速やかに", "以内に", "までに", "前に", "常に"]) {
+                    SegmentKind::Time
+                } else if ends(&["ところにより", "により", "に従い", "に従つて", "に従って", "によつて", "によって"]) {
+                    SegmentKind::Manner
+                } else if ends(&["に対し", "に対して"]) {
+                    SegmentKind::Target
+                } else if ends(&["のほか", "するほか", "とともに", "に加え", "に加えて"]) {
+                    SegmentKind::Besides
+                } else if ends(&["ため", "よう", "ように"]) {
+                    SegmentKind::Purpose
+                } else if ends(&["であつて", "であって"]) {
+                    SegmentKind::Qualifier
+                } else if seg.ends_with("」と") {
+                    SegmentKind::Reading
+                } else if !have_subject && seg.ends_with('は') {
+                    SegmentKind::Subject
+                } else if ends(&["ごとに", "の間は", "までの間", "を目途として", "において", "について", "に関し", "に関して"]) {
+                    SegmentKind::Condition
+                } else if ends(&["を勘案し", "とみなして", "みなして", "を付して", "を示して", "に応じ", "に応じて"]) {
+                    SegmentKind::Manner
+                } else if ends(&["し", "せ", "え", "て", "り", "け", "め", "ち", "き", "かつ"]) {
+                    SegmentKind::Action
+                } else {
+                    SegmentKind::Other
+                }
+            };
+            if kind == SegmentKind::Subject {
+                let (tree, notes) = coord(p.trim_end_matches('は'));
+                subject = Some(tree);
+                ambiguities.extend(notes);
+            }
+            segments.push(Segment {
+                kind: kind,
+                text: p,
+            });
+        }
+        let modality = |predicate: &str| -> Option<Modality> {
+            let p = predicate.trim_end_matches('。');
+            let ends = |xs: &[&str]| xs.iter().any(|x| p.ends_with(x));
+            return Some(if ends(&["しなければならない", "なければならない", "責務を有する"]) {
+                if p.contains("努め") {
+                    Modality::Effort
+                } else {
+                    Modality::Duty
+                }
+            } else if ends(&["てはならない", "ではならない"]) {
+                Modality::Prohibition
+            } else if ends(&["ことができない", "ことはできない"]) {
+                Modality::Inability
+            } else if ends(&["ことができる", "差し支えない", "なくてもよい"]) {
+                Modality::Permission
+            } else if ends(&["この限りでない", "この限りではない"]) {
+                Modality::Exception
+            } else if ends(&["適用しない", "適用せず"]) {
+                Modality::NonApplication
+            } else if ends(&["準用する", "適用する"]) {
+                Modality::Application
+            } else if ends(&["をいう", "という"]) {
+                Modality::Definition
+            } else if ends(&["とみなす", "と推定する"]) {
+                Modality::Deeming
+            } else if ends(&["効力を失う"]) {
+                Modality::Lapse
+            } else if ends(&["に処する", "を科する", "を併科する", "追徴する", "没収する"]) {
+                Modality::Penalty
+            } else if ends(&["で定める", "に委任する", "が定める"]) {
+                Modality::Delegation
+            } else if ends(&["効力を生じない"]) {
+                Modality::NoEffect
+            } else if ends(&["を要しない"]) {
+                Modality::Exemption
+            } else if ends(
+                &["責任を負う", "責任を負わない", "義務を負う", "義務を負わない", "責めに任じない", "責めに任ずる", "責に任ずる", "責めを負う", "責任を免れる", "責を免れる"],
+            ) {
+                Modality::Liability
+            } else if ends(&["足りる"]) {
+                Modality::Sufficiency
+            } else if ends(&["を妨げない", "妨げるものではない", "影響されることはない", "変更されることはない"]) {
+                Modality::Saving
+            } else if ends(
+                &[
+                    "権利を有する",
+                    "権利を有しない",
+                    "権利義務を有する",
+                    "代表権を有しない",
+                    "権限を有する",
+                    "権限を有しない",
+                    "議決権を有する",
+                    "議決権を有しない",
+                    "受ける権利を有する",
+                ],
+            ) {
+                Modality::Entitlement
+            } else if ends(
+                &[
+                    "効力を生ずる",
+                    "効力を生じる",
+                    "効力を有する",
+                    "効力を有しない",
+                    "効力を妨げられない",
+                    "消滅する",
+                    "満了する",
+                    "終了する",
+                    "解散する",
+                    "解散しない",
+                    "承継する",
+                    "職を失う",
+                    "完成しない",
+                    "帰属する",
+                    "移転する",
+                    "失効する",
+                    "成立する",
+                    "成立しない",
+                    "となる",
+                    "を取得する",
+                    "取得しない",
+                    "脱退する",
+                    "無効とする",
+                    "取り消すことができる",
+                    "生ずる",
+                    "存在する",
+                    "回復する",
+                ],
+            ) {
+                Modality::Effect
+            } else if ends(&["罰する"]) {
+                Modality::Penalty
+            } else if ends(&["準ずる", "例による"]) {
+                Modality::Application
+            } else if ends(
+                &[
+                    "とする",
+                    "ものとする",
+                    "による",
+                    "に限る",
+                    "を含む",
+                    "を除く",
+                    "同じ",
+                    "同様とする",
+                    "同様である",
+                    "に従う",
+                    "算入しない",
+                    "算入する",
+                    "計算する",
+                    "切り捨てる",
+                    "通算する",
+                    "これを定める",
+                    "置く",
+                    "任命する",
+                    "選任する",
+                    "充てる",
+                    "決定する",
+                    "総理する",
+                    "属する",
+                    "専属する",
+                    "ことがない",
+                    "行う",
+                    "掲示する",
+                    "公示する",
+                    "公告する",
+                    "確定する",
+                    "起算する",
+                    "控除する",
+                    "代表する",
+                    "招集する",
+                    "組織する",
+                    "掌理する",
+                    "つかさどる",
+                    "指揮監督する",
+                    "決する",
+                    "定める",
+                    "充当する",
+                    "始める",
+                    "及ぶ",
+                    "してする",
+                    "制定する",
+                ],
+            ) {
+                Modality::Stipulation
+            } else {
+                return None;
+            });
+        };
+
+        // A subject can also open the predicate clause: 「Xは、…」 was split above;
+        // 「Xは…しなければならない」 without a comma is left in it.
+        let modality = modality(&predicate);
+        let (_, notes) = coord(&predicate);
+        ambiguities.extend(notes);
+        for s in &segments {
+            if matches!(s.kind, SegmentKind::Condition | SegmentKind::Other) {
+                ambiguities.extend(coord(&s.text).1);
+            }
+        }
+        let duty = matches!(modality, Some(Modality::Duty | Modality::Effort));
+        let act = matches!(modality, Some(Modality::Prohibition | Modality::Inability));
+        for s in &segments {
+            if s.kind == SegmentKind::Condition && (duty || act) &&
+                ["に関し", "に関して", "について"].iter().any(|e| s.text.ends_with(e)) {
+                ambiguities.push(Ambiguity {
+                    kind: AmbiguityKind::ConditionOrScope,
+                    phrase: s.text.clone(),
+                    readings: vec![
+                        "says what the rule concerns; not a condition for it to apply".into(),
+                        "a condition: the rule applies only to conduct in that connection".into(),
+                    ],
+                    default: Some(if duty {
+                        0
+                    } else {
+                        1
+                    }),
+                    basis: Basis::Heuristic,
+                });
+            }
+        }
+        for t in times(&stripped.outer) {
+            if let Time::Before(what) = t {
+                ambiguities.push(Ambiguity {
+                    kind: AmbiguityKind::Before,
+                    phrase: format!("{what}前に"),
+                    readings: vec![
+                        "before the act, so an earlier act on the same day counts (Deadline.inAdvanceOf: on or before that day)".into(),
+                        "no later than the day before the act".into(),
+                    ],
+                    default: Some(0),
+                    basis: Basis::Open,
+                });
+            }
+        }
+        ambiguities.extend(paren_attachments(text));
+        return Sentence {
+            role: role,
+            text: text.to_string(),
+            times: times(&stripped.outer),
+            parens: stripped.parens.iter().map(|p| Paren {
+                kind: paren_kind(p),
+                text: p.clone(),
+            }).collect(),
+            segments: segments,
+            predicate: predicate,
+            modality: modality,
+            subject: subject,
+            ambiguities: ambiguities,
+        };
     }).collect();
 }
 

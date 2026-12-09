@@ -41,11 +41,10 @@ use {
     },
 };
 
-/// Characters left as they are in an object name inside a URL.
-const KEY: &AsciiSet = &NON_ALPHANUMERIC.remove(b'-').remove(b'.').remove(b'_').remove(b'~');
-
 fn encode(s: &str) -> String {
-    return utf8_percent_encode(s, KEY).to_string();
+    return utf8_percent_encode(s, const {
+        &NON_ALPHANUMERIC.remove(b'-').remove(b'.').remove(b'_').remove(b'~') as &AsciiSet
+    }).to_string();
 }
 
 /// An object's version, for conditional writes: GCS's generation (`0` means "does
@@ -66,7 +65,21 @@ impl Store {
             if bucket.is_empty() || bucket.contains('/') {
                 bail!("{location}: expected gs://<bucket> (content lives at the bucket's root)");
             }
-            return Ok(Store::Gcs(Gcs::new(bucket)));
+            let endpoint =
+                std::env::var("HOREI_GCS_ENDPOINT")
+                    .ok()
+                    .filter(|v| !v.is_empty())
+                    .unwrap_or_else(|| "https://storage.googleapis.com".into());
+            let auth = match std::env::var("GOOGLE_OAUTH_ACCESS_TOKEN") {
+                Ok(t) if !t.is_empty() => Auth::Token(t),
+                _ => Auth::Metadata(Mutex::new(None)),
+            };
+            return Ok(Store::Gcs(Gcs {
+                bucket: bucket.into(),
+                endpoint: endpoint.trim_end_matches('/').into(),
+                auth: auth,
+                log: loga::Log::new_root(loga::WARN),
+            }));
         }
         let dir = location.strip_prefix("file://").unwrap_or(location);
         if dir.is_empty() {
@@ -101,7 +114,24 @@ impl Store {
                     Err(e) => Err(e).with_context(|| format!("reading {}", p.display())),
                 }
             },
-            Store::Gcs(g) => g.get(key).await,
+            Store::Gcs(g) => {
+                let url = g.object_url(key, "?alt=media")?;
+                match g.send_full(Method::GET, &url, g.authed().await?, vec![]).await {
+                    Ok((headers, body)) => {
+                        let generation =
+                            headers
+                                .get("x-goog-generation")
+                                .and_then(|v| v.to_str().ok())
+                                .and_then(|v| v.parse().ok())
+                                .with_context(|| {
+                                    format!("gs://{}/{key}: response without x-goog-generation", g.bucket)
+                                })?;
+                        Ok(Some((body, Generation(generation))))
+                    },
+                    Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(None),
+                    Err(e) => Err(anyhow!("reading gs://{}/{key}: {e}", g.bucket)),
+                }
+            },
         };
     }
 
@@ -131,7 +161,34 @@ impl Store {
                     .await
                     .with_context(|| format!("renaming {} to {}", tmp.display(), p.display()))
             },
-            Store::Gcs(g) => g.put(key, bytes, content_type, if_generation).await,
+            Store::Gcs(g) => {
+                let mut url =
+                    format!(
+                        "{}/upload/storage/v1/b/{}/o?uploadType=media&name={}",
+                        g.endpoint,
+                        encode(&g.bucket),
+                        encode(key)
+                    );
+                if let Some(Generation(generation)) = if_generation {
+                    url.push_str(&format!("&ifGenerationMatch={generation}"));
+                }
+                let url: Uri = url.parse().with_context(|| format!("upload url for {key}"))?;
+                let mut headers = g.authed().await?;
+                headers.insert(
+                    http::header::CONTENT_TYPE,
+                    HeaderValue::from_str(content_type).context("content type")?,
+                );
+                match g.send(Method::POST, &url, headers, bytes).await {
+                    Ok(_) => Ok(()),
+                    Err(e) if e.status() == Some(StatusCode::PRECONDITION_FAILED) => Err(
+                        anyhow!(
+                            "gs://{}/{key} changed while this was being written (another publish ran at the same time)",
+                            g.bucket
+                        ),
+                    ),
+                    Err(e) => Err(anyhow!("writing gs://{}/{key}: {e}", g.bucket)),
+                }
+            },
         };
     }
 
@@ -146,7 +203,17 @@ impl Store {
                 }
                 Ok(())
             },
-            Store::Gcs(g) => g.check_readable().await,
+            Store::Gcs(g) => {
+                let url: Uri =
+                    format!("{}/storage/v1/b/{}/o?maxResults=1&fields=items(name)", g.endpoint, encode(&g.bucket))
+                        .parse()
+                        .context("list url")?;
+                g
+                    .send(Method::GET, &url, g.authed().await?, vec![])
+                    .await
+                    .map(|_| ())
+                    .map_err(|e| anyhow!("listing gs://{}: {e}", g.bucket))
+            },
         };
     }
 
@@ -160,7 +227,52 @@ impl Store {
                 out.sort();
                 Ok(out)
             },
-            Store::Gcs(g) => g.list(prefix).await,
+            Store::Gcs(g) => {
+                #[derive(serde::Deserialize)]
+                #[serde(rename_all = "camelCase")]
+                struct Page {
+                    #[serde(default)]
+                    items: Vec<Item>,
+                    next_page_token: Option<String>,
+                }
+
+                #[derive(serde::Deserialize)]
+                struct Item {
+                    name: String,
+                }
+
+                let mut out = Vec::new();
+                let mut token: Option<String> = None;
+                loop {
+                    let mut url =
+                        format!(
+                            "{}/storage/v1/b/{}/o?prefix={}&fields=items(name),nextPageToken",
+                            g.endpoint,
+                            encode(&g.bucket),
+                            encode(prefix)
+                        );
+                    if let Some(t) = &token {
+                        url.push_str(&format!("&pageToken={}", encode(t)));
+                    }
+                    let url: Uri = url.parse().context("list url")?;
+                    let body =
+                        g
+                            .send(Method::GET, &url, g.authed().await?, vec![])
+                            .await
+                            .map_err(|e| anyhow!("listing gs://{}/{prefix}: {e}", g.bucket))?;
+                    let page: Page =
+                        serde_json::from_slice(
+                            &body,
+                        ).with_context(|| format!("listing gs://{}/{prefix}", g.bucket))?;
+                    out.extend(page.items.into_iter().map(|i| i.name));
+                    match page.next_page_token {
+                        Some(t) => token = Some(t),
+                        None => break,
+                    }
+                }
+                out.sort();
+                Ok(out)
+            },
         };
     }
 
@@ -176,7 +288,14 @@ impl Store {
                     Err(e) => Err(e).with_context(|| format!("deleting {}", p.display())),
                 }
             },
-            Store::Gcs(g) => g.delete(key).await,
+            Store::Gcs(g) => {
+                let url = g.object_url(key, "")?;
+                match g.send(Method::DELETE, &url, g.authed().await?, vec![]).await {
+                    Ok(_) => Ok(()),
+                    Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(()),
+                    Err(e) => Err(anyhow!("deleting gs://{}/{key}: {e}", g.bucket)),
+                }
+            },
         };
     }
 }
@@ -220,11 +339,6 @@ enum Auth {
     Metadata(Mutex<Option<(String, Instant)>>),
 }
 
-// `service-accounts`, plural: GCE's metadata server also answers the singular
-// alias, but Cloud Run's answers only the documented plural path (404 else).
-const METADATA_TOKEN: &str =
-    "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token";
-
 fn limits() -> htwrap::htreq::Limits {
     return htwrap::htreq::Limits::default()
         .with_read_header_time(Duration::from_secs(60))
@@ -232,70 +346,7 @@ fn limits() -> htwrap::htreq::Limits {
         .with_read_body_size(256 << 20);
 }
 
-/// Connect to a URL's host. An IP address is connected to directly: there is
-/// nothing to resolve, and resolving needs system DNS configuration that build
-/// sandboxes lack.
-async fn connect(
-    url: &Uri,
-) -> std::result::Result<htwrap::htreq::Conn<http_body_util::Full<bytes::Bytes>>, htwrap::htreq::Error> {
-    let (scheme, host, port) = htwrap::htreq::uri_parts(url)?;
-    return match host {
-        htwrap::htreq::Host::Ip(ip) => {
-            htwrap::htreq::connect_ips(limits(), ip.into(), htwrap::htreq::default_tls(), scheme, host, port).await
-        },
-        htwrap::htreq::Host::Name(_) => htwrap::htreq::connect(limits(), url).await,
-    };
-}
-
 impl Gcs {
-    fn new(bucket: &str) -> Gcs {
-        let endpoint =
-            std::env::var("HOREI_GCS_ENDPOINT")
-                .ok()
-                .filter(|v| !v.is_empty())
-                .unwrap_or_else(|| "https://storage.googleapis.com".into());
-        let auth = match std::env::var("GOOGLE_OAUTH_ACCESS_TOKEN") {
-            Ok(t) if !t.is_empty() => Auth::Token(t),
-            _ => Auth::Metadata(Mutex::new(None)),
-        };
-        return Gcs {
-            bucket: bucket.into(),
-            endpoint: endpoint.trim_end_matches('/').into(),
-            auth: auth,
-            log: loga::Log::new_root(loga::WARN),
-        };
-    }
-
-    async fn token(&self) -> Result<String> {
-        let cache = match &self.auth {
-            Auth::Token(t) => return Ok(t.clone()),
-            Auth::Metadata(cache) => cache,
-        };
-        if let Some((t, until)) = &*cache.lock().expect("token cache") {
-            if Instant::now() < *until {
-                return Ok(t.clone());
-            }
-        }
-
-        #[derive(serde::Deserialize)]
-        struct Token {
-            access_token: String,
-            expires_in: u64,
-        }
-
-        let url: Uri = METADATA_TOKEN.parse().expect("metadata url");
-        let mut headers = HeaderMap::new();
-        headers.insert("Metadata-Flavor", HeaderValue::from_static("Google"));
-        let body = self.send(Method::GET, &url, headers, vec![]).await.map_err(|e| {
-            anyhow!("no Google credentials: GOOGLE_OAUTH_ACCESS_TOKEN is unset and the metadata server \
-                     (present only on Google Cloud) gave no token: {e}")
-        })?;
-        let t: Token = serde_json::from_slice(&body).context("metadata server token response")?;
-        let until = Instant::now() + Duration::from_secs(t.expires_in.saturating_sub(60));
-        *cache.lock().expect("token cache") = Some((t.access_token.clone(), until));
-        return Ok(t.access_token);
-    }
-
     async fn send(
         &self,
         method: Method,
@@ -314,7 +365,22 @@ impl Gcs {
         headers: HeaderMap,
         body: Vec<u8>,
     ) -> std::result::Result<(HeaderMap, Vec<u8>), htwrap::htreq::Error> {
-        let mut conn = connect(url).await?;
+        let mut conn = {
+            let (scheme, host, port) = htwrap::htreq::uri_parts(url)?;
+            match host {
+                htwrap::htreq::Host::Ip(ip) => {
+                    htwrap::htreq::connect_ips(
+                        limits(),
+                        ip.into(),
+                        htwrap::htreq::default_tls(),
+                        scheme,
+                        host,
+                        port,
+                    ).await
+                },
+                htwrap::htreq::Host::Name(_) => htwrap::htreq::connect(limits(), url).await,
+            }
+        }?;
         let mut req =
             Request::builder()
                 .method(method)
@@ -335,12 +401,42 @@ impl Gcs {
     }
 
     async fn authed(&self) -> Result<HeaderMap> {
+        let token = 'token: {
+            let cache = match &self.auth {
+                Auth::Token(t) => break 'token t.clone(),
+                Auth::Metadata(cache) => cache,
+            };
+            if let Some((t, until)) = &*cache.lock().expect("token cache") {
+                if Instant::now() < *until {
+                    break 'token t.clone();
+                }
+            }
+
+            #[derive(serde::Deserialize)]
+            struct Token {
+                access_token: String,
+                expires_in: u64,
+            }
+
+            let url: Uri =
+                "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+                    .parse()
+                    .expect("metadata url");
+            let mut headers = HeaderMap::new();
+            headers.insert("Metadata-Flavor", HeaderValue::from_static("Google"));
+            let body = self.send(Method::GET, &url, headers, vec![]).await.map_err(|e| {
+                anyhow!("no Google credentials: GOOGLE_OAUTH_ACCESS_TOKEN is unset and the metadata server \
+                         (present only on Google Cloud) gave no token: {e}")
+            })?;
+            let t: Token = serde_json::from_slice(&body).context("metadata server token response")?;
+            let until = Instant::now() + Duration::from_secs(t.expires_in.saturating_sub(60));
+            *cache.lock().expect("token cache") = Some((t.access_token.clone(), until));
+            break 'token t.access_token;
+        };
         let mut h = HeaderMap::new();
         h.insert(
             http::header::AUTHORIZATION,
-            HeaderValue::from_str(
-                &format!("Bearer {}", self.token().await?),
-            ).context("access token is not a valid header value")?,
+            HeaderValue::from_str(&format!("Bearer {}", token)).context("access token is not a valid header value")?,
         );
         return Ok(h);
     }
@@ -349,122 +445,5 @@ impl Gcs {
         return format!("{}/storage/v1/b/{}/o/{}{query}", self.endpoint, encode(&self.bucket), encode(key))
             .parse()
             .with_context(|| format!("object url for {key}"));
-    }
-
-    async fn get(&self, key: &str) -> Result<Option<(Vec<u8>, Generation)>> {
-        let url = self.object_url(key, "?alt=media")?;
-        return match self.send_full(Method::GET, &url, self.authed().await?, vec![]).await {
-            Ok((headers, body)) => {
-                let generation =
-                    headers
-                        .get("x-goog-generation")
-                        .and_then(|v| v.to_str().ok())
-                        .and_then(|v| v.parse().ok())
-                        .with_context(|| {
-                            format!("gs://{}/{key}: response without x-goog-generation", self.bucket)
-                        })?;
-                Ok(Some((body, Generation(generation))))
-            },
-            Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(None),
-            Err(e) => Err(anyhow!("reading gs://{}/{key}: {e}", self.bucket)),
-        };
-    }
-
-    async fn put(
-        &self,
-        key: &str,
-        bytes: Vec<u8>,
-        content_type: &str,
-        if_generation: Option<Generation>,
-    ) -> Result<()> {
-        let mut url =
-            format!(
-                "{}/upload/storage/v1/b/{}/o?uploadType=media&name={}",
-                self.endpoint,
-                encode(&self.bucket),
-                encode(key)
-            );
-        if let Some(Generation(g)) = if_generation {
-            url.push_str(&format!("&ifGenerationMatch={g}"));
-        }
-        let url: Uri = url.parse().with_context(|| format!("upload url for {key}"))?;
-        let mut headers = self.authed().await?;
-        headers.insert(http::header::CONTENT_TYPE, HeaderValue::from_str(content_type).context("content type")?);
-        return match self.send(Method::POST, &url, headers, bytes).await {
-            Ok(_) => Ok(()),
-            Err(e) if e.status() == Some(StatusCode::PRECONDITION_FAILED) => Err(
-                anyhow!(
-                    "gs://{}/{key} changed while this was being written (another publish ran at the same time)",
-                    self.bucket
-                ),
-            ),
-            Err(e) => Err(anyhow!("writing gs://{}/{key}: {e}", self.bucket)),
-        };
-    }
-
-    async fn check_readable(&self) -> Result<()> {
-        let url: Uri =
-            format!("{}/storage/v1/b/{}/o?maxResults=1&fields=items(name)", self.endpoint, encode(&self.bucket))
-                .parse()
-                .context("list url")?;
-        return self
-            .send(Method::GET, &url, self.authed().await?, vec![])
-            .await
-            .map(|_| ())
-            .map_err(|e| anyhow!("listing gs://{}: {e}", self.bucket));
-    }
-
-    async fn list(&self, prefix: &str) -> Result<Vec<String>> {
-        #[derive(serde::Deserialize)]
-        #[serde(rename_all = "camelCase")]
-        struct Page {
-            #[serde(default)]
-            items: Vec<Item>,
-            next_page_token: Option<String>,
-        }
-
-        #[derive(serde::Deserialize)]
-        struct Item {
-            name: String,
-        }
-
-        let mut out = Vec::new();
-        let mut token: Option<String> = None;
-        loop {
-            let mut url =
-                format!(
-                    "{}/storage/v1/b/{}/o?prefix={}&fields=items(name),nextPageToken",
-                    self.endpoint,
-                    encode(&self.bucket),
-                    encode(prefix)
-                );
-            if let Some(t) = &token {
-                url.push_str(&format!("&pageToken={}", encode(t)));
-            }
-            let url: Uri = url.parse().context("list url")?;
-            let body =
-                self
-                    .send(Method::GET, &url, self.authed().await?, vec![])
-                    .await
-                    .map_err(|e| anyhow!("listing gs://{}/{prefix}: {e}", self.bucket))?;
-            let page: Page =
-                serde_json::from_slice(&body).with_context(|| format!("listing gs://{}/{prefix}", self.bucket))?;
-            out.extend(page.items.into_iter().map(|i| i.name));
-            match page.next_page_token {
-                Some(t) => token = Some(t),
-                None => break,
-            }
-        }
-        out.sort();
-        return Ok(out);
-    }
-
-    async fn delete(&self, key: &str) -> Result<()> {
-        let url = self.object_url(key, "")?;
-        return match self.send(Method::DELETE, &url, self.authed().await?, vec![]).await {
-            Ok(_) => Ok(()),
-            Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(()),
-            Err(e) => Err(anyhow!("deleting gs://{}/{key}: {e}", self.bucket)),
-        };
     }
 }

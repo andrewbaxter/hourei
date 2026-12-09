@@ -85,14 +85,6 @@ pub fn content_key(id: &str, file: &str) -> String {
     format!("content/{id}/{file}")
 }
 
-fn content_type(file: &str) -> &'static str {
-    return if file.ends_with(".json") {
-        "application/json"
-    } else {
-        "application/octet-stream"
-    };
-}
-
 /// The current manifest and its generation; `None` if nothing is published.
 pub async fn latest(store: &Store) -> Result<Option<(Manifest, Generation)>> {
     let Some((bytes, generation)) = store.get(MANIFEST).await? else {
@@ -249,7 +241,11 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
         }
     }
     for (file, bytes) in &files {
-        store.put(&content_key(&id, file), bytes.clone(), content_type(file), None).await?;
+        store.put(&content_key(&id, file), bytes.clone(), if file.ends_with(".json") {
+            "application/json"
+        } else {
+            "application/octet-stream"
+        }, None).await?;
     }
     let mut previous = Vec::new();
     if let Some((m, _)) = &current {
