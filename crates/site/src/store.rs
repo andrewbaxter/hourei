@@ -1,12 +1,3 @@
-//! Where published content lives: a GCS bucket in production, a directory for
-//! local runs and tests. Both are a flat key → bytes space with the operations
-//! publishing and serving need.
-//!
-//! GCS is reached through its JSON API with a bearer token: from
-//! `GOOGLE_OAUTH_ACCESS_TOKEN` when set (CI asks `google-github-actions/auth` for
-//! one; locally `gcloud auth print-access-token`), otherwise from the metadata
-//! server (Cloud Run). `HOREI_GCS_ENDPOINT` points the client at another server
-//! (tests).
 use {
     anyhow::{
         Context,
@@ -42,7 +33,6 @@ use {
 };
 
 enum Auth {
-    /// Tokens from the metadata server, cached until shortly before expiry.
     Metadata(Mutex<Option<(String, Instant)>>),
     Token(String),
 }
@@ -53,7 +43,6 @@ fn encode(s: &str) -> String {
     }).to_string();
 }
 
-/// A bucket over the GCS JSON API.
 pub struct Gcs {
     auth: Auth,
     pub bucket: String,
@@ -80,8 +69,6 @@ impl Gcs {
                 expires_in: u64,
             }
 
-            // `service-accounts`, plural: GCE's metadata server also answers the singular
-            // alias, but Cloud Run's answers only the documented plural path (404 else).
             let url: Uri =
                 "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
                     .parse()
@@ -121,7 +108,6 @@ impl Gcs {
         return Ok(self.send_full(method, url, headers, body).await?.1);
     }
 
-    /// Send a request; non-2xx statuses are `Error::Status`.
     async fn send_full(
         &self,
         method: Method,
@@ -165,8 +151,6 @@ impl Gcs {
     }
 }
 
-/// An object's version, for conditional writes: GCS's generation (`0` means "does
-/// not exist"). A directory store has no versions and reports `0`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Generation(pub i64);
 
@@ -183,7 +167,6 @@ pub enum Store {
 }
 
 impl Store {
-    /// `gs://bucket` or a directory (`file:///abs/dir`, or a plain path).
     pub async fn check_readable(&self) -> Result<()> {
         return match self {
             Store::Dir(d) => {
@@ -206,8 +189,6 @@ impl Store {
         };
     }
 
-    /// Delete an object. Deleting one that is already gone succeeds: the caller wants
-    /// it absent.
     pub async fn delete(&self, key: &str) -> Result<()> {
         return match self {
             Store::Dir(d) => {
@@ -236,7 +217,6 @@ impl Store {
         };
     }
 
-    /// The object and its generation; `None` if it does not exist.
     pub async fn get(&self, key: &str) -> Result<Option<(Vec<u8>, Generation)>> {
         return match self {
             Store::Dir(d) => {
@@ -268,7 +248,6 @@ impl Store {
         };
     }
 
-    /// Keys starting with `prefix`.
     pub async fn list(&self, prefix: &str) -> Result<Vec<String>> {
         return match self {
             Store::Dir(d) => {
@@ -364,9 +343,6 @@ impl Store {
         return Ok(dir.join(rel));
     }
 
-    /// Write an object. With `if_generation`, only if the object is still at that
-    /// generation (`Generation(0)`: only if it does not exist); a lost race is an
-    /// error.
     pub async fn put(
         &self,
         key: &str,
@@ -382,8 +358,6 @@ impl Store {
                         .await
                         .with_context(|| format!("creating {}", parent.display()))?;
                 }
-
-                // Write then rename, so a reader never sees half a file.
                 let tmp = p.with_extension("tmp-write");
                 tokio::fs::write(&tmp, bytes).await.with_context(|| format!("writing {}", tmp.display()))?;
                 tokio::fs::rename(&tmp, &p)

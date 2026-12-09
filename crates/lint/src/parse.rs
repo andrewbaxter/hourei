@@ -1,11 +1,3 @@
-//! Sentence structure of Japanese statutes, by the drafting conventions (法制執務):
-//! parentheticals, the clause frame of a provision sentence (subject, conditions,
-//! exclusions, manner, time, predicate), its modality, and the 及び/並びに/又は/若しくは
-//! coordination of phrases.
-//!
-//! The parser never guesses: what it cannot classify is kept as
-//! [`SegmentKind::Other`] and what is ambiguous is listed, so coverage can be
-//! measured and the encoder told what to decide.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -104,16 +96,13 @@ mod tests {
 
 use serde::Serialize;
 
-/// The いろは order of 号 subdivisions (イ, ロ, ハ…).
 pub const IROHA: &str = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス";
 
-/// A sentence with its top-level parentheticals taken out.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Ambiguity {
     pub basis: Basis,
     pub default: Option<usize>,
     pub kind: AmbiguityKind,
-    /// The words concerned.
     pub phrase: String,
     pub readings: Vec<String>,
 }
@@ -130,45 +119,31 @@ impl Ambiguity {
         format!("{:?} 「{}」: {}{default}", self.kind, self.phrase, readings.join(" "))
     }
 
-    /// Whether someone has to choose a reading (a convention settles the rest).
     pub fn needs_choice(&self) -> bool {
         return self.basis != Basis::Convention;
     }
 }
 
-/// What kind of choice an ambiguity leaves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum AmbiguityKind {
-    /// 「…前に」: whether an earlier act on the same day counts.
     Before,
-    /// 「…に関し」: a condition for the rule, or what it concerns.
     ConditionOrScope,
-    /// 「Aその他のB」 (A is an example of B) and 「Aその他B」 (A and B are separate).
     Illustration,
-    /// 及び and 又は in one phrase without the 並びに/若しくは hierarchy.
     MixedConnectors,
-    /// 「不確実な事項について断定的判断を提供し、又は…」: a leading modifier before coordinated phrases.
     ModifierScope,
-    /// What a 「（…を除く。）」「（…に限る。）」 narrows.
     ParenAttachment,
-    /// 「…譲渡をした個人又は法人」: a modifier before coordinated nouns.
     RelativeAttachment,
 }
 
-/// Where a default reading comes from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Basis {
-    /// A drafting convention (法制執務) settles it; recorded for reference.
     Convention,
-    /// The usual reading, but the text could mean otherwise: confirm it.
     Heuristic,
-    /// Nothing settles it: choose, and say why.
     Open,
 }
 
-/// A phrase's coordination: 及び/並びに join (all), 又は/若しくは choose (any).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Coord {
@@ -186,8 +161,6 @@ impl Coord {
     }
 }
 
-/// Parses the coordination of a phrase (parentheticals removed), returning the
-/// tree and what is ambiguous about it.
 pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
     let mut notes = Vec::new();
     let and = ["並びに", "及び"].into_iter().find(|c| s.contains(c));
@@ -201,8 +174,6 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
             kind: AmbiguityKind::MixedConnectors,
             phrase: s.to_owned(),
             readings: vec![show(or), show(and)],
-            // The parser's guess was right only about a quarter of the time (agents/audit):
-            // ask, without steering.
             default: None,
             basis: Basis::Open,
         });
@@ -234,8 +205,6 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
                 }
             }
         }
-
-        // 「…譲渡をした個人又は法人」
         if texts.len() > 1 {
             let head = head_noun(&first);
             let leaves_only = parts[1..].iter().all(|p| matches!(p, Coord::Leaf(_)));
@@ -292,8 +261,6 @@ fn coord_at(s: &str, level: usize) -> Coord {
         i,
         (connector, all),
     ) in [("並びに", true), ("又は", false), ("及び", true), ("若しくは", false)].iter().enumerate().skip(level) {
-        // 「Aし、又はB」: a connector after a comma joins larger parts than the same connector
-        // without one, so split there first.
         let with_comma = split_top(s, &format!("、{connector}"));
         let parts = if with_comma.len() >= 2 {
             with_comma
@@ -306,7 +273,6 @@ fn coord_at(s: &str, level: usize) -> Coord {
         let mut items = Vec::new();
         let last = parts.len() - 1;
         for (k, part) in parts.iter().enumerate() {
-            // 「A、B及びC」: the earlier members are listed with 、.
             let members = if k < last && !part.contains("し、") && !part.contains("り、") {
                 split_top(part, "、")
             } else {
@@ -328,8 +294,6 @@ fn coord_at(s: &str, level: usize) -> Coord {
     return Coord::Leaf(s.to_string());
 }
 
-/// The head noun of a phrase (「…譲渡をした個人」 → 個人): what follows its last particle or
-/// verb ending.
 fn head_noun(s: &str) -> &str {
     let cut =
         s
@@ -352,47 +316,26 @@ pub fn is_numeral(c: char) -> bool {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Modality {
-    /// 準用する
     Application,
-    /// とみなす
     Deeming,
-    /// をいう
     Definition,
-    /// 〜で定める / 〜に委任する
     Delegation,
-    /// しなければならない
     Duty,
-    /// A legal effect: 効力を生ずる, 消滅する, 満了する, 承継する, その職を失う
     Effect,
-    /// 努めなければならない
     Effort,
-    /// 権利を有する, 権限を有する, 議決権を有する (or not)
     Entitlement,
-    /// この限りでない
     Exception,
-    /// 〜を要しない
     Exemption,
-    /// することができない
     Inability,
-    /// 効力を失う
     Lapse,
-    /// 責任を負う
     Liability,
-    /// 効力を生じない
     NoEffect,
-    /// 適用しない
     NonApplication,
-    /// に処する
     Penalty,
-    /// することができる
     Permission,
-    /// してはならない
     Prohibition,
-    /// 〜を妨げない
     Saving,
-    /// とする / ものとする
     Stipulation,
-    /// 〜で足りる
     Sufficiency,
 }
 
@@ -402,7 +345,6 @@ impl Modality {
     }
 }
 
-/// Kanji (or ASCII/full-width) numeral → number: 一, 十, 二十一, 百三十八, 千.
 pub fn number(s: &str) -> Option<u64> {
     if s.is_empty() {
         return None;
@@ -454,8 +396,6 @@ pub struct Paren {
     pub text: String,
 }
 
-/// What each 「（…を除く。）」「（…に限る。）」「（…を含む。）」 in `text` narrows: by convention the
-/// words right before it.
 fn paren_attachments(text: &str) -> Vec<Ambiguity> {
     let chars: Vec<char> = text.chars().collect();
     let mut out = Vec::new();
@@ -479,12 +419,7 @@ fn paren_attachments(text: &str) -> Vec<Ambiguity> {
                 if !(t.ends_with("を除く") || t.ends_with("に限る") || t.ends_with("を含む")) {
                     continue;
                 }
-
-                // The noun phrase right before: back to a comma, without a leading connector.
                 let before: String = strip_parens(&chars[..open].iter().collect::<String>()).outer;
-
-                // 「Aし、又はBする行為（…を除く。）」: the phrase is the whole coordination, so go back over
-                // commas followed by a connector.
                 let connectors = ["又は", "若しくは", "及び", "並びに", "かつ"];
                 let pieces: Vec<&str> = before.split('、').collect();
                 let mut k = pieces.len().saturating_sub(1);
@@ -537,20 +472,15 @@ pub fn paren_kind(p: &str) -> ParenKind {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ParenKind {
-    /// 以下「X」という / 「X」という
     Definition {
         term: String,
     },
-    /// 〜を除く
     Exclusion,
     Gloss,
-    /// 〜を含む
     Inclusion,
-    /// 以下…において同じ
     Scope,
 }
 
-/// Item text: a phrase, possibly in columns (a 号 with its 定める者).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Phrase {
     pub ambiguities: Vec<Ambiguity>,
@@ -582,10 +512,8 @@ pub fn phrase(text: &str) -> Phrase {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Role {
-    /// この場合において、… (後段)
     Latter,
     Main,
-    /// ただし、…
     Proviso,
 }
 
@@ -598,30 +526,18 @@ pub struct Segment {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SegmentKind {
-    /// 〜し、 (a verb the predicate continues: 「作成し、…提出しなければならない」)
     Action,
-    /// 〜のほか, 〜するほか, 〜とともに
     Besides,
-    /// 〜とき(は), 〜場合(において/には/は), 〜に当たつては, 〜においては
     Condition,
-    /// 〜を除き, 〜を除くほか, 〜にかかわらず
     Exclusion,
-    /// 〜により, 〜ところにより, 〜に従い
     Manner,
-    /// 〜でなければ
     NegativeCondition,
     Other,
-    /// 〜ため, 〜よう
     Purpose,
-    /// 〜であつて (a description the next clause continues)
     Qualifier,
-    /// 「A」とあるのは「B」と (読み替え)
     Reading,
-    /// 〜は (the actor or topic)
     Subject,
-    /// 〜に対し
     Target,
-    /// 遅滞なく, あらかじめ, 〜以内に, 〜までに, 〜前に
     Time,
 }
 
@@ -638,12 +554,8 @@ pub struct Sentence {
     pub times: Vec<Time>,
 }
 
-/// Parses a provision's sentence text (paragraph or article body) into its
-/// sentences: the main one, a proviso (ただし), a latter part (この場合において).
 pub fn sentences(text: &str) -> Vec<Sentence> {
     let stripped = strip_parens(text);
-
-    // Split the original at the 。 that are outside parentheses.
     let mut out = Vec::new();
     let mut depth = 0usize;
     let mut quote = 0usize;
@@ -687,8 +599,6 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
             }
         }
         let raw = split_top(&outer, "、");
-
-        // A clause continued by a connector belongs to the clause before it.
         let mut parts: Vec<String> = Vec::new();
         for p in raw {
             let continues = ["又は", "若しくは", "及び", "並びに", "かつ"].iter().any(|c| p.starts_with(c));
@@ -700,9 +610,6 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
                 _ => parts.push(p),
             }
         }
-
-        // Clauses ending in a verb's continuative form (「…し、」「…り、」) before the last are
-        // part of the predicate unless they end a known frame.
         let predicate = parts.pop().unwrap_or_default();
         let mut segments = Vec::new();
         let mut subject = None;
@@ -916,9 +823,6 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
                 return None;
             });
         };
-
-        // A subject can also open the predicate clause: 「Xは、…」 was split above;
-        // 「Xは…しなければならない」 without a comma is left in it.
         let modality = modality(&predicate);
         let (_, notes) = coord(&predicate);
         ambiguities.extend(notes);
@@ -980,8 +884,6 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
     }).collect();
 }
 
-/// Parses an item's text: columns (separated by whitespace in the XML) as
-/// coordinated phrases.
 pub fn split_top(s: &str, sep: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut quote = 0usize;
@@ -1006,8 +908,6 @@ pub fn split_top(s: &str, sep: &str) -> Vec<String> {
     return out;
 }
 
-/// Removes top-level （…）, keeping their contents (nested ones included) in order.
-/// 「…」 quotations stay in place.
 pub fn strip_parens(s: &str) -> Stripped {
     let mut outer = String::new();
     let mut parens = Vec::new();
@@ -1045,16 +945,12 @@ pub struct Stripped {
     pub parens: Vec<String>,
 }
 
-/// A time expression of the predicate or its segments.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Time {
     Always,
-    /// 「〜前に」
     Before(String),
-    /// 「〜までに」
     By(String),
-    /// 「n unit を経過」: the period has passed (the day after its last day)
     Elapsed {
         n: u64,
         unit: String,
@@ -1062,7 +958,6 @@ pub enum Time {
     Immediately,
     InAdvance,
     Promptly,
-    /// 「（from から）n unit 以内に」
     Within {
         from: Option<String>,
         n: u64,
@@ -1071,7 +966,6 @@ pub enum Time {
     WithoutDelay,
 }
 
-/// Time expressions in `s` (parentheticals removed).
 pub fn times(s: &str) -> Vec<Time> {
     let mut out = Vec::new();
     for (
@@ -1102,8 +996,6 @@ pub fn times(s: &str) -> Vec<Time> {
                 while j > 0 && is_numeral(chars[j - 1]) {
                     j -= 1;
                 }
-
-                // 「三月」: 月 after a numeral is months; 「この月」 is not.
                 if j < i {
                     let n = number(&chars[j .. i].iter().collect::<String>());
                     if let Some(n) = n {

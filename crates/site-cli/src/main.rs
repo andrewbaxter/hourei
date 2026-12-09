@@ -1,4 +1,3 @@
-//! `horei-site`: generate the explorer's data and publish it.
 use {
     aargvark::Aargvark,
     anyhow::{
@@ -17,36 +16,23 @@ use {
 };
 
 //# genemichaels-norm-skip
-/// Generate the explorer's data from the corpus and the statute snapshots, and
-/// publish it.
 #[derive(Aargvark)]
 #[vark(break_help)]
 enum Cmd {
-    /// Write the data directory (corpus.json, index.json, law/, view/). Fails when a
-    /// citation matches no element of its snapshot.
     Generate {
-        /// corpus.json written by `#export_corpus`. [default: lean/.lake/build/corpus.json]
         corpus: Option<PathBuf>,
-        /// Directory of e-Gov XML snapshots. [default: snapshots]
         snapshots: Option<PathBuf>,
         #[vark(flag = "--out")]
         out: PathBuf,
     },
-    /// Publish a generated data directory as the current version.
     Publish {
-        /// The data directory `generate` wrote.
         #[vark(flag = "--data")]
         data: PathBuf,
-        /// `gs://<bucket>` or a directory. [env: HOREI_CONTENT]
         to: Option<String>,
-        /// What the data was generated from (the commit). [env: GITHUB_SHA] [default: ""]
         source: Option<String>,
-        /// Versions to keep, the new one included. [default: 10]
         keep: Option<usize>,
     },
-    /// Print the current manifest.
     Latest {
-        /// `gs://<bucket>` or a directory. [env: HOREI_CONTENT]
         from: Option<String>,
     },
 }

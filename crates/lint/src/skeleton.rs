@@ -1,10 +1,3 @@
-//! A Lean skeleton for an article, built from its parse: the facts structure, one
-//! declaration per duty, prohibition, power, definition and penalty with its
-//! citation and type, conditions composed from the clause frame and the items,
-//! deadlines (holiday roll-forward included), checks of who a rule is about,
-//! delegated terms, and pointers to the encoded provisions the text relies on.
-//! What the parser cannot decide is a _leaf_: a cited `Prop` with a `sorry` body
-//! and the words it stands for, for a model (or a person) to fill in.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -120,7 +113,6 @@ use {
 
 const DIGITS: [&str; 10] = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
-/// `52_61_7` → 第五十二条の六十一の七.
 pub fn article_label(article: &str) -> String {
     let mut parts = article.split('_');
     let mut s = format!("第{}条", kanji(parts.next().and_then(|p| p.parse().ok()).unwrap_or(0)));
@@ -131,7 +123,6 @@ pub fn article_label(article: &str) -> String {
     return s;
 }
 
-/// 「三百万円」「三年」 and the like: kanji with 万/億.
 pub fn big_number(s: &str) -> Option<u64> {
     let mut total = 0u64;
     let mut rest = s;
@@ -147,7 +138,6 @@ pub fn big_number(s: &str) -> Option<u64> {
     return Some(total);
 }
 
-/// The text of a fenced block tagged `tag` (「`` ```leaves ``」 or 「`` ```lean leaves ``」).
 fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
     let start =
         [format!("```{tag}"), format!("```lean {tag}")].iter().filter_map(|m| text.find(m.as_str())).min()?;
@@ -161,33 +151,24 @@ fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
 }
 
 struct Builder<'a> {
-    /// Ambiguities per path so far, for their ids.
     ambiguity_count: std::collections::BTreeMap<String, usize>,
     choices: Vec<Choice>,
     decls: Vec<Part>,
-    /// Declarations made so far, by the path they cite.
     defined_at: Vec<(String, String)>,
     export: &'a Export,
     facts: String,
     fields: Vec<Field>,
     holes: Vec<Hole>,
     imports: BTreeSet<String>,
-    /// Corpus types the facts use, which get an `Inhabited` instance here so test
-    /// cases can start from `default`.
     inhabit: BTreeSet<String>,
-    /// Item definitions by paragraph path, for 「前項各号」.
     items_at: std::collections::BTreeMap<String, Vec<String>>,
     law: &'a LawIndex<'a>,
     module: String,
     names: BTreeSet<String>,
-    /// The fields of structures the skeleton uses, for the tests.
     shapes: BTreeSet<String>,
 }
 
 impl Builder<'_> {
-    /// Who the rule binds or is about, when the corpus has no definition for it: a
-    /// leaf, so the rule still asks (「銀行は、…してはならない」 binds a bank only). Authorities
-    /// and non-persons (「前項の契約には」) are skipped.
     fn actor(&mut self, path: &str, who: &str) -> Option<String> {
         let who = who.trim_start_matches("当該").trim_start_matches("その");
         if who.is_empty() || who.ends_with('に') || who.ends_with("には") ||
@@ -199,7 +180,6 @@ impl Builder<'_> {
         );
     }
 
-    /// Records an ambiguity: a choice for the model where nothing settles it.
     fn ambiguity(&mut self, path: &str, a: &parse::Ambiguity) {
         let k = self.ambiguity_count.entry(path.to_owned()).or_default();
         *k += 1;
@@ -231,20 +211,15 @@ impl Builder<'_> {
         });
     }
 
-    /// One condition segment as an expression.
     fn condition(&mut self, path: &str, text: &str, items: &Items) -> String {
         let mut parts = Vec::new();
         let core = parse::strip_parens(text).outer;
-
-        // 「Xが次の各号のいずれかに該当することとなつたときは、当該各号に定める者は」: each item is its own duty's condition.
         if core.contains("各号") && !items.cases.is_empty() {
             return match core.split_once('が') {
                 Some((who, _)) => self.participant(who, "").unwrap_or_else(|| "True".into()),
                 None => "True".into(),
             };
         }
-
-        // 「Xが次の各号のいずれかに該当するとき」
         if core.contains("各号") && !items.conditions.is_empty() {
             if let Some((who, _)) = core.split_once('が') {
                 if let Some(p) = self.participant(who, "") {
@@ -266,9 +241,6 @@ impl Builder<'_> {
                 break 'delegated None;
             };
             let core = name_from(text);
-
-            // Only a bare delegated category (「内閣府令で定める場合」), not a clause that merely
-            // mentions one.
             if !core.starts_with(w) || core.chars().count() > w.chars().count() + 6 {
                 break 'delegated None;
             }
@@ -311,8 +283,6 @@ impl Builder<'_> {
         if let Some(d) = delegated {
             return d;
         }
-
-        // 「前項各号のいずれかに該当する」: the items already defined.
         if core.contains("のいずれか") || core.contains("に該当") {
             let ctx_refs = crate::refs::refs(&core, &self.law.context(path));
             if let Some(defs) =
@@ -366,7 +336,6 @@ impl Builder<'_> {
         return name;
     }
 
-    /// A hole for the model: `sorry /- L3: what -/`.
     fn hole(&mut self, what: &str) -> String {
         let id = format!("L{}", self.holes.len() + 1);
         let marker = format!("sorry /- {id}: {} -/", what.replace("-/", "－/"));
@@ -384,7 +353,6 @@ impl Builder<'_> {
         }
     }
 
-    /// A leaf: what the parser leaves to judgment, as a cited `Prop` to fill in.
     fn leaf(&mut self, path: &str, text: &str, note: &str) -> String {
         let label = local_label(path);
         let base = format!("{label}_{}", name_from(text));
@@ -398,8 +366,6 @@ impl Builder<'_> {
         format!("«{name}» x")
     }
 
-    /// A check that a person the clause names is what the term defines
-    /// (「電子決済等代行業者が…」「電子決済等代行業者は」).
     fn participant(&mut self, word: &str, role: &str) -> Option<String> {
         let word = word.trim_start_matches("当該").trim_start_matches("その");
         let d = {
@@ -469,7 +435,6 @@ instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»
     }
 }
 
-/// An ambiguity, by id, with its readings.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Choice {
     pub default: Option<usize>,
@@ -484,7 +449,6 @@ struct Field {
     ty: String,
 }
 
-/// Something left to the model: `L…` an expression, `E…` a gloss, `SUMMARY`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Hole {
     pub id: String,
@@ -492,16 +456,11 @@ pub struct Hole {
     pub what: String,
 }
 
-/// How a paragraph uses its items.
 #[derive(Default)]
 struct Items {
-    /// For members: whether one suffices (行為 one may not do) or all are needed.
     any: bool,
-    /// 「当該各号に定める者」: per item, its case's definition and the second column.
     cases: Vec<(String, String, String)>,
-    /// Items that are alternative (or joint) conditions: their definitions.
     conditions: Vec<String>,
-    /// Items listing what an act covers (事項, 行為, 書類): their definitions.
     members: Vec<String>,
 }
 
@@ -545,7 +504,6 @@ fn lean_ty(ty: &Ty) -> String {
     };
 }
 
-/// The label within its article (第一項第二号), for names inside the article's namespace.
 pub fn local_label(path: &str) -> String {
     let full = path_label(path);
     let art = article_label(path.split('/').next().unwrap_or(""));
@@ -555,8 +513,6 @@ pub fn local_label(path: &str) -> String {
     };
 }
 
-/// A name from statute words: particles that only join the clause dropped,
-/// punctuation removed, kept short.
 fn name_from(text: &str) -> String {
     let mut t: String = parse::strip_parens(text).outer;
     for end in [
@@ -589,8 +545,6 @@ fn one_line(s: &str) -> String {
     return s.split_whitespace().collect::<Vec<_>>().join(" ");
 }
 
-/// A piece of the module: a declaration (named), a choice (an ambiguity's line) or
-/// a comment.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Part {
     pub choice: Option<String>,
@@ -598,7 +552,6 @@ pub struct Part {
     pub text: String,
 }
 
-/// `52_61_7/1/2` → 第五十二条の六十一の七第一項第二号.
 pub fn path_label(path: &str) -> String {
     let parts: Vec<&str> = path.split('/').collect();
     let mut s = article_label(parts[0]);
@@ -669,17 +622,13 @@ fn short(name: &str) -> &str {
     };
 }
 
-/// A module with holes, and how to fill them.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Skeleton {
     pub choices: Vec<Choice>,
-    /// The facts structure's fields as generated.
     pub fields: Vec<String>,
     pub foot: String,
-    /// Imports to the facts structure's header line.
     pub head: String,
     pub holes: Vec<Hole>,
-    /// `«銀行法» «銀行法».«第…条»`: what the tests open.
     #[serde(default)]
     pub opens: String,
     pub parts: Vec<Part>,
@@ -702,8 +651,6 @@ impl Skeleton {
         return out;
     }
 
-    /// The rules the parser built (not leaves): what every test case records for the
-    /// interpreter.
     pub fn rules(&self) -> Vec<String> {
         return self
             .parts
@@ -713,10 +660,6 @@ impl Skeleton {
             .collect();
     }
 
-    /// The module from an answer giving the holes (`` ```leaves ``), and optionally
-    /// new types (`` ```lean declarations ``), fields (`` ```lean fields ``), whole
-    /// declarations to replace or add (`` ```lean replace ``) and readings
-    /// (`` ```readings ``). Errors say what to resend.
     pub fn splice(&self, answer: &str) -> Result<String, String> {
         let leaves = block(answer, "leaves").ok_or("no ```leaves block in the answer")?;
         let mut values: Vec<(String, String)> = Vec::new();
@@ -740,8 +683,6 @@ impl Skeleton {
                 last.1.push_str(line);
             }
         }
-
-        // Values for holes that do not exist are ignored.
         let get = |id: &str| values.iter().find(|(i, _)| i == id).map(|(_, v)| v.trim().to_owned());
         let missing: Vec<&str> =
             self.holes.iter().map(|h| h.id.as_str()).filter(|i| get(i).is_none_or(|v| v.is_empty())).collect();
@@ -761,8 +702,6 @@ impl Skeleton {
             }
             return t;
         };
-
-        // Readings.
         let mut chosen: Vec<(String, usize, String)> = Vec::new();
         if let Some(r) = block(answer, "readings") {
             for line in r.lines().filter(|l| !l.trim().is_empty()) {
@@ -787,8 +726,6 @@ impl Skeleton {
                 chosen.push((id.to_owned(), n, why.to_owned()));
             }
         }
-
-        // Whole declarations to replace, and new ones.
         let replacements = block(answer, "replace").map(|src| {
             let mut out: Vec<(Option<String>, String)> = Vec::new();
             for para in src.split("\n\n") {
@@ -860,8 +797,6 @@ impl Skeleton {
                 text: fill(&p.text),
             });
         }
-
-        // New definitions over the facts go right after the structure.
         let extra: Vec<Part> =
             replacements
                 .iter()
@@ -892,7 +827,6 @@ impl Skeleton {
         return Ok(fill(&out));
     }
 
-    /// The tests: generated from a `` ```cases `` block, or a `` ```lean tests `` block as written.
     pub fn tests(&self, answer: &str) -> Result<String, String> {
         if let Some(c) = block(answer, "cases") {
             return tests_from_cases(&self.opens, &self.rules(), c);
@@ -900,7 +834,6 @@ impl Skeleton {
         return block(answer, "tests").map(str::to_owned).ok_or_else(|| "no ```cases block in the answer".into());
     }
 
-    /// The module with its holes, as shown to the model.
     pub fn text(&self) -> String {
         return self.render(
             &self.fields,
@@ -911,7 +844,6 @@ impl Skeleton {
     }
 }
 
-/// The skeleton of `article`'s module, or None when the article is unknown.
 pub fn skeleton(
     law: &LawIndex<'_>,
     export: &Export,
@@ -952,8 +884,6 @@ pub fn skeleton(
             continue;
         }
         b.comment(format!("/-! ## {plabel}\n\n{} -/\n", one_line(text)));
-
-        // What the text relies on that is already encoded.
         let mut seen = BTreeSet::new();
         for r in b.law.references(&path) {
             let (Some(target_law), Some(target)) = (&r.law_id, &r.path) else {
@@ -1077,8 +1007,6 @@ pub fn skeleton(
             b.items_at.insert(path.clone(), defined);
         }
         let sentences = parse::sentences(text);
-
-        // Items listing what a duty covers (「次に掲げる事項を…しなければならない」).
         let mut members: Option<String> = None;
         if !items.members.is_empty() &&
             !sentences.iter().any(|s| matches!(s.modality, Some(Modality::Prohibition | Modality::Inability))) {
@@ -1103,8 +1031,6 @@ pub fn skeleton(
                     ),
                 );
         }
-
-        // A proviso first, so the main rule can exclude it.
         let mut proviso: Option<String> = None;
         for s in sentences.iter().filter(|s| s.role == Role::Proviso) {
             let conds = segments_of(s, &[SegmentKind::Condition, SegmentKind::Qualifier]);
@@ -1131,7 +1057,6 @@ pub fn skeleton(
             let duty = matches!(s.modality, Some(Modality::Duty | Modality::Effort));
             for c in segments_of(s, &[SegmentKind::Condition, SegmentKind::Qualifier]) {
                 if duty && ["に関し", "に関して", "について"].iter().any(|e| c.ends_with(e)) {
-                    // Read as scope by default (an ambiguity records the choice).
                     continue;
                 }
                 guard.push(b.condition(&path, &c, &items));
@@ -1162,8 +1087,6 @@ pub fn skeleton(
                     } else {
                         ""
                     };
-
-                    // Who owes it: per item (「当該各号に定める者」), or each obligor.
                     let mut duties: Vec<(String, String, Vec<String>, String)> = Vec::new();
                     if !items.cases.is_empty() {
                         for (ipath, case, who) in &items.cases {
@@ -1492,26 +1415,12 @@ def «{duty}» (x : «{facts}») : Option Deadline :=\n  if {cond}\n  then some 
         choices: b.choices,
         opens: format!("{namespace} {namespace}.«{label}»"),
     };
-
-    // The structure header goes after the declarations marker: keep it as the first
-    // field line's prefix.
     let header = format!("/-- {label}の判断に必要な事実。 -/\n@[provision \"{article}\"]\nstructure «{facts}» where\n");
     sk.fields.insert(0, header);
     let _ = notes;
     return Some(sk);
 }
 
-/// Test cases from a fenced `cases` block:
-///
-/// ```text
-/// case «三十日目» : 第一項: 起算日から三十日目に届出
-///   «届出日» := some ⟨2026, 1, 31⟩
-///   holds «第一項の義務を履行した»
-///   fails «第二項の失効事由に当たる»
-///   «第一項の義務» = some (.onOrBefore ⟨2026, 1, 31⟩)
-/// case «三十一日目» from «三十日目» : the day after
-///   …
-/// ```
 pub fn tests_from_cases(opens: &str, rules: &[String], cases: &str) -> Result<String, String> {
     struct Case {
         checks: Vec<String>,

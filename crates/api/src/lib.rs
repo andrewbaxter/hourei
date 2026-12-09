@@ -1,19 +1,9 @@
-//! Serde mirror of `lean/Horei/{Source,IR,Vectors,Export}.lean`.
-//!
-//! The JSON shapes are those produced by Lean's derived `ToJson`: structures are
-//! objects, enumeration constructors without arguments are strings, and
-//! constructors with arguments are `{"ctorName": {"field": ...}}`. Changing a Lean
-//! type without changing this file breaks `horei check-vectors`, which is the
-//! point.
 mod number;
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Every valid date from year 1 to 2800 (seven 400-year cycles): day numbers are
-    /// consecutive, `from_ordinal` inverts `ordinal`, adding a day steps to the next
-    /// valid date, and weekdays cycle.
     #[test]
     fn calendar_round_trips() {
         let mut expected = 1u128;
@@ -55,19 +45,12 @@ mod tests {
             month: month,
             day: day,
         };
-
-        // 民法 第百四十条・第百四十三条: from an event on 31 January, one month runs from 1 February
-        // and ends the day before 1 March.
         assert_eq!(Period::Months(1).last_day(d(2026, 1, 31)), d(2026, 2, 28));
-
-        // No 応当日 (31 February): the last day of February.
         assert_eq!(Period::Months(1).last_day(d(2026, 1, 30)), d(2026, 2, 28));
         assert_eq!(Period::Years(5).last_day(d(2021, 12, 4)), d(2026, 12, 4));
         assert_eq!(Period::Years(1).last_day(d(2024, 2, 29)), d(2025, 2, 28));
         assert_eq!(Period::Days(30).last_day(d(2026, 1, 1)), d(2026, 1, 31));
         assert_eq!(Period::Months(1).end_from(d(2026, 4, 1)), d(2026, 4, 30));
-
-        // Saturday 5 December 2026 rolls to Monday 7 December, or past it.
         assert_eq!(d(2026, 12, 5).roll_forward(&[], true), d(2026, 12, 7));
         assert_eq!(d(2026, 12, 5).roll_forward(&[d(2026, 12, 7)], true), d(2026, 12, 8));
     }
@@ -86,35 +69,18 @@ use {
     std::collections::BTreeMap,
 };
 
-/// The version of the export format (IR included) this crate reads; Lean's
-/// `Horei.IR.version` writes it. Bump both together whenever the export gains
-/// something an older reader cannot handle (a new expression, pattern or type
-/// form, a new required field). A reader refuses a newer export with
-/// [`ExportError::Version`] instead of misreading it; older exports stay readable.
 pub const IR_VERSION: u32 = 2;
-
-/// The version of the explorer's data format besides the export: the law trees,
-/// indexes and views `horei-site generate` writes. Bump it whenever that output
-/// changes in a way an older explorer cannot render (a field it needs renamed or
-/// removed, a different file layout); additions an older explorer ignores need no
-/// bump. Published content records it, and the site refuses a newer one, as with
-/// [`IR_VERSION`].
 pub const SITE_VERSION: u32 = 1;
 
-/// `Horei.Application`: a provision applied (準用) with substituted wording.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Application {
-    /// 法令ID of the applied provision.
     pub law_id: String,
-    /// The applied provision's path (`"52_45/5"`).
     pub path: String,
-    /// Each 「A」とあるのは「B」と読み替える, as `(A, B)`.
     #[serde(default)]
     pub readings: Vec<(String, String)>,
 }
 
-/// Types of the IR (`Horei.IR.Ty`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Conflict {
     pub members: Vec<String>,
@@ -130,7 +96,6 @@ pub struct Ctor {
     pub name: String,
 }
 
-/// Patterns of the IR (`Horei.IR.Pattern`).
 //# genemichaels-norm-skip
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct Date {
@@ -140,12 +105,10 @@ pub struct Date {
 }
 
 impl Date {
-    /// `Horei.Date.addDays`
     pub fn add_days(self, n: u128) -> Date {
         return Date::from_ordinal(self.ordinal() + n);
     }
 
-    /// `Horei.Date.addMonths`: the same day, or the month's last day.
     pub fn add_months(self, n: u64) -> Date {
         let total = self.month.saturating_sub(1) + n;
         let year = self.year + total / 12;
@@ -157,12 +120,10 @@ impl Date {
         };
     }
 
-    /// `Horei.Date.addYears`
     pub fn add_years(self, n: u64) -> Date {
         return self.add_months(12 * n);
     }
 
-    /// `Horei.Date.ofOrdinal`
     pub fn from_ordinal(n: u128) -> Date {
         let days = n.saturating_sub(1);
         let c400 = days / 146097;
@@ -182,19 +143,16 @@ impl Date {
         };
     }
 
-    /// `Horei.Date.key`
     pub fn key(self) -> u64 {
         return self.year * 10000 + self.month * 100 + self.day;
     }
 
-    /// `Horei.Date.ordinal`
     pub fn ordinal(self) -> u128 {
         let y = self.year.saturating_sub(1) as u128;
         let days_before_year = y * 365 + y / 4 - y / 100 + y / 400;
         return days_before_year + days_before_month(self.year, self.month) + self.day as u128;
     }
 
-    /// `Horei.Date.rollForward`
     pub fn roll_forward(self, holidays: &[Date], weekends_closed: bool) -> Date {
         let closed = |d: Date| holidays.contains(&d) || (weekends_closed && matches!(d.weekday(), 0 | 6));
         let mut d = self;
@@ -207,30 +165,25 @@ impl Date {
         return d;
     }
 
-    /// `Horei.Date.subDays`
     pub fn sub_days(self, n: u128) -> Date {
         return Date::from_ordinal(self.ordinal().saturating_sub(n));
     }
 
-    /// `Horei.Date.valid`
     pub fn valid(self) -> bool {
         return self.year >= 1 && self.day >= 1 && self.day <= days_in_month(self.year, self.month);
     }
 
-    /// `Horei.Date.weekday`: 0 Sunday … 6 Saturday.
     pub fn weekday(self) -> u64 {
         return (self.ordinal() % 7) as u64;
     }
 }
 
-/// `Horei.Date.daysBeforeMonth`
 fn days_before_month(year: u64, month: u64) -> u128 {
     let ordinary = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     let index = month.saturating_sub(1) as usize;
     return ordinary.get(index).copied().unwrap_or(0) as u128 + u128::from(month > 2 && is_leap_year(year));
 }
 
-/// `Horei.Date.daysInMonth`: 0 for a month outside 1–12.
 pub fn days_in_month(year: u64, month: u64) -> u64 {
     return match month {
         2 if is_leap_year(year) => 29,
@@ -254,7 +207,6 @@ pub enum Decl {
         ret: Ty,
         body: Expr,
     },
-    /// `params` are the type parameters that field types refer to as [`Ty::Var`].
     Structure {
         fields: Vec<Field>,
         #[serde(default)]
@@ -265,7 +217,6 @@ pub enum Decl {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeclExport {
-    /// 準用: the provision this declaration applies, with its 読み替え.
     #[serde(default)]
     pub applies: Option<Application>,
     #[serde(default)]
@@ -291,18 +242,13 @@ pub struct DeclExport {
     pub type_: String,
 }
 
-/// A test that does not elaborate under a view, with Lean's reason.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Evaluation {
-    /// Ids of the change sets applied, earliest first.
     pub consulted: Vec<String>,
-    /// Inputs that were consulted and found unknown, most specific only (a record is
-    /// not listed when one of its fields is). Empty when `value` is known.
     pub needed: Vec<InputPath>,
     #[serde(default)]
     pub next: Vec<InputPath>,
-    /// The value, or `Unknown` when inputs are missing.
     pub value: Value,
 }
 
@@ -314,19 +260,15 @@ pub struct Export {
     pub decls: Vec<DeclExport>,
     #[serde(default)]
     pub instruments: Vec<Instrument>,
-    /// The format version (see [`IR_VERSION`]).
     #[serde(rename = "irVersion", default = "first_ir_version")]
     pub ir_version: u32,
     #[serde(default)]
     pub vectors: Vec<Vector>,
-    /// Other states of the law than the base. Empty in a corpus made by
-    /// [`Export::view`], which already is one of them.
     #[serde(default)]
     pub views: Vec<View>,
 }
 
 impl Export {
-    /// Bills: pending change sets, not combinations of them.
     pub fn bills(&self) -> impl Iterator<Item = &View> {
         return self.views.iter().filter(|v| v.is_pending() && v.combines.is_empty());
     }
@@ -335,7 +277,6 @@ impl Export {
         return self.decls.iter().find(|d| d.name == name);
     }
 
-    /// Read an export, refusing one written in a newer format than this program knows.
     pub fn from_json(s: &str) -> Result<Self, ExportError> {
         #[derive(Deserialize)]
         struct Version {
@@ -343,7 +284,6 @@ impl Export {
             ir_version: u32,
         }
 
-        // The version first: a newer export may not parse as this format.
         let Version { ir_version } = serde_json::from_str(s)?;
         if ir_version > IR_VERSION {
             return Err(ExportError::Version {
@@ -354,8 +294,6 @@ impl Export {
         return Ok(serde_json::from_str(s)?);
     }
 
-    /// The view in force on `date` (`YYYY-MM-DD`): the latest dated amendment that had
-    /// taken effect. `None` is the base, the law as first encoded.
     pub fn in_force(&self, date: &str) -> Option<&View> {
         return self
             .views
@@ -364,14 +302,10 @@ impl Export {
             .max_by(|a, b| a.date.cmp(&b.date));
     }
 
-    /// Name → declaration, for interpreters.
     pub fn index(&self) -> BTreeMap<&str, &DeclExport> {
         return self.decls.iter().map(|d| (d.name.as_str(), d)).collect();
     }
 
-    /// The corpus as view `id` has it: an ordinary corpus, with the view's
-    /// declarations in place of the base's and every citation at the view's revision
-    /// of its instrument.
     pub fn view(&self, id: &str) -> Option<Export> {
         let view = self.views.iter().find(|v| v.id == id)?;
         let mut decls: BTreeMap<&str, DeclExport> =
@@ -402,7 +336,6 @@ impl Export {
         });
     }
 
-    /// The view of the given bills applied together to enacted law.
     pub fn with_bills(&self, bills: &[&str]) -> Selection<'_> {
         let mut want: Vec<&str> = bills.to_vec();
         want.sort_unstable();
@@ -422,8 +355,6 @@ impl Export {
                 if let Some(v) = self.views.iter().find(|v| same(&v.combines)) {
                     return Selection::View(v);
                 }
-
-                // A conflict among some of the bills rules out any larger choice.
                 let clash =
                     self
                         .conflicts
@@ -452,7 +383,6 @@ impl Default for Export {
     }
 }
 
-/// Why an export could not be read.
 #[derive(Debug, thiserror::Error)]
 pub enum ExportError {
     #[error("not a corpus export of this format: {0}")]
@@ -468,7 +398,6 @@ pub enum ExportError {
     },
 }
 
-/// Expressions of the IR (`Horei.IR.Expr`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Expr {
@@ -480,7 +409,6 @@ pub enum Expr {
         left: Box<Expr>,
         right: Box<Expr>,
     },
-    /// Application of a closure.
     App {
         #[serde(rename = "fn")]
         fn_: Box<Expr>,
@@ -561,7 +489,6 @@ pub enum Expr {
         #[serde(rename = "elseBranch")]
         else_branch: Box<Expr>,
     },
-    /// `fun params => body`, a closure over the variables in scope.
     Lam {
         params: Vec<String>,
         body: Box<Expr>,
@@ -640,19 +567,15 @@ pub enum Expr {
         left: Box<Expr>,
         right: Box<Expr>,
     },
-    /// A type parameter of the enclosing declaration.
     Var {
         name: String,
     },
 }
 
 //# genemichaels-norm-skip
-/// The identity of a leaf input: a field of a facts structure.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Fact {
-    /// The structure declaring the field, by full name. Its provision is the input's
-    /// citation.
     pub owner: String,
     pub field: String,
 }
@@ -677,13 +600,11 @@ pub struct Field {
     pub ty: Ty,
 }
 
-/// What a form has to render for one input, derived from the IR types.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum FieldKind {
     Bool,
     Date,
-    /// `ctors` have their field types instantiated with `args`.
     Enum {
         ty: String,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -705,21 +626,15 @@ pub enum FieldKind {
     },
 }
 
-/// A term whose definition reads one input and nothing else, so that asking the
-/// input is asking about the term. This is how a term that is open, delegated or
-/// external (not decided by anything encoded) shows up in a form; once its
-/// definition is encoded it reads finer inputs and attaches to those instead.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FieldTerm {
-    /// The declaration carrying the term.
     pub decl: String,
     #[serde(default)]
     pub provision: Option<Provision>,
     pub term: Term,
 }
 
-/// Exports written before the version was recorded.
 fn first_ir_version() -> u32 {
     return 1;
 }
@@ -729,21 +644,15 @@ fn first_ir_version() -> u32 {
 pub struct FormField {
     #[serde(default)]
     pub doc: Option<String>,
-    /// What this input is, independent of the rule being asked: the structure that
-    /// owns it and its field name. Two inputs with the same fact about the same
-    /// subject are the same question.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fact: Option<Fact>,
     pub kind: FieldKind,
     pub name: String,
-    /// Terms decided by this input alone (see [`FieldTerm`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub terms: Vec<FieldTerm>,
 }
 
 //# genemichaels-norm-skip
-/// Serialized as its display form, `x.役員[1].受けた罰金刑[0].執行終了等の日`, so clients can use
-/// it as a key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct InputPath(pub Vec<PathSeg>);
 
@@ -794,8 +703,6 @@ impl std::str::FromStr for InputPath {
         let mut segs = Vec::new();
         for part in s.split('.') {
             let mut rest = part;
-
-            // field name runs up to the first `[` or `?`
             let cut = rest.find(['[', '?']).unwrap_or(rest.len());
             if cut > 0 {
                 segs.push(PathSeg::Field(rest[..cut].to_string()));
@@ -838,7 +745,6 @@ pub struct Instrument {
     pub title: String,
 }
 
-/// `Horei.Date.isLeapYear`
 pub fn is_leap_year(year: u64) -> bool {
     return year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
 }
@@ -855,14 +761,12 @@ pub struct Param {
 pub enum PathSeg {
     Field(String),
     Index(usize),
-    /// Inside an `Option` that is `some`.
     Some,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Pattern {
-    /// `name@pattern`: bind the whole value and match it.
     Alias {
         name: String,
         pattern: Box<Pattern>,
@@ -887,7 +791,6 @@ pub enum Pattern {
     },
 }
 
-/// `Horei.Period`
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Period {
     Days(u128),
@@ -897,8 +800,6 @@ pub enum Period {
 }
 
 impl Period {
-    /// `Horei.Period.endFrom`: the last day of the period whose first counted day is
-    /// `first`.
     pub fn end_from(self, first: Date) -> Date {
         let by_months = |n: u64| {
             let target = first.add_months(n);
@@ -916,7 +817,6 @@ impl Period {
         };
     }
 
-    /// `Horei.Period.lastDay`: counted from an event during `event`'s day.
     pub fn last_day(self, event: Date) -> Date {
         return self.end_from(event.add_days(1));
     }
@@ -935,7 +835,6 @@ pub struct Provision {
 }
 
 impl Provision {
-    /// The `"52_61_5/1/1/3"` form used as an anchor everywhere.
     pub fn path(&self) -> String {
         let mut s = self.article.clone();
         for n in self.paragraph.iter().chain(self.item.iter()).chain(self.subitems.iter()) {
@@ -946,13 +845,10 @@ impl Provision {
     }
 }
 
-/// What a choice of bills comes to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Selection<'a> {
     Conflict(&'a Conflict),
-    /// No bills: enacted law.
     Enacted,
-    /// Lean was not asked to build this combination.
     NotBuilt,
     View(&'a View),
 }
@@ -975,7 +871,6 @@ pub enum SourceKind {
 pub struct Term {
     pub source: String,
     pub status: TermStatus,
-    /// `(locale, text)` pairs.
     #[serde(default)]
     pub translations: Vec<(String, String)>,
 }
@@ -985,8 +880,6 @@ pub struct Term {
 pub enum TermStatus {
     Defined,
     Delegated,
-    /// A term the using instrument borrows; declared in the module of the instrument
-    /// that governs it, over an input, until that one is encoded.
     External,
     OpenTextured,
 }
@@ -996,7 +889,6 @@ pub enum TermStatus {
 pub enum Ty {
     Bool,
     Date,
-    /// A function (closures passed to helpers and higher-order rules).
     Fn {
         params: Vec<Ty>,
         ret: Box<Ty>,
@@ -1005,7 +897,6 @@ pub enum Ty {
     List {
         elem: Box<Ty>,
     },
-    /// A structure or inductive, applied to its type parameters.
     Named {
         name: String,
         #[serde(default)]
@@ -1023,7 +914,6 @@ pub enum Ty {
 }
 
 impl Ty {
-    /// Replace type parameters by the types given for them.
     pub fn subst(&self, params: &[String], args: &[Ty]) -> Ty {
         return match self {
             Ty::Var { name } => params
@@ -1047,9 +937,6 @@ impl Ty {
     }
 }
 
-/// A runtime value, also the wire format for form inputs. `Unknown` is an input
-/// the user has not supplied yet; evaluation reports which unknowns block a result
-/// so a form can ask for exactly those.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Value {
@@ -1084,17 +971,10 @@ pub struct Vector {
     pub source: String,
 }
 
-/// Where an input lives, as a path from a function parameter:
-/// `x.役員[1].受けた罰金刑[0].執行終了等の日`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
-    /// The subset of `needed` to ask now: inputs not sitting behind a condition that
-    /// is itself still unknown. In `A ∧ B` and `A → B` with `A` unknown, `B`'s inputs
-    /// wait until `A` is answered (if `A` turns out false they are never asked);
-    /// alternatives (`∨`, list elements) are asked side by side.
     #[serde(default)]
     pub combines: Vec<String>,
-    /// 施行日 as `YYYY-MM-DD`; absent for a bill.
     #[serde(default)]
     pub date: Option<String>,
     #[serde(default)]
@@ -1106,7 +986,6 @@ pub struct View {
     pub instruments: Vec<Instrument>,
     #[serde(default)]
     pub members: Vec<String>,
-    /// Base declarations that are not part of this view.
     #[serde(default)]
     pub removed: Vec<String>,
     pub source: String,
@@ -1116,7 +995,6 @@ pub struct View {
 }
 
 impl View {
-    /// A bill, or bills together: not in force on any date.
     pub fn is_pending(&self) -> bool {
         return self.date.is_none();
     }

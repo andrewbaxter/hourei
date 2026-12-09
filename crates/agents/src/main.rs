@@ -1,16 +1,3 @@
-//! `horei-agents`: turns unencoded provisions into Lean with a model in a checker
-//! loop. The model gets the guide, the vocabulary already defined for the law, and
-//! the provision's text with citation paths; its answer is written into a Lake
-//! project and built; errors and linter warnings go back to it; on success the
-//! exported vectors are run through the Rust interpreter as well. Everything it
-//! did is kept as a transcript for review.
-//!
-//! Cost control: the guide and the law's vocabulary are sent as cached system
-//! blocks; `--model` takes a ladder (`claude-haiku-5-5,claude-sonnet-5-5`) and a
-//! stronger model only takes over, with the whole conversation so far, after the
-//! cheaper one has used its attempts; the review pass can use yet another model.
-//! `queue --workers N` runs N articles at once, each in its own copy of the Lake
-//! tree, and integrates each success into the main tree serially.
 mod claude;
 
 #[cfg(test)]
@@ -151,17 +138,11 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
 }
 
 //# genemichaels-norm-skip
-/// Encoding agents for the Horei corpus.
 #[derive(Aargvark)]
 struct Args {
-    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
-    /// [env: HOREI_CORPUS] [default: lean/.lake/build/corpus.json]
     corpus: Option<PathBuf>,
-    /// Directory of e-Gov XML snapshots. [default: snapshots]
     snapshots: Option<PathBuf>,
-    /// The Lake project. [default: lean]
     lean: Option<PathBuf>,
-    /// Where state, transcripts and the guide live. [default: agents]
     agents: Option<PathBuf>,
     cmd: Cmd,
 }
@@ -303,79 +284,47 @@ struct Cli {
 #[derive(Aargvark)]
 #[vark(break_help)]
 enum Cmd {
-    /// List articles of a law that are not (fully) encoded, largest first.
     Plan {
         law: String,
         article: Option<String>,
     },
-    /// Report IR capability failures and recorded capability-blocked tasks.
     Capabilities {
-        /// Emit the complete report as JSON instead of human-readable text.
         json: Option<()>,
     },
-    /// Encode one article: prompt, build, feed back errors, record.
     Run {
         law: String,
         article: String,
-        /// Attempts per model before escalating to the next one in the ladder. [default: 3]
         attempts: Option<usize>,
-        /// Comma-separated ladder, cheapest first. [env: HOREI_MODELS] [default:
-        /// claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5]
         model: Option<String>,
-        /// Model for the back-translation review; defaults to the last in the ladder.
-        /// [env: HOREI_REVIEW_MODEL]
         review_model: Option<String>,
-        /// [env: ANTHROPIC_API_KEY]
         api_key: Option<String>,
-        /// [env: ANTHROPIC_BASE_URL] [default: https://api.anthropic.com]
         base_url: Option<String>,
-        /// Skip the back-translation review pass.
         no_review: Option<()>,
-        /// Use this file as the model's answer instead of calling the API.
         fake_response: Option<PathBuf>,
     },
-    /// Encode every article of a law that still has unencoded elements, largest first.
-    /// Recorded tasks are skipped unless explicitly retried.
     Queue {
         law: String,
         article: Option<String>,
         limit: Option<usize>,
         retry_failed: Option<()>,
-        /// Retry capability-blocked tasks after the required IR support lands.
         retry_blocked: Option<()>,
-        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
-        /// [default: 1]
         workers: Option<usize>,
-        /// Attempts per model before escalating to the next one in the ladder. [default: 3]
         attempts: Option<usize>,
-        /// Comma-separated ladder, cheapest first. [env: HOREI_MODELS] [default:
-        /// claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5]
         model: Option<String>,
-        /// Model for the back-translation review; defaults to the last in the ladder.
-        /// [env: HOREI_REVIEW_MODEL]
         review_model: Option<String>,
-        /// [env: ANTHROPIC_API_KEY]
         api_key: Option<String>,
-        /// [env: ANTHROPIC_BASE_URL] [default: https://api.anthropic.com]
         base_url: Option<String>,
-        /// Skip the back-translation review pass.
         no_review: Option<()>,
-        /// Canned answer for every task (exercises workers and integration without a key).
         fake_response: Option<PathBuf>,
     },
-    /// Print the prompt that `run` would send for an article.
     Prompt {
         law: String,
         article: String,
     },
-    /// Check the encodings of a law against its parsed text and the corpus, and report
-    /// how much of the text the parser understands. With an article (or any citation
-    /// path), also print the parse of its elements.
     Lint {
         law: String,
         article: Vec<NotFlag>,
     },
-    /// Show recorded tasks and token totals.
     Status,
 }
 
@@ -460,8 +409,6 @@ impl Corpus {
             .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")));
     }
 
-    /// The provision as the model should see it: indented, every citable element
-    /// prefixed with its path.
     fn render(n: &Value, depth: usize, out: &mut String) {
         let indent = "  ".repeat(depth);
         let path = n.get("path").and_then(|p| p.as_str()).map(|p| format!("[{p}] ")).unwrap_or_default();
@@ -532,8 +479,6 @@ struct KnownLimit {
     detail: &'static str,
 }
 
-/// Run `lake build`; return the diagnostics that concern the new files (and any
-/// error at all), or an empty string when the build is clean.
 fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
     let out =
         std::process::Command::new("lake")
@@ -740,7 +685,6 @@ fn main() -> Result<()> {
             }).map(|d| d.module.clone()).collect();
             let mut modules = modules;
             if let Some(a) = article {
-                // The article's own module, even when it declares nothing.
                 let own = format!("Law.L{law_id}.{}", module_name(a));
                 if cli.lean.join(own.replace('.', "/")).with_extension("lean").exists() {
                     modules.insert(own);
@@ -991,7 +935,6 @@ fn now() -> String {
     return std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string();
 }
 
-/// Where a module's files go in a Lake tree, and the import lines that wire it in.
 struct Placement {
     law_import: String,
     module_rel: PathBuf,
@@ -999,8 +942,6 @@ struct Placement {
     tests_rel: PathBuf,
 }
 
-/// Articles with unencoded elements, most unencoded first:
-/// `(none, total, path, title)`.
 fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
     fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
         let tag = n.get("tag").and_then(|t| t.as_str());
@@ -1032,11 +973,6 @@ fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, Strin
     return rows;
 }
 
-/// After a clean build: the interpreter must agree with Lean on every vector,
-/// every new declaration must have IR, and every citation of the law must name an
-/// element of its snapshot. Checks after a clean build: IR, citations, vectors
-/// and, with `lint`, the mechanical checks against the statute's structure and the
-/// corpus.
 fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
     let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json")).context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
@@ -1084,7 +1020,6 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint:
     return Ok(problems.join("\n"));
 }
 
-/// Read-modify-write under the shared lock so workers do not clobber each other.
 fn record(shared: &Shared, t: Task) -> Result<()> {
     let _g = shared.lock.lock().unwrap();
     let mut st = load_state(&shared.agents);
@@ -1235,9 +1170,6 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
             eprintln!("[{law} {article}] escalating past {model}");
         }
     }
-
-    // Integrate a worker-tree success into the main tree, serially, and confirm it
-    // builds there too (another worker may have landed a clash).
     if let (Ok((module_src, tests_src)), Some(main)) = (&outcome, &ctx.integrate_into) {
         let _g = ctx.shared.lock.lock().unwrap();
         install(main, &p, module_src, tests_src)?;
@@ -1342,11 +1274,9 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
 struct RunCtx<'a> {
     cli: &'a Cli,
     client: &'a Client,
-    /// When building in a copy: the main tree to integrate successes into.
     integrate_into: Option<PathBuf>,
     models: &'a ModelOpts,
     shared: &'a Shared,
-    /// Lake tree to build in (a worker copy or the main tree).
     tree: PathBuf,
 }
 
@@ -1357,8 +1287,6 @@ enum RunStatus {
 }
 
 fn runtime_capability_block(problems: &str) -> Option<String> {
-    // A forbidden shortcut is the model's error even when its IR diagnostic looks
-    // like a missing capability (`sorry` elaborates to `sorryAx`).
     if ["sorry", "native_decide", "axiom", "unsafe"].iter().any(|word| problems.contains(word)) {
         return None;
     }
@@ -1370,7 +1298,6 @@ fn runtime_capability_block(problems: &str) -> Option<String> {
 
 struct Shared {
     agents: PathBuf,
-    /// Serialises writes to the main Lake tree and to state.json.
     lock: Mutex<()>,
 }
 
@@ -1402,8 +1329,6 @@ struct Task {
     updated: String,
 }
 
-/// System blocks (cached: the guide, then the law's vocabulary) and the user
-/// message for one article.
 fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(Value, String)> {
     let text = c.article_text(article)?;
     let mut lines = Vec::new();

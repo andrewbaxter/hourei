@@ -1,7 +1,3 @@
-//! Mechanical checks of an encoding against the parsed statute and the rest of the
-//! corpus. Each finding names a check and a provision; a module can silence one
-//! with a reasoned line `-- lint: allow <check> <provision> <reason>`, which
-//! reviewers then see.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -80,8 +76,6 @@ fn allowances(source: &str) -> Vec<(String, String, String)> {
     }).collect();
 }
 
-/// Checks the declarations of `module`; `source` is its text (for `-- lint: allow`
-/// lines).
 pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) -> Outcome {
     let mine: Vec<&DeclExport> = export.decls.iter().filter(|d| d.module == module).collect();
     let cited: Vec<(&DeclExport, String)> = mine.iter().filter_map(|d| match path_of(d) {
@@ -91,8 +85,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let in_law = |d: &DeclExport, root: &str| {
         return path_of(d).is_some_and(|(l, p)| l == law.law_id && within(&p, root));
     };
-
-    // Elements the module encodes, and the paragraphs above them.
     let mut elements: BTreeSet<String> = BTreeSet::new();
     for (_, p) in &cited {
         let parts: Vec<&str> = p.split('/').collect();
@@ -111,14 +103,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             message: message,
         })
     };
-
-    // coverage: every paragraph of the articles the module encodes, and the items of
-    // paragraphs whose rule turns on them.
     let mut articles: BTreeSet<String> =
         cited.iter().map(|(_, p)| p.split('/').next().unwrap_or("").to_owned()).collect();
-
-    // The module's own article (`Law.L<law>.Art52_61_10`), even when nothing in it is
-    // cited yet.
     if let Some(own) = module.rsplit('.').next().and_then(|m| m.strip_prefix("Art")) {
         if module.contains(&format!("L{}.", law.law_id)) && law.nodes.contains_key(own) {
             articles.insert(own.to_owned());
@@ -165,8 +151,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             continue;
         }
         let reach = closure(export, here_users.iter().copied());
-
-        // reference: what the text refers to and is encoded must be used.
         let mut seen = BTreeSet::new();
         for r in law.references(e) {
             let (Some(target_law), Some(target)) = (&r.law_id, &r.path) else {
@@ -201,14 +185,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 ),
             );
         }
-
-        // Duties: their form, who owes them, holidays.
         if node.tag != "Paragraph" && node.tag != "Item" {
             continue;
         }
-
-        // party: a person the text names by a defined term (as subject, counterparty or
-        // addressee) is checked with the definition. Duty subjects are left to `subject`.
         let duty_subjects: BTreeSet<String> =
             parse::sentences(&node.text)
                 .iter()
@@ -228,8 +207,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
         for (term, defs) in &terms {
             let person = ["者", "人", "銀行", "会社", "法人", "組合", "機関", "団体"].iter().any(|w| term.ends_with(w));
-
-            // The provision defines the term for itself (「…を含む。以下同じ。」).
             let own = export.decls.iter().any(|d| {
                 return in_law(d, e) &&
                     (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term));
@@ -337,8 +314,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
         }
     }
-
-    // Declarations of this module against the corpus.
     let fields_elsewhere: BTreeMap<(String, String), String> =
         export.decls.iter().filter(|d| d.module != module).flat_map(|d| match &d.ir {
             Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| {
@@ -383,9 +358,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                             ),
                         );
                     }
-
-                    // A field holding another structure is how the guide shares a subject
-                    // (`«人» : «民法».«人»`); only plain facts asked twice are restated.
                     let plain = !matches!(&f.ty, Ty::Named { .. }) && !matches!(&f.ty, Ty::Option { elem } | Ty:: List {
                         elem
                     } if matches !(&**elem, Ty::Named { .. }));
@@ -411,9 +383,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         format!("«{}» is the same definition as «{}»; use that one.", short(&d.name), short(other)),
                     );
                 }
-
-                // A duty may arise unconditionally (a standing duty); whom it binds is the
-                // `subject` check's concern.
                 if is_truth(ret) {
                     let vars: BTreeSet<&str> = params.iter().map(|p| p.name.as_str()).collect();
                     let body = serde_json::to_value(body).unwrap_or(Value::Null);
@@ -454,7 +423,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     return outcome;
 }
 
-/// Every declaration `names` depend on, themselves included.
 fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> BTreeSet<&'a str> {
     let index = export.index();
     let mut seen = BTreeSet::new();
@@ -470,22 +438,17 @@ fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> 
     return seen;
 }
 
-/// How much of a law's text the parser understands.
 #[derive(Debug, Default, Serialize)]
 pub struct Coverage {
     pub ambiguities: usize,
     pub elements: usize,
-    /// Segments left unclassified.
     pub other_segments: usize,
     pub references: usize,
-    /// References resolved to a path or a named law.
     pub resolved: usize,
     pub segments: usize,
     pub sentences: usize,
-    /// Unrecognised sentence endings, most common first.
     pub unknown_endings: Vec<(String, usize)>,
     pub unresolved_examples: Vec<String>,
-    /// Sentences whose modality was recognised.
     pub with_modality: usize,
 }
 
@@ -533,7 +496,6 @@ pub fn coverage(law: &LawIndex<'_>, prefix: Option<&str>) -> Coverage {
     return c;
 }
 
-/// The parse of one element, for inspection.
 pub fn explain(law: &LawIndex<'_>, path: &str) -> Value {
     let Some(node) = law.nodes.get(path) else {
         return Value::Null;
@@ -569,8 +531,6 @@ fn is_truth(ty: &Ty) -> bool {
     matches!(ty, Ty::Prop | Ty::Bool)
 }
 
-/// A law's elements by citation path, its articles in order, and the context its
-/// references resolve in.
 pub struct LawIndex<'a> {
     pub base: Context,
     pub law_id: String,
@@ -628,16 +588,10 @@ impl<'a> LawIndex<'a> {
         };
     }
 
-    /// References made by an element's own text, leaving out those inside definitions'
-    /// scope notes (「次条において「X」という」 says where a term is used, not what the element
-    /// depends on).
     pub fn references(&self, path: &str) -> Vec<Ref> {
         let Some(node) = self.nodes.get(path) else {
             return vec![];
         };
-
-        // The whole text in one pass, so 「同項」 in a parenthetical finds its antecedent
-        // outside it; then drop what definitions' scope notes say.
         let chars: Vec<char> = node.text.chars().collect();
         let mut skipped: Vec<(usize, usize)> = Vec::new();
         let mut depth = 0usize;
@@ -701,7 +655,6 @@ fn names(decls: &[&str]) -> String {
     return shown.join(", ");
 }
 
-/// The body with parameters renamed by position, for comparing definitions.
 fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> Value {
     fn rename(v: &mut Value, names: &BTreeMap<String, String>) {
         match v {
@@ -735,14 +688,10 @@ fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> 
 
 #[derive(Debug, Default, Serialize)]
 pub struct Outcome {
-    /// Silenced by `-- lint: allow`, with the reason given.
     pub allowed: Vec<(Finding, String)>,
     pub findings: Vec<Finding>,
 }
 
-/// Whether `text` names a party by `term`: the whole word (not the tail of a
-/// longer one, as 所属銀行 is for 銀行), followed by a particle that makes it a
-/// participant (「…は」「…が」「…と」「…に対し」「…から」「…を」).
 fn party_mention(text: &str, term: &str) -> bool {
     let word = |c: char| {
         matches!(c, '\u{4E00}'..= '\u{9FFF}' | '\u{30A0}'..= '\u{30FF}' | '々')

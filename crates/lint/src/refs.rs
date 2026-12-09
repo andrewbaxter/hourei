@@ -1,6 +1,3 @@
-//! Cross-references in statute text (第五十二条の六十一の三第一項各号, 前条, 同項第二号ロ, 法第二条,
-//! 行政手続法（…）第三章), resolved to citation paths (`52_61_3/1`) by the drafting
-//! conventions.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -70,19 +67,13 @@ use {
     serde::Serialize,
 };
 
-/// Where a reference is resolved from.
 #[derive(Debug, Clone)]
 pub struct Context {
-    /// The Act a 施行令/施行規則 implements (what 「法」 means there).
     pub act: Option<String>,
-    /// The law's articles in order (`52_61_2`, `52_61_3`, …).
     pub articles: Vec<String>,
-    /// Citation path of the element the text belongs to (`52_61_8/1/2`).
     pub here: String,
     pub law_id: String,
-    /// The 施行令 beside a 施行規則 (what 「令」 means there).
     pub order: Option<String>,
-    /// Laws by title, for 「銀行法第二条」 and for 法/令 in subordinate law.
     pub titles: Vec<(String, String)>,
 }
 
@@ -92,7 +83,6 @@ struct Cursor<'a> {
 }
 
 impl Cursor<'_> {
-    /// 「第N条(のM)*」 → `N_M…`.
     fn article(&mut self) -> Option<String> {
         let n = self.nth("条")?;
         let mut parts = vec![n.to_string()];
@@ -120,7 +110,6 @@ impl Cursor<'_> {
         };
     }
 
-    /// 「第N」 followed by `unit`.
     fn nth(&mut self, unit: &str) -> Option<u64> {
         let start = self.i;
         if self.eat("第") {
@@ -160,29 +149,19 @@ fn is_ideograph(c: char) -> bool {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Ref {
-    /// 各号: the target's items.
     pub each: bool,
-    /// Law named but not known (`行政手続法`).
     pub external: Option<String>,
-    /// The text right after the reference (「に掲げる」, 「の規定により」, 「の登録」).
     pub follows: String,
-    /// Law the target is in (None: a law not among the known titles).
     pub law_id: Option<String>,
-    /// Citation path; None for a chapter or section, or an unknown law.
     pub path: Option<String>,
-    /// Character offset of the reference in the text.
     #[serde(skip)]
     pub start: usize,
     pub text: String,
-    /// Last path of a range (前三項, 第一号から第三号まで).
     pub through: Option<String>,
 }
 
 impl Ref {
-    /// The text relies on what the target says (「…に掲げる事項」, 「…の規定により」, 「…に該当する」),
-    /// rather than naming a thing the target is about (「前項の登録申請書」).
     pub fn depends(&self) -> bool {
-        // 「前三号に掲げるもののほか」: besides them, not relying on them.
         if self.follows.contains("ほか") {
             return false;
         }
@@ -193,7 +172,6 @@ impl Ref {
     }
 }
 
-/// All references in `text` (parenthetical contents included).
 pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     let chars: Vec<char> = text.chars().collect();
     let me = {
@@ -206,8 +184,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     };
     let article_index = |a: &str| ctx.articles.iter().position(|x| x == a);
     let mut out: Vec<Ref> = Vec::new();
-
-    // The last target, for 同条/同項/同号 and for 「…第一項及び第二項」.
     let mut last: Option<(Target, Option<String>, usize)> = None;
     let mut i = 0;
     while i < chars.len() {
@@ -216,8 +192,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             i: i,
         };
         let start = i;
-
-        // Which law.
         let mut law: Option<String> = Some(ctx.law_id.clone());
         let mut external = None;
         let mut explicit_law = false;
@@ -249,7 +223,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 explicit_law = true;
             }
         } else if is_ideograph(chars[i]) && (i == 0 || !is_ideograph(chars[i - 1])) {
-            // An unknown law: 「行政手続法（平成五年法律第八十八号）第三章」.
             let mut j = i;
             while j < chars.len() && is_ideograph(chars[j]) {
                 j += 1;
@@ -269,7 +242,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             }
         }
         if explicit_law && chars.get(c.i) == Some(&'（') {
-            // 「銀行法（昭和五十六年法律第五十九号）第二条」
             if let Some(k) = chars[c.i..].iter().position(|&x| x == '）') {
                 c.i += k + 1;
             }
@@ -279,14 +251,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         let mut through: Option<Target> = None;
         let mut each = false;
         let mut matched = false;
-
-        // Continuation of the previous reference: 「第一項及び第二項」.
         let continues = last.as_ref().is_some_and(|(_, l, end)| {
             return !explicit_law && l.as_deref() == law.as_deref() &&
                 chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch));
         });
         let base = |t: &mut Target, level: usize| {
-            // level 1: inherit the article, 2: and paragraph, 3: and item.
             let from = if continues {
                 last.as_ref().map(|(lt, _, _)| lt.clone())
             } else if !other_law {
@@ -311,8 +280,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 }
             }
         };
-
-        // Head.
         if let Some(a) = c.article() {
             t.article = Some(a);
             matched = true;
@@ -387,7 +354,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             }
             matched = true;
         } else if c.eat("前") {
-            // 前三項, 前二号
             if let Some(n) = c.numeral() {
                 if c.eat("項") {
                     t.article = me.article.clone();
@@ -443,14 +409,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             i += 1;
             continue;
         }
-
-        // Tail: 第N項, 第N号, イロハ, 各号.
         loop {
             if let Some(p) = c.nth("項") {
                 t.paragraph = Some(p);
             } else if let Some(n) = c.nth("号") {
                 if t.paragraph.is_none() && t.article.is_some() {
-                    // 「第二条第一号」 of a single-paragraph article.
                     t.paragraph = Some(1);
                 }
                 t.item = Some(n);
@@ -464,8 +427,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 break;
             }
         }
-
-        // 「…から…まで」
         let mut k = Cursor {
             chars: &chars,
             i: c.i,
@@ -515,7 +476,6 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     return out;
 }
 
-/// The target being built: article, paragraph, item, subitems.
 #[derive(Debug, Clone, Default)]
 struct Target {
     article: Option<String>,

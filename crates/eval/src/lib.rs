@@ -1,14 +1,3 @@
-//! Interpreter for the IR exported from Lean.
-//!
-//! Semantics are Lean's, restricted to the first-order fragment the IR covers;
-//! `check_vectors` confirms that on every `#vector` case the corpus authors wrote.
-//! On top of Lean's semantics the interpreter adds one thing Lean does not have:
-//! inputs may be [`Value::Unknown`]. Connectives short-circuit around unknowns (a
-//! conjunction with a false side is false whatever the other side is), and every
-//! unknown that was actually consulted is reported in [`Evaluation::needed`],
-//! which is what drives a form that asks only for the inputs that still matter.
-//! [`Evaluation::next`] orders them: an input behind a condition that is still
-//! unknown waits for the condition.
 #[cfg(test)]
 mod tests {
     use {
@@ -28,24 +17,16 @@ mod tests {
         assert_eq!(id("2022-04-01"), Some("令和四年改正"));
         assert_eq!(id("2024-03-31"), Some("令和四年改正"));
         assert_eq!(id("2030-01-01"), Some("令和六年改正"));
-
-        // Age 19: enough until 2022, not after. The rule that changed is the age
-        // requirement; the pass rule was rebuilt on top of it.
         let young = examinee(19, false, None);
         assert_eq!(passes(&export, young.clone(), 60), Value::Bool(true));
         let y2022 = export.view("令和四年改正").unwrap();
         assert_eq!(passes(&y2022, young, 60), Value::Bool(false));
-
-        // From 2024 the course is a new fact: unknown until answered.
         let y2024 = export.view("令和六年改正").unwrap();
         assert_eq!(passes(&y2024, examinee(30, false, None), 60), Value::Unknown);
         assert_eq!(passes(&y2024, examinee(30, false, Some(true)), 60), Value::Bool(true));
         let form = Interpreter::new(&y2024).form("«試験法».«合格»").unwrap();
         let facts = serde_json::to_string(&form).unwrap();
         assert!(facts.contains("講習修了"), "{facts}");
-
-        // The statute that borrows the rule follows it, and is cited at the revision the
-        // view has.
         let licence = y2024.decl("«免許法».«免許を受けられる»").unwrap();
         assert_eq!(licence.module, "Fixture.Licence");
         let revision = |c: &Export| {
@@ -80,8 +61,6 @@ mod tests {
         let mark = export.view(&mark.id).unwrap();
         assert_eq!(passes(&mark, trained.clone(), 65), Value::Bool(false));
         assert_eq!(passes(&mark, barred.clone(), 70), Value::Bool(false));
-
-        // Two independent bills: each one's change holds in the combination.
         let Selection::View(both) = export.with_bills(&["欠格廃止法案", "合格点法案"]) else {
             panic!("independent bills combine")
         };
@@ -90,8 +69,6 @@ mod tests {
         assert!(both.decl("«試験法».«欠格でない»").is_none());
         assert_eq!(passes(&both, barred.clone(), 65), Value::Bool(false));
         assert_eq!(passes(&both, barred, 70), Value::Bool(true));
-
-        // Two bills rewriting the same rule do not, with or without a third.
         for choice in [vec!["合格点法案", "筆記免除法案"], vec!["合格点法案", "筆記免除法案", "欠格廃止法案"]] {
             let Selection::Conflict(c) = export.with_bills(&choice) else {
                 panic!("{choice:?} should conflict")
@@ -231,8 +208,6 @@ mod tests {
         return rec("«試験法».«受験者»", &fields);
     }
 
-    /// Lean writes the export format version this crate reads: bumping one without the
-    /// other fails here.
     #[test]
     fn exports_are_in_the_format_this_crate_reads() {
         for export in [load(), load_fixture()] {
@@ -242,9 +217,6 @@ mod tests {
         assert!(matches!(Export::from_json(&newer), Err(horei_api::ExportError::Version { .. })));
     }
 
-    /// Every citation of the fixture, in the base and in every view, names an element
-    /// of the snapshot of the revision that state of the law has (the check
-    /// hourei-web's site generator makes).
     #[test]
     fn fixture_citations_resolve_in_its_snapshots() {
         let dir = std::env::var("HOREI_FIXTURE_SNAPSHOTS").unwrap_or_else(|_| {
@@ -295,7 +267,6 @@ mod tests {
                         .instruments
                         .iter()
                         .find(|i| i.law_id == p.instrument.law_id && !i.revision_id.is_empty()) else {
-                        // a bill's law: no published text
                         continue;
                     };
                 if !elements(&i.law_id, &i.revision_id).contains(&p.path()) {
@@ -306,7 +277,6 @@ mod tests {
         assert!(missing.is_empty(), "citations without an element: {missing:#?}");
     }
 
-    /// Form inputs carry their identity and the terms they alone decide.
     #[test]
     fn form_fields_carry_facts_and_terms() {
         let export = load();
@@ -327,9 +297,6 @@ mod tests {
 
         let form = interp.form(REFUSAL).unwrap();
         let x = form.iter().find(|f| f.name == "x").unwrap();
-
-        // 法人, 外国法人 and 個人 are all decided by the applicant's kind, the same fact
-        // whichever rule asks.
         let kind = find(x, &["人", "種別"]);
         let fact = kind.fact.as_ref().unwrap();
         assert_eq!(fact.to_string(), "«民法».«人».種別");
@@ -340,21 +307,14 @@ mod tests {
         let other = interp.form("«銀行法».«登録申請書が要件を満たす»").unwrap();
         let p = other.iter().find(|f| f.name == "p").unwrap();
         assert_eq!(find(p, &["種別"]).fact, kind.fact);
-
-        // A delegated term sits on the input that stands in for the ordinance.
         let basis = find(x, &["内閣府令で定める基準に適合する財産的基礎を有する"]);
         assert_eq!(basis.terms.len(), 1);
         assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有しない»");
         assert_eq!(basis.terms[0].term.status, horei_api::TermStatus::Delegated);
-
-        // An input no term is defined by has a fact and no terms.
         let false_statement = find(x, &["申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある"]);
         assert!(false_statement.fact.is_some() && false_statement.terms.is_empty());
     }
 
-    /// Whether a form can ask for `d`'s inputs: a function, not a helper (helpers are
-    /// called by rules), and not over a function or a type parameter (such rules are
-    /// called by other rules).
     fn has_form(d: &DeclExport) -> bool {
         fn askable(ty: &Ty) -> bool {
             return match ty {
@@ -373,8 +333,6 @@ mod tests {
         };
     }
 
-    /// Recursive helpers (compiled from library and uncited functions) run to the
-    /// depth cap, stop cleanly beyond it, and terminate on unknowns.
     #[test]
     fn helpers_recurse_deeply_and_on_unknowns() {
         let export = load_fixture();
@@ -410,8 +368,6 @@ mod tests {
         return Export::from_json(&s).expect("corpus.json does not match horei-api types");
     }
 
-    /// The made-up statute with amendments and bills (`lean/Fixture`), exported beside
-    /// the corpus.
     fn load_fixture() -> Export {
         let path = match std::env::var("HOREI_CORPUS") {
             Ok(p) => std::path::Path::new(&p).with_file_name("fixture.json"),
@@ -427,8 +383,6 @@ mod tests {
         return paths.iter().map(ToString::to_string).collect();
     }
 
-    /// Inputs behind an unknown condition wait for it, and the side of the applicant
-    /// that does not apply is never asked.
     #[test]
     fn next_asks_conditions_before_what_they_guard() {
         let export = load();
@@ -440,27 +394,18 @@ mod tests {
         };
         let corporate = "x.法人としての事実.";
         let individual = "x.個人としての事実.";
-
-        // Kind unknown: it is asked; nothing that depends on it is.
         let r = ask(&[]);
         let (needed, next) = (names(&r.needed), names(&r.next));
         assert!(next.iter().any(|p| p == "x.人.種別"), "{next:?}");
         assert!(!next.iter().any(|p| p.starts_with(corporate) || p.starts_with(individual)), "{next:?}");
         assert!(needed.iter().any(|p| p.starts_with(corporate)), "{needed:?}");
         assert!(next.iter().all(|p| needed.contains(p)));
-
-        // A domestic corporation: officers, but neither the representative in Japan
-        // (foreign corporations only) nor anything about individuals.
         let r = ask(&[("人", person("内国法人"))]);
         let (needed, next) = (names(&r.needed), names(&r.next));
         assert!(next.iter().any(|p| p == "x.法人としての事実.役員"), "{next:?}");
         assert!(!needed.iter().any(|p| p.starts_with(individual) || p == "x.法人としての事実.日本における代表者を定めている"), "{needed:?}");
-
-        // A foreign corporation is asked about its representative.
         let next = names(&ask(&[("人", person("外国法人"))]).next);
         assert!(next.iter().any(|p| p == "x.法人としての事実.日本における代表者を定めている"), "{next:?}");
-
-        // An individual: residence first, the agent only once abroad.
         let r = ask(&[("人", person("個人"))]);
         let (needed, next) = (names(&r.needed), names(&r.next));
         assert!(!needed.iter().any(|p| p.starts_with(corporate)), "{needed:?}");
@@ -470,7 +415,6 @@ mod tests {
         assert!(!next.iter().any(|p| p == agent), "{next:?}");
     }
 
-    /// A conjunction is asked one condition at a time.
     #[test]
     fn next_walks_a_conjunction_in_order() {
         let export = load();
@@ -478,9 +422,6 @@ mod tests {
         let fn_ = "«銀行法».«第一号行為»";
         let r = interp.evaluate(fn_, &BTreeMap::new()).unwrap();
         assert_eq!(names(&r.next), ["x.委託者"]);
-
-        // The ordinance's method is asked only once the relay is known to be of the
-        // content alone, and never when it is not.
         let act = |fields: &[(&str, Value)]| {
             let mut all = vec![("委託者", Value::Ctor {
                 ty: "«銀行法».«委託者»".into(),
@@ -539,8 +480,6 @@ mod tests {
         assert_eq!(names(&result.next), ["x"]);
     }
 
-    /// Parameterized structures and inductives (and `Prod`) load from wire values and
-    /// produce forms with their type arguments substituted.
     #[test]
     fn parameterized_types_load_and_have_forms() {
         let export = load_fixture();
@@ -576,8 +515,6 @@ mod tests {
         );
         assert_eq!(interp.evaluate("«試験法».«組の左»", &inputs).unwrap().value, Value::Nat(3u64.into()));
         assert_eq!(interp.evaluate("«試験法».«対の和»", &inputs).unwrap().value, Value::Nat(11u64.into()));
-
-        // A Bool where the type argument says Nat is rejected.
         let mut wrong = BTreeMap::new();
         wrong.insert(
             "x".to_string(),
@@ -614,8 +551,6 @@ mod tests {
     fn partial_inputs_report_needed_paths() {
         let export = load();
         let interp = Interpreter::new(&export);
-
-        // Nothing known: both parameters are needed.
         let r = interp.evaluate(REFUSAL, &BTreeMap::new()).unwrap();
         assert_eq!(r.value, Value::Unknown);
         let needed = names(&r.needed);
@@ -624,9 +559,6 @@ mod tests {
         assert!(needed.iter().any(|p| p == "基準日"), "{needed:?}");
         let round: InputPath = "x.役員[1].受けた罰金刑[0].執行終了等の日?".parse().unwrap();
         assert_eq!(round.to_string(), "x.役員[1].受けた罰金刑[0].執行終了等の日?");
-
-        // A false statement is a ground whatever else is unknown, and a decided result
-        // asks for nothing more.
         let mut inputs = BTreeMap::new();
         inputs.insert("x".to_string(), rec(APPLICANT, &[("申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある", Value::Bool(true))]));
         let r = interp.evaluate(REFUSAL, &inputs).unwrap();
@@ -690,8 +622,6 @@ mod tests {
         assert_eq!(names(&result.next), ["x[0]"]);
     }
 
-    /// A structure pattern always matches, so on an unknown structure it asks for the
-    /// fields the arm reads, not for the structure.
     #[test]
     fn structure_patterns_ask_for_fields() {
         let export = load_fixture();
@@ -704,9 +634,6 @@ mod tests {
         assert_eq!(r.value, Value::Nat(4u64.into()));
     }
 
-    /// The convention the forms rely on: a term that is not decided by anything
-    /// encoded (open, delegated, external) is a definition over one input, so the
-    /// input can be labelled with it and later replaced by finer ones.
     #[test]
     fn undecided_terms_read_one_input() {
         use horei_api::TermStatus::*;
@@ -778,13 +705,6 @@ use {
     },
 };
 
-/// Nested calls (rule calls, helper recursion, closure applications) one
-/// evaluation may make. Measured on a recursive helper: natively a level costs
-/// about 11 KB of stack in debug builds and 3 KB in release, and runs on
-/// `EVAL_STACK`. In wasm the engine's own call stack is the limit (V8's default
-/// holds about 1,400 levels), and the linear-memory stack needs about 1.1 KB per
-/// level: the default 1 MiB overflows (silently corrupting memory) near 900
-/// levels, so an embedder must link a larger one (hourei-web links 16 MiB).
 #[cfg(not(target_arch = "wasm32"))]
 const MAX_DEPTH: usize = 20_000;
 #[cfg(target_arch = "wasm32")]
@@ -807,8 +727,6 @@ struct Cases<'e> {
     waiting: Waiting,
 }
 
-/// Run every exported vector; the result is empty when the interpreter agrees with
-/// Lean on all of them.
 pub fn check_vectors(export: &Export) -> Vec<Mismatch> {
     let interp = Interpreter::new(export);
     let mut out = Vec::new();
@@ -848,12 +766,10 @@ fn conditional(e: &Expr) -> bool {
 
 struct Ctx<'e> {
     active: Vec<(String, Vec<Val<'e>>)>,
-    /// How many unknown conditions the current expression sits behind.
     blocked: usize,
     consulted: BTreeSet<String>,
     depth: usize,
     needed: BTreeSet<InputPath>,
-    /// Unknowns consulted while not behind an unknown condition.
     next: BTreeSet<InputPath>,
 }
 
@@ -887,8 +803,6 @@ fn date_arg(fn_: &str, v: &Val) -> Result<Date> {
     };
 }
 
-/// Enumerate the constructors of an enumeration, for clients that need them
-/// outside a form.
 pub fn enum_ctors(export: &Export, ty: &str) -> Option<Vec<Ctor>> {
     return match &export.decl(ty)?.ir {
         Some(Decl::Enum { ctors, .. }) => Some(ctors.clone()),
@@ -947,17 +861,13 @@ fn extreme<T: PartialOrd>(minimum: bool, a: T, b: T) -> T {
     };
 }
 
-/// A loaded corpus ready to evaluate.
 pub struct Interpreter<'a> {
     export: &'a Export,
     index: BTreeMap<&'a str, &'a DeclExport>,
-    /// Leaf terms by the fact they read.
     terms: BTreeMap<Fact, Vec<FieldTerm>>,
 }
 
 impl<'a> Interpreter<'a> {
-    /// Evaluate `fn_` on positional, fully known literal arguments (the shape test
-    /// vectors use).
     pub fn apply(&self, fn_: &str, args: &[Expr]) -> Result<Evaluation> {
         let (params, _) = self.function(fn_)?;
         if params.len() != args.len() {
@@ -976,8 +886,6 @@ impl<'a> Interpreter<'a> {
         return self.evaluate(fn_, &inputs);
     }
 
-    /// The fields of constructor `ctor` of `ty` applied to the type arguments `args`
-    /// (those of [`FieldKind::Enum`]).
     pub fn constructor_form(&self, ty: &str, args: &[Ty], ctor: &str) -> Result<Vec<FormField>> {
         let d = self.index.get(ty).ok_or_else(|| Error::UnknownFunction(ty.into()))?;
         let Some(Decl::Enum { ctors, params }) = &d.ir else {
@@ -993,8 +901,6 @@ impl<'a> Interpreter<'a> {
         }).collect();
     }
 
-    /// Evaluate `fn_` on inputs keyed by parameter name. Missing parameters are
-    /// unknown.
     pub fn evaluate(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
         let (params, body) = self.function(fn_)?;
         let mut env: Env = Vec::new();
@@ -1009,9 +915,6 @@ impl<'a> Interpreter<'a> {
         let mut ctx = Ctx::new();
         ctx.consulted.insert(fn_.to_string());
         let v = self.run(body, env, &mut ctx)?;
-
-        // A recursively known result needs nothing more, whatever was left unknown on the
-        // way (the other side of a true disjunction, say).
         let (needed, next) = if v.is_known() {
             (vec![], vec![])
         } else {
@@ -1104,7 +1007,6 @@ impl<'a> Interpreter<'a> {
         });
     }
 
-    /// The inputs a form must collect to evaluate `fn_`, one tree per parameter.
     pub fn form(&self, fn_: &str) -> Result<Vec<FormField>> {
         let (params, _) = self.function(fn_)?;
         return params.iter().map(|p| self.field(&p.name, None, None, &p.ty, &mut Vec::new())).collect();
@@ -1122,7 +1024,6 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    /// Convert a wire value without a schema (for a type parameter).
     fn load_untyped<'e>(v: &Value, path: &InputPath) -> Val<'e> {
         return match v {
             Value::Unknown => Val::Unknown(Some(path.clone())),
@@ -1160,8 +1061,6 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    /// Convert a wire value to a runtime value, guided by its type: missing record
-    /// fields become unknowns that know their own path.
     fn load_value<'e>(&self, v: &Value, ty: &Ty, path: &InputPath) -> Result<Val<'e>> {
         let mismatch = |v: &Value| Error::Type(format!("{v:?} is not a {ty:?} (at {path})"));
         return Ok(match (v, ty) {
@@ -1241,7 +1140,6 @@ impl<'a> Interpreter<'a> {
                     fields: out,
                 }
             },
-            // A rule polymorphic in a type takes any value for it.
             (v, Ty::Var { .. }) => Self::load_untyped(v, path),
             (v, _) => return Err(mismatch(v)),
         });
@@ -1277,8 +1175,6 @@ impl<'a> Interpreter<'a> {
             return Ok(Some((bindings, unknown, path)));
         }
         if let Val::Unknown(path) = value {
-            // A structure has one constructor, so its pattern matches; its fields are as
-            // unknown as the structure, each at its own path.
             if let Pattern::Ctor { name, fields } = pattern {
                 if let Some(names) = self.structure_fields(name) {
                     if names.len() == fields.len() {
@@ -1347,7 +1243,6 @@ impl<'a> Interpreter<'a> {
                         vec![Val::Nat(d.year.into()), Val::Nat(d.month.into()), Val::Nat(d.day.into())],
                     ),
                     Val::Record { ty, fields } => {
-                        // the structure's one constructor, fields in order
                         let names = self.structure_fields(expected).ok_or_else(|| {
                             return Error::Type(format!("pattern {expected} against a {ty} record"));
                         })?;
@@ -1462,8 +1357,6 @@ impl<'a> Interpreter<'a> {
                 let Some(param) = params.iter().find(|p| p.name == var) else {
                     continue;
                 };
-
-                // Follow the chain through nested structures to the one owning the last field.
                 let mut ty = &param.ty;
                 let mut fact = None;
                 for f in &fields {
@@ -1543,7 +1436,6 @@ impl<'a> Interpreter<'a> {
                         env: env,
                     }),
                     Expr::Call { fn_, args } if fn_ == UNLESS => {
-                        // rule ∧ ¬ exception: the exception is asked once the rule applies.
                         if args.len() != 2 {
                             return Err(Error::Arity {
                                 fn_: fn_.into(),
@@ -2258,7 +2150,6 @@ impl<'a> Interpreter<'a> {
                                             })
                                         },
                                         "List.getElem" => {
-                                            // `xs[i]'h`: Lean's proof keeps `i` in range
                                             arity(2)?;
                                             Ok(match (&argv[0], &argv[1]) {
                                                 (Val::List(xs), Val::Nat(i)) => match i
@@ -2277,8 +2168,6 @@ impl<'a> Interpreter<'a> {
                                             })
                                         },
                                         "%unreachable" => {
-                                            // Lean proves this branch impossible. Exploring the arms an unknown value might
-                                            // take can still reach it; that possibility does not exist.
                                             if ctx.blocked > 0 {
                                                 Ok(Val::Unknown(None))
                                             } else {
@@ -2359,10 +2248,6 @@ impl<'a> Interpreter<'a> {
                                 if ctx.depth >= MAX_DEPTH {
                                     return Err(Error::Depth(MAX_DEPTH));
                                 }
-
-                                // Lean's recursion terminates on known arguments. With unknown ones, exploring
-                                // the arms a value might take can revisit a call in progress; that call says
-                                // nothing new.
                                 let partial = !argv.iter().all(Val::is_known);
                                 if partial && ctx.active.iter().any(|(f, a)| f == fn_ && a == &argv) {
                                     Val::Unknown(None)
@@ -2618,7 +2503,6 @@ impl<'a> Interpreter<'a> {
         return Ok(operand(&mut values));
     }
 
-    /// The fields of the structure whose constructor is `ctor`, in order.
     fn structure_fields(&self, ctor: &str) -> Option<Vec<String>> {
         if ctor == "Horei.Date.mk" {
             return Some(vec!["year".into(), "month".into(), "day".into()]);
@@ -2632,7 +2516,6 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    /// Terms whose definition reads this one input and nothing else.
     pub fn terms_of(&self, fact: &Fact) -> &[FieldTerm] {
         return self.terms.get(fact).map(Vec::as_slice).unwrap_or(&[]);
     }
@@ -2669,7 +2552,6 @@ struct Loop<'e> {
     var: &'e str,
 }
 
-/// One `#vector` the interpreter disagrees with (or could not run).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct Mismatch {
     pub expected: String,
@@ -2679,7 +2561,6 @@ pub struct Mismatch {
     pub source: String,
 }
 
-/// Keep only the most specific paths: `x` adds nothing when `x.役員` is listed.
 fn most_specific(paths: BTreeSet<InputPath>) -> Vec<InputPath> {
     let all: Vec<InputPath> = paths.into_iter().collect();
     return all.iter().filter(|p| !all.iter().any(|q| q != *p && q.starts_with(p))).cloned().collect();
@@ -2724,11 +2605,9 @@ fn truth(v: &Val) -> Result<Option<bool>> {
     };
 }
 
-/// Runtime value with provenance for unknowns.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Val<'e> {
     Bool(bool),
-    /// A function value: parameters, body and the variables it captured.
     Closure {
         params: &'e [String],
         body: &'e Expr,
@@ -2780,13 +2659,10 @@ impl<'e> Val<'e> {
                 ty: ty.clone(),
                 fields: fields.iter().map(|(k, v)| (k.clone(), v.to_value())).collect(),
             },
-            // Functions have no wire form; Lean cannot return one from a rule a form
-            // evaluates either.
             Val::Closure { .. } => Value::Unknown,
         };
     }
 
-    /// Collect every unknown inside (for equality on partially known data).
     fn unknowns(&self, out: &mut Vec<Option<InputPath>>) {
         let mut pending = vec![self];
         while let Some(v) = pending.pop() {

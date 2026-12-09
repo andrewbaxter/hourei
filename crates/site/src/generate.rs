@@ -1,23 +1,3 @@
-//! The explorer's data: turns pinned e-Gov XML snapshots plus the corpus export
-//! into JSON the browser renders (and the MCP server answers from).
-//!
-//! Output layout (under `--out`):
-//!
-//! ```text
-//! index.json          instruments with coverage counts, unpinned instruments,
-//!                     and the views (amendments, bills) the corpus has
-//! corpus.json         the Lean export, verbatim
-//! law/<lawId>.json    the statute as a tree of elements with coverage status
-//! view/<id>/…         index.json and law/ again, for the law as that view has it
-//! ```
-//!
-//! A view is the law from an amendment's 施行日, or with bills applied. Its statute
-//! text is the snapshot of the revision the view names. A bill has no e-Gov text,
-//! so its laws are shown over the enacted text and its citations are not checked.
-//!
-//! Coverage follows `tools/coverage.py`: an element is `cited` when a declaration
-//! cites it exactly, `covered` when an ancestor is cited, `partial` when a
-//! descendant is cited, otherwise `none`.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,8 +35,6 @@ mod tests {
         let article = find(&law.root, "1/1").unwrap();
         let table = article.children.iter().find(|c| c.tag == "Table").unwrap();
         let rows: Vec<&str> = table.children.iter().map(|r| r.text.as_str()).collect();
-
-        // 甲 spans two rows, 乙 two columns; a cell's sentences stay apart
         assert_eq!(rows, ["甲 ｜ 乙 ｜ ", "甲 ｜ 丙 ｜ 丁　戊"]);
         assert!(table.children.iter().all(|r| r.path.is_none()));
         let appendix = find(&law.root, "別表第一").unwrap();
@@ -87,12 +65,8 @@ use {
     },
 };
 
-/// Appendices of the main provision (別表, 別記, 様式, 書式, 別図, 付録), citable by their
-/// title (`別表第一`); a 別表's rows by number (`別表第一/3`).
 const APPENDICES: [&str; 6] = ["AppdxTable", "AppdxNote", "AppdxStyle", "AppdxFormat", "AppdxFig", "Appdx"];
 const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
-
-/// The data directory's format file.
 pub const FORMAT: &str = "format.json";
 
 struct Builder<'a> {
@@ -107,7 +81,6 @@ impl Builder<'_> {
         let citable = CITABLE.contains(&tag.as_str());
         let appendix = APPENDICES.contains(&tag.as_str());
         let path = if appendix && in_main {
-            // cited by title: 別表第一
             child_text(n, &format!("{tag}Title")).map(|t| t.chars().filter(|c| !c.is_whitespace()).collect())
         } else if citable && in_main {
             num.as_ref().map(|num| match prefix {
@@ -160,8 +133,6 @@ impl Builder<'_> {
                     let span = |d: roxmltree::Node, a: &str| {
                         return d.attribute(a).and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).max(1);
                     };
-
-                    // Per column: the text of a cell spanning down, and the rows it still covers.
                     let mut spans: Vec<(String, usize)> = Vec::new();
                     let mut rows = Vec::new();
                     for (i, row) in n.descendants().filter(is_row).enumerate() {
@@ -240,8 +211,6 @@ impl Builder<'_> {
                     }
                 });
             } else if ct.ends_with("Struct") || ct == "List" {
-                // lists, figures, forms: their text as an untyped child, and a note for content
-                // that exists only as an image or PDF
                 for fig in c.descendants().filter(|d| d.has_tag_name("Fig")) {
                     children.push(Node {
                         tag: "Fig".into(),
@@ -314,9 +283,6 @@ fn child_text(n: roxmltree::Node, tag: &str) -> Option<String> {
     return n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty());
 }
 
-/// Write `index.json` and `law/` for one state of the law. `enacted` gives, for a
-/// view with bills, the revisions enacted law has: a law the bills revise has no
-/// snapshot of its own and is shown over that text.
 fn emit(
     export: &Export,
     snapshots: &[Snapshot],
@@ -384,10 +350,6 @@ fn emit(
         sources.push(snapshot.path.display().to_string());
         std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&law)?)?;
     }
-
-    // Instruments the corpus cites but has no snapshot for are a problem too, unless
-    // they are declared unpinned (empty revision): those only hold placeholders for
-    // borrowed terms, and their citations cannot be checked.
     let mut unpinned = Vec::new();
     for i in &export.instruments {
         if seen.contains(&i.law_id) || by_law.contains_key(i.law_id.as_str()) {
@@ -395,8 +357,6 @@ fn emit(
         }
         let decls = cites(&i.law_id);
         if i.revision_id.is_empty() {
-            // Anything but structures and external terms would be an encoding of a statute
-            // nobody can read here.
             for d in &decls {
                 let placeholder = match &d.term {
                     Some(t) => t.status == horei_api::TermStatus::External,
@@ -435,23 +395,17 @@ fn emit(
     return Ok(index);
 }
 
-/// What `format.json` says: the data format version (`horei_api::SITE_VERSION`) of
-/// the files beside it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Format {
     pub site_version: u32,
 }
 
-/// Generate the whole data directory. Fails when a citation matches no element of
-/// its snapshot, since that means an encoding points at nothing.
 pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
     let text = std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?;
     let export = Export::from_json(&text).context("corpus.json does not match horei-api")?;
     std::fs::create_dir_all(out)?;
     std::fs::write(out.join("corpus.json"), &text)?;
-
-    // The data format this generator writes, for readers to check.
     std::fs::write(
         out.join(FORMAT),
         serde_json::to_string_pretty(&Format { site_version: horei_api::SITE_VERSION })?,
@@ -483,9 +437,6 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
     let mut index = emit(&export, &parsed, None, out, &mut problems)?;
     for v in &export.views {
         let corpus = export.view(&v.id).with_context(|| format!("view {}", v.id))?;
-
-        // What enacted law looks like under a view with bills: the latest dated amendment
-        // it is built on, or the base.
         let enacted = v.is_pending().then(|| {
             return v
                 .members
@@ -522,8 +473,6 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
 pub struct IndexEntry {
     pub counts: BTreeMap<Status, usize>,
     pub decls: usize,
-    /// The text is the enacted revision's, standing in for a bill's: the view changes
-    /// this law but nobody has published the changed text.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub enacted_text: bool,
     pub kind: Option<horei_api::SourceKind>,
@@ -541,12 +490,10 @@ pub struct IndexFile {
     pub instruments: Vec<IndexEntry>,
     pub unpinned: Vec<UnpinnedEntry>,
     pub vectors: usize,
-    /// In the top-level index: every view. In a view's index: empty.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub views: Vec<ViewEntry>,
 }
 
-/// Parse one snapshot and attach coverage from the export.
 pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status, usize>, Vec<String>)> {
     let doc = roxmltree::Document::parse(xml).context("parsing e-Gov XML")?;
     let root = doc.root_element();
@@ -628,9 +575,6 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
     }, counts, unknown));
 }
 
-/// One law as `law/<lawId>.json` has it in the base, read from the snapshot of the
-/// revision the corpus pins (or the only snapshot of an unpinned law). Fails,
-/// listing them, when a citation of the law matches no element.
 pub fn law_json(snapshots: &Path, export: &Export, law_id: &str) -> Result<serde_json::Value> {
     let (law, path, unknown) = law_tree(snapshots, export, law_id)?;
     if !unknown.is_empty() {
@@ -639,8 +583,6 @@ pub fn law_json(snapshots: &Path, export: &Export, law_id: &str) -> Result<serde
     return Ok(serde_json::to_value(&law)?);
 }
 
-/// The law's tree, the snapshot it was read from, and the citations of the law
-/// that match no element of it.
 pub fn law_tree(
     snapshots: &Path,
     export: &Export,
@@ -696,18 +638,15 @@ pub struct Node {
     pub caption: Option<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub children: Vec<Node>,
-    /// Declarations citing exactly this element.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub decls: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub num: Option<String>,
-    /// Citation path (`52_61_5/1/1/3`) for citable elements of the main provision.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<Status>,
     pub tag: String,
-    /// The element's own sentence text (children's text is in the children).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub text: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -741,9 +680,6 @@ fn text_of(n: roxmltree::Node) -> String {
     return s.trim().to_string();
 }
 
-/// An instrument the corpus names without pinning a revision: the home of
-/// placeholder definitions for terms other instruments borrow. It has no snapshot,
-/// so no statute text and no coverage.
 #[derive(Debug, Serialize)]
 pub struct UnpinnedEntry {
     pub decls: usize,
@@ -752,10 +688,8 @@ pub struct UnpinnedEntry {
     pub title: String,
 }
 
-/// One state of the law other than the base, for the explorer's selector.
 #[derive(Debug, Clone, Serialize)]
 pub struct ViewEntry {
-    /// Declarations that differ from the base, and tests that stopped holding.
     pub changed: usize,
     pub combines: Vec<String>,
     pub date: Option<String>,

@@ -1,7 +1,3 @@
-//! Minimal Messages API client over htwrap. There is no official Rust SDK, so this
-//! is raw HTTP: one non-streaming request per turn with a long body timeout.
-//! Replies are moderate (a Lean module), so this stays within request limits in
-//! practice; switch to the SSE stream if modules get large.
 use {
     anyhow::{
         Context,
@@ -25,7 +21,6 @@ use {
     std::time::Duration,
 };
 
-/// Where answers come from: the API, or a canned file for exercising the loop.
 pub enum Backend {
     Api {
         key: String,
@@ -36,7 +31,6 @@ pub enum Backend {
     },
 }
 
-/// A cacheable system block.
 pub fn cached_block(text: &str) -> Value {
     json!({
         "type": "text",
@@ -131,7 +125,6 @@ impl Reply {
     }
 }
 
-/// Input/output token totals from a reply's `usage`, cache reads included in input.
 pub fn tokens(usage: &Value) -> (u64, u64) {
     let g = |k: &str| usage.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
     return (

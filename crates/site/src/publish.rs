@@ -1,11 +1,3 @@
-//! Published content: every generated data directory goes to `content/<id>/…`,
-//! where `id` is a hash of its files, so a published version never changes and can
-//! be cached forever. Each version holds its own [`Manifest`]
-//! (`content/<id>/manifest.json`), and `latest.json`, a copy of the newest one, is
-//! written last, with a generation precondition, so readers switch atomically and
-//! two publishes racing each other cannot silently overwrite one another. A reader
-//! that cannot read the newest version (a newer format) walks `previous` through
-//! the versions' own manifests to the newest one it can.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -53,12 +45,8 @@ mod tests {
                 };
             assert_eq!(manifest.files, ["corpus.json", "format.json", "index.json", "law/X.json"]);
             assert_eq!(manifest.site_version, horei_api::SITE_VERSION);
-
-            // the version carries its own manifest
             assert_eq!(version_manifest(&store, &manifest.id).await.unwrap().as_ref(), Some(&manifest));
             assert_eq!(manifest.source, format!("commit{n}"));
-
-            // keep 2: the new one and the one before
             assert_eq!(manifest.previous, ids.last().cloned().into_iter().collect::<Vec<_>>());
             if n >= 2 {
                 assert_eq!(pruned, [ids[n - 2].clone()]);
@@ -68,8 +56,6 @@ mod tests {
             assert_eq!(fetched["law/X.json"], format!("{{\"n\": {n}}}").into_bytes());
             ids.push(manifest.id);
         }
-
-        // the same files again: nothing to do
         let again = tmp.join("data3");
         assert!(matches!(publish(&store, &again, "commit3", 2).await.unwrap(), Published::Unchanged(_)));
     }
@@ -116,14 +102,12 @@ use {
     },
 };
 
-/// The key of the newest version's manifest.
 pub const MANIFEST: &str = "latest.json";
 
 pub fn content_key(id: &str, file: &str) -> String {
     format!("content/{id}/{file}")
 }
 
-/// Every file of a published version, by path.
 pub async fn fetch(store: &Store, manifest: &Manifest) -> Result<BTreeMap<String, Vec<u8>>> {
     let mut out = BTreeMap::new();
     for file in &manifest.files {
@@ -140,7 +124,6 @@ fn first_site_version() -> u32 {
     return 1;
 }
 
-/// The current manifest and its generation; `None` if nothing is published.
 pub async fn latest(store: &Store) -> Result<Option<(Manifest, Generation)>> {
     let Some((bytes, generation)) = store.get(MANIFEST).await? else {
         return Ok(None);
@@ -152,30 +135,21 @@ pub async fn latest(store: &Store) -> Result<Option<(Manifest, Generation)>> {
     return Ok(Some((manifest, generation)));
 }
 
-/// What `latest.json` holds.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Manifest {
-    /// Every file of the version, relative to `content/<id>/`.
     pub files: Vec<String>,
-    /// The content version: `content/<id>/` holds its files.
     pub id: String,
-    /// The export format of its `corpus.json` (see `horei_api::IR_VERSION`).
     pub ir_version: u32,
-    /// Earlier versions, newest first, kept for pages still showing them.
     #[serde(default)]
     pub previous: Vec<String>,
-    /// When it was published (UTC, RFC 3339).
     pub published: String,
-    /// The format of the rest of the data (see `horei_api::SITE_VERSION`).
     #[serde(default = "first_site_version")]
     pub site_version: u32,
-    /// What it was generated from (the hourei commit, in CI).
     pub source: String,
 }
 
 impl Manifest {
-    /// Why this program cannot read the version, if it cannot.
     pub fn unreadable(&self) -> Option<String> {
         let mut why = Vec::new();
         if self.ir_version > horei_api::IR_VERSION {
@@ -194,20 +168,15 @@ impl Manifest {
     }
 }
 
-/// A version's own manifest; `None` if it has none (pruned, or never completely
-/// published).
 pub fn manifest_key(id: &str) -> String {
     return content_key(id, "manifest.json");
 }
 
-/// UTC now as RFC 3339 (seconds).
 pub fn now_rfc3339() -> String {
     let secs =
         std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).expect("clock after 1970").as_secs() as
             i64;
     let (days, rem) = (secs.div_euclid(86_400), secs.rem_euclid(86_400));
-
-    // Civil date from days since 1970-01-01.
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z.rem_euclid(146_097);
@@ -224,8 +193,6 @@ pub fn now_rfc3339() -> String {
     format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z", rem / 3600, rem / 60 % 60, rem % 60)
 }
 
-/// Publish a generated data directory as the current version, keeping `keep`
-/// versions in all (the new one included) and deleting older ones.
 pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Result<Published> {
     if keep == 0 {
         bail!("keep must be at least 1 (the version being published)");
@@ -234,8 +201,6 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
     let corpus = files.get("corpus.json").with_context(|| {
         format!("{} has no corpus.json; is it a generated data directory?", dir.display())
     })?;
-
-    // Refuses an export newer than this program, and anything malformed.
     let export =
         Export::from_json(
             std::str::from_utf8(corpus).context("corpus.json is not UTF-8")?,
@@ -291,8 +256,6 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
     store.put(&manifest_key(&id), body.clone(), "application/json", None).await?;
     let generation = current.as_ref().map(|(_, g)| *g).unwrap_or(Generation(0));
     store.put(MANIFEST, body, "application/json", Some(generation)).await?;
-
-    // The switch is done; older versions are only removed now.
     for old in &dropped {
         for key in store.list(&format!("content/{old}/")).await? {
             store.delete(&key).await?;
@@ -304,19 +267,15 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
     });
 }
 
-/// What `publish` did.
 #[derive(Debug, PartialEq, Eq)]
 pub enum Published {
-    /// A new current version; `pruned` versions were deleted.
     New {
         manifest: Manifest,
         pruned: Vec<String>,
     },
-    /// The same files are already the current version.
     Unchanged(Manifest),
 }
 
-/// A generated data directory's files, by relative path.
 pub fn read_dir(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>> {
     fn walk(root: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -> Result<()> {
         for e in std::fs::read_dir(dir).with_context(|| format!("reading {}", dir.display()))? {
@@ -344,7 +303,6 @@ pub fn read_dir(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>> {
     return Ok(out);
 }
 
-/// The version id of a set of files: a hash of every path and its bytes.
 pub fn version_id(files: &BTreeMap<String, Vec<u8>>) -> String {
     use sha2::Digest;
 
