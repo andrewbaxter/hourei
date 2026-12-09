@@ -167,36 +167,6 @@ const MAX_DEPTH: usize = 20_000;
 #[cfg(target_arch = "wasm32")]
 const MAX_DEPTH: usize = 1_000;
 
-/// Longest list `List.range` builds (a bounded quantifier `∀ i < n`).
-const MAX_RANGE: usize = 10_000_000;
-
-/// Stack for one evaluation. The interpreter recurses on the IR, and `MAX_DEPTH`
-/// nested calls need far more than a default 2 MiB thread stack (about 220 MiB in
-/// debug builds). The memory is reserved, not committed, so a large figure costs
-/// nothing until used.
-#[cfg(not(target_arch = "wasm32"))]
-const EVAL_STACK: usize = 1 << 30;
-
-/// Run `f` with a stack large enough for `MAX_DEPTH` nested calls. On wasm there
-/// are no threads; the embedder sizes the stack at link time.
-fn with_stack<T: Send>(f: impl FnOnce() -> T + Send) -> T {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        return std::thread::scope(|s| {
-            return std::thread::Builder::new()
-                .stack_size(EVAL_STACK)
-                .spawn_scoped(s, f)
-                .expect("spawn the evaluation thread")
-                .join()
-                .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
-        });
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        return f();
-    }
-}
-
 struct Ctx {
     needed: BTreeSet<InputPath>,
     /// Unknowns consulted while not behind an unknown condition.
@@ -239,10 +209,6 @@ fn most_specific(paths: BTreeSet<InputPath>) -> Vec<InputPath> {
 
 type Env = Vec<(String, Val)>;
 
-fn lookup<'e>(env: &'e Env, name: &str) -> Option<&'e Val> {
-    return env.iter().rev().find(|(n, _)| n == name).map(|(_, v)| v);
-}
-
 /// A loaded corpus ready to evaluate.
 pub struct Interpreter<'a> {
     export: &'a Export,
@@ -254,9 +220,133 @@ pub struct Interpreter<'a> {
 impl<'a> Interpreter<'a> {
     pub fn new(export: &'a Export) -> Self {
         let index = export.index();
+
+        fn chain(e: &Expr) -> Option<(String, Vec<String>)> {
+            return match e {
+                Expr::Var { name } => Some((name.clone(), vec![])),
+                Expr::Proj { target, field } => {
+                    let (v, mut fs) = chain(target)?;
+                    fs.push(field.clone());
+                    Some((v, fs))
+                },
+                _ => None,
+            };
+        }
+
+        /// `false` when the body does something other than combine reads of parameters
+        /// with connectives and literals.
+        fn walk(e: &Expr, out: &mut BTreeSet<(String, Vec<String>)>) -> bool {
+            return match e {
+                Expr::Var { .. } | Expr::Proj { .. } => match chain(e) {
+                    Some(c) => {
+                        out.insert(c);
+                        true
+                    },
+                    None => false,
+                },
+                Expr::BoolLit { .. } |
+                Expr::NatLit { .. } |
+                Expr::IntLit { .. } |
+                Expr::RatLit { .. } |
+                Expr::Date { .. } |
+                Expr::None => true,
+                Expr::Ctor { args, .. } => args.iter().all(|arg| walk(arg, out)),
+                Expr::Not { operand } | Expr::Neg { operand } => walk(operand, out),
+                Expr::Some { value } => walk(value, out),
+                Expr::And { left, right } |
+                Expr::Or { left, right } |
+                Expr::Iff { left, right } |
+                Expr::Eq { left, right } |
+                Expr::Lt { left, right } |
+                Expr::Le { left, right } |
+                Expr::Add { left, right } |
+                Expr::Sub { left, right } |
+                Expr::Mul { left, right } |
+                Expr::Div { left, right } |
+                Expr::Mod { left, right } |
+                Expr::Min { left, right } |
+                Expr::Max { left, right } => walk(
+                    left,
+                    out,
+                ) &&
+                    walk(right, out),
+                Expr::Pow { base, exponent } => walk(base, out) && walk(exponent, out),
+                Expr::Ite { condition, then_branch, else_branch } => walk(condition, out) &&
+                    walk(then_branch, out) &&
+                    walk(else_branch, out),
+                Expr::Implies { premise, conclusion } => walk(premise, out) && walk(conclusion, out),
+                Expr::Call { .. } |
+                Expr::Exists { .. } |
+                Expr::Forall { .. } |
+                Expr::Map { .. } |
+                Expr::Filter { .. } |
+                Expr::Fold { .. } |
+                Expr::OptionBind { .. } |
+                Expr::Cases { .. } |
+                Expr::List { .. } |
+                Expr::Cons { .. } |
+                Expr::Record { .. } |
+                Expr::Lam { .. } |
+                Expr::App { .. } => false,
+            };
+        }
+
+        let terms = {
+            let mut out: BTreeMap<Fact, Vec<FieldTerm>> = BTreeMap::new();
+            for d in &export.decls {
+                let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
+                    continue;
+                };
+                let sole_input = 'sole_input: {
+                    let mut reads = BTreeSet::new();
+                    if !walk(body, &mut reads) || reads.len() != 1 {
+                        break 'sole_input None;
+                    }
+                    break 'sole_input reads.into_iter().next().filter(|(_, fs)| !fs.is_empty());
+                };
+                let Some((var, fields)) = sole_input else {
+                    continue;
+                };
+                let Some(param) = params.iter().find(|p| p.name == var) else {
+                    continue;
+                };
+
+                // Follow the chain through nested structures to the one owning the last field.
+                let mut ty = &param.ty;
+                let mut fact = None;
+                for f in &fields {
+                    let Ty::Named { name, .. } = ty else {
+                        fact = None;
+                        break;
+                    };
+                    let Some(Decl::Structure { fields: schema, .. }) =
+                        index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
+                            fact = None;
+                            break;
+                        };
+                    let Some(sf) = schema.iter().find(|sf| &sf.name == f) else {
+                        fact = None;
+                        break;
+                    };
+                    fact = Some(Fact {
+                        owner: name.clone(),
+                        field: f.clone(),
+                    });
+                    ty = &sf.ty;
+                }
+                if let Some(fact) = fact {
+                    out.entry(fact).or_default().push(FieldTerm {
+                        decl: d.name.clone(),
+                        term: term.clone(),
+                        provision: d.provision.clone(),
+                    });
+                }
+            }
+            out
+        };
         return Interpreter {
             export: export,
-            terms: leaf_terms(export, &index),
+            terms: terms,
             index: index,
         };
     }
@@ -410,37 +500,50 @@ impl<'a> Interpreter<'a> {
     /// Evaluate `fn_` on inputs keyed by parameter name. Missing parameters are
     /// unknown.
     pub fn evaluate(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
-        return with_stack(|| self.evaluate_here(fn_, inputs));
-    }
+        let f = || -> Result<Evaluation> {
+            let (params, body) = self.function(fn_)?;
+            let mut env: Env = Vec::new();
+            for p in params {
+                let path = InputPath::root(&p.name);
+                let v = match inputs.get(&p.name) {
+                    Some(v) => self.load_value(v, &p.ty, &path)?,
+                    None => Val::Unknown(Some(path)),
+                };
+                env.push((p.name.clone(), v));
+            }
+            let mut ctx = Ctx::new();
+            ctx.consulted.insert(fn_.to_string());
+            let v = self.eval(body, &env, &mut ctx)?;
 
-    fn evaluate_here(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
-        let (params, body) = self.function(fn_)?;
-        let mut env: Env = Vec::new();
-        for p in params {
-            let path = InputPath::root(&p.name);
-            let v = match inputs.get(&p.name) {
-                Some(v) => self.load_value(v, &p.ty, &path)?,
-                None => Val::Unknown(Some(path)),
+            // A recursively known result needs nothing more, whatever was left unknown on the
+            // way (the other side of a true disjunction, say).
+            let (needed, next) = if v.is_known() {
+                (vec![], vec![])
+            } else {
+                (most_specific(ctx.needed), most_specific(ctx.next))
             };
-            env.push((p.name.clone(), v));
-        }
-        let mut ctx = Ctx::new();
-        ctx.consulted.insert(fn_.to_string());
-        let v = self.eval(body, &env, &mut ctx)?;
-
-        // A recursively known result needs nothing more, whatever was left unknown on the
-        // way (the other side of a true disjunction, say).
-        let (needed, next) = if v.is_known() {
-            (vec![], vec![])
-        } else {
-            (most_specific(ctx.needed), most_specific(ctx.next))
+            return Ok(Evaluation {
+                value: v.to_value(),
+                needed: needed,
+                next: next,
+                consulted: ctx.consulted.into_iter().collect(),
+            });
         };
-        return Ok(Evaluation {
-            value: v.to_value(),
-            needed: needed,
-            next: next,
-            consulted: ctx.consulted.into_iter().collect(),
-        });
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            return std::thread::scope(|s| {
+                return std::thread::Builder::new()
+                    .stack_size(1 << 30)
+                    .spawn_scoped(s, f)
+                    .expect("spawn the evaluation thread")
+                    .join()
+                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
+            });
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            return f();
+        }
     }
 
     /// Evaluate `fn_` on positional, fully known literal arguments (the shape test
@@ -506,7 +609,14 @@ impl<'a> Interpreter<'a> {
 
     #[inline(never)]
     fn var(&self, name: &str, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let v = lookup(env, name).ok_or_else(|| Error::Unbound(name.to_string()))?.clone();
+        let v =
+            env
+                .iter()
+                .rev()
+                .find(|(n, _)| n == name)
+                .map(|(_, v)| v)
+                .ok_or_else(|| Error::Unbound(name.to_string()))?
+                .clone();
         if let Val::Unknown(p) = &v {
             return Ok(ctx.unknown(p));
         }
@@ -1284,10 +1394,66 @@ impl<'a> Interpreter<'a> {
             "Horei.Date.valid" |
             "Horei.Date.ofOrdinal" |
             "Horei.Date.weekday" |
-            "Horei.Date.rollForward" => calendar(
-                fn_,
-                &argv,
-            ),
+            "Horei.Date.rollForward" => {
+                let argv: &[Val] = &argv;
+                let arity = match fn_ {
+                    "Horei.Date.daysInMonth" |
+                    "Horei.Date.addDays" |
+                    "Horei.Date.subDays" |
+                    "Horei.Date.addMonths" |
+                    "Horei.Date.addYears" |
+                    "Horei.Period.endFrom" |
+                    "Horei.Period.lastDay" => 2,
+                    "Horei.Date.valid" | "Horei.Date.ofOrdinal" | "Horei.Date.weekday" => 1,
+                    _ => 3,
+                };
+                if argv.len() != arity {
+                    return Err(Error::Arity {
+                        fn_: fn_.into(),
+                        expected: arity,
+                        got: argv.len(),
+                    });
+                }
+                if argv.iter().any(|v| !v.is_known()) {
+                    return Ok(Val::Unknown(None));
+                }
+                let a = &argv[0];
+                return Ok(match fn_ {
+                    "Horei.notYetElapsedYears" => {
+                        let last = Period::Years(nat_arg(fn_, &argv[1])?).last_day(date_arg(fn_, a)?);
+                        Val::Bool(date_arg(fn_, &argv[2])?.key() <= last.key())
+                    },
+                    "Horei.withinPeriod" => {
+                        let event = date_arg(fn_, a)?;
+                        let as_of = date_arg(fn_, &argv[2])?;
+                        let last = period_arg(fn_, &argv[1])?.last_day(event);
+                        Val::Bool(event.key() <= as_of.key() && as_of.key() <= last.key())
+                    },
+                    "Horei.Period.endFrom" => Val::Date(period_arg(fn_, &argv[1])?.end_from(date_arg(fn_, a)?)),
+                    "Horei.Period.lastDay" => Val::Date(period_arg(fn_, &argv[1])?.last_day(date_arg(fn_, a)?)),
+                    "Horei.Date.addDays" => Val::Date(date_arg(fn_, a)?.add_days(nat_arg(fn_, &argv[1])?)),
+                    "Horei.Date.subDays" => Val::Date(date_arg(fn_, a)?.sub_days(nat_arg(fn_, &argv[1])?)),
+                    "Horei.Date.addMonths" => Val::Date(date_arg(fn_, a)?.add_months(nat_arg(fn_, &argv[1])?)),
+                    "Horei.Date.addYears" => Val::Date(date_arg(fn_, a)?.add_years(nat_arg(fn_, &argv[1])?)),
+                    "Horei.Date.daysInMonth" => {
+                        Val::Nat(horei_api::days_in_month(nat_arg(fn_, a)?, nat_arg(fn_, &argv[1])?).into())
+                    },
+                    "Horei.Date.valid" => Val::Bool(date_arg(fn_, a)?.valid()),
+                    "Horei.Date.ofOrdinal" => Val::Date(Date::from_ordinal(nat_arg(fn_, a)?)),
+                    "Horei.Date.weekday" => Val::Nat(date_arg(fn_, a)?.weekday().into()),
+                    "Horei.Date.rollForward" => {
+                        let Val::List(holidays) = &argv[1] else {
+                            return Err(Error::Type(format!("{fn_}: expected a list of dates")));
+                        };
+                        let holidays = holidays.iter().map(|h| date_arg(fn_, h)).collect::<Result<Vec<_>>>()?;
+                        let Val::Bool(weekends) = &argv[2] else {
+                            return Err(Error::Type(format!("{fn_}: expected a Bool")));
+                        };
+                        Val::Date(date_arg(fn_, a)?.roll_forward(&holidays, *weekends))
+                    },
+                    _ => return Err(Error::UnknownFunction(fn_.into())),
+                });
+            },
             "Horei.withinDaysBefore" => {
                 arity(3)?;
                 Ok(match (&argv[0], &argv[1], &argv[2]) {
@@ -1486,7 +1652,7 @@ impl<'a> Interpreter<'a> {
                         let n =
                             n
                                 .to_usize()
-                                .filter(|n| *n <= MAX_RANGE)
+                                .filter(|n| *n <= 10_000_000)
                                 .ok_or_else(|| Error::Type(format!("List.range {n} is too long")))?;
                         Val::List((0 .. n).map(|i| Val::Nat(i.into())).collect())
                     },
@@ -1661,133 +1827,6 @@ impl<'a> Interpreter<'a> {
     }
 }
 
-/// The one input a function body reads, as (parameter, field chain), when it reads
-/// exactly one and calls no other rule.
-fn sole_input(body: &Expr) -> Option<(String, Vec<String>)> {
-    fn chain(e: &Expr) -> Option<(String, Vec<String>)> {
-        return match e {
-            Expr::Var { name } => Some((name.clone(), vec![])),
-            Expr::Proj { target, field } => {
-                let (v, mut fs) = chain(target)?;
-                fs.push(field.clone());
-                Some((v, fs))
-            },
-            _ => None,
-        };
-    }
-
-    /// `false` when the body does something other than combine reads of parameters
-    /// with connectives and literals.
-    fn walk(e: &Expr, out: &mut BTreeSet<(String, Vec<String>)>) -> bool {
-        return match e {
-            Expr::Var { .. } | Expr::Proj { .. } => match chain(e) {
-                Some(c) => {
-                    out.insert(c);
-                    true
-                },
-                None => false,
-            },
-            Expr::BoolLit { .. } |
-            Expr::NatLit { .. } |
-            Expr::IntLit { .. } |
-            Expr::RatLit { .. } |
-            Expr::Date { .. } |
-            Expr::None => true,
-            Expr::Ctor { args, .. } => args.iter().all(|arg| walk(arg, out)),
-            Expr::Not { operand } | Expr::Neg { operand } => walk(operand, out),
-            Expr::Some { value } => walk(value, out),
-            Expr::And { left, right } |
-            Expr::Or { left, right } |
-            Expr::Iff { left, right } |
-            Expr::Eq { left, right } |
-            Expr::Lt { left, right } |
-            Expr::Le { left, right } |
-            Expr::Add { left, right } |
-            Expr::Sub { left, right } |
-            Expr::Mul { left, right } |
-            Expr::Div { left, right } |
-            Expr::Mod { left, right } |
-            Expr::Min { left, right } |
-            Expr::Max { left, right } => walk(
-                left,
-                out,
-            ) &&
-                walk(right, out),
-            Expr::Pow { base, exponent } => walk(base, out) && walk(exponent, out),
-            Expr::Ite { condition, then_branch, else_branch } => walk(condition, out) && walk(then_branch, out) &&
-                walk(else_branch, out),
-            Expr::Implies { premise, conclusion } => walk(premise, out) && walk(conclusion, out),
-            Expr::Call { .. } |
-            Expr::Exists { .. } |
-            Expr::Forall { .. } |
-            Expr::Map { .. } |
-            Expr::Filter { .. } |
-            Expr::Fold { .. } |
-            Expr::OptionBind { .. } |
-            Expr::Cases { .. } |
-            Expr::List { .. } |
-            Expr::Cons { .. } |
-            Expr::Record { .. } |
-            Expr::Lam { .. } |
-            Expr::App { .. } => false,
-        };
-    }
-
-    let mut reads = BTreeSet::new();
-    if !walk(body, &mut reads) || reads.len() != 1 {
-        return None;
-    }
-    return reads.into_iter().next().filter(|(_, fs)| !fs.is_empty());
-}
-
-/// Every term-carrying rule that reads a single input, keyed by that input.
-fn leaf_terms(export: &Export, index: &BTreeMap<&str, &DeclExport>) -> BTreeMap<Fact, Vec<FieldTerm>> {
-    let mut out: BTreeMap<Fact, Vec<FieldTerm>> = BTreeMap::new();
-    for d in &export.decls {
-        let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
-            continue;
-        };
-        let Some((var, fields)) = sole_input(body) else {
-            continue;
-        };
-        let Some(param) = params.iter().find(|p| p.name == var) else {
-            continue;
-        };
-
-        // Follow the chain through nested structures to the one owning the last field.
-        let mut ty = &param.ty;
-        let mut fact = None;
-        for f in &fields {
-            let Ty::Named { name, .. } = ty else {
-                fact = None;
-                break;
-            };
-            let Some(Decl::Structure { fields: schema, .. }) =
-                index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
-                    fact = None;
-                    break;
-                };
-            let Some(sf) = schema.iter().find(|sf| &sf.name == f) else {
-                fact = None;
-                break;
-            };
-            fact = Some(Fact {
-                owner: name.clone(),
-                field: f.clone(),
-            });
-            ty = &sf.ty;
-        }
-        if let Some(fact) = fact {
-            out.entry(fact).or_default().push(FieldTerm {
-                decl: d.name.clone(),
-                term: term.clone(),
-                provision: d.provision.clone(),
-            });
-        }
-    }
-    return out;
-}
-
 fn date_arg(fn_: &str, v: &Val) -> Result<Date> {
     return match v {
         Val::Date(d) => Ok(*d),
@@ -1818,67 +1857,6 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
         },
         other => Err(Error::Type(format!("{fn_}: expected a period, got {other:?}"))),
     };
-}
-
-/// The calendar builtins of `Horei.Date` (民法 第百四十条〜第百四十三条).
-fn calendar(fn_: &str, argv: &[Val]) -> Result<Val> {
-    let arity = match fn_ {
-        "Horei.Date.daysInMonth" |
-        "Horei.Date.addDays" |
-        "Horei.Date.subDays" |
-        "Horei.Date.addMonths" |
-        "Horei.Date.addYears" |
-        "Horei.Period.endFrom" |
-        "Horei.Period.lastDay" => 2,
-        "Horei.Date.valid" | "Horei.Date.ofOrdinal" | "Horei.Date.weekday" => 1,
-        _ => 3,
-    };
-    if argv.len() != arity {
-        return Err(Error::Arity {
-            fn_: fn_.into(),
-            expected: arity,
-            got: argv.len(),
-        });
-    }
-    if argv.iter().any(|v| !v.is_known()) {
-        return Ok(Val::Unknown(None));
-    }
-    let a = &argv[0];
-    return Ok(match fn_ {
-        "Horei.notYetElapsedYears" => {
-            let last = Period::Years(nat_arg(fn_, &argv[1])?).last_day(date_arg(fn_, a)?);
-            Val::Bool(date_arg(fn_, &argv[2])?.key() <= last.key())
-        },
-        "Horei.withinPeriod" => {
-            let event = date_arg(fn_, a)?;
-            let as_of = date_arg(fn_, &argv[2])?;
-            let last = period_arg(fn_, &argv[1])?.last_day(event);
-            Val::Bool(event.key() <= as_of.key() && as_of.key() <= last.key())
-        },
-        "Horei.Period.endFrom" => Val::Date(period_arg(fn_, &argv[1])?.end_from(date_arg(fn_, a)?)),
-        "Horei.Period.lastDay" => Val::Date(period_arg(fn_, &argv[1])?.last_day(date_arg(fn_, a)?)),
-        "Horei.Date.addDays" => Val::Date(date_arg(fn_, a)?.add_days(nat_arg(fn_, &argv[1])?)),
-        "Horei.Date.subDays" => Val::Date(date_arg(fn_, a)?.sub_days(nat_arg(fn_, &argv[1])?)),
-        "Horei.Date.addMonths" => Val::Date(date_arg(fn_, a)?.add_months(nat_arg(fn_, &argv[1])?)),
-        "Horei.Date.addYears" => Val::Date(date_arg(fn_, a)?.add_years(nat_arg(fn_, &argv[1])?)),
-        "Horei.Date.daysInMonth" => {
-            Val::Nat(horei_api::days_in_month(nat_arg(fn_, a)?, nat_arg(fn_, &argv[1])?).into())
-        },
-        "Horei.Date.valid" => Val::Bool(date_arg(fn_, a)?.valid()),
-        "Horei.Date.ofOrdinal" => Val::Date(Date::from_ordinal(nat_arg(fn_, a)?)),
-        "Horei.Date.weekday" => Val::Nat(date_arg(fn_, a)?.weekday().into()),
-        "Horei.Date.rollForward" => {
-            let Val::List(holidays) = &argv[1] else {
-                return Err(Error::Type(format!("{fn_}: expected a list of dates")));
-            };
-            let holidays = holidays.iter().map(|h| date_arg(fn_, h)).collect::<Result<Vec<_>>>()?;
-            let Val::Bool(weekends) = &argv[2] else {
-                return Err(Error::Type(format!("{fn_}: expected a Bool")));
-            };
-            Val::Date(date_arg(fn_, a)?.roll_forward(&holidays, *weekends))
-        },
-        _ => return Err(Error::UnknownFunction(fn_.into())),
-    });
 }
 
 fn is_unknown(v: &Val) -> bool {
