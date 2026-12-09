@@ -25,8 +25,6 @@ use {
     std::time::Duration,
 };
 
-pub const API_VERSION: &str = "2023-06-01";
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Message {
     pub role: String,
@@ -115,7 +113,7 @@ impl Client {
                 let url: Uri = format!("{base}/v1/messages").parse().context("api url")?;
                 let mut headers = HeaderMap::new();
                 headers.insert("x-api-key", HeaderValue::from_str(key)?);
-                headers.insert("anthropic-version", HeaderValue::from_static(API_VERSION));
+                headers.insert("anthropic-version", HeaderValue::from_static("2023-06-01"));
                 headers.insert(http::header::CONTENT_TYPE, HeaderValue::from_static("application/json"));
                 let limits =
                     htwrap::htreq::Limits::default()

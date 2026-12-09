@@ -98,10 +98,6 @@ impl ModelOpts {
     fn ladder(&self) -> Vec<String> {
         return self.model.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     }
-
-    fn reviewer(&self) -> String {
-        return self.review_model.clone().unwrap_or_else(|| self.ladder().last().cloned().unwrap_or_default());
-    }
 }
 
 #[derive(Subcommand)]
@@ -197,12 +193,6 @@ fn load_state(dir: &Path) -> State {
         .unwrap_or_default();
 }
 
-fn save_state(dir: &Path, st: &State) -> Result<()> {
-    std::fs::create_dir_all(dir)?;
-    std::fs::write(dir.join("state.json"), serde_json::to_string_pretty(st)?)?;
-    return Ok(());
-}
-
 /// Read-modify-write under the shared lock so workers do not clobber each other.
 fn record(shared: &Shared, t: Task) -> Result<()> {
     let _g = shared.lock.lock().unwrap();
@@ -212,7 +202,9 @@ fn record(shared: &Shared, t: Task) -> Result<()> {
     } else {
         st.tasks.push(t);
     }
-    return save_state(&shared.agents, &st);
+    std::fs::create_dir_all(&shared.agents)?;
+    std::fs::write(shared.agents.join("state.json"), serde_json::to_string_pretty(&st)?)?;
+    return Ok(());
 }
 
 struct Shared {
@@ -246,25 +238,6 @@ impl Corpus {
             return Some(n);
         }
         return n.get("children")?.as_array()?.iter().find_map(|c| Self::find(c, path));
-    }
-
-    /// The units of work: articles, and 別表 (whose rows are citable). Other appendices
-    /// are forms (様式), published only as images or PDF.
-    fn articles(&self) -> Vec<&Value> {
-        fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
-            let tag = n.get("tag").and_then(|t| t.as_str());
-            if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
-                out.push(n);
-                return;
-            }
-            if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
-                cs.iter().for_each(|c| walk(c, out));
-            }
-        }
-
-        let mut out = Vec::new();
-        walk(&self.law["root"], &mut out);
-        return out;
     }
 
     /// The provision as the model should see it: indented, every citable element
@@ -346,23 +319,6 @@ impl Corpus {
             .and_then(|d| d.name.rsplit_once('.').map(|(ns, _)| ns.to_string()))
             .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")));
     }
-
-    fn vocabulary(&self) -> (String, Vec<String>) {
-        let mut lines = Vec::new();
-        let mut modules = std::collections::BTreeSet::new();
-        for d in &self.export.decls {
-            let Some(p) = &d.provision else {
-                continue
-            };
-            if p.instrument.law_id != self.law_id {
-                continue;
-            }
-            modules.insert(d.module.clone());
-            let doc = d.doc.as_deref().unwrap_or("").lines().next().unwrap_or("");
-            lines.push(format!("- `{}` : `{}`  — [{}] {}", d.name, d.type_, p.path(), doc));
-        }
-        return (lines.join("\n"), modules.into_iter().collect());
-    }
 }
 
 fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
@@ -385,37 +341,12 @@ fn module_name(article: &str) -> String {
     format!("Art{}", article.replace(['-', '/'], "_"))
 }
 
-/// Pull the two fenced blocks out of the model's answer.
-fn extract(text: &str) -> Result<(String, String)> {
-    fn block(text: &str, tag: &str) -> Option<String> {
-        let start = text.find(&format!("```lean {tag}"))?;
-        let rest = &text[start..];
-        let nl = rest.find('\n')?;
-        let body = &rest[nl + 1..];
-        let end = body.find("\n```")?;
-        return Some(body[..end].to_string());
-    }
-
-    let module = block(text, "module").ok_or_else(|| anyhow!("no ```lean module block in the answer"))?;
-    let tests = block(text, "tests").ok_or_else(|| anyhow!("no ```lean tests block in the answer"))?;
-    return Ok((module, tests));
-}
-
 /// Where a module's files go in a Lake tree, and the import lines that wire it in.
 struct Placement {
     module_rel: PathBuf,
     tests_rel: PathBuf,
     law_import: String,
     tests_import: String,
-}
-
-fn placement(law_id: &str, module: &str) -> Placement {
-    return Placement {
-        module_rel: Path::new("Law").join(format!("L{law_id}")).join(format!("{module}.lean")),
-        tests_rel: Path::new("Tests").join("Agents").join(format!("L{law_id}_{module}.lean")),
-        law_import: format!("import Law.L{law_id}.{module}"),
-        tests_import: format!("import Tests.Agents.L{law_id}_{module}"),
-    };
 }
 
 fn add_import(file: &Path, line: &str) -> Result<()> {
@@ -545,41 +476,39 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint:
         let source = std::fs::read_to_string(tree.join(&p.module_rel)).unwrap_or_default();
         let index = horei_lint::LawIndex::new(&law, &export);
         for f in horei_lint::check(&export, &index, &module, &source).findings {
-            problems.push(lint_problem(&f));
+            problems.push(
+                format!(
+                    "[{}] {} (if this is wrong for this text, add the line `-- lint: allow {} {} <why>` to the module)",
+                    f.check,
+                    f.message,
+                    f.check,
+                    f.provision
+                ),
+            );
         }
     }
     return Ok(problems.join("\n"));
 }
 
-fn lint_problem(f: &horei_lint::Finding) -> String {
-    format!(
-        "[{}] {} (if this is wrong for this text, add the line `-- lint: allow {} {} <why>` to the module)",
-        f.check,
-        f.message,
-        f.check,
-        f.provision
-    )
-}
-
 fn capability_kind(diagnostic: &str) -> Option<&'static str> {
-    const DIAGNOSTICS: &[(&str, &str)] =
-        &[
-            ("recursive helper", "recursion"),
-            ("unbounded quantifier", "unbounded-quantifier"),
-            ("dependent function type", "runtime-type"),
-            ("type abstraction", "higher-order-function"),
-            ("partial application", "higher-order-function"),
-            ("partial structure constructor", "higher-order-function"),
-            ("match pattern", "pattern-matching"),
-            ("match patterns from", "pattern-matching"),
-            ("incomplete match", "pattern-matching"),
-            ("unexpected matcher type", "pattern-matching"),
-            ("call to unannotated, non-builtin constant", "library-operation"),
-            ("unsupported type", "runtime-type"),
-            ("unsupported term", "runtime-expression"),
-            ("unreduced rational literal", "numeric-literal"),
-        ];
-    return DIAGNOSTICS.iter().find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind));
+    return [
+        ("recursive helper", "recursion"),
+        ("unbounded quantifier", "unbounded-quantifier"),
+        ("dependent function type", "runtime-type"),
+        ("type abstraction", "higher-order-function"),
+        ("partial application", "higher-order-function"),
+        ("partial structure constructor", "higher-order-function"),
+        ("match pattern", "pattern-matching"),
+        ("match patterns from", "pattern-matching"),
+        ("incomplete match", "pattern-matching"),
+        ("unexpected matcher type", "pattern-matching"),
+        ("call to unannotated, non-builtin constant", "library-operation"),
+        ("unsupported type", "runtime-type"),
+        ("unsupported term", "runtime-expression"),
+        ("unreduced rational literal", "numeric-literal"),
+    ]
+        .iter()
+        .find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind));
 }
 
 fn runtime_capability_block(problems: &str) -> Option<String> {
@@ -690,38 +619,24 @@ fn capability_report(export: &Export, state: &State) -> CapabilityReport {
     };
 }
 
-fn print_capability_report(report: &CapabilityReport) {
-    println!(
-        "{} declarations; {} IR errors; {} blocked tasks",
-        report.declarations,
-        report.ir_errors,
-        report.blocked_tasks.len()
-    );
-    for issue in &report.issues {
-        println!(
-            "IR {:<24} {} {}{}",
-            issue.kind.unwrap_or("unclassified"),
-            issue.law_id.as_deref().unwrap_or(""),
-            issue.declaration,
-            issue.provision.as_deref().map(|p| format!(" [{p}]")).unwrap_or_default()
-        );
-        println!("  {}", issue.diagnostic);
-    }
-    for task in &report.blocked_tasks {
-        println!("BLOCKED {} {} — {}", task.law_id, task.article, task.note);
-    }
-    println!("Known remaining limits (not exhaustive):");
-    for limit in &report.known_limits {
-        println!("- {}: {}", limit.capability, limit.detail);
-    }
-    println!("{}", report.note);
-}
-
 /// System blocks (cached: the guide, then the law's vocabulary) and the user
 /// message for one article.
 fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(Value, String)> {
     let text = c.article_text(article)?;
-    let (vocab, modules) = c.vocabulary();
+    let mut lines = Vec::new();
+    let mut modules = std::collections::BTreeSet::new();
+    for d in &c.export.decls {
+        let Some(p) = &d.provision else {
+            continue
+        };
+        if p.instrument.law_id != c.law_id {
+            continue;
+        }
+        modules.insert(d.module.clone());
+        let doc = d.doc.as_deref().unwrap_or("").lines().next().unwrap_or("");
+        lines.push(format!("- `{}` : `{}`  — [{}] {}", d.name, d.type_, p.path(), doc));
+    }
+    let vocab = lines.join("\n");
     let imports = modules.iter().map(|m| format!("import {m}")).collect::<Vec<_>>().join("\n");
     let law_block =
         format!(
@@ -752,35 +667,6 @@ fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(
     return Ok((json!([cached_block(guide), cached_block(&law_block)]), user));
 }
 
-const SKELETON_NOTE: &str =
-    "The parser built this skeleton of the module from the article's sentence structure. Start from it:\n\
-- Keep its declarations, names, citations, types and how each body combines its parts; they follow the drafting conventions and the checks in the guide.\n\
-- Fill in every `sorry` marked `LEAF` (each says which words it stands for), adding the plain facts the leaves need to the facts structure, and calling the encoded definitions the comments point to where the words rely on them.\n\
-- Replace every `term \"?\"` with the statutory term (or drop the `term` where there is none), every `en \"?\"` with an English gloss, and the SUMMARY line.\n\
-- Lines marked `AMBIGUOUS` are readings the parser could not settle: decide them from the text.\n\
-- Where the skeleton misreads the text, correct it, and say in the module header what you changed and why.";
-
-/// The parser's skeleton of an article's module.
-fn skeleton_for(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<horei_lint::skeleton::Skeleton> {
-    let (law, _, _) = horei_site::law_tree(snapshots, &c.export, &c.law_id)?;
-    let index = horei_lint::LawIndex::new(&law, &c.export);
-    return horei_lint::skeleton::skeleton(
-        &index,
-        &c.export,
-        article,
-        &format!("Law.L{}.{module}", c.law_id),
-        &c.namespace(),
-        &c.instrument_line(),
-        &law.title,
-    ).with_context(|| format!("no article {article} in {}", c.law_id));
-}
-
-/// The skeleton as a prompt section (the writer rewrites the whole module).
-fn skeleton_section(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<String> {
-    let text = skeleton_for(snapshots, c, article, module)?.text();
-    return Ok(format!("## Skeleton\n\n{SKELETON_NOTE}\n\n```lean\n{text}```\n"));
-}
-
 struct RunCtx<'a> {
     cli: &'a Cli,
     shared: &'a Shared,
@@ -803,7 +689,12 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
     let module = module_name(article);
     let guide = std::fs::read_to_string(ctx.cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
     let (system, user) = task_prompt(c, article, &module, &guide)?;
-    let p = placement(law, &module);
+    let p = Placement {
+        module_rel: Path::new("Law").join(format!("L{law}")).join(format!("{module}.lean")),
+        tests_rel: Path::new("Tests").join("Agents").join(format!("L{law}_{module}.lean")),
+        law_import: format!("import Law.L{law}.{module}"),
+        tests_import: format!("import Tests.Agents.L{law}_{module}"),
+    };
     let ladder = ctx.models.ladder();
     if ladder.is_empty() {
         bail!("empty model ladder");
@@ -861,7 +752,25 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
                 });
                 continue;
             }
-            let (module_src, tests_src) = match extract(&text) {
+            let extracted: Result<(String, String)> = 'extract: {
+                fn block(text: &str, tag: &str) -> Option<String> {
+                    let start = text.find(&format!("```lean {tag}"))?;
+                    let rest = &text[start..];
+                    let nl = rest.find('\n')?;
+                    let body = &rest[nl + 1..];
+                    let end = body.find("\n```")?;
+                    return Some(body[..end].to_string());
+                }
+
+                let Some(module) = block(&text, "module") else {
+                    break 'extract Err(anyhow!("no ```lean module block in the answer"));
+                };
+                let Some(tests) = block(&text, "tests") else {
+                    break 'extract Err(anyhow!("no ```lean tests block in the answer"));
+                };
+                break 'extract Ok((module, tests));
+            };
+            let (module_src, tests_src) = match extracted {
                 Ok(x) => x,
                 Err(e) => {
                     messages.push(Message {
@@ -930,7 +839,12 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
             task.status = "done".into();
             task.note = format!("{} installed", p.module_rel.display());
             if !ctx.models.no_review {
-                let reviewer = ctx.models.reviewer();
+                let reviewer =
+                    ctx
+                        .models
+                        .review_model
+                        .clone()
+                        .unwrap_or_else(|| ctx.models.ladder().last().cloned().unwrap_or_default());
                 eprintln!("[{law} {article}] review pass with {reviewer}");
                 let module_src =
                     std::fs::read_to_string(
@@ -1021,7 +935,20 @@ fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
 /// Articles with unencoded elements, most unencoded first:
 /// `(none, total, path, title)`.
 fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
-    let mut rows: Vec<(usize, usize, String, String)> = c.articles().into_iter().filter(|a| {
+    fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
+        let tag = n.get("tag").and_then(|t| t.as_str());
+        if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
+            out.push(n);
+            return;
+        }
+        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
+            cs.iter().for_each(|c| walk(c, out));
+        }
+    }
+
+    let mut articles = Vec::new();
+    walk(&c.law["root"], &mut articles);
+    let mut rows: Vec<(usize, usize, String, String)> = articles.into_iter().filter(|a| {
         return prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true);
     }).map(|a| {
         let none = Corpus::count(a, "none");
@@ -1045,25 +972,6 @@ fn should_run(task: Option<&Task>, retry_failed: bool, retry_blocked: bool) -> b
             (task.status == "failed" && retry_failed) || (task.status == "blocked" && retry_blocked)
         },
     };
-}
-
-/// A fresh copy of the main Lake tree (build cache included) for one worker.
-fn worker_tree(agents: &Path, main: &Path, i: usize) -> Result<PathBuf> {
-    let dir = agents.join("work").join(i.to_string());
-    let tree = dir.join("lean");
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir)?;
-    let st =
-        std::process::Command::new("cp")
-            .arg("-r")
-            .arg(main)
-            .arg(&tree)
-            .status()
-            .context("cp -r of the Lake tree")?;
-    if !st.success() {
-        bail!("copying {} to {} failed", main.display(), tree.display());
-    }
-    return Ok(tree);
 }
 
 fn main() -> Result<()> {
@@ -1092,10 +1000,149 @@ fn main() -> Result<()> {
             if *json {
                 println!("{}", serde_json::to_string_pretty(&report)?);
             } else {
-                print_capability_report(&report);
+                println!(
+                    "{} declarations; {} IR errors; {} blocked tasks",
+                    report.declarations,
+                    report.ir_errors,
+                    report.blocked_tasks.len()
+                );
+                for issue in &report.issues {
+                    println!(
+                        "IR {:<24} {} {}{}",
+                        issue.kind.unwrap_or("unclassified"),
+                        issue.law_id.as_deref().unwrap_or(""),
+                        issue.declaration,
+                        issue.provision.as_deref().map(|p| format!(" [{p}]")).unwrap_or_default()
+                    );
+                    println!("  {}", issue.diagnostic);
+                }
+                for task in &report.blocked_tasks {
+                    println!("BLOCKED {} {} — {}", task.law_id, task.article, task.note);
+                }
+                println!("Known remaining limits (not exhaustive):");
+                for limit in &report.known_limits {
+                    println!("- {}: {}", limit.capability, limit.detail);
+                }
+                println!("{}", report.note);
             }
         },
-        Cmd::Lint { law, article } => lint(&cli, law, article.as_deref())?,
+        Cmd::Lint { law, article } => {
+            let cli: &Cli = &cli;
+            let law_id: &str = law;
+            let article: Option<&str> = article.as_deref();
+            let export =
+                Export::from_json(
+                    &std::fs::read_to_string(
+                        &cli.corpus,
+                    ).with_context(|| format!("reading {}", cli.corpus.display()))?,
+                ).with_context(|| format!("reading {}", cli.corpus.display()))?;
+            let (law, _, _) = horei_site::law_tree(&cli.snapshots, &export, law_id)?;
+            let index = horei_lint::LawIndex::new(&law, &export);
+            if let Some(root) = article {
+                for path in index.nodes.keys() {
+                    if path == root || path.starts_with(&format!("{root}/")) ||
+                        path.starts_with(&format!("{root}_")) {
+                        println!("{}", serde_json::to_string_pretty(&horei_lint::explain(&index, path))?);
+                    }
+                }
+            }
+            if let Some(a) = article.filter(|a| index.nodes.get(*a).is_some_and(|n| n.tag == "Article")) {
+                let corpus = Corpus::load(&cli.corpus, &cli.snapshots, law_id)?;
+                let module = module_name(a);
+                let (skeleton_law, _, _) = horei_site::law_tree(&cli.snapshots, &corpus.export, &corpus.law_id)?;
+                let skeleton_index = horei_lint::LawIndex::new(&skeleton_law, &corpus.export);
+                let text =
+                    horei_lint::skeleton::skeleton(
+                        &skeleton_index,
+                        &corpus.export,
+                        a,
+                        &format!("Law.L{}.{module}", corpus.law_id),
+                        &corpus.namespace(),
+                        &corpus.instrument_line(),
+                        &skeleton_law.title,
+                    )
+                        .with_context(|| format!("no article {a} in {}", corpus.law_id))?
+                        .text();
+                println!(
+                    "## Skeleton\n\nThe parser built this skeleton of the module from the article's sentence structure. Start from it:\n\
+- Keep its declarations, names, citations, types and how each body combines its parts; they follow the drafting conventions and the checks in the guide.\n\
+- Fill in every `sorry` marked `LEAF` (each says which words it stands for), adding the plain facts the leaves need to the facts structure, and calling the encoded definitions the comments point to where the words rely on them.\n\
+- Replace every `term \"?\"` with the statutory term (or drop the `term` where there is none), every `en \"?\"` with an English gloss, and the SUMMARY line.\n\
+- Lines marked `AMBIGUOUS` are readings the parser could not settle: decide them from the text.\n\
+- Where the skeleton misreads the text, correct it, and say in the module header what you changed and why.\n\n```lean\n{text}```\n"
+                );
+            }
+            let c = horei_lint::coverage(&index, article);
+            let pct = |a: usize, b: usize| if b == 0 {
+                100.0
+            } else {
+                100.0 * a as f64 / b as f64
+            };
+            println!(
+                "Parser coverage of {}{}: {} elements, {} sentences",
+                law.title,
+                article.map(|a| format!(" {a}")).unwrap_or_default(),
+                c.elements,
+                c.sentences
+            );
+            println!(
+                "  modality recognised  {}/{} ({:.0}%)",
+                c.with_modality,
+                c.sentences,
+                pct(c.with_modality, c.sentences)
+            );
+            println!(
+                "  clauses classified   {}/{} ({:.0}%)",
+                c.segments - c.other_segments,
+                c.segments,
+                pct(c.segments - c.other_segments, c.segments)
+            );
+            println!("  references resolved  {}/{} ({:.0}%)", c.resolved, c.references, pct(c.resolved, c.references));
+            println!("  ambiguities flagged  {}", c.ambiguities);
+            if !c.unknown_endings.is_empty() {
+                println!(
+                    "  unrecognised endings: {}",
+                    c.unknown_endings.iter().map(|(e, n)| format!("…{e} ×{n}")).collect::<Vec<_>>().join(", ")
+                );
+            }
+            for e in &c.unresolved_examples {
+                println!("  unresolved: {e}");
+            }
+            let modules: std::collections::BTreeSet<String> = export.decls.iter().filter(|d| {
+                return d.provision.as_ref().is_some_and(|p| {
+                    return p.instrument.law_id == law_id && article.is_none_or(|a| {
+                        let path = p.path();
+                        return path == a || path.starts_with(&format!("{a}/")) || path.starts_with(&format!("{a}_"));
+                    });
+                });
+            }).map(|d| d.module.clone()).collect();
+            let mut modules = modules;
+            if let Some(a) = article {
+                // The article's own module, even when it declares nothing.
+                let own = format!("Law.L{law_id}.{}", module_name(a));
+                if cli.lean.join(own.replace('.', "/")).with_extension("lean").exists() {
+                    modules.insert(own);
+                }
+            }
+            let mut total = 0;
+            for module in modules {
+                let file = cli.lean.join(module.replace('.', "/")).with_extension("lean");
+                let source = std::fs::read_to_string(&file).unwrap_or_default();
+                let outcome = horei_lint::check(&export, &index, &module, &source);
+                if outcome.findings.is_empty() && outcome.allowed.is_empty() {
+                    continue;
+                }
+                println!("\n{module}");
+                for f in &outcome.findings {
+                    println!("  [{}] {}", f.check, f.message);
+                }
+                for (f, why) in &outcome.allowed {
+                    println!("  allowed [{}] {}: {why}", f.check, f.provision);
+                }
+                total += outcome.findings.len();
+            }
+            println!("\n{total} finding(s)");
+        },
         Cmd::Prompt { law, article } => {
             let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let guide = std::fs::read_to_string(cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
@@ -1177,7 +1224,31 @@ fn main() -> Result<()> {
                     let (tree, integrate_into) = if workers == 1 {
                         (cli.lean.clone(), None)
                     } else {
-                        match worker_tree(&cli.agents, &cli.lean, w) {
+                        let worker_tree: Result<PathBuf> = 'worker_tree: {
+                            let dir = cli.agents.join("work").join(w.to_string());
+                            let tree = dir.join("lean");
+                            let _ = std::fs::remove_dir_all(&dir);
+                            if let Err(e) = std::fs::create_dir_all(&dir) {
+                                break 'worker_tree Err(e.into());
+                            }
+                            let st =
+                                match std::process::Command::new("cp")
+                                    .arg("-r")
+                                    .arg(&cli.lean)
+                                    .arg(&tree)
+                                    .status()
+                                    .context("cp -r of the Lake tree") {
+                                    Ok(st) => st,
+                                    Err(e) => break 'worker_tree Err(e),
+                                };
+                            if !st.success() {
+                                break 'worker_tree Err(
+                                    anyhow!("copying {} to {} failed", cli.lean.display(), tree.display()),
+                                );
+                            }
+                            break 'worker_tree Ok(tree);
+                        };
+                        match worker_tree {
                             Ok(t) => (t, Some(cli.lean.clone())),
                             Err(e) => {
                                 eprintln!("worker {w}: {e}");
@@ -1300,90 +1371,4 @@ mod tests {
         assert!(should_run(Some(&task), false, true));
         assert!(should_run(None, false, false));
     }
-}
-
-fn lint(cli: &Cli, law_id: &str, article: Option<&str>) -> Result<()> {
-    let export =
-        Export::from_json(
-            &std::fs::read_to_string(&cli.corpus).with_context(|| format!("reading {}", cli.corpus.display()))?,
-        ).with_context(|| format!("reading {}", cli.corpus.display()))?;
-    let (law, _, _) = horei_site::law_tree(&cli.snapshots, &export, law_id)?;
-    let index = horei_lint::LawIndex::new(&law, &export);
-    if let Some(root) = article {
-        for path in index.nodes.keys() {
-            if path == root || path.starts_with(&format!("{root}/")) || path.starts_with(&format!("{root}_")) {
-                println!("{}", serde_json::to_string_pretty(&horei_lint::explain(&index, path))?);
-            }
-        }
-    }
-    if let Some(a) = article.filter(|a| index.nodes.get(*a).is_some_and(|n| n.tag == "Article")) {
-        let corpus = Corpus::load(&cli.corpus, &cli.snapshots, law_id)?;
-        println!("{}", skeleton_section(&cli.snapshots, &corpus, a, &module_name(a))?);
-    }
-    let c = horei_lint::coverage(&index, article);
-    let pct = |a: usize, b: usize| if b == 0 {
-        100.0
-    } else {
-        100.0 * a as f64 / b as f64
-    };
-    println!(
-        "Parser coverage of {}{}: {} elements, {} sentences",
-        law.title,
-        article.map(|a| format!(" {a}")).unwrap_or_default(),
-        c.elements,
-        c.sentences
-    );
-    println!("  modality recognised  {}/{} ({:.0}%)", c.with_modality, c.sentences, pct(c.with_modality, c.sentences));
-    println!(
-        "  clauses classified   {}/{} ({:.0}%)",
-        c.segments - c.other_segments,
-        c.segments,
-        pct(c.segments - c.other_segments, c.segments)
-    );
-    println!("  references resolved  {}/{} ({:.0}%)", c.resolved, c.references, pct(c.resolved, c.references));
-    println!("  ambiguities flagged  {}", c.ambiguities);
-    if !c.unknown_endings.is_empty() {
-        println!(
-            "  unrecognised endings: {}",
-            c.unknown_endings.iter().map(|(e, n)| format!("…{e} ×{n}")).collect::<Vec<_>>().join(", ")
-        );
-    }
-    for e in &c.unresolved_examples {
-        println!("  unresolved: {e}");
-    }
-    let modules: std::collections::BTreeSet<String> = export.decls.iter().filter(|d| {
-        return d.provision.as_ref().is_some_and(|p| {
-            return p.instrument.law_id == law_id && article.is_none_or(|a| {
-                let path = p.path();
-                return path == a || path.starts_with(&format!("{a}/")) || path.starts_with(&format!("{a}_"));
-            });
-        });
-    }).map(|d| d.module.clone()).collect();
-    let mut modules = modules;
-    if let Some(a) = article {
-        // The article's own module, even when it declares nothing.
-        let own = format!("Law.L{law_id}.{}", module_name(a));
-        if cli.lean.join(own.replace('.', "/")).with_extension("lean").exists() {
-            modules.insert(own);
-        }
-    }
-    let mut total = 0;
-    for module in modules {
-        let file = cli.lean.join(module.replace('.', "/")).with_extension("lean");
-        let source = std::fs::read_to_string(&file).unwrap_or_default();
-        let outcome = horei_lint::check(&export, &index, &module, &source);
-        if outcome.findings.is_empty() && outcome.allowed.is_empty() {
-            continue;
-        }
-        println!("\n{module}");
-        for f in &outcome.findings {
-            println!("  [{}] {}", f.check, f.message);
-        }
-        for (f, why) in &outcome.allowed {
-            println!("  allowed [{}] {}: {why}", f.check, f.provision);
-        }
-        total += outcome.findings.len();
-    }
-    println!("\n{total} finding(s)");
-    return Ok(());
 }
