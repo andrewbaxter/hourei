@@ -789,6 +789,23 @@ use {
 const MAX_DEPTH: usize = 20_000;
 #[cfg(target_arch = "wasm32")]
 const MAX_DEPTH: usize = 1_000;
+const UNLESS: &str = "Horei.unless'";
+
+struct Cases<'e> {
+    arm: usize,
+    arms: &'e [(Vec<Pattern>, Expr)],
+    bindings: Env<'e>,
+    env: Rc<Env<'e>>,
+    first_unknown: Option<InputPath>,
+    needed_before: BTreeSet<InputPath>,
+    next_before: BTreeSet<InputPath>,
+    pattern: usize,
+    possible: Vec<Val<'e>>,
+    target_values: Vec<Option<Val<'e>>>,
+    targets: &'e [Expr],
+    unknown: bool,
+    waiting: Waiting,
+}
 
 /// Run every exported vector; the result is empty when the interpreter agrees with
 /// Lean on all of them.
@@ -796,7 +813,7 @@ pub fn check_vectors(export: &Export) -> Vec<Mismatch> {
     let interp = Interpreter::new(export);
     let mut out = Vec::new();
     for (i, v) in export.vectors.iter().enumerate() {
-        let expected = match interp.eval(&v.expected, &Vec::new(), &mut Ctx::new()) {
+        let expected = match interp.run(&v.expected, Vec::new(), &mut Ctx::new()) {
             Ok(value) => value.to_value(),
             Err(e) => {
                 out.push(Mismatch {
@@ -825,8 +842,12 @@ pub fn check_vectors(export: &Export) -> Vec<Mismatch> {
     return out;
 }
 
-struct Ctx {
-    active: Vec<(String, Vec<Val>)>,
+fn conditional(e: &Expr) -> bool {
+    return matches!(e, Expr::And { .. } | Expr::Implies { .. } | Expr::Call { .. });
+}
+
+struct Ctx<'e> {
+    active: Vec<(String, Vec<Val<'e>>)>,
     /// How many unknown conditions the current expression sits behind.
     blocked: usize,
     consulted: BTreeSet<String>,
@@ -836,7 +857,7 @@ struct Ctx {
     next: BTreeSet<InputPath>,
 }
 
-impl Ctx {
+impl<'e> Ctx<'e> {
     fn new() -> Self {
         return Ctx {
             needed: BTreeSet::new(),
@@ -848,7 +869,7 @@ impl Ctx {
         };
     }
 
-    fn unknown(&mut self, path: &Option<InputPath>) -> Val {
+    fn unknown(&mut self, path: &Option<InputPath>) -> Val<'e> {
         if let Some(p) = path {
             self.needed.insert(p.clone());
             if self.blocked == 0 {
@@ -875,7 +896,7 @@ pub fn enum_ctors(export: &Export, ty: &str) -> Option<Vec<Ctor>> {
     };
 }
 
-type Env = Vec<(String, Val)>;
+type Env<'e> = Vec<(String, Val<'e>)>;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -907,6 +928,25 @@ pub enum Error {
     UnknownFunction(String),
 }
 
+fn extended<'e>(env: &Env<'e>, bindings: impl IntoIterator<Item = (String, Val<'e>)>) -> Rc<Env<'e>> {
+    let mut env = env.clone();
+    env.extend(bindings);
+    return Rc::new(env);
+}
+
+fn extreme<T: PartialOrd>(minimum: bool, a: T, b: T) -> T {
+    let take_left = if minimum {
+        a <= b
+    } else {
+        a >= b
+    };
+    return if take_left {
+        a
+    } else {
+        b
+    };
+}
+
 /// A loaded corpus ready to evaluate.
 pub struct Interpreter<'a> {
     export: &'a Export,
@@ -916,27 +956,6 @@ pub struct Interpreter<'a> {
 }
 
 impl<'a> Interpreter<'a> {
-    #[inline(never)]
-    fn and(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let l = self.truth(left, env, ctx)?;
-        if l == Some(false) {
-            return Ok(Val::Bool(false));
-        }
-        let r = self.behind(l, right, env, ctx)?;
-        return Ok(match (l, r) {
-            (_, Some(false)) => Val::Bool(false),
-            (Some(true), Some(true)) => Val::Bool(true),
-            _ => Val::Unknown(None),
-        });
-    }
-
-    #[inline(never)]
-    fn app(&self, fn_: &Expr, args: &[Expr], env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let f = self.eval(fn_, env, ctx)?;
-        let argv = args.iter().map(|a| self.eval(a, env, ctx)).collect::<Result<_>>()?;
-        return self.apply_closure(f, argv, ctx);
-    }
-
     /// Evaluate `fn_` on positional, fully known literal arguments (the shape test
     /// vectors use).
     pub fn apply(&self, fn_: &str, args: &[Expr]) -> Result<Evaluation> {
@@ -951,617 +970,10 @@ impl<'a> Interpreter<'a> {
         let mut ctx = Ctx::new();
         let mut inputs = BTreeMap::new();
         for (p, a) in params.iter().zip(args) {
-            let v = self.eval(a, &Vec::new(), &mut ctx)?;
+            let v = self.run(a, Vec::new(), &mut ctx)?;
             inputs.insert(p.name.clone(), v.to_value());
         }
         return self.evaluate(fn_, &inputs);
-    }
-
-    /// Apply a function value: bind its parameters in the environment it captured.
-    /// Fewer arguments give a closure over the rest; more apply the result to the
-    /// remainder.
-    fn apply_closure(&self, f: Val, mut argv: Vec<Val>, ctx: &mut Ctx) -> Result<Val> {
-        return match f {
-            Val::Closure { params, body, mut env } => {
-                if argv.len() < params.len() {
-                    let n = argv.len();
-                    env.extend(params.iter().cloned().zip(argv));
-                    return Ok(Val::Closure {
-                        params: params[n..].to_vec(),
-                        body: body,
-                        env: env,
-                    });
-                }
-                let rest = argv.split_off(params.len());
-                env.extend(params.iter().cloned().zip(argv));
-                if ctx.depth >= MAX_DEPTH {
-                    return Err(Error::Depth(MAX_DEPTH));
-                }
-                ctx.depth += 1;
-                let r = self.eval(&body, &env, ctx);
-                ctx.depth -= 1;
-                let r = r?;
-                if rest.is_empty() {
-                    Ok(r)
-                } else {
-                    self.apply_closure(r, rest, ctx)
-                }
-            },
-            Val::Unknown(_) => Ok(Val::Unknown(None)),
-            other => Err(Error::Type(format!("applying {other:?} as a function"))),
-        };
-    }
-
-    fn arithmetic(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx, op: &str) -> Result<Val> {
-        let left = self.eval(left, env, ctx)?;
-        let right = self.eval(right, env, ctx)?;
-        return Self::arithmetic_values(left, right, op);
-    }
-
-    #[inline(never)]
-    fn arithmetic_values(left: Val, right: Val, op: &str) -> Result<Val> {
-        return match (left, right) {
-            (Val::Nat(a), Val::Nat(b)) => Ok(Val::Nat(match op {
-                "+" => Nat(a.0 + b.0),
-                "-" if a < b => Nat::from(0u64),
-                "-" => Nat(a.0 - b.0),
-                "*" => Nat(a.0 * b.0),
-                "/" if b.is_zero() => Nat::from(0u64),
-                "/" => Nat(a.0 / b.0),
-                "%" if b.is_zero() => a,
-                "%" => Nat(a.0 % b.0),
-                _ => return Err(Error::Type(format!("unknown Nat operation {op}"))),
-            })),
-            (Val::Int(a), Val::Int(b)) => Ok(Val::Int(match op {
-                "+" => Int(a.0 + b.0),
-                "-" => Int(a.0 - b.0),
-                "*" => Int(a.0 * b.0),
-                "/" if b.is_zero() => Int::from(0),
-                "/" => Int(a.0.div_euclid(&b.0)),
-                "%" if b.is_zero() => a,
-                "%" => Int(a.0.rem_euclid(&b.0)),
-                _ => return Err(Error::Type(format!("unknown Int operation {op}"))),
-            })),
-            (Val::Rat(a), Val::Rat(b)) => Ok(Val::Rat(match op {
-                "+" => Rat(a.0 + b.0),
-                "-" => Rat(a.0 - b.0),
-                "*" => Rat(a.0 * b.0),
-                "/" if b.is_zero() => Rat::default(),
-                "/" => Rat(a.0 / b.0),
-                _ => return Err(Error::Type(format!("unknown Rat operation {op}"))),
-            })),
-            (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Ok(Val::Unknown(None)),
-            (a, b) => Err(Error::Type(format!("cannot calculate {a:?} {op} {b:?}"))),
-        };
-    }
-
-    /// Evaluate `e`, which only matters when `condition` holds. While the condition is
-    /// unknown, `e`'s unknowns are needed but not asked next.
-    fn behind(&self, condition: Option<bool>, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Option<bool>> {
-        if condition.is_some() {
-            return self.truth(e, env, ctx);
-        }
-        ctx.blocked += 1;
-        let r = self.truth(e, env, ctx);
-        ctx.blocked -= 1;
-        return r;
-    }
-
-    /// Library operations the interpreter implements natively. Kept out of `call` so
-    /// that the frames of nested rule calls stay small.
-    #[inline(never)]
-    fn builtin(&self, fn_: &str, argv: Vec<Val>, ctx: &mut Ctx) -> Result<Val> {
-        let arity = |n: usize| -> Result<()> {
-            return if argv.len() == n {
-                Ok(())
-            } else {
-                Err(Error::Arity {
-                    fn_: fn_.into(),
-                    expected: n,
-                    got: argv.len(),
-                })
-            };
-        };
-        return match fn_ {
-            "Horei.notYetElapsedYears" |
-            "Horei.withinPeriod" |
-            "Horei.Period.endFrom" |
-            "Horei.Period.lastDay" |
-            "Horei.Date.addDays" |
-            "Horei.Date.subDays" |
-            "Horei.Date.addMonths" |
-            "Horei.Date.addYears" |
-            "Horei.Date.daysInMonth" |
-            "Horei.Date.valid" |
-            "Horei.Date.ofOrdinal" |
-            "Horei.Date.weekday" |
-            "Horei.Date.rollForward" => {
-                let argv: &[Val] = &argv;
-                let arity = match fn_ {
-                    "Horei.Date.daysInMonth" |
-                    "Horei.Date.addDays" |
-                    "Horei.Date.subDays" |
-                    "Horei.Date.addMonths" |
-                    "Horei.Date.addYears" |
-                    "Horei.Period.endFrom" |
-                    "Horei.Period.lastDay" => 2,
-                    "Horei.Date.valid" | "Horei.Date.ofOrdinal" | "Horei.Date.weekday" => 1,
-                    _ => 3,
-                };
-                if argv.len() != arity {
-                    return Err(Error::Arity {
-                        fn_: fn_.into(),
-                        expected: arity,
-                        got: argv.len(),
-                    });
-                }
-                if argv.iter().any(|v| !v.is_known()) {
-                    return Ok(Val::Unknown(None));
-                }
-                let a = &argv[0];
-                return Ok(match fn_ {
-                    "Horei.notYetElapsedYears" => {
-                        let last = Period::Years(nat_arg(fn_, &argv[1])?).last_day(date_arg(fn_, a)?);
-                        Val::Bool(date_arg(fn_, &argv[2])?.key() <= last.key())
-                    },
-                    "Horei.withinPeriod" => {
-                        let event = date_arg(fn_, a)?;
-                        let as_of = date_arg(fn_, &argv[2])?;
-                        let last = period_arg(fn_, &argv[1])?.last_day(event);
-                        Val::Bool(event.key() <= as_of.key() && as_of.key() <= last.key())
-                    },
-                    "Horei.Period.endFrom" => Val::Date(period_arg(fn_, &argv[1])?.end_from(date_arg(fn_, a)?)),
-                    "Horei.Period.lastDay" => Val::Date(period_arg(fn_, &argv[1])?.last_day(date_arg(fn_, a)?)),
-                    "Horei.Date.addDays" => Val::Date(date_arg(fn_, a)?.add_days(nat_arg(fn_, &argv[1])?)),
-                    "Horei.Date.subDays" => Val::Date(date_arg(fn_, a)?.sub_days(nat_arg(fn_, &argv[1])?)),
-                    "Horei.Date.addMonths" => Val::Date(date_arg(fn_, a)?.add_months(nat_arg(fn_, &argv[1])?)),
-                    "Horei.Date.addYears" => Val::Date(date_arg(fn_, a)?.add_years(nat_arg(fn_, &argv[1])?)),
-                    "Horei.Date.daysInMonth" => {
-                        Val::Nat(horei_api::days_in_month(nat_arg(fn_, a)?, nat_arg(fn_, &argv[1])?).into())
-                    },
-                    "Horei.Date.valid" => Val::Bool(date_arg(fn_, a)?.valid()),
-                    "Horei.Date.ofOrdinal" => Val::Date(Date::from_ordinal(nat_arg(fn_, a)?)),
-                    "Horei.Date.weekday" => Val::Nat(date_arg(fn_, a)?.weekday().into()),
-                    "Horei.Date.rollForward" => {
-                        let Val::List(holidays) = &argv[1] else {
-                            return Err(Error::Type(format!("{fn_}: expected a list of dates")));
-                        };
-                        let holidays = holidays.iter().map(|h| date_arg(fn_, h)).collect::<Result<Vec<_>>>()?;
-                        let Val::Bool(weekends) = &argv[2] else {
-                            return Err(Error::Type(format!("{fn_}: expected a Bool")));
-                        };
-                        Val::Date(date_arg(fn_, a)?.roll_forward(&holidays, *weekends))
-                    },
-                    _ => return Err(Error::UnknownFunction(fn_.into())),
-                });
-            },
-            "Horei.withinDaysBefore" => {
-                arity(3)?;
-                Ok(match (&argv[0], &argv[1], &argv[2]) {
-                    (Val::Date(r), Val::Nat(n), Val::Date(d)) => {
-                        let ref_ordinal = Nat::from(r.ordinal());
-                        let end = Nat(Nat::from(d.ordinal()).0 + n.0.clone());
-                        Val::Bool(d.key() <= r.key() && ref_ordinal <= end)
-                    },
-                    (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
-                        Val::Unknown(None)
-                    },
-                    (a, b, c) => {
-                        return Err(Error::Type(format!("withinDaysBefore {a:?} {b:?} {c:?}")))
-                    },
-                })
-            },
-            "Horei.Date.ordinal" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Date(d) => Val::Nat(d.ordinal().into()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Date.ordinal {a:?}"))),
-                })
-            },
-            "Horei.Date.key" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Date(d) => Val::Nat(d.key().into()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Date.key {a:?}"))),
-                })
-            },
-            "Horei.Date.mk" => {
-                arity(3)?;
-                Ok(match (&argv[0], &argv[1], &argv[2]) {
-                    (Val::Nat(y), Val::Nat(m), Val::Nat(d)) => Val::Date(Date {
-                        year: y.to_u64().ok_or_else(|| Error::Type(format!("invalid year {y}")))?,
-                        month: m.to_u64().ok_or_else(|| Error::Type(format!("invalid month {m}")))?,
-                        day: d.to_u64().ok_or_else(|| Error::Type(format!("invalid day {d}")))?,
-                    }),
-                    (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
-                        Val::Unknown(None)
-                    },
-                    (a, b, c) => return Err(Error::Type(format!("Date.mk {a:?} {b:?} {c:?}"))),
-                })
-            },
-            "Int.ofNat" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Nat(n) => Val::Int(n.clone().into()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Int.ofNat {a:?}"))),
-                })
-            },
-            "Int.toNat" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Int(n) => Val::Nat(Nat(n.0.to_biguint().unwrap_or_default())),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Int.toNat {a:?}"))),
-                })
-            },
-            "Int.natAbs" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Int(n) => Val::Nat(Nat(n.0.abs().to_biguint().expect("absolute value"))),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Int.natAbs {a:?}"))),
-                })
-            },
-            "Rat.ofInt" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Int(n) => Val::Rat(n.clone().into()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Rat.ofInt {a:?}"))),
-                })
-            },
-            "mkRat" => {
-                arity(2)?;
-                Ok(match (&argv[0], &argv[1]) {
-                    (Val::Int(n), Val::Nat(d)) => Val::Rat(Rat::new(n.clone(), d.clone())),
-                    (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
-                    (a, b) => return Err(Error::Type(format!("mkRat {a:?} {b:?}"))),
-                })
-            },
-            "Rat.divInt" => {
-                arity(2)?;
-                Ok(match (&argv[0], &argv[1]) {
-                    (Val::Int(n), Val::Int(d)) => {
-                        if d.is_zero() {
-                            Val::Rat(Rat::default())
-                        } else {
-                            let negative = d.0 < num_bigint::BigInt::from(0);
-                            let numerator = if negative {
-                                Int(-n.0.clone())
-                            } else {
-                                n.clone()
-                            };
-                            let denominator = Nat(d.0.abs().to_biguint().expect("absolute value"));
-                            Val::Rat(Rat::new(numerator, denominator))
-                        }
-                    },
-                    (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
-                    (a, b) => return Err(Error::Type(format!("Rat.divInt {a:?} {b:?}"))),
-                })
-            },
-            "Rat.floor" | "Rat.ceil" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Rat(n) if fn_ == "Rat.floor" => Val::Int(n.floor()),
-                    Val::Rat(n) => Val::Int(n.ceil()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("{fn_} {a:?}"))),
-                })
-            },
-            "Rat.abs" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Rat(n) if n.0 < num_rational::BigRational::default() => {
-                        Val::Rat(Rat(-n.0.clone()))
-                    },
-                    Val::Rat(n) => Val::Rat(n.clone()),
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("Rat.abs {a:?}"))),
-                })
-            },
-            "Rat.ofScientific" => {
-                arity(3)?;
-                Ok(match (&argv[0], &argv[1], &argv[2]) {
-                    (Val::Nat(m), Val::Bool(negative), Val::Nat(exponent)) => {
-                        let exponent_u32 = exponent.to_u32().ok_or_else(|| {
-                            return Error::Type(format!("decimal exponent is too large: {exponent}"));
-                        })?;
-                        let power = Nat(num_bigint::BigUint::from(10u8).pow(exponent_u32));
-                        let numerator = Int(num_bigint::BigInt::from(m.0.clone()));
-                        if *negative {
-                            Val::Rat(Rat::new(numerator, power))
-                        } else {
-                            Val::Rat(
-                                Rat::new(Int(numerator.0 * num_bigint::BigInt::from(power.0)), Nat::from(1u64)),
-                            )
-                        }
-                    },
-                    (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
-                        Val::Unknown(None)
-                    },
-                    (a, b, c) => {
-                        return Err(Error::Type(format!("Rat.ofScientific {a:?} {b:?} {c:?}")))
-                    },
-                })
-            },
-            "Option.getD" => {
-                arity(2)?;
-                Ok(match &argv[0] {
-                    Val::None => argv[1].clone(),
-                    Val::Some(value) => (**value).clone(),
-                    Val::Unknown(p) => Val::Unknown(p.clone()),
-                    other => return Err(Error::Type(format!("Option.getD {other:?}"))),
-                })
-            },
-            "Option.toList" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::None => Val::List(vec![]),
-                    Val::Some(x) => Val::List(vec![(**x).clone()]),
-                    Val::Unknown(p) => Val::Unknown(p.clone()),
-                    a => return Err(Error::Type(format!("Option.toList {a:?}"))),
-                })
-            },
-            "List.append" => {
-                arity(2)?;
-                Ok(match (&argv[0], &argv[1]) {
-                    (Val::List(a), Val::List(b)) => {
-                        Val::List(a.iter().chain(b.iter()).cloned().collect())
-                    },
-                    (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
-                    (a, b) => return Err(Error::Type(format!("List.append {a:?} {b:?}"))),
-                })
-            },
-            "List.getElem?" => {
-                arity(2)?;
-                Ok(match (&argv[0], &argv[1]) {
-                    (Val::List(xs), Val::Nat(i)) => match i.to_usize().and_then(|i| xs.get(i)) {
-                        Some(x) => Val::Some(Box::new(x.clone())),
-                        None => Val::None,
-                    },
-                    (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
-                    (a, b) => return Err(Error::Type(format!("List.getElem? {a:?} {b:?}"))),
-                })
-            },
-            "List.range" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::Nat(n) => {
-                        let n =
-                            n
-                                .to_usize()
-                                .filter(|n| *n <= 10_000_000)
-                                .ok_or_else(|| Error::Type(format!("List.range {n} is too long")))?;
-                        Val::List((0 .. n).map(|i| Val::Nat(i.into())).collect())
-                    },
-                    a if is_unknown(a) => Val::Unknown(None),
-                    a => return Err(Error::Type(format!("List.range {a:?}"))),
-                })
-            },
-            "List.getElem" => {
-                // `xs[i]'h`: Lean's proof keeps `i` in range
-                arity(2)?;
-                Ok(match (&argv[0], &argv[1]) {
-                    (Val::List(xs), Val::Nat(i)) => match i.to_usize().and_then(|i| xs.get(i)) {
-                        Some(x) => x.clone(),
-                        None if ctx.blocked > 0 => Val::Unknown(None),
-                        None => return Err(Error::Type(format!("index {i} out of range"))),
-                    },
-                    (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
-                    (a, b) => return Err(Error::Type(format!("List.getElem {a:?} {b:?}"))),
-                })
-            },
-            "%unreachable" => {
-                // Lean proves this branch impossible. Exploring the arms an unknown value might
-                // take can still reach it; that possibility does not exist.
-                if ctx.blocked > 0 {
-                    Ok(Val::Unknown(None))
-                } else {
-                    Err(Error::Type("reached a branch Lean proves impossible".into()))
-                }
-            },
-            "List.length" => {
-                arity(1)?;
-                Ok(match &argv[0] {
-                    Val::List(values) => Val::Nat(values.len().into()),
-                    Val::Unknown(p) => Val::Unknown(p.clone()),
-                    other => return Err(Error::Type(format!("List.length {other:?}"))),
-                })
-            },
-            "List.sum" | "List.sumNat" | "List.sumInt" | "List.sumRat" => {
-                arity(1)?;
-                match &argv[0] {
-                    Val::List(values) => {
-                        let mut sum = match (fn_, values.first()) {
-                            ("List.sumInt", None | Some(Val::Int(_))) => Val::Int(Int::from(0)),
-                            ("List.sumRat", None | Some(Val::Rat(_))) => Val::Rat(Rat::default()),
-                            ("List.sumNat", None | Some(Val::Nat(_))) => Val::Nat(Nat::from(0u64)),
-                            ("List.sum", None | Some(Val::Nat(_))) => Val::Nat(Nat::from(0u64)),
-                            (_, Some(Val::Int(_))) => Val::Int(Int::from(0)),
-                            (_, Some(Val::Rat(_))) => Val::Rat(Rat::default()),
-                            (_, Some(Val::Unknown(p))) => return Ok(Val::Unknown(p.clone())),
-                            (_, Some(other)) => {
-                                return Err(Error::Type(format!("List.sum element {other:?}")))
-                            },
-                            (_, None) => unreachable!(),
-                        };
-                        for value in values {
-                            match (&mut sum, value) {
-                                (Val::Nat(a), Val::Nat(b)) => a.0 += b.0.clone(),
-                                (Val::Int(a), Val::Int(b)) => a.0 += b.0.clone(),
-                                (Val::Rat(a), Val::Rat(b)) => a.0 += b.0.clone(),
-                                (_, Val::Unknown(p)) => return Ok(Val::Unknown(p.clone())),
-                                (_, other) => {
-                                    return Err(Error::Type(format!("List.sum element {other:?}")))
-                                },
-                            }
-                        }
-                        Ok(sum)
-                    },
-                    Val::Unknown(p) => Ok(Val::Unknown(p.clone())),
-                    other => Err(Error::Type(format!("List.sum {other:?}"))),
-                }
-            },
-            _ => Err(Error::UnknownFunction(fn_.into())),
-        };
-    }
-
-    #[inline(never)]
-    fn call(&self, fn_: &str, args: &[Expr], env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        if fn_ == "Horei.unless'" {
-            // rule ∧ ¬ exception: the exception is asked once the rule applies.
-            if args.len() != 2 {
-                return Err(Error::Arity {
-                    fn_: fn_.into(),
-                    expected: 2,
-                    got: args.len(),
-                });
-            }
-            let rule = self.truth(&args[0], env, ctx)?;
-            if rule == Some(false) {
-                return Ok(Val::Bool(false));
-            }
-            let exc = self.behind(rule, &args[1], env, ctx)?;
-            return Ok(match (rule, exc) {
-                (_, Some(true)) => Val::Bool(false),
-                (Some(true), Some(false)) => Val::Bool(true),
-                _ => Val::Unknown(None),
-            });
-        }
-        let argv: Vec<Val> = args.iter().map(|a| self.eval(a, env, ctx)).collect::<Result<_>>()?;
-        if !self.index.contains_key(fn_) {
-            return self.builtin(fn_, argv, ctx);
-        }
-        let (params, body) = self.function(fn_)?;
-        if params.len() != argv.len() {
-            return Err(Error::Arity {
-                fn_: fn_.into(),
-                expected: params.len(),
-                got: argv.len(),
-            });
-        }
-        if ctx.depth >= MAX_DEPTH {
-            return Err(Error::Depth(MAX_DEPTH));
-        }
-
-        // Lean's recursion terminates on known arguments. With unknown ones, exploring
-        // the arms a value might take can revisit a call in progress; that call says
-        // nothing new.
-        let partial = !argv.iter().all(Val::is_known);
-        let active = partial.then(|| (fn_.to_string(), argv.clone()));
-        if let Some(active) = &active {
-            if ctx.active.contains(active) {
-                return Ok(Val::Unknown(None));
-            }
-        }
-        ctx.consulted.insert(fn_.to_string());
-        let env2: Env = params.iter().map(|p| p.name.clone()).zip(argv).collect();
-        if let Some(active) = active {
-            ctx.active.push(active);
-        }
-        ctx.depth += 1;
-        let r = self.eval(body, &env2, ctx);
-        ctx.depth -= 1;
-        if partial {
-            ctx.active.pop();
-        }
-        return r;
-    }
-
-    #[inline(never)]
-    fn cases(&self, targets: &[Expr], arms: &[(Vec<Pattern>, Expr)], env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let mut target_values: Vec<Option<Val>> = vec![
-            None;
-            targets.len()
-        ];
-        let mut possible = Vec::new();
-        let mut first_unknown = None;
-        for (patterns, body) in arms {
-            if patterns.len() != targets.len() {
-                return Err(Error::Arity {
-                    fn_: "case arm".into(),
-                    expected: targets.len(),
-                    got: patterns.len(),
-                });
-            }
-            let needed_before = ctx.needed.clone();
-            let next_before = ctx.next.clone();
-            let mut bindings = Vec::new();
-            let mut unknown = false;
-            let mut matches = true;
-            for (i, pattern) in patterns.iter().enumerate() {
-                if matches!(pattern, Pattern::Any) {
-                    continue;
-                }
-                if target_values[i].is_none() {
-                    target_values[i] = Some(self.eval(&targets[i], env, ctx)?);
-                }
-                let value = target_values[i].as_ref().expect("populated match target");
-                if let Val::Unknown(path) = value {
-                    ctx.unknown(path);
-                }
-                let Some((more, unknown_here, path)) = self.match_pattern(pattern, value)? else {
-                    matches = false;
-                    break;
-                };
-                if unknown_here {
-                    ctx.unknown(&path);
-                }
-                bindings.extend(more);
-                unknown |= unknown_here;
-                if first_unknown.is_none() {
-                    first_unknown = path;
-                }
-            }
-            if !matches {
-                ctx.needed = needed_before;
-                ctx.next = next_before;
-                continue;
-            }
-            let mut env2 = env.clone();
-            env2.extend(bindings);
-            if !unknown && possible.is_empty() {
-                return self.eval(body, &env2, ctx);
-            }
-            ctx.blocked += 1;
-            let value = self.eval(body, &env2, ctx);
-            ctx.blocked -= 1;
-            possible.push(value?);
-            if !unknown {
-                break;
-            }
-        }
-        let Some(first) = possible.first() else {
-            return Err(Error::Type("no possible case arm".into()));
-        };
-        return if !matches!(first, Val::Unknown(_)) && possible.iter().skip(1).all(|value| value == first) {
-            Ok(first.clone())
-        } else {
-            Ok(Val::Unknown(first_unknown))
-        };
-    }
-
-    fn compare(
-        &self,
-        left: &Expr,
-        right: &Expr,
-        env: &Env,
-        ctx: &mut Ctx,
-        pred: fn(std::cmp::Ordering) -> bool,
-    ) -> Result<Val> {
-        let l = self.eval(left, env, ctx)?;
-        let r = self.eval(right, env, ctx)?;
-        return Ok(match (l, r) {
-            (Val::Nat(a), Val::Nat(b)) => Val::Bool(pred(a.cmp(&b))),
-            (Val::Int(a), Val::Int(b)) => Val::Bool(pred(a.cmp(&b))),
-            (Val::Rat(a), Val::Rat(b)) => Val::Bool(pred(a.cmp(&b))),
-            (Val::Date(a), Val::Date(b)) => Val::Bool(pred(a.key().cmp(&b.key()))),
-            (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
-            (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
-        });
     }
 
     /// The fields of constructor `ctor` of `ty` applied to the type arguments `args`
@@ -1581,252 +993,40 @@ impl<'a> Interpreter<'a> {
         }).collect();
     }
 
-    #[inline(never)]
-    fn equal(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let l = self.eval(left, env, ctx)?;
-        let r = self.eval(right, env, ctx)?;
-        let mut unknowns = Vec::new();
-        l.unknowns(&mut unknowns);
-        r.unknowns(&mut unknowns);
-        return if unknowns.is_empty() {
-            Ok(Val::Bool(l == r))
-        } else {
-            for u in unknowns {
-                ctx.unknown(&u);
-            }
-            Ok(Val::Unknown(None))
-        };
-    }
-
-    /// Evaluate an expression. Every compound case lives in its own function: nested
-    /// rule calls recurse through here, and a single large `match` would make every
-    /// level's frame as large as its largest case.
-    fn eval(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        return match e {
-            Expr::Var { name } => self.var(name, env, ctx),
-            Expr::BoolLit { value } => Ok(Val::Bool(*value)),
-            Expr::None => Ok(Val::None),
-            Expr::Call { fn_, args } => self.call(fn_, args, env, ctx),
-            Expr::Cases { targets, arms } => self.cases(targets, arms, env, ctx),
-            Expr::Lt { left, right } => self.compare(left, right, env, ctx, |o| o.is_lt()),
-            Expr::Le { left, right } => self.compare(left, right, env, ctx, |o| o.is_le()),
-            Expr::Add { left, right } => self.arithmetic(left, right, env, ctx, "+"),
-            Expr::Sub { left, right } => self.arithmetic(left, right, env, ctx, "-"),
-            Expr::Mul { left, right } => self.arithmetic(left, right, env, ctx, "*"),
-            Expr::Div { left, right } => self.arithmetic(left, right, env, ctx, "/"),
-            Expr::Mod { left, right } => self.arithmetic(left, right, env, ctx, "%"),
-            Expr::Pow { base, exponent } => self.power(base, exponent, env, ctx),
-            Expr::Min { left, right } => self.extreme(left, right, env, ctx, true),
-            Expr::Max { left, right } => self.extreme(left, right, env, ctx, false),
-            Expr::Exists { var, over, body } => self.quantify(var, over, body, env, ctx, true),
-            Expr::Forall { var, over, body } => self.quantify(var, over, body, env, ctx, false),
-            Expr::Map { var, over, body } => self.map(var, over, body, env, ctx),
-            Expr::Filter { var, over, body } => self.filter(var, over, body, env, ctx),
-            Expr::Fold { acc, var, init, over, body } => self.fold((acc, var), init, over, body, env, ctx),
-            Expr::Ite { condition, then_branch, else_branch } => self.ite(
-                condition,
-                then_branch,
-                else_branch,
-                env,
-                ctx,
-            ),
-            Expr::And { left, right } => self.and(left, right, env, ctx),
-            Expr::Or { left, right } => self.or(left, right, env, ctx),
-            Expr::Implies { premise, conclusion } => self.implies(premise, conclusion, env, ctx),
-            Expr::Eq { left, right } => self.equal(left, right, env, ctx),
-            Expr::App { fn_, args } => self.app(fn_, args, env, ctx),
-            _ => self.eval_other(e, env, ctx),
-        };
-    }
-
-    /// The remaining cases: literals, data construction, projections.
-    #[inline(never)]
-    fn eval_other(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        return Ok(match e {
-            Expr::NatLit { value } => Val::Nat(value.clone()),
-            Expr::IntLit { value } => Val::Int(value.clone()),
-            Expr::RatLit { numerator, denominator } => Val::Rat(Rat::new(numerator.clone(), denominator.clone())),
-            Expr::Date { year, month, day } => Val::Date(Date {
-                year: *year,
-                month: *month,
-                day: *day,
-            }),
-            Expr::Proj { target, field } => match self.eval(target, env, ctx)? {
-                Val::Unknown(p) => {
-                    let child = p.map(|p| p.child(PathSeg::Field(field.clone())));
-                    ctx.unknown(&child)
-                },
-                Val::Record { ty, fields } => match fields.get(field) {
-                    Some(Val::Unknown(p)) => ctx.unknown(p),
-                    Some(v) => v.clone(),
-                    None => {
-                        return Err(Error::NoField {
-                            ty: ty,
-                            field: field.clone(),
-                        })
-                    },
-                },
-                Val::Date(d) => match field.as_str() {
-                    "year" => Val::Nat(d.year.into()),
-                    "month" => Val::Nat(d.month.into()),
-                    "day" => Val::Nat(d.day.into()),
-                    _ => {
-                        return Err(Error::NoField {
-                            ty: "Horei.Date".into(),
-                            field: field.clone(),
-                        })
-                    },
-                },
-                other => return Err(Error::Type(format!("projection .{field} of {other:?}"))),
-            },
-            Expr::Not { operand } => match self.truth(operand, env, ctx)? {
-                Some(b) => Val::Bool(!b),
-                None => Val::Unknown(None),
-            },
-            Expr::Neg { operand } => match self.eval(operand, env, ctx)? {
-                Val::Int(n) => Val::Int(Int(-n.0)),
-                Val::Rat(n) => Val::Rat(Rat(-n.0)),
-                Val::Unknown(p) => Val::Unknown(p),
-                other => return Err(Error::Type(format!("cannot negate {other:?}"))),
-            },
-            Expr::Iff { left, right } => {
-                match (self.truth(left, env, ctx)?, self.truth(right, env, ctx)?) {
-                    (Some(a), Some(b)) => Val::Bool(a == b),
-                    _ => Val::Unknown(None),
-                }
-            },
-            Expr::OptionBind { var, value, body } => match self.eval(value, env, ctx)? {
-                Val::None => Val::None,
-                Val::Some(value) => {
-                    let mut env2 = env.clone();
-                    env2.push((var.clone(), *value));
-                    self.eval(body, &env2, ctx)?
-                },
-                Val::Unknown(_) => Val::Unknown(None),
-                other => return Err(Error::Type(format!("Option.bind on {other:?}"))),
-            },
-            Expr::Ctor { ty, name, args } => Val::Ctor {
-                ty: ty.clone(),
-                name: name.clone(),
-                args: args.iter().map(|arg| self.eval(arg, env, ctx)).collect::<Result<_>>()?,
-            },
-            Expr::Some { value } => Val::Some(Box::new(self.eval(value, env, ctx)?)),
-            Expr::List { elems } => Val::List(
-                elems.iter().map(|x| self.eval(x, env, ctx)).collect::<Result<_>>()?,
-            ),
-            Expr::Cons { head, tail } => {
-                let head = self.eval(head, env, ctx)?;
-                match self.eval(tail, env, ctx)? {
-                    Val::List(tail) => {
-                        let mut values = Vec::with_capacity(tail.len() + 1);
-                        values.push(head);
-                        values.extend(tail);
-                        Val::List(values)
-                    },
-                    Val::Unknown(p) => Val::Unknown(p),
-                    other => return Err(Error::Type(format!("list cons onto {other:?}"))),
-                }
-            },
-            Expr::Record { ty, fields } => Val::Record {
-                ty: ty.clone(),
-                fields: fields
-                    .iter()
-                    .map(|(k, x)| Ok((k.clone(), self.eval(x, env, ctx)?)))
-                    .collect::<Result<_>>()?,
-            },
-            Expr::Lam { params, body } => Val::Closure {
-                params: params.clone(),
-                body: Rc::new((**body).clone()),
-                env: env.clone(),
-            },
-            _ => unreachable!("handled by eval"),
-        });
-    }
-
     /// Evaluate `fn_` on inputs keyed by parameter name. Missing parameters are
     /// unknown.
     pub fn evaluate(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
-        let f = || -> Result<Evaluation> {
-            let (params, body) = self.function(fn_)?;
-            let mut env: Env = Vec::new();
-            for p in params {
-                let path = InputPath::root(&p.name);
-                let v = match inputs.get(&p.name) {
-                    Some(v) => self.load_value(v, &p.ty, &path)?,
-                    None => Val::Unknown(Some(path)),
-                };
-                env.push((p.name.clone(), v));
-            }
-            let mut ctx = Ctx::new();
-            ctx.consulted.insert(fn_.to_string());
-            let v = self.eval(body, &env, &mut ctx)?;
-
-            // A recursively known result needs nothing more, whatever was left unknown on the
-            // way (the other side of a true disjunction, say).
-            let (needed, next) = if v.is_known() {
-                (vec![], vec![])
-            } else {
-                (most_specific(ctx.needed), most_specific(ctx.next))
+        let (params, body) = self.function(fn_)?;
+        let mut env: Env = Vec::new();
+        for p in params {
+            let path = InputPath::root(&p.name);
+            let v = match inputs.get(&p.name) {
+                Some(v) => self.load_value(v, &p.ty, &path)?,
+                None => Val::Unknown(Some(path)),
             };
-            return Ok(Evaluation {
-                value: v.to_value(),
-                needed: needed,
-                next: next,
-                consulted: ctx.consulted.into_iter().collect(),
-            });
+            env.push((p.name.clone(), v));
+        }
+        let mut ctx = Ctx::new();
+        ctx.consulted.insert(fn_.to_string());
+        let v = self.run(body, env, &mut ctx)?;
+
+        // A recursively known result needs nothing more, whatever was left unknown on the
+        // way (the other side of a true disjunction, say).
+        let (needed, next) = if v.is_known() {
+            (vec![], vec![])
+        } else {
+            (most_specific(ctx.needed), most_specific(ctx.next))
         };
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            return std::thread::scope(|s| {
-                return std::thread::Builder::new()
-                    .stack_size(1 << 30)
-                    .spawn_scoped(s, f)
-                    .expect("spawn the evaluation thread")
-                    .join()
-                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
-            });
-        }
-        #[cfg(target_arch = "wasm32")]
-        {
-            return f();
-        }
+        return Ok(Evaluation {
+            value: v.to_value(),
+            needed: needed,
+            next: next,
+            consulted: ctx.consulted.into_iter().collect(),
+        });
     }
 
     pub fn export(&self) -> &'a Export {
         return self.export;
-    }
-
-    fn extreme(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx, minimum: bool) -> Result<Val> {
-        let left = self.eval(left, env, ctx)?;
-        let right = self.eval(right, env, ctx)?;
-
-        macro_rules! choose{
-            ($a: expr, $b: expr) => {
-                {
-                    let take_left = if minimum {
-                        $a <= $b
-                    }
-                    else {
-                        $a >= $b
-                    };
-                    if take_left {
-                        $a
-                    }
-                    else {
-                        $b
-                    }
-                }
-            };
-        }
-
-        return Ok(match (left, right) {
-            (Val::Nat(a), Val::Nat(b)) => Val::Nat(choose!(a, b)),
-            (Val::Int(a), Val::Int(b)) => Val::Int(choose!(a, b)),
-            (Val::Rat(a), Val::Rat(b)) => Val::Rat(choose!(a, b)),
-            (Val::Date(a), Val::Date(b)) => Val::Date(choose!(a, b)),
-            (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
-            (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
-        });
     }
 
     fn field(
@@ -1904,56 +1104,6 @@ impl<'a> Interpreter<'a> {
         });
     }
 
-    #[inline(never)]
-    fn filter(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let values = match self.eval(over, env, ctx)? {
-            Val::List(values) => values,
-            Val::Unknown(_) => return Ok(Val::Unknown(None)),
-            other => return Err(Error::Type(format!("List.filter over {other:?}"))),
-        };
-        let mut out = Vec::new();
-        let mut unknown = false;
-        for value in values {
-            let mut env2 = env.clone();
-            env2.push((var.to_string(), value.clone()));
-            match self.truth(body, &env2, ctx)? {
-                Some(true) => out.push(value),
-                Some(false) => { },
-                None => unknown = true,
-            }
-        }
-        return if unknown {
-            Ok(Val::Unknown(None))
-        } else {
-            Ok(Val::List(out))
-        };
-    }
-
-    #[inline(never)]
-    fn fold(
-        &self,
-        binders: (&str, &str),
-        init: &Expr,
-        over: &Expr,
-        body: &Expr,
-        env: &Env,
-        ctx: &mut Ctx,
-    ) -> Result<Val> {
-        let mut result = self.eval(init, env, ctx)?;
-        let values = match self.eval(over, env, ctx)? {
-            Val::List(values) => values,
-            Val::Unknown(_) => return Ok(Val::Unknown(None)),
-            other => return Err(Error::Type(format!("List.foldl over {other:?}"))),
-        };
-        for value in values {
-            let mut env2 = env.clone();
-            env2.push((binders.0.to_string(), result));
-            env2.push((binders.1.to_string(), value));
-            result = self.eval(body, &env2, ctx)?;
-        }
-        return Ok(result);
-    }
-
     /// The inputs a form must collect to evaluate `fn_`, one tree per parameter.
     pub fn form(&self, fn_: &str) -> Result<Vec<FormField>> {
         let (params, _) = self.function(fn_)?;
@@ -1972,43 +1122,8 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    #[inline(never)]
-    fn implies(&self, premise: &Expr, conclusion: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let p = self.truth(premise, env, ctx)?;
-        if p == Some(false) {
-            return Ok(Val::Bool(true));
-        }
-        let c = self.behind(p, conclusion, env, ctx)?;
-        return Ok(match (p, c) {
-            (_, Some(true)) => Val::Bool(true),
-            (Some(true), Some(false)) => Val::Bool(false),
-            _ => Val::Unknown(None),
-        });
-    }
-
-    #[inline(never)]
-    fn ite(&self, condition: &Expr, then_branch: &Expr, else_branch: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        return Ok(match self.truth(condition, env, ctx)? {
-            Some(true) => self.eval(then_branch, env, ctx)?,
-            Some(false) => self.eval(else_branch, env, ctx)?,
-            None => {
-                ctx.blocked += 1;
-                let then_value = self.eval(then_branch, env, ctx);
-                let else_value = self.eval(else_branch, env, ctx);
-                ctx.blocked -= 1;
-                let then_value = then_value?;
-                let else_value = else_value?;
-                if then_value == else_value && !matches!(then_value, Val::Unknown(_)) {
-                    then_value
-                } else {
-                    Val::Unknown(None)
-                }
-            },
-        });
-    }
-
     /// Convert a wire value without a schema (for a type parameter).
-    fn load_untyped(v: &Value, path: &InputPath) -> Val {
+    fn load_untyped<'e>(v: &Value, path: &InputPath) -> Val<'e> {
         return match v {
             Value::Unknown => Val::Unknown(Some(path.clone())),
             Value::Bool(b) => Val::Bool(*b),
@@ -2047,7 +1162,7 @@ impl<'a> Interpreter<'a> {
 
     /// Convert a wire value to a runtime value, guided by its type: missing record
     /// fields become unknowns that know their own path.
-    fn load_value(&self, v: &Value, ty: &Ty, path: &InputPath) -> Result<Val> {
+    fn load_value<'e>(&self, v: &Value, ty: &Ty, path: &InputPath) -> Result<Val<'e>> {
         let mismatch = |v: &Value| Error::Type(format!("{v:?} is not a {ty:?} (at {path})"));
         return Ok(match (v, ty) {
             (Value::Unknown, _) => Val::Unknown(Some(path.clone())),
@@ -2132,27 +1247,9 @@ impl<'a> Interpreter<'a> {
         });
     }
 
-    #[inline(never)]
-    fn map(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let values = match self.eval(over, env, ctx)? {
-            Val::List(values) => values,
-            Val::Unknown(_) => return Ok(Val::Unknown(None)),
-            other => return Err(Error::Type(format!("List.map over {other:?}"))),
-        };
-        let mut out = Vec::with_capacity(values.len());
-        for value in values {
-            let mut env2 = env.clone();
-            env2.push((var.to_string(), value));
-            out.push(self.eval(body, &env2, ctx)?);
-        }
-        return Ok(Val::List(out));
-    }
-
-    fn match_fields(
-        &self,
-        patterns: &[Pattern],
-        fields: &[Val],
-    ) -> Result<Option<(Env, bool, Option<InputPath>)>> {
+    fn match_fields<
+        'e,
+    >(&self, patterns: &[Pattern], fields: &[Val<'e>]) -> Result<Option<(Env<'e>, bool, Option<InputPath>)>> {
         let mut bindings = Vec::new();
         let mut unknown = false;
         let mut unknown_path = None;
@@ -2169,9 +1266,9 @@ impl<'a> Interpreter<'a> {
         return Ok(Some((bindings, unknown, unknown_path)));
     }
 
-    /// `None` is a known mismatch. The Boolean records a match that depends on an
-    /// unknown constructor or literal; its bindings then contain unknowns.
-    fn match_pattern(&self, pattern: &Pattern, value: &Val) -> Result<Option<(Env, bool, Option<InputPath>)>> {
+    fn match_pattern<
+        'e,
+    >(&self, pattern: &Pattern, value: &Val<'e>) -> Result<Option<(Env<'e>, bool, Option<InputPath>)>> {
         if let Pattern::Alias { name, pattern } = pattern {
             let Some((mut bindings, unknown, path)) = self.match_pattern(pattern, value)? else {
                 return Ok(None);
@@ -2281,77 +1378,6 @@ impl<'a> Interpreter<'a> {
 
     pub fn new(export: &'a Export) -> Self {
         let index = export.index();
-
-        fn chain(e: &Expr) -> Option<(String, Vec<String>)> {
-            return match e {
-                Expr::Var { name } => Some((name.clone(), vec![])),
-                Expr::Proj { target, field } => {
-                    let (v, mut fs) = chain(target)?;
-                    fs.push(field.clone());
-                    Some((v, fs))
-                },
-                _ => None,
-            };
-        }
-
-        /// `false` when the body does something other than combine reads of parameters
-        /// with connectives and literals.
-        fn walk(e: &Expr, out: &mut BTreeSet<(String, Vec<String>)>) -> bool {
-            return match e {
-                Expr::Var { .. } | Expr::Proj { .. } => match chain(e) {
-                    Some(c) => {
-                        out.insert(c);
-                        true
-                    },
-                    None => false,
-                },
-                Expr::BoolLit { .. } |
-                Expr::NatLit { .. } |
-                Expr::IntLit { .. } |
-                Expr::RatLit { .. } |
-                Expr::Date { .. } |
-                Expr::None => true,
-                Expr::Ctor { args, .. } => args.iter().all(|arg| walk(arg, out)),
-                Expr::Not { operand } | Expr::Neg { operand } => walk(operand, out),
-                Expr::Some { value } => walk(value, out),
-                Expr::And { left, right } |
-                Expr::Or { left, right } |
-                Expr::Iff { left, right } |
-                Expr::Eq { left, right } |
-                Expr::Lt { left, right } |
-                Expr::Le { left, right } |
-                Expr::Add { left, right } |
-                Expr::Sub { left, right } |
-                Expr::Mul { left, right } |
-                Expr::Div { left, right } |
-                Expr::Mod { left, right } |
-                Expr::Min { left, right } |
-                Expr::Max { left, right } => walk(
-                    left,
-                    out,
-                ) &&
-                    walk(right, out),
-                Expr::Pow { base, exponent } => walk(base, out) && walk(exponent, out),
-                Expr::Ite { condition, then_branch, else_branch } => walk(condition, out) &&
-                    walk(then_branch, out) &&
-                    walk(else_branch, out),
-                Expr::Implies { premise, conclusion } => walk(premise, out) && walk(conclusion, out),
-                Expr::Call { .. } |
-                Expr::Exists { .. } |
-                Expr::Forall { .. } |
-                Expr::Map { .. } |
-                Expr::Filter { .. } |
-                Expr::Fold { .. } |
-                Expr::OptionBind { .. } |
-                Expr::Cases { .. } |
-                Expr::List { .. } |
-                Expr::Cons { .. } |
-                Expr::Record { .. } |
-                Expr::Lam { .. } |
-                Expr::App { .. } => false,
-            };
-        }
-
         let terms = {
             let mut out: BTreeMap<Fact, Vec<FieldTerm>> = BTreeMap::new();
             for d in &export.decls {
@@ -2360,7 +1386,72 @@ impl<'a> Interpreter<'a> {
                 };
                 let sole_input = 'sole_input: {
                     let mut reads = BTreeSet::new();
-                    if !walk(body, &mut reads) || reads.len() != 1 {
+                    let mut pending = vec![body];
+                    while let Some(e) = pending.pop() {
+                        match e {
+                            Expr::Var { .. } | Expr::Proj { .. } => {
+                                let mut fields = Vec::new();
+                                let mut target = e;
+                                while let Expr::Proj { target: inner, field } = target {
+                                    fields.push(field.clone());
+                                    target = inner;
+                                }
+                                let Expr::Var { name } = target else {
+                                    break 'sole_input None;
+                                };
+                                fields.reverse();
+                                reads.insert((name.clone(), fields));
+                            },
+                            Expr::BoolLit { .. } |
+                            Expr::NatLit { .. } |
+                            Expr::IntLit { .. } |
+                            Expr::RatLit { .. } |
+                            Expr::Date { .. } |
+                            Expr::None => {
+                            },
+                            Expr::Ctor { args, .. } => pending.extend(args),
+                            Expr::Not { operand } | Expr::Neg { operand } | Expr::Some { value: operand } => {
+                                pending.push(operand)
+                            },
+                            Expr::And { left, right } |
+                            Expr::Or { left, right } |
+                            Expr::Iff { left, right } |
+                            Expr::Eq { left, right } |
+                            Expr::Lt { left, right } |
+                            Expr::Le { left, right } |
+                            Expr::Add { left, right } |
+                            Expr::Sub { left, right } |
+                            Expr::Mul { left, right } |
+                            Expr::Div { left, right } |
+                            Expr::Mod { left, right } |
+                            Expr::Min { left, right } |
+                            Expr::Max { left, right } |
+                            Expr::Pow { base: left, exponent: right } |
+                            Expr::Implies { premise: left, conclusion: right } => {
+                                pending.push(left);
+                                pending.push(right);
+                            },
+                            Expr::Ite { condition, then_branch, else_branch } => {
+                                pending.push(condition);
+                                pending.push(then_branch);
+                                pending.push(else_branch);
+                            },
+                            Expr::Call { .. } |
+                            Expr::Exists { .. } |
+                            Expr::Forall { .. } |
+                            Expr::Map { .. } |
+                            Expr::Filter { .. } |
+                            Expr::Fold { .. } |
+                            Expr::OptionBind { .. } |
+                            Expr::Cases { .. } |
+                            Expr::List { .. } |
+                            Expr::Cons { .. } |
+                            Expr::Record { .. } |
+                            Expr::Lam { .. } |
+                            Expr::App { .. } => break 'sole_input None,
+                        }
+                    }
+                    if reads.len() != 1 {
                         break 'sole_input None;
                     }
                     break 'sole_input reads.into_iter().next().filter(|(_, fs)| !fs.is_empty());
@@ -2412,64 +1503,1119 @@ impl<'a> Interpreter<'a> {
         };
     }
 
-    #[inline(never)]
-    fn or(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let l = self.truth(left, env, ctx)?;
-        if l == Some(true) {
-            return Ok(Val::Bool(true));
-        }
-        let r = self.truth(right, env, ctx)?;
-        return Ok(match (l, r) {
-            (_, Some(true)) => Val::Bool(true),
-            (Some(false), Some(false)) => Val::Bool(false),
-            _ => Val::Unknown(None),
-        });
-    }
+    fn run<'e>(&self, e: &'e Expr, env: Env<'e>, ctx: &mut Ctx<'e>) -> Result<Val<'e>>
+    where
+        'a: 'e {
+        let mut work = vec![Work::Eval(e, Rc::new(env))];
+        let mut values: Vec<Val<'e>> = Vec::new();
+        while let Some(item) = work.pop() {
+            match item {
+                Work::Eval(e, env) => match e {
+                    Expr::Var { name } => {
+                        let v =
+                            env
+                                .iter()
+                                .rev()
+                                .find(|(n, _)| n == name)
+                                .map(|(_, v)| v)
+                                .ok_or_else(|| Error::Unbound(name.to_string()))?
+                                .clone();
+                        if let Val::Unknown(p) = &v {
+                            ctx.unknown(p);
+                        }
+                        values.push(v);
+                    },
+                    Expr::BoolLit { value } => values.push(Val::Bool(*value)),
+                    Expr::None => values.push(Val::None),
+                    Expr::NatLit { value } => values.push(Val::Nat(value.clone())),
+                    Expr::IntLit { value } => values.push(Val::Int(value.clone())),
+                    Expr::RatLit { numerator, denominator } => {
+                        values.push(Val::Rat(Rat::new(numerator.clone(), denominator.clone())))
+                    },
+                    Expr::Date { year, month, day } => values.push(Val::Date(Date {
+                        year: *year,
+                        month: *month,
+                        day: *day,
+                    })),
+                    Expr::Lam { params, body } => values.push(Val::Closure {
+                        params: params,
+                        body: body,
+                        env: env,
+                    }),
+                    Expr::Call { fn_, args } if fn_ == UNLESS => {
+                        // rule ∧ ¬ exception: the exception is asked once the rule applies.
+                        if args.len() != 2 {
+                            return Err(Error::Arity {
+                                fn_: fn_.into(),
+                                expected: 2,
+                                got: args.len(),
+                            });
+                        }
+                        work.push(Work::Then(e, env.clone()));
+                        work.push(Work::Eval(&args[0], env));
+                    },
+                    Expr::Cases { targets, arms } => work.push(Work::Cases(Box::new(Cases {
+                        arm: 0,
+                        arms: arms,
+                        bindings: Vec::new(),
+                        env: env,
+                        first_unknown: None,
+                        needed_before: BTreeSet::new(),
+                        next_before: BTreeSet::new(),
+                        pattern: 0,
+                        possible: Vec::new(),
+                        target_values: vec![
+                            None;
+                            targets.len()
+                        ],
+                        targets: targets,
+                        unknown: false,
+                        waiting: Waiting::Arm,
+                    }))),
+                    Expr::Ite { condition: first, .. } |
+                    Expr::And { left: first, .. } |
+                    Expr::Or { left: first, .. } |
+                    Expr::Implies { premise: first, .. } |
+                    Expr::Iff { left: first, .. } |
+                    Expr::OptionBind { value: first, .. } |
+                    Expr::Map { over: first, .. } |
+                    Expr::Filter { over: first, .. } |
+                    Expr::Exists { over: first, .. } |
+                    Expr::Forall { over: first, .. } => {
+                        work.push(Work::Then(e, env.clone()));
+                        work.push(Work::Eval(first, env));
+                    },
+                    Expr::Fold { init, over, .. } => {
+                        work.push(Work::Then(e, env.clone()));
+                        work.push(Work::Eval(over, env.clone()));
+                        work.push(Work::Eval(init, env));
+                    },
+                    Expr::Add { left, right } |
+                    Expr::Sub { left, right } |
+                    Expr::Mul { left, right } |
+                    Expr::Div { left, right } |
+                    Expr::Mod { left, right } |
+                    Expr::Min { left, right } |
+                    Expr::Max { left, right } |
+                    Expr::Lt { left, right } |
+                    Expr::Le { left, right } |
+                    Expr::Eq { left, right } |
+                    Expr::Pow { base: left, exponent: right } |
+                    Expr::Cons { head: left, tail: right } => {
+                        work.push(Work::Finish(e));
+                        work.push(Work::Eval(right, env.clone()));
+                        work.push(Work::Eval(left, env));
+                    },
+                    Expr::Not { operand } |
+                    Expr::Neg { operand } |
+                    Expr::Some { value: operand } |
+                    Expr::Proj { target: operand, .. } => {
+                        work.push(Work::Finish(e));
+                        work.push(Work::Eval(operand, env));
+                    },
+                    Expr::Call { args: operands, .. } |
+                    Expr::Ctor { args: operands, .. } |
+                    Expr::List { elems: operands } => {
+                        work.push(Work::Finish(e));
+                        work.extend(operands.iter().rev().map(|x| {
+                            return Work::Eval(x, env.clone());
+                        }));
+                    },
+                    Expr::Record { fields, .. } => {
+                        work.push(Work::Finish(e));
+                        work.extend(fields.iter().rev().map(|(_, x)| {
+                            return Work::Eval(x, env.clone());
+                        }));
+                    },
+                    Expr::App { fn_, args } => {
+                        work.push(Work::Finish(e));
+                        work.extend(args.iter().rev().map(|x| {
+                            return Work::Eval(x, env.clone());
+                        }));
+                        work.push(Work::Eval(fn_, env));
+                    },
+                },
+                Work::Then(e, env) => match e {
+                    Expr::Ite { then_branch, else_branch, .. } => match truth(&operand(&mut values))? {
+                        Some(true) => work.push(Work::Eval(then_branch, env)),
+                        Some(false) => work.push(Work::Eval(else_branch, env)),
+                        None => {
+                            ctx.blocked += 1;
+                            work.push(Work::Finish(e));
+                            work.push(Work::Eval(else_branch, env.clone()));
+                            work.push(Work::Eval(then_branch, env));
+                        },
+                    },
+                    Expr::And { .. } |
+                    Expr::Or { .. } |
+                    Expr::Implies { .. } |
+                    Expr::Iff { .. } |
+                    Expr::Call { .. } => {
+                        let left = truth(values.last().expect("an operand on the value stack"))?;
+                        let decided = match (e, left) {
+                            (Expr::And { .. } | Expr::Call { .. }, Some(false)) => Some(false),
+                            (Expr::Or { .. }, Some(true)) | (Expr::Implies { .. }, Some(false)) => Some(true),
+                            _ => None,
+                        };
+                        if let Some(b) = decided {
+                            operand(&mut values);
+                            values.push(Val::Bool(b));
+                            continue;
+                        }
+                        if left.is_none() && conditional(e) {
+                            ctx.blocked += 1;
+                        }
+                        let right: &Expr = match e {
+                            Expr::And { right, .. } | Expr::Or { right, .. } | Expr::Iff { right, .. } => right,
+                            Expr::Implies { conclusion, .. } => conclusion,
+                            Expr::Call { args, .. } => &args[1],
+                            _ => unreachable!("a connective"),
+                        };
+                        work.push(Work::Finish(e));
+                        work.push(Work::Eval(right, env));
+                    },
+                    Expr::OptionBind { var, body, .. } => match operand(&mut values) {
+                        Val::None => values.push(Val::None),
+                        Val::Some(value) => work.push(Work::Eval(body, extended(&env, [(var.clone(), *value)]))),
+                        Val::Unknown(_) => values.push(Val::Unknown(None)),
+                        other => return Err(Error::Type(format!("Option.bind on {other:?}"))),
+                    },
+                    Expr::Map { var, body, .. } |
+                    Expr::Filter { var, body, .. } |
+                    Expr::Exists { var, body, .. } |
+                    Expr::Forall { var, body, .. } |
+                    Expr::Fold { var, body, .. } => match operand(
+                        &mut values,
+                    ) {
+                        Val::List(list) => work.push(Work::Loop(Box::new(Loop {
+                            body: body,
+                            env: env,
+                            kept: Vec::new(),
+                            node: e,
+                            started: false,
+                            unknown: false,
+                            values: list.into_iter(),
+                            var: var,
+                        }))),
+                        Val::Unknown(_) => {
+                            if let Expr::Fold { .. } = e {
+                                operand(&mut values);
+                            }
+                            values.push(Val::Unknown(None));
+                        },
+                        other => {
+                            return Err(Error::Type(match e {
+                                Expr::Map { .. } => format!("List.map over {other:?}"),
+                                Expr::Filter { .. } => format!("List.filter over {other:?}"),
+                                Expr::Fold { .. } => format!("List.foldl over {other:?}"),
+                                _ => format!("quantification over {other:?}"),
+                            }));
+                        },
+                    },
+                    _ => unreachable!("no continuation after the first operand"),
+                },
+                Work::Loop(mut l) => {
+                    if l.started {
+                        match l.node {
+                            Expr::Fold { .. } => { },
+                            Expr::Map { .. } => l.kept.push(operand(&mut values)),
+                            Expr::Filter { .. } => match truth(&operand(&mut values))? {
+                                Some(true) => { },
+                                Some(false) => {
+                                    l.kept.pop();
+                                },
+                                None => {
+                                    l.kept.pop();
+                                    l.unknown = true;
+                                },
+                            },
+                            _ => match truth(&operand(&mut values))? {
+                                Some(b) if b == matches!(l.node, Expr::Exists { .. }) => {
+                                    values.push(Val::Bool(b));
+                                    continue;
+                                },
+                                Some(_) => { },
+                                None => l.unknown = true,
+                            },
+                        }
+                    }
+                    let Some(value) = l.values.next() else {
+                        match l.node {
+                            Expr::Fold { .. } => { },
+                            Expr::Map { .. } => values.push(Val::List(l.kept)),
+                            _ if l.unknown => values.push(Val::Unknown(None)),
+                            Expr::Filter { .. } => values.push(Val::List(l.kept)),
+                            _ => values.push(Val::Bool(!matches!(l.node, Expr::Exists { .. }))),
+                        }
+                        continue;
+                    };
+                    let acc = match l.node {
+                        Expr::Fold { acc, .. } => Some((acc.clone(), operand(&mut values))),
+                        _ => None,
+                    };
+                    if let Expr::Filter { .. } = l.node {
+                        l.kept.push(value.clone());
+                    }
+                    let env = extended(&l.env, acc.into_iter().chain([(l.var.to_string(), value)]));
+                    let body = l.body;
+                    l.started = true;
+                    work.push(Work::Loop(l));
+                    work.push(Work::Eval(body, env));
+                },
+                Work::Cases(mut c) => {
+                    let mut resumed = false;
+                    match std::mem::replace(&mut c.waiting, Waiting::Arm) {
+                        Waiting::Arm => { },
+                        Waiting::Target => {
+                            c.target_values[c.pattern] = Some(operand(&mut values));
+                            resumed = true;
+                        },
+                        Waiting::Body => {
+                            ctx.blocked -= 1;
+                            c.possible.push(operand(&mut values));
+                            c.arm = if c.unknown {
+                                c.arm + 1
+                            } else {
+                                c.arms.len()
+                            };
+                        },
+                    }
+                    let arms = c.arms;
+                    let targets = c.targets;
+                    'arms : loop {
+                        let Some((patterns, body)) = arms.get(c.arm) else {
+                            let Some(first) = c.possible.first() else {
+                                return Err(Error::Type("no possible case arm".into()));
+                            };
+                            values.push(
+                                if !matches!(first, Val::Unknown(_)) &&
+                                    c.possible.iter().skip(1).all(|value| value == first) {
+                                    first.clone()
+                                } else {
+                                    Val::Unknown(c.first_unknown)
+                                },
+                            );
+                            break 'arms;
+                        };
+                        if !resumed {
+                            if patterns.len() != targets.len() {
+                                return Err(Error::Arity {
+                                    fn_: "case arm".into(),
+                                    expected: targets.len(),
+                                    got: patterns.len(),
+                                });
+                            }
+                            c.needed_before = ctx.needed.clone();
+                            c.next_before = ctx.next.clone();
+                            c.bindings = Vec::new();
+                            c.unknown = false;
+                            c.pattern = 0;
+                        }
+                        resumed = false;
+                        let mut matches = true;
+                        while let Some(pattern) = patterns.get(c.pattern) {
+                            let i = c.pattern;
+                            c.pattern += 1;
+                            if matches!(pattern, Pattern::Any) {
+                                continue;
+                            }
+                            let Some(value) = &c.target_values[i] else {
+                                c.pattern = i;
+                                c.waiting = Waiting::Target;
+                                let target = &targets[i];
+                                let env = c.env.clone();
+                                work.push(Work::Cases(c));
+                                work.push(Work::Eval(target, env));
+                                break 'arms;
+                            };
+                            if let Val::Unknown(path) = value {
+                                ctx.unknown(path);
+                            }
+                            let Some((more, unknown_here, path)) = self.match_pattern(pattern, value)? else {
+                                matches = false;
+                                break;
+                            };
+                            if unknown_here {
+                                ctx.unknown(&path);
+                            }
+                            c.bindings.extend(more);
+                            c.unknown |= unknown_here;
+                            if c.first_unknown.is_none() {
+                                c.first_unknown = path;
+                            }
+                        }
+                        if !matches {
+                            ctx.needed = std::mem::take(&mut c.needed_before);
+                            ctx.next = std::mem::take(&mut c.next_before);
+                            c.arm += 1;
+                            continue;
+                        }
+                        let env = extended(&c.env, std::mem::take(&mut c.bindings));
+                        if !c.unknown && c.possible.is_empty() {
+                            work.push(Work::Eval(body, env));
+                            break 'arms;
+                        }
+                        ctx.blocked += 1;
+                        c.waiting = Waiting::Body;
+                        work.push(Work::Cases(c));
+                        work.push(Work::Eval(body, env));
+                        break 'arms;
+                    }
+                },
+                Work::Apply(mut argv) => match operand(&mut values) {
+                    Val::Closure { params, body, env } => {
+                        if argv.len() < params.len() {
+                            let n = argv.len();
+                            values.push(Val::Closure {
+                                params: &params[n..],
+                                body: body,
+                                env: extended(&env, params.iter().cloned().zip(argv)),
+                            });
+                            continue;
+                        }
+                        let rest = argv.split_off(params.len());
+                        let env = extended(&env, params.iter().cloned().zip(argv));
+                        if ctx.depth >= MAX_DEPTH {
+                            return Err(Error::Depth(MAX_DEPTH));
+                        }
+                        ctx.depth += 1;
+                        work.push(Work::Return {
+                            partial: false,
+                            rest: rest,
+                        });
+                        work.push(Work::Eval(body, env));
+                    },
+                    Val::Unknown(_) => values.push(Val::Unknown(None)),
+                    other => return Err(Error::Type(format!("applying {other:?} as a function"))),
+                },
+                Work::Return { partial, rest } => {
+                    ctx.depth -= 1;
+                    if partial {
+                        ctx.active.pop();
+                    }
+                    if !rest.is_empty() {
+                        work.push(Work::Apply(rest));
+                    }
+                },
+                Work::Finish(e) => {
+                    let value = match e {
+                        Expr::Call { fn_, args } if fn_ != UNLESS => {
+                            let argv = values.split_off(values.len() - args.len());
+                            if !self.index.contains_key(fn_.as_str()) {
+                                let fn_ = fn_.as_str();
+                                let arity = |n: usize| -> Result<()> {
+                                    return if argv.len() == n {
+                                        Ok(())
+                                    } else {
+                                        Err(Error::Arity {
+                                            fn_: fn_.into(),
+                                            expected: n,
+                                            got: argv.len(),
+                                        })
+                                    };
+                                };
+                                let result: Result<Val<'e>> = 'builtin: {
+                                    match fn_ {
+                                        "Horei.notYetElapsedYears" |
+                                        "Horei.withinPeriod" |
+                                        "Horei.Period.endFrom" |
+                                        "Horei.Period.lastDay" |
+                                        "Horei.Date.addDays" |
+                                        "Horei.Date.subDays" |
+                                        "Horei.Date.addMonths" |
+                                        "Horei.Date.addYears" |
+                                        "Horei.Date.daysInMonth" |
+                                        "Horei.Date.valid" |
+                                        "Horei.Date.ofOrdinal" |
+                                        "Horei.Date.weekday" |
+                                        "Horei.Date.rollForward" => {
+                                            let argv: &[Val] = &argv;
+                                            let arity = match fn_ {
+                                                "Horei.Date.daysInMonth" |
+                                                "Horei.Date.addDays" |
+                                                "Horei.Date.subDays" |
+                                                "Horei.Date.addMonths" |
+                                                "Horei.Date.addYears" |
+                                                "Horei.Period.endFrom" |
+                                                "Horei.Period.lastDay" => 2,
+                                                "Horei.Date.valid" |
+                                                "Horei.Date.ofOrdinal" |
+                                                "Horei.Date.weekday" => 1,
+                                                _ => 3,
+                                            };
+                                            if argv.len() != arity {
+                                                return Err(Error::Arity {
+                                                    fn_: fn_.into(),
+                                                    expected: arity,
+                                                    got: argv.len(),
+                                                });
+                                            }
+                                            if argv.iter().any(|v| !v.is_known()) {
+                                                break 'builtin Ok(Val::Unknown(None));
+                                            }
+                                            let a = &argv[0];
+                                            break 'builtin Ok(match fn_ {
+                                                "Horei.notYetElapsedYears" => {
+                                                    let last =
+                                                        Period::Years(
+                                                            nat_arg(fn_, &argv[1])?,
+                                                        ).last_day(date_arg(fn_, a)?);
+                                                    Val::Bool(date_arg(fn_, &argv[2])?.key() <= last.key())
+                                                },
+                                                "Horei.withinPeriod" => {
+                                                    let event = date_arg(fn_, a)?;
+                                                    let as_of = date_arg(fn_, &argv[2])?;
+                                                    let last = period_arg(fn_, &argv[1])?.last_day(event);
+                                                    Val::Bool(event.key() <= as_of.key() && as_of.key() <= last.key())
+                                                },
+                                                "Horei.Period.endFrom" => Val::Date(
+                                                    period_arg(fn_, &argv[1])?.end_from(date_arg(fn_, a)?),
+                                                ),
+                                                "Horei.Period.lastDay" => Val::Date(
+                                                    period_arg(fn_, &argv[1])?.last_day(date_arg(fn_, a)?),
+                                                ),
+                                                "Horei.Date.addDays" => Val::Date(
+                                                    date_arg(fn_, a)?.add_days(nat_arg(fn_, &argv[1])?),
+                                                ),
+                                                "Horei.Date.subDays" => Val::Date(
+                                                    date_arg(fn_, a)?.sub_days(nat_arg(fn_, &argv[1])?),
+                                                ),
+                                                "Horei.Date.addMonths" => Val::Date(
+                                                    date_arg(fn_, a)?.add_months(nat_arg(fn_, &argv[1])?),
+                                                ),
+                                                "Horei.Date.addYears" => Val::Date(
+                                                    date_arg(fn_, a)?.add_years(nat_arg(fn_, &argv[1])?),
+                                                ),
+                                                "Horei.Date.daysInMonth" => {
+                                                    Val::Nat(
+                                                        horei_api::days_in_month(
+                                                            nat_arg(fn_, a)?,
+                                                            nat_arg(fn_, &argv[1])?,
+                                                        ).into(),
+                                                    )
+                                                },
+                                                "Horei.Date.valid" => Val::Bool(date_arg(fn_, a)?.valid()),
+                                                "Horei.Date.ofOrdinal" => Val::Date(
+                                                    Date::from_ordinal(nat_arg(fn_, a)?),
+                                                ),
+                                                "Horei.Date.weekday" => Val::Nat(date_arg(fn_, a)?.weekday().into()),
+                                                "Horei.Date.rollForward" => {
+                                                    let Val::List(holidays) = &argv[1] else {
+                                                        return Err(
+                                                            Error::Type(format!("{fn_}: expected a list of dates")),
+                                                        );
+                                                    };
+                                                    let holidays =
+                                                        holidays
+                                                            .iter()
+                                                            .map(|h| date_arg(fn_, h))
+                                                            .collect::<Result<Vec<_>>>()?;
+                                                    let Val::Bool(weekends) = &argv[2] else {
+                                                        return Err(Error::Type(format!("{fn_}: expected a Bool")));
+                                                    };
+                                                    Val::Date(date_arg(fn_, a)?.roll_forward(&holidays, *weekends))
+                                                },
+                                                _ => return Err(Error::UnknownFunction(fn_.into())),
+                                            });
+                                        },
+                                        "Horei.withinDaysBefore" => {
+                                            arity(3)?;
+                                            Ok(match (&argv[0], &argv[1], &argv[2]) {
+                                                (Val::Date(r), Val::Nat(n), Val::Date(d)) => {
+                                                    let ref_ordinal = Nat::from(r.ordinal());
+                                                    let end = Nat(Nat::from(d.ordinal()).0 + n.0.clone());
+                                                    Val::Bool(d.key() <= r.key() && ref_ordinal <= end)
+                                                },
+                                                (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
+                                                    Val::Unknown(None)
+                                                },
+                                                (a, b, c) => {
+                                                    return Err(
+                                                        Error::Type(format!("withinDaysBefore {a:?} {b:?} {c:?}")),
+                                                    )
+                                                },
+                                            })
+                                        },
+                                        "Horei.Date.ordinal" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Date(d) => Val::Nat(d.ordinal().into()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Date.ordinal {a:?}"))),
+                                            })
+                                        },
+                                        "Horei.Date.key" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Date(d) => Val::Nat(d.key().into()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Date.key {a:?}"))),
+                                            })
+                                        },
+                                        "Horei.Date.mk" => {
+                                            arity(3)?;
+                                            Ok(match (&argv[0], &argv[1], &argv[2]) {
+                                                (Val::Nat(y), Val::Nat(m), Val::Nat(d)) => Val::Date(Date {
+                                                    year: y
+                                                        .to_u64()
+                                                        .ok_or_else(|| Error::Type(format!("invalid year {y}")))?,
+                                                    month: m
+                                                        .to_u64()
+                                                        .ok_or_else(|| Error::Type(format!("invalid month {m}")))?,
+                                                    day: d
+                                                        .to_u64()
+                                                        .ok_or_else(|| Error::Type(format!("invalid day {d}")))?,
+                                                }),
+                                                (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
+                                                    Val::Unknown(None)
+                                                },
+                                                (a, b, c) => return Err(
+                                                    Error::Type(format!("Date.mk {a:?} {b:?} {c:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "Int.ofNat" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Nat(n) => Val::Int(n.clone().into()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Int.ofNat {a:?}"))),
+                                            })
+                                        },
+                                        "Int.toNat" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Int(n) => Val::Nat(Nat(n.0.to_biguint().unwrap_or_default())),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Int.toNat {a:?}"))),
+                                            })
+                                        },
+                                        "Int.natAbs" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Int(n) => Val::Nat(
+                                                    Nat(n.0.abs().to_biguint().expect("absolute value")),
+                                                ),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Int.natAbs {a:?}"))),
+                                            })
+                                        },
+                                        "Rat.ofInt" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Int(n) => Val::Rat(n.clone().into()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Rat.ofInt {a:?}"))),
+                                            })
+                                        },
+                                        "mkRat" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::Int(n), Val::Nat(d)) => Val::Rat(
+                                                    Rat::new(n.clone(), d.clone()),
+                                                ),
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(Error::Type(format!("mkRat {a:?} {b:?}"))),
+                                            })
+                                        },
+                                        "Rat.divInt" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::Int(n), Val::Int(d)) => {
+                                                    if d.is_zero() {
+                                                        Val::Rat(Rat::default())
+                                                    } else {
+                                                        let negative = d.0 < num_bigint::BigInt::from(0);
+                                                        let numerator = if negative {
+                                                            Int(-n.0.clone())
+                                                        } else {
+                                                            n.clone()
+                                                        };
+                                                        let denominator =
+                                                            Nat(d.0.abs().to_biguint().expect("absolute value"));
+                                                        Val::Rat(Rat::new(numerator, denominator))
+                                                    }
+                                                },
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(
+                                                    Error::Type(format!("Rat.divInt {a:?} {b:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "Rat.floor" | "Rat.ceil" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Rat(n) if fn_ == "Rat.floor" => Val::Int(n.floor()),
+                                                Val::Rat(n) => Val::Int(n.ceil()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("{fn_} {a:?}"))),
+                                            })
+                                        },
+                                        "Rat.abs" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Rat(n) if n.0 < num_rational::BigRational::default() => {
+                                                    Val::Rat(Rat(-n.0.clone()))
+                                                },
+                                                Val::Rat(n) => Val::Rat(n.clone()),
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("Rat.abs {a:?}"))),
+                                            })
+                                        },
+                                        "Rat.ofScientific" => {
+                                            arity(3)?;
+                                            Ok(match (&argv[0], &argv[1], &argv[2]) {
+                                                (Val::Nat(m), Val::Bool(negative), Val::Nat(exponent)) => {
+                                                    let exponent_u32 = exponent.to_u32().ok_or_else(|| {
+                                                        return Error::Type(
+                                                            format!("decimal exponent is too large: {exponent}"),
+                                                        );
+                                                    })?;
+                                                    let power =
+                                                        Nat(num_bigint::BigUint::from(10u8).pow(exponent_u32));
+                                                    let numerator = Int(num_bigint::BigInt::from(m.0.clone()));
+                                                    if *negative {
+                                                        Val::Rat(Rat::new(numerator, power))
+                                                    } else {
+                                                        Val::Rat(
+                                                            Rat::new(
+                                                                Int(numerator.0 * num_bigint::BigInt::from(power.0)),
+                                                                Nat::from(1u64),
+                                                            ),
+                                                        )
+                                                    }
+                                                },
+                                                (a, b, c) if is_unknown(a) || is_unknown(b) || is_unknown(c) => {
+                                                    Val::Unknown(None)
+                                                },
+                                                (a, b, c) => {
+                                                    return Err(
+                                                        Error::Type(format!("Rat.ofScientific {a:?} {b:?} {c:?}")),
+                                                    )
+                                                },
+                                            })
+                                        },
+                                        "Option.getD" => {
+                                            arity(2)?;
+                                            Ok(match &argv[0] {
+                                                Val::None => argv[1].clone(),
+                                                Val::Some(value) => (**value).clone(),
+                                                Val::Unknown(p) => Val::Unknown(p.clone()),
+                                                other => return Err(Error::Type(format!("Option.getD {other:?}"))),
+                                            })
+                                        },
+                                        "Option.toList" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::None => Val::List(vec![]),
+                                                Val::Some(x) => Val::List(vec![(**x).clone()]),
+                                                Val::Unknown(p) => Val::Unknown(p.clone()),
+                                                a => return Err(Error::Type(format!("Option.toList {a:?}"))),
+                                            })
+                                        },
+                                        "List.append" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::List(a), Val::List(b)) => {
+                                                    Val::List(a.iter().chain(b.iter()).cloned().collect())
+                                                },
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(
+                                                    Error::Type(format!("List.append {a:?} {b:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "List.getElem?" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::List(xs), Val::Nat(i)) => match i
+                                                    .to_usize()
+                                                    .and_then(|i| xs.get(i)) {
+                                                    Some(x) => Val::Some(Box::new(x.clone())),
+                                                    None => Val::None,
+                                                },
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(
+                                                    Error::Type(format!("List.getElem? {a:?} {b:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "List.range" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::Nat(n) => {
+                                                    let n =
+                                                        n
+                                                            .to_usize()
+                                                            .filter(|n| *n <= 10_000_000)
+                                                            .ok_or_else(
+                                                                || Error::Type(format!("List.range {n} is too long")),
+                                                            )?;
+                                                    Val::List((0 .. n).map(|i| Val::Nat(i.into())).collect())
+                                                },
+                                                a if is_unknown(a) => Val::Unknown(None),
+                                                a => return Err(Error::Type(format!("List.range {a:?}"))),
+                                            })
+                                        },
+                                        "List.getElem" => {
+                                            // `xs[i]'h`: Lean's proof keeps `i` in range
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::List(xs), Val::Nat(i)) => match i
+                                                    .to_usize()
+                                                    .and_then(|i| xs.get(i)) {
+                                                    Some(x) => x.clone(),
+                                                    None if ctx.blocked > 0 => Val::Unknown(None),
+                                                    None => return Err(
+                                                        Error::Type(format!("index {i} out of range")),
+                                                    ),
+                                                },
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(
+                                                    Error::Type(format!("List.getElem {a:?} {b:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "%unreachable" => {
+                                            // Lean proves this branch impossible. Exploring the arms an unknown value might
+                                            // take can still reach it; that possibility does not exist.
+                                            if ctx.blocked > 0 {
+                                                Ok(Val::Unknown(None))
+                                            } else {
+                                                Err(Error::Type("reached a branch Lean proves impossible".into()))
+                                            }
+                                        },
+                                        "List.length" => {
+                                            arity(1)?;
+                                            Ok(match &argv[0] {
+                                                Val::List(values) => Val::Nat(values.len().into()),
+                                                Val::Unknown(p) => Val::Unknown(p.clone()),
+                                                other => return Err(Error::Type(format!("List.length {other:?}"))),
+                                            })
+                                        },
+                                        "List.sum" | "List.sumNat" | "List.sumInt" | "List.sumRat" => {
+                                            arity(1)?;
+                                            match &argv[0] {
+                                                Val::List(values) => {
+                                                    let mut sum = match (fn_, values.first()) {
+                                                        ("List.sumInt", None | Some(Val::Int(_))) => Val::Int(
+                                                            Int::from(0),
+                                                        ),
+                                                        ("List.sumRat", None | Some(Val::Rat(_))) => Val::Rat(
+                                                            Rat::default(),
+                                                        ),
+                                                        ("List.sumNat", None | Some(Val::Nat(_))) => Val::Nat(
+                                                            Nat::from(0u64),
+                                                        ),
+                                                        ("List.sum", None | Some(Val::Nat(_))) => Val::Nat(
+                                                            Nat::from(0u64),
+                                                        ),
+                                                        (_, Some(Val::Int(_))) => Val::Int(Int::from(0)),
+                                                        (_, Some(Val::Rat(_))) => Val::Rat(Rat::default()),
+                                                        (_, Some(Val::Unknown(p))) => break 'builtin Ok(
+                                                            Val::Unknown(p.clone()),
+                                                        ),
+                                                        (_, Some(other)) => {
+                                                            return Err(
+                                                                Error::Type(format!("List.sum element {other:?}")),
+                                                            )
+                                                        },
+                                                        (_, None) => unreachable!(),
+                                                    };
+                                                    for value in values {
+                                                        match (&mut sum, value) {
+                                                            (Val::Nat(a), Val::Nat(b)) => a.0 += b.0.clone(),
+                                                            (Val::Int(a), Val::Int(b)) => a.0 += b.0.clone(),
+                                                            (Val::Rat(a), Val::Rat(b)) => a.0 += b.0.clone(),
+                                                            (_, Val::Unknown(p)) => break 'builtin Ok(
+                                                                Val::Unknown(p.clone()),
+                                                            ),
+                                                            (_, other) => {
+                                                                return Err(
+                                                                    Error::Type(format!("List.sum element {other:?}")),
+                                                                )
+                                                            },
+                                                        }
+                                                    }
+                                                    Ok(sum)
+                                                },
+                                                Val::Unknown(p) => Ok(Val::Unknown(p.clone())),
+                                                other => Err(Error::Type(format!("List.sum {other:?}"))),
+                                            }
+                                        },
+                                        _ => Err(Error::UnknownFunction(fn_.into())),
+                                    }
+                                };
+                                result?
+                            } else {
+                                let (params, body) = self.function(fn_)?;
+                                if params.len() != argv.len() {
+                                    return Err(Error::Arity {
+                                        fn_: fn_.into(),
+                                        expected: params.len(),
+                                        got: argv.len(),
+                                    });
+                                }
+                                if ctx.depth >= MAX_DEPTH {
+                                    return Err(Error::Depth(MAX_DEPTH));
+                                }
 
-    #[inline(never)]
-    fn power(&self, base: &Expr, exponent: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let base = self.eval(base, env, ctx)?;
-        let exponent = self.eval(exponent, env, ctx)?;
-        let Val::Nat(exponent) = exponent else {
-            return if is_unknown(&exponent) {
-                Ok(Val::Unknown(None))
-            } else {
-                Err(Error::Type(format!("non-natural exponent {exponent:?}")))
-            };
-        };
-        let Some(exponent) = exponent.to_u32() else {
-            return Err(Error::Type(format!("exponent is too large to evaluate: {exponent}")));
-        };
-        return match base {
-            Val::Nat(base) => Ok(Val::Nat(Nat(num_traits::Pow::pow(base.0, exponent)))),
-            Val::Int(base) => Ok(Val::Int(Int(num_traits::Pow::pow(base.0, exponent)))),
-            Val::Rat(base) => Ok(Val::Rat(Rat(num_traits::Pow::pow(base.0, exponent)))),
-            Val::Unknown(p) => Ok(Val::Unknown(p)),
-            other => Err(Error::Type(format!("cannot exponentiate {other:?}"))),
-        };
-    }
-
-    fn quantify(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx, exists: bool) -> Result<Val> {
-        let coll = match self.eval(over, env, ctx)? {
-            Val::List(xs) => xs,
-            Val::Unknown(_) => return Ok(Val::Unknown(None)),
-            other => return Err(Error::Type(format!("quantification over {other:?}"))),
-        };
-        let mut unknown = false;
-        for x in coll {
-            let mut env2 = env.clone();
-            env2.push((var.to_string(), x));
-            match self.truth(body, &env2, ctx)? {
-                Some(b) if b == exists => return Ok(Val::Bool(exists)),
-                Some(_) => { },
-                None => unknown = true,
+                                // Lean's recursion terminates on known arguments. With unknown ones, exploring
+                                // the arms a value might take can revisit a call in progress; that call says
+                                // nothing new.
+                                let partial = !argv.iter().all(Val::is_known);
+                                if partial && ctx.active.iter().any(|(f, a)| f == fn_ && a == &argv) {
+                                    Val::Unknown(None)
+                                } else {
+                                    ctx.consulted.insert(fn_.to_string());
+                                    if partial {
+                                        ctx.active.push((fn_.to_string(), argv.clone()));
+                                    }
+                                    let env: Env = params.iter().map(|p| p.name.clone()).zip(argv).collect();
+                                    ctx.depth += 1;
+                                    work.push(Work::Return {
+                                        partial: partial,
+                                        rest: Vec::new(),
+                                    });
+                                    work.push(Work::Eval(body, Rc::new(env)));
+                                    continue;
+                                }
+                            }
+                        },
+                        Expr::And { .. } |
+                        Expr::Or { .. } |
+                        Expr::Implies { .. } |
+                        Expr::Iff { .. } |
+                        Expr::Call { .. } => {
+                            let right = operand(&mut values);
+                            let left = truth(&operand(&mut values))?;
+                            if left.is_none() && conditional(e) {
+                                ctx.blocked -= 1;
+                            }
+                            match (e, left, truth(&right)?) {
+                                (Expr::And { .. }, _, Some(false)) | (Expr::Call { .. }, _, Some(true)) => Val
+                                ::Bool(
+                                    false,
+                                ),
+                                (Expr::And { .. }, Some(true), Some(true)) |
+                                (Expr::Call { .. }, Some(true), Some(false)) => {
+                                    Val::Bool(true)
+                                },
+                                (Expr::Or { .. } | Expr::Implies { .. }, _, Some(true)) => Val::Bool(true),
+                                (Expr::Or { .. }, Some(false), Some(false)) |
+                                (Expr::Implies { .. }, Some(true), Some(false)) => Val
+                                ::Bool(
+                                    false,
+                                ),
+                                (Expr::Iff { .. }, Some(a), Some(b)) => Val::Bool(a == b),
+                                _ => Val::Unknown(None),
+                            }
+                        },
+                        Expr::Ite { .. } => {
+                            ctx.blocked -= 1;
+                            let else_value = operand(&mut values);
+                            let then_value = operand(&mut values);
+                            if then_value == else_value && !matches!(then_value, Val::Unknown(_)) {
+                                then_value
+                            } else {
+                                Val::Unknown(None)
+                            }
+                        },
+                        Expr::App { args, .. } => {
+                            let argv = values.split_off(values.len() - args.len());
+                            work.push(Work::Apply(argv));
+                            continue;
+                        },
+                        Expr::Proj { field, .. } => match operand(&mut values) {
+                            Val::Unknown(p) => {
+                                let child = p.map(|p| p.child(PathSeg::Field(field.clone())));
+                                ctx.unknown(&child)
+                            },
+                            Val::Record { ty, fields } => match fields.get(field) {
+                                Some(Val::Unknown(p)) => ctx.unknown(p),
+                                Some(v) => v.clone(),
+                                None => {
+                                    return Err(Error::NoField {
+                                        ty: ty,
+                                        field: field.clone(),
+                                    })
+                                },
+                            },
+                            Val::Date(d) => match field.as_str() {
+                                "year" => Val::Nat(d.year.into()),
+                                "month" => Val::Nat(d.month.into()),
+                                "day" => Val::Nat(d.day.into()),
+                                _ => {
+                                    return Err(Error::NoField {
+                                        ty: "Horei.Date".into(),
+                                        field: field.clone(),
+                                    })
+                                },
+                            },
+                            other => return Err(Error::Type(format!("projection .{field} of {other:?}"))),
+                        },
+                        Expr::Not { .. } => match truth(&operand(&mut values))? {
+                            Some(b) => Val::Bool(!b),
+                            None => Val::Unknown(None),
+                        },
+                        Expr::Neg { .. } => match operand(&mut values) {
+                            Val::Int(n) => Val::Int(Int(-n.0)),
+                            Val::Rat(n) => Val::Rat(Rat(-n.0)),
+                            Val::Unknown(p) => Val::Unknown(p),
+                            other => return Err(Error::Type(format!("cannot negate {other:?}"))),
+                        },
+                        Expr::Some { .. } => Val::Some(Box::new(operand(&mut values))),
+                        Expr::Ctor { ty, name, args } => Val::Ctor {
+                            ty: ty.clone(),
+                            name: name.clone(),
+                            args: values.split_off(values.len() - args.len()),
+                        },
+                        Expr::List { elems } => Val::List(values.split_off(values.len() - elems.len())),
+                        Expr::Record { ty, fields } => {
+                            let field_values = values.split_off(values.len() - fields.len());
+                            Val::Record {
+                                ty: ty.clone(),
+                                fields: fields.iter().map(|(k, _)| k.clone()).zip(field_values).collect(),
+                            }
+                        },
+                        Expr::Cons { .. } => {
+                            let tail = operand(&mut values);
+                            let head = operand(&mut values);
+                            match tail {
+                                Val::List(tail) => {
+                                    let mut list = Vec::with_capacity(tail.len() + 1);
+                                    list.push(head);
+                                    list.extend(tail);
+                                    Val::List(list)
+                                },
+                                Val::Unknown(p) => Val::Unknown(p),
+                                other => return Err(Error::Type(format!("list cons onto {other:?}"))),
+                            }
+                        },
+                        Expr::Eq { .. } => {
+                            let r = operand(&mut values);
+                            let l = operand(&mut values);
+                            let mut unknowns = Vec::new();
+                            l.unknowns(&mut unknowns);
+                            r.unknowns(&mut unknowns);
+                            if unknowns.is_empty() {
+                                Val::Bool(l == r)
+                            } else {
+                                for u in unknowns {
+                                    ctx.unknown(&u);
+                                }
+                                Val::Unknown(None)
+                            }
+                        },
+                        Expr::Lt { .. } | Expr::Le { .. } => {
+                            let r = operand(&mut values);
+                            let l = operand(&mut values);
+                            let ordering = match (l, r) {
+                                (Val::Nat(a), Val::Nat(b)) => a.cmp(&b),
+                                (Val::Int(a), Val::Int(b)) => a.cmp(&b),
+                                (Val::Rat(a), Val::Rat(b)) => a.cmp(&b),
+                                (Val::Date(a), Val::Date(b)) => a.key().cmp(&b.key()),
+                                (Val::Unknown(_), _) | (_, Val::Unknown(_)) => {
+                                    values.push(Val::Unknown(None));
+                                    continue;
+                                },
+                                (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
+                            };
+                            Val::Bool(if let Expr::Lt { .. } = e {
+                                ordering.is_lt()
+                            } else {
+                                ordering.is_le()
+                            })
+                        },
+                        Expr::Min { .. } | Expr::Max { .. } => {
+                            let minimum = matches!(e, Expr::Min { .. });
+                            let right = operand(&mut values);
+                            let left = operand(&mut values);
+                            match (left, right) {
+                                (Val::Nat(a), Val::Nat(b)) => Val::Nat(extreme(minimum, a, b)),
+                                (Val::Int(a), Val::Int(b)) => Val::Int(extreme(minimum, a, b)),
+                                (Val::Rat(a), Val::Rat(b)) => Val::Rat(extreme(minimum, a, b)),
+                                (Val::Date(a), Val::Date(b)) => Val::Date(extreme(minimum, a, b)),
+                                (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
+                                (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
+                            }
+                        },
+                        Expr::Pow { .. } => {
+                            let exponent = operand(&mut values);
+                            let base = operand(&mut values);
+                            let Val::Nat(exponent) = exponent else {
+                                if is_unknown(&exponent) {
+                                    values.push(Val::Unknown(None));
+                                    continue;
+                                }
+                                return Err(Error::Type(format!("non-natural exponent {exponent:?}")));
+                            };
+                            let Some(exponent) = exponent.to_u32() else {
+                                return Err(Error::Type(format!("exponent is too large to evaluate: {exponent}")));
+                            };
+                            match base {
+                                Val::Nat(base) => Val::Nat(Nat(num_traits::Pow::pow(base.0, exponent))),
+                                Val::Int(base) => Val::Int(Int(num_traits::Pow::pow(base.0, exponent))),
+                                Val::Rat(base) => Val::Rat(Rat(num_traits::Pow::pow(base.0, exponent))),
+                                Val::Unknown(p) => Val::Unknown(p),
+                                other => return Err(Error::Type(format!("cannot exponentiate {other:?}"))),
+                            }
+                        },
+                        Expr::Add { .. } |
+                        Expr::Sub { .. } |
+                        Expr::Mul { .. } |
+                        Expr::Div { .. } |
+                        Expr::Mod { .. } => {
+                            let op = match e {
+                                Expr::Add { .. } => "+",
+                                Expr::Sub { .. } => "-",
+                                Expr::Mul { .. } => "*",
+                                Expr::Div { .. } => "/",
+                                _ => "%",
+                            };
+                            let right = operand(&mut values);
+                            let left = operand(&mut values);
+                            match (left, right) {
+                                (Val::Nat(a), Val::Nat(b)) => Val::Nat(match op {
+                                    "+" => Nat(a.0 + b.0),
+                                    "-" if a < b => Nat::from(0u64),
+                                    "-" => Nat(a.0 - b.0),
+                                    "*" => Nat(a.0 * b.0),
+                                    "/" if b.is_zero() => Nat::from(0u64),
+                                    "/" => Nat(a.0 / b.0),
+                                    "%" if b.is_zero() => a,
+                                    "%" => Nat(a.0 % b.0),
+                                    _ => return Err(Error::Type(format!("unknown Nat operation {op}"))),
+                                }),
+                                (Val::Int(a), Val::Int(b)) => Val::Int(match op {
+                                    "+" => Int(a.0 + b.0),
+                                    "-" => Int(a.0 - b.0),
+                                    "*" => Int(a.0 * b.0),
+                                    "/" if b.is_zero() => Int::from(0),
+                                    "/" => Int(a.0.div_euclid(&b.0)),
+                                    "%" if b.is_zero() => a,
+                                    "%" => Int(a.0.rem_euclid(&b.0)),
+                                    _ => return Err(Error::Type(format!("unknown Int operation {op}"))),
+                                }),
+                                (Val::Rat(a), Val::Rat(b)) => Val::Rat(match op {
+                                    "+" => Rat(a.0 + b.0),
+                                    "-" => Rat(a.0 - b.0),
+                                    "*" => Rat(a.0 * b.0),
+                                    "/" if b.is_zero() => Rat::default(),
+                                    "/" => Rat(a.0 / b.0),
+                                    _ => return Err(Error::Type(format!("unknown Rat operation {op}"))),
+                                }),
+                                (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
+                                (a, b) => return Err(Error::Type(format!("cannot calculate {a:?} {op} {b:?}"))),
+                            }
+                        },
+                        _ => unreachable!("no operands to finish"),
+                    };
+                    values.push(value);
+                },
             }
         }
-        return Ok(if unknown {
-            Val::Unknown(None)
-        } else {
-            Val::Bool(!exists)
-        });
+        return Ok(operand(&mut values));
     }
 
     /// The fields of the structure whose constructor is `ctor`, in order.
@@ -2491,16 +2637,7 @@ impl<'a> Interpreter<'a> {
         return self.terms.get(fact).map(Vec::as_slice).unwrap_or(&[]);
     }
 
-    /// Evaluate a proposition to `Some(bool)` or `None` for unknown.
-    fn truth(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Option<bool>> {
-        return match self.eval(e, env, ctx)? {
-            Val::Bool(b) => Ok(Some(b)),
-            Val::Unknown(_) => Ok(None),
-            other => Err(Error::Type(format!("expected a proposition, got {other:?}"))),
-        };
-    }
-
-    fn unknown_pattern_bindings(pattern: &Pattern, bindings: &mut Env) {
+    fn unknown_pattern_bindings<'e>(pattern: &Pattern, bindings: &mut Env<'e>) {
         match pattern {
             Pattern::Any | Pattern::Nat { .. } | Pattern::Int { .. } | Pattern::Rat { .. } => { },
             Pattern::Bind { name } => bindings.push((name.clone(), Val::Unknown(None))),
@@ -2515,26 +2652,21 @@ impl<'a> Interpreter<'a> {
             },
         }
     }
-
-    #[inline(never)]
-    fn var(&self, name: &str, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        let v =
-            env
-                .iter()
-                .rev()
-                .find(|(n, _)| n == name)
-                .map(|(_, v)| v)
-                .ok_or_else(|| Error::Unbound(name.to_string()))?
-                .clone();
-        if let Val::Unknown(p) = &v {
-            return Ok(ctx.unknown(p));
-        }
-        return Ok(v);
-    }
 }
 
 fn is_unknown(v: &Val) -> bool {
     matches!(v, Val::Unknown(_))
+}
+
+struct Loop<'e> {
+    body: &'e Expr,
+    env: Rc<Env<'e>>,
+    kept: Vec<Val<'e>>,
+    node: &'e Expr,
+    started: bool,
+    unknown: bool,
+    values: std::vec::IntoIter<Val<'e>>,
+    var: &'e str,
 }
 
 /// One `#vector` the interpreter disagrees with (or could not run).
@@ -2563,6 +2695,10 @@ fn nat_arg<T: TryFrom<u128>>(fn_: &str, v: &Val) -> Result<T> {
     };
 }
 
+fn operand<'e>(values: &mut Vec<Val<'e>>) -> Val<'e> {
+    return values.pop().expect("an operand on the value stack");
+}
+
 fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
     return match v {
         Val::Ctor { ty, name, args } if ty == "Horei.Period" && args.len() == 1 => {
@@ -2580,36 +2716,44 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
+fn truth(v: &Val) -> Result<Option<bool>> {
+    return match v {
+        Val::Bool(b) => Ok(Some(*b)),
+        Val::Unknown(_) => Ok(None),
+        other => Err(Error::Type(format!("expected a proposition, got {other:?}"))),
+    };
+}
+
 /// Runtime value with provenance for unknowns.
 #[derive(Debug, Clone, PartialEq, Eq)]
-enum Val {
+enum Val<'e> {
     Bool(bool),
     /// A function value: parameters, body and the variables it captured.
     Closure {
-        params: Vec<String>,
-        body: Rc<Expr>,
-        env: Env,
+        params: &'e [String],
+        body: &'e Expr,
+        env: Rc<Env<'e>>,
     },
     Ctor {
         ty: String,
         name: String,
-        args: Vec<Val>,
+        args: Vec<Val<'e>>,
     },
     Date(Date),
     Int(Int),
-    List(Vec<Val>),
+    List(Vec<Val<'e>>),
     Nat(Nat),
     None,
     Rat(Rat),
     Record {
         ty: String,
-        fields: BTreeMap<String, Val>,
+        fields: BTreeMap<String, Val<'e>>,
     },
-    Some(Box<Val>),
+    Some(Box<Val<'e>>),
     Unknown(Option<InputPath>),
 }
 
-impl Val {
+impl<'e> Val<'e> {
     fn is_known(&self) -> bool {
         let mut unknowns = Vec::new();
         self.unknowns(&mut unknowns);
@@ -2644,13 +2788,34 @@ impl Val {
 
     /// Collect every unknown inside (for equality on partially known data).
     fn unknowns(&self, out: &mut Vec<Option<InputPath>>) {
-        match self {
-            Val::Unknown(p) => out.push(p.clone()),
-            Val::Some(x) => x.unknowns(out),
-            Val::List(xs) => xs.iter().for_each(|x| x.unknowns(out)),
-            Val::Ctor { args, .. } => args.iter().for_each(|x| x.unknowns(out)),
-            Val::Record { fields, .. } => fields.values().for_each(|x| x.unknowns(out)),
-            _ => { },
+        let mut pending = vec![self];
+        while let Some(v) = pending.pop() {
+            match v {
+                Val::Unknown(p) => out.push(p.clone()),
+                Val::Some(x) => pending.push(x),
+                Val::List(xs) | Val::Ctor { args: xs, .. } => pending.extend(xs.iter().rev()),
+                Val::Record { fields, .. } => pending.extend(fields.values().rev()),
+                _ => { },
+            }
         }
     }
+}
+
+enum Waiting {
+    Arm,
+    Body,
+    Target,
+}
+
+enum Work<'e> {
+    Apply(Vec<Val<'e>>),
+    Cases(Box<Cases<'e>>),
+    Eval(&'e Expr, Rc<Env<'e>>),
+    Finish(&'e Expr),
+    Loop(Box<Loop<'e>>),
+    Return {
+        partial: bool,
+        rest: Vec<Val<'e>>,
+    },
+    Then(&'e Expr, Rc<Env<'e>>),
 }
