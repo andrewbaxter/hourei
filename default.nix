@@ -6,6 +6,8 @@
 #   nix-build -A site-data       the explorer's data (fails on a citation with no element)
 #   nix-build -A checks          every check (-A checks.views for one)
 #   nix-build -A horei-site      / horei-agents: the programs
+#   nix-build -A lint            formatting and lint (nix/lint.sh), also the
+#                                pre-commit hook (.githooks) and a CI job
 #
 # To move a pin, change its revision and set its hash from
 # `nix-prefetch-url --unpack <url>` (or build once with an empty hash and
@@ -83,6 +85,8 @@ let
     horei-site generate --corpus ${corpus}/corpus.json --snapshots ${./snapshots} --out $out
   '';
 
+  lint = import ./nix/lint.nix { inherit pkgs; };
+
   checks = {
     lean = corpus;
     site = siteData;
@@ -111,11 +115,10 @@ let
         cargoClippyExtraArgs = "--all-targets -- --deny warnings";
       }
     );
-    fmt = craneLib.cargoFmt args;
   };
 in
 {
-  inherit corpus;
+  inherit corpus lint;
   site-data = siteData;
   horei-agents = agents;
   horei-site = site;
@@ -129,12 +132,16 @@ in
       pkgs.cargo
       pkgs.rustc
       pkgs.clippy
-      pkgs.rustfmt
       pkgs.python3
       pkgs.curl
       pkgs.jq
+      lint
     ];
     shellHook = ''
+      # Format and lint on commit (.githooks/pre-commit).
+      if git rev-parse --git-dir >/dev/null 2>&1; then
+        git config core.hooksPath .githooks
+      fi
       echo "lean: $(lean --version 2>/dev/null || echo unavailable)"
       echo "Lean project: ./lean (lake build)   Rust: cargo test   All: nix-build -A checks"
     '';
