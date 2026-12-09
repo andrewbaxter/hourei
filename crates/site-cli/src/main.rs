@@ -16,23 +16,32 @@ use {
 };
 
 //# genemichaels-norm-skip
+/// Generate the explorer's data from the corpus and the statute snapshots, and
+/// publish it.
 #[derive(Aargvark)]
 #[vark(break_help)]
 enum Cmd {
     Generate {
+        /// corpus.json written by `#export_corpus`. [default: lean/.lake/build/corpus.json]
         corpus: Option<PathBuf>,
+        /// Directory of e-Gov XML snapshots. [default: snapshots]
         snapshots: Option<PathBuf>,
         #[vark(flag = "--out")]
         out: PathBuf,
     },
     Publish {
+        /// The data directory `generate` wrote.
         #[vark(flag = "--data")]
         data: PathBuf,
+        /// `gs://<bucket>` or a directory. [env: HOREI_CONTENT]
         to: Option<String>,
+        /// What the data was generated from (the commit). [env: GITHUB_SHA] [default: ""]
         source: Option<String>,
+        /// Versions to keep, the new one included. [default: 10]
         keep: Option<usize>,
     },
     Latest {
+        /// `gs://<bucket>` or a directory. [env: HOREI_CONTENT]
         from: Option<String>,
     },
 }
