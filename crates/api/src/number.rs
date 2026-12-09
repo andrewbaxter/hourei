@@ -1,16 +1,33 @@
-use num_bigint::{BigInt, BigUint};
-use num_rational::BigRational;
-use num_traits::{Euclid, Zero};
-use serde::{de, Deserialize, Deserializer, Serialize, Serializer};
-use std::fmt;
-use std::ops::Deref;
-use std::str::FromStr;
+use {
+    num_bigint::{
+        BigInt,
+        BigUint,
+    },
+    num_rational::BigRational,
+    num_traits::{
+        Euclid,
+        Zero,
+    },
+    serde::{
+        Deserialize,
+        Deserializer,
+        Serialize,
+        Serializer,
+        de,
+    },
+    std::{
+        fmt,
+        ops::Deref,
+        str::FromStr,
+    },
+};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Nat(pub BigUint);
 
 impl Deref for Nat {
     type Target = BigUint;
+
     fn deref(&self) -> &Self::Target {
         &self.0
     }
@@ -24,20 +41,22 @@ impl fmt::Display for Nat {
 
 impl FromStr for Nat {
     type Err = <BigUint as FromStr>::Err;
+
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         s.parse().map(Self)
     }
 }
 
-macro_rules! nat_from {
-    ($($t:ty),* $(,)?) => {$(
-        impl From<$t> for Nat {
+macro_rules! nat_from{
+    ($($t: ty), * $(,) ?) => {
+        $(impl From <$t > for Nat {
             fn from(value: $t) -> Self {
                 Self(BigUint::from(value))
             }
-        }
-    )*};
+        }) *
+    };
 }
+
 nat_from!(u8, u16, u32, u64, u128, usize);
 
 impl Serialize for Nat {
@@ -45,26 +64,29 @@ impl Serialize for Nat {
         s.collect_str(self)
     }
 }
-
 struct NatVisitor;
+
 impl de::Visitor<'_> for NatVisitor {
     type Value = Nat;
+
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("a nonnegative decimal integer string")
     }
+
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Nat, E> {
         v.parse().map_err(E::custom)
     }
+
     fn visit_string<E: de::Error>(self, v: String) -> Result<Nat, E> {
         self.visit_str(&v)
     }
+
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Nat, E> {
         Ok(Nat::from(v))
     }
+
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Nat, E> {
-        u64::try_from(v)
-            .map(Nat::from)
-            .map_err(|_| E::custom("a natural number cannot be negative"))
+        u64::try_from(v).map(Nat::from).map_err(|_| E::custom("a natural number cannot be negative"))
     }
 }
 
@@ -79,6 +101,7 @@ pub struct Int(pub BigInt);
 
 impl Deref for Int {
     type Target = BigInt;
+
     fn deref(&self) -> &Self::Target {
         &self.0
     }
@@ -92,6 +115,7 @@ impl fmt::Display for Int {
 
 impl FromStr for Int {
     type Err = <BigInt as FromStr>::Err;
+
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         s.parse().map(Self)
     }
@@ -103,15 +127,16 @@ impl From<Nat> for Int {
     }
 }
 
-macro_rules! int_from {
-    ($($t:ty),* $(,)?) => {$(
-        impl From<$t> for Int {
+macro_rules! int_from{
+    ($($t: ty), * $(,) ?) => {
+        $(impl From <$t > for Int {
             fn from(value: $t) -> Self {
                 Self(BigInt::from(value))
             }
-        }
-    )*};
+        }) *
+    };
 }
+
 int_from!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize);
 
 impl Serialize for Int {
@@ -119,22 +144,27 @@ impl Serialize for Int {
         s.collect_str(self)
     }
 }
-
 struct IntVisitor;
+
 impl de::Visitor<'_> for IntVisitor {
     type Value = Int;
+
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("a decimal integer string")
     }
+
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Int, E> {
         v.parse().map_err(E::custom)
     }
+
     fn visit_string<E: de::Error>(self, v: String) -> Result<Int, E> {
         self.visit_str(&v)
     }
+
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Int, E> {
         Ok(Int::from(v))
     }
+
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Int, E> {
         Ok(Int::from(v))
     }
@@ -182,6 +212,7 @@ impl Rat {
 
 impl Deref for Rat {
     type Target = BigRational;
+
     fn deref(&self) -> &Self::Target {
         &self.0
     }
@@ -211,6 +242,7 @@ impl From<Int> for Rat {
 
 impl FromStr for Rat {
     type Err = String;
+
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         if let Some((n, d)) = s.split_once('/') {
             if d.contains('/') {
@@ -223,22 +255,16 @@ impl FromStr for Rat {
             }
             return Ok(Self::new(n, d));
         }
-        let (negative, unsigned) = s
-            .strip_prefix('-')
-            .map(|s| (true, s))
-            .unwrap_or((false, s.strip_prefix('+').unwrap_or(s)));
+        let (negative, unsigned) =
+            s.strip_prefix('-').map(|s| (true, s)).unwrap_or((false, s.strip_prefix('+').unwrap_or(s)));
         if let Some((whole, fraction)) = unsigned.split_once('.') {
-            if whole.is_empty() && fraction.is_empty()
-                || fraction.contains('.')
-                || !whole.bytes().all(|b| b.is_ascii_digit())
-                || !fraction.bytes().all(|b| b.is_ascii_digit())
-            {
+            if whole.is_empty() && fraction.is_empty() || fraction.contains('.') ||
+                !whole.bytes().all(|b| b.is_ascii_digit()) ||
+                !fraction.bytes().all(|b| b.is_ascii_digit()) {
                 return Err(format!("invalid exact decimal {s:?}"));
             }
             let digits = format!("{whole}{fraction}");
-            let numerator: Int = digits
-                .parse()
-                .map_err(|e| format!("invalid decimal: {e}"))?;
+            let numerator: Int = digits.parse().map_err(|e| format!("invalid decimal: {e}"))?;
             let numerator = if negative {
                 Int(-numerator.0)
             } else {
@@ -258,22 +284,27 @@ impl Serialize for Rat {
         s.collect_str(self)
     }
 }
-
 struct RatVisitor;
+
 impl de::Visitor<'_> for RatVisitor {
     type Value = Rat;
+
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("an exact integer, decimal, or numerator/denominator string")
     }
+
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Rat, E> {
         v.parse().map_err(E::custom)
     }
+
     fn visit_string<E: de::Error>(self, v: String) -> Result<Rat, E> {
         self.visit_str(&v)
     }
+
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Rat, E> {
         Ok(Rat::from(Int::from(v)))
     }
+
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Rat, E> {
         Ok(Rat::from(Int::from(v)))
     }
@@ -296,19 +327,10 @@ mod tests {
         assert_eq!(encoded, "\"184467440737095516160000000000000000000\"");
         assert_eq!(serde_json::from_str::<Nat>(&encoded).unwrap(), n);
         assert_eq!(serde_json::from_str::<Nat>("42").unwrap(), Nat::from(42u64));
-
-        for (text, canonical) in [
-            ("0.05", "1/20"),
-            ("-2.50", "-5/2"),
-            ("6/8", "3/4"),
-            ("17", "17"),
-        ] {
+        for (text, canonical) in [("0.05", "1/20"), ("-2.50", "-5/2"), ("6/8", "3/4"), ("17", "17")] {
             let r: Rat = text.parse().unwrap();
             assert_eq!(r.to_string(), canonical);
-            assert_eq!(
-                serde_json::from_str::<Rat>(&serde_json::to_string(&r).unwrap()).unwrap(),
-                r
-            );
+            assert_eq!(serde_json::from_str::<Rat>(&serde_json::to_string(&r).unwrap()).unwrap(), r);
         }
     }
 

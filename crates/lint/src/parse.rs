@@ -1,12 +1,11 @@
-//! Sentence structure of Japanese statutes, by the drafting conventions
-//! (法制執務): parentheticals, the clause frame of a provision sentence
-//! (subject, conditions, exclusions, manner, time, predicate), its modality,
-//! and the 及び/並びに/又は/若しくは coordination of phrases.
+//! Sentence structure of Japanese statutes, by the drafting conventions (法制執務):
+//! parentheticals, the clause frame of a provision sentence (subject, conditions,
+//! exclusions, manner, time, predicate), its modality, and the 及び/並びに/又は/若しくは
+//! coordination of phrases.
 //!
 //! The parser never guesses: what it cannot classify is kept as
 //! [`SegmentKind::Other`] and what is ambiguous is listed, so coverage can be
 //! measured and the encoder told what to decide.
-
 use serde::Serialize;
 
 /// Kanji (or ASCII/full-width) numeral → number: 一, 十, 二十一, 百三十八, 千.
@@ -14,17 +13,14 @@ pub fn number(s: &str) -> Option<u64> {
     if s.is_empty() {
         return None;
     }
-    if s.chars().all(|c| c.is_ascii_digit() || ('０'..='９').contains(&c)) {
-        let ascii: String = s
-            .chars()
-            .map(|c| {
-                if c.is_ascii_digit() {
-                    c
-                } else {
-                    char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap()
-                }
-            })
-            .collect();
+    if s.chars().all(|c| c.is_ascii_digit() || ('０' ..= '９').contains(&c)) {
+        let ascii: String = s.chars().map(|c| {
+            if c.is_ascii_digit() {
+                c
+            } else {
+                char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap()
+            }
+        }).collect();
         return ascii.parse().ok();
     }
     let mut total = 0;
@@ -59,7 +55,7 @@ pub fn number(s: &str) -> Option<u64> {
 }
 
 pub fn is_numeral(c: char) -> bool {
-    "〇零一二三四五六七八九十百千".contains(c) || c.is_ascii_digit() || ('０'..='９').contains(&c)
+    "〇零一二三四五六七八九十百千".contains(c) || c.is_ascii_digit() || ('０' ..= '９').contains(&c)
 }
 
 /// The いろは order of 号 subdivisions (イ, ロ, ハ…).
@@ -76,8 +72,8 @@ pub struct Stripped {
     pub parens: Vec<String>,
 }
 
-/// Removes top-level （…）, keeping their contents (nested ones included) in
-/// order. 「…」 quotations stay in place.
+/// Removes top-level （…）, keeping their contents (nested ones included) in order.
+/// 「…」 quotations stay in place.
 pub fn strip_parens(s: &str) -> Stripped {
     let mut outer = String::new();
     let mut parens = Vec::new();
@@ -90,7 +86,7 @@ pub fn strip_parens(s: &str) -> Stripped {
                     current.push(c);
                 }
                 depth += 1;
-            }
+            },
             '）' | ')' if depth > 0 => {
                 depth -= 1;
                 if depth == 0 {
@@ -98,12 +94,15 @@ pub fn strip_parens(s: &str) -> Stripped {
                 } else {
                     current.push(c);
                 }
-            }
+            },
             _ if depth > 0 => current.push(c),
             _ => outer.push(c),
         }
     }
-    Stripped { outer, parens }
+    Stripped {
+        outer,
+        parens,
+    }
 }
 
 /// Splits on `sep` outside 「」 quotations (parentheticals already removed).
@@ -120,7 +119,7 @@ pub fn split_top(s: &str, sep: &str) -> Vec<String> {
         } else if c == '」' {
             quote = quote.saturating_sub(1);
         } else if quote == 0 && rest.starts_with(sep) {
-            out.push(s[start..i].to_string());
+            out.push(s[start .. i].to_string());
             i += sep.len();
             start = i;
             continue;
@@ -135,8 +134,7 @@ pub fn split_top(s: &str, sep: &str) -> Vec<String> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum AmbiguityKind {
-    /// 「不確実な事項について断定的判断を提供し、又は…」: a leading modifier
-    /// before coordinated phrases.
+    /// 「不確実な事項について断定的判断を提供し、又は…」: a leading modifier before coordinated phrases.
     ModifierScope,
     /// 及び and 又は in one phrase without the 並びに/若しくは hierarchy.
     MixedConnectors,
@@ -182,12 +180,7 @@ impl Ambiguity {
     }
 
     pub fn describe(&self) -> String {
-        let readings: Vec<String> = self
-            .readings
-            .iter()
-            .enumerate()
-            .map(|(i, r)| format!("{i}) {r}"))
-            .collect();
+        let readings: Vec<String> = self.readings.iter().enumerate().map(|(i, r)| format!("{i}) {r}")).collect();
         let default = match (self.default, self.basis) {
             (Some(d), Basis::Convention) => format!("; by convention {d}"),
             (Some(d), Basis::Heuristic) => format!("; usually {d}"),
@@ -198,15 +191,16 @@ impl Ambiguity {
     }
 }
 
-/// The head noun of a phrase (「…譲渡をした個人」 → 個人): what follows its
-/// last particle or verb ending.
+/// The head noun of a phrase (「…譲渡をした個人」 → 個人): what follows its last particle or
+/// verb ending.
 fn head_noun(s: &str) -> &str {
-    let cut = s
-        .char_indices()
-        .filter(|(_, c)| "たるのいがをにでとしは、".contains(*c))
-        .map(|(i, c)| i + c.len_utf8())
-        .last()
-        .unwrap_or(0);
+    let cut =
+        s
+            .char_indices()
+            .filter(|(_, c)| "たるのいがをにでとしは、".contains(*c))
+            .map(|(i, c)| i + c.len_utf8())
+            .last()
+            .unwrap_or(0);
     &s[cut..]
 }
 
@@ -228,14 +222,13 @@ impl Coord {
     }
 }
 
-/// Larger connectors first: 並びに joins groups joined by 及び, 又は chooses
-/// between groups chosen by 若しくは. Between the and- and or-families the
-/// conventions fix no order; 又は is taken as the outer one and the mix is
-/// reported.
+/// Larger connectors first: 並びに joins groups joined by 及び, 又は chooses between
+/// groups chosen by 若しくは. Between the and- and or-families the conventions fix no
+/// order; 又は is taken as the outer one and the mix is reported.
 const CONNECTORS: [(&str, bool); 4] = [("並びに", true), ("又は", false), ("及び", true), ("若しくは", false)];
 
-/// Parses the coordination of a phrase (parentheticals removed), returning
-/// the tree and what is ambiguous about it.
+/// Parses the coordination of a phrase (parentheticals removed), returning the
+/// tree and what is ambiguous about it.
 pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
     let mut notes = Vec::new();
     let and = ["並びに", "及び"].into_iter().find(|c| s.contains(c));
@@ -245,13 +238,12 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
             let parts = split_top(s, c);
             format!("{c} joins 「{}」", parts.join("」 and 「"))
         };
-
         notes.push(Ambiguity {
             kind: AmbiguityKind::MixedConnectors,
             phrase: s.to_owned(),
             readings: vec![show(or), show(and)],
-            // The parser's guess was right only about a quarter of the time
-            // (agents/audit): ask, without steering.
+            // The parser's guess was right only about a quarter of the time (agents/audit):
+            // ask, without steering.
             default: None,
             basis: Basis::Open,
         });
@@ -260,10 +252,11 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
     if let Coord::All(parts) | Coord::Any(parts) = &tree {
         let texts: Vec<String> = parts.iter().map(|p| p.leaves().join("")).collect();
         let first = texts.first().cloned().unwrap_or_default();
-        let earliest = ["について", "に関して", "に関し", "に係る", "に対して", "に対し"]
-            .into_iter()
-            .filter_map(|m| first.find(m).map(|at| (at, std::cmp::Reverse(m.len()), m)))
-            .min();
+        let earliest =
+            ["について", "に関して", "に関し", "に係る", "に対して", "に対し"]
+                .into_iter()
+                .filter_map(|m| first.find(m).map(|at| (at, std::cmp::Reverse(m.len()), m)))
+                .min();
         if let Some((marker, at)) = earliest.map(|(at, _, m)| (m, at)) {
             {
                 let modifier = &first[..at + marker.len()];
@@ -282,6 +275,7 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
                 }
             }
         }
+
         // 「…譲渡をした個人又は法人」
         if texts.len() > 1 {
             let head = head_noun(&first);
@@ -336,10 +330,14 @@ pub fn coord(s: &str) -> (Coord, Vec<Ambiguity>) {
 fn coord_at(s: &str, level: usize) -> Coord {
     let s = s.trim_matches(|c| c == '、' || c == '，' || c == ' ' || c == '　');
     for (i, (connector, all)) in CONNECTORS.iter().enumerate().skip(level) {
-        // 「Aし、又はB」: a connector after a comma joins larger parts than
-        // the same connector without one, so split there first.
+        // 「Aし、又はB」: a connector after a comma joins larger parts than the same connector
+        // without one, so split there first.
         let with_comma = split_top(s, &format!("、{connector}"));
-        let parts = if with_comma.len() >= 2 { with_comma } else { split_top(s, connector) };
+        let parts = if with_comma.len() >= 2 {
+            with_comma
+        } else {
+            split_top(s, connector)
+        };
         if parts.len() < 2 {
             continue;
         }
@@ -359,7 +357,11 @@ fn coord_at(s: &str, level: usize) -> Coord {
                 }
             }
         }
-        return if *all { Coord::All(items) } else { Coord::Any(items) };
+        return if *all {
+            Coord::All(items)
+        } else {
+            Coord::Any(items)
+        };
     }
     Coord::Leaf(s.to_string())
 }
@@ -452,32 +454,103 @@ fn modality(predicate: &str) -> Option<Modality> {
         Modality::NoEffect
     } else if ends(&["を要しない"]) {
         Modality::Exemption
-    } else if ends(&["責任を負う", "責任を負わない", "義務を負う", "義務を負わない", "責めに任じない", "責めに任ずる", "責に任ずる", "責めを負う", "責任を免れる", "責を免れる"]) {
+    } else if ends(
+        &["責任を負う", "責任を負わない", "義務を負う", "義務を負わない", "責めに任じない", "責めに任ずる", "責に任ずる", "責めを負う", "責任を免れる", "責を免れる"],
+    ) {
         Modality::Liability
     } else if ends(&["足りる"]) {
         Modality::Sufficiency
     } else if ends(&["を妨げない", "妨げるものではない", "影響されることはない", "変更されることはない"]) {
         Modality::Saving
-    } else if ends(&["権利を有する", "権利を有しない", "権利義務を有する", "代表権を有しない", "権限を有する", "権限を有しない", "議決権を有する", "議決権を有しない", "受ける権利を有する"]) {
+    } else if ends(
+        &["権利を有する", "権利を有しない", "権利義務を有する", "代表権を有しない", "権限を有する", "権限を有しない", "議決権を有する", "議決権を有しない", "受ける権利を有する"],
+    ) {
         Modality::Entitlement
-    } else if ends(&[
-        "効力を生ずる", "効力を生じる", "効力を有する", "効力を有しない", "効力を妨げられない", "消滅する", "満了する", "終了する",
-        "解散する", "解散しない", "承継する", "職を失う", "完成しない", "帰属する", "移転する", "失効する",
-        "成立する", "成立しない", "となる", "を取得する", "取得しない", "脱退する", "無効とする", "取り消すことができる", "生ずる", "存在する", "回復する",
-    ]) {
+    } else if ends(
+        &[
+            "効力を生ずる",
+            "効力を生じる",
+            "効力を有する",
+            "効力を有しない",
+            "効力を妨げられない",
+            "消滅する",
+            "満了する",
+            "終了する",
+            "解散する",
+            "解散しない",
+            "承継する",
+            "職を失う",
+            "完成しない",
+            "帰属する",
+            "移転する",
+            "失効する",
+            "成立する",
+            "成立しない",
+            "となる",
+            "を取得する",
+            "取得しない",
+            "脱退する",
+            "無効とする",
+            "取り消すことができる",
+            "生ずる",
+            "存在する",
+            "回復する",
+        ],
+    ) {
         Modality::Effect
     } else if ends(&["罰する"]) {
         Modality::Penalty
     } else if ends(&["準ずる", "例による"]) {
         Modality::Application
-    } else if ends(&[
-        "とする", "ものとする", "による", "に限る", "を含む", "を除く", "同じ", "同様とする", "同様である",
-        "に従う", "算入しない", "算入する", "計算する", "切り捨てる", "通算する", "これを定める", "置く",
-        "任命する", "選任する", "充てる", "決定する", "総理する", "属する", "専属する", "ことがない",
-        "行う", "掲示する", "公示する", "公告する", "確定する", "起算する", "控除する", "代表する", "招集する",
-        "組織する", "掌理する", "つかさどる", "指揮監督する", "決する", "定める", "充当する", "始める", "及ぶ", "してする",
-        "制定する",
-    ]) {
+    } else if ends(
+        &[
+            "とする",
+            "ものとする",
+            "による",
+            "に限る",
+            "を含む",
+            "を除く",
+            "同じ",
+            "同様とする",
+            "同様である",
+            "に従う",
+            "算入しない",
+            "算入する",
+            "計算する",
+            "切り捨てる",
+            "通算する",
+            "これを定める",
+            "置く",
+            "任命する",
+            "選任する",
+            "充てる",
+            "決定する",
+            "総理する",
+            "属する",
+            "専属する",
+            "ことがない",
+            "行う",
+            "掲示する",
+            "公示する",
+            "公告する",
+            "確定する",
+            "起算する",
+            "控除する",
+            "代表する",
+            "招集する",
+            "組織する",
+            "掌理する",
+            "つかさどる",
+            "指揮監督する",
+            "決する",
+            "定める",
+            "充当する",
+            "始める",
+            "及ぶ",
+            "してする",
+            "制定する",
+        ],
+    ) {
         Modality::Stipulation
     } else {
         return None;
@@ -540,9 +613,16 @@ pub enum Time {
     InAdvance,
     Always,
     /// 「（from から）n unit 以内に」
-    Within { from: Option<String>, n: u64, unit: String },
+    Within {
+        from: Option<String>,
+        n: u64,
+        unit: String,
+    },
     /// 「n unit を経過」: the period has passed (the day after its last day)
-    Elapsed { n: u64, unit: String },
+    Elapsed {
+        n: u64,
+        unit: String,
+    },
     /// 「〜前に」
     Before(String),
     /// 「〜までに」
@@ -553,7 +633,9 @@ pub enum Time {
 #[serde(rename_all = "camelCase")]
 pub enum ParenKind {
     /// 以下「X」という / 「X」という
-    Definition { term: String },
+    Definition {
+        term: String,
+    },
     /// 〜を除く
     Exclusion,
     /// 〜を含む
@@ -591,8 +673,8 @@ pub struct Phrase {
     pub ambiguities: Vec<Ambiguity>,
 }
 
-/// What each 「（…を除く。）」「（…に限る。）」「（…を含む。）」 in `text`
-/// narrows: by convention the words right before it.
+/// What each 「（…を除く。）」「（…に限る。）」「（…を含む。）」 in `text` narrows: by convention the
+/// words right before it.
 fn paren_attachments(text: &str) -> Vec<Ambiguity> {
     let chars: Vec<char> = text.chars().collect();
     let mut out = Vec::new();
@@ -605,22 +687,23 @@ fn paren_attachments(text: &str) -> Vec<Ambiguity> {
                     open = i;
                 }
                 depth += 1;
-            }
+            },
             '）' if depth > 0 => {
                 depth -= 1;
                 if depth > 0 {
                     continue;
                 }
-                let inner: String = chars[open + 1..i].iter().collect();
+                let inner: String = chars[open + 1 .. i].iter().collect();
                 let t = inner.trim_end_matches('。');
                 if !(t.ends_with("を除く") || t.ends_with("に限る") || t.ends_with("を含む")) {
                     continue;
                 }
-                // The noun phrase right before: back to a comma, without a
-                // leading connector.
+
+                // The noun phrase right before: back to a comma, without a leading connector.
                 let before: String = strip_parens(&chars[..open].iter().collect::<String>()).outer;
-                // 「Aし、又はBする行為（…を除く。）」: the phrase is the whole
-                // coordination, so go back over commas followed by a connector.
+
+                // 「Aし、又はBする行為（…を除く。）」: the phrase is the whole coordination, so go back over
+                // commas followed by a connector.
                 let connectors = ["又は", "若しくは", "及び", "並びに", "かつ"];
                 let pieces: Vec<&str> = before.split('、').collect();
                 let mut k = pieces.len().saturating_sub(1);
@@ -636,10 +719,8 @@ fn paren_attachments(text: &str) -> Vec<Ambiguity> {
                 if words.is_empty() {
                     continue;
                 }
-                let readings = vec![
-                    format!("narrows 「{words}」 (the words right before it)"),
-                    "limits the whole rule".into(),
-                ];
+                let readings =
+                    vec![format!("narrows 「{words}」 (the words right before it)"), "limits the whole rule".into()];
                 out.push(Ambiguity {
                     kind: AmbiguityKind::ParenAttachment,
                     phrase: format!("（{inner}）"),
@@ -647,8 +728,8 @@ fn paren_attachments(text: &str) -> Vec<Ambiguity> {
                     default: Some(0),
                     basis: Basis::Heuristic,
                 });
-            }
-            _ => {}
+            },
+            _ => { },
         }
     }
     out
@@ -657,9 +738,7 @@ fn paren_attachments(text: &str) -> Vec<Ambiguity> {
 pub fn paren_kind(p: &str) -> ParenKind {
     if let Some(end) = p.rfind("」という") {
         if let Some(start) = p[..end].rfind('「') {
-            return ParenKind::Definition {
-                term: p[start + '「'.len_utf8()..end].to_string(),
-            };
+            return ParenKind::Definition { term: p[start + '「'.len_utf8() .. end].to_string() };
         }
     }
     let p = p.trim_end_matches('。');
@@ -674,20 +753,8 @@ pub fn paren_kind(p: &str) -> ParenKind {
     }
 }
 
-const CONDITION_ENDS: [&str; 12] = [
-    "場合において",
-    "場合には",
-    "場合は",
-    "ときは",
-    "とき",
-    "においては",
-    "に当たつては",
-    "に当たっては",
-    "にあつては",
-    "にあっては",
-    "については",
-    "ては",
-];
+const CONDITION_ENDS: [&str; 12] =
+    ["場合において", "場合には", "場合は", "ときは", "とき", "においては", "に当たつては", "に当たっては", "にあつては", "にあっては", "については", "ては"];
 
 fn segment_kind(seg: &str, have_subject: bool) -> SegmentKind {
     let ends = |xs: &[&str]| xs.iter().any(|x| seg.ends_with(x));
@@ -727,7 +794,10 @@ fn segment_kind(seg: &str, have_subject: bool) -> SegmentKind {
 /// Time expressions in `s` (parentheticals removed).
 pub fn times(s: &str) -> Vec<Time> {
     let mut out = Vec::new();
-    for (word, t) in [
+    for (
+        word,
+        t,
+    ) in [
         ("遅滞なく", Time::WithoutDelay),
         ("速やかに", Time::Promptly),
         ("直ちに", Time::Immediately),
@@ -744,7 +814,7 @@ pub fn times(s: &str) -> Vec<Time> {
             let pattern: Vec<char> = format!("{unit}{suffix}").chars().collect();
             let mut i = 0;
             while i + pattern.len() <= chars.len() {
-                if chars[i..i + pattern.len()] != pattern[..] {
+                if chars[i .. i + pattern.len()] != pattern[..] {
                     i += 1;
                     continue;
                 }
@@ -752,27 +822,29 @@ pub fn times(s: &str) -> Vec<Time> {
                 while j > 0 && is_numeral(chars[j - 1]) {
                     j -= 1;
                 }
+
                 // 「三月」: 月 after a numeral is months; 「この月」 is not.
                 if j < i {
-                    let n = number(&chars[j..i].iter().collect::<String>());
+                    let n = number(&chars[j .. i].iter().collect::<String>());
                     if let Some(n) = n {
                         let unit = unit.to_string();
                         if suffix == "以内" {
                             let before: String = chars[..j].iter().collect();
-                            let from = before
-                                .rfind("から")
-                                .map(|k| {
-                                    let head = &before[..k];
-                                    let start = head
-                                        .rfind(['、', '。'])
-                                        .map(|x| x + '、'.len_utf8())
-                                        .unwrap_or(0);
-                                    head[start..].to_string()
-                                })
-                                .filter(|f| !f.is_empty());
-                            out.push(Time::Within { from, n, unit });
+                            let from = before.rfind("から").map(|k| {
+                                let head = &before[..k];
+                                let start = head.rfind(['、', '。']).map(|x| x + '、'.len_utf8()).unwrap_or(0);
+                                head[start..].to_string()
+                            }).filter(|f| !f.is_empty());
+                            out.push(Time::Within {
+                                from,
+                                n,
+                                unit,
+                            });
                         } else {
-                            out.push(Time::Elapsed { n, unit });
+                            out.push(Time::Elapsed {
+                                n,
+                                unit,
+                            });
                         }
                     }
                 }
@@ -787,7 +859,11 @@ pub fn times(s: &str) -> Vec<Time> {
             let start = head.rfind('、').map(|x| x + '、'.len_utf8()).unwrap_or(0);
             let what = head[start..].to_string();
             if !what.is_empty() && !what.ends_with("以内") {
-                out.push(if by { Time::By(what) } else { Time::Before(what) });
+                out.push(if by {
+                    Time::By(what)
+                } else {
+                    Time::Before(what)
+                });
             }
             rest = &rest[at + marker.len()..];
         }
@@ -806,22 +882,22 @@ fn parse_one(text: &str, role: Role) -> Sentence {
         }
     }
     let raw = split_top(&outer, "、");
+
     // A clause continued by a connector belongs to the clause before it.
     let mut parts: Vec<String> = Vec::new();
     for p in raw {
-        let continues = ["又は", "若しくは", "及び", "並びに", "かつ"]
-            .iter()
-            .any(|c| p.starts_with(c));
+        let continues = ["又は", "若しくは", "及び", "並びに", "かつ"].iter().any(|c| p.starts_with(c));
         match parts.last_mut() {
             Some(last) if continues => {
                 last.push('、');
                 last.push_str(&p);
-            }
+            },
             _ => parts.push(p),
         }
     }
-    // Clauses ending in a verb's continuative form (「…し、」「…り、」) before
-    // the last are part of the predicate unless they end a known frame.
+
+    // Clauses ending in a verb's continuative form (「…し、」「…り、」) before the last are
+    // part of the predicate unless they end a known frame.
     let predicate = parts.pop().unwrap_or_default();
     let mut segments = Vec::new();
     let mut subject = None;
@@ -833,10 +909,14 @@ fn parse_one(text: &str, role: Role) -> Sentence {
             subject = Some(tree);
             ambiguities.extend(notes);
         }
-        segments.push(Segment { kind, text: p });
+        segments.push(Segment {
+            kind,
+            text: p,
+        });
     }
-    // A subject can also open the predicate clause: 「Xは、…」 was split
-    // above; 「Xは…しなければならない」 without a comma is left in it.
+
+    // A subject can also open the predicate clause: 「Xは、…」 was split above;
+    // 「Xは…しなければならない」 without a comma is left in it.
     let modality = modality(&predicate);
     let (_, notes) = coord(&predicate);
     ambiguities.extend(notes);
@@ -848,10 +928,8 @@ fn parse_one(text: &str, role: Role) -> Sentence {
     let duty = matches!(modality, Some(Modality::Duty | Modality::Effort));
     let act = matches!(modality, Some(Modality::Prohibition | Modality::Inability));
     for s in &segments {
-        if s.kind == SegmentKind::Condition
-            && (duty || act)
-            && ["に関し", "に関して", "について"].iter().any(|e| s.text.ends_with(e))
-        {
+        if s.kind == SegmentKind::Condition && (duty || act) &&
+            ["に関し", "に関して", "について"].iter().any(|e| s.text.ends_with(e)) {
             ambiguities.push(Ambiguity {
                 kind: AmbiguityKind::ConditionOrScope,
                 phrase: s.text.clone(),
@@ -859,7 +937,11 @@ fn parse_one(text: &str, role: Role) -> Sentence {
                     "says what the rule concerns; not a condition for it to apply".into(),
                     "a condition: the rule applies only to conduct in that connection".into(),
                 ],
-                default: Some(if duty { 0 } else { 1 }),
+                default: Some(if duty {
+                    0
+                } else {
+                    1
+                }),
                 basis: Basis::Heuristic,
             });
         }
@@ -883,14 +965,10 @@ fn parse_one(text: &str, role: Role) -> Sentence {
         role,
         text: text.to_string(),
         times: times(&stripped.outer),
-        parens: stripped
-            .parens
-            .iter()
-            .map(|p| Paren {
-                kind: paren_kind(p),
-                text: p.clone(),
-            })
-            .collect(),
+        parens: stripped.parens.iter().map(|p| Paren {
+            kind: paren_kind(p),
+            text: p.clone(),
+        }).collect(),
         segments,
         predicate,
         modality,
@@ -903,6 +981,7 @@ fn parse_one(text: &str, role: Role) -> Sentence {
 /// sentences: the main one, a proviso (ただし), a latter part (この場合において).
 pub fn sentences(text: &str) -> Vec<Sentence> {
     let stripped = strip_parens(text);
+
     // Split the original at the 。 that are outside parentheses.
     let mut out = Vec::new();
     let mut depth = 0usize;
@@ -915,31 +994,29 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
             '「' => quote += 1,
             '」' => quote = quote.saturating_sub(1),
             '。' if depth == 0 && quote == 0 => {
-                let s = &text[start..i + c.len_utf8()];
+                let s = &text[start .. i + c.len_utf8()];
                 if !s.trim().is_empty() {
                     out.push(s.trim().to_string());
                 }
                 start = i + c.len_utf8();
-            }
-            _ => {}
+            },
+            _ => { },
         }
     }
     if !text[start..].trim().is_empty() {
         out.push(text[start..].trim().to_string());
     }
     let _ = stripped;
-    out.iter()
-        .map(|s| {
-            let role = if s.starts_with("ただし") {
-                Role::Proviso
-            } else if s.starts_with("この場合において") {
-                Role::Latter
-            } else {
-                Role::Main
-            };
-            parse_one(s, role)
-        })
-        .collect()
+    out.iter().map(|s| {
+        let role = if s.starts_with("ただし") {
+            Role::Proviso
+        } else if s.starts_with("この場合において") {
+            Role::Latter
+        } else {
+            Role::Main
+        };
+        parse_one(s, role)
+    }).collect()
 }
 
 /// Parses an item's text: columns (separated by whitespace in the XML) as
@@ -947,28 +1024,19 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
 pub fn phrase(text: &str) -> Phrase {
     let stripped = strip_parens(text);
     let mut ambiguities = Vec::new();
-    let columns = stripped
-        .outer
-        .split(|c: char| c.is_whitespace())
-        .filter(|c| !c.is_empty())
-        .map(|c| {
-            let (tree, notes) = coord(c);
-            ambiguities.extend(notes);
-            tree
-        })
-        .collect();
+    let columns = stripped.outer.split(|c: char| c.is_whitespace()).filter(|c| !c.is_empty()).map(|c| {
+        let (tree, notes) = coord(c);
+        ambiguities.extend(notes);
+        tree
+    }).collect();
     ambiguities.extend(paren_attachments(text));
     Phrase {
         columns,
         times: times(&stripped.outer),
-        parens: stripped
-            .parens
-            .iter()
-            .map(|p| Paren {
-                kind: paren_kind(p),
-                text: p.clone(),
-            })
-            .collect(),
+        parens: stripped.parens.iter().map(|p| Paren {
+            kind: paren_kind(p),
+            text: p.clone(),
+        }).collect(),
         ambiguities,
     }
 }
@@ -993,17 +1061,15 @@ mod tests {
     fn parentheticals_and_definitions() {
         let s = strip_parens("前条の登録を受けようとする者（次条第二項において「登録申請者」という。）は、提出しなければならない。");
         assert_eq!(s.outer, "前条の登録を受けようとする者は、提出しなければならない。");
-        assert_eq!(
-            paren_kind(&s.parens[0]),
-            ParenKind::Definition {
-                term: "登録申請者".into()
-            }
-        );
+        assert_eq!(paren_kind(&s.parens[0]), ParenKind::Definition { term: "登録申請者".into() });
     }
 
     #[test]
     fn duty_frame() {
-        let s = &sentences("電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない。")[0];
+        let s =
+            &sentences(
+                "電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない。",
+            )[0];
         assert_eq!(s.modality, Some(Modality::Duty));
         assert_eq!(s.subject, Some(Coord::Leaf("電子決済等代行業者".into())));
         let kinds: Vec<SegmentKind> = s.segments.iter().map(|x| x.kind).collect();
@@ -1027,13 +1093,7 @@ mod tests {
     #[test]
     fn two_obligors() {
         let s = &sentences("銀行及び電子決済等代行業者は、前項の契約を締結したときは、遅滞なく、公表しなければならない。")[0];
-        assert_eq!(
-            s.subject,
-            Some(Coord::All(vec![
-                Coord::Leaf("銀行".into()),
-                Coord::Leaf("電子決済等代行業者".into())
-            ]))
-        );
+        assert_eq!(s.subject, Some(Coord::All(vec![Coord::Leaf("銀行".into()), Coord::Leaf("電子決済等代行業者".into())])));
         assert!(s.times.contains(&Time::WithoutDelay));
     }
 
@@ -1048,22 +1108,14 @@ mod tests {
     #[test]
     fn coordination_levels() {
         let (c, notes) = coord("商号、名称又は氏名");
-        assert_eq!(
-            c,
-            Coord::Any(vec![
-                Coord::Leaf("商号".into()),
-                Coord::Leaf("名称".into()),
-                Coord::Leaf("氏名".into())
-            ])
-        );
+        assert_eq!(c, Coord::Any(vec![Coord::Leaf("商号".into()), Coord::Leaf("名称".into()), Coord::Leaf("氏名".into())]));
         assert!(notes.is_empty());
         let (c, _) = coord("A及びB並びにC");
         assert_eq!(
             c,
-            Coord::All(vec![
-                Coord::All(vec![Coord::Leaf("A".into()), Coord::Leaf("B".into())]),
-                Coord::Leaf("C".into())
-            ])
+            Coord::All(
+                vec![Coord::All(vec![Coord::Leaf("A".into()), Coord::Leaf("B".into())]), Coord::Leaf("C".into())]
+            )
         );
     }
 

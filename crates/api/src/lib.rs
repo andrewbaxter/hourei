@@ -1,31 +1,39 @@
 //! Serde mirror of `lean/Horei/{Source,IR,Vectors,Export}.lean`.
 //!
-//! The JSON shapes are those produced by Lean's derived `ToJson`: structures
-//! are objects, enumeration constructors without arguments are strings, and
-//! constructors with arguments are `{"ctorName": {"field": ...}}`. Changing a
-//! Lean type without changing this file breaks `horei check-vectors`, which is
-//! the point.
-
-use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+//! The JSON shapes are those produced by Lean's derived `ToJson`: structures are
+//! objects, enumeration constructors without arguments are strings, and
+//! constructors with arguments are `{"ctorName": {"field": ...}}`. Changing a Lean
+//! type without changing this file breaks `horei check-vectors`, which is the
+//! point.
+use {
+    serde::{
+        Deserialize,
+        Serialize,
+    },
+    std::collections::BTreeMap,
+};
 
 mod number;
-pub use number::{Int, Nat, Rat};
+
+pub use number::{
+    Int,
+    Nat,
+    Rat,
+};
 
 /// The version of the export format (IR included) this crate reads; Lean's
 /// `Horei.IR.version` writes it. Bump both together whenever the export gains
 /// something an older reader cannot handle (a new expression, pattern or type
 /// form, a new required field). A reader refuses a newer export with
-/// [`ExportError::Version`] instead of misreading it; older exports stay
-/// readable.
+/// [`ExportError::Version`] instead of misreading it; older exports stay readable.
 pub const IR_VERSION: u32 = 2;
 
-/// The version of the explorer's data format besides the export: the law
-/// trees, indexes and views `horei-site generate` writes. Bump it whenever
-/// that output changes in a way an older explorer cannot render (a field it
-/// needs renamed or removed, a different file layout); additions an older
-/// explorer ignores need no bump. Published content records it, and the site
-/// refuses a newer one, as with [`IR_VERSION`].
+/// The version of the explorer's data format besides the export: the law trees,
+/// indexes and views `horei-site generate` writes. Bump it whenever that output
+/// changes in a way an older explorer cannot render (a field it needs renamed or
+/// removed, a different file layout); additions an older explorer ignores need no
+/// bump. Published content records it, and the site refuses a newer one, as with
+/// [`IR_VERSION`].
 pub const SITE_VERSION: u32 = 1;
 
 /// Exports written before the version was recorded.
@@ -37,12 +45,16 @@ fn first_ir_version() -> u32 {
 #[derive(Debug, thiserror::Error)]
 pub enum ExportError {
     #[error("not a corpus export of this format: {0}")]
-    Json(#[from] serde_json::Error),
-    #[error(
-        "the corpus uses IR version {found}, but this program reads up to version {supported}; \
-         it must be rebuilt against the hourei that wrote the corpus"
-    )]
-    Version { found: u32, supported: u32 },
+    Json(
+        #[from]
+        serde_json::Error,
+    ),
+    #[error("the corpus uses IR version {found}, but this program reads up to version {supported}; \
+         it must be rebuilt against the hourei that wrote the corpus")]
+    Version {
+        found: u32,
+        supported: u32,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -85,12 +97,7 @@ impl Provision {
     /// The `"52_61_5/1/1/3"` form used as an anchor everywhere.
     pub fn path(&self) -> String {
         let mut s = self.article.clone();
-        for n in self
-            .paragraph
-            .iter()
-            .chain(self.item.iter())
-            .chain(self.subitems.iter())
-        {
+        for n in self.paragraph.iter().chain(self.item.iter()).chain(self.subitems.iter()) {
             s.push('/');
             s.push_str(&n.to_string());
         }
@@ -104,8 +111,8 @@ pub enum TermStatus {
     Defined,
     OpenTextured,
     Delegated,
-    /// A term the using instrument borrows; declared in the module of the
-    /// instrument that governs it, over an input, until that one is encoded.
+    /// A term the using instrument borrows; declared in the module of the instrument
+    /// that governs it, over an input, until that one is encoded.
     External,
 }
 
@@ -174,12 +181,8 @@ impl Ty {
                 .and_then(|i| args.get(i))
                 .cloned()
                 .unwrap_or_else(|| self.clone()),
-            Ty::Option { elem } => Ty::Option {
-                elem: Box::new(elem.subst(params, args)),
-            },
-            Ty::List { elem } => Ty::List {
-                elem: Box::new(elem.subst(params, args)),
-            },
+            Ty::Option { elem } => Ty::Option { elem: Box::new(elem.subst(params, args)) },
+            Ty::List { elem } => Ty::List { elem: Box::new(elem.subst(params, args)) },
             Ty::Named { name, args: inner } => Ty::Named {
                 name: name.clone(),
                 args: inner.iter().map(|t| t.subst(params, args)).collect(),
@@ -425,8 +428,7 @@ pub struct Ctor {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Decl {
-    /// `params` are the type parameters that field types refer to as
-    /// [`Ty::Var`].
+    /// `params` are the type parameters that field types refer to as [`Ty::Var`].
     Structure {
         fields: Vec<Field>,
         #[serde(default)]
@@ -490,11 +492,11 @@ pub struct FailedTest {
     pub reason: String,
 }
 
-/// The law with some change sets applied, stored as differences from the
-/// base: an enacted amendment from its 施行日, a bill, or bills together.
-/// Declarations keep the names they have in the base, so a declaration (and a
-/// fact asked about it) is the same one in every view. Lean elaborated every
-/// view; [`Export::view`] turns one into an ordinary corpus.
+/// The law with some change sets applied, stored as differences from the base: an
+/// enacted amendment from its 施行日, a bill, or bills together. Declarations keep
+/// the names they have in the base, so a declaration (and a fact asked about it)
+/// is the same one in every view. Lean elaborated every view; [`Export::view`]
+/// turns one into an ordinary corpus.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
     pub id: String,
@@ -513,8 +515,8 @@ pub struct View {
     /// Every instrument at the revision this view has it.
     #[serde(default)]
     pub instruments: Vec<Instrument>,
-    /// Declarations that differ from the base: replaced, added, or rebuilt
-    /// because something they use changed.
+    /// Declarations that differ from the base: replaced, added, or rebuilt because
+    /// something they use changed.
     #[serde(default)]
     pub decls: Vec<DeclExport>,
     /// Base declarations that are not part of this view.
@@ -584,14 +586,14 @@ impl Default for Export {
 }
 
 impl Export {
-    /// Read an export, refusing one written in a newer format than this
-    /// program knows.
+    /// Read an export, refusing one written in a newer format than this program knows.
     pub fn from_json(s: &str) -> Result<Self, ExportError> {
         #[derive(Deserialize)]
         struct Version {
             #[serde(rename = "irVersion", default = "first_ir_version")]
             ir_version: u32,
         }
+
         // The version first: a newer export may not parse as this format.
         let Version { ir_version } = serde_json::from_str(s)?;
         if ir_version > IR_VERSION {
@@ -612,10 +614,11 @@ impl Export {
         self.decls.iter().map(|d| (d.name.as_str(), d)).collect()
     }
 
-    /// The view in force on `date` (`YYYY-MM-DD`): the latest dated amendment
-    /// that had taken effect. `None` is the base, the law as first encoded.
+    /// The view in force on `date` (`YYYY-MM-DD`): the latest dated amendment that had
+    /// taken effect. `None` is the base, the law as first encoded.
     pub fn in_force(&self, date: &str) -> Option<&View> {
-        self.views
+        self
+            .views
             .iter()
             .filter(|v| v.date.as_deref().is_some_and(|d| d <= date))
             .max_by(|a, b| a.date.cmp(&b.date))
@@ -623,9 +626,7 @@ impl Export {
 
     /// Bills: pending change sets, not combinations of them.
     pub fn bills(&self) -> impl Iterator<Item = &View> {
-        self.views
-            .iter()
-            .filter(|v| v.is_pending() && v.combines.is_empty())
+        self.views.iter().filter(|v| v.is_pending() && v.combines.is_empty())
     }
 
     /// The view of the given bills applied together to enacted law.
@@ -648,42 +649,41 @@ impl Export {
                 if let Some(v) = self.views.iter().find(|v| same(&v.combines)) {
                     return Selection::View(v);
                 }
+
                 // A conflict among some of the bills rules out any larger choice.
-                let clash = self
-                    .conflicts
-                    .iter()
-                    .filter(|c| c.members.iter().all(|m| want.contains(&m.as_str())))
-                    .min_by_key(|c| c.members.len());
+                let clash =
+                    self
+                        .conflicts
+                        .iter()
+                        .filter(|c| c.members.iter().all(|m| want.contains(&m.as_str())))
+                        .min_by_key(|c| c.members.len());
                 match clash {
                     Some(c) => Selection::Conflict(c),
                     None => Selection::NotBuilt,
                 }
-            }
+            },
         }
     }
 
     /// The corpus as view `id` has it: an ordinary corpus, with the view's
-    /// declarations in place of the base's and every citation at the view's
-    /// revision of its instrument.
+    /// declarations in place of the base's and every citation at the view's revision
+    /// of its instrument.
     pub fn view(&self, id: &str) -> Option<Export> {
         let view = self.views.iter().find(|v| v.id == id)?;
-        let mut decls: BTreeMap<&str, DeclExport> = self
-            .decls
-            .iter()
-            .filter(|d| !view.removed.contains(&d.name))
-            .map(|d| (d.name.as_str(), d.clone()))
-            .collect();
+        let mut decls: BTreeMap<&str, DeclExport> =
+            self
+                .decls
+                .iter()
+                .filter(|d| !view.removed.contains(&d.name))
+                .map(|d| (d.name.as_str(), d.clone()))
+                .collect();
         for d in &view.decls {
             decls.insert(d.name.as_str(), d.clone());
         }
         let mut decls: Vec<DeclExport> = decls.into_values().collect();
         for d in &mut decls {
             if let Some(p) = &mut d.provision {
-                if let Some(i) = view
-                    .instruments
-                    .iter()
-                    .find(|i| i.law_id == p.instrument.law_id)
-                {
+                if let Some(i) = view.instruments.iter().find(|i| i.law_id == p.instrument.law_id) {
                     p.instrument = i.clone();
                 }
             }
@@ -718,7 +718,7 @@ pub fn days_in_month(year: u64, month: u64) -> u64 {
         2 if is_leap_year(year) => 29,
         2 => 28,
         4 | 6 | 9 | 11 => 30,
-        1..=12 => 31,
+        1 ..= 12 => 31,
         _ => 0,
     }
 }
@@ -735,12 +735,14 @@ impl Date {
     pub fn key(self) -> u64 {
         self.year * 10000 + self.month * 100 + self.day
     }
+
     /// `Horei.Date.ordinal`
     pub fn ordinal(self) -> u128 {
         let y = self.year.saturating_sub(1) as u128;
         let days_before_year = y * 365 + y / 4 - y / 100 + y / 400;
         days_before_year + days_before_month(self.year, self.month) + self.day as u128
     }
+
     /// `Horei.Date.ofOrdinal`
     pub fn from_ordinal(n: u128) -> Date {
         let days = n.saturating_sub(1);
@@ -753,28 +755,29 @@ impl Date {
         let c1 = (r / 365).min(3);
         let day_of_year = r - c1 * 365;
         let year = (400 * c400 + 100 * c100 + 4 * c4 + c1 + 1) as u64;
-        let month = (2..=12)
-            .filter(|&m| days_before_month(year, m) <= day_of_year)
-            .count() as u64
-            + 1;
+        let month = (2 ..= 12).filter(|&m| days_before_month(year, m) <= day_of_year).count() as u64 + 1;
         Date {
             year,
             month,
             day: (day_of_year - days_before_month(year, month) + 1) as u64,
         }
     }
+
     /// `Horei.Date.valid`
     pub fn valid(self) -> bool {
         self.year >= 1 && self.day >= 1 && self.day <= days_in_month(self.year, self.month)
     }
+
     /// `Horei.Date.addDays`
     pub fn add_days(self, n: u128) -> Date {
         Date::from_ordinal(self.ordinal() + n)
     }
+
     /// `Horei.Date.subDays`
     pub fn sub_days(self, n: u128) -> Date {
         Date::from_ordinal(self.ordinal().saturating_sub(n))
     }
+
     /// `Horei.Date.addMonths`: the same day, or the month's last day.
     pub fn add_months(self, n: u64) -> Date {
         let total = self.month.saturating_sub(1) + n;
@@ -786,20 +789,22 @@ impl Date {
             day: self.day.min(days_in_month(year, month)),
         }
     }
+
     /// `Horei.Date.addYears`
     pub fn add_years(self, n: u64) -> Date {
         self.add_months(12 * n)
     }
+
     /// `Horei.Date.weekday`: 0 Sunday … 6 Saturday.
     pub fn weekday(self) -> u64 {
         (self.ordinal() % 7) as u64
     }
+
     /// `Horei.Date.rollForward`
     pub fn roll_forward(self, holidays: &[Date], weekends_closed: bool) -> Date {
-        let closed =
-            |d: Date| holidays.contains(&d) || (weekends_closed && matches!(d.weekday(), 0 | 6));
+        let closed = |d: Date| holidays.contains(&d) || (weekends_closed && matches!(d.weekday(), 0 | 6));
         let mut d = self;
-        for _ in 0..2 * holidays.len() + 3 {
+        for _ in 0 .. 2 * holidays.len() + 3 {
             if !closed(d) {
                 break;
             }
@@ -819,8 +824,8 @@ pub enum Period {
 }
 
 impl Period {
-    /// `Horei.Period.endFrom`: the last day of the period whose first counted
-    /// day is `first`.
+    /// `Horei.Period.endFrom`: the last day of the period whose first counted day is
+    /// `first`.
     pub fn end_from(self, first: Date) -> Date {
         let by_months = |n: u64| {
             let target = first.add_months(n);
@@ -837,6 +842,7 @@ impl Period {
             Period::Years(n) => by_months(12 * n),
         }
     }
+
     /// `Horei.Period.lastDay`: counted from an event during `event`'s day.
     pub fn last_day(self, event: Date) -> Date {
         self.end_from(event.add_days(1))
@@ -844,8 +850,8 @@ impl Period {
 }
 
 /// A runtime value, also the wire format for form inputs. `Unknown` is an input
-/// the user has not supplied yet; evaluation reports which unknowns block a
-/// result so a form can ask for exactly those.
+/// the user has not supplied yet; evaluation reports which unknowns block a result
+/// so a form can ask for exactly those.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Value {
@@ -881,8 +887,8 @@ pub enum PathSeg {
     Some,
 }
 
-/// Serialized as its display form, `x.役員[1].受けた罰金刑[0].執行終了等の日`, so
-/// clients can use it as a key.
+/// Serialized as its display form, `x.役員[1].受けた罰金刑[0].執行終了等の日`, so clients can use
+/// it as a key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct InputPath(pub Vec<PathSeg>);
 
@@ -890,11 +896,13 @@ impl InputPath {
     pub fn root(param: &str) -> Self {
         InputPath(vec![PathSeg::Field(param.to_string())])
     }
+
     pub fn child(&self, seg: PathSeg) -> Self {
         let mut v = self.0.clone();
         v.push(seg);
         InputPath(v)
     }
+
     pub fn starts_with(&self, prefix: &InputPath) -> bool {
         self.0.len() >= prefix.0.len() && self.0[..prefix.0.len()] == prefix.0[..]
     }
@@ -902,10 +910,12 @@ impl InputPath {
 
 impl std::str::FromStr for InputPath {
     type Err = String;
+
     fn from_str(s: &str) -> std::result::Result<Self, String> {
         let mut segs = Vec::new();
         for part in s.split('.') {
             let mut rest = part;
+
             // field name runs up to the first `[` or `?`
             let cut = rest.find(['[', '?']).unwrap_or(rest.len());
             if cut > 0 {
@@ -954,7 +964,7 @@ impl std::fmt::Display for InputPath {
                         f.write_str(".")?;
                     }
                     f.write_str(s)?;
-                }
+                },
                 PathSeg::Index(n) => write!(f, "[{n}]")?,
                 PathSeg::Some => f.write_str("?")?,
             }
@@ -998,9 +1008,9 @@ pub struct FormField {
     #[serde(default)]
     pub doc: Option<String>,
     pub kind: FieldKind,
-    /// What this input is, independent of the rule being asked: the
-    /// structure that owns it and its field name. Two inputs with the same
-    /// fact about the same subject are the same question.
+    /// What this input is, independent of the rule being asked: the structure that
+    /// owns it and its field name. Two inputs with the same fact about the same
+    /// subject are the same question.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fact: Option<Fact>,
     /// Terms decided by this input alone (see [`FieldTerm`]).
@@ -1012,8 +1022,8 @@ pub struct FormField {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Fact {
-    /// The structure declaring the field, by full name. Its provision is the
-    /// input's citation.
+    /// The structure declaring the field, by full name. Its provision is the input's
+    /// citation.
     pub owner: String,
     pub field: String,
 }
@@ -1024,11 +1034,10 @@ impl std::fmt::Display for Fact {
     }
 }
 
-/// A term whose definition reads one input and nothing else, so that asking
-/// the input is asking about the term. This is how a term that is open,
-/// delegated or external (not decided by anything encoded) shows up in a
-/// form; once its definition is encoded it reads finer inputs and attaches to
-/// those instead.
+/// A term whose definition reads one input and nothing else, so that asking the
+/// input is asking about the term. This is how a term that is open, delegated or
+/// external (not decided by anything encoded) shows up in a form; once its
+/// definition is encoded it reads finer inputs and attaches to those instead.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FieldTerm {
@@ -1045,14 +1054,13 @@ pub struct FieldTerm {
 pub struct Evaluation {
     /// The value, or `Unknown` when inputs are missing.
     pub value: Value,
-    /// Inputs that were consulted and found unknown, most specific only (a
-    /// record is not listed when one of its fields is). Empty when `value` is known.
+    /// Inputs that were consulted and found unknown, most specific only (a record is
+    /// not listed when one of its fields is). Empty when `value` is known.
     pub needed: Vec<InputPath>,
-    /// The subset of `needed` to ask now: inputs not sitting behind a
-    /// condition that is itself still unknown. In `A ∧ B` and `A → B` with
-    /// `A` unknown, `B`'s inputs wait until `A` is answered (if `A` turns out
-    /// false they are never asked); alternatives (`∨`, list elements) are
-    /// asked side by side.
+    /// The subset of `needed` to ask now: inputs not sitting behind a condition that
+    /// is itself still unknown. In `A ∧ B` and `A → B` with `A` unknown, `B`'s inputs
+    /// wait until `A` is answered (if `A` turns out false they are never asked);
+    /// alternatives (`∨`, list elements) are asked side by side.
     #[serde(default)]
     pub next: Vec<InputPath>,
     /// Rules (annotated constants) consulted along the way, for citation.
@@ -1063,16 +1071,20 @@ pub struct Evaluation {
 mod tests {
     use super::*;
 
-    /// Every valid date from year 1 to 2800 (seven 400-year cycles): day
-    /// numbers are consecutive, `from_ordinal` inverts `ordinal`, adding a
-    /// day steps to the next valid date, and weekdays cycle.
+    /// Every valid date from year 1 to 2800 (seven 400-year cycles): day numbers are
+    /// consecutive, `from_ordinal` inverts `ordinal`, adding a day steps to the next
+    /// valid date, and weekdays cycle.
     #[test]
     fn calendar_round_trips() {
         let mut expected = 1u128;
-        for year in 1..=2800 {
-            for month in 1..=12 {
-                for day in 1..=days_in_month(year, month) {
-                    let d = Date { year, month, day };
+        for year in 1 ..= 2800 {
+            for month in 1 ..= 12 {
+                for day in 1 ..= days_in_month(year, month) {
+                    let d = Date {
+                        year,
+                        month,
+                        day,
+                    };
                     assert!(d.valid());
                     assert_eq!(d.ordinal(), expected, "{d:?}");
                     assert_eq!(Date::from_ordinal(expected), d);
@@ -1088,33 +1100,35 @@ mod tests {
             year: 2023,
             month: 2,
             day: 29
-        }
-        .valid());
+        }.valid());
         assert!(!Date {
             year: 2024,
             month: 0,
             day: 1
-        }
-        .valid());
+        }.valid());
     }
 
     #[test]
     fn civil_code_periods() {
-        let d = |year, month, day| Date { year, month, day };
-        // 民法 第百四十条・第百四十三条: from an event on 31 January, one month
-        // runs from 1 February and ends the day before 1 March.
+        let d = |year, month, day| Date {
+            year,
+            month,
+            day,
+        };
+
+        // 民法 第百四十条・第百四十三条: from an event on 31 January, one month runs from 1 February
+        // and ends the day before 1 March.
         assert_eq!(Period::Months(1).last_day(d(2026, 1, 31)), d(2026, 2, 28));
+
         // No 応当日 (31 February): the last day of February.
         assert_eq!(Period::Months(1).last_day(d(2026, 1, 30)), d(2026, 2, 28));
         assert_eq!(Period::Years(5).last_day(d(2021, 12, 4)), d(2026, 12, 4));
         assert_eq!(Period::Years(1).last_day(d(2024, 2, 29)), d(2025, 2, 28));
         assert_eq!(Period::Days(30).last_day(d(2026, 1, 1)), d(2026, 1, 31));
         assert_eq!(Period::Months(1).end_from(d(2026, 4, 1)), d(2026, 4, 30));
+
         // Saturday 5 December 2026 rolls to Monday 7 December, or past it.
         assert_eq!(d(2026, 12, 5).roll_forward(&[], true), d(2026, 12, 7));
-        assert_eq!(
-            d(2026, 12, 5).roll_forward(&[d(2026, 12, 7)], true),
-            d(2026, 12, 8)
-        );
+        assert_eq!(d(2026, 12, 5).roll_forward(&[d(2026, 12, 7)], true), d(2026, 12, 8));
     }
 }

@@ -1,9 +1,14 @@
-//! Cross-references in statute text (第五十二条の六十一の三第一項各号, 前条,
-//! 同項第二号ロ, 法第二条, 行政手続法（…）第三章), resolved to citation paths
-//! (`52_61_3/1`) by the drafting conventions.
-
-use crate::parse::{iroha, is_numeral, number};
-use serde::Serialize;
+//! Cross-references in statute text (第五十二条の六十一の三第一項各号, 前条, 同項第二号ロ, 法第二条,
+//! 行政手続法（…）第三章), resolved to citation paths (`52_61_3/1`) by the drafting
+//! conventions.
+use {
+    crate::parse::{
+        iroha,
+        is_numeral,
+        number,
+    },
+    serde::Serialize,
+};
 
 /// Where a reference is resolved from.
 #[derive(Debug, Clone)]
@@ -42,16 +47,15 @@ pub struct Ref {
 }
 
 impl Ref {
-    /// The text relies on what the target says (「…に掲げる事項」,
-    /// 「…の規定により」, 「…に該当する」), rather than naming a thing the
-    /// target is about (「前項の登録申請書」).
+    /// The text relies on what the target says (「…に掲げる事項」, 「…の規定により」, 「…に該当する」),
+    /// rather than naming a thing the target is about (「前項の登録申請書」).
     pub fn depends(&self) -> bool {
         // 「前三号に掲げるもののほか」: besides them, not relying on them.
         if self.follows.contains("ほか") {
             return false;
         }
-        self.each
-            || ["に掲げる", "に規定する", "に定める", "の規定", "に該当", "のいずれか", "各号", "に基づ", "を準用"]
+        self.each ||
+            ["に掲げる", "に規定する", "に定める", "の規定", "に該当", "のいずれか", "各号", "に基づ", "を準用"]
                 .iter()
                 .any(|m| self.follows.starts_with(m))
     }
@@ -94,7 +98,7 @@ impl Cursor<'_> {
         while self.i < self.chars.len() && is_numeral(self.chars[self.i]) {
             self.i += 1;
         }
-        let n = number(&self.chars[start..self.i].iter().collect::<String>());
+        let n = number(&self.chars[start .. self.i].iter().collect::<String>());
         if n.is_none() {
             self.i = start;
         }
@@ -160,7 +164,7 @@ impl Target {
 }
 
 fn is_ideograph(c: char) -> bool {
-    ('\u{4E00}'..='\u{9FFF}').contains(&c) || c == '々'
+    ('\u{4E00}' ..= '\u{9FFF}').contains(&c) || c == '々'
 }
 
 /// All references in `text` (parenthetical contents included).
@@ -169,24 +173,29 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     let me = here(&ctx.here);
     let article_index = |a: &str| ctx.articles.iter().position(|x| x == a);
     let mut out: Vec<Ref> = Vec::new();
+
     // The last target, for 同条/同項/同号 and for 「…第一項及び第二項」.
     let mut last: Option<(Target, Option<String>, usize)> = None;
     let mut i = 0;
     while i < chars.len() {
-        let mut c = Cursor { chars: &chars, i };
+        let mut c = Cursor {
+            chars: &chars,
+            i,
+        };
         let start = i;
+
         // Which law.
         let mut law: Option<String> = Some(ctx.law_id.clone());
         let mut external = None;
         let mut explicit_law = false;
         if c.eat("この法律") {
             explicit_law = true;
-        } else if let Some((title, id)) = ctx
-            .titles
-            .iter()
-            .filter(|(t, _)| c.chars[c.i..].starts_with(&t.chars().collect::<Vec<_>>()))
-            .max_by_key(|(t, _)| t.chars().count())
-        {
+        } else if let Some((title, id)) =
+            ctx
+                .titles
+                .iter()
+                .filter(|(t, _)| c.chars[c.i..].starts_with(&t.chars().collect::<Vec<_>>()))
+                .max_by_key(|(t, _)| t.chars().count()) {
             let after = c.i + title.chars().count();
             let next = chars.get(after).copied();
             if matches!(next, Some('第') | Some('（')) {
@@ -194,31 +203,29 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 law = Some(id.clone());
                 explicit_law = true;
             }
-        } else if (chars[i] == '法' || chars[i] == '令')
-            && chars.get(i + 1) == Some(&'第')
-            && (i == 0 || !is_ideograph(chars[i - 1]))
-        {
-            let target = if chars[i] == '法' { &ctx.act } else { &ctx.order };
+        } else if (chars[i] == '法' || chars[i] == '令') && chars.get(i + 1) == Some(&'第') &&
+            (i == 0 || !is_ideograph(chars[i - 1])) {
+            let target = if chars[i] == '法' {
+                &ctx.act
+            } else {
+                &ctx.order
+            };
             if let Some(t) = target {
                 c.i += 1;
                 law = Some(t.clone());
                 explicit_law = true;
             }
-        } else if is_ideograph(chars[i])
-            && (i == 0 || !is_ideograph(chars[i - 1]))
-        {
+        } else if is_ideograph(chars[i]) && (i == 0 || !is_ideograph(chars[i - 1])) {
             // An unknown law: 「行政手続法（平成五年法律第八十八号）第三章」.
             let mut j = i;
             while j < chars.len() && is_ideograph(chars[j]) {
                 j += 1;
             }
-            let name: String = chars[i..j].iter().collect();
-            if (name.ends_with('法') || name.ends_with('令'))
-                && chars.get(j) == Some(&'（')
-            {
+            let name: String = chars[i .. j].iter().collect();
+            if (name.ends_with('法') || name.ends_with('令')) && chars.get(j) == Some(&'（') {
                 let close = chars[j..].iter().position(|&x| x == '）').map(|k| j + k);
                 if let Some(close) = close {
-                    let inner: String = chars[j + 1..close].iter().collect();
+                    let inner: String = chars[j + 1 .. close].iter().collect();
                     if inner.contains("法律第") || inner.contains("政令第") || inner.contains("令第") {
                         c.i = close + 1;
                         law = None;
@@ -239,15 +246,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         let mut through: Option<Target> = None;
         let mut each = false;
         let mut matched = false;
+
         // Continuation of the previous reference: 「第一項及び第二項」.
         let continues = last.as_ref().is_some_and(|(_, l, end)| {
-            !explicit_law
-                && l.as_deref() == law.as_deref()
-                && chars[*end..start]
-                    .iter()
-                    .collect::<String>()
-                    .chars()
-                    .all(|ch| "及び又は若しくは並びに、から・（".contains(ch))
+            !explicit_law && l.as_deref() == law.as_deref() &&
+                chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch))
         });
         let base = |t: &mut Target, level: usize| {
             // level 1: inherit the article, 2: and paragraph, 3: and item.
@@ -275,6 +278,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 }
             }
         };
+
         // Head.
         if let Some(a) = c.article() {
             t.article = Some(a);
@@ -284,7 +288,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         } else if c.eat("前条") || c.eat("次条") {
             let prev = chars[c.i - 2] == '前';
             if let Some(k) = me.article.as_deref().and_then(article_index) {
-                let k = if prev { k.checked_sub(1) } else { Some(k + 1) };
+                let k = if prev {
+                    k.checked_sub(1)
+                } else {
+                    Some(k + 1)
+                };
                 t.article = k.and_then(|k| ctx.articles.get(k)).cloned();
             }
             matched = true;
@@ -307,7 +315,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         } else if c.eat("前項") || c.eat("次項") {
             t.article = me.article.clone();
             let prev = chars[c.i - 2] == '前';
-            t.paragraph = me.paragraph.and_then(|p| if prev { p.checked_sub(1) } else { Some(p + 1) });
+            t.paragraph = me.paragraph.and_then(|p| if prev {
+                p.checked_sub(1)
+            } else {
+                Some(p + 1)
+            });
             matched = true;
         } else if c.eat("同項") {
             if let Some((lt, _, _)) = &last {
@@ -330,7 +342,11 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             t.article = me.article.clone();
             t.paragraph = me.paragraph;
             let prev = chars[c.i - 2] == '前';
-            t.item = me.item.and_then(|n| if prev { n.checked_sub(1) } else { Some(n + 1) });
+            t.item = me.item.and_then(|n| if prev {
+                n.checked_sub(1)
+            } else {
+                Some(n + 1)
+            });
             matched = true;
         } else if c.eat("同号") {
             if let Some((lt, _, _)) = &last {
@@ -379,13 +395,13 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         if !matched {
             if explicit_law && external.is_some() {
                 out.push(Ref {
-                    text: chars[start..c.i].iter().collect(),
+                    text: chars[start .. c.i].iter().collect(),
                     law_id: None,
                     external,
                     path: None,
                     through: None,
                     each: false,
-                    follows: chars[c.i..(c.i + 12).min(chars.len())].iter().collect(),
+                    follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
                     start,
                 });
                 i = c.i;
@@ -394,6 +410,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             i += 1;
             continue;
         }
+
         // Tail: 第N項, 第N号, イロハ, 各号.
         loop {
             if let Some(p) = c.nth("項") {
@@ -404,13 +421,8 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                     t.paragraph = Some(1);
                 }
                 t.item = Some(n);
-            } else if t.item.is_some()
-                && c.i < chars.len()
-                && iroha(chars[c.i]).is_some()
-                && !chars
-                    .get(c.i + 1)
-                    .is_some_and(|n| iroha(*n).is_some() || ('ァ'..='ヶ').contains(n))
-            {
+            } else if t.item.is_some() && c.i < chars.len() && iroha(chars[c.i]).is_some() &&
+                !chars.get(c.i + 1).is_some_and(|n| iroha(*n).is_some() || ('ァ' ..= 'ヶ').contains(n)) {
                 t.subitems.push(iroha(chars[c.i]).unwrap());
                 c.i += 1;
             } else if c.eat("各号") {
@@ -419,8 +431,12 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 break;
             }
         }
+
         // 「…から…まで」
-        let mut k = Cursor { chars: &chars, i: c.i };
+        let mut k = Cursor {
+            chars: &chars,
+            i: c.i,
+        };
         if through.is_none() && k.eat("から") {
             let mut end = t.clone();
             let mut ok = false;
@@ -445,15 +461,19 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 c.i = k.i;
             }
         }
-        let path = if t.article.is_some() { t.path() } else { None };
+        let path = if t.article.is_some() {
+            t.path()
+        } else {
+            None
+        };
         out.push(Ref {
-            text: chars[start..c.i].iter().collect(),
+            text: chars[start .. c.i].iter().collect(),
             law_id: law.clone(),
             external: external.clone(),
             path,
             through: through.and_then(|x| x.path()),
             each,
-            follows: chars[c.i..(c.i + 12).min(chars.len())].iter().collect(),
+            follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
             start,
         });
         last = Some((t, law, c.i));
@@ -470,10 +490,7 @@ mod tests {
         Context {
             law_id: "B".into(),
             here: here.into(),
-            articles: ["2", "52_61_2", "52_61_3", "52_61_4", "52_61_5"]
-                .iter()
-                .map(|s| s.to_string())
-                .collect(),
+            articles: ["2", "52_61_2", "52_61_3", "52_61_4", "52_61_5"].iter().map(|s| s.to_string()).collect(),
             titles: vec![("銀行法".into(), "B".into())],
             act: Some("B".into()),
             order: None,
@@ -481,18 +498,12 @@ mod tests {
     }
 
     fn paths(text: &str, here: &str) -> Vec<(Option<String>, Option<String>, bool)> {
-        refs(text, &ctx(here))
-            .into_iter()
-            .map(|r| (r.path, r.through, r.each))
-            .collect()
+        refs(text, &ctx(here)).into_iter().map(|r| (r.path, r.through, r.each)).collect()
     }
 
     #[test]
     fn absolute_and_items() {
-        assert_eq!(
-            paths("第五十二条の六十一の三第一項各号に掲げる事項", "52_61_6/1"),
-            [(Some("52_61_3/1".into()), None, true)]
-        );
+        assert_eq!(paths("第五十二条の六十一の三第一項各号に掲げる事項", "52_61_6/1"), [(Some("52_61_3/1".into()), None, true)]);
         assert_eq!(
             paths("第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）", "52_61_8/1"),
             [(Some("2/21".into()), None, true), (Some("2/21".into()), None, false)]
@@ -503,31 +514,19 @@ mod tests {
     fn relative() {
         assert_eq!(paths("前条の登録", "52_61_3/1"), [(Some("52_61_2".into()), None, false)]);
         assert_eq!(paths("前項の規定による届出", "52_61_6/2"), [(Some("52_61_6/1".into()), None, false)]);
-        assert_eq!(
-            paths("前項各号のいずれか", "52_61_7/2"),
-            [(Some("52_61_7/1".into()), None, true)]
-        );
-        assert_eq!(
-            paths("前三号に掲げるもののほか", "13_3/1/4"),
-            [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]
-        );
+        assert_eq!(paths("前項各号のいずれか", "52_61_7/2"), [(Some("52_61_7/1".into()), None, true)]);
+        assert_eq!(paths("前三号に掲げるもののほか", "13_3/1/4"), [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]);
     }
 
     #[test]
     fn continuation_and_subitems() {
         assert_eq!(
             paths("第五十二条の六十一の五第一項各号（第一号ロを除く。）", "52_61_3/2/1"),
-            [
-                (Some("52_61_5/1".into()), None, true),
-                (Some("52_61_5/1/1/2".into()), None, false)
-            ]
+            [(Some("52_61_5/1".into()), None, true), (Some("52_61_5/1/1/2".into()), None, false)]
         );
         assert_eq!(
             paths("第五十二条の六十一の三第一項及び第二項", "52_61_4/1"),
-            [
-                (Some("52_61_3/1".into()), None, false),
-                (Some("52_61_3/2".into()), None, false)
-            ]
+            [(Some("52_61_3/1".into()), None, false), (Some("52_61_3/2".into()), None, false)]
         );
     }
 
