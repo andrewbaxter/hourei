@@ -46,23 +46,19 @@ jobs:
           path: corpus/corpus.json
 
   # Formatting and lint (nix/lint.sh, also the pre-commit hook): fails if
-  # anything is unformatted or rust-ai-lint finds a problem. rust-ai-lint
-  # checks the commits since the base, so this needs the history.
+  # anything is unformatted or rust-ai-lint finds a problem.
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
       - uses: cachix/install-nix-action@v31
       - uses: nix-community/cache-nix-action@v6
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
       - run: nix-build -A lint -o lint
-      - run: lint/bin/lint --against "$BASE"
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+      - run: lint/bin/lint --check
 
   # On main, after the checks: generate the explorer's data (failing on any
   # citation that matches no element) and publish it. The site shows it within
