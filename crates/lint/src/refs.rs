@@ -1,6 +1,66 @@
 //! Cross-references in statute text (第五十二条の六十一の三第一項各号, 前条, 同項第二号ロ, 法第二条,
 //! 行政手続法（…）第三章), resolved to citation paths (`52_61_3/1`) by the drafting
 //! conventions.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn absolute_and_items() {
+        assert_eq!(paths("第五十二条の六十一の三第一項各号に掲げる事項", "52_61_6/1"), [(Some("52_61_3/1".into()), None, true)]);
+        assert_eq!(
+            paths("第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）", "52_61_8/1"),
+            [(Some("2/21".into()), None, true), (Some("2/21".into()), None, false)]
+        );
+    }
+
+    #[test]
+    fn continuation_and_subitems() {
+        assert_eq!(
+            paths("第五十二条の六十一の五第一項各号（第一号ロを除く。）", "52_61_3/2/1"),
+            [(Some("52_61_5/1".into()), None, true), (Some("52_61_5/1/1/2".into()), None, false)]
+        );
+        assert_eq!(
+            paths("第五十二条の六十一の三第一項及び第二項", "52_61_4/1"),
+            [(Some("52_61_3/1".into()), None, false), (Some("52_61_3/2".into()), None, false)]
+        );
+    }
+
+    fn ctx(here: &str) -> Context {
+        return Context {
+            law_id: "B".into(),
+            here: here.into(),
+            articles: ["2", "52_61_2", "52_61_3", "52_61_4", "52_61_5"].iter().map(|s| s.to_string()).collect(),
+            titles: vec![("銀行法".into(), "B".into())],
+            act: Some("B".into()),
+            order: None,
+        };
+    }
+
+    #[test]
+    fn laws() {
+        let r = refs("法第二条第二十一項", &ctx("3/1"));
+        assert_eq!(r[0].path.as_deref(), Some("2/21"));
+        let r = refs("行政手続法（平成五年法律第八十八号）第三章の規定は", &ctx("52_61_17/3"));
+        assert_eq!(r[0].external.as_deref(), Some("行政手続法"));
+        assert_eq!(r[0].path, None);
+        let r = refs("銀行法第二条", &ctx("3/1"));
+        assert_eq!(r[0].law_id.as_deref(), Some("B"));
+    }
+
+    fn paths(text: &str, here: &str) -> Vec<(Option<String>, Option<String>, bool)> {
+        return refs(text, &ctx(here)).into_iter().map(|r| (r.path, r.through, r.each)).collect();
+    }
+
+    #[test]
+    fn relative() {
+        assert_eq!(paths("前条の登録", "52_61_3/1"), [(Some("52_61_2".into()), None, false)]);
+        assert_eq!(paths("前項の規定による届出", "52_61_6/2"), [(Some("52_61_6/1".into()), None, false)]);
+        assert_eq!(paths("前項各号のいずれか", "52_61_7/2"), [(Some("52_61_7/1".into()), None, true)]);
+        assert_eq!(paths("前三号に掲げるもののほか", "13_3/1/4"), [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]);
+    }
+}
+
 use {
     crate::parse::{
         iroha,
@@ -13,59 +73,17 @@ use {
 /// Where a reference is resolved from.
 #[derive(Debug, Clone)]
 pub struct Context {
-    pub law_id: String,
-    /// Citation path of the element the text belongs to (`52_61_8/1/2`).
-    pub here: String,
-    /// The law's articles in order (`52_61_2`, `52_61_3`, …).
-    pub articles: Vec<String>,
-    /// Laws by title, for 「銀行法第二条」 and for 法/令 in subordinate law.
-    pub titles: Vec<(String, String)>,
     /// The Act a 施行令/施行規則 implements (what 「法」 means there).
     pub act: Option<String>,
+    /// The law's articles in order (`52_61_2`, `52_61_3`, …).
+    pub articles: Vec<String>,
+    /// Citation path of the element the text belongs to (`52_61_8/1/2`).
+    pub here: String,
+    pub law_id: String,
     /// The 施行令 beside a 施行規則 (what 「令」 means there).
     pub order: Option<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Ref {
-    pub text: String,
-    /// Law the target is in (None: a law not among the known titles).
-    pub law_id: Option<String>,
-    /// Law named but not known (`行政手続法`).
-    pub external: Option<String>,
-    /// Citation path; None for a chapter or section, or an unknown law.
-    pub path: Option<String>,
-    /// Last path of a range (前三項, 第一号から第三号まで).
-    pub through: Option<String>,
-    /// 各号: the target's items.
-    pub each: bool,
-    /// The text right after the reference (「に掲げる」, 「の規定により」, 「の登録」).
-    pub follows: String,
-    /// Character offset of the reference in the text.
-    #[serde(skip)]
-    pub start: usize,
-}
-
-impl Ref {
-    /// The text relies on what the target says (「…に掲げる事項」, 「…の規定により」, 「…に該当する」),
-    /// rather than naming a thing the target is about (「前項の登録申請書」).
-    pub fn depends(&self) -> bool {
-        // 「前三号に掲げるもののほか」: besides them, not relying on them.
-        if self.follows.contains("ほか") {
-            return false;
-        }
-        return self.each ||
-            ["に掲げる", "に規定する", "に定める", "の規定", "に該当", "のいずれか", "各号", "に基づ", "を準用"]
-                .iter()
-                .any(|m| self.follows.starts_with(m));
-    }
-}
-
-#[derive(Debug, Clone, Default)]
-struct Here {
-    article: Option<String>,
-    paragraph: Option<u64>,
-    item: Option<u64>,
+    /// Laws by title, for 「銀行法第二条」 and for 法/令 in subordinate law.
+    pub titles: Vec<(String, String)>,
 }
 
 struct Cursor<'a> {
@@ -74,42 +92,6 @@ struct Cursor<'a> {
 }
 
 impl Cursor<'_> {
-    fn eat(&mut self, s: &str) -> bool {
-        let pattern: Vec<char> = s.chars().collect();
-        return if self.chars[self.i..].starts_with(&pattern) {
-            self.i += pattern.len();
-            true
-        } else {
-            false
-        };
-    }
-
-    fn numeral(&mut self) -> Option<u64> {
-        let start = self.i;
-        while self.i < self.chars.len() && is_numeral(self.chars[self.i]) {
-            self.i += 1;
-        }
-        let n = number(&self.chars[start .. self.i].iter().collect::<String>());
-        if n.is_none() {
-            self.i = start;
-        }
-        return n;
-    }
-
-    /// 「第N」 followed by `unit`.
-    fn nth(&mut self, unit: &str) -> Option<u64> {
-        let start = self.i;
-        if self.eat("第") {
-            if let Some(n) = self.numeral() {
-                if self.eat(unit) {
-                    return Some(n);
-                }
-            }
-        }
-        self.i = start;
-        return None;
-    }
-
     /// 「第N条(のM)*」 → `N_M…`.
     fn article(&mut self) -> Option<String> {
         let n = self.nth("条")?;
@@ -127,35 +109,88 @@ impl Cursor<'_> {
         }
         return Some(parts.join("_"));
     }
-}
 
-/// The target being built: article, paragraph, item, subitems.
-#[derive(Debug, Clone, Default)]
-struct Target {
-    article: Option<String>,
-    paragraph: Option<u64>,
-    item: Option<u64>,
-    subitems: Vec<u64>,
-}
+    fn eat(&mut self, s: &str) -> bool {
+        let pattern: Vec<char> = s.chars().collect();
+        return if self.chars[self.i..].starts_with(&pattern) {
+            self.i += pattern.len();
+            true
+        } else {
+            false
+        };
+    }
 
-impl Target {
-    fn path(&self) -> Option<String> {
-        let mut s = self.article.clone()?;
-        if let Some(p) = self.paragraph {
-            s.push_str(&format!("/{p}"));
-            if let Some(i) = self.item {
-                s.push_str(&format!("/{i}"));
-                for x in &self.subitems {
-                    s.push_str(&format!("/{x}"));
+    /// 「第N」 followed by `unit`.
+    fn nth(&mut self, unit: &str) -> Option<u64> {
+        let start = self.i;
+        if self.eat("第") {
+            if let Some(n) = self.numeral() {
+                if self.eat(unit) {
+                    return Some(n);
                 }
             }
         }
-        return Some(s);
+        self.i = start;
+        return None;
     }
+
+    fn numeral(&mut self) -> Option<u64> {
+        let start = self.i;
+        while self.i < self.chars.len() && is_numeral(self.chars[self.i]) {
+            self.i += 1;
+        }
+        let n = number(&self.chars[start .. self.i].iter().collect::<String>());
+        if n.is_none() {
+            self.i = start;
+        }
+        return n;
+    }
+}
+
+#[derive(Debug, Clone, Default)]
+struct Here {
+    article: Option<String>,
+    item: Option<u64>,
+    paragraph: Option<u64>,
 }
 
 fn is_ideograph(c: char) -> bool {
     return ('\u{4E00}' ..= '\u{9FFF}').contains(&c) || c == '々';
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Ref {
+    /// 各号: the target's items.
+    pub each: bool,
+    /// Law named but not known (`行政手続法`).
+    pub external: Option<String>,
+    /// The text right after the reference (「に掲げる」, 「の規定により」, 「の登録」).
+    pub follows: String,
+    /// Law the target is in (None: a law not among the known titles).
+    pub law_id: Option<String>,
+    /// Citation path; None for a chapter or section, or an unknown law.
+    pub path: Option<String>,
+    /// Character offset of the reference in the text.
+    #[serde(skip)]
+    pub start: usize,
+    pub text: String,
+    /// Last path of a range (前三項, 第一号から第三号まで).
+    pub through: Option<String>,
+}
+
+impl Ref {
+    /// The text relies on what the target says (「…に掲げる事項」, 「…の規定により」, 「…に該当する」),
+    /// rather than naming a thing the target is about (「前項の登録申請書」).
+    pub fn depends(&self) -> bool {
+        // 「前三号に掲げるもののほか」: besides them, not relying on them.
+        if self.follows.contains("ほか") {
+            return false;
+        }
+        return self.each ||
+            ["に掲げる", "に規定する", "に定める", "の規定", "に該当", "のいずれか", "各号", "に基づ", "を準用"]
+                .iter()
+                .any(|m| self.follows.starts_with(m));
+    }
 }
 
 /// All references in `text` (parenthetical contents included).
@@ -480,62 +515,27 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     return out;
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+/// The target being built: article, paragraph, item, subitems.
+#[derive(Debug, Clone, Default)]
+struct Target {
+    article: Option<String>,
+    item: Option<u64>,
+    paragraph: Option<u64>,
+    subitems: Vec<u64>,
+}
 
-    fn ctx(here: &str) -> Context {
-        return Context {
-            law_id: "B".into(),
-            here: here.into(),
-            articles: ["2", "52_61_2", "52_61_3", "52_61_4", "52_61_5"].iter().map(|s| s.to_string()).collect(),
-            titles: vec![("銀行法".into(), "B".into())],
-            act: Some("B".into()),
-            order: None,
-        };
-    }
-
-    fn paths(text: &str, here: &str) -> Vec<(Option<String>, Option<String>, bool)> {
-        return refs(text, &ctx(here)).into_iter().map(|r| (r.path, r.through, r.each)).collect();
-    }
-
-    #[test]
-    fn absolute_and_items() {
-        assert_eq!(paths("第五十二条の六十一の三第一項各号に掲げる事項", "52_61_6/1"), [(Some("52_61_3/1".into()), None, true)]);
-        assert_eq!(
-            paths("第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）", "52_61_8/1"),
-            [(Some("2/21".into()), None, true), (Some("2/21".into()), None, false)]
-        );
-    }
-
-    #[test]
-    fn relative() {
-        assert_eq!(paths("前条の登録", "52_61_3/1"), [(Some("52_61_2".into()), None, false)]);
-        assert_eq!(paths("前項の規定による届出", "52_61_6/2"), [(Some("52_61_6/1".into()), None, false)]);
-        assert_eq!(paths("前項各号のいずれか", "52_61_7/2"), [(Some("52_61_7/1".into()), None, true)]);
-        assert_eq!(paths("前三号に掲げるもののほか", "13_3/1/4"), [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]);
-    }
-
-    #[test]
-    fn continuation_and_subitems() {
-        assert_eq!(
-            paths("第五十二条の六十一の五第一項各号（第一号ロを除く。）", "52_61_3/2/1"),
-            [(Some("52_61_5/1".into()), None, true), (Some("52_61_5/1/1/2".into()), None, false)]
-        );
-        assert_eq!(
-            paths("第五十二条の六十一の三第一項及び第二項", "52_61_4/1"),
-            [(Some("52_61_3/1".into()), None, false), (Some("52_61_3/2".into()), None, false)]
-        );
-    }
-
-    #[test]
-    fn laws() {
-        let r = refs("法第二条第二十一項", &ctx("3/1"));
-        assert_eq!(r[0].path.as_deref(), Some("2/21"));
-        let r = refs("行政手続法（平成五年法律第八十八号）第三章の規定は", &ctx("52_61_17/3"));
-        assert_eq!(r[0].external.as_deref(), Some("行政手続法"));
-        assert_eq!(r[0].path, None);
-        let r = refs("銀行法第二条", &ctx("3/1"));
-        assert_eq!(r[0].law_id.as_deref(), Some("B"));
+impl Target {
+    fn path(&self) -> Option<String> {
+        let mut s = self.article.clone()?;
+        if let Some(p) = self.paragraph {
+            s.push_str(&format!("/{p}"));
+            if let Some(i) = self.item {
+                s.push_str(&format!("/{i}"));
+                for x in &self.subitems {
+                    s.push_str(&format!("/{x}"));
+                }
+            }
+        }
+        return Some(s);
     }
 }

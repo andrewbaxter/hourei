@@ -5,6 +5,92 @@
 //! delegated terms, and pointers to the encoded provisions the text relies on.
 //! What the parser cannot decide is a _leaf_: a cited `Prop` with a `sorry` body
 //! and the words it stands for, for a model (or a person) to fill in.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn labels() {
+        assert_eq!(article_label("52_61_7"), "第五十二条の六十一の七");
+        assert_eq!(path_label("52_61_7/1/2"), "第五十二条の六十一の七第一項第二号");
+        assert_eq!(path_label("13_3/1/3/2"), "第十三条の三第一項第三号ロ");
+        assert_eq!(kanji(120), "百二十");
+        assert_eq!(kanji(1000), "千");
+    }
+
+    #[test]
+    fn penalties() {
+        assert_eq!(
+            penalty("三年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する。").as_deref(),
+            Some(".criminal (some 36) (some 3000000) true")
+        );
+        assert_eq!(penalty("百万円以下の過料に処する。").as_deref(), Some(".administrativeFine 1000000"));
+        assert_eq!(penalty("一年以下の拘禁刑又は三百万円以下の罰金に処する。").as_deref(), Some(".criminal (some 12) (some 3000000) false"));
+    }
+
+    #[test]
+    fn splicing() {
+        let sk = Skeleton {
+            head: "import Horei\n/-! # ⟪SUMMARY⟫ -/\n".into(),
+            fields: vec!["structure «事実» where\n".into()],
+            parts: vec![Part {
+                name: None,
+                choice: Some("1/1#1".into()),
+                text: "-- AMBIGUOUS 1/1#1: …\n".into(),
+            }, Part {
+                name: Some("A".into()),
+                choice: None,
+                text: "def «A» (x : «事実») : Prop :=\n  sorry /- L1: 「甲」 -/\n".into(),
+            }, Part {
+                name: Some("B".into()),
+                choice: None,
+                text: "/-- B -/\ndef «B» (x : «事実») : Prop :=\n  «A» x ∧ sorry /- L2: 「乙」 -/\n".into(),
+            }],
+            foot: "end\n".into(),
+            holes: vec![Hole {
+                id: "L1".into(),
+                marker: "sorry /- L1: 「甲」 -/".into(),
+                what: "「甲」".into(),
+            }, Hole {
+                id: "L2".into(),
+                marker: "sorry /- L2: 「乙」 -/".into(),
+                what: "「乙」".into(),
+            }],
+            choices: vec![Choice {
+                id: "1/1#1".into(),
+                needs_choice: true,
+                readings: vec!["r0".into(), "r1".into()],
+                default: Some(0),
+            }],
+            opens: "«法»".into(),
+        };
+        let cases = "case «甲» : 何もない\n  holds «A»\ncase «乙» from «甲» : p\n  «p» := true\n  «B» = true\n";
+        let tests = tests_from_cases(&sk.opens, &["A".into()], cases).unwrap();
+        assert!(tests.contains("def «乙» : «事実» :=\n  { «甲» with\n    «p» := true\n  }"), "{tests}");
+        assert!(
+            tests.contains("example : «A» «甲» := by decide") && tests.contains("example : «B» «乙» = true := by decide"),
+            "{tests}"
+        );
+        assert!(tests.contains("#vector «A» «乙»"), "{tests}");
+        assert!(sk.splice("```leaves\nL1 := x.«p»\n```").unwrap_err().contains("L2"));
+        let out =
+            sk
+                .splice(
+                    "```leaves\nL1 := x.«p» ∧\n  x.«q»\nL2 := True\nSUMMARY := s\n```\n```lean fields\n«p» : Bool\n«q» : Bool\n```\n\
+```readings\n1/1#1: 1 because\n```\n```lean replace\n/-- B, fixed -/\ndef «B» (x : «事実») : Prop :=\n  «A» x\n\ninstance : True := trivial\n\ndef «C» (x : «事実») : Prop := True\n```\n",
+                )
+                .unwrap();
+        assert!(out.contains("(x.«p» ∧\n      x.«q»)"), "{out}");
+        assert!(out.contains("  «p» : Bool\n  «q» : Bool\n"), "{out}");
+        assert!(out.contains("-- reading 1/1#1 = 1: r1 — because"), "{out}");
+        assert!(out.contains("/-- B, fixed -/") && !out.contains("L2"), "{out}");
+        assert!(out.contains("instance : True := trivial"), "{out}");
+        assert!(out.find("«C»").unwrap() < out.find("def «A»").unwrap(), "{out}");
+        assert!(out.contains("/-! # s -/"), "{out}");
+        assert!(sk.splice("```leaves\nL1 := a\nL2 := b\n```\n```readings\n1/1#1: 5 no\n```").is_err());
+    }
+}
+
 use {
     crate::{
         check::LawIndex,
@@ -34,6 +120,391 @@ use {
 
 const DIGITS: [&str; 10] = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
+/// `52_61_7` → 第五十二条の六十一の七.
+pub fn article_label(article: &str) -> String {
+    let mut parts = article.split('_');
+    let mut s = format!("第{}条", kanji(parts.next().and_then(|p| p.parse().ok()).unwrap_or(0)));
+    for p in parts {
+        s.push('の');
+        s.push_str(&kanji(p.parse().unwrap_or(0)));
+    }
+    return s;
+}
+
+/// 「三百万円」「三年」 and the like: kanji with 万/億.
+pub fn big_number(s: &str) -> Option<u64> {
+    let mut total = 0u64;
+    let mut rest = s;
+    for (mark, unit) in [("億", 100_000_000u64), ("万", 10_000)] {
+        if let Some((head, tail)) = rest.split_once(mark) {
+            total += parse::number(head).unwrap_or(1) * unit;
+            rest = tail;
+        }
+    }
+    if !rest.is_empty() {
+        total += parse::number(rest)?;
+    }
+    return Some(total);
+}
+
+/// The text of a fenced block tagged `tag` (「`` ```leaves ``」 or 「`` ```lean leaves ``」).
+fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
+    let start =
+        [format!("```{tag}"), format!("```lean {tag}")].iter().filter_map(|m| text.find(m.as_str())).min()?;
+    let rest = &text[start..];
+    let body = &rest[rest.find('\n')? + 1..];
+    if body.starts_with("```") {
+        return Some("");
+    }
+    let end = body.find("\n```").unwrap_or(body.len());
+    return Some(&body[..end]);
+}
+
+struct Builder<'a> {
+    /// Ambiguities per path so far, for their ids.
+    ambiguity_count: std::collections::BTreeMap<String, usize>,
+    choices: Vec<Choice>,
+    decls: Vec<Part>,
+    /// Declarations made so far, by the path they cite.
+    defined_at: Vec<(String, String)>,
+    export: &'a Export,
+    facts: String,
+    fields: Vec<Field>,
+    holes: Vec<Hole>,
+    imports: BTreeSet<String>,
+    /// Corpus types the facts use, which get an `Inhabited` instance here so test
+    /// cases can start from `default`.
+    inhabit: BTreeSet<String>,
+    /// Item definitions by paragraph path, for 「前項各号」.
+    items_at: std::collections::BTreeMap<String, Vec<String>>,
+    law: &'a LawIndex<'a>,
+    module: String,
+    names: BTreeSet<String>,
+    /// The fields of structures the skeleton uses, for the tests.
+    shapes: BTreeSet<String>,
+}
+
+impl Builder<'_> {
+    /// Who the rule binds or is about, when the corpus has no definition for it: a
+    /// leaf, so the rule still asks (「銀行は、…してはならない」 binds a bank only). Authorities
+    /// and non-persons (「前項の契約には」) are skipped.
+    fn actor(&mut self, path: &str, who: &str) -> Option<String> {
+        let who = who.trim_start_matches("当該").trim_start_matches("その");
+        if who.is_empty() || who.ends_with('に') || who.ends_with("には") ||
+            ["内閣総理大臣", "大臣", "長官", "知事", "行政庁", "裁判所", "委員会", "市町村長"].iter().any(|a| who.ends_with(a)) {
+            return None;
+        }
+        return Some(
+            self.leaf(path, &format!("{who}である"), &format!("規定が及ぶのは「{who}」に限られる（その定義が符号化されていないため、事実として判断する）。")),
+        );
+    }
+
+    /// Records an ambiguity: a choice for the model where nothing settles it.
+    fn ambiguity(&mut self, path: &str, a: &parse::Ambiguity) {
+        let k = self.ambiguity_count.entry(path.to_owned()).or_default();
+        *k += 1;
+        let id = format!("{path}#{k}");
+        let head = if a.needs_choice() {
+            "AMBIGUOUS"
+        } else {
+            "CONVENTION"
+        };
+        let text = format!("-- {head} {id}: {}\n", a.describe());
+        self.choices.push(Choice {
+            id: id.clone(),
+            needs_choice: a.needs_choice(),
+            readings: a.readings.clone(),
+            default: a.default,
+        });
+        self.decls.push(Part {
+            name: None,
+            choice: Some(id),
+            text: text,
+        });
+    }
+
+    fn comment(&mut self, text: String) {
+        self.decls.push(Part {
+            name: None,
+            choice: None,
+            text: text,
+        });
+    }
+
+    /// One condition segment as an expression.
+    fn condition(&mut self, path: &str, text: &str, items: &Items) -> String {
+        let mut parts = Vec::new();
+        let core = parse::strip_parens(text).outer;
+
+        // 「Xが次の各号のいずれかに該当することとなつたときは、当該各号に定める者は」: each item is its own duty's condition.
+        if core.contains("各号") && !items.cases.is_empty() {
+            return match core.split_once('が') {
+                Some((who, _)) => self.participant(who, "").unwrap_or_else(|| "True".into()),
+                None => "True".into(),
+            };
+        }
+
+        // 「Xが次の各号のいずれかに該当するとき」
+        if core.contains("各号") && !items.conditions.is_empty() {
+            if let Some((who, _)) = core.split_once('が') {
+                if let Some(p) = self.participant(who, "") {
+                    parts.push(p);
+                }
+            }
+            let calls: Vec<String> = items.conditions.iter().map(|n| format!("«{n}» x")).collect();
+            let joined = if core.contains("いずれにも") {
+                calls.join(" ∧ ")
+            } else {
+                calls.join(" ∨ ")
+            };
+            parts.push(format!("({joined})"));
+            return parts.join(" ∧ ");
+        }
+        let delegated = 'delegated: {
+            let words = ["内閣府令で定める", "政令で定める", "省令で定める", "規則で定める", "命令で定める"];
+            let Some(w) = words.iter().find(|w| text.contains(*w)) else {
+                break 'delegated None;
+            };
+            let core = name_from(text);
+
+            // Only a bare delegated category (「内閣府令で定める場合」), not a clause that merely
+            // mentions one.
+            if !core.starts_with(w) || core.chars().count() > w.chars().count() + 6 {
+                break 'delegated None;
+            }
+            let field = format!("{}の{core}に該当する", path_label(path));
+            let by = match *w {
+                "内閣府令で定める" => "Cabinet Office Ordinance",
+                "政令で定める" => "Cabinet Order",
+                "省令で定める" => "ministerial ordinance",
+                _ => "subordinate rules",
+            };
+            let what = core[w.len()..].trim_start_matches('も').trim_start_matches('の');
+            let what = if what.contains("場合") {
+                "cases"
+            } else if what.contains("事項") {
+                "matters"
+            } else if what.contains("行為") {
+                "acts"
+            } else if what.contains("者") {
+                "persons"
+            } else {
+                "what is"
+            };
+            let en = format!("{what} specified by {by}");
+            let access =
+                self.field(
+                    &field,
+                    "Bool",
+                    &format!("「{core}」に該当するか（{}の委任事項。定められるまでは入力）。", &w[..w.len() - "で定める".len()]),
+                );
+            let name =
+                self.prop(
+                    path,
+                    &format!("term \"{core}\" en \"{en}\" status \"delegated\""),
+                    &format!("{}_{core}", local_label(path)),
+                    &format!("{}: 「{core}」（委任事項）。", local_label(path)),
+                    &access,
+                );
+            break 'delegated Some(format!("«{name}» x"));
+        };
+        if let Some(d) = delegated {
+            return d;
+        }
+
+        // 「前項各号のいずれかに該当する」: the items already defined.
+        if core.contains("のいずれか") || core.contains("に該当") {
+            let ctx_refs = crate::refs::refs(&core, &self.law.context(path));
+            if let Some(defs) =
+                ctx_refs
+                    .iter()
+                    .filter(|r| r.each && r.law_id.as_deref() == Some(self.law.law_id.as_str()))
+                    .find_map(|r| self.items_at.get(r.path.as_deref()?).cloned()) {
+                let mut parts = Vec::new();
+                if let Some((who, _)) = core.split_once('が') {
+                    if let Some(p) = self.participant(who, "") {
+                        parts.push(p);
+                    }
+                }
+                let calls: Vec<String> = defs.iter().map(|n| format!("«{n}» x")).collect();
+                let joined = if core.contains("いずれにも") {
+                    calls.join(" ∧ ")
+                } else {
+                    calls.join(" ∨ ")
+                };
+                parts.push(format!("({joined})"));
+                return parts.join(" ∧ ");
+            }
+        }
+        if let Some((who, _)) = core.split_once('が') {
+            if let Some(p) = self.participant(who, "") {
+                parts.push(p);
+            }
+        }
+        parts.push(self.leaf(path, text, ""));
+        return parts.join(" ∧ ");
+    }
+
+    fn field(&mut self, name: &str, ty: &str, doc: &str) -> String {
+        if !self.fields.iter().any(|f| f.name == name) {
+            self.fields.push(Field {
+                name: name.into(),
+                ty: ty.into(),
+                doc: doc.into(),
+            });
+        }
+        format!("x.«{name}»")
+    }
+
+    fn fresh(&mut self, base: &str) -> String {
+        let mut name = base.to_owned();
+        let mut k = 2;
+        while !self.names.insert(name.clone()) {
+            name = format!("{base}_{k}");
+            k += 1;
+        }
+        return name;
+    }
+
+    /// A hole for the model: `sorry /- L3: what -/`.
+    fn hole(&mut self, what: &str) -> String {
+        let id = format!("L{}", self.holes.len() + 1);
+        let marker = format!("sorry /- {id}: {} -/", what.replace("-/", "－/"));
+        self.holes.push(Hole {
+            id: id,
+            marker: marker.clone(),
+            what: what.to_owned(),
+        });
+        return marker;
+    }
+
+    fn import_of(&mut self, d: &DeclExport) {
+        if d.module != self.module && d.module.starts_with("Law.") {
+            self.imports.insert(d.module.clone());
+        }
+    }
+
+    /// A leaf: what the parser leaves to judgment, as a cited `Prop` to fill in.
+    fn leaf(&mut self, path: &str, text: &str, note: &str) -> String {
+        let label = local_label(path);
+        let base = format!("{label}_{}", name_from(text));
+        let note = if note.is_empty() {
+            String::new()
+        } else {
+            format!("\n{note}")
+        };
+        let hole = self.hole(&format!("「{}」", one_line(text)));
+        let name = self.prop(path, "", &base, &format!("{label}: 「{}」{note}", one_line(text)), &hole);
+        format!("«{name}» x")
+    }
+
+    /// A check that a person the clause names is what the term defines
+    /// (「電子決済等代行業者が…」「電子決済等代行業者は」).
+    fn participant(&mut self, word: &str, role: &str) -> Option<String> {
+        let word = word.trim_start_matches("当該").trim_start_matches("その");
+        let d = {
+            let export: &Export = self.export;
+            export.decls.iter().find(|d| {
+                return d.provision.is_some() &&
+                    (short(&d.name) == word || d.term.as_ref().is_some_and(|t| t.source == word)) &&
+                    matches!(&d.ir, Some(Decl::Function {
+                        ret: Ty::Prop | Ty::Bool,
+                        params,
+                        ..
+                    }) if matches !(params.first().map(|p| &p.ty), Some(Ty::Named { .. })));
+            })
+        }?;
+        let Some(Decl::Function { params, .. }) = &d.ir else {
+            return None
+        };
+        let ty = lean_ty(&params[0].ty);
+        let name = d.name.clone();
+        self.import_of(d);
+        let access =
+            self.field(&format!("{role}{word}である者"), &ty, &format!("「{word}」とされる者（{}の定義で判断する）。", short(&name)));
+        if let Ty::Named { name: tn, .. } = &params[0].ty {
+            let shape = self.export.decls.iter().find(|x| &x.name == tn).and_then(|x| match &x.ir {
+                Some(Decl::Structure { fields, .. }) => Some(
+                    fields
+                        .iter()
+                        .map(|f| format!("«{}» : {}", short(&f.name), lean_ty(&f.ty)))
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                ),
+                _ => None,
+            });
+            self.inhabit.insert(tn.clone());
+            if let Some(shape) = shape {
+                self.shapes.insert(format!("-- {tn} has the fields {shape} (build it with these in the tests)."));
+            }
+        }
+        let extra = params.len().saturating_sub(1);
+        let holes: String =
+            (0 .. extra)
+                .map(|_| format!(" ({})", self.hole(&format!("{}'s other argument", short(&name)))))
+                .collect();
+        return Some(format!("{name} {access}{holes}"));
+    }
+
+    fn prop(&mut self, path: &str, attrs: &str, name: &str, doc: &str, body: &str) -> String {
+        let name = self.fresh(name);
+        self.defined_at.push((path.to_owned(), name.clone()));
+        let facts = &self.facts;
+        let attrs = if attrs.is_empty() {
+            String::new()
+        } else {
+            format!(", {attrs}")
+        };
+        let text =
+            format!(
+                "/-- {doc} -/\n@[provision \"{path}\"{attrs}]\ndef «{name}» (x : «{facts}») : Prop :=\n  {body}\n\n\
+instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»; infer_instance\n"
+            );
+        self.decls.push(Part {
+            name: Some(name.clone()),
+            choice: None,
+            text: text,
+        });
+        return name;
+    }
+}
+
+/// An ambiguity, by id, with its readings.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Choice {
+    pub default: Option<usize>,
+    pub id: String,
+    pub needs_choice: bool,
+    pub readings: Vec<String>,
+}
+
+struct Field {
+    doc: String,
+    name: String,
+    ty: String,
+}
+
+/// Something left to the model: `L…` an expression, `E…` a gloss, `SUMMARY`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Hole {
+    pub id: String,
+    pub marker: String,
+    pub what: String,
+}
+
+/// How a paragraph uses its items.
+#[derive(Default)]
+struct Items {
+    /// For members: whether one suffices (行為 one may not do) or all are needed.
+    any: bool,
+    /// 「当該各号に定める者」: per item, its case's definition and the second column.
+    cases: Vec<(String, String, String)>,
+    /// Items that are alternative (or joint) conditions: their definitions.
+    conditions: Vec<String>,
+    /// Items listing what an act covers (事項, 行為, 書類): their definitions.
+    members: Vec<String>,
+}
+
 pub fn kanji(mut n: u64) -> String {
     if n == 0 {
         return DIGITS[0].into();
@@ -55,43 +526,23 @@ pub fn kanji(mut n: u64) -> String {
     return s;
 }
 
-/// `52_61_7` → 第五十二条の六十一の七.
-pub fn article_label(article: &str) -> String {
-    let mut parts = article.split('_');
-    let mut s = format!("第{}条", kanji(parts.next().and_then(|p| p.parse().ok()).unwrap_or(0)));
-    for p in parts {
-        s.push('の');
-        s.push_str(&kanji(p.parse().unwrap_or(0)));
-    }
-    return s;
-}
-
-/// `52_61_7/1/2` → 第五十二条の六十一の七第一項第二号.
-pub fn path_label(path: &str) -> String {
-    let parts: Vec<&str> = path.split('/').collect();
-    let mut s = article_label(parts[0]);
-    if let Some(p) = parts.get(1) {
-        s.push_str(&format!("第{}項", kanji(p.parse().unwrap_or(0))));
-    }
-    if let Some(i) = parts.get(2) {
-        let mut it = i.split('_');
-        s.push_str(&format!("第{}号", kanji(it.next().and_then(|x| x.parse().ok()).unwrap_or(0))));
-        for x in it {
-            s.push('の');
-            s.push_str(&kanji(x.parse().unwrap_or(0)));
-        }
-    }
-    for (k, sub) in parts.iter().skip(3).enumerate() {
-        let n: usize = sub.parse().unwrap_or(0);
-        if k == 0 {
-            if let Some(c) = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス".chars().nth(n.saturating_sub(1)) {
-                s.push(c);
-                continue;
-            }
-        }
-        s.push_str(&format!("（{n}）"));
-    }
-    return s;
+fn lean_ty(ty: &Ty) -> String {
+    return match ty {
+        Ty::Bool => "Bool".into(),
+        Ty::Nat => "Nat".into(),
+        Ty::Int => "Int".into(),
+        Ty::Rat => "Rat".into(),
+        Ty::Date => "Date".into(),
+        Ty::Prop => "Prop".into(),
+        Ty::Option { elem } => format!("Option ({})", lean_ty(elem)),
+        Ty::List { elem } => format!("List ({})", lean_ty(elem)),
+        Ty::Named { name, args } if args.is_empty() => name.clone(),
+        Ty::Named { name, args } => format!(
+            "{name} {}",
+            args.iter().map(|a| format!("({})", lean_ty(a))).collect::<Vec<_>>().join(" ")
+        ),
+        _ => "sorry".into(),
+    };
 }
 
 /// The label within its article (第一項第二号), for names inside the article's namespace.
@@ -102,26 +553,6 @@ pub fn local_label(path: &str) -> String {
         Some(rest) if !rest.is_empty() => rest.to_owned(),
         _ => full,
     };
-}
-
-/// 「三百万円」「三年」 and the like: kanji with 万/億.
-pub fn big_number(s: &str) -> Option<u64> {
-    let mut total = 0u64;
-    let mut rest = s;
-    for (mark, unit) in [("億", 100_000_000u64), ("万", 10_000)] {
-        if let Some((head, tail)) = rest.split_once(mark) {
-            total += parse::number(head).unwrap_or(1) * unit;
-            rest = tail;
-        }
-    }
-    if !rest.is_empty() {
-        total += parse::number(rest)?;
-    }
-    return Some(total);
-}
-
-fn one_line(s: &str) -> String {
-    return s.split_whitespace().collect::<Vec<_>>().join(" ");
 }
 
 /// A name from statute words: particles that only join the clause dropped,
@@ -154,6 +585,83 @@ fn name_from(text: &str) -> String {
     return t.chars().take(16).collect();
 }
 
+fn one_line(s: &str) -> String {
+    return s.split_whitespace().collect::<Vec<_>>().join(" ");
+}
+
+/// A piece of the module: a declaration (named), a choice (an ambiguity's line) or
+/// a comment.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Part {
+    pub choice: Option<String>,
+    pub name: Option<String>,
+    pub text: String,
+}
+
+/// `52_61_7/1/2` → 第五十二条の六十一の七第一項第二号.
+pub fn path_label(path: &str) -> String {
+    let parts: Vec<&str> = path.split('/').collect();
+    let mut s = article_label(parts[0]);
+    if let Some(p) = parts.get(1) {
+        s.push_str(&format!("第{}項", kanji(p.parse().unwrap_or(0))));
+    }
+    if let Some(i) = parts.get(2) {
+        let mut it = i.split('_');
+        s.push_str(&format!("第{}号", kanji(it.next().and_then(|x| x.parse().ok()).unwrap_or(0))));
+        for x in it {
+            s.push('の');
+            s.push_str(&kanji(x.parse().unwrap_or(0)));
+        }
+    }
+    for (k, sub) in parts.iter().skip(3).enumerate() {
+        let n: usize = sub.parse().unwrap_or(0);
+        if k == 0 {
+            if let Some(c) = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス".chars().nth(n.saturating_sub(1)) {
+                s.push(c);
+                continue;
+            }
+        }
+        s.push_str(&format!("（{n}）"));
+    }
+    return s;
+}
+
+fn penalty(text: &str) -> Option<String> {
+    let t = parse::strip_parens(text).outer;
+    let grab = |marker: &str| -> Option<(String, String)> {
+        let i = t.find(marker)?;
+        let head: String =
+            t[..i]
+                .chars()
+                .rev()
+                .take_while(|c| parse::is_numeral(*c) || *c == '万' || *c == '億')
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect();
+        return Some((head, t[i..].to_owned()));
+    };
+    if t.contains("過料") {
+        let (n, _) = grab("円以下の過料")?;
+        return Some(format!(".administrativeFine {}", big_number(&n)?));
+    }
+    let months =
+        grab("年以下の拘禁刑")
+            .or_else(|| grab("年以下の懲役"))
+            .and_then(|(n, _)| big_number(&n).map(|y| y * 12))
+            .or_else(|| grab("月以下の拘禁刑").and_then(|(n, _)| big_number(&n)));
+    let fine = grab("円以下の罰金").and_then(|(n, _)| big_number(&n));
+    if months.is_none() && fine.is_none() {
+        return None;
+    }
+    let opt = |v: Option<u64>| v.map(|v| format!("(some {v})")).unwrap_or_else(|| "none".into());
+    return Some(format!(".criminal {} {} {}", opt(months), opt(fine), t.contains("併科")));
+}
+
+fn segments_of(s: &Sentence, kinds: &[SegmentKind]) -> Vec<String> {
+    return s.segments.iter().filter(|x| kinds.contains(&x.kind)).map(|x| x.text.clone()).collect();
+}
+
 fn short(name: &str) -> &str {
     return match name.rfind('«') {
         Some(i) => name[i..].trim_start_matches('«').trim_end_matches('»'),
@@ -161,201 +669,23 @@ fn short(name: &str) -> &str {
     };
 }
 
-fn lean_ty(ty: &Ty) -> String {
-    return match ty {
-        Ty::Bool => "Bool".into(),
-        Ty::Nat => "Nat".into(),
-        Ty::Int => "Int".into(),
-        Ty::Rat => "Rat".into(),
-        Ty::Date => "Date".into(),
-        Ty::Prop => "Prop".into(),
-        Ty::Option { elem } => format!("Option ({})", lean_ty(elem)),
-        Ty::List { elem } => format!("List ({})", lean_ty(elem)),
-        Ty::Named { name, args } if args.is_empty() => name.clone(),
-        Ty::Named { name, args } => format!(
-            "{name} {}",
-            args.iter().map(|a| format!("({})", lean_ty(a))).collect::<Vec<_>>().join(" ")
-        ),
-        _ => "sorry".into(),
-    };
-}
-
-/// A piece of the module: a declaration (named), a choice (an ambiguity's line) or
-/// a comment.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Part {
-    pub name: Option<String>,
-    pub choice: Option<String>,
-    pub text: String,
-}
-
-/// Something left to the model: `L…` an expression, `E…` a gloss, `SUMMARY`.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Hole {
-    pub id: String,
-    pub marker: String,
-    pub what: String,
-}
-
-/// An ambiguity, by id, with its readings.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Choice {
-    pub id: String,
-    pub needs_choice: bool,
-    pub readings: Vec<String>,
-    pub default: Option<usize>,
-}
-
 /// A module with holes, and how to fill them.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Skeleton {
-    /// Imports to the facts structure's header line.
-    pub head: String,
+    pub choices: Vec<Choice>,
     /// The facts structure's fields as generated.
     pub fields: Vec<String>,
-    pub parts: Vec<Part>,
     pub foot: String,
+    /// Imports to the facts structure's header line.
+    pub head: String,
     pub holes: Vec<Hole>,
-    pub choices: Vec<Choice>,
     /// `«銀行法» «銀行法».«第…条»`: what the tests open.
     #[serde(default)]
     pub opens: String,
-}
-
-/// The text of a fenced block tagged `tag` (「`` ```leaves ``」 or 「`` ```lean leaves ``」).
-fn block<'a>(text: &'a str, tag: &str) -> Option<&'a str> {
-    let start =
-        [format!("```{tag}"), format!("```lean {tag}")].iter().filter_map(|m| text.find(m.as_str())).min()?;
-    let rest = &text[start..];
-    let body = &rest[rest.find('\n')? + 1..];
-    if body.starts_with("```") {
-        return Some("");
-    }
-    let end = body.find("\n```").unwrap_or(body.len());
-    return Some(&body[..end]);
-}
-
-/// Test cases from a fenced `cases` block:
-///
-/// ```text
-/// case «三十日目» : 第一項: 起算日から三十日目に届出
-///   «届出日» := some ⟨2026, 1, 31⟩
-///   holds «第一項の義務を履行した»
-///   fails «第二項の失効事由に当たる»
-///   «第一項の義務» = some (.onOrBefore ⟨2026, 1, 31⟩)
-/// case «三十一日目» from «三十日目» : the day after
-///   …
-/// ```
-pub fn tests_from_cases(opens: &str, rules: &[String], cases: &str) -> Result<String, String> {
-    struct Case {
-        name: String,
-        from: Option<String>,
-        doc: String,
-        fields: Vec<String>,
-        checks: Vec<String>,
-    }
-
-    let mut all: Vec<Case> = Vec::new();
-    for line in cases.lines() {
-        if line.trim().is_empty() || line.trim_start().starts_with("--") {
-            continue;
-        }
-        if let Some(rest) = line.strip_prefix("case ") {
-            let (head, doc) = rest.split_once(" : ").or_else(|| rest.split_once(':')).unwrap_or((rest, ""));
-            let (name, from) = match head.split_once(" from ") {
-                Some((n, f)) => (n.trim().to_owned(), Some(f.trim().to_owned())),
-                None => (head.trim().to_owned(), None),
-            };
-            if !name.starts_with('«') {
-                return Err(format!("```cases: a case name is «…»: {line}"));
-            }
-            all.push(Case {
-                name: name,
-                from: from,
-                doc: doc.trim().to_owned(),
-                fields: vec![],
-                checks: vec![],
-            });
-            continue;
-        }
-        let Some(case) = all.last_mut() else {
-            return Err(format!("```cases: a line before the first `case`: {line}"));
-        };
-        let t = line.trim();
-        if let Some(rule) = t.strip_prefix("holds ") {
-            case.checks.push(format!("example : {} {} := by decide", rule.trim(), case.name));
-        } else if let Some(rule) = t.strip_prefix("fails ") {
-            case.checks.push(format!("example : ¬ {} {} := by decide", rule.trim(), case.name));
-        } else if t.starts_with('«') && t.contains(":=") {
-            case.fields.push(t.to_owned());
-        } else if t.starts_with('«') && t.contains(" = ") {
-            let (rule, value) = t.split_once(" = ").unwrap();
-            case.checks.push(format!("example : {} {} = {} := by decide", rule.trim(), case.name, value.trim()));
-        } else if let Some(last) = case.fields.last_mut() {
-            last.push(' ');
-            last.push_str(t);
-        } else {
-            return Err(format!("```cases: unreadable line: {line}"));
-        }
-    }
-    if all.is_empty() {
-        return Err("```cases has no `case`".into());
-    }
-    let mut out = format!("import Law\n\nopen Horei {opens}\n\n");
-    for c in &all {
-        let base = c.from.clone().unwrap_or_else(|| "(default : «事実»)".into());
-        out.push_str(&format!("/-- {} -/\ndef {} : «事実» :=\n  {{ {base} with\n", c.doc, c.name));
-        for (i, f) in c.fields.iter().enumerate() {
-            let sep = if i + 1 < c.fields.len() {
-                ","
-            } else {
-                ""
-            };
-            out.push_str(&format!("    {f}{sep}\n"));
-        }
-        out.push_str("  }\n\n");
-        for e in &c.checks {
-            out.push_str(e);
-            out.push('\n');
-        }
-        for r in rules {
-            out.push_str(&format!("#vector «{r}» {}\n", c.name));
-        }
-        out.push('\n');
-    }
-    return Ok(out);
+    pub parts: Vec<Part>,
 }
 
 impl Skeleton {
-    /// The rules the parser built (not leaves): what every test case records for the
-    /// interpreter.
-    pub fn rules(&self) -> Vec<String> {
-        return self
-            .parts
-            .iter()
-            .filter(|p| !p.text.contains("sorry /- L") && p.text.contains("def «"))
-            .filter_map(|p| p.name.clone())
-            .collect();
-    }
-
-    /// The tests: generated from a `` ```cases `` block, or a `` ```lean tests `` block as written.
-    pub fn tests(&self, answer: &str) -> Result<String, String> {
-        if let Some(c) = block(answer, "cases") {
-            return tests_from_cases(&self.opens, &self.rules(), c);
-        }
-        return block(answer, "tests").map(str::to_owned).ok_or_else(|| "no ```cases block in the answer".into());
-    }
-
-    /// The module with its holes, as shown to the model.
-    pub fn text(&self) -> String {
-        return self.render(
-            &self.fields,
-            "-- DECLARATIONS: types the facts need go here\n",
-            "  -- FIELDS: add the plain facts the leaves need\n",
-            &self.parts,
-        );
-    }
-
     fn render(&self, fields: &[String], declarations: &str, field_marker: &str, parts: &[Part]) -> String {
         let mut out = self.head.clone();
         out.push_str(declarations);
@@ -370,6 +700,17 @@ impl Skeleton {
         }
         out.push_str(&self.foot);
         return out;
+    }
+
+    /// The rules the parser built (not leaves): what every test case records for the
+    /// interpreter.
+    pub fn rules(&self) -> Vec<String> {
+        return self
+            .parts
+            .iter()
+            .filter(|p| !p.text.contains("sorry /- L") && p.text.contains("def «"))
+            .filter_map(|p| p.name.clone())
+            .collect();
     }
 
     /// The module from an answer giving the holes (`` ```leaves ``), and optionally
@@ -550,370 +891,24 @@ impl Skeleton {
         out = out.replace("⟪SUMMARY⟫", &get("SUMMARY").unwrap_or_else(|| "(no summary)".into()));
         return Ok(fill(&out));
     }
-}
 
-struct Field {
-    name: String,
-    ty: String,
-    doc: String,
-}
-
-struct Builder<'a> {
-    law: &'a LawIndex<'a>,
-    export: &'a Export,
-    facts: String,
-    fields: Vec<Field>,
-    imports: BTreeSet<String>,
-    decls: Vec<Part>,
-    holes: Vec<Hole>,
-    choices: Vec<Choice>,
-    /// Ambiguities per path so far, for their ids.
-    ambiguity_count: std::collections::BTreeMap<String, usize>,
-    names: BTreeSet<String>,
-    module: String,
-    /// Item definitions by paragraph path, for 「前項各号」.
-    items_at: std::collections::BTreeMap<String, Vec<String>>,
-    /// Declarations made so far, by the path they cite.
-    defined_at: Vec<(String, String)>,
-    /// The fields of structures the skeleton uses, for the tests.
-    shapes: BTreeSet<String>,
-    /// Corpus types the facts use, which get an `Inhabited` instance here so test
-    /// cases can start from `default`.
-    inhabit: BTreeSet<String>,
-}
-
-impl Builder<'_> {
-    fn fresh(&mut self, base: &str) -> String {
-        let mut name = base.to_owned();
-        let mut k = 2;
-        while !self.names.insert(name.clone()) {
-            name = format!("{base}_{k}");
-            k += 1;
+    /// The tests: generated from a `` ```cases `` block, or a `` ```lean tests `` block as written.
+    pub fn tests(&self, answer: &str) -> Result<String, String> {
+        if let Some(c) = block(answer, "cases") {
+            return tests_from_cases(&self.opens, &self.rules(), c);
         }
-        return name;
+        return block(answer, "tests").map(str::to_owned).ok_or_else(|| "no ```cases block in the answer".into());
     }
 
-    fn field(&mut self, name: &str, ty: &str, doc: &str) -> String {
-        if !self.fields.iter().any(|f| f.name == name) {
-            self.fields.push(Field {
-                name: name.into(),
-                ty: ty.into(),
-                doc: doc.into(),
-            });
-        }
-        format!("x.«{name}»")
-    }
-
-    fn import_of(&mut self, d: &DeclExport) {
-        if d.module != self.module && d.module.starts_with("Law.") {
-            self.imports.insert(d.module.clone());
-        }
-    }
-
-    fn prop(&mut self, path: &str, attrs: &str, name: &str, doc: &str, body: &str) -> String {
-        let name = self.fresh(name);
-        self.defined_at.push((path.to_owned(), name.clone()));
-        let facts = &self.facts;
-        let attrs = if attrs.is_empty() {
-            String::new()
-        } else {
-            format!(", {attrs}")
-        };
-        let text =
-            format!(
-                "/-- {doc} -/\n@[provision \"{path}\"{attrs}]\ndef «{name}» (x : «{facts}») : Prop :=\n  {body}\n\n\
-instance (x : «{facts}») : Decidable («{name}» x) := by\n  unfold «{name}»; infer_instance\n"
-            );
-        self.decls.push(Part {
-            name: Some(name.clone()),
-            choice: None,
-            text: text,
-        });
-        return name;
-    }
-
-    fn comment(&mut self, text: String) {
-        self.decls.push(Part {
-            name: None,
-            choice: None,
-            text: text,
-        });
-    }
-
-    /// A hole for the model: `sorry /- L3: what -/`.
-    fn hole(&mut self, what: &str) -> String {
-        let id = format!("L{}", self.holes.len() + 1);
-        let marker = format!("sorry /- {id}: {} -/", what.replace("-/", "－/"));
-        self.holes.push(Hole {
-            id: id,
-            marker: marker.clone(),
-            what: what.to_owned(),
-        });
-        return marker;
-    }
-
-    /// Records an ambiguity: a choice for the model where nothing settles it.
-    fn ambiguity(&mut self, path: &str, a: &parse::Ambiguity) {
-        let k = self.ambiguity_count.entry(path.to_owned()).or_default();
-        *k += 1;
-        let id = format!("{path}#{k}");
-        let head = if a.needs_choice() {
-            "AMBIGUOUS"
-        } else {
-            "CONVENTION"
-        };
-        let text = format!("-- {head} {id}: {}\n", a.describe());
-        self.choices.push(Choice {
-            id: id.clone(),
-            needs_choice: a.needs_choice(),
-            readings: a.readings.clone(),
-            default: a.default,
-        });
-        self.decls.push(Part {
-            name: None,
-            choice: Some(id),
-            text: text,
-        });
-    }
-
-    /// A leaf: what the parser leaves to judgment, as a cited `Prop` to fill in.
-    fn leaf(&mut self, path: &str, text: &str, note: &str) -> String {
-        let label = local_label(path);
-        let base = format!("{label}_{}", name_from(text));
-        let note = if note.is_empty() {
-            String::new()
-        } else {
-            format!("\n{note}")
-        };
-        let hole = self.hole(&format!("「{}」", one_line(text)));
-        let name = self.prop(path, "", &base, &format!("{label}: 「{}」{note}", one_line(text)), &hole);
-        format!("«{name}» x")
-    }
-
-    /// Who the rule binds or is about, when the corpus has no definition for it: a
-    /// leaf, so the rule still asks (「銀行は、…してはならない」 binds a bank only). Authorities
-    /// and non-persons (「前項の契約には」) are skipped.
-    fn actor(&mut self, path: &str, who: &str) -> Option<String> {
-        let who = who.trim_start_matches("当該").trim_start_matches("その");
-        if who.is_empty() || who.ends_with('に') || who.ends_with("には") ||
-            ["内閣総理大臣", "大臣", "長官", "知事", "行政庁", "裁判所", "委員会", "市町村長"].iter().any(|a| who.ends_with(a)) {
-            return None;
-        }
-        return Some(
-            self.leaf(path, &format!("{who}である"), &format!("規定が及ぶのは「{who}」に限られる（その定義が符号化されていないため、事実として判断する）。")),
+    /// The module with its holes, as shown to the model.
+    pub fn text(&self) -> String {
+        return self.render(
+            &self.fields,
+            "-- DECLARATIONS: types the facts need go here\n",
+            "  -- FIELDS: add the plain facts the leaves need\n",
+            &self.parts,
         );
     }
-
-    /// A check that a person the clause names is what the term defines
-    /// (「電子決済等代行業者が…」「電子決済等代行業者は」).
-    fn participant(&mut self, word: &str, role: &str) -> Option<String> {
-        let word = word.trim_start_matches("当該").trim_start_matches("その");
-        let d = {
-            let export: &Export = self.export;
-            export.decls.iter().find(|d| {
-                return d.provision.is_some() &&
-                    (short(&d.name) == word || d.term.as_ref().is_some_and(|t| t.source == word)) &&
-                    matches!(&d.ir, Some(Decl::Function {
-                        ret: Ty::Prop | Ty::Bool,
-                        params,
-                        ..
-                    }) if matches !(params.first().map(|p| &p.ty), Some(Ty::Named { .. })));
-            })
-        }?;
-        let Some(Decl::Function { params, .. }) = &d.ir else {
-            return None
-        };
-        let ty = lean_ty(&params[0].ty);
-        let name = d.name.clone();
-        self.import_of(d);
-        let access =
-            self.field(&format!("{role}{word}である者"), &ty, &format!("「{word}」とされる者（{}の定義で判断する）。", short(&name)));
-        if let Ty::Named { name: tn, .. } = &params[0].ty {
-            let shape = self.export.decls.iter().find(|x| &x.name == tn).and_then(|x| match &x.ir {
-                Some(Decl::Structure { fields, .. }) => Some(
-                    fields
-                        .iter()
-                        .map(|f| format!("«{}» : {}", short(&f.name), lean_ty(&f.ty)))
-                        .collect::<Vec<_>>()
-                        .join(", "),
-                ),
-                _ => None,
-            });
-            self.inhabit.insert(tn.clone());
-            if let Some(shape) = shape {
-                self.shapes.insert(format!("-- {tn} has the fields {shape} (build it with these in the tests)."));
-            }
-        }
-        let extra = params.len().saturating_sub(1);
-        let holes: String =
-            (0 .. extra)
-                .map(|_| format!(" ({})", self.hole(&format!("{}'s other argument", short(&name)))))
-                .collect();
-        return Some(format!("{name} {access}{holes}"));
-    }
-
-    /// One condition segment as an expression.
-    fn condition(&mut self, path: &str, text: &str, items: &Items) -> String {
-        let mut parts = Vec::new();
-        let core = parse::strip_parens(text).outer;
-
-        // 「Xが次の各号のいずれかに該当することとなつたときは、当該各号に定める者は」: each item is its own duty's condition.
-        if core.contains("各号") && !items.cases.is_empty() {
-            return match core.split_once('が') {
-                Some((who, _)) => self.participant(who, "").unwrap_or_else(|| "True".into()),
-                None => "True".into(),
-            };
-        }
-
-        // 「Xが次の各号のいずれかに該当するとき」
-        if core.contains("各号") && !items.conditions.is_empty() {
-            if let Some((who, _)) = core.split_once('が') {
-                if let Some(p) = self.participant(who, "") {
-                    parts.push(p);
-                }
-            }
-            let calls: Vec<String> = items.conditions.iter().map(|n| format!("«{n}» x")).collect();
-            let joined = if core.contains("いずれにも") {
-                calls.join(" ∧ ")
-            } else {
-                calls.join(" ∨ ")
-            };
-            parts.push(format!("({joined})"));
-            return parts.join(" ∧ ");
-        }
-        let delegated = 'delegated: {
-            let words = ["内閣府令で定める", "政令で定める", "省令で定める", "規則で定める", "命令で定める"];
-            let Some(w) = words.iter().find(|w| text.contains(*w)) else {
-                break 'delegated None;
-            };
-            let core = name_from(text);
-
-            // Only a bare delegated category (「内閣府令で定める場合」), not a clause that merely
-            // mentions one.
-            if !core.starts_with(w) || core.chars().count() > w.chars().count() + 6 {
-                break 'delegated None;
-            }
-            let field = format!("{}の{core}に該当する", path_label(path));
-            let by = match *w {
-                "内閣府令で定める" => "Cabinet Office Ordinance",
-                "政令で定める" => "Cabinet Order",
-                "省令で定める" => "ministerial ordinance",
-                _ => "subordinate rules",
-            };
-            let what = core[w.len()..].trim_start_matches('も').trim_start_matches('の');
-            let what = if what.contains("場合") {
-                "cases"
-            } else if what.contains("事項") {
-                "matters"
-            } else if what.contains("行為") {
-                "acts"
-            } else if what.contains("者") {
-                "persons"
-            } else {
-                "what is"
-            };
-            let en = format!("{what} specified by {by}");
-            let access =
-                self.field(
-                    &field,
-                    "Bool",
-                    &format!("「{core}」に該当するか（{}の委任事項。定められるまでは入力）。", &w[..w.len() - "で定める".len()]),
-                );
-            let name =
-                self.prop(
-                    path,
-                    &format!("term \"{core}\" en \"{en}\" status \"delegated\""),
-                    &format!("{}_{core}", local_label(path)),
-                    &format!("{}: 「{core}」（委任事項）。", local_label(path)),
-                    &access,
-                );
-            break 'delegated Some(format!("«{name}» x"));
-        };
-        if let Some(d) = delegated {
-            return d;
-        }
-
-        // 「前項各号のいずれかに該当する」: the items already defined.
-        if core.contains("のいずれか") || core.contains("に該当") {
-            let ctx_refs = crate::refs::refs(&core, &self.law.context(path));
-            if let Some(defs) =
-                ctx_refs
-                    .iter()
-                    .filter(|r| r.each && r.law_id.as_deref() == Some(self.law.law_id.as_str()))
-                    .find_map(|r| self.items_at.get(r.path.as_deref()?).cloned()) {
-                let mut parts = Vec::new();
-                if let Some((who, _)) = core.split_once('が') {
-                    if let Some(p) = self.participant(who, "") {
-                        parts.push(p);
-                    }
-                }
-                let calls: Vec<String> = defs.iter().map(|n| format!("«{n}» x")).collect();
-                let joined = if core.contains("いずれにも") {
-                    calls.join(" ∧ ")
-                } else {
-                    calls.join(" ∨ ")
-                };
-                parts.push(format!("({joined})"));
-                return parts.join(" ∧ ");
-            }
-        }
-        if let Some((who, _)) = core.split_once('が') {
-            if let Some(p) = self.participant(who, "") {
-                parts.push(p);
-            }
-        }
-        parts.push(self.leaf(path, text, ""));
-        return parts.join(" ∧ ");
-    }
-}
-
-/// How a paragraph uses its items.
-#[derive(Default)]
-struct Items {
-    /// Items that are alternative (or joint) conditions: their definitions.
-    conditions: Vec<String>,
-    /// 「当該各号に定める者」: per item, its case's definition and the second column.
-    cases: Vec<(String, String, String)>,
-    /// Items listing what an act covers (事項, 行為, 書類): their definitions.
-    members: Vec<String>,
-    /// For members: whether one suffices (行為 one may not do) or all are needed.
-    any: bool,
-}
-
-fn segments_of(s: &Sentence, kinds: &[SegmentKind]) -> Vec<String> {
-    return s.segments.iter().filter(|x| kinds.contains(&x.kind)).map(|x| x.text.clone()).collect();
-}
-
-fn penalty(text: &str) -> Option<String> {
-    let t = parse::strip_parens(text).outer;
-    let grab = |marker: &str| -> Option<(String, String)> {
-        let i = t.find(marker)?;
-        let head: String =
-            t[..i]
-                .chars()
-                .rev()
-                .take_while(|c| parse::is_numeral(*c) || *c == '万' || *c == '億')
-                .collect::<Vec<_>>()
-                .into_iter()
-                .rev()
-                .collect();
-        return Some((head, t[i..].to_owned()));
-    };
-    if t.contains("過料") {
-        let (n, _) = grab("円以下の過料")?;
-        return Some(format!(".administrativeFine {}", big_number(&n)?));
-    }
-    let months =
-        grab("年以下の拘禁刑")
-            .or_else(|| grab("年以下の懲役"))
-            .and_then(|(n, _)| big_number(&n).map(|y| y * 12))
-            .or_else(|| grab("月以下の拘禁刑").and_then(|(n, _)| big_number(&n)));
-    let fine = grab("円以下の罰金").and_then(|(n, _)| big_number(&n));
-    if months.is_none() && fine.is_none() {
-        return None;
-    }
-    let opt = |v: Option<u64>| v.map(|v| format!("(some {v})")).unwrap_or_else(|| "none".into());
-    return Some(format!(".criminal {} {} {}", opt(months), opt(fine), t.contains("併科")));
 }
 
 /// The skeleton of `article`'s module, or None when the article is unknown.
@@ -1506,88 +1501,93 @@ def «{duty}» (x : «{facts}») : Option Deadline :=\n  if {cond}\n  then some 
     return Some(sk);
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn labels() {
-        assert_eq!(article_label("52_61_7"), "第五十二条の六十一の七");
-        assert_eq!(path_label("52_61_7/1/2"), "第五十二条の六十一の七第一項第二号");
-        assert_eq!(path_label("13_3/1/3/2"), "第十三条の三第一項第三号ロ");
-        assert_eq!(kanji(120), "百二十");
-        assert_eq!(kanji(1000), "千");
+/// Test cases from a fenced `cases` block:
+///
+/// ```text
+/// case «三十日目» : 第一項: 起算日から三十日目に届出
+///   «届出日» := some ⟨2026, 1, 31⟩
+///   holds «第一項の義務を履行した»
+///   fails «第二項の失効事由に当たる»
+///   «第一項の義務» = some (.onOrBefore ⟨2026, 1, 31⟩)
+/// case «三十一日目» from «三十日目» : the day after
+///   …
+/// ```
+pub fn tests_from_cases(opens: &str, rules: &[String], cases: &str) -> Result<String, String> {
+    struct Case {
+        checks: Vec<String>,
+        doc: String,
+        fields: Vec<String>,
+        from: Option<String>,
+        name: String,
     }
 
-    #[test]
-    fn splicing() {
-        let sk = Skeleton {
-            head: "import Horei\n/-! # ⟪SUMMARY⟫ -/\n".into(),
-            fields: vec!["structure «事実» where\n".into()],
-            parts: vec![Part {
-                name: None,
-                choice: Some("1/1#1".into()),
-                text: "-- AMBIGUOUS 1/1#1: …\n".into(),
-            }, Part {
-                name: Some("A".into()),
-                choice: None,
-                text: "def «A» (x : «事実») : Prop :=\n  sorry /- L1: 「甲」 -/\n".into(),
-            }, Part {
-                name: Some("B".into()),
-                choice: None,
-                text: "/-- B -/\ndef «B» (x : «事実») : Prop :=\n  «A» x ∧ sorry /- L2: 「乙」 -/\n".into(),
-            }],
-            foot: "end\n".into(),
-            holes: vec![Hole {
-                id: "L1".into(),
-                marker: "sorry /- L1: 「甲」 -/".into(),
-                what: "「甲」".into(),
-            }, Hole {
-                id: "L2".into(),
-                marker: "sorry /- L2: 「乙」 -/".into(),
-                what: "「乙」".into(),
-            }],
-            choices: vec![Choice {
-                id: "1/1#1".into(),
-                needs_choice: true,
-                readings: vec!["r0".into(), "r1".into()],
-                default: Some(0),
-            }],
-            opens: "«法»".into(),
+    let mut all: Vec<Case> = Vec::new();
+    for line in cases.lines() {
+        if line.trim().is_empty() || line.trim_start().starts_with("--") {
+            continue;
+        }
+        if let Some(rest) = line.strip_prefix("case ") {
+            let (head, doc) = rest.split_once(" : ").or_else(|| rest.split_once(':')).unwrap_or((rest, ""));
+            let (name, from) = match head.split_once(" from ") {
+                Some((n, f)) => (n.trim().to_owned(), Some(f.trim().to_owned())),
+                None => (head.trim().to_owned(), None),
+            };
+            if !name.starts_with('«') {
+                return Err(format!("```cases: a case name is «…»: {line}"));
+            }
+            all.push(Case {
+                name: name,
+                from: from,
+                doc: doc.trim().to_owned(),
+                fields: vec![],
+                checks: vec![],
+            });
+            continue;
+        }
+        let Some(case) = all.last_mut() else {
+            return Err(format!("```cases: a line before the first `case`: {line}"));
         };
-        let cases = "case «甲» : 何もない\n  holds «A»\ncase «乙» from «甲» : p\n  «p» := true\n  «B» = true\n";
-        let tests = tests_from_cases(&sk.opens, &["A".into()], cases).unwrap();
-        assert!(tests.contains("def «乙» : «事実» :=\n  { «甲» with\n    «p» := true\n  }"), "{tests}");
-        assert!(
-            tests.contains("example : «A» «甲» := by decide") && tests.contains("example : «B» «乙» = true := by decide"),
-            "{tests}"
-        );
-        assert!(tests.contains("#vector «A» «乙»"), "{tests}");
-        assert!(sk.splice("```leaves\nL1 := x.«p»\n```").unwrap_err().contains("L2"));
-        let out =
-            sk
-                .splice(
-                    "```leaves\nL1 := x.«p» ∧\n  x.«q»\nL2 := True\nSUMMARY := s\n```\n```lean fields\n«p» : Bool\n«q» : Bool\n```\n\
-```readings\n1/1#1: 1 because\n```\n```lean replace\n/-- B, fixed -/\ndef «B» (x : «事実») : Prop :=\n  «A» x\n\ninstance : True := trivial\n\ndef «C» (x : «事実») : Prop := True\n```\n",
-                )
-                .unwrap();
-        assert!(out.contains("(x.«p» ∧\n      x.«q»)"), "{out}");
-        assert!(out.contains("  «p» : Bool\n  «q» : Bool\n"), "{out}");
-        assert!(out.contains("-- reading 1/1#1 = 1: r1 — because"), "{out}");
-        assert!(out.contains("/-- B, fixed -/") && !out.contains("L2"), "{out}");
-        assert!(out.contains("instance : True := trivial"), "{out}");
-        assert!(out.find("«C»").unwrap() < out.find("def «A»").unwrap(), "{out}");
-        assert!(out.contains("/-! # s -/"), "{out}");
-        assert!(sk.splice("```leaves\nL1 := a\nL2 := b\n```\n```readings\n1/1#1: 5 no\n```").is_err());
+        let t = line.trim();
+        if let Some(rule) = t.strip_prefix("holds ") {
+            case.checks.push(format!("example : {} {} := by decide", rule.trim(), case.name));
+        } else if let Some(rule) = t.strip_prefix("fails ") {
+            case.checks.push(format!("example : ¬ {} {} := by decide", rule.trim(), case.name));
+        } else if t.starts_with('«') && t.contains(":=") {
+            case.fields.push(t.to_owned());
+        } else if t.starts_with('«') && t.contains(" = ") {
+            let (rule, value) = t.split_once(" = ").unwrap();
+            case.checks.push(format!("example : {} {} = {} := by decide", rule.trim(), case.name, value.trim()));
+        } else if let Some(last) = case.fields.last_mut() {
+            last.push(' ');
+            last.push_str(t);
+        } else {
+            return Err(format!("```cases: unreadable line: {line}"));
+        }
     }
-
-    #[test]
-    fn penalties() {
-        assert_eq!(
-            penalty("三年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する。").as_deref(),
-            Some(".criminal (some 36) (some 3000000) true")
-        );
-        assert_eq!(penalty("百万円以下の過料に処する。").as_deref(), Some(".administrativeFine 1000000"));
-        assert_eq!(penalty("一年以下の拘禁刑又は三百万円以下の罰金に処する。").as_deref(), Some(".criminal (some 12) (some 3000000) false"));
+    if all.is_empty() {
+        return Err("```cases has no `case`".into());
     }
+    let mut out = format!("import Law\n\nopen Horei {opens}\n\n");
+    for c in &all {
+        let base = c.from.clone().unwrap_or_else(|| "(default : «事実»)".into());
+        out.push_str(&format!("/-- {} -/\ndef {} : «事実» :=\n  {{ {base} with\n", c.doc, c.name));
+        for (i, f) in c.fields.iter().enumerate() {
+            let sep = if i + 1 < c.fields.len() {
+                ","
+            } else {
+                ""
+            };
+            out.push_str(&format!("    {f}{sep}\n"));
+        }
+        out.push_str("  }\n\n");
+        for e in &c.checks {
+            out.push_str(e);
+            out.push('\n');
+        }
+        for r in rules {
+            out.push_str(&format!("#vector «{r}» {}\n", c.name));
+        }
+        out.push('\n');
+    }
+    return Ok(out);
 }

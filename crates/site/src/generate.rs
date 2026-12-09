@@ -18,6 +18,58 @@
 //! Coverage follows `tools/coverage.py`: an element is `cited` when a declaration
 //! cites it exactly, `covered` when an ancestor is cited, `partial` when a
 //! descendant is cited, otherwise `none`.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LAW: &str =
+        r#"<Law><law_id>X1</law_id><law_revision_id>r</law_revision_id><LawNum>n</LawNum><LawTitle>t</LawTitle><LawBody>
+<MainProvision><Article Num="1"><ArticleTitle>第一条</ArticleTitle><Paragraph Num="1"><ParagraphSentence><Sentence>次の表のとおり。</Sentence></ParagraphSentence>
+<TableStruct><Table>
+<TableRow><TableColumn rowspan="2"><Sentence>甲</Sentence></TableColumn><TableColumn colspan="2"><Sentence>乙</Sentence></TableColumn></TableRow>
+<TableRow><TableColumn><Sentence>丙</Sentence></TableColumn><TableColumn><Sentence>丁</Sentence><Sentence>戊</Sentence></TableColumn></TableRow>
+</Table></TableStruct></Paragraph></Article></MainProvision>
+<AppdxTable><AppdxTableTitle>別表第一</AppdxTableTitle><RelatedArticleNum>（第一条関係）</RelatedArticleNum>
+<TableStruct><Table><TableRow><TableColumn><Sentence>区分</Sentence></TableColumn><TableColumn><Sentence>金額</Sentence></TableColumn></TableRow>
+<TableRow><TableColumn><Sentence>一般</Sentence></TableColumn><TableColumn><Sentence>千円</Sentence></TableColumn></TableRow></Table></TableStruct></AppdxTable>
+<AppdxStyle><AppdxStyleTitle>別紙様式第１号</AppdxStyleTitle><StyleStruct><Style><Fig src=""/></Style></StyleStruct></AppdxStyle>
+</LawBody></Law>"#;
+
+    fn find<'n>(n: &'n Node, path: &str) -> Option<&'n Node> {
+        if n.path.as_deref() == Some(path) {
+            return Some(n);
+        }
+        return n.children.iter().find_map(|c| find(c, path));
+    }
+
+    #[test]
+    fn tables_keep_rows_and_cells_and_appendices_are_citable() {
+        let export: Export = serde_json::from_value(serde_json::json!({
+            "instruments":[],
+            "decls":[],
+            "vectors":[],
+            "views":[],
+            "conflicts":[]
+        })).unwrap();
+        let (law, _, _) = law_file(LAW, &export).unwrap();
+        let article = find(&law.root, "1/1").unwrap();
+        let table = article.children.iter().find(|c| c.tag == "Table").unwrap();
+        let rows: Vec<&str> = table.children.iter().map(|r| r.text.as_str()).collect();
+
+        // 甲 spans two rows, 乙 two columns; a cell's sentences stay apart
+        assert_eq!(rows, ["甲 ｜ 乙 ｜ ", "甲 ｜ 丙 ｜ 丁　戊"]);
+        assert!(table.children.iter().all(|r| r.path.is_none()));
+        let appendix = find(&law.root, "別表第一").unwrap();
+        assert_eq!(appendix.caption.as_deref(), Some("（第一条関係）"));
+        let row = find(&law.root, "別表第一/2").unwrap();
+        assert_eq!(row.text, "一般 ｜ 千円");
+        assert_eq!(row.status, Some(Status::None));
+        let style = find(&law.root, "別紙様式第１号").unwrap();
+        assert_eq!(style.children[0].tag, "Fig");
+        assert!(style.children[0].text.contains("PDF"));
+    }
+}
+
 use {
     anyhow::{
         Context,
@@ -35,149 +87,20 @@ use {
     },
 };
 
-const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
-
 /// Appendices of the main provision (別表, 別記, 様式, 書式, 別図, 付録), citable by their
 /// title (`別表第一`); a 別表's rows by number (`別表第一/3`).
 const APPENDICES: [&str; 6] = ["AppdxTable", "AppdxNote", "AppdxStyle", "AppdxFormat", "AppdxFig", "Appdx"];
+const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Status {
-    Cited,
-    Covered,
-    Partial,
-    None,
-}
-
-#[derive(Debug, Serialize)]
-pub struct Node {
-    pub tag: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub num: Option<String>,
-    /// Citation path (`52_61_5/1/1/3`) for citable elements of the main provision.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub path: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub caption: Option<String>,
-    /// The element's own sentence text (children's text is in the children).
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub text: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub status: Option<Status>,
-    /// Declarations citing exactly this element.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub decls: Vec<String>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub children: Vec<Node>,
-}
-
-#[derive(Debug, Serialize)]
-pub struct LawFile {
-    pub law_id: String,
-    pub revision_id: String,
-    pub law_num: String,
-    pub title: String,
-    pub kind: Option<horei_api::SourceKind>,
-    pub root: Node,
-}
-
-#[derive(Debug, Serialize)]
-pub struct IndexEntry {
-    pub law_id: String,
-    pub revision_id: String,
-    pub title: String,
-    pub kind: Option<horei_api::SourceKind>,
-    pub counts: BTreeMap<Status, usize>,
-    pub decls: usize,
-    /// The text is the enacted revision's, standing in for a bill's: the view changes
-    /// this law but nobody has published the changed text.
-    #[serde(skip_serializing_if = "std::ops::Not::not")]
-    pub enacted_text: bool,
-}
-
-/// One state of the law other than the base, for the explorer's selector.
-#[derive(Debug, Clone, Serialize)]
-pub struct ViewEntry {
-    pub id: String,
-    pub source: String,
-    pub title: String,
-    pub date: Option<String>,
-    pub combines: Vec<String>,
-    /// Declarations that differ from the base, and tests that stopped holding.
-    pub changed: usize,
-    pub removed: usize,
-    pub failed: usize,
-}
-
-/// An instrument the corpus names without pinning a revision: the home of
-/// placeholder definitions for terms other instruments borrow. It has no snapshot,
-/// so no statute text and no coverage.
-#[derive(Debug, Serialize)]
-pub struct UnpinnedEntry {
-    pub law_id: String,
-    pub title: String,
-    pub kind: horei_api::SourceKind,
-    pub decls: usize,
-}
-
-#[derive(Debug, Serialize)]
-pub struct IndexFile {
-    pub generated_from: Vec<String>,
-    pub instruments: Vec<IndexEntry>,
-    pub unpinned: Vec<UnpinnedEntry>,
-    pub decls: usize,
-    pub vectors: usize,
-    /// In the top-level index: every view. In a view's index: empty.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub views: Vec<ViewEntry>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub conflicts: Vec<horei_api::Conflict>,
-}
-
-fn text_of(n: roxmltree::Node) -> String {
-    let mut s = String::new();
-    for d in n.descendants() {
-        if d.is_text() {
-            s.push_str(d.text().unwrap_or(""));
-        }
-    }
-    return s.trim().to_string();
-}
-
-fn child_text(n: roxmltree::Node, tag: &str) -> Option<String> {
-    return n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty());
-}
+/// The data directory's format file.
+pub const FORMAT: &str = "format.json";
 
 struct Builder<'a> {
-    cited: &'a BTreeMap<String, Vec<String>>,
     all_paths: BTreeSet<String>,
+    cited: &'a BTreeMap<String, Vec<String>>,
 }
 
 impl Builder<'_> {
-    fn mark(&mut self, path: &Option<String>) -> (Option<Status>, Vec<String>) {
-        return match path {
-            Some(p) => {
-                self.all_paths.insert(p.clone());
-                (Some({
-                    let path: &str = p;
-                    if self.cited.contains_key(path) {
-                        Status::Cited
-                    } else if self.cited.keys().any(|c| path.starts_with(&format!("{c}/"))) {
-                        Status::Covered
-                    } else if self.cited.keys().any(|c| c.starts_with(&format!("{path}/"))) {
-                        Status::Partial
-                    } else {
-                        Status::None
-                    }
-                }), self.cited.get(p).cloned().unwrap_or_default())
-            },
-            None => (None, vec![]),
-        };
-    }
-
     fn build(&mut self, n: roxmltree::Node, prefix: Option<&str>, in_main: bool) -> Node {
         let tag = n.tag_name().name().to_string();
         let num = n.attribute("Num").map(str::to_string);
@@ -364,95 +287,31 @@ impl Builder<'_> {
             children: children,
         };
     }
+
+    fn mark(&mut self, path: &Option<String>) -> (Option<Status>, Vec<String>) {
+        return match path {
+            Some(p) => {
+                self.all_paths.insert(p.clone());
+                (Some({
+                    let path: &str = p;
+                    if self.cited.contains_key(path) {
+                        Status::Cited
+                    } else if self.cited.keys().any(|c| path.starts_with(&format!("{c}/"))) {
+                        Status::Covered
+                    } else if self.cited.keys().any(|c| c.starts_with(&format!("{path}/"))) {
+                        Status::Partial
+                    } else {
+                        Status::None
+                    }
+                }), self.cited.get(p).cloned().unwrap_or_default())
+            },
+            None => (None, vec![]),
+        };
+    }
 }
 
-/// Parse one snapshot and attach coverage from the export.
-pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status, usize>, Vec<String>)> {
-    let doc = roxmltree::Document::parse(xml).context("parsing e-Gov XML")?;
-    let root = doc.root_element();
-    let find = |tag: &str| root.descendants().find(|d| d.has_tag_name(tag));
-    let law_id = find("law_id").map(text_of).context("no law_id in snapshot")?;
-    let revision_id =
-        find("law_revision_id")
-            .map(text_of)
-            .with_context(|| format!("no law_revision_id in the snapshot of {law_id}"))?;
-    let law_num = find("LawNum").map(text_of).with_context(|| format!("no LawNum in the snapshot of {law_id}"))?;
-    let title = find("LawTitle").map(text_of).with_context(|| format!("no LawTitle in the snapshot of {law_id}"))?;
-    let body = find("LawBody").context("no LawBody")?;
-    let kind = export.instruments.iter().find(|i| i.law_id == law_id).map(|i| i.kind).or_else(|| {
-        return find("Law").and_then(|l| l.attribute("LawType")).and_then(|law_type| {
-            use horei_api::SourceKind::*;
-
-            return Some(match law_type {
-                "Constitution" => Constitution,
-                "Act" => Act,
-                "CabinetOrder" => CabinetOrder,
-                "ImperialOrder" => CabinetOrder,
-                "MinisterialOrdinance" => Ordinance,
-                "Rule" => Rule,
-                "Misc" => PublicNotice,
-                _ => return None,
-            });
-        });
-    });
-    let mut cited: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    for d in &export.decls {
-        if let Some(p) = &d.provision {
-            if p.instrument.law_id == law_id {
-                cited.entry(p.path()).or_default().push(d.name.clone());
-            }
-        }
-    }
-    let mut b = Builder {
-        cited: &cited,
-        all_paths: BTreeSet::new(),
-    };
-    let mut children = Vec::new();
-    for c in body.children().filter(|c| c.is_element()) {
-        let t = c.tag_name().name();
-        if t == "MainProvision" || APPENDICES.contains(&t) {
-            children.push(b.build(c, None, true));
-        } else if t == "SupplProvision" {
-            children.push(b.build(c, None, false));
-        }
-    }
-    let root_node = Node {
-        tag: "LawBody".into(),
-        num: None,
-        path: None,
-        title: Some(title.clone()),
-        caption: None,
-        text: String::new(),
-        status: None,
-        decls: vec![],
-        children: children,
-    };
-    let mut counts = BTreeMap::new();
-
-    fn count(n: &Node, counts: &mut BTreeMap<Status, usize>) {
-        if let Some(s) = n.status {
-            *counts.entry(s).or_default() += 1;
-        }
-        n.children.iter().for_each(|c| count(c, counts));
-    }
-
-    count(&root_node, &mut counts);
-    let unknown: Vec<String> = cited.keys().filter(|c| !b.all_paths.contains(*c)).cloned().collect();
-    return Ok((LawFile {
-        law_id: law_id,
-        revision_id: revision_id,
-        law_num: law_num,
-        title: title,
-        kind: kind,
-        root: root_node,
-    }, counts, unknown));
-}
-
-struct Snapshot {
-    path: std::path::PathBuf,
-    xml: String,
-    law_id: String,
-    revision_id: String,
+fn child_text(n: roxmltree::Node, tag: &str) -> Option<String> {
+    return n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty());
 }
 
 /// Write `index.json` and `law/` for one state of the law. `enacted` gives, for a
@@ -576,6 +435,14 @@ fn emit(
     return Ok(index);
 }
 
+/// What `format.json` says: the data format version (`horei_api::SITE_VERSION`) of
+/// the files beside it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Format {
+    pub site_version: u32,
+}
+
 /// Generate the whole data directory. Fails when a citation matches no element of
 /// its snapshot, since that means an encoding points at nothing.
 pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
@@ -651,6 +518,116 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
     return Ok(());
 }
 
+#[derive(Debug, Serialize)]
+pub struct IndexEntry {
+    pub counts: BTreeMap<Status, usize>,
+    pub decls: usize,
+    /// The text is the enacted revision's, standing in for a bill's: the view changes
+    /// this law but nobody has published the changed text.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub enacted_text: bool,
+    pub kind: Option<horei_api::SourceKind>,
+    pub law_id: String,
+    pub revision_id: String,
+    pub title: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct IndexFile {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub conflicts: Vec<horei_api::Conflict>,
+    pub decls: usize,
+    pub generated_from: Vec<String>,
+    pub instruments: Vec<IndexEntry>,
+    pub unpinned: Vec<UnpinnedEntry>,
+    pub vectors: usize,
+    /// In the top-level index: every view. In a view's index: empty.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub views: Vec<ViewEntry>,
+}
+
+/// Parse one snapshot and attach coverage from the export.
+pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status, usize>, Vec<String>)> {
+    let doc = roxmltree::Document::parse(xml).context("parsing e-Gov XML")?;
+    let root = doc.root_element();
+    let find = |tag: &str| root.descendants().find(|d| d.has_tag_name(tag));
+    let law_id = find("law_id").map(text_of).context("no law_id in snapshot")?;
+    let revision_id =
+        find("law_revision_id")
+            .map(text_of)
+            .with_context(|| format!("no law_revision_id in the snapshot of {law_id}"))?;
+    let law_num = find("LawNum").map(text_of).with_context(|| format!("no LawNum in the snapshot of {law_id}"))?;
+    let title = find("LawTitle").map(text_of).with_context(|| format!("no LawTitle in the snapshot of {law_id}"))?;
+    let body = find("LawBody").context("no LawBody")?;
+    let kind = export.instruments.iter().find(|i| i.law_id == law_id).map(|i| i.kind).or_else(|| {
+        return find("Law").and_then(|l| l.attribute("LawType")).and_then(|law_type| {
+            use horei_api::SourceKind::*;
+
+            return Some(match law_type {
+                "Constitution" => Constitution,
+                "Act" => Act,
+                "CabinetOrder" => CabinetOrder,
+                "ImperialOrder" => CabinetOrder,
+                "MinisterialOrdinance" => Ordinance,
+                "Rule" => Rule,
+                "Misc" => PublicNotice,
+                _ => return None,
+            });
+        });
+    });
+    let mut cited: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for d in &export.decls {
+        if let Some(p) = &d.provision {
+            if p.instrument.law_id == law_id {
+                cited.entry(p.path()).or_default().push(d.name.clone());
+            }
+        }
+    }
+    let mut b = Builder {
+        cited: &cited,
+        all_paths: BTreeSet::new(),
+    };
+    let mut children = Vec::new();
+    for c in body.children().filter(|c| c.is_element()) {
+        let t = c.tag_name().name();
+        if t == "MainProvision" || APPENDICES.contains(&t) {
+            children.push(b.build(c, None, true));
+        } else if t == "SupplProvision" {
+            children.push(b.build(c, None, false));
+        }
+    }
+    let root_node = Node {
+        tag: "LawBody".into(),
+        num: None,
+        path: None,
+        title: Some(title.clone()),
+        caption: None,
+        text: String::new(),
+        status: None,
+        decls: vec![],
+        children: children,
+    };
+    let mut counts = BTreeMap::new();
+
+    fn count(n: &Node, counts: &mut BTreeMap<Status, usize>) {
+        if let Some(s) = n.status {
+            *counts.entry(s).or_default() += 1;
+        }
+        n.children.iter().for_each(|c| count(c, counts));
+    }
+
+    count(&root_node, &mut counts);
+    let unknown: Vec<String> = cited.keys().filter(|c| !b.all_paths.contains(*c)).cloned().collect();
+    return Ok((LawFile {
+        law_id: law_id,
+        revision_id: revision_id,
+        law_num: law_num,
+        title: title,
+        kind: kind,
+        root: root_node,
+    }, counts, unknown));
+}
+
 /// One law as `law/<lawId>.json` has it in the base, read from the snapshot of the
 /// revision the corpus pins (or the only snapshot of an unpinned law). Fails,
 /// listing them, when a citation of the law matches no element.
@@ -703,15 +680,90 @@ pub fn law_tree(
     return Ok((law, path, unknown));
 }
 
-/// The data directory's format file.
-pub const FORMAT: &str = "format.json";
+#[derive(Debug, Serialize)]
+pub struct LawFile {
+    pub kind: Option<horei_api::SourceKind>,
+    pub law_id: String,
+    pub law_num: String,
+    pub revision_id: String,
+    pub root: Node,
+    pub title: String,
+}
 
-/// What `format.json` says: the data format version (`horei_api::SITE_VERSION`) of
-/// the files beside it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Format {
-    pub site_version: u32,
+#[derive(Debug, Serialize)]
+pub struct Node {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub caption: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub children: Vec<Node>,
+    /// Declarations citing exactly this element.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub decls: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub num: Option<String>,
+    /// Citation path (`52_61_5/1/1/3`) for citable elements of the main provision.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub status: Option<Status>,
+    pub tag: String,
+    /// The element's own sentence text (children's text is in the children).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub text: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+struct Snapshot {
+    law_id: String,
+    path: std::path::PathBuf,
+    revision_id: String,
+    xml: String,
+}
+
+//# genemichaels-norm-skip
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Status {
+    Cited,
+    Covered,
+    Partial,
+    None,
+}
+
+fn text_of(n: roxmltree::Node) -> String {
+    let mut s = String::new();
+    for d in n.descendants() {
+        if d.is_text() {
+            s.push_str(d.text().unwrap_or(""));
+        }
+    }
+    return s.trim().to_string();
+}
+
+/// An instrument the corpus names without pinning a revision: the home of
+/// placeholder definitions for terms other instruments borrow. It has no snapshot,
+/// so no statute text and no coverage.
+#[derive(Debug, Serialize)]
+pub struct UnpinnedEntry {
+    pub decls: usize,
+    pub kind: horei_api::SourceKind,
+    pub law_id: String,
+    pub title: String,
+}
+
+/// One state of the law other than the base, for the explorer's selector.
+#[derive(Debug, Clone, Serialize)]
+pub struct ViewEntry {
+    /// Declarations that differ from the base, and tests that stopped holding.
+    pub changed: usize,
+    pub combines: Vec<String>,
+    pub date: Option<String>,
+    pub failed: usize,
+    pub id: String,
+    pub removed: usize,
+    pub source: String,
+    pub title: String,
 }
 
 fn walk_xml(dir: &Path) -> Result<Vec<std::path::PathBuf>> {
@@ -725,56 +777,4 @@ fn walk_xml(dir: &Path) -> Result<Vec<std::path::PathBuf>> {
         }
     }
     return Ok(out);
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const LAW: &str =
-        r#"<Law><law_id>X1</law_id><law_revision_id>r</law_revision_id><LawNum>n</LawNum><LawTitle>t</LawTitle><LawBody>
-<MainProvision><Article Num="1"><ArticleTitle>第一条</ArticleTitle><Paragraph Num="1"><ParagraphSentence><Sentence>次の表のとおり。</Sentence></ParagraphSentence>
-<TableStruct><Table>
-<TableRow><TableColumn rowspan="2"><Sentence>甲</Sentence></TableColumn><TableColumn colspan="2"><Sentence>乙</Sentence></TableColumn></TableRow>
-<TableRow><TableColumn><Sentence>丙</Sentence></TableColumn><TableColumn><Sentence>丁</Sentence><Sentence>戊</Sentence></TableColumn></TableRow>
-</Table></TableStruct></Paragraph></Article></MainProvision>
-<AppdxTable><AppdxTableTitle>別表第一</AppdxTableTitle><RelatedArticleNum>（第一条関係）</RelatedArticleNum>
-<TableStruct><Table><TableRow><TableColumn><Sentence>区分</Sentence></TableColumn><TableColumn><Sentence>金額</Sentence></TableColumn></TableRow>
-<TableRow><TableColumn><Sentence>一般</Sentence></TableColumn><TableColumn><Sentence>千円</Sentence></TableColumn></TableRow></Table></TableStruct></AppdxTable>
-<AppdxStyle><AppdxStyleTitle>別紙様式第１号</AppdxStyleTitle><StyleStruct><Style><Fig src=""/></Style></StyleStruct></AppdxStyle>
-</LawBody></Law>"#;
-
-    fn find<'n>(n: &'n Node, path: &str) -> Option<&'n Node> {
-        if n.path.as_deref() == Some(path) {
-            return Some(n);
-        }
-        return n.children.iter().find_map(|c| find(c, path));
-    }
-
-    #[test]
-    fn tables_keep_rows_and_cells_and_appendices_are_citable() {
-        let export: Export = serde_json::from_value(serde_json::json!({
-            "instruments":[],
-            "decls":[],
-            "vectors":[],
-            "views":[],
-            "conflicts":[]
-        })).unwrap();
-        let (law, _, _) = law_file(LAW, &export).unwrap();
-        let article = find(&law.root, "1/1").unwrap();
-        let table = article.children.iter().find(|c| c.tag == "Table").unwrap();
-        let rows: Vec<&str> = table.children.iter().map(|r| r.text.as_str()).collect();
-
-        // 甲 spans two rows, 乙 two columns; a cell's sentences stay apart
-        assert_eq!(rows, ["甲 ｜ 乙 ｜ ", "甲 ｜ 丙 ｜ 丁　戊"]);
-        assert!(table.children.iter().all(|r| r.path.is_none()));
-        let appendix = find(&law.root, "別表第一").unwrap();
-        assert_eq!(appendix.caption.as_deref(), Some("（第一条関係）"));
-        let row = find(&law.root, "別表第一/2").unwrap();
-        assert_eq!(row.text, "一般 ｜ 千円");
-        assert_eq!(row.status, Some(Status::None));
-        let style = find(&law.root, "別紙様式第１号").unwrap();
-        assert_eq!(style.children[0].tag, "Fig");
-        assert!(style.children[0].text.contains("PDF"));
-    }
 }

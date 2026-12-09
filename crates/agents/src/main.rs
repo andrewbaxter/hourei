@@ -11,6 +11,85 @@
 //! cheaper one has used its attempts; the review pass can use yet another model.
 //! `queue --workers N` runs N articles at once, each in its own copy of the Lake
 //! tree, and integrates each success into the main tree serially.
+mod claude;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn blocked_tasks_resume_only_when_requested() {
+        let task = Task {
+            status: "blocked".into(),
+            ..Default::default()
+        };
+        assert!(!should_run(Some(&task), false, false));
+        assert!(!should_run(Some(&task), true, false));
+        assert!(should_run(Some(&task), false, true));
+        assert!(should_run(None, false, false));
+    }
+
+    #[test]
+    fn capability_report_includes_ir_and_recorded_task_failures() {
+        let export = Export {
+            decls: vec![horei_api::DeclExport {
+                name: "«法».«再帰»".into(),
+                module: "Law.L1.Art1".into(),
+                type_: "Nat".into(),
+                kind: "def".into(),
+                provision: None,
+                term: None,
+                applies: None,
+                doc: None,
+                deps: vec![],
+                ir: None,
+                ir_error: Some("recursive helper «法».«再帰» is outside the IR".into()),
+                range: None,
+                source: None,
+            }],
+            ..Default::default()
+        };
+        let state = State { tasks: vec![Task {
+            law_id: "1".into(),
+            article: "1".into(),
+            status: "blocked".into(),
+            note: "recursive helper".into(),
+            ..Default::default()
+        }] };
+        let report = capability_report(&export, &state);
+        assert_eq!(report.declarations, 1);
+        assert_eq!(report.ir_errors, 1);
+        assert_eq!(report.issues[0].kind, Some("recursion"));
+        assert_eq!(report.blocked_tasks.len(), 1);
+        assert!(!report.known_limits.is_empty());
+        assert!(serde_json::to_value(&report).unwrap()["note"].as_str().unwrap().contains("not a proof"));
+        assert_eq!(capability_kind("unsupported match pattern Unit.unit"), Some("pattern-matching"));
+    }
+
+    #[test]
+    fn ordinary_encoding_errors_still_retry() {
+        for problems in [
+            "error: unknown identifier «税額»",
+            "`«税額»` does not compile to the IR: projection of non-structure Bad",
+            "interpreter disagrees with Lean on #vector",
+            "warning: Art3.lean:13:4: declaration uses `sorry`\nerror: Art3.lean:13:4: `«額»` does not compile to the IR, so it cannot be evaluated outside Lean: call to unannotated, non-builtin constant sorryAx",
+        ] {
+            assert_eq!(runtime_capability_block(problems), None);
+        }
+    }
+
+    #[test]
+    fn unsupported_ir_is_a_capability_block() {
+        let problems = "error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String";
+        assert_eq!(
+            runtime_capability_block(problems).as_deref(),
+            Some(
+                "blocked by runtime capability: error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String"
+            )
+        );
+    }
+}
+
 use {
     anyhow::{
         Context,
@@ -22,6 +101,13 @@ use {
         Args,
         Parser,
         Subcommand,
+    },
+    claude::{
+        Backend,
+        Client,
+        Message,
+        cached_block,
+        tokens,
     },
     horei_api::Export,
     serde::{
@@ -45,308 +131,6 @@ use {
     },
 };
 
-mod claude;
-
-use claude::{
-    cached_block,
-    tokens,
-    Backend,
-    Client,
-    Message,
-};
-
-#[derive(Parser)]
-#[command(name = "horei-agents", about = "Encoding agents for the Horei corpus")]
-struct Cli {
-    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
-    #[arg(long, env = "HOREI_CORPUS", default_value = "lean/.lake/build/corpus.json")]
-    corpus: PathBuf,
-    /// Directory of e-Gov XML snapshots.
-    #[arg(long, default_value = "snapshots")]
-    snapshots: PathBuf,
-    /// The Lake project.
-    #[arg(long, default_value = "lean")]
-    lean: PathBuf,
-    /// Where state, transcripts and the guide live.
-    #[arg(long, default_value = "agents")]
-    agents: PathBuf,
-    #[command(subcommand)]
-    cmd: Cmd,
-}
-
-#[derive(Args, Clone)]
-struct ModelOpts {
-    /// Attempts per model before escalating to the next one in the ladder.
-    #[arg(long, default_value_t = 3)]
-    attempts: usize,
-    /// Comma-separated ladder, cheapest first.
-    #[arg(long, env = "HOREI_MODELS", default_value = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5")]
-    model: String,
-    /// Model for the back-translation review; defaults to the last in the ladder.
-    #[arg(long, env = "HOREI_REVIEW_MODEL")]
-    review_model: Option<String>,
-    #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
-    api_key: Option<String>,
-    #[arg(long, env = "ANTHROPIC_BASE_URL", default_value = "https://api.anthropic.com")]
-    base_url: String,
-    /// Skip the back-translation review pass.
-    #[arg(long)]
-    no_review: bool,
-}
-
-impl ModelOpts {
-    fn ladder(&self) -> Vec<String> {
-        return self.model.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
-    }
-}
-
-#[derive(Subcommand)]
-enum Cmd {
-    /// List articles of a law that are not (fully) encoded, largest first.
-    Plan {
-        law: String,
-        #[arg(long)]
-        article: Option<String>,
-    },
-    /// Report IR capability failures and recorded capability-blocked tasks.
-    Capabilities {
-        /// Emit the complete report as JSON instead of human-readable text.
-        #[arg(long)]
-        json: bool,
-    },
-    /// Encode one article: prompt, build, feed back errors, record.
-    Run {
-        law: String,
-        article: String,
-        #[command(flatten)]
-        models: ModelOpts,
-        #[arg(long)]
-        fake_response: Option<PathBuf>,
-    },
-    /// Encode every article of a law that still has unencoded elements, largest first.
-    /// Recorded tasks are skipped unless explicitly retried.
-    Queue {
-        law: String,
-        #[arg(long)]
-        article: Option<String>,
-        #[arg(long)]
-        limit: Option<usize>,
-        #[arg(long)]
-        retry_failed: bool,
-        /// Retry capability-blocked tasks after the required IR support lands.
-        #[arg(long)]
-        retry_blocked: bool,
-        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
-        #[arg(long, default_value_t = 1)]
-        workers: usize,
-        #[command(flatten)]
-        models: ModelOpts,
-        #[arg(long)]
-        fake_response: Option<PathBuf>,
-    },
-    /// Print the prompt that `run` would send for an article.
-    Prompt {
-        law: String,
-        article: String,
-    },
-    /// Check the encodings of a law against its parsed text and the corpus, and report
-    /// how much of the text the parser understands. With an article (or any citation
-    /// path), also print the parse of its elements.
-    Lint {
-        law: String,
-        article: Option<String>,
-    },
-    /// Show recorded tasks and token totals.
-    Status,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
-struct Task {
-    law_id: String,
-    article: String,
-    module: String,
-    status: String,
-    attempts: usize,
-    /// Model that produced the accepted answer (or the last one tried).
-    model: String,
-    input_tokens: u64,
-    output_tokens: u64,
-    updated: String,
-    note: String,
-}
-
-#[derive(Debug, Default, Serialize, Deserialize)]
-struct State {
-    tasks: Vec<Task>,
-}
-
-fn now() -> String {
-    return std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string();
-}
-
-fn load_state(dir: &Path) -> State {
-    return std::fs::read_to_string(dir.join("state.json"))
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default();
-}
-
-/// Read-modify-write under the shared lock so workers do not clobber each other.
-fn record(shared: &Shared, t: Task) -> Result<()> {
-    let _g = shared.lock.lock().unwrap();
-    let mut st = load_state(&shared.agents);
-    if let Some(e) = st.tasks.iter_mut().find(|e| e.law_id == t.law_id && e.article == t.article) {
-        *e = t;
-    } else {
-        st.tasks.push(t);
-    }
-    std::fs::create_dir_all(&shared.agents)?;
-    std::fs::write(shared.agents.join("state.json"), serde_json::to_string_pretty(&st)?)?;
-    return Ok(());
-}
-
-struct Shared {
-    agents: PathBuf,
-    /// Serialises writes to the main Lake tree and to state.json.
-    lock: Mutex<()>,
-}
-
-struct Corpus {
-    export: Export,
-    law: Value,
-    law_id: String,
-}
-
-impl Corpus {
-    fn load(corpus: &Path, snapshots: &Path, law_id: &str) -> Result<Self> {
-        let export =
-            Export::from_json(
-                &std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?,
-            ).with_context(|| format!("reading {}", corpus.display()))?;
-        let law = horei_site::law_json(snapshots, &export, law_id)?;
-        return Ok(Corpus {
-            export: export,
-            law: law,
-            law_id: law_id.to_string(),
-        });
-    }
-
-    fn find<'a>(n: &'a Value, path: &str) -> Option<&'a Value> {
-        if n.get("path").and_then(|p| p.as_str()) == Some(path) {
-            return Some(n);
-        }
-        return n.get("children")?.as_array()?.iter().find_map(|c| Self::find(c, path));
-    }
-
-    /// The provision as the model should see it: indented, every citable element
-    /// prefixed with its path.
-    fn render(n: &Value, depth: usize, out: &mut String) {
-        let indent = "  ".repeat(depth);
-        let path = n.get("path").and_then(|p| p.as_str()).map(|p| format!("[{p}] ")).unwrap_or_default();
-        let title =
-            ["title", "caption"]
-                .iter()
-                .filter_map(|k| n.get(*k).and_then(|v| v.as_str()))
-                .collect::<Vec<_>>()
-                .join("　");
-        let text = n.get("text").and_then(|t| t.as_str()).unwrap_or("");
-        if !path.is_empty() || !title.is_empty() || !text.is_empty() {
-            out.push_str(&format!("{indent}{path}{title}{}{text}\n", if title.is_empty() {
-                ""
-            } else {
-                "　"
-            }));
-        }
-        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
-            for c in cs {
-                Self::render(c, depth + 1, out);
-            }
-        }
-    }
-
-    fn article_text(&self, article: &str) -> Result<String> {
-        let node =
-            Self::find(
-                &self.law["root"],
-                article,
-            ).ok_or_else(|| anyhow!("no article {article} in {}", self.law_id))?;
-        let mut text = String::new();
-        Self::render(node, 0, &mut text);
-        return Ok(text);
-    }
-
-    fn count(n: &Value, status: &str) -> usize {
-        let me = usize::from(n.get("status").and_then(|s| s.as_str()) == Some(status));
-        return me +
-            n
-                .get("children")
-                .and_then(|c| c.as_array())
-                .map(|cs| cs.iter().map(|c| Self::count(c, status)).sum())
-                .unwrap_or(0);
-    }
-
-    fn instrument_line(&self) -> String {
-        if let Some(i) = self.export.instruments.iter().find(|i| i.law_id == self.law_id) {
-            return format!(
-                "instrument \"{}\" \"{}\" \"{}\" \"{}\"",
-                i.law_id,
-                i.revision_id,
-                kind_keyword(i.kind),
-                i.title
-            );
-        }
-        let kind: Option<horei_api::SourceKind> =
-            self.law.get("kind").and_then(|k| serde_json::from_value(k.clone()).ok());
-        format!(
-            "instrument \"{}\" \"{}\" \"{}\" \"{}\"",
-            self.law_id,
-            self.law["revision_id"].as_str().unwrap_or(""),
-            kind.map(kind_keyword).unwrap_or("法律"),
-            self.law["title"].as_str().unwrap_or("")
-        )
-    }
-
-    fn namespace(&self) -> String {
-        return self
-            .export
-            .decls
-            .iter()
-            .find(|d| {
-                return d.provision.as_ref().map(|p| p.instrument.law_id == self.law_id).unwrap_or(false);
-            })
-            .and_then(|d| d.name.rsplit_once('.').map(|(ns, _)| ns.to_string()))
-            .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")));
-    }
-}
-
-fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
-    use horei_api::SourceKind::*;
-
-    return match k {
-        Constitution => "憲法",
-        Act => "法律",
-        CabinetOrder => "政令",
-        Ordinance => "府省令",
-        Rule => "規則",
-        PublicNotice => "告示",
-        LocalOrdinance => "条例",
-        AdminGuidance => "行政指導",
-        CaseLaw => "判例",
-    };
-}
-
-fn module_name(article: &str) -> String {
-    format!("Art{}", article.replace(['-', '/'], "_"))
-}
-
-/// Where a module's files go in a Lake tree, and the import lines that wire it in.
-struct Placement {
-    module_rel: PathBuf,
-    tests_rel: PathBuf,
-    law_import: String,
-    tests_import: String,
-}
-
 fn add_import(file: &Path, line: &str) -> Result<()> {
     let s = std::fs::read_to_string(file).unwrap_or_default();
     if s.lines().any(|l| l.trim() == line) {
@@ -367,125 +151,25 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
     return Ok(());
 }
 
-fn remove_import(file: &Path, line: &str) -> Result<()> {
-    let s = std::fs::read_to_string(file).unwrap_or_default();
-    let out: Vec<&str> = s.lines().filter(|l| l.trim() != line).collect();
-    std::fs::write(file, out.join("\n") + "\n")?;
-    return Ok(());
+fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
+    return Ok(match fake_response {
+        Some(f) => Backend::Fake {
+            text: std::fs::read_to_string(f).with_context(|| format!("reading {}", f.display()))?,
+        },
+        None => Backend::Api {
+            key: m.api_key.clone().ok_or_else(|| {
+                anyhow!("set ANTHROPIC_API_KEY or --api-key (or use --fake-response)")
+            })?,
+            base: m.base_url.trim_end_matches('/').to_string(),
+        },
+    });
 }
 
-fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
-    let m = tree.join(&p.module_rel);
-    let t = tree.join(&p.tests_rel);
-    std::fs::create_dir_all(m.parent().unwrap())?;
-    std::fs::create_dir_all(t.parent().unwrap())?;
-    std::fs::write(&m, module)?;
-    std::fs::write(&t, tests)?;
-    add_import(&tree.join("Law.lean"), &p.law_import)?;
-    add_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
-    return Ok(());
-}
-
-fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
-    let _ = std::fs::remove_file(tree.join(&p.module_rel));
-    let _ = std::fs::remove_file(tree.join(&p.tests_rel));
-    remove_import(&tree.join("Law.lean"), &p.law_import)?;
-    remove_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
-    return Ok(());
-}
-
-/// Run `lake build`; return the diagnostics that concern the new files (and any
-/// error at all), or an empty string when the build is clean.
-fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
-    let out =
-        std::process::Command::new("lake")
-            .arg("build")
-            .current_dir(tree)
-            .output()
-            .context("running lake (is it on PATH?)")?;
-    let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
-    let mine = [p.module_rel.to_string_lossy().to_string(), p.tests_rel.to_string_lossy().to_string()];
-    let mut keep = Vec::new();
-    let mut capturing = false;
-    for line in text.lines() {
-        let is_diag =
-            line.starts_with("error:") || line.starts_with("warning:") || line.contains(": error:") ||
-                line.contains(": warning:");
-        if is_diag {
-            capturing =
-                (line.starts_with("error") || line.contains(": error")) ||
-                    mine.iter().any(|m| line.contains(m.as_str()));
-            if line.starts_with("error: build failed") {
-                capturing = false;
-            }
-        } else if line.starts_with('✔') || line.starts_with('ℹ') || line.starts_with('✖') ||
-            line.starts_with("trace:") ||
-            line.starts_with("Build completed") ||
-            line.starts_with("Some required targets") ||
-            line.starts_with("- ") {
-            capturing = false;
-        }
-        if capturing {
-            keep.push(line);
-        }
-    }
-    if !out.status.success() && keep.is_empty() {
-        keep.push("lake build failed:");
-        keep.extend(text.lines().rev().take(30).collect::<Vec<_>>().into_iter().rev());
-    }
-    return Ok(keep.join("\n"));
-}
-
-/// After a clean build: the interpreter must agree with Lean on every vector,
-/// every new declaration must have IR, and every citation of the law must name an
-/// element of its snapshot. Checks after a clean build: IR, citations, vectors
-/// and, with `lint`, the mechanical checks against the statute's structure and the
-/// corpus.
-fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
-    let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json")).context("corpus.json after build")?;
-    let export = Export::from_json(&corpus)?;
-    let module = p.module_rel.with_extension("").to_string_lossy().replace(['/', '\\'], ".");
-    let mut problems = Vec::new();
-    for d in export.decls.iter().filter(|d| d.module == module) {
-        if let Some(e) = &d.ir_error {
-            problems.push(format!("`{}` does not compile to the IR: {e}", d.name));
-        }
-    }
-    let (law, snapshot, unknown) = horei_site::law_tree(snapshots, &export, law_id)?;
-    for path in unknown {
-        problems.push(
-            format!(
-                "citation `@[provision \"{path}\"]` matches no element of {} (use a path shown in the task)",
-                snapshot.display()
-            ),
-        );
-    }
-    for m in horei_eval::check_vectors(&export) {
-        problems.push(
-            format!(
-                "interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment",
-                m.source,
-                m.expected,
-                m.got
-            ),
-        );
-    }
-    if lint && problems.is_empty() {
-        let source = std::fs::read_to_string(tree.join(&p.module_rel)).unwrap_or_default();
-        let index = horei_lint::LawIndex::new(&law, &export);
-        for f in horei_lint::check(&export, &index, &module, &source).findings {
-            problems.push(
-                format!(
-                    "[{}] {} (if this is wrong for this text, add the line `-- lint: allow {} {} <why>` to the module)",
-                    f.check,
-                    f.message,
-                    f.check,
-                    f.provision
-                ),
-            );
-        }
-    }
-    return Ok(problems.join("\n"));
+#[derive(Serialize)]
+struct BlockedCapability {
+    article: String,
+    law_id: String,
+    note: String,
 }
 
 fn capability_kind(diagnostic: &str) -> Option<&'static str> {
@@ -507,50 +191,6 @@ fn capability_kind(diagnostic: &str) -> Option<&'static str> {
     ]
         .iter()
         .find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind));
-}
-
-fn runtime_capability_block(problems: &str) -> Option<String> {
-    // A forbidden shortcut is the model's error even when its IR diagnostic looks
-    // like a missing capability (`sorry` elaborates to `sorryAx`).
-    if ["sorry", "native_decide", "axiom", "unsafe"].iter().any(|word| problems.contains(word)) {
-        return None;
-    }
-    return problems
-        .lines()
-        .find(|line| line.contains("IR") && capability_kind(line).is_some())
-        .map(|line| format!("blocked by runtime capability: {}", line.trim()));
-}
-
-#[derive(Serialize)]
-struct CapabilityIssue {
-    declaration: String,
-    law_id: Option<String>,
-    provision: Option<String>,
-    kind: Option<&'static str>,
-    diagnostic: String,
-}
-
-#[derive(Serialize)]
-struct BlockedCapability {
-    law_id: String,
-    article: String,
-    note: String,
-}
-
-#[derive(Serialize)]
-struct KnownLimit {
-    capability: &'static str,
-    detail: &'static str,
-}
-
-#[derive(Serialize)]
-struct CapabilityReport {
-    declarations: usize,
-    ir_errors: usize,
-    issues: Vec<CapabilityIssue>,
-    blocked_tasks: Vec<BlockedCapability>,
-    known_limits: Vec<KnownLimit>,
-    note: &'static str,
 }
 
 fn capability_report(export: &Export, state: &State) -> CapabilityReport {
@@ -617,359 +257,295 @@ fn capability_report(export: &Export, state: &State) -> CapabilityReport {
     };
 }
 
-/// System blocks (cached: the guide, then the law's vocabulary) and the user
-/// message for one article.
-fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(Value, String)> {
-    let text = c.article_text(article)?;
-    let mut lines = Vec::new();
-    let mut modules = std::collections::BTreeSet::new();
-    for d in &c.export.decls {
-        let Some(p) = &d.provision else {
-            continue
-        };
-        if p.instrument.law_id != c.law_id {
-            continue;
-        }
-        modules.insert(d.module.clone());
-        let doc = d.doc.as_deref().unwrap_or("").lines().next().unwrap_or("");
-        lines.push(format!("- `{}` : `{}`  — [{}] {}", d.name, d.type_, p.path(), doc));
+#[derive(Serialize)]
+struct CapabilityIssue {
+    declaration: String,
+    diagnostic: String,
+    kind: Option<&'static str>,
+    law_id: Option<String>,
+    provision: Option<String>,
+}
+
+#[derive(Serialize)]
+struct CapabilityReport {
+    blocked_tasks: Vec<BlockedCapability>,
+    declarations: usize,
+    ir_errors: usize,
+    issues: Vec<CapabilityIssue>,
+    known_limits: Vec<KnownLimit>,
+    note: &'static str,
+}
+
+//# genemichaels-norm-skip
+#[derive(Parser)]
+#[command(name = "horei-agents", about = "Encoding agents for the Horei corpus")]
+struct Cli {
+    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
+    #[arg(long, env = "HOREI_CORPUS", default_value = "lean/.lake/build/corpus.json")]
+    corpus: PathBuf,
+    /// Directory of e-Gov XML snapshots.
+    #[arg(long, default_value = "snapshots")]
+    snapshots: PathBuf,
+    /// The Lake project.
+    #[arg(long, default_value = "lean")]
+    lean: PathBuf,
+    /// Where state, transcripts and the guide live.
+    #[arg(long, default_value = "agents")]
+    agents: PathBuf,
+    #[command(subcommand)]
+    cmd: Cmd,
+}
+
+//# genemichaels-norm-skip
+#[derive(Subcommand)]
+enum Cmd {
+    /// List articles of a law that are not (fully) encoded, largest first.
+    Plan {
+        law: String,
+        #[arg(long)]
+        article: Option<String>,
+    },
+    /// Report IR capability failures and recorded capability-blocked tasks.
+    Capabilities {
+        /// Emit the complete report as JSON instead of human-readable text.
+        #[arg(long)]
+        json: bool,
+    },
+    /// Encode one article: prompt, build, feed back errors, record.
+    Run {
+        law: String,
+        article: String,
+        #[command(flatten)]
+        models: ModelOpts,
+        #[arg(long)]
+        fake_response: Option<PathBuf>,
+    },
+    /// Encode every article of a law that still has unencoded elements, largest first.
+    /// Recorded tasks are skipped unless explicitly retried.
+    Queue {
+        law: String,
+        #[arg(long)]
+        article: Option<String>,
+        #[arg(long)]
+        limit: Option<usize>,
+        #[arg(long)]
+        retry_failed: bool,
+        /// Retry capability-blocked tasks after the required IR support lands.
+        #[arg(long)]
+        retry_blocked: bool,
+        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
+        #[arg(long, default_value_t = 1)]
+        workers: usize,
+        #[command(flatten)]
+        models: ModelOpts,
+        #[arg(long)]
+        fake_response: Option<PathBuf>,
+    },
+    /// Print the prompt that `run` would send for an article.
+    Prompt {
+        law: String,
+        article: String,
+    },
+    /// Check the encodings of a law against its parsed text and the corpus, and report
+    /// how much of the text the parser understands. With an article (or any citation
+    /// path), also print the parse of its elements.
+    Lint {
+        law: String,
+        article: Option<String>,
+    },
+    /// Show recorded tasks and token totals.
+    Status,
+}
+
+struct Corpus {
+    export: Export,
+    law: Value,
+    law_id: String,
+}
+
+impl Corpus {
+    fn article_text(&self, article: &str) -> Result<String> {
+        let node =
+            Self::find(
+                &self.law["root"],
+                article,
+            ).ok_or_else(|| anyhow!("no article {article} in {}", self.law_id))?;
+        let mut text = String::new();
+        Self::render(node, 0, &mut text);
+        return Ok(text);
     }
-    let vocab = lines.join("\n");
-    let imports = modules.iter().map(|m| format!("import {m}")).collect::<Vec<_>>().join("\n");
-    let law_block =
+
+    fn count(n: &Value, status: &str) -> usize {
+        let me = usize::from(n.get("status").and_then(|s| s.as_str()) == Some(status));
+        return me +
+            n
+                .get("children")
+                .and_then(|c| c.as_array())
+                .map(|cs| cs.iter().map(|c| Self::count(c, status)).sum())
+                .unwrap_or(0);
+    }
+
+    fn find<'a>(n: &'a Value, path: &str) -> Option<&'a Value> {
+        if n.get("path").and_then(|p| p.as_str()) == Some(path) {
+            return Some(n);
+        }
+        return n.get("children")?.as_array()?.iter().find_map(|c| Self::find(c, path));
+    }
+
+    fn instrument_line(&self) -> String {
+        if let Some(i) = self.export.instruments.iter().find(|i| i.law_id == self.law_id) {
+            return format!(
+                "instrument \"{}\" \"{}\" \"{}\" \"{}\"",
+                i.law_id,
+                i.revision_id,
+                kind_keyword(i.kind),
+                i.title
+            );
+        }
+        let kind: Option<horei_api::SourceKind> =
+            self.law.get("kind").and_then(|k| serde_json::from_value(k.clone()).ok());
         format!(
-            "# Law: {title} ({law_id})\n\nNamespace: `{ns}`\n\nInstrument line to use verbatim:\n```lean\n{instr}\n```\n\n\
-## Existing definitions for this law (import and reuse; do not redefine)\n\n{imports_hint}\n{vocab}\n",
-            title = c.law["title"].as_str().unwrap_or(""),
-            law_id = c.law_id,
-            ns = c.namespace(),
-            instr = c.instrument_line(),
-            imports_hint = if imports.is_empty() {
-                "(none yet)".to_string()
-            } else {
-                format!("```lean\n{imports}\n```")
-            },
-            vocab = if vocab.is_empty() {
-                "(none yet)".to_string()
-            } else {
-                vocab
-            },
-        );
-    let user =
-        format!(
-            "# Task\n\nEncode the following article as the module `{module}`.\n\n\
-## The article (each element prefixed with its citation path)\n\n{text}\n\
-## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
-            law_id = c.law_id,
-        );
-    return Ok((json!([cached_block(guide), cached_block(&law_block)]), user));
-}
-
-struct RunCtx<'a> {
-    cli: &'a Cli,
-    shared: &'a Shared,
-    client: &'a Client,
-    models: &'a ModelOpts,
-    /// Lake tree to build in (a worker copy or the main tree).
-    tree: PathBuf,
-    /// When building in a copy: the main tree to integrate successes into.
-    integrate_into: Option<PathBuf>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum RunStatus {
-    Done,
-    Blocked,
-}
-
-async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
-    let law = c.law_id.as_str();
-    let module = module_name(article);
-    let guide = std::fs::read_to_string(ctx.cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
-    let (system, user) = task_prompt(c, article, &module, &guide)?;
-    let p = Placement {
-        module_rel: Path::new("Law").join(format!("L{law}")).join(format!("{module}.lean")),
-        tests_rel: Path::new("Tests").join("Agents").join(format!("L{law}_{module}.lean")),
-        law_import: format!("import Law.L{law}.{module}"),
-        tests_import: format!("import Tests.Agents.L{law}_{module}"),
-    };
-    let ladder = ctx.models.ladder();
-    if ladder.is_empty() {
-        bail!("empty model ladder");
-    }
-    let mut task = Task {
-        law_id: law.into(),
-        article: article.into(),
-        module: module.clone(),
-        status: "running".into(),
-        updated: now(),
-        ..Default::default()
-    };
-    record(ctx.shared, task.clone())?;
-    let mut messages = vec![Message {
-        role: "user".into(),
-        content: json!(user),
-    }];
-    let mut transcript = json!({
-        "law_id": law,
-        "article": article,
-        "module": module,
-        "system": system,
-        "turns":[]
-    });
-    let mut outcome = Err(anyhow!("no attempts"));
-    let mut last_problems = String::new();
-    let mut capability_block = None;
-    'ladder: for model in &ladder {
-        task.model = model.clone();
-        for attempt in 1 ..= ctx.models.attempts {
-            task.attempts += 1;
-            eprintln!("[{law} {article}] {model} attempt {attempt}/{} (total {})", ctx.models.attempts, task.attempts);
-            let reply = ctx.client.complete(model, &system, &messages, 32000).await?;
-            let (i, o) = tokens(&reply.usage);
-            task.input_tokens += i;
-            task.output_tokens += o;
-            let text = reply.text();
-            transcript["turns"].as_array_mut().unwrap().push(json!({
-                "model": model,
-                "request_last": messages.last(),
-                "reply": text,
-                "stop_reason": reply.stop_reason,
-                "usage": reply.usage
-            }));
-            messages.push(Message {
-                role: "assistant".into(),
-                content: json!(text),
-            });
-            if reply.stop_reason.as_deref() == Some("max_tokens") {
-                messages.push(Message {
-                    role: "user".into(),
-                    content: json!(
-                        "Your answer was cut off at max_tokens. Resend both complete blocks, more concisely."
-                    ),
-                });
-                continue;
-            }
-            let extracted: Result<(String, String)> = 'extract: {
-                fn block(text: &str, tag: &str) -> Option<String> {
-                    let start = text.find(&format!("```lean {tag}"))?;
-                    let rest = &text[start..];
-                    let nl = rest.find('\n')?;
-                    let body = &rest[nl + 1..];
-                    let end = body.find("\n```")?;
-                    return Some(body[..end].to_string());
-                }
-
-                let Some(module) = block(&text, "module") else {
-                    break 'extract Err(anyhow!("no ```lean module block in the answer"));
-                };
-                let Some(tests) = block(&text, "tests") else {
-                    break 'extract Err(anyhow!("no ```lean tests block in the answer"));
-                };
-                break 'extract Ok((module, tests));
-            };
-            let (module_src, tests_src) = match extracted {
-                Ok(x) => x,
-                Err(e) => {
-                    messages.push(Message {
-                        role: "user".into(),
-                        content: json!(
-                            format!(
-                                "{e}. Resend exactly two fenced blocks, ```lean module and ```lean tests, complete."
-                            )
-                        ),
-                    });
-                    continue;
-                },
-            };
-            install(&ctx.tree, &p, &module_src, &tests_src)?;
-            eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
-            let diags = lake_build(&ctx.tree, &p)?;
-            let problems = if diags.is_empty() {
-                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law, true)?
-            } else {
-                diags
-            };
-            if problems.is_empty() {
-                outcome = Ok((module_src, tests_src));
-                break 'ladder;
-            }
-            eprintln!("[{law} {article}] {} lines of problems", problems.lines().count());
-            last_problems = problems.clone();
-            uninstall(&ctx.tree, &p)?;
-            if let Some(blocked) = runtime_capability_block(&problems) {
-                capability_block = Some(blocked);
-                break 'ladder;
-            }
-            messages.push(Message {
-                role: "user".into(),
-                content: json!(
-                    format!("The build reported:\n```\n{problems}\n```\nFix these and resend both complete blocks.")
-                ),
-            });
-        }
-        if ladder.len() > 1 {
-            eprintln!("[{law} {article}] escalating past {model}");
-        }
+            "instrument \"{}\" \"{}\" \"{}\" \"{}\"",
+            self.law_id,
+            self.law["revision_id"].as_str().unwrap_or(""),
+            kind.map(kind_keyword).unwrap_or("法律"),
+            self.law["title"].as_str().unwrap_or("")
+        )
     }
 
-    // Integrate a worker-tree success into the main tree, serially, and confirm it
-    // builds there too (another worker may have landed a clash).
-    if let (Ok((module_src, tests_src)), Some(main)) = (&outcome, &ctx.integrate_into) {
-        let _g = ctx.shared.lock.lock().unwrap();
-        install(main, &p, module_src, tests_src)?;
-        eprintln!("[{law} {article}] integrating into {}", main.display());
-        let diags = lake_build(main, &p)?;
-        let problems = if diags.is_empty() {
-            post_checks(main, &p, &ctx.cli.snapshots, law, true)?
-        } else {
-            diags
-        };
-        if !problems.is_empty() {
-            uninstall(main, &p)?;
-            capability_block = runtime_capability_block(&problems);
-            last_problems = format!("integration into the main tree failed:\n{problems}");
-            outcome = Err(anyhow!("integration failed"));
-        }
-    }
-    match &outcome {
-        Ok(_) => {
-            task.status = "done".into();
-            task.note = format!("{} installed", p.module_rel.display());
-            if !ctx.models.no_review {
-                let reviewer =
-                    ctx
-                        .models
-                        .review_model
-                        .clone()
-                        .unwrap_or_else(|| ctx.models.ladder().last().cloned().unwrap_or_default());
-                eprintln!("[{law} {article}] review pass with {reviewer}");
-                let module_src =
-                    std::fs::read_to_string(
-                        ctx.integrate_into.as_deref().unwrap_or(&ctx.tree).join(&p.module_rel),
-                    )?;
-                let text = c.article_text(article)?;
-                let q =
-                    format!(
-                        "Below is a Lean encoding and the statute text it claims to encode.\n\n1. Translate the Lean back into plain Japanese legal prose, definition by definition.\n2. Then list every point where the Lean is narrower, broader, or silent compared with the statute text, citing paths. Say 相違なし if none.\n\n## Lean\n```lean\n{module_src}\n```\n\n## Statute\n{text}"
-                    );
-                let r =
-                    ctx
-                        .client
-                        .complete(
-                            &reviewer,
-                            &json!("You review formalisations of Japanese statutes. Be exact and terse."),
-                            &[Message {
-                                role: "user".into(),
-                                content: json!(q),
-                            }],
-                            16000,
-                        )
-                        .await?;
-                let (i, o) = tokens(&r.usage);
-                task.input_tokens += i;
-                task.output_tokens += o;
-                transcript["review"] = json!({
-                    "model": reviewer,
-                    "text": r.text()
-                });
-            }
-        },
-        Err(e) => {
-            if let Some(blocked) = &capability_block {
-                task.status = "blocked".into();
-                task.note = blocked.clone();
-                transcript["capability_block"] = json!(blocked);
-            } else {
-                task.status = "failed".into();
-                task.note = if last_problems.is_empty() {
-                    e.to_string()
-                } else {
-                    last_problems.lines().next().unwrap_or("").to_string()
-                };
-            }
-        },
-    }
-    task.updated = now();
-    std::fs::create_dir_all(ctx.cli.agents.join("transcripts"))?;
-    let tpath = ctx.cli.agents.join("transcripts").join(format!("{law}-{article}.json"));
-    transcript["status"] = json!(task.status);
-    transcript["tokens"] = json!({
-        "input": task.input_tokens,
-        "output": task.output_tokens
-    });
-    std::fs::write(&tpath, serde_json::to_string_pretty(&transcript)?)?;
-    record(ctx.shared, task.clone())?;
-    eprintln!(
-        "[{law} {article}] {} ({} in / {} out tokens) — transcript {}",
-        task.status,
-        task.input_tokens,
-        task.output_tokens,
-        tpath.display()
-    );
-    if capability_block.is_some() {
-        return Ok(RunStatus::Blocked);
-    }
-    if task.status != "done" {
-        bail!("task failed after {} attempts", task.attempts);
-    }
-    return Ok(RunStatus::Done);
-}
-
-fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
-    return Ok(match fake_response {
-        Some(f) => Backend::Fake {
-            text: std::fs::read_to_string(f).with_context(|| format!("reading {}", f.display()))?,
-        },
-        None => Backend::Api {
-            key: m.api_key.clone().ok_or_else(|| {
-                anyhow!("set ANTHROPIC_API_KEY or --api-key (or use --fake-response)")
-            })?,
-            base: m.base_url.trim_end_matches('/').to_string(),
-        },
-    });
-}
-
-/// Articles with unencoded elements, most unencoded first:
-/// `(none, total, path, title)`.
-fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
-    fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
-        let tag = n.get("tag").and_then(|t| t.as_str());
-        if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
-            out.push(n);
-            return;
-        }
-        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
-            cs.iter().for_each(|c| walk(c, out));
-        }
+    fn load(corpus: &Path, snapshots: &Path, law_id: &str) -> Result<Self> {
+        let export =
+            Export::from_json(
+                &std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?,
+            ).with_context(|| format!("reading {}", corpus.display()))?;
+        let law = horei_site::law_json(snapshots, &export, law_id)?;
+        return Ok(Corpus {
+            export: export,
+            law: law,
+            law_id: law_id.to_string(),
+        });
     }
 
-    let mut articles = Vec::new();
-    walk(&c.law["root"], &mut articles);
-    let mut rows: Vec<(usize, usize, String, String)> = articles.into_iter().filter(|a| {
-        return prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true);
-    }).map(|a| {
-        let none = Corpus::count(a, "none");
-        let total = ["cited", "covered", "partial", "none"].iter().map(|s| Corpus::count(a, s)).sum::<usize>();
+    fn namespace(&self) -> String {
+        return self
+            .export
+            .decls
+            .iter()
+            .find(|d| {
+                return d.provision.as_ref().map(|p| p.instrument.law_id == self.law_id).unwrap_or(false);
+            })
+            .and_then(|d| d.name.rsplit_once('.').map(|(ns, _)| ns.to_string()))
+            .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")));
+    }
+
+    /// The provision as the model should see it: indented, every citable element
+    /// prefixed with its path.
+    fn render(n: &Value, depth: usize, out: &mut String) {
+        let indent = "  ".repeat(depth);
+        let path = n.get("path").and_then(|p| p.as_str()).map(|p| format!("[{p}] ")).unwrap_or_default();
         let title =
             ["title", "caption"]
                 .iter()
-                .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
+                .filter_map(|k| n.get(*k).and_then(|v| v.as_str()))
                 .collect::<Vec<_>>()
                 .join("　");
-        return (none, total, a["path"].as_str().unwrap_or("").to_string(), title);
-    }).filter(|(none, _, _, _)| *none > 0).collect();
-    rows.sort_by_key(|a| std::cmp::Reverse(a.0));
-    return rows;
+        let text = n.get("text").and_then(|t| t.as_str()).unwrap_or("");
+        if !path.is_empty() || !title.is_empty() || !text.is_empty() {
+            out.push_str(&format!("{indent}{path}{title}{}{text}\n", if title.is_empty() {
+                ""
+            } else {
+                "　"
+            }));
+        }
+        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
+            for c in cs {
+                Self::render(c, depth + 1, out);
+            }
+        }
+    }
 }
 
-fn should_run(task: Option<&Task>, retry_failed: bool, retry_blocked: bool) -> bool {
-    return match task {
-        None => true,
-        Some(task) => {
-            (task.status == "failed" && retry_failed) || (task.status == "blocked" && retry_blocked)
-        },
+fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
+    let m = tree.join(&p.module_rel);
+    let t = tree.join(&p.tests_rel);
+    std::fs::create_dir_all(m.parent().unwrap())?;
+    std::fs::create_dir_all(t.parent().unwrap())?;
+    std::fs::write(&m, module)?;
+    std::fs::write(&t, tests)?;
+    add_import(&tree.join("Law.lean"), &p.law_import)?;
+    add_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
+    return Ok(());
+}
+
+fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
+    use horei_api::SourceKind::*;
+
+    return match k {
+        Constitution => "憲法",
+        Act => "法律",
+        CabinetOrder => "政令",
+        Ordinance => "府省令",
+        Rule => "規則",
+        PublicNotice => "告示",
+        LocalOrdinance => "条例",
+        AdminGuidance => "行政指導",
+        CaseLaw => "判例",
     };
+}
+
+#[derive(Serialize)]
+struct KnownLimit {
+    capability: &'static str,
+    detail: &'static str,
+}
+
+/// Run `lake build`; return the diagnostics that concern the new files (and any
+/// error at all), or an empty string when the build is clean.
+fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
+    let out =
+        std::process::Command::new("lake")
+            .arg("build")
+            .current_dir(tree)
+            .output()
+            .context("running lake (is it on PATH?)")?;
+    let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+    let mine = [p.module_rel.to_string_lossy().to_string(), p.tests_rel.to_string_lossy().to_string()];
+    let mut keep = Vec::new();
+    let mut capturing = false;
+    for line in text.lines() {
+        let is_diag =
+            line.starts_with("error:") || line.starts_with("warning:") || line.contains(": error:") ||
+                line.contains(": warning:");
+        if is_diag {
+            capturing =
+                (line.starts_with("error") || line.contains(": error")) ||
+                    mine.iter().any(|m| line.contains(m.as_str()));
+            if line.starts_with("error: build failed") {
+                capturing = false;
+            }
+        } else if line.starts_with('✔') || line.starts_with('ℹ') || line.starts_with('✖') ||
+            line.starts_with("trace:") ||
+            line.starts_with("Build completed") ||
+            line.starts_with("Some required targets") ||
+            line.starts_with("- ") {
+            capturing = false;
+        }
+        if capturing {
+            keep.push(line);
+        }
+    }
+    if !out.status.success() && keep.is_empty() {
+        keep.push("lake build failed:");
+        keep.extend(text.lines().rev().take(30).collect::<Vec<_>>().into_iter().rev());
+    }
+    return Ok(keep.join("\n"));
+}
+
+fn load_state(dir: &Path) -> State {
+    return std::fs::read_to_string(dir.join("state.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default();
 }
 
 fn main() -> Result<()> {
@@ -1294,79 +870,504 @@ fn main() -> Result<()> {
     return Ok(());
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+//# genemichaels-norm-skip
+#[derive(Args, Clone)]
+struct ModelOpts {
+    /// Attempts per model before escalating to the next one in the ladder.
+    #[arg(long, default_value_t = 3)]
+    attempts: usize,
+    /// Comma-separated ladder, cheapest first.
+    #[arg(long, env = "HOREI_MODELS", default_value = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5")]
+    model: String,
+    /// Model for the back-translation review; defaults to the last in the ladder.
+    #[arg(long, env = "HOREI_REVIEW_MODEL")]
+    review_model: Option<String>,
+    #[arg(long, env = "ANTHROPIC_API_KEY", hide_env_values = true)]
+    api_key: Option<String>,
+    #[arg(long, env = "ANTHROPIC_BASE_URL", default_value = "https://api.anthropic.com")]
+    base_url: String,
+    /// Skip the back-translation review pass.
+    #[arg(long)]
+    no_review: bool,
+}
 
-    #[test]
-    fn unsupported_ir_is_a_capability_block() {
-        let problems = "error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String";
-        assert_eq!(
-            runtime_capability_block(problems).as_deref(),
-            Some(
-                "blocked by runtime capability: error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String"
-            )
-        );
+impl ModelOpts {
+    fn ladder(&self) -> Vec<String> {
+        return self.model.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     }
+}
 
-    #[test]
-    fn ordinary_encoding_errors_still_retry() {
-        for problems in [
-            "error: unknown identifier «税額»",
-            "`«税額»` does not compile to the IR: projection of non-structure Bad",
-            "interpreter disagrees with Lean on #vector",
-            "warning: Art3.lean:13:4: declaration uses `sorry`\nerror: Art3.lean:13:4: `«額»` does not compile to the IR, so it cannot be evaluated outside Lean: call to unannotated, non-builtin constant sorryAx",
-        ] {
-            assert_eq!(runtime_capability_block(problems), None);
+fn module_name(article: &str) -> String {
+    format!("Art{}", article.replace(['-', '/'], "_"))
+}
+
+fn now() -> String {
+    return std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string();
+}
+
+/// Where a module's files go in a Lake tree, and the import lines that wire it in.
+struct Placement {
+    law_import: String,
+    module_rel: PathBuf,
+    tests_import: String,
+    tests_rel: PathBuf,
+}
+
+/// Articles with unencoded elements, most unencoded first:
+/// `(none, total, path, title)`.
+fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
+    fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
+        let tag = n.get("tag").and_then(|t| t.as_str());
+        if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
+            out.push(n);
+            return;
+        }
+        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
+            cs.iter().for_each(|c| walk(c, out));
         }
     }
 
-    #[test]
-    fn capability_report_includes_ir_and_recorded_task_failures() {
-        let export = Export {
-            decls: vec![horei_api::DeclExport {
-                name: "«法».«再帰»".into(),
-                module: "Law.L1.Art1".into(),
-                type_: "Nat".into(),
-                kind: "def".into(),
-                provision: None,
-                term: None,
-                applies: None,
-                doc: None,
-                deps: vec![],
-                ir: None,
-                ir_error: Some("recursive helper «法».«再帰» is outside the IR".into()),
-                range: None,
-                source: None,
-            }],
-            ..Default::default()
-        };
-        let state = State { tasks: vec![Task {
-            law_id: "1".into(),
-            article: "1".into(),
-            status: "blocked".into(),
-            note: "recursive helper".into(),
-            ..Default::default()
-        }] };
-        let report = capability_report(&export, &state);
-        assert_eq!(report.declarations, 1);
-        assert_eq!(report.ir_errors, 1);
-        assert_eq!(report.issues[0].kind, Some("recursion"));
-        assert_eq!(report.blocked_tasks.len(), 1);
-        assert!(!report.known_limits.is_empty());
-        assert!(serde_json::to_value(&report).unwrap()["note"].as_str().unwrap().contains("not a proof"));
-        assert_eq!(capability_kind("unsupported match pattern Unit.unit"), Some("pattern-matching"));
+    let mut articles = Vec::new();
+    walk(&c.law["root"], &mut articles);
+    let mut rows: Vec<(usize, usize, String, String)> = articles.into_iter().filter(|a| {
+        return prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true);
+    }).map(|a| {
+        let none = Corpus::count(a, "none");
+        let total = ["cited", "covered", "partial", "none"].iter().map(|s| Corpus::count(a, s)).sum::<usize>();
+        let title =
+            ["title", "caption"]
+                .iter()
+                .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
+                .collect::<Vec<_>>()
+                .join("　");
+        return (none, total, a["path"].as_str().unwrap_or("").to_string(), title);
+    }).filter(|(none, _, _, _)| *none > 0).collect();
+    rows.sort_by_key(|a| std::cmp::Reverse(a.0));
+    return rows;
+}
+
+/// After a clean build: the interpreter must agree with Lean on every vector,
+/// every new declaration must have IR, and every citation of the law must name an
+/// element of its snapshot. Checks after a clean build: IR, citations, vectors
+/// and, with `lint`, the mechanical checks against the statute's structure and the
+/// corpus.
+fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
+    let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json")).context("corpus.json after build")?;
+    let export = Export::from_json(&corpus)?;
+    let module = p.module_rel.with_extension("").to_string_lossy().replace(['/', '\\'], ".");
+    let mut problems = Vec::new();
+    for d in export.decls.iter().filter(|d| d.module == module) {
+        if let Some(e) = &d.ir_error {
+            problems.push(format!("`{}` does not compile to the IR: {e}", d.name));
+        }
+    }
+    let (law, snapshot, unknown) = horei_site::law_tree(snapshots, &export, law_id)?;
+    for path in unknown {
+        problems.push(
+            format!(
+                "citation `@[provision \"{path}\"]` matches no element of {} (use a path shown in the task)",
+                snapshot.display()
+            ),
+        );
+    }
+    for m in horei_eval::check_vectors(&export) {
+        problems.push(
+            format!(
+                "interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment",
+                m.source,
+                m.expected,
+                m.got
+            ),
+        );
+    }
+    if lint && problems.is_empty() {
+        let source = std::fs::read_to_string(tree.join(&p.module_rel)).unwrap_or_default();
+        let index = horei_lint::LawIndex::new(&law, &export);
+        for f in horei_lint::check(&export, &index, &module, &source).findings {
+            problems.push(
+                format!(
+                    "[{}] {} (if this is wrong for this text, add the line `-- lint: allow {} {} <why>` to the module)",
+                    f.check,
+                    f.message,
+                    f.check,
+                    f.provision
+                ),
+            );
+        }
+    }
+    return Ok(problems.join("\n"));
+}
+
+/// Read-modify-write under the shared lock so workers do not clobber each other.
+fn record(shared: &Shared, t: Task) -> Result<()> {
+    let _g = shared.lock.lock().unwrap();
+    let mut st = load_state(&shared.agents);
+    if let Some(e) = st.tasks.iter_mut().find(|e| e.law_id == t.law_id && e.article == t.article) {
+        *e = t;
+    } else {
+        st.tasks.push(t);
+    }
+    std::fs::create_dir_all(&shared.agents)?;
+    std::fs::write(shared.agents.join("state.json"), serde_json::to_string_pretty(&st)?)?;
+    return Ok(());
+}
+
+fn remove_import(file: &Path, line: &str) -> Result<()> {
+    let s = std::fs::read_to_string(file).unwrap_or_default();
+    let out: Vec<&str> = s.lines().filter(|l| l.trim() != line).collect();
+    std::fs::write(file, out.join("\n") + "\n")?;
+    return Ok(());
+}
+
+async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
+    let law = c.law_id.as_str();
+    let module = module_name(article);
+    let guide = std::fs::read_to_string(ctx.cli.agents.join("GUIDE.md")).context("agents/GUIDE.md")?;
+    let (system, user) = task_prompt(c, article, &module, &guide)?;
+    let p = Placement {
+        module_rel: Path::new("Law").join(format!("L{law}")).join(format!("{module}.lean")),
+        tests_rel: Path::new("Tests").join("Agents").join(format!("L{law}_{module}.lean")),
+        law_import: format!("import Law.L{law}.{module}"),
+        tests_import: format!("import Tests.Agents.L{law}_{module}"),
+    };
+    let ladder = ctx.models.ladder();
+    if ladder.is_empty() {
+        bail!("empty model ladder");
+    }
+    let mut task = Task {
+        law_id: law.into(),
+        article: article.into(),
+        module: module.clone(),
+        status: "running".into(),
+        updated: now(),
+        ..Default::default()
+    };
+    record(ctx.shared, task.clone())?;
+    let mut messages = vec![Message {
+        role: "user".into(),
+        content: json!(user),
+    }];
+    let mut transcript = json!({
+        "law_id": law,
+        "article": article,
+        "module": module,
+        "system": system,
+        "turns":[]
+    });
+    let mut outcome = Err(anyhow!("no attempts"));
+    let mut last_problems = String::new();
+    let mut capability_block = None;
+    'ladder: for model in &ladder {
+        task.model = model.clone();
+        for attempt in 1 ..= ctx.models.attempts {
+            task.attempts += 1;
+            eprintln!("[{law} {article}] {model} attempt {attempt}/{} (total {})", ctx.models.attempts, task.attempts);
+            let reply = ctx.client.complete(model, &system, &messages, 32000).await?;
+            let (i, o) = tokens(&reply.usage);
+            task.input_tokens += i;
+            task.output_tokens += o;
+            let text = reply.text();
+            transcript["turns"].as_array_mut().unwrap().push(json!({
+                "model": model,
+                "request_last": messages.last(),
+                "reply": text,
+                "stop_reason": reply.stop_reason,
+                "usage": reply.usage
+            }));
+            messages.push(Message {
+                role: "assistant".into(),
+                content: json!(text),
+            });
+            if reply.stop_reason.as_deref() == Some("max_tokens") {
+                messages.push(Message {
+                    role: "user".into(),
+                    content: json!(
+                        "Your answer was cut off at max_tokens. Resend both complete blocks, more concisely."
+                    ),
+                });
+                continue;
+            }
+            let extracted: Result<(String, String)> = 'extract: {
+                fn block(text: &str, tag: &str) -> Option<String> {
+                    let start = text.find(&format!("```lean {tag}"))?;
+                    let rest = &text[start..];
+                    let nl = rest.find('\n')?;
+                    let body = &rest[nl + 1..];
+                    let end = body.find("\n```")?;
+                    return Some(body[..end].to_string());
+                }
+
+                let Some(module) = block(&text, "module") else {
+                    break 'extract Err(anyhow!("no ```lean module block in the answer"));
+                };
+                let Some(tests) = block(&text, "tests") else {
+                    break 'extract Err(anyhow!("no ```lean tests block in the answer"));
+                };
+                break 'extract Ok((module, tests));
+            };
+            let (module_src, tests_src) = match extracted {
+                Ok(x) => x,
+                Err(e) => {
+                    messages.push(Message {
+                        role: "user".into(),
+                        content: json!(
+                            format!(
+                                "{e}. Resend exactly two fenced blocks, ```lean module and ```lean tests, complete."
+                            )
+                        ),
+                    });
+                    continue;
+                },
+            };
+            install(&ctx.tree, &p, &module_src, &tests_src)?;
+            eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
+            let diags = lake_build(&ctx.tree, &p)?;
+            let problems = if diags.is_empty() {
+                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law, true)?
+            } else {
+                diags
+            };
+            if problems.is_empty() {
+                outcome = Ok((module_src, tests_src));
+                break 'ladder;
+            }
+            eprintln!("[{law} {article}] {} lines of problems", problems.lines().count());
+            last_problems = problems.clone();
+            uninstall(&ctx.tree, &p)?;
+            if let Some(blocked) = runtime_capability_block(&problems) {
+                capability_block = Some(blocked);
+                break 'ladder;
+            }
+            messages.push(Message {
+                role: "user".into(),
+                content: json!(
+                    format!("The build reported:\n```\n{problems}\n```\nFix these and resend both complete blocks.")
+                ),
+            });
+        }
+        if ladder.len() > 1 {
+            eprintln!("[{law} {article}] escalating past {model}");
+        }
     }
 
-    #[test]
-    fn blocked_tasks_resume_only_when_requested() {
-        let task = Task {
-            status: "blocked".into(),
-            ..Default::default()
+    // Integrate a worker-tree success into the main tree, serially, and confirm it
+    // builds there too (another worker may have landed a clash).
+    if let (Ok((module_src, tests_src)), Some(main)) = (&outcome, &ctx.integrate_into) {
+        let _g = ctx.shared.lock.lock().unwrap();
+        install(main, &p, module_src, tests_src)?;
+        eprintln!("[{law} {article}] integrating into {}", main.display());
+        let diags = lake_build(main, &p)?;
+        let problems = if diags.is_empty() {
+            post_checks(main, &p, &ctx.cli.snapshots, law, true)?
+        } else {
+            diags
         };
-        assert!(!should_run(Some(&task), false, false));
-        assert!(!should_run(Some(&task), true, false));
-        assert!(should_run(Some(&task), false, true));
-        assert!(should_run(None, false, false));
+        if !problems.is_empty() {
+            uninstall(main, &p)?;
+            capability_block = runtime_capability_block(&problems);
+            last_problems = format!("integration into the main tree failed:\n{problems}");
+            outcome = Err(anyhow!("integration failed"));
+        }
     }
+    match &outcome {
+        Ok(_) => {
+            task.status = "done".into();
+            task.note = format!("{} installed", p.module_rel.display());
+            if !ctx.models.no_review {
+                let reviewer =
+                    ctx
+                        .models
+                        .review_model
+                        .clone()
+                        .unwrap_or_else(|| ctx.models.ladder().last().cloned().unwrap_or_default());
+                eprintln!("[{law} {article}] review pass with {reviewer}");
+                let module_src =
+                    std::fs::read_to_string(
+                        ctx.integrate_into.as_deref().unwrap_or(&ctx.tree).join(&p.module_rel),
+                    )?;
+                let text = c.article_text(article)?;
+                let q =
+                    format!(
+                        "Below is a Lean encoding and the statute text it claims to encode.\n\n1. Translate the Lean back into plain Japanese legal prose, definition by definition.\n2. Then list every point where the Lean is narrower, broader, or silent compared with the statute text, citing paths. Say 相違なし if none.\n\n## Lean\n```lean\n{module_src}\n```\n\n## Statute\n{text}"
+                    );
+                let r =
+                    ctx
+                        .client
+                        .complete(
+                            &reviewer,
+                            &json!("You review formalisations of Japanese statutes. Be exact and terse."),
+                            &[Message {
+                                role: "user".into(),
+                                content: json!(q),
+                            }],
+                            16000,
+                        )
+                        .await?;
+                let (i, o) = tokens(&r.usage);
+                task.input_tokens += i;
+                task.output_tokens += o;
+                transcript["review"] = json!({
+                    "model": reviewer,
+                    "text": r.text()
+                });
+            }
+        },
+        Err(e) => {
+            if let Some(blocked) = &capability_block {
+                task.status = "blocked".into();
+                task.note = blocked.clone();
+                transcript["capability_block"] = json!(blocked);
+            } else {
+                task.status = "failed".into();
+                task.note = if last_problems.is_empty() {
+                    e.to_string()
+                } else {
+                    last_problems.lines().next().unwrap_or("").to_string()
+                };
+            }
+        },
+    }
+    task.updated = now();
+    std::fs::create_dir_all(ctx.cli.agents.join("transcripts"))?;
+    let tpath = ctx.cli.agents.join("transcripts").join(format!("{law}-{article}.json"));
+    transcript["status"] = json!(task.status);
+    transcript["tokens"] = json!({
+        "input": task.input_tokens,
+        "output": task.output_tokens
+    });
+    std::fs::write(&tpath, serde_json::to_string_pretty(&transcript)?)?;
+    record(ctx.shared, task.clone())?;
+    eprintln!(
+        "[{law} {article}] {} ({} in / {} out tokens) — transcript {}",
+        task.status,
+        task.input_tokens,
+        task.output_tokens,
+        tpath.display()
+    );
+    if capability_block.is_some() {
+        return Ok(RunStatus::Blocked);
+    }
+    if task.status != "done" {
+        bail!("task failed after {} attempts", task.attempts);
+    }
+    return Ok(RunStatus::Done);
+}
+
+struct RunCtx<'a> {
+    cli: &'a Cli,
+    client: &'a Client,
+    /// When building in a copy: the main tree to integrate successes into.
+    integrate_into: Option<PathBuf>,
+    models: &'a ModelOpts,
+    shared: &'a Shared,
+    /// Lake tree to build in (a worker copy or the main tree).
+    tree: PathBuf,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum RunStatus {
+    Blocked,
+    Done,
+}
+
+fn runtime_capability_block(problems: &str) -> Option<String> {
+    // A forbidden shortcut is the model's error even when its IR diagnostic looks
+    // like a missing capability (`sorry` elaborates to `sorryAx`).
+    if ["sorry", "native_decide", "axiom", "unsafe"].iter().any(|word| problems.contains(word)) {
+        return None;
+    }
+    return problems
+        .lines()
+        .find(|line| line.contains("IR") && capability_kind(line).is_some())
+        .map(|line| format!("blocked by runtime capability: {}", line.trim()));
+}
+
+struct Shared {
+    agents: PathBuf,
+    /// Serialises writes to the main Lake tree and to state.json.
+    lock: Mutex<()>,
+}
+
+fn should_run(task: Option<&Task>, retry_failed: bool, retry_blocked: bool) -> bool {
+    return match task {
+        None => true,
+        Some(task) => {
+            (task.status == "failed" && retry_failed) || (task.status == "blocked" && retry_blocked)
+        },
+    };
+}
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+struct State {
+    tasks: Vec<Task>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+struct Task {
+    article: String,
+    attempts: usize,
+    input_tokens: u64,
+    law_id: String,
+    model: String,
+    module: String,
+    note: String,
+    output_tokens: u64,
+    status: String,
+    updated: String,
+}
+
+/// System blocks (cached: the guide, then the law's vocabulary) and the user
+/// message for one article.
+fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(Value, String)> {
+    let text = c.article_text(article)?;
+    let mut lines = Vec::new();
+    let mut modules = std::collections::BTreeSet::new();
+    for d in &c.export.decls {
+        let Some(p) = &d.provision else {
+            continue
+        };
+        if p.instrument.law_id != c.law_id {
+            continue;
+        }
+        modules.insert(d.module.clone());
+        let doc = d.doc.as_deref().unwrap_or("").lines().next().unwrap_or("");
+        lines.push(format!("- `{}` : `{}`  — [{}] {}", d.name, d.type_, p.path(), doc));
+    }
+    let vocab = lines.join("\n");
+    let imports = modules.iter().map(|m| format!("import {m}")).collect::<Vec<_>>().join("\n");
+    let law_block =
+        format!(
+            "# Law: {title} ({law_id})\n\nNamespace: `{ns}`\n\nInstrument line to use verbatim:\n```lean\n{instr}\n```\n\n\
+## Existing definitions for this law (import and reuse; do not redefine)\n\n{imports_hint}\n{vocab}\n",
+            title = c.law["title"].as_str().unwrap_or(""),
+            law_id = c.law_id,
+            ns = c.namespace(),
+            instr = c.instrument_line(),
+            imports_hint = if imports.is_empty() {
+                "(none yet)".to_string()
+            } else {
+                format!("```lean\n{imports}\n```")
+            },
+            vocab = if vocab.is_empty() {
+                "(none yet)".to_string()
+            } else {
+                vocab
+            },
+        );
+    let user =
+        format!(
+            "# Task\n\nEncode the following article as the module `{module}`.\n\n\
+## The article (each element prefixed with its citation path)\n\n{text}\n\
+## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
+            law_id = c.law_id,
+        );
+    return Ok((json!([cached_block(guide), cached_block(&law_block)]), user));
+}
+
+fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
+    let _ = std::fs::remove_file(tree.join(&p.module_rel));
+    let _ = std::fs::remove_file(tree.join(&p.tests_rel));
+    remove_import(&tree.join("Law.lean"), &p.law_import)?;
+    remove_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
+    return Ok(());
 }

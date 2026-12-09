@@ -6,148 +6,154 @@
 //! The parser never guesses: what it cannot classify is kept as
 //! [`SegmentKind::Other`] and what is ambiguous is listed, so coverage can be
 //! measured and the encoder told what to decide.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn coordination_levels() {
+        let (c, notes) = coord("商号、名称又は氏名");
+        assert_eq!(c, Coord::Any(vec![Coord::Leaf("商号".into()), Coord::Leaf("名称".into()), Coord::Leaf("氏名".into())]));
+        assert!(notes.is_empty());
+        let (c, _) = coord("A及びB並びにC");
+        assert_eq!(
+            c,
+            Coord::All(
+                vec![Coord::All(vec![Coord::Leaf("A".into()), Coord::Leaf("B".into())]), Coord::Leaf("C".into())]
+            )
+        );
+    }
+
+    #[test]
+    fn duty_frame() {
+        let s =
+            &sentences(
+                "電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない。",
+            )[0];
+        assert_eq!(s.modality, Some(Modality::Duty));
+        assert_eq!(s.subject, Some(Coord::Leaf("電子決済等代行業者".into())));
+        let kinds: Vec<SegmentKind> = s.segments.iter().map(|x| x.kind).collect();
+        assert_eq!(
+            kinds,
+            [
+                SegmentKind::Subject,
+                SegmentKind::Condition,
+                SegmentKind::Exclusion,
+                SegmentKind::Manner,
+                SegmentKind::Time
+            ]
+        );
+        assert!(s.times.contains(&Time::Within {
+            from: Some("その日".into()),
+            n: 30,
+            unit: "日".into()
+        }));
+    }
+
+    #[test]
+    fn elapsed_and_before() {
+        let t = times("公告の日から三十日を経過しても申出がないとき");
+        assert!(t.contains(&Time::Elapsed {
+            n: 30,
+            unit: "日".into()
+        }));
+        let t = times("当該行為を行う前に、契約を締結し");
+        assert!(t.contains(&Time::Before("当該行為を行う".into())));
+    }
+
+    #[test]
+    fn leading_modifier_is_flagged() {
+        let (_, notes) = coord("不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる行為");
+        assert!(notes.iter().any(|n| n.kind == AmbiguityKind::ModifierScope && n.phrase.contains("不確実な事項について")));
+    }
+
+    #[test]
+    fn numerals() {
+        assert_eq!(number("一"), Some(1));
+        assert_eq!(number("十"), Some(10));
+        assert_eq!(number("二十一"), Some(21));
+        assert_eq!(number("五十二"), Some(52));
+        assert_eq!(number("百三十八"), Some(138));
+        assert_eq!(number("三十"), Some(30));
+        assert_eq!(number("１２"), Some(12));
+        assert_eq!(number("条"), None);
+    }
+
+    #[test]
+    fn parentheticals_and_definitions() {
+        let s = strip_parens("前条の登録を受けようとする者（次条第二項において「登録申請者」という。）は、提出しなければならない。");
+        assert_eq!(s.outer, "前条の登録を受けようとする者は、提出しなければならない。");
+        assert_eq!(paren_kind(&s.parens[0]), ParenKind::Definition { term: "登録申請者".into() });
+    }
+
+    #[test]
+    fn proviso_is_its_own_sentence() {
+        let s = sentences("届け出なければならない。ただし、内閣府令で定める場合は、この限りでない。");
+        assert_eq!(s.len(), 2);
+        assert_eq!(s[1].role, Role::Proviso);
+        assert_eq!(s[1].modality, Some(Modality::Exception));
+    }
+
+    #[test]
+    fn two_obligors() {
+        let s = &sentences("銀行及び電子決済等代行業者は、前項の契約を締結したときは、遅滞なく、公表しなければならない。")[0];
+        assert_eq!(s.subject, Some(Coord::All(vec![Coord::Leaf("銀行".into()), Coord::Leaf("電子決済等代行業者".into())])));
+        assert!(s.times.contains(&Time::WithoutDelay));
+    }
+}
+
 use serde::Serialize;
-
-/// Kanji (or ASCII/full-width) numeral → number: 一, 十, 二十一, 百三十八, 千.
-pub fn number(s: &str) -> Option<u64> {
-    if s.is_empty() {
-        return None;
-    }
-    if s.chars().all(|c| c.is_ascii_digit() || ('０' ..= '９').contains(&c)) {
-        let ascii: String = s.chars().map(|c| {
-            return if c.is_ascii_digit() {
-                c
-            } else {
-                char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap()
-            };
-        }).collect();
-        return ascii.parse().ok();
-    }
-    let mut total = 0;
-    let mut digit: Option<u64> = None;
-    for c in s.chars() {
-        let d = match c {
-            '〇' | '零' => Some(0),
-            '一' => Some(1),
-            '二' => Some(2),
-            '三' => Some(3),
-            '四' => Some(4),
-            '五' => Some(5),
-            '六' => Some(6),
-            '七' => Some(7),
-            '八' => Some(8),
-            '九' => Some(9),
-            _ => None,
-        };
-        if let Some(d) = d {
-            digit = Some(digit.unwrap_or(0) * 10 + d);
-            continue;
-        }
-        let unit = match c {
-            '十' => 10,
-            '百' => 100,
-            '千' => 1000,
-            _ => return None,
-        };
-        total += digit.take().unwrap_or(1) * unit;
-    }
-    return Some(total + digit.unwrap_or(0));
-}
-
-pub fn is_numeral(c: char) -> bool {
-    return "〇零一二三四五六七八九十百千".contains(c) || c.is_ascii_digit() || ('０' ..= '９').contains(&c);
-}
 
 /// The いろは order of 号 subdivisions (イ, ロ, ハ…).
 pub const IROHA: &str = "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス";
 
-pub fn iroha(c: char) -> Option<u64> {
-    return IROHA.chars().position(|x| x == c).map(|i| i as u64 + 1);
-}
-
 /// A sentence with its top-level parentheticals taken out.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Stripped {
-    pub outer: String,
-    pub parens: Vec<String>,
+pub struct Ambiguity {
+    pub basis: Basis,
+    pub default: Option<usize>,
+    pub kind: AmbiguityKind,
+    /// The words concerned.
+    pub phrase: String,
+    pub readings: Vec<String>,
 }
 
-/// Removes top-level （…）, keeping their contents (nested ones included) in order.
-/// 「…」 quotations stay in place.
-pub fn strip_parens(s: &str) -> Stripped {
-    let mut outer = String::new();
-    let mut parens = Vec::new();
-    let mut depth = 0usize;
-    let mut current = String::new();
-    for c in s.chars() {
-        match c {
-            '（' | '(' => {
-                if depth > 0 {
-                    current.push(c);
-                }
-                depth += 1;
-            },
-            '）' | ')' if depth > 0 => {
-                depth -= 1;
-                if depth == 0 {
-                    parens.push(std::mem::take(&mut current));
-                } else {
-                    current.push(c);
-                }
-            },
-            _ if depth > 0 => current.push(c),
-            _ => outer.push(c),
-        }
+impl Ambiguity {
+    pub fn describe(&self) -> String {
+        let readings: Vec<String> = self.readings.iter().enumerate().map(|(i, r)| format!("{i}) {r}")).collect();
+        let default = match (self.default, self.basis) {
+            (Some(d), Basis::Convention) => format!("; by convention {d}"),
+            (Some(d), Basis::Heuristic) => format!("; usually {d}"),
+            (Some(d), Basis::Open) => format!("; unsettled (default {d})"),
+            (None, _) => "; unsettled".into(),
+        };
+        format!("{:?} 「{}」: {}{default}", self.kind, self.phrase, readings.join(" "))
     }
-    return Stripped {
-        outer: outer,
-        parens: parens,
-    };
-}
 
-/// Splits on `sep` outside 「」 quotations (parentheticals already removed).
-pub fn split_top(s: &str, sep: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut quote = 0usize;
-    let mut start = 0;
-    let mut i = 0;
-    while i < s.len() {
-        let rest = &s[i..];
-        let c = rest.chars().next().unwrap();
-        if c == '「' {
-            quote += 1;
-        } else if c == '」' {
-            quote = quote.saturating_sub(1);
-        } else if quote == 0 && rest.starts_with(sep) {
-            out.push(s[start .. i].to_string());
-            i += sep.len();
-            start = i;
-            continue;
-        }
-        i += c.len_utf8();
+    /// Whether someone has to choose a reading (a convention settles the rest).
+    pub fn needs_choice(&self) -> bool {
+        return self.basis != Basis::Convention;
     }
-    out.push(s[start..].to_string());
-    return out;
 }
 
 /// What kind of choice an ambiguity leaves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum AmbiguityKind {
-    /// 「不確実な事項について断定的判断を提供し、又は…」: a leading modifier before coordinated phrases.
-    ModifierScope,
-    /// 及び and 又は in one phrase without the 並びに/若しくは hierarchy.
-    MixedConnectors,
-    /// 「…譲渡をした個人又は法人」: a modifier before coordinated nouns.
-    RelativeAttachment,
-    /// What a 「（…を除く。）」「（…に限る。）」 narrows.
-    ParenAttachment,
-    /// 「…に関し」: a condition for the rule, or what it concerns.
-    ConditionOrScope,
     /// 「…前に」: whether an earlier act on the same day counts.
     Before,
+    /// 「…に関し」: a condition for the rule, or what it concerns.
+    ConditionOrScope,
     /// 「Aその他のB」 (A is an example of B) and 「Aその他B」 (A and B are separate).
     Illustration,
+    /// 及び and 又は in one phrase without the 並びに/若しくは hierarchy.
+    MixedConnectors,
+    /// 「不確実な事項について断定的判断を提供し、又は…」: a leading modifier before coordinated phrases.
+    ModifierScope,
+    /// What a 「（…を除く。）」「（…に限る。）」 narrows.
+    ParenAttachment,
+    /// 「…譲渡をした個人又は法人」: a modifier before coordinated nouns.
+    RelativeAttachment,
 }
 
 /// Where a default reading comes from.
@@ -162,55 +168,13 @@ pub enum Basis {
     Open,
 }
 
-/// A point of the text with more than one reading.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Ambiguity {
-    pub kind: AmbiguityKind,
-    /// The words concerned.
-    pub phrase: String,
-    pub readings: Vec<String>,
-    pub default: Option<usize>,
-    pub basis: Basis,
-}
-
-impl Ambiguity {
-    /// Whether someone has to choose a reading (a convention settles the rest).
-    pub fn needs_choice(&self) -> bool {
-        return self.basis != Basis::Convention;
-    }
-
-    pub fn describe(&self) -> String {
-        let readings: Vec<String> = self.readings.iter().enumerate().map(|(i, r)| format!("{i}) {r}")).collect();
-        let default = match (self.default, self.basis) {
-            (Some(d), Basis::Convention) => format!("; by convention {d}"),
-            (Some(d), Basis::Heuristic) => format!("; usually {d}"),
-            (Some(d), Basis::Open) => format!("; unsettled (default {d})"),
-            (None, _) => "; unsettled".into(),
-        };
-        format!("{:?} 「{}」: {}{default}", self.kind, self.phrase, readings.join(" "))
-    }
-}
-
-/// The head noun of a phrase (「…譲渡をした個人」 → 個人): what follows its last particle or
-/// verb ending.
-fn head_noun(s: &str) -> &str {
-    let cut =
-        s
-            .char_indices()
-            .filter(|(_, c)| "たるのいがをにでとしは、".contains(*c))
-            .map(|(i, c)| i + c.len_utf8())
-            .next_back()
-            .unwrap_or(0);
-    return &s[cut..];
-}
-
 /// A phrase's coordination: 及び/並びに join (all), 又は/若しくは choose (any).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Coord {
-    Leaf(String),
     All(Vec<Coord>),
     Any(Vec<Coord>),
+    Leaf(String),
 }
 
 impl Coord {
@@ -364,51 +328,72 @@ fn coord_at(s: &str, level: usize) -> Coord {
     return Coord::Leaf(s.to_string());
 }
 
+/// The head noun of a phrase (「…譲渡をした個人」 → 個人): what follows its last particle or
+/// verb ending.
+fn head_noun(s: &str) -> &str {
+    let cut =
+        s
+            .char_indices()
+            .filter(|(_, c)| "たるのいがをにでとしは、".contains(*c))
+            .map(|(i, c)| i + c.len_utf8())
+            .next_back()
+            .unwrap_or(0);
+    return &s[cut..];
+}
+
+pub fn iroha(c: char) -> Option<u64> {
+    return IROHA.chars().position(|x| x == c).map(|i| i as u64 + 1);
+}
+
+pub fn is_numeral(c: char) -> bool {
+    return "〇零一二三四五六七八九十百千".contains(c) || c.is_ascii_digit() || ('０' ..= '９').contains(&c);
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Modality {
-    /// しなければならない
-    Duty,
-    /// 努めなければならない
-    Effort,
-    /// してはならない
-    Prohibition,
-    /// することができない
-    Inability,
-    /// することができる
-    Permission,
-    /// この限りでない
-    Exception,
-    /// 適用しない
-    NonApplication,
     /// 準用する
     Application,
-    /// をいう
-    Definition,
     /// とみなす
     Deeming,
-    /// 効力を失う
-    Lapse,
-    /// に処する
-    Penalty,
-    /// とする / ものとする
-    Stipulation,
+    /// をいう
+    Definition,
     /// 〜で定める / 〜に委任する
     Delegation,
-    /// 効力を生じない
-    NoEffect,
-    /// 〜を要しない
-    Exemption,
-    /// 責任を負う
-    Liability,
-    /// 〜で足りる
-    Sufficiency,
-    /// 〜を妨げない
-    Saving,
+    /// しなければならない
+    Duty,
     /// A legal effect: 効力を生ずる, 消滅する, 満了する, 承継する, その職を失う
     Effect,
+    /// 努めなければならない
+    Effort,
     /// 権利を有する, 権限を有する, 議決権を有する (or not)
     Entitlement,
+    /// この限りでない
+    Exception,
+    /// 〜を要しない
+    Exemption,
+    /// することができない
+    Inability,
+    /// 効力を失う
+    Lapse,
+    /// 責任を負う
+    Liability,
+    /// 効力を生じない
+    NoEffect,
+    /// 適用しない
+    NonApplication,
+    /// に処する
+    Penalty,
+    /// することができる
+    Permission,
+    /// してはならない
+    Prohibition,
+    /// 〜を妨げない
+    Saving,
+    /// とする / ものとする
+    Stipulation,
+    /// 〜で足りる
+    Sufficiency,
 }
 
 impl Modality {
@@ -417,120 +402,56 @@ impl Modality {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub enum SegmentKind {
-    /// 〜は (the actor or topic)
-    Subject,
-    /// 〜とき(は), 〜場合(において/には/は), 〜に当たつては, 〜においては
-    Condition,
-    /// 〜でなければ
-    NegativeCondition,
-    /// 〜を除き, 〜を除くほか, 〜にかかわらず
-    Exclusion,
-    /// 〜により, 〜ところにより, 〜に従い
-    Manner,
-    /// 遅滞なく, あらかじめ, 〜以内に, 〜までに, 〜前に
-    Time,
-    /// 〜に対し
-    Target,
-    /// 〜のほか, 〜するほか, 〜とともに
-    Besides,
-    /// 〜ため, 〜よう
-    Purpose,
-    /// 〜であつて (a description the next clause continues)
-    Qualifier,
-    /// 「A」とあるのは「B」と (読み替え)
-    Reading,
-    /// 〜し、 (a verb the predicate continues: 「作成し、…提出しなければならない」)
-    Action,
-    Other,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Segment {
-    pub kind: SegmentKind,
-    pub text: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub enum Role {
-    Main,
-    /// ただし、…
-    Proviso,
-    /// この場合において、… (後段)
-    Latter,
-}
-
-/// A time expression of the predicate or its segments.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub enum Time {
-    WithoutDelay,
-    Promptly,
-    Immediately,
-    InAdvance,
-    Always,
-    /// 「（from から）n unit 以内に」
-    Within {
-        from: Option<String>,
-        n: u64,
-        unit: String,
-    },
-    /// 「n unit を経過」: the period has passed (the day after its last day)
-    Elapsed {
-        n: u64,
-        unit: String,
-    },
-    /// 「〜前に」
-    Before(String),
-    /// 「〜までに」
-    By(String),
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub enum ParenKind {
-    /// 以下「X」という / 「X」という
-    Definition {
-        term: String,
-    },
-    /// 〜を除く
-    Exclusion,
-    /// 〜を含む
-    Inclusion,
-    /// 以下…において同じ
-    Scope,
-    Gloss,
+/// Kanji (or ASCII/full-width) numeral → number: 一, 十, 二十一, 百三十八, 千.
+pub fn number(s: &str) -> Option<u64> {
+    if s.is_empty() {
+        return None;
+    }
+    if s.chars().all(|c| c.is_ascii_digit() || ('０' ..= '９').contains(&c)) {
+        let ascii: String = s.chars().map(|c| {
+            return if c.is_ascii_digit() {
+                c
+            } else {
+                char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap()
+            };
+        }).collect();
+        return ascii.parse().ok();
+    }
+    let mut total = 0;
+    let mut digit: Option<u64> = None;
+    for c in s.chars() {
+        let d = match c {
+            '〇' | '零' => Some(0),
+            '一' => Some(1),
+            '二' => Some(2),
+            '三' => Some(3),
+            '四' => Some(4),
+            '五' => Some(5),
+            '六' => Some(6),
+            '七' => Some(7),
+            '八' => Some(8),
+            '九' => Some(9),
+            _ => None,
+        };
+        if let Some(d) = d {
+            digit = Some(digit.unwrap_or(0) * 10 + d);
+            continue;
+        }
+        let unit = match c {
+            '十' => 10,
+            '百' => 100,
+            '千' => 1000,
+            _ => return None,
+        };
+        total += digit.take().unwrap_or(1) * unit;
+    }
+    return Some(total + digit.unwrap_or(0));
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Paren {
-    pub text: String,
     pub kind: ParenKind,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Sentence {
-    pub role: Role,
     pub text: String,
-    pub segments: Vec<Segment>,
-    pub predicate: String,
-    pub modality: Option<Modality>,
-    pub subject: Option<Coord>,
-    pub times: Vec<Time>,
-    pub parens: Vec<Paren>,
-    pub ambiguities: Vec<Ambiguity>,
-}
-
-/// Item text: a phrase, possibly in columns (a 号 with its 定める者).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Phrase {
-    pub columns: Vec<Coord>,
-    pub parens: Vec<Paren>,
-    pub times: Vec<Time>,
-    pub ambiguities: Vec<Ambiguity>,
 }
 
 /// What each 「（…を除く。）」「（…に限る。）」「（…を含む。）」 in `text` narrows: by convention the
@@ -613,84 +534,108 @@ pub fn paren_kind(p: &str) -> ParenKind {
     };
 }
 
-/// Time expressions in `s` (parentheticals removed).
-pub fn times(s: &str) -> Vec<Time> {
-    let mut out = Vec::new();
-    for (
-        word,
-        t,
-    ) in [
-        ("遅滞なく", Time::WithoutDelay),
-        ("速やかに", Time::Promptly),
-        ("直ちに", Time::Immediately),
-        ("あらかじめ", Time::InAdvance),
-        ("常に", Time::Always),
-    ] {
-        if s.contains(word) {
-            out.push(t);
-        }
-    }
-    let chars: Vec<char> = s.chars().collect();
-    for unit in ["日", "週間", "月", "年"] {
-        for suffix in ["以内", "を経過"] {
-            let pattern: Vec<char> = format!("{unit}{suffix}").chars().collect();
-            let mut i = 0;
-            while i + pattern.len() <= chars.len() {
-                if chars[i .. i + pattern.len()] != pattern[..] {
-                    i += 1;
-                    continue;
-                }
-                let mut j = i;
-                while j > 0 && is_numeral(chars[j - 1]) {
-                    j -= 1;
-                }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ParenKind {
+    /// 以下「X」という / 「X」という
+    Definition {
+        term: String,
+    },
+    /// 〜を除く
+    Exclusion,
+    Gloss,
+    /// 〜を含む
+    Inclusion,
+    /// 以下…において同じ
+    Scope,
+}
 
-                // 「三月」: 月 after a numeral is months; 「この月」 is not.
-                if j < i {
-                    let n = number(&chars[j .. i].iter().collect::<String>());
-                    if let Some(n) = n {
-                        let unit = unit.to_string();
-                        if suffix == "以内" {
-                            let before: String = chars[..j].iter().collect();
-                            let from = before.rfind("から").map(|k| {
-                                let head = &before[..k];
-                                let start = head.rfind(['、', '。']).map(|x| x + '、'.len_utf8()).unwrap_or(0);
-                                return head[start..].to_string();
-                            }).filter(|f| !f.is_empty());
-                            out.push(Time::Within {
-                                from: from,
-                                n: n,
-                                unit: unit,
-                            });
-                        } else {
-                            out.push(Time::Elapsed {
-                                n: n,
-                                unit: unit,
-                            });
-                        }
-                    }
-                }
-                i += pattern.len();
-            }
-        }
-    }
-    for (marker, by) in [("までに", true), ("前に", false)] {
-        let mut rest = s;
-        while let Some(at) = rest.find(marker) {
-            let head = &rest[..at];
-            let start = head.rfind('、').map(|x| x + '、'.len_utf8()).unwrap_or(0);
-            let what = head[start..].to_string();
-            if !what.is_empty() && !what.ends_with("以内") {
-                out.push(if by {
-                    Time::By(what)
-                } else {
-                    Time::Before(what)
-                });
-            }
-            rest = &rest[at + marker.len()..];
-        }
-    }
-    return out;
+/// Item text: a phrase, possibly in columns (a 号 with its 定める者).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Phrase {
+    pub ambiguities: Vec<Ambiguity>,
+    pub columns: Vec<Coord>,
+    pub parens: Vec<Paren>,
+    pub times: Vec<Time>,
+}
+
+pub fn phrase(text: &str) -> Phrase {
+    let stripped = strip_parens(text);
+    let mut ambiguities = Vec::new();
+    let columns = stripped.outer.split(|c: char| c.is_whitespace()).filter(|c| !c.is_empty()).map(|c| {
+        let (tree, notes) = coord(c);
+        ambiguities.extend(notes);
+        return tree;
+    }).collect();
+    ambiguities.extend(paren_attachments(text));
+    return Phrase {
+        columns: columns,
+        times: times(&stripped.outer),
+        parens: stripped.parens.iter().map(|p| Paren {
+            kind: paren_kind(p),
+            text: p.clone(),
+        }).collect(),
+        ambiguities: ambiguities,
+    };
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Role {
+    /// この場合において、… (後段)
+    Latter,
+    Main,
+    /// ただし、…
+    Proviso,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Segment {
+    pub kind: SegmentKind,
+    pub text: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum SegmentKind {
+    /// 〜し、 (a verb the predicate continues: 「作成し、…提出しなければならない」)
+    Action,
+    /// 〜のほか, 〜するほか, 〜とともに
+    Besides,
+    /// 〜とき(は), 〜場合(において/には/は), 〜に当たつては, 〜においては
+    Condition,
+    /// 〜を除き, 〜を除くほか, 〜にかかわらず
+    Exclusion,
+    /// 〜により, 〜ところにより, 〜に従い
+    Manner,
+    /// 〜でなければ
+    NegativeCondition,
+    Other,
+    /// 〜ため, 〜よう
+    Purpose,
+    /// 〜であつて (a description the next clause continues)
+    Qualifier,
+    /// 「A」とあるのは「B」と (読み替え)
+    Reading,
+    /// 〜は (the actor or topic)
+    Subject,
+    /// 〜に対し
+    Target,
+    /// 遅滞なく, あらかじめ, 〜以内に, 〜までに, 〜前に
+    Time,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Sentence {
+    pub ambiguities: Vec<Ambiguity>,
+    pub modality: Option<Modality>,
+    pub parens: Vec<Paren>,
+    pub predicate: String,
+    pub role: Role,
+    pub segments: Vec<Segment>,
+    pub subject: Option<Coord>,
+    pub text: String,
+    pub times: Vec<Time>,
 }
 
 /// Parses a provision's sentence text (paragraph or article body) into its
@@ -1037,118 +982,171 @@ pub fn sentences(text: &str) -> Vec<Sentence> {
 
 /// Parses an item's text: columns (separated by whitespace in the XML) as
 /// coordinated phrases.
-pub fn phrase(text: &str) -> Phrase {
-    let stripped = strip_parens(text);
-    let mut ambiguities = Vec::new();
-    let columns = stripped.outer.split(|c: char| c.is_whitespace()).filter(|c| !c.is_empty()).map(|c| {
-        let (tree, notes) = coord(c);
-        ambiguities.extend(notes);
-        return tree;
-    }).collect();
-    ambiguities.extend(paren_attachments(text));
-    return Phrase {
-        columns: columns,
-        times: times(&stripped.outer),
-        parens: stripped.parens.iter().map(|p| Paren {
-            kind: paren_kind(p),
-            text: p.clone(),
-        }).collect(),
-        ambiguities: ambiguities,
+pub fn split_top(s: &str, sep: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut quote = 0usize;
+    let mut start = 0;
+    let mut i = 0;
+    while i < s.len() {
+        let rest = &s[i..];
+        let c = rest.chars().next().unwrap();
+        if c == '「' {
+            quote += 1;
+        } else if c == '」' {
+            quote = quote.saturating_sub(1);
+        } else if quote == 0 && rest.starts_with(sep) {
+            out.push(s[start .. i].to_string());
+            i += sep.len();
+            start = i;
+            continue;
+        }
+        i += c.len_utf8();
+    }
+    out.push(s[start..].to_string());
+    return out;
+}
+
+/// Removes top-level （…）, keeping their contents (nested ones included) in order.
+/// 「…」 quotations stay in place.
+pub fn strip_parens(s: &str) -> Stripped {
+    let mut outer = String::new();
+    let mut parens = Vec::new();
+    let mut depth = 0usize;
+    let mut current = String::new();
+    for c in s.chars() {
+        match c {
+            '（' | '(' => {
+                if depth > 0 {
+                    current.push(c);
+                }
+                depth += 1;
+            },
+            '）' | ')' if depth > 0 => {
+                depth -= 1;
+                if depth == 0 {
+                    parens.push(std::mem::take(&mut current));
+                } else {
+                    current.push(c);
+                }
+            },
+            _ if depth > 0 => current.push(c),
+            _ => outer.push(c),
+        }
+    }
+    return Stripped {
+        outer: outer,
+        parens: parens,
     };
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Stripped {
+    pub outer: String,
+    pub parens: Vec<String>,
+}
 
-    #[test]
-    fn numerals() {
-        assert_eq!(number("一"), Some(1));
-        assert_eq!(number("十"), Some(10));
-        assert_eq!(number("二十一"), Some(21));
-        assert_eq!(number("五十二"), Some(52));
-        assert_eq!(number("百三十八"), Some(138));
-        assert_eq!(number("三十"), Some(30));
-        assert_eq!(number("１２"), Some(12));
-        assert_eq!(number("条"), None);
-    }
+/// A time expression of the predicate or its segments.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Time {
+    Always,
+    /// 「〜前に」
+    Before(String),
+    /// 「〜までに」
+    By(String),
+    /// 「n unit を経過」: the period has passed (the day after its last day)
+    Elapsed {
+        n: u64,
+        unit: String,
+    },
+    Immediately,
+    InAdvance,
+    Promptly,
+    /// 「（from から）n unit 以内に」
+    Within {
+        from: Option<String>,
+        n: u64,
+        unit: String,
+    },
+    WithoutDelay,
+}
 
-    #[test]
-    fn parentheticals_and_definitions() {
-        let s = strip_parens("前条の登録を受けようとする者（次条第二項において「登録申請者」という。）は、提出しなければならない。");
-        assert_eq!(s.outer, "前条の登録を受けようとする者は、提出しなければならない。");
-        assert_eq!(paren_kind(&s.parens[0]), ParenKind::Definition { term: "登録申請者".into() });
+/// Time expressions in `s` (parentheticals removed).
+pub fn times(s: &str) -> Vec<Time> {
+    let mut out = Vec::new();
+    for (
+        word,
+        t,
+    ) in [
+        ("遅滞なく", Time::WithoutDelay),
+        ("速やかに", Time::Promptly),
+        ("直ちに", Time::Immediately),
+        ("あらかじめ", Time::InAdvance),
+        ("常に", Time::Always),
+    ] {
+        if s.contains(word) {
+            out.push(t);
+        }
     }
+    let chars: Vec<char> = s.chars().collect();
+    for unit in ["日", "週間", "月", "年"] {
+        for suffix in ["以内", "を経過"] {
+            let pattern: Vec<char> = format!("{unit}{suffix}").chars().collect();
+            let mut i = 0;
+            while i + pattern.len() <= chars.len() {
+                if chars[i .. i + pattern.len()] != pattern[..] {
+                    i += 1;
+                    continue;
+                }
+                let mut j = i;
+                while j > 0 && is_numeral(chars[j - 1]) {
+                    j -= 1;
+                }
 
-    #[test]
-    fn duty_frame() {
-        let s =
-            &sentences(
-                "電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない。",
-            )[0];
-        assert_eq!(s.modality, Some(Modality::Duty));
-        assert_eq!(s.subject, Some(Coord::Leaf("電子決済等代行業者".into())));
-        let kinds: Vec<SegmentKind> = s.segments.iter().map(|x| x.kind).collect();
-        assert_eq!(
-            kinds,
-            [
-                SegmentKind::Subject,
-                SegmentKind::Condition,
-                SegmentKind::Exclusion,
-                SegmentKind::Manner,
-                SegmentKind::Time
-            ]
-        );
-        assert!(s.times.contains(&Time::Within {
-            from: Some("その日".into()),
-            n: 30,
-            unit: "日".into()
-        }));
+                // 「三月」: 月 after a numeral is months; 「この月」 is not.
+                if j < i {
+                    let n = number(&chars[j .. i].iter().collect::<String>());
+                    if let Some(n) = n {
+                        let unit = unit.to_string();
+                        if suffix == "以内" {
+                            let before: String = chars[..j].iter().collect();
+                            let from = before.rfind("から").map(|k| {
+                                let head = &before[..k];
+                                let start = head.rfind(['、', '。']).map(|x| x + '、'.len_utf8()).unwrap_or(0);
+                                return head[start..].to_string();
+                            }).filter(|f| !f.is_empty());
+                            out.push(Time::Within {
+                                from: from,
+                                n: n,
+                                unit: unit,
+                            });
+                        } else {
+                            out.push(Time::Elapsed {
+                                n: n,
+                                unit: unit,
+                            });
+                        }
+                    }
+                }
+                i += pattern.len();
+            }
+        }
     }
-
-    #[test]
-    fn two_obligors() {
-        let s = &sentences("銀行及び電子決済等代行業者は、前項の契約を締結したときは、遅滞なく、公表しなければならない。")[0];
-        assert_eq!(s.subject, Some(Coord::All(vec![Coord::Leaf("銀行".into()), Coord::Leaf("電子決済等代行業者".into())])));
-        assert!(s.times.contains(&Time::WithoutDelay));
+    for (marker, by) in [("までに", true), ("前に", false)] {
+        let mut rest = s;
+        while let Some(at) = rest.find(marker) {
+            let head = &rest[..at];
+            let start = head.rfind('、').map(|x| x + '、'.len_utf8()).unwrap_or(0);
+            let what = head[start..].to_string();
+            if !what.is_empty() && !what.ends_with("以内") {
+                out.push(if by {
+                    Time::By(what)
+                } else {
+                    Time::Before(what)
+                });
+            }
+            rest = &rest[at + marker.len()..];
+        }
     }
-
-    #[test]
-    fn proviso_is_its_own_sentence() {
-        let s = sentences("届け出なければならない。ただし、内閣府令で定める場合は、この限りでない。");
-        assert_eq!(s.len(), 2);
-        assert_eq!(s[1].role, Role::Proviso);
-        assert_eq!(s[1].modality, Some(Modality::Exception));
-    }
-
-    #[test]
-    fn coordination_levels() {
-        let (c, notes) = coord("商号、名称又は氏名");
-        assert_eq!(c, Coord::Any(vec![Coord::Leaf("商号".into()), Coord::Leaf("名称".into()), Coord::Leaf("氏名".into())]));
-        assert!(notes.is_empty());
-        let (c, _) = coord("A及びB並びにC");
-        assert_eq!(
-            c,
-            Coord::All(
-                vec![Coord::All(vec![Coord::Leaf("A".into()), Coord::Leaf("B".into())]), Coord::Leaf("C".into())]
-            )
-        );
-    }
-
-    #[test]
-    fn leading_modifier_is_flagged() {
-        let (_, notes) = coord("不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる行為");
-        assert!(notes.iter().any(|n| n.kind == AmbiguityKind::ModifierScope && n.phrase.contains("不確実な事項について")));
-    }
-
-    #[test]
-    fn elapsed_and_before() {
-        let t = times("公告の日から三十日を経過しても申出がないとき");
-        assert!(t.contains(&Time::Elapsed {
-            n: 30,
-            unit: "日".into()
-        }));
-        let t = times("当該行為を行う前に、契約を締結し");
-        assert!(t.contains(&Time::Before("当該行為を行う".into())));
-    }
+    return out;
 }

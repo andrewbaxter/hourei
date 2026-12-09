@@ -2,6 +2,38 @@
 //! corpus. Each finding names a check and a provision; a module can silence one
 //! with a reasoned line `-- lint: allow <check> <provision> <reason>`, which
 //! reviewers then see.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn allow_lines_need_a_reason() {
+        let a =
+            allowances(
+                "-- lint: allow coverage 52_61_6/2 the authority's own registration duty\n-- lint: allow reference 1/1\n",
+            );
+        assert_eq!(a[0].0, "coverage");
+        assert_eq!(a[0].1, "52_61_6/2");
+        assert!(!a[0].2.is_empty());
+        assert_eq!(a[1].2, "");
+    }
+
+    #[test]
+    fn party_mentions() {
+        assert!(party_mention("内閣総理大臣は、当該電子決済等代行業者に対し、…命ずることができる。", "電子決済等代行業者"));
+        assert!(party_mention("電子決済等代行業者が次の各号のいずれかに該当することとなつたときは", "電子決済等代行業者"));
+        assert!(!party_mention("所属銀行が定める", "銀行"));
+        assert!(!party_mention("電子決済等代行業者という。", "電子決済等代行業者"));
+        assert!(!party_mention("銀行の業務", "銀行"));
+    }
+
+    #[test]
+    fn short_names() {
+        assert_eq!(short("«銀行法».«電子決済等代行業者»"), "電子決済等代行業者");
+        assert_eq!(short("Horei.Date.rollForward"), "rollForward");
+    }
+}
+
 use {
     crate::{
         parse::{
@@ -36,209 +68,6 @@ use {
     },
 };
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Finding {
-    pub check: &'static str,
-    pub provision: String,
-    pub message: String,
-}
-
-#[derive(Debug, Default, Serialize)]
-pub struct Outcome {
-    pub findings: Vec<Finding>,
-    /// Silenced by `-- lint: allow`, with the reason given.
-    pub allowed: Vec<(Finding, String)>,
-}
-
-/// A law's elements by citation path, its articles in order, and the context its
-/// references resolve in.
-pub struct LawIndex<'a> {
-    pub law_id: String,
-    pub nodes: BTreeMap<String, &'a Node>,
-    pub base: Context,
-}
-
-impl<'a> LawIndex<'a> {
-    pub fn new(file: &'a LawFile, export: &Export) -> Self {
-        fn walk<'a>(n: &'a Node, nodes: &mut BTreeMap<String, &'a Node>, articles: &mut Vec<String>) {
-            if let Some(p) = &n.path {
-                nodes.insert(p.clone(), n);
-                if n.tag == "Article" {
-                    articles.push(p.clone());
-                }
-            }
-            for c in &n.children {
-                walk(c, nodes, articles);
-            }
-        }
-
-        let mut nodes = BTreeMap::new();
-        let mut articles = Vec::new();
-        walk(&file.root, &mut nodes, &mut articles);
-        let mut titles: Vec<(String, String)> =
-            export.instruments.iter().map(|i| (i.title.clone(), i.law_id.clone())).collect();
-        titles.push((file.title.clone(), file.law_id.clone()));
-        titles.sort();
-        titles.dedup();
-        let find = |t: &str| titles.iter().find(|(x, _)| x == t).map(|(_, id)| id.clone());
-        let (act, order) = if let Some(stem) = file.title.strip_suffix("施行令") {
-            (find(stem), None)
-        } else if let Some(stem) = file.title.strip_suffix("施行規則") {
-            (find(stem), find(&format!("{stem}施行令")))
-        } else {
-            (None, None)
-        };
-        return LawIndex {
-            law_id: file.law_id.clone(),
-            nodes: nodes,
-            base: Context {
-                law_id: file.law_id.clone(),
-                here: String::new(),
-                articles: articles,
-                titles: titles,
-                act: act,
-                order: order,
-            },
-        };
-    }
-
-    pub fn context(&self, here: &str) -> Context {
-        return Context {
-            here: here.to_owned(),
-            ..self.base.clone()
-        };
-    }
-
-    /// References made by an element's own text, leaving out those inside definitions'
-    /// scope notes (「次条において「X」という」 says where a term is used, not what the element
-    /// depends on).
-    pub fn references(&self, path: &str) -> Vec<Ref> {
-        let Some(node) = self.nodes.get(path) else {
-            return vec![];
-        };
-
-        // The whole text in one pass, so 「同項」 in a parenthetical finds its antecedent
-        // outside it; then drop what definitions' scope notes say.
-        let chars: Vec<char> = node.text.chars().collect();
-        let mut skipped: Vec<(usize, usize)> = Vec::new();
-        let mut depth = 0usize;
-        let mut open = 0usize;
-        for (i, c) in chars.iter().enumerate() {
-            match c {
-                '（' | '(' => {
-                    if depth == 0 {
-                        open = i;
-                    }
-                    depth += 1;
-                },
-                '）' | ')' if depth > 0 => {
-                    depth -= 1;
-                    if depth == 0 {
-                        let inner: String = chars[open + 1 .. i].iter().collect();
-                        if matches!(parse::paren_kind(&inner), ParenKind::Definition { .. } | ParenKind::Scope) {
-                            skipped.push((open, i));
-                        }
-                    }
-                },
-                _ => { },
-            }
-        }
-        return refs::refs(&node.text, &self.context(path))
-            .into_iter()
-            .filter(|r| !skipped.iter().any(|(a, b)| *a < r.start && r.start < *b))
-            .collect();
-    }
-}
-
-fn short(name: &str) -> &str {
-    return match name.rfind('«') {
-        Some(i) => name[i..].trim_start_matches('«').trim_end_matches('»'),
-        None => name.rsplit('.').next().unwrap_or(name),
-    };
-}
-
-fn path_of(d: &DeclExport) -> Option<(String, String)> {
-    return d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()));
-}
-
-fn within(path: &str, root: &str) -> bool {
-    return path == root || path.starts_with(&format!("{root}/"));
-}
-
-fn function(d: &DeclExport) -> Option<(&Vec<horei_api::Param>, &Ty, &horei_api::Expr)> {
-    return match &d.ir {
-        Some(Decl::Function { params, ret, body }) => Some((params, ret, body)),
-        _ => None,
-    };
-}
-
-fn is_truth(ty: &Ty) -> bool {
-    matches!(ty, Ty::Prop | Ty::Bool)
-}
-
-/// Every declaration `names` depend on, themselves included.
-fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> BTreeSet<&'a str> {
-    let index = export.index();
-    let mut seen = BTreeSet::new();
-    let mut todo: Vec<&str> = names.into_iter().collect();
-    while let Some(n) = todo.pop() {
-        if !seen.insert(n) {
-            continue;
-        }
-        if let Some(d) = index.get(n) {
-            todo.extend(d.deps.iter().map(String::as_str));
-        }
-    }
-    return seen;
-}
-
-fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {
-    return match v {
-        Value::Object(m) => {
-            if let Some(Value::Object(var)) = m.get("var") {
-                if var.get("name").and_then(Value::as_str).is_some_and(|n| names.contains(n)) {
-                    return true;
-                }
-            }
-            m.values().any(|x| mentions_var(x, names))
-        },
-        Value::Array(xs) => xs.iter().any(|x| mentions_var(x, names)),
-        _ => false,
-    };
-}
-
-/// The body with parameters renamed by position, for comparing definitions.
-fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> Value {
-    fn rename(v: &mut Value, names: &BTreeMap<String, String>) {
-        match v {
-            Value::Object(m) => {
-                if let Some(Value::Object(var)) = m.get_mut("var") {
-                    if let Some(Value::String(n)) = var.get_mut("name") {
-                        if let Some(r) = names.get(n.as_str()) {
-                            *n = r.clone();
-                        }
-                    }
-                }
-                for x in m.values_mut() {
-                    rename(x, names);
-                }
-            },
-            Value::Array(xs) => xs.iter_mut().for_each(|x| rename(x, names)),
-            _ => { },
-        }
-    }
-
-    let names: BTreeMap<String, String> =
-        params.iter().enumerate().map(|(i, p)| (p.name.clone(), format!("#{i}"))).collect();
-    let mut b = serde_json::to_value(body).unwrap_or(Value::Null);
-    rename(&mut b, &names);
-    serde_json::json!({
-        "params": params.iter().map(|p| serde_json::to_value(&p.ty).unwrap_or(Value::Null)).collect::< Vec < _ >>(),
-        "ret": serde_json:: to_value(ret).unwrap_or(Value::Null),
-        "body": b,
-    })
-}
-
 fn allowances(source: &str) -> Vec<(String, String, String)> {
     return source.lines().filter_map(|l| {
         let rest = l.trim().strip_prefix("--")?.trim().strip_prefix("lint:")?.trim();
@@ -249,23 +78,6 @@ fn allowances(source: &str) -> Vec<(String, String, String)> {
         let reason = parts.next().unwrap_or("").trim().to_owned();
         return Some((check, provision, reason));
     }).collect();
-}
-
-fn names(decls: &[&str]) -> String {
-    let mut shown: Vec<String> = decls.iter().take(4).map(|d| format!("«{}»", short(d))).collect();
-    if decls.len() > 4 {
-        shown.push(format!("… ({} in all)", decls.len()));
-    }
-    return shown.join(", ");
-}
-
-fn leaves(c: &Coord) -> Vec<String> {
-    return c
-        .leaves()
-        .into_iter()
-        .map(|l| l.trim_start_matches("当該").trim_start_matches("その").to_owned())
-        .filter(|l| !l.is_empty())
-        .collect();
 }
 
 /// Checks the declarations of `module`; `source` is its text (for `-- lint: allow`
@@ -642,55 +454,39 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     return outcome;
 }
 
-/// Whether `text` names a party by `term`: the whole word (not the tail of a
-/// longer one, as 所属銀行 is for 銀行), followed by a particle that makes it a
-/// participant (「…は」「…が」「…と」「…に対し」「…から」「…を」).
-fn party_mention(text: &str, term: &str) -> bool {
-    let word = |c: char| {
-        matches!(c, '\u{4E00}'..= '\u{9FFF}' | '\u{30A0}'..= '\u{30FF}' | '々')
-    };
-    let mut from = 0;
-    while let Some(i) = text[from..].find(term) {
-        let start = from + i;
-        let end = start + term.len();
-        from = end;
-        let before = &text[..start];
-        let qualified = ["当該", "その", "同号の", "同項の"].iter().any(|q| before.ends_with(q));
-        if !qualified && before.chars().next_back().is_some_and(word) {
+/// Every declaration `names` depend on, themselves included.
+fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> BTreeSet<&'a str> {
+    let index = export.index();
+    let mut seen = BTreeSet::new();
+    let mut todo: Vec<&str> = names.into_iter().collect();
+    while let Some(n) = todo.pop() {
+        if !seen.insert(n) {
             continue;
         }
-        let rest = &text[end..];
-        if ["は", "が", "と", "に対し", "から", "を", "に係る", "である"].iter().any(|p| rest.starts_with(p)) &&
-            !rest.starts_with("とする") &&
-            !rest.starts_with("という") {
-            return true;
+        if let Some(d) = index.get(n) {
+            todo.extend(d.deps.iter().map(String::as_str));
         }
     }
-    return false;
-}
-
-fn tail(predicate: &str) -> String {
-    let chars: Vec<char> = predicate.chars().collect();
-    return chars[chars.len().saturating_sub(16)..].iter().collect();
+    return seen;
 }
 
 /// How much of a law's text the parser understands.
 #[derive(Debug, Default, Serialize)]
 pub struct Coverage {
+    pub ambiguities: usize,
     pub elements: usize,
-    pub sentences: usize,
-    /// Sentences whose modality was recognised.
-    pub with_modality: usize,
-    pub segments: usize,
     /// Segments left unclassified.
     pub other_segments: usize,
     pub references: usize,
     /// References resolved to a path or a named law.
     pub resolved: usize,
-    pub ambiguities: usize,
+    pub segments: usize,
+    pub sentences: usize,
     /// Unrecognised sentence endings, most common first.
     pub unknown_endings: Vec<(String, usize)>,
     pub unresolved_examples: Vec<String>,
+    /// Sentences whose modality was recognised.
+    pub with_modality: usize,
 }
 
 pub fn coverage(law: &LawIndex<'_>, prefix: Option<&str>) -> Coverage {
@@ -755,34 +551,238 @@ pub fn explain(law: &LawIndex<'_>, path: &str) -> Value {
     })
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Finding {
+    pub check: &'static str,
+    pub message: String,
+    pub provision: String,
+}
 
-    #[test]
-    fn allow_lines_need_a_reason() {
-        let a =
-            allowances(
-                "-- lint: allow coverage 52_61_6/2 the authority's own registration duty\n-- lint: allow reference 1/1\n",
-            );
-        assert_eq!(a[0].0, "coverage");
-        assert_eq!(a[0].1, "52_61_6/2");
-        assert!(!a[0].2.is_empty());
-        assert_eq!(a[1].2, "");
+fn function(d: &DeclExport) -> Option<(&Vec<horei_api::Param>, &Ty, &horei_api::Expr)> {
+    return match &d.ir {
+        Some(Decl::Function { params, ret, body }) => Some((params, ret, body)),
+        _ => None,
+    };
+}
+
+fn is_truth(ty: &Ty) -> bool {
+    matches!(ty, Ty::Prop | Ty::Bool)
+}
+
+/// A law's elements by citation path, its articles in order, and the context its
+/// references resolve in.
+pub struct LawIndex<'a> {
+    pub base: Context,
+    pub law_id: String,
+    pub nodes: BTreeMap<String, &'a Node>,
+}
+
+impl<'a> LawIndex<'a> {
+    pub fn context(&self, here: &str) -> Context {
+        return Context {
+            here: here.to_owned(),
+            ..self.base.clone()
+        };
     }
 
-    #[test]
-    fn party_mentions() {
-        assert!(party_mention("内閣総理大臣は、当該電子決済等代行業者に対し、…命ずることができる。", "電子決済等代行業者"));
-        assert!(party_mention("電子決済等代行業者が次の各号のいずれかに該当することとなつたときは", "電子決済等代行業者"));
-        assert!(!party_mention("所属銀行が定める", "銀行"));
-        assert!(!party_mention("電子決済等代行業者という。", "電子決済等代行業者"));
-        assert!(!party_mention("銀行の業務", "銀行"));
+    pub fn new(file: &'a LawFile, export: &Export) -> Self {
+        fn walk<'a>(n: &'a Node, nodes: &mut BTreeMap<String, &'a Node>, articles: &mut Vec<String>) {
+            if let Some(p) = &n.path {
+                nodes.insert(p.clone(), n);
+                if n.tag == "Article" {
+                    articles.push(p.clone());
+                }
+            }
+            for c in &n.children {
+                walk(c, nodes, articles);
+            }
+        }
+
+        let mut nodes = BTreeMap::new();
+        let mut articles = Vec::new();
+        walk(&file.root, &mut nodes, &mut articles);
+        let mut titles: Vec<(String, String)> =
+            export.instruments.iter().map(|i| (i.title.clone(), i.law_id.clone())).collect();
+        titles.push((file.title.clone(), file.law_id.clone()));
+        titles.sort();
+        titles.dedup();
+        let find = |t: &str| titles.iter().find(|(x, _)| x == t).map(|(_, id)| id.clone());
+        let (act, order) = if let Some(stem) = file.title.strip_suffix("施行令") {
+            (find(stem), None)
+        } else if let Some(stem) = file.title.strip_suffix("施行規則") {
+            (find(stem), find(&format!("{stem}施行令")))
+        } else {
+            (None, None)
+        };
+        return LawIndex {
+            law_id: file.law_id.clone(),
+            nodes: nodes,
+            base: Context {
+                law_id: file.law_id.clone(),
+                here: String::new(),
+                articles: articles,
+                titles: titles,
+                act: act,
+                order: order,
+            },
+        };
     }
 
-    #[test]
-    fn short_names() {
-        assert_eq!(short("«銀行法».«電子決済等代行業者»"), "電子決済等代行業者");
-        assert_eq!(short("Horei.Date.rollForward"), "rollForward");
+    /// References made by an element's own text, leaving out those inside definitions'
+    /// scope notes (「次条において「X」という」 says where a term is used, not what the element
+    /// depends on).
+    pub fn references(&self, path: &str) -> Vec<Ref> {
+        let Some(node) = self.nodes.get(path) else {
+            return vec![];
+        };
+
+        // The whole text in one pass, so 「同項」 in a parenthetical finds its antecedent
+        // outside it; then drop what definitions' scope notes say.
+        let chars: Vec<char> = node.text.chars().collect();
+        let mut skipped: Vec<(usize, usize)> = Vec::new();
+        let mut depth = 0usize;
+        let mut open = 0usize;
+        for (i, c) in chars.iter().enumerate() {
+            match c {
+                '（' | '(' => {
+                    if depth == 0 {
+                        open = i;
+                    }
+                    depth += 1;
+                },
+                '）' | ')' if depth > 0 => {
+                    depth -= 1;
+                    if depth == 0 {
+                        let inner: String = chars[open + 1 .. i].iter().collect();
+                        if matches!(parse::paren_kind(&inner), ParenKind::Definition { .. } | ParenKind::Scope) {
+                            skipped.push((open, i));
+                        }
+                    }
+                },
+                _ => { },
+            }
+        }
+        return refs::refs(&node.text, &self.context(path))
+            .into_iter()
+            .filter(|r| !skipped.iter().any(|(a, b)| *a < r.start && r.start < *b))
+            .collect();
     }
+}
+
+fn leaves(c: &Coord) -> Vec<String> {
+    return c
+        .leaves()
+        .into_iter()
+        .map(|l| l.trim_start_matches("当該").trim_start_matches("その").to_owned())
+        .filter(|l| !l.is_empty())
+        .collect();
+}
+
+fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {
+    return match v {
+        Value::Object(m) => {
+            if let Some(Value::Object(var)) = m.get("var") {
+                if var.get("name").and_then(Value::as_str).is_some_and(|n| names.contains(n)) {
+                    return true;
+                }
+            }
+            m.values().any(|x| mentions_var(x, names))
+        },
+        Value::Array(xs) => xs.iter().any(|x| mentions_var(x, names)),
+        _ => false,
+    };
+}
+
+fn names(decls: &[&str]) -> String {
+    let mut shown: Vec<String> = decls.iter().take(4).map(|d| format!("«{}»", short(d))).collect();
+    if decls.len() > 4 {
+        shown.push(format!("… ({} in all)", decls.len()));
+    }
+    return shown.join(", ");
+}
+
+/// The body with parameters renamed by position, for comparing definitions.
+fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> Value {
+    fn rename(v: &mut Value, names: &BTreeMap<String, String>) {
+        match v {
+            Value::Object(m) => {
+                if let Some(Value::Object(var)) = m.get_mut("var") {
+                    if let Some(Value::String(n)) = var.get_mut("name") {
+                        if let Some(r) = names.get(n.as_str()) {
+                            *n = r.clone();
+                        }
+                    }
+                }
+                for x in m.values_mut() {
+                    rename(x, names);
+                }
+            },
+            Value::Array(xs) => xs.iter_mut().for_each(|x| rename(x, names)),
+            _ => { },
+        }
+    }
+
+    let names: BTreeMap<String, String> =
+        params.iter().enumerate().map(|(i, p)| (p.name.clone(), format!("#{i}"))).collect();
+    let mut b = serde_json::to_value(body).unwrap_or(Value::Null);
+    rename(&mut b, &names);
+    serde_json::json!({
+        "params": params.iter().map(|p| serde_json::to_value(&p.ty).unwrap_or(Value::Null)).collect::< Vec < _ >>(),
+        "ret": serde_json:: to_value(ret).unwrap_or(Value::Null),
+        "body": b,
+    })
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct Outcome {
+    /// Silenced by `-- lint: allow`, with the reason given.
+    pub allowed: Vec<(Finding, String)>,
+    pub findings: Vec<Finding>,
+}
+
+/// Whether `text` names a party by `term`: the whole word (not the tail of a
+/// longer one, as 所属銀行 is for 銀行), followed by a particle that makes it a
+/// participant (「…は」「…が」「…と」「…に対し」「…から」「…を」).
+fn party_mention(text: &str, term: &str) -> bool {
+    let word = |c: char| {
+        matches!(c, '\u{4E00}'..= '\u{9FFF}' | '\u{30A0}'..= '\u{30FF}' | '々')
+    };
+    let mut from = 0;
+    while let Some(i) = text[from..].find(term) {
+        let start = from + i;
+        let end = start + term.len();
+        from = end;
+        let before = &text[..start];
+        let qualified = ["当該", "その", "同号の", "同項の"].iter().any(|q| before.ends_with(q));
+        if !qualified && before.chars().next_back().is_some_and(word) {
+            continue;
+        }
+        let rest = &text[end..];
+        if ["は", "が", "と", "に対し", "から", "を", "に係る", "である"].iter().any(|p| rest.starts_with(p)) &&
+            !rest.starts_with("とする") &&
+            !rest.starts_with("という") {
+            return true;
+        }
+    }
+    return false;
+}
+
+fn path_of(d: &DeclExport) -> Option<(String, String)> {
+    return d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()));
+}
+
+fn short(name: &str) -> &str {
+    return match name.rfind('«') {
+        Some(i) => name[i..].trim_start_matches('«').trim_end_matches('»'),
+        None => name.rsplit('.').next().unwrap_or(name),
+    };
+}
+
+fn tail(predicate: &str) -> String {
+    let chars: Vec<char> = predicate.chars().collect();
+    return chars[chars.len().saturating_sub(16)..].iter().collect();
+}
+
+fn within(path: &str, root: &str) -> bool {
+    return path == root || path.starts_with(&format!("{root}/"));
 }

@@ -25,32 +25,6 @@ use {
     std::time::Duration,
 };
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Message {
-    pub role: String,
-    pub content: Value,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct Reply {
-    pub content: Vec<Value>,
-    pub stop_reason: Option<String>,
-    #[serde(default)]
-    pub usage: Value,
-}
-
-impl Reply {
-    pub fn text(&self) -> String {
-        return self
-            .content
-            .iter()
-            .filter(|b| b.get("type").and_then(|t| t.as_str()) == Some("text"))
-            .filter_map(|b| b.get("text").and_then(|t| t.as_str()))
-            .collect::<Vec<_>>()
-            .join("");
-    }
-}
-
 /// Where answers come from: the API, or a canned file for exercising the loop.
 pub enum Backend {
     Api {
@@ -60,11 +34,6 @@ pub enum Backend {
     Fake {
         text: String,
     },
-}
-
-pub struct Client {
-    pub backend: Backend,
-    pub log: loga::Log,
 }
 
 /// A cacheable system block.
@@ -78,13 +47,9 @@ pub fn cached_block(text: &str) -> Value {
     })
 }
 
-/// Input/output token totals from a reply's `usage`, cache reads included in input.
-pub fn tokens(usage: &Value) -> (u64, u64) {
-    let g = |k: &str| usage.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
-    return (
-        g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens"),
-        g("output_tokens"),
-    );
+pub struct Client {
+    pub backend: Backend,
+    pub log: loga::Log,
 }
 
 impl Client {
@@ -138,4 +103,39 @@ impl Client {
             },
         };
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Message {
+    pub content: Value,
+    pub role: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Reply {
+    pub content: Vec<Value>,
+    pub stop_reason: Option<String>,
+    #[serde(default)]
+    pub usage: Value,
+}
+
+impl Reply {
+    pub fn text(&self) -> String {
+        return self
+            .content
+            .iter()
+            .filter(|b| b.get("type").and_then(|t| t.as_str()) == Some("text"))
+            .filter_map(|b| b.get("text").and_then(|t| t.as_str()))
+            .collect::<Vec<_>>()
+            .join("");
+    }
+}
+
+/// Input/output token totals from a reply's `usage`, cache reads included in input.
+pub fn tokens(usage: &Value) -> (u64, u64) {
+    let g = |k: &str| usage.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
+    return (
+        g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens"),
+        g("output_tokens"),
+    );
 }

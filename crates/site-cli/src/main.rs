@@ -18,6 +18,7 @@ use {
     std::path::PathBuf,
 };
 
+//# genemichaels-norm-skip
 #[derive(Parser)]
 #[command(
     name = "horei-site",
@@ -28,6 +29,7 @@ struct Cli {
     cmd: Cmd,
 }
 
+//# genemichaels-norm-skip
 #[derive(Subcommand)]
 enum Cmd {
     /// Write the data directory (corpus.json, index.json, law/, view/). Fails when a
