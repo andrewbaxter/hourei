@@ -29,13 +29,13 @@ impl Deref for Nat {
     type Target = BigUint;
 
     fn deref(&self) -> &Self::Target {
-        &self.0
+        return &self.0;
     }
 }
 
 impl fmt::Display for Nat {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
+        return self.0.fmt(f);
     }
 }
 
@@ -43,7 +43,7 @@ impl FromStr for Nat {
     type Err = <BigUint as FromStr>::Err;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        s.parse().map(Self)
+        return s.parse().map(Self);
     }
 }
 
@@ -61,7 +61,7 @@ nat_from!(u8, u16, u32, u64, u128, usize);
 
 impl Serialize for Nat {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.collect_str(self)
+        return s.collect_str(self);
     }
 }
 struct NatVisitor;
@@ -70,29 +70,29 @@ impl de::Visitor<'_> for NatVisitor {
     type Value = Nat;
 
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("a nonnegative decimal integer string")
+        return f.write_str("a nonnegative decimal integer string");
     }
 
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Nat, E> {
-        v.parse().map_err(E::custom)
+        return v.parse().map_err(E::custom);
     }
 
     fn visit_string<E: de::Error>(self, v: String) -> Result<Nat, E> {
-        self.visit_str(&v)
+        return self.visit_str(&v);
     }
 
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Nat, E> {
-        Ok(Nat::from(v))
+        return Ok(Nat::from(v));
     }
 
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Nat, E> {
-        u64::try_from(v).map(Nat::from).map_err(|_| E::custom("a natural number cannot be negative"))
+        return u64::try_from(v).map(Nat::from).map_err(|_| E::custom("a natural number cannot be negative"));
     }
 }
 
 impl<'de> Deserialize<'de> for Nat {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        d.deserialize_any(NatVisitor)
+        return d.deserialize_any(NatVisitor);
     }
 }
 
@@ -103,13 +103,13 @@ impl Deref for Int {
     type Target = BigInt;
 
     fn deref(&self) -> &Self::Target {
-        &self.0
+        return &self.0;
     }
 }
 
 impl fmt::Display for Int {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
+        return self.0.fmt(f);
     }
 }
 
@@ -117,13 +117,13 @@ impl FromStr for Int {
     type Err = <BigInt as FromStr>::Err;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        s.parse().map(Self)
+        return s.parse().map(Self);
     }
 }
 
 impl From<Nat> for Int {
     fn from(value: Nat) -> Self {
-        Self(BigInt::from(value.0))
+        return Self(BigInt::from(value.0));
     }
 }
 
@@ -141,7 +141,7 @@ int_from!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize);
 
 impl Serialize for Int {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.collect_str(self)
+        return s.collect_str(self);
     }
 }
 struct IntVisitor;
@@ -150,29 +150,29 @@ impl de::Visitor<'_> for IntVisitor {
     type Value = Int;
 
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("a decimal integer string")
+        return f.write_str("a decimal integer string");
     }
 
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Int, E> {
-        v.parse().map_err(E::custom)
+        return v.parse().map_err(E::custom);
     }
 
     fn visit_string<E: de::Error>(self, v: String) -> Result<Int, E> {
-        self.visit_str(&v)
+        return self.visit_str(&v);
     }
 
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Int, E> {
-        Ok(Int::from(v))
+        return Ok(Int::from(v));
     }
 
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Int, E> {
-        Ok(Int::from(v))
+        return Ok(Int::from(v));
     }
 }
 
 impl<'de> Deserialize<'de> for Int {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        d.deserialize_any(IntVisitor)
+        return d.deserialize_any(IntVisitor);
     }
 }
 
@@ -181,32 +181,32 @@ pub struct Rat(pub BigRational);
 
 impl Rat {
     pub fn new(numerator: Int, denominator: Nat) -> Self {
-        if denominator.is_zero() {
+        return if denominator.is_zero() {
             Self(BigRational::zero())
         } else {
             Self(BigRational::new(numerator.0, BigInt::from(denominator.0)))
-        }
+        };
     }
 
     pub fn numerator(&self) -> Int {
-        Int(self.0.numer().clone())
+        return Int(self.0.numer().clone());
     }
 
     pub fn denominator(&self) -> Nat {
-        Nat(self.0.denom().to_biguint().expect("positive denominator"))
+        return Nat(self.0.denom().to_biguint().expect("positive denominator"));
     }
 
     pub fn floor(&self) -> Int {
-        Int(self.0.numer().div_euclid(self.0.denom()))
+        return Int(self.0.numer().div_euclid(self.0.denom()));
     }
 
     pub fn ceil(&self) -> Int {
         let floor = self.floor();
-        if self.0.is_integer() {
+        return if self.0.is_integer() {
             floor
         } else {
             Int(floor.0 + 1)
-        }
+        };
     }
 }
 
@@ -214,29 +214,29 @@ impl Deref for Rat {
     type Target = BigRational;
 
     fn deref(&self) -> &Self::Target {
-        &self.0
+        return &self.0;
     }
 }
 
 impl fmt::Display for Rat {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.0.is_integer() {
+        return if self.0.is_integer() {
             self.0.numer().fmt(f)
         } else {
             write!(f, "{}/{}", self.0.numer(), self.0.denom())
-        }
+        };
     }
 }
 
 impl From<Nat> for Rat {
     fn from(value: Nat) -> Self {
-        Self(BigRational::from_integer(BigInt::from(value.0)))
+        return Self(BigRational::from_integer(BigInt::from(value.0)));
     }
 }
 
 impl From<Int> for Rat {
     fn from(value: Int) -> Self {
-        Self(BigRational::from_integer(value.0))
+        return Self(BigRational::from_integer(value.0));
     }
 }
 
@@ -257,7 +257,7 @@ impl FromStr for Rat {
         }
         let (negative, unsigned) =
             s.strip_prefix('-').map(|s| (true, s)).unwrap_or((false, s.strip_prefix('+').unwrap_or(s)));
-        if let Some((whole, fraction)) = unsigned.split_once('.') {
+        return if let Some((whole, fraction)) = unsigned.split_once('.') {
             if whole.is_empty() && fraction.is_empty() || fraction.contains('.') ||
                 !whole.bytes().all(|b| b.is_ascii_digit()) ||
                 !fraction.bytes().all(|b| b.is_ascii_digit()) {
@@ -275,13 +275,13 @@ impl FromStr for Rat {
         } else {
             let value: Int = s.parse().map_err(|e| format!("invalid rational: {e}"))?;
             Ok(value.into())
-        }
+        };
     }
 }
 
 impl Serialize for Rat {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.collect_str(self)
+        return s.collect_str(self);
     }
 }
 struct RatVisitor;
@@ -290,29 +290,29 @@ impl de::Visitor<'_> for RatVisitor {
     type Value = Rat;
 
     fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("an exact integer, decimal, or numerator/denominator string")
+        return f.write_str("an exact integer, decimal, or numerator/denominator string");
     }
 
     fn visit_str<E: de::Error>(self, v: &str) -> Result<Rat, E> {
-        v.parse().map_err(E::custom)
+        return v.parse().map_err(E::custom);
     }
 
     fn visit_string<E: de::Error>(self, v: String) -> Result<Rat, E> {
-        self.visit_str(&v)
+        return self.visit_str(&v);
     }
 
     fn visit_u64<E: de::Error>(self, v: u64) -> Result<Rat, E> {
-        Ok(Rat::from(Int::from(v)))
+        return Ok(Rat::from(Int::from(v)));
     }
 
     fn visit_i64<E: de::Error>(self, v: i64) -> Result<Rat, E> {
-        Ok(Rat::from(Int::from(v)))
+        return Ok(Rat::from(Int::from(v)));
     }
 }
 
 impl<'de> Deserialize<'de> for Rat {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        d.deserialize_any(RatVisitor)
+        return d.deserialize_any(RatVisitor);
     }
 }
 

@@ -32,7 +32,7 @@ pub const MANIFEST: &str = "latest.json";
 
 /// A version's own manifest, inside the version.
 pub fn manifest_key(id: &str) -> String {
-    content_key(id, "manifest.json")
+    return content_key(id, "manifest.json");
 }
 
 /// What `latest.json` holds.
@@ -58,7 +58,7 @@ pub struct Manifest {
 }
 
 fn first_site_version() -> u32 {
-    1
+    return 1;
 }
 
 impl Manifest {
@@ -75,9 +75,9 @@ impl Manifest {
                 format!("data format {} (this program reads up to {})", self.site_version, horei_api::SITE_VERSION),
             );
         }
-        (!why.is_empty()).then(|| {
+        return (!why.is_empty()).then(|| {
             format!("version {} (published {}) is in {}", self.id, self.published, why.join(" and "))
-        })
+        });
     }
 }
 
@@ -86,11 +86,11 @@ pub fn content_key(id: &str, file: &str) -> String {
 }
 
 fn content_type(file: &str) -> &'static str {
-    if file.ends_with(".json") {
+    return if file.ends_with(".json") {
         "application/json"
     } else {
         "application/octet-stream"
-    }
+    };
 }
 
 /// The current manifest and its generation; `None` if nothing is published.
@@ -102,7 +102,7 @@ pub async fn latest(store: &Store) -> Result<Option<(Manifest, Generation)>> {
         serde_json::from_slice(
             &bytes,
         ).with_context(|| format!("{}/{MANIFEST} is not a manifest", store.describe()))?;
-    Ok(Some((manifest, generation)))
+    return Ok(Some((manifest, generation)));
 }
 
 /// A version's own manifest; `None` if it has none (pruned, or never completely
@@ -112,9 +112,9 @@ pub async fn version_manifest(store: &Store, id: &str) -> Result<Option<Manifest
     let Some((bytes, _)) = store.get(&key).await? else {
         return Ok(None);
     };
-    Ok(Some(serde_json::from_slice(&bytes).with_context(|| {
+    return Ok(Some(serde_json::from_slice(&bytes).with_context(|| {
         format!("{}/{key} is not a manifest", store.describe())
-    })?))
+    })?));
 }
 
 /// Every file of a published version, by path.
@@ -127,7 +127,7 @@ pub async fn fetch(store: &Store, manifest: &Manifest) -> Result<BTreeMap<String
         })?;
         out.insert(file.clone(), bytes);
     }
-    Ok(out)
+    return Ok(out);
 }
 
 /// A generated data directory's files, by relative path.
@@ -150,12 +150,12 @@ pub fn read_dir(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>> {
             let bytes = std::fs::read(&p).with_context(|| format!("reading {}", p.display()))?;
             out.insert(key, bytes);
         }
-        Ok(())
+        return Ok(());
     }
 
     let mut out = BTreeMap::new();
     walk(dir, dir, &mut out)?;
-    Ok(out)
+    return Ok(out);
 }
 
 /// The version id of a set of files: a hash of every path and its bytes.
@@ -169,7 +169,7 @@ pub fn version_id(files: &BTreeMap<String, Vec<u8>>) -> String {
         h.update((bytes.len() as u64).to_le_bytes());
         h.update(bytes);
     }
-    h.finalize().iter().take(10).map(|b| format!("{b:02x}")).collect()
+    return h.finalize().iter().take(10).map(|b| format!("{b:02x}")).collect();
 }
 
 /// UTC now as RFC 3339 (seconds).
@@ -265,7 +265,7 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
         files: files.keys().cloned().collect(),
         source: source.into(),
         published: now_rfc3339(),
-        previous,
+        previous: previous,
     };
     let body = serde_json::to_vec_pretty(&manifest)?;
     store.put(&manifest_key(&id), body.clone(), "application/json", None).await?;
@@ -278,10 +278,10 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
             store.delete(&key).await?;
         }
     }
-    Ok(Published::New {
-        manifest,
+    return Ok(Published::New {
+        manifest: manifest,
         pruned: dropped,
-    })
+    });
 }
 
 #[cfg(test)]
@@ -369,6 +369,6 @@ mod tests {
             Err(e) => panic!("clearing {}: {e}", p.display()),
         }
         std::fs::create_dir_all(&p).unwrap();
-        p
+        return p;
     }
 }

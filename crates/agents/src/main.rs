@@ -96,11 +96,11 @@ struct ModelOpts {
 
 impl ModelOpts {
     fn ladder(&self) -> Vec<String> {
-        self.model.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
+        return self.model.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     }
 
     fn reviewer(&self) -> String {
-        self.review_model.clone().unwrap_or_else(|| self.ladder().last().cloned().unwrap_or_default())
+        return self.review_model.clone().unwrap_or_else(|| self.ladder().last().cloned().unwrap_or_default());
     }
 }
 
@@ -187,20 +187,20 @@ struct State {
 }
 
 fn now() -> String {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string()
+    return std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string();
 }
 
 fn load_state(dir: &Path) -> State {
-    std::fs::read_to_string(dir.join("state.json"))
+    return std::fs::read_to_string(dir.join("state.json"))
         .ok()
         .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
 }
 
 fn save_state(dir: &Path, st: &State) -> Result<()> {
     std::fs::create_dir_all(dir)?;
     std::fs::write(dir.join("state.json"), serde_json::to_string_pretty(st)?)?;
-    Ok(())
+    return Ok(());
 }
 
 /// Read-modify-write under the shared lock so workers do not clobber each other.
@@ -212,7 +212,7 @@ fn record(shared: &Shared, t: Task) -> Result<()> {
     } else {
         st.tasks.push(t);
     }
-    save_state(&shared.agents, &st)
+    return save_state(&shared.agents, &st);
 }
 
 struct Shared {
@@ -234,18 +234,18 @@ impl Corpus {
                 &std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?,
             ).with_context(|| format!("reading {}", corpus.display()))?;
         let law = horei_site::law_json(snapshots, &export, law_id)?;
-        Ok(Corpus {
-            export,
-            law,
+        return Ok(Corpus {
+            export: export,
+            law: law,
             law_id: law_id.to_string(),
-        })
+        });
     }
 
     fn find<'a>(n: &'a Value, path: &str) -> Option<&'a Value> {
         if n.get("path").and_then(|p| p.as_str()) == Some(path) {
             return Some(n);
         }
-        n.get("children")?.as_array()?.iter().find_map(|c| Self::find(c, path))
+        return n.get("children")?.as_array()?.iter().find_map(|c| Self::find(c, path));
     }
 
     /// The units of work: articles, and 別表 (whose rows are citable). Other appendices
@@ -264,7 +264,7 @@ impl Corpus {
 
         let mut out = Vec::new();
         walk(&self.law["root"], &mut out);
-        out
+        return out;
     }
 
     /// The provision as the model should see it: indented, every citable element
@@ -301,17 +301,17 @@ impl Corpus {
             ).ok_or_else(|| anyhow!("no article {article} in {}", self.law_id))?;
         let mut text = String::new();
         Self::render(node, 0, &mut text);
-        Ok(text)
+        return Ok(text);
     }
 
     fn count(n: &Value, status: &str) -> usize {
         let me = usize::from(n.get("status").and_then(|s| s.as_str()) == Some(status));
-        me +
+        return me +
             n
                 .get("children")
                 .and_then(|c| c.as_array())
                 .map(|cs| cs.iter().map(|c| Self::count(c, status)).sum())
-                .unwrap_or(0)
+                .unwrap_or(0);
     }
 
     fn instrument_line(&self) -> String {
@@ -336,15 +336,15 @@ impl Corpus {
     }
 
     fn namespace(&self) -> String {
-        self
+        return self
             .export
             .decls
             .iter()
             .find(|d| {
-                d.provision.as_ref().map(|p| p.instrument.law_id == self.law_id).unwrap_or(false)
+                return d.provision.as_ref().map(|p| p.instrument.law_id == self.law_id).unwrap_or(false);
             })
             .and_then(|d| d.name.rsplit_once('.').map(|(ns, _)| ns.to_string()))
-            .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")))
+            .unwrap_or_else(|| format!("«{}»", self.law["title"].as_str().unwrap_or("法")));
     }
 
     fn vocabulary(&self) -> (String, Vec<String>) {
@@ -361,14 +361,14 @@ impl Corpus {
             let doc = d.doc.as_deref().unwrap_or("").lines().next().unwrap_or("");
             lines.push(format!("- `{}` : `{}`  — [{}] {}", d.name, d.type_, p.path(), doc));
         }
-        (lines.join("\n"), modules.into_iter().collect())
+        return (lines.join("\n"), modules.into_iter().collect());
     }
 }
 
 fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
     use horei_api::SourceKind::*;
 
-    match k {
+    return match k {
         Constitution => "憲法",
         Act => "法律",
         CabinetOrder => "政令",
@@ -378,7 +378,7 @@ fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
         LocalOrdinance => "条例",
         AdminGuidance => "行政指導",
         CaseLaw => "判例",
-    }
+    };
 }
 
 fn module_name(article: &str) -> String {
@@ -393,12 +393,12 @@ fn extract(text: &str) -> Result<(String, String)> {
         let nl = rest.find('\n')?;
         let body = &rest[nl + 1..];
         let end = body.find("\n```")?;
-        Some(body[..end].to_string())
+        return Some(body[..end].to_string());
     }
 
     let module = block(text, "module").ok_or_else(|| anyhow!("no ```lean module block in the answer"))?;
     let tests = block(text, "tests").ok_or_else(|| anyhow!("no ```lean tests block in the answer"))?;
-    Ok((module, tests))
+    return Ok((module, tests));
 }
 
 /// Where a module's files go in a Lake tree, and the import lines that wire it in.
@@ -410,12 +410,12 @@ struct Placement {
 }
 
 fn placement(law_id: &str, module: &str) -> Placement {
-    Placement {
+    return Placement {
         module_rel: Path::new("Law").join(format!("L{law_id}")).join(format!("{module}.lean")),
         tests_rel: Path::new("Tests").join("Agents").join(format!("L{law_id}_{module}.lean")),
         law_import: format!("import Law.L{law_id}.{module}"),
         tests_import: format!("import Tests.Agents.L{law_id}_{module}"),
-    }
+    };
 }
 
 fn add_import(file: &Path, line: &str) -> Result<()> {
@@ -435,14 +435,14 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
     }
     out.push('\n');
     std::fs::write(file, out)?;
-    Ok(())
+    return Ok(());
 }
 
 fn remove_import(file: &Path, line: &str) -> Result<()> {
     let s = std::fs::read_to_string(file).unwrap_or_default();
     let out: Vec<&str> = s.lines().filter(|l| l.trim() != line).collect();
     std::fs::write(file, out.join("\n") + "\n")?;
-    Ok(())
+    return Ok(());
 }
 
 fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> {
@@ -454,7 +454,7 @@ fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> 
     std::fs::write(&t, tests)?;
     add_import(&tree.join("Law.lean"), &p.law_import)?;
     add_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
-    Ok(())
+    return Ok(());
 }
 
 fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
@@ -462,7 +462,7 @@ fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
     let _ = std::fs::remove_file(tree.join(&p.tests_rel));
     remove_import(&tree.join("Law.lean"), &p.law_import)?;
     remove_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
-    Ok(())
+    return Ok(());
 }
 
 /// Run `lake build`; return the diagnostics that concern the new files (and any
@@ -504,7 +504,7 @@ fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
         keep.push("lake build failed:");
         keep.extend(text.lines().rev().take(30).collect::<Vec<_>>().into_iter().rev());
     }
-    Ok(keep.join("\n"))
+    return Ok(keep.join("\n"));
 }
 
 /// After a clean build: the interpreter must agree with Lean on every vector,
@@ -548,7 +548,7 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint:
             problems.push(lint_problem(&f));
         }
     }
-    Ok(problems.join("\n"))
+    return Ok(problems.join("\n"));
 }
 
 fn lint_problem(f: &horei_lint::Finding) -> String {
@@ -579,7 +579,7 @@ fn capability_kind(diagnostic: &str) -> Option<&'static str> {
             ("unsupported term", "runtime-expression"),
             ("unreduced rational literal", "numeric-literal"),
         ];
-    DIAGNOSTICS.iter().find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind))
+    return DIAGNOSTICS.iter().find_map(|(needle, kind)| diagnostic.contains(needle).then_some(*kind));
 }
 
 fn runtime_capability_block(problems: &str) -> Option<String> {
@@ -588,10 +588,10 @@ fn runtime_capability_block(problems: &str) -> Option<String> {
     if ["sorry", "native_decide", "axiom", "unsafe"].iter().any(|word| problems.contains(word)) {
         return None;
     }
-    problems
+    return problems
         .lines()
         .find(|line| line.contains("IR") && capability_kind(line).is_some())
-        .map(|line| format!("blocked by runtime capability: {}", line.trim()))
+        .map(|line| format!("blocked by runtime capability: {}", line.trim()));
 }
 
 #[derive(Serialize)]
@@ -630,13 +630,13 @@ fn capability_report(export: &Export, state: &State) -> CapabilityReport {
     let issues: Vec<CapabilityIssue> = export.decls.iter().filter_map(|d| {
         let diagnostic = d.ir_error.as_ref()?;
         let provision = d.provision.as_ref();
-        Some(CapabilityIssue {
+        return Some(CapabilityIssue {
             declaration: d.name.clone(),
             law_id: provision.map(|p| p.instrument.law_id.clone()),
             provision: provision.map(|p| p.path()),
             kind: capability_kind(diagnostic),
             diagnostic: diagnostic.clone(),
-        })
+        });
     }).collect();
     let blocked_tasks = state.tasks.iter().filter(|t| t.status == "blocked").map(|t| BlockedCapability {
         law_id: t.law_id.clone(),
@@ -676,18 +676,18 @@ fn capability_report(export: &Export, state: &State) -> CapabilityReport {
         ]
             .into_iter()
             .map(|(capability, detail)| KnownLimit {
-                capability,
-                detail,
+                capability: capability,
+                detail: detail,
             })
             .collect();
-    CapabilityReport {
+    return CapabilityReport {
         declarations: export.decls.len(),
         ir_errors: issues.len(),
-        issues,
-        blocked_tasks,
-        known_limits,
+        issues: issues,
+        blocked_tasks: blocked_tasks,
+        known_limits: known_limits,
         note: "Observed failures and documented limits only; this is not a proof that every unencoded provision is supported.",
-    }
+    };
 }
 
 fn print_capability_report(report: &CapabilityReport) {
@@ -749,7 +749,7 @@ fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(
 ## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
             law_id = c.law_id,
         );
-    Ok((json!([cached_block(guide), cached_block(&law_block)]), user))
+    return Ok((json!([cached_block(guide), cached_block(&law_block)]), user));
 }
 
 const SKELETON_NOTE: &str =
@@ -764,7 +764,7 @@ const SKELETON_NOTE: &str =
 fn skeleton_for(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<horei_lint::skeleton::Skeleton> {
     let (law, _, _) = horei_site::law_tree(snapshots, &c.export, &c.law_id)?;
     let index = horei_lint::LawIndex::new(&law, &c.export);
-    horei_lint::skeleton::skeleton(
+    return horei_lint::skeleton::skeleton(
         &index,
         &c.export,
         article,
@@ -772,13 +772,13 @@ fn skeleton_for(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Re
         &c.namespace(),
         &c.instrument_line(),
         &law.title,
-    ).with_context(|| format!("no article {article} in {}", c.law_id))
+    ).with_context(|| format!("no article {article} in {}", c.law_id));
 }
 
 /// The skeleton as a prompt section (the writer rewrites the whole module).
 fn skeleton_section(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<String> {
     let text = skeleton_for(snapshots, c, article, module)?.text();
-    Ok(format!("## Skeleton\n\n{SKELETON_NOTE}\n\n```lean\n{text}```\n"))
+    return Ok(format!("## Skeleton\n\n{SKELETON_NOTE}\n\n```lean\n{text}```\n"));
 }
 
 struct RunCtx<'a> {
@@ -1001,11 +1001,11 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
     if task.status != "done" {
         bail!("task failed after {} attempts", task.attempts);
     }
-    Ok(RunStatus::Done)
+    return Ok(RunStatus::Done);
 }
 
 fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
-    Ok(match fake_response {
+    return Ok(match fake_response {
         Some(f) => Backend::Fake {
             text: std::fs::read_to_string(f).with_context(|| format!("reading {}", f.display()))?,
         },
@@ -1015,14 +1015,14 @@ fn backend(m: &ModelOpts, fake_response: &Option<PathBuf>) -> Result<Backend> {
             })?,
             base: m.base_url.trim_end_matches('/').to_string(),
         },
-    })
+    });
 }
 
 /// Articles with unencoded elements, most unencoded first:
 /// `(none, total, path, title)`.
 fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
     let mut rows: Vec<(usize, usize, String, String)> = c.articles().into_iter().filter(|a| {
-        prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true)
+        return prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true);
     }).map(|a| {
         let none = Corpus::count(a, "none");
         let total = ["cited", "covered", "partial", "none"].iter().map(|s| Corpus::count(a, s)).sum::<usize>();
@@ -1032,19 +1032,19 @@ fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, Strin
                 .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
                 .collect::<Vec<_>>()
                 .join("　");
-        (none, total, a["path"].as_str().unwrap_or("").to_string(), title)
+        return (none, total, a["path"].as_str().unwrap_or("").to_string(), title);
     }).filter(|(none, _, _, _)| *none > 0).collect();
     rows.sort_by_key(|a| std::cmp::Reverse(a.0));
-    rows
+    return rows;
 }
 
 fn should_run(task: Option<&Task>, retry_failed: bool, retry_blocked: bool) -> bool {
-    match task {
+    return match task {
         None => true,
         Some(task) => {
             (task.status == "failed" && retry_failed) || (task.status == "blocked" && retry_blocked)
         },
-    }
+    };
 }
 
 /// A fresh copy of the main Lake tree (build cache included) for one worker.
@@ -1063,7 +1063,7 @@ fn worker_tree(agents: &Path, main: &Path, i: usize) -> Result<PathBuf> {
     if !st.success() {
         bail!("copying {} to {} failed", main.display(), tree.display());
     }
-    Ok(tree)
+    return Ok(tree);
 }
 
 fn main() -> Result<()> {
@@ -1142,7 +1142,7 @@ fn main() -> Result<()> {
                 cli: &cli,
                 shared: &shared,
                 client: &client,
-                models,
+                models: models,
                 tree: cli.lean.clone(),
                 integrate_into: None,
             };
@@ -1153,11 +1153,11 @@ fn main() -> Result<()> {
             let c = Arc::new(Corpus::load(&cli.corpus, &cli.snapshots, law)?);
             let state = load_state(&cli.agents);
             let todo: Vec<String> = plan(&c, article).into_iter().map(|(_, _, path, _)| path).filter(|path| {
-                should_run(
+                return should_run(
                     state.tasks.iter().find(|t| &t.law_id == law && &t.article == path),
                     *retry_failed,
                     *retry_blocked,
-                )
+                );
             }).take(limit.unwrap_or(usize::MAX)).collect();
             let workers = (*workers).max(1).min(todo.len().max(1));
             eprintln!("queue: {} articles, {workers} worker(s), models {}", todo.len(), models.model);
@@ -1191,8 +1191,8 @@ fn main() -> Result<()> {
                         shared: &shared,
                         client: &client,
                         models: &models,
-                        tree,
-                        integrate_into,
+                        tree: tree,
+                        integrate_into: integrate_into,
                     };
                     let (mut done, mut blocked, mut failed) = (0, 0, 0);
                     loop {
@@ -1209,7 +1209,7 @@ fn main() -> Result<()> {
                             },
                         }
                     }
-                    (done, blocked, failed)
+                    return (done, blocked, failed);
                 }));
             }
             let (mut done, mut blocked, mut failed) = (0, 0, 0);
@@ -1222,7 +1222,7 @@ fn main() -> Result<()> {
             println!("queue finished: {done} done, {blocked} blocked, {failed} failed");
         },
     }
-    Ok(())
+    return Ok(());
 }
 
 #[cfg(test)]
@@ -1352,12 +1352,12 @@ fn lint(cli: &Cli, law_id: &str, article: Option<&str>) -> Result<()> {
         println!("  unresolved: {e}");
     }
     let modules: std::collections::BTreeSet<String> = export.decls.iter().filter(|d| {
-        d.provision.as_ref().is_some_and(|p| {
-            p.instrument.law_id == law_id && article.is_none_or(|a| {
+        return d.provision.as_ref().is_some_and(|p| {
+            return p.instrument.law_id == law_id && article.is_none_or(|a| {
                 let path = p.path();
-                path == a || path.starts_with(&format!("{a}/")) || path.starts_with(&format!("{a}_"))
-            })
-        })
+                return path == a || path.starts_with(&format!("{a}/")) || path.starts_with(&format!("{a}_"));
+            });
+        });
     }).map(|d| d.module.clone()).collect();
     let mut modules = modules;
     if let Some(a) = article {
@@ -1385,5 +1385,5 @@ fn lint(cli: &Cli, law_id: &str, article: Option<&str>) -> Result<()> {
         total += outcome.findings.len();
     }
     println!("\n{total} finding(s)");
-    Ok(())
+    return Ok(());
 }

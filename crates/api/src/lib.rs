@@ -38,7 +38,7 @@ pub const SITE_VERSION: u32 = 1;
 
 /// Exports written before the version was recorded.
 fn first_ir_version() -> u32 {
-    1
+    return 1;
 }
 
 /// Why an export could not be read.
@@ -101,7 +101,7 @@ impl Provision {
             s.push('/');
             s.push_str(&n.to_string());
         }
-        s
+        return s;
     }
 }
 
@@ -174,7 +174,7 @@ pub enum Ty {
 impl Ty {
     /// Replace type parameters by the types given for them.
     pub fn subst(&self, params: &[String], args: &[Ty]) -> Ty {
-        match self {
+        return match self {
             Ty::Var { name } => params
                 .iter()
                 .position(|p| p == name)
@@ -192,7 +192,7 @@ impl Ty {
                 ret: Box::new(ret.subst(params, args)),
             },
             _ => self.clone(),
-        }
+        };
     }
 }
 
@@ -531,7 +531,7 @@ pub struct View {
 impl View {
     /// A bill, or bills together: not in force on any date.
     pub fn is_pending(&self) -> bool {
-        self.date.is_none()
+        return self.date.is_none();
     }
 }
 
@@ -574,14 +574,14 @@ pub struct Export {
 
 impl Default for Export {
     fn default() -> Self {
-        Export {
+        return Export {
             ir_version: IR_VERSION,
             instruments: Vec::new(),
             decls: Vec::new(),
             vectors: Vec::new(),
             views: Vec::new(),
             conflicts: Vec::new(),
-        }
+        };
     }
 }
 
@@ -602,31 +602,31 @@ impl Export {
                 supported: IR_VERSION,
             });
         }
-        Ok(serde_json::from_str(s)?)
+        return Ok(serde_json::from_str(s)?);
     }
 
     pub fn decl(&self, name: &str) -> Option<&DeclExport> {
-        self.decls.iter().find(|d| d.name == name)
+        return self.decls.iter().find(|d| d.name == name);
     }
 
     /// Name → declaration, for interpreters.
     pub fn index(&self) -> BTreeMap<&str, &DeclExport> {
-        self.decls.iter().map(|d| (d.name.as_str(), d)).collect()
+        return self.decls.iter().map(|d| (d.name.as_str(), d)).collect();
     }
 
     /// The view in force on `date` (`YYYY-MM-DD`): the latest dated amendment that had
     /// taken effect. `None` is the base, the law as first encoded.
     pub fn in_force(&self, date: &str) -> Option<&View> {
-        self
+        return self
             .views
             .iter()
             .filter(|v| v.date.as_deref().is_some_and(|d| d <= date))
-            .max_by(|a, b| a.date.cmp(&b.date))
+            .max_by(|a, b| a.date.cmp(&b.date));
     }
 
     /// Bills: pending change sets, not combinations of them.
     pub fn bills(&self) -> impl Iterator<Item = &View> {
-        self.views.iter().filter(|v| v.is_pending() && v.combines.is_empty())
+        return self.views.iter().filter(|v| v.is_pending() && v.combines.is_empty());
     }
 
     /// The view of the given bills applied together to enacted law.
@@ -637,9 +637,9 @@ impl Export {
         let same = |members: &[String]| {
             let mut have: Vec<&str> = members.iter().map(String::as_str).collect();
             have.sort_unstable();
-            have == want
+            return have == want;
         };
-        match want.as_slice() {
+        return match want.as_slice() {
             [] => Selection::Enacted,
             [one] => match self.bills().find(|v| v.id == *one) {
                 Some(v) => Selection::View(v),
@@ -662,7 +662,7 @@ impl Export {
                     None => Selection::NotBuilt,
                 }
             },
-        }
+        };
     }
 
     /// The corpus as view `id` has it: an ordinary corpus, with the view's
@@ -688,14 +688,14 @@ impl Export {
                 }
             }
         }
-        Some(Export {
+        return Some(Export {
             ir_version: self.ir_version,
             instruments: view.instruments.clone(),
-            decls,
+            decls: decls,
             vectors: view.vectors.clone(),
             views: Vec::new(),
             conflicts: Vec::new(),
-        })
+        });
     }
 }
 
@@ -709,38 +709,38 @@ pub struct Date {
 
 /// `Horei.Date.isLeapYear`
 pub fn is_leap_year(year: u64) -> bool {
-    year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400))
+    return year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
 }
 
 /// `Horei.Date.daysInMonth`: 0 for a month outside 1–12.
 pub fn days_in_month(year: u64, month: u64) -> u64 {
-    match month {
+    return match month {
         2 if is_leap_year(year) => 29,
         2 => 28,
         4 | 6 | 9 | 11 => 30,
         1 ..= 12 => 31,
         _ => 0,
-    }
+    };
 }
 
 /// `Horei.Date.daysBeforeMonth`
 fn days_before_month(year: u64, month: u64) -> u128 {
     let ordinary = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     let index = month.saturating_sub(1) as usize;
-    ordinary.get(index).copied().unwrap_or(0) as u128 + u128::from(month > 2 && is_leap_year(year))
+    return ordinary.get(index).copied().unwrap_or(0) as u128 + u128::from(month > 2 && is_leap_year(year));
 }
 
 impl Date {
     /// `Horei.Date.key`
     pub fn key(self) -> u64 {
-        self.year * 10000 + self.month * 100 + self.day
+        return self.year * 10000 + self.month * 100 + self.day;
     }
 
     /// `Horei.Date.ordinal`
     pub fn ordinal(self) -> u128 {
         let y = self.year.saturating_sub(1) as u128;
         let days_before_year = y * 365 + y / 4 - y / 100 + y / 400;
-        days_before_year + days_before_month(self.year, self.month) + self.day as u128
+        return days_before_year + days_before_month(self.year, self.month) + self.day as u128;
     }
 
     /// `Horei.Date.ofOrdinal`
@@ -756,26 +756,26 @@ impl Date {
         let day_of_year = r - c1 * 365;
         let year = (400 * c400 + 100 * c100 + 4 * c4 + c1 + 1) as u64;
         let month = (2 ..= 12).filter(|&m| days_before_month(year, m) <= day_of_year).count() as u64 + 1;
-        Date {
-            year,
-            month,
+        return Date {
+            year: year,
+            month: month,
             day: (day_of_year - days_before_month(year, month) + 1) as u64,
-        }
+        };
     }
 
     /// `Horei.Date.valid`
     pub fn valid(self) -> bool {
-        self.year >= 1 && self.day >= 1 && self.day <= days_in_month(self.year, self.month)
+        return self.year >= 1 && self.day >= 1 && self.day <= days_in_month(self.year, self.month);
     }
 
     /// `Horei.Date.addDays`
     pub fn add_days(self, n: u128) -> Date {
-        Date::from_ordinal(self.ordinal() + n)
+        return Date::from_ordinal(self.ordinal() + n);
     }
 
     /// `Horei.Date.subDays`
     pub fn sub_days(self, n: u128) -> Date {
-        Date::from_ordinal(self.ordinal().saturating_sub(n))
+        return Date::from_ordinal(self.ordinal().saturating_sub(n));
     }
 
     /// `Horei.Date.addMonths`: the same day, or the month's last day.
@@ -783,21 +783,21 @@ impl Date {
         let total = self.month.saturating_sub(1) + n;
         let year = self.year + total / 12;
         let month = total % 12 + 1;
-        Date {
-            year,
-            month,
+        return Date {
+            year: year,
+            month: month,
             day: self.day.min(days_in_month(year, month)),
-        }
+        };
     }
 
     /// `Horei.Date.addYears`
     pub fn add_years(self, n: u64) -> Date {
-        self.add_months(12 * n)
+        return self.add_months(12 * n);
     }
 
     /// `Horei.Date.weekday`: 0 Sunday … 6 Saturday.
     pub fn weekday(self) -> u64 {
-        (self.ordinal() % 7) as u64
+        return (self.ordinal() % 7) as u64;
     }
 
     /// `Horei.Date.rollForward`
@@ -810,7 +810,7 @@ impl Date {
             }
             d = d.add_days(1);
         }
-        d
+        return d;
     }
 }
 
@@ -829,23 +829,23 @@ impl Period {
     pub fn end_from(self, first: Date) -> Date {
         let by_months = |n: u64| {
             let target = first.add_months(n);
-            if first.day <= days_in_month(target.year, target.month) {
+            return if first.day <= days_in_month(target.year, target.month) {
                 target.sub_days(1)
             } else {
                 target
-            }
+            };
         };
-        match self {
+        return match self {
             Period::Days(n) => first.add_days(n).sub_days(1),
             Period::Weeks(n) => first.add_days(7 * n).sub_days(1),
             Period::Months(n) => by_months(n),
             Period::Years(n) => by_months(12 * n),
-        }
+        };
     }
 
     /// `Horei.Period.lastDay`: counted from an event during `event`'s day.
     pub fn last_day(self, event: Date) -> Date {
-        self.end_from(event.add_days(1))
+        return self.end_from(event.add_days(1));
     }
 }
 
@@ -894,17 +894,17 @@ pub struct InputPath(pub Vec<PathSeg>);
 
 impl InputPath {
     pub fn root(param: &str) -> Self {
-        InputPath(vec![PathSeg::Field(param.to_string())])
+        return InputPath(vec![PathSeg::Field(param.to_string())]);
     }
 
     pub fn child(&self, seg: PathSeg) -> Self {
         let mut v = self.0.clone();
         v.push(seg);
-        InputPath(v)
+        return InputPath(v);
     }
 
     pub fn starts_with(&self, prefix: &InputPath) -> bool {
-        self.0.len() >= prefix.0.len() && self.0[..prefix.0.len()] == prefix.0[..]
+        return self.0.len() >= prefix.0.len() && self.0[..prefix.0.len()] == prefix.0[..];
     }
 }
 
@@ -938,20 +938,20 @@ impl std::str::FromStr for InputPath {
                 }
             }
         }
-        Ok(InputPath(segs))
+        return Ok(InputPath(segs));
     }
 }
 
 impl Serialize for InputPath {
     fn serialize<S: serde::Serializer>(&self, s: S) -> std::result::Result<S::Ok, S::Error> {
-        s.collect_str(self)
+        return s.collect_str(self);
     }
 }
 
 impl<'de> Deserialize<'de> for InputPath {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
         let s = String::deserialize(d)?;
-        s.parse().map_err(serde::de::Error::custom)
+        return s.parse().map_err(serde::de::Error::custom);
     }
 }
 
@@ -969,7 +969,7 @@ impl std::fmt::Display for InputPath {
                 PathSeg::Some => f.write_str("?")?,
             }
         }
-        Ok(())
+        return Ok(());
     }
 }
 
@@ -1081,9 +1081,9 @@ mod tests {
             for month in 1 ..= 12 {
                 for day in 1 ..= days_in_month(year, month) {
                     let d = Date {
-                        year,
-                        month,
-                        day,
+                        year: year,
+                        month: month,
+                        day: day,
                     };
                     assert!(d.valid());
                     assert_eq!(d.ordinal(), expected, "{d:?}");
@@ -1111,9 +1111,9 @@ mod tests {
     #[test]
     fn civil_code_periods() {
         let d = |year, month, day| Date {
-            year,
-            month,
-            day,
+            year: year,
+            month: month,
+            day: day,
         };
 
         // 民法 第百四十条・第百四十三条: from an event on 31 January, one month runs from 1 February

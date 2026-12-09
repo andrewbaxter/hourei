@@ -91,7 +91,7 @@ pub struct LawFile {
 fn kind_of(law_type: &str) -> Option<horei_api::SourceKind> {
     use horei_api::SourceKind::*;
 
-    Some(match law_type {
+    return Some(match law_type {
         "Constitution" => Constitution,
         "Act" => Act,
         "CabinetOrder" => CabinetOrder,
@@ -100,7 +100,7 @@ fn kind_of(law_type: &str) -> Option<horei_api::SourceKind> {
         "Rule" => Rule,
         "Misc" => PublicNotice,
         _ => return None,
-    })
+    });
 }
 
 #[derive(Debug, Serialize)]
@@ -163,36 +163,36 @@ fn text_of(n: roxmltree::Node) -> String {
             s.push_str(d.text().unwrap_or(""));
         }
     }
-    s.trim().to_string()
+    return s.trim().to_string();
 }
 
 /// A table cell's text: its sentences (and item titles) separated, rather than run
 /// together.
 fn cell_text(n: roxmltree::Node) -> String {
     let parts: Vec<String> = n.descendants().filter(|d| {
-        d.is_element() && {
+        return d.is_element() && {
             let t = d.tag_name().name();
             t == "Sentence" || t.ends_with("Title")
-        }
+        };
     }).map(text_of).filter(|t| !t.is_empty()).collect();
-    if parts.is_empty() {
+    return if parts.is_empty() {
         text_of(n)
     } else {
         parts.join("　")
-    }
+    };
 }
 
 /// What a figure stands for: e-Gov publishes figures and forms (様式) as images or
 /// PDF, outside the XML text.
 fn figure_note(n: roxmltree::Node) -> String {
-    match n.attribute("src").filter(|s| !s.is_empty()) {
+    return match n.attribute("src").filter(|s| !s.is_empty()) {
         Some(src) => format!("［図・様式：本文データなし（{src}）］"),
         None => "［図・様式：本文データなし（PDF のみ）］".to_string(),
-    }
+    };
 }
 
 fn child_text(n: roxmltree::Node, tag: &str) -> Option<String> {
-    n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty())
+    return n.children().find(|c| c.has_tag_name(tag)).map(text_of).filter(|s| !s.is_empty());
 }
 
 struct Builder<'a> {
@@ -202,7 +202,7 @@ struct Builder<'a> {
 
 impl Builder<'_> {
     fn status(&self, path: &str) -> Status {
-        if self.cited.contains_key(path) {
+        return if self.cited.contains_key(path) {
             Status::Cited
         } else if self.cited.keys().any(|c| path.starts_with(&format!("{c}/"))) {
             Status::Covered
@@ -210,17 +210,17 @@ impl Builder<'_> {
             Status::Partial
         } else {
             Status::None
-        }
+        };
     }
 
     fn mark(&mut self, path: &Option<String>) -> (Option<Status>, Vec<String>) {
-        match path {
+        return match path {
             Some(p) => {
                 self.all_paths.insert(p.clone());
                 (Some(self.status(p)), self.cited.get(p).cloned().unwrap_or_default())
             },
             None => (None, vec![]),
-        }
+        };
     }
 
     /// A table as rows of cells (`a ｜ b ｜ c`), with cells spanning several rows or
@@ -229,10 +229,10 @@ impl Builder<'_> {
     fn table(&mut self, n: roxmltree::Node, prefix: Option<&str>) -> Node {
         let is_row = |d: &roxmltree::Node| d.has_tag_name("TableRow") || d.has_tag_name("TableHeaderRow");
         let is_cell = |d: &roxmltree::Node| {
-            d.has_tag_name("TableColumn") || d.has_tag_name("TableHeaderColumn")
+            return d.has_tag_name("TableColumn") || d.has_tag_name("TableHeaderColumn");
         };
         let span = |d: roxmltree::Node, a: &str| {
-            d.attribute(a).and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).max(1)
+            return d.attribute(a).and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).max(1);
         };
 
         // Per column: the text of a cell spanning down, and the rows it still covers.
@@ -279,16 +279,16 @@ impl Builder<'_> {
             rows.push(Node {
                 tag: "TableRow".into(),
                 num: Some(num),
-                path,
+                path: path,
                 title: None,
                 caption: None,
                 text: cells.join(" ｜ "),
-                status,
-                decls,
+                status: status,
+                decls: decls,
                 children: vec![],
             });
         }
-        Node {
+        return Node {
             tag: "Table".into(),
             num: None,
             path: None,
@@ -298,7 +298,7 @@ impl Builder<'_> {
             status: None,
             decls: vec![],
             children: rows,
-        }
+        };
     }
 
     fn build(&mut self, n: roxmltree::Node, prefix: Option<&str>, in_main: bool) -> Node {
@@ -318,14 +318,14 @@ impl Builder<'_> {
             None
         };
         let title = child_text(n, &format!("{tag}Title")).or_else(|| {
-            if tag == "Paragraph" {
+            return if tag == "Paragraph" {
                 child_text(n, "ParagraphNum")
             } else {
                 None
-            }
+            };
         }).or_else(|| n.attribute("AmendLawNum").map(|s| format!("附則（{s}）")));
         let caption = child_text(n, &format!("{tag}Caption")).or_else(|| {
-            appendix.then(|| child_text(n, "RelatedArticleNum")).flatten()
+            return appendix.then(|| child_text(n, "RelatedArticleNum")).flatten();
         });
         let text = child_text(n, &format!("{tag}Sentence")).unwrap_or_default();
         let mut children = Vec::new();
@@ -374,17 +374,17 @@ impl Builder<'_> {
             }
         }
         let (status, decls) = self.mark(&path);
-        Node {
-            tag,
-            num,
-            path,
-            title,
-            caption,
-            text,
-            status,
-            decls,
-            children,
-        }
+        return Node {
+            tag: tag,
+            num: num,
+            path: path,
+            title: title,
+            caption: caption,
+            text: text,
+            status: status,
+            decls: decls,
+            children: children,
+        };
     }
 }
 
@@ -402,7 +402,7 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
     let title = find("LawTitle").map(text_of).with_context(|| format!("no LawTitle in the snapshot of {law_id}"))?;
     let body = find("LawBody").context("no LawBody")?;
     let kind = export.instruments.iter().find(|i| i.law_id == law_id).map(|i| i.kind).or_else(|| {
-        find("Law").and_then(|l| l.attribute("LawType")).and_then(kind_of)
+        return find("Law").and_then(|l| l.attribute("LawType")).and_then(kind_of);
     });
     let mut cited: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for d in &export.decls {
@@ -434,7 +434,7 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
         text: String::new(),
         status: None,
         decls: vec![],
-        children,
+        children: children,
     };
     let mut counts = BTreeMap::new();
 
@@ -447,14 +447,14 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
 
     count(&root_node, &mut counts);
     let unknown: Vec<String> = cited.keys().filter(|c| !b.all_paths.contains(*c)).cloned().collect();
-    Ok((LawFile {
-        law_id,
-        revision_id,
-        law_num,
-        title,
-        kind,
+    return Ok((LawFile {
+        law_id: law_id,
+        revision_id: revision_id,
+        law_num: law_num,
+        title: title,
+        kind: kind,
         root: root_node,
-    }, counts, unknown))
+    }, counts, unknown));
 }
 
 struct Snapshot {
@@ -480,9 +480,9 @@ fn emit(
         by_law.entry(s.law_id.as_str()).or_default().push(s);
     }
     let cites = |law_id: &str| {
-        export.decls.iter().filter(|d| {
-            d.provision.as_ref().map(|p| p.instrument.law_id == law_id).unwrap_or(false)
-        }).collect::<Vec<_>>()
+        return export.decls.iter().filter(|d| {
+            return d.provision.as_ref().map(|p| p.instrument.law_id == law_id).unwrap_or(false);
+        }).collect::<Vec<_>>();
     };
     let mut entries = Vec::new();
     let mut sources = Vec::new();
@@ -526,9 +526,9 @@ fn emit(
             revision_id: law.revision_id.clone(),
             title: law.title.clone(),
             kind: law.kind,
-            counts,
+            counts: counts,
             decls: cites(&law.law_id).len(),
-            enacted_text,
+            enacted_text: enacted_text,
         });
         sources.push(snapshot.path.display().to_string());
         std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&law)?)?;
@@ -575,13 +575,13 @@ fn emit(
     let index = IndexFile {
         generated_from: sources,
         instruments: entries,
-        unpinned,
+        unpinned: unpinned,
         decls: export.decls.len(),
         vectors: export.vectors.len(),
         views: Vec::new(),
         conflicts: Vec::new(),
     };
-    Ok(index)
+    return Ok(index);
 }
 
 /// Generate the whole data directory. Fails when a citation matches no element of
@@ -614,10 +614,10 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
             bail!("two snapshots of law {law_id} at revision {revision_id}");
         }
         parsed.push(Snapshot {
-            path,
-            xml,
-            law_id,
-            revision_id,
+            path: path,
+            xml: xml,
+            law_id: law_id,
+            revision_id: revision_id,
         });
     }
     let mut problems = Vec::new();
@@ -628,14 +628,14 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
         // What enacted law looks like under a view with bills: the latest dated amendment
         // it is built on, or the base.
         let enacted = v.is_pending().then(|| {
-            v
+            return v
                 .members
                 .iter()
                 .rev()
                 .filter_map(|m| export.views.iter().find(|w| &w.id == m))
                 .find(|w| !w.is_pending())
                 .map(|w| w.instruments.as_slice())
-                .unwrap_or(export.instruments.as_slice())
+                .unwrap_or(export.instruments.as_slice());
         });
         let dir = out.join("view").join(&v.id);
         let view_index = emit(&corpus, &parsed, enacted, &dir, &mut problems)?;
@@ -656,7 +656,7 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
     if !problems.is_empty() {
         bail!("{}", problems.join("\n"));
     }
-    Ok(())
+    return Ok(());
 }
 
 /// One law as `law/<lawId>.json` has it in the base, read from the snapshot of the
@@ -667,7 +667,7 @@ pub fn law_json(snapshots: &Path, export: &Export, law_id: &str) -> Result<serde
     if !unknown.is_empty() {
         bail!("{law_id}: citations that match no element of {}: {}", path.display(), unknown.join(", "));
     }
-    Ok(serde_json::to_value(&law)?)
+    return Ok(serde_json::to_value(&law)?);
 }
 
 /// The law's tree, the snapshot it was read from, and the citations of the law
@@ -708,7 +708,7 @@ pub fn law_tree(
         );
     };
     let (law, _, unknown) = law_file(&xml, export).with_context(|| format!("reading {}", path.display()))?;
-    Ok((law, path, unknown))
+    return Ok((law, path, unknown));
 }
 
 /// The data directory's format file.
@@ -732,7 +732,7 @@ fn walk_xml(dir: &Path) -> Result<Vec<std::path::PathBuf>> {
             out.push(p);
         }
     }
-    Ok(out)
+    return Ok(out);
 }
 
 #[cfg(test)]
@@ -756,7 +756,7 @@ mod tests {
         if n.path.as_deref() == Some(path) {
             return Some(n);
         }
-        n.children.iter().find_map(|c| find(c, path))
+        return n.children.iter().find_map(|c| find(c, path));
     }
 
     #[test]

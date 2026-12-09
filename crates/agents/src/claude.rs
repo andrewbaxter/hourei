@@ -43,13 +43,13 @@ pub struct Reply {
 
 impl Reply {
     pub fn text(&self) -> String {
-        self
+        return self
             .content
             .iter()
             .filter(|b| b.get("type").and_then(|t| t.as_str()) == Some("text"))
             .filter_map(|b| b.get("text").and_then(|t| t.as_str()))
             .collect::<Vec<_>>()
-            .join("")
+            .join("");
     }
 }
 
@@ -83,14 +83,17 @@ pub fn cached_block(text: &str) -> Value {
 /// Input/output token totals from a reply's `usage`, cache reads included in input.
 pub fn tokens(usage: &Value) -> (u64, u64) {
     let g = |k: &str| usage.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
-    (g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens"), g("output_tokens"))
+    return (
+        g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens"),
+        g("output_tokens"),
+    );
 }
 
 impl Client {
     /// `system` is either a string or an array of text blocks (so stable prefixes can
     /// carry `cache_control`).
     pub async fn complete(&self, model: &str, system: &Value, messages: &[Message], max_tokens: u64) -> Result<Reply> {
-        match &self.backend {
+        return match &self.backend {
             Backend::Fake { text } => Ok(Reply {
                 content: vec![json!({
                     "type": "text",
@@ -131,6 +134,6 @@ impl Client {
                 let reply: Reply = serde_json::from_value(v).context("unexpected api response shape")?;
                 Ok(reply)
             },
-        }
+        };
     }
 }

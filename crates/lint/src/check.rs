@@ -88,25 +88,25 @@ impl<'a> LawIndex<'a> {
         } else {
             (None, None)
         };
-        LawIndex {
+        return LawIndex {
             law_id: file.law_id.clone(),
-            nodes,
+            nodes: nodes,
             base: Context {
                 law_id: file.law_id.clone(),
                 here: String::new(),
-                articles,
-                titles,
-                act,
-                order,
+                articles: articles,
+                titles: titles,
+                act: act,
+                order: order,
             },
-        }
+        };
     }
 
     pub fn context(&self, here: &str) -> Context {
-        Context {
+        return Context {
             here: here.to_owned(),
             ..self.base.clone()
-        }
+        };
     }
 
     /// References made by an element's own text, leaving out those inside definitions'
@@ -143,33 +143,33 @@ impl<'a> LawIndex<'a> {
                 _ => { },
             }
         }
-        refs::refs(&node.text, &self.context(path))
+        return refs::refs(&node.text, &self.context(path))
             .into_iter()
             .filter(|r| !skipped.iter().any(|(a, b)| *a < r.start && r.start < *b))
-            .collect()
+            .collect();
     }
 }
 
 fn short(name: &str) -> &str {
-    match name.rfind('«') {
+    return match name.rfind('«') {
         Some(i) => name[i..].trim_start_matches('«').trim_end_matches('»'),
         None => name.rsplit('.').next().unwrap_or(name),
-    }
+    };
 }
 
 fn path_of(d: &DeclExport) -> Option<(String, String)> {
-    d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()))
+    return d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()));
 }
 
 fn within(path: &str, root: &str) -> bool {
-    path == root || path.starts_with(&format!("{root}/"))
+    return path == root || path.starts_with(&format!("{root}/"));
 }
 
 fn function(d: &DeclExport) -> Option<(&Vec<horei_api::Param>, &Ty, &horei_api::Expr)> {
-    match &d.ir {
+    return match &d.ir {
         Some(Decl::Function { params, ret, body }) => Some((params, ret, body)),
         _ => None,
-    }
+    };
 }
 
 fn is_deadline(ty: &Ty) -> bool {
@@ -193,11 +193,11 @@ fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> 
             todo.extend(d.deps.iter().map(String::as_str));
         }
     }
-    seen
+    return seen;
 }
 
 fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {
-    match v {
+    return match v {
         Value::Object(m) => {
             if let Some(Value::Object(var)) = m.get("var") {
                 if var.get("name").and_then(Value::as_str).is_some_and(|n| names.contains(n)) {
@@ -208,7 +208,7 @@ fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {
         },
         Value::Array(xs) => xs.iter().any(|x| mentions_var(x, names)),
         _ => false,
-    }
+    };
 }
 
 /// The body with parameters renamed by position, for comparing definitions.
@@ -244,15 +244,15 @@ fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> 
 }
 
 fn allowances(source: &str) -> Vec<(String, String, String)> {
-    source.lines().filter_map(|l| {
+    return source.lines().filter_map(|l| {
         let rest = l.trim().strip_prefix("--")?.trim().strip_prefix("lint:")?.trim();
         let rest = rest.strip_prefix("allow")?.trim();
         let mut parts = rest.splitn(3, char::is_whitespace);
         let check = parts.next()?.to_owned();
         let provision = parts.next()?.to_owned();
         let reason = parts.next().unwrap_or("").trim().to_owned();
-        Some((check, provision, reason))
-    }).collect()
+        return Some((check, provision, reason));
+    }).collect();
 }
 
 fn names(decls: &[&str]) -> String {
@@ -260,16 +260,16 @@ fn names(decls: &[&str]) -> String {
     if decls.len() > 4 {
         shown.push(format!("… ({} in all)", decls.len()));
     }
-    shown.join(", ")
+    return shown.join(", ");
 }
 
 fn leaves(c: &Coord) -> Vec<String> {
-    c
+    return c
         .leaves()
         .into_iter()
         .map(|l| l.trim_start_matches("当該").trim_start_matches("その").to_owned())
         .filter(|l| !l.is_empty())
-        .collect()
+        .collect();
 }
 
 /// Checks the declarations of `module`; `source` is its text (for `-- lint: allow`
@@ -281,7 +281,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         _ => None,
     }).collect();
     let in_law = |d: &DeclExport, root: &str| {
-        path_of(d).is_some_and(|(l, p)| l == law.law_id && within(&p, root))
+        return path_of(d).is_some_and(|(l, p)| l == law.law_id && within(&p, root));
     };
 
     // Elements the module encodes, and the paragraphs above them.
@@ -293,14 +293,14 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
     }
     let users = |e: &str| -> Vec<&str> {
-        cited.iter().filter(|(_, p)| within(p, e)).map(|(d, _)| d.name.as_str()).collect()
+        return cited.iter().filter(|(_, p)| within(p, e)).map(|(d, _)| d.name.as_str()).collect();
     };
     let mut findings = Vec::new();
     let mut add = |check: &'static str, provision: &str, message: String| {
         findings.push(Finding {
-            check,
+            check: check,
             provision: provision.to_owned(),
-            message,
+            message: message,
         })
     };
 
@@ -332,9 +332,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
             let parent_turns_on_items =
                 p.rsplit_once('/').and_then(|(parent, _)| law.nodes.get(parent)).is_some_and(|parent| {
-                    parent.text.contains("各号のいずれか") || parent.text.contains("各号に該当") ||
+                    return parent.text.contains("各号のいずれか") || parent.text.contains("各号に該当") ||
                         parent.text.contains("各号に掲げる場合") ||
-                        parent.text.contains("当該各号に定める")
+                        parent.text.contains("当該各号に定める");
                 });
             let needed = n.tag == "Paragraph" || (n.tag == "Item" && parent_turns_on_items);
             if needed && !export.decls.iter().any(|d| in_law(d, p)) {
@@ -375,9 +375,10 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
             let last = r.through.clone();
             let targets: Vec<&str> = export.decls.iter().filter(|d| {
-                path_of(d).is_some_and(|(l, p)| {
-                    &l == target_law && (within(&p, target) || last.as_deref().is_some_and(|t| within(&p, t)))
-                })
+                return path_of(d).is_some_and(|(l, p)| {
+                    return &l == target_law &&
+                        (within(&p, target) || last.as_deref().is_some_and(|t| within(&p, t)));
+                });
             }).map(|d| d.name.as_str()).collect();
             if targets.is_empty() || targets.iter().any(|t| reach.contains(t)) {
                 continue;
@@ -422,7 +423,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
 
             // The provision defines the term for itself (「…を含む。以下同じ。」).
             let own = export.decls.iter().any(|d| {
-                in_law(d, e) && (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term))
+                return in_law(d, e) &&
+                    (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term));
             });
             if !person || own || duty_subjects.contains(*term) || !party_mention(&node.text, term) {
                 continue;
@@ -450,7 +452,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 continue;
             }
             let duties: Vec<&str> = here_users.iter().copied().filter(|n| {
-                export.decl(n).and_then(function).is_some_and(|(_, ret, _)| is_deadline(ret))
+                return export.decl(n).and_then(function).is_some_and(|(_, ret, _)| is_deadline(ret));
             }).collect();
             if matches!(m, Modality::Duty | Modality::Effort) && duties.is_empty() {
                 add(
@@ -476,9 +478,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 }
                 for o in &obligors {
                     let defs: Vec<&str> = export.decls.iter().filter(|d| {
-                        d.provision.is_some() &&
+                        return d.provision.is_some() &&
                             (short(&d.name) == o || d.term.as_ref().is_some_and(|t| &t.source == o)) &&
-                            function(d).is_some_and(|(_, ret, _)| is_truth(ret))
+                            function(d).is_some_and(|(_, ret, _)| is_truth(ret));
                     }).map(|d| d.name.as_str()).collect();
                     if defs.is_empty() || defs.iter().any(|d| reach.contains(d)) {
                         continue;
@@ -502,12 +504,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         .iter()
                         .any(|n| n.contains("rollForward") || n.contains("withinRolled")) ||
                         duties.iter().any(|n| {
-                            export.decl(n).and_then(|d| d.ir.as_ref()).is_some_and(|ir| {
-                                {
+                            return export.decl(n).and_then(|d| d.ir.as_ref()).is_some_and(|ir| {
+                                return {
                                     let j = serde_json::to_string(ir).unwrap_or_default();
                                     j.contains("rollForward") || j.contains("withinRolled")
-                                }
-                            })
+                                };
+                            });
                         });
                 if !rolls {
                     add(
@@ -526,7 +528,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let fields_elsewhere: BTreeMap<(String, String), String> =
         export.decls.iter().filter(|d| d.module != module).flat_map(|d| match &d.ir {
             Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| {
-                ((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()), d.name.clone())
+                return ((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()), d.name.clone());
             }).collect::<Vec<_>>(),
             _ => vec![],
         }).collect();
@@ -549,10 +551,10 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                             .iter()
                             .filter(|x| x.module != module && x.provision.is_some() && short(&x.name) == name)
                             .filter(|x| {
-                                function(x).is_some_and(|(_, ret, body)| {
-                                    is_truth(ret) &&
-                                        !matches!(body, horei_api::Expr::Proj { field, .. } if short(field) == name)
-                                })
+                                return function(x).is_some_and(|(_, ret, body)| {
+                                    return is_truth(ret) &&
+                                        !matches!(body, horei_api::Expr::Proj { field, .. } if short(field) == name);
+                                });
                             })
                             .map(|x| x.name.as_str())
                             .collect();
@@ -635,7 +637,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
     }
     outcome.findings.dedup();
-    outcome
+    return outcome;
 }
 
 /// Whether `text` names a party by `term`: the whole word (not the tail of a
@@ -662,12 +664,12 @@ fn party_mention(text: &str, term: &str) -> bool {
             return true;
         }
     }
-    false
+    return false;
 }
 
 fn tail(predicate: &str) -> String {
     let chars: Vec<char> = predicate.chars().collect();
-    chars[chars.len().saturating_sub(16)..].iter().collect()
+    return chars[chars.len().saturating_sub(16)..].iter().collect();
 }
 
 /// How much of a law's text the parser understands.
@@ -730,7 +732,7 @@ pub fn coverage(law: &LawIndex<'_>, prefix: Option<&str>) -> Coverage {
     endings.sort_by(|a, b| b.1.cmp(&a.1));
     endings.truncate(15);
     c.unknown_endings = endings;
-    c
+    return c;
 }
 
 /// The parse of one element, for inspection.

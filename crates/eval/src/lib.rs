@@ -111,7 +111,7 @@ enum Val {
 
 impl Val {
     fn to_value(&self) -> Value {
-        match self {
+        return match self {
             Val::Unknown(_) => Value::Unknown,
             Val::Bool(b) => Value::Bool(*b),
             Val::Nat(n) => Value::Nat(n.clone()),
@@ -133,7 +133,7 @@ impl Val {
             // Functions have no wire form; Lean cannot return one from a rule a form
             // evaluates either.
             Val::Closure { .. } => Value::Unknown,
-        }
+        };
     }
 
     /// Collect every unknown inside (for equality on partially known data).
@@ -151,7 +151,7 @@ impl Val {
     fn is_known(&self) -> bool {
         let mut unknowns = Vec::new();
         self.unknowns(&mut unknowns);
-        unknowns.is_empty()
+        return unknowns.is_empty();
     }
 }
 
@@ -182,18 +182,18 @@ const EVAL_STACK: usize = 1 << 30;
 fn with_stack<T: Send>(f: impl FnOnce() -> T + Send) -> T {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        std::thread::scope(|s| {
-            std::thread::Builder::new()
+        return std::thread::scope(|s| {
+            return std::thread::Builder::new()
                 .stack_size(EVAL_STACK)
                 .spawn_scoped(s, f)
                 .expect("spawn the evaluation thread")
                 .join()
-                .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
-        })
+                .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
+        });
     }
     #[cfg(target_arch = "wasm32")]
     {
-        f()
+        return f();
     }
 }
 
@@ -210,14 +210,14 @@ struct Ctx {
 
 impl Ctx {
     fn new() -> Self {
-        Ctx {
+        return Ctx {
             needed: BTreeSet::new(),
             next: BTreeSet::new(),
             blocked: 0,
             consulted: BTreeSet::new(),
             active: Vec::new(),
             depth: 0,
-        }
+        };
     }
 
     fn unknown(&mut self, path: &Option<InputPath>) -> Val {
@@ -227,20 +227,20 @@ impl Ctx {
                 self.next.insert(p.clone());
             }
         }
-        Val::Unknown(path.clone())
+        return Val::Unknown(path.clone());
     }
 }
 
 /// Keep only the most specific paths: `x` adds nothing when `x.役員` is listed.
 fn most_specific(paths: BTreeSet<InputPath>) -> Vec<InputPath> {
     let all: Vec<InputPath> = paths.into_iter().collect();
-    all.iter().filter(|p| !all.iter().any(|q| q != *p && q.starts_with(p))).cloned().collect()
+    return all.iter().filter(|p| !all.iter().any(|q| q != *p && q.starts_with(p))).cloned().collect();
 }
 
 type Env = Vec<(String, Val)>;
 
 fn lookup<'e>(env: &'e Env, name: &str) -> Option<&'e Val> {
-    env.iter().rev().find(|(n, _)| n == name).map(|(_, v)| v)
+    return env.iter().rev().find(|(n, _)| n == name).map(|(_, v)| v);
 }
 
 /// A loaded corpus ready to evaluate.
@@ -254,39 +254,39 @@ pub struct Interpreter<'a> {
 impl<'a> Interpreter<'a> {
     pub fn new(export: &'a Export) -> Self {
         let index = export.index();
-        Interpreter {
-            export,
+        return Interpreter {
+            export: export,
             terms: leaf_terms(export, &index),
-            index,
-        }
+            index: index,
+        };
     }
 
     /// Terms whose definition reads this one input and nothing else.
     pub fn terms_of(&self, fact: &Fact) -> &[FieldTerm] {
-        self.terms.get(fact).map(Vec::as_slice).unwrap_or(&[])
+        return self.terms.get(fact).map(Vec::as_slice).unwrap_or(&[]);
     }
 
     pub fn export(&self) -> &'a Export {
-        self.export
+        return self.export;
     }
 
     fn function(&self, name: &str) -> Result<(&'a [horei_api::Param], &'a Expr)> {
         let d = self.index.get(name).ok_or_else(|| Error::UnknownFunction(name.into()))?;
-        match &d.ir {
+        return match &d.ir {
             Some(Decl::Function { params, body, .. }) => Ok((params, body)),
             Some(_) => Err(Error::NotFunction(name.into())),
             None => Err(Error::NoIr {
                 name: name.into(),
                 reason: d.ir_error.clone(),
             }),
-        }
+        };
     }
 
     /// Convert a wire value to a runtime value, guided by its type: missing record
     /// fields become unknowns that know their own path.
     fn load_value(&self, v: &Value, ty: &Ty, path: &InputPath) -> Result<Val> {
         let mismatch = |v: &Value| Error::Type(format!("{v:?} is not a {ty:?} (at {path})"));
-        Ok(match (v, ty) {
+        return Ok(match (v, ty) {
             (Value::Unknown, _) => Val::Unknown(Some(path.clone())),
             (Value::Bool(b), Ty::Bool | Ty::Prop) => Val::Bool(*b),
             (Value::Nat(n), Ty::Nat) => Val::Nat(n.clone()),
@@ -310,7 +310,7 @@ impl<'a> Interpreter<'a> {
                     return Err(Error::Type(format!("{tn} is not an inductive")));
                 };
                 let ctor = ctors.iter().find(|c| &c.name == name).ok_or_else(|| {
-                    Error::Type(format!("inductive {tn} has no constructor {name}"))
+                    return Error::Type(format!("inductive {tn} has no constructor {name}"));
                 })?;
                 if args.len() > ctor.fields.len() {
                     return Err(Error::Arity {
@@ -366,12 +366,12 @@ impl<'a> Interpreter<'a> {
             // A rule polymorphic in a type takes any value for it.
             (v, Ty::Var { .. }) => Self::load_untyped(v, path),
             (v, _) => return Err(mismatch(v)),
-        })
+        });
     }
 
     /// Convert a wire value without a schema (for a type parameter).
     fn load_untyped(v: &Value, path: &InputPath) -> Val {
-        match v {
+        return match v {
             Value::Unknown => Val::Unknown(Some(path.clone())),
             Value::Bool(b) => Val::Bool(*b),
             Value::Nat(n) => Val::Nat(n.clone()),
@@ -401,16 +401,16 @@ impl<'a> Interpreter<'a> {
             Value::Record { ty, fields } => Val::Record {
                 ty: ty.clone(),
                 fields: fields.iter().map(|(k, x)| {
-                    (k.clone(), Self::load_untyped(x, &path.child(PathSeg::Field(k.clone()))))
+                    return (k.clone(), Self::load_untyped(x, &path.child(PathSeg::Field(k.clone()))));
                 }).collect(),
             },
-        }
+        };
     }
 
     /// Evaluate `fn_` on inputs keyed by parameter name. Missing parameters are
     /// unknown.
     pub fn evaluate(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
-        with_stack(|| self.evaluate_here(fn_, inputs))
+        return with_stack(|| self.evaluate_here(fn_, inputs));
     }
 
     fn evaluate_here(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
@@ -435,12 +435,12 @@ impl<'a> Interpreter<'a> {
         } else {
             (most_specific(ctx.needed), most_specific(ctx.next))
         };
-        Ok(Evaluation {
+        return Ok(Evaluation {
             value: v.to_value(),
-            needed,
-            next,
+            needed: needed,
+            next: next,
             consulted: ctx.consulted.into_iter().collect(),
-        })
+        });
     }
 
     /// Evaluate `fn_` on positional, fully known literal arguments (the shape test
@@ -460,14 +460,14 @@ impl<'a> Interpreter<'a> {
             let v = self.eval(a, &Vec::new(), &mut ctx)?;
             inputs.insert(p.name.clone(), v.to_value());
         }
-        self.evaluate(fn_, &inputs)
+        return self.evaluate(fn_, &inputs);
     }
 
     /// Evaluate an expression. Every compound case lives in its own function: nested
     /// rule calls recurse through here, and a single large `match` would make every
     /// level's frame as large as its largest case.
     fn eval(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        match e {
+        return match e {
             Expr::Var { name } => self.var(name, env, ctx),
             Expr::BoolLit { value } => Ok(Val::Bool(*value)),
             Expr::None => Ok(Val::None),
@@ -501,7 +501,7 @@ impl<'a> Interpreter<'a> {
             Expr::Eq { left, right } => self.equal(left, right, env, ctx),
             Expr::App { fn_, args } => self.app(fn_, args, env, ctx),
             _ => self.eval_other(e, env, ctx),
-        }
+        };
     }
 
     #[inline(never)]
@@ -510,12 +510,12 @@ impl<'a> Interpreter<'a> {
         if let Val::Unknown(p) = &v {
             return Ok(ctx.unknown(p));
         }
-        Ok(v)
+        return Ok(v);
     }
 
     #[inline(never)]
     fn ite(&self, condition: &Expr, then_branch: &Expr, else_branch: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        Ok(match self.truth(condition, env, ctx)? {
+        return Ok(match self.truth(condition, env, ctx)? {
             Some(true) => self.eval(then_branch, env, ctx)?,
             Some(false) => self.eval(else_branch, env, ctx)?,
             None => {
@@ -531,7 +531,7 @@ impl<'a> Interpreter<'a> {
                     Val::Unknown(None)
                 }
             },
-        })
+        });
     }
 
     #[inline(never)]
@@ -541,11 +541,11 @@ impl<'a> Interpreter<'a> {
             return Ok(Val::Bool(false));
         }
         let r = self.behind(l, right, env, ctx)?;
-        Ok(match (l, r) {
+        return Ok(match (l, r) {
             (_, Some(false)) => Val::Bool(false),
             (Some(true), Some(true)) => Val::Bool(true),
             _ => Val::Unknown(None),
-        })
+        });
     }
 
     #[inline(never)]
@@ -555,11 +555,11 @@ impl<'a> Interpreter<'a> {
             return Ok(Val::Bool(true));
         }
         let r = self.truth(right, env, ctx)?;
-        Ok(match (l, r) {
+        return Ok(match (l, r) {
             (_, Some(true)) => Val::Bool(true),
             (Some(false), Some(false)) => Val::Bool(false),
             _ => Val::Unknown(None),
-        })
+        });
     }
 
     #[inline(never)]
@@ -569,11 +569,11 @@ impl<'a> Interpreter<'a> {
             return Ok(Val::Bool(true));
         }
         let c = self.behind(p, conclusion, env, ctx)?;
-        Ok(match (p, c) {
+        return Ok(match (p, c) {
             (_, Some(true)) => Val::Bool(true),
             (Some(true), Some(false)) => Val::Bool(false),
             _ => Val::Unknown(None),
-        })
+        });
     }
 
     #[inline(never)]
@@ -583,27 +583,27 @@ impl<'a> Interpreter<'a> {
         let mut unknowns = Vec::new();
         l.unknowns(&mut unknowns);
         r.unknowns(&mut unknowns);
-        if unknowns.is_empty() {
+        return if unknowns.is_empty() {
             Ok(Val::Bool(l == r))
         } else {
             for u in unknowns {
                 ctx.unknown(&u);
             }
             Ok(Val::Unknown(None))
-        }
+        };
     }
 
     #[inline(never)]
     fn app(&self, fn_: &Expr, args: &[Expr], env: &Env, ctx: &mut Ctx) -> Result<Val> {
         let f = self.eval(fn_, env, ctx)?;
         let argv = args.iter().map(|a| self.eval(a, env, ctx)).collect::<Result<_>>()?;
-        self.apply_closure(f, argv, ctx)
+        return self.apply_closure(f, argv, ctx);
     }
 
     /// The remaining cases: literals, data construction, projections.
     #[inline(never)]
     fn eval_other(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
-        Ok(match e {
+        return Ok(match e {
             Expr::NatLit { value } => Val::Nat(value.clone()),
             Expr::IntLit { value } => Val::Int(value.clone()),
             Expr::RatLit { numerator, denominator } => Val::Rat(Rat::new(numerator.clone(), denominator.clone())),
@@ -622,7 +622,7 @@ impl<'a> Interpreter<'a> {
                     Some(v) => v.clone(),
                     None => {
                         return Err(Error::NoField {
-                            ty,
+                            ty: ty,
                             field: field.clone(),
                         })
                     },
@@ -701,22 +701,22 @@ impl<'a> Interpreter<'a> {
                 env: env.clone(),
             },
             _ => unreachable!("handled by eval"),
-        })
+        });
     }
 
     /// Apply a function value: bind its parameters in the environment it captured.
     /// Fewer arguments give a closure over the rest; more apply the result to the
     /// remainder.
     fn apply_closure(&self, f: Val, mut argv: Vec<Val>, ctx: &mut Ctx) -> Result<Val> {
-        match f {
+        return match f {
             Val::Closure { params, body, mut env } => {
                 if argv.len() < params.len() {
                     let n = argv.len();
                     env.extend(params.iter().cloned().zip(argv));
                     return Ok(Val::Closure {
                         params: params[n..].to_vec(),
-                        body,
-                        env,
+                        body: body,
+                        env: env,
                     });
                 }
                 let rest = argv.split_off(params.len());
@@ -736,16 +736,16 @@ impl<'a> Interpreter<'a> {
             },
             Val::Unknown(_) => Ok(Val::Unknown(None)),
             other => Err(Error::Type(format!("applying {other:?} as a function"))),
-        }
+        };
     }
 
     /// Evaluate a proposition to `Some(bool)` or `None` for unknown.
     fn truth(&self, e: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Option<bool>> {
-        match self.eval(e, env, ctx)? {
+        return match self.eval(e, env, ctx)? {
             Val::Bool(b) => Ok(Some(b)),
             Val::Unknown(_) => Ok(None),
             other => Err(Error::Type(format!("expected a proposition, got {other:?}"))),
-        }
+        };
     }
 
     /// Evaluate `e`, which only matters when `condition` holds. While the condition is
@@ -757,7 +757,7 @@ impl<'a> Interpreter<'a> {
         ctx.blocked += 1;
         let r = self.truth(e, env, ctx);
         ctx.blocked -= 1;
-        r
+        return r;
     }
 
     fn unknown_pattern_bindings(pattern: &Pattern, bindings: &mut Env) {
@@ -782,12 +782,12 @@ impl<'a> Interpreter<'a> {
             return Some(vec!["year".into(), "month".into(), "day".into()]);
         }
         let (ty, _) = ctor.rsplit_once('.')?;
-        match &self.index.get(ty)?.ir {
+        return match &self.index.get(ty)?.ir {
             Some(Decl::Structure { fields, .. }) => {
                 Some(fields.iter().map(|f| f.name.clone()).collect())
             },
             _ => None,
-        }
+        };
     }
 
     /// Match the fields of a structure value (or of a structure that is unknown as a
@@ -806,7 +806,7 @@ impl<'a> Interpreter<'a> {
                 unknown_path = path;
             }
         }
-        Ok(Some((bindings, unknown, unknown_path)))
+        return Ok(Some((bindings, unknown, unknown_path)));
     }
 
     /// `None` is a known mismatch. The Boolean records a match that depends on an
@@ -826,7 +826,7 @@ impl<'a> Interpreter<'a> {
                 if let Some(names) = self.structure_fields(name) {
                     if names.len() == fields.len() {
                         let values: Vec<Val> = names.iter().map(|f| {
-                            Val::Unknown(path.as_ref().map(|p| p.child(PathSeg::Field(f.clone()))))
+                            return Val::Unknown(path.as_ref().map(|p| p.child(PathSeg::Field(f.clone()))));
                         }).collect();
                         return self.match_fields(fields, &values);
                     }
@@ -847,7 +847,7 @@ impl<'a> Interpreter<'a> {
                 },
             }
         }
-        match pattern {
+        return match pattern {
             Pattern::Any => Ok(Some((vec![], false, None))),
             Pattern::Alias { .. } => unreachable!("handled above"),
             Pattern::Bind { name } => Ok(Some((vec![(name.clone(), value.clone())], false, None))),
@@ -892,7 +892,7 @@ impl<'a> Interpreter<'a> {
                     Val::Record { ty, fields } => {
                         // the structure's one constructor, fields in order
                         let names = self.structure_fields(expected).ok_or_else(|| {
-                            Error::Type(format!("pattern {expected} against a {ty} record"))
+                            return Error::Type(format!("pattern {expected} against a {ty} record"));
                         })?;
                         let values =
                             names.iter().map(|f| fields.get(f).cloned().unwrap_or(Val::Unknown(None))).collect();
@@ -916,7 +916,7 @@ impl<'a> Interpreter<'a> {
                 }
                 self.match_fields(patterns, &fields)
             },
-        }
+        };
     }
 
     fn cases(&self, targets: &[Expr], arms: &[(Vec<Pattern>, Expr)], env: &Env, ctx: &mut Ctx) -> Result<Val> {
@@ -984,11 +984,11 @@ impl<'a> Interpreter<'a> {
         let Some(first) = possible.first() else {
             return Err(Error::Type("no possible case arm".into()));
         };
-        if !matches!(first, Val::Unknown(_)) && possible.iter().skip(1).all(|value| value == first) {
+        return if !matches!(first, Val::Unknown(_)) && possible.iter().skip(1).all(|value| value == first) {
             Ok(first.clone())
         } else {
             Ok(Val::Unknown(first_unknown))
-        }
+        };
     }
 
     fn compare(
@@ -1001,25 +1001,25 @@ impl<'a> Interpreter<'a> {
     ) -> Result<Val> {
         let l = self.eval(left, env, ctx)?;
         let r = self.eval(right, env, ctx)?;
-        Ok(match (l, r) {
+        return Ok(match (l, r) {
             (Val::Nat(a), Val::Nat(b)) => Val::Bool(pred(a.cmp(&b))),
             (Val::Int(a), Val::Int(b)) => Val::Bool(pred(a.cmp(&b))),
             (Val::Rat(a), Val::Rat(b)) => Val::Bool(pred(a.cmp(&b))),
             (Val::Date(a), Val::Date(b)) => Val::Bool(pred(a.key().cmp(&b.key()))),
             (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
             (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
-        })
+        });
     }
 
     fn arithmetic(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx, op: &str) -> Result<Val> {
         let left = self.eval(left, env, ctx)?;
         let right = self.eval(right, env, ctx)?;
-        Self::arithmetic_values(left, right, op)
+        return Self::arithmetic_values(left, right, op);
     }
 
     #[inline(never)]
     fn arithmetic_values(left: Val, right: Val, op: &str) -> Result<Val> {
-        match (left, right) {
+        return match (left, right) {
             (Val::Nat(a), Val::Nat(b)) => Ok(Val::Nat(match op {
                 "+" => Nat(a.0 + b.0),
                 "-" if a < b => Nat::from(0u64),
@@ -1051,7 +1051,7 @@ impl<'a> Interpreter<'a> {
             })),
             (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Ok(Val::Unknown(None)),
             (a, b) => Err(Error::Type(format!("cannot calculate {a:?} {op} {b:?}"))),
-        }
+        };
     }
 
     fn power(&self, base: &Expr, exponent: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
@@ -1067,13 +1067,13 @@ impl<'a> Interpreter<'a> {
         let Some(exponent) = exponent.to_u32() else {
             return Err(Error::Type(format!("exponent is too large to evaluate: {exponent}")));
         };
-        match base {
+        return match base {
             Val::Nat(base) => Ok(Val::Nat(Nat(num_traits::Pow::pow(base.0, exponent)))),
             Val::Int(base) => Ok(Val::Int(Int(num_traits::Pow::pow(base.0, exponent)))),
             Val::Rat(base) => Ok(Val::Rat(Rat(num_traits::Pow::pow(base.0, exponent)))),
             Val::Unknown(p) => Ok(Val::Unknown(p)),
             other => Err(Error::Type(format!("cannot exponentiate {other:?}"))),
-        }
+        };
     }
 
     fn extreme(&self, left: &Expr, right: &Expr, env: &Env, ctx: &mut Ctx, minimum: bool) -> Result<Val> {
@@ -1099,14 +1099,14 @@ impl<'a> Interpreter<'a> {
             };
         }
 
-        Ok(match (left, right) {
+        return Ok(match (left, right) {
             (Val::Nat(a), Val::Nat(b)) => Val::Nat(choose!(a, b)),
             (Val::Int(a), Val::Int(b)) => Val::Int(choose!(a, b)),
             (Val::Rat(a), Val::Rat(b)) => Val::Rat(choose!(a, b)),
             (Val::Date(a), Val::Date(b)) => Val::Date(choose!(a, b)),
             (Val::Unknown(_), _) | (_, Val::Unknown(_)) => Val::Unknown(None),
             (a, b) => return Err(Error::Type(format!("cannot order {a:?} and {b:?}"))),
-        })
+        });
     }
 
     fn map(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
@@ -1121,7 +1121,7 @@ impl<'a> Interpreter<'a> {
             env2.push((var.to_string(), value));
             out.push(self.eval(body, &env2, ctx)?);
         }
-        Ok(Val::List(out))
+        return Ok(Val::List(out));
     }
 
     fn filter(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
@@ -1141,11 +1141,11 @@ impl<'a> Interpreter<'a> {
                 None => unknown = true,
             }
         }
-        if unknown {
+        return if unknown {
             Ok(Val::Unknown(None))
         } else {
             Ok(Val::List(out))
-        }
+        };
     }
 
     fn fold(
@@ -1169,7 +1169,7 @@ impl<'a> Interpreter<'a> {
             env2.push((binders.1.to_string(), value));
             result = self.eval(body, &env2, ctx)?;
         }
-        Ok(result)
+        return Ok(result);
     }
 
     fn quantify(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx, exists: bool) -> Result<Val> {
@@ -1188,11 +1188,11 @@ impl<'a> Interpreter<'a> {
                 None => unknown = true,
             }
         }
-        Ok(if unknown {
+        return Ok(if unknown {
             Val::Unknown(None)
         } else {
             Val::Bool(!exists)
-        })
+        });
     }
 
     fn call(&self, fn_: &str, args: &[Expr], env: &Env, ctx: &mut Ctx) -> Result<Val> {
@@ -1253,7 +1253,7 @@ impl<'a> Interpreter<'a> {
         if partial {
             ctx.active.pop();
         }
-        r
+        return r;
     }
 
     /// Library operations the interpreter implements natively. Kept out of `call` so
@@ -1261,7 +1261,7 @@ impl<'a> Interpreter<'a> {
     #[inline(never)]
     fn builtin(&self, fn_: &str, argv: Vec<Val>, ctx: &mut Ctx) -> Result<Val> {
         let arity = |n: usize| -> Result<()> {
-            if argv.len() == n {
+            return if argv.len() == n {
                 Ok(())
             } else {
                 Err(Error::Arity {
@@ -1269,9 +1269,9 @@ impl<'a> Interpreter<'a> {
                     expected: n,
                     got: argv.len(),
                 })
-            }
+            };
         };
-        match fn_ {
+        return match fn_ {
             "Horei.notYetElapsedYears" |
             "Horei.withinPeriod" |
             "Horei.Period.endFrom" |
@@ -1420,7 +1420,7 @@ impl<'a> Interpreter<'a> {
                 Ok(match (&argv[0], &argv[1], &argv[2]) {
                     (Val::Nat(m), Val::Bool(negative), Val::Nat(exponent)) => {
                         let exponent_u32 = exponent.to_u32().ok_or_else(|| {
-                            Error::Type(format!("decimal exponent is too large: {exponent}"))
+                            return Error::Type(format!("decimal exponent is too large: {exponent}"));
                         })?;
                         let power = Nat(num_bigint::BigUint::from(10u8).pow(exponent_u32));
                         let numerator = Int(num_bigint::BigInt::from(m.0.clone()));
@@ -1559,13 +1559,13 @@ impl<'a> Interpreter<'a> {
                 }
             },
             _ => Err(Error::UnknownFunction(fn_.into())),
-        }
+        };
     }
 
     /// The inputs a form must collect to evaluate `fn_`, one tree per parameter.
     pub fn form(&self, fn_: &str) -> Result<Vec<FormField>> {
         let (params, _) = self.function(fn_)?;
-        params.iter().map(|p| self.field(&p.name, None, None, &p.ty, &mut Vec::new())).collect()
+        return params.iter().map(|p| self.field(&p.name, None, None, &p.ty, &mut Vec::new())).collect();
     }
 
     /// The fields of constructor `ctor` of `ty` applied to the type arguments `args`
@@ -1580,9 +1580,9 @@ impl<'a> Interpreter<'a> {
                 .iter()
                 .find(|c| c.name == ctor)
                 .ok_or_else(|| Error::Type(format!("inductive {ty} has no constructor {ctor}")))?;
-        ctor.fields.iter().map(|p| {
-            self.field(&p.name, None, None, &p.ty.subst(params, args), &mut Vec::new())
-        }).collect()
+        return ctor.fields.iter().map(|p| {
+            return self.field(&p.name, None, None, &p.ty.subst(params, args), &mut Vec::new());
+        }).collect();
     }
 
     fn field(
@@ -1631,7 +1631,7 @@ impl<'a> Interpreter<'a> {
                                 field: f.name.clone(),
                             };
                             let ty = f.ty.subst(params, args);
-                            self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack)
+                            return self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack);
                         }).collect::<Result<_>>()?;
                         stack.pop();
                         FieldKind::Record {
@@ -1651,13 +1651,13 @@ impl<'a> Interpreter<'a> {
                 }
             },
         };
-        Ok(FormField {
+        return Ok(FormField {
             name: name.to_string(),
             doc: doc.map(str::to_string),
-            kind,
+            kind: kind,
             terms: fact.as_ref().map(|f| self.terms_of(f).to_vec()).unwrap_or_default(),
-            fact,
-        })
+            fact: fact,
+        });
     }
 }
 
@@ -1665,7 +1665,7 @@ impl<'a> Interpreter<'a> {
 /// exactly one and calls no other rule.
 fn sole_input(body: &Expr) -> Option<(String, Vec<String>)> {
     fn chain(e: &Expr) -> Option<(String, Vec<String>)> {
-        match e {
+        return match e {
             Expr::Var { name } => Some((name.clone(), vec![])),
             Expr::Proj { target, field } => {
                 let (v, mut fs) = chain(target)?;
@@ -1673,13 +1673,13 @@ fn sole_input(body: &Expr) -> Option<(String, Vec<String>)> {
                 Some((v, fs))
             },
             _ => None,
-        }
+        };
     }
 
     /// `false` when the body does something other than combine reads of parameters
     /// with connectives and literals.
     fn walk(e: &Expr, out: &mut BTreeSet<(String, Vec<String>)>) -> bool {
-        match e {
+        return match e {
             Expr::Var { .. } | Expr::Proj { .. } => match chain(e) {
                 Some(c) => {
                     out.insert(c);
@@ -1730,14 +1730,14 @@ fn sole_input(body: &Expr) -> Option<(String, Vec<String>)> {
             Expr::Record { .. } |
             Expr::Lam { .. } |
             Expr::App { .. } => false,
-        }
+        };
     }
 
     let mut reads = BTreeSet::new();
     if !walk(body, &mut reads) || reads.len() != 1 {
         return None;
     }
-    reads.into_iter().next().filter(|(_, fs)| !fs.is_empty())
+    return reads.into_iter().next().filter(|(_, fs)| !fs.is_empty());
 }
 
 /// Every term-carrying rule that reads a single input, keyed by that input.
@@ -1785,28 +1785,28 @@ fn leaf_terms(export: &Export, index: &BTreeMap<&str, &DeclExport>) -> BTreeMap<
             });
         }
     }
-    out
+    return out;
 }
 
 fn date_arg(fn_: &str, v: &Val) -> Result<Date> {
-    match v {
+    return match v {
         Val::Date(d) => Ok(*d),
         other => Err(Error::Type(format!("{fn_}: expected a date, got {other:?}"))),
-    }
+    };
 }
 
 fn nat_arg<T: TryFrom<u128>>(fn_: &str, v: &Val) -> Result<T> {
-    match v {
+    return match v {
         Val::Nat(n) => n
             .to_u128()
             .and_then(|n| T::try_from(n).ok())
             .ok_or_else(|| Error::Type(format!("{fn_}: {n} does not fit the date representation"))),
         other => Err(Error::Type(format!("{fn_}: expected a natural number, got {other:?}"))),
-    }
+    };
 }
 
 fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
-    match v {
+    return match v {
         Val::Ctor { ty, name, args } if ty == "Horei.Period" && args.len() == 1 => {
             Ok(match name.as_str() {
                 "days" => Period::Days(nat_arg(fn_, &args[0])?),
@@ -1817,7 +1817,7 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
             })
         },
         other => Err(Error::Type(format!("{fn_}: expected a period, got {other:?}"))),
-    }
+    };
 }
 
 /// The calendar builtins of `Horei.Date` (民法 第百四十条〜第百四十三条).
@@ -1844,7 +1844,7 @@ fn calendar(fn_: &str, argv: &[Val]) -> Result<Val> {
         return Ok(Val::Unknown(None));
     }
     let a = &argv[0];
-    Ok(match fn_ {
+    return Ok(match fn_ {
         "Horei.notYetElapsedYears" => {
             let last = Period::Years(nat_arg(fn_, &argv[1])?).last_day(date_arg(fn_, a)?);
             Val::Bool(date_arg(fn_, &argv[2])?.key() <= last.key())
@@ -1878,7 +1878,7 @@ fn calendar(fn_: &str, argv: &[Val]) -> Result<Val> {
             Val::Date(date_arg(fn_, a)?.roll_forward(&holidays, *weekends))
         },
         _ => return Err(Error::UnknownFunction(fn_.into())),
-    })
+    });
 }
 
 fn is_unknown(v: &Val) -> bool {
@@ -1924,19 +1924,19 @@ pub fn check_vectors(export: &Export) -> Vec<Mismatch> {
             fn_: v.fn_.clone(),
             source: v.source.clone(),
             expected: format!("{expected:?}"),
-            got,
+            got: got,
         });
     }
-    out
+    return out;
 }
 
 /// Enumerate the constructors of an enumeration, for clients that need them
 /// outside a form.
 pub fn enum_ctors(export: &Export, ty: &str) -> Option<Vec<Ctor>> {
-    match &export.decl(ty)?.ir {
+    return match &export.decl(ty)?.ir {
         Some(Decl::Enum { ctors, .. }) => Some(ctors.clone()),
         _ => None,
-    }
+    };
 }
 
 #[cfg(test)]
@@ -1948,12 +1948,12 @@ mod tests {
 
     fn load() -> Export {
         let path = std::env::var("HOREI_CORPUS").unwrap_or_else(|_| {
-            concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/.lake/build/corpus.json").into()
+            return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/.lake/build/corpus.json").into();
         });
         let s = std::fs::read_to_string(&path).unwrap_or_else(|e| {
             panic!("cannot read corpus at {path}: {e}. Run `lake build` in lean/ or set HOREI_CORPUS.")
         });
-        Export::from_json(&s).expect("corpus.json does not match horei-api types")
+        return Export::from_json(&s).expect("corpus.json does not match horei-api types");
     }
 
     /// The made-up statute with amendments and bills (`lean/Fixture`), exported beside
@@ -1966,7 +1966,7 @@ mod tests {
         let s = std::fs::read_to_string(&path).unwrap_or_else(|e| {
             panic!("cannot read {}: {e}. Run `lake build` in lean/.", path.display())
         });
-        Export::from_json(&s).expect("fixture.json does not match horei-api types")
+        return Export::from_json(&s).expect("fixture.json does not match horei-api types");
     }
 
     fn examinee(age: u64, disqualified: bool, trained: Option<bool>) -> Value {
@@ -1974,14 +1974,14 @@ mod tests {
         if let Some(t) = trained {
             fields.push(("講習修了", Value::Bool(t)));
         }
-        rec("«試験法».«受験者»", &fields)
+        return rec("«試験法».«受験者»", &fields);
     }
 
     fn passes(corpus: &Export, x: Value, mark: u64) -> Value {
         let mut inputs = BTreeMap::new();
         inputs.insert("x".to_string(), x);
         inputs.insert("点".to_string(), Value::Nat(mark.into()));
-        Interpreter::new(corpus).evaluate("«試験法».«合格»", &inputs).unwrap().value
+        return Interpreter::new(corpus).evaluate("«試験法».«合格»", &inputs).unwrap().value;
     }
 
     #[test]
@@ -2040,7 +2040,7 @@ mod tests {
         assert_eq!(licence.module, "Fixture.Licence");
         let revision = |c: &Export| {
             let d = c.decl("«試験法».«合格»").unwrap();
-            d.provision.as_ref().unwrap().instrument.revision_id.clone()
+            return d.provision.as_ref().unwrap().instrument.revision_id.clone();
         };
         assert_eq!(revision(&export), "20200401_000000000000000");
         assert_eq!(revision(&y2024), "20240401_FIXTUREA002");
@@ -2115,39 +2115,39 @@ mod tests {
     /// called by other rules).
     fn has_form(d: &DeclExport) -> bool {
         fn askable(ty: &Ty) -> bool {
-            match ty {
+            return match ty {
                 Ty::Var { .. } | Ty::Fn { .. } => false,
                 Ty::Option { elem } | Ty::List { elem } => askable(elem),
                 Ty::Named { args, .. } => args.iter().all(askable),
                 _ => true,
-            }
+            };
         }
 
-        match &d.ir {
+        return match &d.ir {
             Some(Decl::Function { params, .. }) => {
                 d.kind != "helper" && params.iter().all(|p| askable(&p.ty))
             },
             _ => false,
-        }
+        };
     }
 
     fn names(paths: &[InputPath]) -> Vec<String> {
-        paths.iter().map(ToString::to_string).collect()
+        return paths.iter().map(ToString::to_string).collect();
     }
 
     fn rec(ty: &str, fields: &[(&str, Value)]) -> Value {
-        Value::Record {
+        return Value::Record {
             ty: ty.into(),
             fields: fields.iter().map(|(k, v)| (k.to_string(), v.clone())).collect(),
-        }
+        };
     }
 
     fn person(kind: &str) -> Value {
-        rec("«民法».«人»", &[("種別", Value::Ctor {
+        return rec("«民法».«人»", &[("種別", Value::Ctor {
             ty: "«民法».«人の種別»".into(),
             name: kind.into(),
             args: vec![],
-        })])
+        })]);
     }
 
     const REFUSAL: &str = "«銀行法».«登録拒否事由»";
@@ -2186,7 +2186,7 @@ mod tests {
         let ask = |fields: &[(&str, Value)]| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), rec(APPLICANT, fields));
-            interp.evaluate(REFUSAL, &inputs).unwrap()
+            return interp.evaluate(REFUSAL, &inputs).unwrap();
         };
         let corporate = "x.法人としての事実.";
         let individual = "x.個人としての事実.";
@@ -2240,7 +2240,7 @@ mod tests {
             all.extend(fields.iter().cloned());
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), rec("«銀行法».«行為»", &all));
-            interp.evaluate(fn_, &inputs).unwrap()
+            return interp.evaluate(fn_, &inputs).unwrap();
         };
         let r = act(&[]);
         assert_eq!(names(&r.next), ["x.指図の内容のみの伝達である"]);
@@ -2264,10 +2264,10 @@ mod tests {
             let FieldKind::Record { fields, .. } = &f.kind else {
                 panic!("{} is not a record", f.name)
             };
-            find(
+            return find(
                 fields.iter().find(|x| x.name == *head).unwrap_or_else(|| panic!("no field {head} in {}", f.name)),
                 rest,
-            )
+            );
         }
 
         let form = interp.form(REFUSAL).unwrap();
@@ -2318,7 +2318,7 @@ mod tests {
         let evaluate = |x: Value| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), x);
-            interp.evaluate(fee, &inputs).unwrap()
+            return interp.evaluate(fee, &inputs).unwrap();
         };
         let child = rec("«試験法».«受験者»", &[("年齢", Value::Nat(17u64.into())), ("欠格", Value::Unknown)]);
         let result = evaluate(child);
@@ -2340,7 +2340,7 @@ mod tests {
         let interp = Interpreter::new(&export);
         let evaluate = |fn_: &str, inputs: &[(&str, Value)]| {
             let inputs = inputs.iter().map(|(name, value)| (name.to_string(), value.clone())).collect();
-            interp.evaluate(fn_, &inputs).unwrap()
+            return interp.evaluate(fn_, &inputs).unwrap();
         };
         let result = evaluate("«試験法».«大きな額»", &[("x", Value::Nat(2u64.into()))]);
         let expected: Nat = "1844674407370955161800000000000000000000".parse().unwrap();
@@ -2363,12 +2363,12 @@ mod tests {
         let evaluate = |value| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), value);
-            interp.evaluate("«試験法».«支払総額»", &inputs).unwrap()
+            return interp.evaluate("«試験法».«支払総額»", &inputs).unwrap();
         };
         let payment = |name: &str, args| Value::Ctor {
             ty: "«試験法».«支払い»".into(),
             name: name.into(),
-            args,
+            args: args,
         };
         let result = evaluate(payment("分割", vec![Value::Nat(1200u64.into()), Value::Nat(3u64.into())]));
         assert_eq!(result.value, Value::Some(Box::new(Value::Nat(3600u64.into()))));
@@ -2391,11 +2391,11 @@ mod tests {
         let payment = |name: &str, args| Value::Ctor {
             ty: "«試験法».«支払い»".into(),
             name: name.into(),
-            args,
+            args: args,
         };
         let evaluate = |fn_: &str, inputs: &[(&str, Value)]| {
             let inputs = inputs.iter().map(|(name, value)| (name.to_string(), value.clone())).collect();
-            interp.evaluate(fn_, &inputs).unwrap()
+            return interp.evaluate(fn_, &inputs).unwrap();
         };
         let result = evaluate("«試験法».«現金でなければゼロ»", &[("x", payment("分割", vec![]))]);
         assert_eq!(result.value, Value::Nat(0u64.into()));
@@ -2429,7 +2429,7 @@ mod tests {
         let evaluate = |fn_: &str, value| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), value);
-            interp.evaluate(fn_, &inputs).unwrap()
+            return interp.evaluate(fn_, &inputs).unwrap();
         };
         let result = evaluate("«試験法».«階乗»", Value::Nat(6u64.into()));
         assert_eq!(result.value, Value::Nat(720u64.into()));
@@ -2473,7 +2473,7 @@ mod tests {
     #[test]
     fn fixture_citations_resolve_in_its_snapshots() {
         let dir = std::env::var("HOREI_FIXTURE_SNAPSHOTS").unwrap_or_else(|_| {
-            concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/Fixture/snapshots").into()
+            return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/Fixture/snapshots").into();
         });
         const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
 
@@ -2502,7 +2502,7 @@ mod tests {
             if let Some(main) = doc.descendants().find(|d| d.has_tag_name("MainProvision")) {
                 walk(main, None, &mut out);
             }
-            out
+            return out;
         };
         let fixture = load_fixture();
         let mut states = vec![("base".to_string(), fixture.clone())];
@@ -2538,7 +2538,7 @@ mod tests {
         let export = load_fixture();
         let interp = Interpreter::new(&export);
         let deep = |n: u64| {
-            interp.apply("«試験法».«深い再帰»", &[Expr::NatLit { value: Nat::from(n) }])
+            return interp.apply("«試験法».«深い再帰»", &[Expr::NatLit { value: Nat::from(n) }]);
         };
         let n = (MAX_DEPTH - 10) as u64;
         assert_eq!(deep(n).unwrap().value, Value::Nat(Nat::from(n * (n + 1) / 2)));
@@ -2546,7 +2546,7 @@ mod tests {
         let application = |scores: Value| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), rec("«試験法».«申請»", &[("点数", scores)]));
-            interp.evaluate("«試験法».«合格数»", &inputs).unwrap()
+            return interp.evaluate("«試験法».«合格数»", &inputs).unwrap();
         };
         let r = application(Value::Unknown);
         assert_eq!(r.value, Value::Unknown);

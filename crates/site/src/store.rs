@@ -45,7 +45,7 @@ use {
 const KEY: &AsciiSet = &NON_ALPHANUMERIC.remove(b'-').remove(b'.').remove(b'_').remove(b'~');
 
 fn encode(s: &str) -> String {
-    utf8_percent_encode(s, KEY).to_string()
+    return utf8_percent_encode(s, KEY).to_string();
 }
 
 /// An object's version, for conditional writes: GCS's generation (`0` means "does
@@ -72,14 +72,14 @@ impl Store {
         if dir.is_empty() {
             bail!("empty content location");
         }
-        Ok(Store::Dir(PathBuf::from(dir)))
+        return Ok(Store::Dir(PathBuf::from(dir)));
     }
 
     pub fn describe(&self) -> String {
-        match self {
+        return match self {
             Store::Dir(d) => d.display().to_string(),
             Store::Gcs(g) => format!("gs://{}", g.bucket),
-        }
+        };
     }
 
     fn path(dir: &Path, key: &str) -> Result<PathBuf> {
@@ -87,12 +87,12 @@ impl Store {
         if key.is_empty() || rel.components().any(|c| !matches!(c, Component::Normal(_))) {
             bail!("invalid object key {key:?}");
         }
-        Ok(dir.join(rel))
+        return Ok(dir.join(rel));
     }
 
     /// The object and its generation; `None` if it does not exist.
     pub async fn get(&self, key: &str) -> Result<Option<(Vec<u8>, Generation)>> {
-        match self {
+        return match self {
             Store::Dir(d) => {
                 let p = Self::path(d, key)?;
                 match tokio::fs::read(&p).await {
@@ -102,7 +102,7 @@ impl Store {
                 }
             },
             Store::Gcs(g) => g.get(key).await,
-        }
+        };
     }
 
     /// Write an object. With `if_generation`, only if the object is still at that
@@ -115,7 +115,7 @@ impl Store {
         content_type: &str,
         if_generation: Option<Generation>,
     ) -> Result<()> {
-        match self {
+        return match self {
             Store::Dir(d) => {
                 let p = Self::path(d, key)?;
                 if let Some(parent) = p.parent() {
@@ -132,14 +132,14 @@ impl Store {
                     .with_context(|| format!("renaming {} to {}", tmp.display(), p.display()))
             },
             Store::Gcs(g) => g.put(key, bytes, content_type, if_generation).await,
-        }
+        };
     }
 
     /// Fails unless the store exists and can be read (a bucket that does not exist, or
     /// no permission to list it). A missing object is otherwise indistinguishable from
     /// a missing bucket.
     pub async fn check_readable(&self) -> Result<()> {
-        match self {
+        return match self {
             Store::Dir(d) => {
                 if !d.is_dir() {
                     bail!("{} is not a directory", d.display());
@@ -147,12 +147,12 @@ impl Store {
                 Ok(())
             },
             Store::Gcs(g) => g.check_readable().await,
-        }
+        };
     }
 
     /// Keys starting with `prefix`.
     pub async fn list(&self, prefix: &str) -> Result<Vec<String>> {
-        match self {
+        return match self {
             Store::Dir(d) => {
                 let mut out = Vec::new();
                 walk(d, d, &mut out)?;
@@ -161,13 +161,13 @@ impl Store {
                 Ok(out)
             },
             Store::Gcs(g) => g.list(prefix).await,
-        }
+        };
     }
 
     /// Delete an object. Deleting one that is already gone succeeds: the caller wants
     /// it absent.
     pub async fn delete(&self, key: &str) -> Result<()> {
-        match self {
+        return match self {
             Store::Dir(d) => {
                 let p = Self::path(d, key)?;
                 match tokio::fs::remove_file(&p).await {
@@ -177,7 +177,7 @@ impl Store {
                 }
             },
             Store::Gcs(g) => g.delete(key).await,
-        }
+        };
     }
 }
 
@@ -203,7 +203,7 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<String>) -> Result<()> {
             out.push(key);
         }
     }
-    Ok(())
+    return Ok(());
 }
 
 /// A bucket over the GCS JSON API.
@@ -226,10 +226,10 @@ const METADATA_TOKEN: &str =
     "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token";
 
 fn limits() -> htwrap::htreq::Limits {
-    htwrap::htreq::Limits::default()
+    return htwrap::htreq::Limits::default()
         .with_read_header_time(Duration::from_secs(60))
         .with_read_body_time(Duration::from_secs(300))
-        .with_read_body_size(256 << 20)
+        .with_read_body_size(256 << 20);
 }
 
 /// Connect to a URL's host. An IP address is connected to directly: there is
@@ -239,12 +239,12 @@ async fn connect(
     url: &Uri,
 ) -> std::result::Result<htwrap::htreq::Conn<http_body_util::Full<bytes::Bytes>>, htwrap::htreq::Error> {
     let (scheme, host, port) = htwrap::htreq::uri_parts(url)?;
-    match host {
+    return match host {
         htwrap::htreq::Host::Ip(ip) => {
             htwrap::htreq::connect_ips(limits(), ip.into(), htwrap::htreq::default_tls(), scheme, host, port).await
         },
         htwrap::htreq::Host::Name(_) => htwrap::htreq::connect(limits(), url).await,
-    }
+    };
 }
 
 impl Gcs {
@@ -258,12 +258,12 @@ impl Gcs {
             Ok(t) if !t.is_empty() => Auth::Token(t),
             _ => Auth::Metadata(Mutex::new(None)),
         };
-        Gcs {
+        return Gcs {
             bucket: bucket.into(),
             endpoint: endpoint.trim_end_matches('/').into(),
-            auth,
+            auth: auth,
             log: loga::Log::new_root(loga::WARN),
-        }
+        };
     }
 
     async fn token(&self) -> Result<String> {
@@ -293,7 +293,7 @@ impl Gcs {
         let t: Token = serde_json::from_slice(&body).context("metadata server token response")?;
         let until = Instant::now() + Duration::from_secs(t.expires_in.saturating_sub(60));
         *cache.lock().expect("token cache") = Some((t.access_token.clone(), until));
-        Ok(t.access_token)
+        return Ok(t.access_token);
     }
 
     async fn send(
@@ -303,7 +303,7 @@ impl Gcs {
         headers: HeaderMap,
         body: Vec<u8>,
     ) -> std::result::Result<Vec<u8>, htwrap::htreq::Error> {
-        Ok(self.send_full(method, url, headers, body).await?.1)
+        return Ok(self.send_full(method, url, headers, body).await?.1);
     }
 
     /// Send a request; non-2xx statuses are `Error::Status`.
@@ -326,12 +326,12 @@ impl Gcs {
         let body = htwrap::htreq::receive(limits(), rest).await?;
         if !status.is_success() {
             return Err(htwrap::htreq::Error::Status {
-                status,
-                headers,
-                body,
+                status: status,
+                headers: headers,
+                body: body,
             });
         }
-        Ok((headers, body))
+        return Ok((headers, body));
     }
 
     async fn authed(&self) -> Result<HeaderMap> {
@@ -342,18 +342,18 @@ impl Gcs {
                 &format!("Bearer {}", self.token().await?),
             ).context("access token is not a valid header value")?,
         );
-        Ok(h)
+        return Ok(h);
     }
 
     fn object_url(&self, key: &str, query: &str) -> Result<Uri> {
-        format!("{}/storage/v1/b/{}/o/{}{query}", self.endpoint, encode(&self.bucket), encode(key))
+        return format!("{}/storage/v1/b/{}/o/{}{query}", self.endpoint, encode(&self.bucket), encode(key))
             .parse()
-            .with_context(|| format!("object url for {key}"))
+            .with_context(|| format!("object url for {key}"));
     }
 
     async fn get(&self, key: &str) -> Result<Option<(Vec<u8>, Generation)>> {
         let url = self.object_url(key, "?alt=media")?;
-        match self.send_full(Method::GET, &url, self.authed().await?, vec![]).await {
+        return match self.send_full(Method::GET, &url, self.authed().await?, vec![]).await {
             Ok((headers, body)) => {
                 let generation =
                     headers
@@ -367,7 +367,7 @@ impl Gcs {
             },
             Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(None),
             Err(e) => Err(anyhow!("reading gs://{}/{key}: {e}", self.bucket)),
-        }
+        };
     }
 
     async fn put(
@@ -390,7 +390,7 @@ impl Gcs {
         let url: Uri = url.parse().with_context(|| format!("upload url for {key}"))?;
         let mut headers = self.authed().await?;
         headers.insert(http::header::CONTENT_TYPE, HeaderValue::from_str(content_type).context("content type")?);
-        match self.send(Method::POST, &url, headers, bytes).await {
+        return match self.send(Method::POST, &url, headers, bytes).await {
             Ok(_) => Ok(()),
             Err(e) if e.status() == Some(StatusCode::PRECONDITION_FAILED) => Err(
                 anyhow!(
@@ -399,7 +399,7 @@ impl Gcs {
                 ),
             ),
             Err(e) => Err(anyhow!("writing gs://{}/{key}: {e}", self.bucket)),
-        }
+        };
     }
 
     async fn check_readable(&self) -> Result<()> {
@@ -407,11 +407,11 @@ impl Gcs {
             format!("{}/storage/v1/b/{}/o?maxResults=1&fields=items(name)", self.endpoint, encode(&self.bucket))
                 .parse()
                 .context("list url")?;
-        self
+        return self
             .send(Method::GET, &url, self.authed().await?, vec![])
             .await
             .map(|_| ())
-            .map_err(|e| anyhow!("listing gs://{}: {e}", self.bucket))
+            .map_err(|e| anyhow!("listing gs://{}: {e}", self.bucket));
     }
 
     async fn list(&self, prefix: &str) -> Result<Vec<String>> {
@@ -456,15 +456,15 @@ impl Gcs {
             }
         }
         out.sort();
-        Ok(out)
+        return Ok(out);
     }
 
     async fn delete(&self, key: &str) -> Result<()> {
         let url = self.object_url(key, "")?;
-        match self.send(Method::DELETE, &url, self.authed().await?, vec![]).await {
+        return match self.send(Method::DELETE, &url, self.authed().await?, vec![]).await {
             Ok(_) => Ok(()),
             Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(()),
             Err(e) => Err(anyhow!("deleting gs://{}/{key}: {e}", self.bucket)),
-        }
+        };
     }
 }

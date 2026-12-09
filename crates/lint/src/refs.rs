@@ -54,10 +54,10 @@ impl Ref {
         if self.follows.contains("ほか") {
             return false;
         }
-        self.each ||
+        return self.each ||
             ["に掲げる", "に規定する", "に定める", "の規定", "に該当", "のいずれか", "各号", "に基づ", "を準用"]
                 .iter()
-                .any(|m| self.follows.starts_with(m))
+                .any(|m| self.follows.starts_with(m));
     }
 }
 
@@ -70,11 +70,11 @@ struct Here {
 
 fn here(path: &str) -> Here {
     let mut parts = path.split('/');
-    Here {
+    return Here {
         article: parts.next().map(str::to_owned),
         paragraph: parts.next().and_then(|p| p.parse().ok()),
         item: parts.next().and_then(|p| p.parse().ok()),
-    }
+    };
 }
 
 struct Cursor<'a> {
@@ -85,12 +85,12 @@ struct Cursor<'a> {
 impl Cursor<'_> {
     fn eat(&mut self, s: &str) -> bool {
         let pattern: Vec<char> = s.chars().collect();
-        if self.chars[self.i..].starts_with(&pattern) {
+        return if self.chars[self.i..].starts_with(&pattern) {
             self.i += pattern.len();
             true
         } else {
             false
-        }
+        };
     }
 
     fn numeral(&mut self) -> Option<u64> {
@@ -102,7 +102,7 @@ impl Cursor<'_> {
         if n.is_none() {
             self.i = start;
         }
-        n
+        return n;
     }
 
     /// 「第N」 followed by `unit`.
@@ -116,7 +116,7 @@ impl Cursor<'_> {
             }
         }
         self.i = start;
-        None
+        return None;
     }
 
     /// 「第N条(のM)*」 → `N_M…`.
@@ -134,7 +134,7 @@ impl Cursor<'_> {
             self.i = start;
             break;
         }
-        Some(parts.join("_"))
+        return Some(parts.join("_"));
     }
 }
 
@@ -159,12 +159,12 @@ impl Target {
                 }
             }
         }
-        Some(s)
+        return Some(s);
     }
 }
 
 fn is_ideograph(c: char) -> bool {
-    ('\u{4E00}' ..= '\u{9FFF}').contains(&c) || c == '々'
+    return ('\u{4E00}' ..= '\u{9FFF}').contains(&c) || c == '々';
 }
 
 /// All references in `text` (parenthetical contents included).
@@ -180,7 +180,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     while i < chars.len() {
         let mut c = Cursor {
             chars: &chars,
-            i,
+            i: i,
         };
         let start = i;
 
@@ -249,8 +249,8 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
 
         // Continuation of the previous reference: 「第一項及び第二項」.
         let continues = last.as_ref().is_some_and(|(_, l, end)| {
-            !explicit_law && l.as_deref() == law.as_deref() &&
-                chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch))
+            return !explicit_law && l.as_deref() == law.as_deref() &&
+                chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch));
         });
         let base = |t: &mut Target, level: usize| {
             // level 1: inherit the article, 2: and paragraph, 3: and item.
@@ -397,12 +397,12 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 out.push(Ref {
                     text: chars[start .. c.i].iter().collect(),
                     law_id: None,
-                    external,
+                    external: external,
                     path: None,
                     through: None,
                     each: false,
                     follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
-                    start,
+                    start: start,
                 });
                 i = c.i;
                 continue;
@@ -470,16 +470,16 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             text: chars[start .. c.i].iter().collect(),
             law_id: law.clone(),
             external: external.clone(),
-            path,
+            path: path,
             through: through.and_then(|x| x.path()),
-            each,
+            each: each,
             follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
-            start,
+            start: start,
         });
         last = Some((t, law, c.i));
         i = c.i.max(start + 1);
     }
-    out
+    return out;
 }
 
 #[cfg(test)]
@@ -487,18 +487,18 @@ mod tests {
     use super::*;
 
     fn ctx(here: &str) -> Context {
-        Context {
+        return Context {
             law_id: "B".into(),
             here: here.into(),
             articles: ["2", "52_61_2", "52_61_3", "52_61_4", "52_61_5"].iter().map(|s| s.to_string()).collect(),
             titles: vec![("銀行法".into(), "B".into())],
             act: Some("B".into()),
             order: None,
-        }
+        };
     }
 
     fn paths(text: &str, here: &str) -> Vec<(Option<String>, Option<String>, bool)> {
-        refs(text, &ctx(here)).into_iter().map(|r| (r.path, r.through, r.each)).collect()
+        return refs(text, &ctx(here)).into_iter().map(|r| (r.path, r.through, r.each)).collect();
     }
 
     #[test]
