@@ -1029,6 +1029,7 @@ impl<'a> Interpreter<'a> {
         };
     }
 
+    #[inline(never)]
     fn cases(&self, targets: &[Expr], arms: &[(Vec<Pattern>, Expr)], env: &Env, ctx: &mut Ctx) -> Result<Val> {
         let mut target_values: Vec<Option<Val>> = vec![
             None;
@@ -1164,6 +1165,7 @@ impl<'a> Interpreter<'a> {
         };
     }
 
+    #[inline(never)]
     fn power(&self, base: &Expr, exponent: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
         let base = self.eval(base, env, ctx)?;
         let exponent = self.eval(exponent, env, ctx)?;
@@ -1219,6 +1221,7 @@ impl<'a> Interpreter<'a> {
         });
     }
 
+    #[inline(never)]
     fn map(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
         let values = match self.eval(over, env, ctx)? {
             Val::List(values) => values,
@@ -1234,6 +1237,7 @@ impl<'a> Interpreter<'a> {
         return Ok(Val::List(out));
     }
 
+    #[inline(never)]
     fn filter(&self, var: &str, over: &Expr, body: &Expr, env: &Env, ctx: &mut Ctx) -> Result<Val> {
         let values = match self.eval(over, env, ctx)? {
             Val::List(values) => values,
@@ -1258,6 +1262,7 @@ impl<'a> Interpreter<'a> {
         };
     }
 
+    #[inline(never)]
     fn fold(
         &self,
         binders: (&str, &str),
@@ -1305,6 +1310,7 @@ impl<'a> Interpreter<'a> {
         });
     }
 
+    #[inline(never)]
     fn call(&self, fn_: &str, args: &[Expr], env: &Env, ctx: &mut Ctx) -> Result<Val> {
         if fn_ == "Horei.unless'" {
             // rule ∧ ¬ exception: the exception is asked once the rule applies.
