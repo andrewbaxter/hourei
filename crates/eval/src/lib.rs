@@ -705,10 +705,7 @@ use {
     },
 };
 
-#[cfg(not(target_arch = "wasm32"))]
 const MAX_DEPTH: usize = 20_000;
-#[cfg(target_arch = "wasm32")]
-const MAX_DEPTH: usize = 1_000;
 const UNLESS: &str = "Horei.unless'";
 
 struct Cases<'e> {
