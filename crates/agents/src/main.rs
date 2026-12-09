@@ -151,11 +151,17 @@ fn add_import(file: &Path, line: &str) -> Result<()> {
 }
 
 //# genemichaels-norm-skip
+/// Encoding agents for the Horei corpus.
 #[derive(Aargvark)]
 struct Args {
+    /// corpus.json written by `#export_corpus` (`lake build` in the Lake project).
+    /// [env: HOREI_CORPUS] [default: lean/.lake/build/corpus.json]
     corpus: Option<PathBuf>,
+    /// Directory of e-Gov XML snapshots. [default: snapshots]
     snapshots: Option<PathBuf>,
+    /// The Lake project. [default: lean]
     lean: Option<PathBuf>,
+    /// Where state, transcripts and the guide live. [default: agents]
     agents: Option<PathBuf>,
     cmd: Cmd,
 }
@@ -304,18 +310,28 @@ enum Cmd {
     },
     /// Report IR capability failures and recorded capability-blocked tasks.
     Capabilities {
+        /// Emit the complete report as JSON instead of human-readable text.
         json: Option<()>,
     },
     /// Encode one article: prompt, build, feed back errors, record.
     Run {
         law: String,
         article: String,
+        /// Attempts per model before escalating to the next one in the ladder. [default: 3]
         attempts: Option<usize>,
+        /// Comma-separated ladder, cheapest first. [env: HOREI_MODELS] [default:
+        /// claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5]
         model: Option<String>,
+        /// Model for the back-translation review; defaults to the last in the ladder.
+        /// [env: HOREI_REVIEW_MODEL]
         review_model: Option<String>,
+        /// [env: ANTHROPIC_API_KEY]
         api_key: Option<String>,
+        /// [env: ANTHROPIC_BASE_URL] [default: https://api.anthropic.com]
         base_url: Option<String>,
+        /// Skip the back-translation review pass.
         no_review: Option<()>,
+        /// Use this file as the model's answer instead of calling the API.
         fake_response: Option<PathBuf>,
     },
     /// Encode every article of a law that still has unencoded elements, largest first.
@@ -325,14 +341,26 @@ enum Cmd {
         article: Option<String>,
         limit: Option<usize>,
         retry_failed: Option<()>,
+        /// Retry capability-blocked tasks after the required IR support lands.
         retry_blocked: Option<()>,
+        /// Parallel workers, each with its own copy of the Lake tree under agents/work/.
+        /// [default: 1]
         workers: Option<usize>,
+        /// Attempts per model before escalating to the next one in the ladder. [default: 3]
         attempts: Option<usize>,
+        /// Comma-separated ladder, cheapest first. [env: HOREI_MODELS] [default:
+        /// claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5]
         model: Option<String>,
+        /// Model for the back-translation review; defaults to the last in the ladder.
+        /// [env: HOREI_REVIEW_MODEL]
         review_model: Option<String>,
+        /// [env: ANTHROPIC_API_KEY]
         api_key: Option<String>,
+        /// [env: ANTHROPIC_BASE_URL] [default: https://api.anthropic.com]
         base_url: Option<String>,
+        /// Skip the back-translation review pass.
         no_review: Option<()>,
+        /// Canned answer for every task (exercises workers and integration without a key).
         fake_response: Option<PathBuf>,
     },
     /// Print the prompt that `run` would send for an article.
