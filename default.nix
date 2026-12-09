@@ -73,7 +73,7 @@ let
     // {
       pname = "horei-site";
       cargoArtifacts = deps;
-      cargoExtraArgs = "-p horei-site";
+      cargoExtraArgs = "-p horei-site-cli";
       doCheck = false;
     }
   );
