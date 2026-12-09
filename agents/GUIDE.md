@@ -127,6 +127,11 @@ Rules:
   `status "delegated"` when another instrument defines it (「内閣府令で定める」
   「政令で定める」). Both stay plain-data inputs of the appropriate type with a
   docstring saying which instrument will refine them. Never resolve them yourself.
+  All attributes of a declaration go in **one** `@[…]`, comma-separated, and
+  `status` belongs to `term` (no comma before it):
+  `@[provision "52_61_6/3", term "遅滞なく" en "without delay" status "open"]`.
+  Two `@[…]` blocks on one declaration, `, status "open"` and a bare `"open"`
+  do not parse.
 - **A term nothing encoded decides is a definition over one input.** For a
   delegated term, write the cited definition that reads the input and nothing
   else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
@@ -147,6 +152,15 @@ Rules:
   how the text is organised; a 項 that lists alternatives becomes a disjunction
   of the item definitions. Keep the docstring of each definition a faithful
   paraphrase of the provision, in Japanese.
+- **Purpose clauses** (「この法律は、…を目的とする。」) decide nothing. Encode the
+  purpose as one open term over one input, with the docstring quoting the
+  whole clause, so later provisions that refer to the purpose (「この法律の目的に
+  照らし」) can use it; do not split it into separate aims or conditions:
+  ```lean
+  /-- 第一条第一項: この法律は、…もつて国民経済の健全な発展に資することを目的とする。 -/
+  @[provision "1/1", term "この法律の目的" en "purpose of this Act" status "open"]
+  def «この法律の目的に適う» (x : «目的に照らした判断») : Prop := x.«この法律の目的に適う»
+  ```
 - **Scope.** Encode the whole assigned article: substantive conditions, amounts,
   procedural duties (including duties of authorities), and penalties, using the
   vocabulary in **Dates, periods, duties and sanctions**. Do not
@@ -213,12 +227,24 @@ day, months and years run by the calendar, and a period ends the day before the
 Who owes it, to whom and what act it requires are in the citation, `@[term]`
 and docstring. Deadlines:
 
-- `Deadline.within event p` — 「…の日から三十日以内に」 (`.days 30`);
-  `.onOrBefore date` for a fixed last day.
+- `Deadline.within event p` — 「…の日から三十日以内に」 (`.days 30`): performed
+  on or after the event and by the period's last day; an act before the event
+  does not perform the duty. `Deadline.withinRolled event p holidays` when the
+  last day moves off holidays. `.between first last` for other windows,
+  `.onOrBefore date` for a fixed last day with no earliest day (「…までに」).
 - `.inAdvanceOf event` — 「あらかじめ」.
 - `.withoutDelay` 「遅滞なく」, `.promptly` 「速やかに」, `.immediately` 「直ちに」 —
   open-textured: whether they were met is a `Bool` input with a docstring
   saying so, never computed.
+- `.continuing` — a standing duty with no time limit, owed throughout the
+  situation the text names (「この法律の運用に当たつては、…配慮しなければならない」).
+  Do not invent a deadline the text does not state.
+
+A duty to endeavour (「…するよう努めなければならない」「努めるものとする」) is a
+duty like any other, with the deadline the text gives (「一月以内に…するよう努める」
+is `Deadline.within received (.months 1)`); its docstring says it is a duty to
+endeavour. What it requires (「配慮」「努力」) is open-textured: whether it was
+met is a `Bool` input.
 
 Whether a duty was met is a separate cited `Prop`, typically
 `∀ d ∈ («届出義務» x).toList, ∃ f ∈ x.«届出日».toList, d.metBy f x.«遅滞なく届け出た» = true`.
@@ -318,6 +344,40 @@ end_amendment
 
 `lean/Fixture` is a made-up statute with two amendments and three bills, kept
 as a working example and as the test of this machinery.
+
+## Mechanical checks
+
+After a clean build, the module is checked against the parsed statute and the
+rest of the corpus (`horei-agents lint <lawId> [article]` runs the same checks
+and shows the parse). Each finding is reported as a build problem:
+
+- `coverage` — every paragraph of the article, and every item of a paragraph
+  whose rule turns on its items (「次の各号のいずれかに該当する」「当該各号に定める」),
+  is cited by some declaration.
+- `reference` — where the text relies on another provision (「第二条第二十一項各号に掲げる行為」,
+  「前項の規定により」, 「前項各号のいずれかに該当する」) and that provision is
+  encoded, a declaration citing this element uses its definitions.
+- `subject` — a duty whose subject is a defined term (「電子決済等代行業者は、…」)
+  depends on that term's definition, so it binds only such a person.
+- `party` — a person the text names by a defined term as counterparty,
+  addressee or the one affected (「電子決済等代行業者と」「…に対し」) is checked
+  with that definition by some declaration citing the provision.
+- `obligors` — a duty on several persons (「銀行及び電子決済等代行業者は」) is a
+  duty for each.
+- `duty-form` — a 「…しなければならない」 provision has a cited definition
+  returning `Option Deadline`.
+- `holiday` — a filing with an authority within a number of days rolls its
+  last day off the authority's holidays (`Date.rollForward`).
+- `field-is-defined`, `duplicate-field`, `duplicate-definition` — a field
+  does not ask for what an existing definition decides or a plain fact an
+  existing structure already asks; a definition does not repeat another.
+- `constant` — a `Prop` does not ignore its inputs or stand as a bare
+  `True`/`False` when the text limits when it applies.
+
+The checks follow the drafting conventions and can be wrong for an unusual
+text. When one is, do not bend the encoding: add a line to the module,
+`-- lint: allow <check> <provision> <why this text is different>`, which
+silences that finding and tells reviewers why.
 
 ## Capability blocks
 

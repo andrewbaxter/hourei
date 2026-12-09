@@ -647,6 +647,7 @@ dependencies = [
  "clap",
  "horei-api",
  "horei-eval",
+ "horei-lint",
  "horei-site",
  "http",
  "htwrap",
@@ -680,6 +681,17 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "horei-lint"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "horei-api",
+ "horei-site",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

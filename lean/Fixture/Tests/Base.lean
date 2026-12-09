@@ -194,6 +194,7 @@ theorem «合格者は受験資格を有する» (x : «受験者») («点» : 
 #vector «期限内» ⟨2026, 3, 2⟩ (.onOrBefore ⟨2026, 3, 1⟩)
 #vector «期限内» ⟨2026, 3, 1⟩ (.onOrBefore ⟨2026, 3, 1⟩)
 #vector «期限内» ⟨2026, 3, 1⟩ .withoutDelay
+#vector «期限内» ⟨2026, 3, 1⟩ .continuing
 #vector «免許法».«免許を受けられる» { «受験者» := «三十歳», «点» := 65, «手数料納付» := true }
 
 /-! Provision 11. -/

@@ -138,6 +138,10 @@ enum Cmd {
     },
     /// Print the prompt that `run` would send for an article.
     Prompt { law: String, article: String },
+    /// Check the encodings of a law against its parsed text and the corpus,
+    /// and report how much of the text the parser understands. With an
+    /// article (or any citation path), also print the parse of its elements.
+    Lint { law: String, article: Option<String> },
     /// Show recorded tasks and token totals.
     Status,
 }
@@ -529,7 +533,15 @@ fn lake_build(tree: &Path, p: &Placement) -> Result<String> {
 /// After a clean build: the interpreter must agree with Lean on every vector,
 /// every new declaration must have IR, and every citation of the law must
 /// name an element of its snapshot.
-fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str) -> Result<String> {
+/// Checks after a clean build: IR, citations, vectors and, with `lint`, the
+/// mechanical checks against the statute's structure and the corpus.
+fn post_checks(
+    tree: &Path,
+    p: &Placement,
+    snapshots: &Path,
+    law_id: &str,
+    lint: bool,
+) -> Result<String> {
     let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json"))
         .context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
@@ -544,7 +556,7 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str) -> Re
             problems.push(format!("`{}` does not compile to the IR: {e}", d.name));
         }
     }
-    let (_, snapshot, unknown) = horei_site::law_tree(snapshots, &export, law_id)?;
+    let (law, snapshot, unknown) = horei_site::law_tree(snapshots, &export, law_id)?;
     for path in unknown {
         problems.push(format!(
             "citation `@[provision \"{path}\"]` matches no element of {} (use a path shown in the task)",
@@ -557,7 +569,21 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str) -> Re
             m.source, m.expected, m.got
         ));
     }
+    if lint && problems.is_empty() {
+        let source = std::fs::read_to_string(tree.join(&p.module_rel)).unwrap_or_default();
+        let index = horei_lint::LawIndex::new(&law, &export);
+        for f in horei_lint::check(&export, &index, &module, &source).findings {
+            problems.push(lint_problem(&f));
+        }
+    }
     Ok(problems.join("\n"))
+}
+
+fn lint_problem(f: &horei_lint::Finding) -> String {
+    format!(
+        "[{}] {} (if this is wrong for this text, add the line `-- lint: allow {} {} <why>` to the module)",
+        f.check, f.message, f.check, f.provision
+    )
 }
 
 fn capability_kind(diagnostic: &str) -> Option<&'static str> {
@@ -586,6 +612,14 @@ fn capability_kind(diagnostic: &str) -> Option<&'static str> {
 }
 
 fn runtime_capability_block(problems: &str) -> Option<String> {
+    // A forbidden shortcut is the model's error even when its IR diagnostic
+    // looks like a missing capability (`sorry` elaborates to `sorryAx`).
+    if ["sorry", "native_decide", "axiom", "unsafe"]
+        .iter()
+        .any(|word| problems.contains(word))
+    {
+        return None;
+    }
     problems
         .lines()
         .find(|line| line.contains("IR") && capability_kind(line).is_some())
@@ -735,6 +769,35 @@ fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(
     Ok((json!([cached_block(guide), cached_block(&law_block)]), user))
 }
 
+const SKELETON_NOTE: &str = "The parser built this skeleton of the module from the article's sentence structure. Start from it:\n\
+- Keep its declarations, names, citations, types and how each body combines its parts; they follow the drafting conventions and the checks in the guide.\n\
+- Fill in every `sorry` marked `LEAF` (each says which words it stands for), adding the plain facts the leaves need to the facts structure, and calling the encoded definitions the comments point to where the words rely on them.\n\
+- Replace every `term \"?\"` with the statutory term (or drop the `term` where there is none), every `en \"?\"` with an English gloss, and the SUMMARY line.\n\
+- Lines marked `AMBIGUOUS` are readings the parser could not settle: decide them from the text.\n\
+- Where the skeleton misreads the text, correct it, and say in the module header what you changed and why.";
+
+/// The parser's skeleton of an article's module.
+fn skeleton_for(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<horei_lint::skeleton::Skeleton> {
+    let (law, _, _) = horei_site::law_tree(snapshots, &c.export, &c.law_id)?;
+    let index = horei_lint::LawIndex::new(&law, &c.export);
+    horei_lint::skeleton::skeleton(
+        &index,
+        &c.export,
+        article,
+        &format!("Law.L{}.{module}", c.law_id),
+        &c.namespace(),
+        &c.instrument_line(),
+        &law.title,
+    )
+    .with_context(|| format!("no article {article} in {}", c.law_id))
+}
+
+/// The skeleton as a prompt section (the writer rewrites the whole module).
+fn skeleton_section(snapshots: &Path, c: &Corpus, article: &str, module: &str) -> Result<String> {
+    let text = skeleton_for(snapshots, c, article, module)?.text();
+    Ok(format!("## Skeleton\n\n{SKELETON_NOTE}\n\n```lean\n{text}```\n"))
+}
+
 struct RunCtx<'a> {
     cli: &'a Cli,
     shared: &'a Shared,
@@ -818,7 +881,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
             eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
             let diags = lake_build(&ctx.tree, &p)?;
             let problems = if diags.is_empty() {
-                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law)?
+                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law, true)?
             } else {
                 diags
             };
@@ -851,7 +914,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
         eprintln!("[{law} {article}] integrating into {}", main.display());
         let diags = lake_build(main, &p)?;
         let problems = if diags.is_empty() {
-            post_checks(main, &p, &ctx.cli.snapshots, law)?
+            post_checks(main, &p, &ctx.cli.snapshots, law, true)?
         } else {
             diags
         };
@@ -1048,6 +1111,7 @@ fn main() -> Result<()> {
                 print_capability_report(&report);
             }
         }
+        Cmd::Lint { law, article } => lint(&cli, law, article.as_deref())?,
         Cmd::Prompt { law, article } => {
             let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
             let guide =
@@ -1239,6 +1303,7 @@ mod tests {
             "error: unknown identifier «税額»",
             "`«税額»` does not compile to the IR: projection of non-structure Bad",
             "interpreter disagrees with Lean on #vector",
+            "warning: Art3.lean:13:4: declaration uses `sorry`\nerror: Art3.lean:13:4: `«額»` does not compile to the IR, so it cannot be evaluated outside Lean: call to unannotated, non-builtin constant sorryAx",
         ] {
             assert_eq!(runtime_capability_block(problems), None);
         }
@@ -1300,4 +1365,100 @@ mod tests {
         assert!(should_run(Some(&task), false, true));
         assert!(should_run(None, false, false));
     }
+}
+
+fn lint(cli: &Cli, law_id: &str, article: Option<&str>) -> Result<()> {
+    let export = Export::from_json(
+        &std::fs::read_to_string(&cli.corpus)
+            .with_context(|| format!("reading {}", cli.corpus.display()))?,
+    )
+    .with_context(|| format!("reading {}", cli.corpus.display()))?;
+    let (law, _, _) = horei_site::law_tree(&cli.snapshots, &export, law_id)?;
+    let index = horei_lint::LawIndex::new(&law, &export);
+    if let Some(root) = article {
+        for path in index.nodes.keys() {
+            if path == root || path.starts_with(&format!("{root}/")) || path.starts_with(&format!("{root}_")) {
+                println!("{}", serde_json::to_string_pretty(&horei_lint::explain(&index, path))?);
+            }
+        }
+    }
+    if let Some(a) = article.filter(|a| index.nodes.get(*a).is_some_and(|n| n.tag == "Article")) {
+        let corpus = Corpus::load(&cli.corpus, &cli.snapshots, law_id)?;
+        println!("{}", skeleton_section(&cli.snapshots, &corpus, a, &module_name(a))?);
+    }
+    let c = horei_lint::coverage(&index, article);
+    let pct = |a: usize, b: usize| if b == 0 { 100.0 } else { 100.0 * a as f64 / b as f64 };
+    println!(
+        "Parser coverage of {}{}: {} elements, {} sentences",
+        law.title,
+        article.map(|a| format!(" {a}")).unwrap_or_default(),
+        c.elements,
+        c.sentences
+    );
+    println!(
+        "  modality recognised  {}/{} ({:.0}%)",
+        c.with_modality,
+        c.sentences,
+        pct(c.with_modality, c.sentences)
+    );
+    println!(
+        "  clauses classified   {}/{} ({:.0}%)",
+        c.segments - c.other_segments,
+        c.segments,
+        pct(c.segments - c.other_segments, c.segments)
+    );
+    println!(
+        "  references resolved  {}/{} ({:.0}%)",
+        c.resolved,
+        c.references,
+        pct(c.resolved, c.references)
+    );
+    println!("  ambiguities flagged  {}", c.ambiguities);
+    if !c.unknown_endings.is_empty() {
+        println!("  unrecognised endings: {}", c.unknown_endings.iter().map(|(e, n)| format!("…{e} ×{n}")).collect::<Vec<_>>().join(", "));
+    }
+    for e in &c.unresolved_examples {
+        println!("  unresolved: {e}");
+    }
+    let modules: std::collections::BTreeSet<String> = export
+        .decls
+        .iter()
+        .filter(|d| {
+            d.provision.as_ref().is_some_and(|p| {
+                p.instrument.law_id == law_id
+                    && article.is_none_or(|a| {
+                        let path = p.path();
+                        path == a || path.starts_with(&format!("{a}/")) || path.starts_with(&format!("{a}_"))
+                    })
+            })
+        })
+        .map(|d| d.module.clone())
+        .collect();
+    let mut modules = modules;
+    if let Some(a) = article {
+        // The article's own module, even when it declares nothing.
+        let own = format!("Law.L{law_id}.{}", module_name(a));
+        if cli.lean.join(own.replace('.', "/")).with_extension("lean").exists() {
+            modules.insert(own);
+        }
+    }
+    let mut total = 0;
+    for module in modules {
+        let file = cli.lean.join(module.replace('.', "/")).with_extension("lean");
+        let source = std::fs::read_to_string(&file).unwrap_or_default();
+        let outcome = horei_lint::check(&export, &index, &module, &source);
+        if outcome.findings.is_empty() && outcome.allowed.is_empty() {
+            continue;
+        }
+        println!("\n{module}");
+        for f in &outcome.findings {
+            println!("  [{}] {}", f.check, f.message);
+        }
+        for (f, why) in &outcome.allowed {
+            println!("  allowed [{}] {}: {why}", f.check, f.provision);
+        }
+        total += outcome.findings.len();
+    }
+    println!("\n{total} finding(s)");
+    Ok(())
 }

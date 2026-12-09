@@ -768,6 +768,12 @@ partial def compileExpr (e : Lean.Expr) : MetaM Expr := do
         ``Empty.elim, _ | ``Empty.rec, _ | ``Empty.casesOn, _ =>
         -- a branch Lean proves impossible (`absurd h h'`, `nomatch`)
         pure (.call unreachable [])
+      | ``Nat.zero, #[] => pure (natExpr 0)
+      | ``Nat.succ, #[n] =>
+        -- `default : Nat` and other reduced values reach here as constructors
+        match ← compileExpr n with
+        | .natLit k => pure (natExpr (k.toNat! + 1))
+        | n => pure (.ctor (``Nat).toString "succ" [n])
       | ``Bool.true, #[] => pure (.boolLit true)
       | ``Bool.false, #[] => pure (.boolLit false)
       | ``True, #[] => pure (.boolLit true)

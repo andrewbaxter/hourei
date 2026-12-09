@@ -1,0 +1,13 @@
+[package]
+name = "horei-lint"
+description = "Parses statute sentences (references, frames, coordination) and checks encodings against them and against the corpus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horei-api = { path = "../api" }
+horei-site = { path = "../site" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
