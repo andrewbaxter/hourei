@@ -546,46 +546,7 @@ impl<'a> LawIndex<'a> {
     }
 
     pub fn new(file: &'a LawFile, export: &Export) -> Self {
-        fn walk<'a>(n: &'a Node, nodes: &mut BTreeMap<String, &'a Node>, articles: &mut Vec<String>) {
-            if let Some(p) = &n.path {
-                nodes.insert(p.clone(), n);
-                if n.tag == "Article" {
-                    articles.push(p.clone());
-                }
-            }
-            for c in &n.children {
-                walk(c, nodes, articles);
-            }
-        }
-
-        let mut nodes = BTreeMap::new();
-        let mut articles = Vec::new();
-        walk(&file.root, &mut nodes, &mut articles);
-        let mut titles: Vec<(String, String)> =
-            export.instruments.iter().map(|i| (i.title.clone(), i.law_id.clone())).collect();
-        titles.push((file.title.clone(), file.law_id.clone()));
-        titles.sort();
-        titles.dedup();
-        let find = |t: &str| titles.iter().find(|(x, _)| x == t).map(|(_, id)| id.clone());
-        let (act, order) = if let Some(stem) = file.title.strip_suffix("施行令") {
-            (find(stem), None)
-        } else if let Some(stem) = file.title.strip_suffix("施行規則") {
-            (find(stem), find(&format!("{stem}施行令")))
-        } else {
-            (None, None)
-        };
-        return LawIndex {
-            law_id: file.law_id.clone(),
-            nodes: nodes,
-            base: Context {
-                law_id: file.law_id.clone(),
-                here: String::new(),
-                articles: articles,
-                titles: titles,
-                act: act,
-                order: order,
-            },
-        };
+        return Self::with_titles(file, export, &[]);
     }
 
     pub fn references(&self, path: &str) -> Vec<Ref> {
@@ -620,6 +581,50 @@ impl<'a> LawIndex<'a> {
             .into_iter()
             .filter(|r| !skipped.iter().any(|(a, b)| *a < r.start && r.start < *b))
             .collect();
+    }
+
+    pub fn with_titles(file: &'a LawFile, export: &Export, known: &[(String, String)]) -> Self {
+        fn walk<'a>(n: &'a Node, nodes: &mut BTreeMap<String, &'a Node>, articles: &mut Vec<String>) {
+            if let Some(p) = &n.path {
+                nodes.insert(p.clone(), n);
+                if n.tag == "Article" {
+                    articles.push(p.clone());
+                }
+            }
+            for c in &n.children {
+                walk(c, nodes, articles);
+            }
+        }
+
+        let mut nodes = BTreeMap::new();
+        let mut articles = Vec::new();
+        walk(&file.root, &mut nodes, &mut articles);
+        let mut titles: Vec<(String, String)> =
+            export.instruments.iter().map(|i| (i.title.clone(), i.law_id.clone())).collect();
+        titles.push((file.title.clone(), file.law_id.clone()));
+        titles.extend(known.iter().cloned());
+        titles.sort();
+        titles.dedup();
+        let find = |t: &str| titles.iter().find(|(x, _)| x == t).map(|(_, id)| id.clone());
+        let (act, order) = if let Some(stem) = file.title.strip_suffix("施行令") {
+            (find(stem), None)
+        } else if let Some(stem) = file.title.strip_suffix("施行規則") {
+            (find(stem), find(&format!("{stem}施行令")))
+        } else {
+            (None, None)
+        };
+        return LawIndex {
+            law_id: file.law_id.clone(),
+            nodes: nodes,
+            base: Context {
+                law_id: file.law_id.clone(),
+                here: String::new(),
+                articles: articles,
+                titles: titles,
+                act: act,
+                order: order,
+            },
+        };
     }
 }
 

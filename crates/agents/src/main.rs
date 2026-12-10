@@ -66,6 +66,35 @@ mod tests {
     }
 
     #[test]
+    fn schedule_waits_for_earlier_groups() {
+        let row = |a: &str, group: usize, needs: &[usize]| PlanRow {
+            group: group,
+            needs: needs.iter().copied().collect(),
+            none: 1,
+            title: String::new(),
+            total: 1,
+            unit: Unit {
+                law_id: "L".into(),
+                article: a.into(),
+            },
+            waits: vec![],
+        };
+        let s = Arc::new(Schedule::new(vec![row("2", 0, &[]), row("5", 1, &[0]), row("9", 2, &[])]));
+        let first = s.take().unwrap();
+        assert_eq!(first.unit.article, "2");
+        assert_eq!(s.take().unwrap().unit.article, "9");
+        let waiter = {
+            let s = s.clone();
+            std::thread::spawn(move || s.take().map(|r| r.unit.article))
+        };
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        assert!(!waiter.is_finished());
+        s.finish(&first);
+        assert_eq!(waiter.join().unwrap().as_deref(), Some("5"));
+        assert!(s.take().is_none());
+    }
+
+    #[test]
     fn unsupported_ir_is_a_capability_block() {
         let problems = "error: Law/L1/Art1.lean:4:2: `«税額»` does not compile to the IR: unsupported type String";
         assert_eq!(
@@ -96,6 +125,7 @@ use {
         tokens,
     },
     horei_api::Export,
+    horei_lint::order::Unit,
     serde::{
         Deserialize,
         Serialize,
@@ -105,7 +135,10 @@ use {
         json,
     },
     std::{
-        collections::BTreeMap,
+        collections::{
+            BTreeMap,
+            BTreeSet,
+        },
         path::{
             Path,
             PathBuf,
@@ -291,7 +324,7 @@ struct Cli {
 #[vark(break_help)]
 enum Cmd {
     Plan {
-        law: String,
+        law: Vec<NotFlag>,
         article: Option<String>,
     },
     Capabilities {
@@ -319,7 +352,7 @@ enum Cmd {
         fake_response: Option<PathBuf>,
     },
     Queue {
-        law: String,
+        law: Vec<NotFlag>,
         article: Option<String>,
         limit: Option<usize>,
         retry_failed: Option<()>,
@@ -372,16 +405,6 @@ impl Corpus {
         let mut text = String::new();
         Self::render(node, 0, &mut text);
         return Ok(text);
-    }
-
-    fn count(n: &Value, status: &str) -> usize {
-        let me = usize::from(n.get("status").and_then(|s| s.as_str()) == Some(status));
-        return me +
-            n
-                .get("children")
-                .and_then(|c| c.as_array())
-                .map(|cs| cs.iter().map(|c| Self::count(c, status)).sum())
-                .unwrap_or(0);
     }
 
     fn find<'a>(n: &'a Value, path: &str) -> Option<&'a Value> {
@@ -574,11 +597,35 @@ fn main() -> Result<()> {
     };
     match &args.cmd {
         Cmd::Plan { law, article } => {
-            let c = Corpus::load(&cli.corpus, &cli.snapshots, law)?;
-            let rows = plan(&c, article);
-            println!("{} articles with unencoded elements in {}", rows.len(), c.law["title"].as_str().unwrap_or(""));
-            for (none, total, path, title) in rows {
-                println!("{none:>4}/{total:<4} {path:<14} {title}");
+            let p = plan(&cli, law, article)?;
+            println!("{} articles with unencoded elements", p.rows.len());
+            for (i, r) in p.rows.iter().enumerate() {
+                let cycle = if p.rows.iter().filter(|o| o.group == r.group).count() > 1 {
+                    format!(" (cycle {})", r.group)
+                } else {
+                    String::new()
+                };
+                let waits =
+                    r
+                        .waits
+                        .iter()
+                        .map(|w| format!("{} {}", p.titles.get(&w.law_id).unwrap_or(&w.law_id), w.article))
+                        .collect::<Vec<_>>()
+                        .join(", ");
+                println!(
+                    "{:>4} {:>4}/{:<4} {} {} {}{cycle}{}",
+                    i + 1,
+                    r.none,
+                    r.total,
+                    p.titles.get(&r.unit.law_id).unwrap_or(&r.unit.law_id),
+                    r.unit.article,
+                    r.title,
+                    if waits.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" ← {waits}")
+                    }
+                );
             }
         },
         Cmd::Capabilities { json } => {
@@ -809,29 +856,38 @@ fn main() -> Result<()> {
         } => {
             let models = model_opts(attempts, model, review_model, api_key, base_url, no_review)?;
             let fake_response = &fake_response.clone().map(|p| nonempty_path("--fake-response", p)).transpose()?;
-            let c = Arc::new(Corpus::load(&cli.corpus, &cli.snapshots, law)?);
             let state = load_state(&cli.agents);
-            let todo: Vec<String> = plan(&c, article).into_iter().map(|(_, _, path, _)| path).filter(|path| {
+            let todo: Vec<PlanRow> = plan(&cli, law, article)?.rows.into_iter().filter(|r| {
                 return should_run(
-                    state.tasks.iter().find(|t| &t.law_id == law && &t.article == path),
+                    state.tasks.iter().find(|t| t.law_id == r.unit.law_id && t.article == r.unit.article),
                     retry_failed.is_some(),
                     retry_blocked.is_some(),
                 );
             }).take(limit.unwrap_or(usize::MAX)).collect();
+            let mut corpora: BTreeMap<String, Arc<Corpus>> = BTreeMap::new();
+            for r in &todo {
+                if !corpora.contains_key(&r.unit.law_id) {
+                    corpora.insert(
+                        r.unit.law_id.clone(),
+                        Arc::new(Corpus::load(&cli.corpus, &cli.snapshots, &r.unit.law_id)?),
+                    );
+                }
+            }
             let workers = workers.unwrap_or(1).max(1).min(todo.len().max(1));
             eprintln!("queue: {} articles, {workers} worker(s), models {}", todo.len(), models.model);
             let client = Arc::new(Client {
                 backend: backend(&models, fake_response)?,
                 log: loga::Log::new_root(loga::INFO),
             });
-            let queue = Arc::new(Mutex::new(std::collections::VecDeque::from(todo)));
+            let queue = Arc::new(Schedule::new(todo));
+            let corpora = Arc::new(corpora);
             let shared = Arc::new(shared);
             let cli = cli.clone();
             let models = Arc::new(models);
             let mut handles = Vec::new();
             for w in 0 .. workers {
-                let (c, client, queue, shared, cli, models) =
-                    (c.clone(), client.clone(), queue.clone(), shared.clone(), cli.clone(), models.clone());
+                let (corpora, client, queue, shared, cli, models) =
+                    (corpora.clone(), client.clone(), queue.clone(), shared.clone(), cli.clone(), models.clone());
                 handles.push(std::thread::spawn(move || -> (usize, usize, usize) {
                     let (tree, integrate_into) = if workers == 1 {
                         (cli.lean.clone(), None)
@@ -878,19 +934,17 @@ fn main() -> Result<()> {
                         integrate_into: integrate_into,
                     };
                     let (mut done, mut blocked, mut failed) = (0, 0, 0);
-                    loop {
-                        let next = queue.lock().unwrap().pop_front();
-                        let Some(path) = next else {
-                            break
-                        };
-                        match rt.block_on(run(&ctx, &c, &path)) {
+                    while let Some(r) = queue.take() {
+                        let c = &corpora[&r.unit.law_id];
+                        match rt.block_on(run(&ctx, c, &r.unit.article)) {
                             Ok(RunStatus::Done) => done += 1,
                             Ok(RunStatus::Blocked) => blocked += 1,
                             Err(e) => {
                                 failed += 1;
-                                eprintln!("[{} {path}] {e}", c.law_id);
+                                eprintln!("[{} {}] {e}", c.law_id, r.unit.article);
                             },
                         }
+                        queue.finish(&r);
                     }
                     return (done, blocked, failed);
                 }));
@@ -970,35 +1024,104 @@ struct Placement {
     tests_rel: PathBuf,
 }
 
-fn plan(c: &Corpus, prefix: &Option<String>) -> Vec<(usize, usize, String, String)> {
-    fn walk<'a>(n: &'a Value, out: &mut Vec<&'a Value>) {
-        let tag = n.get("tag").and_then(|t| t.as_str());
-        if matches!(tag, Some("Article" | "AppdxTable")) && n.get("path").is_some() {
-            out.push(n);
-            return;
+fn plan(cli: &Cli, laws: &[NotFlag], prefix: &Option<String>) -> Result<Plan> {
+    let export =
+        Export::from_json(
+            &std::fs::read_to_string(&cli.corpus).with_context(|| format!("reading {}", cli.corpus.display()))?,
+        ).with_context(|| format!("reading {}", cli.corpus.display()))?;
+    let all = horei_site::law_ids(&cli.snapshots)?;
+    let chosen: Vec<String> = if laws.is_empty() {
+        all.clone()
+    } else {
+        laws.iter().map(|l| l.0.clone()).collect()
+    };
+    if let Some(missing) = chosen.iter().find(|l| !all.contains(l)) {
+        bail!("no snapshot of law {missing} under {}", cli.snapshots.display());
+    }
+    let mut files = Vec::new();
+    for id in &all {
+        files.push(horei_site::law_tree(&cli.snapshots, &export, id)?.0);
+    }
+    let known: Vec<(String, String)> = files.iter().map(|f| (f.title.clone(), f.law_id.clone())).collect();
+    let indexes: Vec<horei_lint::LawIndex> =
+        files.iter().map(|f| horei_lint::LawIndex::with_titles(f, &export, &known)).collect();
+    let deps = horei_lint::order::dependencies(&indexes);
+    let mut info: BTreeMap<Unit, (usize, usize, usize, String)> = BTreeMap::new();
+    for f in &files {
+        let mut stack = vec![&f.root];
+        let mut tops = Vec::new();
+        while let Some(n) = stack.pop() {
+            if matches!(n.tag.as_str(), "Article" | "AppdxTable") && n.path.is_some() {
+                tops.push(n);
+                continue;
+            }
+            stack.extend(n.children.iter().rev());
         }
-        if let Some(cs) = n.get("children").and_then(|c| c.as_array()) {
-            cs.iter().for_each(|c| walk(c, out));
+        for a in tops {
+            let (mut none, mut total) = (0, 0);
+            let mut stack = vec![a];
+            while let Some(n) = stack.pop() {
+                if let Some(st) = n.status {
+                    total += 1;
+                    none += usize::from(st == horei_site::generate::Status::None);
+                }
+                stack.extend(n.children.iter());
+            }
+            let title = [&a.title, &a.caption].into_iter().flatten().cloned().collect::<Vec<_>>().join("　");
+            info.insert(Unit {
+                law_id: f.law_id.clone(),
+                article: a.path.clone().unwrap_or_default(),
+            }, (none, total, info.len(), title));
         }
     }
+    let order = horei_lint::order::order(&deps, |u| {
+        let (none, _, position, _) = info.get(u).cloned().unwrap_or((0, 0, usize::MAX, String::new()));
+        return (std::cmp::Reverse(none), position);
+    });
+    let mut rows = Vec::new();
+    for (group, units) in order.groups.iter().enumerate() {
+        for u in units {
+            let Some((none, total, _, title)) = info.get(u) else {
+                continue
+            };
+            if *none == 0 || !chosen.contains(&u.law_id) ||
+                prefix.as_ref().is_some_and(|p| !u.article.starts_with(p.as_str())) {
+                continue;
+            }
+            rows.push(PlanRow {
+                unit: u.clone(),
+                none: *none,
+                total: *total,
+                title: title.clone(),
+                group: group,
+                needs: order.needs[group].clone(),
+                waits: vec![],
+            });
+        }
+    }
+    let todo: BTreeSet<Unit> = rows.iter().map(|r| r.unit.clone()).collect();
+    for r in &mut rows {
+        r.waits = deps[&r.unit].iter().filter(|d| todo.contains(*d)).cloned().collect();
+    }
+    return Ok(Plan {
+        rows: rows,
+        titles: files.iter().map(|f| (f.law_id.clone(), f.title.clone())).collect(),
+    });
+}
 
-    let mut articles = Vec::new();
-    walk(&c.law["root"], &mut articles);
-    let mut rows: Vec<(usize, usize, String, String)> = articles.into_iter().filter(|a| {
-        return prefix.as_ref().map(|p| a["path"].as_str().unwrap_or("").starts_with(p.as_str())).unwrap_or(true);
-    }).map(|a| {
-        let none = Corpus::count(a, "none");
-        let total = ["cited", "covered", "partial", "none"].iter().map(|s| Corpus::count(a, s)).sum::<usize>();
-        let title =
-            ["title", "caption"]
-                .iter()
-                .filter_map(|k| a.get(*k).and_then(|v| v.as_str()))
-                .collect::<Vec<_>>()
-                .join("　");
-        return (none, total, a["path"].as_str().unwrap_or("").to_string(), title);
-    }).filter(|(none, _, _, _)| *none > 0).collect();
-    rows.sort_by_key(|a| std::cmp::Reverse(a.0));
-    return rows;
+struct Plan {
+    rows: Vec<PlanRow>,
+    titles: BTreeMap<String, String>,
+}
+
+struct PlanRow {
+    group: usize,
+    needs: BTreeSet<usize>,
+    none: usize,
+    title: String,
+    total: usize,
+    unit: Unit,
+    waits: Vec<Unit>,
 }
 
 fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
@@ -1322,6 +1445,49 @@ fn runtime_capability_block(problems: &str) -> Option<String> {
         .lines()
         .find(|line| line.contains("IR") && capability_kind(line).is_some())
         .map(|line| format!("blocked by runtime capability: {}", line.trim()));
+}
+
+struct Schedule {
+    state: Mutex<(Vec<PlanRow>, BTreeMap<usize, usize>)>,
+    wake: std::sync::Condvar,
+}
+
+impl Schedule {
+    fn finish(&self, r: &PlanRow) {
+        let mut st = self.state.lock().unwrap();
+        if let Some(n) = st.1.get_mut(&r.group) {
+            *n -= 1;
+            if *n == 0 {
+                st.1.remove(&r.group);
+            }
+        }
+        self.wake.notify_all();
+    }
+
+    fn new(rows: Vec<PlanRow>) -> Self {
+        let mut busy = BTreeMap::new();
+        for r in &rows {
+            *busy.entry(r.group).or_insert(0) += 1;
+        }
+        return Schedule {
+            state: Mutex::new((rows, busy)),
+            wake: std::sync::Condvar::new(),
+        };
+    }
+
+    fn take(&self) -> Option<PlanRow> {
+        let mut st = self.state.lock().unwrap();
+        loop {
+            if st.0.is_empty() {
+                return None;
+            }
+            let busy = &st.1;
+            if let Some(i) = st.0.iter().position(|r| !r.needs.iter().any(|g| busy.contains_key(g))) {
+                return Some(st.0.remove(i));
+            }
+            st = self.wake.wait(st).unwrap();
+        }
+    }
 }
 
 struct Shared {

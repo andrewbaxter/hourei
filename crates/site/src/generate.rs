@@ -575,6 +575,22 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
     }, counts, unknown));
 }
 
+pub fn law_ids(snapshots: &Path) -> Result<Vec<String>> {
+    let mut ids = BTreeSet::new();
+    for path in walk_xml(snapshots)? {
+        let xml = std::fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))?;
+        let doc = roxmltree::Document::parse(&xml).with_context(|| format!("parsing {}", path.display()))?;
+        let id =
+            doc
+                .descendants()
+                .find(|d| d.has_tag_name("law_id"))
+                .map(text_of)
+                .with_context(|| format!("no law_id in {}", path.display()))?;
+        ids.insert(id);
+    }
+    return Ok(ids.into_iter().collect());
+}
+
 pub fn law_json(snapshots: &Path, export: &Export, law_id: &str) -> Result<serde_json::Value> {
     let (law, path, unknown) = law_tree(snapshots, export, law_id)?;
     if !unknown.is_empty() {
