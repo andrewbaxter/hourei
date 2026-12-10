@@ -1,0 +1,20 @@
+[package]
+name = "horei-site-cli"
+description = "The horei-site command: generate the explorer's data and publish it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "horei-site"
+path = "src/main.rs"
+
+[dependencies]
+horei-site = { path = "../site" }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+aargvark = "0.15"
+tokio = { version = "1", features = ["rt"] }
+
+[lints]
+workspace = true

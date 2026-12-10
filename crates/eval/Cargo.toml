@@ -16,3 +16,6 @@ num-traits = { workspace = true }
 
 [dev-dependencies]
 roxmltree = "0.21"
+
+[lints]
+workspace = true
