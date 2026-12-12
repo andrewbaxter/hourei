@@ -248,6 +248,59 @@ impl Store {
         };
     }
 
+    pub async fn get_range(&self, key: &str, start: u64, end: u64) -> Result<Option<Vec<u8>>> {
+        if end < start {
+            bail!("{key}: empty range {start}..{end}");
+        }
+        if end == start {
+            return Ok(Some(Vec::new()));
+        }
+        return match self {
+            Store::Dir(d) => {
+                use tokio::io::{
+                    AsyncReadExt,
+                    AsyncSeekExt,
+                };
+
+                let p = Self::path(d, key)?;
+                let mut f = match tokio::fs::File::open(&p).await {
+                    Ok(f) => f,
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+                    Err(e) => return Err(e).with_context(|| format!("reading {}", p.display())),
+                };
+                f
+                    .seek(std::io::SeekFrom::Start(start))
+                    .await
+                    .with_context(|| format!("seeking in {}", p.display()))?;
+                let mut out = vec![
+                    0;
+                    (end - start) as usize
+                ];
+                f
+                    .read_exact(&mut out)
+                    .await
+                    .with_context(|| format!("reading bytes {start}..{end} of {}", p.display()))?;
+                Ok(Some(out))
+            },
+            Store::Gcs(g) => {
+                let url = g.object_url(key, "?alt=media")?;
+                let mut headers = g.authed().await?;
+                headers.insert(
+                    http::header::RANGE,
+                    HeaderValue::from_str(&format!("bytes={start}-{}", end - 1)).context("range header")?,
+                );
+                match g.send_full(Method::GET, &url, headers, vec![]).await {
+                    Ok((_, body)) if body.len() as u64 == end - start => Ok(Some(body)),
+                    Ok((_, body)) => Err(
+                        anyhow!("reading bytes {start}..{end} of gs://{}/{key}: got {} bytes", g.bucket, body.len()),
+                    ),
+                    Err(e) if e.status() == Some(StatusCode::NOT_FOUND) => Ok(None),
+                    Err(e) => Err(anyhow!("reading bytes {start}..{end} of gs://{}/{key}: {e}", g.bucket)),
+                }
+            },
+        };
+    }
+
     pub async fn list(&self, prefix: &str) -> Result<Vec<String>> {
         return match self {
             Store::Dir(d) => {

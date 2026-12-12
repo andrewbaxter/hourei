@@ -790,6 +790,7 @@ use {
 };
 
 const MAX_DEPTH: usize = 20_000;
+pub static NO_FACTS: Facts = BTreeMap::new();
 const UNLESS: &str = "Horei.unless'";
 
 struct Cases<'e> {
@@ -949,10 +950,60 @@ fn extreme<T: PartialOrd>(minimum: bool, a: T, b: T) -> T {
     };
 }
 
+pub type Facts = BTreeMap<Fact, Vec<FieldTerm>>;
+
+pub fn facts(decls: &[DeclExport]) -> Facts {
+    let mut index = BTreeMap::new();
+    for d in decls {
+        index.insert(d.name.as_str(), d);
+    }
+    let mut out: Facts = BTreeMap::new();
+    for d in decls {
+        let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
+            continue;
+        };
+        let Some(Some((var, fields))) = undecided_read(&index, body) else {
+            continue;
+        };
+        let Some(param) = params.iter().find(|p| p.name == var) else {
+            continue;
+        };
+        let mut ty = &param.ty;
+        let mut fact = None;
+        for f in &fields {
+            let Ty::Named { name, .. } = ty else {
+                fact = None;
+                break;
+            };
+            let Some(Decl::Structure { fields: schema, .. }) =
+                index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
+                    fact = None;
+                    break;
+                };
+            let Some(sf) = schema.iter().find(|sf| &sf.name == f) else {
+                fact = None;
+                break;
+            };
+            fact = Some(Fact {
+                owner: name.clone(),
+                field: f.clone(),
+            });
+            ty = &sf.ty;
+        }
+        if let Some(fact) = fact {
+            out.entry(fact).or_default().push(FieldTerm {
+                decl: d.name.clone(),
+                term: term.clone(),
+                provision: d.provision.clone(),
+            });
+        }
+    }
+    return out;
+}
+
 pub struct Interpreter<'a> {
-    export: &'a Export,
     index: BTreeMap<&'a str, &'a DeclExport>,
-    terms: BTreeMap<Fact, Vec<FieldTerm>>,
+    terms: std::borrow::Cow<'a, Facts>,
 }
 
 impl<'a> Interpreter<'a> {
@@ -1000,10 +1051,6 @@ impl<'a> Interpreter<'a> {
             next: next,
             consulted: ctx.consulted.into_iter().collect(),
         });
-    }
-
-    pub fn export(&self) -> &'a Export {
-        return self.export;
     }
 
     fn field(
@@ -1364,56 +1411,9 @@ impl<'a> Interpreter<'a> {
     }
 
     pub fn new(export: &'a Export) -> Self {
-        let index = export.index();
-        let terms = {
-            let mut out: BTreeMap<Fact, Vec<FieldTerm>> = BTreeMap::new();
-            for d in &export.decls {
-                let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
-                    continue;
-                };
-                let Some(Some((var, fields))) = undecided_read(&index, body) else {
-                    continue;
-                };
-                let Some(param) = params.iter().find(|p| p.name == var) else {
-                    continue;
-                };
-                let mut ty = &param.ty;
-                let mut fact = None;
-                for f in &fields {
-                    let Ty::Named { name, .. } = ty else {
-                        fact = None;
-                        break;
-                    };
-                    let Some(Decl::Structure { fields: schema, .. }) =
-                        index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
-                            fact = None;
-                            break;
-                        };
-                    let Some(sf) = schema.iter().find(|sf| &sf.name == f) else {
-                        fact = None;
-                        break;
-                    };
-                    fact = Some(Fact {
-                        owner: name.clone(),
-                        field: f.clone(),
-                    });
-                    ty = &sf.ty;
-                }
-                if let Some(fact) = fact {
-                    out.entry(fact).or_default().push(FieldTerm {
-                        decl: d.name.clone(),
-                        term: term.clone(),
-                        provision: d.provision.clone(),
-                    });
-                }
-            }
-            out
-        };
-        return Interpreter {
-            export: export,
-            terms: terms,
-            index: index,
-        };
+        let mut i = Interpreter::with_decls(&export.decls, &NO_FACTS);
+        i.terms = std::borrow::Cow::Owned(facts(&export.decls));
+        return i;
     }
 
     fn run<'e>(&self, e: &'e Expr, env: Env<'e>, ctx: &mut Ctx<'e>) -> Result<Val<'e>>
@@ -2554,6 +2554,17 @@ impl<'a> Interpreter<'a> {
                 }
             },
         }
+    }
+
+    pub fn with_decls(decls: impl IntoIterator<Item = &'a DeclExport>, facts: &'a Facts) -> Self {
+        let mut index = BTreeMap::new();
+        for d in decls {
+            index.insert(d.name.as_str(), d);
+        }
+        return Interpreter {
+            terms: std::borrow::Cow::Borrowed(facts),
+            index: index,
+        };
     }
 }
 

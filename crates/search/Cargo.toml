@@ -1,6 +1,6 @@
 [package]
 name = "horei-search"
-description = "The explorer's search index: a static, sorted index read by HTTP range requests, scoped to any subtree of the statutes"
+description = "The explorer's paged data, read by HTTP range requests: the search index (scoped to any subtree of the statutes) and the declarations"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,6 +10,9 @@ horei-api = { path = "../api" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 miniz_oxide = "0.9"
+
+[dev-dependencies]
+horei-eval = { path = "../eval" }
 
 [lints]
 workspace = true

@@ -44,8 +44,10 @@ namespace Horei.IR
 export as `irVersion`. Readers (`horei-api`'s `IR_VERSION`) refuse a newer
 one rather than misread it. Bump it, and `IR_VERSION` with it, whenever the
 export gains something an older reader cannot handle. Version 2 added type
-parameters, closures, named patterns and recursive helpers. -/
-def version : Nat := 2
+parameters, closures, named patterns and recursive helpers. Version 3 cites
+items and subitems by their number as written (strings, not integers) and
+adds delegated definitions (`defines`). -/
+def version : Nat := 3
 
 inductive Ty where
   | bool | nat | int | rat | date | prop

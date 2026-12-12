@@ -1,3 +1,4 @@
+pub mod decls;
 pub mod norm;
 pub mod query;
 pub mod tree;

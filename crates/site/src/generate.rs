@@ -68,6 +68,7 @@ use {
 const APPENDICES: [&str; 6] = ["AppdxTable", "AppdxNote", "AppdxStyle", "AppdxFormat", "AppdxFig", "Appdx"];
 const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
 pub const FORMAT: &str = "format.json";
+pub const OUTLINE: &str = "outline.json";
 pub type Annotate<'a> = &'a dyn Fn(&mut LawFile, &Export);
 
 struct Builder<'a> {
@@ -348,6 +349,7 @@ fn emit(
         seen.insert(law.law_id.clone());
         entries.push(IndexEntry {
             law_id: law.law_id.clone(),
+            law_num: law.law_num.clone(),
             revision_id: law.revision_id.clone(),
             title: law.title.clone(),
             kind: law.kind,
@@ -364,6 +366,9 @@ fn emit(
     horei_search::write::build(&trees, export)
         .write(out)
         .with_context(|| format!("writing the search index in {}", out.display()))?;
+    horei_search::decls::build(export, &horei_eval::facts(&export.decls))
+        .write(out)
+        .with_context(|| format!("writing the declarations in {}", out.display()))?;
     let mut unpinned = Vec::new();
     for i in &export.instruments {
         if seen.contains(&i.law_id) || by_law.contains_key(i.law_id.as_str()) {
@@ -419,7 +424,7 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path, annotate: Annotate<
     let text = std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?;
     let export = Export::from_json(&text).context("corpus.json does not match horei-api")?;
     std::fs::create_dir_all(out)?;
-    std::fs::write(out.join("corpus.json"), &text)?;
+    std::fs::write(out.join(OUTLINE), serde_json::to_vec(&export.outline())?)?;
     std::fs::write(
         out.join(FORMAT),
         serde_json::to_string_pretty(&Format { site_version: horei_api::SITE_VERSION })?,
@@ -464,6 +469,15 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path, annotate: Annotate<
         let dir = out.join("view").join(&v.id);
         let view_index = emit(&corpus, &parsed, enacted, &dir, annotate, &mut problems)?;
         std::fs::write(dir.join("index.json"), serde_json::to_string_pretty(&view_index)?)?;
+        let mut amended = Vec::new();
+        let mut added = Vec::new();
+        for d in &v.decls {
+            match export.decl(&d.name) {
+                Some(base) if base.source != d.source => amended.push(d.name.clone()),
+                None => added.push(d.name.clone()),
+                Some(_) => { },
+            }
+        }
         index.views.push(ViewEntry {
             id: v.id.clone(),
             source: v.source.clone(),
@@ -473,6 +487,9 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path, annotate: Annotate<
             changed: v.decls.len(),
             removed: v.removed.len(),
             failed: v.failed.len(),
+            changed_decls: v.decls.iter().map(|d| d.name.clone()).collect(),
+            amended: amended,
+            added: added,
         });
     }
     index.conflicts = export.conflicts.clone();
@@ -491,6 +508,7 @@ pub struct IndexEntry {
     pub enacted_text: bool,
     pub kind: Option<horei_api::SourceKind>,
     pub law_id: String,
+    pub law_num: String,
     pub revision_id: String,
     pub title: String,
 }
@@ -731,7 +749,10 @@ pub struct UnpinnedEntry {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ViewEntry {
+    pub added: Vec<String>,
+    pub amended: Vec<String>,
     pub changed: usize,
+    pub changed_decls: Vec<String>,
     pub combines: Vec<String>,
     pub date: Option<String>,
     pub failed: usize,

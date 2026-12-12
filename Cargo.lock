@@ -835,6 +835,7 @@ name = "horei-search"
 version = "0.1.0"
 dependencies = [
  "horei-api",
+ "horei-eval",
  "miniz_oxide",
  "serde",
  "serde_json",
@@ -847,6 +848,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "horei-api",
+ "horei-eval",
  "horei-search",
  "http",
  "http-body-util",

@@ -21,7 +21,7 @@ mod tests {
 
     fn data(dir: &Path, corpus: &str, law: &str) {
         std::fs::create_dir_all(dir.join("law")).unwrap();
-        std::fs::write(dir.join("corpus.json"), corpus).unwrap();
+        std::fs::write(dir.join("outline.json"), corpus).unwrap();
         std::fs::write(dir.join("index.json"), "{}").unwrap();
         std::fs::write(dir.join("law/X.json"), law).unwrap();
         std::fs::write(
@@ -43,7 +43,8 @@ mod tests {
                 publish(&store, &dir, &format!("commit{n}"), 2).await.unwrap() else {
                     panic!("expected a new version")
                 };
-            assert_eq!(manifest.files, ["corpus.json", "format.json", "index.json", "law/X.json"]);
+            assert_eq!(manifest.files, ["format.json", "index.json", "law/X.json", "outline.json"]);
+            assert_eq!(manifest.sizes["law/X.json"], format!("{{\"n\": {n}}}").len() as u64);
             assert_eq!(manifest.site_version, horei_api::SITE_VERSION);
             assert_eq!(version_manifest(&store, &manifest.id).await.unwrap().as_ref(), Some(&manifest));
             assert_eq!(manifest.source, format!("commit{n}"));
@@ -146,6 +147,8 @@ pub struct Manifest {
     pub published: String,
     #[serde(default = "first_site_version")]
     pub site_version: u32,
+    #[serde(default)]
+    pub sizes: BTreeMap<String, u64>,
     pub source: String,
 }
 
@@ -160,6 +163,15 @@ impl Manifest {
         if self.site_version > horei_api::SITE_VERSION {
             why.push(
                 format!("data format {} (this program reads up to {})", self.site_version, horei_api::SITE_VERSION),
+            );
+        }
+        if self.site_version < horei_api::SITE_VERSION {
+            why.push(
+                format!(
+                    "data format {}, older than this program's ({}); publish it again with the current generator",
+                    self.site_version,
+                    horei_api::SITE_VERSION
+                ),
             );
         }
         return (!why.is_empty()).then(|| {
@@ -198,13 +210,13 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
         bail!("keep must be at least 1 (the version being published)");
     }
     let files = read_dir(dir)?;
-    let corpus = files.get("corpus.json").with_context(|| {
-        format!("{} has no corpus.json; is it a generated data directory?", dir.display())
+    let outline = files.get(crate::generate::OUTLINE).with_context(|| {
+        format!("{} has no {}; is it a generated data directory?", dir.display(), crate::generate::OUTLINE)
     })?;
     let export =
         Export::from_json(
-            std::str::from_utf8(corpus).context("corpus.json is not UTF-8")?,
-        ).context("corpus.json")?;
+            std::str::from_utf8(outline).with_context(|| format!("{} is not UTF-8", crate::generate::OUTLINE))?,
+        ).context(crate::generate::OUTLINE)?;
     if !files.contains_key("index.json") {
         bail!("{} has no index.json; is it a generated data directory?", dir.display());
     }
@@ -214,9 +226,9 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
                 .get(crate::generate::FORMAT)
                 .with_context(|| format!("{} has no {}", dir.display(), crate::generate::FORMAT))?,
         ).context(crate::generate::FORMAT)?;
-    if format.site_version > horei_api::SITE_VERSION {
+    if format.site_version != horei_api::SITE_VERSION {
         bail!(
-            "{} is in data format {}, newer than this program ({}); publish with the generator that wrote it",
+            "{} is in data format {}, not this program's ({}); publish with the generator that wrote it",
             dir.display(),
             format.site_version,
             horei_api::SITE_VERSION
@@ -248,6 +260,7 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
         ir_version: export.ir_version,
         site_version: format.site_version,
         files: files.keys().cloned().collect(),
+        sizes: files.iter().map(|(f, b)| (f.clone(), b.len() as u64)).collect(),
         source: source.into(),
         published: now_rfc3339(),
         previous: previous,

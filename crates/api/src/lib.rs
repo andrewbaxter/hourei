@@ -69,8 +69,8 @@ use {
     std::collections::BTreeMap,
 };
 
-pub const IR_VERSION: u32 = 2;
-pub const SITE_VERSION: u32 = 1;
+pub const IR_VERSION: u32 = 3;
+pub const SITE_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -336,6 +336,22 @@ impl Export {
 
     pub fn index(&self) -> BTreeMap<&str, &DeclExport> {
         return self.decls.iter().map(|d| (d.name.as_str(), d)).collect();
+    }
+
+    pub fn outline(&self) -> Export {
+        return Export {
+            ir_version: self.ir_version,
+            instruments: self.instruments.clone(),
+            decls: Vec::new(),
+            vectors: Vec::new(),
+            views: self.views.iter().map(|v| View {
+                decls: Vec::new(),
+                vectors: Vec::new(),
+                ..v.clone()
+            }).collect(),
+            by_name: Default::default(),
+            conflicts: self.conflicts.clone(),
+        };
     }
 
     pub fn view(&self, id: &str) -> Option<Export> {
