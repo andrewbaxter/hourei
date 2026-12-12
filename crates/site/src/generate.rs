@@ -303,6 +303,7 @@ fn emit(
     let mut entries = Vec::new();
     let mut sources = Vec::new();
     let mut seen = BTreeSet::new();
+    let mut trees = Vec::new();
     for (law_id, candidates) in &by_law {
         let wanted = export.instruments.iter().find(|i| i.law_id == *law_id);
         let exact = wanted.and_then(|i| candidates.iter().find(|s| s.revision_id == i.revision_id));
@@ -348,8 +349,13 @@ fn emit(
             enacted_text: enacted_text,
         });
         sources.push(snapshot.path.display().to_string());
-        std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&law)?)?;
+        let json = serde_json::to_value(&law)?;
+        std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&json)?)?;
+        trees.push(json);
     }
+    horei_search::write::build(&trees, export)
+        .write(out)
+        .with_context(|| format!("writing the search index in {}", out.display()))?;
     let mut unpinned = Vec::new();
     for i in &export.instruments {
         if seen.contains(&i.law_id) || by_law.contains_key(i.law_id.as_str()) {

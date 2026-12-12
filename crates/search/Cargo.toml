@@ -1,0 +1,15 @@
+[package]
+name = "horei-search"
+description = "The explorer's search index: a static, sorted index read by HTTP range requests, scoped to any subtree of the statutes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horei-api = { path = "../api" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+miniz_oxide = "0.9"
+
+[lints]
+workspace = true
