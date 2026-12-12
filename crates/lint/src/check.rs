@@ -25,8 +25,11 @@ mod tests {
 
     #[test]
     fn references_in_text_become_links() {
-        let xml = include_str!("../../../lean/Fixture/snapshots/FIXTURE0002_20200401_000000000000000.xml");
-        let (mut file, _, _) = horei_site::law_file(xml, &Export::default()).unwrap();
+        let dir = std::env::var("HOREI_FIXTURE_SNAPSHOTS").unwrap_or_else(|_| {
+            return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/Fixture/snapshots").to_string();
+        });
+        let xml = std::fs::read_to_string(format!("{dir}/FIXTURE0002_20200401_000000000000000.xml")).unwrap();
+        let (mut file, _, _) = horei_site::law_file(&xml, &Export::default()).unwrap();
         link_references(&mut file, &Export::default());
         let mut todo = vec![&file.root];
         let mut found = None;
