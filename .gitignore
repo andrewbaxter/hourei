@@ -1,8 +1,10 @@
+# Large generated output (builds, agent scratch, run results): never synced or committed.
+nosync/
 lean/.lake/
 result
 result-*
 *.pyc
-target/
+target
 agents/state.json
 agents/transcripts/
 agents/work/

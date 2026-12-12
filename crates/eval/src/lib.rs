@@ -360,7 +360,7 @@ mod tests {
 
     fn load() -> Export {
         let path = std::env::var("HOREI_CORPUS").unwrap_or_else(|_| {
-            return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/.lake/build/corpus.json").into();
+            return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/nosync/build/corpus.json").into();
         });
         let s = std::fs::read_to_string(&path).unwrap_or_else(|e| {
             panic!("cannot read corpus at {path}: {e}. Run `lake build` in lean/ or set HOREI_CORPUS.")
@@ -371,7 +371,7 @@ mod tests {
     fn load_fixture() -> Export {
         let path = match std::env::var("HOREI_CORPUS") {
             Ok(p) => std::path::Path::new(&p).with_file_name("fixture.json"),
-            Err(_) => concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/.lake/build/fixture.json").into(),
+            Err(_) => concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/nosync/build/fixture.json").into(),
         };
         let s = std::fs::read_to_string(&path).unwrap_or_else(|e| {
             panic!("cannot read {}: {e}. Run `lake build` in lean/.", path.display())

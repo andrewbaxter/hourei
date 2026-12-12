@@ -28,4 +28,4 @@ end «令和四年改正».Tests
 end_view
 #check_axioms
 #check_decidable
-#export_corpus ".lake/build/fixture.json"
+#export_corpus "nosync/build/fixture.json"

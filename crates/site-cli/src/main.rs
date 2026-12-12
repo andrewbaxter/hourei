@@ -66,7 +66,7 @@ fn main() -> Result<()> {
             let corpus =
                 nonempty_path(
                     "--corpus",
-                    corpus.unwrap_or_else(|| PathBuf::from("lean/.lake/build/corpus.json")),
+                    corpus.unwrap_or_else(|| PathBuf::from("lean/nosync/build/corpus.json")),
                 )?;
             let snapshots = nonempty_path("--snapshots", snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?;
             let out = nonempty_path("--out", out)?;

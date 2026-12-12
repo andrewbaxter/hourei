@@ -585,7 +585,7 @@ fn main() -> Result<()> {
             args
                 .corpus
                 .or_else(|| std::env::var_os("HOREI_CORPUS").map(PathBuf::from))
-                .unwrap_or_else(|| PathBuf::from("lean/.lake/build/corpus.json")),
+                .unwrap_or_else(|| PathBuf::from("lean/nosync/build/corpus.json")),
         )?,
         snapshots: nonempty_path("--snapshots", args.snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?,
         lean: nonempty_path("--lean", args.lean.unwrap_or_else(|| PathBuf::from("lean")))?,
@@ -893,7 +893,7 @@ fn main() -> Result<()> {
                         (cli.lean.clone(), None)
                     } else {
                         let worker_tree: Result<PathBuf> = 'worker_tree: {
-                            let dir = cli.agents.join("work").join(w.to_string());
+                            let dir = cli.agents.join("nosync").join("work").join(w.to_string());
                             let tree = dir.join("lean");
                             let _ = std::fs::remove_dir_all(&dir);
                             if let Err(e) = std::fs::create_dir_all(&dir) {
@@ -1150,7 +1150,8 @@ struct PlanRow {
 }
 
 fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
-    let corpus = std::fs::read_to_string(tree.join(".lake/build/corpus.json")).context("corpus.json after build")?;
+    let corpus =
+        std::fs::read_to_string(tree.join("nosync/build/corpus.json")).context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
     let module = p.module_rel.with_extension("").to_string_lossy().replace(['/', '\\'], ".");
     let mut problems = Vec::new();
@@ -1425,8 +1426,8 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
         },
     }
     task.updated = now();
-    std::fs::create_dir_all(ctx.cli.agents.join("transcripts"))?;
-    let tpath = ctx.cli.agents.join("transcripts").join(format!("{law}-{article}.json"));
+    std::fs::create_dir_all(ctx.cli.agents.join("nosync").join("transcripts"))?;
+    let tpath = ctx.cli.agents.join("nosync").join("transcripts").join(format!("{law}-{article}.json"));
     transcript["status"] = json!(task.status);
     transcript["tokens"] = json!({
         "input": task.input_tokens,

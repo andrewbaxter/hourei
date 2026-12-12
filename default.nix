@@ -34,10 +34,10 @@ let
   # the export everything downstream reads.
   corpus = pkgs.stdenv.mkDerivation {
     name = "hourei-corpus";
-    # Without a local build's .lake.
+    # Without a local build's .lake or nosync/.
     src = lib.cleanSourceWith {
       src = ./lean;
-      filter = path: _: baseNameOf path != ".lake";
+      filter = path: _: baseNameOf path != ".lake" && baseNameOf path != "nosync";
     };
     nativeBuildInputs = [ pkgs.lean4 ];
     buildPhase = ''
@@ -46,9 +46,9 @@ let
     '';
     installPhase = ''
       mkdir -p $out
-      cp .lake/build/corpus.json $out/
+      cp nosync/build/corpus.json $out/
       # The made-up statute with a history that the view tests run on.
-      cp .lake/build/fixture.json $out/
+      cp nosync/build/fixture.json $out/
     '';
   };
 

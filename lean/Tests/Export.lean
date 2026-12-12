@@ -13,4 +13,4 @@ last module in the `Tests` library.
 #build_views
 #check_axioms
 #check_decidable
-#export_corpus ".lake/build/corpus.json"
+#export_corpus "nosync/build/corpus.json"

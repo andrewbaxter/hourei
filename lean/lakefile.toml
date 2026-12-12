@@ -1,6 +1,8 @@
 name = "horei"
 version = "0.1.0"
 defaultTargets = ["Horei", "Law", "Tests", "Fixture"]
+# Build output (oleans, corpus.json) goes under nosync/, which is never synced or committed.
+buildDir = "nosync/build"
 
 [[lean_lib]]
 name = "Horei"
