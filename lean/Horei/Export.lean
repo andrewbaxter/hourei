@@ -28,6 +28,9 @@ structure DeclExport where
   term : Option Term
   /-- 準用: the provision this declaration applies, with its 読み替え. -/
   applies : Option Application := none
+  /-- The delegated definitions this one supplies: stated with `@[defines]`,
+  or found where a superior instrument's declaration calls this one directly. -/
+  defines : Array Definition := #[]
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -160,6 +163,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
   return some ({
     name := n.toString, module := mod.toString, provision := p, term := t,
     applies := appliesAttr.getParam? env n, type := ty,
+    defines := (definesAttr.getParam? env n).getD #[],
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)
 
@@ -167,6 +171,67 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
 private def addHelpers (decls : Array DeclExport) (helpers : Array DeclExport) : Array DeclExport :=
   helpers.foldl (init := decls) fun acc h =>
     if acc.any (·.name == h.name) then acc else acc.push h
+
+/-- Rank of an instrument kind in the delegation chain: an instrument fills in
+what one of a lower rank delegates. Kinds outside the chain have none. -/
+private def delegationRank : SourceKind → Option Nat
+  | .constitution => some 0
+  | .act => some 1
+  | .cabinetOrder => some 2
+  | .ordinance | .rule => some 3
+  | .publicNotice => some 4
+  | _ => none
+
+/-- The body of a definition under its leading binders. -/
+private partial def lambdaBody : Expr → Expr
+  | .lam _ _ b _ => lambdaBody b
+  | .mdata _ e => lambdaBody e
+  | e => e
+
+/-- Complete the `defines` edges of `decls`, looking declarations up in
+`context` (which includes `decls`): check that every stated target exists,
+give each its role (a reading when the supplying instrument is guidance or
+case law), and add the edge for a fill-in wired directly, where a
+declaration of a superior instrument calls a definition of a subordinate
+instrument (types it merely mentions do not count). Such a call answers the
+caller whole when the caller's body is that call, in part otherwise. -/
+def linkDefinitions (decls context : Array DeclExport) : CommandElabM (Array DeclExport) := do
+  let env ← getEnv
+  let byName : Std.HashMap String DeclExport :=
+    context.foldl (init := {}) fun m d => m.insert d.name d
+  let instrumentOf (n : String) : Option Instrument :=
+    (byName.get? n).bind (·.provision.map (·.instrument))
+  -- Direct fill-ins, by the subordinate declaration: (caller, part).
+  let mut direct : Std.HashMap String (Array (String × Bool)) := {}
+  for a in context do
+    let some ia := a.provision.map (·.instrument) | continue
+    let some ra := delegationRank ia.kind | continue
+    let fillers := a.deps.filter fun b =>
+      (byName.get? b).any (·.kind == "def") &&
+      match instrumentOf b with
+      | some ib => ib.lawId != ia.lawId && (delegationRank ib.kind).any (· > ra)
+      | none => false
+    -- Whole when the caller's body is nothing but the call (under its binders).
+    let head : Option Name := do
+      let n ← Syntax.decodeNameLit ("`" ++ a.name)
+      let v ← (env.find? n).bind (·.value?)
+      (lambdaBody v).getAppFn.constName?
+    for b in fillers do
+      let whole := head.any (·.toString == b)
+      direct := direct.insert b (((direct.get? b).getD #[]).push (a.name, !whole))
+  decls.mapM fun d => do
+    let role : DefinitionRole := match d.provision.map (·.instrument.kind) with
+      | some SourceKind.adminGuidance | some SourceKind.caseLaw => .reading
+      | _ => .fillIn
+    for t in d.defines do
+      let some n := Syntax.decodeNameLit ("`" ++ t.name)
+        | throwError "export: {d.name}: defines {t.name}: not a name"
+      unless env.contains n do
+        throwError "export: {d.name}: defines {t.name}, which does not exist"
+    let stated := d.defines.map fun t => { t with role }
+    let found := ((direct.get? d.name).getD #[]).filterMap fun (a, part) =>
+      if stated.any (·.name == a) then none else some { name := a, part, role : Definition }
+    return { d with defines := stated ++ found }
 
 /-- Remove change-set namespaces from every string of a JSON value, so that a
 view's declarations carry the names they have in the base. -/
@@ -198,6 +263,7 @@ def buildExport : CommandElabM Export := do
     if let some r := h.recs.find? rid then
       if r.view.isAnonymous then
         if let some b := h.original rid then vectors := vectors ++ b.vectors
+  decls ← linkDefinitions decls decls
   let instruments := registeredInstruments env
   let prefixes := h.viewNamespaces.map fun ns => ns.toString ++ "."
   let label (ns : Name) : String := ns.toString (escape := false)
@@ -236,7 +302,9 @@ def buildExport : CommandElabM Export := do
       decls := changed.qsort (fun a b => a.name < b.name)
       removed, vectors := vs
       failed := failed.qsort (fun a b => a.source < b.source) }
-    views := views.push (← renamed prefixes view)
+    let view ← renamed prefixes view
+    let context := view.decls ++ decls.filter fun d => !view.decls.any (·.name == d.name)
+    views := views.push { view with decls := ← linkDefinitions view.decls context }
   let conflicts := h.conflicts.map fun (members, reason) =>
     { members := members.map label, reason := prefixes.foldl (fun s p => s.replace p "") reason : ConflictExport }
   return { instruments, vectors, views, conflicts

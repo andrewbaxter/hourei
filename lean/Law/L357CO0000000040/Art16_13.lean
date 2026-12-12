@@ -29,7 +29,7 @@ import Law.L357M50000040010.Art34_64_7
   - 法第五十二条の六十一の十七第二項（所在不明者の登録の取消し）は未符号化であり、読み替えた文言で規則を書く
     （「内閣府令で定めるところにより」の公告は委任事項）。
 * 本条は法第五十二条の六十一の三十の委任事項 `«銀行法».«第五十二条の六十一の三十_政令で定める事項に従う»` に
-  答える（`DEFINES` 行）。
+  答える（`defines` 属性）。
 -/
 
 open Horei «銀行法»
@@ -77,11 +77,10 @@ instance (p : «民法».«人») (i : «個人である申請者の事実») :
     Decidable («第十六条の十三_外国法人又は外国に住所を有する個人» p i) := by
   unfold «第十六条の十三_外国法人又は外国に住所を有する個人»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十一の三十_政令で定める事項に従う»
 /-- 第一項: 電子決済等代行業者が外国法人又は外国に住所を有する個人である場合（この場合における法の規定の適用に
 当たつての法第五十二条の六十一の三十の規定による技術的読替えは、次の表のとおりとする。）。 -/
 @[provision "16_13/1", term "外国法人等である電子決済等代行業者に対する法の規定の適用"
-    en "application of the Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad"]
+    en "application of the Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad", defines «銀行法».«第五十二条の六十一の三十_政令で定める事項に従う»]
 def «第十六条の十三_外国法人等である電子決済等代行業者» (x : «第十六条の十三_外国法人等の事実») : Prop :=
   «第十六条の十三_電子決済等代行業者» x ∧
   «第十六条の十三_外国法人又は外国に住所を有する個人» x.«第十六条の十三_当該者の人としての別»

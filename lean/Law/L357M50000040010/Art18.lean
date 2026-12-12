@@ -47,7 +47,7 @@ import Law.L357M50000040010.Art34_24
   日までとする。「やむを得ない理由」は判断を要する事項（`status "open"`）。
 * 第六項の承認申請書の提出は `.inAdvanceOf`（延期がなければ提出の期限となる日）、第七項の審査は `.continuing`。
 * 本条は法第十九条第三項の委任事項 `«銀行法».«第十九条の報告書の提出期日»`・`«銀行法».«第十九条の報告書の記載事項を
-  記載している»` に答える（`DEFINES-PART`）。
+  記載している»` に答える（`defines part`）。
 -/
 
 open Horei «銀行法»
@@ -366,9 +366,8 @@ def «第十八条_提出の期限» (x : «第十八条の事実») (k : «第�
   | some e => .onOrBefore e
   | none => .between ((«第十八条_期間の末日» x k).addDays 1) («第十八条_期間内の最終日» x k)
 
--- DEFINES-PART «銀行法».«第十九条の報告書の提出期日»
 /-- 第一項〜第四項: 提出期日（提出の期限の最終日）。 -/
-@[provision "18/1", term "提出期日（銀行の業務報告書等）" en "submission deadline (bank business reports)"]
+@[provision "18/1", term "提出期日（銀行の業務報告書等）" en "submission deadline (bank business reports)", defines part «銀行法».«第十九条の報告書の提出期日»]
 def «第十八条_提出期日» (x : «第十八条の事実») (k : «第十八条_報告書の別») : Date :=
   match «第十八条第五項_延期後の期日» x k with
   | some e => e
@@ -453,9 +452,8 @@ def «第十八条第四項_作成の要件を満たす» (x : «第十八条の
 instance (x : «第十八条の事実») : Decidable («第十八条第四項_作成の要件を満たす» x) := by
   unfold «第十八条第四項_作成の要件を満たす»; infer_instance
 
--- DEFINES-PART «銀行法».«第十九条の報告書の記載事項を記載している»
 /-- 第一項〜第四項: 報告書の別に応じた作成の要件を満たす（法第十九条第三項の記載事項）。 -/
-@[provision "18/1"]
+@[provision "18/1", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
 def «第十八条_作成の要件を満たす» (x : «第十八条の事実») (k : «第十八条_報告書の別») : Prop :=
   match k with
   | .«第一項の中間業務報告書» => «第十八条第一項_作成の要件を満たす» x

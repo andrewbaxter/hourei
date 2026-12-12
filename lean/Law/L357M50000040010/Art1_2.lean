@@ -14,7 +14,7 @@ import Law.L356AC0000000059.Art2
   「子会社以外の他の会社等」は当該会社、「自己」は議決権の保有者と読む。「重要な」融資・技術・取引の
   判断は同規則の要件の内容であり、同規則が符号化されるまでその判断ごと入力とする。
 * 保有者と会社の組ごとの事実を `«第一条の二_重要な影響の推測に係る事実»` とし、その一覧から
-  法第二条第九項の `«銀行法».«内閣府令で定める要件に該当する»`（保有者 h・会社 c）に答える（`DEFINES`）。
+  法第二条第九項の `«銀行法».«内閣府令で定める要件に該当する»`（保有者 h・会社 c）に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -127,12 +127,11 @@ instance (x : «第一条の二_重要な影響の推測に係る事実») :
     Decidable («第一条の二_イからホまでに掲げる要件のいずれかに該当する» x) := by
   unfold «第一条の二_イからホまでに掲げる要件のいずれかに該当する»; infer_instance
 
--- DEFINES «銀行法».«内閣府令で定める要件に該当する»
 /-- 第一条の二: 法第二条第九項に規定する内閣府令で定める要件は、財務諸表等規則第八条第六項第二号
 イからホまでに掲げる要件とする。保有者 h が会社 c について、組ごとの事実の一覧 `r` のうち h と c の組の
 事実でそのいずれかの要件に該当する。 -/
 @[provision "1_2/1", term "会社の財務及び営業の方針の決定に対して重要な影響を与えることが推測される事実が存在するものとされる要件"
-    en "requirements under which facts presumed to give significant influence over a company's policies exist"]
+    en "requirements under which facts presumed to give significant influence over a company's policies exist", defines «銀行法».«内閣府令で定める要件に該当する»]
 def «第一条の二_内閣府令で定める要件に該当する»
     (r : List «第一条の二_重要な影響の推測に係る事実») (h c : «主体») : Prop :=
   ∃ x ∈ r, x.«重要な影響の推測に係る保有者の番号» = h.«番号» ∧

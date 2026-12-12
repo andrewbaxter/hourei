@@ -16,7 +16,7 @@ import Law.L356AC0000000059.Art43
 * 法第四十三条（Law/L356AC0000000059/Art43.lean）は「政令で定める場合」を入力
   （`«第四十三条_政令で定める場合»`、PLACEHOLDER 357CO0000000040:8）としている。本条の
   `«第八条第一項_政令で定める場合に当たる»`・`«第八条第二項_政令で定める場合に当たる»` に差し替える（それぞれ
-  `DEFINES-PART`。法第四十三条は本条に参照されるので本条を import できず、プレースホルダーのままとなる。）。
+  `defines part`。法第四十三条は本条に参照されるので本条を import できず、プレースホルダーのままとなる。）。
 -/
 
 open Horei
@@ -75,12 +75,11 @@ def «第八条_清算手続中又は倒産手続係属中» (x : «第八条の
 instance (x : «第八条の会社の手続の状況») : Decidable («第八条_清算手続中又は倒産手続係属中» x) := by
   unfold «第八条_清算手続中又は倒産手続係属中»; infer_instance
 
--- DEFINES-PART «銀行法».«第四十三条_政令で定める場合»
 /-- 第一項: 法第四十三条第一項に規定する政令で定める場合は、同項に規定する会社（第四十一条第一号に該当して
 免許が効力を失つた銀行であつた会社）について、清算手続中である場合又は特別清算手続、破産手続、再生手続若しくは
 更生手続が裁判所に係属している場合とする。 -/
 @[provision "8/1", term "法第四十三条第一項に規定する政令で定める場合"
-    en "cases specified by Cabinet Order under Article 43(1) of the Act"]
+    en "cases specified by Cabinet Order under Article 43(1) of the Act", defines part «銀行法».«第四十三条_政令で定める場合»]
 def «第八条第一項_政令で定める場合に当たる» (s : «第八条第一項の場面») : Prop :=
   «銀行法».«第四十三条第一項_第四十一条第一号により免許が効力を失つた»
       s.«第八条第一項_法第四十三条第一項の場面» ∧
@@ -91,13 +90,12 @@ instance (s : «第八条第一項の場面») : Decidable («第八条第一項
 
 /-! ## 第二項 -/
 
--- DEFINES-PART «銀行法».«第四十三条_政令で定める場合»
 /-- 第二項: 前項の規定は、法第四十三条第二項において準用する同条第一項に規定する政令で定める場合について
 準用する。準用後の文言: 同条第二項において準用する同条第一項に規定する政令で定める場合は、同条第二項の会社
 （合併又は会社分割により銀行の預金又は定期積金等の債務を承継した銀行等以外の会社）について、清算手続中で
 ある場合又は特別清算手続、破産手続、再生手続若しくは更生手続が裁判所に係属している場合とする。 -/
 @[provision "8/2", applies "8/1", term "法第四十三条第二項において準用する同条第一項に規定する政令で定める場合"
-    en "cases specified by Cabinet Order under Article 43(1) of the Act as applied mutatis mutandis under Article 43(2)"]
+    en "cases specified by Cabinet Order under Article 43(1) of the Act as applied mutatis mutandis under Article 43(2)", defines part «銀行法».«第四十三条_政令で定める場合»]
 def «第八条第二項_政令で定める場合に当たる» (s : «第八条第二項の場面») : Prop :=
   «銀行法».«第四十三条第二項_銀行等以外の会社が債務を承継した»
       s.«第八条第二項_法第四十三条第二項の場面» ∧

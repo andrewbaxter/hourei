@@ -22,7 +22,7 @@ import Law.L357CO0000000040.Art4_5
   （`«第四条の五_広告等の方法»`・`«第四条の五_基幹放送事業者の放送設備により放送をさせる方法»`）を用いる。
 * 内閣府令で定める対価・準ずる事項・準ずる方法は委任事項の入力とする。
 * 本条は法第五十二条の六十の十七の委任事項 `«銀行法».«第五十二条の六十の十七_第三十七条第一項第三号の事項を表示した»`
-  に答える（`DEFINES`）。
+  に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -196,11 +196,10 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
 
 /-! ## 政令で定めるもの -/
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十七条第一項第三号の事項を表示した»
 /-- 第一項・第二項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるものを表示した。第二項の方法による
 広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に掲げるもの。 -/
 @[provision "16_8_5/1", term "電子決済等取扱業者の特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment (electronic payment handling service providers, Cabinet Order)"]
+    en "important matters affecting customers' judgment (electronic payment handling service providers, Cabinet Order)", defines «銀行法».«第五十二条の六十の十七_第三十七条第一項第三号の事項を表示した»]
 def «第十六条の八の五の政令で定めるものを表示した» (x : «第十六条の八の五の広告の事実») : Prop :=
   if «第十六条の八の五第二項の方法によりする場合» x then «第十六条の八の五第二項の事項を表示した» x
   else «第十六条の八の五第一項の事項を表示した» x

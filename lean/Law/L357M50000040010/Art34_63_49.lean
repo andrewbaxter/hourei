@@ -25,7 +25,7 @@ import Law.L357M50000040010.Art34_63_45
   提供される情報を十分に確認すべき旨）は、広告等に表示したかを入力とする（同条の定義は景品その他の物品の表示の構造の
   上にあり、広告等には用いられない。）。
 * 本条第一項は `«銀行法施行令».«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法»`、第二項は
-  `«銀行法施行令».«第十六条の八の五第二項第二号の事項を表示した»` に答える（`DEFINES`）。
+  `«銀行法施行令».«第十六条の八の五第二項第二号の事項を表示した»` に答える（`defines`）。
 -/
 
 open Horei «銀行法» «銀行法施行令»
@@ -152,10 +152,9 @@ def «第三十四条の六十三の四十九第三号の方法» (x : «第三�
 instance (x : «第三十四条の六十三の四十九の広告等») : Decidable («第三十四条の六十三の四十九第三号の方法» x) := by
   unfold «第三十四条の六十三の四十九第三号の方法»; infer_instance
 
--- DEFINES «銀行法施行令».«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法»
 /-- 第一項: 令第十六条の八の五第二項に規定する内閣府令で定める方法は、次に掲げるもの（第一号〜第三号）とする。 -/
 @[provision "34_63_49/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法（電子決済等取扱業者）"
-    en "methods equivalent to broadcasting through a basic broadcaster's facilities (electronic payment handling service provider)"]
+    en "methods equivalent to broadcasting through a basic broadcaster's facilities (electronic payment handling service provider)", defines «銀行法施行令».«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法»]
 def «第三十四条の六十三の四十九第一項の方法» (w : «関係者») (x : «第三十四条の六十三の四十九の広告等») : Prop :=
   «第三十四条の六十三の四十九第一号の方法» x ∨ «第三十四条の六十三の四十九第二号の方法» w x ∨
     «第三十四条の六十三の四十九第三号の方法» x
@@ -166,12 +165,11 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十九の�
 
 /-! ## 第二項 -/
 
--- DEFINES «銀行法施行令».«第十六条の八の五第二項第二号の事項を表示した»
 /-- 第二項: 令第十六条の八の五第二項第二号に規定する内閣府令で定める事項は、第三十四条の六十三の四十五第三号ニに
 掲げる事項（第三十四条の六十三の五十一第一項に規定する方法により提供される情報を十分に確認すべき旨）とする。それを
 表示した。 -/
 @[provision "34_63_49/2", term "令第十六条の八の五第二項第二号に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Cabinet Order Art. 16-8-5(2)(ii)"]
+    en "matters specified by Cabinet Office Ordinance under Cabinet Order Art. 16-8-5(2)(ii)", defines «銀行法施行令».«第十六条の八の五第二項第二号の事項を表示した»]
 def «第三十四条の六十三の四十九第二項の事項を表示した» (x : «第三十四条の六十三の四十九の広告等») : Prop :=
   x.«第三十四条の六十三の四十九_情報を十分に確認すべき旨を広告等に表示した» = true
 

@@ -1,7 +1,10 @@
 #[cfg(test)]
 mod tests {
     use {
-        horei_api::Selection,
+        horei_api::{
+            DefinitionRole,
+            Selection,
+        },
         super::*,
     };
 
@@ -35,6 +38,66 @@ mod tests {
         };
         assert_eq!(revision(&export), "20200401_000000000000000");
         assert_eq!(revision(&y2024), "20240401_FIXTUREA002");
+    }
+
+    #[test]
+    fn an_undecided_term_asks_one_question_of_its_own() {
+        let decl = |name: &str, status: &str| {
+            return serde_json::from_value::<DeclExport>(serde_json::json!({
+                "name": name,
+                "module": "M",
+                "kind": "def",
+                "type": "Prop",
+                "term": {
+                    "source": name,
+                    "status": status
+                },
+            })).unwrap();
+        };
+        let decls = [decl("case", "external"), decl("rule", "defined")];
+        let index: BTreeMap<&str, &DeclExport> = decls.iter().map(|d| (d.name.as_str(), d)).collect();
+        let read = |body: serde_json::Value| undecided_read(&index, &serde_json::from_value(body).unwrap());
+        let field = |v: &str, f: &str| serde_json::json!({
+            "proj": {
+                "target": {
+                    "var": {
+                        "name": v
+                    }
+                },
+                "field": f
+            }
+        });
+        let call = |f: &str, arg: serde_json::Value| serde_json::json!({
+            "call": {
+                "fn": f,
+                "args":[arg]
+            }
+        });
+        let and = |a, b| serde_json::json!({
+            "and": {
+                "left": a,
+                "right": b
+            }
+        });
+        let own = Some(Some(("c".to_string(), vec!["own".to_string()])));
+        assert_eq!(read(and(call("case", field("c", "kind")), field("c", "own"))), own);
+        assert_eq!(read(and(call("rule", serde_json::json!({
+            "var": {
+                "name": "c"
+            }
+        })), field("c", "own"))), own);
+        assert_eq!(read(and(call("rule", field("c", "other")), field("c", "own"))), None);
+        let list = Some(Some(("x".to_string(), vec!["list".to_string()])));
+        assert_eq!(read(and(field("c", "番号"), field("x", "list"))), list);
+        let exists = serde_json::json!({
+            "exists": {
+                "var": "e",
+                "over": field("x", "list"),
+                "body": field("e", "n")
+            }
+        });
+        assert_eq!(read(exists), list);
+        assert_eq!(read(and(field("c", "a"), field("c", "b"))), None);
     }
 
     #[test]
@@ -141,6 +204,27 @@ mod tests {
         let result = evaluate(Value::Unknown);
         assert_eq!(result.value, Value::Unknown);
         assert_eq!(names(&result.next), ["x"]);
+    }
+
+    #[test]
+    fn definitions_are_exported_stated_or_called_with_their_role() {
+        let export = load_fixture();
+        let defines = |n: &str| {
+            let mut v: Vec<(String, bool)> =
+                export.decl(n).unwrap().defines.iter().map(|d| (d.name.clone(), d.part)).collect();
+            v.sort();
+            return v;
+        };
+        assert_eq!(
+            defines("«免許法施行令».«手数料の額»"),
+            [("«免許法».«手数料»".to_string(), false), ("«免許法».«手数料を納付した»".to_string(), true)]
+        );
+        assert_eq!(defines("«免許法施行令».«現金で納付した»"), [("«免許法».«手数料を納付した»".to_string(), false)]);
+        assert!(defines("«免許法».«手数料»").is_empty());
+        let roles = |n: &str| export.decl(n).unwrap().defines.iter().map(|d| d.role).collect::<Vec<_>>();
+        assert_eq!(roles("«免許法施行令».«現金で納付した»"), [DefinitionRole::FillIn]);
+        assert_eq!(defines("«免許事務ガイドライン».«現金による納付»"), [("«免許法施行令».«現金で納付した»".to_string(), false)]);
+        assert_eq!(roles("«免許事務ガイドライン».«現金による納付»"), [DefinitionRole::Reading]);
     }
 
     #[test]
@@ -312,7 +396,11 @@ mod tests {
         assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有しない»");
         assert_eq!(basis.terms[0].term.status, horei_api::TermStatus::Delegated);
         let false_statement = find(x, &["申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある"]);
-        assert!(false_statement.fact.is_some() && false_statement.terms.is_empty());
+        assert_eq!(false_statement.terms.len(), 1);
+        assert_eq!(false_statement.terms[0].decl, "«銀行法».«第五十二条の六十一の五_登録申請書等の重要な虚偽記載等»");
+        assert_eq!(false_statement.terms[0].term.status, horei_api::TermStatus::OpenTextured);
+        let revocations = find(x, &["受けた登録取消し処分"]);
+        assert!(revocations.fact.is_some() && revocations.terms.is_empty());
     }
 
     fn has_form(d: &DeclExport) -> bool {
@@ -639,21 +727,17 @@ mod tests {
         use horei_api::TermStatus::*;
 
         let export = load();
-        let interp = Interpreter::new(&export);
-        let leaf: BTreeSet<&str> = interp.terms.values().flatten().map(|t| t.decl.as_str()).collect();
+        let index = export.index();
+        let mut wrong = Vec::new();
         for d in &export.decls {
-            let Some(term) = &d.term else {
+            let (Some(term), Some(Decl::Function { body, .. })) = (&d.term, &d.ir) else {
                 continue
             };
-            if matches!(term.status, Delegated | External) && matches!(d.ir, Some(Decl::Function { .. })) {
-                assert!(
-                    leaf.contains(d.name.as_str()),
-                    "{} is {:?} but reads more than one input",
-                    d.name,
-                    term.status
-                );
+            if matches!(term.status, Delegated | External) && undecided_read(&index, body).is_none() {
+                wrong.push(format!("{} ({:?})", d.name, term.status));
             }
         }
+        assert!(wrong.is_empty(), "undecided terms reading more than one input:\n{}", wrong.join("\n"));
     }
 
     #[test]
@@ -873,21 +957,7 @@ pub struct Interpreter<'a> {
 
 impl<'a> Interpreter<'a> {
     pub fn apply(&self, fn_: &str, args: &[Expr]) -> Result<Evaluation> {
-        let (params, _) = self.function(fn_)?;
-        if params.len() != args.len() {
-            return Err(Error::Arity {
-                fn_: fn_.into(),
-                expected: params.len(),
-                got: args.len(),
-            });
-        }
-        let mut ctx = Ctx::new();
-        let mut inputs = BTreeMap::new();
-        for (p, a) in params.iter().zip(args) {
-            let v = self.run(a, Vec::new(), &mut ctx)?;
-            inputs.insert(p.name.clone(), v.to_value());
-        }
-        return self.evaluate(fn_, &inputs);
+        return self.evaluate(fn_, &self.inputs_of(fn_, args)?);
     }
 
     pub fn constructor_form(&self, ty: &str, args: &[Ty], ctor: &str) -> Result<Vec<FormField>> {
@@ -1026,6 +1096,24 @@ impl<'a> Interpreter<'a> {
                 reason: d.ir_error.clone(),
             }),
         };
+    }
+
+    pub fn inputs_of(&self, fn_: &str, args: &[Expr]) -> Result<BTreeMap<String, Value>> {
+        let (params, _) = self.function(fn_)?;
+        if params.len() != args.len() {
+            return Err(Error::Arity {
+                fn_: fn_.into(),
+                expected: params.len(),
+                got: args.len(),
+            });
+        }
+        let mut ctx = Ctx::new();
+        let mut inputs = BTreeMap::new();
+        for (p, a) in params.iter().zip(args) {
+            let v = self.run(a, Vec::new(), &mut ctx)?;
+            inputs.insert(p.name.clone(), v.to_value());
+        }
+        return Ok(inputs);
     }
 
     fn load_untyped<'e>(v: &Value, path: &InputPath) -> Val<'e> {
@@ -1283,79 +1371,7 @@ impl<'a> Interpreter<'a> {
                 let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
                     continue;
                 };
-                let sole_input = 'sole_input: {
-                    let mut reads = BTreeSet::new();
-                    let mut pending = vec![body];
-                    while let Some(e) = pending.pop() {
-                        match e {
-                            Expr::Var { .. } | Expr::Proj { .. } => {
-                                let mut fields = Vec::new();
-                                let mut target = e;
-                                while let Expr::Proj { target: inner, field } = target {
-                                    fields.push(field.clone());
-                                    target = inner;
-                                }
-                                let Expr::Var { name } = target else {
-                                    break 'sole_input None;
-                                };
-                                fields.reverse();
-                                reads.insert((name.clone(), fields));
-                            },
-                            Expr::BoolLit { .. } |
-                            Expr::NatLit { .. } |
-                            Expr::IntLit { .. } |
-                            Expr::RatLit { .. } |
-                            Expr::Date { .. } |
-                            Expr::None => {
-                            },
-                            Expr::Ctor { args, .. } => pending.extend(args),
-                            Expr::Not { operand } | Expr::Neg { operand } | Expr::Some { value: operand } => {
-                                pending.push(operand)
-                            },
-                            Expr::And { left, right } |
-                            Expr::Or { left, right } |
-                            Expr::Iff { left, right } |
-                            Expr::Eq { left, right } |
-                            Expr::Lt { left, right } |
-                            Expr::Le { left, right } |
-                            Expr::Add { left, right } |
-                            Expr::Sub { left, right } |
-                            Expr::Mul { left, right } |
-                            Expr::Div { left, right } |
-                            Expr::Mod { left, right } |
-                            Expr::Min { left, right } |
-                            Expr::Max { left, right } |
-                            Expr::Pow { base: left, exponent: right } |
-                            Expr::Implies { premise: left, conclusion: right } => {
-                                pending.push(left);
-                                pending.push(right);
-                            },
-                            Expr::Ite { condition, then_branch, else_branch } => {
-                                pending.push(condition);
-                                pending.push(then_branch);
-                                pending.push(else_branch);
-                            },
-                            Expr::Call { .. } |
-                            Expr::Exists { .. } |
-                            Expr::Forall { .. } |
-                            Expr::Map { .. } |
-                            Expr::Filter { .. } |
-                            Expr::Fold { .. } |
-                            Expr::OptionBind { .. } |
-                            Expr::Cases { .. } |
-                            Expr::List { .. } |
-                            Expr::Cons { .. } |
-                            Expr::Record { .. } |
-                            Expr::Lam { .. } |
-                            Expr::App { .. } => break 'sole_input None,
-                        }
-                    }
-                    if reads.len() != 1 {
-                        break 'sole_input None;
-                    }
-                    break 'sole_input reads.into_iter().next().filter(|(_, fs)| !fs.is_empty());
-                };
-                let Some((var, fields)) = sole_input else {
+                let Some(Some((var, fields))) = undecided_read(&index, body) else {
                     continue;
                 };
                 let Some(param) = params.iter().find(|p| p.name == var) else {
@@ -2607,6 +2623,132 @@ fn truth(v: &Val) -> Result<Option<bool>> {
         Val::Unknown(_) => Ok(None),
         other => Err(Error::Type(format!("expected a proposition, got {other:?}"))),
     };
+}
+
+fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Option<(String, Vec<String>)>> {
+    let mut bound: BTreeSet<&str> = BTreeSet::new();
+    let mut reads: BTreeSet<(String, Vec<String>)> = BTreeSet::new();
+    let mut pending = vec![body];
+    let mut patterns: Vec<&Pattern> = Vec::new();
+    while let Some(e) = pending.pop() {
+        match e {
+            Expr::Var { .. } => { },
+            Expr::Proj { .. } => {
+                let mut fields = Vec::new();
+                let mut target = e;
+                while let Expr::Proj { target: inner, field } = target {
+                    fields.push(field.clone());
+                    target = inner;
+                }
+                match target {
+                    Expr::Var { name } => {
+                        fields.reverse();
+                        reads.insert((name.clone(), fields));
+                    },
+                    other => pending.push(other),
+                }
+            },
+            Expr::BoolLit { .. } |
+            Expr::NatLit { .. } |
+            Expr::IntLit { .. } |
+            Expr::RatLit { .. } |
+            Expr::Date { .. } |
+            Expr::None => {
+            },
+            Expr::Call { fn_, args } => {
+                let undecided =
+                    index
+                        .get(fn_.as_str())
+                        .and_then(|g| g.term.as_ref())
+                        .is_some_and(|t| t.status != horei_api::TermStatus::Defined);
+                if !undecided {
+                    pending.extend(args);
+                }
+            },
+            Expr::Ctor { args, .. } | Expr::List { elems: args } => pending.extend(args),
+            Expr::Record { fields, .. } => pending.extend(fields.iter().map(|(_, v)| v)),
+            Expr::Not { operand } | Expr::Neg { operand } | Expr::Some { value: operand } => pending.push(operand),
+            Expr::And { left, right } |
+            Expr::Or { left, right } |
+            Expr::Iff { left, right } |
+            Expr::Eq { left, right } |
+            Expr::Lt { left, right } |
+            Expr::Le { left, right } |
+            Expr::Add { left, right } |
+            Expr::Sub { left, right } |
+            Expr::Mul { left, right } |
+            Expr::Div { left, right } |
+            Expr::Mod { left, right } |
+            Expr::Min { left, right } |
+            Expr::Max { left, right } |
+            Expr::Cons { head: left, tail: right } |
+            Expr::Pow { base: left, exponent: right } |
+            Expr::Implies { premise: left, conclusion: right } => {
+                pending.push(left);
+                pending.push(right);
+            },
+            Expr::Ite { condition, then_branch, else_branch } => {
+                pending.push(condition);
+                pending.push(then_branch);
+                pending.push(else_branch);
+            },
+            Expr::Exists { var, over, body } |
+            Expr::Forall { var, over, body } |
+            Expr::Map { var, over, body } |
+            Expr::Filter { var, over, body } => {
+                bound.insert(var);
+                pending.push(over);
+                pending.push(body);
+            },
+            Expr::Fold { acc, var, init, over, body } => {
+                bound.insert(acc);
+                bound.insert(var);
+                pending.push(init);
+                pending.push(over);
+                pending.push(body);
+            },
+            Expr::OptionBind { var, value, body } => {
+                bound.insert(var);
+                pending.push(value);
+                pending.push(body);
+            },
+            Expr::Cases { targets, arms } => {
+                pending.extend(targets);
+                for (ps, arm) in arms {
+                    patterns.extend(ps);
+                    pending.push(arm);
+                }
+            },
+            Expr::Lam { params, body } => {
+                bound.extend(params.iter().map(String::as_str));
+                pending.push(body);
+            },
+            Expr::App { fn_, args } => {
+                pending.push(fn_);
+                pending.extend(args);
+            },
+        }
+    }
+    while let Some(p) = patterns.pop() {
+        match p {
+            Pattern::Bind { name } => {
+                bound.insert(name);
+            },
+            Pattern::Alias { name, pattern } => {
+                bound.insert(name);
+                patterns.push(pattern);
+            },
+            Pattern::Ctor { fields, .. } => patterns.extend(fields),
+            Pattern::Any | Pattern::Int { .. } | Pattern::Nat { .. } | Pattern::Rat { .. } => { },
+        }
+    }
+    reads.retain(
+        |(var, fields)| !bound.contains(var.as_str()) && fields.last().map(String::as_str) != Some("番号"),
+    );
+    if reads.len() > 1 {
+        return None;
+    }
+    return Some(reads.into_iter().next());
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

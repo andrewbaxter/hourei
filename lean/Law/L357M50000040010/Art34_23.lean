@@ -45,11 +45,10 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
     Decidable («第三十四条の二十三第二号_銀行持株会社の関連法人等» w x h c) := by
   unfold «第三十四条の二十三第二号_銀行持株会社の関連法人等»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の二十五_内閣府令で定める特殊の関係のある会社»
 /-- 第三十四条の二十三: 法第五十二条の二十五に規定する内閣府令で定める特殊の関係のある会社は、次に掲げる者
 （当該銀行持株会社の子法人等又は関連法人等）とする。c は銀行持株会社 h とこれに当たる関係にある。 -/
 @[provision "34_23/1", term "銀行持株会社と内閣府令で定める特殊の関係のある会社（第三十四条の二十三）"
-    en "company having a special relationship with a bank holding company (Article 34-23)"]
+    en "company having a special relationship with a bank holding company (Article 34-23)", defines «銀行法».«第五十二条の二十五_内閣府令で定める特殊の関係のある会社»]
 def «第三十四条の二十三_銀行持株会社と特殊の関係のある会社» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (h c : «主体») : Prop :=
   «第三十四条の二十三第一号_銀行持株会社の子法人等» w x h c ∨

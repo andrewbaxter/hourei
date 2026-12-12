@@ -19,7 +19,7 @@ import Law.L357M50000040010.Art14_11_12_2
   各欄は同じ事実を問うものであり、第三十四条の三第十項の「勧誘又は締結」は読替え後の「勧誘又は媒介」を行つた日とする。
 * 承諾日（第一号）は、法第五十二条の六十の十七の申出の記録の `«第三十四条の三第九項の申出を承諾した日»` による。
 * 本条は法第五十二条の六十の十七の委任事項
-  `«銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»` に答える（`DEFINES`）。
+  `«銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»` に答える（`defines`）。
   書面を交付する義務そのものは法第五十二条の六十の十七で符号化されている。
 * 「特定預金等契約」（法第十三条の四）、「対象契約」（金融商品取引法第三十四条の三第二項）及び「法人」は、
   書面に記載すべき旨の内容を示す語であり、本条はある契約や者がそれに当たるかを判断しない。
@@ -109,12 +109,11 @@ instance (x : «第三十四条の六十三の三十八の交付する書面») 
 
 /-! ## 柱書 -/
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»
 /-- 柱書: 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第十一項に規定する内閣府令で定める
 事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
 @[provision "34_63_38/1",
   term "特定投資家以外の顧客への復帰申出をした法人に交付する書面の記載事項（電子決済等取扱業者）"
-    en "matters to be stated in the document delivered to a corporation requesting to return to non-professional treatment (electronic settlement handling service provider)"]
+    en "matters to be stated in the document delivered to a corporation requesting to return to non-professional treatment (electronic settlement handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
 def «第三十四条の六十三の三十八の内閣府令で定める事項をすべて記載した»
     (x : «第三十四条の六十三の三十八の交付する書面») : Prop :=
   «第三十四条の六十三の三十八第一号の事項を記載した» x ∧

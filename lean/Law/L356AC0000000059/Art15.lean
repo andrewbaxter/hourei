@@ -40,7 +40,7 @@ structure «第十五条の銀行の休日» where
   «第十五条の政令で定める日» : «第十五条第一項の政令で定める日の一覧»
   deriving Repr, DecidableEq
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art5 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art5 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:5 «第十五条第一項の政令で定める日»
 /-- 第一項: 日 d が政令で定める日（銀行法施行令第五条）である。同条が本条を参照するので一覧を入力とする。 -/
 @[provision "15/1", term "政令で定める日（銀行の休日）" en "days specified by Cabinet Order (bank holidays)"

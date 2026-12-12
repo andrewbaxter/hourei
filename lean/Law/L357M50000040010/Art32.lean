@@ -147,10 +147,9 @@ instance (x : «施行規則第三十二条_従たる外国銀行支店の設置
     Decidable («施行規則第三十二条第一項第二号» x) := by
   unfold «施行規則第三十二条第一項第二号»; infer_instance
 
--- DEFINES «銀行法».«第四十七条の三_内閣府令で定める場合»
 /-- 第一項: 法第四十七条の三に規定する内閣府令で定める場合は、次に掲げる場合（第一号・第二号）とする。 -/
 @[provision "32/1", term "従たる外国銀行支店の設置等の認可を要しない場合"
-    en "cases exempt from authorization of establishment etc. of secondary branches of a foreign bank"]
+    en "cases exempt from authorization of establishment etc. of secondary branches of a foreign bank", defines «銀行法».«第四十七条の三_内閣府令で定める場合»]
 def «施行規則第三十二条第一項の内閣府令で定める場合» (x : «施行規則第三十二条_従たる外国銀行支店の設置等の事実») :
     Prop :=
   «施行規則第三十二条第一項第一号» x ∨ «施行規則第三十二条第一項第二号» x
@@ -262,10 +261,9 @@ def «施行規則第三十二条第二項の提出義務» (x : «施行規則�
       x.«施行規則第三十二条_認可を受けようとする行為».«施行規則第三十二条_第四十七条の三の事実».«第四十七条の三_行為をしようとする日»)
   else none
 
--- DEFINES «銀行法».«第四十七条の三_内閣府令で定めるところによる»
 /-- 第二項の義務を満たす: 当該行為をしようとする日までに、各号の書面を添付した認可申請書を金融庁長官等に提出
 した（義務が生じない場合を含む。）。 -/
-@[provision "32/2"]
+@[provision "32/2", defines «銀行法».«第四十七条の三_内閣府令で定めるところによる»]
 def «施行規則第三十二条第二項の提出義務を満たす» (x : «施行規則第三十二条_認可の申請») : Prop :=
   ∀ d ∈ («施行規則第三十二条第二項の提出義務» x).toList,
     (∃ f ∈ x.«施行規則第三十二条_認可申請書を提出した日».toList, d.metBy f false = true) ∧

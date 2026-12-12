@@ -14,7 +14,7 @@ import Law.L356AC0000000059.Art59
   法第五十六条の `«第五十六条の事由»`、第六号の通知は法第五十七条の六の `«第五十七条の六の通知の契機»` を
   用いる。本条は権限を名指すのみで、各条の処分の要件の判定を求めない。
 * 第二号は法第五十七条の六第一項第四号（同じ文言）の `«第五十七条の六第一項第四号の処分»` を呼ぶ。
-* `«第十七条_金融庁長官へ委任される権限から除かれる権限»` は法の `«委任除外の権限»` に答える（`DEFINES`）。
+* `«第十七条_金融庁長官へ委任される権限から除かれる権限»` は法の `«委任除外の権限»` に答える（`defines`）。
 -/
 
 open Horei
@@ -109,11 +109,10 @@ instance (c : «第五十七条の六の通知の契機») : Decidable («第十
 
 /-! ## 第一項 -/
 
--- DEFINES «銀行法».«委任除外の権限»
 /-- 第一項: 法第五十九条第一項に規定する政令で定めるもの（金融庁長官へ委任される権限から除かれる権限）は、
 次に掲げるものとする。 -/
 @[provision "17/1", term "金融庁長官へ委任される権限から除かれる権限"
-    en "authority excluded from delegation to the Commissioner of the Financial Services Agency"]
+    en "authority excluded from delegation to the Commissioner of the Financial Services Agency", defines «銀行法».«委任除外の権限»]
 def «第十七条_金融庁長官へ委任される権限から除かれる権限» (k : «第十七条_内閣総理大臣の権限») : Prop :=
   match k with
   | .«処分» p =>

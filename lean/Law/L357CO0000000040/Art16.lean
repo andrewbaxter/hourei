@@ -82,11 +82,10 @@ structure «第十六条_外国銀行主要株主の役員等の事実» where
 
 /-! ## 第一項 -/
 
--- DEFINES «銀行法».«第五十二条の十六_政令で定める事項»
 /-- 第一項: 法第五十二条の十六の規定による外国銀行主要株主（同条に規定する外国銀行主要株主をいう。）に対する
 法の規定の適用の場合である。 -/
 @[provision "16/1", term "外国銀行主要株主に対する法の規定の適用"
-    en "application of the Act to a foreign major shareholder of a bank"]
+    en "application of the Act to a foreign major shareholder of a bank", defines «銀行法».«第五十二条の十六_政令で定める事項»]
 def «第十六条_外国銀行主要株主に対する法の適用» (x : «第十六条_外国銀行主要株主の役員等の事実») : Prop :=
   «外国銀行主要株主» x.«第十六条_外国銀行主要株主の事実»
 

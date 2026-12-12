@@ -8,6 +8,7 @@ pub use check::{
     check,
     coverage,
     explain,
+    link_references,
     Coverage,
     Finding,
     LawIndex,

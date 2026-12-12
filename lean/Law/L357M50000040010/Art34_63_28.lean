@@ -19,7 +19,7 @@ import Law.L357M50000040010.Art13_8
     十六第六号・第七号の定義で、手続を実施する者の指定の状況について判断する。
   - 第十三条の八の金融商品取引業協会等による手段は本条の措置に当たらない。
 * 第一項・第二項の定義は、法第五十二条の六十の十五の委任事項 `«第五十二条の六十の十五_苦情処理措置に準ずる措置»`・
-  `«第五十二条の六十の十五_紛争解決措置に準ずる措置»` に答える（`DEFINES` 行）。
+  `«第五十二条の六十の十五_紛争解決措置に準ずる措置»` に答える（`defines` 属性）。
 * 「電子決済等取扱業務関連苦情」「電子決済等取扱業務関連紛争」は法第二条の `«苦情又は紛争»` と
   `«電子決済等取扱業務»` で定める。
 -/
@@ -168,11 +168,10 @@ def «第三十四条の六十三の二十八第一項第四号» (x : «第三�
 instance (x : «第三十四条の六十三の二十八の事実») : Decidable («第三十四条の六十三の二十八第一項第四号» x) := by
   unfold «第三十四条の六十三の二十八第一項第四号»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十五_苦情処理措置に準ずる措置»
 /-- 第一項: 法第五十二条の六十の十五第一項第二号に規定する苦情処理措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
 @[provision "34_63_28/1", term "苦情処理措置として内閣府令で定める措置（電子決済等取扱業務）"
-    en "complaint handling measures for electronic settlement handling services specified by Cabinet Office Order"]
+    en "complaint handling measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_苦情処理措置に準ずる措置»]
 def «第三十四条の六十三の二十八_苦情処理措置» (x : «第三十四条の六十三の二十八の事実») : Prop :=
   «第三十四条の六十三の二十八第一項第一号» x ∨ «第三十四条の六十三の二十八第一項第二号» x ∨
   «第三十四条の六十三の二十八第一項第三号» x ∨ «第三十四条の六十三の二十八第一項第四号» x
@@ -228,11 +227,10 @@ def «第三十四条の六十三の二十八第二項第四号» (x : «第三�
 instance (x : «第三十四条の六十三の二十八の事実») : Decidable («第三十四条の六十三の二十八第二項第四号» x) := by
   unfold «第三十四条の六十三の二十八第二項第四号»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十五_紛争解決措置に準ずる措置»
 /-- 第二項: 法第五十二条の六十の十五第一項第二号に規定する紛争解決措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
 @[provision "34_63_28/2", term "紛争解決措置として内閣府令で定める措置（電子決済等取扱業務）"
-    en "dispute resolution measures for electronic settlement handling services specified by Cabinet Office Order"]
+    en "dispute resolution measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_紛争解決措置に準ずる措置»]
 def «第三十四条の六十三の二十八_紛争解決措置» (x : «第三十四条の六十三の二十八の事実») : Prop :=
   «第三十四条の六十三の二十八第二項第一号» x ∨ «第三十四条の六十三の二十八第二項第二号» x ∨
   «第三十四条の六十三の二十八第二項第三号» x ∨ «第三十四条の六十三の二十八第二項第四号» x

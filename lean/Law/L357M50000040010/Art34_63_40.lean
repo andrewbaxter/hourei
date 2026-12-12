@@ -8,7 +8,7 @@ import Law.L357M50000040010.Art14_11_14
 準用金融商品取引法（法第五十二条の六十の十七において準用する金融商品取引法）第三十四条の四第一項第二号の
 「その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件」（第一号〜第三号の
 全てに該当すること）を符号化する。法第五十二条の六十の十七の委任事項
-`«銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»` に答える（DEFINES）。
+`«銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»` に答える（defines）。
 
 * 第一号・第二号は、法第十三条の四について同じ要件を定める第十四条の十一の十四と同じ文言である。申出者の資産は
   同条の `«第十四条の十一の十四の申出者の資産»` をそのまま用い、資産の見込額（判断を要する事項）、第二号の
@@ -150,11 +150,10 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十の申�
 
 /-! ## 柱書 -/
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»
 /-- 柱書: 準用金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件（その知識、経験及び財産の
 状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる要件の全てに該当することとする。 -/
 @[provision "34_63_40/1", term "特定投資家に相当する者として内閣府令で定める要件（電子決済等取扱業者）"
-    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (electronic payment handling service providers)"]
+    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (electronic payment handling service providers)", defines «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»]
 def «第三十四条の六十三の四十の特定投資家に相当する者の要件» (w : «関係者»)
     (x : «第三十四条の六十三の四十の申出に関する事実») : Prop :=
   «第三十四条の六十三の四十第一号の要件» x ∧ «第三十四条の六十三の四十第二号の要件» x ∧

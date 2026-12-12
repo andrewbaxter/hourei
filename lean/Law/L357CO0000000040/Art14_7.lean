@@ -17,7 +17,7 @@ import Law.L357CO0000000040.Art1_2
   「発行済株式等の百分の五十を超える株式等を保有している」は同条の `«過半の株式等を保有している»` を呼ぶ。
   所属外国銀行は、関係する者のうち番号が委託契約の相手方のものとする。
 * 法第五十二条の二の八の PLACEHOLDER `«銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»` は、本条の
-  `«所属外国銀行と特殊の関係のある者»` に置き換えるべきもの（DEFINES 行を付す。）。
+  `«所属外国銀行と特殊の関係のある者»` に置き換えるべきもの（`defines` 属性を付す。）。
 -/
 
 open Horei «銀行法»
@@ -107,11 +107,10 @@ instance (x : «第十四条の七の事実») (y : «特殊関係者の判定�
     Decidable («第十四条の七第五号に掲げる者» x y) := by
   unfold «第十四条の七第五号に掲げる者»; infer_instance
 
--- DEFINES «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»
 /-- 第一項: 法第五十二条の二の八に規定する政令で定める特殊の関係のある者（所属外国銀行と特殊の関係のある者）は、
 次に掲げる者とする。 -/
 @[provision "14_7/1", term "所属外国銀行と政令で定める特殊の関係のある者（施行令）"
-    en "person in a special relationship with the principal foreign bank (Cabinet Order Article 14-7)"]
+    en "person in a special relationship with the principal foreign bank (Cabinet Order Article 14-7)", defines «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»]
 def «所属外国銀行と特殊の関係のある者» (x : «第十四条の七の事実») (y : «特殊関係者の判定に関係する者») :
     Prop :=
   «第十四条の七第一号に掲げる者» x y ∨ «第十四条の七第二号に掲げる者» x y ∨

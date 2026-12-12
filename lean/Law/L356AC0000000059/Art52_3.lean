@@ -335,7 +335,7 @@ instance (x : «変更報告書に係る変更の事実») : Decidable («変更
 
 /-! ## 第二項 短期大量譲渡の記載 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art15_3 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art15_3 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:15_3 «短期間に大量の議決権を譲渡したものとして政令で定める基準»
 /-- 第二項: 短期間に大量の議決権を譲渡したものとして政令で定める基準（銀行法施行令第十五条の三）
 に該当する。同令が本条を参照するので入力とする。 -/

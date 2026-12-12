@@ -32,7 +32,7 @@ import Law.L357CO0000000040.Art17_2
 * 第四項の金融庁長官の指定は、その長官権限が指定されたかの入力とする。第五項の告示は前条第五項と同じ形の
   義務であり、前条の `«第十七条の二第五項_告示義務»` をこの条の指定の事実について呼ぶ。
 * `«第十七条の二の二第一項_財務局長等に委任される»` は法第五十九条第二項の `«銀行法».«政令による再委任»`
-  の一部に答える（`DEFINES-PART`）。
+  の一部に答える（`defines part`）。
 -/
 
 
@@ -307,11 +307,10 @@ instance (x : «第十七条の二の二の長官権限の行使») :
     Decidable («第十七条の二の二第四項_金融庁長官の指定するもの» x) := by
   unfold «第十七条の二の二第四項_金融庁長官の指定するもの»; infer_instance
 
--- DEFINES-PART «銀行法».«政令による再委任»
 /-- 第一項本文: 銀行議決権大量保有者に関する長官権限のうち第一項各号に掲げるもの（第四項の指定するものを除く。）
 は、主たる事務所等の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
 @[provision "17_2_2/1", term "銀行議決権大量保有者に関する長官権限の委任"
-    en "delegation of Commissioner's authority over large-volume holders of bank voting rights"]
+    en "delegation of Commissioner's authority over large-volume holders of bank voting rights", defines part «銀行法».«政令による再委任»]
 def «第十七条の二の二第一項_財務局長等に委任される» (x : «第十七条の二の二の長官権限の行使») : Prop :=
   «第十七条の二の二_銀行議決権大量保有者である» x ∧
   «第十七条の二の二第一項各号に掲げる長官権限» x.«第十七条の二の二_行使する長官権限» ∧

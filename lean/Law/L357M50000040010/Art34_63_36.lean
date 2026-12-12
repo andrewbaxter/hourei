@@ -17,7 +17,7 @@ import Law.L357M50000040010.Art14_11_11
   第二項第二号の記載は、承諾を行つた電子決済等取扱業者のみから取り扱われる旨の記載として問う。
 * 第一項は法第五十二条の六十の十七の委任事項
   `«銀行法».«第五十二条の六十の十七_第三十四条の三第二項第四号イの事項を記載した»` に、第二項は
-  `«銀行法».«第五十二条の六十の十七_第三十四条の三第二項第七号の事項を記載した»` に答える（`DEFINES`）。
+  `«銀行法».«第五十二条の六十の十七_第三十四条の三第二項第七号の事項を記載した»` に答える（`defines`）。
   同意を得る義務そのものは法第五十二条の六十の十七で符号化されている。
 * 「対象契約」「申出者」「期限日」「承諾日」、金融商品取引法第四十五条各号及び同条ただし書は、書面に記載すべき
   旨の内容を示す語であり、本条はある契約や者がそれに当たるか、同条が適用されるかを判断しない。第一項括弧書の
@@ -70,14 +70,13 @@ def «第三十四条の六十三の三十六_第十四条の十一の十一の�
 
 /-! ## 第一項 -/
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十四条の三第二項第四号イの事項を記載した»
 /-- 第一項: 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第二項第四号イに規定する内閣府令で
 定める事項は、法第五十二条の六十の十七において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に
 掲げる規定は、対象契約に関して申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には
 適用されない旨とする。書面にその旨を記載した（第十四条の十一の十一第一項と同じ。）。 -/
 @[provision "34_63_36/1",
   term "特定投資家として取り扱う場合の適用の特例の内容として内閣府令で定める事項（電子決済等取扱業者）"
-    en "matters on the special application of the Act specified by Cabinet Office Ordinance (corporate applicant, electronic settlement handling service provider)"]
+    en "matters on the special application of the Act specified by Cabinet Office Ordinance (corporate applicant, electronic settlement handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の三第二項第四号イの事項を記載した»]
 def «第三十四条の六十三の三十六第一項の事項を記載した» (x : «第三十四条の六十三の三十六の同意を行う書面») : Prop :=
   «第十四条の十一の十一第一項の事項を記載した» («第三十四条の六十三の三十六_第十四条の十一の十一の書面» x)
 
@@ -122,12 +121,11 @@ instance (x : «第三十四条の六十三の三十六の同意を行う書面�
     Decidable («第三十四条の六十三の三十六第二項第三号の事項を記載した» x) := by
   unfold «第三十四条の六十三の三十六第二項第三号の事項を記載した»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十四条の三第二項第七号の事項を記載した»
 /-- 第二項: 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第二項第七号に規定する内閣府令で
 定める事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
 @[provision "34_63_36/2",
   term "特定投資家として取り扱う場合の同意書面のその他の記載事項（法人・電子決済等取扱業者）"
-    en "other matters to be stated in the consent document (corporate applicant, electronic settlement handling service provider)"]
+    en "other matters to be stated in the consent document (corporate applicant, electronic settlement handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の三第二項第七号の事項を記載した»]
 def «第三十四条の六十三の三十六第二項の事項をすべて記載した»
     (x : «第三十四条の六十三の三十六の同意を行う書面») : Prop :=
   «第三十四条の六十三の三十六第二項第一号の事項を記載した» x ∧

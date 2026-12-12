@@ -17,7 +17,7 @@ import Law.L357M50000040010.Art14_11_25
 * ただし書の「これらの事項に係る情報の提供をすることができない場合」は判断を要する（第十四条の十一の二十五の
   `status "open"` の語による）。
 * 本条は法第五十二条の六十の十七の委任事項
-  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»` に答える（`DEFINES`）。
+  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»` に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -108,14 +108,13 @@ instance (x : «第三十四条の六十三の五十三の対価の情報») :
     Decidable («第三十四条の六十三の五十三_その旨及びその理由を提供した» x) := by
   unfold «第三十四条の六十三の五十三_その旨及びその理由を提供した»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»
 /-- 第一項: 準用金融商品取引法第三十七条の三第一項第四号に規定する内閣府令で定める
 ものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類
 ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条に
 おいて同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の
 提供をすることができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
 @[provision "34_63_53/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（電子決済等取扱業者・特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (electronic settlement handling service provider, specified deposit contract)"]
+    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (electronic settlement handling service provider, specified deposit contract)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»]
 def «第三十四条の六十三の五十三の対価に関する事項を提供した» (x : «第三十四条の六十三の五十三の対価の情報») : Prop :=
   if «第三十四条の六十三の五十三_情報の提供をすることができない場合» x then
     «第三十四条の六十三の五十三_その旨及びその理由を提供した» x

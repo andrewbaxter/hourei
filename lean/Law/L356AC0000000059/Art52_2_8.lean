@@ -62,7 +62,7 @@ structure «第五十二条の二の八の事実» where
 
 /-! ## 第一項 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art14_7 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art14_7 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:14_7 «施行令第十四条の七_所属外国銀行と特殊の関係のある者»
 /-- 第一項括弧書: 当該所属外国銀行と政令で定める特殊の関係のある者（銀行法施行令第十四条の七が定める。同条は
 本条を参照するので、委任事項の入力とする。）。 -/

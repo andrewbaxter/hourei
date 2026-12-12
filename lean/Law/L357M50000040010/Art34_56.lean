@@ -254,11 +254,10 @@ def «第三十四条の五十六第二項第六号» (x : «第三十四条の�
 instance (x : «第三十四条の五十六の臨時休業等の事実») : Decidable («第三十四条の五十六第二項第六号» x) := by
   unfold «第三十四条の五十六第二項第六号»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の四十七第一項の内閣府令で定める場合»
 /-- 第二項: 法第五十二条の四十七第一項に規定する内閣府令で定める場合（次項に規定する内閣府令で定める場合を除く。）
 は、次に掲げる場合（第一号〜第六号のいずれか）とする。 -/
 @[provision "34_56/2", term "特定銀行代理業者の臨時休業等の届出等を要しない場合"
-    en "cases exempt from notification of temporary closure (specified bank agent)"]
+    en "cases exempt from notification of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項の内閣府令で定める場合»]
 def «第三十四条の五十六第二項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の五十六第二項第一号» x ∨ «第三十四条の五十六第二項第二号» x ∨ «第三十四条の五十六第二項第三号» x ∨
     «第三十四条の五十六第二項第四号» x ∨ «第三十四条の五十六第二項第五号» x ∨ «第三十四条の五十六第二項第六号» x
@@ -268,11 +267,10 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
 
 /-! ## 第三項 法第五十二条の四十七第一項のその他の内閣府令で定める場合 -/
 
--- DEFINES «銀行法».«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»
 /-- 第三項: 法第五十二条の四十七第一項に規定するその他の内閣府令で定める場合は、第三十四条の四十第三項各号に掲げる
 場合とする（当該特定銀行代理業者についての第三十四条の四十の事実に同項を適用する。）。 -/
 @[provision "34_56/3", term "特定銀行代理業者の臨時休業等の閲覧を要しない場合"
-    en "cases exempt from public inspection of temporary closure (specified bank agent)"]
+    en "cases exempt from public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»]
 def «第三十四条の五十六第三項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の四十第三項_内閣府令で定める場合»
     («第三十四条の五十六_法第五十二条の四十六の事実» x).«第五十二条の四十六_第三十四条の四十の事実»
@@ -300,10 +298,9 @@ def «第三十四条の五十六第五項第二号» (x : «第三十四条の�
 instance (x : «第三十四条の五十六の臨時休業等の事実») : Decidable («第三十四条の五十六第五項第二号» x) := by
   unfold «第三十四条の五十六第五項第二号»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の四十七第二項の内閣府令で定める場合»
 /-- 第五項: 法第五十二条の四十七第二項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
 @[provision "34_56/5", term "特定銀行代理業者の臨時休業等の掲示及び閲覧を要しない場合"
-    en "cases exempt from posting and public inspection of temporary closure (specified bank agent)"]
+    en "cases exempt from posting and public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第二項の内閣府令で定める場合»]
 def «第三十四条の五十六第五項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の五十六第五項第一号» x ∨ «第三十四条の五十六第五項第二号» x
 
@@ -312,10 +309,9 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
 
 /-! ## 法第五十二条の四十七の適用 -/
 
--- DEFINES «銀行法».«第五十二条の四十七第一項の内閣府令で定めるところによる閲覧»
 /-- 第四項: 法第五十二条の四十七第一項の規定による閲覧に供する措置を、当該特定銀行代理業者のウェブサイトに掲載する
 方法によりした（同項の「内閣府令で定めるところにより」）。 -/
-@[provision "34_56/4"]
+@[provision "34_56/4", defines «銀行法».«第五十二条の四十七第一項の内閣府令で定めるところによる閲覧»]
 def «第三十四条の五十六第四項_ウェブサイトに掲載する方法による閲覧» (x : «第三十四条の五十六の臨時休業等の事実») :
     Prop :=
   x.«第三十四条の五十六_閲覧に供する措置をウェブサイトに掲載する方法によりした» = true

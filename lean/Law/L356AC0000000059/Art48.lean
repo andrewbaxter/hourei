@@ -74,7 +74,7 @@ structure «第四十八条の報告又は資料の提出の求めの事実» wh
 
 /-! ## 第一項 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art14 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art14 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:14 «第四十八条_外国銀行と政令で定める特殊の関係のある者»
 /-- 第一項括弧書: 番号 n の者が、外国銀行と政令（銀行法施行令第十四条: 同令第一条の二第一号から第五号までに
 掲げる者）で定める特殊の関係のある者である。同令が本条を参照するので一覧を入力とする。 -/

@@ -113,9 +113,8 @@ instance (x : «記載事項の提供») :
 /-- 第一項: 準用金融商品取引法第三十四条の二第四項（準用金融商品取引法第三十四条の三第十二項（準用金融商品取引法
 第三十四条の四第六項において準用する場合を含む。）及び第三十四条の四第三項において準用する場合を含む。）に規定する
 内閣府令で定めるものは、次に掲げるものとする。 -/
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»
 @[provision "34_63_31/1", term "準用金融商品取引法第三十四条の二第四項に規定する内閣府令で定めるもの（電子決済等取扱業者）"
-    en "electronic means specified by Cabinet Office Ordinance under FIEA Art. 34-2(4) as applied by Art. 52-60-17 of the Act"]
+    en "electronic means specified by Cabinet Office Ordinance under FIEA Art. 34-2(4) as applied by Art. 52-60-17 of the Act", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»]
 def «第三十四条の六十三の三十一第一項の方法» (x : «記載事項の提供») : Prop :=
   «第三十四条の六十三の三十一第一項第一号の方法» x ∨ «第三十四条の六十三の三十一第一項第二号の方法» x
 

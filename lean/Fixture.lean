@@ -1,5 +1,7 @@
 import Fixture.Base
 import Fixture.Licence
+import Fixture.Order
+import Fixture.Guidance
 import Fixture.Amend1
 import Fixture.Amend2
 import Fixture.BillA

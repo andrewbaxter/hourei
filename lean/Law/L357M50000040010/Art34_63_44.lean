@@ -20,7 +20,7 @@ import Law.L357M50000040010.Art14_11_16_3
   第四項の申出と同条第五項の承諾の日を `«第三十四条の三第九項の申出を承諾した日»`（第三十四条の四第五項を含む。）で
   持つ。承諾日（第一号）はそれによる。
 * 本条は法第五十二条の六十の十七の `«銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»`
-  に、申出者が個人である場合（第三十四条の四第六項による準用）について答える（`DEFINES-PART`。法人の場合は別の条が
+  に、申出者が個人である場合（第三十四条の四第六項による準用）について答える（`defines part`。法人の場合は別の条が
   答える。）。書面を交付する義務そのものは法第五十二条の六十の十七で符号化されている。
 -/
 -- lint: allow party 34_63_44/1/3 「申出をした個人」は書面に記載する旨の内容（その個人を再び特定投資家以外の顧客として取り扱う旨）を示す語であり、本号はある者が個人であるかを判断しない。第三十四条の四第四項の申出をすることができる者であるかは法第五十二条の六十の十七で判断される。
@@ -106,12 +106,11 @@ instance (x : «第三十四条の六十三の四十四の交付する書面») 
 
 /-! ## 第一項 -/
 
--- DEFINES-PART «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»
 /-- 第一項: 準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第十一項に規定する
 内閣府令で定める事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
 @[provision "34_63_44/1",
   term "特定投資家以外の顧客への復帰申出をした個人に交付する書面の記載事項（電子決済等取扱業者）"
-    en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (electronic payment handling service provider)"]
+    en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
 def «第三十四条の六十三の四十四の内閣府令で定める事項をすべて記載した»
     (x : «第三十四条の六十三の四十四の交付する書面») : Prop :=
   «第三十四条の六十三の四十四第一号の事項を記載した» x ∧

@@ -31,7 +31,7 @@ import Law.L357M50000040010.Art34_2_17
   情報を十分に確認すべき旨）は、広告等に表示したかを入力とする（同条の定義は景品その他の物品の表示の構造の上にあり、
   広告等には用いられない。）。
 * 本条第一項は `«銀行法施行令».«第十四条の五第二項_これに準ずるものとして内閣府令で定める方法»`、第二項は
-  `«銀行法施行令».«第十四条の五第二項第二号の事項を表示した»` に答える（`DEFINES`）。
+  `«銀行法施行令».«第十四条の五第二項第二号の事項を表示した»` に答える（`defines`）。
 -/
 
 open Horei «銀行法» «銀行法施行令»
@@ -173,10 +173,9 @@ def «第三十四条の二の二十一第三号の方法» (x : «第三十四�
 instance (x : «第三十四条の二の二十一の広告等») : Decidable («第三十四条の二の二十一第三号の方法» x) := by
   unfold «第三十四条の二の二十一第三号の方法»; infer_instance
 
--- DEFINES «銀行法施行令».«第十四条の五第二項_これに準ずるものとして内閣府令で定める方法»
 /-- 第一項: 令第十四条の五第二項に規定する内閣府令で定める方法は、次に掲げるもの（第一号〜第三号）とする。 -/
 @[provision "34_2_21/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法（外国銀行代理銀行）"
-    en "methods equivalent to broadcasting through a basic broadcaster's facilities (foreign bank agency bank)"]
+    en "methods equivalent to broadcasting through a basic broadcaster's facilities (foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第二項_これに準ずるものとして内閣府令で定める方法»]
 def «第三十四条の二の二十一第一項の方法» (x : «第三十四条の二の二十一の広告等») : Prop :=
   «第三十四条の二の二十一第一号の方法» x ∨ «第三十四条の二の二十一第二号の方法» x ∨
     «第三十四条の二の二十一第三号の方法» x
@@ -186,11 +185,10 @@ instance (x : «第三十四条の二の二十一の広告等») : Decidable («
 
 /-! ## 第二項 -/
 
--- DEFINES «銀行法施行令».«第十四条の五第二項第二号の事項を表示した»
 /-- 第二項: 令第十四条の五第二項第二号に規定する内閣府令で定める事項は、第三十四条の二の十七第三号ニに掲げる事項
 （第三十四条の二の二十三第一項に規定する方法により提供される情報を十分に確認すべき旨）とする。それを表示した。 -/
 @[provision "34_2_21/2", term "令第十四条の五第二項第二号に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Cabinet Order Art. 14-5(2)(ii)"]
+    en "matters specified by Cabinet Office Ordinance under Cabinet Order Art. 14-5(2)(ii)", defines «銀行法施行令».«第十四条の五第二項第二号の事項を表示した»]
 def «第三十四条の二の二十一第二項の事項を表示した» (x : «第三十四条の二の二十一の広告等») : Prop :=
   x.«第三十四条の二の二十一_情報を十分に確認すべき旨を広告等に表示した» = true
 

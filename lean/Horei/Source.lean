@@ -88,6 +88,26 @@ structure Application where
   readings : List (String × String) := []
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
+/-- How a definition relates to the definition it supplies. -/
+inductive DefinitionRole where
+  /-- A subordinate instrument fills in what a superior one delegates
+  (「政令で定める」「内閣府令で定める」…). Law. -/
+  | fillIn
+  /-- An authority's reading of a term (guidance, case law): how that authority
+  applies it, not law. -/
+  | reading
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
+/-- A definition this declaration supplies for another one (`@[defines …]`):
+the delegated definition it answers, whether it answers it whole or only in
+part (several provisions filling one delegation together), and the role. -/
+structure Definition where
+  /-- The supplied declaration's full name, as the export writes names. -/
+  name : String
+  part : Bool := false
+  role : DefinitionRole := .fillIn
+  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+
 /-- Status of a term. -/
 inductive TermStatus where
   /-- An ordinary term defined (or used with its plain meaning) in the source. -/

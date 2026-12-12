@@ -19,7 +19,7 @@ import Law.L356AC0000000059.Art13_4
   別の入力とする。
 * 内閣府令で定める対価・準ずる事項・準ずる方法は委任事項の入力とする（施行規則は未符号化）。
 * 本条は法第十三条の四の委任事項 `«銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»` に答える
-  （`DEFINES`）。
+  （`defines`）。
 -/
 
 open Horei «銀行法»
@@ -248,11 +248,10 @@ instance (x : «第四条の五の広告の事実») : Decidable («第四条の
 
 /-! ## 政令で定めるもの -/
 
--- DEFINES «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»
 /-- 第一項・第二項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるものを表示した。第二項の方法による
 広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に掲げるもの。 -/
 @[provision "4_5/1", term "特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment concerning specified deposit contracts (Cabinet Order)"]
+    en "important matters affecting customers' judgment concerning specified deposit contracts (Cabinet Order)", defines «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»]
 def «第四条の五の政令で定めるものを表示した» (x : «第四条の五の広告の事実») : Prop :=
   if «第四条の五第二項の方法によりする場合» x then «第四条の五第二項の事項を表示した» x
   else «第四条の五第一項の事項を表示した» x

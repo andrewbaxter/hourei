@@ -99,7 +99,7 @@ structure «第五十二条の二十一の三の銀行持株会社の事実» wh
 
 /-! ## 第二項 親金融機関等 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:16_2_2/1 «第五十二条の二十一の三第二項の政令で定める者»
 /-- 第二項: 当該銀行持株会社と密接な関係を有する者として政令で定める者（銀行法施行令第十六条の二の二
 第一項）。同令が本条を参照するので入力とする。 -/
@@ -114,7 +114,7 @@ instance (f : «第五十二条の二十一の三の金融機関等の事実») 
     Decidable («第五十二条の二十一の三第二項の政令で定める者» f) := by
   unfold «第五十二条の二十一の三第二項の政令で定める者»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:16_2_2/2 «第五十二条の二十一の三第二項の政令で定める金融業を行う者»
 /-- 第二項: その他政令で定める金融業を行う者（銀行法施行令第十六条の二の二第二項。同令が本条を参照するので
 入力）。 -/
@@ -170,7 +170,7 @@ instance (w : «関係者») (h p : «主体») (f : «第五十二条の二十�
 
 /-! ## 第三項 子金融機関等 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:16_2_2/3 «第五十二条の二十一の三第三項の政令で定める者»
 /-- 第三項: 当該銀行持株会社と密接な関係を有する者として政令で定める者（銀行法施行令第十六条の二の二
 第三項。同令が本条を参照するので入力）。 -/
@@ -185,7 +185,7 @@ instance (f : «第五十二条の二十一の三の金融機関等の事実») 
     Decidable («第五十二条の二十一の三第三項の政令で定める者» f) := by
   unfold «第五十二条の二十一の三第三項の政令で定める者»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art16_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:16_2_2/4 «第五十二条の二十一の三第三項の政令で定める金融業を行う者»
 /-- 第三項: その他政令で定める金融業を行う者（銀行法施行令第十六条の二の二第四項。同令が本条を参照するので
 入力）。 -/
@@ -313,7 +313,7 @@ instance (x : «第五十二条の二十一の三の銀行持株会社の事実�
     Decidable («第五十二条の二十一の三の業務を行う者に当たる» x h p) := by
   unfold «第五十二条の二十一の三の業務を行う者に当たる»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行規則 Art34_14_6 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行規則 Art34_14_6 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357M50000040010:34_14_6 «第五十二条の二十一の三第一項の内閣府令で定める業務»
 /-- 第一項括弧書: 銀行業、銀行代理業その他の内閣府令で定める業務（銀行法施行規則第三十四条の十四の六。
 同条が本条を参照するので入力）。 -/

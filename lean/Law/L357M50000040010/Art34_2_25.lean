@@ -18,7 +18,7 @@ import Law.L357M50000040010.Art14_11_25
   `status "open"` の語による）。
 * 本条は法第五十二条の二の五の `«第五十二条の二の五_第三十七条の三の代理又は媒介»` の入力
   `«第五十二条の二の五_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»` に答える
-  （`DEFINES`）。
+  （`defines`）。
 -/
 
 open Horei «銀行法»
@@ -109,14 +109,13 @@ instance (x : «第三十四条の二の二十五の対価の情報») :
     Decidable («第三十四条の二の二十五_その旨及びその理由を提供した» x) := by
   unfold «第三十四条の二の二十五_その旨及びその理由を提供した»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十七条の三第一項第四号に規定する内閣府令で定める
 ものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類
 ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条に
 おいて同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の
 提供をすることができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
 @[provision "34_2_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（外国銀行代理銀行・特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (foreign bank agency bank, specified deposit contract)"]
+    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (foreign bank agency bank, specified deposit contract)", defines «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»]
 def «第三十四条の二の二十五の対価に関する事項を提供した» (x : «第三十四条の二の二十五の対価の情報») : Prop :=
   if «第三十四条の二の二十五_情報の提供をすることができない場合» x then
     «第三十四条の二の二十五_その旨及びその理由を提供した» x

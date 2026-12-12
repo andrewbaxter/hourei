@@ -17,7 +17,7 @@ import Law.L357M50000040010.Art34_63_54
   （第十四条の十一の四の `«第十四条の十一の四_預金等の事実»`）について用いる。銀行について同じ特則を定める同条の
   場合の判断（`«第十四条の十一の二十六の二の場合»`）を、本条の事実から組み立てた同条の事実の上で呼ぶ。
 * 本条は前条とあわせて、法第五十二条の六十の十七の委任事項
-  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»` に答える（`DEFINES`）: 本条の場合
+  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»` に答える（`defines`）: 本条の場合
   には第一号・第十一号・第十七号・第十八号の事項、それ以外の場合には前条の事項をすべて提供したこととする。
 -/
 
@@ -82,12 +82,11 @@ instance (x : «第三十四条の六十三の五十四の二の事実») :
     Decidable («第三十四条の六十三の五十四の二_第一号第十一号第十七号及び第十八号の事項を提供した» x) := by
   unfold «第三十四条の六十三の五十四の二_第一号第十一号第十七号及び第十八号の事項を提供した»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»
 /-- 第一項・前条: 準用金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項を提供した。本条の場合
 には、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項を、それ以外の場合には前条各号に
 掲げる事項をすべて提供した。 -/
 @[provision "34_63_54_2/1", term "契約締結前交付書面の記載事項（電子決済等取扱業者・外貨預金等の特則を含む。）"
-    en "matters to be provided before conclusion of a specified deposit contract, including the foreign currency deposit rule (electronic payment handling service provider)"]
+    en "matters to be provided before conclusion of a specified deposit contract, including the foreign currency deposit rule (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»]
 def «第三十四条の六十三の五十四の二_内閣府令で定める事項を提供した» (x : «第三十四条の六十三の五十四の二の事実») : Prop :=
   if «第三十四条の六十三の五十四の二の場合» x then
     «第三十四条の六十三の五十四の二_第一号第十一号第十七号及び第十八号の事項を提供した» x

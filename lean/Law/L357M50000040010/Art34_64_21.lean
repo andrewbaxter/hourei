@@ -32,7 +32,7 @@ import Law.L357M50000040010.Art34_24
   `.inAdvanceOf` とし、第四項の審査は期限の定めがないので `.continuing` とする。
 * `«第三十四条の六十四の二十一_提出期日»` と `«第三十四条の六十四の二十一第一項_作成の要件を満たす»` は法第五十二条の
   六十一の十三の委任事項（`«銀行法».«第五十二条の六十一の十三_提出期日»`・
-  `«銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»`）に答える（DEFINES）。
+  `«銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»`）に答える（defines）。
 -/
 
 open Horei «銀行法»
@@ -131,11 +131,10 @@ instance (x : «第三十四条の六十四の二十一の事実») :
     Decidable («第三十四条の六十四の二十一第一項_法人の様式及び添付書面» x) := by
   unfold «第三十四条の六十四の二十一第一項_法人の様式及び添付書面»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»
 /-- 第一項: 電子決済等代行業に関する報告書は、電子決済等代行業者が個人である場合においては別紙様式第二十一号により、
 法人である場合においては別紙様式第二十二号により、それぞれ作成し、所定の書面を添付する。 -/
 @[provision "34_64_21/1", term "電子決済等代行業に関する報告書の様式及び添付書面"
-    en "form and attachments of the report on electronic payment intermediary services"]
+    en "form and attachments of the report on electronic payment intermediary services", defines «銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»]
 def «第三十四条の六十四の二十一第一項_作成の要件を満たす» (x : «第三十四条の六十四の二十一の事実») : Prop :=
   («民法».«個人» x.«第三十四条の六十四の二十一_報告書を作成する者の人» ∧
     «第三十四条の六十四の二十一第一項_個人の様式及び添付書面» x) ∨
@@ -228,10 +227,9 @@ def «第三十四条の六十四の二十一_提出の期限» (x : «第三十
   | none =>
     .between (x.«第三十四条の六十四の二十一_事業年度の末日».addDays 1) («第三十四条の六十四の二十一_期間内の最終日» x)
 
--- DEFINES «銀行法».«第五十二条の六十一の十三_提出期日»
 /-- 第一項・第二項: 提出期日（提出の期限の最終日）。 -/
 @[provision "34_64_21/1", term "電子決済等代行業に関する報告書の提出期日（施行規則）"
-    en "submission due date of the report on electronic payment intermediary services (Ordinance)"]
+    en "submission due date of the report on electronic payment intermediary services (Ordinance)", defines «銀行法».«第五十二条の六十一の十三_提出期日»]
 def «第三十四条の六十四の二十一_提出期日» (x : «第三十四条の六十四の二十一の事実») : Date :=
   match «第三十四条の六十四の二十一第二項_延期後の期日» x with
   | some e => e
