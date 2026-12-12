@@ -18,7 +18,7 @@ import Law.L357CO0000000040.Art4_5
 * 銀行代理業者による代理又は媒介であるかは法第五十二条の四十五の二の
   `«第五十二条の四十五の二の準用の対象となる代理又は媒介»` で判断する。
 * 本条の `«第十六条の六の二の政令で定めるものを表示した»` は、法第五十二条の四十五の二の委任事項
-  `«銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»` に答える（`DEFINES`）。
+  `«銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»` に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -184,12 +184,11 @@ instance (x : «第十六条の六の二の広告の事実») : Decidable («第
 
 /-! ## 政令で定めるもの -/
 
--- DEFINES «銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»
 /-- 第一項・第二項: 銀行代理業者がする広告等について、準用金融商品取引法第三十七条第一項第三号に規定する政令で定める
 ものを表示した。第二項の方法による広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に
 掲げるもの。 -/
 @[provision "16_6_2/1", term "銀行代理業者が締結の代理等を行う特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment concerning specified deposit contracts handled by bank agents (Cabinet Order)"]
+    en "important matters affecting customers' judgment concerning specified deposit contracts handled by bank agents (Cabinet Order)", defines «銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»]
 def «第十六条の六の二の政令で定めるものを表示した» (x : «第十六条の六の二の広告の事実») : Prop :=
   «第十六条の六の二_銀行代理業者の広告等» x ∧
   (if «第十六条の六の二第二項の方法によりする場合» x then «第十六条の六の二第二項の事項を表示した» x

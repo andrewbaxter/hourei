@@ -41,7 +41,7 @@ import Law.L357CO0000000040.Art5
 * 本条を import する施行令の条の参照先（PLACEHOLDER）: 施行令第十一条（読み替えた法第四条第三項の特殊の関係の
   ある者。審査の内容は入力の判断に含まれる。）、施行令第十二条の二（読み替えた法第十三条の二の特殊関係者）、
   施行令第十二条の三（読み替えた法第十三条の三の二第二項・第三項の政令で定める者・金融業を行う者）。これらの条は
-  本条を import してその委任に答える（`DEFINES`）ので、本条から呼ぶと循環する。このため入力のまま残す。
+  本条を import してその委任に答える（`defines`）ので、本条から呼ぶと循環する。このため入力のまま残す。
 * 法第五十一条第一項各号・第三項は同条の定義（`«第五十一条第一項_清算をする場合»`、
   `«第五十一条第三項_会社法の規定を準用する»`）を呼ぶ。
 * 法第十三条の三第三号は「特定関係者」を「特殊関係者」（施行令第十二条の二）と、法第五十七条の三は除かれる公告の
@@ -195,7 +195,7 @@ structure «第九条_特殊関係者の判断の事実» where
   deriving Repr, DecidableEq
 
 -- PLACEHOLDER 357CO0000000040:12_2 «第九条_外国銀行支店と政令で定める特殊の関係のある者»
--- Kept: 施行令 Art12_2 imports this module (it DEFINES this input), so calling it here is an import cycle.
+-- Kept: 施行令 Art12_2 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の二）: 当該外国銀行支店と政令で定める特殊の関係のある者（施行令第十二条の二。同条は本条を import するので入力とする。）。 -/
 @[provision "9/1", term "外国銀行支店と政令で定める特殊の関係のある者"
     en "person in a special relationship with a branch of a foreign bank specified by Cabinet Order"
@@ -344,7 +344,7 @@ structure «第九条_外国銀行の金融機関等の事実» where
   deriving Repr, DecidableEq
 
 -- PLACEHOLDER 357CO0000000040:12_3/1 «第九条_親金融機関等の政令で定める者»
--- Kept: 施行令 Art12_3 imports this module (it DEFINES this input), so calling it here is an import cycle.
+-- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第二項）: 当該外国銀行支店に係る外国銀行と密接な関係を有する者として政令で定める者
 （施行令第十二条の三第一項。同条は本条を import するので入力とする。）。 -/
 @[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者（親金融機関等）"
@@ -356,7 +356,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») : Decidable
   unfold «第九条_親金融機関等の政令で定める者»; infer_instance
 
 -- PLACEHOLDER 357CO0000000040:12_3/2 «第九条_親金融機関等の政令で定める金融業を行う者»
--- Kept: 施行令 Art12_3 imports this module (it DEFINES this input), so calling it here is an import cycle.
+-- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第二項）: 政令で定める金融業を行う者（施行令第十二条の三第二項。同条は本条を import するので入力とする。）。 -/
 @[provision "9/1", term "政令で定める金融業を行う者（外国銀行の親金融機関等）"
     en "person engaged in financial business specified by Cabinet Order (parent of foreign bank)"
@@ -369,7 +369,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») :
   unfold «第九条_親金融機関等の政令で定める金融業を行う者»; infer_instance
 
 -- PLACEHOLDER 357CO0000000040:12_3/3 «第九条_子金融機関等の政令で定める者»
--- Kept: 施行令 Art12_3 imports this module (it DEFINES this input), so calling it here is an import cycle.
+-- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第三項）: 当該外国銀行支店に係る外国銀行と密接な関係を有する者として政令で定める者
 （施行令第十二条の三第三項。同条は本条を import するので入力とする。）。 -/
 @[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者（子金融機関等）"
@@ -381,7 +381,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») : Decidable
   unfold «第九条_子金融機関等の政令で定める者»; infer_instance
 
 -- PLACEHOLDER 357CO0000000040:12_3/4 «第九条_子金融機関等の政令で定める金融業を行う者»
--- Kept: 施行令 Art12_3 imports this module (it DEFINES this input), so calling it here is an import cycle.
+-- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第三項）: 政令で定める金融業を行う者（施行令第十二条の三第四項。同条は本条を import するので入力とする。）。 -/
 @[provision "9/1", term "政令で定める金融業を行う者（外国銀行の子金融機関等）"
     en "person engaged in financial business specified by Cabinet Order (subsidiary of foreign bank)"

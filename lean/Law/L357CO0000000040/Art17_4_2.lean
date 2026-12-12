@@ -26,7 +26,7 @@ import Law.L357CO0000000040.Art17_2
   入力とする。第五項は第十七条の二第五項と同じ文言であり、指定の事実と告示義務は同項の
   `«第十七条の二第五項_指定の事実»`・`«第十七条の二第五項_告示義務»` を用いる。
 * `«第十七条の四の二第一項_財務局長等に委任される»` は法第五十九条第二項の `«銀行法».«政令による再委任»` の一部
-  に答える（`DEFINES-PART`）。
+  に答える（`defines part`）。
 -/
 
 
@@ -285,11 +285,10 @@ def «第十七条の四の二第四項_金融庁長官の指定するもの» (
 instance (x : «第十七条の四の二の長官権限の行使») : Decidable («第十七条の四の二第四項_金融庁長官の指定するもの» x) := by
   unfold «第十七条の四の二第四項_金融庁長官の指定するもの»; infer_instance
 
--- DEFINES-PART «銀行法».«政令による再委任»
 /-- 第一項本文: 登録申請者又は電子決済等取扱業者に係る長官権限のうち第一項各号に掲げるもの（第四項の指定するものを
 除く。）は、主たる営業所の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
 @[provision "17_4_2/1", term "電子決済等取扱業者に関する長官権限の財務局長等への委任"
-    en "delegation of Commissioner's authority over electronic payment handling service providers to bureau chiefs"]
+    en "delegation of Commissioner's authority over electronic payment handling service providers to bureau chiefs", defines part «銀行法».«政令による再委任»]
 def «第十七条の四の二第一項_財務局長等に委任される» (x : «第十七条の四の二の長官権限の行使») : Prop :=
   «第十七条の四の二_登録申請者又は電子決済等取扱業者» x.«第十七条の四の二_対象となる者» ∧
   «第十七条の四の二第一項各号に掲げる長官権限» x.«第十七条の四の二_行使する長官権限» ∧

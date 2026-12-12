@@ -25,7 +25,7 @@ import Law.L357M50000040010.Art34_63_54
   満たす»`、関係者 `w` を取る。）を前提とする。銀行についての第十四条の十一の二十六の三第二項は法第十三条の四の締結の
   事実の上に書かれており、電子決済等取扱業者の媒介の事実から組み立てられないので、本項は媒介の事実の上で同じ形に
   符号化する。本項は法第五十二条の六十の十七の `«第五十二条の六十の十七_第三十七条の三第二項ただし書の場合»` に答える
-  （`DEFINES`）。
+  （`defines`）。
 -/
 
 open Horei «銀行法»
@@ -135,11 +135,10 @@ instance (x : «第三十四条の六十三の五十四の三の説明に関す�
     Decidable («第三十四条の六十三の五十四の三第二項第二号の場合» x) := by
   unfold «第三十四条の六十三の五十四の三第二項第二号の場合»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十の十七_第三十七条の三第二項ただし書の場合»
 /-- 第二項: 準用金融商品取引法第三十七条の三第二項ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
 @[provision "34_63_54_3/2",
   term "説明を要しない場合として内閣府令で定める場合（電子決済等取扱業者）"
-    en "cases where explanation is not required specified by Cabinet Office Ordinance (electronic payment handling service provider)"]
+    en "cases where explanation is not required specified by Cabinet Office Ordinance (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第二項ただし書の場合»]
 def «第三十四条の六十三の五十四の三第二項の場合» (w : «関係者»)
     (x : «第三十四条の六十三の五十四の三の説明に関する事実») : Prop :=
   «第三十四条の六十三の五十四の三第二項第一号の場合» w x ∨ «第三十四条の六十三の五十四の三第二項第二号の場合» x

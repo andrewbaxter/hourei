@@ -873,21 +873,7 @@ pub struct Interpreter<'a> {
 
 impl<'a> Interpreter<'a> {
     pub fn apply(&self, fn_: &str, args: &[Expr]) -> Result<Evaluation> {
-        let (params, _) = self.function(fn_)?;
-        if params.len() != args.len() {
-            return Err(Error::Arity {
-                fn_: fn_.into(),
-                expected: params.len(),
-                got: args.len(),
-            });
-        }
-        let mut ctx = Ctx::new();
-        let mut inputs = BTreeMap::new();
-        for (p, a) in params.iter().zip(args) {
-            let v = self.run(a, Vec::new(), &mut ctx)?;
-            inputs.insert(p.name.clone(), v.to_value());
-        }
-        return self.evaluate(fn_, &inputs);
+        return self.evaluate(fn_, &self.inputs_of(fn_, args)?);
     }
 
     pub fn constructor_form(&self, ty: &str, args: &[Ty], ctor: &str) -> Result<Vec<FormField>> {
@@ -1026,6 +1012,24 @@ impl<'a> Interpreter<'a> {
                 reason: d.ir_error.clone(),
             }),
         };
+    }
+
+    pub fn inputs_of(&self, fn_: &str, args: &[Expr]) -> Result<BTreeMap<String, Value>> {
+        let (params, _) = self.function(fn_)?;
+        if params.len() != args.len() {
+            return Err(Error::Arity {
+                fn_: fn_.into(),
+                expected: params.len(),
+                got: args.len(),
+            });
+        }
+        let mut ctx = Ctx::new();
+        let mut inputs = BTreeMap::new();
+        for (p, a) in params.iter().zip(args) {
+            let v = self.run(a, Vec::new(), &mut ctx)?;
+            inputs.insert(p.name.clone(), v.to_value());
+        }
+        return Ok(inputs);
     }
 
     fn load_untyped<'e>(v: &Value, path: &InputPath) -> Val<'e> {

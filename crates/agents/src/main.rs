@@ -27,6 +27,7 @@ mod tests {
                 provision: None,
                 term: None,
                 applies: None,
+                defines: vec![],
                 doc: None,
                 deps: vec![],
                 ir: None,

@@ -389,11 +389,10 @@ instance (x : «第三十四条の十四の四の共通業務») : Decidable («
 
 /-! ## 第一項 -/
 
--- DEFINES «銀行法».«第五十二条の二十一の二_内閣府令で定める共通業務»
 /-- 第一項: 法第五十二条の二十一の二第一項に規定する内閣府令で定めるものは、次に掲げる業務とする（当該業務
 そのものが第一号〜第十七号のいずれかに掲げる業務であるか、第十八号の附帯する業務である。）。 -/
 @[provision "34_14_4/1", term "法第五十二条の二十一の二第一項に規定する内閣府令で定めるもの"
-    en "services specified by Cabinet Office Ordinance under Article 52-21-2(1) of the Act"]
+    en "services specified by Cabinet Office Ordinance under Article 52-21-2(1) of the Act", defines «銀行法».«第五十二条の二十一の二_内閣府令で定める共通業務»]
 def «第三十四条の十四の四第一項の業務» (x : «第三十四条の十四の四の共通業務») : Prop :=
   (x.«第三十四条の十四の四_業務の種類の業務に附帯する業務である» = false ∧
     «第三十四条の十四の四_第一号から第十七号までのいずれかの業務の内容» x) ∨
@@ -429,12 +428,11 @@ instance (x : «第三十四条の十四の四の共通業務») :
     Decidable («第三十四条の十四の四第二項_外国の会社に係る業務» x) := by
   unfold «第三十四条の十四の四第二項_外国の会社に係る業務»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の二十一の二_内閣府令で定める軽易な業務»
 /-- 第二項: 法第五十二条の二十一の二第二項ただし書に規定する内閣府令で定める軽易な業務は、前項第六号から
 第九号まで、第十二号及び第十四号から第十七号までに掲げる業務（当該業務に附帯する業務を含み、当該銀行持株
 会社グループに属する外国の会社に係る業務を除く。）とする。 -/
 @[provision "34_14_4/2", term "法第五十二条の二十一の二第二項ただし書に規定する内閣府令で定める軽易な業務"
-    en "minor services specified by Cabinet Office Ordinance under the proviso to Article 52-21-2(2) of the Act"]
+    en "minor services specified by Cabinet Office Ordinance under the proviso to Article 52-21-2(2) of the Act", defines «銀行法».«第五十二条の二十一の二_内閣府令で定める軽易な業務»]
 def «第三十四条の十四の四第二項の軽易な業務» (x : «第三十四条の十四の四の共通業務») : Prop :=
   «第三十四条の十四の四第二項に掲げる号の業務» x ∧ ¬ «第三十四条の十四の四第二項_外国の会社に係る業務» x
 

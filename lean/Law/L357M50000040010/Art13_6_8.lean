@@ -23,7 +23,7 @@ import Law.L356AC0000000059.Art12_2
   第一項の「当該業務の内容に応じ」た措置であるかも同様に判断を要する。
 * 義務には期限の定めがないので継続的な義務（`.continuing`）とする。
 * 第一項の措置は法第十二条の二第二項の `«銀行法».«第十二条の二第二項の委託業務の的確な遂行»` に、第二項の措置は
-  同条第三項第一号の `«銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»` に答える（`DEFINES`）。
+  同条第三項第一号の `«銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»` に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -196,11 +196,10 @@ instance (y : «第十三条の六の八第二項の銀行持株会社の措置�
     Decidable («第十三条の六の八第二項第五号の方針» y) := by
   unfold «第十三条の六の八第二項第五号の方針»; infer_instance
 
--- DEFINES «銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»
 /-- 第二項: 次に掲げる内容（第一号から第五号まで）の当該銀行持株会社における経営管理に係る方針の策定及びその
 実施を確保するための措置（判断を要する。）を講じている。 -/
 @[provision "13_6_8/2", term "第十三条の六の八第二項の経営管理に係る方針の策定及びその実施を確保するための措置"
-    en "measures to formulate and implement the management policy under Art. 13-6-8(2)" status "open"]
+    en "measures to formulate and implement the management policy under Art. 13-6-8(2)" status "open", defines «銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»]
 def «第十三条の六の八第二項の措置を講じている» (y : «第十三条の六の八第二項の銀行持株会社の措置») : Prop :=
   «第十三条の六の八第二項第一号の方針» y ∧
   «第十三条の六の八第二項第二号の方針» y ∧
@@ -283,10 +282,9 @@ def «第十三条の六の八第一項第五号の措置» (m : «第十三条�
 instance (m : «第十三条の六の八第一項の措置») : Decidable («第十三条の六の八第一項第五号の措置» m) := by
   unfold «第十三条の六の八第一項第五号の措置»; infer_instance
 
--- DEFINES «銀行法».«第十二条の二第二項の委託業務の的確な遂行»
 /-- 第一項: 当該業務の内容に応じ（判断を要する。）、次に掲げる措置（第一号から第五号まで）を講じている。 -/
 @[provision "13_6_8/1", term "第十三条の六の八第一項の委託業務の的確な遂行を確保するための措置"
-    en "measures to ensure proper performance of outsourced business under Art. 13-6-8(1)" status "open"]
+    en "measures to ensure proper performance of outsourced business under Art. 13-6-8(1)" status "open", defines «銀行法».«第十二条の二第二項の委託業務の的確な遂行»]
 def «第十三条の六の八第一項の措置を講じている» (m : «第十三条の六の八第一項の措置») : Prop :=
   «第十三条の六の八第一項第一号の措置» m ∧
   «第十三条の六の八第一項第二号の措置» m ∧

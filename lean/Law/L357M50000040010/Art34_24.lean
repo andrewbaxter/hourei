@@ -33,7 +33,7 @@ import Law.L357M50000040010.Art5
   `.inAdvanceOf` とし、第五項の審査は期限の定めがないので `.continuing` とする。
 * 第一項・第二項の提出期日（`«第三十四条の二十四_提出期日»`）と作成の要件は、法第五十二条の二十七第二項の委任事項
   （`«銀行法».«第五十二条の二十七_報告書の提出期日»`・`«銀行法».«第五十二条の二十七_報告書の記載事項を記載している»`）
-  の一部に答える（DEFINES-PART）。
+  の一部に答える（defines part）。
 -/
 
 open Horei «銀行法»
@@ -273,20 +273,18 @@ def «第三十四条の二十四第三項_延期後の期日» (x : «第三十
 
 /-! ## 第一項・第二項 提出期日 -/
 
--- DEFINES-PART «銀行法».«第五十二条の二十七_報告書の提出期日»
 /-- 第一項・第二項（第三項の延期を含む。）: 報告書の提出の期限。延期の承認を受けたときは延期後の期日まで、そうでなければ
 期間の経過後三月（外国所在銀行持株会社は六月）以内（行政機関の休日による繰延べ後の日まで）。 -/
 @[provision "34_24/1", term "提出期日（銀行持株会社の業務報告書等）"
-    en "submission deadline (bank holding company business reports)"]
+    en "submission deadline (bank holding company business reports)", defines part «銀行法».«第五十二条の二十七_報告書の提出期日»]
 def «第三十四条の二十四_提出の期限» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») :
     Deadline :=
   match «第三十四条の二十四第三項_延期後の期日» x k with
   | some e => .onOrBefore e
   | none => .between ((«第三十四条の二十四_期間の末日» x k).addDays 1) («第三十四条の二十四_期間内の最終日» x k)
 
--- DEFINES-PART «銀行法».«第五十二条の二十七_報告書の提出期日»
 /-- 第一項・第二項: 提出期日（提出の期限の最終日）。 -/
-@[provision "34_24/1"]
+@[provision "34_24/1", defines part «銀行法».«第五十二条の二十七_報告書の提出期日»]
 def «第三十四条の二十四_提出期日» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») : Date :=
   match «第三十四条の二十四第三項_延期後の期日» x k with
   | some e => e
@@ -306,11 +304,10 @@ instance (x : «第三十四条の二十四の事実») (k : «第三十四条�
 
 /-! ## 第一項 中間業務報告書 -/
 
--- DEFINES-PART «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»
 /-- 第一項: 中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について、
 中間事業概況書、中間連結財務諸表に分けて、別紙様式第十一号により作成する。 -/
 @[provision "34_24/1", term "中間業務報告書の作成（銀行持株会社）"
-    en "preparation of the interim business report (bank holding company)"]
+    en "preparation of the interim business report (bank holding company)", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
 def «第三十四条の二十四第一項_作成の要件を満たす» (x : «第三十四条の二十四の事実») : Prop :=
   x.«第三十四条の二十四_中間業務報告書が九月三十日までの間の状況についてのものである» = true ∧
   x.«第三十四条の二十四_中間業務報告書の作成».«第三十四条の二十四_事業概況書に分けて作成した» = true ∧
@@ -340,10 +337,9 @@ instance (x : «第三十四条の二十四の事実») : Decidable («第三十
 
 /-! ## 第二項 業務報告書 -/
 
--- DEFINES-PART «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»
 /-- 第二項: 業務報告書は、事業概況書、連結財務諸表に分けて、別紙様式第十二号により作成する。 -/
 @[provision "34_24/2", term "業務報告書の作成（銀行持株会社）"
-    en "preparation of the business report (bank holding company)"]
+    en "preparation of the business report (bank holding company)", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
 def «第三十四条の二十四第二項_作成の要件を満たす» (x : «第三十四条の二十四の事実») : Prop :=
   x.«第三十四条の二十四_業務報告書の作成».«第三十四条の二十四_事業概況書に分けて作成した» = true ∧
   x.«第三十四条の二十四_業務報告書の作成».«第三十四条の二十四_連結財務諸表に分けて作成した» = true ∧

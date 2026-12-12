@@ -97,7 +97,7 @@ structure «第十三条の三の二の銀行の事実» where
 
 /-! ## 第二項 親金融機関等 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/1 «第十三条の三の二第二項の政令で定める者»
 /-- 第二項: 当該銀行と密接な関係を有する者として政令で定める者（銀行法施行令第四条の二の二第一項）。
 同令が本条を参照するので入力とする。 -/
@@ -111,7 +111,7 @@ instance (f : «第十三条の三の二の金融機関等の事実») :
     Decidable («第十三条の三の二第二項の政令で定める者» f) := by
   unfold «第十三条の三の二第二項の政令で定める者»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/2 «第十三条の三の二第二項の政令で定める金融業を行う者»
 /-- 第二項: その他政令で定める金融業を行う者（銀行法施行令第四条の二の二第二項。同令が本条を参照するので入力）。 -/
 @[provision "13_3_2/2", term "政令で定める金融業を行う者（親金融機関等）"
@@ -162,7 +162,7 @@ instance (w : «関係者») (b p : «主体») (f : «第十三条の三の二�
 
 /-! ## 第三項 子金融機関等 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/3 «第十三条の三の二第三項の政令で定める者»
 /-- 第三項: 当該銀行と密接な関係を有する者として政令で定める者（銀行法施行令第四条の二の二第三項。
 同令が本条を参照するので入力）。 -/
@@ -176,7 +176,7 @@ instance (f : «第十三条の三の二の金融機関等の事実») :
     Decidable («第十三条の三の二第三項の政令で定める者» f) := by
   unfold «第十三条の三の二第三項の政令で定める者»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/4 «第十三条の三の二第三項の政令で定める金融業を行う者»
 /-- 第三項: その他政令で定める金融業を行う者（銀行法施行令第四条の二の二第四項。同令が本条を参照するので入力）。 -/
 @[provision "13_3_2/3", term "政令で定める金融業を行う者（子金融機関等）"

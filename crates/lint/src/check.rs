@@ -131,11 +131,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let users = |e: &str| -> Vec<&str> {
         return export.decls.iter().filter(|d| in_law(d, e)).map(|d| d.name.as_str()).collect();
     };
-    let defined_articles: Vec<(String, String)> = source.lines().filter_map(|l| {
-        let rest = l.trim().strip_prefix("--")?.trim();
-        let rest = rest.strip_prefix("DEFINES-PART").or_else(|| rest.strip_prefix("DEFINES"))?.trim();
-        let name = rest.split_whitespace().next()?.to_owned();
-        return export.decl(&name).and_then(path_of);
+    let defined_articles: Vec<(String, String)> = mine.iter().flat_map(|d| d.defines.iter()).filter_map(|t| {
+        return export.decl(&t.name).and_then(path_of);
     }).map(|(l, p)| (l, p.split('/').next().unwrap_or("").to_owned())).collect();
     let mut findings = Vec::new();
     let mut add = |check: &'static str, provision: &str, message: String| {
@@ -811,6 +808,43 @@ fn leaves(c: &Coord) -> Vec<String> {
         .map(|l| l.trim_start_matches("当該").trim_start_matches("その").to_owned())
         .filter(|l| !l.is_empty())
         .collect();
+}
+
+pub fn link_references(file: &mut LawFile, export: &Export) {
+    fn assign(n: &mut Node, found: &mut BTreeMap<String, Vec<horei_site::generate::Link>>) {
+        if let Some(links) = n.path.as_ref().and_then(|p| found.remove(p)) {
+            n.links = links;
+        }
+        for c in &mut n.children {
+            assign(c, found);
+        }
+    }
+
+    let mut found = BTreeMap::new();
+    {
+        let index = LawIndex::new(file, export);
+        for path in index.nodes.keys() {
+            let mut links: Vec<horei_site::generate::Link> = Vec::new();
+            for r in index.references(path) {
+                let (Some(law_id), Some(target)) = (r.law_id, r.path) else {
+                    continue
+                };
+                if links.last().is_some_and(|l| r.start < l.start + l.len) {
+                    continue;
+                }
+                links.push(horei_site::generate::Link {
+                    law_id: law_id,
+                    len: r.text.chars().count(),
+                    path: target,
+                    start: r.start,
+                });
+            }
+            if !links.is_empty() {
+                found.insert(path.clone(), links);
+            }
+        }
+    }
+    assign(&mut file.root, &mut found);
 }
 
 fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {

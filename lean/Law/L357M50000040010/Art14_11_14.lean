@@ -9,7 +9,7 @@ import Law.L356AC0000000059.Art13_4
 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第二号の「その知識、経験及び財産の状況に
 照らして特定投資家に相当する者として内閣府令で定める要件」（第一号〜第三号の全てに該当すること）を
 符号化する。法第十三条の四の委任事項 `«銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»` に答える
-（DEFINES）。
+（defines）。
 
 * 申出（承諾日・申出者の定義の前提）は法第十三条の四の `«第十三条の四_特定投資家として取り扱う申出»` を
   そのまま持ち、第三号の判断の日はその申出をした日とする。
@@ -406,12 +406,11 @@ instance (x : «第十四条の十一の十四の申出に関する事実») :
 
 /-! ## 柱書 -/
 
--- DEFINES «銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»
 /-- 柱書: 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める
 要件（その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる
 要件の全てに該当することとする。 -/
 @[provision "14_11_14/1", term "特定投資家に相当する者として内閣府令で定める要件（特定預金等契約）"
-    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (specified deposit contracts)"]
+    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (specified deposit contracts)", defines «銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»]
 def «第十四条の十一の十四の特定投資家に相当する者の要件» (x : «第十四条の十一の十四の申出に関する事実») :
     Prop :=
   «第十四条の十一の十四第一号の要件» x ∧ «第十四条の十一の十四第二号の要件» x ∧

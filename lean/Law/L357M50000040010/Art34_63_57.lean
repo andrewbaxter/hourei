@@ -34,7 +34,7 @@ import Law.L357M50000040010.Art34_63_55
   提供を行つている（同条の記録の一覧。`«第十四条の十一の二十七第一項の方法により行う»` で判断する。）。
 * 「一年以内」は提供の日から一年（民法の期間計算、`withinPeriod`）とする。
 * 本条は法第五十二条の六十の十七の委任事項 `«銀行法».«第五十二条の六十の十七_第三十七条の四ただし書の場合»` のうち、
-  特定預金等契約が成立したときの部分に答える（`DEFINES-PART`）。
+  特定預金等契約が成立したときの部分に答える（`defines part`）。
 -/
 
 open Horei «銀行法»
@@ -337,11 +337,10 @@ instance (x : «第三十四条の六十三の五十七の事実») : Decidable 
 
 /-! ## 第一項 -/
 
--- DEFINES-PART «銀行法».«第五十二条の六十の十七_第三十七条の四ただし書の場合»
 /-- 第一項: 特定預金等契約が成立したときにおける準用金融商品取引法第三十七条の四ただし書に規定する内閣府令で定める場合は、
 次に掲げる場合（第一号〜第四号）とする。 -/
 @[provision "34_63_57/1", term "契約締結時の情報の提供を要しない場合（電子決済等取扱業者・特定預金等契約の成立）"
-    en "cases where post-contract information is not required (electronic payment handling service provider)"]
+    en "cases where post-contract information is not required (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十七条の四ただし書の場合»]
 def «第三十四条の六十三の五十七_契約締結時の情報の提供を要しない場合» (x : «第三十四条の六十三の五十七の事実») : Prop :=
   «第三十四条の六十三の五十七_特定預金等契約が成立したとき» x ∧
     («第三十四条の六十三の五十七第一号の場合» x ∨ «第三十四条の六十三の五十七第二号の場合» x ∨

@@ -10,7 +10,7 @@ import Law.L357CO0000000040.Art16_8
 
 銀行法第十三条の三の二第二項（親金融機関等）・第三項（子金融機関等）の「政令で定める者」「政令で定める金融業を
 行う者」を定める第一項〜第四項を符号化する。銀行法第十三条の三の二の委任の入力（PLACEHOLDER）に答える
-（`DEFINES` 行）。
+（`defines` 属性）。
 
 * 銀行、銀行代理業、銀行代理業者、所属銀行、議決権の保有は銀行法第二条（`«主体»`・`«関係者»`）による。
   親法人等・子法人等・関連法人等、会社・組合その他これらに準ずる事業体（法人等）、イ・ロの議決権保有の法人等は
@@ -145,11 +145,10 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (b q : 
     Decidable («第四条の二の二第一項第四号の者» w x b q) := by
   unfold «第四条の二の二第一項第四号の者»; infer_instance
 
--- DEFINES «銀行法».«第十三条の三の二第二項の政令で定める者»
 /-- 第一項: 法第十三条の三の二第二項に規定する政令で定める者は、銀行 b について、各号に掲げる者（当該銀行の
 ために銀行代理業を営む者を除く。）とする。 -/
 @[provision "4_2_2/1", term "親金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank specified by Cabinet Order (parent side)"]
+    en "persons closely related to the bank specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める者»]
 def «第四条の二の二第一項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実») (b q : «主体») :
     Prop :=
   ¬ «第四条の二の二_当該銀行のために銀行代理業を営む者» w b q ∧
@@ -173,11 +172,10 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (b q : 
     Decidable («第四条の二の二第三項第三号の者» w x b q) := by
   unfold «第四条の二の二第三項第三号の者»; infer_instance
 
--- DEFINES «銀行法».«第十三条の三の二第三項の政令で定める者»
 /-- 第三項: 法第十三条の三の二第三項に規定する政令で定める者は、銀行 b について、各号に掲げる者（当該銀行を
 所属銀行とする銀行代理業者を除く。）とする。 -/
 @[provision "4_2_2/3", term "子金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank specified by Cabinet Order (subsidiary side)"]
+    en "persons closely related to the bank specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める者»]
 def «第四条の二の二第三項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実») (b q : «主体») :
     Prop :=
   ¬ «当該銀行を所属銀行とする銀行代理業者» w b q ∧
@@ -365,10 +363,9 @@ instance (p : «主体») (f : «第四条の二の二の金融業の事実») :
     Decidable («第四条の二の二第二項第九号から第十二号まで» p f) := by
   unfold «第四条の二の二第二項第九号から第十二号まで»; infer_instance
 
--- DEFINES «銀行法».«第十三条の三の二第二項の政令で定める金融業を行う者»
 /-- 第二項: 法第十三条の三の二第二項に規定する政令で定める金融業を行う者は、各号に掲げる者とする。 -/
 @[provision "4_2_2/2", term "親金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (parent side)"]
+    en "persons engaged in financial business specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める金融業を行う者»]
 def «第四条の二の二第二項_政令で定める金融業を行う者» (p : «主体») (f : «第四条の二の二の金融業の事実») :
     Prop :=
   «第四条の二の二第二項第一号から第十号まで» f ∨ «第四条の二の二第二項第十一号» p f ∨
@@ -386,11 +383,10 @@ def «第四条の二の二第四項第二号» (f : «第四条の二の二の�
 instance (f : «第四条の二の二の金融業の事実») : Decidable («第四条の二の二第四項第二号» f) := by
   unfold «第四条の二の二第四項第二号»; infer_instance
 
--- DEFINES «銀行法».«第十三条の三の二第三項の政令で定める金融業を行う者»
 /-- 第四項: 法第十三条の三の二第三項に規定する政令で定める金融業を行う者は、第二項第九号から第十二号までに掲げる
 者（第一号）及び第十六条の八第一項各号に掲げる者（第二号）とする。 -/
 @[provision "4_2_2/4", term "子金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (subsidiary side)"]
+    en "persons engaged in financial business specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める金融業を行う者»]
 def «第四条の二の二第四項_政令で定める金融業を行う者» (p : «主体») (f : «第四条の二の二の金融業の事実») :
     Prop :=
   «第四条の二の二第二項第九号から第十二号まで» p f ∨

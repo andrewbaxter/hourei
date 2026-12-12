@@ -27,7 +27,7 @@ import Law.L357M50000040010.Art34_63_32
   判断を伴わない。
 * 本条は法第五十二条の六十の十七の `«銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»`
   （政令で定めるところにより申出者の承諾を得て内閣府令で定める方法により提供した）のうち承諾の部分に答える
-  （`DEFINES-PART`）。
+  （`defines part`）。
 -/
 
 open Horei «銀行法»
@@ -142,13 +142,12 @@ instance (x : «第十六条の八の三の電磁的方法による提供») :
 
 /-! ## 準用金融商品取引法第三十四条の二第四項の承諾 -/
 
--- DEFINES-PART «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»
 /-- 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の二第四項の「政令で定めるところにより…承諾を
 得て」（電子決済等取扱業者）: 提供する日に、第四条の三第一項の承諾を得ており、かつ同条第二項により電磁的方法による
 提供が禁じられていない。 -/
 @[provision "16_8_3/1", applies "4_3/1",
   term "政令で定めるところにより得た承諾（電子決済等取扱業者の電磁的方法による提供）"
-    en "consent obtained as prescribed by Cabinet Order (electronic provision by an electronic payment service handler)"]
+    en "consent obtained as prescribed by Cabinet Order (electronic provision by an electronic payment service handler)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»]
 def «第十六条の八の三_政令で定めるところにより承諾を得た» (x : «第十六条の八の三の電磁的方法による提供») : Prop :=
   «第十六条の八の三_電子決済等取扱業者が準用金融商品取引法により提供する» x ∧
   «第十六条の八の三_第四条の三第一項の義務を満たす» x ∧ ¬ «第十六条の八の三_第四条の三第二項に違反する» x

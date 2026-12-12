@@ -22,7 +22,7 @@ import Law.L357M50000040010.Art34_53_12
   おいて準用する第三十七条の三第一項の情報の提供をしていること
   （`«第五十二条の四十五の二_第三十七条の三第一項の情報提供義務を満たす»`）を前提とする。本項は法第五十二条の
   四十五の二の委任事項 `«銀行法».«第五十二条の四十五の二_第三十七条の三第二項ただし書の場合»` に答える
-  （`DEFINES`）。
+  （`defines`）。
 -/
 
 open Horei «銀行法»
@@ -114,11 +114,10 @@ instance (x : «第三十四条の五十三の十三の説明に関する事実�
     Decidable («第三十四条の五十三の十三第二項第二号の場合» x) := by
   unfold «第三十四条の五十三の十三第二項第二号の場合»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の四十五の二_第三十七条の三第二項ただし書の場合»
 /-- 第二項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第二項ただし書に規定する内閣府令で
 定める場合は、次に掲げる場合とする。 -/
 @[provision "34_53_13/2", term "説明を要しない場合として内閣府令で定める場合（銀行代理業者）"
-    en "cases where explanation is not required specified by Cabinet Office Ordinance (bank agent)"]
+    en "cases where explanation is not required specified by Cabinet Office Ordinance (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第二項ただし書の場合»]
 def «第三十四条の五十三の十三第二項の場合» (x : «第三十四条の五十三の十三の説明に関する事実») : Prop :=
   «第三十四条の五十三の十三第二項第一号の場合» x ∨ «第三十四条の五十三の十三第二項第二号の場合» x
 

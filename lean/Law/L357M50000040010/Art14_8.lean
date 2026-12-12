@@ -30,7 +30,7 @@ import Law.L357CO0000000040.Art4_2
   語であり、`status "open"` の入力とする。第一項第四号の「金融庁長官が必要なものとしてあらかじめ定める場合」は
   長官の定めに委ねられており、`status "delegated"` の入力とする。
 * 第一項は法第十三条の二の `«銀行法».«第十三条の二の内閣府令で定めるやむを得ない理由»` に、第二項は
-  `«銀行法».«第十三条の二の内閣府令で定める要件»` に答える（`DEFINES`）。
+  `«銀行法».«第十三条の二の内閣府令で定める要件»` に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -280,11 +280,10 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
 
 /-! ## 第一項 -/
 
--- DEFINES «銀行法».«第十三条の二の内閣府令で定めるやむを得ない理由»
 /-- 第一項: 法第十三条の二ただし書に規定する内閣府令で定めるやむを得ない理由は、第一号から第四号までに掲げる
 理由とする。銀行 b が取引又は行為 t をすることにつき、そのいずれかがある。 -/
 @[provision "14_8/1", term "特定関係者との間の取引等を行うやむを得ない理由"
-    en "unavoidable reason for transactions with specified related parties"]
+    en "unavoidable reason for transactions with specified related parties", defines «銀行法».«第十三条の二の内閣府令で定めるやむを得ない理由»]
 def «第十四条の八_内閣府令で定めるやむを得ない理由» (w : «関係者») (x : «銀行法施行令».«特定関係者の判断の事実»)
     (b : «主体») (t : «第十四条の八の取引又は行為») : Prop :=
   «第十四条の八第一項第一号の理由» w x b t ∨ «第十四条の八第一項第二号の理由» w x b t ∨
@@ -329,11 +328,10 @@ def «第十四条の八第二項第二号の要件» (t : «第十四条の八�
 instance (t : «第十四条の八の取引又は行為») : Decidable («第十四条の八第二項第二号の要件» t) := by
   unfold «第十四条の八第二項第二号の要件»; infer_instance
 
--- DEFINES «銀行法».«第十三条の二の内閣府令で定める要件»
 /-- 第二項: 法第十三条の二ただし書に規定する内閣府令で定める要件は、当該銀行が行う特定取引等に関し、第一号及び
 第二号に掲げる要件の全てに該当することとする。 -/
 @[provision "14_8/2", term "経営の健全性を損なうおそれがないことその他の要件（特定関係者との取引）"
-    en "requirements including no risk to the soundness of management (transactions with specified related parties)"]
+    en "requirements including no risk to the soundness of management (transactions with specified related parties)", defines «銀行法».«第十三条の二の内閣府令で定める要件»]
 def «第十四条の八_内閣府令で定める要件» (w : «関係者») (b : «主体») (t : «第十四条の八の取引又は行為») : Prop :=
   «第十四条の八_特定取引等» w b t ∧
   «第十四条の八第二項第一号の要件» t ∧

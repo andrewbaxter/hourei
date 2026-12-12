@@ -70,7 +70,7 @@ fn main() -> Result<()> {
                 )?;
             let snapshots = nonempty_path("--snapshots", snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?;
             let out = nonempty_path("--out", out)?;
-            horei_site::generate(&snapshots, &corpus, &out)?;
+            horei_site::generate(&snapshots, &corpus, &out, &horei_lint::link_references)?;
             println!("wrote {}", out.display());
         },
         Cmd::Publish { data, to, source, keep } => {

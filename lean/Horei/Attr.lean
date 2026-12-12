@@ -20,6 +20,13 @@ import Horei.Source
   value `"open"` marks an open-textured term, `"delegated"` a delegated one and
   `"external"` a placeholder for a term another, not yet encoded, instrument
   governs.
+* `@[defines «銀行法».«X», part «銀行法».«Y»]` — the delegated definitions a
+  declaration supplies: it answers «X» whole and «Y» in part (several
+  provisions filling one delegation together). Names are not resolved, so a
+  政令 or 府令 can name the Act's placeholder it answers even when the Act cannot
+  import it (an import cycle); the export checks that each exists. When the
+  Act calls the filling declaration directly, no attribute is needed: the
+  export records that link the same way.
 
 Everything this library provides is named in English; everything that comes
 from a statute is named in Japanese. Lean only accepts ASCII and Greek-like
@@ -151,11 +158,27 @@ initialize appliesAttr : ParametricAttribute Application ←
       | _ => throwError "unexpected applies attribute syntax"
   }
 
-/-- Every constant in the environment carrying a `provision` or `term` attribute. -/
+syntax definesTarget := (&"part")? ident
+syntax (name := defines) "defines " definesTarget,+ : attr
+
+initialize definesAttr : ParametricAttribute (Array Definition) ←
+  registerParametricAttribute {
+    name := `defines
+    descr := "the delegated definitions this declaration supplies (defines «法».«X», part «法».«Y»)"
+    getParam := fun _ stx => do
+      let targets := stx[1].getSepArgs
+      if targets.isEmpty then throwError "defines: name at least one definition"
+      targets.mapM fun t => do
+        let name := t[1].getId
+        if name.isAnonymous then throwErrorAt t "defines: expected a declaration name"
+        pure { name := name.toString, part := !t[0].isNone : Definition }
+  }
+
+/-- Every constant in the environment carrying a `provision`, `term` or `defines` attribute. -/
 def annotatedConstants (env : Environment) : Array (Name × Option Provision × Option Term) :=
   env.constants.fold (init := #[]) fun acc n _ =>
     let p := provisionAttr.getParam? env n
     let t := termAttr.getParam? env n
-    if p.isSome || t.isSome then acc.push (n, p, t) else acc
+    if p.isSome || t.isSome || (definesAttr.getParam? env n).isSome then acc.push (n, p, t) else acc
 
 end Horei

@@ -7,7 +7,7 @@ import Law.L356AC0000000059.Art4
 総株主の議決権に乗じる率）を百分の五十と定める。
 
 * 本条の率は、法第四条の符号化（`Law.L356AC0000000059.Art4`）が委任事項の入力として受け取る
-  `«銀行法».«申請者の総株主の議決権に乗じる率»` が問う率である（DEFINES）。同条に合わせて百分率の自然数で表す。
+  `«銀行法».«申請者の総株主の議決権に乗じる率»` が問う率である（defines）。同条に合わせて百分率の自然数で表す。
 -/
 
 open Horei
@@ -18,10 +18,9 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 第四条 -/
 
--- DEFINES «銀行法».«申請者の総株主の議決権に乗じる率»
 /-- 第四条: 法第四条第三項に規定する内閣府令で定める率は、百分の五十とする（百分率）。 -/
 @[provision "4/1", term "法第四条第三項の総株主の議決権に乗じる率"
-    en "ratio applied to total shareholders' voting rights under Article 4(3) of the Act"]
+    en "ratio applied to total shareholders' voting rights under Article 4(3) of the Act", defines «銀行法».«申請者の総株主の議決権に乗じる率»]
 def «第四条_総株主の議決権に乗じる率» : Nat := 50
 
 end «銀行法施行規則»

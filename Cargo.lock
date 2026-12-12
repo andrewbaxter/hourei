@@ -866,6 +866,7 @@ version = "0.1.0"
 dependencies = [
  "aargvark",
  "anyhow",
+ "horei-lint",
  "horei-site",
  "serde_json",
  "tokio",

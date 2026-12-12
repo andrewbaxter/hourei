@@ -18,7 +18,7 @@ import Law.L356AC0000000059.Art13_4
 * ただし書の「これらの事項に係る情報の提供をすることができない場合」は判断を要する（`status "open"`）。その場合は
   その旨及びその理由を提供したかを問う。
 * 本条は法第十三条の四の委任事項 `«銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»` に答える
-  （`DEFINES`）。
+  （`defines`）。
 -/
 
 open Horei «銀行法»
@@ -97,13 +97,12 @@ instance (x : «第十四条の十一の二十五の対価の情報») :
     Decidable («第十四条の十一の二十五_その旨及びその理由を提供した» x) := by
   unfold «第十四条の十一の二十五_その旨及びその理由を提供した»; infer_instance
 
--- DEFINES «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十七条の三第一項第四号に規定する内閣府令で定めるものは、
 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を
 含む。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の提供を
 することができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
 @[provision "14_11_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (specified deposit contract)"]
+    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
 def «第十四条の十一の二十五の対価に関する事項を提供した» (x : «第十四条の十一の二十五の対価の情報») : Prop :=
   if «第十四条の十一の二十五_情報の提供をすることができない場合» x then
     «第十四条の十一の二十五_その旨及びその理由を提供した» x

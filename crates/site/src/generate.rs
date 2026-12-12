@@ -68,6 +68,7 @@ use {
 const APPENDICES: [&str; 6] = ["AppdxTable", "AppdxNote", "AppdxStyle", "AppdxFormat", "AppdxFig", "Appdx"];
 const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
 pub const FORMAT: &str = "format.json";
+pub type Annotate<'a> = &'a dyn Fn(&mut LawFile, &Export);
 
 struct Builder<'a> {
     all_paths: BTreeSet<String>,
@@ -195,6 +196,7 @@ impl Builder<'_> {
                             text: cells.join(" ｜ "),
                             status: status,
                             decls: decls,
+                            links: vec![],
                             children: vec![],
                         });
                     }
@@ -207,6 +209,7 @@ impl Builder<'_> {
                         text: String::new(),
                         status: None,
                         decls: vec![],
+                        links: vec![],
                         children: rows,
                     }
                 });
@@ -224,6 +227,7 @@ impl Builder<'_> {
                         },
                         status: None,
                         decls: vec![],
+                        links: vec![],
                         children: vec![],
                     });
                 }
@@ -238,6 +242,7 @@ impl Builder<'_> {
                         text: t,
                         status: None,
                         decls: vec![],
+                        links: vec![],
                         children: vec![],
                     });
                 }
@@ -253,6 +258,7 @@ impl Builder<'_> {
             text: text,
             status: status,
             decls: decls,
+            links: vec![],
             children: children,
         };
     }
@@ -288,6 +294,7 @@ fn emit(
     snapshots: &[Snapshot],
     enacted: Option<&[horei_api::Instrument]>,
     out: &Path,
+    annotate: Annotate<'_>,
     problems: &mut Vec<String>,
 ) -> Result<IndexFile> {
     std::fs::create_dir_all(out.join("law"))?;
@@ -331,7 +338,7 @@ fn emit(
                 continue;
             },
         };
-        let (law, counts, unknown) =
+        let (mut law, counts, unknown) =
             law_file(&snapshot.xml, export).with_context(|| format!("in {}", snapshot.path.display()))?;
         if !enacted_text {
             for u in unknown {
@@ -349,6 +356,7 @@ fn emit(
             enacted_text: enacted_text,
         });
         sources.push(snapshot.path.display().to_string());
+        annotate(&mut law, export);
         let json = serde_json::to_value(&law)?;
         std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&json)?)?;
         trees.push(json);
@@ -407,7 +415,7 @@ pub struct Format {
     pub site_version: u32,
 }
 
-pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
+pub fn generate(snapshots: &Path, corpus: &Path, out: &Path, annotate: Annotate<'_>) -> Result<()> {
     let text = std::fs::read_to_string(corpus).with_context(|| format!("reading {}", corpus.display()))?;
     let export = Export::from_json(&text).context("corpus.json does not match horei-api")?;
     std::fs::create_dir_all(out)?;
@@ -440,7 +448,7 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
         });
     }
     let mut problems = Vec::new();
-    let mut index = emit(&export, &parsed, None, out, &mut problems)?;
+    let mut index = emit(&export, &parsed, None, out, annotate, &mut problems)?;
     for v in &export.views {
         let corpus = export.view(&v.id).with_context(|| format!("view {}", v.id))?;
         let enacted = v.is_pending().then(|| {
@@ -454,7 +462,7 @@ pub fn generate(snapshots: &Path, corpus: &Path, out: &Path) -> Result<()> {
                 .unwrap_or(export.instruments.as_slice());
         });
         let dir = out.join("view").join(&v.id);
-        let view_index = emit(&corpus, &parsed, enacted, &dir, &mut problems)?;
+        let view_index = emit(&corpus, &parsed, enacted, &dir, annotate, &mut problems)?;
         std::fs::write(dir.join("index.json"), serde_json::to_string_pretty(&view_index)?)?;
         index.views.push(ViewEntry {
             id: v.id.clone(),
@@ -558,6 +566,7 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
         text: String::new(),
         status: None,
         decls: vec![],
+        links: vec![],
         children: children,
     };
     let mut counts = BTreeMap::new();
@@ -654,6 +663,14 @@ pub struct LawFile {
     pub title: String,
 }
 
+#[derive(Debug, Clone, Serialize)]
+pub struct Link {
+    pub law_id: String,
+    pub len: usize,
+    pub path: String,
+    pub start: usize,
+}
+
 #[derive(Debug, Serialize)]
 pub struct Node {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -662,6 +679,8 @@ pub struct Node {
     pub children: Vec<Node>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub decls: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<Link>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub num: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

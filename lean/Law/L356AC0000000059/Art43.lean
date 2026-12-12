@@ -158,7 +158,7 @@ def «第四十三条_当該債務の総額» (c : «第四十三条の会社の
       (fun d => decide («第四十三条_預金又は定期積金等の債務» d))).map
     (fun d => d.«第四十三条_残存する債務の額»)).sum
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art8 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art8 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:8 «第四十三条_政令で定める場合»
 /-- 第一項: 政令で定める場合（銀行法施行令第八条。同令が本条を参照するので入力とする。）。 -/
 @[provision "43/1", term "政令で定める場合（第四十三条第一項）"

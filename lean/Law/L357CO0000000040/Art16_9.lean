@@ -9,7 +9,7 @@ import Law.L356AC0000000059.Art52_61_5
 * 罰金の刑に係る違反した法律がいずれの法律であるかは、互いに排他的な列挙 `«第十六条の九の法律の別»` で問う
   （両法とも未符号化であり、法律の別は入力とする。）。
 * `«第十六条の九第一項_政令で定める法律»` は、法第五十二条の六十一の五の委任事項の入力
-  `«銀行法».«第五十二条の六十一の五_その他政令で定める法律»` に置き換えられるものである（DEFINES）。
+  `«銀行法».«第五十二条の六十一の五_その他政令で定める法律»` に置き換えられるものである（defines）。
   同条では、違反した法令が「その他の法律」である場合に限つてこの判断を問う。
 -/
 
@@ -53,11 +53,10 @@ def «第十六条の九第一項第二号» (x : «第十六条の九の違反�
 instance (x : «第十六条の九の違反した法律») : Decidable («第十六条の九第一項第二号» x) := by
   unfold «第十六条の九第一項第二号»; infer_instance
 
--- DEFINES «銀行法».«第五十二条の六十一の五_その他政令で定める法律»
 /-- 第一項: 法第五十二条の六十一の五第一項第一号ホに規定する政令で定める法律は、次のとおりとする（第一号又は
 第二号に掲げる法律である。）。 -/
 @[provision "16_9/1", term "電子決済等代行業者の登録の基準となる政令で定める法律"
-    en "Acts specified by Cabinet Order for the registration of electronic payment agency service providers"]
+    en "Acts specified by Cabinet Order for the registration of electronic payment agency service providers", defines «銀行法».«第五十二条の六十一の五_その他政令で定める法律»]
 def «第十六条の九第一項_政令で定める法律» (x : «第十六条の九の違反した法律») : Prop :=
   «第十六条の九第一項第一号» x ∨ «第十六条の九第一項第二号» x
 

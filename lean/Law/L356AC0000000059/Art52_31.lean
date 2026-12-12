@@ -51,7 +51,7 @@ structure «第五十二条の三十一の子法人等及び業務の委託の�
     List «銀行持株会社が経営を支配している法人の関係»
   deriving Repr, DecidableEq
 
--- Kept as a placeholder: import cycle (銀行法施行規則 Art34_28_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行規則 Art34_28_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357M50000040010:34_28_2 «銀行持株会社がその経営を支配している法人として内閣府令で定めるもの»
 /-- 第二項括弧書: 法人 c が、銀行持株会社 h がその経営を支配している法人として内閣府令（銀行法施行規則
 第三十四条の二十八の二）で定めるものである。同条が本条を参照するので関係の一覧を入力とする。 -/

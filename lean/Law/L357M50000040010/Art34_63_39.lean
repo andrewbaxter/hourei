@@ -16,7 +16,7 @@ import Law.L357M50000040010.Art34_2_13
   `«第三十四条の二の十三の申出をする者»`（契約ごとの同意・出資の額・組合員としての地位を問う）をそのまま
   入力とし、各要素の定義は同条の対応する定義を呼ぶ。三億円も同条と同じ（第三十四条の二の十四の三億円）。
 * 本条の両項は、法第五十二条の六十の十七の `«銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»`
-  （金融商品取引法第三十四条の四第一項第一号の個人）をあわせて定める（`DEFINES-PART`）。同号の個人は、
+  （金融商品取引法第三十四条の四第一項第一号の個人）をあわせて定める（`defines part`）。同号の個人は、
   匿名組合契約を締結した営業者である個人で第一項に該当しないもの、又は第二項に掲げる者であり、これを
   `«第三十四条の六十三の三十九_第三十四条の四第一項第一号の個人»` とする。
 -/
@@ -49,11 +49,10 @@ instance (x : «第三十四条の二の十三の申出をする者») :
     Decidable («第三十四条の六十三の三十九第一項第二号の要件» x) := by
   unfold «第三十四条の六十三の三十九第一項第二号の要件»; infer_instance
 
--- DEFINES-PART «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»
 /-- 第一項: 準用金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定めるもの（匿名組合契約を締結した
 営業者である個人から除かれるもの）は、次に掲げる要件のいずれかに該当するものとする。 -/
 @[provision "34_63_39/1", term "匿名組合契約を締結した営業者である個人から除かれる内閣府令で定めるもの（電子決済等取扱業者）"
-    en "persons excluded from individual silent partnership operators (electronic payment handling service providers)"]
+    en "persons excluded from individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
 def «第三十四条の六十三の三十九第一項_内閣府令で定めるもの» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «民法».«個人» x.«第三十四条の二の十三_申出をする者の人» ∧
   «第三十四条の二の十三_匿名組合契約を締結した営業者» x ∧
@@ -150,11 +149,10 @@ instance (x : «第三十四条の二の十三の申出をする者») :
     Decidable («第三十四条の六十三の三十九第二項第二号に掲げる者» x) := by
   unfold «第三十四条の六十三の三十九第二項第二号に掲げる者»; infer_instance
 
--- DEFINES-PART «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»
 /-- 第二項: 準用金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める個人（匿名組合契約を締結した
 営業者である個人に類するもの）は、次に掲げる者（第一号又は第二号）とする。 -/
 @[provision "34_63_39/2", term "匿名組合契約を締結した営業者である個人に類するものとして内閣府令で定める個人（電子決済等取扱業者）"
-    en "individuals similar to individual silent partnership operators (electronic payment handling service providers)"]
+    en "individuals similar to individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
 def «第三十四条の六十三の三十九第二項_内閣府令で定める個人» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «第三十四条の六十三の三十九第二項第一号に掲げる者» x ∨ «第三十四条の六十三の三十九第二項第二号に掲げる者» x
 

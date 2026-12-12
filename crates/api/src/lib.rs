@@ -220,6 +220,8 @@ pub struct DeclExport {
     #[serde(default)]
     pub applies: Option<Application>,
     #[serde(default)]
+    pub defines: Vec<Definition>,
+    #[serde(default)]
     pub deps: Vec<String>,
     #[serde(default)]
     pub doc: Option<String>,
@@ -240,6 +242,23 @@ pub struct DeclExport {
     pub term: Option<Term>,
     #[serde(rename = "type")]
     pub type_: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Definition {
+    pub name: String,
+    #[serde(default)]
+    pub part: bool,
+    #[serde(default)]
+    pub role: DefinitionRole,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DefinitionRole {
+    #[default]
+    FillIn,
+    Reading,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

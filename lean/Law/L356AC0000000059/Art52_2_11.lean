@@ -130,7 +130,7 @@ instance (w : «関係者») (h c : «主体») :
     Decidable («銀行等の総株主の議決権の百分の五を超える議決権の保有者» w h c) := by
   unfold «銀行等の総株主の議決権の百分の五を超える議決権の保有者»; infer_instance
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art15 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art15 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:15 «国及び地方公共団体に準ずるものとして政令で定める法人»
 /-- 第一項括弧書: 国及び地方公共団体に準ずるものとして政令で定める法人（銀行法施行令第十五条: 投資者保護
 基金、預金保険機構その他の法人）。同令が本条を参照するので入力とする。 -/
@@ -202,7 +202,7 @@ def «議決権保有割合» (w : «関係者») (k : «銀行議決権の保�
 
 /-! ## 第一項 提出の期限 -/
 
--- Kept as a placeholder: import cycle (銀行法施行令 Art15_2 imports this module); the answer is the definition there, linked to this one by a `-- DEFINES` line in that module.
+-- Kept as a placeholder: import cycle (銀行法施行令 Art15_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:15_2 «政令で定める休日»
 /-- 第一項括弧書: 政令で定める休日（銀行法施行令第十五条の二: 行政機関の休日に関する法律第一条第一項各号に
 掲げる日（日曜日を除く。））。同令が本条を参照するので、休日の一覧を入力とする。 -/
