@@ -143,6 +143,18 @@ Rules:
   it states itself with what it delegates (「無人の営業所その他の内閣府令で定める
   営業所」), the delegated part is its own term over its one input and the
   statute's term is a definition calling it.
+- **Filling a delegation.** When you encode the instrument a delegated term
+  points to (the 政令 or 府令 answering 「政令で定める」), record which
+  declaration answers which term. If the delegating instrument can import
+  yours, make its term's body call your declaration; the export sees the call
+  and links them. Usually it cannot (your module imports its types), so put
+  `defines` on your declaration, naming the term fully qualified:
+  `@[provision "34_64_6/1", defines «銀行法».«イ_財産的基礎を有しない»]`. When
+  several provisions answer one term together, each says `defines part «…»`.
+  A guidance instrument (`行政指導`) uses the same attribute: the export
+  records it as that authority's reading of the term, not as the answer.
+  The names are not resolved when your module compiles; the export fails on
+  one that does not exist.
 - **Terms the statute borrows.** 法人, 外国法人, 個人 and the like are not
   defined by the statute you are encoding. Use the definitions in the module
   of the instrument that governs them (`«民法».«法人»`,
