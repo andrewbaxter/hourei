@@ -32,18 +32,32 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: log-lines = 200
       - uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
+          primary-key: nix-check-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          restore-prefixes-first-match: nix-check-${{ runner.os }}-
       # Plain Nix, no flake: the repository is SHA-256, which flakes' git
       # fetcher cannot read; default.nix takes its source from the checkout.
-      - run: nix-build -A checks
-      - run: nix-build -A corpus -o corpus
+      # -Q: no build logs (every #vector logs a line); a failing build still
+      # prints its last log-lines lines.
+      - run: nix-build -Q -A checks
+      - run: nix-build -Q -A corpus -o corpus
       - uses: actions/upload-artifact@v4
         with:
           name: corpus
           path: corpus/corpus.json
+      # The explorer's data, already built as checks.site, handed to publish
+      # so it does not rebuild the corpus.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: nix-build -Q -A site-data -o site-data
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-data
+          path: site-data/
+          retention-days: 1
 
   # Formatting and lint (nix/lint.sh, also the pre-commit hook): fails if
   # anything is unformatted or rust-ai-lint finds a problem.
@@ -52,15 +66,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: log-lines = 200
       - uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
-      - run: nix-build -A lint -o lint
+          primary-key: nix-lint-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          restore-prefixes-first-match: nix-lint-${{ runner.os }}-
+      - run: nix-build -Q -A lint -o lint
       - run: lint/bin/lint --check
 
-  # On main, after the checks: generate the explorer's data (failing on any
-  # citation that matches no element) and publish it. The site shows it within
+  # On main, after the checks: publish the explorer's data that check built
+  # (generating it fails on any citation that matches no element). The site shows it within
   # a minute, without a web deploy. A failure here fails the run.
   publish:
     needs: [check, lint]
@@ -72,18 +88,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: log-lines = 200
       - uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
+          primary-key: nix-publish-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
+          restore-prefixes-first-match: nix-publish-${{ runner.os }}-
       - id: auth
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
           service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
           token_format: access_token
-      - run: nix-build -A site-data -o site-data
-      - run: nix-build -A horei-site -o horei-site
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-data
+          path: site-data
+      - run: nix-build -Q -A horei-site -o horei-site
       - run: horei-site/bin/horei-site publish --data site-data --to "$HOREI_CONTENT" --source "$GITHUB_SHA"
         env:
           GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
