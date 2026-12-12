@@ -1,3 +1,4 @@
+import Fixture.Guidance
 import Fixture.BillA
 import Fixture.BillB
 import Fixture.BillC

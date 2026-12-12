@@ -1,7 +1,10 @@
 #[cfg(test)]
 mod tests {
     use {
-        horei_api::Selection,
+        horei_api::{
+            DefinitionRole,
+            Selection,
+        },
         super::*,
     };
 
@@ -204,6 +207,27 @@ mod tests {
     }
 
     #[test]
+    fn definitions_are_exported_stated_or_called_with_their_role() {
+        let export = load_fixture();
+        let defines = |n: &str| {
+            let mut v: Vec<(String, bool)> =
+                export.decl(n).unwrap().defines.iter().map(|d| (d.name.clone(), d.part)).collect();
+            v.sort();
+            return v;
+        };
+        assert_eq!(
+            defines("«免許法施行令».«手数料の額»"),
+            [("«免許法».«手数料»".to_string(), false), ("«免許法».«手数料を納付した»".to_string(), true)]
+        );
+        assert_eq!(defines("«免許法施行令».«現金で納付した»"), [("«免許法».«手数料を納付した»".to_string(), false)]);
+        assert!(defines("«免許法».«手数料»").is_empty());
+        let roles = |n: &str| export.decl(n).unwrap().defines.iter().map(|d| d.role).collect::<Vec<_>>();
+        assert_eq!(roles("«免許法施行令».«現金で納付した»"), [DefinitionRole::FillIn]);
+        assert_eq!(defines("«免許事務ガイドライン».«現金による納付»"), [("«免許法施行令».«現金で納付した»".to_string(), false)]);
+        assert_eq!(roles("«免許事務ガイドライン».«現金による納付»"), [DefinitionRole::Reading]);
+    }
+
+    #[test]
     fn every_function_has_a_form() {
         for export in [load(), load_fixture()] {
             let interp = Interpreter::new(&export);
@@ -275,23 +299,6 @@ mod tests {
         }
         let newer = format!(r#"{{"irVersion": {}, "decls": [{{"unknown": true}}]}}"#, horei_api::IR_VERSION + 1);
         assert!(matches!(Export::from_json(&newer), Err(horei_api::ExportError::Version { .. })));
-    }
-
-    #[test]
-    fn fill_ins_are_exported_stated_or_called() {
-        let export = load_fixture();
-        let defines = |n: &str| {
-            let mut v: Vec<(String, bool)> =
-                export.decl(n).unwrap().defines.iter().map(|d| (d.name.clone(), d.part)).collect();
-            v.sort();
-            return v;
-        };
-        assert_eq!(
-            defines("«免許法施行令».«手数料の額»"),
-            [("«免許法».«手数料»".to_string(), false), ("«免許法».«手数料を納付した»".to_string(), true)]
-        );
-        assert_eq!(defines("«免許法施行令».«現金で納付した»"), [("«免許法».«手数料を納付した»".to_string(), false)]);
-        assert!(defines("«免許法».«手数料»").is_empty());
     }
 
     #[test]
