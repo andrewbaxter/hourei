@@ -24,6 +24,27 @@ mod tests {
     }
 
     #[test]
+    fn references_in_text_become_links() {
+        let xml = include_str!("../../../lean/Fixture/snapshots/FIXTURE0002_20200401_000000000000000.xml");
+        let (mut file, _, _) = horei_site::law_file(xml, &Export::default()).unwrap();
+        link_references(&mut file, &Export::default());
+        let mut todo = vec![&file.root];
+        let mut found = None;
+        while let Some(n) = todo.pop() {
+            if n.path.as_deref() == Some("3/1") {
+                found = Some(n);
+            }
+            todo.extend(n.children.iter());
+        }
+        let links = &found.unwrap().links;
+        assert_eq!(links.len(), 1);
+        assert_eq!(
+            (links[0].law_id.as_str(), links[0].path.as_str(), links[0].start, links[0].len),
+            ("FIXTURE0002", "2", 0, 3)
+        );
+    }
+
+    #[test]
     fn short_names() {
         assert_eq!(short("«銀行法».«電子決済等代行業者»"), "電子決済等代行業者");
         assert_eq!(short("Horei.Date.rollForward"), "rollForward");

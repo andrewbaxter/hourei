@@ -218,6 +218,23 @@ mod tests {
     }
 
     #[test]
+    fn fill_ins_are_exported_stated_or_called() {
+        let export = load_fixture();
+        let defines = |n: &str| {
+            let mut v: Vec<(String, bool)> =
+                export.decl(n).unwrap().defines.iter().map(|d| (d.name.clone(), d.part)).collect();
+            v.sort();
+            return v;
+        };
+        assert_eq!(
+            defines("«免許法施行令».«手数料の額»"),
+            [("«免許法».«手数料»".to_string(), false), ("«免許法».«手数料を納付した»".to_string(), true)]
+        );
+        assert_eq!(defines("«免許法施行令».«現金で納付した»"), [("«免許法».«手数料を納付した»".to_string(), false)]);
+        assert!(defines("«免許法».«手数料»").is_empty());
+    }
+
+    #[test]
     fn fixture_citations_resolve_in_its_snapshots() {
         let dir = std::env::var("HOREI_FIXTURE_SNAPSHOTS").unwrap_or_else(|_| {
             return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/Fixture/snapshots").into();

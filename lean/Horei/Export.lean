@@ -182,13 +182,19 @@ private def delegationRank : SourceKind → Option Nat
   | .publicNotice => some 4
   | _ => none
 
+/-- The body of a definition under its leading binders. -/
+private partial def lambdaBody : Expr → Expr
+  | .lam _ _ b _ => lambdaBody b
+  | .mdata _ e => lambdaBody e
+  | e => e
+
 /-- Complete the `defines` edges of `decls`, looking declarations up in
 `context` (which includes `decls`): check that every stated target exists,
 give each its role (a reading when the supplying instrument is guidance or
 case law), and add the edge for a fill-in wired directly, where a
-declaration of a superior instrument calls one of a subordinate instrument.
-Such a call answers the caller whole when it is the caller's only call into
-subordinate instruments, in part otherwise. -/
+declaration of a superior instrument calls a definition of a subordinate
+instrument (types it merely mentions do not count). Such a call answers the
+caller whole when the caller's body is that call, in part otherwise. -/
 def linkDefinitions (decls context : Array DeclExport) : CommandElabM (Array DeclExport) := do
   let env ← getEnv
   let byName : Std.HashMap String DeclExport :=
@@ -201,11 +207,18 @@ def linkDefinitions (decls context : Array DeclExport) : CommandElabM (Array Dec
     let some ia := a.provision.map (·.instrument) | continue
     let some ra := delegationRank ia.kind | continue
     let fillers := a.deps.filter fun b =>
+      (byName.get? b).any (·.kind == "def") &&
       match instrumentOf b with
       | some ib => ib.lawId != ia.lawId && (delegationRank ib.kind).any (· > ra)
       | none => false
+    -- Whole when the caller's body is nothing but the call (under its binders).
+    let head : Option Name := do
+      let n ← Syntax.decodeNameLit ("`" ++ a.name)
+      let v ← (env.find? n).bind (·.value?)
+      (lambdaBody v).getAppFn.constName?
     for b in fillers do
-      direct := direct.insert b (((direct.get? b).getD #[]).push (a.name, fillers.size > 1))
+      let whole := head.any (·.toString == b)
+      direct := direct.insert b (((direct.get? b).getD #[]).push (a.name, !whole))
   decls.mapM fun d => do
     let role : DefinitionRole := match d.provision.map (·.instrument.kind) with
       | some SourceKind.adminGuidance | some SourceKind.caseLaw => .reading
