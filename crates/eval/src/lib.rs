@@ -51,7 +51,7 @@ mod tests {
                 },
             })).unwrap();
         };
-        let decls = vec![decl("case", "external"), decl("rule", "defined")];
+        let decls = [decl("case", "external"), decl("rule", "defined")];
         let index: BTreeMap<&str, &DeclExport> = decls.iter().map(|d| (d.name.as_str(), d)).collect();
         let read = |body: serde_json::Value| undecided_read(&index, &serde_json::from_value(body).unwrap());
         let field = |v: &str, f: &str| serde_json::json!({
