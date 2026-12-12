@@ -137,7 +137,12 @@ Rules:
   else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
   and use the definition, never the field, in rules. The forms label the input
   with the term, and encoding the ordinance later means replacing that one
-  body.
+  body. It may first call the undecided term for the case it exists in
+  (`def «公開会社» (c : «会社») : Prop := «株式会社» c ∧ c.«譲渡制限のない株式を発行している»`);
+  that input belongs to the case's term. When the statute's term mixes what
+  it states itself with what it delegates (「無人の営業所その他の内閣府令で定める
+  営業所」), the delegated part is its own term over its one input and the
+  statute's term is a definition calling it.
 - **Terms the statute borrows.** 法人, 外国法人, 個人 and the like are not
   defined by the statute you are encoding. Use the definitions in the module
   of the instrument that governs them (`«民法».«法人»`,
