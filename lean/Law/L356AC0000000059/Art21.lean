@@ -265,8 +265,17 @@ instance (x : «第二十一条の事実») (k : «第二十一条_書類の別�
 @[provision "21/1", term "縦覧を要しない内閣府令で定める営業所（銀行の説明書類）"
     en "offices specified by Cabinet Office Order exempt from public inspection (bank documents)"
     status "delegated"]
+def «第二十一条第一項_その他の内閣府令で定める営業所» (o : «第二十一条_営業所の事実») : Prop :=
+  o.«第二十一条_内閣府令で定める営業所に当たる» = true
+
+instance (o : «第二十一条_営業所の事実») :
+    Decidable («第二十一条第一項_その他の内閣府令で定める営業所» o) := by
+  unfold «第二十一条第一項_その他の内閣府令で定める営業所»; infer_instance
+
+/-- 第一項括弧書: 無人の営業所、又はその他の内閣府令で定める営業所。 -/
+@[provision "21/1"]
 def «第二十一条第一項_内閣府令で定める営業所» (o : «第二十一条_営業所の事実») : Prop :=
-  o.«第二十一条_無人の営業所である» = true ∨ o.«第二十一条_内閣府令で定める営業所に当たる» = true
+  o.«第二十一条_無人の営業所である» = true ∨ «第二十一条第一項_その他の内閣府令で定める営業所» o
 
 instance (o : «第二十一条_営業所の事実») : Decidable («第二十一条第一項_内閣府令で定める営業所» o) := by
   unfold «第二十一条第一項_内閣府令で定める営業所»; infer_instance
