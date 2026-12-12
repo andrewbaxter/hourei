@@ -56,6 +56,12 @@ mod tests {
         assert_eq!(paths("前項各号のいずれか", "52_61_7/2"), [(Some("52_61_7/1".into()), None, true)]);
         assert_eq!(paths("前三号に掲げるもののほか", "13_3/1/4"), [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]);
     }
+
+    #[test]
+    fn unread_unit_after_law_name_terminates() {
+        let r = paths("民法（明治二十九年法律第八十九号）第三編第一章第七節第一款（指図証券）に規定する指図証券", "10/2/5_2");
+        assert!(r.iter().all(|(p, _, _)| p.is_none()));
+    }
 }
 
 use {
@@ -185,6 +191,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
     let article_index = |a: &str| ctx.articles.iter().position(|x| x == a);
     let mut out: Vec<Ref> = Vec::new();
     let mut last: Option<(Target, Option<String>, usize)> = None;
+    let mut last_paragraph: Option<(Target, Option<String>, usize)> = None;
     let mut i = 0;
     while i < chars.len() {
         let mut c = Cursor {
@@ -222,13 +229,14 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 law = Some(t.clone());
                 explicit_law = true;
             }
-        } else if is_ideograph(chars[i]) && (i == 0 || !is_ideograph(chars[i - 1])) {
+        } else if is_ideograph(chars[i]) && chars[i] != '第' && (i == 0 || !is_ideograph(chars[i - 1])) {
             let mut j = i;
             while j < chars.len() && is_ideograph(chars[j]) {
                 j += 1;
             }
             let name: String = chars[i .. j].iter().collect();
-            if (name.ends_with('法') || name.ends_with('令')) && chars.get(j) == Some(&'（') {
+            if (name.ends_with('法') || name.ends_with('令') || name.ends_with("法律") || name.ends_with("規則")) &&
+                chars.get(j) == Some(&'（') {
                 let close = chars[j..].iter().position(|&x| x == '）').map(|k| j + k);
                 if let Some(close) = close {
                     let inner: String = chars[j + 1 .. close].iter().collect();
@@ -239,6 +247,50 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                         explicit_law = true;
                     }
                 }
+            }
+        } else if chars[i] == '第' && i >= 2 {
+            let i = if i >= 4 && chars[i - 2] == '附' && chars[i - 1] == '則' {
+                i - 2
+            } else {
+                i
+            };
+            let mut i = if chars[i - 1] == '）' {
+                let mut depth = 0;
+                let mut k = i - 1;
+                loop {
+                    match chars[k] {
+                        '）' => depth += 1,
+                        '（' => {
+                            depth -= 1;
+                            if depth == 0 {
+                                break k;
+                            }
+                        },
+                        _ => { },
+                    }
+                    if k == 0 {
+                        break i;
+                    }
+                    k -= 1;
+                }
+            } else {
+                i
+            };
+            if i < 2 {
+                i = i.max(2);
+            }
+            let before: String = chars[i.saturating_sub(2) .. i].iter().collect();
+            let names_law =
+                before == "法律" || before.ends_with("規則") || before == "政令" || before == "省令" || before == "府令" ||
+                    (before.ends_with('法') && is_ideograph(chars[i - 2]));
+            if names_law {
+                let mut k = i;
+                while k > 0 && (is_ideograph(chars[k - 1]) || "のにおよびする".contains(chars[k - 1])) && i - k < 40 {
+                    k -= 1;
+                }
+                law = None;
+                external = Some(chars[k .. i].iter().collect());
+                explicit_law = true;
             }
         }
         if explicit_law && chars.get(c.i) == Some(&'（') {
@@ -251,6 +303,16 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         let mut through: Option<Target> = None;
         let mut each = false;
         let mut matched = false;
+        if let (false, Some((_, l, end))) = (explicit_law, last.as_ref()) {
+            let connected =
+                chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch));
+            if connected && l.as_deref() != Some(ctx.law_id.as_str()) {
+                law = l.clone();
+                if l.is_none() {
+                    external = Some("同法".to_string());
+                }
+            }
+        }
         let continues = last.as_ref().is_some_and(|(_, l, end)| {
             return !explicit_law && l.as_deref() == law.as_deref() &&
                 chars[*end .. start].iter().collect::<String>().chars().all(|ch| "及び又は若しくは並びに、から・（".contains(ch));
@@ -297,6 +359,12 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             }
             matched = true;
         } else if c.eat("同条") {
+            if let Some((_, ll, _)) = &last {
+                law = ll.clone();
+                if ll.is_none() {
+                    external = Some("同法".to_string());
+                }
+            }
             t.article = last.as_ref().and_then(|(lt, _, _)| lt.article.clone());
             matched = true;
         } else if c.eat("本条") {
@@ -322,7 +390,13 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             });
             matched = true;
         } else if c.eat("同項") {
-            if let Some((lt, _, _)) = &last {
+            if let Some((_, ll, _)) = &last_paragraph {
+                law = ll.clone();
+                if ll.is_none() {
+                    external = Some("同法".to_string());
+                }
+            }
+            if let Some((lt, _, _)) = &last_paragraph {
                 t.article = lt.article.clone();
                 t.paragraph = lt.paragraph;
             }
@@ -349,6 +423,12 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             });
             matched = true;
         } else if c.eat("同号") {
+            if let Some((_, ll, _)) = &last {
+                law = ll.clone();
+                if ll.is_none() {
+                    external = Some("同法".to_string());
+                }
+            }
             if let Some((lt, _, _)) = &last {
                 t = lt.clone();
             }
@@ -403,7 +483,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                     follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
                     start: start,
                 });
-                i = c.i;
+                i = c.i.max(start + 1);
                 continue;
             }
             i += 1;
@@ -470,6 +550,9 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
             start: start,
         });
+        if t.paragraph.is_some() {
+            last_paragraph = Some((t.clone(), law.clone(), c.i));
+        }
         last = Some((t, law, c.i));
         i = c.i.max(start + 1);
     }

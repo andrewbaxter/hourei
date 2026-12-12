@@ -725,9 +725,16 @@ struct Cases<'e> {
 }
 
 pub fn check_vectors(export: &Export) -> Vec<Mismatch> {
+    return check_vectors_where(export, |_| true);
+}
+
+pub fn check_vectors_where(export: &Export, keep: impl Fn(&str) -> bool) -> Vec<Mismatch> {
     let interp = Interpreter::new(export);
     let mut out = Vec::new();
     for (i, v) in export.vectors.iter().enumerate() {
+        if !keep(&v.fn_) {
+            continue;
+        }
         let expected = match interp.run(&v.expected, Vec::new(), &mut Ctx::new()) {
             Ok(value) => value.to_value(),
             Err(e) => {

@@ -31,7 +31,7 @@ structure Date where
   year : Nat
   month : Nat
   day : Nat
-  deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
+  deriving Repr, DecidableEq, Inhabited, Hashable, Lean.ToJson, Lean.FromJson
 
 namespace Date
 
@@ -126,6 +126,21 @@ encoding supplies. A run of closed days is at most `2 * holidays.length + 2`
 long, so the bound never cuts a run short. -/
 def rollForward (d : Date) (holidays : List Date) (weekendsClosed : Bool) : Date :=
   rollForwardFrom (2 * holidays.length + 3) d holidays weekendsClosed
+
+def addCountedDaysFrom : Nat → Date → Nat → List Date → Bool → Date
+  | 0, d, _, _, _ => d
+  | _ + 1, d, 0, _, _ => d
+  | fuel + 1, d, n + 1, holidays, sundays =>
+    let next := d.addDays 1
+    if holidays.contains next || (sundays && next.weekday == 0) then
+      addCountedDaysFrom fuel next (n + 1) holidays sundays
+    else addCountedDaysFrom fuel next n holidays sundays
+
+/-- The last day of a period of `n` days after `d` (the first day not counted) in
+which Sundays (when `sundays`) and the listed `holidays` are not counted
+(「五日（日曜日その他政令で定める休日の日数は、算入しない。）以内に」). -/
+def addCountedDays (d : Date) (n : Nat) (holidays : List Date) (sundays : Bool) : Date :=
+  addCountedDaysFrom (2 * n + holidays.length + 8) d n holidays sundays
 
 end Date
 

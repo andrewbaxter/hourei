@@ -1,6 +1,6 @@
 import Law
 import Tests.Banking
-import Tests.Agents
+import Tests.Law
 
 /-!
 # Corpus-wide checks and export

@@ -36,13 +36,15 @@ structure Instrument where
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 /-- A reference to one element of a legal text: article, then optionally
-paragraph, item and nested subitems, all as e-Gov `Num` values. -/
+paragraph, item and nested subitems, all as e-Gov `Num` values. Items and
+subitems keep e-Gov's spelling, which includes branch numbers (`"5_2"` for
+五の二). -/
 structure Provision where
   instrument : Instrument
   article : String
   paragraph : Option Nat := none
-  item : Option Nat := none
-  subitems : List Nat := []
+  item : Option String := none
+  subitems : List String := []
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 /-- Parse `"52_61_5/1/1/3/2"` into article, paragraph, item and subitems. -/
@@ -52,18 +54,23 @@ def Provision.parsePath (instrument : Instrument) (path : String) : Except Strin
   | article :: rest =>
     if article.isEmpty then throw "empty article number"
     let nums ← rest.mapM fun s =>
-      match s.toNat? with
-      | some n => pure n
-      | none => throw s!"not a number in provision path: {s}"
+      let parts := s.splitOn "_"
+      if parts.all (fun p => !p.isEmpty && p.all Char.isDigit) then pure s
+      else throw s!"not a number in provision path: {s}"
     match nums with
     | [] => pure { instrument, article }
-    | [paragraph] => pure { instrument, article, paragraph := some paragraph }
-    | paragraph :: item :: subitems =>
-      pure { instrument, article, paragraph := some paragraph, item := some item, subitems }
+    | paragraph :: more =>
+      match paragraph.toNat? with
+      | none => throw s!"a paragraph has no branch number: {paragraph}"
+      | some p =>
+        match more with
+        | [] => pure { instrument, article, paragraph := some p }
+        | item :: subitems =>
+          pure { instrument, article, paragraph := some p, item := some item, subitems }
 
 /-- Render back to the `"52_61_5/1/1/3/2"` form. -/
 def Provision.path (p : Provision) : String :=
-  let tail := (p.paragraph.toList ++ p.item.toList ++ p.subitems).map toString
+  let tail := p.paragraph.toList.map toString ++ p.item.toList ++ p.subitems
   String.intercalate "/" (p.article :: tail)
 
 /-- 準用: the declaration applies another provision to a different subject,

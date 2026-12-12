@@ -254,6 +254,8 @@ pub struct Evaluation {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Export {
+    #[serde(skip)]
+    pub by_name: std::sync::OnceLock<std::collections::HashMap<String, usize>>,
     #[serde(default)]
     pub conflicts: Vec<Conflict>,
     #[serde(default)]
@@ -274,7 +276,14 @@ impl Export {
     }
 
     pub fn decl(&self, name: &str) -> Option<&DeclExport> {
-        return self.decls.iter().find(|d| d.name == name);
+        let index = self.by_name.get_or_init(|| {
+            let mut m = std::collections::HashMap::new();
+            for (i, d) in self.decls.iter().enumerate() {
+                m.entry(d.name.clone()).or_insert(i);
+            }
+            return m;
+        });
+        return index.get(name).map(|&i| &self.decls[i]);
     }
 
     pub fn from_json(s: &str) -> Result<Self, ExportError> {
@@ -291,7 +300,11 @@ impl Export {
                 supported: IR_VERSION,
             });
         }
-        return Ok(serde_json::from_str(s)?);
+        let mut de = serde_json::Deserializer::from_str(s);
+        de.disable_recursion_limit();
+        let out = Self::deserialize(&mut de)?;
+        de.end()?;
+        return Ok(out);
     }
 
     pub fn in_force(&self, date: &str) -> Option<&View> {
@@ -332,6 +345,7 @@ impl Export {
             decls: decls,
             vectors: view.vectors.clone(),
             views: Vec::new(),
+            by_name: Default::default(),
             conflicts: Vec::new(),
         });
     }
@@ -378,6 +392,7 @@ impl Default for Export {
             decls: Vec::new(),
             vectors: Vec::new(),
             views: Vec::new(),
+            by_name: Default::default(),
             conflicts: Vec::new(),
         };
     }
@@ -827,19 +842,24 @@ pub struct Provision {
     pub article: String,
     pub instrument: Instrument,
     #[serde(default)]
-    pub item: Option<u64>,
+    pub item: Option<String>,
     #[serde(default)]
     pub paragraph: Option<u64>,
     #[serde(default)]
-    pub subitems: Vec<u64>,
+    pub subitems: Vec<String>,
 }
 
 impl Provision {
     pub fn path(&self) -> String {
         let mut s = self.article.clone();
-        for n in self.paragraph.iter().chain(self.item.iter()).chain(self.subitems.iter()) {
+        for n in self
+            .paragraph
+            .iter()
+            .map(|p| p.to_string())
+            .chain(self.item.iter().cloned())
+            .chain(self.subitems.iter().cloned()) {
             s.push('/');
-            s.push_str(&n.to_string());
+            s.push_str(&n);
         }
         return s;
     }

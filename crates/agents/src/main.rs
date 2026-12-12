@@ -504,7 +504,7 @@ fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> 
     std::fs::write(&m, module)?;
     std::fs::write(&t, tests)?;
     add_import(&tree.join("Law.lean"), &p.law_import)?;
-    add_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
+    add_import(&tree.join("Tests").join("Law.lean"), &p.tests_import)?;
     return Ok(());
 }
 
@@ -1003,6 +1003,31 @@ impl ModelOpts {
 }
 
 fn module_name(article: &str) -> String {
+    if let Some(rest) = article.strip_prefix("別表") {
+        let numbers = rest.split(['第', 'の']).filter(|s| !s.is_empty()).map(|s| {
+            let (mut total, mut digit) = (0u64, 0u64);
+            for c in s.chars() {
+                if let Some(d) = "〇一二三四五六七八九".chars().position(|k| k == c) {
+                    digit = d as u64;
+                    continue;
+                }
+                let unit = match c {
+                    '十' => 10,
+                    '百' => 100,
+                    '千' => 1000,
+                    _ => return s.to_string(),
+                };
+                total += digit.max(1) * unit;
+                digit = 0;
+            }
+            return (total + digit).to_string();
+        }).collect::<Vec<_>>();
+        return format!("Table{}", if numbers.is_empty() {
+            "1".to_string()
+        } else {
+            numbers.join("_")
+        });
+    }
     format!("Art{}", article.replace(['-', '/'], "_"))
 }
 
@@ -1143,7 +1168,9 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint:
             ),
         );
     }
-    for m in horei_eval::check_vectors(&export) {
+    let own: BTreeSet<&str> =
+        export.decls.iter().filter(|d| d.module == module).map(|d| d.name.as_str()).collect();
+    for m in horei_eval::check_vectors_where(&export, |f| own.contains(f)) {
         problems.push(
             format!(
                 "interpreter disagrees with Lean on `#vector {}` (expected {}, got {}); this usually means the rule uses a construct outside the IR fragment",
@@ -1198,9 +1225,9 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
     let (system, user) = task_prompt(c, article, &module, &guide)?;
     let p = Placement {
         module_rel: Path::new("Law").join(format!("L{law}")).join(format!("{module}.lean")),
-        tests_rel: Path::new("Tests").join("Agents").join(format!("L{law}_{module}.lean")),
+        tests_rel: Path::new("Tests").join("Law").join(format!("L{law}_{module}.lean")),
         law_import: format!("import Law.L{law}.{module}"),
-        tests_import: format!("import Tests.Agents.L{law}_{module}"),
+        tests_import: format!("import Tests.Law.L{law}_{module}"),
     };
     let ladder = ctx.models.ladder();
     if ladder.is_empty() {
@@ -1303,7 +1330,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
                 outcome = Ok((module_src, tests_src));
                 break 'ladder;
             }
-            eprintln!("[{law} {article}] {} lines of problems", problems.lines().count());
+            eprintln!("[{law} {article}] {} lines of problems:\n{problems}", problems.lines().count());
             last_problems = problems.clone();
             uninstall(&ctx.tree, &p)?;
             if let Some(blocked) = runtime_capability_block(&problems) {
@@ -1335,6 +1362,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
             uninstall(main, &p)?;
             capability_block = runtime_capability_block(&problems);
             last_problems = format!("integration into the main tree failed:\n{problems}");
+            eprintln!("[{law} {article}] {last_problems}");
             outcome = Err(anyhow!("integration failed"));
         }
     }
@@ -1563,7 +1591,7 @@ fn task_prompt(c: &Corpus, article: &str, module: &str, guide: &str) -> Result<(
         format!(
             "# Task\n\nEncode the following article as the module `{module}`.\n\n\
 ## The article (each element prefixed with its citation path)\n\n{text}\n\
-## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Agents/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
+## Deliver\n\nThe two fenced blocks described in the guide: ```lean module (file `lean/Law/L{law_id}/{module}.lean`) and ```lean tests (file `lean/Tests/Law/L{law_id}_{module}.lean`). Cite with the paths shown in brackets.",
             law_id = c.law_id,
         );
     return Ok((json!([cached_block(guide), cached_block(&law_block)]), user));
@@ -1573,6 +1601,6 @@ fn uninstall(tree: &Path, p: &Placement) -> Result<()> {
     let _ = std::fs::remove_file(tree.join(&p.module_rel));
     let _ = std::fs::remove_file(tree.join(&p.tests_rel));
     remove_import(&tree.join("Law.lean"), &p.law_import)?;
-    remove_import(&tree.join("Tests").join("Agents.lean"), &p.tests_import)?;
+    remove_import(&tree.join("Tests").join("Law.lean"), &p.tests_import)?;
     return Ok(());
 }

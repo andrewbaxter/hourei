@@ -1,4 +1,4 @@
 import Tests.Banking
 import Tests.IR
-import Tests.Agents
+import Tests.Law
 import Tests.Export

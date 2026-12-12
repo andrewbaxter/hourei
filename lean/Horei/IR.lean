@@ -1033,6 +1033,20 @@ def compileDeclOnly (n : Name) : MetaM (Option Decl) := do
         return some (.enum ctors params)
   | .defnInfo di =>
     lambdaTelescope (← etaExpand di.value) fun xs body => do
+    -- Binders Lean leaves anonymous (`x✝` from `| 0, c => …` or `fun _ _ => …`)
+    -- share one raw name; give each a distinct one so parameters don't shadow.
+    let mut lctx ← getLCtx
+    let mut used : List String := []
+    for x in xs do
+      let base := rawName (← x.fvarId!.getUserName)
+      let mut name := base
+      let mut k := 1
+      while used.contains name do
+        name := s!"{base}_{k}"
+        k := k + 1
+      used := used ++ [name]
+      if name != base then lctx := lctx.setUserName x.fvarId! (Name.mkSimple name)
+    withLCtx lctx (← getLocalInstances) do
       let mut params := []
       for x in xs do
         let d ← x.fvarId!.getDecl

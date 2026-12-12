@@ -76,6 +76,42 @@ fn allowances(source: &str) -> Vec<(String, String, String)> {
     }).collect();
 }
 
+fn body_key(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> u64 {
+    use std::hash::{
+        Hash,
+        Hasher,
+    };
+
+    let names: BTreeMap<String, String> =
+        params.iter().enumerate().map(|(i, p)| (p.name.clone(), format!("#{i}"))).collect();
+    let mut b = serde_json::to_value(body).unwrap_or(Value::Null);
+    let mut stack: Vec<&mut Value> = vec![&mut b];
+    while let Some(v) = stack.pop() {
+        match v {
+            Value::Object(m) => {
+                if let Some(Value::Object(var)) = m.get_mut("var") {
+                    if let Some(Value::String(n)) = var.get_mut("name") {
+                        if let Some(r) = names.get(n.as_str()) {
+                            *n = r.clone();
+                        }
+                    }
+                }
+                stack.extend(m.values_mut());
+            },
+            Value::Array(xs) => stack.extend(xs.iter_mut()),
+            _ => { },
+        }
+    }
+    let normalized = serde_json::json!({
+        "params": params.iter().map(|p| serde_json::to_value(&p.ty).unwrap_or(Value::Null)).collect::< Vec < _ >>(),
+        "ret": serde_json:: to_value(ret).unwrap_or(Value::Null),
+        "body": b,
+    });
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    normalized.to_string().hash(&mut h);
+    return h.finish();
+}
+
 pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) -> Outcome {
     let mine: Vec<&DeclExport> = export.decls.iter().filter(|d| d.module == module).collect();
     let cited: Vec<(&DeclExport, String)> = mine.iter().filter_map(|d| match path_of(d) {
@@ -93,8 +129,14 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
     }
     let users = |e: &str| -> Vec<&str> {
-        return cited.iter().filter(|(_, p)| within(p, e)).map(|(d, _)| d.name.as_str()).collect();
+        return export.decls.iter().filter(|d| in_law(d, e)).map(|d| d.name.as_str()).collect();
     };
+    let defined_articles: Vec<(String, String)> = source.lines().filter_map(|l| {
+        let rest = l.trim().strip_prefix("--")?.trim();
+        let rest = rest.strip_prefix("DEFINES-PART").or_else(|| rest.strip_prefix("DEFINES"))?.trim();
+        let name = rest.split_whitespace().next()?.to_owned();
+        return export.decl(&name).and_then(path_of);
+    }).map(|(l, p)| (l, p.split('/').next().unwrap_or("").to_owned())).collect();
     let mut findings = Vec::new();
     let mut add = |check: &'static str, provision: &str, message: String| {
         findings.push(Finding {
@@ -152,7 +194,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
         let reach = closure(export, here_users.iter().copied());
         let mut seen = BTreeSet::new();
-        for r in law.references(e) {
+        let applies_here = here_users.iter().any(|n| export.decl(n).is_some_and(|d| d.applies.is_some()));
+        for r in law.references(e).into_iter().filter(|_| !applies_here) {
             let (Some(target_law), Some(target)) = (&r.law_id, &r.path) else {
                 continue
             };
@@ -165,6 +208,67 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             if !seen.insert((target_law.clone(), target.clone())) {
                 continue;
             }
+            let ordinance = law.law_id.contains("CO") || law.law_id.contains('M');
+            if target_law != &law.law_id && node.text.find(r.text.as_str()).is_some_and(|i| {
+                let after = &node.text[i + r.text.len()..];
+                return after.chars().take(40).collect::<String>().contains("で定める") ||
+                    (ordinance && after.starts_with("の規定により"));
+            }) {
+                continue;
+            }
+            if defined_articles
+                .iter()
+                .any(|(l, a)| l == target_law && target.split('/').next() == Some(a.as_str())) {
+                continue;
+            }
+            if node.text.find(r.text.as_str()).is_some_and(|i| {
+                let after = &node.text[i + r.text.len()..];
+                return after.starts_with("に掲げる事項") || after.starts_with("各号に掲げる事項");
+            }) {
+                continue;
+            }
+            if node.text.find(r.text.as_str()).is_some_and(|i| {
+                let after: String = node.text[i + r.text.len()..].chars().take(30).collect();
+                let after: String = after.split(['、', '。']).next().unwrap_or("").to_string();
+                return (after.starts_with("の規定による") || after.starts_with("の規定により") || after.starts_with("による") ||
+                    after.starts_with("に規定する") ||
+                    after.starts_with("の")) &&
+                    [
+                        "申請書",
+                        "指定",
+                        "認可",
+                        "許可",
+                        "登録",
+                        "取消",
+                        "取り消",
+                        "命令",
+                        "命じ",
+                        "処分",
+                        "承認",
+                        "認定",
+                        "免許",
+                        "届出",
+                        "受理",
+                        "縦覧",
+                        "報告書",
+                        "公告",
+                        "通知",
+                        "求め",
+                        "検査",
+                        "質問",
+                        "提出",
+                    ]
+                        .iter()
+                        .any(|w| after.contains(w));
+            }) {
+                continue;
+            }
+            if node.text.find(r.text.as_str()).is_some_and(|i| {
+                return node.text[i + r.text.len()..].split('。').next().unwrap_or("").contains("適用しない") ||
+                    node.text[i + r.text.len()..].starts_with("の規定にかかわらず");
+            }) {
+                continue;
+            }
             let last = r.through.clone();
             let targets: Vec<&str> = export.decls.iter().filter(|d| {
                 return path_of(d).is_some_and(|(l, p)| {
@@ -172,7 +276,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         (within(&p, target) || last.as_deref().is_some_and(|t| within(&p, t)));
                 });
             }).map(|d| d.name.as_str()).collect();
-            if targets.is_empty() || targets.iter().any(|t| reach.contains(t)) {
+            let via_application = reach.iter().any(|n| {
+                return export.decl(n).and_then(|d| d.applies.as_ref()).is_some_and(|a| {
+                    return &a.law_id == target_law && (within(&a.path, target) || within(target, &a.path));
+                });
+            });
+            if targets.is_empty() || via_application || targets.iter().any(|t| reach.contains(t)) {
                 continue;
             }
             add(
@@ -188,8 +297,16 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         if node.tag != "Paragraph" && node.tag != "Item" {
             continue;
         }
+        let parent_text = if node.tag == "Item" {
+            e.rsplit_once('/').and_then(|(p, _)| law.nodes.get(p)).map(|p| p.text.clone()).unwrap_or_default()
+        } else {
+            String::new()
+        };
         let duty_subjects: BTreeSet<String> =
             parse::sentences(&node.text)
+                .into_iter()
+                .chain(parse::sentences(&parent_text))
+                .collect::<Vec<_>>()
                 .iter()
                 .filter(|s| s.modality.is_some_and(|m| m.is_duty()))
                 .filter_map(|s| s.subject.as_ref())
@@ -200,21 +317,33 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             let Some(t) = &d.term else {
                 continue
             };
-            if d.provision.is_none() || in_law(d, e) || !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) {
+            if d.provision.is_none() || !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) || in_law(d, e) {
                 continue;
             }
             terms.entry(t.source.as_str()).or_default().push(d.name.as_str());
         }
         for (term, defs) in &terms {
             let person = ["者", "人", "銀行", "会社", "法人", "組合", "機関", "団体"].iter().any(|w| term.ends_with(w));
-            let own = export.decls.iter().any(|d| {
-                return in_law(d, e) &&
-                    (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term));
+            let article = e.split('/').next().unwrap_or(e);
+            let own = || export.decls.iter().any(|d| {
+                return (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term)) &&
+                    in_law(d, article);
             });
-            if !person || own || duty_subjects.contains(*term) || !party_mention(&node.text, term) {
+            let ordinary = ["第三者", "当事者", "役員", "関係者", "利害関係人"].contains(term);
+            if !person || ordinary || duty_subjects.contains(*term) || !party_mention(&node.text, term) || own() {
                 continue;
             }
-            if defs.iter().any(|d| reach.contains(d)) {
+            if node.tag == "Item" && parent_text.contains(*term) {
+                continue;
+            }
+            let prospective = node.text.match_indices(*term).all(|(i, _)| {
+                let after: String = node.text[i + term.len()..].chars().take(14).collect();
+                return after.contains("ようとする") || after.contains("こととなる");
+            });
+            if prospective {
+                continue;
+            }
+            if defs.iter().any(|d| reach.contains(d)) || reach.iter().any(|r| short(r).ends_with(*term)) {
                 continue;
             }
             add(
@@ -233,7 +362,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             let Some(m) = s.modality else {
                 continue
             };
-            if !m.is_duty() {
+            if !m.is_duty() || s.text.contains("解してはならない") {
                 continue;
             }
             let duties: Vec<&str> = here_users.iter().copied().filter(|n| {
@@ -245,7 +374,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     )
                 });
             }).collect();
-            if matches!(m, Modality::Duty | Modality::Effort) && duties.is_empty() {
+            let requirement = s.text.trim_end_matches('。').ends_with("ものでなければならない");
+            if matches!(m, Modality::Duty | Modality::Effort) && duties.is_empty() && !requirement {
                 add(
                     "duty-form",
                     e,
@@ -257,7 +387,11 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
             if let Some(subject) = &s.subject {
                 let obligors = leaves(subject);
-                if matches!(subject, Coord::All(_)) && obligors.len() > 1 && duties.len() < obligors.len() {
+                let persons = obligors.iter().filter(|o| {
+                    return !(o.starts_with('第') || o.starts_with("法第") || o.starts_with("同") ||
+                        o.contains("の規定により"));
+                }).count();
+                if matches!(subject, Coord::All(_)) && persons > 1 && duties.len() < obligors.len() {
                     add(
                         "obligors",
                         e,
@@ -267,7 +401,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         ),
                     );
                 }
-                for o in &obligors {
+                for o in obligors.iter().filter(|o| !["役員", "当事者", "第三者"].contains(&o.as_str())) {
                     let defs: Vec<&str> = export.decls.iter().filter(|d| {
                         return d.provision.is_some() &&
                             (short(&d.name) == o || d.term.as_ref().is_some_and(|t| &t.source == o)) &&
@@ -314,20 +448,42 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
         }
     }
-    let fields_elsewhere: BTreeMap<(String, String), String> =
-        export.decls.iter().filter(|d| d.module != module).flat_map(|d| match &d.ir {
-            Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| {
-                return ((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()), d.name.clone());
-            }).collect::<Vec<_>>(),
-            _ => vec![],
-        }).collect();
-    let functions: BTreeMap<String, &str> =
-        export
-            .decls
+    let fields_all = law.fields_cache.get_or_init(|| {
+        let mut m: FieldOwners = std::collections::HashMap::new();
+        for d in &export.decls {
+            if let Some(Decl::Structure { fields, .. }) = &d.ir {
+                for f in fields {
+                    m
+                        .entry((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()))
+                        .or_default()
+                        .push((d.name.clone(), d.module.clone()));
+                }
+            }
+        }
+        return m;
+    });
+    let fields_elsewhere = |key: &(String, String)| -> Option<String> {
+        return fields_all.get(key)?.iter().rev().find(|(_, m)| m != module).map(|(n, _)| n.clone());
+    };
+    let functions_all = law.functions_cache.get_or_init(|| {
+        let mut m: std::collections::HashMap<u64, Vec<(String, String)>> = std::collections::HashMap::new();
+        for d in export.decls.iter().filter(|d| {
+            return d.applies.is_none() && d.provision.as_ref().is_some_and(|p| p.instrument.law_id == law.law_id);
+        }) {
+            if let Some((p, r, b)) = function(d) {
+                m.entry(body_key(p, r, b)).or_default().push((d.name.clone(), d.module.clone()));
+            }
+        }
+        return m;
+    });
+    let functions_get = |params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr| -> Option<String> {
+        return functions_all
+            .get(&body_key(params, ret, body))?
             .iter()
-            .filter(|d| d.module != module && d.provision.is_some())
-            .filter_map(|d| function(d).map(|(p, r, b)| (normalized(p, r, b).to_string(), d.name.as_str())))
-            .collect();
+            .rev()
+            .find(|(_, m)| m != module)
+            .map(|(n, _)| n.clone());
+    };
     let at = |d: &DeclExport| path_of(d).map(|(_, p)| p).unwrap_or_else(|| module.to_owned());
     for d in &mine {
         match &d.ir {
@@ -362,25 +518,29 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         elem
                     } if matches !(&**elem, Ty::Named { .. }));
                     let key = (f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default());
-                    if let Some(other) = fields_elsewhere.get(&key).filter(|_| plain) {
+                    if let Some(other) = fields_elsewhere(&key).filter(|_| plain) {
                         add(
                             "duplicate-field",
                             &at(d),
                             format!(
                                 "field «{name}» of «{}» is already a field of «{}»; take that structure as a field or parameter instead of asking the same question twice.",
                                 short(&d.name),
-                                short(other)
+                                short(&other)
                             ),
                         );
                     }
                 }
             },
             Some(Decl::Function { params, ret, body }) if d.provision.is_some() => {
-                if let Some(other) = functions.get(&normalized(params, ret, body).to_string()) {
+                if let Some(other) = functions_get(params, ret, body).filter(|_| {
+                    let json = serde_json::to_string(body).unwrap_or_default();
+                    let tiny = json.len() < 160 || json.starts_with("{\"call\":");
+                    return !params.is_empty() && d.applies.is_none() && !tiny;
+                }) {
                     add(
                         "duplicate-definition",
                         &at(d),
-                        format!("«{}» is the same definition as «{}»; use that one.", short(&d.name), short(other)),
+                        format!("«{}» is the same definition as «{}»; use that one.", short(&d.name), short(&other)),
                     );
                 }
                 if is_truth(ret) {
@@ -419,19 +579,29 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             None => outcome.findings.push(f),
         }
     }
+    for (c, p, _) in &allowed_lines {
+        if !outcome.allowed.iter().any(|(f, _)| f.check == c && &f.provision == p) {
+            outcome.findings.push(Finding {
+                check: "unused-allow",
+                message: format!(
+                    "`-- lint: allow {c} {p}` silences nothing (the check no longer reports it there); delete the line."
+                ),
+                provision: p.clone(),
+            });
+        }
+    }
     outcome.findings.dedup();
     return outcome;
 }
 
 fn closure<'a>(export: &'a Export, names: impl IntoIterator<Item = &'a str>) -> BTreeSet<&'a str> {
-    let index = export.index();
     let mut seen = BTreeSet::new();
     let mut todo: Vec<&str> = names.into_iter().collect();
     while let Some(n) = todo.pop() {
         if !seen.insert(n) {
             continue;
         }
-        if let Some(d) = index.get(n) {
+        if let Some(d) = export.decl(n) {
             todo.extend(d.deps.iter().map(String::as_str));
         }
     }
@@ -513,6 +683,8 @@ pub fn explain(law: &LawIndex<'_>, path: &str) -> Value {
     })
 }
 
+pub type FieldOwners = std::collections::HashMap<(String, String), Vec<(String, String)>>;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Finding {
     pub check: &'static str,
@@ -533,6 +705,8 @@ fn is_truth(ty: &Ty) -> bool {
 
 pub struct LawIndex<'a> {
     pub base: Context,
+    pub fields_cache: std::sync::OnceLock<FieldOwners>,
+    pub functions_cache: std::sync::OnceLock<std::collections::HashMap<u64, Vec<(String, String)>>>,
     pub law_id: String,
     pub nodes: BTreeMap<String, &'a Node>,
 }
@@ -616,6 +790,8 @@ impl<'a> LawIndex<'a> {
         return LawIndex {
             law_id: file.law_id.clone(),
             nodes: nodes,
+            functions_cache: Default::default(),
+            fields_cache: Default::default(),
             base: Context {
                 law_id: file.law_id.clone(),
                 here: String::new(),
@@ -658,37 +834,6 @@ fn names(decls: &[&str]) -> String {
         shown.push(format!("… ({} in all)", decls.len()));
     }
     return shown.join(", ");
-}
-
-fn normalized(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> Value {
-    fn rename(v: &mut Value, names: &BTreeMap<String, String>) {
-        match v {
-            Value::Object(m) => {
-                if let Some(Value::Object(var)) = m.get_mut("var") {
-                    if let Some(Value::String(n)) = var.get_mut("name") {
-                        if let Some(r) = names.get(n.as_str()) {
-                            *n = r.clone();
-                        }
-                    }
-                }
-                for x in m.values_mut() {
-                    rename(x, names);
-                }
-            },
-            Value::Array(xs) => xs.iter_mut().for_each(|x| rename(x, names)),
-            _ => { },
-        }
-    }
-
-    let names: BTreeMap<String, String> =
-        params.iter().enumerate().map(|(i, p)| (p.name.clone(), format!("#{i}"))).collect();
-    let mut b = serde_json::to_value(body).unwrap_or(Value::Null);
-    rename(&mut b, &names);
-    serde_json::json!({
-        "params": params.iter().map(|p| serde_json::to_value(&p.ty).unwrap_or(Value::Null)).collect::< Vec < _ >>(),
-        "ret": serde_json:: to_value(ret).unwrap_or(Value::Null),
-        "body": b,
-    })
 }
 
 #[derive(Debug, Default, Serialize)]
