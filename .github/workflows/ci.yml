@@ -49,14 +49,18 @@ jobs:
           name: corpus
           path: corpus/corpus.json
       # The explorer's data, already built as checks.site, handed to publish
-      # so it does not rebuild the corpus.
+      # so it does not rebuild the corpus. As a tarball: upload-artifact
+      # rejects file names containing a colon, which page keys such as
+      # law/<id>/13:14.json do.
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: nix-build -Q -A site-data -o site-data
+        run: |
+          nix-build -Q -A site-data -o site-data
+          tar -C site-data -cf site-data.tar .
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: site-data
-          path: site-data/
+          path: site-data.tar
           retention-days: 1
 
   # Formatting and lint (nix/lint.sh, also the pre-commit hook): fails if
@@ -103,7 +107,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: site-data
-          path: site-data
+      - run: mkdir site-data && tar -C site-data -xf site-data.tar
       - run: nix-build -Q -A horei-site -o horei-site
       - run: horei-site/bin/horei-site publish --data site-data --to "$HOREI_CONTENT" --source "$GITHUB_SHA"
         env:
