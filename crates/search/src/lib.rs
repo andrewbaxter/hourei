@@ -1,6 +1,8 @@
 pub mod decls;
 pub mod norm;
+pub mod page;
 pub mod query;
+pub mod scope;
 pub mod tree;
 pub mod write;
 

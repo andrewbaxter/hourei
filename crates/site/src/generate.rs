@@ -363,9 +363,14 @@ fn emit(
         std::fs::write(out.join("law").join(format!("{}.json", law.law_id)), serde_json::to_string(&json)?)?;
         trees.push(json);
     }
-    horei_search::write::build(&trees, export)
-        .write(out)
-        .with_context(|| format!("writing the search index in {}", out.display()))?;
+    let search = horei_search::write::build(&trees, export);
+    search.write(out).with_context(|| format!("writing the search index in {}", out.display()))?;
+    crate::pages::write(
+        out,
+        export,
+        &trees,
+        &search.root,
+    ).with_context(|| format!("writing the explorer's pages in {}", out.display()))?;
     horei_search::decls::build(export, &horei_eval::facts(&export.decls))
         .write(out)
         .with_context(|| format!("writing the declarations in {}", out.display()))?;

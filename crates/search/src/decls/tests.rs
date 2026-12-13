@@ -83,6 +83,8 @@ fn every_declaration_is_found_with_its_users() {
         let users: Vec<&str> =
             export.decls.iter().filter(|u| u.deps.contains(&d.name)).map(|u| u.name.as_str()).collect();
         assert_eq!(r.used_by, users, "users of {}", d.name);
+        let vectors: Vec<&Vector> = export.vectors.iter().filter(|v| v.fn_ == d.name).collect();
+        assert_eq!(r.vectors.iter().collect::<Vec<_>>(), vectors, "vectors of {}", d.name);
         assert!(!r.refs.contains(&d.name));
     }
     assert!(loaded.get(&root, "«no such».«declaration»").unwrap().is_none());

@@ -14,6 +14,7 @@ use {
         Fact,
         FieldTerm,
         Term,
+        Vector,
     },
     serde::{
         Deserialize,
@@ -73,6 +74,10 @@ pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_
             used_by.entry(dep.as_str()).or_default().push(d.name.clone());
         }
     }
+    let mut vectors: BTreeMap<&str, Vec<Vector>> = BTreeMap::new();
+    for v in &export.vectors {
+        vectors.entry(v.fn_.as_str()).or_default().push(v.clone());
+    }
     let mut pages = Vec::new();
     let mut first = Vec::new();
     let mut sizes = Vec::new();
@@ -103,6 +108,7 @@ pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_
         let record = Record {
             refs: refs,
             used_by: used_by.get(name).cloned().unwrap_or_default(),
+            vectors: vectors.get(name).cloned().unwrap_or_default(),
             decl: d.clone(),
         };
         let json = serde_json::to_vec(&record).expect("a record serializes");
@@ -313,6 +319,44 @@ impl PageData {
     }
 }
 
+pub fn part_of(by_name: &BTreeMap<&str, &DeclExport>, decl: &DeclExport) -> Vec<PartOf> {
+    let mut out: Vec<PartOf> = Vec::new();
+    let mut add = |p: &horei_api::Provision, via: Option<&String>| {
+        let path = p.path();
+        if !out.iter().any(|o| o.law_id == p.instrument.law_id && o.path == path) {
+            out.push(PartOf {
+                law_id: p.instrument.law_id.clone(),
+                path: path,
+                via: via.cloned(),
+            });
+        }
+    };
+    if let Some(p) = &decl.provision {
+        add(p, None);
+    }
+    for dep in &decl.deps {
+        let Some(x) = by_name.get(dep.as_str()) else {
+            continue
+        };
+        if x.term.is_some() {
+            continue;
+        }
+        if let Some(p) = &x.provision {
+            add(p, Some(dep));
+        }
+    }
+    return out;
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PartOf {
+    pub law_id: String,
+    pub path: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Record {
@@ -321,6 +365,8 @@ pub struct Record {
     pub refs: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub used_by: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub vectors: Vec<Vector>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

@@ -1,4 +1,5 @@
 pub mod generate;
+mod pages;
 pub mod publish;
 pub mod store;
 
