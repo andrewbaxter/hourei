@@ -1029,7 +1029,7 @@ fn module_name(article: &str) -> String {
             numbers.join("_")
         });
     }
-    format!("Art{}", article.replace(['-', '/'], "_"))
+    format!("Art{}", article.replace(['-', '/', ':'], "_"))
 }
 
 fn nonempty_path(flag: &str, path: PathBuf) -> Result<PathBuf> {
