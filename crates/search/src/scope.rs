@@ -20,7 +20,15 @@ fn is_zero(n: &usize) -> bool {
     return *n == 0;
 }
 
-pub fn placement_law(provision: Option<&Provision>, module: &str, parts: &[PartOf]) -> Option<String> {
+pub fn placement_law(
+    provision: Option<&Provision>,
+    is_term: bool,
+    module: &str,
+    parts: &[PartOf],
+) -> Option<String> {
+    if let Some(p) = provision.filter(|_| is_term) {
+        return Some(p.instrument.law_id.clone());
+    }
     if let Some(first) = parts.first() {
         if parts.iter().all(|p| p.law_id == first.law_id) {
             return Some(first.law_id.clone());
@@ -107,6 +115,10 @@ pub fn scope(
                         break;
                     }
                 }
+                return Scope {
+                    anchor: Some(path),
+                    depth: chain.len(),
+                };
             }
         }
     }

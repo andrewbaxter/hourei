@@ -133,13 +133,6 @@ pub struct Gloss {
     pub term: Term,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct GlossGroup {
-    pub entries: Vec<Gloss>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub steps: Vec<Step>,
-}
-
 fn is_false(b: &bool) -> bool {
     return !*b;
 }
@@ -155,11 +148,11 @@ pub fn law_file(law_id: &str) -> String {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LawPage {
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub glossary: Vec<GlossGroup>,
     pub law_id: String,
     pub law_num: String,
     pub revision_id: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub terms: Vec<Gloss>,
     pub title: String,
     pub toc: Vec<Toc>,
 }
@@ -267,6 +260,8 @@ pub struct Toc {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     pub tag: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub terms: Vec<Gloss>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

@@ -18,7 +18,6 @@ use {
             Card,
             EdgesPage,
             Gloss,
-            GlossGroup,
             LawPage,
             Pills,
             Place,
@@ -404,7 +403,7 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
         for x in &p {
             ctx.part_of.entry((x.law_id.clone(), x.path.clone())).or_default().push(&d.name);
         }
-        let place = match horei_search::scope::placement_law(d.provision.as_ref(), &d.module, &p) {
+        let place = match horei_search::scope::placement_law(d.provision.as_ref(), d.term.is_some(), &d.module, &p) {
             None => Place::default(),
             Some(law_id) => match trees.get(law_id.as_str()) {
                 Some((law, tree)) => {
@@ -501,7 +500,7 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
     std::fs::write(out.join(horei_search::page::CARDS_PAGES), pages)?;
     for (law_id, (law, tree)) in &trees {
         let law_id: &str = law_id;
-        let mut law_glossary: BTreeMap<Vec<Step>, Vec<(Vec<u32>, Gloss)>> = BTreeMap::new();
+        let mut outline_terms: BTreeMap<Vec<u32>, Vec<Gloss>> = BTreeMap::new();
         let mut article_glossary: BTreeMap<String, Vec<Gloss>> = BTreeMap::new();
         for d in &export.decls {
             let (Some(term), place) = (&d.term, &ctx.places[d.name.as_str()]) else {
@@ -520,14 +519,26 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
                         article_glossary.entry(a.clone()).or_default().push(entry);
                     }
                 },
-                None => {
-                    let steps = place.steps.iter().filter(|s| !s.label.is_empty()).cloned().collect();
-                    law_glossary.entry(steps).or_default().push((place.order.clone(), entry));
-                },
+                None => outline_terms.entry(place.order.clone()).or_default().push(entry),
             }
         }
 
-        fn toc(n: &Json) -> Toc {
+        fn sorted(mut v: Vec<Gloss>) -> Vec<Gloss> {
+            v.sort_by(|a, b| a.term.source.cmp(&b.term.source));
+            return v;
+        }
+
+        fn claim(terms: &mut BTreeMap<Vec<u32>, Vec<Gloss>>, at: &[u32]) -> Vec<Gloss> {
+            let keys: Vec<Vec<u32>> =
+                terms
+                    .range(at.to_vec()..)
+                    .take_while(|(k, _)| k.starts_with(at))
+                    .map(|(k, _)| k.clone())
+                    .collect();
+            return sorted(keys.iter().flat_map(|k| terms.remove(k).unwrap_or_default()).collect());
+        }
+
+        fn toc(n: &Json, at: Vec<u32>, terms: &mut BTreeMap<Vec<u32>, Vec<Gloss>>) -> Toc {
             let tag = str_of(n, "tag");
             let label = match node_label(n) {
                 l if l.is_empty() => tag.to_string(),
@@ -540,38 +551,43 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
                     path: n.get("path").and_then(|p| p.as_str()).map(str::to_string),
                     status: Some(n.get("status").and_then(|s| s.as_str()).unwrap_or("none").to_string()),
                     tag: tag.to_string(),
+                    terms: claim(terms, &at),
                 };
             }
+            let kids =
+                children(n)
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, c)| str_of(c, "tag") != "Paragraph")
+                    .map(|(i, c)| toc(c, at.iter().copied().chain([i as u32]).collect(), terms))
+                    .collect();
             return Toc {
-                children: children(n).iter().filter(|c| str_of(c, "tag") != "Paragraph").map(toc).collect(),
+                children: kids,
                 label: label,
                 path: None,
                 status: None,
                 tag: tag.to_string(),
+                terms: claim(terms, &at),
             };
         }
 
-        let sorted = |mut v: Vec<Gloss>| {
-            v.sort_by(|a, b| a.term.source.cmp(&b.term.source));
-            return v;
-        };
+        let mut outline: Vec<Toc> =
+            children(&law["root"])
+                .iter()
+                .enumerate()
+                .map(|(i, c)| toc(c, vec![i as u32], &mut outline_terms))
+                .collect();
+        let mut law_terms: Vec<Gloss> = outline_terms.into_values().flatten().collect();
+        for n in outline.iter_mut().filter(|n| n.tag == "MainProvision") {
+            law_terms.append(&mut n.terms);
+        }
         let page = LawPage {
-            glossary: {
-                let mut groups: Vec<(Vec<u32>, GlossGroup)> = law_glossary.into_iter().map(|(steps, entries)| {
-                    let first = entries.iter().map(|(o, _)| o.clone()).min().unwrap_or_default();
-                    return (first, GlossGroup {
-                        entries: sorted(entries.into_iter().map(|(_, g)| g).collect()),
-                        steps: steps,
-                    });
-                }).collect();
-                groups.sort_by(|a, b| a.0.cmp(&b.0));
-                groups.into_iter().map(|(_, g)| g).collect()
-            },
             law_id: law_id.to_string(),
             law_num: str_of(law, "law_num").to_string(),
             revision_id: str_of(law, "revision_id").to_string(),
+            terms: sorted(law_terms),
             title: str_of(law, "title").to_string(),
-            toc: children(&law["root"]).iter().map(toc).collect(),
+            toc: outline,
         };
         let file = out.join(horei_search::page::law_file(law_id));
         std::fs::create_dir_all(file.parent().expect("under page/law"))?;

@@ -17,10 +17,10 @@ fn a_concept_spanning_laws_stays_with_its_declaration() {
             ],
         );
     let d = find(&e, "壬");
-    assert_eq!(placement_law(d.provision.as_ref(), &d.module, &parts(&e, "壬")).as_deref(), Some("X"));
+    assert_eq!(placement_law(d.provision.as_ref(), false, &d.module, &parts(&e, "壬")).as_deref(), Some("X"));
     let e = export(vec![decl("子", None, false, &["癸"]), decl("癸", Some(("Y", "1", None)), false, &[])]);
     let d = find(&e, "子");
-    assert_eq!(placement_law(d.provision.as_ref(), &d.module, &parts(&e, "子")).as_deref(), Some("Y"));
+    assert_eq!(placement_law(d.provision.as_ref(), false, &d.module, &parts(&e, "子")).as_deref(), Some("Y"));
 }
 
 #[test]
@@ -74,6 +74,26 @@ fn a_rule_is_placed_at_the_lowest_element_holding_what_it_is_part_of() {
     let d = find(&e, "己");
     let chain = scope(&tree, "X", false, d.provision.as_ref(), &d.module, &parts(&e, "己")).chain(&tree);
     assert_eq!(chain.last().and_then(|n| n.get("path")).and_then(|p| p.as_str()), Some("3/1"));
+}
+
+#[test]
+fn a_term_stating_no_scope_stays_at_its_own_statement() {
+    let law = law();
+    let tree = Tree::new(&law);
+    let e =
+        export(
+            vec![
+                decl("辛", Some(("X", "3", Some(2))), true, &["乙", "癸"]),
+                decl("乙", Some(("X", "2", Some(1))), false, &[]),
+                decl("癸", Some(("Y", "1", None)), false, &[]),
+            ],
+        );
+    let d = find(&e, "辛");
+    let p = parts(&e, "辛");
+    assert_eq!(p.len(), 3);
+    assert_eq!(placement_law(d.provision.as_ref(), true, &d.module, &p).as_deref(), Some("X"));
+    let chain = scope(&tree, "X", true, d.provision.as_ref(), &d.module, &p).chain(&tree);
+    assert_eq!(chain.last().and_then(|n| n.get("path")).and_then(|p| p.as_str()), Some("3/2"));
 }
 
 fn decl(name: &str, cites: Option<(&str, &str, Option<u64>)>, term: bool, deps: &[&str]) -> DeclExport {
