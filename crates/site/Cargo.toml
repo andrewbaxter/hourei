@@ -13,7 +13,8 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 anyhow = { workspace = true }
 roxmltree = "0.21"
-tokio = { version = "1", features = ["rt", "fs", "io-util", "macros"] }
+tokio = { version = "1", features = ["rt", "fs", "io-util", "macros", "time"] }
+futures = "0.3"
 htwrap = "0.18"
 loga = "0.5"
 http = "1"

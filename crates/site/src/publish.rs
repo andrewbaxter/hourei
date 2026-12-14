@@ -92,6 +92,11 @@ use {
         Generation,
         Store,
     },
+    futures::stream::{
+        StreamExt,
+        TryStreamExt,
+        self,
+    },
     horei_api::Export,
     serde::{
         Deserialize,
@@ -103,6 +108,7 @@ use {
     },
 };
 
+const CONCURRENCY: usize = 32;
 pub const MANIFEST: &str = "latest.json";
 
 pub fn content_key(id: &str, file: &str) -> String {
@@ -241,13 +247,16 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
             return Ok(Published::Unchanged(m.clone()));
         }
     }
-    for (file, bytes) in &files {
-        store.put(&content_key(&id, file), bytes.clone(), if file.ends_with(".json") {
-            "application/json"
-        } else {
-            "application/octet-stream"
-        }, None).await?;
-    }
+    stream::iter(files.iter().map(|(file, bytes)| {
+        let id = &id;
+        return async move {
+            return store.put(&content_key(id, file), bytes.clone(), if file.ends_with(".json") {
+                "application/json"
+            } else {
+                "application/octet-stream"
+            }, None).await;
+        };
+    })).buffer_unordered(CONCURRENCY).try_collect::<()>().await?;
     let mut previous = Vec::new();
     if let Some((m, _)) = &current {
         previous.push(m.id.clone());
@@ -270,9 +279,11 @@ pub async fn publish(store: &Store, dir: &Path, source: &str, keep: usize) -> Re
     let generation = current.as_ref().map(|(_, g)| *g).unwrap_or(Generation(0));
     store.put(MANIFEST, body, "application/json", Some(generation)).await?;
     for old in &dropped {
-        for key in store.list(&format!("content/{old}/")).await? {
-            store.delete(&key).await?;
-        }
+        let keys = store.list(&format!("content/{old}/")).await?;
+        stream::iter(keys.iter().map(|key| store.delete(key)))
+            .buffer_unordered(CONCURRENCY)
+            .try_collect::<()>()
+            .await?;
     }
     return Ok(Published::New {
         manifest: manifest,

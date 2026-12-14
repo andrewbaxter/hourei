@@ -115,39 +115,60 @@ impl Gcs {
         headers: HeaderMap,
         body: Vec<u8>,
     ) -> std::result::Result<(HeaderMap, Vec<u8>), htwrap::htreq::Error> {
-        let mut conn = {
-            let (scheme, host, port) = htwrap::htreq::uri_parts(url)?;
-            match host {
-                htwrap::htreq::Host::Ip(ip) => {
-                    htwrap::htreq::connect_ips(
-                        limits(),
-                        ip.into(),
-                        htwrap::htreq::default_tls(),
-                        scheme,
-                        host,
-                        port,
-                    ).await
-                },
-                htwrap::htreq::Host::Name(_) => htwrap::htreq::connect(limits(), url).await,
+        let mut delay = Duration::from_millis(500);
+        let mut attempt = 1;
+        loop {
+            let sent: std::result::Result<(HeaderMap, Vec<u8>), htwrap::htreq::Error> = async {
+                let mut conn = {
+                    let (scheme, host, port) = htwrap::htreq::uri_parts(url)?;
+                    match host {
+                        htwrap::htreq::Host::Ip(ip) => {
+                            htwrap::htreq::connect_ips(
+                                limits(),
+                                ip.into(),
+                                htwrap::htreq::default_tls(),
+                                scheme,
+                                host,
+                                port,
+                            ).await
+                        },
+                        htwrap::htreq::Host::Name(_) => htwrap::htreq::connect(limits(), url).await,
+                    }
+                }?;
+                let mut req =
+                    Request::builder()
+                        .method(method.clone())
+                        .uri(url.clone())
+                        .body(http_body_util::Full::new(bytes::Bytes::from(body.clone())))
+                        .map_err(|e| htwrap::htreq::Error::InvalidRequest(e.to_string()))?;
+                *req.headers_mut() = headers.clone();
+                let (status, headers, rest) = htwrap::htreq::send(&self.log, limits(), &mut conn, req).await?;
+                let body = htwrap::htreq::receive(limits(), rest).await?;
+                if !status.is_success() {
+                    return Err(htwrap::htreq::Error::Status {
+                        status: status,
+                        headers: headers,
+                        body: body,
+                    });
+                }
+                return Ok((headers, body));
+            }.await;
+            let e = match sent {
+                Ok(r) => return Ok(r),
+                Err(e) => e,
+            };
+            let transient = match e.status() {
+                None => true,
+                Some(s) => s == StatusCode::REQUEST_TIMEOUT || s == StatusCode::TOO_MANY_REQUESTS ||
+                    s.is_server_error(),
+            };
+            if !transient || attempt == 5 {
+                return Err(e);
             }
-        }?;
-        let mut req =
-            Request::builder()
-                .method(method)
-                .uri(url.clone())
-                .body(http_body_util::Full::new(bytes::Bytes::from(body)))
-                .map_err(|e| htwrap::htreq::Error::InvalidRequest(e.to_string()))?;
-        *req.headers_mut() = headers;
-        let (status, headers, rest) = htwrap::htreq::send(&self.log, limits(), &mut conn, req).await?;
-        let body = htwrap::htreq::receive(limits(), rest).await?;
-        if !status.is_success() {
-            return Err(htwrap::htreq::Error::Status {
-                status: status,
-                headers: headers,
-                body: body,
-            });
+            tokio::time::sleep(delay).await;
+            delay *= 2;
+            attempt += 1;
         }
-        return Ok((headers, body));
     }
 }
 

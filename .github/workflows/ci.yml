@@ -27,6 +27,12 @@ jobs:
   # The Lean build (library, encodings, decide cases, theorems, linters,
   # axiom checks, export), the interpreter against every Lean vector and
   # clippy. The nix store is cached between runs.
+  #
+  # Lean is built with Lake outside Nix, and Lake's build directory is cached
+  # between runs: Lake decides what to rebuild from content hashes, so only
+  # changed modules and what imports them are rebuilt. The directory is saved
+  # even when the build fails or runs out of time, so the next run (or a
+  # re-run) continues where this one stopped.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -38,12 +44,33 @@ jobs:
         with:
           primary-key: nix-check-${{ runner.os }}-${{ hashFiles('default.nix', 'nix/*.nix', 'Cargo.lock', 'lean/lake-manifest.json') }}
           restore-prefixes-first-match: nix-check-${{ runner.os }}-
+      # Every run saves under a new key; the newest earlier one is restored.
+      - uses: actions/cache/restore@v4
+        with:
+          path: lean/nosync/build
+          key: lake-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lake-${{ runner.os }}-
+      # Stops well inside the job's 6-hour limit, so the save below runs.
+      # --log-level: not every #vector's info line, only warnings and errors.
+      - run: |
+          nix-build -Q -A lean4 -o lean4
+          export PATH="$PWD/lean4/bin:$PATH"
+          cd lean
+          timeout 320m lake build --log-level=warning
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: lean/nosync/build
+          key: lake-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: |
+          mkdir prebuilt
+          cp lean/nosync/build/corpus.json lean/nosync/build/fixture.json prebuilt/
       # Plain Nix, no flake: the repository is SHA-256, which flakes' git
       # fetcher cannot read; default.nix takes its source from the checkout.
-      # -Q: no build logs (every #vector logs a line); a failing build still
-      # prints its last log-lines lines.
-      - run: nix-build -Q -A checks
-      - run: nix-build -Q -A corpus -o corpus
+      # -Q: no build logs; a failing build still prints its last log-lines
+      # lines. Every nix-build here takes the corpus Lake just built.
+      - run: nix-build -Q --arg prebuiltCorpus "$PWD/prebuilt" -A checks
+      - run: nix-build -Q --arg prebuiltCorpus "$PWD/prebuilt" -A corpus -o corpus
       - uses: actions/upload-artifact@v4
         with:
           name: corpus
@@ -52,15 +79,22 @@ jobs:
       # so it does not rebuild the corpus. As a tarball: upload-artifact
       # rejects file names containing a colon, which page keys such as
       # law/<id>/13:14.json do.
+      #
+      # horei-site too (built for checks.site), with everything it needs from
+      # the nix store, so publish does not compile it again.
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          nix-build -Q -A site-data -o site-data
+          nix-build -Q --arg prebuiltCorpus "$PWD/prebuilt" -A site-data -o site-data
           tar -C site-data -cf site-data.tar .
+          nix-build -Q -A horei-site -o horei-site
+          nix-store --export $(nix-store -qR horei-site) > horei-site.closure
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: site-data
-          path: site-data.tar
+          path: |
+            site-data.tar
+            horei-site.closure
           retention-days: 1
 
   # Formatting and lint (nix/lint.sh, also the pre-commit hook): fails if
@@ -108,7 +142,11 @@ jobs:
         with:
           name: site-data
       - run: mkdir site-data && tar -C site-data -xf site-data.tar
-      - run: nix-build -Q -A horei-site -o horei-site
+      # The import makes the build below a no-op (same derivation); if the
+      # import fails, it builds horei-site as before.
+      - run: |
+          nix-store --import < horei-site.closure || echo "import failed; building horei-site"
+          nix-build -Q -A horei-site -o horei-site
       - run: horei-site/bin/horei-site publish --data site-data --to "$HOREI_CONTENT" --source "$GITHUB_SHA"
         env:
           GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}

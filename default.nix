@@ -3,6 +3,7 @@
 # source from the working tree).
 #
 #   nix-build -A corpus          the Lean build and its export
+#   nix-build -A lean4           the Lean toolchain it uses
 #   nix-build -A site-data       the explorer's data (fails on a citation with no element)
 #   nix-build -A checks          every check (-A checks.views for one)
 #   nix-build -A horei-site      / horei-agents: the programs
@@ -14,6 +15,12 @@
 # take the one the error reports).
 {
   system ? builtins.currentSystem,
+  # A directory holding corpus.json and fixture.json from a `lake build` run
+  # outside Nix, used instead of building the corpus here. CI passes one: it
+  # keeps Lake's build directory between runs, so only changed modules (and
+  # what imports them) are rebuilt, where this derivation rebuilds everything
+  # whenever anything under lean/ changes.
+  prebuiltCorpus ? null,
 }:
 let
   nixpkgs = builtins.fetchTarball {
@@ -32,7 +39,15 @@ let
   # The Lean build: compiles the library and every encoding, runs the tests
   # (`decide` cases, theorems, linters, axiom checks) and writes corpus.json,
   # the export everything downstream reads.
-  corpus = pkgs.stdenv.mkDerivation {
+  corpus =
+    if prebuiltCorpus != null then
+      pkgs.runCommand "hourei-corpus" { } ''
+        mkdir $out
+        cp ${prebuiltCorpus}/corpus.json ${prebuiltCorpus}/fixture.json $out/
+      ''
+    else
+      builtCorpus;
+  builtCorpus = pkgs.stdenv.mkDerivation {
     name = "hourei-corpus";
     # Without a local build's .lake or nosync/.
     src = lib.cleanSourceWith {
@@ -52,7 +67,19 @@ let
     '';
   };
 
-  src = craneLib.cleanCargoSource ./.;
+  # Only what Cargo reads: a directory elsewhere in the checkout (even one
+  # whose files the Cargo filter drops, such as CI's Lake build directory)
+  # would otherwise change the source and so every Rust derivation.
+  src = craneLib.cleanCargoSource (
+    lib.fileset.toSource {
+      root = ./.;
+      fileset = lib.fileset.unions [
+        ./Cargo.toml
+        ./Cargo.lock
+        ./crates
+      ];
+    }
+  );
   args = {
     inherit src;
     strictDeps = true;
@@ -122,6 +149,8 @@ let
 in
 {
   inherit corpus lint;
+  # The Lean toolchain the corpus is built with, for CI's `lake build`.
+  inherit (pkgs) lean4;
   site-data = siteData;
   horei-agents = agents;
   horei-site = site;
