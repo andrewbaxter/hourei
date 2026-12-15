@@ -56,14 +56,14 @@ structure «第五十二条の七の報告徴求の事実» where
   参考となるべきものであるか。 -/
   «第五十二条の七_記載すべき事項等に関し参考となるべきものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_7/1", term "当該提出書類を提出した" en "submitted the document concerned"] «銀行法».«第五十二条の七の報告徴求の事実».«第五十二条の七_求めを受ける者が当該提出書類を提出した»
+attribute [provision "52_7/1", term "求める報告又は資料の別" paraphrase "報告又は資料の提出を求める" en "type of item requested (report or materials)"] «銀行法».«第五十二条の七の報告徴求の事実».«第五十二条の七_求めるもの»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは
 誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき（評価を要する概念）。 -/
-@[provision "52_7/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認めるとき（報告徴求）"
-    en "when suspecting a material false statement or omission in a submitted document (reports)"
-    status "open"]
+@[provision "52_7/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認める" context "報告徴求" paraphrase "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認める" en "suspects a material false statement or omission in a submitted document" status "open"]
 def «第五十二条の七第一項_虚偽記載等の疑いがあると認める» (x : «第五十二条の七の報告徴求の事実») : Prop :=
   x.«第五十二条の七_虚偽記載又は記載の欠落の疑いがあると認めた» = true
 
@@ -84,8 +84,7 @@ instance (x : «第五十二条の七の報告徴求の事実») : Decidable («
 
 /-- 第一項: 求める報告又は資料が、当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に
 関し参考となるべきものである（評価を要する概念）。 -/
-@[provision "52_7/1", term "記載すべき事項等に関し参考となるべき報告又は資料"
-    en "reports or materials useful as reference on matters to be stated" status "open"]
+@[provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料" en "reports or materials useful as reference on matters to be stated" status "open"]
 def «第五十二条の七第一項_参考となるべき報告又は資料» (x : «第五十二条の七の報告徴求の事実») : Prop :=
   x.«第五十二条の七_記載すべき事項等に関し参考となるべきものである» = true
 
@@ -97,8 +96,7 @@ instance (x : «第五十二条の七の報告徴求の事実») :
 重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるときは、
 当該提出書類を提出した銀行議決権大量保有者に対し、当該提出書類に記載すべき事項又は誤解を生じさせない
 ために必要な事実に関し参考となるべき報告又は資料の提出を求めることができる。 -/
-@[provision "52_7/1", term "銀行議決権大量保有者に対する報告又は資料の提出の求め"
-    en "request for reports or materials from large-volume holders of bank voting rights"]
+@[provision "52_7/1", term "銀行議決権大量保有者に対する報告又は資料の提出の求め" paraphrase "報告又は資料の提出を求めることができる" en "request for reports or materials from large-volume holders of bank voting rights"]
 def «第五十二条の七第一項_報告又は資料の提出を求めることができる» (x : «第五十二条の七の報告徴求の事実») :
     Prop :=
   «第五十二条の七第一項_虚偽記載等の疑いがあると認める» x ∧

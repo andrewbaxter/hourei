@@ -35,6 +35,8 @@ structure «電子決済等取扱業の業務に関する取引» where
   /-- 当該電子決済等取扱業者と電子決済等取扱業の業務に関して取引する者の番号。 -/
   «電子決済等取扱業の業務に関する取引の相手方の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "52_60_20/2", term "取引をする電子決済等取扱業者" paraphrase "当該電子決済等取扱業者と電子決済等取扱業の業務に関して取引する者" en "electronic payment handling service provider party to the transaction"] «銀行法».«電子決済等取扱業の業務に関する取引».«取引をする電子決済等取扱業者の番号»
+attribute [provision "52_60_20/2", term "電子決済等取扱業の業務に関して取引する者" en "person transacting with the provider in connection with its electronic payment handling business"] «銀行法».«電子決済等取扱業の業務に関する取引».«電子決済等取扱業の業務に関する取引の相手方の番号»
 
 /-- 第二項括弧書: 電子決済等取扱業の業務の一の委託（委託をした者と委託を受けた者）。電子決済等取扱業者からの
 委託のほか、その委託を受けた者が更にした委託（二以上の段階にわたる委託の各段階）を含む。 -/
@@ -45,6 +47,8 @@ structure «電子決済等取扱業の業務の委託» where
   /-- 電子決済等取扱業の業務の委託を受けた者の番号。 -/
   «電子決済等取扱業の業務の委託を受けた者の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "52_60_20/2", term "業務を委託した者" paraphrase "電子決済等取扱業者から電子決済等取扱業の業務の委託を受けた者" en "person who entrusted the business"] «銀行法».«電子決済等取扱業の業務の委託».«電子決済等取扱業の業務を委託した者の番号»
+attribute [provision "52_60_20/2", term "電子決済等取扱業の業務の委託を受けた者" en "person entrusted with the business"] «銀行法».«電子決済等取扱業の業務の委託».«電子決済等取扱業の業務の委託を受けた者の番号»
 
 /-- 第二項: 取引する者及び業務の委託を受けた者の判断に必要な、電子決済等取扱業者と他の者との関係。 -/
 @[provision "52_60_20/2"]
@@ -125,6 +129,7 @@ structure «第五十二条の六十の二十の報告又は資料の提出の�
   /-- 第三項: 報告又は資料の提出を拒むことについて正当な理由があるか。 -/
   «第五十二条の六十の二十第三項_報告又は資料の提出を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_20/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し" en "concerns the status of the provider's business or assets"] «銀行法».«第五十二条の六十の二十の報告又は資料の提出の求めの事実».«第五十二条の六十の二十_求めが業務又は財産の状況に関するものである»
 
 /-! ## 第一項 -/
 
@@ -158,8 +163,7 @@ instance (x : «第五十二条の六十の二十の報告又は資料の提出�
 /-- 第一項: 内閣総理大臣は、電子決済等取扱業者の電子決済等取扱業の健全かつ適切な運営を確保するため必要が
 あると認めるときは、当該電子決済等取扱業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求める
 ことができる。 -/
-@[provision "52_60_20/1", term "電子決済等取扱業者に対する報告又は資料の提出の求め"
-    en "request to an electronic payment handling service provider for reports or materials"]
+@[provision "52_60_20/1", term "電子決済等取扱業者に対する報告又は資料の提出の求め" paraphrase "その業務又は財産の状況に関し報告又は資料の提出を求める" en "request to an electronic payment handling service provider for reports or materials"]
 def «第五十二条の六十の二十第一項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の六十の二十の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十の二十第一項の相手方» x ∧
@@ -187,7 +191,7 @@ instance (x : «第五十二条の六十の二十の報告又は資料の提出�
   unfold «第五十二条の六十の二十第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_60_20/2", term "その必要の限度において（第五十二条の六十の二十第二項）"
+@[provision "52_60_20/2", term "その必要の限度において" context "第五十二条の六十の二十第二項"
     en "to the extent necessary (Article 52-60-20(2))" status "open"]
 def «第五十二条の六十の二十第二項の必要の限度において»
     (x : «第五十二条の六十の二十の報告又は資料の提出の求めの事実») : Prop :=
@@ -219,8 +223,7 @@ instance (x : «第五十二条の六十の二十の報告又は資料の提出�
 があると認めるときは、その必要の限度において、当該電子決済等取扱業者と電子決済等取扱業の業務に関して取引
 する者又は当該電子決済等取扱業者から電子決済等取扱業の業務の委託を受けた者に対し、当該電子決済等取扱業者の
 業務又は財産の状況に関し報告又は資料の提出を求めることができる。 -/
-@[provision "52_60_20/2", term "取引する者等に対する報告又は資料の提出の求め"
-    en "request to counterparties or contractors of an electronic payment handling service provider for reports or materials"]
+@[provision "52_60_20/2", term "取引する者等に対する報告又は資料の提出の求め" paraphrase "当該電子決済等取扱業者の業務又は財産の状況に関し報告又は資料の提出を求める" en "request to counterparties or contractors of an electronic payment handling service provider for reports or materials"]
 def «第五十二条の六十の二十第二項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の六十の二十の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十の二十第二項の相手方» x ∧
@@ -235,7 +238,7 @@ instance (x : «第五十二条の六十の二十の報告又は資料の提出�
 /-! ## 第三項 -/
 
 /-- 第三項: 報告又は資料の提出を拒むことについての正当な理由（評価を要する概念）。 -/
-@[provision "52_60_20/3", term "正当な理由（第五十二条の六十の二十第三項）"
+@[provision "52_60_20/3", term "正当な理由" context "第五十二条の六十の二十第三項"
     en "justifiable grounds (Article 52-60-20(3))" status "open"]
 def «第五十二条の六十の二十第三項の正当な理由»
     (x : «第五十二条の六十の二十の報告又は資料の提出の求めの事実») : Prop :=
@@ -248,8 +251,7 @@ instance (x : «第五十二条の六十の二十の報告又は資料の提出�
 /-- 第三項: 電子決済等取扱業者と電子決済等取扱業の業務に関して取引する者又は電子決済等取扱業者から電子決済
 等取扱業の業務の委託を受けた者は、正当な理由があるときは、前項の規定による報告又は資料の提出を拒むことが
 できる。 -/
-@[provision "52_60_20/3", term "取引する者等による報告又は資料の提出の拒否"
-    en "refusal by counterparties or contractors to submit reports or materials"]
+@[provision "52_60_20/3", term "取引する者等による報告又は資料の提出の拒否" paraphrase "報告又は資料の提出を拒む" en "refusal by counterparties or contractors to submit reports or materials"]
 def «第五十二条の六十の二十第三項_提出を拒むことができる»
     (x : «第五十二条の六十の二十の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十の二十第二項_報告又は資料の提出を求めることができる» x ∧

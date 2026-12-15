@@ -413,7 +413,7 @@ instance (x : «第四十一条».«立入検査の事実») (a : «第五十三
 /-! ## 第一項 罰則 -/
 
 /-- 第一項: 次の各号のいずれかに該当する（違反行為 a がその号に該当し、当該違反行為をした者が罰せられる。）。 -/
-@[provision "53/1", term "第五十三条の罪" en "offence under Article 53"]
+@[provision "53/1", term "第五十三条の罪" paraphrase "五十万円以下の罰金に処する" en "offence under Article 53"]
 def «第一項の罪» (a : «第五十三条の違反行為») : Prop :=
   match a with
   | .«第一号» v => «第一項第一号» v

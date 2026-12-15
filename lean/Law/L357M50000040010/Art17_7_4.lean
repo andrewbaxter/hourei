@@ -55,6 +55,13 @@ structure «準備金計上_剰余金の配当» where
   剰余金から減ずるべき額と定めた額（円）。 -/
   «その他利益剰余金から減ずるべき額と定めた額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "17_7_4/1", term "剰余金の配当の直前の資本準備金の額" en "amount of capital reserve immediately before the dividend of surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«剰余金の配当の直前の資本準備金の額»
+attribute [provision "17_7_4/2", term "剰余金の配当の直前の利益準備金の額" en "amount of retained earnings reserve immediately before the dividend of surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«剰余金の配当の直前の利益準備金の額»
+attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における資本準備金の額" paraphrase "当該剰余金の配当をする日における資本準備金又は利益準備金" en "amount of capital reserve on the day of the dividend of surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«剰余金の配当をする日における資本準備金の額»
+attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における利益準備金の額" paraphrase "当該剰余金の配当をする日における資本準備金又は利益準備金" en "amount of retained earnings reserve on the day of the dividend of surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«剰余金の配当をする日における利益準備金の額»
+attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における資本金の額" paraphrase "当該日における資本金の額" en "amount of stated capital on the day of the dividend of surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«剰余金の配当をする日における資本金の額»
+attribute [provision "17_7_5/1/1/1", term "銀行がその他資本剰余金から減ずるべき額と定めた額" en "amount the bank has determined to be deducted from other capital surplus"] «銀行法施行規則».«準備金計上_剰余金の配当».«その他資本剰余金から減ずるべき額と定めた額»
+attribute [provision "17_7_5/1/2/1", term "銀行がその他利益剰余金から減ずるべき額と定めた額" en "amount the bank has determined to be deducted from other retained earnings"] «銀行法施行規則».«準備金計上_剰余金の配当».«その他利益剰余金から減ずるべき額と定めた額»
 
 /-! ## 参照する額 -/
 

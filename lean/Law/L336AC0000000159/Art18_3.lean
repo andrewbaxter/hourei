@@ -77,6 +77,7 @@ structure «経済産業大臣の指定» where
   /-- 指定を受けた日。受けていなければ none。 -/
   «指定を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "18_3/4", term "指定を受けた日" paraphrase "経済産業大臣の指定する者" en "date of the designation"] «割賦販売法».«第十八条の三».«経済産業大臣の指定».«指定を受けた日»
 
 /-- 第四項: 経済産業大臣の指定する者（指定を受けた者）。 -/
 @[provision "18_3/4"]
@@ -86,7 +87,7 @@ instance (s : «経済産業大臣の指定») : Decidable («経済産業大臣
   unfold «経済産業大臣の指定する者»; infer_instance
 
 /-- 供託委託契約の受託者に関する事実。 -/
-@[provision "18_3/4"]
+@[provision "18_3/4", party, aspect «主体»]
 structure «受託者» where
   /-- その者（銀行であるかは銀行法第二条第一項による。）。 -/
   «主体» : «銀行法».«主体»
@@ -97,8 +98,7 @@ structure «受託者» where
   deriving Repr, DecidableEq
 
 /-- 第四項: 政令で定める金融機関（割賦販売法施行令が定める。）。 -/
-@[provision "18_3/4", term "供託委託契約の受託者となることができる政令で定める金融機関"
-    en "financial institutions specified by Cabinet Order as trustees" status "delegated"]
+@[provision "18_3/4", term "政令で定める金融機関" en "financial institutions specified by Cabinet Order as trustees" status "delegated"]
 def «政令で定める金融機関» (r : «受託者») : Prop := r.«政令で定める金融機関である»
 
 instance (r : «受託者») : Decidable («政令で定める金融機関» r) := by
@@ -127,6 +127,7 @@ structure «供託委託契約» where
   供託することを約する契約であるか。 -/
   «第三項の場合に委託額に相当する前受業務保証金を供託することを約する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "18_3/3", term "委託額" en "entrusted amount"] «割賦販売法».«第十八条の三».«供託委託契約».«委託額»
 
 /-- 第三項: 前受金保全措置として締結する前受業務保証金供託委託契約は、…受託者が委託者のために委託額に
 相当する額の前受業務保証金を供託することを約する契約とする。 -/
@@ -173,6 +174,10 @@ structure «基準日における状況» where
   /-- 当該基準日に係る基準額についての次条第一項の規定による届出の日（届け出ていなければ none）。 -/
   «届出の日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "18_3/1", term "基準日" en "reference date"] «割賦販売法».«第十八条の三».«基準日における状況».«基準日»
+attribute [provision "18_3/1", term "前受金の合計額" en "total amount of advance payments received"] «割賦販売法».«第十八条の三».«基準日における状況».«前受金の合計額»
+attribute [provision "18_3/1", term "前受金保全措置" en "measure to secure advance payments"] «割賦販売法».«第十八条の三».«基準日における状況».«前受金保全措置»
+attribute [provision "18_3/3", term "届出の日" en "date of the notification"] «割賦販売法».«第十八条の三».«基準日における状況».«届出の日»
 
 /-- 第五項: 第十七条第二項の規定は、前受金保全措置として前受業務保証金を供託する場合に準用する。供託物に
 より前受業務保証金に充てた額（有価証券は経済産業省令で定めるものに限り、省令で定めるところによる額）。 -/
@@ -258,6 +263,7 @@ structure «事実» where
   割賦販売の契約を締結した日（第八条の適用除外に当たる割賦販売の契約を除く。）。 -/
   «新たに締結した契約の日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "18_3/1", term "新たに前払式割賦販売の契約を締結した日" paraphrase "新たに前払式割賦販売の契約を締結してはならない" en "date of concluding a new prepaid installment sale contract"] «割賦販売法».«第十八条の三».«事実».«新たに締結した契約の日»
 
 /-- 第一項: 「日」に新たに契約を締結することについて、前受金保全措置を講じ、次条第一項の規定によりその旨を
 届け出た後である。 -/
@@ -274,8 +280,7 @@ instance («日» : Date) (x : «前払式割賦販売業者») (s : «基準日
 第十七条第一項に規定する営業保証金の額をこえるときは、次項の前受金保全措置を講じ、次条第一項の規定により
 その旨を経済産業大臣に届け出た後でなければ、基準日の翌日から起算して五十日を経過した日以後においては、
 新たに前払式割賦販売の契約を締結してはならない。 -/
-@[provision "18_3/1", term "前受金保全措置を講じない新規契約の禁止"
-    en "prohibition of new contracts without measures to secure advance payments"]
+@[provision "18_3/1", term "前受金保全措置を講じない新規契約の禁止" paraphrase "新たに前払式割賦販売の契約を締結してはならない" en "prohibition of new contracts without measures to secure advance payments"]
 def «第一項の禁止に違反する» (b : «前払式割賦販売業者») (x : «事実») : Prop :=
   «許可割賦販売業者» b ∧
   «基準日» x.«基準日における状況».«基準日» ∧

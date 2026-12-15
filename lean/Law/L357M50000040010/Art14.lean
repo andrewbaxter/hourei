@@ -59,6 +59,9 @@ structure «第十四条_外国銀行支店の事実» where
   /-- 法第五十三条の規定による（第三十五条第一項第二十八号に掲げる場合の）届出を行つたか。 -/
   «第十四条_法第五十三条の規定による届出を行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/1", term "営業所の番号" paraphrase "外国銀行支店" en "number of the business office that is the foreign bank branch"] «銀行法施行規則».«第十四条_外国銀行支店の事実».«第十四条_外国銀行支店の営業所の番号»
+attribute [provision "14/1", term "第三十五条第一項第二十八号に掲げる場合に該当する" paraphrase "第三十五条第一項第二十八号に掲げる場合に該当し" en "falls under the case listed in Article 35(1)(xxviii)"] «銀行法施行規則».«第十四条_外国銀行支店の事実».«第十四条_第三十五条第一項第二十八号に掲げる場合に該当する»
+attribute [provision "14/1", term "法第五十三条の規定による届出を行つた" en "has made a notification under Article 53 of the Act"] «銀行法施行規則».«第十四条_外国銀行支店の事実».«第十四条_法第五十三条の規定による届出を行つた»
 
 /-- 第一項: 貸借対照表を作成する者（銀行又は外国銀行支店の別）。 -/
 @[provision "14/1"]
@@ -91,6 +94,7 @@ structure «第十四条_貸借対照表» where
   データがない。）。 -/
   «第十四条_別紙様式中の貸借対照表によるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/1", term "貸借対照表を作成する者" paraphrase "別紙様式第三号" en "person preparing the balance sheet"] «銀行法施行規則».«第十四条_貸借対照表».«第十四条_作成する者»
 
 /-- 第四項第十号ニ: リース物件を使用させるために必要となる付随費用に関する事実。 -/
 @[provision "14/4/10/4"]
@@ -100,6 +104,7 @@ structure «第十四条_リース物件の付随費用» where
   /-- 当該付随費用の額が当該リース投資資産勘定に計上されないか。 -/
   «第十四条_付随費用の額がリース投資資産勘定に計上されない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/4/10/4", term "付随費用の額が当該リース投資資産勘定に計上されない" en "the amount of the incidental expenses is not recorded in the lease investment assets account"] «銀行法施行規則».«第十四条_リース物件の付随費用».«第十四条_付随費用の額がリース投資資産勘定に計上されない»
 
 /-- 第一項〜第四項: 計上される勘定（互いに排他的）。 -/
 @[provision "14/1"]
@@ -185,6 +190,10 @@ structure «第十四条_清算機関の候補» where
   /-- 外国の機関について: 当該規制及び監督を受けているか。 -/
   «第十四条_当該規制及び監督を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/5", term "一定の情報を提供している" en "provides certain information to banks"] «銀行法施行規則».«第十四条_清算機関の候補».«第十四条_銀行に一定の情報を提供している»
+attribute [provision "14/5", term "金融商品取引清算機関である" paraphrase "金融商品取引法第二条第二十九項に規定する金融商品取引清算機関" en "is a financial instruments clearing organization"] «銀行法施行規則».«第十四条_清算機関の候補».«第十四条_金融商品取引法第二条第二十九項の金融商品取引清算機関である»
+attribute [provision "14/5", term "商品取引清算機関である" paraphrase "商品先物取引法第二条第十八項に規定する商品取引清算機関" en "is a commodity clearing organization"] «銀行法施行規則».«第十四条_清算機関の候補».«第十四条_商品先物取引法第二条第十八項の商品取引清算機関である»
+attribute [provision "14/5", term "当該規制及び監督を受けている" en "is subject to that regulation and supervision"] «銀行法施行規則».«第十四条_清算機関の候補».«第十四条_当該規制及び監督を受けている»
 
 /-- 第五項: 信用の供与等に係る清算機関の業務に関する事実。 -/
 @[provision "14/5"]
@@ -196,6 +205,9 @@ structure «第十四条_清算機関が行う業務の事実» where
   /-- 外国の機関が行うこれらの業務と同種類の業務に係るか。 -/
   «第十四条_外国の機関が行うこれらの業務と同種類の業務に係る» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/5", term "金融商品債務引受業等に係る" paraphrase "金融商品取引法第百五十六条の三第一項第六号に規定する金融商品債務引受業等" en "relates to financial instruments obligation assumption services"] «銀行法施行規則».«第十四条_清算機関が行う業務の事実».«第十四条_金融商品取引法第百五十六条の三第一項第六号の金融商品債務引受業等に係る»
+attribute [provision "14/5", term "商品取引債務引受業等に係る" paraphrase "商品先物取引法第百七十条第二項に規定する商品取引債務引受業等" en "relates to commodity transaction obligation assumption services"] «銀行法施行規則».«第十四条_清算機関が行う業務の事実».«第十四条_商品先物取引法第百七十条第二項の商品取引債務引受業等に係る»
+attribute [provision "14/5", term "外国の機関が行うこれらの業務と同種類の業務に係る" paraphrase "外国の機関が行うこれらの業務と同種類の業務" en "relates to services of the same kind conducted by a foreign institution"] «銀行法施行規則».«第十四条_清算機関が行う業務の事実».«第十四条_外国の機関が行うこれらの業務と同種類の業務に係る»
 
 /-- 第一項〜第五項: 貸借対照表に計上される一のもの（又は金融庁長官が別に定めるもの）。 -/
 @[provision "14/1"]
@@ -213,6 +225,8 @@ structure «第十四条_計上されるもの» where
   /-- 第五項: 適用しないものとして金融庁長官が定めるものに該当するか（告示への委任）。 -/
   «第十四条_第五項の金融庁長官が定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/1", term "計上される勘定" paraphrase "次に掲げる勘定に計上されるもの" en "account in which it is recorded"] «銀行法施行規則».«第十四条_計上されるもの».«第十四条_計上される勘定»
+attribute [provision "14/2", term "金融庁長官が別に定めるもの" en "item separately specified by the Commissioner"] «銀行法施行規則».«第十四条_計上されるもの».«第十四条_金融庁長官が別に定めるもの»
 
 /-! ## 第一項 貸借対照表・特定取引勘定届出外国銀行支店 -/
 
@@ -260,7 +274,7 @@ def «第十四条_貸借対照表の様式» (e : «第十四条_貸借対照�
 
 /-- 第一項: 「貸借対照表」とは、作成する者に応じた別紙様式（`«第十四条_貸借対照表の様式»`）中の貸借対照表を
 いう（この条及び次条第一項第一号ハにおいて同じ。）。 -/
-@[provision "14/1", term "貸借対照表（第十四条）" en "balance sheet (Article 14)"]
+@[provision "14/1", term "貸借対照表" context "第十四条" en "balance sheet (Article 14)"]
 def «第十四条_貸借対照表である» (s : «第十四条_貸借対照表») : Prop :=
   s.«第十四条_別紙様式中の貸借対照表によるものである» = true
 
@@ -293,7 +307,7 @@ instance (e : «第十四条_貸借対照表を作成する者») :
 /-! ## 金融庁長官が定めるもの（告示への委任） -/
 
 /-- 第一項・第四項: 金融庁長官が定めるもの（各項の勘定に計上されるもののうち除かれるもの）。 -/
-@[provision "14/1", term "金融庁長官が定めるもの（第十四条の除外）"
+@[provision "14/1", term "金融庁長官が定めるもの" context "第十四条の除外"
     en "items specified by the Commissioner of the FSA (excluded, Article 14)" status "delegated"]
 def «第十四条_除かれるものとして金融庁長官が定めるもの» (m : «第十四条_計上されるもの») : Prop :=
   m.«第十四条_除かれるものとして金融庁長官が定めるものに該当する» = true
@@ -303,7 +317,7 @@ instance (m : «第十四条_計上されるもの») :
   unfold «第十四条_除かれるものとして金融庁長官が定めるもの»; infer_instance
 
 /-- 第二項: 債務の保証として金融庁長官が別に定めるもの。 -/
-@[provision "14/2", term "金融庁長官が別に定めるもの（第十四条第二項）"
+@[provision "14/2", term "金融庁長官が別に定めるもの" context "第十四条第二項"
     en "guarantees separately specified by the Commissioner of the FSA" status "delegated"]
 def «第十四条第二項_金融庁長官が別に定めるもの» (m : «第十四条_計上されるもの») : Prop :=
   m.«第十四条_金融庁長官が別に定めるもの» = .«第二項の金融庁長官が別に定めるもの»
@@ -313,7 +327,7 @@ instance (m : «第十四条_計上されるもの») :
   unfold «第十四条第二項_金融庁長官が別に定めるもの»; infer_instance
 
 /-- 第四項: 金融庁長官が別に定めるもの。 -/
-@[provision "14/4", term "金融庁長官が別に定めるもの（第十四条第四項）"
+@[provision "14/4", term "金融庁長官が別に定めるもの" context "第十四条第四項"
     en "items separately specified by the Commissioner of the FSA (paragraph 4)" status "delegated"]
 def «第十四条第四項_金融庁長官が別に定めるもの» (m : «第十四条_計上されるもの») : Prop :=
   m.«第十四条_金融庁長官が別に定めるもの» = .«第四項の金融庁長官が別に定めるもの»
@@ -347,7 +361,7 @@ instance (k : «第十四条_勘定») : Decidable («第十四条第一項第�
 
 /-- 第一項: 令第四条第六項第一号に規定する貸出金として内閣府令で定めるものは、貸借対照表の次に掲げる勘定
 （コールローン勘定、買現先勘定、貸出金勘定）に計上されるもの（金融庁長官が定めるものを除く。）とする。 -/
-@[provision "14/1", term "貸出金として内閣府令で定めるもの（施行規則）"
+@[provision "14/1", term "貸出金として内閣府令で定めるもの" context "施行規則"
     en "loans specified by Cabinet Office Ordinance (Ordinance)", defines «銀行法施行令».«貸出金として内閣府令で定めるもの»]
 def «第十四条第一項_貸出金» (s : «第十四条_貸借対照表») (m : «第十四条_計上されるもの») : Prop :=
   «第十四条_貸借対照表である» s ∧
@@ -380,8 +394,7 @@ instance (c : «第十四条_清算機関の候補») : Decidable («第十四�
   unfold «第十四条_商品取引清算機関»; infer_instance
 
 /-- 第五項: これらに準ずる外国の機関であること（判断を要する。）。 -/
-@[provision "14/5", term "金融商品取引清算機関及び商品取引清算機関に準ずる外国の機関"
-    en "foreign institution equivalent to a clearing organization" status "open"]
+@[provision "14/5", term "これらに準ずる外国の機関" en "foreign institution equivalent to a clearing organization" status "open"]
 def «第十四条_これらに準ずる外国の機関である» (c : «第十四条_清算機関の候補») : Prop :=
   c.«第十四条_これらに準ずる外国の機関である» = true
 
@@ -410,7 +423,7 @@ instance (c : «第十四条_清算機関の候補») : Decidable («第十四�
 
 /-- 第五項: 「清算機関」とは、銀行（当該銀行以外の銀行を含む。）に一定の情報を提供している者であつて、
 金融商品取引清算機関、商品取引清算機関及びこれらに準ずる外国の機関をいう。 -/
-@[provision "14/5", term "清算機関（第十四条第五項）" en "clearing organization (Article 14(5))"]
+@[provision "14/5", term "清算機関" context "第十四条第五項" en "clearing organization (Article 14(5))"]
 def «第十四条_清算機関» (c : «第十四条_清算機関の候補») : Prop :=
   c.«第十四条_銀行に一定の情報を提供している» = true ∧
   («第十四条_金融商品取引清算機関» c ∨ «第十四条_商品取引清算機関» c ∨ «第十四条_準ずる外国の機関» c)
@@ -447,7 +460,7 @@ instance (g : «第十四条_清算機関が行う業務の事実») : Decidable
   unfold «第十四条_清算機関が行う業務に係る»; infer_instance
 
 /-- 第五項: 適用しないものとして金融庁長官が定めるもの（告示への委任）。 -/
-@[provision "14/5", term "金融庁長官が定めるもの（第十四条第五項）"
+@[provision "14/5", term "金融庁長官が定めるもの" context "第十四条第五項"
     en "items specified by the Commissioner of the FSA (paragraph 5)" status "delegated"]
 def «第十四条第五項_金融庁長官が定めるもの» (m : «第十四条_計上されるもの») : Prop :=
   m.«第十四条_第五項の金融庁長官が定めるものに該当する» = true
@@ -496,7 +509,7 @@ instance (k : «第十四条_勘定») : Decidable («第十四条_外国法人�
 /-- 第三項: 令第四条第六項第三号に規定する出資として内閣府令で定めるものは、貸借対照表の有価証券勘定のうち株式
 勘定又はその他の証券勘定として計上されるもの（その他の証券勘定として計上されるものについては、外国法人の発行
 する株式等に限る。）とする。 -/
-@[provision "14/3", term "出資として内閣府令で定めるもの（施行規則）"
+@[provision "14/3", term "出資として内閣府令で定めるもの" context "施行規則"
     en "investments specified by Cabinet Office Ordinance (Ordinance)", defines «銀行法施行令».«出資として内閣府令で定めるもの»]
 def «第十四条第三項_出資» (s : «第十四条_貸借対照表») (m : «第十四条_計上されるもの») : Prop :=
   «第十四条_貸借対照表である» s ∧
@@ -653,7 +666,7 @@ instance (s : «第十四条_貸借対照表») (m : «第十四条_計上され
 
 /-- 第二項・第五項: 債務の保証として内閣府令で定めるもの。第二項の規定は、清算機関に対する信用の供与等であつて
 清算機関が行う業務に係るもの及び金融庁長官が定めるものについては、適用しない。 -/
-@[provision "14/5", term "債務の保証として内閣府令で定めるもの（施行規則）"
+@[provision "14/5", term "債務の保証として内閣府令で定めるもの" context "施行規則"
     en "guarantees specified by Cabinet Office Ordinance (Ordinance)", defines «銀行法施行令».«債務の保証として内閣府令で定めるもの»]
 def «第十四条第五項_債務の保証» (s : «第十四条_貸借対照表») (m : «第十四条_計上されるもの») : Prop :=
   ¬ «第十四条第五項_適用しない» m ∧ «第十四条第二項_債務の保証» s m
@@ -664,8 +677,7 @@ instance (s : «第十四条_貸借対照表») (m : «第十四条_計上され
 
 /-- 第四項・第五項: 前三号に掲げるものに類するものとして内閣府令で定めるもの。前項（第四項）の規定は、清算機関に
 対する信用の供与等であつて清算機関が行う業務に係るもの及び金融庁長官が定めるものについては、適用しない。 -/
-@[provision "14/5", term "前三号に掲げるものに類するものとして内閣府令で定めるもの（施行規則）"
-    en "similar items specified by Cabinet Office Ordinance (Ordinance)", defines «銀行法施行令».«前三号に類するものとして内閣府令で定めるもの»]
+@[provision "14/5", term "前三号に掲げるものに類するものとして内閣府令で定めるもの" context "施行規則" paraphrase "令第四条第六項第四号に規定する内閣府令で定めるもの" en "similar items specified by Cabinet Office Ordinance", defines «銀行法施行令».«前三号に類するものとして内閣府令で定めるもの»]
 def «第十四条第五項_類するもの» (s : «第十四条_貸借対照表») (m : «第十四条_計上されるもの») : Prop :=
   ¬ «第十四条第五項_適用しない» m ∧ «第十四条第四項_類するもの» s m
 
@@ -693,6 +705,8 @@ structure «第十四条第六項_個別資産等» where
   /-- 金融庁長官が定める方法により計上され、又は算出される当該個別資産等の信用の供与等の額（円）。 -/
   «第十四条第六項_金融庁長官が定める方法により計上され又は算出される額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "14/6", term "実質的に当該間接的信用供与等を受けている者" en "person who substantively receives the indirect credit extension"] «銀行法施行規則».«第十四条第六項_個別資産等».«第十四条第六項_実質的に間接的信用供与等を受けている者の番号»
+attribute [provision "14/6", term "計上され、又は算出される個別資産等ごとの信用の供与等の額" en "amount of credit extension for the individual asset recorded or calculated by the method specified by the Commissioner"] «銀行法施行規則».«第十四条第六項_個別資産等».«第十四条第六項_金融庁長官が定める方法により計上され又は算出される額»
 
 /-- 第六項: 一の間接的信用供与等（一又は複数の原資産を裏付けとして間接的に行う信用の供与等）に関する事実。 -/
 @[provision "14/6"]
@@ -707,6 +721,7 @@ structure «第十四条第六項_間接的信用供与等» where
   /-- 金融庁長官が定める方法により信用の供与等の額を計上し、又は算出しているか。 -/
   «第十四条第六項_金融庁長官が定める方法により計上し又は算出している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14/6", term "信用の供与等の額を計上し、又は算出している" paraphrase "信用の供与等の額を計上し、又は算出する" en "records or calculates the amount of credit extension by the method specified by the Commissioner"] «銀行法施行規則».«第十四条第六項_間接的信用供与等».«第十四条第六項_金融庁長官が定める方法により計上し又は算出している»
 
 /-- 第六項: 金融庁長官が定める取引を通じた信用の供与等（告示への委任）。 -/
 @[provision "14/6", term "金融庁長官が定める取引を通じた信用の供与等"
@@ -789,8 +804,7 @@ def «第十四条第六項_実質的に受けている者に対する信用の�
 
 /-- 第六項: 当該みなしにより、金融庁長官が定める方法により信用の供与等の額を計上し、又は算出するものとする
 （期限の定めのない継続的な義務）。みなされる個別資産等がある場合に生ずる。 -/
-@[provision "14/6", term "間接的信用供与等の額の計上又は算出"
-    en "recording or calculation of indirect credit extension"]
+@[provision "14/6", term "信用の供与等の額を計上し、又は算出するものとする" en "recording or calculation of indirect credit extension"]
 def «第十四条第六項_計上し又は算出する義務» (x : «第十三条の判定の事情»)
     (t : «第十四条第六項_間接的信用供与等») : Option Deadline :=
   if «銀行» x.«信用の供与等を行う銀行» ∧

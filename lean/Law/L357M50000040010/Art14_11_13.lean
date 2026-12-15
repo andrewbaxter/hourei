@@ -48,6 +48,7 @@ structure «組合契約等の契約» where
   /-- 契約の種類（各法律の定義による。）。 -/
   «組合契約等の契約の種類» : «組合契約等の契約の種類»
   deriving Repr, DecidableEq
+attribute [provision "14_11_13/1/2", term "契約の種類" paraphrase "匿名組合契約" en "type of contract"] «銀行法施行規則».«組合契約等の契約».«組合契約等の契約の種類»
 
 -- PLACEHOLDER 132AC0000000048:535 «商法第五百三十五条の匿名組合契約»
 /-- 商法第五百三十五条に規定する匿名組合契約（同法が符号化されるまでは契約の種類を入力とする。）。 -/
@@ -101,6 +102,11 @@ structure «第十四条の十一の十三_締結した契約» where
   /-- 第一項第二号・第二項各号ロ: 当該契約に基づく出資の合計額（円）。 -/
   «第十四条の十一の十三_契約に基づく出資の合計額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "14_11_13/1/2", term "匿名組合契約の営業者である" paraphrase "商法（明治三十二年法律第四十八号）第五百三十五条に規定する匿名組合契約" en "is the operator under a silent partnership agreement"] «銀行法施行規則».«第十四条の十一の十三_締結した契約».«申出をする個人が匿名組合契約の営業者である»
+attribute [provision "14_11_13/2/1", term "組合の業務の執行を委任された組合員である" en "is a partner entrusted with the execution of the partnership's business"] «銀行法施行規則».«第十四条の十一の十三_締結した契約».«申出をする個人が組合の業務の執行を委任された組合員である»
+attribute [provision "14_11_13/2/2", term "組合の重要な業務の執行の決定に関与し、かつ、当該業務を自ら執行する組合員である" en "is a partner who participates in decisions on the execution of important partnership business and executes that business personally"] «銀行法施行規則».«第十四条の十一の十三_締結した契約».«申出をする個人が組合の重要な業務の執行の決定に関与し当該業務を自ら執行する組合員である»
+attribute [provision "14_11_13/1/1", term "申出を行うことについて全ての匿名組合員又は他の全ての組合員の同意を得ている" paraphrase "全ての匿名組合員の同意を得ていない" en "has obtained the consent of all silent partners or all other partners to making the request"] «銀行法施行規則».«第十四条の十一の十三_締結した契約».«申出を行うことについて全ての匿名組合員又は他の全ての組合員の同意を得ている»
+attribute [provision "14_11_13/1/2", term "契約に基づく出資の合計額" en "total amount of contributions under the contract"] «銀行法施行規則».«第十四条の十一の十三_締結した契約».«第十四条の十一の十三_契約に基づく出資の合計額»
 
 /-- 第十四条の十一の十三の判断に必要な、申出をする者に関する事実。 -/
 @[provision "14_11_13/1"]
@@ -112,7 +118,7 @@ structure «第十四条の十一の十三の申出をする者» where
   deriving Repr, DecidableEq
 
 /-- 第一項第二号・第二項各号ロ: 三億円。 -/
-@[provision "14_11_13/1/2", term "三億円（第十四条の十一の十三）" en "300 million yen (Article 14-11-13)"]
+@[provision "14_11_13/1/2", term "三億円" context "第十四条の十一の十三" en "300 million yen (Article 14-11-13)"]
 def «第十四条の十一の十三_三億円» : Nat := 300000000
 
 /-! ## 第一項 -/
@@ -168,7 +174,7 @@ instance (x : «第十四条の十一の十三の申出をする者») : Decidab
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める
 もの（申出をすることができる営業者である個人から除かれるもの）は、次に掲げる要件のいずれかに該当するもの
 とする。 -/
-@[provision "14_11_13/1", term "金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定めるもの（特定預金等契約）"
+@[provision "14_11_13/1", term "金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定めるもの" context "特定預金等契約"
     en "silent partnership operators excluded under FIEA Article 34-4(1)(i) as applied by Banking Act Article 13-4"]
 def «第十四条の十一の十三第一項_除かれる営業者» (x : «第十四条の十一の十三の申出をする者») : Prop :=
   «第十四条の十一の十三_匿名組合契約を締結した営業者である個人» x ∧
@@ -241,7 +247,7 @@ instance (x : «第十四条の十一の十三の申出をする者») : Decidab
 
 /-- 第二項: 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める
 個人（匿名組合契約を締結した営業者である個人に類するもの）は、次に掲げる者とする。 -/
-@[provision "14_11_13/2", term "金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める個人（特定預金等契約）"
+@[provision "14_11_13/2", term "金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める個人" context "特定預金等契約"
     en "individuals similar to silent partnership operators under FIEA Article 34-4(1)(i) as applied by Banking Act Article 13-4"]
 def «第十四条の十一の十三第二項_内閣府令で定める個人» (x : «第十四条の十一の十三の申出をする者») : Prop :=
   «第十四条の十一の十三第二項第一号» x ∨ «第十四条の十一の十三第二項第二号» x

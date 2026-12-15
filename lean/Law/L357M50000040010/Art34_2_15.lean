@@ -65,8 +65,7 @@ instance (x : «第三十四条の二の十の期限日の定め») :
 第二項に規定する内閣府令で定める場合は、外国銀行代理銀行が一定の日を定め、次に掲げる事項を当該外国銀行代理銀行の
 営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする。 -/
 @[provision "34_2_15/1",
-  term "期限日を一年を経過する日前の日とすることができる内閣府令で定める場合（個人・外国銀行代理銀行）"
-    en "case in which the expiry date may precede the one-year date (individual, foreign bank agency bank)"]
+  term "内閣府令で定める場合" context "第三十四条の二の十五第一項" en "case in which the expiry date may precede the one-year date (individual, foreign bank agency bank)"]
 def «第三十四条の二の十五第一項の場合» (x : «第三十四条の二の十の期限日の定め») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» x.«第三十四条の二の十_日を定めた者の外国銀行代理業務» ∧
   «第三十四条の二の十五第一項第一号の事項を公表している» x ∧
@@ -90,8 +89,7 @@ def «第三十四条の二の十五_一年以内の定めた日のうち最も�
 の日のうち最も遅い日とする。前項の場合に当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。
 r は申出（承諾日は申出を承諾した日）。 -/
 @[provision "34_2_15/2",
-  term "期限日として内閣府令で定める日（個人・外国銀行代理銀行）"
-    en "expiry date specified by Cabinet Office Ordinance (individual, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の内閣府令で定める期限日»]
+  term "内閣府令で定める日" context "第三十四条の二の十五第二項" en "expiry date specified by Cabinet Office Ordinance (individual, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の二の十五第二項の内閣府令で定める日» (x : «第三十四条の二の十の期限日の定め»)
     (r : «第五十二条の二の五_特定投資家として取り扱う申出») : Option Date :=
   if «第三十四条の二の十五第一項の場合» x then

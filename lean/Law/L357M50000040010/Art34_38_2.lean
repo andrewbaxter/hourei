@@ -55,11 +55,12 @@ structure «第三十四条の三十八の二_変更の事実» where
   /-- 営業所又は事務所の所在地の変更の別。 -/
   «第三十四条の三十八の二_所在地の変更の別» : «第三十四条の三十八の二_所在地の変更の別»
   deriving Repr, DecidableEq
+attribute [provision "34_38_2/1/1", term "所在地の変更の別" paraphrase "所在地の変更" en "type of change of location"] «銀行法施行規則».«第三十四条の三十八の二_変更の事実».«第三十四条の三十八の二_所在地の変更の別»
 
 /-! ## 第一号 -/
 
 /-- 第一号: 増改築その他のやむを得ない理由（判断を要する。）。 -/
-@[provision "34_38_2/1/1", term "増改築その他のやむを得ない理由（銀行代理業者の営業所又は事務所）"
+@[provision "34_38_2/1/1", term "増改築その他のやむを得ない理由" context "銀行代理業者の営業所又は事務所"
     en "extension, renovation or other unavoidable reason (bank agent office)" status "open"]
 def «第三十四条の三十八の二のやむを得ない理由» (s : «第三十四条の三十八の二_所在地の変更の事情») : Prop :=
   s.«第三十四条の三十八の二_増改築その他のやむを得ない理由による» = true

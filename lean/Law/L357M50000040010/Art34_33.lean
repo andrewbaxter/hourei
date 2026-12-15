@@ -77,6 +77,15 @@ structure «銀行代理業の業務の内容及び方法の書類» where
   含めたか。第三号の場合に限つて問う。 -/
   «銀行代理行為に関して取得した顧客に関する情報の適正な取扱いのための体制を含めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_33/1/1", term "取り扱う契約の種類を記載した" paraphrase "取り扱う法第二条第十四項各号に規定する契約の種類" en "has stated the types of contracts handled"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«取り扱う契約の種類を記載した»
+attribute [provision "34_33/1/2", term "契約の種類ごとに契約の締結の代理又は媒介のいずれを行うかの別を記載した" paraphrase "契約の種類ごとに契約の締結の代理又は媒介のいずれを行うかの別" en "has stated, for each type of contract, whether it acts as agent or intermediary"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«契約の種類ごとに代理又は媒介のいずれを行うかの別を記載した»
+attribute [provision "34_33/1/3", term "銀行代理業の実施体制を記載した" paraphrase "銀行代理業の実施体制" en "has stated the system for conducting bank agency business"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«銀行代理業の実施体制を記載した»
+attribute [provision "34_33/2", term "銀行代理業を適正かつ確実に営むことにつき支障を及ぼす行為を防止するための体制を含めた" paraphrase "銀行代理業を適正かつ確実に営むことにつき支障を及ぼす行為を防止するための体制" en "has included a system for preventing acts that would hinder the proper and secure conduct of bank agency business"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«支障を及ぼす行為を防止するための体制を含めた»
+attribute [provision "34_33/2/2", term "電気通信回線に接続している電子計算機を利用して銀行代理業を営む" en "conducts bank agency business using a computer connected to a telecommunications line"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«電気通信回線に接続している電子計算機を利用して銀行代理業を営む»
+attribute [provision "34_33/2/3", term "営む業務の区分" paraphrase "銀行代理業及び銀行代理業に付随する業務以外の業務" en "category of business conducted"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«銀行代理業の許可を受けようとする者が営む業務»
+attribute [provision "34_33/2/1", term "交付を受ける財産と自己の固有財産とを分別して管理するための体制を含めた" paraphrase "当該交付を受ける財産と自己の固有財産とを分別して管理するための体制" en "has included a system for managing the delivered property separately from its own property"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«交付を受ける財産と固有財産とを分別して管理するための体制を含めた»
+attribute [provision "34_33/2/2", term "顧客が銀行代理業者と他の者を誤認することを防止するための体制を含めた" paraphrase "顧客が当該銀行代理業者と他の者を誤認することを防止するための体制" en "has included a system for preventing customers from mistaking it for another person"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«顧客が銀行代理業者と他の者を誤認することを防止するための体制を含めた»
+attribute [provision "34_33/2/3", term "銀行代理行為に関して取得した顧客に関する情報の適正な取扱いのための体制を含めた" paraphrase "銀行代理行為に関して取得した顧客に関する情報の適正な取扱いのための体制" en "has included a system for the proper handling of customer information obtained in connection with bank agency acts"] «銀行法施行規則».«銀行代理業の業務の内容及び方法の書類».«銀行代理行為に関して取得した顧客に関する情報の適正な取扱いのための体制を含めた»
 
 /-! ## 用語 -/
 
@@ -121,7 +130,7 @@ instance (x : «銀行代理業の業務の内容及び方法の書類») :
 
 /-- 第二項第二号: 電気通信回線に接続している電子計算機を利用して銀行代理業を営む場合は、顧客が当該銀行
 代理業者と他の者を誤認することを防止するための体制を含む。 -/
-@[provision "34_33/2/2", term "誤認を防止するための体制" en "system for preventing misidentification"]
+@[provision "34_33/2/2", term "顧客が当該銀行代理業者と他の者を誤認することを防止するための体制" en "system for preventing customers from mistaking the bank agent for another person"]
 def «第三十四条の三十三第二項第二号の体制» (x : «銀行代理業の業務の内容及び方法の書類») : Prop :=
   x.«電気通信回線に接続している電子計算機を利用して銀行代理業を営む» →
     x.«顧客が銀行代理業者と他の者を誤認することを防止するための体制を含めた»
@@ -154,8 +163,7 @@ instance (x : «銀行代理業の業務の内容及び方法の書類») :
 /-- 第二項: 前項第三号に規定する銀行代理業の実施体制には、法第五十二条の四十五各号に掲げる行為その他
 銀行代理業を適正かつ確実に営むことにつき支障を及ぼす行為を防止するための体制のほか、次の各号に掲げる
 場合の区分に応じ、当該各号に掲げる体制を含むものとする。 -/
-@[provision "34_33/2", term "銀行代理業の実施体制に含む体制"
-    en "systems included in the bank agency implementation system"]
+@[provision "34_33/2", term "銀行代理業の実施体制に含む体制" paraphrase "体制を含むものとする" en "systems included in the bank agency implementation system"]
 def «第三十四条の三十三第二項の体制を含む» (x : «銀行代理業の業務の内容及び方法の書類») : Prop :=
   x.«支障を及ぼす行為を防止するための体制を含めた» ∧
   «第三十四条の三十三第二項第一号の体制» x ∧
@@ -199,8 +207,7 @@ instance (x : «銀行代理業の業務の内容及び方法の書類») :
 
 /-- 第一項: 法第五十二条の三十七第二項第二号に規定する内閣府令で定めるもの（銀行代理業の業務の内容及び
 方法）は、次に掲げるものとする。書類に各号の事項がすべて記載されている。 -/
-@[provision "34_33/1", term "銀行代理業の業務の内容及び方法"
-    en "content and methods of bank agency business"]
+@[provision "34_33/1", term "法第五十二条の三十七第二項第二号に規定する内閣府令で定めるもの" en "content and methods of bank agency business"]
 def «法第五十二条の三十七第二項第二号の内閣府令で定めるものを記載している»
     (x : «銀行代理業の業務の内容及び方法の書類») : Prop :=
   «第三十四条の三十三第一項第一号の記載» x ∧

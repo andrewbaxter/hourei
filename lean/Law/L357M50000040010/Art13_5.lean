@@ -111,6 +111,10 @@ structure «第十三条の五_商品» where
   /-- 第二項括弧書: 当該銀行が発行する社債としての性質。 -/
   «第十三条の五_当該銀行が発行する社債としての性質» : «第十三条の五_当該銀行が発行する社債の別»
   deriving Repr, DecidableEq
+attribute [provision "13_5/1/1", term "金銭債権としての性質" paraphrase "法第十条第二項第五号に規定する金銭債権" en "nature as a monetary claim"] «銀行法施行規則».«第十三条の五_商品».«第十三条の五_金銭債権としての性質»
+attribute [provision "13_5/1/2", term "有価証券としての性質" paraphrase "金融商品取引法第三十三条第二項第一号から第四号までに掲げる有価証券" en "nature as securities"] «銀行法施行規則».«第十三条の五_商品».«第十三条の五_有価証券としての性質»
+attribute [provision "13_5/1/3", term "保険契約としての性質" paraphrase "保険者となる保険契約" en "nature as an insurance contract"] «銀行法施行規則».«第十三条の五_商品».«第十三条の五_保険契約としての性質»
+attribute [provision "13_5/2", term "当該銀行が発行する社債としての性質" paraphrase "当該銀行が発行する社債" en "nature as bonds issued by the bank"] «銀行法施行規則».«第十三条の五_商品».«第十三条の五_当該銀行が発行する社債としての性質»
 
 /-- 第二項各号: 説明する事項（第一号〜第四号）。 -/
 @[provision "13_5/2"]
@@ -138,6 +142,8 @@ structure «第十三条の五_商品の取扱い» where
   /-- 第二項第五号: その他預金等との誤認防止に関し参考となると認められる事項を説明したか（判断を要する。）。 -/
   «第十三条の五_商品についてその他参考となると認められる事項を説明した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_5/2", term "説明した事項" paraphrase "次に掲げる事項" en "matters explained"] «銀行法施行規則».«第十三条の五_商品の取扱い».«第十三条の五_商品について説明した事項»
+attribute [provision "13_5/2/5", term "その他預金等との誤認防止に関し参考となると認められる事項を説明した" paraphrase "その他預金等との誤認防止に関し参考となると認められる事項" en "has explained other matters found useful for preventing confusion with deposits"] «銀行法施行規則».«第十三条の五_商品の取扱い».«第十三条の五_商品についてその他参考となると認められる事項を説明した»
 
 /-- 第四項: 信託契約の締結又はその代理若しくは媒介を行う根拠。 -/
 @[provision "13_5/4"]
@@ -175,6 +181,11 @@ structure «第十三条の五_信託契約の締結等» where
   /-- 第二項第五号: その他参考となると認められる事項を説明したか（判断を要する。）。 -/
   «第十三条の五_信託契約についてその他参考となると認められる事項を説明した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_5/4", term "信託契約の締結等を行う根拠" paraphrase "法第十条第二項第八号又は法第十二条の規定に基づき" en "legal basis for handling the trust contract"] «銀行法施行規則».«第十三条の五_信託契約の締結等».«第十三条の五_信託契約の取扱いの根拠の別»
+attribute [provision "13_5/4", term "元本の補塡の契約をしていない" en "has no contract for compensation of principal"] «銀行法施行規則».«第十三条の五_信託契約の締結等».«第十三条の五_元本の補塡の契約をしていない»
+attribute [provision "13_5/4", term "金銭信託に係る" en "relates to a money trust"] «銀行法施行規則».«第十三条の五_信託契約の締結等».«第十三条の五_金銭信託に係る»
+attribute [provision "13_5/4", term "説明した事項" paraphrase "第二項各号に掲げる事項を説明しなければならない" en "matters explained"] «銀行法施行規則».«第十三条の五_信託契約の締結等».«第十三条の五_信託契約について説明した事項»
+attribute [provision "13_5/2/5", term "その他預金等との誤認防止に関し参考となると認められる事項を説明した" paraphrase "その他預金等との誤認防止に関し参考となると認められる事項" en "has explained other matters found useful for preventing confusion with deposits"] «銀行法施行規則».«第十三条の五_信託契約の締結等».«第十三条の五_信託契約についてその他参考となると認められる事項を説明した»
 
 /-- 第三項〜第五項: 銀行の一の営業所に関する事実。 -/
 @[provision "13_5/3"]
@@ -193,6 +204,8 @@ structure «第十三条の五_営業所» where
   /-- 第五項: その営業所における掲示の内容を当該銀行のウェブサイトに掲載する方法により公衆の閲覧に供しているか。 -/
   «第十三条の五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_5/3", term "営業所内において顧客の目につきやすい場所に掲示している事項" paraphrase "前項第一号から第三号までに掲げる事項を当該営業所内において顧客の目につきやすい場所に適切に掲示" en "matters posted at a place in the business office easily visible to customers"] «銀行法施行規則».«第十三条の五_営業所».«第十三条の五_営業所内に掲示している事項»
+attribute [provision "13_5/5", term "掲示の内容を当該銀行のウェブサイトに掲載する方法により公衆の閲覧に供している" paraphrase "掲示の内容を当該銀行のウェブサイトに掲載する方法により公衆の閲覧に供しなければならない" en "makes the posted content available for public inspection by publishing it on the bank's website"] «銀行法施行規則».«第十三条の五_営業所».«第十三条の五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している»
 
 /-- 第一項〜第五項: 銀行の業務の状況に関する事実。 -/
 @[provision "13_5/1"]
@@ -405,8 +418,7 @@ instance (x : «第十三条の五_銀行の業務の状況») (t : «第十三�
 
 /-- 第一項: 業務の方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえ、顧客に対し、書面の交付
 その他の適切な方法により、預金等との誤認を防止するための説明を行つた（判断を要する。）。 -/
-@[provision "13_5/1", term "書面の交付その他の適切な方法による預金等との誤認を防止するための説明"
-    en "explanation by appropriate means to prevent confusion with deposits" status "open"]
+@[provision "13_5/1", term "書面の交付その他の適切な方法により、預金等との誤認を防止するための説明を行つた" paraphrase "書面の交付その他の適切な方法により、預金等との誤認を防止するための説明を行わなければならない" en "has given an explanation to prevent confusion with deposits by delivering a document or other appropriate means" status "open"]
 def «第十三条の五_適切な方法による誤認防止の説明» (t : «第十三条の五_商品の取扱い») : Prop :=
   t.«第十三条の五_適切な方法により預金等との誤認を防止するための説明を行つた» = true
 
@@ -415,8 +427,7 @@ instance (t : «第十三条の五_商品の取扱い») : Decidable («第十�
 
 /-- 第一項: 銀行は、次に掲げる商品を取り扱う場合には、…顧客に対し、…預金等との誤認を防止するための説明を
 行わなければならない。一の取扱いについての義務（期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/1", term "預金等との誤認を防止するための説明の義務"
-    en "duty to explain to prevent confusion with deposits"]
+@[provision "13_5/1", term "預金等との誤認を防止するための説明の義務" paraphrase "預金等との誤認を防止するための説明を行わなければならない" en "duty to explain to prevent confusion with deposits"]
 def «第十三条の五第一項の説明義務» (x : «第十三条の五_銀行の業務の状況») (t : «第十三条の五_商品の取扱い») :
     Option Deadline :=
   if «第十三条の五_業務を営む者が銀行である» x ∧ «第十三条の五_第一項に掲げる商品» t.«第十三条の五_取り扱う商品»
@@ -442,8 +453,7 @@ def «第十三条の五第三項の掲示する事項» : List «第十三条�
 /-- 第三項: 銀行は、その営業所において、第一項に掲げる商品を取り扱う場合には、前項第一号から第三号までに
 掲げる事項を当該営業所内において顧客の目につきやすい場所に適切に掲示しなければならない（期限の定めがないので
 継続的な義務）。 -/
-@[provision "13_5/3", term "営業所における誤認防止の掲示の義務"
-    en "duty to post notices at business offices to prevent confusion with deposits"]
+@[provision "13_5/3", term "営業所における誤認防止の掲示の義務" paraphrase "顧客の目につきやすい場所に適切に掲示しなければならない" en "duty to post notices at business offices to prevent confusion with deposits"]
 def «第十三条の五第三項の掲示義務» (x : «第十三条の五_銀行の業務の状況») (o : «第十三条の五_営業所») :
     Option Deadline :=
   if «第十三条の五_業務を営む者が銀行である» x ∧
@@ -451,8 +461,7 @@ def «第十三条の五第三項の掲示義務» (x : «第十三条の五_銀
   then some .continuing else none
 
 /-- 第三項: 顧客の目につきやすい場所に適切に掲示している（「適切に」は判断を要する。）。 -/
-@[provision "13_5/3", term "顧客の目につきやすい場所における適切な掲示"
-    en "appropriate posting at a place easily visible to customers" status "open"]
+@[provision "13_5/3", term "顧客の目につきやすい場所に適切に掲示している" paraphrase "顧客の目につきやすい場所に適切に掲示しなければならない" en "has appropriately posted the matters at a place easily visible to customers" status "open"]
 def «第十三条の五_顧客の目につきやすい場所に適切に掲示» (o : «第十三条の五_営業所») : Prop :=
   o.«第十三条の五_説明事項を顧客の目につきやすい場所に適切に掲示している» = true
 
@@ -510,8 +519,7 @@ instance (s : «第十三条の五_信託業法施行規則第七十八条の事
 /-- 第四項前段: 銀行は、元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、
 元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示しなければならない
 （期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/4", term "元本の補塡の契約をしていないことの掲示の義務"
-    en "duty to post that no principal compensation contract is made"]
+@[provision "13_5/4", term "元本の補塡の契約をしていないことの掲示の義務" paraphrase "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" en "duty to post that no principal compensation contract is made"]
 def «第十三条の五第四項の掲示義務» (x : «第十三条の五_銀行の業務の状況») (o : «第十三条の五_営業所») :
     Option Deadline :=
   if «第十三条の五_業務を営む者が銀行である» x ∧
@@ -521,8 +529,7 @@ def «第十三条の五第四項の掲示義務» (x : «第十三条の五_銀
 
 /-- 第四項前段: 元本の補塡の契約をしていないことを顧客の目につきやすい場所に適切に掲示している（「適切に」は
 判断を要する。）。 -/
-@[provision "13_5/4", term "元本の補塡の契約をしていないことの適切な掲示"
-    en "appropriate posting that no principal compensation contract is made" status "open"]
+@[provision "13_5/4", term "元本の補塡の契約をしていないことを顧客の目につきやすい場所に適切に掲示している" paraphrase "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" en "has appropriately posted, at a place easily visible to customers, that no contract for compensation of principal has been made" status "open"]
 def «第十三条の五_元本の補塡の契約をしていないことの適切な掲示» (o : «第十三条の五_営業所») : Prop :=
   o.«第十三条の五_元本の補塡の契約をしていないことを適切に掲示している» = true
 
@@ -533,8 +540,7 @@ instance (o : «第十三条の五_営業所») :
 /-- 第四項後段: 元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合
 （信託業法施行規則第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない
 （期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/4", term "元本の補塡の契約をしていない金銭信託に係る説明の義務"
-    en "duty to explain for money trusts without principal compensation"]
+@[provision "13_5/4", term "元本の補塡の契約をしていない金銭信託に係る説明の義務" paraphrase "第二項各号に掲げる事項を説明しなければならない" en "duty to explain for money trusts without principal compensation"]
 def «第十三条の五第四項の説明義務» (x : «第十三条の五_銀行の業務の状況») (c : «第十三条の五_信託契約の締結等») :
     Option Deadline :=
   if «第十三条の五_業務を営む者が銀行である» x ∧
@@ -563,8 +569,7 @@ instance (x : «第十三条の五_銀行の業務の状況») : Decidable («�
 
 /-- 第五項: 前二項の場合において、銀行は、これらの規定による掲示の内容を当該銀行のウェブサイトに掲載する方法
 により公衆の閲覧に供しなければならない。一の営業所の掲示についての義務（期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/5", term "掲示の内容のウェブサイトへの掲載の義務"
-    en "duty to publish posted content on the bank's website"]
+@[provision "13_5/5", term "掲示の内容のウェブサイトへの掲載の義務" paraphrase "当該銀行のウェブサイトに掲載する方法により公衆の閲覧に供しなければならない" en "duty to publish posted content on the bank's website"]
 def «第十三条の五第五項の公衆の閲覧義務» (x : «第十三条の五_銀行の業務の状況») (o : «第十三条の五_営業所») :
     Option Deadline :=
   if («第十三条の五第三項の掲示義務» x o).isSome ∨ («第十三条の五第四項の掲示義務» x o).isSome

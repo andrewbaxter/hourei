@@ -206,6 +206,10 @@ structure «勧誘に際しての行為» where
   /-- 役務の提供を受ける者又は購入者がその行為により誤認をしたか。 -/
   «誤認をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_15/1", term "行為の態様" paraphrase "不実のことを告げる行為" en "type of act"] «割賦販売法».«第三十五条の三の十五».«勧誘に際しての行為».«態様»
+attribute [provision "35_3_15/1", term "次に掲げる事項" en "matter to which the act related"] «割賦販売法».«第三十五条の三の十五».«勧誘に際しての行為».«事項»
+attribute [provision "35_3_15/1", term "勧誘をするに際してした" paraphrase "個別信用購入あつせん関係受領契約の締結について勧誘をするに際し" en "was done by the service provider or seller when soliciting the conclusion of the receipt contract"] «割賦販売法».«第三十五条の三の十五».«勧誘に際しての行為».«販売業者等が勧誘をするに際してした»
+attribute [provision "35_3_15/1", term "誤認をした" paraphrase "当該告げられた内容が事実であるとの誤認をし" en "has led the service recipient or purchaser into a misunderstanding"] «割賦販売法».«第三十五条の三の十五».«勧誘に際しての行為».«誤認をした»
 
 /-- 第三十五条の三の十五の判断に必要な事実。 -/
 @[provision "35_3_15/1"]
@@ -267,8 +271,7 @@ instance (asOf : Date) (x : «事実») : Decidable («第七項の準用_取消
 
 /-- 第一項: 購入者又は役務の提供を受ける者は、…これらによつて当該契約の申込み又はその承諾の意思表示をしたときは、
 これを取り消すことができる（`asOf` の日において。第三項で準用する第三十五条の三の十三第七項の期間内に限る。）。 -/
-@[provision "35_3_15/1", term "特定継続的役務提供等契約に係る個別信用購入あつせん関係受領契約の取消し"
-    en "rescission of a receipt contract related to a specified continuous service contract"]
+@[provision "35_3_15/1", term "個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示の取消し" context "特定継続的役務提供等契約" en "rescission of the offer or acceptance of a receipt contract related to a specified continuous service contract"]
 def «第一項_取り消すことができる» (asOf : Date) (x : «事実») : Prop :=
   «第一項の取消しの原因» x ∧ ¬ «第七項の準用_取消権が時効によつて消滅した» asOf x
 
@@ -388,8 +391,8 @@ instance (b : Bool) :
 /-- 第二項の解除の対象となりうる受領契約（同じ購入者等が締結している他の受領契約）。 -/
 @[provision "35_3_15/2"]
 structure «併せて締結している受領契約» where
-  /-- 受領契約と、その販売契約等の別。 -/
-  «受領契約» : «特定契約に係る個別信用購入あつせん関係受領契約»
+  /-- 受領契約の当事者（第一項の受領契約と同じ。）を除く事項と、その販売契約等の別。 -/
+  «受領契約» : «当事者を除く特定契約に係る個別信用購入あつせん関係受領契約»
   /-- 第一項の受領契約を締結した個別信用購入あつせん業者が締結したものか。 -/
   «同じ個別信用購入あつせん業者が締結した» : Bool
   /-- その販売契約等が、第一項の役務提供事業者又は販売業者が購入者等に対して販売（その代理又は媒介を含む。）を行つて
@@ -399,24 +402,33 @@ structure «併せて締結している受領契約» where
   より解除されたか。 -/
   «関連商品販売契約が解除された» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_15/2", term "同一の個別信用購入あつせん業者が締結した" paraphrase "受領契約を締結した個別信用購入あつせん業者が併せて" en "was concluded by the same individual credit purchase intermediary"] «割賦販売法».«第三十五条の三の十五».«併せて締結している受領契約».«同じ個別信用購入あつせん業者が締結した»
+attribute [provision "35_3_15/2", term "関連商品販売契約である" paraphrase "当該関連商品販売契約であつて個別信用購入あつせん関係販売契約に該当するもの" en "is a sales contract for related goods"] «割賦販売法».«第三十五条の三の十五».«併せて締結している受領契約».«当該関連商品販売契約である»
+attribute [provision "35_3_15/2", term "特定商取引に関する法律第四十九条の二第三項において準用する同法第四十九条第五項の規定により解除された" en "has been cancelled under Article 49(5) of the Act on Specified Commercial Transactions as applied mutatis mutandis under Article 49-2(3) of that Act"] «割賦販売法».«第三十五条の三の十五».«併せて締結している受領契約».«関連商品販売契約が解除された»
+
+/-- 第二項: 併せて締結している受領契約 `r`。当該個別信用購入あつせん業者が併せて締結したものであり、受領する者・
+販売業者等・購入者等は第一項の受領契約のものと同じである。 -/
+@[provision "35_3_15/2"]
+def «併せて締結している受領契約の全体» (x : «事実») (r : «併せて締結している受領契約») :
+    «特定契約に係る個別信用購入あつせん関係受領契約» :=
+  «当事者を同じくする特定契約に係る個別信用購入あつせん関係受領契約» x.«受領契約の取消しに係る事実».«受領契約» r.«受領契約»
 
 /-- 第二項: 前項の規定により特定継続的役務提供等契約に係る受領契約の申込み又はその承諾の意思表示が取り消された場合に
 おいて、販売業者等が購入者等に対し関連商品の販売又はその代理若しくは媒介を行つており、かつ、当該関連商品販売契約で
 あつて個別信用購入あつせん関係販売契約に該当するものが特定商取引に関する法律第四十九条の二第三項において準用する同法
 第四十九条第五項の規定により解除された場合であつて、当該個別信用購入あつせん業者が併せて当該関連商品販売契約に係る
 受領契約 `r` を締結している場合には、役務の提供を受ける者又は購入者は、`r` の解除を行うことができる。 -/
-@[provision "35_3_15/2", term "関連商品販売契約に係る個別信用購入あつせん関係受領契約の解除"
-    en "termination of a receipt contract related to a related goods sales contract"]
+@[provision "35_3_15/2", term "個別信用購入あつせん関係受領契約の解除" context "関連商品販売契約" en "termination of a receipt contract related to a related goods sales contract"]
 def «第二項_解除を行うことができる» (x : «事実») (r : «併せて締結している受領契約») : Prop :=
-  ¬ «第三十五条の三の六十第二項の適用除外に当たる» r.«受領契約» ∧
+  ¬ «第三十五条の三の六十第二項の適用除外に当たる» («併せて締結している受領契約の全体» x r) ∧
   «第一項の取消しがあつた» x ∧
   «関連商品販売契約» r.«当該関連商品販売契約である» ∧
-  «個別信用購入あつせん関係販売契約» r.«受領契約».«受領契約».«販売等».«取引» ∧
+  «個別信用購入あつせん関係販売契約» («併せて締結している受領契約の全体» x r).«受領契約».«販売等».«取引» ∧
   «特定商取引に関する法律第四十九条の二第三項において準用する同法第四十九条第五項の規定による解除»
     r.«関連商品販売契約が解除された» ∧
   r.«同じ個別信用購入あつせん業者が締結した» = true ∧
-  «個別信用購入あつせん関係受領契約である» r.«受領契約».«受領契約» ∧
-  r.«受領契約».«受領契約».«締結した» = true
+  «個別信用購入あつせん関係受領契約である» («併せて締結している受領契約の全体» x r).«受領契約» ∧
+  («併せて締結している受領契約の全体» x r).«受領契約».«締結した» = true
 
 instance (x : «事実») (r : «併せて締結している受領契約») : Decidable («第二項_解除を行うことができる» x r) := by
   unfold «第二項_解除を行うことができる»; infer_instance

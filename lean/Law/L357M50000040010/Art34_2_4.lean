@@ -48,6 +48,8 @@ structure «第三十四条の二の四第一項の記載» where
   （代理及び媒介のいずれも行う場合はその旨）を記載したか。 -/
   «所属外国銀行の業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_4/1/1", term "取り扱う所属外国銀行の業務の種類を記載した" paraphrase "取り扱う所属外国銀行の業務の種類" en "has stated the types of business of the affiliated foreign bank that it handles"] «銀行法施行規則».«第三十四条の二の四第一項の記載».«取り扱う所属外国銀行の業務の種類を記載した»
+attribute [provision "34_2_4/1/2", term "業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した" paraphrase "取り扱う所属外国銀行の業務の種類ごとに当該業務の代理又は媒介のいずれを行うかの別" en "has stated, for each type of business of the affiliated foreign bank, whether it acts as agent or intermediary"] «銀行法施行規則».«第三十四条の二の四第一項の記載».«所属外国銀行の業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した»
 
 /-- 第二項: 第三十四条の二第五項第十一号に規定する書面の第一号・第二号の記載に関する事実。 -/
 @[provision "34_2_4/2"]
@@ -58,6 +60,8 @@ structure «第三十四条の二の四第二項の記載» where
   別（代理及び媒介のいずれも行う場合はその旨）を記載したか。 -/
   «外国銀行グループに係る業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_4/2/1", term "取り扱う外国銀行グループに係る業務の種類を記載した" paraphrase "取り扱う外国銀行グループに係る業務の種類" en "has stated the types of business relating to the foreign bank group that it handles"] «銀行法施行規則».«第三十四条の二の四第二項の記載».«取り扱う外国銀行グループに係る業務の種類を記載した»
+attribute [provision "34_2_4/2/2", term "業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した" paraphrase "取り扱う外国銀行グループに係る業務の種類ごとに当該業務の代理又は媒介のいずれを行うかの別" en "has stated, for each type of business relating to the foreign bank group, whether it acts as agent or intermediary"] «銀行法施行規則».«第三十四条の二の四第二項の記載».«外国銀行グループに係る業務の種類ごとに代理又は媒介のいずれを行うかの別を記載した»
 
 /-- 書面がいずれの規定に掲げる外国銀行代理業務の内容及び方法を記載した書面であるか（第一項・第二項）。
 各項の書面には、その項の第一号・第二号の記載を伴う。 -/
@@ -95,6 +99,12 @@ structure «第三十四条の二の四の外国銀行代理業務の内容及�
   含めたか。第二号の場合に限つて問う。 -/
   «顧客が外国銀行代理銀行と他の者を誤認することを防止するための体制を含めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_4/1", term "書面の区分" paraphrase "外国銀行代理業務の内容及び方法を記載した書面" en "category of the document"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«第三十四条の二の四の書面の区分»
+attribute [provision "34_2_4/3", term "外国銀行代理業務を適切かつ確実に営むことにつき支障を及ぼす行為を防止するための体制を含めた" paraphrase "外国銀行代理業務を適切かつ確実に営むことにつき支障を及ぼす行為を防止するための体制" en "has included a system for preventing acts that would hinder the proper and secure conduct of foreign bank agency services"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«外国銀行代理業務につき支障を及ぼす行為を防止するための体制を含めた»
+attribute [provision "34_2_4/3/1", term "財産の交付を受ける権限が付与されている行為が係る業務" paraphrase "顧客から金銭その他の財産の交付を受ける権限が付与されている" en "business to which acts with authority to receive money or other property from customers relate"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«顧客から財産の交付を受ける権限が付与されている行為が係る業務»
+attribute [provision "34_2_4/3/2", term "電気通信回線に接続している電子計算機を利用して外国銀行代理業務を営む" en "conducts foreign bank agency services using a computer connected to a telecommunications line"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«電気通信回線に接続している電子計算機を利用して外国銀行代理業務を営む»
+attribute [provision "34_2_4/3/1", term "交付を受ける財産と自己の固有財産とを分別して管理するための体制を含めた" paraphrase "当該交付を受ける財産と自己の固有財産とを分別して管理するための体制" en "has included a system for managing the delivered property separately from its own property"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«外国銀行代理行為に係る交付を受ける財産と固有財産とを分別して管理するための体制を含めた»
+attribute [provision "34_2_4/3/2", term "顧客が外国銀行代理銀行と他の者を誤認することを防止するための体制を含めた" paraphrase "顧客が当該外国銀行代理銀行と他の者を誤認することを防止するための体制" en "has included a system for preventing customers from mistaking it for another person"] «銀行法施行規則».«第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面».«顧客が外国銀行代理銀行と他の者を誤認することを防止するための体制を含めた»
 
 /-! ## 第一項各号 -/
 
@@ -182,8 +192,7 @@ instance (x : «第三十四条の二の四の外国銀行代理業務の内容�
   unfold «第三十四条の二の四第三項第一号の場合»; infer_instance
 
 /-- 第三項第一号: 当該交付を受ける財産と自己の固有財産とを分別して管理するための体制を含む。 -/
-@[provision "34_2_4/3/1", term "外国銀行代理行為に係る財産の分別管理のための体制"
-    en "system for segregated management of property in foreign bank agency acts"]
+@[provision "34_2_4/3/1", term "交付を受ける財産と自己の固有財産とを分別して管理するための体制" en "system for managing the delivered property separately from its own property"]
 def «第三十四条の二の四第三項第一号の体制»
     (x : «第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面») : Prop :=
   «第三十四条の二の四第三項第一号の場合» x →
@@ -195,8 +204,7 @@ instance (x : «第三十四条の二の四の外国銀行代理業務の内容�
 
 /-- 第三項第二号: 電気通信回線に接続している電子計算機を利用して外国銀行代理業務を営む場合は、顧客が当該
 外国銀行代理銀行と他の者を誤認することを防止するための体制を含む。 -/
-@[provision "34_2_4/3/2", term "外国銀行代理銀行との誤認を防止するための体制"
-    en "system for preventing misidentification of the foreign bank agency bank"]
+@[provision "34_2_4/3/2", term "顧客が当該外国銀行代理銀行と他の者を誤認することを防止するための体制" en "system for preventing customers from mistaking the foreign bank agency bank for another person"]
 def «第三十四条の二の四第三項第二号の体制»
     (x : «第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面») : Prop :=
   x.«電気通信回線に接続している電子計算機を利用して外国銀行代理業務を営む» = true →
@@ -223,8 +231,7 @@ instance (x : «第三十四条の二の四の外国銀行代理業務の内容�
 準用する法第五十二条の四十五各号（第四号を除く。）に掲げる行為その他外国銀行代理業務を適切かつ確実に営む
 ことにつき支障を及ぼす行為を防止するための体制のほか、次の各号に掲げる場合の区分に応じ、当該各号に定める
 体制を含むものとする。 -/
-@[provision "34_2_4/3", term "外国銀行代理業務の実施体制に含む体制"
-    en "systems included in the foreign bank agency implementation system"]
+@[provision "34_2_4/3", term "外国銀行代理業務の実施体制に含む体制" paraphrase "体制を含むものとする" en "systems included in the foreign bank agency implementation system"]
 def «第三十四条の二の四第三項の体制を含む»
     (x : «第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面») : Prop :=
   «第三十四条の二の四第三項の実施体制を記載した» x ∧
@@ -241,7 +248,7 @@ instance (x : «第三十四条の二の四の外国銀行代理業務の内容�
 /-- 第一項: 第三十四条の二第一項第八号及び第二項第四号並びに第三十四条の二の二第二項第七号に掲げる外国銀行
 代理業務の内容及び方法を記載した書面に記載する事項は、次に掲げるものとする。各号の事項がすべて記載され、
 実施体制には第三項の体制が含まれている。 -/
-@[provision "34_2_4/1", term "外国銀行代理業務の内容及び方法（第三十四条の二の四第一項）"
+@[provision "34_2_4/1", term "外国銀行代理業務の内容及び方法" context "第三十四条の二の四第一項"
     en "content and methods of foreign bank agency services (Art. 34-2-4(1))"]
 def «第三十四条の二の四第一項の事項を記載している» (r : «第三十四条の二の四第一項の記載»)
     (x : «第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面») : Prop :=
@@ -258,7 +265,7 @@ instance (r : «第三十四条の二の四第一項の記載»)
 /-- 第二項: 第三十四条の二第五項第十一号に規定する外国銀行代理業務の内容及び方法を記載した書面に記載する
 事項は、次に掲げるものとする。各号の事項がすべて記載され、
 実施体制には第三項の体制が含まれている。 -/
-@[provision "34_2_4/2", term "外国銀行代理業務の内容及び方法（第三十四条の二の四第二項）"
+@[provision "34_2_4/2", term "外国銀行代理業務の内容及び方法" context "第三十四条の二の四第二項"
     en "content and methods of foreign bank agency services (Art. 34-2-4(2))"]
 def «第三十四条の二の四第二項の事項を記載している» (r : «第三十四条の二の四第二項の記載»)
     (x : «第三十四条の二の四の外国銀行代理業務の内容及び方法を記載した書面») : Prop :=

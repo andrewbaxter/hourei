@@ -50,8 +50,7 @@ inductive «第十四条の十一の二十六の三_提供する事項» where
 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十七条の三第二項に規定する内閣府令で定める事項は、
 第十四条の十一の二十六第十一号に掲げる事項とする。 -/
-@[provision "14_11_26_3/1", term "説明を要しない事項として内閣府令で定める事項（銀行）"
-    en "matters not requiring explanation specified by Cabinet Office Ordinance (bank)"]
+@[provision "14_11_26_3/1", term "説明を要しない事項として内閣府令で定める事項" context "銀行" paraphrase "第三十七条の三第二項に規定する内閣府令で定める事項" en "matters not requiring explanation specified by Cabinet Office Ordinance (bank)"]
 def «第十四条の十一の二十六の三第一項の事項» (e : «第十四条の十一の二十六の三_提供する事項») : Prop :=
   e = .«第十四条の十一の二十六の三_第七号の事項» 11
 
@@ -94,13 +93,13 @@ structure «第十四条の十一の二十六の三の説明に関する事実»
   /-- 第二項第二号: 第三十七条の三第二項に規定する事項について説明を要しない旨の当該顧客の意思の表明があつたか。 -/
   «第十四条の十一の二十六の三_説明を要しない旨の顧客の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_26_3/2/1", term "情報の提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters from the information provided alone"] «銀行法施行規則».«第十四条の十一の二十六の三の説明に関する事実».«第十四条の十一の二十六の三_情報の提供のみで理解したことを適切な方法により確認した»
+attribute [provision "14_11_26_3/2/2", term "説明を要しない旨の当該顧客の意思の表明があつた" en "has received the customer's statement that no explanation is required"] «銀行法施行規則».«第十四条の十一の二十六の三の説明に関する事実».«第十四条の十一の二十六の三_説明を要しない旨の顧客の意思の表明があつた»
 
 /-- 第二項第一号: 顧客属性に照らして、法第十三条の四において準用する金融商品取引法第三十七条の三第一項に規定する情報の
 提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した場合。情報の提供をしている
 ことを前提とし、確認の適切さは判断。 -/
-@[provision "14_11_26_3/2/1", term "情報の提供のみで顧客が理解したことを適切な方法により確認した（銀行）"
-    en "confirmed by an appropriate method that the customer understood from the information alone (bank)"
-    status "open"]
+@[provision "14_11_26_3/2/1", term "情報の提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した" context "銀行" en "confirmed by an appropriate method that the customer understood from the information alone (bank)" status "open"]
 def «第十四条の十一の二十六の三第二項第一号の場合» (x : «第十四条の十一の二十六の三の説明に関する事実») : Prop :=
   «第十三条の四_第三十七条の三第一項の情報提供義務を満たす» x.«第十四条の十一の二十六の三_締結» ∧
   x.«第十四条の十一の二十六の三_情報の提供のみで理解したことを適切な方法により確認した» = true
@@ -121,8 +120,7 @@ instance (x : «第十四条の十一の二十六の三の説明に関する事�
 
 /-- 第二項: 法第十三条の四において準用する金融商品取引法第三十七条の三第二項ただし書に規定する内閣府令で定める場合は、
 次に掲げる場合とする。 -/
-@[provision "14_11_26_3/2", term "説明を要しない場合として内閣府令で定める場合（銀行）"
-    en "cases where explanation is not required specified by Cabinet Office Ordinance (bank)", defines «銀行法».«第十三条の四_第三十七条の三第二項ただし書の場合»]
+@[provision "14_11_26_3/2", term "説明を要しない場合として内閣府令で定める場合" context "銀行" paraphrase "第三十七条の三第二項ただし書に規定する内閣府令で定める場合" en "cases where explanation is not required specified by Cabinet Office Ordinance (bank)", defines «銀行法».«第十三条の四_第三十七条の三第二項ただし書の場合»]
 def «第十四条の十一の二十六の三第二項の場合» (x : «第十四条の十一の二十六の三の説明に関する事実») : Prop :=
   «第十四条の十一の二十六の三第二項第一号の場合» x ∨ «第十四条の十一の二十六の三第二項第二号の場合» x
 

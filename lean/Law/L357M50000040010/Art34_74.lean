@@ -56,6 +56,8 @@ structure «第三十四条の七十四_親族関係» where
   /-- 同居していたか（同居の親族であるか、又はあつたか）。 -/
   «第三十四条の七十四_当事者と同居している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_74/1/2", term "血族又は姻族の別及び親等" paraphrase "四親等内の血族、三親等内の姻族" en "blood or affinity relationship and degree of kinship"] «銀行法施行規則».«第三十四条の七十四_親族関係».«第三十四条の七十四_親族関係の種類と親等»
+attribute [provision "34_74/1/2", term "同居の親族である" paraphrase "同居の親族" en "is a relative living together with the party"] «銀行法施行規則».«第三十四条の七十四_親族関係».«第三十四条の七十四_当事者と同居している»
 
 /-- 第一項第五号: 当事者から役務の提供により収入を得ているかの状況。 -/
 @[provision "34_74/1/5"]
@@ -82,6 +84,10 @@ structure «第三十四条の七十四_当事者との関係» where
   /-- 第五号: 当事者から役務の提供により収入を得ているかの状況。 -/
   «第三十四条の七十四_当事者からの役務の提供による収入» : «第三十四条の七十四_役務の提供による収入の状況»
   deriving Repr, DecidableEq
+attribute [provision "34_74/1/1", term "当事者の配偶者又は配偶者であつた者である" paraphrase "当事者の配偶者又は配偶者であつた者" en "is a spouse or former spouse of a party"] «銀行法施行規則».«第三十四条の七十四_当事者との関係».«第三十四条の七十四_当事者の配偶者又は配偶者であつた者である»
+attribute [provision "34_74/1/3", term "当事者の後見人、後見監督人、保佐人、保佐監督人、補助人又は補助監督人である" paraphrase "当事者の後見人、後見監督人、保佐人、保佐監督人、補助人又は補助監督人" en "is a guardian, supervisor of a guardian, curator, supervisor of a curator, assistant or supervisor of an assistant of a party"] «銀行法施行規則».«第三十四条の七十四_当事者との関係».«第三十四条の七十四_当事者の後見人後見監督人保佐人保佐監督人補助人又は補助監督人である»
+attribute [provision "34_74/1/4", term "紛争について当事者の代理人若しくは補佐人又はこれらであつた者である" paraphrase "当事者の代理人若しくは補佐人又はこれらであつた者" en "is or was an agent or assistant in court of a party in the dispute"] «銀行法施行規則».«第三十四条の七十四_当事者との関係».«第三十四条の七十四_紛争について当事者の代理人若しくは補佐人又はこれらであつた者である»
+attribute [provision "34_74/1/5", term "当事者からの役務の提供による収入の状況" paraphrase "当事者から役務の提供により収入を得ている" en "status of income from a party for the provision of services"] «銀行法施行規則».«第三十四条の七十四_当事者との関係».«第三十四条の七十四_当事者からの役務の提供による収入»
 
 /-- 第一項: 当事者と利害関係を有するかの判断に必要な、申立てと紛争解決委員の候補者に関する事実。 -/
 @[provision "34_74/1"]
@@ -93,6 +99,7 @@ structure «第三十四条の七十四第一項の事実» where
   /-- 候補者と各当事者（当事者である加入銀行業関係業者及びその顧客）との関係。 -/
   «第三十四条の七十四_各当事者との関係» : List «第三十四条の七十四_当事者との関係»
   deriving Repr, DecidableEq
+attribute [provision "34_74/1/5", term "判断の日" paraphrase "得ないこととなつた日から三年を経過しない" en "date of the determination"] «銀行法施行規則».«第三十四条の七十四第一項の事実».«第三十四条の七十四_判断の日»
 
 /-- 第一号: 当事者の配偶者又は配偶者であつた者。 -/
 @[provision "34_74/1/1"]
@@ -182,8 +189,7 @@ instance (x : «第三十四条の七十四第一項の事実») (r : «第三�
 
 /-- 第一項: 法第五十二条の七十三第三項に規定する同条第一項の申立てに係る当事者（法第五十二条の六十五第二項）と
 利害関係を有する者とは、次に掲げる者のいずれかに該当する者とする。 -/
-@[provision "34_74/1", term "当事者と利害関係を有する者（第五十二条の七十三第三項）"
-    en "person having an interest in a party (Article 52-73(3) of the Act)"]
+@[provision "34_74/1", term "当事者と利害関係を有する者" context "第五十二条の七十三第三項" paraphrase "単に「当事者」という。）と利害関係を有する者" en "person having an interest in a party"]
 def «第三十四条の七十四第一項_当事者と利害関係を有する者» (x : «第三十四条の七十四第一項の事実») : Prop :=
   «当事者» x.«第三十四条の七十四_申立て» ∧
   ∃ r ∈ x.«第三十四条の七十四_各当事者との関係», «第三十四条の七十四第一項_各号のいずれかに該当する関係» x r
@@ -214,6 +220,8 @@ structure «第三十四条の七十四第二項の事実» where
   通算（月数）。 -/
   «第三十四条の七十四_消費生活相談に応ずる業務に従事した期間の月数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_74/2", term "有する資格" paraphrase "次に掲げるいずれかの資格を有し" en "qualification held"] «銀行法施行規則».«第三十四条の七十四第二項の事実».«第三十四条の七十四_有する消費生活に関する資格»
+attribute [provision "34_74/2", term "消費生活相談に応ずる業務に従事した期間" paraphrase "に応ずる業務に従事した期間が通算して五年以上" en "period of engagement in consumer affairs consultation"] «銀行法施行規則».«第三十四条の七十四第二項の事実».«第三十四条の七十四_消費生活相談に応ずる業務に従事した期間の月数»
 
 /-- 第一号: 独立行政法人国民生活センターが付与する消費生活専門相談員の資格を有する。 -/
 @[provision "34_74/2/1"]
@@ -286,6 +294,8 @@ structure «第三十四条の七十四_職歴» where
   /-- その職にあつた期間（月数。同じ期間に二以上の職にあつたときは、一の職歴にだけ数える。）。 -/
   «第三十四条の七十四_職にあつた期間の月数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_74/3/1", term "職" en "position"] «銀行法施行規則».«第三十四条の七十四_職歴».«第三十四条の七十四_職歴の職»
+attribute [provision "34_74/3/1", term "職にあつた期間の月数" paraphrase "職の一又は二以上にあつてその年数" en "number of months in the position"] «銀行法施行規則».«第三十四条の七十四_職歴».«第三十四条の七十四_職にあつた期間の月数»
 
 /-- 第三項の判断に必要な、紛争解決委員の候補者に関する事実。 -/
 @[provision "34_74/3"]
@@ -298,6 +308,8 @@ structure «第三十四条の七十四第三項の事実» where
   /-- 第四号: 金融庁長官が前三号に掲げる者のいずれかに該当する者と同等以上の知識及び経験を有すると認めたか。 -/
   «第三十四条の七十四_金融庁長官が同等以上の知識及び経験を有すると認めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_74/3/3", term "顧客の保護を図るため必要な調査、指導、勧告、規則の制定その他の業務に従事した期間" en "period of engagement in investigation, guidance, recommendations, rulemaking and other work necessary for customer protection"] «銀行法施行規則».«第三十四条の七十四第三項の事実».«第三十四条の七十四_苦情処理に関する業務を行う法人において顧客保護の業務に従事した期間の月数»
+attribute [provision "34_74/3/4", term "金融庁長官が前三号に掲げる者のいずれかに該当する者と同等以上の知識及び経験を有すると認めた" en "has been recognized by the Commissioner as having knowledge and experience equal to or greater than a person under any of the preceding three items"] «銀行法施行規則».«第三十四条の七十四第三項の事実».«第三十四条の七十四_金融庁長官が同等以上の知識及び経験を有すると認めた»
 
 /-- 第一号イ: 判事。 -/
 @[provision "34_74/3/1/1"]

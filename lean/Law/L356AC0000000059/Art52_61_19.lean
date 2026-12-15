@@ -44,6 +44,7 @@ structure «協会の認定の申請» where
   （不確定概念）。 -/
   «認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_19/1/1", term "電子決済等代行業の業務の適正を確保し、並びにその健全な発展及び利用者の利益の保護に資することを目的とする" en "has as its purpose ensuring the proper conduct of electronic payment intermediary services and contributing to their sound development and the protection of users' interests"] «銀行法».«協会の認定の申請».«業務の適正確保並びに健全な発展及び利用者の利益の保護に資することを目的とする»
 
 /-- 第一項: 電子決済等代行業者が設立した一般社団法人である。設立した者がいずれも
 電子決済等代行業者であることを要する。 -/
@@ -58,7 +59,7 @@ instance (x : «協会の認定の申請») :
 
 /-- 第一項: 政令で定めるところによる申請。銀行法施行令第十六条の十への委任であり、同条が
 符号化されるまでは入力とする。 -/
-@[provision "52_61_19/1", term "政令で定めるところにより（認定電子決済等代行事業者協会の認定の申請）"
+@[provision "52_61_19/1", term "政令で定めるところにより" context "認定電子決済等代行事業者協会の認定の申請"
     en "as prescribed by Cabinet Order (application for certification)" status "delegated"]
 def «政令で定めるところによる申請» (x : «協会の認定の申請») : Prop :=
   x.«政令で定めるところにより申請をした»
@@ -77,7 +78,7 @@ instance (x : «協会の認定の申請») : Decidable («第一号_目的» x)
 
 /-- 第二号: 電子決済等代行業者を社員（以下この節及び第六十三条の三第五号において「会員」
 という。）に含む旨の定款の定めがあること。 -/
-@[provision "52_61_19/1/2", term "会員（認定電子決済等代行事業者協会）"
+@[provision "52_61_19/1/2", term "会員" context "認定電子決済等代行事業者協会"
     en "member (of a certified association of electronic payment intermediary service providers)"]
 def «第二号_会員を含む定款の定め» (x : «協会の認定の申請») : Prop :=
   x.«電子決済等代行業者を社員に含む旨の定款の定めがある»

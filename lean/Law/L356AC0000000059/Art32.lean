@@ -40,6 +40,7 @@ structure «第三十二条の合併の事実» where
   /-- 合併の形態（新設合併のときは設立の日）。 -/
   «第三十二条_合併の形態» : «第三十二条_合併の形態»
   deriving Repr, DecidableEq
+attribute [provision "32/1", term "合併の形態" paraphrase "合併により設立される" en "form of the merger"] «銀行法».«第三十二条の合併の事実».«第三十二条_合併の形態»
 
 /-- 第三十二条: 合併により設立される会社を、第四条第一項の内閣総理大臣の免許を受けたものとした主体。 -/
 @[provision "32/1"]
@@ -79,7 +80,7 @@ instance (x : «第三十二条の合併の事実») (d : Date) : Decidable («�
 
 /-- 第三十二条: 第三十条第一項の認可を受けて合併により設立される銀行業を営む会社は、当該設立の時に、第四条第一項の
 内閣総理大臣の免許を受けたものとみなす。日 d において免許を受けたものとみなされる。 -/
-@[provision "32/1", term "みなし免許" en "deemed licence of a bank established by merger"]
+@[provision "32/1", term "第四条第一項の内閣総理大臣の免許を受けたものとみなす" en "is deemed to have received the licence of the Prime Minister under Article 4(1)"]
 def «第三十二条_第四条第一項の免許を受けたものとみなす» (x : «第三十二条の合併の事実») (d : Date) : Prop :=
   «第三十二条_認可を受けて合併により設立される銀行業を営む会社» x ∧ «第三十二条_設立の時以後» x d
 

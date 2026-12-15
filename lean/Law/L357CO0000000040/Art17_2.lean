@@ -91,6 +91,7 @@ structure «第十七条の二_会社分割等の事実» where
   /-- 会社分割等の後の各会社に関する法第十六条の二の事実。 -/
   «第十七条の二_会社分割等の後の子会社の範囲に関する事実» : «子会社の範囲に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "17_2/1/1", term "事業の一部を承継させ、又は承継する" en "causes another to succeed to, or succeeds to, part of the business"] «銀行法施行令».«第十七条の二_会社分割等の事実».«第十七条の二_事業の一部に係る»
 
 /-- 第一号: 掲げる認可及び承認の別。 -/
 @[provision "17_2/1/1"]
@@ -238,6 +239,9 @@ structure «第十七条の二_支店等» where
   /-- 支店等の所在地を管轄する財務局等。 -/
   «第十七条の二_支店等の所在地を管轄する財務局等» : «第十七条の二_財務局等»
   deriving Repr, DecidableEq
+attribute [provision "17_2/2", term "支店等の番号" paraphrase "支店等" en "number of the branch, etc."] «銀行法施行令».«第十七条の二_支店等».«第十七条の二_支店等の番号»
+attribute [provision "17_2/2", term "支店等の別" paraphrase "銀行の本店以外の営業所その他の施設" en "type of branch, etc."] «銀行法施行令».«第十七条の二_支店等».«第十七条の二_支店等の別»
+attribute [provision "17_2/2", term "支店等の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the branch, etc."] «銀行法施行令».«第十七条の二_支店等».«第十七条の二_支店等の所在地を管轄する財務局等»
 
 /-- 長官権限の行使の相手方。 -/
 @[provision "17_2/2"]
@@ -278,6 +282,10 @@ structure «第十七条の二の長官権限の行使» where
   /-- 第三項: 前項の規定により銀行の支店等に対して先に行つた検査等。 -/
   «第十七条の二_前項の規定により先に行つた検査等» : List «第十七条の二_先に行つた検査等»
   deriving Repr, DecidableEq
+attribute [provision "17_2/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の二の長官権限の行使».«第十七条の二_行使する長官権限»
+attribute [provision "17_2/1", term "本店の所在地を管轄する財務局長" paraphrase "所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the head office"] «銀行法施行令».«第十七条の二の長官権限の行使».«第十七条の二_本店の所在地を管轄する財務局等»
+attribute [provision "17_2/3", term "権限の相手方" paraphrase "当該本店又は当該支店等以外の支店等" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の二の長官権限の行使».«第十七条の二_権限の相手方»
+attribute [provision "17_2/4", term "金融庁長官の指定する" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の二の長官権限の行使».«第十七条の二_金融庁長官の指定するものである»
 
 /-! ## 第一項各号 -/
 
@@ -491,7 +499,7 @@ instance (x : «第十七条の二の長官権限の行使») : Decidable («第
 
 /-- 第一項本文: 銀行に係る長官権限のうち第一項各号に掲げるもの（第四項の指定するものを除く。）は、銀行の本店の
 所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
-@[provision "17_2/1", term "財務局長等への長官権限の委任" en "delegation of Commissioner's authority to bureau chiefs", defines part «銀行法».«政令による再委任»]
+@[provision "17_2/1", term "財務局長等への長官権限の委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する" en "delegation of Commissioner's authority to bureau chiefs", defines part «銀行法».«政令による再委任»]
 def «第十七条の二第一項_財務局長等に委任される» (x : «第十七条の二の長官権限の行使») : Prop :=
   «銀行» x.«第十七条の二_銀行» ∧
   «第十七条の二第一項各号に掲げる長官権限» x.«第十七条の二_銀行» x.«第十七条の二_行使する長官権限» ∧
@@ -662,10 +670,12 @@ structure «第十七条の二第五項_指定の事実» where
   /-- その旨を告示したか。 -/
   «第十七条の二第五項_その旨を告示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_2/5", term "指定に関する行為" paraphrase "これを廃止し、又は変更した" en "act concerning the designation"] «銀行法施行令».«第十七条の二第五項_指定の事実».«第十七条の二第五項_行為»
+attribute [provision "17_2/5", term "その旨を告示する" en "has given public notice to that effect"] «銀行法施行令».«第十七条の二第五項_指定の事実».«第十七条の二第五項_その旨を告示した»
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更
 したときも、同様とする。期限の定めはない。 -/
-@[provision "17_2/5", term "指定の告示" en "public notice of designation"]
+@[provision "17_2/5", term "指定の告示" paraphrase "その旨を告示する" en "public notice of designation"]
 def «第十七条の二第五項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   match y.«第十七条の二第五項_行為» with
   | .«行為なし» => none

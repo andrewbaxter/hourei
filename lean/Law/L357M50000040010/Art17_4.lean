@@ -57,6 +57,8 @@ structure «子会社化の事由» where
   株式等を取得した会社の番号。 -/
   «取得し又は株式等を所有する者の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "17_4/1", term "内閣府令で定める事由" en "event specified by Cabinet Office Order"] «銀行法施行規則».«子会社化の事由».«類型»
+attribute [provision "17_4/1/4", term "株式等を取得し、又は所有する者" paraphrase "銀行又はその子会社が株式等を所有する" en "person who acquires or owns the shares, etc."] «銀行法施行規則».«子会社化の事由».«取得し又は株式等を所有する者の番号»
 
 /-! ## 第一項 -/
 

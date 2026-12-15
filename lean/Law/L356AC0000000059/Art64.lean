@@ -50,7 +50,7 @@ inductive «業務主» where
   deriving Repr, DecidableEq
 
 /-- 第一項括弧書: 法人（法人でない団体で代表者又は管理人の定めのあるものを含む。）。 -/
-@[provision "64/1", term "法人（法人でない団体で代表者又は管理人の定めのあるものを含む。）"
+@[provision "64/1", term "法人" context "法人でない団体で代表者又は管理人の定めのあるものを含む。"
     en "juridical person (including an association without legal personality that has a representative or administrator)"]
 def «法人等» (b : «業務主») : Prop :=
   match b with
@@ -150,6 +150,10 @@ structure «違反行為» where
   /-- 違反行為がいずれの規定の違反に当たるか（第六十一条〜第六十三条の三）。 -/
   «違反した規定» : «違反した罰則規定»
   deriving Repr, DecidableEq
+attribute [provision "64/1", term "その法人又は人" en "business principal (the juridical person or individual)"] «銀行法».«違反行為».«業務主»
+attribute [provision "64/1", term "行為者の地位" paraphrase "代表者又は法人若しくは人の代理人、使用人その他の従業者" en "position of the offender (representative, agent, employee or other worker)"] «銀行法».«違反行為».«行為者の地位»
+attribute [provision "64/1", term "業務又は財産に関して行われた" paraphrase "その法人又は人の業務又は財産に関し" en "was committed in connection with the business or property of the juridical person or individual"] «銀行法».«違反行為».«業務又は財産に関し»
+attribute [provision "64/1", term "次の各号に掲げる規定" en "listed provision violated"] «銀行法».«違反行為».«違反した規定»
 
 /-- 第一項第一号: 第六十一条第四号又は第六十二条（第三号を除く。）。 -/
 @[provision "64/1/1"]
@@ -266,7 +270,7 @@ instance (x : «違反行為») : Decidable («業務主の代表者又は従業
 
 /-- 第一項柱書: 法人の代表者又は法人若しくは人の代理人、使用人その他の従業者が、
 その法人又は人の業務又は財産に関し、各号に掲げる規定の違反行為をした。 -/
-@[provision "64/1", term "両罰規定" en "dual liability provision"]
+@[provision "64/1", term "両罰規定" paraphrase "その行為者を罰するほか、その法人に対して当該各号に定める罰金刑を、その人に対して各本条の罰金刑を科する" en "dual liability provision"]
 def «業務主処罰の要件» (x : «違反行為») : Prop :=
   «業務主の代表者又は従業者等» x ∧ x.«業務又は財産に関し» ∧
   «各号に掲げる規定の違反» x.«違反した規定»
@@ -323,8 +327,7 @@ instance (x : «違反行為») : Decidable («代表者又は管理人が訴訟
 
 /-- 第二項: 法人でない団体を処罰する場合には、法人を被告人又は被疑者とする場合の
 刑事訴訟に関する法律の規定（刑事訴訟法第二十七条等。未符号化）を準用する。 -/
-@[provision "64/2", term "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定の準用"
-    en "application of criminal procedure provisions for juridical-person defendants or suspects"]
+@[provision "64/2", term "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定の準用" paraphrase "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定を準用する" en "application of criminal procedure provisions for juridical-person defendants or suspects"]
 def «刑事訴訟に関する法律の規定を準用する» (x : «違反行為») : Prop :=
   «法人でない団体を処罰する場合» x
 

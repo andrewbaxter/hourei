@@ -37,6 +37,7 @@ structure «所属外国銀行と特殊の関係の判断» where
   /-- 当該者が所属外国銀行と政令（銀行法施行令第十四条の七）で定める特殊の関係のある者に該当するか（委任事項）。 -/
   «所属外国銀行と政令で定める特殊の関係のある者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_8/1", term "特殊の関係の判断の対象となる者の番号" paraphrase "当該所属外国銀行と政令で定める特殊の関係のある者" en "number of the person whose special relationship is being determined"] «銀行法».«所属外国銀行と特殊の関係の判断».«特殊の関係の判断の対象となる者の番号»
 
 /-- 業務又は財産の状況に関する報告又は資料の提出が求められる者の別。 -/
 @[provision "52_2_8/1"]
@@ -59,6 +60,8 @@ structure «第五十二条の二の八の事実» where
   /-- 内閣総理大臣が外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めたか。 -/
   «外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_8/1", term "業務又は財産の状況が求められる者" paraphrase "その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）" en "person whose business or financial condition is requested"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_状況が求められる者»
+attribute [provision "52_2_8/1", term "業務又は財産の状況に関する報告又は資料の提出の求めである" paraphrase "業務又は財産の状況に関する報告又は資料の提出" en "is a request for reports or materials on the business or financial condition"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_求めが業務又は財産の状況に関する報告又は資料の提出である»
 
 /-! ## 第一項 -/
 
@@ -103,8 +106,7 @@ instance (x : «第五十二条の二の八の事実») : Decidable («第五十
 /-- 第一項: 内閣総理大臣は、外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めるときは、外国銀行
 代理銀行に対し、その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況
 に関する報告又は資料の提出を求めることができる。 -/
-@[provision "52_2_8/1", term "所属外国銀行に関する報告又は資料の提出の求め"
-    en "request to a foreign bank agency bank for reports or materials on its principal foreign bank"]
+@[provision "52_2_8/1", term "所属外国銀行に関する報告又は資料の提出の求め" paraphrase "報告又は資料の提出を求めることができる" en "request to a foreign bank agency bank for reports or materials on its principal foreign bank"]
 def «第五十二条の二の八_報告又は資料の提出を求めることができる» (x : «第五十二条の二の八の事実») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» x.«第五十二条の二の八_外国銀行代理業務» ∧
   «第五十二条の二の八の必要があると認める» x ∧

@@ -943,6 +943,9 @@ structure «第六十五条第五号_銀行の事案» where
   /-- 子会社とした（議決権を取得し、又は保有した）会社の番号。 -/
   «第六十五条第五号_会社の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "65/1/5", term "判断の基準日" paraphrase "子会社としたとき" en "reference date for the determination"] «銀行法».«第六十五条第五号_銀行の事案».«第六十五条第五号_基準日»
+attribute [provision "65/1", term "その行為をした銀行" en "bank that committed the act"] «銀行法».«第六十五条第五号_銀行の事案».«第六十五条第五号_銀行の番号»
+attribute [provision "65/1/5", term "子会社とした会社" paraphrase "子会社対象会社以外の会社（第十六条の四第一項に規定する国内の会社を除く。）を子会社とした" en "company made a subsidiary"] «銀行法».«第六十五条第五号_銀行の事案».«第六十五条第五号_会社の番号»
 
 /-- 第一項第五号・第七号: 銀行持株会社と会社についての一の事案（第五十二条の二十三・第五十二条の二十四）。 -/
 @[provision "65/1/5"]
@@ -958,6 +961,9 @@ structure «第六十五条第五号_銀行持株会社の事案» where
   /-- 子会社とした（議決権を取得し、又は保有した）会社の番号。 -/
   «第六十五条第五号_持株会社の会社の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "65/1/5", term "判断の基準日" paraphrase "子会社としたとき" en "reference date for the determination"] «銀行法».«第六十五条第五号_銀行持株会社の事案».«第六十五条第五号_持株会社の基準日»
+attribute [provision "65/1", term "その行為をした銀行持株会社" paraphrase "その行為をした" en "bank holding company that committed the act"] «銀行法».«第六十五条第五号_銀行持株会社の事案».«第六十五条第五号_銀行持株会社の番号»
+attribute [provision "65/1/5", term "子会社とした会社" paraphrase "子会社対象会社以外の会社（第五十二条の二十四第一項に規定する国内の会社を除く。）を子会社とした" en "company made a subsidiary"] «銀行法».«第六十五条第五号_銀行持株会社の事案».«第六十五条第五号_持株会社の会社の番号»
 
 /-- 第一項第五号: 該当し得る規定の別と、その事案。 -/
 @[provision "65/1/5"]
@@ -1034,6 +1040,8 @@ structure «第六十五条第六号_子会社化の事案» where
   /-- 子会社とした（議決権を取得し、又は保有した）会社の番号。 -/
   «第六十五条第六号_会社の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "65/1", term "その行為をした銀行" en "bank that committed the act"] «銀行法».«第六十五条第六号_子会社化の事案».«第六十五条第六号_銀行の番号»
+attribute [provision "65/1/6", term "子会社とした会社" paraphrase "子会社対象銀行等を子会社とした" en "company made a subsidiary"] «銀行法».«第六十五条第六号_子会社化の事案».«第六十五条第六号_会社の番号»
 
 /-- 第一項第六号: 該当し得る規定の別と、その事案。 -/
 @[provision "65/1/6"]
@@ -1246,6 +1254,9 @@ structure «第六十五条第八号_銀行の事案» where
   しなかつた。判断を要する事項）。 -/
   «第六十五条第八号_付した条件に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/8", term "条件を付された銀行" paraphrase "第十六条の四第三項若しくは第五項" en "bank on which the condition was imposed"] «銀行法».«第六十五条第八号_銀行の事案».«第六十五条第八号_銀行の番号»
+attribute [provision "65/1/8", term "条件に係る議決権の発行者である会社" paraphrase "付した条件" en "company that issued the voting rights subject to the condition"] «銀行法».«第六十五条第八号_銀行の事案».«第六十五条第八号_会社の番号»
+attribute [provision "65/1/8", term "付した条件に違反した" en "has violated the condition imposed"] «銀行法».«第六十五条第八号_銀行の事案».«第六十五条第八号_付した条件に違反した»
 
 /-- 第一項第八号: 銀行持株会社が第五十二条の二十四第三項又は第五項の規定により付された条件に違反した一の事案。 -/
 @[provision "65/1/8"]
@@ -1262,6 +1273,9 @@ structure «第六十五条第八号_銀行持株会社の事案» where
   しなかつた。判断を要する事項）。 -/
   «第六十五条第八号_持株会社が付した条件に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/8", term "条件を付された銀行持株会社" paraphrase "第五十二条の二十四第三項若しくは第五項" en "bank holding company on which the condition was imposed"] «銀行法».«第六十五条第八号_銀行持株会社の事案».«第六十五条第八号_銀行持株会社の番号»
+attribute [provision "65/1/8", term "条件に係る議決権の発行者である会社" paraphrase "付した条件" en "company that issued the voting rights subject to the condition"] «銀行法».«第六十五条第八号_銀行持株会社の事案».«第六十五条第八号_持株会社の会社の番号»
+attribute [provision "65/1/8", term "付した条件に違反した" en "has violated the condition imposed"] «銀行法».«第六十五条第八号_銀行持株会社の事案».«第六十五条第八号_持株会社が付した条件に違反した»
 
 /-- 第一項第八号: 違反した条件の根拠規定の別と、その事案。 -/
 @[provision "65/1/8"]
@@ -1410,6 +1424,8 @@ structure «第六十五条第十号_改善計画の提出の事実» where
   /-- 提出をしなかつたかを判断する基準日。 -/
   «第六十五条第十号_改善計画の提出の判断の基準日» : Date
   deriving Repr, DecidableEq
+attribute [provision "65/1/10", term "改善計画を提出した日" paraphrase "改善計画の提出" en "date on which the improvement plan was submitted"] «銀行法».«第六十五条第十号_改善計画の提出の事実».«第六十五条第十号_改善計画を提出した日»
+attribute [provision "65/1/10", term "改善計画の提出の判断の基準日" paraphrase "改善計画の提出をせず" en "reference date for determining non-submission of the improvement plan"] «銀行法».«第六十五条第十号_改善計画の提出の事実».«第六十五条第十号_改善計画の提出の判断の基準日»
 
 /-- 第十号後段: 命令を受けた者がこれに違反したかに関する事実。 -/
 @[provision "65/1/10"]
@@ -1417,6 +1433,7 @@ structure «第六十五条第十号_命令違反の事実» where
   /-- 当該規定による命令を受け、これに違反したか。 -/
   «第六十五条第十号_命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/10", term "命令に違反した" en "has violated the order"] «銀行法».«第六十五条第十号_命令違反の事実».«第六十五条第十号_命令に違反した»
 
 /-- 第十号: 第五十二条の十三の規定による命令に関する事実（同条の事実）。 -/
 @[provision "65/1/10"]
@@ -1633,6 +1650,7 @@ structure «第六十五条第一項第十五号の事案» where
   /-- 猶予期限日を超えて保有者であつたかを判断する基準日。 -/
   «第六十五条第十五号_判断の基準日» : Date
   deriving Repr, DecidableEq
+attribute [provision "65/1/15", term "判断の基準日" paraphrase "同項に規定する猶予期限日を超えて銀行の主要株主基準値以上の数の議決権の保有者であつた" en "reference date for the determination"] «銀行法».«第六十五条第一項第十五号の事案».«第六十五条第十五号_判断の基準日»
 
 /-- 第十五号: 第五十二条の九第二項の規定に違反して同項に規定する猶予期限日を超えて銀行の主要株主基準値以上の
 数の議決権の保有者であつたとき（措置を講ずる義務が生じ、基準日に猶予期限日が経過しており、猶予期限日までに
@@ -1656,6 +1674,8 @@ structure «第六十五条第十六号_第五十二条の九第四項の命令�
   /-- 当該命令に違反して、銀行の主要株主基準値以上の数の議決権の保有者であつたか。 -/
   «第六十五条第十六号_命令に違反して保有者であつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/16", term "第五十二条の九第四項の規定による命令の日" paraphrase "第五十二条の九第四項の規定による命令" en "date of the order under Article 52-9(4)"] «銀行法».«第六十五条第十六号_第五十二条の九第四項の命令の事実».«第六十五条第十六号_第五十二条の九第四項の命令の日»
+attribute [provision "65/1/16", term "命令に違反して銀行の主要株主基準値以上の数の議決権の保有者であつた" en "has held voting rights at or above the major shareholder threshold of a bank in violation of the order"] «銀行法».«第六十五条第十六号_第五十二条の九第四項の命令の事実».«第六十五条第十六号_命令に違反して保有者であつた»
 
 /-- 第十六号: 一の事案。構成子は本号が掲げる規定ごとの別。 -/
 @[provision "65/1/16"]
@@ -1700,6 +1720,7 @@ structure «第六十五条第一項第十六号の二の事案» where
   /-- 当該業務を実際に行つたか。 -/
   «第六十五条第十六号の二_共通業務を行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/16_2", term "業務を行つた" paraphrase "内閣府令で定める業務（同条第二項ただし書に規定する内閣府令で定める軽易な業務を除く。）を行つた" en "has carried out the business"] «銀行法».«第六十五条第一項第十六号の二の事案».«第六十五条第十六号の二_共通業務を行つた»
 
 /-- 第十六号の二: 第五十二条の二十一の二第二項の規定による内閣総理大臣の認可を受けないで同条第一項に規定する
 内閣府令で定める業務（同条第二項ただし書に規定する内閣府令で定める軽易な業務を除く。）を行つたとき。 -/
@@ -2123,6 +2144,8 @@ structure «第六十五条第一項第十九号の事案» where
   /-- 虚偽の帳簿書類を作成したか。 -/
   «第六十五条第十九号_虚偽の帳簿書類を作成した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/19", term "帳簿書類の作成若しくは保存" en "preparation or retention of books and documents"] «銀行法».«第六十五条第一項第十九号の事案».«第六十五条第十九号_帳簿書類»
+attribute [provision "65/1/19", term "虚偽の帳簿書類を作成した" en "has prepared false books and documents"] «銀行法».«第六十五条第一項第十九号の事案».«第六十五条第十九号_虚偽の帳簿書類を作成した»
 
 /-- 第一項第十九号: 当該規定による帳簿書類の作成及び保存の義務が生じている。 -/
 @[provision "65/1/19"]
@@ -2401,6 +2424,8 @@ structure «第六十五条第一項第二十号の事案» where
   /-- 当該条件に違反したか。 -/
   «第六十五条第二十号_条件に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "65/1/20", term "認可、承認又は認定" en "authorization, approval or certification to which the condition was attached"] «銀行法».«第六十五条第一項第二十号の事案».«第六十五条第二十号_条件が付された認可等»
+attribute [provision "65/1/20", term "条件に違反した" paraphrase "第五十四条第一項の規定により付した条件" en "has violated the condition"] «銀行法».«第六十五条第一項第二十号の事案».«第六十五条第二十号_条件に違反した»
 
 /-- 第一項第二十号: 条件が第五十四条第一項の規定により当該認可等に付したもの（同項の権限によるもので、その
 処分の種類が当該認可等の種類に一致する。）である。 -/
@@ -2725,10 +2750,13 @@ structure «第六十五条の事案» where
   /-- 該当するか判断される号の事案。 -/
   «第六十五条_号の事案» : «第六十五条第一項各号の事案»
   deriving Repr, DecidableEq
+attribute [provision "65/1", term "その行為をした者" paraphrase "その行為をした" en "person who committed the act"] «銀行法».«第六十五条の事案».«第六十五条_行為をした者»
+attribute [provision "65/1", term "その行為をした者における役職" paraphrase "取締役、執行役、会計参与若しくはその職務を行うべき社員、監査役、支配人若しくは清算人" en "position held in the person who committed the act"] «銀行法».«第六十五条の事案».«第六十五条_判断される者の役職»
+attribute [provision "65/1", term "該当する号の事案" paraphrase "次の各号のいずれかに該当する場合" en "case under the applicable item"] «銀行法».«第六十五条の事案».«第六十五条_号の事案»
 
 /-- 第一項: 次の各号のいずれかに該当する場合に、その行為をした者（柱書に掲げる者）の、柱書に掲げる役職にある
 者（又はその者本人）である。 -/
-@[provision "65/1", term "第六十五条の過料に処せられる者" en "person subject to a non-penal fine under Article 65"]
+@[provision "65/1", term "第六十五条の過料に処せられる者" paraphrase "百万円以下の過料に処する" en "person subject to a non-penal fine under Article 65"]
 def «第六十五条第一項に該当する» (x : «第六十五条の事案») : Prop :=
   «第六十五条第一項各号のいずれかに該当する» x.«第六十五条_号の事案» ∧
   «第六十五条_柱書に掲げる者である» x.«第六十五条_行為の時の関係者» x.«第六十五条_行為をした者» ∧

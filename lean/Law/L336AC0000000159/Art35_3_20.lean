@@ -51,12 +51,11 @@ structure «事実» where
   必要な措置を講じているか。 -/
   «購入者等からの苦情の適切かつ迅速な処理のための措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_20/1", term "個別信用購入あつせんの業務を第三者に委託している" paraphrase "その個別信用購入あつせんの業務を第三者に委託する場合" en "has outsourced its individual credit purchase intermediation business to a third party"] «割賦販売法».«第三十五条の三の二十».«事実».«個別信用購入あつせんの業務を第三者に委託している»
 
 /-- その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な
 取扱いのために必要な措置（府令が定める）を講じている。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせんの購入者等に関する情報の適正な取扱いのために必要な措置"
-    en "measures for proper handling of purchaser information (individual credit purchase intermediation)"
-    status "delegated"]
+@[provision "35_3_20/1", term "個別信用購入あつせんの購入者等に関する情報の適正な取扱いのために必要な措置" paraphrase "購入者又は役務の提供を受ける者に関する情報の適正な取扱い" en "measures for proper handling of purchaser information (individual credit purchase intermediation)" status "delegated"]
 def «情報の適正な取扱いのために必要な措置を講じている» (x : «事実») : Prop :=
   x.«購入者等に関する情報の適正な取扱いのための措置を講じている» = true
 
@@ -65,9 +64,7 @@ instance (x : «事実») : Decidable («情報の適正な取扱いのために
 
 /-- その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行のために必要な
 措置（府令が定める）を講じている。委託している場合に限り問う（`«義務を守っている»`）。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせんの委託業務の適確な遂行のために必要な措置"
-    en "measures for proper performance of outsourced individual credit purchase intermediation business"
-    status "delegated"]
+@[provision "35_3_20/1", term "個別信用購入あつせんの委託業務の適確な遂行のために必要な措置" paraphrase "第三者に委託する場合における当該業務の適確な遂行" en "measures for proper performance of outsourced individual credit purchase intermediation business" status "delegated"]
 def «委託業務の適確な遂行のために必要な措置を講じている» (x : «事実») : Prop :=
   x.«個別信用購入あつせんの委託業務の適確な遂行のための措置を講じている» = true
 
@@ -77,9 +74,7 @@ instance (x : «事実») : Decidable («委託業務の適確な遂行のため
 /-- その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を
 締結する目的に照らして適切な業務の実施のために必要な措置（府令が定める）を講じている。 -/
 @[provision "35_3_20/1",
-    term "購入者等の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施のために必要な措置"
-    en "measures for business conduct suited to the purchaser's knowledge, experience, assets and purpose"
-    status "delegated"]
+    term "購入者等の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施のために必要な措置" paraphrase "財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施" en "measures for business conduct suited to the purchaser's knowledge, experience, assets and purpose" status "delegated"]
 def «適切な業務の実施のために必要な措置を講じている» (x : «事実») : Prop :=
   x.«知識経験財産の状況及び契約締結の目的に照らして適切な業務の実施のための措置を講じている» = true
 
@@ -88,9 +83,7 @@ instance (x : «事実») : Decidable («適切な業務の実施のために必
 
 /-- その購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置（府令が定める）
 を講じている。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせんの購入者等からの苦情の適切かつ迅速な処理のために必要な措置"
-    en "measures for appropriate and prompt handling of purchaser complaints (individual credit purchase intermediation)"
-    status "delegated"]
+@[provision "35_3_20/1", term "購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置" context "個別信用購入あつせん" en "measures for appropriate and prompt handling of purchaser complaints (individual credit purchase intermediation)" status "delegated"]
 def «苦情の適切かつ迅速な処理のために必要な措置を講じている» (x : «事実») : Prop :=
   x.«購入者等からの苦情の適切かつ迅速な処理のための措置を講じている» = true
 
@@ -103,8 +96,7 @@ instance (x : «事実») : Decidable («苦情の適切かつ迅速な処理の
 遂行、その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を
 締結する目的に照らして適切な業務の実施並びにその購入者又は役務の提供を受ける者からの苦情の適切かつ
 迅速な処理のために必要な措置を講じなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせん業者の業務の運営に関する措置"
-    en "business operation measures of individual credit purchase intermediaries"]
+@[provision "35_3_20/1", term "個別信用購入あつせん業者の業務の運営に関する措置" paraphrase "必要な措置を講じなければならない" en "business operation measures of individual credit purchase intermediaries"]
 def «義務» (x : «事実») : Option Deadline :=
   if «個別信用購入あつせん業者» x.«業者» then some .continuing else none
 

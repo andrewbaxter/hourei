@@ -42,13 +42,14 @@ inductive «第四条の五_放送設備の事業者の別» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 広告等の放送をさせる放送設備の事業者に関する事実。 -/
-@[provision "4_5/2"]
+@[provision "4_5/2", party]
 structure «第四条の五_放送設備の事業者» where
   /-- 放送法第二条第二十三号に規定する基幹放送事業者であるか（同法は未符号化）。 -/
   «第四条の五_放送法第二条第二十三号に規定する基幹放送事業者である» : Bool
   /-- 日本放送協会又は放送大学学園であるかの別。 -/
   «第四条の五_日本放送協会又は放送大学学園の別» : «第四条の五_放送設備の事業者の別»
   deriving Repr, DecidableEq
+attribute [provision "4_5/2", term "日本放送協会又は放送大学学園の別" paraphrase "日本放送協会及び放送大学学園" en "whether Japan Broadcasting Corporation or The Open University of Japan"] «銀行法施行令».«第四条の五_放送設備の事業者».«第四条の五_日本放送協会又は放送大学学園の別»
 
 /-- 第二項: 広告等をする方法。 -/
 @[provision "4_5/2"]
@@ -86,6 +87,12 @@ structure «第四条の五の広告の事実» where
   /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項を表示したか（委任事項）。 -/
   «第四条の五_第二項第二号の内閣府令で定める事項を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4_5/2", term "広告等の方法" paraphrase "放送設備により放送をさせる方法" en "method of advertising, etc."] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_広告等の方法»
+attribute [provision "4_5/1/1", term "顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で定めるものを表示した" paraphrase "顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で定めるもの" en "has indicated the matters concerning fees, remuneration and other consideration payable by the customer specified by Cabinet Office Ordinance"] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_内閣府令で定める対価に関する事項を表示した»
+attribute [provision "4_5/1/2", term "指標に係る変動を直接の原因として損失が生ずることとなるおそれがある" en "involves a risk of loss arising directly from fluctuations in an indicator"] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_指標に係る変動を直接の原因として損失が生ずることとなるおそれがある»
+attribute [provision "4_5/1/2/1", term "当該指標を表示した" paraphrase "当該指標" en "has indicated the indicator"] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_当該指標を表示した»
+attribute [provision "4_5/1/2/2", term "損失が生ずるおそれがある旨を表示した" paraphrase "当該指標に係る変動により損失が生ずるおそれがある旨" en "has indicated that there is a risk of loss due to fluctuations in the indicator"] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_損失が生ずるおそれがある旨を表示した»
+attribute [provision "4_5/1/2/2", term "損失が生ずるおそれがある理由を表示した" paraphrase "損失が生ずるおそれがある旨及びその理由" en "has indicated the reason why there is a risk of loss"] «銀行法施行令».«第四条の五の広告の事実».«第四条の五_損失が生ずるおそれがある理由を表示した»
 
 /-! ## 第一項 -/
 
@@ -99,8 +106,7 @@ instance (x : «第四条の五の広告の事実») : Decidable («第四条の
 
 /-- 第一項第一号: 特定預金等契約に関して顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で
 定めるもの（委任事項）を表示した。 -/
-@[provision "4_5/1/1", term "特定預金等契約に関して顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "4_5/1/1", term "顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で定めるもの" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance" status "delegated"]
 def «第四条の五第一項第一号の事項を表示した» (x : «第四条の五の広告の事実») : Prop :=
   «第四条の五_特定預金等契約の広告等» x ∧
   x.«第四条の五_内閣府令で定める対価に関する事項を表示した» = true
@@ -145,8 +151,7 @@ instance (x : «第四条の五の広告の事実») : Decidable («第四条の
   unfold «第四条の五第一項第二号の事項を表示した»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "4_5/1/3", term "第四条の五第一項第一号及び第二号に掲げる事項に準ずるものとして内閣府令で定める事項"
-    en "matters equivalent to those in items 1 and 2 specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "4_5/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項" en "matters equivalent to those in items 1 and 2 specified by Cabinet Office Ordinance" status "delegated"]
 def «第四条の五第一項第三号の事項を表示した» (x : «第四条の五の広告の事実») : Prop :=
   x.«第四条の五_第一項第三号の内閣府令で定める事項を表示した» = true
 
@@ -198,9 +203,7 @@ instance (m : «第四条の五_広告等の方法») :
 
 /-- 第二項: その他これ（基幹放送事業者の放送設備により放送をさせる方法）に準ずるものとして内閣府令で定める方法
 （委任事項）。 -/
-@[provision "4_5/2", term "基幹放送事業者の放送設備により放送をさせる方法に準ずるものとして内閣府令で定める方法"
-    en "method equivalent to broadcasting through a basic broadcaster's facilities specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "4_5/2", term "これに準ずるものとして内閣府令で定める方法" en "method equivalent to broadcasting through a basic broadcaster's facilities specified by Cabinet Office Ordinance" status "delegated"]
 def «第四条の五_放送に準ずるものとして内閣府令で定める方法» (x : «第四条の五の広告の事実») : Prop :=
   x.«第四条の五_放送に準ずるものとして内閣府令で定める方法による» = true
 
@@ -230,8 +233,7 @@ instance (x : «第四条の五の広告の事実») : Decidable («第四条の
   unfold «第四条の五第二項第一号の事項を表示した»; infer_instance
 
 /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "4_5/2/2", term "第四条の五第二項第一号に掲げる事項に準ずるものとして内閣府令で定める事項"
-    en "matters equivalent to those in paragraph 2 item 1 specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "4_5/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項" en "matters equivalent to those in paragraph 2 item 1 specified by Cabinet Office Ordinance" status "delegated"]
 def «第四条の五第二項第二号の事項を表示した» (x : «第四条の五の広告の事実») : Prop :=
   x.«第四条の五_第二項第二号の内閣府令で定める事項を表示した» = true
 
@@ -250,8 +252,7 @@ instance (x : «第四条の五の広告の事実») : Decidable («第四条の
 
 /-- 第一項・第二項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるものを表示した。第二項の方法による
 広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に掲げるもの。 -/
-@[provision "4_5/1", term "特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment concerning specified deposit contracts (Cabinet Order)", defines «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»]
+@[provision "4_5/1", term "政令で定めるもの" context "準用金融商品取引法第三十七条第一項第三号" en "important matters affecting customers' judgment concerning specified deposit contracts (Cabinet Order)", defines «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»]
 def «第四条の五の政令で定めるものを表示した» (x : «第四条の五の広告の事実») : Prop :=
   if «第四条の五第二項の方法によりする場合» x then «第四条の五第二項の事項を表示した» x
   else «第四条の五第一項の事項を表示した» x

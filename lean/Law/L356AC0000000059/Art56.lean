@@ -111,6 +111,9 @@ structure «第五十六条の事実» where
   /-- 内閣総理大臣がその旨を官報で告示したか。 -/
   «第五十六条_その旨を官報で告示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "56/1", term "告示の契機となる処分又は事由" paraphrase "次に掲げる場合" en "disposition or event giving rise to the public notice"] «銀行法».«第五十六条の事実».«第五十六条_告示の契機となる処分又は事由»
+attribute [provision "56/1/9", term "判断の日" paraphrase "認可が効力を失つたとき" en "date of determination"] «銀行法».«第五十六条の事実».«第五十六条_判断の日»
+attribute [provision "56/1", term "その旨を官報で告示した" paraphrase "その旨を官報で告示するものとする" en "public notice of it has been given in the Official Gazette"] «銀行法».«第五十六条の事実».«第五十六条_その旨を官報で告示した»
 
 /-! ## 第一項各号 -/
 
@@ -453,7 +456,7 @@ instance (x : «第五十六条の事実») : Decidable («第五十六条第一
 
 /-- 第一項: 次に掲げる場合には、内閣総理大臣は、その旨を官報で告示するものとする。期限の定めがないので
 `.continuing` とする。 -/
-@[provision "56/1", term "内閣総理大臣の告示" en "public notice by the Prime Minister"]
+@[provision "56/1", term "内閣総理大臣の告示" paraphrase "その旨を官報で告示するものとする" en "public notice by the Prime Minister"]
 def «第五十六条第一項_告示義務» (x : «第五十六条の事実») : Option Deadline :=
   if «第五十六条第一項_告示すべき場合» x then some .continuing else none
 

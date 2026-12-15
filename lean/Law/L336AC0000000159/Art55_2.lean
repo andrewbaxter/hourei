@@ -111,8 +111,7 @@ namespace «第五十五条の二»
 
 /-- 第一項: 指定信用情報機関の取締役、執行役、会計参与若しくはその職務を行うべき社員、監査役、理事、監事、代表者、
 管理人、業務を執行する社員若しくは清算人。 -/
-@[provision "55_2/1", term "指定信用情報機関の取締役等（第五十五条の二）"
-    en "director etc. of a designated credit information agency (Article 55-2)"]
+@[provision "55_2/1", term "指定信用情報機関の取締役等" context "第五十五条の二" paraphrase "指定信用情報機関の取締役、執行役、会計参与若しくはその職務を行うべき社員、監査役、理事、監事、代表者、管理人、業務を執行する社員若しくは清算人" en "director or other officer of a designated credit information agency"]
 def «指定信用情報機関の取締役等» (k : «指定信用情報機関の行為者の地位») : Prop :=
   k ≠ .«その他の者»
 
@@ -189,8 +188,7 @@ instance (x : «第三十五条の十九».«社員名簿の縦覧の事実») :
 
 /-- 第一項: 次の各号のいずれかに該当する場合において、その行為をした指定信用情報機関の取締役等又は認定割賦販売
 協会の役員若しくは代表者であつた者である（事案 a がその号に該当し、行為をした者がその地位にあつた。）。 -/
-@[provision "55_2/1", term "第五十五条の二の過料に該当する者"
-    en "person subject to a non-penal fine under Article 55-2"]
+@[provision "55_2/1", term "次の各号のいずれかに該当する場合" context "第五十五条の二" en "case falling under any of the items of Article 55-2"]
 def «第一項に該当する» (a : «第五十五条の二の事案») : Prop :=
   match a with
   | .«第一号» d x s =>

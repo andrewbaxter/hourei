@@ -88,6 +88,9 @@ structure «第十三条の六の三_有価証券の事実» where
   /-- 第三号: 金融商品取引法施行令第十五条の十七第一項第二号及び同条第三項に規定する有価証券であるか。 -/
   «第十三条の六の三_金融商品取引法施行令第十五条の十七第一項第二号及び第三項の有価証券である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_3/2/1", term "金融商品取引法第二条第一項の号の区分" paraphrase "金融商品取引法第二条第一項第四号、第五号及び第八号に掲げる有価証券" en "item of Article 2(1) of the Financial Instruments and Exchange Act that the security falls under"] «銀行法施行規則».«第十三条の六の三_有価証券の事実».«第十三条の六の三_有価証券の区分»
+attribute [provision "13_6_3/2/1", term "短期社債等の別" paraphrase "法第十条第三項第一号に掲げる短期社債" en "type of short-term bonds etc."] «銀行法施行規則».«第十三条の六の三_有価証券の事実».«第十三条の六の三_短期社債等の別»
+attribute [provision "13_6_3/2/1", term "政府が元本の償還及び利息の支払について保証している" en "is guaranteed by the government as to repayment of principal and payment of interest"] «銀行法施行規則».«第十三条の六の三_有価証券の事実».«第十三条の六の三_政府が元本の償還及び利息の支払について保証している»
 
 /-- 第二項第四号: 取得又は譲渡の対象である金銭債権の別。 -/
 @[provision "13_6_3/2/4"]
@@ -194,6 +197,9 @@ structure «第十三条の六の三の取引» where
   /-- 当該取引に係る業務（法第十一条の業務として見たもの。法第十条の業務としての類型を含む。）。 -/
   «第十三条の六の三_取引に係る業務» : «第十一条の業務»
   deriving Repr, DecidableEq
+attribute [provision "13_6_3/2", term "取引の類型" paraphrase "次に掲げる取引" en "type of transaction"] «銀行法施行規則».«第十三条の六の三の取引».«第十三条の六の三_取引の類型»
+attribute [provision "13_6_3/2", term "取引の目的" paraphrase "利益を得る目的又は当該目的で行う取引により生じ得る損失を減少させる目的" en "purpose of the transaction"] «銀行法施行規則».«第十三条の六の三の取引».«第十三条の六の三_取引の目的»
+attribute [provision "13_6_3/2", term "自己の計算において行う" en "is carried out for its own account"] «銀行法施行規則».«第十三条の六の三の取引».«第十三条の六の三_自己の計算において行う»
 
 /-- 第五項各号: 期末未決済の取引の利益相当額又は損失相当額の計算に用いた額。 -/
 @[provision "13_6_3/5"]
@@ -221,6 +227,7 @@ structure «第十三条の六の三_未決済の取引» where
   /-- 利益相当額又は損失相当額の計算に用いた額。 -/
   «第十三条の六の三_計算に用いた額» : «第十三条の六の三_計算に用いた額»
   deriving Repr, DecidableEq
+attribute [provision "13_6_3/5", term "計算に用いた額" paraphrase "利益相当額又は損失相当額の計算" en "amount used in calculating the profit or loss equivalent"] «銀行法施行規則».«第十三条の六の三_未決済の取引».«第十三条の六の三_計算に用いた額»
 
 /-- 第一項・第三項・第五項: 一の銀行の特定取引勘定に関する事実。 -/
 @[provision "13_6_3/1"]
@@ -245,6 +252,12 @@ structure «第十三条の六の三の銀行の事実» where
   /-- 第五項: その会計を適正に処理するために必要な措置を講じているか（判断を要する。）。 -/
   «第十三条の六の三_会計を適正に処理するために必要な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_3/1/1", term "前の期末から直近の期末までの間における商品有価証券勘定及び売付商品債券勘定の合計額" en "totals of the trading securities account and the sold trading bonds account between the preceding period-end and the latest period-end"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_前の期末から直近の期末までの間の合計額»
+attribute [provision "13_6_3/1/1", term "直近の期末の前の期末の総資産" en "total assets as of the period-end preceding the latest period-end"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_直近の期末の前の期末の総資産»
+attribute [provision "13_6_3/1/2", term "直近の期末における商品有価証券勘定及び売付商品債券勘定の合計額" en "total of the trading securities account and the sold trading bonds account as of the latest period-end"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_直近の期末の合計額»
+attribute [provision "13_6_3/1/2", term "直近の期末の総資産" paraphrase "当該期末の総資産" en "total assets as of the latest period-end"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_直近の期末の総資産»
+attribute [provision "13_6_3/3", term "特定取引勘定を設けた" en "has established a trading account"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_特定取引勘定を設けている»
+attribute [provision "13_6_3/5", term "会計を適正に処理するために必要な措置を講じている" paraphrase "その会計を適正に処理するために必要な措置" en "has taken the measures necessary for properly processing its accounts"] «銀行法施行規則».«第十三条の六の三の銀行の事実».«第十三条の六の三_会計を適正に処理するために必要な措置を講じている»
 
 /-- 第三項・第四項: 特定取引勘定設置銀行がする一の行為。 -/
 @[provision "13_6_3/3"]
@@ -637,8 +650,7 @@ instance (t : «第十三条の六の三の取引») : Decidable («第十三条
 
 /-- 第二項第十七号: 前各号に掲げる取引のほか、当該取引又は市場デリバティブ取引及び外国市場デリバティブ取引
 （有価証券関連デリバティブ取引に該当するものを除く。）に類似し、又は密接に関連する取引（判断を要する。）。 -/
-@[provision "13_6_3/2/17", term "特定取引に類似し、又は密接に関連する取引"
-    en "transactions similar or closely related to specified transactions" status "open"]
+@[provision "13_6_3/2/17", term "類似し、又は密接に関連する取引" en "transactions similar or closely related to specified transactions" status "open"]
 def «第十三条の六の三第二項第十七号» (t : «第十三条の六の三の取引») : Prop :=
   match t.«第十三条の六の三_取引の類型» with
   | .«その他の取引» k => k ≠ .«類似せず密接に関連もしない»
@@ -721,7 +733,7 @@ instance (x : «第十三条の六の三の銀行の事実») : Decidable («第
 /-- 第一項: 銀行は、特定取引を行う場合であつて、次に掲げる要件の全てに該当するときは、特定取引及び特定取引の対象と
 なる財産をその他の取引及び財産と区分して経理するため、特別の勘定（特定取引勘定）を設けなければならない（期限の
 定めのない継続的な義務）。 -/
-@[provision "13_6_3/1", term "特定取引勘定の設置" en "establishment of the trading account"]
+@[provision "13_6_3/1", term "特定取引勘定を設けなければならない" paraphrase "特別の勘定（以下「特定取引勘定」という。）を設けなければならない" en "duty to establish a trading account"]
 def «第十三条の六の三第一項_特定取引勘定設置義務» (x : «第十三条の六の三の銀行の事実») : Option Deadline :=
   if «第十三条の六の三第一項_特定取引を行う銀行» x ∧ «第十三条の六の三第一項第一号» x ∧
       «第十三条の六の三第一項第二号» x then some .continuing
@@ -739,7 +751,7 @@ instance (x : «第十三条の六の三の銀行の事実») :
 
 /-- 第一項後段: 当該要件のいずれかに該当しない銀行又は当該要件のいずれにも該当しない銀行が特定取引勘定を設ける
 ことを妨げない（銀行は、要件に該当しなくても特定取引勘定を設けることができる。）。 -/
-@[provision "13_6_3/1", term "特定取引勘定の任意の設置" en "voluntary establishment of the trading account"]
+@[provision "13_6_3/1", term "特定取引勘定を設けることを妨げない" en "voluntary establishment of the trading account"]
 def «第十三条の六の三第一項後段_特定取引勘定を設けることを妨げない» (x : «第十三条の六の三の銀行の事実») : Prop :=
   «銀行» x.«第十三条の六の三_銀行»
 
@@ -793,7 +805,7 @@ instance (a : «第十三条の六の三_勘定に係る行為») : Decidable (�
 
 /-- 第三項: 特定取引勘定設置銀行は、次に掲げる行為（第四項の取引を含む。）をしてはならない。ただし、第三十五条第七項
 第一号ホに掲げる書面に記載された事項の範囲内で行う場合は、この限りでない。行為 a はこの禁止に違反する。 -/
-@[provision "13_6_3/3", term "特定取引勘定に係る振替の禁止" en "prohibition of transfers to or from the trading account"]
+@[provision "13_6_3/3", term "次に掲げる行為をしてはならない" en "prohibition of transfers to or from the trading account"]
 def «第十三条の六の三第三項_禁止される行為をした» (x : «第十三条の六の三の銀行の事実») (a : «第十三条の六の三_勘定に係る行為»)
     (h : «第十三条の六の三_第三十五条第七項第一号ホの書面の事実») : Prop :=
   «第十三条の六の三_特定取引勘定設置銀行» x ∧
@@ -884,8 +896,7 @@ def «第十三条の六の三第五項_区分に応じ定める額» (t : «第
 /-- 第五項: 特定取引勘定設置銀行は、特定取引のうち事業年度終了の時において決済されていないものに係る利益相当額又は
 損失相当額の計算については、各号に掲げる取引の区分に応じ当該各号に定める額とする等、その会計を適正に処理する
 ために必要な措置を講じなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "13_6_3/5", term "特定取引の会計を適正に処理するために必要な措置"
-    en "measures for proper accounting of specified transactions"]
+@[provision "13_6_3/5", term "その会計を適正に処理するために必要な措置を講じなければならない" en "measures for proper accounting of specified transactions"]
 def «第十三条の六の三第五項_措置義務» (x : «第十三条の六の三の銀行の事実») : Option Deadline :=
   if «第十三条の六の三_特定取引勘定設置銀行» x then some .continuing else none
 

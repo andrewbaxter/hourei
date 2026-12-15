@@ -49,6 +49,7 @@ structure «第三十四条の四の国籍に関する事実» where
   /-- 日本の国籍を有しないか（個人である場合に限つて問う。）。 -/
   «第三十四条の四_日本の国籍を有しない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_4/2/2", term "日本の国籍を有しない" paraphrase "外国人" en "does not have Japanese nationality"] «銀行法施行規則».«第三十四条の四の国籍に関する事実».«第三十四条の四_日本の国籍を有しない»
 
 /-- 第二項第二号・第三号: 国籍に関する事実を国籍法の国籍に関する事実として読む。 -/
 @[provision "34_4/2/2"]
@@ -82,6 +83,8 @@ structure «第三十四条の四の変更報告書に関する事実» where
   /-- 第一項: 変更報告書を提出した先。 -/
   «第三十四条の四の変更報告書の提出先» : «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_4/2/1", term "議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日" en "date of becoming aware that the voting rights holding ratio increased or decreased by one percent or more"] «銀行法施行規則».«第三十四条の四の変更報告書に関する事実».«議決権保有割合が百分の一以上増加し又は減少したことを知つた日»
+attribute [provision "34_4/1", term "変更報告書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "recipient of the change report"] «銀行法施行規則».«第三十四条の四の変更報告書に関する事実».«第三十四条の四の変更報告書の提出先»
 
 /-! ## 第二項 内閣府令で定める場合及び内閣府令で定める日 -/
 
@@ -286,8 +289,7 @@ instance (f : «提出した変更報告書») :
 
 /-- 第一項: 法第五十二条の三第一項の規定により変更報告書を提出すべき者は、別紙様式第十号の二の三により当該
 変更報告書を作成し、金融庁長官等に提出しなければならない（期限は同条第一項（本条第二項）及び第三項による。）。 -/
-@[provision "34_4/1", term "変更報告書の金融庁長官等への提出"
-    en "submission of the change report to the Commissioner of the FSA, etc."]
+@[provision "34_4/1", term "変更報告書の提出" paraphrase "当該変更報告書を作成し、金融庁長官等に提出しなければならない" en "submission of the change report to the Commissioner of the FSA, etc."]
 def «第三十四条の四第一項の変更報告書の提出義務» (y : «第三十四条の四の変更報告書に関する事実») :
     Option Deadline :=
   «変更報告書の提出義務» («第三十四条の四を適用した変更の事実» y)

@@ -44,6 +44,7 @@ structure «事実» where
   /-- 届出の書面に添附した書類（措置とその書類の組）。 -/
   «添附した書類» : List («第十八条の三».«前受金保全措置» × «書類»)
   deriving Repr, DecidableEq
+attribute [provision "18_4/1", term "書面で届け出た" paraphrase "書面で、経済産業大臣に届け出なければならない" en "has made the notification in writing"] «割賦販売法».«第十八条の四».«事実».«書面で届け出た»
 
 /-! ## 第一項 -/
 
@@ -58,7 +59,7 @@ instance («日» : Date) (x : «事実») : Decidable («第一項_前受金保
 
 /-- 第一項: 前受金保全措置を講じた許可割賦販売業者は、基準日ごとに、当該基準日に係る基準額についての前受金
 保全措置につき、書面で、経済産業大臣に届け出なければならない（期限の定めはない。）。 -/
-@[provision "18_4/1", term "前受金保全措置の届出" en "notification of measures to secure advance payments"]
+@[provision "18_4/1", term "前受金保全措置の届出" paraphrase "書面で、経済産業大臣に届け出なければならない" en "notification of measures to secure advance payments"]
 def «第一項の義務» («日» : Date) (x : «事実») : Option Deadline :=
   if «第一項_前受金保全措置を講じた許可割賦販売業者» «日» x then some .continuing else none
 
@@ -93,8 +94,7 @@ def «添附すべき書類» (m : «第十八条の三».«前受金保全措�
 前受金保全措置が、前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、供託委託契約の
 締結であるときは当該契約書の写しをそれぞれ同項の書面に添附しなければならない（新たな措置 m ごと。届出と
 ともに）。 -/
-@[provision "18_4/2", term "前受金保全措置の届出の添附書類"
-    en "documents attached to the notification of measures to secure advance payments"]
+@[provision "18_4/2", term "前受金保全措置の届出の添附書類" paraphrase "同項の書面に添附しなければならない" en "documents attached to the notification of measures to secure advance payments"]
 def «第二項の義務» («日» : Date) (x : «事実») (m : «第十八条の三».«前受金保全措置») : Option Deadline :=
   if («第一項の義務» «日» x).isSome ∧ m ∈ x.«基準日における状況».«前受金保全措置» ∧
       «新たな前受金保全措置» x m then

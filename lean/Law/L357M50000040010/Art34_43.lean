@@ -84,6 +84,13 @@ structure «第三十四条の四十三の銀行代理行為» where
   /-- 第四号: 顧客の取引の相手方となる所属銀行の商号又は名称を顧客に明らかにしたか。 -/
   «第三十四条の四十三_取引の相手方となる所属銀行の商号又は名称を明らかにした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_43/1/1", term "銀行代理行為に関して顧客から金銭その他の財産の交付を受ける" en "receives money or other property from the customer in connection with the bank agency act"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_銀行代理行為に関して顧客から金銭その他の財産の交付を受ける»
+attribute [provision "34_43/1/1", term "当該交付を受けることについての所属銀行からの権限の付与がある旨を明らかにした" paraphrase "当該交付を受けることについての所属銀行からの権限の付与がある旨" en "has disclosed that it has been granted authority by the principal bank to receive it"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_財産の交付を受けることについての所属銀行からの権限の付与がある旨を明らかにした»
+attribute [provision "34_43/1/2", term "顧客が締結しようとする銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属銀行に支払うべき手数料が異なる" en "the fee payable by the customer under the contract differs from the fee payable to another principal bank for a similar contract"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_顧客が支払うべき手数料と同種の契約につき他の所属銀行に支払うべき手数料が異なる»
+attribute [provision "34_43/1/2", term "手数料が異なる旨を明らかにした" paraphrase "異なるときは、その旨" en "has disclosed that the fees differ"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_所属銀行間で手数料が異なる旨を明らかにした»
+attribute [provision "34_43/1/3", term "顧客が締結しようとする銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属銀行のために行つている" en "acts as agent or intermediary for similar contracts on behalf of another principal bank"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_同種の契約の締結の代理又は媒介を他の所属銀行のために行つている»
+attribute [provision "34_43/1/3", term "他の所属銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした" paraphrase "他の所属銀行のために行つているときは、その旨" en "has disclosed that it acts as agent or intermediary for similar contracts on behalf of another principal bank"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_他の所属銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
+attribute [provision "34_43/1/4", term "顧客の取引の相手方となる所属銀行の商号又は名称を明らかにした" paraphrase "顧客の取引の相手方となる所属銀行の商号又は名称" en "has disclosed the trade name or name of the principal bank that is the customer's counterparty"] «銀行法施行規則».«第三十四条の四十三の銀行代理行為».«第三十四条の四十三_取引の相手方となる所属銀行の商号又は名称を明らかにした»
 
 /-! ## 第二項 所属銀行に含まれるもの -/
 
@@ -114,14 +121,14 @@ def «第三十四条の四十三_所属信用協同組合の数» (s : «第三
 
 -- PLACEHOLDER 322AC0000000132:92_2/3 «第三十四条の四十三_農業協同組合法の所属組合の数»
 /-- 第二項: 農業協同組合法第九十二条の二第三項に規定する所属組合の数（同法は未符号化であり入力とする。）。 -/
-@[provision "34_43/2", term "所属組合（農業協同組合法）" en "principal cooperative (Agricultural Cooperatives Act)"]
+@[provision "34_43/2", term "所属組合" context "農業協同組合法" en "principal cooperative (Agricultural Cooperatives Act)"]
 def «第三十四条の四十三_農業協同組合法の所属組合の数» (s : «第三十四条の四十三_第二項の所属金融機関の事実») :
     Nat :=
   s.«第三十四条の四十三_農業協同組合法の所属組合の数»
 
 -- PLACEHOLDER 323AC0000000242:106/3 «第三十四条の四十三_水産業協同組合法の所属組合の数»
 /-- 第二項: 水産業協同組合法第百六条第三項に規定する所属組合の数（同法は未符号化であり入力とする。）。 -/
-@[provision "34_43/2", term "所属組合（水産業協同組合法）" en "principal cooperative (Fisheries Cooperatives Act)"]
+@[provision "34_43/2", term "所属組合" context "水産業協同組合法" en "principal cooperative (Fisheries Cooperatives Act)"]
 def «第三十四条の四十三_水産業協同組合法の所属組合の数» (s : «第三十四条の四十三_第二項の所属金融機関の事実») :
     Nat :=
   s.«第三十四条の四十三_水産業協同組合法の所属組合の数»
@@ -141,8 +148,7 @@ instance (s : «第三十四条の四十三_第二項の所属金融機関の事
 /-- 第二項: 農林中央金庫及び特定農水産業協同組合等による信用事業の再編及び強化に関する法律第四十二条第三項の
 認可に係る業務の代理を行う農業協同組合である場合の、同項の認可を受けた農林中央金庫又は同法第二条第一項第二号に
 規定する信用農業協同組合連合会の数（同法は未符号化であり入力とする。）。 -/
-@[provision "34_43/2", term "再編強化法第四十二条第三項の認可を受けた農林中央金庫又は信用農業協同組合連合会"
-    en "Norinchukin Bank or credit federation authorized under Art. 42(3) of the Act on Reorganization and Strengthening of Credit Business"]
+@[provision "34_43/2", term "同項の認可を受けた農林中央金庫又は同法第二条第一項第二号に規定する信用農業協同組合連合会" en "Norinchukin Bank or credit federation authorized under Art. 42(3) of the Act on Reorganization and Strengthening of Credit Business"]
 def «第三十四条の四十三_再編強化法第四十二条第三項の認可を受けた者の数»
     (s : «第三十四条の四十三_第二項の所属金融機関の事実») : Nat :=
   s.«第三十四条の四十三_再編強化法第四十二条第三項の認可を受けた農林中央金庫又は信用農業協同組合連合会の数»
@@ -273,8 +279,7 @@ instance (w : «関係者») (x : «第三十四条の四十三の銀行代理�
 
 /-- 第一項: 法第五十二条の四十四第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。各号の事項の
 うち要件に該当するもののすべてを顧客に明らかにした。 -/
-@[provision "34_43/1", term "法第五十二条の四十四第一項第三号の内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) of the Act", defines «銀行法».«第五十二条の四十四第一項第三号の事項を明らかにした»]
+@[provision "34_43/1", term "法第五十二条の四十四第一項第三号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) of the Act", defines «銀行法».«第五十二条の四十四第一項第三号の事項を明らかにした»]
 def «第三十四条の四十三の明示事項をすべて明らかにした» (w : «関係者») (x : «第三十四条の四十三の銀行代理行為») :
     Prop :=
   «第三十四条の四十三第一号の事項を明らかにした» w x ∧

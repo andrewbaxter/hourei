@@ -63,6 +63,9 @@ structure «第五十二条の六十一の二十六の定款の定め» where
   /-- 停止又は制限の対象となる会員の権利を定款で定めているか。 -/
   «第五十二条の六十一の二十六_停止又は制限の対象となる会員の権利を定款で定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_26/1", term "定款の定めの対象とする違反" paraphrase "この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二条の六十一の二十第三号の規則に違反した会員" en "violation covered by the articles provision"] «銀行法».«第五十二条の六十一の二十六の定款の定め».«第五十二条の六十一の二十六_定めの対象とする違反»
+attribute [provision "52_61_26/1", term "定款の定めに掲げる措置" paraphrase "定款で定める会員の権利の停止若しくは制限を命じ、又は除名する" en "measure set out in the articles provision"] «銀行法».«第五十二条の六十一の二十六の定款の定め».«第五十二条の六十一の二十六_定めに掲げる措置»
+attribute [provision "52_61_26/1", term "停止又は制限の対象となる会員の権利を定款で定めている" paraphrase "定款で定める会員の権利" en "has specified in its articles the members' rights subject to suspension or restriction"] «銀行法».«第五十二条の六十一の二十六の定款の定め».«第五十二条の六十一の二十六_停止又は制限の対象となる会員の権利を定款で定めている»
 
 /-- 第五十二条の六十一の二十六の判断に必要な事実: 協会（認定の申請者と第二号の定款の定め）と、その定款。 -/
 @[provision "52_61_26/1"]
@@ -131,8 +134,7 @@ instance (t : «第五十二条の六十一の二十六の定款の定め») :
 /-- 第五十二条の六十一の二十六: 定款において、この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は
 第五十二条の六十一の二十第三号の規則に違反した会員に対し、定款で定める会員の権利の停止若しくは制限を命じ、又は
 除名する旨を定めている（義務の内容。主体の地位を問わない。）。 -/
-@[provision "52_61_26/1", term "違反した会員に対する権利の停止若しくは制限又は除名の定款の定め（認定電子決済等代行事業者協会）"
-    en "articles provision on suspension, restriction or expulsion of violating members (intermediary association)"]
+@[provision "52_61_26/1", term "違反した会員に対し、定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨" context "認定電子決済等代行事業者協会" en "articles provision on suspension, restriction or expulsion of violating members (intermediary association)"]
 def «第五十二条の六十一の二十六_違反した会員に対する措置を定めている»
     (t : «第五十二条の六十一の二十六の定款の定め») : Prop :=
   «第五十二条の六十一の二十六_定めが全ての違反を対象とする» t ∧
@@ -145,8 +147,7 @@ instance (t : «第五十二条の六十一の二十六の定款の定め») :
 /-- 第五十二条の六十一の二十六: 認定電子決済等代行事業者協会は、その定款において、違反した会員に対し、定款で
 定める会員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない。期限の定めがないので、協会で
 ある間の継続的な義務とする。 -/
-@[provision "52_61_26/1", term "認定電子決済等代行事業者協会の定款の必要的記載事項"
-    en "mandatory provisions of the articles of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_26/1", term "定款の必要的記載事項" context "認定電子決済等代行事業者協会" paraphrase "定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない" en "mandatory provisions of the articles of a certified association of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十六_定款に定める義務» (x : «第五十二条の六十一の二十六の事実») : Option Deadline :=
   if «認定電子決済等代行事業者協会» x.«第五十二条の六十一の二十六_協会».«申請者» then some .continuing
   else none

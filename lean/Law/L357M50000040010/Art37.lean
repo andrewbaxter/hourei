@@ -74,6 +74,8 @@ structure «第三十七条_所在地の管轄» where
   /-- 所在地が財務事務所等の管轄区域内にあるか。 -/
   «第三十七条_財務事務所等の管轄区域» : «第三十七条_財務事務所等の管轄»
   deriving Repr, DecidableEq
+attribute [provision "37/1", term "所在地を管轄する財務局長" en "regional finance bureau director having jurisdiction over the location"] «銀行法施行規則».«第三十七条_所在地の管轄».«第三十七条_所在地を管轄する財務局等»
+attribute [provision "37/3", term "財務事務所等の管轄区域内にある" en "is located within the jurisdictional district of a local finance office etc."] «銀行法施行規則».«第三十七条_所在地の管轄».«第三十七条_財務事務所等の管轄区域»
 
 /-- 申請書等を経由する者の別。 -/
 @[provision "37/1"]
@@ -150,6 +152,7 @@ structure «第三十七条第三項_指定の事実» where
   /-- 金融庁長官が、当該外国銀行支店を指定しているか。 -/
   «第三十七条第三項_金融庁長官が指定している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "37/3", term "金融庁長官が指定している" paraphrase "金融庁長官の指定する外国銀行支店" en "has been designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十七条第三項_指定の事実».«第三十七条第三項_金融庁長官が指定している»
 
 /-- 第四項ただし書: 当該銀行に係る金融庁長官の別の定めの事実。 -/
 @[provision "37/4"]
@@ -228,11 +231,16 @@ structure «第三十七条の提出» where
   /-- 経由したか、経由した者。 -/
   «第三十七条_経由» : «第三十七条_経由の別»
   deriving Repr, DecidableEq
+attribute [provision "37/1", term "申請書等を提出する者" paraphrase "申請書等を金融庁長官に提出する" en "person submitting the documents"] «銀行法施行規則».«第三十七条の提出».«第三十七条_提出する者»
+attribute [provision "37/1", term "申請書等" en "application or other documents submitted"] «銀行法施行規則».«第三十七条の提出».«第三十七条_提出する書面»
+attribute [provision "37/2", term "申請書等の提出先" paraphrase "申請書等を財務局長又は福岡財務支局長に提出する" en "authority to which the documents are submitted"] «銀行法施行規則».«第三十七条の提出».«第三十七条_提出先»
+attribute [provision "37/1", term "申請書等に係る長官権限の行使" paraphrase "金融庁長官が別に定めるものに係る申請書等" en "exercise of the Commissioner's authority to which the documents relate"] «銀行法施行規則».«第三十七条の提出».«第三十七条_申請書等に係る長官権限の行使»
+attribute [provision "37/1", term "経由した者" paraphrase "経由して提出しなければならない" en "authority through which the documents were submitted"] «銀行法施行規則».«第三十七条の提出».«第三十七条_経由»
 
 /-! ## 共通 -/
 
 /-- 第一項・第六項括弧書: 申請書等（申請書、報告書その他この府令に規定する書面）である。 -/
-@[provision "37/1", term "申請書等（経由官庁）" en "applications etc. (routing)"]
+@[provision "37/1", term "申請書等" context "経由官庁" en "applications etc. (routing)"]
 def «第三十七条_申請書等» (x : «第三十七条の提出») : Prop :=
   x.«第三十七条_提出する書面» ≠ .«この府令に規定する書面でない»
 
@@ -266,7 +274,7 @@ instance (x : «第三十七条の提出») (o : Option «第三十七条_経由
   unfold «第三十七条_経由義務を満たす»; infer_instance
 
 /-- 金融庁長官が別に定めるもの（告示）に係る申請書等である（第一項・第五項・第六項ただし書。委任事項）。 -/
-@[provision "37/1", term "金融庁長官が別に定めるもの（経由を要しない申請書等）"
+@[provision "37/1", term "金融庁長官が別に定めるもの" context "経由を要しない申請書等"
     en "documents specified separately by the Commissioner (exempt from routing)" status "delegated"]
 def «第三十七条_金融庁長官が別に定めるもの» (x : «第三十七条の提出») : Prop :=
   x.«第三十七条_金融庁長官が別に定めるものに係る申請書等である» = true
@@ -304,7 +312,7 @@ def «第三十七条第一項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第一項: 本店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/1", term "経由官庁を経由する提出（銀行）" en "submission through the local bureau (bank)"]
+@[provision "37/1", term "財務局長等を経由する提出" context "銀行" paraphrase "当該銀行の本店の所在地を管轄する財務局長" en "submission through the regional finance bureau (bank)"]
 def «第三十七条第一項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第一項_経由先» x).map (fun _ => .continuing)
 
@@ -318,7 +326,7 @@ def «第三十七条第二項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第二項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/2", term "財務事務所長等を経由する提出（銀行）" en "submission through the local finance office (bank)"]
+@[provision "37/2", term "財務事務所長等を経由する提出" context "銀行" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (bank)"]
 def «第三十七条第二項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第二項_経由先» x).map (fun _ => .continuing)
 
@@ -354,8 +362,7 @@ def «第三十七条第三項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第三項: 主たる外国銀行支店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/3", term "経由官庁を経由する提出（外国銀行支店）"
-    en "submission through the local bureau (foreign bank branch)"]
+@[provision "37/3", term "財務局長等を経由する提出" context "外国銀行支店" paraphrase "主たる外国銀行支店の所在地を管轄する財務局長" en "submission through the regional finance bureau (foreign bank branch)"]
 def «第三十七条第三項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第三項_経由先» x).map (fun _ => .continuing)
 
@@ -375,7 +382,7 @@ instance (w : «関係者») (h b : «主体») (k : «第三十七条第四項_
   unfold «第三十七条第四項_主要株主等である»; infer_instance
 
 /-- 第四項ただし書: 金融庁長官が別に定める銀行（告示。委任事項）。 -/
-@[provision "37/4", term "金融庁長官が別に定める銀行（経由を要しない）"
+@[provision "37/4", term "金融庁長官が別に定める銀行" context "経由を要しない"
     en "banks specified separately by the Commissioner (exempt from routing)" status "delegated"]
 def «第三十七条第四項_金融庁長官が別に定める銀行» (s : «第三十七条第四項_別の定めの事実») : Prop :=
   s.«第三十七条第四項_金融庁長官が別に定める銀行である» = true
@@ -397,15 +404,14 @@ def «第三十七条第四項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第四項: 銀行の本店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/4", term "経由官庁を経由する提出（主要株主等）"
-    en "submission through the local bureau (major shareholders etc.)"]
+@[provision "37/4", term "財務局長等を経由する提出" context "主要株主等" paraphrase "保有している銀行の本店の所在地を管轄する財務局長" en "submission through the regional finance bureau (major shareholders etc.)"]
 def «第三十七条第四項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第四項_経由先» x).map (fun _ => .continuing)
 
 /-! ## 第五項・第十項 銀行を子会社とする持株会社 -/
 
 /-- 第五項括弧書: 銀行を子会社とする持株会社（銀行を子会社とする持株会社であつた会社を含む。）である。 -/
-@[provision "37/5", term "銀行を子会社とする持株会社（であつた会社を含む。経由官庁）"
+@[provision "37/5", term "銀行を子会社とする持株会社" context "であつた会社を含む。経由官庁"
     en "holding company with a bank subsidiary (including former, routing)"]
 def «第三十七条第五項_銀行を子会社とする持株会社» (w : «関係者») (p : «主体») («であつた» : Bool) : Prop :=
   «銀行を子会社とする持株会社である» w p.«番号» ∨ («会社» p ∧ «であつた» = true)
@@ -443,7 +449,7 @@ def «第三十七条第五項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第五項: 主たる事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/5", term "経由官庁を経由する提出（持株会社）" en "submission through the local bureau (holding company)"]
+@[provision "37/5", term "財務局長等を経由する提出" context "持株会社" paraphrase "持株会社の主たる事務所の所在地を管轄する財務局長" en "submission through the regional finance bureau (holding company)"]
 def «第三十七条第五項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第五項_経由先» x).map (fun _ => .continuing)
 
@@ -461,7 +467,7 @@ def «第三十七条第十項_経由先» (x : «第三十七条の提出») : 
 
 /-- 第十項（第二項の準用）: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
 @[provision "37/10", applies "37/2" reading "本店" "主たる事務所",
-  term "財務事務所長等を経由する提出（持株会社）" en "submission through the local finance office (holding company)"]
+  term "財務事務所長等を経由する提出" context "持株会社" paraphrase "銀行を子会社とする持株会社について準用する" en "submission through the local finance office (holding company)"]
 def «第三十七条第十項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第十項_経由先» x).map (fun _ => .continuing)
 
@@ -505,7 +511,7 @@ def «第三十七条第六項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第六項: 主たる営業所又は事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/6", term "経由官庁を経由する提出（銀行代理業者）" en "submission through the local bureau (bank agent)"]
+@[provision "37/6", term "財務局長等を経由する提出" context "銀行代理業者" paraphrase "当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長" en "submission through the regional finance bureau (bank agent)"]
 def «第三十七条第六項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第六項_経由先» x).map (fun _ => .continuing)
 
@@ -521,8 +527,7 @@ def «第三十七条第七項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第七項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/7", term "財務事務所長等を経由する提出（銀行代理業者）"
-    en "submission through the local finance office (bank agent)"]
+@[provision "37/7", term "財務事務所長等を経由する提出" context "銀行代理業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (bank agent)"]
 def «第三十七条第七項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第七項_経由先» x).map (fun _ => .continuing)
 
@@ -542,8 +547,7 @@ def «第三十七条第八項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第八項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/8", term "財務事務所長等を経由する提出（電子決済等取扱業者）"
-    en "submission through the local finance office (electronic payment handling service provider)"]
+@[provision "37/8", term "財務事務所長等を経由する提出" context "電子決済等取扱業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (electronic payment handling service provider)"]
 def «第三十七条第八項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第八項_経由先» x).map (fun _ => .continuing)
 
@@ -573,8 +577,7 @@ def «第三十七条第九項_経由先» (x : «第三十七条の提出») : 
   | _ => none
 
 /-- 第九項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/9", term "財務事務所長等を経由する提出（電子決済等代行業者）"
-    en "submission through the local finance office (electronic payment intermediary service provider)"]
+@[provision "37/9", term "財務事務所長等を経由する提出" context "電子決済等代行業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (electronic payment intermediary service provider)"]
 def «第三十七条第九項_経由義務» (x : «第三十七条の提出») : Option Deadline :=
   («第三十七条第九項_経由先» x).map (fun _ => .continuing)
 

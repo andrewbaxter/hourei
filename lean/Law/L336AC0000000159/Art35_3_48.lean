@@ -29,6 +29,7 @@ structure «名簿の記載» where
   /-- 契約の相手方を名簿に記載しているか。 -/
   «名簿に記載している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_48/1", term "名簿に記載している" paraphrase "加入包括信用購入あつせん業者及び加入個別信用購入あつせん業者の名簿" en "is entered in the list"] «割賦販売法».«第三十五条の三の四十八».«名簿の記載».«名簿に記載している»
 
 /-- 第一項: 一の機関と、その加入業者の名簿に関する事実。 -/
 @[provision "35_3_48/1"]
@@ -40,10 +41,11 @@ structure «名簿の縦覧の事実» where
   /-- 名簿を公衆の縦覧に供しているか。 -/
   «名簿を公衆の縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_48/1", term "名簿を公衆の縦覧に供している" paraphrase "名簿を公衆の縦覧に供しなければならない" en "makes the list available for public inspection"] «割賦販売法».«第三十五条の三の四十八».«名簿の縦覧の事実».«名簿を公衆の縦覧に供している»
 
 /-- 第一項: 指定信用情報機関は、加入包括信用購入あつせん業者及び加入個別信用購入あつせん業者の名簿を公衆の縦覧に
 供しなければならない。期限の定めのない継続的な義務。 -/
-@[provision "35_3_48/1", term "加入業者の名簿の縦覧" en "public inspection of the list of member intermediaries"]
+@[provision "35_3_48/1", term "名簿を公衆の縦覧に供しなければならない" en "public inspection of the list of member intermediaries"]
 def «縦覧義務» («基準日» : Date) (x : «名簿の縦覧の事実») : Option Deadline :=
   if «指定信用情報機関» «基準日» x.«機関» then some .continuing else none
 

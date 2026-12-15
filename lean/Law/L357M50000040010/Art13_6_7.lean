@@ -60,6 +60,9 @@ structure «第十三条の六の七_顧客に関する情報» where
   /-- 公表されている情報であるか。 -/
   «第十三条の六の七_公表されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_7/1", term "情報の内容" paraphrase "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報" en "subject matter of the information"] «銀行法施行規則».«第十三条の六の七_顧客に関する情報».«第十三条の六の七_情報の内容»
+attribute [provision "13_6_7/1", term "その業務上知り得た" en "was learned in the course of the bank's business"] «銀行法施行規則».«第十三条の六の七_顧客に関する情報».«第十三条の六の七_業務上知り得た»
+attribute [provision "13_6_7/1", term "公表されている" paraphrase "公表されていない情報" en "has been made public"] «銀行法施行規則».«第十三条の六の七_顧客に関する情報».«第十三条の六の七_公表されている»
 
 /-- 第一項: 銀行とその取り扱う情報及び措置に関する事実。 -/
 @[provision "13_6_7/1"]
@@ -84,7 +87,7 @@ instance (i : «第十三条の六の七_顧客に関する情報») : Decidable
   unfold «第十三条の六の七_非公開情報»; infer_instance
 
 /-- 第一項: 「その他の特別の」情報（列挙された情報に類する特別の情報か。判断を要する。）。 -/
-@[provision "13_6_7/1", term "その他の特別の情報" en "other special information" status "open"]
+@[provision "13_6_7/1", term "その他の特別の非公開情報" en "other special non-public information" status "open"]
 def «第十三条の六の七_その他の特別の情報» (i : «第十三条の六の七_顧客に関する情報») : Prop :=
   i.«第十三条の六の七_その他の特別の情報である» = true
 
@@ -135,9 +138,7 @@ instance (x : «第十三条の六の七の事実») :
 
 /-- 第一項: 特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しない
 ことを確保するための措置（必要と認められる目的か、確保するに足りるかは判断を要する。）を講じている。 -/
-@[provision "13_6_7/1", term "特別の非公開情報を目的外に利用しないことを確保するための措置"
-    en "measures ensuring special non-public information is not used for other purposes"
-    status "open"]
+@[provision "13_6_7/1", term "目的以外の目的のために利用しないことを確保するための措置" en "measures ensuring special non-public information is not used for other purposes" status "open"]
 def «第十三条の六の七_目的外利用をしないことを確保するための措置を講じている» (x : «第十三条の六の七の事実») :
     Prop :=
   x.«特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» = true
@@ -149,8 +150,7 @@ instance (x : «第十三条の六の七の事実») :
 /-- 第一項: 銀行は、その取り扱う個人である顧客に関する特別の非公開情報を、適切な業務の運営の確保その他必要と
 認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない（期限の定めがないので
 継続的な義務）。 -/
-@[provision "13_6_7/1", term "特別の非公開情報の取扱いに係る措置義務"
-    en "duty to take measures on handling special non-public information"]
+@[provision "13_6_7/1", term "利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling special non-public information"]
 def «第十三条の六の七第一項の措置義務» (x : «第十三条の六の七の事実») : Option Deadline :=
   if «第十三条の六の七_情報を取り扱う者が銀行である» x ∧
       «第十三条の六の七_特別の非公開情報を取り扱う» x then

@@ -52,6 +52,8 @@ structure «事実» where
   /-- 第四号: 天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつたか。 -/
   «天災その他の事由により業務を実施することが困難となつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_55/1/1", term "前条第一項の規定による指定の取消し又は業務の停止の命令" paraphrase "前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずる" en "disposition under paragraph 1 of the preceding Article (revocation of designation or order to suspend business)"] «割賦販売法».«第三十五条の三の五十五».«事実».«前条第一項の処分»
+attribute [provision "35_3_55/1/4", term "天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつた" en "has become unable to carry out all or part of the specified credit information provision business due to a natural disaster or other cause"] «割賦販売法».«第三十五条の三の五十五».«事実».«天災その他の事由により業務を実施することが困難となつた»
 
 /-- 第一項: 命令の内容。 -/
 @[provision "35_3_55/1"]
@@ -61,6 +63,7 @@ structure «移転命令» where
   /-- 業務を行わせる他の指定信用情報機関。 -/
   «他の指定信用情報機関» : «信用情報機関»
   deriving Repr, DecidableEq
+attribute [provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部" en "scope (all or part) of the specified credit information provision business to be transferred"] «割賦販売法».«第三十五条の三の五十五».«移転命令».«範囲»
 
 /-! ## 第一項各号 -/
 
@@ -90,16 +93,14 @@ instance («基準日» : Date) (x : «事実») : Decidable («第一号» «�
 @[provision "35_3_55/1/2"]
 def «第二号» (x : «事実») : Prop :=
   ∃ y ∈ x.«同時にする第三十五条の三の五十三第一項の認可».toList,
-    «第三十五条の三の五十三».«認可を要する休止又は廃止» y
+    «第三十五条の三の五十三».«認可を要する休止又は廃止» x.«前条の事実».«機関» y
 
 instance (x : «事実») : Decidable («第二号» x) := by
   unfold «第二号»; infer_instance
 
 /-- 第三号: 弁済期にある債務の弁済が特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産
 手続開始の原因となる事実が生ずるおそれがあると認められるとき（判断を要する事項）。 -/
-@[provision "35_3_55/1/3", term "業務の継続に著しい支障を来す事態又は破産手続開始の原因となる事実が生ずるおそれ"
-    en "risk of a situation seriously hindering the continuation of the business or of grounds for bankruptcy"
-    status "open"]
+@[provision "35_3_55/1/3", term "特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産手続開始の原因となる事実が生ずるおそれがある" en "is at risk of a situation in which repayment of debts due would seriously hinder the continuation of the business, or of facts constituting grounds for commencing bankruptcy proceedings" status "open"]
 def «第三号» (x : «事実») : Prop :=
   x.«債務の弁済が業務の継続に著しい支障を来す事態又は破産手続開始の原因となる事実が生ずるおそれがある» = true
 
@@ -117,7 +118,7 @@ instance (x : «事実») : Decidable («第四号» x) := by
 /-- 第一項: 指定信用情報機関が次の各号のいずれかに該当する（基準日は命令の日）。 -/
 @[provision "35_3_55/1"]
 def «各号のいずれかに該当する» («基準日» : Date) (x : «事実») : Prop :=
-  «指定信用情報機関» «基準日» x.«前条の事実».«現在の事実».«機関» ∧
+  «指定信用情報機関» «基準日» x.«前条の事実».«機関» ∧
   («第一号» «基準日» x ∨ «第二号» x ∨ «第三号» x ∨ «第四号» x)
 
 instance («基準日» : Date) (x : «事実») : Decidable («各号のいずれかに該当する» «基準日» x) := by
@@ -126,8 +127,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («各号のいず�
 /-- 第一項: 経済産業大臣は、指定信用情報機関が次の各号のいずれかに該当するときは、当該指定信用情報機関に
 対し、特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に行わせることを命ずることができる。
 基準日は命令の日。 -/
-@[provision "35_3_55/1", term "特定信用情報提供等業務移転命令"
-    en "order to transfer the specified credit information provision business"]
+@[provision "35_3_55/1", term "特定信用情報提供等業務移転命令" paraphrase "他の指定信用情報機関に行わせることを命ずることができる" en "order to transfer the specified credit information provision business"]
 def «移転命令をすることができる» («基準日» : Date) (x : «事実») (m : «移転命令») : Prop :=
   «各号のいずれかに該当する» «基準日» x ∧ «指定信用情報機関» «基準日» m.«他の指定信用情報機関»
 
@@ -147,13 +147,14 @@ structure «命令と公示» where
   /-- その旨を官報で公示した日。公示していなければ none。 -/
   «官報で公示した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_55/2", term "命令をした日" paraphrase "前項の規定による命令をしたとき" en "date of the order"] «割賦販売法».«第三十五条の三の五十五».«命令と公示».«命令をした日»
+attribute [provision "35_3_55/2", term "官報で公示した日" paraphrase "その旨を官報で公示しなければならない" en "date of public notice in the Official Gazette"] «割賦販売法».«第三十五条の三の五十五».«命令と公示».«官報で公示した日»
 
 /-- 第二項: 経済産業大臣は、前項の規定による命令をしたときは、その旨を官報で公示しなければならない。
 指定信用情報機関に対して命令をしたときに生ずる。期限の定めはない。 -/
-@[provision "35_3_55/2", term "特定信用情報提供等業務移転命令の公示"
-    en "public notice of an order to transfer the specified credit information provision business"]
+@[provision "35_3_55/2", term "特定信用情報提供等業務移転命令の公示" paraphrase "その旨を官報で公示しなければならない" en "public notice of an order to transfer the specified credit information provision business"]
 def «公示義務» (x : «事実») (p : «命令と公示») : Option Deadline :=
-  if «指定信用情報機関» p.«命令をした日» x.«前条の事実».«現在の事実».«機関» then some .continuing else none
+  if «指定信用情報機関» p.«命令をした日» x.«前条の事実».«機関» then some .continuing else none
 
 /-- 第二項の義務を満たす: その旨を官報で公示した。 -/
 @[provision "35_3_55/2"]

@@ -62,6 +62,7 @@ structure «銀行の機関設計» where
   承認を要する旨の定款の定めを設けていない株式会社。会社法第二条第五号）であるか。 -/
   «公開会社に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7_2/1/1", term "委員会の設置の別" paraphrase "指名委員会等設置会社" en "type of committees established"] «銀行法».«銀行の機関設計».«委員会の設置»
 
 -- PLACEHOLDER 417AC0000000086:2/12 «指名委員会等設置会社»
 /-- 指名委員会等設置会社（会社法第二条第十二号: 指名委員会、監査委員会及び報酬委員会を置く株式会社）。
@@ -141,9 +142,11 @@ structure «取締役等が処せられた刑» where
   まだその日がなければ none。 -/
   «刑の執行を終わり又は受けることがなくなつた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "7_2/3", term "処せられた刑の罪" paraphrase "会社法第三百三十一条第一項第三号（取締役の資格等）" en "offence for which the sentence was imposed"] «銀行法».«取締役等が処せられた刑».«処せられた刑の罪»
+attribute [provision "7_2/3", term "刑の執行を終わり、又はその執行を受けることがなくなつた日" paraphrase "会社法第三百三十一条第一項第三号（取締役の資格等）" en "date on which execution of the sentence was completed or ceased to apply"] «銀行法».«取締役等が処せられた刑».«刑の執行を終わり又は受けることがなくなつた日»
 
 /-- 銀行の取締役、執行役又は監査役（取締役等）一人に関する事実。 -/
-@[provision "7_2/1"]
+@[provision "7_2/1", party, aspect «取締役等の自然人としての事実»]
 structure «銀行の取締役等» where
   /-- 第二項第二号: 個人としての事実（破産手続開始の決定を受けて復権を得ない者又は外国の法令上
   これと同様に取り扱われている者であるか。第五十二条の六十一の五と共通）。 -/
@@ -171,6 +174,9 @@ structure «銀行の取締役等» where
   /-- 第三項: 処せられた刑。 -/
   «取締役等が処せられた刑» : List «取締役等が処せられた刑»
   deriving Repr, DecidableEq
+attribute [provision "7_2/1", term "銀行における役職" paraphrase "次の各号に掲げる者" en "position at the bank"] «銀行法».«銀行の取締役等».«銀行における役職»
+attribute [provision "7_2/1/2", term "銀行の取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験を有する" paraphrase "銀行の取締役（会計参与設置会社にあつては、取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" en "has the knowledge and experience to audit the execution of duties by the bank's directors accurately, fairly and efficiently"] «銀行法».«銀行の取締役等».«取締役の職務の執行の監査を遂行することができる知識及び経験を有する»
+attribute [provision "7_2/1/3", term "銀行の執行役及び取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験を有する" paraphrase "銀行の執行役及び取締役（会計参与設置会社にあつては、執行役、取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" en "has the knowledge and experience to audit the execution of duties by the bank's executive officers and directors accurately, fairly and efficiently"] «銀行法».«銀行の取締役等».«執行役及び取締役の職務の執行の監査を遂行することができる知識及び経験を有する»
 
 /-! ## 第一項 知識及び経験並びに社会的信用 -/
 
@@ -228,8 +234,7 @@ instance (r : «銀行の取締役等») : Decidable («第一号に定める知
 /-- 第一項第二号・第三号括弧書: 会計参与の職務の執行の監査を的確、公正かつ効率的に遂行することが
 できる知識及び経験（会計参与設置会社に限り求められる。）。 -/
 @[provision "7_2/1/2",
-  term "会計参与の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験"
-    en "knowledge and experience to audit the execution of duties by accounting advisors" status "open"]
+  term "会計参与の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" paraphrase "会計参与設置会社にあつては、取締役及び会計参与" en "knowledge and experience to audit the execution of duties by accounting advisors" status "open"]
 def «会計参与の監査に係る知識及び経験を有する» (r : «銀行の取締役等») : Prop :=
   r.«会計参与の職務の執行の監査を遂行することができる知識及び経験を有する» = true
 
@@ -239,8 +244,7 @@ instance (r : «銀行の取締役等») : Decidable («会計参与の監査に
 /-- 第一項第二号に定める知識及び経験: 銀行の取締役（会計参与設置会社にあつては、取締役及び会計参与）
 の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験。 -/
 @[provision "7_2/1/2",
-  term "銀行の取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験"
-    en "knowledge and experience to audit the execution of duties by directors" status "open"]
+  term "銀行の取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" paraphrase "銀行の取締役（会計参与設置会社にあつては、取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" en "knowledge and experience to audit the execution of duties by directors" status "open"]
 def «第二号に定める知識及び経験を有する» (b : «銀行の機関設計») (r : «銀行の取締役等») : Prop :=
   r.«取締役の職務の執行の監査を遂行することができる知識及び経験を有する» = true ∧
   («会計参与設置会社» b → «会計参与の監査に係る知識及び経験を有する» r)
@@ -252,9 +256,7 @@ instance (b : «銀行の機関設計») (r : «銀行の取締役等») :
 /-- 第一項第三号に定める知識及び経験: 銀行の執行役及び取締役（会計参与設置会社にあつては、執行役、
 取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験。 -/
 @[provision "7_2/1/3",
-  term "銀行の執行役及び取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験"
-    en "knowledge and experience to audit the execution of duties by executive officers and directors"
-    status "open"]
+  term "銀行の執行役及び取締役の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" paraphrase "銀行の執行役及び取締役（会計参与設置会社にあつては、執行役、取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" en "knowledge and experience to audit the execution of duties by executive officers and directors" status "open"]
 def «第三号に定める知識及び経験を有する» (b : «銀行の機関設計») (r : «銀行の取締役等») : Prop :=
   r.«執行役及び取締役の職務の執行の監査を遂行することができる知識及び経験を有する» = true ∧
   («会計参与設置会社» b → «会計参与の監査に係る知識及び経験を有する» r)

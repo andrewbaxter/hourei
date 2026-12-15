@@ -10,10 +10,9 @@ import Law.L336AC0000000159.Art35_2_14
 
 * 業者とその登録の事実は前条の事実 `«第三十五条の二の十四».«事実»` の `«登録»` で受け取る（原因が生じた時のもの。
   登録少額包括信用購入あつせん業者であつたか。）。
-* 第一項第一号「第三十一条の登録をしたとき」: 当該業者についての第三十一条の登録の事実
-  （`«包括信用購入あつせんの登録に関する事実»`）により、同条の `«登録包括信用購入あつせん業者»` に当たること
-  （包括信用購入あつせん業者登録簿に登録された）とする。同じ者についての事実であることは構造の値から判断できない
-  ので問わない。
+* 第一項第一号「第三十一条の登録をしたとき」: 当該業者について包括信用購入あつせん業者登録簿に登録したかを問い、
+  その者の第三十一条の登録の事実（`«包括信用購入あつせんの登録に関する事実»`）を組み立てて、同条の
+  `«登録包括信用購入あつせん業者»` に当たること（包括信用購入あつせん業者登録簿に登録された）とする。
 * 第一項第二号は前条の `«第一項又は第二項の規定により登録を取り消した»`。
 * 第一項第三号の「次条において準用する第三十五条の規定による届出」: 次条（第三十五条の三。第三十四条及び第三十五条
   を登録少額包括信用購入あつせん業者について準用する。）はこのモジュールの作成時点で未符号化であり、第三十五条の
@@ -47,14 +46,17 @@ structure «消除の通知» where
   /-- 通知が遅滞なく行われたか（判断を要する。）。 -/
   «登録少額業者の登録の消除を遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_14/5", term "登録を消除した旨を通知した日" paraphrase "その旨を当該登録少額包括信用購入あつせん業者であつた者に通知し" en "date of giving notice of the deletion of registration"] «割賦販売法».«第三十五条の二の十五».«消除の通知».«登録少額業者の登録を消除した旨を通知した日»
+attribute [provision "35_2_14/5", term "登録の消除の通知に理由を示した" paraphrase "その理由を示して" en "has stated the reasons in the notice of deletion"] «割賦販売法».«第三十五条の二の十五».«消除の通知».«登録少額業者の登録の消除の通知に理由を示した»
+attribute [provision "35_2_14/5", term "遅滞なく登録の消除を通知した" paraphrase "遅滞なく、その理由を示して、その旨を当該登録少額包括信用購入あつせん業者であつた者に通知し" en "has given notice of the deletion without delay"] «割賦販売法».«第三十五条の二の十五».«消除の通知».«登録少額業者の登録の消除を遅滞なく通知した»
 
 /-- 第三十五条の二の十五の判断に必要な、一の登録少額包括信用購入あつせん業者の登録に関する事実。 -/
 @[provision "35_2_15/1"]
 structure «事実» where
   /-- 第一項第二号: 前条の事実（業者とその登録、処分）。 -/
   «登録の取消しの事実» : «第三十五条の二の十四».«事実»
-  /-- 第一項第一号: 当該業者についての第三十一条の登録（包括信用購入あつせん業者登録簿への登録）の事実。 -/
-  «第三十一条の登録» : «包括信用購入あつせんの登録に関する事実»
+  /-- 第一項第一号: 経済産業大臣が当該業者について第三十一条の登録（包括信用購入あつせん業者登録簿への登録）をしたか。 -/
+  «包括信用購入あつせん業者登録簿に登録した» : Bool
   /-- 第一項第三号: 当該業者が包括信用購入あつせんの営業を廃止したか。 -/
   «登録少額業者が包括信用購入あつせんの営業を廃止した» : Bool
   /-- 第一項第三号: 次条において準用する第三十五条の規定による届出があつたか（次条は未符号化）。 -/
@@ -66,16 +68,28 @@ structure «事実» where
   /-- 第二項: 前項第一号又は第三号の規定により消除したときの通知。 -/
   «消除の通知» : «消除の通知»
   deriving Repr, DecidableEq
+attribute [provision "35_2_15/1/1", term "第三十一条の登録をした" en "has registered it under Article 31"] «割賦販売法».«第三十五条の二の十五».«事実».«包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_15/1/3", term "包括信用購入あつせんの営業を廃止した" en "has discontinued the comprehensive credit purchase intermediation business"] «割賦販売法».«第三十五条の二の十五».«事実».«登録少額業者が包括信用購入あつせんの営業を廃止した»
+attribute [provision "35_2_15/1/3", term "次条において準用する第三十五条の規定による届出があつた" en "a notification under Article 35 as applied mutatis mutandis under the following Article has been made"] «割賦販売法».«第三十五条の二の十五».«事実».«次条において準用する第三十五条の規定による届出があつた»
+attribute [provision "35_2_15/1/3", term "包括信用購入あつせんの営業を廃止したことが判明した" en "it has become known that the comprehensive credit purchase intermediation business has been discontinued"] «割賦販売法».«第三十五条の二の十五».«事実».«登録少額業者が包括信用購入あつせんの営業を廃止したことが判明した»
+attribute [provision "35_2_15/2", term "登録を消除した" en "the registration has been deleted from the register of small-amount comprehensive credit purchase intermediaries"] «割賦販売法».«第三十五条の二の十五».«事実».«少額包括信用購入あつせん業者登録簿の登録を消除した»
 
 /-- その登録少額包括信用購入あつせん業者とその登録（原因が生じた時のもの）。 -/
 @[provision "35_2_15/1"]
 def «業者» (x : «事実») : «少額包括信用購入あつせんの登録に関する事実» := x.«登録の取消しの事実».«登録»
 
+/-- 第一項第一号: 当該業者についての第三十一条の登録の事実（同じ者を、包括信用購入あつせん業者登録簿に登録したかで
+組み立てる。）。 -/
+@[provision "35_2_15/1/1"]
+def «第三十一条の登録» (x : «事実») : «包括信用購入あつせんの登録に関する事実» :=
+  { «者» := («業者» x).«者»
+    «包括信用購入あつせん業者登録簿に登録を受けている» := x.«包括信用購入あつせん業者登録簿に登録した» }
+
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 第三十一条の登録をしたとき（当該業者が包括信用購入あつせん業者登録簿に登録された。）。 -/
 @[provision "35_2_15/1/1"]
-def «第一項第一号» (x : «事実») : Prop := «登録包括信用購入あつせん業者» x.«第三十一条の登録»
+def «第一項第一号» (x : «事実») : Prop := «登録包括信用購入あつせん業者» («第三十一条の登録» x)
 
 instance (x : «事実») : Decidable («第一項第一号» x) := by
   unfold «第一項第一号»; infer_instance
@@ -117,8 +131,7 @@ instance (x : «事実») : Decidable («第一項各号のいずれかに該当
 
 /-- 第一項: 経済産業大臣は、次の各号のいずれかに該当するときは、少額包括信用購入あつせん業者登録簿につき、その
 登録少額包括信用購入あつせん業者に関する登録を消除しなければならない（期限の定めはない。）。 -/
-@[provision "35_2_15/1", term "登録の消除（登録少額包括信用購入あつせん業者）"
-    en "deletion of registration (registered small-amount comprehensive credit purchase intermediary)"]
+@[provision "35_2_15/1", term "登録の消除" context "登録少額包括信用購入あつせん業者" paraphrase "その登録少額包括信用購入あつせん業者に関する登録を消除しなければならない" en "deletion of registration"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «第一項各号のいずれかに該当する» x then some .continuing else none
 
@@ -145,8 +158,7 @@ instance (x : «事実») : Decidable («第一項第一号又は第三号の規
 /-- 第二項: 前条第五項の規定の準用。経済産業大臣は、前項第一号又は第三号の規定により登録を消除したときは、遅滞
 なく、その理由を示して、その旨を当該登録少額包括信用購入あつせん業者であつた者に通知しなければならない。 -/
 @[provision "35_2_15/2", applies "35_2_14/5",
-  term "登録の消除の通知（登録少額包括信用購入あつせん業者）"
-    en "notice of deletion of registration (registered small-amount comprehensive credit purchase intermediary)"]
+  term "登録の消除の通知" context "登録少額包括信用購入あつせん業者" paraphrase "前項第一号又は第三号の規定により登録を消除した場合に準用する" en "notice of deletion of registration"]
 def «第二項の通知義務» (x : «事実») : Option Deadline :=
   if «第一項第一号又は第三号の規定により登録を消除した» x then some .withoutDelay else none
 

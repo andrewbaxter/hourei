@@ -76,6 +76,7 @@ structure «ローン提携販売の条件» where
   /-- 代金又は対価に充てるためにする金銭の借入れ（返還の条件と債務の保証）。 -/
   «借入れ» : «金銭の借入れ»
   deriving Repr, DecidableEq
+attribute [provision "29_2/1", term "販売する指定商品若しくは指定権利又は提供する指定役務" paraphrase "指定商品若しくは指定権利を販売するため又は指定役務を提供するため" en "designated goods or rights sold or designated services provided"] «割賦販売法».«ローン提携販売の条件».«目的物»
 
 /-- 第一項・第二項・第三項: ローン提携販売の仕組み。ローン提携販売業者が利用者にカード等を
 交付し又は付与し、その提示等によつて販売条件のいずれかにより販売し又は役務を提供する。 -/
@@ -161,6 +162,7 @@ structure «第二十九条の二の書面» (α : Type) where
   /-- 経済産業省令・内閣府令で定めるところにより交付したか（委任事項）。 -/
   «経済産業省令・内閣府令で定めるところにより交付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_2/1", term "書面を交付した日" paraphrase "書面を当該利用者に交付しなければならない" en "date on which the document was delivered"] «割賦販売法».«第二十九条の二の書面».«交付した日»
 
 /-- 第一項各号の事項を記載（第三項では表示）したか。 -/
 @[provision "29_2/1"]
@@ -173,6 +175,7 @@ structure «第二十九条の二第一項各号の事項の表示» where
   /-- 第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
   «第一項第三号の省令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_2/1/1", term "借入金の返還（利息の支払を含む。）の期間及び回数" en "period and number of repayments of the loan (including payment of interest)"] «割賦販売法».«第二十九条の二第一項各号の事項の表示».«借入金の返還の期間及び回数»
 
 /-- 第二項各号の事項を記載（第三項では表示）したか。 -/
 @[provision "29_2/2"]
@@ -185,6 +188,7 @@ structure «第二十九条の二第二項各号の事項の表示» where
   /-- 第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
   «第二項第三号の省令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_2/2/1", term "利用者が弁済をすべき時期及び当該時期ごとの弁済金の額の算定方法" en "times at which the user is to make payments and method of calculating the amount of each payment"] «割賦販売法».«第二十九条の二第二項各号の事項の表示».«弁済をすべき時期及び弁済金の額の算定方法»
 
 /-! ## 第一項 -/
 
@@ -199,9 +203,7 @@ instance (w : «第二十九条の二第一項各号の事項の表示») :
 
 /-- 第一項第二号: 経済産業省令・内閣府令で定める方法により算定したローン提携販売に係る借入金
 の利息その他の手数料の料率。算定の方法は省令（割賦販売法施行規則）が定める。 -/
-@[provision "29_2/1/2", term "経済産業省令・内閣府令で定める方法により算定した手数料の料率"
-  en "rate of fees calculated by the method specified by ordinance (loan-tie-up sale)"
-  status "delegated"]
+@[provision "29_2/1/2", term "経済産業省令・内閣府令で定める方法により算定したローン提携販売に係る借入金の利息その他の手数料の料率" context "第二十九条の二第一項第二号" en "rate of fees calculated by the method specified by ordinance (loan-tie-up sale)" status "delegated"]
 def «第二十九条の二第一項第二号» (w : «第二十九条の二第一項各号の事項の表示») : Prop :=
   w.«第一項第二号の手数料の料率» = true
 
@@ -210,8 +212,7 @@ instance (w : «第二十九条の二第一項各号の事項の表示») :
   unfold «第二十九条の二第一項第二号»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "29_2/1/3", term "第二十九条の二第一項第三号の経済産業省令・内閣府令で定める事項"
-  en "matters specified by ordinance (Article 29-2(1)(iii))" status "delegated"]
+@[provision "29_2/1/3", term "経済産業省令・内閣府令で定める事項" context "第二十九条の二第一項第三号" en "matters specified by ordinance (Article 29-2(1)(iii))" status "delegated"]
 def «第二十九条の二第一項第三号» (w : «第二十九条の二第一項各号の事項の表示») : Prop :=
   w.«第一項第三号の省令で定める事項» = true
 
@@ -229,8 +230,7 @@ instance (w : «第二十九条の二第一項各号の事項の表示») :
   unfold «第二十九条の二第一項各号の事項»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "29_2/1", term "第二十九条の二第一項の経済産業省令・内閣府令で定めるところ"
-  en "manner specified by ordinance (Article 29-2(1))" status "delegated"]
+@[provision "29_2/1", term "経済産業省令・内閣府令で定めるところ" context "第二十九条の二第一項" en "manner specified by ordinance (Article 29-2(1))" status "delegated"]
 def «第二十九条の二第一項の省令で定めるところによる»
     (w : «第二十九条の二の書面» «第二十九条の二第一項各号の事項の表示») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
@@ -251,6 +251,7 @@ structure «第二十九条の二のカード等の交付» where
   /-- 第二項の書面（第二項各号の事項を記載したもの）を交付したときは、その書面。 -/
   «第二項の書面» : Option («第二十九条の二の書面» «第二十九条の二第二項各号の事項の表示»)
   deriving Repr, DecidableEq
+attribute [provision "29_2/1", term "カード等を交付し又は付与した日" paraphrase "カード等を利用者に交付し又は付与する" en "date on which the card was issued or granted"] «割賦販売法».«第二十九条の二のカード等の交付».«交付又は付与の日»
 
 /-- 第一項: ローン提携販売業者が、第二条第二項第一号に規定するローン提携販売の方法により
 指定商品若しくは指定権利を販売するため又は指定役務を提供するためカード等を利用者に交付し又は
@@ -270,8 +271,7 @@ instance (x : «第二十九条の二のカード等の交付») :
 付与するときは、経済産業省令・内閣府令で定めるところにより、当該ローン提携販売をする場合に
 おける商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した書面を当該利用者
 に交付しなければならない。交付又は付与の日までに交付する。 -/
-@[provision "29_2/1", term "ローン提携販売条件の書面の交付義務（第二条第二項第一号）"
-  en "duty to deliver document of loan-tie-up sale conditions (installment type)"]
+@[provision "29_2/1", term "ローン提携販売条件の書面の交付義務" context "第二条第二項第一号" paraphrase "次の事項を記載した書面を当該利用者に交付しなければならない" en "duty to deliver document of loan-tie-up sale conditions (installment type)"]
 def «第二十九条の二第一項の義務» (x : «第二十九条の二のカード等の交付») : Option Deadline :=
   if «第二十九条の二第一項のカード等を交付するとき» x then
     some (.onOrBefore x.«交付又は付与の日»)
@@ -303,9 +303,7 @@ instance (w : «第二十九条の二第二項各号の事項の表示») :
 
 /-- 第二項第二号: 経済産業省令・内閣府令で定める方法により算定したローン提携販売に係る借入金
 の利息その他の手数料の料率。 -/
-@[provision "29_2/2/2", term "経済産業省令・内閣府令で定める方法により算定した手数料の料率"
-  en "rate of fees calculated by the method specified by ordinance (loan-tie-up sale, revolving)"
-  status "delegated"]
+@[provision "29_2/2/2", term "経済産業省令・内閣府令で定める方法により算定したローン提携販売に係る借入金の利息その他の手数料の料率" context "第二十九条の二第二項第二号" en "rate of fees calculated by the method specified by ordinance (loan-tie-up sale, revolving)" status "delegated"]
 def «第二十九条の二第二項第二号» (w : «第二十九条の二第二項各号の事項の表示») : Prop :=
   w.«第二項第二号の手数料の料率» = true
 
@@ -314,8 +312,7 @@ instance (w : «第二十九条の二第二項各号の事項の表示») :
   unfold «第二十九条の二第二項第二号»; infer_instance
 
 /-- 第二項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "29_2/2/3", term "第二十九条の二第二項第三号の経済産業省令・内閣府令で定める事項"
-  en "matters specified by ordinance (Article 29-2(2)(iii))" status "delegated"]
+@[provision "29_2/2/3", term "経済産業省令・内閣府令で定める事項" context "第二十九条の二第二項第三号" en "matters specified by ordinance (Article 29-2(2)(iii))" status "delegated"]
 def «第二十九条の二第二項第三号» (w : «第二十九条の二第二項各号の事項の表示») : Prop :=
   w.«第二項第三号の省令で定める事項» = true
 
@@ -333,8 +330,7 @@ instance (w : «第二十九条の二第二項各号の事項の表示») :
   unfold «第二十九条の二第二項各号の事項»; infer_instance
 
 /-- 第二項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "29_2/2", term "第二十九条の二第二項の経済産業省令・内閣府令で定めるところ"
-  en "manner specified by ordinance (Article 29-2(2))" status "delegated"]
+@[provision "29_2/2", term "経済産業省令・内閣府令で定めるところ" context "第二十九条の二第二項" en "manner specified by ordinance (Article 29-2(2))" status "delegated"]
 def «第二十九条の二第二項の省令で定めるところによる»
     (w : «第二十九条の二の書面» «第二十九条の二第二項各号の事項の表示») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
@@ -360,8 +356,7 @@ instance (x : «第二十九条の二のカード等の交付») :
 指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し
 又は付与するときは、経済産業省令・内閣府令で定めるところにより、次の事項を記載した書面を
 当該利用者に交付しなければならない。交付又は付与の日までに交付する。 -/
-@[provision "29_2/2", term "ローン提携販売条件の書面の交付義務（第二条第二項第二号）"
-  en "duty to deliver document of loan-tie-up sale conditions (revolving type)"]
+@[provision "29_2/2", term "ローン提携販売条件の書面の交付義務" context "第二条第二項第二号" paraphrase "次の事項を記載した書面を当該利用者に交付しなければならない" en "duty to deliver document of loan-tie-up sale conditions (revolving type)"]
 def «第二十九条の二第二項の義務» (x : «第二十九条の二のカード等の交付») : Option Deadline :=
   if «第二十九条の二第二項のカード等を交付するとき» x then
     some (.onOrBefore x.«交付又は付与の日»)
@@ -396,10 +391,10 @@ structure «第二十九条の二の広告» where
   /-- 経済産業省令・内閣府令で定めるところにより表示したか（委任事項）。 -/
   «経済産業省令・内閣府令で定めるところにより表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_2/3", term "広告をした日" paraphrase "広告をするとき" en "date of the advertisement"] «割賦販売法».«第二十九条の二の広告».«広告をした日»
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（広告に表示する）。 -/
-@[provision "29_2/3", term "第二十九条の二第三項の経済産業省令・内閣府令で定めるところ"
-  en "manner specified by ordinance (Article 29-2(3))" status "delegated"]
+@[provision "29_2/3", term "経済産業省令・内閣府令で定めるところ" context "第二十九条の二第三項" en "manner specified by ordinance (Article 29-2(3))" status "delegated"]
 def «第二十九条の二第三項の省令で定めるところによる» (x : «第二十九条の二の広告») : Prop :=
   x.«経済産業省令・内閣府令で定めるところにより表示した» = true
 
@@ -441,8 +436,7 @@ instance (x : «第二十九条の二の広告») : Decidable («第二十九条
 指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告をするときは、
 経済産業省令・内閣府令で定めるところにより、当該広告に、それぞれ第一項各号又は前項各号の
 事項を表示しなければならない。広告をする間の常時の義務。 -/
-@[provision "29_2/3", term "ローン提携販売条件の広告の表示義務"
-  en "duty to display loan-tie-up sale conditions in advertising"]
+@[provision "29_2/3", term "ローン提携販売条件の広告の表示義務" paraphrase "当該広告に、それぞれ第一項各号又は前項各号の事項を表示しなければならない" en "duty to display loan-tie-up sale conditions in advertising"]
 def «第二十九条の二第三項の義務» (x : «第二十九条の二の広告») : Option Deadline :=
   if «第二十九条の二第三項の広告をするとき» x then some .continuing else none
 

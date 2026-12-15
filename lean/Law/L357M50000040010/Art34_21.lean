@@ -70,6 +70,10 @@ structure «基準議決権数超過保有の承認の申請» where
   /-- 第二項: 金融庁長官が、やむを得ないと認められる理由があるかどうかを審査したか。 -/
   «やむを得ないと認められる理由があるかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_21/1", term "法第五十二条の二十四第二項ただし書の規定による承認を受けようとする" en "seeks approval under the proviso to Article 52-24, paragraph 2 of the Act"] «銀行法施行規則».«基準議決権数超過保有の承認の申請».«法第五十二条の二十四第二項ただし書の承認に係る»
+attribute [provision "34_21/1", term "承認申請書を金融庁長官に提出した" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出" en "has submitted the written application for approval to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«基準議決権数超過保有の承認の申請».«基準議決権数超過保有の承認申請書を提出した»
+attribute [provision "34_21/1", term "承認申請書に添付した書面" paraphrase "承認申請書に次に掲げる書面を添付して" en "documents attached to the written application for approval"] «銀行法施行規則».«基準議決権数超過保有の承認の申請».«基準議決権数超過保有の承認申請書に添付した書面»
+attribute [provision "34_21/2", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency as to whether there is an unavoidable reason to hold voting rights exceeding the base number"] «銀行法施行規則».«基準議決権数超過保有の承認の申請».«やむを得ないと認められる理由があるかどうかを審査した»
 
 /-! ## 法第五十二条の二十四の参照 -/
 
@@ -187,8 +191,7 @@ def «基準議決権数超過保有の承認の添付すべき書面» : List �
 
 /-- 第一項: 銀行持株会社は、法第五十二条の二十四第二項ただし書の規定による承認を受けようとするときは、
 承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_21/1", term "基準議決権数超過保有の承認申請書の提出"
-    en "filing of the application for approval to hold voting rights above the base number"]
+@[provision "34_21/1", term "基準議決権数を超えて議決権を保有することについての承認申請書の提出" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "filing of the application for approval to hold voting rights above the base number"]
 def «基準議決権数超過保有の承認申請書の提出義務» (w : «関係者»)
     (x : «基準議決権数超過保有の承認の申請») : Option Deadline :=
   if «基準議決権数超過保有の承認を受けようとする» w x then some .continuing else none
@@ -232,8 +235,7 @@ instance (w : «関係者») (x : «基準議決権数超過保有の承認の�
 /-- 第二項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社又は
 その子会社が基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由があるか
 どうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_21/2", term "基準議決権数超過保有の承認の審査"
-    en "examination of an application for approval to hold voting rights above the base number"]
+@[provision "34_21/2", term "基準議決権数を超えて議決権を保有することについての承認の審査" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for approval to hold voting rights above the base number"]
 def «基準議決権数超過保有の承認の審査義務» (w : «関係者»)
     (x : «基準議決権数超過保有の承認の申請») : Option Deadline :=
   if «第三十四条の二十一第一項の規定による承認の申請があつた» w x then some .continuing else none

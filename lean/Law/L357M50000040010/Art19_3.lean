@@ -120,6 +120,8 @@ structure «第十九条の三_子会社等に関する記載» where
   /-- 当該子会社等について記載した事項。 -/
   «第十九条の三_子会社等について記載した事項» : List «第十九条の三第一項第一号ロ_記載事項»
   deriving Repr, DecidableEq
+attribute [provision "19_3/1/1/2", term "銀行の子会社等" en "subsidiary, etc. of the bank"] «銀行法施行規則».«第十九条の三_子会社等に関する記載».«第十九条の三_記載した子会社等の番号»
+attribute [provision "19_3/1/1/2", term "子会社等について記載した事項" paraphrase "銀行の子会社等に関する次に掲げる事項" en "matters stated on the subsidiary, etc."] «銀行法施行規則».«第十九条の三_子会社等に関する記載».«第十九条の三_子会社等について記載した事項»
 
 /-- 第一項: 一の銀行が当該銀行及び子会社等につき連結して記載した一の説明書類（法第二十一条第二項前段）に関する事実。 -/
 @[provision "19_3/1"]
@@ -149,6 +151,11 @@ structure «第十九条の三_連結の説明書類の事実» where
   /-- 記載した事項（第一号ロを除く。）。 -/
   «第十九条の三_記載した事項» : List «第十九条の三第一項_記載事項»
   deriving Repr, DecidableEq
+attribute [provision "19_3/1", term "説明書類の別" paraphrase "中間説明書類" en "category of the explanatory document"] «銀行法施行規則».«第十九条の三_連結の説明書類の事実».«第十九条の三_書類の別»
+attribute [provision "19_3/1/1", term "説明書類の内容に重要な影響を与えない子会社等" en "subsidiary, etc. that has no material effect on the content of the explanatory documents"] «銀行法施行規則».«第十九条の三_連結の説明書類の事実».«第十九条の三_説明書類の内容に重要な影響を与えない子会社等の番号»
+attribute [provision "19_3/1/3/6", term "会社法第三百九十六条第一項による会計監査人の監査を受けている" en "has received an audit by an accounting auditor under Article 396, paragraph 1 of the Companies Act on the documents prepared under Article 20, paragraph 2 of the Act"] «銀行法施行規則».«第十九条の三_連結の説明書類の事実».«第十九条の三_法第二十条第二項の書面について会計監査人の監査を受けている»
+attribute [provision "19_3/1/3/8", term "連結自己資本比率及び連結レバレッジ比率の算定に関する外部監査を受けている" paraphrase "算定に関する外部監査を受けている" en "has received an external audit on the calculation of the consolidated capital adequacy ratio and consolidated leverage ratio"] «銀行法施行規則».«第十九条の三_連結の説明書類の事実».«第十九条の三_連結自己資本比率等の算定に関する外部監査を受けている»
+attribute [provision "19_3/1", term "記載した事項" paraphrase "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第十九条の三_連結の説明書類の事実».«第十九条の三_記載した事項»
 
 /-! ## 判断の前提 -/
 
@@ -158,7 +165,7 @@ def «第十九条の三の銀行» (x : «第十九条の三_連結の説明書
   x.«第十九条の三_第十四条の二の事実».«第十四条の二の対象の銀行»
 
 /-- 第一項第一号括弧書: 子会社等 c が説明書類の内容に重要な影響を与えない子会社等である（判断）。 -/
-@[provision "19_3/1/1", term "説明書類の内容に重要な影響を与えない子会社等（連結の説明書類）"
+@[provision "19_3/1/1", term "説明書類の内容に重要な影響を与えない子会社等" context "連結の説明書類"
     en "subsidiaries etc. without material effect on the consolidated explanatory documents" status "open"]
 def «第十九条の三_説明書類の内容に重要な影響を与えない子会社等»
     (x : «第十九条の三_連結の説明書類の事実») (c : «主体») : Prop :=
@@ -212,7 +219,7 @@ instance (x : «第十九条の三_連結の説明書類の事実») :
 
 /-- 第五号: 事業年度の末日（中間説明書類にあつては、中間事業年度の末日）において、重要事象等（第十九条の二第一項
 第七号）が存在する（判断）。 -/
-@[provision "19_3/1/5", term "重要事象等（連結の説明書類）" en "material events, etc. (consolidated)" status "open"]
+@[provision "19_3/1/5", term "重要事象等" context "連結の説明書類" en "material events, etc. (consolidated)" status "open"]
 def «第十九条の三第一項第五号_重要事象等が存在する» (x : «第十九条の三_連結の説明書類の事実») : Prop :=
   x.«第十九条の三_事業年度の末日において重要事象等が存在する» = true
 
@@ -360,7 +367,7 @@ instance (x : «第十九条の三_連結の説明書類の事実») : Decidable
   unfold «第十九条の三第一項_破産更生債権等の合計額を記載した»; infer_instance
 
 /-- 第三号ハ: 自己資本の充実の状況について金融庁長官が別に定める事項（告示への委任）を記載した。 -/
-@[provision "19_3/1/3/3", term "自己資本の充実の状況について金融庁長官が別に定める事項（連結の説明書類）" en "matters on capital adequacy set separately by the Commissioner of the Financial Services Agency (consolidated explanatory documents)" status "delegated"]
+@[provision "19_3/1/3/3", term "自己資本の充実の状況について金融庁長官が別に定める事項" context "連結の説明書類" en "matters on capital adequacy set separately by the Commissioner of the Financial Services Agency (consolidated explanatory documents)" status "delegated"]
 def «第十九条の三第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した» (x : «第十九条の三_連結の説明書類の事実») : Prop :=
   «第十九条の三第一項_記載事項».«自己資本の充実の状況について金融庁長官が別に定める事項» ∈ x.«第十九条の三_記載した事項»
 
@@ -368,7 +375,7 @@ instance (x : «第十九条の三_連結の説明書類の事実») : Decidable
   unfold «第十九条の三第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した»; infer_instance
 
 /-- 第三号ニ: 経営の健全性の状況について金融庁長官が別に定める事項（ハに掲げる事項を除く。告示への委任）を記載した。 -/
-@[provision "19_3/1/3/4", term "経営の健全性の状況について金融庁長官が別に定める事項（連結の説明書類）" en "matters on soundness of management set separately by the Commissioner of the Financial Services Agency (consolidated explanatory documents)" status "delegated"]
+@[provision "19_3/1/3/4", term "経営の健全性の状況について金融庁長官が別に定める事項" context "連結の説明書類" en "matters on soundness of management set separately by the Commissioner of the Financial Services Agency (consolidated explanatory documents)" status "delegated"]
 def «第十九条の三第一項_経営の健全性の状況について金融庁長官が別に定める事項を記載した» (x : «第十九条の三_連結の説明書類の事実») : Prop :=
   «第十九条の三第一項_記載事項».«経営の健全性の状況について金融庁長官が別に定める事項» ∈ x.«第十九条の三_記載した事項»
 
@@ -411,7 +418,7 @@ instance (x : «第十九条の三_連結の説明書類の事実») : Decidable
   unfold «第十九条の三第一項_外部監査を受けている旨を記載した»; infer_instance
 
 /-- 第四号: 報酬等（報酬、賞与その他の職務執行の対価として銀行若しくはその子会社等から受ける財産上の利益又は労働基準法第十一条に規定する賃金）に関する事項であつて、銀行及びその子会社等の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるものを記載した。 -/
-@[provision "19_3/1/4", term "報酬等に関する事項（連結の説明書類）" en "matters on remuneration set separately by the Commissioner of the Financial Services Agency (consolidated explanatory documents)" status "delegated"]
+@[provision "19_3/1/4", term "報酬等に関する事項" context "連結の説明書類" paraphrase "銀行及びその子会社等の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるもの" en "matters on remuneration, etc. of the bank and its subsidiaries, etc. set separately by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十九条の三第一項_報酬等に関する事項を記載した» (x : «第十九条の三_連結の説明書類の事実») : Prop :=
   «第十九条の三第一項_記載事項».«報酬等に関する事項» ∈ x.«第十九条の三_記載した事項»
 
@@ -588,8 +595,7 @@ instance (x : «第十九条の三_連結の説明書類の事実») :
 /-- 第一項: 法第二十一条第二項前段に規定する内閣府令で定めるもの（連結して記載する説明書類の事項）は、第一号〜第六号に
 掲げる事項（中間説明書類にあつては、第一号、第三号ヘ及び第四号に掲げる事項を除く。）とする。その事項をすべて
 記載した。 -/
-@[provision "19_3/1", term "説明書類に連結して記載する内閣府令で定める事項"
-    en "matters to be stated in the consolidated explanatory documents of a bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
+@[provision "19_3/1", term "説明書類に連結して記載する内閣府令で定める事項" paraphrase "法第二十一条第二項前段に規定する内閣府令で定めるもの" en "matters to be stated in the consolidated explanatory documents of a bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
 def «第十九条の三第一項の事項を記載した» (x : «第十九条の三_連結の説明書類の事実») : Prop :=
   (¬ «第十九条の二_中間説明書類» x.«第十九条の三_書類の別» →
     «第十九条の三第一項第一号の事項を記載した» x) ∧

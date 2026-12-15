@@ -36,6 +36,7 @@ structure «第三十四条の二の七の交付する書面» where
   なる旨を記載したか。 -/
   «第三十四条の二の七_承諾を行つた外国銀行代理銀行のみから特定投資家以外の顧客として取り扱われる旨を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_7/1", term "特定投資家以外の顧客として取り扱われることになる旨を記載した" paraphrase "特定投資家以外の顧客として取り扱われることになる旨" en "has stated that the applicant will be treated as a customer other than a professional investor only by the foreign bank agency bank that gave consent"] «銀行法施行規則».«第三十四条の二の七の交付する書面».«第三十四条の二の七_承諾を行つた外国銀行代理銀行のみから特定投資家以外の顧客として取り扱われる旨を記載した»
 
 /-- 第三十四条の二の七: 外国銀行代理銀行の交付する書面を、銀行についての第十四条の十一の七の書面として読む
 （承諾を行つた「銀行」を「外国銀行代理銀行」と読む。）。 -/
@@ -51,8 +52,7 @@ def «第三十四条の二の七_第十四条の十一の七の書面» (x : «
 事項は、申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた外国銀行代理銀行のみから対象
 契約（同項に規定する対象契約をいう。）に関して特定投資家以外の顧客として取り扱われることになる旨とする。書面に
 その旨を記載した（第十四条の十一の七と同じ。）。 -/
-@[provision "34_2_7/1", term "特定投資家以外の顧客として取り扱う場合の書面のその他の記載事項（外国銀行代理銀行）"
-    en "other matters to be stated in the document on treatment as a non-professional investor (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_第三十四条の二の申出».«第五十二条の二の五_第三十四条の二第三項の書面に内閣府令で定める事項を記載した»]
+@[provision "34_2_7/1", term "特定投資家以外の顧客として取り扱われることになる旨" context "外国銀行代理銀行" en "statement that the applicant will be treated as a customer other than a professional investor", defines «銀行法».«第五十二条の二の五_第三十四条の二の申出».«第五十二条の二の五_第三十四条の二第三項の書面に内閣府令で定める事項を記載した»]
 def «第三十四条の二の七第一項の事項を記載した» (x : «第三十四条の二の七の交付する書面») : Prop :=
   «第十四条の十一の七第一項の事項を記載した» («第三十四条の二の七_第十四条の十一の七の書面» x)
 

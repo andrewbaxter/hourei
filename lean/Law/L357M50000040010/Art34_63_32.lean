@@ -49,6 +49,9 @@ structure «第三十四条の六十三の三十二_種類及び内容の提示�
   /-- 第二号: 相手方にファイルへの記録の方式を示したか。 -/
   «第三十四条の六十三の三十二_ファイルへの記録の方式を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_32/1/1", term "電子決済等取扱業者が使用する提供の方法" paraphrase "前条第一項各号" en "method of providing the matters indicated"] «銀行法施行規則».«第三十四条の六十三の三十二_種類及び内容の提示».«第三十四条の六十三の三十二_示した提供の方法»
+attribute [provision "34_63_32/1/1", term "電子決済等取扱業者が使用する同意を得る方法" paraphrase "第三十四条の六十三の三十四第一項各号" en "method of obtaining consent indicated"] «銀行法施行規則».«第三十四条の六十三の三十二_種類及び内容の提示».«第三十四条の六十三の三十二_示した同意を得る方法»
+attribute [provision "34_63_32/1/2", term "ファイルへの記録の方式を示した" paraphrase "ファイルへの記録の方式" en "has indicated the format of recording to files"] «銀行法施行規則».«第三十四条の六十三の三十二_種類及び内容の提示».«第三十四条の六十三の三十二_ファイルへの記録の方式を示した»
 
 /-! ## 各号 -/
 
@@ -105,8 +108,7 @@ instance (x : «第三十四条の六十三の三十二_種類及び内容の提
 /-- 第一項: 令第十六条の八の三において準用する令第四条の三第一項及び令第十六条の八の四において準用する令第四条の四
 第一項の規定により示すべき方法の種類及び内容は、次に掲げる事項（第一号及び第二号）とする。電子決済等取扱業者が示す
 べき種類及び内容をすべて示した。 -/
-@[provision "34_63_32/1", term "示すべき電磁的方法の種類及び内容（電子決済等取扱業者）"
-    en "type and content of the electronic or magnetic means to be indicated (electronic payment handling service provider)"]
+@[provision "34_63_32/1", term "示すべき方法の種類及び内容" context "電子決済等取扱業者" en "type and content of the method to be indicated"]
 def «第三十四条の六十三の三十二第一項_示すべき種類及び内容を示した» (w : «関係者»)
     (x : «第三十四条の六十三の三十二_種類及び内容の提示») : Prop :=
   «第三十四条の六十三の三十二第一項第一号_使用する方法を示した» w x ∧

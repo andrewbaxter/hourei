@@ -93,6 +93,12 @@ structure «指定信用情報機関の指定の申請» where
   場合に限つて問う。）。 -/
   «添付した電磁的記録が経済産業省令で定めるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_37/1", term "前条第一項の規定による指定を受けようとする" en "seeks the designation under paragraph 1 of the preceding article"] «割賦販売法».«指定信用情報機関の指定の申請».«指定を受けようとする»
+attribute [provision "35_3_37/1", term "申請書に記載した事項" paraphrase "次の事項を記載した申請書" en "matters stated in the application"] «割賦販売法».«指定信用情報機関の指定の申請».«記載した事項»
+attribute [provision "35_3_37/1/4", term "特定信用情報提供等業務及び特定信用情報提供等業務に付随する業務以外の業務を行う" en "conducts business other than the specified credit information provision business and business incidental to it"] «割賦販売法».«指定信用情報機関の指定の申請».«特定信用情報提供等業務及び付随する業務以外の業務を行う»
+attribute [provision "35_3_37/2", term "添付した書類" paraphrase "次に掲げる書類を添付しなければならない" en "documents attached"] «割賦販売法».«指定信用情報機関の指定の申請».«添付した書類»
+attribute [provision "35_3_37/3", term "電磁的記録で作られている書類" paraphrase "電磁的記録で作られているとき" en "documents prepared as electromagnetic records"] «割賦販売法».«指定信用情報機関の指定の申請».«電磁的記録で作られている書類»
+attribute [provision "35_3_37/3", term "書面に代えて電磁的記録を添付した書類" paraphrase "書面に代えて電磁的記録" en "documents for which an electromagnetic record was attached in place of paper"] «割賦販売法».«指定信用情報機関の指定の申請».«電磁的記録を添付した書類»
 
 namespace «第三十五条の三の三十七»
 
@@ -150,8 +156,7 @@ instance (a : «指定信用情報機関の指定の申請») : Decidable («記
 
 /-- 第一項: 前条第一項の規定による指定を受けようとする者は、次の事項を記載した申請書を経済産業大臣に
 提出しなければならない。期限の定めはなく、指定を受けようとする間継続する。 -/
-@[provision "35_3_37/1", term "指定信用情報機関の指定の申請書の提出"
-    en "submission of the application for designation as a credit information agency"]
+@[provision "35_3_37/1", term "申請書を経済産業大臣に提出しなければならない" en "submission of the application for designation as a credit information agency"]
 def «申請書提出義務» (a : «指定信用情報機関の指定の申請») : Option Deadline :=
   if «指定を受けようとする者» a then some .continuing else none
 
@@ -167,7 +172,7 @@ instance (a : «指定信用情報機関の指定の申請») : Decidable («申
 /-! ## 第二項・第三項 -/
 
 /-- 第二項第五号: 前各号に掲げるもののほか、経済産業省令で定める書類（委任事項）。 -/
-@[provision "35_3_37/2/5", term "経済産業省令で定める書類（指定信用情報機関の指定の申請書）"
+@[provision "35_3_37/2/5", term "経済産業省令で定める書類" context "指定信用情報機関の指定の申請書"
     en "documents specified by Ordinance of METI (application for designation as a credit information agency)"
     status "delegated"]
 def «第二項第五号» (a : «指定信用情報機関の指定の申請») : Prop :=
@@ -177,9 +182,7 @@ instance (a : «指定信用情報機関の指定の申請») : Decidable («第
   unfold «第二項第五号»; infer_instance
 
 /-- 第三項括弧書: 電磁的記録（経済産業省令で定めるものに限る。）（委任事項）。 -/
-@[provision "35_3_37/3", term "経済産業省令で定める電磁的記録（指定信用情報機関の指定の申請書）"
-    en "electromagnetic record specified by Ordinance of METI (application for designation as a credit information agency)"
-    status "delegated"]
+@[provision "35_3_37/3", term "電磁的記録（経済産業省令で定めるものに限る。）" context "指定信用情報機関の指定の申請書" en "electromagnetic record specified by Ordinance of METI (application for designation as a credit information agency)" status "delegated"]
 def «経済産業省令で定める電磁的記録» (a : «指定信用情報機関の指定の申請») : Prop :=
   a.«添付した電磁的記録が経済産業省令で定めるものである» = true
 
@@ -251,8 +254,7 @@ instance (a : «指定信用情報機関の指定の申請») : Decidable («添
 
 /-- 第二項: 前項の申請書には、次に掲げる書類を添付しなければならない。義務者は申請書を提出する指定を
 受けようとする者。期限の定めはなく、申請書の提出に伴い継続する。 -/
-@[provision "35_3_37/2", term "指定信用情報機関の指定の申請書の添付書類"
-    en "documents attached to the application for designation as a credit information agency"]
+@[provision "35_3_37/2", term "次に掲げる書類を添付しなければならない" en "documents attached to the application for designation as a credit information agency"]
 def «添付義務» (a : «指定信用情報機関の指定の申請») : Option Deadline :=
   if «指定を受けようとする者» a then some .continuing else none
 

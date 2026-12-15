@@ -68,6 +68,13 @@ structure «第三十四条の二十五の書類の事実» where
   /-- 第五項: 法第五十二条の二十八第五項の措置に用いた方法と装置。 -/
   «第三十四条の二十五_法第五十二条の二十八第五項の措置» : «第十九条第九項の措置の事実»
   deriving Repr, DecidableEq
+attribute [provision "34_25/1", term "書類を作成した様式" paraphrase "別紙様式第十三号第一により" en "form in which the document was prepared"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_書類を作成した様式»
+attribute [provision "34_25/4", term "公告した要旨を定めた様式" paraphrase "要旨は別紙様式第十三号第二に" en "form prescribing the summary that was publicly notified"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告した要旨を定めた様式»
+attribute [provision "34_25/2", term "公告の延期の承認を受けようとする" en "seeks approval for postponement of public notice"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告の延期の承認を受けようとする»
+attribute [provision "34_25/2", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告の延期の承認申請書を提出した日»
+attribute [provision "34_25/2", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告の延期の承認申請書を提出した先»
+attribute [provision "34_25/2", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告の延期の承認申請書に理由書を添付した»
+attribute [provision "34_25/3", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for the postponement"] «銀行法施行規則».«第三十四条の二十五の書類の事実».«第三十四条の二十五_公告の延期についてやむを得ない理由があるかどうかを審査した»
 
 /-- 第三十四条の二十五: 一の銀行持株会社の一の事業年度についての連結貸借対照表等の作成及び公告に関する事実。 -/
 @[provision "34_25/1"]
@@ -140,8 +147,7 @@ def «第三十四条の二十五_法第三項の公告義務» (x : «第三十
 
 /-- 第一項: 書類 k を作成すべき様式。中間連結貸借対照表等は別紙様式第十三号第一、連結貸借対照表等は別紙様式第十三号
 の二第一。 -/
-@[provision "34_25/1", term "中間連結貸借対照表等及び連結貸借対照表等の様式（銀行持株会社）"
-    en "forms of the interim consolidated and consolidated balance sheets, etc. (bank holding company)"]
+@[provision "34_25/1", term "中間連結貸借対照表等及び連結貸借対照表等の様式" context "銀行持株会社" paraphrase "は別紙様式第十三号第一により" en "forms of the interim consolidated and consolidated balance sheets, etc."]
 def «第三十四条の二十五第一項_作成すべき様式» (k : «第三十四条の二十五_書類の別») : «第三十四条の二十五_別紙様式» :=
   match k with
   | .«中間連結貸借対照表等» => .«第十三号第一»
@@ -161,8 +167,7 @@ instance (x : «第三十四条の二十五の事実») (k : «第三十四条�
 /-- 第一項: 法第五十二条の二十八第一項の規定により作成すべき中間連結貸借対照表等（同条第二項の規定により作成された
 電磁的記録を含む。）は別紙様式第十三号第一により、連結貸借対照表等（同）は別紙様式第十三号の二第一により作成しなければ
 ならない。書類 k について同条第一項の作成の義務が生ずるとき、期限の定めのない義務として生ずる。 -/
-@[provision "34_25/1", term "銀行持株会社の連結貸借対照表等の様式による作成義務"
-    en "duty to prepare consolidated balance sheets, etc. in the prescribed forms (bank holding company)"]
+@[provision "34_25/1", term "連結貸借対照表等の様式による作成義務" context "銀行持株会社" paraphrase "別紙様式第十三号の二第一により作成しなければならない" en "duty to prepare consolidated balance sheets, etc. in the prescribed forms"]
 def «第三十四条の二十五第一項_様式による作成義務» (x : «第三十四条の二十五の事実») (k : «第三十四条の二十五_書類の別») :
     Option Deadline :=
   if («第三十四条の二十五_法の作成義務» x k).isSome = true then some .continuing else none
@@ -190,8 +195,7 @@ def «第三十四条の二十五第二項_三月の期間の末日» (x : «第
 /-- 第二項: 銀行持株会社は、法第五十二条の二十八第三項ただし書の規定による公告の延期の承認を受けようとするときは、
 承認申請書に理由書を添付して金融庁長官等に提出しなければならない。書類 k について同項の公告の義務を負う銀行持株会社が
 承認を受けようとするとき、延期を要する三月の期間の末日に先立つて提出する。 -/
-@[provision "34_25/2", term "銀行持株会社の公告の延期の承認申請書の提出"
-    en "submission of the application for approval of postponement of public notice (bank holding company)"]
+@[provision "34_25/2", term "公告の延期の承認申請書の提出" context "銀行持株会社" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public notice"]
 def «第三十四条の二十五第二項_承認申請書提出義務» (x : «第三十四条の二十五の事実») (k : «第三十四条の二十五_書類の別») :
     Option Deadline :=
   if «第五十二条の二十八_銀行持株会社である» x.«第三十四条の二十五_法第五十二条の二十八の事実» ∧
@@ -233,8 +237,7 @@ instance (x : «第三十四条の二十五の事実») (k : «第三十四条�
 /-- 第三項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が法第五十二条の
 二十八第三項ただし書の規定による公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する
 ものとする。期限の定めはない。 -/
-@[provision "34_25/3", term "銀行持株会社の公告の延期の承認の審査"
-    en "examination of an application for approval of postponement of public notice (bank holding company)"]
+@[provision "34_25/3", term "公告の延期の承認の審査" context "銀行持株会社" paraphrase "公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for approval of postponement of public notice"]
 def «第三十四条の二十五第三項_審査義務» (x : «第三十四条の二十五の事実») (k : «第三十四条の二十五_書類の別») :
     Option Deadline :=
   if «第三十四条の二十五第三項_承認の申請があつた» x k then some .continuing else none
@@ -268,8 +271,7 @@ instance (x : «第三十四条の二十五の事実») (k : «第三十四条�
 
 /-- 第四項: 法第五十二条の二十八第四項の規定により銀行持株会社が公告すべき中間連結貸借対照表等の要旨は別紙様式第十三号
 第二に、連結貸借対照表等の要旨は別紙様式第十三号の二第二に定めるものとする。 -/
-@[provision "34_25/4", term "銀行持株会社が公告すべき連結貸借対照表等の要旨"
-    en "summary of the consolidated balance sheet, etc. to be publicly notified by a bank holding company"]
+@[provision "34_25/4", term "連結貸借対照表等の要旨" context "銀行持株会社" en "summary of the (interim) consolidated balance sheet, etc. to be publicly notified"]
 def «第三十四条の二十五第四項_要旨の様式» (k : «第三十四条の二十五_書類の別») : «第三十四条の二十五_別紙様式» :=
   match k with
   | .«中間連結貸借対照表等» => .«第十三号第二»
@@ -304,8 +306,7 @@ instance (m : «第十九条第九項の措置の事実») : Decidable («第三
 /-- 第五項: 法第五十二条の二十八第五項の規定による措置は、第十九条第七項第一号ロに掲げる方法のうち、インターネットに
 接続された自動公衆送信装置を使用する方法によつて行うものとする。同条第四項の銀行持株会社が書類 k について措置をとつた
 ときに、期限の定めのない義務として生ずる。 -/
-@[provision "34_25/5", term "法第五十二条の二十八第五項の措置の方法"
-    en "method of the measure under Article 52-28(5) of the Act"]
+@[provision "34_25/5", term "法第五十二条の二十八第五項の措置の方法" paraphrase "インターネットに接続された自動公衆送信装置を使用する方法" en "method of the measure under Article 52-28(5) of the Act"]
 def «第三十四条の二十五第五項_措置の方法の義務» (x : «第三十四条の二十五の事実») (k : «第三十四条の二十五_書類の別») :
     Option Deadline :=
   if «第五十二条の二十八第四項_公告方法が日刊新聞紙に掲載する方法である銀行持株会社»

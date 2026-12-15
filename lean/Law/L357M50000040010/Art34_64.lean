@@ -34,6 +34,7 @@ structure «第三十四条の六十四の事実» where
   場合の、承継した者（関係者のうちの一）の番号。電子決済等取扱業の全部を承継させていなければ none。 -/
   «第三十四条の六十四_電子決済等取扱業の全部を承継した者の番号» : Option Nat
   deriving Repr, DecidableEq
+attribute [provision "34_64/1", term "電子決済等取扱業の全部を承継した者" paraphrase "電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた" en "person that succeeded to the entire electronic payment handling service"] «銀行法施行規則».«第三十四条の六十四の事実».«第三十四条の六十四_電子決済等取扱業の全部を承継した者の番号»
 
 /-! ## 第一項 -/
 
@@ -66,8 +67,7 @@ instance (x : «第三十四条の六十四の事実») :
 
 /-- 第一項: 法第五十二条の六十の三十七に規定する内閣府令で定める場合は、電子決済等取扱業者が事業譲渡、合併又は
 会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた場合とする。 -/
-@[provision "34_64/1", term "登録の取消しに伴う債務の履行の完了等が不要な場合"
-    en "cases where completion of performance of obligations etc. upon revocation of registration is not required", defines «銀行法».«第五十二条の六十の三十七_おそれが少ない場合として内閣府令で定める場合»]
+@[provision "34_64/1", term "登録の取消しに伴う債務の履行の完了等が不要な場合" paraphrase "法第五十二条の六十の三十七に規定する内閣府令で定める場合" en "cases where completion of performance of obligations etc. upon revocation of registration is not required", defines «銀行法».«第五十二条の六十の三十七_おそれが少ない場合として内閣府令で定める場合»]
 def «第三十四条の六十四_内閣府令で定める場合» (x : «第三十四条の六十四の事実») : Prop :=
   «第三十四条の六十四_全部を他の電子決済等取扱業者に承継させた» x
 

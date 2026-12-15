@@ -43,6 +43,10 @@ structure «事実» where
   /-- 第二項: 通知が遅滞なくされたか（判断を要する事項）。 -/
   «登録をした旨を遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33/1", term "前条第一項各号に掲げる事項を包括信用購入あつせん業者登録簿に登録した" paraphrase "前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録しなければならない" en "has entered the matters listed in the items of paragraph 1 of the preceding Article in the register"] «割賦販売法».«第三十三条».«事実».«前条第一項各号に掲げる事項を登録簿に登録した»
+attribute [provision "33/1", term "登録年月日を包括信用購入あつせん業者登録簿に登録した" paraphrase "登録年月日を包括信用購入あつせん業者登録簿に登録しなければならない" en "has entered the date of registration in the register"] «割賦販売法».«第三十三条».«事実».«登録年月日を登録簿に登録した»
+attribute [provision "33/2", term "登録をした旨を通知した日" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "date of notifying the applicant of the registration"] «割賦販売法».«第三十三条».«事実».«登録をした旨を通知した日»
+attribute [provision "33/2", term "遅滞なく、その旨を当該登録の申請をした者に通知した" paraphrase "遅滞なく、その旨を当該登録の申請をした者に通知しなければならない" en "has notified the applicant of the registration without delay"] «割賦販売法».«第三十三条».«事実».«登録をした旨を遅滞なく通知した»
 
 /-- 第一項: 前条第一項の規定による登録の申請があつた（第三十一条の登録を受けようとする者が、前条第一項各号の
 事項を記載した申請書を経済産業大臣に提出した。）。 -/
@@ -57,8 +61,7 @@ instance (x : «事実») : Decidable («前条第一項の規定による登録
 /-- 第一項: 経済産業大臣は、前条第一項の規定による登録の申請があつたときは、次条第一項の規定により登録を
 拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録
 しなければならない（判断の日について）。期限の定めはない。 -/
-@[provision "33/1", term "包括信用購入あつせん業者登録簿への登録"
-    en "entry in the register of comprehensive credit purchase intermediaries"]
+@[provision "33/1", term "包括信用購入あつせん業者登録簿への登録" paraphrase "包括信用購入あつせん業者登録簿に登録しなければならない" en "entry in the register of comprehensive credit purchase intermediaries"]
 def «第一項の義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «前条第一項の規定による登録の申請があつた» x ∧
       ¬ «第三十三条の二».«登録を拒否すべき場合» «基準日» x.«審査» then
@@ -93,8 +96,7 @@ def «第三十一条の登録をした日» (x : «事実») : Option Date :=
 
 /-- 第二項: 経済産業大臣は、第三十一条の登録をしたときは、遅滞なく、その旨を当該登録の申請をした者に通知
 しなければならない。 -/
-@[provision "33/2", term "包括信用購入あつせん業者の登録の通知"
-    en "notice of registration of comprehensive credit purchase intermediary"]
+@[provision "33/2", term "包括信用購入あつせん業者の登録の通知" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "notice of registration of comprehensive credit purchase intermediary"]
 def «第二項の義務» (x : «事実») : Option Deadline :=
   if «第三十三条の二».«第三十二条第一項の申請書を提出した者» x.«審査» ∧
       («第三十一条の登録をした日» x).isSome = true then

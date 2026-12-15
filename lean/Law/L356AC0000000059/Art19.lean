@@ -36,6 +36,7 @@ structure «第十四条の二第二号の特殊の関係» where
   /-- 当該銀行と内閣府令で定める特殊の関係のある会社の番号（内閣府令で定める。）。 -/
   «第十四条の二第二号の銀行と特殊の関係のある会社の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "19/2", term "子会社等" en "subsidiary, etc. of the bank"] «銀行法».«第十四条の二第二号の特殊の関係».«第十四条の二第二号の銀行と特殊の関係のある会社の番号»
 
 /-- 第二項: 銀行 b と本条の特殊の関係の入力から第十四条の二の銀行の事実を作る（同条の基準に係る
 入力は子会社等の判定に用いないので偽とする。）。 -/
@@ -68,6 +69,7 @@ structure «第十九条の報告書の提出» where
   /-- 第三項: 当該報告書が、内閣府令で定める記載事項（業務及び財産の状況）を記載しているか。 -/
   «第十九条の報告書が内閣府令で定める記載事項を記載している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission to the Prime Minister"] «銀行法».«第十九条の報告書の提出».«第十九条の報告書を内閣総理大臣に提出した日»
 
 /-- 第十九条: 一の事業年度について、銀行の業務報告書等の作成及び提出に関する事実。 -/
 @[provision "19/1"]
@@ -91,6 +93,7 @@ structure «第十九条の業務報告書等の事実» where
   （子会社等を有する場合に限り問う。）。 -/
   «第十九条第二項の連結した業務報告書» : «第十九条の報告書の提出»
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "当該事業年度の四月一日の属する年" paraphrase "当該事業年度の四月一日から九月三十日までの期間" en "year in which April 1 of the business year falls"] «銀行法».«第十九条の業務報告書等の事実».«当該事業年度の四月一日の属する年»
 
 /-! ## 第三項 -/
 

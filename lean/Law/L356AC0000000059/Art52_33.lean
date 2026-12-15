@@ -72,6 +72,7 @@ structure «第五十二条の三十三第三項の命令の事実» where
   要する事項）。 -/
   «第五十二条の三十三第三項_命ずる措置が業務の健全かつ適切な運営を確保するために必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_33/3", term "当該銀行持株会社の子会社である銀行" en "bank to which the order is addressed"] «銀行法».«第五十二条の三十三第三項の命令の事実».«第五十二条の三十三第三項の命令の相手方の銀行の番号»
 
 /-- 第五十二条の三十三: 一の銀行持株会社に対する一の命令に関する事実。 -/
 @[provision "52_33/1"]
@@ -106,6 +107,13 @@ structure «第五十二条の三十三の命令の事実» where
   その事実（そうでなければ none）。 -/
   «第五十二条の三十三第三項の命令» : Option «第五十二条の三十三第三項の命令の事実»
   deriving Repr, DecidableEq
+attribute [provision "52_33/1", term "当該銀行持株会社の子会社である銀行" en "subsidiary bank of the bank holding company"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三の子会社である銀行の番号»
+attribute [provision "52_33/1", term "銀行持株会社の業務又は銀行持株会社及びその子会社等の財産の状況" en "status of the business of the bank holding company or of the property of it and its subsidiaries"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三の判断の基礎とした状況»
+attribute [provision "52_33/1", term "業務の健全かつ適切な運営を確保するため必要があると認める" en "deems it necessary to ensure the sound and appropriate management of the bank's business"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三_業務の健全かつ適切な運営を確保するため必要があると認める»
+attribute [provision "52_33/1", term "命令の日" paraphrase "改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずる" en "date of the order"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三の命令の日»
+attribute [provision "52_33/1", term "命令の内容" paraphrase "改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずる" en "content of the order"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三の命令の内容»
+attribute [provision "52_33/1", term "措置を講ずべき事項を示した" paraphrase "措置を講ずべき事項及び期限を示して" en "has indicated the matters on which measures are to be taken"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三_措置を講ずべき事項を示した»
+attribute [provision "52_33/1", term "改善計画が提出されている" paraphrase "提出された改善計画" en "an improvement plan has been submitted"] «銀行法».«第五十二条の三十三の命令の事実».«第五十二条の三十三_改善計画が提出されている»
 
 /-! ## 第一項 -/
 
@@ -157,7 +165,7 @@ instance (x : «第五十二条の三十三の命令の事実») :
   unfold «第五十二条の三十三_必要があると認めるとき»; split <;> infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_33/1", term "その必要の限度において（第五十二条の三十三）"
+@[provision "52_33/1", term "その必要の限度において" context "第五十二条の三十三"
     en "to the extent necessary (Article 52-33)" status "open"]
 def «第五十二条の三十三_その必要の限度» (x : «第五十二条の三十三の命令の事実») : Prop :=
   x.«第五十二条の三十三_その必要の限度においてする» = true
@@ -166,7 +174,7 @@ instance (x : «第五十二条の三十三の命令の事実») : Decidable («
   unfold «第五十二条の三十三_その必要の限度»; infer_instance
 
 /-- 第一項: 監督上必要な措置（判断を要する事項）。 -/
-@[provision "52_33/1", term "監督上必要な措置（第五十二条の三十三）"
+@[provision "52_33/1", term "監督上必要な措置" context "第五十二条の三十三"
     en "measures necessary for supervision (Article 52-33)" status "open"]
 def «第五十二条の三十三_監督上必要な措置» (x : «第五十二条の三十三の命令の事実») : Prop :=
   x.«第五十二条の三十三_命ずる措置が監督上必要である» = true
@@ -194,8 +202,7 @@ instance (x : «第五十二条の三十三の命令の事実») : Decidable («
 当該銀行持株会社に対し、措置を講ずべき事項及び期限を示して、当該銀行の経営の健全性を確保するための
 改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な
 措置を命ずることができる。 -/
-@[provision "52_33/1", term "銀行持株会社に対する改善計画の提出の求め等"
-    en "request to a bank holding company to submit an improvement plan etc."]
+@[provision "52_33/1", term "銀行持株会社に対する改善計画の提出の求め等" paraphrase "改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずることができる" en "request to a bank holding company to submit an improvement plan etc."]
 def «第五十二条の三十三第一項の命令をすることができる» (x : «第五十二条の三十三の命令の事実») : Prop :=
   «第五十二条の三十三_必要があると認めるとき» x ∧ «第五十二条の三十三第一項の命令の要件» x
 
@@ -208,9 +215,7 @@ instance (x : «第五十二条の三十三の命令の事実») :
 /-- 第二項: 命令が、内閣府令・財務省令で定める銀行持株会社及びその子会社等の自己資本の充実の状況に
 係る区分に応じ、同令で定めるものである（委任事項）。 -/
 @[provision "52_33/2",
-    term "銀行持株会社及びその子会社等の自己資本の充実の状況に係る区分に応じ内閣府令・財務省令で定める命令"
-    en "order specified by Cabinet Office Order and Ministry of Finance Order according to the category of capital adequacy of a bank holding company and its subsidiaries"
-    status "delegated"]
+    term "銀行持株会社及びその子会社等の自己資本の充実の状況に係る区分に応じ内閣府令・財務省令で定めるもの" en "order specified by Cabinet Office Order and Ministry of Finance Order according to the category of capital adequacy of a bank holding company and its subsidiaries" status "delegated"]
 def «第五十二条の三十三第二項の区分に応じ定める命令» (a : «第五十二条の三十三第二項の命令の事実») : Prop :=
   a.«第五十二条の三十三_区分に応じ内閣府令・財務省令で定める命令である» = true
 
@@ -221,8 +226,7 @@ instance (a : «第五十二条の三十三第二項の命令の事実») :
 /-- 第二項: 前項の規定による命令（改善計画の提出を求めることを含む。）であつて、銀行持株会社及びその
 子会社等の自己資本の充実の状況によつて必要があると認めるときにするものは、内閣府令・財務省令で定める
 区分に応じ同令で定めるものでなければならない。自己資本の充実の状況によらない命令には適用がない。 -/
-@[provision "52_33/2", term "銀行持株会社に対する自己資本の充実の状況による命令の制限"
-    en "restriction on orders to a bank holding company based on capital adequacy"]
+@[provision "52_33/2", term "銀行持株会社に対する自己資本の充実の状況による命令の制限" paraphrase "自己資本の充実の状況に係る区分に応じ内閣府令・財務省令で定めるものでなければならない" en "restriction on orders to a bank holding company based on capital adequacy"]
 def «第五十二条の三十三第二項に適合する» (x : «第五十二条の三十三の命令の事実») : Prop :=
   ∀ a ∈ x.«第五十二条の三十三_自己資本の充実の状況による命令».toList,
     «第五十二条の三十三_銀行持株会社が子会社等を有する» x ∧
@@ -245,7 +249,7 @@ instance (x : «第五十二条の三十三の命令の事実») :
 
 /-- 第三項: 第一項の命令に係る措置の実施の状況に照らして特に必要があると認めるとき（判断を要する
 事項）。 -/
-@[provision "52_33/3", term "措置の実施の状況に照らして特に必要があると認めるとき（第五十二条の三十三）"
+@[provision "52_33/3", term "措置の実施の状況に照らして特に必要があると認めるとき" context "第五十二条の三十三"
     en "when deemed particularly necessary in light of implementation of measures (Article 52-33)"
     status "open"]
 def «第五十二条の三十三第三項_特に必要があると認めるとき» (c : «第五十二条の三十三第三項の命令の事実») : Prop :=
@@ -256,7 +260,7 @@ instance (c : «第五十二条の三十三第三項の命令の事実») :
   unfold «第五十二条の三十三第三項_特に必要があると認めるとき»; infer_instance
 
 /-- 第三項: 当該銀行の業務の健全かつ適切な運営を確保するために必要な措置（判断を要する事項）。 -/
-@[provision "52_33/3", term "業務の健全かつ適切な運営を確保するために必要な措置（第五十二条の三十三）"
+@[provision "52_33/3", term "業務の健全かつ適切な運営を確保するために必要な措置" context "第五十二条の三十三"
     en "measures necessary to ensure sound and appropriate operation of business (Article 52-33)"
     status "open"]
 def «第五十二条の三十三第三項_業務の健全かつ適切な運営を確保するために必要な措置»
@@ -271,8 +275,7 @@ instance (c : «第五十二条の三十三第三項の命令の事実») :
 係る措置の実施の状況に照らして特に必要があると認めるときは、当該銀行持株会社の子会社である銀行に対し、
 その業務の健全かつ適切な運営を確保するために必要な措置を命ずることができる。第三項の命令がなければ
 成立しない。 -/
-@[provision "52_33/3", term "銀行持株会社の子会社である銀行に対する措置命令"
-    en "order to a subsidiary bank of a bank holding company"]
+@[provision "52_33/3", term "銀行持株会社の子会社である銀行に対する措置命令" paraphrase "当該銀行持株会社の子会社である銀行に対し、その業務の健全かつ適切な運営を確保するために必要な措置を命ずることができる" en "order to a subsidiary bank of a bank holding company"]
 def «第五十二条の三十三第三項の命令をすることができる» (x : «第五十二条の三十三の命令の事実») : Prop :=
   «第五十二条の三十三の命令をすることができる» x ∧
   ∃ c ∈ x.«第五十二条の三十三第三項の命令».toList,

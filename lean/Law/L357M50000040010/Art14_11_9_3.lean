@@ -58,12 +58,13 @@ structure «第十四条の十一の九の三の同意の取得» where
   /-- 第二項: 銀行がファイルへの記録を出力することにより書面を作成することができるか。 -/
   «銀行がファイルへの記録を出力することにより書面を作成することができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_9_3/1", term "同意を得る方法" paraphrase "規定する内閣府令で定めるものは、次に掲げるもの" en "method of obtaining consent"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得».«同意を得る方法»
 
 /-! ## 第三項 電子情報処理組織 -/
 
 /-- 第三項: 第一項第一号の「電子情報処理組織」とは、銀行の使用に係る電子計算機と、顧客の使用に
 係る電子計算機とを電気通信回線で接続した電子情報処理組織をいう。その組織を使用する。 -/
-@[provision "14_11_9_3/3", term "電子情報処理組織（同意の取得）"
+@[provision "14_11_9_3/3", term "電子情報処理組織" context "同意の取得"
     en "electronic data processing system (obtaining consent)"]
 def «第十四条の十一の九の三の電子情報処理組織を使用する» (x : «第十四条の十一の九の三の同意の取得») :
     Prop :=
@@ -117,8 +118,7 @@ instance (x : «第十四条の十一の九の三の同意の取得») :
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の二第十二項（同法第三十四条の三
 第三項（同法第三十四条の四第六項において準用する場合を含む。）において準用する場合を含む。）に規定する
 内閣府令で定めるものは、次に掲げるもの（第一号又は第二号の方法）とする。 -/
-@[provision "14_11_9_3/1", term "情報通信の技術を利用した同意の取得の方法"
-    en "method of obtaining consent using information and communications technology"]
+@[provision "14_11_9_3/1", term "情報通信の技術を利用した同意の取得の方法" paraphrase "規定する内閣府令で定めるものは、次に掲げるもの" en "method of obtaining consent using information and communications technology"]
 def «第十四条の十一の九の三第一項の方法» (x : «第十四条の十一の九の三の同意の取得») : Prop :=
   «第十四条の十一の九の三第一項第一号の方法» x ∨ «第十四条の十一の九の三第一項第二号の方法» x
 
@@ -129,8 +129,7 @@ instance (x : «第十四条の十一の九の三の同意の取得») :
 /-! ## 第二項 基準 -/
 
 /-- 第二項: 銀行がファイルへの記録を出力することにより書面を作成することができるものである。 -/
-@[provision "14_11_9_3/2", term "書面を作成することができる方法（同意の取得）"
-    en "method allowing a document to be made by output (obtaining consent)"]
+@[provision "14_11_9_3/2", term "ファイルへの記録を出力することにより書面を作成することができる" context "同意の取得" en "allows a document to be made by outputting the record in a file"]
 def «第十四条の十一の九の三第二項の基準に適合する» (x : «第十四条の十一の九の三の同意の取得») : Prop :=
   x.«銀行がファイルへの記録を出力することにより書面を作成することができる» = true
 
@@ -140,8 +139,7 @@ instance (x : «第十四条の十一の九の三の同意の取得») :
 
 /-- 第二項: 前項各号に掲げる方法は、銀行がファイルへの記録を出力することにより書面を作成することが
 できるものでなければならない。銀行が前項各号の方法により顧客の同意を得るときに、その間継続して負う。 -/
-@[provision "14_11_9_3/2", term "書面を作成することができる方法とする義務（同意の取得）"
-    en "duty that the consent method allow a document to be made by output"]
+@[provision "14_11_9_3/2", term "書面を作成することができるものでなければならない" context "同意の取得" en "duty that the consent method allow a document to be made by output"]
 def «第十四条の十一の九の三第二項の義務» (x : «第十四条の十一の九の三の同意の取得») :
     Option Deadline :=
   if «銀行» x.«同意を得ようとする銀行» ∧ «第十四条の十一の九の三第一項の方法» x then

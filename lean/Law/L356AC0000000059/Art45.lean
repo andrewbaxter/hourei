@@ -36,6 +36,8 @@ structure «清算を監督する裁判所» where
   /-- 銀行の本店の所在地を管轄するか。 -/
   «銀行の本店の所在地を管轄する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "45/2", term "地方裁判所である" paraphrase "銀行の本店の所在地を管轄する地方裁判所" en "is a district court"] «銀行法».«清算を監督する裁判所».«地方裁判所である»
+attribute [provision "45/2", term "銀行の本店の所在地を管轄する" en "has jurisdiction over the location of the bank's head office"] «銀行法».«清算を監督する裁判所».«銀行の本店の所在地を管轄する»
 
 /-- 第三項・第五項: 裁判所がする裁判の種類。 -/
 @[provision "45/3"]
@@ -65,9 +67,13 @@ structure «清算の監督に係る裁判» where
   聴いた日。聴いていなければ none。 -/
   «清算銀行及び特別検査人の陳述を聴いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "45/3", term "裁判の種類" paraphrase "財産の供託を命じ、その他清算の監督に必要な命令" en "type of ruling"] «銀行法».«清算の監督に係る裁判».«種類»
+attribute [provision "45/3", term "裁判の日" paraphrase "清算の監督に必要な命令をすることができる" en "date of the ruling"] «銀行法».«清算の監督に係る裁判».«裁判の日»
+attribute [provision "45/4", term "理由を付した" paraphrase "会社法第八百七十一条本文（理由の付記）" en "gave reasons"] «銀行法».«清算の監督に係る裁判».«理由を付した»
+attribute [provision "45/6", term "清算銀行及び特別検査人の陳述を聴いた日" paraphrase "会社法第八百七十条第一項（第一号に係る部分に限る。）（陳述の聴取）" en "date of hearing the statements of the bank in liquidation and the special inspector"] «銀行法».«清算の監督に係る裁判».«清算銀行及び特別検査人の陳述を聴いた日»
 
 /-- 第四項・第六項: 裁判に対する即時抗告その他の不服申立てをする者に関する事実。 -/
-@[provision "45/4"]
+@[provision "45/4", party]
 structure «不服を申し立てる者» where
   /-- 会社法第八百七十二条第一号の利害関係人であるか（判断を要する事項）。 -/
   «利害関係人である» : Bool
@@ -76,6 +82,9 @@ structure «不服を申し立てる者» where
   /-- 報酬を受ける特別検査人であるか。 -/
   «報酬を受ける特別検査人である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "45/4", term "利害関係人である" paraphrase "第八百七十二条（第一号に係る部分に限る。）（即時抗告）" en "is an interested party"] «銀行法».«不服を申し立てる者».«利害関係人である»
+attribute [provision "45/3", term "当該清算銀行である" paraphrase "当該清算銀行" en "is the bank in liquidation"] «銀行法».«不服を申し立てる者».«清算銀行である»
+attribute [provision "45/5", term "当該特別検査人である" paraphrase "清算銀行が当該特別検査人に対して支払う報酬" en "is the special inspector receiving the remuneration"] «銀行法».«不服を申し立てる者».«報酬を受ける特別検査人である»
 
 /-- 第七項: 清算人の就任と届出に関する事実。 -/
 @[provision "45/7"]
@@ -98,6 +107,12 @@ structure «清算人の就任の届出» where
   /-- 第二号: 届出に清算人の氏名及び住所を記載したか。 -/
   «清算人の氏名及び住所を届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "45/7", term "就任の日" en "date of assumption of office"] «銀行法».«清算人の就任の届出».«就任の日»
+attribute [provision "45/7", term "裁判所に届け出た日" paraphrase "次に掲げる事項を裁判所に届け出なければならない" en "date of notification to the court"] «銀行法».«清算人の就任の届出».«裁判所に届け出た日»
+attribute [provision "45/7/1", term "解散の事由を届け出た" paraphrase "解散の事由" en "has notified the ground for dissolution"] «銀行法».«清算人の就任の届出».«解散の事由を届け出た»
+attribute [provision "45/7/1", term "会社法第四百七十五条第二号又は第三号に掲げる場合に該当することとなつた旨を届け出た" paraphrase "会社法第四百七十五条第二号又は第三号（清算の開始原因）に掲げる場合に該当することとなつた清算銀行にあつては、その旨" en "has notified that it has come to fall under item 2 or 3 of Article 475 of the Companies Act"] «銀行法».«清算人の就任の届出».«第四百七十五条第二号又は第三号に該当することとなつた旨を届け出た»
+attribute [provision "45/7/1", term "解散の年月日を届け出た" paraphrase "及びその年月日" en "has notified the date of dissolution"] «銀行法».«清算人の就任の届出».«解散の年月日を届け出た»
+attribute [provision "45/7/2", term "清算人の氏名及び住所を届け出た" paraphrase "清算人の氏名及び住所" en "has notified the names and addresses of the liquidators"] «銀行法».«清算人の就任の届出».«清算人の氏名及び住所を届け出た»
 
 /-- 第八項: 財産目録等の承認と提出に関する事実。 -/
 @[provision "45/8"]
@@ -113,6 +128,9 @@ structure «財産目録等の提出» where
   /-- 遅滞なく提出したか（判断を要する事項）。 -/
   «遅滞なく提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "45/8", term "提出の日" paraphrase "裁判所に提出しなければならない" en "date of submission"] «銀行法».«財産目録等の提出».«提出の日»
+attribute [provision "45/8", term "財産目録等又は書面を提出した" paraphrase "当該財産目録等（当該財産目録等が電磁的記録をもつて作成されている場合にあつては、当該電磁的記録に記録された事項を記載した書面）を裁判所に提出しなければならない" en "has submitted the inventory of property, etc. or the document stating its recorded contents"] «銀行法».«財産目録等の提出».«所定の財産目録等又は書面を提出した»
+attribute [provision "45/8", term "遅滞なく提出した" paraphrase "遅滞なく、当該財産目録等" en "submitted without delay"] «銀行法».«財産目録等の提出».«遅滞なく提出した»
 
 /-- 第四十五条: 一の銀行の清算とその監督に関する事実。 -/
 @[provision "45/1"]
@@ -130,6 +148,7 @@ structure «銀行の清算» where
   /-- 第八項: 財産目録等の提出。 -/
   «財産目録等の提出» : List «財産目録等の提出»
   deriving Repr, DecidableEq
+attribute [provision "45/1", term "清算をしている" paraphrase "銀行の清算" en "is in liquidation"] «銀行法».«銀行の清算».«清算をしている»
 
 /-! ## 第一項・第二項 -/
 
@@ -148,7 +167,7 @@ instance (x : «銀行の清算») : Decidable («清算が裁判所の監督に
   unfold «清算が裁判所の監督に属する»; infer_instance
 
 /-- 第二項: 銀行の清算の監督は、銀行の本店の所在地を管轄する地方裁判所の管轄に属する。 -/
-@[provision "45/2", term "清算の監督の管轄" en "jurisdiction over supervision of liquidation"]
+@[provision "45/2", term "銀行の本店の所在地を管轄する地方裁判所の管轄に属する" en "falls under the jurisdiction of the district court having jurisdiction over the location of the bank's head office"]
 def «清算の監督の管轄裁判所である» (x : «銀行の清算») : Prop :=
   «清算が裁判所の監督に属する» x ∧
   x.«裁判所».«地方裁判所である» ∧ x.«裁判所».«銀行の本店の所在地を管轄する»
@@ -205,8 +224,7 @@ instance (x : «銀行の清算») : Decidable («特別検査人を選任した
 対し、財産の供託を命じ、その他清算の監督に必要な命令をすることができる。この場合においては、検査を
 させるため、特別検査人を選任することができる。第五項: 特別検査人を選任した場合には、報酬の額を
 定めることができる。 -/
-@[provision "45/3", term "清算の監督に係る裁判をすることができる"
-    en "court may make rulings in supervising liquidation"]
+@[provision "45/3", term "清算の監督に係る裁判をすることができる" paraphrase "その他清算の監督に必要な命令をすることができる" en "court may make rulings in supervising liquidation"]
 def «裁判所がすることができる» (x : «銀行の清算») (j : «清算の監督に係る裁判») : Prop :=
   «清算銀行» x ∧ «清算の監督の管轄裁判所である» x ∧
   (j.«種類» = .«清算事務及び財産の状況の検査» ∨ «第三項前段の命令» j ∨
@@ -219,7 +237,7 @@ instance (x : «銀行の清算») (j : «清算の監督に係る裁判») : De
 
 /-- 第五項: 裁判所は、第三項後段の規定により特別検査人を選任した場合には、清算銀行が当該特別検査人に
 対して支払う報酬の額を定めることができる。 -/
-@[provision "45/5", term "特別検査人の報酬" en "remuneration of the special inspector"]
+@[provision "45/5", term "報酬の額を定めることができる" en "the court may determine the amount of remuneration of the special inspector"]
 def «報酬の額を定めることができる» (x : «銀行の清算») : Prop :=
   «清算銀行» x ∧ «清算の監督の管轄裁判所である» x ∧ «特別検査人を選任した» x
 
@@ -361,7 +379,7 @@ instance (r : «清算人の就任の届出») : Decidable («第四十五条第
 
 /-- 第七項: 清算銀行の清算人は、その就任の日から二週間以内に、次に掲げる事項を裁判所に届け出なければ
 ならない。 -/
-@[provision "45/7", term "清算人の就任の届出" en "notification of assumption of office by liquidator"]
+@[provision "45/7", term "清算人の就任の届出" paraphrase "次に掲げる事項を裁判所に届け出なければならない" en "notification of assumption of office by liquidator"]
 def «清算人の就任の届出義務» (x : «銀行の清算») (r : «清算人の就任の届出») : Option Deadline :=
   if «清算銀行» x then some (Deadline.within r.«就任の日» (.weeks 2)) else none
 
@@ -388,7 +406,7 @@ def «会社法第四百九十二条第三項の規定による株主総会の�
 /-- 第八項: 清算銀行の清算人は、会社法第四百九十二条第三項の規定により財産目録等について株主総会の
 承認を受けた場合には、遅滞なく、当該財産目録等（電磁的記録をもつて作成されている場合にあつては、
 当該電磁的記録に記録された事項を記載した書面）を裁判所に提出しなければならない。 -/
-@[provision "45/8", term "財産目録等の提出" en "submission of the inventory of property, etc."]
+@[provision "45/8", term "財産目録等の提出" paraphrase "裁判所に提出しなければならない" en "submission of the inventory of property, etc."]
 def «財産目録等の提出義務» (x : «銀行の清算») (s : «財産目録等の提出») : Option Deadline :=
   if «清算銀行» x then («会社法第四百九十二条第三項の規定による株主総会の承認» s).map fun _ => .withoutDelay
   else none

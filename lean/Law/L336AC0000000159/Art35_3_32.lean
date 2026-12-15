@@ -94,6 +94,8 @@ structure «第三十五条の三の三十二の処分の事実» where
   /-- 処分をする日。 -/
   «処分をする日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_32/2", term "処分の内容" paraphrase "その登録を取り消し、又は一年以内の期間を定めて、個別信用購入あつせんに係る業務の全部若しくは一部の停止を命ずる" en "content of the disposition"] «割賦販売法».«第三十五条の三の三十二の処分の事実».«内容»
+attribute [provision "35_3_32/3", term "処分をする日" paraphrase "前項の規定による処分をしようとするとき" en "date of the disposition"] «割賦販売法».«第三十五条の三の三十二の処分の事実».«処分をする日»
 
 /-- 第三十五条の三の三十二の判断に必要な、登録個別信用購入あつせん業者とこれに対する処分に関する事実。 -/
 @[provision "35_3_32"]
@@ -129,6 +131,13 @@ structure «第三十五条の三の三十二の事実» where
   /-- 第五項: 通知が遅滞なく行われたか（判断を要する。）。 -/
   «通知が遅滞なく行われた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_32/1/2", term "不正の手段により第三十五条の三の二十三の登録（第三十五条の三の二十七第一項の登録の更新を含む。）を受けた" en "has obtained the registration (including its renewal) by wrongful means"] «割賦販売法».«第三十五条の三の三十二の事実».«不正の手段により登録を受けた»
+attribute [provision "35_3_32/2/1", term "受けた命令" paraphrase "第三十五条の三の二十一第一項又は前条の規定による命令" en "orders received"] «割賦販売法».«第三十五条の三の三十二の事実».«受けた命令»
+attribute [provision "35_3_32/2/3", term "虚偽の届出をした" en "has made a false notification"] «割賦販売法».«第三十五条の三の三十二の事実».«虚偽の届出をした»
+attribute [provision "35_3_32/3", term "内閣総理大臣に協議した日" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "date of consultation with the Prime Minister"] «割賦販売法».«第三十五条の三の三十二の事実».«内閣総理大臣に協議した日»
+attribute [provision "35_3_32/5", term "登録を取り消した旨を通知した日" paraphrase "その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない" en "date of notice of the revocation"] «割賦販売法».«第三十五条の三の三十二の事実».«取消しの旨を通知した日»
+attribute [provision "35_3_32/5", term "その理由を示した" paraphrase "その理由を示して" en "the reasons have been stated in the notice"] «割賦販売法».«第三十五条の三の三十二の事実».«通知に理由を示した»
+attribute [provision "35_3_32/5", term "遅滞なく通知した" paraphrase "遅滞なく、その理由を示して、その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない" en "the notice was given without delay"] «割賦販売法».«第三十五条の三の三十二の事実».«通知が遅滞なく行われた»
 
 /-- 処分の対象である者が登録個別信用購入あつせん業者である。 -/
 @[provision "35_3_32/1"]
@@ -207,8 +216,7 @@ instance («基準日» : Date) (x : «第三十五条の三の三十二の事�
 
 /-- 第一項: 経済産業大臣は、登録個別信用購入あつせん業者が次の各号のいずれかに該当するときは、その登録を
 取り消さなければならない（期限の定めはない。）。 -/
-@[provision "35_3_32/1", term "登録個別信用購入あつせん業者の登録の取消し"
-    en "revocation of registration of a registered individual credit purchase intermediary"]
+@[provision "35_3_32/1", term "登録個別信用購入あつせん業者の登録の取消し" paraphrase "その登録を取り消さなければならない" en "revocation of registration of a registered individual credit purchase intermediary"]
 def «第三十五条の三の三十二第一項の取消し義務» («基準日» : Date) (x : «第三十五条の三の三十二の事実») :
     Option Deadline :=
   if «第三十五条の三の三十二第一項の事由» «基準日» x then some .continuing else none
@@ -289,7 +297,7 @@ instance (x : «第三十五条の三の三十二の事実») : Decidable («第
   unfold «第三十五条の三の三十二第二項の事由»; infer_instance
 
 /-- 第二項: 業務の停止の期間の上限（一年）。 -/
-@[provision "35_3_32/2", term "一年以内の期間（個別信用購入あつせんに係る業務の停止）"
+@[provision "35_3_32/2", term "一年以内の期間" context "個別信用購入あつせんに係る業務の停止"
     en "period not exceeding one year (suspension of individual credit purchase intermediation business)"]
 def «第三十五条の三の三十二の停止期間の上限» : Period := .years 1
 
@@ -315,8 +323,7 @@ instance (p : «第三十五条の三の三十二の処分») : Decidable («第
 /-- 第二項: 経済産業大臣は、登録個別信用購入あつせん業者が次の各号のいずれかに該当するときは、その登録を
 取り消し、又は一年以内の期間を定めて、個別信用購入あつせんに係る業務の全部若しくは一部の停止を命ずる
 ことができる。その処分をすることができる（処分をするかは裁量）。 -/
-@[provision "35_3_32/2", term "登録の取消し又は業務の停止（登録個別信用購入あつせん業者）"
-    en "revocation of registration or business suspension (registered individual credit purchase intermediary)"]
+@[provision "35_3_32/2", term "登録の取消し又は業務の停止" context "登録個別信用購入あつせん業者" paraphrase "その登録を取り消し、又は一年以内の期間を定めて、個別信用購入あつせんに係る業務の全部若しくは一部の停止を命ずることができる" en "revocation of registration or suspension of business"]
 def «第三十五条の三の三十二第二項の処分をすることができる» (x : «第三十五条の三の三十二の事実») : Prop :=
   «第三十五条の三の三十二第二項の事由» x ∧
   ∃ p ∈ x.«処分».toList, «第三十五条の三の三十二第二項の処分の内容» p.«内容»
@@ -355,8 +362,7 @@ instance (x : «第三十五条の三の三十二の事実») :
 
 /-- 第三項: 経済産業大臣は、登録個別信用購入あつせん業者が前項第一号の命令（括弧書のものに限る。）に違反した
 場合において、前項の規定による処分をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない。 -/
-@[provision "35_3_32/3", term "内閣総理大臣への協議（登録個別信用購入あつせん業者の処分）"
-    en "prior consultation with the Prime Minister (disposition of a registered individual credit purchase intermediary)"]
+@[provision "35_3_32/3", term "内閣総理大臣への協議" context "登録個別信用購入あつせん業者の処分" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "prior consultation with the Prime Minister"]
 def «第三十五条の三の三十二第三項の協議義務» (x : «第三十五条の三の三十二の事実») : Option Deadline :=
   if «第三十五条の三の三十二第三項_前項第一号の命令に違反した» x then
     x.«処分».map (fun p => .inAdvanceOf p.«処分をする日»)
@@ -388,8 +394,7 @@ instance (x : «第三十五条の三の三十二の事実») :
 /-- 第四項: 内閣総理大臣は、登録個別信用購入あつせん業者が第二項第一号の命令（第三項括弧書のものに限る。）に
 違反した場合において、購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるときは、経済産業
 大臣に対し、同項の規定による処分に関し、必要な意見を述べることができる。 -/
-@[provision "35_3_32/4", term "内閣総理大臣の意見（登録個別信用購入あつせん業者の処分）"
-    en "opinion of the Prime Minister (disposition of a registered individual credit purchase intermediary)"]
+@[provision "35_3_32/4", term "内閣総理大臣の意見" context "登録個別信用購入あつせん業者の処分" paraphrase "同項の規定による処分に関し、必要な意見を述べることができる" en "opinion of the Prime Minister"]
 def «第三十五条の三の三十二第四項_意見を述べることができる» (x : «第三十五条の三の三十二の事実») : Prop :=
   «第三十五条の三の三十二第三項_前項第一号の命令に違反した» x ∧
   «第三十五条の三の三十二第四項_利益を保護するため必要がある» x
@@ -431,8 +436,7 @@ def «第三十五条の三の三十二_登録の取消しの記録» (x : «第
 
 /-- 第五項: 経済産業大臣は、第一項又は第二項の規定により登録を取り消したときは、遅滞なく、その理由を示して、
 その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない。 -/
-@[provision "35_3_32/5", term "登録の取消しの通知（登録個別信用購入あつせん業者）"
-    en "notice of revocation of registration (registered individual credit purchase intermediary)"]
+@[provision "35_3_32/5", term "登録の取消しの通知" context "登録個別信用購入あつせん業者" paraphrase "その理由を示して、その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない" en "notice of revocation of registration"]
 def «第三十五条の三の三十二第五項の通知義務» (x : «第三十五条の三の三十二の事実») : Option Deadline :=
   if «第三十五条の三の三十二第五項_登録を取り消した» x then some .withoutDelay else none
 

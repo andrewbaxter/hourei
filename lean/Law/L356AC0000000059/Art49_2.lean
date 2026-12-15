@@ -47,6 +47,7 @@ structure «第四十九条の二_公告方法の事実» where
   /-- 外国銀行支店が公告方法として定めている方法。 -/
   «第四十九条の二_定めた公告方法» : List «第五十七条_公告方法»
   deriving Repr, DecidableEq
+attribute [provision "49_2/1", term "公告方法" en "method of public notice"] «銀行法».«第四十九条の二_公告方法の事実».«第四十九条の二_定めた公告方法»
 
 /-- 第二項: 外国銀行支店が電子公告によりする一の公告に関する事実。 -/
 @[provision "49_2/2"]
@@ -74,6 +75,13 @@ structure «第四十九条の二_電子公告の事実» where
   /-- 会社法第九百四十一条等: 電子公告調査に関する事実。 -/
   «第四十九条の二_電子公告調査» : «取扱業者の電子公告調査に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "49_2/2", term "公告をする方法" paraphrase "外国銀行支店が電子公告により" en "method by which the public notice is given"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_公告をする方法»
+attribute [provision "49_2/2", term "公告の根拠となる規定" paraphrase "この法律又は他の法律の規定による公告" en "provision under which the public notice is given"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_公告の根拠»
+attribute [provision "49_2/2", term "電子公告による公告を開始した日" paraphrase "同法第九百四十条第三項" en "date on which public notice by electronic public notice began"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_電子公告による公告を開始した日»
+attribute [provision "49_2/2", term "継続して電子公告による公告をした最後の日" paraphrase "同法第九百四十条第三項" en "last day of continuous public notice by electronic public notice"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_継続して電子公告による公告をした最後の日»
+attribute [provision "49_2/2", term "公告の中断が生じた時間の合計" paraphrase "同法第九百四十条第三項" en "total duration of interruptions of the public notice (in minutes)"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_公告の中断が生じた時間の合計の分数»
+attribute [provision "49_2/2", term "公告の中断が生ずることにつき善意でかつ重大な過失がない又は正当な事由がある" paraphrase "同法第九百四十条第三項" en "was in good faith and without gross negligence as to the interruption of the public notice, or had a justifiable reason"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_公告の中断につき善意無重過失又は正当な事由がある»
+attribute [provision "49_2/2", term "公告の中断が生じたことを知つた後速やかにその旨、中断が生じた時間及び中断の内容を当該公告に付して公告した" paraphrase "同法第九百四十条第三項" en "promptly after learning of the interruption, gave public notice of that fact, its duration and its details appended to the public notice"] «銀行法».«第四十九条の二_電子公告の事実».«第四十九条の二_公告の中断を知つた後速やかにその旨等を付して公告した»
 
 /-! ## 第一項 公告方法 -/
 
@@ -114,8 +122,7 @@ instance (m : «第五十七条_公告方法») : Decidable («第四十九条�
 
 /-- 第一項: 外国銀行支店は、公告方法として、次に掲げる方法のいずれかを定めなければならない（期限の定めの
 ない継続的な義務）。 -/
-@[provision "49_2/1", term "外国銀行支店の公告方法の定め"
-    en "method of public notice of a branch of a foreign bank"]
+@[provision "49_2/1", term "外国銀行支店の公告方法の定め" paraphrase "公告方法として、次に掲げる方法のいずれかを定めなければならない" en "method of public notice of a branch of a foreign bank"]
 def «第四十九条の二第一項_公告方法を定める義務» (x : «第四十九条の二_公告方法の事実») : Option Deadline :=
   if «第四十九条の二_外国銀行支店である» x then some .continuing else none
 
@@ -144,8 +151,7 @@ instance (y : «第四十九条の二_電子公告の事実») :
   unfold «第四十九条の二_外国銀行支店が電子公告により公告をする場合»; infer_instance
 
 /-- 第二項後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "49_2/2", term "第四十九条の二第二項の必要な技術的読替え"
-    en "necessary technical replacement of terms under Article 49-2(2)" status "delegated"]
+@[provision "49_2/2", term "必要な技術的読替え" context "第四十九条の二第二項" en "necessary technical replacement of terms under Article 49-2(2)" status "delegated"]
 def «第四十九条の二第二項の政令で定める技術的読替えによる» (y : «第四十九条の二_電子公告の事実») : Prop :=
   y.«第四十九条の二_政令で定める技術的読替えによる要件を満たす» = true
 
@@ -162,7 +168,7 @@ def «第四十九条の二_一の銀行とみなして適用する第五十七�
     y.«第四十九条の二_公告をする外国銀行支店».«第四十九条の二_外国銀行の事実»
   { «第五十七条の二_公告をする者と公告方法» :=
       { «第五十七条の関係者» := { «主体» := [b], «議決権の保有» := [] }
-        «第五十七条_公告方法を定款で定める者» := b
+        «主体» := b
         «第五十七条_定款で定めた公告方法» :=
           y.«第四十九条の二_公告をする外国銀行支店».«第四十九条の二_定めた公告方法» }
     «第五十七条の二_公告をする方法» := y.«第四十九条の二_公告をする方法»
@@ -306,7 +312,7 @@ instance (y : «第四十九条の二_電子公告の事実») :
 法人の電子公告による公告、又はこれらの者が公告に関与した場合として法務省令で定める場合における当該公告に
 ついては、電子公告調査を行うことができない。公告をする法人は当該外国銀行。 -/
 @[provision "49_2/2", applies "417AC0000000086:947",
-    term "電子公告調査を行うことができない場合（外国銀行支店）"
+    term "電子公告調査を行うことができない場合" context "外国銀行支店"
     en "cases where an investigation may not be conducted (branch of a foreign bank)"]
 def «第四十九条の二_電子公告調査を行うことができない» (y : «第四十九条の二_電子公告の事実») : Prop :=
   let e := y.«第四十九条の二_電子公告調査»
@@ -354,7 +360,7 @@ instance (y : «第四十九条の二_電子公告の事実») (r : «調査機�
 は、その調査機関に対し、電子公告調査を行うべきこと又は電子公告調査の方法その他の業務の方法の改善に関し必要な
 措置をとるべきことを命ずることができる。 -/
 @[provision "49_2/2", applies "417AC0000000086:953",
-    term "改善命令（外国銀行支店の電子公告）" en "order for improvement (branch of a foreign bank)"]
+    term "改善命令" context "外国銀行支店の電子公告" en "order for improvement (branch of a foreign bank)"]
 def «第四十九条の二_調査機関に改善命令をすることができる» (y : «第四十九条の二_電子公告の事実») : Prop :=
   «第四十九条の二_外国銀行支店が電子公告により公告をする場合» y ∧
   ¬ «第四十九条の二_調査機関が第九百四十六条の義務を履行している» y

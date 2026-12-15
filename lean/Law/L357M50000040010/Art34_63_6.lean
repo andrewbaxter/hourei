@@ -35,6 +35,9 @@ structure «第三十四条の六十三の六_財産的基礎の事実» where
   /-- 第二号: 当該書面に計上された負債の合計額（円）。 -/
   «第三十四条の六十三の六_貸借対照表等に計上された負債の合計額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_63_6/1/1", term "資本金の額" en "amount of stated capital"] «銀行法施行規則».«第三十四条の六十三の六_財産的基礎の事実».«第三十四条の六十三の六_登録申請者の資本金の額»
+attribute [provision "34_63_6/1/2", term "貸借対照表又はこれに代わる書面に計上された資産の合計額" en "total amount of assets recorded in the balance sheet or the document in lieu of it"] «銀行法施行規則».«第三十四条の六十三の六_財産的基礎の事実».«第三十四条の六十三の六_貸借対照表等に計上された資産の合計額»
+attribute [provision "34_63_6/1/2", term "負債の合計額" en "total amount of liabilities"] «銀行法施行規則».«第三十四条の六十三の六_財産的基礎の事実».«第三十四条の六十三の六_貸借対照表等に計上された負債の合計額»
 
 /-- 第一号: 資本金の額の下限（千万円）。 -/
 @[provision "34_63_6/1/1"]
@@ -60,7 +63,7 @@ instance (x : «第三十四条の六十三の六_財産的基礎の事実») :
 
 /-- 第二号括弧書: 純資産額（第三十四条の六十三の四第七号に規定する貸借対照表又はこれに代わる書面に計上された資産の
 合計額から負債の合計額を控除した額、円）。 -/
-@[provision "34_63_6/1/2", term "純資産額（電子決済等取扱業の財産的基礎）"
+@[provision "34_63_6/1/2", term "純資産額" context "電子決済等取扱業の財産的基礎"
     en "net assets (financial basis of electronic payment handling service provider)"]
 def «第三十四条の六十三の六_純資産額» (x : «第三十四条の六十三の六_財産的基礎の事実») : Int :=
   (x.«第三十四条の六十三の六_貸借対照表等に計上された資産の合計額» : Int) -

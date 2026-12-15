@@ -62,6 +62,8 @@ structure «第五十二条の八十三_休廃止の日に実施されていた�
   /-- 自らの手続か、委託を受けた手続か。 -/
   «第五十二条の八十三_手続の実施の態様» : «第五十二条の八十三_手続の実施の態様»
   deriving Repr, DecidableEq
+attribute [provision "52_83/3", term "休止又は廃止の日に手続が実施されていた当事者" paraphrase "当該休止又は廃止の日に苦情処理手続又は紛争解決手続" en "party to a procedure being conducted on the date of suspension or abolition"] «銀行法».«第五十二条の八十三_休廃止の日に実施されていた手続».«第五十二条の八十三_手続の当事者の番号»
+attribute [provision "52_83/3", term "委託を受けた手続であるかどうかの別" paraphrase "業務の委託を受けている場合" en "whether the procedure is its own or conducted under entrustment"] «銀行法».«第五十二条の八十三_休廃止の日に実施されていた手続».«第五十二条の八十三_手続の実施の態様»
 
 /-- 第三項: 休止若しくは廃止をした旨又は再開する旨の一の通知。 -/
 @[provision "52_83/3"]
@@ -71,6 +73,8 @@ structure «第五十二条の八十三_通知» where
   /-- 通知の日。 -/
   «第五十二条の八十三_通知の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_83/3", term "通知の相手方" paraphrase "当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関" en "recipient of the notice"] «銀行法».«第五十二条の八十三_通知».«第五十二条の八十三_通知の相手方の番号»
+attribute [provision "52_83/3", term "通知をした日" paraphrase "当該休止又は廃止をした旨を通知しなければならない" en "date of the notice"] «銀行法».«第五十二条の八十三_通知».«第五十二条の八十三_通知の日»
 
 /-- 第五十二条の八十三の判断に必要な、一の指定紛争解決機関の紛争解決等業務の一の休止又は廃止に
 関する事実。 -/
@@ -111,11 +115,22 @@ structure «第五十二条の八十三の休廃止の事実» where
   /-- 第三項後段: 再開する旨の通知。 -/
   «再開する旨の通知» : List «第五十二条の八十三_通知»
   deriving Repr, DecidableEq
+attribute [provision "52_83/3", term "休止又は廃止の別" paraphrase "休止若しくは廃止" en "suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休廃止の別»
+attribute [provision "52_83/2", term "休止が天災その他のやむを得ない理由による" paraphrase "天災その他のやむを得ない理由により" en "the suspension is due to a natural disaster or other unavoidable reason"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止が天災その他のやむを得ない理由による»
+attribute [provision "52_83/3", term "休止又は廃止の日" en "date of suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«紛争解決等業務の休止又は廃止の日»
+attribute [provision "52_83/1", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of obtaining approval of the suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止の認可を受けた日»
+attribute [provision "52_83/2", term "休止をした旨を届け出た日" paraphrase "その旨を、理由を付して内閣総理大臣に届け出なければならない" en "date of notifying the suspension"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした旨を届け出た日»
+attribute [provision "52_83/2", term "休止の届出に理由を付した" paraphrase "理由を付して" en "attached the reasons to the notification of suspension"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止の届出に理由を付した»
+attribute [provision "52_83/2", term "休止の届出を直ちにした" paraphrase "直ちにその旨を" en "made the notification of suspension immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止の届出を直ちにした»
+attribute [provision "52_83/2", term "再開する日" paraphrase "全部又は一部を再開するとき" en "date of resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした紛争解決等業務を再開する日»
+attribute [provision "52_83/2", term "再開する旨を届け出た日" paraphrase "再開するときも、同様とする" en "date of notifying the resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開する旨を届け出た日»
+attribute [provision "52_83/2", term "再開の届出に理由を付した" paraphrase "再開するときも、同様とする" en "attached the reasons to the notification of resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開の届出に理由を付した»
+attribute [provision "52_83/2", term "再開の届出を直ちにした" paraphrase "再開するときも、同様とする" en "made the notification of resumption immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開の届出を直ちにした»
 
 /-! ## 第二項の理由 -/
 
 /-- 第二項: 天災その他のやむを得ない理由による休止（評価を要する概念）。 -/
-@[provision "52_83/2", term "天災その他のやむを得ない理由（第五十二条の八十三第二項）"
+@[provision "52_83/2", term "天災その他のやむを得ない理由" context "第五十二条の八十三第二項"
     en "natural disaster or other unavoidable reason (Article 52-83(2))" status "open"]
 def «第五十二条の八十三_やむを得ない理由による休止» (x : «第五十二条の八十三の休廃止の事実») : Prop :=
   x.«第五十二条の八十三_休廃止の別» = .«休止» ∧ x.«休止が天災その他のやむを得ない理由による»
@@ -142,8 +157,7 @@ instance (x : «第五十二条の八十三の休廃止の事実») :
 /-- 第一項: 指定紛争解決機関は、紛争解決等業務の全部若しくは一部の休止（次項に規定する理由によるものを
 除く。）をし、又は廃止をしようとするときは、内閣総理大臣の認可を受けなければならない。休止又は廃止の
 日までに受ける。 -/
-@[provision "52_83/1", term "紛争解決等業務の休廃止の認可"
-    en "approval for suspension or abolition of dispute resolution services"]
+@[provision "52_83/1", term "紛争解決等業務の休廃止の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "approval for suspension or abolition of dispute resolution services"]
 def «第五十二条の八十三_休廃止の認可を受ける義務» (x : «第五十二条の八十三の休廃止の事実») :
     Option Deadline :=
   if «第五十二条の八十三_認可を要する休止又は廃止» x then
@@ -165,8 +179,7 @@ instance (x : «第五十二条の八十三の休廃止の事実») :
 
 /-- 第二項前段: 指定紛争解決機関が、天災その他のやむを得ない理由により紛争解決等業務の全部又は一部の
 休止をした場合には、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない。 -/
-@[provision "52_83/2", term "やむを得ない理由による休止の届出"
-    en "notification of suspension for unavoidable reasons"]
+@[provision "52_83/2", term "やむを得ない理由による休止の届出" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない" en "notification of suspension for unavoidable reasons"]
 def «第五十二条の八十三_休止の届出義務» (x : «第五十二条の八十三の休廃止の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«休止又は廃止をする機関» ∧
       «第五十二条の八十三_やむを得ない理由による休止» x then
@@ -186,8 +199,7 @@ instance (x : «第五十二条の八十三の休廃止の事実») :
 
 /-- 第二項後段: 指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、
 同様とする（直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない。）。 -/
-@[provision "52_83/2", term "やむを得ない理由による休止からの再開の届出"
-    en "notification of resumption after suspension for unavoidable reasons"]
+@[provision "52_83/2", term "やむを得ない理由による休止からの再開の届出" paraphrase "当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "notification of resumption after suspension for unavoidable reasons"]
 def «第五十二条の八十三_再開の届出義務» (x : «第五十二条の八十三の休廃止の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«休止又は廃止をする機関» ∧
       «第五十二条の八十三_やむを得ない理由による休止» x ∧
@@ -303,8 +315,7 @@ instance (x : «第五十二条の八十三の休廃止の事実») :
 当該休止又は廃止の日から二週間以内に、当該休止又は廃止の日に苦情処理手続又は紛争解決手続が実施されて
 いた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関に当該休止又は廃止をした旨を
 通知しなければならない。 -/
-@[provision "52_83/3", term "休止又は廃止をした旨の通知"
-    en "notice of suspension or abolition of dispute resolution services"]
+@[provision "52_83/3", term "休止又は廃止をした旨の通知" paraphrase "当該休止又は廃止をした旨を通知しなければならない" en "notice of suspension or abolition of dispute resolution services"]
 def «第五十二条の八十三_休廃止の通知義務» (x : «第五十二条の八十三の休廃止の事実») : Option Deadline :=
   if «第五十二条の八十三_通知義務を負う機関» x then
     some (Deadline.within x.«紛争解決等業務の休止又は廃止の日» «第五十二条の八十三_通知の期間»)
@@ -323,8 +334,7 @@ instance (x : «第五十二条の八十三の休廃止の事実») :
 
 /-- 第三項後段: 指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、
 同様とする（再開の日から二週間以内に、同じ相手方に再開する旨を通知しなければならない。）。 -/
-@[provision "52_83/3", term "休止をした業務を再開する旨の通知"
-    en "notice of resumption of suspended dispute resolution services"]
+@[provision "52_83/3", term "休止をした業務を再開する旨の通知" paraphrase "当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "notice of resumption of suspended dispute resolution services"]
 def «第五十二条の八十三_再開の通知義務» (x : «第五十二条の八十三の休廃止の事実») : Option Deadline :=
   if «第五十二条の八十三_通知義務を負う機関» x ∧ x.«第五十二条の八十三_休廃止の別» = .«休止» then
     match x.«休止をした紛争解決等業務を再開する日» with

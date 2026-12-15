@@ -19,7 +19,14 @@ import Horei.Source
   the source term and translations for a symbol. Reserved key `status` with
   value `"open"` marks an open-textured term, `"delegated"` a delegated one and
   `"external"` a placeholder for a term another, not yet encoded, instrument
-  governs.
+  governs. Reserved key `context` names what tells the term apart from another
+  with the same wording (`term "会員" context "認定割賦販売協会"`), and
+  `paraphrase` gives the wording of the cited text that the term restates, when
+  no span of the text says it directly.
+* `@[party]` on a structure — a value of it is one person or organization (a
+  party). The forms list the parties of a rule and ask about each once.
+* `@[aspect «人» «本人»]` on a structure — those fields describe the party the
+  structure belongs to (the nearest enclosing party), not another one.
 * `@[defines «銀行法».«X», part «銀行法».«Y»]` — the delegated definitions a
   declaration supplies: it answers «X» whole and «Y» in part (several
   provisions filling one delegation together). Names are not resolved, so a
@@ -121,7 +128,11 @@ initialize termAttr : ParametricAttribute Term ←
       | `(attr| term $src:str $[$keys:ident $vals:str]*) =>
         let mut t : Term := { source := src.getString }
         for k in keys, v in vals do
-          if k.getId == `status then
+          if k.getId == `context then
+            t := { t with context := some v.getString }
+          else if k.getId == `paraphrase then
+            t := { t with paraphrase := some v.getString }
+          else if k.getId == `status then
             match v.getString with
             | "open" => t := { t with status := .openTextured }
             | "delegated" => t := { t with status := .delegated }
@@ -132,6 +143,23 @@ initialize termAttr : ParametricAttribute Term ←
             t := { t with translations := t.translations ++ [(k.getId.toString, v.getString)] }
         pure t
       | _ => throwError "unexpected term attribute syntax"
+  }
+
+initialize partyAttr : TagAttribute ←
+  registerTagAttribute `party "a value of this structure is one person or organization (a party)"
+
+syntax (name := aspect) "aspect " ident+ : attr
+
+initialize aspectAttr : ParametricAttribute (Array String) ←
+  registerParametricAttribute {
+    name := `aspect
+    descr := "fields of this structure that describe the enclosing party itself, not another party"
+    getParam := fun _ stx => do
+      match stx with
+      | `(attr| aspect $fields:ident*) =>
+        if fields.isEmpty then throwError "aspect: name at least one field"
+        pure (fields.map fun f => f.getId.toString (escape := false))
+      | _ => throwError "unexpected aspect attribute syntax"
   }
 
 syntax (name := applies) "applies " str ("reading " str str)* : attr

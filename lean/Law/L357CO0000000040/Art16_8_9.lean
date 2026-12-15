@@ -90,8 +90,7 @@ instance (s : «協同組合による金融事業に関する法律第六条の�
 認定電子決済等取扱事業者協会の役員等（法第五十二条の六十の三十一第一項に規定する役員等）が当該一般社団法人の同法
 第六条の四の七各号に掲げる業務に従事する役員等である場合における当該業務とする。 -/
 @[provision "16_8_9/1",
-  term "認定電子決済等取扱事業者協会の役員等が情報を利用することができる業務として政令で定める業務"
-    en "business specified by Cabinet Order for which officers, etc. of a certified association may use information", defines «銀行法».«第五十二条の六十の三十一第二項の政令で定める業務»]
+  term "政令で定める業務" context "法第五十二条の六十の三十一第二項" en "business specified by Cabinet Order for which officers, etc. of a certified association may use information", defines «銀行法».«第五十二条の六十の三十一第二項の政令で定める業務»]
 def «第十六条の八の九の政令で定める業務» (x : «第十六条の八の九の業務の事実») : Prop :=
   «第五十二条の六十の三十一_役員等» x.«第十六条の八の九_役員等» ∧
   «協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者»

@@ -110,6 +110,22 @@ structure «添付書面» where
   /-- 第六号: その他次項の規定による審査をするため参考となるべき事項を記載した書面。 -/
   «審査の参考となるべき事項を記載した書面» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_5_2/1/1", term "理由書を添付した" paraphrase "理由書" en "has attached a statement of reasons"] «銀行法施行規則».«添付書面».«理由書»
+attribute [provision "17_5_2/1/2/1", term "当該銀行の最近における業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の状況を知ることができる書面" en "has attached documents showing the bank's recent business, assets and profit and loss, including its latest balance sheet"] «銀行法施行規則».«添付書面».«銀行の業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5_2/1/2/2", term "当該認可後における収支の見込みを記載した書面を添付した" paraphrase "当該認可後における収支の見込みを記載した書面" en "has attached a document stating the bank's projected income and expenditure after the authorization"] «銀行法施行規則».«添付書面».«銀行の認可後の収支の見込みを記載した書面»
+attribute [provision "17_5_2/1/2/3/1", term "株主総会の議事録その他必要な手続があつたことを証する書面を添付した" paraphrase "株主総会の議事録その他必要な手続があつたことを証する書面" en "has attached the minutes of the shareholders' meeting or other documents proving that the necessary procedures were taken"] «銀行法施行規則».«添付書面».«株主総会の議事録その他必要な手続があつたことを証する書面»
+attribute [provision "17_5_2/1/2/3/2", term "株式交換契約の内容を記載した書面を添付した" paraphrase "株式交換契約の内容を記載した書面" en "has attached a document stating the contents of the share exchange agreement"] «銀行法施行規則».«添付書面».«株式交換契約の内容を記載した書面»
+attribute [provision "17_5_2/1/2/3/3", term "株式交換費用を記載した書面を添付した" paraphrase "株式交換費用を記載した書面" en "has attached a document stating the share exchange costs"] «銀行法施行規則».«添付書面».«株式交換費用を記載した書面»
+attribute [provision "17_5_2/1/2/4/2", term "株式交付計画の内容を記載した書面を添付した" paraphrase "株式交付計画の内容を記載した書面" en "has attached a document stating the contents of the share delivery plan"] «銀行法施行規則».«添付書面».«株式交付計画の内容を記載した書面»
+attribute [provision "17_5_2/1/2/4/3", term "株式交付費用を記載した書面を添付した" paraphrase "株式交付費用を記載した書面" en "has attached a document stating the share delivery costs"] «銀行法施行規則».«添付書面».«株式交付費用を記載した書面»
+attribute [provision "17_5_2/1/3/1", term "連結して記載した業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "当該銀行及びその子会社等につき連結して記載した最終の貸借対照表" en "has attached consolidated documents showing the recent business, assets and profit and loss of the bank and its subsidiaries, etc."] «銀行法施行規則».«添付書面».«連結した業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5_2/1/3/2", term "当該認可後における収支及び連結自己資本比率の見込みを記載した書面を添付した" paraphrase "の収支及び連結自己資本比率の見込みを記載した書面" en "has attached a document stating the projected income and expenditure and consolidated capital adequacy ratio after the authorization"] «銀行法施行規則».«添付書面».«認可後の収支及び連結自己資本比率の見込みを記載した書面»
+attribute [provision "17_5_2/1/4/1", term "名称及び主たる営業所又は事務所の位置を記載した書面を添付した" paraphrase "名称及び主たる営業所又は事務所の位置を記載した書面" en "has attached a document stating the company's name and the location of its principal business office or office"] «銀行法施行規則».«添付書面».«会社の名称及び主たる営業所又は事務所の位置を記載した書面»
+attribute [provision "17_5_2/1/4/2", term "業務の内容及び当該業務を遂行する体制を記載した書面を添付した" paraphrase "業務の内容及び当該業務を遂行する体制を記載した書面" en "has attached a document stating the company's business and the system for conducting it"] «銀行法施行規則».«添付書面».«会社の業務の内容及び遂行体制を記載した書面»
+attribute [provision "17_5_2/1/4/3", term "会社の最近における業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "has attached documents showing the company's recent business, assets and profit and loss"] «銀行法施行規則».«添付書面».«会社の業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5_2/1/4/4", term "役員の役職名及び氏名又は名称を記載した書面を添付した" paraphrase "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "has attached a document stating the titles and names of the company's officers"] «銀行法施行規則».«添付書面».«会社の役員の役職名及び氏名又は名称を記載した書面»
+attribute [provision "17_5_2/1/5", term "国内の会社の名称及び業務の内容を記載した書面を添付した" paraphrase "当該国内の会社の名称及び業務の内容を記載した書面" en "has attached a document stating the names and business of the domestic companies"] «銀行法施行規則».«添付書面».«国内の会社の名称及び業務の内容を記載した書面»
+attribute [provision "17_5_2/1/6", term "審査をするため参考となるべき事項を記載した書面を添付した" paraphrase "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "has attached documents stating other matters useful for the examination"] «銀行法施行規則».«添付書面».«審査の参考となるべき事項を記載した書面»
 
 /-- 第二項各号: 審査の基準に関する事実（いずれも判断を要する事項）。 -/
 @[provision "17_5_2/2"]
@@ -141,10 +157,11 @@ structure «審査の基準に関する事実» where
   /-- 第九号: 取引に伴い顧客の利益が不当に害される著しいおそれがないと認められるか。 -/
   «顧客の利益が不当に害される著しいおそれがない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_5_2/2/4", term "申請の時において申請銀行及びその子会社等の収支が良好である" paraphrase "当該申請の時において申請銀行及びその子会社等の収支が良好であり" en "has sound income and expenditure of the applicant bank and its subsidiaries, etc. at the time of the application"] «銀行法施行規則».«審査の基準に関する事実».«申請時の収支が良好である»
+attribute [provision "17_5_2/2/4", term "取得等の後も収支が良好に推移することが見込まれる" paraphrase "後も良好に推移することが見込まれる" en "is expected to keep sound income and expenditure after the acquisition, holding or making of the subsidiary"] «銀行法施行規則».«審査の基準に関する事実».«認可後も収支が良好に推移すると見込まれる»
 
 /-- 第十七条の五の二の認可の申請に関する事実。 -/
-@[provision "17_5_2/1", term "他業銀行業高度化等会社を子会社とすること等についての認可の申請"
-    en "application for authorization to make an other-business banking advancement company a subsidiary, etc."]
+@[provision "17_5_2/1", term "他業銀行業高度化等会社を子会社とすること等についての認可の申請" paraphrase "他業銀行業高度化等会社の議決権をその基準議決権数を超えて取得し、若しくは保有すること又は外国の銀行業高度化等会社" en "application for authorization to make an other-business banking advancement company a subsidiary, etc."]
 structure «認可申請» where
   /-- 申請する認可の根拠。 -/
   «根拠» : «認可の根拠»
@@ -173,6 +190,10 @@ structure «認可申請» where
   /-- 第二項各号: 審査の基準に関する事実。 -/
   «審査の基準» : «審査の基準に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "17_5_2/1", term "認可の根拠" paraphrase "認可を受けようとするとき" en "basis of the authorization applied for"] «銀行法施行規則».«認可申請».«根拠»
+attribute [provision "17_5_2/1/2/3", term "取得の方法" paraphrase "株式交換により" en "method of acquisition"] «銀行法施行規則».«認可申請».«取得の方法»
+attribute [provision "17_5_2/1", term "認可申請書を金融庁長官に提出した" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "has submitted the application for authorization to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«認可申請».«認可申請書を金融庁長官に提出した»
+attribute [provision "17_5_2/2", term "基準に適合するかどうかを審査する" en "has been examined by the Commissioner for conformity with the criteria"] «銀行法施行規則».«認可申請».«金融庁長官が審査した»
 
 /-! ## 第五項 議決権（法第二条第十一項の準用） -/
 
@@ -536,7 +557,7 @@ instance (x : «認可申請») : Decidable («添付すべき書面が添付さ
 
 /-- 第一項: 銀行は、第一項の認可を受けようとするときは、認可申請書に各号の書面を添付して金融庁長官に
 提出しなければならない。期限の定めはない。 -/
-@[provision "17_5_2/1", term "認可申請書の提出" en "submission of an application for authorization"]
+@[provision "17_5_2/1", term "認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for authorization"]
 def «認可申請書の提出義務» (x : «認可申請») : Option Deadline :=
   if «銀行法».«銀行» x.«申請銀行» ∧ «第一項の認可» x then some .continuing else none
 
@@ -567,8 +588,7 @@ instance (x : «認可申請») : Decidable («認可申請書の提出義務を
 
 /-- 第二項第一号: 申請銀行の資本金の額が当該申請に係る他業銀行業高度化等会社等の議決権を取得し、
 又は保有するに足りる十分な額であること。 -/
-@[provision "17_5_2/2/1", term "議決権を取得し又は保有するに足りる十分な額"
-    en "amount sufficient to acquire or hold the voting rights" status "open"]
+@[provision "17_5_2/2/1", term "議決権を取得し、又は保有するに足りる十分な額" context "第十七条の五の二" en "amount sufficient to acquire or hold the voting rights" status "open"]
 def «第一号_資本金の額が十分» (x : «認可申請») : Prop := x.«審査の基準».«資本金の額が十分である»
 
 instance (x : «認可申請») : Decidable («第一号_資本金の額が十分» x) := by
@@ -576,8 +596,7 @@ instance (x : «認可申請») : Decidable («第一号_資本金の額が十�
 
 /-- 第二項第二号: 出資が全額毀損した場合であつても、申請銀行及びその子会社等の財産及び損益の状況が
 良好であることが見込まれること。 -/
-@[provision "17_5_2/2/2", term "出資が全額毀損した場合であつても財産及び損益の状況が良好"
-    en "financial condition remains sound even if the investment is wholly lost" status "open"]
+@[provision "17_5_2/2/2", term "出資が全額毀損した場合であつても財産及び損益の状況が良好であることが見込まれる" paraphrase "出資が全額毀損した場合であつても" en "is expected to keep sound assets and profit and loss even if the investment is wholly lost" status "open"]
 def «第二号_出資毀損時も良好» (x : «認可申請») : Prop :=
   x.«審査の基準».«出資が全額毀損しても財産及び損益の状況が良好と見込まれる»
 
@@ -595,8 +614,7 @@ instance (x : «認可申請») : Decidable («第三号_最近の状況が良�
 
 /-- 第二項第四号: 申請の時において申請銀行及びその子会社等の収支が良好であり、かつ、取得等の後も
 良好に推移することが見込まれること。 -/
-@[provision "17_5_2/2/4", term "収支が良好であり良好に推移することが見込まれる"
-    en "income and expenditure sound and expected to remain so" status "open"]
+@[provision "17_5_2/2/4", term "収支が良好であり良好に推移することが見込まれる" paraphrase "申請銀行及びその子会社等の収支が良好であり、かつ、" en "income and expenditure sound and expected to remain so" status "open"]
 def «第四号_収支が良好» (x : «認可申請») : Prop :=
   x.«審査の基準».«申請時の収支が良好である» ∧ x.«審査の基準».«認可後も収支が良好に推移すると見込まれる»
 
@@ -615,8 +633,7 @@ instance (x : «認可申請») : Decidable («第五号_的確かつ公正に�
 
 /-- 第二項第六号: 取得等により、申請銀行の営む銀行業の高度化若しくは利用者の利便の向上又は地域の
 活性化、産業の生産性の向上その他の持続可能な社会の構築に資すると見込まれること。 -/
-@[provision "17_5_2/2/6", term "銀行業の高度化等に資すると見込まれる"
-    en "expected to contribute to advancement of banking business, etc." status "open"]
+@[provision "17_5_2/2/6", term "申請銀行の営む銀行業の高度化若しくは申請銀行の利用者の利便の向上又は地域の活性化、産業の生産性の向上その他の持続可能な社会の構築に資すると見込まれる" en "is expected to contribute to the advancement of the applicant bank's banking business, the convenience of its users, regional revitalization, improved industrial productivity or other building of a sustainable society" status "open"]
 def «第六号_高度化等に資する» (x : «認可申請») : Prop :=
   x.«審査の基準».«銀行業の高度化等に資すると見込まれる»
 
@@ -635,8 +652,7 @@ instance (x : «認可申請») : Decidable («第七号_運営に支障のお�
 
 /-- 第二項第八号: 顧客に対し、取引上の優越的地位を不当に利用して取引の条件又は実施について不利益を
 与える行為が行われる著しいおそれがないと認められること。 -/
-@[provision "17_5_2/2/8", term "優越的地位を不当に利用して不利益を与える行為が行われる著しいおそれ"
-    en "significant risk of abuse of a superior bargaining position" status "open"]
+@[provision "17_5_2/2/8", term "優越的地位を不当に利用して不利益を与える行為が行われる著しいおそれ" paraphrase "不利益を与える行為が行われる著しいおそれ" en "significant risk of abuse of a superior bargaining position" status "open"]
 def «第八号_優越的地位の不当利用のおそれがない» (x : «認可申請») : Prop :=
   x.«審査の基準».«優越的地位の不当利用の著しいおそれがない»
 
@@ -672,7 +688,7 @@ instance (x : «認可申請») : Decidable («認可の申請があつた» x) 
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを
 審査するものとする。期限の定めはない。 -/
-@[provision "17_5_2/2", term "認可の審査" en "examination of the application"]
+@[provision "17_5_2/2", term "認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of the application"]
 def «審査義務» (x : «認可申請») : Option Deadline :=
   if «認可の申請があつた» x ∧ «第一項の認可» x then some .continuing else none
 

@@ -40,7 +40,7 @@ inductive «第三十九条_受けようとする処分» where
   deriving Repr, DecidableEq
 
 /-- 第三十九条: 予備審査の求め一件に関する事実。 -/
-@[provision "39/1", term "認可又は承認の予備審査" en "preliminary examination for authorization or approval"]
+@[provision "39/1", term "予備審査" en "preliminary examination for authorization or approval"]
 structure «第三十九条の予備審査の求め» where
   /-- 求める者と関係する主体及び議決権の保有（銀行、主要株主基準値以上の保有者、持株会社、銀行代理業者で
   あるかの判断に用いる。）。 -/
@@ -55,6 +55,8 @@ structure «第三十九条の予備審査の求め» where
   /-- 予備審査の書面を提出した相手（金融庁長官、財務局長、福岡財務支局長又はその他の者）。 -/
   «第三十九条_予備審査の書面の提出先» : «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "39/1", term "受けようとする処分" paraphrase "法の規定による認可又は法第五十二条の四十二第一項の承認" en "disposition sought"] «銀行法施行規則».«第三十九条の予備審査の求め».«第三十九条_受けようとする処分»
+attribute [provision "39/1", term "予備審査の書面の提出先" paraphrase "金融庁長官等に提出して予備審査を求める" en "authority to which the documents for preliminary examination were submitted"] «銀行法施行規則».«第三十九条の予備審査の求め».«第三十九条_予備審査の書面の提出先»
 
 /-! ## 予備審査を求めることができる者 -/
 
@@ -97,8 +99,7 @@ instance (x : «第三十九条の予備審査の求め») : Decidable («第三
 /-! ## 予備審査の書面 -/
 
 /-- 第三十九条: 当該認可又は承認の申請をする際に金融庁長官等に提出すべき書面に準じた書面である（判断を要する。）。 -/
-@[provision "39/1", term "申請の際に提出すべき書面に準じた書面"
-    en "document conforming to those to be submitted with the application" status "open"]
+@[provision "39/1", term "申請をする際に金融庁長官等に提出すべき書面に準じた書面" en "document conforming to those to be submitted with the application" status "open"]
 def «第三十九条_申請の際に提出すべき書面に準じた書面» (x : «第三十九条の予備審査の求め») : Prop :=
   x.«第三十九条_申請の際に提出すべき書面に準じた書面である» = true
 

@@ -43,6 +43,7 @@ structure «第五十二条の二の三_出資法の預り金の事実» where
   該当するか（同法は未符号化であり入力とする。）。 -/
   «業として預り金をするにつき他の法律に特別の規定のある者がする» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_3/1", term "業として預り金をする" paraphrase "業としてする預り金" en "accepts deposits as a business"] «銀行法».«第五十二条の二の三_出資法の預り金の事実».«業として預り金をする»
 
 /-- 第一項: 銀行が営んでいる外国銀行代理業務と、その所属外国銀行がする預り金に関する事実。 -/
 @[provision "52_2_3/1"]
@@ -56,6 +57,7 @@ structure «第五十二条の二の三の事実» where
   /-- 当該預り金が当該外国銀行代理業務に係るもの（外国銀行代理業務により代理又は媒介されるもの）であるか。 -/
   «第五十二条の二の三_当該外国銀行代理業務に係る預り金である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_3/1", term "当該外国銀行代理業務に係る預り金である" paraphrase "であつて当該外国銀行代理業務に係るもの" en "is a deposit pertaining to the foreign bank agency services concerned"] «銀行法».«第五十二条の二の三の事実».«第五十二条の二の三_当該外国銀行代理業務に係る預り金である»
 
 /-! ## 出資法の規定（未符号化） -/
 
@@ -118,8 +120,7 @@ instance (x : «第五十二条の二の三の事実») :
   unfold «第五十二条の二の三_所属外国銀行が業としてする当該外国銀行代理業務に係る預り金»; infer_instance
 
 /-- 第一項: 当該預り金については、出資法第二条第一項の規定は、適用しない。 -/
-@[provision "52_2_3/1", term "出資の受入れ、預り金及び金利等の取締りに関する法律の特例"
-    en "exception to the Act on Regulation of the Receipt of Contributions, Receipt of Deposits, and Interest Rates"]
+@[provision "52_2_3/1", term "出資の受入れ、預り金及び金利等の取締りに関する法律の特例" paraphrase "同法第二条第一項の規定は、適用しない" en "exception to the Act on Regulation of the Receipt of Contributions, Receipt of Deposits, and Interest Rates"]
 def «第五十二条の二の三_出資法第二条第一項を適用しない» (x : «第五十二条の二の三の事実») : Prop :=
   «第五十二条の二の三_所属外国銀行が業としてする当該外国銀行代理業務に係る預り金» x
 

@@ -61,6 +61,12 @@ structure «第十六条の八の五の広告の事実» where
   /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項を表示したか（委任事項）。 -/
   «第十六条の八の五_第二項第二号の内閣府令で定める事項を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_8_5/2", term "広告等の方法" paraphrase "基幹放送事業者の放送設備により放送をさせる方法" en "method of advertising"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_広告等の方法»
+attribute [provision "16_8_5/1/1", term "対価に関する事項であつて内閣府令で定めるものを表示した" paraphrase "対価に関する事項であつて内閣府令で定めるもの" en "has indicated the matters on fees and other consideration payable by customers specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_内閣府令で定める対価に関する事項を表示した»
+attribute [provision "16_8_5/1/2", term "指標に係る変動を直接の原因として損失が生ずることとなるおそれがある" en "involves a risk of loss arising directly from fluctuations in interest rates, currency prices, market prices or other indicators"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_指標に係る変動を直接の原因として損失が生ずることとなるおそれがある»
+attribute [provision "16_8_5/1/2/1", term "当該指標を表示した" paraphrase "当該指標" en "has indicated the indicator"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_当該指標を表示した»
+attribute [provision "16_8_5/1/2/2", term "当該指標に係る変動により損失が生ずるおそれがある旨を表示した" paraphrase "当該指標に係る変動により損失が生ずるおそれがある旨" en "has indicated that fluctuations in the indicator may cause a loss"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_損失が生ずるおそれがある旨を表示した»
+attribute [provision "16_8_5/1/2/2", term "損失が生ずるおそれがある理由を表示した" paraphrase "損失が生ずるおそれがある旨及びその理由" en "has indicated the reasons why a loss may arise"] «銀行法施行令».«第十六条の八の五の広告の事実».«第十六条の八の五_損失が生ずるおそれがある理由を表示した»
 
 /-! ## 第一項 -/
 
@@ -74,9 +80,7 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
 
 /-- 第一項第一号: 特定預金等契約に関して顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で
 定めるもの（委任事項）を表示した。 -/
-@[provision "16_8_5/1/1", term "電子決済等取扱業者の広告で顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (electronic payment handling)"
-    status "delegated"]
+@[provision "16_8_5/1/1", term "対価に関する事項であつて内閣府令で定めるもの" context "電子決済等取扱業者" en "matters on fees and other consideration payable by customers specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の八の五第一項第一号の事項を表示した» (x : «第十六条の八の五の広告の事実») : Prop :=
   «第十六条の八の五_特定預金等契約の広告等» x ∧
   x.«第十六条の八の五_内閣府令で定める対価に関する事項を表示した» = true
@@ -122,9 +126,7 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
   unfold «第十六条の八の五第一項第二号の事項を表示した»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "16_8_5/1/3", term "第十六条の八の五第一項第一号及び第二号に掲げる事項に準ずるものとして内閣府令で定める事項"
-    en "matters equivalent to those in items 1 and 2 specified by Cabinet Office Ordinance (Article 16-8-5)"
-    status "delegated"]
+@[provision "16_8_5/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項" context "電子決済等取扱業者" en "matters equivalent to those in the preceding two items specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の八の五第一項第三号の事項を表示した» (x : «第十六条の八の五の広告の事実») : Prop :=
   x.«第十六条の八の五_第一項第三号の内閣府令で定める事項を表示した» = true
 
@@ -145,9 +147,7 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
 
 /-- 第二項: その他基幹放送事業者の放送設備により放送をさせる方法に準ずるものとして内閣府令で定める方法
 （委任事項）。 -/
-@[provision "16_8_5/2", term "電子決済等取扱業者の広告で放送に準ずるものとして内閣府令で定める方法"
-    en "method equivalent to broadcasting specified by Cabinet Office Ordinance (Article 16-8-5)"
-    status "delegated"]
+@[provision "16_8_5/2", term "これに準ずるものとして内閣府令で定める方法" context "電子決済等取扱業者" en "method equivalent to broadcasting by a core broadcaster specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の八の五_放送に準ずるものとして内閣府令で定める方法» (x : «第十六条の八の五の広告の事実») : Prop :=
   x.«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法による» = true
 
@@ -177,9 +177,7 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
   unfold «第十六条の八の五第二項第一号の事項を表示した»; infer_instance
 
 /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "16_8_5/2/2", term "第十六条の八の五第二項第一号に掲げる事項に準ずるものとして内閣府令で定める事項"
-    en "matters equivalent to those in paragraph 2 item 1 specified by Cabinet Office Ordinance (Article 16-8-5)"
-    status "delegated"]
+@[provision "16_8_5/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項" context "電子決済等取扱業者" en "matters equivalent to the matter in the preceding item specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の八の五第二項第二号の事項を表示した» (x : «第十六条の八の五の広告の事実») : Prop :=
   x.«第十六条の八の五_第二項第二号の内閣府令で定める事項を表示した» = true
 
@@ -198,8 +196,7 @@ instance (x : «第十六条の八の五の広告の事実») : Decidable («第
 
 /-- 第一項・第二項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるものを表示した。第二項の方法による
 広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に掲げるもの。 -/
-@[provision "16_8_5/1", term "電子決済等取扱業者の特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment (electronic payment handling service providers, Cabinet Order)", defines «銀行法».«第五十二条の六十の十七_第三十七条第一項第三号の事項を表示した»]
+@[provision "16_8_5/1", term "政令で定めるもの" context "電子決済等取扱業者" en "important matters affecting customers' judgment specified by Cabinet Order", defines «銀行法».«第五十二条の六十の十七_第三十七条第一項第三号の事項を表示した»]
 def «第十六条の八の五の政令で定めるものを表示した» (x : «第十六条の八の五の広告の事実») : Prop :=
   if «第十六条の八の五第二項の方法によりする場合» x then «第十六条の八の五第二項の事項を表示した» x
   else «第十六条の八の五第一項の事項を表示した» x

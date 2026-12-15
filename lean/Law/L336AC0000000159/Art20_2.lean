@@ -71,6 +71,7 @@ structure «事実» where
   （判断を要する事項）。 -/
   «内閣総理大臣が改善命令に関し必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20_2/3", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議しなければならない" en "date of consulting the Prime Minister on the order"] «割賦販売法».«第二十条の二».«事実».«命令について内閣総理大臣に協議した日»
 
 /-! ## 第二項（計算の方法の委任） -/
 
@@ -95,14 +96,12 @@ def «流動負債の合計額» (f : «財産の状況») : Nat :=
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 経済産業省令で定める率（割賦販売法施行規則が定める。）。 -/
-@[provision "20_2/1/1", term "収益の額の費用の額に対する比率について経済産業省令で定める率"
-    en "ratio of revenue to expenses specified by ministerial order" status "delegated"]
+@[provision "20_2/1/1", term "経済産業省令で定める率" context "収益の額の費用の額に対する比率" en "ratio of revenue to expenses specified by ministerial order" status "delegated"]
 def «第一号の率» (r : «経済産業省令で定める率») : Rat :=
   r.«収益の額の費用の額に対する比率について定める率»
 
 /-- 第一項第二号: 経済産業省令で定める率（割賦販売法施行規則が定める。）。 -/
-@[provision "20_2/1/2", term "流動資産の合計額の流動負債の合計額に対する比率について経済産業省令で定める率"
-    en "ratio of current assets to current liabilities specified by ministerial order" status "delegated"]
+@[provision "20_2/1/2", term "経済産業省令で定める率" context "流動資産の合計額の流動負債の合計額に対する比率" en "ratio of current assets to current liabilities specified by ministerial order" status "delegated"]
 def «第二号の率» (r : «経済産業省令で定める率») : Rat :=
   r.«流動資産の合計額の流動負債の合計額に対する比率について定める率»
 
@@ -127,9 +126,7 @@ instance (x : «事実») : Decidable («第一項第二号» x) := by
 
 /-- 第一項第三号のうち財産の状況についての場合: 購入者の利益を保護するため財産の状況につき是正を加えることが
 必要な場合として経済産業省令で定める場合（割賦販売法施行規則が定める。）。 -/
-@[provision "20_2/1/3", term "財産の状況につき是正を加えることが必要な場合として経済産業省令で定める場合"
-    en "cases specified by ministerial order where correction of the financial condition is necessary"
-    status "delegated"]
+@[provision "20_2/1/3", term "財産の状況につき是正を加えることが必要な場合として経済産業省令で定める場合" paraphrase "財産の状況又は前払式割賦販売に係る業務の運営につき是正を加えることが必要な場合として経済産業省令で定める場合" en "cases specified by ministerial order where correction of the financial condition is necessary" status "delegated"]
 def «財産の状況が第一項第三号に該当する» (x : «事実») : Prop :=
   x.«命令».«財産の状況につき是正を加えることが必要な場合として経済産業省令で定める場合に該当する» = true
 
@@ -170,7 +167,7 @@ instance (x : «事実») : Decidable («第一項_必要かつ適当である�
 いずれかに該当する場合において、購入者の利益を保護するため必要かつ適当であると認めるときは、その必要の
 限度において、当該許可割賦販売業者に対し、財産の状況又は前払式割賦販売に係る業務の運営を改善するため
 必要な措置をとるべきことを命ずることができる。 -/
-@[provision "20_2/1", term "改善命令" en "business improvement order"]
+@[provision "20_2/1", term "改善命令" paraphrase "必要な措置をとるべきことを命ずる" en "business improvement order"]
 def «第一項の命令をすることができる» (x : «事実») : Prop :=
   «許可割賦販売業者» x.«業者» ∧
   («第一項第一号» x ∨ «第一項第二号» x ∨ «第一項第三号» x) ∧
@@ -184,8 +181,7 @@ instance (x : «事実») : Decidable («第一項の命令をすることがで
 /-- 第三項: 経済産業大臣は、許可割賦販売業者の前払式割賦販売に係る業務の運営が第一項第三号に該当する
 場合において、同項の規定による命令をしようとするときは、あらかじめ、内閣総理大臣に協議しなければなら
 ない（命令の日の前に）。 -/
-@[provision "20_2/3", term "改善命令についての内閣総理大臣への協議"
-    en "consultation with the Prime Minister on an improvement order"]
+@[provision "20_2/3", term "改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order"]
 def «第三項の義務» (x : «事実») : Option Deadline :=
   if «許可割賦販売業者» x.«業者» ∧ «第一項第三号» x ∧ «業務の運営が第一項第三号に該当する» x then
     x.«命令».«命令の日».map Deadline.inAdvanceOf
@@ -201,8 +197,7 @@ instance (x : «事実») : Decidable («第三項の義務を履行した» x) 
   unfold «第三項の義務を履行した»; infer_instance
 
 /-- 第四項: 購入者の利益を保護するため必要があると認めるとき（判断を要する事項）。 -/
-@[provision "20_2/4", term "内閣総理大臣が購入者の利益を保護するため必要があると認めるとき"
-    en "when the Prime Minister deems it necessary for protecting purchasers" status "open"]
+@[provision "20_2/4", term "購入者の利益を保護するため必要があると認める" en "deems it necessary for protecting the interests of purchasers" status "open"]
 def «第四項_必要があると認める» (x : «事実») : Prop :=
   x.«内閣総理大臣が改善命令に関し必要があると認める»
 
@@ -212,8 +207,7 @@ instance (x : «事実») : Decidable («第四項_必要があると認める»
 /-- 第四項: 内閣総理大臣は、許可割賦販売業者の前払式割賦販売に係る業務の運営が第一項第三号に該当する
 場合において、購入者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、同項の規定による
 命令に関し、必要な意見を述べることができる。 -/
-@[provision "20_2/4", term "改善命令についての内閣総理大臣の意見"
-    en "opinion of the Prime Minister on an improvement order"]
+@[provision "20_2/4", term "改善命令についての内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "opinion of the Prime Minister on an improvement order"]
 def «第四項_意見を述べることができる» (x : «事実») : Prop :=
   «許可割賦販売業者» x.«業者» ∧ «第一項第三号» x ∧ «業務の運営が第一項第三号に該当する» x ∧
     «第四項_必要があると認める» x

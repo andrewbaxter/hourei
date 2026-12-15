@@ -86,7 +86,7 @@ instance (x : «第三十四条の四十四の事実») : Decidable («第三十
 ならない。ただし、当該預金者等が再び同項の規定による承諾をした場合は、この限りでない。電磁的方法による提供が禁止
 されている。 -/
 @[provision "34_44/1", applies "13_3/4",
-  term "電磁的方法による提供の禁止（銀行代理業者）" en "prohibition of provision by electronic means (bank agent)"]
+  term "商品情報の提供を電磁的方法によつてしてはならない" context "銀行代理業者" en "may not provide product information by electronic means"]
 def «第三十四条の四十四_第十三条の三第四項_電磁的方法による提供をしてはならない» (x : «第三十四条の四十四の事実») :
     Prop :=
   unless'
@@ -116,8 +116,7 @@ instance (x : «第三十四条の四十四の事実») : Decidable («第三十
 ところにより、当該預金者等の承諾を得て、商品情報を電磁的方法により提供することができる。この場合において、当該銀行
 代理業者は、当該書面を交付したものとみなす。 -/
 @[provision "34_44/1", applies "13_3/2",
-  term "商品情報の電磁的方法による提供（銀行代理業者）"
-    en "provision of product information by electronic means (bank agent)"]
+  term "商品情報を電磁的方法により提供する" context "銀行代理業者" en "has provided product information by electronic means"]
 def «第三十四条の四十四_第十三条の三第二項_書面を交付したものとみなす» (x : «第三十四条の四十四の事実») : Prop :=
   «第三十四条の四十四_情報の提供を行う場合» x ∧
     x.«第三十四条の四十四_電磁的方法による提供».«第十三条の三_商品情報を電磁的方法により提供した» = true ∧
@@ -137,7 +136,7 @@ instance (x : «第三十四条の四十四の事実») :
 当該預金者等に対し、その用いる同項第一号・第二号に掲げる電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を
 得なければならない。 -/
 @[provision "34_44/1", applies "13_3/3",
-  term "電磁的方法による提供の承諾（銀行代理業者）" en "consent to provision by electronic means (bank agent)"]
+  term "電磁的方法による提供の承諾" context "銀行代理業者" paraphrase "書面又は電磁的方法による承諾を得なければならない" en "consent to provision by electronic means (bank agent)"]
 def «第三十四条の四十四_第十三条の三第三項_承諾を得る義務» (x : «第三十四条の四十四の事実») : Option Deadline :=
   if «第三十四条の四十四_情報の提供を行う場合» x ∧
       x.«第三十四条の四十四_電磁的方法による提供».«第十三条の三_商品情報を電磁的方法により提供しようとする» = true then
@@ -178,7 +177,7 @@ instance (x : «第三十四条の四十四の事実») (b : «主体») :
 @[provision "34_44/1", applies "13_3/5"
     reading "当該銀行を所属銀行とする銀行代理業者、当該銀行を委託銀行（法第二条第十七項第二号に規定する委託銀行をいう。以下同じ。）とする電子決済等取扱業者又は金融サービス仲介業者（金融サービスの提供及び利用環境の整備等に関する法律（平成十二年法律第百一号）第十一条第六項に規定する金融サービス仲介業者をいう。以下同じ。）（預金等媒介業務（同条第二項に規定する預金等媒介業務をいう。以下同じ。）を行う者に限る。）"
       "当該銀行代理業者の所属銀行",
-  term "所属銀行による情報の提供（銀行代理業者）" en "provision of information by the principal bank (bank agent)"]
+  term "所属銀行が預金者等に対し第一項各号に掲げる方法により情報の提供を行つた" context "銀行代理業者" en "the principal bank has provided information to the depositor by the methods in the items of paragraph 1"]
 def «第三十四条の四十四_第十三条の三第五項_情報の提供を要しない» (x : «第三十四条の四十四の事実») : Prop :=
   «第三十四条の四十四_情報の提供を行う場合» x ∧
     ∃ o ∈ x.«第三十四条の四十四_所属銀行による提供の一覧»,
@@ -208,8 +207,7 @@ instance (x : «第三十四条の四十四の事実») :
 行う場合には、第十三条の三第一項各号に掲げる方法により行うものとする（同条第五項（準用）の場合を除く。期限の定めは
 ない。）。 -/
 @[provision "34_44/1", applies "13_3/1",
-  term "預金者等に対する情報の提供の方法（銀行代理業者）"
-    en "method of providing information to depositors, etc. (bank agent)"]
+  term "預金者等に対する情報の提供の方法" context "銀行代理業者" paraphrase "次に掲げる方法により行うものとする" en "method of providing information to depositors, etc. (bank agent)"]
 def «第三十四条の四十四_第十三条の三第一項_各号に掲げる方法により行う義務» (x : «第三十四条の四十四の事実») :
     Option Deadline :=
   if «第三十四条の四十四_情報の提供を行う場合» x ∧

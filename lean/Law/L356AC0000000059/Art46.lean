@@ -66,6 +66,8 @@ structure «第四十六条の手続における行為の事実» where
   /-- 手続においてされる行為。 -/
   «第四十六条_行為» : «第四十六条の行為»
   deriving Repr, DecidableEq
+attribute [provision "46/1", term "銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続" en "type of proceedings (liquidation, bankruptcy, rehabilitation, reorganization or recognition and assistance)"] «銀行法».«第四十六条の手続における行為の事実».«第四十六条_手続の種類»
+attribute [provision "46/1", term "手続においてされる行為" paraphrase "意見を求め、又は検査若しくは調査を依頼する" en "act in the proceedings"] «銀行法».«第四十六条の手続における行為の事実».«第四十六条_行為»
 
 /-- 第三項: 裁判所から依頼を受けた検査又は調査として内閣総理大臣が当該職員にさせる一の立入り、質問又は
 検査に関する事実。 -/
@@ -88,6 +90,12 @@ structure «第四十六条第三項の検査又は調査の事実» where
   /-- 措置が犯罪捜査のために行われるものであるか。 -/
   «第四十六条第三項_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "25/1", term "措置の別" paraphrase "営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させる" en "type of measure (entry, questioning or inspection)"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_措置»
+attribute [provision "25/1", term "業務若しくは財産の状況に関するものである" paraphrase "その業務若しくは財産の状況に関し質問させ" en "concerns the status of business or property"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_質問が業務又は財産の状況に関するものである»
+attribute [provision "25/3", term "その身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries identification showing his or her status"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_当該職員が身分を示す証明書を携帯している»
+attribute [provision "25/3", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_関係人から証明書の提示の請求があつた»
+attribute [provision "25/3", term "証明書を提示した" paraphrase "これを提示しなければならない" en "the official presented the identification"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_当該職員が証明書を提示した»
+attribute [provision "25/4", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "is carried out for a criminal investigation"] «銀行法».«第四十六条第三項の検査又は調査の事実».«第四十六条第三項_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
@@ -104,8 +112,7 @@ instance (x : «第四十六条の手続における行為の事実») : Decidab
 
 /-- 第一項: 裁判所は、銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続において、内閣総理大臣に
 対し、意見を求め、又は検査若しくは調査を依頼することができる。 -/
-@[provision "46/1", term "清算手続等における裁判所の意見の求め及び検査又は調査の依頼"
-    en "court's request for opinion, inspection or investigation in liquidation proceedings, etc."]
+@[provision "46/1", term "意見を求め、又は検査若しくは調査を依頼することができる" en "the court may ask the Prime Minister for an opinion or request an inspection or investigation"]
 def «第四十六条第一項_意見を求め又は検査若しくは調査を依頼することができる»
     (x : «第四十六条の手続における行為の事実») : Prop :=
   «第四十六条第一項に規定する手続» x ∧
@@ -120,8 +127,7 @@ instance (x : «第四十六条の手続における行為の事実») :
 
 /-- 第二項: 内閣総理大臣が、前項に規定する手続において意見を述べる必要があると認めるとき（評価を要する
 概念）。 -/
-@[provision "46/2", term "清算手続等において意見を述べる必要があると認めるとき"
-    en "when deemed necessary to state an opinion in liquidation proceedings, etc." status "open"]
+@[provision "46/2", term "必要があると認めるとき" context "前項に規定する手続" en "when deemed necessary to state an opinion in liquidation proceedings, etc." status "open"]
 def «第四十六条第二項の必要があると認める» (x : «第四十六条の手続における行為の事実») : Prop :=
   match x.«第四十六条_行為» with
   | .«内閣総理大臣が意見を述べる» b => b = true
@@ -132,8 +138,7 @@ instance (x : «第四十六条の手続における行為の事実») : Decidab
 
 /-- 第二項: 内閣総理大臣は、前項に規定する手続において、必要があると認めるときは、裁判所に対し、意見を
 述べることができる。 -/
-@[provision "46/2", term "清算手続等における内閣総理大臣の意見"
-    en "Prime Minister's opinion in liquidation proceedings, etc."]
+@[provision "46/2", term "裁判所に対し、意見を述べることができる" en "may state an opinion to the court"]
 def «第四十六条第二項_意見を述べることができる» (x : «第四十六条の手続における行為の事実») : Prop :=
   «第四十六条第一項に規定する手続» x ∧ «第四十六条第二項の必要があると認める» x
 
@@ -184,8 +189,7 @@ def «第四十六条第三項_第二十五条の事実として» (x : «第四
 /-- 第三項（第二十五条第一項の準用）: 内閣総理大臣は、裁判所から検査又は調査の依頼を受けた場合には、
 当該職員に銀行（当該銀行を所属銀行とする銀行代理業者を含む。）の営業所その他の施設に立ち入らせ、その業務
 若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "46/3", applies "25/1", term "清算手続等における依頼に基づく立入検査"
-    en "on-site inspection at the court's request in liquidation proceedings, etc."]
+@[provision "46/3", applies "25/1", term "清算手続等における依頼に基づく立入検査" paraphrase "営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる" en "on-site inspection at the court's request in liquidation proceedings, etc."]
 def «第四十六条第三項_立入検査をさせることができる» (x : «第四十六条第三項の検査又は調査の事実») : Prop :=
   «第四十六条第三項_検査又は調査の依頼を受けた場合» x.«第四十六条第三項_依頼に係る手続における行為» ∧
   «第二十五条第一項_立入検査をさせることができる» («第四十六条第三項_第二十五条の事実として» x)
@@ -196,8 +200,7 @@ instance (x : «第四十六条第三項の検査又は調査の事実») :
 
 /-- 第三項（第二十五条第三項の準用）: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければ
 ならない（期限の定めのない義務）。 -/
-@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by officials inspecting at the court's request"]
+@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting at the court's request"]
 def «第四十六条第三項_証明書の携帯義務» (x : «第四十六条第三項の検査又は調査の事実») : Option Deadline :=
   if «第四十六条第三項_検査又は調査の依頼を受けた場合» x.«第四十六条第三項_依頼に係る手続における行為» then
     «第二十五条第三項_証明書の携帯義務» («第四十六条第三項_第二十五条の事実として» x)
@@ -205,8 +208,7 @@ def «第四十六条第三項_証明書の携帯義務» (x : «第四十六条
 
 /-- 第三項（第二十五条第三項の準用）: 関係人の請求があつたときは、当該職員は、証明書を提示しなければ
 ならない。 -/
-@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by officials inspecting at the court's request"]
+@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の提示" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting at the court's request"]
 def «第四十六条第三項_証明書の提示義務» (x : «第四十六条第三項の検査又は調査の事実») : Option Deadline :=
   if «第四十六条第三項_検査又は調査の依頼を受けた場合» x.«第四十六条第三項_依頼に係る手続における行為» then
     «第二十五条第三項_証明書の提示義務» («第四十六条第三項_第二十五条の事実として» x)
@@ -227,8 +229,7 @@ instance (x : «第四十六条第三項の検査又は調査の事実») :
 /-- 第三項（第二十五条第四項の準用）: 依頼に基づく立入り、質問又は検査の権限は、犯罪捜査のために認められた
 ものと解してはならない。この定義は、当該措置がその権限の範囲内のもの（犯罪捜査のためのものでない。）で
 あることをいう。 -/
-@[provision "46/3", applies "25/4", term "依頼に基づく立入検査の権限（第四十六条第三項）"
-    en "authority for on-site inspection at the court's request (Article 46(3))"]
+@[provision "46/3", applies "25/4", term "依頼に基づく立入検査の権限" context "第四十六条第三項" paraphrase "犯罪捜査のために認められたものと解してはならない" en "authority for on-site inspection at the court's request"]
 def «第四十六条第三項_立入検査が権限の範囲内である» (x : «第四十六条第三項の検査又は調査の事実») : Prop :=
   «第四十六条第三項_検査又は調査の依頼を受けた場合» x.«第四十六条第三項_依頼に係る手続における行為» ∧
   «第二十五条第四項_立入検査が権限の範囲内である» («第四十六条第三項_第二十五条の事実として» x)

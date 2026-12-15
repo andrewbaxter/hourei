@@ -64,6 +64,8 @@ structure «第十三条の四_特定社債等の取扱いの事実» where
   /-- 前条第二項から第四項までに準じて、商品情報を電磁的方法により提供し、書面を交付したものとみなされるか。 -/
   «第十三条の四_前条第二項に準じて書面を交付したものとみなされる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_4/1", term "取り扱う債券" paraphrase "特定社債" en "bonds handled"] «銀行法施行規則».«第十三条の四_特定社債等の取扱いの事実».«第十三条の四_取り扱う債券»
+attribute [provision "13_4/1", term "前条に定めるところに準じて書面を交付したものとみなされる" paraphrase "前条（第五項を除く。）に定めるところに準じた方法" en "is deemed to have delivered the document under the preceding Article applied mutatis mutandis"] «銀行法施行規則».«第十三条の四_特定社債等の取扱いの事実».«第十三条の四_前条第二項に準じて書面を交付したものとみなされる»
 
 -- PLACEHOLDER 343AC0000000086:8/1 «第十三条の四_合併転換法第八条第一項の規定に基づく特定社債»
 /-- 第十三条の四: 金融機関の合併及び転換に関する法律第八条第一項（同法第五十五条第四項において準用する
@@ -103,7 +105,7 @@ instance (k : «第十三条の四_債券の区分») :
   unfold «第十三条の四_平成十年改正前の合併転換法の認可を受けた普通銀行が発行する債券»; infer_instance
 
 /-- 第十三条の四: 特定社債（括弧書の二種の債券を含む。）である。 -/
-@[provision "13_4/1", term "特定社債（施行規則第十三条の四）"
+@[provision "13_4/1", term "特定社債" context "施行規則第十三条の四"
     en "specified corporate bonds (including bonds under the former Merger and Conversion Act)"]
 def «第十三条の四_特定社債等» (k : «第十三条の四_債券の区分») : Prop :=
   «第十三条の四_合併転換法第八条第一項の規定に基づく特定社債» k ∨
@@ -124,8 +126,7 @@ instance (x : «第十三条の四_特定社債等の取扱いの事実») :
 
 /-- 第十三条の四: 銀行は、特定社債等を取り扱う場合には、顧客に対する情報の提供を行うものとする
 （期限の定めのない継続的な義務）。 -/
-@[provision "13_4/1", term "特定社債等の権利者に対する情報の提供"
-    en "provision of information to holders of specified corporate bonds"]
+@[provision "13_4/1", term "顧客に対する情報の提供" context "特定社債" en "provision of information to customers"]
 def «第十三条の四_情報の提供の義務» (x : «第十三条の四_特定社債等の取扱いの事実») : Option Deadline :=
   if «銀行» x.«第十三条の四_債券を取り扱う者» ∧ «第十三条の四_特定社債等を取り扱う» x then
     some .continuing

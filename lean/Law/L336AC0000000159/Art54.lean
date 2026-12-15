@@ -95,13 +95,17 @@ structure «第五十四条の違反行為» where
   /-- 違反行為がいずれの条の違反行為であるか。 -/
   «違反行為の規定» : «第五十四条の違反行為の規定»
   deriving Repr, DecidableEq
+attribute [provision "54/1", term "その法人又は人" en "juridical person or individual concerned"] «割賦販売法».«第五十四条の違反行為».«業務主»
+attribute [provision "54/1", term "行為者の地位" paraphrase "代表者若しくは管理人又は法人若しくは人の代理人、使用人その他の従業者" en "position of the offender"] «割賦販売法».«第五十四条の違反行為».«行為者の地位»
+attribute [provision "54/1", term "その法人又は人の業務に関してした" paraphrase "その法人又は人の業務に関し" en "was committed in connection with the business of the juridical person or individual"] «割賦販売法».«第五十四条の違反行為».«その法人又は人の業務に関し»
+attribute [provision "54/1", term "違反行為の規定" paraphrase "第四十九条又は第五十条から前条までの違反行為" en "provision violated"] «割賦販売法».«第五十四条の違反行為».«違反行為の規定»
 
 namespace «第五十四条»
 
 /-! ## 業務主と行為者 -/
 
 /-- 第一項括弧書: 法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含む。）。 -/
-@[provision "54/1", term "法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含む。）"
+@[provision "54/1", term "法人" context "人格のない社団又は財団で代表者又は管理人の定めのあるものを含む。"
     en "juridical person (including an association or foundation without legal personality that has a representative or administrator)"]
 def «法人等» (b : «第五十四条の業務主») : Prop :=
   match b with
@@ -221,7 +225,7 @@ def «各本条の罰金刑» (k : «第五十四条の違反行為の規定») 
 
 /-- 第一項: 法人の代表者若しくは管理人又は法人若しくは人の代理人、使用人その他の従業者が、その法人又は人の業務に
 関し第四十九条又は第五十条から前条までの違反行為をした。 -/
-@[provision "54/1", term "両罰規定" en "dual liability provision"]
+@[provision "54/1", term "両罰規定" paraphrase "行為者を罰するほか、その法人又は人に対して各本条の罰金刑を科する" en "dual liability provision"]
 def «業務主処罰の要件» (x : «第五十四条の違反行為») : Prop :=
   «代表者若しくは管理人又は代理人、使用人その他の従業者» x.«業務主» x.«行為者の地位» ∧
   x.«その法人又は人の業務に関し» = true ∧
@@ -257,8 +261,7 @@ instance (x : «第五十四条の違反行為») :
   unfold «人格のない社団又は財団について前項の規定の適用がある場合»; infer_instance
 
 /-- 第二項: その代表者又は管理人が、その訴訟行為につきその人格のない社団又は財団を代表する。 -/
-@[provision "54/2", term "訴訟行為につき人格のない社団又は財団を代表する"
-    en "represents the association or foundation in procedural acts"]
+@[provision "54/2", term "その訴訟行為につきその人格のない社団又は財団を代表する" en "represents the association or foundation in procedural acts"]
 def «代表者又は管理人が訴訟行為につき代表する» (x : «第五十四条の違反行為») : Prop :=
   «人格のない社団又は財団について前項の規定の適用がある場合» x
 
@@ -267,8 +270,7 @@ instance (x : «第五十四条の違反行為») : Decidable («代表者又は
 
 /-- 第二項: 法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定（刑事訴訟法第二十七条等。未符号化）を
 準用する。 -/
-@[provision "54/2", term "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定の準用"
-    en "application of criminal procedure provisions for juridical-person defendants or suspects"]
+@[provision "54/2", term "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定の準用" paraphrase "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定を準用する" en "application of criminal procedure provisions for juridical-person defendants or suspects"]
 def «刑事訴訟に関する法律の規定を準用する» (x : «第五十四条の違反行為») : Prop :=
   «人格のない社団又は財団について前項の規定の適用がある場合» x
 

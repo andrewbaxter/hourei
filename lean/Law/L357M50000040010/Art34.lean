@@ -67,6 +67,9 @@ structure «駐在員事務所等の届出書» where
   /-- 第二項: 届出書を金融庁長官に提出したか（他の者に宛てたものでないか）。 -/
   «届出書を金融庁長官に提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34/1", term "届出書に記載した事項" paraphrase "次に掲げる事項" en "matters stated in the notification"] «銀行法施行規則».«駐在員事務所等の届出書».«届出書に記載した第三十四条の事項»
+attribute [provision "34/2", term "届出書に添付した書面" paraphrase "届出書に次に掲げる書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«駐在員事務所等の届出書».«届出書に添付した第三十四条の書面»
+attribute [provision "34/2", term "届出書を金融庁長官に提出した" paraphrase "届出書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "has submitted the notification to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«駐在員事務所等の届出書».«届出書を金融庁長官に提出した»
 
 /-! ## 第一項 -/
 
@@ -149,8 +152,7 @@ instance (x : «駐在員事務所等の届出書») : Decidable («第三十四
 
 /-- 第一項: 法第五十二条第一項に規定する内閣府令で定める事項は、次に掲げる事項（第一号・第二号）と
 する。届出書にそのすべてを記載した。 -/
-@[provision "34/1", term "法第五十二条第一項の内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Article 52(1) of the Act"]
+@[provision "34/1", term "法第五十二条第一項に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance under Article 52(1) of the Act"]
 def «法第五十二条第一項の内閣府令で定める事項を記載した» (x : «駐在員事務所等の届出書») : Prop :=
   «第三十四条第一項第一号» x ∧ «第三十四条第一項第二号» x
 
@@ -196,8 +198,7 @@ instance (x : «駐在員事務所等の届出書») : Decidable («第三十四
 /-- 第二項: 外国銀行は、法第五十二条第一項の規定による駐在員事務所その他の施設に係る届出をしようと
 するときは、届出書に次に掲げる書面を添付して金融庁長官に提出しなければならない。期限は同項の届出義務
 （あらかじめ）による。 -/
-@[provision "34/2", term "駐在員事務所等の届出書の提出"
-    en "submission of the notification of a representative office"]
+@[provision "34/2", term "駐在員事務所等の届出書の提出" paraphrase "届出書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of the notification of a representative office"]
 def «第三十四条第二項の届出書提出義務» (x : «駐在員事務所等の届出書») : Option Deadline :=
   if «第五十二条の外国銀行» x.«法第五十二条の届出の事実» then
     «第五十二条第一項の届出義務» x.«法第五十二条の届出の事実»

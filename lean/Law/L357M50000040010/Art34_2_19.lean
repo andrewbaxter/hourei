@@ -56,6 +56,10 @@ structure «第三十四条の二の十九の対価の表示» where
   /-- ただし書: これらの表示をすることができない理由を表示したか。 -/
   «第三十四条の二の十九_表示をすることができない理由を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_19/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed the total amount or its upper limit, or an outline of the calculation method"] «銀行法施行規則».«第三十四条の二の十九の対価の表示».«第三十四条の二の十九_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "34_2_19/1", term "これらの表示をすることができない" en "is unable to make these displays"] «銀行法施行規則».«第三十四条の二の十九の対価の表示».«第三十四条の二の十九_これらの表示をすることができない»
+attribute [provision "34_2_19/1", term "表示をすることができない旨を表示した" paraphrase "その旨" en "has displayed that these displays cannot be made"] «銀行法施行規則».«第三十四条の二の十九の対価の表示».«第三十四条の二の十九_表示をすることができない旨を表示した»
+attribute [provision "34_2_19/1", term "表示をすることができない理由を表示した" paraphrase "その理由" en "has displayed the reason these displays cannot be made"] «銀行法施行規則».«第三十四条の二の十九の対価の表示».«第三十四条の二の十九_表示をすることができない理由を表示した»
 
 /-! ## 読替え -/
 
@@ -146,8 +150,7 @@ instance (x : «第三十四条の二の十九の対価の表示») :
 計算方法の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をする
 ことができない場合にあつては、その旨及びその理由とする。外国銀行代理銀行がその行う特定預金等契約の締結の代理又は
 媒介の業務の内容についてする広告等において、それを表示した。 -/
-@[provision "34_2_19/1", term "顧客が支払うべき対価に関する事項として内閣府令で定めるもの（外国銀行代理銀行の広告）"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第一項第一号の事項を表示した»]
+@[provision "34_2_19/1", term "内閣府令で定めるもの" context "第三十四条の二の十九" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第一項第一号の事項を表示した»]
 def «第三十四条の二の十九の対価に関する事項を表示した» (x : «第三十四条の二の十九の対価の表示») : Prop :=
   «第五十二条の二の五の準用の対象となる代理又は媒介»
       x.«第三十四条の二の十九_広告等».«第五十二条の二の五_広告に係る代理又は媒介の業務» ∧

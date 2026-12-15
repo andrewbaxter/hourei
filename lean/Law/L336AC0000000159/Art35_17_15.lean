@@ -28,7 +28,7 @@ structure «第三十五条の十七の十五の措置» where
 
 /-- 経済産業省令で定める基準に従い、利用者によるクレジットカード番号等の不正な利用を防止するために必要な措置
 （基準は経済産業省令（割賦販売法施行規則）が定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_15/1", term "経済産業省令で定める基準（クレジットカード番号等の不正な利用の防止のために必要な措置）"
+@[provision "35_17_15/1", term "経済産業省令で定める基準" context "クレジットカード番号等の不正な利用の防止のために必要な措置"
     en "standards set by METI ordinance (measures to prevent unauthorized use of credit card numbers)"
     status "delegated"]
 def «不正な利用を防止するための基準に適合する措置» (m : «第三十五条の十七の十五の措置») : Prop :=
@@ -43,8 +43,7 @@ namespace «第三十五条の十七の十五»
 /-- 第一項: クレジットカード等購入あつせん関係販売業者は、経済産業省令で定める基準に従い、利用者による
 クレジットカード番号等の不正な利用を防止するために必要な措置を講じなければならない（期限の定めのない継続的な
 義務）。 -/
-@[provision "35_17_15/1", term "クレジットカード番号等の不正な利用の防止"
-    en "prevention of unauthorized use of credit card numbers"]
+@[provision "35_17_15/1", term "クレジットカード番号等の不正な利用の防止" paraphrase "利用者によるクレジットカード番号等の不正な利用を防止するために必要な措置" en "prevention of unauthorized use of credit card numbers"]
 def «関係販売業者の措置の義務» (s : «販売業者等とその取引») : Option Deadline :=
   if «クレジットカード等購入あつせん関係販売業者» s then some .continuing else none
 

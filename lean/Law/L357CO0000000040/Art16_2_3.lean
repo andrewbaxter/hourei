@@ -59,7 +59,7 @@ instance (w : «関係者») (x : «受信合算対象者の判断の事実») (
 同一人（同一人自身 s）が当該銀行持株会社 h の合算子法人等（第四条第二項）又は合算関連法人等（第四条第三項）
 でない場合の第四条第一項各号に掲げる者（当該銀行持株会社及びその合算子法人等並びに合算関連法人等を除く。
 受信合算対象者）とする。 -/
-@[provision "16_2_3/1", term "受信合算対象者（銀行持株会社）"
+@[provision "16_2_3/1", term "受信合算対象者" context "銀行持株会社"
     en "person aggregated with the credit recipient (bank holding company)"]
 def «第十六条の二の三_受信合算対象者» (w : «関係者») (x : «受信合算対象者の判断の事実»)
     (h s q : «主体») : Prop :=
@@ -108,7 +108,7 @@ inductive «第十六条の二の三_金融庁長官の指定» where
 
 /-- 第三項第二号: 当該銀行持株会社が金融庁長官が指定する銀行持株会社である場合において、番号 n の者が
 金融庁長官が指定する者である。 -/
-@[provision "16_2_3/3/2", term "金融庁長官が指定する者（銀行持株会社の信用の供与等の区分）"
+@[provision "16_2_3/3/2", term "金融庁長官が指定する者" context "銀行持株会社の信用の供与等の区分"
     en "person designated by the Commissioner of the Financial Services Agency"]
 def «第十六条の二の三_金融庁長官が指定する者» (y : «第十六条の二の三_金融庁長官の指定») (n : Nat) :
     Prop :=
@@ -256,8 +256,7 @@ instance (x : «第四条第十二項の事情») : Decidable («第十六条の
 /-- 第五項: 第四条第十二項の規定は、法第五十二条の二十二第一項ただし書に規定する政令で定めるやむを得ない
 理由について準用する（同項各号に掲げる理由のいずれか。当該銀行持株会社 h について。）。 -/
 @[provision "16_2_3/5", applies "4/12",
-  term "銀行持株会社に係る信用供与等限度額を超えるやむを得ない理由"
-    en "unavoidable reasons for exceeding the credit limit (bank holding company)"]
+  term "政令で定めるやむを得ない理由" context "銀行持株会社に係る信用供与等限度額" en "unavoidable reasons for exceeding the credit limit (bank holding company)"]
 def «第十六条の二の三第五項のやむを得ない理由» (w : «関係者») (h : «主体») (x : «第四条第十二項の事情») :
     Prop :=
   «銀行持株会社» w h ∧
@@ -290,7 +289,7 @@ structure «第十六条の二の三第七項の事情» where
 
 /-- 第七項: 法第五十二条の二十二第二項第二号に規定する政令で定める信用の供与等は、信用の供与等を行う銀行持株
 会社又はその子会社等と実質的に同一と認められる者に対する信用の供与等とする。 -/
-@[provision "16_2_3/7", term "実質的に同一と認められる者（銀行持株会社）"
+@[provision "16_2_3/7", term "実質的に同一と認められる者" context "銀行持株会社"
     en "person found substantially identical (bank holding company)" status "open", defines «銀行法».«第二項第二号_実質的に同一の者に対する信用の供与等»]
 def «第十六条の二の三第七項の信用の供与等» (x : «第十六条の二の三第七項の事情») : Prop :=
   x.«第十六条の二の三_銀行持株会社又は子会社等と実質的に同一と認められる者に対するもの»

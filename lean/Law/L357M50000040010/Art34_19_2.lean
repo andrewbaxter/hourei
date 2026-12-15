@@ -58,6 +58,7 @@ structure «議決権の取得等に係る会社» where
   規定する会社に当たらない。 -/
   «第三十四条の十九の二_第三十四条の十八の二の会社の事実» : Option «第三十四条の十八の二_会社»
   deriving Repr, DecidableEq
+attribute [provision "34_19_2/1", term "法第五十二条の二十三第一項第十四号に掲げる会社である" paraphrase "法第五十二条の二十三第一項第十四号に掲げる会社" en "is a company listed in Article 52-23(1)(xiv) of the Act"] «銀行法施行規則».«議決権の取得等に係る会社».«法第五十二条の二十三第一項第十四号に掲げる会社である»
 
 -- PLACEHOLDER 356AC0000000059:52_23/1/14 «法第五十二条の二十三第一項第十四号に掲げる会社»
 /-- 法第五十二条の二十三第一項第十四号に掲げる会社である（同号は未符号化）。 -/
@@ -221,6 +222,11 @@ structure «他業銀行業高度化等会社等の認可の申請» where
   顧客の利益が不当に害される著しいおそれがないと認められるか（不確定概念）。 -/
   «顧客の利益が不当に害されるおそれがない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_19_2/1", term "申請する認可の種類" paraphrase "子会社とすることについての認可を受けようとする" en "type of authorization applied for"] «銀行法施行規則».«他業銀行業高度化等会社等の認可の申請».«認可»
+attribute [provision "34_19_2/1/2/2", term "取得又は子会社とすることの方法" paraphrase "株式交換により当該銀行持株会社若しくはその子会社が合算して" en "method of acquisition or of making the company a subsidiary"] «銀行法施行規則».«他業銀行業高度化等会社等の認可の申請».«取得の方法»
+attribute [provision "34_19_2/1", term "認可申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«他業銀行業高度化等会社等の認可の申請».«認可申請書を提出した»
+attribute [provision "34_19_2/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«他業銀行業高度化等会社等の認可の申請».«添付した書面»
+attribute [provision "34_19_2/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency for conformity with the standards"] «銀行法施行規則».«他業銀行業高度化等会社等の認可の申請».«基準に適合するかどうかを審査した»
 
 /-- 第一項: 申請者又はその子会社が合算して他業銀行業高度化等会社の議決権をその基準議決権数を
 超えて取得し、若しくは保有すること又は外国の銀行業高度化等会社を子会社とすること（取得等の後の
@@ -366,8 +372,7 @@ instance (w : «関係者») (x : «他業銀行業高度化等会社等の認�
 /-- 第一項: 銀行持株会社は、第一項の認可を受けようとするときは、認可申請書に第一号から第六号まで
 の書面を添付して金融庁長官に提出しなければならない。期限の定めはなく、認可を受けようとする間
 存続する。 -/
-@[provision "34_19_2/1", term "認可申請書に添付書面を添付して提出する義務（他業銀行業高度化等会社等）"
-    en "duty to file the application with attached documents (other-business banking-enhancement companies)"]
+@[provision "34_19_2/1", term "認可申請書に添付書面を添付して提出する義務" context "他業銀行業高度化等会社等" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application with the attached documents"]
 def «銀行持株会社の認可申請書の提出義務» (w : «関係者») (x : «他業銀行業高度化等会社等の認可の申請») :
     Option Deadline :=
   if «第一項の認可を受けようとする» w x then some .continuing else none
@@ -384,8 +389,7 @@ instance (w : «関係者») (x : «他業銀行業高度化等会社等の認�
 
 /-- 第二項第一号: 申請の時において、申請をした銀行持株会社及びその子会社等の収支が良好であり、
 かつ、取得等の後も良好に推移することが見込まれること。 -/
-@[provision "34_19_2/2/1", term "収支が良好であり良好に推移することが見込まれること"
-    en "sound income and expenditure expected to remain sound" status "open"]
+@[provision "34_19_2/2/1", term "収支が良好であり、取得等の後も良好に推移することが見込まれる" paraphrase "子会社とした後も良好に推移することが見込まれる" en "income and expenditure are sound and expected to remain sound after the acquisition, etc." status "open"]
 def «第二項第一号の基準» (x : «他業銀行業高度化等会社等の認可の申請») : Prop :=
   x.«収支が良好であり良好に推移することが見込まれる»
 
@@ -395,8 +399,7 @@ instance (x : «他業銀行業高度化等会社等の認可の申請») : Deci
 /-- 第二項第二号: 他業銀行業高度化等会社等に対する出資が全額毀損した場合であつても、申請をした
 銀行持株会社及びその子会社等（当該認可により子会社等となる会社を除く。）の財産及び損益の状況が
 良好であることが見込まれること。 -/
-@[provision "34_19_2/2/2", term "出資が全額毀損した場合であつても財産及び損益の状況が良好"
-    en "sound finances even if the investment is entirely lost" status "open"]
+@[provision "34_19_2/2/2", term "出資が全額毀損した場合であつても財産及び損益の状況が良好であることが見込まれる" paraphrase "出資が全額毀損した場合であつても" en "finances and profit and loss are expected to remain sound even if the investment is entirely lost" status "open"]
 def «第二項第二号の基準» (x : «他業銀行業高度化等会社等の認可の申請») : Prop :=
   x.«出資が全額毀損した場合でも財産及び損益の状況が良好であることが見込まれる»
 
@@ -416,8 +419,7 @@ instance (x : «他業銀行業高度化等会社等の認可の申請») : Deci
 /-- 第二項第四号: 取得等により、子会社である銀行の営む銀行業の高度化若しくは当該銀行の利用者の
 利便の向上又は地域の活性化、産業の生産性の向上その他の持続可能な社会の構築に資すると見込まれる
 こと。 -/
-@[provision "34_19_2/2/4", term "銀行業の高度化等に資すると見込まれること"
-    en "expected to contribute to enhancing banking business etc." status "open"]
+@[provision "34_19_2/2/4", term "銀行業の高度化等に資すると見込まれる" paraphrase "銀行業の高度化若しくは当該銀行の利用者の利便の向上又は地域の活性化、産業の生産性の向上その他の持続可能な社会の構築に資すると見込まれる" en "is expected to contribute to enhancing banking business, etc." status "open"]
 def «第二項第四号の基準» (x : «他業銀行業高度化等会社等の認可の申請») : Prop :=
   x.«銀行業の高度化等に資すると見込まれる»
 
@@ -437,8 +439,7 @@ instance (x : «他業銀行業高度化等会社等の認可の申請») : Deci
 /-- 第二項第六号: 子会社である銀行又は他業銀行業高度化等会社等の顧客に対し、取引上の優越的地位を
 不当に利用して、取引の条件若しくは実施について不利益を与える行為が行われる著しいおそれがないと
 認められること。 -/
-@[provision "34_19_2/2/6", term "優越的地位を不当に利用して不利益を与える行為が行われる著しいおそれがない"
-    en "no significant risk of abuse of a superior bargaining position" status "open"]
+@[provision "34_19_2/2/6", term "不利益を与える行為が行われる著しいおそれがない" en "involves no significant risk of disadvantageous acts through abuse of a superior bargaining position" status "open"]
 def «第二項第六号の基準» (x : «他業銀行業高度化等会社等の認可の申請») : Prop :=
   x.«優越的地位の不当な利用のおそれがない»
 
@@ -456,8 +457,7 @@ instance (x : «他業銀行業高度化等会社等の認可の申請») : Deci
   unfold «第二項第七号の基準»; infer_instance
 
 /-- 第二項各号: 次に掲げる基準（第一号から第七号まで）のすべてに適合する。 -/
-@[provision "34_19_2/2", term "第三十四条の十九の二第二項の基準"
-    en "examination standards of Article 34-19-2(2)"]
+@[provision "34_19_2/2", term "次に掲げる基準に適合する" en "meets the standards listed in Article 34-19-2(2)"]
 def «銀行持株会社の認可の審査基準に適合する» (x : «他業銀行業高度化等会社等の認可の申請») : Prop :=
   «第二項第一号の基準» x ∧ «第二項第二号の基準» x ∧ «第二項第三号の基準» x ∧
   «第二項第四号の基準» x ∧ «第二項第五号の基準» x ∧ «第二項第六号の基準» x ∧
@@ -468,8 +468,7 @@ instance (x : «他業銀行業高度化等会社等の認可の申請») : Deci
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するか
 どうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_19_2/2", term "金融庁長官の審査義務（他業銀行業高度化等会社等）"
-    en "duty of the Commissioner to examine (other-business banking-enhancement companies)"]
+@[provision "34_19_2/2", term "金融庁長官の審査義務" context "他業銀行業高度化等会社等" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "duty of the Commissioner of the Financial Services Agency to examine"]
 def «銀行持株会社の認可の審査義務» (w : «関係者») (x : «他業銀行業高度化等会社等の認可の申請») : Option Deadline :=
   if «第一項の認可を受けようとする» w x ∧ x.«認可申請書を提出した» then some .continuing else none
 

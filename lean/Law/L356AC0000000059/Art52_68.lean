@@ -51,6 +51,13 @@ structure «第五十二条の六十八第一項の事実» where
   /-- 報告が遅滞なく行われたか（判断）。 -/
   «不履行について遅滞なく内閣総理大臣に報告した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_68/1", term "手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた" en "has failed to perform an obligation borne under the basic procedure implementation contract"] «銀行法».«第五十二条の六十八第一項の事実».«手続実施基本契約により負担する義務の不履行が生じた»
+attribute [provision "52_68/1", term "当該不履行につき正当な理由がないと認めた日" paraphrase "当該不履行につき正当な理由がないと認める" en "date on which the organization found no justifiable grounds for the non-performance"] «銀行法».«第五十二条の六十八第一項の事実».«不履行につき正当な理由がないと認めた日»
+attribute [provision "52_68/1", term "当該加入銀行業関係業者の意見を聴いた日" paraphrase "当該加入銀行業関係業者の意見を聴き" en "date on which the member operator's opinion was heard"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について業者の意見を聴いた日»
+attribute [provision "52_68/1", term "商号及び当該不履行の事実を公表した日" paraphrase "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "date of publication of the trade name and the fact of non-performance"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を公表した日»
+attribute [provision "52_68/1", term "遅滞なく商号及び当該不履行の事実を公表した" paraphrase "遅滞なく、当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "has published the trade name and the fact of non-performance without delay"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を遅滞なく公表した»
+attribute [provision "52_68/1", term "内閣総理大臣に報告した日" paraphrase "内閣総理大臣に報告しなければならない" en "date of the report to the Prime Minister"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について内閣総理大臣に報告した日»
+attribute [provision "52_68/1", term "遅滞なく内閣総理大臣に報告した" paraphrase "遅滞なく、当該加入銀行業関係業者の商号及び当該不履行の事実を公表するとともに、内閣総理大臣に報告" en "has reported to the Prime Minister without delay"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について遅滞なく内閣総理大臣に報告した»
 
 /-- 第一項: 当該業者が、当該機関の加入銀行業関係業者（第五十二条の六十五第二項）である。 -/
 @[provision "52_68/1"]
@@ -93,7 +100,7 @@ instance (x : «第五十二条の六十八第一項の事実») :
 
 /-- 第一項: 指定紛争解決機関は、不履行につき正当な理由がないと認めるに当たり、当該加入銀行業関係業者の意見を
 聴かなければならない（認める日までに）。 -/
-@[provision "52_68/1", term "加入銀行業関係業者の意見の聴取" en "hearing the member operator's opinion"]
+@[provision "52_68/1", term "加入銀行業関係業者の意見の聴取" paraphrase "当該加入銀行業関係業者の意見を聴き" en "hearing the member operator's opinion"]
 def «第五十二条の六十八第一項の意見聴取義務» (x : «第五十二条の六十八第一項の事実») : Option Deadline :=
   if «第五十二条の六十八第一項_公表及び報告を要する場合» x then
     some (.inAdvanceOf x.«不履行につき正当な理由がないと認めた日»)
@@ -111,7 +118,7 @@ instance (x : «第五十二条の六十八第一項の事実») :
 
 /-- 第一項: 指定紛争解決機関は、…正当な理由がないと認めるときは、遅滞なく、当該加入銀行業関係業者の商号及び当該
 不履行の事実を公表しなければならない。 -/
-@[provision "52_68/1", term "不履行の事実の公表" en "publication of the fact of non-performance"]
+@[provision "52_68/1", term "不履行の事実の公表" paraphrase "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "publication of the fact of non-performance"]
 def «第五十二条の六十八第一項の公表義務» (x : «第五十二条の六十八第一項の事実») : Option Deadline :=
   if «第五十二条の六十八第一項_公表及び報告を要する場合» x then some .withoutDelay else none
 
@@ -126,7 +133,7 @@ instance (x : «第五十二条の六十八第一項の事実») :
   unfold «第五十二条の六十八第一項の公表義務を満たす»; infer_instance
 
 /-- 第一項: 指定紛争解決機関は、…正当な理由がないと認めるときは、遅滞なく、内閣総理大臣に報告しなければならない。 -/
-@[provision "52_68/1", term "不履行の事実の内閣総理大臣への報告" en "report of the non-performance to the Prime Minister"]
+@[provision "52_68/1", term "不履行の事実の内閣総理大臣への報告" paraphrase "内閣総理大臣に報告しなければならない" en "report of the non-performance to the Prime Minister"]
 def «第五十二条の六十八第一項の報告義務» (x : «第五十二条の六十八第一項の事実») : Option Deadline :=
   if «第五十二条の六十八第一項_公表及び報告を要する場合» x then some .withoutDelay else none
 
@@ -152,12 +159,12 @@ structure «第五十二条の六十八第二項の事実» where
   解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を行うよう努めているか（判断）。 -/
   «苦情及び紛争の防止等のため情報の提供相談その他の援助を行うよう努めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_68/2", term "情報の提供、相談その他の援助を行うよう努めている" paraphrase "情報の提供、相談その他の援助を行うよう努めなければならない" en "endeavours to provide information, consultation and other assistance to prevent complaints and disputes and promote their resolution"] «銀行法».«第五十二条の六十八第二項の事実».«苦情及び紛争の防止等のため情報の提供相談その他の援助を行うよう努めている»
 
 /-- 第二項: 指定紛争解決機関は、銀行業務等関連苦情及び銀行業務等関連紛争を未然に防止し、並びに銀行業務等関連苦情の
 処理及び銀行業務等関連紛争の解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を
 行うよう努めなければならない（努力義務。期限の定めがないので継続的な義務とする。）。 -/
-@[provision "52_68/2", term "苦情及び紛争の防止等のための援助の努力義務"
-    en "duty to endeavour to provide assistance to prevent complaints and disputes"]
+@[provision "52_68/2", term "苦情及び紛争の防止等のための援助の努力義務" paraphrase "情報の提供、相談その他の援助を行うよう努めなければならない" en "duty to endeavour to provide assistance to prevent complaints and disputes"]
 def «第五十二条の六十八第二項の援助の努力義務» (x : «第五十二条の六十八第二項の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の六十八第二項の機関» then some .continuing else none
 

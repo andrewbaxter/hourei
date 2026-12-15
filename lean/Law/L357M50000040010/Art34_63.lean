@@ -69,6 +69,16 @@ structure «第三十四条の六十三の措置の状況» where
   いるか。 -/
   «第三十四条の六十三_苦情を適切かつ迅速に処理するために必要な措置» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63/1/1", term "法令等を遵守させるための研修の実施等の措置を講じている" paraphrase "銀行代理業に関する法令等を遵守させるための研修の実施等の措置" en "has taken measures such as business guidance and training for compliance with laws and regulations"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_業務の指導及び法令等を遵守させるための研修の実施等の措置»
+attribute [provision "34_63/1/2", term "必要かつ適切な監督等を行うための措置を講じている" paraphrase "銀行代理業者に対する必要かつ適切な監督等を行うための措置" en "has taken measures to verify the conduct of business and to carry out necessary and appropriate supervision"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_業務の実施状況を検証し監督等を行うための措置»
+attribute [provision "34_63/1/3", term "委託契約及び再委託契約の内容を変更し、又は解除するための措置を講じている" paraphrase "再委託契約の内容を変更し、又は解除するための措置" en "has taken measures to amend or cancel the entrustment and re-entrustment contracts"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_委託契約及び再委託契約を変更し又は解除するための措置»
+attribute [provision "34_63/1/4", term "自らが審査を行うための措置を講じている" paraphrase "必要に応じて自らが審査を行うための措置" en "has taken measures to conduct its own examination as necessary"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_貸付け等の代理又は媒介について自ら審査を行うための措置»
+attribute [provision "34_63/1/5", term "顧客情報の適切な管理を確保するための措置を講じている" paraphrase "顧客情報の適切な管理を確保するための措置" en "has taken measures to ensure appropriate management of customer information"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_顧客情報の適切な管理を確保するための措置»
+attribute [provision "34_63/1/6", term "商号等を店頭に掲示させるための措置を講じている" paraphrase "当該銀行代理業者の商号又は名称を店頭に掲示させる" en "has taken measures to have the trade names and other indications posted at the business premises"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_商号等を店頭に掲示させるための措置»
+attribute [provision "34_63/1/6", term "ウェブサイトに掲載する方法により公衆の閲覧に供させるための措置を講じている" paraphrase "ウェブサイトに掲載する方法により公衆の閲覧に供させるための措置" en "has taken measures to have the trade names and other indications made available for public inspection on the website"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_商号等をウェブサイトにより公衆の閲覧に供させるための措置»
+attribute [provision "34_63/1/7", term "犯罪を防止するための措置を講じている" paraphrase "銀行代理業に係る業務に関し犯罪を防止するための措置" en "has taken measures to prevent crime"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_犯罪を防止するための措置»
+attribute [provision "34_63/1/8", term "顧客に著しい影響を及ぼさないようにするための措置を講じている" paraphrase "顧客に著しい影響を及ぼさないようにするための措置" en "has taken measures to avoid significant effects on customers when an office is abolished"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_廃止にあたり顧客に著しい影響を及ぼさないための措置»
+attribute [provision "34_63/1/9", term "苦情を適切かつ迅速に処理するために必要な措置を講じている" paraphrase "苦情を適切かつ迅速に処理するために必要な措置" en "has taken measures necessary to handle complaints appropriately and promptly"] «銀行法施行規則».«第三十四条の六十三の措置の状況».«第三十四条の六十三_苦情を適切かつ迅速に処理するために必要な措置»
 
 /-- 第三十四条の六十三の判断に必要な事実。 -/
 @[provision "34_63/1"]
@@ -83,6 +93,7 @@ structure «第三十四条の六十三の事実» where
   /-- 第八号: 当該銀行代理業者が銀行代理業を営む営業所又は事務所を廃止する（廃止しようとしている）か。 -/
   «第三十四条の六十三_銀行代理業を営む営業所又は事務所を廃止する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63/1/8", term "銀行代理業を営む営業所又は事務所を廃止する" paraphrase "銀行代理業を営む営業所又は事務所の廃止" en "is abolishing a business office where it conducts bank agency services"] «銀行法施行規則».«第三十四条の六十三の事実».«第三十四条の六十三_銀行代理業を営む営業所又は事務所を廃止する»
 
 /-- 関係者（法第五十二条の四十の事実による。）。 -/
 @[provision "34_63/1"]
@@ -220,8 +231,7 @@ instance (x : «第三十四条の六十三の事実») : Decidable («第三十
 /-! ## 第一項 -/
 
 /-- 第一項: 次に掲げる措置（第一号〜第九号）をすべて講じている。 -/
-@[provision "34_63/1", term "所属銀行が銀行代理業者について講ずべき措置"
-    en "measures a principal bank must take regarding its bank agents"]
+@[provision "34_63/1", term "次に掲げる措置を講じている" context "所属銀行" paraphrase "次に掲げる措置を講じなければならない" en "has taken all the measures listed in the items of paragraph 1"]
 def «第三十四条の六十三第一項の措置をすべて講じている» (x : «第三十四条の六十三の事実») : Prop :=
   «第三十四条の六十三第一項第一号の措置» x ∧ «第三十四条の六十三第一項第二号の措置» x ∧
   «第三十四条の六十三第一項第三号の措置» x ∧ «第三十四条の六十三第一項第四号の措置» x ∧
@@ -235,8 +245,7 @@ instance (x : «第三十四条の六十三の事実») : Decidable («第三十
 /-- 第一項: 所属銀行は、銀行代理業者の銀行代理業に係る業務の健全かつ適切な運営を確保するため、次に掲げる措置を
 講じなければならない。措置を講ずる者が当該銀行代理業者の所属銀行であるとき、期限のない継続的な義務が生ずる
 （法第五十二条の五十八第一項の義務）。 -/
-@[provision "34_63/1", term "所属銀行による銀行代理業者の業務の適切性等を確保するための措置義務"
-    en "principal bank's duty to take measures ensuring the appropriateness of its bank agents' business"]
+@[provision "34_63/1", term "所属銀行による銀行代理業者の業務の適切性等を確保するための措置義務" paraphrase "銀行代理業者の銀行代理業に係る業務の健全かつ適切な運営を確保するため、次に掲げる措置を講じなければならない" en "principal bank's duty to take measures ensuring the appropriateness of its bank agents' business"]
 def «第三十四条の六十三第一項_所属銀行の措置義務» (x : «第三十四条の六十三の事実») : Option Deadline :=
   «第五十二条の五十八第一項_所属銀行の措置義務» («第三十四条の六十三_関係者» x)
     x.«第三十四条の六十三_措置を講ずる者» («第三十四条の六十三_銀行代理業者» x)
@@ -342,8 +351,7 @@ instance (x : «第三十四条の六十三の事実») : Decidable («第三十
   unfold «第三十四条の六十三第二項_第九号の措置»; infer_instance
 
 /-- 第二項: 準用する第一項各号（第四号及び第八号を除く。）の措置をすべて講じている。 -/
-@[provision "34_63/2", term "銀行代理業再委託者が銀行代理業再受託者について講ずべき措置"
-    en "measures a bank agency re-entrustor must take regarding its re-entrustees"]
+@[provision "34_63/2", term "銀行代理業再受託者の業務の健全かつ適切な運営を確保するための措置を講じている" paraphrase "銀行代理業再委託者が銀行代理業再受託者の業務の健全かつ適切な運営を確保するために講じなければならない措置" en "has taken all the measures applied mutatis mutandis under paragraph 2"]
 def «第三十四条の六十三第二項の措置をすべて講じている» (x : «第三十四条の六十三の事実») : Prop :=
   «第三十四条の六十三第二項_第一号の措置» x ∧ «第三十四条の六十三第二項_第二号の措置» x ∧
   «第三十四条の六十三第二項_第三号の措置» x ∧ «第三十四条の六十三第二項_第五号の措置» x ∧
@@ -356,8 +364,7 @@ instance (x : «第三十四条の六十三の事実») : Decidable («第三十
 /-- 第二項: 銀行代理業再委託者が銀行代理業再受託者の業務の健全かつ適切な運営を確保するために講じなければならな
 い措置。措置を講ずる者が当該銀行代理業再受託者に再委託をしている銀行代理業再委託者であるとき、期限のない継続的な
 義務が生ずる（法第五十二条の五十八第二項の義務）。 -/
-@[provision "34_63/2", term "銀行代理業再委託者による銀行代理業再受託者の業務の適切性等を確保するための措置義務"
-    en "re-entrustor's duty to take measures ensuring the appropriateness of its re-entrustees' business"]
+@[provision "34_63/2", term "銀行代理業再委託者が銀行代理業再受託者の業務の健全かつ適切な運営を確保するために講じなければならない措置" en "re-entrustor's duty to take measures ensuring the appropriateness of its re-entrustees' business"]
 def «第三十四条の六十三第二項_銀行代理業再委託者の措置義務» (x : «第三十四条の六十三の事実») : Option Deadline :=
   «第五十二条の五十八第二項_銀行代理業再委託者の措置義務» («第三十四条の六十三_再委託の関係者» x)
     x.«第三十四条の六十三_措置を講ずる者» («第三十四条の六十三_銀行代理業者» x)

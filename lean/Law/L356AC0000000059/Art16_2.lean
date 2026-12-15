@@ -33,6 +33,7 @@ import Law.L356AC0000000059.Art2
 -- lint: allow reference 16_2/1/2_2 「同条第二項」は資金決済に関する法律第二条第二項（資金移動業）を指し、本条第二項ではない。
 -- lint: allow duplicate-field 16_2/1 «会社の事実» の «番号» は関係者の «主体» と対応させるための鍵であり、別の問いではない。
 -- lint: allow reference 16_2/2/1 第二項第一号の従属業務は内閣府令で定める業務の類型であり、第一項第二号から第十号までの会社の該当性は府令の定めに含まれる（委任事項として入力に含めて問う）。
+-- lint: allow unnamed-question 16_2/1 «番号» は同じ種類の記録を互いに区別するための番号であり、本文に対応する文言がない。
 
 open Horei
 
@@ -80,6 +81,8 @@ structure «有価証券等仲介業務の行為» where
   /-- ロ: 当該行為を第四号の行為として見たときの類型（第四号ロ又はハに該当するかの判定に用いる。）。 -/
   «第四号の行為としての類型» : «金融商品仲介業の行為»
   deriving Repr, DecidableEq
+attribute [provision "16_2/1/4_2", term "行為の号" paraphrase "次に掲げる行為のいずれか" en "item of Article 11(4) of the Act on the Provision of Financial Services under which the act falls"] «銀行法».«有価証券等仲介業務の行為».«号»
+attribute [provision "16_2/1/4_2/2", term "第四号の行為としての類型" paraphrase "前号ロ又はハに掲げる行為に該当するもの" en "type of the act viewed as an act under item (iv)"] «銀行法».«有価証券等仲介業務の行為».«第四号の行為としての類型»
 
 /-- 第二項: 会社の営む業務の区分（各区分は内閣府令で定めるもの）。 -/
 @[provision "16_2/2"]
@@ -106,6 +109,8 @@ structure «会社の営む業務» where
   /-- 第四項: 銀行業に付随し、又は関連する業務として内閣府令で定めるものに該当するか（委任事項）。 -/
   «銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_2/2", term "業務の区分" paraphrase "次の各号に掲げる用語の意義" en "category of business"] «銀行法».«会社の営む業務».«区分»
+attribute [provision "16_2/4", term "銀行業に付随し、又は関連する業務として内閣府令で定めるものに該当する" paraphrase "銀行業に付随し、若しくは関連する業務として内閣府令で定めるもの" en "falls under business incidental or related to banking specified by Cabinet Office Order"] «銀行法».«会社の営む業務».«銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する»
 
 /-- 第三項・第五項・第十二項: 会社が銀行の子会社となつた事由。 -/
 @[provision "16_2/3"]
@@ -294,6 +299,41 @@ structure «会社の事実» where
   /-- 第十六項: 引き続きその基準議決権数を超える議決権を保有することについて内閣総理大臣の認可を受けたか。 -/
   «第十六項の認可を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_2/1/2_2", term "資金移動業その他内閣府令で定める業務を専ら営む" paraphrase "その他内閣府令で定める業務を専ら営む" en "exclusively conducts funds transfer business or other business specified by Cabinet Office Order"] «銀行法».«会社の事実».«資金移動業その他内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/3", term "有価証券関連業のほか内閣府令で定める業務を専ら営む" paraphrase "に掲げる行為を行う業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts securities-related business and other business specified by Cabinet Office Order"] «銀行法».«会社の事実».«有価証券関連業のほか内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/4", term "金融商品仲介業として営む行為" paraphrase "次に掲げる行為のいずれかを営む業務" en "act conducted as financial instruments intermediary service"] «銀行法».«会社の事実».«金融商品仲介業として営む行為»
+attribute [provision "16_2/1/4", term "金融商品仲介業のほか内閣府令で定める業務を専ら営む" paraphrase "のほか、金融商品仲介業に付随する業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts financial instruments intermediary service and other business specified by Cabinet Office Order"] «銀行法».«会社の事実».«金融商品仲介業のほか内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/4_2", term "有価証券等仲介業務のほか内閣府令で定める業務を専ら営む" paraphrase "のほか、有価証券等仲介業務に付随する業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts securities, etc. intermediary business and other business specified by Cabinet Office Order"] «銀行法».«会社の事実».«有価証券等仲介業務のほか内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/11", term "銀行その他内閣府令で定めるものの営む業務のためにその業務を営んでいる" paraphrase "その他これらに類する者として内閣府令で定めるものの営む業務のためにその業務を営んでいる" en "conducts that business for the business of the bank, its subsidiaries or other persons specified by Cabinet Office Order"] «銀行法».«会社の事実».«銀行その他内閣府令で定めるものの営む業務のために営んでいる»
+attribute [provision "16_2/1/12", term "特定子会社に該当する" paraphrase "前号に掲げる会社で内閣府令で定めるもの" en "falls under a specified subsidiary"] «銀行法».«会社の事実».«特定子会社として内閣府令で定めるものに該当する»
+attribute [provision "16_2/1/16", term "持株会社になることを予定している" en "is planning to become a holding company"] «銀行法».«会社の事実».«持株会社になることを予定している»
+attribute [provision "16_2/1/17", term "持株会社と同種のもの又は持株会社に類似するものである" paraphrase "持株会社と同種のもの又は持株会社に類似するもの" en "is of the same kind as or similar to a holding company"] «銀行法».«会社の事実».«持株会社と同種のもの又は持株会社に類似するもの»
+attribute [provision "16_2/1/17", term "持株会社と同種のもの又は持株会社に類似するものになることを予定している" paraphrase "当該会社になることを予定している" en "is planning to become a company of the same kind as or similar to a holding company"] «銀行法».«会社の事実».«持株会社と同種又は類似のものになることを予定している»
+attribute [provision "16_2/4", term "内閣府令で定める会社に該当する" paraphrase "第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）" en "falls under the companies specified by Cabinet Office Order among item (xv) companies"] «銀行法».«会社の事実».«第四項の内閣府令で定める会社に該当する»
+attribute [provision "16_2/6", term "子会社となつた日" en "date on which it became a subsidiary of the bank"] «銀行法».«会社の事実».«子会社となつた日»
+attribute [provision "16_2/3", term "子会社となつた事由" paraphrase "その他内閣府令で定める事由により当該銀行の子会社となる" en "ground on which it became a subsidiary of the bank"] «銀行法».«会社の事実».«子会社となつた事由»
+attribute [provision "16_2/11", term "現に子会社としている子会社対象外国会社又は外国特定金融関連業務会社" en "foreign eligible subsidiary or foreign specified finance-related company through which the bank holds it as a subsidiary"] «銀行法».«会社の事実».«子会社としている当該銀行の子会社の番号»
+attribute [provision "16_2/7", term "当該子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている" en "is currently held as a subsidiary by the eligible bank, etc. or other foreign specified finance-related company that the bank makes its subsidiary"] «銀行法».«会社の事実».«子会社とする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»
+attribute [provision "16_2/4", term "子会社としようとする日" paraphrase "を子会社としようとするとき" en "date on which the bank intends to make it a subsidiary"] «銀行法».«会社の事実».«子会社としようとする日»
+attribute [provision "16_2/4", term "基準議決権数を超える議決権を取得し、又は保有しようとする日" paraphrase "合算してその基準議決権数を超える議決権を取得し、又は保有しようとするとき" en "date on which the bank or its subsidiaries intend to acquire or hold voting rights exceeding the base number of voting rights"] «銀行法».«会社の事実».«基準議決権数を超える議決権を取得し又は保有しようとする日»
+attribute [provision "16_2/4", term "内閣総理大臣の認可を受けた日" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "date of the authorization by the Prime Minister"] «銀行法».«会社の事実».«第四項の認可を受けた日»
+attribute [provision "16_2/5", term "引き続き子会社とすることについて内閣総理大臣の認可を受けた" context "第五項" en "has received authorization from the Prime Minister to keep it as a subsidiary"] «銀行法».«会社の事実».«第五項ただし書の認可を受けた»
+attribute [provision "16_2/12", term "引き続き子会社とすることについて内閣総理大臣の認可を受けた" context "第十二項" en "has received authorization from the Prime Minister to keep it as a subsidiary"] «銀行法».«会社の事実».«第十二項ただし書の認可を受けた»
+attribute [provision "16_2/3", term "子会社でなくなつた日" paraphrase "子会社でなくなるよう" en "date on which it ceased to be a subsidiary"] «銀行法».«会社の事実».«子会社でなくなつた日»
+attribute [provision "16_2/16", term "基準議決権数を超える議決権を保有する会社でなくなつた日" paraphrase "基準議決権数を超える議決権を保有する会社でなくなるよう" en "date on which it ceased to be a company in which the bank and its subsidiaries hold voting rights exceeding the base number of voting rights"] «銀行法».«会社の事実».«基準議決権数を超える議決権を保有する会社でなくなつた日»
+attribute [provision "16_2/8", term "承認を申請した" context "第八項" paraphrase "内閣総理大臣の承認を受けたときは、第一項の規定にかかわらず、第六項の期間を超えて" en "has applied for approval"] «銀行法».«会社の事実».«第八項の承認を申請した»
+attribute [provision "16_2/8", term "内閣総理大臣の承認を受けた" context "第八項" en "has received the approval of the Prime Minister"] «銀行法».«会社の事実».«第八項の承認を受けた»
+attribute [provision "16_2/9/1", term "引き続き子会社とすることが必要であると認められる" en "is found necessary to keep as a subsidiary"] «銀行法».«会社の事実».«引き続き子会社とすることが必要であると認められる»
+attribute [provision "16_2/9/2", term "引き続き金融関連業務以外の業務を営むことが必要であると認められる" en "is found to need to continue conducting business other than finance-related business"] «銀行法».«会社の事実».«引き続き金融関連業務以外の業務を営むことが必要であると認められる»
+attribute [provision "16_2/10", term "期間の延長を申請した" paraphrase "当該銀行の申請により" en "has applied for an extension of the period"] «銀行法».«会社の事実».«第十項の延長を申請した»
+attribute [provision "16_2/10", term "期間が延長された回数" paraphrase "この項の規定により延長された期間" en "number of times the period has been extended"] «銀行法».«会社の事実».«第十項により延長された回数»
+attribute [provision "16_2/11", term "内閣総理大臣の認可を受けた" context "第十一項" en "has received authorization from the Prime Minister"] «銀行法».«会社の事実».«第十一項の認可を受けた»
+attribute [provision "16_2/14", term "子会社対象会社以外の外国の会社となつた経緯" paraphrase "子会社対象会社以外の外国の会社としようとする場合" en "circumstances in which it became a foreign company other than an eligible subsidiary company"] «銀行法».«会社の事実».«子会社対象会社以外となつた経緯»
+attribute [provision "16_2/14", term "承認を申請した" context "第十四項" paraphrase "内閣総理大臣の承認を受けたときは、第一項の規定にかかわらず、当該承認に係る" en "has applied for approval"] «銀行法».«会社の事実».«第十四項の承認を申請した»
+attribute [provision "16_2/14", term "内閣総理大臣の承認を受けた" context "第十四項" en "has received the approval of the Prime Minister"] «銀行法».«会社の事実».«第十四項の承認を受けた»
+attribute [provision "16_2/16", term "事実を知つた日" paraphrase "これを知つた日" en "date on which the bank learned of the fact"] «銀行法».«会社の事実».«第十六項の事実を知つた日»
+attribute [provision "16_2/16", term "内閣府令で定める事実に該当する" paraphrase "その他内閣府令で定める事実" en "falls under the facts specified by Cabinet Office Order"] «銀行法».«会社の事実».«第十六項の内閣府令で定める事実に該当する»
+attribute [provision "16_2/16", term "引き続きその基準議決権数を超える議決権を保有することについて内閣総理大臣の認可を受けた" en "has received authorization from the Prime Minister to continue holding voting rights exceeding the base number of voting rights"] «銀行法».«会社の事実».«第十六項の認可を受けた»
 
 /-- 第十六条の二の判断に必要な、一の銀行に関する事実（関係者の各会社の事実）。 -/
 @[provision "16_2/1"]
@@ -310,6 +350,7 @@ structure «号の変更の計画» where
   /-- 変更後の当該会社の事実（番号は変わらない。）。 -/
   «変更後の事実» : «会社の事実»
   deriving Repr, DecidableEq
+attribute [provision "16_2/13", term "変更しようとする日" paraphrase "に該当する子会社としようとするとき" en "date on which the change is intended to be made"] «銀行法».«号の変更の計画».«変更しようとする日»
 
 /-! ## 他の法令の概念 -/
 
@@ -811,8 +852,7 @@ instance (f : «会社の事実») : Decidable («経営の向上に寄与する
   unfold «経営の向上に寄与する新たな事業活動を行う会社»; infer_instance
 
 /-- 第十三号括弧書: その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件（委任事項）。 -/
-@[provision "16_2/1/13", term "事業に係る計画又は措置について内閣府令で定める要件"
-    en "requirements on the business plan or measures" status "delegated"]
+@[provision "16_2/1/13", term "事業に係る計画又は当該計画に基づく措置が内閣府令で定める要件に該当する" paraphrase "その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に該当しない" en "has a business plan or measures under the plan that meet the requirements specified by Cabinet Office Order" status "delegated"]
 def «計画又は措置が内閣府令で定める要件に該当する» (f : «会社の事実») : Prop :=
   f.«事業に係る計画又は措置が内閣府令で定める要件に該当する»
 
@@ -881,8 +921,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 /-- 第十五号: 情報通信技術その他の技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の
 利便の向上に資する業務若しくは地域の活性化、産業の生産性の向上その他の持続可能な社会の構築に資する業務
 又はこれらに資すると見込まれる業務を営む（判断を要する事項）。 -/
-@[provision "16_2/1/15", term "銀行業の高度化若しくは利用者の利便の向上に資する業務"
-    en "business contributing to the advancement of banking or user convenience" status "open"]
+@[provision "16_2/1/15", term "銀行業の高度化若しくは利用者の利便の向上に資する業務" paraphrase "当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務" en "business contributing to the advancement of banking or user convenience" status "open"]
 def «銀行業の高度化等に資する業務を営む» (f : «会社の事実») : Prop := f.«銀行業の高度化等に資する業務を営む»
 
 instance (f : «会社の事実») : Decidable («銀行業の高度化等に資する業務を営む» f) := by
@@ -1047,8 +1086,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 /-- 第四項括弧書: 第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）。この会社については、
 子会社としようとするときに代えて、当該銀行又はその子会社が合算してその基準議決権数を超える議決権を取得し、
 又は保有しようとするときに認可を要する。 -/
-@[provision "16_2/4", term "第十五号に掲げる会社のうち内閣府令で定める会社"
-    en "item (xv) company specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_2/4", term "第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）" en "item (xv) company (excluding companies specified by Cabinet Office Order)" status "delegated"]
 def «基準議決権数で判断する第十五号に掲げる会社» (w : «関係者») (x : «子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») : Prop :=
   «第十六条の二第一項第十五号に掲げる会社» w x b c f ∧ ¬ f.«第四項の内閣府令で定める会社に該当する»
@@ -1061,8 +1099,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 -- PLACEHOLDER 356AC0000000059:30/1 «第三十条第一項から第三項までの規定による認可»
 /-- 第四項: 第三十条第一項から第三項までの規定により合併、会社分割又は事業の譲受けの認可を受ける
 （同条の事実を `«会社の事実»` が持たないので入力）。 -/
-@[provision "16_2/4", term "第三十条第一項から第三項までの規定による認可"
-    en "authorization under Article 30(1) to (3)"]
+@[provision "16_2/4", term "第三十条第一項から第三項までの規定による認可" paraphrase "第三十条第一項から第三項まで又は金融機関の合併及び転換に関する法律（昭和四十三年法律第八十六号）第五条第一項（認可）の規定により合併、会社分割又は事業の譲受けの認可を受ける" en "authorization under Article 30(1) to (3)"]
 def «第三十条第一項から第三項までの規定による認可» (f : «会社の事実») : Prop :=
   f.«第三十条第一項から第三項までの認可を受ける»
 
@@ -1092,8 +1129,7 @@ instance (f : «会社の事実») : Decidable («合併等の認可を受ける
 /-! ## 第三項・第五項・第十二項 事由による子会社化 -/
 
 /-- 第三項・第十二項: その他内閣府令で定める事由（委任事項）。 -/
-@[provision "16_2/3", term "第一項を適用しない事由として内閣府令で定める事由"
-    en "grounds specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_2/3", term "第一項を適用しない事由として内閣府令で定める事由" paraphrase "その他内閣府令で定める事由により当該銀行の子会社となる場合には、適用しない" en "grounds specified by Cabinet Office Ordinance" status "delegated"]
 def «第一項を適用しない内閣府令で定める事由» (f : «会社の事実») : Prop :=
   f.«第一項を適用しない内閣府令で定める事由に該当する» = true
 
@@ -1122,8 +1158,7 @@ instance (f : «会社の事実») : Decidable («第十六条の二第三項の
 
 /-- 第三項・第十二項ただし書括弧書: 当該銀行又はその子会社による同項第十二号から第十四号までに掲げる会社の
 株式等の取得その他内閣府令で定める事由（措置を講ずる義務から除かれる事由）。 -/
-@[provision "16_2/3", term "措置を講ずる義務から除かれる内閣府令で定める事由"
-    en "grounds excluded from the divestment duty" status "delegated"]
+@[provision "16_2/3", term "措置を講ずる義務から除かれる内閣府令で定める事由" paraphrase "同項第十二号から第十四号までに掲げる会社の株式等の取得その他内閣府令で定める事由を除く" en "grounds excluded from the divestment duty" status "delegated"]
 def «ただし書から除かれる内閣府令で定める事由» (f : «会社の事実») : Prop :=
   f.«ただし書から除かれる内閣府令で定める事由に該当する» = true
 
@@ -1155,8 +1190,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 /-- 第三項ただし書: 当該銀行は、その子会社となつた会社が当該事由（第十二号から第十四号までに掲げる会社の
 株式等の取得その他内閣府令で定める事由を除く。）の生じた日から一年を経過する日までに子会社でなくなるよう、
 所要の措置を講じなければならない。 -/
-@[provision "16_2/3", term "子会社でなくなるよう所要の措置を講ずる義務"
-    en "duty to take measures so that the company ceases to be a subsidiary"]
+@[provision "16_2/3", term "子会社でなくなるよう所要の措置を講ずる義務" paraphrase "その子会社となつた会社が当該事由" en "duty to take measures so that the company ceases to be a subsidiary"]
 def «第十六条の二第三項ただし書の措置義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ «第十六条の二第三項により第一項を適用しない» w x b c f ∧ ¬ «ただし書から除かれる事由» f then
@@ -1175,8 +1209,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
   unfold «第十六条の二第三項ただし書の措置義務を満たす»; infer_instance
 
 /-- 第五項: 銀行又はその子会社の担保権の実行による株式等の取得その他の内閣府令で定める事由（委任事項）。 -/
-@[provision "16_2/5", term "第四項を適用しない事由として内閣府令で定める事由"
-    en "grounds specified by Cabinet Office Ordinance (paragraph 5)" status "delegated"]
+@[provision "16_2/5", term "担保権の実行による株式等の取得その他の内閣府令で定める事由" context "第五項" en "acquisition of shares through enforcement of a security interest or other grounds specified by Cabinet Office Order" status "delegated"]
 def «第五項の内閣府令で定める事由» (f : «会社の事実») : Prop :=
   f.«第五項の内閣府令で定める事由に該当する» = true
 
@@ -1210,8 +1243,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 /-- 第五項ただし書: 当該銀行は、その子会社となつた子会社対象銀行等を引き続き子会社とすることについて内閣
 総理大臣の認可を受けた場合を除き、当該子会社対象銀行等が当該事由の生じた日から一年を経過する日までに子会社
 でなくなるよう、所要の措置を講じなければならない。 -/
-@[provision "16_2/5", term "子会社対象銀行等が子会社でなくなるよう所要の措置を講ずる義務"
-    en "duty to take measures so that the eligible bank ceases to be a subsidiary"]
+@[provision "16_2/5", term "子会社対象銀行等が子会社でなくなるよう所要の措置を講ずる義務" paraphrase "当該子会社対象銀行等が当該事由の生じた日から一年を経過する日までに子会社でなくなるよう" en "duty to take measures so that the eligible bank ceases to be a subsidiary"]
 def «第十六条の二第五項ただし書の措置義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ «第十六条の二第五項により第四項を適用しない» w x b c f ∧ ¬ f.«第五項ただし書の認可を受けた» then
@@ -1239,8 +1271,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 保有しようとするとき）は、第三十条第一項から第三項まで又は金融機関の合併及び転換に関する法律第五条第一項の
 規定により合併、会社分割又は事業の譲受けの認可を受ける場合を除き、あらかじめ、内閣総理大臣の認可を受け
 なければならない。 -/
-@[provision "16_2/4", term "子会社対象銀行等を子会社とすることの認可"
-    en "authorization to make an eligible bank, etc. a subsidiary"]
+@[provision "16_2/4", term "子会社対象銀行等を子会社とすることの認可" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "authorization to make an eligible bank, etc. a subsidiary"]
 def «第十六条の二第四項の認可を受ける義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ «子会社対象銀行等» w x b c f ∧ ¬ «合併等の認可を受ける場合» f ∧
@@ -1298,8 +1329,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b d
   unfold «子会社対象外国会社»; infer_instance
 
 /-- 第六項第一号: 金融関連業務のうち内閣府令で定めるものを主として営む（委任事項）。 -/
-@[provision "16_2/6/1", term "金融関連業務のうち内閣府令で定めるもの"
-    en "finance-related business specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_2/6/1", term "金融関連業務のうち内閣府令で定めるものを主として営む" paraphrase "のうち内閣府令で定めるものを主として営む外国の会社" en "mainly conducts finance-related business specified by Cabinet Office Order" status "delegated"]
 def «内閣府令で定める金融関連業務を主として営む» (f : «会社の事実») : Prop :=
   f.«内閣府令で定める金融関連業務を主として営む»
 
@@ -1399,8 +1429,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») («�
 金融関連業務会社を子会社としようとする場合における当該子会社対象銀行等又は他の外国特定金融関連業務会社が現に
 子会社としているものを除く。）を子会社としようとするときは、合併等の認可を受ける場合を除き、あらかじめ、
 内閣総理大臣の認可を受けなければならない。 -/
-@[provision "16_2/7", applies "16_2/4", term "外国特定金融関連業務会社を子会社とすることの認可"
-    en "authorization to make a foreign specified finance-related company a subsidiary"]
+@[provision "16_2/7", applies "16_2/4", term "外国特定金融関連業務会社を子会社とすることの認可" paraphrase "第四項の規定は、銀行が、外国特定金融関連業務会社" en "authorization to make a foreign specified finance-related company a subsidiary"]
 def «第十六条の二第七項において準用する第四項の認可を受ける義務» (w : «関係者») (x : «子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ «外国特定金融関連業務会社» w x b c f ∧
@@ -1462,7 +1491,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 
 /-- 第九項: 内閣総理大臣は、次の各号のいずれかに該当する場合には、前項の承認をするものとする。承認の申請が
 あつた場合に生ずる。期限の定めはないので `.continuing` とする。 -/
-@[provision "16_2/9", term "第八項の承認" en "approval under paragraph 8"]
+@[provision "16_2/9", term "前項の承認" context "第九項" en "approval under paragraph 8"]
 def «第十六条の二第八項の承認をする義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ f.«第八項の承認を申請した» ∧ «第十六条の二第六項各号の場合» w x b c f ∧ «第十六条の二第九項各号の場合» w x b c f then
@@ -1506,8 +1535,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 /-- 第十項第二号: 当該銀行が子会社とした子会社対象外国会社又は外国特定金融関連業務会社の事業の遂行のため、
 当該銀行が現に子会社としている子会社対象会社以外の外国の会社を引き続き子会社とすることについてやむを得ない
 事情があると認められる場合（判断を要する事項）。 -/
-@[provision "16_2/10/2", term "事業の遂行のため引き続き子会社とするやむを得ない事情"
-    en "unavoidable circumstances for the conduct of business" status "open"]
+@[provision "16_2/10/2", term "引き続き子会社とすることについてやむを得ない事情があると認められる" en "is found to have unavoidable circumstances for keeping the company as a subsidiary for the conduct of business" status "open"]
 def «事業の遂行のため引き続き子会社とするやむを得ない事情» (f : «会社の事実») : Prop :=
   f.«事業の遂行のため引き続き子会社とするやむを得ない事情がある»
 
@@ -1528,7 +1556,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 
 /-- 第十項: 内閣総理大臣は、銀行につき次の各号のいずれかに該当する場合には、当該銀行の申請により、一年を
 限り、第六項の期間又はこの項の規定により延長された期間を延長することができる。 -/
-@[provision "16_2/10", term "期間の延長" en "extension of the period"]
+@[provision "16_2/10", term "期間を延長することができる" en "may extend the period"]
 def «第十六条の二第十項により延長することができる» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Prop :=
   «銀行» b ∧ «第十六条の二第六項各号の場合» w x b c f ∧ f.«第十項の延長を申請した» ∧
@@ -1574,8 +1602,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 引き続き子会社とすることについて内閣総理大臣の認可を受けた場合を除き、当該事由（第十二号から第十四号までに
 掲げる会社の株式等の取得その他内閣府令で定める事由を除く。）の生じた日から一年を経過する日までに子会社で
 なくなるよう、所要の措置を講じなければならない。 -/
-@[provision "16_2/12", term "子会社対象会社以外の外国の会社が子会社でなくなるよう所要の措置を講ずる義務"
-    en "duty to take measures so that the foreign company ceases to be a subsidiary"]
+@[provision "16_2/12", term "子会社対象会社以外の外国の会社が子会社でなくなるよう所要の措置を講ずる義務" paraphrase "当該子会社対象会社以外の外国の会社が当該事由" en "duty to take measures so that the foreign company ceases to be a subsidiary"]
 def «第十六条の二第十二項ただし書の措置義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ «第十六条の二第十二項により適用しない» w x b c f ∧
@@ -1649,8 +1676,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 
 /-- 第十三項（第四項の準用）: 銀行は、前段又は後段の変更をしようとするときは、合併等の認可を受ける場合を
 除き、あらかじめ、内閣総理大臣の認可を受けなければならない。 -/
-@[provision "16_2/13", applies "16_2/4", term "号の変更についての認可"
-    en "authorization to change the category of a subsidiary"]
+@[provision "16_2/13", applies "16_2/4", term "号の変更についての認可" paraphrase "当該各号のうち他の号に掲げる会社" en "authorization to change the category of a subsidiary"]
 def «第十六条の二第十三項において準用する第四項の認可を受ける義務» (w : «関係者») (x : «子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») (p : «号の変更の計画») : Option Deadline :=
   if «銀行» b ∧
@@ -1714,7 +1740,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 
 /-- 第十五項（第九項の準用）: 内閣総理大臣は、第九項各号のいずれかに該当する場合には、前項の承認をするもの
 とする。承認の申請があつた場合に生ずる。期限の定めはないので `.continuing` とする。 -/
-@[provision "16_2/15", applies "16_2/9", term "第十四項の承認" en "approval under paragraph 14"]
+@[provision "16_2/15", applies "16_2/9", term "前項の承認" context "第十五項" en "approval under paragraph 14"]
 def «第十六条の二第十四項の承認をする義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ f.«第十四項の承認を申請した» ∧ «第十六条の二第十四項各号の場合» w x b c f ∧
@@ -1736,9 +1762,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 
 /-- 第十六項: 第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）となつたことその他内閣府令で定める
 事実（委任事項）。 -/
-@[provision "16_2/16", term "第十五号に掲げる会社となつたことその他内閣府令で定める事実"
-    en "becoming an item (xv) company or other facts specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "16_2/16", term "同号に掲げる会社となつたことその他内閣府令で定める事実" en "becoming an item (xv) company or other facts specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の二第十六項の事実» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Prop :=
   «基準議決権数で判断する第十五号に掲げる会社» w x b c f ∨ f.«第十六項の内閣府令で定める事実に該当する»
@@ -1753,8 +1777,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b c
 保有することについて内閣総理大臣の認可を受けた場合を除き、これを知つた日から一年を経過する日までに当該会社が
 当該銀行又はその子会社が合算してその基準議決権数を超える議決権を保有する会社でなくなるよう、所要の措置を
 講じなければならない。 -/
-@[provision "16_2/16", term "基準議決権数を超える議決権を保有する会社でなくなるよう所要の措置を講ずる義務"
-    en "duty to reduce holdings to the base number of voting rights"]
+@[provision "16_2/16", term "基準議決権数を超える議決権を保有する会社でなくなるよう所要の措置を講ずる義務" paraphrase "基準議決権数を超える議決権を保有する会社でなくなるよう、所要の措置を講じなければならない" en "duty to reduce holdings to the base number of voting rights"]
 def «第十六条の二第十六項の措置義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b c : «主体»)
     (f : «会社の事実») : Option Deadline :=
   if «銀行» b ∧ ¬ «子会社» w b c ∧
@@ -1793,7 +1816,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») («�
 
 /-- 第一項: 銀行は、子会社対象会社以外の会社を子会社としてはならない。銀行 b が基準日において、子会社対象
 会社以外の会社を、第三項・第六項・第八項・第十一項・第十二項・第十四項によらずに子会社としている。 -/
-@[provision "16_2/1", term "子会社の範囲の制限" en "restriction on the scope of subsidiaries"]
+@[provision "16_2/1", term "子会社の範囲の制限" paraphrase "以外の会社を子会社としてはならない" en "restriction on the scope of subsidiaries"]
 def «第十六条の二第一項に違反して子会社としている» (w : «関係者») (x : «子会社の範囲に関する事実») («基準日» : Date)
     (b : «主体») : Prop :=
   «銀行» b ∧

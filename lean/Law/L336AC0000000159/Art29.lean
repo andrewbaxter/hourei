@@ -38,8 +38,7 @@ structure «事実» where
 /-- 第一項: 許可割賦販売業者が第二十三条第一項若しくは第二項の規定により許可を取り消されたとき、又は第二十五条の
 規定により許可が効力を失つたときは、許可割賦販売業者であつた者又はその承継人（前条の規定により許可割賦販売業者と
 みなされる者を除く。）は、当該許可割賦販売業者であつた者が供託した営業保証金又は前受業務保証金を取り戻すことができる。 -/
-@[provision "29/1", term "許可の取消し等の後の保証金の取戻し"
-    en "recovery of security deposits after revocation or lapse of permission"]
+@[provision "29/1", term "営業保証金又は前受業務保証金の取戻し" en "recovery of security deposits after revocation or lapse of permission"]
 def «第一項_取り戻すことができる» (x : «事実») : Prop :=
   «第二十八条».«許可を取り消され又は許可が効力を失つた» x.«第二十八条の事実» ∧
   ¬ «第二十八条».«みなされる者である» x.«第二十八条の事実»
@@ -49,8 +48,7 @@ instance (x : «事実») : Decidable («第一項_取り戻すことができ�
 
 /-- 第三項: 前項の公告その他第一項の規定による営業保証金又は前受業務保証金の取戻しに関し必要な事項は、
 法務省令・経済産業省令で定める（委任事項）。 -/
-@[provision "29/3", term "許可の取消し等の後の保証金の取戻しに関し法務省令・経済産業省令で定める事項"
-    en "matters on recovery after revocation specified by Ordinance" status "delegated"]
+@[provision "29/3", term "第一項の規定による営業保証金又は前受業務保証金の取戻しに関し必要な事項" en "matters on recovery after revocation specified by Ordinance" status "delegated"]
 def «第三項_省令で定めるところに従う» (x : «事実») : Prop := x.«保証金の取戻しが省令で定めるところに従う»
 
 instance (x : «事実») : Decidable («第三項_省令で定めるところに従う» x) := by

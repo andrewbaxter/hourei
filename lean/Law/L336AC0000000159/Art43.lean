@@ -94,6 +94,8 @@ structure «第四十三条の事実» where
   /-- 当該処分について執つた意見陳述のための手続（執つていなければ none）。 -/
   «意見陳述のための手続» : Option «意見陳述のための手続»
   deriving Repr, DecidableEq
+attribute [provision "43/1", term "しようとする処分" paraphrase "命令をしようとする" en "disposition to be made"] «割賦販売法».«第四十三条の事実».«処分»
+attribute [provision "43/1", term "意見陳述のための手続" en "procedure for statement of opinions"] «割賦販売法».«第四十三条の事実».«意見陳述のための手続»
 
 namespace «第四十三条»
 
@@ -150,7 +152,7 @@ def «処分をしようとする日» (s : «第四十三条の処分») : Opti
 /-- 第一項: 第二十条第一項（第三十五条の三の六十二において準用する場合を含む。）、第二十三条第二項（同条において
 準用する場合を含む。）、第三十四条の二第二項、第三十五条の二の十四第二項、第三十五条の三の三十二第二項、
 第三十五条の三の五十四第一項又は第三十五条の十四第二項の規定による命令。 -/
-@[provision "43/1", term "第四十三条第一項の命令" en "order subject to a mandatory hearing"]
+@[provision "43/1", term "命令" context "第四十三条第一項" en "order subject to a mandatory hearing"]
 def «第一項の命令» (s : «第四十三条の処分») : Prop :=
   match s with
   | .«第二十条第一項の命令» _ => True
@@ -171,7 +173,7 @@ instance (s : «第四十三条の処分») : Decidable («第一項の命令» 
 
 /-- 第一項: 経済産業大臣は、前記の規定による命令をしようとするときは、行政手続法第十三条第一項の規定による意見
 陳述のための手続の区分にかかわらず、聴聞を行わなければならない（命令に先立つて行う。）。 -/
-@[provision "43/1", term "聴聞の特例" en "special provisions on hearings"]
+@[provision "43/1", term "聴聞の特例" paraphrase "聴聞を行わなければならない" en "special provisions on hearings"]
 def «第一項の義務» (x : «第四十三条の事実») : Option Deadline :=
   if «第一項の命令» x.«処分» then
     («処分をしようとする日» x.«処分»).map fun d => .inAdvanceOf d
@@ -193,7 +195,7 @@ instance (x : «第四十三条の事実») : Decidable («第一項の義務を
 （同条において準用する場合を含む。）、第三十四条の二第一項若しくは第二項、第三十五条の二の十四第一項若しくは
 第二項、第三十五条の三の三十二第一項若しくは第二項、第三十五条の三の五十四第一項、第三十五条の十四、第三十五条の
 十七の十一第一項若しくは第二項又は第三十五条の二十四第二項の規定による処分。 -/
-@[provision "43/2", term "第四十三条第二項の処分" en "disposition whose hearing is held in public"]
+@[provision "43/2", term "処分" context "第四十三条第二項" en "disposition whose hearing is held in public"]
 def «第二項の処分» (s : «第四十三条の処分») : Prop :=
   match s with
   | .«第二十三条の処分» .«処分をしていない» => False
@@ -206,7 +208,7 @@ instance (s : «第四十三条の処分») : Decidable («第二項の処分» 
 
 /-- 第二項: 前記の規定による処分に係る聴聞の期日における審理は、公開により行わなければならない（審理の方法に
 ついての期限の定めのない義務）。 -/
-@[provision "43/2", term "聴聞の期日における審理の公開" en "public hearing proceedings"]
+@[provision "43/2", term "聴聞の期日における審理の公開" paraphrase "聴聞の期日における審理は、公開により行わなければならない" en "public hearing proceedings"]
 def «第二項の義務» (x : «第四十三条の事実») : Option Deadline :=
   if «第二項の処分» x.«処分» then
     match x.«意見陳述のための手続» with

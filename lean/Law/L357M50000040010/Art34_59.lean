@@ -108,6 +108,14 @@ structure «第三十四条の五十九の報告書の事実» where
   /-- 第五項: 報告書を備え置いた場所。 -/
   «第三十四条の五十九_備置きの場所» : «第三十四条の五十九_備置きの場所»
   deriving Repr, DecidableEq
+attribute [provision "34_59/1", term "事業年度の末日" paraphrase "事業年度経過後" en "last day of the business year"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_事業年度の末日»
+attribute [provision "34_59/1", term "添付した書類" paraphrase "それぞれ添付して" en "documents attached to the report"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_添付した書類»
+attribute [provision "34_59/1", term "報告書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_報告書を提出した先»
+attribute [provision "34_59/5", term "主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局" en "Local Finance Bureau or Fukuoka Local Finance Branch Bureau whose district covers the location of the principal business office"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_主たる営業所等の所在地を管轄する財務局等»
+attribute [provision "34_59/2", term "報告書の受理が金融庁長官の指定するものである" paraphrase "令第十七条の四の規定により" en "is a report whose receipt is designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_報告書の受理が金融庁長官の指定するものである»
+attribute [provision "34_59/2", term "提出の延期の承認" paraphrase "承認を受けて、当該提出を延期する" en "approval of postponement of the submission"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_延期の承認»
+attribute [provision "34_59/5", term "直前事業年度に係る" en "relates to the immediately preceding business year"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_直前事業年度に係る»
+attribute [provision "34_59/5", term "報告書を備え置いた場所" paraphrase "財務局又は福岡財務支局）に備え置き" en "place where the report is kept"] «銀行法施行規則».«第三十四条の五十九の報告書の事実».«第三十四条の五十九_備置きの場所»
 
 /-! ## 共通 -/
 
@@ -161,7 +169,7 @@ def «第三十四条の五十九_承認をする者» (x : «第三十四条の
 /-! ## 第一項 期間 -/
 
 /-- 第一項: 報告書の提出の期間（事業年度経過後三月以内）。 -/
-@[provision "34_59/1", term "事業年度経過後三月以内（銀行代理業に関する報告書）"
+@[provision "34_59/1", term "事業年度経過後三月以内" context "銀行代理業に関する報告書"
     en "within three months after the end of the business year (report on bank agency services)"]
 def «第三十四条の五十九第一項の提出期間» : Period := .months 3
 
@@ -174,7 +182,7 @@ def «第三十四条の五十九第一項の期間の末日» (x : «第三十�
 
 /-- 第二項: やむを得ない理由により前項に規定する期間内に銀行代理業に関する報告書の提出をすることができない
 （判断を要する。）。 -/
-@[provision "34_59/2", term "やむを得ない理由（銀行代理業に関する報告書の提出の延期）"
+@[provision "34_59/2", term "やむを得ない理由" context "銀行代理業に関する報告書の提出の延期"
     en "unavoidable reason (postponement of the report on bank agency services)" status "open"]
 def «第三十四条の五十九_提出できないやむを得ない理由» (a : «第三十四条の七十八_延期の承認の事実») : Prop :=
   a.«第三十四条の七十八_やむを得ない理由により期間内に提出できない» = true
@@ -186,8 +194,7 @@ instance (a : «第三十四条の七十八_延期の承認の事実») :
 /-- 第二項: 銀行代理業者は、やむを得ない理由により前項に規定する期間内に報告書の提出をすることができない場合には、
 あらかじめ（同項の期間の末日までに）金融庁長官（令第十七条の四の規定により財務局長等が報告書を受理する場合は
 その財務局長又は福岡財務支局長）の承認を受けて、当該提出を延期することができる。延期が認められる。 -/
-@[provision "34_59/2", term "銀行代理業に関する報告書の提出の延期"
-    en "postponement of submission of the report on bank agency services"]
+@[provision "34_59/2", term "提出を延期することができる" en "may postpone the submission of the report on bank agency services"]
 def «第三十四条の五十九第二項の延期が認められる» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   «第三十四条の五十九_銀行代理業者» x ∧
   (match x.«第三十四条の五十九_延期の承認» with
@@ -215,7 +222,7 @@ def «第三十四条の五十九の提出の期限» (x : «第三十四条の�
   | .«承認を受けようとしない» => «第三十四条の五十九第一項の期間の末日» x
 
 /-- 第一項: 個人である場合に、報告書を別紙様式第十八号により作成した（様式の内容は本文データなし）。 -/
-@[provision "34_59/1", term "別紙様式第十八号（銀行代理業に関する報告書・個人）"
+@[provision "34_59/1", term "別紙様式第十八号" context "銀行代理業に関する報告書・個人"
     en "Appended Form No. 18 (report on bank agency services, individual)"]
 def «第三十四条の五十九_別紙様式第十八号による» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   x.«第三十四条の五十九_別紙様式第十八号により作成した» = true
@@ -224,7 +231,7 @@ instance (x : «第三十四条の五十九の報告書の事実») : Decidable 
   unfold «第三十四条の五十九_別紙様式第十八号による»; infer_instance
 
 /-- 第一項: 法人である場合に、報告書を別紙様式第十九号により作成した（様式の内容は本文データなし）。 -/
-@[provision "34_59/1", term "別紙様式第十九号（銀行代理業に関する報告書・法人）"
+@[provision "34_59/1", term "別紙様式第十九号" context "銀行代理業に関する報告書・法人"
     en "Appended Form No. 19 (report on bank agency services, juridical person)"]
 def «第三十四条の五十九_別紙様式第十九号による» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   x.«第三十四条の五十九_別紙様式第十九号により作成した» = true
@@ -233,9 +240,7 @@ instance (x : «第三十四条の五十九の報告書の事実») : Decidable 
   unfold «第三十四条の五十九_別紙様式第十九号による»; infer_instance
 
 /-- 第一項: 貸借対照表及び損益計算書に代わる書面（判断を要する。）。 -/
-@[provision "34_59/1", term "貸借対照表及び損益計算書に代わる書面（銀行代理業に関する報告書）"
-    en "documents in lieu of a balance sheet and profit and loss statement (report on bank agency services)"
-    status "open"]
+@[provision "34_59/1", term "貸借対照表及び損益計算書に代わる書面" context "銀行代理業に関する報告書" paraphrase "これらに代わる書面" en "documents in lieu of a balance sheet and profit and loss statement" status "open"]
 def «第三十四条の五十九_これらに代わる書面» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   x.«第三十四条の五十九_添付したものがこれらに代わる書面である» = true
 
@@ -264,8 +269,7 @@ instance (x : «第三十四条の五十九の報告書の事実») : Decidable 
 /-- 第一項: 報告書は、銀行代理業者が個人である場合においては別紙様式第十八号により、法人である場合においては別紙
 様式第十九号により、それぞれ作成し、個人にあつては財産に関する調書及び収支の状況を記載した書面を、法人にあつては
 貸借対照表及び損益計算書又はこれらに代わる書面を、それぞれ添付する。 -/
-@[provision "34_59/1", term "銀行代理業に関する報告書の様式及び添付書類"
-    en "form and attachments of the report on bank agency services", defines «銀行法».«第五十二条の五十第一項_内閣府令で定めるところにより作成»]
+@[provision "34_59/1", term "銀行代理業に関する報告書の様式及び添付書類" paraphrase "別紙様式第十九号により、それぞれ作成し" en "form and attachments of the report on bank agency services", defines «銀行法».«第五十二条の五十第一項_内閣府令で定めるところにより作成»]
 def «第三十四条の五十九_様式により作成し書類を添付した» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   («民法».«個人» («第三十四条の五十九_報告書を作成する者» x).«人» →
     «第三十四条の五十九_別紙様式第十八号による» x ∧ «第三十四条の五十九_個人の添付書類を添付した» x) ∧
@@ -279,8 +283,7 @@ instance (x : «第三十四条の五十九の報告書の事実») :
 /-- 第一項: 法第五十二条の五十第一項の規定による銀行代理業に関する報告書は、所定の様式により作成し、所定の書類を
 添付して、事業年度経過後三月以内（第二項の延期が認められるときは延期された期限まで）に金融庁長官等に提出しなければ
 ならない。 -/
-@[provision "34_59/1", term "銀行代理業に関する報告書の金融庁長官等への提出"
-    en "submission of the report on bank agency services to the Commissioner etc."]
+@[provision "34_59/1", term "銀行代理業に関する報告書の提出" en "submission of the report on bank agency services to the Commissioner etc."]
 def «第三十四条の五十九第一項の提出義務» (x : «第三十四条の五十九の報告書の事実») : Option Deadline :=
   if «第三十四条の五十九_銀行代理業者» x then
     some (.between x.«第三十四条の五十九_事業年度の末日» («第三十四条の五十九の提出の期限» x))
@@ -323,8 +326,7 @@ instance (x : «第三十四条の五十九の報告書の事実») :
 
 /-- 第三項: 銀行代理業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない。承認を受けるべき第一項の期間の末日に先立つて（あらかじめ）提出する。 -/
-@[provision "34_59/3", term "銀行代理業に関する報告書の提出の延期の承認申請書の提出"
-    en "filing of the application for approval of postponement of the report on bank agency services"]
+@[provision "34_59/3", term "銀行代理業に関する報告書の提出の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "filing of the application for approval of postponement of the report on bank agency services"]
 def «第三十四条の五十九第三項の承認申請書の提出義務» (x : «第三十四条の五十九の報告書の事実») :
     Option Deadline :=
   if «第三十四条の五十九第三項_承認を受けようとする» x then
@@ -375,8 +377,7 @@ instance (x : «第三十四条の五十九の報告書の事実») :
 
 /-- 第四項: 金融庁長官等は前項の規定による承認の申請があつたときは、当該申請をした銀行代理業者が第二項の規定による
 提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_59/4", term "銀行代理業に関する報告書の提出の延期の承認の審査"
-    en "examination of an application for postponement of the report on bank agency services"]
+@[provision "34_59/4", term "提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "examines whether there are reasons deemed unavoidable for postponing the submission"]
 def «第三十四条の五十九第四項の審査義務» (x : «第三十四条の五十九の報告書の事実») : Option Deadline :=
   if «第三十四条の五十九第四項_承認の申請があつた» x then some .continuing else none
 
@@ -402,7 +403,7 @@ instance (x : «第三十四条の五十九の報告書の事実») :
 /-! ## 第五項 縦覧 -/
 
 /-- 第五項: 顧客の保護に必要と認められる部分（判断を要する。）。 -/
-@[provision "34_59/5", term "顧客の保護に必要と認められる部分（銀行代理業に関する報告書）"
+@[provision "34_59/5", term "顧客の保護に必要と認められる部分" context "銀行代理業に関する報告書"
     en "part deemed necessary for protecting customers (report on bank agency services)" status "open"]
 def «第三十四条の五十九_顧客の保護に必要と認められる» (e : «第三十四条の五十九_縦覧の事項») : Prop :=
   e.«第三十四条の五十九_顧客の保護に必要と認められる» = true
@@ -430,8 +431,7 @@ def «第三十四条の五十九_備え置くべき場所» (x : «第三十四
 
 /-- 第五項の縦覧の内容（主体の資格を問わない。）: 報告書を所定の場所に備え置き、縦覧に供すべき事項をすべて公衆の
 縦覧に供している。 -/
-@[provision "34_59/5", term "銀行代理業に関する報告書の備置き及び縦覧の方法"
-    en "manner of keeping and public inspection of the report on bank agency services", defines «銀行法».«第五十二条の五十第二項_内閣府令で定めるところにより縦覧»]
+@[provision "34_59/5", term "備え置き、公衆の縦覧に供する" en "is kept and made available for public inspection", defines «銀行法».«第五十二条の五十第二項_内閣府令で定めるところにより縦覧»]
 def «第三十四条の五十九第五項_備え置き縦覧に供している» (x : «第三十四条の五十九の報告書の事実») : Prop :=
   x.«第三十四条の五十九_備置きの場所» = «第三十四条の五十九_備え置くべき場所» x ∧
   ∀ e ∈ x.«第三十四条の五十九_縦覧の事項», «第三十四条の五十九_縦覧に供すべき事項» e →
@@ -443,8 +443,7 @@ instance (x : «第三十四条の五十九の報告書の事実») :
 
 /-- 第五項: 金融庁長官等は、その許可をした銀行代理業者の直前事業年度に係る報告書（提出されたもの）のうち縦覧に
 供すべき部分を、金融庁（又は財務局等）に備え置き、公衆の縦覧に供するものとする。期限の定めはない。 -/
-@[provision "34_59/5", term "銀行代理業に関する報告書の備置き及び縦覧"
-    en "keeping and public inspection of the report on bank agency services"]
+@[provision "34_59/5", term "銀行代理業に関する報告書の備置き及び縦覧" paraphrase "備え置き、公衆の縦覧に供するものとする" en "keeping and public inspection of the report on bank agency services"]
 def «第三十四条の五十九第五項の縦覧義務» (x : «第三十四条の五十九の報告書の事実») : Option Deadline :=
   if «第三十四条の五十九_銀行代理業者» x ∧ x.«第三十四条の五十九_直前事業年度に係る» = true ∧
       x.«第三十四条の五十九_法の報告書の事実».«第五十二条の五十_報告書を内閣総理大臣に提出した日».isSome then

@@ -69,6 +69,9 @@ structure «兼職» where
   /-- この兼職について経済産業大臣の認可を受けた日（受けていなければ none）。 -/
   «認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_38/1", term "兼職先の法人" paraphrase "経済産業省令で定める法人" en "corporation where the concurrent post is held"] «割賦販売法».«第三十五条の三の三十八».«兼職».«兼職先»
+attribute [provision "35_3_38/1", term "兼職先における地位" paraphrase "法人の代表者となり、若しくは常務に従事し" en "position held at the other corporation"] «割賦販売法».«第三十五条の三の三十八».«兼職».«地位»
+attribute [provision "35_3_38/1", term "経済産業大臣の認可を受けた日" paraphrase "経済産業大臣の認可を受けた場合" en "date of the authorization by the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の三十八».«兼職».«認可を受けた日»
 
 /-- 営む一の事業。 -/
 @[provision "35_3_38/1"]
@@ -80,6 +83,7 @@ structure «事業» where
   /-- この事業を営むことについて経済産業大臣の認可を受けた日（受けていなければ none）。 -/
   «認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_38/1", term "経済産業大臣の認可を受けた日" paraphrase "経済産業大臣の認可を受けた場合" en "date of the authorization by the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の三十八».«事業».«認可を受けた日»
 
 /-- 一の指定信用情報機関の一の役員の兼職・事業に関する事実。 -/
 @[provision "35_3_38/1"]
@@ -95,11 +99,12 @@ structure «役員の兼職の事実» where
   /-- 営む事業。 -/
   «営む事業» : List «事業»
   deriving Repr, DecidableEq
+attribute [provision "35_3_38/1", term "常務に従事する" en "is engaged in the ordinary business"] «割賦販売法».«第三十五条の三の三十八».«役員の兼職の事実».«常務に従事する»
 
 /-! ## 経済産業省令で定める法人・事業 -/
 
 /-- 兼職先が経済産業省令で定める法人（その他の法人に限る。委任事項）。 -/
-@[provision "35_3_38/1", term "経済産業省令で定める法人（指定信用情報機関の役員の兼職の制限）"
+@[provision "35_3_38/1", term "経済産業省令で定める法人" context "指定信用情報機関の役員の兼職の制限"
     en "corporation specified by ordinance (restriction on concurrent posts)" status "delegated"]
 def «経済産業省令で定める法人に該当する» (c : «兼職先») : Prop :=
   match c with
@@ -131,7 +136,7 @@ instance (e : «事業») : Decidable («貸金業法第二条第一項に規定
   unfold «貸金業法第二条第一項に規定する貸金業»; infer_instance
 
 /-- 経済産業省令で定める事業に該当する（委任事項）。 -/
-@[provision "35_3_38/1", term "経済産業省令で定める事業（指定信用情報機関の役員の兼職の制限）"
+@[provision "35_3_38/1", term "経済産業省令で定める事業" context "指定信用情報機関の役員の兼職の制限"
     en "business specified by ordinance (restriction on concurrent posts)" status "delegated"]
 def «経済産業省令で定める事業に該当する» (e : «事業») : Prop :=
   e.«経済産業省令で定める事業に該当する» = true
@@ -198,8 +203,7 @@ instance («基準日» : Date) (e : «事業») : Decidable («禁止される�
 購入あつせん業者又は個別信用購入あつせん業者その他の経済産業省令で定める法人の代表者となり、若しくは常務に従事し、
 又は貸金業法第二条第一項に規定する貸金業その他の経済産業省令で定める事業を営んではならない。義務者ごとの禁止で
 あり、基準日に指定信用情報機関の当該義務者である間、期限の定めなく続く。 -/
-@[provision "35_3_38/1", term "指定信用情報機関の役員の兼職の制限"
-    en "restriction on concurrent posts of officers of a designated credit information agency"]
+@[provision "35_3_38/1", term "指定信用情報機関の役員の兼職の制限" paraphrase "法人の代表者となり、若しくは常務に従事し" en "restriction on concurrent posts of officers of a designated credit information agency"]
 def «兼職の制限» («基準日» : Date) (k : «兼職の制限の義務者») (x : «役員の兼職の事実») :
     Option Deadline :=
   if «指定信用情報機関» «基準日» x.«機関» ∧ «義務者に該当する» k x then some .continuing else none

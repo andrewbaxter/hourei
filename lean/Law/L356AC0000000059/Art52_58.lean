@@ -34,6 +34,8 @@ structure «銀行代理業の再委託» where
   /-- 当該再委託を受けて銀行代理業を営む銀行代理業者の番号。 -/
   «銀行代理業の再委託を受けた銀行代理業者の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "52_58/2", term "銀行代理業再委託者" en "bank agency re-entrustor"] «銀行法».«銀行代理業の再委託».«銀行代理業を再委託した銀行代理業者の番号»
+attribute [provision "52_58/2", term "銀行代理業再受託者" en "bank agency re-entrustee"] «銀行法».«銀行代理業の再委託».«銀行代理業の再委託を受けた銀行代理業者の番号»
 
 /-- 第二項: 判断に関係する主体と議決権の保有、及び銀行代理業の再委託。 -/
 @[provision "52_58/2"]
@@ -70,8 +72,7 @@ instance (m : «第五十二条の五十八の措置の状況») :
 /-- 第一項: 所属銀行 b は、銀行代理業者 p が営む銀行代理業に関し、内閣府令で定めるところにより、
 銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない。
 b が p の所属銀行であるとき、期限のない継続的な義務が生ずる。 -/
-@[provision "52_58/1", term "所属銀行の銀行代理業者に対する指導等の義務"
-    en "principal bank's duty to guide its bank agents"]
+@[provision "52_58/1", term "所属銀行の銀行代理業者に対する指導等の義務" paraphrase "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "principal bank's duty to guide its bank agents"]
 def «第五十二条の五十八第一項_所属銀行の措置義務» (w : «関係者») (b p : «主体») : Option Deadline :=
   if «所属銀行» w p b then some .continuing else none
 
@@ -127,8 +128,7 @@ instance (x : «第五十二条の五十八の関係者») (p : «主体») :
 /-- 第二項: 銀行代理業再委託者 r は、その再委託を受けた銀行代理業再受託者 p が営む銀行代理業に関し、
 内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための
 措置を講じなければならない。期限のない継続的な義務である。 -/
-@[provision "52_58/2", term "銀行代理業再委託者の銀行代理業再受託者に対する指導等の義務"
-    en "re-entrustor's duty to guide its re-entrustees"]
+@[provision "52_58/2", term "銀行代理業再委託者の銀行代理業再受託者に対する指導等の義務" paraphrase "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "re-entrustor's duty to guide its re-entrustees"]
 def «第五十二条の五十八第二項_銀行代理業再委託者の措置義務» (x : «第五十二条の五十八の関係者»)
     (r p : «主体») : Option Deadline :=
   if «銀行代理業再委託者» x r ∧ «銀行代理業再受託者» x p ∧

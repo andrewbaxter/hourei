@@ -45,6 +45,7 @@ structure «事実» where
   産業省令・内閣府令で定める場合に該当するか（委任事項。府令が符号化されるまでは入力とする。）。 -/
   «第三十五条の三の四ただし書の府令で定める場合に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_4/1", term "支払総額のうち一年間に支払うこととなる額" en "amount payable within one year out of the total payment amount"] «割賦販売法».«第三十五条の三の四».«事実».«支払総額のうち一年間に支払うこととなる額»
 
 /-- 購入者又は役務の提供を受ける者の支払総額のうち一年間に支払うこととなる額（支払総額を上限とする。）。 -/
 @[provision "35_3_4/1"]
@@ -68,8 +69,7 @@ instance (x : «事実») : Decidable («個別支払可能見込額を超える
 
 /-- ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業
 省令・内閣府令で定める場合（府令が定める）。 -/
-@[provision "35_3_4/1", term "第三十五条の三の四の購入者等の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to purchaser protection (Art. 35-3-4)" status "delegated"]
+@[provision "35_3_4/1", term "保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" context "第三十五条の三の四" en "case specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient" status "delegated"]
 def «ただし書» (x : «事実») : Prop := x.«第三十五条の三の四ただし書の府令で定める場合に該当する» = true
 
 instance (x : «事実») : Decidable («ただし書» x) := by
@@ -80,8 +80,7 @@ instance (x : «事実») : Decidable («ただし書» x) := by
 規定による調査により得られた事項を基礎として算定した個別支払可能見込額を超えるときは、当該個別信用
 購入あつせん関係受領契約を締結してはならない。ただし、当該購入者又は当該役務の提供を受ける者の保護に
 支障を生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "35_3_4/1", term "個別支払可能見込額を超える場合の個別信用購入あつせん関係受領契約の締結の禁止"
-    en "prohibition on receipt contracts beyond the individual estimated payable amount"]
+@[provision "35_3_4/1", term "当該個別信用購入あつせん関係受領契約を締結してはならない" en "prohibition on receipt contracts beyond the individual estimated payable amount"]
 def «締結してはならない» (x : «事実») : Prop :=
   «個人である購入者等との個別信用購入あつせん関係受領契約» x.«受領契約» ∧
   «個別支払可能見込額を超える» x ∧ ¬ «ただし書» x

@@ -113,6 +113,9 @@ structure «第三十四条の十四の四の共通業務» where
   一つ、番号で対応する。）。 -/
   «第三十四条の十四の四_相手方の会社の事実» : List «会社の事実»
   deriving Repr, DecidableEq
+attribute [provision "34_14_4/1", term "業務の種類" paraphrase "次に掲げる業務" en "type of business"] «銀行法施行規則».«第三十四条の十四の四の共通業務».«第三十四条の十四の四_業務の種類»
+attribute [provision "34_14_4/1/18", term "前各号に掲げる業務に附帯する業務である" paraphrase "前各号に掲げる業務に附帯する業務" en "is a business incidental to the businesses listed in the preceding items"] «銀行法施行規則».«第三十四条の十四の四の共通業務».«第三十四条の十四の四_業務の種類の業務に附帯する業務である»
+attribute [provision "34_14_4/1/12", term "担保の目的となる財産の評価、当該担保の目的となつている財産の管理その他当該財産に関し必要となる事務を行う業務である" paraphrase "担保の目的となる財産の評価、当該担保の目的となつている財産の管理その他当該財産に関し必要となる事務を行う業務" en "is a business of evaluating or managing property serving as collateral or performing other affairs necessary in relation to that property"] «銀行法施行規則».«第三十四条の十四の四の共通業務».«第三十四条の十四の四_担保の目的となる財産の評価管理等の業務である»
 
 /-! ## 相手方の会社 -/
 
@@ -205,8 +208,7 @@ instance (x : «第三十四条の十四の四の共通業務») : Decidable («
   unfold «第三十四条の十四の四第四号の業務»; infer_instance
 
 /-- 第五号括弧書: 賃貸する不動産は、原則として、事業用不動産に限る（判断を要する事項）。 -/
-@[provision "34_14_4/1/5", term "原則として事業用不動産に限る"
-    en "limited in principle to business-use real estate" status "open"]
+@[provision "34_14_4/1/5", term "原則として、事業用不動産に限る" en "limited in principle to business-use real estate" status "open"]
 def «第三十四条の十四の四第五号_原則として事業用不動産に限る» (x : «第三十四条の十四の四の共通業務») : Prop :=
   x.«第三十四条の十四の四_賃貸する不動産が原則として事業用不動産に限られている» = true
 

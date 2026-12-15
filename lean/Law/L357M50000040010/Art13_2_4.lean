@@ -96,6 +96,8 @@ structure «第十三条の二の四第二項の費用の事実» where
   /-- 手数料の額（円）。 -/
   «第十三条の二の四_手数料の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "13_2_4/2", term "利子の額" paraphrase "利子及び手数料の額" en "amount of interest"] «銀行法施行規則».«第十三条の二の四第二項の費用の事実».«第十三条の二の四_利子の額»
+attribute [provision "13_2_4/2", term "手数料の額" en "amount of fees"] «銀行法施行規則».«第十三条の二の四第二項の費用の事実».«第十三条の二の四_手数料の額»
 
 /-- 第二項: 法第十条第二項第十八号ロに規定する内閣府令で定める費用は、利子及び手数料の額とする。 -/
 @[provision "13_2_4/2", term "法第十条第二項第十八号ロに規定する内閣府令で定める費用"

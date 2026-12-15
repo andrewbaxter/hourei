@@ -44,11 +44,11 @@ structure «第三十五条の十五の事項» where
   /-- 経済産業省令で定める必要な事項であるか（委任事項）。 -/
   «経済産業省令で定める必要な事項である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_15/1", term "対象" paraphrase "指定並びに指定受託機関の業務、財務及び会計に関し" en "subject matter"] «割賦販売法».«第三十五条の十五の事項».«対象»
+attribute [provision "35_15/1", term "この章に定めるものである" paraphrase "この章に定めるもの" en "is provided for in this Chapter"] «割賦販売法».«第三十五条の十五の事項».«この章に定めるものである»
 
 /-- 第三十五条の十五: 経済産業省令で定める必要な事項（委任事項。施行規則が符号化されるまでは入力。）。 -/
-@[provision "35_15/1", term "経済産業省令で定める必要な事項（指定並びに指定受託機関の業務、財務及び会計）"
-    en "necessary matters specified by Ordinance of METI (designation; business, finance and accounting of designated trust institutions)"
-    status "delegated"]
+@[provision "35_15/1", term "指定並びに指定受託機関の業務、財務及び会計に関し必要な事項" en "necessary matters concerning designation and the business, finance and accounting of designated trust institutions" status "delegated"]
 def «第三十五条の十五_経済産業省令で定める事項» (m : «第三十五条の十五の事項») : Prop :=
   m.«経済産業省令で定める必要な事項である» = true
 
@@ -57,8 +57,7 @@ instance (m : «第三十五条の十五の事項») : Decidable («第三十五
 
 /-- 第三十五条の十五: この章に定めるもののほか、指定並びに指定受託機関の業務、財務及び会計に関し
 必要な事項は、経済産業省令で定める（その事項は委任の範囲にあり、経済産業省令で定められている。）。 -/
-@[provision "35_15/1", term "経済産業省令への委任（指定受託機関）"
-    en "delegation to Ordinance of METI (designated trust institutions)"]
+@[provision "35_15/1", term "経済産業省令への委任" context "指定受託機関" paraphrase "経済産業省令で定める" en "delegation to Ordinance of METI (designated trust institutions)"]
 def «第三十五条の十五により経済産業省令で定める事項» (m : «第三十五条の十五の事項») : Prop :=
   m.«この章に定めるものである» = false ∧ m.«対象» ≠ .«その他» ∧
   «第三十五条の十五_経済産業省令で定める事項» m

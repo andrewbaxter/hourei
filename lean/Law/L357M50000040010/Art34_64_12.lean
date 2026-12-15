@@ -51,8 +51,7 @@ instance (x : «第三十四条の六十四の十二_電子情報処理組織の
 
 /-- 電子決済等代行業者は、その業務の内容及び方法に応じ、電子決済等代行業に係る電子情報処理組織の管理を十分に行うための
 措置を講じなければならない。 -/
-@[provision "34_64_12/1", term "電子決済等代行業に係る情報の安全管理措置"
-    en "information security measures for electronic payment intermediary services"]
+@[provision "34_64_12/1", term "電子決済等代行業に係る電子情報処理組織の管理を十分に行うための措置" en "measures to adequately manage the electronic data processing system for electronic payment intermediary services"]
 def «第三十四条の六十四の十二_措置義務» (x : «第三十四条の六十四の十二_電子情報処理組織の管理の事実») :
     Option Deadline :=
   if «電子決済等代行業者» x.«第三十四条の六十四の十二_措置を講ずべき者» then

@@ -43,8 +43,7 @@ inductive «第六十三条の二の二の違反行為» where
 
 /-- 準用金融商品取引法第三十九条第二項の規定に違反した（違反行為 a が、それぞれの準用する条において準用する同項に
 違反する。）。 -/
-@[provision "63_2_2/1", term "準用金融商品取引法第三十九条第二項違反"
-    en "violation of Article 39(2) of the applied Financial Instruments and Exchange Act"]
+@[provision "63_2_2/1", term "準用金融商品取引法第三十九条第二項の規定に違反した" en "has violated Article 39(2) of the applied Financial Instruments and Exchange Act"]
 def «第六十三条の二の二の違反があつた» (a : «第六十三条の二の二の違反行為») : Prop :=
   match a with
   | .«第六十三条の二の二_第十三条の四» x => «第十三条の四_第三十九条第二項に違反する» x

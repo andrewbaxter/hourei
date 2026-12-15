@@ -31,6 +31,7 @@ structure «受託機関が営む事業» where
   問う。 -/
   «兼業の承認を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_9/1", term "経済産業大臣の承認を受けた" en "has received the approval of the Minister of Economy, Trade and Industry"] «割賦販売法».«受託機関が営む事業».«兼業の承認を受けた»
 
 /-- 第三十五条の九: 指定受託機関とその営む事業に関する事実。 -/
 @[provision "35_9/1"]
@@ -52,7 +53,7 @@ instance (e : «受託機関が営む事業») : Decidable («受託事業の適
   unfold «受託事業の適正な運営に支障を及ぼすおそれがない»; infer_instance
 
 /-- ただし書: 支障を及ぼすおそれがないと認められる場合で、経済産業大臣の承認を受けたとき。 -/
-@[provision "35_9/1", term "兼業の承認（指定受託機関）" en "approval of other business (designated trust institution)"]
+@[provision "35_9/1", term "兼業の承認" context "指定受託機関" paraphrase "経済産業大臣の承認を受けたとき" en "approval of other business (designated trust institution)"]
 def «承認を受けた兼業» (e : «受託機関が営む事業») : Prop :=
   «受託事業の適正な運営に支障を及ぼすおそれがない» e ∧ e.«兼業の承認を受けた» = true
 
@@ -62,7 +63,7 @@ instance (e : «受託機関が営む事業») : Decidable («承認を受けた
 /-- 第三十五条の九: 指定受託機関は、受託事業以外の事業を営んではならない。ただし、受託事業以外の事業を
 営むことが受託事業の適正な運営に支障を及ぼすおそれがないと認められる場合で、経済産業大臣の承認を
 受けたときは、この限りでない。この禁止に違反している（承認を受けずに受託事業以外の事業を営んでいる。）。 -/
-@[provision "35_9/1", term "兼業の制限（指定受託機関）" en "restriction on other business (designated trust institution)"]
+@[provision "35_9/1", term "兼業の制限" context "指定受託機関" paraphrase "受託事業以外の事業を営んではならない" en "restriction on other business (designated trust institution)"]
 def «受託機関の兼業の制限に違反する» (x : «受託機関の兼業の事実») : Prop :=
   «指定受託機関» x.«受託機関» ∧
   ∃ e ∈ x.«営む事業», ¬ «受託事業» e.«事業» ∧ ¬ «承認を受けた兼業» e

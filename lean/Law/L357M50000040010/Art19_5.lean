@@ -38,6 +38,7 @@ structure «第十九条の五の事項» where
   /-- 当該四半期について、当該事項の開示に努めたか（努力義務の履行。判断を要する。）。 -/
   «第十九条の五_当該事項の開示に努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19_5/1", term "開示に努めた" paraphrase "開示に努めなければならない" en "has endeavoured to disclose the matters"] «銀行法施行規則».«第十九条の五の事項».«第十九条の五_当該事項の開示に努めた»
 
 /-- 第十九条の五: 一の四半期に関する事実。 -/
 @[provision "19_5/1"]
@@ -47,6 +48,7 @@ structure «第十九条の五の四半期» where
   /-- 当該四半期について開示の対象となり得る事項。 -/
   «第十九条の五_四半期の事項» : List «第十九条の五の事項»
   deriving Repr, DecidableEq
+attribute [provision "19_5/1", term "四半期の末日" paraphrase "四半期ごとに" en "last day of the quarter"] «銀行法施行規則».«第十九条の五の四半期».«第十九条の五_四半期の末日»
 
 /-- 第十九条の五の判断に必要な事実。 -/
 @[provision "19_5/1"]
@@ -70,7 +72,7 @@ instance (k : «第十九条の五の事項») : Decidable («第十九条の五
   unfold «第十九条の五_参考となるべき事項»; infer_instance
 
 /-- 参考となるべき事項のうち特に重要なもの（判断を要する語）。 -/
-@[provision "19_5/1", term "特に重要なもの（四半期開示）" en "particularly important matters (quarterly disclosure)"
+@[provision "19_5/1", term "特に重要なもの" context "四半期開示" en "particularly important matters (quarterly disclosure)"
     status "open"]
 def «第十九条の五_特に重要なもの» (k : «第十九条の五の事項») : Prop :=
   k.«第十九条の五_特に重要なものである» = true
@@ -79,7 +81,7 @@ instance (k : «第十九条の五の事項») : Decidable («第十九条の五
   unfold «第十九条の五_特に重要なもの»; infer_instance
 
 /-- 括弧書: 金融庁長官が別に定める事項（金融庁長官の定めに委ねられる。）。 -/
-@[provision "19_5/1", term "金融庁長官が別に定める事項（四半期開示）"
+@[provision "19_5/1", term "金融庁長官が別に定める事項" context "四半期開示"
     en "matters separately specified by the Commissioner (quarterly disclosure)" status "delegated"]
 def «第十九条の五_金融庁長官が別に定める事項» (k : «第十九条の五の事項») : Prop :=
   k.«第十九条の五_金融庁長官が別に定める事項である» = true
@@ -101,7 +103,7 @@ instance (k : «第十九条の五の事項») : Decidable («第十九条の五
 
 /-- 第十九条の五: 銀行は、四半期ごとに、開示に努めるべき事項の開示に努めなければならない（努力義務。期限の
 定めがないので四半期ごとに `.continuing` とする。）。 -/
-@[provision "19_5/1", term "四半期ごとの開示の努力義務" en "duty to endeavour to make quarterly disclosure"]
+@[provision "19_5/1", term "四半期ごとの開示の努力義務" paraphrase "開示に努めなければならない" en "duty to endeavour to make quarterly disclosure"]
 def «第十九条の五_四半期ごとの開示の努力義務» (x : «第十九条の五の事実») (_q : «第十九条の五の四半期») :
     Option Deadline :=
   if «銀行» x.«第十九条の五_開示に努めるべき銀行» then some .continuing else none

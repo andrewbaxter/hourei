@@ -87,6 +87,9 @@ structure «別表第三の二の届出» where
   /-- 届出書に添付した書類。 -/
   «別表第三の二の届出書に添付した書類» : List «別表第三の二の添付書類»
   deriving Repr, DecidableEq
+attribute [provision "別表第三の二", term "届出事項" en "matter notified"] «銀行法施行規則».«別表第三の二の届出».«別表第三の二の届出事項»
+attribute [provision "別表第三の二", term "記載事項" en "matters stated"] «銀行法施行規則».«別表第三の二の届出».«別表第三の二の届出書に記載した事項»
+attribute [provision "別表第三の二", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第三の二の届出».«別表第三の二の届出書に添付した書類»
 
 /-! ## 行ごとの内容 -/
 
@@ -161,8 +164,7 @@ instance (x : «別表第三の二の届出») :
   unfold «別表第三の二の添付書類がすべて添付されている»; infer_instance
 
 /-- 別表第三の二: 届出が表の届出事項に当たり、その記載事項が記載され、添付書類が添付されている。 -/
-@[provision "別表第三の二", term "別表第三の二に定める記載事項及び添付書類"
-    en "matters to be stated and documents to be attached under Appended Table 3-2"]
+@[provision "別表第三の二", term "記載事項及び添付書類" context "別表第三の二" paraphrase "記載事項" en "matters to be stated and documents to be attached"]
 def «別表第三の二に適合する» (x : «別表第三の二の届出») : Prop :=
   «別表第三の二の届出事項に当たる» x ∧ «別表第三の二の記載事項がすべて記載されている» x ∧
   «別表第三の二の添付書類がすべて添付されている» x

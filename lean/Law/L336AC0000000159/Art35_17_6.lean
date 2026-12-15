@@ -52,6 +52,9 @@ structure «第三十五条の十七の六の事実» where
   /-- 第二項: 経済産業大臣が、届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録したか。 -/
   «届出があつた事項を登録簿に登録した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_6/1", term "第三十五条の十七の三第一項各号に掲げる事項について変更があつた" en "there has been a change in the matters listed in the items of Article 35-17-3, paragraph 1"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の三第一項各号に掲げる事項について変更があつた»
+attribute [provision "35_17_6/2", term "変更の届出" en "notification of change"] «割賦販売法».«第三十五条の十七の六の事実».«届出»
+attribute [provision "35_17_6/2", term "届出があつた事項を登録簿に登録した" paraphrase "その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録" en "the notified matters have been entered in the register"] «割賦販売法».«第三十五条の十七の六の事実».«届出があつた事項を登録簿に登録した»
 
 namespace «第三十五条の十七の六»
 
@@ -95,7 +98,7 @@ instance (p : «第三十五条の十七の二の者») (x : «第三十五条�
 
 /-- 第二項: 経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項をクレジットカード番号等
 取扱契約締結事業者登録簿に登録しなければならない（期限の定めはない。）。 -/
-@[provision "35_17_6/2", term "変更の登録" en "registration of notified changes"]
+@[provision "35_17_6/2", term "変更の登録" paraphrase "その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録" en "registration of notified changes"]
 def «第二項の義務» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の六の事実») : Option Deadline :=
   if «前項の規定による変更の届出を受理した» p x then some .continuing else none
 
@@ -132,7 +135,7 @@ instance (t : «第三十五条の十七の三の添付書類») :
 
 /-- 第三項: 第一項の規定による変更の届出をする場合に、第三十五条の十七の三第二項の準用により添付書類を添付しなければ
 ならない（期限の定めはない。）。 -/
-@[provision "35_17_6/3", term "変更の届出の添付書類" en "documents attached to the notification of change"]
+@[provision "35_17_6/3", term "変更の届出の添付書類" paraphrase "第三十五条の十七の三第二項及び第三項の規定" en "documents attached to the notification of change"]
 def «第三項の義務» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の六の事実») : Option Deadline :=
   if («第一項の義務» p x).isSome ∧ x.«届出» ≠ .«届出なし» then some .continuing else none
 

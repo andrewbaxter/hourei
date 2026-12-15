@@ -45,12 +45,17 @@ structure «第三十四条の二の九の二_復帰申出者が同意を行う�
   二第一項の規定による申出ができる旨の記載があるか。 -/
   «第三十四条の二の九の二_承諾日以後いつでも申出ができる旨の記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_9_2/1/2", term "対象契約が特定預金等契約である旨の記載がある" paraphrase "対象契約が特定預金等契約である旨" en "states that the subject contract is a specified deposit, etc. contract"] «銀行法施行規則».«第三十四条の二の九の二_復帰申出者が同意を行う書面».«第三十四条の二の九の二_対象契約が特定預金等契約である旨の記載がある»
+attribute [provision "34_2_9_2/1/3/1", term "金融商品取引法第四十五条各号に掲げる規定は適用されない旨を理解している旨の記載がある" paraphrase "には適用されない旨" en "states that the applicant understands that the provisions listed in the items of Article 45 of the Financial Instruments and Exchange Act do not apply"] «銀行法施行規則».«第三十四条の二の九の二_復帰申出者が同意を行う書面».«第三十四条の二の九の二_行為規制が適用されない旨を理解している旨の記載がある»
+attribute [provision "34_2_9_2/1/3/2", term "保護に欠けることとなるおそれがある旨を理解している旨の記載がある" paraphrase "当該者の保護に欠けることとなるおそれがある旨" en "states that the applicant understands that a person unsuited to be treated as a professional investor may lack protection"] «銀行法施行規則».«第三十四条の二の九の二_復帰申出者が同意を行う書面».«第三十四条の二の九の二_保護に欠けることとなるおそれがある旨を理解している旨の記載がある»
+attribute [provision "34_2_9_2/1/4", term "復帰申出者を再び特定投資家として取り扱う旨の記載がある" paraphrase "復帰申出者を再び特定投資家として取り扱う旨" en "states that the applicant will again be treated as a professional investor"] «銀行法施行規則».«第三十四条の二の九の二_復帰申出者が同意を行う書面».«第三十四条の二の九の二_再び特定投資家として取り扱う旨の記載がある»
+attribute [provision "34_2_9_2/1/5", term "承諾日以後いつでも申出ができる旨の記載がある" paraphrase "承諾日以後いつでも、法第五十二条の二の五において準用する金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "states that the applicant may make a request at any time on or after the consent date"] «銀行法施行規則».«第三十四条の二の九の二_復帰申出者が同意を行う書面».«第三十四条の二の九の二_承諾日以後いつでも申出ができる旨の記載がある»
 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 法第五十二条の二の五において準用する金融商品取引法第三十四条の二第十一項の規定による承諾をする日
 （第四号及び第五号において「承諾日」という。）。 -/
-@[provision "34_2_9_2/1/1", term "承諾日（復帰申出の承諾）" en "date of acceptance (request to revert)"]
+@[provision "34_2_9_2/1/1", term "承諾日" context "復帰申出の承諾" en "date of acceptance (request to revert)"]
 def «第三十四条の二の九の二第一項第一号の事項» (s : «第三十四条の二の九の二_復帰申出者が同意を行う書面») :
     Prop :=
   s.«第三十四条の二の九の二_承諾をする日の記載がある» = true
@@ -130,8 +135,7 @@ instance (s : «第三十四条の二の九の二_復帰申出者が同意を行
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で
 定める事項は、次に掲げる事項（第一号〜第五号）とする。書面にその全部の記載がある。 -/
 @[provision "34_2_9_2/1",
-  term "復帰申出者が同意を行う書面の記載事項（外国銀行代理銀行）"
-    en "matters to be stated in the document for consent of a person requesting to revert to professional investor status"]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項" en "matters to be stated in the document for consent of a person requesting to revert to professional investor status"]
 def «第三十四条の二の九の二_内閣府令で定める事項を記載している»
     (s : «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第一号の事項» s ∧ «第三十四条の二の九の二第一項第二号の事項» s ∧

@@ -42,6 +42,7 @@ structure «第三十四条の六十三の十一_法人である届出者の事�
   /-- 第二号: 当該法人の会社の種類及び機関設計（当該法人が会社である場合に限つて問う。）。 -/
   «第三十四条の六十三の十一_届出者の会社法上の事実» : «会社法».«会社»
   deriving Repr, DecidableEq
+attribute [provision "34_63_11/1/1", term "当該法人の設立の時" en "time of establishment of the juridical person"] «銀行法施行規則».«第三十四条の六十三の十一_法人である届出者の事実».«第三十四条の六十三の十一_届出者である法人の設立の日»
 
 /-- 第一項: 法第五十二条の六十の八第三項の届出書に添付する書類に関する事実。 -/
 @[provision "34_63_11/1"]
@@ -57,6 +58,9 @@ structure «第三十四条の六十三の十一の添付書類の事実» where
   /-- 第二号: 届出日を含む事業年度の前事業年度の会計監査報告の内容を記載した書面を添付したか。 -/
   «第三十四条の六十三の十一_前事業年度の会計監査報告の内容を記載した書面を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_11/1/1", term "届出日を含む事業年度の初日" paraphrase "届出日を含む事業年度" en "first day of the business year that includes the notification date"] «銀行法施行規則».«第三十四条の六十三の十一の添付書類の事実».«第三十四条の六十三の十一_届出日を含む事業年度の初日»
+attribute [provision "34_63_11/1/1", term "貸借対照表又はこれに代わる書面の基準日" paraphrase "前事業年度の貸借対照表又はこれに代わる書面" en "reference date of the attached balance sheet or substitute document"] «銀行法施行規則».«第三十四条の六十三の十一の添付書類の事実».«第三十四条の六十三の十一_添付した貸借対照表又はこれに代わる書面の基準日»
+attribute [provision "34_63_11/1/2", term "前事業年度の会計監査報告の内容を記載した書面を添付した" paraphrase "前事業年度の会計監査報告の内容を記載した書面" en "has attached a document stating the content of the accounting audit report for the preceding business year"] «銀行法施行規則».«第三十四条の六十三の十一の添付書類の事実».«第三十四条の六十三の十一_前事業年度の会計監査報告の内容を記載した書面を添付した»
 
 /-! ## 届出者・届出日 -/
 
@@ -78,7 +82,7 @@ instance (x : «第三十四条の六十三の十一の添付書類の事実») 
 
 /-- 第一号: 「届出日」とは、法第五十二条の六十の八第三項の規定による届出の日をいう（この条において同じ。）。
 届け出ていなければ none。 -/
-@[provision "34_63_11/1/1", term "届出日（第三十四条の六十三の十一）" en "notification date (Art. 34-63-11)"]
+@[provision "34_63_11/1/1", term "届出日" context "第三十四条の六十三の十一" en "notification date (Art. 34-63-11)"]
 def «第三十四条の六十三の十一_届出日» (x : «第三十四条の六十三の十一の添付書類の事実») : Option Date :=
   («第三十四条の六十三の十一_法第五十二条の六十の八の事実» x).«第五十二条の六十の八_第三項の届出».«第五十二条の六十の八_第三項の届出をした日»
 

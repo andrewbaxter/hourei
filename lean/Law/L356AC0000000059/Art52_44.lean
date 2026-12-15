@@ -53,6 +53,10 @@ structure «第五十二条の四十四の銀行代理行為» where
   べき情報の提供を行つたか。 -/
   «預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_44/1", term "銀行代理行為を行う日" paraphrase "銀行代理行為を行うとき" en "date of performing the bank agency act"] «銀行法».«第五十二条の四十四の銀行代理行為».«銀行代理行為を行う日»
+attribute [provision "52_44/1", term "次に掲げる事項を明らかにした日" paraphrase "次に掲げる事項を明らかに" en "date on which the listed matters were made clear to the customer"] «銀行法».«第五十二条の四十四の銀行代理行為».«第一項各号の事項を顧客に明らかにした日»
+attribute [provision "52_44/1/1", term "所属銀行の商号を明らかにした" paraphrase "所属銀行の商号" en "has made clear the trade name of the principal bank"] «銀行法».«第五十二条の四十四の銀行代理行為».«所属銀行の商号を明らかにした»
+attribute [provision "52_44/1/2", term "契約の締結を代理するか、又は媒介するかの別を明らかにした" paraphrase "第二条第十四項各号に規定する契約の締結を代理するか、又は媒介するかの別" en "has made clear whether it acts as agent or as intermediary for the conclusion of the contract"] «銀行法».«第五十二条の四十四の銀行代理行為».«契約の締結を代理するか媒介するかの別を明らかにした»
 
 /-- 第三項: 銀行代理業者が講じている措置に関する事実。 -/
 @[provision "52_44/3"]
@@ -85,7 +89,7 @@ instance (w : «関係者») (x : «第五十二条の四十四の銀行代理�
 
 /-- 第一項: 銀行代理業者は、銀行代理行為を行うときは、あらかじめ、顧客に対し、同項各号に掲げる事項を
 明らかにしなければならない。 -/
-@[provision "52_44/1", term "顧客に対する事項の明示" en "disclosure of matters to customers"]
+@[provision "52_44/1", term "顧客に対する事項の明示" paraphrase "次に掲げる事項を明らかに" en "disclosure of matters to customers"]
 def «第五十二条の四十四第一項の明示義務» (w : «関係者») (x : «第五十二条の四十四の銀行代理行為») :
     Option Deadline :=
   if «第五十二条の四十四の銀行代理業者が銀行代理行為を行う» w x then
@@ -115,8 +119,7 @@ instance (w : «関係者») (x : «第五十二条の四十四の銀行代理�
   unfold «第五十二条の四十四第一項第二号の事項を明らかにした»; infer_instance
 
 /-- 第一項第三号: その他内閣府令で定める事項を明らかにした（委任事項。施行規則第三十四条の四十三が定める。）。 -/
-@[provision "52_44/1/3", term "第五十二条の四十四第一項第三号の内閣府令で定める事項"
-    en "other matters specified by Cabinet Office Ordinance (Art. 52-44(1)(iii))" status "delegated"]
+@[provision "52_44/1/3", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の四十四第一項第三号の事項を明らかにした» (x : «第五十二条の四十四の銀行代理行為») : Prop :=
   x.«第五十二条の四十四第一項第三号の内閣府令で定める事項を明らかにした» = true
 
@@ -165,9 +168,7 @@ def «第五十二条の四十四第二項の情報提供義務» (w : «関係�
 
 /-- 第二項: 内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の
 提供を行つた（委任事項）。 -/
-@[provision "52_44/2", term "内閣府令で定めるところによる預金者等に参考となるべき情報の提供"
-    en "provision of information to depositors as specified by Cabinet Office Ordinance (Art. 52-44(2))"
-    status "delegated"]
+@[provision "52_44/2", term "預金者等に参考となるべき情報の提供" en "provision of information useful to depositors" status "delegated"]
 def «第五十二条の四十四第二項の内閣府令で定めるところによる情報の提供» (x : «第五十二条の四十四の銀行代理行為») :
     Prop :=
   x.«預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた» = true
@@ -202,8 +203,7 @@ instance (m : «第五十二条の四十四第三項の措置») :
 
 /-- 第三項: 内閣府令で定めるところにより、その銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置を
 講じている（委任事項）。 -/
-@[provision "52_44/3", term "銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置"
-    en "measures for proper handling of customer information obtained in bank agency acts" status "delegated"]
+@[provision "52_44/3", term "銀行代理行為に関して取得した顧客に関する情報の適正な取扱い" en "proper handling of customer information obtained in bank agency acts" status "delegated"]
 def «第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置» (m : «第五十二条の四十四第三項の措置») :
     Prop :=
   m.«銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置を講じている» = true
@@ -213,8 +213,7 @@ instance (m : «第五十二条の四十四第三項の措置») :
   unfold «第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»; infer_instance
 
 /-- 第三項: 内閣府令で定めるところにより、その他の健全かつ適切な運営を確保するための措置を講じている（委任事項）。 -/
-@[provision "52_44/3", term "銀行代理業のその他の健全かつ適切な運営を確保するための措置"
-    en "other measures to ensure sound and appropriate operation of bank agency business" status "delegated"]
+@[provision "52_44/3", term "その他の健全かつ適切な運営を確保するための措置" en "other measures to ensure sound and appropriate operation of bank agency business" status "delegated"]
 def «第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»
     (m : «第五十二条の四十四第三項の措置») : Prop :=
   m.«銀行代理業のその他の健全かつ適切な運営を確保するための措置を講じている» = true

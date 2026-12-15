@@ -23,7 +23,6 @@ import Law.L356AC0000000059.Art2
 * 第五項の「適用を免れる目的」は `status "open"` の入力とする。
 -/
 
--- lint: allow subject 13/2 第二項の「子会社等」は本条で定義される語（«第十三条の子会社等»）であり、第五十二条の六十七の «子会社等» ではない。合算の対象となる取引を行つた者は «第十三条の子会社等の番号» で子会社等に限られる。
 -- lint: allow reference 13/6 第六項は第一項・第二項の額の計算方法を内閣府令に委任するもので、委任された計算の結果（信用の供与等の額、自己資本の額、自己資本の純合計額）を入力として読む。第二項の判断はその結果を用いる «合算信用供与等限度額» などが行う。
 
 open Horei
@@ -35,13 +34,15 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第十三条 -/
 
 /-- 第一項: 判断の対象となる同一人と、その者と政令で定める特殊の関係のある者。 -/
-@[provision "13/1"]
+@[provision "13/1", party]
 structure «第十三条の同一人» where
   /-- 同一人の番号。 -/
   «同一人の番号» : Nat
   /-- 当該同一人と政令で定める特殊の関係のある者の番号（委任事項）。 -/
   «同一人と政令で定める特殊の関係のある者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "13/1", term "同一人" en "same person"] «銀行法».«第十三条の同一人».«同一人の番号»
+attribute [provision "13/1", term "当該同一人と政令で定める特殊の関係のある者" en "person having a special relationship with the same person as specified by Cabinet Order"] «銀行法».«第十三条の同一人».«同一人と政令で定める特殊の関係のある者の番号»
 
 /-- 第五項: 信用の供与等を実質的に受ける者。名義人自身か、名義人以外の者か。 -/
 @[provision "13/5"]
@@ -89,9 +90,14 @@ structure «第十三条の取引» where
   供与等その他の政令で定める信用の供与等に該当するか（委任事項）。 -/
   «第三項第二号の政令で定める信用の供与等に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/3/2", term "信用の供与等を行う銀行又はその子会社等" en "bank or subsidiary etc. that extended the credit"] «銀行法».«第十三条の取引».«取引を行つた者の番号»
+attribute [provision "13/5", term "名義人" en "nominal party to the transaction"] «銀行法».«第十三条の取引».«取引の名義人の番号»
+attribute [provision "13/5", term "実質的に当該信用の供与等を受ける者" en "person who substantively receives the credit"] «銀行法».«第十三条の取引».«実質的に受ける者»
+attribute [provision "13/1", term "政令で定める区分" en "category specified by Cabinet Order to which the transaction belongs"] «銀行法».«第十三条の取引».«取引が属する政令で定める区分の番号»
+attribute [provision "13/3/1", term "取引の類型" paraphrase "国及び地方公共団体に対する信用の供与" en "type of transaction"] «銀行法».«第十三条の取引».«第三項第一号の類型»
 
 /-- 第二項: 銀行の子会社等に当たりうる者。 -/
-@[provision "13/2"]
+@[provision "13/2", party, aspect «子会社等の候補となる主体»]
 structure «第十三条の子会社等の候補» where
   /-- その者（法第二条の主体）。 -/
   «子会社等の候補となる主体» : «主体»
@@ -100,6 +106,8 @@ structure «第十三条の子会社等の候補» where
   /-- 当該銀行と内閣府令で定める特殊の関係のある者に該当するか（委任事項）。 -/
   «銀行と内閣府令で定める特殊の関係のある者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/2", term "子会社から除かれる内閣府令で定める会社に該当する" paraphrase "子会社（内閣府令で定める会社を除く。）" en "is a company excluded from subsidiaries by Cabinet Office Ordinance"] «銀行法».«第十三条の子会社等の候補».«子会社から除かれる内閣府令で定める会社に該当する»
+attribute [provision "13/2", term "当該銀行と内閣府令で定める特殊の関係のある者に該当する" paraphrase "当該銀行と内閣府令で定める特殊の関係のある者" en "has a special relationship with the bank as specified by Cabinet Office Ordinance"] «銀行法».«第十三条の子会社等の候補».«銀行と内閣府令で定める特殊の関係のある者に該当する»
 
 /-- 第一項ただし書: 信用の供与等を受けている者の行為。 -/
 @[provision "13/1"]
@@ -125,6 +133,8 @@ structure «第十三条ただし書の事情» where
   /-- 内閣総理大臣の承認を受けたか。 -/
   «限度額を超えることについて内閣総理大臣の承認を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1", term "信用の供与等を受けている者の行為" paraphrase "信用の供与等を受けている者が合併をし" en "act of the credit recipient that caused the limit to be exceeded"] «銀行法».«第十三条ただし書の事情».«限度額を超えることとなつた原因である信用の供与等を受けている者の行為»
+attribute [provision "13/1", term "内閣総理大臣の承認を受けた" en "has obtained the approval of the Prime Minister"] «銀行法».«第十三条ただし書の事情».«限度額を超えることについて内閣総理大臣の承認を受けた»
 
 /-- 第一項・第二項: 政令で定める区分と、その区分について政令で定める率（分子・分母）。 -/
 @[provision "13/1"]
@@ -140,6 +150,11 @@ structure «第十三条の区分» where
   /-- 第二項の政令で定める率の分母。 -/
   «第二項の政令で定める率の分母» : Nat
   deriving Repr, DecidableEq
+attribute [provision "13/1", term "政令で定める区分" en "category specified by Cabinet Order"] «銀行法».«第十三条の区分».«政令で定める区分の番号»
+attribute [provision "13/1", term "政令で定める率の分子" context "第一項" paraphrase "政令で定める率" en "numerator of the rate specified by Cabinet Order under paragraph 1"] «銀行法».«第十三条の区分».«第一項の政令で定める率の分子»
+attribute [provision "13/1", term "政令で定める率の分母" context "第一項" paraphrase "政令で定める率" en "denominator of the rate specified by Cabinet Order under paragraph 1"] «銀行法».«第十三条の区分».«第一項の政令で定める率の分母»
+attribute [provision "13/2", term "政令で定める率の分子" context "第二項" paraphrase "政令で定める率" en "numerator of the rate specified by Cabinet Order under paragraph 2"] «銀行法».«第十三条の区分».«第二項の政令で定める率の分子»
+attribute [provision "13/2", term "政令で定める率の分母" context "第二項" paraphrase "政令で定める率" en "denominator of the rate specified by Cabinet Order under paragraph 2"] «銀行法».«第十三条の区分».«第二項の政令で定める率の分母»
 
 /-- 第一項・第二項: 一人の同一人に対する信用の供与等の判断の事情。 -/
 @[provision "13/1"]
@@ -197,7 +212,7 @@ def «第十三条の信用の供与等の額» (t : «第十三条の取引») 
   t.«内閣府令で定める方法により計算した信用の供与等の額»
 
 /-- 第六項: 第一項に規定する自己資本の額の計算方法は内閣府令で定める。 -/
-@[provision "13/6", term "自己資本の額（第十三条第一項）" en "amount of equity capital"
+@[provision "13/6", term "自己資本の額" context "第十三条第一項" en "amount of equity capital"
     status "delegated"]
 def «第十三条の自己資本の額» (x : «第十三条の判定の事情») : Nat :=
   x.«内閣府令で定める方法により計算した銀行の自己資本の額»
@@ -250,7 +265,7 @@ instance (t : «第十三条の取引») : Decidable («第十三条第三項に
 
 /-- 第二項: 子会社（内閣府令で定める会社を除く。）その他の当該銀行と内閣府令で定める特殊の関係のある者
 （子会社等）。 -/
-@[provision "13/2", term "子会社等（第十三条）" en "subsidiary, etc. (Article 13)"]
+@[provision "13/2", term "子会社等" context "第十三条" en "subsidiary, etc. (Article 13)"]
 def «第十三条の子会社等» (w : «関係者») (b : «主体») (c : «第十三条の子会社等の候補») : Prop :=
   («子会社» w b c.«子会社等の候補となる主体» ∧
     c.«子会社から除かれる内閣府令で定める会社に該当する» = false) ∨

@@ -34,6 +34,8 @@ structure «第五十二条の七十六の事実» where
   /-- 当該名簿を公衆の縦覧に供しているか。 -/
   «第五十二条の七十六_名簿を公衆の縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_76/1", term "加入銀行業関係業者" en "member banking-related business operator"] «銀行法».«第五十二条の七十六の事実».«第五十二条の七十六_名簿に載つている業者»
+attribute [provision "52_76/1", term "名簿を公衆の縦覧に供している" paraphrase "名簿を公衆の縦覧に供し" en "makes the list available for public inspection"] «銀行法».«第五十二条の七十六の事実».«第五十二条の七十六_名簿を公衆の縦覧に供している»
 
 /-- 第五十二条の七十六: 関係者のうち番号 n の者が、当該機関の加入銀行業関係業者である
 （第五十二条の六十五第二項）。 -/
@@ -61,8 +63,7 @@ instance (x : «第五十二条の七十六の事実») :
 
 /-- 第五十二条の七十六: 指定紛争解決機関は、加入銀行業関係業者の名簿を公衆の縦覧に供しなければならない
 （期限の定めのない継続的な義務）。 -/
-@[provision "52_76/1", term "加入銀行業関係業者の名簿の縦覧"
-    en "public inspection of the list of member banking-related business operators"]
+@[provision "52_76/1", term "加入銀行業関係業者の名簿の縦覧" paraphrase "加入銀行業関係業者の名簿を公衆の縦覧に供しなければならない" en "public inspection of the list of member banking-related business operators"]
 def «第五十二条の七十六_名簿の縦覧義務» (x : «第五十二条の七十六の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の七十六_機関» then some .continuing else none
 

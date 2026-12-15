@@ -41,6 +41,8 @@ structure «第三十四条の七十七第二項第六号の事実» where
   /-- 新たに指定紛争解決機関の役員等となつた日。 -/
   «第三十四条の七十七_新たに役員等となつた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_77/2/6", term "指定申請書を提出した日" paraphrase "法第五十二条の六十三第一項の指定申請書を提出後" en "date of submission of the application for designation"] «銀行法施行規則».«第三十四条の七十七第二項第六号の事実».«第三十四条の七十七_指定申請書を提出した日»
+attribute [provision "34_77/2/6", term "新たに指定紛争解決機関の役員等となつた日" paraphrase "新たに指定紛争解決機関の役員等となつた者" en "date of newly becoming an officer, etc. of the designated dispute resolution organization"] «銀行法施行規則».«第三十四条の七十七第二項第六号の事実».«第三十四条の七十七_新たに役員等となつた日»
 
 /-- 第二項第八号: 行為をした役員等の属する者の別。 -/
 @[provision "34_77/2/8"]
@@ -62,6 +64,9 @@ structure «第三十四条の七十七第二項第八号の事実» where
   /-- 法令又は当該指定紛争解決機関の業務規程に反する行為であるか。 -/
   «第三十四条の七十七第八号_法令又は業務規程に反する行為» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_77/2/8", term "行為をした役員等の属する者" paraphrase "指定紛争解決機関又はその業務の委託先の役員等" en "entity to which the officer who committed the act belongs"] «銀行法施行規則».«第三十四条の七十七第二項第八号の事実».«第三十四条の七十七第八号_行為者»
+attribute [provision "34_77/2/8", term "紛争解決等業務を遂行するに際しての行為である" paraphrase "を遂行するに際して法令又は当該指定紛争解決機関の業務規程に反する行為" en "is an act in the course of performing dispute resolution services"] «銀行法施行規則».«第三十四条の七十七第二項第八号の事実».«第三十四条の七十七第八号_紛争解決等業務を遂行するに際しての行為»
+attribute [provision "34_77/2/8", term "法令又は業務規程に反する行為である" paraphrase "法令又は当該指定紛争解決機関の業務規程に反する行為" en "is an act in violation of laws and regulations or the operational rules"] «銀行法施行規則».«第三十四条の七十七第二項第八号の事実».«第三十四条の七十七第八号_法令又は業務規程に反する行為»
 
 /-- 第二項第九号: 指定紛争解決機関が知つた、加入銀行業関係業者又はその役員等の行為に関する事実。 -/
 @[provision "34_77/2/9"]
@@ -73,6 +78,8 @@ structure «第三十四条の七十七第二項第九号の事実» where
   /-- 指定紛争解決機関の業務規程に反する行為であるか。 -/
   «第三十四条の七十七第九号_業務規程に反する行為» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_77/2/9", term "加入銀行業関係業者" en "member bank-related business operator"] «銀行法施行規則».«第三十四条の七十七第二項第九号の事実».«第三十四条の七十七第九号_業者の番号»
+attribute [provision "34_77/2/9", term "業務規程に反する行為である" paraphrase "指定紛争解決機関の業務規程に反する行為" en "is an act in violation of the operational rules of the designated dispute resolution organization"] «銀行法施行規則».«第三十四条の七十七第二項第九号の事実».«第三十四条の七十七第九号_業務規程に反する行為»
 
 /-- 届出の事由の別（法第五十二条の七十九第一号の事由及び本条第二項各号の事由）。 -/
 @[provision "34_77/2"]
@@ -141,6 +148,18 @@ structure «第三十四条の七十七の届出» where
   /-- 第一項第四号ニ: 改善策を記載したか。 -/
   «第三十四条の七十七_改善策を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_77/1", term "届出の事由" paraphrase "法第五十二条の七十九の規定による届出" en "ground for the notification"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_事由»
+attribute [provision "34_77/3", term "事由が生じた日" paraphrase "事実を指定紛争解決機関が知つた日" en "date on which the ground arose"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_事由の日»
+attribute [provision "34_77/1", term "届出書を提出した日" paraphrase "金融庁長官に提出しなければならない" en "date on which the written notification was submitted"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_届出書を提出した日»
+attribute [provision "34_77/3", term "行政機関の休日" paraphrase "知つた日から一月以内" en "holidays of administrative organs"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_行政機関の休日»
+attribute [provision "34_77/1", term "理由書その他参考となるべき事項を記載した書類を添付した" paraphrase "届出書に理由書その他参考となるべき事項" en "has attached a statement of reasons and other documents stating matters for reference"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_理由書その他参考となるべき事項を記載した書類を添付した»
+attribute [provision "34_77/1/1", term "手続実施基本契約を締結し、又は終了した年月日及び銀行業関係業者の商号を記載した" paraphrase "手続実施基本契約を締結し、又は終了した年月日及び銀行業関係業者の商号" en "has stated the date of conclusion or termination of the basic procedure implementation contract and the trade name of the bank-related business operator"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_契約の年月日及び銀行業関係業者の商号を記載した»
+attribute [provision "34_77/1/2", term "役員等となつた者が暴力団員等でないことの誓約を記載した" paraphrase "暴力団員等でないことの当該役員等となつた者による誓約" en "has stated the pledge by the new officer that the officer is not a member of an organized crime group, etc."] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_暴力団員等でないことの誓約を記載した»
+attribute [provision "34_77/1/3", term "義務を履行することが確実でないと見込まれる理由及び銀行業関係業者の商号を記載した" paraphrase "義務を履行することが確実でないと見込まれる理由及び当該銀行業関係業者の商号" en "has stated the reasons why performance of the obligations is not expected to be certain and the trade name of the bank-related business operator"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_義務の履行が確実でないと見込まれる理由及び商号を記載した»
+attribute [provision "34_77/1/4/1", term "行為が発生した営業所又は事務所の名称を記載した" paraphrase "行為が発生した営業所又は事務所の名称" en "has stated the name of the business office or office where the act occurred"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_行為が発生した営業所又は事務所の名称を記載した»
+attribute [provision "34_77/1/4/2", term "行為をした役員等の氏名又は商号若しくは名称及び役職名を記載した" paraphrase "行為をした役員等の氏名又は商号若しくは名称及び役職名" en "has stated the name or trade name and title of the officer who committed the act"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_行為をした役員等の氏名等及び役職名を記載した»
+attribute [provision "34_77/1/4/3", term "行為の概要を記載した" paraphrase "行為の概要" en "has stated an outline of the act"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_行為の概要を記載した»
+attribute [provision "34_77/1/4/4", term "改善策を記載した" paraphrase "改善策" en "has stated the remedial measures"] «銀行法施行規則».«第三十四条の七十七の届出».«第三十四条の七十七_改善策を記載した»
 
 /-! ## 第二項 法第五十二条の七十九第二号の内閣府令で定めるとき -/
 
@@ -327,8 +346,7 @@ instance (x : «第三十四条の七十七の届出») :
 /-- 第三項: 前項第八号又は第九号に該当するときの届出は、これらの規定に規定する事実を指定紛争解決機関が
 知つた日から一月以内に行わなければならない（金融庁長官への届出なので、末日が行政機関の休日に当たるときは
 繰り下げる。）。 -/
-@[provision "34_77/3", term "法令等に反する行為の発生の届出の期限"
-    en "time limit for notification of acts in violation of laws or operational rules"]
+@[provision "34_77/3", term "法令等に反する行為の発生の届出の期限" paraphrase "知つた日から一月以内に行わなければならない" en "time limit for notification of acts in violation of laws or operational rules"]
 def «第三十四条の七十七第三項の届出義務» (x : «第三十四条の七十七の届出») : Option Deadline :=
   if «指定紛争解決機関» x.«第三十四条の七十七_届出をする機関» ∧
       («第三十四条の七十七第二項第八号該当» x ∨ «第三十四条の七十七第二項第九号該当» x) then
@@ -486,8 +504,7 @@ def «第三十四条の七十七_法第五十二条の七十九の届出事由�
 その他参考となるべき事項（各号に掲げる場合にあつては、当該各号に定める事項を含む。）を記載した書類を
 添付して金融庁長官に提出しなければならない（法の届出義務が生ずるときに生ずる。期限は法と同じく定めが
 なく、第八号・第九号の場合は第三項による。）。 -/
-@[provision "34_77/1", term "法第五十二条の七十九の届出書の提出"
-    en "submission of the written notification under Article 52-79 of the Act"]
+@[provision "34_77/1", term "法第五十二条の七十九の届出書の提出" paraphrase "書類を添付して金融庁長官に提出しなければならない" en "submission of the written notification under Article 52-79 of the Act"]
 def «第三十四条の七十七第一項の提出義務» (x : «第三十四条の七十七の届出») : Option Deadline :=
   if «指定紛争解決機関» x.«第三十四条の七十七_届出をする機関» ∧
       («第五十二条の七十九の届出義務» («第三十四条の七十七_法第五十二条の七十九の届出事由» x)).isSome = true

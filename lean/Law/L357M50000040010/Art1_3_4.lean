@@ -32,13 +32,14 @@ structure «第一条の三の四の伝達の事実» where
   /-- 当該為替取引の相手方及び金額に係る情報を当該銀行に対して伝達するか。 -/
   «第一条の三の四_為替取引の相手方及び金額に係る情報を銀行に伝達する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3_4/1", term "指図を行うための画像を表示させることを目的とする" paraphrase "指図を行うための画像を表示させることを目的として" en "aims to display an image for giving an instruction to the bank"] «銀行法施行規則».«第一条の三の四の伝達の事実».«第一条の三の四_指図を行うための画像を表示させることを目的とする»
+attribute [provision "1_3_4/1", term "当該為替取引の相手方及び金額に係る情報を当該銀行に対して伝達する" en "relays information on the counterparty and amount of the funds transfer to the bank"] «銀行法施行規則».«第一条の三の四の伝達の事実».«第一条の三の四_為替取引の相手方及び金額に係る情報を銀行に伝達する»
 
 /-- 第一条の三の四: 法第二条第二十一項第一号に規定する内閣府令で定める方法は、預金者の使用に係る電子機器の
 映像面に当該預金者が同号の銀行に開設している口座に係る資金を移動させる為替取引を行うことについて当該銀行に
 対する指図を行うための画像を表示させることを目的として、当該為替取引の相手方及び金額に係る情報を当該銀行に
 対して伝達する方法とする。 -/
-@[provision "1_3_4/1", term "指図の内容のみの伝達について内閣府令で定める方法"
-    en "method specified by Cabinet Office Order for relaying only the content of payment instructions", defines «銀行法».«内閣府令で定める方法による»]
+@[provision "1_3_4/1", term "法第二条第二十一項第一号に規定する内閣府令で定める方法" en "method specified by Cabinet Office Order for relaying only the content of payment instructions", defines «銀行法».«内閣府令で定める方法による»]
 def «第一条の三の四_内閣府令で定める方法» (x : «第一条の三の四の伝達の事実») : Prop :=
   «預金者の委託を受けている» x.«第一条の三の四_行為» ∧
   x.«第一条の三の四_指図を行うための画像を表示させることを目的とする» = true ∧

@@ -53,6 +53,9 @@ structure «営業の廃止の届出» where
   /-- 届出が遅滞なくされたか（判断を要する事項）。 -/
   «廃止の届出が遅滞なくされた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_35/1", term "個別信用購入あつせんの営業を廃止した" paraphrase "第二十六条第一項" en "has discontinued its individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十五».«営業の廃止の届出».«個別信用購入あつせんの営業を廃止した»
+attribute [provision "35_3_35/1", term "廃止の旨を経済産業大臣に届け出た日" paraphrase "第二十六条第一項" en "date of notification of the discontinuation"] «割賦販売法».«第三十五条の三の三十五».«営業の廃止の届出».«廃止の届出の日»
+attribute [provision "35_3_35/1", term "遅滞なく、廃止の旨を経済産業大臣に届け出た" paraphrase "第二十六条第一項" en "has notified the discontinuation without delay"] «割賦販売法».«第三十五条の三の三十五».«営業の廃止の届出».«廃止の届出が遅滞なくされた»
 
 /-- 第三十五条の三の三十五第一項: 準用される第二十六条の事実を、登録個別信用購入あつせん業者の事実から組み立てる
 （許可割賦販売業者は登録個別信用購入あつせん業者と、前払式割賦販売の営業は個別信用購入あつせんの営業と読む。
@@ -111,6 +114,9 @@ structure «消除の通知» where
   /-- 通知が遅滞なく行われたか（判断を要する。）。 -/
   «消除の通知が遅滞なく行われた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_33/2", term "登録を消除した旨を通知した日" paraphrase "前条第五項の規定" en "date of notice of the deletion"] «割賦販売法».«第三十五条の三の三十三».«消除の通知».«消除の旨を通知した日»
+attribute [provision "35_3_33/2", term "通知に消除の理由を示した" paraphrase "前条第五項の規定" en "the reasons for the deletion have been stated in the notice"] «割賦販売法».«第三十五条の三の三十三».«消除の通知».«消除の通知に理由を示した»
+attribute [provision "35_3_33/2", term "遅滞なく、消除の旨を通知した" paraphrase "前条第五項の規定" en "the notice of deletion was given without delay"] «割賦販売法».«第三十五条の三の三十三».«消除の通知».«消除の通知が遅滞なく行われた»
 
 /-- 第三十五条の三の三十三の判断に必要な、一の登録個別信用購入あつせん業者の登録に関する事実。 -/
 @[provision "35_3_33/1"]
@@ -129,6 +135,8 @@ structure «事実» where
   /-- 第二項: 前項第一号又は第三号の規定により消除したときの通知。 -/
   «消除の通知» : «消除の通知»
   deriving Repr, DecidableEq
+attribute [provision "35_3_33/1/3", term "個別信用購入あつせんの営業を廃止したことが判明した" en "it has become known that the intermediary has discontinued its individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十三».«事実».«営業を廃止したことが判明した»
+attribute [provision "35_3_33/1", term "個別信用購入あつせん業者登録簿につき、その登録個別信用購入あつせん業者に関する登録を消除した" paraphrase "その登録個別信用購入あつせん業者に関する登録を消除し" en "the Minister has deleted the registration of the intermediary from the register"] «割賦販売法».«第三十五条の三の三十三».«事実».«個別信用購入あつせん業者登録簿の登録を消除した»
 
 /-- その登録個別信用購入あつせん業者とその登録（原因が生じた時のもの）。 -/
 @[provision "35_3_33/1"]
@@ -174,8 +182,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第一項各号�
 
 /-- 第一項: 経済産業大臣は、次の各号のいずれかに該当するときは、個別信用購入あつせん業者登録簿につき、その登録
 個別信用購入あつせん業者に関する登録を消除しなければならない（期限の定めはない。）。 -/
-@[provision "35_3_33/1", term "登録の消除（個別信用購入あつせん業者）"
-    en "deletion of registration (individual credit purchase intermediary)"]
+@[provision "35_3_33/1", term "登録の消除" context "個別信用購入あつせん業者" paraphrase "その登録個別信用購入あつせん業者に関する登録を消除しなければならない" en "deletion of registration"]
 def «第一項の義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «第一項各号のいずれかに該当する» «基準日» x then some .continuing else none
 
@@ -204,8 +211,7 @@ instance («基準日» : Date) (x : «事実») :
 /-- 第二項: 前条第五項の規定の準用。経済産業大臣は、前項第一号又は第三号の規定により登録を消除したときは、遅滞
 なく、その理由を示して、その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない。 -/
 @[provision "35_3_33/2", applies "35_3_32/5",
-  term "登録の消除の通知（個別信用購入あつせん業者）"
-    en "notice of deletion of registration (individual credit purchase intermediary)"]
+  term "登録の消除の通知" context "個別信用購入あつせん業者" paraphrase "前項第一号又は第三号の規定により登録を消除した場合に準用する" en "notice of deletion of registration"]
 def «第二項の通知義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «第一項第一号又は第三号の規定により登録を消除した» «基準日» x then some .withoutDelay else none
 

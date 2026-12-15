@@ -41,6 +41,7 @@ structure «第五十二条の六十の十三の預託の事実» where
   （委任事項）。 -/
   «第五十二条の六十の十三_預託を受ける者が政令で定める密接な関係を有する者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_13/1", term "顧客の金銭その他の財産である" paraphrase "顧客の金銭その他の財産" en "is money or other property of a customer"] «銀行法».«第五十二条の六十の十三の預託の事実».«第五十二条の六十の十三_顧客の金銭その他の財産である»
 
 /-! ## 第一項本文 -/
 
@@ -114,8 +115,7 @@ instance (x : «第五十二条の六十の十三の預託の事実») :
 その他の財産の預託を受け、又は当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に顧客の金銭その他の
 財産を預託させてはならない。ただし、顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合は、この限りで
 ない。電子決済等取扱業者がこれをすれば本項に違反する。 -/
-@[provision "52_60_13/1", term "電子決済等取扱業者の金銭等の預託の禁止"
-    en "prohibition on deposit of money, etc. by an electronic payment handling service provider"]
+@[provision "52_60_13/1", term "電子決済等取扱業者の金銭等の預託の禁止" paraphrase "顧客から金銭その他の財産の預託を受け" en "prohibition on deposit of money, etc. by an electronic payment handling service provider"]
 def «第五十二条の六十の十三第一項違反» (x : «第五十二条の六十の十三の預託の事実») : Prop :=
   «第五十二条の六十の十三_電子決済等取扱業者がその営む電子決済等取扱業に関して» x ∧
   («第五十二条の六十の十三_顧客から金銭その他の財産の預託を受ける» x ∨

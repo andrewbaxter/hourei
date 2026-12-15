@@ -43,8 +43,7 @@ inductive «第六十三条の二の四の違反行為» where
 
 /-- 第五十二条の六十の三十一又は第五十二条の六十一の二十五の規定に違反した（違反行為 a が、その構成子の示す項に
 違反する。）。 -/
-@[provision "63_2_4/1", term "認定協会の役員等の秘密保持義務等違反"
-    en "violation of the confidentiality and use restrictions on officers, etc. of a certified association"]
+@[provision "63_2_4/1", term "第五十二条の六十の三十一又は第五十二条の六十一の二十五の規定に違反した" en "has violated Article 52-60-31 or Article 52-61-25"]
 def «第六十三条の二の四の違反があつた» (a : «第六十三条の二の四の違反行為») : Prop :=
   match a with
   | .«第六十三条の二の四_第五十二条の六十の三十一第一項» x => «第五十二条の六十の三十一第一項違反» x

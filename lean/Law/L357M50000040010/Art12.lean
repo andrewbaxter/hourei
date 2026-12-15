@@ -38,6 +38,8 @@ structure «第十二条_預金の事実» where
   /-- 譲渡禁止の特約があるか。 -/
   «第十二条_譲渡禁止の特約がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12/1/1", term "払戻しについて期限の定めがある" en "has a fixed term for repayment"] «銀行法施行規則».«第十二条_預金の事実».«第十二条_払戻しについて期限の定めがある»
+attribute [provision "12/1/1", term "譲渡禁止の特約がある" paraphrase "譲渡禁止の特約のない" en "is subject to a special agreement prohibiting assignment"] «銀行法施行規則».«第十二条_預金の事実».«第十二条_譲渡禁止の特約がある»
 
 /-- 第四号の二: 抵当証券に当たり得る証券に関する事実（抵当証券法、未符号化）。 -/
 @[provision "12/1/4_2"]
@@ -64,6 +66,8 @@ structure «第十二条_外国の法人の発行する証券の事実» where
   表示するものであるか。 -/
   «第十二条_貸付債権を信託する信託の受益権又はこれに類する権利を表示する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12/1/6", term "外国の法人の発行する" en "is issued by a foreign corporation"] «銀行法施行規則».«第十二条_外国の法人の発行する証券の事実».«第十二条_外国の法人の発行する»
+attribute [provision "12/1/6", term "銀行業を営む者その他の金銭の貸付けを業として行う者の貸付債権を信託する信託の受益権又はこれに類する権利を表示する" en "represents a beneficial interest in a trust of loan claims of a bank or other person engaged in the business of lending money, or a similar right"] «銀行法施行規則».«第十二条_外国の法人の発行する証券の事実».«第十二条_貸付債権を信託する信託の受益権又はこれに類する権利を表示する»
 
 /-- 第七号: 証券又は証書が表示する権利に係る取引。 -/
 @[provision "12/1/7"]
@@ -226,8 +230,7 @@ instance (s : «第十二条の証書の種類») : Decidable («第十二条第
 
 /-- 第一項: 法第十条第二項第五号に規定する内閣府令で定める証書をもつて表示されるものは、次に掲げるもの（第一号〜
 第七号）とする。 -/
-@[provision "12/1", term "法第十条第二項第五号の内閣府令で定める証書"
-    en "certificates specified under Article 10(2)(v) of the Act", defines «銀行法».«第五号に規定する証書をもつて表示される金銭債権»]
+@[provision "12/1", term "法第十条第二項第五号に規定する内閣府令で定める証書" en "certificates specified under Article 10(2)(v) of the Act", defines «銀行法».«第五号に規定する証書をもつて表示される金銭債権»]
 def «第十二条_内閣府令で定める証書» (s : «第十二条の証書の種類») : Prop :=
   «第十二条第一号_譲渡性預金の預金証書» s ∨ «第十二条第二号_コマーシャル・ペーパー» s ∨
   «第十二条第三号_住宅抵当証書» s ∨ «第十二条第四号_貸付債権信託の受益権証書» s ∨

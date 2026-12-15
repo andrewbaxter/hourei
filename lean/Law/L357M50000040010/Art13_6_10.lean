@@ -84,7 +84,7 @@ structure «第十三条の六の十_業務» where
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済手段（暗号等資産に該当するものを除く。次条第一項において同じ。）。 -/
-@[provision "13_6_10/1", term "電子決済手段（暗号等資産に該当するものを除く。）"
+@[provision "13_6_10/1", term "電子決済手段" context "暗号等資産に該当するものを除く。"
     en "electronic payment instruments (excluding crypto-assets, etc.)"]
 def «第十三条の六の十_電子決済手段» (a : «第十三条の六の十_取得等の対象») : Prop :=
   unless' («資金決済に関する法律第二条第五項の電子決済手段» a.«第十三条の六の十_電子決済手段の事実»)
@@ -115,8 +115,7 @@ instance (u : «第十三条の六の十_業務») :
 /-- 第一項: 銀行は、その営む業務のうち、電子決済手段（暗号等資産に該当するものを除く。）を取得し、又は保有する
 こととなる業務について、当該業務の内容及び方法に応じ、当該業務に係る電子情報処理組織の管理を十分に行うための措置を
 講じなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "13_6_10/1", term "電子決済手段の取得等に係る電子情報処理組織の管理措置"
-    en "management measures for systems for acquiring electronic payment instruments"]
+@[provision "13_6_10/1", term "当該業務に係る電子情報処理組織の管理を十分に行うための措置を講じなければならない" context "電子決済手段" en "management measures for systems for acquiring electronic payment instruments"]
 def «第十三条の六の十第一項の措置義務» (u : «第十三条の六の十_業務») : Option Deadline :=
   if «銀行» u.«第十三条の六の十_業務を営む者» ∧ «第十三条の六の十第一項の業務» u then some .continuing else none
 
@@ -162,8 +161,7 @@ instance (u : «第十三条の六の十_業務») : Decidable («第十三条�
 /-- 第二項: 銀行は、その営む業務のうち、暗号等資産を取得し、又は保有することとなる業務及び暗号等資産に係る投資助言
 業務について、これらの業務の内容及び方法に応じ、当該業務に係る電子情報処理組織の管理を十分に行うための措置を講じな
 ければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "13_6_10/2", term "暗号等資産の取得等に係る電子情報処理組織の管理措置"
-    en "management measures for systems for acquiring crypto-assets"]
+@[provision "13_6_10/2", term "当該業務に係る電子情報処理組織の管理を十分に行うための措置を講じなければならない" context "暗号等資産" en "management measures for systems for acquiring crypto-assets"]
 def «第十三条の六の十第二項の措置義務» (u : «第十三条の六の十_業務») : Option Deadline :=
   if «銀行» u.«第十三条の六の十_業務を営む者» ∧ «第十三条の六の十第二項の業務» u then some .continuing else none
 

@@ -48,7 +48,7 @@ inductive «申立人の別» where
   deriving Repr, DecidableEq
 
 /-- 第三項: 紛争解決委員として選任される者（選任された者）に関する事実。 -/
-@[provision "52_73/3"]
+@[provision "52_73/3", party]
 structure «紛争解決委員として選任される者» where
   /-- 第三項柱書: 人格が高潔で識見の高い者であるか（不確定概念）。 -/
   «人格が高潔で識見の高い» : Bool
@@ -73,15 +73,22 @@ structure «紛争解決委員として選任される者» where
   /-- 第三項第五号: 前各号に掲げる者に準ずる者として内閣府令で定める者に該当するか（委任事項）。 -/
   «前各号に掲げる者に準ずる者として内閣府令で定める者» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_73/3", term "第一項の申立てに係る当事者と利害関係を有する" en "has an interest in a party to the petition"] «銀行法».«紛争解決委員として選任される者».«当事者と利害関係を有する»
+attribute [provision "52_73/3/1", term "弁護士であつてその職務に従事した期間" en "number of months engaged in practice as an attorney"] «銀行法».«紛争解決委員として選任される者».«弁護士の職務に従事した期間の月数»
+attribute [provision "52_73/3/2", term "銀行業務に従事した期間" paraphrase "銀行業務、紛争解決等業務の種別が電子決済等取扱業務である場合にあつては電子決済等取扱業務に従事した期間" en "number of months engaged in banking business"] «銀行法».«紛争解決委員として選任される者».«銀行業務に従事した期間の月数»
+attribute [provision "52_73/3/2", term "電子決済等取扱業務に従事した期間" en "number of months engaged in electronic payment handling services"] «銀行法».«紛争解決委員として選任される者».«電子決済等取扱業務に従事した期間の月数»
+attribute [provision "52_73/3/4", term "簡裁訴訟代理等関係業務に従事した期間" en "number of months engaged in summary court litigation representation services"] «銀行法».«紛争解決委員として選任される者».«簡裁訴訟代理等関係業務に従事した期間の月数»
 
 /-- 第七項ただし書: 紛争解決手続を傍聴した者に関する事実。 -/
-@[provision "52_73/7"]
+@[provision "52_73/7", party]
 structure «傍聴した者» where
   /-- 当事者の同意を得たか。 -/
   «当事者の同意を得た» : Bool
   /-- 紛争解決委員が相当と認めた者であるか（不確定概念）。 -/
   «紛争解決委員が相当と認めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_73/7", term "当事者の同意を得た" paraphrase "当事者の同意を得て" en "was admitted with the consent of the parties"] «銀行法».«傍聴した者».«当事者の同意を得た»
+attribute [provision "52_73/7", term "相当と認める" en "is found appropriate by the commissioner"] «銀行法».«傍聴した者».«紛争解決委員が相当と認めた»
 
 /-- 第八項: 説明の際の書面の交付又は電磁的記録の提供の別。 -/
 @[provision "52_73/8"]
@@ -111,6 +118,10 @@ structure «開始前の説明» where
   /-- 第三号: その他内閣府令で定める事項を記載・記録し説明したか（委任事項）。 -/
   «その他内閣府令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_73/8", term "説明をした日" paraphrase "説明をしなければならない" en "date of the explanation"] «銀行法».«開始前の説明».«説明の日»
+attribute [provision "52_73/8", term "説明の方法" paraphrase "これを記載した書面を交付し、又はこれを記録した電磁的記録を提供して" en "means of the explanation"] «銀行法».«開始前の説明».«方法»
+attribute [provision "52_73/8/1", term "当該顧客が支払う料金に関する事項について説明した" paraphrase "当該顧客が支払う料金に関する事項" en "has explained matters concerning the fees payable by the customer"] «銀行法».«開始前の説明».«料金に関する事項»
+attribute [provision "52_73/8/2", term "標準的な手続の進行について説明した" paraphrase "紛争解決手続の開始から終了に至るまでの標準的な手続の進行" en "has explained the standard course of the procedure from commencement to termination"] «銀行法».«開始前の説明».«標準的な手続の進行»
 
 /-- 第九項: 手続実施記録に関する事実。 -/
 @[provision "52_73/9"]
@@ -135,6 +146,13 @@ structure «手続実施記録» where
   ものの記載があるか（委任事項）。 -/
   «内閣府令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_73/9", term "手続実施記録を作成した" paraphrase "手続実施記録を作成し" en "has been prepared"] «銀行法».«手続実施記録».«作成した»
+attribute [provision "52_73/9", term "保存している" paraphrase "保存しなければならない" en "is being kept"] «銀行法».«手続実施記録».«保存している»
+attribute [provision "52_73/9/1", term "銀行業務等関連紛争の当事者が紛争解決手続の申立てをした年月日" en "recorded date on which the party filed the petition for dispute resolution"] «銀行法».«手続実施記録».«記載された申立ての年月日»
+attribute [provision "52_73/9/2", term "銀行業務等関連紛争の当事者及びその代理人の氏名、商号又は名称を記載した" paraphrase "銀行業務等関連紛争の当事者及びその代理人の氏名、商号又は名称" en "states the names or trade names of the parties and their agents"] «銀行法».«手続実施記録».«当事者及びその代理人の氏名商号又は名称»
+attribute [provision "52_73/9/3", term "紛争解決委員の氏名を記載した" paraphrase "紛争解決委員の氏名" en "states the names of the dispute resolution commissioners"] «銀行法».«手続実施記録».«紛争解決委員の氏名»
+attribute [provision "52_73/9/4", term "紛争解決手続の実施の経緯を記載した" paraphrase "紛争解決手続の実施の経緯" en "states the course of the dispute resolution procedure"] «銀行法».«手続実施記録».«紛争解決手続の実施の経緯»
+attribute [provision "52_73/9/5", term "紛争解決手続の結果を記載した" paraphrase "紛争解決手続の結果（紛争解決手続の終了の理由及びその年月日を含む。）" en "states the result of the procedure, including the reason for and date of its termination"] «銀行法».«手続実施記録».«紛争解決手続の結果»
 
 /-- 一の紛争解決手続の申立てとその後の手続に関する事実。 -/
 @[provision "52_73/1"]
@@ -181,6 +199,14 @@ structure «紛争解決手続の申立て» where
   /-- 第九項: 手続実施記録。 -/
   «手続実施記録» : «手続実施記録»
   deriving Repr, DecidableEq
+attribute [provision "52_73/1", term "申立てを受けた指定紛争解決機関" paraphrase "当該加入銀行業関係業者が手続実施基本契約を締結した指定紛争解決機関" en "designated dispute resolution organization receiving the petition"] «銀行法».«紛争解決手続の申立て».«申立先»
+attribute [provision "52_73/1", term "紛争の当事者である業者" paraphrase "加入銀行業関係業者に係る銀行業務等関連紛争" en "operator that is a party to the dispute"] «銀行法».«紛争解決手続の申立て».«当事者である業者の番号»
+attribute [provision "52_73/5", term "第一項の申立てをした者" en "person who filed the petition"] «銀行法».«紛争解決手続の申立て».«申立人»
+attribute [provision "52_73/9/1", term "申立てをした日" paraphrase "紛争解決手続の申立てをした年月日" en "date of filing the petition"] «銀行法».«紛争解決手続の申立て».«申立ての日»
+attribute [provision "52_73/5", term "通知をした日" paraphrase "その旨を理由を付して通知する" en "date of the notice"] «銀行法».«紛争解決手続の申立て».«通知の日»
+attribute [provision "52_73/5", term "理由を付して通知した" paraphrase "その旨を理由を付して通知する" en "was notified with reasons"] «銀行法».«紛争解決手続の申立て».«通知に理由を付した»
+attribute [provision "52_73/7", term "紛争解決手続を公開した" paraphrase "紛争解決手続は、公開しない" en "had its dispute resolution procedure opened to the public"] «銀行法».«紛争解決手続の申立て».«公開した»
+attribute [provision "52_73/8", term "紛争解決手続の開始の日" paraphrase "紛争解決手続の開始に先立ち" en "date of commencement of the dispute resolution procedure"] «銀行法».«紛争解決手続の申立て».«紛争解決手続の開始の日»
 
 /-! ## 参照される未符号化の規定 -/
 
@@ -268,7 +294,7 @@ instance (x : «紛争解決手続の申立て») : Decidable («紛争解決手
 
 /-- 第二項: 指定紛争解決機関は、前項の申立てを受けたときは、紛争解決委員を選任するものとする。
 期限の定めはない。 -/
-@[provision "52_73/2", term "紛争解決委員の選任" en "appointment of dispute resolution commissioners"]
+@[provision "52_73/2", term "紛争解決委員の選任" paraphrase "紛争解決委員を選任するものとする" en "appointment of dispute resolution commissioners"]
 def «紛争解決委員の選任義務» (x : «紛争解決手続の申立て») : Option Deadline :=
   if «紛争解決手続の申立てをすることができる» x then some .continuing else none
 
@@ -456,7 +482,7 @@ instance (x : «紛争解決手続の申立て») : Decidable («受託紛争解
 
 /-- 第四項ただし書後段: 指定紛争解決機関は、受託紛争解決機関に紛争解決手続の業務を委託する
 ものとする。 -/
-@[provision "52_73/4", term "受託紛争解決機関への委託" en "entrustment to an entrusted dispute resolution organization"]
+@[provision "52_73/4", term "受託紛争解決機関への委託" paraphrase "受託紛争解決機関に紛争解決手続の業務を委託するものとする" en "entrustment to an entrusted dispute resolution organization"]
 def «受託紛争解決機関に委託する義務» (x : «紛争解決手続の申立て») : Option Deadline :=
   if «受託紛争解決機関に委託する場合» x then some .continuing else none
 
@@ -481,7 +507,7 @@ def «紛争解決手続に付する義務» (x : «紛争解決手続の申立�
 /-- 第五項: 前項ただし書の規定により紛争解決委員が紛争解決手続を実施しないこととしたとき、又は
 受託紛争解決機関に業務を委託することとしたときは、指定紛争解決機関は、第一項の申立てをした者に
 対し、その旨を理由を付して通知するものとする。 -/
-@[provision "52_73/5", term "不実施等の通知" en "notice of non-implementation or entrustment"]
+@[provision "52_73/5", term "不実施等の通知" paraphrase "その旨を理由を付して通知するものとする" en "notice of non-implementation or entrustment"]
 def «不実施等の通知義務» (x : «紛争解決手続の申立て») : Option Deadline :=
   if «紛争解決手続を実施しない場合» x ∨ «受託紛争解決機関に委託する場合» x then some .continuing
   else none
@@ -557,7 +583,7 @@ instance (h : «傍聴した者») : Decidable («傍聴を許すことができ
 /-- 第七項: 紛争解決手続は、公開しない。ただし、紛争解決委員は、当事者の同意を得て、相当と認める
 者の傍聴を許すことができる。紛争解決委員による紛争解決手続について、公開せず、傍聴した者が
 いずれもただし書により許された者である。 -/
-@[provision "52_73/7", term "紛争解決手続の非公開" en "closed dispute resolution procedure"]
+@[provision "52_73/7", term "紛争解決手続の非公開" paraphrase "紛争解決手続は、公開しない" en "closed dispute resolution procedure"]
 def «非公開の原則に適合する» (x : «紛争解決手続の申立て») : Prop :=
   «紛争解決委員による紛争解決手続に付する場合» x →
     x.«公開した» = false ∧ ∀ h ∈ x.«傍聴した者», «傍聴を許すことができる» h
@@ -568,8 +594,7 @@ instance (x : «紛争解決手続の申立て») : Decidable («非公開の原
 /-! ## 第八項 開始前の説明 -/
 
 /-- 第八項第三号: その他内閣府令で定める事項（委任事項）。 -/
-@[provision "52_73/8/3", term "説明すべきその他内閣府令で定める事項"
-    en "other matters to be explained specified by Cabinet Office Order" status "delegated"]
+@[provision "52_73/8/3", term "その他内閣府令で定める事項" context "第五十二条の七十三第八項第三号" en "other matters to be explained specified by Cabinet Office Order" status "delegated"]
 def «第八項第三号の事項を説明した» (e : «開始前の説明») : Prop :=
   e.«その他内閣府令で定める事項»
 
@@ -577,8 +602,7 @@ instance (e : «開始前の説明») : Decidable («第八項第三号の事項
   unfold «第八項第三号の事項を説明した»; infer_instance
 
 /-- 第八項柱書: 内閣府令で定めるところにより説明した（委任事項）。 -/
-@[provision "52_73/8", term "内閣府令で定める説明の方法"
-    en "manner of explanation specified by Cabinet Office Order" status "delegated"]
+@[provision "52_73/8", term "内閣府令で定めるところ" context "第五十二条の七十三第八項" en "manner of explanation specified by Cabinet Office Order" status "delegated"]
 def «内閣府令で定めるところにより説明した» (e : «開始前の説明») : Prop :=
   e.«内閣府令で定めるところにより説明した»
 
@@ -604,7 +628,7 @@ instance (e : «開始前の説明») : Decidable («第八項第二号の事項
 顧客に対し、内閣府令で定めるところにより、次に掲げる事項について、これを記載した書面を交付し、
 又はこれを記録した電磁的記録を提供して説明をしなければならない。紛争解決手続を開始する場合に、
 開始の日までに（あらかじめ）行う。 -/
-@[provision "52_73/8", term "紛争解決手続の開始前の説明" en "explanation before commencement"]
+@[provision "52_73/8", term "紛争解決手続の開始前の説明" paraphrase "紛争解決手続の開始に先立ち" en "explanation before commencement"]
 def «開始前の説明義務» (x : «紛争解決手続の申立て») : Option Deadline :=
   if «紛争解決委員による紛争解決手続に付する場合» x ∧ «加入銀行業関係業者» x then
     x.«紛争解決手続の開始の日».map fun d => .inAdvanceOf d
@@ -666,17 +690,14 @@ instance (r : «手続実施記録») : Decidable («第九項第五号の記載
 
 /-- 第九項第六号: 前各号に掲げるもののほか、実施した紛争解決手続の内容を明らかにするために必要な
 事項であつて内閣府令で定めるもの（委任事項）が記載されている。 -/
-@[provision "52_73/9/6", term "手続実施記録に記載すべき内閣府令で定める事項"
-    en "matters for the procedure record specified by Cabinet Office Order" status "delegated"]
+@[provision "52_73/9/6", term "実施した紛争解決手続の内容を明らかにするために必要な事項であつて内閣府令で定めるもの" en "matters for the procedure record specified by Cabinet Office Order" status "delegated"]
 def «第九項第六号の記載» (r : «手続実施記録») : Prop := r.«内閣府令で定める事項»
 
 instance (r : «手続実施記録») : Decidable («第九項第六号の記載» r) := by
   unfold «第九項第六号の記載»; infer_instance
 
 /-- 第九項柱書: 内閣府令で定めるところにより作成し、保存している（委任事項）。 -/
-@[provision "52_73/9", term "内閣府令で定める手続実施記録の作成及び保存の方法"
-    en "manner of preparing and keeping the procedure record specified by Cabinet Office Order"
-    status "delegated"]
+@[provision "52_73/9", term "内閣府令で定めるところ" context "第五十二条の七十三第九項" en "manner of preparing and keeping the procedure record specified by Cabinet Office Order" status "delegated"]
 def «内閣府令で定めるところにより作成し保存している» (r : «手続実施記録») : Prop :=
   r.«内閣府令で定めるところにより作成し保存した»
 

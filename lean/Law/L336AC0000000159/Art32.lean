@@ -70,7 +70,7 @@ inductive «法人における地位» where
   deriving Repr, DecidableEq
 
 /-- 第一項第四号括弧書: 法人の役員に当たるかが問われる一人の者に関する事実。 -/
-@[provision "32/1/4"]
+@[provision "32/1/4", party, aspect «人»]
 structure «法人の役員等» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -81,6 +81,7 @@ structure «法人の役員等» where
   定めるものに該当するか（委任事項。地位がそのいずれでもない者についてだけ問う。）。 -/
   «経済産業省令で定める支配力を有する者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "32/1/4", term "法人における地位" paraphrase "業務を執行する社員、取締役若しくは執行役又はこれらに準ずる者" en "position in the juridical person"] «割賦販売法».«法人の役員等».«地位»
 
 /-- 第一項第四号括弧書: 法人に対し、業務を執行する社員、取締役若しくは執行役又はこれらに準ずる者と
 同等以上の支配力を有するものと認められる者として経済産業省令で定めるもの（委任事項。省令が符号化
@@ -115,6 +116,7 @@ structure «役員等の記載» where
   /-- 申請書にその氏名を記載したか。 -/
   «申請書に氏名を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "32/1", term "申請書にその氏名を記載した" paraphrase "次の事項を記載した申請書" en "has stated the name in the application"] «割賦販売法».«役員等の記載».«申請書に氏名を記載した»
 
 /-- 登録の申請書の記載事項のうち、第三十二条第一項と第三十五条の二の九第一項に共通するもの。 -/
 @[provision "32/1"]
@@ -129,6 +131,9 @@ structure «登録申請書の記載事項» where
   /-- 第一項第四号: 申請者の役員等（役員に当たるかが問われる者）とその氏名の記載。 -/
   «役員等の記載» : List «役員等の記載»
   deriving Repr, DecidableEq
+attribute [provision "32/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «割賦販売法».«登録申請書の記載事項».«名称を記載した»
+attribute [provision "32/1/2", term "本店その他の営業所の名称及び所在地を記載した" paraphrase "本店その他の営業所" en "has stated the names and locations of the head office and other business offices"] «割賦販売法».«登録申請書の記載事項».«本店その他の営業所の名称及び所在地を記載した»
+attribute [provision "32/1/2", term "国内における主たる営業所の名称及び所在地を記載した" paraphrase "国内における主たる営業所その他の営業所" en "has stated the name and location of the principal business office in Japan"] «割賦販売法».«登録申請書の記載事項».«国内における主たる営業所の名称及び所在地を記載した»
 
 /-- 第二項・第三項: 定款の添付の方法。 -/
 @[provision "32/2"]
@@ -160,6 +165,8 @@ structure «登録申請書の添付書類» where
   /-- 第二項: その他経済産業省令で定める書類を添付したか（委任事項）。 -/
   «経済産業省令で定める書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "32/3", term "定款の添付の方法" paraphrase "書面に代えて電磁的記録" en "manner of attaching the articles of incorporation"] «割賦販売法».«登録申請書の添付書類».«定款の添付»
+attribute [provision "32/2", term "登記事項証明書を添付した" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "has attached a certificate of registered matters"] «割賦販売法».«登録申請書の添付書類».«登記事項証明書を添付した»
 
 /-- 経済産業大臣に対する登録の申請（包括信用購入あつせん業者・登録少額包括信用購入あつせん業者に
 共通する事実）。 -/
@@ -174,6 +181,7 @@ structure «登録の申請» where
   /-- 申請書の添付書類。 -/
   «添付書類» : «登録申請書の添付書類»
   deriving Repr, DecidableEq
+attribute [provision "32/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出しなければならない" en "has submitted the application to the Minister of Economy, Trade and Industry"] «割賦販売法».«登録の申請».«申請書を経済産業大臣に提出した»
 
 /-- 第三十一条の登録（包括信用購入あつせん業者の登録）の申請に関する事実。 -/
 @[provision "32"]
@@ -185,10 +193,10 @@ structure «第三十一条の登録の申請» where
   /-- 第一項第三号: 資本金又は出資の額を記載したか。 -/
   «資本金又は出資の額を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "32/1/3", term "資本金又は出資の額を記載した" paraphrase "資本金又は出資の額" en "has stated the amount of stated capital or contributions"] «割賦販売法».«第三十一条の登録の申請».«資本金又は出資の額を記載した»
 
 /-- 第一項: 前条（第三十一条）の登録を受けようとする者である。 -/
-@[provision "32/1", term "第三十一条の登録を受けようとする者"
-    en "person seeking registration under Article 31"]
+@[provision "32/1", term "前条の登録を受けようとする者" context "第三十一条" en "person seeking registration under Article 31"]
 def «第三十一条の登録を受けようとする者» (x : «第三十一条の登録の申請») : Prop :=
   x.«第三十一条の登録を受けようとする» = true
 
@@ -246,8 +254,7 @@ instance (x : «第三十一条の登録の申請») : Decidable («第三十二
 
 /-- 第一項: 前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない。期限の定めはなく、登録を受けようとする間継続する。 -/
-@[provision "32/1", term "包括信用購入あつせん業者の登録の申請書の提出"
-    en "submission of the application for registration as a comprehensive credit purchase intermediary"]
+@[provision "32/1", term "包括信用購入あつせん業者の登録の申請書の提出" paraphrase "次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "submission of the application for registration as a comprehensive credit purchase intermediary"]
 def «第三十二条第一項_申請書提出義務» (x : «第三十一条の登録の申請») : Option Deadline :=
   if «第三十一条の登録を受けようとする者» x then some .continuing else none
 
@@ -263,7 +270,7 @@ instance (x : «第三十一条の登録の申請») : Decidable («第三十二
 /-! ## 第二項・第三項 添付書類 -/
 
 /-- 第二項: その他経済産業省令で定める書類を添付した（委任事項。省令が符号化されるまでは入力）。 -/
-@[provision "32/2", term "経済産業省令で定める書類（登録の申請書の添付書類）"
+@[provision "32/2", term "経済産業省令で定める書類" context "登録の申請書の添付書類"
     en "documents specified by METI Order (attachments to the application for registration)"
     status "delegated"]
 def «第三十二条第二項_経済産業省令で定める書類» (t : «登録申請書の添付書類») : Prop :=
@@ -274,7 +281,7 @@ instance (t : «登録申請書の添付書類») : Decidable («第三十二条
 
 /-- 第二項ただし書: 登記事項証明書の添付を省略することができる場合として経済産業省令で定める場合
 （委任事項。省令が符号化されるまでは入力）。 -/
-@[provision "32/2", term "経済産業省令で定める場合（登記事項証明書の添付の省略）"
+@[provision "32/2", term "経済産業省令で定める場合" context "登記事項証明書の添付の省略"
     en "cases specified by METI Order (omission of the certificate of registered matters)"
     status "delegated"]
 def «第三十二条第二項ただし書_経済産業省令で定める場合» (t : «登録申請書の添付書類») : Prop :=
@@ -296,7 +303,7 @@ instance (t : «登録申請書の添付書類») :
 
 /-- 第三項括弧書: 書面に代えて添付する電磁的記録として経済産業省令で定めるもの（委任事項。省令が
 符号化されるまでは入力）。 -/
-@[provision "32/3", term "経済産業省令で定めるもの（定款の電磁的記録）"
+@[provision "32/3", term "経済産業省令で定めるもの" context "定款の電磁的記録"
     en "electromagnetic records specified by METI Order (articles of incorporation)"
     status "delegated"]
 def «第三十二条第三項_経済産業省令で定める電磁的記録» (t : «登録申請書の添付書類») : Prop :=
@@ -343,8 +350,7 @@ instance (t : «登録申請書の添付書類») : Decidable («第三十二条
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければ
 ならない。義務者は申請書を提出する者（第三十一条の登録を受けようとする者）。期限の定めはなく、
 申請書の提出に伴い継続する。 -/
-@[provision "32/2", term "包括信用購入あつせん業者の登録の申請書の添付書類"
-    en "documents attached to the application for registration as a comprehensive credit purchase intermediary"]
+@[provision "32/2", term "包括信用購入あつせん業者の登録の申請書の添付書類" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類" en "documents attached to the application for registration as a comprehensive credit purchase intermediary"]
 def «第三十二条第二項_添付義務» (x : «第三十一条の登録の申請») : Option Deadline :=
   if «第三十一条の登録を受けようとする者» x then some .continuing else none
 

@@ -74,6 +74,8 @@ structure «第三十四条の三の議決権の保有» where
   /-- 保有する議決権に係る株式の別。 -/
   «第三十四条の三_議決権に係る株式の別» : «第三十四条の三_議決権に係る株式の別»
   deriving Repr, DecidableEq
+attribute [provision "34_3/1", term "保有者の別" paraphrase "次の各号に掲げる者" en "category of the holder"] «銀行法施行規則».«第三十四条の三の議決権の保有».«第三十四条の三_保有者の別»
+attribute [provision "34_3/1", term "議決権に係る株式の別" paraphrase "当該各号に定める議決権" en "category of shares to which the voting rights relate"] «銀行法施行規則».«第三十四条の三の議決権の保有».«第三十四条の三_議決権に係る株式の別»
 
 /-! ## 他の法律の規定（未符号化） -/
 

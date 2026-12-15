@@ -46,6 +46,8 @@ structure «勧告の事実» where
   （判断を要する。）。 -/
   «健全な発達に著しい支障が生じ又は生ずるおそれがあると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/1", term "告示した割合より著しく低い" en "has a ratio of the first installment payment significantly lower than the publicly notified ratio"] «割賦販売法».«第十条».«勧告の事実».«割合が著しく低い»
+attribute [provision "10/1", term "告示した期間より著しく長い" en "has a payment period significantly longer than the publicly notified period"] «割賦販売法».«第十条».«勧告の事実».«期間が著しく長い»
 
 /-- 第一回の賦払金の額の割賦販売価格に対する割合（割賦販売価格がないときは none）。 -/
 @[provision "10/1"]
@@ -55,8 +57,7 @@ def «第一回の賦払金の割合» (x : «勧告の事実») : Option Rat :=
   | _, _ => none
 
 /-- 告示した割合より著しく低い第一回の賦払金の額の割賦販売価格に対する割合。 -/
-@[provision "10/1", term "告示した割合より著しく低い割合" en "ratio significantly lower than the notified standard"
-  status "open"]
+@[provision "10/1", term "告示した割合より著しく低い第一回の賦払金の額の割賦販売価格に対する割合" en "ratio significantly lower than the notified standard" status "open"]
 def «著しく低い割合» (x : «勧告の事実») : Prop :=
   (∃ r ∈ («第一回の賦払金の割合» x).toList, ∃ s ∈ x.«告示».«告示した第一回の賦払金の割合».toList, r < s) ∧
   x.«割合が著しく低い» = true
@@ -65,8 +66,7 @@ instance (x : «勧告の事実») : Decidable («著しく低い割合» x) := 
   unfold «著しく低い割合»; infer_instance
 
 /-- 告示した期間より著しく長い代金の支払の期間。 -/
-@[provision "10/1", term "告示した期間より著しく長い期間" en "period significantly longer than the notified standard"
-  status "open"]
+@[provision "10/1", term "告示した期間より著しく長い代金の支払の期間" en "period significantly longer than the notified standard" status "open"]
 def «著しく長い期間» (x : «勧告の事実») : Prop :=
   (∃ l ∈ («賦払金» x.«契約の内容»).getLast?.toList, ∃ n ∈ x.«告示».«告示した支払の期間の月数».toList,
     Period.lastDay x.«契約の内容».«割賦販売の契約».«契約».«取引».«契約を締結した日» (.months n) < l.1) ∧
@@ -89,7 +89,7 @@ instance (x : «勧告の事実») : Decidable («著しい支障» x) := by
 指定商品の第二条第一項第一号に規定する割賦販売を行つているため、当該商品の同号に規定する割賦販売の
 健全な発達に著しい支障が生じ、又は生ずるおそれがあると認めるときは、当該割賦販売業者に対し、
 その割合を引き上げ、又はその期間を短縮すべきことを勧告することができる。 -/
-@[provision "10/1", term "割賦販売の条件についての勧告" en "recommendation on installment sale terms"]
+@[provision "10/1", term "割賦販売の条件についての勧告" paraphrase "その割合を引き上げ、又はその期間を短縮すべきことを勧告" en "recommendation on installment sale terms"]
 def «勧告をすることができる» (x : «勧告の事実») : Prop :=
   «割賦販売業者» x.«業» ∧
   «第九条».«標準条件の対象となる割賦販売» x.«契約の内容».«割賦販売の契約».«契約» ∧

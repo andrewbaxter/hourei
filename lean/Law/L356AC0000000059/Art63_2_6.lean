@@ -116,8 +116,7 @@ instance (x : «紛争解決手続の申立て») («虚偽» : Bool) :
 /-! ## 第一項 -/
 
 /-- 第一項: 次の各号のいずれかに該当する（違反行為 a が、その構成子の示す号に該当する。）。 -/
-@[provision "63_2_6/1", term "電子決済等代行業の届出・紛争解決等業務の記録に係る違反"
-    en "violation concerning notification of intermediary services or records of dispute resolution services"]
+@[provision "63_2_6/1", term "電子決済等代行業の届出・紛争解決等業務の記録に係る違反" paraphrase "百万円以下の罰金に処する" en "violation concerning notification of intermediary services or records of dispute resolution services"]
 def «第六十三条の二の六の違反があつた» (a : «第六十三条の二の六の違反行為») : Prop :=
   match a with
   | .«第六十三条の二の六_第一号» x v => «第六十三条の二の六第一号に該当する» x v

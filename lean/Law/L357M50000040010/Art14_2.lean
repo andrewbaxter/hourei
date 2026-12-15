@@ -80,6 +80,11 @@ structure «施行規則第十四条の二_貸出金の控除の事実» where
   /-- 第一号ヘ: 信用保証協会が債務の保証をした貸出金であるかの別。 -/
   «施行規則第十四条の二_信用保証協会の保証» : «施行規則第十四条の二_信用保証協会の保証の別»
   deriving Repr, DecidableEq
+attribute [provision "14_2/1/1/3", term "貸借対照表の貸倒引当金勘定に計上されるものの額のうち当該貸出金に対して計上される額" en "amount of the loan-loss allowance recorded for the loan"] «銀行法施行規則».«施行規則第十四条の二_貸出金の控除の事実».«施行規則第十四条の二_貸出金に対して計上される貸倒引当金の額»
+attribute [provision "14_2/1/1/4", term "貿易保険の保険金請求権を担保とする担保の額" paraphrase "貿易代金貸付保険の保険金請求権を担保とする貸出金の額のうち当該担保の額" en "amount of collateral consisting of trade insurance claims"] «銀行法施行規則».«施行規則第十四条の二_貸出金の控除の事実».«施行規則第十四条の二_貿易保険の保険金請求権を担保とする担保の額»
+attribute [provision "14_2/1/1/4", term "海外事業資金貸付保険の付された貸出金の額のうち当該保険金額" en "insured amount of overseas business fund loan insurance attached to the loan"] «銀行法施行規則».«施行規則第十四条の二_貸出金の控除の事実».«施行規則第十四条の二_貸出金に付された海外事業資金貸付保険の保険金額»
+attribute [provision "14_2/1/1/5", term "輸入代金の決済に係る本邦通貨による貸付金である" paraphrase "決済に係る本邦通貨による貸付金" en "is a yen loan for settling the price of imported goods"] «銀行法施行規則».«施行規則第十四条の二_貸出金の控除の事実».«施行規則第十四条の二_輸入代金決済貸付金»
+attribute [provision "14_2/1/1/6", term "信用保証協会が債務の保証をした貸出金である" paraphrase "信用保証協会が債務の保証をした貸出金" en "is a loan guaranteed by a credit guarantee corporation"] «銀行法施行規則».«施行規則第十四条の二_貸出金の控除の事実».«施行規則第十四条の二_信用保証協会の保証»
 
 /-- 第一項第二号イ〜ニ: 債務の保証の種類（互いに排他的）。 -/
 @[provision "14_2/1/2"]
@@ -106,6 +111,8 @@ structure «施行規則第十四条の二_債務の保証の控除の事実» w
   いなければ零）。 -/
   «施行規則第十四条の二_保証に付された海外事業資金貸付保険の保険金額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "14_2/1/2", term "債務の保証の種類" paraphrase "前条第二項に規定する債務の保証に係る次に掲げる額" en "type of guarantee"] «銀行法施行規則».«施行規則第十四条の二_債務の保証の控除の事実».«施行規則第十四条の二_債務の保証の種類»
+attribute [provision "14_2/1/2/5", term "海外事業資金貸付保険の付されている保証の額のうち当該保険金額" en "insured amount of overseas business fund loan insurance attached to the guarantee"] «銀行法施行規則».«施行規則第十四条の二_債務の保証の控除の事実».«施行規則第十四条の二_保証に付された海外事業資金貸付保険の保険金額»
 
 /-- 第一項第四号: 前条第四項第八号に掲げる社債に係る信用保証協会の債務の保証に関する事実。 -/
 @[provision "14_2/1/4"]
@@ -116,6 +123,8 @@ structure «施行規則第十四条の二_社債の保証の事実» where
   零）。 -/
   «施行規則第十四条の二_社債の保証に付された日本政策金融公庫の保険金相当額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "14_2/1/4", term "社債に係る信用保証協会の債務の保証相当額" en "amount equivalent to the credit guarantee corporation's guarantee of the bonds"] «銀行法施行規則».«施行規則第十四条の二_社債の保証の事実».«施行規則第十四条の二_社債に係る信用保証協会の債務の保証相当額»
+attribute [provision "14_2/1/4", term "株式会社日本政策金融公庫により当該保証に保険の付されているものの額のうち当該保険金相当額" en "amount equivalent to the insurance proceeds where Japan Finance Corporation insures the guarantee"] «銀行法施行規則».«施行規則第十四条の二_社債の保証の事実».«施行規則第十四条の二_社債の保証に付された日本政策金融公庫の保険金相当額»
 
 /-- 第二項: 一の信用の供与等に適用する一の信用リスク削減手法（担保、保険、債務の保証その他の債権を保全するために提供
 された手段）。 -/
@@ -133,6 +142,9 @@ structure «施行規則第十四条の二_信用リスク削減手法の適用�
   への委任）。 -/
   «施行規則第十四条の二_合計を要しないものとして金融庁長官が定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_2/2", term "信用リスク削減手法により保全される額" en "amount secured by the credit risk mitigation technique"] «銀行法施行規則».«施行規則第十四条の二_信用リスク削減手法の適用».«施行規則第十四条の二_信用リスク削減手法により保全される額»
+attribute [provision "14_2/2", term "信用リスク削減手法により債務を負担する者等" en "person bearing the obligation under the credit risk mitigation technique"] «銀行法施行規則».«施行規則第十四条の二_信用リスク削減手法の適用».«施行規則第十四条の二_信用リスク削減手法により債務を負担する者等の番号»
+attribute [provision "14_2/2", term "信用リスク削減手法に係る発行者" en "issuer relating to the credit risk mitigation technique"] «銀行法施行規則».«施行規則第十四条の二_信用リスク削減手法の適用».«施行規則第十四条の二_信用リスク削減手法に係る発行者の番号»
 
 /-- 第一項・第二項: 銀行が行う一の信用の供与等。 -/
 @[provision "14_2/1"]
@@ -168,6 +180,13 @@ structure «施行規則第十四条の二_信用の供与等» where
   /-- 第二項: 当該信用の供与等に適用する信用リスク削減手法。 -/
   «施行規則第十四条の二_信用リスク削減手法» : List «施行規則第十四条の二_信用リスク削減手法の適用»
   deriving Repr, DecidableEq
+attribute [provision "14_2/1", term "同一人" en "same person to whom credit is extended"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_相手方の番号»
+attribute [provision "14_2/2", term "計上され、又は算出される信用の供与等の額" en "amount of credit extension recorded or calculated"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_計上され又は算出される信用の供与等の額»
+attribute [provision "14_2/1", term "債権債務の決済が同日に行われる" en "involves claims and obligations settled on the same day"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_債権債務の決済が同日に行われる»
+attribute [provision "14_2/1/1/1", term "預金等に係る債権を担保とする担保の額" paraphrase "当該銀行に対する預金等に係る債権を担保とする" en "amount of collateral consisting of claims on deposits with the bank"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_預金等に係る債権を担保とする担保の額»
+attribute [provision "14_2/1/1/2", term "国債又は地方債を担保とする担保の額" paraphrase "国債又は地方債を担保とする" en "amount of collateral consisting of national or local government bonds"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_国債又は地方債を担保とする担保の額»
+attribute [provision "14_2/1/3", term "貸借対照表計上額" en "amount recorded on the balance sheet"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_貸借対照表計上額»
+attribute [provision "14_2/1/3", term "帳簿価額" en "book value"] «銀行法施行規則».«施行規則第十四条の二_信用の供与等».«施行規則第十四条の二_帳簿価額»
 
 /-- 第一項・第二項: 一の同一人に対する単体信用供与等総額の計算に必要な事実。 -/
 @[provision "14_2/1"]
@@ -184,6 +203,7 @@ structure «施行規則第十四条の二の事実» where
   信用リスク削減手法を適用するか。 -/
   «施行規則第十四条の二_自己資本比率の算出において信用リスク削減手法を適用する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_2/2", term "自己資本比率を算出する場合において信用リスク削減手法を適用する" paraphrase "（以下この項において「信用リスク削減手法」という。）を適用するとき" en "applies credit risk mitigation techniques in calculating its capital adequacy ratio"] «銀行法施行規則».«施行規則第十四条の二の事実».«施行規則第十四条の二_自己資本比率の算出において信用リスク削減手法を適用する»
 
 /-! ## 第一項柱書 -/
 
@@ -203,9 +223,7 @@ instance (x : «施行規則第十四条の二の事実») (c : «施行規則�
   unfold «施行規則第十四条の二_同一人に係る»; infer_instance
 
 /-- 第一項: 金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等（告示への委任）。 -/
-@[provision "14_2/1", term "金融庁長官が別に定めるところにより計上され又は算出される信用の供与等"
-    en "credit extension recorded or calculated as separately specified by the Commissioner of the FSA"
-    status "delegated"]
+@[provision "14_2/1", term "金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等" en "credit extension recorded or calculated as separately specified by the Commissioner of the FSA" status "delegated"]
 def «施行規則第十四条の二_金融庁長官が別に定めるところによる信用の供与等» (c : «施行規則第十四条の二_信用の供与等») :
     Prop :=
   c.«施行規則第十四条の二_金融庁長官が別に定めるところにより計上され又は算出される» = true
@@ -538,9 +556,7 @@ def «施行規則第十四条の二_担保等提供者の番号» (m : «施行
 
 /-- 第二項ただし書: 信用リスク削減手法のうち金融庁長官が定めるもの（保全される額を信用の供与等とみなして合計することを
 要しない。告示への委任）。 -/
-@[provision "14_2/2", term "合計を要しない信用リスク削減手法として金融庁長官が定めるもの"
-    en "credit risk mitigation techniques specified by the Commissioner of the FSA as not requiring aggregation"
-    status "delegated"]
+@[provision "14_2/2", term "信用リスク削減手法のうち金融庁長官が定めるもの" en "credit risk mitigation techniques specified by the Commissioner of the FSA as not requiring aggregation" status "delegated"]
 def «施行規則第十四条の二第二項ただし書の手法» (m : «施行規則第十四条の二_信用リスク削減手法の適用») : Prop :=
   m.«施行規則第十四条の二_合計を要しないものとして金融庁長官が定めるものに該当する» = true
 
@@ -622,16 +638,16 @@ structure «施行規則第十四条の二第三項の事実» where
   /-- 金融庁長官が定めるところにより加える必要な調整の額（円。減ずる調整は負。告示への委任）。 -/
   «施行規則第十四条の二_金融庁長官が定めるところにより加える調整の額» : Int
   deriving Repr, DecidableEq
+attribute [provision "14_2/3", term "法第十四条の二第一号に掲げる基準に従い算出される自己資本の額" en "amount of equity capital calculated under the standard in Article 14-2(i) of the Act"] «銀行法施行規則».«施行規則第十四条の二第三項の事実».«施行規則第十四条の二_法第十四条の二第一号の基準に従い算出される自己資本の額»
 
 /-- 第三項: 金融庁長官が定めるところにより必要な調整（告示への委任）。 -/
-@[provision "14_2/3", term "金融庁長官が定めるところにより加える必要な調整"
-    en "adjustments specified by the Commissioner of the FSA" status "delegated"]
+@[provision "14_2/3", term "金融庁長官が定めるところにより必要な調整" context "自己資本の額" en "adjustments specified by the Commissioner of the FSA" status "delegated"]
 def «施行規則第十四条の二第三項_必要な調整» (x : «施行規則第十四条の二第三項の事実») : Int :=
   x.«施行規則第十四条の二_金融庁長官が定めるところにより加える調整の額»
 
 /-- 第三項: 法第十三条第一項本文に規定する自己資本の額は、法第十四条の二第一号に掲げる基準に従い算出される自己資本の額に
 ついて金融庁長官が定めるところにより必要な調整を加えた額とする（負となるときは零。）。 -/
-@[provision "14_2/3", term "自己資本の額（施行規則第十四条の二第三項）"
+@[provision "14_2/3", term "自己資本の額" context "施行規則第十四条の二第三項"
     en "amount of equity capital (Ordinance Article 14-2(3))", defines «銀行法».«第十三条の自己資本の額»]
 def «施行規則第十四条の二第三項_自己資本の額» (x : «施行規則第十四条の二第三項の事実») : Nat :=
   ((x.«施行規則第十四条の二_法第十四条の二第一号の基準に従い算出される自己資本の額» : Int) +

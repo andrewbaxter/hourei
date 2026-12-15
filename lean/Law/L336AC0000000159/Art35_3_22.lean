@@ -38,8 +38,7 @@ namespace «第三十五条の三の二十二»
 /-! ## 第一項 -/
 
 /-- 第一項: 政令で定めるところにより（提供する）。 -/
-@[provision "35_3_22/1", term "第三十五条の三の二十二の政令で定めるところ"
-    en "manner specified by Cabinet Order (Art. 35-3-22)" status "delegated"]
+@[provision "35_3_22/1", term "政令で定めるところ" context "第三十五条の三の二十二" en "manner specified by Cabinet Order (Art. 35-3-22)" status "delegated"]
 def «政令で定めるところによる» (p : «電磁的方法による提供») : Prop :=
   p.«政令で定めるところにより提供した» = true
 
@@ -60,8 +59,7 @@ instance (p : «電磁的方法による提供») : Decidable («書面の交付
 /-- 第一項後段: この場合において、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務
 提供事業者又は当該個別信用購入あつせん業者は、当該書面を（提供した日に）交付したものとみなす。書面の交付の義務の
 期限 `d` を提供により満たす（`timely` は遅滞なくの判断の入力）。 -/
-@[provision "35_3_22/1", term "第三十五条の三の二十二の書面を交付したものとみなす"
-    en "deemed delivery of the document (Art. 35-3-22)"]
+@[provision "35_3_22/1", term "当該書面を交付したものとみなす" context "第三十五条の三の二十二" en "deemed delivery of the document (Art. 35-3-22)"]
 def «書面を交付したものとみなす» (d : Deadline) (timely : Bool) (p : «電磁的方法による提供») : Prop :=
   «書面の交付に代えて電磁的方法により提供した» p ∧ d.metBy p.«電磁的方法により提供した日» timely = true
 
@@ -134,10 +132,11 @@ structure «提供の到達に係る事実» where
   いなければ none）。 -/
   «ファイルへの記録がされた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_22/2", term "代えた書面" paraphrase "第三十五条の三の九第一項又は第三項の規定による書面の交付に代えて" en "document whose delivery the provision replaced"] «割賦販売法».«第三十五条の三の二十二».«提供の到達に係る事実».«代えた書面»
+attribute [provision "35_3_22/2", term "ファイルへの記録がされた日" paraphrase "ファイルへの記録がされた時" en "date on which the record was made in the file"] «割賦販売法».«第三十五条の三の二十二».«提供の到達に係る事実».«ファイルへの記録がされた日»
 
 /-- 第二項括弧書: 経済産業省令・内閣府令で定める方法（府令が定める。）。 -/
-@[provision "35_3_22/2", term "第三十五条の三の二十二第二項の経済産業省令・内閣府令で定める方法"
-    en "method specified by ordinance (Art. 35-3-22(2))" status "delegated"]
+@[provision "35_3_22/2", term "経済産業省令・内閣府令で定める方法" context "第三十五条の三の二十二第二項" en "method specified by ordinance (Art. 35-3-22(2))" status "delegated"]
 def «府令で定める方法» (y : «提供の到達に係る事実») : Prop := y.«府令で定める方法である» = true
 
 instance (y : «提供の到達に係る事実») : Decidable («府令で定める方法» y) := by
@@ -171,8 +170,7 @@ instance (x : «第三十五条の三の九».«事実») (y : «提供の到達
 /-- 第二項: その提供は、購入者又は役務の提供を受ける者の使用に係る電子計算機に備えられたファイルへの記録が
 された時に当該購入者又は当該役務の提供を受ける者に到達したものとみなす（到達したものとみなす日。本項の提供で
 ないとき、又は記録がされていないときは none）。 -/
-@[provision "35_3_22/2", term "第三十五条の三の二十二第二項の到達のみなし"
-    en "deemed arrival upon recording (Art. 35-3-22(2))"]
+@[provision "35_3_22/2", term "到達したものとみなす" context "第三十五条の三の二十二第二項" en "deemed arrival upon recording (Art. 35-3-22(2))"]
 def «第二項_到達したものとみなす日» (x : «第三十五条の三の九».«事実») (y : «提供の到達に係る事実») :
     Option Date :=
   if «第二項の提供» x y then y.«ファイルへの記録がされた日» else none

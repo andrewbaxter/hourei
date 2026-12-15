@@ -38,6 +38,10 @@ structure «第五十条の事由の詳細» where
   /-- 第四十九条第一項第四号の銀行業の廃止: 銀行業の一部の廃止であるか。 -/
   «第五十条_銀行業の一部の廃止である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "50/1", term "当該合併後当該外国銀行支店に係る外国銀行が消滅することとなる" en "the foreign bank will cease to exist after the merger"] «銀行法».«第五十条の事由の詳細».«第五十条_合併後当該外国銀行が消滅することとなる»
+attribute [provision "50/1", term "当該外国銀行支店に係る事業の全部を承継させることとなる" en "is a company split that transfers the entire business relating to the foreign bank branch"] «銀行法».«第五十条の事由の詳細».«第五十条_外国銀行支店に係る事業の全部を承継させることとなる会社分割である»
+attribute [provision "50/1", term "事業の全部の譲渡である" paraphrase "事業の全部の譲渡" en "is a transfer of the entire business"] «銀行法».«第五十条の事由の詳細».«第五十条_事業の全部の譲渡である»
+attribute [provision "50/1", term "銀行業の一部の廃止である" paraphrase "銀行業の一部の廃止" en "is a discontinuation of part of the banking business"] «銀行法».«第五十条の事由の詳細».«第五十条_銀行業の一部の廃止である»
 
 /-- 第五十条の判断に必要な事実。 -/
 @[provision "50/1"]
@@ -99,7 +103,7 @@ instance (x : «第五十条の事実») : Decidable («第五十条_同項の�
 
 /-- 第五十条: 第四十九条第一項第三号から第六号までのいずれかに該当して同項の規定による届出があつたときは、当該届出を
 した外国銀行支店に係る外国銀行に対する第四条第一項の内閣総理大臣の免許は、効力を失う。 -/
-@[provision "50/1", term "外国銀行に対する免許の失効" en "lapse of the licence of a foreign bank"]
+@[provision "50/1", term "免許は、効力を失う" en "the licence of the foreign bank lapses"]
 def «第五十条_外国銀行に対する免許が効力を失う» (x : «第五十条の事実») : Prop :=
   «第五十条_同項の規定による届出があつた» x ∧ «第五十条_第三号から第六号までのいずれかに該当する» x
 

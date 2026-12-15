@@ -64,6 +64,9 @@ structure «第十二条の二第三項の共同委託» where
   措置を講ずるか（措置の内容は委任事項）。 -/
   «銀行持株会社が内閣府令で定めるところにより委託業務の的確な遂行を確保するための措置を講ずる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12_2/3/1", term "業務を委託する二以上の会社" paraphrase "銀行持株会社グループに属する二以上の会社" en "companies outsourcing the common business"] «銀行法».«第十二条の二第三項の共同委託».«共通する業務を委託する会社の番号»
+attribute [provision "12_2/3/1", term "委託を受ける会社" paraphrase "当該銀行持株会社グループに属する他の会社" en "company to which the business is outsourced"] «銀行法».«第十二条の二第三項の共同委託».«共通する業務の委託先の番号»
+attribute [provision "12_2/3/1", term "当該二以上の会社に共通する業務を委託する" en "outsources business common to the two or more companies"] «銀行法».«第十二条の二第三項の共同委託».«委託する業務が当該二以上の会社に共通する業務である»
 
 /-- 第二項・第三項: 業務の委託の態様。 -/
 @[provision "12_2/3"]
@@ -83,6 +86,7 @@ structure «第十二条の二の業務の委託» where
   講じているか（措置の内容は委任事項、的確かは判断を要する。）。 -/
   «銀行が委託業務の的確な遂行を確保するための措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12_2/2", term "委託の態様" paraphrase "その業務を第三者に委託する場合" en "manner of outsourcing"] «銀行法».«第十二条の二の業務の委託».«第十二条の二の委託の態様の別»
 
 /-- 第十二条の二の判断に必要な、銀行の業務の状況に関する事実。 -/
 @[provision "12_2/1"]
@@ -136,9 +140,7 @@ instance (r : «第十二条の二の金銭の受入れ») : Decidable («第十
   unfold «第十二条の二第一項の対象となる受入れ»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる情報の提供（委任事項）。 -/
-@[provision "12_2/1", term "内閣府令で定めるところによる預金等に係る契約の内容その他預金者等に参考となるべき情報の提供"
-    en "provision of information on deposit contracts as specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "12_2/1", term "内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供" en "provision of information on deposit contracts as specified by Cabinet Office Ordinance" status "delegated"]
 def «第十二条の二第一項の内閣府令で定める情報の提供» (r : «第十二条の二の金銭の受入れ») : Prop :=
   r.«内閣府令で定めるところにより預金等に係る契約の内容その他の情報の提供を行つている» = true
 
@@ -149,8 +151,7 @@ instance (r : «第十二条の二の金銭の受入れ») :
 /-- 第一項: 銀行は、預金等の受入れ（特定預金等の受入れを除く。）に関し、預金者等の保護に資するため、
 内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を
 行わなければならない。一の受入れについての義務。 -/
-@[provision "12_2/1", term "預金者等に対する情報の提供の義務"
-    en "duty to provide information to depositors, etc."]
+@[provision "12_2/1", term "預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行わなければならない" en "duty to provide information to depositors, etc."]
 def «第十二条の二第一項の情報提供義務» (x : «第十二条の二の銀行の業務の状況»)
     (r : «第十二条の二の金銭の受入れ») : Option Deadline :=
   if «第十二条の二の業務を営む者が銀行である» x ∧ «第十二条の二第一項の対象となる受入れ» r
@@ -200,8 +201,7 @@ instance (x : «第十二条の二の銀行の業務の状況») :
   unfold «第十二条の二第二項のその他の健全かつ適切な運営の確保»; infer_instance
 
 /-- 第二項: その業務を第三者に委託する場合における当該業務の的確な遂行（「的確な」は判断を要する。）。 -/
-@[provision "12_2/2", term "委託する業務の的確な遂行" en "proper performance of outsourced business"
-    status "open"]
+@[provision "12_2/2", term "その業務を第三者に委託する場合における当該業務の的確な遂行" en "proper performance of outsourced business" status "open"]
 def «第十二条の二第二項の委託業務の的確な遂行» (c : «第十二条の二の業務の委託») : Prop :=
   c.«銀行が委託業務の的確な遂行を確保するための措置を講じている» = true
 
@@ -211,15 +211,13 @@ instance (c : «第十二条の二の業務の委託») : Decidable («第十二
 /-- 第二項: 前項及び第十三条の四並びに他の法律に定めるもののほか、銀行は、内閣府令で定めるところにより、
 その業務に係る重要な事項の顧客への説明、その業務に関して取得した顧客に関する情報の適正な取扱い
 その他の健全かつ適切な運営を確保するための措置を講じなければならない（委託に係る部分を除く。）。 -/
-@[provision "12_2/2", term "健全かつ適切な運営を確保するための措置の義務"
-    en "duty to take measures to ensure sound and appropriate operation"]
+@[provision "12_2/2", term "健全かつ適切な運営を確保するための措置を講じなければならない" en "duty to take measures to ensure sound and appropriate operation"]
 def «第十二条の二第二項の措置義務» (x : «第十二条の二の銀行の業務の状況») : Option Deadline :=
   if «第十二条の二の業務を営む者が銀行である» x then some .continuing else none
 
 /-- 第二項: 銀行は、その業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置を
 講じなければならない。一の委託についての義務（第三項による適用除外の前）。 -/
-@[provision "12_2/2", term "委託業務の的確な遂行を確保するための措置の義務"
-    en "duty to take measures for proper performance of outsourced business"]
+@[provision "12_2/2", term "当該業務の的確な遂行を確保するための措置" en "duty to take measures for proper performance of outsourced business"]
 def «第十二条の二第二項の委託業務の措置義務» (x : «第十二条の二の銀行の業務の状況»)
     (_c : «第十二条の二の業務の委託») : Option Deadline :=
   if «第十二条の二の業務を営む者が銀行である» x then some .continuing else none
@@ -271,9 +269,7 @@ instance (b : «主体») (j : «第十二条の二第三項の共同委託») :
 
 /-- 第三項第一号括弧書: 銀行持株会社が、内閣府令で定めるところにより、当該業務の的確な遂行を確保するための
 措置を講ずる（委任事項）。 -/
-@[provision "12_2/3/1", term "銀行持株会社が内閣府令で定めるところにより講ずる委託業務の的確な遂行を確保するための措置"
-    en "measures by the bank holding company for proper performance of the outsourced business"
-    status "delegated"]
+@[provision "12_2/3/1", term "内閣府令で定めるところにより、当該業務の的確な遂行を確保するための措置を講ずる" en "involves the bank holding company taking measures under Cabinet Office Ordinance to ensure proper performance of the outsourced business" status "delegated"]
 def «第十二条の二第三項第一号の銀行持株会社の措置» (j : «第十二条の二第三項の共同委託») : Prop :=
   j.«銀行持株会社が内閣府令で定めるところにより委託業務の的確な遂行を確保するための措置を講ずる» = true
 

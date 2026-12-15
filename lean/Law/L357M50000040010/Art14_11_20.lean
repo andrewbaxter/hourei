@@ -40,6 +40,9 @@ structure «第十四条の十一の二十の広告の事実» where
   /-- 第二号: その顧客の不利益となる事実を表示したか。 -/
   «第十四条の十一の二十_顧客の不利益となる事実を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_20/1/1", term "当該銀行が預入期間を延長する権利を有する特定預金等である" paraphrase "当該銀行が預入期間を延長する権利を有する特定預金等" en "concerns a specified deposit whose deposit period the bank has the right to extend"] «銀行法施行規則».«第十四条の十一の二十の広告の事実».«第十四条の十一の二十_当該銀行が預入期間を延長する権利を有する特定預金等である»
+attribute [provision "14_11_20/1/1", term "当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨を表示した" paraphrase "市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that, if the right is exercised, the customer may be disadvantaged by the interest rate falling below market rates"] «銀行法施行規則».«第十四条の十一の二十の広告の事実».«第十四条の十一の二十_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
+attribute [provision "14_11_20/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed facts disadvantageous to the customer"] «銀行法施行規則».«第十四条の十一の二十の広告の事実».«第十四条の十一の二十_顧客の不利益となる事実を表示した»
 
 /-! ## 第一号 -/
 
@@ -70,7 +73,7 @@ instance (x : «第十四条の十一の二十の広告の事実») :
 /-! ## 第二号 -/
 
 /-- 第二号: 当該特定預金等契約に関する重要な事項について顧客の不利益となる事実がある（判断に委ねられる語）。 -/
-@[provision "14_11_20/1/2", term "特定預金等契約に関する重要な事項について顧客の不利益となる事実（銀行の広告）"
+@[provision "14_11_20/1/2", term "特定預金等契約に関する重要な事項について顧客の不利益となる事実" context "銀行の広告"
     en "facts disadvantageous to customers on important matters of the specified deposit contract (bank advertising)"
     status "open"]
 def «第十四条の十一の二十_重要な事項について顧客の不利益となる事実» (x : «第十四条の十一の二十の広告の事実») : Prop :=
@@ -96,8 +99,7 @@ instance (x : «第十四条の十一の二十の広告の事実») :
 /-- 柱書: 令第四条の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号及び第二号
 の事項（各号の場合に当たるもの）を表示した。 -/
 @[provision "14_11_20/1",
-  term "令第四条の五第一項第三号の内閣府令で定める事項（銀行の広告）"
-    en "matters specified by Cabinet Office Ordinance under Article 4-5(1)(iii) of the Order", defines «銀行法施行令».«第四条の五第一項第三号の事項を表示した»]
+  term "令第四条の五第一項第三号に規定する内閣府令で定める事項" context "銀行の広告" en "matters specified by Cabinet Office Ordinance under Article 4-5(1)(iii) of the Order", defines «銀行法施行令».«第四条の五第一項第三号の事項を表示した»]
 def «第十四条の十一の二十の事項を表示した» (x : «第十四条の十一の二十の広告の事実») : Prop :=
   «第十四条の十一の二十第一号の事項を表示した» x ∧ «第十四条の十一の二十第二号の事項を表示した» x
 

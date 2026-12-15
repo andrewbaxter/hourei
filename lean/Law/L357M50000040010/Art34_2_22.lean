@@ -92,8 +92,7 @@ instance (k : «第十四条の十一の二十二_表示に係る事項») : Dec
 
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十七条第二項に規定する内閣府令で定める事項は、
 次に掲げる事項とする。 -/
-@[provision "34_2_22/1", term "誇大広告をしてはならない事項として内閣府令で定める事項（外国銀行代理銀行）"
-    en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited (foreign bank agency bank)"]
+@[provision "34_2_22/1", term "内閣府令で定める事項" context "第三十四条の二の二十二" en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited (foreign bank agency bank)"]
 def «第三十四条の二の二十二第一項の事項» (k : «第十四条の十一の二十二_表示に係る事項») : Prop :=
   «第三十四条の二の二十二第一号の事項» k ∨ «第三十四条の二の二十二第二号の事項» k ∨
     «第三十四条の二の二十二第三号の事項» k ∨ «第三十四条の二の二十二第四号の事項» k

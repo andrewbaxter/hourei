@@ -39,6 +39,7 @@ structure «第十六条の五の事実» where
   /-- ただし書: 金融庁長官の承認を受けて延長した届出の期限（承認を受けていなければ none）。 -/
   «第十六条の五_金融庁長官の承認を受けて延長した届出の期限» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "16_5/1", term "延長した期限" paraphrase "金融庁長官の承認を受けてその期限を延長する" en "deadline extended with the approval of the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の五の事実».«第十六条の五_金融庁長官の承認を受けて延長した届出の期限»
 
 /-! ## 本条の適用 -/
 
@@ -58,15 +59,13 @@ instance (x : «第十六条の五の事実») : Decidable («第十六条の五
 /-! ## 届出の期限 -/
 
 /-- 第一項本文: 届出の期間（事由の生じた日の属する事業年度経過後六月以内）。 -/
-@[provision "16_5/1", term "事業年度経過後六月以内（外国の特定持株会社）"
+@[provision "16_5/1", term "事業年度経過後六月以内" context "外国の特定持株会社"
     en "within six months after the end of the business year (foreign specified holding company)"]
 def «第十六条の五_届出期間» : Period := .months 6
 
 /-- 第一項ただし書: 本国の商業帳簿の作成に関する法令又は慣行その他の正当な事由により、当該六月以内にその届出を
 することができない（判断を要する事項）。 -/
-@[provision "16_5/1", term "本国の商業帳簿の作成に関する法令又は慣行その他の正当な事由"
-    en "laws, regulations or practices of the home country on the preparation of commercial books or other justifiable grounds"
-    status "open"]
+@[provision "16_5/1", term "正当な事由により、当該六月以内にその届出をすることができない" en "cannot make the notification within the six months for justifiable grounds" status "open"]
 def «第十六条の五_正当な事由により六月以内に届出をすることができない» (x : «第十六条の五の事実») : Prop :=
   x.«第十六条の五_正当な事由により六月以内に届出をすることができない» = true
 
@@ -86,7 +85,7 @@ def «第十六条の五_延長後の届出の期限» (x : «第十六条の五
 の生じた日の属する事業年度経過後六月以内に、同項に規定する事項を金融庁長官に届け出るものとする（末日が行政
 機関の休日に当たるときは翌開庁日まで）。ただし書により金融庁長官の承認を受けて期限を延長したときは、その延長
 後の期限までに届け出る。 -/
-@[provision "16_5/1", term "外国の特定持株会社の届出" en "notification by a foreign specified holding company"]
+@[provision "16_5/1", term "同項に規定する事項を金融庁長官に届け出る" en "notification of the matters to the Commissioner of the Financial Services Agency"]
 def «第十六条の五_外国の特定持株会社の届出義務» (x : «第十六条の五の事実») : Option Deadline :=
   if «第十六条の五_外国の特定持株会社» x then
     match «第十六条の五_延長後の届出の期限» x with

@@ -49,6 +49,9 @@ structure «第三十四条の二の十六の三の交付する書面» where
   «第三十四条の二の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_16_3/1/1", term "承諾をする日" en "consent date stated in the document"] «銀行法施行規則».«第三十四条の二の十六の三の交付する書面».«第三十四条の二の十六の三_書面に承諾日として記載した日»
+attribute [provision "34_2_16_3/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the covered contract is a specified deposit contract"] «銀行法施行規則».«第三十四条の二の十六の三の交付する書面».«第三十四条の二の十六の三_対象契約が特定預金等契約である旨を記載した»
+attribute [provision "34_2_16_3/1/3", term "申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "has stated that the individual who made the request will again be treated as a customer other than a professional investor"] «銀行法施行規則».«第三十四条の二の十六の三の交付する書面».«第三十四条の二の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
 
 /-- 本条の書面を、法第十三条の四について同じ事項を定める第十四条の十一の十六の三の書面として読む（申出の記録は
 法第五十二条の二の五の読替えにより法第十三条の四の記録とする。）。 -/
@@ -68,7 +71,7 @@ def «第三十四条の二の十六の三_第十四条の十一の十六の三�
 
 /-- 第一号: 「承諾日」とは、法第五十二条の二の五において準用する金融商品取引法第三十四条の四第五項の規定により
 承諾をする日をいう（第三号において同じ。）。承諾をしていなければ none。 -/
-@[provision "34_2_16_3/1/1", term "承諾日（個人の特定投資家以外の顧客への復帰申出・外国銀行代理銀行）"
+@[provision "34_2_16_3/1/1", term "承諾日" context "個人の特定投資家以外の顧客への復帰申出・外国銀行代理銀行"
     en "date of acceptance (individual's request to return to non-professional treatment, foreign bank agency bank)"]
 def «第三十四条の二の十六の三の承諾日» (x : «第三十四条の二の十六の三の交付する書面») : Option Date :=
   x.«第三十四条の二の十六の三_申出の記録».«第五十二条の二の五_第三十四条の三第九項の申出を承諾した日»
@@ -109,8 +112,7 @@ instance (x : «第三十四条の二の十六の三の交付する書面») :
 
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の
 三第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
-@[provision "34_2_16_3/1", term "特定投資家以外の顧客への復帰申出をした個人に交付する書面の記載事項（外国銀行代理銀行）"
-    en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第十一項の書面に内閣府令で定める事項を記載した»]
+@[provision "34_2_16_3/1", term "内閣府令で定める事項" context "第三十四条の二の十六の三" en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第十一項の書面に内閣府令で定める事項を記載した»]
 def «第三十四条の二の十六の三の内閣府令で定める事項をすべて記載した»
     (x : «第三十四条の二の十六の三の交付する書面») : Prop :=
   «第三十四条の二の十六の三第一号の事項を記載した» x ∧

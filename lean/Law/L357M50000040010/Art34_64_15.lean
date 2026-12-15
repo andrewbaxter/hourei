@@ -39,6 +39,7 @@ structure «第三十四条の六十四の十五_委託の事実» where
   業務であるか。 -/
   «第三十四条の六十四の十五_委託する業務が利用者に関する情報の適正な取扱い及び安全管理に係る業務である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_15/1", term "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務である" paraphrase "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務" en "concerns business pertaining to the proper handling and security management of user information acquired in relation to electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の十五_委託の事実».«第三十四条の六十四の十五_委託する業務が利用者に関する情報の適正な取扱い及び安全管理に係る業務である»
 
 /-! ## 第三十四条の六十四の十五 -/
 
@@ -66,9 +67,7 @@ instance (x : «第三十四条の六十四の十五_委託の事実») :
 
 /-- 当該業務の内容に応じ、当該業務の的確な遂行を確保するための措置（内容に応じたものであるかは判断を要する。）を
 講じている。 -/
-@[provision "34_64_15/1", term "委託業務の的確な遂行を確保するための措置（電子決済等代行業者）"
-    en "measures to ensure proper performance of outsourced business (electronic payment intermediary)"
-    status "open"]
+@[provision "34_64_15/1", term "当該業務の的確な遂行を確保するための措置" context "電子決済等代行業者" en "measures to ensure proper performance of outsourced business" status "open"]
 def «第三十四条の六十四の十五_的確な遂行を確保するための措置を講じている»
     (x : «第三十四条の六十四の十五_委託の事実») : Prop :=
   x.«第三十四条の六十四の十五_運営確保措置の事実».«委託した業務の的確な遂行の措置を講じた» = true
@@ -79,8 +78,7 @@ instance (x : «第三十四条の六十四の十五_委託の事実») :
 
 /-- 電子決済等代行業者は、その業務（括弧書の限定あり）を第三者に委託する場合には、当該業務の内容に応じ、当該業務の
 的確な遂行を確保するための措置を講じなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "34_64_15/1", term "電子決済等代行業者の委託業務の措置義務"
-    en "duty of electronic payment intermediary regarding outsourced business"]
+@[provision "34_64_15/1", term "委託業務の的確な遂行を確保するための措置義務" context "電子決済等代行業者" paraphrase "当該業務の的確な遂行を確保するための措置を講じなければならない" en "duty to take measures ensuring proper performance of outsourced business"]
 def «第三十四条の六十四の十五_措置義務» (x : «第三十四条の六十四の十五_委託の事実») : Option Deadline :=
   if «電子決済等代行業者» x.«第三十四条の六十四の十五_運営確保措置の事実».«措置を講ずべき電子決済等代行業者» ∧
       «第三十四条の六十四の十五_業務を第三者に委託する場合» x then

@@ -39,6 +39,7 @@ structure «申出» where
   /-- 申出をした者の債権（第二十一条第一項）。 -/
   «債権» : «第二十一条».«債権»
   deriving Repr, DecidableEq
+attribute [provision "18_2/2", term "申出の日" paraphrase "その申出" en "date of the claim"] «割賦販売法».«第十八条の二».«申出».«申出の日»
 
 /-- 権利を有する者に対し一定期間内に申し出るべき旨の公告。 -/
 @[provision "18_2/2"]
@@ -50,6 +51,8 @@ structure «公告» where
   /-- 公告に応じてされた申出。 -/
   «申出» : List «申出»
   deriving Repr, DecidableEq
+attribute [provision "18_2/2", term "公告の日" paraphrase "公告し" en "date of the public notice"] «割賦販売法».«第十八条の二».«公告».«公告の日»
+attribute [provision "18_2/2", term "一定期間の末日" paraphrase "六月を下らない一定期間内" en "last day of the period for filing claims"] «割賦販売法».«第十八条の二».«公告».«期間の末日»
 
 /-- 保証金の取戻しについての公告と、取り戻すことができる理由が発生した時。 -/
 @[provision "18_2/2"]
@@ -59,6 +62,7 @@ structure «取戻しの公告等» where
   /-- した公告（公告をしていなければ none）。 -/
   «公告» : Option «公告»
   deriving Repr, DecidableEq
+attribute [provision "18_2/2", term "理由が発生した日" paraphrase "営業保証金を取り戻すことができる理由が発生した時" en "date on which the grounds for recovery arose"] «割賦販売法».«第十八条の二».«取戻しの公告等».«理由が発生した日»
 
 /-- 第二項: 公告で定めた期間が六月を下らない一定期間である。 -/
 @[provision "18_2/2"]
@@ -96,7 +100,7 @@ instance («日» : Date) (t : «取戻しの公告等») : Decidable («十年�
 
 /-- 第二項: 取戻しは、公告し期間内に申出がなかつた場合でなければすることができない。ただし、理由が発生した
 時から十年を経過したときは、この限りでない。「日」に取り戻すことについてこの要件を満たす。 -/
-@[provision "18_2/2", term "保証金の取戻しの公告" en "public notice for recovery of security deposit"]
+@[provision "18_2/2", term "保証金の取戻しの公告" paraphrase "一定期間内に申し出るべき旨を公告し" en "public notice for recovery of security deposit"]
 def «公告の要件を満たす» («日» : Date) (t : «取戻しの公告等») : Prop :=
   «十年を経過した» «日» t ∨ ∃ a ∈ t.«公告».toList, «公告し申出がなかつた» «日» a
 
@@ -121,6 +125,8 @@ structure «事実» where
   /-- 第三項: 取戻しが法務省令・経済産業省令（営業保証金規則等）で定めるところに従うか（委任事項）。 -/
   «法務省令経済産業省令で定めるところに従う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "18_2/1", term "一部の営業所又は代理店を廃止した" en "has abolished some of its business offices or agencies"] «割賦販売法».«第十八条の二».«事実».«一部の営業所又は代理店を廃止した»
+attribute [provision "18_2/1", term "営業保証金として供託している供託物" paraphrase "営業保証金の額" en "property deposited as the business security deposit"] «割賦販売法».«第十八条の二».«事実».«供託している供託物»
 
 /-- 第一項: 営業保証金の額（供託している供託物により充てた額）。 -/
 @[provision "18_2/1"]
@@ -144,14 +150,13 @@ instance (x : «事実») : Decidable («第一項の要件» x) := by
 
 /-- 第一項: 当該許可割賦販売業者は、そのこえる額を取り戻すことができる。取り戻すことができる額（要件を
 満たさないときは none）。 -/
-@[provision "18_2/1", term "営業保証金の超過額の取戻し" en "recovery of excess business security deposit"]
+@[provision "18_2/1", term "営業保証金の超過額の取戻し" paraphrase "そのこえる額を取り戻すことができる" en "recovery of excess business security deposit"]
 def «第一項_取り戻すことができる額» (x : «事実») : Option Nat :=
   if «第一項の要件» x then some («営業保証金の額» x - «第十七条第一項に規定する額» x) else none
 
 /-- 第三項: 前項の公告その他第一項の規定による営業保証金の取戻しに関し必要な事項は、法務省令・経済産業省令
 で定める（委任事項）。 -/
-@[provision "18_2/3", term "営業保証金の取戻しに関し法務省令・経済産業省令で定める事項"
-    en "matters on recovery of business security deposit specified by Ordinance" status "delegated"]
+@[provision "18_2/3", term "営業保証金の取戻しに関し必要な事項" en "matters on recovery of business security deposit specified by Ordinance" status "delegated"]
 def «第三項_省令で定めるところに従う» (x : «事実») : Prop := x.«法務省令経済産業省令で定めるところに従う»
 
 instance (x : «事実») : Decidable («第三項_省令で定めるところに従う» x) := by

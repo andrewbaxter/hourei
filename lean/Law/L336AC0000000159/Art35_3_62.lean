@@ -61,13 +61,14 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 共通の構造 -/
 
 /-- 前払式特定取引を業として営み、又は営もうとする者（許可の申請者、許可を受けた者を含む。）。 -/
-@[provision "35_3_62/1"]
+@[provision "35_3_62/1", party, aspect «人»]
 structure «前払式特定取引業者» where
   /-- その者。 -/
   «人» : «民法».«人»
   /-- 第三十五条の三の六十一の経済産業大臣の許可を受けているか（現に効力を有する許可）。 -/
   «第三十五条の三の六十一の許可を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_62/1", term "第三十五条の三の六十一の許可を受けている" paraphrase "「第十一条」とあるのは「第三十五条の三の六十一」" en "holds the permit under Article 35-3-61"] «割賦販売法».«前払式特定取引業者».«第三十五条の三の六十一の許可を受けている»
 
 /-- 一の前払式特定取引の契約と、第八条（本条で準用）の適用除外の判断に必要な事実。 -/
 @[provision "35_3_62/1"]
@@ -859,6 +860,9 @@ structure «第二十一条の債権» where
   /-- 第二項: 権利を政令（割賦販売法施行令）で定めるところに従つて実行するか（委任事項）。 -/
   «政令で定めるところに従つて実行する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_62/1", term "その契約によつて生じた" paraphrase "第十五条から第二十九条までの規定" en "arose from the contract"] «割賦販売法».«第三十五条の三の六十二».«第二十一条の債権».«その契約によつて生じた»
+attribute [provision "35_3_62/1", term "弁済を受けようとする保証金" paraphrase "第十五条から第二十九条までの規定" en "security deposit from which payment is sought"] «割賦販売法».«第三十五条の三の六十二».«第二十一条の債権».«保証金»
+attribute [provision "35_3_62/1", term "政令で定めるところに従つて実行する" paraphrase "第十五条から第二十九条までの規定" en "is exercised in accordance with Cabinet Order"] «割賦販売法».«第三十五条の三の六十二».«第二十一条の債権».«政令で定めるところに従つて実行する»
 
 /-- 第二十一条第一項の準用（書き直し）: 許可を受けた前払式特定取引業者と前払式特定取引の契約を締結した者は、
 その契約によつて生じた債権に関し、当該業者又は受託者が供託した営業保証金又は前受業務保証金について弁済を
@@ -1141,6 +1145,7 @@ structure «第二十七条の事実» where
   /-- その契約の特約。 -/
   «特約» : List «第二十七条».«特約»
   deriving Repr, DecidableEq
+attribute [provision "35_3_62/1", term "商品の引渡し又は指定役務の提供を受けていない" paraphrase "第二十七条第一項中「商品の引渡し」とあるのは「商品の引渡し又は指定役務の提供」" en "has not received delivery of the goods or provision of the designated service"] «割賦販売法».«第三十五条の三の六十二».«第二十七条の事実».«商品の引渡し又は指定役務の提供を受けていない»
 
 /-- 第二十七条第一項の準用: 業者が「日」において第一項各号のいずれかに該当する。 -/
 @[provision "35_3_62/1", applies "27/1" reading "商品の引渡し" "商品の引渡し又は指定役務の提供"]

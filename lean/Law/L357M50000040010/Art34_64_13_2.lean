@@ -55,6 +55,9 @@ structure «第三十四条の六十四の十三の二_漏えい等の事態の�
   /-- 報告のほか、当該事態について適切な措置を講じたか（判断を要する。）。 -/
   «第三十四条の六十四の十三の二_その他の適切な措置を講じた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_13_2/1", term "電子決済等代行業者" en "status of the person handling the information as an electronic payment intermediary service provider"] «銀行法施行規則».«第三十四条の六十四の十三の二_漏えい等の事態の事実».«第三十四条の六十四の十三の二_情報を取り扱う者の資格»
+attribute [provision "34_64_13_2/1", term "漏えい、滅失若しくは毀損" en "type of the situation (leakage, loss or damage)"] «銀行法施行規則».«第三十四条の六十四の十三の二_漏えい等の事態の事実».«第三十四条の六十四の十三の二_事態の態様»
+attribute [provision "34_64_13_2/1", term "発生し、又は発生したおそれがある" en "occurrence or likely occurrence of the situation"] «銀行法施行規則».«第三十四条の六十四の十三の二_漏えい等の事態の事実».«第三十四条の六十四の十三の二_発生の別»
 
 /-! ## 第三十四条の六十四の十三の二 -/
 
@@ -97,8 +100,7 @@ instance (x : «第三十四条の六十四の十三の二_漏えい等の事態
 
 /-- 第三十四条の六十四の十三の二: 電子決済等代行業者は、個人利用者情報の漏えい等の事態が生じたときは、当該事態が
 生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない（速やかに）。 -/
-@[provision "34_64_13_2/1", term "個人利用者情報の漏えい等の報告"
-    en "report of leakage, etc. of individual user information"]
+@[provision "34_64_13_2/1", term "当該事態が生じた旨を金融庁長官等に速やかに報告すること" en "promptly reporting the occurrence of the situation to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の六十四の十三の二_報告等の措置義務» (x : «第三十四条の六十四の十三の二_漏えい等の事態の事実») :
     Option Deadline :=
   if «第三十四条の六十四の七第二項_電子決済等代行業者» x.«第三十四条の六十四の十三の二_情報を取り扱う者»
@@ -121,7 +123,7 @@ instance (x : «第三十四条の六十四の十三の二_漏えい等の事態
   unfold «第三十四条の六十四の十三の二_金融庁長官等に報告した»; infer_instance
 
 /-- 第三十四条の六十四の十三の二: 報告のほか講ずべき「その他の適切な措置」（判断を要する。）。 -/
-@[provision "34_64_13_2/1", term "その他の適切な措置（個人利用者情報の漏えい等）"
+@[provision "34_64_13_2/1", term "その他の適切な措置" context "個人利用者情報の漏えい等"
     en "other appropriate measures (leakage, etc. of individual user information)" status "open"]
 def «第三十四条の六十四の十三の二_その他の適切な措置» (x : «第三十四条の六十四の十三の二_漏えい等の事態の事実») :
     Prop :=

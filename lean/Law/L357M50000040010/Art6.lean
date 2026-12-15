@@ -56,6 +56,10 @@ structure «商号変更の認可の申請» where
   審査したか。 -/
   «申請に係る商号が他の銀行の商号と同一又は類似でないかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "6/1", term "認可申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«商号変更の認可の申請».«商号変更の認可申請書を提出した先»
+attribute [provision "6/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«商号変更の認可の申請».«商号変更の認可申請書に添付した書面»
+attribute [provision "6/2", term "同一又は類似の商号を使用する者" paraphrase "他の銀行の商号と同一又は類似の商号" en "person using an identical or similar trade name"] «銀行法施行規則».«商号変更の認可の申請».«申請に係る商号と同一又は類似の商号を使用する者の番号»
+attribute [provision "6/2", term "申請に係る商号が他の銀行の商号と同一又は類似の商号でないかどうかを審査した" paraphrase "当該申請に係る商号が他の銀行の商号と同一又は類似の商号でないかどうかを審査する" en "has been examined as to whether the trade name applied for is identical or similar to another bank's trade name"] «銀行法施行規則».«商号変更の認可の申請».«申請に係る商号が他の銀行の商号と同一又は類似でないかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -96,8 +100,7 @@ instance (x : «商号変更の認可の申請») : Decidable («施行規則第
 
 /-- 第一項: 銀行は、法第六条第三項の規定による商号変更の認可を受けようとするときは、認可申請書に次に
 掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "6/1", term "商号変更の認可申請書の提出義務"
-    en "duty to file the application for authorization of change of trade name"]
+@[provision "6/1", term "商号変更の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of change of trade name"]
 def «施行規則第六条第一項の提出義務» (x : «商号変更の認可の申請») : Option Deadline :=
   if «施行規則第六条第一項の申請者» x then some .continuing else none
 
@@ -126,8 +129,7 @@ instance (x : «商号変更の認可の申請») :
   unfold «施行規則第六条第一項の規定による認可の申請があつた»; infer_instance
 
 /-- 第二項: 主体 b の商号が申請に係る商号と同一又は類似の商号である（判断を要する概念）。 -/
-@[provision "6/2", term "申請に係る商号と同一又は類似の商号"
-    en "trade name identical or similar to the trade name applied for" status "open"]
+@[provision "6/2", term "申請に係る商号と同一又は類似の商号" paraphrase "当該申請に係る商号が他の銀行の商号と同一又は類似の商号" en "trade name identical or similar to the trade name applied for" status "open"]
 def «施行規則第六条第二項_同一又は類似の商号» (x : «商号変更の認可の申請») (b : «主体») : Prop :=
   b.«番号» ∈ x.«申請に係る商号と同一又は類似の商号を使用する者の番号»
 
@@ -149,8 +151,7 @@ instance (x : «商号変更の認可の申請») :
 
 /-- 第二項: 金融庁長官等は、前項の規定による認可の申請があつたときは、当該申請に係る商号が他の銀行の商号
 と同一又は類似の商号でないかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "6/2", term "商号変更の認可の審査"
-    en "examination of an application for authorization of change of trade name"]
+@[provision "6/2", term "商号変更の認可の審査" paraphrase "同一又は類似の商号でないかどうかを審査する" en "examination of an application for authorization of change of trade name"]
 def «施行規則第六条第二項の審査義務» (x : «商号変更の認可の申請») : Option Deadline :=
   if «施行規則第六条第一項の規定による認可の申請があつた» x then some .continuing else none
 

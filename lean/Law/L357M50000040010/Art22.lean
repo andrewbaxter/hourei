@@ -138,9 +138,12 @@ structure «第二十二条_当事者の会社法上の事実» where
   /-- 第七号の二: 当該会社が新株予約権を発行しているか。 -/
   «第二十二条_新株予約権を発行している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "22/1/10", term "合併の当事者" en "party to the merger"] «銀行法施行規則».«第二十二条_当事者の会社法上の事実».«第二十二条_当事者の番号»
+attribute [provision "22/1/7", term "株式の併合をする" en "carries out a share consolidation"] «銀行法施行規則».«第二十二条_当事者の会社法上の事実».«第二十二条_株式の併合をする»
+attribute [provision "22/1/7_2", term "新株予約権を発行している" en "has issued share options"] «銀行法施行規則».«第二十二条_当事者の会社法上の事実».«第二十二条_新株予約権を発行している»
 
 /-- 第一項: 銀行がする一の合併の認可の申請に関する事実。 -/
-@[provision "22/1", term "合併の認可の申請" en "application for authorization of a merger"]
+@[provision "22/1", term "合併の認可の申請" paraphrase "合併の認可を受けようとするとき" en "application for authorization of a merger"]
 structure «第二十二条の合併の認可の申請» where
   /-- 申請をする者（銀行であるかを法第二条で判断する。）。 -/
   «第二十二条_申請をする者» : «主体»
@@ -167,6 +170,9 @@ structure «第二十二条の合併の認可の申請» where
   /-- 認可申請書に添付した書面。 -/
   «第二十二条_認可申請書に添付した書面» : List «第二十二条の書面»
   deriving Repr, DecidableEq
+attribute [provision "22/1", term "合併がその効力を生ずる日" paraphrase "合併の認可を受けようとするとき" en "date on which the merger takes effect"] «銀行法施行規則».«第二十二条の合併の認可の申請».«第二十二条_合併がその効力を生ずる日»
+attribute [provision "22/1", term "認可申請書を金融庁長官に提出した日" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "date on which the application was submitted to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十二条の合併の認可の申請».«第二十二条_認可申請書を金融庁長官に提出した日»
+attribute [provision "22/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第二十二条の合併の認可の申請».«第二十二条_認可申請書に添付した書面»
 
 /-! ## 用語 -/
 
@@ -435,7 +441,7 @@ def «第二十二条第一項第十号の書面» (x : «第二十二条の合�
 /-- 第十一号: 合併後の銀行が当該合併により会社 c を子会社とする（合併前は子会社でなく、合併後は子会社である。）
 場合であつて、c が子会社対象会社（法第十六条の二第一項）であり、銀行業高度化等会社（第十七条の四の三に規定する
 会社を除く。）でない。 -/
-@[provision "22/1/11", term "子会社対象会社（第二十二条第一項第十一号）"
+@[provision "22/1/11", term "子会社対象会社" context "第二十二条第一項第十一号"
     en "company eligible to be a subsidiary (Article 22(1)(xi))"]
 def «第二十二条第一項第十一号の子会社対象会社» (x : «第二十二条の合併の認可の申請») (c : «主体») : Prop :=
   «子会社» x.«第二十二条_合併後の関係者» («第二十二条_合併後の銀行» x) c ∧
@@ -459,7 +465,7 @@ def «第二十二条第一項第十一号の書面» (x : «第二十二条の�
 
 /-- 第十一号の二: 他業銀行業高度化等会社（法第十六条の二第一項第十五号に掲げる会社。第十七条の四の三に規定する
 会社及び外国の会社を除く。第十七条の五第三項）。 -/
-@[provision "22/1/11_2", term "他業銀行業高度化等会社（第二十二条）"
+@[provision "22/1/11_2", term "他業銀行業高度化等会社" context "第二十二条"
     en "other-business banking advancement company (Article 22)"]
 def «第二十二条_他業銀行業高度化等会社» (x : «第二十二条の合併の認可の申請») (c : «主体») : Prop :=
   «第二十二条_銀行業高度化等会社» x c ∧ ¬ «第二十二条_第十七条の四の三に規定する会社» x c ∧ ¬ «外国の会社» c
@@ -470,7 +476,7 @@ instance (x : «第二十二条の合併の認可の申請») (c : «主体») :
 
 /-- 第十一号の二: 外国の銀行業高度化等会社（法第十六条の二第一項第十五号に掲げる会社であつて外国の会社である
 もの。第十七条の五の二第一項）。 -/
-@[provision "22/1/11_2", term "外国の銀行業高度化等会社（第二十二条）"
+@[provision "22/1/11_2", term "外国の銀行業高度化等会社" context "第二十二条"
     en "foreign banking advancement company (Article 22)"]
 def «第二十二条_外国の銀行業高度化等会社» (x : «第二十二条の合併の認可の申請») (c : «主体») : Prop :=
   «第二十二条_銀行業高度化等会社» x c ∧ «外国の会社» c
@@ -576,7 +582,7 @@ instance (x : «第二十二条の合併の認可の申請») : Decidable («第
 
 /-- 第一項: 銀行は、法第三十条第一項の規定による合併の認可を受けようとするときは、認可申請書に各号の書面を添付
 して金融庁長官に提出しなければならない。認可を要する合併がその効力を生ずる日までに（あらかじめ）する。 -/
-@[provision "22/1", term "合併の認可申請書の提出" en "submission of an application for authorization of a merger"]
+@[provision "22/1", term "合併の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for authorization of a merger"]
 def «第二十二条第一項の認可申請書の提出義務» (x : «第二十二条の合併の認可の申請») : Option Deadline :=
   if «第二十二条_合併の認可を受けようとする» x then
     some (.inAdvanceOf x.«第二十二条_合併がその効力を生ずる日»)

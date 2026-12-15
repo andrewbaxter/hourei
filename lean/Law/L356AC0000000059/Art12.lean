@@ -69,7 +69,7 @@ instance (b : «主体») (u : «第十二条の業務») :
 
 /-- 第十二条: 銀行 b が営むことができる業務。前二条の規定により営む業務及び担保付社債信託法その他の
 法律により営む業務に限られる。 -/
-@[provision "12/1", term "銀行が営むことができる業務" en "business a bank may conduct"]
+@[provision "12/1", term "前二条の規定により営む業務及び担保付社債信託法その他の法律により営む業務" en "business conducted under the preceding two Articles, the Secured Bonds Trust Act or other laws"]
 def «第十二条により銀行が営むことができる業務» (b : «主体») (u : «第十二条の業務») : Prop :=
   «銀行» b ∧
     («第十二条_前二条の規定により営む業務» b u ∨
@@ -81,7 +81,7 @@ instance (b : «主体») (u : «第十二条の業務») :
 
 /-- 第十二条: 銀行は、前二条の規定により営む業務及び担保付社債信託法その他の法律により営む業務の
 ほか、他の業務を営むことができない。銀行 b が営む業務 u がそのいずれにも当たらない他の業務である。 -/
-@[provision "12/1", term "他業" en "other business"]
+@[provision "12/1", term "他の業務" en "other business"]
 def «第十二条の他業» (b : «主体») (u : «第十二条の業務») : Prop :=
   «銀行» b ∧ ¬ «第十二条により銀行が営むことができる業務» b u
 
@@ -89,7 +89,7 @@ instance (b : «主体») (u : «第十二条の業務») : Decidable («第十�
   unfold «第十二条の他業»; infer_instance
 
 /-- 第十二条: 他業の禁止に違反する。銀行 b が営む業務のうちに他の業務がある。 -/
-@[provision "12/1", term "他業の禁止" en "prohibition of other business"]
+@[provision "12/1", term "他の業務を営む" en "conducts other business"]
 def «第十二条の他業禁止に違反する» (b : «主体») («営む業務» : List «第十二条の業務») : Prop :=
   «銀行» b ∧ ∃ u ∈ «営む業務», «第十二条の他業» b u
 

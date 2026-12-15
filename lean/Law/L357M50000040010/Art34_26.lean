@@ -144,6 +144,8 @@ structure «第三十四条の二十六_外国所在銀行持株会社の書面�
   ものである場合に限つて問う。）。 -/
   «第三十四条の二十六_日本語で記載された事業の概況及び貸借対照表等の書面を備え置き縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_26/2", term "日本語以外で記載された" en "is written in a language other than Japanese"] «銀行法施行規則».«第三十四条の二十六_外国所在銀行持株会社の書面».«第三十四条の二十六_日本語以外で記載された»
+attribute [provision "34_26/3", term "日本語で記載された書面を作成し、営業所に備え置き、公衆の縦覧に供している" paraphrase "日本語で記載された書面を作成し、当該外国所在銀行持株会社の子会社である銀行の営業所に備え置き、公衆の縦覧に供しなければならない" en "has prepared a document in Japanese on its business overview, balance sheet and profit and loss statement, kept it at the offices and made it available for public inspection"] «銀行法施行規則».«第三十四条の二十六_外国所在銀行持株会社の書面».«第三十四条の二十六_日本語で記載された事業の概況及び貸借対照表等の書面を備え置き縦覧に供している»
 
 
 /-- 第一項: 一の銀行持株会社の一の説明書類（法第五十二条の二十九第一項前段）に関する事実。 -/
@@ -182,6 +184,14 @@ structure «第三十四条の二十六_説明書類の事実» where
   /-- 記載した事項（第一号ニを除く。）。 -/
   «第三十四条の二十六_第一項の記載した事項» : List «第三十四条の二十六第一項_記載事項»
   deriving Repr, DecidableEq
+attribute [provision "34_26/1", term "説明書類の別" paraphrase "中間説明書類にあつては" en "type of explanatory document (interim or for the business year)"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_書類の別»
+attribute [provision "34_26/1/1/1", term "法第五十二条の二十九第一項前段に規定する説明書類の内容に重要な影響を与えない子会社等" en "subsidiaries, etc. that have no material effect on the contents of the explanatory documents"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_説明書類の内容に重要な影響を与えない子会社等の番号»
+attribute [provision "34_26/1/1/3", term "株主の総数" paraphrase "持株数の多い順に十以上の株主" en "total number of shareholders"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_株主の総数»
+attribute [provision "34_26/1/1/3", term "持株数の多い順に記載した株主の数" paraphrase "持株数の多い順に十以上の株主" en "number of shareholders listed in descending order of shareholding"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_持株数の多い順に記載した株主の数»
+attribute [provision "34_26/1/1/4", term "氏名及び役職名を記載した役員" paraphrase "氏名及び役職名" en "officers whose names and titles are stated"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_氏名及び役職名を記載した役員»
+attribute [provision "34_26/1/4/6", term "会社法第三百九十六条第一項による会計監査人の監査を受けている" en "has been audited by an accounting auditor under Article 396(1) of the Companies Act"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_法第五十二条の二十八の書面について会計監査人の監査を受けている»
+attribute [provision "34_26/1/4/8", term "連結自己資本比率及び連結レバレッジ比率の算定に関する外部監査を受けている" paraphrase "の算定に関する外部監査を受けている" en "has received an external audit on the calculation of the consolidated capital adequacy ratio and consolidated leverage ratio"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_連結自己資本比率等の算定に関する外部監査を受けている»
+attribute [provision "34_26/1", term "記載した事項" paraphrase "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第三十四条の二十六_説明書類の事実».«第三十四条の二十六_第一項の記載した事項»
 
 /-! ## 第一項 説明書類に記載する事項 -/
 
@@ -191,7 +201,7 @@ def «第三十四条の二十六_当該銀行持株会社» (x : «第三十四
   x.«第三十四条の二十六_銀行持株会社の事実».«第五十二条の二十五の対象の銀行持株会社»
 
 /-- 第一項括弧書: 中間説明書類（法第五十二条の二十九第一項前段の中間事業年度に係る説明書類）である。 -/
-@[provision "34_26/1", term "中間説明書類（銀行持株会社）" en "interim explanatory documents (bank holding company)"]
+@[provision "34_26/1", term "中間説明書類" context "銀行持株会社" en "interim explanatory documents (bank holding company)"]
 def «第三十四条の二十六_中間説明書類» (k : «第五十二条の二十九_書類の別») : Prop :=
   k = .«中間事業年度に係る説明書類»
 
@@ -201,7 +211,7 @@ instance (k : «第五十二条の二十九_書類の別») : Decidable («第�
 /-- 第一項第一号イ括弧書: 銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等（法第五十二条の二十九第一項
 前段に規定する説明書類の内容に重要な影響を与えない子会社等を除く。）をいう。以下この項において同じ。）。c はそれで
 ある。 -/
-@[provision "34_26/1/1/1", term "説明書類の内容に重要な影響を与えない子会社等（銀行持株会社）"
+@[provision "34_26/1/1/1", term "説明書類の内容に重要な影響を与えない子会社等" context "銀行持株会社"
     en "subsidiaries etc. without material effect on the explanatory documents (bank holding company)"
     status "open"]
 def «第三十四条の二十六第一項_子会社等» (x : «第三十四条の二十六_説明書類の事実») (c : «主体») : Prop :=
@@ -257,7 +267,7 @@ instance (x : «第三十四条の二十六_説明書類の事実») :
 
 /-- 第一項第六号: 重要事象等（当該銀行持株会社が将来にわたつて事業活動を継続するとの前提に重要な疑義を生じさせるような
 事象又は状況その他当該銀行持株会社の経営に重要な影響を及ぼす事象）が存在する（判断）。 -/
-@[provision "34_26/1/6", term "重要事象等（銀行持株会社）" en "material events, etc. (bank holding company)"
+@[provision "34_26/1/6", term "重要事象等" context "銀行持株会社" en "material events, etc. (bank holding company)"
     status "open"]
 def «第三十四条の二十六第一項第六号_重要事象等が存在する» (x : «第三十四条の二十六_説明書類の事実») : Prop :=
   x.«第三十四条の二十六_経営に重要な影響を及ぼす事象が存在する» = true
@@ -530,7 +540,7 @@ instance (x : «第三十四条の二十六_説明書類の事実») : Decidable
   unfold «第三十四条の二十六第一項_破産更生債権等の合計額を記載した»; infer_instance
 
 /-- 第一項第四号ハ: 自己資本の充実の状況について金融庁長官が別に定める事項を記載した。 -/
-@[provision "34_26/1/4/3", term "自己資本の充実の状況について金融庁長官が別に定める事項（銀行持株会社の説明書類）" en "matters on capital adequacy set separately by the Commissioner (bank holding company documents)" status "delegated"]
+@[provision "34_26/1/4/3", term "自己資本の充実の状況について金融庁長官が別に定める事項" context "銀行持株会社の説明書類" en "matters on capital adequacy set separately by the Commissioner (bank holding company documents)" status "delegated"]
 def «第三十四条の二十六第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した» (x : «第三十四条の二十六_説明書類の事実») : Prop :=
   «第三十四条の二十六第一項_記載事項».«自己資本の充実の状況について金融庁長官が別に定める事項» ∈ x.«第三十四条の二十六_第一項の記載した事項»
 
@@ -538,7 +548,7 @@ instance (x : «第三十四条の二十六_説明書類の事実») : Decidable
   unfold «第三十四条の二十六第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した»; infer_instance
 
 /-- 第一項第四号ニ: 経営の健全性の状況について金融庁長官が別に定める事項（ハに掲げる事項を除く。）を記載した。 -/
-@[provision "34_26/1/4/4", term "経営の健全性の状況について金融庁長官が別に定める事項（銀行持株会社の説明書類）" en "matters on soundness of management set separately by the Commissioner (bank holding company documents)" status "delegated"]
+@[provision "34_26/1/4/4", term "経営の健全性の状況について金融庁長官が別に定める事項" context "銀行持株会社の説明書類" en "matters on soundness of management set separately by the Commissioner (bank holding company documents)" status "delegated"]
 def «第三十四条の二十六第一項_経営の健全性の状況について金融庁長官が別に定める事項を記載した» (x : «第三十四条の二十六_説明書類の事実») : Prop :=
   «第三十四条の二十六第一項_記載事項».«経営の健全性の状況について金融庁長官が別に定める事項» ∈ x.«第三十四条の二十六_第一項の記載した事項»
 
@@ -581,7 +591,7 @@ instance (x : «第三十四条の二十六_説明書類の事実») : Decidable
   unfold «第三十四条の二十六第一項_外部監査を受けている旨を記載した»; infer_instance
 
 /-- 第一項第五号: 報酬等（報酬、賞与その他の職務執行の対価として銀行持株会社若しくはその子会社等から受ける財産上の利益又は労働基準法第十一条に規定する賃金）に関する事項であつて、銀行持株会社及びその子会社等の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるものを記載した。 -/
-@[provision "34_26/1/5", term "報酬等に関する事項（銀行持株会社の説明書類）" en "matters on remuneration set separately by the Commissioner (bank holding company documents)" status "delegated"]
+@[provision "34_26/1/5", term "報酬等に関する事項" context "銀行持株会社の説明書類" paraphrase "銀行持株会社及びその子会社等の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるもの" en "matters on remuneration set separately by the Commissioner (bank holding company documents)" status "delegated"]
 def «第三十四条の二十六第一項_報酬等に関する事項を記載した» (x : «第三十四条の二十六_説明書類の事実») : Prop :=
   «第三十四条の二十六第一項_記載事項».«報酬等に関する事項» ∈ x.«第三十四条の二十六_第一項の記載した事項»
 
@@ -753,8 +763,7 @@ instance (w : «関係者») (h : «主体») : Decidable («第三十四条の�
 /-- 第一項: 法第五十二条の二十九第一項前段に規定する内閣府令で定めるもの（銀行持株会社の説明書類に記載すべき事項）は、
 第一号〜第七号に掲げる事項（中間説明書類にあつては、第一号イ及びニからヘまで、第二号、第四号ヘ並びに第五号に掲げる
 事項を除く。）とする。その事項をすべて記載した。第二項により、外国所在銀行持株会社には求めない。 -/
-@[provision "34_26/1", term "説明書類に記載する内閣府令で定める事項（銀行持株会社）"
-    en "matters to be stated in the explanatory documents of a bank holding company", defines «銀行法».«第五十二条の二十九第一項_内閣府令で定める事項を記載した»]
+@[provision "34_26/1", term "法第五十二条の二十九第一項前段に規定する内閣府令で定めるもの" en "matters to be stated in the explanatory documents of a bank holding company", defines «銀行法».«第五十二条の二十九第一項_内閣府令で定める事項を記載した»]
 def «第三十四条の二十六第一項の事項を記載した» (x : «第三十四条の二十六_説明書類の事実») : Prop :=
   ¬ «第三十四条の二十六_外国所在銀行持株会社である» x.«第三十四条の二十六_関係者»
       («第三十四条の二十六_当該銀行持株会社» x) →
@@ -784,6 +793,7 @@ structure «第三十四条の二十六_営業所の事実» where
   記載した書面（備え置いていなければ none）。 -/
   «第三十四条の二十六_備え置き縦覧に供している書面» : Option «第三十四条の二十六_外国所在銀行持株会社の書面»
   deriving Repr, DecidableEq
+attribute [provision "34_26/4/2", term "外国に所在する" en "is located in a foreign country"] «銀行法施行規則».«第三十四条の二十六_営業所の事実».«第三十四条の二十六_外国に所在する»
 
 /-- 第四項第一号: 銀行持株会社の子会社である銀行の無人の営業所。 -/
 @[provision "34_26/4/1"]
@@ -804,8 +814,7 @@ instance (o : «第三十四条の二十六_営業所の事実») :
 
 /-- 第四項: 法第五十二条の二十九第一項前段に規定する内閣府令で定める営業所（説明書類の縦覧を要しない営業所）は、次に
 掲げる営業所とする。 -/
-@[provision "34_26/4", term "縦覧を要しない内閣府令で定める営業所（銀行持株会社）"
-    en "offices exempt from public inspection specified by Cabinet Office Order (bank holding company)", defines «銀行法».«第五十二条の二十九第一項_内閣府令で定める営業所»]
+@[provision "34_26/4", term "法第五十二条の二十九第一項前段に規定する内閣府令で定める営業所" en "offices specified by Cabinet Office Order under the first sentence of Article 52-29(1) of the Act (exempt from public inspection)", defines «銀行法».«第五十二条の二十九第一項_内閣府令で定める営業所»]
 def «第三十四条の二十六第四項_内閣府令で定める営業所» (o : «第三十四条の二十六_営業所の事実») : Prop :=
   «第三十四条の二十六第四項第一号_無人の営業所» o ∨ «第三十四条の二十六第四項第二号_外国に所在する営業所» o
 
@@ -843,8 +852,7 @@ instance (x : «第三十四条の二十六第二項の事実») (o : «第三�
 /-- 第二項: 前項の規定にかかわらず、外国所在銀行持株会社は、当該外国所在銀行持株会社の業務及び財産の状況に関する事項を
 記載した書面（日本語以外で記載されたものを含む。）を当該外国所在銀行持株会社の子会社である銀行の営業所（無人の営業所及び
 外国に所在する営業所を除く。）に備え置き、公衆の縦覧に供しなければならない（期限の定めのない義務）。 -/
-@[provision "34_26/2", term "外国所在銀行持株会社の業務及び財産の状況に関する書面の縦覧義務"
-    en "duty of a foreign-located bank holding company to make documents on its business and assets available for inspection"]
+@[provision "34_26/2", term "外国所在銀行持株会社の業務及び財産の状況に関する書面の縦覧義務" paraphrase "外国所在銀行持株会社の業務及び財産の状況に関する事項を記載した書面" en "duty of a foreign-located bank holding company to make documents on its business and assets available for inspection"]
 def «第三十四条の二十六第二項_書面の縦覧義務» (x : «第三十四条の二十六第二項の事実») : Option Deadline :=
   if «第三十四条の二十六_外国所在銀行持株会社である» x.«第三十四条の二十六第二項_関係者»
       x.«第三十四条の二十六第二項_銀行持株会社»
@@ -876,8 +884,7 @@ instance (x : «第三十四条の二十六第二項の事実») :
 外国所在銀行持株会社に関する事業の概況並びに中間貸借対照表又は貸借対照表及び中間損益計算書又は損益計算書について日本語で
 記載された書面を作成し、当該外国所在銀行持株会社の子会社である銀行の営業所に備え置き、公衆の縦覧に供しなければならない
 （期限の定めのない義務）。 -/
-@[provision "34_26/3", term "外国所在銀行持株会社の日本語で記載された書面の縦覧義務"
-    en "duty of a foreign-located bank holding company to make a Japanese-language document available for inspection"]
+@[provision "34_26/3", term "外国所在銀行持株会社の日本語で記載された書面の縦覧義務" paraphrase "日本語で記載された書面を作成し、当該外国所在銀行持株会社の子会社である銀行の営業所に備え置き、公衆の縦覧に供しなければならない" en "duty of a foreign-located bank holding company to make a Japanese-language document available for inspection"]
 def «第三十四条の二十六第三項_日本語の書面の縦覧義務» (x : «第三十四条の二十六第二項の事実») : Option Deadline :=
   if «第三十四条の二十六_外国所在銀行持株会社である» x.«第三十四条の二十六第二項_関係者»
       x.«第三十四条の二十六第二項_銀行持株会社» ∧

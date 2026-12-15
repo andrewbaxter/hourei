@@ -33,6 +33,8 @@ structure «営業所及び代理店» where
   /-- 代理店の数。 -/
   «代理店の数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "17/1", term "その他の営業所の数" paraphrase "その他の営業所" en "number of business offices other than the principal business office"] «割賦販売法».«第十七条».«営業所及び代理店».«その他の営業所の数»
+attribute [provision "17/1", term "代理店の数" paraphrase "代理店ごとに" en "number of agencies"] «割賦販売法».«第十七条».«営業所及び代理店».«代理店の数»
 
 /-- 供託する一の有価証券（振替債を含む。）に関する事実。 -/
 @[provision "17/2"]
@@ -60,8 +62,7 @@ def «営業保証金の額» (o : «営業所及び代理店») : Nat :=
   100000 + 50000 * (o.«その他の営業所の数» + o.«代理店の数»)
 
 /-- 第二項: 国債証券、地方債証券その他の経済産業省令で定める有価証券（振替債を含む。）。 -/
-@[provision "17/2", term "営業保証金に充てることができる有価証券"
-    en "securities that may be used for the business security deposit" status "delegated"]
+@[provision "17/2", term "経済産業省令で定める有価証券" en "securities that may be used for the business security deposit" status "delegated"]
 def «経済産業省令で定める有価証券» (s : «有価証券») : Prop :=
   s.«経済産業省令で定める有価証券である»
 
@@ -69,8 +70,7 @@ instance (s : «有価証券») : Decidable («経済産業省令で定める有
   unfold «経済産業省令で定める有価証券»; infer_instance
 
 /-- 第二項: 経済産業省令で定めるところにより有価証券をもつて充てる額（委任事項）。 -/
-@[provision "17/2", term "有価証券をもつて営業保証金に充てる額"
-    en "amount of the deposit covered by securities" status "delegated"]
+@[provision "17/2", term "有価証券をもつて営業保証金に充てる額" paraphrase "有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）をもつて、これに充てることができる" en "amount of the deposit covered by securities" status "delegated"]
 def «有価証券をもつて充てる額» (s : «有価証券») : Nat :=
   s.«経済産業省令で定めるところにより充てる額»
 

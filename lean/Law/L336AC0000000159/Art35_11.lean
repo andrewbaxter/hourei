@@ -52,6 +52,8 @@ structure «決算期における受託した供託委託契約» where
   ものの金額（円）。 -/
   «訴訟が係属しているために供託していない前受業務保証金の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "35_11/1/2", term "その供託すべきものと認められる金額" en "amount found to be required to be deposited"] «割賦販売法».«決算期における受託した供託委託契約».«供託すべきものと認められる金額»
+attribute [provision "35_11/1/3", term "訴訟が係属しているために供託していない前受業務保証金の額" paraphrase "現に前受業務保証金の額について訴訟が係属しているために供託していないもの" en "amount of advance-payment business security deposit not deposited because a lawsuit is pending"] «割賦販売法».«決算期における受託した供託委託契約».«訴訟が係属しているために供託していない前受業務保証金の額»
 
 /-- 第三十五条の十一: 一の決算期における供託備金の積立てに関する事実。 -/
 @[provision "35_11/1"]
@@ -65,6 +67,8 @@ structure «供託備金の積立ての事実» where
   /-- その決算期の決算において供託備金として積み立てた額（円）。 -/
   «積み立てた供託備金の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "35_11/1", term "決算期" en "account closing period"] «割賦販売法».«供託備金の積立ての事実».«決算期»
+attribute [provision "35_11/1", term "供託備金として積み立てた額" paraphrase "供託備金として当該各号に掲げる金額を積み立て" en "amount accumulated as the deposit reserve"] «割賦販売法».«供託備金の積立ての事実».«積み立てた供託備金の額»
 
 /-- 第三十五条の十一: 受託した契約が供託委託契約（第十八条の三第四項）である。 -/
 @[provision "35_11/1"]
@@ -137,7 +141,7 @@ def «供託備金として積み立てるべき金額» (x : «供託備金の�
 
 /-- 第三十五条の十一: 指定受託機関は、決算期ごとに、次の各号の一に掲げる金額がある場合においては、
 供託備金として当該各号に掲げる金額を積み立てなければならない。その決算期について継続する義務。 -/
-@[provision "35_11/1", term "供託備金の積立て" en "accumulation of the deposit reserve"]
+@[provision "35_11/1", term "供託備金の積立て" paraphrase "供託備金として当該各号に掲げる金額を積み立てなければならない" en "accumulation of the deposit reserve"]
 def «供託備金の積立義務» (x : «供託備金の積立ての事実») : Option Deadline :=
   if «指定受託機関» x.«受託機関» ∧ «供託備金の各号の一に掲げる金額がある» x then some .continuing
   else none

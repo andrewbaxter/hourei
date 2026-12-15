@@ -43,6 +43,8 @@ structure «会社分割の場合の債権者の異議の催告» where
   /-- 催告の相手方となる債権者。 -/
   «会社分割の場合の催告の相手方» : «催告の相手方たる債権者»
   deriving Repr, DecidableEq
+attribute [provision "33_2/1", term "会社分割の決議をした" en "has resolved on a company split"] «銀行法».«会社分割の場合の債権者の異議の催告».«会社分割の決議をした»
+attribute [provision "33_2/1", term "催告の規定" paraphrase "会社法第七百八十九条第二項、第七百九十九条第二項又は第八百十条第二項（債権者の異議）の規定による催告" en "provision of the Companies Act under which the notice is given"] «銀行法».«会社分割の場合の債権者の異議の催告».«会社分割の場合の催告の規定»
 
 /-- 第二項: 適用を除かれる会社法の規定。 -/
 @[provision "33_2/2"]
@@ -76,6 +78,7 @@ structure «会社分割の効力に関する会社法の規定の適用» where
   （会社法が符号化されるまでは入力）。 -/
   «会社分割の効力に関する会社法の規定の要件を満たす» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_2/2", term "会社分割の効力に関する会社法の規定" paraphrase "会社法第七百五十九条第二項及び第三項" en "provision of the Companies Act on the effect of the company split"] «銀行法».«会社分割の効力に関する会社法の規定の適用».«会社分割の効力に関する規定の別»
 
 /-! ## 第一項 -/
 
@@ -92,8 +95,7 @@ instance (x : «会社分割の場合の債権者の異議の催告») :
 /-- 第一項: 銀行が会社分割の決議をした場合においては、預金者等その他政令で定める債権者に対する
 会社法第七百八十九条第二項、第七百九十九条第二項又は第八百十条第二項（債権者の異議）の規定による
 催告は、することを要しない。 -/
-@[provision "33_2/1", term "会社分割の場合の債権者の異議の催告を要しない"
-    en "notice to creditors for objection not required in a company split"]
+@[provision "33_2/1", term "会社分割の場合の債権者の異議の催告を要しない" paraphrase "規定による催告は、することを要しない" en "notice to creditors for objection not required in a company split"]
 def «会社分割の場合の債権者の異議の催告を要しない» (x : «会社分割の場合の債権者の異議の催告») : Prop :=
   «銀行が会社分割の決議をした場合» x ∧
   «預金者等その他政令で定める債権者» x.«会社分割の場合の催告の相手方»
@@ -122,8 +124,7 @@ instance (y : «会社分割の効力に関する会社法の規定の適用») 
 /-- 第二項: 会社法第七百五十九条第二項及び第三項、第七百六十一条第二項及び第三項、第七百六十四条
 第二項及び第三項並びに第七百六十六条第二項及び第三項の規定は、前項の規定により催告をすることを要しない
 ものとされる預金者等その他政令で定める債権者には、適用しない。 -/
-@[provision "33_2/2", term "会社分割の効力の発生等に関する会社法の規定の適用除外"
-    en "exclusion of the Companies Act provisions on the effect of a company split"]
+@[provision "33_2/2", term "会社分割の効力の発生等に関する会社法の規定の適用除外" paraphrase "債権者には、適用しない" en "exclusion of the Companies Act provisions on the effect of a company split"]
 def «第三十三条の二第二項により会社法の規定を適用しない» (y : «会社分割の効力に関する会社法の規定の適用») :
     Prop :=
   «会社分割の場合の債権者の異議の催告を要しない» y.«会社分割の効力に関する規定の適用に係る催告»

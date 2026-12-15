@@ -86,6 +86,15 @@ structure «銀行主要株主認可等の事実» where
   （国、地方公共団体その他これらに準ずるものとして政令で定める法人（国等）であるかを判断する。）。 -/
   «第五十二条の九_保有者の事実» : «銀行議決権の保有者の事実»
   deriving Repr, DecidableEq
+attribute [provision "52_9/1/1", term "当該議決権の保有者になろうとする者" en "person who intends to become the holder of the voting rights"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権の保有者となる者の番号»
+attribute [provision "52_9/1", term "一の銀行" en "bank concerned"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権に係る銀行の番号»
+attribute [provision "52_9/1", term "取引若しくは行為又は事由の類型" paraphrase "次に掲げる取引若しくは行為" en "type of transaction, act or event"] «銀行法».«銀行主要株主認可等の事実».«主要株主となる取引等の類型»
+attribute [provision "52_9/2", term "取引若しくは行為をし、又は事由の生じた日" paraphrase "当該事由の生じた日" en "date of the transaction, act or event"] «銀行法».«銀行主要株主認可等の事実».«主要株主となる取引等をし又は事由の生じた日»
+attribute [provision "52_9/1", term "認可を受けた日" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "date of authorization under paragraph 1"] «銀行法».«銀行主要株主認可等の事実».«主要株主に係る第一項の認可を受けた日»
+attribute [provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year that includes the date of the event"] «銀行法».«銀行主要株主認可等の事実».«事由の生じた日の属する当該銀行の事業年度の終了の日»
+attribute [provision "52_9/3", term "保有者でなくなつた日" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者でなくなつたとき" en "date of ceasing to hold voting rights at or above the major shareholder threshold"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権の保有者でなくなつた日»
+attribute [provision "52_9/3", term "その旨を内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notifying the Prime Minister of ceasing to be a holder"] «銀行法».«銀行主要株主認可等の事実».«保有者でなくなつた旨を届け出た日»
+attribute [provision "52_9/3", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない" en "made the notification without delay"] «銀行法».«銀行主要株主認可等の事実».«保有者でなくなつた旨を遅滞なく届け出た»
 
 /-- 国等（第五十二条の二の十一第一項: 国、地方公共団体その他これらに準ずるものとして政令で定める法人）。
 当該保有者の同条の事実について同項の定義で判断する。 -/
@@ -165,7 +174,7 @@ instance (x : «銀行主要株主認可等の事実») : Decidable («当該銀
 /-! ## 第一項 認可 -/
 
 /-- 第一項第一号括弧書: 担保権の実行による株式の取得その他の内閣府令で定める事由（委任事項）。 -/
-@[provision "52_9/1/1", term "担保権の実行による株式の取得その他の内閣府令で定める事由（銀行主要株主）"
+@[provision "52_9/1/1", term "担保権の実行による株式の取得その他の内閣府令で定める事由" context "銀行主要株主"
     en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares by enforcement of a security interest (bank major shareholder)"
     status "delegated"]
 def «五十二条の九_内閣府令で定める事由» (x : «銀行主要株主認可等の事実») : Prop :=
@@ -214,7 +223,7 @@ instance (x : «銀行主要株主認可等の事実») : Decidable («五十二
   unfold «五十二条の九第一項第二号の行為»; infer_instance
 
 /-- 第一項第三号: その他政令で定める取引又は行為（委任事項）。 -/
-@[provision "52_9/1/3", term "政令で定める取引又は行為（銀行主要株主）"
+@[provision "52_9/1/3", term "政令で定める取引又は行為" context "銀行主要株主"
     en "transactions or acts specified by Cabinet Order (bank major shareholder)" status "delegated"]
 def «五十二条の九第一項第三号の取引又は行為» (x : «銀行主要株主認可等の事実») : Prop :=
   x.«主要株主となる取引等の類型» = .«主要株主に係る政令で定める取引又は行為»
@@ -271,7 +280,7 @@ instance (x : «銀行主要株主認可等の事実») :
 
 /-- 第一項: 各号に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうと
 する者は、あらかじめ、内閣総理大臣の認可を受けなければならない。 -/
-@[provision "52_9/1", term "銀行主要株主に係る認可" en "authorization for a bank major shareholder"]
+@[provision "52_9/1", term "銀行主要株主に係る認可" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "authorization for a bank major shareholder"]
 def «第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» (x : «銀行主要株主認可等の事実») :
     Option Deadline :=
   if «各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者» x then
@@ -316,7 +325,7 @@ instance (x : «銀行主要株主認可等の事実») : Decidable («特定主
 
 /-- 第二項: 「猶予期限日」とは、当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する
 日をいう。 -/
-@[provision "52_9/2", term "猶予期限日（特定主要株主）" en "grace deadline (specified major shareholder)"]
+@[provision "52_9/2", term "猶予期限日" context "特定主要株主" en "grace deadline (specified major shareholder)"]
 def «特定主要株主の猶予期限日» (x : «銀行主要株主認可等の事実») : Date :=
   Period.lastDay x.«事由の生じた日の属する当該銀行の事業年度の終了の日» (.years 1)
 
@@ -336,7 +345,7 @@ instance (x : «銀行主要株主認可等の事実») : Decidable («第二項
 /-- 第二項: 特定主要株主は、猶予期限日までに銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、
 所要の措置を講じなければならない。ただし、猶予期限日後も引き続き保有者であることについて内閣総理大臣の
 認可を受けた場合は、この限りでない。 -/
-@[provision "52_9/2", term "所要の措置（特定主要株主）" en "necessary measures (specified major shareholder)"]
+@[provision "52_9/2", term "所要の措置" context "特定主要株主" en "necessary measures (specified major shareholder)"]
 def «猶予期限日までに保有者でなくなる措置を講ずる義務» (x : «銀行主要株主認可等の事実») : Option Deadline :=
   if «特定主要株主» x ∧ ¬ «第二項ただし書の認可を受けた» x then
     some (.onOrBefore («特定主要株主の猶予期限日» x))
@@ -357,7 +366,7 @@ instance (x : «銀行主要株主認可等の事実») : Decidable («猶予期
 /-- 第三項: 特定主要株主は、前項の規定による措置により銀行の主要株主基準値以上の数の議決権の保有者で
 なくなつたときは、遅滞なく、その旨を内閣総理大臣に届け出なければならない。当該措置によることなく保有者で
 なくなつたときも、同様とする。 -/
-@[provision "52_9/3", term "保有者でなくなつた旨の届出" en "notification of ceasing to be a holder"]
+@[provision "52_9/3", term "保有者でなくなつた旨の届出" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない" en "notification of ceasing to be a holder"]
 def «保有者でなくなつた旨の届出義務» (x : «銀行主要株主認可等の事実») : Option Deadline :=
   if «特定主要株主» x ∧ x.«主要株主基準値以上の議決権の保有者でなくなつた日».isSome then some .withoutDelay
   else none
@@ -404,8 +413,7 @@ instance (x : «銀行主要株主認可等の事実») (asOf : Date) :
 基準値以上の数の議決権の保有者になつた者若しくは保有者として設立された会社その他の法人又は第二項
 ただし書の認可を受けることなく猶予期限日後も保有者である者に対し、当該銀行の主要株主基準値以上の数の
 議決権の保有者でなくなるよう、所要の措置を講ずることを命ずることができる（基準日 asOf において）。 -/
-@[provision "52_9/4", term "保有者でなくなるための措置命令"
-    en "order to take measures to cease being a holder of voting rights at or above the major shareholder threshold"]
+@[provision "52_9/4", term "保有者でなくなるための措置命令" paraphrase "所要の措置を講ずることを命ずることができる" en "order to take measures to cease being a holder of voting rights at or above the major shareholder threshold"]
 def «保有者でなくなるよう措置を講ずることを命ずることができる» (x : «銀行主要株主認可等の事実») (asOf : Date) :
     Prop :=
   («認可を受けずに銀行の主要株主基準値以上の数の議決権の保有者になつた者» x ∧

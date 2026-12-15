@@ -37,6 +37,8 @@ structure «事実» where
   /-- 第二項: 届出についてした公示（公示していなければ none）。 -/
   «廃止の届出の公示» : Option «第二十四条».«公示»
   deriving Repr, DecidableEq
+attribute [provision "26/1", term "廃止の旨を届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of the notification of discontinuance"] «割賦販売法».«第二十六条».«事実».«廃止の届出の日»
+attribute [provision "26/1", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出" en "has notified the discontinuance without delay"] «割賦販売法».«第二十六条».«事実».«廃止の届出が遅滞なくされた»
 
 /-- 第一項: 許可割賦販売業者が、前払式割賦販売の営業を廃止した。 -/
 @[provision "26/1"]
@@ -48,7 +50,7 @@ instance (x : «事実») : Decidable («許可割賦販売業者が営業を廃
 
 /-- 第一項: 許可割賦販売業者は、前払式割賦販売の営業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければ
 ならない。 -/
-@[provision "26/1", term "廃止の届出" en "notification of discontinuance"]
+@[provision "26/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «許可割賦販売業者が営業を廃止した» x then some .withoutDelay else none
 
@@ -71,7 +73,7 @@ instance (x : «事実») : Decidable («前項の規定による届出があつ
 
 /-- 第二項: 第二十四条の規定は、前項の規定による届出があつた場合に準用する。経済産業大臣は、届出があつたときは、
 経済産業省令で定めるところにより、その旨を公示しなければならない（期限の定めはない。）。 -/
-@[provision "26/2", applies "24/1", term "廃止の届出の公示" en "public notice of notified discontinuance"]
+@[provision "26/2", applies "24/1", term "廃止の届出の公示" paraphrase "その旨を公示しなければならない" en "public notice of notified discontinuance"]
 def «第二項_第二十四条の準用» (x : «事実») : Option Deadline :=
   if «前項の規定による届出があつた» x then some .continuing else none
 

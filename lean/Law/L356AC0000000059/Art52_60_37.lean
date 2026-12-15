@@ -44,6 +44,9 @@ structure «第五十二条の六十の三十七の事実» where
   /-- 当該電子決済等取扱業に関し管理する顧客の財産を速やかに返還したか（「速やかに」は判断を要する。）。 -/
   «第五十二条の六十の三十七_管理する顧客の財産を速やかに返還した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_37/1", term "第五十二条の六十の二十三第一項又は第三項の規定による登録の取消し" paraphrase "第五十二条の六十の二十三第一項又は第三項の規定により第五十二条の六十の三の登録が取り消された" en "revocation of registration under Article 52-60-23(1) or (3)"] «銀行法».«第五十二条の六十の三十七の事実».«第五十二条の六十の三十七_された処分»
+attribute [provision "52_60_37/1", term "負担する債務の履行を速やかに完了した" paraphrase "負担する債務の履行を速やかに完了し" en "has promptly completed performance of the obligations borne in connection with its electronic payment handling services"] «銀行法».«第五十二条の六十の三十七の事実».«第五十二条の六十の三十七_負担する債務の履行を速やかに完了した»
+attribute [provision "52_60_37/1", term "管理する顧客の財産を速やかに返還した" paraphrase "管理する顧客の財産を速やかに返還し" en "has promptly returned the customers' property managed in connection with its electronic payment handling services"] «銀行法».«第五十二条の六十の三十七の事実».«第五十二条の六十の三十七_管理する顧客の財産を速やかに返還した»
 
 /-! ## 前段 -/
 
@@ -98,15 +101,13 @@ instance (x : «第五十二条の六十の三十七の事実») :
 
 /-- 前段: 当該電子決済等取扱業者であつた者は、その営む電子決済等取扱業に関し負担する債務の履行を速やかに完了しなければ
 ならない。 -/
-@[provision "52_60_37/1", term "登録の取消しに伴う債務の履行の完了"
-    en "completion of performance of obligations upon revocation of registration"]
+@[provision "52_60_37/1", term "登録の取消しに伴う債務の履行の完了" paraphrase "負担する債務の履行を速やかに完了し" en "completion of performance of obligations upon revocation of registration"]
 def «第五十二条の六十の三十七_債務の履行の完了義務» (x : «第五十二条の六十の三十七の事実») : Option Deadline :=
   if «第五十二条の六十の三十七_義務が生ずる場合» x then some .promptly else none
 
 /-- 前段: 当該電子決済等取扱業者であつた者は、当該電子決済等取扱業に関し管理する顧客の財産を速やかに返還しなければ
 ならない。 -/
-@[provision "52_60_37/1", term "登録の取消しに伴う顧客の財産の返還"
-    en "return of customers' property upon revocation of registration"]
+@[provision "52_60_37/1", term "登録の取消しに伴う顧客の財産の返還" paraphrase "管理する顧客の財産を速やかに返還し" en "return of customers' property upon revocation of registration"]
 def «第五十二条の六十の三十七_顧客の財産の返還義務» (x : «第五十二条の六十の三十七の事実») : Option Deadline :=
   if «第五十二条の六十の三十七_義務が生ずる場合» x then some .promptly else none
 
@@ -136,8 +137,7 @@ instance (x : «第五十二条の六十の三十七の事実») : Decidable («
 
 /-- 後段: この場合において、当該電子決済等取扱業者であつた者は、当該債務の履行を完了し、かつ、当該財産を返還する
 目的の範囲内においては、なお電子決済等取扱業者とみなす（目的 m の行為について電子決済等取扱業者とみなされる。）。 -/
-@[provision "52_60_37/1", term "登録の取消し後もなお電子決済等取扱業者とみなす"
-    en "deemed still to be an electronic payment handling service provider after revocation of registration"]
+@[provision "52_60_37/1", term "なお電子決済等取扱業者とみなす" en "deemed still to be an electronic payment handling service provider after revocation of registration"]
 def «第五十二条の六十の三十七_なお電子決済等取扱業者とみなす» (x : «第五十二条の六十の三十七の事実»)
     («目的» : «廃止後の取扱業者であつた者の行為の目的») : Prop :=
   «第五十二条の六十の三十七_義務が生ずる場合» x ∧

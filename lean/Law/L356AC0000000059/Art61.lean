@@ -69,6 +69,7 @@ structure «第六十一条_電子決済等代行業の廃止の命令の事実�
   /-- 命令の後も営んだ行為（電子決済等代行業に当たるかは第二条第二十一項による。）。 -/
   «第六十一条_命令の後に営んだ行為» : List «行為»
   deriving Repr, DecidableEq
+attribute [provision "61/1/10", term "電子決済等代行業の廃止の命令を受けた" paraphrase "第五十二条の六十の二十三第二項の規定による電子決済等代行業の廃止の命令" en "has received an order to discontinue the electronic payment agency business"] «銀行法».«第六十一条_電子決済等代行業の廃止の命令の事実».«第六十一条_電子決済等代行業の廃止の命令を受けた»
 
 /-! ## 第一項各号 -/
 
@@ -256,7 +257,7 @@ inductive «第六十一条の違反行為» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 次の各号のいずれかに該当する場合（違反行為 a がその号に該当する。）。 -/
-@[provision "61/1", term "第六十一条の違反" en "violation under Article 61"]
+@[provision "61/1", term "第六十一条の違反" paraphrase "三年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する" en "violation under Article 61"]
 def «第六十一条第一項の違反があつた» (a : «第六十一条の違反行為») : Prop :=
   match a with
   | .«第一号» p => «第六十一条第一項第一号の違反» p

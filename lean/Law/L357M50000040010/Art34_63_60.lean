@@ -43,6 +43,8 @@ structure «第三十四条の六十三の六十の判断» where
   整備されているか（判断を要する）。 -/
   «第三十四条の六十三の六十_電子決済等取扱業者に照会に対して速やかに回答できる体制が整備されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_60/1", term "適用が問題となる規定" paraphrase "規定の適用について" en "provision whose application is in question"] «銀行法施行規則».«第三十四条の六十三の六十の判断».«第三十四条の六十三の六十_規定»
+attribute [provision "34_63_60/1", term "照会に対して速やかに回答できる体制が整備されている" paraphrase "速やかに回答できる体制が整備されていない" en "has a system in place to respond promptly to inquiries about specified deposit contracts concluded by customers"] «銀行法施行規則».«第三十四条の六十三の六十の判断».«第三十四条の六十三の六十_電子決済等取扱業者に照会に対して速やかに回答できる体制が整備されている»
 
 /-- 本条の事実を、銀行について同じ場合を定める第十四条の十一の三十一の事実として読む（準用金融商品取引法第三十七条
 の四を同条の金融商品取引法第三十七条の四に、電子決済等取扱業者の体制を同条の体制に当てる。）。 -/
@@ -59,7 +61,7 @@ def «第三十四条の六十三の六十_第十四条の十一の三十一の�
 取引法第三十七条の四の規定の適用について、顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が
 整備されていない場合とする（第十四条の十一の三十一と同じ文言）。 -/
 @[provision "34_63_60/1",
-  term "内閣府令で定める場合（準用金融商品取引法第四十五条ただし書・電子決済等取扱業者）"
+  term "内閣府令で定める場合" context "準用金融商品取引法第四十五条ただし書・電子決済等取扱業者"
     en "cases specified by Cabinet Office Ordinance (exception to the exemption for professional investors, electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第四十五条ただし書の場合»]
 def «第三十四条の六十三の六十の内閣府令で定める場合» (x : «第三十四条の六十三の六十の判断») : Prop :=
   «内閣府令で定める場合» («第三十四条の六十三の六十_第十四条の十一の三十一の判断» x)

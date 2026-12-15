@@ -70,6 +70,8 @@ structure «個別信用購入あつせん業者の登録申請書の添付書�
   /-- 第二項: その他経済産業省令（割賦販売法施行規則）で定める書類をすべて添付したか（委任事項）。 -/
   «経済産業省令で定める書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_24/3", term "定款の添付の方法" paraphrase "書面に代えて電磁的記録" en "form in which the articles of incorporation are attached"] «割賦販売法».«個別信用購入あつせん業者の登録申請書の添付書類».«定款の添付»
+attribute [provision "35_3_24/2", term "登記事項証明書を添付した" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "has attached a certificate of registered matters"] «割賦販売法».«個別信用購入あつせん業者の登録申請書の添付書類».«登記事項証明書を添付した»
 
 /-- 第一項: 登録の申請書（とその添付書類）に関する事実。 -/
 @[provision "35_3_24/1"]
@@ -85,6 +87,10 @@ structure «個別信用購入あつせん業者の登録申請書» where
   /-- 第二項・第三項: 添付書類。 -/
   «添付書類» : «個別信用購入あつせん業者の登録申請書の添付書類»
   deriving Repr, DecidableEq
+attribute [provision "35_3_24/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «割賦販売法».«個別信用購入あつせん業者の登録申請書».«名称を記載した»
+attribute [provision "35_3_24/1/2", term "本店その他の営業所の名称及び所在地を記載した" paraphrase "本店その他の営業所の名称及び所在地" en "has stated the names and locations of the head office and other business offices"] «割賦販売法».«個別信用購入あつせん業者の登録申請書».«本店その他の営業所の名称及び所在地を記載した»
+attribute [provision "35_3_24/1/3", term "資産の合計額から負債の合計額を控除した額を記載した" paraphrase "資産の合計額から負債の合計額を控除した額" en "has stated the amount of total assets minus total liabilities"] «割賦販売法».«個別信用購入あつせん業者の登録申請書».«資産の合計額から負債の合計額を控除した額を記載した»
+attribute [provision "35_3_24/1/4", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «割賦販売法».«個別信用購入あつせん業者の登録申請書».«役員の氏名を記載した»
 
 /-! ## 第一項 -/
 
@@ -145,11 +151,12 @@ structure «第三十五条の三の二十四の事実» where
   /-- 申請書を経済産業大臣に提出したか。 -/
   «申請書を経済産業大臣に提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_24/1", term "前条の登録を受けようとする" en "seeks the registration under the preceding Article"] «割賦販売法».«第三十五条の三の二十四の事実».«前条の登録を受けようとする»
+attribute [provision "35_3_24/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出し" en "has submitted the application to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の二十四の事実».«申請書を経済産業大臣に提出した»
 
 /-- 第一項: 前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない（期限の定めはなく、登録を受けようとする間継続する。）。 -/
-@[provision "35_3_24/1", term "個別信用購入あつせん業者の登録の申請"
-    en "application for registration as an individual credit purchase intermediary"]
+@[provision "35_3_24/1", term "個別信用購入あつせん業者の登録の申請" paraphrase "次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "application for registration as an individual credit purchase intermediary"]
 def «第三十五条の三の二十四第一項の義務» (x : «第三十五条の三の二十四の事実») : Option Deadline :=
   if x.«前条の登録を受けようとする» = true then some .continuing else none
 
@@ -168,9 +175,7 @@ instance (x : «第三十五条の三の二十四の事実») :
 
 /-- 第二項ただし書: 経済産業省令で定める場合（登記事項証明書の添付を省略することができる場合。
 割賦販売法施行規則への委任事項）。 -/
-@[provision "35_3_24/2", term "登記事項証明書の添付を省略することができる場合（個別信用購入あつせん業者）"
-    en "cases where the certificate of registered matters may be omitted (individual credit purchase intermediary)"
-    status "delegated"]
+@[provision "35_3_24/2", term "登記事項証明書の添付を省略することができる場合" context "個別信用購入あつせん業者" paraphrase "登記事項証明書の添付を省略することができる" en "cases where the certificate of registered matters may be omitted (individual credit purchase intermediary)" status "delegated"]
 def «第三十五条の三の二十四第二項ただし書» (b : «個別信用購入あつせん業者の登録申請書の添付書類») : Prop :=
   b.«経済産業省令で定める登記事項証明書の添付を省略できる場合に当たる» = true
 
@@ -179,9 +184,7 @@ instance (b : «個別信用購入あつせん業者の登録申請書の添付�
   unfold «第三十五条の三の二十四第二項ただし書»; infer_instance
 
 /-- 第二項: 経済産業省令で定める書類（割賦販売法施行規則への委任事項）を添付した。 -/
-@[provision "35_3_24/2", term "登録の申請書に添付する経済産業省令で定める書類（個別信用購入あつせん業者）"
-    en "documents specified by ordinance to be attached (individual credit purchase intermediary)"
-    status "delegated"]
+@[provision "35_3_24/2", term "経済産業省令で定める書類" context "個別信用購入あつせん業者の登録申請書" en "documents specified by ordinance to be attached (individual credit purchase intermediary)" status "delegated"]
 def «第三十五条の三の二十四第二項_経済産業省令で定める書類を添付した»
     (b : «個別信用購入あつせん業者の登録申請書の添付書類») : Prop :=
   b.«経済産業省令で定める書類を添付した» = true
@@ -202,9 +205,7 @@ instance (b : «個別信用購入あつせん業者の登録申請書の添付�
   unfold «第三十五条の三の二十四第三項_電磁的記録を添付することができる»; infer_instance
 
 /-- 第三項: 添付する電磁的記録が経済産業省令で定めるもの（割賦販売法施行規則への委任事項）である。 -/
-@[provision "35_3_24/3", term "定款に代えて添付する電磁的記録（個別信用購入あつせん業者）"
-    en "electromagnetic records attached in lieu of articles of incorporation (individual credit purchase intermediary)"
-    status "delegated"]
+@[provision "35_3_24/3", term "定款に代えて添付する電磁的記録" context "個別信用購入あつせん業者" paraphrase "書面に代えて電磁的記録" en "electromagnetic records attached in lieu of articles of incorporation (individual credit purchase intermediary)" status "delegated"]
 def «第三十五条の三の二十四第三項_経済産業省令で定める電磁的記録» (r : Bool) : Prop := r = true
 
 instance (r : Bool) : Decidable («第三十五条の三の二十四第三項_経済産業省令で定める電磁的記録» r) := by
@@ -240,8 +241,7 @@ instance (b : «個別信用購入あつせん業者の登録申請書の添付�
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければ
 ならない（申請書を提出する者が負う、期限の定めのない義務）。 -/
-@[provision "35_3_24/2", term "個別信用購入あつせん業者の登録申請書の添付書類"
-    en "documents attached to the application for registration (individual credit purchase intermediary)"]
+@[provision "35_3_24/2", term "個別信用購入あつせん業者の登録申請書の添付書類" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application for registration (individual credit purchase intermediary)"]
 def «第三十五条の三の二十四第二項の義務» (x : «第三十五条の三の二十四の事実») : Option Deadline :=
   if x.«前条の登録を受けようとする» = true then some .continuing else none
 

@@ -59,6 +59,8 @@ structure «第十一条の業務» where
   /-- 第四号: 内閣府令で定めるものに該当するか（委任事項）。 -/
   «第四号の内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "11/1", term "業務の類型" paraphrase "次に掲げる業務" en "type of business"] «銀行法».«第十一条の業務».«類型»
+attribute [provision "11/1", term "前条の規定により営む業務としての類型" paraphrase "前条の規定により営む業務" en "type of the business as a business under Article 10"] «銀行法».«第十一条の業務».«第十条の業務としての類型»
 
 /-! ## 参照される未符号化の規定 -/
 
@@ -130,9 +132,7 @@ instance (u : «第十一条の業務») : Decidable («第十一条第三号の
   unfold «第十一条第三号の業務»; infer_instance
 
 /-- 第四号: 内閣府令で定めるもの（委任事項）。 -/
-@[provision "11/1/4", term "国際協力排出削減量の取引等の業務として内閣府令で定めるもの"
-    en "emission reduction transaction business specified by Cabinet Office Order"
-    status "delegated"]
+@[provision "11/1/4", term "内閣府令で定めるもの" context "第四号" en "emission reduction transaction business specified by Cabinet Office Order" status "delegated"]
 def «第四号の内閣府令で定めるもの» (u : «第十一条の業務») : Prop :=
   u.«第四号の内閣府令で定めるものに該当する»
 
@@ -152,8 +152,7 @@ instance (u : «第十一条の業務») : Decidable («第十一条第四号の
   unfold «第十一条第四号の業務»; infer_instance
 
 /-- 柱書: 同条（第十条）第一項各号に掲げる業務の遂行を妨げない限度（不確定概念）。 -/
-@[provision "11/1", term "固有業務の遂行を妨げない限度"
-    en "to the extent not impeding the performance of core banking business" status "open"]
+@[provision "11/1", term "同条第一項各号に掲げる業務の遂行を妨げない限度" en "to the extent not impeding the performance of core banking business" status "open"]
 def «固有業務の遂行を妨げない限度» (u : «第十一条の業務») : Prop :=
   u.«固有業務の遂行を妨げない限度»
 
@@ -172,7 +171,7 @@ instance (u : «第十一条の業務») : Decidable («第十一条各号の業
 /-- 第一項: 銀行は、前条の規定により営む業務のほか、同条第一項各号に掲げる業務の遂行を妨げない
 限度において、次に掲げる業務を行うことができる。銀行 b は業務 u を第十一条により営むことが
 できる。 -/
-@[provision "11/1", term "他業証券業務等" en "securities and other non-banking business"]
+@[provision "11/1", term "次に掲げる業務を行うことができる" en "may carry on the business under Article 11"]
 def «第十一条により営むことができる» (b : «主体») (u : «第十一条の業務») : Prop :=
   «銀行» b ∧ «固有業務の遂行を妨げない限度» u ∧ «第十一条各号の業務» u
 

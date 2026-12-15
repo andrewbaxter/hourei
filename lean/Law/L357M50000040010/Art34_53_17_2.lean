@@ -85,7 +85,7 @@ instance (x : «第三十四条の五十三の十七の二の行為») :
   unfold «第三十四条の五十三の十七の二第一号_第三十四条の五十三各号に掲げる行為»; infer_instance
 
 /-- 第二号: 虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をした（判断を要する）。 -/
-@[provision "34_53_17_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示（銀行代理業者の勧誘）"
+@[provision "34_53_17_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示" context "銀行代理業者の勧誘"
     en "misleading representation on important matters (solicitation by bank agent)" status "open"]
 def «第三十四条の五十三の十七の二第二号_虚偽表示等をした» (x : «第三十四条の五十三の十七の二の行為») : Prop :=
   x.«第三十四条の五十三の十七の二_勧誘に関し虚偽の表示又は重要な事項につき誤解を生ぜしめるべき表示をした» = true
@@ -105,7 +105,7 @@ instance (x : «第三十四条の五十三の十七の二の行為») :
   unfold «第三十四条の五十三の十七の二第二号_虚偽表示等»; infer_instance
 
 /-- 第三号: 特別の利益の提供を約し、又は提供した（判断を要する）。 -/
-@[provision "34_53_17_2/1/3", term "特別の利益（銀行代理業者・特定預金等契約）"
+@[provision "34_53_17_2/1/3", term "特別の利益" context "銀行代理業者・特定預金等契約"
     en "special benefit (bank agent, specified deposit contract)" status "open"]
 def «第三十四条の五十三の十七の二第三号_特別の利益の提供等をした» (x : «第三十四条の五十三の十七の二の行為») : Prop :=
   x.«第三十四条の五十三の十七の二_特別の利益の提供を約し又は提供した» = true
@@ -125,7 +125,7 @@ instance (x : «第三十四条の五十三の十七の二の行為») :
   unfold «第三十四条の五十三の十七の二第三号_特別の利益の提供»; infer_instance
 
 /-- 第四号: 迷惑を覚えさせるような時間に電話又は訪問により勧誘した（判断を要する）。 -/
-@[provision "34_53_17_2/1/4", term "迷惑を覚えさせるような時間（銀行代理業者の勧誘）"
+@[provision "34_53_17_2/1/4", term "迷惑を覚えさせるような時間" context "銀行代理業者の勧誘"
     en "time that causes nuisance (solicitation by bank agent)" status "open"]
 def «第三十四条の五十三の十七の二第四号_迷惑時間の勧誘をした» (x : «第三十四条の五十三の十七の二の行為») : Prop :=
   x.«第三十四条の五十三の十七の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» = true

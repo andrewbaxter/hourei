@@ -41,6 +41,7 @@ structure «第六十七条の事実» where
   /-- 第二号の事案（指定紛争解決機関と誤認されるおそれのある文字の使用）。 -/
   «第六十七条_第二号の名称又は商号の使用の事案» : List «第五十二条の七十七_名称を使用する者の事実»
   deriving Repr, DecidableEq
+attribute [provision "67/1/1", term "誤認されるおそれのある文字の使用" paraphrase "認定電子決済等取扱事業者協会又は認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用した" en "use of characters likely to be mistaken for a certified association"] «銀行法».«第六十七条の事実».«第六十七条_第一号の名称の使用の事案»
 
 /-! ## 第一項各号 -/
 
@@ -68,7 +69,7 @@ instance (x : «第五十二条の七十七_名称を使用する者の事実»)
 /-! ## 第一項 過料 -/
 
 /-- 第一項: 次の各号のいずれかに該当する者である（いずれかの事案が第一号又は第二号に該当する。）。 -/
-@[provision "67/1", term "第六十七条の過料に該当する者" en "person subject to a non-penal fine under Article 67"]
+@[provision "67/1", term "第六十七条の過料に該当する者" paraphrase "十万円以下の過料に処する" en "person subject to a non-penal fine under Article 67"]
 def «第六十七条第一項に該当する» (x : «第六十七条の事実») : Prop :=
   (∃ u ∈ x.«第六十七条_第一号の名称の使用の事案», «第六十七条第一項第一号に該当する» u) ∨
   (∃ v ∈ x.«第六十七条_第二号の名称又は商号の使用の事案», «第六十七条第一項第二号に該当する» v)

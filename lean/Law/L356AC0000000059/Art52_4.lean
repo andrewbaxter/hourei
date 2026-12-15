@@ -71,6 +71,8 @@ structure «第五十二条の四の保有者の事実» where
   /-- 第三項: 基準日の届出を内閣府令で定めるところにより行つたか（委任事項）。 -/
   «基準日の届出を内閣府令で定めるところにより行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_4/3", term "内閣総理大臣に届出をした三月ごとの月の末日" en "end of every third month notified to the Prime Minister"] «銀行法».«第五十二条の四の保有者の事実».«内閣総理大臣に届け出た基準日の月の組»
+attribute [provision "52_4/3", term "内閣府令で定めるところにより内閣総理大臣に届出をした" en "has notified the Prime Minister in the manner specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の四の保有者の事実».«基準日の届出を内閣府令で定めるところにより行つた»
 
 /-- 第一項・第二項: 月の末日（基準日を含む。）における保有の状況。 -/
 @[provision "52_4/2"]
@@ -92,6 +94,9 @@ structure «第五十二条の四の月末の保有状況» where
   あつたか（委任事項）。 -/
   «月末に変更報告書の内閣府令で定めるものの重要な変更がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_4/2/2", term "月の末日" en "last day of the month"] «銀行法».«第五十二条の四の月末の保有状況».«保有状況の月の末日»
+attribute [provision "52_4/2/1", term "同項に規定する内閣府令で定めるものの重要な変更があつた" en "there has been a material change in the matters specified by Cabinet Office Ordinance stated in the notification of holding"] «銀行法».«第五十二条の四の月末の保有状況».«月末に銀行議決権保有届出書の内閣府令で定めるものの重要な変更がある»
+attribute [provision "52_4/2/3", term "前項に規定する内閣府令で定めるものの重要な変更があつた" en "there has been a material change in the matters specified by Cabinet Office Ordinance stated in the change report"] «銀行法».«第五十二条の四の月末の保有状況».«月末に変更報告書の内閣府令で定めるものの重要な変更がある»
 
 /-- 第一項: 提出した特例対象議決権に係る銀行議決権保有届出書。 -/
 @[provision "52_4/1"]
@@ -103,6 +108,7 @@ structure «提出した特例対象議決権に係る銀行議決権保有届�
   /-- 基準日における当該議決権の保有状況に関する事項であつて内閣府令で定めるものを記載したか（委任事項）。 -/
   «基準日における保有状況に関する内閣府令で定める事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_4/1", term "銀行議決権保有届出書を提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission of the notification of holding of bank voting rights"] «銀行法».«提出した特例対象議決権に係る銀行議決権保有届出書».«特例の銀行議決権保有届出書を提出した日»
 
 /-- 第二項: 提出した特例対象議決権に係る変更報告書。 -/
 @[provision "52_4/2"]
@@ -114,6 +120,9 @@ structure «提出した特例対象議決権に係る変更報告書» where
   /-- 内閣府令で定めるところにより作成したか（委任事項）。 -/
   «特例の変更報告書を内閣府令で定めるところにより作成した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_4/2", term "変更報告書を提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission of the change report"] «銀行法».«提出した特例対象議決権に係る変更報告書».«特例の変更報告書を提出した日»
+attribute [provision "52_4/2/3", term "変更報告書に係る日" paraphrase "変更報告書に係る基準日" en "date to which the change report relates"] «銀行法».«提出した特例対象議決権に係る変更報告書».«特例の変更報告書に係る日»
+attribute [provision "52_4/2", term "内閣府令で定めるところにより作成した" paraphrase "内閣府令で定めるところにより" en "was prepared in the manner specified by Cabinet Office Ordinance"] «銀行法».«提出した特例対象議決権に係る変更報告書».«特例の変更報告書を内閣府令で定めるところにより作成した»
 
 /-- 第二項第四号: 前三号に準ずる場合として内閣府令で定める場合の事由。 -/
 @[provision "52_4/2/4"]
@@ -125,6 +134,8 @@ structure «第五十二条の四第二項第四号の事由» where
   /-- 内閣府令で定める日（提出の期限、委任事項）。 -/
   «第四号の内閣府令で定める日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_4/2/4", term "事由の生じた日" paraphrase "前三号に準ずる場合として内閣府令で定める場合" en "date on which the event occurred"] «銀行法».«第五十二条の四第二項第四号の事由».«第四号の事由の生じた日»
+attribute [provision "52_4/2/4", term "内閣府令で定める日" en "date specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の四第二項第四号の事由».«第四号の内閣府令で定める日»
 
 /-- 第一項・第二項: 一の銀行又は銀行持株会社の議決権に係る特例の事実。 -/
 @[provision "52_4/1"]
@@ -146,6 +157,8 @@ structure «第五十二条の四の特例の事実» where
   /-- 第二項第四号の事由。 -/
   «第二項第四号の事由» : List «第五十二条の四第二項第四号の事由»
   deriving Repr, DecidableEq
+attribute [provision "52_4/1", term "当該議決権に係る株式の発行者である銀行又は銀行持株会社" en "bank or bank holding company that issued the shares"] «銀行法».«第五十二条の四の特例の事実».«特例に係る銀行又は銀行持株会社の番号»
+attribute [provision "52_4/1", term "営業活動を支配することを保有の目的とする" paraphrase "営業活動を支配することを保有の目的としないもの" en "holds the voting rights for the purpose of controlling the business activities of the issuer"] «銀行法».«第五十二条の四の特例の事実».«発行者の営業活動を支配することを保有の目的とする»
 
 /-! ## 他の法令・未符号化の規定の概念 -/
 
@@ -221,8 +234,7 @@ instance (k : «第五十二条の四の保有者の事実») : Decidable («基
 /-! ## 第一項 特例対象議決権 -/
 
 /-- 第一項: その他の内閣府令で定める者（委任事項）。 -/
-@[provision "52_4/1", term "第五十二条の四第一項の内閣府令で定める者" en
-    "person specified by Cabinet Office Ordinance under Article 52-4(1)" status "delegated"]
+@[provision "52_4/1", term "その他の内閣府令で定める者" en "other person specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の四第一項のその他の内閣府令で定める者» (k : «第五十二条の四の保有者の事実») : Prop :=
   k.«第五十二条の四第一項のその他の内閣府令で定める者に該当する» = true
 
@@ -256,9 +268,7 @@ instance (w : «関係者») (n : Nat) : Decidable («第五十二条の四の�
 
 /-- 第一項括弧書: 議決権保有割合が内閣府令で定める数を超えた場合（その月末において。議決権の数の百倍を総株主の
 議決権と百分率の積と比べる。）。 -/
-@[provision "52_4/1", term "議決権保有割合について内閣府令で定める数" en
-    "the number specified by Cabinet Office Ordinance for the voting rights holding ratio"
-    status "delegated"]
+@[provision "52_4/1", term "議決権保有割合が内閣府令で定める数" en "the number specified by Cabinet Office Ordinance for the voting rights holding ratio" status "delegated"]
 def «特例対象議決権の上限として内閣府令で定める数の百分率» (x : «第五十二条の四の特例の事実») : Nat :=
   x.«特例対象議決権の上限として内閣府令で定める数の百分率»
 
@@ -344,8 +354,7 @@ def «第五十二条の四の翌月十五日» (d : Date) : Date :=
 議決権保有割合が初めて百分の五を超える数となつた基準日における当該議決権の保有状況に関する事項であつて内閣
 府令で定めるものを記載したものを、内閣府令で定めるところにより、当該基準日の属する月の翌月十五日までに、
 内閣総理大臣に提出しなければならない。s はその基準日の保有状況。 -/
-@[provision "52_4/1", term "特例対象議決権に係る銀行議決権保有届出書の提出" en
-    "submission of the notification of holding of bank voting rights for voting rights subject to special provisions"]
+@[provision "52_4/1", term "特例対象議決権に係る銀行議決権保有届出書の提出" paraphrase "当該基準日の属する月の翌月十五日までに、内閣総理大臣に提出しなければならない" en "submission of the notification of holding of bank voting rights for voting rights subject to special provisions"]
 def «第五十二条の四第一項の銀行議決権保有届出書の提出義務» (x : «第五十二条の四の特例の事実»)
     (s : «第五十二条の四の月末の保有状況») : Option Deadline :=
   if «特例対象議決権» x s ∧ «議決権保有割合が初めて百分の五を超える数となつた基準日» x s then
@@ -354,9 +363,7 @@ def «第五十二条の四第一項の銀行議決権保有届出書の提出�
 
 /-- 第一項: 当該基準日における当該議決権の保有状況に関する事項であつて内閣府令で定めるものを記載し、内閣府令
 で定めるところにより作成した届出書である（委任事項）。 -/
-@[provision "52_4/1", term "基準日における保有状況に関する事項であつて内閣府令で定めるもの" en
-    "matters concerning the holding status on the record date specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "52_4/1", term "基準日における当該議決権の保有状況に関する事項であつて、内閣府令で定めるもの" en "matters concerning the holding status on the record date specified by Cabinet Office Ordinance" status "delegated"]
 def «基準日における保有状況に関する内閣府令で定める事項を記載した»
     (f : «提出した特例対象議決権に係る銀行議決権保有届出書») : Prop :=
   f.«基準日における保有状況に関する内閣府令で定める事項を記載した» = true
@@ -366,9 +373,7 @@ instance (f : «提出した特例対象議決権に係る銀行議決権保有�
   unfold «基準日における保有状況に関する内閣府令で定める事項を記載した»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところにより作成した（特例対象議決権に係る銀行議決権保有届出書の様式等。委任事項）。 -/
-@[provision "52_4/1", term "内閣府令で定めるところにより作成（特例対象議決権に係る銀行議決権保有届出書）" en
-    "prepared as specified by Cabinet Office Ordinance (voting rights holding notification under the exception)"
-    status "delegated"]
+@[provision "52_4/1", term "内閣府令で定めるところにより" context "特例対象議決権に係る銀行議決権保有届出書" en "prepared in the manner specified by Cabinet Office Ordinance" status "delegated"]
 def «特例の銀行議決権保有届出書を内閣府令で定めるところにより作成した»
     (f : «提出した特例対象議決権に係る銀行議決権保有届出書») : Prop :=
   f.«特例の銀行議決権保有届出書を内閣府令で定めるところにより作成した» = true
@@ -507,8 +512,7 @@ instance (x : «第五十二条の四の特例の事実») (s : «第五十二�
 場合の変更に係るものを除く。）は、当該後の基準日又は当該末日の属する月の翌月十五日までに、内閣府令で定める
 ところにより、内閣総理大臣に提出しなければならない。s はその基準日又は末日の保有状況（その時点で特例対象
 議決権であることを要する。）。 -/
-@[provision "52_4/2", term "特例対象議決権に係る変更報告書の提出" en
-    "submission of the change report for voting rights subject to special provisions"]
+@[provision "52_4/2", term "特例対象議決権に係る変更報告書の提出" paraphrase "特例対象議決権に係る変更報告書" en "submission of the change report for voting rights subject to special provisions"]
 def «第五十二条の四第二項の変更報告書の提出義務» (x : «第五十二条の四の特例の事実»)
     (s : «第五十二条の四の月末の保有状況») : Option Deadline :=
   if «特例対象議決権» x s ∧

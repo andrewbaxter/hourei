@@ -60,9 +60,7 @@ structure «事実» where
 
 /-- 括弧書: 第三十三条の二第一項第十一号の体制のうち、第三十条の二第一項本文に規定する調査に係る部分を除いたもの
 が整備されていると認められる（経済産業省令で定める体制。委任事項。）。 -/
-@[provision "34/1", term "第三十条の二第一項本文に規定する調査に係る部分を除いた体制（認定包括信用購入あつせん業者）"
-    en "systems excluding the part relating to the investigation under Article 30-2(1) (certified intermediary)"
-    status "delegated"]
+@[provision "34/1", term "第三十条の二第一項本文に規定する調査に係る部分を除いた体制" context "認定包括信用購入あつせん業者" paraphrase "第三十条の二第一項本文に規定する調査に係る部分を除く" en "systems excluding the part relating to the investigation under Article 30-2(1) (certified intermediary)" status "delegated"]
 def «調査に係る部分を除いた体制が整備されている» (a : «認定業者としての事実») : Prop :=
   a.«調査に係る部分を除いた体制が整備されていると認められる» = true
 
@@ -88,8 +86,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第三十三条�
 なつたと認めるときは、その必要の限度において、当該登録包括信用購入あつせん業者に対し、包括信用購入あつせんに
 係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。その命令をすることができる（命令を
 するかは裁量。該当するかは命令をする日に判断する。）。 -/
-@[provision "34/1", term "改善命令（登録包括信用購入あつせん業者）"
-    en "business improvement order (registered comprehensive credit purchase intermediary)"]
+@[provision "34/1", term "改善命令" context "登録包括信用購入あつせん業者" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "business improvement order (registered comprehensive credit purchase intermediary)"]
 def «改善命令をすることができる» (x : «事実») : Prop :=
   «登録包括信用購入あつせん業者» x.«登録» ∧
   ∃ o ∈ x.«命令».toList,

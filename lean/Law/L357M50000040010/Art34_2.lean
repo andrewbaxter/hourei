@@ -145,6 +145,12 @@ structure «第三十四条の二の認可の申請» where
   運営の検証がされる等、的確なリスク管理及び法令を遵守した運営が確保されると認められるか。 -/
   «第三十四条の二_外国銀行グループの的確なリスク管理及び法令を遵守した運営が確保される» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2/2", term "申請者が外国銀行支店であるかの別" paraphrase "申請者が外国銀行支店であつて" en "whether the applicant is a foreign bank branch"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_申請者の別»
+attribute [provision "34_2/2", term "申請に係る認可の別" paraphrase "法第五十二条の二第一項の規定による認可" en "type of authorization applied for"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_申請に係る認可»
+attribute [provision "34_2/1", term "認可申請書を金融庁長官に提出した日" paraphrase "を添付して金融庁長官に提出しなければならない" en "date on which the written application for authorization was submitted to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_認可申請書を提出した日»
+attribute [provision "34_2/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面" en "documents attached to the written application for authorization"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_添付した書面»
+attribute [provision "34_2/6", term "基準に適合するかどうかを審査した" paraphrase "基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency as to whether it conforms to the standards"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_基準に適合するかどうかを審査した»
+attribute [provision "34_2/3/3", term "法による取扱いと実質的に同等な取扱いが行われていると認められる国" paraphrase "主たる営業所が所在する国において、銀行に対し、法による取扱いと実質的に同等な取扱いが行われていると認められる" en "country in which banks are deemed to receive treatment substantially equivalent to that under the Act"] «銀行法施行規則».«第三十四条の二の認可の申請».«第三十四条の二_実質的に同等な取扱いが行われていると認められる国»
 
 /-! ## 共通 -/
 
@@ -285,8 +291,7 @@ def «第三十四条の二第一項_添付すべき書面» (x : «第三十四
 /-- 第一項: 銀行（外国銀行支店に係る外国銀行の外国銀行外国営業所を所属外国銀行として外国銀行代理業務を営もうと
 する銀行を除く。）は、法第五十二条の二第一項の規定による認可を受けようとするときは、認可申請書に各号の書面を
 添付して金融庁長官に提出しなければならない（あらかじめ）。 -/
-@[provision "34_2/1", term "外国銀行代理業務の認可申請書の提出（第三十四条の二第一項）"
-    en "filing of application for authorization of foreign bank agency services (Article 34-2(1))"]
+@[provision "34_2/1", term "外国銀行代理業務の認可申請書の提出" context "第一項" paraphrase "同項の規定による認可を受けようとするときは、認可申請書に次に掲げる書面" en "filing of application for authorization of foreign bank agency services (paragraph 1)"]
 def «第三十四条の二第一項_認可申請書の提出義務» (x : «第三十四条の二の認可の申請») : Option Deadline :=
   if «第三十四条の二_銀行が外国銀行代理業務を営もうとする» x ∧
       x.«第三十四条の二_申請に係る認可» = .«法第五十二条の二第一項の認可» ∧
@@ -363,8 +368,7 @@ def «第三十四条の二第二項_添付すべき書面» (x : «第三十四
 /-- 第二項: 外国銀行支店に係る外国銀行の外国銀行外国営業所を所属外国銀行として外国銀行代理業務を営もうとする
 銀行は、法第五十二条の二第一項の規定による認可を受けようとするときは、認可申請書に各号の書面を添付して金融庁
 長官に提出しなければならない（あらかじめ）。 -/
-@[provision "34_2/2", term "外国銀行代理業務の認可申請書の提出（第三十四条の二第二項）"
-    en "filing of application for authorization of foreign bank agency services (Article 34-2(2))"]
+@[provision "34_2/2", term "外国銀行代理業務の認可申請書の提出" context "第二項" paraphrase "法第五十二条の二第一項の規定による認可を受けようとするときは、認可申請書に次に掲げる書面" en "filing of application for authorization of foreign bank agency services (paragraph 2)"]
 def «第三十四条の二第二項_認可申請書の提出義務» (x : «第三十四条の二の認可の申請») : Option Deadline :=
   if «第三十四条の二_銀行が外国銀行代理業務を営もうとする» x ∧
       x.«第三十四条の二_申請に係る認可» = .«法第五十二条の二第一項の認可» ∧
@@ -384,8 +388,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 /-! ## 第三項 -/
 
 /-- 第三項第一号: 所属外国銀行が、銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有していること。 -/
-@[provision "34_2/3/1", term "所属外国銀行の財産的基礎" en "financial basis of the principal foreign bank"
-    status "open"]
+@[provision "34_2/3/1", term "所属外国銀行の財産的基礎" paraphrase "所属外国銀行が、銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有している" en "financial basis of the principal foreign bank" status "open"]
 def «第三十四条の二第三項第一号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   x.«第三十四条の二_所属外国銀行が財産的基礎を有する» = true
 
@@ -394,8 +397,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第三項第二号: 所属外国銀行が、その人的構成等に照らして、銀行の業務を的確、公正かつ効率的に遂行することができる
 知識及び経験を有し、かつ、十分な社会的信用を有する者であること。 -/
-@[provision "34_2/3/2", term "所属外国銀行の知識及び経験並びに社会的信用"
-    en "knowledge, experience and social credibility of the principal foreign bank" status "open"]
+@[provision "34_2/3/2", term "所属外国銀行の知識及び経験並びに社会的信用" paraphrase "知識及び経験を有し、かつ、十分な社会的信用を有する者であること" en "knowledge, experience and social credibility of the principal foreign bank" status "open"]
 def «第三十四条の二第三項第二号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   x.«第三十四条の二_所属外国銀行が知識及び経験並びに社会的信用を有する» = true
 
@@ -493,7 +495,7 @@ instance (x : «第三十四条の二の認可の申請») :
 /-- 第三項第三号: 所属外国銀行及び当該所属外国銀行と特殊の関係のある者の主たる営業所が所在する国において、銀行に
 対し、法による取扱いと実質的に同等な取扱いが行われていると認められること。ただし、当該審査が国際約束の誠実な
 履行を妨げることとなる場合は、この限りでない。 -/
-@[provision "34_2/3/3", term "相互主義の基準" en "reciprocity standard"]
+@[provision "34_2/3/3", term "相互主義の基準" paraphrase "法による取扱いと実質的に同等な取扱いが行われていると認められる" en "reciprocity standard"]
 def «第三十四条の二第三項第三号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   «第三十四条の二第三項第三号_国際約束の誠実な履行を妨げる» x ∨
     ∀ f ∈ «第三十四条の二第三項第三号_所属外国銀行» x,
@@ -531,8 +533,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第三項: 金融庁長官は、前二項の規定による認可の申請があつたときは、基準に適合するかどうかを審査するものと
 する（期限の定めはない。）。 -/
-@[provision "34_2/3", term "外国銀行代理業務の認可の審査（第三十四条の二第三項）"
-    en "examination of application for authorization of foreign bank agency services (Article 34-2(3))"]
+@[provision "34_2/3", term "外国銀行代理業務の認可の審査" paraphrase "前二項の規定による認可の申請があつたときは" en "examination of application for authorization of foreign bank agency services"]
 def «第三十四条の二第三項_審査義務» (x : «第三十四条の二の認可の申請») : Option Deadline :=
   if ((«第三十四条の二第一項_認可申請書の提出義務» x).isSome ∨
         («第三十四条の二第二項_認可申請書の提出義務» x).isSome) ∧
@@ -707,8 +708,7 @@ instance (x : «第三十四条の二の認可の申請») (y : «銀行法施�
 
 /-- 第四項: 法第五十二条の二第二項に規定する内閣府令で定める者は、次の各号に掲げる者の区分に応じ当該各号に定める
 者とする。 -/
-@[provision "34_2/4", term "外国銀行グループに属する内閣府令で定める者（第三十四条の二第四項）"
-    en "persons specified under Article 52-2(2) of the Act (Article 34-2(4))"]
+@[provision "34_2/4", term "法第五十二条の二第二項に規定する内閣府令で定める者" en "persons specified by Cabinet Office Order under Article 52-2(2) of the Act"]
 def «第三十四条の二第四項_内閣府令で定める者» (x : «第三十四条の二の認可の申請»)
     (y : «銀行法施行令».«特殊関係者の判定に関係する者») : Prop :=
   «第三十四条の二第四項第一号に定める者» x y ∨ «第三十四条の二第四項第二号に定める者» x y
@@ -809,8 +809,7 @@ def «第三十四条の二第五項_添付すべき書面» (x : «第三十四
 
 /-- 第五項: 銀行は、法第五十二条の二第二項の規定により認可を受けようとするときは、認可申請書に各号の書面を添付して
 金融庁長官に提出しなければならない（あらかじめ）。 -/
-@[provision "34_2/5", term "外国銀行グループの認可申請書の提出"
-    en "filing of application for authorization for a foreign bank group"]
+@[provision "34_2/5", term "外国銀行グループの認可申請書の提出" paraphrase "法第五十二条の二第二項の規定により認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官に提出" en "filing of application for authorization for a foreign bank group"]
 def «第三十四条の二第五項_認可申請書の提出義務» (x : «第三十四条の二の認可の申請») : Option Deadline :=
   if «第三十四条の二_銀行が外国銀行代理業務を営もうとする» x ∧
       x.«第三十四条の二_申請に係る認可» = .«法第五十二条の二第二項の認可» then
@@ -830,8 +829,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第六項第一号: 所属外国銀行の属する外国銀行グループが、銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を
 有していること。 -/
-@[provision "34_2/6/1", term "外国銀行グループの財産的基礎" en "financial basis of the foreign bank group"
-    status "open"]
+@[provision "34_2/6/1", term "外国銀行グループの財産的基礎" paraphrase "外国銀行グループが、銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有している" en "financial basis of the foreign bank group" status "open"]
 def «第三十四条の二第六項第一号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   x.«第三十四条の二_外国銀行グループが財産的基礎を有する» = true
 
@@ -840,8 +838,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第六項第二号: 外国銀行グループが、その人的構成等に照らして、銀行の業務を的確、公正かつ効率的に遂行することが
 できる知識及び経験を有し、かつ、十分な社会的信用を有する者の集団であること。 -/
-@[provision "34_2/6/2", term "外国銀行グループの知識及び経験並びに社会的信用"
-    en "knowledge, experience and social credibility of the foreign bank group" status "open"]
+@[provision "34_2/6/2", term "外国銀行グループの知識及び経験並びに社会的信用" paraphrase "知識及び経験を有し、かつ、十分な社会的信用を有する者の集団" en "knowledge, experience and social credibility of the foreign bank group" status "open"]
 def «第三十四条の二第六項第二号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   x.«第三十四条の二_外国銀行グループが知識及び経験並びに社会的信用を有する者の集団である» = true
 
@@ -850,8 +847,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第六項第三号: 外国銀行グループに関するリスク管理及び法令遵守に関する方針が策定され、これらに基づく業務の運営の
 検証がされる等、的確なリスク管理及び法令を遵守した運営が確保されると認められること。 -/
-@[provision "34_2/6/3", term "外国銀行グループの的確なリスク管理及び法令遵守"
-    en "proper risk management and compliance of the foreign bank group" status "open"]
+@[provision "34_2/6/3", term "外国銀行グループの的確なリスク管理及び法令遵守" paraphrase "的確なリスク管理及び法令を遵守した運営が確保される" en "proper risk management and compliance of the foreign bank group" status "open"]
 def «第三十四条の二第六項第三号の基準» (x : «第三十四条の二の認可の申請») : Prop :=
   x.«第三十四条の二_外国銀行グループの的確なリスク管理及び法令を遵守した運営が確保される» = true
 
@@ -877,8 +873,7 @@ instance (x : «第三十四条の二の認可の申請») : Decidable («第三
 
 /-- 第六項: 金融庁長官は、前項の規定による認可の申請があつたときは、基準に適合するかどうかを審査するものとする
 （期限の定めはない。）。 -/
-@[provision "34_2/6", term "外国銀行グループの認可の審査"
-    en "examination of application for authorization for a foreign bank group"]
+@[provision "34_2/6", term "外国銀行グループの認可の審査" paraphrase "前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査する" en "examination of application for authorization for a foreign bank group"]
 def «第三十四条の二第六項_審査義務» (x : «第三十四条の二の認可の申請») : Option Deadline :=
   if («第三十四条の二第五項_認可申請書の提出義務» x).isSome ∧
       x.«第三十四条の二_認可申請書を提出した日».isSome then

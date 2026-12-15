@@ -39,6 +39,7 @@ structure «第五十七条の四第一号の事実» where
   その提供を受けるために必要な事項であつて内閣府令で定めるものの登記をしたか。 -/
   «第五十七条の四_第一号の内閣府令で定める事項の登記をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "57_4/1/1", term "第二十条第六項の規定による措置をとることとする" en "has decided to take the measure under Article 20(6)"] «銀行法».«第五十七条の四第一号の事実».«第五十七条の四_第二十条第六項の規定による措置をとることとした»
 
 /-- 第一項第一号: 第二十条第六項の規定による措置を、同項に規定する中間貸借対照表等、中間連結貸借対照表等
 又は連結貸借対照表等についてとつた。 -/
@@ -67,9 +68,7 @@ instance (x : «第五十七条の四第一号の事実») :
 
 /-- 第一項第一号: 中間貸借対照表等、中間連結貸借対照表等及び連結貸借対照表等の内容である情報について
 その提供を受けるために必要な事項であつて内閣府令で定めるものの登記をした（事項は内閣府令で定める。）。 -/
-@[provision "57_4/1/1", term "情報の提供を受けるために必要な事項であつて内閣府令で定めるもの（銀行）"
-    en "matters necessary for receiving the information, specified by Cabinet Office Order (bank)"
-    status "delegated"]
+@[provision "57_4/1/1", term "その提供を受けるために必要な事項であつて内閣府令で定めるもの" context "銀行" en "matters necessary for receiving the information, specified by Cabinet Office Order (bank)" status "delegated"]
 def «第五十七条の四第一号_内閣府令で定める事項の登記をした» (x : «第五十七条の四第一号の事実») : Prop :=
   x.«第五十七条の四_第一号の内閣府令で定める事項の登記をした» = true
 
@@ -80,8 +79,7 @@ instance (x : «第五十七条の四第一号の事実») :
 /-- 第一項第一号: 銀行は、第二十条第六項の規定による措置をとることとするときは、同項に規定する中間貸借
 対照表等、中間連結貸借対照表等及び連結貸借対照表等の内容である情報についてその提供を受けるために必要な
 事項であつて内閣府令で定めるものの登記をしなければならない（時期の定めがない。）。 -/
-@[provision "57_4/1/1", term "電磁的方法による措置に係る登記の義務（銀行）"
-    en "duty to register matters for the electronic disclosure measure (bank)"]
+@[provision "57_4/1/1", term "次に掲げる事項の登記" context "銀行" en "duty to register matters for the electronic disclosure measure (bank)"]
 def «第五十七条の四第一号_登記の義務» (x : «第五十七条の四第一号の事実») : Option Deadline :=
   if «第五十七条の四第一号_措置をとることとする» x then some .continuing else none
 
@@ -109,6 +107,7 @@ structure «第五十七条の四第二号の事実» where
   ために必要な事項であつて内閣府令で定めるものの登記をしたか。 -/
   «第五十七条の四_第二号の内閣府令で定める事項の登記をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "57_4/1/2", term "第五十二条の二十八第五項の規定による措置をとることとする" en "has decided to take the measure under Article 52-28(5)"] «銀行法».«第五十七条の四第二号の事実».«第五十七条の四_第五十二条の二十八第五項の規定による措置をとることとした»
 
 /-- 第一項第二号: 第五十二条の二十八第五項の規定による措置を、中間連結貸借対照表等又は連結貸借対照表等に
 ついてとつた。 -/
@@ -139,9 +138,7 @@ instance (x : «第五十七条の四第二号の事実») :
 
 /-- 第一項第二号: 中間連結貸借対照表等及び連結貸借対照表等の内容である情報について不特定多数の者がその
 提供を受けるために必要な事項であつて内閣府令で定めるものの登記をした（事項は内閣府令で定める。）。 -/
-@[provision "57_4/1/2", term "情報の提供を受けるために必要な事項であつて内閣府令で定めるもの（銀行持株会社）"
-    en "matters necessary for receiving the information, specified by Cabinet Office Order (bank holding company)"
-    status "delegated"]
+@[provision "57_4/1/2", term "その提供を受けるために必要な事項であつて内閣府令で定めるもの" context "銀行持株会社" en "matters necessary for receiving the information, specified by Cabinet Office Order (bank holding company)" status "delegated"]
 def «第五十七条の四第二号_内閣府令で定める事項の登記をした» (x : «第五十七条の四第二号の事実») : Prop :=
   x.«第五十七条の四_第二号の内閣府令で定める事項の登記をした» = true
 
@@ -152,8 +149,7 @@ instance (x : «第五十七条の四第二号の事実») :
 /-- 第一項第二号: 銀行持株会社は、第五十二条の二十八第五項の規定による措置をとることとするときは、中間連結
 貸借対照表等及び連結貸借対照表等の内容である情報について不特定多数の者がその提供を受けるために必要な事項
 であつて内閣府令で定めるものの登記をしなければならない（時期の定めがない。）。 -/
-@[provision "57_4/1/2", term "電磁的方法による措置に係る登記の義務（銀行持株会社）"
-    en "duty to register matters for the electronic disclosure measure (bank holding company)"]
+@[provision "57_4/1/2", term "次に掲げる事項の登記" context "銀行持株会社" en "duty to register matters for the electronic disclosure measure (bank holding company)"]
 def «第五十七条の四第二号_登記の義務» (x : «第五十七条の四第二号の事実») : Option Deadline :=
   if «第五十七条の四第二号_措置をとることとする» x then some .continuing else none
 

@@ -51,6 +51,8 @@ structure «第十七条の六第一項第三号の取得の事実» where
   /-- 当該株式等の取得によつて相当の期間内に当該会社の経営の状況が改善されることが見込まれるか（判断を要する。）。 -/
   «第十七条の六_相当の期間内に経営の状況が改善されることが見込まれる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_6/1/10", term "銀行又はその子会社の取引先である" en "is a business partner of the bank or its subsidiary"] «銀行法施行規則».«第十七条の六第一項第三号の取得の事実».«第十七条の六_発行する会社が取引先である会社である»
+attribute [provision "17_6/1/3", term "当該銀行又はその子会社に対する当該会社の債務を消滅させるために行う" en "is made to extinguish the company's debts owed to the bank or its subsidiary"] «銀行法施行規則».«第十七条の六第一項第三号の取得の事実».«第十七条の六_会社の債務を消滅させるために行う»
 
 /-- 第一項第九号: 議決権の処分の根拠となる第十七条の二の規定。 -/
 @[provision "17_6/1/9"]
@@ -77,6 +79,9 @@ structure «第十七条の六第一項第九号の事実» where
   /-- そのため当該議決権を処分することができないか。 -/
   «第十七条の六第九号_議決権を処分することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_6/1/9", term "処分の根拠となる規定" paraphrase "第十七条の二第十二項の規定による処分" en "provision on which the disposal is based"] «銀行法施行規則».«第十七条の六第一項第九号の事実».«第十七条の六第九号_処分の根拠»
+attribute [provision "17_6/1/9", term "処分を行おうとする日" paraphrase "処分を行おうとするとき" en "date on which the disposal is to be made"] «銀行法施行規則».«第十七条の六第一項第九号の事実».«第十七条の六第九号_処分を行おうとする日»
+attribute [provision "17_6/1/9", term "当該議決権を処分することができない" en "is unable to dispose of the voting rights"] «銀行法施行規則».«第十七条の六第一項第九号の事実».«第十七条の六第九号_議決権を処分することができない»
 
 /-- 第一項第十号: 承認の対象となる理由。 -/
 @[provision "17_6/1/10"]
@@ -124,6 +129,11 @@ structure «第十七条の六第一項第十号の事実» where
   /-- 第三項: 提出された処分の方法に関する方針が妥当なものであるか（判断を要する。）。 -/
   «第十七条の六第三項_処分の方法に関する方針が妥当である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_6/1/10", term "承認の対象となる理由" paraphrase "その他の合理的な理由" en "reason that is subject to the approval"] «銀行法施行規則».«第十七条の六第一項第十号の事実».«第十七条の六第十号_理由»
+attribute [provision "17_6/1/10", term "金融庁長官の承認を受けた日" paraphrase "あらかじめ金融庁長官の承認を受けた" en "date of receiving the Commissioner's approval"] «銀行法施行規則».«第十七条の六第一項第十号の事実».«第十七条の六第十号_金融庁長官の承認を受けた日»
+attribute [provision "17_6/2", term "承認申請書を金融庁長官に提出した日" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "date of submitting the application for approval"] «銀行法施行規則».«第十七条の六第一項第十号の事実».«第十七条の六第二項_承認申請書を提出した日»
+attribute [provision "17_6/2", term "承認申請書に添付した書面" paraphrase "承認申請書に次に掲げる書面を添付して" en "documents attached to the application for approval"] «銀行法施行規則».«第十七条の六第一項第十号の事実».«第十七条の六第二項_添付した書面»
+attribute [provision "17_6/3", term "承認の申請を審査した" paraphrase "審査するものとする" en "has had the application examined by the Commissioner"] «銀行法施行規則».«第十七条の六第一項第十号の事実».«第十七条の六第三項_金融庁長官が審査した»
 
 /-- 第一項各号: 生じた事由。 -/
 @[provision "17_6/1"]
@@ -145,6 +155,8 @@ structure «第十七条の六の事由の事実» where
   /-- その事由により基準議決権数を超えて取得し、又は保有することとなる日。 -/
   «第十七条の六_基準議決権数を超えることとなる日» : Date
   deriving Repr, DecidableEq
+attribute [provision "17_6/1", term "生じた事由" paraphrase "内閣府令で定める事由は、次に掲げる事由とする" en "event that occurred"] «銀行法施行規則».«第十七条の六の事由の事実».«第十七条の六_生じた事由»
+attribute [provision "17_6/2/3", term "基準議決権数を超えて取得し、又は保有することとなる日" paraphrase "基準議決権数を超えて取得し、又は保有することとなつた" en "date on which the voting rights come to be acquired or held in excess of the threshold number"] «銀行法施行規則».«第十七条の六の事由の事実».«第十七条の六_基準議決権数を超えることとなる日»
 
 /-! ## 第一項第一号から第八号まで -/
 
@@ -176,8 +188,7 @@ instance (f : «第十七条の六第一項第三号の取得の事実») :
   unfold «第十七条の六第一項第三号_合理的な経営改善のための計画»; infer_instance
 
 /-- 第一項第三号括弧書: 相当の期間内に当該会社の経営の状況が改善されることが見込まれる（判断を要する。）。 -/
-@[provision "17_6/1/3", term "相当の期間内に経営の状況が改善されることが見込まれる"
-    en "expected to improve the company's management within a reasonable period" status "open"]
+@[provision "17_6/1/3", term "相当の期間内に当該会社の経営の状況が改善されることが見込まれる" en "is expected to improve the company's business condition within a reasonable period" status "open"]
 def «第十七条の六第一項第三号_相当の期間内に改善が見込まれる» (f : «第十七条の六第一項第三号の取得の事実») : Prop :=
   f.«第十七条の六_相当の期間内に経営の状況が改善されることが見込まれる» = true
 
@@ -266,7 +277,7 @@ instance (r : «第十七条の二_銀行の関係») (x : «第十七条の六�
   unfold «第十七条の六第一項第九号_処分の対象の会社»; split <;> infer_instance
 
 /-- 第一項第九号: やむを得ないと認められる理由（判断を要する。）。 -/
-@[provision "17_6/1/9", term "やむを得ないと認められる理由（議決権の処分）"
+@[provision "17_6/1/9", term "やむを得ないと認められる理由" context "議決権の処分"
     en "unavoidable reason (disposal of voting rights)" status "open"]
 def «第十七条の六第一項第九号_やむを得ないと認められる理由» (x : «第十七条の六第一項第九号の事実») : Prop :=
   x.«第十七条の六第九号_やむを得ないと認められる理由がある» = true
@@ -302,7 +313,7 @@ instance (r : «第十七条の二_銀行の関係») (x : «第十七条の六�
 /-! ## 第一項第十号 -/
 
 /-- 第一項第十号: その他の合理的な理由（判断を要する。）。 -/
-@[provision "17_6/1/10", term "合理的な理由（議決権の保有の承認）"
+@[provision "17_6/1/10", term "合理的な理由" context "議決権の保有の承認"
     en "reasonable grounds (approval of holding voting rights)" status "open"]
 def «第十七条の六第一項第十号_合理的な理由» (x : «第十七条の六第一項第十号の事実») : Prop :=
   x.«第十七条の六第十号_合理的な理由である» = true
@@ -422,7 +433,7 @@ instance (x : «第十七条の六第一項第十号の事実») : Decidable («
 
 /-- 第二項: 銀行は、前項第十号の承認を受けようとするときは、承認申請書に次に掲げる書面を添付して金融庁長官に提出しなけ
 ればならない。事由 x が第十号の承認に係るものであるとき、基準議決権数を超えることとなる日に先立つて（あらかじめ）。 -/
-@[provision "17_6/2", term "第十七条の六第一項第十号の承認の申請" en "application for approval under Article 17-6(1)(x)"]
+@[provision "17_6/2", term "第一項第十号の承認の申請" paraphrase "前項第十号の承認を受けようとするときは、承認申請書" en "application for approval under paragraph (1)(x)"]
 def «第十七条の六第二項_承認申請書の提出義務» (r : «第十七条の二_銀行の関係») (x : «第十七条の六の事由の事実») :
     Option Deadline :=
   match x.«第十七条の六_生じた事由» with
@@ -451,8 +462,7 @@ instance (r : «第十七条の二_銀行の関係») (x : «第十七条の六�
 
 /-- 第三項: 当該申請をした銀行が基準議決権数を超えて議決権を所有し、又は保有することについて合理的な理由がある
 （判断を要する。）。 -/
-@[provision "17_6/3", term "基準議決権数を超えて所有し又は保有することについての合理的な理由"
-    en "reasonable grounds for holding voting rights above the threshold" status "open"]
+@[provision "17_6/3", term "基準議決権数を超えて議決権を所有し、又は保有することについて合理的な理由がある" en "has reasonable grounds for owning or holding voting rights exceeding the threshold number of voting rights" status "open"]
 def «第十七条の六第三項_合理的な理由がある» (y : «第十七条の六第一項第十号の事実») : Prop :=
   y.«第十七条の六第三項_超えて所有又は保有することに合理的な理由がある» = true
 
@@ -460,8 +470,7 @@ instance (y : «第十七条の六第一項第十号の事実») : Decidable («
   unfold «第十七条の六第三項_合理的な理由がある»; infer_instance
 
 /-- 第三項: 提出される処分の方法に関する方針が妥当なものである（判断を要する。）。 -/
-@[provision "17_6/3", term "処分の方法に関する方針の妥当性"
-    en "appropriateness of the policy on the method of disposal" status "open"]
+@[provision "17_6/3", term "処分の方法に関する方針が妥当なものである" en "has an appropriate policy on the method of disposal" status "open"]
 def «第十七条の六第三項_方針が妥当» (y : «第十七条の六第一項第十号の事実») : Prop :=
   y.«第十七条の六第三項_処分の方法に関する方針が妥当である» = true
 
@@ -480,7 +489,7 @@ instance (y : «第十七条の六第一項第十号の事実») : Decidable («
 /-- 第三項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした銀行が基準議決権数を超えて議決権を
 所有し、又は保有することについて合理的な理由があるかどうか、及び処分の方法に関する方針が妥当なものであるかどうかを
 審査するものとする（期限の定めがない。）。 -/
-@[provision "17_6/3", term "承認の申請の審査" en "examination of the application for approval"]
+@[provision "17_6/3", term "承認の申請の審査" paraphrase "妥当なものであるかどうかを審査する" en "examination of the application for approval"]
 def «第十七条の六第三項_審査義務» (r : «第十七条の二_銀行の関係») (x : «第十七条の六の事由の事実») : Option Deadline :=
   match x.«第十七条の六_生じた事由» with
   | .«金融庁長官の承認に係る場合» y =>

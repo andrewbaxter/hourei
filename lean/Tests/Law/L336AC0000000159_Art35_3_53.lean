@@ -38,64 +38,64 @@ def «未了» : «届出及び通知» := ⟨none, false, false, [], [], false�
 
 /-- 認可を受けた一部の休止（2026-06-01 から）。 -/
 def «休止» : «業務の休廃止» :=
-  ⟨«機関», .«休止», .«一部», «休止日», false, some ⟨2026, 5, 20⟩, «未了», none, «未了»⟩
+  ⟨.«休止», .«一部», «休止日», false, some ⟨2026, 5, 20⟩, «未了», none, «未了»⟩
 
 /-- 天災による休止（2026-06-01）、2026-07-01 再開。 -/
 def «再開通知» : «届出及び通知» :=
   ⟨some ⟨2026, 7, 1⟩, true, true, [⟨«加入契約», some ⟨2026, 7, 1⟩⟩], [⟨«他機関», some ⟨2026, 7, 1⟩⟩], true⟩
 
 def «天災» : «業務の休廃止» :=
-  ⟨«機関», .«休止», .«全部», «休止日», true, none, «通知済», some ⟨2026, 7, 1⟩, «再開通知»⟩
+  ⟨.«休止», .«全部», «休止日», true, none, «通知済», some ⟨2026, 7, 1⟩, «再開通知»⟩
 
 /-! ### 第一項 -/
 
-example : «第一項の認可を受ける義務» «休止» = some (.inAdvanceOf «休止日») := by decide
-example : «第一項の認可を受ける義務» { «休止» with «休止又は廃止» := .«廃止» } = some (.inAdvanceOf «休止日») := by
+example : «第一項の認可を受ける義務» «機関» «休止» = some (.inAdvanceOf «休止日») := by decide
+example : «第一項の認可を受ける義務» «機関» { «休止» with «休止又は廃止» := .«廃止» } = some (.inAdvanceOf «休止日») := by
   decide
 /-- やむを得ない理由による休止は認可を要しない。 -/
-example : «第一項の認可を受ける義務» «天災» = none := by decide
+example : «第一項の認可を受ける義務» «機関» «天災» = none := by decide
 /-- やむを得ない理由による廃止でも認可を要する。 -/
-example : «第一項の認可を受ける義務» { «天災» with «休止又は廃止» := .«廃止» } = some (.inAdvanceOf «休止日») := by
+example : «第一項の認可を受ける義務» «機関» { «天災» with «休止又は廃止» := .«廃止» } = some (.inAdvanceOf «休止日») := by
   decide
-example : «第一項の認可を受ける義務» { «休止» with «機関» := ⟨none, []⟩ } = none := by decide
-example : «第一項の認可を受ける義務を満たす» «休止» := by decide
+example : «第一項の認可を受ける義務» ⟨none, []⟩ «休止» = none := by decide
+example : «第一項の認可を受ける義務を満たす» «機関» «休止» := by decide
 /-- 休止の日当日の認可は足り、翌日は足りない。 -/
-example : «第一項の認可を受ける義務を満たす» { «休止» with «休廃止の認可を受けた日» := some «休止日» } := by decide
-example : ¬ «第一項の認可を受ける義務を満たす» { «休止» with «休廃止の認可を受けた日» := some ⟨2026, 6, 2⟩ } := by
+example : «第一項の認可を受ける義務を満たす» «機関» { «休止» with «休廃止の認可を受けた日» := some «休止日» } := by decide
+example : ¬ «第一項の認可を受ける義務を満たす» «機関» { «休止» with «休廃止の認可を受けた日» := some ⟨2026, 6, 2⟩ } := by
   decide
-example : ¬ «第一項の認可を受ける義務を満たす» { «休止» with «休廃止の認可を受けた日» := none } := by decide
+example : ¬ «第一項の認可を受ける義務を満たす» «機関» { «休止» with «休廃止の認可を受けた日» := none } := by decide
 
 /-! ### 第二項 -/
 
-example : «休止の届出義務» «天災» = some .immediately := by decide
-example : «休止の通知義務» «天災» = some .immediately := by decide
-example : «休止の届出義務» «休止» = none := by decide
-example : «再開の届出義務» «天災» = some .immediately := by decide
-example : «再開の通知義務» «天災» = some .immediately := by decide
-example : «再開の届出義務» { «天災» with «休止した業務を再開した日» := none } = none := by decide
-example : «休止の届出義務を満たす» «天災» := by decide
-example : «休止の通知義務を満たす» «天災» := by decide
-example : «再開の届出義務を満たす» «天災» := by decide
-example : «再開の通知義務を満たす» «天災» := by decide
+example : «休止の届出義務» «機関» «天災» = some .immediately := by decide
+example : «休止の通知義務» «機関» «天災» = some .immediately := by decide
+example : «休止の届出義務» «機関» «休止» = none := by decide
+example : «再開の届出義務» «機関» «天災» = some .immediately := by decide
+example : «再開の通知義務» «機関» «天災» = some .immediately := by decide
+example : «再開の届出義務» «機関» { «天災» with «休止した業務を再開した日» := none } = none := by decide
+example : «休止の届出義務を満たす» «機関» «天災» := by decide
+example : «休止の通知義務を満たす» «機関» «天災» := by decide
+example : «再開の届出義務を満たす» «機関» «天災» := by decide
+example : «再開の通知義務を満たす» «機関» «天災» := by decide
 /-- 理由を付していない。 -/
-example : ¬ «休止の届出義務を満たす» { «天災» with «休止の届出及び通知» := { «通知済» with «届出に理由を付した» := false } } := by
+example : ¬ «休止の届出義務を満たす» «機関» { «天災» with «休止の届出及び通知» := { «通知済» with «届出に理由を付した» := false } } := by
   decide
 /-- 加入業者に通知していない。 -/
 example : ¬ «休止の通知義務を満たす»
-    { «天災» with «休止の届出及び通知» := { «通知済» with «加入業者への通知» := [⟨«加入契約», none⟩] } } := by decide
+    «機関» { «天災» with «休止の届出及び通知» := { «通知済» with «加入業者への通知» := [⟨«加入契約», none⟩] } } := by decide
 /-- 他の指定信用情報機関に通知していない。 -/
 example : ¬ «休止の通知義務を満たす»
-    { «天災» with «休止の届出及び通知» := { «通知済» with «他の機関への通知» := [⟨«他機関», none⟩] } } := by decide
+    «機関» { «天災» with «休止の届出及び通知» := { «通知済» with «他の機関への通知» := [⟨«他機関», none⟩] } } := by decide
 /-- 指定信用情報機関でない機関には通知を要しない。 -/
 example : «休止の通知義務を満たす»
-    { «天災» with «休止の届出及び通知» := { «通知済» with «他の機関への通知» := [⟨⟨none, []⟩, none⟩] } } := by decide
+    «機関» { «天災» with «休止の届出及び通知» := { «通知済» with «他の機関への通知» := [⟨⟨none, []⟩, none⟩] } } := by decide
 /-- 再開の届出が再開の前日。 -/
 example : ¬ «再開の届出義務を満たす»
-    { «天災» with «再開の届出及び通知» := { «通知済» with «大臣に届け出た日» := some ⟨2026, 6, 30⟩ } } := by decide
+    «機関» { «天災» with «再開の届出及び通知» := { «通知済» with «大臣に届け出た日» := some ⟨2026, 6, 30⟩ } } := by decide
 
 /-! ### 第三項 -/
 
-def «使用不能» : «休止中の使用不能» := ⟨«天災», true⟩
+def «使用不能» : «休止中の使用不能» := ⟨«機関», «天災», true⟩
 
 example : «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ «使用不能» := by decide
 /-- 再開の前日まで該当し、再開の日には該当しない。 -/
@@ -105,8 +105,8 @@ example : ¬ «第三項の適用除外に該当する» ⟨2026, 5, 31⟩ «使
 example : ¬ «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ { «使用不能» with «保有する特定信用情報を使用することができない» := false } := by
   decide
 /-- 認可を受けた休止も該当し、認可のない休止は該当しない。 -/
-example : «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ ⟨«休止», true⟩ := by decide
-example : ¬ «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ ⟨{ «休止» with «休廃止の認可を受けた日» := none }, true⟩ := by decide
+example : «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ ⟨«機関», «休止», true⟩ := by decide
+example : ¬ «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ ⟨«機関», { «休止» with «休廃止の認可を受けた日» := none }, true⟩ := by decide
 
 /-- 第三十条の二の調査（カードの交付 2026-06-15）。 -/
 def «交付» : «包括信用購入あつせん業者によるカード等の交付等» :=
@@ -155,16 +155,16 @@ example : «第三十条の五の五第二項の義務» «使用不能» «算�
 example : «第三十条の五の五第二項の義務» { «使用不能» with «保有する特定信用情報を使用することができない» := false }
     «算定の事実» = some (.inAdvanceOf ⟨2026, 6, 15⟩) := by decide
 
-#vector «第一項の認可を受ける義務» «休止»
-#vector «第一項の認可を受ける義務を満たす» «休止»
-#vector «休止の届出義務» «天災»
-#vector «休止の通知義務» «天災»
-#vector «再開の届出義務» «天災»
-#vector «再開の通知義務» «天災»
-#vector «休止の届出義務を満たす» «天災»
-#vector «休止の通知義務を満たす» «天災»
-#vector «再開の届出義務を満たす» «天災»
-#vector «再開の通知義務を満たす» «天災»
+#vector «第一項の認可を受ける義務» «機関» «休止»
+#vector «第一項の認可を受ける義務を満たす» «機関» «休止»
+#vector «休止の届出義務» «機関» «天災»
+#vector «休止の通知義務» «機関» «天災»
+#vector «再開の届出義務» «機関» «天災»
+#vector «再開の通知義務» «機関» «天災»
+#vector «休止の届出義務を満たす» «機関» «天災»
+#vector «休止の通知義務を満たす» «機関» «天災»
+#vector «再開の届出義務を満たす» «機関» «天災»
+#vector «再開の通知義務を満たす» «機関» «天災»
 #vector «第三項の適用除外に該当する» ⟨2026, 6, 15⟩ «使用不能»
 #vector «第三十条の二第三項の義務» «使用不能» «交付の事実»
 #vector «第三十条の五の五第二項の義務» «使用不能» «算定の事実»

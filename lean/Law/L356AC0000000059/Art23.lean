@@ -54,8 +54,7 @@ instance (x : «会社法第四百三十三条の請求の事実») :
 
 /-- 第一項: 会社法第四百三十三条の規定は、銀行の会計帳簿及びこれに関する資料については、適用しない。
 請求を受けた会社が銀行であるときは、同条は適用されない。 -/
-@[provision "23/1", term "会社法第四百三十三条の適用除外（銀行）"
-    en "non-application of Companies Act Article 433 to banks' accounting books"]
+@[provision "23/1", term "会社法第四百三十三条の適用除外" paraphrase "銀行の会計帳簿及びこれに関する資料については、適用しない" en "non-application of Companies Act Article 433 to banks' accounting books"]
 def «第二十三条_会社法第四百三十三条を適用しない» (x : «第二十三条の会計帳簿の閲覧等の請求») : Prop :=
   «銀行» x.«第二十三条_請求を受けた会社»
 

@@ -24,6 +24,8 @@ import Law.L336AC0000000159.Art35_20
   生じ提供するまで続く義務（`.continuing`）とする。
 -/
 
+-- lint: allow party-duplicate 35_21/1 第三号の立替払取次業者としてこの者がそのために交付をする包括信用購入あつせん業者（«立替払取次ぎをする者としての事実».«ために交付をする者»）と、第四号でこの者がそのために交付をする立替払取次業者がそのために交付をする包括信用購入あつせん業者（«ために交付をする立替払取次ぎをする者».«ために交付をする者»）は別の者であり、どちらも «立替払取次ぎをする者» の同じ欄に当たるので役割名では区別できない。
+
 open Horei
 
 namespace «割賦販売法»
@@ -62,6 +64,9 @@ structure «提供の請求» where
   /-- 協会が当該情報を提供したか。 -/
   «提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_21/1", term "前条に規定する情報" en "information under the preceding Article"] «割賦販売法».«第三十五条の二十一».«提供の請求».«情報»
+attribute [provision "35_21/1", term "その情報を保有している" paraphrase "その保有する前条に規定する情報" en "the association holds the information"] «割賦販売法».«第三十五条の二十一».«提供の請求».«協会が保有している»
+attribute [provision "35_21/1", term "当該情報を提供した" paraphrase "当該情報を提供しなければならない" en "the association has provided the information"] «割賦販売法».«第三十五条の二十一».«提供の請求».«提供した»
 
 /-! ## 第一項 -/
 
@@ -92,7 +97,7 @@ instance (x : «提供の請求») : Decidable («請求をすることができ
   unfold «請求をすることができる会員»; infer_instance
 
 /-- 第一項: 正当な理由がある場合（評価を要する概念）。 -/
-@[provision "35_21/1", term "正当な理由（認定割賦販売協会による情報提供）"
+@[provision "35_21/1", term "正当な理由" context "認定割賦販売協会による情報提供"
     en "justifiable grounds (provision of information by a certified installment sales association)"
     status "open"]
 def «正当な理由» (x : «提供の請求») : Prop :=

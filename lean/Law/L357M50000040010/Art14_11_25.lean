@@ -36,6 +36,7 @@ structure «第十四条の十一の二十五_手数料等の種類» where
   含む。）に係る情報を提供したか。 -/
   «第十四条の十一の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_25/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has provided information on the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第十四条の十一の二十五_手数料等の種類».«第十四条の十一の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した»
 
 /-- 第一項: 銀行が一の特定預金等契約の締結に先立つて顧客に提供した、顧客が支払うべき対価に関する情報。 -/
 @[provision "14_11_25/1"]
@@ -53,6 +54,9 @@ structure «第十四条の十一の二十五の対価の情報» where
   /-- ただし書: 情報の提供をすることができない理由を提供したか。 -/
   «第十四条の十一の二十五_情報の提供をすることができない理由を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_25/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法" en "has provided information on the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報».«第十四条の十一の二十五_合計額若しくはその上限額又は計算方法を提供した»
+attribute [provision "14_11_25/1", term "情報の提供をすることができない旨を提供した" paraphrase "その旨及びその理由" en "has provided a statement that the information cannot be provided"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報».«第十四条の十一の二十五_情報の提供をすることができない旨を提供した»
+attribute [provision "14_11_25/1", term "情報の提供をすることができない理由を提供した" paraphrase "その旨及びその理由" en "has provided the reason why the information cannot be provided"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報».«第十四条の十一の二十五_情報の提供をすることができない理由を提供した»
 
 /-! ## 第一項 -/
 
@@ -77,8 +81,7 @@ instance (x : «第十四条の十一の二十五の対価の情報») :
   unfold «第十四条の十一の二十五_種類ごとの金額等及び合計額等を提供した»; infer_instance
 
 /-- 第一項ただし書: これらの事項に係る情報の提供をすることができない場合（判断を要する）。 -/
-@[provision "14_11_25/1", term "手数料等に係る情報の提供をすることができない場合"
-    en "case where information on the fees, etc. cannot be provided" status "open"]
+@[provision "14_11_25/1", term "これらの事項に係る情報の提供をすることができない場合" en "case where information on the fees, etc. cannot be provided" status "open"]
 def «第十四条の十一の二十五_情報の提供をすることができない場合» (x : «第十四条の十一の二十五の対価の情報») :
     Prop :=
   x.«第十四条の十一の二十五_これらの事項に係る情報の提供をすることができない» = true
@@ -101,8 +104,7 @@ instance (x : «第十四条の十一の二十五の対価の情報») :
 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を
 含む。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の提供を
 することができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
-@[provision "14_11_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
+@[provision "14_11_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" context "特定預金等契約" paraphrase "第三十七条の三第一項第四号に規定する内閣府令で定めるもの" en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
 def «第十四条の十一の二十五の対価に関する事項を提供した» (x : «第十四条の十一の二十五の対価の情報») : Prop :=
   if «第十四条の十一の二十五_情報の提供をすることができない場合» x then
     «第十四条の十一の二十五_その旨及びその理由を提供した» x

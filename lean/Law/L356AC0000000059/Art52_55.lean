@@ -62,15 +62,17 @@ structure «第五十二条の五十五の命令の事実» where
   限つて問う。 -/
   «第五十二条の五十五_命ずる措置が監督上必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_55/1", term "判断の基礎とした状況" paraphrase "業務又は財産の状況" en "condition on which the determination was based"] «銀行法».«第五十二条の五十五の命令の事実».«第五十二条の五十五の判断の基礎とした状況»
+attribute [provision "52_55/1", term "銀行代理業の健全かつ適切な運営を確保するため必要があると認めた" paraphrase "銀行代理業の健全かつ適切な運営を確保するため必要があると認める" en "the Prime Minister has deemed it necessary to ensure the sound and appropriate operation of the bank agency services"] «銀行法».«第五十二条の五十五の命令の事実».«第五十二条の五十五_銀行代理業の健全かつ適切な運営を確保するため必要があると認めた»
+attribute [provision "52_55/1", term "命ずる措置" paraphrase "業務の内容及び方法の変更その他監督上必要な措置" en "measure ordered"] «銀行法».«第五十二条の五十五の命令の事実».«第五十二条の五十五_命ずる措置»
+attribute [provision "52_55/1", term "監督上必要な措置である" paraphrase "監督上必要な措置" en "is a measure necessary for supervision"] «銀行法».«第五十二条の五十五の命令の事実».«第五十二条の五十五_命ずる措置が監督上必要である»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行代理業者の業務又は財産の状況に照らして、当該銀行代理業者の銀行代理業の健全かつ適切な運営を
 確保するため必要があると認めるとき（判断を要する事項）。 -/
 @[provision "52_55/1",
-    term "銀行代理業者の業務又は財産の状況に照らして銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき"
-    en "when deemed necessary, in light of a bank agent's business or financial condition, to ensure the sound and appropriate operation of its bank agency services"
-    status "open"]
+    term "銀行代理業者の業務又は財産の状況に照らして、当該銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認める" en "deems it necessary, in light of the bank agent's business or financial condition, to ensure the sound and appropriate operation of its bank agency services" status "open"]
 def «第五十二条の五十五の必要があると認める» (x : «第五十二条の五十五の命令の事実») : Prop :=
   (x.«第五十二条の五十五の判断の基礎とした状況» = .«銀行代理業者の業務の状況» ∨
     x.«第五十二条の五十五の判断の基礎とした状況» = .«銀行代理業者の財産の状況») ∧
@@ -80,7 +82,7 @@ instance (x : «第五十二条の五十五の命令の事実») : Decidable («
   unfold «第五十二条の五十五の必要があると認める»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_55/1", term "その必要の限度において（第五十二条の五十五）"
+@[provision "52_55/1", term "その必要の限度において" context "第五十二条の五十五"
     en "to the extent necessary (Article 52-55)" status "open"]
 def «第五十二条の五十五の必要の限度において» (x : «第五十二条の五十五の命令の事実») : Prop :=
   x.«第五十二条の五十五_命令がその必要の限度においてのものである»
@@ -89,7 +91,7 @@ instance (x : «第五十二条の五十五の命令の事実») : Decidable («
   unfold «第五十二条の五十五の必要の限度において»; infer_instance
 
 /-- 第一項: 監督上必要な措置（判断を要する事項）。業務の内容及び方法の変更は、その例示として常に含まれる。 -/
-@[provision "52_55/1", term "監督上必要な措置（第五十二条の五十五）"
+@[provision "52_55/1", term "監督上必要な措置" context "第五十二条の五十五"
     en "measures necessary for supervisory purposes (Article 52-55)" status "open"]
 def «第五十二条の五十五の監督上必要な措置» (x : «第五十二条の五十五の命令の事実») : Prop :=
   x.«第五十二条の五十五_命ずる措置» = .«業務の内容及び方法の変更» ∨
@@ -111,8 +113,7 @@ instance (x : «第五十二条の五十五の命令の事実») : Decidable («
 /-- 第一項: 内閣総理大臣は、銀行代理業者の業務又は財産の状況に照らして、当該銀行代理業者の銀行代理業の健全
 かつ適切な運営を確保するため必要があると認めるときは、当該銀行代理業者に対し、その必要の限度において、業務の
 内容及び方法の変更その他監督上必要な措置を命ずることができる。 -/
-@[provision "52_55/1", term "銀行代理業者に対する業務改善命令"
-    en "business improvement order to a bank agent"]
+@[provision "52_55/1", term "銀行代理業者に対する業務改善命令" paraphrase "業務の内容及び方法の変更その他監督上必要な措置を命ずることができる" en "business improvement order to a bank agent"]
 def «第五十二条の五十五_監督上必要な措置を命ずることができる» (x : «第五十二条の五十五の命令の事実») : Prop :=
   «第五十二条の五十五の相手方» x ∧
   «第五十二条の五十五の必要があると認める» x ∧

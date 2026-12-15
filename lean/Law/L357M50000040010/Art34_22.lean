@@ -46,6 +46,7 @@ structure «第三十四条の二十二第二項の吸収分割の事実» where
   （第二条の `«主体»` の番号）。 -/
   «吸収分割による事業の承継により当該銀行持株会社が子会社とした会社の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "34_22/2", term "吸収分割により事業を承継したことにより子会社とした会社" paraphrase "吸収分割により事業を承継したことにより銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "company made a subsidiary by succeeding to business through absorption-type split"] «銀行法施行規則».«第三十四条の二十二第二項の吸収分割の事実».«吸収分割による事業の承継により当該銀行持株会社が子会社とした会社の番号»
 
 /-- 第三項: 当該銀行持株会社が法第五十二条の三十五第三項の認可を受けてした事業の譲受けに関する事実。 -/
 @[provision "34_22/3"]
@@ -54,6 +55,7 @@ structure «第三十四条の二十二第三項の事業の譲受けの事実»
   （第二条の `«主体»` の番号）。 -/
   «事業の譲受けにより当該銀行持株会社が子会社とした会社の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "34_22/3", term "事業の譲受けをしたことにより子会社とした会社" paraphrase "事業の譲受けをしたことにより銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "company made a subsidiary by the acquisition of business"] «銀行法施行規則».«第三十四条の二十二第三項の事業の譲受けの事実».«事業の譲受けにより当該銀行持株会社が子会社とした会社の番号»
 
 /-! ## 共通: 銀行等・子会社 -/
 

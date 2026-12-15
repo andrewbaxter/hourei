@@ -106,6 +106,10 @@ structure «第一項の事実» where
   /-- その有無について意見を聴いた事由。 -/
   «意見を聴いた事由» : List «事由»
   deriving Repr, DecidableEq
+attribute [provision "39_2/1", term "しようとする登録" paraphrase "第三十三条第一項の登録をしようとするとき" en "registration to be granted"] «割賦販売法».«第三十九条の二».«第一項の事実».«しようとする登録»
+attribute [provision "39_2/1", term "登録をする日" paraphrase "第三十三条第一項の登録をしようとするとき" en "date of registration"] «割賦販売法».«第三十九条の二».«第一項の事実».«登録をする日»
+attribute [provision "39_2/1", term "警察庁長官の意見を聴いた日" paraphrase "警察庁長官の意見を聴くものとする" en "date on which the opinion of the Commissioner General of the National Police Agency was heard"] «割賦販売法».«第三十九条の二».«第一項の事実».«警察庁長官の意見を聴いた日»
+attribute [provision "39_2/1", term "意見を聴いた事由" paraphrase "に該当する事由の有無について" en "grounds on which the opinion was sought"] «割賦販売法».«第三十九条の二».«第一項の事実».«意見を聴いた事由»
 
 /-- 第一項: しようとする登録の別ごとに、その有無について意見を聴くべき事由（第三十三条第一項の登録は第三十三条の二
 第一項第七号ホ・第八号・第九号、第三十三条の三第二項の登録は同項第七号ホ、など）。 -/
@@ -160,8 +164,7 @@ instance («基準日» : Date) (r : «しようとする登録») : Decidable (
 /-- 第一項: 経済産業大臣は、第三十三条第一項の登録をしようとするときは第三十三条の二第一項第七号ホ、第八号又は第九号に
 該当する事由、…第三十五条の十七の六第二項の登録をしようとするときは第三十五条の十七の五第一項第五号ホに該当する事由の
 有無について、警察庁長官の意見を聴くものとする。登録をする日に先立つて聴く義務。 -/
-@[provision "39_2/1", term "登録等に関する警察庁長官の意見の聴取"
-    en "hearing the opinion of the Commissioner General of the National Police Agency on registration"]
+@[provision "39_2/1", term "登録等に関する警察庁長官の意見の聴取" paraphrase "警察庁長官の意見を聴くものとする" en "hearing the opinion of the Commissioner General of the National Police Agency on registration"]
 def «第一項の義務» (x : «第一項の事実») : Option Deadline :=
   some (.inAdvanceOf x.«登録をする日»)
 
@@ -235,8 +238,7 @@ instance («基準日» : Date) (t : «する登録の取消し») : Decidable (
 /-- 第二項: 経済産業大臣は、第三十四条の二第一項の規定による登録の取消しをするときは第三十三条の二第一項第七号ホ、
 第八号又は第九号に該当する事由、…第三十五条の十七の十一第一項の規定による登録の取消しをするときは第三十五条の十七の
 五第一項第五号ホ、第六号又は第七号に該当する事由の有無について、警察庁長官の意見を聴くことができる（聴くかは裁量）。 -/
-@[provision "39_2/2", term "登録の取消しに関する警察庁長官の意見の聴取"
-    en "hearing the opinion of the Commissioner General of the National Police Agency on revocation"]
+@[provision "39_2/2", term "警察庁長官の意見を聴くことができる" context "登録の取消し" en "may hear the opinion of the Commissioner General of the National Police Agency"]
 def «第二項_意見を聴くことができる» (t : «する登録の取消し») : Prop :=
   «第二項_第一項の規定による登録の取消しをする» t
 

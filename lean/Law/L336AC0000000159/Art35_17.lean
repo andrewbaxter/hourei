@@ -16,6 +16,8 @@ import Law.L336AC0000000159.Art35_16
   事項（`status "open"`）の入力とする。
 -/
 
+-- lint: allow party-duplicate 35_17/1 第三号の立替払取次業者としてこの者がそのために交付をする包括信用購入あつせん業者（«立替払取次ぎをする者としての事実».«ために交付をする者»）と、第四号でこの者がそのために交付をする立替払取次業者がそのために交付をする包括信用購入あつせん業者（«ために交付をする立替払取次ぎをする者».«ために交付をする者»）は別の者であり、どちらも «立替払取次ぎをする者» の同じ欄に当たるので役割名では区別できない。
+
 open Horei
 
 namespace «割賦販売法»
@@ -30,6 +32,8 @@ structure «第三十五条の十七の命令» where
   /-- 命令がその必要の限度においてされるものであるか（判断を要する。）。 -/
   «その必要の限度において命ずるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17/1", term "当該措置に係る業務の方法の変更その他必要な措置である" paraphrase "当該措置に係る業務の方法の変更その他必要な措置" en "is a change in the method of business relating to the measures or another necessary measure"] «割賦販売法».«第三十五条の十七の命令».«当該措置に係る業務の方法の変更その他必要な措置である»
+attribute [provision "35_17/1", term "その必要の限度において命ずるものである" paraphrase "その必要の限度において" en "is made to the extent necessary"] «割賦販売法».«第三十五条の十七の命令».«その必要の限度において命ずるものである»
 
 /-- 第三十五条の十七の判断に必要な、クレジットカード番号等取扱業者とこれに対する命令に関する事実。 -/
 @[provision "35_17/1"]
@@ -64,8 +68,7 @@ instance (x : «クレジットカード番号等を取り扱う者») : Decidab
 /-- 第一項: 経済産業大臣は、クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。）が講ずる前条
 第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していないと認めるときは、当該
 クレジットカード番号等取扱業者に対し、改善命令をすることができる（命令をするかは裁量）。 -/
-@[provision "35_17/1", term "改善命令（クレジットカード番号等取扱業者）"
-    en "business improvement order (credit card number handler)"]
+@[provision "35_17/1", term "改善命令" context "クレジットカード番号等取扱業者" paraphrase "当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる" en "business improvement order (credit card number handler)"]
 def «命ずることができる» (x : «クレジットカード番号等を取り扱う者») : Prop :=
   «この条のクレジットカード番号等取扱業者» x ∧ «措置が基準に適合していない» x
 
@@ -74,7 +77,7 @@ instance (x : «クレジットカード番号等を取り扱う者») : Decidab
 
 /-- 第一項: その必要の限度において、当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずるもの
 である（判断を要する。）。 -/
-@[provision "35_17/1", term "業務の方法の変更その他必要な措置（クレジットカード番号等取扱業者）"
+@[provision "35_17/1", term "業務の方法の変更その他必要な措置" context "クレジットカード番号等取扱業者"
     en "change of business methods and other necessary measures (credit card number handler)"
     status "open"]
 def «必要の限度において必要な措置を命ずる» (o : «第三十五条の十七の命令») : Prop :=

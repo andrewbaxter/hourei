@@ -30,8 +30,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 定めるもの（契約の種類）は、特定預金等契約（法第十三条の四に規定する特定預金等契約をいう。）とする。契約 c は、
 特定預金等契約であるときに当該契約の種類に属する。 -/
 @[provision "34_2_5/1",
-  term "契約の種類（外国銀行代理銀行・特定預金等契約）"
-    en "type of contract (foreign bank agency bank, specified deposit, etc. contract)"]
+  term "特定預金等契約" context "第三十四条の二の五" en "specified deposit, etc. contract"]
 def «第三十四条の二の五の契約の種類に属する» (c : «銀行法».«第十三条の四の契約») : Prop :=
   «銀行法».«第十三条の四の特定預金等契約» c
 

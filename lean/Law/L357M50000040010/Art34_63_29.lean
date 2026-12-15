@@ -31,8 +31,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 定めるもの（契約の種類）は、特定預金等契約とする。媒介する契約 c は、特定預金等契約であるときに当該契約の種類に属する
 （第十四条の十一の五と同じ定めであり、c を法第十三条の四の契約として読んで同条の定義による。）。 -/
 @[provision "34_63_29/1",
-  term "契約の種類（電子決済等取扱業者・特定預金等契約）"
-    en "type of contract (electronic payment handling service provider, specified deposit, etc. contract)"]
+  term "特定預金等契約" context "電子決済等取扱業者" en "specified deposit, etc. contract"]
 def «第三十四条の六十三の二十九の契約の種類に属する» (c : «銀行法».«第五十二条の六十の十七の媒介する契約») : Prop :=
   «第十四条の十一の五の契約の種類に属する» («銀行法».«第五十二条の六十の十七_媒介する契約の読替え» c)
 

@@ -124,6 +124,10 @@ structure «第十四条の十一の十七_物品の表示» where
   /-- 括弧書: ロからニまでに掲げる事項について明瞭かつ正確に表示されているか（判断）。 -/
   «第十四条の十一の十七_ロからニまでの事項が明瞭かつ正確に表示されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_17/1/3/1", term "商品の名称を表示した" paraphrase "商品の名称（通称を含む。）" en "has displayed the name of the product"] «銀行法施行規則».«第十四条の十一の十七_物品の表示».«第十四条の十一の十七_商品の名称を表示した»
+attribute [provision "14_11_17/1/3/2", term "銀行の商号又はその通称を表示した" paraphrase "情報の提供をする銀行の商号又はその通称" en "has displayed the trade name of the bank or its common name"] «銀行法施行規則».«第十四条の十一の十七_物品の表示».«第十四条の十一の十七_銀行の商号又はその通称を表示した»
+attribute [provision "14_11_17/1/3/4", term "情報を十分に確認すべき旨を表示した" paraphrase "提供される情報を十分に確認すべき旨" en "has displayed a statement that the information provided should be checked thoroughly"] «銀行法施行規則».«第十四条の十一の十七_物品の表示».«第十四条の十一の十七_情報を十分に確認すべき旨を表示した»
+attribute [provision "14_11_17/1/3", term "イからニまでに掲げる事項以外の事項を表示した" paraphrase "次に掲げる事項の全てのみが表示されている" en "has displayed matters other than those listed in (a) to (d)"] «銀行法施行規則».«第十四条の十一の十七_物品の表示».«第十四条の十一の十七_イからニまでに掲げる事項以外の事項を表示した»
 
 /-- 第一号〜第三号: 情報の提供において配布し又は提供するものの別。 -/
 @[provision "14_11_17/1"]
@@ -152,6 +156,9 @@ structure «第十四条の十一の十七の情報の提供» where
   /-- 配布し又は提供するものの別（第一号〜第三号）。 -/
   «第十四条の十一の十七_提供するもの» : «第十四条の十一の十七_提供するもの»
   deriving Repr, DecidableEq
+attribute [provision "14_11_17/1", term "多数の者に対して行う" paraphrase "多数の者に対して同様の内容で行う" en "is made to a large number of persons"] «銀行法施行規則».«第十四条の十一の十七の情報の提供».«第十四条の十一の十七_多数の者に対して行う»
+attribute [provision "14_11_17/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第十四条の十一の十七の情報の提供».«第十四条の十一の十七_同様の内容で行う»
+attribute [provision "14_11_17/1", term "配布し又は提供するもの" paraphrase "次に掲げるものを除く" en "item distributed or provided"] «銀行法施行規則».«第十四条の十一の十七の情報の提供».«第十四条の十一の十七_提供するもの»
 
 /-- 情報の提供をする者（第三号ロの「銀行」）。 -/
 @[provision "14_11_17/1/3/2"]
@@ -230,7 +237,7 @@ instance (p : «第十四条の十一の十七_物品の表示») : Decidable (�
   unfold «第十四条の十一の十七第三号ニの事項を表示した»; infer_instance
 
 /-- 第三号括弧書: ロからニまでに掲げる事項について明瞭かつ正確に表示されている（判断）。 -/
-@[provision "14_11_17/1/3", term "明瞭かつ正確に表示されている（景品その他の物品）"
+@[provision "14_11_17/1/3", term "明瞭かつ正確に表示されている" context "景品その他の物品"
     en "clearly and accurately displayed (premiums and other goods)" status "open"]
 def «第十四条の十一の十七第三号_明瞭かつ正確に表示されている» (p : «第十四条の十一の十七_物品の表示») : Prop :=
   p.«第十四条の十一の十七_ロからニまでの事項が明瞭かつ正確に表示されている» = true
@@ -281,8 +288,7 @@ instance (x : «第十四条の十一の十七の情報の提供») :
 /-- 柱書: 法第十三条の四において準用する金融商品取引法第三十七条各項に規定する内閣府令で定める行為は、郵便、信書便、
 ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布する方法その他の方法
 （次に掲げるもの（第一号〜第三号）を除く。）により多数の者に対して同様の内容で行う情報の提供とする。 -/
-@[provision "14_11_17/1", term "広告類似行為（広告に類似するものとして内閣府令で定める行為）"
-    en "act similar to advertising specified by Cabinet Office Ordinance", defines part «銀行法».«第十三条の四_第三十七条の広告等»]
+@[provision "14_11_17/1", term "広告類似行為" paraphrase "多数の者に対して同様の内容で行う情報の提供" en "act similar to advertising", defines part «銀行法».«第十三条の四_第三十七条の広告等»]
 def «第十四条の十一の十七_広告類似行為» (x : «第十四条の十一の十七の情報の提供») : Prop :=
   «第十四条の十一の十七_多数の者に対して同様の内容で行う情報の提供» x ∧
   ¬ («第十四条の十一の十七第一号の方法» x ∨ «第十四条の十一の十七第二号の方法» x ∨

@@ -30,11 +30,11 @@ structure «商号等の公表の事実» where
   /-- 当該機関の商号又は名称を公表しているか。 -/
   «加入指定信用情報機関の商号又は名称を公表している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称を公表している" paraphrase "加入指定信用情報機関の商号又は名称を公表しなければならない" en "publishes the trade name or name of its member designated credit information agency"] «割賦販売法».«第三十五条の三の五十八».«商号等の公表の事実».«加入指定信用情報機関の商号又は名称を公表している»
 
 /-- 第一項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、加入指定信用情報機関の商号又は名称を
 公表しなければならない。期限の定めのない継続的な義務。 -/
-@[provision "35_3_58/1", term "加入指定信用情報機関の商号等の公表"
-    en "publication of the trade name of the member designated credit information agency"]
+@[provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称の公表" paraphrase "加入指定信用情報機関の商号又は名称を公表しなければならない" en "publication of the trade name of the member designated credit information agency"]
 def «公表義務» («基準日» : Date) (x : «商号等の公表の事実») : Option Deadline :=
   if «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» «基準日» x.«契約» ∧
     «加入指定信用情報機関» «基準日» x.«契約»

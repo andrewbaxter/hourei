@@ -86,6 +86,17 @@ structure «変更の登録の事実» where
   /-- 第二項（第三十五条の二の十第二項の準用）: 通知が遅滞なくされたか（判断を要する事項）。 -/
   «変更の登録をした旨を遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_12/1", term "変更しようとする事項" paraphrase "第三十五条の二の九第一項第四号又は第五号に掲げる事項を変更しようとする" en "matters to be changed"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更しようとする事項»
+attribute [provision "35_2_12/1", term "変更をする日" paraphrase "変更しようとするとき" en "date of the change"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«算定の方法又は体制を変更する日»
+attribute [provision "35_2_12/1", term "変更の登録の申請書を経済産業大臣に提出した" paraphrase "経済産業大臣の変更の登録を受けなければならない" en "has submitted an application for registration of change to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録の申請書を経済産業大臣に提出した»
+attribute [provision "35_2_12/1", term "変更の登録の申請に対する処分" paraphrase "経済産業大臣の変更の登録" en "disposition on the application for registration of change"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«処分»
+attribute [provision "35_2_12/2", term "変更の登録を拒否した旨を通知した日" paraphrase "第十五条第三項" en "date of notifying the refusal of registration of change"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録を拒否した旨を通知した日»
+attribute [provision "35_2_12/2", term "遅滞なく変更の登録を拒否した旨を通知した" paraphrase "第十五条第三項" en "has given notice of the refusal of registration of change without delay"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録の拒否の旨を遅滞なく通知した»
+attribute [provision "35_2_12/2", term "変更の登録の拒否の理由を示した" paraphrase "第十五条第三項" en "has stated the reasons for the refusal of registration of change"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録の拒否の理由を示した»
+attribute [provision "35_2_12/2", term "変更に係る事項を少額包括信用購入あつせん業者登録簿に登録した" paraphrase "第三十五条の二の十" en "has entered the matters relating to the change in the register of small-amount comprehensive credit purchase intermediaries"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更に係る事項を少額包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_12/2", term "変更の登録の年月日を少額包括信用購入あつせん業者登録簿に登録した" paraphrase "第三十五条の二の十" en "has entered the date of registration of change in the register of small-amount comprehensive credit purchase intermediaries"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録の年月日を少額包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_12/2", term "変更の登録をした旨を通知した日" paraphrase "第三十五条の二の十" en "date of notifying that the registration of change has been made"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録をした旨を通知した日»
+attribute [provision "35_2_12/2", term "遅滞なく変更の登録をした旨を通知した" paraphrase "第三十五条の二の十" en "has given notice of the registration of change without delay"] «割賦販売法».«第三十五条の二の十二».«変更の登録の事実».«変更の登録をした旨を遅滞なく通知した»
 
 /-! ## 第一項 -/
 
@@ -100,15 +111,14 @@ instance (x : «変更の登録の事実») : Decidable («第四号又は第五
 /-- 第一項: 登録少額包括信用購入あつせん業者は、第三十五条の二の九第一項第四号又は第五号に掲げる事項を変更しよう
 とするときは、経済産業省令で定めるところにより、経済産業大臣の変更の登録を受けなければならない（変更に先立つ
 て）。 -/
-@[provision "35_2_12/1", term "登録少額包括信用購入あつせん業者の変更の登録"
-    en "registration of change by a registered small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_12/1", term "変更の登録" context "第三十五条の二の十二" en "registration of change by a registered small-amount comprehensive credit purchase intermediary"]
 def «第一項の義務» (x : «変更の登録の事実») : Option Deadline :=
   if «登録少額包括信用購入あつせん業者» x.«登録» ∧ «第四号又は第五号に掲げる事項を変更しようとする» x then
     some (.inAdvanceOf x.«算定の方法又は体制を変更する日»)
   else none
 
 /-- 第一項: 経済産業省令で定めるところにより（変更の登録の申請。委任事項）。 -/
-@[provision "35_2_12/1", term "経済産業省令で定めるところにより（登録少額包括信用購入あつせん業者の変更の登録）"
+@[provision "35_2_12/1", term "経済産業省令で定めるところにより" context "登録少額包括信用購入あつせん業者の変更の登録"
     en "as specified by METI Order (registration of change, small-amount registration)" status "delegated"]
 def «経済産業省令で定めるところによる変更の登録の申請» (x : «変更の登録の事実») : Prop :=
   x.«経済産業省令で定めるところにより変更の登録の申請をした» = true

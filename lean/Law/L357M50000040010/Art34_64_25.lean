@@ -84,6 +84,7 @@ structure «第三十四条の六十四の二十五_電子決済等代行業を�
   /-- 括弧書の除外される者に当たりうるかの別。 -/
   «第三十四条の六十四の二十五_除外の別» : «第三十四条の六十四の二十五_除外の別»
   deriving Repr, DecidableEq
+attribute [provision "34_64_25/1/1", term "除外される者の別" paraphrase "届出をした電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第三項の規定による届出をした金融サービス仲介業者" en "excluded category of the person"] «銀行法施行規則».«第三十四条の六十四の二十五_電子決済等代行業を営む者».«第三十四条の六十四の二十五_除外の別»
 
 /-- 第一項各号: 情報がどの者に関するものか。 -/
 @[provision "34_64_25/1"]
@@ -115,6 +116,8 @@ structure «第三十四条の六十四の二十五_会員に係る情報» wher
   委ねられる。）。 -/
   «第三十四条の六十四の二十五_利用者の利益を保護するために協会が必要と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_25/1", term "情報の区分" paraphrase "次に掲げる情報" en "category of the information"] «銀行法施行規則».«第三十四条の六十四の二十五_会員に係る情報».«第三十四条の六十四の二十五_情報の区分»
+attribute [provision "34_64_25/1/3", term "利用者の利益を保護するために認定電子決済等代行事業者協会が必要と認める" en "is considered necessary by the certified association to protect the interests of users"] «銀行法施行規則».«第三十四条の六十四の二十五_会員に係る情報».«第三十四条の六十四の二十五_利用者の利益を保護するために協会が必要と認める»
 
 /-! ## 第一項第一号 -/
 
@@ -210,8 +213,7 @@ instance (x : «第三十四条の六十四の二十五_会員に係る情報»)
 /-- 第一項第二号: 法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う前に、それぞれ
 当該各号の銀行との間で、法第五十二条の六十一の十第一項に規定する契約を締結せずに電子決済等代行業を営んでいる
 電子決済等代行業者である（同項の義務が生じ、行為を行う日までに契約を締結していない。）。 -/
-@[provision "34_64_25/1/2", term "銀行との契約を締結せずに電子決済等代行業を営んでいる電子決済等代行業者"
-    en "electronic payment intermediary conducting services without a contract with the bank"]
+@[provision "34_64_25/1/2", term "法第五十二条の六十一の十第一項に規定する契約を締結せずに電子決済等代行業を営んでいる電子決済等代行業者" en "electronic payment intermediary conducting services without a contract with the bank"]
 def «第三十四条の六十四の二十五第一項第二号_契約を締結せずに営んでいる電子決済等代行業者»
     (c : «第五十二条の六十一の十の事実») : Prop :=
   «第五十二条の六十一の十第一項の義務が生ずる» c ∧
@@ -257,8 +259,7 @@ instance (x : «第三十四条の六十四の二十五_会員に係る情報»)
 
 /-- 第一項: 法第五十二条の六十一の二十四第一項に規定する内閣府令で定めるものは、次に掲げる情報（第一号から第三号
 までのいずれか）とする。 -/
-@[provision "34_64_25/1", term "法第五十二条の六十一の二十四第一項に規定する内閣府令で定める情報"
-    en "information specified by Cabinet Office Order under Article 52-61-24(1) of the Act", defines «銀行法».«第五十二条の六十一の二十四第一項の情報»]
+@[provision "34_64_25/1", term "法第五十二条の六十一の二十四第一項に規定する内閣府令で定めるもの" en "information specified by Cabinet Office Order under Article 52-61-24(1) of the Act", defines «銀行法».«第五十二条の六十一の二十四第一項の情報»]
 def «第三十四条の六十四の二十五_内閣府令で定める情報»
     (x : «第三十四条の六十四の二十五_会員に係る情報») : Prop :=
   «第三十四条の六十四の二十五第一項第一号の情報» x ∨

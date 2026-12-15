@@ -27,6 +27,7 @@ structure «第九条の名義の使用» where
   /-- 当該他人が銀行の名義をもつて営む営業（銀行業に当たるかは第二条第二項による。）。 -/
   «第九条_他人が銀行の名義をもつて営む営業» : «営業»
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "他人" en "other person allowed to conduct business under the name"] «銀行法».«第九条の名義の使用».«第九条_名義を使用して営業を営む他人の番号»
 
 /-- 第九条の判断に必要な、名義を他人に使用させる者に関する事実。 -/
 @[provision "9/1"]
@@ -41,8 +42,7 @@ structure «第九条の事実» where
 
 /-- 第一項: 自己の名義をもつて他人に銀行業を営ませること。名義を使用する者がその者自身でなく
 （他人であり）、その者が当該名義をもつて営む営業が銀行業に当たる。 -/
-@[provision "9/1", term "自己の名義をもつて他人に銀行業を営ませること"
-    en "letting another person conduct banking business under one's own name"]
+@[provision "9/1", term "自己の名義をもつて他人に銀行業を営ませること" paraphrase "自己の名義をもつて、他人に銀行業を営ませてはならない" en "letting another person conduct banking business under one's own name"]
 def «第九条_自己の名義をもつて他人に銀行業を営ませる» (x : «第九条の事実») : Prop :=
   ∃ u ∈ x.«第九条_名義の使用»,
     u.«第九条_名義を使用して営業を営む他人の番号» ≠ x.«第九条_名義を使用させる者».«番号» ∧
@@ -53,7 +53,7 @@ instance (x : «第九条の事実») : Decidable («第九条_自己の名義�
 
 /-- 第一項: 銀行は、自己の名義をもつて、他人に銀行業を営ませてはならない。銀行が自己の名義を
 もつて他人に銀行業を営ませている（禁止に違反する）。 -/
-@[provision "9/1", term "名義貸しの禁止" en "prohibition on lending a bank's name"]
+@[provision "9/1", term "名義貸しの禁止" paraphrase "自己の名義をもつて、他人に銀行業を営ませてはならない" en "prohibition on lending a bank's name"]
 def «第九条第一項に違反する» (x : «第九条の事実») : Prop :=
   «銀行» x.«第九条_名義を使用させる者» ∧ «第九条_自己の名義をもつて他人に銀行業を営ませる» x
 

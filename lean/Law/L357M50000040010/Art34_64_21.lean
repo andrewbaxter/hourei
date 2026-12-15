@@ -93,6 +93,12 @@ structure «第三十四条の六十四の二十一の事実» where
   /-- 第二項〜第四項: 提出の延期に関する事実。 -/
   «第三十四条の六十四の二十一_提出の延期» : «第三十四条の二十四_延期の事実»
   deriving Repr, DecidableEq
+attribute [provision "34_64_21/1", term "事業年度の末日" paraphrase "事業年度経過後三月以内" en "last day of the business year"] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_事業年度の末日»
+attribute [provision "34_64_21/1", term "報告書を作成した様式" paraphrase "別紙様式第二十一号により" en "form used to prepare the report"] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_作成した様式»
+attribute [provision "34_64_21/1", term "報告書に添付した書面" paraphrase "それぞれ添付して" en "documents attached to the report"] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_添付した書面»
+attribute [provision "34_64_21/1", term "金融庁長官等" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_報告書を提出した先»
+attribute [provision "34_64_21/2", term "主たる営業所等の所在地" paraphrase "令第十七条の五第一項" en "location of the principal business office, etc."] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_主たる営業所等の所在地»
+attribute [provision "34_64_21/2", term "報告書の受理が金融庁長官の指定するものである" paraphrase "財務局長又は福岡財務支局長が当該電子決済等代行業に関する報告書を受理する場合" en "the receipt of the report is one designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の六十四の二十一の事実».«第三十四条の六十四の二十一_受理が金融庁長官の指定するものである»
 
 /-! ## 第一項 -/
 
@@ -133,8 +139,7 @@ instance (x : «第三十四条の六十四の二十一の事実») :
 
 /-- 第一項: 電子決済等代行業に関する報告書は、電子決済等代行業者が個人である場合においては別紙様式第二十一号により、
 法人である場合においては別紙様式第二十二号により、それぞれ作成し、所定の書面を添付する。 -/
-@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の様式及び添付書面"
-    en "form and attachments of the report on electronic payment intermediary services", defines «銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»]
+@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の様式及び添付書面" paraphrase "別紙様式第二十二号により、それぞれ作成し" en "form and attachments of the report on electronic payment intermediary services", defines «銀行法».«第五十二条の六十一の十三_内閣府令で定めるところにより作成»]
 def «第三十四条の六十四の二十一第一項_作成の要件を満たす» (x : «第三十四条の六十四の二十一の事実») : Prop :=
   («民法».«個人» x.«第三十四条の六十四の二十一_報告書を作成する者の人» ∧
     «第三十四条の六十四の二十一第一項_個人の様式及び添付書面» x) ∨
@@ -146,7 +151,7 @@ instance (x : «第三十四条の六十四の二十一の事実») :
   unfold «第三十四条の六十四の二十一第一項_作成の要件を満たす»; infer_instance
 
 /-- 第一項: 提出の期間（事業年度経過後三月以内）。 -/
-@[provision "34_64_21/1", term "事業年度経過後三月以内（電子決済等代行業に関する報告書）"
+@[provision "34_64_21/1", term "事業年度経過後三月以内" context "電子決済等代行業に関する報告書"
     en "within three months after the end of the business year (report on electronic payment intermediary services)"]
 def «第三十四条の六十四の二十一_提出期間» : Period := .months 3
 
@@ -202,8 +207,7 @@ def «第三十四条の六十四の二十一第二項_あらかじめの基準�
 /-- 第二項: 電子決済等代行業者は、やむを得ない理由により前項に規定する期間内に報告書の提出をすることができない場合には、
 あらかじめ承認をする者の承認を受けて、当該提出を延期することができる。延期することができるときは、承認された延期後の
 期日。 -/
-@[provision "34_64_21/2", term "電子決済等代行業に関する報告書の提出の延期"
-    en "postponement of submission of the report on electronic payment intermediary services"]
+@[provision "34_64_21/2", term "延期後の提出期日" paraphrase "当該提出を延期することができる" en "postponed due date for submission of the report on electronic payment intermediary services"]
 def «第三十四条の六十四の二十一第二項_延期後の期日» (x : «第三十四条の六十四の二十一の事実») : Option Date :=
   if «第三十四条の六十四の二十一_電子決済等代行業者» x ∧
       «第三十四条の二十四第三項_やむを得ない理由» x.«第三十四条の六十四の二十一_提出の延期» then
@@ -228,8 +232,7 @@ def «第三十四条の六十四の二十一_提出の期限» (x : «第三十
     .between (x.«第三十四条の六十四の二十一_事業年度の末日».addDays 1) («第三十四条の六十四の二十一_期間内の最終日» x)
 
 /-- 第一項・第二項: 提出期日（提出の期限の最終日）。 -/
-@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の提出期日（施行規則）"
-    en "submission due date of the report on electronic payment intermediary services (Ordinance)", defines «銀行法».«第五十二条の六十一の十三_提出期日»]
+@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の提出期日" paraphrase "事業年度経過後三月以内" en "due date for submission of the report on electronic payment intermediary services", defines «銀行法».«第五十二条の六十一の十三_提出期日»]
 def «第三十四条の六十四の二十一_提出期日» (x : «第三十四条の六十四の二十一の事実») : Date :=
   match «第三十四条の六十四の二十一第二項_延期後の期日» x with
   | some e => e
@@ -237,7 +240,7 @@ def «第三十四条の六十四の二十一_提出期日» (x : «第三十四
 
 /-- 第一項: 電子決済等代行業者は、報告書を所定の様式により作成し、所定の書面を添付して、事業年度経過後三月以内に
 金融庁長官等に提出しなければならない（第二項の延期の承認を受けたときは延期後の期日まで）。 -/
-@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の提出（施行規則）"
+@[provision "34_64_21/1", term "電子決済等代行業に関する報告書の提出" context "施行規則"
     en "submission of the report on electronic payment intermediary services (Ordinance)"]
 def «第三十四条の六十四の二十一第一項_提出義務» (x : «第三十四条の六十四の二十一の事実») : Option Deadline :=
   if «第三十四条の六十四の二十一_電子決済等代行業者» x then some («第三十四条の六十四の二十一_提出の期限» x)
@@ -270,8 +273,7 @@ instance (x : «第三十四条の六十四の二十一の事実») :
 
 /-- 第三項: 電子決済等代行業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない（前項の「あらかじめ」により、延期がなければ提出の期限となる日までに）。 -/
-@[provision "34_64_21/3", term "報告書の提出の延期の承認申請書の提出（電子決済等代行業者）"
-    en "submission of the application for approval of postponement (electronic payment intermediary)"]
+@[provision "34_64_21/3", term "承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement"]
 def «第三十四条の六十四の二十一第三項_承認申請義務» (x : «第三十四条の六十四の二十一の事実») : Option Deadline :=
   if «第三十四条の六十四の二十一第三項_承認を受けようとする» x then
     some (.inAdvanceOf («第三十四条の六十四の二十一第二項_あらかじめの基準日» x))
@@ -309,8 +311,7 @@ instance (x : «第三十四条の六十四の二十一の事実») :
 
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした電子決済等代行業者が第二項の規定に
 よる提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする（期限の定めがない。）。 -/
-@[provision "34_64_21/4", term "報告書の提出の延期の承認の審査（電子決済等代行業者）"
-    en "examination of the application for postponement (electronic payment intermediary)"]
+@[provision "34_64_21/4", term "やむを得ないと認められる理由があるかどうかを審査する" en "examination of whether there is an unavoidable reason for postponing the submission"]
 def «第三十四条の六十四の二十一第四項_審査義務» (x : «第三十四条の六十四の二十一の事実») : Option Deadline :=
   if «第三十四条の六十四の二十一第四項_承認の申請があつた» x then some .continuing else none
 

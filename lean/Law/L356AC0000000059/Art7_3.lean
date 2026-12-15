@@ -73,6 +73,10 @@ structure «第七条の三の事実» where
   /-- その者が当該行為をすることについて注意を怠らなかつたことを証明したか。 -/
   «第七条の三_注意を怠らなかつたことを証明した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7_3/1", term "役職" paraphrase "銀行の取締役及び執行役" en "position in the company"] «銀行法».«第七条の三の事実».«第七条の三_役員の役職»
+attribute [provision "7_3/1", term "した公告等" paraphrase "会社法第四百二十九条第二項第一号ニ（役員等の第三者に対する損害賠償責任）" en "public notice, etc. made"] «銀行法».«第七条の三の事実».«第七条の三_した公告等»
+attribute [provision "7_3/1", term "公告等が虚偽のものである" paraphrase "会社法第四百二十九条第二項第一号ニ（役員等の第三者に対する損害賠償責任）" en "the public notice, etc. is false"] «銀行法».«第七条の三の事実».«第七条の三_公告等が虚偽である»
+attribute [provision "7_3/1", term "当該行為をすることについて注意を怠らなかつたことを証明した" paraphrase "会社法第四百二十九条第二項第一号ニ（役員等の第三者に対する損害賠償責任）" en "has proved that due care was not neglected in performing the act"] «銀行法».«第七条の三の事実».«第七条の三_注意を怠らなかつたことを証明した»
 
 /-! ## 第一項 -/
 

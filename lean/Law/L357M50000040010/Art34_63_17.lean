@@ -52,8 +52,7 @@ instance (x : «第三十四条の六十三の十七の事実») :
 
 /-- 第三十四条の六十三の十七: 電子決済等取扱業者は、個人顧客情報の漏えい等の事態が生じたときは、当該事態が
 生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない（速やかに）。 -/
-@[provision "34_63_17/1", term "個人顧客情報の漏えい等の報告（電子決済等取扱業者）"
-    en "report of leakage, etc. of individual customer information (electronic payment handling service provider)"]
+@[provision "34_63_17/1", term "個人顧客情報の漏えい等の報告" context "電子決済等取扱業者" paraphrase "当該事態が生じた旨を金融庁長官等に速やかに報告する" en "report of leakage, etc. of individual customer information"]
 def «第三十四条の六十三の十七_報告等の措置義務» (w : «関係者») (x : «第三十四条の六十三の十七の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w

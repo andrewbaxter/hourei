@@ -58,6 +58,9 @@ structure «第三十四条の五十三の行為» where
   告げず、又は虚偽のことを告げたか（判断を要する）。 -/
   «所属銀行に対し契約の締結の判断に影響を及ぼす重要な事項を告げず又は虚偽のことを告げた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53/1/2", term "自己の指定する事業者の番号" paraphrase "自己の指定する事業者" en "number of the business operator designated by the bank agent"] «銀行法施行規則».«第三十四条の五十三の行為».«銀行代理業者の指定する事業者の番号»
+attribute [provision "34_53/1/4", term "代理又は媒介を行うことを条件として取引をした者の番号" paraphrase "契約の締結の代理又は媒介を行うことを条件として、自己又は自己の指定する事業者と取引をする" en "number of the party with whom the customer transacted on condition of the agency or intermediation"] «銀行法施行規則».«第三十四条の五十三の行為».«代理又は媒介を行うことを条件として顧客と取引をした者の番号»
+attribute [provision "34_53/1/6", term "所属銀行に対し、銀行代理行為に係る契約の締結の判断に影響を及ぼすこととなる重要な事項を告げず、又は虚偽のことを告げる" en "fails to tell the principal bank important matters affecting its decision to conclude a contract for a bank agency act, or tells it falsehoods"] «銀行法施行規則».«第三十四条の五十三の行為».«所属銀行に対し契約の締結の判断に影響を及ぼす重要な事項を告げず又は虚偽のことを告げた»
 
 /-- 番号 n の者が当該銀行代理業者自身又はその指定する事業者である。 -/
 @[provision "34_53/1/2"]
@@ -95,7 +98,7 @@ instance (x : «第三十四条の五十三の行為») : Decidable («第三十
   unfold «第三十四条の五十三第一号_重要な事項の不告知等»; infer_instance
 
 /-- 第二号: 取引を行うことを条件とすることが不当である（判断を要する）。 -/
-@[provision "34_53/1/2", term "不当に（取引を条件とする代理又は媒介）"
+@[provision "34_53/1/2", term "不当に" context "取引を条件とする代理又は媒介"
     en "unjustly (agency or intermediation conditioned on transactions)" status "open"]
 def «第三十四条の五十三第二号_不当に» (x : «第三十四条の五十三の行為») : Prop :=
   x.«取引を行うことを条件として代理又は媒介をすることが不当である» = true
@@ -120,8 +123,7 @@ instance (x : «第三十四条の五十三の行為») :
 
 /-- 第三号: 銀行代理業者としての取引上の優越的地位を不当に利用して、取引の条件又は実施について顧客に不利益を
 与えた（判断を要する）。 -/
-@[provision "34_53/1/3", term "銀行代理業者としての取引上の優越的地位の不当な利用"
-    en "abuse of a superior bargaining position as a bank agent" status "open"]
+@[provision "34_53/1/3", term "銀行代理業者としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える" en "gives a disadvantage in the terms or performance of a transaction by unjustly using its superior bargaining position as a bank agent" status "open"]
 def «第三十四条の五十三第三号_優越的地位の不当な利用» (x : «第三十四条の五十三の行為») : Prop :=
   x.«銀行代理業者としての取引上の優越的地位を不当に利用して顧客に不利益を与えた» = true
 
@@ -140,7 +142,7 @@ instance (x : «第三十四条の五十三の行為») :
   unfold «第三十四条の五十三第三号_銀行代理業者としての優越的地位の不当利用»; infer_instance
 
 /-- 第四号: 代理又は媒介を行うことを条件として取引をすることが不当である（判断を要する）。 -/
-@[provision "34_53/1/4", term "不当に（代理又は媒介を条件とする取引）"
+@[provision "34_53/1/4", term "不当に" context "代理又は媒介を条件とする取引"
     en "unjustly (transactions conditioned on agency or intermediation)" status "open"]
 def «第三十四条の五十三第四号_不当に» (x : «第三十四条の五十三の行為») : Prop :=
   x.«代理又は媒介を行うことを条件として取引をすることが不当である» = true
@@ -163,8 +165,7 @@ instance (x : «第三十四条の五十三の行為») :
 
 /-- 第五号: 顧客に対し、兼業業務における取引上の優越的地位を不当に利用して、銀行代理業に係る取引の条件
 又は実施について不利益を与える行為。 -/
-@[provision "34_53/1/5", term "兼業業務における取引上の優越的地位の不当な利用"
-    en "abuse of a superior bargaining position in concurrent business" status "open"]
+@[provision "34_53/1/5", term "兼業業務における取引上の優越的地位を不当に利用して、銀行代理業に係る取引の条件又は実施について不利益を与える" en "gives a disadvantage in the terms or performance of a bank agency transaction by unjustly using its superior bargaining position in the side business" status "open"]
 def «第三十四条の五十三第五号_兼業業務における優越的地位の不当利用» (x : «第三十四条の五十三の行為») : Prop :=
   x.«兼業業務における取引上の優越的地位を不当に利用して顧客に銀行代理業に係る不利益を与えた» = true
 

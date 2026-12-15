@@ -71,8 +71,7 @@ instance (x : «第三十四条の二の三十八の事実») : Decidable («第
 してはならない。ただし、当該預金者等が再び同項の規定による承諾をした場合は、この限りでない。電磁的方法による提供が
 禁止されている。 -/
 @[provision "34_2_38/1", applies "13_3/4",
-  term "電磁的方法による提供の禁止（外国銀行代理銀行）"
-    en "prohibition of provision by electronic means (foreign bank agency bank)"]
+  term "商品情報の提供を電磁的方法によつてしてはならない" en "must not provide product information by electronic means"]
 def «第三十四条の二の三十八_第十三条の三第四項_電磁的方法による提供をしてはならない»
     (x : «第三十四条の二の三十八の事実») : Prop :=
   unless'
@@ -104,8 +103,7 @@ instance (x : «第三十四条の二の三十八の事実») :
 定めるところにより、当該預金者等の承諾を得て、商品情報を電磁的方法により提供することができる。この場合において、
 当該外国銀行代理銀行は、当該書面を交付したものとみなす。 -/
 @[provision "34_2_38/1", applies "13_3/2",
-  term "商品情報の電磁的方法による提供（外国銀行代理銀行）"
-    en "provision of product information by electronic means (foreign bank agency bank)"]
+  term "商品情報を電磁的方法により提供する" en "provides product information by electronic means"]
 def «第三十四条の二の三十八_第十三条の三第二項_書面を交付したものとみなす» (x : «第三十四条の二の三十八の事実») :
     Prop :=
   «第三十四条の二の三十八_情報の提供を行う場合» x ∧
@@ -126,8 +124,7 @@ instance (x : «第三十四条の二の三十八の事実») :
 あらかじめ、当該預金者等に対し、その用いる同項第一号・第二号に掲げる電磁的方法の種類及び内容を示し、書面又は
 電磁的方法による承諾を得なければならない。 -/
 @[provision "34_2_38/1", applies "13_3/3",
-  term "電磁的方法による提供の承諾（外国銀行代理銀行）"
-    en "consent to provision by electronic means (foreign bank agency bank)"]
+  term "書面又は電磁的方法による承諾" en "consent in writing or by electronic means"]
 def «第三十四条の二の三十八_第十三条の三第三項_承諾を得る義務» (x : «第三十四条の二の三十八の事実») :
     Option Deadline :=
   if «第三十四条の二の三十八_情報の提供を行う場合» x ∧
@@ -168,8 +165,7 @@ instance (x : «第三十四条の二の三十八の事実») :
 の規定により預金者等に対する情報の提供を行う場合には、第十三条の三第一項各号に掲げる方法により行うものとする（同条
 第五項は準用されないので、銀行代理業者等が提供したことによる除外はない。期限の定めはない。）。 -/
 @[provision "34_2_38/1", applies "13_3/1",
-  term "預金者等に対する情報の提供の方法（外国銀行代理銀行）"
-    en "method of providing information to depositors, etc. (foreign bank agency bank)"]
+  term "預金者等に対する情報の提供の方法" paraphrase "預金者等に対する情報の提供を行う場合には、次に掲げる方法により行う" en "method of providing information to depositors, etc."]
 def «第三十四条の二の三十八_第十三条の三第一項_各号に掲げる方法により行う義務» (x : «第三十四条の二の三十八の事実») :
     Option Deadline :=
   if «第三十四条の二の三十八_情報の提供を行う場合» x then some .continuing else none

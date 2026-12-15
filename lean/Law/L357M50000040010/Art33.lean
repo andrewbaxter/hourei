@@ -60,8 +60,7 @@ def «第三十三条第一項_過半の株式等を保有する者» (w : «銀
 
 /-- 第一項: 法第四十九条第一項第七号に規定する内閣府令で定める場合は、発行済株式等の百分の五十を超える
 数又は額の株式又は持分を保有する者に変更があつた場合とする。 -/
-@[provision "33/1", term "発行済株式等の百分の五十を超える株式又は持分を保有する者の変更"
-    en "change of the holder of more than fifty percent of the issued shares, etc."]
+@[provision "33/1", term "発行済株式等の百分の五十を超える数又は額の株式又は持分を保有する者に変更があつた" en "there has been a change in the holder of more than fifty percent of the issued shares, etc."]
 def «第三十三条第一項の内閣府令で定める場合» (x : «第三十三条第一項_株式等の保有者の変更») : Prop :=
   (∃ h ∈ «第三十三条第一項_過半の株式等を保有する者» x.«第三十三条第一項_変更前の株式等の保有»
       x.«第三十三条第一項_変更前の外国銀行»,
@@ -166,6 +165,8 @@ structure «第三十三条第二項_位置の変更» where
   /-- 位置の変更の別。 -/
   «第三十三条第二項_位置の変更の別» : «第三十三条第二項_位置の変更の別»
   deriving Repr, DecidableEq
+attribute [provision "33/2/1", term "位置の変更をする営業所" paraphrase "出張所（臨時若しくは巡回型の施設又は無人の設備に限る。）の位置の変更をする" en "office being relocated"] «銀行法施行規則».«第三十三条第二項_位置の変更».«第三十三条第二項_位置の変更をする営業所»
+attribute [provision "33/2/2", term "位置の変更の別" paraphrase "増改築その他のやむを得ない理由により位置の変更をする" en "type of relocation"] «銀行法施行規則».«第三十三条第二項_位置の変更».«第三十三条第二項_位置の変更の別»
 
 /-- 第二項第二号: 増改築その他のやむを得ない理由（判断を要する。）。 -/
 @[provision "33/2/2", term "増改築その他のやむを得ない理由"
@@ -227,8 +228,7 @@ instance (x : «第三十三条第二項_位置の変更») : Decidable («第�
   unfold «第三十三条第二項第三号該当»; split <;> infer_instance
 
 /-- 第二項: 法第四十九条第二項第一号に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "33/2", term "位置の変更の届出を要しない場合"
-    en "relocations exempt from notification"]
+@[provision "33/2", term "位置の変更の届出を要しない場合" paraphrase "法第四十九条第二項第一号に規定する内閣府令で定める場合" en "relocations exempt from notification"]
 def «第三十三条第二項の内閣府令で定める場合» (x : «第三十三条第二項_位置の変更») : Prop :=
   «第三十三条第二項第一号該当» x ∨ «第三十三条第二項第二号該当» x ∨ «第三十三条第二項第三号該当» x
 
@@ -321,8 +321,7 @@ instance (k : «第三十三条第三項_変更の別») : Decidable («第三�
   unfold «第三十三条第三項第三号該当»; split <;> infer_instance
 
 /-- 第三項: 法第四十九条第二項第四号に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "33/3", term "外国銀行支店のその他の変更の届出を要する場合"
-    en "other changes of a foreign bank branch requiring notification"]
+@[provision "33/3", term "外国銀行支店のその他の変更の届出を要する場合" paraphrase "法第四十九条第二項第四号に規定する内閣府令で定める場合" en "other changes of a foreign bank branch requiring notification"]
 def «第三十三条第三項の内閣府令で定める場合» (k : «第三十三条第三項_変更の別») : Prop :=
   «第三十三条第三項第一号該当» k ∨ «第三十三条第三項第二号該当» k ∨ «第三十三条第三項第三号該当» k
 
@@ -354,11 +353,14 @@ structure «第三十三条第四項_届出書の提出» where
   /-- 遅滞なく提出したか（判断を要する。）。 -/
   «第三十三条第四項_遅滞なく提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33/4", term "届出書に理由書その他参考となるべき事項を記載した書面を添付した" paraphrase "届出書に理由書その他参考となるべき事項を記載した書面を添付して" en "has attached a statement of reasons and other documents stating matters for reference to the notification"] «銀行法施行規則».«第三十三条第四項_届出書の提出».«第三十三条第四項_理由書その他参考となるべき事項を記載した書面を添付した»
+attribute [provision "33/4", term "届出書を金融庁長官に提出した日" paraphrase "遅滞なく金融庁長官に提出しなければならない" en "date on which the notification was submitted to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十三条第四項_届出書の提出».«第三十三条第四項_届出書を金融庁長官に提出した日»
+attribute [provision "33/4", term "遅滞なく提出した" paraphrase "遅滞なく金融庁長官に提出しなければならない" en "submitted it without delay"] «銀行法施行規則».«第三十三条第四項_届出書の提出».«第三十三条第四項_遅滞なく提出した»
 
 /-- 第四項（法第四十九条第一項の届出）: 外国銀行支店は、法第四十九条第一項の規定による届出をしようと
 するときは、届出書に理由書その他参考となるべき事項を記載した書面を添付して遅滞なく金融庁長官に提出
 しなければならない。 -/
-@[provision "33/4", term "外国銀行支店の届出書の提出" en "submission of notification by a foreign bank branch"]
+@[provision "33/4", term "外国銀行支店の届出書の提出" paraphrase "届出書に理由書その他参考となるべき事項を記載した書面を添付して遅滞なく金融庁長官に提出しなければならない" en "submission of notification by a foreign bank branch"]
 def «第三十三条第四項の提出義務_第一項の届出» (x : «外国銀行支店の届出の事実»)
     (e : «外国銀行に生じた事由») : Option Deadline :=
   if «外国銀行支店» x ∧ («第四十九条第一項の届出義務» x e).isSome then some .withoutDelay else none

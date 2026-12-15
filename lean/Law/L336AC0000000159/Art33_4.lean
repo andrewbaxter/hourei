@@ -20,13 +20,13 @@ structure «包括信用購入あつせん業者登録簿の閲覧» where
   /-- 経済産業大臣が包括信用購入あつせん業者登録簿を一般の閲覧に供しているか。 -/
   «包括信用購入あつせん業者登録簿を一般の閲覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_4/1", term "包括信用購入あつせん業者登録簿を一般の閲覧に供している" paraphrase "包括信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "makes the register of comprehensive credit purchase intermediaries available for public inspection"] «割賦販売法».«包括信用購入あつせん業者登録簿の閲覧».«包括信用購入あつせん業者登録簿を一般の閲覧に供している»
 
 namespace «第三十三条の四»
 
 /-- 第一項: 経済産業大臣は、包括信用購入あつせん業者登録簿を一般の閲覧に供しなければならない（期限の
 定めのない継続的な義務）。 -/
-@[provision "33_4/1", term "包括信用購入あつせん業者登録簿の閲覧"
-    en "public inspection of the register of comprehensive credit purchase intermediaries"]
+@[provision "33_4/1", term "包括信用購入あつせん業者登録簿の閲覧" paraphrase "包括信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "public inspection of the register of comprehensive credit purchase intermediaries"]
 def «義務» (_v : «包括信用購入あつせん業者登録簿の閲覧») : Option Deadline :=
   some .continuing
 

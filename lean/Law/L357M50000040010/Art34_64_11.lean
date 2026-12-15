@@ -79,6 +79,9 @@ structure «第三十四条の六十四の十一_為替取引の結果の通知�
   /-- 通知の経路。 -/
   «第三十四条の六十四の十一_通知の経路» : «第三十四条の六十四の十一_通知の経路»
   deriving Repr, DecidableEq
+attribute [provision "34_64_11/1", term "為替取引の結果の通知をした" paraphrase "為替取引の結果の通知をしなければならない" en "has notified the depositor of the result of the funds transfer"] «銀行法施行規則».«第三十四条の六十四の十一_為替取引の結果の通知の事実».«第三十四条の六十四の十一_為替取引の結果を預金者に通知した»
+attribute [provision "34_64_11/1", term "遅滞なく通知した" paraphrase "遅滞なく、当該行為を委託した預金者に対し" en "gave the notice without delay"] «銀行法施行規則».«第三十四条の六十四の十一_為替取引の結果の通知の事実».«第三十四条の六十四の十一_遅滞なく通知した»
+attribute [provision "34_64_11/1", term "通知の経路" paraphrase "同号の銀行又は電子決済等代行業再委託者" en "channel through which the notice was given"] «銀行法施行規則».«第三十四条の六十四の十一_為替取引の結果の通知の事実».«第三十四条の六十四の十一_通知の経路»
 
 /-! ## 第三十四条の六十四の十一 -/
 
@@ -132,8 +135,7 @@ instance (x : «第三十四条の六十四の十一_為替取引の結果の通
 
 /-- 電子決済等代行業者は、法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行つたときは、
 遅滞なく、当該行為を委託した預金者に対し、為替取引の結果の通知をしなければならない。 -/
-@[provision "34_64_11/1", term "為替取引の結果の通知義務（電子決済等代行業者）"
-    en "duty to notify the result of the funds transfer (electronic payment intermediary)"]
+@[provision "34_64_11/1", term "為替取引の結果の通知をしなければならない" en "duty to notify the result of the funds transfer (electronic payment intermediary)"]
 def «第三十四条の六十四の十一_通知義務» (x : «第三十四条の六十四の十一_為替取引の結果の通知の事実») :
     Option Deadline :=
   if «電子決済等代行業者» x.«第三十四条の六十四の十一_通知をすべき者» ∧

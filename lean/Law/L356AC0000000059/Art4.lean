@@ -39,7 +39,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 銀行業は、内閣総理大臣の免許を受けた者でなければ、営むことができない。p は免許を受けずに
 銀行業（第三条によりみなされるものを含む。）を営む（第一項に違反する）。 -/
-@[provision "4/1", term "免許を受けずに銀行業を営む" en "conducting banking business without a licence"]
+@[provision "4/1", term "免許を受けずに銀行業を営む" paraphrase "内閣総理大臣の免許を受けた者でなければ、営むことができない" en "conducts banking business without a licence"]
 def «免許を受けずに銀行業を営む» (p : «主体») : Prop :=
   «この法律の適用上の銀行業» p.«営業» ∧ ¬ p.«処分».«第四条第一項の免許» = true
 
@@ -59,8 +59,7 @@ structure «銀行等の判定» where
   deriving Repr, DecidableEq
 
 /-- 第五項: その他内閣府令で定める金融機関（委任事項）。 -/
-@[provision "4/5", term "銀行等に含まれる内閣府令で定める金融機関"
-    en "financial institutions specified by Cabinet Office Ordinance (banks, etc.)" status "delegated"]
+@[provision "4/5", term "内閣府令で定める金融機関" context "銀行等" en "financial institution specified by Cabinet Office Ordinance" status "delegated"]
 def «銀行等に含まれる内閣府令で定める金融機関» (x : «銀行等の判定») : Prop :=
   x.«銀行等に含まれる内閣府令で定める金融機関である» = true
 
@@ -93,6 +92,10 @@ structure «免許の審査基準に関する判断» where
   /-- 第二号: 申請者が、その人的構成等に照らして、十分な社会的信用を有する者であるか。 -/
   «銀行業の免許の申請者が十分な社会的信用を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4/2/1", term "銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有する" paraphrase "銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有し" en "has a financial basis sufficient to conduct banking business soundly and efficiently"] «銀行法».«免許の審査基準に関する判断».«銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有する»
+attribute [provision "4/2/1", term "当該業務に係る収支の見込みが良好である" en "has good income and expenditure prospects for the business"] «銀行法».«免許の審査基準に関する判断».«銀行の業務に係る収支の見込みが良好である»
+attribute [provision "4/2/2", term "銀行の業務を的確、公正かつ効率的に遂行することができる知識及び経験を有する" paraphrase "銀行の業務を的確、公正かつ効率的に遂行することができる知識及び経験を有し" en "has the knowledge and experience to conduct banking business appropriately, fairly and efficiently"] «銀行法».«免許の審査基準に関する判断».«銀行の業務を的確公正かつ効率的に遂行することができる知識及び経験を有する»
+attribute [provision "4/2/2", term "十分な社会的信用を有する" en "has sufficient social credibility"] «銀行法».«免許の審査基準に関する判断».«銀行業の免許の申請者が十分な社会的信用を有する»
 
 /-- 第三項: 外国銀行等の議決権の保有に関する事実。 -/
 @[provision "4/3"]
@@ -109,6 +112,7 @@ structure «外国銀行等に関する事実» where
   /-- 第三項ただし書の判断に用いる事実（銀行法施行令第二条）。 -/
   «審査を要しない場合の判断» : «銀行法施行令».«法第四条第三項の審査»
   deriving Repr, DecidableEq
+attribute [provision "4/3", term "議決権を適法に保有している" en "lawfully holds the voting rights"] «銀行法».«外国銀行等に関する事実».«外国銀行等が議決権を適法に保有している»
 
 /-- 銀行業の免許の申請一件に関する事実。 -/
 @[provision "4/2", term "銀行業の免許の申請" en "application for a banking licence"]
@@ -130,11 +134,12 @@ structure «銀行業の免許の申請» where
   /-- 第四項: 付し、又は変更する条件が、その必要の限度におけるものであるか。 -/
   «条件が公益上の必要の限度におけるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査しなければならない" en "has been examined as to whether it meets the standards"] «銀行法».«銀行業の免許の申請».«第四条第二項の基準に適合するかどうかを審査した»
+attribute [provision "4/3", term "実質的に同等な取扱いが行われると認められるかどうかの審査をした" paraphrase "実質的に同等な取扱いが行われると認められるかどうかの審査をしなければならない" en "has been examined as to whether substantially equivalent treatment is accorded"] «銀行法».«銀行業の免許の申請».«同等な取扱いが行われると認められるかどうかの審査をした»
 
 /-- 第二項第一号: 申請者が銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有し、かつ、申請者の
 当該業務に係る収支の見込みが良好であること。 -/
-@[provision "4/2/1", term "財産的基礎及び収支の見込み" en "financial basis and income prospects"
-    status "open"]
+@[provision "4/2/1", term "財産的基礎及び収支の見込み" paraphrase "財産的基礎を有し、かつ、申請者の当該業務に係る収支の見込みが良好である" en "financial basis and income prospects" status "open"]
 def «第四条第二項第一号の基準» (x : «銀行業の免許の申請») : Prop :=
   x.«審査基準に関する判断».«銀行の業務を健全かつ効率的に遂行するに足りる財産的基礎を有する» = true ∧
   x.«審査基準に関する判断».«銀行の業務に係る収支の見込みが良好である» = true
@@ -144,8 +149,7 @@ instance (x : «銀行業の免許の申請») : Decidable («第四条第二項
 
 /-- 第二項第二号: 申請者が、その人的構成等に照らして、銀行の業務を的確、公正かつ効率的に遂行することが
 できる知識及び経験を有し、かつ、十分な社会的信用を有する者であること。 -/
-@[provision "4/2/2", term "知識及び経験並びに社会的信用" en "knowledge, experience and social credibility"
-    status "open"]
+@[provision "4/2/2", term "知識及び経験並びに社会的信用" paraphrase "知識及び経験を有し、かつ、十分な社会的信用を有する" en "knowledge, experience and social credibility" status "open"]
 def «第四条第二項第二号の基準» (x : «銀行業の免許の申請») : Prop :=
   x.«審査基準に関する判断».«銀行の業務を的確公正かつ効率的に遂行することができる知識及び経験を有する» = true ∧
   x.«審査基準に関する判断».«銀行業の免許の申請者が十分な社会的信用を有する» = true
@@ -163,7 +167,7 @@ instance (x : «銀行業の免許の申請») : Decidable («第四条第二項
 
 /-- 第二項: 内閣総理大臣は、銀行業の免許の申請があつたときは、次に掲げる基準に適合するかどうかを審査
 しなければならない（期限の定めはない。）。 -/
-@[provision "4/2", term "免許の審査" en "examination of a licence application"]
+@[provision "4/2", term "免許の審査" paraphrase "次に掲げる基準に適合するかどうかを審査しなければならない" en "examination of a licence application"]
 def «第四条第二項の審査義務» (_x : «銀行業の免許の申請») : Option Deadline := some .continuing
 
 /-- 第二項: 審査義務が果たされた。 -/
@@ -216,8 +220,7 @@ def «外国銀行等が保有する申請者の議決権の数» (x : «銀行�
     x.«申請者».«番号»
 
 /-- 第三項: 内閣府令で定める率（百分率、委任事項）。 -/
-@[provision "4/3", term "総株主の議決権に乗じる内閣府令で定める率"
-    en "ratio specified by Cabinet Office Ordinance to multiply total voting rights" status "delegated"]
+@[provision "4/3", term "内閣府令で定める率" en "rate specified by Cabinet Office Ordinance" status "delegated"]
 def «申請者の総株主の議決権に乗じる率» (x : «銀行業の免許の申請») : Nat :=
   x.«外国銀行等».«申請者の総株主の議決権に乗じる内閣府令で定める率»
 
@@ -247,7 +250,7 @@ instance (x : «銀行業の免許の申請») : Decidable («第四条第三項
 /-- 第三項: 内閣総理大臣は、前項各号に掲げる基準のほか、当該外国銀行等の主たる営業所が所在する国に
 おいて、銀行に対し、この法律による取扱いと実質的に同等な取扱いが行われると認められるかどうかの審査を
 しなければならない。ただし、政令で定める場合は、この限りでない。 -/
-@[provision "4/3", term "相互主義の審査" en "examination of reciprocity"]
+@[provision "4/3", term "実質的に同等な取扱いが行われると認められるかどうかの審査" en "examination of reciprocity"]
 def «第四条第三項の審査義務» (x : «銀行業の免許の申請») : Option Deadline :=
   if «外国銀行等が率を超える議決権を適法に保有している» x ∧ ¬ «第四条第三項ただし書の場合» x then
     some .continuing
@@ -283,7 +286,7 @@ instance (x : «銀行業の免許の申請») : Decidable («公益上の必要
 
 /-- 第四項: 内閣総理大臣は、前二項の規定による審査の基準に照らし公益上必要があると認めるときは、その
 必要の限度において、第一項の免許に条件を付し、及びこれを変更することができる。 -/
-@[provision "4/4", term "免許の条件" en "conditions of a licence"]
+@[provision "4/4", term "第一項の免許に条件を付し、及びこれを変更することができる" en "may attach conditions to the licence under paragraph 1 and change them"]
 def «免許に条件を付し又は変更することができる» (x : «銀行業の免許の申請») : Prop :=
   «審査の基準に照らし公益上必要があると認める» x ∧ «公益上の必要の限度» x
 

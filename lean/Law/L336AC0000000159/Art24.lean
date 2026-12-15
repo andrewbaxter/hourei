@@ -41,6 +41,7 @@ structure «公示» where
   /-- 経済産業省令で定めるところ（公示の方法）によるか（委任事項）。 -/
   «公示の方法が経済産業省令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "24/1", term "公示した日" paraphrase "その旨を公示しなければならない" en "date of the public notice"] «割賦販売法».«第二十四条».«公示».«公示した日»
 
 /-- 第二十四条の判断に必要な事実。 -/
 @[provision "24/1"]
@@ -52,7 +53,7 @@ structure «事実» where
   deriving Repr, DecidableEq
 
 /-- 経済産業省令で定めるところにより公示する（割賦販売法施行規則が定める。）。 -/
-@[provision "24/1", term "処分の公示の方法" en "manner of public notice of dispositions" status "delegated"]
+@[provision "24/1", term "経済産業省令で定めるところ" en "manner of public notice of dispositions" status "delegated"]
 def «経済産業省令で定めるところによる» (k : «公示») : Prop := k.«公示の方法が経済産業省令で定めるところによる»
 
 instance (k : «公示») : Decidable («経済産業省令で定めるところによる» k) := by
@@ -84,7 +85,7 @@ def «公示すべき処分の一覧» (x : «事実») : List «公示すべき
 
 /-- 第二十四条: 経済産業大臣は、…ときは、経済産業省令で定めるところにより、その旨を公示しなければならない
 （期限の定めはない。）。処分 p についての公示の義務。 -/
-@[provision "24/1", term "処分の公示" en "public notice of dispositions"]
+@[provision "24/1", term "処分の公示" paraphrase "その旨を公示しなければならない" en "public notice of dispositions"]
 def «公示の義務» (x : «事実») (p : «公示すべき処分») : Option Deadline :=
   if p ∈ «公示すべき処分の一覧» x then some .continuing else none
 

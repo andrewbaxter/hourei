@@ -135,8 +135,7 @@ inductive «第三十四条の三十の書面» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の三十の判断に必要な、銀行持株会社がする一の会社分割の認可の申請に関する事実。 -/
-@[provision "34_30/1", term "銀行持株会社に係る会社分割の認可の申請"
-    en "application for authorization of a company split by a bank holding company"]
+@[provision "34_30/1", term "銀行持株会社に係る会社分割の認可の申請" paraphrase "会社分割の認可を受けようとする" en "application for authorization of a company split by a bank holding company"]
 structure «第三十四条の三十の認可の申請» where
   /-- 法第五十二条の三十五の事実（会社分割の当事者、前後の関係者、認可）。 -/
   «第三十四条の三十_会社分割の事実» : «第五十二条の三十五の事実»
@@ -182,6 +181,15 @@ structure «第三十四条の三十の認可の申請» where
   /-- 第二項: 内閣総理大臣が第三十四条の十第三項各号に掲げる事項に配慮したか（判断を要する事項）。 -/
   «第三十四条の三十_内閣総理大臣が第三十四条の十第三項各号の事項に配慮した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_30/1/6", term "会社法第七百八十四条の二、第七百九十六条の二又は第八百五条の二の規定による請求をした株主がある" en "there is a shareholder who has made a demand under Article 784-2, 796-2 or 805-2 of the Companies Act"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_会社分割の差止めの請求をした株主がある»
+attribute [provision "34_30/1/6_2", term "公告を官報のほか時事に関する事項を掲載する日刊新聞紙又は電子公告によつてした" en "made the public notice in a daily newspaper reporting current affairs or by electronic public notice, in addition to the Official Gazette"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_公告を日刊新聞紙又は電子公告によつてした»
+attribute [provision "34_30/1/6_2", term "異議を述べた債権者がある" en "there is a creditor who has raised an objection"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_異議を述べた債権者がある»
+attribute [provision "34_30/1/7", term "株式の併合をする" en "carries out a share consolidation"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_株式の併合をする»
+attribute [provision "34_30/1/7_2", term "会社分割をする会社が新株予約権を発行している" en "the company carrying out the company split has issued share options"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_会社分割をする会社が新株予約権を発行している»
+attribute [provision "34_30/1", term "認可申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for authorization was submitted"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_認可申請書を提出した先»
+attribute [provision "34_30/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application for authorization"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_認可申請書に添付した書面»
+attribute [provision "34_30/2", term "法第五十二条の三十五第四項において準用する法第五十二条の十八第一項の規定による審査をする" paraphrase "法第五十二条の三十五第四項において準用する法第五十二条の十八第一項の規定による審査" en "the Prime Minister conducts the examination under Article 52-18(1) of the Act as applied by Article 52-35(4)"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_内閣総理大臣が審査をする»
+attribute [provision "34_30/2", term "第三十四条の十第三項各号に掲げる事項に配慮した" paraphrase "第三十四条の十第三項の規定は" en "the Prime Minister has given consideration to the matters listed in the items of Article 34-10(3)"] «銀行法施行規則».«第三十四条の三十の認可の申請».«第三十四条の三十_内閣総理大臣が第三十四条の十第三項各号の事項に配慮した»
 
 /-! ## 用語 -/
 
@@ -517,8 +525,7 @@ instance (x : «第三十四条の三十の認可の申請») : Decidable («第
 
 /-- 第一項: 銀行持株会社は、法第五十二条の三十五第二項の規定による会社分割の認可を受けようとするときは、認可申請書に
 次に掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "34_30/1", term "銀行持株会社に係る会社分割の認可申請書の提出義務"
-    en "duty to file the application for authorization of a company split by a bank holding company"]
+@[provision "34_30/1", term "会社分割の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a company split by a bank holding company"]
 def «第三十四条の三十第一項の提出義務» (x : «第三十四条の三十の認可の申請») : Option Deadline :=
   if «第三十四条の三十第一項の認可を受けようとする» x then some .continuing else none
 

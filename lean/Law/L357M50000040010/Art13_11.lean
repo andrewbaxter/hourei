@@ -86,6 +86,7 @@ structure «第十三条の十一_組の事実» where
   /-- 第二項括弧書: 当該他の法人等が、受信合算対象者について金融庁長官が定める者であるか（金融庁長官の定めによる）。 -/
   «第十三条の十一_受信合算対象者について金融庁長官が定める者である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_11/1", term "他の法人等" en "other entity"] «銀行法施行規則».«第十三条の十一_組の事実».«第十三条の十一_他の法人等»
 
 /-! ## 参照される未符号化の規定 -/
 
@@ -194,7 +195,7 @@ instance (f : «第十三条の十一_受信者連結基準法人等の事実»)
 
 /-- 第一項第一号括弧書: 財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが
 明らかであると認められる（判断を要する）。 -/
-@[provision "13_11/1/1", term "意思決定機関を支配していないことが明らか（第十三条の十一）"
+@[provision "13_11/1/1", term "意思決定機関を支配していないことが明らか" context "第十三条の十一"
     en "clearly not controlling the decision-making body (Article 13-11)" status "open"]
 def «第十三条の十一_支配していないことが明らか» (r : «第十三条の十一_組の事実») : Prop :=
   r.«第十三条の十一_支配していないことが明らかであると認められる» = true
@@ -222,8 +223,7 @@ instance (f : «第十三条の十一_受信者連結基準法人等の事実»)
   unfold «第十三条の十一第一項第二号の場合»; infer_instance
 
 /-- 第一項第二号: 同号（第一号）に定める者に類する者であるか（判断を要する）。 -/
-@[provision "13_11/1/2", term "第一号に定める者に類する者（第十三条の十一第一項）"
-    en "person similar to that specified in item (i) (Article 13-11(1))" status "open"]
+@[provision "13_11/1/2", term "同号に定める者に類する者" context "第十三条の十一第一項" en "person similar to that specified in item (i) (Article 13-11(1))" status "open"]
 def «第十三条の十一第一項第二号_類する者» (r : «第十三条の十一_組の事実») : Prop :=
   r.«第十三条の十一_第一項第一号に定める者に類する» = true
 
@@ -241,8 +241,7 @@ instance (r : «第十三条の十一_組の事実») : Decidable («第十三�
 /-- 第一項: 令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、受信者
 連結基準法人等の区分に応じ、第一号（前条第一号に掲げる者の場合）又は第二号（それ以外の場合）に定める者とする。
 受信者連結基準法人等 f が組 r の他の法人等の意思決定機関を支配している法人等に当たる。 -/
-@[provision "13_11/1", term "他の法人等の意思決定機関を支配している法人等として内閣府令で定めるもの（受信合算）"
-    en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order (credit aggregation)"]
+@[provision "13_11/1", term "内閣府令で定める他の法人等の意思決定機関を支配している法人等" context "受信合算" en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order (credit aggregation)"]
 def «第十三条の十一_意思決定機関を支配している法人等» (x : «受信合算対象者の判断の事実»)
     (f : «第十三条の十一_受信者連結基準法人等の事実») (r : «第十三条の十一_組の事実») : Prop :=
   «第十三条の十の受信者連結基準法人等» x f.«第十三条の十一_前条の事実» ∧
@@ -274,8 +273,7 @@ instance (r : «第十三条の十一_組の事実») : Decidable («第十三�
   unfold «第十三条の十一第二項第一号に定める者»; infer_instance
 
 /-- 第二項第二号: 前号に定める者に類する者であるか（判断を要する）。 -/
-@[provision "13_11/2/2", term "第一号に定める者に類する者（第十三条の十一第二項）"
-    en "person similar to that specified in item (i) (Article 13-11(2))" status "open"]
+@[provision "13_11/2/2", term "前号に定める者に類する者" context "第十三条の十一第二項" en "person similar to that specified in item (i) (Article 13-11(2))" status "open"]
 def «第十三条の十一第二項第二号_類する者» (r : «第十三条の十一_組の事実») : Prop :=
   r.«第十三条の十一_第二項第一号に定める者に類する» = true
 
@@ -304,8 +302,7 @@ instance (f : «第十三条の十一_受信者連結基準法人等の事実»)
   unfold «第十三条の十一第二項第一号»; infer_instance
 
 /-- 第二項括弧書: 受信合算対象者（令第四条第一項）にあつては、金融庁長官が定める者を除く（金融庁長官の定めによる）。 -/
-@[provision "13_11/2", term "受信合算対象者について金融庁長官が定める者"
-    en "persons specified by the Commissioner for credit-aggregated persons" status "delegated"]
+@[provision "13_11/2", term "金融庁長官が定める者" context "受信合算対象者" en "persons specified by the Commissioner for credit-aggregated persons" status "delegated"]
 def «第十三条の十一_金融庁長官が定める者» (r : «第十三条の十一_組の事実») : Prop :=
   r.«第十三条の十一_受信合算対象者について金融庁長官が定める者である» = true
 
@@ -315,8 +312,7 @@ instance (r : «第十三条の十一_組の事実») : Decidable («第十三�
 /-- 第二項: 令第四条第三項に規定する内閣府令で定めるものは、前項各号に掲げる場合の区分に応じ、第一号（前項第一号に
 掲げる場合）又は第二号（前項第二号に掲げる場合）に定める者（受信合算対象者にあつては、金融庁長官が定める者を
 除く。）とする。組 r の他の法人等が受信者連結基準法人等 f についてこれに当たる。 -/
-@[provision "13_11/2", term "合算関連法人等として内閣府令で定めるもの"
-    en "aggregated affiliated entity specified by Cabinet Office Order"]
+@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるもの" context "合算関連法人等" en "aggregated affiliated entity specified by Cabinet Office Order"]
 def «第十三条の十一_合算関連法人等として内閣府令で定めるもの» (x : «受信合算対象者の判断の事実»)
     (f : «第十三条の十一_受信者連結基準法人等の事実») (r : «第十三条の十一_組の事実») : Prop :=
   «第十三条の十の受信者連結基準法人等» x f.«第十三条の十一_前条の事実» ∧

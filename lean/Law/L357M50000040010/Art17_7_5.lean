@@ -37,6 +37,8 @@ structure «剰余金減少_剰余金の配当» where
   /-- 第二号: 当該剰余金の配当の直前のその他利益剰余金の額（円）。 -/
   «剰余金の配当の直前のその他利益剰余金の額» : Int
   deriving Repr, DecidableEq
+attribute [provision "17_7_5/1", term "剰余金の配当の直前のその他資本剰余金の額" paraphrase "当該剰余金の配当の直前の当該額" en "amount of other capital surplus immediately before the dividend of surplus"] «銀行法施行規則».«剰余金減少_剰余金の配当».«剰余金の配当の直前のその他資本剰余金の額»
+attribute [provision "17_7_5/1", term "剰余金の配当の直前のその他利益剰余金の額" paraphrase "当該剰余金の配当の直前の当該額" en "amount of other retained earnings immediately before the dividend of surplus"] «銀行法施行規則».«剰余金減少_剰余金の配当».«剰余金の配当の直前のその他利益剰余金の額»
 
 /-! ## 第一号 その他資本剰余金の額 -/
 
@@ -61,8 +63,7 @@ def «その他資本剰余金から減ずる額» (x : «剰余金減少_剰余
 
 /-- 第一号: 剰余金の配当後のその他資本剰余金の額は、当該剰余金の配当の直前のその他資本剰余金の額から、
 第一号に定める額を減じて得た額とする。配当をする者が銀行でないときは適用されない（none）。 -/
-@[provision "17_7_5/1/1", term "剰余金の配当後のその他資本剰余金の額"
-  en "other capital surplus after dividend of surplus"]
+@[provision "17_7_5/1/1", term "剰余金の配当後のその他資本剰余金の額" paraphrase "その他資本剰余金の額" en "other capital surplus after dividend of surplus"]
 def «剰余金の配当後のその他資本剰余金の額» (x : «剰余金減少_剰余金の配当») : Option Rat :=
   if «銀行法».«銀行» x.«配当».«配当をする者» then
     some ((x.«剰余金の配当の直前のその他資本剰余金の額» : Rat) - «その他資本剰余金から減ずる額» x)
@@ -91,8 +92,7 @@ def «その他利益剰余金から減ずる額» (x : «剰余金減少_剰余
 
 /-- 第二号: 剰余金の配当後のその他利益剰余金の額は、当該剰余金の配当の直前のその他利益剰余金の額から、
 第二号に定める額を減じて得た額とする。配当をする者が銀行でないときは適用されない（none）。 -/
-@[provision "17_7_5/1/2", term "剰余金の配当後のその他利益剰余金の額"
-  en "other retained earnings after dividend of surplus"]
+@[provision "17_7_5/1/2", term "剰余金の配当後のその他利益剰余金の額" paraphrase "その他利益剰余金の額" en "other retained earnings after dividend of surplus"]
 def «剰余金の配当後のその他利益剰余金の額» (x : «剰余金減少_剰余金の配当») : Option Rat :=
   if «銀行法».«銀行» x.«配当».«配当をする者» then
     some ((x.«剰余金の配当の直前のその他利益剰余金の額» : Rat) - «その他利益剰余金から減ずる額» x)
@@ -103,7 +103,7 @@ def «剰余金の配当後のその他利益剰余金の額» (x : «剰余金�
 /-- 第十七条の七の五: 銀行が剰余金の配当をする場合には、剰余金の配当後の各号に掲げる額（その他資本
 剰余金の額、その他利益剰余金の額）は、当該剰余金の配当の直前の当該額から、当該各号に定める額を減じて
 得た額とする。配当後の両額の組（配当をする者が銀行でないときは none）。 -/
-@[provision "17_7_5/1", term "減少する剰余金の額" en "decrease of surplus on dividend"]
+@[provision "17_7_5/1", term "剰余金の配当後のその他資本剰余金の額及びその他利益剰余金の額" paraphrase "剰余金の配当後の次の各号に掲げる額" en "other capital surplus and other retained earnings after the dividend of surplus"]
 def «剰余金の配当後のその他資本剰余金及びその他利益剰余金の額» (x : «剰余金減少_剰余金の配当») :
     Option (Rat × Rat) :=
   match «剰余金の配当後のその他資本剰余金の額» x, «剰余金の配当後のその他利益剰余金の額» x with

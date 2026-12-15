@@ -36,11 +36,11 @@ structure «第三十条の五の二の事実» where
   定めるところにより必要な措置を講じているか。 -/
   «苦情の適切かつ迅速な処理のための措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5_2/1", term "業務を第三者に委託する" en "outsources its business to a third party"] «割賦販売法».«第三十条の五の二の事実».«業務を第三者に委託している»
 
 /-- 包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する
 情報の適正な取扱いのために必要な措置（府令が定める）を講じている。 -/
-@[provision "30_5_2/1", term "利用者等に関する情報の適正な取扱いのために必要な措置"
-    en "measures for proper handling of customer information" status "delegated"]
+@[provision "30_5_2/1", term "利用者等に関する情報の適正な取扱いのために必要な措置" paraphrase "その包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する情報の適正な取扱い" en "measures for proper handling of customer information" status "delegated"]
 def «情報の適正な取扱いのために必要な措置を講じている» (x : «第三十条の五の二の事実») : Prop :=
   x.«情報の適正な取扱いのための措置を講じている» = true
 
@@ -50,8 +50,7 @@ instance (x : «第三十条の五の二の事実») :
 
 /-- 包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行のために必要な
 措置（府令が定める）を講じている。委託している場合に限り問う（`«第三十条の五の二の義務を守っている»`）。 -/
-@[provision "30_5_2/1", term "委託業務の適確な遂行のために必要な措置"
-    en "measures for proper performance of outsourced business" status "delegated"]
+@[provision "30_5_2/1", term "委託業務の適確な遂行のために必要な措置" paraphrase "その包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "measures for proper performance of outsourced business" status "delegated"]
 def «委託業務の適確な遂行のために必要な措置を講じている» (x : «第三十条の五の二の事実») : Prop :=
   x.«委託業務の適確な遂行のための措置を講じている» = true
 
@@ -74,8 +73,7 @@ instance (x : «第三十条の五の二の事実») :
 保護を図るため、府令で定めるところにより、情報の適正な取扱い、業務を第三者に委託する場合における
 当該業務の適確な遂行及び苦情の適切かつ迅速な処理のために必要な措置を講じなければならない
 （期限の定めのない継続的な義務）。 -/
-@[provision "30_5_2/1", term "包括信用購入あつせん業者の業務の運営に関する措置"
-    en "business operation measures of comprehensive credit purchase intermediaries"]
+@[provision "30_5_2/1", term "包括信用購入あつせん業者の業務の運営に関する措置" paraphrase "のために必要な措置を講じなければならない" en "business operation measures of comprehensive credit purchase intermediaries"]
 def «第三十条の五の二の義務» (x : «第三十条の五の二の事実») : Option Deadline :=
   if «包括信用購入あつせん業者» x.«業者» then some .continuing else none
 

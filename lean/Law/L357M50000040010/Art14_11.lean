@@ -45,14 +45,13 @@ structure «第十四条の十一の取引又は行為» where
   あるか（判断を要する事項）。 -/
   «第十四条の十一_法第十三条の二の規定による禁止を免れる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11/1/1", term "当該特定関係者と当該特定関係者の顧客が当該特定関係者が営む事業に係る契約を締結することをその取引の条件にしている" en "makes it a condition of the transaction that the specified related party and its customer conclude a contract relating to the business the specified related party carries on"] «銀行法施行規則».«第十四条の十一の取引又は行為».«第十四条の十一_特定関係者の営む事業に係る契約の締結を取引の条件にしている»
 
 /-! ## 判断を要する事項 -/
 
 /-- 第一号: 特定関係者の顧客と同様であると認められる者との間で同種及び同量の取引を同様の状況の下で行つた
 場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる。 -/
-@[provision "14_11/1/1", term "同様の者との取引の条件と比べて銀行に不利な条件"
-    en "terms disadvantageous to the bank compared with those of a comparable transaction with a similar person"
-    status "open"]
+@[provision "14_11/1/1", term "当該銀行に不利な条件" en "terms disadvantageous to the bank compared with those of a comparable transaction with a similar person" status "open"]
 def «第十四条の十一第一号の銀行に不利な条件» (y : «第十四条の十一の取引又は行為») : Prop :=
   y.«第十四条の十一_同様の者との取引の条件と比べて銀行に不利な条件で行われる» = true
 
@@ -61,8 +60,7 @@ instance (y : «第十四条の十一の取引又は行為») : Decidable («第
 
 /-- 第二号: その条件が当該銀行の取引の通常の条件に照らして当該特定関係者に不当に不利益を与えるものと認め
 られる。 -/
-@[provision "14_11/1/2", term "特定関係者に不当に不利益を与える条件"
-    en "terms unduly disadvantageous to the specified related party" status "open"]
+@[provision "14_11/1/2", term "特定関係者に不当に不利益を与える条件" paraphrase "当該特定関係者に不当に不利益を与えるもの" en "terms unduly disadvantageous to the specified related party" status "open"]
 def «第十四条の十一第二号の特定関係者に不当に不利益を与える条件» (y : «第十四条の十一の取引又は行為») :
     Prop :=
   y.«第十四条の十一_通常の条件に照らして特定関係者に不当に不利益を与える» = true
@@ -123,8 +121,7 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
   unfold «第十四条の十一第一項第三号»; infer_instance
 
 /-- 柱書: 法第十三条の二第二号に規定する内閣府令で定める取引又は行為は、次に掲げるものとする。 -/
-@[provision "14_11/1", term "法第十三条の二第二号の内閣府令で定める取引又は行為"
-    en "transactions or acts specified under Article 13-2, item 2 of the Act"]
+@[provision "14_11/1", term "法第十三条の二第二号に規定する内閣府令で定める取引又は行為" en "transactions or acts specified under Article 13-2, item 2 of the Act"]
 def «第十四条の十一の内閣府令で定める取引又は行為» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (b : «主体») (y : «第十四条の十一の取引又は行為») : Prop :=
   «第十四条の十一第一項第一号» w x b y ∨ «第十四条の十一第一項第二号» w x b y ∨

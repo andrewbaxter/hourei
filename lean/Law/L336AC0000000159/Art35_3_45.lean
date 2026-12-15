@@ -36,7 +36,7 @@ structure «記録の事実» where
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令で定めるところにより（記録の作成及び保存）。 -/
-@[provision "35_3_45/1", term "経済産業省令で定めるところにより（指定信用情報機関の記録の作成及び保存）"
+@[provision "35_3_45/1", term "経済産業省令で定めるところにより" context "指定信用情報機関の記録の作成及び保存"
     en "as provided by ordinance (records of a designated credit information agency)" status "delegated"]
 def «経済産業省令で定めるところにより作成し保存している» (x : «記録の事実») : Prop :=
   x.«経済産業省令で定めるところにより記録を作成し保存している» = true
@@ -46,8 +46,7 @@ instance (x : «記録の事実») : Decidable («経済産業省令で定める
 
 /-- 第一項: 指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務に関する記録を作成し、
 これを保存しなければならない。期限の定めのない継続的な義務。 -/
-@[provision "35_3_45/1", term "指定信用情報機関の記録の作成及び保存"
-    en "preparation and retention of records by a designated credit information agency"]
+@[provision "35_3_45/1", term "特定信用情報提供等業務に関する記録を作成し、これを保存しなければならない" en "preparation and retention of records by a designated credit information agency"]
 def «記録の保存義務» («基準日» : Date) (x : «記録の事実») : Option Deadline :=
   if «指定信用情報機関» «基準日» x.«機関» then some .continuing else none
 

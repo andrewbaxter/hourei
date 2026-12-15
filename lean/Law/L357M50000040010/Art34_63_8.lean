@@ -79,6 +79,11 @@ structure «第三十四条の六十三の八_変更の事実» where
   /-- 第二項・第四項: 届出書を提出した先。提出していなければ none。 -/
   «第三十四条の六十三の八_届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_63_8/1", term "変更の内容" paraphrase "次に掲げる場合" en "content of the change"] «銀行法施行規則».«第三十四条の六十三の八_変更の事実».«第三十四条の六十三の八_変更の内容»
+attribute [provision "34_63_8/4", term "届出事項の区分" paraphrase "別表第三の三上欄に掲げる区分" en "category of the notified matter"] «銀行法施行規則».«第三十四条の六十三の八_変更の事実».«第三十四条の六十三の八_第四項の届出事項»
+attribute [provision "34_63_8/4", term "届出書に記載した事項" paraphrase "同表中欄に定める事項を記載した届出書" en "matters stated in the notification"] «銀行法施行規則».«第三十四条の六十三の八_変更の事実».«第三十四条の六十三の八_第四項の届出書に記載した事項»
+attribute [provision "34_63_8/4", term "届出書に添付した書類" paraphrase "同表下欄に定める添付書類" en "documents attached to the notification"] «銀行法施行規則».«第三十四条の六十三の八_変更の事実».«第三十四条の六十三の八_第四項の届出書に添付した書類»
+attribute [provision "34_63_8/2", term "届出書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十三の八_変更の事実».«第三十四条の六十三の八_届出書を提出した先»
 
 /-! ## 第一項 -/
 
@@ -132,8 +137,7 @@ instance (y : «第三十四条の六十三の八_変更の事実») :
 /-- 第二項: 法第五十二条の六十の七第一項の規定により届出を行う電子決済等取扱業者は、別表第三の二上欄に掲げる区分に
 より、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出しなければならない
 （時期は同項の届出と同じくあらかじめ）。 -/
-@[provision "34_63_8/2", term "変更の事前届出の届出書の提出（電子決済等取扱業者）"
-    en "submission of advance notification of change (electronic payment handling service provider)"]
+@[provision "34_63_8/2", term "同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出しなければならない" context "別表第三の二" en "submission of advance notification of change (electronic payment handling service provider)"]
 def «第三十四条の六十三の八第二項の提出義務» (x : «第五十二条の六十の七の事実»)
     (y : «第三十四条の六十三の八_変更の事実») : Option Deadline :=
   if «第五十二条の六十の七_電子決済等取扱業者である» x then
@@ -157,8 +161,7 @@ instance (x : «第五十二条の六十の七の事実») (y : «第三十四�
 
 /-- 第三項第一号: 増改築その他のやむを得ない理由により営業所の所在地の変更をした場合（変更前の所在地に復すること
 が明らかな場合に限る。）。 -/
-@[provision "34_63_8/3/1", term "やむを得ない理由による一時的な営業所の所在地の変更（電子決済等取扱業者）"
-    en "temporary relocation of an office for unavoidable reasons" status "open"]
+@[provision "34_63_8/3/1", term "増改築その他のやむを得ない理由により営業所の所在地の変更をした" context "電子決済等取扱業者" en "has changed the location of an office due to renovation or other unavoidable reasons" status "open"]
 def «第三十四条の六十三の八第三項第一号» (y : «第三十四条の六十三の八_変更の事実») : Prop :=
   y.«第三十四条の六十三の八_法の変更».«第五十二条の六十の七_変更する事項» = .«第三号_営業所の名称及び所在地» ∧
   y.«第三十四条の六十三の八_変更の内容» = .«営業所の所在地の変更» true true
@@ -245,8 +248,7 @@ instance (x : «第五十二条の六十の七の事実») (y : «第三十四�
 /-- 第四項: 法第五十二条の六十の七第二項の規定により届出を行う電子決済等取扱業者は、別表第三の三上欄に掲げる区分に
 より、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出しなければならない
 （時期は同項の届出と同じく変更があつた日から三十日以内）。 -/
-@[provision "34_63_8/4", term "変更の届出の届出書の提出（電子決済等取扱業者）"
-    en "submission of notification of change (electronic payment handling service provider)"]
+@[provision "34_63_8/4", term "同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出しなければならない" context "別表第三の三" en "submission of notification of change (electronic payment handling service provider)"]
 def «第三十四条の六十三の八第四項の提出義務» (x : «第五十二条の六十の七の事実»)
     (y : «第三十四条の六十三の八_変更の事実») : Option Deadline :=
   if «第五十二条の六十の七_電子決済等取扱業者である» x then

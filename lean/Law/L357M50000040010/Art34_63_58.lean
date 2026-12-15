@@ -196,8 +196,7 @@ instance (x : «第三十四条の六十三の五十八の信用格付の提供�
 /-- 第一項・第二項: 準用金融商品取引法第三十八条第三号に規定する「登録の意義その他の事項として内閣府令で定める
 事項」をすべて告げた。特定関係法人の付与した信用格付については、前項の規定にかかわらず第二項の事項により、それ以外の
 信用格付については第一項の事項による。 -/
-@[provision "34_63_58/2", term "登録の意義その他の事項として内閣府令で定める事項（電子決済等取扱業者）"
-    en "significance of registration and other matters specified by Cabinet Office Order (electronic payment handling service provider)"]
+@[provision "34_63_58/2", term "登録の意義その他の事項として内閣府令で定める事項" context "電子決済等取扱業者" paraphrase "準用金融商品取引法第三十八条第三号に規定する内閣府令で定める事項" en "significance of registration and other matters specified by Cabinet Office Order"]
 def «第三十四条の六十三の五十八_内閣府令で定める事項を告げた» (x : «第三十四条の六十三の五十八の信用格付の提供») : Prop :=
   if «第三十四条の六十三の五十八_特定関係法人の付与した信用格付» x then
     «第三十四条の六十三の五十八第二項の事項を告げた» x

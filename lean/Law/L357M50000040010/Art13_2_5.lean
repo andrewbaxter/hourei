@@ -22,6 +22,8 @@ import Law.L356AC0000000059.Art10
   新たに経営資源を取得する場合に限つて問う。
 -/
 
+-- lint: allow party 13_2_5/1/2 「利用者」は当該銀行の利用者である事業者等（銀行の取引先）をいい、割賦販売法第二条のカード等の利用者ではない。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -47,15 +49,18 @@ structure «第十三条の二の五_個人の事業の事実» where
   /-- 当該事業の利益のためにする行為を行う場合であるか。 -/
   «当該事業の利益のためにする行為を行う場合である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_2_5/1/1", term "事業を行う個人である" paraphrase "事業を行う個人" en "is an individual conducting a business"] «銀行法施行規則».«第十三条の二の五_個人の事業の事実».«事業を行う個人である»
+attribute [provision "13_2_5/1/1", term "当該事業の利益のためにする行為を行う場合である" paraphrase "当該事業の利益のためにする行為を行う場合" en "is acting for the benefit of the business"] «銀行法施行規則».«第十三条の二の五_個人の事業の事実».«当該事業の利益のためにする行為を行う場合である»
 
 /-- 業務の相手方（他の事業者等であるかを判断する。）に関する事実。 -/
-@[provision "13_2_5/1/1"]
+@[provision "13_2_5/1/1", party]
 structure «第十三条の二の五_相手方» where
   /-- 相手方の形態。 -/
   «相手方の形態» : «第十三条の二の五_相手方の形態»
   /-- 個人である場合に限つて問う事実。 -/
   «個人である相手方の事業» : «第十三条の二の五_個人の事業の事実»
   deriving Repr, DecidableEq
+attribute [provision "13_2_5/1/1", term "相手方の形態" paraphrase "法人その他の団体及び事業を行う個人" en "form of the counterparty"] «銀行法施行規則».«第十三条の二の五_相手方».«相手方の形態»
 
 /-- 第一号括弧書: 「事業者等」とは、法人その他の団体及び事業を行う個人（当該事業の利益のためにする行為を行う
 場合における個人に限る。）をいう。 -/
@@ -105,6 +110,9 @@ structure «第十三条の二の五_労働者派遣の事実» where
   /-- その事業の派遣労働者（業として行われる労働者派遣の対象となるものに限る。）が常時雇用される労働者でないか。 -/
   «派遣労働者が常時雇用される労働者でない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_2_5/1/2", term "派遣先が当該銀行の利用者である" paraphrase "当該銀行の利用者である事業者等" en "the client to which the workers are dispatched is a user of the bank"] «銀行法施行規則».«第十三条の二の五_労働者派遣の事実».«派遣先が当該銀行の利用者である»
+attribute [provision "13_2_5/1/2", term "経営相談等業務その他の当該銀行の営む業務に関連して行う" en "is conducted in connection with management consultation services or other business of the bank"] «銀行法施行規則».«第十三条の二の五_労働者派遣の事実».«当該銀行の営む業務に関連して行う»
+attribute [provision "13_2_5/1/2", term "派遣労働者が常時雇用される労働者でない" paraphrase "常時雇用される労働者でないもの" en "its dispatched workers are not regularly employed workers"] «銀行法施行規則».«第十三条の二の五_労働者派遣の事実».«派遣労働者が常時雇用される労働者でない»
 
 /-- 第三号: システム又はプログラムに係る業務の内容。 -/
 @[provision "13_2_5/1/3"]
@@ -173,6 +181,8 @@ structure «第十三条の二の五の業務» where
   健全かつ適切な遂行に支障を及ぼすおそれがないか（判断）。新たに経営資源を取得する場合に限つて問う。 -/
   «相当部分が活用されないときにおいても業務の健全かつ適切な遂行に支障を及ぼすおそれがない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_2_5/1", term "業務の類型" paraphrase "次に掲げる業務" en "type of the business"] «銀行法施行規則».«第十三条の二の五の業務».«業務の類型»
+attribute [provision "13_2_5/1", term "当該業務の遂行のために新たに経営資源を取得する" en "acquires new management resources to carry out the business"] «銀行法施行規則».«第十三条の二の五の業務».«業務の遂行のために新たに経営資源を取得する»
 
 /-! ## 各号 -/
 
@@ -287,7 +297,7 @@ instance (u : «第十三条の二の五の業務») :
 
 /-- 第十三条の二の五: 法第十条第二項第二十一号に規定する内閣府令で定めるものは、銀行が営む次に掲げる業務（新たに
 経営資源を取得する場合にあつては、柱書括弧書の限定を満たすものに限る。）とする。 -/
-@[provision "13_2_5/1", term "地域の活性化等に資する業務" en "business contributing to regional revitalization, etc.", defines «銀行法».«経営資源活用業務として内閣府令で定めるもの»]
+@[provision "13_2_5/1", term "法第十条第二項第二十一号に規定する内閣府令で定めるもの" en "business contributing to regional revitalization, etc.", defines «銀行法».«経営資源活用業務として内閣府令で定めるもの»]
 def «第十三条の二の五_地域の活性化等に資する業務» (u : «第十三条の二の五の業務») : Prop :=
   «銀行» u.«業務を営む者» ∧
   («第十三条の二の五_経営相談等業務» u.«業務の類型» ∨ «第十三条の二の五第二号の業務» u.«業務の類型» ∨

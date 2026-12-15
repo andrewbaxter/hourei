@@ -67,6 +67,11 @@ structure «第五十五条の認可» where
   主要株主認可である場合に限つて問う。 -/
   «第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "55/1", term "認可の根拠となつた規定" paraphrase "この法律の規定による認可" en "provision under which the authorization was granted"] «銀行法».«第五十五条の認可».«第五十五条_認可の根拠となつた規定»
+attribute [provision "55/1", term "認可を受けた日" en "date of the authorization"] «銀行法».«第五十五条の認可».«第五十五条_認可を受けた日»
+attribute [provision "55/1", term "当該認可を受けた事項を実行した日" paraphrase "当該認可を受けた事項を実行しなかつた" en "date of implementing the authorized matter"] «銀行法».«第五十五条の認可».«第五十五条_認可を受けた事項を実行した日»
+attribute [provision "55/1", term "内閣総理大臣の承認を受けた日" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of obtaining the Prime Minister's approval"] «銀行法».«第五十五条の認可».«第五十五条第一項ただし書の承認を受けた日»
+attribute [provision "55/2", term "銀行を子会社とすることについての認可を受けた日" paraphrase "当該主要株主認可に係る銀行を子会社とすることについて" en "date of authorization to make the bank a subsidiary"] «銀行法».«第五十五条の認可».«第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日»
 
 /-! ## 第一項 六月以内に実行しなかつたときの失効 -/
 
@@ -134,7 +139,7 @@ instance (x : «第五十五条の認可») (asOf : Date) :
   unfold «第五十五条_六月以内に認可を受けた事項を実行しなかつた»; infer_instance
 
 /-- 第一項ただし書: やむを得ない理由（判断を要する事項）。 -/
-@[provision "55/1", term "やむを得ない理由（認可の失効）" en "unavoidable reason (lapse of authorization)"
+@[provision "55/1", term "やむを得ない理由" context "認可の失効" en "unavoidable reason (lapse of authorization)"
     status "open"]
 def «第五十五条_やむを得ない理由がある» (x : «第五十五条の認可») : Prop :=
   x.«第五十五条_実行しないことについてやむを得ない理由がある» = true
@@ -144,7 +149,7 @@ instance (x : «第五十五条の認可») : Decidable («第五十五条_や�
 
 /-- 第一項ただし書: やむを得ない理由がある場合において、あらかじめ（実行すべき期間の末日までに）内閣総理
 大臣の承認を受けた。 -/
-@[provision "55/1", term "第五十五条第一項ただし書の承認" en "approval under the proviso to Article 55(1)"]
+@[provision "55/1", term "あらかじめ内閣総理大臣の承認を受けた" en "has obtained the Prime Minister's approval in advance"]
 def «第五十五条第一項ただし書の承認を受けた» (x : «第五十五条の認可») : Prop :=
   «第五十五条_やむを得ない理由がある» x ∧
   ∃ a ∈ x.«第五十五条第一項ただし書の承認を受けた日».toList,
@@ -156,7 +161,7 @@ instance (x : «第五十五条の認可») : Decidable («第五十五条第一
 /-- 第一項: 銀行、銀行主要株主又は銀行持株会社がこの法律の規定による認可を受けた日から六月以内に当該認可を
 受けた事項を実行しなかつたときは、当該認可は、効力を失う。ただし、やむを得ない理由がある場合において、
 あらかじめ内閣総理大臣の承認を受けたときは、この限りでない。 -/
-@[provision "55/1", term "認可の失効（不実行）" en "lapse of authorization for non-implementation"]
+@[provision "55/1", term "当該認可は、効力を失う" context "第五十五条第一項" en "the authorization lapses for failure to implement it"]
 def «第五十五条第一項_認可が効力を失う» (w : «関係者») (x : «第五十五条の認可») (asOf : Date) : Prop :=
   unless'
     («第五十五条_銀行銀行主要株主又は銀行持株会社» w x ∧
@@ -211,7 +216,7 @@ instance (x : «第五十五条の認可») (asOf : Date) :
 
 /-- 第三項: 第五十二条の十七第一項又は第三項ただし書の認可については、当該認可に係る銀行持株会社が判断の日
 asOf までに銀行を子会社とする持株会社でなくなつたときは、当該認可は、効力を失う。 -/
-@[provision "55/3", term "銀行持株会社に係る認可の失効" en "lapse of bank holding company authorization"]
+@[provision "55/3", term "当該認可は、効力を失う" context "第五十五条第三項" en "the bank holding company authorization lapses"]
 def «第五十五条第三項_認可が効力を失う» (x : «第五十五条の認可») (asOf : Date) : Prop :=
   match x.«第五十五条_認可の根拠となつた規定» with
   | .«第五十二条の十七の認可» y => ∃ d ∈ y.«銀行を子会社とする持株会社でなくなつた日».toList, d ≤ asOf
@@ -225,7 +230,7 @@ instance (x : «第五十五条の認可») (asOf : Date) :
 /-! ## 認可の失効 -/
 
 /-- 第一項〜第三項: 判断の日 asOf において、当該認可が効力を失つている。 -/
-@[provision "55/1", term "認可の失効" en "lapse of authorization"]
+@[provision "55/1", term "当該認可は、効力を失う" context "第五十五条" en "the authorization has lapsed"]
 def «第五十五条_認可が効力を失つている» (w : «関係者») (x : «第五十五条の認可») (asOf : Date) : Prop :=
   «第五十五条第一項_認可が効力を失う» w x asOf ∨
   «第五十五条第二項_主要株主認可が効力を失う» x asOf ∨

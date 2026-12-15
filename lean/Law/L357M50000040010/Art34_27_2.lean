@@ -31,6 +31,7 @@ structure «第三十四条の二十七の二_四半期の開示» where
   /-- 当該四半期について、金融庁長官が別に定める事項の開示に努めたか（金融庁長官が別に定める。）。 -/
   «第三十四条の二十七の二_金融庁長官が別に定める事項の開示に努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_27_2/1", term "四半期の末日" paraphrase "四半期ごとに" en "last day of the quarter"] «銀行法施行規則».«第三十四条の二十七の二_四半期の開示».«第三十四条の二十七の二_四半期の末日»
 
 /-- 第三十四条の二十七の二の判断に必要な、銀行持株会社の四半期ごとの開示に関する事実。 -/
 @[provision "34_27_2/1"]
@@ -55,7 +56,7 @@ instance (q : «第三十四条の二十七の二_四半期の開示») :
   unfold «第三十四条の二十七の二_特に重要な事項の開示に努めた»; infer_instance
 
 /-- 第一項括弧書: 金融庁長官が別に定める事項の開示に努めた（金融庁長官が別に定める。）。 -/
-@[provision "34_27_2/1", term "金融庁長官が別に定める事項（銀行持株会社の四半期開示）"
+@[provision "34_27_2/1", term "金融庁長官が別に定める事項" context "銀行持株会社の四半期開示"
     en "matters separately specified by the Commissioner (quarterly disclosure of bank holding companies)"
     status "delegated"]
 def «第三十四条の二十七の二_金融庁長官が別に定める事項の開示に努めた» (q : «第三十四条の二十七の二_四半期の開示») :
@@ -81,8 +82,7 @@ instance (q : «第三十四条の二十七の二_四半期の開示») :
 預金者その他の顧客が当該銀行持株会社及びその子会社等の業務及び財産の状況を知るために参考となるべき事項のうち特に
 重要なもの（金融庁長官が別に定める事項を含む。）の開示に努めなければならない（努力義務。期限の定めのない継続的な
 義務）。法第五十二条の二十九第五項の努力義務を負う銀行持株会社に生ずる。 -/
-@[provision "34_27_2/1", term "銀行持株会社の四半期ごとの開示"
-    en "quarterly disclosure by a bank holding company"]
+@[provision "34_27_2/1", term "銀行持株会社の四半期ごとの開示" paraphrase "特に重要なもの（金融庁長官が別に定める事項を含む。）の開示に努めなければならない" en "quarterly disclosure by a bank holding company"]
 def «第三十四条の二十七の二第一項の開示の努力義務» (x : «第三十四条の二十七の二の事実») : Option Deadline :=
   if («第五十二条の二十九第五項_開示の努力義務» x.«第三十四条の二十七の二_第五十二条の二十九の事実»).isSome = true
   then some .continuing else none

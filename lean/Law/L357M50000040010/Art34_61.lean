@@ -40,6 +40,9 @@ structure «第三十四条の六十一_廃業等の届出書の提出» where
   /-- 届出書を提出した先（提出していなければ none）。 -/
   «第三十四条の六十一_届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_61/1", term "届出書に記載した事項" paraphrase "同表中欄に定める事項を記載した届出書" en "matters stated in the notification"] «銀行法施行規則».«第三十四条の六十一_廃業等の届出書の提出».«第三十四条の六十一_届出書に記載した事項»
+attribute [provision "34_61/1", term "添付書類" en "documents attached to the notification"] «銀行法施行規則».«第三十四条の六十一_廃業等の届出書の提出».«第三十四条の六十一_届出書に添付した書類»
+attribute [provision "34_61/1", term "届出書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十一_廃業等の届出書の提出».«第三十四条の六十一_届出書を提出した先»
 
 /-! ## 別表第三の区分 -/
 
@@ -81,8 +84,7 @@ instance (x : «第三十四条の六十一_廃業等の届出書の提出») :
 /-- 第一項: 法第五十二条の五十二の規定により届出を行う者は、別表第三上欄に掲げる区分により、同表中欄に定める事項を
 記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない。届出の義務（法第五十二条の
 五十二第一項）が生ずるときに、その期限（その日から三十日以内）で生ずる。 -/
-@[provision "34_61/1", term "廃業等の届出書の提出（銀行代理業者）"
-    en "submission of the notification of discontinuance, etc. of bank agency services"]
+@[provision "34_61/1", term "廃業等の届出書の提出" context "銀行代理業者" paraphrase "届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない" en "submission of the notification of discontinuance, etc. of bank agency services"]
 def «第三十四条の六十一第一項の提出義務» (x : «第三十四条の六十一_廃業等の届出書の提出») : Option Deadline :=
   «第五十二条の五十二第一項の廃業等の届出義務» x.«第三十四条の六十一_法の廃業等の事実»
 

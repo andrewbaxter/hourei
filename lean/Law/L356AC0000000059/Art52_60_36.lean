@@ -120,6 +120,17 @@ structure «取扱業者の電子公告調査に関する事実» where
   ものを記載し、又は記録し、及び当該調査記録簿等を保存しているか。 -/
   «調査機関が調査記録簿等を備え記載し保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/7", term "調査機関に対し、電子公告調査を行うことを求めた" paraphrase "第九百四十一条（電子公告調査）" en "has requested an investigation agency to conduct an electronic public notice investigation"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関に電子公告調査を行うことを求めた»
+attribute [provision "52_60_36/7", term "調査機関が電子公告調査を行つた" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has conducted the electronic public notice investigation"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関が電子公告調査を行つた»
+attribute [provision "52_60_36/7", term "調査機関が公正に、かつ、法務省令で定める方法により電子公告調査を行つた" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has conducted the investigation fairly and by the method specified by Ministry of Justice Order"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関が公正にかつ法務省令で定める方法により電子公告調査を行つた»
+attribute [provision "52_60_36/7", term "調査機関が調査委託者の商号その他の法務省令で定める事項を法務大臣に報告した" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has reported the trade name of the client and other prescribed matters to the Minister of Justice"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関が調査委託者の商号等を法務大臣に報告した»
+attribute [provision "52_60_36/7", term "調査機関が電子公告調査の後遅滞なく調査委託者に対して電子公告調査の結果を通知した" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has notified the client of the investigation result without delay"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関が電子公告調査の結果を遅滞なく通知した»
+attribute [provision "52_60_36/7", term "当該調査機関の公告である" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "is a public notice of the investigation agency itself"] «銀行法».«取扱業者の電子公告調査に関する事実».«公告が調査機関自身の公告である»
+attribute [provision "52_60_36/7", term "当該調査機関の親株式会社である" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "the person giving the public notice is the parent stock company of the investigation agency"] «銀行法».«取扱業者の電子公告調査に関する事実».«公告をする者が調査機関の親株式会社である»
+attribute [provision "52_60_36/7", term "調査機関の理事等の数" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "number of directors, etc. of the investigation agency"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関の理事等の数»
+attribute [provision "52_60_36/7", term "公告をする法人の理事等又は職員である者の数" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "number of the investigation agency's directors, etc. who are directors, etc. or employees of the corporation giving the public notice"] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関の理事等のうち公告をする法人の理事等又は職員である者の数»
+attribute [provision "52_60_36/7", term "公告をする法人の理事等又は職員のうちに当該調査機関又はその代表権を有する理事等が含まれている" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "the directors, etc. or employees of the corporation giving the public notice include the investigation agency or its representative director, etc."] «銀行法».«取扱業者の電子公告調査に関する事実».«公告をする法人の理事等又は職員に調査機関又はその代表権を有する理事等が含まれる»
+attribute [provision "52_60_36/7", term "調査機関が調査記録簿等を備え、記載し、及び保存している" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "the investigation agency keeps, fills in and preserves investigation record books, etc."] «銀行法».«取扱業者の電子公告調査に関する事実».«調査機関が調査記録簿等を備え記載し保存している»
 
 /-- 第六項・第七項（会社法第九百四十条第一項第一号・第三項の準用）: 電子公告に関する事実。 -/
 @[provision "52_60_36/6"]
@@ -139,6 +150,10 @@ structure «取扱業者の電子公告に関する事実» where
   /-- 第七項: 電子公告調査に関する事実（外国電子決済等取扱業者である場合に限つて問う。）。 -/
   «電子公告調査» : «取扱業者の電子公告調査に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/6", term "継続して電子公告による公告をした最後の日" paraphrase "会社法第九百四十条第一項" en "last day of continuous electronic public notice"] «銀行法».«取扱業者の電子公告に関する事実».«電子公告による公告を継続した最後の日»
+attribute [provision "52_60_36/6", term "公告の中断が生じた時間の合計" paraphrase "及び第三項（電子公告の公告期間等）" en "total duration of interruptions of the public notice in minutes"] «銀行法».«取扱業者の電子公告に関する事実».«電子公告の中断が生じた時間の合計の分数»
+attribute [provision "52_60_36/6", term "公告の中断が生ずることにつき善意でかつ重大な過失がなく、又は正当な事由がある" paraphrase "及び第三項（電子公告の公告期間等）" en "was in good faith and without gross negligence as to the interruption of the public notice, or has justifiable grounds"] «銀行法».«取扱業者の電子公告に関する事実».«電子公告の中断につき善意無重過失又は正当な事由がある»
+attribute [provision "52_60_36/6", term "公告の中断が生じたことを知つた後速やかにその旨、中断が生じた時間及び中断の内容を当該公告に付して公告した" paraphrase "及び第三項（電子公告の公告期間等）" en "promptly after learning of the interruption, has given notice of it, its duration and its content appended to the public notice"] «銀行法».«取扱業者の電子公告に関する事実».«電子公告の中断を知つた後速やかにその旨等を付して公告した»
 
 /-- 第三項から第七項まで: しようとする一の廃止等の行為と、その公告等に関する事実。 -/
 @[provision "52_60_36/3"]
@@ -166,6 +181,14 @@ structure «取扱業者の廃止等の予定» where
   /-- 第六項・第七項: 電子公告に関する事実（電子公告による場合に限つて問う。）。 -/
   «廃止等の電子公告» : «取扱業者の電子公告に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/3", term "行為の種類" paraphrase "電子決済等取扱業の全部若しくは一部の廃止をし" en "type of act"] «銀行法».«取扱業者の廃止等の予定».«廃止等の行為の種類»
+attribute [provision "52_60_36/3", term "行為をしようとする日" paraphrase "その日の三十日前までに" en "date of the act"] «銀行法».«取扱業者の廃止等の予定».«廃止等の行為をする日»
+attribute [provision "52_60_36/3", term "公告した日" paraphrase "その旨を公告する" en "date of the public notice"] «銀行法».«取扱業者の廃止等の予定».«廃止等の旨を公告した日»
+attribute [provision "52_60_36/3", term "掲示した日" paraphrase "全ての営業所の公衆の目につきやすい場所に掲示し" en "date of posting at all business offices"] «銀行法».«取扱業者の廃止等の予定».«全ての営業所に廃止等の旨を掲示した日»
+attribute [provision "52_60_36/4", term "直ちに、その旨を内閣総理大臣に届け出た" paraphrase "直ちに、その旨を内閣総理大臣に届け出なければならない" en "has immediately notified the Prime Minister of the public notice"] «銀行法».«取扱業者の廃止等の予定».«公告をした旨を直ちに届け出た»
+attribute [provision "52_60_36/5", term "債務の履行を速やかに完了した" paraphrase "廃止しようとする電子決済等取扱業に関し負担する債務の履行を速やかに完了し" en "has promptly completed performance of the obligations incurred in the business to be discontinued"] «銀行法».«取扱業者の廃止等の予定».«廃止しようとする業に関し負担する債務の履行を速やかに完了した»
+attribute [provision "52_60_36/5", term "顧客の財産を速やかに返還した" paraphrase "管理する顧客の財産を速やかに返還し" en "has promptly returned the customers' property it manages in the business"] «銀行法».«取扱業者の廃止等の予定».«廃止しようとする業に関し管理する顧客の財産を速やかに返還した»
+attribute [provision "52_60_36/6", term "電子公告により第三項の規定による公告をする" en "gives the public notice under paragraph 3 by electronic public notice"] «銀行法».«取扱業者の廃止等の予定».«廃止等の公告を電子公告によりする»
 
 /-- 第五十二条の六十の三十六の判断に必要な、電子決済等取扱業者の廃止等に関する事実。 -/
 @[provision "52_60_36/1"]
@@ -185,6 +208,10 @@ structure «取扱業者の廃止の届出等に関する事実» where
   /-- 第三項: しようとする廃止等の行為。 -/
   «しようとする廃止等の行為» : List «取扱業者の廃止等の予定»
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/1/1", term "廃止の範囲" paraphrase "電子決済等取扱業の全部又は一部を廃止した" en "scope of discontinuance"] «銀行法».«取扱業者の廃止の届出等に関する事実».«電子決済等取扱業の廃止の範囲»
+attribute [provision "52_60_36/1", term "遅滞なく、内閣総理大臣に届け出た" context "廃止" paraphrase "遅滞なく、内閣総理大臣に届け出なければならない" en "has notified the Prime Minister of the discontinuance without delay"] «銀行法».«取扱業者の廃止の届出等に関する事実».«廃止の届出を遅滞なく行つた»
+attribute [provision "52_60_36/1/2", term "破産手続開始の申立て等" en "petition for commencement of bankruptcy proceedings, etc."] «銀行法».«取扱業者の廃止の届出等に関する事実».«取扱業者について行われた倒産手続の申立て»
+attribute [provision "52_60_36/1", term "遅滞なく、内閣総理大臣に届け出た" context "破産手続開始の申立て等" paraphrase "遅滞なく、内閣総理大臣に届け出なければならない" en "has notified the Prime Minister of the petition for bankruptcy proceedings, etc. without delay"] «銀行法».«取扱業者の廃止の届出等に関する事実».«破産手続開始の申立て等の届出を遅滞なく行つた»
 
 /-- 届出等をする者が電子決済等取扱業者である（第二条第十八項）。 -/
 @[provision "52_60_36/1"]
@@ -198,7 +225,7 @@ instance (x : «取扱業者の廃止の届出等に関する事実») :
 /-! ## 第一項 廃止等の届出 -/
 
 /-- 第一項第一号: 電子決済等取扱業の全部又は一部を廃止したとき。 -/
-@[provision "52_60_36/1/1", term "電子決済等取扱業の廃止" en "discontinuance of electronic payment handling services"]
+@[provision "52_60_36/1/1", term "電子決済等取扱業の全部又は一部を廃止した" en "has discontinued all or part of its electronic payment handling services"]
 def «第一項第一号_廃止した» (x : «取扱業者の廃止の届出等に関する事実») : Prop :=
   x.«電子決済等取扱業の廃止の範囲» ≠ .«廃止していない»
 
@@ -222,7 +249,7 @@ instance (x : «取扱業者の廃止の届出等に関する事実») :
 
 /-- 第一項（第一号）: 電子決済等取扱業者は、電子決済等取扱業の全部又は一部を廃止したときは、
 遅滞なく、内閣総理大臣に届け出なければならない。 -/
-@[provision "52_60_36/1", term "廃止の届出" en "notification of discontinuance"]
+@[provision "52_60_36/1", term "廃止の届出" paraphrase "遅滞なく、内閣総理大臣に届け出なければならない" en "notification of discontinuance"]
 def «第一項第一号の届出義務» (x : «取扱業者の廃止の届出等に関する事実») : Option Deadline :=
   if «届出等をする者が電子決済等取扱業者である» x ∧ «第一項第一号_廃止した» x
   then some .withoutDelay else none
@@ -251,7 +278,7 @@ instance (x : «取扱業者の廃止の届出等に関する事実») :
 
 /-- 第二項前段: 電子決済等取扱業者が電子決済等取扱業の全部を廃止したときは、当該電子決済等取扱業者
 の第五十二条の六十の三の登録は、その効力を失う。 -/
-@[provision "52_60_36/2", term "登録の失効" en "lapse of registration"]
+@[provision "52_60_36/2", term "第五十二条の六十の三の登録は、その効力を失う" en "the registration loses its effect"]
 def «第五十二条の六十の三の登録が効力を失う» (x : «取扱業者の廃止の届出等に関する事実») : Prop :=
   «届出等をする者が電子決済等取扱業者である» x ∧
   x.«電子決済等取扱業の廃止の範囲» = .«全部を廃止した»
@@ -307,8 +334,7 @@ def «第三項の公告等の期限» (a : «取扱業者の廃止等の予定�
   a.«廃止等の行為をする日».subDays 31
 
 /-- 第三項: 「内閣府令で定めるところにより」（委任事項）。 -/
-@[provision "52_60_36/3", term "内閣府令で定めるところによる公告"
-    en "public notice as specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_60_36/3", term "内閣府令で定めるところによる公告" paraphrase "内閣府令で定めるところにより、その旨を公告する" en "public notice as specified by Cabinet Office Ordinance" status "delegated"]
 def «第三項の内閣府令で定めるところによる» (a : «取扱業者の廃止等の予定») : Prop :=
   a.«廃止等の公告が内閣府令で定めるところによる»
 
@@ -318,7 +344,7 @@ instance (a : «取扱業者の廃止等の予定») : Decidable («第三項の
 /-- 第三項: 電子決済等取扱業者は、第三項の行為をしようとするときは、その日の三十日前までに、
 内閣府令で定めるところにより、その旨を公告するとともに、全ての営業所の公衆の目につきやすい場所に
 掲示しなければならない。 -/
-@[provision "52_60_36/3", term "廃止等の公告及び掲示" en "public notice and posting of discontinuance, etc."]
+@[provision "52_60_36/3", term "廃止等の公告及び掲示" paraphrase "その旨を公告するとともに、全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "public notice and posting of discontinuance, etc."]
 def «第三項の公告及び掲示の義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (a : «取扱業者の廃止等の予定») : Option Deadline :=
   if «届出等をする者が電子決済等取扱業者である» x ∧ «第三項の行為に当たる» a
@@ -352,7 +378,7 @@ instance (x : «取扱業者の廃止の届出等に関する事実») (a : «�
 
 /-- 第四項: 電子決済等取扱業者は、前項の規定による公告をしたときは、直ちに、その旨を内閣総理大臣に
 届け出なければならない。 -/
-@[provision "52_60_36/4", term "公告の届出" en "notification of public notice"]
+@[provision "52_60_36/4", term "公告の届出" paraphrase "直ちに、その旨を内閣総理大臣に届け出なければならない" en "notification of public notice"]
 def «第四項の公告の届出義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (a : «取扱業者の廃止等の予定») : Option Deadline :=
   if «第三項の規定による公告をした» x a then some .immediately else none
@@ -384,7 +410,7 @@ instance (a : «取扱業者の廃止等の予定») : Decidable («第五項_�
 
 /-- 第五項（債務の履行）: 第三項の規定による公告をした場合（業務の承継に係る公告をした場合を除く。）
 には、廃止しようとする電子決済等取扱業に関し負担する債務の履行を速やかに完了しなければならない。 -/
-@[provision "52_60_36/5", term "債務の履行の完了" en "completion of performance of obligations"]
+@[provision "52_60_36/5", term "債務の履行の完了" paraphrase "負担する債務の履行を速やかに完了し" en "completion of performance of obligations"]
 def «第五項の債務の履行の完了義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (a : «取扱業者の廃止等の予定») : Option Deadline :=
   if unless' («第三項の規定による公告をした» x a) («第五項_業務の承継に係る公告» a)
@@ -392,7 +418,7 @@ def «第五項の債務の履行の完了義務» (x : «取扱業者の廃止�
 
 /-- 第五項（顧客の財産の返還）: 同じ場合に、当該電子決済等取扱業に関し管理する顧客の財産を速やかに
 返還しなければならない。 -/
-@[provision "52_60_36/5", term "顧客の財産の返還" en "return of customers' property"]
+@[provision "52_60_36/5", term "顧客の財産の返還" paraphrase "管理する顧客の財産を速やかに返還しなければならない" en "return of customers' property"]
 def «第五項の顧客の財産の返還義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (a : «取扱業者の廃止等の予定») : Option Deadline :=
   if unless' («第三項の規定による公告をした» x a) («第五項_業務の承継に係る公告» a)
@@ -664,6 +690,11 @@ structure «調査機関の財務諸表等の請求» where
   /-- 調査機関の定めた費用を支払つたか。 -/
   «財務諸表等の請求に係る調査機関の定めた費用を支払つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/7", term "請求の種類" context "財務諸表等" paraphrase "第九百五十一条第二項（財務諸表等の備置き及び閲覧等）" en "type of request"] «銀行法».«調査機関の財務諸表等の請求».«財務諸表等の請求の種類»
+attribute [provision "52_60_36/7", term "電磁的記録をもつて作成されている" context "財務諸表等" paraphrase "第九百五十一条第二項（財務諸表等の備置き及び閲覧等）" en "the financial statements, etc. have been prepared as electronic records"] «銀行法».«調査機関の財務諸表等の請求».«財務諸表等が電磁的記録をもつて作成されている»
+attribute [provision "52_60_36/7", term "請求者が調査委託者その他の利害関係人である" context "財務諸表等" paraphrase "第九百五十一条第二項（財務諸表等の備置き及び閲覧等）" en "the requester is the investigation client or another interested person"] «銀行法».«調査機関の財務諸表等の請求».«財務諸表等の請求者が調査委託者その他の利害関係人である»
+attribute [provision "52_60_36/7", term "調査機関の業務時間内にされた" context "財務諸表等" paraphrase "第九百五十一条第二項（財務諸表等の備置き及び閲覧等）" en "was made within the business hours of the investigation agency"] «銀行法».«調査機関の財務諸表等の請求».«財務諸表等の請求が調査機関の業務時間内である»
+attribute [provision "52_60_36/7", term "調査機関の定めた費用を支払つた" context "財務諸表等" paraphrase "第九百五十一条第二項（財務諸表等の備置き及び閲覧等）" en "the fee set by the investigation agency has been paid"] «銀行法».«調査機関の財務諸表等の請求».«財務諸表等の請求に係る調査機関の定めた費用を支払つた»
 
 /-- 第七項（会社法第九百五十一条第二項の準用）: 調査委託者その他の利害関係人は、調査機関に対し、その
 業務時間内は、いつでも、各号の請求をすることができる。ただし、第二号又は第四号に掲げる請求をするには、
@@ -752,6 +783,12 @@ structure «調査記録簿等の請求» where
   /-- 調査機関の定めた費用を支払つたか。 -/
   «調査記録簿等の請求に係る調査機関の定めた費用を支払つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_36/7", term "請求の種類" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "type of request"] «銀行法».«調査記録簿等の請求».«調査記録簿等の請求の種類»
+attribute [provision "52_60_36/7", term "電磁的記録をもつて作成されている" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "the investigation record books, etc. have been prepared as electronic records"] «銀行法».«調査記録簿等の請求».«調査記録簿等が電磁的記録をもつて作成されている»
+attribute [provision "52_60_36/7", term "請求者が調査委託者その他の利害関係人である" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "the requester is the investigation client or another interested person"] «銀行法».«調査記録簿等の請求».«調査記録簿等の請求者が調査委託者その他の利害関係人である»
+attribute [provision "52_60_36/7", term "調査機関の業務時間内にされた" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "was made within the business hours of the investigation agency"] «銀行法».«調査記録簿等の請求».«調査記録簿等の請求が調査機関の業務時間内である»
+attribute [provision "52_60_36/7", term "利害関係がある部分に限られる" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "is limited to the part in which the requester has an interest"] «銀行法».«調査記録簿等の請求».«調査記録簿等の請求が利害関係がある部分に限られる»
+attribute [provision "52_60_36/7", term "調査機関の定めた費用を支払つた" context "調査記録簿等" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "the fee set by the investigation agency has been paid"] «銀行法».«調査記録簿等の請求».«調査記録簿等の請求に係る調査機関の定めた費用を支払つた»
 
 /-- 第七項（会社法第九百五十五条第二項の準用）: 調査委託者その他の利害関係人は、調査機関に対し、その
 業務時間内は、いつでも、調査機関が保存している調査記録簿等（利害関係がある部分に限る。）について、

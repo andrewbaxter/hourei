@@ -52,6 +52,7 @@ structure «第三十四条の六十三の五十_広告における表示» wher
   /-- その表示が、著しく事実に相違する表示又は著しく人を誤認させるような表示であるか（判断を要する。）。 -/
   «第三十四条の六十三の五十_著しく事実に相違し又は著しく人を誤認させる表示である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_50/1", term "表示に係る事項" paraphrase "次に掲げる事項" en "matter to which the display relates"] «銀行法施行規則».«第三十四条の六十三の五十_広告における表示».«第三十四条の六十三の五十_表示した事項»
 
 /-- 第一項: 電子決済等取扱業者がする一の広告等と、それにした表示に関する事実。 -/
 @[provision "34_63_50/1"]
@@ -126,8 +127,7 @@ instance (k : «第三十四条の六十三の五十_表示に係る事項») : 
 /-! ## 第一項 -/
 
 /-- 第一項: 準用金融商品取引法第三十七条第二項に規定する内閣府令で定める事項は、次に掲げる事項とする。 -/
-@[provision "34_63_50/1", term "誇大広告をしてはならない事項として内閣府令で定める事項（電子決済等取扱業者）"
-    en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited (electronic payment intermediaries)"]
+@[provision "34_63_50/1", term "内閣府令で定める事項" context "第三十四条の六十三の五十" en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited (electronic payment intermediaries)"]
 def «第三十四条の六十三の五十第一項の事項» (k : «第三十四条の六十三の五十_表示に係る事項») : Prop :=
   «第三十四条の六十三の五十第一号の事項» k ∨ «第三十四条の六十三の五十第二号の事項» k ∨
     «第三十四条の六十三の五十第三号の事項» k ∨ «第三十四条の六十三の五十第四号の事項» k ∨
@@ -149,9 +149,7 @@ instance (k : «第三十四条の六十三の五十_表示に係る事項») :
 /-- 第一項（準用金融商品取引法第三十七条第二項）: 表示が著しく事実に相違する表示又は著しく人を誤認させるような表示で
 ある（判断を要する。）。 -/
 @[provision "34_63_50/1",
-  term "著しく事実に相違する表示又は著しく人を誤認させるような表示（電子決済等取扱業者の広告等）"
-    en "display materially contrary to fact or materially misleading (advertising by electronic payment intermediaries)"
-    status "open"]
+  term "著しく事実に相違する表示又は著しく人を誤認させるような表示" paraphrase "準用金融商品取引法第三十七条第二項" en "display that is materially contrary to fact or materially misleading" status "open"]
 def «第三十四条の六十三の五十_著しく事実に相違し又は著しく人を誤認させる表示»
     (e : «第三十四条の六十三の五十_広告における表示») : Prop :=
   e.«第三十四条の六十三の五十_著しく事実に相違し又は著しく人を誤認させる表示である» = true

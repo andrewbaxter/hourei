@@ -41,6 +41,8 @@ structure «第三十四条の六十三の三の苦情相談営業所» where
   /-- その所在地及び連絡先を登録申請書に記載したか。 -/
   «第三十四条の六十三の三_苦情相談営業所の所在地及び連絡先を記載» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_3/1/1", term "国内における営業所である" paraphrase "国内における営業所" en "is a business office in Japan"] «銀行法施行規則».«第三十四条の六十三の三の苦情相談営業所».«第三十四条の六十三の三_苦情相談営業所が国内にある»
+attribute [provision "34_63_3/1/1", term "所在地及び連絡先を記載した" paraphrase "所在地及び連絡先" en "has had its location and contact details stated in the registration application"] «銀行法施行規則».«第三十四条の六十三の三の苦情相談営業所».«第三十四条の六十三の三_苦情相談営業所の所在地及び連絡先を記載»
 
 /-- 第一項第四号: 電子決済等取扱業の業務の一部の第三者への委託一。 -/
 @[provision "34_63_3/1/4"]
@@ -48,6 +50,7 @@ structure «第三十四条の六十三の三の業務の委託» where
   /-- 当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所を記載したか。 -/
   «第三十四条の六十三の三_委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_3/1/4", term "委託に係る業務の内容並びに委託先の商号、名称又は氏名及び住所を記載した" paraphrase "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "has stated the content of the outsourced business and the trade name, name and address of the contractor"] «銀行法施行規則».«第三十四条の六十三の三の業務の委託».«第三十四条の六十三の三_委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載»
 
 /-- 第一項・第二項: 電子決済等取扱業の登録申請書の記載に関する事実。 -/
 @[provision "34_63_3/1"]
@@ -71,6 +74,11 @@ structure «第三十四条の六十三の三の登録申請書の事実» where
   /-- 第五号: その業務の種類を記載したか。他に業務を営む場合に限つて問う。 -/
   «第三十四条の六十三の三_他に営む業務の種類を記載» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_3/2", term "金融機関の別" paraphrase "銀行又は株式会社商工組合中央金庫" en "type of financial institution"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_申請者の金融機関の別»
+attribute [provision "34_63_3/1/2", term "主要株主" en "major shareholder"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_氏名商号又は名称を記載した株主の番号»
+attribute [provision "34_63_3/1/3", term "加入する認定電子決済等取扱事業者協会" en "authorised electronic payment handling business association that the applicant joins"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_名称を記載した協会の番号»
+attribute [provision "34_63_3/1/5", term "他に業務を営む" en "carries on other business"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_申請者が他に業務を営む»
+attribute [provision "34_63_3/1/5", term "その業務の種類を記載した" paraphrase "その業務の種類" en "has stated the type of that other business"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_他に営む業務の種類を記載»
 
 /-! ## 第一項 記載事項 -/
 
@@ -98,7 +106,7 @@ def «第三十四条の六十三の三_保有している議決権の数» (w :
 /-- 第二号括弧書: 「主要株主」とは、総株主の議決権（株主総会において決議をすることができる事項の全部につき
 議決権を行使することができない株式についての議決権を除き、会社法第八百七十九条第三項の規定により議決権を
 有するものとみなされる株式についての議決権を含む。）の百分の十以上の議決権を保有している株主をいう。 -/
-@[provision "34_63_3/1/2", term "主要株主（電子決済等取扱業の登録申請書）"
+@[provision "34_63_3/1/2", term "主要株主" context "電子決済等取扱業の登録申請書"
     en "major shareholder (application for registration of electronic payment handling service)"]
 def «第三十四条の六十三の三_主要株主» (w : «関係者») (h c : «主体») : Prop :=
   («会社» c ∧ c.«法人としての事実».«形態» = .«株式会社») ∧
@@ -158,7 +166,7 @@ instance (x : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第二項: 「銀行等」とは、銀行（法第二条）又は株式会社商工組合中央金庫（第四条の二第一号）をいう（この章及び
 第三十五条第五項において同じ。）。`k` は p が第四条の二各号の金融機関のいずれに当たるかの別。 -/
-@[provision "34_63_3/2", term "銀行等（第三十四条の六十三の三第二項）" en "banks, etc. (Art. 34-63-3(2))"]
+@[provision "34_63_3/2", term "銀行等" context "第三十四条の六十三の三第二項" en "banks, etc. (Art. 34-63-3(2))"]
 def «第三十四条の六十三の三_銀行等» (p : «主体») (k : «第四条の二の金融機関の別») : Prop :=
   «銀行» p ∨ «第四条の二の株式会社商工組合中央金庫» k
 

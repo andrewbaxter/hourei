@@ -64,6 +64,9 @@ structure «第一条の三_信託の事実» where
   指図を行うことができるか。 -/
   «第一条の三_委託者又は受益者が行使し又は保有者に指図を行うことができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/1/2", term "外国において外国の法令に基づいて設定された信託である" paraphrase "外国において外国の法令に基づいて設定された信託" en "is a trust created in a foreign country under foreign laws and regulations"] «銀行法施行規則».«第一条の三_信託の事実».«第一条の三_外国において外国の法令に基づいて設定された信託である»
+attribute [provision "1_3/1/2", term "当該金銭信託に類する" en "is similar to a money trust with a contract to compensate for principal or supplement profits"] «銀行法施行規則».«第一条の三_信託の事実».«第一条の三_元本の補塡又は利益の補足の契約をしている金銭信託に類する»
+attribute [provision "1_3/1/2", term "委託者又は受益者が行使し、又はその行使について当該議決権の保有者に指図を行うことができる" en "is one in which the settlor or beneficiary may exercise the voting rights or give instructions on their exercise to the holder of the voting rights"] «銀行法施行規則».«第一条の三_信託の事実».«第一条の三_委託者又は受益者が行使し又は保有者に指図を行うことができる»
 
 /-- 第一項第三号: 株式等を組合財産とする投資事業有限責任組合又はこれに類似する外国の団体に関する事実。 -/
 @[provision "1_3/1/3"]
@@ -84,6 +87,11 @@ structure «第一条の三_投資事業有限責任組合等の事実» where
   指図を行うことができるか。 -/
   «第一条の三第三号_有限責任組合員が無限責任組合員に指図を行うことができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/1/3", term "外国の法令に基づいて設立された団体である" paraphrase "外国の法令に基づいて設立された団体" en "is an organization established under foreign laws and regulations"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_外国の法令に基づいて設立された団体である»
+attribute [provision "1_3/1/3", term "投資事業有限責任組合に類似する" en "is similar to an investment limited partnership"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_投資事業有限責任組合に類似する»
+attribute [provision "1_3/1/3", term "保有者が有限責任組合員又はこれに相当する構成員である" paraphrase "有限責任組合員" en "is one where the holder is a limited partner or an equivalent member"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_保有者が有限責任組合員又はこれに相当する構成員である»
+attribute [provision "1_3/1/3", term "有限責任組合員が議決権を行使することができる" en "is one where the limited partners may exercise the voting rights"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_有限責任組合員が議決権を行使することができる»
+attribute [provision "1_3/1/3", term "有限責任組合員が無限責任組合員に指図を行うことができる" paraphrase "議決権の行使について有限責任組合員が投資事業有限責任組合の無限責任組合員" en "is one where the limited partners may give instructions to the general partner on the exercise of the voting rights"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_有限責任組合員が無限責任組合員に指図を行うことができる»
 
 /-- 第一項第四号: 株式等を組合財産とする民法上の組合又はこれに類似する外国の団体に関する事実。 -/
 @[provision "1_3/1/4"]
@@ -107,6 +115,13 @@ structure «第一条の三_民法組合等の事実» where
   /-- 議決権の行使について非業務執行組合員が業務の執行を委任された者に指図を行うことができるか。 -/
   «第一条の三第四号_非業務執行組合員が業務の執行を委任された者に指図を行うことができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/1/4", term "外国の法令に基づいて設立された団体である" paraphrase "外国の法令に基づいて設立された団体" en "is an organization established under foreign laws and regulations"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_外国の法令に基づいて設立された団体である»
+attribute [provision "1_3/1/4", term "会社に対する投資事業を営むことを約する" en "provides for carrying on investment business in companies"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_会社に対する投資事業を営むことを約する»
+attribute [provision "1_3/1/4", term "当該組合に類似する" en "is similar to such a partnership"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_当該組合に類似する»
+attribute [provision "1_3/1/4", term "一人又は数人の組合員にその業務の執行を委任している" paraphrase "にその業務の執行を委任している" en "has entrusted the execution of its business to one or more partners"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_一人又は数人の組合員にその業務の執行を委任している»
+attribute [provision "1_3/1/4", term "業務の執行を委任された者である" paraphrase "業務の執行を委任された者" en "is one where the holder is the person entrusted with the execution of the business"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_保有者が業務の執行を委任された者である»
+attribute [provision "1_3/1/4", term "非業務執行組合員が議決権を行使することができる" en "is one where the non-executive partners may exercise the voting rights"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_非業務執行組合員が議決権を行使することができる»
+attribute [provision "1_3/1/4", term "非業務執行組合員が業務の執行を委任された者に指図を行うことができる" en "is one where the non-executive partners may give instructions on the exercise of the voting rights to the person entrusted with the execution of the business"] «銀行法施行規則».«第一条の三_民法組合等の事実».«第一条の三第四号_非業務執行組合員が業務の執行を委任された者に指図を行うことができる»
 
 /-- 第一項各号: 保有者が株式等を保有する形態（互いに排他的）。 -/
 @[provision "1_3/1"]
@@ -136,6 +151,8 @@ structure «第一条の三第一項_株式等の事実» where
   /-- 第五号: 当該株式等について、金融庁長官の承認を受けているか。 -/
   «第一条の三第五号_金融庁長官の承認を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/1", term "株式等の保有の形態" paraphrase "次に掲げる株式等" en "form of holding of the shares, etc."] «銀行法施行規則».«第一条の三第一項_株式等の事実».«第一条の三第一項_株式等の保有の形態»
+attribute [provision "1_3/1/5", term "金融庁長官の承認を受けた" en "has obtained the approval of the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第一条の三第一項_株式等の事実».«第一条の三第五号_金融庁長官の承認を受けた»
 
 /-- 第二項: 議決権の行使についての指図の根拠。 -/
 @[provision "1_3/2"]
@@ -161,6 +178,8 @@ structure «第一条の三第二項_指図の事実» where
   /-- 当該会社が投資信託委託会社（又はこれに相当する者）としてその行使について指図を行うか。 -/
   «第一条の三第二項_投資信託委託会社としてその行使について指図を行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/2", term "指図の根拠" paraphrase "第十条の規定により当該会社が投資信託委託会社" en "legal basis for giving the instructions"] «銀行法施行規則».«第一条の三第二項_指図の事実».«第一条の三第二項_指図の根拠»
+attribute [provision "1_3/2", term "投資信託委託会社としてその行使について指図を行う" paraphrase "としてその行使について指図を行う" en "gives instructions on the exercise as an investment trust management company or an equivalent person"] «銀行法施行規則».«第一条の三第二項_指図の事実».«第一条の三第二項_投資信託委託会社としてその行使について指図を行う»
 
 /-- 第三項・第四項: 第一項第五号の承認の申請に関する事実。 -/
 @[provision "1_3/3"]
@@ -179,6 +198,11 @@ structure «第一条の三第五号の承認の申請» where
   /-- 第四項: 金融庁長官が、行使し又は指図を行うことができないものであるかどうかを審査したか。 -/
   «第一条の三第四項_行使又は指図を行うことができないものであるかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3/3", term "第一項第五号の承認を受けようとする" en "seeks the approval under paragraph 1, item 5"] «銀行法施行規則».«第一条の三第五号の承認の申請».«第一条の三第三項_第一項第五号の承認を受けようとする»
+attribute [provision "1_3/3", term "承認申請書を金融庁長官に提出した" paraphrase "承認申請書に理由書を添付して金融庁長官に提出" en "has submitted the written application for approval to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第一条の三第五号の承認の申請».«第一条の三第三項_承認申請書を提出した»
+attribute [provision "1_3/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the written application for approval"] «銀行法施行規則».«第一条の三第五号の承認の申請».«第一条の三第三項_理由書を添付した»
+attribute [provision "1_3/4", term "議決権を行使し、又はその行使について指図を行うことができない" en "is one for which the applying bank cannot exercise the voting rights or give instructions on their exercise"] «銀行法施行規則».«第一条の三第五号の承認の申請».«第一条の三第四項_申請をした銀行が議決権を行使し又は指図を行うことができない»
+attribute [provision "1_3/4", term "行使について指図を行うことができないものであるかどうかを審査した" paraphrase "指図を行うことができないものであるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency as to whether the applying bank cannot exercise the voting rights or give instructions on their exercise"] «銀行法施行規則».«第一条の三第五号の承認の申請».«第一条の三第四項_行使又は指図を行うことができないものであるかどうかを審査した»
 
 /-! ## 共通 -/
 
@@ -195,8 +219,7 @@ instance (b : «第一条の三_議決権の保有と保有者») :
 
 /-- 第一項第一号: 有価証券関連業（金融商品取引法第二十八条第八項）を営む金融商品取引業者（同法第二条第九項）
 又は外国の会社。 -/
-@[provision "1_3/1/1", term "有価証券関連業を営む金融商品取引業者及び外国の会社"
-    en "financial instruments business operators and foreign companies engaged in securities-related business"]
+@[provision "1_3/1/1", term "有価証券関連業を営む金融商品取引業者及び外国の会社" paraphrase "及び外国の会社が業務として所有する株式等" en "financial instruments business operators and foreign companies engaged in securities-related business"]
 def «第一条の三_有価証券関連業を営む金融商品取引業者又は外国の会社» (p : «主体») (f : «会社の事実») : Prop :=
   «会社» p ∧ «有価証券関連業を営む» f ∧ («金融商品取引業者» f ∨ «外国の会社» p)
 
@@ -478,8 +501,7 @@ instance (y : «第一条の三第二項_指図の事実») :
 投資信託及び投資法人に関する法律第十条の規定により当該会社が投資信託委託会社としてその行使について指図を行う
 株式等に係る議決権及び同条に相当する外国の法令の規定により当該会社が投資信託委託会社に相当する者としてその
 行使について指図を行う株式等に係る議決権とする。 -/
-@[provision "1_3/2", term "委託者等として行使できる議決権から除かれる内閣府令で定める議決権"
-    en "voting rights excluded from those exercisable as settlor or beneficiary, as specified by Cabinet Office Ordinance", defines «銀行法».«委託者等として行使できるもののうち内閣府令で定める議決権»]
+@[provision "1_3/2", term "委託者若しくは受益者として行使し、又はその行使について指図を行うことができるものから除かれる内閣府令で定める議決権" en "voting rights excluded from those exercisable as settlor or beneficiary, as specified by Cabinet Office Ordinance", defines «銀行法».«委託者等として行使できるもののうち内閣府令で定める議決権»]
 def «第一条の三第二項の議決権» (b : «第一条の三_議決権の保有と保有者») (y : «第一条の三第二項_指図の事実») : Prop :=
   b.«第一条の三_議決権の保有».«態様» = .«委託者又は受益者として行使又は指図できる» ∧
   «第一条の三_保有者が当該議決権の保有者である» b ∧
@@ -503,8 +525,7 @@ instance (a : «第一条の三第五号の承認の申請») :
 
 /-- 第三項: 銀行は、第一項第五号の承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官に提出し
 なければならない。期限の定めはない。 -/
-@[provision "1_3/3", term "第一条の三第一項第五号の承認申請書の提出"
-    en "filing of the application for approval under Article 1-3(1)(v)"]
+@[provision "1_3/3", term "第一項第五号の承認申請書の提出" context "第一条の三" paraphrase "第一項第五号の承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官に提出しなければならない" en "filing of the application for approval under paragraph 1, item 5"]
 def «第一条の三第三項_承認申請書の提出義務» (a : «第一条の三第五号の承認の申請») : Option Deadline :=
   if «第一条の三第三項_銀行が第一項第五号の承認を受けようとする» a then some .continuing else none
 
@@ -533,8 +554,7 @@ instance (a : «第一条の三第五号の承認の申請») :
 /-- 第四項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請に係る株式等について、当該申請を
 した銀行が議決権を行使し、又はその行使について指図を行うことができないものであるかどうかを審査するものとする。
 期限の定めはない。 -/
-@[provision "1_3/4", term "第一条の三第一項第五号の承認の審査"
-    en "examination of an application for approval under Article 1-3(1)(v)"]
+@[provision "1_3/4", term "第一項第五号の承認の審査" context "第一条の三" paraphrase "議決権を行使し、又はその行使について指図を行うことができないものであるかどうかを審査する" en "examination of an application for approval under paragraph 1, item 5"]
 def «第一条の三第四項_審査義務» (a : «第一条の三第五号の承認の申請») : Option Deadline :=
   if «第一条の三第四項_前項の規定による承認の申請があつた» a then some .continuing else none
 

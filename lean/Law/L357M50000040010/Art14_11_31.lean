@@ -39,6 +39,7 @@ structure «適用除外の例外の判断» where
   いるか（不確定概念）。 -/
   «照会に対して速やかに回答できる体制が整備されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_31/1", term "適用が問題となる規定" paraphrase "金融商品取引法第三十七条の四の規定の適用" en "provision whose application is in question"] «銀行法施行規則».«適用除外の例外の判断».«規定»
 
 /-- 第十四条の十一の三十一: 顧客の締結した特定預金等契約に関する照会に対して速やかに回答
 できる体制が整備されている。整備の程度は判断に委ねられるので入力とする。 -/

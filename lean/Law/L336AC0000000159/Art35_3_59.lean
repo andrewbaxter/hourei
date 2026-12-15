@@ -81,6 +81,9 @@ structure «目的外使用等の事実» where
   /-- 行為。 -/
   «行為» : «特定信用情報に係る行為»
   deriving Repr, DecidableEq
+attribute [provision "35_3_59/1", term "行為をした者" paraphrase "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員" en "person who committed the act"] «割賦販売法».«第三十五条の三の五十九».«目的外使用等の事実».«行為をした者»
+attribute [provision "35_3_59/1", term "行為をした日" paraphrase "第三者に提供してはならない" en "date of the act"] «割賦販売法».«第三十五条の三の五十九».«目的外使用等の事実».«行為をした日»
+attribute [provision "35_3_59/1", term "行為の種類" paraphrase "目的に使用し、若しくは第三者に提供" en "type of act (request, use or provision to a third party)"] «割賦販売法».«第三十五条の三の五十九».«目的外使用等の事実».«行為»
 
 /-! ## 第一項 -/
 
@@ -139,8 +142,7 @@ instance (x : «目的外使用等の事実») : Decidable («目的外の使用
 /-- 第一項: 加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、支払
 能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（…）をし、又は加入指定信用情報機関から
 提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供してはならない。 -/
-@[provision "35_3_59/1", term "特定信用情報の目的外使用等の禁止"
-    en "prohibition of use of specified credit information for other purposes"]
+@[provision "35_3_59/1", term "特定信用情報の目的外使用等の禁止" paraphrase "支払能力調査以外の目的に使用し、若しくは第三者に提供してはならない" en "prohibition of use of specified credit information for other purposes"]
 def «第一項に違反する» (x : «目的外使用等の事実») : Prop :=
   «加入業者又はその役員若しくは職員である» x.«行為をした日» x ∧
   («目的外の提供の依頼» x ∨ «目的外の使用又は第三者への提供» x)
@@ -163,8 +165,7 @@ instance (x : «目的外使用等の事実») (r : Date) :
 /-- 第二項: 加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、加入
 指定信用情報機関から提供を受けた特定信用情報について、これらの者に該当しなくなつた後において、当該特定信用情報を
 使用し、又は第三者に提供してはならない。使用の目的を問わない。 -/
-@[provision "35_3_59/2", term "加入業者でなくなつた後の特定信用情報の使用等の禁止"
-    en "prohibition of use of specified credit information after ceasing to be a member"]
+@[provision "35_3_59/2", term "加入業者でなくなつた後の特定信用情報の使用等の禁止" paraphrase "これらの者に該当しなくなつた後において、当該特定信用情報を使用し、又は第三者に提供してはならない" en "prohibition of use of specified credit information after ceasing to be a member"]
 def «第二項に違反する» (x : «目的外使用等の事実») : Prop :=
   match x.«行為» with
   | .«使用» r i _ =>

@@ -103,6 +103,8 @@ structure «役員であつたクレジットカード番号等取扱契約締�
   /-- その者がそのクレジットカード番号等取扱契約締結事業者の役員を退いた日。処分のあつた日に在任していれば none。 -/
   «役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_17_5/1/5/4", term "登録の取消し" paraphrase "第三十五条の十七の十一第一項又は第二項の規定により登録を取り消された" en "rescission of registration"] «割賦販売法».«第三十五条の十七の五».«役員であつたクレジットカード番号等取扱契約締結事業者の登録の取消し».«取消し»
+attribute [provision "35_17_5/1/5/4", term "役員を退いた日" paraphrase "その処分のあつた日前三十日以内にそのクレジットカード番号等取扱契約締結事業者の役員であつた者" en "date of leaving office as an officer"] «割賦販売法».«第三十五条の十七の五».«役員であつたクレジットカード番号等取扱契約締結事業者の登録の取消し».«役員を退いた日»
 
 /-- 法人である申請者（又はクレジットカード番号等取扱契約締結事業者）に限り問う事実（第二号〜第八号）。 -/
 @[provision "35_17_5/1"]
@@ -120,6 +122,7 @@ structure «法人としての事実» where
   （委任事項。判断を要する。）。 -/
   «クレジットカード番号等取扱契約の締結に係る業務等の体制が整備されていると認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_5/1/3", term "登録の取消し" paraphrase "第三十五条の十七の十一第一項又は第二項の規定により登録を取り消され" en "rescission of registration received"] «割賦販売法».«第三十五条の十七の五».«法人としての事実».«受けた登録の取消し»
 
 /-- クレジットカード番号等取扱契約締結事業者（第三十五条の十七の二の者）と、その者が法人である場合に限り問う本条の
 事実。第三十五条の十七の十（第八号）・第三十五条の十七の十一（第二号・第四号〜第七号）は、同じ事業者についてこの
@@ -137,9 +140,7 @@ structure «事業者の事実» where
 /-- 第八号: クレジットカード番号等取扱契約の締結に係る業務及び第三十五条の十七の八第一項又は第三項の規定による調査
 の適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されている（割賦販売法施行規則が
 定める。）。 -/
-@[provision "35_17_5/1/8", term "クレジットカード番号等取扱契約の締結に係る業務等の適確な実施を確保するために必要なものとして経済産業省令で定める体制"
-    en "systems specified by METI Order as necessary to ensure proper conduct of credit card number handling contract business and investigations"
-    status "delegated"]
+@[provision "35_17_5/1/8", term "クレジットカード番号等取扱契約の締結に係る業務等の適確な実施を確保するために必要なものとして経済産業省令で定める体制" paraphrase "適確な実施を確保するために必要なものとして経済産業省令で定める体制" en "systems specified by METI Order as necessary to ensure proper conduct of credit card number handling contract business and investigations" status "delegated"]
 def «体制が整備されている» (f : «法人としての事実») : Prop :=
   f.«クレジットカード番号等取扱契約の締結に係る業務等の体制が整備されていると認められる» = true
 
@@ -357,6 +358,12 @@ structure «登録の申請の審査に関する事実» where
   /-- 第二項（第十五条第三項の準用）: 通知に拒否の理由を示したか。 -/
   «拒否の理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_5/1", term "重要な事項について虚偽の記載がある" paraphrase "当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり" en "contains a false statement on an important matter"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«申請書又は添付書類に重要な事項について虚偽の記載がある»
+attribute [provision "35_17_5/1", term "重要な事実の記載が欠けている" en "lacks a statement of an important fact"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«申請書又は添付書類に重要な事実の記載が欠けている»
+attribute [provision "35_17_5/1", term "処分" paraphrase "その登録を拒否" en "disposition of the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«処分»
+attribute [provision "35_17_5/2", term "拒否の旨を通知した日" paraphrase "第十五条第三項の規定" en "date of the notice of refusal"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«登録を拒否した旨を通知した日»
+attribute [provision "35_17_5/2", term "拒否の旨を遅滞なく通知した" paraphrase "第十五条第三項の規定" en "the notice of refusal was given without delay"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«拒否の旨を遅滞なく通知した»
+attribute [provision "35_17_5/2", term "拒否の理由を示した" paraphrase "第十五条第三項の規定" en "the reasons for the refusal were stated"] «割賦販売法».«第三十五条の十七の五».«登録の申請の審査に関する事実».«拒否の理由を示した»
 
 /-- 第一項: 第三十五条の十七の三第一項の申請書を提出した者（第三十五条の十七の二の登録を受けようとする者が、
 申請書を経済産業大臣に提出した。）。 -/
@@ -381,8 +388,7 @@ instance (x : «登録の申請の審査に関する事実») : Decidable («申
 
 /-- 第一項: 申請書を提出した者が各号のいずれかに該当するとき、又は申請書等に虚偽の記載等があるとき（登録を拒否
 すべき場合）。 -/
-@[provision "35_17_5/1", term "クレジットカード番号等取扱契約締結事業者の登録の拒否"
-    en "refusal of registration of credit card number handling contract concluding business operators"]
+@[provision "35_17_5/1", term "登録の拒否" context "クレジットカード番号等取扱契約締結事業者" paraphrase "その登録を拒否しなければならない" en "refusal of registration of credit card number handling contract concluding business operators"]
 def «登録を拒否すべき場合» («基準日» : Date) (x : «登録の申請の審査に関する事実») : Prop :=
   «第三十五条の十七の三第一項の申請書を提出した者» x ∧
   («各号のいずれかに該当する» «基準日» x.«申請».«申請者» x.«法人としての事実» ∨ «申請書等の虚偽記載等» x)

@@ -76,6 +76,9 @@ structure «指定の取消し» where
   /-- 取消しの日。 -/
   «取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_62/1/2", term "取消しの根拠" paraphrase "第五十二条の八十四第一項の規定によりこの項の規定による指定を取り消され" en "basis of the revocation"] «銀行法».«指定の取消し».«根拠»
+attribute [provision "52_62/1/2", term "取り消された指定の種類" paraphrase "他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるもの" en "type of designation under another law that was revoked"] «銀行法».«指定の取消し».«取り消された他の法律の規定による指定の種類»
+attribute [provision "52_62/1/2", term "取消しの日" en "date of revocation"] «銀行法».«指定の取消し».«取消しの日»
 
 /-- 第一項第三号・第四号ホ: 罰金の刑に処せられた根拠となる法令。 -/
 @[provision "52_62/1/3"]
@@ -98,6 +101,7 @@ structure «罰金の刑» where
   /-- 刑の執行を終わり、又は刑の執行を受けることがなくなつた日（第五十二条の六十一の五と共通の事実）。 -/
   «刑» : «罰金刑»
   deriving Repr, DecidableEq
+attribute [provision "52_62/1/3", term "違反した法令" paraphrase "この法律若しくは弁護士法（昭和二十四年法律第二百五号）又はこれらに相当する外国の法令の規定に違反し" en "law violated"] «銀行法».«罰金の刑».«違反した法令»
 
 /-- 第一項第四号ニ: 役員であつた法人が受けた指定の取消し。 -/
 @[provision "52_62/1/4/4"]
@@ -108,9 +112,10 @@ structure «役員であつた法人の取消し» where
   含む。）であつたか。 -/
   «取消しの日前一月以内に役員であつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_62/1/4/4", term "取消しの日前一月以内にその法人の役員であつた" en "was an officer of the corporation within one month before the date of revocation"] «銀行法».«役員であつた法人の取消し».«取消しの日前一月以内に役員であつた»
 
 /-- 第一項第四号: 申請者の役員一人に関する事実。 -/
-@[provision "52_62/1/4"]
+@[provision "52_62/1/4", party, aspect «者»]
 structure «指定申請者の役員» where
   /-- 第四号ロ・ハ: 破産及び拘禁刑以上の刑に関する事実（第五十二条の六十一の五と共通）。 -/
   «者» : «自然人»
@@ -142,10 +147,14 @@ structure «意見聴取の結果» where
   異議を述べた場合に限り問う。 -/
   «異議が除外される事項のみに係る» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_62/2", term "銀行業関係業者の番号" paraphrase "銀行業関係業者" en "number of the banking business operator"] «銀行法».«意見聴取の結果».«銀行業関係業者の番号»
+attribute [provision "52_62/2", term "業務規程の内容を説明した" paraphrase "業務規程の内容を説明し" en "has explained the content of the operational rules"] «銀行法».«意見聴取の結果».«業務規程の内容を説明した»
+attribute [provision "52_62/2", term "異議がないかどうかの意見を聴取した" paraphrase "異議がないかどうかの意見（異議がある場合には、その理由を含む。）を聴取し" en "has heard opinions on whether there are objections"] «銀行法».«意見聴取の結果».«意見を聴取した»
+attribute [provision "52_62/1/8", term "異議を述べた" paraphrase "異議（合理的な理由が付されたものに限る。）を述べた" en "has raised an objection"] «銀行法».«意見聴取の結果».«異議を述べた»
+attribute [provision "52_62/1/8", term "異議が除外される事項のみに係る" paraphrase "第五十二条の六十七第二項各号に掲げる事項を除く" en "the objection concerns only excluded matters"] «銀行法».«意見聴取の結果».«異議が除外される事項のみに係る»
 
 /-- 第五十二条の六十二の指定を申請する者に関する事実。 -/
-@[provision "52_62/1", term "紛争解決等業務を行う者の指定の申請者"
-    en "applicant for designation as a dispute resolution organization"]
+@[provision "52_62/1", term "紛争解決等業務を行う者の指定の申請者" paraphrase "前項の申請をしようとする者" en "applicant for designation as a dispute resolution organization", party]
 structure «指定申請者» where
   /-- 第一号: 申請者の法的地位。 -/
   «法的地位» : «申請者の法的地位»
@@ -182,10 +191,16 @@ structure «指定申請者» where
   /-- 第八号: 政令で定める割合（委任事項）。 -/
   «政令で定める割合» : Rat
   deriving Repr, DecidableEq
+attribute [provision "52_62/1/1", term "法的地位" paraphrase "人格のない社団又は財団" en "legal status"] «銀行法».«指定申請者».«法的地位»
+attribute [provision "52_62/1", term "申請の日" paraphrase "その申請により" en "date of application"] «銀行法».«指定申請者».«申請の日»
+attribute [provision "52_62/4", term "申請に係る紛争解決等業務の種別" paraphrase "紛争解決等業務の種別ごとに行う" en "type of dispute resolution services applied for"] «銀行法».«指定申請者».«申請に係る種別»
+attribute [provision "52_62/1/7", term "業務規程が法令に適合する" paraphrase "法令に適合し、かつ" en "the operational rules comply with laws and regulations"] «銀行法».«指定申請者».«業務規程が法令に適合する»
+attribute [provision "52_62/2", term "意見の聴取を終えた日" paraphrase "異議がないかどうかの意見（異議がある場合には、その理由を含む。）を聴取し" en "date on which the hearing of opinions was completed"] «銀行法».«指定申請者».«意見聴取の日»
+attribute [provision "52_62/2", term "その結果を記載した書類を作成した" paraphrase "その結果を記載した書類を作成し" en "has prepared a document stating the results"] «銀行法».«指定申請者».«結果を記載した書類を作成した»
 
 /-- 第一号: 法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の法令に
 準拠して設立された法人その他の外国の団体を除く。）であること。 -/
-@[provision "52_62/1/1", term "法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の団体を除く。）"
+@[provision "52_62/1/1", term "法人" context "人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の団体を除く。"
     en "juridical person (including an unincorporated association or foundation with a representative or administrator, excluding foreign organizations)"]
 def «第一号_法人である» (x : «指定申請者») : Prop :=
   match x.«法的地位» with
@@ -199,8 +214,7 @@ instance (x : «指定申請者») : Decidable («第一号_法人である» x)
 -- 再配線しない: Law.L356AC0000000059.Art52_84 が本モジュールを import する（循環）。
 /-- 第二号・第四号ニ: 第五十二条の八十四第一項の規定によりこの項の規定による指定を取り消された
 （同条が符号化されるまでは取消しの根拠を入力とする。）。 -/
-@[provision "52_62/1/2", term "第五十二条の八十四第一項の規定による指定の取消し"
-    en "revocation of designation under Article 52-84(1)"]
+@[provision "52_62/1/2", term "第五十二条の八十四第一項の規定による指定の取消し" paraphrase "第五十二条の八十四第一項の規定によりこの項の規定による指定を取り消され" en "revocation of designation under Article 52-84(1)"]
 def «第五十二条の八十四第一項による指定の取消し» (c : «指定の取消し») : Prop :=
   c.«根拠» = .«第五十二条の八十四第一項による指定の取消し»
 
@@ -479,8 +493,7 @@ instance (w : «関係者») («基準日» : Date) (x : «指定申請者») :
 
 /-- 第一項・第四項: 内閣総理大臣は、次に掲げる要件を備える者を、その申請により、紛争解決等業務を
 行う者として、紛争解決等業務の種別ごとに指定することができる。 -/
-@[provision "52_62/1", term "紛争解決等業務を行う者の指定"
-    en "designation as a person conducting dispute resolution services"]
+@[provision "52_62/1", term "紛争解決等業務を行う者の指定" paraphrase "紛争解決等業務を行う者として、指定することができる" en "designation as a person conducting dispute resolution services"]
 def «指定することができる» (w : «関係者») («基準日» : Date) (x : «指定申請者») : Prop :=
   x.«申請の日».isSome ∧ «指定の要件を備える» w «基準日» x
 
@@ -493,7 +506,7 @@ instance (w : «関係者») («基準日» : Date) (x : «指定申請者») :
 /-- 第二項: 前項の申請をしようとする者は、あらかじめ、内閣府令で定めるところにより、銀行業関係
 業者に対し、業務規程の内容を説明し、異議がないかどうかの意見（異議がある場合には、その理由を
 含む。）を聴取し、及びその結果を記載した書類を作成しなければならない。申請の日に先立つて行う。 -/
-@[provision "52_62/2", term "業務規程についての意見聴取" en "hearing opinions on the operational rules"]
+@[provision "52_62/2", term "業務規程についての意見聴取" paraphrase "異議がないかどうかの意見" en "hearing opinions on the operational rules"]
 def «意見聴取義務» (x : «指定申請者») : Option Deadline :=
   x.«申請の日».map fun d => .inAdvanceOf d
 
@@ -555,11 +568,20 @@ structure «指定の手続» where
   /-- 第五項: 告示が当該指定をした日を含むか。 -/
   «告示が指定をした日を含む» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_62/5", term "指定をした日" en "date of designation"] «銀行法».«指定の手続».«指定の日»
+attribute [provision "52_62/3", term "法務大臣に協議した日" paraphrase "法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«指定の手続».«法務大臣に協議した日»
+attribute [provision "52_62/3", term "協議が同項第五号から第七号までに掲げる要件に係る" paraphrase "同項第五号から第七号までに掲げる要件" en "the consultation concerns the requirements in items 5 to 7 of paragraph 1"] «銀行法».«指定の手続».«協議が第五号から第七号までの要件に係る»
+attribute [provision "52_62/5", term "官報で告示した日" paraphrase "官報で告示しなければならない" en "date of public notice in the Official Gazette"] «銀行法».«指定の手続».«官報で告示した日»
+attribute [provision "52_62/5", term "告示義務が履行された" paraphrase "官報で告示しなければならない" en "the duty of public notice has been fulfilled by the notice"] «銀行法».«指定の手続».«告示により告示義務が履行された»
+attribute [provision "52_62/5", term "告示が指定紛争解決機関の商号又は名称を含む" paraphrase "指定紛争解決機関の商号又は名称" en "the notice includes the trade name or name of the designated dispute resolution organization"] «銀行法».«指定の手続».«告示が商号又は名称を含む»
+attribute [provision "52_62/5", term "告示が主たる営業所又は事務所の所在地を含む" paraphrase "主たる営業所又は事務所の所在地" en "the notice includes the location of the principal business office or office"] «銀行法».«指定の手続».«告示が主たる営業所又は事務所の所在地を含む»
+attribute [provision "52_62/5", term "告示が当該指定に係る紛争解決等業務の種別を含む" paraphrase "当該指定に係る紛争解決等業務の種別" en "the notice includes the type of dispute resolution services covered by the designation"] «銀行法».«指定の手続».«告示が種別を含む»
+attribute [provision "52_62/5", term "告示が当該指定をした日を含む" paraphrase "当該指定をした日" en "the notice includes the date of designation"] «銀行法».«指定の手続».«告示が指定をした日を含む»
 
 /-- 第三項: 内閣総理大臣は、第一項の規定による指定をしようとするときは、同項第五号から第七号までに
 掲げる要件（紛争解決手続の業務に係る部分に限る。）に該当していることについて、あらかじめ、
 法務大臣に協議しなければならない。 -/
-@[provision "52_62/3", term "法務大臣への協議" en "consultation with the Minister of Justice"]
+@[provision "52_62/3", term "法務大臣への協議" paraphrase "法務大臣に協議しなければならない" en "consultation with the Minister of Justice"]
 def «法務大臣への協議義務» (x : «指定申請者») (t : «指定の手続») :
     Option Deadline :=
   if x.«申請の日».isSome then t.«指定の日».map fun d => .inAdvanceOf d else none
@@ -578,7 +600,7 @@ instance (x : «指定申請者») (t : «指定の手続») :
 /-- 第五項: 内閣総理大臣は、第一項の規定による指定をしたときは、指定紛争解決機関の商号又は名称
 及び主たる営業所又は事務所の所在地、当該指定に係る紛争解決等業務の種別並びに当該指定をした日を
 官報で告示しなければならない。期限の定めはないので `.continuing` とする。 -/
-@[provision "52_62/5", term "指定の告示" en "public notice of designation"]
+@[provision "52_62/5", term "指定の告示" paraphrase "官報で告示しなければならない" en "public notice of designation"]
 def «指定の告示義務» (x : «指定申請者») (t : «指定の手続») :
     Option Deadline :=
   if x.«申請の日».isSome then t.«指定の日».map fun _ => .continuing else none

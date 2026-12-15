@@ -160,6 +160,7 @@ structure «第十四条の三第二項の事情» where
   /-- 第三号: その他金融庁長官が適当と認めるやむを得ない理由があるか（判断を要する事項）。 -/
   «その他金融庁長官が適当と認めるやむを得ない理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_3/2/2", term "資本金の減少により一時的に自己資本の額が減少する" en "its equity capital is temporarily reduced by a reduction of its stated capital"] «銀行法施行規則».«第十四条の三第二項の事情».«資本金の減少により一時的に自己資本の額が減少する»
 
 /-- 第二項第一号: 当該銀行が預金保険法第六十一条第一項若しくは第百二十六条の二十九第一項の認定又は同法
 第六十二条第一項若しくは第百二十六条の三十のあつせんを受け、同法第五十九条第二項に規定する合併等又は同法
@@ -180,8 +181,7 @@ instance (b : «銀行法».«主体») (x : «第十四条の三第二項の事
 
 /-- 第二項第二号括弧書: 増資等により信用供与等限度額を超えることとなる状態が速やかに解消される（判断を要する
 事項）。 -/
-@[provision "14_3/2/2", term "増資等により限度額を超える状態が速やかに解消される"
-    en "the excess is promptly resolved by a capital increase, etc." status "open"]
+@[provision "14_3/2/2", term "増資等により信用供与等限度額を超えることとなる状態が速やかに解消される" en "the excess is promptly resolved by a capital increase, etc." status "open"]
 def «第十四条の三_限度額を超える状態が速やかに解消される» (x : «第十四条の三第二項の事情») : Prop :=
   x.«増資等により信用供与等限度額を超えることとなる状態が速やかに解消される»
 
@@ -274,6 +274,9 @@ structure «信用供与等限度額超過の承認の申請» where
   /-- 第三号: 金融庁長官が記載を必要と認める事項があるか（判断を要する事項）。 -/
   «信用供与等限度額超過の承認申請について金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_3/3", term "信用供与等限度額を超えることの承認を受けようとする" en "seeks approval for the credit extension to exceed the credit limit"] «銀行法施行規則».«信用供与等限度額超過の承認の申請».«信用供与等限度額を超えることの承認を受けようとする»
+attribute [provision "14_3/3", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«信用供与等限度額超過の承認の申請».«信用供与等限度額超過の承認申請書を提出した先»
+attribute [provision "14_3/3", term "承認申請書に添付した書面" paraphrase "承認申請書に次に掲げる書面を添付して" en "documents attached to the application for approval"] «銀行法施行規則».«信用供与等限度額超過の承認の申請».«信用供与等限度額超過の承認申請書に添付した書面»
 
 /-- 第三項: 銀行が、法第十三条第一項ただし書の規定による同一人に対する信用の供与等の額が同項本文に規定する
 信用供与等限度額を超えることの承認を受けようとする（ただし書の原因又はやむを得ない理由のある場合に限る。）。 -/
@@ -348,8 +351,7 @@ instance (x : «信用供与等限度額超過の承認の申請») :
 
 /-- 第三項: 銀行は、法第十三条第一項ただし書の承認を受けようとするときは、承認申請書に各号の書面を添付して
 金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "14_3/3", term "信用供与等限度額超過の承認申請書の提出義務"
-    en "duty to file the application for approval to exceed the credit limit"]
+@[provision "14_3/3", term "承認申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" context "信用供与等限度額" en "duty to file the application for approval to exceed the credit limit"]
 def «第十四条の三第三項の提出義務» (x : «信用供与等限度額超過の承認の申請») : Option Deadline :=
   if «第十四条の三第三項の申請者» x then some .continuing else none
 

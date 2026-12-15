@@ -35,6 +35,8 @@ structure «第十八条の剰余金の配当» where
   /-- 当該剰余金の配当に際して利益準備金として計上した額（円）。 -/
   «第十八条_利益準備金として計上した額» : Rat
   deriving Repr, DecidableEq
+attribute [provision "18/1", term "資本準備金として計上した額" paraphrase "資本準備金又は利益準備金として計上しなければならない" en "amount recorded as capital reserve"] «銀行法».«第十八条の剰余金の配当».«第十八条_資本準備金として計上した額»
+attribute [provision "18/1", term "利益準備金として計上した額" paraphrase "資本準備金又は利益準備金として計上しなければならない" en "amount recorded as retained earnings reserve"] «銀行法».«第十八条の剰余金の配当».«第十八条_利益準備金として計上した額»
 
 /-- 第十八条: 剰余金の配当をする者が銀行である。 -/
 @[provision "18/1"]
@@ -71,8 +73,7 @@ def «第十八条_利益準備金として計上すべき額» (x : «第十八
 /-- 第十八条: 銀行は、剰余金の配当をする場合には、会社法第四百四十五条第四項の規定にかかわらず、内閣府令で定めるところ
 により、当該剰余金の配当により減少する剰余金の額に五分の一を乗じて得た額を資本準備金又は利益準備金として計上しなければ
 ならない。計上の時期の定めはない。配当をする者が銀行でなければ none。 -/
-@[provision "18/1", term "剰余金の配当に際しての準備金の計上"
-    en "recording reserves upon a dividend of surplus by a bank"]
+@[provision "18/1", term "剰余金の配当に際しての準備金の計上" paraphrase "資本準備金又は利益準備金として計上しなければならない" en "recording reserves upon a dividend of surplus by a bank"]
 def «第十八条_準備金の計上義務» (x : «第十八条の剰余金の配当») : Option Deadline :=
   if «第十八条_銀行が剰余金の配当をする» x then some .continuing else none
 

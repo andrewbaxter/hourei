@@ -393,7 +393,8 @@ mod tests {
         assert_eq!(find(p, &["種別"]).fact, kind.fact);
         let basis = find(x, &["内閣府令で定める基準に適合する財産的基礎を有する"]);
         assert_eq!(basis.terms.len(), 1);
-        assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有しない»");
+        assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有する»");
+        assert!(basis.terms[0].direct);
         assert_eq!(basis.terms[0].term.status, horei_api::TermStatus::Delegated);
         let false_statement = find(x, &["申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある"]);
         assert_eq!(false_statement.terms.len(), 1);
@@ -619,7 +620,7 @@ mod tests {
         };
         assert!(matches!(pair[0].kind, FieldKind::Nat));
         assert!(matches!(pair[1].kind, FieldKind::Bool));
-        let FieldKind::Record { ty, fields: prod } = &field("対").kind else {
+        let FieldKind::Record { ty, fields: prod, .. } = &field("対").kind else {
             panic!("対 is not a record")
         };
         assert_eq!(ty, "Prod");
@@ -962,6 +963,14 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
         let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
             continue;
         };
+        let direct = match body {
+            Expr::Proj { .. } => true,
+            Expr::Eq { left, right } => matches!(
+                (&**left, &**right),
+                (Expr::Proj { .. }, Expr::BoolLit { value: true }) | (Expr::BoolLit { value: true }, Expr::Proj { .. })
+            ),
+            _ => false,
+        };
         let Some(Some((var, fields))) = undecided_read(&index, body) else {
             continue;
         };
@@ -993,6 +1002,7 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
         if let Some(fact) = fact {
             out.entry(fact).or_default().push(FieldTerm {
                 decl: d.name.clone(),
+                direct: direct,
                 term: term.clone(),
                 provision: d.provision.clone(),
             });
@@ -1099,12 +1109,16 @@ impl<'a> Interpreter<'a> {
                                 field: f.name.clone(),
                             };
                             let ty = f.ty.subst(params, args);
-                            return self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack);
+                            let mut out = self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack)?;
+                            out.aspect = d.aspects.contains(&f.name);
+                            return Ok(out);
                         }).collect::<Result<_>>()?;
                         stack.pop();
                         FieldKind::Record {
                             ty: ty_name.clone(),
                             fields: fs,
+                            party: d.party,
+                            term: d.term.clone(),
                         }
                     },
                     Some(Decl::Function { .. }) => {
@@ -1120,6 +1134,7 @@ impl<'a> Interpreter<'a> {
             },
         };
         return Ok(FormField {
+            aspect: false,
             name: name.to_string(),
             doc: doc.map(str::to_string),
             kind: kind,

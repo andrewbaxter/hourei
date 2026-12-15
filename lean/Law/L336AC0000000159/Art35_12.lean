@@ -35,6 +35,8 @@ structure «受託事業基金の事実» where
   /-- 受託事業基金が定款の定めるところにより設けられているか。設けている場合に限つて問う。 -/
   «定款の定めるところにより設けられている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_12/1", term "受託事業基金を設けている" paraphrase "受託事業基金を設けなければならない" en "has established a trust business fund"] «割賦販売法».«受託事業基金の事実».«受託事業基金を設けている»
+attribute [provision "35_12/1", term "定款の定めるところにより受託事業基金を設けている" paraphrase "定款の定めるところにより、受託事業基金を設け" en "has established the trust business fund as provided in its articles of incorporation"] «割賦販売法».«受託事業基金の事実».«定款の定めるところにより設けられている»
 
 /-- 第一項: 指定受託機関は、定款の定めるところにより、受託事業基金を設けなければならない。 -/
 @[provision "35_12/1", term "受託事業基金" en "trust business fund"]
@@ -72,6 +74,8 @@ structure «受託事業基金の使用» where
   （その時の責任準備金の状況による判断）。 -/
   «責任準備金をもつて前受業務保証金を供託することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_12/2", term "使用の目的" paraphrase "当該前受業務保証金の供託に充てる場合に限り" en "purpose of the use"] «割賦販売法».«受託事業基金の使用».«目的»
+attribute [provision "35_12/2", term "責任準備金をもつて前受業務保証金を供託することができない" en "the advance-payment business security deposit cannot be deposited with the liability reserve"] «割賦販売法».«受託事業基金の使用».«責任準備金をもつて前受業務保証金を供託することができない»
 
 /-- 第二項: 使用の目的が、供託委託契約（第十八条の三第四項）に基づく前受業務保証金の供託に充てる
 ことである。 -/
@@ -87,7 +91,7 @@ instance (u : «受託事業基金の使用») : Decidable («前受業務保証
 
 /-- 第二項: 指定受託機関は、責任準備金をもつて前受業務保証金を供託することができない場合においては、
 当該前受業務保証金の供託に充てる場合に限り、受託事業基金を使用することができる。 -/
-@[provision "35_12/2", term "受託事業基金の使用" en "use of the trust business fund"]
+@[provision "35_12/2", term "受託事業基金の使用" paraphrase "受託事業基金を使用" en "use of the trust business fund"]
 def «受託事業基金を使用することができる» (x : «受託事業基金の事実») (u : «受託事業基金の使用») : Prop :=
   «指定受託機関» x.«受託機関» ∧
   u.«責任準備金をもつて前受業務保証金を供託することができない» = true ∧

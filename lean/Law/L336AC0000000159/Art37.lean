@@ -42,10 +42,11 @@ structure «第三十七条のカードその他の物» where
   /-- それがカードその他の物であるか、番号、記号その他の符号であるか。 -/
   «物又は符号の別» : «物又は符号の別»
   deriving Repr, DecidableEq
+attribute [provision "37/1", term "物又は符号の別" paraphrase "第二条第一項第二号のカードその他の物及び同条第三項第一号のカードその他の物" en "whether it is a card or other object, or a number, symbol or other code"] «割賦販売法».«第三十七条のカードその他の物».«物又は符号の別»
 
 /-- 第三十七条括弧書: 「カード等」とは、第二条第一項第二号のカードその他の物及び同条第三項第一号の
 カードその他の物をいう（本条及び第五十一条の三において）。 -/
-@[provision "37/1", term "カード等（第三十七条）" en "card, etc. (Article 37)"]
+@[provision "37/1", term "カード等" context "第三十七条" en "card, etc. (Article 37)"]
 def «第三十七条のカード等» (c : «第三十七条のカードその他の物») : Prop :=
   c.«物又は符号の別» = «物又は符号の別».«物» ∧
   («第一項のカード等» c.«物又は符号» ∨ «第三項のカード等» c.«物又は符号»)
@@ -76,9 +77,10 @@ structure «カード等を受ける行為» where
   /-- 業として行つたか（評価を要する。）。 -/
   «業として行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "37/1", term "行為の態様" paraphrase "を譲り受け、又は資金の融通に関してカード等の提供を受け" en "manner of the act (acquisition, or receipt in connection with financing)"] «割賦販売法».«カード等を受ける行為».«態様»
 
 /-- 第三十七条: 業として（反復継続の意思をもつて行うか。評価を要する概念）。 -/
-@[provision "37/1", term "業として（第三十七条）" en "as a business (Article 37)" status "open"]
+@[provision "37/1", term "業として" context "第三十七条" en "as a business (Article 37)" status "open"]
 def «第三十七条_業として» (x : «カード等を受ける行為») : Prop :=
   x.«業として行つた» = true
 
@@ -98,7 +100,7 @@ instance (x : «カード等を受ける行為») :
 
 /-- 第三十七条: 何人も、業として、カード等を譲り受け、又は資金の融通に関してカード等の提供を受けては
 ならない。この禁止に違反する。 -/
-@[provision "37/1", term "カード等の譲受け等の禁止" en "prohibition of acquisition of cards, etc."]
+@[provision "37/1", term "カード等の譲受け等の禁止" paraphrase "を譲り受け、又は資金の融通に関してカード等の提供を受けてはならない" en "prohibition of acquisition of cards, etc."]
 def «第三十七条の禁止に違反する» (x : «カード等を受ける行為») : Prop :=
   «第三十七条_業として» x ∧ «第三十七条_カード等を譲り受け又は資金の融通に関して提供を受ける» x
 

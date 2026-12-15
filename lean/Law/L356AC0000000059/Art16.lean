@@ -92,11 +92,22 @@ structure «第十六条の臨時休業等の事実» where
   /-- 第二項: 閲覧に供する措置が内閣府令で定めるところによるものか（委任事項）。 -/
   «第十六条_閲覧が内閣府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16/1", term "休止又は再開の別" paraphrase "その業務の全部又は一部を再開するときも、同様とする" en "whether it is a suspension or a resumption"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_休止又は再開の別»
+attribute [provision "16/1", term "業務の全部又は一部" en "extent of the business suspended or resumed (all or part)"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_業務の範囲»
+attribute [provision "16/3", term "無人の営業所である" paraphrase "銀行の無人の営業所" en "is an unstaffed office"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_無人の営業所である»
+attribute [provision "16/1", term "内閣総理大臣に届け出た日" paraphrase "内閣総理大臣に届け出る" en "date of the notification to the Prime Minister"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_届出の日»
+attribute [provision "16/1", term "直ちに届け出た" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出る" en "has given the notification without delay"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_直ちに届け出た»
+attribute [provision "16/1", term "届出に理由を付した" paraphrase "理由を付して内閣総理大臣に届け出る" en "has stated the reasons in the notification"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_届出に理由を付した»
+attribute [provision "16/1", term "公告した日" paraphrase "公告し" en "date of the public notice"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_公告の日»
+attribute [provision "16/1", term "直ちに公告した" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出るとともに、公告し" en "has given public notice without delay"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_直ちに公告した»
+attribute [provision "16/1", term "店頭に掲示した日" paraphrase "当該営業所の店頭に掲示し" en "date of posting at the office"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_店頭に掲示した日»
+attribute [provision "16/1", term "直ちに掲示した" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出るとともに、公告し、かつ、内閣府令で定めるところにより、当該営業所の店頭に掲示し" en "has posted the notice at the office without delay"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_直ちに掲示した»
+attribute [provision "16/2", term "掲示の内容を自動公衆送信により公衆の閲覧に供した" paraphrase "公衆の閲覧に供しなければならない" en "has made the content of the posting available for public inspection by automatic public transmission"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_掲示の内容を自動公衆送信により閲覧に供した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 天災その他のやむを得ない理由（評価を要する概念）。 -/
-@[provision "16/1", term "天災その他のやむを得ない理由（臨時休業）"
+@[provision "16/1", term "天災その他のやむを得ない理由" context "臨時休業"
     en "natural disaster or other unavoidable reason (temporary closure)" status "open"]
 def «第十六条_天災その他のやむを得ない理由» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条_天災その他のやむを得ない理由による» = true
@@ -105,9 +116,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
   unfold «第十六条_天災その他のやむを得ない理由»; infer_instance
 
 /-- 第一項: 内閣府令で定める場合（委任事項。銀行法施行規則で定める。）。 -/
-@[provision "16/1", term "臨時休業等の届出等を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from notification of temporary closure"
-    status "delegated"]
+@[provision "16/1", term "内閣府令で定める場合" context "第一項" en "cases specified by Cabinet Office Order exempt from notification of temporary closure" status "delegated"]
 def «第十六条第一項の内閣府令で定める場合» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条第一項_内閣府令で定める場合に当たる» = true
 
@@ -119,7 +128,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
 とき。 -/
 @[provision "16/1"]
 def «第十六条第一項の場合» (x : «第十六条の臨時休業等の事実») : Prop :=
-  «銀行» x.«第十六条_休止する者と公告方法».«第五十七条_公告方法を定款で定める者» ∧
+  «銀行» x.«第十六条_休止する者と公告方法».«主体» ∧
   unless'
     ((x.«第十六条_休止又は再開の別» = .«臨時の休止» ∨
         x.«第十六条_休止又は再開の別» = .«臨時に休止した業務の再開») ∧
@@ -132,9 +141,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
 /-! ## 第三項・第四項 免除 -/
 
 /-- 第三項: その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "16/3", term "臨時休業等の公告等を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from public notice of temporary closure"
-    status "delegated"]
+@[provision "16/3", term "その他の内閣府令で定める場合" context "第三項" en "cases specified by Cabinet Office Order exempt from public notice of temporary closure" status "delegated"]
 def «第十六条第三項の内閣府令で定める場合» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条第三項_その他の内閣府令で定める場合に当たる» = true
 
@@ -152,9 +159,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
   unfold «第十六条第三項_公告及び閲覧を要しない»; infer_instance
 
 /-- 第四項: その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "16/4", term "臨時休業等の店頭の掲示を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from posting at the office of temporary closure"
-    status "delegated"]
+@[provision "16/4", term "その他の内閣府令で定める場合" context "第四項" en "cases specified by Cabinet Office Order exempt from posting at the office of temporary closure" status "delegated"]
 def «第十六条第四項の内閣府令で定める場合» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条第四項_その他の内閣府令で定める場合に当たる» = true
 
@@ -175,7 +180,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
 /-! ## 第一項 義務 -/
 
 /-- 第一項: 銀行は、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない。 -/
-@[provision "16/1", term "臨時休業等の届出" en "notification of temporary closure etc."]
+@[provision "16/1", term "臨時休業等の届出" paraphrase "理由を付して内閣総理大臣に届け出る" en "notification of temporary closure etc."]
 def «第十六条第一項の届出義務» (x : «第十六条の臨時休業等の事実») : Option Deadline :=
   if «第十六条第一項の場合» x then some .immediately else none
 
@@ -190,7 +195,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
   unfold «第十六条第一項の届出義務を満たす»; infer_instance
 
 /-- 第一項・第三項: 銀行は、直ちにその旨を公告しなければならない（第三項の場合を除く。）。 -/
-@[provision "16/1", term "臨時休業等の公告" en "public notice of temporary closure etc."]
+@[provision "16/1", term "臨時休業等の公告" paraphrase "公告し" en "public notice of temporary closure etc."]
 def «第十六条第一項の公告義務» (x : «第十六条の臨時休業等の事実») : Option Deadline :=
   if «第十六条第一項の場合» x ∧ ¬ «第十六条第三項_公告及び閲覧を要しない» x then some .immediately
   else none
@@ -205,8 +210,7 @@ instance (x : «第十六条の臨時休業等の事実») : Decidable («第十
   unfold «第十六条第一項の公告義務を満たす»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる掲示（委任事項）。 -/
-@[provision "16/1", term "臨時休業等の店頭掲示の方法" en "manner of posting of temporary closure at the office"
-    status "delegated"]
+@[provision "16/1", term "臨時休業等の店頭掲示の方法" paraphrase "内閣府令で定めるところにより、当該営業所の店頭に掲示し" en "manner of posting of temporary closure at the office" status "delegated"]
 def «第十六条第一項の内閣府令で定めるところによる掲示» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条_掲示が内閣府令で定めるところによる» = true
 
@@ -216,7 +220,7 @@ instance (x : «第十六条の臨時休業等の事実») :
 
 /-- 第一項・第四項: 銀行は、直ちに、内閣府令で定めるところにより、当該営業所の店頭に掲示しなければならない
 （第四項の場合を除く。）。 -/
-@[provision "16/1", term "臨時休業等の店頭掲示" en "posting of temporary closure etc. at the office"]
+@[provision "16/1", term "臨時休業等の店頭掲示" paraphrase "当該営業所の店頭に掲示しなければならない" en "posting of temporary closure etc. at the office"]
 def «第十六条第一項の掲示義務» (x : «第十六条の臨時休業等の事実») : Option Deadline :=
   if «第十六条第一項の場合» x ∧ ¬ «第十六条第四項_店頭の掲示を要しない» x then some .immediately
   else none
@@ -245,9 +249,7 @@ instance (x : «第十六条の臨時休業等の事実») :
   unfold «第十六条第二項_第五十七条第一号の公告方法を定めている»; infer_instance
 
 /-- 第二項: 内閣府令で定めるところによる閲覧に供する措置（委任事項）。 -/
-@[provision "16/2", term "臨時休業等の掲示内容の自動公衆送信の方法"
-    en "manner of making the posted content of temporary closure available by automatic public transmission"
-    status "delegated"]
+@[provision "16/2", term "臨時休業等の掲示内容の自動公衆送信の方法" paraphrase "内閣府令で定めるところにより、同項の規定による掲示の内容" en "manner of making the posted content of temporary closure available by automatic public transmission" status "delegated"]
 def «第十六条第二項の内閣府令で定めるところによる閲覧» (x : «第十六条の臨時休業等の事実») : Prop :=
   x.«第十六条_閲覧が内閣府令で定めるところによる» = true
 
@@ -259,8 +261,7 @@ instance (x : «第十六条の臨時休業等の事実») :
 規定によるもののほか、内閣府令で定めるところにより、同項の掲示の内容を自動公衆送信（公衆によつて直接受信
 されることを目的として公衆からの求めに応じ自動的に送信を行うことをいい、放送又は有線放送に該当するものを
 除く。）により公衆の閲覧に供しなければならない（第三項の場合を除く。時期の定めがない。）。 -/
-@[provision "16/2", term "臨時休業等の掲示内容の自動公衆送信による閲覧"
-    en "making the posted content of temporary closure available by automatic public transmission"]
+@[provision "16/2", term "臨時休業等の掲示内容の自動公衆送信による閲覧" paraphrase "公衆の閲覧に供しなければならない" en "making the posted content of temporary closure available by automatic public transmission"]
 def «第十六条第二項の閲覧義務» (x : «第十六条の臨時休業等の事実») : Option Deadline :=
   if «第十六条第一項の場合» x ∧ «第十六条第二項_第五十七条第一号の公告方法を定めている» x ∧
       ¬ «第十六条第三項_公告及び閲覧を要しない» x then some .continuing

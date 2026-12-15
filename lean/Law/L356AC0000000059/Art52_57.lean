@@ -51,6 +51,12 @@ structure «第五十二条の五十七の銀行代理業者の事実» where
   /-- 第三号括弧書: 銀行代理業を開始しないことについて内閣総理大臣の承認を受けた日。受けていなければ none。 -/
   «銀行代理業を開始しないことについて内閣総理大臣の承認を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_57/1", term "失効を判断する日" paraphrase "効力を失う" en "date of the determination of lapse"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«第五十二条の五十七の判断の日»
+attribute [provision "52_57/1/1", term "該当することとなつた第五十二条の五十二各号の事由" paraphrase "第五十二条の五十二各号のいずれかに該当することとなつた" en "event under the items of Article 52-52 that has occurred"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«第五十二条の五十七_該当することとなつた廃業等の事由»
+attribute [provision "52_57/1/2", term "所属銀行でなくなつた銀行" paraphrase "所属銀行がなくなつた" en "bank that ceased to be a principal bank"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«所属銀行でなくなつた銀行の番号»
+attribute [provision "52_57/1/3", term "当該許可を受けた日" en "date of the permission"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«第五十二条の三十六第一項の許可を受けた日»
+attribute [provision "52_57/1/3", term "銀行代理業を開始した日" paraphrase "銀行代理業を開始しなかつた" en "date on which bank agency services commenced"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«許可を受けた者が銀行代理業を開始した日»
+attribute [provision "52_57/1/3", term "あらかじめ内閣総理大臣の承認を受けた日" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of the Prime Minister's approval"] «銀行法».«第五十二条の五十七の銀行代理業者の事実».«銀行代理業を開始しないことについて内閣総理大臣の承認を受けた日»
 
 /-! ## 第一号 廃業等 -/
 
@@ -94,8 +100,7 @@ instance (x : «第五十二条の五十七の銀行代理業者の事実») :
 /-! ## 第三号 銀行代理業の不開始 -/
 
 /-- 第三号: 銀行代理業を開始すべき期間（当該許可を受けた日から六月）。 -/
-@[provision "52_57/1/3", term "銀行代理業の開始の期間（許可を受けた日から六月）"
-    en "period for commencing bank agency services (six months from permission)"]
+@[provision "52_57/1/3", term "当該許可を受けた日から六月以内" en "period of six months from the date of the permission"]
 def «第五十二条の五十七第三号の開始期間» : Period := .months 6
 
 /-- 第三号: 当該許可を受けた日から六月以内に銀行代理業を開始しなかつた（判断の日に六月の期間の末日が経過
@@ -113,7 +118,7 @@ instance (x : «第五十二条の五十七の銀行代理業者の事実») :
   unfold «第五十二条の五十七第三号_六月以内に銀行代理業を開始しなかつた»; infer_instance
 
 /-- 第三号括弧書: やむを得ない理由がある（不確定概念）。 -/
-@[provision "52_57/1/3", term "やむを得ない理由（銀行代理業の開始）"
+@[provision "52_57/1/3", term "やむを得ない理由" context "銀行代理業の開始"
     en "unavoidable reason (commencement of bank agency services)" status "open"]
 def «第五十二条の五十七第三号のやむを得ない理由» (x : «第五十二条の五十七の銀行代理業者の事実») : Prop :=
   x.«銀行代理業を開始しないことにやむを得ない理由がある» = true
@@ -150,7 +155,7 @@ instance (x : «第五十二条の五十七の銀行代理業者の事実») :
 /-- 第一項: 銀行代理業者が次の各号のいずれかに該当するときは、第五十二条の三十六第一項の許可は、効力を
 失う。第一号・第二号は銀行代理業者（許可を受けて銀行代理業を営む者）について、第三号は許可を受けて未だ
 銀行代理業を開始していない者について判断する。 -/
-@[provision "52_57/1", term "銀行代理業の許可の失効" en "lapse of bank agency permission"]
+@[provision "52_57/1", term "銀行代理業の許可の失効" paraphrase "第五十二条の三十六第一項の許可は、効力を失う" en "lapse of bank agency permission"]
 def «第五十二条の五十七_許可が効力を失う» (x : «第五十二条の五十七の銀行代理業者の事実») : Prop :=
   x.«許可が失効するか判断される銀行代理業者».«処分».«第五十二条の三十六第一項の許可» = true ∧
   ((«銀行代理業者» x.«第五十二条の五十七の関係者» x.«許可が失効するか判断される銀行代理業者» ∧

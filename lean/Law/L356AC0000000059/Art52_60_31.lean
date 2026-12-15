@@ -52,10 +52,11 @@ structure «第五十二条の六十の三十一_役員等の事実» where
   /-- 協会におけるその者の地位。 -/
   «第五十二条の六十の三十一_地位» : «第五十二条の六十の三十一_協会における地位»
   deriving Repr, DecidableEq
+attribute [provision "52_60_31/1", term "役員若しくは職員又はこれらの職にあつた者" en "officer, employee or former holder of such a position"] «銀行法».«第五十二条の六十の三十一_役員等の事実».«第五十二条の六十の三十一_地位»
 
 /-- 第一項: 「役員等」とは、認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者をいう
 （次項において同じ。）。 -/
-@[provision "52_60_31/1", term "役員等（認定電子決済等取扱事業者協会）"
+@[provision "52_60_31/1", term "役員等" context "認定電子決済等取扱事業者協会"
     en "officers, etc. (certified association of electronic payment handling service providers)"]
 def «第五十二条の六十の三十一_役員等» (x : «第五十二条の六十の三十一_役員等の事実») : Prop :=
   «認定電子決済等取扱事業者協会» x.«第五十二条の六十の三十一_協会» ∧
@@ -80,6 +81,9 @@ structure «第五十二条の六十の三十一第一項_秘密の取扱い» w
   /-- その情報を盗用したか。 -/
   «第五十二条の六十の三十一第一項_盗用した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_31/1", term "職務に関して知り得た" en "has learned it in the course of duties"] «銀行法».«第五十二条の六十の三十一第一項_秘密の取扱い».«第五十二条の六十の三十一第一項_職務に関して知り得た»
+attribute [provision "52_60_31/1", term "漏らした" paraphrase "秘密を漏らし" en "has divulged it"] «銀行法».«第五十二条の六十の三十一第一項_秘密の取扱い».«第五十二条の六十の三十一第一項_漏らした»
+attribute [provision "52_60_31/1", term "盗用した" paraphrase "盗用してはならない" en "has misappropriated it"] «銀行法».«第五十二条の六十の三十一第一項_秘密の取扱い».«第五十二条の六十の三十一第一項_盗用した»
 
 /-- 第一項: 秘密（評価を要する概念）。 -/
 @[provision "52_60_31/1", term "秘密" en "secret" status "open"]
@@ -104,8 +108,7 @@ instance (x : «第五十二条の六十の三十一第一項_秘密の取扱い
 
 /-- 第一項: 認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者は、その職務に関して知り得た
 秘密を漏らし、又は盗用してはならない。役員等がこれをすれば本項に違反する。 -/
-@[provision "52_60_31/1", term "認定電子決済等取扱事業者協会の役員等の秘密保持義務"
-    en "duty of confidentiality of officers, etc. of a certified association"]
+@[provision "52_60_31/1", term "認定電子決済等取扱事業者協会の役員等の秘密保持義務" paraphrase "その職務に関して知り得た秘密を漏らし、又は盗用してはならない" en "duty of confidentiality of officers, etc. of a certified association"]
 def «第五十二条の六十の三十一第一項違反» (x : «第五十二条の六十の三十一第一項_秘密の取扱い») : Prop :=
   «第五十二条の六十の三十一_役員等» x.«第五十二条の六十の三十一第一項_取り扱つた者» ∧
   «第五十二条の六十の三十一第一項_職務上知り得た秘密を漏らし又は盗用する» x
@@ -165,6 +168,8 @@ structure «第五十二条の六十の三十一第二項_情報の利用» wher
   /-- 利用の目的であるその他の業務が政令で定める業務に当たるかの状況。 -/
   «第五十二条の六十の三十一第二項_政令で定める業務の状況» : «第五十二条の六十の三十一第二項の政令で定める業務の状況»
   deriving Repr, DecidableEq
+attribute [provision "52_60_31/2", term "職務に関して知り得た" en "has learned it in the course of duties"] «銀行法».«第五十二条の六十の三十一第二項_情報の利用».«第五十二条の六十の三十一第二項_職務に関して知り得た»
+attribute [provision "52_60_31/2", term "利用の目的" paraphrase "用に供する目的以外に利用" en "purpose of use"] «銀行法».«第五十二条の六十の三十一第二項_情報の利用».«第五十二条の六十の三十一第二項_利用の目的»
 
 -- PLACEHOLDER 326AC1000000238:85_3_5 «信用金庫法第八十五条の三の五に規定する業務に従事する役員等»
 /-- 第二項括弧書: 当該一般社団法人の信用金庫法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に
@@ -184,8 +189,7 @@ instance (s : «信用金庫法第八十五条の三の五に規定する業務�
 -- PLACEHOLDER 357CO0000000040:16_8_9 «第五十二条の六十の三十一第二項の政令で定める業務»
 /-- 第二項括弧書: その他これに類する業務として政令で定める業務（銀行法施行令第十六条の八の九。同条は本条を
 import するので呼べず、入力とする。）。 -/
-@[provision "52_60_31/2", term "信用金庫法第八十五条の三の五に規定する業務に類する業務として政令で定める業務"
-    en "business similar thereto specified by Cabinet Order" status "delegated"]
+@[provision "52_60_31/2", term "これに類する業務として政令で定める業務" context "信用金庫法第八十五条の三の五" en "business similar thereto specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十の三十一第二項の政令で定める業務»
     (s : «第五十二条の六十の三十一第二項の政令で定める業務の状況») : Prop :=
   s.«第五十二条の六十の三十一第二項の政令で定める業務に当たる» = true
@@ -237,8 +241,7 @@ instance (x : «第五十二条の六十の三十一第二項_情報の利用»)
 
 /-- 第二項: 認定電子決済等取扱事業者協会の役員等は、その職務に関して知り得た情報を、認定業務（括弧書の業務を含む。）
 の用に供する目的以外に利用してはならない。役員等がこれをすれば本項に違反する。 -/
-@[provision "52_60_31/2", term "認定電子決済等取扱事業者協会の役員等の情報の目的外利用の禁止"
-    en "prohibition on use of information for other purposes by officers, etc. of a certified association"]
+@[provision "52_60_31/2", term "認定電子決済等取扱事業者協会の役員等の情報の目的外利用の禁止" paraphrase "用に供する目的以外に利用してはならない" en "prohibition on use of information for other purposes by officers, etc. of a certified association"]
 def «第五十二条の六十の三十一第二項違反» (x : «第五十二条の六十の三十一第二項_情報の利用») : Prop :=
   «第五十二条の六十の三十一_役員等» x.«第五十二条の六十の三十一第二項_利用した者» ∧
   «第五十二条の六十の三十一第二項_職務上知り得た情報を目的外に利用する» x

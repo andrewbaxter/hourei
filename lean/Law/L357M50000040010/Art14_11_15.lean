@@ -45,6 +45,9 @@ structure «第十四条の十一の十五の期限日の公表» where
   /-- 第一項: 公表が当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法によるものであるか（判断）。 -/
   «第十四条の十一の十五_営業所の公衆の見やすい場所への掲示その他の適切な方法による» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_15/1", term "銀行が定めた一定の日" paraphrase "銀行が一定の日を定め" en "date set by the bank"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表».«第十四条の十一の十五_銀行が定めた日»
+attribute [provision "14_11_15/1/1", term "当該日を公表している" paraphrase "当該日" en "has published the date"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表».«第十四条の十一の十五_当該日を公表している»
+attribute [provision "14_11_15/1/2", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次項に規定する日を期限日" en "has published that the date provided in the following paragraph is the expiry date"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表».«第十四条の十一の十五_次項に規定する日を期限日とする旨を公表している»
 
 /-! ## 第一項 -/
 
@@ -82,8 +85,7 @@ instance (x : «第十四条の十一の十五の期限日の公表») :
 第二項に規定する内閣府令で定める場合は、銀行が一定の日を定め、次に掲げる事項（第一号 当該日、第二号 次項に規定
 する日を期限日とする旨）を当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合
 とする。申出者が個人であり、第三十四条の四第六項による準用がある場合に限る。 -/
-@[provision "14_11_15/1", term "個人の申出者の期限日を一年を経過する日前とすることができる場合"
-    en "case where the expiry date for an individual applicant may precede one year"]
+@[provision "14_11_15/1", term "個人の申出者の期限日を一年を経過する日前とすることができる場合" paraphrase "同法第三十四条の三第二項に規定する内閣府令で定める場合" en "case where the expiry date for an individual applicant may precede one year"]
 def «第十四条の十一の十五第一項の場合» (x : «第十四条の十一の十五の期限日の公表») : Prop :=
   «第十三条の四_第三十四条の四第六項_個人の申出者に準用される»
       x.«第十四条の十一の十五_申出に係る取引» x.«第十四条の十一の十五_申出の記録» ∧
@@ -116,8 +118,7 @@ def «第十四条の十一の十五_承諾日から起算して一年以内の�
 /-- 第二項: 法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三
 第二項に規定する内閣府令で定める日は、銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち
 最も遅い日とする。前項の場合に当たらないとき、承諾をしていないとき、又は一年以内に定めた日がないときは none。 -/
-@[provision "14_11_15/2", term "個人の申出者の期限日として内閣府令で定める日"
-    en "date specified by Cabinet Office Ordinance as the expiry date (individual applicant)", defines «銀行法».«第十三条の四_特定投資家として取り扱う申出».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
+@[provision "14_11_15/2", term "一年以内の日のうち最も遅い日" context "個人" en "date specified by Cabinet Office Ordinance as the expiry date (individual applicant)", defines «銀行法».«第十三条の四_特定投資家として取り扱う申出».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第十四条の十一の十五第二項の日» (x : «第十四条の十一の十五の期限日の公表») : Option Date :=
   if «第十四条の十一の十五第一項の場合» x then
     match x.«第十四条の十一の十五_申出の記録».«第十三条の四_特定投資家として取り扱う申出を承諾した日» with

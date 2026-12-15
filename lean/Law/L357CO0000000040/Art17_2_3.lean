@@ -98,6 +98,12 @@ structure «第十七条の二の三の長官権限の行使» where
   /-- 第五項・第六項: 当該長官権限についての金融庁長官の指定。 -/
   «第十七条の二の三_金融庁長官の指定» : «第十七条の二の三_金融庁長官の指定»
   deriving Repr, DecidableEq
+attribute [provision "17_2_3/2", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_行使する長官権限»
+attribute [provision "17_2_3/1", term "銀行の本店の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the bank's head office"] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_銀行の本店の所在地を管轄する財務局等»
+attribute [provision "17_2_3/3", term "主たる事務所等である事務所等の番号" paraphrase "主たる事務所等" en "number of the office, etc. that is the principal office, etc."] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_主たる事務所等の番号»
+attribute [provision "17_2_3/8", term "国内における主たる事務所等である事務所等の番号" paraphrase "国内における主たる事務所等" en "number of the office, etc. that is the principal office, etc. in Japan"] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_国内における主たる事務所等の番号»
+attribute [provision "17_2_3/4", term "権限の相手方" paraphrase "従たる事務所等の所在地" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_権限の相手方»
+attribute [provision "17_2_3/5", term "金融庁長官の指定" en "designation by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の二の三の長官権限の行使».«第十七条の二の三_金融庁長官の指定»
 
 /-! ## 第一項・第二項 -/
 
@@ -256,8 +262,7 @@ instance (x : «第十七条の二の三の長官権限の行使») :
 /-- 第一項・第二項: 保有者又は保有者であつた者に係る第一項の届出の受理及び第二項の長官権限（前条第一項の規定に
 かかわらず）は、当該銀行の本店の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に
 委任する（第五項・第六項の指定するものを除く。）。 -/
-@[provision "17_2_3/1", term "銀行主要株主等に関する長官権限の委任"
-    en "delegation of Commissioner's authority over bank major shareholders, etc.", defines part «銀行法».«政令による再委任»]
+@[provision "17_2_3/1", term "銀行主要株主等に関する長官権限の委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する" en "delegation of Commissioner's authority over bank major shareholders, etc.", defines part «銀行法».«政令による再委任»]
 def «第十七条の二の三_財務局長等に委任される» (x : «第十七条の二の三の長官権限の行使») : Prop :=
   «第十七条の二の三_第一項及び第二項に規定する長官権限» x ∧
   «第十七条の二の三_第一項から第四項までが適用される» x
@@ -444,8 +449,7 @@ instance (x : «第十七条の二の三の長官権限の行使») (a : «第�
 
 /-- 第七項: 金融庁長官は、前二項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は
 変更したときも、同様とする。期限の定めはない（第十七条の二第五項と同じ形の義務）。 -/
-@[provision "17_2_3/7", term "特定長官権限等の指定の告示"
-    en "public notice of designation of specified Commissioner's authority, etc."]
+@[provision "17_2_3/7", term "特定長官権限等の指定の告示" paraphrase "その旨を告示する" en "public notice of designation of specified Commissioner's authority, etc."]
 def «第十七条の二の三第七項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   «第十七条の二第五項_告示義務» y
 

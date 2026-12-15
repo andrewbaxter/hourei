@@ -61,8 +61,7 @@ instance (x : «名称を用いる者の事実») : Decidable («誤認される
 
 /-- 第一項: 指定信用情報機関でない者（貸金業法第四十一条の十三第一項の規定による指定を受けた者を除く。）は、その
 名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いてはならない。 -/
-@[provision "35_3_49/1", term "指定信用情報機関の名称の使用制限"
-    en "restriction on use of the name of a designated credit information agency"]
+@[provision "35_3_49/1", term "その名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いた" paraphrase "指定信用情報機関と誤認されるおそれのある文字を用いてはならない" en "has used in its name or trade name characters likely to be mistaken for a designated credit information agency"]
 def «名称の使用制限に違反する» («基準日» : Date) (x : «名称を用いる者の事実») : Prop :=
   ¬ «指定信用情報機関» «基準日» x.«者» ∧
   ¬ «貸金業法第四十一条の十三第一項の規定による指定を受けた者» x ∧

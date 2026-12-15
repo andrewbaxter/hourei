@@ -42,6 +42,9 @@ structure «第五十二条の二第二項の外国銀行グループの認可»
   /-- 当該外国銀行グループについて内閣総理大臣の認可を受けた日。 -/
   «外国銀行グループについて認可を受けた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_2/2", term "外国銀行グループの中心となる外国銀行" paraphrase "外国銀行及びその子会社である外国銀行" en "foreign bank at the core of the foreign bank group"] «銀行法».«第五十二条の二第二項の外国銀行グループの認可».«外国銀行グループの中心となる外国銀行の番号»
+attribute [provision "52_2/2", term "内閣府令で定める者" context "外国銀行グループ" en "person specified by Cabinet Office Ordinance as belonging to the foreign bank group"] «銀行法».«第五十二条の二第二項の外国銀行グループの認可».«外国銀行グループに属する内閣府令で定める者の番号»
+attribute [provision "52_2/2", term "認可を受けた日" paraphrase "認可を受けて" en "date of receiving the authorization for the foreign bank group"] «銀行法».«第五十二条の二第二項の外国銀行グループの認可».«外国銀行グループについて認可を受けた日»
 
 /-- 第五十二条の二: 一の銀行が一の外国銀行を所属外国銀行として外国銀行代理業務を営もうとする事実。 -/
 @[provision "52_2/1"]
@@ -70,6 +73,10 @@ structure «第五十二条の二の外国銀行代理業務の事実» where
   /-- 第三項: 届出を内閣府令で定めるところによりしたか（委任事項）。 -/
   «第五十二条の二第三項の届出を内閣府令で定めるところによりした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2/1", term "営もうとする業務" paraphrase "第十条第二項第八号の二に掲げる業務" en "business it intends to conduct"] «銀行法».«第五十二条の二の外国銀行代理業務の事実».«営もうとする外国銀行の業務の代理又は媒介»
+attribute [provision "52_2/3", term "外国銀行代理業務を営もうとする日" paraphrase "外国銀行代理業務を営もうとするとき" en "date on which it intends to conduct foreign bank agency services"] «銀行法».«第五十二条の二の外国銀行代理業務の事実».«外国銀行代理業務を営もうとする日»
+attribute [provision "52_2/1", term "内閣総理大臣の認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of receiving the authorization of the Prime Minister"] «銀行法».«第五十二条の二の外国銀行代理業務の事実».«第五十二条の二第一項の認可を受けた日»
+attribute [provision "52_2/3", term "内閣総理大臣に届け出た日" paraphrase "内閣総理大臣に届け出なければならない" en "date of notifying the Prime Minister"] «銀行法».«第五十二条の二の外国銀行代理業務の事実».«第五十二条の二第三項の届出をした日»
 
 /-! ## 第一項 -/
 
@@ -106,9 +113,7 @@ instance (x : «第五十二条の二の外国銀行代理業務の事実») (c 
 /-! ## 第二項 -/
 
 /-- 第二項括弧書: 外国銀行グループに属する者として内閣府令で定める者（委任事項）。 -/
-@[provision "52_2/2", term "外国銀行グループに属する内閣府令で定める者"
-    en "persons specified by Cabinet Office Ordinance as members of a foreign bank group"
-    status "delegated"]
+@[provision "52_2/2", term "内閣府令で定める者" context "外国銀行グループ" en "persons specified by Cabinet Office Ordinance as members of a foreign bank group" status "delegated"]
 def «第五十二条の二の外国銀行グループに属する内閣府令で定める者»
     (g : «第五十二条の二第二項の外国銀行グループの認可») (n : Nat) : Prop :=
   n ∈ g.«外国銀行グループに属する内閣府令で定める者の番号»
@@ -177,14 +182,13 @@ instance (x : «第五十二条の二の外国銀行代理業務の事実») : D
 
 /-- 第三項後段: 当該銀行は、当該外国銀行代理業務に係る所属外国銀行ごとに、内閣府令で定めるところにより、
 あらかじめ、内閣総理大臣に届け出なければならない。 -/
-@[provision "52_2/3", term "外国銀行代理業務の届出" en "notification of foreign bank agency services"]
+@[provision "52_2/3", term "外国銀行代理業務の届出" paraphrase "内閣総理大臣に届け出なければならない" en "notification of foreign bank agency services"]
 def «第五十二条の二第三項の届出義務» (x : «第五十二条の二の外国銀行代理業務の事実») : Option Deadline :=
   if «第五十二条の二第三項の場合» x then some (.inAdvanceOf x.«外国銀行代理業務を営もうとする日»)
   else none
 
 /-- 第三項後段: 届出を内閣府令で定めるところによりした（委任事項）。 -/
-@[provision "52_2/3", term "内閣府令で定めるところによる届出（第五十二条の二第三項）"
-    en "notification as specified by Cabinet Office Ordinance (Article 52-2(3))" status "delegated"]
+@[provision "52_2/3", term "内閣府令で定めるところによる届出" context "第五十二条の二第三項" paraphrase "内閣府令で定めるところにより、あらかじめ、内閣総理大臣に届け出なければならない" en "notification as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二第三項の内閣府令で定めるところによる届出» (x : «第五十二条の二の外国銀行代理業務の事実») :
     Prop :=
   x.«第五十二条の二第三項の届出を内閣府令で定めるところによりした» = true
@@ -209,7 +213,7 @@ instance (x : «第五十二条の二の外国銀行代理業務の事実») :
 /-- 第一項: 銀行は、外国銀行代理業務を営もうとするときは、所属外国銀行ごとに、内閣府令で定めるところに
 より、あらかじめ、内閣総理大臣の認可を受けなければならない。ただし、第二項の外国銀行グループの認可に
 より営むことができるとき、及び第三項の場合（第一項を適用しない。）を除く。 -/
-@[provision "52_2/1", term "外国銀行代理業務の認可" en "authorization of foreign bank agency services"]
+@[provision "52_2/1", term "外国銀行代理業務の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of foreign bank agency services"]
 def «第五十二条の二第一項の認可を受ける義務» (x : «第五十二条の二の外国銀行代理業務の事実») :
     Option Deadline :=
   if «第五十二条の二_銀行が外国銀行代理業務を営もうとする» x ∧
@@ -220,8 +224,7 @@ def «第五十二条の二第一項の認可を受ける義務» (x : «第五�
   else none
 
 /-- 第一項: 認可を内閣府令で定めるところにより受けた（委任事項）。 -/
-@[provision "52_2/1", term "内閣府令で定めるところによる認可（第五十二条の二第一項）"
-    en "authorization as specified by Cabinet Office Ordinance (Article 52-2(1))" status "delegated"]
+@[provision "52_2/1", term "内閣府令で定めるところによる認可" context "第五十二条の二第一項" paraphrase "内閣府令で定めるところにより、あらかじめ、内閣総理大臣の認可" en "authorization as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二第一項の内閣府令で定めるところによる認可» (x : «第五十二条の二の外国銀行代理業務の事実») :
     Prop :=
   x.«第五十二条の二第一項の認可を内閣府令で定めるところにより受けた» = true

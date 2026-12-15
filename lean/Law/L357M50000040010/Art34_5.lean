@@ -40,6 +40,9 @@ import Law.L357M50000040010.Art5
 * 議決権保有割合の増減は、`decide` で判断できるよう、議決権の数と総株主の議決権の積で比べる。
 -/
 
+-- lint: allow party-duplicate 34_5/2/3 共同保有者とする者 k と共同保有者とされる者 g は別の者である（同じ型の二つの入力）。
+-- lint: allow party-duplicate 34_5/4 銀行等 g とその銀行等でない共同保有者 c は別の者である（同じ型の二つの入力）。
+
 
 open Horei «銀行法»
 
@@ -66,7 +69,7 @@ inductive «第三十四条の五_第一号のその他の者の別» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 一の者について本条の判断に必要な事実。 -/
-@[provision "34_5/2"]
+@[provision "34_5/2", party]
 structure «第三十四条の五_者の事実» where
   /-- 法第五十二条の四の保有者の事実（主体、会社の事実、信託業法の免許、基準日の届出）。 -/
   «第三十四条の五_保有者の事実» : «第五十二条の四の保有者の事実»
@@ -80,6 +83,10 @@ structure «第三十四条の五_者の事実» where
   /-- 第二号: 外国の法令に準拠して外国において銀行業、有価証券関連業、投資運用業、信託業又は保険業を営むか。 -/
   «第三十四条の五_外国において銀行業等を営む» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_5/2/1", term "外国保険会社等、農林中央金庫、株式会社商工組合中央金庫又は機構の別" paraphrase "外国保険会社等、農林中央金庫、株式会社商工組合中央金庫及び独立行政法人郵便貯金簡易生命保険管理・郵便局ネットワーク支援機構" en "category of institution among those listed in item 1"] «銀行法施行規則».«第三十四条の五_者の事実».«第三十四条の五_第一号のその他の者の別»
+attribute [provision "34_5/2/1", term "少額電子募集取扱業務等を除く有価証券関連業を営む" paraphrase "有価証券関連業（金融商品取引法第二十九条の四の二第九項に規定する第一種少額電子募集取扱業務" en "carries on securities-related business other than small-amount electronic public offering handling business, etc."] «銀行法施行規則».«第三十四条の五_者の事実».«第三十四条の五_少額電子募集取扱業務等以外の有価証券関連業を営む»
+attribute [provision "34_5/2/1", term "投資運用業を営む" paraphrase "投資運用業（同法第二十八条第四項に規定する投資運用業をいう。同号において同じ。）を営む" en "carries on investment management business"] «銀行法施行規則».«第三十四条の五_者の事実».«第三十四条の五_投資運用業を営む»
+attribute [provision "34_5/2/2", term "外国の法令に準拠して外国において銀行業、有価証券関連業、投資運用業、信託業又は保険業を営む" en "carries on banking, securities-related, investment management, trust or insurance business in a foreign country under foreign laws"] «銀行法施行規則».«第三十四条の五_者の事実».«第三十四条の五_外国において銀行業等を営む»
 
 /-- 者の事実が表す主体。 -/
 @[provision "34_5/2"]
@@ -127,7 +134,7 @@ instance (k : «第三十四条の五_者の事実») : Decidable («第三十�
   unfold «第三十四条の五第二項第二号の者»; infer_instance
 
 /-- 第三号括弧書: 「銀行等」とは、前二号に掲げる者をいう（この号及び第四項において）。 -/
-@[provision "34_5/2/3", term "銀行等（第三十四条の五）" en "banks, etc. (Article 34-5)"]
+@[provision "34_5/2/3", term "銀行等" context "第三十四条の五" en "banks, etc. (Article 34-5)"]
 def «第三十四条の五_銀行等» (k : «第三十四条の五_者の事実») : Prop :=
   «第三十四条の五第二項第一号の者» k ∨ «第三十四条の五第二項第二号の者» k
 
@@ -224,8 +231,7 @@ instance (r : «第三十四条の五_共同保有の関係») (b : «主体») 
 /-- 第四項: 法第五十二条の四第一項に規定する内閣府令で定める場合は、銀行等に銀行等でない共同保有者がいる場合に
 おいて、当該共同保有者に銀行等である共同保有者がいないものとみなして計算した当該共同保有者の議決権保有割合が百分の
 一を超える場合とする。保有者 h（その銀行等又はその共同保有者）について判断する。 -/
-@[provision "34_5/4", term "保有の態様その他の事情を勘案して内閣府令で定める場合（第三十四条の五）"
-    en "case specified in consideration of the manner of holding (Article 34-5)", defines «銀行法».«保有の態様その他の事情を勘案して内閣府令で定める場合»]
+@[provision "34_5/4", term "法第五十二条の四第一項に規定する内閣府令で定める場合" context "第三十四条の五" en "case specified in consideration of the manner of holding (Article 34-5)", defines «銀行法».«保有の態様その他の事情を勘案して内閣府令で定める場合»]
 def «第三十四条の五第四項_内閣府令で定める場合» (r : «第三十四条の五_共同保有の関係») (b : «主体»)
     (h : «第三十四条の五_者の事実») : Prop :=
   ∃ g ∈ r.«第三十四条の五_各者の事実», ∃ c ∈ r.«第三十四条の五_各者の事実»,
@@ -297,6 +303,8 @@ structure «第三十四条の五_先の書類» where
   /-- その日の関係者（議決権の保有）。 -/
   «第三十四条の五_計算の基礎となつた日の関係者» : «関係者»
   deriving Repr, DecidableEq
+attribute [provision "34_5/6/4", term "先の書類の別" paraphrase "提出され、又は提出されるべき変更報告書" en "type of the earlier document"] «銀行法施行規則».«第三十四条の五_先の書類».«第三十四条の五_先の書類の別»
+attribute [provision "34_5/6/4", term "議決権保有割合の計算の基礎となつた日" en "date used as the basis for calculating the voting rights holding ratio"] «銀行法施行規則».«第三十四条の五_先の書類».«第三十四条の五_計算の基礎となつた日»
 
 /-- 先の書類に記載された議決権保有割合の時点を、月末の保有状況の形にしたもの（比較に用いる。）。 -/
 @[provision "34_5/6"]
@@ -471,8 +479,7 @@ def «第三十四条の五第六項_内閣府令で定める日» (s : «第五
 
 /-- 第六項: 法第五十二条の四第二項第四号に規定する内閣府令で定める場合及び内閣府令で定める日。本項の場合に当たる
 ときの同号の事由（事由の生じた日は s の日、日は当該各号に定める日）。 -/
-@[provision "34_5/6", term "法第五十二条の四第二項第四号に規定する内閣府令で定める場合及び日"
-    en "cases and dates specified under Article 52-4(2)(iv) of the Act", defines «銀行法».«第五十二条の四第二項第四号の場合»]
+@[provision "34_5/6", term "法第五十二条の四第二項第四号に規定する内閣府令で定める場合及び内閣府令で定める日" en "cases and dates specified under Article 52-4(2)(iv) of the Act", defines «銀行法».«第五十二条の四第二項第四号の場合»]
 def «第三十四条の五第六項_第四号の事由» (x : «第五十二条の四の特例の事実») (d : «第三十四条の五_先の書類»)
     (s : «第五十二条の四の月末の保有状況») : «第五十二条の四第二項第四号の事由» :=
   { «第四号の事由の生じた日» := s.«保有状況の月の末日»
@@ -500,6 +507,9 @@ structure «第三十四条の五_提出した書類» where
   /-- 提出先。 -/
   «第三十四条の五_提出先» : «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_5/1", term "提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date of submission"] «銀行法施行規則».«第三十四条の五_提出した書類».«第三十四条の五_提出した日»
+attribute [provision "34_5/1", term "別紙様式により作成した" paraphrase "別紙様式第十号の三により当該銀行議決権保有届出書又は当該変更報告書を作成し" en "was prepared using the prescribed form"] «銀行法施行規則».«第三十四条の五_提出した書類».«第三十四条の五_様式により作成した»
+attribute [provision "34_5/1", term "提出先" paraphrase "金融庁長官等に提出しなければならない" en "recipient of the submission"] «銀行法施行規則».«第三十四条の五_提出した書類».«第三十四条の五_提出先»
 
 /-- 第一項・第七項（義務の内容）: 様式により作成し、金融庁長官等に提出した。 -/
 @[provision "34_5/1"]
@@ -512,8 +522,7 @@ instance (f : «第三十四条の五_提出した書類») :
 
 /-- 第一項: 法第五十二条の四第一項の規定により銀行議決権保有届出書を提出すべき者（基準日 s について）は、別紙様式
 第十号の三により当該銀行議決権保有届出書を作成し、金融庁長官等に提出しなければならない。期限は同項による。 -/
-@[provision "34_5/1", term "特例対象議決権に係る銀行議決権保有届出書の様式による提出"
-    en "submission of the special notification of holding of bank voting rights in the prescribed form"]
+@[provision "34_5/1", term "銀行議決権保有届出書の提出" context "特例対象議決権" paraphrase "別紙様式第十号の三により当該銀行議決権保有届出書又は当該変更報告書を作成し、金融庁長官等に提出しなければならない" en "submission of the special notification of holding of bank voting rights in the prescribed form"]
 def «第三十四条の五第一項_銀行議決権保有届出書の提出義務» (x : «第五十二条の四の特例の事実»)
     (s : «第五十二条の四の月末の保有状況») : Option Deadline :=
   «第五十二条の四第一項の銀行議決権保有届出書の提出義務» x s
@@ -546,10 +555,11 @@ structure «第三十四条の五第七項の事実» where
   /-- 提出した届出書。 -/
   «第三十四条の五_提出した基準日の届出書» : List «第三十四条の五_提出した書類»
   deriving Repr, DecidableEq
+attribute [provision "34_5/7", term "基準日の届出又は当該基準日の変更をしようとする" en "intends to give notice of a record date or change it"] «銀行法施行規則».«第三十四条の五第七項の事実».«第三十四条の五_基準日の届出又は変更をしようとする»
 
 /-- 第七項: 基準日の届出又は当該基準日の変更をしようとする者は、別紙様式第十号の四により届出書を作成し、金融庁長官
 等に提出しなければならない。期限の定めはない。 -/
-@[provision "34_5/7", term "基準日の届出書の提出" en "submission of the notification of record dates"]
+@[provision "34_5/7", term "基準日の届出書の提出" paraphrase "別紙様式第十号の四により届出書を作成し、金融庁長官等に提出しなければならない" en "submission of the notification of record dates"]
 def «第三十四条の五第七項_届出書の提出義務» (y : «第三十四条の五第七項の事実») : Option Deadline :=
   if y.«第三十四条の五_基準日の届出又は変更をしようとする» = true then some .continuing else none
 

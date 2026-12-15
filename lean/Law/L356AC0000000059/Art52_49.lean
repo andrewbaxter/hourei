@@ -34,6 +34,8 @@ structure «第五十二条の四十九の帳簿書類» where
   /-- 作成した帳簿書類を保存しているか。 -/
   «第五十二条の四十九_銀行代理業に関する帳簿書類を保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_49/1", term "銀行代理業に関する帳簿書類を作成した" paraphrase "銀行代理業に関する帳簿書類を作成し" en "has prepared books and documents on bank agency services"] «銀行法».«第五十二条の四十九の帳簿書類».«第五十二条の四十九_銀行代理業に関する帳簿書類を作成した»
+attribute [provision "52_49/1", term "帳簿書類を保存している" paraphrase "これを保存しなければならない" en "keeps the books and documents"] «銀行法».«第五十二条の四十九の帳簿書類».«第五十二条の四十九_銀行代理業に関する帳簿書類を保存している»
 
 /-- 第五十二条の四十九の判断に必要な事実: 帳簿書類を作成し、保存すべき者と、その帳簿書類。 -/
 @[provision "52_49/1"]
@@ -51,9 +53,7 @@ structure «第五十二条の四十九の事実» where
 /-- 第五十二条の四十九: 帳簿書類の作成及び保存が内閣府令で定めるところによるものである（内閣府令
 （銀行法施行規則）に委任）。 -/
 @[provision "52_49/1",
-    term "内閣府令で定めるところによる銀行代理業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents as specified by Cabinet Office Order (bank agency services)"
-    status "delegated"]
+    term "内閣府令で定めるところによる銀行代理業に関する帳簿書類の作成及び保存" paraphrase "内閣府令で定めるところにより、銀行代理業に関する帳簿書類を作成し" en "preparation and preservation of books and documents as specified by Cabinet Office Order (bank agency services)" status "delegated"]
 def «第五十二条の四十九_内閣府令で定めるところによる» (b : «第五十二条の四十九の帳簿書類») : Prop :=
   b.«第五十二条の四十九_帳簿書類が内閣府令で定めるところによるものである» = true
 
@@ -75,8 +75,7 @@ instance (b : «第五十二条の四十九の帳簿書類») :
 
 /-- 第五十二条の四十九: 銀行代理業者は、内閣府令で定めるところにより、銀行代理業に関する帳簿書類を作成し、
 これを保存しなければならない。期限の定めがないので、銀行代理業者である間、継続して負う義務とする。 -/
-@[provision "52_49/1", term "銀行代理業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents on bank agency services"]
+@[provision "52_49/1", term "銀行代理業に関する帳簿書類の作成及び保存" paraphrase "銀行代理業に関する帳簿書類を作成し、これを保存しなければならない" en "preparation and preservation of books and documents on bank agency services"]
 def «第五十二条の四十九_帳簿書類の作成及び保存義務» (x : «第五十二条の四十九の事実») :
     Option Deadline :=
   if «銀行代理業者» x.«第五十二条の四十九_帳簿書類を作成する者の関係者»

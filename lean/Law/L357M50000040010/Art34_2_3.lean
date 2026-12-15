@@ -52,6 +52,13 @@ structure «第三十四条の二の三_委託契約の内容を記載した書�
   /-- 第八号: その他必要と認められる事項の記載があるか（判断に委ねられる。）。 -/
   «その他必要と認められる事項の記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_3/1/1", term "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項の記載がある" paraphrase "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項" en "contains matters concerning the establishment, abolition or relocation of offices conducting foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«営業所の設置廃止又は位置の変更に関する事項の記載がある»
+attribute [provision "34_2_3/1/2", term "外国銀行代理業務の内容に関する事項の記載がある" paraphrase "外国銀行代理業務の内容（代理又は媒介の別を含む。以下同じ。）に関する事項" en "contains matters concerning the content of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«外国銀行代理業務の内容に関する事項の記載がある»
+attribute [provision "34_2_3/1/3", term "外国銀行代理業務の営業日及び営業時間に関する事項の記載がある" paraphrase "外国銀行代理業務の営業日及び営業時間に関する事項" en "contains matters concerning the business days and hours of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«外国銀行代理業務の営業日及び営業時間に関する事項の記載がある»
+attribute [provision "34_2_3/1/4", term "業務上の秘密又は取引先の信用に関する事項を漏らし、又は利用することを禁ずる規定がある" paraphrase "利用することを禁ずる規定" en "contains a provision prohibiting the affiliated foreign bank from improperly disclosing or using business secrets or information on customers' credit"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«業務上の秘密等の漏えい及び目的外利用を禁ずる規定がある»
+attribute [provision "34_2_3/1/5", term "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項の記載がある" paraphrase "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項" en "contains matters concerning standards for handling cash and securities and the affiliated foreign bank's related liability to customers"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«現金有価証券等の取扱基準及び顧客に対する責任に関する事項の記載がある»
+attribute [provision "34_2_3/1/6", term "契約の期間、更新及び解除に関する事項の記載がある" paraphrase "契約の期間、更新及び解除に関する事項" en "contains matters concerning the term, renewal and termination of the contract"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«契約の期間更新及び解除に関する事項の記載がある»
+attribute [provision "34_2_3/1/7", term "店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある" paraphrase "外国銀行代理業務の内容、営業日及び営業時間の店頭掲示及び公衆の閲覧に供する措置に関する事項" en "contains matters concerning posting at the office and making available for public inspection the content, business days and hours of the services"] «銀行法施行規則».«第三十四条の二の三_委託契約の内容を記載した書面».«店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある»
 
 /-- 第三十四条の二の認可申請書に、外国銀行代理業務の委託契約の内容を記載した書面として添付した書面と、
 その申請。 -/
@@ -62,6 +69,7 @@ structure «第三十四条の二の認可申請書の委託契約書面» where
   /-- 添付した書面（第三十四条の二の書面の種類）。 -/
   «第三十四条の二の三_添付した書面» : «第三十四条の二_添付書面»
   deriving Repr, DecidableEq
+attribute [provision "34_2_3/1", term "添付した書面" paraphrase "委託契約の内容を記載した書面" en "document attached"] «銀行法施行規則».«第三十四条の二の認可申請書の委託契約書面».«第三十四条の二の三_添付した書面»
 
 /-! ## 書面の根拠 -/
 

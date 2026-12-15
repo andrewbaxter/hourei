@@ -30,13 +30,13 @@ structure «第六十三条の二の七の事実» where
   /-- 紛争解決等業務の全部又は一部の休止又は廃止を現にしたか。 -/
   «第六十三条の二の七_休止又は廃止をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "63_2_7/1", term "紛争解決等業務の全部若しくは一部の休止又は廃止をした" en "has suspended or discontinued all or part of the dispute resolution services"] «銀行法».«第六十三条の二の七の事実».«第六十三条の二の七_休止又は廃止をした»
 
 /-! ## 第一項 -/
 
 /-- 第六十三条の二の七: 第五十二条の八十三第一項の認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止を
 した（認可を要する休止又は廃止を、休止又は廃止の日までに認可を受けないでした。）。 -/
-@[provision "63_2_7/1", term "認可を受けない紛争解決等業務の休廃止"
-    en "suspension or abolition of dispute resolution services without approval"]
+@[provision "63_2_7/1", term "認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止をした" en "has suspended or discontinued all or part of the dispute resolution services without approval"]
 def «第六十三条の二の七_違反があつた» (x : «第六十三条の二の七の事実») : Prop :=
   x.«第六十三条の二の七_休止又は廃止をした» = true ∧
   «第五十二条の八十三_認可を要する休止又は廃止» x.«第六十三条の二の七_休止又は廃止» ∧

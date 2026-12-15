@@ -44,19 +44,17 @@ structure «報告書の事実» where
   /-- 報告書を作成し経済産業大臣に提出した日（提出していなければ none）。 -/
   «提出した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_51/1", term "当該事業年度の末日" paraphrase "当該事業年度" en "last day of the business year"] «割賦販売法».«第三十五条の三の五十一».«報告書の事実».«事業年度の末日»
+attribute [provision "35_3_51/1", term "経済産業大臣に提出した日" paraphrase "経済産業大臣に提出しなければならない" en "date of submission to the Minister"] «割賦販売法».«第三十五条の三の五十一».«報告書の事実».«提出した日»
 
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の報告書の提出期日は、経済産業省令で定める（委任事項）。 -/
-@[provision "35_3_51/2", term "業務及び財産に関する報告書の提出期日（指定信用情報機関）"
-    en "due date of the business and financial report (designated credit information agency)"
-    status "delegated"]
+@[provision "35_3_51/2", term "提出期日" context "指定信用情報機関" en "due date of the business and financial report (designated credit information agency)" status "delegated"]
 def «提出期日» (x : «報告書の事実») : Date := x.«経済産業省令で定める提出期日»
 
 /-- 第二項: 前項の報告書に関する記載事項は、経済産業省令で定める（委任事項）。報告書にその記載事項を記載した。 -/
-@[provision "35_3_51/2", term "業務及び財産に関する報告書の記載事項（指定信用情報機関）"
-    en "matters to be stated in the business and financial report (designated credit information agency)"
-    status "delegated"]
+@[provision "35_3_51/2", term "前項の報告書に関する記載事項" context "指定信用情報機関" en "matters to be stated in the business and financial report (designated credit information agency)" status "delegated"]
 def «記載事項を記載した» (x : «報告書の事実») : Prop :=
   x.«経済産業省令で定める記載事項を記載した» = true
 
@@ -64,9 +62,7 @@ instance (x : «報告書の事実») : Decidable («記載事項を記載した
   unfold «記載事項を記載した»; infer_instance
 
 /-- 第二項: 前項の報告書に関するその他必要な事項は、経済産業省令で定める（委任事項）。報告書がその事項に従う。 -/
-@[provision "35_3_51/2", term "業務及び財産に関する報告書に関するその他必要な事項（指定信用情報機関）"
-    en "other necessary matters concerning the business and financial report (designated credit information agency)"
-    status "delegated"]
+@[provision "35_3_51/2", term "その他必要な事項" context "指定信用情報機関" en "other necessary matters concerning the business and financial report (designated credit information agency)" status "delegated"]
 def «その他必要な事項に従う» (x : «報告書の事実») : Prop :=
   x.«経済産業省令で定めるその他必要な事項に従つた» = true
 
@@ -77,8 +73,7 @@ instance (x : «報告書の事実») : Decidable («その他必要な事項に
 
 /-- 第一項: 指定信用情報機関は、事業年度ごとに、当該事業年度に係る業務及び財産に関する報告書を作成し、経済産業
 大臣に提出しなければならない。期限は次項により経済産業省令で定める提出期日。 -/
-@[provision "35_3_51/1", term "指定信用情報機関の業務及び財産に関する報告書"
-    en "business and financial report of a designated credit information agency"]
+@[provision "35_3_51/1", term "業務及び財産に関する報告書を作成し、経済産業大臣に提出しなければならない" context "指定信用情報機関" en "business and financial report of a designated credit information agency"]
 def «第一項の提出義務» (x : «報告書の事実») : Option Deadline :=
   if «指定信用情報機関» x.«事業年度の末日» x.«機関» then some (.onOrBefore («提出期日» x)) else none
 

@@ -29,8 +29,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第三十四条の十一: 銀行を子会社とする持株会社になろうとする場合の認可の予備審査の求め一件に関する
 事実。 -/
-@[provision "34_11/1", term "銀行を子会社とする持株会社になろうとする場合の認可の予備審査"
-    en "preliminary examination for authorization to become a holding company with a bank subsidiary"]
+@[provision "34_11/1", term "銀行を子会社とする持株会社になろうとする場合の認可の予備審査" paraphrase "予備審査を求める" en "preliminary examination for authorization to become a holding company with a bank subsidiary"]
 structure «第三十四条の十一の予備審査の求め» where
   /-- 予備審査のために提出した書面について問う、前条の認可の申請の事実（法第五十二条の十七の事実、
   金融庁長官を経由して内閣総理大臣に提出したか、添付した書面等）。「認可申請書」は予備審査の書面と

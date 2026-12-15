@@ -27,6 +27,8 @@ structure «第四十五条の経過措置» where
   /-- 経過措置がその制定又は改廃に伴い合理的に必要と判断される範囲内のものであるか（評価を要する。）。 -/
   «合理的に必要と判断される範囲内のものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "45/1", term "この法律の規定に基づき命令を制定し、又は改廃する" en "is for enacting, amending or abolishing an order under the provisions of this Act"] «割賦販売法».«第四十五条の経過措置».«割賦販売法の規定に基づく命令の制定又は改廃に係る»
+attribute [provision "45/1", term "その命令で定められている" paraphrase "その命令で" en "is prescribed in that order itself"] «割賦販売法».«第四十五条の経過措置».«制定され又は改廃される命令自体で定められている»
 
 /-- 第四十五条: この法律の規定に基づき命令を制定し、又は改廃する場合に該当する。 -/
 @[provision "45/1"]
@@ -38,7 +40,7 @@ instance (x : «第四十五条の経過措置») :
   unfold «第四十五条_この法律の規定に基づき命令を制定し又は改廃する場合»; infer_instance
 
 /-- 第四十五条: その制定又は改廃に伴い合理的に必要と判断される範囲内である（評価を要する概念）。 -/
-@[provision "45/1", term "合理的に必要と判断される範囲内（第四十五条）"
+@[provision "45/1", term "合理的に必要と判断される範囲内" context "第四十五条"
     en "to the extent judged reasonably necessary (Article 45)" status "open"]
 def «第四十五条_合理的に必要と判断される範囲内» (x : «第四十五条の経過措置») : Prop :=
   x.«合理的に必要と判断される範囲内のものである» = true
@@ -49,7 +51,7 @@ instance (x : «第四十五条の経過措置») : Decidable («第四十五条
 /-- 第四十五条: この法律の規定に基づき命令を制定し、又は改廃する場合においては、その命令で、その制定
 又は改廃に伴い合理的に必要と判断される範囲内において、所要の経過措置（罰則に関する経過措置を含む。）を
 定めることができる。 -/
-@[provision "45/1", term "所要の経過措置（第四十五条）" en "necessary transitional measures (Article 45)"]
+@[provision "45/1", term "所要の経過措置" context "第四十五条" en "necessary transitional measures (Article 45)"]
 def «第四十五条_経過措置を定めることができる» (x : «第四十五条の経過措置») : Prop :=
   «第四十五条_この法律の規定に基づき命令を制定し又は改廃する場合» x ∧
   x.«制定され又は改廃される命令自体で定められている» = true ∧

@@ -91,6 +91,10 @@ structure «第三十四条の十四_認可申請書の提出» where
   /-- 第三項: 当該銀行持株会社に対する認可申請書等の提出の方法。 -/
   «第三十四条の十四_認可申請書等の銀行持株会社に対する提出の方法» : «施行規則の書類の提出の方法»
   deriving Repr, DecidableEq
+attribute [provision "34_14/1", term "認可申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date of submission of the application"] «銀行法施行規則».«第三十四条の十四_認可申請書の提出».«第三十四条の十四_認可申請書を提出した日»
+attribute [provision "34_14/1", term "認可申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«第三十四条の十四_認可申請書の提出».«第三十四条の十四_認可申請書を提出した先»
+attribute [provision "34_14/1", term "当該銀行持株会社を経由して金融庁長官等に提出した" paraphrase "当該銀行持株会社を経由して金融庁長官等に提出" en "has been submitted via the bank holding company"] «銀行法施行規則».«第三十四条の十四_認可申請書の提出».«第三十四条の十四_当該銀行持株会社を経由して提出した»
+attribute [provision "34_14/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付し" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十四_認可申請書の提出».«第三十四条の十四_認可申請書に添付した書面»
 
 /-- 施行規則第三十四条の十四: 銀行持株会社の取締役等の兼職（他の会社の常務に従事すること）の認可の申請に関する
 事実。関係者は別に受け取る。 -/
@@ -114,6 +118,9 @@ structure «第三十四条の十四_兼職の認可の申請» where
   健全かつ適切な運営を妨げるおそれがないか（判断を要する事項）。 -/
   «第三十四条の十四_子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_14/1", term "銀行持株会社の常務に従事する取締役" en "director engaged in the ordinary business of the bank holding company"] «銀行法施行規則».«第三十四条の十四_兼職の認可の申請».«第三十四条の十四_認可を受けようとする者»
+attribute [provision "34_14/1", term "他の会社の常務に従事しようとする日" paraphrase "他の会社の常務に従事することについて認可を受けようとする" en "date on which the person intends to engage in the ordinary business of the other company"] «銀行法施行規則».«第三十四条の十四_兼職の認可の申請».«第三十四条の十四_他の会社の常務に従事しようとする日»
+attribute [provision "34_14/2", term "業務の健全かつ適切な運営を妨げるおそれがないかどうかを審査した" paraphrase "運営を妨げるおそれがないかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. for any risk of hindering the sound and appropriate operation of the subsidiary bank"] «銀行法施行規則».«第三十四条の十四_兼職の認可の申請».«第三十四条の十四_業務の運営を妨げるおそれの有無を審査した»
 
 /-! ## 第一項 申請者 -/
 
@@ -133,7 +140,7 @@ instance (w : «関係者») (x : «第五十二条の十九の事実») (r : «
 /-- 第一項: 銀行持株会社の常務に従事する取締役（指名委員会等設置会社にあつては執行役、外国所在銀行持株会社に
 あつては当該外国所在銀行持株会社の常務に従事する取締役若しくは執行役又はこれらに類する職にある者。次項に
 おいて同じ。）。 -/
-@[provision "34_14/1", term "銀行持株会社の常務に従事する取締役（施行規則第三十四条の十四）"
+@[provision "34_14/1", term "銀行持株会社の常務に従事する取締役" context "施行規則第三十四条の十四"
     en "director engaged in the ordinary business of a bank holding company (Ordinance Art. 34-14)"]
 def «第三十四条の十四_銀行持株会社の常務に従事する取締役» (w : «関係者»)
     (x : «第五十二条の十九の事実») (r : «第十六条の四_外国の持株会社の取締役等») : Prop :=
@@ -242,8 +249,7 @@ instance (p : «第三十四条の十四_認可申請書の提出») :
 従事することについて認可を受けようとするときは、認可申請書に次に掲げる書面を添付し、当該銀行持株会社を経由して
 金融庁長官等に提出しなければならない。期限の定めがないので、当該他の会社の常務に従事しようとする日に先立つて
 提出する。 -/
-@[provision "34_14/1", term "銀行持株会社の取締役の兼職の認可申請書の提出義務"
-    en "duty to file the application for authorization of a concurrent position (bank holding company)"]
+@[provision "34_14/1", term "銀行持株会社の取締役の兼職の認可申請書の提出義務" paraphrase "当該銀行持株会社を経由して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a concurrent position (bank holding company)"]
 def «第三十四条の十四第一項の提出義務» (w : «関係者») (x : «第三十四条の十四_兼職の認可の申請») :
     Option Deadline :=
   if «第三十四条の十四第一項の申請者» w x then
@@ -256,8 +262,7 @@ def «第三十四条の十四第一項の提出義務» (w : «関係者») (x 
 書面）の提出については、当該認可申請書等が電磁的記録で作成されている場合には、電磁的方法をもつて行うことが
 できる。電磁的方法による提出が許されるのは認可申請書等が電磁的記録で作成されている場合に限る（書面による
 提出は常に許される。）。 -/
-@[provision "34_14/3", term "認可申請書等の電磁的方法による提出（銀行持株会社の取締役の兼職）"
-    en "filing of application documents by electronic means (bank holding company director)"]
+@[provision "34_14/3", term "認可申請書等の電磁的方法による提出" context "銀行持株会社の取締役の兼職" paraphrase "電磁的方法をもつて行うことができる" en "filing of application documents by electronic means"]
 def «第三十四条の十四第三項_提出の方法が許される» (p : «第三十四条の十四_認可申請書の提出») : Prop :=
   «施行規則の電磁的方法» p.«第三十四条の十四_認可申請書等の銀行持株会社に対する提出の方法» →
     «施行規則の電磁的記録» p.«第三十四条の十四_認可申請書等の作成形式»
@@ -300,9 +305,7 @@ instance (w : «関係者») (x : «第三十四条の十四_兼職の認可の�
 /-- 第二項: 当該申請をした銀行持株会社の常務に従事する取締役が他の会社の常務に従事することにより当該銀行持株会社の
 子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがない（判断に委ねられる。）。 -/
 @[provision "34_14/2",
-  term "兼職により子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがない（施行規則）"
-    en "no risk that the concurrent position hinders the sound and appropriate operation of a subsidiary bank"
-    status "open"]
+  term "他の会社の常務に従事することにより当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがない" en "no risk that the concurrent position hinders the sound and appropriate operation of a subsidiary bank" status "open"]
 def «第三十四条の十四第二項_業務の健全かつ適切な運営を妨げるおそれがない»
     (x : «第三十四条の十四_兼職の認可の申請») : Prop :=
   x.«第三十四条の十四_子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがない» = true
@@ -314,8 +317,7 @@ instance (x : «第三十四条の十四_兼職の認可の申請») :
 /-- 第二項: 金融庁長官等は、前項の規定による認可の申請があつたときは、当該申請をした銀行持株会社の常務に従事する
 取締役が他の会社の常務に従事することにより当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営を妨げる
 おそれがないかどうかを審査するものとする。期限の定めがないので継続的な義務とする。 -/
-@[provision "34_14/2", term "銀行持株会社の取締役の兼職の認可の審査義務"
-    en "duty to examine an application for authorization of a concurrent position (bank holding company)"]
+@[provision "34_14/2", term "銀行持株会社の取締役の兼職の認可の審査義務" paraphrase "運営を妨げるおそれがないかどうかを審査する" en "duty to examine an application for authorization of a concurrent position (bank holding company)"]
 def «第三十四条の十四第二項の審査義務» (w : «関係者») (x : «第三十四条の十四_兼職の認可の申請») :
     Option Deadline :=
   if «第三十四条の十四第二項の申請があつた» w x then some .continuing else none

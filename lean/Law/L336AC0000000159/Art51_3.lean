@@ -21,7 +21,7 @@ namespace «第五十一条の三»
 
 /-- 第一項: 第三十七条の規定に違反して、業として、カード等を譲り受け、又は資金の融通に関してカード等の提供を
 受けた場合（罪が成立する。）。 -/
-@[provision "51_3/1", term "第五十一条の三の罪" en "offence under Article 51-3"]
+@[provision "51_3/1", term "第五十一条の三の罪" paraphrase "一年以下の拘禁刑又は百万円以下の罰金に処する" en "offence under Article 51-3"]
 def «第一項の罪» (x : «カード等を受ける行為») : Prop :=
   «第三十七条の禁止に違反する» x
 

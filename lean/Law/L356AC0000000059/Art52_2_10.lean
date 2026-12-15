@@ -75,7 +75,7 @@ structure «第五十二条の二の十_技術的読替えの事実» where
   deriving Repr, DecidableEq
 
 /-- 後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "52_2_10/1", term "必要な技術的読替え（第五十二条の二の十）"
+@[provision "52_2_10/1", term "必要な技術的読替え" context "第五十二条の二の十"
     en "necessary technical replacement of terms (Article 52-2-10)" status "delegated"]
 def «第五十二条の二の十_政令で定める技術的読替え» (t : «第五十二条の二の十_技術的読替えの事実») : Prop :=
   t.«第五十二条の二の十_政令で定める技術的読替えによる要件を満たす» = true
@@ -96,6 +96,8 @@ structure «第五十二条の二の十_営業所又は事務所» where
   /-- 掲示している標識が内閣府令で定める様式によるものであるか（委任事項）。 -/
   «第五十二条の二の十_掲示している標識が内閣府令で定める様式によるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_40/1", term "外国銀行代理業務を営む" paraphrase "銀行代理業を営む営業所又は事務所" en "conducts foreign bank agency services at the office"] «銀行法».«第五十二条の二の十_営業所又は事務所».«第五十二条の二の十_当該営業所又は事務所で外国銀行代理業務を営む»
+attribute [provision "52_40/1", term "公衆の見やすい場所に標識を掲示している" paraphrase "公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない" en "displays the sign in a place easily visible to the public"] «銀行法».«第五十二条の二の十_営業所又は事務所».«第五十二条の二の十_公衆の見やすい場所に標識を掲示している»
 
 /-- 第五十二条の四十第一項・第二項: 外国銀行代理銀行の標識の掲示と公衆の閲覧に関する事実。 -/
 @[provision "52_2_10/1"]
@@ -118,11 +120,13 @@ structure «第五十二条の二の十_標識及び閲覧の事実» where
   /-- 第二項ただし書: その事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当するか（委任事項）。 -/
   «第五十二条の二の十_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_40/2", term "商号若しくは名称又は氏名を公衆の閲覧に供している" paraphrase "商号若しくは名称又は氏名" en "makes its trade name, name or personal name available for public viewing"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_商号若しくは名称又は氏名を閲覧に供している»
+attribute [provision "52_40/2", term "許可番号を公衆の閲覧に供している" paraphrase "許可番号" en "makes its license number available for public viewing"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_許可番号を閲覧に供している»
+attribute [provision "52_40/2", term "所属外国銀行の商号を公衆の閲覧に供している" paraphrase "所属銀行の商号" en "makes the trade name of the principal foreign bank available for public viewing"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_所属外国銀行の商号を閲覧に供している»
 
 /-- 第五十二条の四十第一項（準用）: 内閣府令で定める様式の標識（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/1" reading "銀行代理業者" "外国銀行代理銀行",
-  term "内閣府令で定める様式の標識（外国銀行代理銀行）"
-    en "sign in the form specified by Cabinet Office Order (foreign bank agency bank)" status "delegated"]
+  term "内閣府令で定める様式の標識" context "外国銀行代理銀行" en "sign in the form specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_内閣府令で定める様式の標識» (o : «第五十二条の二の十_営業所又は事務所») : Prop :=
   o.«第五十二条の二の十_掲示している標識が内閣府令で定める様式によるものである» = true
 
@@ -134,7 +138,7 @@ instance (o : «第五十二条の二の十_営業所又は事務所») :
 見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "52_2_10/1", applies "52_40/1" reading "銀行代理業者" "外国銀行代理銀行"
     reading "銀行代理業" "外国銀行代理業務",
-  term "外国銀行代理銀行の標識の掲示" en "display of sign by foreign bank agency bank"]
+  term "公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない" context "外国銀行代理銀行" en "must display a sign in the prescribed form in a place easily visible to the public"]
 def «第五十二条の二の十_第五十二条の四十第一項の標識の掲示義務» (x : «第五十二条の二の十_標識及び閲覧の事実»)
     (o : «第五十二条の二の十_営業所又は事務所») : Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行である» x.«第五十二条の二の十_標識及び閲覧に係る外国銀行代理業務» ∧
@@ -159,9 +163,7 @@ instance (x : «第五十二条の二の十_標識及び閲覧の事実») :
 /-- 第五十二条の四十第二項ただし書（準用）: その事業の規模が著しく小さい場合その他の内閣府令で定める場合
 （委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行",
-  term "事業の規模が著しく小さい場合その他の内閣府令で定める場合（外国銀行代理銀行の公衆の閲覧）"
-    en "cases specified by Cabinet Office Order such as a very small business (foreign bank agency bank's public disclosure)"
-    status "delegated"]
+  term "その事業の規模が著しく小さい場合その他の内閣府令で定める場合" context "外国銀行代理銀行" en "cases specified by Cabinet Office Ordinance, such as where the scale of business is very small" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十第二項ただし書の内閣府令で定める場合»
     (x : «第五十二条の二の十_標識及び閲覧の事実») : Prop :=
   x.«第五十二条の二の十_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する» = true
@@ -172,9 +174,7 @@ instance (x : «第五十二条の二の十_標識及び閲覧の事実») :
 
 /-- 第五十二条の四十第二項（準用）: その他内閣府令で定める事項を閲覧に供している（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行",
-  term "その他内閣府令で定める事項（外国銀行代理銀行の公衆の閲覧）"
-    en "other matters specified by Cabinet Office Order (foreign bank agency bank's public disclosure)"
-    status "delegated"]
+  term "その他内閣府令で定める事項" context "外国銀行代理銀行・公衆の閲覧" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十第二項の内閣府令で定める事項を閲覧に供している»
     (x : «第五十二条の二の十_標識及び閲覧の事実») : Prop :=
   x.«第五十二条の二の十_内閣府令で定める事項を閲覧に供している» = true
@@ -186,9 +186,7 @@ instance (x : «第五十二条の二の十_標識及び閲覧の事実») :
 /-- 第五十二条の四十第二項（準用）: 内閣府令で定めるところにより、自動公衆送信により公衆の閲覧に供している
 （方法は委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行",
-  term "内閣府令で定めるところによる自動公衆送信による公衆の閲覧（外国銀行代理銀行）"
-    en "public disclosure by automatic public transmission as specified by Cabinet Office Order (foreign bank agency bank)"
-    status "delegated"]
+  term "内閣府令で定めるところによる自動公衆送信による公衆の閲覧" context "外国銀行代理銀行" paraphrase "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "public viewing by automatic public transmission as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十第二項の方法により閲覧に供している»
     (x : «第五十二条の二の十_標識及び閲覧の事実») : Prop :=
   x.«第五十二条の二の十_内閣府令で定めるところにより自動公衆送信により閲覧に供している» = true
@@ -203,7 +201,7 @@ instance (x : «第五十二条の二の十_標識及び閲覧の事実») :
 （期限の定めのない継続的な義務）。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行"
     reading "所属銀行" "所属外国銀行",
-  term "外国銀行代理銀行の公衆の閲覧" en "public disclosure by foreign bank agency bank"]
+  term "自動公衆送信により公衆の閲覧に供しなければならない" context "外国銀行代理銀行" en "must make the information available for public viewing by automatic public transmission"]
 def «第五十二条の二の十_第五十二条の四十第二項の公衆の閲覧に供する義務»
     (x : «第五十二条の二の十_標識及び閲覧の事実») : Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行である» x.«第五十二条の二の十_標識及び閲覧に係る外国銀行代理業務» ∧
@@ -251,6 +249,7 @@ structure «第五十二条の二の十_標識を掲示する者の事実» wher
   /-- 当該者が掲示している標識の別。 -/
   «第五十二条の二の十_掲示している標識» : «第五十二条の二の十_掲示している標識の別»
   deriving Repr, DecidableEq
+attribute [provision "52_40/3", term "掲示している標識" paraphrase "第一項の標識又はこれに類似する標識" en "sign displayed"] «銀行法».«第五十二条の二の十_標識を掲示する者の事実».«第五十二条の二の十_掲示している標識»
 
 /-- 第五十二条の四十第三項（準用）: 当該者が、その営む外国銀行代理業務のいずれかについて外国銀行代理銀行である。 -/
 @[provision "52_2_10/1", applies "52_40/3" reading "銀行代理業者" "外国銀行代理銀行"]
@@ -266,8 +265,7 @@ instance (x : «第五十二条の二の十_標識を掲示する者の事実»)
 
 /-- 第五十二条の四十第三項（準用）: 外国銀行代理銀行の標識に類似する標識（評価を要する概念）。 -/
 @[provision "52_2_10/1", applies "52_40/3",
-  term "外国銀行代理銀行の標識に類似する標識" en "sign similar to the foreign bank agency bank's sign"
-    status "open"]
+  term "これに類似する標識" context "外国銀行代理銀行" en "similar sign" status "open"]
 def «第五十二条の二の十_類似する標識を掲示している» (x : «第五十二条の二の十_標識を掲示する者の事実») : Prop :=
   x.«第五十二条の二の十_掲示している標識» = .«外国銀行代理銀行の標識に類似する標識»
 
@@ -278,8 +276,7 @@ instance (x : «第五十二条の二の十_標識を掲示する者の事実»)
 /-- 第五十二条の四十第三項（準用）: 外国銀行代理銀行以外の者は、第一項の標識又はこれに類似する標識を掲示しては
 ならない。外国銀行代理銀行でない者がこれを掲示していれば、本項に違反する。 -/
 @[provision "52_2_10/1", applies "52_40/3" reading "銀行代理業者" "外国銀行代理銀行",
-  term "外国銀行代理銀行以外の者の標識の掲示の禁止"
-    en "prohibition of displaying the sign by persons other than foreign bank agency banks"]
+  term "外国銀行代理銀行以外の者の標識の掲示の禁止" paraphrase "第一項の標識又はこれに類似する標識を掲示してはならない" en "prohibition of displaying the sign by persons other than foreign bank agency banks"]
 def «第五十二条の二の十_第五十二条の四十第三項違反» (x : «第五十二条の二の十_標識を掲示する者の事実») : Prop :=
   ¬ «第五十二条の二の十_標識を掲示する者が外国銀行代理銀行である» x ∧
   (x.«第五十二条の二の十_掲示している標識» = .«外国銀行代理銀行の標識» ∨
@@ -299,12 +296,13 @@ structure «第五十二条の二の十_名義の使用の事実» where
   /-- 自己の名義をもつて、他人に外国銀行代理業務を営ませたか。 -/
   «第五十二条の二の十_自己の名義をもつて他人に外国銀行代理業務を営ませた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_41/1", term "自己の名義をもつて、他人に外国銀行代理業務を営ませた" paraphrase "自己の名義をもつて、他人に銀行代理業を営ませてはならない" en "has had another person conduct foreign bank agency services under its own name"] «銀行法».«第五十二条の二の十_名義の使用の事実».«第五十二条の二の十_自己の名義をもつて他人に外国銀行代理業務を営ませた»
 
 /-- 第五十二条の四十一（準用）: 外国銀行代理銀行は、自己の名義をもつて、他人に外国銀行代理業務を営ませてはなら
 ない。これに違反する。 -/
 @[provision "52_2_10/1", applies "52_41/1" reading "銀行代理業者" "外国銀行代理銀行"
     reading "銀行代理業" "外国銀行代理業務",
-  term "外国銀行代理銀行の名義貸しの禁止" en "prohibition of name lending by foreign bank agency bank"]
+  term "外国銀行代理銀行の名義貸しの禁止" paraphrase "自己の名義をもつて、他人に外国銀行代理業務を営ませてはならない" en "prohibition of name lending by foreign bank agency bank"]
 def «第五十二条の二の十_第五十二条の四十一違反» (x : «第五十二条の二の十_名義の使用の事実») : Prop :=
   «第五十二条の二の十_外国銀行代理銀行である» x.«第五十二条の二の十_名義に係る外国銀行代理業務» ∧
   x.«第五十二条の二の十_自己の名義をもつて他人に外国銀行代理業務を営ませた» = true
@@ -325,13 +323,14 @@ structure «第五十二条の二の十_財産の管理の事実» where
   /-- 内閣府令で定めるところにより、交付を受けた財産を自己の固有財産と分別して管理しているか（委任事項）。 -/
   «第五十二条の二の十_内閣府令で定めるところにより固有財産と分別して管理している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_43/1", term "顧客から金銭その他の財産の交付を受けた" en "has received money or other property from a customer"] «銀行法».«第五十二条の二の十_財産の管理の事実».«第五十二条の二の十_顧客から金銭その他の財産の交付を受けた»
 
 /-- 第五十二条の四十三（準用）: 外国銀行代理銀行は、外国銀行代理業務に係る行為に関して顧客から金銭その他の財産の
 交付を受けた場合には、内閣府令で定めるところにより、自己の固有財産と分別して管理しなければならない（期限の定め
 のない継続的な義務）。 -/
 @[provision "52_2_10/1", applies "52_43/1" reading "銀行代理業者" "外国銀行代理銀行"
     reading "第二条第十四項各号に掲げる行為" "外国銀行代理業務に係る行為",
-  term "外国銀行代理銀行の分別管理" en "segregated management by foreign bank agency bank"]
+  term "自己の固有財産と分別して管理しなければならない" context "外国銀行代理銀行" en "must manage it separately from its own property"]
 def «第五十二条の二の十_第五十二条の四十三の分別管理義務» (x : «第五十二条の二の十_財産の管理の事実») :
     Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行である» x.«第五十二条の二の十_財産の管理に係る外国銀行代理業務» then
@@ -341,9 +340,7 @@ def «第五十二条の二の十_第五十二条の四十三の分別管理義�
 
 /-- 第五十二条の四十三（準用）: 内閣府令で定めるところによる分別管理（方法は委任事項）。 -/
 @[provision "52_2_10/1", applies "52_43/1",
-  term "内閣府令で定めるところによる分別管理（外国銀行代理銀行）"
-    en "segregated management as specified by Cabinet Office Order (foreign bank agency bank)"
-    status "delegated"]
+  term "内閣府令で定めるところによる分別管理" context "外国銀行代理銀行" paraphrase "内閣府令で定めるところにより、自己の固有財産と分別して管理" en "segregated management as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_内閣府令で定めるところにより分別して管理» (x : «第五十二条の二の十_財産の管理の事実») :
     Prop :=
   x.«第五十二条の二の十_内閣府令で定めるところにより固有財産と分別して管理している» = true
@@ -387,6 +384,10 @@ structure «第五十二条の二の十_外国銀行代理業務に係る行為�
   情報の提供を行つたか。 -/
   «第五十二条の二の十_預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_44/1", term "行為を行う日" paraphrase "銀行代理行為を行うとき" en "date on which the act is performed"] «銀行法».«第五十二条の二の十_外国銀行代理業務に係る行為».«第五十二条の二の十_行為を行う日»
+attribute [provision "52_44/1", term "次に掲げる事項を明らかにした日" paraphrase "次に掲げる事項を明らかにしなければならない" en "date on which the listed matters were made clear to the customer"] «銀行法».«第五十二条の二の十_外国銀行代理業務に係る行為».«第五十二条の二の十_第一項各号の事項を顧客に明らかにした日»
+attribute [provision "52_44/1/1", term "所属外国銀行の商号を明らかにした" paraphrase "所属銀行の商号" en "has made clear the trade name of the principal foreign bank"] «銀行法».«第五十二条の二の十_外国銀行代理業務に係る行為».«第五十二条の二の十_所属外国銀行の商号を明らかにした»
+attribute [provision "52_44/1/2", term "契約の締結を代理するか、又は媒介するかの別を明らかにした" paraphrase "契約の締結を代理するか、又は媒介するかの別" en "has made clear whether it acts as agent or as intermediary in concluding the contract"] «銀行法».«第五十二条の二の十_外国銀行代理業務に係る行為».«第五十二条の二の十_契約の締結を代理するか媒介するかの別を明らかにした»
 
 /-- 第五十二条の四十四第一項（準用）: 外国銀行代理銀行が外国銀行代理業務に係る行為を行う。 -/
 @[provision "52_2_10/1", applies "52_44/1" reading "銀行代理業者" "外国銀行代理銀行"]
@@ -402,8 +403,7 @@ instance (x : «第五十二条の二の十_外国銀行代理業務に係る行
 顧客に対し、同項各号に掲げる事項を明らかにしなければならない。 -/
 @[provision "52_2_10/1", applies "52_44/1" reading "銀行代理業者" "外国銀行代理銀行"
     reading "銀行代理行為" "外国銀行代理業務に係る行為",
-  term "外国銀行代理銀行の顧客に対する事項の明示"
-    en "disclosure of matters to customers by foreign bank agency bank"]
+  term "顧客に対し、次に掲げる事項を明らかにしなければならない" context "外国銀行代理銀行" en "must make the listed matters clear to the customer in advance"]
 def «第五十二条の二の十_第五十二条の四十四第一項の明示義務» (x : «第五十二条の二の十_外国銀行代理業務に係る行為») :
     Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行が外国銀行代理業務に係る行為を行う» x then
@@ -423,9 +423,7 @@ instance (x : «第五十二条の二の十_外国銀行代理業務に係る行
 
 /-- 第五十二条の四十四第一項第三号（準用）: その他内閣府令で定める事項を明らかにした（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_44/1/3",
-  term "第五十二条の四十四第一項第三号の内閣府令で定める事項（外国銀行代理銀行）"
-    en "other matters specified by Cabinet Office Ordinance (Art. 52-44(1)(iii), foreign bank agency bank)"
-    status "delegated"]
+  term "その他内閣府令で定める事項" context "外国銀行代理銀行・第五十二条の四十四第一項第三号" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十四第一項第三号の事項を明らかにした»
     (x : «第五十二条の二の十_外国銀行代理業務に係る行為») : Prop :=
   x.«第五十二条の二の十_第一項第三号の内閣府令で定める事項を明らかにした» = true
@@ -466,8 +464,7 @@ instance (x : «第五十二条の二の十_外国銀行代理業務に係る行
 により、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行わなければならない。時期と
 方法は内閣府令で定めるところによる。 -/
 @[provision "52_2_10/1", applies "52_44/2" reading "銀行代理業者" "外国銀行代理銀行",
-  term "外国銀行代理銀行の預金者等に参考となるべき情報の提供"
-    en "provision of information useful to depositors, etc. by foreign bank agency bank"]
+  term "預金者等に参考となるべき情報の提供を行わなければならない" context "外国銀行代理銀行" en "must provide information useful to depositors, etc."]
 def «第五十二条の二の十_第五十二条の四十四第二項の情報提供義務»
     (x : «第五十二条の二の十_外国銀行代理業務に係る行為») : Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行が外国銀行代理業務に係る行為を行う» x ∧
@@ -479,9 +476,7 @@ def «第五十二条の二の十_第五十二条の四十四第二項の情報�
 /-- 第五十二条の四十四第二項（準用）: 内閣府令で定めるところにより、預金者等に参考となるべき情報の提供を行つた
 （委任事項）。 -/
 @[provision "52_2_10/1", applies "52_44/2",
-  term "内閣府令で定めるところによる預金者等に参考となるべき情報の提供（外国銀行代理銀行）"
-    en "provision of information to depositors as specified by Cabinet Office Ordinance (foreign bank agency bank)"
-    status "delegated"]
+  term "内閣府令で定めるところによる預金者等に参考となるべき情報の提供" context "外国銀行代理銀行" paraphrase "内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の提供" en "provision of information useful to depositors, etc. as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十四第二項の内閣府令で定めるところによる情報の提供» (x : «第五十二条の二の十_外国銀行代理業務に係る行為») : Prop :=
   x.«第五十二条の二の十_預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた» = true
 
@@ -517,8 +512,7 @@ structure «第五十二条の二の十_第五十二条の四十四第三項の�
 /-- 第五十二条の四十四第三項（準用）: 外国銀行代理業務に係る行為に係る重要な事項の顧客への説明の措置を講じている
 （何が重要な事項かは判断を要する。）。 -/
 @[provision "52_2_10/1", applies "52_44/3",
-  term "外国銀行代理業務に係る行為に係る重要な事項"
-    en "important matters concerning acts of foreign bank agency services" status "open"]
+  term "重要な事項の顧客への説明" context "外国銀行代理銀行" en "explanation of important matters to customers" status "open"]
 def «第五十二条の二の十_第五十二条の四十四第三項の重要な事項の説明の措置»
     (m : «第五十二条の二の十_第五十二条の四十四第三項の措置») : Prop :=
   m.«第五十二条の二の十_重要な事項の顧客への説明の措置を講じている» = true
@@ -530,8 +524,7 @@ instance (m : «第五十二条の二の十_第五十二条の四十四第三項
 /-- 第五十二条の四十四第三項（準用）: 内閣府令で定めるところにより、外国銀行代理業務に係る行為に関して取得した顧客
 に関する情報の適正な取扱いの措置を講じている（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_44/3",
-  term "外国銀行代理業務に係る行為に関して取得した顧客に関する情報の適正な取扱いの措置"
-    en "measures for proper handling of customer information (foreign bank agency services)" status "delegated"]
+  term "取得した顧客に関する情報の適正な取扱い" context "外国銀行代理銀行" en "proper handling of customer information obtained" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置» (m : «第五十二条の二の十_第五十二条の四十四第三項の措置») : Prop :=
   m.«第五十二条の二の十_取得した顧客に関する情報の適正な取扱いの措置を講じている» = true
 
@@ -542,8 +535,7 @@ instance (m : «第五十二条の二の十_第五十二条の四十四第三項
 /-- 第五十二条の四十四第三項（準用）: 内閣府令で定めるところにより、その他の健全かつ適切な運営を確保するための措置を
 講じている（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_44/3",
-  term "外国銀行代理業務のその他の健全かつ適切な運営を確保するための措置"
-    en "other measures to ensure sound and appropriate operation (foreign bank agency services)" status "delegated"]
+  term "その他の健全かつ適切な運営を確保するための措置" context "外国銀行代理銀行" en "other measures to ensure sound and appropriate operation" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置» (m : «第五十二条の二の十_第五十二条の四十四第三項の措置») : Prop :=
   m.«第五十二条の二の十_その他の健全かつ適切な運営を確保するための措置を講じている» = true
 
@@ -556,8 +548,7 @@ instance (m : «第五十二条の二の十_第五十二条の四十四第三項
 適正な取扱いその他の健全かつ適切な運営を確保するための措置を講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "52_2_10/1", applies "52_44/3" reading "銀行代理業者" "外国銀行代理銀行"
     reading "銀行代理行為" "外国銀行代理業務に係る行為",
-  term "外国銀行代理銀行の健全かつ適切な運営を確保するための措置"
-    en "measures to ensure sound and appropriate operation by foreign bank agency bank"]
+  term "健全かつ適切な運営を確保するための措置を講じなければならない" context "外国銀行代理銀行" en "must take measures to ensure sound and appropriate operation"]
 def «第五十二条の二の十_第五十二条の四十四第三項の措置義務»
     (m : «第五十二条の二の十_第五十二条の四十四第三項の措置») : Option Deadline :=
   if «第五十二条の二の十_外国銀行代理銀行である» m.«第五十二条の二の十_措置に係る外国銀行代理業務» then
@@ -603,12 +594,15 @@ structure «第五十二条の二の十_外国銀行代理銀行の行為» wher
   内閣府令で定める行為に該当するか（委任事項）。 -/
   «第五十二条の二の十_内閣府令で定める禁止行為に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_45/1/3", term "資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介である" paraphrase "資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介" en "is agency or intermediation for concluding a contract for lending of funds or discounting of bills"] «銀行法».«第五十二条の二の十_外国銀行代理銀行の行為».«第五十二条の二の十_資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介である»
+attribute [provision "52_45/1/1", term "顧客に対し、虚偽のことを告げた" paraphrase "顧客に対し、虚偽のことを告げる行為" en "has told the customer something false"] «銀行法».«第五十二条の二の十_外国銀行代理銀行の行為».«第五十二条の二の十_顧客に対し虚偽のことを告げた»
+attribute [provision "52_45/1/2", term "不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げた" paraphrase "確実であると誤認させるおそれのあることを告げる行為" en "has provided a conclusive judgment on uncertain matters or said something likely to mislead the customer into believing it certain"] «銀行法».«第五十二条の二の十_外国銀行代理銀行の行為».«第五十二条の二の十_断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
+attribute [provision "52_45/1/3", term "取引を行うことを条件とした業務を営む者" paraphrase "の営む業務に係る取引を行うことを条件として" en "person conducting the business whose transactions were made a condition"] «銀行法».«第五十二条の二の十_外国銀行代理銀行の行為».«第五十二条の二の十_顧客に対し条件とした取引に係る業務を営む者の番号»
+attribute [provision "52_45/1/3", term "内閣府令で定める密接な関係を有する者" context "外国銀行代理銀行" en "person having a close relationship specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の二の十_外国銀行代理銀行の行為».«第五十二条の二の十_内閣府令で定める密接な関係を有する者の番号»
 
 /-- 第五十二条の四十五第三号（準用）: 当該外国銀行代理銀行と内閣府令で定める密接な関係を有する者（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_45/1/3",
-  term "外国銀行代理銀行と内閣府令で定める密接な関係を有する者"
-    en "person in a close relationship with a foreign bank agency bank specified by Cabinet Office Ordinance"
-    status "delegated"]
+  term "内閣府令で定める密接な関係を有する者" context "外国銀行代理銀行" en "person having a close relationship specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_内閣府令で定める密接な関係を有する者» (x : «第五十二条の二の十_外国銀行代理銀行の行為»)
     (n : Nat) : Prop :=
   n ∈ x.«第五十二条の二の十_内閣府令で定める密接な関係を有する者の番号»
@@ -653,9 +647,7 @@ instance (x : «第五十二条の二の十_外国銀行代理銀行の行為»)
 /-- 第五十二条の四十五第三号括弧書（準用）: 顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの
 （委任事項）。 -/
 @[provision "52_2_10/1", applies "52_45/1/3",
-  term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの（外国銀行代理銀行の抱合せ）"
-    en "cases specified by Cabinet Office Ordinance as posing no risk to customer protection (tying by foreign bank agency bank)"
-    status "delegated"]
+  term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" context "外国銀行代理銀行" en "acts specified by Cabinet Office Ordinance as posing no risk to customer protection" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十五第三号の除外» (x : «第五十二条の二の十_外国銀行代理銀行の行為») : Prop :=
   x.«第五十二条の二の十_顧客の保護に欠けるおそれがないものとして内閣府令で定めるものに該当する» = true
 
@@ -698,7 +690,7 @@ instance (x : «第五十二条の二の十_外国銀行代理銀行の行為»)
 ならない。当該行為がこれに違反する。 -/
 @[provision "52_2_10/1", applies "52_45/1" reading "銀行代理業者" "外国銀行代理銀行"
     reading "銀行代理業" "外国銀行代理業務",
-  term "外国銀行代理業務に係る禁止行為" en "prohibited acts in foreign bank agency services"]
+  term "外国銀行代理業務に係る禁止行為" paraphrase "外国銀行代理業務に関し、次に掲げる行為" en "prohibited acts in foreign bank agency services"]
 def «第五十二条の二の十_第五十二条の四十五の禁止行為に該当する» (x : «第五十二条の二の十_外国銀行代理銀行の行為») :
     Prop :=
   «第五十二条の二の十_外国銀行代理銀行である» x.«第五十二条の二の十_禁止行為に係る外国銀行代理業務» ∧
@@ -736,9 +728,7 @@ def «第五十二条の二の十_第五十二条の四十九の帳簿書類の�
 
 /-- 第五十二条の四十九（準用）: 内閣府令で定めるところによる帳簿書類の作成及び保存（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_49/1",
-  term "内閣府令で定めるところによる帳簿書類の作成及び保存（外国銀行代理銀行）"
-    en "preparation and preservation of books as specified by Cabinet Office Order (foreign bank agency bank)"
-    status "delegated"]
+  term "内閣府令で定めるところによる帳簿書類の作成及び保存" context "外国銀行代理銀行" paraphrase "内閣府令で定めるところにより、銀行代理業に関する帳簿書類を作成し、これを保存" en "preparation and preservation of books as specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二の十_内閣府令で定めるところにより帳簿書類を作成し保存» (x : «第五十二条の二の十_帳簿書類の事実») :
     Prop :=
   x.«第五十二条の二の十_内閣府令で定めるところにより帳簿書類を作成し保存している» = true
@@ -771,18 +761,17 @@ structure «第五十二条の二の十_報告書の事実» where
   /-- 報告書を作成し内閣総理大臣に提出した日（提出していなければ none）。 -/
   «第五十二条の二の十_報告書を内閣総理大臣に提出した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_50/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission to the Prime Minister"] «銀行法».«第五十二条の二の十_報告書の事実».«第五十二条の二の十_報告書を内閣総理大臣に提出した日»
 
 /-- 第五十二条の五十第一項（準用）: 報告書の提出期日（内閣府令で定める）。 -/
 @[provision "52_2_10/1", applies "52_50/1",
-  term "外国銀行代理業務に関する報告書の提出期日"
-    en "submission due date of the report on foreign bank agency services" status "delegated"]
+  term "報告書の提出期日" context "外国銀行代理銀行" paraphrase "報告書を作成し、内閣総理大臣に提出しなければならない" en "due date for submitting the report on foreign bank agency services" status "delegated"]
 def «第五十二条の二の十_報告書の提出期日» (x : «第五十二条の二の十_報告書の事実») : Date :=
   x.«第五十二条の二の十_報告書の内閣府令で定める提出期日»
 
 /-- 第五十二条の五十第一項（準用）: 報告書が内閣府令で定めるところにより作成されている（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_50/1",
-  term "外国銀行代理業務に関する報告書の作成方法"
-    en "manner of preparing the report on foreign bank agency services" status "delegated"]
+  term "外国銀行代理業務に関する報告書の作成方法" paraphrase "内閣府令で定めるところにより、銀行代理業に関する報告書を作成し" en "manner of preparing the report on foreign bank agency services" status "delegated"]
 def «第五十二条の二の十_報告書が内閣府令で定めるところにより作成» (x : «第五十二条の二の十_報告書の事実») : Prop :=
   x.«第五十二条の二の十_報告書が内閣府令で定めるところにより作成されている» = true
 

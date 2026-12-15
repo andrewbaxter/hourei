@@ -66,8 +66,7 @@ instance (x : «第十四条の十一の十の銀行が定めた日の公表») 
 定め、次に掲げる事項を当該電子決済等取扱業者の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表して
 いる場合とする。 -/
 @[provision "34_63_35/1",
-  term "期限日を一年を経過する日前の日とすることができる内閣府令で定める場合（電子決済等取扱業者）"
-    en "case in which the expiry date may precede the one-year date (electronic payment handling service provider)"]
+  term "内閣府令で定める場合" context "第三十四条の六十三の三十五第一項" en "case in which the expiry date may precede the one-year date (electronic payment handling service provider)"]
 def «第三十四条の六十三の三十五第一項の場合» (w : «関係者») (x : «第十四条の十一の十の銀行が定めた日の公表») :
     Prop :=
   «電子決済等取扱業者» w x.«第十四条の十一の十_日を定めた者» ∧
@@ -85,8 +84,7 @@ instance (w : «関係者») (x : «第十四条の十一の十の銀行が定�
 より定めた日であつて承諾日 a（同条第二項第一号に規定する承諾日）から起算して一年以内の日のうち最も遅い日とする
 （第十四条の十一の十第二項の定義による。）。該当する日がなければ none。 -/
 @[provision "34_63_35/2",
-  term "期限日として内閣府令で定める日（電子決済等取扱業者）"
-    en "expiry date specified by Cabinet Office Ordinance (electronic payment handling service provider)"]
+  term "内閣府令で定める日" context "第三十四条の六十三の三十五第二項" en "expiry date specified by Cabinet Office Ordinance (electronic payment handling service provider)"]
 def «第三十四条の六十三の三十五第二項の日» (x : «第十四条の十一の十の銀行が定めた日の公表») (a : Date) :
     Option Date :=
   «第十四条の十一の十第二項の日» x a

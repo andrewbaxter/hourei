@@ -54,6 +54,9 @@ structure «第三十四条の七十六の提示された和解案» where
   /-- 手続実施記録に記載された当該和解案の提示の年月日。記載がなければ none。 -/
   «第三十四条の七十六_記載された和解案の提示の年月日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_76/2/2", term "特別調停案を提示した日" paraphrase "当該特別調停案の内容及びその提示の年月日" en "date on which the special conciliation proposal was presented"] «銀行法施行規則».«第三十四条の七十六の提示された和解案».«第三十四条の七十六_和解案を提示した日»
+attribute [provision "34_76/2/2", term "手続実施記録に特別調停案の内容が記載されている" paraphrase "当該特別調停案の内容" en "has the content of the special conciliation proposal stated in the procedure record"] «銀行法施行規則».«第三十四条の七十六の提示された和解案».«第三十四条の七十六_和解案の内容が記載されている»
+attribute [provision "34_76/2/2", term "手続実施記録に記載された特別調停案の提示の年月日" paraphrase "その提示の年月日" en "date of presentation of the special conciliation proposal as stated in the procedure record"] «銀行法施行規則».«第三十四条の七十六の提示された和解案».«第三十四条の七十六_記載された和解案の提示の年月日»
 
 /-- 第三十四条の七十六: 指定紛争解決機関が実施した一の紛争解決手続の手続実施記録に関する事実。 -/
 @[provision "34_76/1"]
@@ -73,6 +76,11 @@ structure «第三十四条の七十六の手続実施記録の事実» where
   /-- 第二項第三号: 手続実施記録に和解の内容が記載されているか。 -/
   «第三十四条の七十六_和解の内容が記載されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_76/1", term "紛争解決手続が終了した日" en "date on which the dispute resolution procedure ended"] «銀行法施行規則».«第三十四条の七十六の手続実施記録の事実».«第三十四条の七十六_紛争解決手続が終了した日»
+attribute [provision "34_76/1", term "手続実施記録を保存した最後の日" paraphrase "少なくとも十年間保存しなければならない" en "last day on which the procedure record was retained"] «銀行法施行規則».«第三十四条の七十六の手続実施記録の事実».«第三十四条の七十六_手続実施記録を保存した最後の日»
+attribute [provision "34_76/2/1", term "手続実施記録に紛争解決手続の申立ての内容が記載されている" paraphrase "紛争解決手続の申立ての内容" en "has the content of the application for the dispute resolution procedure stated in the procedure record"] «銀行法施行規則».«第三十四条の七十六の手続実施記録の事実».«第三十四条の七十六_申立ての内容が記載されている»
+attribute [provision "34_76/2/3", term "紛争解決手続の結果" en "result of the dispute resolution procedure"] «銀行法施行規則».«第三十四条の七十六の手続実施記録の事実».«第三十四条の七十六_紛争解決手続の結果»
+attribute [provision "34_76/2/3", term "手続実施記録に和解の内容が記載されている" paraphrase "当該和解の内容" en "has the content of the settlement stated in the procedure record"] «銀行法施行規則».«第三十四条の七十六の手続実施記録の事実».«第三十四条の七十六_和解の内容が記載されている»
 
 /-! ## 第一項 保存期間 -/
 
@@ -87,7 +95,7 @@ instance (x : «第三十四条の七十六の手続実施記録の事実») :
   unfold «第三十四条の七十六_申立先が指定紛争解決機関である»; infer_instance
 
 /-- 第一項: 保存の期間（終了した日から少なくとも十年間）。 -/
-@[provision "34_76/1", term "手続実施記録の保存期間" en "retention period of the procedure record"]
+@[provision "34_76/1", term "手続実施記録の保存期間" paraphrase "終了した日から少なくとも十年間" en "retention period of the procedure record"]
 def «第三十四条の七十六_手続実施記録の保存期間» : Period := .years 10
 
 /-- 第一項: 紛争解決手続が終了した日から十年間の末日（初日不算入）。終了していなければ none。 -/
@@ -99,7 +107,7 @@ def «第三十四条の七十六_保存期間の末日» (x : «第三十四条
 /-- 第一項: 指定紛争解決機関は、手続実施記録を、その実施した紛争解決手続が終了した日から少なくとも十年間
 保存しなければならない。指定紛争解決機関が紛争解決手続を実施し（法第五十二条の七十三第九項の作成保存義務が
 生じ）、その手続が終了したときに生ずる。期限の定めのない保存の義務。 -/
-@[provision "34_76/1", term "手続実施記録の保存" en "retention of the procedure record"]
+@[provision "34_76/1", term "手続実施記録の保存" paraphrase "少なくとも十年間保存しなければならない" en "retention of the procedure record"]
 def «第三十四条の七十六第一項の保存義務» (x : «第三十四条の七十六の手続実施記録の事実») : Option Deadline :=
   if «第三十四条の七十六_申立先が指定紛争解決機関である» x ∧
       («手続実施記録の作成保存義務» x.«第三十四条の七十六の紛争解決手続の申立て»).isSome ∧
@@ -133,7 +141,7 @@ instance (x : «第三十四条の七十六の手続実施記録の事実») :
 
 /-- 第二項第二号: 提示された和解案 p が、この記録に係る申立てにおいて特別調停案（法第五十二条の六十七
 第六項）である。 -/
-@[provision "34_76/2/2", term "特別調停案（第三十四条の七十六）"
+@[provision "34_76/2/2", term "特別調停案" context "第三十四条の七十六"
     en "special conciliation proposal (Article 34-76)"]
 def «第三十四条の七十六_特別調停案である» (x : «第三十四条の七十六の手続実施記録の事実»)
     (p : «第三十四条の七十六の提示された和解案») : Prop :=

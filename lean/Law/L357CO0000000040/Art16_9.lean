@@ -36,6 +36,7 @@ structure «第十六条の九の違反した法律» where
   /-- 罰金の刑に係る違反した法律の別。 -/
   «第十六条の九_罰金の刑に係る違反した法律の別» : «第十六条の九の法律の別»
   deriving Repr, DecidableEq
+attribute [provision "16_9/1", term "違反した法律" paraphrase "政令で定める法律" en "Act violated"] «銀行法施行令».«第十六条の九の違反した法律».«第十六条の九_罰金の刑に係る違反した法律の別»
 
 /-- 第一号: 中小企業等協同組合法。 -/
 @[provision "16_9/1/1"]
@@ -55,8 +56,7 @@ instance (x : «第十六条の九の違反した法律») : Decidable («第十
 
 /-- 第一項: 法第五十二条の六十一の五第一項第一号ホに規定する政令で定める法律は、次のとおりとする（第一号又は
 第二号に掲げる法律である。）。 -/
-@[provision "16_9/1", term "電子決済等代行業者の登録の基準となる政令で定める法律"
-    en "Acts specified by Cabinet Order for the registration of electronic payment agency service providers", defines «銀行法».«第五十二条の六十一の五_その他政令で定める法律»]
+@[provision "16_9/1", term "政令で定める法律" context "法第五十二条の六十一の五第一項第一号ホ" en "Acts specified by Cabinet Order for the registration of electronic payment agency service providers", defines «銀行法».«第五十二条の六十一の五_その他政令で定める法律»]
 def «第十六条の九第一項_政令で定める法律» (x : «第十六条の九の違反した法律») : Prop :=
   «第十六条の九第一項第一号» x ∨ «第十六条の九第一項第二号» x
 

@@ -109,8 +109,7 @@ def «公示すべき処分の一覧» («基準日» : Date) (x : «公示の�
 /-- 第一項（第二十四条の準用）: 経済産業大臣は、…ときは、経済産業省令で定めるところにより、その旨を公示しなければ
 ならない（期限の定めはない。）。処分 p についての公示の義務。 -/
 @[provision "35_3_35/1", applies "24/1",
-  term "処分の公示（個別信用購入あつせん業者）"
-    en "public notice of dispositions (individual credit purchase intermediary)"]
+  term "その旨を公示しなければならない" context "個別信用購入あつせん業者" en "public notice of dispositions (individual credit purchase intermediary)"]
 def «第二十四条の準用_公示の義務» («基準日» : Date) (x : «公示の事実») (p : «公示すべき処分») :
     Option Deadline :=
   if p ∈ «公示すべき処分の一覧» «基準日» x then some .continuing else none
@@ -144,6 +143,8 @@ structure «行為» where
   /-- その契約に基づく取引を結了する目的の範囲内の行為であるか（判断を要する事項）。 -/
   «取引を結了する目的の範囲内である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_35/1", term "個別信用購入あつせんに係る契約" en "contract relating to individual credit purchase intermediation"] «割賦販売法».«第三十五条の三の三十五».«行為».«契約»
+attribute [provision "28/1", term "取引を結了する目的の範囲内である" paraphrase "取引を結了する目的の範囲内" en "is within the scope of the purpose of completing the transactions"] «割賦販売法».«第三十五条の三の三十五».«行為».«取引を結了する目的の範囲内である»
 
 /-- 第一項（第二十八条の読替え）: 当該登録個別信用購入あつせん業者が締結した、個別信用購入あつせん関係販売業者又は
 個別信用購入あつせん関係役務提供事業者を相手方とする個別信用購入あつせんに係る契約及び個別信用購入あつせん関係
@@ -174,8 +175,7 @@ instance (x : «第三十五条の三の三十三».«事実») (k : «結了す
     reading "第二十三条第一項若しくは第二項" "第三十五条の三の三十二第一項若しくは第二項"
     reading "第二十五条の規定により許可が効力を失つたとき" "第三十五条の三の三十三第一項第一号若しくは第三号の規定により登録を消除されたとき"
     reading "前払式割賦販売の契約" "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者を相手方とする個別信用購入あつせんに係る契約及び個別信用購入あつせん関係受領契約",
-  term "取引の結了のための登録個別信用購入あつせん業者のみなし"
-    en "deemed registered individual credit purchase intermediary for completing transactions"]
+  term "なお登録個別信用購入あつせん業者とみなす" paraphrase "なお許可割賦販売業者とみなす" en "deemed registered individual credit purchase intermediary for completing transactions"]
 def «第二十八条の準用_登録個別信用購入あつせん業者とみなす»
     («基準日» : Date) (x : «第三十五条の三の三十三».«事実») (a : «行為») : Prop :=
   «第三十五条の三の三十四».«登録を取り消され又は登録を消除された» «基準日» x ∧

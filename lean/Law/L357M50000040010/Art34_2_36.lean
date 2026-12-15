@@ -39,14 +39,15 @@ structure «第三十四条の二の三十六_分別管理の事実» where
   あるかが直ちに判別できる状態で管理しているか。 -/
   «第三十四条の二の三十六_いずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_36/1", term "自己の固有財産であるかが直ちに判別できる状態で管理している" paraphrase "自己の固有財産であるか、又はいずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理しなければならない" en "manages the property so that it is immediately distinguishable whether it is its own property"] «銀行法施行規則».«第三十四条の二の三十六_分別管理の事実».«第三十四条の二の三十六_固有財産であるかが直ちに判別できる状態で管理している»
+attribute [provision "34_2_36/1", term "いずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理している" paraphrase "いずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理しなければならない" en "manages the property so that it is immediately distinguishable which affiliated foreign bank it relates to"] «銀行法施行規則».«第三十四条の二の三十六_分別管理の事実».«第三十四条の二の三十六_いずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理している»
 
 /-! ## 第三十四条の二の三十六 -/
 
 /-- 法第五十二条の二の十において準用する法第五十二条の四十三の内閣府令で定めるところによる分別管理: 管理場所を
 区別することその他の方法により、外国銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産で
 あるか、又はいずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理している。 -/
-@[provision "34_2_36/1", term "分別管理（外国銀行代理銀行）"
-    en "segregated management (foreign bank agency bank)", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより分別して管理»]
+@[provision "34_2_36/1", term "直ちに判別できる状態で管理している" paraphrase "直ちに判別できる状態で管理しなければならない" en "manages it in a state where it can be immediately distinguished", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより分別して管理»]
 def «第三十四条の二の三十六_直ちに判別できる状態で管理している»
     (x : «第三十四条の二の三十六_分別管理の事実») : Prop :=
   x.«第三十四条の二の三十六_固有財産であるかが直ちに判別できる状態で管理している» = true ∧
@@ -62,8 +63,7 @@ instance (x : «第三十四条の二の三十六_分別管理の事実») :
 行為に関して顧客から交付を受けた金銭その他の財産を、自己の固有財産であるか、又はいずれの所属外国銀行に係るもので
 あるかが直ちに判別できる状態で管理しなければならない（期限の定めのない継続的な義務）。義務が生ずる場面は法第五十二
 条の二の十の義務による。 -/
-@[provision "34_2_36/1", term "外国銀行代理銀行の分別管理義務（施行規則）"
-    en "duty of segregated management of foreign bank agency bank (Ordinance)"]
+@[provision "34_2_36/1", term "直ちに判別できる状態で管理しなければならない" en "duty of segregated management"]
 def «第三十四条の二の三十六_分別管理義務» (x : «第三十四条の二の三十六_分別管理の事実») :
     Option Deadline :=
   if «銀行法».«第五十二条の二の五_外国銀行代理銀行»

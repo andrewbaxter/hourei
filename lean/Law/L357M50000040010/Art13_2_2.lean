@@ -44,6 +44,7 @@ structure «第十三条の二の二_取引の事実» where
   /-- 取引が暗号等資産又は暗号等資産関連金融指標に係るものであるかの事実。 -/
   «第十三条の二の二_暗号等資産等の事実» : «第十三条の二の二_暗号等資産等の事実»
   deriving Repr, DecidableEq
+attribute [provision "13_2_2/1", term "取引の区分" paraphrase "次に掲げる取引以外の取引" en "category of the transaction"] «銀行法施行規則».«第十三条の二の二_取引の事実».«第十三条の二の二_取引の区分»
 
 /-! ## 第一号 -/
 
@@ -93,8 +94,7 @@ instance (x : «第十三条の二の二_取引の事実») : Decidable («第�
 
 /-- 柱書: 法第十条第二項第十二号及び第十三号に規定する内閣府令で定めるものは、金融商品取引法第二条第二十項に
 規定するデリバティブ取引のうち、次に掲げる取引（第一号・第二号）以外の取引とする。 -/
-@[provision "13_2_2/1", term "法第十条第二項第十二号及び第十三号に規定する内閣府令で定めるデリバティブ取引"
-    en "derivative transactions specified by Cabinet Office Order under Article 10(2)(xii) and (xiii) of the Act", defines «銀行法».«第十二号の内閣府令で定めるもの», «銀行法».«第十三号の内閣府令で定めるもの»]
+@[provision "13_2_2/1", term "法第十条第二項第十二号及び第十三号に規定する内閣府令で定めるもの" en "derivative transactions specified by Cabinet Office Order under Article 10(2)(xii) and (xiii) of the Act", defines «銀行法».«第十二号の内閣府令で定めるもの», «銀行法».«第十三号の内閣府令で定めるもの»]
 def «第十三条の二の二の内閣府令で定めるデリバティブ取引» (x : «第十三条の二の二_取引の事実») : Prop :=
   «デリバティブ取引» x.«第十三条の二の二_取引の区分» ∧
   ¬ «第十三条の二の二第一号の取引» x ∧ ¬ «第十三条の二の二第二号の取引» x

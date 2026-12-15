@@ -33,6 +33,9 @@ structure «営業時間変更の掲示事項» where
   /-- 第三号: 当該営業所の最寄りの営業所の名称、所在地及び電話番号その他の連絡先を掲げたか。 -/
   «最寄りの営業所の名称所在地及び連絡先を掲げた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16/4/1", term "変更後の営業時間を掲示した" paraphrase "変更後の営業時間" en "has posted the changed business hours"] «銀行法施行規則».«営業時間変更の掲示事項».«変更後の営業時間を掲げた»
+attribute [provision "16/4/2", term "変更後の営業時間の実施期間を掲示した" paraphrase "前号の営業時間の実施期間" en "has posted the implementation period of the changed business hours"] «銀行法施行規則».«営業時間変更の掲示事項».«変更後の営業時間の実施期間を掲げた»
+attribute [provision "16/4/3", term "最寄りの営業所の名称、所在地及び電話番号その他の連絡先を掲示した" paraphrase "当該営業所の最寄りの営業所の名称、所在地及び電話番号その他の連絡先" en "has posted the name, location and telephone number or other contact details of the nearest business office"] «銀行法施行規則».«営業時間変更の掲示事項».«最寄りの営業所の名称所在地及び連絡先を掲げた»
 
 /-- 銀行の一の営業所の営業時間に関する事実。 -/
 @[provision "16/1"]
@@ -61,6 +64,10 @@ structure «営業時間を定める営業所» where
   /-- 第五項: 当該営業所の営業時間が当該営業所の所在地の法令により認められる時間であるか。 -/
   «営業時間が所在地の法令により認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16/5", term "外国に所在する" en "is located in a foreign country"] «銀行法施行規則».«営業時間を定める営業所».«営業所が外国に所在する»
+attribute [provision "16/1", term "営業を開始する時刻" paraphrase "午前九時から" en "time of opening for business"] «銀行法施行規則».«営業時間を定める営業所».«営業所が営業を開始する時刻»
+attribute [provision "16/1", term "営業を終了する時刻" paraphrase "午後三時まで" en "time of closing for business"] «銀行法施行規則».«営業時間を定める営業所».«営業所が営業を終了する時刻»
+attribute [provision "16/4/2", term "実施期間を設定する" en "sets an implementation period"] «銀行法施行規則».«営業時間を定める営業所».«変更後の営業時間の実施期間を設定する»
 
 /-! ## 第一項 -/
 

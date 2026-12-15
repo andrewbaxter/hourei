@@ -50,6 +50,8 @@ structure «第十四条の十一の四_付随する取引» where
   /-- 当該取引が通貨の売買に係るものであるか。 -/
   «第十四条の十一の四_通貨の売買に係る» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_4/1/3", term "金融商品取引法第二条第二十二項第三号（ロを除く。）に掲げる取引に該当する" paraphrase "金融商品取引法第二条第二十二項第三号（ロを除く。）に掲げる取引" en "is a transaction listed in Article 2(22)(iii) (excluding (b)) of the Financial Instruments and Exchange Act"] «銀行法施行規則».«第十四条の十一の四_付随する取引».«第十四条の十一の四_金融商品取引法第二条第二十二項第三号ロを除く取引に該当する»
+attribute [provision "14_11_4/1/3", term "通貨の売買に係る" en "relates to the purchase and sale of currency"] «銀行法施行規則».«第十四条の十一の四_付随する取引».«第十四条の十一の四_通貨の売買に係る»
 
 /-- 特定預金等であるかの判断に必要な、受け入れる金銭（預金等）に関する事実。 -/
 @[provision "14_11_4/1"]
@@ -63,6 +65,8 @@ structure «第十四条の十一の四_預金等の事実» where
   /-- 第三号: その受入れを内容とする取引に付随する取引。 -/
   «第十四条の十一の四_付随する取引» : List «第十四条の十一の四_付随する取引»
   deriving Repr, DecidableEq
+attribute [provision "14_11_4/1/1", term "預入期間の中途で解約をした場合の取扱い" paraphrase "預入期間の中途で解約をした場合" en "treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第十四条の十一の四_預金等の事実».«第十四条の十一の四_中途解約の取扱い»
+attribute [provision "14_11_4/1/2", term "外国通貨で表示される" en "is denominated in a foreign currency"] «銀行法施行規則».«第十四条の十一の四_預金等の事実».«第十四条の十一の四_外国通貨で表示される»
 
 /-! ## 各号 -/
 

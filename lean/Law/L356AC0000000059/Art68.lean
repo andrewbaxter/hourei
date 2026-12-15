@@ -73,6 +73,10 @@ structure «第六十八条_参加の申立ての事実» where
   /-- 申立て後の状況（裁判所の裁判、参加の取下げ）。 -/
   «第六十八条_参加の状況» : «第六十八条_参加の状況»
   deriving Repr, DecidableEq
+attribute [provision "68/4", term "参加の申立てをした日" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "date on which the application for participation was filed"] «銀行法».«第六十八条_参加の申立ての事実».«第六十八条_参加の申立てをした日»
+attribute [provision "68/4", term "参加の申立てが法令上の方式に違反する" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "the application for participation violates the formalities prescribed by law"] «銀行法».«第六十八条_参加の申立ての事実».«第六十八条_参加の申立てが法令上の方式に違反する»
+attribute [provision "68/4", term "没収すべき財産が申立人に帰属しないことが明らかである" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "it is clear that the property to be forfeited does not belong to the applicant"] «銀行法».«第六十八条_参加の申立ての事実».«第六十八条_没収すべき財産が申立人に帰属しないことが明らかである»
+attribute [provision "68/4", term "参加の状況" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "status of the participation"] «銀行法».«第六十八条_参加の申立ての事実».«第六十八条_参加の状況»
 
 /-- 第一項・第二項・第四項: 没収すべき財産が帰属し、又はその上の権利を有する一の第三者についての、被告事件の手続への参加
 に関する事実（応急措置法第二条・第三条の準用）。 -/
@@ -91,6 +95,10 @@ structure «第六十八条_第三者の参加手続の事実» where
   /-- 第三者の参加の申立て。申立てをしていなければ none。 -/
   «第六十八条_参加の申立て» : Option «第六十八条_参加の申立ての事実»
   deriving Repr, DecidableEq
+attribute [provision "68/4", term "第三者に告知をすることができない" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "notice cannot be given to the third party"] «銀行法».«第六十八条_第三者の参加手続の事実».«第六十八条_第三者に告知をすることができない»
+attribute [provision "68/4", term "告知又は公告をした日" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "date on which the notice or public notice was given"] «銀行法».«第六十八条_第三者の参加手続の事実».«第六十八条_告知又は公告をした日»
+attribute [provision "68/4", term "告知又は公告をすみやかにした" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "the notice or public notice was given promptly"] «銀行法».«第六十八条_第三者の参加手続の事実».«第六十八条_告知又は公告をすみやかにした»
+attribute [provision "68/4", term "告知又は公告を証明する書面を裁判所に提出した" paraphrase "刑事事件における第三者所有物の没収手続に関する応急措置法（昭和三十八年法律第百三十八号）の規定を準用する" en "a document proving the notice or public notice has been submitted to the court"] «銀行法».«第六十八条_第三者の参加手続の事実».«第六十八条_告知又は公告を証明する書面を裁判所に提出した»
 
 /-- 第一項: 財産が帰属する者、又は財産の上の権利を有する者の別（被告人か、被告人以外の者（第三者）か）。 -/
 @[provision "68/1"]
@@ -116,6 +124,9 @@ structure «第六十八条_権利を有する者に関する事実» where
   /-- 第三項（同条第五項の準用）: その権利について、存続させるべき場合に該当する旨の裁判があつたか。 -/
   «第六十八条_存続させるべき場合に該当する旨の裁判があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "68/2", term "権利を有する者" paraphrase "地上権、抵当権その他の第三者の権利" en "holder of the right"] «銀行法».«第六十八条_権利を有する者に関する事実».«第六十八条_権利を有する者»
+attribute [provision "68/3", term "権利を存続させる旨を宣告した" paraphrase "金融商品取引法第二百九条の四第三項から第五項まで（第三者の財産の没収手続等）" en "the court has declared that the right continues to exist"] «銀行法».«第六十八条_権利を有する者に関する事実».«第六十八条_権利を存続させる旨を宣告した»
+attribute [provision "68/3", term "存続させるべき場合に該当する旨の裁判があつた" paraphrase "金融商品取引法第二百九条の四第三項から第五項まで（第三者の財産の没収手続等）" en "a judicial decision has been made that the right is to continue to exist"] «銀行法».«第六十八条_権利を有する者に関する事実».«第六十八条_存続させるべき場合に該当する旨の裁判があつた»
 
 /-- 第六十八条の判断に必要な、第六十三条の二の三第一項の規定により没収すべき（没収しようとする）一の財産に関する事実。 -/
 @[provision "68/1"]
@@ -137,6 +148,11 @@ structure «第六十八条の没収の事実» where
   /-- 没収の裁判が確定した日。確定していなければ none。 -/
   «第六十八条_没収の裁判が確定した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "68/1", term "没収すべき財産の種別" paraphrase "不動産及び動産以外の財産" en "type of property to be forfeited"] «銀行法».«第六十八条の没収の事実».«第六十八条_没収すべき財産の種別»
+attribute [provision "68/1", term "財産が帰属する者" paraphrase "被告人以外の者（以下この条において「第三者」という。）に帰属する" en "person to whom the property belongs"] «銀行法».«第六十八条の没収の事実».«第六十八条_財産が帰属する者»
+attribute [provision "68/1", term "第一審の裁判があつた日" paraphrase "被告事件の手続" en "date of the judgment of first instance"] «銀行法».«第六十八条の没収の事実».«第六十八条_第一審の裁判があつた日»
+attribute [provision "68/1", term "没収の言渡しの日" paraphrase "没収の裁判" en "date of the forfeiture judgment"] «銀行法».«第六十八条の没収の事実».«第六十八条_没収の言渡しの日»
+attribute [provision "68/1", term "没収の裁判が確定した日" paraphrase "没収の裁判" en "date on which the forfeiture judgment became final"] «銀行法».«第六十八条の没収の事実».«第六十八条_没収の裁判が確定した日»
 
 /-! ## 第一項 -/
 
@@ -189,8 +205,7 @@ instance (a : «第六十八条_帰属する者») : Decidable («第六十八�
 
 /-- 第一項: 第六十三条の二の三第一項の規定により没収すべき財産である債権等が第三者に帰属する場合において、当該第三者が
 被告事件の手続への参加を許されていないときは、没収の裁判をすることができない。 -/
-@[provision "68/1", term "第三者に帰属する債権等の没収の裁判の制限"
-    en "restriction on forfeiture of claims belonging to a third party"]
+@[provision "68/1", term "第三者に帰属する債権等の没収の裁判の制限" paraphrase "当該第三者が被告事件の手続への参加を許されていないときは、没収の裁判をすることができない" en "restriction on forfeiture of claims belonging to a third party"]
 def «第六十八条第一項_没収の裁判をすることができない» (x : «第六十八条の没収の事実») : Prop :=
   «第六十八条第一項_没収すべき債権等» x ∧
     «第六十八条_参加を許されていない第三者である» x.«第六十八条_財産が帰属する者»
@@ -203,8 +218,7 @@ instance (x : «第六十八条の没収の事実») : Decidable («第六十八
 /-- 第二項: 第六十三条の二の三第一項の規定により、地上権、抵当権その他の第三者の権利がその上に存在する財産を没収しよう
 とする場合において、当該第三者が被告事件の手続への参加を許されていないときも、前項と同様とする（没収の裁判をすることが
 できない。）。 -/
-@[provision "68/2", term "第三者の権利が存在する財産の没収の裁判の制限"
-    en "restriction on forfeiture of property encumbered by a third party's right"]
+@[provision "68/2", term "第三者の権利が存在する財産の没収の裁判の制限" paraphrase "当該第三者が被告事件の手続への参加を許されていないときも、前項と同様とする" en "restriction on forfeiture of property encumbered by a third party's right"]
 def «第六十八条第二項_没収の裁判をすることができない» (x : «第六十八条の没収の事実») : Prop :=
   «第六十三条の二の三第一項_没収する» x.«第六十八条_没収すべき財産上の利益» ∧
     ∃ h ∈ x.«第六十八条_権利を有する者に関する事実»,

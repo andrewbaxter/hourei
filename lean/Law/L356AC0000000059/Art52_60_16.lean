@@ -52,6 +52,9 @@ structure «電子決済等取扱業者の行為» where
   内閣府令で定める行為に該当するか（委任事項）。 -/
   «電子決済等取扱業に係る内閣府令で定める禁止行為に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_16/1", term "電子決済等関連預金媒介業務に関してされた" paraphrase "電子決済等関連預金媒介業務に関しては" en "was done in connection with electronic payment-related deposit intermediary services"] «銀行法».«電子決済等取扱業者の行為».«行為が預金の受入れを内容とする契約の締結の媒介に関してされた»
+attribute [provision "52_60_16/1/1", term "顧客に対し、虚偽のことを告げる" en "tells the customer something false"] «銀行法».«電子決済等取扱業者の行為».«電子決済等取扱業者が顧客に対し虚偽のことを告げた»
+attribute [provision "52_60_16/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる" en "provides the customer with a conclusive judgment on an uncertain matter or tells the customer something likely to make them believe it is certain"] «銀行法».«電子決済等取扱業者の行為».«電子決済等取扱業者が顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
 
 /-- 柱書: 行為をした者が電子決済等取扱業者である（第二条第十八項）。 -/
 @[provision "52_60_16/1"]
@@ -134,8 +137,7 @@ instance (x : «電子決済等取扱業者の行為») :
 
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等
 関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
-@[provision "52_60_16/1", term "電子決済等取扱業に係る禁止行為"
-    en "prohibited acts in electronic payment handling services"]
+@[provision "52_60_16/1", term "電子決済等取扱業に係る禁止行為" paraphrase "次に掲げる行為" en "prohibited acts in electronic payment handling services"]
 def «第五十二条の六十の十六の禁止行為に該当する» (w : «関係者») (x : «電子決済等取扱業者の行為») : Prop :=
   «行為をした者が電子決済等取扱業者である» w x ∧ «電子決済等取扱業に関する行為» w x ∧
   («第五十二条の六十の十六第一号_虚偽のことを告げる行為» x ∨

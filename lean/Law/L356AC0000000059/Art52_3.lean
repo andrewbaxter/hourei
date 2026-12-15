@@ -82,6 +82,8 @@ structure «提出されていない提出書類» where
   /-- 当該提出書類を提出する日。 -/
   «提出されていない提出書類を提出する日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_3/3", term "提出書類の種類" paraphrase "提出されていない当該提出書類" en "type of the unsubmitted document"] «銀行法».«提出されていない提出書類».«提出されていない提出書類の種類»
+attribute [provision "52_3/3", term "提出書類を提出する日" paraphrase "を提出する日の前日まで" en "date on which the document is to be submitted"] «銀行法».«提出されていない提出書類».«提出されていない提出書類を提出する日»
 
 /-- 第一項・第二項: 提出した変更報告書。 -/
 @[provision "52_3/1"]
@@ -93,6 +95,8 @@ structure «提出した変更報告書» where
   /-- 第二項: 譲渡の相手方及び対価に関する事項（内閣府令で定めるところによる。）の記載があるか。 -/
   «譲渡の相手方及び対価に関する事項の記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_3/1", term "変更報告書を提出した日" paraphrase "変更報告書」という。）を内閣総理大臣に提出しなければならない" en "date of submission of the change report"] «銀行法».«提出した変更報告書».«変更報告書を提出した日»
+attribute [provision "52_3/2", term "譲渡の相手方及び対価に関する事項を記載した" paraphrase "譲渡の相手方及び対価に関する事項についても当該変更報告書に記載しなければならない" en "states matters concerning the transferee and the consideration"] «銀行法».«提出した変更報告書».«譲渡の相手方及び対価に関する事項の記載がある»
 
 /-- 第一項〜第三項: 銀行議決権大量保有者となつた日の後に生じた変更に関する事実。 -/
 @[provision "52_3/1"]
@@ -126,6 +130,11 @@ structure «変更報告書に係る変更の事実» where
   /-- 提出した変更報告書。提出していなければ none。 -/
   «提出した変更報告書» : Option «提出した変更報告書»
   deriving Repr, DecidableEq
+attribute [provision "52_3/1", term "前条第一項各号に掲げる事項の変更があつた日" paraphrase "前条第一項各号に掲げる事項の変更があつた場合" en "date on which a matter listed in the items of paragraph 1 of the preceding Article changed"] «銀行法».«変更報告書に係る変更の事実».«前条第一項各号に掲げる事項の変更があつた日»
+attribute [provision "52_3/1", term "議決権保有割合以外に変更があつた事項" paraphrase "前条第一項各号に掲げる事項の変更" en "matters other than the voting rights holding ratio that changed"] «銀行法».«変更報告書に係る変更の事実».«議決権保有割合以外に変更があつた事項»
+attribute [provision "52_3/1", term "提出の期限の区分" paraphrase "保有する議決権の数に増加がない場合その他の内閣府令で定める場合" en "category of the submission deadline"] «銀行法».«変更報告書に係る変更の事実».«変更報告書の提出期限の区分»
+attribute [provision "52_3/1", term "行政機関の休日" paraphrase "その日から五日以内" en "holidays of administrative organs"] «銀行法».«変更報告書に係る変更の事実».«変更報告書の提出期限に係る行政機関の休日»
+attribute [provision "52_3/1", term "議決権保有割合が百分の一以上減少したことによる変更報告書で当該変更報告書に記載された議決権保有割合が百分の五以下であるものを既に提出している" en "has already submitted a change report due to a decrease of one percent or more in the voting rights holding ratio that states a ratio of five percent or less"] «銀行法».«変更報告書に係る変更の事実».«百分の五以下の議決権保有割合を記載した減少による変更報告書を既に提出している»
 
 /-! ## 第五項 議決権の数え方 -/
 
@@ -214,9 +223,7 @@ instance (x : «変更報告書に係る変更の事実») :
 
 /-- 第一項ただし書: その他の内閣府令で定める場合（銀行法施行規則第三十四条の四第三項）。
 委任事項であり入力とする。 -/
-@[provision "52_3/1", term "変更報告書の提出を要しない内閣府令で定める場合"
-    en "case specified by Cabinet Office Ordinance where no change report is required"
-    status "delegated"]
+@[provision "52_3/1", term "変更報告書の提出を要しない内閣府令で定める場合" paraphrase "既に提出している場合その他の内閣府令で定める場合" en "case specified by Cabinet Office Ordinance where no change report is required" status "delegated"]
 def «第五十二条の三第一項ただし書の内閣府令で定める場合» (x : «変更報告書に係る変更の事実») : Prop :=
   x.«第五十二条の三第一項ただし書の内閣府令で定める場合に該当する» = true
 
@@ -248,9 +255,7 @@ instance (x : «変更報告書に係る変更の事実») :
 
 /-- 第一項本文括弧書: 保有する議決権の数に増加がない場合その他の内閣府令で定める場合であるか
 （委任事項。銀行法施行規則第三十四条の四第二項）。 -/
-@[provision "52_3/1", term "変更報告書について保有する議決権の数に増加がない場合その他の内閣府令で定める場合"
-    en "case specified by Cabinet Office Ordinance for change reports, such as no increase in voting rights held"
-    status "delegated"]
+@[provision "52_3/1", term "保有する議決権の数に増加がない場合その他の内閣府令で定める場合" context "変更報告書" en "case specified by Cabinet Office Ordinance for change reports, such as no increase in voting rights held" status "delegated"]
 def «変更報告書の提出期限について内閣府令で定める場合» (x : «変更報告書に係る変更の事実») : Prop :=
   x.«変更報告書の提出期限の区分» ≠ .«五日以内»
 
@@ -312,8 +317,7 @@ def «変更報告書の提出義務» (x : «変更報告書に係る変更の�
 
 /-- 第一項: 内閣府令で定めるところにより（様式。銀行法施行規則第三十四条の四第一項）作成された
 変更報告書であるか（委任事項）。 -/
-@[provision "52_3/1", term "変更報告書の内閣府令で定めるところによる作成"
-    en "preparation of change report as specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_3/1", term "変更報告書の内閣府令で定めるところによる作成" paraphrase "内閣府令で定めるところにより、その日から五日以内" en "preparation of change report as specified by Cabinet Office Ordinance" status "delegated"]
 def «変更報告書が内閣府令で定めるところにより作成された» (f : «提出した変更報告書») : Prop :=
   f.«変更報告書を内閣府令で定めるところにより作成した» = true
 
@@ -390,6 +394,11 @@ structure «提出書類の訂正に関する事実» where
   /-- 訂正報告書を内閣総理大臣に提出したか。 -/
   «訂正報告書を提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_3/4", term "提出書類の種類" paraphrase "提出書類を提出した者" en "type of the submitted document"] «銀行法».«提出書類の訂正に関する事実».«訂正に係る提出書類の種類»
+attribute [provision "52_3/4", term "提出書類を提出した日" paraphrase "提出書類を提出した者" en "date of submission of the document"] «銀行法».«提出書類の訂正に関する事実».«訂正に係る提出書類を提出した日»
+attribute [provision "52_3/4", term "記載された内容が事実と相違すると認める" paraphrase "当該提出書類に記載された内容が事実と相違し" en "recognizes that the stated content differs from the facts"] «銀行法».«提出書類の訂正に関する事実».«提出書類に記載された内容が事実と相違すると認める»
+attribute [provision "52_3/4", term "記載すべき事項若しくは誤解を生じさせないために必要な事実の記載が不十分であり、若しくは欠けていると認める" en "recognizes that the statement of required matters or of facts necessary to avoid misunderstanding is insufficient or missing"] «銀行法».«提出書類の訂正に関する事実».«提出書類の記載すべき事項又は必要な事実の記載が不十分であり又は欠けていると認める»
+attribute [provision "52_3/4", term "訂正報告書を提出した" paraphrase "訂正報告書を内閣総理大臣に提出しなければならない" en "has submitted a correction report"] «銀行法».«提出書類の訂正に関する事実».«訂正報告書を提出した»
 
 /-- 第四項: 提出書類を提出した者が、当該提出書類に記載された内容が事実と相違し、又は記載すべき事項若しくは
 誤解を生じさせないために必要な事実の記載が不十分であり、若しくは欠けていると認める。 -/

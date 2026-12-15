@@ -18,6 +18,7 @@ import Law.L356AC0000000059.Art2
 * 第二項の第三者への委託に係る措置は、業務を第三者に委託する場合に限つて問う。 -/
 
 -- lint: allow party 52_61_8/2 第二項の「銀行が営む業務」は誤認防止の対象となる業務の類型を述べるもので、特定の銀行を判定しない。
+-- lint: allow party 52_61_8/1 「利用者」は電子決済等代行業の利用者（説明の相手方）で、本法に定義はなく、指摘の割賦販売法第二条の «第一項の利用者»・«第三項の利用者»（カード等の利用者）とは別の者。
 
 open Horei
 
@@ -54,6 +55,12 @@ structure «第五十二条の六十一の八第一項の事実» where
   /-- 第五号: その他内閣府令で定める事項を明らかにしたか（委任事項）。 -/
   «第五十二条の六十一の八第一項第五号の内閣府令で定める事項を明らかにした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_8/1", term "行為を行う日" paraphrase "第二条第二十一項各号に掲げる行為" en "date of performing the act"] «銀行法».«第五十二条の六十一の八第一項の事実».«利用者に対して行為を行う日»
+attribute [provision "52_61_8/1", term "利用者に対し事項を明らかにした日" paraphrase "利用者に対し、次に掲げる事項を明らかにしなければならない" en "date of disclosure to the user"] «銀行法».«第五十二条の六十一の八第一項の事実».«利用者に対し事項を明らかにした日»
+attribute [provision "52_61_8/1/1", term "電子決済等代行業者の商号、名称又は氏名及び住所を明らかにした" paraphrase "電子決済等代行業者の商号、名称又は氏名及び住所" en "has disclosed its trade name, name and address"] «銀行法».«第五十二条の六十一の八第一項の事実».«電子決済等代行業者の商号名称又は氏名及び住所を明らかにした»
+attribute [provision "52_61_8/1/2", term "電子決済等代行業者の権限に関する事項を明らかにした" paraphrase "電子決済等代行業者の権限に関する事項" en "has disclosed matters concerning its authority"] «銀行法».«第五十二条の六十一の八第一項の事実».«電子決済等代行業者の権限に関する事項を明らかにした»
+attribute [provision "52_61_8/1/3", term "電子決済等代行業者の損害賠償に関する事項を明らかにした" paraphrase "電子決済等代行業者の損害賠償に関する事項" en "has disclosed matters concerning compensation for damages"] «銀行法».«第五十二条の六十一の八第一項の事実».«電子決済等代行業者の損害賠償に関する事項を明らかにした»
+attribute [provision "52_61_8/1/4", term "苦情又は相談に応ずる営業所又は事務所の連絡先を明らかにした" paraphrase "電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所又は事務所の連絡先" en "has disclosed the contact details of the office handling user complaints and consultations"] «銀行法».«第五十二条の六十一の八第一項の事実».«苦情又は相談に応ずる営業所又は事務所の連絡先を明らかにした»
 
 /-- 第一項: 第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う。 -/
 @[provision "52_61_8/1"]
@@ -68,9 +75,7 @@ instance (x : «第五十二条の六十一の八第一項の事実») :
 
 /-- 第一項: 内閣府令で定める場合（利用者に対する説明を要しない場合）。銀行法施行規則が符号化される
 までは入力。 -/
-@[provision "52_61_8/1", term "利用者に対する説明を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance where disclosure to users is not required"
-    status "delegated"]
+@[provision "52_61_8/1", term "内閣府令で定める場合" context "利用者に対する説明を要しない場合" en "cases specified by Cabinet Office Ordinance where disclosure to users is not required" status "delegated"]
 def «第五十二条の六十一の八第一項の内閣府令で定める場合» (x : «第五十二条の六十一の八第一項の事実») :
     Prop :=
   x.«第五十二条の六十一の八第一項の内閣府令で定める場合に該当する»
@@ -81,8 +86,7 @@ instance (x : «第五十二条の六十一の八第一項の事実») :
 
 /-- 第一項: 内閣府令で定めるところにより（明らかにする方法）。銀行法施行規則が符号化されるまでは
 入力。 -/
-@[provision "52_61_8/1", term "利用者に対し明らかにする内閣府令で定める方法"
-    en "manner of disclosure to users specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_61_8/1", term "利用者に対し明らかにする内閣府令で定める方法" paraphrase "内閣府令で定めるところにより、利用者に対し" en "manner of disclosure to users specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の六十一の八第一項の内閣府令で定めるところによる» (x : «第五十二条の六十一の八第一項の事実») :
     Prop :=
   x.«内閣府令で定めるところにより利用者に対し明らかにした»
@@ -128,9 +132,7 @@ instance (x : «第五十二条の六十一の八第一項の事実») :
   unfold «第五十二条の六十一の八第一項第四号の事項»; infer_instance
 
 /-- 第一項第五号: その他内閣府令で定める事項（委任事項）。 -/
-@[provision "52_61_8/1/5", term "利用者に対し明らかにすべき内閣府令で定める事項"
-    en "other matters to be disclosed to users specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "52_61_8/1/5", term "その他内閣府令で定める事項" context "利用者に対し明らかにすべき事項" en "other matters to be disclosed to users specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の六十一の八第一項第五号の事項» (x : «第五十二条の六十一の八第一項の事実») : Prop :=
   x.«第五十二条の六十一の八第一項第五号の内閣府令で定める事項を明らかにした»
 
@@ -153,8 +155,7 @@ instance (x : «第五十二条の六十一の八第一項の事実») :
 /-- 第一項: 電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める
 行為を除く。）を行うときは、内閣府令で定める場合を除き、あらかじめ、内閣府令で定めるところにより、
 利用者に対し、次に掲げる事項を明らかにしなければならない。 -/
-@[provision "52_61_8/1", term "電子決済等代行業者の利用者に対する説明義務"
-    en "duty of an electronic payment intermediary to disclose information to users"]
+@[provision "52_61_8/1", term "利用者に対する説明" context "電子決済等代行業者" paraphrase "利用者に対し、次に掲げる事項を明らかにしなければならない" en "duty of an electronic payment intermediary to disclose information to users"]
 def «第五十二条の六十一の八第一項の説明義務» (x : «第五十二条の六十一の八第一項の事実») :
     Option Deadline :=
   if «電子決済等代行業者» x.«説明をすべき電子決済等代行業者» ∧
@@ -196,11 +197,13 @@ structure «第五十二条の六十一の八第二項の事実» where
   /-- 措置を内閣府令で定めるところにより講じたか（委任事項）。 -/
   «内閣府令で定めるところにより措置を講じた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_8/2", term "銀行が営む業務との誤認を防止するための情報の利用者への提供の措置を講じた" paraphrase "電子決済等代行業と銀行が営む業務との誤認を防止するための情報の利用者への提供" en "has taken measures to provide users with information to prevent confusion with business conducted by banks"] «銀行法».«第五十二条の六十一の八第二項の事実».«銀行が営む業務との誤認を防止するための情報を提供する措置を講じた»
+attribute [provision "52_61_8/2", term "利用者に関する情報の適正な取扱い及び安全管理の措置を講じた" paraphrase "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理" en "has taken measures for the proper handling and security management of user information"] «銀行法».«第五十二条の六十一の八第二項の事実».«利用者に関する情報の適正な取扱い及び安全管理の措置を講じた»
+attribute [provision "52_61_8/2", term "電子決済等代行業の業務を第三者に委託する" en "entrusts the business to a third party"] «銀行法».«第五十二条の六十一の八第二項の事実».«電子決済等代行業の業務を第三者に委託している»
+attribute [provision "52_61_8/2", term "その他の健全かつ適切な運営を確保するための措置を講じた" paraphrase "その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "has taken other measures to ensure sound and appropriate operation"] «銀行法».«第五十二条の六十一の八第二項の事実».«その他の健全かつ適切な運営を確保するための措置を講じた»
 
 /-- 第二項: 内閣府令で定めるところにより（措置の内容）。銀行法施行規則が符号化されるまでは入力。 -/
-@[provision "52_61_8/2", term "電子決済等代行業の健全かつ適切な運営を確保するための内閣府令で定める措置"
-    en "measures specified by Cabinet Office Ordinance to ensure sound and appropriate operation"
-    status "delegated"]
+@[provision "52_61_8/2", term "内閣府令で定めるところ" context "健全かつ適切な運営を確保するための措置" en "measures specified by Cabinet Office Ordinance to ensure sound and appropriate operation" status "delegated"]
 def «第五十二条の六十一の八第二項の内閣府令で定めるところによる» (x : «第五十二条の六十一の八第二項の事実») :
     Prop :=
   x.«内閣府令で定めるところにより措置を講じた»
@@ -211,8 +214,7 @@ instance (x : «第五十二条の六十一の八第二項の事実») :
 
 /-- 第二項: 誤認防止のための情報の提供、利用者に関する情報の適正な取扱い及び安全管理、業務を第三者に
 委託する場合における当該業務の的確な遂行その他の健全かつ適切な運営を確保するための措置を講じた。 -/
-@[provision "52_61_8/2", term "電子決済等代行業の健全かつ適切な運営を確保するための措置"
-    en "measures to ensure sound and appropriate operation of electronic payment intermediary services"]
+@[provision "52_61_8/2", term "健全かつ適切な運営を確保するための措置" context "電子決済等代行業" en "measures to ensure sound and appropriate operation of electronic payment intermediary services"]
 def «第五十二条の六十一の八第二項の措置を講じた» (x : «第五十二条の六十一の八第二項の事実») : Prop :=
   x.«銀行が営む業務との誤認を防止するための情報を提供する措置を講じた» = true ∧
     x.«利用者に関する情報の適正な取扱い及び安全管理の措置を講じた» = true ∧
@@ -227,8 +229,7 @@ instance (x : «第五十二条の六十一の八第二項の事実») :
 
 /-- 第二項: 電子決済等代行業者は、電子決済等代行業に関し、内閣府令で定めるところにより、…健全かつ
 適切な運営を確保するための措置を講じなければならない。期限の定めはない。 -/
-@[provision "52_61_8/2", term "電子決済等代行業者の措置義務"
-    en "duty of an electronic payment intermediary to take measures"]
+@[provision "52_61_8/2", term "措置義務" context "電子決済等代行業者" paraphrase "健全かつ適切な運営を確保するための措置を講じなければならない" en "duty of an electronic payment intermediary to take measures"]
 def «第五十二条の六十一の八第二項の措置義務» (x : «第五十二条の六十一の八第二項の事実») :
     Option Deadline :=
   if «電子決済等代行業者» x.«措置を講ずべき電子決済等代行業者» then some .continuing else none

@@ -59,7 +59,8 @@ instance (w : «関係者») (p : «主体») :
 /-- 第五十二条の六十一: この法律の規定の適用に当たつての技術的読替えその他当該外国法人に対する
 この法律の規定の適用に関し必要な事項は、政令で定める（委任事項。政令が符号化されるまでは入力とする。）。 -/
 @[provision "52_61/1",
-  term "外国法人である電子決済等取扱業者に対するこの法律の規定の適用に関し必要な事項"
+  term "技術的読替えその他当該外国法人に対するこの法律の規定の適用に関し必要な事項"
+    context "電子決済等取扱業者"
     en "matters necessary for applying this Act to an electronic payment handling service provider that is a foreign juridical person"
     status "delegated"]
 def «第五十二条の六十一_政令で定める技術的読替えその他必要な事項» (x : «第五十二条の六十一の外国法人に対する適用の事実») : Prop :=
@@ -98,7 +99,7 @@ instance (p : «者») : Decidable («登録義務を満たす» p) := by
 /-! ## 第五十二条の六十一の三（登録の申請） -/
 
 /-- 登録申請書及び添付書類に関する事実。申請者が法人であるかどうかは申請者（`«民法».«人»`）の事実であり、ここには持たない。 -/
-@[provision "52_61_3"]
+@[provision "52_61_3", term "登録申請書" en "application for registration"]
 structure «登録申請書» where
   /-- 第一項第一号: 商号、名称又は氏名の記載。 -/
   «商号名称又は氏名を記載» : Bool
@@ -118,24 +119,106 @@ structure «登録申請書» where
   «内閣府令で定める書類を添付» : Bool
   deriving Repr, DecidableEq
 
+/-- 第一項第一号: 登録申請書に商号、名称又は氏名を記載している。 -/
+@[provision "52_61_3/1/1", term "商号、名称又は氏名を記載している"
+    paraphrase "商号、名称又は氏名"
+    en "states the trade name, name or full name"]
+def «第一号_商号名称又は氏名を記載している» (a : «登録申請書») : Prop :=
+  a.«商号名称又は氏名を記載» = true
+
+instance (a : «登録申請書») : Decidable («第一号_商号名称又は氏名を記載している» a) := by
+  unfold «第一号_商号名称又は氏名を記載している»; infer_instance
+
+/-- 第一項第二号: 法人であるときは、その役員の氏名を記載している。 -/
+@[provision "52_61_3/1", term "役員の氏名を記載している"
+    paraphrase "その役員"
+    en "states the names of its officers"]
+def «第二号_役員の氏名を記載している» (a : «登録申請書») : Prop :=
+  a.«役員の氏名を記載» = true
+
+instance (a : «登録申請書») : Decidable («第二号_役員の氏名を記載している» a) := by
+  unfold «第二号_役員の氏名を記載している»; infer_instance
+
+/-- 第一項第三号: 電子決済等代行業を営む営業所又は事務所の名称及び所在地を記載している。 -/
+@[provision "52_61_3/1/3", term "電子決済等代行業を営む営業所又は事務所の名称及び所在地を記載している"
+    paraphrase "電子決済等代行業を営む営業所又は事務所の名称及び所在地"
+    en "states the name and location of each office where it conducts the business"]
+def «第三号_営業所又は事務所の名称及び所在地を記載している» (a : «登録申請書») : Prop :=
+  a.«営業所又は事務所の名称及び所在地を記載» = true
+
+instance (a : «登録申請書») : Decidable («第三号_営業所又は事務所の名称及び所在地を記載している» a) := by
+  unfold «第三号_営業所又は事務所の名称及び所在地を記載している»; infer_instance
+
+/-- 第一項第四号: その他内閣府令で定める事項を記載している（委任事項）。 -/
+@[provision "52_61_3/1/4", term "その他内閣府令で定める事項を記載している"
+    paraphrase "その他内閣府令で定める事項"
+    en "states the other matters specified by Cabinet Office Ordinance" status "delegated"]
+def «第四号_内閣府令で定める事項を記載している» (a : «登録申請書») : Prop :=
+  a.«内閣府令で定める事項を記載» = true
+
+instance (a : «登録申請書») : Decidable («第四号_内閣府令で定める事項を記載している» a) := by
+  unfold «第四号_内閣府令で定める事項を記載している»; infer_instance
+
+/-- 第二項第一号: 第五十二条の六十一の五第一項各号（第一号ロを除く。）のいずれにも該当しないことを誓約する書面を添付している。 -/
+@[provision "52_61_3/2", term "誓約する書面を添付している"
+    paraphrase "いずれにも該当しないことを誓約する書面"
+    en "attaches a written pledge that the applicant falls under none of the grounds for refusal"]
+def «第二項第一号_誓約する書面を添付している» (a : «登録申請書») : Prop :=
+  a.«欠格事由非該当の誓約書を添付» = true
+
+instance (a : «登録申請書») : Decidable («第二項第一号_誓約する書面を添付している» a) := by
+  unfold «第二項第一号_誓約する書面を添付している»; infer_instance
+
+/-- 第二項第二号: 法人であるときは、定款及び登記事項証明書（これらに準ずるものを含む。）を添付している。 -/
+@[provision "52_61_3/2", term "定款及び登記事項証明書を添付している"
+    paraphrase "定款及び登記事項証明書"
+    en "attaches the articles of incorporation and a certificate of registered matters"]
+def «第二項第二号_定款及び登記事項証明書を添付している» (a : «登録申請書») : Prop :=
+  a.«定款及び登記事項証明書を添付» = true
+
+instance (a : «登録申請書») : Decidable («第二項第二号_定款及び登記事項証明書を添付している» a) := by
+  unfold «第二項第二号_定款及び登記事項証明書を添付している»; infer_instance
+
+/-- 第二項第三号: 電子決済等代行業の業務の内容及び方法として内閣府令で定めるものを記載した書類を添付している。 -/
+@[provision "52_61_3/2/3", term "業務の内容及び方法を記載した書類を添付している"
+    paraphrase "電子決済等代行業の業務の内容及び方法として内閣府令で定めるものを記載した書類"
+    en "attaches a document describing the content and methods of the business"]
+def «第二項第三号_業務の内容及び方法を記載した書類を添付している» (a : «登録申請書») : Prop :=
+  a.«業務の内容及び方法を記載した書類を添付» = true
+
+instance (a : «登録申請書») : Decidable («第二項第三号_業務の内容及び方法を記載した書類を添付している» a) := by
+  unfold «第二項第三号_業務の内容及び方法を記載した書類を添付している»; infer_instance
+
+/-- 第二項第四号: その他内閣府令で定める書類を添付している（委任事項）。 -/
+@[provision "52_61_3/2/4", term "その他内閣府令で定める書類を添付している"
+    paraphrase "その他内閣府令で定める書類"
+    en "attaches the other documents specified by Cabinet Office Ordinance" status "delegated"]
+def «第二項第四号_内閣府令で定める書類を添付している» (a : «登録申請書») : Prop :=
+  a.«内閣府令で定める書類を添付» = true
+
+instance (a : «登録申請書») : Decidable («第二項第四号_内閣府令で定める書類を添付している» a) := by
+  unfold «第二項第四号_内閣府令で定める書類を添付している»; infer_instance
+
 /-- 第五十二条の六十一の三第一項: 登録申請書の記載事項がすべて記載されている。 -/
-@[provision "52_61_3/1", term "登録申請書" en "written application for registration"]
+@[provision "52_61_3/1", term "次に掲げる事項を記載した登録申請書"
+    en "application for registration stating the listed matters"]
 def «登録申請書の記載事項を満たす» (p : «民法».«人») (a : «登録申請書») : Prop :=
-  a.«商号名称又は氏名を記載» ∧
-  («民法».«法人» p → a.«役員の氏名を記載») ∧
-  a.«営業所又は事務所の名称及び所在地を記載» ∧
-  a.«内閣府令で定める事項を記載»
+  «第一号_商号名称又は氏名を記載している» a ∧
+  («民法».«法人» p → «第二号_役員の氏名を記載している» a) ∧
+  «第三号_営業所又は事務所の名称及び所在地を記載している» a ∧
+  «第四号_内閣府令で定める事項を記載している» a
 
 instance (p : «民法».«人») (a : «登録申請書») : Decidable («登録申請書の記載事項を満たす» p a) := by
   unfold «登録申請書の記載事項を満たす»; infer_instance
 
 /-- 第五十二条の六十一の三第二項: 必要な添付書類がすべて添付されている。 -/
-@[provision "52_61_3/2", term "添付書類" en "attached documents"]
+@[provision "52_61_3/2", term "添付書類" paraphrase "次に掲げる書類を添付しなければならない"
+    en "attached documents"]
 def «添付書類を満たす» (p : «民法».«人») (a : «登録申請書») : Prop :=
-  a.«欠格事由非該当の誓約書を添付» ∧
-  («民法».«法人» p → a.«定款及び登記事項証明書を添付») ∧
-  a.«業務の内容及び方法を記載した書類を添付» ∧
-  a.«内閣府令で定める書類を添付»
+  «第二項第一号_誓約する書面を添付している» a ∧
+  («民法».«法人» p → «第二項第二号_定款及び登記事項証明書を添付している» a) ∧
+  «第二項第三号_業務の内容及び方法を記載した書類を添付している» a ∧
+  «第二項第四号_内閣府令で定める書類を添付している» a
 
 instance (p : «民法».«人») (a : «登録申請書») : Decidable («添付書類を満たす» p a) := by
   unfold «添付書類を満たす»; infer_instance
@@ -161,20 +244,41 @@ structure «第五十二条の六十一の三の登録申請の事実» where
   «第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した» : Bool
   deriving Repr, DecidableEq
 
+/-- 第一項: 前条の登録を受けようとする。 -/
+@[provision "52_61_3/1", term "前条の登録を受けようとする"
+    en "intends to obtain the registration under the preceding Article"]
+def «第五十二条の六十一の三_登録を受けようとする者» (x : «第五十二条の六十一の三の登録申請の事実») : Prop :=
+  x.«第五十二条の六十一の三_登録を受けようとする» = true
+
+instance (x : «第五十二条の六十一の三の登録申請の事実») :
+    Decidable («第五十二条の六十一の三_登録を受けようとする者» x) := by
+  unfold «第五十二条の六十一の三_登録を受けようとする者»; infer_instance
+
+/-- 第一項: 登録申請書を内閣総理大臣に提出した。 -/
+@[provision "52_61_3/1", term "登録申請書を内閣総理大臣に提出した"
+    paraphrase "登録申請書を内閣総理大臣に提出しなければならない"
+    en "has submitted the application for registration to the Prime Minister"]
+def «第五十二条の六十一の三_提出した» (x : «第五十二条の六十一の三の登録申請の事実») : Prop :=
+  x.«第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した» = true
+
+instance (x : «第五十二条の六十一の三の登録申請の事実») : Decidable («第五十二条の六十一の三_提出した» x) := by
+  unfold «第五十二条の六十一の三_提出した»; infer_instance
+
 /-- 第一項: 前条の登録を受けようとする者（登録申請者）は、登録申請書を内閣総理大臣に提出しなければ
 ならない。期限の定めはなく、登録を受けようとする間継続する。 -/
-@[provision "52_61_3/1", term "電子決済等代行業の登録申請書の提出"
+@[provision "52_61_3/1", term "登録申請書の提出"
+    paraphrase "登録申請書を内閣総理大臣に提出しなければならない"
     en "submission of the application for registration of electronic payment intermediate service"]
 def «第五十二条の六十一の三第一項_登録申請書提出義務» (x : «第五十二条の六十一の三の登録申請の事実») :
     Option Deadline :=
-  if x.«第五十二条の六十一の三_登録を受けようとする» = true then some .continuing else none
+  if «第五十二条の六十一の三_登録を受けようとする者» x then some .continuing else none
 
 /-- 第一項の義務を満たす: 記載事項をすべて記載した登録申請書を内閣総理大臣に提出した。 -/
 @[provision "52_61_3/1"]
 def «第五十二条の六十一の三第一項_登録申請書提出義務を満たす» (x : «第五十二条の六十一の三の登録申請の事実») :
     Prop :=
   ∀ _d ∈ («第五十二条の六十一の三第一項_登録申請書提出義務» x).toList,
-    x.«第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した» = true ∧
+    «第五十二条の六十一の三_提出した» x ∧
     «登録申請書の記載事項を満たす» x.«第五十二条の六十一の三_申請者である者»
       x.«第五十二条の六十一の三_登録申請書と添付書類»
 
@@ -184,10 +288,11 @@ instance (x : «第五十二条の六十一の三の登録申請の事実») :
 
 /-- 第二項: 前項の登録申請書には、次に掲げる書類を添付しなければならない。期限の定めはなく、登録申請書の
 提出に伴い継続する。 -/
-@[provision "52_61_3/2", term "電子決済等代行業の登録申請書の添付書類"
+@[provision "52_61_3/2", term "登録申請書への書類の添付"
+    paraphrase "前項の登録申請書には、次に掲げる書類を添付しなければならない"
     en "documents attached to the application for registration of electronic payment intermediate service"]
 def «第五十二条の六十一の三第二項_添付義務» (x : «第五十二条の六十一の三の登録申請の事実») : Option Deadline :=
-  if x.«第五十二条の六十一の三_登録を受けようとする» = true then some .continuing else none
+  if «第五十二条の六十一の三_登録を受けようとする者» x then some .continuing else none
 
 /-- 第二項の義務を満たす: 必要な添付書類がすべて添付されている。 -/
 @[provision "52_61_3/2"]
@@ -225,11 +330,24 @@ inductive «登録取消しの種類» where
   deriving Repr, DecidableEq
 
 /-- 登録の取消し処分を受けた事実。 -/
-@[provision "52_61_5/1/1/3"]
+@[provision "52_61_5/1/1/3", term "登録の取消し" en "cancellation of registration"]
 structure «登録取消し処分» where
   «種類» : «登録取消しの種類»
   «処分の日» : Date
   deriving Repr, DecidableEq
+
+/-- 第一号ハ: （１）から（９）までに掲げる処分のいずれであるか。 -/
+@[provision "52_61_5/1/1/3", term "次に掲げる処分"
+    en "disposition listed in (1) to (9)"]
+def «ハ_処分» (d : «登録取消し処分») : «登録取消しの種類» :=
+  d.«種類»
+
+/-- 第一号ハ: その処分の日。 -/
+@[provision "52_61_5/1/1/3", term "処分の日"
+    en "date of the disposition"]
+def «ハ_処分の日» (d : «登録取消し処分») : Date :=
+  d.«処分の日»
+
 
 /-- 第一項第一号ニ（１）〜（１０）: 五年の欠格期間を生じさせる業務の廃止の命令の種類。 -/
 @[provision "52_61_5/1/1/4"]
@@ -257,22 +375,42 @@ inductive «廃止命令の種類» where
   deriving Repr, DecidableEq
 
 /-- 業務の廃止の命令を受けた事実。 -/
-@[provision "52_61_5/1/1/4"]
+@[provision "52_61_5/1/1/4", term "廃止の命令" en "order to discontinue the business"]
 structure «廃止命令» where
   «種類» : «廃止命令の種類»
   «命令の日» : Date
   deriving Repr, DecidableEq
 
+/-- 第一号ニ: （１）から（１０）までに掲げる命令のいずれであるか。 -/
+@[provision "52_61_5/1/1/4", term "次に掲げる命令"
+    en "order listed in (1) to (10)"]
+def «ニ_命令» (o : «廃止命令») : «廃止命令の種類» :=
+  o.«種類»
+
+/-- 第一号ニ: その命令の日。 -/
+@[provision "52_61_5/1/1/4", term "命令の日"
+    en "date of the order"]
+def «ニ_命令の日» (o : «廃止命令») : Date :=
+  o.«命令の日»
+
+
 /-- 第一項第一号ホ: 所定の法令（この法律、列挙された金融関係法、政令で定める法律、これらに相当する外国法令）の違反による罰金の刑。 -/
-@[provision "52_61_5/1/1/5"]
+@[provision "52_61_5/1/1/5", term "罰金の刑" en "criminal fine"]
 structure «罰金刑» where
   /-- 刑の執行を終わり、又はその刑の執行を受けることがなくなった日。 -/
   «執行終了等の日» : Date
   deriving Repr, DecidableEq
 
+/-- 第一号ホ: その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日。 -/
+@[provision "52_61_5/1/1/5", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日"
+    en "date the sentence was served or ceased to be enforced"]
+def «ホ_執行終了等の日» (f : «罰金刑») : Date :=
+  f.«執行終了等の日»
+
+
 /-- 自然人（役員又は個人の申請者）に関する欠格判断のための事実。
 第一項第二号ロ（１）〜（６）及び第三号ロ・ハで用いる。 -/
-@[provision "52_61_5/1/2/2"]
+@[provision "52_61_5/1/2/2", party]
 structure «自然人» where
   /-- 第二号ロ（１）: 心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者（委任事項）。 -/
   «職務を適正に執行できない者として内閣府令で定める者» : Bool
@@ -292,6 +430,21 @@ structure «自然人» where
   «受けた罰金刑» : List «罰金刑»
   deriving Repr, DecidableEq
 
+/-- 第二号ロ（２）: 破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者。 -/
+@[provision "52_61_5/1/2/2/2", term "破産手続開始の決定を受けて復権を得ない者"
+    en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights"]
+def «ロ２_破産手続開始の決定を受けて復権を得ない者» (r : «自然人») : Prop :=
+  r.«破産手続開始の決定を受けて復権を得ない» = true
+
+instance (r : «自然人») : Decidable («ロ２_破産手続開始の決定を受けて復権を得ない者» r) := by
+  unfold «ロ２_破産手続開始の決定を受けて復権を得ない者»; infer_instance
+
+/-- 第二号ロ（３）: 拘禁刑以上の刑の執行を終わり、又は執行を受けることがなくなつた日。刑を受けていなければ none。 -/
+@[provision "52_61_5/1/2/2/3", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日" context "拘禁刑以上の刑"
+    en "date a sentence of imprisonment or heavier was served or ceased to be enforced"]
+def «ロ３_刑の執行終了等の日» (r : «自然人») : Option Date :=
+  r.«拘禁刑以上の刑の執行終了等の日»
+
 /-- 第一項第二号: 法人である申請者についてのみ問題となる事実。 -/
 @[provision "52_61_5/1/2"]
 structure «法人である申請者の事実» where
@@ -302,7 +455,7 @@ structure «法人である申請者の事実» where
   deriving Repr, DecidableEq
 
 /-- 第一項第三号: 個人である申請者についてのみ問題となる事実。 -/
-@[provision "52_61_5/1/3"]
+@[provision "52_61_5/1/3", aspect «本人»]
 structure «個人である申請者の事実» where
   /-- 第三号イ: 外国に住所を有する個人か。 -/
   «外国に住所を有する» : Bool
@@ -314,10 +467,40 @@ structure «個人である申請者の事実» where
   «本人» : «自然人»
   deriving Repr, DecidableEq
 
+/-- 第二号イ: 日本における代表者を定めている（外国法人についてのみ問題となる。）。 -/
+@[provision "52_61_5/1/2/1", term "日本における代表者を定めている"
+    paraphrase "日本における代表者を定めていない"
+    en "has appointed a representative in Japan"]
+def «第二号イ_日本における代表者を定めている» (c : «法人である申請者の事実») : Prop :=
+  c.«日本における代表者を定めている» = true
+
+instance (c : «法人である申請者の事実») : Decidable («第二号イ_日本における代表者を定めている» c) := by
+  unfold «第二号イ_日本における代表者を定めている»; infer_instance
+
+/-- 第三号イ: 外国に住所を有する。 -/
+@[provision "52_61_5/1/3/1", term "外国に住所を有する"
+    en "has a domicile in a foreign country"]
+def «第三号イ_外国に住所を有する» (i : «個人である申請者の事実») : Prop :=
+  i.«外国に住所を有する» = true
+
+instance (i : «個人である申請者の事実») : Decidable («第三号イ_外国に住所を有する» i) := by
+  unfold «第三号イ_外国に住所を有する»; infer_instance
+
+/-- 第三号イ: 日本における代理人を定めている（外国に住所を有する個人についてのみ問題となる。）。 -/
+@[provision "52_61_5/1/3/1", term "日本における代理人を定めている"
+    paraphrase "日本における代理人を定めていない"
+    en "has appointed an agent in Japan"]
+def «第三号イ_日本における代理人を定めている» (i : «個人である申請者の事実») : Prop :=
+  i.«日本における代理人を定めている» = true
+
+instance (i : «個人である申請者の事実») : Decidable («第三号イ_日本における代理人を定めている» i) := by
+  unfold «第三号イ_日本における代理人を定めている»; infer_instance
+
+
 /-- 登録申請者に関する事実（第五十二条の六十一の五第一項の判断に必要なもの）。
 法人か個人かは `«人»` が決め、第二号の事実は法人の場合に、第三号の事実は個人の
 場合にのみ参照される。参照されない側の事実は結論に影響しない。 -/
-@[provision "52_61_5/1", term "登録申請者" en "applicant for registration"]
+@[provision "52_61_5/1", term "登録申請者" en "applicant for registration", party, aspect «人»]
 structure «登録申請者» where
   /-- 申請者である者（個人、法人、外国法人の別）。 -/
   «人» : «民法».«人»
@@ -339,20 +522,38 @@ structure «登録申請者» where
   «申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» : Bool
   deriving Repr, DecidableEq
 
+/-- 第一号イ: 内閣府令で定める基準に適合する財産的基礎を有する（委任事項。府令が符号化されるまでは入力とする。）。 -/
+@[provision "52_61_5/1/1/1", term "内閣府令で定める基準に適合する財産的基礎を有する"
+    paraphrase "内閣府令で定める基準に適合する財産的基礎を有しない者"
+    en "has a financial basis meeting the standards specified by Cabinet Office Ordinance" status "delegated"]
+def «イ_財産的基礎を有する» (x : «登録申請者») : Prop :=
+  x.«内閣府令で定める基準に適合する財産的基礎を有する» = true
+
+instance (x : «登録申請者») : Decidable («イ_財産的基礎を有する» x) := by
+  unfold «イ_財産的基礎を有する»; infer_instance
+
 /-- 第一号イ: 内閣府令で定める基準に適合する財産的基礎を有しない者。 -/
-@[provision "52_61_5/1/1/1", term "内閣府令で定める基準に適合する財産的基礎"
-    en "financial basis meeting the standards specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_61_5/1/1/1"]
 def «イ_財産的基礎を有しない» (x : «登録申請者») : Prop :=
-  ¬ x.«内閣府令で定める基準に適合する財産的基礎を有する»
+  ¬ «イ_財産的基礎を有する» x
 
 instance (x : «登録申請者») : Decidable («イ_財産的基礎を有しない» x) := by
   unfold «イ_財産的基礎を有しない»; infer_instance
 
+/-- 第一号ロ: 電子決済等代行業を適正かつ確実に遂行する体制の整備が行われている（判断を要する。）。 -/
+@[provision "52_61_5/1/1/2", term "電子決済等代行業を適正かつ確実に遂行する体制の整備が行われている"
+    paraphrase "電子決済等代行業を適正かつ確実に遂行する体制の整備が行われていない者"
+    en "has established a system for performing the business properly and reliably" status "open"]
+def «ロ_体制の整備が行われている» (x : «登録申請者») : Prop :=
+  x.«適正かつ確実に遂行する体制の整備が行われている» = true
+
+instance (x : «登録申請者») : Decidable («ロ_体制の整備が行われている» x) := by
+  unfold «ロ_体制の整備が行われている»; infer_instance
+
 /-- 第一号ロ: 電子決済等代行業を適正かつ確実に遂行する体制の整備が行われていない者。 -/
-@[provision "52_61_5/1/1/2", term "適正かつ確実に遂行する体制の整備"
-    en "establishment of a system for proper and reliable performance" status "open"]
+@[provision "52_61_5/1/1/2"]
 def «ロ_体制の整備が行われていない» (x : «登録申請者») : Prop :=
-  ¬ x.«適正かつ確実に遂行する体制の整備が行われている»
+  ¬ «ロ_体制の整備が行われている» x
 
 instance (x : «登録申請者») : Decidable («ロ_体制の整備が行われていない» x) := by
   unfold «ロ_体制の整備が行われていない»; infer_instance
@@ -360,7 +561,7 @@ instance (x : «登録申請者») : Decidable («ロ_体制の整備が行わ�
 /-- 第一号ハ: 所定の登録の取消しを受け、その処分の日から五年を経過しない者。 -/
 @[provision "52_61_5/1/1/3"]
 def «ハ_五年内の登録取消し» («基準日» : Date) («処分» : List «登録取消し処分») : Prop :=
-  ∃ d ∈ «処分», notYetElapsedYears d.«処分の日» 5 «基準日»
+  ∃ d ∈ «処分», notYetElapsedYears («ハ_処分の日» d) 5 «基準日»
 
 instance («基準日» : Date) («処分» : List «登録取消し処分») : Decidable («ハ_五年内の登録取消し» «基準日» «処分») := by
   unfold «ハ_五年内の登録取消し»; infer_instance
@@ -368,7 +569,7 @@ instance («基準日» : Date) («処分» : List «登録取消し処分») : 
 /-- 第一号ニ: 所定の廃止の命令を受け、その命令の日から五年を経過しない者。 -/
 @[provision "52_61_5/1/1/4"]
 def «ニ_五年内の廃止命令» («基準日» : Date) («命令» : List «廃止命令») : Prop :=
-  ∃ o ∈ «命令», notYetElapsedYears o.«命令の日» 5 «基準日»
+  ∃ o ∈ «命令», notYetElapsedYears («ニ_命令の日» o) 5 «基準日»
 
 instance («基準日» : Date) («命令» : List «廃止命令») : Decidable («ニ_五年内の廃止命令» «基準日» «命令») := by
   unfold «ニ_五年内の廃止命令»; infer_instance
@@ -376,7 +577,7 @@ instance («基準日» : Date) («命令» : List «廃止命令») : Decidable
 /-- 第一号ホ: 所定の法令違反により罰金の刑に処せられ、執行終了等の日から五年を経過しない者。 -/
 @[provision "52_61_5/1/1/5"]
 def «ホ_五年内の罰金刑» («基準日» : Date) («刑» : List «罰金刑») : Prop :=
-  ∃ f ∈ «刑», notYetElapsedYears f.«執行終了等の日» 5 «基準日»
+  ∃ f ∈ «刑», notYetElapsedYears («ホ_執行終了等の日» f) 5 «基準日»
 
 instance («基準日» : Date) («刑» : List «罰金刑») : Decidable («ホ_五年内の罰金刑» «基準日» «刑») := by
   unfold «ホ_五年内の罰金刑»; infer_instance
@@ -396,7 +597,7 @@ instance («基準日» : Date) (x : «登録申請者») : Decidable («第一�
 /-- 第二号ロ（３）: 拘禁刑以上の刑に処せられ、執行終了等の日から五年を経過しない者。 -/
 @[provision "52_61_5/1/2/2/3"]
 def «拘禁刑以上の刑から五年を経過しない» («基準日» : Date) (r : «自然人») : Prop :=
-  ∃ d ∈ r.«拘禁刑以上の刑の執行終了等の日».toList, notYetElapsedYears d 5 «基準日»
+  ∃ d ∈ («ロ３_刑の執行終了等の日» r).toList, notYetElapsedYears d 5 «基準日»
 
 instance («基準日» : Date) (r : «自然人») : Decidable («拘禁刑以上の刑から五年を経過しない» «基準日» r) := by
   unfold «拘禁刑以上の刑から五年を経過しない»; infer_instance
@@ -422,7 +623,7 @@ instance («基準日» : Date) (r : «自然人») : Decidable («命令を受�
 /-- 第二号ロ（２）〜（５）: 第三号ハが個人の申請者に準用する部分。 -/
 @[provision "52_61_5/1/2/2"]
 def «ロ２から５に該当» («基準日» : Date) (r : «自然人») : Prop :=
-  r.«破産手続開始の決定を受けて復権を得ない» ∨
+  «ロ２_破産手続開始の決定を受けて復権を得ない者» r ∨
   «拘禁刑以上の刑から五年を経過しない» «基準日» r ∨
   «処分を受けた法人の役員であった» «基準日» r ∨
   «命令を受けた法人の役員であった» «基準日» r
@@ -452,7 +653,8 @@ instance (r : «自然人») : Decidable («ロ１_職務を適正に執行で�
   unfold «ロ１_職務を適正に執行できない»; infer_instance
 
 /-- 第二号ロ: 役員のうちに（１）〜（６）のいずれかに該当する者がある場合の、一人の役員についての判断。 -/
-@[provision "52_61_5/1/2/2", term "欠格事由に該当する役員（電子決済等代行業の登録の拒否）"
+@[provision "52_61_5/1/2/2", term "欠格事由に該当する役員" context "電子決済等代行業の登録の拒否"
+    paraphrase "役員のうちに次のいずれかに該当する者"
     en "officer falling under a ground for disqualification (registration of electronic payment intermediate service)"]
 def «役員の欠格» («基準日» : Date) (r : «自然人») : Prop :=
   «ロ１_職務を適正に執行できない» r ∨
@@ -466,7 +668,7 @@ instance («基準日» : Date) (r : «自然人») : Decidable («役員の欠�
 @[provision "52_61_5/1/2"]
 def «第二号該当» («基準日» : Date) (x : «登録申請者») : Prop :=
   «民法».«法人» x.«人» ∧
-  ((«民法».«外国法人» x.«人» ∧ ¬ x.«法人としての事実».«日本における代表者を定めている») ∨
+  ((«民法».«外国法人» x.«人» ∧ ¬ «第二号イ_日本における代表者を定めている» x.«法人としての事実») ∨
    ∃ r ∈ x.«法人としての事実».«役員», «役員の欠格» «基準日» r)
 
 instance («基準日» : Date) (x : «登録申請者») : Decidable («第二号該当» «基準日» x) := by
@@ -487,7 +689,8 @@ instance (i : «個人である申請者の事実») : Decidable («第三号ロ
 @[provision "52_61_5/1/3"]
 def «第三号該当» («基準日» : Date) (x : «登録申請者») : Prop :=
   «民法».«個人» x.«人» ∧
-  ((x.«個人としての事実».«外国に住所を有する» ∧ ¬ x.«個人としての事実».«日本における代理人を定めている») ∨
+  ((«第三号イ_外国に住所を有する» x.«個人としての事実» ∧
+      ¬ «第三号イ_日本における代理人を定めている» x.«個人としての事実») ∨
    «第三号ロ_業を適正に行えない» x.«個人としての事実» ∨
    «ロ２から５に該当» «基準日» x.«個人としての事実».«本人»)
 
@@ -497,8 +700,9 @@ instance («基準日» : Date) (x : «登録申請者») : Decidable («第三�
 /-- 第一項: 第五十二条の六十一の三第一項の登録申請書若しくはその添付書類のうちに重要な事項について虚偽の記載が
 あり、若しくは重要な事実の記載が欠けている（「重要な」は判断を要する事項）。 -/
 @[provision "52_61_5/1",
-  term "重要な事項についての虚偽の記載又は重要な事実の記載の欠落（電子決済等代行業の登録申請書）"
-    en "false statement on a material matter or omission of a material fact (registration application, electronic payment intermediate service)"
+  term "重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けている"
+    context "登録申請書又はその添付書類"
+    en "has an application or attached documents containing a false statement on a material matter or omitting a material fact"
     status "open"]
 def «第五十二条の六十一の五_登録申請書等の重要な虚偽記載等» (x : «登録申請者») : Prop :=
   x.«申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» = true
@@ -508,7 +712,8 @@ instance (x : «登録申請者») : Decidable («第五十二条の六十一の
 
 /-- 第五十二条の六十一の五第一項: 登録申請者が各号のいずれかに該当するとき、又は申請書等に重要事項の虚偽記載若しくは重要事実の記載欠落があるときは、登録を拒否しなければならない。
 This is the predicate under which refusal is mandatory. -/
-@[provision "52_61_5/1", term "登録の拒否" en "refusal of registration"]
+@[provision "52_61_5/1", term "登録の拒否" paraphrase "その登録を拒否しなければならない"
+    en "refusal of registration"]
 def «登録拒否事由» («基準日» : Date) (x : «登録申請者») : Prop :=
   «第一号該当» «基準日» x ∨
   «第二号該当» «基準日» x ∨
@@ -543,11 +748,48 @@ structure «第五十二条の六十一の五の拒否の事実» where
   «第五十二条の六十一の五_遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
 
+/-- 第一項: 拒否事由の有無を判断する日。 -/
+@[provision "52_61_5/1", term "拒否事由の有無を判断する日"
+    paraphrase "登録申請者が次の各号のいずれかに該当するとき"
+    en "date on which the grounds for refusal are assessed"]
+def «第五十二条の六十一の五_判断する日» (x : «第五十二条の六十一の五の拒否の事実») : Date :=
+  x.«第五十二条の六十一の五_拒否事由を判断する日»
+
+/-- 第一項: 内閣総理大臣がその登録を拒否した。 -/
+@[provision "52_61_5/1", term "登録を拒否した"
+    paraphrase "その登録を拒否しなければならない"
+    en "refused the registration"]
+def «第五十二条の六十一の五_拒否した» (x : «第五十二条の六十一の五の拒否の事実») : Prop :=
+  x.«第五十二条の六十一の五_登録を拒否した» = true
+
+instance (x : «第五十二条の六十一の五の拒否の事実») : Decidable («第五十二条の六十一の五_拒否した» x) := by
+  unfold «第五十二条の六十一の五_拒否した»; infer_instance
+
+/-- 第二項: 理由を示して、拒否の旨を登録申請者に通知した。 -/
+@[provision "52_61_5/2", term "理由を示して、その旨を登録申請者に通知した"
+    paraphrase "その理由を示して、その旨を登録申請者に通知しなければならない"
+    en "notified the applicant of the refusal, giving the reasons"]
+def «第五十二条の六十一の五_理由を示して通知した» (x : «第五十二条の六十一の五の拒否の事実») : Prop :=
+  x.«第五十二条の六十一の五_理由を示して拒否の旨を通知した» = true
+
+instance (x : «第五十二条の六十一の五の拒否の事実») : Decidable («第五十二条の六十一の五_理由を示して通知した» x) := by
+  unfold «第五十二条の六十一の五_理由を示して通知した»; infer_instance
+
+/-- 第二項: その通知を遅滞なく行った（判断を要する。）。 -/
+@[provision "52_61_5/2", term "遅滞なく通知した"
+    paraphrase "遅滞なく"
+    en "gave the notice without delay" status "open"]
+def «第五十二条の六十一の五_遅滞なく通知した» (x : «第五十二条の六十一の五の拒否の事実») : Prop :=
+  x.«第五十二条の六十一の五_遅滞なく通知した» = true
+
+instance (x : «第五十二条の六十一の五の拒否の事実») : Decidable («第五十二条の六十一の五_遅滞なく通知した» x) := by
+  unfold «第五十二条の六十一の五_遅滞なく通知した»; infer_instance
+
 /-- 第一項: 内閣総理大臣は、拒否の事由があるときは、その登録を拒否しなければならない。期限の定めはない。 -/
 @[provision "52_61_5/1"]
 def «第五十二条の六十一の五第一項の登録を拒否する義務» (x : «第五十二条の六十一の五の拒否の事実») :
     Option Deadline :=
-  if «登録拒否事由» x.«第五十二条の六十一の五_拒否事由を判断する日» x.«第五十二条の六十一の五_登録申請者» then
+  if «登録拒否事由» («第五十二条の六十一の五_判断する日» x) x.«第五十二条の六十一の五_登録申請者» then
     some .continuing
   else none
 
@@ -555,7 +797,7 @@ def «第五十二条の六十一の五第一項の登録を拒否する義務»
 @[provision "52_61_5/1"]
 def «第五十二条の六十一の五第一項の義務を満たす» (x : «第五十二条の六十一の五の拒否の事実») : Prop :=
   ∀ _d ∈ («第五十二条の六十一の五第一項の登録を拒否する義務» x).toList,
-    x.«第五十二条の六十一の五_登録を拒否した» = true
+    «第五十二条の六十一の五_拒否した» x
 
 instance (x : «第五十二条の六十一の五の拒否の事実») :
     Decidable («第五十二条の六十一の五第一項の義務を満たす» x) := by
@@ -563,11 +805,12 @@ instance (x : «第五十二条の六十一の五の拒否の事実») :
 
 /-- 第二項: 内閣総理大臣は、前項の規定により登録を拒否したときは、遅滞なく、その理由を示して、その旨を
 登録申請者に通知しなければならない。 -/
-@[provision "52_61_5/2", term "電子決済等代行業の登録の拒否の通知"
+@[provision "52_61_5/2", term "登録の拒否の通知"
+    paraphrase "その理由を示して、その旨を登録申請者に通知しなければならない"
     en "notice of refusal of registration of electronic payment intermediate service"]
 def «第五十二条の六十一の五第二項の通知義務» (x : «第五十二条の六十一の五の拒否の事実») : Option Deadline :=
-  if «登録拒否事由» x.«第五十二条の六十一の五_拒否事由を判断する日» x.«第五十二条の六十一の五_登録申請者» ∧
-      x.«第五十二条の六十一の五_登録を拒否した» = true then
+  if «登録拒否事由» («第五十二条の六十一の五_判断する日» x) x.«第五十二条の六十一の五_登録申請者» ∧
+      «第五十二条の六十一の五_拒否した» x then
     some .withoutDelay
   else none
 
@@ -575,8 +818,8 @@ def «第五十二条の六十一の五第二項の通知義務» (x : «第五�
 @[provision "52_61_5/2"]
 def «第五十二条の六十一の五第二項の義務を満たす» (x : «第五十二条の六十一の五の拒否の事実») : Prop :=
   ∀ d ∈ («第五十二条の六十一の五第二項の通知義務» x).toList,
-    x.«第五十二条の六十一の五_理由を示して拒否の旨を通知した» = true ∧
-    d.metBy x.«第五十二条の六十一の五_拒否事由を判断する日» x.«第五十二条の六十一の五_遅滞なく通知した» = true
+    «第五十二条の六十一の五_理由を示して通知した» x ∧
+    d.metBy («第五十二条の六十一の五_判断する日» x) x.«第五十二条の六十一の五_遅滞なく通知した» = true
 
 instance (x : «第五十二条の六十一の五の拒否の事実») :
     Decidable («第五十二条の六十一の五第二項の義務を満たす» x) := by

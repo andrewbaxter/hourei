@@ -32,7 +32,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-- 第一項第一号括弧書: 「銀行等」とは、銀行及び長期信用銀行（長期信用銀行法第二条）をいう（第五十二条の
 六十の二を除き、以下同じ。）。p について、会社ごとの事実 fs のうち p の番号のものにより長期信用銀行で
 あるかを判断する。 -/
-@[provision "31/1/1", term "銀行等（第三十一条第一項第一号）" en "banks, etc. (Art. 31(1)(i))"]
+@[provision "31/1/1", term "銀行等" context "第三十一条第一項第一号" en "banks, etc. (Art. 31(1)(i))"]
 def «第三十一条の銀行等» (p : «主体») (fs : List «会社の事実») : Prop :=
   «銀行» p ∨ ∃ f ∈ fs, f.«番号» = p.«番号» ∧ «長期信用銀行» f
 
@@ -65,6 +65,8 @@ structure «第三十一条の合併等の審査基準に関する判断» where
   かつ効率的に遂行する見込みが確実であるか。 -/
   «合併等の後に業務を的確公正かつ効率的に遂行する見込みが確実である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "31/1/2", term "金融機関相互間の適正な競争関係を阻害する等金融秩序を乱すおそれがある" paraphrase "金融秩序を乱すおそれがないものであること" en "is likely to disturb the financial order, such as by impeding appropriate competition among financial institutions"] «銀行法».«第三十一条の合併等の審査基準に関する判断».«合併等が金融機関相互間の適正な競争関係を阻害する等金融秩序を乱すおそれがある»
+attribute [provision "31/1/3", term "合併等の後に、その業務を的確、公正かつ効率的に遂行する見込みが確実である" en "is certain to perform its business properly, fairly and efficiently after the merger, etc."] «銀行法».«第三十一条の合併等の審査基準に関する判断».«合併等の後に業務を的確公正かつ効率的に遂行する見込みが確実である»
 
 /-- 前条の認可の申請一件についての審査に関する事実。 -/
 @[provision "31/1"]
@@ -80,12 +82,15 @@ structure «第三十一条の合併等の認可の審査» where
   /-- 第一項: 内閣総理大臣が各号の基準に適合するかどうかを審査したか。 -/
   «第三十一条第一項の基準に適合するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "31/1/1", term "前条の規定による合併、会社分割、事業の全部又は一部の譲渡又は譲受け" en "merger, company split, or transfer or acquisition of all or part of a business for which authorization is applied"] «銀行法».«第三十一条の合併等の認可の審査».«認可の申請に係る合併等»
+attribute [provision "31/1/3", term "前条の認可の申請をした" en "has applied for authorization under the preceding Article"] «銀行法».«第三十一条の合併等の認可の審査».«前条の認可の申請を内閣総理大臣にした»
+attribute [provision "31/1", term "基準に適合するかどうかを審査した" paraphrase "基準に適合するかどうかを審査しなければならない" en "the Prime Minister has examined whether the standards are met"] «銀行法».«第三十一条の合併等の認可の審査».«第三十一条第一項の基準に適合するかどうかを審査した»
 
 /-! ## 合併等 -/
 
 /-- 第一項第一号: 「合併等」とは、前条の規定による合併、会社分割、事業の全部又は一部の譲渡又は譲受け
 （それぞれ前条の認可を要するもの）をいう（この条において）。 -/
-@[provision "31/1/1", term "合併等（第三十一条）" en "merger, etc. (Art. 31)"]
+@[provision "31/1/1", term "合併等" context "第三十一条" en "merger, etc. (Art. 31)"]
 def «第三十一条の合併等» (m : «第三十一条の合併等の事実») : Prop :=
   match m with
   | .«合併» x => «第三十条第一項の合併» x
@@ -131,9 +136,7 @@ instance (x : «第三十一条の合併等の認可の審査») :
 
 /-- 第一項第一号: 合併等が、当該合併等の当事者である銀行等又は信用金庫等が業務を行つている地域（第一号の
 審査の対象となる地域）における資金の円滑な需給及び利用者の利便に照らして、適当なものであること。 -/
-@[provision "31/1/1", term "資金の円滑な需給及び利用者の利便に照らして適当なもの（合併等）"
-    en "appropriate in light of the smooth supply and demand of funds and users' convenience (merger, etc.)"
-    status "open"]
+@[provision "31/1/1", term "資金の円滑な需給及び利用者の利便に照らして、適当なもの" context "合併等" en "appropriate in light of the smooth supply and demand of funds and users' convenience" status "open"]
 def «第三十一条第一項第一号の基準» (x : «第三十一条の合併等の認可の審査») : Prop :=
   x.«第三十一条の合併等の審査基準に関する判断».«合併等が地域における資金の円滑な需給及び利用者の利便に照らして適当なものである» = true
 
@@ -142,7 +145,7 @@ instance (x : «第三十一条の合併等の認可の審査») : Decidable («
 
 /-- 第一項第二号: 合併等が金融機関相互間の適正な競争関係を阻害する等金融秩序を乱すおそれがないもので
 あること。 -/
-@[provision "31/1/2", term "金融秩序を乱すおそれ（合併等）"
+@[provision "31/1/2", term "金融秩序を乱すおそれ" context "合併等"
     en "risk of disturbing the financial order (merger, etc.)" status "open"]
 def «第三十一条第一項第二号の基準» (x : «第三十一条の合併等の認可の審査») : Prop :=
   ¬ x.«第三十一条の合併等の審査基準に関する判断».«合併等が金融機関相互間の適正な競争関係を阻害する等金融秩序を乱すおそれがある» = true
@@ -165,9 +168,7 @@ instance (x : «第三十一条の合併等の認可の審査») :
 
 /-- 第一項第三号: 前条の認可の申請をした銀行又は合併により設立される銀行が、合併等の後に、その業務を
 的確、公正かつ効率的に遂行する見込みが確実であること。 -/
-@[provision "31/1/3", term "合併等の後に業務を的確、公正かつ効率的に遂行する見込みが確実"
-    en "certain prospect of performing business properly, fairly and efficiently after the merger, etc."
-    status "open"]
+@[provision "31/1/3", term "合併等の後に、その業務を的確、公正かつ効率的に遂行する見込みが確実" en "certain prospect of performing business properly, fairly and efficiently after the merger, etc." status "open"]
 def «第三十一条第一項第三号の基準» (x : «第三十一条の合併等の認可の審査») : Prop :=
   «第三十一条第一項第三号の審査の対象となる銀行がある» x ∧
   x.«第三十一条の合併等の審査基準に関する判断».«合併等の後に業務を的確公正かつ効率的に遂行する見込みが確実である» = true
@@ -176,7 +177,7 @@ instance (x : «第三十一条の合併等の認可の審査») : Decidable («
   unfold «第三十一条第一項第三号の基準»; infer_instance
 
 /-- 第一項: 合併等が次に掲げる基準（第一号〜第三号）のすべてに適合する。 -/
-@[provision "31/1", term "合併等の認可の基準" en "standards for authorization of a merger, etc."]
+@[provision "31/1", term "次に掲げる基準に適合する" en "meets the standards for authorization of a merger, etc."]
 def «第三十一条第一項の基準に適合する» (x : «第三十一条の合併等の認可の審査») : Prop :=
   «第三十一条第一項第一号の基準» x ∧ «第三十一条第一項第二号の基準» x ∧ «第三十一条第一項第三号の基準» x
 
@@ -185,7 +186,7 @@ instance (x : «第三十一条の合併等の認可の審査») : Decidable («
 
 /-- 第一項: 内閣総理大臣は、前条の認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査
 しなければならない（期限の定めはない。）。 -/
-@[provision "31/1", term "合併等の認可の審査" en "examination of an application for authorization of a merger, etc."]
+@[provision "31/1", term "合併等の認可の審査" paraphrase "基準に適合するかどうかを審査しなければならない" en "examination of an application for authorization of a merger, etc."]
 def «第三十一条第一項の審査義務» (x : «第三十一条の合併等の認可の審査») : Option Deadline :=
   if «第三十一条第一項の前条の認可の申請があつた» x then some .continuing else none
 

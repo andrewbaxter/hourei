@@ -83,6 +83,8 @@ structure «受託機関の指定の取消し» where
   /-- 取消しの日（処分のあつた日）。 -/
   «指定の取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35_5/1/5", term "取消しの根拠" paraphrase "第三十五条の十四第二項の規定により指定を取り消され" en "basis of the revocation"] «割賦販売法».«受託機関の指定の取消し».«根拠»
+attribute [provision "35_5/1/5", term "取消しの日" en "date of the revocation"] «割賦販売法».«受託機関の指定の取消し».«指定の取消しの日»
 
 /-- 第六号・第七号ハ: 刑の種類。 -/
 @[provision "35_5/1/6"]
@@ -106,6 +108,9 @@ structure «受託機関の欠格に係る刑» where
   受けることがなくなつてもいなければ（執行中、執行猶予中）none。 -/
   «刑の執行を終わり又は受けることがなくなつた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_5/1/6", term "刑の種類" paraphrase "罰金の刑に処せられ" en "type of punishment"] «割賦販売法».«受託機関の欠格に係る刑».«種類»
+attribute [provision "35_5/1/6", term "この法律の規定により処せられた" paraphrase "この法律の規定により罰金の刑に処せられ" en "was imposed under this Act"] «割賦販売法».«受託機関の欠格に係る刑».«この法律の規定による»
+attribute [provision "35_5/1/6", term "その刑の執行を終わり、又は執行を受けることがなくなつた日" en "date on which execution of the sentence was completed or ceased to apply"] «割賦販売法».«受託機関の欠格に係る刑».«刑の執行を終わり又は受けることがなくなつた日»
 
 /-- 第七号ニ: その者が役員であつた指定受託機関が受けた指定の取消し。 -/
 @[provision "35_5/1/7/4"]
@@ -115,9 +120,10 @@ structure «役員であつた指定受託機関の取消し» where
   /-- その者がその指定受託機関の役員を退いた日。処分のあつた日に在任していれば none。 -/
   «役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_5/1/7/4", term "役員を退いた日" paraphrase "その処分のあつた日前三十日以内にその指定受託機関の役員であつた者" en "date on which the person left office as an officer"] «割賦販売法».«役員であつた指定受託機関の取消し».«役員を退いた日»
 
 /-- 第七号: 役員一人に関する事実。 -/
-@[provision "35_5/1/7"]
+@[provision "35_5/1/7", party, aspect «自然人»]
 structure «受託機関の役員» where
   /-- 第七号イ: 心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者に
   該当するか（委任事項）。 -/
@@ -148,6 +154,7 @@ structure «受託機関の書類の内容» where
   /-- 事業の適正な運営を確保するのに十分であるか（判断を要する事項）。 -/
   «事業の適正な運営を確保するのに十分である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_5/1/3", term "法令に違反する" paraphrase "業務方法書若しくは事業計画書の内容が法令に違反し" en "violates laws and regulations"] «割賦販売法».«受託機関の書類の内容».«法令に違反する»
 
 /-- 第三十五条の五の各号の判断に要する、指定の申請者又は指定受託機関に関する事実。 -/
 @[provision "35_5/1"]
@@ -175,6 +182,7 @@ structure «受託機関の事実» where
   /-- 第七号: 役員。 -/
   «役員» : List «受託機関の役員»
   deriving Repr, DecidableEq
+attribute [provision "35_5/1/1", term "組織" paraphrase "資本金の額が五千万円以上の株式会社" en "organization"] «割賦販売法».«受託機関の事実».«組織»
 
 /-! ## 指定受託機関 -/
 
@@ -188,8 +196,7 @@ instance (x : «受託機関») : Decidable («指定受託機関» x) := by
 /-! ## 共通の判断 -/
 
 /-- 第五号・第七号ニ: 第三十五条の十四第二項の規定による指定の取消し。 -/
-@[provision "35_5/1/5", term "第三十五条の十四第二項の規定による指定の取消し"
-    en "revocation of designation under Article 35-14(2)"]
+@[provision "35_5/1/5", term "第三十五条の十四第二項の規定により指定を取り消され" en "had its designation revoked under Article 35-14, paragraph 2"]
 def «第三十五条の十四第二項の規定による取消し» (c : «受託機関の指定の取消し») : Prop :=
   c.«根拠» = .«第三十五条の十四第二項»
 
@@ -263,7 +270,7 @@ instance (x : «受託機関の事実») : Decidable («第三十五条の五第
   unfold «第三十五条の五第二号»; infer_instance
 
 /-- 第三号: 事業の適正な運営を確保するのに十分である（判断を要する事項）。 -/
-@[provision "35_5/1/3", term "事業の適正な運営を確保するのに十分（受託事業）"
+@[provision "35_5/1/3", term "事業の適正な運営を確保するのに十分" context "受託事業"
     en "sufficient to ensure proper operation of the business (trust business)" status "open"]
 def «事業の適正な運営を確保するのに十分» (d : «受託機関の書類の内容») : Prop :=
   d.«事業の適正な運営を確保するのに十分である» = true
@@ -292,7 +299,7 @@ instance (x : «受託機関の事実») : Decidable («第三十五条の五第
 
 /-- 第四号: 前受業務保証金供託委託契約約款の内容が経済産業省令で定める基準に適合する（委任事項。
 施行規則が符号化されるまでは入力。）。 -/
-@[provision "35_5/1/4", term "経済産業省令で定める基準（前受業務保証金供託委託契約約款）"
+@[provision "35_5/1/4", term "経済産業省令で定める基準" context "前受業務保証金供託委託契約約款"
     en "standards specified by Ordinance of METI (terms of deposit entrustment contracts)"
     status "delegated"]
 def «約款の内容が経済産業省令で定める基準に適合する» (x : «受託機関の事実») : Prop :=
@@ -331,7 +338,7 @@ instance («基準日» : Date) (x : «受託機関の事実») : Decidable («�
 /-- 第七号イ: 心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者
 （委任事項。施行規則が符号化されるまでは入力。）。 -/
 @[provision "35_5/1/7/1",
-  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者（指定受託機関の役員）"
+  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者" context "指定受託機関の役員"
     en "person specified by Ordinance of METI as unable to properly perform duties due to a mental or physical disorder (officer of a designated trust institution)"
     status "delegated"]
 def «第三十五条の五第七号イ» (r : «受託機関の役員») : Prop :=
@@ -409,7 +416,7 @@ instance («基準日» : Date) (x : «受託機関の事実») :
 
 /-- 第一項: 経済産業大臣は、指定を申請した者が次の各号のいずれかに該当すると認めるときは、その
 指定をしてはならない。基準日はその判断をする日。 -/
-@[provision "35_5/1", term "指定の拒否（受託事業）" en "refusal of designation (trust business)"]
+@[provision "35_5/1", term "指定の拒否" context "受託事業" paraphrase "その指定をしてはならない" en "refusal of designation (trust business)"]
 def «受託事業の指定をしてはならない» («基準日» : Date) (x : «受託機関の事実») : Prop :=
   «指定を申請した» x.«受託機関» ∧ «第三十五条の五各号のいずれかに該当する» «基準日» x
 

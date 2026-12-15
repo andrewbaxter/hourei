@@ -37,8 +37,7 @@ structure «第三十五条の三の三十の事実» where
 /-- 第一項: 登録個別信用購入あつせん業者は、自己の名義をもつて、他人に個別信用購入あつせんを業として
 営ませてはならない。この禁止に違反する: 登録個別信用購入あつせん業者が、自己の名義をもつて、他人に
 個別信用購入あつせんを業として営ませた。 -/
-@[provision "35_3_30/1", term "名義貸しの禁止（登録個別信用購入あつせん業者）"
-    en "prohibition of name lending (registered individual credit purchase intermediary)"]
+@[provision "35_3_30/1", term "名義貸しの禁止" context "登録個別信用購入あつせん業者" paraphrase "自己の名義をもつて、他人に個別信用購入あつせんを業として営ませてはならない" en "prohibition of name lending"]
 def «第三十五条の三の三十の禁止に違反する» (x : «第三十五条の三の三十の事実») : Prop :=
   «登録個別信用購入あつせん業者» x.«登録» ∧
   ∃ p ∈ x.«自己の名義をもつて営ませた他人», «個別信用購入あつせん業者» p

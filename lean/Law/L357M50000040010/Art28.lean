@@ -90,9 +90,11 @@ structure «第二十八条の配慮事項に関する判断» where
   から適当であるか。 -/
   «第二十八条_業務の内容及び方法が預金者等の保護その他信用秩序の維持の観点から適当である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "28/2/3", term "外国銀行支店の業務を的確、公正かつ効率的に遂行することができる" paraphrase "外国銀行支店の業務を的確、公正かつ効率的に遂行することができ" en "is able to conduct the branch's business properly, fairly and efficiently"] «銀行法施行規則».«第二十八条の配慮事項に関する判断».«第二十八条_外国銀行支店の業務を的確公正かつ効率的に遂行することができる»
+attribute [provision "28/2/3", term "十分な社会的な信用を有する" en "has sufficient social credibility"] «銀行法施行規則».«第二十八条の配慮事項に関する判断».«第二十八条_外国銀行が十分な社会的な信用を有する»
 
 /-- 外国銀行の営業の免許の申請一件に関する事実。 -/
-@[provision "28/1", term "外国銀行の営業の免許の申請" en "application by a foreign bank for a business licence"]
+@[provision "28/1", term "外国銀行の営業の免許の申請" paraphrase "法第四条第一項の規定による営業の免許を受けようとするとき" en "application by a foreign bank for a business licence"]
 structure «第二十八条の免許の申請» where
   /-- 申請に係る外国銀行支店とその資本金に対応する資産に関する事実（施行令第十三条。外国銀行の事実（法第
   四十七条）を含む。）。 -/
@@ -112,6 +114,11 @@ structure «第二十八条の免許の申請» where
   /-- 第二項: 内閣総理大臣が第二項各号に掲げる事項に配慮したか（判断を要する事項）。 -/
   «第二十八条_内閣総理大臣が第二項各号の事項に配慮した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "28/1/10", term "外国銀行支店の設置が外国の行政機関の許可等を要する" paraphrase "当該申請に係る外国銀行支店の設置が外国の行政機関の許可、認可その他の行為" en "the establishment of the branch requires a permission, authorization or other act of a foreign administrative agency"] «銀行法施行規則».«第二十八条の免許の申請».«第二十八条_外国銀行支店の設置が外国の行政機関の許可等を要する»
+attribute [provision "28/1", term "免許申請書に添付した書面" paraphrase "免許申請書に次に掲げる書面を添付して" en "documents attached to the licence application"] «銀行法施行規則».«第二十八条の免許の申請».«第二十八条_添付した書面»
+attribute [provision "28/1", term "免許申請書を金融庁長官を経由して内閣総理大臣に提出した" paraphrase "金融庁長官を経由して内閣総理大臣に提出しなければならない" en "has submitted the licence application to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十八条の免許の申請».«第二十八条_免許申請書を金融庁長官を経由して内閣総理大臣に提出した»
+attribute [provision "28/1", term "免許申請書を提出した日" paraphrase "金融庁長官を経由して内閣総理大臣に提出しなければならない" en "date on which the licence application was submitted"] «銀行法施行規則».«第二十八条の免許の申請».«第二十八条_免許申請書を提出した日»
+attribute [provision "28/2", term "次に掲げる事項に配慮した" paraphrase "次に掲げる事項に配慮するものとする" en "has been examined with consideration of the listed matters"] «銀行法施行規則».«第二十八条の免許の申請».«第二十八条_内閣総理大臣が第二項各号の事項に配慮した»
 
 /-- 申請に係る外国銀行の事実（法第四十七条）。 -/
 @[provision "28/1"]
@@ -200,8 +207,7 @@ def «第二十八条第一項の添付書面» (x : «第二十八条の免許�
 /-- 第一項: 外国銀行は、主たる外国銀行支店を定めて法第四条第一項の規定による営業の免許を受けようとするときは、
 免許申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない。時期の定めは
 ないので、免許を要する営業を開始しようとする日に対する「あらかじめ」とする。 -/
-@[provision "28/1", term "外国銀行の免許申請書の提出義務"
-    en "duty of a foreign bank to submit a licence application"]
+@[provision "28/1", term "外国銀行の免許申請書の提出義務" paraphrase "免許申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない" en "duty of a foreign bank to submit a licence application"]
 def «第二十八条第一項の免許申請書の提出義務» (x : «第二十八条の免許の申請») : Option Deadline :=
   if «第二十八条第一項_主たる外国銀行支店を定めて免許を受けようとする» x then
     some (.inAdvanceOf («第二十八条_外国銀行の事実» x).«第四十七条_日本において営業を開始しようとする日»)
@@ -257,8 +263,7 @@ instance (x : «第二十八条の免許の申請») : Decidable («第二十八
 
 /-- 第二項第二号: 事業開始後三事業年度を経過する日までの間に当該申請に係る外国銀行支店の一の事業年度における
 当期利益が見込まれること（判断を要する事項）。 -/
-@[provision "28/2/2", term "三事業年度を経過する日までの間に当期利益が見込まれる（外国銀行支店）"
-    en "profit expected within three business years (foreign bank branch)" status "open"]
+@[provision "28/2/2", term "事業開始後三事業年度を経過する日までの間に当該申請に係る外国銀行支店の一の事業年度における当期利益が見込まれる" en "profit for a business year of the branch is expected within three business years after commencing business" status "open"]
 def «第二十八条第二項第二号の事項» (x : «第二十八条の免許の申請») : Prop :=
   x.«第二十八条_配慮事項に関する判断».«第二十八条_三事業年度を経過する日までの間に一の事業年度における当期利益が見込まれる» =
     true
@@ -269,9 +274,7 @@ instance (x : «第二十八条の免許の申請») : Decidable («第二十八
 /-- 第二項第三号: 当該申請に係る外国銀行支店の業務に関する十分な知識及び経験を有する日本における代表者又は
 従業員の確保の状況、外国銀行支店の経営管理に係る体制等に照らし、当該申請をした外国銀行が外国銀行支店の業務を
 的確、公正かつ効率的に遂行することができ、かつ、十分な社会的な信用を有する者であること（判断を要する事項）。 -/
-@[provision "28/2/3", term "外国銀行支店の業務を的確公正かつ効率的に遂行でき十分な社会的な信用を有する"
-    en "able to conduct the branch's business properly, fairly and efficiently and having sufficient social credibility"
-    status "open"]
+@[provision "28/2/3", term "外国銀行支店の業務を的確、公正かつ効率的に遂行することができ、かつ、十分な社会的な信用を有する者である" en "is able to conduct the branch's business properly, fairly and efficiently and has sufficient social credibility" status "open"]
 def «第二十八条第二項第三号の事項» (x : «第二十八条の免許の申請») : Prop :=
   «第四十七条_外国銀行である» («第二十八条_外国銀行の事実» x) ∧
   x.«第二十八条_配慮事項に関する判断».«第二十八条_外国銀行支店の業務を的確公正かつ効率的に遂行することができる» =
@@ -283,9 +286,7 @@ instance (x : «第二十八条の免許の申請») : Decidable («第二十八
 
 /-- 第二項第四号: 当該申請に係る外国銀行支店の業務の内容及び方法が預金者等の保護その他信用秩序の維持の観点
 から適当であること（判断を要する事項）。 -/
-@[provision "28/2/4", term "業務の内容及び方法が信用秩序の維持の観点から適当（外国銀行支店）"
-    en "content and methods of business appropriate for depositor protection and credit order (foreign bank branch)"
-    status "open"]
+@[provision "28/2/4", term "当該申請に係る外国銀行支店の業務の内容及び方法が預金者等の保護その他信用秩序の維持の観点から適当である" en "the content and methods of the branch's business are appropriate for protecting depositors, etc. and maintaining the credit order" status "open"]
 def «第二十八条第二項第四号の事項» (x : «第二十八条の免許の申請») : Prop :=
   x.«第二十八条_配慮事項に関する判断».«第二十八条_業務の内容及び方法が預金者等の保護その他信用秩序の維持の観点から適当である» =
     true
@@ -318,8 +319,7 @@ instance (x : «第二十八条の免許の申請») :
 
 /-- 第二項: 内閣総理大臣は、前項の免許の申請に係る法第四条第二項の規定による審査をするときは、次に掲げる事項に
 配慮するものとする。期限の定めはない。 -/
-@[provision "28/2", term "外国銀行の免許の審査における配慮"
-    en "considerations in examining a foreign bank's licence application"]
+@[provision "28/2", term "外国銀行の免許の審査における配慮" paraphrase "次に掲げる事項に配慮するものとする" en "considerations in examining a foreign bank's licence application"]
 def «第二十八条第二項の配慮義務» (x : «第二十八条の免許の申請») : Option Deadline :=
   if «第二十八条第二項_前項の免許の申請に係る審査をする» x then some .continuing else none
 

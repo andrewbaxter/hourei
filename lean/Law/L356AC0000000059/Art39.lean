@@ -47,6 +47,7 @@ structure «第三十九条の事実» where
   /-- その者に生じた会社法第四百七十一条各号の事由。 -/
   «第三十九条の生じた事由» : «会社法第四百七十一条の事由»
   deriving Repr, DecidableEq
+attribute [provision "39/1", term "会社法第四百七十一条各号に掲げる事由" paraphrase "会社法第四百七十一条第一号及び第二号（解散の事由）" en "ground under the items of Article 471 of the Companies Act that has arisen"] «銀行法».«第三十九条の事実».«第三十九条の生じた事由»
 
 -- PLACEHOLDER 417AC0000000086:471 «会社法第四百七十一条の解散の事由»
 /-- 会社法第四百七十一条: 株式会社は、次に掲げる事由によつて解散する（同条各号の事由）。会社法が
@@ -70,7 +71,7 @@ instance (e : «会社法第四百七十一条の事由») :
 
 /-- 第三十九条: 銀行は、会社法第四百七十一条第一号及び第二号の規定にかかわらず、同条第一号又は
 第二号に掲げる事由によつては、解散しない。 -/
-@[provision "39/1", term "定款の解散事由の規定の効力" en "effect of articles' grounds for dissolution"]
+@[provision "39/1", term "同条第一号又は第二号に掲げる事由によつては、解散しない" en "does not dissolve on the grounds in item 1 or 2 of Article 471 of the Companies Act"]
 def «第三十九条_銀行は解散しない» (x : «第三十九条の事実») : Prop :=
   «銀行» x.«第三十九条の解散が問われる者» ∧
   «第三十九条_同条第一号又は第二号に掲げる事由» x.«第三十九条の生じた事由»

@@ -46,6 +46,9 @@ structure «第五十二条の六十一の十一の基準の事実» where
   /-- 第二項: 基準に、その他の内閣府令で定める事項が含まれているか（委任事項）。 -/
   «第五十二条の六十一の十一_基準に第二項の内閣府令で定める事項が含まれている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_11/1", term "電子決済等代行業者に求める事項の基準を作成している" paraphrase "電子決済等代行業者に求める事項の基準を作成し" en "has prepared criteria for the matters required of electronic payment intermediary service providers"] «銀行法».«第五十二条の六十一の十一の基準の事実».«第五十二条の六十一の十一_電子決済等代行業者に求める事項の基準を作成している»
+attribute [provision "52_61_11/1", term "基準をインターネットの利用その他の方法により公表している" paraphrase "インターネットの利用その他の方法により公表しなければならない" en "publishes the criteria through the internet or by other means"] «銀行法».«第五十二条の六十一の十一の基準の事実».«第五十二条の六十一の十一_基準をインターネットの利用その他の方法により公表している»
+attribute [provision "52_61_11/2", term "利用者に関する情報の適正な取扱い及び安全管理のために行うべき措置が含まれている" paraphrase "利用者に関する情報の適正な取扱い及び安全管理のために行うべき措置" en "includes measures to be taken for the proper handling and security management of information on users"] «銀行法».«第五十二条の六十一の十一の基準の事実».«第五十二条の六十一の十一_基準に利用者に関する情報の適正な取扱い及び安全管理のための措置が含まれている»
 
 /-- 第三項: 銀行が一の電子決済等代行業者と前条第一項の契約を締結するに当たつての取扱いに関する事実。 -/
 @[provision "52_61_11/3"]
@@ -57,14 +60,13 @@ structure «第五十二条の六十一の十一第三項の事実» where
   /-- 当該銀行が、契約の締結に当たつて相手方に対して差別的な取扱いを行い、それが不当であるか（評価を要する）。 -/
   «第五十二条の六十一の十一_相手方に対して不当に差別的な取扱いを行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_11/3", term "第一項の基準を満たす" en "meets the bank's criteria under paragraph 1"] «銀行法».«第五十二条の六十一の十一第三項の事実».«第五十二条の六十一の十一_相手方が銀行の第一項の基準を満たす»
 
 /-! ## 第一項 基準の作成及び公表 -/
 
 /-- 第一項: 内閣府令で定めるところにより（基準の公表の方法。銀行法施行規則第三十四条の六十四の十八は
 未符号化であり入力とする。）。 -/
-@[provision "52_61_11/1", term "電子決済等代行業者に求める事項の基準の公表の内閣府令で定める方法"
-    en "manner of publication of the bank's criteria specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "52_61_11/1", term "内閣府令で定めるところ" context "第五十二条の六十一の十一第一項" en "manner of publication of the bank's criteria specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の六十一の十一第一項_公表が内閣府令で定めるところによる»
     (x : «第五十二条の六十一の十一の基準の事実») : Prop :=
   x.«第五十二条の六十一の十一_基準の公表が内閣府令で定めるところによる» = true
@@ -76,8 +78,7 @@ instance (x : «第五十二条の六十一の十一の基準の事実») :
 /-- 第一項: 銀行は、前条第一項の契約を締結するに当たつて電子決済等代行業者に求める事項の基準を作成し、
 内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければならない（期限の
 定めのない継続的な義務）。 -/
-@[provision "52_61_11/1", term "電子決済等代行業者に求める事項の基準の作成及び公表義務"
-    en "duty of a bank to establish and publish criteria for electronic payment intermediaries"]
+@[provision "52_61_11/1", term "電子決済等代行業者に求める事項の基準の作成及び公表義務" paraphrase "電子決済等代行業者に求める事項の基準を作成し、内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければならない" en "duty of a bank to establish and publish criteria for electronic payment intermediaries"]
 def «第五十二条の六十一の十一第一項_基準の作成及び公表義務» (x : «第五十二条の六十一の十一の基準の事実») :
     Option Deadline :=
   if «銀行» x.«第五十二条の六十一の十一_基準を作成すべき者» then some .continuing else none
@@ -99,9 +100,7 @@ instance (x : «第五十二条の六十一の十一の基準の事実») :
 
 /-- 第二項: その他の内閣府令で定める事項（銀行法施行規則第三十四条の六十四の十九は未符号化であり入力と
 する。）。 -/
-@[provision "52_61_11/2", term "電子決済等代行業者に求める事項の基準に含まれる内閣府令で定める事項"
-    en "matters to be included in the bank's criteria specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "52_61_11/2", term "内閣府令で定める事項" context "第五十二条の六十一の十一第二項" en "matters to be included in the bank's criteria specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の六十一の十一第二項_内閣府令で定める事項が含まれる»
     (x : «第五十二条の六十一の十一の基準の事実») : Prop :=
   x.«第五十二条の六十一の十一_基準に第二項の内閣府令で定める事項が含まれている» = true
@@ -113,8 +112,7 @@ instance (x : «第五十二条の六十一の十一の基準の事実») :
 /-- 第二項: 前項の求める事項には、前条第一項の契約の相手方となる電子決済等代行業者が電子決済等代行業の
 業務に関して取得する利用者に関する情報の適正な取扱い及び安全管理のために行うべき措置その他の内閣府令で
 定める事項が含まれるものとする（基準を作成すべき銀行が負う、期限の定めのない継続的な義務）。 -/
-@[provision "52_61_11/2", term "電子決済等代行業者に求める事項の基準に含めるべき事項"
-    en "matters to be included in the bank's criteria for electronic payment intermediaries"]
+@[provision "52_61_11/2", term "電子決済等代行業者に求める事項の基準に含めるべき事項" paraphrase "内閣府令で定める事項が含まれるものとする" en "matters to be included in the bank's criteria for electronic payment intermediaries"]
 def «第五十二条の六十一の十一第二項_基準に含める義務» (x : «第五十二条の六十一の十一の基準の事実») :
     Option Deadline :=
   if «銀行» x.«第五十二条の六十一の十一_基準を作成すべき者» then some .continuing else none
@@ -148,8 +146,7 @@ instance (x : «第五十二条の六十一の十一第三項の事実») :
 /-- 第三項: 銀行は、前条第一項の契約を締結するに当たつて、第一項の基準を満たす電子決済等代行業者に
 対して、不当に差別的な取扱いを行つてはならない。前条第一項の契約（銀行と電子決済等代行業者との契約）を
 締結するに当たり、基準を満たす相手方に対してそのような取扱いを行えば、本項に違反する。 -/
-@[provision "52_61_11/3", term "基準を満たす電子決済等代行業者に対する不当な差別的取扱いの禁止"
-    en "prohibition of unjust discrimination against intermediaries meeting the bank's criteria"]
+@[provision "52_61_11/3", term "基準を満たす電子決済等代行業者に対する不当な差別的取扱いの禁止" paraphrase "不当に差別的な取扱いを行つてはならない" en "prohibition of unjust discrimination against intermediaries meeting the bank's criteria"]
 def «第五十二条の六十一の十一第三項違反» (x : «第五十二条の六十一の十一第三項の事実») : Prop :=
   «銀行» x.«第五十二条の六十一の十一_締結する前条第一項の契約».«当該各号の銀行» ∧
   «第五十二条の六十一の十第一項の義務が生ずる» x.«第五十二条の六十一の十一_締結する前条第一項の契約» ∧

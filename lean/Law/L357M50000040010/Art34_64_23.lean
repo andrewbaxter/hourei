@@ -51,6 +51,11 @@ structure «第三十四条の六十四の二十三の役員に係る書類» wh
   /-- 第五号: 当該旧氏及び名を証する書面を添付したか。 -/
   «代行事業者協会の認定申請の役員の旧氏及び名を証する書面を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_23/1/4", term "役員の履歴書を添付した" paraphrase "役員の履歴書" en "has attached the officers' resumes"] «銀行法施行規則».«第三十四条の六十四の二十三の役員に係る書類».«代行事業者協会の認定申請の役員の履歴書を添付した»
+attribute [provision "34_64_23/1/4", term "役員の住民票の抄本又はこれに代わる書面を添付した" paraphrase "住民票の抄本又はこれに代わる書面" en "has attached extracts of the officers' resident records or substitute documents"] «銀行法施行規則».«第三十四条の六十四の二十三の役員に係る書類».«代行事業者協会の認定申請の役員の住民票の抄本又はこれに代わる書面を添付した»
+attribute [provision "34_64_23/1/5", term "役員の旧氏及び名を当該役員の氏名に併せて令第十六条の十第一項の申請書に記載した" en "has stated an officer's former surname and given name together with the officer's name in the application"] «銀行法施行規則».«第三十四条の六十四の二十三の役員に係る書類».«代行事業者協会の認定申請書に役員の旧氏及び名を氏名に併せて記載した»
+attribute [provision "34_64_23/1/5", term "前号に掲げる書類が当該旧氏及び名を証するものである" paraphrase "前号に掲げる書類が当該旧氏及び名を証するものでない" en "the documents in the preceding item certify the former surname and given name"] «銀行法施行規則».«第三十四条の六十四の二十三の役員に係る書類».«代行事業者協会の認定申請の役員の住民票の抄本等が旧氏及び名を証する»
+attribute [provision "34_64_23/1/5", term "当該旧氏及び名を証する書面を添付した" paraphrase "当該旧氏及び名を証する書面" en "has attached a document certifying the former surname and given name"] «銀行法施行規則».«第三十四条の六十四の二十三の役員に係る書類».«代行事業者協会の認定申請の役員の旧氏及び名を証する書面を添付した»
 
 /-- 令第十六条の十第二項の内閣府令で定める書類（本条各号の書類）の添付に関する事実。 -/
 @[provision "34_64_23/1"]
@@ -77,6 +82,13 @@ structure «第三十四条の六十四の二十三の添付書類» where
   /-- 第六号: その他参考となるべき事項を記載した書類を添付したか。 -/
   «代行事業者協会の認定申請の参考となるべき事項を記載した書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_23/1/1", term "認定業務の実施の方法を記載した書類を添付した" paraphrase "実施の方法を記載した書類" en "has attached a document describing the method of conducting the certified business"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会の認定業務の実施の方法を記載した書類を添付した»
+attribute [provision "34_64_23/1/2", term "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した" paraphrase "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類" en "has attached a document showing that it has sufficient knowledge and ability to conduct the certified business properly and reliably"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会の認定業務を行うに足りる知識及び能力を有することを明らかにする書類を添付した»
+attribute [provision "34_64_23/1/3", term "申請の日" en "date of the application"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会の認定の申請の日»
+attribute [provision "34_64_23/1/3", term "申請の日の属する事業年度の開始の日" paraphrase "申請の日の属する事業年度" en "first day of the business year that includes the date of the application"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会の認定の申請の日の属する事業年度の開始の日»
+attribute [provision "34_64_23/1/3", term "設立の日" paraphrase "その設立の時" en "date of incorporation"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«認定を申請した代行事業者協会の設立の日»
+attribute [provision "34_64_23/1/3", term "財産的基礎を有することを明らかにする書類の時点" paraphrase "最近の事業年度" en "reference date of the document showing the financial basis"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会が添付した財産的基礎を明らかにする書類の時点»
+attribute [provision "34_64_23/1/6", term "その他参考となるべき事項を記載した書類を添付した" paraphrase "その他参考となるべき事項を記載した書類" en "has attached a document stating other matters for reference"] «銀行法施行規則».«第三十四条の六十四の二十三の添付書類».«代行事業者協会の認定申請の参考となるべき事項を記載した書類を添付した»
 
 /-- 第一号: 認定業務（法第五十二条の六十一の十九に規定する認定業務）の実施の方法を記載した書類。 -/
 @[provision "34_64_23/1/1"]

@@ -49,6 +49,8 @@ structure «第五十二条の七十八の変更» where
   /-- 変更があつた事項。 -/
   «第五十二条の七十八_変更があつた事項» : «第五十二条の七十八_変更があつた事項の別»
   deriving Repr, DecidableEq
+attribute [provision "52_78/1", term "変更があつた日" paraphrase "変更があつたとき" en "date of the change"] «銀行法».«第五十二条の七十八の変更».«第五十二条の七十八_変更があつた日»
+attribute [provision "52_78/1", term "変更があつた事項" paraphrase "第五十二条の六十三第一項第二号から第四号までに掲げる事項に変更があつた" en "matter that has changed"] «銀行法».«第五十二条の七十八の変更».«第五十二条の七十八_変更があつた事項»
 
 /-- 第五十二条の七十八の判断に必要な、ある者の一の変更とその届出及び告示に関する事実。 -/
 @[provision "52_78"]
@@ -62,6 +64,8 @@ structure «第五十二条の七十八の事実» where
   /-- 第二項: 内閣総理大臣がその旨を官報で告示したか。 -/
   «第五十二条の七十八_変更の旨を官報で告示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_78/1", term "その旨を内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notifying the Prime Minister of the change"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更の旨を届け出た日»
+attribute [provision "52_78/2", term "その旨を官報で告示した" paraphrase "その旨を官報で告示しなければならない" en "public notice of the change has been given in the Official Gazette"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更の旨を官報で告示した»
 
 /-! ## 第一項 -/
 
@@ -101,8 +105,7 @@ instance (x : «第五十二条の七十八の事実») : Decidable («第五十
 /-- 第一項: 指定紛争解決機関は、第五十二条の六十三第一項第二号から第四号までに掲げる事項に変更があつたときは、
 その旨を内閣総理大臣に届け出なければならない。期限の定めはないので、変更の時から継続する義務（`.continuing`）
 とする。 -/
-@[provision "52_78/1", term "指定紛争解決機関の変更の届出"
-    en "notification of changes by a designated dispute resolution organization"]
+@[provision "52_78/1", term "指定紛争解決機関の変更の届出" paraphrase "変更があつたときは、その旨を内閣総理大臣に届け出なければならない" en "notification of changes by a designated dispute resolution organization"]
 def «第五十二条の七十八第一項_変更の届出義務» (x : «第五十二条の七十八の事実») : Option Deadline :=
   if «第五十二条の七十八第一項_届出義務が生ずる» x then some .continuing else none
 
@@ -142,8 +145,7 @@ instance (x : «第五十二条の七十八の事実») :
 /-- 第二項: 内閣総理大臣は、前項の規定により指定紛争解決機関の商号若しくは名称又は主たる営業所若しくは事務所の
 所在地の変更の届出があつたときは、その旨を官報で告示しなければならない。期限の定めはないので `.continuing`
 とする。 -/
-@[provision "52_78/2", term "指定紛争解決機関の変更の告示"
-    en "public notice of changes of a designated dispute resolution organization"]
+@[provision "52_78/2", term "指定紛争解決機関の変更の告示" paraphrase "その旨を官報で告示しなければならない" en "public notice of changes of a designated dispute resolution organization"]
 def «第五十二条の七十八第二項_変更の告示義務» (x : «第五十二条の七十八の事実») : Option Deadline :=
   if «第五十二条の七十八第二項_告示を要する届出があつた» x then some .continuing else none
 

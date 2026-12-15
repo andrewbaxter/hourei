@@ -74,6 +74,11 @@ structure «第五十二条の六十の七_変更» where
   /-- 第三項: 内閣総理大臣が、届出を受理し、届出があつた事項を電子決済等取扱業者登録簿に登録したか。 -/
   «第五十二条の六十の七第三項_届出があつた事項を登録簿に登録した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_7/2", term "変更する事項" paraphrase "第五十二条の六十の四第一項各号に掲げる事項" en "matter to be changed"] «銀行法».«第五十二条の六十の七_変更».«第五十二条の六十の七_変更する事項»
+attribute [provision "52_60_7/2", term "変更の日" paraphrase "その日から三十日以内に" en "date of the change"] «銀行法».«第五十二条の六十の七_変更».«第五十二条の六十の七_変更の日»
+attribute [provision "52_60_7/1", term "その旨を内閣総理大臣に届け出た日" context "第五十二条の六十の七第一項" paraphrase "あらかじめ、その旨を内閣総理大臣に届け出なければならない" en "date of the advance notification to the Prime Minister"] «銀行法».«第五十二条の六十の七_変更».«第五十二条の六十の七第一項_届け出た日»
+attribute [provision "52_60_7/2", term "その旨を内閣総理大臣に届け出た日" context "第五十二条の六十の七第二項" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "date of the notification of the change to the Prime Minister"] «銀行法».«第五十二条の六十の七_変更».«第五十二条の六十の七第二項_届け出た日»
+attribute [provision "52_60_7/3", term "届出があつた事項を電子決済等取扱業者登録簿に登録した" paraphrase "届出があつた事項を電子決済等取扱業者登録簿に登録しなければならない" en "has entered the notified matters in the register of electronic payment handling service providers"] «銀行法».«第五十二条の六十の七_変更».«第五十二条の六十の七第三項_届出があつた事項を登録簿に登録した»
 
 /-- 本条の判断に必要な、一の電子決済等取扱業者の変更に関する事実。 -/
 @[provision "52_60_7/1"]
@@ -88,6 +93,7 @@ structure «第五十二条の六十の七の事実» where
   これと別に休日として扱う。 -/
   «第五十二条の六十の七_行政機関の休日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_7/2", term "行政機関の休日" paraphrase "その日から三十日以内に" en "holidays of the administrative organ"] «銀行法».«第五十二条の六十の七の事実».«第五十二条の六十の七_行政機関の休日»
 
 /-- 届出をする者が電子決済等取扱業者である。 -/
 @[provision "52_60_7/1"]
@@ -113,9 +119,7 @@ instance (c : «第五十二条の六十の七_変更») :
 
 /-- 第一項括弧書: 電子決済等取扱業の顧客の保護に欠け、又は電子決済等取扱業の適正かつ確実な遂行に支障を及ぼす
 おそれが少ない場合として内閣府令で定める場合（委任事項）。 -/
-@[provision "52_60_7/1", term "変更の事前届出を要しない内閣府令で定める場合（電子決済等取扱業者）"
-    en "cases specified by Cabinet Office Order exempt from advance notification of change (electronic payment handling service provider)"
-    status "delegated"]
+@[provision "52_60_7/1", term "内閣府令で定める場合" context "第五十二条の六十の七第一項" en "cases specified by Cabinet Office Order exempt from advance notification of change (electronic payment handling service provider)" status "delegated"]
 def «第五十二条の六十の七第一項の内閣府令で定める場合» (c : «第五十二条の六十の七_変更») : Prop :=
   c.«第五十二条の六十の七第一項_内閣府令で定める場合に当たる» = true
 
@@ -125,8 +129,7 @@ instance (c : «第五十二条の六十の七_変更») :
 
 /-- 第一項: 電子決済等取扱業者は、第五十二条の六十の四第一項第五号又は第六号に掲げる事項のいずれかを変更しよう
 とするとき（内閣府令で定める場合を除く。）は、あらかじめ、その旨を内閣総理大臣に届け出なければならない。 -/
-@[provision "52_60_7/1", term "変更の事前届出（電子決済等取扱業者）"
-    en "advance notification of change (electronic payment handling service provider)"]
+@[provision "52_60_7/1", term "変更の事前届出" context "電子決済等取扱業者" paraphrase "あらかじめ、その旨を内閣総理大臣に届け出なければならない" en "advance notification of change (electronic payment handling service provider)"]
 def «第五十二条の六十の七第一項の届出義務» (x : «第五十二条の六十の七の事実») (c : «第五十二条の六十の七_変更») :
     Option Deadline :=
   if «第五十二条の六十の七_電子決済等取扱業者である» x ∧
@@ -177,9 +180,7 @@ instance (x : «第五十二条の六十の七の事実») (c : «第五十二�
   unfold «第五十二条の六十の七第二項_前項の規定による届出をした»; infer_instance
 
 /-- 第二項: 内閣府令で定める場合（届出を要しない場合。委任事項）。 -/
-@[provision "52_60_7/2", term "変更の届出を要しない内閣府令で定める場合（電子決済等取扱業者）"
-    en "cases specified by Cabinet Office Order exempt from notification of change (electronic payment handling service provider)"
-    status "delegated"]
+@[provision "52_60_7/2", term "内閣府令で定める場合" context "第五十二条の六十の七第二項" en "cases specified by Cabinet Office Order exempt from notification of change (electronic payment handling service provider)" status "delegated"]
 def «第五十二条の六十の七第二項の内閣府令で定める場合» (c : «第五十二条の六十の七_変更») : Prop :=
   c.«第五十二条の六十の七第二項_内閣府令で定める場合に当たる» = true
 
@@ -188,8 +189,7 @@ instance (c : «第五十二条の六十の七_変更») :
   unfold «第五十二条の六十の七第二項の内閣府令で定める場合»; infer_instance
 
 /-- 第二項: 内閣府令で定めるところによる届出（委任事項）。 -/
-@[provision "52_60_7/2", term "変更の届出の方法（電子決済等取扱業者）"
-    en "manner of notification of change (electronic payment handling service provider)" status "delegated"]
+@[provision "52_60_7/2", term "内閣府令で定めるところ" context "第五十二条の六十の七第二項" en "manner of notification of change (electronic payment handling service provider)" status "delegated"]
 def «第五十二条の六十の七第二項の内閣府令で定めるところによる» (c : «第五十二条の六十の七_変更») : Prop :=
   c.«第五十二条の六十の七第二項_届出が内閣府令で定めるところによる» = true
 
@@ -204,8 +204,7 @@ def «第五十二条の六十の七第二項の期間» : Period := .days 30
 /-- 第二項: 電子決済等取扱業者は、第五十二条の六十の四第一項各号に掲げる事項について変更があつたとき（前項の
 規定による届出をした場合を除く。）は、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から
 三十日以内に、その旨を内閣総理大臣に届け出なければならない（末日が行政機関の休日に当たるときは翌開庁日まで）。 -/
-@[provision "52_60_7/2", term "変更の届出（電子決済等取扱業者）"
-    en "notification of change (electronic payment handling service provider)"]
+@[provision "52_60_7/2", term "変更の届出" context "電子決済等取扱業者" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of change (electronic payment handling service provider)"]
 def «第五十二条の六十の七第二項の届出義務» (x : «第五十二条の六十の七の事実») (c : «第五十二条の六十の七_変更») :
     Option Deadline :=
   if «第五十二条の六十の七_電子決済等取扱業者である» x ∧
@@ -252,8 +251,7 @@ instance (x : «第五十二条の六十の七の事実») (c : «第五十二�
 
 /-- 第三項: 内閣総理大臣は、前二項の規定による届出を受理したときは、届出があつた事項を電子決済等取扱業者登録簿
 に登録しなければならない（期限の定めはない。）。 -/
-@[provision "52_60_7/3", term "変更の届出に係る登録簿への登録（電子決済等取扱業者）"
-    en "entry of notified changes in the register (electronic payment handling service provider)"]
+@[provision "52_60_7/3", term "変更の届出に係る登録簿への登録" context "電子決済等取扱業者" paraphrase "届出があつた事項を電子決済等取扱業者登録簿に登録しなければならない" en "entry of notified changes in the register (electronic payment handling service provider)"]
 def «第五十二条の六十の七第三項の登録義務» (x : «第五十二条の六十の七の事実») (c : «第五十二条の六十の七_変更») :
     Option Deadline :=
   if «第五十二条の六十の七第三項_前二項の規定による届出を受理した» x c then some .continuing else none

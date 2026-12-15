@@ -85,6 +85,14 @@ structure «第四条の四の同意の取得の事実» where
   /-- 第二項: 同意の取得を電磁的方法によつてしたか。 -/
   «第四条の四_同意の取得を電磁的方法によつてした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4_4/1", term "代わる書面による同意" paraphrase "書面による同意に代えて" en "written consent replaced"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_代わる書面による同意»
+attribute [provision "4_4/1", term "電磁的方法により同意を得ようとする日" paraphrase "により同意を得ようとするとき" en "date on which consent is to be obtained by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_電磁的方法により同意を得ようとする日»
+attribute [provision "4_4/1", term "承諾を得た日" paraphrase "書面又は電磁的方法による承諾を得" en "date of obtaining the approval"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_相手方の承諾を得た日»
+attribute [provision "4_4/1", term "承諾の方式" paraphrase "書面又は電磁的方法による承諾" en "form of the approval"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_承諾の方式»
+attribute [provision "4_4/2", term "電磁的方法による同意を行わない旨の申出があつた日" paraphrase "電磁的方法による同意を行わない旨の申出があつた" en "date of the request not to give consent by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_電磁的方法による同意を行わない旨の申出があつた日»
+attribute [provision "4_4/2", term "申出の方式" paraphrase "書面又は電磁的方法により" en "form of the request"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_申出の方式»
+attribute [provision "4_4/2", term "再び承諾をした日" paraphrase "再び前項の規定による承諾をした" en "date on which the counterparty again gave approval"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_相手方が再び承諾をした日»
+attribute [provision "4_4/2", term "同意の取得を電磁的方法によつてした" paraphrase "同意の取得を電磁的方法によつて" en "has obtained the consent by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_同意の取得を電磁的方法によつてした»
 
 /-- 第一項・第二項: 銀行が相手方の同意を電磁的方法により得ることに関する事実: 種類及び内容の提示と銀行が使用する
 方法（施行規則第十四条の十一の九の記録。示す銀行が同意を得ようとする銀行である。）と同意の取得の経過。 -/
@@ -100,7 +108,7 @@ structure «第四条の四_銀行による同意の取得» where
 
 /-- 第一項: 「電磁的方法」とは、準用金融商品取引法第三十四条の二第十二項に規定する内閣府令で定める方法
 （施行規則第十四条の十一の九の三）をいう。 -/
-@[provision "4_4/1", term "電磁的方法（同意の取得）" en "electronic or magnetic means (obtaining consent)"]
+@[provision "4_4/1", term "電磁的方法" context "同意の取得" en "electronic or magnetic means (obtaining consent)"]
 def «第四条の四_電磁的方法» (u : «第十四条の十一の九の三の同意の取得») : Prop :=
   «第十四条の十一の九の三の同意を得る方法» u
 
@@ -163,8 +171,7 @@ def «第四条の四第一項_あらかじめ» (x : «第四条の四の同意
 /-- 第一項: 銀行は、準用金融商品取引法第三十四条の二第十二項の規定により、書面による同意に代えて電磁的方法により
 同意を得ようとするときは、内閣府令で定めるところにより、あらかじめ、当該同意を得ようとする相手方に対し、その
 用いる電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない。 -/
-@[provision "4_4/1", term "電磁的方法による同意の取得の承諾を得る義務"
-    en "duty to obtain approval before obtaining consent by electronic means"]
+@[provision "4_4/1", term "電磁的方法による同意の取得の承諾を得る義務" paraphrase "の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない" en "duty to obtain approval before obtaining consent by electronic means"]
 def «第四条の四第一項_承諾を得る義務» (y : «第四条の四_銀行による同意の取得») : Option Deadline :=
   if «第四条の四_銀行が電磁的方法により同意を得ようとする» y then
     «第四条の四第一項_あらかじめ» y.«第四条の四_同意の取得の経過»
@@ -235,8 +242,7 @@ instance (x : «第四条の四の同意の取得の事実») («電磁的方法
 /-- 第二項: 前項の規定による承諾を得た銀行は、当該相手方から書面又は電磁的方法により電磁的方法による同意を行わない
 旨の申出があつたときは、当該相手方に対し、準用金融商品取引法第三十四条の二第十二項に規定する同意の取得を電磁的方法
 によつてしてはならない。ただし、当該相手方が再び前項の規定による承諾をした場合は、この限りでない。 -/
-@[provision "4_4/2", term "電磁的方法による同意の取得の禁止"
-    en "prohibition of obtaining consent by electronic means"]
+@[provision "4_4/2", term "電磁的方法による同意の取得の禁止" paraphrase "同意の取得を電磁的方法によつてしてはならない" en "prohibition of obtaining consent by electronic means"]
 def «第四条の四第二項_電磁的方法による同意の取得をしてはならない» (y : «第四条の四_銀行による同意の取得») : Prop :=
   «銀行» y.«第四条の四_種類及び内容の提示».«第十四条の十一の九_示す銀行» ∧
   «第四条の四第二項_同意の取得を電磁的方法によつてしてはならない場合» y.«第四条の四_同意の取得の経過»
@@ -274,8 +280,7 @@ instance (x : «第四条の四の同意の取得の事実») («電磁的方法
 /-- 第一項・第二項: 法第十三条の四において準用する金融商品取引法第三十四条の二第十二項の「政令で定めるところにより
 …承諾を得て」: 銀行が電磁的方法により同意を得ようとし、前項の承諾を得ており、かつ第二項により電磁的方法による
 同意の取得が禁じられていない。 -/
-@[provision "4_4/1", term "政令で定めるところにより得た承諾（電磁的方法による同意の取得）"
-    en "approval obtained as prescribed by Cabinet Order (consent by electronic means)", defines part «銀行法».«第十三条の四_第三十四条の二第十二項の方法による同意»]
+@[provision "4_4/1", term "政令で定めるところにより得た承諾" context "電磁的方法による同意の取得" paraphrase "書面又は電磁的方法による承諾" en "approval obtained as prescribed by Cabinet Order (consent by electronic means)", defines part «銀行法».«第十三条の四_第三十四条の二第十二項の方法による同意»]
 def «第四条の四_政令で定めるところにより承諾を得た» (y : «第四条の四_銀行による同意の取得») : Prop :=
   «銀行» y.«第四条の四_種類及び内容の提示».«第十四条の十一の九_示す銀行» ∧
   «第四条の四_承諾を得て電磁的方法により同意を得ることができる» y.«第四条の四_同意の取得の経過»

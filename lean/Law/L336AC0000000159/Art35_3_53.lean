@@ -61,6 +61,7 @@ structure «加入業者への通知» where
   /-- 通知した日（していなければ none）。 -/
   «通知した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_53/2", term "通知した日" paraphrase "加入包括信用購入あつせん業者及び加入個別信用購入あつせん業者並びに他の指定信用情報機関に通知しなければならない" en "date of the notice"] «割賦販売法».«第三十五条の三の五十三».«加入業者への通知».«通知した日»
 
 /-- 第二項: 他の機関への一の通知。 -/
 @[provision "35_3_53/2"]
@@ -70,6 +71,7 @@ structure «他の機関への通知» where
   /-- 通知した日（していなければ none）。 -/
   «通知した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_53/2", term "通知した日" paraphrase "他の指定信用情報機関に通知しなければならない" en "date of the notice"] «割賦販売法».«第三十五条の三の五十三».«他の機関への通知».«通知した日»
 
 /-- 第二項: 休止又は再開についての届出及び通知。 -/
 @[provision "35_3_53/2"]
@@ -87,12 +89,14 @@ structure «届出及び通知» where
   /-- 直ちに通知したか（判断を入力する）。 -/
   «直ちに通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_53/2", term "経済産業大臣に届け出た日" paraphrase "理由を付して経済産業大臣に届け出る" en "date of the notification to the Minister"] «割賦販売法».«第三十五条の三の五十三».«届出及び通知».«大臣に届け出た日»
+attribute [provision "35_3_53/2", term "理由を付した" paraphrase "理由を付して" en "stated the reasons in the notification"] «割賦販売法».«第三十五条の三の五十三».«届出及び通知».«届出に理由を付した»
+attribute [provision "35_3_53/2", term "直ちに届け出た" paraphrase "直ちにその旨を、理由を付して経済産業大臣に届け出る" en "notified the Minister immediately"] «割賦販売法».«第三十五条の三の五十三».«届出及び通知».«直ちに届け出た»
+attribute [provision "35_3_53/2", term "直ちに通知した" paraphrase "直ちにその旨を" en "gave notice immediately"] «割賦販売法».«第三十五条の三の五十三».«届出及び通知».«直ちに通知した»
 
-/-- 一の指定信用情報機関の特定信用情報提供等業務の休止又は廃止。 -/
+/-- 一の指定信用情報機関の特定信用情報提供等業務の休止又は廃止（当該機関は各定義の引数 m とする。）。 -/
 @[provision "35_3_53/1"]
 structure «業務の休廃止» where
-  /-- 当該機関（指定を受けた日、受けた指定の取消し）。 -/
-  «機関» : «信用情報機関»
   /-- 休止又は廃止の別。 -/
   «休止又は廃止» : «休止又は廃止»
   /-- 業務の全部又は一部。 -/
@@ -110,53 +114,58 @@ structure «業務の休廃止» where
   /-- 第二項後段: 再開についての届出及び通知。 -/
   «再開の届出及び通知» : «届出及び通知»
   deriving Repr, DecidableEq
+attribute [provision "35_3_53/1", term "休止又は廃止の別" paraphrase "休止（次項に規定する理由によるものを除く。）をし、又は廃止をしようとする" en "whether it is a suspension or a discontinuance"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«休止又は廃止»
+attribute [provision "35_3_53/1", term "特定信用情報提供等業務の全部又は一部" en "whole or part of the specified credit information provision business"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«範囲»
+attribute [provision "35_3_53/1", term "休止又は廃止の日" paraphrase "休止（次項に規定する理由によるものを除く。）をし、又は廃止をしようとするとき" en "date of the suspension or discontinuance"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«休止又は廃止の日»
+attribute [provision "35_3_53/2", term "天災その他のやむを得ない理由による" paraphrase "天災その他のやむを得ない理由により" en "is due to a natural disaster or other unavoidable reason"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«天災その他のやむを得ない理由による»
+attribute [provision "35_3_53/1", term "経済産業大臣の認可を受けた日" paraphrase "経済産業大臣の認可を受けなければならない" en "date of the approval by the Minister"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«休廃止の認可を受けた日»
+attribute [provision "35_3_53/2", term "休止した業務を再開した日" paraphrase "全部又は一部を再開する" en "date the suspended business was resumed"] «割賦販売法».«第三十五条の三の五十三».«業務の休廃止».«休止した業務を再開した日»
 
 /-- 第二項: 天災その他のやむを得ない理由により特定信用情報提供等業務の全部又は一部を休止した（休止の日に指定
 信用情報機関である。）。 -/
 @[provision "35_3_53/2"]
-def «やむを得ない理由により休止した» (x : «業務の休廃止») : Prop :=
-  «指定信用情報機関» x.«休止又は廃止の日» x.«機関» ∧ x.«休止又は廃止» = .«休止» ∧
+def «やむを得ない理由により休止した» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  «指定信用情報機関» x.«休止又は廃止の日» m ∧ x.«休止又は廃止» = .«休止» ∧
   x.«天災その他のやむを得ない理由による» = true
 
-instance (x : «業務の休廃止») : Decidable («やむを得ない理由により休止した» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («やむを得ない理由により休止した» m x) := by
   unfold «やむを得ない理由により休止した»; infer_instance
 
 /-! ## 第一項 -/
 
 /-- 第一項: 特定信用情報提供等業務の全部又は一部の休止（次項に規定する理由によるものを除く。）又は廃止。 -/
 @[provision "35_3_53/1"]
-def «認可を要する休止又は廃止» (x : «業務の休廃止») : Prop :=
-  «指定信用情報機関» x.«休止又は廃止の日» x.«機関» ∧
+def «認可を要する休止又は廃止» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  «指定信用情報機関» x.«休止又は廃止の日» m ∧
   (x.«休止又は廃止» = .«廃止» ∨
-    (x.«休止又は廃止» = .«休止» ∧ ¬ «やむを得ない理由により休止した» x))
+    (x.«休止又は廃止» = .«休止» ∧ ¬ «やむを得ない理由により休止した» m x))
 
-instance (x : «業務の休廃止») : Decidable («認可を要する休止又は廃止» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («認可を要する休止又は廃止» m x) := by
   unfold «認可を要する休止又は廃止»; infer_instance
 
 /-- 第一項: 指定信用情報機関は、特定信用情報提供等業務の全部又は一部の休止（次項に規定する理由によるものを
 除く。）をし、又は廃止をしようとするときは、経済産業大臣の認可を受けなければならない。 -/
-@[provision "35_3_53/1", term "特定信用情報提供等業務の休廃止の認可"
-    en "approval of suspension or discontinuance of the specified credit information provision business"]
-def «第一項の認可を受ける義務» (x : «業務の休廃止») : Option Deadline :=
-  if «認可を要する休止又は廃止» x then some (.inAdvanceOf x.«休止又は廃止の日») else none
+@[provision "35_3_53/1", term "経済産業大臣の認可を受けなければならない" context "特定信用情報提供等業務の休廃止" en "approval of suspension or discontinuance of the specified credit information provision business"]
+def «第一項の認可を受ける義務» (m : «信用情報機関») (x : «業務の休廃止») : Option Deadline :=
+  if «認可を要する休止又は廃止» m x then some (.inAdvanceOf x.«休止又は廃止の日») else none
 
 /-- 第一項の義務を満たす。 -/
 @[provision "35_3_53/1"]
-def «第一項の認可を受ける義務を満たす» (x : «業務の休廃止») : Prop :=
-  ∀ d ∈ («第一項の認可を受ける義務» x).toList,
+def «第一項の認可を受ける義務を満たす» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  ∀ d ∈ («第一項の認可を受ける義務» m x).toList,
     ∃ f ∈ x.«休廃止の認可を受けた日».toList, d.metBy f false = true
 
-instance (x : «業務の休廃止») : Decidable («第一項の認可を受ける義務を満たす» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («第一項の認可を受ける義務を満たす» m x) := by
   unfold «第一項の認可を受ける義務を満たす»; infer_instance
 
 /-! ## 第二項 -/
 
 /-- 第二項後段: 休止した業務を再開する日（その日に指定信用情報機関である。）。 -/
 @[provision "35_3_53/2"]
-def «再開の日» (x : «業務の休廃止») : Option Date :=
-  if «やむを得ない理由により休止した» x then
+def «再開の日» (m : «信用情報機関») (x : «業務の休廃止») : Option Date :=
+  if «やむを得ない理由により休止した» m x then
     match x.«休止した業務を再開した日» with
-    | some r => if «指定信用情報機関» r x.«機関» then some r else none
+    | some r => if «指定信用情報機関» r m then some r else none
     | none => none
   else none
 
@@ -186,60 +195,58 @@ instance («事由の日» : Date) (n : «届出及び通知») :
 
 /-- 第二項前段: 指定信用情報機関が、天災その他のやむを得ない理由により特定信用情報提供等業務の全部又は一部を
 休止した場合には、直ちにその旨を、理由を付して経済産業大臣に届け出なければならない。 -/
-@[provision "35_3_53/2", term "やむを得ない理由による休止の届出"
-    en "notification of suspension for unavoidable reasons"]
-def «休止の届出義務» (x : «業務の休廃止») : Option Deadline :=
-  if «やむを得ない理由により休止した» x then some .immediately else none
+@[provision "35_3_53/2", term "理由を付して経済産業大臣に届け出る" en "notification of suspension for unavoidable reasons"]
+def «休止の届出義務» (m : «信用情報機関») (x : «業務の休廃止») : Option Deadline :=
+  if «やむを得ない理由により休止した» m x then some .immediately else none
 
 /-- 第二項前段: …加入包括信用購入あつせん業者及び加入個別信用購入あつせん業者並びに他の指定信用情報機関に通知
 しなければならない。 -/
-@[provision "35_3_53/2", term "やむを得ない理由による休止の通知"
-    en "notice of suspension for unavoidable reasons"]
-def «休止の通知義務» (x : «業務の休廃止») : Option Deadline :=
-  if «やむを得ない理由により休止した» x then some .immediately else none
+@[provision "35_3_53/2", term "加入包括信用購入あつせん業者及び加入個別信用購入あつせん業者並びに他の指定信用情報機関に通知しなければならない" en "notice of suspension for unavoidable reasons"]
+def «休止の通知義務» (m : «信用情報機関») (x : «業務の休廃止») : Option Deadline :=
+  if «やむを得ない理由により休止した» m x then some .immediately else none
 
 /-- 第二項後段: 指定信用情報機関がその休止した当該特定信用情報提供等業務の全部又は一部を再開するときも、同様
 とする（届出）。 -/
-@[provision "35_3_53/2", term "業務の再開の届出" en "notification of resumption"]
-def «再開の届出義務» (x : «業務の休廃止») : Option Deadline :=
-  («再開の日» x).map fun _ => .immediately
+@[provision "35_3_53/2", term "再開するときも、同様とする" context "届出" en "notification of resumption"]
+def «再開の届出義務» (m : «信用情報機関») (x : «業務の休廃止») : Option Deadline :=
+  («再開の日» m x).map fun _ => .immediately
 
 /-- 第二項後段: 再開するときも、同様とする（通知）。 -/
-@[provision "35_3_53/2", term "業務の再開の通知" en "notice of resumption"]
-def «再開の通知義務» (x : «業務の休廃止») : Option Deadline :=
-  («再開の日» x).map fun _ => .immediately
+@[provision "35_3_53/2", term "再開するときも、同様とする" context "通知" en "notice of resumption"]
+def «再開の通知義務» (m : «信用情報機関») (x : «業務の休廃止») : Option Deadline :=
+  («再開の日» m x).map fun _ => .immediately
 
 /-- 第二項前段の義務を満たす（届出）。 -/
 @[provision "35_3_53/2"]
-def «休止の届出義務を満たす» (x : «業務の休廃止») : Prop :=
-  ∀ _d ∈ («休止の届出義務» x).toList, «理由を付して届け出た» x.«休止又は廃止の日» x.«休止の届出及び通知»
+def «休止の届出義務を満たす» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  ∀ _d ∈ («休止の届出義務» m x).toList, «理由を付して届け出た» x.«休止又は廃止の日» x.«休止の届出及び通知»
 
-instance (x : «業務の休廃止») : Decidable («休止の届出義務を満たす» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («休止の届出義務を満たす» m x) := by
   unfold «休止の届出義務を満たす»; infer_instance
 
 /-- 第二項前段の義務を満たす（通知）。 -/
 @[provision "35_3_53/2"]
-def «休止の通知義務を満たす» (x : «業務の休廃止») : Prop :=
-  ∀ _d ∈ («休止の通知義務» x).toList,
+def «休止の通知義務を満たす» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  ∀ _d ∈ («休止の通知義務» m x).toList,
     «加入業者及び他の指定信用情報機関に通知した» x.«休止又は廃止の日» x.«休止の届出及び通知»
 
-instance (x : «業務の休廃止») : Decidable («休止の通知義務を満たす» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («休止の通知義務を満たす» m x) := by
   unfold «休止の通知義務を満たす»; infer_instance
 
 /-- 第二項後段の義務を満たす（届出）。 -/
 @[provision "35_3_53/2"]
-def «再開の届出義務を満たす» (x : «業務の休廃止») : Prop :=
-  ∀ r ∈ («再開の日» x).toList, «理由を付して届け出た» r x.«再開の届出及び通知»
+def «再開の届出義務を満たす» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  ∀ r ∈ («再開の日» m x).toList, «理由を付して届け出た» r x.«再開の届出及び通知»
 
-instance (x : «業務の休廃止») : Decidable («再開の届出義務を満たす» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («再開の届出義務を満たす» m x) := by
   unfold «再開の届出義務を満たす»; infer_instance
 
 /-- 第二項後段の義務を満たす（通知）。 -/
 @[provision "35_3_53/2"]
-def «再開の通知義務を満たす» (x : «業務の休廃止») : Prop :=
-  ∀ r ∈ («再開の日» x).toList, «加入業者及び他の指定信用情報機関に通知した» r x.«再開の届出及び通知»
+def «再開の通知義務を満たす» (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
+  ∀ r ∈ («再開の日» m x).toList, «加入業者及び他の指定信用情報機関に通知した» r x.«再開の届出及び通知»
 
-instance (x : «業務の休廃止») : Decidable («再開の通知義務を満たす» x) := by
+instance (m : «信用情報機関») (x : «業務の休廃止») : Decidable («再開の通知義務を満たす» m x) := by
   unfold «再開の通知義務を満たす»; infer_instance
 
 /-! ## 第三項 -/
@@ -247,32 +254,35 @@ instance (x : «業務の休廃止») : Decidable («再開の通知義務を満
 /-- 第三項: 前二項の規定により指定信用情報機関による特定信用情報提供等業務が基準日に休止している（第一項の
 認可を受け、又は第二項の理由により休止し、基準日が休止の日以後、再開の日の前）。 -/
 @[provision "35_3_53/3"]
-def «前二項の規定により休止している» («基準日» : Date) (x : «業務の休廃止») : Prop :=
+def «前二項の規定により休止している» («基準日» : Date) (m : «信用情報機関») (x : «業務の休廃止») : Prop :=
   x.«休止又は廃止» = .«休止» ∧ x.«休止又は廃止の日» ≤ «基準日» ∧
   (∀ r ∈ x.«休止した業務を再開した日».toList, «基準日» < r) ∧
-  ((«第一項の認可を受ける義務» x).isSome ∧ «第一項の認可を受ける義務を満たす» x ∨
-    «やむを得ない理由により休止した» x)
+  ((«第一項の認可を受ける義務» m x).isSome ∧ «第一項の認可を受ける義務を満たす» m x ∨
+    «やむを得ない理由により休止した» m x)
 
-instance («基準日» : Date) (x : «業務の休廃止») : Decidable («前二項の規定により休止している» «基準日» x) := by
+instance («基準日» : Date) (m : «信用情報機関») (x : «業務の休廃止») :
+    Decidable («前二項の規定により休止している» «基準日» m x) := by
   unfold «前二項の規定により休止している»; infer_instance
 
 /-- 第三項: 業者が使用する特定信用情報を保有する指定信用情報機関の休止と、使用することができないか。 -/
 @[provision "35_3_53/3"]
 structure «休止中の使用不能» where
+  /-- 業務を休止した指定信用情報機関（指定を受けた日、受けた指定の取消し）。 -/
+  «機関» : «信用情報機関»
   /-- 指定信用情報機関の業務の休止。 -/
   «休止» : «業務の休廃止»
   /-- 包括信用購入あつせん業者又は個別信用購入あつせん業者が当該指定信用情報機関の保有する特定信用情報の全部
   又は一部を使用することができないか。 -/
   «保有する特定信用情報を使用することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_53/3", term "保有する特定信用情報の全部又は一部を使用することができない" en "cannot use all or part of the specified credit information held by the agency"] «割賦販売法».«第三十五条の三の五十三».«休止中の使用不能».«保有する特定信用情報を使用することができない»
 
 /-- 第三項: 前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用
 購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用する
 ことができないとき（基準日は調査をする日）。 -/
-@[provision "35_3_53/3", term "休止中の特定信用情報の使用義務の適用除外"
-    en "exemption from the duty to use specified credit information during suspension"]
+@[provision "35_3_53/3", term "指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができない" en "cannot use all or part of the specified credit information held by the designated credit information agency during the suspension"]
 def «第三項の適用除外に該当する» («基準日» : Date) (y : «休止中の使用不能») : Prop :=
-  «前二項の規定により休止している» «基準日» y.«休止» ∧ y.«保有する特定信用情報を使用することができない» = true
+  «前二項の規定により休止している» «基準日» y.«機関» y.«休止» ∧ y.«保有する特定信用情報を使用することができない» = true
 
 instance («基準日» : Date) (y : «休止中の使用不能») : Decidable («第三項の適用除外に該当する» «基準日» y) := by
   unfold «第三項の適用除外に該当する»; infer_instance

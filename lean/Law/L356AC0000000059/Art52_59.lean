@@ -71,6 +71,8 @@ structure «第五十二条の五十九の損害の事実» where
   求償権を有するか。 -/
   «銀行代理業再委託者が銀行代理業再受託者に対する求償権を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_59/1", term "銀行代理行為について顧客に損害を加えた" paraphrase "その銀行代理行為について顧客に加えた損害" en "has caused damage to a customer in the bank agency act"] «銀行法».«第五十二条の五十九の損害の事実».«銀行代理行為について顧客に損害を加えた»
+attribute [provision "52_59/2", term "受託の経路" paraphrase "所属銀行の委託を受けた銀行代理業者" en "route by which the bank agent was entrusted"] «銀行法».«第五十二条の五十九の損害の事実».«損害を加えた銀行代理業者の受託の経路»
 
 /-- 受託の経路が再委託であるか。 -/
 @[provision "52_59/2/2"]
@@ -140,8 +142,7 @@ instance (w : «関係者») (p : «主体») (x : «第五十二条の五十九
   unfold «第五十二条の五十九の銀行代理業再受託者»; infer_instance
 
 /-- 第二項第一号: 所属銀行が当該委託をするについて相当の注意をしたこと（判断を要する）。 -/
-@[provision "52_59/2/1", term "委託をするについての相当の注意（所属銀行）"
-    en "due care in entrusting (principal bank)" status "open"]
+@[provision "52_59/2/1", term "委託をするについて相当の注意" context "所属銀行" en "due care in entrusting" status "open"]
 def «第五十二条の五十九第二項第一号_委託をするについて相当の注意をした»
     (x : «第五十二条の五十九の損害の事実») : Prop :=
   x.«所属銀行が委託をするについて相当の注意をした»
@@ -152,7 +153,7 @@ instance (x : «第五十二条の五十九の損害の事実») :
 
 /-- 第二項各号: 所属銀行が、銀行代理業者（又は銀行代理業再受託者）が行う銀行代理行為について顧客に
 加えた損害の発生の防止に努めたこと（判断を要する）。 -/
-@[provision "52_59/2", term "損害の発生の防止に努めた（所属銀行）"
+@[provision "52_59/2", term "損害の発生の防止に努めた" context "所属銀行"
     en "endeavoured to prevent damage (principal bank)" status "open"]
 def «第五十二条の五十九第二項_所属銀行が損害の発生の防止に努めた»
     (x : «第五十二条の五十九の損害の事実») : Prop :=
@@ -179,8 +180,7 @@ instance (w : «関係者») (b p : «主体») (x : «第五十二条の五十�
 
 /-- 第二項第二号: 所属銀行が当該銀行代理業再受託者に対する再委託の許諾を行うについて相当の注意を
 したこと（判断を要する）。 -/
-@[provision "52_59/2/2", term "再委託の許諾を行うについての相当の注意（所属銀行）"
-    en "due care in consenting to re-entrustment (principal bank)" status "open"]
+@[provision "52_59/2/2", term "再委託の許諾を行うについて相当の注意" en "due care in consenting to re-entrustment" status "open"]
 def «第五十二条の五十九第二項第二号_再委託の許諾を行うについて相当の注意をした»
     (x : «第五十二条の五十九の損害の事実») : Prop :=
   x.«所属銀行が再委託の許諾を行うについて相当の注意をした»
@@ -219,7 +219,7 @@ instance (w : «関係者») (b p : «主体») (x : «第五十二条の五十�
 
 /-- 第一項: 所属銀行は、銀行代理業者がその銀行代理行為について顧客に加えた損害を賠償する責任を
 負う（第二項各号に掲げる場合を除く。）。b は p の所属銀行として責任を負う。 -/
-@[provision "52_59/1", term "所属銀行の賠償責任" en "liability of the principal bank for damages"]
+@[provision "52_59/1", term "顧客に加えた損害を賠償する責任" context "所属銀行" en "liability of the principal bank for damages"]
 def «第五十二条の五十九第一項_所属銀行の賠償責任»
     (w : «関係者») (b p : «主体») (x : «第五十二条の五十九の損害の事実») : Prop :=
   «第五十二条の五十九第一項_所属銀行の賠償責任の要件» w b p x ∧
@@ -230,8 +230,7 @@ instance (w : «関係者») (b p : «主体») (x : «第五十二条の五十�
   unfold «第五十二条の五十九第一項_所属銀行の賠償責任»; infer_instance
 
 /-- 第三項ただし書: 銀行代理業再委託者が再委託をするについて相当の注意をしたこと（判断を要する）。 -/
-@[provision "52_59/3", term "再委託をするについての相当の注意（銀行代理業再委託者）"
-    en "due care in re-entrusting (bank agency re-entrustor)" status "open"]
+@[provision "52_59/3", term "再委託をするについて相当の注意" context "銀行代理業再委託者" en "due care in re-entrusting" status "open"]
 def «第五十二条の五十九第三項_再委託をするについて相当の注意をした»
     (x : «第五十二条の五十九の損害の事実») : Prop :=
   x.«銀行代理業再委託者が再委託をするについて相当の注意をした»
@@ -242,7 +241,7 @@ instance (x : «第五十二条の五十九の損害の事実») :
 
 /-- 第三項ただし書: 銀行代理業再委託者が、当該銀行代理業再受託者の行う銀行代理行為について顧客に
 加えた損害の発生の防止に努めたこと（判断を要する）。 -/
-@[provision "52_59/3", term "損害の発生の防止に努めた（銀行代理業再委託者）"
+@[provision "52_59/3", term "損害の発生の防止に努めた" context "銀行代理業再委託者"
     en "endeavoured to prevent damage (bank agency re-entrustor)" status "open"]
 def «第五十二条の五十九第三項_再委託者が損害の発生の防止に努めた»
     (x : «第五十二条の五十九の損害の事実») : Prop :=
@@ -256,8 +255,7 @@ instance (x : «第五十二条の五十九の損害の事実») :
 損害を賠償する責任を負う。ただし、当該銀行代理業再委託者が再委託をするについて相当の注意をし、
 かつ、当該銀行代理業再受託者の行う銀行代理行為について顧客に加えた損害の発生の防止に努めたときは、
 この限りでない。 -/
-@[provision "52_59/3", term "銀行代理業再委託者の賠償責任"
-    en "liability of the bank agency re-entrustor for damages"]
+@[provision "52_59/3", term "顧客に加えた損害を賠償する責任" context "銀行代理業再委託者" en "liability of the bank agency re-entrustor for damages"]
 def «第五十二条の五十九第三項_銀行代理業再委託者の賠償責任»
     (w : «関係者») (r p : «主体») (x : «第五十二条の五十九の損害の事実») : Prop :=
   «第五十二条の五十九の銀行代理業再委託者» w r p x ∧
@@ -335,6 +333,10 @@ structure «第五十二条の五十九の請求権の時効の事実» where
   未符号化）。行使していなければ none。 -/
   «第一項又は第三項の請求権を行使した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_59/5", term "被害者又はその法定代理人が損害及び賠償義務者を知つた日" paraphrase "民法第七百二十四条" en "date on which the victim or the victim's legal representative learned of the damage and the liable person"] «銀行法».«第五十二条の五十九の請求権の時効の事実».«被害者又はその法定代理人が損害及び賠償義務者を知つた日»
+attribute [provision "52_59/5", term "顧客に損害を加えた日" paraphrase "民法第七百二十四条" en "date on which the damage was caused to the customer"] «銀行法».«第五十二条の五十九の請求権の時効の事実».«銀行代理行為により顧客に損害を加えた日»
+attribute [provision "52_59/5", term "人の生命又は身体を害する" en "harms a person's life or body"] «銀行法».«第五十二条の五十九の請求権の時効の事実».«人の生命又は身体を害するものである»
+attribute [provision "52_59/5", term "請求権を行使した日" paraphrase "第一項及び第三項の請求権" en "date on which the claim was exercised"] «銀行法».«第五十二条の五十九の請求権の時効の事実».«第一項又は第三項の請求権を行使した日»
 
 /-- 第五項（民法第七百二十四条の二の準用）: 人の生命又は身体を害する不法行為による損害賠償請求権に
 当たる。 -/

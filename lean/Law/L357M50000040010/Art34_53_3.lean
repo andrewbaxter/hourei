@@ -67,6 +67,8 @@ structure «第三十四条の五十三の三の広告等» where
   大きなものと著しく異ならない大きさで表示したか（判断）。 -/
   «第三十四条の五十三の三_令第十六条の六の二第二項第一号の事項を著しく異ならない大きさで表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_3/1", term "広告等の別" paraphrase "広告又は前条に規定する行為" en "whether it is an advertisement or an act under the preceding Article"] «銀行法施行規則».«第三十四条の五十三の三の広告等».«第三十四条の五十三の三_広告等の別»
+attribute [provision "34_53_3/3", term "音声により放送をさせる方法による" paraphrase "音声により放送をさせる方法" en "uses a method of broadcasting by sound"] «銀行法施行規則».«第三十四条の五十三の三の広告等».«第三十四条の五十三の三_音声により放送をさせる方法である»
 
 /-- 令第十六条の六の二の広告等の事実。 -/
 @[provision "34_53_3/1"]
@@ -98,7 +100,7 @@ def «第三十四条の五十三の三_前条の情報の提供» (x : «第三
   «第三十四条の五十三の二_提供するもの» := f.«第十四条の十一の十八_配布し又は提供するもの» }
 
 /-- 第一項括弧書: 「広告等」とは、広告又は前条に規定する行為をいう（次項において同じ）。 -/
-@[provision "34_53_3/1", term "広告等（銀行代理業者の特定預金等契約の締結の代理又は媒介）"
+@[provision "34_53_3/1", term "広告等" context "銀行代理業者の特定預金等契約の締結の代理又は媒介"
     en "advertising, etc. (agency or intermediary for specified deposit contracts, bank agent)"]
 def «第三十四条の五十三の三_広告等» (x : «第三十四条の五十三の三の広告等») : Prop :=
   match x.«第三十四条の五十三の三_広告等の別» with
@@ -141,7 +143,7 @@ instance (x : «第三十四条の五十三の三の広告等») :
   unfold «第三十四条の五十三の三第一項_第三十七条第一項各号の事項を表示した»; infer_instance
 
 /-- 第一項: 明瞭かつ正確に表示した（判断）。 -/
-@[provision "34_53_3/1", term "明瞭かつ正確に表示（銀行代理業者の広告等）"
+@[provision "34_53_3/1", term "明瞭かつ正確に表示" context "銀行代理業者の広告等"
     en "clear and accurate display (advertising, bank agent)" status "open"]
 def «第三十四条の五十三の三第一項_明瞭かつ正確に表示した» (x : «第三十四条の五十三の三の広告等») : Prop :=
   x.«第三十四条の五十三の三_第三十七条第一項各号の事項を明瞭かつ正確に表示した» = true
@@ -162,8 +164,7 @@ instance (x : «第三十四条の五十三の三の広告等») : Decidable («
 /-- 第一項: 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告等をするときは、法第
 五十二条の四十五の二において準用する金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ
 正確に表示しなければならない。広告等をする間の常時の義務。 -/
-@[provision "34_53_3/1", term "広告等における明瞭かつ正確な表示義務（銀行代理業者）"
-    en "duty of clear and accurate display (bank agent)"]
+@[provision "34_53_3/1", term "明瞭かつ正確に表示しなければならない" en "duty of clear and accurate display (bank agent)"]
 def «第三十四条の五十三の三第一項の表示義務» (x : «第三十四条の五十三の三の広告等») : Option Deadline :=
   if «第三十四条の五十三の三_広告等をするとき» x then some .continuing else none
 
@@ -213,7 +214,7 @@ instance (x : «第三十四条の五十三の三の広告等») : Decidable («
 
 /-- 第三項: 令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_53_3/3", term "最も大きなものと著しく異ならない大きさ（第三十四条の五十三の三第三項）"
+@[provision "34_53_3/3", term "最も大きなものと著しく異ならない大きさ" context "第三十四条の五十三の三第三項"
     en "size not significantly different from the largest characters (Art. 34-53-3(3))" status "open"]
 def «第三十四条の五十三の三第三項_著しく異ならない大きさ» (x : «第三十四条の五十三の三の広告等») : Prop :=
   x.«第三十四条の五十三の三_令第十六条の六の二第二項第一号の事項を著しく異ならない大きさで表示した» = true
@@ -238,8 +239,7 @@ instance (x : «第三十四条の五十三の三の広告等») : Decidable («
 放送をさせる方法又は第三十四条の五十三の六第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告を
 するときは、前項の規定にかかわらず、令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の
 文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする。広告をする間の常時の義務。 -/
-@[provision "34_53_3/3", term "放送等による広告の文字の大きさの義務（銀行代理業者）"
-    en "duty on character size in broadcast and similar advertising (bank agent)"]
+@[provision "34_53_3/3", term "著しく異ならない大きさで表示するものとする" context "放送等による広告・銀行代理業者" en "duty on character size in broadcast and similar advertising (bank agent)"]
 def «第三十四条の五十三の三第三項の表示義務» (x : «第三十四条の五十三の三の広告等») : Option Deadline :=
   if «第三十四条の五十三の三第三項の広告をするとき» x then some .continuing else none
 
@@ -255,7 +255,7 @@ instance (x : «第三十四条の五十三の三の広告等») : Decidable («
 
 /-- 第二項: 令第十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_53_3/2", term "最も大きなものと著しく異ならない大きさ（第三十四条の五十三の三第二項）"
+@[provision "34_53_3/2", term "最も大きなものと著しく異ならない大きさ" context "第三十四条の五十三の三第二項"
     en "size not significantly different from the largest characters (Art. 34-53-3(2))" status "open"]
 def «第三十四条の五十三の三第二項_著しく異ならない大きさ» (x : «第三十四条の五十三の三の広告等») : Prop :=
   x.«第三十四条の五十三の三_令第十六条の六の二第一項第二号の事項を著しく異ならない大きさで表示した» = true
@@ -279,8 +279,7 @@ instance (x : «第三十四条の五十三の三の広告等») : Decidable («
 /-- 第二項: 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告等をするときは、令第
 十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく
 異ならない大きさで表示するものとする。第三項の場合（前項の規定にかかわらず）を除く。広告等をする間の常時の義務。 -/
-@[provision "34_53_3/2", term "広告等の文字の大きさの義務（銀行代理業者）"
-    en "duty on character size in advertising (bank agent)"]
+@[provision "34_53_3/2", term "著しく異ならない大きさで表示するものとする" context "広告等・銀行代理業者" en "duty on character size in advertising (bank agent)"]
 def «第三十四条の五十三の三第二項の表示義務» (x : «第三十四条の五十三の三の広告等») : Option Deadline :=
   if «第三十四条の五十三の三_広告等をするとき» x ∧ ¬ «第三十四条の五十三の三第三項の広告をするとき» x then
     some .continuing

@@ -52,6 +52,8 @@ structure «本人の同意» where
   /-- 書面又は電磁的方法による同意であるか。 -/
   «書面又は電磁的方法による» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_57/1", term "同意を得た日" paraphrase "同意を得なければならない" en "date on which consent was obtained"] «割賦販売法».«第三十五条の三の五十七».«本人の同意».«同意を得た日»
+attribute [provision "35_3_57/1", term "書面又は電磁的方法による同意である" paraphrase "書面又は電磁的方法による同意" en "was given in writing or by electromagnetic means"] «割賦販売法».«第三十五条の三の五十七».«本人の同意».«書面又は電磁的方法による»
 
 /-- 第一項: 加入指定信用情報機関への一の特定信用情報の提供の依頼（他の指定信用情報機関が保有する基礎特定信用
 情報の提供の依頼を含む。）。 -/
@@ -64,6 +66,7 @@ structure «特定信用情報の提供の依頼» where
   /-- 依頼に係る利用者又は購入者若しくは役務の提供を受ける者から得た同意（得ていなければ none）。 -/
   «同意» : Option «本人の同意»
   deriving Repr, DecidableEq
+attribute [provision "35_3_57/1", term "依頼をする日" paraphrase "基礎特定信用情報の提供の依頼を含む。）をする場合" en "date of the request"] «割賦販売法».«第三十五条の三の五十七».«特定信用情報の提供の依頼».«依頼をする日»
 
 /-- 第二項: 締結しようとする一の受領契約と、得た同意。 -/
 @[provision "35_3_57/2"]
@@ -77,6 +80,7 @@ structure «受領契約の締結に係る同意» where
   /-- 第三号の同意（得ていなければ none）。 -/
   «第三号の同意» : Option «本人の同意»
   deriving Repr, DecidableEq
+attribute [provision "35_3_57/2", term "包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "receipt contract to be concluded"] «割賦販売法».«第三十五条の三の五十七».«受領契約の締結に係る同意».«受領契約»
 
 /-! ## 同意 -/
 
@@ -92,7 +96,7 @@ instance (d : Deadline) (g : Option «本人の同意») :
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令で定める場合（委任事項）。 -/
-@[provision "35_3_57/1", term "経済産業省令で定める場合（特定信用情報の提供の依頼に係る同意）"
+@[provision "35_3_57/1", term "経済産業省令で定める場合" context "特定信用情報の提供の依頼に係る同意"
     en "cases specified by ordinance (consent for requests for specified credit information)"
     status "delegated"]
 def «経済産業省令で定める場合» (r : «特定信用情報の提供の依頼») : Prop :=
@@ -105,8 +109,7 @@ instance (r : «特定信用情報の提供の依頼») : Decidable («経済産
 購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（他の指定信用情報機関が保有する基礎特定信用
 情報の提供の依頼を含む。）をする場合には、経済産業省令で定める場合を除き、あらかじめ、当該利用者又は購入者
 若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得なければならない。 -/
-@[provision "35_3_57/1", term "特定信用情報の提供の依頼に係る同意の取得"
-    en "obtaining consent before requesting specified credit information"]
+@[provision "35_3_57/1", term "特定信用情報の提供の依頼に係る同意の取得" paraphrase "書面又は電磁的方法による同意を得なければならない" en "obtaining consent before requesting specified credit information"]
 def «第一項の同意取得義務» (c : «特定信用情報提供契約の事実») (r : «特定信用情報の提供の依頼») :
     Option Deadline :=
   if «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» r.«依頼をする日» c ∧
@@ -137,8 +140,7 @@ def «締結しようとする日» (k : «信用情報に係る契約») : Opti
 相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結しようとする場合には、
 あらかじめ、次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得なければ
 ならない。 -/
-@[provision "35_3_57/2", term "受領契約の締結に係る同意の取得"
-    en "obtaining consent before concluding a receipt contract"]
+@[provision "35_3_57/2", term "受領契約の締結に係る同意の取得" paraphrase "書面又は電磁的方法により得なければならない" en "obtaining consent before concluding a receipt contract"]
 def «第二項の同意取得義務» (c : «特定信用情報提供契約の事実») (x : «受領契約の締結に係る同意») :
     Option Deadline :=
   match «締結しようとする日» x.«受領契約» with
@@ -206,6 +208,7 @@ structure «同意に関する記録の事実» where
   /-- 当該同意に関する記録を経済産業省令で定めるところにより作成し、保存しているか（委任事項）。 -/
   «同意に関する記録を経済産業省令で定めるところにより作成し保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_57/3", term "前二項の同意" en "consent under the preceding two paragraphs"] «割賦販売法».«第三十五条の三の五十七».«同意に関する記録の事実».«同意»
 
 /-- 第三項: 加入業者が前二項の同意を得た（その同意を得る義務が生じ、書面又は電磁的方法による同意を得た）。 -/
 @[provision "35_3_57/3"]
@@ -223,8 +226,7 @@ instance (c : «特定信用情報提供契約の事実») (g : «前二項の�
   unfold «前二項の同意を得た»; split <;> infer_instance
 
 /-- 第三項: 経済産業省令で定めるところにより作成し保存している（委任事項）。 -/
-@[provision "35_3_57/3", term "同意に関する記録の作成及び保存（経済産業省令で定めるところ）"
-    en "making and keeping records of consent as specified by ordinance" status "delegated"]
+@[provision "35_3_57/3", term "同意に関する記録の作成及び保存" context "経済産業省令で定めるところ" paraphrase "経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない" en "has made and kept records of consent in the manner specified by ordinance" status "delegated"]
 def «経済産業省令で定めるところにより作成し保存している» (x : «同意に関する記録の事実») : Prop :=
   x.«同意に関する記録を経済産業省令で定めるところにより作成し保存している» = true
 
@@ -234,8 +236,7 @@ instance (x : «同意に関する記録の事実») :
 
 /-- 第三項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、前二項の同意を得た場合には、経済
 産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない。期限の定めはない。 -/
-@[provision "35_3_57/3", term "同意に関する記録の作成及び保存"
-    en "duty to make and keep records of consent"]
+@[provision "35_3_57/3", term "同意に関する記録の作成及び保存" paraphrase "当該同意に関する記録を作成し、保存しなければならない" en "duty to make and keep records of consent"]
 def «記録の作成保存義務» (c : «特定信用情報提供契約の事実») (x : «同意に関する記録の事実») :
     Option Deadline :=
   if «前二項の同意を得た» c x.«同意» then some .continuing else none

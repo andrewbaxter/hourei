@@ -52,6 +52,10 @@ structure «第三十四条の六十三の四十一の期限日の定め» where
   ものであるか（判断を要する。）。 -/
   «第三十四条の六十三の四十一_営業所の公衆の見やすい場所への掲示その他の適切な方法による» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_41/1", term "一定の日" en "date set by the provider"] «銀行法施行規則».«第三十四条の六十三の四十一の期限日の定め».«第三十四条の六十三の四十一_電子決済等取扱業者が定めた一定の日»
+attribute [provision "34_63_41/1/1", term "当該日を公表している" paraphrase "当該日" en "has published that date"] «銀行法施行規則».«第三十四条の六十三の四十一の期限日の定め».«第三十四条の六十三の四十一_当該日を公表している»
+attribute [provision "34_63_41/1/2", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次項に規定する日を期限日" en "has published that the date under the next paragraph is the expiry date"] «銀行法施行規則».«第三十四条の六十三の四十一の期限日の定め».«第三十四条の六十三の四十一_次項に規定する日を期限日とする旨を公表している»
+attribute [provision "34_63_41/1", term "営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している" en "has published by posting at its business office in a place easily seen by the public or by other appropriate means"] «銀行法施行規則».«第三十四条の六十三の四十一の期限日の定め».«第三十四条の六十三の四十一_営業所の公衆の見やすい場所への掲示その他の適切な方法による»
 
 /-- 本条の定めを、法第十三条の四について同じ事項を定める第十四条の十一の十の公表として読む（「銀行」は
 「電子決済等取扱業者」とする。日を定めた者の区分は本条の第一項の場合で判断し、同条の «銀行» の判定には用いない。）。 -/
@@ -107,8 +111,7 @@ instance (x : «第三十四条の六十三の四十一の期限日の定め») 
 内閣府令で定める場合は、電子決済等取扱業者が一定の日を定め、次に掲げる事項を当該電子決済等取扱業者の営業所の
 公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする。w は関係者。 -/
 @[provision "34_63_41/1",
-  term "期限日を一年を経過する日前の日とすることができる内閣府令で定める場合（個人・電子決済等取扱業者）"
-    en "case in which the expiry date may precede the one-year date (individual, electronic payment handling service provider)"]
+  term "内閣府令で定める場合" context "第三十四条の六十三の四十一第一項" en "case in which the expiry date may precede the one-year date (individual, electronic payment handling service provider)"]
 def «第三十四条の六十三の四十一第一項の場合» (w : «関係者»)
     (x : «第三十四条の六十三の四十一の期限日の定め») : Prop :=
   «電子決済等取扱業者» w x.«第三十四条の六十三の四十一_日を定めた者» ∧
@@ -134,8 +137,7 @@ def «第三十四条の六十三の四十一_一年以内の定めた日のう�
 最も遅い日とする。前項の場合に当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。
 r は申出（承諾日は申出を承諾した日）。 -/
 @[provision "34_63_41/2",
-  term "期限日として内閣府令で定める日（個人・電子決済等取扱業者）"
-    en "expiry date specified by Cabinet Office Ordinance (individual, electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_特定投資家として取り扱う申出».«第三十四条の三第二項の内閣府令で定める期限日»]
+  term "内閣府令で定める日" context "第三十四条の六十三の四十一第二項" en "expiry date specified by Cabinet Office Ordinance (individual, electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_特定投資家として取り扱う申出».«第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の六十三の四十一第二項の内閣府令で定める日» (w : «関係者»)
     (x : «第三十四条の六十三の四十一の期限日の定め»)
     (r : «第五十二条の六十の十七_特定投資家として取り扱う申出») : Option Date :=

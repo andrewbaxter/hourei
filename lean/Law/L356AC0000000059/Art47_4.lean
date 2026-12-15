@@ -58,6 +58,9 @@ structure «第四十七条の四_外国銀行支店の事業年度の事実» w
   /-- 当該事業年度の後に事業年度の開始の日を変更するか。 -/
   «第四十七条の四_開始の日の変更» : «第四十七条の四_開始の日の変更»
   deriving Repr, DecidableEq
+attribute [provision "47_4/1", term "事業年度の期間" paraphrase "四月一日から翌年三月三十一日までの期間又は当該外国銀行支店に係る外国銀行の事業年度の期間と同一の期間" en "period adopted as the business year"] «銀行法».«第四十七条の四_外国銀行支店の事業年度の事実».«第四十七条の四_事業年度の定め»
+attribute [provision "47_4/1", term "事業年度の開始の日" en "start date of the business year"] «銀行法».«第四十七条の四_外国銀行支店の事業年度の事実».«第四十七条の四_事業年度の開始の日»
+attribute [provision "47_4/1", term "事業年度の開始の日を変更する" en "changes the start date of the business year"] «銀行法».«第四十七条の四_外国銀行支店の事業年度の事実».«第四十七条の四_開始の日の変更»
 
 /-! ## 第一項本文 -/
 
@@ -120,7 +123,7 @@ def «第四十七条の四_ただし書の事業年度の末日» (d : Date) : 
 
 /-- 第一項: 当該事業年度の末日。変更前の最後の事業年度は変更後の最初の事業年度の開始の日の前日（ただし書）、
 それ以外は本文の期間の末日。 -/
-@[provision "47_4/1", term "外国銀行支店の事業年度の末日" en "last day of the business year of a branch of a foreign bank"]
+@[provision "47_4/1", term "外国銀行支店の事業年度の末日" paraphrase "外国銀行支店の事業年度" en "last day of the business year of a branch of a foreign bank"]
 def «第四十七条の四_事業年度の末日» (x : «第四十七条の四_外国銀行支店の事業年度の事実») : Date :=
   match x.«第四十七条の四_開始の日の変更» with
   | .«第四十七条の四_変更前の最後の事業年度» d => «第四十七条の四_ただし書の事業年度の末日» d

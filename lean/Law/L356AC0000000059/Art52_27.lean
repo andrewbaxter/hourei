@@ -40,6 +40,8 @@ structure «第五十二条の二十七_報告書の提出» where
   /-- 第二項: 当該報告書が、内閣府令で定める記載事項を記載しているか。 -/
   «第五十二条の二十七_報告書が内閣府令で定める記載事項を記載している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_27/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission to the Prime Minister"] «銀行法».«第五十二条の二十七_報告書の提出».«第五十二条の二十七_報告書を内閣総理大臣に提出した日»
+attribute [provision "52_27/1", term "当該銀行持株会社及びその子会社等" en "bank holding company and its subsidiary companies, etc. covered on a consolidated basis"] «銀行法».«第五十二条の二十七_報告書の提出».«第五十二条の二十七_報告書が連結して記載した会社の番号»
 
 /-- 第五十二条の二十七: 一の事業年度について、銀行持株会社の業務報告書等の作成及び提出に関する事実。 -/
 @[provision "52_27/1"]
@@ -57,13 +59,13 @@ structure «第五十二条の二十七の業務報告書等の事実» where
 /-! ## 第二項 内閣府令への委任 -/
 
 /-- 第二項: 報告書の提出期日は、内閣府令で定める。 -/
-@[provision "52_27/2", term "提出期日（銀行持株会社の業務報告書等）"
+@[provision "52_27/2", term "提出期日" context "銀行持株会社の業務報告書等"
     en "submission due date (bank holding company business reports)" status "delegated"]
 def «第五十二条の二十七_報告書の提出期日» (r : «第五十二条の二十七_報告書の提出») : Date :=
   r.«第五十二条の二十七_報告書の内閣府令で定める提出期日»
 
 /-- 第二項: 報告書が内閣府令で定める記載事項を記載している。 -/
-@[provision "52_27/2", term "報告書の記載事項（銀行持株会社の業務報告書等）"
+@[provision "52_27/2", term "報告書の記載事項" context "銀行持株会社の業務報告書等"
     en "matters to be stated in the report (bank holding company)" status "delegated"]
 def «第五十二条の二十七_報告書の記載事項を記載している» (r : «第五十二条の二十七_報告書の提出») : Prop :=
   r.«第五十二条の二十七_報告書が内閣府令で定める記載事項を記載している» = true
@@ -102,7 +104,7 @@ instance (x : «第五十二条の二十七の業務報告書等の事実») (r 
 /-- 第一項: 銀行持株会社は、事業年度ごとに、当該銀行持株会社及びその子会社等の業務及び財産の状況を連結して
 記載した当該事業年度の中間事業年度に係る中間業務報告書を作成し、内閣府令で定める提出期日までに内閣総理大臣に
 提出しなければならない。 -/
-@[provision "52_27/1", term "中間業務報告書（銀行持株会社）" en "interim business report (bank holding company)"]
+@[provision "52_27/1", term "中間業務報告書" context "銀行持株会社" en "interim business report (bank holding company)"]
 def «第五十二条の二十七_中間業務報告書の提出義務» (x : «第五十二条の二十七の業務報告書等の事実») :
     Option Deadline :=
   if «第五十二条の二十七_銀行持株会社である» x then
@@ -112,7 +114,7 @@ def «第五十二条の二十七_中間業務報告書の提出義務» (x : «
 /-- 第一項: 銀行持株会社は、事業年度ごとに、当該銀行持株会社及びその子会社等の業務及び財産の状況を連結して
 記載した当該事業年度に係る業務報告書を作成し、内閣府令で定める提出期日までに内閣総理大臣に提出しなければ
 ならない。 -/
-@[provision "52_27/1", term "業務報告書（銀行持株会社）" en "business report (bank holding company)"]
+@[provision "52_27/1", term "業務報告書" context "銀行持株会社" en "business report (bank holding company)"]
 def «第五十二条の二十七_業務報告書の提出義務» (x : «第五十二条の二十七の業務報告書等の事実») :
     Option Deadline :=
   if «第五十二条の二十七_銀行持株会社である» x then

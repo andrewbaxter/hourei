@@ -53,6 +53,9 @@ structure «送付した業務規程等の到達» where
   /-- ロ: 通常の送付方法によつて到達しなかつた原因を証する書類を添付したか。 -/
   «到達しなかつた原因を証する書類を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_68/2/3/1", term "到達した" en "has reached the bank-related business operator"] «銀行法施行規則».«送付した業務規程等の到達».«到達した»
+attribute [provision "34_68/2/3/1", term "到達した年月日を証する書類を添付した" paraphrase "到達した年月日" en "has attached a document certifying the date of arrival"] «銀行法施行規則».«送付した業務規程等の到達».«到達した年月日を証する書類を添付»
+attribute [provision "34_68/2/3/2", term "通常の送付方法によつて到達しなかつた原因を証する書類を添付した" paraphrase "通常の送付方法によつて到達しなかつた原因" en "has attached a document certifying the reason it did not arrive by the ordinary method of sending"] «銀行法施行規則».«送付した業務規程等の到達».«到達しなかつた原因を証する書類を添付»
 
 /-- 第三項第三号〜第六号: 一の役員に関する事実と、その役員について添付した書類。 -/
 @[provision "34_68/3/3"]
@@ -83,6 +86,15 @@ structure «役員に係る添付書類» where
   /-- 第六号括弧書: 役員が法人である場合、当該役員の沿革を記載した書面を添付したか。 -/
   «沿革を記載した書面を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_68/3/3", term "住民票の抄本又はこれに代わる書面を添付した" paraphrase "住民票の抄本" en "has attached an extract of the resident record or a substitute document"] «銀行法施行規則».«役員に係る添付書類».«住民票の抄本又はこれに代わる書面を添付»
+attribute [provision "34_68/3/3", term "当該役員の登記事項証明書又はこれに代わる書面を添付した" paraphrase "当該役員の登記事項証明書" en "has attached the officer's certificate of registered matters or a substitute document"] «銀行法施行規則».«役員に係る添付書類».«登記事項証明書又はこれに代わる書面を添付»
+attribute [provision "34_68/3/4", term "役員の旧氏及び名を当該役員の氏名に併せて法第五十二条の六十三第一項の指定申請書に記載した" en "has stated the officer's former surname and given name together with the officer's name in the application for designation"] «銀行法施行規則».«役員に係る添付書類».«旧氏及び名を併せて記載した»
+attribute [provision "34_68/3/4", term "前号に掲げる書類が当該役員の旧氏及び名を証するものである" paraphrase "前号に掲げる書類が当該役員の旧氏及び名を証するものでない" en "the documents in the preceding item certify the officer's former surname and given name"] «銀行法施行規則».«役員に係る添付書類».«前号の書類が旧氏及び名を証する»
+attribute [provision "34_68/3/4", term "当該旧氏及び名を証する書面を添付した" paraphrase "当該旧氏及び名を証する書面" en "has attached a document certifying the former surname and given name"] «銀行法施行規則».«役員に係る添付書類».«旧氏及び名を証する書面を添付»
+attribute [provision "34_68/3/5", term "役員が法第五十二条の六十二第一項第四号ロに該当しない旨の官公署の証明書を添付した" paraphrase "役員が法第五十二条の六十二第一項第四号ロに該当しない旨の官公署の証明書" en "has attached a certificate from a public agency that the officer does not fall under Article 52-62, paragraph (1), item (iv), (b) of the Act"] «銀行法施行規則».«役員に係る添付書類».«第四号ロに該当しない旨の官公署の証明書を添付»
+attribute [provision "34_68/3/5", term "同号ロに該当しない者であることを当該役員が誓約する書面を添付した" paraphrase "同号ロに該当しない者であることを当該役員が誓約する書面" en "has attached a written pledge by the officer that the officer does not fall under (b) of that item"] «銀行法施行規則».«役員に係る添付書類».«第四号ロに該当しない旨の誓約書を添付»
+attribute [provision "34_68/3/6", term "役員の履歴書を添付した" paraphrase "役員の履歴書" en "has attached the officer's resume"] «銀行法施行規則».«役員に係る添付書類».«履歴書を添付»
+attribute [provision "34_68/3/6", term "当該役員の沿革を記載した書面を添付した" paraphrase "当該役員の沿革を記載した書面" en "has attached a document describing the officer's history"] «銀行法施行規則».«役員に係る添付書類».«沿革を記載した書面を添付»
 
 /-- 法第五十二条の六十三第二項第五号から第七号までの内閣府令で定める書類の添付に関する事実。 -/
 @[provision "34_68/1"]
@@ -130,6 +142,20 @@ structure «内閣府令で定める添付書類» where
   /-- 第三項第九号: その他参考となるべき事項を記載した書類を添付したか。 -/
   «参考となるべき事項を記載した書類を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_68/1/1", term "申請の日の属する事業年度の開始日" paraphrase "申請の日の属する事業年度" en "first day of the business year that includes the date of the application"] «銀行法施行規則».«内閣府令で定める添付書類».«申請の日の属する事業年度の開始日»
+attribute [provision "34_68/1/1", term "設立の日" paraphrase "当該申請の日の属する事業年度に設立された法人" en "date of incorporation"] «銀行法施行規則».«内閣府令で定める添付書類».«設立の日»
+attribute [provision "34_68/1/1", term "直前の事業年度の貸借対照表を添付した" paraphrase "直前の事業年度の貸借対照表" en "has attached the balance sheet for the immediately preceding business year"] «銀行法施行規則».«内閣府令で定める添付書類».«直前の事業年度の貸借対照表を添付»
+attribute [provision "34_68/1/1", term "直前の事業年度の収支計算書若しくは損益計算書を添付した" paraphrase "収支計算書若しくは損益計算書" en "has attached the statement of income and expenditure or profit and loss statement for the immediately preceding business year"] «銀行法施行規則».«内閣府令で定める添付書類».«直前の事業年度の収支計算書又は損益計算書を添付»
+attribute [provision "34_68/1/1", term "当該事業年度末の財産目録を添付した" paraphrase "当該事業年度末の財産目録" en "has attached the inventory of assets as of the end of that business year"] «銀行法施行規則».«内閣府令で定める添付書類».«当該事業年度末の財産目録を添付»
+attribute [provision "34_68/1/1", term "設立時における財産目録を添付した" paraphrase "その設立時における財産目録" en "has attached the inventory of assets as of its incorporation"] «銀行法施行規則».«内閣府令で定める添付書類».«設立時における財産目録を添付»
+attribute [provision "34_68/1/2", term "指定後における収支の見込みを記載した書類を添付した" paraphrase "指定後における収支の見込みを記載した書類" en "has attached a document stating the projected income and expenditure after designation"] «銀行法施行規則».«内閣府令で定める添付書類».«収支の見込みを記載した書類を添付»
+attribute [provision "34_68/2/1", term "全ての銀行業関係業者に対して交付し、又は送付した業務規程等を添付した" paraphrase "全ての銀行業関係業者に対して交付し、又は送付した業務規程等" en "has attached the operational rules, etc. delivered or sent to all bank-related business operators"] «銀行法施行規則».«内閣府令で定める添付書類».«交付し又は送付した業務規程等を添付»
+attribute [provision "34_68/2/2", term "業務規程等を交付し、又は送付した年月日及び方法を証する書類を添付した" paraphrase "業務規程等を交付し、又は送付した年月日及び方法を証する書類" en "has attached a document certifying the date and method of delivering or sending the operational rules, etc."] «銀行法施行規則».«内閣府令で定める添付書類».«交付し又は送付した年月日及び方法を証する書類を添付»
+attribute [provision "34_68/3/1", term "百分の五以上の議決権を保有している者の氏名又は商号若しくは名称、住所又は主たる営業所若しくは事務所の所在地及びその保有する議決権の数を記載した書面を添付した" paraphrase "百分の五以上の議決権を保有している者の氏名又は商号若しくは名称、住所又は主たる営業所若しくは事務所の所在地及びその保有する議決権の数を記載した書面" en "has attached a document stating the names, addresses and numbers of voting rights held of persons holding five percent or more of the voting rights of all shareholders, etc."] «銀行法施行規則».«内閣府令で定める添付書類».«百分の五以上の議決権の保有者を記載した書面を添付»
+attribute [provision "34_68/3/2", term "親法人及び子法人の商号又は名称、主たる営業所又は事務所の所在地及び事業の内容を記載した書面を添付した" paraphrase "の商号又は名称、主たる営業所又は事務所の所在地及び事業の内容を記載した書面" en "has attached a document stating the trade names or names, locations of principal offices and business content of the parent and subsidiary entities"] «銀行法施行規則».«内閣府令で定める添付書類».«親法人及び子法人を記載した書面を添付»
+attribute [provision "34_68/3/7", term "役員等の確保の状況並びに当該役員等の配置の状況を記載した書面を添付した" paraphrase "の確保の状況並びに当該役員等の配置の状況を記載した書面" en "has attached a document stating the status of securing and assigning dispute resolution commissioner candidates and officers, etc."] «銀行法施行規則».«内閣府令で定める添付書類».«役員等の確保及び配置の状況を記載した書面を添付»
+attribute [provision "34_68/3/8", term "役員等が暴力団員等でないことを当該役員等が誓約する書面を添付した" paraphrase "でないことを当該役員等が誓約する書面" en "has attached a written pledge by the officers, etc. that they are not organized crime group members, etc."] «銀行法施行規則».«内閣府令で定める添付書類».«暴力団員等でないことの誓約書を添付»
+attribute [provision "34_68/3/9", term "その他参考となるべき事項を記載した書類を添付した" paraphrase "その他参考となるべき事項を記載した書類" en "has attached a document stating other matters for reference"] «銀行法施行規則».«内閣府令で定める添付書類».«参考となるべき事項を記載した書類を添付»
 
 /-! ### 第一項（法第五十二条の六十三第二項第五号） -/
 
@@ -285,8 +311,7 @@ instance (w : «関係者») (x : «内閣府令で定める添付書類») :
 
 /-- 第三項第一号: 申請者（主体 p）の総株主等の議決権（総株主、総社員、総会員、総組合員又は
 総出資者の議決権）の百分の五以上の議決権を h が保有している。議決権の数え方は法第二条による。 -/
-@[provision "34_68/3/1", term "総株主等の議決権の百分の五以上の議決権を保有している者"
-    en "holder of five percent or more of the voting rights of all shareholders etc."]
+@[provision "34_68/3/1", term "百分の五以上の議決権を保有している者" en "holder of five percent or more of the voting rights of all shareholders etc."]
 def «百分の五以上の議決権を保有している者» (w : «関係者») (p h : «主体») : Prop :=
   «保有する議決権の数» w h p * 100 ≥ «総株主等の議決権» p * 5
 

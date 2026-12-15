@@ -58,6 +58,9 @@ structure «第五条の二_金銭消費貸借契約の事実» where
   /-- 当該契約が、国内の裁判所を管轄裁判所とすることを定めているか。 -/
   «第五条の二_国内の裁判所を管轄裁判所とすることを定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "5_2/2/5", term "金銭消費貸借契約に係る" en "relates to a monetary loan agreement"] «銀行法施行令».«第五条の二_金銭消費貸借契約の事実».«第五条の二_金銭消費貸借契約に係る»
+attribute [provision "5_2/2/5", term "元本の償還及び利息の支払を行う場所を国内とすることを定めている" paraphrase "元本の償還及び利息の支払を行う場所を国内とし" en "provides that the place of repayment of principal and payment of interest is in Japan"] «銀行法施行令».«第五条の二_金銭消費貸借契約の事実».«第五条の二_元本の償還及び利息の支払を行う場所を国内とすることを定めている»
+attribute [provision "5_2/2/5", term "国内の裁判所を管轄裁判所とすることを定めている" en "provides that a court in Japan is the court of jurisdiction"] «銀行法施行令».«第五条の二_金銭消費貸借契約の事実».«第五条の二_国内の裁判所を管轄裁判所とすることを定めている»
 
 /-- 第二項第四号・第五号: 貸付金その他の債権の債務者の住所又は居所の別。 -/
 @[provision "5_2/2/4"]
@@ -95,6 +98,7 @@ structure «第五条の二_銀行の資産» where
   /-- 第七号: 金融庁長官が当該資産を適当と認めるか（判断を要する事項）。 -/
   «第五条の二_金融庁長官が適当と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "5_2/2", term "資産の種類" paraphrase "法第二十九条に規定する銀行の資産" en "type of asset"] «銀行法施行令».«第五条の二_銀行の資産».«第五条の二_資産の種類の別»
 
 /-- 第一項: 命令が対象とする資産の示し方。 -/
 @[provision "5_2/1"]
@@ -121,6 +125,8 @@ structure «第五条の二の命令の事実» where
   /-- 命令が対象とする資産の示し方。 -/
   «第五条の二_命令の対象の示し方» : «第五条の二_対象の示し方»
   deriving Repr, DecidableEq
+attribute [provision "5_2/1", term "その期限を示した" paraphrase "その期限" en "states its time limit"] «銀行法施行令».«第五条の二の命令の事実».«第五条の二_期限を示した»
+attribute [provision "5_2/1", term "命令の対象の示し方" paraphrase "当該命令が対象とするものの範囲又は当該命令が対象とする資産の総額の上限" en "how the assets covered by the order are specified"] «銀行法施行令».«第五条の二の命令の事実».«第五条の二_命令の対象の示し方»
 
 /-! ## 第二項各号 -/
 
@@ -132,7 +138,7 @@ instance (k : «第五条の二_資産の種類») : Decidable («第五条の�
   unfold «第五条の二第二項第一号»; infer_instance
 
 /-- 第二項第二号: 金融庁長官が別に定める国内の金融機関（告示。委任事項）。 -/
-@[provision "5_2/2/2", term "金融庁長官が別に定める国内の金融機関（施行令第五条の二）"
+@[provision "5_2/2/2", term "金融庁長官が別に定める国内の金融機関" context "施行令第五条の二"
     en "domestic financial institutions separately specified by the Commissioner of the Financial Services Agency (Art. 5-2)"
     status "delegated"]
 def «第五条の二_金融庁長官が別に定める国内の金融機関» (d : «第五条の二_預金等の事実») : Prop :=
@@ -218,7 +224,7 @@ instance (k : «第五条の二_資産の種類») : Decidable («第五条の�
   unfold «第五条の二第二項第六号»; split <;> infer_instance
 
 /-- 第二項第七号: その他金融庁長官が適当と認める資産（判断を要する事項）。 -/
-@[provision "5_2/2/7", term "金融庁長官が適当と認める資産（施行令第五条の二）"
+@[provision "5_2/2/7", term "金融庁長官が適当と認める資産" context "施行令第五条の二"
     en "assets the Commissioner of the Financial Services Agency finds appropriate (Art. 5-2)"
     status "open"]
 def «第五条の二第二項第七号» (a : «第五条の二_銀行の資産») : Prop :=
@@ -274,7 +280,7 @@ instance (s : «第五条の二_対象の示し方») :
 /-- 第一項: 法第二十九条に規定する銀行に対する命令は、その期限及び次項に掲げる資産のうち当該命令が対象と
 するものの範囲又は当該命令が対象とする資産の総額の上限を示して行うものとする。命令がこれに適合するかを
 判定する。 -/
-@[provision "5_2/1", term "法第二十九条の命令の方式" en "manner of an order under Art. 29 of the Act", defines «銀行法».«第二十九条_政令で定めるところにより»]
+@[provision "5_2/1", term "法第二十九条の命令の方式" paraphrase "その期限及び次項に掲げる資産のうち当該命令が対象とするものの範囲又は当該命令が対象とする資産の総額の上限を示して行う" en "manner of an order under Art. 29 of the Act", defines «銀行法».«第二十九条_政令で定めるところにより»]
 def «第五条の二第一項_政令で定めるところによる命令» (x : «第五条の二の命令の事実») : Prop :=
   x.«第五条の二_期限を示した» = true ∧
   «第五条の二第一項_範囲又は総額の上限を示している» x.«第五条の二_命令の対象の示し方»

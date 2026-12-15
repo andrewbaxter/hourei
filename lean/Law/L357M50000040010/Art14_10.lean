@@ -41,9 +41,7 @@ structure «第十四条の十の取引» where
 
 /-- 第十四条の十: 当該特定関係者と同様であると認められる当該特定関係者以外の者との間で同種及び同量の取引を
 同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる。 -/
-@[provision "14_10/1", term "特定関係者と同様の者との取引の条件と比べて銀行に不利な条件"
-    en "terms disadvantageous to the bank compared with a comparable transaction with a person similar to the specified related party"
-    status "open"]
+@[provision "14_10/1", term "当該銀行に不利な条件で行われる" en "is carried out on terms less favourable to the bank than comparable transactions with a similar third party" status "open"]
 def «第十四条の十の銀行に不利な条件» (y : «第十四条の十の取引») : Prop :=
   y.«第十四条の十_同様の者との取引の条件と比べて銀行に不利な条件で行われる» = true
 
@@ -56,8 +54,7 @@ instance (y : «第十四条の十の取引») : Decidable («第十四条の十
 あると認められる当該特定関係者以外の者との間で、当該特定関係者との間で行う取引と同種及び同量の取引を同様の
 状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる取引をいう。
 銀行 b が特定関係者との間で行う取引 y がこれに当たる。 -/
-@[provision "14_10/1", term "法第十三条の二第一号の内閣府令で定める取引"
-    en "transactions specified under Article 13-2, item 1 of the Act", defines «銀行法».«第十三条の二第一号の内閣府令で定める取引»]
+@[provision "14_10/1", term "法第十三条の二第一号に規定する内閣府令で定める取引" en "transactions specified under Article 13-2, item 1 of the Act", defines «銀行法».«第十三条の二第一号の内閣府令で定める取引»]
 def «第十四条の十の内閣府令で定める取引» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (b : «主体») (y : «第十四条の十の取引») : Prop :=
   y.«第十四条の十の法第十三条の二の取引又は行為».«第十三条の二の相手方の別» = .«特定関係者自身» ∧

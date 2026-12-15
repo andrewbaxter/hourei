@@ -74,7 +74,7 @@ instance (x : «第三十条第一項の合併の事実») : Decidable («第三
   unfold «第三十条第一項の合併»; infer_instance
 
 /-- 第一項: 当該合併について内閣総理大臣の認可を受けた。 -/
-@[provision "30/1", term "第三十条第一項の認可" en "authorization under Article 30(1)"]
+@[provision "30/1", term "内閣総理大臣の認可" context "第三十条第一項" en "authorization under Article 30(1)"]
 def «第三十条第一項の認可を受けた» (x : «第三十条第一項の合併の事実») : Prop :=
   x.«第三十条第一項の内閣総理大臣の認可を受けた»
 
@@ -103,8 +103,7 @@ structure «第三十条第二項の会社分割の事実» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 政令で定める会社分割（銀行法施行令第六条: 同条各号の業務のみに係るもの）。 -/
-@[provision "30/2", term "第三十条第二項の政令で定める会社分割"
-    en "company split specified by Cabinet Order under Article 30(2)"]
+@[provision "30/2", term "政令で定める会社分割" paraphrase "会社分割は、政令で定めるもの" en "company split specified by Cabinet Order"]
 def «第三十条第二項の政令で定める会社分割» (x : «第三十条第二項の会社分割の事実») : Prop :=
   «銀行法施行令».«認可を要しない会社分割等» x.«会社分割が係る業務»
 
@@ -120,7 +119,7 @@ instance (x : «第三十条第二項の会社分割の事実») : Decidable («
   unfold «第三十条第二項の認可を要する会社分割»; infer_instance
 
 /-- 第二項: 当該会社分割について内閣総理大臣の認可を受けた。 -/
-@[provision "30/2", term "第三十条第二項の認可" en "authorization under Article 30(2)"]
+@[provision "30/2", term "内閣総理大臣の認可" context "第三十条第二項" en "authorization under Article 30(2)"]
 def «第三十条第二項の認可を受けた» (x : «第三十条第二項の会社分割の事実») : Prop :=
   x.«第三十条第二項の内閣総理大臣の認可を受けた»
 
@@ -161,6 +160,7 @@ structure «第三十条第三項の事業の譲渡又は譲受けの事実» wh
   /-- 第三項: 当該譲渡又は譲受けについて内閣総理大臣の認可を受けたか。 -/
   «第三十条第三項の内閣総理大臣の認可を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30/3", term "事業の全部又は一部" en "scope of the business transferred or acquired (all or part)"] «銀行法».«第三十条第三項の事業の譲渡又は譲受けの事実».«譲渡又は譲受けの対象となる事業の範囲»
 
 /-- 第三項: 銀行を当事者とする事業の全部又は一部の譲渡又は譲受け（譲り渡す者又は譲り受ける者が銀行）。 -/
 @[provision "30/3"]
@@ -173,8 +173,7 @@ instance (x : «第三十条第三項の事業の譲渡又は譲受けの事実�
   unfold «第三十条第三項の銀行を当事者とする事業の譲渡又は譲受け»; infer_instance
 
 /-- 第三項: 政令で定める事業の譲渡又は譲受け（銀行法施行令第六条: 同条各号の業務のみに係るもの）。 -/
-@[provision "30/3", term "第三十条第三項の政令で定める事業の譲渡又は譲受け"
-    en "business transfer specified by Cabinet Order under Article 30(3)"]
+@[provision "30/3", term "政令で定める事業の譲渡又は譲受け" paraphrase "事業の全部又は一部の譲渡又は譲受けは、政令で定めるもの" en "business transfer or acquisition specified by Cabinet Order"]
 def «第三十条第三項の政令で定める事業の譲渡又は譲受け»
     (x : «第三十条第三項の事業の譲渡又は譲受けの事実») : Prop :=
   «銀行法施行令».«認可を要しない会社分割等» x.«事業の譲渡又は譲受けが係る業務»
@@ -196,7 +195,7 @@ instance (x : «第三十条第三項の事業の譲渡又は譲受けの事実�
   unfold «第三十条第三項の認可を要する事業の譲渡又は譲受け»; infer_instance
 
 /-- 第三項: 当該譲渡又は譲受けについて内閣総理大臣の認可を受けた。 -/
-@[provision "30/3", term "第三十条第三項の認可" en "authorization under Article 30(3)"]
+@[provision "30/3", term "内閣総理大臣の認可" context "第三十条第三項" en "authorization under Article 30(3)"]
 def «第三十条第三項の認可を受けた» (x : «第三十条第三項の事業の譲渡又は譲受けの事実») : Prop :=
   x.«第三十条第三項の内閣総理大臣の認可を受けた»
 
@@ -261,6 +260,8 @@ structure «第三十条第四項の独占禁止法第十六条の事実» where
   規則で定めるところによるもの）。届け出ていなければ none。 -/
   «信用金庫等の事業の譲受けに関する計画を公正取引委員会に届け出た日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "30/4", term "事業の譲受けをする日" paraphrase "事業の全部又は一部を譲り受ける" en "date of acquisition of the business"] «銀行法».«第三十条第四項の独占禁止法第十六条の事実».«信用金庫等の事業の譲受けをする日»
+attribute [provision "30/4", term "事業等の譲受けに関する計画を公正取引委員会に届け出た日" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "date on which the plan for the acquisition was notified to the Japan Fair Trade Commission"] «銀行法».«第三十条第四項の独占禁止法第十六条の事実».«信用金庫等の事業の譲受けに関する計画を公正取引委員会に届け出た日»
 
 /-- 第四項: 銀行が信用金庫等から事業の全部又は一部を譲り受ける場合に関する事実。 -/
 @[provision "30/4"]
@@ -272,6 +273,7 @@ structure «第三十条第四項の信用金庫等からの事業の譲受け�
   /-- 独占禁止法第十六条の適用に関する事実（銀行が信用金庫等から譲り受ける場合に限つて問う。）。 -/
   «独占禁止法第十六条の事実» : «第三十条第四項の独占禁止法第十六条の事実»
   deriving Repr, DecidableEq
+attribute [provision "30/4", term "信用金庫、信用協同組合又は労働金庫" en "type of cooperative financial institution transferring the business"] «銀行法».«第三十条第四項の信用金庫等からの事業の譲受けの事実».«事業を譲り渡す者の協同組織金融機関の別»
 
 -- PLACEHOLDER 326AC1000000238:2 «第三十条第四項の信用金庫»
 /-- 第四項: 信用金庫（信用金庫連合会を含む。信用金庫法）。同法が符号化されるまでは入力とする。 -/
@@ -315,8 +317,7 @@ instance (k : «第三十条第四項の協同組織金融機関の別») : Deci
 
 /-- 第四項: 銀行が信用金庫等から事業の全部又は一部を譲り受ける場合。この場合は、当該信用金庫等を会社と
 みなして、独占禁止法第十六条及び同条に係る同法の規定を適用する。 -/
-@[provision "30/4", term "銀行が信用金庫等から事業の全部又は一部を譲り受ける場合"
-    en "where a bank acquires all or part of the business of a shinkin bank, etc."]
+@[provision "30/4", term "銀行が信用金庫等から事業の全部又は一部を譲り受ける場合" paraphrase "から事業の全部又は一部を譲り受ける場合" en "where a bank acquires all or part of the business of a shinkin bank, etc."]
 def «第三十条第四項の場合» (x : «第三十条第四項の信用金庫等からの事業の譲受けの事実») : Prop :=
   «銀行» x.«信用金庫等からの事業の譲渡又は譲受け».«事業を譲り受ける者» ∧
   «信用金庫等» x.«事業を譲り渡す者の協同組織金融機関の別»
@@ -326,7 +327,7 @@ instance (x : «第三十条第四項の信用金庫等からの事業の譲受�
   unfold «第三十条第四項の場合»; infer_instance
 
 /-- 独占禁止法第十六条第一項第一号・第二項第二号: 「重要部分」（評価を要する概念）。 -/
-@[provision "30/4", term "事業の重要部分" en "substantial part of the business" status "open"]
+@[provision "30/4", term "事業の重要部分" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "substantial part of the business" status "open"]
 def «第三十条第四項の事業の重要部分» (y : «第三十条第四項の独占禁止法第十六条の事実») : Prop :=
   y.«譲り受ける一部が信用金庫等の事業の重要部分である»
 
@@ -335,8 +336,7 @@ instance (y : «第三十条第四項の独占禁止法第十六条の事実») 
   unfold «第三十条第四項の事業の重要部分»; infer_instance
 
 /-- 独占禁止法第十六条第一項: 一定の取引分野における競争を実質的に制限することとなる（評価を要する概念）。 -/
-@[provision "30/4", term "一定の取引分野における競争を実質的に制限することとなる"
-    en "substantially restraining competition in a particular field of trade" status "open"]
+@[provision "30/4", term "一定の取引分野における競争を実質的に制限することとなる" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "substantially restraining competition in a particular field of trade" status "open"]
 def «第三十条第四項の競争を実質的に制限することとなる»
     (y : «第三十条第四項の独占禁止法第十六条の事実») : Prop :=
   y.«信用金庫等の事業の譲受けにより一定の取引分野における競争を実質的に制限することとなる»
@@ -388,8 +388,7 @@ instance (x : «第三十条第四項の信用金庫等からの事業の譲受�
 -- PLACEHOLDER 322AC0000000054:16/2 «第三十条第四項の国内売上高合計額の政令で定める金額»
 /-- 独占禁止法第十六条第二項: 会社に係る国内売上高合計額が二百億円を下回らない範囲内において政令で定める
 金額を超える（金額は同法施行令が定める。符号化されるまでは入力）。 -/
-@[provision "30/4", term "国内売上高合計額が政令で定める金額を超える"
-    en "total domestic sales exceeding the amount specified by Cabinet Order" status "delegated"]
+@[provision "30/4", term "国内売上高合計額が政令で定める金額を超える" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "total domestic sales exceeding the amount specified by Cabinet Order" status "delegated"]
 def «第三十条第四項の国内売上高合計額の政令で定める金額»
     (y : «第三十条第四項の独占禁止法第十六条の事実») : Prop :=
   y.«譲り受ける銀行の国内売上高合計額が政令で定める金額を超える»
@@ -401,9 +400,7 @@ instance (y : «第三十条第四項の独占禁止法第十六条の事実») 
 -- PLACEHOLDER 322AC0000000054:16/2/1 «第三十条第四項の譲渡人の国内売上高の政令で定める金額»
 /-- 独占禁止法第十六条第二項第一号: 他の会社（信用金庫等）の国内売上高が三十億円を下回らない範囲内に
 おいて政令で定める金額を超える（同法施行令が定める。符号化されるまでは入力）。 -/
-@[provision "30/4", term "国内売上高が政令で定める金額を超える他の会社"
-    en "other company whose domestic sales exceed the amount specified by Cabinet Order"
-    status "delegated"]
+@[provision "30/4", term "国内売上高が政令で定める金額を超える他の会社" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "other company whose domestic sales exceed the amount specified by Cabinet Order" status "delegated"]
 def «第三十条第四項の譲渡人の国内売上高の政令で定める金額»
     (y : «第三十条第四項の独占禁止法第十六条の事実») : Prop :=
   y.«信用金庫等の国内売上高が政令で定める金額を超える»
@@ -415,9 +412,7 @@ instance (y : «第三十条第四項の独占禁止法第十六条の事実») 
 -- PLACEHOLDER 322AC0000000054:16/2/2 «第三十条第四項の対象部分の国内売上高の政令で定める金額»
 /-- 独占禁止法第十六条第二項第二号: 譲受けの対象部分に係る国内売上高が三十億円を下回らない範囲内に
 おいて政令で定める金額を超える（同法施行令が定める。符号化されるまでは入力）。 -/
-@[provision "30/4", term "対象部分に係る国内売上高が政令で定める金額を超える"
-    en "domestic sales of the acquired part exceeding the amount specified by Cabinet Order"
-    status "delegated"]
+@[provision "30/4", term "対象部分に係る国内売上高が政令で定める金額を超える" paraphrase "第十六条（事業の譲受け等の制限）及び同条に係る同法の規定" en "domestic sales of the acquired part exceeding the amount specified by Cabinet Order" status "delegated"]
 def «第三十条第四項の対象部分の国内売上高の政令で定める金額»
     (y : «第三十条第四項の独占禁止法第十六条の事実») : Prop :=
   y.«信用金庫等からの譲受けの対象部分に係る国内売上高が政令で定める金額を超える»

@@ -67,11 +67,22 @@ structure «第五十二条の四十七の臨時休業等の事実» where
   /-- 第一項: 閲覧に供する措置が内閣府令で定めるところによるものか（委任事項）。 -/
   «第五十二条の四十七_閲覧が内閣府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_47/1", term "特定銀行代理行為に係る業務を行う営業所又は事務所である" paraphrase "その特定銀行代理行為に係る業務を行う営業所又は事務所" en "is an office where business relating to specified bank agency acts is conducted"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である»
+attribute [provision "52_47/1", term "休止又は再開の別" paraphrase "当該業務の全部又は一部を再開する" en "whether it is a suspension or a resumption"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_休止又は再開の別»
+attribute [provision "52_47/1", term "休止し、又は再開する業務の範囲" paraphrase "当該業務の全部又は一部" en "scope of the business suspended or resumed"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_業務の範囲»
+attribute [provision "52_47/2", term "無人の営業所又は事務所である" paraphrase "無人の営業所又は事務所" en "is an unstaffed office"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_無人の営業所又は事務所である»
+attribute [provision "52_47/1", term "内閣総理大臣に届け出た日" paraphrase "内閣総理大臣に届け出る" en "date of notification to the Prime Minister"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_届出の日»
+attribute [provision "52_47/1", term "直ちに届け出た" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出る" en "has notified immediately"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_直ちに届け出た»
+attribute [provision "52_47/1", term "理由を付した" paraphrase "理由を付して" en "has stated the reasons in the notification"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_届出に理由を付した»
+attribute [provision "52_47/1", term "店頭に掲示した日" paraphrase "当該営業所又は事務所の店頭に掲示し" en "date of posting at the office"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_店頭に掲示した日»
+attribute [provision "52_47/1", term "直ちに掲示した" paraphrase "当該営業所又は事務所の店頭に掲示し" en "has posted immediately"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_直ちに掲示した»
+attribute [provision "52_47/1", term "公衆の閲覧に供した日" paraphrase "公衆の閲覧に供しなければならない" en "date of making it available for public inspection"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_公衆の閲覧に供した日»
+attribute [provision "52_47/1", term "直ちに公衆の閲覧に供した" paraphrase "公衆の閲覧に供しなければならない" en "has made it available for public inspection immediately"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_直ちに閲覧に供した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 天災その他のやむを得ない理由（評価を要する概念）。 -/
-@[provision "52_47/1", term "天災その他のやむを得ない理由（特定銀行代理業者の臨時休業）"
+@[provision "52_47/1", term "天災その他のやむを得ない理由" context "特定銀行代理業者の臨時休業"
     en "natural disaster or other unavoidable reason (temporary closure of specified bank agent)" status "open"]
 def «第五十二条の四十七_天災その他のやむを得ない理由» (x : «第五十二条の四十七の臨時休業等の事実») : Prop :=
   x.«第五十二条の四十七_天災その他のやむを得ない理由による» = true
@@ -81,9 +92,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
   unfold «第五十二条の四十七_天災その他のやむを得ない理由»; infer_instance
 
 /-- 第一項: 内閣府令で定める場合（委任事項）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の届出等を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from notification of temporary closure (specified bank agent)"
-    status "delegated"]
+@[provision "52_47/1", term "内閣府令で定める場合" context "届出等を要しない" en "cases specified by Cabinet Office Order exempt from notification of temporary closure (specified bank agent)" status "delegated"]
 def «第五十二条の四十七第一項の内閣府令で定める場合» (x : «第五十二条の四十七の臨時休業等の事実») : Prop :=
   x.«第五十二条の四十七第一項_内閣府令で定める場合に当たる» = true
 
@@ -110,9 +119,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») : Deci
 /-! ## 第二項 免除 -/
 
 /-- 第二項: その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "52_47/2", term "特定銀行代理業者の臨時休業等の掲示及び閲覧を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from posting and public inspection (specified bank agent)"
-    status "delegated"]
+@[provision "52_47/2", term "無人の営業所又は事務所において臨時にその業務の一部を休止する場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from posting and public inspection (specified bank agent)" status "delegated"]
 def «第五十二条の四十七第二項の内閣府令で定める場合» (x : «第五十二条の四十七の臨時休業等の事実») : Prop :=
   x.«第五十二条の四十七第二項_その他の内閣府令で定める場合に当たる» = true
 
@@ -137,8 +144,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
 /-! ## 第一項 義務 -/
 
 /-- 第一項: 特定銀行代理業者は、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の届出"
-    en "notification of temporary closure etc. by a specified bank agent"]
+@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の届出" paraphrase "理由を付して内閣総理大臣に届け出る" en "notification of temporary closure etc. by a specified bank agent"]
 def «第五十二条の四十七第一項の届出義務» (x : «第五十二条の四十七の臨時休業等の事実») : Option Deadline :=
   if «第五十二条の四十七第一項の場合» x then some .immediately else none
 
@@ -155,8 +161,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
 
 /-- 第一項・第二項: 特定銀行代理業者は、直ちにその旨を当該営業所又は事務所の店頭に掲示しなければならない
 （第二項の場合を除く。）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の店頭掲示"
-    en "posting of temporary closure etc. at the office of a specified bank agent"]
+@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の店頭掲示" paraphrase "当該営業所又は事務所の店頭に掲示し" en "posting of temporary closure etc. at the office of a specified bank agent"]
 def «第五十二条の四十七第一項の掲示義務» (x : «第五十二条の四十七の臨時休業等の事実») : Option Deadline :=
   if «第五十二条の四十七第一項の場合» x ∧ ¬ «第五十二条の四十七第二項_掲示及び閲覧を要しない» x then
     some .immediately
@@ -173,9 +178,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
   unfold «第五十二条の四十七第一項の掲示義務を満たす»; infer_instance
 
 /-- 第一項: 事業の規模が著しく小さい場合その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の閲覧を要しない事業の規模が著しく小さい場合その他の内閣府令で定める場合"
-    en "cases such as very small business scale specified by Cabinet Office Order exempt from online inspection"
-    status "delegated"]
+@[provision "52_47/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "cases such as a very small business scale specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»
     (x : «第五十二条の四十七の臨時休業等の事実») : Prop :=
   x.«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合に当たる» = true
@@ -185,9 +188,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
   unfold «第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる閲覧に供する措置（委任事項）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の自動公衆送信による閲覧の方法"
-    en "manner of public inspection by automatic public transmission (specified bank agent)"
-    status "delegated"]
+@[provision "52_47/1", term "自動公衆送信による閲覧の方法" paraphrase "内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信" en "manner of public inspection by automatic public transmission (specified bank agent)" status "delegated"]
 def «第五十二条の四十七第一項の内閣府令で定めるところによる閲覧» (x : «第五十二条の四十七の臨時休業等の事実») :
     Prop :=
   x.«第五十二条の四十七_閲覧が内閣府令で定めるところによる» = true
@@ -199,8 +200,7 @@ instance (x : «第五十二条の四十七の臨時休業等の事実») :
 /-- 第一項・第二項: 特定銀行代理業者は、事業の規模が著しく小さい場合その他の内閣府令で定める場合を除き、直ちに、
 内閣府令で定めるところにより、その旨を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければ
 ならない（第二項の場合を除く。）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の自動公衆送信による閲覧"
-    en "public inspection by automatic public transmission of temporary closure (specified bank agent)"]
+@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の自動公衆送信による閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "public inspection by automatic public transmission of temporary closure (specified bank agent)"]
 def «第五十二条の四十七第一項の閲覧義務» (x : «第五十二条の四十七の臨時休業等の事実») : Option Deadline :=
   if «第五十二条の四十七第一項の場合» x ∧
       ¬ «第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合» x ∧

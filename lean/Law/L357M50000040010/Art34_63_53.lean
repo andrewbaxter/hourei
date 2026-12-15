@@ -36,6 +36,7 @@ structure «第三十四条の六十三の五十三_手数料等の種類» wher
   含む。）に係る情報を提供したか。 -/
   «第三十四条の六十三の五十三_種類ごとの金額若しくは上限額又は計算方法を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_53/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has provided information on the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第三十四条の六十三の五十三_手数料等の種類».«第三十四条の六十三の五十三_種類ごとの金額若しくは上限額又は計算方法を提供した»
 
 /-- 第一項: 電子決済等取扱業者が一の特定預金等契約の締結の媒介に先立つて顧客に提供した、顧客が支払うべき
 対価に関する情報。 -/
@@ -53,6 +54,10 @@ structure «第三十四条の六十三の五十三の対価の情報» where
   /-- ただし書: 情報の提供をすることができない理由を提供したか。 -/
   «第三十四条の六十三の五十三_情報の提供をすることができない理由を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_53/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法" en "has provided information on the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第三十四条の六十三の五十三の対価の情報».«第三十四条の六十三の五十三_合計額若しくはその上限額又は計算方法を提供した»
+attribute [provision "34_63_53/1", term "これらの事項に係る情報の提供をすることができない" en "cannot be provided as information on these matters"] «銀行法施行規則».«第三十四条の六十三の五十三の対価の情報».«第三十四条の六十三の五十三_これらの事項に係る情報の提供をすることができない»
+attribute [provision "34_63_53/1", term "情報の提供をすることができない旨を提供した" paraphrase "その旨及びその理由" en "has provided a statement that the information cannot be provided"] «銀行法施行規則».«第三十四条の六十三の五十三の対価の情報».«第三十四条の六十三の五十三_情報の提供をすることができない旨を提供した»
+attribute [provision "34_63_53/1", term "情報の提供をすることができない理由を提供した" paraphrase "その旨及びその理由" en "has provided the reason why the information cannot be provided"] «銀行法施行規則».«第三十四条の六十三の五十三の対価の情報».«第三十四条の六十三の五十三_情報の提供をすることができない理由を提供した»
 
 /-- 本条の情報を、法第十三条の四について同じ事項を定める第十四条の十一の二十五の情報として読む（文言は準用する法の
 条名を除いて同じ。）。 -/
@@ -113,8 +118,7 @@ instance (x : «第三十四条の六十三の五十三の対価の情報») :
 ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条に
 おいて同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の
 提供をすることができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
-@[provision "34_63_53/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（電子決済等取扱業者・特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (electronic settlement handling service provider, specified deposit contract)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»]
+@[provision "34_63_53/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" context "電子決済等取扱業者" paraphrase "第三十七条の三第一項第四号に規定する内閣府令で定めるもの" en "matters concerning consideration payable by customers specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第四号の事項を提供した»]
 def «第三十四条の六十三の五十三の対価に関する事項を提供した» (x : «第三十四条の六十三の五十三の対価の情報») : Prop :=
   if «第三十四条の六十三の五十三_情報の提供をすることができない場合» x then
     «第三十四条の六十三の五十三_その旨及びその理由を提供した» x

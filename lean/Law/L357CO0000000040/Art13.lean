@@ -42,6 +42,7 @@ structure «第十三条_預金又は貯金の事実» where
   /-- 預入先が、金融庁長官が別に定める国内の金融機関であるか（金融庁長官の告示による。）。 -/
   «第十三条_預入先が金融庁長官が別に定める国内の金融機関である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1/2", term "預入先の金融機関" paraphrase "金融庁長官が別に定める国内の金融機関" en "financial institution with which the deposit is made"] «銀行法施行令».«第十三条_預金又は貯金の事実».«第十三条_預入先の金融機関の番号»
 
 /-- 第一項第七号: 金銭信託の受益権に関する事実。 -/
 @[provision "13/1/7"]
@@ -60,6 +61,7 @@ structure «第十三条_担保付社債の発行会社の事実» where
   いるか。 -/
   «第十三条_金融商品取引所に上場されている株式を発行している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1/8", term "担保付社債を発行する会社" paraphrase "国内の会社の担保付社債" en "company issuing the secured bonds"] «銀行法施行令».«第十三条_担保付社債の発行会社の事実».«第十三条_担保付社債の発行会社の番号»
 
 /-- 第一項第九号: 貸付金に関する事実。 -/
 @[provision "13/1/9"]
@@ -69,6 +71,7 @@ structure «第十三条_貸付金の事実» where
   /-- 当該貸付金が内閣府令で定めるものに該当するか（委任事項）。 -/
   «第十三条_内閣府令で定める貸付金に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1/9", term "国内に住所又は居所を有する者に対する貸付金である" paraphrase "国内に住所又は居所を有する者に対する貸付金" en "is a loan to a person who has a domicile or residence in Japan"] «銀行法施行令».«第十三条_貸付金の事実».«第十三条_貸付けの相手方が国内に住所又は居所を有する»
 
 /-- 第一項各号: 外国銀行支店が保有する資産の種類。 -/
 @[provision "13/1"]
@@ -109,6 +112,9 @@ structure «第十三条_保有する資産» where
   /-- 第十号: 金融庁長官が当該資産を適当と認めるか（判断を要する事項）。 -/
   «第十三条_金融庁長官が適当と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1", term "資産の種類" paraphrase "次に掲げる資産" en "kind of asset"] «銀行法施行令».«第十三条_保有する資産».«第十三条_資産の種類の別»
+attribute [provision "13/1", term "資産の額" paraphrase "次に掲げる資産" en "amount of the asset"] «銀行法施行令».«第十三条_保有する資産».«第十三条_資産の額»
+attribute [provision "13/1", term "国内において保有する" en "is held in Japan"] «銀行法施行令».«第十三条_保有する資産».«第十三条_国内において保有している»
 
 /-- 第十三条の判断に必要な、外国銀行支店とその保有する資産に関する事実。 -/
 @[provision "13/1"]
@@ -343,8 +349,7 @@ def «第十三条_法第四十七条の二の事実» (x : «第十三条の外
 
 /-- 第一項: 外国銀行支店は、法第四十七条の二の資産の保有を、各号に掲げる資産を国内において保有することに
 より行わなければならない（法第四十七条の二と同じく常時の義務）。 -/
-@[provision "13/1", term "外国銀行支店の資産の国内保有の方法に係る義務"
-    en "duty of a foreign bank branch on the manner of holding assets in Japan"]
+@[provision "13/1", term "次に掲げる資産を国内において保有すること" en "holding of the listed assets in Japan"]
 def «第十三条第一項_資産の保有の義務» (x : «第十三条の外国銀行支店の資産の事実») : Option Deadline :=
   «第四十七条の二_資産の国内保有義務» («第十三条_法第四十七条の二の事実» x)
 

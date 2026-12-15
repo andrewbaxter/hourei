@@ -41,11 +41,12 @@ structure «第三十九条の四の照会等» where
   /-- その照会又は協力の求めが、この法律の規定に基づく事務に関するものであるか。 -/
   «この法律の規定に基づく事務に関するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "39_4/1", term "照会し、又は協力を求める相手方" paraphrase "関係行政機関又は関係地方公共団体" en "party to which the inquiry or request for cooperation is made"] «割賦販売法».«第三十九条の四の照会等».«相手方»
+attribute [provision "39_4/1", term "この法律の規定に基づく事務に関するものである" paraphrase "この法律の規定に基づく事務に関し" en "concerns affairs under the provisions of this Act"] «割賦販売法».«第三十九条の四の照会等».«この法律の規定に基づく事務に関するものである»
 
 /-- 第三十九条の四: 経済産業大臣は、第三十九条の二に規定するもののほか、この法律の規定に基づく事務に
 関し、関係行政機関又は関係地方公共団体に対し、照会し、又は協力を求めることができる。 -/
-@[provision "39_4/1", term "関係行政機関への照会等"
-    en "inquiries to relevant administrative organs, etc."]
+@[provision "39_4/1", term "関係行政機関への照会等" paraphrase "照会し、又は協力を求めることができる" en "inquiries to relevant administrative organs, etc."]
 def «第三十九条の四_照会し又は協力を求めることができる» (x : «第三十九条の四の照会等») : Prop :=
   x.«この法律の規定に基づく事務に関するものである» = true ∧
   (x.«相手方» = «第三十九条の四の相手方».«関係行政機関» ∨

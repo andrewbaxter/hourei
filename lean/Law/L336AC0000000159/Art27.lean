@@ -41,6 +41,8 @@ structure «業者に関する事実» where
   /-- 第六号: 支払を停止したか。 -/
   «支払を停止した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "27/1/5", term "破産手続開始、再生手続開始又は更生手続開始の申立てがあつた" en "has had a petition filed for commencement of bankruptcy, rehabilitation or reorganization proceedings"] «割賦販売法».«第二十七条».«業者に関する事実».«破産手続開始再生手続開始又は更生手続開始の申立てがあつた»
+attribute [provision "27/1/6", term "支払を停止した" en "has suspended payments"] «割賦販売法».«第二十七条».«業者に関する事実».«支払を停止した»
 
 /-- その許可割賦販売業者。 -/
 @[provision "27/1"]
@@ -120,6 +122,7 @@ structure «特約» where
   /-- 前項の規定に反する（購入者の解除権を排除し、又は制限する）特約であるか。 -/
   «前項の規定に反する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "27/2", term "前項の規定に反する" en "is contrary to paragraph 1"] «割賦販売法».«第二十七条».«特約».«前項の規定に反する»
 
 /-- 解除の判断に必要な事実。 -/
 @[provision "27/1"]
@@ -133,11 +136,12 @@ structure «事実» where
   /-- その契約の特約。 -/
   «特約» : List «特約»
   deriving Repr, DecidableEq
+attribute [provision "27/1", term "その契約に係る商品の引渡しを受けていない" en "has not received delivery of the goods under the contract"] «割賦販売法».«第二十七条».«事実».«商品の引渡しを受けていない»
 
 /-- 第一項: 許可割賦販売業者が次の各号のいずれかに該当するときは、当該許可割賦販売業者と前払式割賦販売の
 契約を締結している者でその契約に係る商品の引渡しを受けていないものは、その契約を解除することができる
 （第八条の適用除外に当たる割賦販売の契約を除く。）。 -/
-@[provision "27/1", term "前払式割賦販売の契約の解除" en "cancellation of a prepaid installment sale contract"]
+@[provision "27/1", term "前払式割賦販売の契約の解除" paraphrase "その契約を解除することができる" en "cancellation of a prepaid installment sale contract"]
 def «第一項_解除することができる» («日» : Date) (x : «事実») : Prop :=
   ¬ «第八条の適用除外» x.«契約».«取引» x.«契約».«適用除外に係る事実» ∧
   «前払式割賦販売» x.«契約» ∧ x.«商品の引渡しを受けていない» = true ∧
@@ -148,7 +152,7 @@ instance («日» : Date) (x : «事実») : Decidable («第一項_解除する
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（契約 `x` が第八条の適用除外に当たる割賦販売の
 契約であるときを除く。）。 -/
-@[provision "27/2", term "解除権に反する特約の無効" en "nullity of special agreements contrary to the right of cancellation"]
+@[provision "27/2", term "解除権に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to the right of cancellation"]
 def «第二項_無効である» (x : «事実») (s : «特約») : Prop :=
   ¬ «第八条の適用除外» x.«契約».«取引» x.«契約».«適用除外に係る事実» ∧ s.«前項の規定に反する»
 

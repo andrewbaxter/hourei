@@ -47,6 +47,11 @@ structure «第三十四条の七十五の説明の事実» where
   当該書面の作成に係る概要を説明したか。 -/
   «和解が成立した場合に作成される書面の有無及び概要を説明した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_75/1", term "書面の交付を求められた" en "has been requested by the customer to deliver a document"] «銀行法施行規則».«第三十四条の七十五の説明の事実».«説明に当たり顧客から書面の交付を求められた»
+attribute [provision "34_75/2/1", term "当事者及び第三者の秘密の取扱いの方法を説明した" paraphrase "当事者及び第三者の秘密の取扱いの方法" en "has explained how secrets of the parties and third parties are handled"] «銀行法施行規則».«第三十四条の七十五の説明の事実».«当事者及び第三者の秘密の取扱いの方法を説明した»
+attribute [provision "34_75/2/2", term "当事者が紛争解決手続を終了させるための要件及び方式を説明した" paraphrase "紛争解決手続を終了させるための要件及び方式" en "has explained the requirements and method for a party to terminate the dispute resolution procedure"] «銀行法施行規則».«第三十四条の七十五の説明の事実».«当事者が紛争解決手続を終了させるための要件及び方式を説明した»
+attribute [provision "34_75/2/3", term "和解が成立する見込みがないときは速やかに紛争解決手続を終了し当事者に通知することを説明した" paraphrase "速やかに当該紛争解決手続を終了し、その旨を当該銀行業務等関連紛争の当事者に通知する" en "has explained that the procedure will be promptly terminated and the parties notified if a settlement is judged unlikely"] «銀行法施行規則».«第三十四条の七十五の説明の事実».«和解の見込みがないときは速やかに終了し通知することを説明した»
+attribute [provision "34_75/2/4", term "和解が成立した場合に作成される書面の有無及び概要を説明した" paraphrase "和解が成立した場合に作成される書面の有無" en "has explained whether a document will be prepared upon a settlement and its outline"] «銀行法施行規則».«第三十四条の七十五の説明の事実».«和解が成立した場合に作成される書面の有無及び概要を説明した»
 
 /-! ## 第一項 書面の交付 -/
 
@@ -54,8 +59,7 @@ structure «第三十四条の七十五の説明の事実» where
 銀行業関係業者の顧客から書面の交付を求められたときは、書面を交付して説明をしなければならない。同項の説明
 義務が生じ（手続実施基本契約を締結した指定紛争解決機関が加入銀行業関係業者に係る紛争解決手続を開始する
 場合）、書面の交付を求められたときに、同じ期限（開始の日までに）で生じる。 -/
-@[provision "34_75/1", term "顧客の求めによる書面の交付による説明"
-    en "explanation by delivering a document at the customer's request"]
+@[provision "34_75/1", term "顧客の求めによる書面の交付による説明" paraphrase "書面を交付して説明をしなければならない" en "explanation by delivering a document at the customer's request"]
 def «第三十四条の七十五第一項の書面交付義務» (x : «第三十四条の七十五の説明の事実») : Option Deadline :=
   let s := x.«説明に係る紛争解決手続の申立て»
   if «手続実施基本契約を締結した指定紛争解決機関» s ∧ «加入銀行業関係業者» s ∧

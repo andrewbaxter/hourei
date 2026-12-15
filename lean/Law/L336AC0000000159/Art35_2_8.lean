@@ -79,6 +79,8 @@ structure «第一項の規定による命令» where
   /-- 当該命令に違反したか。 -/
   «当該命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_8/1", term "命令に係る規定" paraphrase "の規定に違反していると認めるとき" en "provision to which the order relates"] «割賦販売法».«第三十五条の二の八».«第一項の規定による命令».«命令に係る規定»
+attribute [provision "35_2_8/3", term "当該命令に違反した" paraphrase "第一項の規定による命令" en "has violated the order"] «割賦販売法».«第三十五条の二の八».«第一項の規定による命令».«当該命令に違反した»
 
 /-- 第三十五条の二の八の判断に必要な、登録少額包括信用購入あつせん業者とこれに対する命令に関する事実。 -/
 @[provision "35_2_8/1"]
@@ -95,6 +97,8 @@ structure «改善命令の事実» where
   か（判断を要する。）。 -/
   «登録少額業者について利用者等の利益の保護のため必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_8/1", term "規定の違反" paraphrase "の規定に違反していると認めるとき" en "violation of the provisions"] «割賦販売法».«第三十五条の二の八».«改善命令の事実».«違反»
+attribute [provision "35_2_8/2", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議し" en "date of consulting the Prime Minister on the order"] «割賦販売法».«第三十五条の二の八».«改善命令の事実».«登録少額業者に対する改善命令について協議した日»
 
 /-! ## 第一項 -/
 
@@ -141,8 +145,7 @@ def «違反した規定» (v : «違反に係る事実») : List «命令に係
 /-- 第一項: 経済産業大臣は、登録少額包括信用購入あつせん業者が第三十条の五の二、…又は第三十五条の三の五十九第一項
 の規定に違反していると認めるときは、その必要の限度において、当該登録少額包括信用購入あつせん業者に対し、包括信用
 購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "35_2_8/1", term "登録少額包括信用購入あつせん業者に対する改善命令"
-    en "improvement order against a registered small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_8/1", term "改善命令" context "登録少額包括信用購入あつせん業者" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against a registered small-amount comprehensive credit purchase intermediary"]
 def «改善命令をすることができる» (x : «改善命令の事実») (o : «業務の運営の改善命令») : Prop :=
   «登録少額包括信用購入あつせん業者» x.«登録» ∧
   (∃ v ∈ x.«違反», «第一項の規定に違反している» v) ∧
@@ -164,8 +167,7 @@ instance (x : «改善命令の事実») : Decidable («命令が第一項に適
 /-- 第二項: 経済産業大臣は、登録少額包括信用購入あつせん業者が第三十条の五の二、第三十五条の二の四第一項本文、
 第二項若しくは第三項又は第三十五条の二の五本文の規定に違反している場合において、前項の規定による命令をしようと
 するときは、あらかじめ、内閣総理大臣に協議しなければならない。 -/
-@[provision "35_2_8/2", term "登録少額包括信用購入あつせん業者に対する改善命令についての内閣総理大臣への協議"
-    en "consultation with the Prime Minister on an improvement order against a registered small-amount intermediary"]
+@[provision "35_2_8/2", term "内閣総理大臣への協議" context "登録少額包括信用購入あつせん業者に対する改善命令" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order against a registered small-amount intermediary"]
 def «第二項の協議義務» (x : «改善命令の事実») : Option Deadline :=
   if «登録少額包括信用購入あつせん業者» x.«登録» ∧ ∃ v ∈ x.«違反», «第三十条の五の二等に違反している» v then
     x.«命令».map fun o => .inAdvanceOf o.«改善命令をする日»
@@ -184,7 +186,7 @@ instance (x : «改善命令の事実») : Decidable («第二項の協議義務
 
 /-- 第三項: 利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（判断を要
 する事項）。 -/
-@[provision "35_2_8/3", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（登録少額包括信用購入あつせん業者）"
+@[provision "35_2_8/3", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき" context "登録少額包括信用購入あつせん業者"
     en "when necessary to protect the interests of users, purchasers or service recipients (registered small-amount intermediary)"
     status "open"]
 def «利用者等の利益を保護するため必要がある» (x : «改善命令の事実») : Prop :=
@@ -197,8 +199,7 @@ instance (x : «改善命令の事実») : Decidable («利用者等の利益を
 第二項若しくは第三項又は第三十五条の二の五本文の規定に違反している場合において、利用者又は購入者若しくは役務の
 提供を受ける者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、
 必要な意見を述べることができる。 -/
-@[provision "35_2_8/3", term "登録少額包括信用購入あつせん業者に対する改善命令に関する内閣総理大臣の意見"
-    en "Prime Minister's opinion on an improvement order against a registered small-amount intermediary"]
+@[provision "35_2_8/3", term "必要な意見" context "登録少額包括信用購入あつせん業者に対する改善命令" en "Prime Minister's opinion on an improvement order against a registered small-amount intermediary"]
 def «意見を述べることができる» (x : «改善命令の事実») : Prop :=
   «登録少額包括信用購入あつせん業者» x.«登録» ∧ (∃ v ∈ x.«違反», «第三十条の五の二等に違反している» v) ∧
   «利用者等の利益を保護するため必要がある» x

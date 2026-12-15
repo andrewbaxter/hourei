@@ -36,6 +36,7 @@ structure «特定銀行代理行為を行うかの事実» where
   第一項）を行うか。 -/
   «特定銀行代理行為を行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_55/5", term "特定銀行代理行為を行う" en "conducts specified bank agency acts"] «銀行法施行規則».«特定銀行代理行為を行うかの事実».«特定銀行代理行為を行う»
 
 -- PLACEHOLDER 356AC0000000059:52_46/1 «法第五十二条の四十六第一項の特定銀行代理業者»
 -- 法第五十二条の四十六（Art52_46）は符号化済みだが本条を import する（同条第二項の営業時間を本条で呼ぶ）ので、
@@ -72,6 +73,8 @@ structure «第三十四条の五十五_営業時間変更の掲示事項» wher
   連絡先。 -/
   «第三十四条の五十五_掲げた営業所等の連絡先» : List «第三十四条の五十五_掲げた連絡先»
   deriving Repr, DecidableEq
+attribute [provision "34_55/4/1", term "営業時間の変更の実施期間を掲示した" paraphrase "当該営業時間の変更の実施期間" en "has posted the implementation period of the change of business hours"] «銀行法施行規則».«第三十四条の五十五_営業時間変更の掲示事項».«第三十四条の五十五_営業時間の変更の実施期間を掲げた»
+attribute [provision "34_55/4/2", term "最寄りの営業所若しくは事務所又は当該特定銀行代理業者の所属銀行の営業所の名称、所在地及び電話番号その他の連絡先" en "name, location, telephone number and other contact details of the nearest office or of the principal bank office"] «銀行法施行規則».«第三十四条の五十五_営業時間変更の掲示事項».«第三十四条の五十五_掲げた営業所等の連絡先»
 
 /-- 特定銀行代理業者又は銀行代理業者の一の営業所又は事務所（特定銀行代理行為を行う営業所又は事務所にあつては、
 特定銀行代理行為を行う施設とそれ以外の施設とを別に扱う。）の休日及び営業時間に関する事実。 -/
@@ -105,6 +108,12 @@ structure «第三十四条の五十五の営業所又は事務所» where
   閲覧に供しているか。 -/
   «第三十四条の五十五_休日及び営業時間をウェブサイトに掲載している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_55/5", term "特定銀行代理行為を行う施設である" paraphrase "当該特定銀行代理行為を行う施設" en "is a facility where specified bank agency acts are conducted"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_特定銀行代理行為を行う施設である»
+attribute [provision "34_55/1", term "営業を開始する時刻" paraphrase "午前九時から午後三時まで" en "time business opens"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_営業を開始する時刻»
+attribute [provision "34_55/1", term "営業を終了する時刻" paraphrase "午前九時から午後三時まで" en "time business closes"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_営業を終了する時刻»
+attribute [provision "34_55/4/1", term "実施期間を設定する" en "sets an implementation period for the change of business hours"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_営業時間の変更の実施期間を設定する»
+attribute [provision "34_55/6", term "公衆の見やすい場所に、休日及び営業時間を掲示する" en "posts its holidays and business hours in a place easily seen by the public"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_公衆の見やすい場所に休日及び営業時間を掲示している»
+attribute [provision "34_55/6", term "当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "makes its holidays and business hours available for public inspection on the bank agent's website"] «銀行法施行規則».«第三十四条の五十五の営業所又は事務所».«第三十四条の五十五_休日及び営業時間をウェブサイトに掲載している»
 
 /-- 第三十四条の五十五の判断に必要な、一の銀行代理業者に関する事実。 -/
 @[provision "34_55/1"]
@@ -171,7 +180,7 @@ instance (o : «第三十四条の五十五の営業所又は事務所») :
 /-! ## 第二項 -/
 
 /-- 第二項: 営業の都合により（評価を要する概念）。 -/
-@[provision "34_55/2", term "営業の都合（第三十四条の五十五第二項）"
+@[provision "34_55/2", term "営業の都合" context "第三十四条の五十五第二項"
     en "business convenience (Article 34-55(2))" status "open"]
 def «第三十四条の五十五第二項_営業の都合による» (o : «第三十四条の五十五の営業所又は事務所») : Prop :=
   o.«第三十四条の五十五_営業時間の延長が営業の都合による»
@@ -182,8 +191,7 @@ instance (o : «第三十四条の五十五の営業所又は事務所») :
 
 /-- 第二項: 前項の営業時間は、営業の都合により延長することができる。o の営業時間が第一項の営業時間を含み、
 これと異なり、かつ、その延長が営業の都合による。 -/
-@[provision "34_55/2", term "営業時間の延長（第三十四条の五十五第二項）"
-    en "extension of business hours (Article 34-55(2))"]
+@[provision "34_55/2", term "営業の都合により延長する" en "is an extension of business hours for business reasons"]
 def «第三十四条の五十五第二項の延長に該当する» (o : «第三十四条の五十五の営業所又は事務所») : Prop :=
   o.«第三十四条の五十五_営業を開始する時刻» ≤ «第三十四条の五十五第一項の営業時間の始め» ∧
   «第三十四条の五十五第一項の営業時間の終わり» ≤ o.«第三十四条の五十五_営業を終了する時刻» ∧
@@ -198,7 +206,7 @@ instance (o : «第三十四条の五十五の営業所又は事務所») :
 
 /-- 第三項第一号: 当該営業所又は事務所の所在地又は設置場所の特殊事情その他の事情により第一項に規定する営業
 時間とは異なる営業時間とする必要がある場合（評価を要する概念）。 -/
-@[provision "34_55/3/1", term "異なる営業時間とする必要（第三十四条の五十五第三項第一号）"
+@[provision "34_55/3/1", term "異なる営業時間とする必要" context "第三十四条の五十五第三項第一号"
     en "need for different business hours (Article 34-55(3)(i))" status "open"]
 def «第三十四条の五十五第三項第一号_異なる営業時間とする必要がある»
     (o : «第三十四条の五十五の営業所又は事務所») : Prop :=
@@ -209,7 +217,7 @@ instance (o : «第三十四条の五十五の営業所又は事務所») :
   unfold «第三十四条の五十五第三項第一号_異なる営業時間とする必要がある»; infer_instance
 
 /-- 第三項第二号: 当該営業所又は事務所の顧客の利便を著しく損なわない場合（評価を要する概念）。 -/
-@[provision "34_55/3/2", term "顧客の利便を著しく損なわない（第三十四条の五十五第三項第二号）"
+@[provision "34_55/3/2", term "顧客の利便を著しく損なわない" context "第三十四条の五十五第三項第二号"
     en "not significantly impairing customer convenience (Article 34-55(3)(ii))" status "open"]
 def «第三十四条の五十五第三項第二号_顧客の利便を著しく損なわない»
     (o : «第三十四条の五十五の営業所又は事務所») : Prop :=
@@ -220,7 +228,7 @@ instance (o : «第三十四条の五十五の営業所又は事務所») :
   unfold «第三十四条の五十五第三項第二号_顧客の利便を著しく損なわない»; infer_instance
 
 /-- 第三項: o の営業時間を第一項の営業時間から変更するもの（前項に該当する場合を除く。）。 -/
-@[provision "34_55/3", term "営業時間の変更（第三十四条の五十五第三項）"
+@[provision "34_55/3", term "営業時間の変更" context "第三十四条の五十五第三項"
     en "change of business hours (Article 34-55(3))"]
 def «第三十四条の五十五第三項の営業時間の変更をする» (o : «第三十四条の五十五の営業所又は事務所») : Prop :=
   unless' (¬ «第三十四条の五十五第一項の営業時間である» o) («第三十四条の五十五第二項の延長に該当する» o)
@@ -258,8 +266,7 @@ instance (x : «第三十四条の五十五の事実») :
 事務所の店頭に掲示するとともに、第三十四条の四十第三項各号に掲げる場合を除き、当該特定銀行代理業者のウェブ
 サイトに掲載する方法により公衆の閲覧に供するものとする。期限の定めはない（第五項により、特定銀行代理行為を
 行わない営業所等には適用しない。）。 -/
-@[provision "34_55/4", term "営業時間の変更の掲示及び公衆の閲覧（第三十四条の五十五第四項）"
-    en "posting and public disclosure of a change of business hours (Article 34-55(4))"]
+@[provision "34_55/4", term "次に掲げる事項を当該営業所又は事務所の店頭に掲示する" context "営業時間の変更" en "posting and public disclosure of a change of business hours"]
 def «第三十四条の五十五第四項_営業時間の変更の掲示義務» (x : «第三十四条の五十五の事実»)
     (o : «第三十四条の五十五の営業所又は事務所») : Option Deadline :=
   if «第三十四条の五十五_特定銀行代理業者である» x ∧
@@ -353,8 +360,7 @@ instance (x : «第三十四条の五十五の事実») (o : «第三十四条�
 /-- 第六項: 銀行代理業者は、銀行代理業を営む営業所又は事務所ごとに、公衆の見やすい場所に、休日及び営業時間を
 掲示するとともに、第三十四条の四十第三項各号に掲げる場合を除き、当該銀行代理業者のウェブサイトに掲載する方法
 により公衆の閲覧に供するものとする。期限の定めはない。 -/
-@[provision "34_55/6", term "休日及び営業時間の掲示及び公衆の閲覧"
-    en "posting and public disclosure of holidays and business hours"]
+@[provision "34_55/6", term "公衆の見やすい場所に、休日及び営業時間を掲示する" en "posting and public disclosure of holidays and business hours"]
 def «第三十四条の五十五第六項_休日及び営業時間の掲示義務» (x : «第三十四条の五十五の事実»)
     (o : «第三十四条の五十五の営業所又は事務所») : Option Deadline :=
   if «第三十四条の四十_銀行代理業者である» x.«第三十四条の五十五_第三十四条の四十の事実» ∧

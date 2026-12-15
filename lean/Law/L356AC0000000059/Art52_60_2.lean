@@ -33,7 +33,6 @@ import Law.L356AC0000000059.Art52_56
   `«第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等»` に置き換えるべきもの。
 -/
 
--- lint: allow subject 52_60_2/3 本条の「銀行等」は第一項括弧書が「以下この条において同じ。」として定義するもの（«第五十二条の六十の二第一項_銀行等»、届出義務はこれで判定している。）で、第四条第五項の «銀行等»（同条第三項の銀行等）とは異なる。
 
 open Horei
 
@@ -78,7 +77,7 @@ structure «第五十二条の六十の二_銀行等の判断の事実» where
 -- ここからは呼べず、入力のままとする。
 -- PLACEHOLDER 357CO0000000040:16_8/1 «第五十二条の六十の二第一項の政令で定める金融業を行う者»
 /-- 第一項括弧書: その他政令で定める金融業を行う者（銀行法施行令第十六条の八第一項。同条は本条を import するので呼べず、入力とする。）。 -/
-@[provision "52_60_2/1", term "政令で定める金融業を行う者（銀行代理業の許可を要しない銀行等）"
+@[provision "52_60_2/1", term "政令で定める金融業を行う者" context "銀行代理業の許可を要しない銀行等"
     en "person engaged in financial business specified by Cabinet Order (banks etc. exempt from bank agency permission)"
     status "delegated"]
 def «第五十二条の六十の二第一項の政令で定める金融業を行う者» (f : «第五十二条の六十の二_銀行等の判断の事実») :
@@ -91,7 +90,7 @@ instance (f : «第五十二条の六十の二_銀行等の判断の事実») :
 
 /-- 第一項括弧書: 「銀行等」とは、銀行その他政令で定める金融業を行う者をいい、金融サービスの提供及び利用環境の
 整備等に関する法律第十二条（登録）の登録（預金等媒介業務の種別に係るものに限る。）を受けている者を除く。 -/
-@[provision "52_60_2/1", term "銀行等（第五十二条の六十の二）" en "banks, etc. (Article 52-60-2)"]
+@[provision "52_60_2/1", term "銀行等" context "第五十二条の六十の二" en "banks, etc. (Article 52-60-2)"]
 def «第五十二条の六十の二第一項_銀行等» (p : «主体») (f : «第五十二条の六十の二_銀行等の判断の事実») : Prop :=
   («銀行» p ∨ «第五十二条の六十の二第一項の政令で定める金融業を行う者» f) ∧
     ¬ «金融サービス提供法第十二条の登録（預金等媒介業務の種別）を受けている»
@@ -105,8 +104,7 @@ instance (p : «主体») (f : «第五十二条の六十の二_銀行等の判�
 
 /-- 第一項: 第五十二条の三十六第一項の規定にかかわらず、銀行等は、銀行代理業を営むことができる。p が銀行代理業
 を営むことについて、許可を受けていないことを問わない。 -/
-@[provision "52_60_2/1", term "銀行等は銀行代理業を営むことができる"
-    en "banks, etc. may conduct bank agency services"]
+@[provision "52_60_2/1", term "銀行代理業を営むことができる" en "may conduct bank agency services"]
 def «第五十二条の六十の二第一項_許可を受けずに銀行代理業を営むことができる» (w : «関係者») (p : «主体»)
     (f : «第五十二条の六十の二_銀行等の判断の事実») : Prop :=
   «第五十二条の六十の二第一項_銀行等» p f ∧ «銀行代理業» w p.«営業»
@@ -129,7 +127,7 @@ instance (w : «関係者») (p : «主体») (f : «第五十二条の六十の
 /-! ## 第二項 -/
 
 /-- 第二項: 銀行等が前項の規定により銀行代理業を営む場合（当該銀行等は銀行代理業者とみなされる。）。 -/
-@[provision "52_60_2/2", term "銀行代理業者とみなされる銀行等" en "bank etc. deemed to be a bank agent"]
+@[provision "52_60_2/2", term "銀行代理業者とみなされる銀行等" paraphrase "当該銀行等を銀行代理業者とみなして" en "bank etc. deemed to be a bank agent"]
 def «第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» (w : «関係者») (p : «主体»)
     (f : «第五十二条の六十の二_銀行等の判断の事実») : Prop :=
   «第五十二条の六十の二第一項_許可を受けずに銀行代理業を営むことができる» w p f
@@ -182,8 +180,7 @@ inductive «第五十二条の六十の二第二項_適用する規定» where
 
 /-- 第二項: 銀行等が前項の規定により銀行代理業を営む場合においては、当該銀行等を銀行代理業者とみなして、列挙
 された規定（第五十二条の三十九第一項は、銀行が銀行代理業を営む場合においては除く。）を適用する。 -/
-@[provision "52_60_2/2", term "銀行等を銀行代理業者とみなして適用する規定"
-    en "provisions applied to banks, etc. deemed to be bank agents"]
+@[provision "52_60_2/2", term "銀行等を銀行代理業者とみなして適用する規定" paraphrase "当該銀行等を銀行代理業者とみなして" en "provisions applied to banks, etc. deemed to be bank agents"]
 def «第五十二条の六十の二第二項_銀行代理業者とみなして適用する» (w : «関係者») (p : «主体»)
     (f : «第五十二条の六十の二_銀行等の判断の事実») (k : «第五十二条の六十の二第二項_適用する規定») : Prop :=
   «第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» w p f ∧
@@ -209,8 +206,7 @@ def «第五十二条の六十の二第二項_みなして適用する第五十�
 @[provision "52_60_2/2", applies "52_56/1" reading "次の各号のいずれか" "第四号又は第五号"
     reading "第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは"
       "期限を付して銀行代理業の全部又は",
-    term "銀行代理業者とみなされる銀行等に対する銀行代理業の停止の命令"
-    en "order to suspend bank agency services against a bank etc. deemed to be a bank agent"]
+    term "銀行代理業者とみなされる銀行等に対する銀行代理業の停止の命令" paraphrase "期限を付して銀行代理業の全部又は" en "order to suspend bank agency services against a bank etc. deemed to be a bank agent"]
 def «第五十二条の六十の二第二項_読み替えた第五十二条の五十六第一項の停止を命ずることができる»
     (x : «第五十二条の五十六の事実») (f : «第五十二条の六十の二_銀行等の判断の事実»)
     (d : «第五十二条の五十六の処分») : Prop :=
@@ -250,7 +246,7 @@ structure «第五十二条の六十の二第二項_技術的読替えの事実�
   deriving Repr, DecidableEq
 
 /-- 第二項後段: 必要な技術的読替えは、政令で定める（委任事項。政令が符号化されるまでは入力）。 -/
-@[provision "52_60_2/2", term "必要な技術的読替え（第五十二条の六十の二第二項）"
+@[provision "52_60_2/2", term "必要な技術的読替え" context "第五十二条の六十の二第二項"
     en "necessary technical replacement of terms (Article 52-60-2(2))" status "delegated"]
 def «第五十二条の六十の二第二項_政令で定める技術的読替え» (t : «第五十二条の六十の二第二項_技術的読替えの事実») :
     Prop :=
@@ -284,6 +280,15 @@ structure «第五十二条の六十の二第三項_届出の事実» where
   /-- 同条第二項第二号: 銀行代理業の業務の内容及び方法として内閣府令で定めるものを記載した書類を届け出たか。 -/
   «第五十二条の六十の二第三項_業務の内容及び方法を記載した書類を届出» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_2/3", term "内閣総理大臣に届け出た日" paraphrase "内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_内閣総理大臣に届け出た日»
+attribute [provision "52_60_2/3", term "商号、名称又は氏名を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated its trade name or name"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_商号名称又は氏名を記載»
+attribute [provision "52_60_2/3", term "役員の氏名を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated the names of its officers"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_役員の氏名を記載»
+attribute [provision "52_60_2/3", term "銀行代理業を営む営業所又は事務所の名称及び所在地を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated the names and locations of the offices where it conducts bank agency services"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_営業所又は事務所の名称及び所在地を記載»
+attribute [provision "52_60_2/3", term "所属銀行の商号を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated the trade name of the principal bank"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_所属銀行の商号を記載»
+attribute [provision "52_60_2/3", term "銀行代理業のほかに業務を営む" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "conducts business other than bank agency services"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_銀行代理業のほかに業務を営む»
+attribute [provision "52_60_2/3", term "他に営む業務の種類を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated the types of its other business"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_他に営む業務の種類を記載»
+attribute [provision "52_60_2/3", term "内閣府令で定める事項を記載した" paraphrase "第五十二条の三十七第一項各号に掲げる事項" en "has stated the other matters specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_内閣府令で定める事項を記載»
+attribute [provision "52_60_2/3", term "銀行代理業の業務の内容及び方法を記載した書類を届け出た" paraphrase "同条第二項第二号に掲げる書類" en "has notified a document stating the content and methods of its bank agency services"] «銀行法».«第五十二条の六十の二第三項_届出の事実».«第五十二条の六十の二第三項_業務の内容及び方法を記載した書類を届出»
 
 /-- 第三項: 銀行等が銀行代理業を営もうとすることに関する事実。 -/
 @[provision "52_60_2/3"]
@@ -297,6 +302,7 @@ structure «第五十二条の六十の二第三項の事実» where
   /-- 内閣総理大臣への届出。していなければ none。 -/
   «第五十二条の六十の二第三項_届出» : Option «第五十二条の六十の二第三項_届出の事実»
   deriving Repr, DecidableEq
+attribute [provision "52_60_2/3", term "銀行代理業を営もうとする日" paraphrase "銀行代理業を営もうとするとき" en "date on which it intends to start bank agency services"] «銀行法».«第五十二条の六十の二第三項の事実».«第五十二条の六十の二第三項_銀行代理業を営もうとする日»
 
 /-- 第三項: 届け出た書類を、第五十二条の三十七の許可申請書の記載事項・添付書類の構造に組み立てたもの。 -/
 @[provision "52_60_2/3"]
@@ -331,8 +337,7 @@ instance (x : «第五十二条の六十の二第三項の事実») (r : «第�
 
 /-- 第三項: 銀行等は、銀行代理業を営もうとするときは、第五十二条の三十七第一項各号に掲げる事項を記載した書類及び
 同条第二項第二号に掲げる書類を内閣総理大臣に届け出なければならない（営もうとする日に先立つて）。 -/
-@[provision "52_60_2/3", term "銀行等の銀行代理業の届出"
-    en "notification by a bank etc. intending to conduct bank agency services"]
+@[provision "52_60_2/3", term "銀行等の銀行代理業の届出" paraphrase "内閣総理大臣に届け出なければならない" en "notification by a bank etc. intending to conduct bank agency services"]
 def «第五十二条の六十の二第三項の届出義務» (x : «第五十二条の六十の二第三項の事実») : Option Deadline :=
   if «第五十二条の六十の二第一項_銀行等» x.«第五十二条の六十の二第三項の者»
       x.«第五十二条の六十の二第三項_銀行等の判断» then

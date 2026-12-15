@@ -138,12 +138,12 @@ fn body_key(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> u6
 
 pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) -> Outcome {
     let mine: Vec<&DeclExport> = export.decls.iter().filter(|d| d.module == module).collect();
-    let cited: Vec<(&DeclExport, String)> = mine.iter().filter_map(|d| match path_of(d) {
+    let cited: Vec<(&DeclExport, String)> = mine.iter().filter_map(|d| match rule_path(export, d) {
         Some((l, p)) if l == law.law_id => Some((*d, p)),
         _ => None,
     }).collect();
     let in_law = |d: &DeclExport, root: &str| {
-        return path_of(d).is_some_and(|(l, p)| l == law.law_id && within(&p, root));
+        return rule_path(export, d).is_some_and(|(l, p)| l == law.law_id && within(&p, root));
     };
     let mut elements: BTreeSet<String> = BTreeSet::new();
     for (_, p) in &cited {
@@ -292,7 +292,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
             let last = r.through.clone();
             let targets: Vec<&str> = export.decls.iter().filter(|d| {
-                return path_of(d).is_some_and(|(l, p)| {
+                return rule_path(export, d).is_some_and(|(l, p)| {
                     return &l == target_law &&
                         (within(&p, target) || last.as_deref().is_some_and(|t| within(&p, t)));
                 });
@@ -335,10 +335,11 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 .collect();
         let mut terms: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
         for d in &export.decls {
-            let Some(t) = &d.term else {
+            let Some(t) = d.term.as_ref().filter(|t| t.context.is_none()) else {
                 continue
             };
-            if d.provision.is_none() || !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) || in_law(d, e) {
+            if rule_path(export, d).is_none() || !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) ||
+                in_law(d, e) {
                 continue;
             }
             terms.entry(t.source.as_str()).or_default().push(d.name.as_str());
@@ -424,8 +425,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 }
                 for o in obligors.iter().filter(|o| !["役員", "当事者", "第三者"].contains(&o.as_str())) {
                     let defs: Vec<&str> = export.decls.iter().filter(|d| {
-                        return d.provision.is_some() &&
-                            (short(&d.name) == o || d.term.as_ref().is_some_and(|t| &t.source == o)) &&
+                        return rule_path(export, d).is_some() &&
+                            (short(&d.name) == o ||
+                                d.term.as_ref().is_some_and(|t| &t.source == o && t.context.is_none())) &&
                             function(d).is_some_and(|(_, ret, _)| is_truth(ret));
                     }).map(|d| d.name.as_str()).collect();
                     if defs.is_empty() || defs.iter().any(|d| reach.contains(d)) {
@@ -489,7 +491,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let functions_all = law.functions_cache.get_or_init(|| {
         let mut m: std::collections::HashMap<u64, Vec<(String, String)>> = std::collections::HashMap::new();
         for d in export.decls.iter().filter(|d| {
-            return d.applies.is_none() && d.provision.as_ref().is_some_and(|p| p.instrument.law_id == law.law_id);
+            return d.applies.is_none() && rule_path(export, d).is_some_and(|(l, _)| l == law.law_id);
         }) {
             if let Some((p, r, b)) = function(d) {
                 m.entry(body_key(p, r, b)).or_default().push((d.name.clone(), d.module.clone()));
@@ -590,6 +592,152 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 }
             },
             _ => { },
+        }
+    }
+    let article_text = |law_id: &str, path: &str| -> Option<String> {
+        if law_id != law.law_id {
+            return None;
+        }
+        let node = law.nodes.get(path.split('/').next().unwrap_or(path))?;
+        let mut out = String::new();
+        let mut todo = vec![*node];
+        while let Some(n) = todo.pop() {
+            out.push_str(&n.text);
+            todo.extend(n.children.iter().rev());
+        }
+        return Some(out);
+    };
+    for d in &mine {
+        let (Some(term), Some((l, p))) = (&d.term, path_of(d)) else {
+            continue
+        };
+        if term.status == horei_api::TermStatus::External {
+            continue;
+        }
+        let Some(mut text) = article_text(&l, &p) else {
+            continue
+        };
+        if let Some(a) = &d.applies {
+            let Some(mut applied) = article_text(&a.law_id, &a.path) else {
+                continue
+            };
+            for (from, to) in &a.readings {
+                applied = applied.replace(from.as_str(), to);
+            }
+            text.push_str(&applied);
+        }
+        let article = p.split('/').next().unwrap_or(&p);
+        match &term.paraphrase {
+            Some(span) if !text.contains(span.as_str()) => add(
+                "term-text",
+                &p,
+                format!(
+                    "the paraphrase 「{span}」 given for the term 「{}」 of «{}» is not in the text of article {article}; quote the wording the term restates exactly.",
+                    term.source,
+                    short(&d.name)
+                ),
+            ),
+            None if !text.contains(term.source.as_str()) => add(
+                "term-text",
+                &p,
+                format!(
+                    "the term 「{}」 of «{}» is not in the text of article {article}; use the wording as the text has it (a note telling two terms apart goes in `context \"…\"`), or name the wording it restates with `paraphrase \"…\"`.",
+                    term.source,
+                    short(&d.name)
+                ),
+            ),
+            _ => { },
+        }
+    }
+    for d in &mine {
+        let Some((params, _, _)) = function(d) else {
+            continue
+        };
+        if d.provision.is_none() {
+            continue;
+        }
+        let mut seen: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
+        let mut todo: Vec<(&Ty, String, String, bool, Vec<&str>)> =
+            params.iter().map(|p| (&p.ty, p.name.clone(), p.name.clone(), false, vec![])).collect();
+        while let Some((ty, path, role, aspect, stack)) = todo.pop() {
+            match ty {
+                Ty::Option { elem } => todo.push((elem, path, role, aspect, stack)),
+                Ty::Named { name, .. } => {
+                    if stack.contains(&name.as_str()) {
+                        continue;
+                    }
+                    let Some(sd) = export.decl(name) else {
+                        continue
+                    };
+                    let Some(Decl::Structure { fields, .. }) = &sd.ir else {
+                        continue
+                    };
+                    if sd.party && !aspect {
+                        seen.entry((name.clone(), role.clone())).or_default().push(path.clone());
+                    }
+                    let mut inner = stack.clone();
+                    inner.push(name.as_str());
+                    for f in fields {
+                        let own = match &f.ty {
+                            Ty::Named { name: t, .. } if short(t) == f.name => role.clone(),
+                            _ => f.name.clone(),
+                        };
+                        todo.push(
+                            (&f.ty, format!("{path}.{}", f.name), own, sd.aspects.contains(&f.name), inner.clone()),
+                        );
+                    }
+                },
+                _ => { },
+            }
+        }
+        for ((ty, role), paths) in seen.into_iter().filter(|(_, p)| p.len() > 1) {
+            add(
+                "party-duplicate",
+                &at(d),
+                format!(
+                    "«{}» takes the party «{}» as «{role}» in {} places ({}); if they are one party, take it once and pass it to each use; if they are different parties, name each by its role in the text.",
+                    short(&d.name),
+                    short(&ty),
+                    paths.len(),
+                    paths.join(", ")
+                ),
+            );
+        }
+    }
+    let facts = law.facts_cache.get_or_init(|| horei_eval::facts(&export.decls));
+    for d in &mine {
+        let Some(Decl::Structure { fields, .. }) = &d.ir else {
+            continue
+        };
+        for f in fields {
+            let mut ty = &f.ty;
+            while let Ty::Option { elem } | Ty::List { elem } = ty {
+                ty = elem;
+            }
+            let asked = match ty {
+                Ty::Bool | Ty::Prop | Ty::Nat | Ty::Int | Ty::Rat | Ty::Date => true,
+                Ty::Named { name, .. } => export
+                    .decl(name)
+                    .is_some_and(|x| matches!(x.ir, Some(Decl::Enum { .. }))),
+                _ => false,
+            };
+            let fact = horei_api::Fact {
+                owner: d.name.clone(),
+                field: f.name.clone(),
+            };
+            if asked && !facts.get(&fact).is_some_and(|ts| ts.iter().any(|t| t.direct)) {
+                add(
+                    "unnamed-question",
+                    &at(d),
+                    format!(
+                        "field «{}» of «{}» is asked with no term, so a form can only show its Lean name; give it the term the text uses after the structure: `attribute [provision \"…\", term \"…\" en \"…\"] {}.«{}»`.",
+                        f.name,
+                        short(&d.name),
+                        d.name,
+                        f.name
+                    ),
+                );
+            }
         }
     }
     let allowed_lines = allowances(source);
@@ -726,6 +874,7 @@ fn is_truth(ty: &Ty) -> bool {
 
 pub struct LawIndex<'a> {
     pub base: Context,
+    pub facts_cache: std::sync::OnceLock<horei_eval::Facts>,
     pub fields_cache: std::sync::OnceLock<FieldOwners>,
     pub functions_cache: std::sync::OnceLock<std::collections::HashMap<u64, Vec<(String, String)>>>,
     pub law_id: String,
@@ -813,6 +962,7 @@ impl<'a> LawIndex<'a> {
             nodes: nodes,
             functions_cache: Default::default(),
             fields_cache: Default::default(),
+            facts_cache: Default::default(),
             base: Context {
                 law_id: file.law_id.clone(),
                 here: String::new(),
@@ -926,6 +1076,19 @@ fn party_mention(text: &str, term: &str) -> bool {
 
 fn path_of(d: &DeclExport) -> Option<(String, String)> {
     return d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()));
+}
+
+fn rule_path(export: &Export, d: &DeclExport) -> Option<(String, String)> {
+    let projection = d.name.rsplit_once(".«").is_some_and(|(owner, field)| {
+        return export.decl(owner).is_some_and(|o| match &o.ir {
+            Some(Decl::Structure { fields, .. }) => fields.iter().any(|f| f.name == field.trim_end_matches('»')),
+            _ => false,
+        });
+    });
+    if projection {
+        return None;
+    }
+    return path_of(d);
 }
 
 fn short(name: &str) -> &str {

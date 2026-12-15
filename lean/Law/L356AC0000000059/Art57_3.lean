@@ -47,6 +47,7 @@ structure «第五十七条の三の電子公告の事実» where
   /-- 会社法第九百四十一条: 電子公告調査に関する事実。 -/
   «第五十七条の三_電子公告調査» : «取扱業者の電子公告調査に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "57_3/1", term "会社法の規定による公告の別" paraphrase "第四百四十条第一項の規定" en "kind of public notice under the Companies Act"] «銀行法».«第五十七条の三の電子公告の事実».«第五十七条の三_会社法の公告の別»
 
 /-! ## 読み替えた会社法第九百四十一条 -/
 

@@ -48,6 +48,8 @@ structure «第一条の二_重要な影響の推測に係る事実» where
   対して重要な影響を与えることができることが推測される事実が存在するか。 -/
   «その他重要な影響を与えることができることが推測される事実が存在する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_2/1", term "議決権の保有者" paraphrase "財務諸表等規則」という。）第八条第六項第二号イからホまでに掲げる要件" en "holder of voting rights"] «銀行法施行規則».«第一条の二_重要な影響の推測に係る事実».«重要な影響の推測に係る保有者の番号»
+attribute [provision "1_2/1", term "子会社以外の他の会社等" paraphrase "財務諸表等規則」という。）第八条第六項第二号イからホまでに掲げる要件" en "company, etc. other than a subsidiary"] «銀行法施行規則».«第一条の二_重要な影響の推測に係る事実».«重要な影響の推測に係る会社の番号»
 
 -- PLACEHOLDER 338M50000040059:8/6/2/1 «第一条の二_財務諸表等規則第八条第六項第二号イ»
 /-- 財務諸表等規則第八条第六項第二号イ: 役員若しくは使用人である者、又はこれらであつた者で自己が
@@ -130,8 +132,7 @@ instance (x : «第一条の二_重要な影響の推測に係る事実») :
 /-- 第一条の二: 法第二条第九項に規定する内閣府令で定める要件は、財務諸表等規則第八条第六項第二号
 イからホまでに掲げる要件とする。保有者 h が会社 c について、組ごとの事実の一覧 `r` のうち h と c の組の
 事実でそのいずれかの要件に該当する。 -/
-@[provision "1_2/1", term "会社の財務及び営業の方針の決定に対して重要な影響を与えることが推測される事実が存在するものとされる要件"
-    en "requirements under which facts presumed to give significant influence over a company's policies exist", defines «銀行法».«内閣府令で定める要件に該当する»]
+@[provision "1_2/1", term "法第二条第九項に規定する内閣府令で定める要件" en "requirements specified by Cabinet Office Order under Article 2, paragraph 9 of the Act", defines «銀行法».«内閣府令で定める要件に該当する»]
 def «第一条の二_内閣府令で定める要件に該当する»
     (r : List «第一条の二_重要な影響の推測に係る事実») (h c : «主体») : Prop :=
   ∃ x ∈ r, x.«重要な影響の推測に係る保有者の番号» = h.«番号» ∧

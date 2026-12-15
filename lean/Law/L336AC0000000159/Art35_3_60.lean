@@ -211,6 +211,8 @@ structure «第三章の適用除外に係る事実» where
   /-- 第三項・第四項: 特定商取引に関する法律第二十六条に係る事実。 -/
   «特定商取引に関する法律第二十六条に係る事実» : «特定商取引に関する法律第二十六条に係る事実»
   deriving Repr, DecidableEq
+attribute [provision "35_3_60/1/4", term "直接又は間接の構成員である" paraphrase "その直接又は間接の構成員" en "is a direct or indirect member of the organization conducting the credit purchase intermediation"] «割賦販売法».«第三十五条の三の六十».«第三章の適用除外に係る事実».«購入者等があつせんをする者の直接又は間接の構成員である»
+attribute [provision "35_3_60/1/5", term "従業者である" paraphrase "事業者がその従業者に対して行う" en "is an employee of the business operator conducting the credit purchase intermediation"] «割賦販売法».«第三十五条の三の六十».«第三章の適用除外に係る事実».«購入者等があつせんをする者の従業者である»
 
 -- PLACEHOLDER 129AC0000000089:86/1 «第三十五条の三の六十».«不動産»
 /-- 第一項第六号・第二項第六号: 不動産（民法第八十六条第一項。土地及びその定着物）。民法の定義が符号化
@@ -319,6 +321,9 @@ structure «カード等の交付等に係る適用除外の事実» where
   /-- 第五号: 利用者が、カード等を交付し又は付与する事業者の従業者であるか。 -/
   «利用者が交付等をする者の従業者である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_60/1/2", term "本邦外に在る" en "is located outside Japan"] «割賦販売法».«第三十五条の三の六十».«カード等の交付等に係る適用除外の事実».«利用者が本邦外に在る»
+attribute [provision "35_3_60/1/4", term "直接又は間接の構成員である" paraphrase "その直接又は間接の構成員" en "is a direct or indirect member of the organization issuing the card"] «割賦販売法».«第三十五条の三の六十».«カード等の交付等に係る適用除外の事実».«利用者が交付等をする者の直接又は間接の構成員である»
+attribute [provision "35_3_60/1/5", term "従業者である" paraphrase "事業者がその従業者に対して行う" en "is an employee of the business operator issuing the card"] «割賦販売法».«第三十五条の三の六十».«カード等の交付等に係る適用除外の事実».«利用者が交付等をする者の従業者である»
 
 /-- 第一項第二号: 本邦外に在る者（利用者）に対して行う包括信用購入あつせん（のためのカード等の交付等）。 -/
 @[provision "35_3_60/1/2"]

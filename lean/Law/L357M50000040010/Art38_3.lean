@@ -45,10 +45,12 @@ structure «第三十八条の三の外国電子決済等取扱業者の判定»
   /-- 電子決済等取扱業を営む外国の法人の設立をしようとする者であるか。 -/
   «第三十八条の三_電子決済等取扱業を営む外国の法人の設立をしようとする» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_3/1", term "電子決済等取扱業を営もうとする" en "intends to conduct electronic payment handling business"] «銀行法施行規則».«第三十八条の三の外国電子決済等取扱業者の判定».«第三十八条の三_外国の法人が電子決済等取扱業を営もうとする»
+attribute [provision "38_3/1", term "電子決済等取扱業を営む外国の法人の設立をしようとする" en "intends to incorporate a foreign corporation conducting electronic payment handling business"] «銀行法施行規則».«第三十八条の三の外国電子決済等取扱業者の判定».«第三十八条の三_電子決済等取扱業を営む外国の法人の設立をしようとする»
 
 /-- 第一項: 「外国電子決済等取扱業者」には、電子決済等取扱業を営もうとする外国の法人又は電子決済等取扱業を営む外国の
 法人の設立をしようとする者を含む（以下この条において同じ。）。 -/
-@[provision "38_3/1", term "外国電子決済等取扱業者（第三十八条の三）"
+@[provision "38_3/1", term "外国電子決済等取扱業者" context "第三十八条の三"
     en "foreign electronic payment handling service provider (Article 38-3)"]
 def «第三十八条の三の外国電子決済等取扱業者» (x : «第三十八条の三の外国電子決済等取扱業者の判定») : Prop :=
   «外国電子決済等取扱業者» x.«第三十八条の三_対象となる者の関係者» x.«第三十八条の三_対象となる者» ∨
@@ -100,6 +102,9 @@ structure «第三十八条の三の提出書類» where
   /-- 特別の事情により日本語をもつて記載することができないか（判断を要する事項）。 -/
   «第三十八条の三_特別の事情により日本語をもつて記載することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_3/1", term "提出の根拠となる規定" paraphrase "法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定" en "provision under which the document is submitted"] «銀行法施行規則».«第三十八条の三の提出書類».«第三十八条の三_提出の根拠»
+attribute [provision "38_3/1", term "書類の提出先" paraphrase "金融庁長官等に提出する書類" en "authority to which the document was submitted"] «銀行法施行規則».«第三十八条の三の提出書類».«第三十八条の三_書類を提出した先»
+attribute [provision "38_3/1", term "書類を記載した言語" paraphrase "日本語をもつて記載する" en "language in which the document is written"] «銀行法施行規則».«第三十八条の三の提出書類».«第三十八条の三_書類を記載した言語»
 
 /-- 第一項: 法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に提出する書類である。 -/
 @[provision "38_3/1"]
@@ -113,7 +118,7 @@ instance (x : «第三十八条の三の提出書類») :
   unfold «第三十八条の三第一項_法又はこの府令により金融庁長官等に提出する書類»; infer_instance
 
 /-- 第一項: 特別の事情により日本語をもつて記載することができない（判断を要する事項）。 -/
-@[provision "38_3/1", term "特別の事情（外国電子決済等取扱業者の提出書類）"
+@[provision "38_3/1", term "特別の事情" context "外国電子決済等取扱業者の提出書類"
     en "special circumstances (documents submitted by a foreign electronic payment handling service provider)"
     status "open"]
 def «第三十八条の三第一項_特別の事情により日本語をもつて記載することができない» (x : «第三十八条の三の提出書類») :
@@ -127,8 +132,7 @@ instance (x : «第三十八条の三の提出書類») :
 /-- 第一項: 外国電子決済等取扱業者は、当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又は
 この府令の規定により金融庁長官等に提出する書類で、特別の事情により日本語をもつて記載することができないものがある
 ときは、英語で記載することができる。 -/
-@[provision "38_3/1", term "外国電子決済等取扱業者の提出書類の英語による記載"
-    en "preparation in English of documents submitted by a foreign electronic payment handling service provider"]
+@[provision "38_3/1", term "英語で記載することができる" en "may be prepared in English"]
 def «第三十八条の三第一項_英語で記載することができる» (x : «第三十八条の三の提出書類») : Prop :=
   «第三十八条の三の外国電子決済等取扱業者» x.«第三十八条の三_書類を提出する者» ∧
   «第三十八条の三第一項_法又はこの府令により金融庁長官等に提出する書類» x ∧
@@ -168,7 +172,7 @@ inductive «第三十八条の三_提出したもの» where
   deriving Repr, DecidableEq
 
 /-- 第二項・第三項: 外国電子決済等取扱業者に係る一の添付書類の提出に関する事実。 -/
-@[provision "38_3/2", term "添付書類（第三十八条の三）" en "attached documents (Article 38-3)"]
+@[provision "38_3/2", term "添付書類" context "第三十八条の三" en "attached documents (Article 38-3)"]
 structure «第三十八条の三の添付書類の提出» where
   /-- 提出する者。 -/
   «第三十八条の三_添付書類を提出する者» : «第三十八条の三の外国電子決済等取扱業者の判定»
@@ -182,6 +186,9 @@ structure «第三十八条の三の添付書類の提出» where
   できないか（判断を要する事項）。 -/
   «第三十八条の三_正当な事由により添付書類等のいずれをも提出することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_3/2", term "添付書類の種類" paraphrase "法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面" en "type of attached document"] «銀行法施行規則».«第三十八条の三の添付書類の提出».«第三十八条の三_添付書類の種類»
+attribute [provision "38_3/2", term "添付書類について提出したもの" paraphrase "当該添付書類に代えてこれに準ずるもの" en "what was submitted in respect of the attached documents"] «銀行法施行規則».«第三十八条の三の添付書類の提出».«第三十八条の三_添付書類について提出したもの»
+attribute [provision "38_3/2", term "提出先" paraphrase "金融庁長官等に提出することができる" en "authority to which the documents were submitted"] «銀行法施行規則».«第三十八条の三の添付書類の提出».«第三十八条の三_添付書類等を提出した先»
 
 /-- 第二項: 添付書類等を金融庁長官等に提出した。 -/
 @[provision "38_3/2"]
@@ -195,8 +202,7 @@ instance (x : «第三十八条の三の添付書類の提出») :
 /-- 第二項: 外国電子決済等取扱業者は、法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは
 届出書に添付して金融庁長官等に提出することとされる書面（添付書類）については、当該添付書類に代えてこれに準ずるもの
 を金融庁長官等に提出することができる。これに準ずるものを提出したことにより添付書類の提出に代えた。 -/
-@[provision "38_3/2", term "添付書類に準ずるものの提出（外国電子決済等取扱業者）"
-    en "submission of equivalents of attached documents (foreign electronic payment handling service provider)"]
+@[provision "38_3/2", term "添付書類に準ずるものの提出" context "外国電子決済等取扱業者" paraphrase "当該添付書類に代えてこれに準ずるもの" en "submission of equivalents of attached documents"]
 def «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した» (x : «第三十八条の三の添付書類の提出») :
     Prop :=
   «第三十八条の三の外国電子決済等取扱業者» x.«第三十八条の三_添付書類を提出する者» ∧
@@ -211,7 +217,7 @@ instance (x : «第三十八条の三の添付書類の提出») :
 
 /-- 第三項: 本国の法令又は慣行その他の正当な事由により添付書類等（添付書類又は前項に規定するこれに準ずるもの）の
 いずれをも金融庁長官等に提出することができない（判断を要する事項）。 -/
-@[provision "38_3/3", term "本国の法令又は慣行その他の正当な事由（外国電子決済等取扱業者）"
+@[provision "38_3/3", term "本国の法令又は慣行その他の正当な事由" context "外国電子決済等取扱業者"
     en "laws, regulations or practices of the home country or other justifiable grounds (foreign electronic payment handling service provider)"
     status "open"]
 def «第三十八条の三第三項_正当な事由により添付書類等を提出することができない»
@@ -224,8 +230,7 @@ instance (x : «第三十八条の三の添付書類の提出») :
 
 /-- 第三項: 外国電子決済等取扱業者がその本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも金融庁長官等
 に提出することができない場合には、当該添付書類等は、金融庁長官等に提出することを要しない。 -/
-@[provision "38_3/3", term "添付書類等の提出を要しない場合（外国電子決済等取扱業者）"
-    en "case where attached documents need not be submitted (foreign electronic payment handling service provider)"]
+@[provision "38_3/3", term "提出することを要しない" context "外国電子決済等取扱業者" en "attached documents etc. need not be submitted"]
 def «第三十八条の三第三項_添付書類等の提出を要しない» (x : «第三十八条の三の添付書類の提出») : Prop :=
   «第三十八条の三の外国電子決済等取扱業者» x.«第三十八条の三_添付書類を提出する者» ∧
   «第三十八条の三第三項_正当な事由により添付書類等を提出することができない» x

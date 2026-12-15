@@ -70,6 +70,9 @@ structure «第十三条の二の三_原取引» where
   /-- 決済の方法。 -/
   «第十三条の二の三_決済の方法» : «第十三条の二の三_決済の方法»
   deriving Repr, DecidableEq
+attribute [provision "13_2_3/1/1", term "取引の対象" paraphrase "当事者が数量を定めた商品" en "subject of the transaction"] «銀行法施行規則».«第十三条の二の三_原取引».«第十三条の二の三_原取引の対象»
+attribute [provision "13_2_3/1/1", term "相場に基づき金銭の支払を相互に約する取引その他これに類似する取引である" paraphrase "相場に基づき金銭の支払を相互に約する取引その他これに類似する取引" en "is a transaction in which the parties mutually promise to pay money based on a market price agreed between them, or a similar transaction"] «銀行法施行規則».«第十三条の二の三_原取引».«第十三条の二の三_相場に基づき金銭の支払を相互に約する取引又はこれに類似する取引である»
+attribute [provision "13_2_3/1/1/1", term "決済の方法" paraphrase "差金の授受によつて決済される取引" en "method of settlement"] «銀行法施行規則».«第十三条の二の三_原取引».«第十三条の二の三_決済の方法»
 
 /-- 第一項: 取引の類型。 -/
 @[provision "13_2_3/1"]
@@ -93,6 +96,8 @@ structure «第十三条の二の三_取引の事実» where
   /-- 第一項: 取引の類型。 -/
   «第十三条の二の三_取引の類型» : «第十三条の二の三_取引の類型»
   deriving Repr, DecidableEq
+attribute [provision "13_2_3/1", term "金利、通貨の価格、商品の価格、国際協力排出削減量の価格その他の指標の数値としてあらかじめ当事者間で約定された数値と将来の一定の時期における現実の当該指標の数値の差に基づいて算出される金銭の授受を約する取引である" paraphrase "法第十条第二項第十四号" en "is a transaction promising the payment and receipt of money calculated from the difference between a value of an index, such as an interest rate or the price of a currency, commodity or international cooperative emission reduction, agreed in advance between the parties and the actual value of that index at a certain future time"] «銀行法施行規則».«第十三条の二の三_取引の事実».«第十三条の二の三_指標の数値の差に基づいて算出される金銭の授受を約する取引である»
+attribute [provision "13_2_3/1", term "取引の類型" paraphrase "次に掲げるもの" en "type of the transaction"] «銀行法施行規則».«第十三条の二の三_取引の事実».«第十三条の二の三_取引の類型»
 
 /-- 第三項: 商品先物取引法第二条第十四項各号に掲げる取引の区分。 -/
 @[provision "13_2_3/3"]
@@ -123,6 +128,7 @@ structure «第十三条の二の三_商品先物取引法の取引の事実» w
   /-- 同法第二条第十四項各号のいずれに掲げる取引であるか。 -/
   «第十三条の二の三_商品先物取引法第二条第十四項の号» : «第十三条の二の三_店頭商品デリバティブ取引の号»
   deriving Repr, DecidableEq
+attribute [provision "13_2_3/3", term "取引が掲げられた商品先物取引法第二条第十四項の号" paraphrase "同法第二条第十四項第一号から第三号まで及び第四号（ニを除く。）に掲げる取引" en "item of Article 2(14) of the Commodity Derivatives Act under which the transaction is listed"] «銀行法施行規則».«第十三条の二の三_商品先物取引法の取引の事実».«第十三条の二の三_商品先物取引法第二条第十四項の号»
 
 /-! ## 他の法律の概念 -/
 
@@ -291,7 +297,7 @@ instance (t : «第十三条の二の三_取引の事実») : Decidable («第�
 /-! ## 第一項 -/
 
 /-- 第一項: 法第十条第二項第十四号に規定する類似する取引であつて内閣府令で定めるものは、次に掲げるものとする。 -/
-@[provision "13_2_3/1", term "類似する取引であつて内閣府令で定めるもの（金融等デリバティブ取引）"
+@[provision "13_2_3/1", term "類似する取引であつて内閣府令で定めるもの" context "金融等デリバティブ取引"
     en "similar transactions specified by Cabinet Office Ordinance (financial and other derivatives)"]
 def «第十三条の二の三第一項の取引» (t : «第十三条の二の三_取引の事実») : Prop :=
   «第十三条の二の三第一項第一号の取引» t ∨ «第十三条の二の三第一項第二号の取引» t ∨
@@ -321,7 +327,7 @@ def «第十三条の二の三_法第十条の金融等デリバティブ取引�
 
 /-- 第二項: 法第十条第二項第十四号に規定する銀行の経営の健全性を損なうおそれがないと認められる取引として内閣府令で
 定めるもの（金融等デリバティブ取引のうちのもの）は、前項各号に掲げるものとする。 -/
-@[provision "13_2_3/2", term "銀行の経営の健全性を損なうおそれがないと認められる取引として内閣府令で定めるもの（第十三条の二の三）"
+@[provision "13_2_3/2", term "銀行の経営の健全性を損なうおそれがないと認められる取引として内閣府令で定めるもの" context "第十三条の二の三"
     en "transactions not likely to impair the soundness of bank management (Article 13-2-3)", defines «銀行法».«健全性を損なうおそれがない取引»]
 def «第十三条の二の三第二項の取引» (t : «第十三条の二の三_取引の事実») : Prop :=
   «金融等デリバティブ取引» («第十三条の二の三_法第十条の金融等デリバティブ取引の事実» t) ∧
@@ -335,8 +341,7 @@ instance (t : «第十三条の二の三_取引の事実») : Decidable («第�
 /-- 第三項: 法第十条第二項第十五号に規定する内閣府令で定めるもの（金融等デリバティブ取引の媒介、取次ぎ又は代理から
 除かれるもの）は、上場商品構成物品等について商品市場における相場を利用して行う商品先物取引法第二条第十四項第一号
 から第三号まで及び第四号（ニを除く。）に掲げる取引の媒介、取次ぎ又は代理とする。 -/
-@[provision "13_2_3/3", term "第十五号の内閣府令で定めるもの（第十三条の二の三）"
-    en "intermediation excluded by Cabinet Office Ordinance (Article 13-2-3)", defines «銀行法».«第十五号の内閣府令で定める除外»]
+@[provision "13_2_3/3", term "法第十条第二項第十五号に規定する内閣府令で定めるもの" context "第十三条の二の三" en "intermediation, brokerage or agency excluded by Cabinet Office Ordinance under Article 10(2)(xv) of the Act", defines «銀行法».«第十五号の内閣府令で定める除外»]
 def «第十三条の二の三第三項の媒介等» (y : «第十三条の二の三_商品先物取引法の取引の事実») : Prop :=
   «第十三条の二の三_上場商品構成物品等» y ∧
   «第十三条の二の三_商品市場における相場を利用して行う» y ∧

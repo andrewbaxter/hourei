@@ -41,6 +41,11 @@ structure «第八条の会社の手続の状況» where
   /-- 当該会社について更生手続が裁判所に係属しているか。 -/
   «第八条_更生手続が裁判所に係属している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "8/1", term "清算手続中である" en "is in liquidation proceedings"] «銀行法施行令».«第八条の会社の手続の状況».«第八条_清算手続中である»
+attribute [provision "8/1", term "特別清算手続が裁判所に係属している" paraphrase "特別清算手続、破産手続、再生手続若しくは更生手続が裁判所に係属している" en "has special liquidation proceedings pending before a court"] «銀行法施行令».«第八条の会社の手続の状況».«第八条_特別清算手続が裁判所に係属している»
+attribute [provision "8/1", term "破産手続が裁判所に係属している" paraphrase "特別清算手続、破産手続、再生手続若しくは更生手続が裁判所に係属している" en "has bankruptcy proceedings pending before a court"] «銀行法施行令».«第八条の会社の手続の状況».«第八条_破産手続が裁判所に係属している»
+attribute [provision "8/1", term "再生手続が裁判所に係属している" paraphrase "特別清算手続、破産手続、再生手続若しくは更生手続が裁判所に係属している" en "has rehabilitation proceedings pending before a court"] «銀行法施行令».«第八条の会社の手続の状況».«第八条_再生手続が裁判所に係属している»
+attribute [provision "8/1", term "更生手続が裁判所に係属している" paraphrase "特別清算手続、破産手続、再生手続若しくは更生手続が裁判所に係属している" en "has reorganization proceedings pending before a court"] «銀行法施行令».«第八条の会社の手続の状況».«第八条_更生手続が裁判所に係属している»
 
 /-- 第一項: 法第四十三条第一項の場面と、同項に規定する会社の手続の状況。 -/
 @[provision "8/1"]

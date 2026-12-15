@@ -39,6 +39,8 @@ structure «行つた業務» where
   /-- 認可を受けた業務規程（第三十五条の三の四十三）の定めるところにより行つたか。 -/
   «業務規程の定めるところにより行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_40/1", term "この節の規定の定めるところにより行つた" paraphrase "この節の規定及び業務規程の定めるところにより" en "was carried out as provided in the provisions of this Section"] «割賦販売法».«第三十五条の三の四十».«行つた業務».«この節の規定の定めるところにより行つた»
+attribute [provision "35_3_40/1", term "業務規程の定めるところにより行つた" paraphrase "業務規程の定めるところにより" en "was carried out as provided in the operational rules"] «割賦販売法».«第三十五条の三の四十».«行つた業務».«業務規程の定めるところにより行つた»
 
 /-- 第一項の判断に要する、一の機関とその業務規程、行つた業務に関する事実。 -/
 @[provision "35_3_40/1"]
@@ -53,8 +55,7 @@ structure «事実» where
 
 /-- 第一項: 指定信用情報機関は、この節の規定及び業務規程の定めるところにより、特定信用情報提供等業務を行うものと
 する。期限の定めがないので継続的な義務とする。 -/
-@[provision "35_3_40/1", term "指定信用情報機関の特定信用情報提供等業務を行う義務"
-    en "duty of a designated credit information agency to carry out the specified credit information provision business"]
+@[provision "35_3_40/1", term "特定信用情報提供等業務を行うものとする" en "duty of a designated credit information agency to carry out the specified credit information provision business"]
 def «業務を行う義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «指定信用情報機関» «基準日» x.«業務規程の事実».«機関» then some .continuing else none
 

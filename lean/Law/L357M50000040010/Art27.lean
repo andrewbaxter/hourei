@@ -45,6 +45,10 @@ structure «免許の効力に係る承認の申請» where
   /-- 第二項: 金融庁長官が各号の基準に適合するかどうかを審査したか。 -/
   «法第四十一条第四号の承認の基準に適合するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "27/1", term "法第四十一条第四号の規定による承認を受けようとする" en "seeks approval under Article 41(iv) of the Act"] «銀行法施行規則».«免許の効力に係る承認の申請».«法第四十一条第四号の承認を受けようとする»
+attribute [provision "27/1", term "承認申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application for approval to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«免許の効力に係る承認の申請».«法第四十一条第四号の承認申請書を金融庁長官に提出した»
+attribute [provision "27/1", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«免許の効力に係る承認の申請».«法第四十一条第四号の承認申請書に理由書を添付した»
+attribute [provision "27/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "has been examined for whether it meets the listed criteria"] «銀行法施行規則».«免許の効力に係る承認の申請».«法第四十一条第四号の承認の基準に適合するかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -62,8 +66,7 @@ instance (x : «免許の効力に係る承認の申請») :
 
 /-- 第一項: 法第四条第一項の内閣総理大臣の免許を受けた者は、法第四十一条第四号の規定による承認を受け
 ようとするときは、承認申請書に理由書を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "27/1", term "免許の効力に係る承認申請書の提出"
-    en "filing of the application for approval concerning the effect of a licence"]
+@[provision "27/1", term "免許の効力に係る承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官に提出しなければならない" en "filing of the application for approval concerning the effect of a licence"]
 def «法第四十一条第四号の承認申請書の提出義務» (x : «免許の効力に係る承認の申請») : Option Deadline :=
   if «免許を受けた者が法第四十一条第四号の承認を受けようとする» x then some .continuing else none
 
@@ -111,9 +114,7 @@ instance (x : «免許の効力に係る承認の申請») : Decidable («第二
 
 /-- 第二項第三号: 当該免許の際に審査の基礎となつた事項について業務の開始が見込まれる時期までに重大な
 変更がないと見込まれること（不確定概念）。 -/
-@[provision "27/2/3", term "免許の審査の基礎となつた事項に重大な変更がないと見込まれる"
-    en "no material change expected in the matters on which the licence examination was based"
-    status "open"]
+@[provision "27/2/3", term "審査の基礎となつた事項について業務の開始が見込まれる時期までに重大な変更がないと見込まれる" en "no material change expected in the matters on which the licence examination was based" status "open"]
 def «第二十七条第二項第三号の基準» (x : «免許の効力に係る承認の申請») : Prop :=
   x.«免許の審査の基礎となつた事項に業務開始見込時期まで重大な変更がないと見込まれる» = true
 
@@ -121,8 +122,7 @@ instance (x : «免許の効力に係る承認の申請») : Decidable («第二
   unfold «第二十七条第二項第三号の基準»; infer_instance
 
 /-- 第二項: 次に掲げる基準（第一号〜第三号）のすべてに適合する。 -/
-@[provision "27/2", term "免許の効力に係る承認の基準"
-    en "criteria for approval concerning the effect of a licence"]
+@[provision "27/2", term "次に掲げる基準に適合する" en "meets the criteria for approval concerning the effect of a licence"]
 def «第二十七条第二項の基準に適合する» (x : «免許の効力に係る承認の申請») : Prop :=
   «第二十七条第二項第一号の基準» x ∧ «第二十七条第二項第二号の基準» x ∧
     «第二十七条第二項第三号の基準» x
@@ -132,8 +132,7 @@ instance (x : «免許の効力に係る承認の申請») : Decidable («第二
 
 /-- 第二項: 金融庁長官は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを
 審査するものとする。期限の定めはない。 -/
-@[provision "27/2", term "免許の効力に係る承認の審査"
-    en "examination of an application for approval concerning the effect of a licence"]
+@[provision "27/2", term "免許の効力に係る承認の審査" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "examination of an application for approval concerning the effect of a licence"]
 def «第二十七条第二項の審査義務» (x : «免許の効力に係る承認の申請») : Option Deadline :=
   if «第二十七条第一項の規定による承認の申請があつた» x then some .continuing else none
 

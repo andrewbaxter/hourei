@@ -83,8 +83,7 @@ instance (x : «取扱業者の委託業務の措置の事実») : Decidable («
 
 /-- 第三号: 委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置（判断を
 要する）。 -/
-@[provision "34_63_20/1/3", term "委託先が行う業務に係る苦情を処理するために必要な措置"
-    en "measures to handle complaints about business performed by the entrustee" status "open"]
+@[provision "34_63_20/1/3", term "委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures to handle complaints about business performed by the entrustee" status "open"]
 def «第三十四条の六十三の二十第三号の措置» (x : «取扱業者の委託業務の措置の事実») : Prop :=
   x.«委託先が行う業務の顧客からの苦情を処理するために必要な措置を講じている»
 
@@ -128,8 +127,7 @@ instance (x : «取扱業者の委託業務の措置の事実») :
 
 /-- 柱書: 電子決済等取扱業者は、その業務の一部を第三者に委託する場合には、委託する業務の内容に応じ、
 次に掲げる措置を講じなければならない。期限の定めのない継続的な義務。 -/
-@[provision "34_63_20/1", term "委託業務の的確な遂行を確保するための措置"
-    en "measures to ensure proper performance of outsourced business"]
+@[provision "34_63_20/1", term "委託業務の的確な遂行を確保するための措置" paraphrase "委託する業務の内容に応じ、次に掲げる措置" en "measures to ensure proper performance of outsourced business"]
 def «取扱業者の委託業務の措置義務» (w : «関係者») (x : «取扱業者の委託業務の措置の事実») :
     Option Deadline :=
   if «取扱業者が業務の一部を第三者に委託する場合» w x then some .continuing else none

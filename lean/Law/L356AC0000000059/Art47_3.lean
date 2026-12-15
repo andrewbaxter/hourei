@@ -60,6 +60,10 @@ structure «第四十七条の三の事実» where
   /-- 内閣府令で定めるところにより認可を受けたか（委任事項）。 -/
   «第四十七条の三_内閣府令で定めるところにより認可を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "47_3/1", term "設置、種類の変更又は廃止" en "establishment, change of type or closure"] «銀行法».«第四十七条の三の事実».«第四十七条の三_しようとする行為の種類»
+attribute [provision "47_3/1", term "従たる外国銀行支店" en "secondary foreign bank branch concerned"] «銀行法».«第四十七条の三の事実».«第四十七条の三_対象の営業所の番号»
+attribute [provision "47_3/1", term "設置、種類の変更又は廃止をしようとする日" paraphrase "設置、種類の変更又は廃止をしようとするとき" en "date on which the act is to be done"] «銀行法».«第四十七条の三の事実».«第四十七条の三_行為をしようとする日»
+attribute [provision "47_3/1", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受け" en "date of the authorization"] «銀行法».«第四十七条の三の事実».«第四十七条の三_従たる外国銀行支店の設置等の認可を受けた日»
 
 /-! ## 第一項 -/
 
@@ -72,9 +76,7 @@ instance (x : «第四十七条の三の事実») : Decidable («第四十七条
   unfold «第四十七条の三_外国銀行支店である»; infer_instance
 
 /-- 第一項: 認可を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "47_3/1", term "従たる外国銀行支店の設置等の認可を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of secondary branches of a foreign bank"
-    status "delegated"]
+@[provision "47_3/1", term "内閣府令で定める場合" context "第四十七条の三" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of secondary branches of a foreign bank" status "delegated"]
 def «第四十七条の三_内閣府令で定める場合» (x : «第四十七条の三の事実») : Prop :=
   x.«第四十七条の三_内閣府令で定める場合に該当する» = true
 
@@ -82,8 +84,7 @@ instance (x : «第四十七条の三の事実») : Decidable («第四十七条
   unfold «第四十七条の三_内閣府令で定める場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところにより認可を受けた（委任事項）。 -/
-@[provision "47_3/1", term "第四十七条の三の内閣府令で定めるところによる認可"
-    en "authorization in the manner specified by Cabinet Office Order (Article 47-3)" status "delegated"]
+@[provision "47_3/1", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受け" en "has obtained the authorization in the manner specified by Cabinet Office Order" status "delegated"]
 def «第四十七条の三_内閣府令で定めるところによる» (x : «第四十七条の三の事実») : Prop :=
   x.«第四十七条の三_内閣府令で定めるところにより認可を受けた» = true
 
@@ -112,8 +113,7 @@ instance (x : «第四十七条の三の事実») : Decidable («第四十七条
 /-- 第一項: 外国銀行支店は、従たる外国銀行支店の設置、種類の変更又は廃止をしようとするときは、内閣府令で
 定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない。「しようとする
 とき」の認可であり、当該行為をする日までに（あらかじめ）受ける。 -/
-@[provision "47_3/1", term "従たる外国銀行支店の設置等の認可"
-    en "authorization of establishment etc. of secondary branches of a foreign bank"]
+@[provision "47_3/1", term "従たる外国銀行支店の設置等の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of establishment etc. of secondary branches of a foreign bank"]
 def «第四十七条の三_認可を受ける義務» (x : «第四十七条の三の事実») : Option Deadline :=
   if «第四十七条の三_外国銀行支店である» x ∧ «第四十七条の三_認可を要する行為» x then
     some (.inAdvanceOf x.«第四十七条の三_行為をしようとする日»)

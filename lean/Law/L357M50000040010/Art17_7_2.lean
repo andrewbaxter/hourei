@@ -63,6 +63,8 @@ structure «第十七条の七の二第二項の吸収分割の事実» where
   /-- 第二項第二号: 吸収分割により事業を承継したことにより当該銀行が子会社とした会社の番号。 -/
   «吸収分割による事業の承継により子会社とした会社の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "17_7_2/2/1", term "吸収分割により事業を当該銀行に承継させた会社" paraphrase "吸収分割により他の銀行又は長期信用銀行の事業を承継した" en "company that had the bank succeed to its business by absorption-type split"] «銀行法施行規則».«第十七条の七の二第二項の吸収分割の事実».«吸収分割により事業を承継させた会社の番号»
+attribute [provision "17_7_2/2/2", term "吸収分割により事業を承継したことにより子会社とした会社" paraphrase "吸収分割により事業を承継したことにより他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "company made a subsidiary by succeeding to business through absorption-type split"] «銀行法施行規則».«第十七条の七の二第二項の吸収分割の事実».«吸収分割による事業の承継により子会社とした会社の番号»
 
 /-- 第三項: 当該銀行が法第三十条第三項の認可を受けてした事業の譲受けに関する事実。 -/
 @[provision "17_7_2/3"]
@@ -75,6 +77,9 @@ structure «第十七条の七の二第三項の事業の譲受けの事実» wh
   /-- 第三項第二号: 事業の譲受けをしたことにより当該銀行が子会社とした会社の番号。 -/
   «事業の譲受けにより子会社とした会社の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "17_7_2/3/1", term "事業を当該銀行に譲り渡した者" paraphrase "事業の譲受けをした場合" en "person who transferred the business to the bank"] «銀行法施行規則».«第十七条の七の二第三項の事業の譲受けの事実».«事業を当該銀行に譲り渡した者の番号»
+attribute [provision "17_7_2/3/1", term "事業を譲り渡した者が信用金庫、信用協同組合若しくは労働金庫又はこれらの連合会であるかの別" paraphrase "信用金庫、信用協同組合若しくは労働金庫（これらの法人をもつて組織する連合会を含む。）" en "whether the transferor of the business is a credit union, credit cooperative, labor bank, or a federation of them"] «銀行法施行規則».«第十七条の七の二第三項の事業の譲受けの事実».«事業を当該銀行に譲り渡した者の協同組織金融機関の別»
+attribute [provision "17_7_2/3/2", term "事業の譲受けをしたことにより子会社とした会社" paraphrase "事業の譲受けをしたことにより他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "company made a subsidiary by the acquisition of business"] «銀行法施行規則».«第十七条の七の二第三項の事業の譲受けの事実».«事業の譲受けにより子会社とした会社の番号»
 
 /-! ## 他の法令の概念 -/
 

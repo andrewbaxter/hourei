@@ -89,6 +89,10 @@ structure «事実» where
   /-- 購入者又は役務の提供を受ける者に対して支払を請求する金銭の額（円）。 -/
   «請求する額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "35_3_18/1", term "解除又は不履行の別" paraphrase "個別信用購入あつせん関係受領契約が解除された場合" en "whether the contract has been cancelled or the payment obligation is in default"] «割賦販売法».«第三十五条の三の十八».«事実».«場合»
+attribute [provision "35_3_18/1", term "履行期" paraphrase "法定利率による遅延損害金" en "due date of performance"] «割賦販売法».«第三十五条の三の十八».«事実».«履行期»
+attribute [provision "35_3_18/1", term "遅延損害金の算定の基準日" paraphrase "法定利率による遅延損害金の額" en "reference date for calculating the delay damages"] «割賦販売法».«第三十五条の三の十八».«事実».«算定の基準日»
+attribute [provision "35_3_18/1", term "支払を請求する金銭の額" paraphrase "金銭の支払を購入者又は役務の提供を受ける者に対して請求する" en "amount of money demanded"] «割賦販売法».«第三十五条の三の十八».«事実».«請求する額»
 
 /-- 第一項括弧書: 第三十五条の三の十第一項本文、第三十五条の三の十一第一項、第二項若しくは第三項本文
 又は第三十五条の三の十二第一項本文の規定により解除された（各条の申込みの撤回等があつた。）。 -/
@@ -151,8 +155,7 @@ def «第一項の上限額» (x : «事実») : Rat :=
 第一項本文の規定により解除された場合を除く。）には、損害賠償額の予定又は違約金の定めがあるときに
 おいても、当該契約に係る支払総額に相当する額にこれに対する法定利率による遅延損害金の額を加算した
 金額を超える額の金銭の支払を購入者又は役務の提供を受ける者に対して請求することができない。 -/
-@[provision "35_3_18/1", term "個別信用購入あつせん関係受領契約の解除に伴う損害賠償等の額の制限"
-    en "cap on damages upon cancellation (individual credit purchase intermediation)"]
+@[provision "35_3_18/1", term "個別信用購入あつせん関係受領契約の解除に伴う損害賠償等の額の制限" paraphrase "個別信用購入あつせん関係受領契約が解除された場合" en "cap on damages upon cancellation (individual credit purchase intermediation)"]
 def «第一項_請求することができない» (x : «事実») : Prop :=
   «第一項の場合» x ∧ «請求» x ∧ «第一項の上限額» x < (x.«請求する額» : Rat)
 
@@ -191,8 +194,7 @@ instance (x : «事実») : Decidable («第二項の上限額を超える» x) 
 ときにおいても、当該契約に係る支払総額に相当する額から既に支払われた同号の支払分の額を控除した額に
 これに対する法定利率による遅延損害金の額を加算した金額を超える額の金銭の支払を購入者又は役務の提供を
 受ける者に対して請求することができない。 -/
-@[provision "35_3_18/2", term "個別信用購入あつせん関係受領契約の支払の義務の不履行に伴う損害賠償等の額の制限"
-    en "cap on damages upon default (individual credit purchase intermediation)"]
+@[provision "35_3_18/2", term "個別信用購入あつせん関係受領契約の支払の義務の不履行に伴う損害賠償等の額の制限" paraphrase "支払分の支払の義務が履行されない場合" en "cap on damages upon default (individual credit purchase intermediation)"]
 def «第二項_請求することができない» (x : «事実») : Prop :=
   «請求» x ∧ «第二項の上限額を超える» x
 

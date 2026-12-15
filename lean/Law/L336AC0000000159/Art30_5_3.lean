@@ -56,6 +56,7 @@ structure «業務の運営の改善命令» where
   /-- 命令が、その必要の限度においてするものであるか（判断を要する事項）。 -/
   «必要の限度において命ずる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5_3/1", term "命令をする日" paraphrase "必要な措置をとるべきことを命ずる" en "date of the order"] «割賦販売法».«業務の運営の改善命令».«改善命令をする日»
 
 /-- 第一項: 包括信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を要する事項）。 -/
 @[provision "30_5_3/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置"
@@ -68,7 +69,7 @@ instance (o : «業務の運営の改善命令») : Decidable («業務の運営
   unfold «業務の運営を改善するため必要な措置»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "30_5_3/1", term "その必要の限度において（改善命令）" en "to the extent necessary (improvement order)"
+@[provision "30_5_3/1", term "その必要の限度において" context "改善命令" en "to the extent necessary (improvement order)"
     status "open"]
 def «必要の限度においてする命令» (o : «業務の運営の改善命令») : Prop :=
   o.«必要の限度において命ずる» = true
@@ -153,6 +154,8 @@ structure «改善命令の事実» where
   か（判断を要する。）。 -/
   «利用者等の利益の保護のため必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5_3/1", term "違反している規定" paraphrase "の規定に違反していると認める" en "provision violated"] «割賦販売法».«第三十条の五の三».«改善命令の事実».«違反»
+attribute [provision "30_5_3/2", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議しなければならない" en "date of consulting the Prime Minister"] «割賦販売法».«第三十条の五の三».«改善命令の事実».«改善命令について協議した日»
 
 /-! ## 第一項 -/
 
@@ -185,8 +188,7 @@ instance (v : «違反に係る事実») : Decidable («第一項の規定に違
 /-- 第一項: 経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、…又は第三十五条の三の五十九第一項
 の規定に違反していると認めるときは、その必要の限度において、当該包括信用購入あつせん業者に対し、包括信用購入
 あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "30_5_3/1", term "包括信用購入あつせん業者に対する改善命令"
-    en "improvement order against a comprehensive credit purchase intermediary"]
+@[provision "30_5_3/1", term "包括信用購入あつせん業者に対する改善命令" paraphrase "包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against a comprehensive credit purchase intermediary"]
 def «改善命令をすることができる» (x : «改善命令の事実») (o : «業務の運営の改善命令») : Prop :=
   «包括信用購入あつせん業者» x.«業者» ∧ (∃ v ∈ x.«違反», «第一項の規定に違反している» v) ∧
   «業務の運営を改善するため必要な措置» o ∧ «必要の限度においてする命令» o
@@ -208,8 +210,7 @@ instance (x : «改善命令の事実») : Decidable («命令が第一項に適
 /-- 第二項: 経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の
 二の二本文又は前条の規定に違反している場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣
 総理大臣に協議しなければならない。 -/
-@[provision "30_5_3/2", term "改善命令についての内閣総理大臣への協議"
-    en "consultation with the Prime Minister on an improvement order"]
+@[provision "30_5_3/2", term "改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order"]
 def «第二項の協議義務» (x : «改善命令の事実») : Option Deadline :=
   if «包括信用購入あつせん業者» x.«業者» ∧ ∃ v ∈ x.«違反», «第三十条の二等に違反している» v then
     x.«命令».map fun o => .inAdvanceOf o.«改善命令をする日»
@@ -239,8 +240,7 @@ instance (x : «改善命令の事実») : Decidable («利用者等の利益を
 /-- 第三項: 内閣総理大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の
 二の二本文又は前条の規定に違反している場合において、利用者又は購入者若しくは役務の提供を受ける者の利益を保護する
 ため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、必要な意見を述べることができる。 -/
-@[provision "30_5_3/3", term "改善命令に関する内閣総理大臣の意見"
-    en "Prime Minister's opinion on an improvement order"]
+@[provision "30_5_3/3", term "改善命令に関する内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "Prime Minister's opinion on an improvement order"]
 def «意見を述べることができる» (x : «改善命令の事実») : Prop :=
   «包括信用購入あつせん業者» x.«業者» ∧ (∃ v ∈ x.«違反», «第三十条の二等に違反している» v) ∧
   «利用者等の利益を保護するため必要がある» x

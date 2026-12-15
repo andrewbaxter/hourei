@@ -116,7 +116,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (g : «
 
 /-- 第一項第四号: 当該外国銀行支店に係る外国銀行の総株主等の議決権の百分の五十を超える議決権を保有する個人
 （「特定個人株主等」。第十六条の二の二第一項第四号でも用いる。）。 -/
-@[provision "12_3/1/4", term "特定個人株主等（外国銀行支店）"
+@[provision "12_3/1/4", term "特定個人株主等" context "外国銀行支店"
     en "specified individual shareholder of the foreign bank of a branch"]
 def «第十二条の三_特定個人株主等» (w : «関係者») (g : «第四十七条の外国銀行の事実») (s : «主体») : Prop :=
   «第四条の二の二_特定個人株主» w («第九条_外国銀行支店に係る外国銀行» g) s
@@ -165,8 +165,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (g : «
 
 /-- 第一項: 第九条第一項の規定により読み替えられた法第十三条の三の二第二項に規定する政令で定める者は、各号に掲げる者
 （当該外国銀行支店のために銀行代理業を営む者を除く。）とする。 -/
-@[provision "12_3/1", term "外国銀行と密接な関係を有する者として政令で定める者（外国銀行支店の親金融機関等）"
-    en "persons closely related to the foreign bank of a branch specified by Cabinet Order (parent side)", defines «銀行法施行令».«第九条_親金融機関等の政令で定める者»]
+@[provision "12_3/1", term "政令で定める者" context "外国銀行支店の親金融機関等" en "persons closely related to the foreign bank of a branch specified by Cabinet Order (parent side)", defines «銀行法施行令».«第九条_親金融機関等の政令で定める者»]
 def «第十二条の三第一項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実»)
     (g : «第四十七条の外国銀行の事実») (q : «主体») : Prop :=
   «第十二条の三_外国銀行支店について判断する» g ∧
@@ -193,8 +192,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (g : «
 
 /-- 第三項: 第九条第一項の規定により読み替えられた法第十三条の三の二第三項に規定する政令で定める者は、各号に掲げる者
 （当該外国銀行支店を所属銀行とする銀行代理業者を除く。）とする。 -/
-@[provision "12_3/3", term "外国銀行と密接な関係を有する者として政令で定める者（外国銀行支店の子金融機関等）"
-    en "persons closely related to the foreign bank of a branch specified by Cabinet Order (subsidiary side)", defines «銀行法施行令».«第九条_子金融機関等の政令で定める者»]
+@[provision "12_3/3", term "政令で定める者" context "外国銀行支店の子金融機関等" en "persons closely related to the foreign bank of a branch specified by Cabinet Order (subsidiary side)", defines «銀行法施行令».«第九条_子金融機関等の政令で定める者»]
 def «第十二条の三第三項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実»)
     (g : «第四十七条の外国銀行の事実») (q : «主体») : Prop :=
   «第十二条の三_外国銀行支店について判断する» g ∧
@@ -280,7 +278,7 @@ instance (p : «主体») (f : «第四条の二の二の金融業の事実») :
 
 /-- 第二項: 第九条第一項の規定により読み替えられた法第十三条の三の二第二項に規定する政令で定める金融業を行う者は、
 各号に掲げる者とする。 -/
-@[provision "12_3/2", term "政令で定める金融業を行う者（外国銀行支店の親金融機関等）"
+@[provision "12_3/2", term "政令で定める金融業を行う者" context "外国銀行支店の親金融機関等"
     en "persons engaged in financial business specified by Cabinet Order (parent side of a foreign bank branch)", defines «銀行法施行令».«第九条_親金融機関等の政令で定める金融業を行う者»]
 def «第十二条の三第二項_政令で定める金融業を行う者» (g : «第四十七条の外国銀行の事実») (p : «主体»)
     (f : «第四条の二の二の金融業の事実») : Prop :=
@@ -311,7 +309,7 @@ instance (f : «第四条の二の二の金融業の事実») : Decidable («第
 
 /-- 第四項: 第九条第一項の規定により読み替えられた法第十三条の三の二第三項に規定する政令で定める金融業を行う者は、
 各号に掲げる者とする。 -/
-@[provision "12_3/4", term "政令で定める金融業を行う者（外国銀行支店の子金融機関等）"
+@[provision "12_3/4", term "政令で定める金融業を行う者" context "外国銀行支店の子金融機関等"
     en "persons engaged in financial business specified by Cabinet Order (subsidiary side of a foreign bank branch)", defines «銀行法施行令».«第九条_子金融機関等の政令で定める金融業を行う者»]
 def «第十二条の三第四項_政令で定める金融業を行う者» (g : «第四十七条の外国銀行の事実») (p : «主体»)
     (f : «第四条の二の二の金融業の事実») : Prop :=

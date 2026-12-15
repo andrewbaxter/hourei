@@ -34,11 +34,12 @@ inductive «暴力団員としての状態» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 暴力団員等であるか判断される一の者に関する事実。 -/
-@[provision "52_69/1"]
+@[provision "52_69/1", party]
 structure «暴力団員等であるか判断される者» where
   /-- 暴力団員との関係。 -/
   «暴力団員との関係» : «暴力団員としての状態»
   deriving Repr, DecidableEq
+attribute [provision "52_69/1", term "暴力団員との関係" paraphrase "又は暴力団員でなくなつた日から五年を経過しない者" en "relationship to organized crime group membership"] «銀行法».«暴力団員等であるか判断される者».«暴力団員との関係»
 
 /-- 第一項: 指定紛争解決機関が人を使用する態様。 -/
 @[provision "52_69/1"]
@@ -59,6 +60,7 @@ structure «指定紛争解決機関による一の者の使用» where
   /-- 使用の態様。 -/
   «指定紛争解決機関による使用の態様» : «指定紛争解決機関による使用の態様»
   deriving Repr, DecidableEq
+attribute [provision "52_69/1", term "使用の態様" paraphrase "紛争解決等業務に従事させ、又は紛争解決等業務の補助者として使用" en "manner of use"] «銀行法».«指定紛争解決機関による一の者の使用».«指定紛争解決機関による使用の態様»
 
 /-- 第五十二条の六十九の判断に必要な事実。 -/
 @[provision "52_69/1"]
@@ -70,6 +72,7 @@ structure «第五十二条の六十九の事実» where
   /-- 判断の日。 -/
   «第五十二条の六十九_判断の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_69/1", term "判断の日" paraphrase "暴力団員でなくなつた日から五年を経過しない" en "date of the determination"] «銀行法».«第五十二条の六十九の事実».«第五十二条の六十九_判断の日»
 
 /-! ## 暴力団員・暴力団員等 -/
 
@@ -114,8 +117,7 @@ instance (u : «指定紛争解決機関による一の者の使用») :
 
 /-- 第一項: 指定紛争解決機関は、暴力団員等を紛争解決等業務に従事させ、又は紛争解決等業務の補助者として
 使用してはならない。指定紛争解決機関が暴力団員等をそのように使用している（禁止に違反する）。 -/
-@[provision "52_69/1", term "暴力団員等の使用の禁止"
-    en "prohibition on using organized crime group members, etc."]
+@[provision "52_69/1", term "暴力団員等の使用の禁止" paraphrase "紛争解決等業務に従事させ、又は紛争解決等業務の補助者として使用してはならない" en "prohibition on using organized crime group members, etc."]
 def «第五十二条の六十九に違反する» (x : «第五十二条の六十九の事実») : Prop :=
   «指定紛争解決機関» x.«第五十二条の六十九_人を使用する者» ∧
   ∃ u ∈ x.«第五十二条の六十九_人の使用»,

@@ -30,8 +30,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第二十九条 -/
 
 /-- 第二十九条: 外国銀行の営業の免許の予備審査の求め一件に関する事実。 -/
-@[provision "29/1", term "外国銀行の営業の免許の予備審査"
-    en "preliminary examination for a foreign bank's business licence"]
+@[provision "29/1", term "予備審査" context "外国銀行" en "preliminary examination for a foreign bank's business licence"]
 structure «第二十九条の予備審査の求め» where
   /-- 予備審査を求める外国銀行の、法第四十七条第一項の規定に基づく法第四条第一項の営業の免許の申請に関する
   前条の事実（外国銀行、主たる外国銀行支店、外国の行政機関の許可等を要するか等）。 -/
@@ -41,6 +40,8 @@ structure «第二十九条の予備審査の求め» where
   /-- 書面を金融庁長官を経由して内閣総理大臣に提出したか。 -/
   «第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29/1", term "提出した書面" paraphrase "前条第一項に定めるところに準じた書面" en "documents submitted for the preliminary examination"] «銀行法施行規則».«第二十九条の予備審査の求め».«第二十九条_予備審査のため提出した書面»
+attribute [provision "29/1", term "書面を金融庁長官を経由して内閣総理大臣に提出した" paraphrase "書面を金融庁長官を経由して内閣総理大臣に提出して" en "has submitted the documents to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十九条の予備審査の求め».«第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した»
 
 /-- 第二十九条: 法第四十七条第一項の規定に基づき法第四条第一項の規定による営業の免許を受けようとする外国銀行
 である。 -/

@@ -49,6 +49,10 @@ structure «第三十四条の二の十一の同意を行う書面» where
   第九項の規定による申出ができる旨を記載したか。 -/
   «第三十四条の二の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_11/1", term "金融商品取引法第四十五条各号に掲げる規定は対象契約に関して適用されない旨を記載した" paraphrase "には適用されない旨" en "has stated that the provisions of the items of Article 45 of the Financial Instruments and Exchange Act do not apply in relation to the covered contracts"] «銀行法施行規則».«第三十四条の二の十一の同意を行う書面».«第三十四条の二の十一_第四十五条各号の規定が対象契約に関して適用されない旨を記載した»
+attribute [provision "34_2_11/2/1", term "期限日後に行うものであつても、申出者を特定投資家として取り扱う旨を記載した" paraphrase "期限日以前に締結した対象契約に関して法令の規定又は契約の定めに基づいて行う行為については、期限日後に行うものであつても、申出者を特定投資家として取り扱う旨" en "has stated that the applicant is treated as a professional investor for acts under covered contracts concluded on or before the expiry date even if done after the expiry date"] «銀行法施行規則».«第三十四条の二の十一の同意を行う書面».«第三十四条の二の十一_期限日以前に締結した対象契約に基づく行為は期限日後も特定投資家として取り扱う旨を記載した»
+attribute [provision "34_2_11/2/2", term "承諾を行つた外国銀行代理銀行のみから対象契約に関して特定投資家として取り扱われることになる旨を記載した" paraphrase "承諾を行つた外国銀行代理銀行のみから対象契約に関して特定投資家として取り扱われることになる旨" en "has stated that the applicant will be treated as a professional investor only by the foreign bank agency bank that gave consent"] «銀行法施行規則».«第三十四条の二の十一の同意を行う書面».«第三十四条の二の十一_承諾を行つた外国銀行代理銀行のみから特定投資家として取り扱われる旨を記載した»
+attribute [provision "34_2_11/2/3", term "承諾日以後いつでも申出ができる旨を記載した" paraphrase "承諾日以後いつでも、法第五十二条の二の五において準用する金融商品取引法第三十四条の三第九項の規定による申出ができる旨" en "has stated that the applicant may make a request under Article 34-3(9) of the Financial Instruments and Exchange Act at any time on or after the consent date"] «銀行法施行規則».«第三十四条の二の十一の同意を行う書面».«第三十四条の二の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した»
 
 /-- 本条の書面を、法第十三条の四について同じ事項を定める第十四条の十一の十一の書面として読む（第二項第二号の
 「銀行」は「外国銀行代理銀行」とし、準用する法の条名は法第五十二条の二の五とする。）。 -/
@@ -70,8 +74,7 @@ def «第三十四条の二の十一_第十四条の十一の十一の書面» (
 定める事項は、法第五十二条の二の五において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に
 掲げる規定は、対象契約に関して申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には
 適用されない旨とする。書面にその旨を記載した（第十四条の十一の十一第一項と同じ。）。 -/
-@[provision "34_2_11/1", term "特定投資家として取り扱う場合の適用の特例の内容として内閣府令で定める事項（外国銀行代理銀行）"
-    en "matters on the special application of the Act specified by Cabinet Office Ordinance (corporate applicant, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の書面に第四号イの事項を理解している旨を記載した»]
+@[provision "34_2_11/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項第四号イに規定する内閣府令で定める事項" en "matters on the special application of the Act specified by Cabinet Office Ordinance (corporate applicant, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の書面に第四号イの事項を理解している旨を記載した»]
 def «第三十四条の二の十一第一項の事項を記載した» (x : «第三十四条の二の十一の同意を行う書面») : Prop :=
   «第十四条の十一の十一第一項の事項を記載した» («第三十四条の二の十一_第十四条の十一の十一の書面» x)
 
@@ -115,8 +118,7 @@ instance (x : «第三十四条の二の十一の同意を行う書面») :
 
 /-- 第二項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項第七号に規定する内閣府令で定める
 事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
-@[provision "34_2_11/2", term "特定投資家として取り扱う場合の同意書面のその他の記載事項（法人・外国銀行代理銀行）"
-    en "other matters to be stated in the consent document (corporate applicant, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の書面に内閣府令で定める事項を記載した»]
+@[provision "34_2_11/2", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項第七号に規定する内閣府令で定める事項" en "other matters to be stated in the consent document (corporate applicant, foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の書面に内閣府令で定める事項を記載した»]
 def «第三十四条の二の十一第二項の事項をすべて記載した» (x : «第三十四条の二の十一の同意を行う書面») : Prop :=
   «第三十四条の二の十一第二項第一号の事項を記載した» x ∧
   «第三十四条の二の十一第二項第二号の事項を記載した» x ∧

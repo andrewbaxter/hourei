@@ -60,6 +60,8 @@ structure «第五十二条第一項の届出の内容» where
   /-- その他内閣府令で定める事項（銀行法施行規則）を届け出たか。 -/
   «第五十二条第一項の内閣府令で定める事項を届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52/1", term "当該業務の内容を届け出た" paraphrase "当該業務の内容" en "has notified the content of the business"] «銀行法».«第五十二条第一項の届出の内容».«第五十二条第一項の業務の内容を届け出た»
+attribute [provision "52/1", term "当該業務を行う施設の所在地を届け出た" paraphrase "当該業務を行う施設の所在地" en "has notified the location of the facility where the business is conducted"] «銀行法».«第五十二条第一項の届出の内容».«第五十二条第一項の施設の所在地を届け出た»
 
 /-- 第三項: 届出を要する事由の種類。 -/
 @[provision "52/3"]
@@ -84,6 +86,10 @@ structure «第五十二条第三項の事由» where
   /-- 遅滞なく届け出たか（不確定概念、判断を入力とする）。 -/
   «第五十二条第三項の届出を遅滞なくした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52/3", term "事由の種類" paraphrase "施設を廃止したとき、当該施設において行う同項各号に掲げる業務を廃止したときその他同項の規定により届け出た事項を変更したとき" en "type of event"] «銀行法».«第五十二条第三項の事由».«第五十二条第三項の事由の種類»
+attribute [provision "52/3", term "廃止し、又は変更した日" paraphrase "廃止したとき" en "date on which the facility or business was discontinued or the notified matters changed"] «銀行法».«第五十二条第三項の事由».«第五十二条第三項の事由が生じた日»
+attribute [provision "52/3", term "届け出た日" paraphrase "遅滞なくその旨を内閣総理大臣に届け出" en "date of the notification"] «銀行法».«第五十二条第三項の事由».«第五十二条第三項の届出をした日»
+attribute [provision "52/3", term "遅滞なく届け出た" paraphrase "遅滞なくその旨を内閣総理大臣に届け出" en "gave the notification without delay"] «銀行法».«第五十二条第三項の事由».«第五十二条第三項の届出を遅滞なくした»
 
 /-- 第五十二条: 外国銀行と、その日本における施設に関する事実。 -/
 @[provision "52/1"]
@@ -105,6 +111,10 @@ structure «外国銀行の駐在員事務所等の事実» where
   /-- 第三項: その後に生じた施設・業務の廃止又は届け出た事項の変更。 -/
   «第五十二条第三項の事由» : List «第五十二条第三項の事由»
   deriving Repr, DecidableEq
+attribute [provision "52/1", term "施設の設置の態様" paraphrase "駐在員事務所その他の施設を設置しようとする場合（他の目的により設置している事務所その他の施設において当該業務を行おうとする場合を含む。）" en "manner of establishing the facility"] «銀行法».«外国銀行の駐在員事務所等の事実».«施設の設置の態様»
+attribute [provision "52/1", term "施設で行う業務" paraphrase "次に掲げる業務を行うため" en "business to be conducted at the facility"] «銀行法».«外国銀行の駐在員事務所等の事実».«施設で行う業務»
+attribute [provision "52/1", term "施設を設置し、又は業務を行おうとする日" paraphrase "施設を設置しようとする場合" en "date on which the facility is to be established or the business begun"] «銀行法».«外国銀行の駐在員事務所等の事実».«施設を設置し又は業務を開始しようとする日»
+attribute [provision "52/1", term "届け出た日" paraphrase "内閣府令で定める事項を内閣総理大臣に届け出" en "date of the notification"] «銀行法».«外国銀行の駐在員事務所等の事実».«第五十二条第一項の届出をした日»
 
 /-! ## 外国銀行・外国銀行支店 -/
 
@@ -181,8 +191,7 @@ instance (x : «外国銀行の駐在員事務所等の事実») : Decidable («
   unfold «第五十二条第一項の施設»; infer_instance
 
 /-- 第一項: その他内閣府令で定める事項（委任事項）を届け出た。 -/
-@[provision "52/1", term "第五十二条第一項の内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance (Article 52(1))" status "delegated"]
+@[provision "52/1", term "内閣府令で定める事項を届け出た" paraphrase "その他内閣府令で定める事項を内閣総理大臣に届け出" en "has notified the other matters specified by Cabinet Office Order" status "delegated"]
 def «第五十二条第一項の内閣府令で定める事項» (c : «第五十二条第一項の届出の内容») : Prop :=
   c.«第五十二条第一項の内閣府令で定める事項を届け出た» = true
 
@@ -203,8 +212,7 @@ instance (c : «第五十二条第一項の届出の内容») : Decidable («第
 
 /-- 第一項: 外国銀行は、第一項の施設を設置しようとする場合には、あらかじめ、当該業務の内容、当該
 業務を行う施設の所在地その他内閣府令で定める事項を内閣総理大臣に届け出なければならない。 -/
-@[provision "52/1", term "外国銀行の駐在員事務所の設置の届出"
-    en "notification of establishment of a representative office of a foreign bank"]
+@[provision "52/1", term "外国銀行の駐在員事務所の設置の届出" paraphrase "駐在員事務所その他の施設を設置しようとする場合" en "notification of establishment of a representative office of a foreign bank"]
 def «第五十二条第一項の届出義務» (x : «外国銀行の駐在員事務所等の事実») : Option Deadline :=
   if «第五十二条第一項の施設» x then
     some (.inAdvanceOf x.«施設を設置し又は業務を開始しようとする日»)
@@ -230,10 +238,10 @@ structure «第五十二条第二項の求め» where
   /-- 内閣総理大臣が公益上必要があると認めるか（不確定概念）。 -/
   «第五十二条第二項の公益上必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52/2", term "前項の施設において行う同項各号に掲げる業務" en "business that is the subject of the request"] «銀行法».«第五十二条第二項の求め».«第五十二条第二項の求めの対象の業務»
 
 /-- 第二項: 内閣総理大臣が公益上必要があると認めるとき（不確定概念）。 -/
-@[provision "52/2", term "第五十二条第二項の公益上必要があると認めるとき"
-    en "when deemed necessary in the public interest (Article 52(2))" status "open"]
+@[provision "52/2", term "公益上必要があると認める" context "第五十二条第二項" en "deems it necessary in the public interest" status "open"]
 def «第五十二条第二項の公益上必要があると認める» (r : «第五十二条第二項の求め») : Prop :=
   r.«第五十二条第二項の公益上必要があると認める» = true
 
@@ -242,8 +250,7 @@ instance (r : «第五十二条第二項の求め») : Decidable («第五十二
 
 /-- 第二項: 内閣総理大臣は、公益上必要があると認めるときは、外国銀行に対し、前項の施設において行う
 同項各号に掲げる業務に関し報告又は資料の提出を求めることができる。 -/
-@[provision "52/2", term "外国銀行の駐在員事務所に関する報告徴求"
-    en "request for reports concerning a representative office of a foreign bank"]
+@[provision "52/2", term "報告又は資料の提出を求めることができる" context "第五十二条第二項" en "may request reports or submission of materials"]
 def «第五十二条第二項の報告又は資料の提出を求めることができる»
     (x : «外国銀行の駐在員事務所等の事実») (r : «第五十二条第二項の求め») : Prop :=
   «第五十二条第二項の公益上必要があると認める» r ∧
@@ -260,8 +267,7 @@ instance (x : «外国銀行の駐在員事務所等の事実») (r : «第五�
 /-- 第三項: 外国銀行は、その設置した第一項の施設を廃止したとき、当該施設において行う同項各号に
 掲げる業務を廃止したときその他同項の規定により届け出た事項を変更したときは、遅滞なくその旨を
 内閣総理大臣に届け出なければならない。事由 e について。 -/
-@[provision "52/3", term "外国銀行の駐在員事務所の廃止等の届出"
-    en "notification of closure or changes of a representative office of a foreign bank"]
+@[provision "52/3", term "外国銀行の駐在員事務所の廃止等の届出" paraphrase "遅滞なくその旨を内閣総理大臣に届け出なければならない" en "notification of closure or changes of a representative office of a foreign bank"]
 def «第五十二条第三項の届出義務» (x : «外国銀行の駐在員事務所等の事実»)
     (_e : «第五十二条第三項の事由») : Option Deadline :=
   if «第五十二条第一項の施設» x then some .withoutDelay else none

@@ -73,6 +73,10 @@ structure «第四十九条の二第一項の事実» where
   /-- 提供又は盗用。 -/
   «提供又は盗用» : «提供又は盗用»
   deriving Repr, DecidableEq
+attribute [provision "49_2/1", term "行為者が属する業者" paraphrase "クレジットカード番号等取扱業者若しくはクレジットカード番号等取扱受託業者" en "business operator to which the offender belongs or belonged"] «割賦販売法».«第四十九条の二第一項の事実».«行為者の業者»
+attribute [provision "49_2/1", term "行為者の業者との関係" paraphrase "これらの役員若しくは職員若しくはこれらの職にあつた者" en "offender's relationship with the business operator"] «割賦販売法».«第四十九条の二第一項の事実».«行為者の業者との関係»
+attribute [provision "49_2/1", term "その業務に関して知り得た" en "learned the credit card number etc. in the course of the business"] «割賦販売法».«第四十九条の二第一項の事実».«業務に関して知り得た»
+attribute [provision "49_2/1", term "提供又は盗用の別" paraphrase "提供し、又は盗用した" en "provision or misappropriation"] «割賦販売法».«第四十九条の二第一項の事実».«提供又は盗用»
 
 /-- 第二項第二号: 不正アクセス行為であるかに関する事実（不正アクセス行為の禁止等に関する法律は未符号化）。 -/
 @[provision "49_2/2/2"]
@@ -129,6 +133,8 @@ structure «第四十九条の二の行為» where
   /-- 第四項: 同じ行為が刑法その他の罰則の罪にも当たるか（それらは未符号化）。 -/
   «刑法その他の罰則の罪にも当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "49_2/1", term "行為の態様" paraphrase "提供し、又は盗用した" en "manner of the act"] «割賦販売法».«第四十九条の二の行為».«態様»
+attribute [provision "49_2/4", term "刑法その他の罰則の罪にも当たる" paraphrase "刑法その他の罰則の適用を妨げない" en "also constitutes an offence under the Penal Code or other penal provisions"] «割賦販売法».«第四十九条の二の行為».«刑法その他の罰則の罪にも当たる»
 
 namespace «第四十九条の二»
 
@@ -154,7 +160,7 @@ instance (f : «第四十九条の二第一項の事実») : Decidable («不正
 
 /-- 第一項: 取扱業者若しくは取扱受託業者又はこれらの役員若しくは職員若しくはこれらの職にあつた者が、その業務に関して
 知り得たクレジットカード番号等を自己若しくは第三者の不正な利益を図る目的で、提供し、又は盗用したとき。 -/
-@[provision "49_2/1", term "第四十九条の二第一項の罪" en "offence under Article 49-2(1)"]
+@[provision "49_2/1", term "第四十九条の二第一項の罪" paraphrase "三年以下の拘禁刑又は五十万円以下の罰金に処する" en "offence under Article 49-2(1)"]
 def «第一項の罪» (a : «第四十九条の二の行為») : Prop :=
   «クレジットカード番号等» a.«対象の番号等» ∧
   match a.«態様» with
@@ -206,7 +212,7 @@ instance (m : «クレジットカード番号等の取得の方法») : Decidab
 
 /-- 第二項: 人を欺いてクレジットカード番号等を提供させた者、又はクレジットカード番号等を各号のいずれかに掲げる方法で
 取得した者も、前項と同様とする。 -/
-@[provision "49_2/2", term "第四十九条の二第二項の罪" en "offence under Article 49-2(2)"]
+@[provision "49_2/2", term "第四十九条の二第二項の罪" paraphrase "前項と同様とする" en "offence under Article 49-2(2)"]
 def «第二項の罪» (a : «第四十九条の二の行為») : Prop :=
   «クレジットカード番号等» a.«対象の番号等» ∧
   match a.«態様» with
@@ -220,7 +226,7 @@ instance (a : «第四十九条の二の行為») : Decidable («第二項の罪
 /-! ## 第三項 -/
 
 /-- 第三項: 正当な理由（評価を要する概念）。 -/
-@[provision "49_2/3", term "正当な理由（第四十九条の二第三項）" en "justifiable grounds" status "open"]
+@[provision "49_2/3", term "正当な理由" context "第四十九条の二第三項" en "justifiable grounds" status "open"]
 def «正当な理由がある» (b : Bool) : Prop := b = true
 
 instance (b : Bool) : Decidable («正当な理由がある» b) := by
@@ -228,7 +234,7 @@ instance (b : Bool) : Decidable («正当な理由がある» b) := by
 
 /-- 第三項: 正当な理由がないのに、有償で、クレジットカード番号等を提供し、又はその提供を受けた者、及び有償で提供する
 目的で、クレジットカード番号等を保管した者も、第一項と同様とする。 -/
-@[provision "49_2/3", term "第四十九条の二第三項の罪" en "offence under Article 49-2(3)"]
+@[provision "49_2/3", term "第四十九条の二第三項の罪" paraphrase "第一項と同様とする" en "offence under Article 49-2(3)"]
 def «第三項の罪» (a : «第四十九条の二の行為») : Prop :=
   «クレジットカード番号等» a.«対象の番号等» ∧
   match a.«態様» with

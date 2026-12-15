@@ -70,6 +70,9 @@ structure «第三十四条の十九の七の認定の申請» where
   /-- 認定申請書に添付した書面。 -/
   «第三十四条の十九の七_添付した書面» : List «第三十四条の十九の七の添付書面»
   deriving Repr, DecidableEq
+attribute [provision "34_19_7/1", term "法第五十二条の二十三の二第七項の認定を受けようとする" en "seeks certification under Article 52-23-2(7) of the Act"] «銀行法施行規則».«第三十四条の十九の七の認定の申請».«第三十四条の十九の七_認定を受けようとする»
+attribute [provision "34_19_7/1", term "認定申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出する" en "has submitted the application for certification to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十九の七の認定の申請».«第三十四条の十九の七_認定申請書を金融庁長官に提出した»
+attribute [provision "34_19_7/1", term "認定申請書に添付した書面" paraphrase "認定申請書に次に掲げる書面を添付して" en "documents attached to the application for certification"] «銀行法施行規則».«第三十四条の十九の七の認定の申請».«第三十四条の十九の七_添付した書面»
 
 /-- 第一項第一号: 理由書。 -/
 @[provision "34_19_7/1/1"]
@@ -136,8 +139,7 @@ instance (w : «関係者») (b : «主体») (x : «第三十四条の十九の
 
 /-- 第一項: 銀行持株会社は、法第五十二条の二十三の二第七項の認定を受けようとするときは、認定申請書に各号の書面を
 添付して金融庁長官に提出するものとする。期限の定めはない。 -/
-@[provision "34_19_7/1", term "認定銀行持株会社の認定申請書の提出義務"
-    en "duty to file the application for certification of a bank holding company"]
+@[provision "34_19_7/1", term "認定銀行持株会社の認定申請書の提出義務" paraphrase "認定申請書に次に掲げる書面を添付して金融庁長官に提出する" en "duty to file the application for certification of a bank holding company"]
 def «第三十四条の十九の七第一項の提出義務» (w : «関係者») (b : «主体»)
     (x : «第三十四条の十九の七の認定の申請») : Option Deadline :=
   if «第三十四条の十九の七第一項の申請者» w b x then some .continuing else none
@@ -167,11 +169,14 @@ structure «第三十四条の十九の七_子会社である銀行の自己資�
   /-- 当該銀行の単体自己資本比率。 -/
   «第三十四条の十九の七_銀行の単体自己資本比率» : Rat
   deriving Repr, DecidableEq
+attribute [provision "34_19_7/1/3/2", term "当該銀行の番号" paraphrase "当該銀行持株会社の子会社である銀行" en "number of the subsidiary bank"] «銀行法施行規則».«第三十四条の十九の七_子会社である銀行の自己資本比率».«第三十四条の十九の七_比率に係る銀行の番号»
+attribute [provision "34_19_7/1/3/2", term "銀行及びその子会社等の連結自己資本比率" paraphrase "当該銀行持株会社の子会社である銀行及びその子会社等" en "consolidated capital adequacy ratio of the bank and its subsidiaries, etc."] «銀行法施行規則».«第三十四条の十九の七_子会社である銀行の自己資本比率».«第三十四条の十九の七_銀行及びその子会社等の連結自己資本比率»
+attribute [provision "34_19_7/1/3/2", term "当該銀行の単体自己資本比率" en "non-consolidated capital adequacy ratio of the bank"] «銀行法施行規則».«第三十四条の十九の七_子会社である銀行の自己資本比率».«第三十四条の十九の七_銀行の単体自己資本比率»
 
 /-- 第一項第三号ロ: 「自己資本比率等」（当該銀行持株会社及びその子会社等（法第五十二条の二十五に規定する子会社等）の
 連結自己資本比率（第三十四条の十第一項第四号に規定する連結自己資本比率）、当該銀行持株会社の子会社である銀行及び
 その子会社等の連結自己資本比率並びに当該銀行の単体自己資本比率）。 -/
-@[provision "34_19_7/1/3/2", term "自己資本比率等（第三十四条の十九の七）"
+@[provision "34_19_7/1/3/2", term "自己資本比率等" context "第三十四条の十九の七"
     en "capital adequacy ratios, etc. (Art. 34-19-7)"]
 structure «第三十四条の十九の七_自己資本比率等» where
   /-- 当該銀行持株会社及びその子会社等の連結自己資本比率。 -/
@@ -179,6 +184,7 @@ structure «第三十四条の十九の七_自己資本比率等» where
   /-- 当該銀行持株会社の子会社である銀行ごとの連結自己資本比率及び単体自己資本比率。 -/
   «第三十四条の十九の七_子会社である銀行の比率» : List «第三十四条の十九の七_子会社である銀行の自己資本比率»
   deriving Repr, DecidableEq
+attribute [provision "34_19_7/1/3/2", term "銀行持株会社及びその子会社等の連結自己資本比率" paraphrase "当該銀行持株会社及びその子会社等（法第五十二条の二十五に規定する子会社等をいう。）の連結自己資本比率" en "consolidated capital adequacy ratio of the bank holding company and its subsidiaries, etc."] «銀行法施行規則».«第三十四条の十九の七_自己資本比率等».«第三十四条の十九の七_銀行持株会社及びその子会社等の連結自己資本比率»
 
 /-! ## 第二項 認定の基準 -/
 
@@ -192,6 +198,9 @@ structure «第三十四条の十九の七_金融庁長官が定める比率の�
   /-- 子会社である銀行の単体自己資本比率について金融庁長官が定める比率。 -/
   «第三十四条の十九の七_銀行の単体自己資本比率について定める比率» : Rat
   deriving Repr, DecidableEq
+attribute [provision "34_19_7/2/1", term "銀行持株会社及びその子会社等の連結自己資本比率について金融庁長官が定める比率" paraphrase "金融庁長官が定める比率" en "ratio specified by the Commissioner for the consolidated capital adequacy ratio of the bank holding company and its subsidiaries, etc."] «銀行法施行規則».«第三十四条の十九の七_金融庁長官が定める比率の値».«第三十四条の十九の七_銀行持株会社の連結自己資本比率について定める比率»
+attribute [provision "34_19_7/2/1", term "子会社である銀行及びその子会社等の連結自己資本比率について金融庁長官が定める比率" paraphrase "金融庁長官が定める比率" en "ratio specified by the Commissioner for the consolidated capital adequacy ratio of the subsidiary bank and its subsidiaries, etc."] «銀行法施行規則».«第三十四条の十九の七_金融庁長官が定める比率の値».«第三十四条の十九の七_銀行の連結自己資本比率について定める比率»
+attribute [provision "34_19_7/2/1", term "子会社である銀行の単体自己資本比率について金融庁長官が定める比率" paraphrase "金融庁長官が定める比率" en "ratio specified by the Commissioner for the non-consolidated capital adequacy ratio of the subsidiary bank"] «銀行法施行規則».«第三十四条の十九の七_金融庁長官が定める比率の値».«第三十四条の十九の七_銀行の単体自己資本比率について定める比率»
 
 /-- 会社法第二条第十五号の社外取締役であるかを問う、一の取締役の事実。 -/
 @[provision "34_19_7/2/3"]
@@ -236,7 +245,7 @@ structure «第三十四条の十九の七_認定の基準に関する事実» w
   deriving Repr, DecidableEq
 
 /-- 第二項第一号: 金融庁長官が定める比率（告示に委任。比率の種類ごとの値）。 -/
-@[provision "34_19_7/2/1", term "金融庁長官が定める比率（第三十四条の十九の七）"
+@[provision "34_19_7/2/1", term "金融庁長官が定める比率" context "第三十四条の十九の七"
     en "ratio specified by the Commissioner of the FSA (Art. 34-19-7)" status "delegated"]
 def «第三十四条の十九の七_金融庁長官が定める比率» (x : «第三十四条の十九の七_認定の基準に関する事実») :
     «第三十四条の十九の七_金融庁長官が定める比率の値» :=
@@ -273,8 +282,7 @@ instance (w : «関係者») (b : «主体») (x : «第三十四条の十九の
 
 /-- 第二項第二号: 当該銀行持株会社及びその子会社の集団における業務の適正を確保するための体制が適切に整備されている
 こと（判断）。 -/
-@[provision "34_19_7/2/2", term "集団における業務の適正を確保するための体制の適切な整備"
-    en "appropriate system ensuring proper operations in the group" status "open"]
+@[provision "34_19_7/2/2", term "集団における業務の適正を確保するための体制が適切に整備されている" en "the system for ensuring proper operations in the group is appropriately in place" status "open"]
 def «第三十四条の十九の七第二項第二号の基準» (x : «第三十四条の十九の七_認定の基準に関する事実») : Prop :=
   x.«第三十四条の十九の七_集団における業務の適正を確保するための体制が適切に整備されている» = true
 
@@ -332,8 +340,7 @@ instance (w : «関係者») (b : «主体») (x : «第三十四条の十九の
 /-- 第二項: 法第五十二条の二十三の二第七項に規定する内閣府令で定めるもの（当該銀行持株会社並びにその子会社である銀行
 及び特例銀行業高度化等業務を専ら営む持株特定子会社の業務の健全かつ適切な運営を確保するために必要と認められる基準）
 は、次に掲げるもの（第一号から第三号までのすべて）とする。銀行持株会社 b がこれに適合する。 -/
-@[provision "34_19_7/2", term "認定銀行持株会社の認定の基準（内閣府令）"
-    en "standards for certification of a bank holding company (Cabinet Office Order)", defines «銀行法».«第五十二条の二十三の二第七項の基準»]
+@[provision "34_19_7/2", term "認定銀行持株会社の認定の基準" context "内閣府令" paraphrase "法第五十二条の二十三の二第七項に規定する内閣府令で定めるもの" en "standards for certification of a bank holding company", defines «銀行法».«第五十二条の二十三の二第七項の基準»]
 def «第三十四条の十九の七第二項の基準» (w : «関係者») (b : «主体»)
     (x : «第三十四条の十九の七_認定の基準に関する事実») : Prop :=
   «銀行持株会社» w b ∧

@@ -100,6 +100,9 @@ structure «取戻し又は解除» where
   /-- 第四項: 取戻しが法務省令・経済産業省令で定めるところに従うか（委任事項）。 -/
   «前受業務保証金の取戻しに関し省令で定めるところに従う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "18_5/1", term "取戻し又は解除の日" paraphrase "前受業務保証金の全部を取り戻し、又は供託委託契約の全部を解除する" en "date of the recovery or cancellation"] «割賦販売法».«第十八条の五».«取戻し又は解除».«取戻し又は解除の日»
+attribute [provision "18_5/2", term "取戻し又は解除の内容" paraphrase "前受業務保証金を取り戻し、又は供託委託契約の全部若しくは一部を解除する" en "content of the recovery or cancellation"] «割賦販売法».«第十八条の五».«取戻し又は解除».«内容»
+attribute [provision "18_5/3", term "経済産業大臣の承認を受けた" paraphrase "経済産業大臣の承認を受けなければ" en "has obtained the approval of the Minister of Economy, Trade and Industry"] «割賦販売法».«第十八条の五».«取戻し又は解除».«経済産業大臣の承認を受けた»
 
 /-- 取戻し又は解除により減る額（取り戻す額、又は解除により減る委託額）。 -/
 @[provision "18_5/2"]
@@ -145,8 +148,7 @@ instance (s : «第十八条の三».«基準日における状況») (a : «取
 
 /-- 第一項: 次の基準日までに、前受業務保証金の全部を取り戻し、又は供託委託契約の全部を解除することができる。
 取戻し又は解除 a は、第一項によりすることができるものである。 -/
-@[provision "18_5/1", term "前受業務保証金の全部の取戻し等"
-    en "recovery of all advance-payment security deposits or cancellation of entrustment contracts"]
+@[provision "18_5/1", term "前受業務保証金の全部の取戻し等" paraphrase "前受業務保証金の全部を取り戻し、又は供託委託契約の全部を解除することができる" en "recovery of all advance-payment security deposits or cancellation of entrustment contracts"]
 def «第一項_することができる» (x : «事実») (a : «取戻し又は解除») : Prop :=
   «第一項の要件» x ∧ «次の基準日までの間» a.«取戻し又は解除の日» x.«基準日における状況» ∧
   «全部の取戻し又は全部の解除» x.«基準日における状況» a
@@ -185,8 +187,7 @@ def «期間内に減る額の合計» (x : «事実») : Nat :=
 /-- 第二項: 次の基準日までに、そのこえる額につき、前受業務保証金を取り戻し、又は供託委託契約の全部若しくは一部を
 解除することができる。取戻し又は解除 a は、第二項によりすることができるものである（期間内の取戻し及び解除により
 減る額の合計がこえる額以下: 二倍して比較する。）。 -/
-@[provision "18_5/2", term "前受業務保証金の超過額の取戻し等"
-    en "recovery of excess advance-payment security deposits or cancellation of entrustment contracts"]
+@[provision "18_5/2", term "前受業務保証金の超過額の取戻し等" paraphrase "そのこえる額につき、前受業務保証金を取り戻し、又は供託委託契約の全部若しくは一部を解除することができる" en "recovery of excess advance-payment security deposits or cancellation of entrustment contracts"]
 def «第二項_することができる» (x : «事実») (a : «取戻し又は解除») : Prop :=
   «第二項の要件» x ∧ «次の基準日までの間» a.«取戻し又は解除の日» x.«基準日における状況» ∧
   2 * «期間内に減る額の合計» x + «二倍の基準額» x.«基準日における状況» ≤
@@ -217,8 +218,7 @@ instance (a : «取戻し又は解除») : Decidable («解除である» a) := 
 
 /-- 第四項: 前項に定めるもののほか、第一項又は第二項の規定による前受業務保証金の取戻しに関し必要な事項は、
 法務省令・経済産業省令で定める（委任事項）。 -/
-@[provision "18_5/4", term "前受業務保証金の取戻しに関し法務省令・経済産業省令で定める事項"
-    en "matters on recovery of advance-payment security deposits specified by Ordinance" status "delegated"]
+@[provision "18_5/4", term "前受業務保証金の取戻しに関し必要な事項" en "matters on recovery of advance-payment security deposits specified by Ordinance" status "delegated"]
 def «第四項_省令で定めるところに従う» (a : «取戻し又は解除») : Prop :=
   a.«前受業務保証金の取戻しに関し省令で定めるところに従う»
 
@@ -236,8 +236,7 @@ instance (x : «事実») (a : «取戻し又は解除») : Decidable («第四�
 
 /-- 第三項: 前二項の規定による前受業務保証金の取戻しは、経済産業省令で定めるところにより、経済産業大臣の承認を
 受けなければ、することができない（第四項の省令の定めにも従う。）。前受業務保証金の取戻し a をすることができる。 -/
-@[provision "18_5/3", term "前受業務保証金の取戻しの承認"
-    en "approval of recovery of advance-payment security deposits"]
+@[provision "18_5/3", term "前受業務保証金の取戻しの承認" paraphrase "経済産業大臣の承認を受けなければ、することができない" en "approval of recovery of advance-payment security deposits"]
 def «第三項_取戻しをすることができる» (x : «事実») (a : «取戻し又は解除») : Prop :=
   ¬ «解除である» a ∧
   «前二項の規定による» x a ∧ a.«経済産業大臣の承認を受けた» = true ∧ «第四項_取戻しが省令に従う» x a
@@ -249,7 +248,7 @@ instance (x : «事実») (a : «取戻し又は解除») : Decidable («第三�
 
 /-- 第五項: 第一項又は第二項の規定による供託委託契約の解除は、経済産業省令で定めるところにより、経済産業大臣の
 承認を受けなければ、その効力を生じない。前二項の規定による解除 a が効力を生ずる。 -/
-@[provision "18_5/5", term "供託委託契約の解除の承認" en "approval of cancellation of entrustment contracts"]
+@[provision "18_5/5", term "供託委託契約の解除の承認" paraphrase "経済産業大臣の承認を受けなければ、その効力を生じない" en "approval of cancellation of entrustment contracts"]
 def «第五項_解除が効力を生ずる» (x : «事実») (a : «取戻し又は解除») : Prop :=
   «解除である» a ∧ «前二項の規定による» x a ∧ a.«経済産業大臣の承認を受けた» = true
 
@@ -270,7 +269,7 @@ instance (a : «取戻し又は解除») : Decidable («第六項ただし書» 
 /-- 第六項: 前受金保全措置としての供託委託契約は、第一項又は第二項の規定による場合のほか、その全部又は一部を解除
 することができない。ただし、一部を解除した場合においてなお第十八条の三第三項の要件を満たすときは、この限りでない。
 解除 a は第六項に反する。 -/
-@[provision "18_5/6", term "供託委託契約の解除の制限" en "restriction on cancellation of entrustment contracts"]
+@[provision "18_5/6", term "供託委託契約の解除の制限" paraphrase "その全部又は一部を解除することができない" en "restriction on cancellation of entrustment contracts"]
 def «第六項に反する» (x : «事実») (a : «取戻し又は解除») : Prop :=
   «許可割賦販売業者» x.«業者» ∧ «解除である» a ∧ ¬ «前二項の規定による» x a ∧ ¬ «第六項ただし書» a
 
@@ -285,8 +284,7 @@ structure «特約» where
   deriving Repr, DecidableEq
 
 /-- 第七項: 前項の規定に反する特約は、無効とする。 -/
-@[provision "18_5/7", term "解除の制限に反する特約の無効"
-    en "nullity of special agreements contrary to the restriction on cancellation"]
+@[provision "18_5/7", term "解除の制限に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to the restriction on cancellation"]
 def «第七項_無効である» (s : «特約») : Prop := s.«第六項の規定に反する»
 
 instance (s : «特約») : Decidable («第七項_無効である» s) := by

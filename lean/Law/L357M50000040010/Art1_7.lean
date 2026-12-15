@@ -262,8 +262,7 @@ def «第一条の七第二号に定める数» (W : «三条の二_関係者»)
 
 /-- 第一項: 法第三条の二第一項第七号に規定する内閣府令で定める者は、次の各号に掲げる者とする（銀行 b について、
 当該銀行を子会社とする銀行持株会社に関して）。 -/
-@[provision "1_7/1", term "前各号に掲げる者に準ずる者として内閣府令で定める者（第一条の七）"
-    en "person equivalent to the persons in the preceding items (Article 1-7)"]
+@[provision "1_7/1", term "法第三条の二第一項第七号に規定する内閣府令で定める者" en "person specified by Cabinet Office Order under Article 3-2(1)(vii) of the Act"]
 def «第一条の七_内閣府令で定める者» (W : «三条の二_関係者») (x : «第五十二条の二十五の銀行持株会社の事実»)
     (p b : «主体») : Prop :=
   «第一条の七第一号に掲げる者» W x p b ∨ «第一条の七第二号に掲げる者» W x p b
@@ -274,7 +273,7 @@ instance (W : «三条の二_関係者») (x : «第五十二条の二十五の�
 
 /-- 第一項: 法第三条の二第一項第七号に規定する内閣府令で定めるところにより計算される数は、次の各号に掲げる者の
 区分に応じ当該各号に定める数とする。いずれにも掲げる者でなければ none。 -/
-@[provision "1_7/1", term "内閣府令で定めるところにより計算される数（第一条の七）"
+@[provision "1_7/1", term "内閣府令で定めるところにより計算される数" context "第一条の七"
     en "number calculated as specified by Cabinet Office Ordinance (Article 1-7)"]
 def «第一条の七_計算される数» (W : «三条の二_関係者») (x : «第五十二条の二十五の銀行持株会社の事実»)
     (p b : «主体») : Option Rat :=

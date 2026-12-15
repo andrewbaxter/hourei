@@ -53,6 +53,12 @@ structure «新たな設置» where
   none）。 -/
   «当該営業所又は代理店で営業を開始した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "18/1", term "営業所又は代理店" en "business office or agency established"] «割賦販売法».«第十八条».«新たな設置».«設置したもの»
+attribute [provision "18/1", term "営業の開始後新たに営業所又は代理店を設置した" en "has newly established a business office or agency after commencing business"] «割賦販売法».«第十八条».«新たな設置».«営業の開始後に設置した»
+attribute [provision "18/1", term "設置した日" paraphrase "営業所又は代理店を設置した" en "date of establishment"] «割賦販売法».«第十八条».«新たな設置».«設置した日»
+attribute [provision "16/2", term "供託の届出の日" context "新たな営業所又は代理店" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notifying the deposit for the new business office or agency"] «割賦販売法».«第十八条».«新たな設置».«新設についての供託の届出の日»
+attribute [provision "16/2", term "供託書の写しを添附した" context "新たな営業所又は代理店" paraphrase "供託物受入れの記載のある供託書の写しを添附して" en "has attached a copy of the deposit certificate to the notification for the new business office or agency"] «割賦販売法».«第十八条».«新たな設置».«新設についての届出に供託書の写しを添附した»
+attribute [provision "16/3", term "営業を開始した日" context "新たな営業所又は代理店" paraphrase "前払式割賦販売の営業を開始して" en "date of commencing business at the new business office or agency"] «割賦販売法».«第十八条».«新たな設置».«当該営業所又は代理店で営業を開始した日»
 
 /-! ## 第一項 -/
 
@@ -80,8 +86,7 @@ instance (b : «前払式割賦販売業者») (k : «新たな設置») :
 
 /-- 第一項: 許可割賦販売業者は、営業の開始後新たに営業所又は代理店を設置したときは、当該営業所又は代理店に
 つき前条第一項に規定する割合による金額の営業保証金を供託しなければならない（期限の定めはない。）。 -/
-@[provision "18/1", term "新たな営業所又は代理店についての営業保証金の供託"
-    en "deposit of business security for newly established offices or agencies"]
+@[provision "18/1", term "新たな営業所又は代理店についての営業保証金の供託" paraphrase "当該営業所又は代理店につき前条第一項に規定する割合による金額の営業保証金を供託しなければならない" en "deposit of business security for newly established offices or agencies"]
 def «第一項の義務» (b : «前払式割賦販売業者») (k : «新たな設置») : Option Deadline :=
   if «営業の開始後新たに設置した» b k then some .continuing else none
 
@@ -122,8 +127,7 @@ instance («日» : Date) (b : «前払式割賦販売業者») (k : «新たな
 
 /-- 第二項: 第十六条第二項の規定の準用。許可割賦販売業者は、前項の規定により営業保証金を供託したときは、供託書の写しを
 添附して、その旨を経済産業大臣に届け出なければならない（期限の定めはない。）。 -/
-@[provision "18/2", applies "16/2", term "新たな営業所等についての供託の届出"
-    en "notification of deposit for new offices or agencies"]
+@[provision "18/2", applies "16/2", term "新たな営業所等についての供託の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of deposit for new offices or agencies"]
 def «第二項_第十六条第二項の準用» («日» : Date) (b : «前払式割賦販売業者») (k : «新たな設置») :
     Option Deadline :=
   if «第二項_営業保証金を供託した» «日» b k then some .continuing else none
@@ -150,8 +154,7 @@ instance («日» : Date) (b : «前払式割賦販売業者») (k : «新たな
 
 /-- 第二項: 第十六条第三項の規定の準用。許可割賦販売業者は、前項の届出をした後でなければ、当該営業所又は代理店で
 前払式割賦販売の営業を開始してはならない。営業を開始した日に届出をした後でなかつた。 -/
-@[provision "18/2", applies "16/3", term "新たな営業所等についての届出前の営業開始の禁止"
-    en "prohibition of commencing business at new offices before notification"]
+@[provision "18/2", applies "16/3", term "新たな営業所等についての届出前の営業開始の禁止" paraphrase "前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "prohibition of commencing business at new offices before notification"]
 def «第二項_第十六条第三項の準用に違反する» (b : «前払式割賦販売業者») (k : «新たな設置») : Prop :=
   «営業の開始後新たに設置した» b k ∧
   ∃ s ∈ k.«当該営業所又は代理店で営業を開始した日».toList, ¬ «第二項_届出をした» s b k

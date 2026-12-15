@@ -71,9 +71,10 @@ structure «第五十二条の六十一の五の罰金の刑に係る違反» wh
   /-- 違反した法律が「その他政令で定める法律」に当たるか（委任事項）。その他の法律である場合に限つて問う。 -/
   «第五十二条の六十一の五_違反した法律が政令で定める法律に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_5/1/1/5", term "違反した法令" paraphrase "これらに相当する外国の法令の規定に違反し" en "law violated"] «銀行法».«第五十二条の六十一の五の罰金の刑に係る違反».«第五十二条の六十一の五_違反した法令»
 
 /-- 第一号ホ: その他政令で定める法律（委任事項。政令が符号化されるまでは入力とする。）。 -/
-@[provision "52_61_5/1/1/5", term "その他政令で定める法律（電子決済等代行業の登録の拒否）"
+@[provision "52_61_5/1/1/5", term "その他政令で定める法律" context "電子決済等代行業の登録の拒否"
     en "other Acts specified by Cabinet Order (refusal of registration, electronic payment intermediate service)"
     status "delegated"]
 def «第五十二条の六十一の五_その他政令で定める法律» (k : «第五十二条の六十一の五の罰金の刑に係る違反») : Prop :=

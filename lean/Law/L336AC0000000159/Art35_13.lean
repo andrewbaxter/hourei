@@ -39,9 +39,11 @@ structure «第三十五条の十三の命令» where
   /-- 当該指定受託機関がその命令に違反したか。 -/
   «命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_13/1", term "命令の日" paraphrase "命ずる" en "date of the order"] «割賦販売法».«第三十五条の十三の命令».«改善命令の日»
+attribute [provision "35_13/1", term "命令に違反した" paraphrase "命ずることができる" en "the order has been violated"] «割賦販売法».«第三十五条の十三の命令».«命令に違反した»
 
 /-- 第三十五条の十三: 財産の状況又はその事業の運営を改善するため必要な措置（判断を要する事項）。 -/
-@[provision "35_13/1", term "財産の状況又はその事業の運営を改善するため必要な措置（指定受託機関）"
+@[provision "35_13/1", term "財産の状況又はその事業の運営を改善するため必要な措置" context "指定受託機関"
     en "measures necessary to improve the financial condition or operation of business (designated trust institution)"
     status "open"]
 def «改善するため必要な措置» (o : «第三十五条の十三の命令») : Prop :=
@@ -64,7 +66,7 @@ instance (x : «受託機関の事実») :
 /-- 第三十五条の十三: 経済産業大臣は、指定受託機関が第三十五条の五第二号から第四号までの規定に
 該当することとなつたと認めるときは、当該指定受託機関に対し、財産の状況又はその事業の運営を改善
 するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "35_13/1", term "改善命令（指定受託機関）" en "business improvement order (designated trust institution)"]
+@[provision "35_13/1", term "改善命令" context "指定受託機関" paraphrase "財産の状況又はその事業の運営を改善するため必要な措置をとるべきことを命ずる" en "business improvement order (designated trust institution)"]
 def «第三十五条の十三の命令をすることができる» (x : «受託機関の事実») (o : «第三十五条の十三の命令») :
     Prop :=
   «第三十五条の五第二号から第四号までに該当する指定受託機関» x ∧ «改善するため必要な措置» o

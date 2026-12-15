@@ -77,7 +77,7 @@ inductive «第三十四条の六十四の七_変更した登録事項» where
 /-! ## 第一項第一号 -/
 
 /-- 第一号: 増改築その他のやむを得ない理由（判断を要する。）。 -/
-@[provision "34_64_7/1/1", term "増改築その他のやむを得ない理由（電子決済等代行業者の営業所又は事務所）"
+@[provision "34_64_7/1/1", term "増改築その他のやむを得ない理由" context "電子決済等代行業者の営業所又は事務所"
     en "extension, renovation or other unavoidable reason (office of an electronic payment intermediary)"
     status "open"]
 def «第三十四条の六十四の七のやむを得ない理由» (s : «第三十四条の六十四の七_所在地の変更の事情») : Prop :=
@@ -88,7 +88,7 @@ instance (s : «第三十四条の六十四の七_所在地の変更の事情»)
   unfold «第三十四条の六十四の七のやむを得ない理由»; infer_instance
 
 /-- 第一号括弧書: 変更前の所在地に復することが明らかな場合（判断を要する。）。 -/
-@[provision "34_64_7/1/1", term "変更前の所在地に復することが明らかな場合（電子決済等代行業者）"
+@[provision "34_64_7/1/1", term "変更前の所在地に復することが明らかな場合" context "電子決済等代行業者"
     en "evidently returning to the previous address (electronic payment intermediary)" status "open"]
 def «第三十四条の六十四の七の復することが明らか» (s : «第三十四条の六十四の七_所在地の変更の事情») : Prop :=
   s.«第三十四条の六十四の七_変更前の所在地に復することが明らかである» = true
@@ -213,7 +213,7 @@ instance (k : «第三十四条の六十四の七_届出者の資格») :
 /-- 第二項: 電子決済等代行業者（法第二条第二十二項の電子決済等代行業者のほか、法第五十二条の六十の八第二項の
 規定により電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する
 法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者を含む。以下同じ。）。 -/
-@[provision "34_64_7/2", term "電子決済等代行業者（第三十四条の六十四の七第二項）"
+@[provision "34_64_7/2", term "電子決済等代行業者" context "第三十四条の六十四の七第二項"
     en "electronic payment intermediary service provider (Article 34-64-7(2))"]
 def «第三十四条の六十四の七第二項_電子決済等代行業者» (p : «者») (k : «第三十四条の六十四の七_届出者の資格») :
     Prop :=
@@ -240,6 +240,9 @@ structure «第三十四条の六十四の七第二項の届出» where
   /-- 届出書及び添付書類を提出した先（提出していなければ none）。 -/
   «第三十四条の六十四の七第二項_届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_64_7/2", term "届出者の資格" paraphrase "電子決済等代行業者とみなされる" en "status of the notifier as a person deemed an electronic payment intermediary service provider"] «銀行法施行規則».«第三十四条の六十四の七第二項の届出».«第三十四条の六十四の七第二項_届出者の資格»
+attribute [provision "34_64_7/1/3", term "変更をした登録事項" paraphrase "に掲げる事項を変更した場合" en "registered matter that was changed"] «銀行法施行規則».«第三十四条の六十四の七第二項の届出».«第三十四条の六十四の七第二項_変更した登録事項»
+attribute [provision "34_64_7/2", term "金融庁長官等" en "authority to which the notification and attached documents were submitted"] «銀行法施行規則».«第三十四条の六十四の七第二項の届出».«第三十四条の六十四の七第二項_届出書を提出した先»
 
 /-- 第二項: 届出をする者が電子決済等代行業者（みなされる者を含む。）である。 -/
 @[provision "34_64_7/2"]
@@ -267,8 +270,7 @@ instance (x : «第三十四条の六十四の七第二項の届出») :
 /-- 第二項: 法第五十二条の六十一の六第一項の規定により届出を行う電子決済等代行業者は、別表第四上欄に掲げる区分に
 より、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない。
 期限は同項の届出義務（変更の日から三十日以内。末日が行政機関の休日に当たるときは翌開庁日まで）による。 -/
-@[provision "34_64_7/2", term "変更の届出書の提出（電子決済等代行業者）"
-    en "submission of the notification of changes (electronic payment intermediary)"]
+@[provision "34_64_7/2", term "法第五十二条の六十一の六第一項の規定による届出書の提出" paraphrase "法第五十二条の六十一の六第一項の規定により届出を行う" en "submission of the notification under Article 52-61-6, paragraph (1) of the Act"]
 def «第三十四条の六十四の七第二項の提出義務» (x : «第三十四条の六十四の七第二項の届出») : Option Deadline :=
   if «第三十四条の六十四の七第二項_届出をする電子決済等代行業者である» x ∧
       «第三十四条の六十四の七第二項_法第五十二条の六十一の六第一項の届出を行う場合» x then
@@ -313,6 +315,12 @@ structure «第三十四条の六十四の七第三項の届出» where
   /-- 届出書を提出した先（提出していなければ none）。 -/
   «第三十四条の六十四の七第三項_届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_64_7/2", term "届出者の資格" paraphrase "電子決済等代行業者とみなされる" en "status of the notifier as a person deemed an electronic payment intermediary service provider"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_届出者の資格»
+attribute [provision "34_64_7/3", term "届出書に当該変更の内容を記載した" paraphrase "当該変更の内容及び変更年月日を記載した届出書" en "has stated the content of the change in the notification"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_届出書に変更の内容を記載した»
+attribute [provision "34_64_7/3", term "届出書に変更年月日を記載した" paraphrase "当該変更の内容及び変更年月日を記載した届出書" en "has stated the date of the change in the notification"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_届出書に変更年月日を記載した»
+attribute [provision "34_64_7/3", term "届出書に理由書を添付した" paraphrase "届出書に理由書及び" en "has attached a statement of reasons to the notification"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_理由書を添付した»
+attribute [provision "34_64_7/3", term "第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面を添付した" paraphrase "第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面" en "has attached a document stating the type of other business it conducts"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_他に営む業務の種類を記載した書面を添付した»
+attribute [provision "34_64_7/3", term "金融庁長官等" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十四の七第三項の届出».«第三十四条の六十四の七第三項_届出書を提出した先»
 
 /-- 第三項: 届出をする者が電子決済等代行業者（前項括弧書のみなされる者を含む。）である。 -/
 @[provision "34_64_7/3"]
@@ -353,8 +361,7 @@ instance (x : «第三十四条の六十四の七第三項の届出») :
 
 /-- 第三項: 電子決済等代行業者は、法第五十二条の六十一の六第三項の規定による変更の届出をしようとするときは、
 届出書に理由書等を添付して金融庁長官等に提出しなければならない。期限は同項の「遅滞なく」による。 -/
-@[provision "34_64_7/3", term "業務の内容又は方法の変更の届出書の提出（電子決済等代行業者）"
-    en "submission of the notification of a change in business content or method (electronic payment intermediary)"]
+@[provision "34_64_7/3", term "法第五十二条の六十一の六第三項の規定による変更の届出" en "notification of a change under Article 52-61-6, paragraph (3) of the Act"]
 def «第三十四条の六十四の七第三項の提出義務» (x : «第三十四条の六十四の七第三項の届出») : Option Deadline :=
   if «第三十四条の六十四の七第三項_電子決済等代行業者である» x ∧
       x.«第三十四条の六十四の七第三項_法の変更の事実».«業務の内容又は方法に変更があった» = true then

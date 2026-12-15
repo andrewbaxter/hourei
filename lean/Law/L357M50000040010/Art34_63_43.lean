@@ -105,8 +105,7 @@ def «第三十四条の六十三の四十三第二項_更新申出の場合の�
 /-- 第一項・第二項: 準用金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第七項に規定する
 内閣府令で定める期間（個人の申出者）。申出が更新申出によるもの（前回の期限日がある）であれば第二項の読替えに
 より、そうでなければ承諾日 a から起算して第一項による。 -/
-@[provision "34_63_43/1", term "更新申出をするために必要な期間（電子決済等取扱業者に申出をした個人）"
-    en "period required before a renewal request (individual, electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_特定投資家として取り扱う申出».«第三十四条の三第七項の内閣府令で定める期間»]
+@[provision "34_63_43/1", term "内閣府令で定める期間" context "第三十四条の六十三の四十三" en "period required before a renewal request (individual, electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_特定投資家として取り扱う申出».«第三十四条の三第七項の内閣府令で定める期間»]
 def «第三十四条の六十三の四十三_内閣府令で定める期間»
     (r : «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
   if r.«更新申出に係る前回の期限日».isSome then

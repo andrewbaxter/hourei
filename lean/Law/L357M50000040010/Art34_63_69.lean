@@ -67,6 +67,9 @@ structure «第三十四条の六十三の六十九の届出書» where
   /-- 第一項: 届出書を提出した先（提出していなければ none）。 -/
   «第三十四条の六十三の六十九_届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_63_69/1/6", term "事業譲渡、合併又は会社分割その他の事由により電子決済等取扱業の全部又は一部を廃止した" en "has discontinued all or part of its electronic payment handling service due to a business transfer, merger, company split or other cause"] «銀行法施行規則».«第三十四条の六十三の六十九の届出書».«第三十四条の六十三の六十九_事業譲渡合併又は会社分割その他の事由により廃止した»
+attribute [provision "34_63_69/1", term "届出書に記載した事項" paraphrase "次に掲げる事項を記載した届出書" en "matters stated in the notification"] «銀行法施行規則».«第三十四条の六十三の六十九の届出書».«第三十四条の六十三の六十九_届出書に記載した事項»
+attribute [provision "34_63_69/1", term "届出書を提出した先" context "第一項" paraphrase "届出書を金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十三の六十九の届出書».«第三十四条の六十三の六十九_届出書を提出した先»
 
 /-- 届出書に事項 k を記載した。 -/
 @[provision "34_63_69/1"]
@@ -162,8 +165,7 @@ instance (x : «第三十四条の六十三の六十九の届出書») :
 
 /-- 第一項: 法第五十二条の六十の三十六第一項の規定による届出をしようとする者は、次に掲げる事項を記載した届出書を
 金融庁長官等に提出しなければならない。期限は同項の「遅滞なく」による。 -/
-@[provision "34_63_69/1", term "電子決済等取扱業の廃止等の届出書の提出"
-    en "submission of the notification of discontinuance, etc. of electronic payment handling services"]
+@[provision "34_63_69/1", term "次に掲げる事項を記載した届出書を金融庁長官等に提出しなければならない" en "submission of the notification of discontinuance, etc. of electronic payment handling services"]
 def «第三十四条の六十三の六十九第一項の届出書提出義務» (x : «第三十四条の六十三の六十九の届出書») :
     Option Deadline :=
   if «第三十四条の六十三の六十九第一項_届出をしようとする者» x then some .withoutDelay else none
@@ -218,6 +220,12 @@ structure «第三十四条の六十三の六十九_公告等の事実» where
   承継に係る場合に限つて問う。）。 -/
   «第三十四条の六十三の六十九_承継に係る契約の内容及び承継方法を記載した書面を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_69/2", term "電子公告によらない公告の方法" paraphrase "官報、時事に関する事項を掲載する日刊新聞紙又は会社法第二条第三十四号に規定する電子公告" en "method of public notice other than electronic public notice"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_電子公告以外の公告方法»
+attribute [provision "34_63_69/2", term "ウェブサイトに掲載する方法により公衆の閲覧に供している" paraphrase "掲示の内容を当該電子決済等取扱業者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "makes the content of the notice available for public inspection by posting it on its website"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している»
+attribute [provision "34_63_69/3", term "債務の履行の完了及び電子決済等取扱業の顧客の財産の返還又は顧客への移転の方法を示した" paraphrase "同条第五項の規定による債務の履行の完了及び電子決済等取扱業の顧客の財産の返還又は顧客への移転の方法を示す" en "has shown the completion of performance of obligations and the method of returning customers' property or transferring it to them"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_公告及び掲示に債務の履行の完了及び顧客の財産の返還又は移転の方法を示した»
+attribute [provision "34_63_69/4", term "届出書を提出した先" context "第四項" paraphrase "届出書を金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_公告の届出書を提出した先»
+attribute [provision "34_63_69/4", term "当該公告をしたことを証する書面を添付した" en "has attached a document proving that the public notice was given"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_公告をしたことを証する書面を添付した»
+attribute [provision "34_63_69/5", term "承継に係る契約の内容及び承継方法を記載した書面を添付した" paraphrase "当該業務の承継に係る契約の内容及び当該業務の承継方法を記載した書面" en "has attached a document stating the content of the succession contract and the method of succession"] «銀行法施行規則».«第三十四条の六十三の六十九_公告等の事実».«第三十四条の六十三の六十九_承継に係る契約の内容及び承継方法を記載した書面を添付した»
 
 /-! ## 第二項 -/
 
@@ -248,8 +256,7 @@ instance (g : «第三十四条の六十三の六十九_公告等の事実») :
 /-- 第二項後段: 官報又は時事に関する事項を掲載する日刊新聞紙により行う電子決済等取扱業者は、法第五十二条の六十の
 三十六第三項の規定による掲示の内容を当該電子決済等取扱業者のウェブサイトに掲載する方法により公衆の閲覧に供する
 ものとする（期限の定めのない継続的な義務）。 -/
-@[provision "34_63_69/2", term "掲示の内容のウェブサイトへの掲載"
-    en "posting the content of the notice on the provider's website"]
+@[provision "34_63_69/2", term "ウェブサイトに掲載する方法により公衆の閲覧に供する" en "posting the content of the notice on the provider's website"]
 def «第三十四条の六十三の六十九第二項_ウェブサイトへの掲載義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (g : «第三十四条の六十三の六十九_公告等の事実») : Option Deadline :=
   if «届出等をする者が電子決済等取扱業者である» x ∧
@@ -301,8 +308,7 @@ instance (g : «第三十四条の六十三の六十九_公告等の事実») :
 
 /-- 第四項: 電子決済等取扱業者は、法第五十二条の六十の三十六第三項の規定による公告をしたときは、直ちに、当該公告を
 したことを証する書面を添付した届出書を金融庁長官等に提出しなければならない。 -/
-@[provision "34_63_69/4", term "公告をしたことを証する書面を添付した届出書の提出"
-    en "submission of a notification attaching proof of the public notice"]
+@[provision "34_63_69/4", term "当該公告をしたことを証する書面を添付した届出書を金融庁長官等に提出しなければならない" en "submission of a notification attaching proof of the public notice"]
 def «第三十四条の六十三の六十九第四項の届出書提出義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (g : «第三十四条の六十三の六十九_公告等の事実») : Option Deadline :=
   if «届出等をする者が電子決済等取扱業者である» x ∧
@@ -324,8 +330,7 @@ instance (x : «取扱業者の廃止の届出等に関する事実») (g : «�
   unfold «第三十四条の六十三の六十九第五項_承継に係る書面を添付している»; infer_instance
 
 /-- 第五項: 前項の届出書に承継に係る書面を添付する義務（前項の届出書の提出とともに、直ちに）。 -/
-@[provision "34_63_69/5", term "業務の承継に係る書面の添付"
-    en "attachment of documents on the succession of business"]
+@[provision "34_63_69/5", term "当該業務の承継に係る契約の内容及び当該業務の承継方法を記載した書面を添付しなければならない" en "attachment of documents on the succession of business"]
 def «第三十四条の六十三の六十九第五項の添付義務» (x : «取扱業者の廃止の届出等に関する事実»)
     (g : «第三十四条の六十三の六十九_公告等の事実») : Option Deadline :=
   if «第五項_業務の承継に係る公告» g.«第三十四条の六十三の六十九_法の廃止等の予定» then

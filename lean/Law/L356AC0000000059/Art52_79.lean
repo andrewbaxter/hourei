@@ -51,6 +51,10 @@ structure «第五十二条の七十九の届出事由» where
   /-- 内閣府令で定めるところにより（その定める期限・方法に従つて）届け出たか（委任事項）。 -/
   «第五十二条の七十九_内閣府令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_79/1", term "該当する号" paraphrase "次の各号のいずれかに該当する" en "item that applies"] «銀行法».«第五十二条の七十九の届出事由».«第五十二条の七十九_事由の別»
+attribute [provision "52_79/1", term "各号のいずれかに該当することとなつた日" paraphrase "次の各号のいずれかに該当するとき" en "date on which the event occurred"] «銀行法».«第五十二条の七十九の届出事由».«第五十二条の七十九_事由の日»
+attribute [provision "52_79/1", term "内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第五十二条の七十九の届出事由».«第五十二条の七十九_届出の日»
+attribute [provision "52_79/1", term "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "has notified the Prime Minister as specified by Cabinet Office Order"] «銀行法».«第五十二条の七十九の届出事由».«第五十二条の七十九_内閣府令で定めるところにより届け出た»
 
 /-! ## 第一号 -/
 
@@ -82,8 +86,7 @@ instance (x : «第五十二条の七十九の届出事由») : Decidable («第
 
 /-- 第二号: その他内閣府令で定めるとき（委任事項。銀行法施行規則第三十四条の七十七第二項は未符号化であり
 入力とする。）。 -/
-@[provision "52_79/1/2", term "第五十二条の七十九第二号の内閣府令で定めるとき"
-    en "other cases specified by Cabinet Office Order under Article 52-79(ii)" status "delegated"]
+@[provision "52_79/1/2", term "その他内閣府令で定めるとき" context "第五十二条の七十九第二号" en "other cases specified by Cabinet Office Order under Article 52-79(ii)" status "delegated"]
 def «第五十二条の七十九第二号該当» (x : «第五十二条の七十九の届出事由») : Prop :=
   match x.«第五十二条の七十九_事由の別» with
   | .«その他» g => g = true
@@ -105,8 +108,7 @@ instance (x : «第五十二条の七十九の届出事由») :
 
 /-- 第一項: 指定紛争解決機関は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を
 内閣総理大臣に届け出なければならない（法律に期限の定めがなく、内閣府令で定めるところによる。）。 -/
-@[provision "52_79/1", term "手続実施基本契約の締結等の届出"
-    en "notification of conclusion etc. of basic contracts for implementation of procedures"]
+@[provision "52_79/1", term "手続実施基本契約の締結等の届出" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "notification of conclusion etc. of basic contracts for implementation of procedures"]
 def «第五十二条の七十九の届出義務» (x : «第五十二条の七十九の届出事由») : Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の七十九_届出をすべき機関» ∧ «第五十二条の七十九各号のいずれかに該当する» x
   then some .continuing else none

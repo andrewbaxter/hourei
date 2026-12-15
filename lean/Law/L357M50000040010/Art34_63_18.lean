@@ -54,9 +54,7 @@ instance (x : «第三十四条の六十三の十八の事実») :
 /-- 第一項: 特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを
 確保するための措置（必要と認められる目的か、確保するに足りるかは判断を要する。）を講じている。主体を問わない措置の
 内容。 -/
-@[provision "34_63_18/1", term "特別の非公開情報を目的外に利用しないことを確保するための措置（電子決済等取扱業者）"
-    en "measures ensuring special non-public information is not used for other purposes (electronic payment handling service provider)"
-    status "open"]
+@[provision "34_63_18/1", term "特別の非公開情報を目的外に利用しないことを確保するための措置" context "電子決済等取扱業者" paraphrase "必要と認められる目的以外の目的のために利用しないことを確保するための措置" en "measures ensuring special non-public information is not used for other purposes" status "open"]
 def «第三十四条の六十三の十八_目的外利用をしないことを確保するための措置を講じている»
     (x : «第三十四条の六十三の十八の事実») : Prop :=
   x.«第三十四条の六十三の十八_特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» = true
@@ -67,8 +65,7 @@ instance (x : «第三十四条の六十三の十八の事実») :
 
 /-- 第一項: 電子決済等取扱業者は、特別の非公開情報を取り扱うときは、目的外に利用しないことを確保するための措置を
 講じなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "34_63_18/1", term "特別の非公開情報の取扱いに係る措置義務（電子決済等取扱業者）"
-    en "duty to take measures on handling special non-public information (electronic payment handling service provider)"]
+@[provision "34_63_18/1", term "特別の非公開情報の取扱いに係る措置義務" context "電子決済等取扱業者" paraphrase "特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱うときは" en "duty to take measures on handling special non-public information"]
 def «第三十四条の六十三の十八の措置義務» (w : «関係者») (x : «第三十四条の六十三の十八の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«第三十四条の六十三の十八_情報を取り扱う者» ∧

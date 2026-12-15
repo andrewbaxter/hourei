@@ -66,7 +66,7 @@ structure «事実» where
 /-! ## 第一項 -/
 
 /-- 第一項: 七日以上二十日以下の間で政令で定める日数（割賦販売法施行令が定める。委任事項）。 -/
-@[provision "35_2_6/1", term "七日以上二十日以下の間で政令で定める日数（登録少額包括信用購入あつせん業者の契約の解除等の制限）"
+@[provision "35_2_6/1", term "七日以上二十日以下の間で政令で定める日数" context "登録少額包括信用購入あつせん業者の契約の解除等の制限"
     en "number of days between 7 and 20 specified by Cabinet Order (registered small-amount intermediary)"
     status "delegated"]
 def «政令で定める日数» (x : «事実») : Nat := x.«第三十五条の二の六の政令で定める日数»
@@ -130,8 +130,7 @@ instance (x : «事実») : Decidable («第一項_その期間内にその義�
 /-- 第一項: 登録少額包括信用購入あつせん業者は、…催告し、その期間内にその義務が履行されないときでなければ、
 支払分又は弁済金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の
 支払を請求することができない。その要件を欠く解除又は請求をする（禁止に当たる）。 -/
-@[provision "35_2_6/1", term "登録少額包括信用購入あつせん業者の契約の解除等の制限"
-    en "restriction on cancellation for default (registered small-amount comprehensive credit purchase intermediary)"]
+@[provision "35_2_6/1", term "契約の解除等の制限" context "登録少額包括信用購入あつせん業者" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することができない" en "restriction on cancellation for default"]
 def «第一項のことができない場合に当たる» (x : «事実») : Prop :=
   «第一項_契約を解除し又は支払時期の到来していない支払分等を請求する» x ∧
   ¬ «第一項_その期間内にその義務が履行されない» x
@@ -159,8 +158,7 @@ instance (x : «事実») (t : «第三十条の二の四».«特約») : Decida
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（登録少額包括信用購入あつせん業者の、各号に掲げる包括信用購入
 あつせんに係る受領契約の特約について）。 -/
-@[provision "35_2_6/2", term "第三十五条の二の六第一項の規定に反する特約の無効"
-    en "nullity of special agreements contrary to Art. 35-2-6(1)"]
+@[provision "35_2_6/2", term "特約の無効" context "第三十五条の二の六第一項" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to Art. 35-2-6(1)"]
 def «第二項_無効» (x : «事実») (t : «第三十条の二の四».«特約») : Prop :=
   «登録少額包括信用購入あつせん業者» x.«登録» ∧ «この款の包括信用購入あつせんに係る契約» x ∧
   («第一項第一号» x ∨ «第一項第二号» x) ∧ «前項の規定に反する特約» x t

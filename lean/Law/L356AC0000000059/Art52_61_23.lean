@@ -53,6 +53,8 @@ structure «代行協会から会員への説明等の求め» where
   /-- 第三項: 拒んだことに正当な理由があるか（判断を要する事項）。 -/
   «代行協会の求めを拒んだことに正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_23/2", term "求めた事項" paraphrase "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "matter requested"] «銀行法».«代行協会から会員への説明等の求め».«代行協会が求めた事項»
+attribute [provision "52_61_23/3", term "会員が求めを拒んだ" paraphrase "これを拒んではならない" en "the member has refused the request"] «銀行法».«代行協会から会員への説明等の求め».«会員が代行協会の求めを拒んだ»
 
 /-- 第五十二条の六十一の二十三の判断に必要な、一の苦情の解決の申出とその処理に関する事実。 -/
 @[provision "52_61_23/1"]
@@ -81,6 +83,12 @@ structure «代行協会への苦情の解決の申出» where
   /-- 第四項: 協会が申出、苦情に係る事情及びその解決の結果について会員に周知させているか。 -/
   «代行協会が申出と事情と解決の結果を会員に周知させている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_23/1", term "苦情の対象となつた者が会員である" paraphrase "会員の営む電子決済等代行業に関する苦情" en "the person complained about is a member of the association"] «銀行法».«代行協会への苦情の解決の申出».«苦情の対象となつた者が当該協会の社員である»
+attribute [provision "52_61_23/1", term "会員の営む電子決済等代行業に関する" en "concerns electronic payment intermediary services conducted by a member"] «銀行法».«代行協会への苦情の解決の申出».«苦情が会員の営む電子決済等代行業に関する»
+attribute [provision "52_61_23/1", term "その相談に応じた" paraphrase "その相談に応じ" en "the association has responded to the consultation on the complaint"] «銀行法».«代行協会への苦情の解決の申出».«代行協会が苦情の相談に応じた»
+attribute [provision "52_61_23/1", term "その苦情に係る事情を調査した" paraphrase "その苦情に係る事情を調査する" en "the association has investigated the circumstances of the complaint"] «銀行法».«代行協会への苦情の解決の申出».«代行協会が苦情に係る事情を調査した»
+attribute [provision "52_61_23/1", term "当該会員に対しその苦情の内容を通知してその迅速な処理を求めた" paraphrase "当該会員に対しその苦情の内容を通知してその迅速な処理を求め" en "the association has notified the member of the content of the complaint and requested its prompt handling"] «銀行法».«代行協会への苦情の解決の申出».«代行協会が会員に苦情の内容を通知して迅速な処理を求めた»
+attribute [provision "52_61_23/4", term "申出、苦情に係る事情及びその解決の結果について会員に周知させている" paraphrase "第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させ" en "the association has informed members of the request, the circumstances of the complaint and the result of its resolution"] «銀行法».«代行協会への苦情の解決の申出».«代行協会が申出と事情と解決の結果を会員に周知させている»
 
 /-! ## 用語 -/
 
@@ -117,8 +125,7 @@ instance (x : «代行協会への苦情の解決の申出») :
 
 /-- 第一項: 認定電子決済等代行事業者協会が、電子決済等代行業の利用者から会員の営む電子決済等
 代行業に関する苦情について解決の申出を受けた。 -/
-@[provision "52_61_23/1", term "苦情の解決の申出（認定電子決済等代行事業者協会）"
-    en "request for resolution of a complaint (certified association of electronic payment intermediary service providers)"]
+@[provision "52_61_23/1", term "苦情について解決の申出" context "認定電子決済等代行事業者協会" en "request for resolution of a complaint (certified association of electronic payment intermediary service providers)"]
 def «第五十二条の六十一の二十三第一項の申出» (x : «代行協会への苦情の解決の申出») : Prop :=
   «苦情の申出を受けた者が認定電子決済等代行事業者協会» x ∧
   «苦情の対象が代行協会の会員» x ∧
@@ -135,8 +142,7 @@ instance (x : «代行協会への苦情の解決の申出») :
 代行業に関する苦情について解決の申出があつたときは、その相談に応じ、申出人に必要な助言をし、
 その苦情に係る事情を調査するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を
 求めなければならない。期限の定めがないので継続的な義務。申出がなければ none。 -/
-@[provision "52_61_23/1", term "苦情の相談・助言・調査・通知（認定電子決済等代行事業者協会）"
-    en "consultation, advice, investigation and notification on a complaint"]
+@[provision "52_61_23/1", term "苦情の相談、助言、調査及び通知" context "認定電子決済等代行事業者協会" paraphrase "その相談に応じ、申出人に必要な助言をし、その苦情に係る事情を調査するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を求めなければならない" en "consultation, advice, investigation and notification on a complaint"]
 def «第五十二条の六十一の二十三第一項の苦情対応義務» (x : «代行協会への苦情の解決の申出») :
     Option Deadline :=
   if «第五十二条の六十一の二十三第一項の申出» x then some .continuing else none
@@ -169,7 +175,7 @@ instance (x : «代行協会への苦情の解決の申出») :
 /-! ## 第二項 説明又は資料の提出の求め -/
 
 /-- 第二項: 前項の申出に係る苦情の解決について必要があると認めるとき（協会の判断）。 -/
-@[provision "52_61_23/2", term "苦情の解決について必要があると認めるとき（認定電子決済等代行事業者協会）"
+@[provision "52_61_23/2", term "苦情の解決について必要があると認めるとき" context "認定電子決済等代行事業者協会"
     en "when deemed necessary for resolving the complaint" status "open"]
 def «第五十二条の六十一の二十三第二項の必要があると認める» (r : «代行協会から会員への説明等の求め») :
     Prop :=
@@ -182,8 +188,7 @@ instance (r : «代行協会から会員への説明等の求め») :
 /-- 第二項: 認定電子決済等代行事業者協会は、前項の申出に係る苦情の解決について必要があると
 認めるときは、当該会員に対し、文書若しくは口頭による説明を求め、又は資料の提出を求めることが
 できる。この求めがその規定によるものである。 -/
-@[provision "52_61_23/2", term "説明又は資料の提出の求め（認定電子決済等代行事業者協会）"
-    en "request for explanation or submission of materials"]
+@[provision "52_61_23/2", term "説明又は資料の提出の求め" context "認定電子決済等代行事業者協会" paraphrase "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "request for explanation or submission of materials"]
 def «第五十二条の六十一の二十三第二項の求めをすることができる» (x : «代行協会への苦情の解決の申出»)
     (r : «代行協会から会員への説明等の求め») : Prop :=
   «第五十二条の六十一の二十三第一項の申出» x ∧
@@ -196,7 +201,7 @@ instance (x : «代行協会への苦情の解決の申出») (r : «代行協�
 /-! ## 第三項 会員の拒否の禁止 -/
 
 /-- 第三項: 正当な理由（判断を要する事項）。 -/
-@[provision "52_61_23/3", term "正当な理由（認定電子決済等代行事業者協会の求めの拒否）"
+@[provision "52_61_23/3", term "正当な理由" context "認定電子決済等代行事業者協会の求めの拒否"
     en "justifiable grounds for refusing the association's request" status "open"]
 def «第五十二条の六十一の二十三第三項の正当な理由» (r : «代行協会から会員への説明等の求め») : Prop :=
   r.«代行協会の求めを拒んだことに正当な理由がある»
@@ -208,8 +213,7 @@ instance (r : «代行協会から会員への説明等の求め») :
 /-- 第三項: 会員は、認定電子決済等代行事業者協会から前項の規定による求めがあつたときは、
 正当な理由がないのに、これを拒んではならない。会員が前項の規定による求めを正当な理由なく
 拒んだ（違反）。 -/
-@[provision "52_61_23/3", term "協会の求めの拒否の禁止（会員）"
-    en "prohibition on members refusing the association's request"]
+@[provision "52_61_23/3", term "求めの拒否の禁止" context "認定電子決済等代行事業者協会の会員" paraphrase "正当な理由がないのに、これを拒んではならない" en "prohibition on members refusing the association's request"]
 def «第五十二条の六十一の二十三第三項違反» (x : «代行協会への苦情の解決の申出») : Prop :=
   «苦情の対象が代行協会の会員» x ∧
   ∃ r ∈ x.«代行協会から会員への説明等の求め»,
@@ -224,8 +228,7 @@ instance (x : «代行協会への苦情の解決の申出») :
 
 /-- 第四項: 認定電子決済等代行事業者協会は、第一項の申出、苦情に係る事情及びその解決の結果に
 ついて会員に周知させなければならない。期限の定めがないので継続的な義務。申出がなければ none。 -/
-@[provision "52_61_23/4", term "申出・事情・解決の結果の会員への周知（認定電子決済等代行事業者協会）"
-    en "informing members of complaints, circumstances and resolutions"]
+@[provision "52_61_23/4", term "申出、苦情に係る事情及び解決の結果の会員への周知" context "認定電子決済等代行事業者協会" paraphrase "第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させなければならない" en "informing members of complaints, circumstances and resolutions"]
 def «第五十二条の六十一の二十三第四項の周知義務» (x : «代行協会への苦情の解決の申出») :
     Option Deadline :=
   if «第五十二条の六十一の二十三第一項の申出» x then some .continuing else none

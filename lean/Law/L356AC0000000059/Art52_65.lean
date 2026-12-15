@@ -34,6 +34,7 @@ structure «第五十二条の六十五第一項の行つた手続» where
   /-- この法律及び業務規程の定めるところにより行つたか。 -/
   «この法律及び業務規程の定めるところにより行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_65/1", term "この法律及び業務規程の定めるところにより行つた" paraphrase "この法律及び業務規程の定めるところにより、紛争解決等業務を行う" en "was carried out as provided by this Act and the operational rules"] «銀行法».«第五十二条の六十五第一項の行つた手続».«この法律及び業務規程の定めるところにより行つた»
 
 /-- 第一項の判断に必要な、一の機関とその行う手続に関する事実。 -/
 @[provision "52_65/1"]
@@ -48,7 +49,7 @@ structure «第五十二条の六十五第一項の事実» where
 
 /-- 第一項: 指定紛争解決機関は、この法律及び業務規程の定めるところにより、紛争解決等業務を
 行うものとする。期限の定めがないので継続的な義務とする。 -/
-@[provision "52_65/1", term "紛争解決等業務を行う義務" en "duty to carry out dispute resolution services"]
+@[provision "52_65/1", term "紛争解決等業務を行う義務" paraphrase "紛争解決等業務を行うものとする" en "duty to carry out dispute resolution services"]
 def «第五十二条の六十五第一項の紛争解決等業務を行う義務» (x : «第五十二条の六十五第一項の事実») :
     Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の六十五第一項の機関» then some .continuing else none
@@ -100,6 +101,7 @@ structure «第五十二条の六十五第二項の報酬を定める契約» wh
   /-- 当該契約が、紛争解決等業務を行うことに関し受ける負担金又は料金その他の報酬を定めているか。 -/
   «紛争解決等業務を行うことに関する報酬を定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_65/2", term "紛争解決等業務を行うことに関する報酬を定めている" paraphrase "契約で定めるところにより、紛争解決等業務を行うことに関し、負担金又は料金その他の報酬を受ける" en "provides for remuneration to be received in connection with carrying out dispute resolution services"] «銀行法».«第五十二条の六十五第二項の報酬を定める契約».«紛争解決等業務を行うことに関する報酬を定めている»
 
 /-- 第二項: 報酬を受ける者の別（指定紛争解決機関（紛争解決委員を含む。））。 -/
 @[provision "52_65/2"]
@@ -130,6 +132,10 @@ structure «第五十二条の六十五第二項の報酬の受領» where
   /-- 報酬の根拠となる契約（支払者との手続実施基本契約その他の契約）。なければ空。 -/
   «報酬の根拠となる契約» : List «第五十二条の六十五第二項の報酬を定める契約»
   deriving Repr, DecidableEq
+attribute [provision "52_65/2", term "報酬を受ける者" paraphrase "報酬を受けることができる" en "recipient of the remuneration"] «銀行法».«第五十二条の六十五第二項の報酬の受領».«第五十二条の六十五第二項の受領者»
+attribute [provision "52_65/2", term "報酬を支払う者" paraphrase "手続実施基本契約その他の契約" en "person paying the remuneration"] «銀行法».«第五十二条の六十五第二項の報酬の受領».«報酬を支払う者の番号»
+attribute [provision "52_65/2", term "報酬を支払う者の立場" paraphrase "当事者以外の者" en "standing of the person paying the remuneration"] «銀行法».«第五十二条の六十五第二項の報酬の受領».«報酬を支払う者の立場»
+attribute [provision "52_65/2", term "紛争解決等業務を行うことに関し受ける" paraphrase "紛争解決等業務を行うことに関し、負担金又は料金その他の報酬を受ける" en "is received in connection with carrying out dispute resolution services"] «銀行法».«第五十二条の六十五第二項の報酬の受領».«紛争解決等業務を行うことに関し受ける»
 
 /-- 第二項: 「当事者」とは、当事者である加入銀行業関係業者若しくはその顧客をいう（以下この章に
 おいて単に「当事者」という。）。支払者が当該機関の当事者である。 -/

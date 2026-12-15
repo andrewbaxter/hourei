@@ -39,6 +39,7 @@ structure «第三十条の二の受け入れる金銭» where
   定めるもの」に該当するか（同条の委任事項。預金又は定期積金等であるかは受け入れる金銭で判断する。）。 -/
   «法第十三条の四に規定する特定預金等に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2/1", term "特定預金等に該当する" paraphrase "特定預金等の受入れを除く" en "falls under specified deposits, etc."] «銀行法施行規則».«第三十条の二の受け入れる金銭».«法第十三条の四に規定する特定預金等に該当する»
 
 /-- 第三十条の二: 外国銀行支店による預金等の受入れ一件と、預金者等に対する明示に関する事実。 -/
 @[provision "30_2/1"]
@@ -57,11 +58,13 @@ structure «第三十条の二の預金等の受入れ» where
   /-- 第三号: その他預金等の預入れに関し参考となると認められる事項を明示したか（判断を要する。）。 -/
   «第三十条の二第三号の参考となると認められる事項を明示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2/1/1", term "預金保険法第五十三条に規定する保険金の支払の対象ではないことを明示した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象ではないこと" en "has made clear that the deposits are not covered by insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第三十条の二の預金等の受入れ».«第三十条の二第一号の保険金の支払の対象ではないことを明示した»
+attribute [provision "30_2/1/2", term "当該払出しが迅速に行われないことがあることを明示した" paraphrase "当該払出しが迅速に行われないことがあること" en "has made clear that withdrawals may not be made promptly if the foreign bank fails"] «銀行法施行規則».«第三十条の二の預金等の受入れ».«第三十条の二第二号の払出しが迅速に行われないことがあることを明示した»
 
 /-! ## 預金等・特定預金等 -/
 
 /-- 法第十二条の二第一項: 「預金等」とは、預金又は定期積金等をいう。 -/
-@[provision "30_2/1", term "預金等（法第十二条の二第一項）" en "deposits, etc. (Art. 12-2(1) of the Act)"]
+@[provision "30_2/1", term "預金等" context "法第十二条の二第一項" en "deposits, etc. (Art. 12-2(1) of the Act)"]
 def «第三十条の二の預金等» (r : «受け入れる金銭») : Prop := «預金» r ∨ «定期積金等» r
 
 instance (r : «受け入れる金銭») : Decidable («第三十条の二の預金等» r) := by
@@ -99,8 +102,7 @@ instance (x : «第三十条の二の預金等の受入れ») : Decidable («第
 
 /-- 第三十条の二: 外国銀行支店は、預金等の受入れ（特定預金等の受入れを除く。）に関し、預金者等の保護に
 資するため、預金者等に対し、次に掲げる事項を明示しなければならない（時期の定めはない。）。 -/
-@[provision "30_2/1", term "外国銀行支店の預金者等に対する明示"
-    en "disclosure by a branch of a foreign bank to depositors, etc."]
+@[provision "30_2/1", term "外国銀行支店の預金者等に対する明示" paraphrase "預金者等に対し、次に掲げる事項を明示しなければならない" en "disclosure by a branch of a foreign bank to depositors, etc."]
 def «第三十条の二の明示義務» (x : «第三十条の二の預金等の受入れ») : Option Deadline :=
   if «第三十条の二の明示を要する預金等の受入れ» x then some .continuing else none
 

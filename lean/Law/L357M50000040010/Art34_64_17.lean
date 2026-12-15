@@ -20,6 +20,8 @@ import Law.L356AC0000000059.Art52_61_10
   `«銀行法».«第五十二条の六十一の十第三項_代行業者の公表が内閣府令で定めるところによる»` に答える（defines）。
 -/
 
+-- lint: allow party 34_64_17/1 「電子決済等代行業者の利用者が常に容易に閲覧することができる状態」は閲覧に供する方法の要件で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない（法第五十二条の六十一の二十三の «申出人が電子決済等代行業の利用者» は協会への苦情の申出人についての入力である。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -53,7 +55,7 @@ structure «第三十四条の六十四の十七_契約の公表の事実» wher
 /-! ## 第三十四条の六十四の十七 -/
 
 /-- インターネットの利用その他の適切な方法により（適切な方法であるかは判断を要する。）。 -/
-@[provision "34_64_17/1", term "インターネットの利用その他の適切な方法（契約の公表）"
+@[provision "34_64_17/1", term "インターネットの利用その他の適切な方法" context "契約の公表"
     en "use of the internet or other appropriate method (publication of the contract)" status "open"]
 def «第三十四条の六十四の十七_インターネットの利用その他の適切な方法による»
     (m : «第三十四条の六十四の十七_公表方法の事実») : Prop :=
@@ -64,7 +66,7 @@ instance (m : «第三十四条の六十四の十七_公表方法の事実») :
   unfold «第三十四条の六十四の十七_インターネットの利用その他の適切な方法による»; infer_instance
 
 /-- 電子決済等代行業者の利用者が常に容易に閲覧することができるよう（判断を要する。）。 -/
-@[provision "34_64_17/1", term "利用者が常に容易に閲覧することができる（契約の公表）"
+@[provision "34_64_17/1", term "利用者が常に容易に閲覧することができる" context "契約の公表"
     en "always easily viewable by users (publication of the contract)" status "open"]
 def «第三十四条の六十四の十七_利用者が常に容易に閲覧することができるよう»
     (m : «第三十四条の六十四の十七_公表方法の事実») : Prop :=
@@ -77,8 +79,7 @@ instance (m : «第三十四条の六十四の十七_公表方法の事実») :
 /-- 公表の内容（主体の資格を問わない。）: 法第五十二条の六十一の十第二項各号に掲げる事項（契約に定めたもの）を、
 インターネットの利用その他の適切な方法により、電子決済等代行業者の利用者が常に容易に閲覧することができるよう
 公表している。 -/
-@[provision "34_64_17/1", term "契約の内容の公表の方法"
-    en "manner of publication of the contract on electronic payment intermediary services"]
+@[provision "34_64_17/1", term "インターネットの利用その他の適切な方法" en "publication by use of the Internet or other appropriate method"]
 def «第三十四条の六十四の十七_公表の方法による公表» (c : «第五十二条の六十一の十の事実»)
     (m : «第三十四条の六十四の十七_公表方法の事実») : Prop :=
   «第五十二条の六十一の十第二項各号の事項を定めている» c ∧
@@ -92,8 +93,7 @@ instance (c : «第五十二条の六十一の十の事実») (m : «第三十�
 /-- 銀行は、（法第五十二条の六十一の十第一項の契約を締結したときは）同条第二項各号に掲げる事項を、インターネットの
 利用その他の適切な方法により、電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表しなければならない
 （公表の状態を保つ継続的な義務）。 -/
-@[provision "34_64_17/1", term "銀行による契約の公表方法の義務"
-    en "duty of the bank as to the manner of publishing the contract"]
+@[provision "34_64_17/1", term "銀行による契約の公表の義務" paraphrase "銀行及び電子決済等代行業者は" en "duty of the bank to publish the contract matters"]
 def «第三十四条の六十四の十七_銀行の公表義務» (x : «第三十四条の六十四の十七_契約の公表の事実») :
     Option Deadline :=
   if «銀行» x.«第三十四条の六十四の十七_契約の事実».«当該各号の銀行» ∧
@@ -125,8 +125,7 @@ instance (x : «第三十四条の六十四の十七_契約の公表の事実»)
 /-- 電子決済等代行業者は、（法第五十二条の六十一の十第一項の契約を締結したときは）同条第二項各号に掲げる事項を、
 インターネットの利用その他の適切な方法により、電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表
 しなければならない（公表の状態を保つ継続的な義務）。 -/
-@[provision "34_64_17/1", term "電子決済等代行業者による契約の公表方法の義務"
-    en "duty of the electronic payment intermediary as to the manner of publishing the contract"]
+@[provision "34_64_17/1", term "電子決済等代行業者による契約の公表の義務" paraphrase "銀行及び電子決済等代行業者は" en "duty of the electronic payment intermediary to publish the contract matters"]
 def «第三十四条の六十四の十七_代行業者の公表義務» (x : «第三十四条の六十四の十七_契約の公表の事実») :
     Option Deadline :=
   if «電子決済等代行業者»

@@ -126,6 +126,10 @@ structure «第十四条の十一の十四の申出者の資産» where
   掲げるものであるか。 -/
   «第十四条の十一の十四_電子決済手段等取引業者府令第四十三条各号に掲げるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_14/1/2/2", term "権利に係る取引の区分" paraphrase "デリバティブ取引" en "classification of the transaction to which the right relates"] «銀行法施行規則».«第十四条の十一の十四の申出者の資産».«第十四条の十一の十四_権利に係る取引の区分»
+attribute [provision "14_11_14/1/2/3", term "特定預金等又は特定貯金等の区分" paraphrase "農業協同組合法第十一条の五に規定する特定貯金等" en "classification of the specified deposit or specified savings under other laws"] «銀行法施行規則».«第十四条の十一の十四の申出者の資産».«第十四条の十一の十四_他の法律の特定預金等の区分»
+attribute [provision "14_11_14/1/2/4", term "給付金に係る権利の契約の区分" paraphrase "保険金、共済金、返戻金その他の給付金に係る権利" en "classification of the contract under which the right to benefits arises"] «銀行法施行規則».«第十四条の十一の十四の申出者の資産».«第十四条の十一の十四_給付金に係る権利の契約の区分»
+attribute [provision "14_11_14/1/2/7", term "権利に係る商品取引の区分" paraphrase "商品市場における取引" en "classification of the commodity transaction to which the right relates"] «銀行法施行規則».«第十四条の十一の十四の申出者の資産».«第十四条の十一の十四_権利に係る商品取引の区分»
 
 /-- 第三号: 申出者が当該銀行（申出を受けた銀行）との間で締結した契約の一つ。 -/
 @[provision "14_11_14/1/3"]
@@ -135,6 +139,7 @@ structure «第十四条の十一の十四_当該銀行との間で締結した�
   /-- 契約を締結した日。 -/
   «第十四条の十一の十四_契約を締結した日» : Date
   deriving Repr, DecidableEq
+attribute [provision "14_11_14/1/3", term "特定預金等契約を締結した日" en "date on which the specified deposit contract was concluded"] «銀行法施行規則».«第十四条の十一の十四_当該銀行との間で締結した契約».«第十四条の十一の十四_契約を締結した日»
 
 /-- 第一号〜第三号: 特定投資家として取り扱うよう申し出る個人（申出者）に関する事実。 -/
 @[provision "14_11_14/1"]
@@ -157,24 +162,20 @@ structure «第十四条の十一の十四の申出に関する事実» where
 
 /-- 第一号・第二号: 取引の状況その他の事情から合理的に判断して、承諾日における資産 a の額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "14_11_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる資産の額（第十四条の十一の十四）"
-    en "amount of assets reasonably expected in light of the state of transactions and other circumstances (Article 14-11-14)"
-    status "open"]
+@[provision "14_11_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる資産の額" context "第十四条の十一の十四" paraphrase "承諾日における申出者の資産" en "amount of assets reasonably expected in light of the state of transactions and other circumstances" status "open"]
 def «第十四条の十一の十四の合理的に判断して見込まれる資産の額» (a : «第十四条の十一の十四の申出者の資産») :
     Nat :=
   a.«第十四条の十一の十四_承諾日における資産の見込額»
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の負債の合計額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "14_11_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額（第十四条の十一の十四）"
-    en "total liabilities reasonably expected in light of the state of transactions and other circumstances (Article 14-11-14)"
-    status "open"]
+@[provision "14_11_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額" context "第十四条の十一の十四" paraphrase "負債の合計額" en "total liabilities reasonably expected in light of the state of transactions and other circumstances" status "open"]
 def «第十四条の十一の十四の合理的に判断して見込まれる負債の合計額»
     (x : «第十四条の十一の十四の申出に関する事実») : Nat :=
   x.«第十四条の十一の十四_承諾日における負債の合計額の見込額»
 
 /-- 第一号・第二号: 三億円。 -/
-@[provision "14_11_14/1/1", term "三億円（第十四条の十一の十四）" en "300 million yen (Article 14-11-14)"]
+@[provision "14_11_14/1/1", term "三億円" context "第十四条の十一の十四" en "300 million yen (Article 14-11-14)"]
 def «第十四条の十一の十四の三億円» : Nat := 300000000
 
 /-! ## 第一号 -/
@@ -263,7 +264,7 @@ instance (a : «第十四条の十一の十四の申出者の資産») :
   unfold «第十四条の十一の十四第二号ロのデリバティブ取引に係る権利»; infer_instance
 
 /-- 第二号ハ: 法第十三条の四に規定する特定預金等（以下「特定預金等」という。）。 -/
-@[provision "14_11_14/1/2/3", term "特定預金等（第十四条の十一の十四）"
+@[provision "14_11_14/1/2/3", term "特定預金等" context "第十四条の十一の十四"
     en "specified deposits, etc. (Article 14-11-14)"]
 def «第十四条の十一の十四_特定預金等» (a : «第十四条の十一の十四の申出者の資産») : Prop :=
   ∃ x, a.«第十四条の十一の十四_銀行に受け入れられた預金又は定期積金等» = some x ∧ «第十三条の四の特定預金等» x
@@ -385,7 +386,7 @@ instance (x : «第十四条の十一の十四の申出に関する事実») :
 /-! ## 第三号 -/
 
 /-- 第三号: 一年。 -/
-@[provision "14_11_14/1/3", term "一年を経過している（第十四条の十一の十四）"
+@[provision "14_11_14/1/3", term "一年を経過している" context "第十四条の十一の十四"
     en "one year has elapsed (Article 14-11-14)"]
 def «第十四条の十一の十四第三号の期間» : Period := .years 1
 
@@ -409,8 +410,7 @@ instance (x : «第十四条の十一の十四の申出に関する事実») :
 /-- 柱書: 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める
 要件（その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる
 要件の全てに該当することとする。 -/
-@[provision "14_11_14/1", term "特定投資家に相当する者として内閣府令で定める要件（特定預金等契約）"
-    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (specified deposit contracts)", defines «銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»]
+@[provision "14_11_14/1", term "特定投資家に相当する者として内閣府令で定める要件" context "特定預金等契約" paraphrase "第三十四条の四第一項第二号に規定する内閣府令で定める要件" en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (specified deposit contracts)", defines «銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»]
 def «第十四条の十一の十四の特定投資家に相当する者の要件» (x : «第十四条の十一の十四の申出に関する事実») :
     Prop :=
   «第十四条の十一の十四第一号の要件» x ∧ «第十四条の十一の十四第二号の要件» x ∧

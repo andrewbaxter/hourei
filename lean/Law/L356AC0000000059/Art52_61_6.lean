@@ -44,6 +44,9 @@ structure «変更の事実» where
   /-- 第一項: 国民の祝日に関する法律に規定する休日の一覧（届出期限の行政機関の休日による繰延べに用いる。）。 -/
   «第五十二条の六十一の六_国民の祝日に関する法律の休日の一覧» : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»
   deriving Repr, DecidableEq
+attribute [provision "52_61_6/1", term "変更があつた日" paraphrase "第五十二条の六十一の三第一項各号に掲げる事項について変更があつた" en "date of the change in the registered matters"] «銀行法».«変更の事実».«登録事項の変更の日»
+attribute [provision "52_61_6/1", term "変更の届出をした日" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "date of notification of the change"] «銀行法».«変更の事実».«登録事項の変更の届出日»
+attribute [provision "52_61_6/3", term "業務の内容又は方法について変更があつた" en "there has been a change in the content or method of business"] «銀行法».«変更の事実».«業務の内容又は方法に変更があった»
 
 /-- 第一項: 第五十二条の六十一の三第一項各号に掲げる事項について変更があつた。
 変更の日があることと同じなので、別の事実としては問わない。 -/
@@ -89,7 +92,7 @@ instance (x : «変更の事実») : Decidable («届出不要の場合» x) := 
   unfold «届出不要の場合»; infer_instance
 
 /-- 第一項: 登録事項に変更があったときは、内閣府令で定める場合を除き、三十日以内に届け出なければならない。 -/
-@[provision "52_61_6/1", term "変更の届出" en "notification of changes"]
+@[provision "52_61_6/1", term "変更の届出" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of changes"]
 def «第一項の届出義務を満たす» (x : «変更の事実») : Prop :=
   unless' («登録事項に変更があった» x) («届出不要の場合» x) → «三十日以内に届け出た» x
 
@@ -105,7 +108,7 @@ instance (x : «変更の事実») : Decidable («遅滞なく届け出た» x) 
   unfold «遅滞なく届け出た»; infer_instance
 
 /-- 第三項: 業務の内容又は方法に変更があったときは、遅滞なく届け出なければならない。 -/
-@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出" en "notification of a change in the content or method of business"]
+@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出" paraphrase "業務の内容又は方法について変更があつたときは" en "notification of a change in the content or method of business"]
 def «第三項の届出義務を満たす» (x : «変更の事実») : Prop :=
   x.«業務の内容又は方法に変更があった» → «遅滞なく届け出た» x
 
@@ -132,12 +135,12 @@ structure «第五十二条の六十一の六の事実» where
   /-- 第二項: 内閣総理大臣が、届出があつた事項を電子決済等代行業者登録簿に登録したか。 -/
   «第五十二条の六十一の六第二項_届出があつた事項を登録簿に登録した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_6/2", term "届出があつた事項を電子決済等代行業者登録簿に登録した" paraphrase "届出があつた事項を電子決済等代行業者登録簿に登録しなければならない" en "the notified matters have been entered in the register"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六第二項_届出があつた事項を登録簿に登録した»
 
 /-- 第一項: 電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、
 内閣府令で定める場合を除き、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない（末日が
 行政機関の休日に当たるときは翌開庁日まで）。 -/
-@[provision "52_61_6/1", term "変更の届出（電子決済等代行業者）"
-    en "notification of change (electronic payment intermediate service provider)"]
+@[provision "52_61_6/1", term "変更の届出" context "電子決済等代行業者" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of change (electronic payment intermediate service provider)"]
 def «第五十二条の六十一の六第一項の届出義務» (x : «第五十二条の六十一の六の事実») : Option Deadline :=
   if «電子決済等代行業者» x.«第五十二条の六十一の六_届出をする者» ∧
       ¬ «届出不要の場合» x.«第五十二条の六十一の六_変更» then
@@ -166,8 +169,7 @@ instance (x : «第五十二条の六十一の六の事実») :
 
 /-- 第二項: 内閣総理大臣は、前項の規定による届出を受理したときは、届出があつた事項を電子決済等代行業者登録簿に
 登録しなければならない（期限の定めはない。）。 -/
-@[provision "52_61_6/2", term "変更の届出に係る登録簿への登録（電子決済等代行業者）"
-    en "entry of notified changes in the register (electronic payment intermediate service provider)"]
+@[provision "52_61_6/2", term "変更の届出に係る登録簿への登録" context "電子決済等代行業者" paraphrase "届出があつた事項を電子決済等代行業者登録簿に登録しなければならない" en "entry of notified changes in the register (electronic payment intermediate service provider)"]
 def «第五十二条の六十一の六第二項の登録義務» (x : «第五十二条の六十一の六の事実») : Option Deadline :=
   if «第五十二条の六十一の六第二項_前項の規定による届出を受理した» x then some .continuing else none
 
@@ -183,8 +185,7 @@ instance (x : «第五十二条の六十一の六の事実») :
 
 /-- 第三項: 電子決済等代行業者は、第五十二条の六十一の三第二項第三号に掲げる書類に記載した業務の内容又は方法に
 ついて変更があつたときは、遅滞なく、その旨を内閣総理大臣に届け出なければならない。 -/
-@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出（電子決済等代行業者）"
-    en "notification of a change in the content or method of business (electronic payment intermediate service provider)"]
+@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出" context "電子決済等代行業者" paraphrase "業務の内容又は方法について変更があつたときは" en "notification of a change in the content or method of business (electronic payment intermediate service provider)"]
 def «第五十二条の六十一の六第三項の届出義務» (x : «第五十二条の六十一の六の事実») : Option Deadline :=
   if «電子決済等代行業者» x.«第五十二条の六十一の六_届出をする者» ∧
       x.«第五十二条の六十一の六_変更».«業務の内容又は方法に変更があった» = true then

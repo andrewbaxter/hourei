@@ -40,6 +40,7 @@ structure «第三十四条の六十三の二十七の契約の定め» where
   定めているか。 -/
   «第三十四条の六十三の二十七_契約に預金者を把握するための情報提供に必要な事項を定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_27/1/2", term "委託銀行が預金者を把握するために必要な情報の提供に必要な事項を定めている" paraphrase "を把握するために必要な情報を当該電子決済等取扱業者が当該委託銀行の求めに応じて速やかに提供するために必要な事項" en "provides for the matters needed to promptly provide, at the entrusting bank's request, the information the bank needs to identify depositors"] «銀行法施行規則».«第三十四条の六十三の二十七の契約の定め».«第三十四条の六十三の二十七_契約に預金者を把握するための情報提供に必要な事項を定めている»
 
 /-- 第一号: 契約に、電子決済等取扱業に関し、顧客に損害が生じた場合における当該損害についての委託銀行と
 当該電子決済等取扱業者との賠償責任の分担に関する事項を定めている（法第五十二条の六十の十四が掲げる事項と

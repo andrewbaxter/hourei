@@ -66,6 +66,8 @@ structure «第三十四条の六十三の四十六の広告等» where
   大きなものと著しく異ならない大きさで表示したか（判断）。 -/
   «第三十四条の六十三の四十六_令第十六条の八の五第二項第一号の事項を著しく異ならない大きさで表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_46/1", term "広告等の別" paraphrase "広告又は前条に規定する行為" en "type of advertising, etc."] «銀行法施行規則».«第三十四条の六十三の四十六の広告等».«第三十四条の六十三の四十六_広告等の別»
+attribute [provision "34_63_46/3", term "音声により放送をさせる方法である" paraphrase "音声により放送をさせる方法" en "is a method of broadcasting by sound"] «銀行法施行規則».«第三十四条の六十三の四十六の広告等».«第三十四条の六十三の四十六_音声により放送をさせる方法である»
 
 /-- 令第十六条の八の五の広告等の事実。 -/
 @[provision "34_63_46/1"]
@@ -92,7 +94,7 @@ def «第三十四条の六十三の四十六_前条の情報の提供» (x : «
 
 /-- 第一項括弧書: 「広告等」とは、広告又は前条に規定する行為をいう（次項及び第三十四条の六十三の四十九第一項第二号に
 おいて同じ）。 -/
-@[provision "34_63_46/1", term "広告等（電子決済等取扱業者の特定預金等契約）"
+@[provision "34_63_46/1", term "広告等" context "電子決済等取扱業者の特定預金等契約"
     en "advertising, etc. (specified deposit contracts, electronic payment handling service provider)"]
 def «第三十四条の六十三の四十六_広告等» (w : «関係者») (x : «第三十四条の六十三の四十六の広告等») : Prop :=
   match x.«第三十四条の六十三の四十六_広告等の別» with
@@ -142,7 +144,7 @@ instance (x : «第三十四条の六十三の四十六の広告等») :
   unfold «第三十四条の六十三の四十六第一項_第三十七条第一項各号の事項を表示した»; infer_instance
 
 /-- 第一項: 明瞭かつ正確に表示した（判断）。 -/
-@[provision "34_63_46/1", term "明瞭かつ正確に表示（電子決済等取扱業者の広告等）"
+@[provision "34_63_46/1", term "明瞭かつ正確に表示" context "電子決済等取扱業者の広告等"
     en "clear and accurate display (advertising, electronic payment handling service provider)" status "open"]
 def «第三十四条の六十三の四十六第一項_明瞭かつ正確に表示した» (x : «第三十四条の六十三の四十六の広告等») : Prop :=
   x.«第三十四条の六十三の四十六_第三十七条第一項各号の事項を明瞭かつ正確に表示した» = true
@@ -164,8 +166,7 @@ instance (x : «第三十四条の六十三の四十六の広告等») : Decidab
 /-- 第一項: 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告等をする
 ときは、準用金融商品取引法第三十七条第一項各号に掲げる事項について明瞭かつ正確に表示しなければならない。広告等を
 する間の常時の義務。 -/
-@[provision "34_63_46/1", term "広告等における明瞭かつ正確な表示義務（電子決済等取扱業者）"
-    en "duty of clear and accurate display (electronic payment handling service provider)"]
+@[provision "34_63_46/1", term "明瞭かつ正確に表示しなければならない" context "電子決済等取扱業者" en "duty of clear and accurate display (electronic payment handling service provider)"]
 def «第三十四条の六十三の四十六第一項の表示義務» (w : «関係者») (x : «第三十四条の六十三の四十六の広告等») :
     Option Deadline :=
   if «第三十四条の六十三の四十六_広告等をするとき» w x then some .continuing else none
@@ -221,7 +222,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十六の�
 
 /-- 第三項: 令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も
 大きなものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_63_46/3", term "最も大きなものと著しく異ならない大きさ（電子決済等取扱業者の広告・第三項）"
+@[provision "34_63_46/3", term "最も大きなものと著しく異ならない大きさ" context "電子決済等取扱業者の広告・第三項"
     en "size not significantly different from the largest characters (electronic payment handling, para. 3)"
     status "open"]
 def «第三十四条の六十三の四十六第三項_著しく異ならない大きさ» (x : «第三十四条の六十三の四十六の広告等») : Prop :=
@@ -249,8 +250,7 @@ instance (x : «第三十四条の六十三の四十六の広告等») : Decidab
 除く。）により広告をするときは、前項の規定にかかわらず、令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を
 当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする。広告をする間の
 常時の義務。 -/
-@[provision "34_63_46/3", term "放送等による広告の文字の大きさの義務（電子決済等取扱業者）"
-    en "duty on character size in broadcast and similar advertising (electronic payment handling service provider)"]
+@[provision "34_63_46/3", term "著しく異ならない大きさで表示する" context "第三十四条の六十三の四十六第三項" en "duty on character size in broadcast and similar advertising (electronic payment handling service provider)"]
 def «第三十四条の六十三の四十六第三項の表示義務» (w : «関係者») (x : «第三十四条の六十三の四十六の広告等») :
     Option Deadline :=
   if «第三十四条の六十三の四十六第三項の広告をするとき» w x then some .continuing else none
@@ -269,7 +269,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十六の�
 
 /-- 第二項: 令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も
 大きなものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_63_46/2", term "最も大きなものと著しく異ならない大きさ（電子決済等取扱業者の広告・第二項）"
+@[provision "34_63_46/2", term "最も大きなものと著しく異ならない大きさ" context "電子決済等取扱業者の広告・第二項"
     en "size not significantly different from the largest characters (electronic payment handling, para. 2)"
     status "open"]
 def «第三十四条の六十三の四十六第二項_著しく異ならない大きさ» (x : «第三十四条の六十三の四十六の広告等») : Prop :=
@@ -296,8 +296,7 @@ instance (x : «第三十四条の六十三の四十六の広告等») : Decidab
 ときは、令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示するものとする。第三項の場合（前項の規定にかかわらず）を除く。広告等をする間の
 常時の義務。 -/
-@[provision "34_63_46/2", term "広告等の文字の大きさの義務（電子決済等取扱業者）"
-    en "duty on character size in advertising (electronic payment handling service provider)"]
+@[provision "34_63_46/2", term "著しく異ならない大きさで表示する" context "第三十四条の六十三の四十六第二項" en "duty on character size in advertising (electronic payment handling service provider)"]
 def «第三十四条の六十三の四十六第二項の表示義務» (w : «関係者») (x : «第三十四条の六十三の四十六の広告等») :
     Option Deadline :=
   if «第三十四条の六十三の四十六_広告等をするとき» w x ∧ ¬ «第三十四条の六十三の四十六第三項の広告をするとき» w x then

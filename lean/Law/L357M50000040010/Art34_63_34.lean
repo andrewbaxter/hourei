@@ -45,6 +45,9 @@ structure «第三十四条の六十三の三十四_同意の取得» where
   /-- 第二項: 電子決済等取扱業者がファイルへの記録を出力することにより書面を作成することができるか。 -/
   «第三十四条の六十三の三十四_電子決済等取扱業者がファイルへの記録を出力して書面を作成できる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_34/1", term "同意を得る方法" paraphrase "内閣府令で定めるものは、次に掲げるもの" en "method of obtaining consent"] «銀行法施行規則».«第三十四条の六十三の三十四_同意の取得».«第三十四条の六十三の三十四_同意を得る方法»
+attribute [provision "34_63_34/3", term "電子決済等取扱業者の使用に係る電子計算機と、顧客の使用に係る電子計算機とを電気通信回線で接続した" en "connects the computer used by the provider and the computer used by the customer through a telecommunications line"] «銀行法施行規則».«第三十四条の六十三の三十四_同意の取得».«第三十四条の六十三の三十四_電子決済等取扱業者と顧客の電子計算機を電気通信回線で接続している»
+attribute [provision "34_63_34/2", term "電子決済等取扱業者がファイルへの記録を出力することにより書面を作成することができる" en "allows the provider to create a document by outputting the records in the file"] «銀行法施行規則».«第三十四条の六十三の三十四_同意の取得».«第三十四条の六十三の三十四_電子決済等取扱業者がファイルへの記録を出力して書面を作成できる»
 
 /-- 本条の事実を、同文の第十四条の十一の九の三（銀行）の事実として読む（同意を得る者を同条の「銀行」の位置に
 置く。）。 -/
@@ -62,7 +65,7 @@ def «第三十四条の六十三の三十四_第十四条の十一の九の三�
 
 /-- 第三項: 第一項第一号の「電子情報処理組織」とは、電子決済等取扱業者の使用に係る電子計算機と、顧客の使用に
 係る電子計算機とを電気通信回線で接続した電子情報処理組織をいう。その組織を使用する。 -/
-@[provision "34_63_34/3", term "電子情報処理組織（電子決済等取扱業者の同意の取得）"
+@[provision "34_63_34/3", term "電子情報処理組織" context "電子決済等取扱業者の同意の取得"
     en "electronic data processing system (consent obtained by an electronic payment handling service provider)"]
 def «第三十四条の六十三の三十四_電子情報処理組織を使用する» (x : «第三十四条の六十三の三十四_同意の取得») :
     Prop :=
@@ -119,8 +122,7 @@ instance (x : «第三十四条の六十三の三十四_同意の取得») :
 第三十四条の四第六項において準用する場合を含む。）において準用する場合を含む。）に規定する内閣府令で定めるものは、
 次に掲げるもの（第一号又は第二号の方法）とする。 -/
 @[provision "34_63_34/1",
-  term "準用金融商品取引法第三十四条の二第十二項に規定する内閣府令で定めるもの（電子決済等取扱業者）"
-    en "electronic method of consent specified under FIEA Art. 34-2(12) as applied by Art. 52-60-17 of the Act", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»]
+  term "内閣府令で定めるもの" context "第三十四条の六十三の三十四第一項" en "electronic method of consent specified under FIEA Art. 34-2(12) as applied by Art. 52-60-17 of the Act", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»]
 def «第三十四条の六十三の三十四第一項の方法» (x : «第三十四条の六十三の三十四_同意の取得») : Prop :=
   «第三十四条の六十三の三十四第一項第一号の方法» x ∨ «第三十四条の六十三の三十四第一項第二号の方法» x
 
@@ -142,8 +144,7 @@ instance (x : «第三十四条の六十三の三十四_同意の取得») :
 /-- 第二項: 前項各号に掲げる方法は、電子決済等取扱業者がファイルへの記録を出力することにより書面を作成することが
 できるものでなければならない。前項各号の方法により顧客の同意を得る電子決済等取扱業者が継続して負う義務
 （期限の定めはない。）。 -/
-@[provision "34_63_34/2", term "書面を作成することができる方法とする義務（電子決済等取扱業者の同意の取得）"
-    en "duty that the consent method allow a document to be made by output (electronic payment handling service provider)"]
+@[provision "34_63_34/2", term "書面を作成することができるものでなければならない" context "第三十四条の六十三の三十四第二項" en "duty that the consent method allow a document to be made by output (electronic payment handling service provider)"]
 def «第三十四条の六十三の三十四第二項の義務» (w : «関係者») (x : «第三十四条の六十三の三十四_同意の取得») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«第三十四条の六十三の三十四_同意を得ようとする者» ∧

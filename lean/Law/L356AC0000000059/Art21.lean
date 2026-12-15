@@ -65,6 +65,7 @@ structure «第二十一条_説明書類の事実» where
   子会社等につき連結して）を記載したか（委任事項）。 -/
   «第二十一条_内閣府令で定める事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "21/3", term "説明書類を作成した方式" paraphrase "電磁的記録をもつて作成することができる" en "form in which the explanatory documents were prepared"] «銀行法».«第二十一条_説明書類の事実».«第二十一条_説明書類を作成した方式»
 
 /-- 第一項・第二項・第四項・第五項: 当該銀行の一の営業所における縦覧等に関する事実。 -/
 @[provision "21/1"]
@@ -81,6 +82,9 @@ structure «第二十一条_営業所の事実» where
   /-- 第四項・第五項: 当該営業所においてとつた措置（施行規則第十九条の四第五項）。 -/
   «第二十一条_営業所においてとつた措置» : «銀行法施行規則».«法第二十一条第四項の営業所における措置»
   deriving Repr, DecidableEq
+attribute [provision "21/1", term "無人の営業所である" paraphrase "無人の営業所" en "is an unmanned office"] «銀行法».«第二十一条_営業所の事実».«第二十一条_無人の営業所である»
+attribute [provision "21/1", term "備え置き、公衆の縦覧に供した書類" paraphrase "備え置き、公衆の縦覧に供しなければならない" en "documents kept at the office and made available for public inspection"] «銀行法».«第二十一条_営業所の事実».«第二十一条_備え置き縦覧に供した書類»
+attribute [provision "21/4", term "電磁的方法による措置をとつた書類" paraphrase "状態に置く措置として内閣府令で定めるものをとることができる" en "documents for which the electronic disclosure measure has been taken at the office"] «銀行法».«第二十一条_営業所の事実».«第二十一条_電磁的方法による措置をとつた書類»
 
 /-- 第六項: 一の中間事業年度又は事業年度に係る書類の縦覧の開始と継続に関する事実（施行規則第十九条の四）。 -/
 @[provision "21/6"]
@@ -92,6 +96,8 @@ structure «第二十一条_縦覧の開始等の事実» where
   /-- 縦覧の開始の延期の承認を受けようとしたときの事実（受けようとしなければ none）。 -/
   «第二十一条_縦覧の開始の延期の承認» : Option «銀行法施行規則».«第十九条の四の延期の承認»
   deriving Repr, DecidableEq
+attribute [provision "21/6", term "縦覧を開始した日" paraphrase "公衆の縦覧に供する期間" en "date on which public inspection began"] «銀行法».«第二十一条_縦覧の開始等の事実».«第二十一条_縦覧を開始した日»
+attribute [provision "21/6", term "翌中間事業年度又は翌事業年度に係る書類の縦覧を開始するまでの間公衆の縦覧に供した" paraphrase "公衆の縦覧に供する期間" en "has kept the documents available for public inspection until inspection of the documents for the next interim business year or business year began"] «銀行法».«第二十一条_縦覧の開始等の事実».«第二十一条_翌期の書類の縦覧を開始するまでの間縦覧に供した»
 
 /-- 第二十一条: 一の銀行の一の事業年度についての説明書類の作成及び縦覧等に関する事実。 -/
 @[provision "21/1"]
@@ -115,6 +121,7 @@ structure «第二十一条の事実» where
   /-- 第七項: 参考となるべき事項の開示に努めているか（評価を要する。）。 -/
   «第二十一条_参考となるべき事項の開示に努めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "21/7", term "参考となるべき事項の開示に努めている" paraphrase "参考となるべき事項の開示に努めなければならない" en "endeavours to disclose matters that serve as a reference for depositors and other customers"] «銀行法».«第二十一条の事実».«第二十一条_参考となるべき事項の開示に努めている»
 
 /-- 本条の銀行。 -/
 @[provision "21/1"]
@@ -149,9 +156,7 @@ def «第二十一条_中間事業年度に係る書類» (k : «第二十一条
 
 /-- 第一項前段・第二項前段: 業務及び財産の状況に関する事項として内閣府令で定めるもの（第二項にあつては
 連結して記載するもの）を記載している（委任事項）。 -/
-@[provision "21/1", term "説明書類に記載する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order to be stated in the explanatory documents of a bank"
-    status "delegated"]
+@[provision "21/1", term "内閣府令で定めるものを記載した" en "states the matters specified by Cabinet Office Order" status "delegated"]
 def «第二十一条第一項_内閣府令で定める事項を記載した» (d : «第二十一条_説明書類の事実») : Prop :=
   d.«第二十一条_内閣府令で定める事項を記載した» = true
 
@@ -179,8 +184,7 @@ instance (d : «第二十一条_説明書類の事実») : Decidable («第二�
 
 /-- 第一項前段: 銀行は、事業年度ごとに、当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類を
 作成しなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "21/1", term "業務及び財産の状況に関する説明書類の作成"
-    en "preparation of explanatory documents on the business and assets of a bank"]
+@[provision "21/1", term "業務及び財産の状況に関する説明書類の作成" paraphrase "当該事業年度に係る説明書類を作成し" en "preparation of explanatory documents on the business and assets of a bank"]
 def «第二十一条第一項_説明書類の作成義務» (x : «第二十一条の事実») : Option Deadline :=
   if «第二十一条_銀行である» x then some .continuing else none
 
@@ -197,8 +201,7 @@ instance (x : «第二十一条の事実») : Decidable («第二十一条第一
 /-- 第二項前段: 銀行が子会社等を有する場合には、当該銀行は、事業年度ごとに、当該銀行及び当該子会社等の業務及び
 財産の状況に関する事項として内閣府令で定めるものを連結して記載した中間事業年度に係る説明書類及び事業年度に係る
 説明書類を作成しなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "21/2", term "連結して記載した説明書類の作成"
-    en "preparation of consolidated explanatory documents of a bank"]
+@[provision "21/2", term "連結して記載した説明書類の作成" paraphrase "連結して記載した" en "preparation of consolidated explanatory documents of a bank"]
 def «第二十一条第二項_説明書類の作成義務» (x : «第二十一条の事実») : Option Deadline :=
   if «第二十一条第二項_子会社等を有する銀行» x then some .continuing else none
 
@@ -262,9 +265,7 @@ instance (x : «第二十一条の事実») (k : «第二十一条_書類の別�
   unfold «第二十一条第二項_縦覧に供すべき書類»; infer_instance
 
 /-- 第一項括弧書: 無人の営業所その他の内閣府令で定める営業所（委任事項）。 -/
-@[provision "21/1", term "縦覧を要しない内閣府令で定める営業所（銀行の説明書類）"
-    en "offices specified by Cabinet Office Order exempt from public inspection (bank documents)"
-    status "delegated"]
+@[provision "21/1", term "無人の営業所その他の内閣府令で定める営業所" en "unmanned office or other office specified by Cabinet Office Order" status "delegated"]
 def «第二十一条第一項_その他の内閣府令で定める営業所» (o : «第二十一条_営業所の事実») : Prop :=
   o.«第二十一条_内閣府令で定める営業所に当たる» = true
 
@@ -443,8 +444,7 @@ def «第二十一条第六項_第十九条の四の事実» (x : «第二十一
 /-- 第六項: 前各項に定めるもののほか、第一項又は第二項の書類を公衆の縦覧に供する期間その他これらの規定の適用に
 関し必要な事項は、内閣府令で定める。中間事業年度及び事業年度のそれぞれについて、施行規則第十九条の四第一項の
 縦覧の開始と継続の義務を満たす。 -/
-@[provision "21/6", term "説明書類の縦覧の期間その他必要な事項"
-    en "period of public inspection and other necessary matters (bank explanatory documents)"]
+@[provision "21/6", term "公衆の縦覧に供する期間その他これらの規定の適用に関し必要な事項" en "period of public inspection and other necessary matters (bank explanatory documents)"]
 def «第二十一条第六項_内閣府令で定める事項に従つた» (x : «第二十一条の事実») : Prop :=
   ∀ b ∈ [true, false],
     «銀行法施行規則».«第十九条の四第一項の縦覧開始義務を満たす» («第二十一条第六項_第十九条の四の事実» x b) ∧
@@ -457,7 +457,7 @@ instance (x : «第二十一条の事実») : Decidable («第二十一条第六
 
 /-- 第一項: 銀行は、説明書類（後段: 前条第一項の規定により作成した書類についても同様）を、当該銀行の営業所に
 備え置き、公衆の縦覧に供しなければならない（縦覧の期間は第六項により内閣府令で定める。継続的な義務）。 -/
-@[provision "21/1", term "説明書類の縦覧" en "public inspection of explanatory documents of a bank"]
+@[provision "21/1", term "説明書類の縦覧" paraphrase "公衆の縦覧に供しなければならない" en "public inspection of explanatory documents of a bank"]
 def «第二十一条第一項_縦覧義務» (x : «第二十一条の事実») : Option Deadline :=
   if «第二十一条_銀行である» x then some .continuing else none
 
@@ -477,8 +477,7 @@ instance (x : «第二十一条の事実») : Decidable («第二十一条第一
 /-- 第二項: 子会社等を有する銀行は、連結して記載した説明書類（後段: 前条第一項及び第二項の規定により作成した
 書類についても同様）を、前項前段の規定により作成した書類とともに当該銀行の営業所に備え置き、公衆の縦覧に供しな
 ければならない（継続的な義務）。 -/
-@[provision "21/2", term "連結して記載した説明書類の縦覧"
-    en "public inspection of consolidated explanatory documents of a bank"]
+@[provision "21/2", term "連結して記載した説明書類の縦覧" paraphrase "書類とともに当該銀行の営業所に備え置き" en "public inspection of consolidated explanatory documents of a bank"]
 def «第二十一条第二項_縦覧義務» (x : «第二十一条の事実») : Option Deadline :=
   if «第二十一条第二項_子会社等を有する銀行» x then some .continuing else none
 
@@ -514,8 +513,7 @@ instance (x : «第二十一条の事実») : Decidable («第二十一条第二
 
 /-- 第七項: 銀行は、前各項に規定する事項のほか、預金者その他の顧客が当該銀行及びその子会社等の業務及び財産の
 状況を知るために参考となるべき事項の開示に努めなければならない（努力義務。期限の定めのない継続的な義務）。 -/
-@[provision "21/7", term "銀行の業務及び財産の状況に関する参考事項の開示"
-    en "disclosure of reference information on the business and assets of a bank"]
+@[provision "21/7", term "参考となるべき事項の開示" en "disclosure of reference information on the business and assets of a bank"]
 def «第二十一条第七項_開示の努力義務» (x : «第二十一条の事実») : Option Deadline :=
   if «第二十一条_銀行である» x then some .continuing else none
 

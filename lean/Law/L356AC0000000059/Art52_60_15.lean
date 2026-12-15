@@ -108,6 +108,12 @@ structure «第五十二条の六十の十五_区分の変動» where
   /-- 内閣総理大臣がその処分の時に定めた期間の末日。 -/
   «内閣総理大臣が定めた期間の末日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_15/3", term "処分の別" paraphrase "次の各号に掲げる場合の区分" en "kind of disposition"] «銀行法».«第五十二条の六十の十五_区分の変動».«第五十二条の六十の十五_変動の原因»
+attribute [provision "52_60_15/1/1", term "紛争解決等業務の種別" en "type of dispute resolution services covered by the designation"] «銀行法».«第五十二条の六十の十五_区分の変動».«変動に係る指定の紛争解決等業務の種別»
+attribute [provision "52_60_15/3/2", term "認可、取消し又は指定の日" paraphrase "その認可又は取消しの時" en "date of the approval, rescission or designation"] «銀行法».«第五十二条の六十の十五_区分の変動».«認可又は取消し又は指定の日»
+attribute [provision "52_60_15/1/2", term "他の指定電子決済等取扱業務紛争解決機関が存在する" paraphrase "指定電子決済等取扱業務紛争解決機関が存在しない" en "another designated dispute resolution organization for electronic payment handling services exists"] «銀行法».«第五十二条の六十の十五_区分の変動».«処分を受けた機関以外に指定電子決済等取扱業務紛争解決機関が存在した»
+attribute [provision "52_60_15/1/1", term "処分を受けた機関との間で手続実施基本契約を締結していた" paraphrase "一の指定電子決済等取扱業務紛争解決機関との間で手続実施基本契約を締結する措置" en "had concluded a basic contract for implementation of procedures with the organization subject to the disposition"] «銀行法».«第五十二条の六十の十五_区分の変動».«業者が処分を受けた機関との間で手続実施基本契約を締結していた»
+attribute [provision "52_60_15/3/1", term "内閣総理大臣が定める期間の末日" paraphrase "内閣総理大臣が定める期間" en "last day of the period set by the Prime Minister"] «銀行法».«第五十二条の六十の十五_区分の変動».«内閣総理大臣が定めた期間の末日»
 
 /-- 第五十二条の六十の十五の判断に必要な、一の電子決済等取扱業者に関する事実。 -/
 @[provision "52_60_15/1"]
@@ -132,6 +138,10 @@ structure «第五十二条の六十の十五の事実» where
   /-- 第三項: 基準日以前の区分の変動の原因となりうる処分。 -/
   «第五十二条の六十の十五_区分の変動» : List «第五十二条の六十の十五_区分の変動»
   deriving Repr, DecidableEq
+attribute [provision "52_60_15/1", term "基準日" paraphrase "当該各号に定める措置を講じなければならない" en "reference date"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_基準日»
+attribute [provision "52_60_15/1/2", term "電子決済等取扱業務に関する苦情処理措置" en "complaint handling measures for electronic payment handling services"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_講じている苦情処理の措置»
+attribute [provision "52_60_15/1/2", term "紛争解決措置" en "dispute resolution measures"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_講じている紛争解決の措置»
+attribute [provision "52_60_15/2", term "相手方の商号又は名称を公表している" paraphrase "商号又は名称を公表しなければならない" en "has published the trade name or name of the counterparty to the basic contract for implementation of procedures"] «銀行法».«第五十二条の六十の十五の事実».«手続実施基本契約の相手方である機関の商号又は名称を公表している»
 
 /-! ## 第一項 -/
 
@@ -195,9 +205,7 @@ instance (x : «第五十二条の六十の十五の事実») :
 
 /-- 第一項第二号: 苦情処理措置に準ずるものとして内閣府令で定める措置。府令への委任事項であり、
 府令が符号化されるまでは入力とする。 -/
-@[provision "52_60_15/1/2", term "苦情処理措置に準ずるものとして内閣府令で定める措置"
-    en "measure equivalent to complaint handling measures specified by Cabinet Office Order"
-    status "delegated"]
+@[provision "52_60_15/1/2", term "苦情処理措置に準ずるものとして内閣府令で定める措置" paraphrase "これに準ずるものとして内閣府令で定める措置" en "measure equivalent to complaint handling measures specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十五_苦情処理措置に準ずる措置» (m : «第五十二条の六十の十五_苦情処理に準ずる措置») :
     Prop :=
   m.«苦情処理措置に準ずるものとして内閣府令で定める措置に該当する»
@@ -208,9 +216,7 @@ instance (m : «第五十二条の六十の十五_苦情処理に準ずる措置
 
 /-- 第一項第二号: 紛争解決措置に準ずるものとして内閣府令で定める措置。府令への委任事項であり、
 府令が符号化されるまでは入力とする。 -/
-@[provision "52_60_15/1/2", term "紛争解決措置に準ずるものとして内閣府令で定める措置"
-    en "measure equivalent to dispute resolution measures specified by Cabinet Office Order"
-    status "delegated"]
+@[provision "52_60_15/1/2", term "紛争解決措置に準ずるものとして内閣府令で定める措置" paraphrase "これに準ずるものとして内閣府令で定める措置" en "measure equivalent to dispute resolution measures specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十五_紛争解決措置に準ずる措置» (m : «第五十二条の六十の十五_紛争解決に準ずる措置») :
     Prop :=
   m.«紛争解決措置に準ずるものとして内閣府令で定める措置に該当する»
@@ -247,7 +253,7 @@ instance (m : «第五十二条の六十の十五_紛争解決の措置») :
   unfold «第五十二条の六十の十五_紛争解決措置に当たる»; split <;> infer_instance
 
 /-- 第一項第二号: 電子決済等取扱業務に関する苦情処理措置を講じている。 -/
-@[provision "52_60_15/1/2", term "苦情処理措置（第五十二条の六十の十五）"
+@[provision "52_60_15/1/2", term "苦情処理措置" context "第五十二条の六十の十五"
     en "complaint handling measures (Article 52-60-15)"]
 def «第五十二条の六十の十五_苦情処理措置» (x : «第五十二条の六十の十五の事実») : Prop :=
   ∃ m ∈ x.«第五十二条の六十の十五_講じている苦情処理の措置», «第五十二条の六十の十五_苦情処理措置に当たる» m
@@ -257,7 +263,7 @@ instance (x : «第五十二条の六十の十五の事実») :
   unfold «第五十二条の六十の十五_苦情処理措置»; infer_instance
 
 /-- 第一項第二号: 電子決済等取扱業務に関する紛争解決措置を講じている。 -/
-@[provision "52_60_15/1/2", term "紛争解決措置（第五十二条の六十の十五）"
+@[provision "52_60_15/1/2", term "紛争解決措置" context "第五十二条の六十の十五"
     en "dispute resolution measures (Article 52-60-15)"]
 def «第五十二条の六十の十五_紛争解決措置» (x : «第五十二条の六十の十五の事実») : Prop :=
   ∃ m ∈ x.«第五十二条の六十の十五_講じている紛争解決の措置», «第五十二条の六十の十五_紛争解決措置に当たる» m
@@ -359,8 +365,7 @@ instance (x : «第五十二条の六十の十五の事実») :
 
 /-- 第一項: 電子決済等取扱業者は、次の各号に掲げる場合の区分に応じ、当該各号に定める措置を講じなければ
 ならない（期限の定めのない継続的な義務。第三項の期間においては適用しない。）。 -/
-@[provision "52_60_15/1", term "指定紛争解決機関との契約締結義務等（電子決済等取扱業者）"
-    en "duty to conclude a contract with a designated dispute resolution organization, etc. (electronic payment handling service provider)"]
+@[provision "52_60_15/1", term "指定紛争解決機関との契約締結義務等" context "電子決済等取扱業者" paraphrase "当該各号に定める措置を講じなければならない" en "duty to conclude a contract with a designated dispute resolution organization, etc."]
 def «第五十二条の六十の十五第一項の措置義務» (x : «第五十二条の六十の十五の事実») : Option Deadline :=
   if «電子決済等取扱業者» x.«第五十二条の六十の十五の関係者» x.«第五十二条の六十の十五_業者» ∧
       ¬ «第五十二条の六十の十五第一項を適用しない期間内» x then
@@ -395,8 +400,7 @@ instance (x : «第五十二条の六十の十五の事実») :
 /-- 第二項: 電子決済等取扱業者は、前項の規定により手続実施基本契約を締結する措置を講じた場合には、
 当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称を公表しなければ
 ならない（期限の定めのない継続的な義務）。 -/
-@[provision "52_60_15/2", term "指定紛争解決機関の商号又は名称の公表"
-    en "publication of the trade name or name of the designated dispute resolution organization"]
+@[provision "52_60_15/2", term "指定紛争解決機関の商号又は名称の公表" paraphrase "商号又は名称を公表しなければならない" en "publication of the trade name or name of the designated dispute resolution organization"]
 def «第五十二条の六十の十五第二項の公表義務» (x : «第五十二条の六十の十五の事実») : Option Deadline :=
   if «電子決済等取扱業者» x.«第五十二条の六十の十五の関係者» x.«第五十二条の六十の十五_業者» ∧
       «第五十二条の六十の十五第一項第一号に掲げる場合» x ∧

@@ -53,6 +53,8 @@ structure «第二十九条の三第一項の金額» where
   返還の順に並べたもの。 -/
   «各回ごとの借入金の返還分» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "29_3/1/1", term "ローン提携販売の方法により商品若しくは権利を販売し又は役務を提供する場合の価格" en "price for selling the goods or rights or providing the services by the loan-tie-up sale method"] «割賦販売法».«第二十九条の三第一項の金額».«価格»
+attribute [provision "29_3/1/1", term "ローン提携販売に係る借入金の利息の合計額" en "total interest on the loan for the loan-tie-up sale"] «割賦販売法».«第二十九条の三第一項の金額».«借入金の利息の合計額»
 
 /-- 第一項第一号: 購入者又は役務の提供を受ける者の支払総額（ローン提携販売の方法により商品若しく
 は権利を販売し又は役務を提供する場合の価格（保証料その他の手数料を含む。）及びローン提携販売に
@@ -85,6 +87,12 @@ structure «第二十九条の三第一項各号の事項の記載» where
   /-- 第七号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項を記載したか。 -/
   «第一項第七号の省令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_3/1/1", term "支払総額" en "stated total payment amount"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«記載した支払総額»
+attribute [provision "29_3/1/2", term "分割返済金の額" paraphrase "分割返済金（ローン提携販売に係る各回ごとの借入金の返還分（利息の支払分を含む。）をいう。以下同じ。）の額" en "stated amounts of the installment repayments"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«記載した分割返済金の額»
+attribute [provision "29_3/1/3", term "分割返済金の返済の時期及び方法を記載した" paraphrase "分割返済金の返済の時期及び方法" en "has stated the times and method of repayment of the installment repayments"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«分割返済金の返済の時期及び方法»
+attribute [provision "29_3/1/4", term "商品の引渡時期若しくは権利の移転時期又は役務の提供時期を記載した" paraphrase "商品の引渡時期若しくは権利の移転時期又は役務の提供時期" en "has stated the time of delivery of the goods, transfer of the right or provision of the services"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«商品の引渡時期若しくは権利の移転時期又は役務の提供時期»
+attribute [provision "29_3/1/5", term "契約の解除に関する事項を記載した" paraphrase "契約の解除に関する事項" en "has stated the matters concerning cancellation of the contract"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«契約の解除に関する事項»
+attribute [provision "29_3/1/6", term "所有権の移転に関する定めの内容を記載した" paraphrase "所有権の移転に関する定めがあるときは、その内容" en "has stated the content of the provision on the transfer of ownership"] «割賦販売法».«第二十九条の三第一項各号の事項の記載».«所有権の移転に関する定めの内容»
 
 /-- 第二項各号の事項について書面に記載したこと。 -/
 @[provision "29_3/2"]
@@ -102,6 +110,11 @@ structure «第二十九条の三第二項各号の事項の記載» where
   /-- 第六号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項を記載したか。 -/
   «第二項第六号の省令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_3/2/1", term "借入金の額" en "stated amount of the loan"] «割賦販売法».«第二十九条の三第二項各号の事項の記載».«記載した借入金の額»
+attribute [provision "29_3/2/2", term "弁済金の返済の方法を記載した" paraphrase "弁済金の返済の方法" en "has stated the method of repayment of the payments"] «割賦販売法».«第二十九条の三第二項各号の事項の記載».«弁済金の返済の方法»
+attribute [provision "29_3/2/3", term "商品の引渡時期若しくは権利の移転時期又は役務の提供時期を記載した" paraphrase "商品の引渡時期若しくは権利の移転時期又は役務の提供時期" en "has stated the time of delivery of the goods, transfer of the right or provision of the services"] «割賦販売法».«第二十九条の三第二項各号の事項の記載».«商品の引渡時期若しくは権利の移転時期又は役務の提供時期»
+attribute [provision "29_3/2/4", term "契約の解除に関する事項を記載した" paraphrase "契約の解除に関する事項" en "has stated the matters concerning cancellation of the contract"] «割賦販売法».«第二十九条の三第二項各号の事項の記載».«契約の解除に関する事項»
+attribute [provision "29_3/2/5", term "所有権の移転に関する定めの内容を記載した" paraphrase "所有権の移転に関する定めがあるときは、その内容" en "has stated the content of the provision on the transfer of ownership"] «割賦販売法».«第二十九条の三第二項各号の事項の記載».«所有権の移転に関する定めの内容»
 
 /-- 第一項・第二項: ローン提携販売業者が締結した一つの契約と、交付した書面。 -/
 @[provision "29_3/1"]
@@ -127,6 +140,9 @@ structure «第二十九条の三の契約» where
   /-- 書面を遅滞なく交付したか（判断）。 -/
   «書面を遅滞なく交付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_3/1/6", term "所有権の移転に関する定めがある" en "has a provision on the transfer of ownership"] «割賦販売法».«第二十九条の三の契約».«所有権の移転に関する定めがある»
+attribute [provision "29_3/2/1", term "当該ローン提携販売の契約に係る借入金の額" en "amount of the loan under the loan-tie-up sale contract"] «割賦販売法».«第二十九条の三の契約».«第二項の借入金の額»
+attribute [provision "29_3/1", term "遅滞なく書面を交付した" paraphrase "締結したときは、遅滞なく" en "has delivered the document without delay"] «割賦販売法».«第二十九条の三の契約».«書面を遅滞なく交付した»
 
 /-! ## 第一項 -/
 
@@ -188,8 +204,7 @@ instance (x : «第二十九条の三の契約») (w : «第二十九条の三�
   unfold «第二十九条の三第一項第六号»; infer_instance
 
 /-- 第一項第七号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "29_3/1/7", term "第二十九条の三第一項第七号の経済産業省令・内閣府令で定める事項"
-  en "matters specified by ordinance (Article 29-3(1)(vii))" status "delegated"]
+@[provision "29_3/1/7", term "経済産業省令・内閣府令で定める事項" context "第二十九条の三第一項第七号" en "matters specified by ordinance (Article 29-3(1)(vii))" status "delegated"]
 def «第二十九条の三第一項第七号» (w : «第二十九条の三第一項各号の事項の記載») : Prop :=
   w.«第一項第七号の省令で定める事項» = true
 
@@ -212,8 +227,7 @@ instance (x : «第二十九条の三の契約») (w : «第二十九条の三�
   unfold «第二十九条の三第一項各号の事項»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "29_3/1", term "第二十九条の三第一項の経済産業省令・内閣府令で定めるところ"
-  en "manner specified by ordinance (Article 29-3(1))" status "delegated"]
+@[provision "29_3/1", term "経済産業省令・内閣府令で定めるところ" context "第二十九条の三第一項" en "manner specified by ordinance (Article 29-3(1))" status "delegated"]
 def «第二十九条の三第一項の省令で定めるところによる»
     (w : «第二十九条の二の書面» «第二十九条の三第一項各号の事項の記載») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
@@ -238,8 +252,7 @@ instance (x : «第二十九条の三の契約») :
 商品若しくは指定権利を販売する契約又は指定役務を提供する契約を締結したときは、遅滞なく、経済
 産業省令・内閣府令で定めるところにより、次の事項について契約の内容を明らかにする書面を購入者
 又は役務の提供を受ける者に交付しなければならない。 -/
-@[provision "29_3/1", term "ローン提携販売の契約の書面の交付義務（第二条第二項第一号）"
-  en "duty to deliver contract document (loan-tie-up sale, installment type)"]
+@[provision "29_3/1", term "ローン提携販売の契約の書面の交付義務" context "第二条第二項第一号" paraphrase "契約の内容を明らかにする書面を購入者又は役務の提供を受ける者に交付しなければならない" en "duty to deliver contract document (loan-tie-up sale, installment type)"]
 def «第二十九条の三第一項の義務» (x : «第二十九条の三の契約») : Option Deadline :=
   if «第二十九条の三第一項の契約を締結したとき» x then some .withoutDelay else none
 
@@ -305,8 +318,7 @@ instance (x : «第二十九条の三の契約») (w : «第二十九条の三�
   unfold «第二十九条の三第二項第五号»; infer_instance
 
 /-- 第二項第六号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "29_3/2/6", term "第二十九条の三第二項第六号の経済産業省令・内閣府令で定める事項"
-  en "matters specified by ordinance (Article 29-3(2)(vi))" status "delegated"]
+@[provision "29_3/2/6", term "経済産業省令・内閣府令で定める事項" context "第二十九条の三第二項第六号" en "matters specified by ordinance (Article 29-3(2)(vi))" status "delegated"]
 def «第二十九条の三第二項第六号» (w : «第二十九条の三第二項各号の事項の記載») : Prop :=
   w.«第二項第六号の省令で定める事項» = true
 
@@ -327,8 +339,7 @@ instance (x : «第二十九条の三の契約») (w : «第二十九条の三�
   unfold «第二十九条の三第二項各号の事項»; infer_instance
 
 /-- 第二項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "29_3/2", term "第二十九条の三第二項の経済産業省令・内閣府令で定めるところ"
-  en "manner specified by ordinance (Article 29-3(2))" status "delegated"]
+@[provision "29_3/2", term "経済産業省令・内閣府令で定めるところ" context "第二十九条の三第二項" en "manner specified by ordinance (Article 29-3(2))" status "delegated"]
 def «第二十九条の三第二項の省令で定めるところによる»
     (w : «第二十九条の二の書面» «第二十九条の三第二項各号の事項の記載») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
@@ -353,8 +364,7 @@ instance (x : «第二十九条の三の契約») :
 商品若しくは指定権利を販売する契約又は指定役務を提供する契約を締結したときは、遅滞なく、経済
 産業省令・内閣府令で定めるところにより、次の事項について契約の内容を明らかにする書面を購入者
 又は役務の提供を受ける者に交付しなければならない。 -/
-@[provision "29_3/2", term "ローン提携販売の契約の書面の交付義務（第二条第二項第二号）"
-  en "duty to deliver contract document (loan-tie-up sale, revolving type)"]
+@[provision "29_3/2", term "ローン提携販売の契約の書面の交付義務" context "第二条第二項第二号" paraphrase "契約の内容を明らかにする書面を購入者又は役務の提供を受ける者に交付しなければならない" en "duty to deliver contract document (loan-tie-up sale, revolving type)"]
 def «第二十九条の三第二項の義務» (x : «第二十九条の三の契約») : Option Deadline :=
   if «第二十九条の三第二項の契約を締結したとき» x then some .withoutDelay else none
 

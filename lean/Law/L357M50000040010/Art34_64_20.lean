@@ -36,6 +36,9 @@ structure «第三十四条の六十四の二十の総勘定元帳» where
   /-- 総勘定元帳を廃棄した日（保存をやめた日）。保存を続けているときは `none`。 -/
   «第三十四条の六十四の二十_総勘定元帳を廃棄した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_64_20/1", term "総勘定元帳を作成した" paraphrase "総勘定元帳を作成し" en "has prepared the general ledger"] «銀行法施行規則».«第三十四条の六十四の二十の総勘定元帳».«第三十四条の六十四の二十_総勘定元帳を作成した»
+attribute [provision "34_64_20/1", term "作成の日" en "date of preparation of the general ledger"] «銀行法施行規則».«第三十四条の六十四の二十の総勘定元帳».«第三十四条の六十四の二十_総勘定元帳の作成の日»
+attribute [provision "34_64_20/1", term "総勘定元帳を廃棄した日" paraphrase "その作成の日から十年間保存" en "date of disposal of the general ledger"] «銀行法施行規則».«第三十四条の六十四の二十の総勘定元帳».«第三十四条の六十四の二十_総勘定元帳を廃棄した日»
 
 /-- 第三十四条の六十四の二十の判断に必要な事実: 総勘定元帳を作成し保存すべき者と、その総勘定元帳。 -/
 @[provision "34_64_20/1"]
@@ -47,6 +50,7 @@ structure «第三十四条の六十四の二十の事実» where
   /-- 作成した総勘定元帳。 -/
   «第三十四条の六十四の二十_作成した総勘定元帳» : «第三十四条の六十四の二十の総勘定元帳»
   deriving Repr, DecidableEq
+attribute [provision "34_64_20/1", term "電子決済等代行業者" en "status of the person preparing the general ledger as an electronic payment intermediary service provider"] «銀行法施行規則».«第三十四条の六十四の二十の事実».«第三十四条の六十四の二十_総勘定元帳を作成する者の資格»
 
 /-! ## 第三十四条の六十四の二十 -/
 
@@ -67,7 +71,7 @@ def «第三十四条の六十四の二十の保存期間» : Period := .years 1
 
 /-- 総勘定元帳を作成し、その作成の日から十年間保存した（作成し、かつ、保存期間の末日以前に廃棄していない。）。
 主体の地位を問わない義務の内容。 -/
-@[provision "34_64_20/1", term "総勘定元帳（電子決済等代行業）"
+@[provision "34_64_20/1", term "総勘定元帳" context "電子決済等代行業"
     en "general ledger (electronic payment intermediary services)"]
 def «第三十四条の六十四の二十_総勘定元帳を作成し保存した» (bk : «第三十四条の六十四の二十の総勘定元帳») : Prop :=
   bk.«第三十四条の六十四の二十_総勘定元帳を作成した» = true ∧
@@ -80,8 +84,7 @@ instance (bk : «第三十四条の六十四の二十の総勘定元帳») :
 
 /-- 電子決済等代行業者は、法第五十二条の六十一の十二の規定により、総勘定元帳を作成し、その作成の日から十年間
 保存しなければならない。期限の定めがないので、電子決済等代行業者である間、継続して負う義務とする。 -/
-@[provision "34_64_20/1", term "電子決済等代行業に関する帳簿書類の作成及び保存（施行規則）"
-    en "preparation and retention of books of electronic payment intermediary services (Ordinance)"]
+@[provision "34_64_20/1", term "総勘定元帳の作成及び保存" paraphrase "総勘定元帳を作成し、その作成の日から十年間保存しなければならない" en "preparation and retention of the general ledger"]
 def «第三十四条の六十四の二十の作成保存義務» (x : «第三十四条の六十四の二十の事実») : Option Deadline :=
   if «第三十四条の六十四の二十_総勘定元帳を作成する電子決済等代行業者» x then some .continuing else none
 
@@ -99,8 +102,7 @@ instance (x : «第三十四条の六十四の二十の事実») :
 
 /-- 法第五十二条の六十一の十二の内閣府令で定めるところにより帳簿書類を作成し保存している: 電子決済等代行業者が、
 総勘定元帳を作成し、その作成の日から十年間保存している。 -/
-@[provision "34_64_20/1", term "法第五十二条の六十一の十二の内閣府令で定めるところによる帳簿書類の作成及び保存"
-    en "preparation and retention of books as specified under Article 52-61-12 of the Act", defines «銀行法».«第五十二条の六十一の十二_内閣府令で定めるところによる»]
+@[provision "34_64_20/1", term "総勘定元帳を作成し、その作成の日から十年間保存している" paraphrase "総勘定元帳を作成し、その作成の日から十年間保存" en "has prepared the general ledger and retained it for ten years from the date of its preparation", defines «銀行法».«第五十二条の六十一の十二_内閣府令で定めるところによる»]
 def «第三十四条の六十四の二十_内閣府令で定めるところにより作成し保存している» (x : «第三十四条の六十四の二十の事実») :
     Prop :=
   «第三十四条の六十四の二十_総勘定元帳を作成する電子決済等代行業者» x ∧

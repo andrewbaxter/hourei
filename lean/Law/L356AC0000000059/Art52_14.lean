@@ -63,6 +63,7 @@ structure «第五十二条の十四第二項の命令の事実» where
   事項）。 -/
   «第五十二条の十四第二項_命ずる措置が業務の健全かつ適切な運営を確保するために必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_14/2", term "当該銀行主要株主がその総株主の議決権の百分の五十を超える議決権の保有者である銀行" en "bank to which the order is addressed"] «銀行法».«第五十二条の十四第二項の命令の事実».«第五十二条の十四第二項の命令の相手方の銀行の番号»
 
 /-- 第五十二条の十四: 一の銀行主要株主に対する一の命令に関する事実。 -/
 @[provision "52_14/1"]
@@ -96,12 +97,19 @@ structure «第五十二条の十四の命令の事実» where
   /-- 第二項: 第一項の命令をした後、銀行に対して措置を命ずるときは、その事実（そうでなければ none）。 -/
   «第五十二条の十四第二項の命令» : Option «第五十二条の十四第二項の命令の事実»
   deriving Repr, DecidableEq
+attribute [provision "52_14/1", term "当該銀行主要株主と内閣府令で定める特殊の関係のある会社" en "company having a special relationship with the bank major shareholder specified by Cabinet Office Order"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_内閣府令で定める特殊の関係のある会社の番号»
+attribute [provision "52_14/1", term "業務又は財産の状況" en "business or financial condition relied on"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の判断の基礎とした状況»
+attribute [provision "52_14/1", term "当該銀行の業務の健全かつ適切な運営を確保するため特に必要があると認める" en "deems it particularly necessary to ensure the sound and appropriate operation of the bank"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_業務の健全かつ適切な運営を確保するため特に必要があると認める»
+attribute [provision "52_14/2", term "命令をした日" paraphrase "前項の規定による命令をした" en "date of the order"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の命令の日»
+attribute [provision "52_14/1", term "命令の内容" paraphrase "改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずる" en "content of the order"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の命令の内容»
+attribute [provision "52_14/1", term "措置を講ずべき事項を示した" paraphrase "措置を講ずべき事項及び期限を示して" en "has indicated the matters on which measures are to be taken"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_措置を講ずべき事項を示した»
+attribute [provision "52_14/1", term "改善計画が提出されている" paraphrase "提出された改善計画" en "an improvement plan has been submitted"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_改善計画が提出されている»
 
 /-! ## 第一項 -/
 
 /-- 第一項括弧書: 銀行主要株主（銀行の総株主の議決権の百分の五十を超える議決権の保有者に限る。以下この条に
 おいて同じ。）。h は銀行 b のこの条の銀行主要株主である。 -/
-@[provision "52_14/1", term "銀行主要株主（総株主の議決権の百分の五十を超える議決権の保有者に限る。）"
+@[provision "52_14/1", term "銀行主要株主" context "総株主の議決権の百分の五十を超える議決権の保有者に限る。"
     en "bank major shareholder holding more than fifty percent of the voting rights"]
 def «第五十二条の十四の銀行主要株主» (w : «関係者») (h b : «主体») : Prop :=
   «銀行主要株主» w h b ∧ «過半数の議決権を保有する» w [h.«番号»] b
@@ -152,9 +160,7 @@ instance (x : «第五十二条の十四の命令の事実») : Decidable («第
 /-- 第一項: 銀行主要株主の業務又は財産の状況に照らして、当該銀行の業務の健全かつ適切な運営を確保するため
 特に必要があると認めるとき（判断を要する事項）。 -/
 @[provision "52_14/1",
-    term "銀行主要株主の業務又は財産の状況に照らし銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき"
-    en "when deemed particularly necessary, in light of the bank major shareholder's business or assets, to ensure sound and appropriate operation of the bank"
-    status "open"]
+    term "当該銀行の業務の健全かつ適切な運営を確保するため特に必要があると認める" en "deems it particularly necessary to ensure the sound and appropriate operation of the bank" status "open"]
 def «第五十二条の十四_特に必要があると認めるとき» (x : «第五十二条の十四の命令の事実») : Prop :=
   «第五十二条の十四の銀行主要株主» x.«第五十二条の十四の関係者» x.«第五十二条の十四の命令の相手方»
       x.«第五十二条の十四の当該銀行» ∧
@@ -166,7 +172,7 @@ instance (x : «第五十二条の十四の命令の事実») :
   unfold «第五十二条の十四_特に必要があると認めるとき»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_14/1", term "その必要の限度において（第五十二条の十四）"
+@[provision "52_14/1", term "その必要の限度において" context "第五十二条の十四"
     en "to the extent necessary (Article 52-14)" status "open"]
 def «第五十二条の十四_その必要の限度» (x : «第五十二条の十四の命令の事実») : Prop :=
   x.«第五十二条の十四_その必要の限度においてする» = true
@@ -175,7 +181,7 @@ instance (x : «第五十二条の十四の命令の事実») : Decidable («第
   unfold «第五十二条の十四_その必要の限度»; infer_instance
 
 /-- 第一項: 監督上必要な措置（判断を要する事項）。 -/
-@[provision "52_14/1", term "監督上必要な措置（第五十二条の十四）"
+@[provision "52_14/1", term "監督上必要な措置" context "第五十二条の十四"
     en "measures necessary for supervision (Article 52-14)" status "open"]
 def «第五十二条の十四_監督上必要な措置» (x : «第五十二条の十四の命令の事実») : Prop :=
   x.«第五十二条の十四_命ずる措置が監督上必要である» = true
@@ -202,8 +208,7 @@ instance (x : «第五十二条の十四の命令の事実») : Decidable («第
 確保するため特に必要があると認めるときは、その必要の限度において、当該銀行主要株主に対し、措置を講ずべき事項
 及び期限を示して、当該銀行の経営の健全性を確保するための改善計画の提出を求め、若しくは提出された改善計画の
 変更を命じ、又はその必要の限度において監督上必要な措置を命ずることができる。 -/
-@[provision "52_14/1", term "銀行主要株主に対する改善計画の提出の求め等"
-    en "request to a bank major shareholder to submit an improvement plan etc."]
+@[provision "52_14/1", term "銀行主要株主に対する改善計画の提出の求め等" paraphrase "改善計画の提出を求め" en "request to a bank major shareholder to submit an improvement plan etc."]
 def «第五十二条の十四第一項の命令をすることができる» (x : «第五十二条の十四の命令の事実») : Prop :=
   «第五十二条の十四_特に必要があると認めるとき» x ∧ «第五十二条の十四第一項の命令の要件» x
 
@@ -226,7 +231,7 @@ instance (x : «第五十二条の十四の命令の事実») (n : Nat) :
   unfold «第五十二条の十四第二項_過半数の議決権を保有される銀行»; infer_instance
 
 /-- 第二項: 前項の命令に係る措置の実施の状況に照らして必要があると認めるとき（判断を要する事項）。 -/
-@[provision "52_14/2", term "措置の実施の状況に照らして必要があると認めるとき（第五十二条の十四）"
+@[provision "52_14/2", term "措置の実施の状況に照らして必要があると認めるとき" context "第五十二条の十四"
     en "when deemed necessary in light of implementation of measures (Article 52-14)"
     status "open"]
 def «第五十二条の十四第二項_必要があると認めるとき» (c : «第五十二条の十四第二項の命令の事実») : Prop :=
@@ -237,7 +242,7 @@ instance (c : «第五十二条の十四第二項の命令の事実») :
   unfold «第五十二条の十四第二項_必要があると認めるとき»; infer_instance
 
 /-- 第二項: その業務の健全かつ適切な運営を確保するために必要な措置（判断を要する事項）。 -/
-@[provision "52_14/2", term "業務の健全かつ適切な運営を確保するために必要な措置（第五十二条の十四）"
+@[provision "52_14/2", term "業務の健全かつ適切な運営を確保するために必要な措置" context "第五十二条の十四"
     en "measures necessary to ensure sound and appropriate operation of business (Article 52-14)"
     status "open"]
 def «第五十二条の十四第二項_業務の健全かつ適切な運営を確保するために必要な措置»
@@ -252,8 +257,7 @@ instance (c : «第五十二条の十四第二項の命令の事実») :
 実施の状況に照らして必要があると認めるときは、当該銀行主要株主がその総株主の議決権の百分の五十を超える
 議決権の保有者である銀行に対し、その業務の健全かつ適切な運営を確保するために必要な措置を命ずることができる。
 第二項の命令がなければ成立しない。 -/
-@[provision "52_14/2", term "銀行主要株主が過半数の議決権を保有する銀行に対する措置命令"
-    en "order to a bank majority-owned by a bank major shareholder"]
+@[provision "52_14/2", term "銀行主要株主が過半数の議決権を保有する銀行に対する措置命令" paraphrase "当該銀行主要株主がその総株主の議決権の百分の五十を超える議決権の保有者である銀行に対し" en "order to a bank majority-owned by a bank major shareholder"]
 def «第五十二条の十四第二項の命令をすることができる» (x : «第五十二条の十四の命令の事実») : Prop :=
   «第五十二条の十四第一項の命令をすることができる» x ∧
   ∃ c ∈ x.«第五十二条の十四第二項の命令».toList,

@@ -101,6 +101,7 @@ structure «包括信用購入あつせんに係る業務の受託» where
   /-- 受けた委託が、その者の包括信用購入あつせんに係る業務の委託であるか。 -/
   «包括信用購入あつせんに係る業務の委託を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "40/9", term "包括信用購入あつせんに係る業務の委託を受けた" en "has been entrusted with business relating to comprehensive credit purchase intermediation"] «割賦販売法».«第四十条».«包括信用購入あつせんに係る業務の受託».«包括信用購入あつせんに係る業務の委託を受けた»
 
 /-- 第九項: 包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者。 -/
 @[provision "40/9", term "包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者"
@@ -122,13 +123,14 @@ inductive «個別信用購入あつせん業者との関係» where
   deriving Repr, DecidableEq
 
 /-- 第十項: 密接関係者に当たるかを判断される者に関する事実。 -/
-@[provision "40/10"]
+@[provision "40/10", party]
 structure «密接関係者の事実» where
   /-- その者が関係を有する個別信用購入あつせん業者。 -/
   «関係を有する個別信用購入あつせん業者» : «個別信用購入あつせんを行う者»
   /-- その者と当該個別信用購入あつせん業者との関係。 -/
   «関係» : «個別信用購入あつせん業者との関係»
   deriving Repr, DecidableEq
+attribute [provision "40/10", term "個別信用購入あつせん業者と密接な関係" en "close relationship with the individual credit purchase intermediary"] «割賦販売法».«第四十条».«密接関係者の事実».«関係»
 
 /-- 第十項: 個別信用購入あつせん業者と密接な関係を有する者として政令で定める者（割賦販売法施行令が定める。）。 -/
 @[provision "40/10", term "個別信用購入あつせん業者と密接な関係を有する者として政令で定める者"
@@ -157,7 +159,7 @@ instance (x : «密接関係者の事実») : Decidable («密接関係者» x) 
 /-! ## 判断を要する事項・委任事項 -/
 
 /-- 第一項〜第十項: 政令で定めるところにより（割賦販売法施行令が定める。報告の徴収がその定めによるか。）。 -/
-@[provision "40/1", term "政令で定めるところにより（報告の徴収）"
+@[provision "40/1", term "政令で定めるところにより" context "報告の徴収"
     en "as specified by Cabinet Order (collection of reports)" status "delegated"]
 def «政令で定めるところによる» (b : Bool) : Prop := b = true
 
@@ -165,7 +167,7 @@ instance (b : Bool) : Decidable («政令で定めるところによる» b) := 
   unfold «政令で定めるところによる»; infer_instance
 
 /-- 第一項等: この法律の施行に必要な限度において／その必要な限度において（判断を要する事項）。 -/
-@[provision "40/1", term "必要な限度において（報告の徴収）" en "to the extent necessary (collection of reports)"
+@[provision "40/1", term "必要な限度において" context "報告の徴収" en "to the extent necessary (collection of reports)"
     status "open"]
 def «必要な限度においてする» (b : Bool) : Prop := b = true
 
@@ -173,7 +175,7 @@ instance (b : Bool) : Decidable («必要な限度においてする» b) := by
   unfold «必要な限度においてする»; infer_instance
 
 /-- 第二項・第四項・第六項: 意見を述べるため必要があると認めるとき（判断を要する事項）。 -/
-@[provision "40/2", term "意見を述べるため必要があると認めるとき（報告の徴収）"
+@[provision "40/2", term "意見を述べるため必要があると認めるとき" context "報告の徴収"
     en "when deemed necessary in order to state an opinion (collection of reports)" status "open"]
 def «意見を述べるため必要がある» (b : Bool) : Prop := b = true
 
@@ -512,6 +514,10 @@ structure «報告の徴収» where
   参考となるべきもの等）に関するものであるか。 -/
   «根拠の項の定める事項に関する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "40/1", term "報告の徴収をする大臣" paraphrase "主務大臣" en "minister collecting the report"] «割賦販売法».«第四十条».«報告の徴収».«する大臣»
+attribute [provision "40/14", term "報告の徴収をする日" paraphrase "報告の徴収" en "date of collecting the report"] «割賦販売法».«第四十条».«報告の徴収».«報告の徴収をする日»
+attribute [provision "40/3", term "帳簿、書類その他の物件の提出を命ずる" en "orders the submission of books, documents or other articles"] «割賦販売法».«第四十条».«報告の徴収».«物件の提出を求める»
+attribute [provision "40/1", term "その業務に関するものである" paraphrase "その業務に関し" en "concerns the matters specified in the paragraph on which it is based"] «割賦販売法».«第四十条».«報告の徴収».«根拠の項の定める事項に関する»
 
 /-- 報告の徴収の根拠の項と、その項の相手方・その項に限つて問う事項。 -/
 @[provision "40/1"]
@@ -556,6 +562,7 @@ structure «報告の徴収の事実» where
   /-- 根拠の項と相手方等。 -/
   «根拠» : «根拠»
   deriving Repr, DecidableEq
+attribute [provision "40/14", term "報告の徴収の根拠となる規定" paraphrase "第二項若しくは第六項の規定による報告の徴収" en "provision on which the collection of reports is based"] «割賦販売法».«第四十条».«報告の徴収の事実».«根拠»
 
 /-- 報告のみを求める（物件の提出を求めない）。 -/
 @[provision "40/1"]
@@ -568,7 +575,7 @@ instance (o : «報告の徴収») : Decidable («報告のみを求める» o) 
 
 /-- 第一項: 主務大臣は、この法律の施行に必要な限度において、政令で定めるところにより、第二条第一項第一号に規定する
 割賦販売を業とする者に対し、その業務に関し報告をさせることができる。 -/
-@[provision "40/1", term "割賦販売を業とする者からの報告の徴収" en "collection of reports from installment sellers"]
+@[provision "40/1", term "割賦販売を業とする者からの報告の徴収" paraphrase "割賦販売を業とする者に対し、その業務に関し報告をさせることができる" en "collection of reports from installment sellers"]
 def «第一項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第一項» e p ts g l =>
@@ -583,8 +590,7 @@ instance (x : «報告の徴収の事実») : Decidable («第一項_報告を�
 /-- 第二項: 内閣総理大臣は、第二十条の二第四項又は第二十三条第四項の規定により意見を述べるため必要があると認める
 ときは、その必要な限度において、政令で定めるところにより、…許可割賦販売業者に対し、その業務に関し報告をさせることが
 できる。 -/
-@[provision "40/2", term "許可割賦販売業者からの内閣総理大臣による報告の徴収"
-    en "collection of reports by the Prime Minister from permitted installment sale business operators"]
+@[provision "40/2", term "許可割賦販売業者からの内閣総理大臣による報告の徴収" paraphrase "許可割賦販売業者に対し、その業務に関し報告をさせることができる" en "collection of reports by the Prime Minister from permitted installment sale business operators"]
 def «第二項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第二項» r n l g _ =>
@@ -598,8 +604,7 @@ instance (x : «報告の徴収の事実») : Decidable («第二項_報告を�
 
 /-- 第三項: 経済産業大臣は、この法律の施行に必要な限度において、政令で定めるところにより、包括信用購入あつせん業者
 又は個別信用購入あつせん業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずることができる。 -/
-@[provision "40/3", term "信用購入あつせん業者に対する報告又は物件の提出の命令"
-    en "order to credit purchase intermediaries to report or submit materials"]
+@[provision "40/3", term "信用購入あつせん業者に対する報告又は物件の提出の命令" paraphrase "包括信用購入あつせん業者又は個別信用購入あつせん業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずることができる" en "order to credit purchase intermediaries to report or submit materials"]
 def «第三項_報告又は物件の提出を命ずることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第三項» r g l =>
@@ -614,8 +619,7 @@ instance (x : «報告の徴収の事実») : Decidable («第三項_報告又�
 第四項の規定により意見を述べるため必要があると認めるときは、その必要な限度において、政令で定めるところにより、…包括
 信用購入あつせん業者又は…個別信用購入あつせん業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずる
 ことができる。 -/
-@[provision "40/4", term "信用購入あつせん業者に対する内閣総理大臣による報告又は物件の提出の命令"
-    en "order by the Prime Minister to credit purchase intermediaries to report or submit materials"]
+@[provision "40/4", term "信用購入あつせん業者に対する内閣総理大臣による報告又は物件の提出の命令" paraphrase "個別信用購入あつせん業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずることができる" en "order by the Prime Minister to credit purchase intermediaries to report or submit materials"]
 def «第四項_報告又は物件の提出を命ずることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第四項» r n l g _ =>
@@ -629,8 +633,7 @@ instance (x : «報告の徴収の事実») : Decidable («第四項_報告又�
 
 /-- 第五項: 経済産業大臣は、この法律の施行に必要な限度において、政令で定めるところにより、第三十五条の三の六十一の
 許可を受けた者又は指定受託機関に対し、その業務に関し報告をさせることができる。 -/
-@[provision "40/5", term "前払式特定取引業者又は指定受託機関からの報告の徴収"
-    en "collection of reports from permitted prepaid specified transaction operators or designated trustee agencies"]
+@[provision "40/5", term "前払式特定取引業者又は指定受託機関からの報告の徴収" paraphrase "第三十五条の三の六十一の許可を受けた者又は指定受託機関に対し、その業務に関し報告をさせることができる" en "collection of reports from permitted prepaid specified transaction operators or designated trustee agencies"]
 def «第五項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第五項» r g l =>
@@ -645,8 +648,7 @@ instance (x : «報告の徴収の事実») : Decidable («第五項_報告を�
 /-- 第六項: 内閣総理大臣は、第三十五条の三の六十二において準用する第二十条の二第四項又は第二十三条第四項の規定により
 意見を述べるため必要があると認めるときは、その必要な限度において、政令で定めるところにより、…第三十五条の三の六十一
 の許可を受けた者に対し、その業務に関し報告をさせることができる。 -/
-@[provision "40/6", term "前払式特定取引業者からの内閣総理大臣による報告の徴収"
-    en "collection of reports by the Prime Minister from permitted prepaid specified transaction operators"]
+@[provision "40/6", term "前払式特定取引業者からの内閣総理大臣による報告の徴収" paraphrase "第三十五条の三の六十一の許可を受けた者に対し、その業務に関し報告をさせることができる" en "collection of reports by the Prime Minister from permitted prepaid specified transaction operators"]
 def «第六項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第六項» r n l g _ =>
@@ -661,8 +663,7 @@ instance (x : «報告の徴収の事実») : Decidable («第六項_報告を�
 /-- 第七項: 経済産業大臣は、この法律の施行に必要な限度において、政令で定めるところにより、クレジットカード番号等
 取扱業者（包括信用購入あつせん業者を除く。）又はクレジットカード番号等取扱受託業者に対し、クレジットカード番号等の
 適切な管理等の状況に関し報告をさせることができる。 -/
-@[provision "40/7", term "クレジットカード番号等取扱業者等からの報告の徴収"
-    en "collection of reports from credit card number handlers and their contractors"]
+@[provision "40/7", term "クレジットカード番号等取扱業者等からの報告の徴収" paraphrase "クレジットカード番号等の適切な管理等の状況に関し報告をさせることができる" en "collection of reports from credit card number handlers and their contractors"]
 def «第七項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第七項» r g l =>
@@ -676,8 +677,7 @@ instance (x : «報告の徴収の事実») : Decidable («第七項_報告を�
 
 /-- 第八項: 経済産業大臣は、この法律の施行に必要な限度において、政令で定めるところにより、クレジットカード番号等
 取扱契約締結事業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずることができる。 -/
-@[provision "40/8", term "クレジットカード番号等取扱契約締結事業者に対する報告又は物件の提出の命令"
-    en "order to credit card number handling contract operators to report or submit materials"]
+@[provision "40/8", term "クレジットカード番号等取扱契約締結事業者に対する報告又は物件の提出の命令" paraphrase "クレジットカード番号等取扱契約締結事業者に対し、その業務に関し報告又は帳簿、書類その他の物件の提出を命ずることができる" en "order to credit card number handling contract operators to report or submit materials"]
 def «第八項_報告又は物件の提出を命ずることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第八項» p g l =>
@@ -692,8 +692,7 @@ instance (x : «報告の徴収の事実») : Decidable («第八項_報告又�
 /-- 第九項: 経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、政令で定める
 ところにより、包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者に対し、その委託を受けた
 包括信用購入あつせんに係る業務に関し報告をさせることができる。 -/
-@[provision "40/9", term "包括信用購入あつせん業者の受託者からの報告の徴収"
-    en "collection of reports from persons entrusted by comprehensive credit purchase intermediaries"]
+@[provision "40/9", term "包括信用購入あつせん業者の受託者からの報告の徴収" paraphrase "その委託を受けた包括信用購入あつせんに係る業務に関し報告をさせることができる" en "collection of reports from persons entrusted by comprehensive credit purchase intermediaries"]
 def «第九項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第九項» k s l g =>
@@ -708,8 +707,7 @@ instance (x : «報告の徴収の事実») : Decidable («第九項_報告を�
 /-- 第十項: 経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、政令で定める
 ところにより、…密接関係者に対し、当該個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の
 遵守の状況に関し参考となるべき報告又は帳簿、書類その他の資料の提出を命ずることができる。 -/
-@[provision "40/10", term "密接関係者に対する報告又は資料の提出の命令"
-    en "order to closely related persons to report or submit materials"]
+@[provision "40/10", term "密接関係者に対する報告又は資料の提出の命令" paraphrase "参考となるべき報告又は帳簿、書類その他の資料の提出を命ずることができる" en "order to closely related persons to report or submit materials"]
 def «第十項_報告又は資料の提出を命ずることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第十項» m s l g =>
@@ -724,8 +722,7 @@ instance (x : «報告の徴収の事実») : Decidable («第十項_報告又�
 /-- 第十一項: 経済産業大臣は、特定信用情報提供等業務の適正な運営を確保するため必要があると認めるときは、指定信用情報
 機関に対し、その業務又は財産に関し報告又は帳簿、書類その他の物件の提出を命ずることができる（指定信用情報機関である
 かは報告の徴収をする日に判断する。）。 -/
-@[provision "40/11", term "指定信用情報機関に対する報告又は物件の提出の命令"
-    en "order to a designated credit information agency to report or submit materials"]
+@[provision "40/11", term "指定信用情報機関に対する報告又は物件の提出の命令" paraphrase "指定信用情報機関に対し、その業務又は財産に関し報告又は帳簿、書類その他の物件の提出を命ずることができる" en "order to a designated credit information agency to report or submit materials"]
 def «第十一項_報告又は物件の提出を命ずることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第十一項» m n =>
@@ -740,8 +737,7 @@ instance (x : «報告の徴収の事実») : Decidable («第十一項_報告�
 /-- 第十二項: 経済産業大臣は、特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるときは、その必要
 な限度において、加入包括信用購入あつせん業者、…又は第三十五条の三の四十二各項の規定による委託を受けた者に対し、当該
 指定信用情報機関の業務又は財産に関し参考となるべき報告をさせることができる。 -/
-@[provision "40/12", term "指定信用情報機関の利用者等からの報告の徴収"
-    en "collection of reports from users and contractors of a designated credit information agency"]
+@[provision "40/12", term "指定信用情報機関の利用者等からの報告の徴収" paraphrase "当該指定信用情報機関の業務又は財産に関し参考となるべき報告をさせることができる" en "collection of reports from users and contractors of a designated credit information agency"]
 def «第十二項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第十二項» r s l =>
@@ -755,8 +751,7 @@ instance (x : «報告の徴収の事実») : Decidable («第十二項_報告�
 
 /-- 第十三項: 経済産業大臣は、認定業務の適正な運営を確保するため必要があると認めるときは、認定割賦販売協会に対し、
 その業務又は財産に関し報告をさせることができる。 -/
-@[provision "40/13", term "認定割賦販売協会からの報告の徴収"
-    en "collection of reports from a certified installment sales association"]
+@[provision "40/13", term "認定割賦販売協会からの報告の徴収" paraphrase "認定割賦販売協会に対し、その業務又は財産に関し報告をさせることができる" en "collection of reports from a certified installment sales association"]
 def «第十三項_報告をさせることができる» (x : «報告の徴収の事実») : Prop :=
   match x.«根拠» with
   | .«第十三項» a n =>
@@ -786,8 +781,7 @@ instance (x : «報告の徴収の事実») : Decidable («第十四項_第二�
 
 /-- 第十四項: 内閣総理大臣は、第二項若しくは第六項の規定による報告の徴収をしようとするとき又は第四項の規定による
 報告若しくは帳簿、書類その他の物件の提出を命じようとするときは、あらかじめ、経済産業大臣に協議しなければならない。 -/
-@[provision "40/14", term "報告の徴収についての経済産業大臣への協議"
-    en "consultation with the Minister of Economy, Trade and Industry on collection of reports"]
+@[provision "40/14", term "報告の徴収についての経済産業大臣への協議" paraphrase "あらかじめ、経済産業大臣に協議しなければならない" en "consultation with the Minister of Economy, Trade and Industry on collection of reports"]
 def «第十四項の協議義務» (x : «報告の徴収の事実») : Option Deadline :=
   if «第十四項_第二項等の報告の徴収をしようとする» x then
     some (.inAdvanceOf x.«徴収».«報告の徴収をする日»)

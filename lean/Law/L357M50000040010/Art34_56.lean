@@ -53,6 +53,8 @@ structure «第三十四条の五十六_所属銀行に対する命令» where
   /-- 命令又は処分（法第二十六条第一項、第二十七条又は第五十二条の三十四第一項若しくは第四項）。 -/
   «第三十四条の五十六_命令の内容» : «第十七条_休止に係る命令»
   deriving Repr, DecidableEq
+attribute [provision "34_56/2/1", term "停止を命ぜられた所属銀行" paraphrase "所属銀行が業務の全部又は一部の停止を命ぜられた" en "principal bank ordered to suspend business"] «銀行法施行規則».«第三十四条の五十六_所属銀行に対する命令».«第三十四条の五十六_命令を受けた銀行の番号»
+attribute [provision "34_56/2/1", term "所属銀行が受けた停止の命令" paraphrase "法第二十六条第一項、第二十七条又は第五十二条の三十四第一項若しくは第四項の規定により" en "order received by the principal bank"] «銀行法施行規則».«第三十四条の五十六_所属銀行に対する命令».«第三十四条の五十六_命令の内容»
 
 /-- 第一項各号: 届出書に記載した事項。 -/
 @[provision "34_56/1"]
@@ -68,6 +70,11 @@ structure «第三十四条の五十六_届出書の記載» where
   /-- 第五号: 法第五十二条の四十七第一項の規定による掲示及び閲覧に供する措置の方法を記載したか。 -/
   «第三十四条の五十六_掲示及び閲覧に供する措置の方法を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_56/1/1", term "休止する営業所又は事務所の名称及び所在地を記載した" paraphrase "全部又は一部を休止する営業所又は事務所の名称及び所在地" en "has stated the name and location of the office suspending business"] «銀行法施行規則».«第三十四条の五十六_届出書の記載».«第三十四条の五十六_休止する営業所又は事務所の名称及び所在地を記載した»
+attribute [provision "34_56/1/2", term "休止の理由を記載した" paraphrase "休止の理由" en "has stated the reason for the suspension"] «銀行法施行規則».«第三十四条の五十六_届出書の記載».«第三十四条の五十六_休止の理由を記載した»
+attribute [provision "34_56/1/3", term "休止期間を記載した" paraphrase "休止期間" en "has stated the suspension period"] «銀行法施行規則».«第三十四条の五十六_届出書の記載».«第三十四条の五十六_休止期間を記載した»
+attribute [provision "34_56/1/4", term "業務再開予定日又は業務再開日を記載した" paraphrase "業務再開予定日又は業務再開日" en "has stated the scheduled or actual date of resumption of business"] «銀行法施行規則».«第三十四条の五十六_届出書の記載».«第三十四条の五十六_業務再開予定日又は業務再開日を記載した»
+attribute [provision "34_56/1/5", term "掲示及び閲覧に供する措置の方法を記載した" paraphrase "掲示及び閲覧に供する措置の方法" en "has stated the method of posting and making available for public inspection"] «銀行法施行規則».«第三十四条の五十六_届出書の記載».«第三十四条の五十六_掲示及び閲覧に供する措置の方法を記載した»
 
 /-- 本条の判断に必要な、特定銀行代理業者の一の営業所又は事務所における臨時の休止又は再開に関する事実。 -/
 @[provision "34_56/1"]
@@ -99,6 +106,12 @@ structure «第三十四条の五十六の臨時休業等の事実» where
   /-- 第四項: 閲覧に供する措置を当該特定銀行代理業者のウェブサイトに掲載する方法によりしたか。 -/
   «第三十四条の五十六_閲覧に供する措置をウェブサイトに掲載する方法によりした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_56/1", term "届出書を提出した先" paraphrase "金融庁長官等" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_届出書を提出した先»
+attribute [provision "34_56/2/2", term "業務を休止する時" paraphrase "当該休日又は時間における業務の全部又は一部を休止する" en "time at which business is suspended"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_休止する時»
+attribute [provision "34_56/2/2", term "特定銀行代理行為に係る業務の全部又は一部を営む" en "conducts all or part of the specified bank agency business on such holidays or hours"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_営業所又は事務所が当該休日又は時間に業務を営む»
+attribute [provision "34_56/2/4", term "休業期間の営業日数" paraphrase "休業期間が一営業日以内" en "number of business days in the closure period"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_休業期間の営業日数»
+attribute [provision "34_56/2/6", term "法第五十二条の五十六第一項の規定による停止の命令" paraphrase "法第五十二条の五十六第一項の規定により特定銀行代理行為に係る業務の全部又は一部の停止を命ぜられた" en "order received under Article 52-56(1) of the Act"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_受けた法第五十二条の五十六第一項の処分»
+attribute [provision "34_56/4", term "閲覧に供する措置をウェブサイトに掲載する方法によりした" paraphrase "当該特定銀行代理業者のウェブサイトに掲載する方法により" en "has taken the measure for public inspection by posting on its website"] «銀行法施行規則».«第三十四条の五十六の臨時休業等の事実».«第三十四条の五十六_閲覧に供する措置をウェブサイトに掲載する方法によりした»
 
 /-- 法第五十二条の四十六の事実（休止する者に関するもの）。 -/
 @[provision "34_56/1"]
@@ -202,7 +215,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
   unfold «第三十四条の五十六第二項第三号»; infer_instance
 
 /-- 第二項第四号: 業務が速やかに再開されることが確実に見込まれる（判断を要する。）。 -/
-@[provision "34_56/2/4", term "業務が速やかに再開されることが確実に見込まれる（特定銀行代理業者）"
+@[provision "34_56/2/4", term "業務が速やかに再開されることが確実に見込まれる" context "特定銀行代理業者"
     en "prompt resumption of business is certainly expected (specified bank agent)" status "open"]
 def «第三十四条の五十六第二項第四号_速やかな再開が確実に見込まれる» (x : «第三十四条の五十六の臨時休業等の事実») :
     Prop :=
@@ -223,8 +236,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
 /-- 第二項第五号: 台風、地震その他の異常な気象、海象又は地象により営業所又は事務所においてその業務を営むことが
 当該営業所又は事務所の役員、職員又は利用者の生命又は身体に重大な危険を生じさせるおそれがあることにより当該営業所
 又は事務所の業務の全部又は一部を休止する場合（判断を要する。）。 -/
-@[provision "34_56/2/5", term "異常な気象等により生命又は身体に重大な危険を生じさせるおそれ（特定銀行代理業者）"
-    en "risk of serious danger to life or body due to abnormal weather etc. (specified bank agent)" status "open"]
+@[provision "34_56/2/5", term "生命又は身体に重大な危険を生じさせるおそれがある" context "特定銀行代理業者" en "poses a risk of serious danger to life or body due to abnormal weather or the like" status "open"]
 def «第三十四条の五十六第二項第五号» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   x.«第三十四条の五十六_異常な気象等により生命又は身体に重大な危険を生じさせるおそれがあることにより休止する» = true
 
@@ -256,8 +268,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
 
 /-- 第二項: 法第五十二条の四十七第一項に規定する内閣府令で定める場合（次項に規定する内閣府令で定める場合を除く。）
 は、次に掲げる場合（第一号〜第六号のいずれか）とする。 -/
-@[provision "34_56/2", term "特定銀行代理業者の臨時休業等の届出等を要しない場合"
-    en "cases exempt from notification of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項の内閣府令で定める場合»]
+@[provision "34_56/2", term "内閣府令で定める場合" context "特定銀行代理業者の臨時休業等の届出等を要しない場合" en "cases exempt from notification of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項の内閣府令で定める場合»]
 def «第三十四条の五十六第二項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の五十六第二項第一号» x ∨ «第三十四条の五十六第二項第二号» x ∨ «第三十四条の五十六第二項第三号» x ∨
     «第三十四条の五十六第二項第四号» x ∨ «第三十四条の五十六第二項第五号» x ∨ «第三十四条の五十六第二項第六号» x
@@ -269,8 +280,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
 
 /-- 第三項: 法第五十二条の四十七第一項に規定するその他の内閣府令で定める場合は、第三十四条の四十第三項各号に掲げる
 場合とする（当該特定銀行代理業者についての第三十四条の四十の事実に同項を適用する。）。 -/
-@[provision "34_56/3", term "特定銀行代理業者の臨時休業等の閲覧を要しない場合"
-    en "cases exempt from public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»]
+@[provision "34_56/3", term "その他の内閣府令で定める場合" context "特定銀行代理業者の臨時休業等の閲覧を要しない場合" en "cases exempt from public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»]
 def «第三十四条の五十六第三項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の四十第三項_内閣府令で定める場合»
     («第三十四条の五十六_法第五十二条の四十六の事実» x).«第五十二条の四十六_第三十四条の四十の事実»
@@ -299,8 +309,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») : Deci
   unfold «第三十四条の五十六第五項第二号»; infer_instance
 
 /-- 第五項: 法第五十二条の四十七第二項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "34_56/5", term "特定銀行代理業者の臨時休業等の掲示及び閲覧を要しない場合"
-    en "cases exempt from posting and public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第二項の内閣府令で定める場合»]
+@[provision "34_56/5", term "内閣府令で定める場合" context "特定銀行代理業者の臨時休業等の掲示及び閲覧を要しない場合" en "cases exempt from posting and public inspection of temporary closure (specified bank agent)", defines «銀行法».«第五十二条の四十七第二項の内閣府令で定める場合»]
 def «第三十四条の五十六第五項の場合» (x : «第三十四条の五十六の臨時休業等の事実») : Prop :=
   «第三十四条の五十六第五項第一号» x ∨ «第三十四条の五十六第五項第二号» x
 
@@ -331,8 +340,7 @@ def «第三十四条の五十六_法第五十二条の四十七の事実とし�
 
 /-- 第一項: 法第五十二条の四十七第一項の規定により届出を行う特定銀行代理業者は、各号に掲げる事項を記載した届出書を
 金融庁長官等に提出しなければならない。届出は同項により直ちにする。 -/
-@[provision "34_56/1", term "特定銀行代理業者の臨時休業等の届出書の提出"
-    en "filing of notification of temporary closure (specified bank agent)"]
+@[provision "34_56/1", term "次に掲げる事項を記載した届出書を金融庁長官等に提出しなければならない" en "filing of notification of temporary closure (specified bank agent)"]
 def «第三十四条の五十六第一項の提出義務» (x : «第三十四条の五十六の臨時休業等の事実») : Option Deadline :=
   «第五十二条の四十七第一項の届出義務» («第三十四条の五十六_法第五十二条の四十七の事実として» x)
 
@@ -403,8 +411,7 @@ instance (x : «第三十四条の五十六の臨時休業等の事実») :
 
 /-- 第四項: 特定銀行代理業者は、法第五十二条の四十七第一項の規定による閲覧に供する措置をするときは、当該特定銀行
 代理業者のウェブサイトに掲載する方法によりしなければならない。措置をする間の継続的な義務。 -/
-@[provision "34_56/4", term "特定銀行代理業者の臨時休業等のウェブサイトへの掲載"
-    en "posting of temporary closure on the specified bank agent's website"]
+@[provision "34_56/4", term "ウェブサイトに掲載する方法によりしなければならない" context "特定銀行代理業者の臨時休業等" en "posting of temporary closure on the specified bank agent's website"]
 def «第三十四条の五十六第四項の掲載義務» (x : «第三十四条の五十六の臨時休業等の事実») : Option Deadline :=
   if «第三十四条の五十六_特定銀行代理業者である» x ∧
       («第五十二条の四十七第一項の閲覧義務» («第三十四条の五十六_法第五十二条の四十七の事実として» x)).isSome then

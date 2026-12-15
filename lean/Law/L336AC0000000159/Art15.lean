@@ -78,6 +78,8 @@ structure «刑» where
   /-- 刑の執行の状況。 -/
   «執行の状況» : «刑の執行の状況»
   deriving Repr, DecidableEq
+attribute [provision "15/1/7", term "刑の種類" paraphrase "罰金の刑に処せられ" en "type of punishment"] «割賦販売法».«第十五条».«刑».«種類»
+attribute [provision "15/1/7", term "刑の執行の状況" paraphrase "その刑の執行を終わり、又は執行を受けることがなくなつた" en "status of execution of the sentence"] «割賦販売法».«第十五条».«刑».«執行の状況»
 
 /-- 第二十三条第一項又は第二項の規定による一の許可の取消し。 -/
 @[provision "15/1/6"]
@@ -85,6 +87,7 @@ structure «許可の取消し» where
   /-- 取消しの日（処分のあつた日）。 -/
   «取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "15/1/6", term "取消しの日" en "date of the revocation"] «割賦販売法».«第十五条».«許可の取消し».«取消しの日»
 
 /-- 第八号ハ: 役員であつた許可割賦販売業者が第二十三条第一項又は第二項の規定により許可を取り消された
 こと。 -/
@@ -95,9 +98,10 @@ structure «役員であつた許可割賦販売業者の許可の取消し» wh
   /-- 処分のあつた日より前にその許可割賦販売業者の役員であつた最後の日。 -/
   «処分のあつた日前に役員であつた最後の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "15/1/8/3", term "役員であつた最後の日" paraphrase "その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた" en "last day on which the person was an officer before the date of the disposition"] «割賦販売法».«第十五条».«役員であつた許可割賦販売業者の許可の取消し».«処分のあつた日前に役員であつた最後の日»
 
 /-- 法人の一の役員に関する事実（第八号）。 -/
-@[provision "15/1/8"]
+@[provision "15/1/8", party, aspect «自然人»]
 structure «役員» where
   /-- イ: その者（破産手続開始の決定を受けて復権を得ない者であるかは、同じ問いを持つ銀行法の構造
   `«銀行法».«自然人»` による。）。 -/
@@ -127,6 +131,7 @@ structure «法人としての事実» where
   /-- 第八号: 役員。 -/
   «役員» : List «役員»
   deriving Repr, DecidableEq
+attribute [provision "15/1/2", term "資本金又は出資の額" en "amount of stated capital or contributions"] «割賦販売法».«第十五条».«法人としての事実».«資本金又は出資の額»
 
 /-- 前払式割賦販売契約約款に関する事実。 -/
 @[provision "15/1/5"]
@@ -153,8 +158,7 @@ structure «状況» where
 
 /-- 第二号: 資本金又は出資の額が購入者の利益を保護するため必要かつ適当であると認められる金額で
 政令で定めるもの（割賦販売法施行令が定める。）。 -/
-@[provision "15/1/2", term "許可の基準として政令で定める資本金又は出資の額"
-    en "minimum capital specified by Cabinet Order" status "delegated"]
+@[provision "15/1/2", term "政令で定める資本金又は出資の額" paraphrase "購入者の利益を保護するため必要かつ適当であると認められる金額で政令で定めるもの" en "minimum capital specified by Cabinet Order" status "delegated"]
 def «政令で定める金額» (x : «状況») : Nat := x.«資本金又は出資の額について政令で定める金額»
 
 /-- 第二項: 前項第三号の資産の合計額は、政令で定めるところにより計算しなければならない。 -/
@@ -175,8 +179,7 @@ def «負債の合計額» (f : «法人としての事実») : Nat :=
 -- lint: allow duplicate-field 15/1/6 銀行法第五十二条の六十二の「指定の取消し」の日とは別の処分（本法第二十三条の許可の取消し）の日である
 
 /-- 第五号: 経済産業省令・内閣府令で定める基準（割賦販売法施行規則等が定める。）に適合する。 -/
-@[provision "15/1/5", term "前払式割賦販売契約約款の基準" en "standards for prepaid installment sale contract terms"
-    status "delegated"]
+@[provision "15/1/5", term "経済産業省令・内閣府令で定める基準に適合する" paraphrase "経済産業省令・内閣府令で定める基準に適合しない" en "conforms to the standards specified by Order of the Ministry of Economy, Trade and Industry and Cabinet Office Order" status "delegated"]
 def «約款の内容が基準に適合する» (y : «前払式割賦販売契約約款») : Prop :=
   y.«内容が経済産業省令内閣府令で定める基準に適合する»
 
@@ -348,10 +351,14 @@ structure «申請» where
   /-- 第三項: 通知にその理由を示したか。 -/
   «理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "15/3", term "許可又は不許可の処分" paraphrase "不許可の処分" en "disposition on the application"] «割賦販売法».«第十五条».«申請».«処分»
+attribute [provision "15/3", term "不許可の旨を通知した日" paraphrase "その旨を申請者に通知しなければならない" en "date of notifying the applicant of the refusal"] «割賦販売法».«第十五条».«申請».«不許可の旨を通知した日»
+attribute [provision "15/3", term "遅滞なく通知した" paraphrase "遅滞なく" en "has given the notice without delay"] «割賦販売法».«第十五条».«申請».«遅滞なく通知した»
+attribute [provision "15/3", term "理由を示した" paraphrase "その理由を示して" en "has stated the reasons in the notice"] «割賦販売法».«第十五条».«申請».«理由を示した»
 
 /-- 第一項: 経済産業大臣は、第十一条の許可の申請をした者が次の各号のいずれかに該当すると認めるときは、
 同条の許可をしてはならない。許可をした日に各号のいずれかに該当する者に許可をした（第一項に違反する）。 -/
-@[provision "15/1", term "前払式割賦販売業の許可の基準" en "criteria for permission for prepaid installment sale business"]
+@[provision "15/1", term "前払式割賦販売業の許可の基準" paraphrase "同条の許可をしてはならない" en "criteria for permission for prepaid installment sale business"]
 def «第一項の禁止に違反する» (a : «申請») : Prop :=
   match a.«処分» with
   | .«許可» d => «第一項各号のいずれかに該当する» d a.«状況»
@@ -362,7 +369,7 @@ instance (a : «申請») : Decidable («第一項の禁止に違反する» a) 
 
 /-- 第三項: 経済産業大臣は、第十一条の許可の申請があつた場合において、不許可の処分をしたときは、
 遅滞なく、その理由を示して、その旨を申請者に通知しなければならない。 -/
-@[provision "15/3", term "不許可の通知" en "notice of refusal of permission"]
+@[provision "15/3", term "不許可の通知" paraphrase "その旨を申請者に通知しなければならない" en "notice of refusal of permission"]
 def «第三項の義務» (a : «申請») : Option Deadline :=
   match a.«処分» with
   | .«不許可» _ => some .withoutDelay

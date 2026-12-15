@@ -33,6 +33,8 @@ structure «第五十二条の六十の営業所» where
   /-- 当該営業所に銀行代理業者に関する原簿を備え置いているか。 -/
   «第五十二条の六十_原簿を備え置いている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60/1", term "無人の営業所である" paraphrase "無人の営業所" en "is an unstaffed business office"] «銀行法».«第五十二条の六十の営業所».«第五十二条の六十_無人の営業所である»
+attribute [provision "52_60/1", term "原簿を備え置いている" paraphrase "備え置かなければならない" en "keeps the register of bank agents"] «銀行法».«第五十二条の六十の営業所».«第五十二条の六十_原簿を備え置いている»
 
 /-- 第五十二条の六十の判断に必要な、所属銀行とその営業所に関する事実。 -/
 @[provision "52_60/1"]
@@ -70,9 +72,7 @@ instance (x : «第五十二条の六十の事実») : Decidable («第五十二
   unfold «第五十二条の六十_所属銀行である»; infer_instance
 
 /-- 第一項括弧書: 内閣府令で定める営業所（無人の営業所のほか、原簿の備置きを要しないもの）。 -/
-@[provision "52_60/1", term "原簿を備え置くことを要しない内閣府令で定める営業所"
-    en "business offices specified by Cabinet Office Order exempt from keeping the register"
-    status "delegated"]
+@[provision "52_60/1", term "内閣府令で定める営業所" en "business offices specified by Cabinet Office Order exempt from keeping the register" status "delegated"]
 def «第五十二条の六十第一項_内閣府令で定める営業所» (o : «第五十二条の六十の営業所») : Prop :=
   o.«第五十二条の六十_内閣府令で定める営業所に当たる» = true
 
@@ -89,8 +89,7 @@ instance (o : «第五十二条の六十の営業所») : Decidable («第五十
   unfold «第五十二条の六十第一項_除かれる営業所»; infer_instance
 
 /-- 第一項: 原簿が内閣府令で定めるところによる（記載事項・様式・備置きの方法は内閣府令で定める）。 -/
-@[provision "52_60/1", term "銀行代理業者に関する原簿の様式等"
-    en "form and manner of the register of bank agents" status "delegated"]
+@[provision "52_60/1", term "銀行代理業者に関する原簿の様式等" paraphrase "内閣府令で定めるところにより" en "form and manner of the register of bank agents" status "delegated"]
 def «第五十二条の六十第一項_内閣府令で定めるところによる» (x : «第五十二条の六十の事実») : Prop :=
   x.«第五十二条の六十_原簿が内閣府令で定めるところによる» = true
 
@@ -120,8 +119,7 @@ instance (x : «第五十二条の六十の事実») : Decidable («第五十二
 /-! ## 第二項 -/
 
 /-- 第二項: その他の利害関係人（判断を要する事項）。 -/
-@[provision "52_60/2", term "原簿についての利害関係人" en "interested person regarding the register"
-    status "open"]
+@[provision "52_60/2", term "利害関係人" en "interested person regarding the register" status "open"]
 def «第五十二条の六十第二項_その他の利害関係人» (r : «第五十二条の六十の閲覧の求め») : Prop :=
   r.«第五十二条の六十_閲覧を求める者が利害関係を有する» = true
 
@@ -130,7 +128,7 @@ instance (r : «第五十二条の六十の閲覧の求め») :
   unfold «第五十二条の六十第二項_その他の利害関係人»; infer_instance
 
 /-- 第二項: 必要があるとき（判断を要する事項）。 -/
-@[provision "52_60/2", term "原簿の閲覧の必要" en "need to inspect the register" status "open"]
+@[provision "52_60/2", term "必要がある" en "has a need to inspect the register" status "open"]
 def «第五十二条の六十第二項_必要があるとき» (r : «第五十二条の六十の閲覧の求め») : Prop :=
   r.«第五十二条の六十_閲覧の必要がある» = true
 
@@ -140,8 +138,7 @@ instance (r : «第五十二条の六十の閲覧の求め») :
 
 /-- 第二項: 預金者等その他の利害関係人は、必要があるときは、所属銀行に対して、前項の原簿の閲覧を求めることが
 できる。r の求めがこれに当たる。 -/
-@[provision "52_60/2", term "銀行代理業者に関する原簿の閲覧の請求"
-    en "request to inspect the register of bank agents"]
+@[provision "52_60/2", term "原簿の閲覧を求める" en "requests inspection of the register of bank agents"]
 def «第五十二条の六十第二項_原簿の閲覧を求めることができる» (x : «第五十二条の六十の事実»)
     (r : «第五十二条の六十の閲覧の求め») : Prop :=
   («第五十二条の六十第一項の原簿の備置義務» x).isSome ∧

@@ -59,6 +59,8 @@ structure «第三十四条の五十三の十六_過去の外貨預金等の締�
   /-- その契約の締結の日。 -/
   «第三十四条の五十三の十六_過去の外貨預金等の締結の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_53_16/2", term "契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた" en "has received from the customer an expression of intention not to require the information to be stated in the post-contract document"] «銀行法施行規則».«第三十四条の五十三の十六_過去の外貨預金等の締結».«第三十四条の五十三の十六_過去の締結について締結時の情報の提供を要しない旨の意思の表明があつた»
+attribute [provision "34_53_16/2", term "当該締結の日" en "date of the conclusion"] «銀行法施行規則».«第三十四条の五十三の十六_過去の外貨預金等の締結».«第三十四条の五十三の十六_過去の外貨預金等の締結の日»
 
 /-- 第一項第一号: 一の特定預金等契約について第一号に当たるかの事実。 -/
 @[provision "34_53_16/1/1"]
@@ -74,6 +76,7 @@ structure «第三十四条の五十三の十六_第一号の事実» where
   /-- 第二項: 当該顧客との過去の外貨預金等に係る特定預金等契約の締結。 -/
   «第三十四条の五十三の十六_過去の外貨預金等の締結の一覧» : List «第三十四条の五十三の十六_過去の外貨預金等の締結»
   deriving Repr, DecidableEq
+attribute [provision "34_53_16/1/1", term "契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた" en "has received from the customer an expression of intention not to require the information to be stated in the post-contract document"] «銀行法施行規則».«第三十四条の五十三の十六_第一号の事実».«第三十四条の五十三の十六_締結時の情報の提供を要しない旨の意思の表明があつた»
 
 /-- 第一項第二号・第三項: 同一の内容の過去の特定預金等契約について、契約締結時の情報をどう扱つたか。 -/
 @[provision "34_53_16/1/2"]
@@ -94,6 +97,9 @@ structure «第三十四条の五十三の十六_過去の契約» where
   /-- 契約締結時の情報の扱い。 -/
   «第三十四条の五十三の十六_過去の契約の扱い» : «第三十四条の五十三の十六_同一の内容の契約の扱い»
   deriving Repr, DecidableEq
+attribute [provision "34_53_16/1/2", term "当該特定預金等契約と同一の内容である" paraphrase "当該特定預金等契約と同一の内容の特定預金等契約" en "has the same content as the specified deposit contract"] «銀行法施行規則».«第三十四条の五十三の十六_過去の契約».«第三十四条の五十三の十六_当該特定預金等契約と同一の内容である»
+attribute [provision "34_53_16/1/2", term "特定預金等契約の締結の日" paraphrase "特定預金等契約の締結前一年以内" en "date of conclusion of the earlier contract"] «銀行法施行規則».«第三十四条の五十三の十六_過去の契約».«第三十四条の五十三の十六_過去の契約の締結の日»
+attribute [provision "34_53_16/1/2", term "契約締結時の情報の提供の扱い" paraphrase "契約締結時交付書面に記載すべき事項に係る情報の提供を行つている" en "treatment of the post-contract information"] «銀行法施行規則».«第三十四条の五十三の十六_過去の契約».«第三十四条の五十三の十六_過去の契約の扱い»
 
 /-- 特定預金等契約が成立したときに、法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四ただし書の場合に
 当たるかの事実。 -/
@@ -345,8 +351,7 @@ instance (x : «第三十四条の五十三の十六の事実») : Decidable («
 
 /-- 第一項: 特定預金等契約が成立したときにおける法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四ただし
 書に規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第四号）とする。 -/
-@[provision "34_53_16/1", term "契約締結時の情報の提供を要しない場合（銀行代理業者・特定預金等契約の成立）"
-    en "cases where post-contract information is not required (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の四ただし書の場合»]
+@[provision "34_53_16/1", term "内閣府令で定める場合" context "契約締結時の情報の提供を要しない場合・銀行代理業者" en "cases where post-contract information is not required (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の四ただし書の場合»]
 def «第三十四条の五十三の十六_契約締結時の情報の提供を要しない場合» (x : «第三十四条の五十三の十六の事実») : Prop :=
   «第三十四条の五十三の十六_特定預金等契約が成立したとき» x ∧
     («第三十四条の五十三の十六第一号の場合» x ∨ «第三十四条の五十三の十六第二号の場合» x ∨

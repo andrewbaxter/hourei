@@ -27,6 +27,7 @@ structure «命令で定める経過措置» where
   （不確定概念）。 -/
   «合理的に必要と判断される範囲内» : Bool
   deriving Repr, DecidableEq
+attribute [provision "60/1", term "その命令で定められている" paraphrase "その命令で" en "is provided for in that order itself"] «銀行法».«命令で定める経過措置».«その命令で定められている»
 
 /-- 第六十条: この法律の規定に基づき命令を制定し、又は改廃する場合に該当する。 -/
 @[provision "60/1", term "この法律の規定に基づき命令を制定し、又は改廃する場合"

@@ -20,8 +20,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第十六条の十五 -/
 
 /-- 第十六条の十五: 法第五十二条の六十二第一項第八号に規定する政令で定める割合は、三分の一とする。 -/
-@[provision "16_15/1", term "異議を述べた銀行業関係業者の割合の上限（政令で定める割合）"
-    en "ratio of objecting bank-related businesses specified by Cabinet Order", defines «銀行法».«政令で定める割合»]
+@[provision "16_15/1", term "政令で定める割合" context "異議を述べた銀行業関係業者の割合" en "ratio of objecting bank-related businesses specified by Cabinet Order", defines «銀行法».«政令で定める割合»]
 def «第十六条の十五_政令で定める割合» : Rat := 1 / 3
 
 /-- 第十六条の十五・法第五十二条の六十二第一項第八号: 異議（合理的な理由が付されたものに限る。）を

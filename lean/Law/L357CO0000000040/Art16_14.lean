@@ -74,8 +74,7 @@ instance (k : «第十六条の十四_指定の種類») : Decidable («第十�
 /-- 第一項: 法第五十二条の六十二第一項第二号及び第四号ニ、第五十二条の六十六並びに第五十二条の八十三第三項に
 規定する政令で定めるもの（他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るもの）は、
 次に掲げるもの（第一号・第二号）とする。指定 k がこれに当たる。 -/
-@[provision "16_14/1", term "紛争解決等業務に相当する業務に係る他の法律の規定による指定として政令で定めるもの"
-    en "designations under other Acts for services equivalent to dispute resolution services specified by Cabinet Order", defines «銀行法».«政令で定める指定»]
+@[provision "16_14/1", term "政令で定めるもの" context "紛争解決等業務に相当する業務に係る他の法律の規定による指定" en "designations under other Acts for services equivalent to dispute resolution services specified by Cabinet Order", defines «銀行法».«政令で定める指定»]
 def «第十六条の十四_政令で定める指定» (k : «第十六条の十四_指定の種類») : Prop :=
   «第十六条の十四第一号の指定» k ∨ «第十六条の十四第二号の指定» k
 

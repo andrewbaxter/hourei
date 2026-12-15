@@ -63,7 +63,7 @@ instance (x : «第十三条の九の事実») (p : «主体») :
 
 /-- 第一項括弧書: q が t の親会社（財務諸表等規則第八条第三項に規定する親会社。t の意思決定機関を支配している
 会社等）である。t が q の子会社（同項）であることによる。 -/
-@[provision "13_9/1", term "親会社（財務諸表等規則第八条第三項）"
+@[provision "13_9/1", term "親会社" context "財務諸表等規則第八条第三項"
     en "parent company (Article 8(3) of the Financial Statements Regulation)"]
 def «第十三条の九_財務諸表等規則第八条第三項の親会社» (x : «第十三条の九の事実») (t q : «主体») : Prop :=
   ∃ f ∈ «第十三条の九_会社等の事実» x q, ∃ r ∈ f.«第一条の五_他の会社等との関係»,
@@ -103,8 +103,7 @@ instance (x : «第十三条の九の事実») (s q : «主体») :
 自身）又は当該同一人自身を合算子法人等とする法人等（当該同一人自身又は当該法人等が連結財務諸表提出会社に該当する
 場合に限る。）の親会社（財務諸表等規則第八条第三項に規定する親会社をいい、当該同一人自身（連結財務諸表提出会社に
 限る。）を合算子法人等とする法人等を除く。）とする。q がその者である。 -/
-@[provision "13_9/1", term "当該同一人自身を合算子法人等とする法人等に準ずる者として内閣府令で定める者"
-    en "person equivalent to an entity having the same person itself as aggregated subsidiary, specified by Cabinet Office Ordinance", defines «銀行法施行令».«合算子法人等とする法人等に準ずる者»]
+@[provision "13_9/1", term "令第四条第一項第一号ロに規定する内閣府令で定める者" en "person equivalent to an entity having the same person itself as aggregated subsidiary, specified by Cabinet Office Ordinance", defines «銀行法施行令».«合算子法人等とする法人等に準ずる者»]
 def «第十三条の九_合算子法人等とする法人等に準ずる者» (x : «第十三条の九の事実») (s q : «主体») : Prop :=
   ((«会社» s ∧ «第十三条の九_財務諸表等規則第八条第三項の親会社» x s q) ∨
     ∃ t ∈ x.«第十三条の九_関係者».«主体»,

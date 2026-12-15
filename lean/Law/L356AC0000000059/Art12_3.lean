@@ -40,6 +40,8 @@ structure «第十二条の三_指定に係る種別» where
   /-- その指定に係る紛争解決等業務の種別。 -/
   «指定に係る紛争解決等業務の種別» : «紛争解決等業務の種別»
   deriving Repr, DecidableEq
+attribute [provision "12_3/1/1", term "指定紛争解決機関" en "designated dispute resolution organization"] «銀行法».«第十二条の三_指定に係る種別».«指定を受けた機関の番号»
+attribute [provision "12_3/1/1", term "紛争解決等業務の種別" en "type of dispute resolution business"] «銀行法».«第十二条の三_指定に係る種別».«指定に係る紛争解決等業務の種別»
 
 /-- 第一項第一号: 「指定銀行業務紛争解決機関」とは、指定紛争解決機関であつてその紛争解決等業務の種別が
 銀行業務であるものをいう（以下この条において同じ。）。 -/
@@ -65,6 +67,7 @@ structure «第十二条の三_苦情処理措置の事実» where
   /-- これに準ずるものとして内閣府令で定める措置を講じているか（委任事項）。 -/
   «内閣府令で定める苦情処理措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12_3/1/2", term "従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせる" en "has persons listed in Article 52-73(3)(iii) give advice or guidance to employees handling customer complaints"] «銀行法».«第十二条の三_苦情処理措置の事実».«苦情の処理に従事する従業者に対する助言又は指導を行わせている»
 
 /-- 第一項第二号: 顧客との紛争の解決を図るために利用する一の手続。 -/
 @[provision "12_3/1/2"]
@@ -95,8 +98,7 @@ instance (t : «第十二条の三_紛争の解決を図る手続») : Decidable
   unfold «認証紛争解決手続»; infer_instance
 
 /-- 第一項第二号: 苦情処理措置に準ずるものとして内閣府令で定める措置（委任事項）。 -/
-@[provision "12_3/1/2", term "苦情処理措置に準ずるものとして内閣府令で定める措置"
-    en "measure equivalent to complaint handling specified by Cabinet Office Order" status "delegated"]
+@[provision "12_3/1/2", term "これに準ずるものとして内閣府令で定める措置" context "苦情処理措置" en "measure equivalent to complaint handling specified by Cabinet Office Order" status "delegated"]
 def «第十二条の三_内閣府令で定める苦情処理措置» (x : «第十二条の三_苦情処理措置の事実») : Prop :=
   x.«内閣府令で定める苦情処理措置を講じている»
 
@@ -105,8 +107,7 @@ instance (x : «第十二条の三_苦情処理措置の事実») :
   unfold «第十二条の三_内閣府令で定める苦情処理措置»; infer_instance
 
 /-- 第一項第二号: 紛争解決措置に準ずるものとして内閣府令で定める措置（委任事項）。 -/
-@[provision "12_3/1/2", term "紛争解決措置に準ずるものとして内閣府令で定める措置"
-    en "measure equivalent to dispute resolution specified by Cabinet Office Order" status "delegated"]
+@[provision "12_3/1/2", term "これに準ずるものとして内閣府令で定める措置" context "紛争解決措置" en "measure equivalent to dispute resolution specified by Cabinet Office Order" status "delegated"]
 def «第十二条の三_内閣府令で定める紛争解決措置» (x : «第十二条の三_紛争解決措置の事実») : Prop :=
   x.«内閣府令で定める紛争解決措置を講じている»
 
@@ -117,7 +118,7 @@ instance (x : «第十二条の三_紛争解決措置の事実») :
 /-- 第一項第二号: 「苦情処理措置」とは、顧客からの苦情の処理の業務に従事する使用人その他の従業者に
 対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずる
 ものとして内閣府令で定める措置をいう。 -/
-@[provision "12_3/1/2", term "苦情処理措置（銀行業務）" en "complaint handling measures (banking services)"]
+@[provision "12_3/1/2", term "苦情処理措置" context "銀行業務" en "complaint handling measures (banking services)"]
 def «第十二条の三_苦情処理措置» (x : «第十二条の三_苦情処理措置の事実») : Prop :=
   (x.«苦情の処理に従事する従業者に対する助言又は指導を行わせている» ∧
     «第三項第三号該当» x.«苦情の処理に従事する従業者に対する助言又は指導を行う者») ∨
@@ -128,7 +129,7 @@ instance (x : «第十二条の三_苦情処理措置の事実») : Decidable (�
 
 /-- 第一項第二号: 「紛争解決措置」とは、顧客との紛争の解決を認証紛争解決手続により図ること又はこれに
 準ずるものとして内閣府令で定める措置をいう。 -/
-@[provision "12_3/1/2", term "紛争解決措置（銀行業務）" en "dispute resolution measures (banking services)"]
+@[provision "12_3/1/2", term "紛争解決措置" context "銀行業務" en "dispute resolution measures (banking services)"]
 def «第十二条の三_紛争解決措置» (x : «第十二条の三_紛争解決措置の事実») : Prop :=
   (∃ t ∈ x.«顧客との紛争の解決を図る手続», «認証紛争解決手続» t) ∨
   «第十二条の三_内閣府令で定める紛争解決措置» x
@@ -163,6 +164,11 @@ structure «第十二条の三_事由» where
   /-- その時に、措置を講ずるために必要な期間として内閣総理大臣が定めた期間の末日。 -/
   «措置を講ずるために必要な期間として内閣総理大臣が定めた期間の末日» : Date
   deriving Repr, DecidableEq
+attribute [provision "12_3/3/1", term "処分の種類" paraphrase "紛争解決等業務の廃止の認可又は第五十二条の八十四第一項の規定による指定の取消し" en "type of disposition"] «銀行法».«第十二条の三_事由».«第十二条の三_事由の種類»
+attribute [provision "12_3/3/2", term "指定銀行業務紛争解決機関" en "designated dispute resolution organization concerned"] «銀行法».«第十二条の三_事由».«事由に係る機関の番号»
+attribute [provision "12_3/1/1", term "紛争解決等業務の種別" en "type of dispute resolution business of the designation"] «銀行法».«第十二条の三_事由».«事由に係る指定の種別»
+attribute [provision "12_3/3/2", term "その認可又は取消しの時" en "time of the approval, revocation or designation"] «銀行法».«第十二条の三_事由».«事由の日»
+attribute [provision "12_3/3/2", term "措置を講ずるために必要な期間として内閣総理大臣が定めた期間の末日" paraphrase "措置を講ずるために必要な期間として内閣総理大臣が定める期間" en "last day of the period set by the Prime Minister as necessary for taking the measures"] «銀行法».«第十二条の三_事由».«措置を講ずるために必要な期間として内閣総理大臣が定めた期間の末日»
 
 /-! ## 事実 -/
 
@@ -188,6 +194,8 @@ structure «第十二条の三の事実» where
   /-- 第三項: 生じた事由（処分）。 -/
   «第十二条の三_生じた事由» : List «第十二条の三_事由»
   deriving Repr, DecidableEq
+attribute [provision "12_3/1", term "判断の基準日" paraphrase "措置を講じなければならない" en "reference date"] «銀行法».«第十二条の三の事実».«第十二条の三_基準日»
+attribute [provision "12_3/2", term "商号又は名称を公表している指定銀行業務紛争解決機関" paraphrase "指定銀行業務紛争解決機関の商号又は名称を公表しなければならない" en "designated dispute resolution organization whose name is published"] «銀行法».«第十二条の三の事実».«商号又は名称を公表している機関の番号»
 
 /-! ## 第一項 -/
 
@@ -341,8 +349,7 @@ instance (x : «第十二条の三の事実») : Decidable («第十二条の三
 
 /-- 第三項: 第一項の規定は、次の各号に掲げる場合の区分に応じ、当該各号に定める期間においては、適用
 しない。 -/
-@[provision "12_3/3", term "第十二条の三第一項の適用除外期間"
-    en "period in which Article 12-3(1) does not apply"]
+@[provision "12_3/3", term "当該各号に定める期間においては、適用しない" en "is within a period in which paragraph 1 does not apply"]
 def «第十二条の三第一項を適用しない期間» (x : «第十二条の三の事実») : Prop :=
   «第十二条の三第三項第一号に定める期間» x ∨ «第十二条の三第三項第二号に定める期間» x ∨
   «第十二条の三第三項第三号に定める期間» x
@@ -354,8 +361,7 @@ instance (x : «第十二条の三の事実») : Decidable («第十二条の三
 
 /-- 第一項: 銀行は、次の各号に掲げる場合の区分に応じ、当該各号に定める措置を講じなければならない
 （第三項の期間においては適用しない。）。期限の定めのない継続的な義務。 -/
-@[provision "12_3/1", term "指定銀行業務紛争解決機関との契約締結義務等"
-    en "duty to conclude a contract with a designated dispute resolution organization, etc."]
+@[provision "12_3/1", term "当該各号に定める措置を講じなければならない" en "duty to take the measures specified for each case"]
 def «第十二条の三第一項の措置を講ずる義務» (x : «第十二条の三の事実») : Option Deadline :=
   if «銀行» x.«第十二条の三_措置を講ずべき銀行» ∧ ¬ «第十二条の三第一項を適用しない期間» x then
     some .continuing
@@ -383,8 +389,7 @@ instance (x : «第十二条の三の事実») : Decidable («第十二条の三
 /-- 第二項: 銀行は、前項の規定により手続実施基本契約を締結する措置を講じた場合には、当該手続実施基本
 契約の相手方である指定銀行業務紛争解決機関の商号又は名称を公表しなければならない。期限の定めのない
 継続的な義務。 -/
-@[provision "12_3/2", term "指定銀行業務紛争解決機関の商号又は名称の公表"
-    en "publication of the name of the designated dispute resolution organization"]
+@[provision "12_3/2", term "指定銀行業務紛争解決機関の商号又は名称を公表しなければならない" en "duty to publish the trade name or name of the designated dispute resolution organization"]
 def «第十二条の三第二項の公表義務» (x : «第十二条の三の事実») : Option Deadline :=
   if «銀行» x.«第十二条の三_措置を講ずべき銀行» ∧ «第十二条の三第一項第一号に定める措置を講じている» x then
     some .continuing

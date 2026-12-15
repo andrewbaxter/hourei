@@ -37,10 +37,10 @@ structure «特定銀行代理行為の事実» where
   /-- 受け入れる預金が内閣府令で定める預金（銀行法施行規則第三十四条の五十四）であるか。 -/
   «第五十二条の四十六_受け入れる預金が内閣府令で定める預金である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_46/1", term "契約の締結の代理である" paraphrase "預金の受入れを内容とする契約の締結の代理" en "is acting as agent for the conclusion of a contract"] «銀行法».«特定銀行代理行為の事実».«第五十二条の四十六_契約の締結の代理である»
 
 /-- 第一項括弧書: 内閣府令で定める預金（銀行法施行規則第三十四条の五十四で定める。）。 -/
-@[provision "52_46/1", term "特定銀行代理行為に係る内閣府令で定める預金"
-    en "deposits specified by Cabinet Office Order for specified bank agency acts" status "delegated"]
+@[provision "52_46/1", term "内閣府令で定める預金" en "deposits specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の四十六第一項_内閣府令で定める預金» (a : «特定銀行代理行為の事実») : Prop :=
   a.«第五十二条の四十六_受け入れる預金が内閣府令で定める預金である» = true
 
@@ -79,6 +79,7 @@ structure «特定銀行代理業者が休日とする日» where
   /-- その日が政令で定める日（銀行法施行令第十六条の七第一項: 同令第五条第一項各号に掲げる日）であるか。 -/
   «休日とする日が政令で定める日である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_46/1", term "休日とする日" paraphrase "の休日は" en "day designated as a holiday"] «銀行法».«特定銀行代理業者が休日とする日».«特定銀行代理業者が休日とする日付»
 
 /-- 第五十二条の四十六の判断に必要な、一の銀行代理業者に関する事実。 -/
 @[provision "52_46/1"]
@@ -113,8 +114,7 @@ instance (x : «第五十二条の四十六の事実») : Decidable («第五十
 /-! ## 第一項 休日 -/
 
 /-- 第一項: 政令で定める日（銀行法施行令第十六条の七第一項で定める。）。 -/
-@[provision "52_46/1", term "特定銀行代理業者の休日として政令で定める日"
-    en "days specified by Cabinet Order as holidays of specified bank agents" status "delegated"]
+@[provision "52_46/1", term "政令で定める日" en "days specified by Cabinet Order" status "delegated"]
 def «第五十二条の四十六第一項_政令で定める日» (h : «特定銀行代理業者が休日とする日») : Prop :=
   h.«休日とする日が政令で定める日である» = true
 
@@ -132,7 +132,7 @@ instance (h : «特定銀行代理業者が休日とする日») :
 
 /-- 第一項: 特定銀行代理業者の休日は、日曜日その他政令で定める日に限る。特定銀行代理業者であるときは、その
 休日とする日がいずれも日曜日その他政令で定める日である。 -/
-@[provision "52_46/1", term "特定銀行代理業者の休日" en "holidays of a specified bank agent"]
+@[provision "52_46/1", term "特定銀行代理業者の休日" paraphrase "の休日は、日曜日その他政令で定める日に限る" en "holidays of a specified bank agent"]
 def «第五十二条の四十六第一項_休日が日曜日その他政令で定める日に限られている» (x : «第五十二条の四十六の事実») :
     Prop :=
   «第五十二条の四十六_特定銀行代理業者である» x →

@@ -57,6 +57,8 @@ structure «第四条の三_相手方の意思表示» where
   /-- 承諾又は申出の方式。 -/
   «第四条の三_意思表示の方式» : «第四条の三_意思表示の方式»
   deriving Repr, DecidableEq
+attribute [provision "4_3/1", term "承諾又は申出をした日" paraphrase "書面又は電磁的方法による承諾" en "date of the consent or request"] «銀行法施行令».«第四条の三_相手方の意思表示».«第四条の三_意思表示をした日»
+attribute [provision "4_3/2", term "承諾又は申出の方式" paraphrase "書面又は電磁的方法により" en "form of the consent or request"] «銀行法施行令».«第四条の三_相手方の意思表示».«第四条の三_意思表示の方式»
 
 /-- 準用金融商品取引法第三十四条の二第四項（第三十四条の三第十二項（第三十四条の四第六項において準用する場合を
 含む。）及び第三十四条の四第三項において準用する場合を含む。）の規定により同項に規定する事項を一の相手方に
@@ -76,6 +78,8 @@ structure «第四条の三の電磁的方法による提供» where
   /-- 第二項ただし書: 申出の後に相手方が再びした承諾（なければ none）。 -/
   «第四条の三_相手方が再びした承諾» : Option «第四条の三_相手方の意思表示»
   deriving Repr, DecidableEq
+attribute [provision "4_3/1", term "事項を提供する日" paraphrase "事項を提供しようとするとき" en "date of providing the matters by electronic means"] «銀行法施行令».«第四条の三の電磁的方法による提供».«第四条の三_電磁的方法により提供する日»
+attribute [provision "4_3/1", term "種類及び内容を示した日" paraphrase "の種類及び内容を示し" en "date of indicating the type and content of the electronic means"] «銀行法施行令».«第四条の三の電磁的方法による提供».«第四条の三_種類及び内容を示した日»
 
 /-- 銀行が電磁的方法により事項を提供する（しようとする）場面に関する事実: 種類及び内容の提示（示す銀行、使用する
 方法と示した方法。施行規則第十四条の十一の九）と提供の経過。 -/
@@ -120,8 +124,7 @@ def «第四条の三第一項_あらかじめ» (x : «第四条の三の電磁
 /-- 第一項: 銀行は、準用金融商品取引法第三十四条の二第四項の規定により同項に規定する事項を提供しようとするときは、
 内閣府令で定めるところにより、あらかじめ、当該事項を提供する相手方に対し、その用いる電磁的方法の種類及び内容を
 示し、書面又は電磁的方法による承諾を得なければならない（提供しようとする日に先立つて行う。）。 -/
-@[provision "4_3/1", term "電磁的方法の種類及び内容を示し承諾を得る義務"
-    en "duty to indicate the electronic means and obtain consent before electronic provision"]
+@[provision "4_3/1", term "電磁的方法の種類及び内容を示し承諾を得る義務" paraphrase "の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない" en "duty to indicate the electronic means and obtain consent before electronic provision"]
 def «第四条の三第一項の義務» (y : «第四条の三_銀行による電磁的方法による提供») : Option Deadline :=
   if «銀行» («第四条の三_提供する者» y) then
     some («第四条の三第一項_あらかじめ» y.«第四条の三_提供の経過»)
@@ -210,8 +213,7 @@ instance (x : «第四条の三の電磁的方法による提供») («示した
 旨の申出があつたときは、当該相手方に対し、準用金融商品取引法第三十四条の二第四項に規定する事項の提供を電磁的方法に
 よつてしてはならない。ただし、当該相手方が再び前項の規定による承諾をした場合は、この限りでない。その違反（申出の後に
 電磁的方法により提供した）。 -/
-@[provision "4_3/2", term "電磁的方法による提供を受けない旨の申出後の電磁的提供の禁止"
-    en "prohibition of electronic provision after a request not to receive it"]
+@[provision "4_3/2", term "電磁的方法による提供を受けない旨の申出後の電磁的提供の禁止" paraphrase "提供を電磁的方法によつてしてはならない" en "prohibition of electronic provision after a request not to receive it"]
 def «第四条の三第二項に違反する» (y : «第四条の三_銀行による電磁的方法による提供») : Prop :=
   «銀行» («第四条の三_提供する者» y) ∧
   «第四条の三第二項_電磁的方法による提供をしてはならない» y.«第四条の三_提供の経過»
@@ -225,8 +227,7 @@ instance (y : «第四条の三_銀行による電磁的方法による提供»)
 /-- 第一項・第二項: 法第十三条の四において準用する金融商品取引法第三十四条の二第四項の「政令で定めるところにより…
 承諾を得て」: 提供する日に、前項の承諾を得ており（あらかじめ種類及び内容を示し、書面又は電磁的方法による承諾）、
 かつ第二項により電磁的方法による提供が禁じられていない。 -/
-@[provision "4_3/1", term "政令で定めるところにより得た承諾（電磁的方法による提供）"
-    en "consent obtained as prescribed by Cabinet Order (electronic provision)", defines part «銀行法».«第十三条の四_第三十四条の二第四項の方法による提供»]
+@[provision "4_3/1", term "政令で定めるところにより得た承諾" context "電磁的方法による提供" paraphrase "書面又は電磁的方法による承諾" en "consent obtained as prescribed by Cabinet Order (electronic provision)", defines part «銀行法».«第十三条の四_第三十四条の二第四項の方法による提供»]
 def «第四条の三_政令で定めるところにより承諾を得た» (y : «第四条の三_銀行による電磁的方法による提供») : Prop :=
   «第四条の三第一項の義務を満たす» y ∧ ¬ «第四条の三第二項に違反する» y
 

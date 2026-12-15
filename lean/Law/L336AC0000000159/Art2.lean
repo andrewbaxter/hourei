@@ -63,7 +63,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 販売業者又は役務提供事業者（商品若しくは権利を販売し、又は役務を提供する者）に関する
 事実。 -/
-@[provision "2/1/1"]
+@[provision "2/1/1", party, aspect «人»]
 structure «販売業者等» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -194,6 +194,7 @@ structure «カードその他の物又は符号» where
   役務提供事業者であるか。 -/
   «提示等により購入等ができる相手方» : «提示等により購入等ができる相手方»
   deriving Repr, DecidableEq
+attribute [provision "2/1/2", term "購入等ができる相手方" paraphrase "それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができる" en "parties from whom goods, rights or services can be obtained by presenting it"] «割賦販売法».«カードその他の物又は符号».«提示等により購入等ができる相手方»
 
 /-- 第一項第二号: 「カード等」とは、それを提示し若しくは通知して、又はそれと引換えに、
 商品若しくは権利を購入し、又は有償で役務の提供を受けることができるカードその他の物又は
@@ -227,6 +228,7 @@ structure «カード等の交付又は付与» where
   提供を受けようとする者であるか。 -/
   «これにより購入等をしようとする者である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/1/2", term "商品若しくは権利を購入しようとする者又は役務の提供を受けようとする者である" paraphrase "これにより商品若しくは権利を購入しようとする者又は役務の提供を受けようとする者" en "was made to a person who intends to purchase goods or rights or receive services with it"] «割賦販売法».«カード等の交付又は付与».«これにより購入等をしようとする者である»
 
 /-- 第一項第二号: 「利用者」とは、カード等の交付又は付与を受けた、これにより商品若しくは
 権利を購入しようとする者又は役務の提供を受けようとする者をいう（第一項、第二項、第三条、
@@ -342,6 +344,8 @@ structure «金銭の借入れ» where
   /-- 借入れに係る購入者等の債務についての販売業者等の保証。 -/
   «債務の保証» : «債務の保証»
   deriving Repr, DecidableEq
+attribute [provision "2/2/1", term "返還の条件" paraphrase "二月以上の期間にわたり、かつ、三回以上に分割して返還することを条件とする" en "conditions for repayment"] «割賦販売法».«金銭の借入れ».«返還の条件»
+attribute [provision "2/2/1", term "債務の保証" en "guarantee of the debt"] «割賦販売法».«金銭の借入れ».«債務の保証»
 
 /-- 第三項・第四項: 販売業者等に交付する金額が代金若しくは対価の全部に相当するか一部に
 相当するか。 -/
@@ -362,6 +366,8 @@ structure «代金相当額の交付» where
   /-- 購入者等から当該金額を受領する条件。 -/
   «受領の条件» : «支払の条件»
   deriving Repr, DecidableEq
+attribute [provision "2/3/1", term "交付する金額" paraphrase "当該役務の対価に相当する額の交付" en "amount delivered to the seller or service provider"] «割賦販売法».«代金相当額の交付».«交付する金額»
+attribute [provision "2/3/1", term "受領の条件" paraphrase "あらかじめ定められた時期までに受領すること" en "conditions for receiving the amount from the user"] «割賦販売法».«代金相当額の交付».«受領の条件»
 
 /-- 代金又は対価の支払の仕組み。排他的な三つの方式のいずれか。各方式のカード等の利用の
 「主体」は、第一・第二の方式では販売業者等、第三の方式では販売業者等に交付をする者。 -/
@@ -391,6 +397,9 @@ structure «取引» where
   /-- 代金又は対価の支払の仕組み。 -/
   «代金の支払» : «代金の支払の仕組み»
   deriving Repr, DecidableEq
+attribute [provision "2/1/1", term "取引の目的物" paraphrase "指定商品若しくは指定権利を販売し、又は指定役務を提供する" en "subject matter of the transaction"] «割賦販売法».«取引».«目的物»
+attribute [provision "2/3/1", term "契約を締結した日" paraphrase "商品若しくは権利を購入する契約を締結し、又は当該役務提供事業者から役務の提供を受ける契約を締結した時" en "date of concluding the contract"] «割賦販売法».«取引».«契約を締結した日»
+attribute [provision "2/1/1", term "代金の支払の方法" paraphrase "二月以上の期間にわたり、かつ、三回以上に分割して受領すること" en "method of payment of the price"] «割賦販売法».«取引».«代金の支払»
 
 /-! ## 期間 -/
 
@@ -671,6 +680,8 @@ structure «前払式の取引» where
   一部を受領する各回の時期（順序は問わない。）。 -/
   «引渡し又は提供に先立つて受領する時期» : List Date
   deriving Repr, DecidableEq
+attribute [provision "2/6", term "取引の種類" paraphrase "次の各号に掲げる取引" en "type of transaction"] «割賦販売法».«前払式の取引».«種類»
+attribute [provision "2/6", term "引渡し又は提供に先立つて受領する時期" paraphrase "二月以上の期間にわたり、かつ、三回以上に分割して受領する" en "times of receiving payment before the delivery or provision"] «割賦販売法».«前払式の取引».«引渡し又は提供に先立つて受領する時期»
 
 /-- 第六項第一号: 商品の売買の取次ぎ（購入者に対する商品の引渡しに先立つ受領）。 -/
 @[provision "2/6/1"]

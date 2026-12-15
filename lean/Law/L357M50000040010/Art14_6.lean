@@ -112,8 +112,7 @@ instance (x : «第十四条の六第一項の事情») : Decidable («第十四
 /-- 第一項: 第十四条の三第二項の規定は、令第四条第十二項第五号に規定する内閣府令で定める理由について準用する。
 銀行 b について、読み替えた第十四条の三第二項各号のいずれかの理由がある。 -/
 @[provision "14_6/1", applies "14_3/2",
-  term "令第四条第十二項第五号に規定する内閣府令で定める理由"
-    en "reason specified under Article 4(12)(v) of the Order", defines «銀行法施行令».«第十二項第五号の理由»]
+  term "内閣府令で定める理由" context "令第四条第十二項第五号" en "reason specified under Article 4(12)(v) of the Order", defines «銀行法施行令».«第十二項第五号の理由»]
 def «第十四条の六第一項_令第四条第十二項第五号の理由» (w : «関係者») (b : «主体»)
     (x : «第十四条の六第一項の事情») : Prop :=
   «第十四条の六第一項_第一号の理由» w b x ∨ «第十四条の六第一項_第二号の理由» b x ∨
@@ -134,6 +133,7 @@ structure «第十四条の六_銀行持株会社の子会社等の認定等の�
   /-- その者が受けた認定・あつせんと行う合併等。 -/
   «第十四条の六_銀行持株会社の子会社等が受けた認定等» : «第十四条の三の預金保険法の認定等の事実»
   deriving Repr, DecidableEq
+attribute [provision "14_6/1", term "子会社等" en "subsidiary, etc."] «銀行法施行規則».«第十四条の六_銀行持株会社の子会社等の認定等の事実».«第十四条の六_銀行持株会社の子会社等の候補の番号»
 
 /-- 第一項: 銀行持株会社についての理由の事実。 -/
 @[provision "14_6/1"]
@@ -187,8 +187,7 @@ instance (x : «第十四条の六第一項の銀行持株会社の事情») :
 /-- 第一項: 令第十六条の二の三第五項において読み替えて準用する令第四条第十二項第五号に規定する内閣府令で定める
 理由（読み替えた第十四条の三第二項各号のいずれか。銀行持株会社について。）。 -/
 @[provision "14_6/1", applies "14_3/2",
-  term "令第十六条の二の三第五項において読み替えて準用する令第四条第十二項第五号に規定する内閣府令で定める理由"
-    en "reason specified under Article 4(12)(v) of the Order as applied by Article 16-2-3(5)", defines «銀行法施行令».«第十六条の二の三第五項_第五号の理由»]
+  term "内閣府令で定める理由" context "令第十六条の二の三第五項" en "reason specified under Article 4(12)(v) of the Order as applied by Article 16-2-3(5)", defines «銀行法施行令».«第十六条の二の三第五項_第五号の理由»]
 def «第十四条の六第一項_令第十六条の二の三第五項の第五号の理由» (x : «第十四条の六第一項の銀行持株会社の事情») :
     Prop :=
   «第十四条の六第一項_銀行持株会社の第一号の理由» x ∨ «第十四条の六第一項_銀行持株会社の第二号の理由» x ∨
@@ -219,6 +218,10 @@ structure «第十四条の六第二項の承認の申請» where
   /-- 第十四条の三第三項第三号: 金融庁長官が記載を必要と認める事項があるか（判断を要する事項）。 -/
   «第十四条の六_承認申請について金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_6/2", term "合算信用供与等限度額を超えることの承認を受けようとする" en "seeks approval for the total credit extension to exceed the aggregate credit limit"] «銀行法施行規則».«第十四条の六第二項の承認の申請».«第十四条の六_合算信用供与等限度額を超えることの承認を受けようとする»
+attribute [provision "14_6/2", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第十四条の六第二項の承認の申請».«第十四条の六_承認申請書を提出した先»
+attribute [provision "14_6/2", term "承認申請書に添付した書面" paraphrase "承認申請書に第十四条の三第三項各号に掲げる書面を添付して" en "documents attached to the application for approval"] «銀行法施行規則».«第十四条の六第二項の承認の申請».«第十四条の六_承認申請書に添付した書面»
+attribute [provision "14_3/3/3", term "金融庁長官が必要と認める事項がある" paraphrase "金融庁長官が必要と認める事項" en "has matters that the Commissioner deems necessary"] «銀行法施行規則».«第十四条の六第二項の承認の申請».«第十四条の六_承認申請について金融庁長官が必要と認める事項がある»
 
 /-- 第二項: 銀行が、法第十三条第二項後段において準用する同条第一項ただし書の規定による当該銀行及び当該子会社等又は
 当該子会社等の同一人に対する信用の供与等の合計額が同条第二項前段に規定する合算信用供与等限度額を超えることの承認を
@@ -256,8 +259,7 @@ instance (x : «第十四条の六第二項の承認の申請») : Decidable («
 
 /-- 第二項: 銀行は、合算信用供与等限度額を超えることの承認を受けようとするときは、承認申請書に第十四条の三第三項
 各号に掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "14_6/2", term "合算信用供与等限度額超過の承認申請書の提出義務"
-    en "duty to file the application for approval to exceed the aggregate credit limit"]
+@[provision "14_6/2", term "承認申請書に第十四条の三第三項各号に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for approval to exceed the aggregate credit limit"]
 def «第十四条の六第二項の提出義務» (x : «第十四条の六第二項の承認の申請») : Option Deadline :=
   if «第十四条の六第二項の申請者» x then some .continuing else none
 

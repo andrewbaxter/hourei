@@ -36,6 +36,7 @@ structure «第五十二条の二の七の事実» where
   いるか（委任事項。銀行法施行規則第三十四条の二の三十三）。 -/
   «第五十二条の二の七_内閣府令で定めるその他の健全化措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_7/1", term "所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている" paraphrase "その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明" en "has taken measures to explain to customers matters concerning the business or financial condition of its principal foreign bank"] «銀行法».«第五十二条の二の七の事実».«第五十二条の二の七_所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている»
 
 /-- 第五十二条の二の七: その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている。 -/
 @[provision "52_2_7/1"]
@@ -49,9 +50,7 @@ instance (x : «第五十二条の二の七の事実») : Decidable («第五十
 
 /-- 第五十二条の二の七: 内閣府令で定めるところにより、その他の外国銀行代理業務の健全かつ適切な運営を確保するための
 措置を講じている（委任事項であり入力）。 -/
-@[provision "52_2_7/1", term "外国銀行代理業務の健全かつ適切な運営を確保するための内閣府令で定める措置"
-    en "measures specified by Cabinet Office Ordinance to ensure sound and appropriate foreign bank agency services"
-    status "delegated"]
+@[provision "52_2_7/1", term "外国銀行代理業務の健全かつ適切な運営を確保するための内閣府令で定める措置" paraphrase "内閣府令で定めるところにより、その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の当該外国銀行代理銀行が営む外国銀行代理業務の健全かつ適切な運営を確保するための措置" en "measures specified by Cabinet Office Ordinance to ensure sound and appropriate foreign bank agency services" status "delegated"]
 def «第五十二条の二の七_内閣府令で定める健全化措置» (x : «第五十二条の二の七の事実») : Prop :=
   x.«第五十二条の二の七_内閣府令で定めるその他の健全化措置を講じている» = true
 
@@ -60,8 +59,7 @@ instance (x : «第五十二条の二の七の事実») : Decidable («第五十
 
 /-- 第五十二条の二の七: 所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の外国銀行代理業務の健全かつ
 適切な運営を確保するための措置を講じている（措置を講ずる者の地位を問わない内容）。 -/
-@[provision "52_2_7/1", term "外国銀行代理業務の健全化措置"
-    en "measures to ensure sound and appropriate operation of foreign bank agency services"]
+@[provision "52_2_7/1", term "外国銀行代理業務の健全化措置" paraphrase "外国銀行代理業務の健全かつ適切な運営を確保するための措置" en "measures to ensure sound and appropriate operation of foreign bank agency services"]
 def «第五十二条の二の七_健全化措置を講じている» (x : «第五十二条の二の七の事実») : Prop :=
   «第五十二条の二の七_所属外国銀行の状況の説明の措置» x ∧ «第五十二条の二の七_内閣府令で定める健全化措置» x
 

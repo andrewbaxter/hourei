@@ -112,6 +112,11 @@ structure «第三十四条の六十三の二十五_議決権の一口» where
   /-- 第二項の除外の事由。 -/
   «第三十四条の六十三の二十五_除外» : «第三十四条の六十三の二十五_除外の事由»
   deriving Repr, DecidableEq
+attribute [provision "34_63_25/1", term "議決権を保有する者" paraphrase "保有する議決権" en "person whose holding of voting rights is determined"] «銀行法施行規則».«第三十四条の六十三の二十五_議決権の一口».«第三十四条の六十三の二十五_判定の対象者»
+attribute [provision "34_63_25/1", term "議決権に係る株式等の発行者である会社等" paraphrase "株式等に係る議決権" en "issuer of the shares, etc. carrying the voting rights"] «銀行法施行規則».«第三十四条の六十三の二十五_議決権の一口».«第三十四条の六十三の二十五_発行者»
+attribute [provision "34_63_25/1", term "議決権の数" paraphrase "保有する議決権" en "number of voting rights"] «銀行法施行規則».«第三十四条の六十三の二十五_議決権の一口».«第三十四条の六十三の二十五_議決権の数»
+attribute [provision "34_63_25/1", term "保有の態様" paraphrase "次に掲げる場合における株式等に係る議決権" en "manner of holding"] «銀行法施行規則».«第三十四条の六十三の二十五_議決権の一口».«第三十四条の六十三の二十五_態様»
+attribute [provision "34_63_25/2", term "除外の事由" paraphrase "次に掲げる株式等に係る議決権を除く" en "ground for exclusion"] «銀行法施行規則».«第三十四条の六十三の二十五_議決権の一口».«第三十四条の六十三の二十五_除外»
 
 /-- 議決権の保有の判定に必要な事実。 -/
 @[provision "34_63_25/1"]
@@ -125,6 +130,7 @@ structure «第三十四条の六十三の二十五の判定の事実» where
   /-- 判定の対象となる議決権の一覧。 -/
   «第三十四条の六十三の二十五_議決権» : List «第三十四条の六十三の二十五_議決権の一口»
   deriving Repr, DecidableEq
+attribute [provision "34_63_25/1", term "判定の日" paraphrase "議決権の保有の判定" en "date of the determination"] «銀行法施行規則».«第三十四条の六十三の二十五の判定の事実».«第三十四条の六十三の二十五_判定の日»
 
 /-! ## 第一項 保有する議決権に含むもの -/
 
@@ -271,7 +277,7 @@ instance (x : «第三十四条の六十三の二十五の判定の事実») (s 
 
 /-- 第一項・第二項: 令第十六条の八の二第六項の議決権の保有の判定による、s が会社等 c について保有する議決権の数
 （算入される議決権の数の合計）。 -/
-@[provision "34_63_25/1", term "議決権の保有の判定（第三十四条の六十三の二十五）"
+@[provision "34_63_25/1", term "議決権の保有の判定" context "第三十四条の六十三の二十五"
     en "determination of holding of voting rights (Article 34-63-25)", defines «銀行法施行令».«第十六条の八の二_保有する議決権の数»]
 def «第三十四条の六十三の二十五_保有する議決権の数» (x : «第三十四条の六十三の二十五の判定の事実») (s c : «主体») :
     Nat :=

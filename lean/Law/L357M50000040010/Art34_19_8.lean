@@ -48,6 +48,8 @@ structure «第三十四条の十九の八の届出書» where
   /-- 届出書に添付した書面。 -/
   «第三十四条の十九の八の届出書に添付した書面» : List «第三十四条の十九の八の添付書面»
   deriving Repr, DecidableEq
+attribute [provision "34_19_8/1", term "届出書を金融庁長官に提出した" paraphrase "届出書に次に掲げる書面を添付して金融庁長官に提出" en "has submitted the notification to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十九の八の届出書».«第三十四条の十九の八の届出書を金融庁長官に提出した»
+attribute [provision "34_19_8/1", term "届出書に添付した書面" paraphrase "届出書に次に掲げる書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«第三十四条の十九の八の届出書».«第三十四条の十九の八の届出書に添付した書面»
 
 /-! ## 第一項各号 -/
 
@@ -123,8 +125,7 @@ instance (x : «第三十四条の十九の八の届出書») : Decidable («第
 /-- 第一項（法第五十二条の二十三の二第八項の届出）: 認定銀行持株会社（法第五十二条の二十三の二第六項）は、同条
 第八項の規定による届出をしようとするときは、届出書に各号の書面を添付して金融庁長官に提出しなければならない。期限
 は同項の届出義務（あらかじめ）による。 -/
-@[provision "34_19_8/1", term "特例銀行業高度化等業務を専ら営む会社に係る届出書の提出"
-    en "submission of the notification concerning a special banking-advancement company"]
+@[provision "34_19_8/1", term "届出書の提出" context "第八項" paraphrase "届出書に次に掲げる書面を添付して金融庁長官に提出" en "submission of the notification concerning a special banking-advancement company"]
 def «第三十四条の十九の八_第八項の届出書提出義務» (w : «銀行法».«関係者») (b c : «銀行法».«主体»)
     (h : «銀行法».«第五十二条の二十三の二_認定に関する事実») (g : «銀行法».«第五十二条の二十三の二_会社の事実») :
     Option Deadline :=
@@ -150,8 +151,7 @@ instance (w : «銀行法».«関係者») (b c : «銀行法».«主体») (h :
 /-- 第一項（法第五十二条の二十三の二第九項ただし書の届出）: 認定銀行持株会社は、同条第九項本文の場合に、持株特定
 子会社となつた会社を引き続き持株特定子会社とすることについて同項ただし書の届出をしようとする（した）ときは、
 届出書に各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_19_8/1", term "引き続き持株特定子会社とすることの届出書の提出"
-    en "submission of the notification of continuing to hold a holding-company special subsidiary"]
+@[provision "34_19_8/1", term "届出書の提出" context "第九項ただし書" paraphrase "第九項ただし書の規定による届出" en "submission of the notification of continuing to hold a holding-company special subsidiary"]
 def «第三十四条の十九の八_第九項ただし書の届出書提出義務» (w : «銀行法».«関係者») (b c : «銀行法».«主体»)
     (h : «銀行法».«第五十二条の二十三の二_認定に関する事実») (g : «銀行法».«第五十二条の二十三の二_会社の事実») :
     Option Deadline :=

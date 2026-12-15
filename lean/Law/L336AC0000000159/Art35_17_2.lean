@@ -61,9 +61,10 @@ structure «クレジットカード番号等の取扱いを認める契約» wh
   /-- 取扱いを認めるクレジットカード番号等を利用者に付与する者。 -/
   «付与する者» : «クレジットカード番号等を付与する者»
   deriving Repr, DecidableEq
+attribute [provision "35_17_2/1/1", term "クレジットカード番号等を付与する者" paraphrase "自ら利用者に付与するクレジットカード番号等" en "person who issues the credit card numbers, etc."] «割賦販売法».«クレジットカード番号等の取扱いを認める契約».«付与する者»
 
 /-- 本条の判断と、クレジットカード番号等取扱契約締結事業者であるかの判断に必要な、ある者に関する事実。 -/
-@[provision "35_17_2/1"]
+@[provision "35_17_2/1", party, aspect «人»]
 structure «第三十五条の十七の二の者» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -146,8 +147,7 @@ instance (p : «第三十五条の十七の二の者») : Decidable («第一項
 
 /-- 第一項: 次の各号のいずれかに該当する者は、経済産業省に備えるクレジットカード番号等取扱契約締結事業者登録簿に
 登録を受けなければならない。期限の定めはなく、各号に該当する間継続する。 -/
-@[provision "35_17_2/1", term "クレジットカード番号等取扱契約締結事業者の登録"
-    en "registration of credit card number handling contract concluding business operators"]
+@[provision "35_17_2/1", term "クレジットカード番号等取扱契約締結事業者の登録" paraphrase "クレジットカード番号等取扱契約締結事業者登録簿に登録を受けなければならない" en "registration of credit card number handling contract concluding business operators"]
 def «第一項の義務» (p : «第三十五条の十七の二の者») : Option Deadline :=
   if «第一項各号のいずれかに該当する» p then some .continuing else none
 

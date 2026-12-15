@@ -76,6 +76,9 @@ structure «第一条の三の三_第四号の事実» where
   締結しているか。 -/
   «第一条の三の三_先立つて銀行と相手方等との間で履行に用いる方法に係る契約を締結している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3_3/1/4", term "相手方等" en "counterparty, etc. performing the act"] «銀行法施行規則».«第一条の三の三_第四号の事実».«第一条の三の三_第四号の行為を行う者»
+attribute [provision "1_3_3/1/4", term "当該契約に基づく取引に付随して行う" en "is performed incidental to transactions based on the contract"] «銀行法施行規則».«第一条の三の三_第四号の事実».«第一条の三の三_契約に基づく取引に付随して行う»
+attribute [provision "1_3_3/1/4", term "当該行為に先立つて、同号の銀行と当該相手方等との間で当該履行に用いる方法に係る契約を締結している" en "has, prior to the act, a contract between the bank and the counterparty, etc. on the method used for the performance"] «銀行法施行規則».«第一条の三の三_第四号の事実».«第一条の三の三_先立つて銀行と相手方等との間で履行に用いる方法に係る契約を締結している»
 
 /-- 第五号: 法人等が他の法人等の委託を受けて行う場合の、法人等集団に関する事実。 -/
 @[provision "1_3_3/1/5"]
@@ -91,6 +94,7 @@ structure «第一条の三の三_第五号の事実» where
   /-- 二以上の段階にわたる委託の場合に、各段階において委託を受けた者（行為を行う者を除く。）の番号。 -/
   «第一条の三の三_各段階において委託を受けた者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "1_3_3/1/5", term "各段階において委託を受けた者" paraphrase "二以上の段階にわたる委託" en "person entrusted at each stage"] «銀行法施行規則».«第一条の三の三_第五号の事実».«第一条の三の三_各段階において委託を受けた者の番号»
 
 /-- 法第二条第二十一項に規定する内閣府令で定める行為に当たるかの判断に必要な、一の行為に関する事実。 -/
 @[provision "1_3_3/1"]
@@ -111,6 +115,9 @@ structure «第一条の三の三の行為の事実» where
   /-- ただし書: 預金者から当該預金者に係る識別符号等を取得して行うものであるか。 -/
   «第一条の三の三_預金者から識別符号等を取得して行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_3_3/1/1", term "特定の者に対する定期的な支払を目的として行う" en "is performed for the purpose of periodic payments to a specific person"] «銀行法施行規則».«第一条の三の三の行為の事実».«第一条の三の三_特定の者に対する定期的な支払を目的とする»
+attribute [provision "1_3_3/1/2", term "当該預金者に対する送金を目的として行う" en "is performed for the purpose of a remittance to the depositor themself"] «銀行法施行規則».«第一条の三の三の行為の事実».«第一条の三の三_当該預金者に対する送金を目的とする»
+attribute [provision "1_3_3/1/3", term "支払の相手方" paraphrase "預金者による国、地方公共団体" en "payee of the payment"] «銀行法施行規則».«第一条の三の三の行為の事実».«第一条の三の三_支払の相手方»
 
 /-! ## 第一号〜第四号 -/
 
@@ -153,7 +160,7 @@ instance (y : «第一条の三の三の行為の事実») : Decidable («第一
 
 /-- 第四号: 当該相手方又は当該契約の締結の媒介（当該履行に係る為替取引を行うことの指図（当該指図の内容のみを
 含む。）の伝達により行う媒介を除く。）を業とする者（「相手方等」）である。 -/
-@[provision "1_3_3/1/4", term "相手方等（第一条の三の三第四号）" en "counterparty, etc. (Article 1-3-3(iv))"]
+@[provision "1_3_3/1/4", term "相手方等" context "第一条の三の三第四号" en "counterparty, etc. (Article 1-3-3(iv))"]
 def «第一条の三の三第四号_相手方等» (k : «第一条の三の三_第四号の行為を行う者の別») : Prop :=
   match k with
   | .«契約の相手方» => True
@@ -242,8 +249,7 @@ instance (y : «第一条の三の三の行為の事実») :
 
 /-- 第一項: 法第二条第二十一項に規定する内閣府令で定める行為は、次に掲げる行為とする。ただし、第一号から第四号
 までに掲げる行為については、預金者から当該預金者に係る識別符号等を取得して行うものを除く。 -/
-@[provision "1_3_3/1", term "法第二条第二十一項の内閣府令で定める行為"
-    en "acts specified under Article 2(21) of the Act", defines «銀行法».«除外行為»]
+@[provision "1_3_3/1", term "法第二条第二十一項に規定する内閣府令で定める行為" en "acts specified under Article 2(21) of the Act", defines «銀行法».«除外行為»]
 def «第一条の三の三_内閣府令で定める行為» (y : «第一条の三の三の行為の事実») : Prop :=
   unless' («第一条の三の三第一号» y ∨ «第一条の三の三第二号» y ∨ «第一条の三の三第三号» y ∨
       «第一条の三の三第四号» y)

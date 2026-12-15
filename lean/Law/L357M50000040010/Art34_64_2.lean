@@ -27,6 +27,8 @@ import Law.L357M50000040010.Art1_3_3
 -- lint: allow party 34_64_2/1 本条は登録申請書の記載事項（法第五十二条の六十一の三第一項第四号の委任、defines）を定めるもので、登録申請者は申請書を提出する者として定まる。登録を受けようとする者であるか（令第十七条の五の «第十七条の五_登録申請者»）は、本条の答えを用いる法第五十二条の六十一の三第一項の提出義務が判断する。
 -- lint: allow party 34_64_2/2 第一項と同じ理由による（銀行等が登録申請者である場合の記載の省略は申請書の記載事項の判断であり、申請者であるかは法第五十二条の六十一の三第一項が判断する。）。
 
+-- lint: allow party 34_64_2/1/1 「電子決済等代行業者の利用者からの苦情又は相談に応ずる営業所」は営業所の性質を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない（法第五十二条の六十一の二十三の «申出人が電子決済等代行業の利用者» は協会への苦情の申出人についての入力である。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -98,6 +100,14 @@ structure «第三十四条の六十四の二の事実» where
   /-- 第四号: 登録申請書に、他に営む業務の種類を記載したか。 -/
   «第三十四条の六十四の二_他に営む業務の種類を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_2/2", term "銀行等の種類" paraphrase "銀行等" en "type of financial institution of the applicant for registration"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_登録申請者の金融機関の種類»
+attribute [provision "34_64_2/1/1", term "国内に当該営業所又は事務所を有する" en "has, in Japan, a business office or other office that responds to complaints or consultations from users"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_国内に苦情又は相談に応ずる営業所又は事務所を有する»
+attribute [provision "34_64_2/1/1", term "苦情又は相談に応ずる営業所又は事務所の所在地及び連絡先を記載した" paraphrase "苦情又は相談に応ずる営業所又は事務所の所在地及び連絡先" en "has stated the location and contact details of the business office or other office that responds to complaints or consultations"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_苦情又は相談に応ずる営業所又は事務所の所在地及び連絡先を記載した»
+attribute [provision "34_64_2/1/2", term "加入する認定電子決済等代行事業者協会の名称を記載した" paraphrase "加入する認定電子決済等代行事業者協会の名称" en "has stated the name of the certified association of electronic payment intermediaries it is a member of"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_加入する認定電子決済等代行事業者協会の名称を記載した»
+attribute [provision "34_64_2/1/3", term "電子決済等代行業の業務の一部の委託をする" en "entrusts part of its electronic payment intermediary business to another person"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_電子決済等代行業の業務の一部の委託をする»
+attribute [provision "34_64_2/1/3", term "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所を記載した" paraphrase "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "has stated the content of the entrusted business and the trade name, name and address of the entrustee"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載した»
+attribute [provision "34_64_2/1/4", term "他に業務を営む" en "conducts other business"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_他に業務を営む»
+attribute [provision "34_64_2/1/4", term "他に営む業務の種類を記載した" paraphrase "他に業務を営むときは、その業務の種類" en "has stated the type of the other business it conducts"] «銀行法施行規則».«第三十四条の六十四の二の事実».«第三十四条の六十四の二_他に営む業務の種類を記載した»
 
 /-! ## 第二項 銀行等 -/
 
@@ -122,7 +132,7 @@ instance (k : «第三十四条の六十四の二_金融機関の種類») :
   unfold «第三十四条の六十四の二_銀行以外の銀行等»; infer_instance
 
 /-- 第二項括弧書: 「銀行等」とは、銀行、農業協同組合、…、農林中央金庫及び株式会社商工組合中央金庫をいう。 -/
-@[provision "34_64_2/2", term "銀行等（第三十四条の六十四の二）" en "banks, etc. (Article 34-64-2)"]
+@[provision "34_64_2/2", term "銀行等" context "第三十四条の六十四の二" en "banks, etc. (Article 34-64-2)"]
 def «第三十四条の六十四の二_銀行等» (p : «主体») (k : «第三十四条の六十四の二_金融機関の種類») : Prop :=
   «銀行» p ∨ «第三十四条の六十四の二_銀行以外の銀行等» k
 
@@ -263,8 +273,7 @@ instance (x : «第三十四条の六十四の二の事実») :
 /-- 第一項: 法第五十二条の六十一の三第一項第四号に規定する内閣府令で定める事項は、次に掲げる事項とする
 （第一号〜第四号。第四号はただし書の場合に限り、第一号・第四号は第二項により銀行等には要しない。）。登録申請書
 に、記載を要するその事項が全て記載されている。 -/
-@[provision "34_64_2/1", term "法第五十二条の六十一の三第一項第四号の内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Article 52-61-3(1)(iv) of the Act", defines «銀行法».«登録申請書».«内閣府令で定める事項を記載»]
+@[provision "34_64_2/1", term "法第五十二条の六十一の三第一項第四号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance under Article 52-61-3(1)(iv) of the Act", defines «銀行法».«登録申請書».«内閣府令で定める事項を記載»]
 def «第三十四条の六十四の二_内閣府令で定める事項を記載している» (x : «第三十四条の六十四の二の事実») : Prop :=
   «第三十四条の六十四の二第一号の事項を記載している» x ∧
   «第三十四条の六十四の二第二号の事項を記載している» x ∧

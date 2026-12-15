@@ -57,6 +57,9 @@ structure «第五十二条の三十五の事実» where
   /-- 第四項: 前三項の認可の申請をしたか。 -/
   «第五十二条の三十五の認可の申請をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_35/1", term "合併、会社分割又は事業の全部若しくは一部の譲渡若しくは譲受けの別" paraphrase "銀行持株会社を全部又は一部の当事者とする合併" en "type of transaction (merger, company split, or transfer or acquisition of business)"] «銀行法».«第五十二条の三十五の事実».«第五十二条の三十五_行為»
+attribute [provision "52_35/1", term "内閣総理大臣の認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければ" en "date on which the authorization of the Prime Minister was obtained"] «銀行法».«第五十二条の三十五の事実».«第五十二条の三十五の認可を受けた日»
+attribute [provision "52_35/4", term "前三項の認可の申請があつた" en "an application for the authorization under the preceding three paragraphs has been filed"] «銀行法».«第五十二条の三十五の事実».«第五十二条の三十五の認可の申請をした»
 
 /-- 関係者 w において番号 n の者が銀行持株会社（第二条第十三項）である。 -/
 @[provision "52_35/1"]
@@ -82,7 +85,7 @@ instance (x : «第五十二条の三十五の事実») (ns : List Nat) :
 
 /-- 第一項: 銀行持株会社を全部又は一部の当事者とする合併（当該合併前に銀行持株会社であつた一の会社が当該合併
 後も銀行持株会社として存続するものに限る。）。 -/
-@[provision "52_35/1", term "銀行持株会社を当事者とする合併" en "merger involving a bank holding company"]
+@[provision "52_35/1", term "銀行持株会社を全部又は一部の当事者とする合併" en "merger involving a bank holding company"]
 def «第五十二条の三十五第一項の合併» (x : «第五十二条の三十五の事実») : Prop :=
   match x.«第五十二条の三十五_行為» with
   | .«合併» ns s =>
@@ -98,8 +101,7 @@ instance (x : «第五十二条の三十五の事実») : Decidable («第五十
 /-! ## 第二項 会社分割 -/
 
 /-- 第二項: 政令で定める会社分割（委任事項）。 -/
-@[provision "52_35/2", term "認可を要しない政令で定める会社分割（銀行持株会社）"
-    en "company splits specified by Cabinet Order (bank holding company)" status "delegated"]
+@[provision "52_35/2", term "政令で定めるもの" context "会社分割" en "company splits specified by Cabinet Order" status "delegated"]
 def «第五十二条の三十五第二項の政令で定めるもの» (x : «第五十二条の三十五の事実») : Prop :=
   match x.«第五十二条の三十五_行為» with
   | .«会社分割» _ g => g = true
@@ -124,8 +126,7 @@ instance (x : «第五十二条の三十五の事実») : Decidable («第五十
 /-! ## 第三項 事業の譲渡又は譲受け -/
 
 /-- 第三項: 政令で定める事業の譲渡又は譲受け（委任事項）。 -/
-@[provision "52_35/3", term "認可を要しない政令で定める事業の譲渡又は譲受け（銀行持株会社）"
-    en "business transfers specified by Cabinet Order (bank holding company)" status "delegated"]
+@[provision "52_35/3", term "政令で定めるもの" context "事業の譲渡又は譲受け" en "business transfers or acquisitions specified by Cabinet Order" status "delegated"]
 def «第五十二条の三十五第三項の政令で定めるもの» (x : «第五十二条の三十五の事実») : Prop :=
   match x.«第五十二条の三十五_行為» with
   | .«事業の譲渡又は譲受け» _ g => g = true
@@ -137,8 +138,7 @@ instance (x : «第五十二条の三十五の事実») : Decidable («第五十
 /-- 第三項: 銀行持株会社を当事者とする事業の全部又は一部の譲渡又は譲受け（当該事業の譲渡又は譲受けをした
 銀行持株会社が、その譲渡又は譲受け後も引き続き銀行持株会社であるものに限る。）で、政令で定めるものを除いた
 もの。 -/
-@[provision "52_35/3", term "銀行持株会社を当事者とする事業の譲渡又は譲受け"
-    en "business transfer involving a bank holding company"]
+@[provision "52_35/3", term "銀行持株会社を当事者とする事業の全部又は一部の譲渡又は譲受け" en "business transfer involving a bank holding company"]
 def «第五十二条の三十五第三項の事業の譲渡又は譲受け» (x : «第五十二条の三十五の事実») : Prop :=
   match x.«第五十二条の三十五_行為» with
   | .«事業の譲渡又は譲受け» ns _ =>
@@ -162,8 +162,7 @@ instance (x : «第五十二条の三十五の事実») : Decidable («第五十
 
 /-- 第一項〜第三項: 当該行為は、内閣総理大臣の認可を受けなければ、その効力を生じない。基準日において、認可を
 要する行為については基準日までに認可を受けているときに限り、効力を生じ得る。 -/
-@[provision "52_35/1", term "銀行持株会社に係る合併等の認可"
-    en "authorization of mergers etc. involving a bank holding company"]
+@[provision "52_35/1", term "銀行持株会社に係る合併等の認可" paraphrase "内閣総理大臣の認可を受けなければ、その効力を生じない" en "authorization of mergers etc. involving a bank holding company"]
 def «第五十二条の三十五の行為が効力を生じ得る» («基準日» : Date) (x : «第五十二条の三十五の事実») : Prop :=
   «第五十二条の三十五の認可を要する» x →
     ∃ d ∈ x.«第五十二条の三十五の認可を受けた日».toList, d ≤ «基準日»

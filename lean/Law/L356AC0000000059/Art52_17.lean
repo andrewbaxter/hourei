@@ -76,6 +76,16 @@ structure «銀行持株会社認可等の事実» where
   /-- 第四項: その届出が遅滞なくされたか（不確定概念）。 -/
   «持株会社でなくなつた旨を遅滞なく届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_17/1", term "銀行を子会社とする持株会社になろうとする会社" en "company that is to become a holding company with a bank as its subsidiary"] «銀行法».«銀行持株会社認可等の事実».«持株会社となる会社の番号»
+attribute [provision "52_17/1", term "取引若しくは行為又は事由の類型" paraphrase "次に掲げる取引若しくは行為" en "type of transaction, act or event"] «銀行法».«銀行持株会社認可等の事実».«取引等»
+attribute [provision "52_17/2", term "取引若しくは行為をし、又は事由の生じた日" paraphrase "事由の生じた日" en "date of the transaction or act, or of the event"] «銀行法».«銀行持株会社認可等の事実».«取引等をし又は事由の生じた日»
+attribute [provision "52_17/1", term "認可を受けた日" paraphrase "あらかじめ、内閣総理大臣の認可を受け" en "date of the authorization under paragraph 1"] «銀行法».«銀行持株会社認可等の事実».«第一項の認可を受けた日»
+attribute [provision "52_17/3", term "事由の生じた日の属する事業年度の終了の日" en "last day of the business year in which the event occurred"] «銀行法».«銀行持株会社認可等の事実».«事由の生じた日の属する事業年度の終了の日»
+attribute [provision "52_17/2", term "行政機関の休日" paraphrase "事業年度経過後三月以内" en "holidays of administrative organs"] «銀行法».«銀行持株会社認可等の事実».«行政機関の休日»
+attribute [provision "52_17/2", term "持株会社になつた旨を届け出た日" paraphrase "当該会社が銀行を子会社とする持株会社になつた旨その他の内閣府令で定める事項を内閣総理大臣に届け出" en "date of the notification of becoming a holding company"] «銀行法».«銀行持株会社認可等の事実».«持株会社になつた旨を届け出た日»
+attribute [provision "52_17/4", term "銀行を子会社とする持株会社でなくなつた日" paraphrase "銀行を子会社とする持株会社でなくなつた" en "date of ceasing to be a holding company with a bank as its subsidiary"] «銀行法».«銀行持株会社認可等の事実».«銀行を子会社とする持株会社でなくなつた日»
+attribute [provision "52_17/4", term "持株会社でなくなつた旨を届け出た日" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出" en "date of the notification of ceasing to be a holding company"] «銀行法».«銀行持株会社認可等の事実».«持株会社でなくなつた旨を届け出た日»
+attribute [provision "52_17/4", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出" en "gave the notification without delay"] «銀行法».«銀行持株会社認可等の事実».«持株会社でなくなつた旨を遅滞なく届け出た»
 
 /-! ## 銀行を子会社とする持株会社 -/
 
@@ -149,7 +159,7 @@ instance (x : «銀行持株会社認可等の事実») : Decidable («五十二
   unfold «五十二条の十七第一項第二号の行為»; split <;> infer_instance
 
 /-- 第一項第三号: その他政令で定める取引又は行為（委任事項）。 -/
-@[provision "52_17/1/3", term "政令で定める取引又は行為（銀行持株会社）"
+@[provision "52_17/1/3", term "政令で定める取引又は行為" context "銀行持株会社"
     en "transactions or acts specified by Cabinet Order (bank holding company)" status "delegated"]
 def «五十二条の十七第一項第三号の取引又は行為» (x : «銀行持株会社認可等の事実») : Prop :=
   x.«取引等» = .«政令で定める取引又は行為»
@@ -188,7 +198,7 @@ instance (x : «銀行持株会社認可等の事実») :
 
 /-- 第一項: 各号に掲げる取引若しくは行為により銀行を子会社とする持株会社になろうとする会社は、
 あらかじめ、内閣総理大臣の認可を受けなければならない。 -/
-@[provision "52_17/1", term "銀行持株会社に係る認可" en "authorization for a bank holding company"]
+@[provision "52_17/1", term "銀行持株会社に係る認可" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "authorization for a bank holding company"]
 def «第五十二条の十七第一項_会社の認可を受ける義務» (x : «銀行持株会社認可等の事実») : Option Deadline :=
   if «各号の取引等により銀行を子会社とする持株会社になろうとする会社» x then
     some (.inAdvanceOf x.«取引等をし又は事由の生じた日»)
@@ -233,7 +243,7 @@ def «特定持株会社の届出期間» : Period := .months 3
 
 /-- 第二項: 特定持株会社は、当該事由の生じた日の属する事業年度経過後三月以内に、当該会社が銀行を
 子会社とする持株会社になつた旨その他の内閣府令で定める事項を内閣総理大臣に届け出なければならない。 -/
-@[provision "52_17/2", term "特定持株会社の届出" en "notification by a specified holding company"]
+@[provision "52_17/2", term "特定持株会社の届出" paraphrase "当該会社が銀行を子会社とする持株会社になつた旨その他の内閣府令で定める事項を内閣総理大臣に届け出なければならない" en "notification by a specified holding company"]
 def «特定持株会社の届出義務» (x : «銀行持株会社認可等の事実») : Option Deadline :=
   if «特定持株会社» x then
     some (Deadline.withinRolled x.«事由の生じた日の属する事業年度の終了の日» «特定持株会社の届出期間»
@@ -290,7 +300,7 @@ instance (x : «銀行持株会社認可等の事実») : Decidable («猶予期
 /-- 第四項: 特定持株会社は、前項の規定による措置により銀行を子会社とする持株会社でなくなつたときは、
 遅滞なく、その旨を内閣総理大臣に届け出なければならない。当該措置によることなく銀行を子会社とする
 持株会社でなくなつたときも、同様とする。 -/
-@[provision "52_17/4", term "持株会社でなくなつた旨の届出" en "notification of ceasing to be a holding company"]
+@[provision "52_17/4", term "持株会社でなくなつた旨の届出" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない" en "notification of ceasing to be a holding company"]
 def «持株会社でなくなつた旨の届出義務» (x : «銀行持株会社認可等の事実») : Option Deadline :=
   if «特定持株会社» x ∧ x.«銀行を子会社とする持株会社でなくなつた日».isSome then some .withoutDelay
   else none
@@ -336,7 +346,7 @@ instance (x : «銀行持株会社認可等の事実») (asOf : Date) :
 とする持株会社になつた会社若しくは銀行を子会社とする持株会社として設立された会社又は第三項ただし書の
 認可を受けることなく猶予期限日後も銀行を子会社とする持株会社である会社に対し、銀行を子会社とする
 持株会社でなくなるよう、所要の措置を講ずることを命ずることができる（基準日 asOf において）。 -/
-@[provision "52_17/5", term "持株会社でなくなるための措置命令" en "order to take measures to cease being a holding company"]
+@[provision "52_17/5", term "持株会社でなくなるための措置命令" paraphrase "所要の措置を講ずることを命ずることができる" en "order to take measures to cease being a holding company"]
 def «持株会社でなくなるよう措置を講ずることを命ずることができる» (x : «銀行持株会社認可等の事実») (asOf : Date) :
     Prop :=
   («認可を受けずに銀行を子会社とする持株会社になつた会社» x ∧ x.«取引等をし又は事由の生じた日» ≤ asOf) ∨

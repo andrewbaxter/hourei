@@ -55,6 +55,9 @@ structure «第三十四条の六十三の四十五の情報の提供» where
   に規定する方法により提供される情報を十分に確認すべき旨を表示したかとして問う。）。 -/
   «第三十四条の六十三の四十五_提供するもの» : «第十四条の十一の十七_提供するもの»
   deriving Repr, DecidableEq
+attribute [provision "34_63_45/1", term "多数の者に対して行う" paraphrase "多数の者に対して同様の内容で行う情報の提供" en "is made to a large number of persons"] «銀行法施行規則».«第三十四条の六十三の四十五の情報の提供».«第三十四条の六十三の四十五_多数の者に対して行う»
+attribute [provision "34_63_45/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第三十四条の六十三の四十五の情報の提供».«第三十四条の六十三の四十五_同様の内容で行う»
+attribute [provision "34_63_45/1", term "配布し又は提供するもの" paraphrase "次に掲げるものを除く" en "item distributed or provided"] «銀行法施行規則».«第三十四条の六十三の四十五の情報の提供».«第三十四条の六十三の四十五_提供するもの»
 
 /-- 情報の提供をする者（第三号ロの「電子決済等取扱業者」であるかを問う者）。 -/
 @[provision "34_63_45/1/3/2"]
@@ -171,8 +174,7 @@ instance (x : «第三十四条の六十三の四十五の情報の提供») :
 行為は、郵便、信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布
 する方法その他の方法（次に掲げるもの（第一号〜第三号）を除く。）により多数の者に対して同様の内容で行う情報の提供
 とする。 -/
-@[provision "34_63_45/1", term "広告類似行為（電子決済等取扱業者）"
-    en "act similar to advertising specified by Cabinet Office Ordinance (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十七条の広告等»]
+@[provision "34_63_45/1", term "多数の者に対して同様の内容で行う情報の提供" context "電子決済等取扱業者" en "provision of information with the same content to a large number of persons", defines part «銀行法».«第五十二条の六十の十七_第三十七条の広告等»]
 def «第三十四条の六十三の四十五_広告類似行為» (w : «関係者») (x : «第三十四条の六十三の四十五の情報の提供») : Prop :=
   «第三十四条の六十三の四十五_多数の者に対して同様の内容で行う情報の提供» x ∧
   ¬ («第三十四条の六十三の四十五第一号の方法» x ∨ «第三十四条の六十三の四十五第二号の方法» x ∨

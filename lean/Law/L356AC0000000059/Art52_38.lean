@@ -38,6 +38,9 @@ structure «銀行代理業の許可の審査基準に関する判断» where
   認められるか（他に業務を営む場合に限つて問う。）。 -/
   «他に業務を営むことにより銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれがある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_38/1/2", term "銀行代理業を的確、公正かつ効率的に遂行するために必要な能力を有する" paraphrase "銀行代理業を的確、公正かつ効率的に遂行するために必要な能力を有し" en "has the capability necessary to carry out bank agency services properly, fairly and efficiently"] «銀行法».«銀行代理業の許可の審査基準に関する判断».«銀行代理業を的確公正かつ効率的に遂行するために必要な能力を有する»
+attribute [provision "52_38/1/2", term "十分な社会的信用を有する" en "has sufficient social credibility"] «銀行法».«銀行代理業の許可の審査基準に関する判断».«銀行代理業の許可の申請者が十分な社会的信用を有する»
+attribute [provision "52_38/1/3", term "他に業務を営むことによりその銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれがある" en "is at risk of impairing the proper and secure conduct of its bank agency services by conducting other business"] «銀行法».«銀行代理業の許可の審査基準に関する判断».«他に業務を営むことにより銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれがある»
 
 /-- 銀行代理業の許可の申請一件についての審査と条件に関する事実。 -/
 @[provision "52_38/1"]
@@ -53,6 +56,7 @@ structure «銀行代理業の許可の審査» where
   /-- 第二項: 付し、又は変更する条件が、その必要の限度におけるものであるか。 -/
   «第五十二条の三十八第二項の条件が必要の限度におけるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_38/1", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "申請者が次に掲げる基準に適合するかどうかを審査しなければならない" en "has examined whether the applicant conforms to the following standards"] «銀行法».«銀行代理業の許可の審査».«第五十二条の三十八第一項の基準に適合するかどうかを審査した»
 
 /-! ## 第一項 審査 -/
 
@@ -79,8 +83,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
 
 /-- 第一項第二号: 人的構成等に照らして、銀行代理業を的確、公正かつ効率的に遂行するために必要な能力を有し、
 かつ、十分な社会的信用を有する者であること。 -/
-@[provision "52_38/1/2", term "銀行代理業を遂行するために必要な能力及び社会的信用"
-    en "capability and social credibility for bank agency service" status "open"]
+@[provision "52_38/1/2", term "銀行代理業を遂行するために必要な能力及び社会的信用" paraphrase "銀行代理業を的確、公正かつ効率的に遂行するために必要な能力を有し、かつ、十分な社会的信用を有する者" en "capability and social credibility for bank agency service" status "open"]
 def «第五十二条の三十八第一項第二号の基準» (x : «銀行代理業の許可の審査») : Prop :=
   x.«銀行代理業の許可の審査基準に関する判断».«銀行代理業を的確公正かつ効率的に遂行するために必要な能力を有する» = true ∧
   x.«銀行代理業の許可の審査基準に関する判断».«銀行代理業の許可の申請者が十分な社会的信用を有する» = true
@@ -90,8 +93,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
 
 /-- 第一項第三号: 他に業務を営むことによりその銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれが
 あると認められない者であること（他に業務を営まない者は支障を及ぼすおそれがない。）。 -/
-@[provision "52_38/1/3", term "他業により銀行代理業に支障を及ぼすおそれ"
-    en "risk that other business impairs proper and secure bank agency service" status "open"]
+@[provision "52_38/1/3", term "他に業務を営むことによりその銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれ" en "risk that other business impairs proper and secure bank agency service" status "open"]
 def «第五十二条の三十八第一項第三号の基準» (x : «銀行代理業の許可の審査») : Prop :=
   ¬ (x.«審査する許可申請».«銀行代理業のほかに業務を営む» = true ∧
     x.«銀行代理業の許可の審査基準に関する判断».«他に業務を営むことにより銀行代理業を適正かつ確実に営むことにつき支障を及ぼすおそれがある» = true)
@@ -100,7 +102,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
   unfold «第五十二条の三十八第一項第三号の基準»; infer_instance
 
 /-- 第一項: 申請者が次に掲げる基準（第一号〜第三号）のすべてに適合する。 -/
-@[provision "52_38/1", term "銀行代理業の許可の基準" en "standards for bank agency permission"]
+@[provision "52_38/1", term "次に掲げる基準に適合する" en "conforms to the following standards"]
 def «第五十二条の三十八第一項の基準に適合する» (x : «銀行代理業の許可の審査») : Prop :=
   «第五十二条の三十八第一項第一号の基準» x ∧ «第五十二条の三十八第一項第二号の基準» x ∧
   «第五十二条の三十八第一項第三号の基準» x
@@ -110,7 +112,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
 
 /-- 第一項: 内閣総理大臣は、第五十二条の三十六第一項の許可の申請があつたときは、申請者が次に掲げる基準に
 適合するかどうかを審査しなければならない（期限の定めはない。）。 -/
-@[provision "52_38/1", term "銀行代理業の許可の審査" en "examination of an application for bank agency permission"]
+@[provision "52_38/1", term "銀行代理業の許可の審査" paraphrase "申請者が次に掲げる基準に適合するかどうかを審査しなければならない" en "examination of an application for bank agency permission"]
 def «第五十二条の三十八第一項の審査義務» (x : «銀行代理業の許可の審査») : Option Deadline :=
   if «第五十二条の三十六第一項の許可の申請があつた» x then some .continuing else none
 
@@ -126,7 +128,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
 /-! ## 第二項 条件 -/
 
 /-- 第二項: 前項の規定による審査の基準に照らし公益上必要があると認める（不確定概念）。 -/
-@[provision "52_38/2", term "公益上必要があると認めるとき（銀行代理業の許可）"
+@[provision "52_38/2", term "公益上必要があると認めるとき" context "銀行代理業の許可"
     en "when deemed necessary in the public interest (bank agency permission)" status "open"]
 def «第五十二条の三十八第二項の公益上必要があると認める» (x : «銀行代理業の許可の審査») : Prop :=
   x.«第五十二条の三十八第二項の公益上必要があると認める» = true
@@ -136,7 +138,7 @@ instance (x : «銀行代理業の許可の審査») :
   unfold «第五十二条の三十八第二項の公益上必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（不確定概念）。 -/
-@[provision "52_38/2", term "その必要の限度（銀行代理業の許可の条件）"
+@[provision "52_38/2", term "その必要の限度" context "銀行代理業の許可の条件"
     en "to the extent necessary (conditions of bank agency permission)" status "open"]
 def «第五十二条の三十八第二項の必要の限度» (x : «銀行代理業の許可の審査») : Prop :=
   x.«第五十二条の三十八第二項の条件が必要の限度におけるものである» = true
@@ -147,7 +149,7 @@ instance (x : «銀行代理業の許可の審査») : Decidable («第五十二
 /-- 第二項: 内閣総理大臣は、前項の規定による審査の基準に照らし公益上必要があると認めるときは、その必要の
 限度において、第五十二条の三十六第一項の許可に銀行代理業の業務の内容その他の事項について条件を付し、及び
 これを変更することができる（許可の申請があつたことを前提とする。）。 -/
-@[provision "52_38/2", term "銀行代理業の許可の条件" en "conditions of bank agency permission"]
+@[provision "52_38/2", term "銀行代理業の許可の条件" paraphrase "許可に銀行代理業の業務の内容その他の事項について条件を付し" en "conditions of bank agency permission"]
 def «銀行代理業の許可に条件を付し又は変更することができる» (x : «銀行代理業の許可の審査») : Prop :=
   «第五十二条の三十六第一項の許可の申請があつた» x ∧
   «第五十二条の三十八第二項の公益上必要があると認める» x ∧ «第五十二条の三十八第二項の必要の限度» x

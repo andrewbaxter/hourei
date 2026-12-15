@@ -112,8 +112,7 @@ structure «独占禁止法第十六条第二項の届出の事実» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の三十一の判断に必要な、銀行持株会社がする一の事業譲渡等の認可の申請に関する事実。 -/
-@[provision "34_31/1", term "銀行持株会社に係る事業譲渡等の認可の申請"
-    en "application by a bank holding company for authorization of a business transfer"]
+@[provision "34_31/1", term "銀行持株会社に係る事業譲渡等の認可の申請" paraphrase "法第五十二条の三十五第三項の規定による事業の譲渡又は譲受け" en "application by a bank holding company for authorization of a business transfer"]
 structure «第三十四条の三十一の認可の申請» where
   /-- 法第五十二条の三十五の事実（譲渡等の前後の関係者、当事者、認可の申請と審査）。 -/
   «第三十四条の三十一_法第五十二条の三十五の事実» : «第五十二条の三十五の事実»
@@ -146,6 +145,10 @@ structure «第三十四条の三十一の認可の申請» where
   することができ、かつ、十分な社会的信用を有する者であるか（判断を要する事項）。 -/
   «第三十四条の三十一_申請者等が銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_31/1", term "事業の譲渡又は譲受け" en "transfer or acquisition of business"] «銀行法施行規則».«第三十四条の三十一の認可の申請».«第三十四条の三十一_事業の譲渡又は譲受け»
+attribute [provision "34_31/1", term "認可申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for authorization was submitted"] «銀行法施行規則».«第三十四条の三十一の認可の申請».«第三十四条の三十一の認可申請書を提出した先»
+attribute [provision "34_31/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application for authorization"] «銀行法施行規則».«第三十四条の三十一の認可の申請».«第三十四条の三十一の認可申請書に添付した書面»
+attribute [provision "34_31/2", term "第三十四条の十第三項各号に掲げる事項に配慮した" paraphrase "第三十四条の十第三項の規定は" en "the Prime Minister has given consideration to the matters listed in the items of Article 34-10(3)"] «銀行法施行規則».«第三十四条の三十一の認可の申請».«内閣総理大臣が第三十四条の三十一第二項の事項に配慮した»
 
 /-! ## 用語 -/
 
@@ -161,7 +164,7 @@ def «第三十四条の三十一_譲渡等の後の関係者» (x : «第三十
 
 /-- 第一項: 「事業譲渡等」とは、法第五十二条の三十五第三項の規定による事業の譲渡又は譲受けをいう（この条に
 おいて同じ。）。 -/
-@[provision "34_31/1", term "事業譲渡等（銀行持株会社）" en "business transfer, etc. (bank holding company)"]
+@[provision "34_31/1", term "事業譲渡等" context "銀行持株会社" en "business transfer, etc. (bank holding company)"]
 def «第三十四条の三十一_事業譲渡等» (x : «第三十四条の三十一の認可の申請») : Prop :=
   «第五十二条の三十五第三項の事業の譲渡又は譲受け» x.«第三十四条の三十一_法第五十二条の三十五の事実»
 
@@ -403,8 +406,7 @@ def «第三十四条の三十一第一項の添付書面» (x : «第三十四�
 
 /-- 第一項: 銀行持株会社は、事業譲渡等の認可を受けようとするときは、認可申請書に次に掲げる書面を添付して
 金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "34_31/1", term "銀行持株会社に係る事業譲渡等の認可申請書の提出義務"
-    en "duty to file the application for authorization of a business transfer by a bank holding company"]
+@[provision "34_31/1", term "事業譲渡等の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a business transfer by a bank holding company"]
 def «第三十四条の三十一第一項の提出義務» (x : «第三十四条の三十一の認可の申請») : Option Deadline :=
   if «第三十四条の三十一第一項の認可を受けようとする» x then some .continuing else none
 
@@ -424,8 +426,7 @@ instance (x : «第三十四条の三十一の認可の申請») : Decidable («
 /-- 第二項（第三十四条の十第三項第一号の準用）: 申請者等及びその子会社等の収支が当該認可後三事業年度において
 良好に推移することが見込まれること（判断を要する事項）。 -/
 @[provision "34_31/2", applies "34_10/3/1",
-    term "収支が三事業年度において良好に推移することが見込まれる（事業譲渡等）"
-    en "income expected to remain sound for three business years (business transfer)" status "open"]
+    term "収支が当該認可後又は設立後三事業年度において良好に推移することが見込まれる" context "事業譲渡等" en "income and expenditure are expected to remain sound for three business years after the authorization" status "open"]
 def «第三十四条の三十一第二項_第三十四条の十第三項第一号の事項» (x : «第三十四条の三十一の認可の申請») : Prop :=
   x.«第三十四条の三十一_収支が三事業年度において良好に推移することが見込まれる»
 
@@ -436,8 +437,7 @@ instance (x : «第三十四条の三十一の認可の申請») :
 /-- 第二項（第三十四条の十第三項第二号の準用）: 申請者等及びその子会社等の連結自己資本比率が当該認可後三事業年度
 において適正な水準となることが見込まれること（判断を要する事項）。 -/
 @[provision "34_31/2", applies "34_10/3/2",
-    term "連結自己資本比率が適正な水準となることが見込まれる（事業譲渡等）"
-    en "consolidated capital ratio expected to be appropriate (business transfer)" status "open"]
+    term "連結自己資本比率が当該認可後又は設立後三事業年度において適正な水準となることが見込まれる" context "事業譲渡等" en "the consolidated capital adequacy ratio is expected to be at an appropriate level for three business years after the authorization" status "open"]
 def «第三十四条の三十一第二項_第三十四条の十第三項第二号の事項» (x : «第三十四条の三十一の認可の申請») : Prop :=
   x.«第三十四条の三十一_連結自己資本比率が三事業年度において適正な水準となることが見込まれる»
 
@@ -449,8 +449,7 @@ instance (x : «第三十四条の三十一の認可の申請») :
 の状況、子会社の経営管理に係る体制等に照らし、申請者等が、その子会社である銀行の経営管理を的確かつ公正に遂行する
 ことができ、かつ、十分な社会的信用を有する者であること（判断を要する事項）。 -/
 @[provision "34_31/2", applies "34_10/3/3",
-    term "銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する（事業譲渡等）"
-    en "able to manage the bank properly with sufficient credibility (business transfer)" status "open"]
+    term "銀行の経営管理を的確かつ公正に遂行することができ、かつ、十分な社会的信用を有する" context "事業譲渡等" en "is able to manage the bank properly and fairly and has sufficient social credibility" status "open"]
 def «第三十四条の三十一第二項_第三十四条の十第三項第三号の事項» (x : «第三十四条の三十一の認可の申請») : Prop :=
   x.«第三十四条の三十一_申請者等が銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する»
 
@@ -471,8 +470,7 @@ instance (x : «第三十四条の三十一の認可の申請») : Decidable («
 /-- 第二項（第三十四条の十第三項の準用）: 内閣総理大臣は、前項の規定による認可の申請に係る法第五十二条の三十五
 第四項において準用する法第五十二条の十八第一項の規定による審査をするときは、第三十四条の十第三項各号に掲げる
 事項に配慮するものとする。期限の定めはない。 -/
-@[provision "34_31/2", applies "34_10/3", term "事業譲渡等の認可の審査における配慮（銀行持株会社）"
-    en "considerations in examining authorization of a business transfer (bank holding company)"]
+@[provision "34_31/2", applies "34_10/3", term "事業譲渡等の認可の審査における配慮" context "銀行持株会社" paraphrase "次に掲げる事項に配慮するものとする" en "consideration in examining the authorization of a business transfer"]
 def «第三十四条の三十一第二項の配慮義務» (x : «第三十四条の三十一の認可の申請») : Option Deadline :=
   if «第三十四条の三十一第二項の審査をする» x then some .continuing else none
 

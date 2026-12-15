@@ -49,6 +49,8 @@ structure «第四十七条_日本における営業所» where
   /-- 当該営業所が支店であるか（支店でなければその他の営業所）。 -/
   «第四十七条_日本における営業所が支店である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "47/2", term "日本における営業所" paraphrase "当該外国銀行の日本における他の支店その他の営業所" en "business office in Japan"] «銀行法».«第四十七条_日本における営業所».«第四十七条_日本における営業所の番号»
+attribute [provision "47/2", term "支店である" paraphrase "日本における他の支店その他の営業所" en "is a branch"] «銀行法».«第四十七条_日本における営業所».«第四十七条_日本における営業所が支店である»
 
 /-- 第一項・第二項: 日本において銀行業を営もうとする外国銀行に関する事実。 -/
 @[provision "47/1"]
@@ -71,6 +73,10 @@ structure «第四十七条の外国銀行の事実» where
   /-- 当該外国銀行の日本における代表者の番号。 -/
   «第四十七条_外国銀行の日本における代表者» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "47/1", term "日本において銀行業を営もうとする日" paraphrase "日本において銀行業を営もうとするとき" en "date on which it intends to commence business in Japan"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_日本において営業を開始しようとする日»
+attribute [provision "47/1", term "主たる外国銀行支店" en "principal branch of the foreign bank in Japan"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_銀行業の本拠として定めた営業所の番号»
+attribute [provision "47/1", term "第四条第一項の内閣総理大臣の免許を受けた日" paraphrase "第四条第一項の内閣総理大臣の免許を受けなければならない" en "date of receiving the licence under Article 4(1)"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_第四条第一項の免許を受けた日»
+attribute [provision "47/2", term "当該外国銀行の日本における代表者" en "representative in Japan of the foreign bank"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_外国銀行の日本における代表者»
 
 /-! ## 第一項 -/
 
@@ -114,8 +120,7 @@ def «第四十七条_主たる外国銀行支店» (x : «第四十七条の外
   else none
 
 /-- 第一項: 内閣府令で定めるところにより（委任事項）。 -/
-@[provision "47/1", term "第四十七条第一項の内閣府令で定めるところによる免許"
-    en "licence in the manner specified by Cabinet Office Ordinance (Article 47(1))" status "delegated"]
+@[provision "47/1", term "内閣府令で定めるところによる免許" paraphrase "内閣府令で定めるところにより" en "licence obtained in the manner specified by Cabinet Office Ordinance" status "delegated"]
 def «第四十七条第一項_内閣府令で定めるところによる» (x : «第四十七条の外国銀行の事実») : Prop :=
   x.«第四十七条_内閣府令で定めるところにより免許を受けた» = true
 
@@ -135,7 +140,7 @@ instance (x : «第四十七条の外国銀行の事実») :
 /-- 第一項: 外国銀行が日本において銀行業を営もうとするときは、当該外国銀行は、内閣府令で定めるところに
 より、主たる外国銀行支店を定めて、第四条第一項の内閣総理大臣の免許を受けなければならない。時期の定めは
 ないが、営業の開始に先立つて受けるべきものとして、営業を開始しようとする日に対する「あらかじめ」とする。 -/
-@[provision "47/1", term "外国銀行の免許を受ける義務" en "duty of a foreign bank to obtain a licence"]
+@[provision "47/1", term "外国銀行の免許を受ける義務" paraphrase "第四条第一項の内閣総理大臣の免許を受けなければならない" en "duty of a foreign bank to obtain a licence"]
 def «第四十七条第一項の免許を受ける義務» (x : «第四十七条の外国銀行の事実») : Option Deadline :=
   if «第四十七条第一項_外国銀行が日本において銀行業を営もうとする» x then
     some (.inAdvanceOf x.«第四十七条_日本において営業を開始しようとする日»)
@@ -202,7 +207,7 @@ def «第四十七条第二項_一の銀行とみなされる外国銀行支店�
 
 /-- 第二項本文: 前項の規定により外国銀行が免許を受けたときは、その外国銀行支店を一の銀行とみなして
 この法律の規定を適用する。 -/
-@[provision "47/2", term "外国銀行支店を一の銀行とみなす" en "branches of a foreign bank deemed one bank"]
+@[provision "47/2", term "外国銀行支店を一の銀行とみなす" paraphrase "を一の銀行とみなし" en "branches of a foreign bank deemed one bank"]
 def «第四十七条第二項_外国銀行支店を一の銀行とみなす» (x : «第四十七条の外国銀行の事実») : Prop :=
   «第四十七条第二項_前項の規定により免許を受けた» x ∧
     «銀行» («第四十七条第二項_一の銀行とみなされる外国銀行支店» x)
@@ -213,8 +218,7 @@ instance (x : «第四十七条の外国銀行の事実») :
 
 /-- 第二項本文: 当該外国銀行の日本における代表者を、一の銀行とみなされた外国銀行支店の取締役とみなす。
 その者の番号。前項の規定により免許を受けていなければ空。 -/
-@[provision "47/2", term "取締役とみなされる日本における代表者"
-    en "representative in Japan deemed a director"]
+@[provision "47/2", term "取締役とみなされる日本における代表者" paraphrase "当該外国銀行の日本における代表者を当該一の銀行とみなされた外国銀行支店の取締役とみなして" en "representative in Japan deemed a director"]
 def «第四十七条第二項_取締役とみなされる日本における代表者» (x : «第四十七条の外国銀行の事実») :
     List Nat :=
   if «第四十七条第二項_前項の規定により免許を受けた» x then
@@ -304,7 +308,7 @@ inductive «第四十七条第二項_規定の別» where
 /-- 第二項ただし書: 第四条の二、第五条、…、第五十七条並びに第五十七条の二第二項の規定（括弧書で限られる
 ものはその部分に限り、第五十三条第一項は第一号、第五号及び第八号を除き、第五十六条は第五号から第九号まで
 に限る。）は、外国銀行支店に適用しない。 -/
-@[provision "47/2", term "外国銀行支店に適用しない規定" en "provisions not applied to branches of a foreign bank"]
+@[provision "47/2", term "外国銀行支店に適用しない規定" paraphrase "第五十七条並びに第五十七条の二第二項の規定を除く" en "provisions not applied to branches of a foreign bank"]
 def «第四十七条第二項ただし書_適用を除く規定» (k : «第四十七条第二項_規定の別») : Prop :=
   match k with
   | .«第二十四条第二項又は第三項» b => b = true
@@ -376,6 +380,7 @@ structure «第四十七条第三項_取引の仲介» where
   /-- 外国銀行の業務の代理又は媒介に相当するものとして内閣府令で定めるものに当たるか（委任事項）。 -/
   «第四十七条第三項_代理又は媒介に相当するものとして内閣府令で定めるものに当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "47/3", term "当該取引の仲介に係る外国銀行外国営業所" en "foreign office of the foreign bank involved in the intermediated transaction"] «銀行法».«第四十七条第三項_取引の仲介».«第四十七条第三項_取引に係る外国銀行の営業所»
 
 /-- 第三項: 第十条第二項（第八号の二に係る部分に限る。）及び次章の規定並びにこれらの規定に係る第九章及び
 第十章の規定の適用である。 -/
@@ -397,8 +402,7 @@ instance (k : «第四十七条第三項_外国銀行の営業所の別») :
   unfold «第四十七条第三項_外国銀行外国営業所»; infer_instance
 
 /-- 第三項: 前項の場合において、同項の規定の適用については、外国銀行外国営業所 k を一の外国銀行とみなす。 -/
-@[provision "47/3", term "一の外国銀行とみなされる外国銀行外国営業所"
-    en "foreign offices deemed one foreign bank"]
+@[provision "47/3", term "一の外国銀行とみなされる外国銀行外国営業所" paraphrase "一の外国銀行とみなし" en "foreign offices deemed one foreign bank"]
 def «第四十七条第三項_一の外国銀行とみなされる» (x : «第四十七条の外国銀行の事実»)
     (s : «第四十七条第三項_適用する規定») (k : «第四十七条第三項_外国銀行の営業所の別») : Prop :=
   «第四十七条第二項_外国銀行支店を一の銀行とみなす» x ∧ «第四十七条第三項_適用の場面» s ∧
@@ -410,9 +414,7 @@ instance (x : «第四十七条の外国銀行の事実») (s : «第四十七�
   unfold «第四十七条第三項_一の外国銀行とみなされる»; infer_instance
 
 /-- 第三項括弧書: 外国銀行の業務の代理又は媒介に相当するものとして内閣府令で定める取引の仲介（委任事項）。 -/
-@[provision "47/3", term "外国銀行の業務の代理又は媒介に相当するものとして内閣府令で定める取引の仲介"
-    en "intermediation specified by Cabinet Office Ordinance as equivalent to agency for a foreign bank"
-    status "delegated"]
+@[provision "47/3", term "外国銀行の業務の代理又は媒介に相当するものとして内閣府令で定める取引の仲介" paraphrase "外国銀行の業務の代理又は媒介に相当するものとして内閣府令で定めるものに限る" en "intermediation specified by Cabinet Office Ordinance as equivalent to agency for a foreign bank" status "delegated"]
 def «第四十七条第三項_内閣府令で定める取引の仲介» (t : «第四十七条第三項_取引の仲介») : Prop :=
   t.«第四十七条第三項_代理又は媒介に相当するものとして内閣府令で定めるものに当たる» = true
 
@@ -421,8 +423,7 @@ instance (t : «第四十七条第三項_取引の仲介») : Decidable («第�
 
 /-- 第三項: 外国銀行支店が行う外国銀行外国営業所とその顧客の取引の仲介（内閣府令で定めるものに限る。）は、
 当該一の外国銀行の業務の媒介とみなす。 -/
-@[provision "47/3", term "一の外国銀行の業務の媒介とみなされる取引の仲介"
-    en "intermediation deemed intermediary service for the one foreign bank"]
+@[provision "47/3", term "一の外国銀行の業務の媒介とみなされる取引の仲介" paraphrase "当該一の外国銀行の業務の媒介とみなし" en "intermediation deemed intermediary service for the one foreign bank"]
 def «第四十七条第三項_一の外国銀行の業務の媒介とみなされる» (x : «第四十七条の外国銀行の事実»)
     (s : «第四十七条第三項_適用する規定») (t : «第四十七条第三項_取引の仲介») : Prop :=
   «第四十七条第三項_一の外国銀行とみなされる» x s t.«第四十七条第三項_取引に係る外国銀行の営業所» ∧
@@ -456,9 +457,7 @@ structure «第四十七条第四項_政令の定め» where
 
 /-- 第四項: 外国銀行に対する第四条第一項の免許に係る特例、外国銀行支店に対しこの法律の規定を適用する
 場合における技術的読替えその他外国銀行支店に対するこの法律の規定の適用に関し必要な事項は、政令で定める。 -/
-@[provision "47/4", term "外国銀行支店に対する法の適用に関し政令で定める事項"
-    en "matters specified by Cabinet Order on applying this Act to branches of a foreign bank"
-    status "delegated"]
+@[provision "47/4", term "外国銀行支店に対するこの法律の規定の適用に関し必要な事項" en "matters specified by Cabinet Order on applying this Act to branches of a foreign bank" status "delegated"]
 def «第四十七条第四項_政令で定める事項» (g : «第四十七条第四項_政令の定め») : Prop :=
   g.«第四十七条第四項_政令で定める事項に当たる» = true
 

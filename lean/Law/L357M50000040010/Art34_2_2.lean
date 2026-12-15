@@ -75,6 +75,8 @@ structure «第三十四条の二の二の届出の事実» where
   /-- 第二項: 届出書に添付した書面。 -/
   «第三十四条の二の二_届出書に添付した書面» : List «第三十四条の二の二の添付書面»
   deriving Repr, DecidableEq
+attribute [provision "34_2_2/2", term "届出書を提出した先" paraphrase "金融庁長官等に提出" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の二の二の届出の事実».«第三十四条の二の二_届出書を提出した先»
+attribute [provision "34_2_2/2", term "届出書に添付した書面" paraphrase "届出書に次に掲げる書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«第三十四条の二の二の届出の事実».«第三十四条の二の二_届出書に添付した書面»
 
 /-- 関係者（法第五十二条の二の事実による。）。 -/
 @[provision "34_2_2/1"]
@@ -328,8 +330,7 @@ instance (y : «第三十四条の二の二の届出の事実») :
 
 /-- 第二項: 銀行は、法第五十二条の二第三項の規定による届出をしようとするときは、届出書に次に掲げる書面を添付して
 金融庁長官等に提出しなければならない。同項により、あらかじめ（外国銀行代理業務を営もうとする日までに）する。 -/
-@[provision "34_2_2/2", term "外国銀行代理業務に係る届出書の提出義務"
-    en "duty to file the notification of foreign bank agency services"]
+@[provision "34_2_2/2", term "外国銀行代理業務に係る届出書の提出義務" paraphrase "届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the notification of foreign bank agency services"]
 def «第三十四条の二の二第二項の提出義務» (y : «第三十四条の二の二の届出の事実») : Option Deadline :=
   if «第三十四条の二の二_法第五十二条の二第三項の場合» y then
     some (.inAdvanceOf y.«第三十四条の二の二_外国銀行代理業務の事実».«外国銀行代理業務を営もうとする日»)

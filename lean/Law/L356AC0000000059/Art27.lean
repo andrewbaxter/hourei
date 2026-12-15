@@ -48,9 +48,12 @@ structure «第二十七条の事実» where
   /-- 当該銀行が公益を害する行為をしたか（判断を要する事項）。 -/
   «第二十七条_公益を害する行為をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "27/1", term "法令に違反した" paraphrase "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反した" en "has violated laws and regulations"] «銀行法».«第二十七条の事実».«第二十七条_法令に違反した»
+attribute [provision "27/1", term "定款に違反した" paraphrase "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反した" en "has violated the articles of incorporation"] «銀行法».«第二十七条の事実».«第二十七条_定款に違反した»
+attribute [provision "27/1", term "法令に基づく内閣総理大臣の処分に違反した" en "has violated a disposition of the Prime Minister based on laws and regulations"] «銀行法».«第二十七条の事実».«第二十七条_法令に基づく内閣総理大臣の処分に違反した»
 
 /-- 第二十七条: 公益を害する行為をした（判断を要する事項）。 -/
-@[provision "27/1", term "公益を害する行為（銀行）" en "act harmful to the public interest (bank)"
+@[provision "27/1", term "公益を害する行為" context "銀行" en "act harmful to the public interest (bank)"
     status "open"]
 def «第二十七条_公益を害する行為» (x : «第二十七条の事実») : Prop :=
   x.«第二十七条_公益を害する行為をした» = true
@@ -60,7 +63,7 @@ instance (x : «第二十七条の事実») : Decidable («第二十七条_公�
 
 /-- 第二十七条: 銀行が法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を
 害する行為をしたとき。 -/
-@[provision "27/1", term "銀行の法令違反等" en "violation of laws etc. by a bank"]
+@[provision "27/1", term "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をした" en "has violated laws and regulations, the articles of incorporation or a disposition of the Prime Minister based on laws and regulations, or has committed an act harmful to the public interest"]
 def «第二十七条の事由» (x : «第二十七条の事実») : Prop :=
   «銀行» x.«第二十七条の対象の銀行» ∧
   (x.«第二十七条_法令に違反した» = true ∨ x.«第二十七条_定款に違反した» = true ∨
@@ -75,7 +78,7 @@ instance (x : «第二十七条の事実») : Decidable («第二十七条の事
 取締役、執行役、会計参与、監査役若しくは会計監査人の解任を命じ、又は第四条第一項の免許を取り消す
 ことができる。免許の取消しは当該銀行が同項の免許を受けていることを前提とし、これは銀行である
 こと（第二条第一項）に含まれる。 -/
-@[provision "27/1", term "免許の取消し等" en "revocation of licence etc."]
+@[provision "27/1", term "免許の取消し等" paraphrase "第四条第一項の免許を取り消すことができる" en "revocation of licence etc."]
 def «第二十七条の処分をすることができる» (x : «第二十七条の事実») (d : «第二十七条の処分») : Prop :=
   «第二十七条の事由» x ∧
   match d with

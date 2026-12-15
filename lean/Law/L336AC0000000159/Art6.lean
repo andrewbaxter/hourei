@@ -104,6 +104,9 @@ structure «連鎖販売契約の解除の事実» where
   する額（円）。 -/
   «連鎖販売契約に基づき提供された役務の対価に相当する額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "6/3/1/1", term "割賦販売価格に相当する額" en "installment sale price of the goods delivered or rights transferred"] «割賦販売法».«第六条».«連鎖販売契約の解除の事実».«引渡しがされた商品又は移転がされた権利の割賦販売価格に相当する額»
+attribute [provision "6/3/2", term "特定負担に係る役務の提供開始後である" en "took place after the start of the services involved in the specified burden"] «割賦販売法».«第六条».«連鎖販売契約の解除の事実».«特定負担に係る役務の提供開始後の解除である»
+attribute [provision "6/3/2", term "対価に相当する額" en "value of the services provided under the multilevel marketing contract"] «割賦販売法».«第六条».«連鎖販売契約の解除の事実».«連鎖販売契約に基づき提供された役務の対価に相当する額»
 
 /-- 解除の根拠。 -/
 @[provision "6/1/4"]
@@ -132,6 +135,9 @@ structure «解除の事実» where
   /-- 当該契約が特定商取引に関する法律第四十条の二第二項に規定する商品販売契約に該当するか。 -/
   «特定商取引に関する法律第四十条の二第二項の商品販売契約に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "6/1/4", term "解除の根拠" paraphrase "同法第四十九条第一項の規定に基づく解除" en "basis of the cancellation"] «割賦販売法».«第六条».«解除の事実».«根拠»
+attribute [provision "6/1/1", term "返還又は引渡しの状況" paraphrase "当該商品又は当該権利が返還された場合" en "status of return or delivery"] «割賦販売法».«第六条».«解除の事実».«状況»
+attribute [provision "6/1/3", term "契約の締結及び履行のために通常要する費用の額" en "amount of expenses normally required for concluding and performing the contract"] «割賦販売法».«第六条».«解除の事実».«契約の締結及び履行のために通常要する費用の額»
 
 /-- 請求の場合の別。 -/
 @[provision "6/1"]
@@ -161,6 +167,10 @@ structure «請求の事実» where
   /-- 購入者又は役務の提供を受ける者に対して支払を請求する金銭の額（円）。 -/
   «割賦販売業者が請求する額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "6/2", term "解除又は不履行の別" paraphrase "賦払金の支払の義務が履行されない場合（契約が解除された場合を除く。）" en "type of case (cancellation or default in installment payments)"] «割賦販売法».«第六条».«請求の事実».«場合»
+attribute [provision "6/1", term "遅延損害金の起算の基礎となる履行期" paraphrase "法定利率による遅延損害金" en "due date from which delay damages accrue"] «割賦販売法».«第六条».«請求の事実».«遅延損害金の起算の基礎となる履行期»
+attribute [provision "6/1", term "遅延損害金を算定する基準日" paraphrase "遅延損害金の額" en "reference date for calculating delay damages"] «割賦販売法».«第六条».«請求の事実».«遅延損害金を算定する基準日»
+attribute [provision "6/1", term "請求する金銭の額" paraphrase "金銭の支払を購入者又は役務の提供を受ける者に対して請求" en "amount of money claimed"] «割賦販売法».«第六条».«請求の事実».«割賦販売業者が請求する額»
 
 /-! ## 特定商取引に関する法律の語（placeholder） -/
 
@@ -411,8 +421,7 @@ def «第一項の上限額» (x : «請求の事実») : Option Rat :=
 当該各号に定める額にこれに対する法定利率による遅延損害金の額を加算した金額を超える額の金銭の
 支払を購入者又は役務の提供を受ける者に対して請求することができない。請求する額がその金額を超える
 （禁止に当たる）。 -/
-@[provision "6/1", term "契約の解除等に伴う損害賠償等の額の制限"
-  en "cap on damages upon cancellation of an installment sale contract"]
+@[provision "6/1", term "請求することができない" context "契約が解除された場合" en "may not claim more than the cap upon cancellation of an installment sale contract"]
 def «第一項_請求することができない» (x : «請求の事実») : Prop :=
   «第一項の契約について請求する» x ∧
   ∃ m ∈ («第一項の上限額» x).toList, m < (x.«割賦販売業者が請求する額» : Rat)
@@ -446,8 +455,7 @@ def «第二項の上限額» (x : «請求の事実») : Option Rat :=
 当該権利の割賦販売価格又は当該役務の割賦提供価格に相当する額から既に支払われた賦払金の額を控除
 した額にこれに対する法定利率による遅延損害金の額を加算した金額を超える額の金銭の支払を購入者又は
 役務の提供を受ける者に対して請求することができない。 -/
-@[provision "6/2", term "賦払金の支払の義務の不履行に伴う損害賠償等の額の制限"
-  en "cap on damages upon default in installment payments"]
+@[provision "6/2", term "請求することができない" context "賦払金の支払の義務が履行されない場合" en "may not claim more than the cap upon default in installment payments"]
 def «第二項_請求することができない» (x : «請求の事実») : Prop :=
   «第一項の契約について請求する» x ∧
   ∃ m ∈ («第二項の上限額» x).toList, m < (x.«割賦販売業者が請求する額» : Rat)
@@ -509,8 +517,7 @@ def «第三項の上限額» (x : «請求の事実») : Option Rat :=
 連鎖販売契約に該当する場合であつて、当該契約が同法第四十条の二第一項の規定により解除された場合
 には、…上限の金額を超える額の金銭の支払を購入者又は役務の提供を受ける者に対して請求することが
 できない。 -/
-@[provision "6/3", term "連鎖販売契約の解除に伴う損害賠償等の額の制限"
-  en "cap on damages upon cancellation of a multilevel marketing contract"]
+@[provision "6/3", term "請求することができない" context "連鎖販売契約" en "may not claim more than the cap upon cancellation of a multilevel marketing contract"]
 def «第三項_請求することができない» (x : «請求の事実») : Prop :=
   «第一項の契約について請求する» x ∧
   ∃ m ∈ («第三項の上限額» x).toList, m < (x.«割賦販売業者が請求する額» : Rat)
@@ -555,8 +562,7 @@ def «第四項の上限額» (x : «請求の事実») : Option Rat :=
 販売する契約が特定商取引に関する法律第四十条の二第二項に規定する商品販売契約に該当する場合であつ
 て、当該契約が同項の規定により解除された場合には、…上限の金額を超える額の金銭の支払を購入者に
 対して請求することができない。 -/
-@[provision "6/4", term "商品販売契約の解除に伴う損害賠償等の額の制限"
-  en "cap on damages upon cancellation of a goods sales contract (multilevel marketing)"]
+@[provision "6/4", term "請求することができない" context "商品販売契約" en "may not claim more than the cap upon cancellation of a goods sales contract"]
 def «第四項_請求することができない» (x : «請求の事実») : Prop :=
   «第一項の契約について請求する» x ∧
   ∃ m ∈ («第四項の上限額» x).toList, m < (x.«割賦販売業者が請求する額» : Rat)

@@ -48,6 +48,9 @@ structure «第三十四条の六十三の四十四の交付する書面» where
   «第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_44/1/1", term "承諾をする日" en "date of consent stated in the document"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面».«第三十四条の六十三の四十四_書面に承諾日として記載した日»
+attribute [provision "34_63_44/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the covered contracts are specified deposit, etc. contracts"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面».«第三十四条の六十三の四十四_対象契約が特定預金等契約である旨を記載した»
+attribute [provision "34_63_44/1/3", term "申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "has stated that the individual that made the request will again be treated as a customer other than a professional investor from the consent date"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面».«第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
 
 /-- 本条の書面を、法第十三条の四について同じ事項を定める第十四条の十一の十六の三の書面として読む（申出の記録は
 `«第五十二条の六十の十七_特定投資家として取り扱う申出の読替え»` により法第十三条の四の記録とする。）。 -/
@@ -67,7 +70,7 @@ def «第三十四条の六十三の四十四_第十四条の十一の十六の�
 
 /-- 第一号: 「承諾日」とは、準用金融商品取引法第三十四条の四第五項の規定により承諾をする日をいう（第三号において
 同じ。）。承諾をしていなければ none。 -/
-@[provision "34_63_44/1/1", term "承諾日（個人の特定投資家以外の顧客への復帰申出・電子決済等取扱業者）"
+@[provision "34_63_44/1/1", term "承諾日" context "個人の特定投資家以外の顧客への復帰申出・電子決済等取扱業者"
     en "date of acceptance (individual's request to return to non-professional treatment, electronic payment handling service provider)"]
 def «第三十四条の六十三の四十四の承諾日» (x : «第三十四条の六十三の四十四の交付する書面») : Option Date :=
   «第十四条の十一の十六の三の承諾日» («第三十四条の六十三の四十四_第十四条の十一の十六の三の書面» x)
@@ -109,8 +112,7 @@ instance (x : «第三十四条の六十三の四十四の交付する書面») 
 /-- 第一項: 準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第十一項に規定する
 内閣府令で定める事項は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
 @[provision "34_63_44/1",
-  term "特定投資家以外の顧客への復帰申出をした個人に交付する書面の記載事項（電子決済等取扱業者）"
-    en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
+  term "内閣府令で定める事項" context "第三十四条の六十三の四十四" en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
 def «第三十四条の六十三の四十四の内閣府令で定める事項をすべて記載した»
     (x : «第三十四条の六十三の四十四の交付する書面») : Prop :=
   «第三十四条の六十三の四十四第一号の事項を記載した» x ∧

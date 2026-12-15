@@ -38,7 +38,7 @@ structure «第三十四条の五十一の事実» where
 /-! ## 第一項 -/
 
 /-- 第一項: 不当に（判断を要する事項）。 -/
-@[provision "34_51/1", term "不当に（銀行代理業者の取引を条件とする貸付け等の代理又は媒介）"
+@[provision "34_51/1", term "不当に" context "銀行代理業者の取引を条件とする貸付け等の代理又は媒介"
     en "unjustly (agency for loans conditioned on transactions by a bank agent)" status "open"]
 def «第三十四条の五十一_不当に» (x : «第三十四条の五十一の事実») : Prop :=
   x.«第三十四条の五十一_取引を行うことを条件とすることが不当である» = true
@@ -64,8 +64,7 @@ instance (x : «第三十四条の五十一の事実») :
 /-- 第一項: 法第五十二条の四十五第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの
 は、銀行代理業者が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理
 又は媒介をする行為ではないものとする。 -/
-@[provision "34_51/1", term "顧客の保護に欠けるおそれのないもの（第三十四条の五十一）"
-    en "acts posing no risk to customer protection (Article 34-51)", defines «銀行法».«第五十二条の四十五第三号の除外»]
+@[provision "34_51/1", term "顧客の保護に欠けるおそれがないもの" context "第三十四条の五十一" en "acts posing no risk to customer protection (Article 34-51)", defines «銀行法».«第五十二条の四十五第三号の除外»]
 def «第三十四条の五十一_顧客の保護に欠けるおそれのないもの» (x : «第三十四条の五十一の事実») : Prop :=
   ¬ «第三十四条の五十一_不当に取引を条件とする貸付け等の代理又は媒介» x
 

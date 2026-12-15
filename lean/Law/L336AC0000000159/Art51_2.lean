@@ -52,6 +52,10 @@ structure «第五十一条の二の事実» where
   /-- 違反行為をした者の、当該指定受託機関に対する地位。 -/
   «違反行為をした者の地位» : «代表者等の地位»
   deriving Repr, DecidableEq
+attribute [provision "51_2/1", term "第三十五条の十四第二項の規定による命令" en "order under Article 35-14(2)"] «割賦販売法».«第五十一条の二の事実».«受けた第三十五条の十四第二項の処分»
+attribute [provision "51_2/1", term "命令をした日" paraphrase "第三十五条の十四第二項の規定による命令" en "date of the order"] «割賦販売法».«第五十一条の二の事実».«第三十五条の十四第二項の処分をした日»
+attribute [provision "51_2/1", term "命令に違反した" en "has violated the order"] «割賦販売法».«第五十一条の二の事実».«受託事業の停止の命令に違反した»
+attribute [provision "51_2/1", term "違反行為をした者の地位" paraphrase "指定受託機関の代表者、代理人、使用人その他の従業者" en "position of the offender"] «割賦販売法».«第五十一条の二の事実».«違反行為をした者の地位»
 
 namespace «第五十一条の二»
 
@@ -81,7 +85,7 @@ instance (x : «第五十一条の二の事実») : Decidable («第三十五条
 
 /-- 第一項: 第三十五条の十四第二項の規定による命令に違反した指定受託機関の代表者、代理人、使用人その他の従業者で
 ある（罪が成立する。）。 -/
-@[provision "51_2/1", term "第五十一条の二の罪" en "offence under Article 51-2"]
+@[provision "51_2/1", term "第五十一条の二の罪" paraphrase "一年以下の拘禁刑若しくは百万円以下の罰金に処し、又はこれを併科する" en "offence under Article 51-2"]
 def «第一項の罪» (x : «第五十一条の二の事実») : Prop :=
   «第三十五条の十四第二項の規定による命令» x ∧
   x.«受託事業の停止の命令に違反した» = true ∧

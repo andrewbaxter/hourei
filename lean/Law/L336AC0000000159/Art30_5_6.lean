@@ -60,8 +60,7 @@ instance (x : «交付等の事実») : Decidable («極度額が利用者支払
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "30_5_6/1", term "第三十条の五の六の利用者の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to user protection (Art. 30-5-6)" status "delegated"]
+@[provision "30_5_6/1", term "当該利用者の保護に支障を生ずることがない場合" context "第三十条の五の六" en "cases with no hindrance to user protection (Art. 30-5-6)" status "delegated"]
 def «ただし書の場合» (x : «交付等の事実») : Prop := x.«第三十条の五の六ただし書の場合に該当する» = true
 
 instance (x : «交付等の事実») : Decidable («ただし書の場合» x) := by
@@ -72,8 +71,7 @@ instance (x : «交付等の事実») : Decidable («ただし書の場合» x) 
 係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは付与
 し、又は極度額を増額してはならない。ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣
 府令で定める場合は、この限りでない。 -/
-@[provision "30_5_6/1", term "利用者支払可能見込額を超える場合のカード等の交付等の禁止"
-    en "prohibition on issuing cards beyond the user's estimated payable amount"]
+@[provision "30_5_6/1", term "利用者支払可能見込額を超える場合のカード等の交付等の禁止" paraphrase "当該カード等を交付し若しくは付与し、又は極度額を増額してはならない" en "prohibition on issuing cards beyond the user's estimated payable amount"]
 def «交付等をしてはならない» (x : «交付等の事実») : Prop :=
   «第三十条の五の五».«認定業者が交付等又は増額をしようとする» x.«交付等と算定» ∧
   «極度額が利用者支払可能見込額を超える» x ∧ ¬ «ただし書の場合» x

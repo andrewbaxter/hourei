@@ -65,6 +65,7 @@ structure «第五十二条の二十三の二_業務» where
   業務）に該当するか（委任事項）。 -/
   «特例銀行業高度化等業務として内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_23_2/2", term "業務の区分" paraphrase "特定業務に準ずるものとして内閣府令で定めるもの" en "category of the business"] «銀行法».«第五十二条の二十三の二_業務».«第五十二条の二十三の二_本条の区分»
 
 /-- 第五十二条の二十三の二の判断に必要な、関係者のうち一の会社に関する事実。 -/
 @[provision "52_23_2/1"]
@@ -107,6 +108,19 @@ structure «第五十二条の二十三の二_会社の事実» where
   として内閣府令で定めるものを満たすために必要な措置を講じているか（委任事項）。 -/
   «第五十二条の二十三の二第十項の内閣府令で定める要件を満たすために必要な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_23_2/1/1/1", term "営む業務のためにその業務を営んでいる" en "conducts its business for the business of the bank holding company, its subsidiaries or similar persons"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第一項第一号イの銀行持株会社その他の者の営む業務のために営んでいる»
+attribute [provision "52_23_2/3", term "持株特定子会社としようとする日" paraphrase "持株特定子会社としようとするとき" en "date on which it intends to make the company a holding-company special subsidiary"] «銀行法».«第五十二条の二十三の二_会社の事実».«持株特定子会社としようとする日»
+attribute [provision "52_23_2/3", term "営もうとする特例子会社対象業務を定めた" context "第三項" paraphrase "当該持株特定子会社が営もうとする特例子会社対象業務" en "has specified the special subsidiary business it intends to conduct"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第三項の営もうとする特例子会社対象業務を定めた»
+attribute [provision "52_23_2/3", term "内閣総理大臣の認可を受けた日" context "第三項" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of receiving the authorization of the Prime Minister"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第三項の認可を受けた日»
+attribute [provision "52_23_2/4", term "引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けた" en "has received the authorization of the Prime Minister to keep the company as a holding-company special subsidiary"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第四項ただし書の認可を受けた»
+attribute [provision "52_23_2/4", term "持株特定子会社でなくなつた日" paraphrase "持株特定子会社でなくなるよう" en "date on which it ceased to be a holding-company special subsidiary"] «銀行法».«第五十二条の二十三の二_会社の事実».«持株特定子会社でなくなつた日»
+attribute [provision "52_23_2/5", term "認可に係る特例子会社対象業務以外の特例子会社対象業務を営む持株特定子会社としようとする日" paraphrase "認可に係る特例子会社対象業務以外の特例子会社対象業務を営む持株特定子会社としようとするとき" en "date on which it intends to make the company a holding-company special subsidiary conducting other special subsidiary business"] «銀行法».«第五十二条の二十三の二_会社の事実».«認可に係る以外の特例子会社対象業務を営む持株特定子会社としようとする日»
+attribute [provision "52_23_2/3", term "営もうとする特例子会社対象業務を定めた" context "第五項" paraphrase "当該持株特定子会社が営もうとする特例子会社対象業務" en "has specified the special subsidiary business it intends to conduct"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第五項の営もうとする特例子会社対象業務を定めた»
+attribute [provision "52_23_2/3", term "内閣総理大臣の認可を受けた日" context "第五項" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of receiving the authorization of the Prime Minister"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第五項の認可を受けた日»
+attribute [provision "52_23_2/8", term "内閣府令で定める会社に該当する" paraphrase "特例銀行業高度化等業務を専ら営む会社のうち内閣府令で定める会社" en "is a company specified by Cabinet Office Ordinance among companies exclusively conducting special banking-advancement business"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第八項の内閣府令で定める会社に該当する»
+attribute [provision "52_23_2/8", term "営もうとする特例銀行業高度化等業務を定めた" paraphrase "営もうとする特例銀行業高度化等業務を定めて" en "has specified the special banking-advancement business it intends to conduct"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第八項の営もうとする特例銀行業高度化等業務を定めた»
+attribute [provision "52_23_2/8", term "内閣総理大臣に届け出た日" paraphrase "内閣総理大臣に届け出なければならない" en "date of notifying the Prime Minister"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第八項の届出をした日»
+attribute [provision "52_23_2/9", term "引き続き持株特定子会社とすることについて内閣総理大臣に届出をした" en "has notified the Prime Minister of keeping the company as a holding-company special subsidiary"] «銀行法».«第五十二条の二十三の二_会社の事実».«第五十二条の二十三の二第九項ただし書の届出をした»
 
 /-- 第七項: 銀行持株会社の認定に関する事実。 -/
 @[provision "52_23_2/7"]
@@ -120,11 +134,13 @@ structure «第五十二条の二十三の二_認定に関する事実» where
   /-- 第七項: 内閣総理大臣の認定を受けているか。 -/
   «第五十二条の二十三の二第七項の認定を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_23_2/7", term "認定を申請した" paraphrase "銀行持株会社の申請により" en "has applied for the certification"] «銀行法».«第五十二条の二十三の二_認定に関する事実».«第五十二条の二十三の二第七項の認定を申請した»
+attribute [provision "52_23_2/6", term "認定を受けた" en "has received the certification"] «銀行法».«第五十二条の二十三の二_認定に関する事実».«第五十二条の二十三の二第七項の認定を受けている»
 
 /-! ## 業務 -/
 
 /-- 第一項第一号イ: 「従属業務」とは、前条第一項第十号イに掲げる業務をいう（次項において）。 -/
-@[provision "52_23_2/1/1/1", term "従属業務（第五十二条の二十三の二）" en "subordinate business (Art. 52-23-2)"]
+@[provision "52_23_2/1/1/1", term "従属業務" context "第五十二条の二十三の二" en "subordinate business (Art. 52-23-2)"]
 def «第五十二条の二十三の二_従属業務» (u : «第五十二条の二十三の二_業務») : Prop :=
   «第五十二条の二十三第一項第十号イの業務» u.«第五十二条の二十三の二_前条の区分による業務»
 
@@ -264,8 +280,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第七項: 当該銀行持株会社並びにその子会社である銀行及び特例銀行業高度化等業務を専ら営む持株特定子会社の業務の
 健全かつ適切な運営を確保するために必要と認められる基準として内閣府令で定めるもの（委任事項）に適合する。 -/
-@[provision "52_23_2/7", term "認定銀行持株会社の認定の基準" en "standards for certification of a bank holding company"
-    status "delegated"]
+@[provision "52_23_2/7", term "業務の健全かつ適切な運営を確保するために必要と認められる基準として内閣府令で定めるもの" en "standards specified by Cabinet Office Ordinance as necessary to ensure sound and appropriate operation" status "delegated"]
 def «第五十二条の二十三の二第七項の基準» (h : «第五十二条の二十三の二_認定に関する事実») : Prop :=
   h.«第五十二条の二十三の二第七項の内閣府令で定める基準に適合する» = true
 
@@ -274,7 +289,7 @@ instance (h : «第五十二条の二十三の二_認定に関する事実») : 
 
 /-- 第七項: 内閣総理大臣は、銀行持株会社の申請により、当該銀行持株会社が前の基準に適合することについて、認定を
 行う。銀行持株会社 b が申請し、基準に適合する。 -/
-@[provision "52_23_2/7", term "銀行持株会社の認定" en "certification of a bank holding company"]
+@[provision "52_23_2/7", term "認定を行う" en "grants the certification"]
 def «第五十二条の二十三の二第七項により認定を行う» (w : «関係者») (b : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») : Prop :=
   «銀行持株会社» w b ∧ h.«第五十二条の二十三の二第七項の認定を申請した» = true ∧
@@ -306,8 +321,7 @@ instance (w : «関係者») (b c : «主体») :
 
 /-- 第一項: 銀行持株会社は、前条第一項の規定にかかわらず、第一項各号に掲げる会社を子会社（当該銀行持株会社の
 子会社である銀行の子会社を除く。持株特定子会社）とすることができる。 -/
-@[provision "52_23_2/1", term "持株特定子会社とすることができる会社（第一項）"
-    en "company that may be made a holding-company special subsidiary (para. 1)"]
+@[provision "52_23_2/1", term "持株特定子会社とすることができる" context "第一項" paraphrase "次に掲げる会社を子会社" en "may be made a holding-company special subsidiary"]
 def «第五十二条の二十三の二第一項により持株特定子会社とすることができる» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三の二_会社の事実») :
     Prop :=
@@ -321,8 +335,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第六項: 認定銀行持株会社は、前条第一項、第三項及び第四項の規定にかかわらず、特例銀行業高度化等業務を専ら
 営む会社を持株特定子会社とすることができる。 -/
-@[provision "52_23_2/6", term "持株特定子会社とすることができる会社（第六項）"
-    en "company that may be made a holding-company special subsidiary (para. 6)"]
+@[provision "52_23_2/6", term "持株特定子会社とすることができる" context "第六項" en "may be made a holding-company special subsidiary"]
 def «第五十二条の二十三の二第六項により持株特定子会社とすることができる» (w : «関係者») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実») : Prop :=
   «認定銀行持株会社» w b h ∧ «特例銀行業高度化等業務を専ら営む会社» c g ∧
@@ -398,7 +411,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第三項: 銀行持株会社は、第一項の規定により同項各号に掲げる会社を持株特定子会社としようとするときは、あらかじめ、
 当該持株特定子会社が営もうとする特例子会社対象業務を定めて、内閣総理大臣の認可を受けなければならない（前項の
 場合を除く。）。 -/
-@[provision "52_23_2/3", term "持株特定子会社とすることの認可" en "authorization to make a holding-company special subsidiary"]
+@[provision "52_23_2/3", term "持株特定子会社とすることの認可" paraphrase "を持株特定子会社としようとするときは、あらかじめ" en "authorization to make a holding-company special subsidiary"]
 def «第五十二条の二十三の二第三項の認可を受ける義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三の二_会社の事実») :
     Option Deadline :=
@@ -424,8 +437,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第四項ただし書: 当該銀行持株会社は、その持株特定子会社となつた会社を引き続き持株特定子会社とすることについて
 内閣総理大臣の認可を受けた場合を除き、当該会社が当該事由の生じた日から一年を経過する日までに持株特定子会社でなく
 なるよう、所要の措置を講じなければならない。 -/
-@[provision "52_23_2/4", term "持株特定子会社でなくなるよう所要の措置を講ずる義務（第四項）"
-    en "duty to take measures so that the company ceases to be a holding-company special subsidiary (para. 4)"]
+@[provision "52_23_2/4", term "持株特定子会社でなくなるよう、所要の措置を講じなければならない" context "第四項" en "must take the necessary measures so that the company ceases to be a holding-company special subsidiary"]
 def «第五十二条の二十三の二第四項ただし書の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三の二_会社の事実») :
     Option Deadline :=
@@ -454,7 +466,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 特定子会社としようとするときは、あらかじめ、当該持株特定子会社が営もうとする特例子会社対象業務を定めて、内閣
 総理大臣の認可を受けなければならない。 -/
 @[provision "52_23_2/5", applies "52_23_2/3",
-    term "特例子会社対象業務の変更の認可" en "authorization to change the business of a holding-company special subsidiary"]
+    term "特例子会社対象業務の変更の認可" paraphrase "認可に係る特例子会社対象業務以外の特例子会社対象業務" en "authorization to change the business of a holding-company special subsidiary"]
 def «第五十二条の二十三の二第五項において準用する第三項の認可を受ける義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三の二_会社の事実») :
     Option Deadline :=
@@ -512,8 +524,7 @@ instance (w : «関係者») (b c : «主体») (h : «第五十二条の二十�
 するとき（内閣府令で定める会社にあつては、当該認定銀行持株会社又はその子会社が、合算してその基準議決権数を超える
 議決権を取得し、又は保有しようとするとき）は、あらかじめ、その会社が営もうとする特例銀行業高度化等業務を定めて、
 内閣総理大臣に届け出なければならない（次項の場合を除く。）。 -/
-@[provision "52_23_2/8", term "特例銀行業高度化等業務を専ら営む会社を持株特定子会社とすることの届出"
-    en "notification of making a special banking-advancement company a holding-company special subsidiary"]
+@[provision "52_23_2/8", term "特例銀行業高度化等業務を専ら営む会社を持株特定子会社とすることの届出" paraphrase "内閣総理大臣に届け出なければならない" en "notification of making a special banking-advancement company a holding-company special subsidiary"]
 def «第五十二条の二十三の二第八項の届出義務» (w : «関係者») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実») : Option Deadline :=
   if «第五十二条の二十三の二第六項により持株特定子会社とすることができる» w b c h g ∧
@@ -540,8 +551,7 @@ instance (w : «関係者») (b c : «主体») (h : «第五十二条の二十�
 ついて内閣総理大臣に届出をした場合を除き、当該会社が当該事由の生じた日から一年を経過する日までに持株特定子会社
 （内閣府令で定める会社にあつては、基準議決権数を超える議決権を保有される会社）でなくなるよう、所要の措置を講じ
 なければならない。 -/
-@[provision "52_23_2/9", term "持株特定子会社でなくなるよう所要の措置を講ずる義務（第九項）"
-    en "duty to take measures so that the company ceases to be a holding-company special subsidiary (para. 9)"]
+@[provision "52_23_2/9", term "持株特定子会社でなくなるよう、所要の措置を講じなければならない" context "第九項" en "must take the necessary measures so that the company ceases to be a holding-company special subsidiary"]
 def «第五十二条の二十三の二第九項ただし書の措置義務» (w : «関係者») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実») : Option Deadline :=
   if «第五十二条の二十三の二第九項により第八項を適用しない» w b c h g ∧
@@ -588,9 +598,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第十項: 当該持株特定子会社が営む業務の内容その他の事情を勘案し、当該銀行持株会社の子会社である銀行の業務の
 健全かつ適切な運営を確保するために必要と認められる要件として内閣府令で定めるもの（委任事項）を満たすために必要な
 措置を講じている。 -/
-@[provision "52_23_2/10", term "持株特定子会社に係る内閣府令で定める要件を満たすために必要な措置"
-    en "measures necessary to meet requirements specified by Cabinet Office Ordinance (holding-company special subsidiary)"
-    status "delegated"]
+@[provision "52_23_2/10", term "要件として内閣府令で定めるものを満たすために必要な措置" context "持株特定子会社" en "measures necessary to meet the requirements specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十三の二第十項の必要な措置を講じている» (g : «第五十二条の二十三の二_会社の事実») : Prop :=
   g.«第五十二条の二十三の二第十項の内閣府令で定める要件を満たすために必要な措置を講じている» = true
 
@@ -602,8 +610,7 @@ instance (g : «第五十二条の二十三の二_会社の事実») :
 当該持株特定子会社が営む業務の内容その他の事情を勘案し、当該銀行持株会社の子会社である銀行の業務の健全かつ適切な
 運営を確保するために必要と認められる要件として内閣府令で定めるものを満たすために必要な措置を講じなければならない
 （期限の定めはない。前項の場合を除く。）。 -/
-@[provision "52_23_2/10", term "持株特定子会社に係る措置を講ずる義務"
-    en "duty to take measures concerning a holding-company special subsidiary"]
+@[provision "52_23_2/10", term "満たすために必要な措置を講じなければならない" context "持株特定子会社" en "must take the measures necessary to meet the requirements"]
 def «第五十二条の二十三の二第十項の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実») : Option Deadline :=

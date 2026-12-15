@@ -46,6 +46,7 @@ structure «第六十二条_違反の事実» where
   行つたことなど）。 -/
   «第六十二条_条件又は業務の停止の命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "62/1/2", term "条件又は業務の停止の命令に違反した" paraphrase "業務の全部又は一部の停止の命令に違反した" en "has violated the condition or the order to suspend business"] «銀行法».«第六十二条_違反の事実».«第六十二条_条件又は業務の停止の命令に違反した»
 
 /-! ## 第一項第一号 条件違反 -/
 
@@ -249,7 +250,7 @@ inductive «第六十二条の違反行為» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 次の各号のいずれかに該当する場合（違反行為 a がその号に該当する。）。 -/
-@[provision "62/1", term "第六十二条の違反" en "violation under Article 62"]
+@[provision "62/1", term "第六十二条の違反" paraphrase "二年以下の拘禁刑又は三百万円以下の罰金に処する" en "violation under Article 62"]
 def «第六十二条第一項の違反があつた» (a : «第六十二条の違反行為») : Prop :=
   match a with
   | .«第六十二条_第四条第四項» x v => «第六十二条第一項第一号_第四条第四項の条件違反» x v

@@ -47,6 +47,10 @@ structure «第三十四条の五十三の四の対価の表示» where
   /-- ただし書: これらの表示をすることができない理由を表示したか。 -/
   «第三十四条の五十三の四_表示をすることができない理由を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_4/1", term "合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit, or the calculation method"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示».«第三十四条の五十三の四_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "34_53_4/1", term "これらの表示をすることができない" en "cannot make these displays"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示».«第三十四条の五十三の四_これらの表示をすることができない»
+attribute [provision "34_53_4/1", term "表示をすることができない旨を表示した" paraphrase "その旨" en "has displayed that these displays cannot be made"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示».«第三十四条の五十三の四_表示をすることができない旨を表示した»
+attribute [provision "34_53_4/1", term "表示をすることができない理由を表示した" paraphrase "その理由" en "has displayed the reason why these displays cannot be made"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示».«第三十四条の五十三の四_表示をすることができない理由を表示した»
 
 /-- 本条の記録を、銀行について同じ事項を定める第十四条の十一の十九の記録として読む（広告等は施行令第十六条の六の二の
 読替えにより施行令第四条の五の広告の事実とする。）。 -/
@@ -104,8 +108,7 @@ instance (x : «第三十四条の五十三の四の対価の表示») :
 若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨
 及びその理由とする。銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容についてする広告等に
 おいて、それを表示した。 -/
-@[provision "34_53_4/1", term "顧客が支払うべき対価に関する事項として内閣府令で定めるもの（銀行代理業者の広告）"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, bank agent)", defines «銀行法施行令».«第十六条の六の二第一項第一号の事項を表示した»]
+@[provision "34_53_4/1", term "内閣府令で定めるもの" context "顧客が支払うべき対価に関する事項・銀行代理業者の広告" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, bank agent)", defines «銀行法施行令».«第十六条の六の二第一項第一号の事項を表示した»]
 def «第三十四条の五十三の四の対価に関する事項を表示した» (x : «第三十四条の五十三の四の対価の表示») : Prop :=
   «第十六条の六の二_銀行代理業者の広告等» x.«第三十四条の五十三の四_広告の事実» ∧
     «第十四条の十一の十九の対価に関する事項を表示した» («第三十四条の五十三の四_第十四条の十一の十九の対価の表示» x)

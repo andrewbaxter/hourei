@@ -47,6 +47,9 @@ structure «第三十四条の六十三の四十七の対価の表示» where
   /-- ただし書: これらの表示をすることができない理由を表示したか。 -/
   «第三十四条の六十三の四十七_表示をすることができない理由を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_47/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed the total amount or its upper limit, or an outline of how they are calculated"] «銀行法施行規則».«第三十四条の六十三の四十七の対価の表示».«第三十四条の六十三の四十七_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "34_63_47/1", term "表示をすることができない旨を表示した" paraphrase "その旨及びその理由" en "has displayed that they cannot be displayed"] «銀行法施行規則».«第三十四条の六十三の四十七の対価の表示».«第三十四条の六十三の四十七_表示をすることができない旨を表示した»
+attribute [provision "34_63_47/1", term "表示をすることができない理由を表示した" paraphrase "その旨及びその理由" en "has displayed the reason why they cannot be displayed"] «銀行法施行規則».«第三十四条の六十三の四十七の対価の表示».«第三十四条の六十三の四十七_表示をすることができない理由を表示した»
 
 /-! ## 第一項 -/
 
@@ -71,8 +74,7 @@ instance (x : «第三十四条の六十三の四十七の対価の表示») :
   unfold «第三十四条の六十三の四十七_種類ごとの金額等及び合計額等を表示した»; infer_instance
 
 /-- 第一項ただし書: これらの表示をすることができない場合（判断を要する）。 -/
-@[provision "34_63_47/1", term "手数料等の表示をすることができない場合（電子決済等取扱業者の広告）"
-    en "case where the fees, etc. cannot be indicated (advertising, electronic payment handling)" status "open"]
+@[provision "34_63_47/1", term "これらの表示をすることができない場合" en "case where the fees, etc. cannot be indicated (advertising, electronic payment handling)" status "open"]
 def «第三十四条の六十三の四十七_表示をすることができない場合» (x : «第三十四条の六十三の四十七の対価の表示») :
     Prop :=
   x.«第三十四条の六十三の四十七_これらの表示をすることができない» = true
@@ -97,8 +99,7 @@ instance (x : «第三十四条の六十三の四十七の対価の表示») :
 （当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくは
 その上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及び
 その理由とする。特定預金等契約の広告等において、それを表示した。 -/
-@[provision "34_63_47/1", term "顧客が支払うべき対価に関する事項として内閣府令で定めるもの（電子決済等取扱業者の広告）"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, electronic payment handling)", defines «銀行法施行令».«第十六条の八の五第一項第一号の事項を表示した»]
+@[provision "34_63_47/1", term "内閣府令で定めるもの" context "第三十四条の六十三の四十七" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, electronic payment handling)", defines «銀行法施行令».«第十六条の八の五第一項第一号の事項を表示した»]
 def «第三十四条の六十三の四十七の対価に関する事項を表示した» (x : «第三十四条の六十三の四十七の対価の表示») :
     Prop :=
   «第十六条の八の五_特定預金等契約の広告等» x.«第三十四条の六十三の四十七_広告の事実» ∧

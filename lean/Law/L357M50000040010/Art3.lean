@@ -83,6 +83,7 @@ structure «第三条_支店の設置等ができない国の事実» where
   /-- 銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国（国を識別する番号）。 -/
   «銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "3/1/2", term "銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国" en "country in which a bank may not establish a branch or incorporate a company to conduct banking business"] «銀行法施行規則».«第三条_支店の設置等ができない国の事実».«銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国»
 
 /-- 第二号: 者 `z` が、銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国に主たる営業所を
 設けている。 -/

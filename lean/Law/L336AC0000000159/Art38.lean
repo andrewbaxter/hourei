@@ -33,13 +33,15 @@ namespace «第三十八条»
 /-! ## 信用情報機関 -/
 
 /-- 信用情報機関に当たるかを判断される者に関する事実。 -/
-@[provision "38/1"]
+@[provision "38/1", party]
 structure «信用情報機関に当たるかの事実» where
   /-- 信用情報の収集を業とするか。 -/
   «信用情報の収集を業とする» : Bool
   /-- 割賦販売業者及びローン提携販売業者に対する信用情報の提供を業とするか。 -/
   «割賦販売業者及びローン提携販売業者に対する信用情報の提供を業とする» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38/1", term "信用情報の収集を業とする" paraphrase "信用情報の収集並びに割賦販売業者及びローン提携販売業者に対する信用情報の提供を業とする者" en "engages in the business of collecting credit information"] «割賦販売法».«第三十八条».«信用情報機関に当たるかの事実».«信用情報の収集を業とする»
+attribute [provision "38/1", term "割賦販売業者及びローン提携販売業者に対する信用情報の提供を業とする" en "engages in the business of providing credit information to installment sellers and loan-tie-up sellers"] «割賦販売法».«第三十八条».«信用情報機関に当たるかの事実».«割賦販売業者及びローン提携販売業者に対する信用情報の提供を業とする»
 
 /-- 第一項括弧書: 信用情報機関（信用情報の収集並びに割賦販売業者及びローン提携販売業者に対する信用
 情報の提供を業とする者をいう。以下同じ。）。 -/
@@ -76,6 +78,8 @@ structure «割賦販売等» where
   /-- それを行わないよう努めたか（判断を要する。）。 -/
   «行わないよう努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38/1", term "利用者又は購入者若しくは役務の提供を受ける者" en "counterparty (user, purchaser or service recipient)"] «割賦販売法».«第三十八条».«割賦販売等».«相手方»
+attribute [provision "38/1", term "行わないよう努めた" paraphrase "行わないよう努めなければならない" en "has endeavoured not to conduct it"] «割賦販売法».«第三十八条».«割賦販売等».«行わないよう努めた»
 
 /-- 第一項: 利用者（第二条第一項第二号に規定する利用者）又は購入者若しくは役務の提供を受ける者で
 ある。 -/
@@ -120,8 +124,7 @@ instance (s : «割賦販売等») : Decidable («支払能力を超えると認
 /-- 第一項: 割賦販売業者は、共同して設立した信用情報機関を利用すること等により得た正確な信用情報に
 基づき、支払能力を超えると認められる割賦販売を行わないよう努めなければならない（努力義務。業を行う
 間の継続的な義務）。 -/
-@[provision "38/1", term "支払能力を超える割賦販売の防止の努力義務"
-    en "duty to endeavour to prevent installment sales beyond ability to pay"]
+@[provision "38/1", term "支払能力を超える割賦販売の防止の努力義務" paraphrase "支払能力を超えると認められる割賦販売又はローン提携販売を行わないよう努めなければならない" en "duty to endeavour to prevent installment sales beyond ability to pay"]
 def «割賦販売業者の努力義務» (p : «割賦販売業者の事実») : Option Deadline :=
   if «割賦販売業者» p then some .continuing else none
 
@@ -140,8 +143,7 @@ instance (p : «割賦販売業者の事実») (ss : List «割賦販売等») :
 /-- 第一項: ローン提携販売業者は、共同して設立した信用情報機関を利用すること等により得た正確な信用
 情報に基づき、支払能力を超えると認められるローン提携販売を行わないよう努めなければならない（努力
 義務。業を行う間の継続的な義務）。 -/
-@[provision "38/1", term "支払能力を超えるローン提携販売の防止の努力義務"
-    en "duty to endeavour to prevent loan-tie-up sales beyond ability to pay"]
+@[provision "38/1", term "支払能力を超えるローン提携販売の防止の努力義務" paraphrase "支払能力を超えると認められる割賦販売又はローン提携販売を行わないよう努めなければならない" en "duty to endeavour to prevent loan-tie-up sales beyond ability to pay"]
 def «ローン提携販売業者の努力義務» (p : «ローン提携販売業者の事実») : Option Deadline :=
   if «ローン提携販売業者» p then some .continuing else none
 

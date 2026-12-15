@@ -56,6 +56,9 @@ structure «第三十四条の三十六_保証人» where
   /-- 当該保証人の財産に関する調書又は貸借対照表若しくはこれに代わる書面に計上された負債の合計額（円）。 -/
   «保証人の書面に計上された負債の合計額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_36/2/1", term "保証を徴した者" paraphrase "保証を徴している" en "party that has taken the guarantee"] «銀行法施行規則».«第三十四条の三十六_保証人».«第三十四条の三十六_保証を徴した者»
+attribute [provision "34_36/1", term "資産の合計額" en "total amount of assets"] «銀行法施行規則».«第三十四条の三十六_保証人».«保証人の書面に計上された資産の合計額»
+attribute [provision "34_36/1", term "負債の合計額" en "total amount of liabilities"] «銀行法施行規則».«第三十四条の三十六_保証人».«保証人の書面に計上された負債の合計額»
 
 /-- 銀行代理業の許可の申請者の財産的基礎に関する事実。 -/
 @[provision "34_36/1"]
@@ -78,12 +81,14 @@ structure «第三十四条の三十六_財産的基礎の事実» where
   問う。 -/
   «第三十四条の三十六_申請者が地方公共団体である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_36/1", term "資産の合計額" en "total amount of assets"] «銀行法施行規則».«第三十四条の三十六_財産的基礎の事実».«第三十四条の三十六_書面に計上された資産の合計額»
+attribute [provision "34_36/1", term "負債の合計額" en "total amount of liabilities"] «銀行法施行規則».«第三十四条の三十六_財産的基礎の事実».«第三十四条の三十六_書面に計上された負債の合計額»
 
 /-! ## 第一項 純資産額の基準 -/
 
 /-- 第一項: 純資産額。第三十四条の三十四第一項第六号に規定する財産に関する調書又は同項第七号に規定する
 貸借対照表若しくはこれに代わる書面に計上された資産の合計額から負債の合計額を控除した額（円）。 -/
-@[provision "34_36/1", term "純資産額（銀行代理業の財産的基礎）" en "net assets (financial basis of bank agent)"]
+@[provision "34_36/1", term "純資産額" context "銀行代理業の財産的基礎" en "net assets (financial basis of bank agent)"]
 def «第三十四条の三十六_純資産額» (x : «第三十四条の三十六_財産的基礎の事実») : Int :=
   (x.«第三十四条の三十六_書面に計上された資産の合計額» : Int) -
     (x.«第三十四条の三十六_書面に計上された負債の合計額» : Int)
@@ -160,8 +165,7 @@ instance (x : «第三十四条の三十六_財産的基礎の事実») (g : «�
   unfold «第三十四条の三十六第二項第一号の保証人»; infer_instance
 
 /-- 第二項第一号: その他前項に規定する基準と同等以上の財産的基礎を有していると認められる（不確定概念）。 -/
-@[provision "34_36/2/1", term "前項に規定する基準と同等以上の財産的基礎を有していると認められる者"
-    en "person recognised as having a financial basis equivalent to or above the standards" status "open"]
+@[provision "34_36/2/1", term "同項に規定する基準と同等以上の財産的基礎を有していると認められる" en "is recognised as having a financial basis equivalent to or above the standards" status "open"]
 def «第三十四条の三十六_同等以上の財産的基礎» (x : «第三十四条の三十六_財産的基礎の事実») : Prop :=
   x.«第三十四条の三十六_同等以上の財産的基礎を有していると認められる» = true
 

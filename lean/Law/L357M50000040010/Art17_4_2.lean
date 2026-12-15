@@ -85,8 +85,7 @@ instance (u : «第十七条の三_業務») : Decidable («第十七条の四�
 /-! ## 第二号 -/
 
 /-- 第二号: 前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_4_2/1/2", term "第十七条の四の二第一号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to Article 17-4-2, item 1" status "delegated"]
+@[provision "17_4_2/1/2", term "前号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第十七条の四の二" en "business specified by the Commissioner as equivalent to the business in the preceding item" status "delegated"]
 def «第十七条の四の二第一項第二号の業務» (c : «第十七条の四の二_会社») (u : «第十七条の三_業務») : Prop :=
   u ∈ c.«第十七条の四の二_金融庁長官が定める業務に当たる業務»
 

@@ -57,6 +57,8 @@ structure «申出» where
   /-- 申出をした者。 -/
   «申出をした者» : «申出をした者»
   deriving Repr, DecidableEq
+attribute [provision "20_3/1", term "申出の日" paraphrase "申出があつた" en "date of the request"] «割賦販売法».«第二十条の三».«申出».«申出の日»
+attribute [provision "20_3/1", term "申出をした者" paraphrase "第二十一条第一項の権利を有する者若しくは当該許可割賦販売業者" en "person who made the request"] «割賦販売法».«第二十条の三».«申出».«申出をした者»
 
 /-- 第一項の規定による公示。 -/
 @[provision "20_3/1"]
@@ -71,6 +73,10 @@ structure «公示» where
   /-- 遅滞なく公示したか（判断を要する事項）。 -/
   «遅滞なく公示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20_3/1", term "公示の日" paraphrase "公示しなければならない" en "date of the public notice"] «割賦販売法».«第二十条の三».«公示».«公示の日»
+attribute [provision "20_3/2", term "債権の申出をすべき期間の末日" en "last day of the period for filing claims"] «割賦販売法».«第二十条の三».«公示».«債権の申出をすべき期間の末日»
+attribute [provision "20_3/1", term "除斥されるべきことを公示した" paraphrase "除斥されるべきことを公示しなければならない" en "has given public notice that persons not filing claims within the period will be excluded"] «割賦販売法».«第二十条の三».«公示».«除斥されるべきことを公示した»
+attribute [provision "20_3/1", term "遅滞なく公示した" paraphrase "遅滞なく" en "has given the public notice without delay"] «割賦販売法».«第二十条の三».«公示».«遅滞なく公示した»
 
 /-- 受託者が受けた指示の別。 -/
 @[provision "20_3/2"]
@@ -91,6 +97,9 @@ structure «指示» where
   /-- 第二項: 公示をした後、遅滞なく指示したか（判断を要する事項）。 -/
   «遅滞なく指示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20_3/2", term "指示の日" paraphrase "供託すべきことを指示しなければならない" en "date of the instruction"] «割賦販売法».«第二十条の三».«指示».«指示の日»
+attribute [provision "20_3/4", term "指示の別" paraphrase "第二項本文の規定による指示" en "type of instruction"] «割賦販売法».«第二十条の三».«指示».«別»
+attribute [provision "20_3/2", term "遅滞なく指示した" paraphrase "公示をしたときは、遅滞なく" en "has given the instruction without delay"] «割賦販売法».«第二十条の三».«指示».«遅滞なく指示した»
 
 /-- 受託者がした一の前受業務保証金の供託。 -/
 @[provision "20_3/4"]
@@ -100,6 +109,7 @@ structure «受託者の供託» where
   /-- 第五項: 供託物受入れの記載のある供託書の写しを経済産業大臣に提出したか。 -/
   «供託書の写しを提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20_3/5", term "供託書の写しを提出した" paraphrase "供託書の写しを提出しなければならない" en "has submitted a copy of the deposit certificate"] «割賦販売法».«第二十条の三».«受託者の供託».«供託書の写しを提出した»
 
 /-- 一の供託委託契約の受託者に関する事実。 -/
 @[provision "20_3/2"]
@@ -202,7 +212,7 @@ instance («日» : Date) (x : «事実») : Decidable («第一項の事由» �
 /-- 第一項: 経済産業大臣は、…ときは、遅滞なく、第二十一条第一項の権利を有する者に対し、六十日以上の一定の
 期間内に経済産業大臣に債権の申出をすべきこと及びその期間内に債権の申出をしないときは当該公示に係る
 前受金保全措置についての権利の実行の手続から除斥されるべきことを公示しなければならない。 -/
-@[provision "20_3/1", term "債権の申出の公示" en "public notice calling for the filing of claims"]
+@[provision "20_3/1", term "債権の申出の公示" paraphrase "除斥されるべきことを公示しなければならない" en "public notice calling for the filing of claims"]
 def «第一項の義務» («日» : Date) (x : «事実») : Option Deadline :=
   if «第一項の事由» «日» x then some .withoutDelay else none
 
@@ -256,7 +266,7 @@ instance (x : «事実») : Decidable («第三項_必要があると認めた»
 /-- 第三項: 経済産業大臣は、前項本文に定める場合のほか、…必要があると認めたときは、当該許可割賦販売業者に
 係る供託委託契約の受託者 r に対し、期限を指定して供託委託契約に基づく前受業務保証金を供託すべきことを
 指示することができる。 -/
-@[provision "20_3/3", term "受託者に対する供託の指示" en "instruction to the trustee to make a deposit"]
+@[provision "20_3/3", term "受託者に対する供託の指示" paraphrase "供託委託契約に基づく前受業務保証金を供託すべきことを指示することができる" en "instruction to the trustee to make a deposit"]
 def «第三項の指示をすることができる» (x : «事実») (r : «受託者に関する事実») : Prop :=
   «許可割賦販売業者» («第二十七条».«業者» x.«業者に関する事実») ∧
   «業者に係る受託者» x r ∧ «第三項_必要があると認めた» x
@@ -278,8 +288,7 @@ instance (r : «受託者に関する事実») : Decidable («第二項ただし
 契約の受託者 r に対し、当該公示に係る債権の申出をすべき期間の末日までに当該供託委託契約に基づく前受業務
 保証金を供託すべきことを指示しなければならない。ただし、当該受託者が次項の規定による指示を受けて前受業務
 保証金を供託している場合は、この限りでない。 -/
-@[provision "20_3/2", term "公示に伴う受託者に対する供託の指示"
-    en "instruction to the trustee following the public notice"]
+@[provision "20_3/2", term "公示に伴う受託者に対する供託の指示" paraphrase "前受業務保証金を供託すべきことを指示しなければならない" en "instruction to the trustee following the public notice"]
 def «第二項の義務» (x : «事実») (r : «受託者に関する事実») : Option Deadline :=
   if «許可割賦販売業者» («第二十七条».«業者» x.«業者に関する事実») ∧
       («第一項の公示» x).isSome ∧ «業者に係る受託者» x r ∧ ¬ «第二項ただし書» r then
@@ -307,7 +316,7 @@ instance (x : «事実») (r : «受託者に関する事実») : Decidable («�
 /-- 第四項: 供託委託契約の受託者は、第二項本文の規定による指示を受けたときは第一項の規定による公示に係る
 債権の申出をすべき期間の末日までに、前項の規定による指示を受けたときは同項の規定により指定された期限
 までに、当該供託委託契約に基づく前受業務保証金を供託しなければならない（受けた指示 i ごと）。 -/
-@[provision "20_3/4", term "受託者の前受業務保証金の供託" en "deposit by the trustee"]
+@[provision "20_3/4", term "受託者の前受業務保証金の供託" paraphrase "当該供託委託契約に基づく前受業務保証金を供託しなければならない" en "deposit by the trustee"]
 def «第四項の義務» (x : «事実») (r : «受託者に関する事実») (i : «指示») : Option Deadline :=
   if «第十八条の三».«有効な供託委託契約» r.«供託委託契約» ∧ i ∈ r.«受けた指示» then
     if «第二項本文の指示である» i then
@@ -361,7 +370,7 @@ instance (x : «事実») (r : «受託者に関する事実») (k : «受託者
 
 /-- 第五項: 供託委託契約の受託者は、前項の規定により前受業務保証金を供託したときは、経済産業大臣に供託物
 受入れの記載のある供託書の写しを提出しなければならない（期限の定めはない。）。 -/
-@[provision "20_3/5", term "供託書の写しの提出" en "submission of a copy of the deposit certificate"]
+@[provision "20_3/5", term "供託書の写しの提出" paraphrase "供託書の写しを提出しなければならない" en "submission of a copy of the deposit certificate"]
 def «第五項の義務» (x : «事実») (r : «受託者に関する事実») (k : «受託者の供託») : Option Deadline :=
   if «第十八条の三».«有効な供託委託契約» r.«供託委託契約» ∧ k ∈ r.«供託» ∧
       «前項の規定により供託した» x r k then

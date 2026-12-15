@@ -72,6 +72,8 @@ structure «前払式割賦販売の契約» where
   又は一部を受領する各回の時期。 -/
   «預金のうちから受領する時期» : List Date
   deriving Repr, DecidableEq
+attribute [provision "11/1", term "商品を引き渡す日" paraphrase "指定商品を引き渡す" en "date of delivery of the goods"] «割賦販売法».«前払式割賦販売の契約».«商品を引き渡す日»
+attribute [provision "11/1", term "預金のうちから代金を受領する時期" paraphrase "代金の全部又は一部を受領する" en "times of receiving the price out of the deposit"] «割賦販売法».«前払式割賦販売の契約».«預金のうちから受領する時期»
 
 namespace «第十一条»
 
@@ -120,13 +122,14 @@ instance (c : «前払式割賦販売の契約») : Decidable («前払式割賦
 
 /-- 前払式割賦販売を業として営み、又は営もうとする者（許可の申請者、許可割賦販売業者を含む。）に
 関する事実。第十二条以下の条文はこの構造を受け取り、必要な事実を自らの構造に置く。 -/
-@[provision "11/1"]
+@[provision "11/1", party, aspect «人»]
 structure «前払式割賦販売業者» where
   /-- その者。 -/
   «人» : «民法».«人»
   /-- 第十一条の経済産業大臣の許可を受けているか（現に効力を有する許可）。 -/
   «第十一条の許可を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "11/1", term "経済産業大臣の許可を受けた" en "has obtained the permission of the Minister of Economy, Trade and Industry"] «割賦販売法».«前払式割賦販売業者».«第十一条の許可を受けている»
 
 /-- 第一項: 経済産業大臣の許可（第十一条の許可）を受けた者である。 -/
 @[provision "11/1"]
@@ -158,6 +161,11 @@ structure «新たな指定» where
   /-- 第三号: その取引を結了する目的の範囲内で営んでいるか（判断を要する事実）。 -/
   «取引を結了する目的の範囲内で営む» : Bool
   deriving Repr, DecidableEq
+attribute [provision "11/1/2", term "定められた日" en "date on which the goods were designated"] «割賦販売法».«第十一条».«新たな指定».«定められた日»
+attribute [provision "11/1/2", term "現に当該指定商品を前払式割賦販売の方法により販売することを業として営んでいる" en "has actually been carrying on the business of selling the designated goods by prepaid installment sale as of the date of designation"] «割賦販売法».«第十一条».«新たな指定».«現に前払式割賦販売の方法により販売することを業として営んでいた»
+attribute [provision "11/1/2", term "申請書を提出した日" paraphrase "次条第一項の申請書を提出した" en "date of submitting the application"] «割賦販売法».«第十一条».«新たな指定».«申請書を提出した日»
+attribute [provision "11/1/2", term "許可又は不許可の処分があつた日" paraphrase "許可又は不許可の処分がある" en "date of the disposition granting or refusing permission"] «割賦販売法».«第十一条».«新たな指定».«許可又は不許可の処分があつた日»
+attribute [provision "11/1/3", term "取引を結了する目的の範囲内で営む" en "carries on the business only within the scope of completing the transactions"] «割賦販売法».«第十一条».«新たな指定».«取引を結了する目的の範囲内で営む»
 
 /-- 指定商品の指定の時期。 -/
 @[provision "11/1/2"]
@@ -176,6 +184,7 @@ structure «商品ごとの営業» where
   /-- 当該商品について営む割賦販売の契約（その者が販売業者であるもの）。 -/
   «契約» : List «前払式割賦販売の契約»
   deriving Repr, DecidableEq
+attribute [provision "11/1/2", term "指定の時期" paraphrase "指定商品が新たに定められた" en "time of designation of the goods"] «割賦販売法».«第十一条».«商品ごとの営業».«指定の時期»
 
 /-- 第十一条の判断に必要な、一の者の営業に関する事実。 -/
 @[provision "11/1"]
@@ -192,11 +201,11 @@ structure «事実» where
   /-- 第一号: 政令（割賦販売法施行令）で定める金額（円、委任事項）。 -/
   «年間の販売額について政令で定める金額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "11/1", term "業として営む" paraphrase "業として営んではならない" en "carries on prepaid installment sales as a business"] «割賦販売法».«第十一条».«事実».«業として営む»
+attribute [provision "11/1/1", term "前払式割賦販売の方法による年間の販売額" en "annual sales amount by prepaid installment sale"] «割賦販売法».«第十一条».«事実».«前払式割賦販売の方法による年間の販売額»
 
 /-- 第一号: 年間の販売額について政令で定める金額（割賦販売法施行令が定める。）。 -/
-@[provision "11/1/1", term "前払式割賦販売の年間の販売額について政令で定める金額"
-    en "amount specified by Cabinet Order for annual sales by prepaid installment sale"
-    status "delegated"]
+@[provision "11/1/1", term "政令で定める金額" context "年間の販売額" en "amount specified by Cabinet Order for annual sales by prepaid installment sale" status "delegated"]
 def «政令で定める金額» (x : «事実») : Nat := x.«年間の販売額について政令で定める金額»
 
 /-- 第一項第一号: 指定商品の前払式割賦販売の方法による年間の販売額が政令で定める金額に満たない
@@ -291,7 +300,7 @@ instance (l : «商品ごとの営業») : Decidable («前払式割賦販売を
 /-- 第一項: 前払式割賦販売は、経済産業大臣の許可を受けた者でなければ、業として営んではならない。
 ただし、次の場合は、この限りでない。「日」において、許可を受けていない者が、ただし書に当たらない
 前払式割賦販売を業として営む（第一項に違反する）。 -/
-@[provision "11/1", term "前払式割賦販売業の許可" en "permission for prepaid installment sale business"]
+@[provision "11/1", term "前払式割賦販売業の許可" paraphrase "経済産業大臣の許可を受けた者でなければ、業として営んではならない" en "permission for prepaid installment sale business"]
 def «第一項の禁止に違反する» («日» : Date) (x : «事実») : Prop :=
   x.«業として営む» = true ∧
   ¬ «第十一条の許可を受けた者» x.«業者» ∧

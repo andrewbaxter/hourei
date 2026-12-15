@@ -40,6 +40,9 @@ structure «第三十五条の十七の十二の事実» where
   /-- 第二項: 前項第二号の規定により消除したときの、当該事業者であつた者への通知。 -/
   «消除の通知» : «第三十五条の十七の十一第三項の通知»
   deriving Repr, DecidableEq
+attribute [provision "35_17_12/1/2", term "クレジットカード番号等取扱契約の締結に係る業務を廃止したことが判明した" en "has been found to have discontinued the business of concluding credit card number handling contracts"] «割賦販売法».«第三十五条の十七の十二の事実».«業務を廃止したことが判明した»
+attribute [provision "35_17_12/2", term "登録を消除した" en "has had its registration deleted"] «割賦販売法».«第三十五条の十七の十二の事実».«登録を消除した»
+attribute [provision "35_17_12/2", term "消除の通知" paraphrase "前条第三項の規定は、前項第二号の規定により登録を消除した場合に準用する" en "notice of the deletion"] «割賦販売法».«第三十五条の十七の十二の事実».«消除の通知»
 
 namespace «第三十五条の十七の十二»
 
@@ -91,7 +94,7 @@ instance (e : «第三十五条の十七の五».«事業者の事実»)
 
 /-- 第一項: 経済産業大臣は、次の各号のいずれかに該当するときは、クレジットカード番号等取扱契約締結事業者登録簿に
 つき、そのクレジットカード番号等取扱契約締結事業者に関する登録を消除しなければならない（期限の定めはない。）。 -/
-@[provision "35_17_12/1", term "登録の消除" en "deletion of registration"]
+@[provision "35_17_12/1", term "登録の消除" paraphrase "登録を消除しなければならない" en "deletion of registration"]
 def «第一項の義務»
     (e : «第三十五条の十七の五».«事業者の事実») (x : «第三十五条の十七の十二の事実») : Option Deadline :=
   if «クレジットカード番号等取扱契約締結事業者» e.«事業者» ∧
@@ -124,7 +127,7 @@ instance (p : «第三十五条の十七の二の者») (x : «第三十五条�
 /-- 第二項: 第三十五条の十七の十一第三項の準用。経済産業大臣は、前項第二号の規定により登録を消除したときは、遅滞
 なく、その理由を示して、その旨を当該クレジットカード番号等取扱契約締結事業者であつた者に通知しなければならない。 -/
 @[provision "35_17_12/2", applies "35_17_11/3",
-  term "登録の消除の通知" en "notice of deletion of registration"]
+  term "登録の消除の通知" paraphrase "その旨を当該クレジットカード番号等取扱契約締結事業者であつた者に通知しなければならない" en "notice of deletion of registration"]
 def «第二項の義務» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の十二の事実») : Option Deadline :=
   if «前項第二号の規定により登録を消除した» p x then some .withoutDelay else none
 

@@ -38,6 +38,7 @@ structure «協会の業務の運営の事実» where
   られるか。 -/
   «業務の運営が法律の規定等に違反していると認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_24/2", term "業務の運営がこの法律の規定若しくはこの法律に基づく命令又はこれらに基づく処分に違反している" en "its business operation violates this Act, orders under it, or dispositions under them"] «割賦販売法».«第三十五条の二十四».«協会の業務の運営の事実».«業務の運営が法律の規定等に違反していると認められる»
 
 /-- 第一項: 経済産業大臣が認定割賦販売協会に対してした一の改善命令に関する事実。 -/
 @[provision "35_24/1"]
@@ -60,8 +61,7 @@ instance (x : «協会の業務の運営の事実») : Decidable («認定業務
 
 /-- 第一項: 経済産業大臣は、認定業務の運営に関し改善が必要であると認めるときは、認定割賦販売協会に対し、その
 改善に必要な措置をとるべきことを命ずることができる（命ずるかどうかは裁量）。 -/
-@[provision "35_24/1", term "改善命令（認定割賦販売協会）"
-    en "improvement order (certified installment sales association)"]
+@[provision "35_24/1", term "改善命令" context "認定割賦販売協会" paraphrase "その改善に必要な措置をとるべきことを命ずる" en "improvement order (certified installment sales association)"]
 def «第一項の命令をすることができる» (x : «協会の業務の運営の事実») : Prop :=
   «認定割賦販売協会» x.«協会» ∧ «認定業務の運営に関し改善が必要» x
 
@@ -69,7 +69,7 @@ instance (x : «協会の業務の運営の事実») : Decidable («第一項の
   unfold «第一項の命令をすることができる»; infer_instance
 
 /-- 第一項: この法律の規定の施行に必要の限度において、その改善に必要な措置（評価を要する概念）。 -/
-@[provision "35_24/1", term "この法律の規定の施行に必要の限度において（改善に必要な措置）"
+@[provision "35_24/1", term "この法律の規定の施行に必要の限度において" context "改善に必要な措置"
     en "to the extent necessary for the enforcement of this Act" status "open"]
 def «必要の限度において改善に必要な措置を命ずる» (o : «改善命令») : Prop :=
   o.«必要の限度において改善に必要な措置を命じた» = true
@@ -99,8 +99,7 @@ instance (x : «協会の業務の運営の事実») : Decidable («業務の運
 
 /-- 第二項: 経済産業大臣は、認定割賦販売協会の業務の運営がこの法律の規定若しくはこの法律に基づく命令又はこれらに
 基づく処分に違反していると認めるときは、その認定を取り消すことができる（取り消すかどうかは裁量）。 -/
-@[provision "35_24/2", term "認定の取消し（認定割賦販売協会）"
-    en "revocation of certification (certified installment sales association)"]
+@[provision "35_24/2", term "認定の取消し" context "認定割賦販売協会" paraphrase "その認定を取り消すことができる" en "revocation of certification (certified installment sales association)"]
 def «第二項の取消しをすることができる» (x : «協会の業務の運営の事実») : Prop :=
   «認定割賦販売協会» x.«協会» ∧ «業務の運営が法律の規定等に違反している» x
 

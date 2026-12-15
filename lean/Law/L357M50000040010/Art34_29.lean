@@ -140,8 +140,7 @@ structure «株券発行会社に関する事実» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の二十九の判断に必要な、銀行持株会社がする一の合併の認可の申請に関する事実。 -/
-@[provision "34_29/1", term "銀行持株会社に係る合併の認可の申請"
-    en "application for authorization of a merger by a bank holding company"]
+@[provision "34_29/1", term "銀行持株会社に係る合併の認可の申請" paraphrase "法第五十二条の三十五第一項の規定による合併の認可を受けようとする" en "application for authorization of a merger by a bank holding company"]
 structure «第三十四条の二十九の認可の申請» where
   /-- 法第五十二条の三十五の事実（合併の当事者、合併後存続する会社、前後の関係者、認可）。 -/
   «第三十四条の二十九_合併の事実» : «第五十二条の三十五の事実»
@@ -179,6 +178,15 @@ structure «第三十四条の二十九の認可の申請» where
   /-- 第二項: 内閣総理大臣が第三十四条の十第三項各号に掲げる事項に配慮したか（判断を要する事項）。 -/
   «第三十四条の二十九_内閣総理大臣が第三十四条の十第三項各号の事項に配慮した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_29/1/6", term "会社法第七百八十四条の二、第七百九十六条の二又は第八百五条の二の規定による請求をした株主がある" en "there is a shareholder who has made a demand under Article 784-2, 796-2 or 805-2 of the Companies Act"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_合併の差止めの請求をした株主がある»
+attribute [provision "34_29/1/6_2", term "公告を官報のほか時事に関する事項を掲載する日刊新聞紙又は電子公告によつてした" en "has given public notice, in addition to the Official Gazette, in a daily newspaper reporting current affairs or by electronic public notice"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_公告を日刊新聞紙又は電子公告によつてした»
+attribute [provision "34_29/1/6_2", term "異議を述べた債権者がある" en "there is a creditor who has raised an objection"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_異議を述べた債権者がある»
+attribute [provision "34_29/1/7", term "株式の併合をする会社" en "company that consolidates shares"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_株式の併合をする会社の番号»
+attribute [provision "34_29/1/7_2", term "合併により消滅する会社が新株予約権を発行している" en "the company that disappears in the merger has issued share options"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_合併により消滅する会社が新株予約権を発行している»
+attribute [provision "34_29/1", term "認可申請書を提出した先" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出" en "authority to which the written application for authorization was submitted"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_認可申請書を提出した先»
+attribute [provision "34_29/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the written application for authorization"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_認可申請書に添付した書面»
+attribute [provision "34_29/2", term "法第五十二条の三十五第四項において準用する法第五十二条の十八第一項の規定による審査をする" paraphrase "法第五十二条の三十五第四項において準用する法第五十二条の十八第一項の規定による審査" en "the Prime Minister conducts the examination under Article 52-18(1) of the Act as applied under Article 52-35(4)"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_内閣総理大臣が審査をする»
+attribute [provision "34_29/2", term "第三十四条の十第三項各号に掲げる事項に配慮した" paraphrase "第三十四条の十第三項の規定" en "the Prime Minister has taken into consideration the matters listed in the items of Article 34-10(3)"] «銀行法施行規則».«第三十四条の二十九の認可の申請».«第三十四条の二十九_内閣総理大臣が第三十四条の十第三項各号の事項に配慮した»
 
 /-! ## 用語 -/
 
@@ -268,7 +276,7 @@ instance (w : «関係者») (y : «第五十二条の二十三_子会社の範�
 /-- 第十三号: 関係者 w において、会社 d が銀行持株会社 b についての子会社対象会社（法第五十二条の二十三第一項に
 規定する子会社対象会社をいい、銀行業高度化等会社（第三十四条の十八の二に規定する会社（ks に同条の会社として
 掲げた会社）を除く。）を除く。次条第一項第十四号及び第三十四条の三十一第一項第十号において同じ。）である。 -/
-@[provision "34_29/1/13", term "子会社対象会社（第三十四条の二十九）"
+@[provision "34_29/1/13", term "子会社対象会社" context "第三十四条の二十九"
     en "company eligible to be a subsidiary (Article 34-29)"]
 def «第三十四条の二十九_関係者における子会社対象会社» (w : «関係者»)
     (y : «第五十二条の二十三_子会社の範囲に関する事実») (b : «主体») (ks : List «議決権の取得等に係る会社»)
@@ -548,8 +556,7 @@ instance (x : «第三十四条の二十九の認可の申請») :
 
 /-- 第一項: 銀行持株会社は、法第五十二条の三十五第一項の規定による合併の認可を受けようとするときは、認可申請書に
 次に掲げる書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_29/1", term "銀行持株会社に係る合併の認可申請書の提出義務"
-    en "duty to file the application for authorization of a merger by a bank holding company"]
+@[provision "34_29/1", term "銀行持株会社に係る合併の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for authorization of a merger by a bank holding company"]
 def «第三十四条の二十九第一項の提出義務» (x : «第三十四条の二十九の認可の申請») : Option Deadline :=
   if «第三十四条の二十九第一項の認可を受けようとする» x then some .continuing else none
 

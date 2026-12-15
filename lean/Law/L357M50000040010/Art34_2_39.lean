@@ -76,6 +76,8 @@ structure «第三十四条の二の三十九の外国銀行代理行為の事�
   説明したか（判断を要する事項）。 -/
   «外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項を顧客に説明した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_39/1/1", term "行為が係る外国銀行代理業務" paraphrase "当該外国銀行代理業務" en "business to which the act relates"] «銀行法施行規則».«第三十四条の二の三十九の外国銀行代理行為の事実».«第三十四条の二の三十九の行為が係る業務»
+attribute [provision "34_2_39/1/1", term "契約の主体が所属外国銀行であることを説明した" paraphrase "契約の主体が、当該外国銀行代理銀行ではなく、当該外国銀行代理業務に係る所属外国銀行であること" en "has explained to the customer that the party to the contract is the affiliated foreign bank, not the foreign bank agency bank"] «銀行法施行規則».«第三十四条の二の三十九の外国銀行代理行為の事実».«契約の主体が外国銀行代理銀行ではなく所属外国銀行であることを顧客に説明した»
 
 /-! ## 第一項 -/
 
@@ -92,8 +94,7 @@ instance (x : «第三十四条の二の三十九の外国銀行代理行為の�
 
 /-- 第一項: 外国銀行代理銀行は、外国銀行代理行為を行うときは、顧客に対し、次に掲げる事項を説明するものと
 する。期限の定めがないので、外国銀行代理行為を行う間、継続して負う義務とする。 -/
-@[provision "34_2_39/1", term "外国銀行代理銀行が締結する契約との誤認防止のための説明"
-    en "explanation to prevent misidentification with contracts concluded by a foreign bank agency bank"]
+@[provision "34_2_39/1", term "外国銀行代理銀行が締結する契約との誤認防止のための説明" paraphrase "外国銀行代理銀行が締結する契約との誤認防止" en "explanation to prevent misidentification with contracts concluded by a foreign bank agency bank"]
 def «第三十四条の二の三十九の説明義務» (x : «第三十四条の二の三十九の外国銀行代理行為の事実») :
     Option Deadline :=
   if «第三十四条の二の三十九_外国銀行代理銀行が外国銀行代理行為を行う» x then some .continuing else none

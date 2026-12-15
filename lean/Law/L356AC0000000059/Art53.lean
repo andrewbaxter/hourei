@@ -56,6 +56,9 @@ structure «第五十三条の届出事由» (κ : Type) where
   /-- 内閣府令で定めるところにより（その定める期限・方法に従つて）届け出たか（委任事項）。 -/
   «第五十三条_内閣府令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "53/1", term "各号のいずれかに該当することとなつた日" paraphrase "次の各号のいずれかに該当するとき" en "date on which the event occurred"] «銀行法».«第五十三条の届出事由».«第五十三条_事由の日»
+attribute [provision "53/1", term "内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第五十三条の届出事由».«第五十三条_届出の日»
+attribute [provision "53/1", term "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "has notified the Prime Minister as specified by Cabinet Office Order"] «銀行法».«第五十三条の届出事由».«第五十三条_内閣府令で定めるところにより届け出た»
 
 /-- 事由の前の関係者 w0 における、主体 p と同じ番号の主体（事由の前に存在しなかつたときは p 自身）。 -/
 @[provision "53/1"]
@@ -297,8 +300,7 @@ instance (w : «関係者») (b : «主体») (e : «第五十三条の届出事
 
 /-- 第一項第八号: その他内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で
 定める場合に該当するとき（委任事項）。 -/
-@[provision "53/1/8", term "第五十三条第一項第八号の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(1)(viii)" status "delegated"]
+@[provision "53/1/8", term "その他内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で定める場合" context "第五十三条第一項第八号" en "other cases specified by Cabinet Office Order under Article 53(1)(viii)" status "delegated"]
 def «第五十三条第一項第八号該当» (e : «第五十三条の届出事由» «第五十三条第一項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -324,7 +326,7 @@ instance (w : «関係者») (x : «子会社の範囲に関する事実») (b :
 /-- 第一項: 銀行は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に
 届け出なければならない。「しようとするとき」（第二号・第四号・第六号）はその行為をする日までに（あらかじめ）、
 その他は法律に期限の定めがないので内閣府令で定めるところにより届け出る。 -/
-@[provision "53/1", term "銀行の届出" en "notification by a bank"]
+@[provision "53/1", term "銀行の届出" paraphrase "銀行は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by a bank"]
 def «第五十三条第一項の届出義務» (w : «関係者») (x : «子会社の範囲に関する事実») (b : «主体»)
     (e : «第五十三条の届出事由» «第五十三条第一項の事由の種類») : Option Deadline :=
   if «銀行» b ∧ «第五十三条第一項各号のいずれかに該当する» w x b e then
@@ -478,8 +480,7 @@ instance (w : «関係者») (h : «主体») (e : «第五十三条の届出事
   unfold «第五十三条第二項第六号該当»; split <;> infer_instance
 
 /-- 第二項第七号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/2/7", term "第五十三条第二項第七号の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(2)(vii)" status "delegated"]
+@[provision "53/2/7", term "その他内閣府令で定める場合" context "第五十三条第二項第七号" en "other cases specified by Cabinet Office Order under Article 53(2)(vii)" status "delegated"]
 def «第五十三条第二項第七号該当» (e : «第五十三条の届出事由» «第五十三条第二項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -518,7 +519,7 @@ instance (w : «関係者») (h b : «主体») (e : «第五十三条の届出�
 
 /-- 第二項: 銀行主要株主（銀行主要株主であつた者を含む。）は、次の各号のいずれかに該当するときは、内閣府令で
 定めるところにより、その旨を内閣総理大臣に届け出なければならない（法律に期限の定めはない。）。 -/
-@[provision "53/2", term "銀行主要株主の届出" en "notification by a bank major shareholder"]
+@[provision "53/2", term "銀行主要株主の届出" paraphrase "銀行主要株主（銀行主要株主であつた者を含む。）は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by a bank major shareholder"]
 def «第五十三条第二項の届出義務» (w : «関係者») (h b : «主体»)
     (e : «第五十三条の届出事由» «第五十三条第二項の事由の種類») : Option Deadline :=
   if «第五十三条第二項の届出をする者» w h b e ∧ «第五十三条第二項各号のいずれかに該当する» w h b e then
@@ -775,8 +776,7 @@ instance (w : «関係者») (p : «主体») (e : «第五十三条の届出事
   unfold «第五十三条第三項第八号該当»; split <;> infer_instance
 
 /-- 第三項第九号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/3/9", term "第五十三条第三項第九号の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(3)(ix)" status "delegated"]
+@[provision "53/3/9", term "その他内閣府令で定める場合" context "第五十三条第三項第九号" en "other cases specified by Cabinet Office Order under Article 53(3)(ix)" status "delegated"]
 def «第五十三条第三項第九号該当» (e : «第五十三条の届出事由» «第五十三条第三項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -818,7 +818,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第三項: 銀行持株会社（銀行持株会社であつた会社を含む。）は、次の各号のいずれかに該当するときは、内閣府令で
 定めるところにより、その旨を内閣総理大臣に届け出なければならない。「しようとするとき」（第三号・第六号）は
 その行為をする日までに（あらかじめ）、その他は内閣府令で定めるところにより届け出る。 -/
-@[provision "53/3", term "銀行持株会社の届出" en "notification by a bank holding company"]
+@[provision "53/3", term "銀行持株会社の届出" paraphrase "銀行持株会社（銀行持株会社であつた会社を含む。）は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by a bank holding company"]
 def «第五十三条第三項の届出義務» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実») (p : «主体»)
     (e : «第五十三条の届出事由» «第五十三条第三項の事由の種類») : Option Deadline :=
   if «第五十三条第三項の届出をする者» w p e ∧ «第五十三条第三項各号のいずれかに該当する» w x p e then
@@ -850,8 +850,7 @@ inductive «第五十三条第四項の事由の種類» where
   deriving Repr, DecidableEq
 
 /-- 第四項: その他内閣府令で定める場合（委任事項）。 -/
-@[provision "53/4", term "第五十三条第四項の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(4)" status "delegated"]
+@[provision "53/4", term "その他内閣府令で定める場合" context "第五十三条第四項" en "other cases specified by Cabinet Office Order under Article 53(4)" status "delegated"]
 def «第五十三条第四項の内閣府令で定める場合» (e : «第五十三条の届出事由» «第五十三条第四項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -863,7 +862,7 @@ instance (e : «第五十三条の届出事由» «第五十三条第四項の�
 
 /-- 第四項: 銀行代理業者は、銀行代理業を開始したとき、その他内閣府令で定める場合に該当するときは、内閣府令で
 定めるところにより、その旨を内閣総理大臣に届け出なければならない（法律に期限の定めはない。）。 -/
-@[provision "53/4", term "銀行代理業者の届出" en "notification by a bank agent"]
+@[provision "53/4", term "銀行代理業者の届出" paraphrase "銀行代理業者は、銀行代理業を開始したとき、その他内閣府令で定める場合に該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by a bank agent"]
 def «第五十三条第四項の届出義務» (w : «関係者») (p : «主体»)
     (e : «第五十三条の届出事由» «第五十三条第四項の事由の種類») : Option Deadline :=
   if «銀行代理業者» w p ∧
@@ -941,8 +940,7 @@ instance (w : «関係者») (p : «主体») (e : «第五十三条の届出事
   unfold «第五十三条第五項_委託銀行との間で契約を締結した»; split <;> infer_instance
 
 /-- 第五項: その他内閣府令で定める場合（委任事項）。 -/
-@[provision "53/5", term "第五十三条第五項の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(5)" status "delegated"]
+@[provision "53/5", term "その他内閣府令で定める場合" context "第五十三条第五項" en "other cases specified by Cabinet Office Order under Article 53(5)" status "delegated"]
 def «第五十三条第五項の内閣府令で定める場合» (e : «第五十三条の届出事由» «第五十三条第五項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -955,7 +953,7 @@ instance (e : «第五十三条の届出事由» «第五十三条第五項の�
 /-- 第五項: 電子決済等取扱業者は、電子決済等取扱業を開始したとき、委託銀行との間で第五十二条の六十の十四の契約を
 締結したとき、その他内閣府令で定める場合に該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に
 届け出なければならない（法律に期限の定めはない。）。 -/
-@[provision "53/5", term "電子決済等取扱業者の届出" en "notification by an electronic payment handling service provider"]
+@[provision "53/5", term "電子決済等取扱業者の届出" paraphrase "電子決済等取扱業者は、電子決済等取扱業を開始したとき、委託銀行との間で第五十二条の六十の十四の契約を締結したとき、その他内閣府令で定める場合に該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by an electronic payment handling service provider"]
 def «第五十三条第五項の届出義務» (w : «関係者») (p : «主体»)
     (e : «第五十三条の届出事由» «第五十三条第五項の事由の種類») : Option Deadline :=
   if «電子決済等取扱業者» w p ∧
@@ -1003,8 +1001,7 @@ instance (p : «者») (e : «第五十三条の届出事由» «第五十三条
   unfold «第五十三条第六項_銀行との間で契約を締結した»; split <;> infer_instance
 
 /-- 第六項: その他内閣府令で定める場合（委任事項）。 -/
-@[provision "53/6", term "第五十三条第六項の内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order under Article 53(6)" status "delegated"]
+@[provision "53/6", term "その他内閣府令で定める場合" context "第五十三条第六項" en "other cases specified by Cabinet Office Order under Article 53(6)" status "delegated"]
 def «第五十三条第六項の内閣府令で定める場合» (e : «第五十三条の届出事由» «第五十三条第六項の事由の種類») : Prop :=
   match e.«第五十三条_事由の種類» with
   | .«その他» g => g = true
@@ -1017,8 +1014,7 @@ instance (e : «第五十三条の届出事由» «第五十三条第六項の�
 /-- 第六項: 電子決済等代行業者は、電子決済等代行業を開始したとき、銀行との間で第五十二条の六十一の十第一項の
 契約を締結したとき、その他内閣府令で定める場合に該当するときは、内閣府令で定めるところにより、その旨を内閣
 総理大臣に届け出なければならない（法律に期限の定めはない。）。 -/
-@[provision "53/6", term "電子決済等代行業者の届出"
-    en "notification by an electronic payment intermediary service provider"]
+@[provision "53/6", term "電子決済等代行業者の届出" paraphrase "電子決済等代行業者は、電子決済等代行業を開始したとき、銀行との間で第五十二条の六十一の十第一項の契約を締結したとき、その他内閣府令で定める場合に該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "notification by an electronic payment intermediary service provider"]
 def «第五十三条第六項の届出義務» (p : «者») (e : «第五十三条の届出事由» «第五十三条第六項の事由の種類») :
     Option Deadline :=
   if «電子決済等代行業者» p ∧

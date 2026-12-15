@@ -47,12 +47,18 @@ structure «第五十二条の五十四の立入検査の事実» where
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の五十四_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_54/1", term "措置の別" paraphrase "立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させる" en "type of measure"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置»
+attribute [provision "52_54/1", term "質問が業務若しくは財産の状況に関するものである" paraphrase "その業務若しくは財産の状況に関し質問させ" en "involves questions concerning the business or financial condition"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_質問が業務若しくは財産の状況に関するものである»
+attribute [provision "52_54/2", term "当該職員が身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the inspecting official carries identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_54/2", term "関係人の請求があつた" en "a related person has requested presentation of the identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_関係人から証明書の提示の請求があつた»
+attribute [provision "52_54/2", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_当該職員が証明書を提示した»
+attribute [provision "52_54/3", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき（評価を要する
 概念）。 -/
-@[provision "52_54/1", term "銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき（立入検査）"
+@[provision "52_54/1", term "銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき" context "立入検査"
     en "when deemed necessary to ensure sound and appropriate bank agency services (on-site inspection)"
     status "open"]
 def «第五十二条の五十四第一項の必要があると認める» (x : «第五十二条の五十四の立入検査の事実») : Prop :=
@@ -76,7 +82,7 @@ instance (x : «第五十二条の五十四の立入検査の事実») :
 /-- 第一項: 内閣総理大臣は、銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認める
 ときは、当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の
 状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_54/1", term "銀行代理業者に対する立入検査" en "on-site inspection of bank agents"]
+@[provision "52_54/1", term "銀行代理業者に対する立入検査" paraphrase "当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ" en "on-site inspection of bank agents"]
 def «第五十二条の五十四第一項_立入検査をさせることができる» (w : «関係者»)
     (x : «第五十二条の五十四の立入検査の事実») : Prop :=
   «銀行代理業者» w x.«第五十二条の五十四_立入検査を受ける者» ∧
@@ -91,15 +97,13 @@ instance (w : «関係者») (x : «第五十二条の五十四の立入検査�
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務）。 -/
-@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by officials inspecting bank agents"]
+@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting bank agents"]
 def «第五十二条の五十四第二項_証明書の携帯義務» (w : «関係者»)
     (x : «第五十二条の五十四の立入検査の事実») : Option Deadline :=
   if «第五十二条の五十四第一項_立入検査をさせることができる» w x then some .continuing else none
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by officials inspecting bank agents"]
+@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の提示" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting bank agents"]
 def «第五十二条の五十四第二項_証明書の提示義務» (w : «関係者»)
     (x : «第五十二条の五十四の立入検査の事実») : Option Deadline :=
   if «第五十二条の五十四第一項_立入検査をさせることができる» w x ∧
@@ -124,8 +128,7 @@ instance (w : «関係者») (x : «第五十二条の五十四の立入検査�
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_54/3", term "銀行代理業者に対する立入検査の権限"
-    en "authority for on-site inspection of bank agents"]
+@[provision "52_54/3", term "第一項の規定による権限" en "authority for on-site inspection of bank agents"]
 def «第五十二条の五十四第三項_立入検査が権限の範囲内である» (w : «関係者»)
     (x : «第五十二条の五十四の立入検査の事実») : Prop :=
   «第五十二条の五十四第一項_立入検査をさせることができる» w x ∧

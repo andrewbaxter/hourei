@@ -48,6 +48,11 @@ structure «第三十四条の六十三の二十二_定めた規則» where
   /-- 犯罪を防止するための措置に関するものであるか。 -/
   «第三十四条の六十三の二十二_犯罪を防止するための措置に関する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_22/1", term "社内規則等の別" paraphrase "社内規則等" en "type of internal rules"] «銀行法施行規則».«第三十四条の六十三の二十二_定めた規則».«第三十四条の六十三の二十二_定めた規則の別»
+attribute [provision "34_63_22/1", term "電子決済等取扱業の顧客の保護を図るための措置に関するものである" paraphrase "電子決済等取扱業の顧客の保護を図り" en "relates to measures to protect the customers of the electronic payment handling business"] «銀行法施行規則».«第三十四条の六十三の二十二_定めた規則».«第三十四条の六十三の二十二_顧客の保護を図るための措置に関する»
+attribute [provision "34_63_22/1", term "電子決済等取扱業の適正かつ確実な遂行を確保するための措置に関するものである" paraphrase "電子決済等取扱業の適正かつ確実な遂行を確保するための措置" en "relates to measures to ensure the proper and secure conduct of the electronic payment handling business"] «銀行法施行規則».«第三十四条の六十三の二十二_定めた規則».«第三十四条の六十三の二十二_適正かつ確実な遂行を確保するための措置に関する»
+attribute [provision "34_63_22/1", term "法第五十二条の六十の十五第一項に定める措置の内容の説明に関するものである" paraphrase "法第五十二条の六十の十五第一項に定める措置の内容の説明" en "relates to explaining the content of the measures under Article 52-60-15(1) of the Act"] «銀行法施行規則».«第三十四条の六十三の二十二_定めた規則».«第三十四条の六十三の二十二_法第五十二条の六十の十五第一項に定める措置の内容の説明に関する»
+attribute [provision "34_63_22/1", term "犯罪を防止するための措置に関するものである" paraphrase "犯罪を防止するための措置" en "relates to measures to prevent crime"] «銀行法施行規則».«第三十四条の六十三の二十二_定めた規則».«第三十四条の六十三の二十二_犯罪を防止するための措置に関する»
 
 /-- 第三十四条の六十三の二十二の判断に必要な、一の電子決済等取扱業者の社内規則等と体制に関する事実。 -/
 @[provision "34_63_22/1"]
@@ -98,9 +103,7 @@ instance (x : «第三十四条の六十三の二十二の事実») :
 
 /-- 第一項: 従業者に対する研修、委託先に対する指導その他の当該社内規則等に基づいて業務が運営されるための十分な
 体制（「十分な」は判断を要する。）。 -/
-@[provision "34_63_22/1", term "電子決済等取扱業の社内規則等に基づいて業務が運営されるための十分な体制"
-    en "adequate framework for operating electronic payment handling business based on internal rules"
-    status "open"]
+@[provision "34_63_22/1", term "社内規則等に基づいて業務が運営されるための十分な体制" en "adequate framework for operating electronic payment handling business based on internal rules" status "open"]
 def «第三十四条の六十三の二十二_十分な体制を整備している» (x : «第三十四条の六十三の二十二の事実») : Prop :=
   x.«第三十四条の六十三の二十二_社内規則等に基づいて業務が運営されるための十分な体制を整備している» = true
 
@@ -124,8 +127,7 @@ instance (x : «第三十四条の六十三の二十二の事実») :
 六十の十五第一項に定める措置の内容の説明及び犯罪を防止するための措置を含む。）に関する社内規則等を定めるとともに、
 従業者に対する研修、委託先に対する指導その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備しな
 ければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "34_63_22/1", term "電子決済等取扱業に係る社内規則等の制定及び体制の整備"
-    en "establishment of internal rules and framework for electronic payment handling business"]
+@[provision "34_63_22/1", term "電子決済等取扱業に係る社内規則等の制定及び体制の整備" paraphrase "社内規則等を定めるとともに" en "establishment of internal rules and framework for electronic payment handling business"]
 def «第三十四条の六十三の二十二第一項の義務» (w : «関係者») (x : «第三十四条の六十三の二十二の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w («第三十四条の六十三の二十二_義務を負う者» x) then some .continuing else none

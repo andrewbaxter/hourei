@@ -147,8 +147,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (b q : 
 
 /-- 第一項: 法第十三条の三の二第二項に規定する政令で定める者は、銀行 b について、各号に掲げる者（当該銀行の
 ために銀行代理業を営む者を除く。）とする。 -/
-@[provision "4_2_2/1", term "親金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める者»]
+@[provision "4_2_2/1", term "政令で定める者" context "法第十三条の三の二第二項" en "persons closely related to the bank specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める者»]
 def «第四条の二の二第一項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実») (b q : «主体») :
     Prop :=
   ¬ «第四条の二の二_当該銀行のために銀行代理業を営む者» w b q ∧
@@ -174,8 +173,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (b q : 
 
 /-- 第三項: 法第十三条の三の二第三項に規定する政令で定める者は、銀行 b について、各号に掲げる者（当該銀行を
 所属銀行とする銀行代理業者を除く。）とする。 -/
-@[provision "4_2_2/3", term "子金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める者»]
+@[provision "4_2_2/3", term "政令で定める者" context "法第十三条の三の二第三項" en "persons closely related to the bank specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める者»]
 def «第四条の二の二第三項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実») (b q : «主体») :
     Prop :=
   ¬ «当該銀行を所属銀行とする銀行代理業者» w b q ∧
@@ -209,6 +207,11 @@ structure «第四条の二の二の金融業の事実» where
   /-- 第十二号ハ: 外国の法令に準拠して外国において保険業（保険業法第二条第一項）を行うか。 -/
   «外国の法令に準拠して外国において保険業を行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4_2_2/2", term "法人の種類" paraphrase "次に掲げる者" en "type of legal person"] «銀行法施行令».«第四条の二の二の金融業の事実».«第四条の二の二_法人の種類»
+attribute [provision "4_2_2/2/11", term "金銭の貸付け又は金銭の貸借の媒介を業として行う" paraphrase "金銭の貸付け又は金銭の貸借の媒介" en "engages in the business of lending money or intermediating loans of money"] «銀行法施行令».«第四条の二の二の金融業の事実».«金銭の貸付け又は金銭の貸借の媒介を業として行う»
+attribute [provision "4_2_2/2/12", term "外国の法令に準拠して外国において銀行業を行う" paraphrase "外国の法令に準拠して外国において次に掲げる事業を行う" en "engages in banking business in a foreign country under foreign laws and regulations"] «銀行法施行令».«第四条の二の二の金融業の事実».«外国の法令に準拠して外国において銀行業を行う»
+attribute [provision "4_2_2/2/12", term "外国の法令に準拠して外国において金融商品取引業を行う" paraphrase "外国の法令に準拠して外国において次に掲げる事業を行う" en "engages in financial instruments business in a foreign country under foreign laws and regulations"] «銀行法施行令».«第四条の二の二の金融業の事実».«外国の法令に準拠して外国において金融商品取引業を行う»
+attribute [provision "4_2_2/2/12", term "外国の法令に準拠して外国において保険業を行う" paraphrase "外国の法令に準拠して外国において次に掲げる事業を行う" en "engages in insurance business in a foreign country under foreign laws and regulations"] «銀行法施行令».«第四条の二の二の金融業の事実».«外国の法令に準拠して外国において保険業を行う»
 
 /-- 第二項第一号: 長期信用銀行（長期信用銀行法第二条）。 -/
 @[provision "4_2_2/2/1"]
@@ -364,8 +367,7 @@ instance (p : «主体») (f : «第四条の二の二の金融業の事実») :
   unfold «第四条の二の二第二項第九号から第十二号まで»; infer_instance
 
 /-- 第二項: 法第十三条の三の二第二項に規定する政令で定める金融業を行う者は、各号に掲げる者とする。 -/
-@[provision "4_2_2/2", term "親金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める金融業を行う者»]
+@[provision "4_2_2/2", term "政令で定める金融業を行う者" context "法第十三条の三の二第二項" en "persons engaged in financial business specified by Cabinet Order (parent side)", defines «銀行法».«第十三条の三の二第二項の政令で定める金融業を行う者»]
 def «第四条の二の二第二項_政令で定める金融業を行う者» (p : «主体») (f : «第四条の二の二の金融業の事実») :
     Prop :=
   «第四条の二の二第二項第一号から第十号まで» f ∨ «第四条の二の二第二項第十一号» p f ∨
@@ -385,8 +387,7 @@ instance (f : «第四条の二の二の金融業の事実») : Decidable («第
 
 /-- 第四項: 法第十三条の三の二第三項に規定する政令で定める金融業を行う者は、第二項第九号から第十二号までに掲げる
 者（第一号）及び第十六条の八第一項各号に掲げる者（第二号）とする。 -/
-@[provision "4_2_2/4", term "子金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める金融業を行う者»]
+@[provision "4_2_2/4", term "政令で定める金融業を行う者" context "法第十三条の三の二第三項" en "persons engaged in financial business specified by Cabinet Order (subsidiary side)", defines «銀行法».«第十三条の三の二第三項の政令で定める金融業を行う者»]
 def «第四条の二の二第四項_政令で定める金融業を行う者» (p : «主体») (f : «第四条の二の二の金融業の事実») :
     Prop :=
   «第四条の二の二第二項第九号から第十二号まで» p f ∨

@@ -100,6 +100,11 @@ structure «資本金の額の減少の認可の申請» where
   定めがある株式会社）であるか。株式の併合をする場合に限つて問う。 -/
   «資本金の額の減少をする銀行が株券発行会社である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "5/1", term "認可申請書の提出先" paraphrase "金融庁長官、財務局長又は福岡財務支局長" en "authority to which the application was submitted"] «銀行法施行規則».«資本金の額の減少の認可の申請».«資本金の額の減少の認可申請書を提出した先»
+attribute [provision "5/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«資本金の額の減少の認可の申請».«資本金の額の減少の認可申請書に添付した書面»
+attribute [provision "5/1/5", term "公告を官報のほか時事に関する事項を掲載する日刊新聞紙又は電子公告によつてした" en "gave public notice in a daily newspaper reporting current affairs or by electronic public notice in addition to the Official Gazette"] «銀行法施行規則».«資本金の額の減少の認可の申請».«資本金の額の減少の公告を会社法第四百四十九条第三項の方法によりした»
+attribute [provision "5/1/5", term "異議を述べた債権者がある" en "has creditors who raised objections"] «銀行法施行規則».«資本金の額の減少の認可の申請».«資本金の額の減少について異議を述べた債権者がある»
+attribute [provision "5/1/6", term "株式の併合をする" en "carries out a consolidation of shares"] «銀行法施行規則».«資本金の額の減少の認可の申請».«資本金の額の減少に当たり株式の併合をする»
 
 /-! ## 他の法令の概念 -/
 
@@ -210,8 +215,7 @@ instance (x : «資本金の額の減少の認可の申請») : Decidable («施
 
 /-- 第一項: 銀行は、法第五条第三項の規定による資本金の額の減少の認可を受けようとするときは、認可申請書に
 次に掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "5/1", term "資本金の額の減少の認可申請書の提出義務"
-    en "duty to file the application for authorization of capital reduction"]
+@[provision "5/1", term "資本金の額の減少の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して" en "duty to file the application for authorization of capital reduction"]
 def «施行規則第五条第一項の提出義務» (x : «資本金の額の減少の認可の申請») : Option Deadline :=
   if «施行規則第五条第一項の申請者» x then some .continuing else none
 

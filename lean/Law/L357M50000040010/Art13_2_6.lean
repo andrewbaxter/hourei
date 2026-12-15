@@ -21,8 +21,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第十三条の二の六: 法第十一条第四号に規定する内閣府令で定めるものは、国際協力排出削減量を取得し、若しくは
 譲渡することを内容とする契約の締結又はその媒介、取次ぎ若しくは代理を行う業務とする。 -/
-@[provision "13_2_6/1", term "法第十一条第四号の内閣府令で定める業務"
-    en "business specified by Cabinet Office Order under Article 11(iv) of the Act", defines «銀行法».«第四号の内閣府令で定めるもの»]
+@[provision "13_2_6/1", term "法第十一条第四号に規定する内閣府令で定めるもの" en "business specified by Cabinet Office Order under Article 11(iv) of the Act", defines «銀行法».«第四号の内閣府令で定めるもの»]
 def «第十三条の二の六_法第十一条第四号の内閣府令で定めるもの» (u : «第十一条の業務») : Prop :=
   u.«類型» = .«国際協力排出削減量の取得又は譲渡の契約の締結等»
 

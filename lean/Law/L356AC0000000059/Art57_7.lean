@@ -67,6 +67,9 @@ structure «第五十七条の七の求めの事実» where
   問う。）。 -/
   «第五十七条の七_相手方がその他の関係者に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "57_7/2", term "求めの相手方" paraphrase "銀行、銀行主要株主、銀行持株会社、銀行代理業者その他の関係者" en "person to whom the request is made"] «銀行法».«第五十七条の七の求めの事実».«第五十七条の七_求めの相手方»
+attribute [provision "57_7/2", term "資料の提出、説明その他の協力" en "kind of materials, explanations or other cooperation requested"] «銀行法».«第五十七条の七の求めの事実».«第五十七条の七_求めの内容»
+attribute [provision "57_7/1", term "金融破綻処理制度及び金融危機管理に関し銀行に係る制度の企画又は立案をするためのものである" paraphrase "金融破綻処理制度及び金融危機管理に関し、銀行に係る制度の企画又は立案をするため" en "is for planning or drafting bank-related systems concerning financial failure resolution and financial crisis management"] «銀行法».«第五十七条の七の求めの事実».«第五十七条の七_金融破綻処理制度及び金融危機管理に関し銀行に係る制度の企画又は立案をするためのものである»
 
 /-- 第一項・第二項: 財務大臣の所掌に係る金融破綻処理制度及び金融危機管理に関し、銀行に係る制度の企画又は立案を
 するための求めである。 -/
@@ -80,9 +83,7 @@ instance (x : «第五十七条の七の求めの事実») : Decidable («第五
 /-! ## 第一項 内閣総理大臣への求め -/
 
 /-- 第一項: 銀行に係る制度の企画又は立案をするため必要があると認めるとき（評価を要する概念）。 -/
-@[provision "57_7/1", term "財務大臣が銀行に係る制度の企画又は立案をするため必要があると認めるとき"
-    en "when the Minister of Finance deems it necessary for planning or drafting bank-related systems"
-    status "open"]
+@[provision "57_7/1", term "銀行に係る制度の企画又は立案をするため必要があると認める" en "deems it necessary for planning or drafting bank-related systems" status "open"]
 def «第五十七条の七第一項の必要があると認める» (x : «第五十七条の七の求めの事実») : Prop :=
   x.«第五十七条の七_財務大臣が必要があると認めた» = true
 
@@ -91,8 +92,7 @@ instance (x : «第五十七条の七の求めの事実») : Decidable («第五
 
 /-- 第一項: 財務大臣は、その所掌に係る金融破綻処理制度及び金融危機管理に関し、銀行に係る制度の企画又は立案を
 するため必要があると認めるときは、内閣総理大臣に対し、必要な資料の提出及び説明を求めることができる。 -/
-@[provision "57_7/1", term "財務大臣の内閣総理大臣に対する資料の提出及び説明の求め"
-    en "request by the Minister of Finance to the Prime Minister for materials and explanations"]
+@[provision "57_7/1", term "内閣総理大臣に対し、必要な資料の提出及び説明を求めることができる" en "may request the Prime Minister to submit necessary materials and give explanations"]
 def «第五十七条の七第一項_資料の提出及び説明を求めることができる» (x : «第五十七条の七の求めの事実») : Prop :=
   x.«第五十七条の七_求めの相手方» = .«内閣総理大臣» ∧
   (x.«第五十七条の七_求めの内容» = .«資料の提出» ∨ x.«第五十七条の七_求めの内容» = .«説明») ∧
@@ -106,9 +106,7 @@ instance (x : «第五十七条の七の求めの事実») :
 /-! ## 第二項 銀行その他の関係者への求め -/
 
 /-- 第二項: 特に必要があると認めるとき（評価を要する概念）。 -/
-@[provision "57_7/2", term "財務大臣が銀行に係る制度の企画又は立案をするため特に必要があると認めるとき"
-    en "when the Minister of Finance deems it particularly necessary for planning or drafting bank-related systems"
-    status "open"]
+@[provision "57_7/2", term "銀行に係る制度の企画又は立案をするため特に必要があると認める" en "deems it particularly necessary for planning or drafting bank-related systems" status "open"]
 def «第五十七条の七第二項の特に必要があると認める» (x : «第五十七条の七の求めの事実») : Prop :=
   x.«第五十七条の七_財務大臣が特に必要があると認めた» = true
 
@@ -116,7 +114,7 @@ instance (x : «第五十七条の七の求めの事実») : Decidable («第五
   unfold «第五十七条の七第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "57_7/2", term "その必要の限度において（第五十七条の七第二項）"
+@[provision "57_7/2", term "その必要の限度において" context "第五十七条の七第二項"
     en "to the extent necessary (Article 57-7(2))" status "open"]
 def «第五十七条の七第二項の必要の限度において» (x : «第五十七条の七の求めの事実») : Prop :=
   x.«第五十七条の七第二項の求めがその必要の限度においてのものである» = true
@@ -125,7 +123,7 @@ instance (x : «第五十七条の七の求めの事実») : Decidable («第五
   unfold «第五十七条の七第二項の必要の限度において»; infer_instance
 
 /-- 第二項: その他の関係者（評価を要する概念）。 -/
-@[provision "57_7/2", term "その他の関係者（第五十七条の七第二項）"
+@[provision "57_7/2", term "その他の関係者" context "第五十七条の七第二項"
     en "other relevant persons (Article 57-7(2))" status "open"]
 def «第五十七条の七第二項のその他の関係者» (x : «第五十七条の七の求めの事実») : Prop :=
   x.«第五十七条の七_相手方がその他の関係者に当たる» = true
@@ -156,8 +154,7 @@ instance (x : «第五十七条の七の求めの事実») : Decidable («第五
 /-- 第二項: 財務大臣は、その所掌に係る金融破綻処理制度及び金融危機管理に関し、銀行に係る制度の企画又は立案を
 するため特に必要があると認めるときは、その必要の限度において、銀行、銀行主要株主、銀行持株会社、銀行代理業者
 その他の関係者に対し、資料の提出、説明その他の協力を求めることができる。 -/
-@[provision "57_7/2", term "財務大臣の銀行等に対する資料の提出、説明その他の協力の求め"
-    en "request by the Minister of Finance to banks and others for materials, explanations or other cooperation"]
+@[provision "57_7/2", term "資料の提出、説明その他の協力を求めることができる" en "may request materials, explanations or other cooperation from banks and other persons concerned"]
 def «第五十七条の七第二項_資料の提出、説明その他の協力を求めることができる» (x : «第五十七条の七の求めの事実») :
     Prop :=
   «第五十七条の七第二項の相手方» x ∧

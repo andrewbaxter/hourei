@@ -56,12 +56,18 @@ structure «第五十二条の六十一の二十七の立入検査等の事実»
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の六十一の二十七_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_27/1", term "立入検査等の措置" paraphrase "報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させる" en "type of measure"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七の措置»
+attribute [provision "52_61_27/1", term "業務若しくは財産に関するものである" paraphrase "その業務若しくは財産に関し参考となるべき報告若しくは資料" en "concerns the business or assets of the association"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_業務又は財産に関するものである»
+attribute [provision "52_61_27/2", term "その身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_61_27/2", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_関係人から証明書の提示の請求があつた»
+attribute [provision "52_61_27/2", term "証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が証明書を提示した»
+attribute [provision "52_61_27/3", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: この法律の施行に必要な限度において（評価を要する概念）。 -/
 @[provision "52_61_27/1",
-    term "この法律の施行に必要な限度において（認定電子決済等代行事業者協会に対する立入検査等）"
+    term "この法律の施行に必要な限度において" context "認定電子決済等代行事業者協会に対する立入検査等"
     en "to the extent necessary for the enforcement of this Act (inspection of certified intermediary associations)"
     status "open"]
 def «第五十二条の六十一の二十七第一項_この法律の施行に必要な限度» (x : «第五十二条の六十一の二十七の立入検査等の事実») :
@@ -89,8 +95,7 @@ instance (x : «第五十二条の六十一の二十七の立入検査等の事�
 若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会
 の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させる
 ことができる。 -/
-@[provision "52_61_27/1", term "認定電子決済等代行事業者協会に対する立入検査等"
-    en "collection of reports from and on-site inspection of certified associations of electronic payment intermediary service providers"]
+@[provision "52_61_27/1", term "立入検査等" context "認定電子決済等代行事業者協会" paraphrase "当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ" en "collection of reports from and on-site inspection of certified associations of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十七第一項_立入検査等をすることができる»
     (x : «第五十二条の六十一の二十七の立入検査等の事実») : Prop :=
   «認定電子決済等代行事業者協会» x.«第五十二条の六十一の二十七の相手方» ∧
@@ -116,15 +121,13 @@ instance (x : «第五十二条の六十一の二十七の立入検査等の事�
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めのない、
 立入検査等の間を通じての義務）。 -/
-@[provision "52_61_27/2", term "認定電子決済等代行事業者協会に立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by officials inspecting certified intermediary associations"]
+@[provision "52_61_27/2", term "身分を示す証明書の携帯" context "認定電子決済等代行事業者協会" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting certified intermediary associations"]
 def «第五十二条の六十一の二十七第二項_証明書の携帯義務» (x : «第五十二条の六十一の二十七の立入検査等の事実») :
     Option Deadline :=
   if «第五十二条の六十一の二十七第二項_前項の規定による立入検査等» x then some .continuing else none
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "52_61_27/2", term "認定電子決済等代行事業者協会に立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by officials inspecting certified intermediary associations"]
+@[provision "52_61_27/2", term "身分を示す証明書の提示" context "認定電子決済等代行事業者協会" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting certified intermediary associations"]
 def «第五十二条の六十一の二十七第二項_証明書の提示義務» (x : «第五十二条の六十一の二十七の立入検査等の事実») :
     Option Deadline :=
   if «第五十二条の六十一の二十七第二項_前項の規定による立入検査等» x ∧
@@ -148,8 +151,7 @@ instance (x : «第五十二条の六十一の二十七の立入検査等の事�
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_61_27/3", term "立入検査等の権限（第五十二条の六十一の二十七）"
-    en "authority for inspection (Article 52-61-27)"]
+@[provision "52_61_27/3", term "第一項の規定による権限" context "第五十二条の六十一の二十七" en "authority for inspection (Article 52-61-27)"]
 def «第五十二条の六十一の二十七第三項_権限の範囲内である» (x : «第五十二条の六十一の二十七の立入検査等の事実») :
     Prop :=
   «第五十二条の六十一の二十七第一項_立入検査等をすることができる» x ∧

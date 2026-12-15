@@ -68,10 +68,12 @@ structure «受信合算対象者の判断の事実» where
   法人等に準ずる者として内閣府令で定める者であること（委任事項）。 -/
   «合算子法人等とする法人等に準ずる者として内閣府令で定める者» : List (Nat × Nat)
   deriving Repr, DecidableEq
+attribute [provision "4/2/1", term "受信者連結基準法人等" en "consolidation-basis entity of the credit recipient"] «銀行法施行令».«受信合算対象者の判断の事実».«受信者連結基準法人等として内閣府令で定める法人等»
+attribute [provision "4/1/1/5", term "国又は外国政府である者" paraphrase "国及び外国政府" en "person that is the State or a foreign government"] «銀行法施行令».«受信合算対象者の判断の事実».«国又は外国政府である者»
 
 /-- 第一項第一号ロ: 法人等（会社、組合その他これらに準ずる事業体（外国におけるこれらに相当するものを
 含む。））。 -/
-@[provision "4/1/1/2", term "法人等（第四条）" en "entity (Article 4)"]
+@[provision "4/1/1/2", term "法人等" context "第四条" en "entity (Article 4)"]
 def «第四条の法人等» (x : «受信合算対象者の判断の事実») (c : «主体») : Prop :=
   «会社» c ∨ c.«番号» ∈ x.«支配及び影響の関係と事業体の別».«組合その他これらに準ずる事業体»
 
@@ -209,9 +211,7 @@ instance (w : «関係者») (x : «受信合算対象者の判断の事実») (
   unfold «第四条第一号イ»; infer_instance
 
 /-- 第一号ロ: 当該同一人自身を合算子法人等とする法人等の、当該法人等に準ずる者として内閣府令で定める者。 -/
-@[provision "4/1/1/2", term "合算子法人等とする法人等に準ずる者として内閣府令で定める者"
-    en "person equivalent to an entity having the same person as aggregated subsidiary"
-    status "delegated"]
+@[provision "4/1/1/2", term "法人等に準ずる者として内閣府令で定める者" en "person equivalent to an entity having the same person as aggregated subsidiary" status "delegated"]
 def «合算子法人等とする法人等に準ずる者» (x : «受信合算対象者の判断の事実») (s q : «主体») : Prop :=
   (q.«番号», s.«番号») ∈ x.«合算子法人等とする法人等に準ずる者として内閣府令で定める者»
 
@@ -707,6 +707,9 @@ structure «第四条第九項の事情» where
   あるか（委任事項）。 -/
   «第九項第四号の内閣府令で定める理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4/9/1", term "信用の供与等をしないこととすれば、当該債務者等の事業の継続に著しい支障を生ずるおそれがある" en "is such that not extending credit beyond the credit limit is likely to seriously hinder the continuation of the obligor's business"] «銀行法施行令».«第四条第九項の事情».«限度額を超えて信用の供与等をしないこととすれば事業の継続に著しい支障を生ずるおそれ»
+attribute [provision "4/9/2", term "当該銀行が信用供与等限度額を超えて信用の供与等をしないこととすれば、当該債務者等の事業の安定的な遂行に困難を生ずるおそれがある" en "is such that not extending credit beyond the credit limit is likely to make the stable conduct of the obligor's business difficult"] «銀行法施行令».«第四条第九項の事情».«限度額を超えて信用の供与等をしないこととすれば事業の安定的な遂行に困難を生ずるおそれ»
+attribute [provision "4/9/3", term "受信合算対象者が新たに加わることにより、当該銀行の同一人に対する信用の供与等の額が信用供与等限度額を超えることとなる" en "is such that a newly added aggregated person causes the bank's credit to the same person to exceed the credit limit"] «銀行法施行令».«第四条第九項の事情».«受信合算対象者が新たに加わることにより信用供与等限度額を超えることとなる»
 
 /-- 第九項第一号: 債務者等の事業の遂行上予見し難い緊急の資金の必要が生じた場合。 -/
 @[provision "4/9/1", term "予見し難い緊急の資金の必要" en "unforeseeable urgent need for funds"
@@ -810,6 +813,11 @@ structure «第四条第十二項の事情» where
   あるものとして内閣府令で定める理由があるか（委任事項）。 -/
   «第十二項第五号の内閣府令で定める理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4/12/1", term "合算して合算信用供与等限度額を超えて信用の供与等をしないこととすれば、当該債務者等の事業の継続に著しい支障を生ずるおそれがある" paraphrase "次号において同じ。）の継続に著しい支障を生ずるおそれがある" en "is such that not extending credit beyond the aggregate credit limit is likely to seriously hinder the continuation of the obligor's business"] «銀行法施行令».«第四条第十二項の事情».«合算して限度額を超えて信用の供与等をしないこととすれば事業の継続に著しい支障を生ずるおそれ»
+attribute [provision "4/12/2", term "新たに子会社等を有することとなることにより、当該銀行及びその子会社等又はその子会社等の同一人に対する信用の供与等の合計額が合算信用供与等限度額を超えることとなる" en "is such that the bank newly coming to have subsidiaries, etc. causes the total credit to the same person to exceed the aggregate credit limit"] «銀行法施行令».«第四条第十二項の事情».«新たに子会社等を有することとなることにより合算信用供与等限度額を超えることとなる»
+attribute [provision "4/12/2", term "当該合計額を合算信用供与等限度額以下に減額することとすれば、当該同一人の事業の継続に著しい支障を生ずるおそれがある" en "is such that reducing the total to within the aggregate credit limit is likely to seriously hinder the continuation of the same person's business"] «銀行法施行令».«第四条第十二項の事情».«減額することとすれば同一人の事業の継続に著しい支障を生ずるおそれ»
+attribute [provision "4/12/3", term "合算して合算信用供与等限度額を超えて信用の供与等をしないこととすれば、当該債務者等の事業の安定的な遂行に困難を生ずるおそれがある" en "is such that not extending credit beyond the aggregate credit limit is likely to make the stable conduct of the obligor's business difficult"] «銀行法施行令».«第四条第十二項の事情».«合算して限度額を超えて信用の供与等をしないこととすれば事業の安定的な遂行に困難を生ずるおそれ»
+attribute [provision "4/12/4", term "受信合算対象者が新たに加わることにより、当該銀行及びその子会社等又はその子会社等の同一人に対する信用の供与等の額が合算信用供与等限度額を超えることとなる" en "is such that a newly added aggregated person causes the credit to the same person to exceed the aggregate credit limit"] «銀行法施行令».«第四条第十二項の事情».«受信合算対象者が新たに加わることにより合算信用供与等限度額を超えることとなる»
 
 /-- 第十二項第一号: 第九項第一号に規定する場合において、合算して合算信用供与等限度額を超えて信用の供与等を
 しないこととすれば、当該債務者等の事業（第九項第二号に規定する事業を除く。）の継続に著しい支障を生ずる
@@ -854,8 +862,7 @@ instance (x : «第四条第十二項の事情») : Decidable («第十二項第
   unfold «第十二項第四号の理由»; infer_instance
 
 /-- 第十二項第五号: 前各号に掲げるもののほか、内閣府令で定める理由。 -/
-@[provision "4/12/5", term "合算して業務の遂行に困難を生ずるおそれがあるものとして内閣府令で定める理由"
-    en "reason specified by Cabinet Office Ordinance (aggregate limit)" status "delegated"]
+@[provision "4/12/5", term "業務の遂行に困難を生ずるおそれがあるものとして内閣府令で定める理由" context "第十二項第五号" en "reason specified by Cabinet Office Ordinance (aggregate limit)" status "delegated"]
 def «第十二項第五号の理由» (x : «第四条第十二項の事情») : Prop :=
   x.«第十二項第五号の内閣府令で定める理由がある»
 
@@ -910,6 +917,8 @@ structure «第四条第十三項の信用の供与等» where
   /-- 政府が元本の返済及び利息の支払について保証しているか。 -/
   «政府が元本の返済及び利息の支払について保証している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "4/13", term "信用の供与等の相手方" paraphrase "次に掲げるものに対する信用の供与等" en "counterparty of the credit"] «銀行法施行令».«第四条第十三項の信用の供与等».«第十三項の相手方»
+attribute [provision "4/13", term "政府が元本の返済及び利息の支払について保証している" en "is guaranteed by the government as to repayment of principal and payment of interest"] «銀行法施行令».«第四条第十三項の信用の供与等».«政府が元本の返済及び利息の支払について保証している»
 
 /-- 第十三項第一号。 -/
 @[provision "4/13/1"]

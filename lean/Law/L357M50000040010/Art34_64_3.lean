@@ -66,6 +66,14 @@ structure «第三十四条の六十四の三の書類の事実» where
   /-- 第二項第三号: 電子決済等代行業を管理する責任者の氏名及び役職名を記載したか。 -/
   «第三十四条の六十四の三_管理する責任者の氏名及び役職名を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_3/1/1", term "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）のいずれを行うかの別" en "which of the acts listed in the items of Article 2, paragraph (21) of the Act it performs"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_書類に記載した行為の別»
+attribute [provision "34_64_3/1/2", term "取り扱う電子決済等代行業に係る業務の概要を記載した" paraphrase "取り扱う電子決済等代行業に係る業務の概要" en "has stated an outline of the electronic payment intermediary business it handles"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_業務の概要を記載した»
+attribute [provision "34_64_3/1/3", term "電子決済等代行業の実施体制を記載した" paraphrase "電子決済等代行業の実施体制" en "has stated the framework for conducting electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_実施体制を記載した»
+attribute [provision "34_64_3/2/1", term "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理のための体制を記載した" paraphrase "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理のための体制" en "has stated the framework for proper handling and security management of user information acquired in relation to electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_利用者に関する情報の適正な取扱い及び安全管理のための体制を記載した»
+attribute [provision "34_64_3/2/2", term "電子決済等代行業の業務を第三者に委託する" paraphrase "第三者に委託する場合" en "entrusts its electronic payment intermediary business to a third party"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_業務を第三者に委託する»
+attribute [provision "34_64_3/2/2", term "委託する業務に利用者に関する情報の適正な取扱い及び安全管理に係る業務が含まれる" paraphrase "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務に限る" en "the entrusted business includes business concerning the proper handling and security management of user information"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_委託する業務に情報の適正な取扱い及び安全管理に係る業務が含まれる»
+attribute [provision "34_64_3/2/2", term "委託する業務の的確な遂行のための体制を記載した" paraphrase "当該業務の的確な遂行のための体制" en "has stated the framework for the proper performance of the entrusted business"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_委託する業務の的確な遂行のための体制を記載した»
+attribute [provision "34_64_3/2/3", term "電子決済等代行業を管理する責任者の氏名及び役職名を記載した" paraphrase "電子決済等代行業を管理する責任者の氏名及び役職名" en "has stated the name and title of the person responsible for managing the electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の三の書類の事実».«第三十四条の六十四の三_管理する責任者の氏名及び役職名を記載した»
 
 /-! ## 第一項第一号 行為の別 -/
 
@@ -205,8 +213,7 @@ instance (x : «第三十四条の六十四の三の書類の事実») :
 
 /-- 第一項: 法第五十二条の六十一の三第二項第三号に規定する内閣府令で定めるものは、次に掲げるものとする。書類に
 その全てを記載している（第三号の実施体制は第二項の事項を含む。）。 -/
-@[provision "34_64_3/1", term "電子決済等代行業に係る業務の内容及び方法として内閣府令で定めるもの"
-    en "content and method of electronic payment intermediary services specified by Cabinet Office Ordinance"]
+@[provision "34_64_3/1", term "法第五十二条の六十一の三第二項第三号に規定する内閣府令で定めるもの" en "content and method of electronic payment intermediary services specified by Cabinet Office Ordinance"]
 def «第三十四条の六十四の三_内閣府令で定めるものを記載している» (x : «第三十四条の六十四の三の書類の事実») :
     Prop :=
   «第三十四条の六十四の三第一項第一号の事項を記載している» x ∧

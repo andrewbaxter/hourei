@@ -62,6 +62,9 @@ structure «第五十七条の五の事実» where
   /-- 信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日。協議していなければ none。 -/
   «信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "57_5/1", term "処分" en "disposition"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分»
+attribute [provision "57_5/1", term "処分の日" paraphrase "次に掲げる処分をすること" en "date of the disposition"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分の日»
+attribute [provision "57_5/1", term "財務大臣に協議した日" paraphrase "信用秩序の維持を図るために必要な措置に関し、財務大臣に協議しなければならない" en "date of consultation with the Minister of Finance on measures necessary to maintain the credit order"] «銀行法».«第五十七条の五の事実».«信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日»
 
 /-! ## 各号 -/
 
@@ -117,7 +120,7 @@ instance (x : «第五十七条の五の事実») : Decidable («第五十七条
 /-- 第一項: 内閣総理大臣は、銀行に対し次に掲げる処分をすることが信用秩序の維持に重大な影響を与える
 おそれがあると認めるときは、あらかじめ、信用秩序の維持を図るために必要な措置に関し、財務大臣に協議
 しなければならない。処分の日までに行う。 -/
-@[provision "57_5/1", term "財務大臣への協議" en "consultation with the Minister of Finance"]
+@[provision "57_5/1", term "財務大臣への協議" paraphrase "財務大臣に協議しなければならない" en "consultation with the Minister of Finance"]
 def «第五十七条の五_財務大臣への協議義務» (x : «第五十七条の五の事実») : Option Deadline :=
   if «第五十七条の五_銀行に対し各号の処分をする» x ∧
       «第五十七条の五_信用秩序の維持に重大な影響を与えるおそれ» x then

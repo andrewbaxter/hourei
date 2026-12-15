@@ -66,15 +66,13 @@ structure «第三十四条の七十一の関係者» where
   /-- 第二号: 指定紛争解決機関の役員であつた者の番号。 -/
   «指定紛争解決機関の役員であつた者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "34_71/1/2", term "役員であつた者" en "former officer"] «銀行法施行規則».«第三十四条の七十一の関係者».«指定紛争解決機関の役員であつた者の番号»
 
 /-! ### 判断を要する事項 -/
 
 /-- 第一項柱書: 事業上の関係に照らして指定紛争解決機関の事業の方針の決定を支配すること及びその事業に
 重要な影響を与えることができないことが明らかであると認められる。 -/
-@[provision "34_71/1", term
-    "事業上の関係に照らして事業の方針の決定を支配すること及び重要な影響を与えることができないことが明らか"
-    en "evidently unable to control business policy decisions or significantly influence the business"
-    status "open"]
+@[provision "34_71/1", term "事業上の関係に照らして指定紛争解決機関の事業の方針の決定を支配すること及びその事業に重要な影響を与えることができないことが明らか" en "evidently unable to control business policy decisions or significantly influence the business" status "open"]
 def «支配すること及び重要な影響を与えることができないことが明らか»
     (x : «実質的支配者等の判定に関係する者») : Prop :=
   x.«指定紛争解決機関の事業の方針の決定を支配すること及び重要な影響を与えることができないことが明らか»
@@ -274,8 +272,7 @@ instance (v : «第三十四条の七十一の関係者») (b : «主体») (x :
 /-- 第一項: 指定紛争解決機関 `b` の実質的支配者等（法第五十二条の六十七第四項第三号）は、第一号から
 第十号までに掲げる者であつて、事業上の関係に照らして指定紛争解決機関の事業の方針の決定を支配すること
 及びその事業に重要な影響を与えることができないことが明らかでないと認められる者とする。 -/
-@[provision "34_71/1", term "実質的支配者等（指定紛争解決機関）"
-    en "substantial controller, etc. (of a designated dispute resolution organization)"]
+@[provision "34_71/1", term "実質的支配者等" context "指定紛争解決機関" paraphrase "指定紛争解決機関の事業を実質的に支配し、又はその事業に重要な影響を与える関係にあるもの" en "substantial controller, etc."]
 def «実質的支配者等» (v : «第三十四条の七十一の関係者») (b : «主体»)
     (x : «実質的支配者等の判定に関係する者») : Prop :=
   x.«判定に関係する者の記録».«判定に関係する者の番号» ≠ b.«番号» ∧

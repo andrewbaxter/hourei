@@ -75,6 +75,11 @@ structure «代行業者の廃業等の事実» where
   /-- 届出をした者。 -/
   «廃業等の届出をした者» : «廃業等の届出をする者»
   deriving Repr, DecidableEq
+attribute [provision "52_61_7/1", term "該当することとなつた事由" paraphrase "次の各号のいずれかに該当することとなつた" en "ground that has arisen"] «銀行法».«代行業者の廃業等の事実».«該当することとなつた廃業等の事由»
+attribute [provision "52_61_7/1", term "該当することとなつた日" paraphrase "その日から三十日以内" en "date on which the ground arose"] «銀行法».«代行業者の廃業等の事実».«廃業等の事由に該当することとなつた日»
+attribute [provision "52_61_7/1", term "届出期限に係る行政機関の休日" paraphrase "その日から三十日以内" en "holidays of administrative organs affecting the notification deadline"] «銀行法».«代行業者の廃業等の事実».«廃業等の届出期限に係る行政機関の休日»
+attribute [provision "52_61_7/1", term "その旨を内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«代行業者の廃業等の事実».«廃業等の旨を届け出た日»
+attribute [provision "52_61_7/1", term "届出をした者" paraphrase "当該各号に定める者" en "person who made the notification"] «銀行法».«代行業者の廃業等の事実».«廃業等の届出をした者»
 
 /-! ## 第一項 -/
 
@@ -126,7 +131,7 @@ instance (x : «代行業者の廃業等の事実») : Decidable («第一項第
   unfold «第一項第五号_その他の理由による解散»; infer_instance
 
 /-- 第一項: 電子決済等代行業者が次の各号のいずれかに該当することとなつた。 -/
-@[provision "52_61_7/1", term "廃業等" en "discontinuance of business, etc."]
+@[provision "52_61_7/1", term "廃業等" paraphrase "次の各号のいずれかに該当することとなつた" en "discontinuance of business, etc."]
 def «廃業等の事由のいずれかに該当する» (x : «代行業者の廃業等の事実») : Prop :=
   «電子決済等代行業者» x.«廃業等をした代行業者» ∧
   («第一項第一号_廃止又は全部の承継若しくは譲渡» x ∨ «第一項第二号_個人の死亡» x ∨
@@ -153,7 +158,7 @@ def «廃業等の届出期間» : Period := .days 30
 /-- 第一項: 電子決済等代行業者が各号のいずれかに該当することとなつたときは、当該各号に定める者は、その日
 から三十日以内に、その旨を内閣総理大臣に届け出なければならない（末日が行政機関の休日に当たるときは
 翌開庁日まで）。 -/
-@[provision "52_61_7/1", term "廃業等の届出" en "notification of discontinuance of business, etc."]
+@[provision "52_61_7/1", term "廃業等の届出" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of discontinuance of business, etc."]
 def «廃業等の届出義務» (x : «代行業者の廃業等の事実») : Option Deadline :=
   if «廃業等の事由のいずれかに該当する» x then
     some (Deadline.withinRolled x.«廃業等の事由に該当することとなつた日» «廃業等の届出期間»
@@ -174,7 +179,7 @@ instance (x : «代行業者の廃業等の事実») : Decidable («廃業等の
 
 /-- 第二項: 電子決済等代行業者が前項各号のいずれかに該当することとなつたときは、当該電子決済等代行業者の
 登録は、その効力を失う。 -/
-@[provision "52_61_7/2", term "登録の失効" en "lapse of registration"]
+@[provision "52_61_7/2", term "登録の失効" paraphrase "登録は、その効力を失う" en "lapse of registration"]
 def «代行業者の登録が効力を失う» (x : «代行業者の廃業等の事実») : Prop :=
   «廃業等の事由のいずれかに該当する» x
 

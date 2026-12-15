@@ -86,11 +86,13 @@ structure «添付書類» where
   （委任事項）。 -/
   «登記事項証明書の添付を省略することができる経済産業省令で定める場合に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "12/3", term "定款の添付の方法" paraphrase "書面に代えて電磁的記録" en "method of attaching the articles of incorporation"] «割賦販売法».«第十二条».«添付書類».«定款の添付»
+attribute [provision "12/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書" en "has attached a certificate of registered matters"] «割賦販売法».«第十二条».«添付書類».«登記事項証明書を添付した»
+attribute [provision "12/2", term "前払式割賦販売契約約款を添付した" paraphrase "前払式割賦販売契約約款" en "has attached the prepaid installment sale contract terms"] «割賦販売法».«第十二条».«添付書類».«前払式割賦販売契約約款を添付した»
+attribute [provision "12/2", term "経済産業省令で定める書類を添付した" paraphrase "経済産業省令で定める書類" en "has attached the documents specified by Order of the Ministry of Economy, Trade and Industry"] «割賦販売法».«第十二条».«添付書類».«経済産業省令で定める書類を添付した»
 
 /-- 第三項: 経済産業省令で定める電磁的記録（割賦販売法施行規則が定める。）。 -/
-@[provision "12/3", term "定款に代えて添付する経済産業省令で定める電磁的記録"
-    en "electronic or magnetic record specified by Order of the Ministry of Economy, Trade and Industry"
-    status "delegated"]
+@[provision "12/3", term "経済産業省令で定める電磁的記録" paraphrase "電磁的記録（経済産業省令で定めるものに限る。）" en "electronic or magnetic record specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «経済産業省令で定める電磁的記録» (e : «添付した電磁的記録») : Prop :=
   e.«経済産業省令で定めるものである»
 
@@ -120,9 +122,7 @@ instance (a : «添付書類») : Decidable («定款を添付した» a) := by
   unfold «定款を添付した»; split <;> infer_instance
 
 /-- 第二項ただし書: 経済産業省令で定める場合（割賦販売法施行規則が定める。）。 -/
-@[provision "12/2", term "登記事項証明書の添付を省略することができる経済産業省令で定める場合"
-    en "cases specified by Order of the Ministry of Economy, Trade and Industry where the certificate of registered matters may be omitted"
-    status "delegated"]
+@[provision "12/2", term "経済産業省令で定める場合" context "登記事項証明書の添付の省略" en "cases specified by Order of the Ministry of Economy, Trade and Industry where the certificate of registered matters may be omitted" status "delegated"]
 def «第二項ただし書» (a : «添付書類») : Prop :=
   a.«登記事項証明書の添付を省略することができる経済産業省令で定める場合に当たる»
 
@@ -131,7 +131,7 @@ instance (a : «添付書類») : Decidable («第二項ただし書» a) := by
 
 /-- 第二項: 定款、登記事項証明書（ただし書の場合は省略することができる。）、前払式割賦販売契約約款
 その他経済産業省令で定める書類が添付されている。 -/
-@[provision "12/2", term "許可申請書の添付書類" en "documents attached to the application for permission"]
+@[provision "12/2", term "許可申請書の添付書類" paraphrase "定款、登記事項証明書、前払式割賦販売契約約款その他経済産業省令で定める書類" en "documents attached to the application for permission"]
 def «第二項の書類が添付されている» (a : «添付書類») : Prop :=
   «定款を添付した» a ∧
   (a.«登記事項証明書を添付した» = true ∨ «第二項ただし書» a) ∧
@@ -157,6 +157,11 @@ structure «申請書» where
   /-- 第二項: 添付書類。 -/
   «添付書類» : «添付書類»
   deriving Repr, DecidableEq
+attribute [provision "12/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «割賦販売法».«第十二条».«申請書».«名称を記載した»
+attribute [provision "12/1/2", term "本店その他の営業所及び代理店の名称及び所在地を記載した" paraphrase "本店その他の営業所及び代理店の名称及び所在地" en "has stated the names and locations of the head office, other business offices and agencies"] «割賦販売法».«第十二条».«申請書».«本店その他の営業所及び代理店の名称及び所在地を記載した»
+attribute [provision "12/1/3", term "資本金又は出資の額を記載した" paraphrase "資本金又は出資の額" en "has stated the amount of stated capital or contributions"] «割賦販売法».«第十二条».«申請書».«資本金又は出資の額を記載した»
+attribute [provision "12/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «割賦販売法».«第十二条».«申請書».«役員の氏名を記載した»
+attribute [provision "12/1/4", term "販売しようとする指定商品の種類を記載した" paraphrase "前払式割賦販売の方法により販売しようとする指定商品の種類" en "has stated the kinds of designated goods to be sold by prepaid installment sale"] «割賦販売法».«第十二条».«申請書».«販売しようとする指定商品の種類を記載した»
 
 /-- 第十二条の判断に必要な、一の申請に関する事実。 -/
 @[provision "12/1"]
@@ -170,6 +175,8 @@ structure «事実» where
   /-- 提出した申請書。 -/
   «申請書» : «申請書»
   deriving Repr, DecidableEq
+attribute [provision "12/1", term "前条の許可を受けようとする" en "seeks the permission under the preceding Article"] «割賦販売法».«第十二条».«事実».«前条の許可を受けようとする»
+attribute [provision "12/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出しなければならない" en "has submitted the application to the Minister of Economy, Trade and Industry"] «割賦販売法».«第十二条».«事実».«申請書を経済産業大臣に提出した»
 
 /-- 第一項第一号: 名称。 -/
 @[provision "12/1/1"]
@@ -218,7 +225,7 @@ instance (x : «事実») : Decidable («前条の許可を受けようとする
 
 /-- 第一項: 前条の許可を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない（期限の定めはない。）。 -/
-@[provision "12/1", term "前払式割賦販売業の許可の申請" en "application for permission for prepaid installment sale business"]
+@[provision "12/1", term "前払式割賦販売業の許可の申請" paraphrase "申請書を経済産業大臣に提出しなければならない" en "application for permission for prepaid installment sale business"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «前条の許可を受けようとする者» x then some .continuing else none
 

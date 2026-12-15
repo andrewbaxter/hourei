@@ -74,6 +74,7 @@ structure «第二十六条第二項の命令の事実» where
   あるか（委任事項）。 -/
   «区分に応じ内閣府令・財務省令で定める命令である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "26/2", term "自己資本の充実の状況" en "capital adequacy status on which the order was based"] «銀行法».«第二十六条第二項の命令の事実».«第二十六条第二項の命令の根拠とした状況»
 
 /-- 第二十六条: 一の銀行に対する一の命令に関する事実。 -/
 @[provision "26/1"]
@@ -106,6 +107,12 @@ structure «第二十六条の命令の事実» where
   （そうでなければ none）。 -/
   «第二十六条_自己資本の充実の状況による命令» : Option «第二十六条第二項の命令の事実»
   deriving Repr, DecidableEq
+attribute [provision "26/1", term "銀行の業務若しくは財産又は銀行及びその子会社等の財産の状況" en "status of the business or assets of the bank, or of the assets of the bank and its subsidiaries"] «銀行法».«第二十六条の命令の事実».«第二十六条の判断の基礎とした状況»
+attribute [provision "26/1", term "当該銀行の業務の健全かつ適切な運営を確保するため必要があると認める" en "the Prime Minister deems it necessary to ensure the sound and appropriate management of the bank"] «銀行法».«第二十六条の命令の事実».«第二十六条_業務の健全かつ適切な運営を確保するため必要があると認める»
+attribute [provision "26/1", term "命令の日" paraphrase "命ずることができる" en "date of the order"] «銀行法».«第二十六条の命令の事実».«第二十六条の命令の日»
+attribute [provision "26/1", term "命令の内容" paraphrase "改善計画の提出を求め、若しくは提出された改善計画の変更を命じ" en "content of the order"] «銀行法».«第二十六条の命令の事実».«第二十六条の命令の内容»
+attribute [provision "26/1", term "措置を講ずべき事項を示した" paraphrase "措置を講ずべき事項及び期限を示して" en "has indicated the matters for which measures are to be taken"] «銀行法».«第二十六条の命令の事実».«第二十六条_措置を講ずべき事項を示した»
+attribute [provision "26/1", term "改善計画が提出されている" paraphrase "提出された改善計画" en "an improvement plan has been submitted"] «銀行法».«第二十六条の命令の事実».«第二十六条_改善計画が提出されている»
 
 /-! ## 第一項 -/
 
@@ -136,7 +143,7 @@ instance (x : «第二十六条の命令の事実») : Decidable («第二十六
   unfold «第二十六条_必要があると認めるとき»; split <;> infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "26/1", term "その必要の限度において（第二十六条）"
+@[provision "26/1", term "その必要の限度において" context "第二十六条"
     en "to the extent necessary (Article 26)" status "open"]
 def «第二十六条_その必要の限度» (x : «第二十六条の命令の事実») : Prop :=
   x.«第二十六条_その必要の限度においてする» = true
@@ -145,7 +152,7 @@ instance (x : «第二十六条の命令の事実») : Decidable («第二十六
   unfold «第二十六条_その必要の限度»; infer_instance
 
 /-- 第一項: 監督上必要な措置（判断を要する事項）。 -/
-@[provision "26/1", term "監督上必要な措置（銀行）"
+@[provision "26/1", term "監督上必要な措置" context "銀行"
     en "measures necessary for supervision (bank)" status "open"]
 def «第二十六条_監督上必要な措置» (x : «第二十六条の命令の事実») : Prop :=
   x.«第二十六条_命ずる措置が監督上必要である» = true
@@ -174,7 +181,7 @@ instance (x : «第二十六条の命令の事実») : Decidable («第二十六
 示して改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において、期限を
 付して業務の全部若しくは一部の停止を命じ、若しくは財産の供託その他監督上必要な措置を命ずることが
 できる。 -/
-@[provision "26/1", term "業務の停止等" en "suspension of business etc."]
+@[provision "26/1", term "業務の停止等" paraphrase "業務の全部若しくは一部の停止を命じ" en "suspension of business etc."]
 def «第二十六条第一項の命令をすることができる» (x : «第二十六条の命令の事実») : Prop :=
   «第二十六条_必要があると認めるとき» x ∧ «第二十六条第一項の命令の要件» x
 
@@ -197,9 +204,7 @@ instance (x : «第二十六条の命令の事実») :
 
 /-- 第二項: 命令が、内閣府令・財務省令で定める銀行又は銀行及びその子会社等の自己資本の充実の状況に係る
 区分に応じ、それぞれ同令で定めるものである（委任事項）。 -/
-@[provision "26/2", term "自己資本の充実の状況に係る区分に応じ内閣府令・財務省令で定める命令"
-    en "order specified by Cabinet Office Order and Ministry of Finance Order according to the category of capital adequacy"
-    status "delegated"]
+@[provision "26/2", term "自己資本の充実の状況に係る区分に応じ、それぞれ内閣府令・財務省令で定めるもの" en "order specified by Cabinet Office Order and Ministry of Finance Order according to the category of capital adequacy" status "delegated"]
 def «第二十六条第二項の区分に応じ定める命令» (a : «第二十六条第二項の命令の事実») : Prop :=
   a.«区分に応じ内閣府令・財務省令で定める命令である» = true
 
@@ -224,8 +229,7 @@ instance (x : «第二十六条の命令の事実») (a : «第二十六条第�
 子会社等の自己資本の充実の状況によつて必要があると認めるときにするものは、内閣府令・財務省令で定める
 区分に応じ、それぞれ同令で定めるものでなければならない。自己資本の充実の状況によらない命令には
 適用がない。 -/
-@[provision "26/2", term "自己資本の充実の状況による命令の制限"
-    en "restriction on orders based on capital adequacy"]
+@[provision "26/2", term "自己資本の充実の状況による命令の制限" paraphrase "自己資本の充実の状況によつて必要があると認めるときにするもの" en "restriction on orders based on capital adequacy"]
 def «第二十六条第二項に適合する» (x : «第二十六条の命令の事実») : Prop :=
   ∀ a ∈ x.«第二十六条_自己資本の充実の状況による命令».toList,
     «第二十六条第二項の根拠とした状況がある» x a ∧ «第二十六条第二項の区分に応じ定める命令» a

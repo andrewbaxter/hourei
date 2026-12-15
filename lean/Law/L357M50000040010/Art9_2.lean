@@ -97,6 +97,11 @@ structure «第九条の二_外国営業所の設置等の認可の申請» wher
   /-- 第四号: 金融庁長官が、理由書等のほかに記載を必要と認める事項があるか（判断を要する事項）。 -/
   «第九条の二_金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "9_2/1", term "認可申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の申請».«第九条の二_外国営業所の認可申請書を提出した先»
+attribute [provision "9_2/1", term "認可申請書を提出した日" paraphrase "認可申請書に次に掲げる書面を添付して" en "date the application was submitted"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の申請».«第九条の二_外国営業所の認可申請書を提出した日»
+attribute [provision "9_2/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の申請».«第九条の二_外国営業所の認可申請書に添付した書面»
+attribute [provision "9_2/1/2", term "株主総会の決議を要する" paraphrase "株主総会又は取締役会の決議を要する" en "requires a resolution of the shareholders' meeting"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の申請».«第九条の二_認可を受ける事項が株主総会の決議を要する»
+attribute [provision "9_2/1/2", term "取締役会の決議" en "resolution of the board of directors"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の申請».«第九条の二_認可を受ける事項の取締役会の決議»
 
 /-- 第二項〜第四項: 金融庁長官等による外国における営業所の設置等の認可の申請の審査一件に関する事実。 -/
 @[provision "9_2/2"]
@@ -127,6 +132,12 @@ structure «第九条の二_外国営業所の設置等の認可の審査» wher
   /-- 第四項: 顧客に著しい影響を及ぼさないものであるかどうかを審査したか。 -/
   «第九条の二第四項_顧客に著しい影響を及ぼさないかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "9_2/2", term "審査をする者" paraphrase "金融庁長官等" en "authority conducting the examination"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二_審査をする者»
+attribute [provision "9_2/2/2", term "銀行の業務を的確、公正かつ効率的に遂行することができる" en "the bank is able to conduct banking business properly, fairly and efficiently"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二_銀行の業務を的確公正かつ効率的に遂行することができる»
+attribute [provision "9_2/2/3", term "必要な犯罪防止措置が講じられる" paraphrase "必要な犯罪防止措置が講じられ" en "necessary crime prevention measures are taken at the office"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二_営業所において必要な犯罪防止措置が講じられる»
+attribute [provision "9_2/2/3", term "顧客の情報の管理が適切に行われる" en "customer information is properly managed at the office"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二_営業所において顧客の情報の管理が適切に行われる»
+attribute [provision "9_2/2", term "基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has examined whether the criteria of paragraph 2 are met"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二第二項の基準に適合するかどうかを審査した»
+attribute [provision "9_2/4", term "顧客に著しい影響を及ぼさないものであるかどうかを審査した" paraphrase "当該営業所の顧客に著しい影響を及ぼさないものであるかどうかを審査する" en "has examined whether the closure has no significant impact on the office's customers"] «銀行法施行規則».«第九条の二_外国営業所の設置等の認可の審査».«第九条の二第四項_顧客に著しい影響を及ぼさないかどうかを審査した»
 
 /-! ## 他の法令の概念 -/
 
@@ -216,7 +227,7 @@ instance (x : «第九条の二_外国営業所の設置等の認可の申請»)
   unfold «第九条の二第一項第三号の書面を添付した»; infer_instance
 
 /-- 第四号: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
-@[provision "9_2/1/4", term "金融庁長官が必要と認める事項（外国営業所の設置等の認可申請）"
+@[provision "9_2/1/4", term "金融庁長官が必要と認める事項" context "外国営業所の設置等の認可申請"
     en "matters the Commissioner deems necessary (application for offices abroad)" status "open"]
 def «第九条の二第一項第四号_金融庁長官が必要と認める事項がある» (x : «第九条の二_外国営業所の設置等の認可の申請») :
     Prop :=
@@ -250,8 +261,7 @@ instance (x : «第九条の二_外国営業所の設置等の認可の申請»)
 /-- 第一項: 銀行は、法第八条第二項の規定による外国における営業所の設置、種類の変更又は廃止の認可を受けよう
 とするときは、認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。認可を受けようと
 するときの申請であり、当該行為をしようとする日までに（あらかじめ）提出する。 -/
-@[provision "9_2/1", term "外国における営業所の設置等の認可申請書の提出義務"
-    en "duty to file the application for authorization of establishment etc. of offices abroad"]
+@[provision "9_2/1", term "外国における営業所の設置等の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of establishment etc. of offices abroad"]
 def «第九条の二第一項の提出義務» (x : «第九条の二_外国営業所の設置等の認可の申請») : Option Deadline :=
   if «第九条の二第一項の申請者» x then
     some (.inAdvanceOf
@@ -300,7 +310,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第二項第一号括弧書: 「子会社等」とは、法第十四条の二第二号に規定する子会社等をいう（次条第二項第一号に
 おいて同じ。）。c は銀行の子会社等である。 -/
-@[provision "9_2/2/1", term "子会社等（第九条の二第二項第一号）"
+@[provision "9_2/2/1", term "子会社等" context "第九条の二第二項第一号"
     en "subsidiary companies, etc. (Article 9-2(2)(i))"]
 def «第九条の二_子会社等» (w : «関係者») (x : «第十四条の二の銀行の事実») (c : «主体») : Prop :=
   «第十四条の二の子会社等» w x c
@@ -311,8 +321,7 @@ instance (w : «関係者») (x : «第十四条の二の銀行の事実») (c :
 
 /-- 第一号: 当該営業所の設置又は種類の変更が当該申請をした銀行の経営の健全性確保に資すると認められるもの
 である（判断を要する事項）。 -/
-@[provision "9_2/2/1", term "営業所の設置又は種類の変更が経営の健全性確保に資すると認められる"
-    en "establishment or change of type of the office is found to contribute to sound management" status "open"]
+@[provision "9_2/2/1", term "営業所の設置又は種類の変更が当該申請をした銀行の経営の健全性確保に資すると認められる" en "establishment or change of type of the office is found to contribute to sound management" status "open"]
 def «第九条の二第二項第一号_経営の健全性確保に資すると認められる» (y : «第九条の二_外国営業所の設置等の認可の審査») :
     Prop :=
   y.«第九条の二_営業所の設置等が経営の健全性確保に資すると認められる» = true
@@ -357,9 +366,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第二号: 当該申請をした銀行の経営管理に係る体制等に照らし、銀行の業務を的確、公正かつ効率的に遂行する
 ことができること（判断を要する事項）。 -/
-@[provision "9_2/2/2", term "経営管理に係る体制等に照らし銀行の業務を的確、公正かつ効率的に遂行することができる"
-    en "able to conduct banking business properly, fairly and efficiently in light of its management system"
-    status "open"]
+@[provision "9_2/2/2", term "経営管理に係る体制等に照らし、銀行の業務を的確、公正かつ効率的に遂行することができる" en "is able to conduct banking business properly, fairly and efficiently in light of its management system" status "open"]
 def «第九条の二第二項第二号の基準» (y : «第九条の二_外国営業所の設置等の認可の審査») : Prop :=
   «銀行» y.«第九条の二_審査する申請».«第九条の二_申請をする銀行» ∧
   y.«第九条の二_銀行の業務を的確公正かつ効率的に遂行することができる» = true
@@ -369,9 +376,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第三号: 当該営業所において必要な犯罪防止措置が講じられ、かつ、顧客の情報の管理が適切に行われること
 （いずれも判断を要する事項）。 -/
-@[provision "9_2/2/3", term "営業所における必要な犯罪防止措置及び顧客の情報の適切な管理"
-    en "necessary crime prevention measures and proper management of customer information at the office"
-    status "open"]
+@[provision "9_2/2/3", term "営業所において必要な犯罪防止措置が講じられ、かつ、顧客の情報の管理が適切に行われる" en "necessary crime prevention measures are taken and customer information is properly managed at the office" status "open"]
 def «第九条の二第二項第三号の基準» (y : «第九条の二_外国営業所の設置等の認可の審査») : Prop :=
   y.«第九条の二_営業所において必要な犯罪防止措置が講じられる» = true ∧
   y.«第九条の二_営業所において顧客の情報の管理が適切に行われる» = true
@@ -389,8 +394,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第二項: 金融庁長官等は、前項の規定による営業所の設置又は種類の変更の認可の申請があつたときは、次に掲げる
 基準に適合するかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "9_2/2", term "外国における営業所の設置又は種類の変更の認可の審査"
-    en "examination of authorization of establishment or change of type of offices abroad"]
+@[provision "9_2/2", term "外国における営業所の設置又は種類の変更の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of authorization of establishment or change of type of offices abroad"]
 def «第九条の二第二項の審査義務» (y : «第九条の二_外国営業所の設置等の認可の審査») : Option Deadline :=
   if «第九条の二第二項_設置又は種類の変更の認可の申請があつた» y then some .continuing else none
 
@@ -424,6 +428,7 @@ structure «第九条の二第三項_外国の営業所についての行為» w
   /-- 当該営業所の区分。 -/
   «第九条の二第三項_当該営業所の区分» : «第九条の二第三項_営業所の区分»
   deriving Repr, DecidableEq
+attribute [provision "9_2/3", term "営業所の区分" paraphrase "出張所（臨時若しくは巡回型の施設又は無人の設備に限る。）の設置をする場合" en "category of the office"] «銀行法施行規則».«第九条の二第三項_外国の営業所についての行為».«第九条の二第三項_当該営業所の区分»
 
 /-- 第三項: 当該営業所が外国にある（法第八条第二項の対象である。）。 -/
 @[provision "9_2/3"]
@@ -481,8 +486,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第四項: 当該営業所の顧客に係る取引が当該申請をした銀行の他の営業所又は他の金融機関へ支障なく引き継がれる
 など、当該営業所の顧客に著しい影響を及ぼさないものである（判断を要する事項）。 -/
-@[provision "9_2/4", term "営業所の廃止が顧客に著しい影響を及ぼさない"
-    en "closure of the office has no significant impact on its customers" status "open"]
+@[provision "9_2/4", term "営業所の顧客に著しい影響を及ぼさないものである" en "closure of the office has no significant impact on its customers" status "open"]
 def «第九条の二第四項_営業所の顧客に著しい影響を及ぼさない» (y : «第九条の二_外国営業所の設置等の認可の審査») :
     Prop :=
   y.«第九条の二第四項_営業所の顧客に著しい影響を及ぼさない» = true
@@ -493,8 +497,7 @@ instance (y : «第九条の二_外国営業所の設置等の認可の審査»)
 
 /-- 第四項: 金融庁長官等は、第一項の規定による営業所の廃止の認可の申請があつたときは、当該営業所の顧客に
 著しい影響を及ぼさないものであるかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "9_2/4", term "外国における営業所の廃止の認可の審査"
-    en "examination of authorization of closure of offices abroad"]
+@[provision "9_2/4", term "外国における営業所の廃止の認可の審査" paraphrase "顧客に著しい影響を及ぼさないものであるかどうかを審査する" en "examination of authorization of closure of offices abroad"]
 def «第九条の二第四項の審査義務» (y : «第九条の二_外国営業所の設置等の認可の審査») : Option Deadline :=
   if «第九条の二第四項_廃止の認可の申請があつた» y then some .continuing else none
 

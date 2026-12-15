@@ -63,6 +63,8 @@ structure «受けた旨の通知» where
   /-- 通知の日。 -/
   «通知の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_84/3", term "通知の相手方" paraphrase "当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関" en "recipient of the notice"] «銀行法».«受けた旨の通知».«相手方»
+attribute [provision "52_84/3", term "通知をした日" paraphrase "当該処分又は命令を受けた旨を通知しなければならない" en "date of the notice"] «銀行法».«受けた旨の通知».«通知の日»
 
 /-- 第五十二条の八十四の判断に必要な、一の指定紛争解決機関とこれに対する処分等に関する事実。 -/
 @[provision "52_84/1"]
@@ -116,6 +118,15 @@ structure «指定の取消し等の事実» where
   /-- 第三項: 処分又は命令を受けた旨の通知。 -/
   «通知» : List «受けた旨の通知»
   deriving Repr, DecidableEq
+attribute [provision "52_84/1", term "判断の基準日" paraphrase "次の各号のいずれかに該当するとき" en "reference date for the determination"] «銀行法».«指定の取消し等の事実».«基準日»
+attribute [provision "52_84/1/1", term "指定を受けた日" paraphrase "指定を受けた時点" en "date of designation"] «銀行法».«指定の取消し等の事実».«指定を受けた日»
+attribute [provision "52_84/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «銀行法».«指定の取消し等の事実».«指定時に要件に該当していなかつたことが判明した»
+attribute [provision "52_84/1/3", term "法令又は法令に基づく処分に違反した" en "has violated laws and regulations or dispositions under them"] «銀行法».«指定の取消し等の事実».«法令又は法令に基づく処分に違反した»
+attribute [provision "52_84/2/1", term "不適合が紛争解決手続の業務に係る部分についてのものである" paraphrase "紛争解決手続の業務に係る部分に限り" en "the non-conformity concerns the part relating to dispute resolution procedures"] «銀行法».«指定の取消し等の事実».«不適合が紛争解決手続の業務に係る部分についてのもの»
+attribute [provision "52_84/2/2", term "その違反行為が紛争解決手続の業務に係るものである" en "the violation relates to dispute resolution procedure services"] «銀行法».«指定の取消し等の事実».«違反行為が紛争解決手続の業務に係る»
+attribute [provision "52_84/2", term "処分又は命令" en "disposition or order"] «銀行法».«指定の取消し等の事実».«処分又は命令»
+attribute [provision "52_84/3", term "処分又は命令の日" en "date of the disposition or order"] «銀行法».«指定の取消し等の事実».«処分又は命令の日»
+attribute [provision "52_84/2", term "法務大臣に協議した日" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«指定の取消し等の事実».«取消し等について法務大臣に協議した日»
 
 /-! ## 第二項第二号: 第五十二条の六十五・第五十二条の六十六・第五十二条の六十九の違反 -/
 
@@ -240,7 +251,7 @@ instance (x : «指定の取消し等の事実») : Decidable («第一項各号
 /-- 第一項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当するときは、第五十二条の
 六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の
 停止を命ずることができる。 -/
-@[provision "52_84/1", term "指定の取消し等" en "revocation of designation, etc."]
+@[provision "52_84/1", term "指定の取消し等" paraphrase "指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる" en "revocation of designation, etc."]
 def «取消し又は停止を命ずることができる» (x : «指定の取消し等の事実») (s : «取消し等の処分») : Prop :=
   «第一項各号のいずれかに該当する» x ∧ «第一項の処分又は命令の内容» s
 
@@ -304,7 +315,7 @@ instance (x : «指定の取消し等の事実») : Decidable («第二項第二
 /-- 第二項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定に
 よる処分又は命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない。処分又は命令の
 日までに行う。 -/
-@[provision "52_84/2", term "法務大臣への協議" en "consultation with the Minister of Justice"]
+@[provision "52_84/2", term "法務大臣への協議" context "第五十二条の八十四" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "consultation with the Minister of Justice"]
 def «取消し等についての法務大臣への協議義務» (x : «指定の取消し等の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«機関» ∧ («第二項第一号該当» x ∨ «第二項第二号該当» x) ∧
       x.«処分又は命令».isSome then
@@ -358,7 +369,7 @@ def «通知の相手方» (x : «指定の取消し等の事実») : List Nat :
 受けた者は、当該処分又は命令の日から二週間以内に、当該処分又は命令の日に苦情処理手続又は紛争解決
 手続が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関に当該処分
 又は命令を受けた旨を通知しなければならない。 -/
-@[provision "52_84/3", term "処分等を受けた旨の通知" en "notice of having received the disposition"]
+@[provision "52_84/3", term "処分等を受けた旨の通知" paraphrase "当該処分又は命令を受けた旨を通知しなければならない" en "notice of having received the disposition"]
 def «受けた旨の通知義務» (x : «指定の取消し等の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«機関» ∧ x.«処分又は命令».isSome then
     some (Deadline.within x.«処分又は命令の日» «通知の期間»)

@@ -48,6 +48,7 @@ structure «第四十一条の二の求め» where
   /-- 内閣総理大臣が、その者の利益の保護を図るため必要があると認めたか（評価を要する。）。 -/
   «内閣総理大臣が必要があると認めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "41_2/1", term "利益の保護を図る者" paraphrase "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図る" en "persons whose interests are to be protected"] «割賦販売法».«第四十一条の二の求め».«保護の対象»
 
 /-- 第四十一条の二: 利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者。 -/
 @[provision "41_2/1"]
@@ -63,7 +64,7 @@ instance (o : «第四十一条の二の保護の対象») : Decidable («第四
 
 /-- 第四十一条の二: 内閣総理大臣が、それらの者の利益の保護を図るため必要があると認めるとき（評価を
 要する概念）。 -/
-@[provision "41_2/1", term "利益の保護を図るため必要があると認めるとき（第四十一条の二）"
+@[provision "41_2/1", term "利益の保護を図るため必要があると認めるとき" context "第四十一条の二"
     en "when deemed necessary for protecting the interests (Article 41-2)" status "open"]
 def «第四十一条の二_必要があると認める» (x : «第四十一条の二の求め») : Prop :=
   x.«内閣総理大臣が必要があると認めた» = true
@@ -74,7 +75,7 @@ instance (x : «第四十一条の二の求め») : Decidable («第四十一条
 /-- 第四十一条の二: 内閣総理大臣は、利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を
 受ける者の利益の保護を図るため必要があると認めるときは、経済産業大臣に対し、資料の提供、説明その他必要な
 協力を求めることができる。 -/
-@[provision "41_2/1", term "内閣総理大臣への資料提供等" en "provision of materials, etc. to the Prime Minister"]
+@[provision "41_2/1", term "内閣総理大臣への資料提供等" paraphrase "資料の提供、説明その他必要な協力を求めることができる" en "provision of materials, etc. to the Prime Minister"]
 def «第四十一条の二_協力を求めることができる» (x : «第四十一条の二の求め») : Prop :=
   «第四十一条の二_利用者又は購入者等» x.«保護の対象» ∧ «第四十一条の二_必要があると認める» x
 

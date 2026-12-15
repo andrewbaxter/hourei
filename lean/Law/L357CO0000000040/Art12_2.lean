@@ -133,7 +133,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (g : «
   unfold «第十二条の二第七号の要件»; infer_instance
 
 /-- 第八号: 当該外国銀行支店を所属銀行とする銀行代理業者（個人に限る。「個人銀行代理業者」）。 -/
-@[provision "12_2/1/8", term "個人銀行代理業者（外国銀行支店）"
+@[provision "12_2/1/8", term "個人銀行代理業者" context "外国銀行支店"
     en "individual bank agent of a branch of a foreign bank"]
 def «第十二条の二_個人銀行代理業者» (w : «関係者») (g : «第四十七条の外国銀行の事実») (a : «主体») :
     Prop :=
@@ -258,7 +258,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (g : «
 関係のある者は、次に掲げる者とする。q は当該外国銀行支店と特殊の関係のある者（特殊関係者）である。
 各号の除外は各号のいずれかに当たる者を他の号に移すにとどまるので、除外前の各号の要件のいずれかに
 該当するかで判断する。 -/
-@[provision "12_2/1", term "政令で定める特殊の関係のある者（外国銀行支店の特殊関係者）"
+@[provision "12_2/1", term "政令で定める特殊の関係のある者" context "外国銀行支店の特殊関係者"
     en "persons in a special relationship with a branch of a foreign bank specified by Cabinet Order", defines «銀行法施行令».«第九条_外国銀行支店と政令で定める特殊の関係のある者»]
 def «第十二条の二_外国銀行支店と特殊の関係のある者» (w : «関係者») (x : «特定関係者の判断の事実»)
     (g : «第四十七条の外国銀行の事実») (q : «主体») : Prop :=

@@ -43,6 +43,10 @@ structure «事実» where
   /-- 第二項: 通知が遅滞なくされたか（判断を要する事項）。 -/
   «少額包括信用購入あつせん業者の登録をした旨を遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_10/1", term "前条第一項各号に掲げる事項を登録簿に登録した" paraphrase "前条第一項各号に掲げる事項" en "the matters listed in the items of paragraph 1 of the preceding Article have been entered in the register"] «割賦販売法».«第三十五条の二の十».«事実».«前条第一項各号に掲げる事項を少額包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_10/1", term "登録年月日を登録簿に登録した" paraphrase "登録年月日を少額包括信用購入あつせん業者登録簿に登録" en "the date of registration has been entered in the register"] «割賦販売法».«第三十五条の二の十».«事実».«登録年月日を少額包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_10/2", term "登録をした旨を通知した日" paraphrase "その旨を当該登録の申請をした者に通知" en "date of the notice of registration"] «割賦販売法».«第三十五条の二の十».«事実».«少額包括信用購入あつせん業者の登録をした旨を通知した日»
+attribute [provision "35_2_10/2", term "登録をした旨を遅滞なく通知した" paraphrase "遅滞なく、その旨を当該登録の申請をした者に通知" en "the notice of registration was given without delay"] «割賦販売法».«第三十五条の二の十».«事実».«少額包括信用購入あつせん業者の登録をした旨を遅滞なく通知した»
 
 /-- 第一項: 前条第一項の規定による登録の申請があつた（第三十五条の二の三第一項の登録を受けようとする者が、前条
 第一項各号の事項を記載した申請書を経済産業大臣に提出した。）。 -/
@@ -57,8 +61,7 @@ instance (x : «事実») : Decidable («前条第一項の規定による登録
 /-- 第一項: 経済産業大臣は、前条第一項の規定による登録の申請があつたときは、次条第一項の規定により登録を拒否
 する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を少額包括信用購入あつせん業者登録簿に登録しなけれ
 ばならない（判断の日について）。期限の定めはない。 -/
-@[provision "35_2_10/1", term "少額包括信用購入あつせん業者登録簿への登録"
-    en "entry in the register of small-amount comprehensive credit purchase intermediaries"]
+@[provision "35_2_10/1", term "少額包括信用購入あつせん業者登録簿への登録" paraphrase "少額包括信用購入あつせん業者登録簿に登録しなければならない" en "entry in the register of small-amount comprehensive credit purchase intermediaries"]
 def «第一項の義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «前条第一項の規定による登録の申請があつた» x ∧
       ¬ «第三十五条の二の十一».«登録を拒否すべき場合» «基準日» x.«審査» then
@@ -94,8 +97,7 @@ def «第三十五条の二の三第一項の登録をした日» (x : «事実�
 
 /-- 第二項: 経済産業大臣は、第三十五条の二の三第一項の登録をしたときは、遅滞なく、その旨を当該登録の申請をした
 者に通知しなければならない。 -/
-@[provision "35_2_10/2", term "登録少額包括信用購入あつせん業者の登録の通知"
-    en "notice of registration of small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_10/2", term "登録少額包括信用購入あつせん業者の登録の通知" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "notice of registration of small-amount comprehensive credit purchase intermediary"]
 def «第二項の義務» (x : «事実») : Option Deadline :=
   if «第三十五条の二の十一».«第三十五条の二の九第一項の申請書を提出した者» x.«審査» ∧
       («第三十五条の二の三第一項の登録をした日» x).isSome = true then

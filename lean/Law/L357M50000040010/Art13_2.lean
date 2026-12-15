@@ -65,6 +65,13 @@ structure «外国銀行の業務の代理又は媒介» where
   代理又は媒介を行う者が外国銀行支店である場合に限つて問う。 -/
   «本人の外国銀行外国営業所の業務である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_2/1/1", term "代理又は媒介を行う者" paraphrase "代理又は媒介を当該銀行が行う" en "person conducting the agency or intermediation"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«代理又は媒介を行う者の番号»
+attribute [provision "13_2/2", term "代理又は媒介を行う者の別" paraphrase "外国銀行支店" en "category of the person conducting the agency or intermediation"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«代理又は媒介を行う者の別»
+attribute [provision "13_2/1/1", term "業務の代理又は媒介に係る外国銀行" paraphrase "外国銀行の業務の代理又は媒介" en "foreign bank whose business is the subject of the agency or intermediation"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«本人の番号»
+attribute [provision "13_2/1/1", term "外国銀行の別" paraphrase "銀行の子会社である外国銀行" en "category of the foreign bank"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«本人の別»
+attribute [provision "13_2/1/1", term "外国銀行の業務" en "business of the foreign bank"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«代理又は媒介に係る本人の業務»
+attribute [provision "13_2/1/2", term "業務の代理又は媒介を外国において行う" en "conducts the agency or intermediation of the business in a foreign country"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«代理又は媒介を外国において行う»
+attribute [provision "13_2/2/1", term "外国銀行外国営業所の業務である" paraphrase "外国銀行の外国銀行外国営業所" en "is business of a foreign office of the foreign bank"] «銀行法施行規則».«外国銀行の業務の代理又は媒介».«本人の外国銀行外国営業所の業務である»
 
 /-- 関係者のうち番号 n の主体の一覧（番号は互いに異なるので、あれば一つ）。 -/
 @[provision "13_2/1"]

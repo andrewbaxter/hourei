@@ -55,23 +55,21 @@ structure «第三十四条の二の十四の申出に関する事実» where
   /-- 第三号: 申出（金融商品取引法第三十四条の四第一項）をした日。 -/
   «第三十四条の二の十四_申出をした日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_2_14/1/3", term "最初に外国銀行代理業務に係る特定預金等契約を締結した日" en "date of first concluding a specified deposit contract pertaining to foreign bank agency services"] «銀行法施行規則».«第三十四条の二の十四の申出に関する事実».«申出者が最初に外国銀行代理業務に係る特定預金等契約を締結した日»
+attribute [provision "34_2_14/1/1", term "申出をした日" paraphrase "金融商品取引法第三十四条の四第二項に規定する申出者" en "date of making the request"] «銀行法施行規則».«第三十四条の二の十四の申出に関する事実».«第三十四条の二の十四_申出をした日»
 
 /-! ## 見込額 -/
 
 /-- 第一号・第二号: 取引の状況その他の事情から合理的に判断して、承諾日における資産 a の額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "34_2_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる資産の額"
-    en "amount of assets reasonably expected in light of the state of transactions and other circumstances"
-    status "open"]
+@[provision "34_2_14/1/1", term "見込まれる資産の額" paraphrase "資産の合計額" en "amount of assets reasonably expected in light of the state of transactions and other circumstances" status "open"]
 def «第三十四条の二の十四の合理的に判断して見込まれる資産の額» (a : «第三十四条の二の十四の申出者の資産») :
     Nat :=
   a.«第三十四条の二の十四_承諾日における資産の見込額»
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の負債の合計額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "34_2_14/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額"
-    en "total liabilities reasonably expected in light of the state of transactions and other circumstances"
-    status "open"]
+@[provision "34_2_14/1/1", term "負債の合計額" en "total liabilities reasonably expected in light of the state of transactions and other circumstances" status "open"]
 def «第三十四条の二の十四の合理的に判断して見込まれる負債の合計額»
     (x : «第三十四条の二の十四の申出に関する事実») : Nat :=
   x.«第三十四条の二の十四_承諾日における負債の合計額の見込額»
@@ -152,8 +150,7 @@ instance (x : «第三十四条の二の十四の申出に関する事実») :
 /-- 柱書: 法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で
 定める要件（その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、
 次に掲げる要件の全てに該当することとする。 -/
-@[provision "34_2_14/1", term "特定投資家に相当する者として内閣府令で定める要件（外国銀行代理業務）"
-    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (foreign bank agency services)"]
+@[provision "34_2_14/1", term "特定投資家に相当する者として内閣府令で定める要件" context "外国銀行代理業務" paraphrase "金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件" en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (foreign bank agency services)"]
 def «第三十四条の二の十四の特定投資家に相当する者の要件» (x : «第三十四条の二の十四の申出に関する事実») :
     Prop :=
   «第三十四条の二の十四第一号の要件» x ∧ «第三十四条の二の十四第二号の要件» x ∧

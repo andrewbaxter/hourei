@@ -36,20 +36,17 @@ structure «第五十二条の六十一の十三の報告書の事実» where
   /-- 当該報告書を作成し内閣総理大臣に提出した日（提出していなければ none）。 -/
   «第五十二条の六十一の十三_報告書を内閣総理大臣に提出した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_61_13/1", term "報告書を内閣総理大臣に提出した日" paraphrase "電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない" en "date of submitting the report to the Prime Minister"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_報告書を内閣総理大臣に提出した日»
 
 /-! ## 第一項 -/
 
 /-- 報告書の提出期日（事業年度ごとに、内閣府令で定める）。 -/
-@[provision "52_61_13/1", term "電子決済等代行業に関する報告書の提出期日"
-    en "submission due date of the report on electronic payment intermediary services"
-    status "delegated"]
+@[provision "52_61_13/1", term "電子決済等代行業に関する報告書の提出期日" paraphrase "電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない" en "submission due date of the report on electronic payment intermediary services" status "delegated"]
 def «第五十二条の六十一の十三_提出期日» (x : «第五十二条の六十一の十三の報告書の事実») : Date :=
   x.«第五十二条の六十一の十三_内閣府令で定める提出期日»
 
 /-- 報告書が内閣府令で定めるところにより作成されている（記載事項・様式は内閣府令で定める）。 -/
-@[provision "52_61_13/1", term "電子決済等代行業に関する報告書の作成方法"
-    en "manner of preparing the report on electronic payment intermediary services"
-    status "delegated"]
+@[provision "52_61_13/1", term "内閣府令で定めるところ" en "manner of preparing the report on electronic payment intermediary services" status "delegated"]
 def «第五十二条の六十一の十三_内閣府令で定めるところにより作成»
     (x : «第五十二条の六十一の十三の報告書の事実») : Prop :=
   x.«第五十二条の六十一の十三_内閣府令で定めるところにより作成されている» = true

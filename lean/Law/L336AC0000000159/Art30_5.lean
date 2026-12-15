@@ -63,6 +63,9 @@ structure «充当の対象となる債務» where
   /-- 抗弁事由が生じている購入等（`«第三十条の四の事実»` の受領契約）に係る債務であるか。 -/
   «対抗に係る購入等の債務である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5/1/1", term "債務の種類" paraphrase "遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、これら以外の債務" en "kind of debt"] «割賦販売法».«充当の対象となる債務».«種類»
+attribute [provision "30_5/1", term "債務の額" paraphrase "当該包括信用購入あつせんに係る債務" en "amount of the debt"] «割賦販売法».«充当の対象となる債務».«額»
+attribute [provision "30_5/1", term "抗弁事由が生じている購入等に係る債務である" paraphrase "前条の規定を準用する" en "is a debt relating to a purchase for which a ground of defence has arisen"] «割賦販売法».«充当の対象となる債務».«対抗に係る購入等の債務である»
 
 /-- 第一項第一号: 遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、
 これら以外の債務の順で、それぞれに充当する（順位: 小さいほど先）。 -/

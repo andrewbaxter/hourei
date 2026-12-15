@@ -69,6 +69,7 @@ structure «第十六条の十六_指定を受けている状況» where
   /-- その者が受けている、第一項各号に掲げる他の法律の規定による指定（各法律は未符号化）。 -/
   «第十六条の十六_受けている他の法律の規定による指定» : List «第十六条の十六の他の法律の規定による指定»
   deriving Repr, DecidableEq
+attribute [provision "16_16/1", term "受けている他の法律の規定による指定" paraphrase "次に掲げる指定" en "designation under another Act that it has received"] «銀行法施行令».«第十六条の十六_指定を受けている状況».«第十六条の十六_受けている他の法律の規定による指定»
 
 /-! ## 第一項各号 -/
 
@@ -246,8 +247,7 @@ instance (s : «第十六条の十六_指定を受けている状況») : Decida
 
 /-- 第一項: 法第五十二条の七十七に規定する政令で定めるもの（指定紛争解決機関に類する者）は、次に掲げる指定の
 いずれかを受けた者とする。 -/
-@[provision "16_16/1", term "指定紛争解決機関に類する者として政令で定めるもの（第十六条の十六）"
-    en "person similar to a designated dispute resolution organization specified by Article 16-16 of the Order", defines «銀行法».«第五十二条の七十七の政令で定めるもの»]
+@[provision "16_16/1", term "政令で定めるもの" context "指定紛争解決機関に類する者" en "person similar to a designated dispute resolution organization specified by Cabinet Order", defines «銀行法».«第五十二条の七十七の政令で定めるもの»]
 def «第十六条の十六_政令で定めるもの» (s : «第十六条の十六_指定を受けている状況») : Prop :=
   «第十六条の十六第一号_無尽業法第三十五条の二第一項の規定による指定を受けた者» s ∨
   «第十六条の十六第二号_兼営法第十二条の二第一項の規定による指定を受けた者» s ∨

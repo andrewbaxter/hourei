@@ -36,6 +36,7 @@ structure «第十四条の十一の二十六の二の事実» where
   旨の意思の表明があつたか。 -/
   «第十四条の十一の二十六の二_情報の提供を要しない旨の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_26_2/1", term "情報の提供を要しない旨の意思の表明があつた" en "has received the customer's statement that the information is not required"] «銀行法施行規則».«第十四条の十一の二十六の二の事実».«第十四条の十一の二十六の二_情報の提供を要しない旨の意思の表明があつた»
 
 /-- 第一項括弧書: 「外貨預金等」とは、第十四条の十一の四第二号に掲げるもの（外国通貨で表示される預金等）のうち、
 同条第一号又は第三号に掲げるものに該当するものを除いたものをいう。 -/

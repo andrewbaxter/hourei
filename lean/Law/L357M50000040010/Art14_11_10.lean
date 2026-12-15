@@ -46,6 +46,9 @@ structure «第十四条の十一の十の銀行が定めた日の公表» where
   （判断を要する。）。 -/
   «第十四条の十一の十_営業所の公衆の見やすい場所への掲示その他の適切な方法による» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_10/1", term "銀行が定めた一定の日" paraphrase "銀行が一定の日を定め" en "date set by the bank"] «銀行法施行規則».«第十四条の十一の十の銀行が定めた日の公表».«第十四条の十一の十_銀行が定めた一定の日»
+attribute [provision "14_11_10/1/1", term "当該日を公表している" paraphrase "当該日" en "has published the date"] «銀行法施行規則».«第十四条の十一の十の銀行が定めた日の公表».«第十四条の十一の十_当該日を公表している»
+attribute [provision "14_11_10/1/2", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次項に規定する日を期限日" en "has published that the date provided in the following paragraph is the expiry date"] «銀行法施行規則».«第十四条の十一の十の銀行が定めた日の公表».«第十四条の十一の十_次項に規定する日を期限日とする旨を公表している»
 
 /-! ## 第一項 内閣府令で定める場合 -/
 
@@ -84,8 +87,7 @@ instance (x : «第十四条の十一の十の銀行が定めた日の公表») 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合は、
 銀行が一定の日を定め、次に掲げる事項を当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により
 公表している場合とする。 -/
-@[provision "14_11_10/1", term "期限日を一年を経過する日前の日とすることができる場合（法人）"
-    en "case where the expiry date may precede the one-year anniversary (corporation)"]
+@[provision "14_11_10/1", term "期限日を一年を経過する日前の日とすることができる場合" context "法人" paraphrase "金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合" en "case where the expiry date may precede the one-year anniversary (corporation)"]
 def «第十四条の十一の十第一項の場合» (x : «第十四条の十一の十の銀行が定めた日の公表») : Prop :=
   «銀行法».«銀行» x.«第十四条の十一の十_日を定めた者» ∧
   x.«第十四条の十一の十_銀行が定めた一定の日» ≠ [] ∧
@@ -116,7 +118,7 @@ def «第十四条の十一の十_遅い方の日» (o : Option Date) (d : Date)
 /-- 第二項: 法第十三条の四において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める日は、
 銀行が前項の規定により定めた日であつて承諾日 a（同条第二項第一号に規定する承諾日）から起算して一年以内の日の
 うち最も遅い日とする。該当する日がなければ none。 -/
-@[provision "14_11_10/2", term "内閣府令で定める期限日（法人）" en "expiry date specified by Ordinance (corporation)"]
+@[provision "14_11_10/2", term "一年以内の日のうち最も遅い日" context "法人" en "expiry date specified by Ordinance (corporation)"]
 def «第十四条の十一の十第二項の日» (x : «第十四条の十一の十の銀行が定めた日の公表») (a : Date) : Option Date :=
   (x.«第十四条の十一の十_銀行が定めた一定の日».filter
     (fun d => decide («第十四条の十一の十_承諾日から起算して一年以内の日» a d))).foldl

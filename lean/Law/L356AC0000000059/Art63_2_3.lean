@@ -55,6 +55,8 @@ structure «第六十三条の二の三_混和の事実» where
   /-- 混和により生じた財産（混和財産）を第三者が取得したか、及びその第三者が情を知つていたか。 -/
   «第六十三条の二の三_混和財産の取得» : «第六十三条の二の三_混和財産の取得の別»
   deriving Repr, DecidableEq
+attribute [provision "63_2_3/2", term "混和に係る不法財産の額又は数量" paraphrase "金融商品取引法第二百九条の二（混和した財産の没収等）" en "amount or quantity of the illicit property involved in the commingling"] «銀行法».«第六十三条の二の三_混和の事実».«第六十三条の二の三_混和に係る不法財産の額又は数量»
+attribute [provision "63_2_3/2", term "混和財産の取得" paraphrase "混和財産" en "acquisition of the commingled property"] «銀行法».«第六十三条の二の三_混和の事実».«第六十三条の二の三_混和財産の取得»
 
 /-- 第二項（金融商品取引法第二百九条の三第二項の準用）: 没収する財産の上に存在する地上権、抵当権その他の権利の取得の
 態様。 -/
@@ -87,12 +89,16 @@ structure «第六十三条の二の三の財産上の利益» where
   /-- 第二項: 財産の上に存在する地上権、抵当権その他の権利の取得の態様（権利ごと）。 -/
   «第六十三条の二の三_財産の上に存在する権利» : List «第六十三条の二の三_権利の取得の態様»
   deriving Repr, DecidableEq
+attribute [provision "63_2_3/1", term "前条の違反行為" paraphrase "前条の場合" en "violation under the preceding article"] «銀行法».«第六十三条の二の三の財産上の利益».«第六十三条の二の三_違反行為»
+attribute [provision "63_2_3/1", term "犯人又は情を知つた第三者" en "offender or third party with knowledge who received the benefit"] «銀行法».«第六十三条の二の三の財産上の利益».«第六十三条の二の三_利益を受けた者»
+attribute [provision "63_2_3/1", term "財産上の利益の価額" paraphrase "その価額" en "value of the proprietary benefit"] «銀行法».«第六十三条の二の三の財産上の利益».«第六十三条の二の三_利益の価額»
+attribute [provision "63_2_3/1", term "没収することができない部分の価額" paraphrase "その全部又は一部を没収することができないときは、その価額" en "value of the part that cannot be forfeited"] «銀行法».«第六十三条の二の三の財産上の利益».«第六十三条の二の三_没収することができない部分の価額»
+attribute [provision "63_2_3/2", term "財産の上に存在する地上権、抵当権その他の権利" paraphrase "第二百九条の三第二項（没収の要件等）" en "superficies, mortgage or other right existing on the property"] «銀行法».«第六十三条の二の三の財産上の利益».«第六十三条の二の三_財産の上に存在する権利»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 前条の場合において、犯人又は情を知つた第三者が受けた財産上の利益は、没収する（必要的没収）。 -/
-@[provision "63_2_3/1", term "準用金融商品取引法第三十九条第二項違反に係る財産上の利益の没収"
-    en "forfeiture of proprietary benefits relating to violation of Article 39(2) of the applied FIEA"]
+@[provision "63_2_3/1", term "準用金融商品取引法第三十九条第二項違反に係る財産上の利益の没収" paraphrase "犯人又は情を知つた第三者が受けた財産上の利益は、没収する" en "forfeiture of proprietary benefits relating to violation of Article 39(2) of the applied FIEA"]
 def «第六十三条の二の三第一項_没収する» (x : «第六十三条の二の三の財産上の利益») : Prop :=
   «第六十三条の二の二の違反があつた» x.«第六十三条の二の三_違反行為» ∧
     (x.«第六十三条の二の三_利益を受けた者» = .«犯人» ∨

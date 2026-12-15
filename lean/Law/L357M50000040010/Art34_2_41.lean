@@ -43,8 +43,7 @@ structure «第三十四条の二の四十一の措置の事実» where
 /-- 第一項（措置の内容）: 外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に関する
 法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置を講じている。措置を講ずる者の地位は
 問わない。 -/
-@[provision "34_2_41/1", term "外国銀行代理業務の従事者に対する研修の実施等の措置"
-    en "measures such as training of persons engaged in foreign bank agency services" status "open", defines part «銀行法».«第五十二条の二の十_第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_2_41/1", term "研修の実施等の措置" en "measures such as training of persons engaged in foreign bank agency services" status "open", defines part «銀行法».«第五十二条の二の十_第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の二の四十一_研修の実施等の措置を講じている» (x : «第三十四条の二の四十一の措置の事実») : Prop :=
   x.«第三十四条の二の四十一_従事者に対する指導及び法令等を遵守させるための研修の実施等の措置を講じている» = true
 
@@ -55,8 +54,7 @@ instance (x : «第三十四条の二の四十一の措置の事実») :
 /-- 第一項: 外国銀行代理銀行は、外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に
 関する法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置を講じなければならない。期限の定めが
 ないので、外国銀行代理業務を営む間、継続して負う義務とする。 -/
-@[provision "34_2_41/1", term "外国銀行代理銀行の研修の実施等の措置義務"
-    en "duty of a foreign bank agency bank to take measures such as training"]
+@[provision "34_2_41/1", term "研修の実施等の措置を講じなければならない" en "duty to take measures such as training"]
 def «第三十四条の二の四十一の措置義務» (x : «第三十四条の二の四十一の措置の事実») : Option Deadline :=
   if «第五十二条の二の五_外国銀行代理銀行» x.«第三十四条の二の四十一_外国銀行代理業務» then
     some .continuing

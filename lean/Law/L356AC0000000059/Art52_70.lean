@@ -55,8 +55,7 @@ instance (x : «第五十二条の七十の事実») : Decidable («第五十二
 
 /-- 第五十二条の七十: 指定紛争解決機関は、特定の加入銀行業関係業者に対し不当な差別的取扱いをしてはならない。
 指定紛争解決機関が、その加入銀行業関係業者である特定の業者に対し不当な差別的取扱いをすれば、本条に違反する。 -/
-@[provision "52_70/1", term "加入銀行業関係業者に対する差別的取扱いの禁止"
-    en "prohibition of discriminatory treatment of member banking-related business operators"]
+@[provision "52_70/1", term "加入銀行業関係業者に対する差別的取扱いの禁止" paraphrase "特定の加入銀行業関係業者に対し不当な差別的取扱いをしてはならない" en "prohibition of discriminatory treatment of member banking-related business operators"]
 def «第五十二条の七十違反» (x : «第五十二条の七十の事実») : Prop :=
   «指定紛争解決機関» x.«第五十二条の七十_機関» ∧
   «第五十二条の七十_取扱いを受けた業者が加入銀行業関係業者である» x ∧

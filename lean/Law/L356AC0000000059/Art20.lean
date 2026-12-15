@@ -74,6 +74,9 @@ structure «第二十条_電磁的方法による措置» where
   /-- 当該措置が内閣府令で定めるところによるか。 -/
   «第二十条_措置が内閣府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20/6", term "措置をとつた日" paraphrase "状態に置く措置をとる" en "date on which the measure was taken"] «銀行法».«第二十条_電磁的方法による措置».«第二十条_措置をとつた日»
+attribute [provision "20/6", term "措置を五年間継続してとる" paraphrase "五年間継続して電磁的方法" en "takes the measure continuously for five years"] «銀行法».«第二十条_電磁的方法による措置».«第二十条_措置を五年間継続してとる»
+attribute [provision "20/6", term "措置が内閣府令で定めるところによる" paraphrase "内閣府令で定めるところにより" en "takes the measure as provided by Cabinet Office Order"] «銀行法».«第二十条_電磁的方法による措置».«第二十条_措置が内閣府令で定めるところによる»
 
 /-- 第一項〜第六項: 一の書類（中間貸借対照表等、貸借対照表等、中間連結貸借対照表等又は連結貸借対照表等）の
 作成及び公告に関する事実。 -/
@@ -96,6 +99,12 @@ structure «第二十条の書類» where
   /-- 第六項: 当該書類の内容である情報について電磁的方法によりとつた措置。 -/
   «第二十条_電磁的方法による措置» : «第二十条_電磁的方法による措置»
   deriving Repr, DecidableEq
+attribute [provision "20/1", term "内閣府令で定めるところにより作成した" paraphrase "内閣府令で定めるところにより" en "has been prepared as provided by Cabinet Office Order"] «銀行法».«第二十条の書類».«第二十条_書類を内閣府令で定めるところにより作成した»
+attribute [provision "20/3", term "作成した方式" paraphrase "電磁的記録" en "form in which the documents were prepared"] «銀行法».«第二十条の書類».«第二十条_書類を作成した方式»
+attribute [provision "20/4", term "公告した日" paraphrase "公告しなければならない" en "date of public notice"] «銀行法».«第二十条の書類».«第二十条_書類を公告した日»
+attribute [provision "20/5", term "公告した内容" paraphrase "要旨を公告することで足りる" en "content of the public notice (whole or summary)"] «銀行法».«第二十条の書類».«第二十条_書類について公告した内容»
+attribute [provision "20/4", term "公告が内閣府令で定めるところによる" paraphrase "内閣府令で定めるところにより" en "has been publicly notified as provided by Cabinet Office Order"] «銀行法».«第二十条の書類».«第二十条_公告が内閣府令で定めるところによる»
+attribute [provision "20/4", term "公告の延期について内閣総理大臣の承認を受けた" paraphrase "内閣総理大臣の承認を受けて、当該公告を延期する" en "has obtained the approval of the Prime Minister for postponing the public notice"] «銀行法».«第二十条の書類».«第二十条_公告の延期について内閣総理大臣の承認を受けた»
 
 /-- 第二十条: 一の銀行の一の事業年度についての貸借対照表等の作成及び公告に関する事実。 -/
 @[provision "20/1"]
@@ -120,11 +129,12 @@ structure «第二十条の事実» where
   （連結貸借対照表等。子会社等を有する場合に限り問う。）。 -/
   «第二十条_連結貸借対照表等» : «第二十条の書類»
   deriving Repr, DecidableEq
+attribute [provision "20/1", term "事業年度の四月一日の属する年" paraphrase "事業年度ごとに" en "year to which April 1 of the business year belongs"] «銀行法».«第二十条の事実».«第二十条_事業年度の四月一日の属する年»
 
 /-- 本条の銀行。 -/
 @[provision "20/1"]
 def «第二十条の銀行» (x : «第二十条の事実») : «主体» :=
-  x.«第二十条_銀行と公告方法の事実».«第五十七条_公告方法を定款で定める者»
+  x.«第二十条_銀行と公告方法の事実».«主体»
 
 /-- 本条の関係者。 -/
 @[provision "20/2"]
@@ -135,12 +145,12 @@ def «第二十条の関係者» (x : «第二十条の事実») : «関係者»
 
 /-- 第十七条: 銀行の事業年度は、四月一日から翌年三月三十一日までとする。四月一日が y 年に属する
 事業年度の末日（y + 1 年三月三十一日）。第十七条の `«銀行の事業年度の末日»` による。 -/
-@[provision "20/4", term "事業年度の末日" en "last day of the business year"]
+@[provision "20/4", term "事業年度の末日" paraphrase "その事業年度経過後" en "last day of the business year"]
 def «第十七条の事業年度の末日» (y : Nat) : Date := «銀行の事業年度の末日» y
 
 /-- 第十九条第一項括弧書: 中間事業年度は当該事業年度の四月一日から九月三十日までの期間をいう。
 その末日（九月三十日）。 -/
-@[provision "20/4", term "中間事業年度の末日" en "last day of the interim business year"]
+@[provision "20/4", term "中間事業年度の末日" paraphrase "中間事業年度経過後" en "last day of the interim business year"]
 def «第二十条_中間事業年度の末日» (x : «第二十条の事実») : Date :=
   ⟨x.«第二十条_事業年度の四月一日の属する年», 9, 30⟩
 
@@ -297,8 +307,7 @@ instance (d : «第二十条の書類») : Decidable («第二十条第四項た
 
 /-- 第五項: その公告方法（会社法第二条第三十三号に規定する公告方法）が第五十七条第一号に掲げる方法
 （時事に関する事項を掲載する日刊新聞紙に掲載する方法）である銀行。 -/
-@[provision "20/5", term "公告方法が日刊新聞紙に掲載する方法である銀行"
-    en "bank whose method of public notice is publication in a daily newspaper"]
+@[provision "20/5", term "公告方法が日刊新聞紙に掲載する方法である銀行" paraphrase "第五十七条第一号に掲げる方法である銀行" en "bank whose method of public notice is publication in a daily newspaper"]
 def «第二十条第五項に規定する銀行» (x : «第二十条の事実») : Prop :=
   «第二十条_前各項の適用を受ける銀行» x ∧
     ∃ m ∈ x.«第二十条_銀行と公告方法の事実».«第五十七条_定款で定めた公告方法»,
@@ -353,7 +362,7 @@ def «第二十条第四項_公告の期限» (x : «第二十条の事実») (d
 
 /-- 第四項: 銀行は、内閣府令で定めるところにより、その中間事業年度経過後三月以内に中間貸借対照表等を公告
 しなければならない。 -/
-@[provision "20/4", term "中間貸借対照表等の公告" en "public notice of the interim balance sheet, etc."]
+@[provision "20/4", term "中間貸借対照表等の公告" paraphrase "中間貸借対照表等及び中間連結貸借対照表等を" en "public notice of the interim balance sheet, etc."]
 def «第二十条第四項_中間貸借対照表等の公告義務» (x : «第二十条の事実») : Option Deadline :=
   if («第二十条第一項_中間貸借対照表等の作成義務» x).isSome then
     some («第二十条第四項_公告の期限» x x.«第二十条_中間貸借対照表等» («第二十条_中間事業年度の末日» x))
@@ -368,7 +377,7 @@ def «第二十条第四項_中間連結貸借対照表等の公告義務» (x :
   else none
 
 /-- 第四項: 銀行は、その事業年度経過後三月以内に貸借対照表等を公告しなければならない。 -/
-@[provision "20/4", term "貸借対照表等の公告" en "public notice of the balance sheet, etc."]
+@[provision "20/4", term "貸借対照表等の公告" paraphrase "貸借対照表等及び連結貸借対照表等を公告しなければならない" en "public notice of the balance sheet, etc."]
 def «第二十条第四項_貸借対照表等の公告義務» (x : «第二十条の事実») : Option Deadline :=
   if («第二十条第一項_貸借対照表等の作成義務» x).isSome then
     some («第二十条第四項_公告の期限» x x.«第二十条_貸借対照表等» («第二十条_事業年度の末日» x))

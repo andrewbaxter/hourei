@@ -37,7 +37,7 @@ inductive «債権者の異議の催告の規定» where
   deriving Repr, DecidableEq
 
 /-- 第三十三条: 催告の相手方となる債権者に関する事実。 -/
-@[provision "33/1"]
+@[provision "33/1", party, aspect «債権者»]
 structure «催告の相手方たる債権者» where
   /-- その債権者（銀行に金銭を預け入れた者であるかどうかを含む。預金者等であるかどうかは
   第二条第五項の定義による。）。 -/
@@ -58,6 +58,8 @@ structure «合併の場合の債権者の異議の催告» where
   /-- 催告の相手方となる債権者。 -/
   «相手方» : «催告の相手方たる債権者»
   deriving Repr, DecidableEq
+attribute [provision "33/1", term "合併の決議をした" en "has resolved on a merger"] «銀行法».«合併の場合の債権者の異議の催告».«合併の決議をした»
+attribute [provision "33/1", term "催告の規定" paraphrase "会社法第七百八十九条第二項、第七百九十九条第二項又は第八百十条第二項（債権者の異議）の規定による催告" en "provision of the Companies Act under which the notice is given"] «銀行法».«合併の場合の債権者の異議の催告».«催告の規定»
 
 /-- 第三十三条: 政令で定める債権者（銀行法施行令第七条が定める。同条が本条を参照するので入力）。 -/
 @[provision "33/1", term "政令で定める債権者" en "creditors specified by Cabinet Order"
@@ -71,8 +73,7 @@ instance (c : «催告の相手方たる債権者») : Decidable («政令で定
 -- PLACEHOLDER 417AC0000000086:789/2 «会社法第七百八十九条第二項の規定による催告»
 /-- 第三十三条: 会社法第七百八十九条第二項（債権者の異議）の規定による催告である
 （会社法が符号化されるまでは入力）。 -/
-@[provision "33/1", term "会社法第七百八十九条第二項の規定による催告"
-    en "notice under Article 789(2) of the Companies Act"]
+@[provision "33/1", term "会社法第七百八十九条第二項の規定による催告" paraphrase "会社法第七百八十九条第二項" en "notice under Article 789(2) of the Companies Act"]
 def «会社法第七百八十九条第二項の規定による催告» (x : «合併の場合の債権者の異議の催告») : Prop :=
   x.«催告の規定» = .«会社法第七百八十九条第二項»
 
@@ -83,8 +84,7 @@ instance (x : «合併の場合の債権者の異議の催告») :
 -- PLACEHOLDER 417AC0000000086:799/2 «会社法第七百九十九条第二項の規定による催告»
 /-- 第三十三条: 会社法第七百九十九条第二項（債権者の異議）の規定による催告である
 （会社法が符号化されるまでは入力）。 -/
-@[provision "33/1", term "会社法第七百九十九条第二項の規定による催告"
-    en "notice under Article 799(2) of the Companies Act"]
+@[provision "33/1", term "会社法第七百九十九条第二項の規定による催告" paraphrase "第七百九十九条第二項" en "notice under Article 799(2) of the Companies Act"]
 def «会社法第七百九十九条第二項の規定による催告» (x : «合併の場合の債権者の異議の催告») : Prop :=
   x.«催告の規定» = .«会社法第七百九十九条第二項»
 
@@ -95,8 +95,7 @@ instance (x : «合併の場合の債権者の異議の催告») :
 -- PLACEHOLDER 417AC0000000086:810/2 «会社法第八百十条第二項の規定による催告»
 /-- 第三十三条: 会社法第八百十条第二項（債権者の異議）の規定による催告である
 （会社法が符号化されるまでは入力）。 -/
-@[provision "33/1", term "会社法第八百十条第二項の規定による催告"
-    en "notice under Article 810(2) of the Companies Act"]
+@[provision "33/1", term "会社法第八百十条第二項の規定による催告" paraphrase "第八百十条第二項" en "notice under Article 810(2) of the Companies Act"]
 def «会社法第八百十条第二項の規定による催告» (x : «合併の場合の債権者の異議の催告») : Prop :=
   x.«催告の規定» = .«会社法第八百十条第二項»
 
@@ -127,8 +126,7 @@ instance (c : «催告の相手方たる債権者») :
 /-- 第三十三条: 銀行が合併の決議をした場合においては、預金者等その他政令で定める債権者に
 対する会社法第七百八十九条第二項、第七百九十九条第二項又は第八百十条第二項（債権者の異議）の
 規定による催告は、することを要しない。 -/
-@[provision "33/1", term "合併の場合の債権者の異議の催告を要しない"
-    en "notice to creditors for objection not required in a merger"]
+@[provision "33/1", term "合併の場合の債権者の異議の催告を要しない" paraphrase "規定による催告は、することを要しない" en "notice to creditors for objection not required in a merger"]
 def «債権者の異議の催告を要しない» (x : «合併の場合の債権者の異議の催告») : Prop :=
   «銀行が合併の決議をした場合» x ∧
   («会社法第七百八十九条第二項の規定による催告» x ∨

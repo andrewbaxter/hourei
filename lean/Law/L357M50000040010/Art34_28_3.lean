@@ -64,6 +64,15 @@ structure «第三十四条の二十八の三_認可の申請» where
   /-- 準用する第三十四条の十九第二項第四号: 当該会社がその業務を的確かつ公正に遂行することができるか（判断）。 -/
   «第三十四条の二十八の三_当該会社が業務を的確かつ公正に遂行することができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_19/1/2/3", term "持株特定子会社とする方法" paraphrase "株式交換により子会社対象銀行等を子会社とする場合" en "method by which the company is made a holding-company special subsidiary"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_持株特定子会社とする方法»
+attribute [provision "34_19/1", term "認可申請書を金融庁長官に提出した" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出" en "has submitted the written application for authorization to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_認可申請書を提出した»
+attribute [provision "34_19/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the written application for authorization"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_添付した書面»
+attribute [provision "34_19/2", term "基準に適合するかどうかを審査した" paraphrase "基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency as to whether it conforms to the standards"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_基準に適合するかどうかを審査した»
+attribute [provision "34_19/2/1", term "当該申請の時において銀行持株会社及びその子会社等の収支が良好である" paraphrase "当該申請の時において申請をした銀行持株会社及びその子会社等の収支が良好であり" en "the income and expenditure of the applicant bank holding company and its subsidiaries, etc. are sound at the time of the application"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_申請の時において収支が良好である»
+attribute [provision "34_19/2/1", term "子会社とした後も良好に推移することが見込まれる" en "the income and expenditure are expected to remain sound after the company is made a subsidiary"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_認可後も収支が良好に推移することが見込まれる»
+attribute [provision "34_19/2/2", term "連結自己資本比率が適正な水準となることが見込まれる" en "the consolidated capital adequacy ratio is expected to be at an appropriate level"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_連結自己資本比率が適正な水準となることが見込まれる»
+attribute [provision "34_19/2/3", term "経営管理を的確かつ公正に遂行することができる" en "the applicant bank holding company can manage the company properly and fairly"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_経営管理を的確かつ公正に遂行することができる»
+attribute [provision "34_19/2/4", term "その業務を的確かつ公正に遂行することができる" en "the company can conduct its business properly and fairly"] «銀行法施行規則».«第三十四条の二十八の三_認可の申請».«第三十四条の二十八の三_当該会社が業務を的確かつ公正に遂行することができる»
 
 /-! ## 第一項 -/
 
@@ -130,8 +139,7 @@ def «第三十四条の二十八の三_添付すべき書面» (x : «第三十
 /-- 第一項において準用する第三十四条の十九第一項: 銀行持株会社は、法第五十二条の三十四の二第二項の認可を受けよう
 とするときは、認可申請書に同項各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
 @[provision "34_28_3/1", applies "34_19/1",
-    term "引き続き持株特定子会社とすることについての認可申請書の提出（認定を取り消された銀行持株会社）"
-    en "submission of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
+    term "引き続き持株特定子会社とすることについての認可申請書の提出" context "認定を取り消された銀行持株会社" paraphrase "法第五十二条の三十四の二第二項の認可について準用する" en "submission of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
 def «第三十四条の二十八の三_提出義務» (x : «第三十四条の二十八の三_認可の申請») : Option Deadline :=
   if «第三十四条の二十八の三_認可を受けようとする» x then some .continuing else none
 
@@ -156,8 +164,7 @@ instance (x : «第三十四条の二十八の三_認可の申請») : Decidable
 /-- 第一項において準用する第三十四条の十九第二項: 金融庁長官は、法第五十二条の三十四の二第二項の認可の申請があつた
 ときは、第三十四条の十九第二項各号の基準に適合するかどうかを審査するものとする。期限の定めはない。 -/
 @[provision "34_28_3/1", applies "34_19/2",
-    term "引き続き持株特定子会社とすることについての認可の審査（認定を取り消された銀行持株会社）"
-    en "examination of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
+    term "引き続き持株特定子会社とすることについての認可の審査" context "認定を取り消された銀行持株会社" paraphrase "法第五十二条の三十四の二第二項の認可について準用する" en "examination of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
 def «第三十四条の二十八の三_審査義務» (x : «第三十四条の二十八の三_認可の申請») : Option Deadline :=
   «第三十四条の十九の基準による審査義務» («第三十四条の二十八の三_第三十四条の十九の申請の読替え» x)
     (decide («第三十四条の二十八の三_認可を受けようとする» x))

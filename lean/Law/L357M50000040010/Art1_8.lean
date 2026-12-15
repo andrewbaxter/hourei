@@ -170,10 +170,11 @@ structure «第一条の八第三項の判断» where
   /-- 第五号: 銀行の業務の内容及び方法が預金者等の保護その他の信用秩序の維持の観点から適当であるか。 -/
   «第一条の八_業務の内容及び方法が信用秩序の維持の観点から適当である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_8/3/3", term "自己資本の充実の状況が事業開始後三事業年度を経過するまでに適当となることが見込まれる" context "申請者" en "is expected to reach adequate equity capital within three business years after commencing business"] «銀行法施行規則».«第一条の八第三項の判断».«第一条の八_申請者の自己資本の充実の状況が三事業年度を経過するまでに適当となる見込み»
+attribute [provision "1_8/3/3", term "自己資本の充実の状況が事業開始後三事業年度を経過するまでに適当となることが見込まれる" context "申請者及びその子会社等" en "together with its subsidiaries, etc., is expected to reach adequate equity capital within three business years after commencing business"] «銀行法施行規則».«第一条の八第三項の判断».«第一条の八_申請者及び子会社等の自己資本の充実の状況が三事業年度を経過するまでに適当となる見込み»
 
 /-- 第一条の八の判断に必要な、法第四条第一項の営業の免許の申請一件に関する事実。 -/
-@[provision "1_8/1", term "営業の免許の申請（施行規則第一条の八）"
-    en "application for a business licence (Article 1-8)"]
+@[provision "1_8/1", term "免許の申請" en "application for a business licence"]
 structure «第一条の八の免許の申請» where
   /-- 法第四条の申請の事実（申請者、申請者の議決権の関係者、審査の事実）。 -/
   «第一条の八_法第四条の申請» : «銀行業の免許の申請»
@@ -209,6 +210,15 @@ structure «第一条の八の免許の申請» where
   /-- 第三項: 内閣総理大臣が各号に掲げる事項に配慮したか（判断を要する事項）。 -/
   «内閣総理大臣が第一条の八第三項各号の事項に配慮した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_8/1", term "法第四条第一項の規定による営業の免許を受けようとする" en "seeks a business licence under Article 4(1) of the Act"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_法第四条第一項の営業の免許を受けようとする»
+attribute [provision "1_8/2", term "銀行業を営もうとする日" paraphrase "銀行業を営むため" en "date on which it intends to commence banking business"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_銀行業を営もうとする日»
+attribute [provision "1_8/2", term "従前の目的を変更して銀行業を営むため法第四条第一項の規定による営業の免許を受けようとする" en "seeks a business licence in order to change its former purpose and engage in banking business"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_従前の目的を変更して銀行業を営むため免許を受けようとする»
+attribute [provision "1_8/1/2/3", term "設立の方法" paraphrase "株式移転により設立された場合又は会社分割により設立された場合" en "method of incorporation"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_設立の方法»
+attribute [provision "1_8/1/3", term "子会社等" en "subsidiary, etc."] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_申請者と第十四条の二第二号の特殊の関係のある会社の番号»
+attribute [provision "1_8/1", term "免許申請書を内閣総理大臣に提出した日" paraphrase "金融庁長官を経由して内閣総理大臣に提出しなければならない" en "date on which the licence application was submitted to the Prime Minister"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_免許申請書を金融庁長官を経由して内閣総理大臣に提出した日»
+attribute [provision "1_8/1", term "免許申請書に添付した書面" paraphrase "免許申請書に次に掲げる書面を添付して" en "documents attached to the licence application"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_免許申請書に添付した書面»
+attribute [provision "1_8/3/1", term "資本金の額" en "amount of stated capital"] «銀行法施行規則».«第一条の八の免許の申請».«第一条の八_申請者の資本金の額»
+attribute [provision "1_8/3", term "次に掲げる事項に配慮した" paraphrase "次に掲げる事項に配慮するものとする" en "has been examined with consideration of the listed matters"] «銀行法施行規則».«第一条の八の免許の申請».«内閣総理大臣が第一条の八第三項各号の事項に配慮した»
 
 /-! ## 用語 -/
 
@@ -279,7 +289,7 @@ instance (x : «第一条の八の免許の申請») (c : «第十三条の子�
 
 /-- 第一項第三号: 「子会社等」とは、法第十三条第二項前段に規定する子会社等又は法第十四条の二第二号に規定する
 子会社等のいずれかに該当するものをいう。候補 c が申請者の子会社等である。 -/
-@[provision "1_8/1/3", term "子会社等（施行規則第一条の八）" en "subsidiary companies, etc. (Article 1-8)"]
+@[provision "1_8/1/3", term "子会社等" context "施行規則第一条の八" en "subsidiary companies, etc. (Article 1-8)"]
 def «第一条の八の子会社等» (x : «第一条の八の免許の申請») (c : «第十三条の子会社等の候補») : Prop :=
   c.«子会社等の候補となる主体».«番号» ≠ («第一条の八_申請者» x).«番号» ∧
   («第十三条の子会社等» («第一条の八_関係者» x) («第一条の八_申請者» x) c ∨
@@ -494,7 +504,7 @@ def «第一条の八第二項の添付書面» (x : «第一条の八の免許�
 /-- 第一項: 法第四条第一項の規定による営業の免許を受けようとする株式会社は、免許申請書に各号の書面を添付して
 金融庁長官を経由して内閣総理大臣に提出しなければならない。免許を要する行為（銀行業を営むこと）の前に行う
 （あらかじめ）。 -/
-@[provision "1_8/1", term "免許申請書の提出" en "submission of a licence application"]
+@[provision "1_8/1", term "免許申請書の提出" paraphrase "免許申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出" en "submission of a licence application"]
 def «第一条の八第一項の免許申請書の提出義務» (x : «第一条の八の免許の申請») : Option Deadline :=
   if «第一条の八第一項の免許を受けようとする» x then
     some (.inAdvanceOf x.«第一条の八_銀行業を営もうとする日»)
@@ -514,8 +524,7 @@ instance (x : «第一条の八の免許の申請») : Decidable («第一条の
 
 /-- 第二項: 銀行以外の株式会社が従前の目的を変更して銀行業を営むため免許を受けようとするときは、前項各号の
 書面（同項第二号ハを除く。）のほか、第二項各号の書面を免許申請書に添付しなければならない。 -/
-@[provision "1_8/2", term "目的変更による免許申請の添付書面"
-    en "documents attached to a licence application after a change of purpose"]
+@[provision "1_8/2", term "目的変更による免許申請の添付書面" paraphrase "次に掲げる書面を免許申請書に添付しなければならない" en "documents attached to a licence application after a change of purpose"]
 def «第一条の八第二項の添付義務» (x : «第一条の八の免許の申請») : Option Deadline :=
   if «第一条の八第二項の免許を受けようとする» x then
     some (.inAdvanceOf x.«第一条の八_銀行業を営もうとする日»)
@@ -579,8 +588,7 @@ instance (x : «第一条の八の免許の申請») : Decidable («第一条の
 /-- 第三項第三号: 申請者並びに申請者及びその子会社等（法第十四条の二第二号）の自己資本の充実の状況が事業開始
 後三事業年度を経過するまでに適当となることが見込まれること（判断を要する事項）。子会社等を有しない場合は
 申請者についてのみ判断する。 -/
-@[provision "1_8/3/3", term "自己資本の充実の状況が適当となる見込み"
-    en "expected adequacy of equity capital" status "open"]
+@[provision "1_8/3/3", term "自己資本の充実の状況が事業開始後三事業年度を経過するまでに適当となることが見込まれる" en "is expected to reach adequate equity capital within three business years after commencing business" status "open"]
 def «第一条の八第三項第三号の事項» (x : «第一条の八の免許の申請») : Prop :=
   x.«第一条の八_第三項の判断».«第一条の八_申請者の自己資本の充実の状況が三事業年度を経過するまでに適当となる見込み» =
     true ∧
@@ -593,8 +601,7 @@ instance (x : «第一条の八の免許の申請») : Decidable («第一条の
 
 /-- 第三項第四号: 人的構成、経営管理に係る体制等に照らし、申請者が銀行の業務を的確、公正かつ効率的に遂行する
 ことができ、かつ、十分な社会的な信用を有する者であること（判断を要する事項）。 -/
-@[provision "1_8/3/4", term "業務を的確公正かつ効率的に遂行でき十分な社会的な信用を有する者"
-    en "able to conduct banking business properly and with sufficient social credibility" status "open"]
+@[provision "1_8/3/4", term "銀行の業務を的確、公正かつ効率的に遂行することができ、かつ、十分な社会的な信用を有する者である" en "is able to conduct banking business properly, fairly and efficiently and has sufficient social credibility" status "open"]
 def «第一条の八第三項第四号の事項» (x : «第一条の八の免許の申請») : Prop :=
   x.«第一条の八_第三項の判断».«第一条の八_申請者が業務を的確公正かつ効率的に遂行でき十分な社会的信用を有する» =
     true
@@ -623,7 +630,7 @@ instance (x : «第一条の八の免許の申請») : Decidable («第一条の
 
 /-- 第三項: 内閣総理大臣は、前二項の規定による免許の申請に係る法第四条第二項の規定による審査をするときは、
 各号に掲げる事項に配慮するものとする。期限の定めはない。 -/
-@[provision "1_8/3", term "免許の審査における配慮" en "considerations in examining a licence application"]
+@[provision "1_8/3", term "免許の審査における配慮" paraphrase "次に掲げる事項に配慮するものとする" en "considerations in examining a licence application"]
 def «第一条の八第三項の配慮義務» (x : «第一条の八の免許の申請») : Option Deadline :=
   if «第一条の八第一項の免許を受けようとする» x ∧
       («第四条第二項の審査義務» x.«第一条の八_法第四条の申請»).isSome then

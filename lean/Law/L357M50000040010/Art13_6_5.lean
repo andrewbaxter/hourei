@@ -34,6 +34,7 @@ structure «第十三条の六の五_取り扱う顧客に関する情報» wher
   /-- 当該情報の取扱いを委託しているか。 -/
   «第十三条の六の五_情報の取扱いを委託する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_5/1", term "当該情報の取扱いを委託する" en "outsources the handling of the information"] «銀行法施行規則».«第十三条の六の五_取り扱う顧客に関する情報».«第十三条の六の五_情報の取扱いを委託する»
 
 /-- 第十三条の六の五: 銀行が取り扱う顧客に関する情報と、講じている措置の事実。 -/
 @[provision "13_6_5/1"]
@@ -84,9 +85,7 @@ instance (x : «第十三条の六の五_顧客情報の取扱いの事実») :
 
 /-- 第十三条の六の五: 当該情報の安全管理について、漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置
 （判断を要する。）。 -/
-@[provision "13_6_5/1", term "個人顧客情報の安全管理のための必要かつ適切な措置"
-    en "necessary and appropriate measures for security management of individual customer information"
-    status "open"]
+@[provision "13_6_5/1", term "必要かつ適切な措置" context "安全管理" en "necessary and appropriate measures for security management of individual customer information" status "open"]
 def «第十三条の六の五_安全管理の必要かつ適切な措置» (x : «第十三条の六の五_顧客情報の取扱いの事実») : Prop :=
   x.«個人顧客情報の安全管理について必要かつ適切な措置を講じている»
 
@@ -96,8 +95,7 @@ instance (x : «第十三条の六の五_顧客情報の取扱いの事実») :
 
 /-- 第十三条の六の五: 従業者の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "13_6_5/1", term "従業者の監督のための必要かつ適切な措置"
-    en "necessary and appropriate measures for supervision of employees" status "open"]
+@[provision "13_6_5/1", term "必要かつ適切な措置" context "従業者の監督" en "necessary and appropriate measures for supervision of employees" status "open"]
 def «第十三条の六の五_従業者の監督の必要かつ適切な措置» (x : «第十三条の六の五_顧客情報の取扱いの事実») : Prop :=
   x.«個人顧客情報に係る従業者の監督について必要かつ適切な措置を講じている»
 
@@ -107,8 +105,7 @@ instance (x : «第十三条の六の五_顧客情報の取扱いの事実») :
 
 /-- 第十三条の六の五: 委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "13_6_5/1", term "委託先の監督のための必要かつ適切な措置"
-    en "necessary and appropriate measures for supervision of outsourcees" status "open"]
+@[provision "13_6_5/1", term "必要かつ適切な措置" context "委託先の監督" en "necessary and appropriate measures for supervision of outsourcees" status "open"]
 def «第十三条の六の五_委託先の監督の必要かつ適切な措置» (x : «第十三条の六の五_顧客情報の取扱いの事実») : Prop :=
   x.«個人顧客情報の取扱いの委託先の監督について必要かつ適切な措置を講じている»
 
@@ -130,7 +127,7 @@ instance (x : «第十三条の六の五_顧客情報の取扱いの事実») :
 
 /-- 第十三条の六の五: 銀行は、その取り扱う個人である顧客に関する情報について、必要かつ適切な措置を講じなければ
 ならない（期限の定めのない継続的な義務）。 -/
-@[provision "13_6_5/1", term "個人顧客情報の安全管理措置等" en "security management measures for individual customer information"]
+@[provision "13_6_5/1", term "必要かつ適切な措置を講じなければならない" en "duty to take necessary and appropriate measures for security management of individual customer information"]
 def «第十三条の六の五_措置義務» (x : «第十三条の六の五_顧客情報の取扱いの事実») : Option Deadline :=
   if «銀行» x.«第十三条の六の五_情報を取り扱う者» ∧ «第十三条の六の五_個人である顧客に関する情報を取り扱う» x then
     some .continuing

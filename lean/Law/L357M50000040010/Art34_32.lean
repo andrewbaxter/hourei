@@ -42,6 +42,9 @@ structure «第三十四条の三十二の事実» where
   /-- 申請書に商号、名称又は氏名及び主たる営業所又は事務所の所在地を記載した相手方の番号。 -/
   «第三十四条の三十二_商号名称又は氏名及び所在地を記載した相手方の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "34_32/1/1", term "銀行代理業再委託者" en "bank agency re-entrustor"] «銀行法施行規則».«第三十四条の三十二の事実».«第三十四条の三十二_再委託を受けようとする相手方の番号»
+attribute [provision "34_32/1/2", term "銀行代理業再受託者" en "bank agency re-entrustee"] «銀行法施行規則».«第三十四条の三十二の事実».«第三十四条の三十二_再委託をしようとする相手方の番号»
+attribute [provision "34_32/1/1", term "商号、名称又は氏名及び主たる営業所又は事務所の所在地を記載した相手方" paraphrase "商号、名称又は氏名及び主たる営業所又は事務所の所在地" en "counterparty whose trade name, name and location of principal office are stated"] «銀行法施行規則».«第三十四条の三十二の事実».«第三十四条の三十二_商号名称又は氏名及び所在地を記載した相手方の番号»
 
 /-! ## 許可後の再委託の関係 -/
 
@@ -93,8 +96,7 @@ instance (x : «第三十四条の三十二の事実») : Decidable («第三十
 
 /-- 第一項: 法第五十二条の三十七第一項第六号に規定する内閣府令で定める事項は、次に掲げる事項とする。申請者
 （同条の許可を受けようとする者）の申請書に各号の事項が記載されている。 -/
-@[provision "34_32/1", term "許可申請書の内閣府令で定める記載事項（第三十四条の三十二）"
-    en "matters specified by Cabinet Office Ordinance for the application (Article 34-32)"]
+@[provision "34_32/1", term "法第五十二条の三十七第一項第六号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance for the application for bank agency permission"]
 def «第三十四条の三十二_内閣府令で定める事項を記載している» (x : «第三十四条の三十二の事実») : Prop :=
   «第五十二条の三十六第一項の許可を受けようとする者» x.«第三十四条の三十二_許可申請» ∧
   «第三十四条の三十二第一号の事項» x ∧ «第三十四条の三十二第二号の事項» x

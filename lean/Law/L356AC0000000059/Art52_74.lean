@@ -40,6 +40,7 @@ structure «第五十二条の七十四_紛争解決委員による終了» wher
   /-- 申立てをした当事者がその旨（終了した旨）の通知を受けた日。受けていなければ none。 -/
   «第五十二条の七十四_終了の通知を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_74/1", term "その旨の通知を受けた日" en "date on which notice of the termination was received"] «銀行法».«第五十二条の七十四_紛争解決委員による終了».«第五十二条の七十四_終了の通知を受けた日»
 
 /-- 第二項: 紛争解決等業務の廃止の認可又は指定の取消しの別と、その事実。 -/
 @[provision "52_74/2"]
@@ -63,6 +64,10 @@ structure «第五十二条の七十四_認可又は取消しの事実» where
   /-- 申立てをした当事者が当該認可又は取消しを知つた日。知らなければ none。 -/
   «第五十二条の七十四_認可又は取消しを知つた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_74/2", term "認可又は取消し" en "approval of abolition or revocation of designation"] «銀行法».«第五十二条の七十四_認可又は取消しの事実».«第五十二条の七十四_認可又は取消し»
+attribute [provision "52_74/2", term "その認可又は取消しの日に紛争解決手続が実施されていた" en "a dispute resolution procedure was being conducted on the date of the approval or revocation"] «銀行法».«第五十二条の七十四_認可又は取消しの事実».«第五十二条の七十四_認可又は取消しの日に紛争解決手続が実施されていた»
+attribute [provision "52_74/2", term "第五十二条の八十三第三項若しくは第五十二条の八十四第三項の規定による通知を受けた日" en "date of receiving the notice under Article 52-83(3) or Article 52-84(3)"] «銀行法».«第五十二条の七十四_認可又は取消しの事実».«第五十二条の七十四_第三項の規定による通知を受けた日»
+attribute [provision "52_74/2", term "当該認可若しくは取消しを知つた日" en "date of learning of the approval or revocation"] «銀行法».«第五十二条の七十四_認可又は取消しの事実».«第五十二条の七十四_認可又は取消しを知つた日»
 
 /-- 第五十二条の七十四の判断に必要な、一の紛争解決手続の申立てと訴えの提起に関する事実。 -/
 @[provision "52_74/1"]
@@ -80,6 +85,9 @@ structure «第五十二条の七十四の事実» where
   /-- その訴えが当該紛争解決手続の目的となつた請求についてのものであるか。 -/
   «第五十二条の七十四_訴えが紛争解決手続の目的となつた請求についてのものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_74/1", term "紛争解決手続における請求の時" en "date of the claim in the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_紛争解決手続における請求の日»
+attribute [provision "52_74/1", term "訴えを提起した日" paraphrase "訴えを提起した" en "date of filing the action"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えを提起した日»
+attribute [provision "52_74/1", term "当該紛争解決手続の目的となつた請求についてのものである" paraphrase "当該紛争解決手続の目的となつた請求について訴えを提起した" en "concerns the claim that was the subject of the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えが紛争解決手続の目的となつた請求についてのものである»
 
 /-! ## 共通 -/
 
@@ -124,15 +132,15 @@ instance (e : «第五十二条の七十四_紛争解決委員による終了»)
     Decidable («第五十二条の七十四_和解が成立する見込みがない» e) := by
   unfold «第五十二条の七十四_和解が成立する見込みがない»; infer_instance
 
-/-- 第一項: 和解が成立する見込みがないことを理由に紛争解決委員が当該紛争解決手続を終了した。 -/
+/-- 第一項: 和解が成立する見込みがないことを理由に紛争解決委員が当該紛争解決手続（申立て a）を終了した。 -/
 @[provision "52_74/1"]
-def «第五十二条の七十四第一項_紛争解決委員が終了した» (x : «第五十二条の七十四の事実»)
+def «第五十二条の七十四第一項_紛争解決委員が終了した» (a : «紛争解決手続の申立て»)
     (e : «第五十二条の七十四_紛争解決委員による終了») : Prop :=
-  «紛争解決委員» x.«第五十二条の七十四_紛争解決手続の申立て» e.«第五十二条の七十四_終了した紛争解決委員» ∧
+  «紛争解決委員» a e.«第五十二条の七十四_終了した紛争解決委員» ∧
   «第五十二条の七十四_和解が成立する見込みがない» e
 
-instance (x : «第五十二条の七十四の事実») (e : «第五十二条の七十四_紛争解決委員による終了») :
-    Decidable («第五十二条の七十四第一項_紛争解決委員が終了した» x e) := by
+instance (a : «紛争解決手続の申立て») (e : «第五十二条の七十四_紛争解決委員による終了») :
+    Decidable («第五十二条の七十四第一項_紛争解決委員が終了した» a e) := by
   unfold «第五十二条の七十四第一項_紛争解決委員が終了した»; infer_instance
 
 /-- 第一項: 紛争解決委員が和解が成立する見込みがないことを理由に紛争解決手続を終了した場合において、当該紛争解決
@@ -142,7 +150,7 @@ instance (x : «第五十二条の七十四の事実») (e : «第五十二条�
 def «第五十二条の七十四第一項に該当する» (x : «第五十二条の七十四の事実») : Prop :=
   «第五十二条の七十四_申立てをした当該銀行業務等関連紛争の当事者» x ∧
   ∃ e ∈ x.«第五十二条の七十四_手続の終了».toList,
-    «第五十二条の七十四第一項_紛争解決委員が終了した» x e ∧
+    «第五十二条の七十四第一項_紛争解決委員が終了した» x.«第五十二条の七十四_紛争解決手続の申立て» e ∧
     ∃ d ∈ e.«第五十二条の七十四_終了の通知を受けた日».toList,
       «第五十二条の七十四_一月以内に訴えを提起した» x d
 
@@ -227,8 +235,7 @@ instance (x : «第五十二条の七十四の事実») : Decidable («第五十
 
 /-- 第一項: 時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつたものとみなす。第一項に
 該当しなければ none。 -/
-@[provision "52_74/1", term "紛争解決手続における請求による時効の完成猶予"
-    en "suspension of completion of prescription by a claim in the dispute resolution procedure"]
+@[provision "52_74/1", term "紛争解決手続における請求による時効の完成猶予" paraphrase "時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつたものとみなす" en "suspension of completion of prescription by a claim in the dispute resolution procedure"]
 def «第五十二条の七十四第一項_訴えの提起があつたものとみなされる時» (x : «第五十二条の七十四の事実») :
     Option Date :=
   if «第五十二条の七十四第一項に該当する» x

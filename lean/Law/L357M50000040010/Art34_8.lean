@@ -45,6 +45,8 @@ structure «特定主要株主に係る認可の申請» where
   /-- 第一項第三号: その保有する当該銀行の議決権の数を記載した書面を添付したか。 -/
   «第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_8/1", term "同項ただし書の規定による認可を受けようとする" en "seeks authorization under the proviso to Article 52-9(2) of the Act"] «銀行法施行規則».«特定主要株主に係る認可の申請».«第三十四条の八_法第五十二条の九第二項ただし書の認可を受けようとする»
+attribute [provision "34_8/1/3", term "その保有する当該銀行の議決権の数を記載した書面を添付した" paraphrase "その保有する当該銀行の議決権の数を記載した書面" en "has attached a document stating the number of voting rights of the bank it holds"] «銀行法施行規則».«特定主要株主に係る認可の申請».«第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した»
 
 /-! ## 第一項 -/
 
@@ -101,8 +103,7 @@ instance (x : «特定主要株主に係る認可の申請») :
 
 /-- 第一項: 特定主要株主は、法第五十二条の九第二項ただし書の規定による認可を受けようとするときは、
 認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_8/1", term "特定主要株主の認可申請書の提出義務"
-    en "duty to file the application for authorization (specified major shareholder)"]
+@[provision "34_8/1", term "特定主要株主の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of the application for authorization by a specified major shareholder"]
 def «第三十四条の八第一項の提出義務» (x : «特定主要株主に係る認可の申請») : Option Deadline :=
   if «第三十四条の八第一項の申請者» x then some .continuing else none
 
@@ -144,8 +145,7 @@ instance (x : «特定主要株主に係る認可の申請») :
 /-- 第二項（第三十四条の六第四項の準用）: 金融庁長官は、前項の規定による認可の申請に係る法第五十二条の十の
 規定による審査をするときは、第三十四条の六第四項各号に掲げる事項に配慮するものとする。申請が提出された
 ときに生じ、期限の定めはない。 -/
-@[provision "34_8/2", applies "34_6/4", term "第三十四条の八第二項の金融庁長官の配慮義務"
-    en "duty of the Commissioner to take into account (Art. 34-8(2))"]
+@[provision "34_8/2", applies "34_6/4", term "認可の申請の審査における配慮" context "第三十四条の八第二項" paraphrase "第三十四条の六第四項の規定" en "duty of the Commissioner to take matters into account in the examination"]
 def «第三十四条の八第二項の配慮義務» (x : «特定主要株主に係る認可の申請») : Option Deadline :=
   if «第三十四条の八第一項の規定による認可の申請があつた» x then some .continuing else none
 

@@ -48,6 +48,10 @@ structure «第三十四条の六十三の四十八の広告の事実» where
   /-- 第三号: 認定電子決済等取扱事業者協会に加入している旨及び当該協会の名称を表示したか。 -/
   «第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_48/1/1", term "委託銀行が預入期間を延長する権利を有する" en "is one for which the entrusting bank has the right to extend the deposit period"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_銀行が預入期間を延長する権利を有する特定預金等である»
+attribute [provision "34_63_48/1/1", term "金利が市場金利を下回ることにより顧客に不利となるおそれがある旨を表示した" paraphrase "金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that the customer may be disadvantaged if the interest rate falls below market rates when the right is exercised"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
+attribute [provision "34_63_48/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed facts disadvantageous to the customer"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_顧客の不利益となる事実を表示した»
+attribute [provision "34_63_48/1/3", term "認定電子決済等取扱事業者協会に加入している旨及びその名称を表示した" paraphrase "その旨及び当該認定電子決済等取扱事業者協会の名称" en "has displayed that the provider is a member of an authorised association and the name of that association"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した»
 
 /-! ## 第一号 -/
 
@@ -81,7 +85,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十八の�
 /-! ## 第二号 -/
 
 /-- 第二号: 当該特定預金等契約に関する重要な事項について顧客の不利益となる事実がある（判断に委ねられる語）。 -/
-@[provision "34_63_48/1/2", term "特定預金等契約に関する重要な事項について顧客の不利益となる事実（電子決済等取扱業者の広告）"
+@[provision "34_63_48/1/2", term "特定預金等契約に関する重要な事項について顧客の不利益となる事実" context "電子決済等取扱業者の広告"
     en "facts disadvantageous to customers on important matters of the specified deposit contract" status "open"]
 def «第三十四条の六十三の四十八_重要な事項について顧客の不利益となる事実» (x : «第三十四条の六十三の四十八の広告の事実») :
     Prop :=
@@ -135,8 +139,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十八の�
 /-- 柱書: 令第十六条の八の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号から
 第三号までの事項（各号の場合に当たるもの）をすべて表示した。 -/
 @[provision "34_63_48/1",
-  term "令第十六条の八の五第一項第三号の内閣府令で定める事項（電子決済等取扱業者の広告）"
-    en "matters specified by Cabinet Office Ordinance under Article 16-8-5(1)(iii) of the Order", defines «銀行法施行令».«第十六条の八の五第一項第三号の事項を表示した»]
+  term "内閣府令で定める事項" context "第三十四条の六十三の四十八" en "matters specified by Cabinet Office Ordinance under Article 16-8-5(1)(iii) of the Order", defines «銀行法施行令».«第十六条の八の五第一項第三号の事項を表示した»]
 def «第三十四条の六十三の四十八の事項を表示した» (w : «関係者»)
     (x : «第三十四条の六十三の四十八の広告の事実») : Prop :=
   «第三十四条の六十三の四十八第一号の事項を表示した» w x ∧

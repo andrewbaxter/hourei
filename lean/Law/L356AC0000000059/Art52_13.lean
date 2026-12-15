@@ -42,6 +42,7 @@ structure «第五十二条の十三_認可に付された条件» where
   /-- 命令の時に、銀行主要株主が当該条件に適合しているか。 -/
   «第五十二条の十三_条件に適合している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_13/1", term "条件に適合している" paraphrase "第五十四条第一項の規定に基づく条件" en "meets the conditions"] «銀行法».«第五十二条の十三_認可に付された条件».«第五十二条の十三_条件に適合している»
 
 /-- 第五十二条の十三: 一の銀行主要株主に対する一の命令に関する事実。 -/
 @[provision "52_13/1"]
@@ -66,6 +67,7 @@ structure «第五十二条の十三の命令の事実» where
   /-- 命ずる措置が、当該基準に適合させるために必要な措置であるか（判断を要する事項）。 -/
   «第五十二条の十三_命ずる措置が基準に適合させるために必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_13/1", term "措置を講ずべき期限" en "deadline indicated for taking the measures"] «銀行法».«第五十二条の十三の命令の事実».«第五十二条の十三_示した措置を講ずべき期限»
 
 /-! ## 第一項 -/
 
@@ -115,8 +117,7 @@ instance (x : «第五十二条の十三の命令の事実») :
 /-- 第一項: 銀行主要株主が第五十二条の十各号に掲げる基準（当該銀行主要株主に係る第五十二条の九第一項又は第二項
 ただし書の認可に第五十四条第一項の規定に基づく条件が付されている場合にあつては、当該条件を含む。）に適合しなく
 なつた（認可の時に適合していたことを前提に、命令の時に適合していない）。 -/
-@[provision "52_13/1", term "第五十二条の十各号に掲げる基準に適合しなくなつた"
-    en "ceased to meet the standards of the items of Article 52-10"]
+@[provision "52_13/1", term "第五十二条の十各号に掲げる基準に適合しなくなつた" paraphrase "に適合しなくなつたとき" en "ceased to meet the standards of the items of Article 52-10"]
 def «第五十二条の十三_基準に適合しなくなつた» (x : «第五十二条の十三の命令の事実») : Prop :=
   «第五十二条の十三の銀行主要株主» x ∧
     ¬ («第五十二条の十三_第五十二条の十各号の基準に適合する» x ∧
@@ -138,8 +139,7 @@ instance (x : «第五十二条の十三の命令の事実») :
 /-- 第一項: 内閣総理大臣は、銀行主要株主が第五十二条の十各号に掲げる基準（条件を含む。）に適合しなくなつたときは、
 当該銀行主要株主に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をする
 ことができる。 -/
-@[provision "52_13/1", term "銀行主要株主に対する措置命令"
-    en "order to a bank major shareholder to take measures to meet the standards"]
+@[provision "52_13/1", term "当該基準に適合させるために必要な措置をとるべき旨の命令" en "order to a bank major shareholder to take measures to meet the standards"]
 def «第五十二条の十三の命令をすることができる» (x : «第五十二条の十三の命令の事実») : Prop :=
   «第五十二条の十三_基準に適合しなくなつた» x ∧
     x.«第五十二条の十三_示した措置を講ずべき期限».isSome ∧

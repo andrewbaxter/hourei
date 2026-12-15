@@ -52,7 +52,7 @@ instance (x : «事実») : Decidable («第一項の要件» x) := by
 /-- 第一項: 経済産業大臣は、許可割賦販売業者が第十五条第一項第三号の規定に該当することとなつたときは、
 当該許可割賦販売業者に対し、前払式割賦販売の契約を締結してはならない旨を命じなければならない。ただし、
 その命令をすることによつて購入者の保護に欠けることとなる場合は、この限りでない。 -/
-@[provision "20/1", term "契約の締結の禁止の命令" en "order prohibiting conclusion of contracts"]
+@[provision "20/1", term "契約の締結の禁止の命令" paraphrase "前払式割賦販売の契約を締結してはならない旨を命じなければならない" en "order prohibiting conclusion of contracts"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «第一項の要件» x ∧ ¬ «第一項ただし書» x then some .continuing else none
 
@@ -85,8 +85,7 @@ instance («日» : Date) (x : «事実») (o : «第二十三条».«第二十�
 
 /-- 第二項: 経済産業大臣は、前項の規定による命令をした場合において、その許可割賦販売業者が六月以内にその
 命令の要件に該当しなくなつたときは、その命令を取り消さなければならない。 -/
-@[provision "20/2", term "契約の締結の禁止の命令の取消し"
-    en "withdrawal of the order prohibiting conclusion of contracts"]
+@[provision "20/2", term "契約の締結の禁止の命令の取消し" paraphrase "その命令を取り消さなければならない" en "withdrawal of the order prohibiting conclusion of contracts"]
 def «第二項の義務» («日» : Date) (x : «事実») : Option Deadline :=
   if ∃ o ∈ x.«命令», «第二項の要件» «日» x o then some .continuing else none
 

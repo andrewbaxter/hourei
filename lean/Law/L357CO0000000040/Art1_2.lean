@@ -32,7 +32,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第一条の二 -/
 
 /-- 第一号〜第六号: 特殊関係者の判定に関係する者一人に関する事実。 -/
-@[provision "1_2/1"]
+@[provision "1_2/1", party, aspect «主体»]
 structure «特殊関係者の判定に関係する者» where
   /-- その者（個人又は法人、営業として行う行為。番号で互いを参照する。）。 -/
   «主体» : «主体»
@@ -48,6 +48,9 @@ structure «特殊関係者の判定に関係する者» where
   （委任事項）。 -/
   «前各号に準ずるものとして内閣府令で定める者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_2/1/1", term "外国の法令に準拠して外国において銀行業を営む" en "engages in banking business in a foreign country under foreign laws and regulations"] «銀行法施行令».«特殊関係者の判定に関係する者».«外国の法令に準拠して外国において営業を営む»
+attribute [provision "1_2/1/1", term "法第四条第五項に規定する銀行等に該当する" paraphrase "法第四条第五項に規定する銀行等" en "falls under a bank, etc. as provided in Article 4, paragraph 5 of the Act"] «銀行法施行令».«特殊関係者の判定に関係する者».«法第四条第五項に規定する銀行等に該当する»
+attribute [provision "1_2/1/6", term "主たる営業所の所在地の国" paraphrase "主たる営業所の所在地を同一の国とする" en "country where the principal business office is located"] «銀行法施行令».«特殊関係者の判定に関係する者».«主たる営業所の所在地の国»
 
 /-- 第一号: ある者が他の者の株式又は持分その他の出資を保有していること。 -/
 @[provision "1_2/1/1"]
@@ -61,6 +64,10 @@ structure «株式等の保有» where
   /-- 保有している株式の数又は出資の額。 -/
   «保有している株式の数又は出資の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "1_2/1/1", term "株式等を保有している者" paraphrase "保有している者" en "person holding the shares, etc."] «銀行法施行令».«株式等の保有».«株式等を保有している者»
+attribute [provision "1_2/1/1", term "株式等の発行者" paraphrase "発行済株式の総数又は出資の総額" en "issuer of the shares, etc."] «銀行法施行令».«株式等の保有».«株式等の発行者»
+attribute [provision "1_2/1/1", term "保有している出資の種類" paraphrase "株式又は持分" en "type of equity held"] «銀行法施行令».«株式等の保有».«保有している出資の種類»
+attribute [provision "1_2/1/1", term "保有している株式の数又は出資の額" paraphrase "数又は額の株式又は持分" en "number of shares or amount of equity held"] «銀行法施行令».«株式等の保有».«保有している株式の数又は出資の額»
 
 /-- 第一条の二の判断に関係する者と、その間の株式等の保有。 -/
 @[provision "1_2/1"]
@@ -229,8 +236,7 @@ instance (w : «特殊関係者の判定の関係者») (a : «主体») (y : «
 /-- 第一項: 法第四条第三項本文に規定する政令で定める特殊の関係のある者（外国銀行 `f` と特殊の関係の
 ある者）は、次に掲げる者（第三号から第五号までに掲げる者については、銀行業の免許を申請した者 `a` の
 株式の全部又は一部を保有している者に限る。）とする。 -/
-@[provision "1_2/1", term "外国銀行と政令で定める特殊の関係のある者"
-    en "person in a special relationship with a foreign bank specified by Cabinet Order"]
+@[provision "1_2/1", term "政令で定める特殊の関係のある者" context "法第四条第三項本文" en "person in a special relationship with a foreign bank specified by Cabinet Order"]
 def «外国銀行と特殊の関係のある者» (w : «特殊関係者の判定の関係者») (a : «主体»)
     (f y : «特殊関係者の判定に関係する者») : Prop :=
   «外国銀行» f ∧

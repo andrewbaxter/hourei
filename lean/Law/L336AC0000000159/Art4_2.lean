@@ -45,6 +45,9 @@ structure «電磁的方法による提供» where
   /-- 提供した日。 -/
   «電磁的方法により提供した日» : Date
   deriving Repr, DecidableEq
+attribute [provision "4_2/1", term "承諾を得た" paraphrase "当該利用者又は購入者若しくは役務の提供を受ける者の承諾を得て" en "has obtained the consent of the user, purchaser or service recipient"] «割賦販売法».«電磁的方法による提供».«承諾を得た»
+attribute [provision "4_2/1", term "当該書面に記載すべき事項を提供した" paraphrase "当該書面に記載すべき事項" en "has provided the matters to be stated in the document"] «割賦販売法».«電磁的方法による提供».«書面に記載すべき事項を提供した»
+attribute [provision "4_2/1", term "電磁的方法により提供した日" paraphrase "により提供することができる" en "date of provision by electronic or magnetic means"] «割賦販売法».«電磁的方法による提供».«電磁的方法により提供した日»
 
 /-- 電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて経済産業省令・
 内閣府令で定めるもの（以下「電磁的方法」という。）。 -/
@@ -56,8 +59,7 @@ instance (p : «電磁的方法による提供») : Decidable («電磁的方法
   unfold «電磁的方法»; infer_instance
 
 /-- 政令で定めるところにより（提供する）。 -/
-@[provision "4_2/1", term "第四条の二の政令で定めるところ"
-  en "manner specified by Cabinet Order (Article 4-2)" status "delegated"]
+@[provision "4_2/1", term "政令で定めるところ" context "第四条の二" en "manner specified by Cabinet Order (Article 4-2)" status "delegated"]
 def «第四条の二の政令で定めるところによる» (p : «電磁的方法による提供») : Prop :=
   p.«政令で定めるところにより提供した» = true
 

@@ -45,6 +45,9 @@ structure «第三十四条の二の四十五の帳簿書類» where
   /-- 帳簿書類を廃棄した日（保存をやめた日）。保存を続けているときは `none`。 -/
   «第三十四条の二の四十五_帳簿書類を廃棄した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_2_45/1", term "帳簿書類を作成した" paraphrase "所属外国銀行ごとに作成し" en "has prepared the books and documents"] «銀行法施行規則».«第三十四条の二の四十五の帳簿書類».«第三十四条の二の四十五_帳簿書類を作成した»
+attribute [provision "34_2_45/1/1", term "作成の日" en "date of preparation"] «銀行法施行規則».«第三十四条の二の四十五の帳簿書類».«第三十四条の二の四十五_帳簿書類の作成の日»
+attribute [provision "34_2_45/1", term "帳簿書類の保存をやめた日" paraphrase "当該各号に定める期間保存しなければならない" en "date on which retention of the books and documents ended"] «銀行法施行規則».«第三十四条の二の四十五の帳簿書類».«第三十四条の二の四十五_帳簿書類を廃棄した日»
 
 /-- 第一項第三号: 外国銀行代理業務に係る顧客に対して行つた一の所属外国銀行の業務の媒介と、その内容を記録した
 書面。 -/
@@ -55,6 +58,7 @@ structure «第三十四条の二の四十五の媒介» where
   /-- 当該媒介の内容を記録した書面。 -/
   «第三十四条の二の四十五_媒介の内容を記録した書面» : «第三十四条の二の四十五の帳簿書類»
   deriving Repr, DecidableEq
+attribute [provision "34_2_45/1/3", term "当該媒介を行つた日" en "date on which the intermediation was carried out"] «銀行法施行規則».«第三十四条の二の四十五の媒介».«第三十四条の二の四十五_媒介を行つた日»
 
 /-- 第三十四条の二の四十五の判断に必要な事実: 一の外国銀行代理銀行と一の所属外国銀行との外国銀行代理業務と、
 その所属外国銀行について作成した帳簿書類（所属外国銀行ごとに作成する。）。 -/
@@ -71,6 +75,7 @@ structure «第三十四条の二の四十五の事実» where
   /-- 第三号: 外国銀行代理業務に係る顧客に対して行つた当該所属外国銀行の業務の媒介（行つた媒介ごと）。 -/
   «第三十四条の二の四十五_顧客に対して行つた媒介» : List «第三十四条の二の四十五の媒介»
   deriving Repr, DecidableEq
+attribute [provision "34_2_45/1", term "所属外国銀行の業務の代理を行う" paraphrase "所属外国銀行の業務の代理を行わない" en "acts as agent for the business of the affiliated foreign bank"] «銀行法施行規則».«第三十四条の二の四十五の事実».«第三十四条の二の四十五_所属外国銀行の業務の代理を行う»
 
 /-! ## 第一項 柱書 -/
 
@@ -109,8 +114,7 @@ instance (x : «第三十四条の二の四十五の事実») :
 /-- 第一項: 外国銀行代理銀行は、法第五十二条の二の十において準用する法第五十二条の四十九の規定により、外国銀行
 代理業務の処理及び計算を明らかにするため、次の各号に掲げる帳簿書類を所属外国銀行ごとに作成し、当該各号に定める
 期間保存しなければならない。期限の定めがないので、外国銀行代理銀行である間、継続して負う義務とする。 -/
-@[provision "34_2_45/1", term "外国銀行代理業務に関する帳簿書類の作成及び保存（施行規則）"
-    en "preparation and retention of books and documents of foreign bank agency services (Ordinance)"]
+@[provision "34_2_45/1", term "外国銀行代理業務に関する帳簿書類の作成及び保存" paraphrase "所属外国銀行ごとに作成し、当該各号に定める期間保存しなければならない" en "preparation and retention of books and documents on foreign bank agency services"]
 def «第三十四条の二の四十五第一項の作成保存義務» (x : «第三十四条の二の四十五の事実») : Option Deadline :=
   if «第三十四条の二の四十五_帳簿書類を作成する外国銀行代理銀行» x then some .continuing else none
 
@@ -121,7 +125,7 @@ def «第三十四条の二の四十五第一項の作成保存義務» (x : «�
 def «第三十四条の二の四十五第一項第一号の保存期間» : Period := .years 5
 
 /-- 第一項第一号: 所属外国銀行の業務の代理を行う場合は、総勘定元帳を作成し、作成の日から五年間保存した。 -/
-@[provision "34_2_45/1/1", term "総勘定元帳（外国銀行代理業務）" en "general ledger (foreign bank agency services)"]
+@[provision "34_2_45/1/1", term "総勘定元帳" context "外国銀行代理業務" en "general ledger (foreign bank agency services)"]
 def «第三十四条の二の四十五第一項第一号_総勘定元帳を作成し保存した» (x : «第三十四条の二の四十五の事実») :
     Prop :=
   «第三十四条の二の四十五_所属外国銀行の業務の代理を行う場合» x →
@@ -198,8 +202,7 @@ instance (x : «第三十四条の二の四十五の事実») :
 /-- 法第五十二条の二の十において準用する法第五十二条の四十九の内閣府令で定めるところにより帳簿書類を作成し保存
 している: 外国銀行代理銀行が、所属外国銀行について第一項各号の帳簿書類を作成し、各号に定める期間保存している。 -/
 @[provision "34_2_45/1",
-    term "法第五十二条の二の十において準用する法第五十二条の四十九の内閣府令で定めるところによる帳簿書類の作成及び保存"
-    en "preparation and retention of books as specified under Article 52-49 of the Act as applied by Article 52-2-10", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより帳簿書類を作成し保存»]
+    term "帳簿書類を所属外国銀行ごとに作成し、当該各号に定める期間保存している" paraphrase "所属外国銀行ごとに作成し、当該各号に定める期間保存しなければならない" en "has prepared the books and documents for each affiliated foreign bank and retains them for the periods specified in the items", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより帳簿書類を作成し保存»]
 def «第三十四条の二の四十五_内閣府令で定めるところにより作成し保存している» (x : «第三十四条の二の四十五の事実») :
     Prop :=
   «第三十四条の二の四十五_帳簿書類を作成する外国銀行代理銀行» x ∧

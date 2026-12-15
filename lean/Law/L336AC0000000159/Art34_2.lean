@@ -94,6 +94,8 @@ structure «処分の事実» where
   /-- 処分をする日。 -/
   «処分をする日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_2/2", term "処分の内容" paraphrase "その登録を取り消し、又は一年以内の期間を定めて、包括信用購入あつせんに係る業務の全部若しくは一部の停止を命ずる" en "content of the disposition"] «割賦販売法».«第三十四条の二».«処分の事実».«内容»
+attribute [provision "34_2/3", term "処分をする日" paraphrase "前項の規定による処分をしようとする" en "date of the disposition"] «割賦販売法».«第三十四条の二».«処分の事実».«処分をする日»
 
 /-- 第二項第一号: 第三十条の五の三第一項の規定による一の命令（同条の事実）と、それに違反したか。 -/
 @[provision "34_2/2/1"]
@@ -103,6 +105,7 @@ structure «第三十条の五の三第一項の命令の記録» where
   /-- 当該第三十条の五の三第一項の命令に違反したか。 -/
   «第三十条の五の三第一項の命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2/2/1", term "第三十条の五の三第一項の命令に違反した" paraphrase "第三十条の五の三第一項" en "has violated the order under Article 30-5-3, paragraph 1"] «割賦販売法».«第三十四条の二».«第三十条の五の三第一項の命令の記録».«第三十条の五の三第一項の命令に違反した»
 
 /-- 第二項第一号: 前条（第三十四条）の規定による一の命令（同条の事実）と、それに違反したか。 -/
 @[provision "34_2/2/1"]
@@ -112,6 +115,7 @@ structure «前条の命令の記録» where
   /-- 当該第三十四条の命令に違反したか。 -/
   «第三十四条の命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2/2/1", term "第三十四条の命令に違反した" paraphrase "前条の規定による命令に違反した" en "has violated the order under Article 34"] «割賦販売法».«第三十四条の二».«前条の命令の記録».«第三十四条の命令に違反した»
 
 /-- 第二項第三号: 第三十二条第一項各号に掲げる事項の一の変更と、第三十三条の三第一項の届出。 -/
 @[provision "34_2/2/3"]
@@ -121,6 +125,8 @@ structure «変更とその届出» where
   /-- 第三十三条の三第一項の届出。 -/
   «届出» : «第三十三条の三の届出»
   deriving Repr, DecidableEq
+attribute [provision "34_2/2/3", term "変更があつた第三十二条第一項各号に掲げる事項" paraphrase "第三十三条の三第一項の規定による届出" en "matters listed in the items of Article 32, paragraph 1 that have changed"] «割賦販売法».«第三十四条の二».«変更とその届出».«変更があつた事項»
+attribute [provision "34_2/2/3", term "第三十三条の三第一項の規定による届出" en "notification under Article 33-3, paragraph 1"] «割賦販売法».«第三十四条の二».«変更とその届出».«届出»
 
 /-- 第三十四条の二の判断に必要な、登録包括信用購入あつせん業者とこれに対する処分に関する事実。 -/
 @[provision "34_2"]
@@ -157,6 +163,12 @@ structure «事実» where
   /-- 第五項: 通知が遅滞なく行われたか（判断を要する。）。 -/
   «通知が遅滞なく行われた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2/1/2", term "不正の手段により第三十一条の登録を受けた" en "has obtained the registration under Article 31 by wrongful means"] «割賦販売法».«第三十四条の二».«事実».«不正の手段により登録を受けた»
+attribute [provision "34_2/2/3", term "虚偽の届出をした" en "has made a false notification"] «割賦販売法».«第三十四条の二».«事実».«虚偽の届出をした»
+attribute [provision "34_2/3", term "内閣総理大臣に協議した日" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "date of consulting the Prime Minister"] «割賦販売法».«第三十四条の二».«事実».«内閣総理大臣に協議した日»
+attribute [provision "34_2/5", term "登録を取り消した旨を通知した日" paraphrase "その旨を当該登録包括信用購入あつせん業者であつた者に通知しなければならない" en "date of notifying the revocation of registration"] «割賦販売法».«第三十四条の二».«事実».«取消しの旨を通知した日»
+attribute [provision "34_2/5", term "その理由を示した" paraphrase "その理由を示して" en "has stated the reasons in the notice"] «割賦販売法».«第三十四条の二».«事実».«通知に理由を示した»
+attribute [provision "34_2/5", term "遅滞なく通知した" paraphrase "遅滞なく、その理由を示して" en "has given the notice without delay"] «割賦販売法».«第三十四条の二».«事実».«通知が遅滞なく行われた»
 
 /-- 処分の対象である者が登録包括信用購入あつせん業者である。 -/
 @[provision "34_2/1"]
@@ -210,8 +222,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第一項の事�
 
 /-- 第一項: 経済産業大臣は、登録包括信用購入あつせん業者が次の各号のいずれかに該当するときは、その登録を
 取り消さなければならない（期限の定めはない。）。 -/
-@[provision "34_2/1", term "登録包括信用購入あつせん業者の登録の取消し"
-    en "revocation of registration of a registered comprehensive credit purchase intermediary"]
+@[provision "34_2/1", term "登録包括信用購入あつせん業者の登録の取消し" paraphrase "その登録を取り消さなければならない" en "revocation of registration of a registered comprehensive credit purchase intermediary"]
 def «第一項の取消し義務» («基準日» : Date) (x : «事実») : Option Deadline :=
   if «第一項の事由» «基準日» x then some .continuing else none
 
@@ -300,7 +311,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第二項の事�
   unfold «第二項の事由»; infer_instance
 
 /-- 第二項: 業務の停止の期間の上限（一年）。 -/
-@[provision "34_2/2", term "一年以内の期間（包括信用購入あつせんに係る業務の停止）"
+@[provision "34_2/2", term "一年以内の期間" context "包括信用購入あつせんに係る業務の停止"
     en "period not exceeding one year (suspension of comprehensive credit purchase intermediation business)"]
 def «停止期間の上限» : Period := .years 1
 
@@ -326,8 +337,7 @@ instance (p : «処分») : Decidable («第二項の処分の内容» p) := by
 /-- 第二項: 経済産業大臣は、登録包括信用購入あつせん業者が次の各号のいずれかに該当するときは、その登録を取り消し、
 又は一年以内の期間を定めて、包括信用購入あつせんに係る業務の全部若しくは一部の停止を命ずることができる。その
 処分をすることができる（処分をするかは裁量。事由は処分をする日に判断する。）。 -/
-@[provision "34_2/2", term "登録の取消し又は業務の停止（登録包括信用購入あつせん業者）"
-    en "revocation of registration or business suspension (registered comprehensive credit purchase intermediary)"]
+@[provision "34_2/2", term "登録の取消し又は業務の停止" context "登録包括信用購入あつせん業者" paraphrase "その登録を取り消し、又は一年以内の期間を定めて、包括信用購入あつせんに係る業務の全部若しくは一部の停止を命ずる" en "revocation of registration or business suspension (registered comprehensive credit purchase intermediary)"]
 def «第二項の処分をすることができる» (x : «事実») : Prop :=
   ∃ p ∈ x.«処分».toList, «第二項の事由» p.«処分をする日» x ∧ «第二項の処分の内容» p.«内容»
 
@@ -392,8 +402,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第三項_前項
 
 /-- 第三項: 経済産業大臣は、登録包括信用購入あつせん業者が前項第一号の命令（括弧書のものに限る。）に違反した場合
 において、前項の規定による処分をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない。 -/
-@[provision "34_2/3", term "内閣総理大臣への協議（登録包括信用購入あつせん業者の処分）"
-    en "prior consultation with the Prime Minister (disposition of a registered comprehensive credit purchase intermediary)"]
+@[provision "34_2/3", term "内閣総理大臣への協議" context "登録包括信用購入あつせん業者の処分" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "prior consultation with the Prime Minister (disposition of a registered comprehensive credit purchase intermediary)"]
 def «第三項の協議義務» (x : «事実») : Option Deadline :=
   match x.«処分» with
   | some p =>
@@ -414,7 +423,7 @@ instance (x : «事実») : Decidable («第三項の協議義務を満たす» 
 
 /-- 第四項: 利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（内閣総理
 大臣の判断を要する。）。 -/
-@[provision "34_2/4", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（登録包括信用購入あつせん業者の処分）"
+@[provision "34_2/4", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき" context "登録包括信用購入あつせん業者の処分"
     en "when deemed necessary to protect the interests of users, purchasers or service recipients (disposition of a registered comprehensive credit purchase intermediary)"
     status "open"]
 def «利益を保護するため必要がある» (x : «事実») : Prop :=
@@ -426,8 +435,7 @@ instance (x : «事実») : Decidable («利益を保護するため必要があ
 /-- 第四項: 内閣総理大臣は、登録包括信用購入あつせん業者が第二項第一号の命令（第三項括弧書のものに限る。）に
 違反した場合において、利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるときは、
 経済産業大臣に対し、同項の規定による処分に関し、必要な意見を述べることができる（基準日について）。 -/
-@[provision "34_2/4", term "内閣総理大臣の意見（登録包括信用購入あつせん業者の処分）"
-    en "opinion of the Prime Minister (disposition of a registered comprehensive credit purchase intermediary)"]
+@[provision "34_2/4", term "内閣総理大臣の意見" context "登録包括信用購入あつせん業者の処分" paraphrase "必要な意見を述べることができる" en "opinion of the Prime Minister (disposition of a registered comprehensive credit purchase intermediary)"]
 def «意見を述べることができる» («基準日» : Date) (x : «事実») : Prop :=
   «第三項_前項第一号の命令に違反した» «基準日» x ∧ «利益を保護するため必要がある» x
 
@@ -465,8 +473,7 @@ def «登録の取消しの記録» (x : «事実») : Option «第三十三条�
 
 /-- 第五項: 経済産業大臣は、第一項又は第二項の規定により登録を取り消したときは、遅滞なく、その理由を示して、その
 旨を当該登録包括信用購入あつせん業者であつた者に通知しなければならない。 -/
-@[provision "34_2/5", term "登録の取消しの通知（登録包括信用購入あつせん業者）"
-    en "notice of revocation of registration (registered comprehensive credit purchase intermediary)"]
+@[provision "34_2/5", term "登録の取消しの通知" context "登録包括信用購入あつせん業者" paraphrase "その旨を当該登録包括信用購入あつせん業者であつた者に通知しなければならない" en "notice of revocation of registration (registered comprehensive credit purchase intermediary)"]
 def «第五項の通知義務» (x : «事実») : Option Deadline :=
   if «第五項_登録を取り消した» x then some .withoutDelay else none
 

@@ -48,6 +48,10 @@ structure «第三十四条の六十二の許可の効力に係る承認の申�
   /-- 第二項: 金融庁長官等が各号の基準に適合するかどうかを審査したか。 -/
   «法第五十二条の五十七第三号の承認の基準に適合するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_62/1", term "法第五十二条の五十七第三号の規定による承認を受けようとする" en "seeks approval under Article 52-57(iii) of the Act"] «銀行法施行規則».«第三十四条の六十二の許可の効力に係る承認の申請».«法第五十二条の五十七第三号の承認を受けようとする»
+attribute [provision "34_62/1", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の六十二の許可の効力に係る承認の申請».«法第五十二条の五十七第三号の承認申請書を提出した先»
+attribute [provision "34_62/1", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の六十二の許可の効力に係る承認の申請».«法第五十二条の五十七第三号の承認申請書に理由書を添付した»
+attribute [provision "34_62/2", term "次に掲げる基準に適合するかどうかを審査する" en "has been examined as to whether it meets the criteria listed in the items of paragraph 2"] «銀行法施行規則».«第三十四条の六十二の許可の効力に係る承認の申請».«法第五十二条の五十七第三号の承認の基準に適合するかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -65,8 +69,7 @@ instance (x : «第三十四条の六十二の許可の効力に係る承認の�
 
 /-- 第一項: 法第五十二条の三十六第一項の許可を受けた者は、法第五十二条の五十七第三号の規定による承認を
 受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "34_62/1", term "許可の効力に係る承認申請書の提出"
-    en "filing of the application for approval concerning the effect of a bank agency permission"]
+@[provision "34_62/1", term "許可の効力に係る承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "filing of the application for approval concerning the effect of a bank agency permission"]
 def «第三十四条の六十二第一項の承認申請書の提出義務» (x : «第三十四条の六十二の許可の効力に係る承認の申請») :
     Option Deadline :=
   if «第三十四条の六十二_許可を受けた者が法第五十二条の五十七第三号の承認を受けようとする» x then
@@ -123,9 +126,7 @@ instance (x : «第三十四条の六十二の許可の効力に係る承認の�
 
 /-- 第二項第三号: 当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに
 重大な変更がないと見込まれること（不確定概念）。 -/
-@[provision "34_62/2/3", term "許可の審査の基礎となつた事項に重大な変更がないと見込まれる"
-    en "no material change expected in the matters on which the permission examination was based"
-    status "open"]
+@[provision "34_62/2/3", term "当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに重大な変更がないと見込まれる" en "no material change expected in the matters on which the permission examination was based" status "open"]
 def «第三十四条の六十二第二項第三号の基準» (x : «第三十四条の六十二の許可の効力に係る承認の申請») : Prop :=
   x.«許可の審査の基礎となつた事項に銀行代理業開始見込時期まで重大な変更がないと見込まれる» = true
 
@@ -134,8 +135,7 @@ instance (x : «第三十四条の六十二の許可の効力に係る承認の�
   unfold «第三十四条の六十二第二項第三号の基準»; infer_instance
 
 /-- 第二項: 次に掲げる基準（第一号〜第三号）のすべてに適合する。 -/
-@[provision "34_62/2", term "許可の効力に係る承認の基準"
-    en "criteria for approval concerning the effect of a bank agency permission"]
+@[provision "34_62/2", term "次に掲げる基準に適合する" context "許可の効力に係る承認" en "meets the criteria listed in the items of paragraph 2"]
 def «第三十四条の六十二第二項の基準に適合する» (x : «第三十四条の六十二の許可の効力に係る承認の申請») :
     Prop :=
   «第三十四条の六十二第二項第一号の基準» x ∧ «第三十四条の六十二第二項第二号の基準» x ∧
@@ -147,8 +147,7 @@ instance (x : «第三十四条の六十二の許可の効力に係る承認の�
 
 /-- 第二項: 金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを
 審査するものとする。期限の定めはない。 -/
-@[provision "34_62/2", term "許可の効力に係る承認の審査"
-    en "examination of an application for approval concerning the effect of a bank agency permission"]
+@[provision "34_62/2", term "次に掲げる基準に適合するかどうかを審査する" context "許可の効力に係る承認" en "examines whether the application meets the criteria listed in the items of paragraph 2"]
 def «第三十四条の六十二第二項の審査義務» (x : «第三十四条の六十二の許可の効力に係る承認の申請») :
     Option Deadline :=
   if «第三十四条の六十二第一項の規定による承認の申請があつた» x then some .continuing else none

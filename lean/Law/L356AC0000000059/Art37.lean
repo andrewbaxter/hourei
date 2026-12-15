@@ -77,6 +77,14 @@ structure «第三十七条の事実» where
   必要であると認めるか（判断を要する事項）。 -/
   «第三十七条_免許を取り消すことが必要であると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "37/1", term "次に掲げる事項" en "matter requiring authorization"] «銀行法».«第三十七条の事実».«第三十七条_事項»
+attribute [provision "37/1", term "内閣総理大臣の認可を受けた" paraphrase "内閣総理大臣の認可を受けなければ" en "has received the authorization of the Prime Minister"] «銀行法».«第三十七条の事実».«第三十七条_内閣総理大臣の認可を受けた»
+attribute [provision "37/2", term "前項の認可の申請があつた" en "has applied for the authorization under paragraph 1"] «銀行法».«第三十七条の事実».«第三十七条_認可の申請があつた»
+attribute [provision "37/2/1", term "当該銀行の業務及び財産の状況に照らしてやむを得ない" en "is unavoidable in light of the bank's business and financial condition"] «銀行法».«第三十七条の事実».«第三十七条_業務及び財産の状況に照らしてやむを得ない»
+attribute [provision "37/2/2", term "当該銀行が業務を営んでいる地域における資金の円滑な需給及び利用者の利便に支障を及ぼすおそれのない" en "is not likely to hinder the smooth supply and demand of funds or the convenience of users in the area where the bank operates"] «銀行法».«第三十七条の事実».«第三十七条_資金の円滑な需給及び利用者の利便に支障を及ぼすおそれのない»
+attribute [provision "37/2", term "次に掲げる基準のいずれかに適合するかどうかを審査した" paraphrase "次に掲げる基準のいずれかに適合するかどうかを審査しなければならない" en "has been examined as to whether it meets either of the standards"] «銀行法».«第三十七条の事実».«第三十七条_基準に適合するかどうかを審査した»
+attribute [provision "37/3", term "第二十七条の規定による処分" paraphrase "第二十七条の規定による業務の全部又は一部の停止の命令" en "disposition under Article 27"] «銀行法».«第三十七条の事実».«第三十七条_第二十七条の規定により当該銀行に対してした処分»
+attribute [provision "37/3", term "第四条第一項の免許を取り消すことが必要であると認める" en "the Prime Minister deems it necessary to revoke the licence under Article 4(1)"] «銀行法».«第三十七条の事実».«第三十七条_免許を取り消すことが必要であると認める»
 
 /-- 当該銀行。 -/
 @[provision "37/1"]
@@ -117,8 +125,7 @@ instance (x : «第三十七条の事実») : Decidable («第三十七条第一
 
 /-- 第一項: 次に掲げる事項（第一号から第三号まで）は、内閣総理大臣の認可を受けなければ効力を生じない。
 当該事項がこれに当たる。 -/
-@[provision "37/1", term "廃業及び解散等の認可を要する事項"
-    en "matters requiring authorization for discontinuance, dissolution, etc."]
+@[provision "37/1", term "内閣総理大臣の認可を受けなければ、その効力を生じない" en "does not take effect without the authorization of the Prime Minister"]
 def «第三十七条第一項_認可を要する事項» (x : «第三十七条の事実») : Prop :=
   «第三十七条第一項第一号_銀行業の廃止の決議» x ∨ «第三十七条第一項第二号_合併» x ∨
     «第三十七条第一項第三号_解散の決議» x
@@ -167,7 +174,7 @@ instance (x : «第三十七条の事実») : Decidable («第三十七条第二
   unfold «第三十七条第二項第二号の基準»; infer_instance
 
 /-- 第二項: 次に掲げる基準（第一号又は第二号）のいずれかに適合する。 -/
-@[provision "37/2", term "廃業及び解散等の認可の基準" en "standards for authorization of discontinuance, etc."]
+@[provision "37/2", term "次に掲げる基準のいずれかに適合する" en "meets either of the following standards"]
 def «第三十七条第二項の基準に適合する» (x : «第三十七条の事実») : Prop :=
   «第三十七条第二項第一号の基準» x ∨ «第三十七条第二項第二号の基準» x
 
@@ -176,7 +183,7 @@ instance (x : «第三十七条の事実») : Decidable («第三十七条第二
 
 /-- 第二項: 内閣総理大臣は、前項の認可の申請があつたときは、次に掲げる基準のいずれかに適合するかどうかを
 審査しなければならない（期限の定めはない。）。 -/
-@[provision "37/2", term "廃業及び解散等の認可の審査" en "examination of an application under Article 37(1)"]
+@[provision "37/2", term "廃業及び解散等の認可の審査" paraphrase "次に掲げる基準のいずれかに適合するかどうかを審査しなければならない" en "examination of an application under Article 37(1)"]
 def «第三十七条第二項の審査義務» (x : «第三十七条の事実») : Option Deadline :=
   if «第三十七条第二項_前項の認可の申請があつた» x then some .continuing else none
 
@@ -206,8 +213,7 @@ instance (x : «第三十七条の事実») :
   unfold «第三十七条第三項前段_業務の停止の命令をした銀行»; infer_instance
 
 /-- 第三項後段: これらの命令をすることが必要であると認める（判断を要する事項）。 -/
-@[provision "37/3", term "業務の停止の命令をすることが必要であると認める"
-    en "deems it necessary to order suspension of business" status "open"]
+@[provision "37/3", term "業務の停止の命令をすることが必要であると認める" paraphrase "これらの命令をすること" en "deems it necessary to order suspension of business" status "open"]
 def «第三十七条第三項後段_命令をすることが必要» (x : «第三十七条の事実») : Prop :=
   x.«第三十七条_業務の停止の命令をすることが必要であると認める» = true
 
@@ -238,7 +244,7 @@ instance (x : «第三十七条の事実») :
 
 /-- 第三項: 内閣総理大臣は、前段又は後段の銀行から第一項の認可の申請があつた場合においては、当該銀行に対し、
 同項の認可をしてはならない。 -/
-@[provision "37/3", term "廃業及び解散等の認可の禁止" en "prohibition of authorization under Article 37(1)"]
+@[provision "37/3", term "同項の認可をしてはならない" en "may not be granted the authorization under paragraph 1"]
 def «第三十七条第三項_認可をしてはならない» (x : «第三十七条の事実») : Prop :=
   «第三十七条第二項_前項の認可の申請があつた» x ∧
     («第三十七条第三項前段_業務の停止の命令をした銀行» x ∨

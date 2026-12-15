@@ -44,6 +44,7 @@ structure «第三十条の二の二の事実» where
   場合に該当するか。府令が符号化されるまでは入力とする。 -/
   «ただし書の府令で定める場合に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2_2/1", term "交付若しくは付与又は増額の別" paraphrase "当該カード等を交付し若しくは付与し、又は極度額を増額" en "kind of act (issuing or granting a card, or increasing its credit limit)"] «割賦販売法».«第三十条の二の二の事実».«行為»
 
 /-- 前条第一項本文の規定による調査により得られた事項を基礎として算定した包括支払可能見込額。 -/
 @[provision "30_2_2/1"]
@@ -89,8 +90,7 @@ instance (x : «第三十条の二の二の事実») : Decidable («第三十条
 
 /-- ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める
 場合（府令が定める）。 -/
-@[provision "30_2_2/1", term "第三十条の二の二の利用者の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to user protection (Art. 30-2-2)" status "delegated"]
+@[provision "30_2_2/1", term "当該利用者の保護に支障を生ずることがない場合" context "第三十条の二の二" en "cases with no hindrance to user protection (Art. 30-2-2)" status "delegated"]
 def «第三十条の二の二ただし書» (x : «第三十条の二の二の事実») : Prop :=
   x.«ただし書の府令で定める場合に該当する» = true
 
@@ -101,8 +101,7 @@ instance (x : «第三十条の二の二の事実») : Decidable («第三十条
 とする場合において、極度額が包括支払可能見込額に大臣が定める割合を乗じて得た額を超えるときは、
 当該カード等を交付し若しくは付与し、又は極度額を増額してはならない。ただし、当該利用者の保護に
 支障を生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "30_2_2/1", term "包括支払可能見込額を超える場合のカード等の交付等の禁止"
-    en "prohibition on issuing cards beyond the comprehensive estimated payable amount"]
+@[provision "30_2_2/1", term "包括支払可能見込額を超える場合のカード等の交付等の禁止" paraphrase "当該カード等を交付し若しくは付与し、又は極度額を増額してはならない" en "prohibition on issuing cards beyond the comprehensive estimated payable amount"]
 def «第三十条の二の二_交付等をしてはならない» (x : «第三十条の二の二の事実») : Prop :=
   «第三十条の二の二の場合» x ∧ «第三十条の二の二_極度額が超える» x ∧ ¬ «第三十条の二の二ただし書» x
 

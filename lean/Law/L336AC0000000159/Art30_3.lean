@@ -60,6 +60,10 @@ structure «第三十条の三の事実» where
   /-- 購入者又は役務の提供を受ける者に対して支払を請求する金銭の額（円）。 -/
   «請求する額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "30_3/2", term "契約が解除された場合又は支払分の支払の義務が履行されない場合の別" paraphrase "支払分の支払の義務が履行されない場合（契約が解除された場合を除く。）" en "case (cancellation of the contract or non-performance of the installment payment obligation)"] «割賦販売法».«第三十条の三の事実».«場合»
+attribute [provision "30_3/1", term "履行期" paraphrase "法定利率による遅延損害金" en "due date for performance"] «割賦販売法».«第三十条の三の事実».«履行期»
+attribute [provision "30_3/1", term "遅延損害金の額の算定の基準日" paraphrase "法定利率による遅延損害金の額" en "reference date for calculating the late payment damages"] «割賦販売法».«第三十条の三の事実».«算定の基準日»
+attribute [provision "30_3/1", term "請求する金銭の額" paraphrase "金銭の支払を購入者又は役務の提供を受ける者に対して請求する" en "amount of money claimed"] «割賦販売法».«第三十条の三の事実».«請求する額»
 
 /-- 額 `a` に対する法定利率による遅延損害金の額（履行期の翌日から算定の基準日までの日数、
 一年を三百六十五日とする日割り）。 -/
@@ -92,8 +96,7 @@ def «第三十条の三第一項の上限額» (x : «第三十条の三の事�
 の定めがあるときにおいても、当該契約に係る支払総額に相当する額にこれに対する法定利率による遅延
 損害金の額を加算した金額を超える額の金銭の支払を購入者又は役務の提供を受ける者に対して請求する
 ことができない。 -/
-@[provision "30_3/1", term "契約の解除に伴う損害賠償等の額の制限"
-    en "cap on damages upon cancellation (comprehensive credit purchase intermediation)"]
+@[provision "30_3/1", term "契約の解除に伴う損害賠償等の額の制限" paraphrase "当該契約に係る支払総額に相当する額にこれに対する法定利率による遅延損害金の額を加算した金額を超える額" en "cap on damages upon cancellation (comprehensive credit purchase intermediation)"]
 def «第三十条の三第一項_請求することができない» (x : «第三十条の三の事実») : Prop :=
   x.«場合» = .«契約が解除された» ∧
   «第三十条の三の請求» x ∧
@@ -126,8 +129,7 @@ instance (x : «第三十条の三の事実») : Decidable («第三十条の三
 支払の義務が履行されない場合（契約が解除された場合を除く。）には、損害賠償額の予定又は違約金の
 定めがあるときにおいても、支払総額から既に支払われた支払分の額を控除した額にこれに対する法定利率
 による遅延損害金の額を加算した金額を超える額の金銭の支払を請求することができない。 -/
-@[provision "30_3/2", term "支払の義務の不履行に伴う損害賠償等の額の制限"
-    en "cap on damages upon default (comprehensive credit purchase intermediation)"]
+@[provision "30_3/2", term "支払の義務の不履行に伴う損害賠償等の額の制限" paraphrase "既に支払われた同号の支払分の額を控除した額にこれに対する法定利率による遅延損害金の額を加算した金額を超える額" en "cap on damages upon default (comprehensive credit purchase intermediation)"]
 def «第三十条の三第二項_請求することができない» (x : «第三十条の三の事実») : Prop :=
   «第三十条の三の請求» x ∧ «第三十条の三第二項の上限額を超える» x
 

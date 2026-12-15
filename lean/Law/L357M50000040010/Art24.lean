@@ -98,6 +98,7 @@ structure «第二十四条の債権者» where
   /-- 第二号〜第六号: 債権に係る取引の別（その他の定型的契約に係る債権者である場合に限つて問う。）。 -/
   «第二十四条_債権に係る取引» : «第二十四条_債権に係る取引の別»
   deriving Repr, DecidableEq
+attribute [provision "24/1", term "債権に係る取引" paraphrase "次に掲げる債権者" en "transaction to which the claim relates"] «銀行法施行規則».«第二十四条の債権者».«第二十四条_債権に係る取引»
 
 /-- 第一項ただし書: 債権者に対する催告を要しないことが問題となる場面の別。 -/
 @[provision "24/1"]

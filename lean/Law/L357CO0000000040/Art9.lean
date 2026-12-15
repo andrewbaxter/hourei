@@ -63,7 +63,7 @@ open «銀行法»
 
 /-- 第一項: 法第四十七条第四項の規定による外国銀行支店（同条第二項に規定する外国銀行支店）に対する法の規定の
 適用の場合である（外国銀行支店を一の銀行とみなして法を適用する。）。 -/
-@[provision "9/1", term "外国銀行支店に対する法の規定の適用" en "application of the Act to a branch of a foreign bank"]
+@[provision "9/1", term "外国銀行支店に対する法の規定の適用" paraphrase "法の規定の適用" en "application of the Act to a branch of a foreign bank"]
 def «第九条_外国銀行支店に対する法の適用» (g : «第四十七条の外国銀行の事実») : Prop :=
   «第四十七条第二項_外国銀行支店を一の銀行とみなす» g
 
@@ -193,6 +193,7 @@ structure «第九条_特殊関係者の判断の事実» where
   （同条は本条を import するので入力とする。）。 -/
   «第九条_外国銀行支店と政令で定める特殊の関係のある者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "外国銀行支店と政令で定める特殊の関係のある者" paraphrase "次の表" en "person having a special relationship with the branch of the foreign bank specified by Cabinet Order"] «銀行法施行令».«第九条_特殊関係者の判断の事実».«第九条_外国銀行支店と政令で定める特殊の関係のある者の番号»
 
 -- PLACEHOLDER 357CO0000000040:12_2 «第九条_外国銀行支店と政令で定める特殊の関係のある者»
 -- Kept: 施行令 Art12_2 imports this module (it defines this input), so calling it here is an import cycle.
@@ -280,11 +281,11 @@ structure «第九条_第十三条の三第三号の行為の事実» where
   /-- 当該行為が、顧客の保護に欠けるおそれがないものとして内閣府令で定めるものであるか（委任事項）。 -/
   «第九条_顧客の保護に欠けるおそれがないものとして内閣府令で定めるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為である" paraphrase "次の表" en "is an act of extending or promising credit on condition that a transaction be conducted"] «銀行法施行令».«第九条_第十三条の三第三号の行為の事実».«第九条_取引を行うことを条件として信用を供与し又は信用の供与を約する行為である»
+attribute [provision "9/1", term "条件とされた取引に係る業務を営む者" paraphrase "次の表" en "person conducting the business relating to the transaction made a condition"] «銀行法施行令».«第九条_第十三条の三第三号の行為の事実».«第九条_条件とされた取引に係る業務を営む者の番号»
 
 /-- 表（第十三条の三第三号）: 当該外国銀行支店と内閣府令で定める密接な関係を有する者（委任事項）。 -/
-@[provision "9/1", term "外国銀行支店と内閣府令で定める密接な関係を有する者"
-    en "person closely related to a branch of a foreign bank specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "9/1", term "外国銀行支店と内閣府令で定める密接な関係を有する者" paraphrase "次の表" en "person closely related to a branch of a foreign bank specified by Cabinet Office Ordinance" status "delegated"]
 def «第九条_第十三条の三第三号_内閣府令で定める密接な関係を有する者»
     (a : «第九条_第十三条の三第三号の行為の事実») : Prop :=
   a.«第九条_外国銀行支店と内閣府令で定める密接な関係を有する者である» = true
@@ -294,9 +295,7 @@ instance (a : «第九条_第十三条の三第三号の行為の事実») :
   unfold «第九条_第十三条の三第三号_内閣府令で定める密接な関係を有する者»; infer_instance
 
 /-- 表（第十三条の三第三号）: 顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "9/1", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの（外国銀行支店）"
-    en "acts specified by Cabinet Office Ordinance as not lacking customer protection (foreign bank branch)"
-    status "delegated"]
+@[provision "9/1", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" context "外国銀行支店" paraphrase "次の表" en "acts specified by Cabinet Office Ordinance as not lacking customer protection" status "delegated"]
 def «第九条_第十三条の三第三号_内閣府令で定める除外» (a : «第九条_第十三条の三第三号の行為の事実») : Prop :=
   a.«第九条_顧客の保護に欠けるおそれがないものとして内閣府令で定めるものである» = true
 
@@ -347,8 +346,7 @@ structure «第九条_外国銀行の金融機関等の事実» where
 -- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第二項）: 当該外国銀行支店に係る外国銀行と密接な関係を有する者として政令で定める者
 （施行令第十二条の三第一項。同条は本条を import するので入力とする。）。 -/
-@[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者（親金融機関等）"
-    en "person closely related to the foreign bank specified by Cabinet Order (parent)" status "delegated"]
+@[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者" context "親金融機関等" paraphrase "次の表" en "person closely related to the foreign bank specified by Cabinet Order" status "delegated"]
 def «第九条_親金融機関等の政令で定める者» (f : «第九条_外国銀行の金融機関等の事実») : Prop :=
   f.«第九条_第十二条の三第一項に掲げる者に該当する» = true
 
@@ -358,9 +356,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») : Decidable
 -- PLACEHOLDER 357CO0000000040:12_3/2 «第九条_親金融機関等の政令で定める金融業を行う者»
 -- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第二項）: 政令で定める金融業を行う者（施行令第十二条の三第二項。同条は本条を import するので入力とする。）。 -/
-@[provision "9/1", term "政令で定める金融業を行う者（外国銀行の親金融機関等）"
-    en "person engaged in financial business specified by Cabinet Order (parent of foreign bank)"
-    status "delegated"]
+@[provision "9/1", term "政令で定める金融業を行う者" context "外国銀行の親金融機関等" paraphrase "次の表" en "person engaged in financial business specified by Cabinet Order" status "delegated"]
 def «第九条_親金融機関等の政令で定める金融業を行う者» (f : «第九条_外国銀行の金融機関等の事実») : Prop :=
   f.«第九条_第十二条の三第二項に掲げる者に該当する» = true
 
@@ -372,8 +368,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») :
 -- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第三項）: 当該外国銀行支店に係る外国銀行と密接な関係を有する者として政令で定める者
 （施行令第十二条の三第三項。同条は本条を import するので入力とする。）。 -/
-@[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者（子金融機関等）"
-    en "person closely related to the foreign bank specified by Cabinet Order (subsidiary)" status "delegated"]
+@[provision "9/1", term "外国銀行と密接な関係を有する者として政令で定める者" context "子金融機関等" paraphrase "次の表" en "person closely related to the foreign bank specified by Cabinet Order" status "delegated"]
 def «第九条_子金融機関等の政令で定める者» (f : «第九条_外国銀行の金融機関等の事実») : Prop :=
   f.«第九条_第十二条の三第三項に掲げる者に該当する» = true
 
@@ -383,9 +378,7 @@ instance (f : «第九条_外国銀行の金融機関等の事実») : Decidable
 -- PLACEHOLDER 357CO0000000040:12_3/4 «第九条_子金融機関等の政令で定める金融業を行う者»
 -- Kept: 施行令 Art12_3 imports this module (it defines this input), so calling it here is an import cycle.
 /-- 表（第十三条の三の二第三項）: 政令で定める金融業を行う者（施行令第十二条の三第四項。同条は本条を import するので入力とする。）。 -/
-@[provision "9/1", term "政令で定める金融業を行う者（外国銀行の子金融機関等）"
-    en "person engaged in financial business specified by Cabinet Order (subsidiary of foreign bank)"
-    status "delegated"]
+@[provision "9/1", term "政令で定める金融業を行う者" context "外国銀行の子金融機関等" paraphrase "次の表" en "person engaged in financial business specified by Cabinet Order" status "delegated"]
 def «第九条_子金融機関等の政令で定める金融業を行う者» (f : «第九条_外国銀行の金融機関等の事実») : Prop :=
   f.«第九条_第十二条の三第四項に掲げる者に該当する» = true
 
@@ -571,6 +564,8 @@ structure «第九条_外国銀行支店の業務報告書の事実» where
   /-- 当該事業年度に係る業務報告書。 -/
   «第九条_外国銀行支店の業務報告書» : «第十九条の報告書の提出»
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "事業年度の開始の日" paraphrase "次の表" en "first day of the business year"] «銀行法施行令».«第九条_外国銀行支店の業務報告書の事実».«第九条_外国銀行支店の事業年度の開始の日»
+attribute [provision "9/1", term "事業年度の末日" paraphrase "次の表" en "last day of the business year"] «銀行法施行令».«第九条_外国銀行支店の業務報告書の事実».«第九条_外国銀行支店の事業年度の末日»
 
 /-- 表（第十九条第一項）: 中間事業年度の末日（開始の日から同日以後六月を経過した日の前日）。 -/
 @[provision "9/1"]
@@ -697,6 +692,7 @@ structure «第九条_事業の譲渡又は譲受けの決議の事実» where
   /-- 当該事項を決議すべき機関の決議がされたか。 -/
   «第九条_当該事項を決議すべき機関の決議がされた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "当該事項を決議すべき機関の決議がされた" paraphrase "次の表" en "a resolution has been adopted by the body that is to resolve the matter"] «銀行法施行令».«第九条_事業の譲渡又は譲受けの決議の事実».«第九条_当該事項を決議すべき機関の決議がされた»
 
 /-- 表（第三十四条第一項）: 外国銀行支店を当事者とする事業の全部の譲渡又は譲受けについて当該事項を決議すべき機関
 の決議がされたとき。 -/
@@ -873,6 +869,8 @@ structure «第九条_外国銀行支店に係る銀行業の廃止の事実» w
   /-- 当該廃止について内閣総理大臣の認可を受けたか。 -/
   «第九条_廃止について内閣総理大臣の認可を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "外国銀行支店に係る銀行業の廃止である" paraphrase "次の表" en "is an abolition of the banking business of a branch of a foreign bank"] «銀行法施行令».«第九条_外国銀行支店に係る銀行業の廃止の事実».«第九条_外国銀行支店に係る銀行業の廃止である»
+attribute [provision "9/1", term "廃止について内閣総理大臣の認可を受けた" paraphrase "次の表" en "has obtained the authorization of the Prime Minister for the abolition"] «銀行法施行令».«第九条_外国銀行支店に係る銀行業の廃止の事実».«第九条_廃止について内閣総理大臣の認可を受けた»
 
 /-- 表（第三十七条第一項第一号）: 第四十七条第二項に規定する外国銀行支店に係る銀行業の廃止（第四十九条第一項第四号
 に該当する場合を除く。）。 -/
@@ -985,8 +983,7 @@ instance (g : «第四十七条の外国銀行の事実») (x : «銀行の清�
 /-- 表（第四十五条第八項）: 第五十一条第三項において準用する会社法第四百九十二条第三項の規定により財産目録等に
 ついて承認を受けた日。法第五十一条第三項により同条（第四百九十二条）が外国銀行支店の清算 y について準用される
 場合に限り、財産目録等の提出の事実の承認の日（会社法は未符号化。この文言により問う。）とする。 -/
-@[provision "9/1", term "第五十一条第三項において準用する会社法第四百九十二条第三項の承認"
-    en "approval under Article 492(3) of the Companies Act as applied by Article 51(3)"]
+@[provision "9/1", term "第五十一条第三項において準用する会社法第四百九十二条第三項の承認" paraphrase "次の表" en "approval under Article 492(3) of the Companies Act as applied by Article 51(3)"]
 def «第九条_第五十一条第三項において準用する会社法第四百九十二条第三項の承認» (y : «第五十一条の事実»)
     (s : «財産目録等の提出») : Option Date :=
   if «第五十一条第三項_会社法の規定を準用する» y .«第四百九十二条» then
@@ -1000,22 +997,22 @@ def «第九条_第五十一条第三項において準用する会社法第四�
     reading "会社法第四百九十二条第三項" "第五十一条第三項において準用する会社法第四百九十二条第三項",
   term "清算外国銀行支店の財産目録等の提出"
     en "submission of the inventory of property by a foreign bank branch in liquidation"]
-def «第九条_第四十五条第八項_財産目録等の提出義務» (g : «第四十七条の外国銀行の事実») (x : «銀行の清算»)
+def «第九条_第四十五条第八項_財産目録等の提出義務» (x : «銀行の清算»)
     (y : «第五十一条の事実») (s : «財産目録等の提出») : Option Deadline :=
-  if «第九条_清算外国銀行支店» g x then
+  if ∃ g ∈ y.«第五十一条_外国銀行支店».«第四十九条_外国銀行の事実».toList, «第九条_清算外国銀行支店» g x then
     («第九条_第五十一条第三項において準用する会社法第四百九十二条第三項の承認» y s).map fun _ => .withoutDelay
   else none
 
 /-- 表（第四十五条第八項）: 提出義務を満たす（承認の後、遅滞なく、所定の財産目録等又は書面を提出した。）。 -/
 @[provision "9/1", applies "356AC0000000059:45/8"]
-def «第九条_第四十五条第八項_財産目録等の提出義務を満たす» (g : «第四十七条の外国銀行の事実»)
-    (x : «銀行の清算») (y : «第五十一条の事実») : Prop :=
-  ∀ s ∈ x.«財産目録等の提出», ∀ d ∈ («第九条_第四十五条第八項_財産目録等の提出義務» g x y s).toList,
+def «第九条_第四十五条第八項_財産目録等の提出義務を満たす» (x : «銀行の清算») (y : «第五十一条の事実») :
+    Prop :=
+  ∀ s ∈ x.«財産目録等の提出», ∀ d ∈ («第九条_第四十五条第八項_財産目録等の提出義務» x y s).toList,
     (∃ f ∈ s.«提出の日».toList, d.metBy f s.«遅滞なく提出した» = true) ∧
     s.«所定の財産目録等又は書面を提出した» = true
 
-instance (g : «第四十七条の外国銀行の事実») (x : «銀行の清算») (y : «第五十一条の事実») :
-    Decidable («第九条_第四十五条第八項_財産目録等の提出義務を満たす» g x y) := by
+instance (x : «銀行の清算») (y : «第五十一条の事実») :
+    Decidable («第九条_第四十五条第八項_財産目録等の提出義務を満たす» x y) := by
   unfold «第九条_第四十五条第八項_財産目録等の提出義務を満たす»; infer_instance
 
 /-! ## 第五十二条の二 -/
@@ -1114,6 +1111,7 @@ structure «第九条_第五十一条第一項各号該当の事実» where
   /-- 該当することとなつた日（該当する場合に限つて問う。）。 -/
   «第九条_第五十一条第一項各号のいずれかに該当することとなつた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "第五十一条第一項各号のいずれかに該当することとなつた日" paraphrase "次の表" en "date on which any of the items of Article 51(1) became applicable"] «銀行法施行令».«第九条_第五十一条第一項各号該当の事実».«第九条_第五十一条第一項各号のいずれかに該当することとなつた日»
 
 /-- 表（附則第十九条・第二十条）: 外国銀行支店が法第五十一条第一項各号のいずれかに該当する
 （`«第五十一条第一項_清算をする場合»`）。 -/
@@ -1126,6 +1124,17 @@ instance (e : «第九条_第五十一条第一項各号該当の事実») :
     Decidable («第九条_第五十一条第一項各号のいずれかに該当する» e) := by
   unfold «第九条_第五十一条第一項各号のいずれかに該当する»; infer_instance
 
+/-- 表（附則第十九条・第二十条）: 当該外国銀行支店（法第五十一条の事実の外国銀行支店）に係る外国銀行について、
+外国銀行支店に対する法の規定の適用の場合である。 -/
+@[provision "9/1"]
+def «第九条_外国銀行支店の外国銀行に法を適用する» (e : «第九条_第五十一条第一項各号該当の事実») : Prop :=
+  ∃ g ∈ e.«第九条_第五十一条の事実».«第五十一条_外国銀行支店».«第四十九条_外国銀行の事実».toList,
+    «第九条_外国銀行支店に対する法の適用» g
+
+instance (e : «第九条_第五十一条第一項各号該当の事実») :
+    Decidable («第九条_外国銀行支店の外国銀行に法を適用する» e) := by
+  unfold «第九条_外国銀行支店の外国銀行に法を適用する»; infer_instance
+
 /-- 附則（昭和五十六年法律第五十九号）: 施行日（昭和五十七年四月一日）。 -/
 @[provision "9/1"]
 def «第九条_銀行法の施行日» : Date := ⟨1982, 4, 1⟩
@@ -1135,13 +1144,12 @@ def «第九条_銀行法の施行日» : Date := ⟨1982, 4, 1⟩
 @[provision "9/1", applies "356AC0000000059:附則19"
     reading "第四十四条及び第四十五条" "第四十五条及び第五十一条第二項"
     reading "解散した" "同条第一項各号のいずれかに該当する"]
-def «第九条_附則第十九条_新法の規定を適用する» (g : «第四十七条の外国銀行の事実»)
-    (e : «第九条_第五十一条第一項各号該当の事実») : Prop :=
-  «第九条_外国銀行支店に対する法の適用» g ∧ «第九条_第五十一条第一項各号のいずれかに該当する» e ∧
+def «第九条_附則第十九条_新法の規定を適用する» (e : «第九条_第五十一条第一項各号該当の事実») : Prop :=
+  «第九条_外国銀行支店の外国銀行に法を適用する» e ∧ «第九条_第五十一条第一項各号のいずれかに該当する» e ∧
     «第九条_銀行法の施行日» ≤ e.«第九条_第五十一条第一項各号のいずれかに該当することとなつた日»
 
-instance (g : «第四十七条の外国銀行の事実») (e : «第九条_第五十一条第一項各号該当の事実») :
-    Decidable («第九条_附則第十九条_新法の規定を適用する» g e) := by
+instance (e : «第九条_第五十一条第一項各号該当の事実») :
+    Decidable («第九条_附則第十九条_新法の規定を適用する» e) := by
   unfold «第九条_附則第十九条_新法の規定を適用する»; infer_instance
 
 /-- 表（附則第二十条）: 清算手続等の開始の事実。 -/
@@ -1150,17 +1158,18 @@ structure «第九条_附則第二十条の手続の事実» where
   /-- 清算手続、破産手続、和議手続、整理手続又は更生手続が開始された日。 -/
   «第九条_清算手続等が開始された日» : Date
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "清算手続、破産手続、和議手続、整理手続又は更生手続が開始された日" paraphrase "次の表" en "date on which liquidation, bankruptcy, composition, arrangement or reorganization proceedings commenced"] «銀行法施行令».«第九条_附則第二十条の手続の事実».«第九条_清算手続等が開始された日»
 
 /-- 表（附則第二十条）: 新法第四十六条の規定は、施行日以後に開始される外国銀行支店（第五十一条第一項各号のいずれか
 に該当する場合における当該外国銀行支店であつたものを含む。）の清算手続等について適用する。 -/
 @[provision "9/1", applies "356AC0000000059:附則20" reading "解散した" "第五十一条第一項各号のいずれかに該当する"]
-def «第九条_附則第二十条_新法第四十六条を適用する» (g : «第四十七条の外国銀行の事実»)
-    (e : «第九条_第五十一条第一項各号該当の事実») (h : «第九条_附則第二十条の手続の事実») : Prop :=
-  («第九条_外国銀行支店に対する法の適用» g ∨ «第九条_第五十一条第一項各号のいずれかに該当する» e) ∧
+def «第九条_附則第二十条_新法第四十六条を適用する» (e : «第九条_第五十一条第一項各号該当の事実»)
+    (h : «第九条_附則第二十条の手続の事実») : Prop :=
+  («第九条_外国銀行支店の外国銀行に法を適用する» e ∨ «第九条_第五十一条第一項各号のいずれかに該当する» e) ∧
     «第九条_銀行法の施行日» ≤ h.«第九条_清算手続等が開始された日»
 
-instance (g : «第四十七条の外国銀行の事実») (e : «第九条_第五十一条第一項各号該当の事実»)
-    (h : «第九条_附則第二十条の手続の事実») : Decidable («第九条_附則第二十条_新法第四十六条を適用する» g e h) := by
+instance (e : «第九条_第五十一条第一項各号該当の事実») (h : «第九条_附則第二十条の手続の事実») :
+    Decidable («第九条_附則第二十条_新法第四十六条を適用する» e h) := by
   unfold «第九条_附則第二十条_新法第四十六条を適用する»; infer_instance
 
 /-! ## 第二項 -/

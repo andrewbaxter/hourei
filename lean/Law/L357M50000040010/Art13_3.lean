@@ -70,6 +70,17 @@ structure «第十三条の三_商品情報の記載» where
   /-- ル: その他預金等の預入れに関し参考となると認められる事項を記載したか（判断を要する。）。 -/
   «第十三条の三_参考となると認められる事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_3/1/4/1", term "名称を記載した" paraphrase "名称（通称を含む。）" en "has stated the name"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_名称を記載した»
+attribute [provision "13_3/1/4/2", term "受入れの対象となる者の範囲を記載した" paraphrase "受入れの対象となる者の範囲" en "has stated the range of persons eligible to make deposits"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_受入れの対象となる者の範囲を記載した»
+attribute [provision "13_3/1/4/3", term "預入期間を記載した" paraphrase "預入期間（自動継続扱いの有無を含む。）" en "has stated the deposit period"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_預入期間を記載した»
+attribute [provision "13_3/1/4/4", term "最低預入金額、預入単位その他の預入れに関する事項を記載した" paraphrase "最低預入金額、預入単位その他の預入れに関する事項" en "has stated the minimum deposit amount, deposit unit and other matters concerning deposits"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_預入れに関する事項を記載した»
+attribute [provision "13_3/1/4/5", term "払戻しの方法を記載した" paraphrase "払戻しの方法" en "has stated the method of withdrawal"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_払戻しの方法を記載した»
+attribute [provision "13_3/1/4/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項を記載した" paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has stated the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_利息に関する事項を記載した»
+attribute [provision "13_3/1/4/7", term "手数料を記載した" paraphrase "手数料" en "has stated the fees"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_手数料を記載した»
+attribute [provision "13_3/1/4/8", term "付加することのできる特約に関する事項を記載した" paraphrase "付加することのできる特約に関する事項" en "has stated matters concerning special agreements that may be added"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_付加することのできる特約に関する事項を記載した»
+attribute [provision "13_3/1/4/9", term "預入期間の中途での解約時の取扱いを記載した" paraphrase "預入期間の中途での解約時の取扱い" en "has stated how cancellation during the deposit period is handled"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_中途解約時の取扱いを記載した»
+attribute [provision "13_3/1/4/10/1", term "指定銀行業務紛争解決機関の商号又は名称を記載した" paraphrase "指定銀行業務紛争解決機関の商号又は名称" en "has stated the trade name or name of the designated dispute resolution organization for banking business"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_指定銀行業務紛争解決機関の商号又は名称を記載した»
+attribute [provision "13_3/1/4/10/2", term "苦情処理措置及び紛争解決措置の内容を記載した" paraphrase "苦情処理措置及び紛争解決措置の内容" en "has stated the details of the complaint processing measures and dispute resolution measures"] «銀行法施行規則».«第十三条の三_商品情報の記載».«第十三条の三_苦情処理措置及び紛争解決措置の内容を記載した»
 
 /-- 第一項第四号: 説明に用いたもの。 -/
 @[provision "13_3/1/4"]
@@ -113,6 +124,16 @@ structure «第十三条の三_各号の方法による提供» where
   /-- 第六号: 当該基準及び方法並びに金利に関する情報を適切に提供したか（判断を要する。）。 -/
   «第十三条の三_基準及び方法並びに金利に関する情報を適切に提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_3/1/1", term "主要な預金等の金利を明示した" paraphrase "金利の明示" en "has clearly indicated the interest rates of major deposits"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_主要な預金等の金利を明示した»
+attribute [provision "13_3/1/2", term "取り扱う預金等に係る手数料を明示した" paraphrase "取り扱う預金等に係る手数料の明示" en "has clearly indicated the fees for the deposits handled"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_取り扱う預金等に係る手数料を明示した»
+attribute [provision "13_3/1/3", term "取り扱う預金等のうち保険金の支払の対象であるものを明示した" paraphrase "保険金の支払の対象であるものの明示" en "has clearly indicated which of the deposits handled are covered by insurance payouts under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_保険金の支払の対象であるものを明示した»
+attribute [provision "13_3/1/4", term "説明に用いたもの" paraphrase "を記載した書面又は当該書面に記載すべき事項を電子計算機の映像面へ表示したもの" en "means used for the explanation"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_説明に用いたもの»
+attribute [provision "13_3/1/4", term "預金者等の説明の求めがあつた" paraphrase "預金者等の求め" en "the depositor has requested an explanation"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_預金者等の説明の求めがあつた»
+attribute [provision "13_3/1/4", term "求めに応じて説明した" paraphrase "預金者等の求めに応じた説明" en "has given an explanation in response to the request"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_求めに応じて説明した»
+attribute [provision "13_3/1/4", term "商品情報を記載した書面を交付した" paraphrase "当該書面の交付" en "has delivered a document stating the product information"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_商品情報を記載した書面を交付した»
+attribute [provision "13_3/1/5", term "預入れ時の払込金が満期時に全額返還される保証のない" en "carries no guarantee that the amount paid in at deposit will be returned in full at maturity"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_払込金が満期時に全額返還される保証のない»
+attribute [provision "13_3/1/5", term "預入れ時の払込金が満期時に全額返還される保証のないことその他当該商品に関する詳細な説明をした" paraphrase "預入れ時の払込金が満期時に全額返還される保証のないことその他当該商品に関する詳細な説明" en "has given a detailed explanation of the product, including that there is no guarantee that the amount paid in at deposit will be returned in full at maturity"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_全額返還の保証のないことその他の詳細な説明をした»
+attribute [provision "13_3/1/6", term "変動金利預金の金利の設定の基準となる指標及び金利の設定の方法が定められている" en "has a specified index and method for setting the interest rate of floating-rate deposits"] «銀行法施行規則».«第十三条の三_各号の方法による提供».«第十三条の三_変動金利預金の金利の設定の基準及び方法が定められている»
 
 /-- 第三項・第四項: 承諾又は申出の方式。 -/
 @[provision "13_3/3"]
@@ -151,6 +172,17 @@ structure «第十三条の三_電磁的方法による提供の事実» where
   /-- 第四項ただし書: 預金者等が再び第三項の規定による承諾をした日（なければ none）。 -/
   «第十三条の三_預金者等が再び承諾をした日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "13_3/3", term "商品情報を電磁的方法により提供しようとする" paraphrase "商品情報を提供しようとする" en "intends to provide the product information by electronic means"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_商品情報を電磁的方法により提供しようとする»
+attribute [provision "13_3/2", term "商品情報を電磁的方法により提供する日" paraphrase "商品情報を電磁的方法により提供する" en "date of providing the product information by electronic means"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_商品情報を電磁的方法により提供する日»
+attribute [provision "13_3/2", term "商品情報を電磁的方法により提供した" paraphrase "商品情報を電磁的方法により提供する" en "has provided the product information by electronic means"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_商品情報を電磁的方法により提供した»
+attribute [provision "13_3/3/1", term "第十九条第七項各号に掲げる方法のうち銀行が使用するもの" en "method used by the bank among those listed in the items of Article 19(7)"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_銀行が使用する方法»
+attribute [provision "13_3/3", term "その用いる電磁的方法の種類及び内容を示した" paraphrase "その用いる次に掲げる電磁的方法の種類及び内容を示し" en "has indicated the type and content of the electronic method to be used"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_使用する方法の種類及び内容を示した»
+attribute [provision "13_3/3/2", term "ファイルへの記録の方式の種類及び内容を示した" paraphrase "ファイルへの記録の方式" en "has indicated the type and content of the file recording format"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_ファイルへの記録の方式の種類及び内容を示した»
+attribute [provision "13_3/3", term "承諾を得た日" paraphrase "承諾を得なければならない" en "date on which the consent was obtained"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_預金者等の承諾を得た日»
+attribute [provision "13_3/3", term "承諾の方式" paraphrase "書面又は電磁的方法による承諾" en "form of the consent"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_承諾の方式»
+attribute [provision "13_3/4", term "電磁的方法による提供を受けない旨の申出があつた日" paraphrase "電磁的方法による提供を受けない旨の申出があつた" en "date on which the depositor gave notice declining provision by electronic means"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_提供を受けない旨の申出があつた日»
+attribute [provision "13_3/4", term "申出の方式" paraphrase "書面又は電磁的方法により電磁的方法による提供を受けない旨の申出" en "form of the notice"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_申出の方式»
+attribute [provision "13_3/4", term "再び同項の規定による承諾をした日" paraphrase "再び同項の規定による承諾をした" en "date on which the depositor gave consent again"] «銀行法施行規則».«第十三条の三_電磁的方法による提供の事実».«第十三条の三_預金者等が再び承諾をした日»
 
 /-- 第五項: 金融サービス仲介業者が預金等媒介業務を行う者であるかの事実。 -/
 @[provision "13_3/5"]
@@ -179,6 +211,7 @@ structure «第十三条の三_他の者による提供» where
   /-- その者が行つた第一項各号に掲げる方法による提供の事実。 -/
   «第十三条の三_その者が行つた提供» : «第十三条の三_各号の方法による提供»
   deriving Repr, DecidableEq
+attribute [provision "13_3/5", term "情報の提供を行つた者" paraphrase "預金者等に対し第一項各号に掲げる方法により情報の提供を行つた" en "person who provided the information"] «銀行法施行規則».«第十三条の三_他の者による提供».«第十三条の三_提供を行つた者»
 
 /-- 第十三条の三: 一の預金等の受入れについての情報の提供に関する事実。 -/
 @[provision "13_3/1"]
@@ -572,7 +605,7 @@ instance (e : «第十三条の三_電磁的方法による提供の事実») : 
 
 /-- 第三項: 銀行は、前項の規定により商品情報を提供しようとするときは、あらかじめ、当該預金者等に対し、その用いる
 電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない。 -/
-@[provision "13_3/3", term "電磁的方法による提供の承諾" en "consent to provision by electronic means"]
+@[provision "13_3/3", term "電磁的方法による提供の承諾" paraphrase "書面又は電磁的方法による承諾を得なければならない" en "consent to provision by electronic means"]
 def «第十三条の三第三項_承諾を得る義務» (x : «第十三条の三の事実») : Option Deadline :=
   if «第十三条の三_銀行である» x ∧ «第十三条の三_相手方が預金者等である受入れ» x ∧
       x.«第十三条の三_電磁的方法による提供».«第十三条の三_商品情報を電磁的方法により提供しようとする» = true then
@@ -604,7 +637,7 @@ instance (e : «第十三条の三_電磁的方法による提供の事実») :
 /-- 第四項: 前項の規定による承諾を得た銀行は、当該預金者等から書面又は電磁的方法により電磁的方法による提供を受けない
 旨の申出があつたときは、当該預金者等に対し、商品情報の提供を電磁的方法によつてしてはならない。ただし、当該預金者等が
 再び同項の規定による承諾をした場合は、この限りでない。電磁的方法による提供が禁止されている。 -/
-@[provision "13_3/4", term "電磁的方法による提供の禁止" en "prohibition of provision by electronic means"]
+@[provision "13_3/4", term "電磁的方法による提供の禁止" paraphrase "商品情報の提供を電磁的方法によつてしてはならない" en "prohibition of provision by electronic means"]
 def «第十三条の三第四項_電磁的方法による提供をしてはならない» (x : «第十三条の三の事実») : Prop :=
   unless'
     («第十三条の三_銀行である» x ∧ «第十三条の三_相手方が預金者等である受入れ» x ∧
@@ -632,7 +665,7 @@ instance (x : «第十三条の三の事実») : Decidable («第十三条の三
 /-- 第二項: 銀行は、前項第四号の規定による書面の交付に代えて、次項で定めるところにより、当該預金者等の承諾を得て、
 商品情報を電磁的方法により提供することができる。この場合において、当該銀行は、当該書面を交付したものとみなす。
 電磁的方法により提供した情報は、前項第四号の書面に記載すべき商品情報（イ〜ル）である。 -/
-@[provision "13_3/2", term "商品情報の電磁的方法による提供" en "provision of product information by electronic means"]
+@[provision "13_3/2", term "商品情報の電磁的方法による提供" paraphrase "商品情報を電磁的方法により提供することができる" en "provision of product information by electronic means"]
 def «第十三条の三第二項_書面を交付したものとみなす» (x : «第十三条の三の事実») : Prop :=
   «第十三条の三_銀行である» x ∧ «第十三条の三_相手方が預金者等である受入れ» x ∧
     x.«第十三条の三_電磁的方法による提供».«第十三条の三_商品情報を電磁的方法により提供した» = true ∧
@@ -689,7 +722,7 @@ instance (w : «関係者») (b : «主体») (k : «第十三条の三_提供�
 する電子決済等取扱業者又は金融サービス仲介業者（預金等媒介業務を行う者に限る。）が預金者等に対し第一項各号に掲げる
 方法により情報の提供を行つたときは、同項の規定にかかわらず、当該預金者等に対し、同項各号に掲げる方法により情報の
 提供を行うことを要しない。 -/
-@[provision "13_3/5", term "銀行代理業者等による情報の提供" en "provision of information by bank agents, etc."]
+@[provision "13_3/5", term "銀行代理業者等による情報の提供" paraphrase "預金者等に対し第一項各号に掲げる方法により情報の提供を行つた" en "provision of information by bank agents, etc."]
 def «第十三条の三第五項_情報の提供を要しない» (x : «第十三条の三の事実») : Prop :=
   «第十三条の三_銀行である» x ∧ «第十三条の三_相手方が預金者等である受入れ» x ∧
     ∃ o ∈ x.«第十三条の三_他の者による提供の一覧»,
@@ -705,7 +738,7 @@ instance (x : «第十三条の三の事実») : Decidable («第十三条の三
 
 /-- 第一項: 銀行は、法第十二条の二第一項の規定により預金者等に対する情報の提供を行う場合には、第一項各号に掲げる方法
 により行うものとする（第五項の場合を除く。期限の定めはない。）。 -/
-@[provision "13_3/1", term "預金者等に対する情報の提供の方法" en "method of providing information to depositors, etc."]
+@[provision "13_3/1", term "預金者等に対する情報の提供の方法" paraphrase "次に掲げる方法により行うものとする" en "method of providing information to depositors, etc."]
 def «第十三条の三第一項_各号に掲げる方法により行う義務» (x : «第十三条の三の事実») : Option Deadline :=
   if («第十二条の二第一項の情報提供義務» x.«第十三条の三_法第十二条の二の事実» x.«第十三条の三_受入れ»).isSome
       = true ∧ ¬ «第十三条の三第五項_情報の提供を要しない» x then

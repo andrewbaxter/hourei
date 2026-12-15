@@ -70,6 +70,9 @@ structure «第三十三条の三の事実» where
   /-- 第二項: 経済産業大臣が、届出があつた事項を包括信用購入あつせん業者登録簿に登録したか。 -/
   «届出があつた事項を包括信用購入あつせん業者登録簿に登録した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_3/1", term "変更があつた第三十二条第一項各号に掲げる事項" paraphrase "第三十二条第一項各号に掲げる事項について変更があつた" en "matters listed in the items of Article 32, paragraph 1 that have changed"] «割賦販売法».«第三十三条の三の事実».«変更があつた第三十二条第一項の事項»
+attribute [provision "33_3/2", term "変更の届出" en "notification of the change"] «割賦販売法».«第三十三条の三の事実».«届出»
+attribute [provision "33_3/2", term "その届出があつた事項を包括信用購入あつせん業者登録簿に登録した" paraphrase "その届出があつた事項を包括信用購入あつせん業者登録簿に登録しなければならない" en "has entered the notified matters in the register of comprehensive credit purchase intermediaries"] «割賦販売法».«第三十三条の三の事実».«届出があつた事項を包括信用購入あつせん業者登録簿に登録した»
 
 namespace «第三十三条の三»
 
@@ -104,7 +107,7 @@ instance (n : «第三十三条の三の届出») : Decidable («遅滞なく届
 
 /-- 第一項: 登録包括信用購入あつせん業者は、第三十二条第一項各号に掲げる事項について変更があつたときは、
 遅滞なく、その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "33_3/1", term "変更の届出（登録包括信用購入あつせん業者）"
+@[provision "33_3/1", term "変更の届出" context "登録包括信用購入あつせん業者"
     en "notification of changes (registered comprehensive credit purchase intermediary)"]
 def «第一項の義務» (x : «第三十三条の三の事実») : Option Deadline :=
   if «登録包括信用購入あつせん業者» x.«登録» ∧ «変更があつた» x then some .withoutDelay else none
@@ -129,8 +132,7 @@ instance (x : «第三十三条の三の事実») : Decidable («前項の規定
 
 /-- 第二項: 経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項を包括信用
 購入あつせん業者登録簿に登録しなければならない（期限の定めはない。）。 -/
-@[provision "33_3/2", term "変更の届出に係る包括信用購入あつせん業者登録簿への登録"
-    en "entry of notified changes in the register of comprehensive credit purchase intermediaries"]
+@[provision "33_3/2", term "変更の届出に係る包括信用購入あつせん業者登録簿への登録" paraphrase "その届出があつた事項を包括信用購入あつせん業者登録簿に登録しなければならない" en "entry of notified changes in the register of comprehensive credit purchase intermediaries"]
 def «第二項の義務» (x : «第三十三条の三の事実») : Option Deadline :=
   if «前項の規定による変更の届出を受理した» x then some .continuing else none
 
@@ -166,8 +168,7 @@ instance (t : «登録申請書の添付書類») : Decidable («第三項_第�
 
 /-- 第三項: 第一項の規定による変更の届出をする場合に、第三十二条第二項の準用により書類を添付しなければ
 ならない（期限の定めはない。）。 -/
-@[provision "33_3/3", applies "32/2", term "変更の届出の添付書類（登録包括信用購入あつせん業者）"
-    en "documents attached to a notification of changes (registered comprehensive credit purchase intermediary)"]
+@[provision "33_3/3", applies "32/2", term "変更の届出の添付書類" context "登録包括信用購入あつせん業者" paraphrase "第一項の規定による変更の届出をする場合に準用する" en "documents attached to a notification of changes (registered comprehensive credit purchase intermediary)"]
 def «第三項の義務» (x : «第三十三条の三の事実») : Option Deadline :=
   if («第一項の義務» x).isSome = true ∧ «届出があつた» x.«届出» then some .continuing else none
 

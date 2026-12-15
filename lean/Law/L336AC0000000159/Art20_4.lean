@@ -38,6 +38,7 @@ structure «承認» where
   /-- 経済産業省令で定めるところにより受けた承認であるか（委任事項）。 -/
   «経済産業省令で定めるところにより受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "20_4/2", term "承認を受けた日" paraphrase "経済産業大臣の承認を受けたとき" en "date on which the approval was received"] «割賦販売法».«第二十条の四».«承認».«承認を受けた日»
 
 /-- 受託者がしようとする一の前受業務保証金の取戻し。 -/
 @[provision "20_4/1"]
@@ -116,8 +117,7 @@ instance («日» : Date) (x : «事実») : Decidable («公示に係る期間�
 /-- 第一項: 前条第二項本文の規定による指示を受けて前受業務保証金を供託した供託委託契約の受託者 r は、同条
 第一項の規定による公示に係る債権の申出をすべき期間内にその申出がなかつた場合には、その供託した前受業務保証金
 k を取り戻すことができる（「日」に）。 -/
-@[provision "20_4/1", term "受託者の前受業務保証金の取戻し（第二項本文の指示による供託）"
-    en "recovery by the trustee of a deposit made on a public-notice instruction"]
+@[provision "20_4/1", term "前受業務保証金の取戻し" context "前条第二項本文の規定による指示を受けて供託" en "recovery by the trustee of a deposit made on a public-notice instruction"]
 def «第一項_取り戻すことができる» («日» : Date) (x : «事実») (r : «第二十条の三».«受託者に関する事実»)
     (k : «第二十条の三».«受託者の供託») : Prop :=
   «当該業者に係る受託者である» x r ∧
@@ -139,8 +139,7 @@ instance («日» : Date) (x : «事実») : Decidable («公示がされてい�
   unfold «公示がされている»; infer_instance
 
 /-- 第二項: 経済産業省令で定めるところにより受けた承認である（委任事項）。 -/
-@[provision "20_4/2", term "経済産業省令で定めるところによる取戻しの承認"
-    en "approval for recovery as specified by Ordinance of METI" status "delegated"]
+@[provision "20_4/2", term "経済産業省令で定めるところによる取戻しの承認" paraphrase "経済産業省令で定めるところにより経済産業大臣の承認を受けた" en "approval for recovery as specified by Ordinance of METI" status "delegated"]
 def «経済産業省令で定めるところによる承認» (a : «承認») : Prop :=
   a.«経済産業省令で定めるところにより受けた»
 
@@ -160,8 +159,7 @@ instance («日» : Date) (t : «取戻し») : Decidable («承認を受けた�
 規定による公示がされている場合にあつては当該公示に係る債権の申出をすべき期間内にその申出がなかつたとき、当該
 公示がされていない場合にあつては経済産業省令で定めるところにより経済産業大臣の承認を受けたときは、その供託した
 前受業務保証金を取り戻すことができる（「日」に）。 -/
-@[provision "20_4/2", term "受託者の前受業務保証金の取戻し（第三項の指示による供託）"
-    en "recovery by the trustee of a deposit made on an instruction under Article 20-3(3)"]
+@[provision "20_4/2", term "前受業務保証金の取戻し" context "前条第三項の規定による指示を受けて供託" en "recovery by the trustee of a deposit made on an instruction under Article 20-3(3)"]
 def «第二項_取り戻すことができる» («日» : Date) (x : «事実») (r : «第二十条の三».«受託者に関する事実»)
     (t : «取戻し») : Prop :=
   «当該業者に係る受託者である» x r ∧
@@ -177,8 +175,7 @@ instance («日» : Date) (x : «事実») (r : «第二十条の三».«受託�
 
 /-- 第三項: 前二項の規定による前受業務保証金の取戻しに関し必要な事項は、法務省令・経済産業省令で定める
 （委任事項）。 -/
-@[provision "20_4/3", term "受託者の前受業務保証金の取戻しに関し法務省令・経済産業省令で定める事項"
-    en "matters on recovery by the trustee specified by Ordinance" status "delegated"]
+@[provision "20_4/3", term "前受業務保証金の取戻しに関し必要な事項" en "matters on recovery by the trustee specified by Ordinance" status "delegated"]
 def «第三項_省令で定めるところに従う» (t : «取戻し») : Prop := t.«省令で定めるところに従う»
 
 instance (t : «取戻し») : Decidable («第三項_省令で定めるところに従う» t) := by

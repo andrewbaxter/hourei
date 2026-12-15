@@ -48,6 +48,7 @@ structure «事実» where
   /-- その販売業者等が締結した包括信用購入あつせんに係る契約（第三十条の二の三）。 -/
   «契約» : «販売業者等が締結した包括信用購入あつせんに係る契約»
   deriving Repr, DecidableEq
+attribute [provision "35_2/1", term "包括信用購入あつせんに係る契約" en "contract relating to comprehensive credit purchase intermediation"] «割賦販売法».«第三十五条の二».«事実».«契約»
 
 /-- 当該登録包括信用購入あつせん業者（第三十四条の三の事実の業者）。 -/
 @[provision "35_2/1"]
@@ -123,8 +124,7 @@ instance (x : «事実») : Decidable («当該業者と契約を締結した販
 /-- 第一項: 登録包括信用購入あつせん業者が登録を取り消され、命令を受け、又は登録を消除されたときは、当該登録包括
 信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者は、将来に向かつてその
 契約を解除することができる（解除は遡及しない。）。 -/
-@[provision "35_2/1", term "販売業者等の契約の解除（包括信用購入あつせん）"
-    en "cancellation by sellers of contracts with a comprehensive credit purchase intermediary"]
+@[provision "35_2/1", term "販売業者等の契約の解除" context "包括信用購入あつせん" paraphrase "将来に向かつてその契約を解除することができる" en "cancellation by sellers of contracts with a comprehensive credit purchase intermediary"]
 def «第一項_将来に向かつて解除することができる» (x : «事実») : Prop :=
   «取消し等があつた» x.«登録の消除の事実» ∧ «当該業者と契約を締結した販売業者等» x
 
@@ -139,8 +139,7 @@ structure «特約» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 前項の規定に反する特約は、無効とする。 -/
-@[provision "35_2/2", term "販売業者等の解除権に反する特約の無効（包括信用購入あつせん）"
-    en "nullity of special agreements contrary to the sellers' right of cancellation (comprehensive)"]
+@[provision "35_2/2", term "販売業者等の解除権に反する特約の無効" context "包括信用購入あつせん" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to the sellers' right of cancellation (comprehensive)"]
 def «第二項_無効である» (s : «特約») : Prop := s.«前項の解除を排除し又は制限する» = true
 
 instance (s : «特約») : Decidable («第二項_無効である» s) := by

@@ -73,6 +73,8 @@ structure «第十六条の八の二の電子決済等取扱業者の事実» wh
   /-- 第一項第一号: 当該電子決済等取扱業者の使用人である者の番号。 -/
   «第十六条の八の二_使用人の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "16_8_2/1/1", term "法第五十二条の六十の四第一項第四号に規定する役員" en "officer of the electronic payment handling service provider"] «銀行法施行令».«第十六条の八の二の電子決済等取扱業者の事実».«第十六条の八の二_役員の番号»
+attribute [provision "16_8_2/1/1", term "使用人" en "employee of the electronic payment handling service provider"] «銀行法施行令».«第十六条の八の二の電子決済等取扱業者の事実».«第十六条の八の二_使用人の番号»
 
 /-- 第一項〜第三項: 密接な関係を有する者であるかを判断する対象の者に関する事実。 -/
 @[provision "16_8_2/1"]
@@ -95,7 +97,7 @@ structure «第十六条の八の二の対象者の事実» where
 
 /-- 第四項: 「会社等」とは、会社、組合その他これらに準ずる事業体（外国におけるこれらに相当するものを含む。）を
 いう。 -/
-@[provision "16_8_2/4", term "会社等（第十六条の八の二）" en "company, etc. (Article 16-8-2)"]
+@[provision "16_8_2/4", term "会社等" context "第十六条の八の二" en "company, etc. (Article 16-8-2)"]
 def «第十六条の八の二_会社等» (r : «第十六条の八の二の会社等の関係の事実») (c : «主体») : Prop :=
   «会社» c ∨ c.«番号» ∈ r.«第十六条の八の二_事業体の別».«組合その他これらに準ずる事業体»
 
@@ -115,7 +117,7 @@ def «第十六条の八の二_第四条の二の判断の事実への読替え�
 /-- 第四項: 「子会社等」とは、親会社等によりその意思決定機関を支配されている他の会社等をいう。親会社等及び子会社等
 又は子会社等が他の会社等の意思決定機関を支配している場合における当該他の会社等は、その親会社等の子会社等と
 みなす。c は会社等 p の子会社等である。 -/
-@[provision "16_8_2/4", term "子会社等（第十六条の八の二）" en "subsidiary company, etc. (Article 16-8-2)"]
+@[provision "16_8_2/4", term "子会社等" context "第十六条の八の二" en "subsidiary company, etc. (Article 16-8-2)"]
 def «第十六条の八の二_子会社等» (w : «関係者») (r : «第十六条の八の二の会社等の関係の事実») (p c : «主体») :
     Prop :=
   «第十六条の八の二_会社等» r p ∧ «第十六条の八の二_会社等» r c ∧
@@ -127,7 +129,7 @@ instance (w : «関係者») (r : «第十六条の八の二の会社等の関�
 
 /-- 第四項: 「親会社等」とは、他の会社等の財務及び営業又は事業の方針を決定する機関（意思決定機関）を支配している
 会社等として内閣府令で定めるものをいう。p は会社等 c の親会社等である。 -/
-@[provision "16_8_2/4", term "親会社等（第十六条の八の二）" en "parent company, etc. (Article 16-8-2)"]
+@[provision "16_8_2/4", term "親会社等" context "第十六条の八の二" en "parent company, etc. (Article 16-8-2)"]
 def «第十六条の八の二_親会社等» (w : «関係者») (r : «第十六条の八の二の会社等の関係の事実») (p c : «主体») :
     Prop :=
   «第十六条の八の二_子会社等» w r p c
@@ -140,7 +142,7 @@ instance (w : «関係者») (r : «第十六条の八の二の会社等の関�
 当該会社等の役員若しくは使用人である者若しくはこれらであつた者の就任、融資、債務の保証若しくは担保の提供、
 技術の提供又は営業上若しくは事業上の取引等を通じて、財務及び営業又は事業の方針の決定に対して重要な影響を与える
 ことができる他の会社等（子会社等を除く。）として内閣府令で定めるものをいう。c は会社等 p の関連会社等である。 -/
-@[provision "16_8_2/5", term "関連会社等（第十六条の八の二）" en "affiliated company, etc. (Article 16-8-2)"]
+@[provision "16_8_2/5", term "関連会社等" context "第十六条の八の二" en "affiliated company, etc. (Article 16-8-2)"]
 def «第十六条の八の二_関連会社等» (w : «関係者») (r : «第十六条の八の二の会社等の関係の事実») (p c : «主体») :
     Prop :=
   «第十六条の八の二_会社等» r p ∧ «第十六条の八の二_会社等» r c ∧
@@ -155,8 +157,7 @@ instance (w : «関係者») (r : «第十六条の八の二の会社等の関�
 /-- 第六項: 第一項第三号及び第二項第四号に規定する議決権の保有の判定に関し必要な事項は、その保有の態様その他の
 事情を勘案して、内閣府令（施行規則第三十四条の六十三の二十五、未符号化）で定める。s が会社等 c について保有する
 議決権の数。内閣府令が符号化されるまでは関係者の議決権の保有（第二条）による。 -/
-@[provision "16_8_2/6", term "第十六条の八の二の議決権の保有の判定"
-    en "determination of holding of voting rights (Article 16-8-2)" status "delegated"]
+@[provision "16_8_2/6", term "保有する議決権の数" paraphrase "議決権の保有の判定" en "number of voting rights held" status "delegated"]
 def «第十六条の八の二_保有する議決権の数» (w : «関係者») (s c : «主体») : Nat :=
   «保有する議決権の数» w s c
 
@@ -180,7 +181,7 @@ instance (y : «第十六条の八の二の電子決済等取扱業者の事実�
 
 /-- 第一項第三号: 当該電子決済等取扱業者の総株主の議決権の百分の五十を超える議決権を保有する個人（「特定個人
 株主」）（第一号に掲げる者を除く。）。 -/
-@[provision "16_8_2/1/3", term "特定個人株主（第十六条の八の二）"
+@[provision "16_8_2/1/3", term "特定個人株主" context "第十六条の八の二"
     en "specified individual shareholder (Article 16-8-2)"]
 def «第十六条の八の二_特定個人株主» (y : «第十六条の八の二の電子決済等取扱業者の事実») (s : «主体») : Prop :=
   «民法».«個人» s.«人» ∧
@@ -217,9 +218,7 @@ instance (y : «第十六条の八の二の電子決済等取扱業者の事実�
   unfold «第十六条の八の二第三項第二号の者»; infer_instance
 
 /-- 第三項: 内閣府令で定める者（子法人等から除かれるもの）に該当する（委任事項）。 -/
-@[provision "16_8_2/3", term "子法人等から除かれる内閣府令で定める者（第十六条の八の二）"
-    en "persons excluded from subsidiary entities by Cabinet Office Ordinance (Article 16-8-2)"
-    status "delegated"]
+@[provision "16_8_2/3", term "内閣府令で定める者" context "子法人等から除かれる者" en "person specified by Cabinet Office Ordinance who is excluded from subsidiary entities" status "delegated"]
 def «第十六条の八の二第三項_内閣府令で定める者» (z : «第十六条の八の二の対象者の事実») : Prop :=
   z.«第十六条の八の二_第三項の内閣府令で定める者に該当する» = true
 
@@ -228,7 +227,7 @@ instance (z : «第十六条の八の二の対象者の事実») : Decidable («
 
 /-- 第三項: 第一項第二号の「子法人等」とは、当該電子決済等取扱業者の子会社等（第一号）及び関連会社等（第二号）
 （内閣府令で定める者を除く。）をいう。 -/
-@[provision "16_8_2/3", term "子法人等（第十六条の八の二）" en "subsidiary entity (Article 16-8-2)"]
+@[provision "16_8_2/3", term "子法人等" context "第十六条の八の二" en "subsidiary entity (Article 16-8-2)"]
 def «第十六条の八の二_子法人等» (y : «第十六条の八の二の電子決済等取扱業者の事実»)
     (z : «第十六条の八の二の対象者の事実») : Prop :=
   ¬ «第十六条の八の二第三項_内閣府令で定める者» z ∧
@@ -328,9 +327,7 @@ instance (y : «第十六条の八の二の電子決済等取扱業者の事実�
   unfold «第十六条の八の二第二項第四号の者»; infer_instance
 
 /-- 第二項: 内閣府令で定める者（親法人等から除かれるもの）に該当する（委任事項）。 -/
-@[provision "16_8_2/2", term "親法人等から除かれる内閣府令で定める者（第十六条の八の二）"
-    en "persons excluded from parent entities by Cabinet Office Ordinance (Article 16-8-2)"
-    status "delegated"]
+@[provision "16_8_2/2", term "内閣府令で定める者" context "親法人等から除かれる者" en "person specified by Cabinet Office Ordinance who is excluded from parent entities" status "delegated"]
 def «第十六条の八の二第二項_内閣府令で定める者» (z : «第十六条の八の二の対象者の事実») : Prop :=
   z.«第十六条の八の二_第二項の内閣府令で定める者に該当する» = true
 
@@ -338,7 +335,7 @@ instance (z : «第十六条の八の二の対象者の事実») : Decidable («
   unfold «第十六条の八の二第二項_内閣府令で定める者»; infer_instance
 
 /-- 第二項: 前項第二号の「親法人等」とは、第一号から第四号までに掲げる者（内閣府令で定める者を除く。）をいう。 -/
-@[provision "16_8_2/2", term "親法人等（第十六条の八の二）" en "parent entity (Article 16-8-2)"]
+@[provision "16_8_2/2", term "親法人等" context "第十六条の八の二" en "parent entity (Article 16-8-2)"]
 def «第十六条の八の二_親法人等» (y : «第十六条の八の二の電子決済等取扱業者の事実»)
     (z : «第十六条の八の二の対象者の事実») : Prop :=
   ¬ «第十六条の八の二第二項_内閣府令で定める者» z ∧
@@ -364,7 +361,7 @@ instance (y : «第十六条の八の二の電子決済等取扱業者の事実�
   unfold «第十六条の八の二第一項第二号の者»; infer_instance
 
 /-- 第一項第四号: 前三号に掲げる者に準ずる者として内閣府令で定める者（委任事項）。 -/
-@[provision "16_8_2/1/4", term "前三号に掲げる者に準ずる者として内閣府令で定める者（第十六条の八の二）"
+@[provision "16_8_2/1/4", term "前三号に掲げる者に準ずる者として内閣府令で定める者" context "第十六条の八の二"
     en "persons equivalent to the preceding items specified by Cabinet Office Ordinance (Article 16-8-2)"
     status "delegated"]
 def «第十六条の八の二第一項第四号の者» (z : «第十六条の八の二の対象者の事実») : Prop :=
@@ -374,9 +371,7 @@ instance (z : «第十六条の八の二の対象者の事実») : Decidable («
   unfold «第十六条の八の二第一項第四号の者»; infer_instance
 
 /-- 第一項柱書: その他内閣府令で定める者（施行規則第三十四条の六十三の二十三、委任事項）。 -/
-@[provision "16_8_2/1", term "密接な関係を有する者から除かれる内閣府令で定める者（第十六条の八の二）"
-    en "persons excluded from closely related persons by Cabinet Office Ordinance (Article 16-8-2)"
-    status "delegated"]
+@[provision "16_8_2/1", term "その他内閣府令で定める者" context "密接な関係を有する者から除かれる者" en "person specified by Cabinet Office Ordinance who is excluded from closely related persons" status "delegated"]
 def «第十六条の八の二第一項_内閣府令で定める者» (z : «第十六条の八の二の対象者の事実») : Prop :=
   z.«第十六条の八の二_第一項柱書の内閣府令で定める者に該当する» = true
 
@@ -386,8 +381,7 @@ instance (z : «第十六条の八の二の対象者の事実») : Decidable («
 /-- 第一項: 法第五十二条の六十の十三に規定する政令で定める者は、銀行等（法第五十二条の六十の二第一項に規定する
 銀行等）その他内閣府令で定める者以外の者であつて、当該電子決済等取扱業者（法第二条第十八項）について次の各号に
 掲げるものとする。 -/
-@[provision "16_8_2/1", term "電子決済等取扱業者と密接な関係を有する者（第十六条の八の二）"
-    en "person closely related to an electronic payment handling service provider (Article 16-8-2)", defines «銀行法».«第五十二条の六十の十三_密接な関係を有する者として政令で定める者»]
+@[provision "16_8_2/1", term "政令で定める者" context "電子決済等取扱業者と密接な関係を有する者" en "person closely related to an electronic payment handling service provider", defines «銀行法».«第五十二条の六十の十三_密接な関係を有する者として政令で定める者»]
 def «第十六条の八の二第一項_政令で定める者» (y : «第十六条の八の二の電子決済等取扱業者の事実»)
     (z : «第十六条の八の二の対象者の事実») : Prop :=
   «電子決済等取扱業者» y.«第十六条の八の二_関係者» y.«第十六条の八の二_電子決済等取扱業者» ∧

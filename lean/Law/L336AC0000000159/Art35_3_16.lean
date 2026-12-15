@@ -176,6 +176,10 @@ structure «勧誘に際しての行為» where
   /-- 役務の提供を受ける者又は購入者がその行為により誤認をしたか。 -/
   «誤認をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_16/1", term "行為の態様" paraphrase "不実のことを告げる行為" en "type of act"] «割賦販売法».«第三十五条の三の十六».«勧誘に際しての行為».«態様»
+attribute [provision "35_3_16/1", term "次に掲げる事項" en "matter to which the act related"] «割賦販売法».«第三十五条の三の十六».«勧誘に際しての行為».«事項»
+attribute [provision "35_3_16/1", term "勧誘をするに際してした" paraphrase "個別信用購入あつせん関係受領契約の締結について勧誘をするに際し" en "was done by the seller or service provider when soliciting the conclusion of the receipt contract"] «割賦販売法».«第三十五条の三の十六».«勧誘に際しての行為».«販売業者等が勧誘をするに際してした»
+attribute [provision "35_3_16/1", term "誤認をした" paraphrase "当該告げられた内容が事実であるとの誤認をし" en "has led the purchaser or service recipient into a misunderstanding"] «割賦販売法».«第三十五条の三の十六».«勧誘に際しての行為».«誤認をした»
 
 /-- 第三十五条の三の十六の判断に必要な事実。 -/
 @[provision "35_3_16/1"]
@@ -237,8 +241,7 @@ instance (asOf : Date) (x : «事実») : Decidable («第七項の準用_取消
 
 /-- 第一項: 購入者又は役務の提供を受ける者は、…これらによつて当該契約の申込み又はその承諾の意思表示をしたときは、
 これを取り消すことができる（`asOf` の日において。第二項で準用する第三十五条の三の十三第七項の期間内に限る。）。 -/
-@[provision "35_3_16/1", term "業務提供誘引販売個人契約に係る個別信用購入あつせん関係受領契約の取消し"
-    en "rescission of a receipt contract related to a business opportunity sales contract with an individual"]
+@[provision "35_3_16/1", term "個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示の取消し" context "業務提供誘引販売個人契約" en "rescission of the offer or acceptance of a receipt contract related to a business opportunity sales contract with an individual"]
 def «第一項_取り消すことができる» (asOf : Date) (x : «事実») : Prop :=
   «第一項の取消しの原因» x ∧ ¬ «第七項の準用_取消権が時効によつて消滅した» asOf x
 

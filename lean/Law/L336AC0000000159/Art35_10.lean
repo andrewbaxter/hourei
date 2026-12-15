@@ -51,6 +51,9 @@ structure «受託した供託委託契約» where
   /-- 第二号: 当該事業年度においてこの契約について受領した委託手数料の額（円）。 -/
   «当該事業年度において受領した委託手数料の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "35_10/1/1", term "契約期間の末日" paraphrase "当該供託委託契約の契約期間" en "last day of the contract period"] «割賦販売法».«受託した供託委託契約».«契約期間の末日»
+attribute [provision "35_10/1/1", term "まだ経過していない期間に対応する委託手数料の総額" en "total amount of commission fees corresponding to the unexpired period"] «割賦販売法».«受託した供託委託契約».«未経過期間に対応する委託手数料の額»
+attribute [provision "35_10/1/2", term "当該事業年度において受領した委託手数料の総額" en "total amount of commission fees received in the business year"] «割賦販売法».«受託した供託委託契約».«当該事業年度において受領した委託手数料の額»
 
 /-- 第三十五条の十: 一の事業年度の責任準備金の計上に関する事実。 -/
 @[provision "35_10/1"]
@@ -68,6 +71,10 @@ structure «責任準備金の計上の事実» where
   /-- 責任準備金として計上した額（円）。 -/
   «計上した責任準備金の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "35_10/1/2", term "当該前受業務保証金の供託による委託者からの収入金" en "income from the consignor for the deposit of the advance-payment business security deposit"] «割賦販売法».«責任準備金の計上の事実».«当該前受業務保証金の供託による委託者からの収入金の額»
+attribute [provision "35_10/1/2", term "当該委託手数料に係る供託委託契約のために積み立てるべき供託備金" en "deposit reserve to be accumulated for the deposit entrustment contracts relating to the commission fees"] «割賦販売法».«責任準備金の計上の事実».«当該委託手数料に係る供託委託契約のために積み立てるべき供託備金の額»
+attribute [provision "35_10/1/2", term "当該事業年度の事業費" en "business expenses for the business year"] «割賦販売法».«責任準備金の計上の事実».«当該事業年度の事業費»
+attribute [provision "35_10/1", term "責任準備金として計上した額" paraphrase "責任準備金として計上" en "amount recorded as the liability reserve"] «割賦販売法».«責任準備金の計上の事実».«計上した責任準備金の額»
 
 /-- 第三十五条の十: 受託した契約が供託委託契約（第十八条の三第四項）である。 -/
 @[provision "35_10/1"]
@@ -154,7 +161,7 @@ def «責任準備金として計上すべき金額» (x : «責任準備金の�
 /-- 第三十五条の十: 指定受託機関は、事業年度末においてまだ経過していない供託委託契約があるときは、
 次の各号に掲げる金額のうちいずれか多い金額を、事業年度ごとに責任準備金として計上しなければなら
 ない。その事業年度について継続する義務。 -/
-@[provision "35_10/1", term "責任準備金の計上" en "recording of the liability reserve"]
+@[provision "35_10/1", term "責任準備金の計上" paraphrase "責任準備金として計上しなければならない" en "recording of the liability reserve"]
 def «責任準備金の計上義務» (x : «責任準備金の計上の事実») : Option Deadline :=
   if «指定受託機関» x.«事業年度».«受託機関» ∧ «未経過の供託委託契約がある» x then some .continuing else none
 

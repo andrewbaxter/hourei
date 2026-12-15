@@ -108,6 +108,8 @@ structure «第十七条の二の二_事務所等» where
   /-- 事務所等の所在。 -/
   «第十七条の二の二_事務所等の所在» : «第十七条の二の二_施設の所在»
   deriving Repr, DecidableEq
+attribute [provision "17_2_2/3", term "事務所等の番号" paraphrase "事務所その他の施設" en "number of the office, etc."] «銀行法施行令».«第十七条の二の二_事務所等».«第十七条の二の二_事務所等の番号»
+attribute [provision "17_2_2/3", term "事務所等の所在地" paraphrase "従たる事務所等の所在地" en "location of the office, etc."] «銀行法施行令».«第十七条の二の二_事務所等».«第十七条の二の二_事務所等の所在»
 
 /-- 長官権限の行使の相手方。 -/
 @[provision "17_2_2/3"]
@@ -146,6 +148,12 @@ structure «第十七条の二の二の長官権限の行使» where
   /-- 第四項: 当該長官権限が、金融庁長官の指定するものであるか。 -/
   «第十七条の二の二_金融庁長官の指定するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_2_2/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_行使する長官権限»
+attribute [provision "17_2_2/1", term "主たる事務所等である事務所等の番号" paraphrase "主たる事務所等" en "number of the office, etc. that is the principal office, etc."] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_主たる事務所等の番号»
+attribute [provision "17_2_2/6", term "国内における主たる事務所等である事務所等の番号" paraphrase "国内における主たる事務所等" en "number of the office, etc. that is the principal office, etc. in Japan"] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_国内における主たる事務所等の番号»
+attribute [provision "17_2_2/2", term "銀行又は銀行持株会社の本店又は主たる事務所の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the head office or principal office of the bank or bank holding company"] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_銀行等の本店等の所在地を管轄する財務局等»
+attribute [provision "17_2_2/3", term "権限の相手方" paraphrase "従たる事務所等の所在地" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_権限の相手方»
+attribute [provision "17_2_2/4", term "金融庁長官の指定する" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の二の二の長官権限の行使».«第十七条の二の二_金融庁長官の指定するものである»
 
 /-! ## 第一項各号 -/
 
@@ -309,8 +317,7 @@ instance (x : «第十七条の二の二の長官権限の行使») :
 
 /-- 第一項本文: 銀行議決権大量保有者に関する長官権限のうち第一項各号に掲げるもの（第四項の指定するものを除く。）
 は、主たる事務所等の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
-@[provision "17_2_2/1", term "銀行議決権大量保有者に関する長官権限の委任"
-    en "delegation of Commissioner's authority over large-volume holders of bank voting rights", defines part «銀行法».«政令による再委任»]
+@[provision "17_2_2/1", term "銀行議決権大量保有者に関する長官権限の委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する" en "delegation of Commissioner's authority over large-volume holders of bank voting rights", defines part «銀行法».«政令による再委任»]
 def «第十七条の二の二第一項_財務局長等に委任される» (x : «第十七条の二の二の長官権限の行使») : Prop :=
   «第十七条の二の二_銀行議決権大量保有者である» x ∧
   «第十七条の二の二第一項各号に掲げる長官権限» x.«第十七条の二の二_行使する長官権限» ∧
@@ -424,8 +431,7 @@ instance (x : «第十七条の二の二の長官権限の行使») (a : «第�
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更
 したときも、同様とする。期限の定めはない（前条第五項と同じ形の義務）。 -/
-@[provision "17_2_2/5", term "銀行議決権大量保有者に関する指定の告示"
-    en "public notice of designation concerning large-volume holders"]
+@[provision "17_2_2/5", term "銀行議決権大量保有者に関する指定の告示" paraphrase "その旨を告示する" en "public notice of designation concerning large-volume holders"]
 def «第十七条の二の二第五項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   «第十七条の二第五項_告示義務» y
 

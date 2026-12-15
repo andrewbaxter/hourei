@@ -35,6 +35,8 @@ structure «第十六条の三_譲渡の額» where
   /-- 当該事業の一部の譲渡に伴い譲渡する負債の額（譲渡の直前における帳簿価額、円）。 -/
   «第十六条の三_譲渡する負債の直前の帳簿価額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "16_3/1/1", term "譲渡する資産の額" paraphrase "譲渡する資産又は負債の額" en "book value of the assets transferred, immediately before the transfer"] «銀行法施行令».«第十六条の三_譲渡の額».«第十六条の三_譲渡する資産の直前の帳簿価額»
+attribute [provision "16_3/1/1", term "譲渡する負債の額" paraphrase "譲渡する資産又は負債の額" en "book value of the liabilities transferred, immediately before the transfer"] «銀行法施行令».«第十六条の三_譲渡の額».«第十六条の三_譲渡する負債の直前の帳簿価額»
 
 /-- 第一項第二号: 当該銀行持株会社が事業の一部を譲り受ける場合の額（第二項により、譲り受ける資産又は負債は
 当該譲受けの際に付すこととなる帳簿価額）。 -/
@@ -45,6 +47,8 @@ structure «第十六条の三_譲受けの額» where
   /-- 当該事業の一部の譲受けに伴い譲り受ける負債の額（譲受けの際に付すこととなる帳簿価額、円）。 -/
   «第十六条の三_譲り受ける負債の付すこととなる帳簿価額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "16_3/1/2", term "譲り受ける資産の額" paraphrase "譲り受ける資産又は負債の額" en "book value to be assigned to the assets acquired"] «銀行法施行令».«第十六条の三_譲受けの額».«第十六条の三_譲り受ける資産の付すこととなる帳簿価額»
+attribute [provision "16_3/1/2", term "譲り受ける負債の額" paraphrase "譲り受ける資産又は負債の額" en "book value to be assigned to the liabilities acquired"] «銀行法施行令».«第十六条の三_譲受けの額».«第十六条の三_譲り受ける負債の付すこととなる帳簿価額»
 
 /-- 第一項柱書: 当該事業の譲渡又は譲受けにおける当該銀行持株会社の立場（事業の一部を譲渡するか、事業の一部を
 譲り受けるか、そのいずれでもない（事業の全部の譲渡又は譲受け）か。互いに排他的である。）。 -/
@@ -73,6 +77,10 @@ structure «第十六条の三の事実» where
   /-- 当該事業の譲渡又は譲受けにおける当該銀行持株会社の立場と額。 -/
   «第十六条の三_立場» : «第十六条の三_当該銀行持株会社の立場»
   deriving Repr, DecidableEq
+attribute [provision "16_3/1/1", term "当該銀行持株会社" en "bank holding company concerned"] «銀行法施行令».«第十六条の三の事実».«第十六条の三_当該銀行持株会社の番号»
+attribute [provision "16_3/2", term "総資産の額" paraphrase "総資産若しくは総負債の額" en "book value of total assets immediately before the transfer or acquisition"] «銀行法施行令».«第十六条の三の事実».«第十六条の三_当該銀行持株会社の総資産の直前の帳簿価額»
+attribute [provision "16_3/2", term "総負債の額" paraphrase "総資産若しくは総負債の額" en "book value of total liabilities immediately before the transfer or acquisition"] «銀行法施行令».«第十六条の三の事実».«第十六条の三_当該銀行持株会社の総負債の直前の帳簿価額»
+attribute [provision "16_3/1", term "事業の譲渡又は譲受けにおける立場" paraphrase "次に掲げる事業の譲渡又は譲受け" en "role in the business transfer or acquisition"] «銀行法施行令».«第十六条の三の事実».«第十六条の三_立場»
 
 /-! ## 第二項 額の基準 -/
 
@@ -151,8 +159,7 @@ instance (x : «第十六条の三の事実») : Decidable («第十六条の三
 
 /-- 第一項: 法第五十二条の三十五第三項に規定する政令で定めるもの（金融庁長官の認可を要しない事業の譲渡又は
 譲受け）は、銀行持株会社を当事者とする事業の譲渡又は譲受けで、次に掲げるもの（第一号又は第二号）とする。 -/
-@[provision "16_3/1", term "認可を要しない銀行持株会社に係る事業の譲渡又は譲受け"
-    en "business transfers of a bank holding company not requiring authorization"]
+@[provision "16_3/1", term "政令で定めるもの" context "銀行持株会社に係る事業の譲渡又は譲受けで金融庁長官の認可を要しないもの" en "business transfers of a bank holding company not requiring authorization"]
 def «第十六条の三第一項の事業の譲渡又は譲受け» (x : «第十六条の三の事実») : Prop :=
   «第十六条の三_銀行持株会社を当事者とする事業の譲渡又は譲受け» x ∧
     («第十六条の三第一項第一号の事業の一部の譲渡» x ∨ «第十六条の三第一項第二号の事業の一部の譲受け» x)

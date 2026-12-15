@@ -104,6 +104,8 @@ structure «登録の取消し» where
   /-- 取消しの日（処分のあつた日）。 -/
   «取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "33_2/1/5", term "取消しの根拠" paraphrase "第三十四条の二第一項又は第二項の規定により登録を取り消され" en "legal basis of the revocation"] «割賦販売法».«第三十三条の二».«登録の取消し».«根拠»
+attribute [provision "33_2/1/5", term "取消しの日" en "date of the revocation"] «割賦販売法».«第三十三条の二».«登録の取消し».«取消しの日»
 
 /-- 第六号・第七号ハ: 罰金の刑がこの法律の規定によるものでないときの、その根拠となる法令。 -/
 @[provision "33_2/1/7/3"]
@@ -132,6 +134,7 @@ structure «刑の記録» where
   /-- この法律の規定によるものでないときの根拠法令（この法律の規定による刑については問わない。）。 -/
   «この法律以外の根拠法令» : «この法律以外の根拠法令»
   deriving Repr, DecidableEq
+attribute [provision "33_2/1/6", term "この法律以外の根拠法令" paraphrase "貸金業法（昭和五十八年法律第三十二号）" en "law other than this Act under which the sentence was imposed"] «割賦販売法».«第三十三条の二».«刑の記録».«この法律以外の根拠法令»
 
 /-- 第七号ニ: その者が役員であつた登録包括信用購入あつせん業者が受けた登録の取消し。 -/
 @[provision "33_2/1/7/4"]
@@ -141,9 +144,10 @@ structure «役員であつた登録包括信用購入あつせん業者の登�
   /-- その者がその登録包括信用購入あつせん業者の役員を退いた日。処分のあつた日に在任していれば none。 -/
   «役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "33_2/1/7/4", term "役員を退いた日" paraphrase "その処分のあつた日前三十日以内にその登録包括信用購入あつせん業者の役員であつた者" en "date of leaving office as an officer"] «割賦販売法».«第三十三条の二».«役員であつた登録包括信用購入あつせん業者の登録の取消し».«役員を退いた日»
 
 /-- 第七号: 法人の役員等（役員に当たるかが問われる者）一人に関する事実。 -/
-@[provision "33_2/1/7"]
+@[provision "33_2/1/7", party, aspect «役員等» «自然人» «暴力団員との関係»]
 structure «役員等の事実» where
   /-- その者と法人における地位（役員であるかは第三十二条第一項第四号括弧書による。）。 -/
   «役員等» : «法人の役員等»
@@ -184,6 +188,7 @@ structure «法人としての事実» where
   定める体制が整備されていると認められるか（委任事項。判断を要する。）。 -/
   «経済産業省令で定める体制が整備されていると認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_2/1/2", term "国内に営業所を有する" paraphrase "国内に営業所を有しない" en "has a business office in Japan"] «割賦販売法».«第三十三条の二».«法人としての事実».«国内に営業所を有する»
 
 /-- 第三号: 政令の定め。 -/
 @[provision "33_2/1/3"]
@@ -197,9 +202,7 @@ structure «政令で定める金額の定め» where
 
 /-- 第三号: 包括信用購入あつせん関係販売業者又は包括信用購入あつせん関係役務提供事業者を保護するため必要
 かつ適当であると認められる金額で政令で定めるもの（割賦販売法施行令が定める。）。 -/
-@[provision "33_2/1/3", term "包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額"
-    en "minimum capital for registration of comprehensive credit purchase intermediaries specified by Cabinet Order"
-    status "delegated"]
+@[provision "33_2/1/3", term "包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額" paraphrase "必要かつ適当であると認められる金額で政令で定めるもの" en "minimum capital for registration of comprehensive credit purchase intermediaries specified by Cabinet Order" status "delegated"]
 def «政令で定める金額» (g : «政令で定める金額の定め») : Nat :=
   g.«包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額»
 
@@ -212,8 +215,7 @@ def «資産の合計額» (f : «法人としての事実») : Nat := «第十�
 def «負債の合計額» (f : «法人としての事実») : Nat := «第十五条».«負債の合計額» f.«財務»
 
 /-- 第九号: 暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれ（判断を要する事項）。 -/
-@[provision "33_2/1/9", term "暴力団員等を業務に従事させ又は補助者として使用するおそれ"
-    en "risk of engaging organized crime group members, etc. in the business" status "open"]
+@[provision "33_2/1/9", term "暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれ" en "risk of engaging organized crime group members, etc. in the business" status "open"]
 def «暴力団員等を使用するおそれがある» (f : «法人としての事実») : Prop :=
   f.«暴力団員等をその業務に従事させ又は補助者として使用するおそれがある» = true
 
@@ -222,9 +224,7 @@ instance (f : «法人としての事実») : Decidable («暴力団員等を使
 
 /-- 第十号: 包括信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる
 相当の理由がある法人として経済産業省令で定めるもの（割賦販売法施行規則が定める。）。 -/
-@[provision "33_2/1/10", term "不正又は不誠実な行為をするおそれがある法人として経済産業省令で定めるもの（包括信用購入あつせん）"
-    en "juridical person specified by METI Order as likely to commit wrongful or unfaithful acts (comprehensive credit purchase intermediation)"
-    status "delegated"]
+@[provision "33_2/1/10", term "不正又は不誠実な行為をするおそれがあると認めるに足りる相当の理由がある法人として経済産業省令で定めるもの" context "包括信用購入あつせん" en "juridical person specified by METI Order as likely to commit wrongful or unfaithful acts (comprehensive credit purchase intermediation)" status "delegated"]
 def «不正又は不誠実な行為をするおそれがある法人» (f : «法人としての事実») : Prop :=
   f.«不正又は不誠実な行為をするおそれがある法人として経済産業省令で定めるものに該当する» = true
 
@@ -489,6 +489,12 @@ structure «登録の申請の審査に関する事実» where
   /-- 第二項（第十五条第三項の準用）: 通知に拒否の理由を示したか。 -/
   «拒否の理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_2/1", term "申請書又はその添付書類のうちに重要な事項について虚偽の記載がある" paraphrase "重要な事項について虚偽の記載があり" en "has a false statement on an important matter in the application or its attached documents"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«申請書又は添付書類に重要な事項について虚偽の記載がある»
+attribute [provision "33_2/1", term "重要な事実の記載が欠けている" en "lacks a statement of an important fact in the application or its attached documents"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«申請書又は添付書類に重要な事実の記載が欠けている»
+attribute [provision "33_2/1", term "経済産業大臣の処分" paraphrase "その登録を拒否しなければならない" en "disposition of the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«処分»
+attribute [provision "33_2/2", term "登録を拒否した旨を通知した日" paraphrase "第十五条第二項及び第三項の規定" en "date of notifying the applicant of the refusal of registration"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«登録を拒否した旨を通知した日»
+attribute [provision "33_2/2", term "遅滞なく登録を拒否した旨を通知した" paraphrase "第十五条第二項及び第三項の規定" en "has notified the applicant of the refusal without delay"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«拒否の旨を遅滞なく通知した»
+attribute [provision "33_2/2", term "拒否の理由を示した" paraphrase "第十五条第二項及び第三項の規定" en "has stated the reasons for the refusal"] «割賦販売法».«第三十三条の二».«登録の申請の審査に関する事実».«拒否の理由を示した»
 
 /-- 第一項: 第三十二条第一項の申請書を提出した者（第三十一条の登録を受けようとする者が、申請書を経済産業大臣に
 提出した。）。 -/
@@ -511,8 +517,7 @@ instance (x : «登録の申請の審査に関する事実») : Decidable («申
 
 /-- 第一項: 申請書を提出した者が各号のいずれかに該当するとき、又は申請書等に虚偽の記載等があるとき（登録を
 拒否すべき場合）。 -/
-@[provision "33_2/1", term "包括信用購入あつせん業者の登録の拒否"
-    en "refusal of registration of comprehensive credit purchase intermediaries"]
+@[provision "33_2/1", term "包括信用購入あつせん業者の登録の拒否" paraphrase "その登録を拒否しなければならない" en "refusal of registration of comprehensive credit purchase intermediaries"]
 def «登録を拒否すべき場合» («基準日» : Date) (x : «登録の申請の審査に関する事実») : Prop :=
   «第三十二条第一項の申請書を提出した者» x ∧
   («各号のいずれかに該当する» «基準日» x.«申請».«申請».«申請者» x.«法人としての事実» x.«政令» ∨

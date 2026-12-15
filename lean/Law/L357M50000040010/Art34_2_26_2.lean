@@ -55,13 +55,13 @@ structure «第三十四条の二の二十六の二の事実» where
   表明があつたか（外貨預金等に係る場合に限つて問う。）。 -/
   «第三十四条の二の二十六の二_情報の提供を要しない旨の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_26_2/1", term "情報の提供を要しない旨の意思の表明があつた" en "has received the customer's statement that provision of the information is not required"] «銀行法施行規則».«第三十四条の二の二十六の二の事実».«第三十四条の二の二十六の二_情報の提供を要しない旨の意思の表明があつた»
 
 /-! ## 第一項 -/
 
 /-- 第一項: その締結の代理又は媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号
 （第一号、第十一号及び第十七号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）。 -/
-@[provision "34_2_26_2/1", term "外貨預金等に係る特定預金等契約の特則の場合（外国銀行代理銀行）"
-    en "case of the special rule for specified deposit contracts relating to foreign currency deposits (foreign bank agency bank)"]
+@[provision "34_2_26_2/1", term "特定預金等契約が外貨預金等に係るものである場合" en "case where the specified deposit contract relates to foreign currency deposits"]
 def «第三十四条の二の二十六の二の場合» (x : «第三十四条の二の二十六の二の事実») : Prop :=
   «第十四条の十一の二十六の二_外貨預金等に係る» x.«第三十四条の二の二十六の二_外貨預金等の判定» ∧
   x.«第三十四条の二の二十六の二_情報の提供を要しない旨の意思の表明があつた» = true
@@ -84,17 +84,17 @@ instance (x : «第三十四条の二の二十六の二の事実») :
 
 /-- 第一項・前条: 法第五十二条の二の五において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で
 定める事項を提供した。本条の場合には、前条の規定にかかわらず、同条第一号、第十一号及び第十七号に掲げる事項を、
-それ以外の場合には前条各号に掲げる事項をすべて提供した。 -/
-@[provision "34_2_26_2/1", term "契約締結前交付書面の記載事項（外国銀行代理銀行・外貨預金等の特則を含む。）"
-    en "matters to be provided before conclusion of a specified deposit contract, including the foreign currency deposit rule (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第七号の内閣府令で定める事項を提供した»]
-def «第三十四条の二の二十六の二_内閣府令で定める事項を提供した» (x : «第三十四条の二の二十六の二の事実») : Prop :=
+それ以外の場合には前条各号に掲げる事項をすべて提供した（代理又は媒介の取引 t は前条第十二号の判断に用いる。）。 -/
+@[provision "34_2_26_2/1", term "内閣府令で定める事項" context "第三十四条の二の二十六の二" en "matters to be provided before conclusion of a specified deposit contract, including the foreign currency deposit rule (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第七号の内閣府令で定める事項を提供した»]
+def «第三十四条の二の二十六の二_内閣府令で定める事項を提供した» (t : «第五十二条の二の五の取引»)
+    (x : «第三十四条の二の二十六の二の事実») : Prop :=
   if «第三十四条の二の二十六の二の場合» x then
     «第三十四条の二の二十六の二_第一号第十一号及び第十七号の事項を提供した» x
   else
-    «第三十四条の二の二十六の内閣府令で定める事項をすべて提供した» x.«第三十四条の二の二十六の二_提供する情報»
+    «第三十四条の二の二十六の内閣府令で定める事項をすべて提供した» t x.«第三十四条の二の二十六の二_提供する情報»
 
-instance (x : «第三十四条の二の二十六の二の事実») :
-    Decidable («第三十四条の二の二十六の二_内閣府令で定める事項を提供した» x) := by
+instance (t : «第五十二条の二の五の取引») (x : «第三十四条の二の二十六の二の事実») :
+    Decidable («第三十四条の二の二十六の二_内閣府令で定める事項を提供した» t x) := by
   unfold «第三十四条の二の二十六の二_内閣府令で定める事項を提供した»; split <;> infer_instance
 
 end «銀行法施行規則»

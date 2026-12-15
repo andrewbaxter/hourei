@@ -80,6 +80,10 @@ structure «秘密の取扱いの事実» where
   /-- 情報の取扱いの態様。 -/
   «態様» : «行為の態様»
   deriving Repr, DecidableEq
+attribute [provision "35_3_39/1", term "知り得た当時の地位" paraphrase "指定信用情報機関の役員若しくは職員又はこれらの職にあつた者" en "position at the time the information was learned"] «割賦販売法».«第三十五条の三の三十九».«秘密の取扱いの事実».«知り得た当時の地位»
+attribute [provision "35_3_39/1", term "知り得た日" paraphrase "知り得た秘密" en "date the information was learned"] «割賦販売法».«第三十五条の三の三十九».«秘密の取扱いの事実».«知り得た日»
+attribute [provision "35_3_39/1", term "知り得た業務" paraphrase "特定信用情報提供等業務に関して知り得た" en "business in connection with which the information was learned"] «割賦販売法».«第三十五条の三の三十九».«秘密の取扱いの事実».«知り得た業務»
+attribute [provision "35_3_39/1", term "取扱いの態様" paraphrase "漏らし、又は盗用して" en "manner in which the information was handled"] «割賦販売法».«第三十五条の三の三十九».«秘密の取扱いの事実».«態様»
 
 /-! ## 第一項 -/
 
@@ -107,7 +111,7 @@ instance (x : «秘密の取扱いの事実») : Decidable («特定信用情報
   unfold «特定信用情報提供等業務に関して知り得た»; split <;> infer_instance
 
 /-- 第一項: 秘密（評価を要する概念）。 -/
-@[provision "35_3_39/1", term "秘密（指定信用情報機関の業務に関して知り得たもの）"
+@[provision "35_3_39/1", term "秘密" context "指定信用情報機関の業務に関して知り得たもの"
     en "secret (learned in the business of a designated credit information agency)" status "open"]
 def «秘密» (x : «秘密の取扱いの事実») : Prop := x.«秘密である» = true
 
@@ -124,8 +128,7 @@ instance (x : «秘密の取扱いの事実») : Decidable («秘密を漏らし
 
 /-- 第一項: 指定信用情報機関の役員若しくは職員又はこれらの職にあつた者は、特定信用情報提供等業務に関して知り得た
 秘密を漏らし、又は盗用してはならない。 -/
-@[provision "35_3_39/1", term "指定信用情報機関の秘密保持義務"
-    en "confidentiality duty of a designated credit information agency"]
+@[provision "35_3_39/1", term "特定信用情報提供等業務に関して知り得た秘密を漏らし、又は盗用した" paraphrase "知り得た秘密を漏らし、又は盗用してはならない" en "has divulged or misappropriated a secret learned in connection with the specified credit information provision business"]
 def «秘密保持義務に違反する» (x : «秘密の取扱いの事実») : Prop :=
   «役員若しくは職員又はこれらの職にあつた者» x ∧
   «特定信用情報提供等業務に関して知り得た» x ∧

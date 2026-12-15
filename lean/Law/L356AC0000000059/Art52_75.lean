@@ -33,6 +33,9 @@ structure «訴訟手続を中止する旨の決定» where
   /-- 決定で定めた中止の期間の末日。 -/
   «決定で定めた訴訟手続の中止の期間の末日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_75/1", term "訴訟手続を中止する旨の決定をした日" paraphrase "訴訟手続を中止する旨の決定をする" en "date of the order suspending court proceedings"] «銀行法».«訴訟手続を中止する旨の決定».«訴訟手続を中止する旨の決定をした日»
+attribute [provision "52_75/1", term "中止の期間の初日" paraphrase "四月以内の期間を定めて訴訟手続を中止する" en "first day of the suspension period"] «銀行法».«訴訟手続を中止する旨の決定».«決定で定めた訴訟手続の中止の期間の初日»
+attribute [provision "52_75/1", term "中止の期間の末日" paraphrase "四月以内の期間を定めて訴訟手続を中止する" en "last day of the suspension period"] «銀行法».«訴訟手続を中止する旨の決定».«決定で定めた訴訟手続の中止の期間の末日»
 
 /-- 第一項〜第三項: 受訴裁判所の決定の種類。 -/
 @[provision "52_75/3"]
@@ -63,6 +66,9 @@ structure «第五十二条の七十五の訴訟手続の中止の事実» where
   /-- 受訴裁判所がした訴訟手続を中止する旨の決定（していなければ none）。 -/
   «受訴裁判所がした訴訟手続を中止する旨の決定» : Option «訴訟手続を中止する旨の決定»
   deriving Repr, DecidableEq
+attribute [provision "52_75/1", term "当事者間に訴訟が係属する" en "litigation is pending between the parties to the dispute"] «銀行法».«第五十二条の七十五の訴訟手続の中止の事実».«当該紛争の当事者間に訴訟が係属する»
+attribute [provision "52_75/1/2", term "紛争解決手続によつて当該銀行業務等関連紛争の解決を図る旨の合意がある" en "the parties have agreed to resolve the dispute through a dispute resolution procedure"] «銀行法».«第五十二条の七十五の訴訟手続の中止の事実».«当事者間に紛争解決手続によつて解決を図る旨の合意がある»
+attribute [provision "52_75/1", term "当事者の共同の申立てがある" en "there is a joint petition by the parties"] «銀行法».«第五十二条の七十五の訴訟手続の中止の事実».«訴訟手続の中止についての当事者の共同の申立てがある»
 
 /-! ## 第一項 訴訟手続の中止 -/
 
@@ -111,7 +117,7 @@ instance (x : «第五十二条の七十五の訴訟手続の中止の事実») 
 /-- 第一項: 銀行業務等関連紛争について当事者間に訴訟が係属する場合において、次の各号のいずれかに掲げる
 事由があり、かつ、当事者の共同の申立てがあるときは、受訴裁判所は、訴訟手続を中止する旨の決定をすることが
 できる。 -/
-@[provision "52_75/1", term "訴訟手続の中止" en "suspension of court proceedings"]
+@[provision "52_75/1", term "訴訟手続の中止" paraphrase "訴訟手続を中止する旨の決定をすることができる" en "suspension of court proceedings"]
 def «訴訟手続を中止する旨の決定をすることができる» (x : «第五十二条の七十五の訴訟手続の中止の事実») : Prop :=
   «銀行業務等関連紛争について当事者間に訴訟が係属する» x ∧
   («第五十二条の七十五第一項第一号の事由» x ∨ «第五十二条の七十五第一項第二号の事由» x) ∧
@@ -150,7 +156,7 @@ instance (x : «第五十二条の七十五の訴訟手続の中止の事実») 
 /-! ## 第二項 決定の取消し -/
 
 /-- 第二項: 受訴裁判所は、いつでも前項の決定を取り消すことができる（決定がされた後、日 d に取り消す。）。 -/
-@[provision "52_75/2", term "訴訟手続の中止の決定の取消し" en "revocation of a suspension order"]
+@[provision "52_75/2", term "訴訟手続の中止の決定の取消し" paraphrase "前項の決定を取り消すことができる" en "revocation of a suspension order"]
 def «第一項の決定を取り消すことができる» (x : «第五十二条の七十五の訴訟手続の中止の事実») (d : Date) : Prop :=
   ∃ c ∈ x.«受訴裁判所がした訴訟手続を中止する旨の決定».toList,
     c.«訴訟手続を中止する旨の決定をした日» ≤ d
@@ -163,8 +169,7 @@ instance (x : «第五十二条の七十五の訴訟手続の中止の事実») 
 
 /-- 第三項: 第一項の申立てを却下する決定及び前項の規定により第一項の決定を取り消す決定に対しては、不服を
 申し立てることができない。決定の種類 k の決定に対して不服を申し立てることができない。 -/
-@[provision "52_75/3", term "不服申立ての禁止（訴訟手続の中止）"
-    en "no appeal (suspension of court proceedings)"]
+@[provision "52_75/3", term "不服申立ての禁止" context "訴訟手続の中止" paraphrase "不服を申し立てることができない" en "prohibition of appeal against orders on the suspension of court proceedings"]
 def «第五十二条の七十五の決定に対し不服を申し立てることができない»
     (x : «第五十二条の七十五の訴訟手続の中止の事実») (k : «第五十二条の七十五の受訴裁判所の決定の種類») : Prop :=
   (k = .«第一項の申立てを却下する決定» ∧ «第五十二条の七十五第一項の申立て» x) ∨

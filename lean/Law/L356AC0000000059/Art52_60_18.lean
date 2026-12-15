@@ -31,6 +31,8 @@ structure «第五十二条の六十の十八の帳簿書類» where
   /-- 作成した帳簿書類を保存しているか。 -/
   «第五十二条の六十の十八_電子決済等取扱業に関する帳簿書類を保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_18/1", term "電子決済等取扱業に関する帳簿書類を作成した" paraphrase "電子決済等取扱業に関する帳簿書類を作成し" en "has prepared books and documents on electronic payment handling services"] «銀行法».«第五十二条の六十の十八の帳簿書類».«第五十二条の六十の十八_電子決済等取扱業に関する帳簿書類を作成した»
+attribute [provision "52_60_18/1", term "帳簿書類を保存している" paraphrase "これを保存しなければならない" en "keeps the books and documents"] «銀行法».«第五十二条の六十の十八の帳簿書類».«第五十二条の六十の十八_電子決済等取扱業に関する帳簿書類を保存している»
 
 /-- 第五十二条の六十の十八の判断に必要な事実: 帳簿書類を作成し、保存すべき者と、その帳簿書類。 -/
 @[provision "52_60_18/1"]
@@ -48,9 +50,7 @@ structure «第五十二条の六十の十八の事実» where
 /-- 第五十二条の六十の十八: 帳簿書類の作成及び保存が内閣府令で定めるところによるものである（内閣府令
 （銀行法施行規則第三十四条の六十三の六十一）に委任）。 -/
 @[provision "52_60_18/1",
-    term "内閣府令で定めるところによる電子決済等取扱業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents as specified by Cabinet Office Order (electronic payment handling services)"
-    status "delegated"]
+    term "内閣府令で定めるところによる電子決済等取扱業に関する帳簿書類の作成及び保存" paraphrase "内閣府令で定めるところにより" en "preparation and preservation of books and documents as specified by Cabinet Office Order (electronic payment handling services)" status "delegated"]
 def «第五十二条の六十の十八_内閣府令で定めるところによる» (b : «第五十二条の六十の十八の帳簿書類») : Prop :=
   b.«第五十二条の六十の十八_帳簿書類が内閣府令で定めるところによるものである» = true
 
@@ -61,8 +61,7 @@ instance (b : «第五十二条の六十の十八の帳簿書類») :
 /-- 第五十二条の六十の十八: 電子決済等取扱業者は、内閣府令で定めるところにより、電子決済等取扱業に関する
 帳簿書類を作成し、これを保存しなければならない。期限の定めがないので、電子決済等取扱業者である間、継続して
 負う義務とする。 -/
-@[provision "52_60_18/1", term "電子決済等取扱業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents on electronic payment handling services"]
+@[provision "52_60_18/1", term "電子決済等取扱業に関する帳簿書類の作成及び保存" paraphrase "電子決済等取扱業に関する帳簿書類を作成し、これを保存しなければならない" en "preparation and preservation of books and documents on electronic payment handling services"]
 def «第五十二条の六十の十八_帳簿書類の作成及び保存義務» (x : «第五十二条の六十の十八の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» x.«第五十二条の六十の十八_帳簿書類を作成する者の関係者»

@@ -40,6 +40,8 @@ structure «受託事業の休止» where
   /-- 受託事業を再開した日。再開していなければ none。 -/
   «再開した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_14/1", term "休止を始めた日" paraphrase "引き続き六月以上受託事業を休止した" en "date the suspension began"] «割賦販売法».«受託事業の休止».«休止を始めた日»
+attribute [provision "35_14/1", term "受託事業を再開した日" paraphrase "受託事業を休止した" en "date the trust business was resumed"] «割賦販売法».«受託事業の休止».«再開した日»
 
 /-- 第三十五条の十四の判断に要する、指定受託機関に関する事実。 -/
 @[provision "35_14"]
@@ -60,6 +62,10 @@ structure «第三十五条の十四の事実» where
   /-- 第二項第五号: 不正の手段により指定を受けたか。 -/
   «不正の手段により受託事業の指定を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_14/1", term "受託事業を開始した日" paraphrase "受託事業を開始しない" en "date the trust business was commenced"] «割賦販売法».«第三十五条の十四の事実».«受託事業を開始した日»
+attribute [provision "35_14/2/1", term "この法律の規定に違反した" en "has violated a provision of this Act"] «割賦販売法».«第三十五条の十四の事実».«この法律の規定に違反した»
+attribute [provision "35_14/2/4", term "この法律の規定に基づく経済産業大臣の処分に違反した" en "has violated another disposition of the Minister of Economy, Trade and Industry under this Act"] «割賦販売法».«第三十五条の十四の事実».«この法律の規定に基づく経済産業大臣の他の処分に違反した»
+attribute [provision "35_14/2/5", term "不正の手段により指定を受けた" en "has obtained the designation by wrongful means"] «割賦販売法».«第三十五条の十四の事実».«不正の手段により受託事業の指定を受けた»
 
 /-! ## 第一項 -/
 
@@ -89,8 +95,7 @@ instance («基準日» : Date) (x : «第三十五条の十四の事実») :
 
 /-- 第一項: 経済産業大臣は、指定受託機関が指定を受けた日から六月以内に受託事業を開始しないとき、
 又は引き続き六月以上受託事業を休止したときは、その指定を取り消すことができる。 -/
-@[provision "35_14/1", term "指定の取消し（受託事業の不開始・休止）"
-    en "revocation of designation (failure to commence or suspension of trust business)"]
+@[provision "35_14/1", term "指定の取消し" context "受託事業の不開始・休止" paraphrase "その指定を取り消すことができる" en "revocation of designation (failure to commence or suspension of trust business)"]
 def «第三十五条の十四第一項の取消しをすることができる» («基準日» : Date)
     (x : «第三十五条の十四の事実») : Prop :=
   «指定受託機関» x.«受託機関の事実».«受託機関» ∧
@@ -176,7 +181,7 @@ inductive «第三十五条の十四第二項の処分» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 受託事業の停止を命ずることができる期間の上限（六月以内の期間）。 -/
-@[provision "35_14/2", term "六月以内の期間（受託事業の停止）"
+@[provision "35_14/2", term "六月以内の期間" context "受託事業の停止"
     en "period not exceeding six months (suspension of trust business)"]
 def «受託事業の停止の期間の上限» : Period := .months 6
 
@@ -191,8 +196,7 @@ instance («初日» «末日» : Date) : Decidable («六月以内の期間を�
 
 /-- 第二項: 経済産業大臣は、指定受託機関が次の各号の一に該当するときは、その指定を取り消し、又は
 六月以内の期間を定めて受託事業の全部若しくは一部の停止を命ずることができる。 -/
-@[provision "35_14/2", term "指定の取消し又は受託事業の停止命令"
-    en "revocation of designation or order to suspend trust business"]
+@[provision "35_14/2", term "指定の取消し又は受託事業の停止命令" paraphrase "その指定を取り消し、又は六月以内の期間を定めて受託事業の全部若しくは一部の停止を命ずる" en "revocation of designation or order to suspend trust business"]
 def «第三十五条の十四第二項の処分をすることができる» («基準日» : Date)
     (x : «第三十五条の十四の事実») (d : «第三十五条の十四第二項の処分») : Prop :=
   «指定受託機関» x.«受託機関の事実».«受託機関» ∧

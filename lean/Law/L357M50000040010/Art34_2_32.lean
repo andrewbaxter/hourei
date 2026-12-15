@@ -71,6 +71,8 @@ structure «第三十四条の二の三十二_顧客の求めへの対応» wher
   /-- 示したものに日本語で記載し又は記録した事項。 -/
   «第三十四条の二の三十二_日本語で示した事項» : List «第三十四条の二の三十二_日本語で示す事項»
   deriving Repr, DecidableEq
+attribute [provision "34_2_32/2", term "示したものの別" paraphrase "日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録" en "kind of item shown"] «銀行法施行規則».«第三十四条の二の三十二_顧客の求めへの対応».«第三十四条の二の三十二_示したもの»
+attribute [provision "34_2_32/2", term "日本語で示した事項" paraphrase "事業の概況並びに貸借対照表及び損益計算書" en "matters shown in Japanese"] «銀行法施行規則».«第三十四条の二の三十二_顧客の求めへの対応».«第三十四条の二の三十二_日本語で示した事項»
 
 /-- 第三項: 縦覧の開始の延期の承認を受けようとするかの別。受けようとするときは、その事実（第十九条の四の
 延期の承認と同じ事項）を伴う。 -/
@@ -98,6 +100,10 @@ structure «第三十四条の二の三十二_書面の縦覧» where
   /-- 第三項〜第五項: 縦覧の開始の延期の承認。 -/
   «第三十四条の二の三十二_延期の承認» : «第三十四条の二の三十二_延期の承認の別»
   deriving Repr, DecidableEq
+attribute [provision "34_2_32/1", term "事業年度の末日" paraphrase "事業年度経過後六月以内" en "last day of the business year to which the document relates"] «銀行法施行規則».«第三十四条の二の三十二_書面の縦覧».«第三十四条の二の三十二_書面に係る事業年度の末日»
+attribute [provision "34_2_32/1", term "縦覧を開始した日" paraphrase "事業年度経過後六月以内に開始し" en "date public inspection began"] «銀行法施行規則».«第三十四条の二の三十二_書面の縦覧».«第三十四条の二の三十二_縦覧を開始した日»
+attribute [provision "34_2_32/1", term "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "has kept the documents available for public inspection until inspection of the next business year's documents began"] «銀行法施行規則».«第三十四条の二の三十二_書面の縦覧».«第三十四条の二の三十二_翌事業年度の縦覧書類の縦覧開始まで縦覧に供した»
+attribute [provision "34_2_32/3", term "縦覧の開始の延期の承認" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "approval of postponing the start of public inspection"] «銀行法施行規則».«第三十四条の二の三十二_書面の縦覧».«第三十四条の二の三十二_延期の承認»
 
 /-! ## 第一項 縦覧書類 -/
 
@@ -113,7 +119,7 @@ instance (x : «第五十二条の二の六の事実») : Decidable («第三十
 （法第五十二条の二の六第一項）がその事業年度ごとに作成した書面であつて、その業務及び財産の状況に関する事項を
 記載したもの（法第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類
 又はこれに類するものであつて、日本語又は英語により記載したものに限る。）をいう。 -/
-@[provision "34_2_32/1", term "縦覧書類（所属外国銀行）"
+@[provision "34_2_32/1", term "縦覧書類" context "所属外国銀行"
     en "documents for public inspection (principal foreign bank)"]
 def «第三十四条の二の三十二_縦覧書類» (x : «第五十二条の二の六の事実») (r : «第三十四条の二の三十二_書面の縦覧») :
     Prop :=
@@ -124,7 +130,7 @@ instance (x : «第五十二条の二の六の事実») (r : «第三十四条�
   unfold «第三十四条の二の三十二_縦覧書類»; infer_instance
 
 /-- 第一項: 縦覧の開始の期間（事業年度経過後六月以内）。 -/
-@[provision "34_2_32/1", term "事業年度経過後六月以内（所属外国銀行の縦覧書類）"
+@[provision "34_2_32/1", term "事業年度経過後六月以内" context "所属外国銀行の縦覧書類"
     en "within six months after the end of the business year (principal foreign bank documents)"]
 def «第三十四条の二の三十二第一項の縦覧開始期間» : Period := .months 6
 
@@ -139,8 +145,7 @@ def «第三十四条の二の三十二第一項の期間の末日» (r : «第�
 場合には、あらかじめ（同項の期間の末日までに）金融庁長官（金融庁長官の指定する銀行以外の外国銀行代理銀行に
 あつては、本店所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受けて、
 縦覧の開始を延期することができる。延期が認められる。 -/
-@[provision "34_2_32/3", term "所属外国銀行の縦覧書類の縦覧の開始の延期"
-    en "postponement of public inspection of principal foreign bank documents"]
+@[provision "34_2_32/3", term "所属外国銀行の縦覧書類の縦覧の開始の延期" paraphrase "当該縦覧の開始を延期することができる" en "postponement of public inspection of principal foreign bank documents"]
 def «第三十四条の二の三十二第三項の延期が認められる» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Prop :=
   «第三十四条の二の三十二_外国銀行代理銀行» x ∧ «第三十四条の二の三十二_縦覧書類» x r ∧
@@ -171,8 +176,7 @@ def «第三十四条の二の三十二の縦覧開始の期限» (x : «第五�
 
 /-- 第一項: 外国銀行代理銀行は、縦覧書類の縦覧を、当該所属外国銀行又は外国銀行持株会社の事業年度経過後六月
 以内（第三項の延期が認められるときは延期された期限まで）に開始しなければならない。 -/
-@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の開始"
-    en "start of public inspection of principal foreign bank documents"]
+@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の開始" paraphrase "事業年度経過後六月以内に開始し" en "start of public inspection of principal foreign bank documents"]
 def «第三十四条の二の三十二第一項の縦覧開始義務» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Option Deadline :=
   if «第三十四条の二の三十二_外国銀行代理銀行» x ∧ «第三十四条の二の三十二_縦覧書類» x r then
@@ -193,8 +197,7 @@ instance (x : «第五十二条の二の六の事実») (r : «第三十四条�
 
 /-- 第一項: 外国銀行代理銀行は、縦覧を開始したときは、当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を
 開始するまでの間、公衆の縦覧に供しなければならない（期限のない継続的な義務）。 -/
-@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の継続"
-    en "continued public inspection of principal foreign bank documents"]
+@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の継続" paraphrase "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "continued public inspection of principal foreign bank documents"]
 def «第三十四条の二の三十二第一項の縦覧継続義務» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Option Deadline :=
   if «第三十四条の二の三十二_外国銀行代理銀行» x ∧ «第三十四条の二の三十二_縦覧書類» x r ∧
@@ -229,8 +232,7 @@ instance (x : «第五十二条の二の六の事実») (r : «第三十四条�
 銀行及び外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書について、顧客の求めに応じ、日本語で
 記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示さなければならない（顧客の求めがあるときに
 生じる、期限の定めのない義務）。 -/
-@[provision "34_2_32/2", term "英語の縦覧書類に係る日本語の書面等の提示"
-    en "presentation of Japanese documents for English-language inspection documents"]
+@[provision "34_2_32/2", term "英語の縦覧書類に係る日本語の書面等の提示" paraphrase "日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示さなければならない" en "presentation of Japanese documents for English-language inspection documents"]
 def «第三十四条の二の三十二第二項の提示義務» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Option Deadline :=
   if «第三十四条の二の三十二_外国銀行代理銀行» x ∧ «第三十四条の二の三十二第二項_英語の縦覧書類» x r ∧
@@ -266,8 +268,7 @@ instance (x : «第五十二条の二の六の事実») (r : «第三十四条�
 
 /-- 第四項: 外国銀行代理銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して
 金融庁長官等に提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。 -/
-@[provision "34_2_32/4", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認申請書の提出"
-    en "submission of the application for approval of postponement (principal foreign bank documents)"]
+@[provision "34_2_32/4", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement (principal foreign bank documents)"]
 def «第三十四条の二の三十二第四項の承認申請書提出義務» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Option Deadline :=
   match r.«第三十四条の二の三十二_延期の承認» with
@@ -314,8 +315,7 @@ instance (x : «第五十二条の二の六の事実») (r : «第三十四条�
 /-- 第五項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした外国銀行代理銀行が第一項の
 規定による縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査するものとする。期限の定めは
 ない。 -/
-@[provision "34_2_32/5", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認の審査"
-    en "examination of an application for approval of postponement (principal foreign bank documents)"]
+@[provision "34_2_32/5", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認の審査" paraphrase "やむを得ない理由があるかどうかを審査するものとする" en "examination of an application for approval of postponement (principal foreign bank documents)"]
 def «第三十四条の二の三十二第五項の審査義務» (x : «第五十二条の二の六の事実»)
     (r : «第三十四条の二の三十二_書面の縦覧») : Option Deadline :=
   if «第三十四条の二の三十二第四項の承認の申請があつた» x r then some .continuing else none
@@ -343,6 +343,7 @@ structure «第三十四条の二の三十二第六項_営業所における措�
   /-- 措置の方法。 -/
   «第三十四条の二の三十二第六項_措置の方法» : «第十九条の四第五項の措置の方法»
   deriving Repr, DecidableEq
+attribute [provision "34_2_32/6", term "措置の方法" paraphrase "紙面又は映像面に表示する方法" en "method of the measure"] «銀行法施行規則».«第三十四条の二の三十二第六項_営業所における措置».«第三十四条の二の三十二第六項_措置の方法»
 
 /-- 第六項: 法第五十二条の二の六第二項に規定する内閣府令で定めるものは、電磁的記録に記録された事項又は当該
 電磁的記録に記録された事項を掲載したウェブサイトのアドレス（二次元コードその他のこれに代わるものを含む。）を

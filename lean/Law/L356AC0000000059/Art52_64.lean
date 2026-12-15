@@ -45,17 +45,18 @@ inductive «第五十二条の六十四_機関における地位» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 指定紛争解決機関とその紛争解決委員等（とされる者）に関する事実。 -/
-@[provision "52_64/1"]
+@[provision "52_64/1", party]
 structure «第五十二条の六十四_紛争解決委員等の事実» where
   /-- その者が属する（属していた）機関（指定紛争解決機関であるかは第二条第二十四項による。）。 -/
   «第五十二条の六十四_機関» : «主体»
   /-- 当該機関におけるその者の地位。 -/
   «第五十二条の六十四_地位» : «第五十二条の六十四_機関における地位»
   deriving Repr, DecidableEq
+attribute [provision "52_64/1", term "紛争解決委員、役員若しくは職員又はこれらの職にあつた者の別" paraphrase "若しくは役員若しくは職員又はこれらの職にあつた者" en "position held in the organization"] «銀行法».«第五十二条の六十四_紛争解決委員等の事実».«第五十二条の六十四_地位»
 
 /-- 第一項括弧書: 当該機関の紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員）。申立て x に
 ついて機関 a が選任した者 m である。 -/
-@[provision "52_64/1", term "紛争解決委員（第五十二条の六十四）" en "dispute resolution commissioner (Article 52-64)"]
+@[provision "52_64/1", term "紛争解決委員" context "第五十二条の六十四" en "dispute resolution commissioner (Article 52-64)"]
 def «第五十二条の六十四_紛争解決委員» (a : «主体») (x : «紛争解決手続の申立て») (m : «紛争解決委員として選任される者») :
     Prop :=
   x.«申立先» = a.«番号» ∧ «紛争解決委員» x m
@@ -95,9 +96,12 @@ structure «第五十二条の六十四第一項_秘密の取扱い» where
   /-- その情報を自己の利益のために使用したか。 -/
   «第五十二条の六十四第一項_自己の利益のために使用した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_64/1", term "紛争解決等業務に関して知り得た" en "was learned in connection with dispute resolution services"] «銀行法».«第五十二条の六十四第一項_秘密の取扱い».«第五十二条の六十四第一項_紛争解決等業務に関して知り得た»
+attribute [provision "52_64/1", term "秘密を漏らした" paraphrase "秘密を漏らし" en "has divulged the secret"] «銀行法».«第五十二条の六十四第一項_秘密の取扱い».«第五十二条の六十四第一項_漏らした»
+attribute [provision "52_64/1", term "自己の利益のために使用した" paraphrase "自己の利益のために使用し" en "has used the secret for their own benefit"] «銀行法».«第五十二条の六十四第一項_秘密の取扱い».«第五十二条の六十四第一項_自己の利益のために使用した»
 
 /-- 第一項: 秘密（評価を要する概念）。 -/
-@[provision "52_64/1", term "秘密（第五十二条の六十四第一項）" en "secret (Article 52-64(1))" status "open"]
+@[provision "52_64/1", term "秘密" context "第五十二条の六十四第一項" en "secret (Article 52-64(1))" status "open"]
 def «第五十二条の六十四第一項_秘密» (x : «第五十二条の六十四第一項_秘密の取扱い») : Prop :=
   x.«第五十二条の六十四第一項_秘密である» = true
 
@@ -118,8 +122,7 @@ instance (x : «第五十二条の六十四第一項_秘密の取扱い») :
 
 /-- 第一項: 指定紛争解決機関の紛争解決委員若しくは役員若しくは職員又はこれらの職にあつた者は、紛争解決等業務に
 関して知り得た秘密を漏らし、又は自己の利益のために使用してはならない。これらの者がこれをすれば本項に違反する。 -/
-@[provision "52_64/1", term "指定紛争解決機関の紛争解決委員等の秘密保持義務"
-    en "duty of confidentiality of dispute resolution commissioners, officers and employees of a designated dispute resolution organization"]
+@[provision "52_64/1", term "指定紛争解決機関の紛争解決委員等の秘密保持義務" paraphrase "紛争解決等業務に関して知り得た秘密を漏らし、又は自己の利益のために使用してはならない" en "duty of confidentiality of dispute resolution commissioners, officers and employees of a designated dispute resolution organization"]
 def «第五十二条の六十四第一項違反» (x : «第五十二条の六十四第一項_秘密の取扱い») : Prop :=
   «第五十二条の六十四第一項の者» x.«第五十二条の六十四第一項_取り扱つた者» ∧
   «第五十二条の六十四第一項_業務上知り得た秘密を漏らし又は自己の利益のために使用する» x
@@ -130,13 +133,14 @@ instance (x : «第五十二条の六十四第一項_秘密の取扱い») : Dec
 /-! ## 第二項 公務員とみなす -/
 
 /-- 第二項: 罰則の適用について判断される者の事実。 -/
-@[provision "52_64/2"]
+@[provision "52_64/2", party, aspect «第五十二条の六十四第二項_その者»]
 structure «第五十二条の六十四第二項_罰則の適用を受ける者» where
   /-- その者と機関。 -/
   «第五十二条の六十四第二項_その者» : «第五十二条の六十四_紛争解決委員等の事実»
   /-- その者が紛争解決等業務に従事する者であるか。 -/
   «第五十二条の六十四第二項_紛争解決等業務に従事する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_64/2", term "紛争解決等業務に従事する" en "is engaged in dispute resolution services"] «銀行法».«第五十二条の六十四第二項_罰則の適用を受ける者».«第五十二条の六十四第二項_紛争解決等業務に従事する»
 
 /-- 第二項: 指定紛争解決機関の紛争解決委員又は役員若しくは職員（現にその職にある者。「これらの職にあつた者」を
 含まない。）である。 -/

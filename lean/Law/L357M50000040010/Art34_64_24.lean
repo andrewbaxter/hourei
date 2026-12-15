@@ -34,6 +34,7 @@ structure «第三十四条の六十四の二十四の事実» where
   /-- 会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置いているか。 -/
   «第三十四条の六十四の二十四_会員名簿を代行事業者協会の事務所に備え置いている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_24/1", term "会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置いている" paraphrase "その会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置き" en "keeps its member list at the office of the certified association"] «銀行法施行規則».«第三十四条の六十四の二十四の事実».«第三十四条の六十四の二十四_会員名簿を代行事業者協会の事務所に備え置いている»
 
 /-- 第三十四条の六十四の二十四: 本条の事実を、同文の第三十四条の六十三の六十六の事実に引き直したもの（協会と
 して問われる者、縦覧に供しているか、事務所に備え置いているかをそのまま移す。）。 -/
@@ -62,8 +63,7 @@ instance (x : «第三十四条の六十四の二十四の事実») :
 
 /-- 第三十四条の六十四の二十四: 認定電子決済等代行事業者協会は、会員名簿を事務所に備え置き、公衆の縦覧に
 供するものとする（期限の定めのない継続的な義務）。 -/
-@[provision "34_64_24/1", term "会員名簿の事務所への備置き及び縦覧（認定電子決済等代行事業者協会）"
-    en "keeping the member list at the office for public inspection (certified association of electronic payment intermediary service providers)"]
+@[provision "34_64_24/1", term "会員名簿の備置き及び縦覧" paraphrase "事務所に備え置き、公衆の縦覧に供するものとする" en "keeping the member list at the office for public inspection (certified association of electronic payment intermediary service providers)"]
 def «第三十四条の六十四の二十四_会員名簿の備置き及び縦覧義務» (x : «第三十四条の六十四の二十四の事実») :
     Option Deadline :=
   if «認定電子決済等代行事業者協会»

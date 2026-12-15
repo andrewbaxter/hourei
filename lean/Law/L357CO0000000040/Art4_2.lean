@@ -42,6 +42,8 @@ structure «法人等の間の関係» where
   /-- 支配され、又は影響を受ける他の法人等の番号。 -/
   «相手方の法人等» : Nat
   deriving Repr, DecidableEq
+attribute [provision "4_2/2", term "支配等をする法人等" paraphrase "他の法人等の意思決定機関を支配している法人等" en "controlling or influencing entity"] «銀行法施行令».«法人等の間の関係».«支配等をする法人等»
+attribute [provision "4_2/2", term "他の法人等" en "other entity that is controlled or influenced"] «銀行法施行令».«法人等の間の関係».«相手方の法人等»
 
 /-- 第四条の二の判断に必要な、関係者の間の支配及び影響の関係並びに事業体の別に関する事実
 （銀行法第二条の `«関係者»` に加えて問うもの）。 -/
@@ -59,6 +61,7 @@ structure «特定関係者の判断の事実» where
   相当するものを含む。）である主体の番号。 -/
   «組合その他これらに準ずる事業体» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "4_2/1/10", term "組合その他これらに準ずる事業体" en "partnership or other equivalent business entity"] «銀行法施行令».«特定関係者の判断の事実».«組合その他これらに準ずる事業体»
 
 /-- 関係 r が、番号が「法人等たち」に含まれる者だけで（合わせて）番号 c の法人等についての
 支配等をするものである。 -/
@@ -124,9 +127,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (p c : 
 
 /-- 第三項: 法人等 p（その子法人等を含む。）が重要な影響を与えることができる他の法人等として
 内閣府令で定めるものに当たる（委任事項）。 -/
-@[provision "4_2/3", term "重要な影響を与えることができる他の法人等として内閣府令で定めるもの"
-    en "other entities specified by Cabinet Office Ordinance as subject to significant influence"
-    status "delegated"]
+@[provision "4_2/3", term "重要な影響を与えることができる他の法人等として内閣府令で定めるもの" paraphrase "重要な影響を与えることができる他の法人等" en "other entities specified by Cabinet Office Ordinance as subject to significant influence" status "delegated"]
 def «内閣府令で定める重要な影響» (w : «関係者») (x : «特定関係者の判断の事実») (p c : «主体») :
     Prop :=
   ∃ r ∈ x.«内閣府令で定める重要な影響»,
@@ -495,7 +496,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (b q : 
 /-- 第一項: 法第十三条の二本文に規定する政令で定める特殊の関係のある者は、次に掲げる者とする。
 q は銀行 b と特殊の関係のある者（特定関係者）である。各号の除外は各号のいずれかに当たる者を
 他の号に移すにとどまるので、除外前の各号の要件のいずれかに該当するかで判断する。 -/
-@[provision "4_2/1", term "政令で定める特殊の関係のある者（銀行の特定関係者）"
+@[provision "4_2/1", term "政令で定める特殊の関係のある者" context "銀行の特定関係者"
     en "persons in a special relationship specified by Cabinet Order (specified related parties of a bank)"]
 def «特殊の関係のある者» (w : «関係者») (x : «特定関係者の判断の事実») (b q : «主体») : Prop :=
   «銀行» b ∧ «第一号から第n号までの要件のいずれか» w x 13 b q

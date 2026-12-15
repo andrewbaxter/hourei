@@ -60,6 +60,8 @@ inductive «処分» where
 /-- 第三十五条の三の五十四の判断に要する、一の指定信用情報機関に関する事実。 -/
 @[provision "35_3_54/1"]
 structure «事実» where
+  /-- 当該指定信用情報機関（受けた指定・指定の取消し）。 -/
+  «機関» : «信用情報機関»
   /-- 第一項第一号: 現在の事実（第三十五条の三の三十六第一項各号の要件に照らすもの）。 -/
   «現在の事実» : «指定信用情報機関の要件に係る事実»
   /-- 第一項第一号: 指定を受けた時点の事実。 -/
@@ -74,6 +76,8 @@ structure «事実» where
   /-- 第一項: 当該指定信用情報機関が行う業務（第三十五条の三の四十一第一項ただし書の承認に係るものを含む。）。 -/
   «行う業務» : List «第三十五条の三の四十一».«行う業務»
   deriving Repr, DecidableEq
+attribute [provision "35_3_54/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «割賦販売法».«第三十五条の三の五十四».«事実».«指定時に要件に該当していなかつたことが判明した»
+attribute [provision "35_3_54/1/3", term "法令又は法令に基づく処分に違反した" en "has violated laws and regulations or dispositions under them"] «割賦販売法».«第三十五条の三の五十四».«事実».«法令又は法令に基づく処分に違反した»
 
 /-! ## 第一項各号 -/
 
@@ -95,8 +99,8 @@ instance («基準日» : Date) (x : «事実») :
 @[provision "35_3_54/1/1"]
 def «指定時に各号のいずれかに該当していなかつたことが判明した» (x : «事実») : Prop :=
   x.«指定時に要件に該当していなかつたことが判明した» = true ∧
-  ∃ d ∈ x.«現在の事実».«機関».«指定を受けた日».toList,
-    ¬ «指定信用情報機関の指定の要件を備える» d x.«指定を受けた時点の事実»
+  ∃ d ∈ x.«機関».«指定を受けた日».toList,
+    ¬ «指定信用情報機関の指定の要件を備える» d x.«機関» x.«指定を受けた時点の事実»
 
 instance (x : «事実») : Decidable («指定時に各号のいずれかに該当していなかつたことが判明した» x) := by
   unfold «指定時に各号のいずれかに該当していなかつたことが判明した»; infer_instance
@@ -112,7 +116,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第一号» «�
   unfold «第一号»; infer_instance
 
 /-- 第二号: 不正の手段により第三十五条の三の三十六第一項の規定による指定を受けたとき（判断を要する事項）。 -/
-@[provision "35_3_54/1/2", term "不正の手段（指定信用情報機関の指定）"
+@[provision "35_3_54/1/2", term "不正の手段" context "指定信用情報機関の指定"
     en "wrongful means (designation of a credit information agency)" status "open"]
 def «第二号» (x : «事実») : Prop := x.«不正の手段により指定を受けた» = true
 
@@ -129,7 +133,7 @@ instance (x : «事実») : Decidable («第三号» x) := by
 /-- 第一項: 指定信用情報機関が次の各号のいずれかに該当する（基準日は処分の日）。 -/
 @[provision "35_3_54/1"]
 def «各号のいずれかに該当する» («基準日» : Date) (x : «事実») : Prop :=
-  «指定信用情報機関» «基準日» x.«現在の事実».«機関» ∧
+  «指定信用情報機関» «基準日» x.«機関» ∧
   («第一号» «基準日» x ∨ «第二号» x ∨ «第三号» x)
 
 instance («基準日» : Date) (x : «事実») : Decidable («各号のいずれかに該当する» «基準日» x) := by
@@ -138,7 +142,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («各号のいず�
 /-! ## 第一項 処分 -/
 
 /-- 第一項: 特定信用情報提供等業務の停止を命ずることができる期間の上限（六月以内の期間）。 -/
-@[provision "35_3_54/1", term "六月以内の期間（特定信用情報提供等業務の停止）"
+@[provision "35_3_54/1", term "六月以内の期間" context "特定信用情報提供等業務の停止"
     en "period not exceeding six months (suspension of the specified credit information provision business)"]
 def «停止の期間の上限» : Period := .months 6
 
@@ -159,7 +163,7 @@ def «処分の内容が第一項に定めるもの» («基準日» : Date) (x 
   | .«指定の取消し» => True
   | .«承認の取消し» w =>
       w ∈ x.«行う業務» ∧
-        «第三十五条の三の四十一».«第一項ただし書の承認を受けている» «基準日» x.«現在の事実».«機関» w
+        «第三十五条の三の四十一».«第一項ただし書の承認を受けている» «基準日» x.«機関» w
   | .«業務の停止の命令» _ a b => «六月以内の期間を定めた» a b
   | .«役員の解任の命令» r => r ∈ x.«現在の事実».«役員等» ∧ «第三十五条の三の三十六の役員» r
 
@@ -171,8 +175,7 @@ instance («基準日» : Date) (x : «事実») (s : «処分») :
 三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の
 期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずることが
 できる。基準日は処分の日。 -/
-@[provision "35_3_54/1", term "指定信用情報機関の指定の取消し等"
-    en "revocation of designation of a designated credit information agency, etc."]
+@[provision "35_3_54/1", term "指定信用情報機関の指定の取消し等" paraphrase "指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し" en "revocation of designation of a designated credit information agency, etc."]
 def «処分をすることができる» («基準日» : Date) (x : «事実») (s : «処分») : Prop :=
   «各号のいずれかに該当する» «基準日» x ∧ «処分の内容が第一項に定めるもの» «基準日» x s
 
@@ -209,16 +212,18 @@ structure «処分と公示» where
   /-- 指定の取消しの旨を官報で公示した日。公示していなければ none。 -/
   «官報で公示した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_54/2", term "経済産業大臣がした処分" paraphrase "指定を取り消したとき" en "disposition made by the Minister"] «割賦販売法».«第三十五条の三の五十四».«処分と公示».«処分»
+attribute [provision "35_3_54/2", term "処分の日" paraphrase "指定を取り消したとき" en "date of the disposition"] «割賦販売法».«第三十五条の三の五十四».«処分と公示».«処分の日»
+attribute [provision "35_3_54/2", term "官報で公示した日" paraphrase "その旨を官報で公示しなければならない" en "date of publication in the Official Gazette"] «割賦販売法».«第三十五条の三の五十四».«処分と公示».«官報で公示した日»
 
 /-- 第二項: 経済産業大臣は、前項の規定により第三十五条の三の三十六第一項の規定による指定を取り消したとき
 は、その旨を官報で公示しなければならない。指定信用情報機関（処分の日の前日に指定を受けていた者）の指定を
 取り消したときに生ずる。期限の定めはない。 -/
-@[provision "35_3_54/2", term "指定信用情報機関の指定の取消しの公示"
-    en "public notice of revocation of designation of a designated credit information agency"]
+@[provision "35_3_54/2", term "その旨を官報で公示しなければならない" context "指定信用情報機関の指定の取消し" en "public notice of revocation of designation of a designated credit information agency"]
 def «公示義務» (x : «事実») (p : «処分と公示») : Option Deadline :=
   match p.«処分» with
   | .«指定の取消し» =>
-      if «指定信用情報機関» (p.«処分の日».subDays 1) x.«現在の事実».«機関» then some .continuing else none
+      if «指定信用情報機関» (p.«処分の日».subDays 1) x.«機関» then some .continuing else none
   | _ => none
 
 /-- 第二項の義務を満たす: その旨を官報で公示した。 -/

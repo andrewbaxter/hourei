@@ -42,6 +42,7 @@ structure «第五十二条の二十五の銀行持株会社の事実» where
   適合するか（基準の内容は内閣総理大臣が定める。）。 -/
   «第五十二条の二十五のその他の基準に適合する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_25/1", term "当該銀行持株会社と内閣府令で定める特殊の関係のある会社" en "company having a special relationship with the bank holding company specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の二十五の銀行持株会社の事実».«第五十二条の二十五の内閣府令で定める特殊の関係のある会社の番号»
 
 /-! ### 子会社等 -/
 
@@ -60,7 +61,7 @@ instance (x : «第五十二条の二十五の銀行持株会社の事実») (c 
 
 /-- 第一項: 「子会社等」とは、銀行持株会社の子会社その他の当該銀行持株会社と内閣府令で定める特殊の
 関係のある会社をいう（この節において同じ。）。c は銀行持株会社の子会社等である。 -/
-@[provision "52_25/1", term "子会社等（第五十二条の二十五）"
+@[provision "52_25/1", term "子会社等" context "第五十二条の二十五"
     en "subsidiary companies, etc. (Article 52-25)"]
 def «第五十二条の二十五の子会社等» (w : «関係者») (x : «第五十二条の二十五の銀行持株会社の事実»)
     (c : «主体») : Prop :=
@@ -84,9 +85,7 @@ def «第五十二条の二十五の子会社等の番号» (w : «関係者») 
 自己資本の充実の状況が適当であるかどうかの基準に照らし、適当である（基準の内容は内閣総理大臣が
 定める。）。判断の対象となる子会社等は `«第五十二条の二十五の子会社等の番号»` の者である。 -/
 @[provision "52_25/1",
-    term "銀行持株会社及びその子会社等の自己資本の充実の状況が適当であるかどうかの基準"
-    en "standard on the adequacy of the capital of the bank holding company and its subsidiary companies, etc."
-    status "delegated"]
+    term "自己資本の充実の状況が適当である" en "has adequate capital" status "delegated"]
 def «第五十二条の二十五_自己資本の充実の状況の基準に適合する»
     (x : «第五十二条の二十五の銀行持株会社の事実») : Prop :=
   x.«第五十二条の二十五の基準に照らし銀行持株会社及び子会社等の自己資本の充実の状況が適当である» = true
@@ -97,8 +96,7 @@ instance (x : «第五十二条の二十五の銀行持株会社の事実») :
 
 /-- 第一項: 自己資本の充実の状況の基準以外の、銀行持株会社及びその子会社等の経営の健全性を判断する
 ための基準に適合する（基準の内容は内閣総理大臣が定める。）。 -/
-@[provision "52_25/1", term "その他の基準（第五十二条の二十五）" en "other standards (Article 52-25)"
-    status "delegated"]
+@[provision "52_25/1", term "その他銀行持株会社及びその子会社等の経営の健全性を判断するための基準" context "第五十二条の二十五" en "other standards for judging the soundness of management of the bank holding company and its subsidiary companies, etc." status "delegated"]
 def «第五十二条の二十五_その他の基準に適合する» (x : «第五十二条の二十五の銀行持株会社の事実») : Prop :=
   x.«第五十二条の二十五のその他の基準に適合する» = true
 
@@ -144,9 +142,10 @@ structure «第五十二条の二十五の基準の制定» where
   /-- 当該基準が銀行の経営の健全性の判断のために参考となるべきものであるか（判断を要する事項）。 -/
   «第五十二条の二十五の基準が銀行の経営の健全性の判断のために参考となるべきものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_25/1", term "基準の種類" paraphrase "経営の健全性を判断するための基準" en "type of standard"] «銀行法».«第五十二条の二十五の基準の制定».«第五十二条の二十五で定めようとする基準の種類»
 
 /-- 第一項: 銀行の業務の健全な運営に資するため（判断を要する事項）。 -/
-@[provision "52_25/1", term "銀行の業務の健全な運営に資するため（第五十二条の二十五）"
+@[provision "52_25/1", term "銀行の業務の健全な運営に資するため" context "第五十二条の二十五"
     en "in order to contribute to the sound management of banking business (Article 52-25)"
     status "open"]
 def «第五十二条の二十五_銀行の業務の健全な運営に資する» (x : «第五十二条の二十五の基準の制定») : Prop :=
@@ -171,8 +170,7 @@ instance (x : «第五十二条の二十五の基準の制定») :
 子会社等の保有する資産等に照らし当該銀行持株会社及びその子会社等の自己資本の充実の状況が適当であるか
 どうかその他銀行持株会社及びその子会社等の経営の健全性を判断するための基準であつて、銀行の経営の
 健全性の判断のために参考となるべきものを定めることができる。 -/
-@[provision "52_25/1", term "銀行持株会社に係る経営の健全性を判断するための基準を定める権限"
-    en "power to set soundness standards for bank holding companies"]
+@[provision "52_25/1", term "銀行の経営の健全性の判断のために参考となるべきものを定めることができる" en "may set standards that serve as reference for judging the soundness of bank management"]
 def «第五十二条の二十五_内閣総理大臣が基準を定めることができる»
     (x : «第五十二条の二十五の基準の制定») : Prop :=
   «第五十二条の二十五_銀行の業務の健全な運営に資する» x ∧

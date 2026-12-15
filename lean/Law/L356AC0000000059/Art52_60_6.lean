@@ -31,7 +31,6 @@ import Law.L417AC0000000086.Company
 判断する。
 -/
 
--- lint: allow party 52_60_6/1 本条の「登録申請者」は第五十二条の六十の四第一項（電子決済等取扱業の登録を受けようとする者、«第五十二条の六十の四_登録申請者»）の定義であり、施行令第十七条の五（電子決済等代行業の登録申請者）の定義ではない。第五十二条の六十の四のモジュールは本モジュールをimportするので呼べない（循環）。本条の事実は登録申請者について問う（«第五十二条の六十の六_登録申請者»）。
 
 open Horei
 
@@ -92,6 +91,8 @@ structure «第五十二条の六十の六の処分» where
   /-- 処分の日。 -/
   «第五十二条の六十の六_処分の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_6/1/6", term "処分の種類" paraphrase "次に掲げる処分" en "type of disposition"] «銀行法».«第五十二条の六十の六の処分».«第五十二条の六十の六_処分の種類»
+attribute [provision "52_60_6/1/6", term "処分の日" en "date of the disposition"] «銀行法».«第五十二条の六十の六の処分».«第五十二条の六十の六_処分の日»
 
 /-- 第一項第七号・第九号ハ・ヘ: 処せられた刑の種類（これに相当する外国の法令による刑を含む。）。 -/
 @[provision "52_60_6/1/7"]
@@ -130,6 +131,9 @@ structure «第五十二条の六十の六の刑» where
   /-- その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日（まだであれば none）。 -/
   «第五十二条の六十の六_刑の執行を終わり又は受けることがなくなつた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_6/1/7", term "刑の種類" paraphrase "罰金の刑（これに相当する外国の法令による刑を含む。）" en "type of punishment"] «銀行法».«第五十二条の六十の六の刑».«第五十二条の六十の六_刑の種類»
+attribute [provision "52_60_6/1/7", term "違反した法令の規定" paraphrase "これらに相当する外国の法令の規定に違反し" en "laws and regulations violated"] «銀行法».«第五十二条の六十の六の刑».«第五十二条の六十の六_刑に係る違反した法令»
+attribute [provision "52_60_6/1/7", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日" en "date on which execution of the sentence was completed or ceased to apply"] «銀行法».«第五十二条の六十の六の刑».«第五十二条の六十の六_刑の執行を終わり又は受けることがなくなつた日»
 
 /-- 第一項第九号ニ: 役員であつた法人が受けた処分一件と、その法人の役員を退いた日。 -/
 @[provision "52_60_6/1/9/4"]
@@ -139,9 +143,10 @@ structure «第五十二条の六十の六の役員であつた法人の処分»
   /-- その法人の役員を退いた日（処分の日に在任していれば none）。 -/
   «第五十二条の六十の六_法人の役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_6/1/9/4", term "法人の役員を退いた日" paraphrase "その処分の日前三十日以内にその法人の役員であつた者" en "date of leaving office as an officer of the corporation"] «銀行法».«第五十二条の六十の六の役員であつた法人の処分».«第五十二条の六十の六_法人の役員を退いた日»
 
 /-- 第一項第九号: 登録申請者の役員一人に関する事実。 -/
-@[provision "52_60_6/1/9"]
+@[provision "52_60_6/1/9", party]
 structure «第五十二条の六十の六の役員» where
   /-- イ: 心身の故障のため電子決済等取扱業に係る職務を適正に執行することができない者として内閣府令で定める者に
   該当するか（委任事項）。 -/
@@ -156,10 +161,10 @@ structure «第五十二条の六十の六の役員» where
   /-- ホ: その者自身が受けた処分。 -/
   «第五十二条の六十の六_役員が受けた処分» : List «第五十二条の六十の六の処分»
   deriving Repr, DecidableEq
+attribute [provision "52_60_6/1/9/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者である" paraphrase "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者" en "is a person subject to an order commencing bankruptcy proceedings who has not had their rights restored, or an equivalent person under foreign laws and regulations"] «銀行法».«第五十二条の六十の六の役員».«第五十二条の六十の六_破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者である»
 
 /-- 第五十二条の六十の六の判断に必要な、電子決済等取扱業の登録申請者に関する事実。 -/
-@[provision "52_60_6/1", term "電子決済等取扱業の登録申請者"
-    en "applicant for registration of electronic payment handling services"]
+@[provision "52_60_6/1", term "登録申請者" context "電子決済等取扱業" en "applicant for registration of electronic payment handling services"]
 structure «第五十二条の六十の六の登録申請者の事実» where
   /-- 関係者（他の電子決済等取扱業者を含む。）。 -/
   «第五十二条の六十の六_関係者» : «関係者»
@@ -203,6 +208,15 @@ structure «第五十二条の六十の六の登録申請者の事実» where
   /-- 第二項: 通知に拒否の理由を示したか。 -/
   «第五十二条の六十の六_拒否の理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_6/1/1", term "国内に営業所を有する" en "has a business office in Japan"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_国内に営業所を有する»
+attribute [provision "52_60_6/1/2", term "国内に住所を有する日本における代表者を定めている" paraphrase "日本における代表者（国内に住所を有するものに限る。）を定めていない" en "has appointed a representative in Japan who has an address in Japan"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_国内に住所を有する日本における代表者を定めている»
+attribute [provision "52_60_6/1/5", term "同一の商号を現に用いている者" paraphrase "他の電子決済等取扱業者が現に用いている商号と同一の商号" en "other provider currently using an identical trade name"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_同一の商号を現に用いている者の番号»
+attribute [provision "52_60_6/1/5", term "誤認されるおそれのある商号を用いている者" paraphrase "他の電子決済等取扱業者と誤認されるおそれのある商号" en "other provider with which the trade name is likely to be confused"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_誤認されるおそれのある商号を用いている者の番号»
+attribute [provision "52_60_6/1/6", term "登録の拒否の判断をする日" paraphrase "その処分の日から五年を経過しない法人" en "date of the decision on refusal of registration"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_判断の日»
+attribute [provision "52_60_6/1", term "その登録を拒否した" paraphrase "その登録を拒否しなければならない" en "has refused the registration"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_登録を拒否した»
+attribute [provision "52_60_6/2", term "拒否の旨を登録申請者に通知した日" paraphrase "その旨を登録申請者に通知しなければならない" en "date of notifying the applicant of the refusal"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_拒否の旨を通知した日»
+attribute [provision "52_60_6/2", term "遅滞なく、拒否の旨を登録申請者に通知した" paraphrase "遅滞なく、その理由を示して、その旨を登録申請者に通知しなければならない" en "has notified the applicant of the refusal without delay"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_拒否の旨を遅滞なく通知した»
+attribute [provision "52_60_6/2", term "その理由を示した" paraphrase "その理由を示して" en "has indicated the reasons for the refusal"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_拒否の理由を示した»
 
 /-! ## 用語 -/
 
@@ -283,8 +297,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») : D
 
 /-- 第三号: 電子決済等取扱業を適正かつ確実に遂行するために必要と認められる内閣府令で定める基準に適合する財産的
 基礎を有する（委任事項）。 -/
-@[provision "52_60_6/1/3", term "電子決済等取扱業の財産的基礎に関する内閣府令で定める基準"
-    en "financial-basis standards for electronic payment handling services" status "delegated"]
+@[provision "52_60_6/1/3", term "電子決済等取扱業を適正かつ確実に遂行するために必要と認められる内閣府令で定める基準" en "financial-basis standards for electronic payment handling services" status "delegated"]
 def «第五十二条の六十の六_内閣府令で定める基準に適合する財産的基礎を有する»
     (x : «第五十二条の六十の六の登録申請者の事実») : Prop :=
   x.«第五十二条の六十の六_内閣府令で定める基準に適合する財産的基礎を有する» = true
@@ -389,7 +402,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») : D
   unfold «第五十二条の六十の六第一項第六号»; infer_instance
 
 /-- 第七号・第九号ヘ: その他政令で定める法律（委任事項）。違反した法律が政令で定める法律に当たる。 -/
-@[provision "52_60_6/1/7", term "その他政令で定める法律（電子決済等取扱業の登録の拒否）"
+@[provision "52_60_6/1/7", term "その他政令で定める法律" context "電子決済等取扱業の登録の拒否"
     en "other Acts specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十の六_その他政令で定める法律» (k : «第五十二条の六十の六の刑») : Prop :=
   k.«第五十二条の六十の六_違反した法律が政令で定める法律に該当する» = true
@@ -556,8 +569,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») : D
 /-! ## 第一項 柱書 -/
 
 /-- 第一項: 登録申請者が次の各号のいずれかに該当する。 -/
-@[provision "52_60_6/1", term "第五十二条の六十の六第一項各号のいずれかに該当する"
-    en "falling under any item of Article 52-60-6(1)"]
+@[provision "52_60_6/1", term "次の各号のいずれかに該当する" context "第五十二条の六十の六第一項" en "falls under any of the items of Article 52-60-6(1)"]
 def «第五十二条の六十の六第一項各号のいずれかに該当する» (x : «第五十二条の六十の六の登録申請者の事実») : Prop :=
   «第五十二条の六十の六第一項第一号» x ∨ «第五十二条の六十の六第一項第二号» x ∨
   «第五十二条の六十の六第一項第三号» x ∨ «第五十二条の六十の六第一項第四号» x ∨
@@ -571,8 +583,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») :
 
 /-- 第一項: 第五十二条の六十の四第一項の登録申請書若しくはその添付書類のうちに重要な事項について虚偽の記載が
 あり、若しくは重要な事実の記載が欠けている（判断を要する事項）。 -/
-@[provision "52_60_6/1", term "重要な事項についての虚偽の記載又は重要な事実の記載の欠落（電子決済等取扱業の登録申請書）"
-    en "false statement on a material matter or omission of a material fact" status "open"]
+@[provision "52_60_6/1", term "重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けている" context "電子決済等取扱業の登録申請書" en "contains a false statement on a material matter or lacks a statement of a material fact" status "open"]
 def «第五十二条の六十の六_登録申請書等の重要な虚偽記載等» (x : «第五十二条の六十の六の登録申請者の事実») : Prop :=
   x.«第五十二条の六十の六_登録申請書等に重要な事項の虚偽記載又は重要な事実の記載の欠落がある» = true
 
@@ -581,7 +592,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») :
   unfold «第五十二条の六十の六_登録申請書等の重要な虚偽記載等»; infer_instance
 
 /-- 第一項: 登録の拒否の事由（各号のいずれかに該当するとき、又は登録申請書等に重要な虚偽記載等があるとき）。 -/
-@[provision "52_60_6/1", term "電子決済等取扱業の登録の拒否" en "refusal of registration of electronic payment handling services"]
+@[provision "52_60_6/1", term "電子決済等取扱業の登録の拒否" paraphrase "その登録を拒否しなければならない" en "refusal of registration of electronic payment handling services"]
 def «第五十二条の六十の六第一項の登録拒否事由» (x : «第五十二条の六十の六の登録申請者の事実») : Prop :=
   «第五十二条の六十の六第一項各号のいずれかに該当する» x ∨ «第五十二条の六十の六_登録申請書等の重要な虚偽記載等» x
 
@@ -609,7 +620,7 @@ instance (x : «第五十二条の六十の六の登録申請者の事実») :
 
 /-- 第二項: 内閣総理大臣は、前項の規定により登録を拒否したときは、遅滞なく、その理由を示して、その旨を登録申請者に
 通知しなければならない。 -/
-@[provision "52_60_6/2", term "登録の拒否の通知" en "notice of refusal of registration"]
+@[provision "52_60_6/2", term "登録の拒否の通知" paraphrase "その理由を示して、その旨を登録申請者に通知しなければならない" en "notice of refusal of registration"]
 def «第五十二条の六十の六第二項の通知義務» (x : «第五十二条の六十の六の登録申請者の事実») : Option Deadline :=
   if «第五十二条の六十の六第一項の登録拒否事由» x ∧ x.«第五十二条の六十の六_登録を拒否した» = true then
     some .withoutDelay

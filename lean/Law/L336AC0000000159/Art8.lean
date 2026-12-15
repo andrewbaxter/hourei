@@ -221,6 +221,8 @@ structure «団体と相手方の関係» where
   なる法律又は定款等による。）。 -/
   «構成員以外の者にその事業又は施設を利用させることができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "8/1/4", term "直接又は間接の構成員である" paraphrase "その直接又は間接の構成員" en "is a direct or indirect member of the organization"] «割賦販売法».«団体と相手方の関係».«相手方が直接又は間接の構成員である»
+attribute [provision "8/1/4", term "構成員以外の者にその事業又は施設を利用させることができる" en "may allow persons other than its members to use its business or facilities"] «割賦販売法».«団体と相手方の関係».«構成員以外の者にその事業又は施設を利用させることができる»
 
 /-! ## 割賦販売を行う者の別 -/
 
@@ -294,6 +296,13 @@ structure «適用除外に係る事実» where
   該当するか。 -/
   «無尽業法第一条に規定する無尽に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "8/1/1", term "申込みをした者が営業のために若しくは営業として締結する" en "is concluded by the applicant for or as its business"] «割賦販売法».«適用除外に係る事実».«申込みをした者が営業のために若しくは営業として締結する»
+attribute [provision "8/1/1", term "購入者若しくは役務の提供を受ける者が営業のために若しくは営業として締結する" en "is concluded by the purchaser or service recipient for or as its business"] «割賦販売法».«適用除外に係る事実».«購入者等が営業のために若しくは営業として締結する»
+attribute [provision "8/1/1/1", term "連鎖販売業に係る契約" paraphrase "連鎖販売個人契約" en "contract relating to a multilevel marketing business"] «割賦販売法».«適用除外に係る事実».«連鎖販売業に係る契約»
+attribute [provision "8/1/1/2", term "業務提供誘引販売取引についての契約である" paraphrase "業務提供誘引販売個人契約" en "is a contract for a business opportunity sales transaction"] «割賦販売法».«適用除外に係る事実».«業務提供誘引販売業に係る契約»
+attribute [provision "8/1/2", term "本邦外に在る" en "is located outside Japan"] «割賦販売法».«適用除外に係る事実».«購入者等が本邦外に在る»
+attribute [provision "8/1/3", term "割賦販売を行う者の別" paraphrase "国又は地方公共団体が行う割賦販売" en "type of person conducting the installment sale"] «割賦販売法».«適用除外に係る事実».«行う者の別»
+attribute [provision "8/1/5", term "従業者である" paraphrase "事業者がその従業者に対して行う割賦販売" en "is an employee of the business operator"] «割賦販売法».«適用除外に係る事実».«購入者等が従業者である»
 
 /-- 第一項第一号イ: 取引 `t` の契約が連鎖販売個人契約である（相手方は購入者等）。 -/
 @[provision "8/1/1/1"]

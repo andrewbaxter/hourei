@@ -29,6 +29,8 @@ structure «第六条第三項の商号の変更» where
   /-- 当該商号の変更について内閣総理大臣の認可を受けた日（受けていなければ none）。 -/
   «商号の変更の認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "6/3", term "商号を変更しようとする日" paraphrase "その商号を変更しようとするとき" en "date on which the trade name is to be changed"] «銀行法».«第六条第三項の商号の変更».«商号を変更しようとする日»
+attribute [provision "6/3", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization of the change was obtained"] «銀行法».«第六条第三項の商号の変更».«商号の変更の認可を受けた日»
 
 /-- 第六条の判断に必要な、名称又は商号を使用する者に関する事実。 -/
 @[provision "6/1"]
@@ -43,13 +45,14 @@ structure «第六条の事実» where
   /-- 第三項: 商号を変更しようとする行為。 -/
   «第六条_商号の変更» : List «第六条第三項の商号の変更»
   deriving Repr, DecidableEq
+attribute [provision "6/1", term "商号中に銀行という文字を使用している" paraphrase "商号中に銀行という文字を使用" en "uses the word \"bank\" in its trade name"] «銀行法».«第六条の事実».«商号中に銀行という文字を使用している»
+attribute [provision "6/2", term "名称又は商号中に銀行であることを示す文字を使用している" paraphrase "名称又は商号中に銀行であることを示す文字を使用" en "uses characters indicating a bank in its name or trade name"] «銀行法».«第六条の事実».«名称又は商号中に銀行であることを示す文字を使用している»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行は、その商号中に銀行という文字を使用しなければならない。期限の定めのない継続的な義務。
 銀行でなければ none。 -/
-@[provision "6/1", term "商号中に銀行という文字を使用する義務"
-    en "duty to use the word \"bank\" in the trade name"]
+@[provision "6/1", term "商号中に銀行という文字を使用する義務" paraphrase "その商号中に銀行という文字を使用しなければならない" en "duty to use the word \"bank\" in the trade name"]
 def «第六条第一項の銀行という文字を使用する義務» (x : «第六条の事実») : Option Deadline :=
   if «銀行» x.«第六条_名称又は商号を使用する者» then some .continuing else none
 
@@ -66,8 +69,7 @@ instance (x : «第六条の事実») : Decidable («第六条第一項の義務
 
 /-- 第二項: 銀行でない者は、その名称又は商号中に銀行であることを示す文字を使用してはならない。
 銀行でない者がこれを使用している（禁止に違反する）。 -/
-@[provision "6/2", term "銀行であることを示す文字の使用の禁止"
-    en "prohibition on non-banks using characters indicating a bank"]
+@[provision "6/2", term "銀行であることを示す文字の使用の禁止" paraphrase "銀行であることを示す文字を使用してはならない" en "prohibition on non-banks using characters indicating a bank"]
 def «第六条第二項に違反する» (x : «第六条の事実») : Prop :=
   ¬ «銀行» x.«第六条_名称又は商号を使用する者» ∧
   x.«名称又は商号中に銀行であることを示す文字を使用している» = true
@@ -79,7 +81,7 @@ instance (x : «第六条の事実») : Decidable («第六条第二項に違反
 
 /-- 第三項: 銀行は、その商号を変更しようとするときは、内閣総理大臣の認可を受けなければならない。
 変更しようとする日までに（あらかじめ）認可を受ける義務。銀行でなければ none。 -/
-@[provision "6/3", term "商号の変更の認可" en "authorization of change of trade name"]
+@[provision "6/3", term "商号の変更の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of change of trade name"]
 def «第六条第三項の認可を受ける義務» (x : «第六条の事実») (r : «第六条第三項の商号の変更») :
     Option Deadline :=
   if «銀行» x.«第六条_名称又は商号を使用する者» then some (.inAdvanceOf r.«商号を変更しようとする日»)

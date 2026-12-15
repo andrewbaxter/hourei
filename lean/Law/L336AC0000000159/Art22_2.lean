@@ -57,6 +57,14 @@ structure «供託» where
   /-- 第二項: 従前の供託所の保証金の取戻しが法務省令・経済産業省令で定めるところによるか（委任事項）。 -/
   «従前の保証金の取戻しが省令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "22_2/1", term "供託した者" paraphrase "許可割賦販売業者又は供託委託契約の受託者" en "person who made the deposit"] «割賦販売法».«第二十二条の二».«供託».«供託した者»
+attribute [provision "22_2/1", term "供託している営業保証金又は前受業務保証金" paraphrase "営業保証金又は前受業務保証金を供託している" en "security deposit held at the current deposit office"] «割賦販売法».«第二十二条の二».«供託».«供託物»
+attribute [provision "22_2/1", term "保管替えを請求した日" paraphrase "保管替えを請求しなければならない" en "date on which transfer of custody was requested"] «割賦販売法».«第二十二条の二».«供託».«保管替えを請求した日»
+attribute [provision "22_2/1", term "費用を予納した" paraphrase "費用を予納して" en "has paid the expenses in advance"] «割賦販売法».«第二十二条の二».«供託».«費用を予納した»
+attribute [provision "22_2/1", term "遅滞なく保管替えを請求した" paraphrase "遅滞なく、営業保証金又は前受業務保証金を供託している供託所に対し" en "has requested the transfer of custody without delay"] «割賦販売法».«第二十二条の二».«供託».«保管替えの請求が遅滞なくされた»
+attribute [provision "22_2/2", term "所在地変更後の主たる営業所の最寄りの供託所に供託した日" paraphrase "所在地変更後の主たる営業所の最寄りの供託所に供託しなければならない" en "date of the deposit at the new nearest deposit office"] «割賦販売法».«第二十二条の二».«供託».«新たに供託した日»
+attribute [provision "22_2/2", term "同額の営業保証金又は前受業務保証金" en "security deposit of the same amount deposited at the new deposit office"] «割賦販売法».«第二十二条の二».«供託».«新たに供託した供託物»
+attribute [provision "22_2/2", term "遅滞なく同額の営業保証金又は前受業務保証金を供託した" paraphrase "遅滞なく、当該営業保証金又は前受業務保証金の額と同額の営業保証金又は前受業務保証金を" en "has made the new deposit without delay"] «割賦販売法».«第二十二条の二».«供託».«新たな供託が遅滞なくされた»
 
 /-- 第二十二条の二の判断に必要な、一の許可割賦販売業者の主たる営業所の移転に関する事実。 -/
 @[provision "22_2/1"]
@@ -66,6 +74,7 @@ structure «事実» where
   /-- 主たる営業所の所在地について変更があつたためそのもよりの供託所が変更したか。 -/
   «主たる営業所の所在地の変更によりもよりの供託所が変更した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "22_2/1", term "主たる営業所の所在地について変更があつたためそのもよりの供託所が変更した" en "has had its nearest deposit office changed because the location of the principal business office changed"] «割賦販売法».«第二十二条の二».«事実».«主たる営業所の所在地の変更によりもよりの供託所が変更した»
 
 /-! ## 共通 -/
 
@@ -125,7 +134,7 @@ instance (x : «事実») (g : «供託») : Decidable («第一項の場合» x
 
 /-- 第一項: 許可割賦販売業者は、金銭のみをもつて営業保証金又は前受業務保証金を供託している場合において、…もよりの
 供託所が変更したときは、遅滞なく、…費用を予納して、…保管替えを請求しなければならない。 -/
-@[provision "22_2/1", term "保管替えの請求" en "request for transfer of custody"]
+@[provision "22_2/1", term "保管替えの請求" paraphrase "保管替えを請求しなければならない" en "request for transfer of custody"]
 def «第一項の義務_許可割賦販売業者» (x : «事実») (g : «供託») : Option Deadline :=
   if «第一項の場合» x g ∧ g.«供託した者» = .«許可割賦販売業者» then some .withoutDelay else none
 
@@ -173,7 +182,7 @@ instance (x : «事実») (g : «供託») : Decidable («第二項の場合» x
 
 /-- 第二項: …遅滞なく、当該営業保証金又は前受業務保証金の額と同額の営業保証金又は前受業務保証金を所在地変更後の
 主たる営業所の最寄りの供託所に供託しなければならない。 -/
-@[provision "22_2/2", term "移転後の供託所への供託" en "deposit at the new nearest deposit office"]
+@[provision "22_2/2", term "所在地変更後の主たる営業所の最寄りの供託所に供託" en "deposit at the new nearest deposit office"]
 def «第二項の義務» (x : «事実») (g : «供託») : Option Deadline :=
   if «第二項の場合» x g then some .withoutDelay else none
 
@@ -195,8 +204,7 @@ instance (x : «事実») (g : «供託») : Decidable («第二項の義務を�
   unfold «第二項の義務を履行した»; infer_instance
 
 /-- 第二項後段: 取戻しが法務省令・経済産業省令で定めるところによる（委任事項）。 -/
-@[provision "22_2/2", term "従前の供託所の保証金の取戻しに関し法務省令・経済産業省令で定めるところ"
-    en "procedure for recovering the deposit at the former office specified by Ordinance" status "delegated"]
+@[provision "22_2/2", term "法務省令・経済産業省令で定めるところ" en "procedure for recovering the deposit at the former office specified by Ordinance" status "delegated"]
 def «第二項_省令で定めるところによる» (g : «供託») : Prop := g.«従前の保証金の取戻しが省令で定めるところによる»
 
 instance (g : «供託») : Decidable («第二項_省令で定めるところによる» g) := by
@@ -204,7 +212,7 @@ instance (g : «供託») : Decidable («第二項_省令で定めるところ�
 
 /-- 第二項後段: その供託をしたときは、法務省令・経済産業省令で定めるところにより、所在地変更前の主たる営業所の
 最寄りの供託所に供託した営業保証金又は前受業務保証金を取り戻すことができる。 -/
-@[provision "22_2/2", term "従前の供託所の保証金の取戻し" en "recovery of the deposit at the former office"]
+@[provision "22_2/2", term "従前の供託所の保証金の取戻し" paraphrase "所在地変更前の主たる営業所の最寄りの供託所に供託した営業保証金又は前受業務保証金を取り戻す" en "recovery of the deposit at the former office"]
 def «第二項_取り戻すことができる» (x : «事実») (g : «供託») : Prop :=
   «第二項の場合» x g ∧ g.«新たに供託した日».isSome = true ∧ «同額を供託した» g ∧
   «第二項_省令で定めるところによる» g

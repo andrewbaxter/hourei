@@ -87,6 +87,11 @@ structure «取扱事業者協会の認定の申請» where
   /-- 第四号: 認定業務を適正かつ確実に行うに足りる財産的基礎を有するか（不確定概念）。 -/
   «認定業務を適正かつ確実に行うに足りる財産的基礎を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_25/1", term "設立した者" paraphrase "電子決済等取扱業者が設立した" en "founder"] «銀行法».«取扱事業者協会の認定の申請».«設立した者»
+attribute [provision "52_60_25/1/2", term "社員" en "member"] «銀行法».«取扱事業者協会の認定の申請».«社員»
+attribute [provision "52_60_25/1", term "申請をした" paraphrase "その申請により" en "has filed an application"] «銀行法».«取扱事業者協会の認定の申請».«申請をした»
+attribute [provision "52_60_25/1/1", term "電子決済等取扱業の業務の適正を確保し、並びにその健全な発展及び顧客の利益の保護に資することを目的とする" en "has the purpose of ensuring the proper conduct of electronic payment handling services and contributing to their sound development and the protection of customers' interests"] «銀行法».«取扱事業者協会の認定の申請».«業務の適正確保健全な発展及び顧客の利益の保護に資することを目的とする»
+attribute [provision "52_60_25/1/2", term "電子決済等取扱業者を社員に含む旨の定款の定めがある" paraphrase "含む旨の定款の定めがある" en "has a provision in its articles of incorporation including electronic payment handling service providers as members"] «銀行法».«取扱事業者協会の認定の申請».«電子決済等取扱業者を社員に含む旨の定款の定めがある»
 
 /-- 第一項: 政令で定めるところによる申請である（銀行法施行令が定める。）。 -/
 @[provision "52_60_25/1", term "政令で定めるところにより" en "as prescribed by Cabinet Order"
@@ -163,9 +168,7 @@ instance (x : «取扱事業者協会の認定の申請») : Decidable («取扱
   unfold «取扱事業者協会_認定業務を行うに足りる知識及び能力»; infer_instance
 
 /-- 第四号: 認定業務を適正かつ確実に行うに足りる財産的基礎（不確定概念）。 -/
-@[provision "52_60_25/1/4", term "認定業務を適正かつ確実に行うに足りる財産的基礎"
-    en "financial basis sufficient for proper and reliable certified business"
-    status "open"]
+@[provision "52_60_25/1/4", term "認定業務を適正かつ確実に行うに足りる財産的基礎" paraphrase "認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎" en "financial basis sufficient for proper and reliable certified business" status "open"]
 def «取扱事業者協会_認定業務を行うに足りる財産的基礎» (x : «取扱事業者協会の認定の申請») : Prop :=
   x.«認定業務を適正かつ確実に行うに足りる財産的基礎を有する»
 
@@ -192,8 +195,7 @@ instance (x : «取扱事業者協会の認定の申請») : Decidable («取扱
 /-- 第一項: 内閣総理大臣は、政令で定めるところにより、電子決済等取扱業者が設立した一般社団法人
 であつて、次に掲げる要件を備える者を、その申請により、認定業務を行う者として認定することが
 できる。 -/
-@[provision "52_60_25/1", term "認定電子決済等取扱事業者協会の認定"
-    en "certification of an association of electronic payment handling service providers"]
+@[provision "52_60_25/1", term "認定電子決済等取扱事業者協会の認定" paraphrase "行う者として認定することができる" en "certification of an association of electronic payment handling service providers"]
 def «認定電子決済等取扱事業者協会として認定することができる» (w : «関係者») (x : «取扱事業者協会の認定の申請») : Prop :=
   x.«申請をした» ∧ «取扱事業者協会の認定の政令で定める申請» x ∧
   «電子決済等取扱業者が設立した一般社団法人» w x ∧ «取扱事業者協会の認定の要件を備える» x

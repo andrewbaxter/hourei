@@ -51,6 +51,7 @@ structure «第三十四条の六十三の四十九の広告等» where
   提供される情報を十分に確認すべき旨）を表示したか。 -/
   «第三十四条の六十三の四十九_情報を十分に確認すべき旨を広告等に表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_49/1", term "放送設備により放送をさせる方法以外の方法" paraphrase "内閣府令で定める方法は、次に掲げるもの" en "method other than broadcasting"] «銀行法施行規則».«第三十四条の六十三の四十九の広告等».«第三十四条の六十三の四十九_放送以外の方法»
 
 /-- 広告等をする者（第二号の「電子決済等取扱業者」であるかを問う者）。 -/
 @[provision "34_63_49/1/2"]
@@ -153,8 +154,7 @@ instance (x : «第三十四条の六十三の四十九の広告等») : Decidab
   unfold «第三十四条の六十三の四十九第三号の方法»; infer_instance
 
 /-- 第一項: 令第十六条の八の五第二項に規定する内閣府令で定める方法は、次に掲げるもの（第一号〜第三号）とする。 -/
-@[provision "34_63_49/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法（電子決済等取扱業者）"
-    en "methods equivalent to broadcasting through a basic broadcaster's facilities (electronic payment handling service provider)", defines «銀行法施行令».«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法»]
+@[provision "34_63_49/1", term "内閣府令で定める方法" context "第三十四条の六十三の四十九第一項" en "methods equivalent to broadcasting through a basic broadcaster's facilities (electronic payment handling service provider)", defines «銀行法施行令».«第十六条の八の五_放送に準ずるものとして内閣府令で定める方法»]
 def «第三十四条の六十三の四十九第一項の方法» (w : «関係者») (x : «第三十四条の六十三の四十九の広告等») : Prop :=
   «第三十四条の六十三の四十九第一号の方法» x ∨ «第三十四条の六十三の四十九第二号の方法» w x ∨
     «第三十四条の六十三の四十九第三号の方法» x

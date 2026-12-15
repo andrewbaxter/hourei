@@ -39,6 +39,10 @@ structure «訂正報告書の提出命令に関する事実» where
   /-- 当該命令に係る聴聞を行った日。行っていなければ none。 -/
   «聴聞を行った日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_6/1", term "提出書類の種類" paraphrase "提出書類" en "type of submitted document"] «銀行法».«訂正報告書の提出命令に関する事実».«提出書類の種類»
+attribute [provision "52_6/1", term "発見した" en "has been discovered by the Prime Minister to contain the false statement or omission"] «銀行法».«訂正報告書の提出命令に関する事実».«内閣総理大臣が発見した»
+attribute [provision "52_6/1", term "訂正報告書の提出を命じた日" paraphrase "訂正報告書の提出を命ずる" en "date of the order to submit an amendment report"] «銀行法».«訂正報告書の提出命令に関する事実».«訂正報告書の提出命令の日»
+attribute [provision "52_6/1", term "聴聞を行った日" paraphrase "聴聞を行わなければならない" en "date the hearing was held"] «銀行法».«訂正報告書の提出命令に関する事実».«聴聞を行った日»
 
 /-- 第一項: 第五十二条の三第三項に規定する提出書類（銀行議決権保有届出書又は変更報告書）。 -/
 @[provision "52_6/1"]
@@ -59,8 +63,7 @@ instance (x : «訂正報告書の提出命令に関する事実») : Decidable 
 
 /-- 第一項: 記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の
 記載が欠けている。重要性は不確定概念であり入力とする。 -/
-@[provision "52_6/1", term "重要な事項又は重要な事実の記載の欠落"
-    en "omission of a material matter or a material fact" status "open"]
+@[provision "52_6/1", term "重要な事項又は重要な事実の記載の欠落" paraphrase "記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている" en "omission of a material matter or a material fact" status "open"]
 def «重要な記載の欠落» (x : «訂正報告書の提出命令に関する事実») : Prop :=
   x.«重要な事項又は重要な事実の記載が欠けている»
 
@@ -69,7 +72,7 @@ instance (x : «訂正報告書の提出命令に関する事実») : Decidable 
 
 /-- 第一項前段: 内閣総理大臣は、提出書類のうちに重要な事項の虚偽記載又は重要な記載の欠落が
 あることを発見したときは、いつでも、提出者に対し、訂正報告書の提出を命ずることができる。 -/
-@[provision "52_6/1", term "訂正報告書の提出命令" en "order to submit an amendment report"]
+@[provision "52_6/1", term "訂正報告書の提出命令" paraphrase "訂正報告書の提出を命ずる" en "order to submit an amendment report"]
 def «訂正報告書の提出を命ずることができる» (x : «訂正報告書の提出命令に関する事実») : Prop :=
   «提出書類» x ∧
   x.«内閣総理大臣が発見した» ∧

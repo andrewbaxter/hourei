@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 horei-api = { path = "../api" }
+horei-eval = { path = "../eval" }
 horei-site = { path = "../site" }
 serde = { workspace = true }
 serde_json = { workspace = true }

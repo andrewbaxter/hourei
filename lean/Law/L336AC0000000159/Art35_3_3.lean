@@ -81,6 +81,8 @@ structure «個別信用購入あつせん関係受領契約» where
   /-- 契約を締結したか。 -/
   «締結した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_3/4", term "締結の日" paraphrase "個別信用購入あつせん関係受領契約を締結した場合" en "date of conclusion of the contract"] «割賦販売法».«個別信用購入あつせん関係受領契約».«締結の日»
+attribute [provision "35_3_3/4", term "締結された" paraphrase "個別信用購入あつせん関係受領契約を締結した" en "has been concluded"] «割賦販売法».«個別信用購入あつせん関係受領契約».«締結した»
 
 /-- 第一項: 個別信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利の代金
 又は受領される役務の対価に相当する額の受領に係る契約（以下「個別信用購入あつせん関係受領契約」
@@ -120,6 +122,69 @@ instance (c : «個別信用購入あつせん関係受領契約») :
     Decidable («個人である購入者等との個別信用購入あつせん関係受領契約» c) := by
   unfold «個人である購入者等との個別信用購入あつせん関係受領契約»; infer_instance
 
+/-- 第三十五条の三の十一第二項・第三項、第三十五条の三の十四第二項、第三十五条の三の十五第二項: 個別信用
+購入あつせん業者が、ある受領契約の購入者等と「併せて」締結した別の個別信用購入あつせん関係受領契約のうち、
+当事者（受領する者・販売業者等・購入者等）を除く、その契約に固有の事項。当事者は本体の受領契約のものと同じで
+あり、`«当事者を同じくする個別信用購入あつせん関係受領契約»` が本体の受領契約の当事者から全体を組み立てる。 -/
+@[provision "35_3_3/1"]
+structure «当事者を除く個別信用購入あつせん関係受領契約» where
+  /-- 販売する商品若しくは権利又は提供する役務。 -/
+  «目的物» : «目的物»
+  /-- 購入者等が販売業者等から購入する契約又は役務の提供を受ける契約（販売契約等）を締結した日。 -/
+  «販売契約等を締結した日» : Date
+  /-- 代金又は対価の支払の仕組み。 -/
+  «代金の支払» : «代金の支払の仕組み»
+  /-- その取引についての第三十五条の三の六十の適用除外に係る事実。 -/
+  «第三章の適用除外に係る事実» : «第三十五条の三の六十».«第三章の適用除外に係る事実»
+  /-- 第三十五条の三の二第一項第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格（円）。 -/
+  «現金販売価格又は現金提供価格» : Nat
+  /-- 第三十五条の三の二第一項第二号: 個別信用購入あつせんに係る販売又は提供の価格（円）。 -/
+  «個別信用購入あつせんに係る販売又は提供の価格» : Nat
+  /-- 第三十五条の三の二第一項第二号: 個別信用購入あつせんの手数料の額（円）。 -/
+  «個別信用購入あつせんの手数料» : Nat
+  /-- 第三十五条の三の二第一項第四号: 経済産業省令・内閣府令で定める方法により算定した手数料の料率。 -/
+  «経済産業省令・内閣府令で定める方法により算定した手数料の料率» : Rat
+  /-- 受領契約を締結した日（締結しようとする場合はその予定日）。 -/
+  «締結の日» : Date
+  /-- 受領契約を締結したか。 -/
+  «締結した» : Bool
+  deriving Repr, DecidableEq
+attribute [provision "2/1/1", term "取引の目的物" paraphrase "指定商品若しくは指定権利を販売し、又は指定役務を提供する" en "subject matter of the transaction"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«目的物»
+attribute [provision "2/3/1", term "契約を締結した日" paraphrase "商品若しくは権利を購入する契約を締結し、又は当該役務提供事業者から役務の提供を受ける契約を締結した時" en "date of concluding the contract"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«販売契約等を締結した日»
+attribute [provision "2/1/1", term "代金の支払の方法" paraphrase "二月以上の期間にわたり、かつ、三回以上に分割して受領すること" en "method of payment of the price"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«代金の支払»
+attribute [provision "35_3_2/1/1", term "商品若しくは権利の現金販売価格又は役務の現金提供価格" en "cash sale price of the goods or rights or cash price of the services"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«現金販売価格又は現金提供価格»
+attribute [provision "35_3_2/1/2", term "個別信用購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売する場合の価格又は役務を提供する場合の価格" en "price of the goods, rights or services when sold or provided by individual credit purchase intermediation"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«個別信用購入あつせんに係る販売又は提供の価格»
+attribute [provision "35_3_2/1/2", term "個別信用購入あつせんの手数料" en "fee for the individual credit purchase intermediation"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«個別信用購入あつせんの手数料»
+attribute [provision "35_3_2/1/4", term "個別信用購入あつせんの手数料の料率" en "rate of the individual credit purchase intermediation fee"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«経済産業省令・内閣府令で定める方法により算定した手数料の料率»
+attribute [provision "35_3_3/4", term "締結の日" paraphrase "個別信用購入あつせん関係受領契約を締結した場合" en "date of conclusion of the contract"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«締結の日»
+attribute [provision "35_3_3/4", term "締結された" paraphrase "個別信用購入あつせん関係受領契約を締結した" en "has been concluded"] «割賦販売法».«当事者を除く個別信用購入あつせん関係受領契約».«締結した»
+
+/-- 本体の受領契約 `c` と当事者（受領する者・販売業者等・購入者等）を同じくし、その余の事項を `r` とする
+個別信用購入あつせん関係受領契約。販売業者等が個別信用購入あつせんに係る契約を締結した相手方（販売業者等に
+ついての事実）も `c` のものとする。 -/
+@[provision "35_3_3/1"]
+def «当事者を同じくする個別信用購入あつせん関係受領契約»
+    (c : «個別信用購入あつせん関係受領契約») (r : «当事者を除く個別信用購入あつせん関係受領契約») :
+    «個別信用購入あつせん関係受領契約» where
+  «受領する者» := c.«受領する者»
+  «販売等» := {
+    «取引» := {
+      «販売業者等» := c.«販売等».«取引».«販売業者等»
+      «購入者等» := c.«販売等».«取引».«購入者等»
+      «目的物» := r.«目的物»
+      «契約を締結した日» := r.«販売契約等を締結した日»
+      «代金の支払» := r.«代金の支払» }
+    «第三章の適用除外に係る事実» := r.«第三章の適用除外に係る事実»
+    «個別信用購入あつせんに係る契約を締結した相手方» :=
+      c.«販売等».«個別信用購入あつせんに係る契約を締結した相手方»
+    «現金販売価格又は現金提供価格» := r.«現金販売価格又は現金提供価格»
+    «個別信用購入あつせんに係る販売又は提供の価格» := r.«個別信用購入あつせんに係る販売又は提供の価格»
+    «個別信用購入あつせんの手数料» := r.«個別信用購入あつせんの手数料»
+    «経済産業省令・内閣府令で定める方法により算定した手数料の料率» :=
+      r.«経済産業省令・内閣府令で定める方法により算定した手数料の料率» }
+  «締結の日» := r.«締結の日»
+  «締結した» := r.«締結した»
+
 /-! ## 第二項 個別支払可能見込額 -/
 
 /-- 第二項: 購入者又は役務の提供を受ける者の個別支払可能見込額の算定の基礎となる事項（第一項本文の
@@ -140,9 +205,7 @@ structure «個別支払可能見込額の算定の基礎» where
 担保に供することなく、一年間に個別信用購入あつせんに係る支払に充てることができると見込まれる金銭の額
 （府令が定める。）。 -/
 @[provision "35_3_3/2",
-  term "経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく個別信用購入あつせんに係る支払に充てることができると見込まれる一年間当たりの金銭の額"
-    en "annual funds expected to be available for individual credit purchase payments without disposing of or pledging assets specified by ordinance"
-    status "delegated"]
+  term "経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく個別信用購入あつせんに係る支払に充てることができると見込まれる一年間当たりの金銭の額" paraphrase "支払に充てることができると見込まれる一年間当たりの額" en "annual funds expected to be available for individual credit purchase payments without disposing of or pledging assets specified by ordinance" status "delegated"]
 def «府令で定める資産によらずに個別信用購入あつせんに係る支払に充てることができる金銭の見込額»
     (b : «個別支払可能見込額の算定の基礎») : Nat :=
   b.«府令で定める資産によらずに一年間に個別信用購入あつせんに係る支払に充てることができる金銭の見込額»
@@ -178,6 +241,8 @@ structure «個別支払可能見込額の調査» where
   /-- 第三項: 調査において使用した情報。 -/
   «使用した情報» : List «信用情報の使用»
   deriving Repr, DecidableEq
+attribute [provision "35_3_3/1", term "調査をした日" paraphrase "調査しなければならない" en "date of the investigation"] «割賦販売法».«個別支払可能見込額の調査».«調査をした日»
+attribute [provision "35_3_3/1", term "調査した事項" paraphrase "個別支払可能見込額を算定するために必要な事項" en "matters investigated"] «割賦販売法».«個別支払可能見込額の調査».«調査した事項»
 
 /-- 第一項: 当該購入者又は当該役務の提供を受ける者の個別支払可能見込額を算定するために必要な事項として
 経済産業省令・内閣府令で定めるものを調査した（府令が定める。）。 -/
@@ -193,7 +258,7 @@ instance (s : «個別支払可能見込額の調査») :
   unfold «個別支払可能見込額の算定に必要な府令で定める事項を調査した»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより調査した（府令が定める。）。 -/
-@[provision "35_3_3/1", term "経済産業省令・内閣府令で定めるところにより（個別支払可能見込額の調査）"
+@[provision "35_3_3/1", term "経済産業省令・内閣府令で定めるところにより" context "個別支払可能見込額の調査"
     en "as specified by ordinance (investigation of the individual estimated payable amount)"
     status "delegated"]
 def «府令で定めるところによる個別支払可能見込額の調査» (s : «個別支払可能見込額の調査») : Prop :=
@@ -241,13 +306,14 @@ structure «事実» where
   /-- 第四項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «記録の作成及び保存が府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_3/4", term "調査に関する記録を作成し、これを保存している" paraphrase "調査に関する記録を作成し、これを保存しなければならない" en "has prepared and keeps records of the investigation"] «割賦販売法».«第三十五条の三の三».«事実».«調査に関する記録を作成し保存している»
+attribute [provision "35_3_3/4", term "記録の作成及び保存が経済産業省令・内閣府令で定めるところによる" paraphrase "経済産業省令・内閣府令で定めるところにより" en "the records are prepared and kept in the manner specified by order of the competent ministries"] «割賦販売法».«第三十五条の三の三».«事実».«記録の作成及び保存が府令で定めるところによる»
 
 /-! ## 第一項 -/
 
 /-- 第一項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として
 経済産業省令・内閣府令で定める場合（府令が定める。）。 -/
-@[provision "35_3_3/1", term "第三十五条の三の三第一項の購入者等の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to purchaser protection (Art. 35-3-3(1))" status "delegated"]
+@[provision "35_3_3/1", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十五条の三の三第一項" en "cases with no hindrance to purchaser protection (Art. 35-3-3(1))" status "delegated"]
 def «第一項ただし書» (x : «事実») : Prop := x.«第一項ただし書の府令で定める場合に該当する» = true
 
 instance (x : «事実») : Decidable («第一項ただし書» x) := by
@@ -258,8 +324,7 @@ instance (x : «事実») : Decidable («第一項ただし書» x) := by
 状況、借入れの状況その他の当該購入者又は当該役務の提供を受ける者の個別支払可能見込額を算定するために
 必要な事項として府令で定めるものを調査しなければならない。ただし、当該購入者又は当該役務の提供を
 受ける者の保護に支障を生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "35_3_3/1", term "個別支払可能見込額の調査"
-    en "investigation of the individual estimated payable amount"]
+@[provision "35_3_3/1", term "個別支払可能見込額の調査" paraphrase "個別支払可能見込額を算定するために必要な事項として経済産業省令・内閣府令で定めるものを調査しなければならない" en "investigation of the individual estimated payable amount"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «個人である購入者等との個別信用購入あつせん関係受領契約» x.«受領契約» ∧ ¬ «第一項ただし書» x then
     some (.inAdvanceOf x.«受領契約».«締結の日»)
@@ -279,8 +344,7 @@ instance (x : «事実») : Decidable («第一項の義務を履行した» x) 
 
 /-- 第三項: 個別信用購入あつせん業者は、第一項本文の規定による調査を行うときは、指定信用情報機関が
 保有する特定信用情報を使用しなければならない（調査は契約の締結に先立つ。）。 -/
-@[provision "35_3_3/3", term "個別支払可能見込額の調査における指定信用情報機関の特定信用情報の使用"
-    en "use of specified credit information in the investigation of the individual estimated payable amount"]
+@[provision "35_3_3/3", term "個別支払可能見込額の調査における指定信用情報機関の特定信用情報の使用" paraphrase "指定信用情報機関が保有する特定信用情報を使用しなければならない" en "use of specified credit information in the investigation of the individual estimated payable amount"]
 def «第三項の義務» (x : «事実») : Option Deadline := «第一項の義務» x
 
 /-- 第三項の義務が生じたときは、調査において、調査をした日に指定信用情報機関である者が保有する特定
@@ -299,8 +363,7 @@ instance (x : «事実») : Decidable («第三項の義務を履行した» x) 
 /-- 第四項: 個別信用購入あつせん業者は、個別信用購入あつせん関係受領契約を締結した場合には、府令で
 定めるところにより、第一項本文の規定による調査に関する記録を作成し、これを保存しなければならない。
 第一項本文の調査義務が生じた契約を締結した場合に生じ、保存は継続する。 -/
-@[provision "35_3_3/4", term "個別支払可能見込額の調査に関する記録の作成及び保存"
-    en "keeping records of the investigation of the individual estimated payable amount"]
+@[provision "35_3_3/4", term "個別支払可能見込額の調査に関する記録の作成及び保存" paraphrase "第一項本文の規定による調査に関する記録を作成し、これを保存しなければならない" en "keeping records of the investigation of the individual estimated payable amount"]
 def «第四項の義務» (x : «事実») : Option Deadline :=
   if «個人である購入者等との個別信用購入あつせん関係受領契約» x.«受領契約» ∧
       («第一項の義務» x).isSome ∧ x.«受領契約».«締結した» = true then

@@ -78,6 +78,10 @@ structure «第十三条の三の二の取引» where
   対象とされているか。 -/
   «当該取引が顧客の利益の保護のための措置の対象とされている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_3_2/1", term "取引を行う者" paraphrase "当該銀行の親金融機関等若しくは子金融機関等が行う取引" en "person conducting the transaction"] «銀行法».«第十三条の三の二の取引».«第十三条の三の二の取引を行う者の番号»
+attribute [provision "13_3_2/1", term "顧客の利益が害されるおそれのある業務を行う者" paraphrase "当該銀行の子金融機関等が行う業務" en "person conducting the business whose customers' interests may be harmed"] «銀行法».«第十三条の三の二の取引».«顧客の利益が害されるおそれのある業務を行う者の番号»
+attribute [provision "13_3_2/1", term "業務の種類" paraphrase "銀行業、銀行代理業その他の内閣府令で定める業務" en "type of business"] «銀行法».«第十三条の三の二の取引».«顧客の利益が害されるおそれのある業務の種類»
+attribute [provision "13_3_2/1", term "体制の整備その他必要な措置の対象とされている" paraphrase "体制の整備その他必要な措置" en "is covered by the systems and other measures taken to protect customers' interests"] «銀行法».«第十三条の三の二の取引».«当該取引が顧客の利益の保護のための措置の対象とされている»
 
 /-- 第一項: 顧客の利益の保護のための体制の整備を行う銀行に関する事実。 -/
 @[provision "13_3_2/1"]
@@ -94,6 +98,7 @@ structure «第十三条の三の二の銀行の事実» where
   ための体制の整備その他必要な措置を講じているか（判断を要する事項）。 -/
   «顧客の利益の保護のための体制の整備その他必要な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_3_2/1", term "体制の整備を行う銀行" paraphrase "体制の整備その他必要な措置を講じなければならない" en "bank establishing the systems"] «銀行法».«第十三条の三の二の銀行の事実».«第十三条の三の二の銀行の番号»
 
 /-! ## 第二項 親金融機関等 -/
 
@@ -101,7 +106,7 @@ structure «第十三条の三の二の銀行の事実» where
 -- PLACEHOLDER 357CO0000000040:4_2_2/1 «第十三条の三の二第二項の政令で定める者»
 /-- 第二項: 当該銀行と密接な関係を有する者として政令で定める者（銀行法施行令第四条の二の二第一項）。
 同令が本条を参照するので入力とする。 -/
-@[provision "13_3_2/2", term "銀行と密接な関係を有する者として政令で定める者（親金融機関等）"
+@[provision "13_3_2/2", term "銀行と密接な関係を有する者として政令で定める者" context "親金融機関等"
     en "person specified by Cabinet Order as closely related to the bank (parent financial institution)"
     status "delegated"]
 def «第十三条の三の二第二項の政令で定める者» (f : «第十三条の三の二の金融機関等の事実») : Prop :=
@@ -114,7 +119,7 @@ instance (f : «第十三条の三の二の金融機関等の事実») :
 -- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/2 «第十三条の三の二第二項の政令で定める金融業を行う者»
 /-- 第二項: その他政令で定める金融業を行う者（銀行法施行令第四条の二の二第二項。同令が本条を参照するので入力）。 -/
-@[provision "13_3_2/2", term "政令で定める金融業を行う者（親金融機関等）"
+@[provision "13_3_2/2", term "政令で定める金融業を行う者" context "親金融機関等"
     en "person engaged in financial business specified by Cabinet Order (parent financial institution)"
     status "delegated"]
 def «第十三条の三の二第二項の政令で定める金融業を行う者» (f : «第十三条の三の二の金融機関等の事実») :
@@ -166,7 +171,7 @@ instance (w : «関係者») (b p : «主体») (f : «第十三条の三の二�
 -- PLACEHOLDER 357CO0000000040:4_2_2/3 «第十三条の三の二第三項の政令で定める者»
 /-- 第三項: 当該銀行と密接な関係を有する者として政令で定める者（銀行法施行令第四条の二の二第三項。
 同令が本条を参照するので入力）。 -/
-@[provision "13_3_2/3", term "銀行と密接な関係を有する者として政令で定める者（子金融機関等）"
+@[provision "13_3_2/3", term "銀行と密接な関係を有する者として政令で定める者" context "子金融機関等"
     en "person specified by Cabinet Order as closely related to the bank (subsidiary financial institution)"
     status "delegated"]
 def «第十三条の三の二第三項の政令で定める者» (f : «第十三条の三の二の金融機関等の事実») : Prop :=
@@ -179,7 +184,7 @@ instance (f : «第十三条の三の二の金融機関等の事実») :
 -- Kept as a placeholder: import cycle (銀行法施行令 Art4_2_2 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:4_2_2/4 «第十三条の三の二第三項の政令で定める金融業を行う者»
 /-- 第三項: その他政令で定める金融業を行う者（銀行法施行令第四条の二の二第四項。同令が本条を参照するので入力）。 -/
-@[provision "13_3_2/3", term "政令で定める金融業を行う者（子金融機関等）"
+@[provision "13_3_2/3", term "政令で定める金融業を行う者" context "子金融機関等"
     en "person engaged in financial business specified by Cabinet Order (subsidiary financial institution)"
     status "delegated"]
 def «第十三条の三の二第三項の政令で定める金融業を行う者» (f : «第十三条の三の二の金融機関等の事実») :
@@ -316,16 +321,13 @@ instance (x : «第十三条の三の二の銀行の事実») : Decidable («第
 /-- 第一項: 銀行は、…顧客の利益が不当に害されることのないよう、内閣府令で定めるところにより、当該業務に
 関する情報を適正に管理し、かつ、当該業務の実施状況を適切に監視するための体制の整備その他必要な措置を講じ
 なければならない。期限の定めのない継続的な義務。 -/
-@[provision "13_3_2/1", term "顧客の利益の保護のための体制整備"
-    en "establishment of systems for protecting customers' interests"]
+@[provision "13_3_2/1", term "体制の整備その他必要な措置を講じなければならない" en "establishment of systems for protecting customers' interests"]
 def «第十三条の三の二第一項の措置義務» (x : «第十三条の三の二の銀行の事実») : Option Deadline :=
   if «第十三条の三の二の銀行である» x then some .continuing else none
 
 /-- 第一項: 内閣府令で定めるところにより、情報を適正に管理し、実施状況を適切に監視するための体制の整備その他
 必要な措置を講じている（「不当に」「適正に」「適切に」「必要な」を含む判断を要する事項）。 -/
-@[provision "13_3_2/1", term "情報を適正に管理し実施状況を適切に監視するための体制の整備その他必要な措置"
-    en "system for proper management of information and appropriate monitoring of operations and other necessary measures"
-    status "open"]
+@[provision "13_3_2/1", term "当該業務に関する情報を適正に管理し、かつ、当該業務の実施状況を適切に監視するための体制の整備その他必要な措置を講じている" paraphrase "体制の整備その他必要な措置を講じなければならない" en "has established systems to properly manage information on the business and appropriately monitor its conduct, and taken other necessary measures" status "open"]
 def «第十三条の三の二の体制の整備その他必要な措置を講じている» (x : «第十三条の三の二の銀行の事実») :
     Prop :=
   x.«顧客の利益の保護のための体制の整備その他必要な措置を講じている» = true

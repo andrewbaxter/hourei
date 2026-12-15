@@ -49,6 +49,7 @@ structure «第十四条の七の連結財務諸表の作成の事実» where
   定めるところにより連結財務諸表を作成する者の番号。 -/
   «連結財務諸表規則の特例により連結財務諸表を作成する者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "14_7/3", term "連結財務諸表規則の定めるところにより連結財務諸表を作成する者" en "person preparing consolidated financial statements under the Regulation on Consolidated Financial Statements"] «銀行法施行規則».«第十四条の七の連結財務諸表の作成の事実».«連結財務諸表規則の特例により連結財務諸表を作成する者の番号»
 
 /-- 第五項: 特別目的会社に関する事実。他の法人等が特別目的会社である場合に限つて問う。 -/
 @[provision "14_7/5"]
@@ -63,6 +64,10 @@ structure «第十四条の七の特別目的会社の事実» where
   /-- 譲渡法人等から独立しているとの推定が反証により覆されたか。 -/
   «第十四条の七_推定が覆された» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_7/5", term "収益を証券の所有者に享受させることを目的として設立されている" paraphrase "享受させることを目的として設立されており" en "was established to let holders of its securities enjoy the income from assets acquired at a fair price"] «銀行法施行規則».«第十四条の七の特別目的会社の事実».«第十四条の七_収益を証券の所有者に享受させる目的で設立»
+attribute [provision "14_7/5", term "事業がその目的に従つて適切に遂行されている" en "conducts its business properly in accordance with its purpose"] «銀行法施行規則».«第十四条の七の特別目的会社の事実».«第十四条の七_事業が目的に従つて適切に遂行されている»
+attribute [provision "14_7/5", term "譲渡法人等" en "transferor entity"] «銀行法施行規則».«第十四条の七の特別目的会社の事実».«第十四条の七_譲渡法人等»
+attribute [provision "14_7/5", term "譲渡法人等から独立しているとの推定が覆された" paraphrase "譲渡法人等の子法人等に該当しないものと推定する" en "the presumption of independence from the transferor has been rebutted"] «銀行法施行規則».«第十四条の七の特別目的会社の事実».«第十四条の七_推定が覆された»
 
 /-- 第五項: 他の法人等が特別目的会社であるか。 -/
 @[provision "14_7/5"]
@@ -117,6 +122,16 @@ structure «第十四条の七の支配の判断の事実» where
   /-- 第五項: 他の法人等が特別目的会社であるか、及びその事実。 -/
   «第十四条の七_他の法人等の別» : «第十四条の七の他の法人等の別»
   deriving Repr, DecidableEq
+attribute [provision "14_7/1", term "法人等" en "entity"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_支配の判断の法人等»
+attribute [provision "14_7/1/1", term "他の法人等" en "other entity"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_支配の判断の他の法人等»
+attribute [provision "14_7/1/2/1", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_支配の判断の緊密な者及び同意している者»
+attribute [provision "14_7/1/2/2", term "取締役会その他これに準ずる機関の構成員の数" paraphrase "取締役会その他これに準ずる機関の構成員の過半数" en "number of members of the board of directors or equivalent body"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_取締役会等の構成員の数»
+attribute [provision "14_7/1/2/2", term "構成員のうち当該法人等の役員等の数" paraphrase "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者" en "number of those members who are current or former officers, executive members or employees of the entity"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_取締役会等の構成員のうち役員等の数»
+attribute [provision "14_7/1/2/4", term "資金調達額の総額" en "total amount of funds raised"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_資金調達額の総額»
+attribute [provision "14_7/1/2/4", term "当該法人等が行う融資の額" paraphrase "当該法人等が融資" en "amount of financing provided by the entity"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_当該法人等が行う融資の額»
+attribute [provision "14_7/1/2/4", term "緊密な関係のある者が行う融資の額" en "amount of financing provided by persons closely related to the entity"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_緊密な関係のある者が行う融資の額»
+attribute [provision "14_7/3", term "第一項各号に掲げる法人等と同様に取り扱われている" en "is treated in the same way as the entities listed in the items of paragraph 1"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_第一項各号と同様に取り扱われている»
+attribute [provision "14_7/5", term "特別目的会社であるかの別" paraphrase "特別目的会社" en "whether the other entity is a special purpose company"] «銀行法施行規則».«第十四条の七の支配の判断の事実».«第十四条の七_他の法人等の別»
 
 /-- 第二項・第四項: 一の法人等（その子法人等を含む。）が子法人等以外の他の法人等の財務及び営業又は事業の方針の
 決定に対して重要な影響を与えることができるかの判断に必要な事実。 -/
@@ -156,6 +171,11 @@ structure «第十四条の七の影響の判断の事実» where
   に限つて問う。）。 -/
   «第十四条の七_第二項各号と同様に取り扱われている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_7/2", term "法人等" en "entity"] «銀行法施行規則».«第十四条の七の影響の判断の事実».«第十四条の七_影響の判断の法人等»
+attribute [provision "14_7/2", term "子法人等以外の他の法人等" en "other entity that is not a subsidiary"] «銀行法施行規則».«第十四条の七の影響の判断の事実».«第十四条の七_影響の判断の他の法人等»
+attribute [provision "14_7/2/3", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"] «銀行法施行規則».«第十四条の七の影響の判断の事実».«第十四条の七_影響の判断の緊密な者及び同意している者»
+attribute [provision "14_7/2/2/1", term "その代表取締役、取締役又はこれらに準ずる役職に就任している" en "has a current or former officer or employee of the entity serving as its representative director, director or an equivalent position"] «銀行法施行規則».«第十四条の七の影響の判断の事実».«第十四条の七_役員等が代表取締役等に就任している»
+attribute [provision "14_7/4", term "第二項各号に掲げるものと同様に取り扱われている" en "is treated in the same way as those listed in the items of paragraph 2"] «銀行法施行規則».«第十四条の七の影響の判断の事実».«第十四条の七_第二項各号と同様に取り扱われている»
 
 /-! ## 法人等・特例企業会計基準等適用法人等・特別目的会社 -/
 
@@ -274,8 +294,7 @@ instance (p : Nat) (k : «第十四条の七の他の法人等の別») :
 
 /-- 第一項第一号括弧書（「以下この項において同じ」）: 他の法人等から、破産手続開始の決定等を受けた法人等であつて
 有効な支配従属関係が存在しないと認められるものを除く。 -/
-@[provision "14_7/1/1", term "有効な支配従属関係が存在しないと認められる法人等"
-    en "entity in which no effective control relationship is recognised" status "open"]
+@[provision "14_7/1/1", term "有効な支配従属関係が存在しないと認められる" en "is recognised as having no effective relationship of control" status "open"]
 def «第十四条の七_有効な支配従属関係が存在しない» (x : «第十四条の七の支配の判断の事実») : Prop :=
   x.«第十四条の七_有効な支配従属関係が存在しないと認められる» = true
 
@@ -391,8 +410,7 @@ instance (w : «関係者») (x : «第十四条の七の支配の判断の事�
 
 /-- 第一項ただし書: 財務上又は営業上若しくは事業上の関係からみて他の法人等の意思決定機関（令第四条第二項第一号に
 規定する意思決定機関）を支配していないことが明らかであると認められるとき。 -/
-@[provision "14_7/1", term "意思決定機関を支配していないことが明らか"
-    en "clearly not controlling the decision-making body" status "open"]
+@[provision "14_7/1", term "意思決定機関を支配していないことが明らかである" paraphrase "を支配していないことが明らかであると認められる" en "is clearly not controlling the decision-making body" status "open"]
 def «第十四条の七第一項ただし書» (x : «第十四条の七の支配の判断の事実») : Prop :=
   x.«第十四条の七_支配していないことが明らか» = true
 
@@ -462,8 +480,7 @@ def «第十四条の七_法人等及びその子法人等» (w : «関係者»)
 
 /-- 第二項第一号括弧書（「以下この項において同じ」）: 子法人等以外の他の法人等から、破産手続開始の決定等を受けた
 法人等であつて当該法人等が重要な影響を与えることができないと認められるものを除く。 -/
-@[provision "14_7/2/1", term "重要な影響を与えることができないと認められる破産法人等"
-    en "bankrupt entity over which no significant influence is recognised" status "open"]
+@[provision "14_7/2/1", term "重要な影響を与えることができないと認められる" en "is recognised as an entity over which no significant influence can be exercised" status "open"]
 def «第十四条の七_重要な影響を与えることができない破産法人等» (x : «第十四条の七の影響の判断の事実») :
     Prop :=
   x.«第十四条の七_重要な影響を与えることができないと認められる破産法人等» = true
@@ -502,7 +519,7 @@ instance (x : «第十四条の七の影響の判断の事実») : Decidable («
   unfold «第十四条の七第二項第二号イ»; infer_instance
 
 /-- 第二項第二号ロ: 当該法人等から重要な融資（債務の保証及び担保の提供を含む。）を受けている。 -/
-@[provision "14_7/2/2/2", term "重要な融資（第十四条の七）" en "significant financing (Article 14-7)"
+@[provision "14_7/2/2/2", term "重要な融資" context "第十四条の七" en "significant financing (Article 14-7)"
     status "open"]
 def «第十四条の七第二項第二号ロ» (x : «第十四条の七の影響の判断の事実») : Prop :=
   x.«第十四条の七_重要な融資を受けている» = true
@@ -511,7 +528,7 @@ instance (x : «第十四条の七の影響の判断の事実») : Decidable («
   unfold «第十四条の七第二項第二号ロ»; infer_instance
 
 /-- 第二項第二号ハ: 当該法人等から重要な技術の提供を受けている。 -/
-@[provision "14_7/2/2/3", term "重要な技術の提供（第十四条の七）"
+@[provision "14_7/2/2/3", term "重要な技術の提供" context "第十四条の七"
     en "provision of significant technology (Article 14-7)" status "open"]
 def «第十四条の七第二項第二号ハ» (x : «第十四条の七の影響の判断の事実») : Prop :=
   x.«第十四条の七_重要な技術の提供を受けている» = true

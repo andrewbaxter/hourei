@@ -49,11 +49,14 @@ structure «第三十八条_外国の持株会社の判定» where
   /-- 銀行を子会社とする外国の持株会社の設立をしようとする者であるか。 -/
   «第三十八条_外国の持株会社の設立をしようとする» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38/1", term "銀行を子会社とする外国の持株会社になろうとする" en "is about to become a foreign holding company with a bank subsidiary"] «銀行法施行規則».«第三十八条_外国の持株会社の判定».«第三十八条_外国の持株会社になろうとする»
+attribute [provision "38/1", term "銀行を子会社とする外国の持株会社であつた" en "was formerly a foreign holding company with a bank subsidiary"] «銀行法施行規則».«第三十八条_外国の持株会社の判定».«第三十八条_外国の持株会社であつた»
+attribute [provision "38/1", term "銀行を子会社とする外国の持株会社の設立をしようとする" en "intends to incorporate a foreign holding company with a bank subsidiary"] «銀行法施行規則».«第三十八条_外国の持株会社の判定».«第三十八条_外国の持株会社の設立をしようとする»
 
 /-- 第一項: 「銀行を子会社とする外国の持株会社」（令第十六条の四）をいい、銀行を子会社とする外国の持株会社になろう
 とする会社、銀行を子会社とする外国の持株会社の設立をしようとする者及び銀行を子会社とする外国の持株会社であつた
 会社を含む（以下この条において同じ。）。 -/
-@[provision "38/1", term "銀行を子会社とする外国の持株会社（第三十八条）"
+@[provision "38/1", term "銀行を子会社とする外国の持株会社" context "第三十八条"
     en "foreign holding company with a bank subsidiary (Article 38)"]
 def «第三十八条_銀行を子会社とする外国の持株会社» (x : «第三十八条_外国の持株会社の判定») : Prop :=
   «第十六条の四_銀行を子会社とする外国の持株会社» x.«第三十八条_対象となる者の関係者» x.«第三十八条_対象となる者» ∨
@@ -80,6 +83,8 @@ structure «第三十八条_添付書類の提出» where
   これに準ずる書類のいずれをも提出することができないか（判断を要する事項）。 -/
   «第三十八条_本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38/1", term "添付書類について提出したもの" paraphrase "当該添付書類に代えてこれに準ずるもの" en "what was submitted in respect of the attached documents"] «銀行法施行規則».«第三十八条_添付書類の提出».«第三十八条_添付書類について提出したもの»
+attribute [provision "38/1", term "提出先" paraphrase "内閣総理大臣又は金融庁長官等" en "authority to which the documents were submitted"] «銀行法施行規則».«第三十八条_添付書類の提出».«第三十八条_添付書類等を提出した先»
 
 /-! ## 第一項 -/
 
@@ -93,8 +98,7 @@ instance (x : «第三十八条_添付書類の提出») : Decidable («第三�
 
 /-- 第一項: 銀行を子会社とする外国の持株会社は、添付書類については、当該添付書類に代えてこれに準ずるものを内閣
 総理大臣又は金融庁長官等に提出することができる。これに準ずるものを提出したことにより添付書類の提出に代えた。 -/
-@[provision "38/1", term "添付書類に準ずるものの提出（銀行を子会社とする外国の持株会社）"
-    en "submission of equivalents of attached documents (foreign holding company with a bank subsidiary)"]
+@[provision "38/1", term "添付書類に準ずるものの提出" context "銀行を子会社とする外国の持株会社" paraphrase "当該添付書類に代えてこれに準ずるもの" en "submission of equivalents of attached documents"]
 def «第三十八条第一項_添付書類に代えてこれに準ずるものを提出した» (x : «第三十八条_添付書類の提出») : Prop :=
   «第三十八条_銀行を子会社とする外国の持株会社» x.«第三十八条_添付書類を提出する者» ∧
     x.«第三十八条_添付書類について提出したもの» = .«添付書類に準ずるもの» ∧
@@ -108,9 +112,7 @@ instance (x : «第三十八条_添付書類の提出») :
 
 /-- 第二項: その本国の法令又は慣行その他の正当な事由により添付書類等（添付書類又は前項に規定するこれに準ずる書類）
 のいずれをも内閣総理大臣又は金融庁長官等に提出することができない（判断を要する事項）。 -/
-@[provision "38/2", term "本国の法令又は慣行その他の正当な事由（銀行を子会社とする外国の持株会社）"
-    en "laws, regulations or practices of the home country or other justifiable grounds (foreign holding company)"
-    status "open"]
+@[provision "38/2", term "本国の法令又は慣行その他の正当な事由" context "銀行を子会社とする外国の持株会社" paraphrase "法令又は慣行その他の正当な事由" en "laws, regulations or practices of the home country or other justifiable grounds" status "open"]
 def «第三十八条第二項_正当な事由により添付書類等を提出することができない» (x : «第三十八条_添付書類の提出») : Prop :=
   x.«第三十八条_本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» = true
 
@@ -120,8 +122,7 @@ instance (x : «第三十八条_添付書類の提出») :
 
 /-- 第二項: 銀行を子会社とする外国の持株会社が正当な事由により添付書類等のいずれをも提出することができない場合
 には、当該添付書類等は、内閣総理大臣又は金融庁長官等に提出することを要しない。 -/
-@[provision "38/2", term "添付書類等の提出を要しない場合（銀行を子会社とする外国の持株会社）"
-    en "case where attached documents need not be submitted (foreign holding company)"]
+@[provision "38/2", term "提出することを要しない" context "銀行を子会社とする外国の持株会社" en "attached documents etc. need not be submitted"]
 def «第三十八条第二項_添付書類等の提出を要しない» (x : «第三十八条_添付書類の提出») : Prop :=
   «第三十八条_銀行を子会社とする外国の持株会社» x.«第三十八条_添付書類を提出する者» ∧
     «第三十八条第二項_正当な事由により添付書類等を提出することができない» x
@@ -164,11 +165,12 @@ structure «第三十八条第三項の事務所» where
   /-- 国内の事務所。 -/
   «第三十八条_国内の事務所» : «第三十八条_国内の事務所»
   deriving Repr, DecidableEq
+attribute [provision "38/3", term "主たる事務所" en "principal office"] «銀行法施行規則».«第三十八条第三項の事務所».«第三十八条_主たる事務所の番号»
+attribute [provision "38/3", term "国内の事務所" paraphrase "国内に事務所を有する" en "offices in Japan"] «銀行法施行規則».«第三十八条第三項の事務所».«第三十八条_国内の事務所»
 
 /-- 第三項: 銀行を子会社とする外国の持株会社で国内に事務所を有するものについては、国内における主たる事務所を主たる
 事務所とみなす。この府令の適用上の主たる事務所の番号。 -/
-@[provision "38/3", term "この府令の適用上の主たる事務所（銀行を子会社とする外国の持株会社）"
-    en "principal office for the purposes of this Ordinance (foreign holding company)"]
+@[provision "38/3", term "主たる事務所" context "銀行を子会社とする外国の持株会社" en "principal office for the purposes of this Ordinance"]
 def «第三十八条第三項_府令の適用上の主たる事務所» (x : «第三十八条第三項の事務所») : Nat :=
   if «第三十八条_銀行を子会社とする外国の持株会社» x.«第三十八条_事務所を有する者» then
     match x.«第三十八条_国内の事務所» with

@@ -46,7 +46,7 @@ instance (x : «権限») : Decidable («委任除外の権限» x) := by
   unfold «委任除外の権限»; infer_instance
 
 /-- 第一項: 内閣総理大臣は、この法律による権限（政令で定めるものを除く。）を金融庁長官に委任する。 -/
-@[provision "59/1", term "金融庁長官への権限の委任" en "delegation of authority to the Commissioner of the FSA"]
+@[provision "59/1", term "金融庁長官への権限の委任" paraphrase "金融庁長官に委任する" en "delegation of authority to the Commissioner of the FSA"]
 def «金融庁長官に委任された権限» (x : «権限») : Prop := ¬ «委任除外の権限» x
 
 instance (x : «権限») : Decidable («金融庁長官に委任された権限» x) := by
@@ -63,8 +63,7 @@ instance (x : «権限») : Decidable («政令による再委任» x) := by
 
 /-- 第二項: 金融庁長官は、前項の規定により委任された権限の一部を財務局長又は財務支局長に
 委任することができる。前項の委任がある権限であることが前提となる。 -/
-@[provision "59/2", term "財務局長又は財務支局長への委任"
-    en "delegation to the Director-General of a Local Finance Bureau or Branch Bureau"]
+@[provision "59/2", term "財務局長又は財務支局長への委任" paraphrase "財務局長又は財務支局長に委任することができる" en "delegation to the Director-General of a Local Finance Bureau or Branch Bureau"]
 def «財務局長等に委任された権限» (x : «権限») : Prop :=
   «金融庁長官に委任された権限» x ∧ «政令による再委任» x
 

@@ -46,6 +46,9 @@ structure «第三十四条の十九の九_保有する商品» where
   /-- 第三項ただし書: 当該商品の価額の低下について損益計算上損失として処理した額（円。処理していなければ 0）。 -/
   «第三十四条の十九の九_商品の価額の低下について損失として処理した額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_19_9/3", term "商品の時価" paraphrase "商品の額は時価による" en "market value of the commodities"] «銀行法施行規則».«第三十四条の十九の九_保有する商品».«第三十四条の十九の九_商品の時価»
+attribute [provision "34_19_9/3", term "商品を取得したときの価額" en "value at the time the commodities were acquired"] «銀行法施行規則».«第三十四条の十九の九_保有する商品».«第三十四条の十九の九_商品を取得したときの価額»
+attribute [provision "34_19_9/3", term "商品の価額の低下について損益計算上損失として処理した額" paraphrase "当該商品の価額の低下について損益計算上損失として処理した場合にあつては、当該処理をした額" en "amount treated as a loss in the profit and loss calculation for the decline in value of the commodities"] «銀行法施行規則».«第三十四条の十九の九_保有する商品».«第三十四条の十九の九_商品の価額の低下について損失として処理した額»
 
 /-- 第二項・第四項: 持株特定子会社が第三十四条の十九の六第二号に掲げる業務の結果として保有する一の商品又は役務の用に
 供する物品（物品等）。 -/
@@ -56,6 +59,8 @@ structure «第三十四条の十九の九_保有する物品等» where
   /-- 第四項: 当該物品等の価額の低下について損益計算上損失として処理した額（円。処理していなければ 0）。 -/
   «第三十四条の十九の九_物品等の価額の低下について損失として処理した額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_19_9/4", term "物品等を取得したときの価額" en "value at the time the goods, etc. were acquired"] «銀行法施行規則».«第三十四条の十九の九_保有する物品等».«第三十四条の十九の九_物品等を取得したときの価額»
+attribute [provision "34_19_9/4", term "物品等の価額の低下について損益計算上損失として処理した額" paraphrase "当該物品等の価額の低下について損益計算上損失として処理した場合にあつては、当該処理をした額" en "amount treated as a loss in the profit and loss calculation for the decline in value of the goods, etc."] «銀行法施行規則».«第三十四条の十九の九_保有する物品等».«第三十四条の十九の九_物品等の価額の低下について損失として処理した額»
 
 /-- 本条の要件の判断に必要な、持株特定子会社についての事実。 -/
 @[provision "34_19_9/1"]
@@ -77,6 +82,8 @@ structure «第三十四条の十九の九_持株特定子会社の事実» wher
   /-- 第二項: 金融庁長官の定める額（円。委任事項）。 -/
   «第三十四条の十九の九第二項の金融庁長官の定める額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_19_9/1/2", term "商品の保管又は運搬のための施設を保有する" paraphrase "商品の保管又は運搬のための施設を保有しない" en "holds facilities for the storage or transport of commodities"] «銀行法施行規則».«第三十四条の十九の九_持株特定子会社の事実».«第三十四条の十九の九_商品の保管又は運搬のための施設を保有する»
+attribute [provision "34_19_9/1/3", term "商品の精製、加工その他の処理を行う" paraphrase "商品の精製、加工その他の処理を行わない" en "refines, processes or otherwise treats commodities"] «銀行法施行規則».«第三十四条の十九の九_持株特定子会社の事実».«第三十四条の十九の九_商品の精製加工その他の処理を行う»
 
 /-! ## 第三項・第四項 額の算定 -/
 
@@ -90,7 +97,7 @@ def «第三十四条の十九の九_商品の取得価額から損失処理額�
 /-- 第三項: 第一項第一号に規定する商品の額の合計額。商品の額は時価によるものとする。ただし、当該商品の額の合計額が
 当該商品を取得したときの価額（損失処理額を差し引いた金額）を合計した金額を超える額である場合は、当該合計した金額
 とする。 -/
-@[provision "34_19_9/3", term "商品の額の合計額（第三十四条の十九の九）"
+@[provision "34_19_9/3", term "商品の額の合計額" context "第三十四条の十九の九"
     en "total amount of commodities held (Article 34-19-9)"]
 def «第三十四条の十九の九_商品の額の合計額» (xs : List «第三十四条の十九の九_保有する商品») : Nat :=
   if (xs.map (fun s => s.«第三十四条の十九の九_商品の時価»)).sum >
@@ -113,13 +120,13 @@ def «第三十四条の十九の九_物品等の額の合計額» (xs : List «
 /-! ## 委任事項 -/
 
 /-- 第一項第一号: 金融庁長官の定める額（委任事項）。 -/
-@[provision "34_19_9/1/1", term "金融庁長官の定める額（第三十四条の十九の九第一項第一号）"
+@[provision "34_19_9/1/1", term "金融庁長官の定める額" context "第三十四条の十九の九第一項第一号"
     en "amount specified by the Commissioner (Article 34-19-9(1)(i))" status "delegated"]
 def «第三十四条の十九の九第一項第一号_金融庁長官の定める額» (f : «第三十四条の十九の九_持株特定子会社の事実») : Nat :=
   f.«第三十四条の十九の九第一項第一号の金融庁長官の定める額»
 
 /-- 第二項: 金融庁長官の定める額（委任事項）。 -/
-@[provision "34_19_9/2", term "金融庁長官の定める額（第三十四条の十九の九第二項）"
+@[provision "34_19_9/2", term "金融庁長官の定める額" context "第三十四条の十九の九第二項"
     en "amount specified by the Commissioner (Article 34-19-9(2))" status "delegated"]
 def «第三十四条の十九の九第二項_金融庁長官の定める額» (f : «第三十四条の十九の九_持株特定子会社の事実») : Nat :=
   f.«第三十四条の十九の九第二項の金融庁長官の定める額»
@@ -185,8 +192,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第一項: 法第五十二条の二十三の二第十項に規定する内閣府令で定めるもののうち、第三十四条の十九の四に規定する業務に
 係るものは、次に掲げるもの（第一号から第三号まで）とする。銀行持株会社 b の持株特定子会社 c が第三十四条の十九の四に
 規定する業務（特例子会社対象業務）を営む場合に、要件の内容を満たす。 -/
-@[provision "34_19_9/1", term "第三十四条の十九の四に規定する業務に係る要件"
-    en "requirements concerning the business under Article 34-19-4", defines part «銀行法».«第五十二条の二十三の二第十項の必要な措置を講じている»]
+@[provision "34_19_9/1", term "第三十四条の十九の四に規定する業務に係る要件" paraphrase "第三十四条の十九の四に規定する業務に係るもの" en "requirements concerning the business under Article 34-19-4", defines part «銀行法».«第五十二条の二十三の二第十項の必要な措置を講じている»]
 def «第三十四条の十九の九第一項の要件を満たす» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実»)
@@ -216,8 +222,7 @@ instance (f : «第三十四条の十九の九_持株特定子会社の事実»)
 /-- 第二項: 法第五十二条の二十三の二第十項に規定する内閣府令で定めるもののうち、第三十四条の十九の六第二号に掲げる業務
 に係るものは、持株特定子会社が同号に掲げる業務の結果として保有する物品等の額の合計額が、金融庁長官の定める額を
 超えないこととする。銀行持株会社 b の持株特定子会社 c が同号に掲げる業務を営む場合に、要件の内容を満たす。 -/
-@[provision "34_19_9/2", term "第三十四条の十九の六第二号に掲げる業務に係る要件"
-    en "requirement concerning the business under Article 34-19-6(ii)", defines part «銀行法».«第五十二条の二十三の二第十項の必要な措置を講じている»]
+@[provision "34_19_9/2", term "第三十四条の十九の六第二号に掲げる業務に係る要件" paraphrase "第三十四条の十九の六第二号に掲げる業務に係るもの" en "requirement concerning the business under Article 34-19-6(ii)", defines part «銀行法».«第五十二条の二十三の二第十項の必要な措置を講じている»]
 def «第三十四条の十九の九第二項の要件を満たす» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体»)
     (h : «第五十二条の二十三の二_認定に関する事実») (g : «第五十二条の二十三の二_会社の事実»)

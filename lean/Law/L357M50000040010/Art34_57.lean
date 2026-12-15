@@ -44,6 +44,8 @@ structure «第三十四条の五十七の事実» where
   /-- 第二項: 閲覧に供する措置を当該銀行代理業者のウェブサイトに掲載する方法によりしたか。 -/
   «第三十四条の五十七_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_57/1", term "取引の処理の方針を示す" en "shows the policy for handling transactions with the principal bank"] «銀行法施行規則».«第三十四条の五十七の事実».«第三十四条の五十七_所属銀行における取引の処理の方針を示した»
+attribute [provision "34_57/2", term "ウェブサイトに掲載する方法により閲覧に供した" paraphrase "ウェブサイトに掲載する方法によりしなければならない" en "has made the information available for inspection by posting it on its website"] «銀行法施行規則».«第三十四条の五十七の事実».«第三十四条の五十七_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供した»
 
 /-! ## 第三項 -/
 
@@ -86,8 +88,7 @@ instance (x : «第三十四条の五十七の事実») : Decidable («第三十
 /-- 第一項: 銀行代理業者は、法第五十二条の四十八の規定による掲示及び閲覧に供する措置をするときは、所属銀行から通知
 を受けた内容及び当該所属銀行における預金等その他その営む銀行代理業に係る取引の処理の方針を示すものとする（期限の
 定めがない。）。 -/
-@[provision "34_57/1", term "所属銀行の廃業等の掲示等において示す事項"
-    en "matters to be shown in posting a principal bank's discontinuance"]
+@[provision "34_57/1", term "所属銀行から通知を受けた内容及び取引の処理の方針の提示" paraphrase "所属銀行から通知を受けた内容及び当該所属銀行における預金等その他その営む銀行代理業に係る取引の処理の方針を示す" en "showing of the content notified by the principal bank and the policy for handling transactions"]
 def «第三十四条の五十七第一項の義務» (x : «第三十四条の五十七の事実») (p : «主体») : Option Deadline :=
   if «第三十四条の五十七_法第五十二条の四十八の措置をする» x p then some .continuing else none
 
@@ -115,8 +116,7 @@ instance (x : «第三十四条の五十七の事実») (p : «主体») :
 
 /-- 第二項: 銀行代理業者は、法第五十二条の四十八の規定による閲覧に供する措置をするときは、当該銀行代理業者のウェブ
 サイトに掲載する方法によりしなければならない（期限の定めがない。）。 -/
-@[provision "34_57/2", term "所属銀行の廃業等のウェブサイトへの掲載"
-    en "posting of a principal bank's discontinuance on the bank agent's website"]
+@[provision "34_57/2", term "ウェブサイトに掲載する方法" en "method of posting on the bank agent's website"]
 def «第三十四条の五十七第二項の義務» (x : «第三十四条の五十七の事実») (p : «主体») : Option Deadline :=
   if «第三十四条の五十七_閲覧に供する措置をする» x p then some .continuing else none
 

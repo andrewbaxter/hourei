@@ -64,6 +64,7 @@ structure «催告» where
   /-- 催告の方法。 -/
   «方法» : «催告の方法»
   deriving Repr, DecidableEq
+attribute [provision "30_2_4/1", term "催告の方法" paraphrase "により催告し" en "method of the demand"] «割賦販売法».«第三十条の二の四».«催告».«方法»
 
 /-- 第一項: 包括信用購入あつせん業者がする行為。 -/
 @[provision "30_2_4/1"]
@@ -93,13 +94,16 @@ structure «解除等の事実» where
   内閣府令で定める場合に該当するか（委任事項）。 -/
   «購入者等の保護に支障を生ずることがない場合として府令で定める場合に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の義務が履行されない" en "is a case where the obligation to pay the installment or repayment has not been performed"] «割賦販売法».«第三十条の二の四».«解除等の事実».«支払分又は弁済金の支払の義務が履行されない»
+attribute [provision "30_2_4/1", term "解除又は請求の別" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求する" en "kind of act (cancellation of the contract or claim for payment)"] «割賦販売法».«第三十条の二の四».«解除等の事実».«行為»
+attribute [provision "30_2_4/1", term "解除又は請求をした日" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求する" en "date of the cancellation or claim"] «割賦販売法».«第三十条の二の四».«解除等の事実».«解除又は請求をした日»
+attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の遅滞を理由とする" paraphrase "支払分又は弁済金の支払の遅滞を理由として" en "is based on delay in paying the installment or repayment"] «割賦販売法».«第三十条の二の四».«解除等の事実».«支払分又は弁済金の支払の遅滞を理由とする»
 
 /-! ## 第一項 -/
 
 /-- 第一項括弧書: 購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業
 省令・内閣府令で定める場合（府令が定める。）。 -/
-@[provision "30_2_4/1", term "第三十条の二の四第一項の購入者等の保護に支障を生ずることがない場合"
-    en "case without hindrance to purchaser protection (Art. 30-2-4)" status "delegated"]
+@[provision "30_2_4/1", term "購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の四第一項" en "case without hindrance to purchaser protection (Art. 30-2-4)" status "delegated"]
 def «府令で定める場合» (x : «解除等の事実») : Prop :=
   x.«購入者等の保護に支障を生ずることがない場合として府令で定める場合に該当する» = true
 
@@ -167,8 +171,7 @@ instance (x : «解除等の事実») : Decidable («遅滞を理由とする解
 により催告し、その期間内にその義務が履行されないときでなければ、支払分又は弁済金の支払の遅滞を
 理由として、契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することが
 できない。その要件を欠く解除又は請求をする（禁止に当たる）。 -/
-@[provision "30_2_4/1", term "包括信用購入あつせん関係受領契約の解除等の制限"
-    en "restriction on cancellation for default (comprehensive credit purchase intermediation)"]
+@[provision "30_2_4/1", term "包括信用購入あつせん関係受領契約の解除等の制限" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することができない" en "restriction on cancellation for default (comprehensive credit purchase intermediation)"]
 def «第一項_することができない» (x : «解除等の事実») : Prop :=
   «遅滞を理由とする解除等» x ∧ ¬ «催告を経て期間内に履行されない» x
 
@@ -187,6 +190,7 @@ structure «特約» where
   /-- 書面による催告を要しないときに、その解除等に電磁的方法による催告を要するとしているか。 -/
   «電磁的方法による催告を要する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2_4/1", term "電磁的方法による催告を要する" paraphrase "電磁的方法）により催告し" en "requires a demand by electronic or magnetic means"] «割賦販売法».«第三十条の二の四».«特約».«電磁的方法による催告を要する»
 
 /-- 第二項: 前項の規定に反する特約である。書面（府令で定める場合にあつては電磁的方法）による催告を
 要しないもの、催告の期間が二十日に満たないもの若しくは催告を要しないもの、又は期間内に履行された
@@ -206,8 +210,7 @@ instance (x : «解除等の事実») (t : «特約») : Decidable («前項の�
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（各号に掲げる包括信用購入あつせんに係る包括信用
 購入あつせん関係受領契約の特約について）。第三十五条の三の六十第一項の適用除外に当たる受領契約を除く。 -/
-@[provision "30_2_4/2", term "第三十条の二の四第一項の規定に反する特約の無効"
-    en "nullity of special agreements contrary to Art. 30-2-4(1)"]
+@[provision "30_2_4/2", term "第一項の規定に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to Art. 30-2-4(1)"]
 def «第二項_無効» (x : «解除等の事実») (t : «特約») : Prop :=
   ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» x.«受領契約» ∧
   («第一号» x ∨ «第二号» x) ∧ «前項の規定に反する特約» x t

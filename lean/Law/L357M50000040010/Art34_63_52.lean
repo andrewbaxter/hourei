@@ -35,6 +35,9 @@ import Law.L357M50000040010.Art34_63_54
 -- lint: allow reference 34_63_52/1/4/1/1 「前条第三項から第五項までに規定する方法に準じて」は書面の記載の規定を映像面の表示に類推して当てはめる判断であり、同項の定義（書面の記載の要件）をそのまま呼ぶことはできない（判断の入力とする）。
 -- lint: allow reference 34_63_52/1/4/2 「前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る」は説明すべき事項の範囲を限るだけであり、説明をしたか（判断の入力）の問い方に読み込む。
 
+-- lint: allow party-duplicate 34_63_52/1/1 過去の情報の提供の記録 p（一覧の要素）と当該事実 x は別の記録であり、p が当該顧客・当該銀行（代理業者）に対するものであるかを番号の一致で判断する（同一人を二度問うものではない。）。
+-- lint: allow party-duplicate 34_63_52/1/3 過去の情報の提供の記録 p（一覧の要素）と当該事実 x は別の記録であり、p が当該顧客・当該銀行（代理業者）に対するものであるかを番号の一致で判断する（同一人を二度問うものではない。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -68,6 +71,8 @@ structure «第三十四条の六十三の五十二_閲覧に供する提供» w
   維持するときは none）。 -/
   «第三十四条の六十三の五十二_閲覧できる状態に置く措置の終期» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_63_52/1/4/1/1", term "当該顧客にとつて見やすい箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしている" en "displays the matters in a place easy for the customer to see, in a manner following paragraphs 3 to 5 of the preceding article"] «銀行法施行規則».«第三十四条の六十三の五十二_閲覧に供する提供».«第三十四条の六十三の五十二_前条第三項から第五項までに準じて見やすい箇所に表示される»
+attribute [provision "34_63_52/1/4/1/2", term "閲覧することができる状態に置く措置の終期" paraphrase "当該顧客が常に容易に当該事項を閲覧することができる状態に置く措置" en "end date of the measures keeping the matters readily viewable"] «銀行法施行規則».«第三十四条の六十三の五十二_閲覧に供する提供».«第三十四条の六十三の五十二_閲覧できる状態に置く措置の終期»
 
 /-- 第三項: 簡潔な重要情報提供等に関する事実。 -/
 @[provision "34_63_52/3"]
@@ -92,6 +97,13 @@ structure «第三十四条の六十三の五十二_簡潔な重要情報提供�
   /-- これらの事項について説明をしたか（第一号の質問例に基づく顧客の質問に対して回答をすることを含む。）。 -/
   «第三十四条の六十三の五十二_簡潔な書面の事項について説明をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_52/3/1", term "主なものの概要及びこれに関する質問例を簡潔に記載した" paraphrase "主なものの概要及びこれに関する質問例" en "has concisely stated an outline of the main matters and example questions about them"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_主なものの概要及び質問例を簡潔に記載した»
+attribute [provision "34_63_52/3/2", term "提供を受けるために必要な情報及び当該提供を受ける事項の内容を十分に確認すべき旨を簡潔に記載した" paraphrase "提供を受けるために必要な情報及び当該提供を受ける事項の内容を十分に確認すべき旨" en "has concisely stated the information needed to receive the matters and that their content should be checked thoroughly"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_提供を受けるために必要な情報及び確認すべき旨を記載した»
+attribute [provision "34_63_52/3/3", term "顧客から請求があるときは情報の提供を行う旨を記載した" paraphrase "顧客から請求があるときは前条第一項に規定する方法による同項に規定する情報の提供を行う旨" en "has stated that the information will be provided if the customer requests it"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_請求があるときは提供を行う旨を記載した»
+attribute [provision "34_63_52/3", term "簡潔に記載した書面を交付した" paraphrase "簡潔に記載した書面の交付" en "has delivered the concise document"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_簡潔な書面を交付した»
+attribute [provision "34_63_52/3", term "当該書面の交付又は電磁的方法による提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters from the document or electromagnetic provision alone"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_簡潔な書面のみで理解したことを確認した»
+attribute [provision "34_63_52/3", term "これらの事項について説明を要しない旨の当該顧客の意思の表明があつた" en "has received the customer's statement that no explanation of these matters is required"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_簡潔な書面の事項の説明を要しない旨の意思の表明があつた»
+attribute [provision "34_63_52/3", term "これらの事項について説明をした" paraphrase "これらの事項について説明をすること" en "has explained these matters"] «銀行法施行規則».«第三十四条の六十三の五十二_簡潔な重要情報提供等の事実».«第三十四条の六十三の五十二_簡潔な書面の事項について説明をした»
 
 /-- 第四号ロ: 第三号、第四号及び第七号に掲げる事項の説明に関する事実。 -/
 @[provision "34_63_52/1/4/2"]
@@ -106,6 +118,9 @@ structure «第三十四条の六十三の五十二_第四号ロの説明の事�
   /-- （２）: 第三号、第四号及び第七号に掲げる事項について説明を要しない旨の当該顧客の意思の表明があつたか。 -/
   «第三十四条の六十三の五十二_第四号ロの事項の説明を要しない旨の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_52/1/4/2", term "当該顧客に理解されるために必要な方法及び程度による説明をしている" en "has given an explanation by the method and to the extent necessary for the customer to understand, in light of the customer's attributes"] «銀行法施行規則».«第三十四条の六十三の五十二_第四号ロの説明の事実».«第三十四条の六十三の五十二_顧客属性に照らして必要な方法及び程度による説明をした»
+attribute [provision "34_63_52/1/4/2/1", term "事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters from the concise key information and the information provided alone"] «銀行法施行規則».«第三十四条の六十三の五十二_第四号ロの説明の事実».«第三十四条の六十三の五十二_提供のみで第二項に規定する事項を理解したことを確認した»
+attribute [provision "34_63_52/1/4/2/2", term "説明を要しない旨の当該顧客の意思の表明があつた" en "has received the customer's statement that no explanation is required"] «銀行法施行規則».«第三十四条の六十三の五十二_第四号ロの説明の事実».«第三十四条の六十三の五十二_第四号ロの事項の説明を要しない旨の意思の表明があつた»
 
 /-- 本条の判断に必要な、一の特定預金等契約の締結の媒介に関する事実。 -/
 @[provision "34_63_52/1"]
@@ -129,6 +144,8 @@ structure «第三十四条の六十三の五十二の事実» where
   /-- 第四号括弧書: 当該顧客から前条第一項に規定する方法による同項に規定する情報の提供の請求があつたか。 -/
   «第三十四条の六十三の五十二_前条第一項の方法による提供の請求があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_52/1/1", term "同一の内容の特定預金等契約に係る事績" paraphrase "同一の内容の特定預金等契約" en "records of specified deposit contracts with the same content"] «銀行法施行規則».«第三十四条の六十三の五十二の事実».«第三十四条の六十三の五十二_同一の内容の契約に係る事績»
+attribute [provision "34_63_52/1/4", term "当該顧客から前条第一項に規定する方法による同項に規定する情報の提供の請求があつた" en "has received a request from the customer for the information to be provided by the method in paragraph 1 of the preceding article"] «銀行法施行規則».«第三十四条の六十三の五十二の事実».«第三十四条の六十三の五十二_前条第一項の方法による提供の請求があつた»
 
 /-! ## 第一号・第二項 -/
 

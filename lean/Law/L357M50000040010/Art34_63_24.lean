@@ -48,6 +48,10 @@ structure «第三十四条の六十三の二十四の特別目的会社の事�
   /-- 譲渡会社等から独立しているとの推定が反証により覆されたか。 -/
   «第三十四条の六十三の二十四_推定が覆された» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_24/3", term "適正な価額で譲り受けた資産から生ずる収益を証券の所有者に享受させることを目的として設立されている" paraphrase "に享受させることを目的として設立されており" en "has been established for the purpose of having the holders of its securities enjoy the income from assets acquired at a fair price"] «銀行法施行規則».«第三十四条の六十三の二十四の特別目的会社の事実».«第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立»
+attribute [provision "34_63_24/3", term "事業がその目的に従つて適切に遂行されている" en "conducts its business properly in accordance with that purpose"] «銀行法施行規則».«第三十四条の六十三の二十四の特別目的会社の事実».«第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている»
+attribute [provision "34_63_24/3", term "譲渡会社等" en "transferor entity"] «銀行法施行規則».«第三十四条の六十三の二十四の特別目的会社の事実».«第三十四条の六十三の二十四_譲渡会社等»
+attribute [provision "34_63_24/3", term "譲渡会社等から独立しているとの推定が覆された" paraphrase "譲渡会社等の子会社等に該当しないものと推定する" en "has had the presumption of independence from the transferor rebutted"] «銀行法施行規則».«第三十四条の六十三の二十四の特別目的会社の事実».«第三十四条の六十三の二十四_推定が覆された»
 
 /-- 第三項: 他の会社等が特別目的会社であるか。 -/
 @[provision "34_63_24/3"]
@@ -96,6 +100,15 @@ structure «第三十四条の六十三の二十四の支配の判断の事実»
   /-- 第三項: 他の会社等が特別目的会社であるか、及びその事実。 -/
   «第三十四条の六十三の二十四_他の会社等の別» : «第三十四条の六十三の二十四の他の会社等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_63_24/1", term "会社等" en "entity whose control is assessed"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_支配の判断の会社等»
+attribute [provision "34_63_24/1", term "他の会社等" en "other entity"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_支配の判断の他の会社等»
+attribute [provision "34_63_24/1/2/1", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_支配の判断の緊密な者及び同意している者»
+attribute [provision "34_63_24/1/2/2", term "取締役会その他これに準ずる機関の構成員の数" paraphrase "取締役会その他これに準ずる機関の構成員の過半数" en "number of members of the board of directors or equivalent body"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_取締役会等の構成員の数»
+attribute [provision "34_63_24/1/2/2", term "取締役会等の構成員のうち当該会社等の役員若しくは使用人である者又はこれらであつた者の数" paraphrase "これらであつた者であつて当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの" en "number of board members who are or were officers or employees of the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_取締役会等の構成員のうち役員等の数»
+attribute [provision "34_63_24/1/2/4", term "資金調達額の総額" en "total amount of funds raised"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_資金調達額の総額»
+attribute [provision "34_63_24/1/2/4", term "当該会社等が行う融資の額" paraphrase "当該会社等が融資" en "amount of loans made by the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_当該会社等が行う融資の額»
+attribute [provision "34_63_24/1/2/4", term "緊密な関係のある者が行う融資の額" en "amount of loans made by persons closely related to the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_緊密な関係のある者が行う融資の額»
+attribute [provision "34_63_24/3", term "他の会社等の別" paraphrase "特別目的会社" en "type of the other entity"] «銀行法施行規則».«第三十四条の六十三の二十四の支配の判断の事実».«第三十四条の六十三の二十四_他の会社等の別»
 
 /-- 第二項: 一の会社等が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることが
 できるかの判断に必要な事実。 -/
@@ -130,6 +143,10 @@ structure «第三十四条の六十三の二十四の影響の判断の事実»
   認められるか（判断を要する）。 -/
   «第三十四条の六十三の二十四_重要な影響を与えることができないことが明らか» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_24/2", term "会社等" en "entity whose influence is assessed"] «銀行法施行規則».«第三十四条の六十三の二十四の影響の判断の事実».«第三十四条の六十三の二十四_影響の判断の会社等»
+attribute [provision "34_63_24/2", term "子会社等以外の他の会社等" en "other entity that is not a subsidiary, etc."] «銀行法施行規則».«第三十四条の六十三の二十四の影響の判断の事実».«第三十四条の六十三の二十四_影響の判断の他の会社等»
+attribute [provision "34_63_24/2/3", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"] «銀行法施行規則».«第三十四条の六十三の二十四の影響の判断の事実».«第三十四条の六十三の二十四_影響の判断の緊密な者及び同意している者»
+attribute [provision "34_63_24/2/2/1", term "その取締役若しくは執行役又はこれらに準ずる役職に就任している" en "has as its director, executive officer or equivalent a current or former officer or employee of the entity who can influence its policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の影響の判断の事実».«第三十四条の六十三の二十四_役員等が取締役等に就任している»
 
 /-! ## 議決権の数 -/
 
@@ -152,8 +169,7 @@ def «第三十四条の六十三の二十四_緊密な者及び同意してい�
 
 /-- 第一項第一号括弧書（「以下この項において同じ」）: 他の会社等から、破産手続開始の決定等を受けた会社等であつて
 有効な支配従属関係が存在しないと認められるものを除く。 -/
-@[provision "34_63_24/1/1", term "有効な支配従属関係が存在しないと認められる会社等"
-    en "entity in which no effective control relationship is recognised" status "open"]
+@[provision "34_63_24/1/1", term "有効な支配従属関係が存在しないと認められるもの" en "entity in which no effective control relationship is recognised" status "open"]
 def «第三十四条の六十三の二十四_有効な支配従属関係が存在しない»
     (x : «第三十四条の六十三の二十四の支配の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_有効な支配従属関係が存在しないと認められる» = true
@@ -201,8 +217,7 @@ instance (x : «第三十四条の六十三の二十四の支配の判断の事�
 
 /-- 第一項第二号ハ: 当該会社等と当該他の会社等との間に当該他の会社等の重要な財務及び営業又は事業の方針の決定を
 支配する契約等が存在する。 -/
-@[provision "34_63_24/1/2/3", term "重要な方針の決定を支配する契約等"
-    en "contract, etc. controlling important policy decisions" status "open"]
+@[provision "34_63_24/1/2/3", term "重要な財務及び営業又は事業の方針の決定を支配する契約等" en "contract, etc. controlling important policy decisions" status "open"]
 def «第三十四条の六十三の二十四第一項第二号ハ» (x : «第三十四条の六十三の二十四の支配の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_方針の決定を支配する契約等が存在する» = true
 
@@ -224,8 +239,7 @@ instance (x : «第三十四条の六十三の二十四の支配の判断の事�
   unfold «第三十四条の六十三の二十四第一項第二号ニ»; infer_instance
 
 /-- 第一項第二号ホ: その他当該会社等が当該他の会社等の意思決定機関を支配していることが推測される事実が存在する。 -/
-@[provision "34_63_24/1/2/5", term "意思決定機関の支配が推測される事実"
-    en "facts suggesting control of the decision-making body" status "open"]
+@[provision "34_63_24/1/2/5", term "意思決定機関を支配していることが推測される事実" en "facts suggesting control of the decision-making body" status "open"]
 def «第三十四条の六十三の二十四第一項第二号ホ» (x : «第三十四条の六十三の二十四の支配の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_支配が推測される事実が存在する» = true
 
@@ -274,8 +288,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の二十四の�
 
 /-- 第一項ただし書: 財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが
 明らかであると認められるとき。 -/
-@[provision "34_63_24/1", term "意思決定機関を支配していないことが明らか"
-    en "clearly not controlling the decision-making body" status "open"]
+@[provision "34_63_24/1", term "意思決定機関を支配していないことが明らか" paraphrase "支配していないことが明らかであると認められるとき" en "clearly not controlling the decision-making body" status "open"]
 def «第三十四条の六十三の二十四第一項ただし書» (x : «第三十四条の六十三の二十四の支配の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_支配していないことが明らか» = true
 
@@ -289,8 +302,7 @@ instance (x : «第三十四条の六十三の二十四の支配の判断の事�
 として設立されており、その事業がその目的に従つて適切に遂行されているときは、譲渡会社等から独立しているものと認め、
 第一項の規定にかかわらず、譲渡会社等の子会社等に該当しないものと推定する。番号 p の会社等が譲渡会社等であつて、
 推定が覆されていない。 -/
-@[provision "34_63_24/3", term "特別目的会社の譲渡会社等からの独立の推定"
-    en "presumption that a special purpose company is independent of its transferor"]
+@[provision "34_63_24/3", term "特別目的会社の譲渡会社等からの独立の推定" paraphrase "譲渡会社等の子会社等に該当しないものと推定する" en "presumption that a special purpose company is independent of its transferor"]
 def «第三十四条の六十三の二十四第三項_子会社等に該当しないと推定する» (p : Nat)
     (k : «第三十四条の六十三の二十四の他の会社等の別») : Prop :=
   match k with
@@ -348,8 +360,7 @@ def «第三十四条の六十三の二十四_会社等及びその子会社等�
 
 /-- 第二項第一号括弧書（「以下この条において同じ」）: 子会社等以外の他の会社等から、破産手続開始の決定等を受けた
 会社等であつて重要な影響を与えることができないと認められるものを除く。 -/
-@[provision "34_63_24/2/1", term "重要な影響を与えることができないと認められる破産会社等"
-    en "bankrupt entity over which no significant influence is recognised" status "open"]
+@[provision "34_63_24/2/1", term "重要な影響を与えることができないと認められるもの" en "bankrupt entity over which no significant influence is recognised" status "open"]
 def «第三十四条の六十三の二十四_重要な影響を与えることができない破産会社等»
     (x : «第三十四条の六十三の二十四の影響の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_重要な影響を与えることができないと認められる破産会社等» = true
@@ -408,8 +419,7 @@ instance (x : «第三十四条の六十三の二十四の影響の判断の事�
   unfold «第三十四条の六十三の二十四第二項第二号ハ»; infer_instance
 
 /-- 第二項第二号ニ: 当該会社等との間に重要な販売、仕入れその他の営業上又は事業上の取引がある。 -/
-@[provision "34_63_24/2/2/4", term "重要な営業上又は事業上の取引" en "significant business transactions"
-    status "open"]
+@[provision "34_63_24/2/2/4", term "重要な販売、仕入れその他の営業上又は事業上の取引" en "significant business transactions" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ニ» (x : «第三十四条の六十三の二十四の影響の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_重要な取引がある» = true
 
@@ -419,8 +429,7 @@ instance (x : «第三十四条の六十三の二十四の影響の判断の事�
 
 /-- 第二項第二号ホ: その他当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができる
 ことが推測される事実が存在する。 -/
-@[provision "34_63_24/2/2/5", term "重要な影響が推測される事実" en "facts suggesting significant influence"
-    status "open"]
+@[provision "34_63_24/2/2/5", term "重要な影響を与えることができることが推測される事実" en "facts suggesting significant influence" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ホ» (x : «第三十四条の六十三の二十四の影響の判断の事実») : Prop :=
   x.«第三十四条の六十三の二十四_影響が推測される事実が存在する» = true
 

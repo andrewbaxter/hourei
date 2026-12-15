@@ -139,6 +139,8 @@ structure «特定商取引に関する法律に係る契約の別» where
   /-- 第四号: 特定継続的役務提供契約又は特定権利販売契約か。 -/
   «特定継続的役務提供契約又は特定権利販売契約» : «特定継続的役務提供契約又は特定権利販売契約の別»
   deriving Repr, DecidableEq
+attribute [provision "35_3_5/1/1", term "訪問販売又は電話勧誘販売に係る契約である" paraphrase "訪問販売（以下「訪問販売」という。）に係る契約" en "is a contract relating to door-to-door sales or telemarketing sales"] «割賦販売法».«特定商取引に関する法律に係る契約の別».«訪問販売又は電話勧誘販売»
+attribute [provision "35_3_5/1/4", term "特定継続的役務提供契約又は特定権利販売契約である" paraphrase "特定継続的役務提供契約又は同項第二号に規定する特定権利販売契約" en "is a specified continuous service contract or a specified rights sales contract"] «割賦販売法».«特定商取引に関する法律に係る契約の別».«特定継続的役務提供契約又は特定権利販売契約»
 
 /-- 特定契約に当たるかを判断する、個別信用購入あつせん関係受領契約とその販売又は提供の契約の別。 -/
 @[provision "35_3_5/1"]
@@ -148,6 +150,24 @@ structure «特定契約に係る個別信用購入あつせん関係受領契�
   /-- 当該販売又は提供の契約の特定商取引に関する法律に係る別。 -/
   «販売契約等の別» : «特定商取引に関する法律に係る契約の別»
   deriving Repr, DecidableEq
+
+/-- 本体の受領契約と併せて締結した、特定契約に当たるかを判断する受領契約のうち、当事者を除く部分（第三十五条の
+三の三の `«当事者を除く個別信用購入あつせん関係受領契約»`）とその販売又は提供の契約の別。 -/
+@[provision "35_3_5/1"]
+structure «当事者を除く特定契約に係る個別信用購入あつせん関係受領契約» where
+  /-- 当事者を除く個別信用購入あつせん関係受領契約。 -/
+  «受領契約» : «当事者を除く個別信用購入あつせん関係受領契約»
+  /-- 当該販売又は提供の契約の特定商取引に関する法律に係る別。 -/
+  «販売契約等の別» : «特定商取引に関する法律に係る契約の別»
+  deriving Repr, DecidableEq
+
+/-- 本体の受領契約 `c` と当事者を同じくし、その余の事項と販売契約等の別を `r` とする受領契約。 -/
+@[provision "35_3_5/1"]
+def «当事者を同じくする特定契約に係る個別信用購入あつせん関係受領契約»
+    (c : «特定契約に係る個別信用購入あつせん関係受領契約»)
+    (r : «当事者を除く特定契約に係る個別信用購入あつせん関係受領契約») :
+    «特定契約に係る個別信用購入あつせん関係受領契約» :=
+  ⟨«当事者を同じくする個別信用購入あつせん関係受領契約» c.«受領契約» r.«受領契約», r.«販売契約等の別»⟩
 
 -- PLACEHOLDER 351AC0000000057:2/1 «訪問販売»
 /-- 第一項第一号: 特定商取引に関する法律第二条第一項に規定する訪問販売（以下「訪問販売」という。）
@@ -327,13 +347,12 @@ structure «個別信用購入あつせん関係販売契約等の勧誘に係�
   /-- 経済産業省令・内閣府令で定めるところにより調査したか（委任事項）。 -/
   «経済産業省令・内閣府令で定めるところにより勧誘に係る調査をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_5/1", term "調査をした日" paraphrase "調査しなければならない" en "date of the investigation"] «割賦販売法».«個別信用購入あつせん関係販売契約等の勧誘に係る調査».«調査をした日»
 
 /-- 第一項: 個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者による第三十五条の
 三の七各号のいずれかに該当する行為の有無に関する事項であつて経済産業省令・内閣府令で定める事項を調査
 した（府令が定める。）。 -/
-@[provision "35_3_5/1", term "個別信用購入あつせん関係販売業者等による第三十五条の三の七各号の行為の有無に関する事項として経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance on whether the related seller committed acts under Art. 35-3-7"
-    status "delegated"]
+@[provision "35_3_5/1", term "同条各号のいずれかに該当する行為の有無に関する事項であつて経済産業省令・内閣府令で定める事項" en "matters specified by ordinance on whether the related seller committed acts under Art. 35-3-7" status "delegated"]
 def «勧誘に係る府令で定める事項を調査した» (s : «個別信用購入あつせん関係販売契約等の勧誘に係る調査») :
     Prop :=
   s.«第三十五条の三の七各号の行為の有無に関する府令で定める事項を調査した» = true
@@ -343,7 +362,7 @@ instance (s : «個別信用購入あつせん関係販売契約等の勧誘に�
   unfold «勧誘に係る府令で定める事項を調査した»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより調査した（府令が定める。）。 -/
-@[provision "35_3_5/1", term "経済産業省令・内閣府令で定めるところにより（勧誘に係る調査）"
+@[provision "35_3_5/1", term "経済産業省令・内閣府令で定めるところにより" context "勧誘に係る調査"
     en "as specified by ordinance (investigation of solicitation)" status "delegated"]
 def «府令で定めるところによる勧誘に係る調査» (s : «個別信用購入あつせん関係販売契約等の勧誘に係る調査») :
     Prop :=
@@ -367,6 +386,8 @@ structure «事実» where
   /-- 第二項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «勧誘に係る調査の記録の作成及び保存が府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_5/2", term "調査に関する記録を作成し、これを保存している" paraphrase "調査に関する記録を作成し、これを保存しなければならない" en "has prepared and retains records of the investigation"] «割賦販売法».«第三十五条の三の五».«事実».«勧誘に係る調査に関する記録を作成し保存している»
+attribute [provision "35_3_5/2", term "経済産業省令・内閣府令で定めるところにより記録を作成し、保存している" paraphrase "経済産業省令・内閣府令で定めるところにより、前項の規定による調査に関する記録" en "prepares and retains the records as specified by ordinance"] «割賦販売法».«第三十五条の三の五».«事実».«勧誘に係る調査の記録の作成及び保存が府令で定めるところによる»
 
 /-- 第一項: 個別信用購入あつせん業者が、特定契約であつて個別信用購入あつせん関係販売契約又は個別信用
 購入あつせん関係役務提供契約に該当するものに係る個別信用購入あつせん関係受領契約を締結しようとする
@@ -387,8 +408,7 @@ instance (x : «事実») : Decidable («第一項の場合» x) := by
 場合には、その契約の締結に先立つて、府令で定めるところにより、個別信用購入あつせん関係販売業者又は
 個別信用購入あつせん関係役務提供事業者による第三十五条の三の七各号のいずれかに該当する行為の有無に
 関する事項であつて府令で定める事項を調査しなければならない。 -/
-@[provision "35_3_5/1", term "個別信用購入あつせん関係販売契約等の勧誘に係る調査"
-    en "investigation of solicitation for sales contracts related to individual credit purchase intermediation"]
+@[provision "35_3_5/1", term "経済産業省令・内閣府令で定める事項を調査しなければならない" en "investigation of solicitation for sales contracts related to individual credit purchase intermediation"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «第一項の場合» x then some (.inAdvanceOf x.«受領契約».«受領契約».«締結の日») else none
 
@@ -406,8 +426,7 @@ instance (x : «事実») : Decidable («第一項の義務を履行した» x) 
 
 /-- 第二項: 個別信用購入あつせん業者は、府令で定めるところにより、前項の規定による調査に関する記録を
 作成し、これを保存しなければならない（第一項の調査義務が生じた場合に生じ、保存は継続する。）。 -/
-@[provision "35_3_5/2", term "勧誘に係る調査に関する記録の作成及び保存"
-    en "keeping records of the investigation of solicitation"]
+@[provision "35_3_5/2", term "前項の規定による調査に関する記録を作成し、これを保存しなければならない" en "keeping records of the investigation of solicitation"]
 def «第二項の義務» (x : «事実») : Option Deadline :=
   if «第一項の場合» x then some .continuing else none
 

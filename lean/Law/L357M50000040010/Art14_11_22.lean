@@ -57,6 +57,7 @@ structure «第十四条の十一の二十二_広告における表示» where
   /-- その表示が、著しく事実に相違する表示又は著しく人を誤認させるような表示であるか（判断を要する。）。 -/
   «第十四条の十一の二十二_著しく事実に相違し又は著しく人を誤認させる表示である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_22/1", term "表示した事項" paraphrase "次に掲げる事項" en "matter displayed"] «銀行法施行規則».«第十四条の十一の二十二_広告における表示».«第十四条の十一の二十二_表示した事項»
 
 /-- 第一項: 銀行がする一の広告等と、それにした表示に関する事実。 -/
 @[provision "14_11_22/1"]
@@ -106,8 +107,7 @@ instance (k : «第十四条の十一の二十二_表示に係る事項») : Dec
 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十七条第二項に規定する内閣府令で定める事項は、次に掲げる
 事項とする。 -/
-@[provision "14_11_22/1", term "誇大広告をしてはならない事項として内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited"]
+@[provision "14_11_22/1", term "誇大広告をしてはならない事項として内閣府令で定める事項" paraphrase "第三十七条第二項に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance on which misleading advertising is prohibited"]
 def «第十四条の十一の二十二第一項の事項» (k : «第十四条の十一の二十二_表示に係る事項») : Prop :=
   «第十四条の十一の二十二第一号の事項» k ∨ «第十四条の十一の二十二第二号の事項» k ∨
     «第十四条の十一の二十二第三号の事項» k ∨ «第十四条の十一の二十二第四号の事項» k
@@ -127,9 +127,7 @@ instance (k : «第十四条の十一の二十二_表示に係る事項») :
 
 /-- 第一項（金融商品取引法第三十七条第二項）: 表示が著しく事実に相違する表示又は著しく人を誤認させるような表示である
 （判断を要する。）。 -/
-@[provision "14_11_22/1", term "著しく事実に相違する表示又は著しく人を誤認させるような表示（特定預金等契約の広告等）"
-    en "display materially contrary to fact or materially misleading (advertising of specified deposit contracts)"
-    status "open"]
+@[provision "14_11_22/1", term "著しく事実に相違する表示又は著しく人を誤認させるような表示" context "特定預金等契約の広告等" paraphrase "金融商品取引法第三十七条第二項" en "display materially contrary to fact or materially misleading" status "open"]
 def «第十四条の十一の二十二_著しく事実に相違し又は著しく人を誤認させる表示» (e : «第十四条の十一の二十二_広告における表示») :
     Prop :=
   e.«第十四条の十一の二十二_著しく事実に相違し又は著しく人を誤認させる表示である» = true

@@ -35,6 +35,9 @@ structure «事業計画書の記載事項の変更» where
   /-- 届出が遅滞なくされたか（判断を要する事項）。 -/
   «変更を遅滞なく届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_8/2", term "変更した日" paraphrase "事業計画書に記載した事項を変更したとき" en "date of the change"] «割賦販売法».«事業計画書の記載事項の変更».«変更した日»
+attribute [provision "35_8/2", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notification to the Minister"] «割賦販売法».«事業計画書の記載事項の変更».«変更を届け出た日»
+attribute [provision "35_8/2", term "遅滞なく、その旨を経済産業大臣に届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the Minister without delay"] «割賦販売法».«事業計画書の記載事項の変更».«変更を遅滞なく届け出た»
 
 /-- 第三十五条の八: 指定受託機関の一の事業年度に関する事実。 -/
 @[provision "35_8"]
@@ -54,13 +57,17 @@ structure «受託機関の事業年度の事実» where
   /-- 第三項: 行政機関の休日（行政機関の休日に関する法律第一条。土曜日・日曜日を除く。）。 -/
   «事業報告書の提出期限に係る行政機関の休日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "35_8/1", term "事業年度の初日" paraphrase "毎事業年度開始前" en "first day of the business year"] «割賦販売法».«受託機関の事業年度の事実».«事業年度の初日»
+attribute [provision "35_8/3", term "事業年度の末日" paraphrase "毎事業年度経過後三月以内" en "last day of the business year"] «割賦販売法».«受託機関の事業年度の事実».«事業年度の末日»
+attribute [provision "35_8/1", term "事業計画書を提出した日" paraphrase "その事業年度の事業計画書を作成し、経済産業大臣に提出しなければならない" en "date on which the business plan was submitted"] «割賦販売法».«受託機関の事業年度の事実».«事業計画書を提出した日»
+attribute [provision "35_8/3", term "事業報告書を提出した日" paraphrase "その事業年度の事業報告書を作成し、経済産業大臣に提出しなければならない" en "date on which the business report was submitted"] «割賦販売法».«受託機関の事業年度の事実».«事業報告書を提出した日»
+attribute [provision "35_8/3", term "行政機関の休日" paraphrase "毎事業年度経過後三月以内" en "holidays of administrative organs (for the business report deadline)"] «割賦販売法».«受託機関の事業年度の事実».«事業報告書の提出期限に係る行政機関の休日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 指定受託機関は、毎事業年度開始前に、その事業年度の事業計画書を作成し、経済産業大臣に
 提出しなければならない。 -/
-@[provision "35_8/1", term "事業計画書の提出（指定受託機関）"
-    en "submission of the business plan (designated trust institution)"]
+@[provision "35_8/1", term "事業計画書の提出" context "指定受託機関" paraphrase "その事業年度の事業計画書を作成し、経済産業大臣に提出しなければならない" en "submission of the business plan (designated trust institution)"]
 def «受託機関の事業計画書提出義務» (x : «受託機関の事業年度の事実») : Option Deadline :=
   if «指定受託機関» x.«受託機関» then some (.onOrBefore (x.«事業年度の初日».subDays 1)) else none
 
@@ -77,8 +84,7 @@ instance (x : «受託機関の事業年度の事実») : Decidable («受託機
 
 /-- 第二項: 指定受託機関は、事業計画書に記載した事項を変更したときは、遅滞なく、その旨を経済産業
 大臣に届け出なければならない（変更ごとの義務）。 -/
-@[provision "35_8/2", term "事業計画書の変更の届出（指定受託機関）"
-    en "notification of changes to the business plan (designated trust institution)"]
+@[provision "35_8/2", term "事業計画書の変更の届出" context "指定受託機関" paraphrase "事業計画書に記載した事項を変更したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notification of changes to the business plan (designated trust institution)"]
 def «受託機関の事業計画書変更届出義務» (x : «受託機関の事業年度の事実»)
     (_c : «事業計画書の記載事項の変更») : Option Deadline :=
   if «指定受託機関» x.«受託機関» then some .withoutDelay else none
@@ -101,8 +107,7 @@ def «事業報告書の提出期間» : Period := .months 3
 
 /-- 第三項: 指定受託機関は、毎事業年度経過後三月以内に、その事業年度の事業報告書を作成し、経済産業
 大臣に提出しなければならない。 -/
-@[provision "35_8/3", term "事業報告書の提出（指定受託機関）"
-    en "submission of the business report (designated trust institution)"]
+@[provision "35_8/3", term "事業報告書の提出" context "指定受託機関" paraphrase "その事業年度の事業報告書を作成し、経済産業大臣に提出しなければならない" en "submission of the business report (designated trust institution)"]
 def «受託機関の事業報告書提出義務» (x : «受託機関の事業年度の事実») : Option Deadline :=
   if «指定受託機関» x.«受託機関» then
     some (Deadline.withinRolled x.«事業年度の末日» «事業報告書の提出期間» x.«事業報告書の提出期限に係る行政機関の休日»)

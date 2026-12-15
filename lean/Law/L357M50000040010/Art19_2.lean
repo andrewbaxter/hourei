@@ -229,6 +229,7 @@ structure «第十九条の二_別表第一の記載の事実» where
   （別表第一は本条を import するため、入力とする。）。 -/
   «第十九条の二_別表第一に掲げる事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19_2/1/3/3", term "別表第一に掲げる事項を記載した" paraphrase "直近の二中間事業年度又は二事業年度における業務の状況を示す指標として別表第一に掲げる事項" en "has stated the matters listed in Appended Table 1"] «銀行法施行規則».«第十九条の二_別表第一の記載の事実».«第十九条の二_別表第一に掲げる事項を記載した»
 
 /-- 第一項: 一の銀行の一の説明書類（法第二十一条第一項前段）に関する事実。 -/
 @[provision "19_2/1"]
@@ -271,6 +272,14 @@ structure «第十九条の二_銀行の説明書類の事実» where
   /-- 記載した事項（第一号ハ・第三号ハを除く。）。 -/
   «第十九条の二_第一項の記載した事項» : List «第十九条の二第一項_記載事項»
   deriving Repr, DecidableEq
+attribute [provision "19_2/1", term "説明書類の別" paraphrase "中間説明書類" en "category of the explanatory document"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_書類の別»
+attribute [provision "19_2/1/1/2", term "株主の総数" paraphrase "持株数の多い順に十以上の株主" en "total number of shareholders"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_株主の総数»
+attribute [provision "19_2/1/1/2", term "持株数の多い順に記載した株主の数" paraphrase "持株数の多い順に十以上の株主" en "number of shareholders listed in descending order of shareholding"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_持株数の多い順に記載した株主の数»
+attribute [provision "19_2/1/1/3", term "氏名及び役職名を記載した役員" paraphrase "氏名及び役職名" en "officers whose names and titles are stated"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_氏名及び役職名を記載した役員»
+attribute [provision "19_2/1/1/8", term "外国における法第二条第十四項各号に掲げる行為の受託者" en "person entrusted with acts listed in the items of Article 2, paragraph 14 of the Act in a foreign country"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_外国において第二条第十四項各号の行為を行う者の番号»
+attribute [provision "19_2/1/5/9", term "会社法第三百九十六条第一項による会計監査人の監査を受けている" en "has received an audit by an accounting auditor under Article 396, paragraph 1 of the Companies Act on the documents prepared under Article 20, paragraph 1 of the Act"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_法第二十条の書面について会計監査人の監査を受けている»
+attribute [provision "19_2/1/5/11", term "単体自己資本比率及び単体レバレッジ比率の算定に関する外部監査を受けている" paraphrase "算定に関する外部監査を受けている" en "has received an external audit on the calculation of the non-consolidated capital adequacy ratio and non-consolidated leverage ratio"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_自己資本比率等の算定に関する外部監査を受けている»
+attribute [provision "19_2/1", term "記載した事項" paraphrase "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第十九条の二_銀行の説明書類の事実».«第十九条の二_第一項の記載した事項»
 
 /-- 第二項: 外国銀行支店の一の説明書類に関する事実。 -/
 @[provision "19_2/2"]
@@ -290,6 +299,11 @@ structure «第十九条の二_外国銀行支店の説明書類の事実» wher
   /-- 記載した事項。 -/
   «第十九条の二_第二項の記載した事項» : List «第十九条の二第二項_記載事項»
   deriving Repr, DecidableEq
+attribute [provision "19_2/2", term "説明書類の別" paraphrase "中間説明書類" en "category of the explanatory document"] «銀行法施行規則».«第十九条の二_外国銀行支店の説明書類の事実».«第十九条の二_外国銀行支店の書類の別»
+attribute [provision "19_2/2/1/3", term "外国銀行支店である営業所" paraphrase "営業所の名称及び所在地" en "office that is the foreign bank branch"] «銀行法施行規則».«第十九条の二_外国銀行支店の説明書類の事実».«第十九条の二_外国銀行支店の営業所の番号»
+attribute [provision "19_2/2/1/2", term "株式等の保有者の総数" paraphrase "保有の多い順に十以上の株式等の保有者" en "total number of holders of shares, etc. of the foreign bank"] «銀行法施行規則».«第十九条の二_外国銀行支店の説明書類の事実».«第十九条の二_外国銀行の株式等の保有者の総数»
+attribute [provision "19_2/2/1/2", term "保有の多い順に記載した株式等の保有者の数" paraphrase "保有の多い順に十以上の株式等の保有者" en "number of holders of shares, etc. listed in descending order of holdings"] «銀行法施行規則».«第十九条の二_外国銀行支店の説明書類の事実».«第十九条の二_保有の多い順に記載した株式等の保有者の数»
+attribute [provision "19_2/2", term "記載した事項" paraphrase "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第十九条の二_外国銀行支店の説明書類の事実».«第十九条の二_第二項の記載した事項»
 
 /-- 第一項・第二項: 説明書類を作成する者の別（第一項の銀行又は第二項の外国銀行支店）と、その説明書類の事実。 -/
 @[provision "19_2/2"]
@@ -796,7 +810,7 @@ instance (x : «第十九条の二_銀行の説明書類の事実») : Decidable
   unfold «第十九条の二第一項_元本補塡契約のある信託に係る債権の額を記載した»; infer_instance
 
 /-- 第一項第五号ニ: 自己資本の充実の状況について金融庁長官が別に定める事項を記載した。 -/
-@[provision "19_2/1/5/4", term "自己資本の充実の状況について金融庁長官が別に定める事項（説明書類）" en "matters set separately by the Commissioner of the Financial Services Agency (explanatory documents)"
+@[provision "19_2/1/5/4", term "自己資本の充実の状況について金融庁長官が別に定める事項" context "説明書類" en "matters set separately by the Commissioner of the Financial Services Agency (explanatory documents)"
     status "delegated"]
 def «第十九条の二第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した» (x : «第十九条の二_銀行の説明書類の事実») : Prop :=
   «第十九条の二第一項_記載事項».«自己資本の充実の状況について金融庁長官が別に定める事項» ∈ x.«第十九条の二_第一項の記載した事項»
@@ -805,7 +819,7 @@ instance (x : «第十九条の二_銀行の説明書類の事実») : Decidable
   unfold «第十九条の二第一項_自己資本の充実の状況について金融庁長官が別に定める事項を記載した»; infer_instance
 
 /-- 第一項第五号ホ: 経営の健全性の状況について金融庁長官が別に定める事項（ニに掲げる事項を除く。）を記載した。 -/
-@[provision "19_2/1/5/5", term "経営の健全性の状況について金融庁長官が別に定める事項（説明書類）" en "matters set separately by the Commissioner of the Financial Services Agency (explanatory documents)"
+@[provision "19_2/1/5/5", term "経営の健全性の状況について金融庁長官が別に定める事項" context "説明書類" en "matters set separately by the Commissioner of the Financial Services Agency (explanatory documents)"
     status "delegated"]
 def «第十九条の二第一項_経営の健全性の状況について金融庁長官が別に定める事項を記載した» (x : «第十九条の二_銀行の説明書類の事実») : Prop :=
   «第十九条の二第一項_記載事項».«経営の健全性の状況について金融庁長官が別に定める事項» ∈ x.«第十九条の二_第一項の記載した事項»
@@ -897,8 +911,7 @@ instance (x : «第十九条の二_銀行の説明書類の事実») : Decidable
   unfold «第十九条の二第一項_外部監査を受けている旨を記載した»; infer_instance
 
 /-- 第一項第六号: 報酬等（報酬、賞与その他の職務執行の対価として銀行から受ける財産上の利益又は労働基準法第十一条に規定する賃金）に関する事項であつて、銀行の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるものを記載した。 -/
-@[provision "19_2/1/6", term "報酬等に関する事項（説明書類）" en "matters set separately by the Commissioner of the Financial Services Agency (explanatory documents)"
-    status "delegated"]
+@[provision "19_2/1/6", term "報酬等に関する事項" context "説明書類" paraphrase "銀行の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるもの" en "matters on remuneration, etc. set separately by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十九条の二第一項_報酬等に関する事項を記載した» (x : «第十九条の二_銀行の説明書類の事実») : Prop :=
   «第十九条の二第一項_記載事項».«報酬等に関する事項» ∈ x.«第十九条の二_第一項の記載した事項»
 
@@ -1111,8 +1124,7 @@ instance (x : «第十九条の二_銀行の説明書類の事実») :
 /-- 第一項: 法第二十一条第一項前段に規定する内閣府令で定めるもの（銀行の説明書類に記載すべき事項）は、第一号〜第七号に
 掲げる事項（中間説明書類にあつては、第一号イ及びハからチまで、第二号、第三号ロ（１１）、第四号（ハに係る部分を除く。）、
 第五号リ並びに第六号に掲げる事項を除く。）とする。その事項をすべて記載した。 -/
-@[provision "19_2/1", term "説明書類に記載する内閣府令で定める事項（銀行）"
-    en "matters to be stated in the explanatory documents of a bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
+@[provision "19_2/1", term "説明書類に記載する内閣府令で定める事項" context "銀行" paraphrase "法第二十一条第一項前段に規定する内閣府令で定めるもの" en "matters to be stated in the explanatory documents of a bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
 def «第十九条の二第一項の事項を記載した» (x : «第十九条の二_銀行の説明書類の事実») : Prop :=
   «第十九条の二第一項第一号の事項を記載した» x ∧
   «第十九条の二第一項第二号の事項を記載した» x ∧
@@ -1256,8 +1268,7 @@ instance (x : «第十九条の二_外国銀行支店の説明書類の事実»)
 /-- 第二項: 前項の規定にかかわらず、外国銀行支店に係る法第二十一条第一項前段に規定する内閣府令で定めるものは、第一号〜
 第三号に掲げる事項（中間説明書類にあつては、第一号イに掲げる事項を除く。）とする。外国銀行支店の説明書類にその事項を
 すべて記載した。 -/
-@[provision "19_2/2", term "説明書類に記載する内閣府令で定める事項（外国銀行支店）"
-    en "matters to be stated in the explanatory documents of a branch of a foreign bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
+@[provision "19_2/2", term "説明書類に記載する内閣府令で定める事項" context "外国銀行支店" paraphrase "外国銀行支店に係る法第二十一条第一項前段に規定する内閣府令で定めるもの" en "matters to be stated in the explanatory documents of a branch of a foreign bank", defines part «銀行法».«第二十一条第一項_内閣府令で定める事項を記載した»]
 def «第十九条の二第二項の事項を記載した» (x : «第十九条の二_外国銀行支店の説明書類の事実») : Prop :=
   «第十九条の二第二項_外国銀行支店である» x ∧
   «第十九条の二第二項第一号の事項を記載した» x ∧
@@ -1292,6 +1303,9 @@ structure «第十九条の二_外国銀行支店に備え置いた書面» wher
   損益計算書について日本語で記載された書面を作成し、当該外国銀行支店に備え置き、公衆の縦覧に供しているか。 -/
   «第十九条の二_日本語で記載された書面を備え置き縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19_2/3", term "業務及び財産の状況を記載された者" paraphrase "外国銀行又は当該外国銀行を子会社とする持株会社であつて外国の法令に準拠して設立された会社" en "person whose status of business and property is stated"] «銀行法施行規則».«第十九条の二_外国銀行支店に備え置いた書面».«第十九条の二_業務及び財産の状況を記載された者の番号»
+attribute [provision "19_2/3", term "日本語以外で記載された" en "is written in a language other than Japanese"] «銀行法施行規則».«第十九条の二_外国銀行支店に備え置いた書面».«第十九条の二_日本語以外で記載された»
+attribute [provision "19_2/4", term "日本語で記載された書面を作成し、当該外国銀行支店に備え置き、公衆の縦覧に供している" paraphrase "日本語で記載された書面を作成し、当該外国銀行支店に備え置き、公衆の縦覧に供しなければならない" en "has prepared a document written in Japanese, kept it at the foreign bank branch and made it available for public inspection"] «銀行法施行規則».«第十九条の二_外国銀行支店に備え置いた書面».«第十九条の二_日本語で記載された書面を備え置き縦覧に供している»
 
 /-- 第三項・第四項: 一の外国銀行支店の書面の縦覧に関する事実。 -/
 @[provision "19_2/3"]
@@ -1307,6 +1321,8 @@ structure «第十九条の二第三項の外国銀行支店の事実» where
   /-- 当該外国銀行支店に備え置き、公衆の縦覧に供している、業務及び財産の状況に関する事項を記載した書面。 -/
   «第十九条の二第三項_備え置き縦覧に供している書面» : List «第十九条の二_外国銀行支店に備え置いた書面»
   deriving Repr, DecidableEq
+attribute [provision "19_2/3", term "外国銀行支店である営業所" paraphrase "当該外国銀行支店" en "office that is the foreign bank branch"] «銀行法施行規則».«第十九条の二第三項の外国銀行支店の事実».«第十九条の二第三項_営業所の番号»
+attribute [provision "19_2/3", term "無人の営業所である" paraphrase "無人の営業所" en "is an unmanned office"] «銀行法施行規則».«第十九条の二第三項の外国銀行支店の事実».«第十九条の二第三項_外国銀行支店が無人の営業所である»
 
 /-- 第三項: 当該営業所が外国銀行支店（法第四十七条第二項）であり、無人の営業所でない。 -/
 @[provision "19_2/3"]
@@ -1347,8 +1363,7 @@ instance (x : «第十九条の二第三項の外国銀行支店の事実») (s 
 /-- 第三項: 外国銀行支店は、前項に規定する事項を記載した説明書類に加え、当該外国銀行支店に係る外国銀行又は外国銀行持株
 会社の業務及び財産の状況に関する事項を記載した書面（日本語以外で記載されたものを含む。）を当該外国銀行支店（無人の営業所
 を除く。）に備え置き、公衆の縦覧に供しなければならない（期限の定めのない義務）。 -/
-@[provision "19_2/3", term "外国銀行等の業務及び財産の状況に関する書面の縦覧義務"
-    en "duty of a foreign bank branch to make documents on the foreign bank available for public inspection"]
+@[provision "19_2/3", term "外国銀行等の業務及び財産の状況に関する書面の縦覧義務" paraphrase "業務及び財産の状況に関する事項を記載した書面" en "duty of a foreign bank branch to make documents on the foreign bank available for public inspection"]
 def «第十九条の二第三項_書面の縦覧義務» (x : «第十九条の二第三項の外国銀行支店の事実») : Option Deadline :=
   if «第十九条の二第三項_無人の営業所でない外国銀行支店» x then some .continuing else none
 
@@ -1378,8 +1393,7 @@ instance (x : «第十九条の二第三項の外国銀行支店の事実») :
 支店に係る外国銀行又は外国銀行持株会社に係る事業の概況並びに中間貸借対照表又は貸借対照表及び中間損益計算書又は損益計算書
 について日本語で記載された書面を作成し、当該外国銀行支店（無人の営業所を除く。）に備え置き、公衆の縦覧に供しなければならない
 （期限の定めのない義務）。 -/
-@[provision "19_2/4", term "日本語で記載された書面の縦覧義務"
-    en "duty of a foreign bank branch to make a Japanese-language document available for public inspection"]
+@[provision "19_2/4", term "日本語で記載された書面の縦覧義務" paraphrase "日本語で記載された書面を作成し、当該外国銀行支店に備え置き、公衆の縦覧に供しなければならない" en "duty of a foreign bank branch to make a Japanese-language document available for public inspection"]
 def «第十九条の二第四項_日本語の書面の縦覧義務» (x : «第十九条の二第三項の外国銀行支店の事実») : Option Deadline :=
   if «第十九条の二第三項_無人の営業所でない外国銀行支店» x ∧ «第十九条の二第四項_日本語以外で記載された書面がある» x
   then some .continuing else none
@@ -1407,6 +1421,7 @@ structure «第十九条の二第五項の営業所の事実» where
   /-- 外国に所在する営業所であるか。 -/
   «第十九条の二第五項_外国に所在する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19_2/5/2", term "外国に所在する" en "is located in a foreign country"] «銀行法施行規則».«第十九条の二第五項の営業所の事実».«第十九条の二第五項_外国に所在する»
 
 /-- 第五項第一号: 銀行の無人の営業所。 -/
 @[provision "19_2/5/1"]
@@ -1426,8 +1441,7 @@ instance (o : «第十九条の二第五項の営業所の事実») : Decidable 
 
 /-- 第五項: 法第二十一条第一項前段に規定する内閣府令で定める営業所（説明書類の縦覧を要しない営業所）は、次に掲げる営業所
 とする。 -/
-@[provision "19_2/5", term "縦覧を要しない内閣府令で定める営業所"
-    en "offices exempt from public inspection of explanatory documents specified by Cabinet Office Order", defines «銀行法».«第二十一条第一項_内閣府令で定める営業所»]
+@[provision "19_2/5", term "法第二十一条第一項前段に規定する内閣府令で定める営業所" en "offices exempt from public inspection of explanatory documents specified by Cabinet Office Order", defines «銀行法».«第二十一条第一項_内閣府令で定める営業所»]
 def «第十九条の二第五項_内閣府令で定める営業所» (o : «第十九条の二第五項の営業所の事実») : Prop :=
   «第十九条の二第五項第一号_無人の営業所» o ∨ «第十九条の二第五項第二号_外国に所在する営業所» o
 

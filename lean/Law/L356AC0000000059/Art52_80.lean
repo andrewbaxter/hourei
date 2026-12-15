@@ -39,18 +39,17 @@ structure «第五十二条の八十の報告書の事実» where
   /-- 当該報告書を作成し内閣総理大臣に提出した日（提出していなければ none）。 -/
   «第五十二条の八十_報告書を内閣総理大臣に提出した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_80/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission of the report to the Prime Minister"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_報告書を内閣総理大臣に提出した日»
 
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の報告書の提出期日は、内閣府令で定める（委任事項）。 -/
-@[provision "52_80/2", term "紛争解決等業務に関する報告書の提出期日"
-    en "submission due date of the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "提出期日" context "紛争解決等業務に関する報告書" en "submission due date of the report on dispute resolution services" status "delegated"]
 def «第五十二条の八十第二項の提出期日» (x : «第五十二条の八十の報告書の事実») : Date :=
   x.«第五十二条の八十_内閣府令で定める提出期日»
 
 /-- 第二項: 前項の報告書に関する記載事項は、内閣府令で定める（委任事項）。報告書にその記載事項を記載した。 -/
-@[provision "52_80/2", term "紛争解決等業務に関する報告書の記載事項"
-    en "matters to be stated in the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report on dispute resolution services" status "delegated"]
 def «第五十二条の八十第二項の記載事項を記載した» (x : «第五十二条の八十の報告書の事実») : Prop :=
   x.«第五十二条の八十_内閣府令で定める記載事項を記載した» = true
 
@@ -59,8 +58,7 @@ instance (x : «第五十二条の八十の報告書の事実») :
   unfold «第五十二条の八十第二項の記載事項を記載した»; infer_instance
 
 /-- 第二項: 前項の報告書に関するその他必要な事項は、内閣府令で定める（委任事項）。報告書がその事項に従う。 -/
-@[provision "52_80/2", term "紛争解決等業務に関する報告書に関するその他必要な事項"
-    en "other necessary matters concerning the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "紛争解決等業務に関する報告書に関するその他必要な事項" paraphrase "提出期日その他必要な事項" en "other necessary matters concerning the report on dispute resolution services" status "delegated"]
 def «第五十二条の八十第二項のその他必要な事項に従う» (x : «第五十二条の八十の報告書の事実») : Prop :=
   x.«第五十二条の八十_内閣府令で定めるその他必要な事項に従つた» = true
 

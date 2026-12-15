@@ -84,6 +84,8 @@ structure «第五十一条の五の事案» where
   /-- 違反行為をした者の、当該登録包括信用購入あつせん業者等に対する地位。 -/
   «違反行為をした者の地位» : «第五十二条の行為者の地位»
   deriving Repr, DecidableEq
+attribute [provision "51_5/1", term "違反行為" en "violation"] «割賦販売法».«第五十一条の五の事案».«違反行為»
+attribute [provision "51_5/1", term "違反行為をした者の地位" paraphrase "代表者、管理人、代理人、使用人その他の従業者" en "position of the offender"] «割賦販売法».«第五十一条の五の事案».«違反行為をした者の地位»
 
 namespace «第五十一条の五»
 
@@ -174,7 +176,7 @@ instance (a : «第五十一条の五の違反行為») : Decidable («各号の
 
 /-- 第一項: 次の各号のいずれかに該当する場合に、当該違反行為をした登録包括信用購入あつせん業者等の代表者、管理人、
 代理人、使用人その他の従業者である（罪が成立する。）。 -/
-@[provision "51_5/1", term "第五十一条の五の罪" en "offence under Article 51-5"]
+@[provision "51_5/1", term "第五十一条の五の罪" paraphrase "百万円以下の罰金に処する" en "offence under Article 51-5"]
 def «第一項の罪» (x : «第五十一条の五の事案») : Prop :=
   «各号のいずれかに該当する» x.«違反行為» ∧
   «第五十二条».«代表者、管理人、代理人、使用人その他の従業者» x.«違反行為をした者の地位»

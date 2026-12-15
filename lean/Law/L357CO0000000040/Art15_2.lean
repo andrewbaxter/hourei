@@ -33,8 +33,7 @@ open «銀行法»
 /-- 行政機関の休日に関する法律第一条第一項: 次の各号に掲げる日は、行政機関の休日とする。
 一 日曜日及び土曜日、二 国民の祝日に関する法律に規定する休日、三 十二月二十九日から翌年の一月三日までの日
 （前号に掲げる日を除く。）。同法が符号化されるまでは、e-Gov の本文に従つてここに書く。 -/
-@[provision "15_2/1", term "行政機関の休日に関する法律第一条第一項各号に掲げる日"
-    en "days listed in Art. 1(1) of the Act on Holidays of Administrative Organs"]
+@[provision "15_2/1", term "第一条第一項各号に掲げる日" context "行政機関の休日に関する法律" en "days listed in Art. 1(1) of the Act on Holidays of Administrative Organs"]
 def «第十五条の二_行政機関の休日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
   (d.weekday = 0 ∨ d.weekday = 6) ∨
   «国民の祝日に関する法律に規定する休日» h d ∨

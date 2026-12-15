@@ -48,6 +48,8 @@ structure «表示の措置» where
   /-- どこに表示するか。 -/
   «表示する面» : «表示する面»
   deriving Repr, DecidableEq
+attribute [provision "36_3/2", term "表示する事項" paraphrase "電磁的記録に記録された事項又は当該電磁的記録に記録された事項を掲載したウェブサイトのアドレス" en "matter displayed"] «銀行法施行規則».«表示の措置».«表示するもの»
+attribute [provision "36_3/1", term "紙面又は映像面" en "surface on which it is displayed"] «銀行法施行規則».«表示の措置».«表示する面»
 
 /-- 第三十六条の三: 紙面又は映像面に表示する方法である。 -/
 @[provision "36_3", term "紙面又は映像面に表示する" en "display on paper or on a screen"]

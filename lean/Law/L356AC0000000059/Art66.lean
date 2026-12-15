@@ -51,6 +51,8 @@ structure «第六十六条第二号_報告の事案» where
   /-- 法務大臣にした報告が虚偽であつたか（報告義務が生じている場合に限つて問う。）。 -/
   «第六十六条第二号_虚偽の報告をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "66/1/2", term "電子公告調査" context "第二号" paraphrase "第四十九条の二第二項又は第五十二条の六十の三十六第七項において準用する会社法第九百四十六条第三項（調査の義務等）" en "electronic public notice investigation"] «銀行法».«第六十六条第二号_報告の事案».«第六十六条第二号_電子公告調査»
+attribute [provision "66/1/2", term "虚偽の報告をした" en "has made a false report"] «銀行法».«第六十六条第二号_報告の事案».«第六十六条第二号_虚偽の報告をした»
 
 /-- 第一項第三号: 拒まれた請求の別（会社法第九百五十一条第二項各号又は第九百五十五条第二項各号）。 -/
 @[provision "66/1/3"]
@@ -73,6 +75,9 @@ structure «第六十六条第三号_請求の拒否» where
   /-- 請求を拒んだことについて正当な理由があるか（評価を要する）。 -/
   «第六十六条第三号_請求を拒んだことに正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "66/1/3", term "電子公告調査" context "第三号" paraphrase "第四十九条の二第二項又は第五十二条の六十の三十六第七項において準用する会社法第九百五十一条第二項各号" en "electronic public notice investigation"] «銀行法».«第六十六条第三号_請求の拒否».«第六十六条第三号_電子公告調査»
+attribute [provision "66/1/3", term "請求" en "request made to the investigation body"] «銀行法».«第六十六条第三号_請求の拒否».«第六十六条第三号_請求»
+attribute [provision "66/1/3", term "請求を拒んだ" en "has refused the request"] «銀行法».«第六十六条第三号_請求の拒否».«第六十六条第三号_請求を拒んだ»
 
 /-- 第六十六条: 過料の判断に必要な事実（各号の事案の一覧）。 -/
 @[provision "66/1"]
@@ -185,7 +190,7 @@ instance (x : «第五十二条の七十六の事実») : Decidable («第六十
 /-! ## 第一項 過料 -/
 
 /-- 第一項: 次の各号のいずれかに該当する者である（いずれかの事案が第一号から第四号までのいずれかに該当する。）。 -/
-@[provision "66/1", term "第六十六条の過料に該当する者" en "person subject to a non-penal fine under Article 66"]
+@[provision "66/1", term "第六十六条の過料に該当する者" paraphrase "百万円以下の過料に処する" en "person subject to a non-penal fine under Article 66"]
 def «第六十六条第一項に該当する» (x : «第六十六条の事実») : Prop :=
   (∃ u ∈ x.«第六十六条_名称又は商号の使用の事案», «第六十六条第一項第一号に該当する» u) ∨
   (∃ r ∈ x.«第六十六条_報告の事案», «第六十六条第一項第二号に該当する» r) ∨

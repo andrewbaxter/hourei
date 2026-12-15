@@ -83,6 +83,7 @@ structure «信用情報の提供» where
   /-- 提供する情報。 -/
   «情報» : «信用情報»
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1", term "提供の相手方" paraphrase "包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供" en "recipient of the provision"] «割賦販売法».«信用情報の提供».«相手方»
 
 /-- 第一項: 信用情報の収集及び提供に係る一の業務の内容。 -/
 @[provision "35_3_36/1"]
@@ -157,6 +158,7 @@ structure «役員であつた指定信用情報機関の取消し» where
   日に在任していれば none。 -/
   «役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1/4/4", term "役員を退いた日" paraphrase "その取消しの日前三十日以内にその法人の役員" en "date of leaving office as an officer"] «割賦販売法».«役員であつた指定信用情報機関の取消し».«役員を退いた日»
 
 /-- 第四号ホ: 役員が受けた解任の命令。 -/
 @[provision "35_3_36/1/4/5"]
@@ -166,6 +168,8 @@ structure «役員の解任の命令» where
   /-- その処分を受けた日。 -/
   «処分を受けた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1/4/5", term "第三十五条の三の五十四第一項の規定又はこの法律に相当する外国の法令の規定" en "provision under which the dismissal was ordered"] «割賦販売法».«役員の解任の命令».«根拠»
+attribute [provision "35_3_36/1/4/5", term "その処分を受けた日" en "date of the disposition"] «割賦販売法».«役員の解任の命令».«処分を受けた日»
 
 /-- 第三号・第四号ヘ: 罰金の刑に処せられた根拠となる法令（違反した規定の属する法令）。 -/
 @[provision "35_3_36/1/3"]
@@ -188,9 +192,10 @@ structure «指定信用情報機関の欠格に係る罰金の刑» where
   /-- その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日。 -/
   «刑» : «銀行法».«罰金刑»
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1/3", term "違反した法令" paraphrase "又はこれらに相当する外国の法令の規定に違反し" en "law violated"] «割賦販売法».«指定信用情報機関の欠格に係る罰金の刑».«違反した法令»
 
 /-- 第四号: 指定の申請者又は指定信用情報機関の役員等（役員に当たるかが問われる者）一人に関する事実。 -/
-@[provision "35_3_36/1/4"]
+@[provision "35_3_36/1/4", party, aspect «者»]
 structure «指定信用情報機関の役員等» where
   /-- 法人におけるその者の地位。 -/
   «地位» : «指定信用情報機関の役員等の地位»
@@ -206,11 +211,12 @@ structure «指定信用情報機関の役員等» where
   /-- ヘ: その者が処せられた罰金の刑。 -/
   «処せられた罰金の刑» : List «指定信用情報機関の欠格に係る罰金の刑»
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1/4", term "法人における地位" paraphrase "取締役、執行役、会計参与" en "position held in the corporation"] «割賦販売法».«指定信用情報機関の役員等».«地位»
 
 /-- 第四号括弧書: 役員（業務を執行する社員（業務を執行する社員が法人であるときは、その職務を行うべき者を
 含む。）、取締役、執行役、会計参与（会計参与が法人であるときは、その職務を行うべき社員を含む。）、
 監査役、代表者若しくは管理人又はこれらに準ずる者をいう。以下この款及び第三款において同じ。）。 -/
-@[provision "35_3_36/1/4", term "役員（第三章第三節第一款・第三款）"
+@[provision "35_3_36/1/4", term "役員" context "第三章第三節第一款・第三款"
     en "officer (designated credit information agencies)"]
 def «第三十五条の三の三十六の役員» (r : «指定信用情報機関の役員等») : Prop :=
   match r.«地位» with
@@ -224,11 +230,11 @@ instance (r : «指定信用情報機関の役員等») : Decidable («第三十
 
 /-! ## 要件に係る事実 -/
 
-/-- 第一項各号の判断に要する、指定の申請者又は指定信用情報機関に関する事実。 -/
+/-- 第一項各号の判断に要する、指定の申請者又は指定信用情報機関に関する事実（その者と、受けた指定・指定の取消し
+（第三十条の二の `«信用情報機関»`）は規定ごとに別に受け取る。同じ機関について時点の異なる事実を問う規定が
+その者を一度だけ受け取るため。）。 -/
 @[provision "35_3_36/1"]
 structure «指定信用情報機関の要件に係る事実» where
-  /-- その者と、受けた指定・指定の取消し（第三十条の二）。 -/
-  «機関» : «信用情報機関»
   /-- 第一号: その者の法的地位（個人又は法人、人格のない社団又は財団）。 -/
   «法的地位» : «銀行法».«申請者の法的地位»
   /-- 第一項: 指定の申請をした日。申請をしていなければ none。 -/
@@ -249,12 +255,14 @@ structure «指定信用情報機関の要件に係る事実» where
   経験を有し、かつ、十分な社会的信用を有すると認められるか（判断を要する事項）。 -/
   «人的構成に照らして知識及び経験並びに十分な社会的信用を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/1/1", term "法的地位" paraphrase "人格のない社団又は財団" en "legal status"] «割賦販売法».«指定信用情報機関の要件に係る事実».«法的地位»
+attribute [provision "35_3_36/1", term "指定の申請をした日" paraphrase "その申請により" en "date of the application for designation"] «割賦販売法».«指定信用情報機関の要件に係る事実».«指定の申請をした日»
 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の法令に準拠して
 設立された法人その他の外国の団体を除く。第四号ニにおいて同じ。）であること。 -/
-@[provision "35_3_36/1/1", term "法人（第三十五条の三の三十六第一項第一号）"
+@[provision "35_3_36/1/1", term "法人" context "第三十五条の三の三十六第一項第一号"
     en "juridical person (Art. 35-3-36(1)(i))"]
 def «第三十五条の三の三十六第一項第一号» (x : «指定信用情報機関の要件に係る事実») : Prop :=
   match x.«法的地位» with
@@ -268,14 +276,13 @@ instance (x : «指定信用情報機関の要件に係る事実») :
 /-- 第二号: 第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消され、その取消しの日
 から五年を経過しない者でないこと。 -/
 @[provision "35_3_36/1/2"]
-def «第三十五条の三の三十六第一項第二号» («基準日» : Date) (x : «指定信用情報機関の要件に係る事実») :
-    Prop :=
-  ¬ ∃ c ∈ x.«機関».«受けた指定の取消し»,
+def «第三十五条の三の三十六第一項第二号» («基準日» : Date) (k : «信用情報機関») : Prop :=
+  ¬ ∃ c ∈ k.«受けた指定の取消し»,
     «第三十五条の三の五十四第一項の規定による指定の取消し» c ∧
     notYetElapsedYears c.«取消しの日» 5 «基準日»
 
-instance («基準日» : Date) (x : «指定信用情報機関の要件に係る事実») :
-    Decidable («第三十五条の三の三十六第一項第二号» «基準日» x) := by
+instance («基準日» : Date) (k : «信用情報機関») :
+    Decidable («第三十五条の三の三十六第一項第二号» «基準日» k) := by
   unfold «第三十五条の三の三十六第一項第二号»; infer_instance
 
 /-- 第三号・第四号ヘ: この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に
@@ -307,7 +314,7 @@ instance («基準日» : Date) (x : «指定信用情報機関の要件に係�
 /-- 第四号イ: 心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者（委任
 事項。施行規則が符号化されるまでは入力。）。 -/
 @[provision "35_3_36/1/4/1",
-  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者（指定信用情報機関の役員）"
+  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者" context "指定信用情報機関の役員"
     en "person specified by Ordinance of METI as unable to properly perform duties due to a mental or physical disorder (officer of a designated credit information agency)"
     status "delegated"]
 def «第三十五条の三の三十六第一項第四号イ» (r : «指定信用情報機関の役員等») : Prop :=
@@ -397,9 +404,7 @@ instance («基準日» : Date) (x : «指定信用情報機関の要件に係�
 
 /-- 第五号: その取り扱う特定信用情報の規模として経済産業省令で定めるものが、特定信用情報提供等業務を適正
 かつ効率的に行うに足りるものとして経済産業省令で定める基準に適合するものであること（委任事項）。 -/
-@[provision "35_3_36/1/5", term "特定信用情報の規模に係る経済産業省令で定める基準"
-    en "standard specified by Ordinance of METI on the scale of specified credit information"
-    status "delegated"]
+@[provision "35_3_36/1/5", term "経済産業省令で定める基準に適合する" en "conforms to the standard specified by Ordinance of METI on the scale of specified credit information" status "delegated"]
 def «第三十五条の三の三十六第一項第五号» (x : «指定信用情報機関の要件に係る事実») : Prop :=
   x.«取り扱う特定信用情報の規模が経済産業省令で定める基準に適合する» = true
 
@@ -421,9 +426,7 @@ instance (x : «指定信用情報機関の要件に係る事実») :
 
 /-- 第七号: その人的構成に照らして、特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び
 経験を有し、かつ、十分な社会的信用を有すると認められること（判断を要する事項）。 -/
-@[provision "35_3_36/1/7", term "特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び経験並びに十分な社会的信用"
-    en "knowledge, experience and social credibility to properly and reliably conduct the specified credit information provision business"
-    status "open"]
+@[provision "35_3_36/1/7", term "特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を有する" en "has the knowledge and experience to properly and reliably conduct the specified credit information provision business and sufficient social credibility" status "open"]
 def «第三十五条の三の三十六第一項第七号» (x : «指定信用情報機関の要件に係る事実») : Prop :=
   x.«人的構成に照らして知識及び経験並びに十分な社会的信用を有する» = true
 
@@ -433,31 +436,30 @@ instance (x : «指定信用情報機関の要件に係る事実») :
 
 /-- 第一項各号: 次に掲げる要件（第一号〜第七号）をすべて備える。 -/
 @[provision "35_3_36/1"]
-def «指定信用情報機関の指定の要件を備える» («基準日» : Date) (x : «指定信用情報機関の要件に係る事実») :
-    Prop :=
+def «指定信用情報機関の指定の要件を備える» («基準日» : Date) (k : «信用情報機関»)
+    (x : «指定信用情報機関の要件に係る事実») : Prop :=
   «第三十五条の三の三十六第一項第一号» x ∧
-  «第三十五条の三の三十六第一項第二号» «基準日» x ∧
+  «第三十五条の三の三十六第一項第二号» «基準日» k ∧
   «第三十五条の三の三十六第一項第三号» «基準日» x ∧
   «第三十五条の三の三十六第一項第四号» «基準日» x ∧
   «第三十五条の三の三十六第一項第五号» x ∧
   «第三十五条の三の三十六第一項第六号» x ∧
   «第三十五条の三の三十六第一項第七号» x
 
-instance («基準日» : Date) (x : «指定信用情報機関の要件に係る事実») :
-    Decidable («指定信用情報機関の指定の要件を備える» «基準日» x) := by
+instance («基準日» : Date) (k : «信用情報機関») (x : «指定信用情報機関の要件に係る事実») :
+    Decidable («指定信用情報機関の指定の要件を備える» «基準日» k x) := by
   unfold «指定信用情報機関の指定の要件を備える»; infer_instance
 
 /-- 第一項: 経済産業大臣は、次に掲げる要件を備える者を、その申請により、この節の定めるところにより特定
 信用情報提供等業務を行う者として、指定することができる。基準日は指定をする日。 -/
-@[provision "35_3_36/1", term "特定信用情報提供等業務を行う者の指定"
-    en "designation as a person conducting the specified credit information provision business"]
-def «特定信用情報提供等業務を行う者として指定することができる» («基準日» : Date)
+@[provision "35_3_36/1", term "特定信用情報提供等業務を行う者として指定することができる" paraphrase "を行う者として、指定することができる" en "designation as a person conducting the specified credit information provision business"]
+def «特定信用情報提供等業務を行う者として指定することができる» («基準日» : Date) (k : «信用情報機関»)
     (x : «指定信用情報機関の要件に係る事実») : Prop :=
   x.«指定の申請をした日».isSome = true ∧ «特定信用情報提供等業務» x.«行おうとする業務» ∧
-  «指定信用情報機関の指定の要件を備える» «基準日» x
+  «指定信用情報機関の指定の要件を備える» «基準日» k x
 
-instance («基準日» : Date) (x : «指定信用情報機関の要件に係る事実») :
-    Decidable («特定信用情報提供等業務を行う者として指定することができる» «基準日» x) := by
+instance («基準日» : Date) (k : «信用情報機関») (x : «指定信用情報機関の要件に係る事実») :
+    Decidable («特定信用情報提供等業務を行う者として指定することができる» «基準日» k x) := by
   unfold «特定信用情報提供等業務を行う者として指定することができる»; infer_instance
 
 namespace «第三十五条の三の三十六»
@@ -476,26 +478,29 @@ structure «指定の公示» where
   /-- 公示が当該指定をした日を含むか。 -/
   «公示が指定をした日を含む» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_36/2", term "官報で公示した日" paraphrase "官報で公示しなければならない" en "date of publication in the Official Gazette"] «割賦販売法».«第三十五条の三の三十六».«指定の公示».«官報で公示した日»
+attribute [provision "35_3_36/2", term "指定信用情報機関の商号又は名称を含む" paraphrase "指定信用情報機関の商号又は名称" en "includes the trade name or name of the designated credit information agency"] «割賦販売法».«第三十五条の三の三十六».«指定の公示».«公示が商号又は名称を含む»
+attribute [provision "35_3_36/2", term "主たる営業所又は事務所の所在地を含む" paraphrase "主たる営業所又は事務所の所在地" en "includes the location of the principal business office or office"] «割賦販売法».«第三十五条の三の三十六».«指定の公示».«公示が主たる営業所又は事務所の所在地を含む»
+attribute [provision "35_3_36/2", term "当該指定をした日を含む" paraphrase "当該指定をした日" en "includes the date of the designation"] «割賦販売法».«第三十五条の三の三十六».«指定の公示».«公示が指定をした日を含む»
 
 /-- 第二項: 経済産業大臣は、前項の規定による指定をしたときは、指定信用情報機関の商号又は名称及び主たる
 営業所又は事務所の所在地並びに当該指定をした日を官報で公示しなければならない。期限の定めはない。 -/
-@[provision "35_3_36/2", term "指定信用情報機関の指定の公示"
-    en "public notice of designation of a designated credit information agency"]
-def «公示義務» (x : «指定信用情報機関の要件に係る事実») : Option Deadline :=
-  match x.«機関».«指定を受けた日» with
-  | some d => if «指定信用情報機関» d x.«機関» then some .continuing else none
+@[provision "35_3_36/2", term "官報で公示しなければならない" en "public notice of designation of a designated credit information agency"]
+def «公示義務» (k : «信用情報機関») : Option Deadline :=
+  match k.«指定を受けた日» with
+  | some d => if «指定信用情報機関» d k then some .continuing else none
   | none => none
 
 /-- 第二項の義務を満たす: 商号又は名称、主たる営業所又は事務所の所在地及び指定をした日を官報で公示した。 -/
 @[provision "35_3_36/2"]
-def «公示義務を満たす» (x : «指定信用情報機関の要件に係る事実») (t : «指定の公示») : Prop :=
-  ∀ d ∈ («公示義務» x).toList,
+def «公示義務を満たす» (k : «信用情報機関») (t : «指定の公示») : Prop :=
+  ∀ d ∈ («公示義務» k).toList,
     (∃ f ∈ t.«官報で公示した日».toList, d.metBy f true = true) ∧
     t.«公示が商号又は名称を含む» = true ∧ t.«公示が主たる営業所又は事務所の所在地を含む» = true ∧
     t.«公示が指定をした日を含む» = true
 
-instance (x : «指定信用情報機関の要件に係る事実») (t : «指定の公示») :
-    Decidable («公示義務を満たす» x t) := by
+instance (k : «信用情報機関») (t : «指定の公示») :
+    Decidable («公示義務を満たす» k t) := by
   unfold «公示義務を満たす»; infer_instance
 
 end «第三十五条の三の三十六»

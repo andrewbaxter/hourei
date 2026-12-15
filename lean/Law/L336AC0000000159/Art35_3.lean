@@ -76,6 +76,7 @@ structure «少額包括信用購入あつせん業者登録簿の閲覧» where
   /-- 経済産業大臣が少額包括信用購入あつせん業者登録簿を一般の閲覧に供しているか。 -/
   «少額包括信用購入あつせん業者登録簿を一般の閲覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "33_4/1", term "少額包括信用購入あつせん業者登録簿を一般の閲覧に供している" paraphrase "包括信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "keeps the register of small-amount comprehensive credit purchase intermediaries available for public inspection"] «割賦販売法».«第三十五条の三».«少額包括信用購入あつせん業者登録簿の閲覧».«少額包括信用購入あつせん業者登録簿を一般の閲覧に供している»
 
 /-- 第一項（第三十三条の四の準用）: 準用される第三十三条の四の事実を、少額包括信用購入あつせん業者登録簿の事実から
 組み立てる（包括信用購入あつせん業者登録簿は少額包括信用購入あつせん業者登録簿と読む。）。 -/
@@ -86,8 +87,7 @@ def «第三十三条の四の準用_事実» (v : «少額包括信用購入あ
 
 /-- 第一項（第三十三条の四の準用）: 経済産業大臣は、少額包括信用購入あつせん業者登録簿を一般の閲覧に供しなければ
 ならない（期限の定めのない継続的な義務）。 -/
-@[provision "35_3/1", applies "33_4/1", term "少額包括信用購入あつせん業者登録簿の閲覧"
-    en "public inspection of the register of small-amount comprehensive credit purchase intermediaries"]
+@[provision "35_3/1", applies "33_4/1", term "少額包括信用購入あつせん業者登録簿の閲覧" paraphrase "包括信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "public inspection of the register of small-amount comprehensive credit purchase intermediaries"]
 def «第三十三条の四の準用_義務» (v : «少額包括信用購入あつせん業者登録簿の閲覧») : Option Deadline :=
   «第三十三条の四».«義務» («第三十三条の四の準用_事実» v)
 
@@ -112,30 +112,34 @@ structure «廃止の事実» where
   /-- 廃止の届出（第三十五条）。 -/
   «廃止の届出» : «第三十五条の廃止の届出»
   deriving Repr, DecidableEq
+attribute [provision "35/1", term "包括信用購入あつせんの営業を廃止した" en "has discontinued the comprehensive credit purchase intermediation business"] «割賦販売法».«第三十五条の三».«廃止の事実».«包括信用購入あつせんの営業を廃止した»
+attribute [provision "35/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance"] «割賦販売法».«第三十五条の三».«廃止の事実».«廃止の届出»
 
 /-- 第一項（第三十五条の準用）: 準用される第三十五条の事実を、登録少額包括信用購入あつせん業者の事実から組み立てる
 （登録包括信用購入あつせん業者は登録少額包括信用購入あつせん業者と読む。登録を受けているかは第三十五条の二の三の
 定義による。）。 -/
 @[provision "35_3/1", applies "35/1"]
+def «第三十五条の準用_登録» (x : «廃止の事実») : «包括信用購入あつせんの登録に関する事実» :=
+  { «者» := x.«登録».«者»
+    «包括信用購入あつせん業者登録簿に登録を受けている» :=
+      decide («登録少額包括信用購入あつせん業者» x.«登録») }
+
+/-- 第一項（第三十五条の準用）: 準用される第三十五条の廃止・届出の事実。 -/
+@[provision "35_3/1", applies "35/1"]
 def «第三十五条の準用_事実» (x : «廃止の事実») : «第三十五条の事実» :=
-  { «登録» :=
-      { «者» := x.«登録».«者»
-        «包括信用購入あつせん業者登録簿に登録を受けている» :=
-          decide («登録少額包括信用購入あつせん業者» x.«登録») }
-    «包括信用購入あつせんの営業を廃止した» := x.«包括信用購入あつせんの営業を廃止した»
+  { «包括信用購入あつせんの営業を廃止した» := x.«包括信用購入あつせんの営業を廃止した»
     «廃止の届出» := x.«廃止の届出» }
 
 /-- 第一項（第三十五条の準用）: 登録少額包括信用購入あつせん業者は、包括信用購入あつせんの営業を廃止したときは、
 遅滞なく、その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "35_3/1", applies "35/1", term "廃止の届出（登録少額包括信用購入あつせん業者）"
-    en "notification of discontinuance (registered small-amount comprehensive credit purchase intermediary)"]
+@[provision "35_3/1", applies "35/1", term "廃止の届出" context "登録少額包括信用購入あつせん業者" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance"]
 def «第三十五条の準用_義務» (x : «廃止の事実») : Option Deadline :=
-  «第三十五条».«義務» («第三十五条の準用_事実» x)
+  «第三十五条».«義務» («第三十五条の準用_登録» x) («第三十五条の準用_事実» x)
 
 /-- 第一項（第三十五条の準用）の義務を満たす: 義務が生じているときは、遅滞なく届け出た。 -/
 @[provision "35_3/1", applies "35/1"]
 def «第三十五条の準用_義務を満たす» (x : «廃止の事実») : Prop :=
-  «第三十五条».«義務を満たす» («第三十五条の準用_事実» x)
+  «第三十五条».«義務を満たす» («第三十五条の準用_登録» x) («第三十五条の準用_事実» x)
 
 instance (x : «廃止の事実») : Decidable («第三十五条の準用_義務を満たす» x) := by
   unfold «第三十五条の準用_義務を満たす»; infer_instance
@@ -172,8 +176,7 @@ instance (x : «改善命令の事実») : Decidable («第三十四条の準用
 命令をすることができる（命令をするかは裁量）。 -/
 @[provision "35_3/1", applies "34/1"
     reading "第三十三条の二第一項第十一号（認定包括信用購入あつせん業者にあつては、第三十条の二第一項本文に規定する調査に係る部分を除く。）" "第三十五条の二の十一第一項第十号又は第十一号",
-  term "改善命令（登録少額包括信用購入あつせん業者）"
-    en "business improvement order (registered small-amount comprehensive credit purchase intermediary)"]
+  term "改善命令" context "第三十四条の準用" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "business improvement order"]
 def «第三十四条の準用_改善命令をすることができる» (x : «改善命令の事実») : Prop :=
   «登録少額包括信用購入あつせん業者» x.«登録» ∧
   ∃ o ∈ x.«命令».toList,
@@ -278,8 +281,7 @@ def «第三十四条の四の準用_公示すべき処分の一覧» (x : «処
 @[provision "35_3/1", applies "34_4/1"
     reading "第三十四条の二第一項" "第三十五条の二の十四第一項"
     reading "前条第一項第二号" "第三十五条の二の十五第一項第三号",
-  term "処分の公示（登録少額包括信用購入あつせん業者）"
-    en "public notice of dispositions (registered small-amount comprehensive credit purchase intermediary)"]
+  term "処分の公示" context "登録少額包括信用購入あつせん業者" paraphrase "その旨を公示しなければならない" en "public notice of dispositions"]
 def «第三十四条の四の準用_公示の義務» (x : «処分の公示の事実») (p : «公示すべき処分») : Option Deadline :=
   if p ∈ «第三十四条の四の準用_公示すべき処分の一覧» x then some .continuing else none
 
@@ -314,6 +316,8 @@ structure «第三十五条の二の準用_事実» where
   /-- その販売業者等が締結した包括信用購入あつせんに係る契約（第三十条の二の三）。 -/
   «解除をしようとする契約» : «販売業者等が締結した包括信用購入あつせんに係る契約»
   deriving Repr, DecidableEq
+attribute [provision "35_2/1", term "カード等を交付し又は付与してはならない旨の命令を含む" en "the order of partial suspension includes an order not to issue or grant cards"] «割賦販売法».«第三十五条の三».«第三十五条の二の準用_事実».«一部の停止の命令がカード等を交付し又は付与してはならない旨の命令を含む»
+attribute [provision "35_2/1", term "包括信用購入あつせんに係る契約" en "contract relating to comprehensive credit purchase intermediation"] «割賦販売法».«第三十五条の三».«第三十五条の二の準用_事実».«解除をしようとする契約»
 
 /-- 第一項（第三十五条の二の準用）括弧書: 第三十五条の二の十四第二項の停止の範囲を、カード等を交付し又は付与しては
 ならない旨の命令を含むか（一部の停止の場合に限り問う。）とともに、第三十五条の二が判断する範囲に組み立てる。 -/
@@ -396,8 +400,7 @@ instance (x : «第三十五条の二の準用_事実») :
 @[provision "35_3/1", applies "35_2/1"
     reading "第三十四条の二第一項" "第三十五条の二の十四第一項"
     reading "第三十四条の三第一項第二号" "第三十五条の二の十五第一項第三号",
-  term "販売業者等の契約の解除（登録少額包括信用購入あつせん業者）"
-    en "cancellation by sellers of contracts with a registered small-amount comprehensive credit purchase intermediary"]
+  term "販売業者等の契約の解除" context "登録少額包括信用購入あつせん業者" paraphrase "将来に向かつてその契約を解除することができる" en "cancellation by sellers of contracts with a registered small-amount comprehensive credit purchase intermediary"]
 def «第三十五条の二の準用_将来に向かつて解除することができる» (x : «第三十五条の二の準用_事実») : Prop :=
   «第三十五条の二の準用_取消し等があつた» x ∧ «第三十五条の二の準用_当該業者と契約を締結した販売業者等» x
 
@@ -452,8 +455,7 @@ instance (x : «第三十五条の二の十五».«事実») (a : «第三十五
 @[provision "35_3/1", applies "35_2_2/1"
     reading "第三十四条の二第一項" "第三十五条の二の十四第一項"
     reading "第三十四条の三第一項第二号" "第三十五条の二の十五第一項第一号",
-  term "取引の結了のための登録少額包括信用購入あつせん業者のみなし"
-    en "deemed registered small-amount comprehensive credit purchase intermediary for completing transactions"]
+  term "登録少額包括信用購入あつせん業者のみなし" context "取引の結了" paraphrase "取引を結了する目的の範囲内においては、なお登録包括信用購入あつせん業者とみなす" en "deemed registered small-amount comprehensive credit purchase intermediary for completing transactions"]
 def «第三十五条の二の二の準用_登録少額包括信用購入あつせん業者とみなす»
     (x : «第三十五条の二の十五».«事実») (a : «第三十五条の二の二».«行為») : Prop :=
   «第三十五条の二の二の準用_登録を取り消され又は登録が消除された» x ∧

@@ -46,6 +46,11 @@ structure «第五十二条の六十の五の登録の事実» where
   /-- 第二項: 通知が遅滞なく行われたか（判断を要する。）。 -/
   «第五十二条の六十の五_登録の旨を遅滞なく通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_5/1", term "電子決済等取扱業者登録簿に登録した" paraphrase "電子決済等取扱業者登録簿に登録しなければならない" en "has made the entry in the register of electronic payment handling service providers"] «銀行法».«第五十二条の六十の五の登録の事実».«第五十二条の六十の五_登録簿に登録した»
+attribute [provision "52_60_5/1/1", term "前条第一項各号に掲げる事項を登録した" paraphrase "前条第一項各号に掲げる事項" en "has registered the matters listed in the items of Article 52-60-4(1)"] «銀行法».«第五十二条の六十の五の登録の事実».«第五十二条の六十の五_前条第一項各号に掲げる事項を登録した»
+attribute [provision "52_60_5/1/2", term "登録年月日及び登録番号を登録した" paraphrase "登録年月日及び登録番号" en "has registered the date of registration and the registration number"] «銀行法».«第五十二条の六十の五の登録の事実».«第五十二条の六十の五_登録年月日及び登録番号を登録した»
+attribute [provision "52_60_5/2", term "その旨を登録申請者に通知した日" paraphrase "その旨を登録申請者に通知しなければならない" en "date of notifying the applicant of the registration"] «銀行法».«第五十二条の六十の五の登録の事実».«第五十二条の六十の五_登録の旨を通知した日»
+attribute [provision "52_60_5/2", term "遅滞なく、その旨を登録申請者に通知した" paraphrase "遅滞なく、その旨を登録申請者に通知しなければならない" en "has notified the applicant of the registration without delay"] «銀行法».«第五十二条の六十の五の登録の事実».«第五十二条の六十の五_登録の旨を遅滞なく通知した»
 
 /-- 第三項: 電子決済等取扱業者登録簿の縦覧に関する事実。 -/
 @[provision "52_60_5/3"]
@@ -53,6 +58,7 @@ structure «第五十二条の六十の五の登録簿の縦覧» where
   /-- 内閣総理大臣が電子決済等取扱業者登録簿を公衆の縦覧に供しているか。 -/
   «第五十二条の六十の五_電子決済等取扱業者登録簿を公衆の縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_5/3", term "電子決済等取扱業者登録簿を公衆の縦覧に供している" paraphrase "電子決済等取扱業者登録簿を公衆の縦覧に供しなければならない" en "makes the register of electronic payment handling service providers available for public inspection"] «銀行法».«第五十二条の六十の五の登録簿の縦覧».«第五十二条の六十の五_電子決済等取扱業者登録簿を公衆の縦覧に供している»
 
 /-! ## 第一項 登録 -/
 
@@ -97,8 +103,7 @@ instance (x : «第五十二条の六十の五の登録の事実») :
 
 /-- 第一項: 内閣総理大臣は、第五十二条の六十の三の登録の申請があつたときは、次条第一項の規定により登録を拒否する
 場合を除くほか、次に掲げる事項を電子決済等取扱業者登録簿に登録しなければならない（期限の定めのない義務）。 -/
-@[provision "52_60_5/1", term "電子決済等取扱業者登録簿への登録"
-    en "registration in the register of electronic payment handling service providers"]
+@[provision "52_60_5/1", term "電子決済等取扱業者登録簿への登録" paraphrase "電子決済等取扱業者登録簿に登録しなければならない" en "registration in the register of electronic payment handling service providers"]
 def «第五十二条の六十の五第一項の登録義務» (x : «第五十二条の六十の五の登録の事実») : Option Deadline :=
   if «第五十二条の六十の五_登録の申請があつた» x ∧
       ¬ «第五十二条の六十の五_次条第一項の規定により登録を拒否する場合» x then
@@ -121,8 +126,7 @@ instance (x : «第五十二条の六十の五の登録の事実») :
 
 /-- 第二項: 内閣総理大臣は、前項の規定による登録をしたときは、遅滞なく、その旨を登録申請者に通知しなければ
 ならない。 -/
-@[provision "52_60_5/2", term "電子決済等取扱業の登録の通知"
-    en "notice of registration of electronic payment handling services"]
+@[provision "52_60_5/2", term "電子決済等取扱業の登録の通知" paraphrase "遅滞なく、その旨を登録申請者に通知しなければならない" en "notice of registration of electronic payment handling services"]
 def «第五十二条の六十の五第二項の通知義務» (x : «第五十二条の六十の五の登録の事実») : Option Deadline :=
   if «第五十二条の六十の五_登録の申請があつた» x ∧
       ¬ «第五十二条の六十の五_次条第一項の規定により登録を拒否する場合» x ∧
@@ -145,8 +149,7 @@ instance (x : «第五十二条の六十の五の登録の事実») :
 
 /-- 第三項: 内閣総理大臣は、電子決済等取扱業者登録簿を公衆の縦覧に供しなければならない（期限の定めのない継続的な
 義務）。 -/
-@[provision "52_60_5/3", term "電子決済等取扱業者登録簿の縦覧"
-    en "public inspection of the register of electronic payment handling service providers"]
+@[provision "52_60_5/3", term "電子決済等取扱業者登録簿の縦覧" paraphrase "電子決済等取扱業者登録簿を公衆の縦覧に供しなければならない" en "public inspection of the register of electronic payment handling service providers"]
 def «第五十二条の六十の五第三項の縦覧義務» (_v : «第五十二条の六十の五の登録簿の縦覧») : Option Deadline :=
   some .continuing
 

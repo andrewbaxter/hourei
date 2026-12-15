@@ -52,6 +52,8 @@ structure «改善命令の事実» where
   /-- 命令がその必要の限度においてのものであるか（判断を要する事項）。 -/
   «必要の限度においてのものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_52/1", term "命令の日" paraphrase "命ずることができる" en "date of the order"] «割賦販売法».«第三十五条の三の五十二».«改善命令の事実».«命令の日»
+attribute [provision "35_3_52/1", term "改善を命ずる対象" paraphrase "財産の状況又はその業務の運営" en "subject of the improvement order"] «割賦販売法».«第三十五条の三の五十二».«改善命令の事実».«対象»
 
 /-! ## 第一項 -/
 
@@ -66,15 +68,14 @@ instance (x : «改善命令の事実») : Decidable («必要があると認め
   unfold «必要があると認める»; infer_instance
 
 /-- 第一項: 財産の状況又はその業務の運営を改善するため必要な措置（判断を要する事項）。 -/
-@[provision "35_3_52/1", term "財産の状況又は業務の運営を改善するため必要な措置（指定信用情報機関）"
-    en "measures necessary to improve the financial condition or business operation" status "open"]
+@[provision "35_3_52/1", term "財産の状況又はその業務の運営を改善するため必要な措置" context "指定信用情報機関" en "measures necessary to improve the financial condition or business operation" status "open"]
 def «改善するため必要な措置» (x : «改善命令の事実») : Prop := x.«改善するため必要な措置である» = true
 
 instance (x : «改善命令の事実») : Decidable («改善するため必要な措置» x) := by
   unfold «改善するため必要な措置»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "35_3_52/1", term "その必要の限度において（指定信用情報機関の改善命令）"
+@[provision "35_3_52/1", term "その必要の限度において" context "指定信用情報機関の改善命令"
     en "to the extent necessary" status "open"]
 def «必要の限度において» (x : «改善命令の事実») : Prop := x.«必要の限度においてのものである» = true
 
@@ -84,8 +85,7 @@ instance (x : «改善命令の事実») : Decidable («必要の限度におい
 /-- 第一項: 経済産業大臣は、指定信用情報機関の特定信用情報提供等業務の運営に関し、特定信用情報提供等業務の適正かつ
 確実な遂行を確保するため必要があると認めるときは、その必要の限度において、当該指定信用情報機関に対し、財産の状況
 又はその業務の運営を改善するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "35_3_52/1", term "指定信用情報機関に対する改善命令"
-    en "improvement order to a designated credit information agency"]
+@[provision "35_3_52/1", term "必要な措置をとるべきことを命ずることができる" context "指定信用情報機関" en "improvement order to a designated credit information agency"]
 def «改善命令をすることができる» (x : «改善命令の事実») : Prop :=
   «指定信用情報機関» x.«命令の日» x.«機関» ∧
   «必要があると認める» x ∧

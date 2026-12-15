@@ -37,6 +37,7 @@ structure «第三十四条の二の二十五_手数料等の種類» where
   含む。）に係る情報を提供したか。 -/
   «第三十四条の二の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_25/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法に係る情報を提供した" paraphrase "手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has provided information on the amount, its upper limit, or the calculation method for this type of fee"] «銀行法施行規則».«第三十四条の二の二十五_手数料等の種類».«第三十四条の二の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した»
 
 /-- 第一項: 外国銀行代理銀行が一の特定預金等契約の締結の代理又は媒介に先立つて顧客に提供した、顧客が支払うべき
 対価に関する情報。 -/
@@ -54,6 +55,10 @@ structure «第三十四条の二の二十五の対価の情報» where
   /-- ただし書: 情報の提供をすることができない理由を提供したか。 -/
   «第三十四条の二の二十五_情報の提供をすることができない理由を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_25/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法に係る情報を提供した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法" en "has provided information on the total amount, its upper limit, or the calculation method"] «銀行法施行規則».«第三十四条の二の二十五の対価の情報».«第三十四条の二の二十五_合計額若しくはその上限額又は計算方法を提供した»
+attribute [provision "34_2_25/1", term "これらの事項に係る情報の提供をすることができない" en "is unable to provide information on these matters"] «銀行法施行規則».«第三十四条の二の二十五の対価の情報».«第三十四条の二の二十五_これらの事項に係る情報の提供をすることができない»
+attribute [provision "34_2_25/1", term "情報の提供をすることができない旨を提供した" paraphrase "その旨" en "has provided notice that the information cannot be provided"] «銀行法施行規則».«第三十四条の二の二十五の対価の情報».«第三十四条の二の二十五_情報の提供をすることができない旨を提供した»
+attribute [provision "34_2_25/1", term "情報の提供をすることができない理由を提供した" paraphrase "その理由" en "has provided the reason the information cannot be provided"] «銀行法施行規則».«第三十四条の二の二十五の対価の情報».«第三十四条の二の二十五_情報の提供をすることができない理由を提供した»
 
 /-- 本条の情報を、法第十三条の四について同じ事項を定める第十四条の十一の二十五の情報として読む（文言は準用する法の
 条名を除いて同じ。）。 -/
@@ -114,8 +119,7 @@ instance (x : «第三十四条の二の二十五の対価の情報») :
 ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条に
 おいて同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の
 提供をすることができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
-@[provision "34_2_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの（外国銀行代理銀行・特定預金等契約）"
-    en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (foreign bank agency bank, specified deposit contract)", defines «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»]
+@[provision "34_2_25/1", term "内閣府令で定めるもの" context "第三十四条の二の二十五" en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (foreign bank agency bank, specified deposit contract)", defines «銀行法».«第五十二条の二の五_第三十七条の三の代理又は媒介».«第五十二条の二の五_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»]
 def «第三十四条の二の二十五の対価に関する事項を提供した» (x : «第三十四条の二の二十五の対価の情報») : Prop :=
   if «第三十四条の二の二十五_情報の提供をすることができない場合» x then
     «第三十四条の二の二十五_その旨及びその理由を提供した» x

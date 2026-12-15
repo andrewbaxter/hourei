@@ -65,6 +65,9 @@ structure «第十四条の十一の二十一_閲覧させる方法の事実» w
   /-- 閲覧させる情報の内容が、その放送により提供される事項と同一のものであるか。 -/
   «第十四条の十一の二十一_放送により提供される事項と同一である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_21/1/2", term "電子計算機を使用する者" paraphrase "銀行又は当該銀行が行う広告等に係る業務の委託を受けた者の使用に係る電子計算機" en "person using the computer"] «銀行法施行規則».«第十四条の十一の二十一_閲覧させる方法の事実».«第十四条の十一の二十一_電子計算機を使用する者»
+attribute [provision "14_11_21/1/2", term "同一の事項を提供する放送の方法" paraphrase "基幹放送事業者の放送設備により放送をさせる方法又は前号に掲げる方法" en "broadcasting method providing the same matters"] «銀行法施行規則».«第十四条の十一の二十一_閲覧させる方法の事実».«第十四条の十一の二十一_同一の事項を提供する放送の方法»
+attribute [provision "14_11_21/1/2", term "放送により提供される事項と同一のものである" paraphrase "提供される事項と同一のもの" en "is identical to the matters provided by the broadcast"] «銀行法施行規則».«第十四条の十一の二十一_閲覧させる方法の事実».«第十四条の十一の二十一_放送により提供される事項と同一である»
 
 /-- 第三号: 公衆に表示させるために掲出させ、又は表示させるものの別。 -/
 @[provision "14_11_21/1/3"]
@@ -97,6 +100,8 @@ structure «第十四条の十一の二十一_公衆に表示させる方法の�
   /-- 掲出させ、又は表示させるもの。 -/
   «第十四条の十一の二十一_掲出物» : «第十四条の十一の二十一_掲出物»
   deriving Repr, DecidableEq
+attribute [provision "14_11_21/1/3", term "常時又は一定の期間継続して屋内又は屋外で公衆に表示させる" en "displays to the public, indoors or outdoors, constantly or continuously for a certain period"] «銀行法施行規則».«第十四条の十一の二十一_公衆に表示させる方法の事実».«第十四条の十一の二十一_常時又は一定の期間継続して屋内又は屋外で公衆に表示させる»
+attribute [provision "14_11_21/1/3", term "掲出させ、又は表示させるもの" en "thing on which it is posted or displayed"] «銀行法施行規則».«第十四条の十一の二十一_公衆に表示させる方法の事実».«第十四条の十一の二十一_掲出物»
 
 /-- 第二号・第三号: 放送設備により放送をさせる方法以外の方法の別（方法ごとの事実を伴う）。 -/
 @[provision "14_11_21/1"]
@@ -122,6 +127,7 @@ structure «第十四条の十一の二十一の広告等» where
   情報を十分に確認すべき旨）を表示したか。 -/
   «第十四条の十一の二十一_情報を十分に確認すべき旨を広告等に表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_21/1", term "放送以外の方法" paraphrase "令第四条の五第二項に規定する内閣府令で定める方法" en "method other than broadcasting"] «銀行法施行規則».«第十四条の十一の二十一の広告等».«第十四条の十一の二十一_放送以外の方法»
 
 /-! ## 第一項 -/
 
@@ -236,8 +242,7 @@ instance (x : «第十四条の十一の二十一の広告等») : Decidable («
   unfold «第十四条の十一の二十一第三号の方法»; infer_instance
 
 /-- 第一項: 令第四条の五第二項に規定する内閣府令で定める方法は、次に掲げるもの（第一号〜第三号）とする。 -/
-@[provision "14_11_21/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法"
-    en "methods equivalent to broadcasting through a basic broadcaster's facilities", defines «銀行法施行令».«第四条の五_放送に準ずるものとして内閣府令で定める方法»]
+@[provision "14_11_21/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法" paraphrase "令第四条の五第二項に規定する内閣府令で定める方法" en "methods equivalent to broadcasting through a basic broadcaster's facilities", defines «銀行法施行令».«第四条の五_放送に準ずるものとして内閣府令で定める方法»]
 def «第十四条の十一の二十一第一項の方法» (x : «第十四条の十一の二十一の広告等») : Prop :=
   «第十四条の十一の二十一第一号の方法» x ∨ «第十四条の十一の二十一第二号の方法» x ∨
     «第十四条の十一の二十一第三号の方法» x

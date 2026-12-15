@@ -86,7 +86,7 @@ structure «監督の事実» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 必要かつ適切な監督（判断を要する事項）。 -/
-@[provision "35_3_46/1", term "必要かつ適切な監督（特定信用情報の目的外使用の防止）"
+@[provision "35_3_46/1", term "必要かつ適切な監督" context "特定信用情報の目的外使用の防止"
     en "necessary and appropriate supervision (against use for other purposes)" status "open"]
 def «必要かつ適切な監督» (x : «監督の事実») : Prop :=
   x.«目的外使用をしないよう必要かつ適切な監督を行つている» = true
@@ -98,8 +98,7 @@ instance (x : «監督の事実») : Decidable («必要かつ適切な監督» 
 から提供を受けた特定信用情報を支払能力調査以外の目的で使用しないよう加入包括信用購入あつせん業者及び加入個別信用
 購入あつせん業者に対する必要かつ適切な監督を行わなければならない。基準日に機関が指定信用情報機関であり、相手方が
 その加入業者であるとき、期限の定めのない継続的な義務が生ずる。 -/
-@[provision "35_3_46/1", term "加入業者に対する監督義務"
-    en "duty to supervise member intermediaries"]
+@[provision "35_3_46/1", term "必要かつ適切な監督を行わなければならない" en "duty to supervise member intermediaries"]
 def «第一項の監督義務» («基準日» : Date) (x : «監督の事実») : Option Deadline :=
   if «指定信用情報機関» «基準日» x.«加入業者との契約».«機関» ∧
     («加入包括信用購入あつせん業者» «基準日» x.«加入業者との契約» ∨

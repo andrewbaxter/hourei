@@ -59,7 +59,7 @@ structure «第五十二条の十九の他の会社の常務への従事» where
   deriving Repr, DecidableEq
 
 /-- 銀行持株会社の取締役、執行役又は監査役（就こうとする者を含む。）一人に関する事実。 -/
-@[provision "52_19/3"]
+@[provision "52_19/3", party, aspect «銀行持株会社の取締役等の自然人としての事実»]
 structure «銀行持株会社の取締役等» where
   /-- 第三項第二号: 個人としての事実（破産手続開始の決定を受けて復権を得ない者又は外国の法令上
   これと同様に取り扱われている者であるか。第五十二条の六十一の五と共通）。 -/
@@ -73,9 +73,10 @@ structure «銀行持株会社の取締役等» where
   «心身の故障のため銀行持株会社の取締役等の職務を適正に執行することができない者として内閣府令で定める者に該当する» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "52_19/3", term "銀行持株会社における役職" paraphrase "銀行持株会社の取締役、執行役又は監査役" en "position at the bank holding company"] «銀行法».«銀行持株会社の取締役等».«銀行持株会社における役職»
 
 /-- 第五項: 銀行持株会社が社員となつている会社一つと、その地位。 -/
-@[provision "52_19/5"]
+@[provision "52_19/5", party, aspect «銀行持株会社が社員となつている会社»]
 structure «銀行持株会社が社員となつている会社» where
   /-- 社員となつている会社（持分会社であるかは `«持分会社»` で判断する。）。 -/
   «銀行持株会社が社員となつている会社» : «主体»
@@ -84,6 +85,8 @@ structure «銀行持株会社が社員となつている会社» where
   /-- 当該会社の業務を執行する社員であるか。 -/
   «業務を執行する社員である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_19/5", term "無限責任社員である" paraphrase "無限責任社員" en "is a partner with unlimited liability"] «銀行法».«銀行持株会社が社員となつている会社».«無限責任社員である»
+attribute [provision "52_19/5", term "業務を執行する社員である" paraphrase "業務を執行する社員" en "is a partner who executes the business"] «銀行法».«銀行持株会社が社員となつている会社».«業務を執行する社員である»
 
 /-- 第五十二条の十九の判断に必要な、ある会社（銀行持株会社であるかを判断する対象）に関する事実。 -/
 @[provision "52_19"]
@@ -173,8 +176,7 @@ instance (x : «第五十二条の十九の事実») (c : «第五十二条の�
   unfold «第五十二条の十九の他の会社»; infer_instance
 
 /-- 第一項: 内閣総理大臣の認可を受けた場合。 -/
-@[provision "52_19/1", term "第五十二条の十九第一項の認可"
-    en "authorization under Article 52-19(1)"]
+@[provision "52_19/1", term "内閣総理大臣の認可を受けた" en "has received the authorization of the Prime Minister"]
 def «第五十二条の十九第一項の認可を受けている» (c : «第五十二条の十九の他の会社の常務への従事») :
     Prop :=
   c.«第五十二条の十九第一項の認可を受けた» = true
@@ -186,8 +188,7 @@ instance (c : «第五十二条の十九の他の会社の常務への従事») 
 /-- 第一項: 銀行持株会社の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）は、
 内閣総理大臣の認可を受けた場合を除くほか、他の会社の常務に従事してはならない。これに違反して
 いる状態を判定する。 -/
-@[provision "52_19/1", term "銀行持株会社の取締役の兼職の制限"
-    en "restriction on concurrent positions of directors of a bank holding company"]
+@[provision "52_19/1", term "他の会社の常務に従事してはならない" en "must not engage in the ordinary business of another company"]
 def «第五十二条の十九第一項に違反して他の会社の常務に従事している» (w : «関係者»)
     (x : «第五十二条の十九の事実») (r : «銀行持株会社の取締役等») : Prop :=
   «銀行持株会社の常務に従事する取締役等» w x r ∧
@@ -211,6 +212,7 @@ structure «第五十二条の十九第一項の認可の申請» where
   適切な運営を妨げるおそれがあると認めるか（判断を要する事項）。 -/
   «子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがあると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_19/2", term "子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがあると認める" en "finds that the matters are likely to hinder the sound and appropriate operation of the business of its subsidiary bank"] «銀行法».«第五十二条の十九第一項の認可の申請».«子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがあると認める»
 
 /-- 第二項: 当該申請に係る事項が当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営を
 妨げるおそれがあると認める場合。子会社である銀行があることを前提とし、おそれの有無は内閣総理大臣の
@@ -231,8 +233,7 @@ instance (w : «関係者») (x : «第五十二条の十九の事実») (a : «
 /-- 第二項: 内閣総理大臣は、前項の認可の申請があつたときは、当該申請に係る事項が当該銀行持株会社の
 子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがあると認める場合を除き、これを認可
 しなければならない。期限の定めはない。 -/
-@[provision "52_19/2", term "第五十二条の十九第二項の内閣総理大臣の認可義務"
-    en "duty of the Prime Minister to authorize under Article 52-19(2)"]
+@[provision "52_19/2", term "これを認可しなければならない" en "must grant the authorization"]
 def «第五十二条の十九第二項の認可義務» (w : «関係者») (x : «第五十二条の十九の事実»)
     (a : «第五十二条の十九第一項の認可の申請») : Option Deadline :=
   if unless' («銀行持株会社の常務に従事する取締役等» w x a.«第五十二条の十九の認可の申請者»)
@@ -255,7 +256,7 @@ instance (w : «関係者») (x : «第五十二条の十九の事実») (a : «
 /-- 第三項第一号: 心身の故障のため職務を適正に執行することができない者として内閣府令で定める者。
 内閣府令への委任事項であり入力とする。 -/
 @[provision "52_19/3/1",
-  term "心身の故障のため職務を適正に執行することができない者として内閣府令で定める者（銀行持株会社の取締役等）"
+  term "心身の故障のため職務を適正に執行することができない者として内閣府令で定める者" context "銀行持株会社の取締役等"
     en "person specified by Cabinet Office Ordinance as unable to properly perform duties due to a mental or physical disorder (bank holding company officers)"
     status "delegated"]
 def «第五十二条の十九第三項第一号_心身の故障のため職務を適正に執行できない者»
@@ -279,8 +280,7 @@ instance (r : «銀行持株会社の取締役等») :
 
 /-- 第三項: 次に掲げる者は、銀行持株会社の取締役、執行役又は監査役となることができない。
 銀行持株会社の取締役等がこれに該当するかを判定する。 -/
-@[provision "52_19/3", term "銀行持株会社の取締役等の欠格事由"
-    en "disqualification of officers of a bank holding company"]
+@[provision "52_19/3", term "銀行持株会社の取締役、執行役又は監査役となることができない" en "may not become a director, executive officer or company auditor of a bank holding company"]
 def «第五十二条の十九第三項により銀行持株会社の取締役等となることができない» (w : «関係者»)
     (x : «第五十二条の十九の事実») (r : «銀行持株会社の取締役等») : Prop :=
   «銀行持株会社» w («第五十二条の十九の対象の会社» x) ∧
@@ -367,8 +367,7 @@ instance (s : «銀行持株会社が社員となつている会社») :
 /-- 第五項: 銀行持株会社は、持分会社の無限責任社員又は業務を執行する社員となることができない。
 銀行持株会社がこれに反していずれかの持分会社の無限責任社員又は業務を執行する社員となつているかを
 判定する。 -/
-@[provision "52_19/5", term "銀行持株会社の持分会社の社員となることの制限"
-    en "prohibition on a bank holding company becoming a partner of a membership company"]
+@[provision "52_19/5", term "持分会社の無限責任社員又は業務を執行する社員となることができない" en "may not become a partner with unlimited liability or an executive partner of a membership company"]
 def «第五十二条の十九第五項に反して持分会社の社員となつている» (w : «関係者»)
     (x : «第五十二条の十九の事実») : Prop :=
   «銀行持株会社» w («第五十二条の十九の対象の会社» x) ∧

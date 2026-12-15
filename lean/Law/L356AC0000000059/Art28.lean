@@ -30,6 +30,7 @@ structure «第二十八条_第二十七条の処分の事実» where
   /-- 第二十七条の規定によりした処分。 -/
   «第二十八条_第二十七条によりした処分» : «第二十七条の処分»
   deriving Repr, DecidableEq
+attribute [provision "28/1", term "第二十七条の規定によりした処分" paraphrase "前二条の規定により" en "disposition made under Article 27"] «銀行法».«第二十八条_第二十七条の処分の事実».«第二十八条_第二十七条によりした処分»
 
 /-- 第二十八条の判断に必要な、業務の停止を命じられた一の者に関する事実。 -/
 @[provision "28/1"]
@@ -46,8 +47,7 @@ structure «業務停止後の免許取消しの事実» where
 
 /-- 第二十八条: 内閣総理大臣が第二十六条（第一項）の規定により、その者に対し業務の全部又は一部の
 停止を命じた（同条の命令が業務の停止の命令であり、その相手方がその者である。）。 -/
-@[provision "28/1", term "第二十六条の規定による業務の全部又は一部の停止の命令"
-    en "order to suspend all or part of business under Article 26"]
+@[provision "28/1", term "第二十六条の規定による業務の全部又は一部の停止の命令" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた" en "order to suspend all or part of business under Article 26"]
 def «第二十六条の規定による業務停止命令» (x : «業務停止後の免許取消しの事実») : Prop :=
   match x.«第二十八条_第二十六条の命令» with
   | some o => «第二十六条第一項の業務の停止の命令である» o ∧
@@ -70,8 +70,7 @@ instance (d : «第二十七条の処分») : Decidable («第二十八条_第�
 
 /-- 第二十八条: 内閣総理大臣が第二十七条の規定により、その者に対し業務の全部又は一部の停止を命じた
 （同条の処分が業務の停止の命令であり、その対象の銀行がその者である。）。 -/
-@[provision "28/1", term "第二十七条の規定による業務の全部又は一部の停止の命令"
-    en "order to suspend all or part of business under Article 27"]
+@[provision "28/1", term "第二十七条の規定による業務の全部又は一部の停止の命令" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた" en "order to suspend all or part of business under Article 27"]
 def «第二十七条の規定による業務停止命令» (x : «業務停止後の免許取消しの事実») : Prop :=
   match x.«第二十八条_第二十七条の処分» with
   | some r => «第二十八条_第二十七条の業務の停止の命令である» r.«第二十八条_第二十七条によりした処分» ∧
@@ -83,8 +82,7 @@ instance (x : «業務停止後の免許取消しの事実») :
   unfold «第二十七条の規定による業務停止命令»; split <;> infer_instance
 
 /-- 第二十八条: 前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合である。 -/
-@[provision "28/1", term "前二条の規定により業務の全部又は一部の停止を命じた場合"
-    en "where suspension of all or part of business has been ordered under the preceding two Articles"]
+@[provision "28/1", term "前二条の規定により業務の全部又は一部の停止を命じた場合" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合" en "where suspension of all or part of business has been ordered under the preceding two Articles"]
 def «前二条の規定により業務の停止を命じた場合» (x : «業務停止後の免許取消しの事実») : Prop :=
   «銀行» x.«停止を命じられた者» ∧
   («第二十六条の規定による業務停止命令» x ∨ «第二十七条の規定による業務停止命令» x)
@@ -105,8 +103,7 @@ instance (x : «業務停止後の免許取消しの事実») : Decidable («整
 /-- 第二十八条: 内閣総理大臣は、前二条の規定により、銀行に対し、その業務の全部又は一部の停止を
 命じた場合において、その整理の状況に照らして必要があると認めるときは、第四条第一項の免許を
 取り消すことができる。 -/
-@[provision "28/1", term "業務停止後の免許の取消し"
-    en "revocation of licence after suspension of business"]
+@[provision "28/1", term "業務停止後の免許の取消し" paraphrase "第四条第一項の免許を取り消すことができる" en "revocation of licence after suspension of business"]
 def «第四条第一項の免許を取り消すことができる» (x : «業務停止後の免許取消しの事実») : Prop :=
   «前二条の規定により業務の停止を命じた場合» x ∧ «整理の状況に照らして必要» x
 

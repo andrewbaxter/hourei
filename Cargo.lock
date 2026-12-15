@@ -825,6 +825,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "horei-api",
+ "horei-eval",
  "horei-site",
  "serde",
  "serde_json",

@@ -45,12 +45,14 @@ structure «第三十四条の六十四の五の事実» where
   /-- 法第五十二条の六十一の四第三項の事実（登録簿を公衆の縦覧に供しているか）。 -/
   «第三十四条の六十四の五_登録簿の縦覧の事実» : «第五十二条の六十一の四の登録簿の縦覧»
   deriving Repr, DecidableEq
+attribute [provision "34_64_5/1", term "登録をした者" paraphrase "金融庁長官等は、その登録をした" en "authority that made the registration"] «銀行法施行規則».«第三十四条の六十四の五の事実».«第三十四条の六十四の五_登録をした者»
+attribute [provision "34_64_5/1", term "登録簿を備え置いている財務局" paraphrase "所在地を管轄する財務局" en "Local Finance Bureau at which the register is kept"] «銀行法施行規則».«第三十四条の六十四の五の事実».«第三十四条の六十四の五_登録簿を備え置いている財務局等»
 
 /-! ## 備え置く財務局 -/
 
 /-- 第三十四条の六十四の五: 「主たる営業所等」とは、主たる営業所又は事務所（外国法人又は外国に住所を有する個人に
 あつては、国内における主たる営業所又は事務所）をいう（第三十七条第九項）。その所在地。 -/
-@[provision "34_64_5/1", term "主たる営業所等（電子決済等代行業者）"
+@[provision "34_64_5/1", term "主たる営業所等" context "電子決済等代行業者"
     en "principal business office, etc. (electronic payment intermediary service provider)"]
 def «第三十四条の六十四の五_主たる営業所等» (x : «第三十四条の六十四の五の事実») :
     «第十七条の五_主たる営業所等の所在地» :=
@@ -83,8 +85,7 @@ instance (x : «第三十四条の六十四の五の事実») :
 
 /-- 第三十四条の六十四の五: 金融庁長官等は、その登録をした電子決済等代行業者に係る電子決済等代行業者登録簿を
 所定の財務局に備え置き、公衆の縦覧に供するものとする（期限の定めのない継続的な義務）。 -/
-@[provision "34_64_5/1", term "電子決済等代行業者登録簿の財務局への備置き及び縦覧"
-    en "keeping the register of electronic payment intermediary service providers at a Local Finance Bureau for public inspection"]
+@[provision "34_64_5/1", term "電子決済等代行業者登録簿の備置き及び縦覧" paraphrase "に備え置き、公衆の縦覧に供するものとする" en "keeping the register of electronic payment intermediary service providers at a Local Finance Bureau for public inspection"]
 def «第三十四条の六十四の五_登録簿の備置き及び縦覧義務» (x : «第三十四条の六十四の五の事実») :
     Option Deadline :=
   if «金融庁長官等» x.«第三十四条の六十四の五_登録をした者» ∧

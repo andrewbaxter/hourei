@@ -58,6 +58,9 @@ structure «取扱業者の顧客への説明の事実» where
   /-- 顧客に対し事項を明らかにした日。明らかにしていなければ none。 -/
   «顧客に事項を明らかにした日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_11/1", term "行為を行う日" paraphrase "第二条第十七項各号に掲げる行為を行うとき" en "date of performing the act"] «銀行法».«取扱業者の顧客への説明の事実».«取扱行為を行う日»
+attribute [provision "52_60_11/1", term "顧客に明らかにした事項" paraphrase "次に掲げる事項" en "matters disclosed to the customer"] «銀行法».«取扱業者の顧客への説明の事実».«顧客に明らかにした事項»
+attribute [provision "52_60_11/1", term "顧客に事項を明らかにした日" paraphrase "明らかにしなければならない" en "date the matters were disclosed to the customer"] «銀行法».«取扱業者の顧客への説明の事実».«顧客に事項を明らかにした日»
 
 /-- 第一項: 第二条第十七項各号に掲げる行為を行う。 -/
 @[provision "52_60_11/1"]
@@ -71,9 +74,7 @@ instance (w : «関係者») (x : «取扱業者の顧客への説明の事実»
   unfold «第二条第十七項各号に掲げる行為を行う»; infer_instance
 
 /-- 第一項: 内閣府令で定める場合（説明を要しない場合。委任事項）。 -/
-@[provision "52_60_11/1", term "顧客に対する説明を要しない場合として内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance where explanation is not required"
-    status "delegated"]
+@[provision "52_60_11/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance where explanation is not required" status "delegated"]
 def «取扱業者の説明を要しない内閣府令で定める場合» (x : «取扱業者の顧客への説明の事実») : Prop :=
   x.«説明を要しない場合として内閣府令で定める場合に該当する»
 
@@ -130,9 +131,7 @@ instance (w : «関係者») (x : «取扱業者の顧客への説明の事実»
   unfold «第五号_委託銀行の商号を明らかにした»; infer_instance
 
 /-- 第六号: その他内閣府令で定める事項を明らかにした（委任事項）。 -/
-@[provision "52_60_11/1/6", term "顧客に明らかにすべき事項として内閣府令で定める事項"
-    en "other matters to be disclosed to customers specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "52_60_11/1/6", term "内閣府令で定める事項" en "other matters to be disclosed to customers specified by Cabinet Office Ordinance" status "delegated"]
 def «第六号_内閣府令で定める事項を明らかにした» (x : «取扱業者の顧客への説明の事実») : Prop :=
   x.«内閣府令で定める事項を顧客に明らかにした»
 
@@ -156,7 +155,7 @@ instance (w : «関係者») (x : «取扱業者の顧客への説明の事実»
 /-- 第一項: 電子決済等取扱業者は、第二条第十七項各号に掲げる行為を行うときは、内閣府令で定める場合を
 除き、あらかじめ、顧客に対し、次に掲げる事項を明らかにしなければならない。義務を負うのは電子決済等
 取扱業者、相手方は顧客。期限は当該行為を行う日まで（あらかじめ）。 -/
-@[provision "52_60_11/1", term "顧客に対する説明" en "explanation to customers"]
+@[provision "52_60_11/1", term "顧客に対する説明" paraphrase "顧客に対し、次に掲げる事項を明らかにしなければならない" en "explanation to customers"]
 def «取扱業者の顧客に対する説明義務» (w : «関係者») (x : «取扱業者の顧客への説明の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«説明をする取扱業者» ∧
@@ -198,6 +197,7 @@ structure «取扱業者の運営確保措置の事実» where
   /-- その他の健全かつ適切な運営を確保するための措置を、内閣府令で定めるところにより講じているか。 -/
   «その他の健全かつ適切な運営を確保するための措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_11/2", term "業務の一部を第三者に委託する" en "entrusts part of its electronic payment handling business to a third party"] «銀行法».«取扱業者の運営確保措置の事実».«取扱業の業務の一部を第三者に委託している»
 
 /-- 第二項: 電子決済等取扱業と銀行が営む業務との誤認を防止するための情報の顧客への提供（内閣府令で
 定めるところによる。委任事項）。 -/
@@ -243,8 +243,7 @@ instance (x : «取扱業者の運営確保措置の事実») :
 
 /-- 第二項: 電子決済等取扱業者は、電子決済等取扱業に関し、内閣府令で定めるところにより、…その他の
 健全かつ適切な運営を確保するための措置を講じなければならない。期限の定めのない継続的な義務。 -/
-@[provision "52_60_11/2", term "運営を確保するための措置を講ずる義務"
-    en "duty to take measures to ensure sound and appropriate operation"]
+@[provision "52_60_11/2", term "運営を確保するための措置を講ずる義務" paraphrase "健全かつ適切な運営を確保するための措置を講じなければならない" en "duty to take measures to ensure sound and appropriate operation"]
 def «取扱業者の運営確保措置義務» (w : «関係者») (x : «取扱業者の運営確保措置の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«措置を講ずる取扱業者» then some .continuing else none

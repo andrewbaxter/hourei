@@ -64,6 +64,7 @@ structure «第三十四条の六十三の二十三の対象者の事実» where
   /-- 第二号: 対象者が外国信託会社であるかの判断の事実。 -/
   «第三十四条の六十三の二十三_対象者の外国信託会社の判定» : «第三十四条の六十三の二十三_外国信託会社の判定»
   deriving Repr, DecidableEq
+attribute [provision "34_63_23/1/1", term "金融機関の別" paraphrase "株式会社商工組合中央金庫" en "type of financial institution"] «銀行法施行規則».«第三十四条の六十三の二十三の対象者の事実».«第三十四条の六十三の二十三_金融機関の別»
 
 /-- 対象者（施行令第十六条の八の二第一項の対象者）。 -/
 @[provision "34_63_23/1"]
@@ -107,8 +108,7 @@ instance (x : «第三十四条の六十三の二十三の対象者の事実») 
 
 /-- 第一項: 令第十六条の八の二第一項各号列記以外の部分に規定する内閣府令で定める者（電子決済等取扱業者と密接な
 関係を有する者から除かれる者）は、次に掲げる者とする。 -/
-@[provision "34_63_23/1", term "電子決済等取扱業者の密接関係者から除かれる内閣府令で定める者"
-    en "persons excluded from closely related persons of an electronic payment handling service provider", defines «銀行法施行令».«第十六条の八の二第一項_内閣府令で定める者»]
+@[provision "34_63_23/1", term "内閣府令で定める者" context "第三十四条の六十三の二十三" en "persons excluded from closely related persons of an electronic payment handling service provider", defines «銀行法施行令».«第十六条の八の二第一項_内閣府令で定める者»]
 def «第三十四条の六十三の二十三_内閣府令で定める者» (x : «第三十四条の六十三の二十三の対象者の事実») : Prop :=
   «第三十四条の六十三の二十三第一号の者» x ∨ «第三十四条の六十三の二十三_信託会社等» x ∨
   «第三十四条の六十三の二十三第三号の者» x

@@ -28,6 +28,8 @@ structure «第五条第三項の資本金の額の減少» where
   /-- 当該資本金の額の減少について内閣総理大臣の認可を受けた日（受けていなければ none）。 -/
   «資本金の額の減少の認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "5/3", term "資本金の額を減少しようとする日" paraphrase "資本金の額を減少しようとするとき" en "date on which the stated capital is to be reduced"] «銀行法».«第五条第三項の資本金の額の減少».«資本金の額を減少しようとする日»
+attribute [provision "5/3", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受け" en "date of the authorization"] «銀行法».«第五条第三項の資本金の額の減少».«資本金の額の減少の認可を受けた日»
 
 /-- 第五条の判断に必要な、銀行とその資本金の額に関する事実。 -/
 @[provision "5/1"]
@@ -41,12 +43,12 @@ structure «第五条の事実» where
   /-- 第三項: 資本金の額を減少しようとする行為。 -/
   «第五条_資本金の額の減少» : List «第五条第三項の資本金の額の減少»
   deriving Repr, DecidableEq
+attribute [provision "5/1", term "資本金の額" en "amount of stated capital"] «銀行法».«第五条の事実».«第五条_銀行の資本金の額»
 
 /-! ## 第一項・第二項 資本金の額 -/
 
 /-- 第一項: 政令で定める額（銀行法施行令第三条への委任）。委任事項であり入力とする。 -/
-@[provision "5/1", term "資本金の額として政令で定める額（銀行）"
-    en "minimum stated capital of a bank specified by Cabinet Order" status "delegated"]
+@[provision "5/1", term "政令で定める額" context "第五条第一項" en "minimum stated capital of a bank specified by Cabinet Order" status "delegated"]
 def «第五条第一項の政令で定める額» (x : «第五条の事実») : Nat := x.«第五条_政令で定める資本金の額»
 
 /-- 第二項: 前項の政令で定める額は、十億円を下回つてはならない。政令で定める額がこの制約に適合する。 -/
@@ -59,7 +61,7 @@ instance (x : «第五条の事実») : Decidable («第五条第二項_政令�
 
 /-- 第一項: 銀行の資本金の額は、政令で定める額以上でなければならない。銀行でなければ問わない。
 資本金の額の要件を満たす。 -/
-@[provision "5/1", term "銀行の資本金の額の要件" en "minimum capital requirement for banks"]
+@[provision "5/1", term "資本金の額が政令で定める額以上である" paraphrase "銀行の資本金の額は、政令で定める額以上でなければならない" en "has stated capital of at least the amount specified by Cabinet Order"]
 def «第五条第一項の資本金の額の要件を満たす» (x : «第五条の事実») : Prop :=
   «銀行» x.«第五条_銀行» → x.«第五条_銀行の資本金の額» ≥ «第五条第一項の政令で定める額» x
 
@@ -76,7 +78,7 @@ def «第五条第一項の資本金の額を維持する義務» (x : «第五�
 
 /-- 第三項: 銀行は、その資本金の額を減少しようとするときは、内閣総理大臣の認可を受けなければならない。
 減少しようとする日までに（あらかじめ）認可を受ける義務。銀行でなければ none。 -/
-@[provision "5/3", term "資本金の額の減少の認可" en "authorization of reduction of stated capital"]
+@[provision "5/3", term "資本金の額の減少の認可" paraphrase "資本金の額を減少しようとするときは、内閣総理大臣の認可を受けなければならない" en "authorization of reduction of stated capital"]
 def «第五条第三項の認可を受ける義務» (x : «第五条の事実») (r : «第五条第三項の資本金の額の減少») :
     Option Deadline :=
   if «銀行» x.«第五条_銀行» then some (.inAdvanceOf r.«資本金の額を減少しようとする日») else none

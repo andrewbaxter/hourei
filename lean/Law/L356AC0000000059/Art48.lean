@@ -52,6 +52,7 @@ structure «第四十八条_政令で定める特殊の関係» where
   /-- 外国銀行と政令（銀行法施行令第十四条）で定める特殊の関係のある者の番号。 -/
   «外国銀行と政令で定める特殊の関係のある者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "48/1", term "当該外国銀行と政令で定める特殊の関係のある者" en "person having a special relationship with the foreign bank specified by Cabinet Order"] «銀行法».«第四十八条_政令で定める特殊の関係».«外国銀行と政令で定める特殊の関係のある者の番号»
 
 /-- 第一項: 内閣総理大臣の外国銀行支店等に対する一の報告又は資料の提出の求めに関する事実。 -/
 @[provision "48/1"]
@@ -71,6 +72,9 @@ structure «第四十八条の報告又は資料の提出の求めの事実» wh
   /-- 内閣総理大臣が外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めたか。 -/
   «外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "48/1", term "求めの相手方" paraphrase "外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し" en "person to whom the request is addressed"] «銀行法».«第四十八条の報告又は資料の提出の求めの事実».«第四十八条_求めの相手方»
+attribute [provision "48/1", term "業務又は財産の状況が問われる者" paraphrase "外国銀行支店に係る外国銀行（当該外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況" en "person whose business or financial condition is the subject of the request"] «銀行法».«第四十八条の報告又は資料の提出の求めの事実».«第四十八条_業務又は財産の状況が問われる者»
+attribute [provision "48/1", term "業務又は財産の状況に関する" en "concerns the state of business or assets"] «銀行法».«第四十八条の報告又は資料の提出の求めの事実».«第四十八条_求めが業務又は財産の状況に関するものである»
 
 /-! ## 第一項 -/
 
@@ -78,7 +82,7 @@ structure «第四十八条の報告又は資料の提出の求めの事実» wh
 -- PLACEHOLDER 357CO0000000040:14 «第四十八条_外国銀行と政令で定める特殊の関係のある者»
 /-- 第一項括弧書: 番号 n の者が、外国銀行と政令（銀行法施行令第十四条: 同令第一条の二第一号から第五号までに
 掲げる者）で定める特殊の関係のある者である。同令が本条を参照するので一覧を入力とする。 -/
-@[provision "48/1", term "外国銀行と政令で定める特殊の関係のある者（第四十八条）"
+@[provision "48/1", term "外国銀行と政令で定める特殊の関係のある者" context "第四十八条"
     en "person having a special relationship with the foreign bank specified by Cabinet Order (Article 48)"
     status "delegated"]
 def «第四十八条_外国銀行と政令で定める特殊の関係のある者» (r : «第四十八条_政令で定める特殊の関係»)
@@ -142,8 +146,7 @@ instance (x : «第四十八条の報告又は資料の提出の求めの事実�
 外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し、外国銀行支店に係る外国銀行
 （当該外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出を
 求めることができる。 -/
-@[provision "48/1", term "外国銀行支店に対する報告又は資料の提出の求め"
-    en "request to a foreign bank branch for reports or materials"]
+@[provision "48/1", term "報告又は資料の提出を求めることができる" context "第四十八条" en "may request reports or submission of materials"]
 def «第四十八条_報告又は資料の提出を求めることができる»
     (x : «第四十八条の報告又は資料の提出の求めの事実») : Prop :=
   «第四十八条の相手方» x ∧

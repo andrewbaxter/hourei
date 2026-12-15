@@ -72,8 +72,7 @@ instance (x : «事実») : Decidable («当該業者と契約を締結した販
 /-- 第一項: 登録個別信用購入あつせん業者が登録を取り消され、又は登録を消除されたときは、当該登録個別信用購入
 あつせん業者と個別信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者は、将来に向かつてその契約を
 解除することができる（解除は遡及しない。）。 -/
-@[provision "35_3_34/1", term "販売業者等の契約の解除（個別信用購入あつせん）"
-    en "cancellation by sellers of contracts with an individual credit purchase intermediary"]
+@[provision "35_3_34/1", term "将来に向かつてその契約を解除することができる" en "may cancel the contract with effect for the future"]
 def «第一項_将来に向かつて解除することができる» («基準日» : Date) (x : «事実») : Prop :=
   «登録を取り消され又は登録を消除された» «基準日» x.«登録の消除の事実» ∧
     «当該業者と契約を締結した販売業者等» x
@@ -90,8 +89,7 @@ structure «特約» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 前項の規定に反する特約は、無効とする。 -/
-@[provision "35_3_34/2", term "販売業者等の解除権に反する特約の無効（個別信用購入あつせん）"
-    en "nullity of special agreements contrary to the sellers' right of cancellation"]
+@[provision "35_3_34/2", term "前項の規定に反する特約" en "special agreement contrary to the right of cancellation under the preceding paragraph"]
 def «第二項_無効である» (s : «特約») : Prop := s.«前項の解除を排除し又は制限する» = true
 
 instance (s : «特約») : Decidable («第二項_無効である» s) := by

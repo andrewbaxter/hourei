@@ -18,16 +18,16 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第十七条: 銀行の事業年度は、四月一日から翌年三月三十一日までとする。y 年四月一日に始まる事業年度の
 初日。 -/
-@[provision "17/1", term "事業年度の初日" en "first day of the business year"]
+@[provision "17/1", term "事業年度の初日" paraphrase "銀行の事業年度は、四月一日から" en "first day of the business year"]
 def «銀行の事業年度の初日» (y : Nat) : Date := ⟨y, 4, 1⟩
 
 /-- 第十七条: y 年四月一日に始まる事業年度の末日（翌年三月三十一日）。 -/
-@[provision "17/1", term "事業年度の末日（銀行）" en "last day of the business year (bank)"]
+@[provision "17/1", term "事業年度の末日" context "銀行" paraphrase "翌年三月三十一日までとする" en "last day of the business year"]
 def «銀行の事業年度の末日» (y : Nat) : Date := ⟨y + 1, 3, 31⟩
 
 /-- 第十七条: 日 d の属する事業年度（その初日の属する年）。四月以降の日はその年に始まる事業年度に、
 一月から三月までの日は前年に始まる事業年度に属する。 -/
-@[provision "17/1", term "日の属する事業年度" en "business year to which a day belongs"]
+@[provision "17/1", term "日の属する事業年度" paraphrase "銀行の事業年度" en "business year to which a day belongs"]
 def «銀行の日の属する事業年度の初日の年» (d : Date) : Nat :=
   if 4 ≤ d.month then d.year else d.year - 1
 

@@ -41,6 +41,8 @@ structure «第五十二条の六十一の二十九_情報提供の事実» wher
   /-- 当該情報が、認定業務に資するものとして内閣府令で定める情報に当たるか（内閣府令に委任）。 -/
   «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_29/1", term "情報の提供の求めがあつた" paraphrase "認定電子決済等代行事業者協会の求め" en "the association has requested the information"] «銀行法».«第五十二条の六十一の二十九_情報提供の事実».«第五十二条の六十一の二十九_情報の提供の求めがあつた»
+attribute [provision "52_61_29/1", term "情報を用いて行う業務" paraphrase "認定電子決済等代行事業者協会が認定業務を適正に行う" en "business for which the information is used"] «銀行法».«第五十二条の六十一の二十九_情報提供の事実».«第五十二条の六十一の二十九_情報を用いて行う協会の業務»
 
 /-! ## 第一項 -/
 
@@ -58,7 +60,7 @@ instance (x : «第五十二条の六十一の二十九_情報提供の事実»)
 
 /-- 第一項: 認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において（判断に委ねられる。）。 -/
 @[provision "52_61_29/1",
-    term "認定業務を適正に行うために必要な限度（認定電子決済等代行事業者協会への情報提供）"
+    term "認定業務を適正に行うために必要な限度" context "認定電子決済等代行事業者協会への情報提供"
     en "extent necessary for the proper conduct of certified business (information to a certified association of electronic payment intermediary service providers)"
     status "open"]
 def «第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度»
@@ -72,7 +74,7 @@ instance (x : «第五十二条の六十一の二十九_情報提供の事実»)
 /-- 第一項: 電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報（内閣府令に
 委任）。 -/
 @[provision "52_61_29/1",
-    term "認定業務に資するものとして内閣府令で定める情報（電子決済等代行業者に関する情報）"
+    term "認定業務に資するものとして内閣府令で定める情報" context "電子決済等代行業者に関する情報"
     en "information on electronic payment intermediary service providers specified by Cabinet Office Order as contributing to certified business"
     status "delegated"]
 def «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報»
@@ -86,8 +88,7 @@ instance (x : «第五十二条の六十一の二十九_情報提供の事実»)
 /-- 第一項: 内閣総理大臣は、認定電子決済等代行事業者協会の求めに応じ、認定電子決済等代行事業者協会が認定業務を
 適正に行うために必要な限度において、電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で
 定める情報を提供することができる。 -/
-@[provision "52_61_29/1", term "認定電子決済等代行事業者協会への情報提供"
-    en "provision of information to a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_29/1", term "認定電子決済等代行事業者協会への情報提供" paraphrase "内閣府令で定める情報を提供することができる" en "provision of information to a certified association of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十九第一項_情報を提供することができる»
     (x : «第五十二条の六十一の二十九_情報提供の事実») : Prop :=
   «第五十二条の六十一の二十九_認定電子決済等代行事業者協会の求め» x ∧

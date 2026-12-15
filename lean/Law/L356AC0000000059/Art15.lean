@@ -28,6 +28,7 @@ structure «第十五条第一項の政令で定める日の一覧» where
   /-- 銀行法施行令第五条により銀行の休日として定められる日。 -/
   «銀行の休日として政令で定める日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "15/1", term "政令で定める日" en "days specified by Cabinet Order"] «銀行法».«第十五条第一項の政令で定める日の一覧».«銀行の休日として政令で定める日»
 
 /-- 第一項の判断に必要な、銀行の休日に関する事実。 -/
 @[provision "15/1"]
@@ -39,11 +40,12 @@ structure «第十五条の銀行の休日» where
   /-- 政令で定める日の一覧。 -/
   «第十五条の政令で定める日» : «第十五条第一項の政令で定める日の一覧»
   deriving Repr, DecidableEq
+attribute [provision "15/1", term "銀行の休日" en "bank holiday"] «銀行法».«第十五条の銀行の休日».«銀行が休日とする日»
 
 -- Kept as a placeholder: import cycle (銀行法施行令 Art5 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:5 «第十五条第一項の政令で定める日»
 /-- 第一項: 日 d が政令で定める日（銀行法施行令第五条）である。同条が本条を参照するので一覧を入力とする。 -/
-@[provision "15/1", term "政令で定める日（銀行の休日）" en "days specified by Cabinet Order (bank holidays)"
+@[provision "15/1", term "政令で定める日" context "銀行の休日" en "days specified by Cabinet Order (bank holidays)"
     status "delegated"]
 def «第十五条第一項の政令で定める日» (h : «第十五条第一項の政令で定める日の一覧») (d : Date) : Prop :=
   d ∈ h.«銀行の休日として政令で定める日»

@@ -66,7 +66,7 @@ instance (x : «第四条の二_銀行の機関の事実») : Decidable («第�
 /-! ## 第一項 銀行の機関 -/
 
 /-- 第一項: 株式会社であつて次に掲げる機関（第一号〜第三号）を置くものである。 -/
-@[provision "4_2/1", term "銀行の機関" en "organs of a bank"]
+@[provision "4_2/1", term "株式会社であつて次に掲げる機関を置く" context "第四条の二" en "is a stock company with the organs listed in the items"]
 def «第四条の二_株式会社であつて各号の機関を置く» (x : «第四条の二_銀行の機関の事実») : Prop :=
   «株式会社» x.«第四条の二_対象の主体» ∧
   «第四条の二第一号_取締役会を置く» x ∧
@@ -79,7 +79,7 @@ instance (x : «第四条の二_銀行の機関の事実») :
 
 /-- 第一項: 銀行は、株式会社であつて次に掲げる機関を置くものでなければならない。銀行である間継続する
 義務（期限の定めはない。）。 -/
-@[provision "4_2/1", term "銀行の機関の設置" en "duty of a bank to be a stock company with the required organs"]
+@[provision "4_2/1", term "銀行の機関の設置" paraphrase "株式会社であつて次に掲げる機関を置くものでなければならない" en "duty of a bank to be a stock company with the required organs"]
 def «第四条の二_機関設置義務» (x : «第四条の二_銀行の機関の事実») : Option Deadline :=
   if «銀行» x.«第四条の二_対象の主体» then some .continuing else none
 

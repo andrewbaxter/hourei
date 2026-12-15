@@ -19,7 +19,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第三条 -/
 
 /-- 第三条: 法第五条第一項に規定する政令で定める額は、二十億円とする（円）。 -/
-@[provision "3/1", term "最低資本金の額（銀行）" en "minimum stated capital of a bank", defines «銀行法».«第五条第一項の政令で定める額»]
+@[provision "3/1", term "最低資本金の額" context "銀行" paraphrase "法第五条第一項に規定する政令で定める額" en "minimum stated capital of a bank", defines «銀行法».«第五条第一項の政令で定める額»]
 def «第三条_最低資本金の額» : Nat := 2000000000
 
 end «銀行法施行令»

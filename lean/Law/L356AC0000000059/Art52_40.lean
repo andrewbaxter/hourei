@@ -34,6 +34,8 @@ structure «第五十二条の四十の営業所又は事務所» where
   /-- 掲示している標識が内閣府令で定める様式によるものであるか（委任事項）。 -/
   «第五十二条の四十_掲示している標識が内閣府令で定める様式によるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_40/1", term "銀行代理業を営む" en "is used to conduct bank agency services"] «銀行法».«第五十二条の四十の営業所又は事務所».«第五十二条の四十_当該営業所又は事務所で銀行代理業を営む»
+attribute [provision "52_40/1", term "公衆の見やすい場所に標識を掲示している" paraphrase "公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない" en "displays the sign in a place easily visible to the public"] «銀行法».«第五十二条の四十の営業所又は事務所».«第五十二条の四十_公衆の見やすい場所に標識を掲示している»
 
 /-- 第三項: ある者が掲示している標識の別。 -/
 @[provision "52_40/3"]
@@ -71,6 +73,10 @@ structure «第五十二条の四十の事実» where
   /-- 第三項: 当該者が掲示している標識の別。 -/
   «第五十二条の四十_掲示している標識» : «第五十二条の四十_掲示している標識の別»
   deriving Repr, DecidableEq
+attribute [provision "52_40/2", term "商号若しくは名称又は氏名を公衆の閲覧に供している" paraphrase "商号若しくは名称又は氏名" en "makes its trade name, name or personal name available for public inspection"] «銀行法».«第五十二条の四十の事実».«第五十二条の四十_商号若しくは名称又は氏名を閲覧に供している»
+attribute [provision "52_40/2", term "許可番号を公衆の閲覧に供している" paraphrase "許可番号" en "makes its permission number available for public inspection"] «銀行法».«第五十二条の四十の事実».«第五十二条の四十_許可番号を閲覧に供している»
+attribute [provision "52_40/2", term "商号を公衆の閲覧に供している所属銀行" paraphrase "所属銀行の商号" en "principal bank whose trade name is made available for public inspection"] «銀行法».«第五十二条の四十の事実».«第五十二条の四十_商号を閲覧に供している所属銀行の番号»
+attribute [provision "52_40/3", term "掲示している標識" paraphrase "第一項の標識又はこれに類似する標識" en "kind of sign displayed"] «銀行法».«第五十二条の四十の事実».«第五十二条の四十_掲示している標識»
 
 /-- 当該者が銀行代理業者（第二条第十五項）である。 -/
 @[provision "52_40/1"]
@@ -83,7 +89,7 @@ instance (x : «第五十二条の四十の事実») : Decidable («第五十二
 /-! ## 第一項 標識の掲示 -/
 
 /-- 第一項: 内閣府令で定める様式の標識（委任事項であり入力とする。）。 -/
-@[provision "52_40/1", term "内閣府令で定める様式の標識（銀行代理業者）"
+@[provision "52_40/1", term "内閣府令で定める様式の標識" context "銀行代理業者"
     en "sign in the form specified by Cabinet Office Order (bank agent)" status "delegated"]
 def «第五十二条の四十第一項_内閣府令で定める様式の標識» (o : «第五十二条の四十の営業所又は事務所») : Prop :=
   o.«第五十二条の四十_掲示している標識が内閣府令で定める様式によるものである» = true
@@ -94,7 +100,7 @@ instance (o : «第五十二条の四十の営業所又は事務所») :
 
 /-- 第一項: 銀行代理業者は、銀行代理業を営む営業所又は事務所ごとに、公衆の見やすい場所に、内閣府令で定める
 様式の標識を掲示しなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "52_40/1", term "銀行代理業者の標識の掲示" en "display of sign by bank agent"]
+@[provision "52_40/1", term "銀行代理業者の標識の掲示" paraphrase "内閣府令で定める様式の標識を掲示しなければならない" en "display of sign by bank agent"]
 def «第五十二条の四十第一項_標識の掲示義務» (x : «第五十二条の四十の事実»)
     (o : «第五十二条の四十の営業所又は事務所») : Option Deadline :=
   if «第五十二条の四十_銀行代理業者である» x ∧
@@ -117,7 +123,7 @@ instance (x : «第五十二条の四十の事実») : Decidable («第五十二
 /-! ## 第二項 公衆の閲覧 -/
 
 /-- 第二項ただし書: その事業の規模が著しく小さい場合その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "52_40/2", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合（銀行代理業者の公衆の閲覧）"
+@[provision "52_40/2", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" context "銀行代理業者の公衆の閲覧"
     en "cases specified by Cabinet Office Order such as a very small business (bank agent's public disclosure)"
     status "delegated"]
 def «第五十二条の四十第二項ただし書の内閣府令で定める場合» (x : «第五十二条の四十の事実») : Prop :=
@@ -128,7 +134,7 @@ instance (x : «第五十二条の四十の事実») :
   unfold «第五十二条の四十第二項ただし書の内閣府令で定める場合»; infer_instance
 
 /-- 第二項: その他内閣府令で定める事項（委任事項）を閲覧に供している。 -/
-@[provision "52_40/2", term "その他内閣府令で定める事項（銀行代理業者の公衆の閲覧）"
+@[provision "52_40/2", term "その他内閣府令で定める事項" context "銀行代理業者の公衆の閲覧"
     en "other matters specified by Cabinet Office Order (bank agent's public disclosure)" status "delegated"]
 def «第五十二条の四十第二項_内閣府令で定める事項を閲覧に供している» (x : «第五十二条の四十の事実») : Prop :=
   x.«第五十二条の四十_内閣府令で定める事項を閲覧に供している» = true
@@ -139,9 +145,7 @@ instance (x : «第五十二条の四十の事実») :
 
 /-- 第二項: 内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供して
 いる（方法は委任事項）。 -/
-@[provision "52_40/2", term "内閣府令で定めるところによる自動公衆送信による公衆の閲覧（銀行代理業者）"
-    en "public disclosure by automatic public transmission as specified by Cabinet Office Order (bank agent)"
-    status "delegated"]
+@[provision "52_40/2", term "内閣府令で定めるところによる自動公衆送信による公衆の閲覧" context "銀行代理業者" paraphrase "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "public disclosure by automatic public transmission as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の四十第二項_内閣府令で定めるところにより自動公衆送信により閲覧に供している»
     (x : «第五十二条の四十の事実») : Prop :=
   x.«第五十二条の四十_内閣府令で定めるところにより自動公衆送信により閲覧に供している» = true
@@ -155,7 +159,7 @@ instance (x : «第五十二条の四十の事実») :
 商号その他内閣府令で定める事項を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければ
 ならない。ただし、その事業の規模が著しく小さい場合その他の内閣府令で定める場合は、この限りでない（期限の
 定めのない継続的な義務）。 -/
-@[provision "52_40/2", term "銀行代理業者の公衆の閲覧" en "public disclosure by bank agent"]
+@[provision "52_40/2", term "銀行代理業者の公衆の閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "public disclosure by bank agent"]
 def «第五十二条の四十第二項_公衆の閲覧に供する義務» (x : «第五十二条の四十の事実») : Option Deadline :=
   if «第五十二条の四十_銀行代理業者である» x ∧
       ¬ «第五十二条の四十第二項ただし書の内閣府令で定める場合» x then
@@ -189,8 +193,7 @@ instance (x : «第五十二条の四十の事実») : Decidable («第五十二
 /-! ## 第三項 類似標識の掲示の禁止 -/
 
 /-- 第三項: 第一項の標識に類似する標識（評価を要する概念）。 -/
-@[provision "52_40/3", term "第一項の標識に類似する標識（銀行代理業者の標識）"
-    en "sign similar to the bank agent's sign" status "open"]
+@[provision "52_40/3", term "第一項の標識に類似する標識" context "銀行代理業者の標識" paraphrase "第一項の標識又はこれに類似する標識" en "sign similar to the bank agent's sign" status "open"]
 def «第五十二条の四十第三項_類似する標識を掲示している» (x : «第五十二条の四十の事実») : Prop :=
   x.«第五十二条の四十_掲示している標識» = .«第一項の標識に類似する標識»
 
@@ -200,8 +203,7 @@ instance (x : «第五十二条の四十の事実») :
 
 /-- 第三項: 銀行代理業者以外の者は、第一項の標識又はこれに類似する標識を掲示してはならない。銀行代理業者で
 ない者がこれを掲示していれば、本項に違反する。 -/
-@[provision "52_40/3", term "銀行代理業者以外の者の標識の掲示の禁止"
-    en "prohibition of displaying the sign by persons other than bank agents"]
+@[provision "52_40/3", term "銀行代理業者以外の者の標識の掲示の禁止" paraphrase "銀行代理業者以外の者は、第一項の標識又はこれに類似する標識を掲示してはならない" en "prohibition of displaying the sign by persons other than bank agents"]
 def «第五十二条の四十第三項違反» (x : «第五十二条の四十の事実») : Prop :=
   ¬ «第五十二条の四十_銀行代理業者である» x ∧
   (x.«第五十二条の四十_掲示している標識» = .«第一項の標識» ∨

@@ -93,6 +93,8 @@ structure «第十三条の八_指定の取消し» where
   /-- 取消しの日。 -/
   «第十三条の八_取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "13_8/3/2", term "取り消された指定" paraphrase "指定を取り消され" en "rescinded designation"] «銀行法施行規則».«第十三条の八_指定の取消し».«第十三条の八_取り消された指定»
+attribute [provision "13_8/3/2", term "取消しの日" en "date of the rescission"] «銀行法施行規則».«第十三条の八_指定の取消し».«第十三条の八_取消しの日»
 
 /-- 第三項第三号ロ: 役員であつた法人が受けた指定の取消し。 -/
 @[provision "13_8/3/3/2"]
@@ -102,6 +104,7 @@ structure «第十三条の八_役員であつた法人の取消し» where
   /-- その取消しの日前一月以内にその法人の役員であつたか。 -/
   «第十三条の八_取消しの日前一月以内に役員であつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_8/3/3/2", term "その取消しの日前一月以内にその法人の役員であつた" en "was an officer of the juridical person within one month before the date of the rescission"] «銀行法施行規則».«第十三条の八_役員であつた法人の取消し».«第十三条の八_取消しの日前一月以内に役員であつた»
 
 /-- 第三項第三号: 苦情の処理又は紛争の解決の手続を実施する法人の、その業務を行う役員（役員が法人であるときは、
 その職務を行うべき者を含む。）一人に関する事実。 -/
@@ -133,6 +136,9 @@ structure «第十三条の八_手続を実施する法人» where
   /-- 第三項第三号: その業務を行う役員。 -/
   «第十三条の八_法人の業務を行う役員» : List «第十三条の八_法人の役員»
   deriving Repr, DecidableEq
+attribute [provision "13_8/1/5", term "法的地位" paraphrase "法第五十二条の六十二第一項第一号に規定する法人" en "legal status"] «銀行法施行規則».«第十三条の八_手続を実施する法人».«第十三条の八_法人の法的地位»
+attribute [provision "13_8/1/5", term "経理的基礎及び人的構成を有する" context "銀行業務関連苦情" en "has the financial basis and personnel structure sufficient to handle complaints fairly and accurately"] «銀行法施行規則».«第十三条の八_手続を実施する法人».«第十三条の八_苦情の処理に足りる経理的基礎及び人的構成を有する»
+attribute [provision "13_8/2/5", term "経理的基礎及び人的構成を有する" context "銀行業務関連紛争" en "has the financial basis and personnel structure sufficient to resolve disputes fairly and accurately"] «銀行法施行規則».«第十三条の八_手続を実施する法人».«第十三条の八_紛争の解決に足りる経理的基礎及び人的構成を有する»
 
 /-- 第一項第一号: 銀行が講じている社内の苦情処理の措置。 -/
 @[provision "13_8/1/1"]
@@ -150,6 +156,10 @@ structure «第十三条の八_社内の苦情処理体制» where
   /-- ハ: イの業務運営体制及びロの社内規則を公表しているか。 -/
   «第十三条の八_業務運営体制及び社内規則を公表している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_8/1/1/2", term "社内規則を整備している" paraphrase "遂行するための社内規則" en "has established internal rules for handling complaints fairly and accurately"] «銀行法施行規則».«第十三条の八_社内の苦情処理体制».«第十三条の八_社内規則を整備している»
+attribute [provision "13_8/1/1/2", term "当該業務に関する社内における責任分担を明確化する規定を含む" en "has internal rules that include provisions clarifying the internal allocation of responsibilities for the business"] «銀行法施行規則».«第十三条の八_社内の苦情処理体制».«第十三条の八_社内規則が責任分担を明確化する規定を含む»
+attribute [provision "13_8/1/1/3", term "銀行業務関連苦情の申出先を顧客に周知している" paraphrase "申出先を顧客に周知し" en "has informed customers of where to submit complaints"] «銀行法施行規則».«第十三条の八_社内の苦情処理体制».«第十三条の八_申出先を顧客に周知している»
+attribute [provision "13_8/1/1/3", term "イの業務運営体制及びロの社内規則を公表している" paraphrase "イの業務運営体制及びロの社内規則を公表すること" en "has published the operational system and the internal rules"] «銀行法施行規則».«第十三条の八_社内の苦情処理体制».«第十三条の八_業務運営体制及び社内規則を公表している»
 
 /-- 第一項第二号から第五号まで: 銀行業務関連苦情の処理を図る手段。 -/
 @[provision "13_8/1"]
@@ -208,6 +218,9 @@ structure «第十三条の八の事実» where
   /-- 第二項各号: 銀行業務関連紛争の解決を図る手段。 -/
   «第十三条の八_紛争の解決を図る手段» : List «第十三条の八_紛争の解決の手段»
   deriving Repr, DecidableEq
+attribute [provision "13_8/3/1", term "基準日" paraphrase "五年を経過しない" en "reference date"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_基準日»
+attribute [provision "13_8/1/2", term "苦情の処理を図る手段" paraphrase "銀行業務関連苦情の処理を図ること" en "means of handling complaints concerning banking business"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_苦情の処理を図る手段»
+attribute [provision "13_8/2/2", term "紛争の解決を図る手段" paraphrase "銀行業務関連紛争の解決を図ること" en "means of resolving disputes concerning banking business"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_紛争の解決を図る手段»
 
 /-! ## 他の法律の用語 -/
 
@@ -234,7 +247,7 @@ instance (k : «第十三条の八_団体の別») : Decidable («第十三条�
 
 /-- 第一項第五号括弧書: 法（法第五十二条の六十二第一項第一号に規定する法人）である（同号の定義を、手続を実施する
 法人の法的地位について適用する。）。 -/
-@[provision "13_8/1/5", term "法人（第十三条の八第一項第五号）" en "juridical person (Article 13-8(1)(v))"]
+@[provision "13_8/1/5", term "法人" context "第十三条の八第一項第五号" en "juridical person (Article 13-8(1)(v))"]
 def «第十三条の八_法第五十二条の六十二第一項第一号に規定する法人» (p : «第十三条の八_手続を実施する法人») : Prop :=
   «第一号_法人である» {
     «法的地位» := p.«第十三条の八_法人の法的地位»
@@ -352,8 +365,7 @@ instance (d : Date) (p : «第十三条の八_手続を実施する法人») :
 /-! ## 第一項 苦情処理措置 -/
 
 /-- 第一項第一号イ: 業務運営体制を整備すること（公正かつ的確に遂行するに足りるかは判断を要する。）。 -/
-@[provision "13_8/1/1/1", term "苦情の処理に関する業務を公正かつ的確に遂行するに足りる業務運営体制"
-    en "operational system sufficient for fair and accurate complaint handling" status "open"]
+@[provision "13_8/1/1/1", term "業務を公正かつ的確に遂行するに足りる業務運営体制" en "operational system sufficient for fair and accurate complaint handling" status "open"]
 def «第十三条の八第一項第一号イ» (s : «第十三条の八_社内の苦情処理体制») : Prop :=
   s.«第十三条の八_業務運営体制を整備している» = true
 
@@ -588,8 +600,7 @@ instance (d : Date) (m : «第十三条の八_紛争の解決の手段») :
 
 /-- 第三項: 前二項（第一項第五号及び第二項第五号に限る。）の規定にかかわらず、銀行は、各号のいずれかに該当する法人が
 実施する手続により銀行業務関連苦情の処理又は銀行業務関連紛争の解決を図つてはならない。銀行がこれに違反している。 -/
-@[provision "13_8/3", term "苦情処理又は紛争解決の手続を利用してはならない法人"
-    en "prohibition on using procedures of disqualified juridical persons"]
+@[provision "13_8/3", term "銀行業務関連苦情の処理又は銀行業務関連紛争の解決を図つてはならない" en "prohibition on using procedures of disqualified juridical persons"]
 def «第十三条の八第三項に違反する» (x : «第十三条の八の事実») : Prop :=
   «銀行» x.«第十三条の八_措置を講ずる銀行» ∧
   ((∃ m ∈ x.«第十三条の八_苦情の処理を図る手段»,

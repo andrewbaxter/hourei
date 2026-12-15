@@ -154,6 +154,10 @@ structure «別表第一の貸出金» where
   /-- 特別国際金融取引勘定に係る貸出金であるか。 -/
   «別表第一_特別国際金融取引勘定に係る貸出金である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "別表第一/4", term "貸出先" paraphrase "業種別の貸出金残高" en "borrower"] «銀行法施行規則».«別表第一の貸出金».«別表第一_貸出金の貸出先»
+attribute [provision "別表第一/4", term "貸出金残高" en "balance of loans"] «銀行法施行規則».«別表第一の貸出金».«別表第一_貸出金の残高»
+attribute [provision "別表第一/4", term "外国に所在する営業所の貸出金である" paraphrase "外国に所在する営業所の貸出金" en "is a loan of a business office located in a foreign country"] «銀行法施行規則».«別表第一の貸出金».«別表第一_外国に所在する営業所の貸出金である»
+attribute [provision "別表第一/4", term "特別国際金融取引勘定に係る貸出金である" paraphrase "特別国際金融取引勘定に係る貸出金" en "is a loan pertaining to the special international financial transactions account"] «銀行法施行規則».«別表第一の貸出金».«別表第一_特別国際金融取引勘定に係る貸出金である»
 
 /-- 第六行十一: 一の金銭信託等に係る貸出金に関する事実。 -/
 @[provision "別表第一/6"]
@@ -163,6 +167,8 @@ structure «別表第一の金銭信託等に係る貸出金» where
   /-- 貸出金の残高（円）。 -/
   «別表第一_金銭信託等に係る貸出金の残高» : Nat
   deriving Repr, DecidableEq
+attribute [provision "別表第一/6", term "貸出先" paraphrase "業種別の金銭信託等に係る貸出金残高" en "borrower"] «銀行法施行規則».«別表第一の金銭信託等に係る貸出金».«別表第一_金銭信託等に係る貸出金の貸出先»
+attribute [provision "別表第一/6", term "金銭信託等に係る貸出金残高" en "balance of loans pertaining to money trusts, etc."] «銀行法施行規則».«別表第一の金銭信託等に係る貸出金».«別表第一_金銭信託等に係る貸出金の残高»
 
 /-- 第四行七: 一の国に係る特定海外債権の残高。 -/
 @[provision "別表第一/4"]
@@ -172,6 +178,8 @@ structure «別表第一の国別の特定海外債権残高» where
   /-- 当該国に係る特定海外債権（特定海外債権引当金勘定の引当対象となる貸出金）の残高（円）。 -/
   «別表第一_当該国の特定海外債権残高» : Nat
   deriving Repr, DecidableEq
+attribute [provision "別表第一/4", term "国の番号" paraphrase "国別の残高" en "number of the country"] «銀行法施行規則».«別表第一の国別の特定海外債権残高».«別表第一_特定海外債権の国の番号»
+attribute [provision "別表第一/4", term "国別の残高" en "balance of specified overseas claims for the country"] «銀行法施行規則».«別表第一の国別の特定海外債権残高».«別表第一_当該国の特定海外債権残高»
 
 /-- 別表第一: 一の銀行の一の説明書類における別表第一に掲げる事項の記載に関する事実。 -/
 @[provision "別表第一"]
@@ -183,6 +191,7 @@ structure «別表第一の記載の事実» where
   /-- 業務の状況を示す指標として記載した事項。 -/
   «別表第一_記載した事項» : List «別表第一の記載事項»
   deriving Repr, DecidableEq
+attribute [provision "別表第一", term "記載する事項" en "matters stated"] «銀行法施行規則».«別表第一の記載の事実».«別表第一_記載した事項»
 
 /-! ## 中小企業等 -/
 

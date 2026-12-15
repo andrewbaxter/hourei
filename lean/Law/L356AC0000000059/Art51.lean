@@ -76,6 +76,8 @@ structure «第五十一条_清算人の選任又は解任» where
   /-- 請求をした者（又は職権）。 -/
   «第五十一条_清算人の選任又は解任の端緒» : «第五十一条_請求又は申立ての別»
   deriving Repr, DecidableEq
+attribute [provision "51/2", term "清算人の選任又は解任の別" paraphrase "清算人を選任する" en "whether it is an appointment or a dismissal of the liquidator"] «銀行法».«第五十一条_清算人の選任又は解任».«第五十一条_清算人の選任又は解任の別»
+attribute [provision "51/2", term "請求をした者又は職権" paraphrase "利害関係人若しくは内閣総理大臣の請求により又は職権をもつて" en "who made the request (or ex officio)"] «銀行法».«第五十一条_清算人の選任又は解任».«第五十一条_清算人の選任又は解任の端緒»
 
 /-- 第三項: 準用される会社法の規定（群）。 -/
 @[provision "51/3"]
@@ -132,6 +134,11 @@ structure «第五十一条の事実» where
   /-- 第五項: 清算の開始の命令の申立てをした者（又は職権）。 -/
   «第五十一条_清算の開始の申立ての端緒» : «第五十一条_請求又は申立ての別»
   deriving Repr, DecidableEq
+attribute [provision "51/1/1", term "免許の取消しの根拠" paraphrase "第二十七条又は第二十八条の規定により" en "ground for revocation of the licence"] «銀行法».«第五十一条の事実».«第五十一条_免許の取消し»
+attribute [provision "51/1", term "日本にある財産の全部について清算をしている" paraphrase "日本にある財産の全部について清算をしなければならない" en "is liquidating all of its assets in Japan"] «銀行法».«第五十一条の事実».«第五十一条_日本にある財産の全部について清算をしている»
+attribute [provision "51/3", term "その性質上許されないもの" en "provisions whose application is not permitted by their nature"] «銀行法».«第五十一条の事実».«第五十一条_性質上準用が許されない規定»
+attribute [provision "51/5", term "日本において取引を継続してすることをやめた" paraphrase "会社法第八百二十二条第一項（日本にある外国会社の財産についての清算）" en "has ceased to carry on transactions continuously in Japan"] «銀行法».«第五十一条の事実».«第五十一条_日本において取引を継続してすることをやめた»
+attribute [provision "51/5", term "申立てをした者又は職権" paraphrase "利害関係人若しくは内閣総理大臣" en "who petitioned for the order to commence liquidation (or ex officio)"] «銀行法».«第五十一条の事実».«第五十一条_清算の開始の申立ての端緒»
 
 /-! ## 第一項 -/
 
@@ -188,7 +195,7 @@ instance (x : «第五十一条の事実») : Decidable («第五十一条第一
 
 /-- 第一項: 外国銀行支店は、次の各号のいずれかに該当するときは、日本にある財産の全部について清算をしなければ
 ならない。期限の定めがないので継続的な義務。 -/
-@[provision "51/1", term "外国銀行支店の清算" en "liquidation of a branch of a foreign bank"]
+@[provision "51/1", term "日本にある財産の全部について清算" en "liquidation of a branch of a foreign bank"]
 def «第五十一条第一項の清算をする義務» (x : «第五十一条の事実») : Option Deadline :=
   if «第五十一条第一項_清算をする場合» x then some .continuing else none
 
@@ -206,8 +213,7 @@ instance (x : «第五十一条の事実») : Decidable («第五十一条第一
 /-- 第二項: 前項の規定により外国銀行支店が清算をする場合には、裁判所は、利害関係人若しくは内閣総理大臣の請求
 により又は職権をもつて、清算人を選任する。当該清算人の解任についても、同様とする。r の選任又は解任がこれに
 当たる。 -/
-@[provision "51/2", term "裁判所による清算人の選任及び解任"
-    en "appointment and dismissal of a liquidator by the court"]
+@[provision "51/2", term "裁判所による清算人の選任及び解任" paraphrase "裁判所は、利害関係人若しくは内閣総理大臣の請求により又は職権をもつて、清算人を選任する" en "appointment and dismissal of a liquidator by the court"]
 def «第五十一条第二項_裁判所が清算人を選任し又は解任する» (x : «第五十一条の事実»)
     (r : «第五十一条_清算人の選任又は解任») : Prop :=
   «第五十一条第一項_清算をする場合» x ∧
@@ -230,7 +236,7 @@ instance (x : «第五十一条の事実») : Decidable («第五十一条第二
 /-! ## 第三項 -/
 
 /-- 第三項: その性質上許されないもの（判断を要する事項）。 -/
-@[provision "51/3", term "その性質上許されないもの（外国銀行支店の清算への準用）"
+@[provision "51/3", term "その性質上許されないもの" context "外国銀行支店の清算への準用"
     en "provisions whose nature does not permit application (liquidation of a foreign bank branch)"
     status "open"]
 def «第五十一条第三項_その性質上許されない» (x : «第五十一条の事実») (k : «第五十一条第三項_会社法の規定») :
@@ -245,8 +251,7 @@ instance (x : «第五十一条の事実») (k : «第五十一条第三項_会�
 （第五百十条、第五百十一条及び第五百十四条を除く。）、第七編第三章第一節及び第三節並びに第九百三十八条第一項から
 第五項までの規定は、その性質上許されないものを除き、第一項の規定による日本にある外国銀行支店の財産についての
 清算について準用する。規定 k が準用される。 -/
-@[provision "51/3", term "外国銀行支店の清算への会社法の準用"
-    en "application mutatis mutandis of the Companies Act to the liquidation of a foreign bank branch"]
+@[provision "51/3", term "外国銀行支店の清算への会社法の準用" paraphrase "日本にある外国銀行支店の財産についての清算について準用する" en "application mutatis mutandis of the Companies Act to the liquidation of a foreign bank branch"]
 def «第五十一条第三項_会社法の規定を準用する» (x : «第五十一条の事実») (k : «第五十一条第三項_会社法の規定») :
     Prop :=
   «第五十一条第一項_清算をする場合» x ∧
@@ -263,8 +268,7 @@ instance (x : «第五十一条の事実») (k : «第五十一条第三項_会�
 
 /-- 第四項: 第四条第一項の免許を受けた外国銀行については、会社法第八百二十条（日本に住所を有する日本における
 代表者の退任）の規定は、適用しない。 -/
-@[provision "51/4", term "会社法第八百二十条の適用除外（外国銀行）"
-    en "non-application of Companies Act Article 820 to licensed foreign banks"]
+@[provision "51/4", term "会社法第八百二十条の適用除外" paraphrase "会社法第八百二十条（日本に住所を有する日本における代表者の退任）の規定は、適用しない" en "non-application of Companies Act Article 820 to licensed foreign banks"]
 def «第五十一条第四項_会社法第八百二十条を適用しない» (x : «第四十七条の外国銀行の事実») : Prop :=
   «第四十七条_外国銀行である» x ∧ «第四十七条第一項_第四条第一項の免許を受けた» x
 

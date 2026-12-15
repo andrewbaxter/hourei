@@ -30,6 +30,7 @@ structure «第五十二条の六十の十の名義の使用» where
   第二条第十七項による。）。 -/
   «第五十二条の六十の十_他人が電子決済等取扱業者の名義をもつて営む営業» : «営業»
   deriving Repr, DecidableEq
+attribute [provision "52_60_10/1", term "他人" en "other person allowed to conduct the business under the provider's name"] «銀行法».«第五十二条の六十の十の名義の使用».«第五十二条の六十の十_名義を使用して営業を営む他人の番号»
 
 /-- 第五十二条の六十の十の判断に必要な、名義を他人に使用させる者に関する事実。 -/
 @[provision "52_60_10/1"]
@@ -44,8 +45,7 @@ structure «第五十二条の六十の十の事実» where
 
 /-- 第一項: 自己の名義をもつて他人に電子決済等取扱業を営ませること。名義を使用する者がその者
 自身でなく（他人であり）、その者が当該名義をもつて営む営業が電子決済等取扱業に当たる。 -/
-@[provision "52_60_10/1", term "自己の名義をもつて他人に電子決済等取扱業を営ませること"
-    en "letting another person conduct electronic payment intermediary business under one's own name"]
+@[provision "52_60_10/1", term "自己の名義をもつて他人に電子決済等取扱業を営ませること" paraphrase "自己の名義をもつて、他人に電子決済等取扱業を営ませて" en "letting another person conduct electronic payment intermediary business under one's own name"]
 def «第五十二条の六十の十_自己の名義をもつて他人に電子決済等取扱業を営ませる»
     (w : «関係者») (x : «第五十二条の六十の十の事実») : Prop :=
   ∃ u ∈ x.«第五十二条の六十の十_名義の使用»,
@@ -59,8 +59,7 @@ instance (w : «関係者») (x : «第五十二条の六十の十の事実») :
 
 /-- 第一項: 電子決済等取扱業者は、自己の名義をもつて、他人に電子決済等取扱業を営ませてはならない。
 電子決済等取扱業者が自己の名義をもつて他人に電子決済等取扱業を営ませている（禁止に違反する）。 -/
-@[provision "52_60_10/1", term "電子決済等取扱業者の名義貸しの禁止"
-    en "prohibition on an electronic payment intermediary lending its name"]
+@[provision "52_60_10/1", term "電子決済等取扱業者の名義貸しの禁止" paraphrase "自己の名義をもつて、他人に電子決済等取扱業を営ませてはならない" en "prohibition on an electronic payment intermediary lending its name"]
 def «第五十二条の六十の十第一項に違反する» (w : «関係者») (x : «第五十二条の六十の十の事実») : Prop :=
   «電子決済等取扱業者» w x.«第五十二条の六十の十_名義を使用させる者» ∧
     «第五十二条の六十の十_自己の名義をもつて他人に電子決済等取扱業を営ませる» w x

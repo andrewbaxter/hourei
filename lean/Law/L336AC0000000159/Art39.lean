@@ -109,9 +109,12 @@ structure «信用情報に関する行為» where
   /-- 依頼の相手方、又は信用情報の提供を受けた者（第三十八条の信用情報機関に当たるかを判断する。）。 -/
   «相手方» : «第三十八条».«信用情報機関に当たるかの事実»
   deriving Repr, DecidableEq
+attribute [provision "39/1", term "行為をした者" paraphrase "割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者若しくは個別信用購入あつせん業者又はこれらの役員若しくは職員" en "person who committed the act"] «割賦販売法».«第三十九条».«信用情報に関する行為».«行為をした者»
+attribute [provision "39/1", term "行為の種類" paraphrase "信用情報の提供の依頼をし、又は信用情報機関から提供を受けた信用情報を支払能力に関する事項の調査以外の目的に使用し、若しくは第三者に提供" en "type of act"] «割賦販売法».«第三十九条».«信用情報に関する行為».«種類»
+attribute [provision "39/1", term "依頼又は使用の目的" paraphrase "支払能力に関する事項の調査以外の目的" en "purpose of the request or use"] «割賦販売法».«第三十九条».«信用情報に関する行為».«目的»
 
 /-- 第三項: 信用情報機関に当たるかを判断される者と、その努力に関する事実。 -/
-@[provision "39/3"]
+@[provision "39/3", party, aspect «機関»]
 structure «第三項の信用情報機関» where
   /-- 信用情報機関に当たるかの事実（第三十八条）。 -/
   «機関» : «第三十八条».«信用情報機関に当たるかの事実»
@@ -119,6 +122,7 @@ structure «第三項の信用情報機関» where
   個別信用購入あつせん業者に提供するよう努めているか（判断を要する。）。 -/
   «正確な信用情報を提供するよう努めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "39/3", term "正確な信用情報を提供するよう努めている" paraphrase "個別信用購入あつせん業者に提供するよう努めなければならない" en "endeavours to provide accurate credit information"] «割賦販売法».«第三十九条».«第三項の信用情報機関».«正確な信用情報を提供するよう努めている»
 
 /-! ## 共通の定義 -/
 
@@ -138,7 +142,7 @@ instance (e : «事業者») : Decidable («第一項の事業者である» e) 
 /-- 第一項括弧書: 利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者を
 いう。以下この条において同じ。）又は購入者若しくは役務の提供を受ける者の支払能力に関する事項の
 調査の目的である。 -/
-@[provision "39/1", term "支払能力に関する事項の調査（の目的）"
+@[provision "39/1", term "支払能力に関する事項の調査" context "の目的"
     en "purpose of investigating ability to pay"]
 def «支払能力に関する事項の調査の目的» (m : «目的») : Prop :=
   match m with
@@ -171,8 +175,7 @@ instance (a : «信用情報に関する行為») : Decidable («第一項の禁
 事項の調査以外の目的のために信用情報機関に信用情報の提供の依頼をし、又は信用情報機関から提供を受けた
 信用情報を支払能力に関する事項の調査以外の目的に使用し、若しくは第三者に提供してはならない（各事業者
 及びその役員又は職員の行為がこれに違反する）。 -/
-@[provision "39/1", term "信用情報の目的外の依頼・使用・第三者提供の禁止"
-    en "prohibition of use of credit information for other purposes"]
+@[provision "39/1", term "信用情報の目的外の依頼・使用・第三者提供の禁止" paraphrase "支払能力に関する事項の調査以外の目的に使用し、若しくは第三者に提供してはならない" en "prohibition of use of credit information for other purposes"]
 def «第一項に違反する» (e : «事業者») (a : «信用情報に関する行為») : Prop :=
   «第一項の事業者である» e ∧ «第一項の禁止される行為» a
 
@@ -183,8 +186,7 @@ instance (e : «事業者») (a : «信用情報に関する行為») : Decidabl
 
 /-- 第二項: 信用情報機関は、信用情報を利用者又は購入者若しくは役務の提供を受ける者の支払能力に関する
 事項の調査以外の目的のために使用してはならない（使用の目的 `m` の使用がこれに違反する）。 -/
-@[provision "39/2", term "信用情報機関の信用情報の目的外使用の禁止"
-    en "prohibition of use by credit information agencies for other purposes"]
+@[provision "39/2", term "信用情報機関の信用情報の目的外使用の禁止" paraphrase "調査以外の目的のために使用してはならない" en "prohibition of use by credit information agencies for other purposes"]
 def «第二項に違反する» (x : «第三十八条».«信用情報機関に当たるかの事実») (m : «目的») : Prop :=
   «第三十八条».«信用情報機関» x ∧ ¬ «支払能力に関する事項の調査の目的» m
 
@@ -196,8 +198,7 @@ instance (x : «第三十八条».«信用情報機関に当たるかの事実»
 /-- 第三項: 信用情報機関は、正確な信用情報を割賦販売業者、ローン提携販売業者、包括信用購入あつせん
 業者及び個別信用購入あつせん業者に提供するよう努めなければならない（努力義務。提供先 `e` がこれらの
 事業者であるとき、継続的に生じる。）。 -/
-@[provision "39/3", term "正確な信用情報の提供の努力義務"
-    en "duty to endeavour to provide accurate credit information"]
+@[provision "39/3", term "正確な信用情報の提供の努力義務" paraphrase "正確な信用情報を割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者及び個別信用購入あつせん業者に提供するよう努めなければならない" en "duty to endeavour to provide accurate credit information"]
 def «第三項の努力義務» (x : «第三項の信用情報機関») (e : «事業者») : Option Deadline :=
   if «第三十八条».«信用情報機関» x.«機関» ∧ «第一項の事業者である» e then some .continuing else none
 

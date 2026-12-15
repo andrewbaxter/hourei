@@ -48,13 +48,13 @@ structure «第十三条の六の十二の電子決済等代行業者に関す�
   六十四の七第二項括弧書）。 -/
   «第十三条の六の十二の相手方の資格» : «第三十四条の六十四の七_届出者の資格»
   deriving Repr, DecidableEq
+attribute [provision "13_6_12/1", term "電子決済等代行業者としての資格" paraphrase "第三十四条の六十四の七第二項に規定する電子決済等代行業者" en "status as an electronic payment intermediary service provider"] «銀行法施行規則».«第十三条の六の十二の電子決済等代行業者に関する事実».«第十三条の六の十二の相手方の資格»
 
 /-- 第三十四条の六十四の七第二項括弧書: 法第五十二条の六十の八第二項の規定により電子決済等代行業者と
 みなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の
 規定により電子決済等代行業者とみなされる金融サービス仲介業者（同項の
 `«第三十四条の六十四の七第二項_電子決済等代行業者とみなされる»` による。）。 -/
-@[provision "13_6_12/1", term "電子決済等代行業者とみなされる者"
-    en "persons deemed electronic payment intermediary service providers"]
+@[provision "13_6_12/1", term "電子決済等代行業者とみなされる者" paraphrase "第三十四条の六十四の七第二項に規定する電子決済等代行業者" en "persons deemed electronic payment intermediary service providers"]
 def «電子決済等代行業者とみなされる者» (x : «第十三条の六の十二の電子決済等代行業者に関する事実») :
     Prop :=
   «第三十四条の六十四の七第二項_電子決済等代行業者とみなされる» x.«第十三条の六の十二の相手方の資格»
@@ -65,7 +65,7 @@ instance (x : «第十三条の六の十二の電子決済等代行業者に関�
 
 /-- 第一項括弧書: 電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者を
 いう。）。法第二条第二十二項の電子決済等代行業者及びそれとみなされる者。 -/
-@[provision "13_6_12/1", term "電子決済等代行業者（第三十四条の六十四の七第二項）"
+@[provision "13_6_12/1", term "電子決済等代行業者" context "第三十四条の六十四の七第二項"
     en "electronic payment intermediary service provider (Article 34-64-7(2))"]
 def «第十三条の六の十二の電子決済等代行業者» (x : «第十三条の六の十二の電子決済等代行業者に関する事実») :
     Prop :=
@@ -100,6 +100,9 @@ structure «第十三条の六の十二の体制の整備に関する定め» wh
   /-- 整備を行う場合に、当該整備の完了を予定する時期を定めたか。整備を行う場合に限つて問う。 -/
   «整備の完了を予定する時期を定めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_12/1/2", term "整備を行うかどうかの別" en "whether the development is to be carried out"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備を行うかどうかの別»
+attribute [provision "13_6_12/1/2", term "整備を行うかどうかの理由を定めた" paraphrase "整備を行うかどうかの別及びその理由" en "has set out the reasons for whether to carry out the development"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備を行うかどうかの理由を定めた»
+attribute [provision "13_6_12/1/2", term "当該整備の完了を予定する時期を定めた" paraphrase "当該整備の完了を予定する時期" en "has set out the scheduled completion time of the development"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備の完了を予定する時期を定めた»
 
 /-- 第一項: 銀行が決定した電子決済等代行業者との連携及び協働に係る方針の内容。 -/
 @[provision "13_6_12/1"]
@@ -123,6 +126,10 @@ structure «電子決済等代行業者との連携及び協働に係る方針�
   べき情報を定めたか。 -/
   «連携及び協働の検討に当たつて参考となるべき情報を定めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_12/1/1", term "連携及び協働に係る基本方針を定めた" paraphrase "連携及び協働に係る基本方針" en "has set out a basic policy on collaboration and cooperation"] «銀行法施行規則».«電子決済等代行業者との連携及び協働に係る方針の内容».«連携及び協働に係る基本方針を定めた»
+attribute [provision "13_6_12/1/4", term "システムの構築に関する方針を定めた" paraphrase "当該整備に係るシステムの構築に関する方針" en "has set out a policy on building the systems for the development"] «銀行法施行規則».«電子決済等代行業者との連携及び協働に係る方針の内容».«システムの構築に関する方針を定めた»
+attribute [provision "13_6_12/1/5", term "業務を行う部門の名称及び連絡先を定めた" paraphrase "業務を行う部門の名称及び連絡先" en "has set out the name and contact details of the department handling collaboration and cooperation"] «銀行法施行規則».«電子決済等代行業者との連携及び協働に係る方針の内容».«連携及び協働に係る業務を行う部門の名称及び連絡先を定めた»
+attribute [provision "13_6_12/1/6", term "参考となるべき情報を定めた" paraphrase "参考となるべき情報" en "has set out other information useful for providers considering collaboration and cooperation"] «銀行法施行規則».«電子決済等代行業者との連携及び協働に係る方針の内容».«連携及び協働の検討に当たつて参考となるべき情報を定めた»
 
 /-- 第一項: 方針の決定、公表及び変更に関する一の銀行についての事実。 -/
 @[provision "13_6_12/1"]
@@ -144,6 +151,12 @@ structure «第十三条の六の十二第一項の事実» where
   /-- 変更の後、遅滞なく公表したか（不確定概念）。 -/
   «変更後の連携及び協働に係る方針を遅滞なく公表した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_12/1", term "連携及び協働に係る方針を決定した" paraphrase "連携及び協働に係る方針を決定し" en "has adopted a policy on collaboration and cooperation with electronic payment intermediary service providers"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«連携及び協働に係る方針を決定した»
+attribute [provision "13_6_12/1", term "方針を公表した日" paraphrase "これをインターネットの利用その他の方法により公表し" en "date the policy was published"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«連携及び協働に係る方針を公表した日»
+attribute [provision "13_6_12/1", term "方針を遅滞なく公表した" paraphrase "遅滞なく、これをインターネットの利用その他の方法により公表し" en "has published the policy without delay"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«連携及び協働に係る方針を遅滞なく公表した»
+attribute [provision "13_6_12/1", term "方針を変更した" paraphrase "これを変更したとき" en "has amended the policy"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«連携及び協働に係る方針を変更した»
+attribute [provision "13_6_12/1", term "変更後の方針を公表した日" paraphrase "これを変更したときも、同様とする" en "date the amended policy was published"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«変更後の連携及び協働に係る方針を公表した日»
+attribute [provision "13_6_12/1", term "変更後の方針を遅滞なく公表した" paraphrase "これを変更したときも、同様とする" en "has published the amended policy without delay"] «銀行法施行規則».«第十三条の六の十二第一項の事実».«変更後の連携及び協働に係る方針を遅滞なく公表した»
 
 /-- 第一項第一号: 電子決済等代行業者との連携及び協働に係る基本方針。 -/
 @[provision "13_6_12/1/1"]
@@ -227,8 +240,7 @@ instance (x : «電子決済等代行業者との連携及び協働に係る方�
   unfold «第十三条の六の十二第一項第六号の事項»; infer_instance
 
 /-- 第一項: 方針が次に掲げる事項（第一号から第六号まで）について定めたものである。 -/
-@[provision "13_6_12/1", term "電子決済等代行業者との連携及び協働に係る方針"
-    en "policy on collaboration and cooperation with electronic payment intermediary service providers"]
+@[provision "13_6_12/1", term "次に掲げる事項について定めた" en "provides for the matters listed in the items"]
 def «第十三条の六の十二第一項の方針の事項を定めている»
     (x : «電子決済等代行業者との連携及び協働に係る方針の内容») : Prop :=
   «第十三条の六の十二第一項第一号の事項» x ∧ «第十三条の六の十二第一項第二号の事項» x ∧
@@ -241,8 +253,7 @@ instance (x : «電子決済等代行業者との連携及び協働に係る方�
 
 /-- 第一項: 銀行は、次に掲げる事項について定めた電子決済等代行業者との連携及び協働に係る方針を
 決定しなければならない。期限の定めはない。 -/
-@[provision "13_6_12/1", term "連携及び協働に係る方針の決定義務"
-    en "duty to adopt a collaboration policy"]
+@[provision "13_6_12/1", term "連携及び協働に係る方針を決定しなければならない" paraphrase "連携及び協働に係る方針を決定し" en "duty to adopt a collaboration policy"]
 def «連携及び協働に係る方針の決定義務» (x : «第十三条の六の十二第一項の事実») : Option Deadline :=
   if «銀行» x.«方針を決定すべき銀行» then some .continuing else none
 
@@ -259,8 +270,7 @@ instance (x : «第十三条の六の十二第一項の事実») :
 
 /-- 第一項: 銀行は、方針を決定したときは、遅滞なく、これをインターネットの利用その他の方法により
 公表しなければならない。 -/
-@[provision "13_6_12/1", term "連携及び協働に係る方針の公表義務"
-    en "duty to publish the collaboration policy"]
+@[provision "13_6_12/1", term "遅滞なく、これをインターネットの利用その他の方法により公表しなければならない" en "duty to publish the collaboration policy"]
 def «連携及び協働に係る方針の公表義務» (x : «第十三条の六の十二第一項の事実») : Option Deadline :=
   if «銀行» x.«方針を決定すべき銀行» ∧ x.«連携及び協働に係る方針を決定した» = true
   then some .withoutDelay else none
@@ -278,8 +288,7 @@ instance (x : «第十三条の六の十二第一項の事実») :
 
 /-- 第一項後段: 方針を変更したときも、同様とする（遅滞なく、変更後の方針をインターネットの利用
 その他の方法により公表しなければならない。）。 -/
-@[provision "13_6_12/1", term "変更後の連携及び協働に係る方針の公表義務"
-    en "duty to publish the amended collaboration policy"]
+@[provision "13_6_12/1", term "遅滞なく、これをインターネットの利用その他の方法により公表しなければならない" context "変更したとき" en "duty to publish the amended collaboration policy"]
 def «変更後の連携及び協働に係る方針の公表義務» (x : «第十三条の六の十二第一項の事実») :
     Option Deadline :=
   if «銀行» x.«方針を決定すべき銀行» ∧ x.«連携及び協働に係る方針を変更した» = true
@@ -314,6 +323,8 @@ structure «第十三条の六の十二第二項の事実» where
   営むことができるよう、体制の整備に努めたか（努力義務の履行。不確定概念）。 -/
   «識別符号等を取得することなく営むことができる体制の整備に努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_12/2", term "法第五十二条の六十一の十第一項の契約を締結しようとする" en "intends to conclude a contract under Article 52-61-10(1) of the Act"] «銀行法施行規則».«第十三条の六の十二第二項の事実».«法第五十二条の六十一の十第一項の契約を締結しようとする»
+attribute [provision "13_6_12/2", term "体制の整備に努めた" paraphrase "体制の整備に努めなければならない" en "has endeavoured to develop systems enabling the provider to conduct its business without obtaining users' identification codes"] «銀行法施行規則».«第十三条の六の十二第二項の事実».«識別符号等を取得することなく営むことができる体制の整備に努めた»
 
 /-- 第二項: 電子決済等代行業者との間で法第五十二条の六十一の十第一項の契約（相手方が当該銀行について法第二条
 第二十一項各号の行為を行うため締結すべき契約。同項の
@@ -335,8 +346,7 @@ instance (x : «第十三条の六の十二第二項の事実») :
 するときは、当該電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等
 を取得することなく当該銀行に係る電子決済等代行業を営むことができるよう、体制の整備に努めなければ
 ならない（努力義務。期限の定めはない。）。 -/
-@[provision "13_6_12/2", term "識別符号等を取得することなく営むことができる体制の整備の努力義務"
-    en "duty to endeavour to develop systems not requiring user credentials"]
+@[provision "13_6_12/2", term "体制の整備に努めなければならない" en "duty to endeavour to develop systems not requiring user credentials"]
 def «第十三条の六の十二第二項の体制整備の努力義務» (x : «第十三条の六の十二第二項の事実») :
     Option Deadline :=
   if «銀行» x.«契約を締結しようとする銀行» ∧

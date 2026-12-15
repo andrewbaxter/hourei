@@ -44,15 +44,16 @@ structure «第五十二条の二十一の二_共通業務の代行» where
   /-- 第二項: 内閣総理大臣の認可を受けた日（受けていなければ none）。 -/
   «共通業務の代行の認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_21_2/1", term "当該二以上の会社" en "the two or more companies on whose behalf the business is performed"] «銀行法».«第五十二条の二十一の二_共通業務の代行».«代わつて業務を行う相手方の会社の番号»
+attribute [provision "52_21_2/2", term "業務を行おうとする日" paraphrase "業務を行おうとするとき" en "date on which it intends to perform the business"] «銀行法».«第五十二条の二十一の二_共通業務の代行».«共通業務を行おうとする日»
+attribute [provision "52_21_2/2", term "内閣総理大臣の認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of receiving the authorization of the Prime Minister"] «銀行法».«第五十二条の二十一の二_共通業務の代行».«共通業務の代行の認可を受けた日»
 
 /-! ## 委任事項 -/
 
 /-- 第一項: 二以上の会社に共通する業務であつて、当該業務を当該銀行持株会社において行うことが当該
 銀行持株会社グループの業務の一体的かつ効率的な運営に資するものとして内閣府令で定めるもの
 （内閣府令が定める。）。 -/
-@[provision "52_21_2/1", term "一体的かつ効率的な運営に資するものとして内閣府令で定める業務"
-    en "common services specified by Cabinet Office Ordinance as conducive to integrated and efficient group operation"
-    status "delegated"]
+@[provision "52_21_2/1", term "業務の一体的かつ効率的な運営に資するものとして内閣府令で定めるもの" en "common services specified by Cabinet Office Ordinance as conducive to integrated and efficient group operation" status "delegated"]
 def «第五十二条の二十一の二_内閣府令で定める共通業務» (x : «第五十二条の二十一の二_共通業務の代行») : Prop :=
   x.«一体的かつ効率的な運営に資する共通業務として内閣府令で定めるものに該当する» = true
 
@@ -117,7 +118,7 @@ instance (x : «第五十二条の二十一の二_共通業務の代行») :
 /-- 第一項: 銀行持株会社は、前条第二項の規定にかかわらず、当該銀行持株会社の銀行持株会社グループに
 属する二以上の会社（銀行を含む場合に限る。）に共通する業務であつて内閣府令で定めるものを、当該
 二以上の会社に代わつて行うことができる。 -/
-@[provision "52_21_2/1", term "共通業務の代行" en "performing common services on behalf of group companies"]
+@[provision "52_21_2/1", term "二以上の会社に代わつて行うことができる" en "may perform the business on behalf of the two or more companies"]
 def «第五十二条の二十一の二第一項_共通業務を代わつて行うことができる»
     (x : «第五十二条の二十一の二_共通業務の代行») : Prop :=
   «第五十二条の二十一の二_経営管理を行う銀行持株会社» x ∧
@@ -145,7 +146,7 @@ instance (x : «第五十二条の二十一の二_共通業務の代行») :
 /-- 第二項: 銀行持株会社は、前項に規定する内閣府令で定める業務を行おうとするときは、あらかじめ、
 内閣総理大臣の認可を受けなければならない。ただし、内閣府令で定める軽易な業務については、この
 限りでない。 -/
-@[provision "52_21_2/2", term "共通業務の代行の認可" en "approval for performing common services"]
+@[provision "52_21_2/2", term "共通業務の代行の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "approval for performing common services"]
 def «第五十二条の二十一の二第二項_認可を受ける義務» (x : «第五十二条の二十一の二_共通業務の代行») :
     Option Deadline :=
   if «第五十二条の二十一の二_経営管理を行う銀行持株会社» x ∧

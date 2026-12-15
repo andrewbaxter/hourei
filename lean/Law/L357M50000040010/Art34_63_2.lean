@@ -47,6 +47,11 @@ structure «第三十四条の六十三の二の記載事項の記載» where
   /-- 第五号: 法第五十二条の三十六第一項の許可を受けた年月日を記載しているか。 -/
   «第三十四条の六十三の二_許可を受けた年月日を記載» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_2/1/1", term "銀行代理業者の商号、名称又は氏名を記載している" paraphrase "銀行代理業者の商号、名称又は氏名" en "has entered the trade name, name, or full name of the bank agent"] «銀行法施行規則».«第三十四条の六十三の二の記載事項の記載».«第三十四条の六十三の二_商号名称又は氏名を記載»
+attribute [provision "34_63_2/1/2", term "代表者の氏名又は名称を記載している" paraphrase "その代表者の氏名又は名称" en "has entered the name of the representative"] «銀行法施行規則».«第三十四条の六十三の二の記載事項の記載».«第三十四条の六十三の二_代表者の氏名又は名称を記載»
+attribute [provision "34_63_2/1/3", term "銀行代理業の内容を記載している" paraphrase "銀行代理業の内容" en "has entered the content of the bank agency services"] «銀行法施行規則».«第三十四条の六十三の二の記載事項の記載».«第三十四条の六十三の二_銀行代理業の内容を記載»
+attribute [provision "34_63_2/1/4", term "銀行代理業を営む営業所又は事務所の名称又は所在地を記載している" paraphrase "銀行代理業を営む営業所又は事務所の名称又は所在地" en "has entered the name or location of the business offices conducting bank agency services"] «銀行法施行規則».«第三十四条の六十三の二の記載事項の記載».«第三十四条の六十三の二_銀行代理業を営む営業所又は事務所の名称又は所在地を記載»
+attribute [provision "34_63_2/1/5", term "許可を受けた年月日を記載している" paraphrase "法第五十二条の三十六第一項の許可を受けた年月日" en "has entered the date of the permission under Article 52-36(1) of the Act"] «銀行法施行規則».«第三十四条の六十三の二の記載事項の記載».«第三十四条の六十三の二_許可を受けた年月日を記載»
 
 /-- 第二項: ある銀行代理業者の記載の中の、再委託の相手方（銀行代理業再受託者又は銀行代理業再委託者）一者に係る
 記載。 -/
@@ -57,6 +62,7 @@ structure «第三十四条の六十三の二の再委託の相手方の記載»
   /-- 当該相手方に係る前項各号に掲げる事項の記載。 -/
   «第三十四条の六十三の二_再委託の相手方に係る記載事項» : «第三十四条の六十三の二の記載事項の記載»
   deriving Repr, DecidableEq
+attribute [provision "34_63_2/2", term "再委託の相手方" paraphrase "当該銀行代理業再委託者が再委託を行う銀行代理業再受託者" en "re-entrustment counterparty"] «銀行法施行規則».«第三十四条の六十三の二の再委託の相手方の記載».«第三十四条の六十三の二_再委託の相手方の番号»
 
 /-- 第一項・第二項: 原簿における銀行代理業者一者についての記載。 -/
 @[provision "34_63_2/1"]
@@ -69,6 +75,7 @@ structure «第三十四条の六十三の二の銀行代理業者の記載» wh
   «第三十四条の六十三の二_再委託の相手方に係る記載の一覧» :
     List «第三十四条の六十三の二の再委託の相手方の記載»
   deriving Repr, DecidableEq
+attribute [provision "34_63_2/1", term "当該所属銀行に係る銀行代理業者" en "bank agent of the principal bank entered in the register"] «銀行法施行規則».«第三十四条の六十三の二の銀行代理業者の記載».«第三十四条の六十三の二_原簿に記載された銀行代理業者の番号»
 
 /-- 第一項・第二項: 所属銀行の原簿に関する事実。 -/
 @[provision "34_63_2/1"]
@@ -89,6 +96,7 @@ structure «第三十四条の六十三の二の営業所» where
   /-- 第二号: 当該営業所が外国に所在するか。 -/
   «第三十四条の六十三の二_営業所が外国に所在する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_2/3/2", term "外国に所在する" en "is located in a foreign country"] «銀行法施行規則».«第三十四条の六十三の二の営業所».«第三十四条の六十三の二_営業所が外国に所在する»
 
 /-- 第一項: 所属銀行の判断に用いる関係者（主体と議決権の保有）。 -/
 @[provision "34_63_2/1"]
@@ -161,8 +169,7 @@ instance (q : «主体») (e : «第三十四条の六十三の二の記載事�
 
 /-- 第一項: 所属銀行は、当該所属銀行に係る銀行代理業者 p に関し、法第五十二条の六十第一項の原簿に、次に掲げる
 事項を記載しなければならない。原簿を備え置く者が p の所属銀行であるとき、期限のない継続的な義務が生ずる。 -/
-@[provision "34_63_2/1", term "銀行代理業者の原簿への記載義務"
-    en "principal bank's duty to enter particulars of a bank agent in the register"]
+@[provision "34_63_2/1", term "銀行代理業者の原簿への記載義務" paraphrase "次に掲げる事項を記載しなければならない" en "principal bank's duty to enter particulars of a bank agent in the register"]
 def «第三十四条の六十三の二第一項の記載義務» (x : «第三十四条の六十三の二の原簿の事実») (p : «主体») :
     Option Deadline :=
   if «所属銀行» («第三十四条の六十三の二_主体と議決権の保有» x) p
@@ -241,8 +248,7 @@ instance (x : «第三十四条の六十三の二の原簿の事実») (p : «�
 
 /-- 第二項: 前項各号に掲げるもののほか、当該所属銀行に係る銀行代理業者 p が銀行代理業再委託者又は銀行代理業
 再受託者に該当する場合には、当該各号に掲げる事項を原簿に記載しなければならない。期限のない継続的な義務。 -/
-@[provision "34_63_2/2", term "再委託の相手方に係る原簿への記載義務"
-    en "principal bank's duty to enter particulars of re-entrustment counterparties in the register"]
+@[provision "34_63_2/2", term "再委託の相手方に係る原簿への記載義務" paraphrase "当該各号に掲げる事項を原簿に記載しなければならない" en "principal bank's duty to enter particulars of re-entrustment counterparties in the register"]
 def «第三十四条の六十三の二第二項の記載義務» (x : «第三十四条の六十三の二の原簿の事実») (p : «主体») :
     Option Deadline :=
   if «所属銀行» («第三十四条の六十三の二_主体と議決権の保有» x) p
@@ -280,7 +286,7 @@ instance (x : «第三十四条の六十三の二の原簿の事実») (p : «�
 /-- 第一項・第二項: 原簿が、関係者のうち当該所属銀行に係る銀行代理業者のすべてについて、第一項及び第二項の
 定めるところにより記載されている（法第五十二条の六十第一項の「内閣府令で定めるところにより」のうち記載事項
 の部分）。 -/
-@[provision "34_63_2/1", term "銀行代理業者の原簿の記載事項" en "particulars of the register of bank agents", defines «銀行法».«第五十二条の六十第一項_内閣府令で定めるところによる»]
+@[provision "34_63_2/1", term "銀行代理業者の原簿の記載事項" paraphrase "次に掲げる事項を記載しなければならない" en "particulars of the register of bank agents", defines «銀行法».«第五十二条の六十第一項_内閣府令で定めるところによる»]
 def «第三十四条の六十三の二_原簿の記載事項を満たす» (x : «第三十四条の六十三の二の原簿の事実») : Prop :=
   ∀ p ∈ («第三十四条の六十三の二_主体と議決権の保有» x).«主体»,
     «第三十四条の六十三の二第一項の記載義務を果たしている» x p ∧
@@ -310,8 +316,7 @@ instance (o : «第三十四条の六十三の二の営業所») : Decidable («
 
 /-- 第三項: 法第五十二条の六十第一項に規定する内閣府令で定める営業所は、次に掲げる営業所（所属銀行の無人の
 営業所、所属銀行の外国に所在する営業所）とする。 -/
-@[provision "34_63_2/3", term "原簿の備置きを要しない営業所（施行規則第三十四条の六十三の二第三項）"
-    en "business offices exempt from keeping the register of bank agents", defines «銀行法».«第五十二条の六十第一項_内閣府令で定める営業所»]
+@[provision "34_63_2/3", term "内閣府令で定める営業所" context "施行規則第三十四条の六十三の二第三項" en "business offices exempt from keeping the register of bank agents", defines «銀行法».«第五十二条の六十第一項_内閣府令で定める営業所»]
 def «第三十四条の六十三の二第三項_内閣府令で定める営業所» (o : «第三十四条の六十三の二の営業所») : Prop :=
   «第三十四条の六十三の二第三項第一号» o ∨ «第三十四条の六十三の二第三項第二号» o
 

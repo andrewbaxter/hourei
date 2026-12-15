@@ -28,8 +28,7 @@ namespace «銀行法»
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
 /-- 第一項: 内閣総理大臣の登録（電子決済等取扱業の登録）を受けた者である。 -/
-@[provision "52_60_3/1", term "電子決済等取扱業の登録"
-    en "registration for electronic payment handling services"]
+@[provision "52_60_3/1", term "内閣総理大臣の登録" context "電子決済等取扱業" en "registration for electronic payment handling services"]
 def «第五十二条の六十の三の登録を受けた者» (p : «主体») : Prop :=
   p.«処分».«第五十二条の六十の三の登録» = true
 
@@ -39,8 +38,7 @@ instance (p : «主体») : Decidable («第五十二条の六十の三の登録
 /-- 第一項: 登録を受けた者は、第五十二条の三十六第一項の規定にかかわらず（同項の許可を受けていなくても）、
 電子決済等取扱業を営むことができる。p は登録を受けて電子決済等取扱業を営む者であり、その営業は許可なく
 適法に営まれる。 -/
-@[provision "52_60_3/1", term "登録を受けて電子決済等取扱業を営むことができる"
-    en "may conduct electronic payment handling services upon registration"]
+@[provision "52_60_3/1", term "登録を受けて電子決済等取扱業を営むことができる" paraphrase "電子決済等取扱業を営むことができる" en "may conduct electronic payment handling services upon registration"]
 def «第五十二条の六十の三_登録により電子決済等取扱業を営むことができる» (w : «関係者») (p : «主体») :
     Prop :=
   «第五十二条の六十の三の登録を受けた者» p ∧ «電子決済等取扱業» w p.«営業»

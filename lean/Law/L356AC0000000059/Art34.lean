@@ -16,7 +16,7 @@ import Law.L356AC0000000059.Art57
   同条の `«催告の相手方たる債権者»` をそのまま用いる。）による。
 * 第三項の「第五十七条の規定による定款の定め」と「同条各号に掲げる公告方法」は第五十七条の
   `«第五十七条の事実»`（当該銀行とその定款で定めた公告方法）と `«第五十七条第一項各号に掲げる方法»` による。
-  当該銀行はその `«第五十七条_公告方法を定款で定める者»` とする。
+  当該銀行はその `«主体»` とする。
 * 事業の全部か一部かは第三十条の `«第三十条の譲渡される事業の範囲»` による。
 * 第一項の期間（異議を述べるべき期間）は公告で定めた末日で表し、第二項はその期間が公告の日
   及び各別の催告の日から一月を下らないこととする。
@@ -67,7 +67,7 @@ structure «会社法第四百六十八条の事業の全部の譲受けの事�
   deriving Repr, DecidableEq
 
 /-- 第五項: 財産の信託を受ける者に関する事実。 -/
-@[provision "34/5"]
+@[provision "34/5", party]
 structure «第三十四条第五項の財産の信託を受ける者» where
   /-- 信託会社又は信託業務を営む金融機関（当該銀行以外のもの）であるか（信託業法・金融機関の信託
   業務の兼営等に関する法律は未符号化）。 -/
@@ -87,7 +87,7 @@ inductive «第三十四条第五項の措置» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第四項・第五項: 当該銀行の債権者一人に関する事実。 -/
-@[provision "34/1"]
+@[provision "34/1", party, aspect «第三十四条_債権者の別»]
 structure «第三十四条の債権者» where
   /-- その債権者（預金者等であるか及び政令で定める債権者であるかを含む。）。 -/
   «第三十四条_債権者の別» : «催告の相手方たる債権者»
@@ -103,13 +103,17 @@ structure «第三十四条の債権者» where
   /-- 第五項: 当該銀行が当該債権者に対して講じた措置。 -/
   «第三十四条第五項_講じた措置» : List «第三十四条第五項の措置»
   deriving Repr, DecidableEq
+attribute [provision "34/1", term "知れている債権者である" paraphrase "知れている債権者" en "is a known creditor"] «銀行法».«第三十四条の債権者».«第三十四条_知れている債権者である»
+attribute [provision "34/1", term "各別に催告した日" paraphrase "各別にこれを催告しなければならない" en "date of individual notice to the creditor"] «銀行法».«第三十四条の債権者».«第三十四条_各別に催告した日»
+attribute [provision "34/5", term "異議を述べた日" paraphrase "異議を述べたとき" en "date on which the creditor stated an objection"] «銀行法».«第三十四条の債権者».«第三十四条_異議を述べた日»
+attribute [provision "34/5", term "講じた措置" paraphrase "弁済し、又は相当の担保を提供し" en "measure taken for the creditor"] «銀行法».«第三十四条の債権者».«第三十四条第五項_講じた措置»
 
 /-- 第三十四条の判断に必要な、銀行を当事者とする事業の譲渡又は譲受けの決議又は決定と、
 その後の公告・催告に関する事実。 -/
 @[provision "34/1"]
 structure «第三十四条の事実» where
   /-- 当該銀行とその定款で定めた公告方法（第五十七条）。当該銀行はその
-  `«第五十七条_公告方法を定款で定める者»` とする。 -/
+  `«主体»` とする。 -/
   «第三十四条_銀行と定款の公告方法» : «第五十七条の事実»
   /-- 当該銀行が事業を譲り渡すか譲り受けるか。 -/
   «第三十四条_銀行の立場» : «第三十四条_事業の譲渡又は譲受けにおける銀行の立場»
@@ -134,13 +138,21 @@ structure «第三十四条の事実» where
   /-- 当該銀行の債権者。 -/
   «第三十四条_債権者» : List «第三十四条の債権者»
   deriving Repr, DecidableEq
+attribute [provision "34/1", term "銀行の立場" paraphrase "銀行を当事者とする事業の全部の譲渡又は譲受け" en "whether the bank is the transferor or the acquirer"] «銀行法».«第三十四条の事実».«第三十四条_銀行の立場»
+attribute [provision "34/1", term "譲渡又は譲受けの対象となる事業の範囲" paraphrase "事業の全部の譲渡又は譲受け" en "scope of the business transferred or acquired (all or part)"] «銀行法».«第三十四条の事実».«第三十四条_譲渡又は譲受けの対象となる事業の範囲»
+attribute [provision "34/1", term "決議又は決定をした機関" paraphrase "取締役会の決議又は執行役の決定" en "body that made the resolution or decision"] «銀行法».«第三十四条の事実».«第三十四条_決議又は決定の機関»
+attribute [provision "34/1", term "決議又は決定の日" en "date of the resolution or decision"] «銀行法».«第三十四条の事実».«第三十四条_決議又は決定の日»
+attribute [provision "34/1", term "官報に公告した日" paraphrase "官報に公告し" en "date of the notice in the Official Gazette"] «銀行法».«第三十四条の事実».«第三十四条_官報に公告した日»
+attribute [provision "34/1", term "決議又は決定の要旨及び異議を述べるべき旨を掲げた" paraphrase "当該決議又は決定の要旨及び当該事業の全部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨" en "the notice stated the gist of the resolution or decision and that creditors with objections should state them within a certain period"] «銀行法».«第三十四条の事実».«第三十四条_公告に決議又は決定の要旨及び異議を述べるべき旨を掲げた»
+attribute [provision "34/1", term "異議を述べるべき期間の末日" paraphrase "一定の期間内に異議を述べるべき" en "last day of the period for stating objections"] «銀行法».«第三十四条の事実».«第三十四条_異議を述べるべき期間の末日»
+attribute [provision "34/3", term "官報のほかに公告をした方法" paraphrase "同条各号に掲げる公告方法" en "method of public notice used in addition to the Official Gazette"] «銀行法».«第三十四条の事実».«第三十四条_官報のほかに公告をした方法»
 
 /-! ## 第一項 決議又は決定 -/
 
 /-- 第一項: 当該銀行。 -/
 @[provision "34/1"]
 def «第三十四条の当該銀行» (x : «第三十四条の事実») : «主体» :=
-  x.«第三十四条_銀行と定款の公告方法».«第五十七条_公告方法を定款で定める者»
+  x.«第三十四条_銀行と定款の公告方法».«主体»
 
 -- PLACEHOLDER 417AC0000000086:468 «会社法第四百六十八条により株主総会の決議によらない事業の全部の譲受け»
 /-- 会社法第四百六十八条（事業譲渡等の承認を要しない場合）の規定により同法第四百六十七条第一項
@@ -159,8 +171,7 @@ instance (y : «会社法第四百六十八条の事業の全部の譲受けの�
 /-- 第一項: 銀行を当事者とする事業の全部の譲渡又は譲受けについて株主総会の決議（会社法第四百六十八条の
 規定により同法第四百六十七条第一項の決議によらずに事業の全部の譲受けを行う場合には、取締役会の決議
 又は執行役の決定）がされたとき。 -/
-@[provision "34/1", term "事業の全部の譲渡又は譲受けの決議又は決定がされたとき"
-    en "when a resolution or decision on the transfer or acquisition of the entire business is made"]
+@[provision "34/1", term "事業の全部の譲渡又は譲受けの決議又は決定がされたとき" paraphrase "事業の全部の譲渡又は譲受けについて株主総会の決議" en "when a resolution or decision on the transfer or acquisition of the entire business is made"]
 def «第三十四条第一項の決議又は決定がされたとき» (x : «第三十四条の事実») : Prop :=
   «銀行» («第三十四条の当該銀行» x) ∧
   x.«第三十四条_譲渡又は譲受けの対象となる事業の範囲» = .«全部» ∧
@@ -181,8 +192,7 @@ def «第三十四条第一項の公告及び催告の期間» : Period := .week
 
 /-- 第一項: 当該銀行は、当該決議又は決定の日から二週間以内に、当該決議又は決定の要旨及び当該事業の全部の
 譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨を官報に公告しなければならない。 -/
-@[provision "34/1", term "事業の全部の譲渡又は譲受けの官報公告"
-    en "official gazette notice of the transfer or acquisition of the entire business"]
+@[provision "34/1", term "事業の全部の譲渡又は譲受けの官報公告" paraphrase "異議を述べるべき旨を官報に公告し" en "official gazette notice of the transfer or acquisition of the entire business"]
 def «第三十四条第一項_官報公告義務» (x : «第三十四条の事実») : Option Deadline :=
   if «第三十四条第一項の決議又は決定がされたとき» x then
     some (Deadline.within x.«第三十四条_決議又は決定の日» «第三十四条第一項の公告及び催告の期間»)
@@ -213,8 +223,7 @@ instance (x : «第三十四条の事実») (m : «第五十七条_公告方法�
 
 /-- 第三項: 第一項の規定にかかわらず、銀行が、同項の規定による公告を、官報のほか、第五十七条の規定による
 定款の定めに従い、同条各号に掲げる公告方法によりするときは、同項の各別の催告は、することを要しない。 -/
-@[provision "34/3", term "各別の催告を要しない場合（第三十四条第三項）"
-    en "case where individual notice is not required (Article 34(3))"]
+@[provision "34/3", term "各別の催告を要しない場合" context "第三十四条第三項" paraphrase "同項の各別の催告は、することを要しない" en "case where individual notice is not required (Article 34(3))"]
 def «第三十四条第三項_各別の催告を要しない» (x : «第三十四条の事実») : Prop :=
   «銀行» («第三十四条の当該銀行» x) ∧
   x.«第三十四条_官報に公告した日».isSome ∧
@@ -237,8 +246,7 @@ instance (c : «第三十四条の債権者») : Decidable («第三十四条第
 
 /-- 第一項: 当該銀行は、当該決議又は決定の日から二週間以内に、預金者等その他政令で定める債権者以外の
 知れている債権者には、各別に（公告と同じ事項を）催告しなければならない。第三項の場合は要しない。 -/
-@[provision "34/1", term "知れている債権者への各別の催告"
-    en "individual notice to known creditors"]
+@[provision "34/1", term "知れている債権者への各別の催告" paraphrase "知れている債権者には、各別にこれを催告しなければならない" en "individual notice to known creditors"]
 def «第三十四条第一項_各別の催告義務» (x : «第三十四条の事実») (c : «第三十四条の債権者») :
     Option Deadline :=
   if «第三十四条第一項の決議又は決定がされたとき» x ∧ «第三十四条第一項_各別に催告すべき債権者» c ∧
@@ -263,8 +271,7 @@ def «第三十四条第二項の最短期間» : Period := .months 1
 
 /-- 第二項: 前項の期間（異議を述べるべき期間）は、一月を下つてはならない。期間の末日は、公告の日及び
 各別の催告の日のそれぞれから一月の期間の末日以後でなければならない。 -/
-@[provision "34/2", term "異議を述べるべき期間が一月を下らない"
-    en "objection period not shorter than one month"]
+@[provision "34/2", term "異議を述べるべき期間が一月を下らない" paraphrase "前項の期間は、一月を下つてはならない" en "objection period not shorter than one month"]
 def «第三十四条第二項_期間が一月を下らない» (x : «第三十四条の事実») : Prop :=
   «第三十四条第一項の決議又は決定がされたとき» x →
     (∀ f ∈ x.«第三十四条_官報に公告した日».toList,
@@ -288,8 +295,7 @@ instance (x : «第三十四条の事実») (c : «第三十四条の債権者»
 
 /-- 第四項: 債権者が第一項の期間内に異議を述べなかつたときは、当該債権者は、当該事業の全部の譲渡又は
 譲受けについて承認したものとみなす。 -/
-@[provision "34/4", term "事業の全部の譲渡又は譲受けを承認したものとみなす"
-    en "deemed approval of the transfer or acquisition of the entire business"]
+@[provision "34/4", term "当該事業の全部の譲渡又は譲受けについて承認したものとみなす" en "is deemed to have approved the transfer or acquisition of the entire business"]
 def «第三十四条第四項_承認したものとみなす» (x : «第三十四条の事実») (c : «第三十四条の債権者») : Prop :=
   «第三十四条第一項の決議又は決定がされたとき» x ∧ ¬ «第三十四条_期間内に異議を述べた» x c
 
@@ -357,8 +363,7 @@ instance (c : «第三十四条の債権者») : Decidable («第三十四条第
 若しくは当該債権者に弁済を受けさせることを目的として信託会社若しくは信託業務を営む他の金融機関に
 相当の財産を信託しなければならない（期限の定めがない。）。ただし、当該事業の全部の譲渡又は譲受けを
 しても当該債権者を害するおそれがないときは、この限りでない。 -/
-@[provision "34/5", term "異議を述べた債権者に対する弁済等"
-    en "payment or security to an objecting creditor"]
+@[provision "34/5", term "異議を述べた債権者に対する弁済等" paraphrase "弁済し、又は相当の担保を提供し" en "payment or security to an objecting creditor"]
 def «第三十四条第五項_弁済等の義務» (x : «第三十四条の事実») (c : «第三十四条の債権者») :
     Option Deadline :=
   if «第三十四条第一項の決議又は決定がされたとき» x ∧ «第三十四条_期間内に異議を述べた» x c ∧

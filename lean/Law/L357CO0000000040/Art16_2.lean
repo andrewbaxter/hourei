@@ -55,6 +55,7 @@ structure «第十六条の二の取引又は行為の事実» where
   /-- 取引又は行為の類型。 -/
   «第十六条の二の取引又は行為の類型» : «第十六条の二の取引又は行為の類型»
   deriving Repr, DecidableEq
+attribute [provision "16_2/1", term "政令で定める取引又は行為" en "type of transaction or act specified by Cabinet Order"] «銀行法施行令».«第十六条の二の取引又は行為の事実».«第十六条の二の取引又は行為の類型»
 
 /-- 取引又は行為の前の関係者（法第五十二条の十七の事実による。）。 -/
 @[provision "16_2/1"]
@@ -67,7 +68,7 @@ def «第十六条の二_当該会社の番号» (x : «第十六条の二の取
   x.«第十六条の二の銀行持株会社認可等の事実».«持株会社となる会社の番号»
 
 /-- 第一項各号: 取引又は行為の前の関係者において、当該会社が会社（法第二条）である。 -/
-@[provision "16_2/1", term "当該会社（銀行持株会社）" en "the company concerned (bank holding company)"]
+@[provision "16_2/1", term "当該会社" context "銀行持株会社" en "the company concerned (bank holding company)"]
 def «第十六条の二_当該会社である» (x : «第十六条の二の取引又は行為の事実») : Prop :=
   ∃ p ∈ («第十六条の二_取引又は行為の前の関係者» x).«主体»,
     p.«番号» = «第十六条の二_当該会社の番号» x ∧ «会社» p
@@ -78,7 +79,7 @@ instance (x : «第十六条の二の取引又は行為の事実») : Decidable 
 /-! ## 第一号 議決権の取得 -/
 
 /-- 第一項第一号括弧書: 担保権の実行による株式又は持分の取得その他の内閣府令で定める事由（委任事項）。 -/
-@[provision "16_2/1/1", term "担保権の実行による株式又は持分の取得その他の内閣府令で定める事由（第十六条の二）"
+@[provision "16_2/1/1", term "担保権の実行による株式又は持分の取得その他の内閣府令で定める事由" context "第十六条の二"
     en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares or equity by enforcement of a security interest (Art. 16-2)"
     status "delegated"]
 def «第十六条の二_内閣府令で定める事由» (x : «第十六条の二の取引又は行為の事実») : Prop :=
@@ -157,7 +158,7 @@ instance (x : «第十六条の二の取引又は行為の事実») :
 
 /-- 第一項: 法第五十二条の十七第一項第三号に規定する政令で定める取引又は行為は、次に掲げる取引又は行為
 （第一号から第四号まで）とする。 -/
-@[provision "16_2/1", term "政令で定める取引又は行為（第十六条の二）"
+@[provision "16_2/1", term "政令で定める取引又は行為" context "第十六条の二"
     en "transactions or acts specified by Cabinet Order (Art. 16-2)"]
 def «第十六条の二第一項の取引又は行為» (x : «第十六条の二の取引又は行為の事実») : Prop :=
   «第十六条の二第一号の取得» x ∨ «第十六条の二第二号の合併» x ∨

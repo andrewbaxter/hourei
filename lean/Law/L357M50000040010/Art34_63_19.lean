@@ -64,6 +64,10 @@ structure «第三十四条の六十三の十九_顧客に関する情報» wher
   /-- 第一項〜第三項: 当該情報を取り扱う業務。 -/
   «第三十四条の六十三の十九_情報を取り扱う業務» : List «第三十四条の六十三の十九_業務の別»
   deriving Repr, DecidableEq
+attribute [provision "34_63_19/1", term "情報の対象" paraphrase "顧客の預金等又は為替取引に関する情報その他の顧客の金融取引又は資産に関する" en "subject matter of the information"] «銀行法施行規則».«第三十四条の六十三の十九_顧客に関する情報».«第三十四条の六十三の十九_情報の対象»
+attribute [provision "34_63_19/1", term "役員又は使用人が職務上知り得た" en "was learned by an officer or employee in the course of duties"] «銀行法施行規則».«第三十四条の六十三の十九_顧客に関する情報».«第三十四条の六十三の十九_役員又は使用人が職務上知り得た»
+attribute [provision "34_63_19/2", term "情報を知り得た業務" paraphrase "その兼業業務上知り得た" en "business in the course of which the information was learned"] «銀行法施行規則».«第三十四条の六十三の十九_顧客に関する情報».«第三十四条の六十三の十九_情報を知り得た業務»
+attribute [provision "34_63_19/1", term "情報を取り扱う業務" paraphrase "電子決済等取扱業において取り扱う" en "business in which the information is handled"] «銀行法施行規則».«第三十四条の六十三の十九_顧客に関する情報».«第三十四条の六十三の十九_情報を取り扱う業務»
 
 /-- 電子決済等取扱業者とその取り扱う顧客に関する情報及び措置に関する事実。 -/
 @[provision "34_63_19/1"]
@@ -172,9 +176,7 @@ instance (x : «第三十四条の六十三の十九の事実») :
 /-- 第一項: 非公開金融情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置（判断を要する。）を講じて
 いる。主体を問わない措置の内容。 -/
-@[provision "34_63_19/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置（電子決済等取扱業者）"
-    en "measures ensuring non-public financial information is not used in concurrent business without consent (electronic payment handling service provider)"
-    status "open"]
+@[provision "34_63_19/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置" context "電子決済等取扱業者" paraphrase "兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）に利用されないことを確保するための措置" en "measures ensuring non-public financial information is not used in concurrent business without consent" status "open"]
 def «第三十四条の六十三の十九第一項の措置を講じている» (x : «第三十四条の六十三の十九の事実») : Prop :=
   x.«第三十四条の六十三の十九_非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている» = true
 
@@ -185,8 +187,7 @@ instance (x : «第三十四条の六十三の十九の事実») :
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業において取り扱う顧客に関する非公開金融情報が、事前に適切な方法に
 より当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置を講じなければならない（期限の定めが
 ないので継続的な義務）。 -/
-@[provision "34_63_19/1", term "非公開金融情報の兼業業務への利用に係る措置義務（電子決済等取扱業者）"
-    en "duty on use of non-public financial information in concurrent business (electronic payment handling service provider)"]
+@[provision "34_63_19/1", term "非公開金融情報の兼業業務への利用に係る措置義務" context "電子決済等取扱業者" paraphrase "当該顧客の同意を得ることなく兼業業務" en "duty on use of non-public financial information in concurrent business"]
 def «第三十四条の六十三の十九第一項の措置義務» (w : «関係者») (x : «第三十四条の六十三の十九の事実») :
     Option Deadline :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w x ∧ «第三十四条の六十三の十九第一項の情報を取り扱う» x then
@@ -230,9 +231,7 @@ instance (x : «第三十四条の六十三の十九の事実») :
 /-- 第二項: 非公開情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置（判断を要する。）を
 講じている。主体を問わない措置の内容。 -/
-@[provision "34_63_19/2", term "非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置"
-    en "measures ensuring non-public information is not used in electronic payment handling services without consent"
-    status "open"]
+@[provision "34_63_19/2", term "非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置" paraphrase "同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置" en "measures ensuring non-public information is not used in electronic payment handling services without consent" status "open"]
 def «第三十四条の六十三の十九第二項の措置を講じている» (x : «第三十四条の六十三の十九の事実») : Prop :=
   x.«第三十四条の六十三の十九_非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置を講じている» =
     true
@@ -244,8 +243,7 @@ instance (x : «第三十四条の六十三の十九の事実») :
 /-- 第二項: 電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に適切な方法により当該顧客の
 同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置を講じなければならない（期限の定めがないので
 継続的な義務）。 -/
-@[provision "34_63_19/2", term "非公開情報の電子決済等取扱業への利用に係る措置義務"
-    en "duty on use of non-public information in electronic payment handling services"]
+@[provision "34_63_19/2", term "非公開情報の電子決済等取扱業への利用に係る措置義務" paraphrase "電子決済等取扱業に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public information in electronic payment handling services"]
 def «第三十四条の六十三の十九第二項の措置義務» (w : «関係者») (x : «第三十四条の六十三の十九の事実») :
     Option Deadline :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w x ∧
@@ -280,9 +278,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の十九の事�
 /-- 第三項: 非公開情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく委託銀行に提供されないことを確保するための措置（判断を要する。）を講じて
 いる。主体を問わない措置の内容。 -/
-@[provision "34_63_19/3", term "非公開情報が同意なく委託銀行に提供されないことを確保するための措置"
-    en "measures ensuring non-public information is not provided to the entrusting bank without consent"
-    status "open"]
+@[provision "34_63_19/3", term "非公開情報が同意なく委託銀行に提供されないことを確保するための措置" paraphrase "委託銀行に提供されないことを確保するための措置" en "measures ensuring non-public information is not provided to the entrusting bank without consent" status "open"]
 def «第三十四条の六十三の十九第三項の措置を講じている» (x : «第三十四条の六十三の十九の事実») : Prop :=
   x.«第三十四条の六十三の十九_非公開情報が同意なく委託銀行に提供されないことを確保するための措置を講じている» = true
 
@@ -293,8 +289,7 @@ instance (x : «第三十四条の六十三の十九の事実») :
 /-- 第三項: 電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に適切な方法により当該顧客の
 同意を得ることなく委託銀行に提供されないことを確保するための措置を講じなければならない（期限の定めがないので継続的な
 義務）。 -/
-@[provision "34_63_19/3", term "非公開情報の委託銀行への提供に係る措置義務"
-    en "duty on provision of non-public information to the entrusting bank"]
+@[provision "34_63_19/3", term "非公開情報の委託銀行への提供に係る措置義務" paraphrase "委託銀行に提供されないことを確保するための措置を講じなければならない" en "duty on provision of non-public information to the entrusting bank"]
 def «第三十四条の六十三の十九第三項の措置義務» (w : «関係者») (x : «第三十四条の六十三の十九の事実») :
     Option Deadline :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w x ∧ «第三十四条の六十三の十九_委託銀行がある» w x ∧

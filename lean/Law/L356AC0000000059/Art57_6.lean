@@ -156,6 +156,9 @@ structure «第五十七条の六の事実» where
   /-- 速やかに通知したか（評価を要する。）。 -/
   «第五十七条の六_速やかに通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "57_6/1", term "通知の契機となる処分又は届出" paraphrase "次に掲げる処分をしたとき" en "disposition or notification giving rise to the notice"] «銀行法».«第五十七条の六の事実».«第五十七条の六_通知の契機»
+attribute [provision "57_6/1", term "その旨を財務大臣に通知した日" paraphrase "その旨を財務大臣に通知するものとする" en "date of notifying the Minister of Finance"] «銀行法».«第五十七条の六の事実».«第五十七条の六_財務大臣に通知した日»
+attribute [provision "57_6/1", term "速やかに通知した" paraphrase "速やかに、その旨を財務大臣に通知する" en "notified promptly"] «銀行法».«第五十七条の六の事実».«第五十七条の六_速やかに通知した»
 
 /-! ## 各号 -/
 
@@ -261,9 +264,7 @@ instance (p : «第五十七条の六の処分») : Decidable («第五十七条
 /-! ## 第一項後段 届出 -/
 
 /-- 第一項後段括弧書: 第五十三条第一項第八号に係るもののうち内閣府令・財務省令で定めるもの（委任事項）。 -/
-@[provision "57_6/1", term "第五十七条の六の内閣府令・財務省令で定める届出"
-    en "notifications specified by Cabinet Office Order and Ministry of Finance Order under Article 57-6"
-    status "delegated"]
+@[provision "57_6/1", term "同項第八号に係るもののうち内閣府令・財務省令で定めるもの" context "第五十七条の六" en "notifications specified by Cabinet Office Order and Ministry of Finance Order under Article 57-6" status "delegated"]
 def «第五十七条の六_内閣府令・財務省令で定める届出» (f : «第五十七条の六の届出の事実») : Prop :=
   f.«第五十七条の六_内閣府令・財務省令で定める届出に該当する»
 
@@ -298,7 +299,7 @@ instance (x : «第五十七条の六の事実») : Decidable («第五十七条
 /-- 第一項: 内閣総理大臣は、次に掲げる処分をしたときは、速やかに、その旨を財務大臣に通知するものとする。
 第五十三条第一項の規定による届出（同項第八号に係るもののうち内閣府令・財務省令で定めるものに限る。）が
 あつたときも、同様とする。 -/
-@[provision "57_6/1", term "財務大臣への通知" en "notification to the Minister of Finance"]
+@[provision "57_6/1", term "財務大臣への通知" paraphrase "速やかに、その旨を財務大臣に通知するものとする" en "notification to the Minister of Finance"]
 def «第五十七条の六_財務大臣への通知義務» (x : «第五十七条の六の事実») : Option Deadline :=
   if «第五十七条の六_通知を要する» x then some .promptly else none
 

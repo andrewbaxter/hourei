@@ -46,6 +46,9 @@ structure «第十四条の十一の九_種類及び内容の提示» where
   /-- 第二号: 相手方にファイルへの記録の方式を示したか。 -/
   «第十四条の十一の九_ファイルへの記録の方式を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_9/1/1", term "示した記載事項の提供の方法" paraphrase "前条第一項各号" en "method of providing the stated matters that was indicated"] «銀行法施行規則».«第十四条の十一の九_種類及び内容の提示».«第十四条の十一の九_示した提供の方法»
+attribute [provision "14_11_9/1/1", term "示した同意を得る方法" paraphrase "第十四条の十一の九の三第一項各号に掲げる方法" en "method of obtaining consent that was indicated"] «銀行法施行規則».«第十四条の十一の九_種類及び内容の提示».«第十四条の十一の九_示した同意を得る方法»
+attribute [provision "14_11_9/1/2", term "ファイルへの記録の方式を示した" paraphrase "ファイルへの記録の方式" en "has indicated the method of recording in files"] «銀行法施行規則».«第十四条の十一の九_種類及び内容の提示».«第十四条の十一の九_ファイルへの記録の方式を示した»
 
 /-! ## 各号 -/
 
@@ -101,8 +104,7 @@ instance (x : «第十四条の十一の九_種類及び内容の提示») :
 
 /-- 第一項: 令第四条の三第一項及び第四条の四第一項の規定により示すべき方法の種類及び内容は、次に
 掲げる事項（第一号及び第二号）とする。銀行が示すべき種類及び内容をすべて示した。 -/
-@[provision "14_11_9/1", term "示すべき電磁的方法の種類及び内容"
-    en "type and content of the electronic or magnetic means to be indicated"]
+@[provision "14_11_9/1", term "示すべき方法の種類及び内容" en "type and content of the means to be indicated"]
 def «第十四条の十一の九第一項_示すべき種類及び内容を示した»
     (x : «第十四条の十一の九_種類及び内容の提示») : Prop :=
   «第十四条の十一の九第一項第一号_銀行が使用する方法を示した» x ∧

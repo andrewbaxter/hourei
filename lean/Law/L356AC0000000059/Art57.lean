@@ -43,10 +43,11 @@ structure «第五十七条の事実» where
   /-- 関係する主体と議決権の保有（銀行持株会社であるかの判断に用いる。）。 -/
   «第五十七条の関係者» : «関係者»
   /-- 公告方法を定款で定める者（関係者のうちの一）。 -/
-  «第五十七条_公告方法を定款で定める者» : «主体»
+  «主体» : «主体»
   /-- 定款で公告方法として定めている方法。 -/
   «第五十七条_定款で定めた公告方法» : List «第五十七条_公告方法»
   deriving Repr, DecidableEq
+attribute [provision "57/1", term "公告方法" en "method of public notice"] «銀行法».«第五十七条の事実».«第五十七条_定款で定めた公告方法»
 
 /-! ## 各号 -/
 
@@ -94,16 +95,15 @@ instance (m : «第五十七条_公告方法») : Decidable («第五十七条�
 
 /-- 第一項: 銀行は、公告方法として、各号に掲げる方法のいずれかを定款で定めなければならない（期限の定めの
 ない継続的な義務）。 -/
-@[provision "57/1", term "銀行の公告方法の定款の定め" en "bank's articles specifying the method of public notice"]
+@[provision "57/1", term "銀行の公告方法の定款の定め" paraphrase "公告方法として、次に掲げる方法のいずれかを定款で定めなければならない" en "bank's articles specifying the method of public notice"]
 def «第五十七条第一項_銀行の公告方法を定款で定める義務» (x : «第五十七条の事実») : Option Deadline :=
-  if «銀行» x.«第五十七条_公告方法を定款で定める者» then some .continuing else none
+  if «銀行» x.«主体» then some .continuing else none
 
 /-- 第一項: 銀行持株会社は、公告方法として、各号に掲げる方法のいずれかを定款で定めなければならない（期限の
 定めのない継続的な義務）。 -/
-@[provision "57/1", term "銀行持株会社の公告方法の定款の定め"
-    en "bank holding company's articles specifying the method of public notice"]
+@[provision "57/1", term "銀行持株会社の公告方法の定款の定め" paraphrase "公告方法として、次に掲げる方法のいずれかを定款で定めなければならない" en "bank holding company's articles specifying the method of public notice"]
 def «第五十七条第一項_銀行持株会社の公告方法を定款で定める義務» (x : «第五十七条の事実») : Option Deadline :=
-  if «銀行持株会社» x.«第五十七条の関係者» x.«第五十七条_公告方法を定款で定める者» then some .continuing
+  if «銀行持株会社» x.«第五十七条の関係者» x.«主体» then some .continuing
   else none
 
 /-- 第一項: 定款で各号に掲げる方法のいずれかを公告方法として定めている。 -/

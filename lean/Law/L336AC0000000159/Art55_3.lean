@@ -31,7 +31,7 @@ inductive «第五十五条の三の事案» where
 namespace «第五十五条の三»
 
 /-- 第一項: 第三十五条の三の四十九又は第三十五条の十九第二項の規定に違反した者である（事案 a が違反である。）。 -/
-@[provision "55_3/1", term "第五十五条の三の過料に該当する者" en "person subject to a non-penal fine under Article 55-3"]
+@[provision "55_3/1", term "第三十五条の三の四十九又は第三十五条の十九第二項の規定に違反した者" en "person who has violated Article 35-3-49 or Article 35-19, paragraph 2"]
 def «第一項に該当する» (a : «第五十五条の三の事案») : Prop :=
   match a with
   | .«第三十五条の三の四十九» d x => «第三十五条の三の四十九».«名称の使用制限に違反する» d x

@@ -65,6 +65,8 @@ structure «更新の申請» where
   /-- 第五項: 納めた手数料の額（納めていなければ none）。 -/
   «納めた手数料の額» : Option Nat
   deriving Repr, DecidableEq
+attribute [provision "35_3_27/3", term "更新の申請の日" paraphrase "第一項の更新の申請があつた場合" en "date of the renewal application"] «割賦販売法».«第三十五条の三の二十七».«更新の申請».«更新の申請の日»
+attribute [provision "35_3_27/5", term "納めた手数料の額" paraphrase "政令で定める額の手数料を納めなければならない" en "amount of the fee paid"] «割賦販売法».«第三十五条の三の二十七».«更新の申請».«納めた手数料の額»
 
 /-- 第五項: 政令の定め。 -/
 @[provision "35_3_27/5"]
@@ -83,12 +85,12 @@ structure «事実» where
   /-- 第五項の政令の定め。 -/
   «手数料の政令» : «手数料の定め»
   deriving Repr, DecidableEq
+attribute [provision "35_3_27/3", term "登録の有効期間の始まり" paraphrase "登録の有効期間" en "start of the current period of validity of the registration"] «割賦販売法».«第三十五条の三の二十七».«事実».«有効期間の始まり»
 
 /-! ## 第一項・第四項 有効期間 -/
 
 /-- 第一項: 登録は三年ごとにその更新を受けなければならない（三年）。 -/
-@[provision "35_3_27/1", term "登録の更新の期間（個別信用購入あつせん業者）"
-    en "renewal period of registration (individual credit purchase intermediary)"]
+@[provision "35_3_27/1", term "登録の更新の期間" context "個別信用購入あつせん業者" paraphrase "三年ごとにその更新を受けなければ" en "renewal period of registration"]
 def «更新の期間» : Period := .years 3
 
 /-- 第一項: 当初の登録の有効期間の満了の日（登録の日から三年。初日不算入。）。 -/
@@ -103,7 +105,7 @@ def «更新後の登録の有効期間の満了の日» («従前の満了の�
   Period.endFrom («従前の満了の日».addDays 1) «更新の期間»
 
 /-- 第三項: 第一項の期間（「登録の有効期間」）の満了の日。 -/
-@[provision "35_3_27/3", term "登録の有効期間（個別信用購入あつせん業者）"
+@[provision "35_3_27/3", term "登録の有効期間" context "個別信用購入あつせん業者"
     en "period of validity of registration (individual credit purchase intermediary)"]
 def «登録の有効期間の満了の日» (x : «事実») : Date :=
   match x.«有効期間の始まり» with
@@ -121,22 +123,21 @@ def «更新の申請に対する処分の日» (a : «更新の申請») : Opti
 /-- 第一項・第三項: 第一項の更新の申請があつた（第三十五条の三の二十四の準用により申請書を提出した者が、登録の
 有効期間の満了の日までに申請をした。）。 -/
 @[provision "35_3_27/3"]
-def «更新の申請があつた» (x : «事実») (a : «更新の申請») : Prop :=
+def «更新の申請があつた» («満了の日» : Date) (a : «更新の申請») : Prop :=
   «第三十五条の三の二十六».«第三十五条の三の二十四第一項の申請書を提出した者»
     a.«更新の申請の登録及び通知».«申請の審査» ∧
-  a.«更新の申請の日» ≤ «登録の有効期間の満了の日» x
+  a.«更新の申請の日» ≤ «満了の日»
 
-instance (x : «事実») (a : «更新の申請») : Decidable («更新の申請があつた» x a) := by
+instance («満了の日» : Date) (a : «更新の申請») : Decidable («更新の申請があつた» «満了の日» a) := by
   unfold «更新の申請があつた»; infer_instance
 
 /-- 第三項: 第一項の更新の申請があつた場合において、登録の有効期間の満了の日までにその申請に対する処分がされない
 ときは、従前の登録は、登録の有効期間の満了後もその処分がされるまでの間は、なおその効力を有する（基準日に
 ついて）。 -/
-@[provision "35_3_27/3", term "処分がされるまでの間の従前の登録の効力（個別信用購入あつせん業者）"
-    en "continued validity of the prior registration pending disposition (individual credit purchase intermediary)"]
+@[provision "35_3_27/3", term "処分がされるまでの間の従前の登録の効力" context "個別信用購入あつせん業者" paraphrase "その処分がされるまでの間は、なおその効力を有する" en "continued validity of the prior registration pending disposition"]
 def «第三項_従前の登録がなお効力を有する» («基準日» : Date) (x : «事実») : Prop :=
   ∃ a ∈ x.«更新の申請».toList,
-    «更新の申請があつた» x a ∧
+    «更新の申請があつた» («登録の有効期間の満了の日» x) a ∧
     «登録の有効期間の満了の日» x < «基準日» ∧
     ∀ d, «更新の申請に対する処分の日» a = some d → «登録の有効期間の満了の日» x < d ∧ «基準日» < d
 
@@ -148,7 +149,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («第三項_従前
 @[provision "35_3_27/4"]
 def «更新後の登録が効力を有する» («基準日» : Date) (x : «事実») : Prop :=
   ∃ a ∈ x.«更新の申請».toList,
-    «更新の申請があつた» x a ∧
+    «更新の申請があつた» («登録の有効期間の満了の日» x) a ∧
     ∃ d, «第三十五条の三の二十五».«第三十五条の三の二十三の登録をした日» a.«更新の申請の登録及び通知» = some d ∧
       d ≤ «基準日» ∧ «基準日» ≤ «更新後の登録の有効期間の満了の日» («登録の有効期間の満了の日» x)
 
@@ -158,7 +159,7 @@ instance («基準日» : Date) (x : «事実») : Decidable («更新後の登�
 /-- 第一項: 第三十五条の三の二十三の登録は、三年ごとにその更新を受けなければ、その期間の経過によつて、その効力を
 失う。基準日に効力を失つている: 登録の有効期間の満了の日を過ぎ、第三項により従前の登録がなお効力を有するもの
 でも、更新後の登録が効力を有するものでもない。 -/
-@[provision "35_3_27/1", term "登録の更新（個別信用購入あつせん業者）"
+@[provision "35_3_27/1", term "登録の更新" context "個別信用購入あつせん業者"
     en "renewal of registration (individual credit purchase intermediary)"]
 def «期間の経過によつて効力を失つている» («基準日» : Date) (x : «事実») : Prop :=
   «登録の有効期間の満了の日» x < «基準日» ∧
@@ -282,24 +283,22 @@ instance (a : «更新の申請») : Decidable («第三十五条の三の二十
 /-! ## 第五項 手数料 -/
 
 /-- 第五項: 実費を勘案して政令で定める額（割賦販売法施行令が定める。）。 -/
-@[provision "35_3_27/5", term "登録の更新の手数料の額（個別信用購入あつせん業者）"
-    en "renewal fee (individual credit purchase intermediary)" status "delegated"]
+@[provision "35_3_27/5", term "実費を勘案して政令で定める額" context "個別信用購入あつせん業者の登録の更新" en "amount of the renewal fee" status "delegated"]
 def «手数料の額» (g : «手数料の定め») : Nat := g.«登録の更新の手数料として政令で定める額»
 
 /-- 第五項: 第一項の登録の更新を受けようとする者（第三十五条の三の二十四の準用により申請書を提出する義務を
 負う者）は、実費を勘案して政令で定める額の手数料を納めなければならない（期限の定めはない。）。 -/
-@[provision "35_3_27/5", term "登録の更新の手数料の納付（個別信用購入あつせん業者）"
-    en "payment of renewal fee (individual credit purchase intermediary)"]
+@[provision "35_3_27/5", term "登録の更新の手数料の納付" context "個別信用購入あつせん業者" paraphrase "政令で定める額の手数料を納めなければならない" en "payment of the renewal fee"]
 def «第五項の義務» (a : «更新の申請») : Option Deadline :=
   if («第三十五条の三の二十四第一項の準用_義務» a).isSome = true then some .continuing else none
 
 /-- 第五項の義務を満たす: 義務が生じていれば、政令で定める額以上の手数料を納めた。 -/
 @[provision "35_3_27/5"]
-def «第五項の義務を満たす» (x : «事実») (a : «更新の申請») : Prop :=
+def «第五項の義務を満たす» (g : «手数料の定め») (a : «更新の申請») : Prop :=
   ∀ _d ∈ («第五項の義務» a).toList,
-    ∃ n ∈ a.«納めた手数料の額».toList, «手数料の額» x.«手数料の政令» ≤ n
+    ∃ n ∈ a.«納めた手数料の額».toList, «手数料の額» g ≤ n
 
-instance (x : «事実») (a : «更新の申請») : Decidable («第五項の義務を満たす» x a) := by
+instance (g : «手数料の定め») (a : «更新の申請») : Decidable («第五項の義務を満たす» g a) := by
   unfold «第五項の義務を満たす»; infer_instance
 
 end «第三十五条の三の二十七»

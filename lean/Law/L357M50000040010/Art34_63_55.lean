@@ -72,6 +72,8 @@ structure «第三十四条の六十三の五十五の情報の提供» where
   /-- 第一項括弧書: 顧客から第一号に掲げる方法（書面の交付）による当該情報の提供の請求があつたか。 -/
   «第三十四条の六十三の五十五_顧客から書面の交付による提供の請求があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_55/1", term "提供の方法" paraphrase "次に掲げる方法のいずれか" en "method of providing the information"] «銀行法施行規則».«第三十四条の六十三の五十五の情報の提供».«第三十四条の六十三の五十五_提供の方法»
+attribute [provision "34_63_55/1", term "顧客から第一号に掲げる方法による当該情報の提供の請求があつた" en "has been requested by the customer to be made by the method in item 1"] «銀行法施行規則».«第三十四条の六十三の五十五の情報の提供».«第三十四条の六十三の五十五_顧客から書面の交付による提供の請求があつた»
 
 /-- 関係者（電子決済等取扱業者・委託銀行を含む。）。 -/
 @[provision "34_63_55/1"]

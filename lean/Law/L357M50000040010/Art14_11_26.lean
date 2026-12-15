@@ -147,6 +147,31 @@ structure «第十四条の十一の二十六の提供する情報» where
   /-- 第十九号: その他特定預金等の預入れに関し参考となると認められる事項を提供したか（判断）。 -/
   «第十四条の十一の二十六_参考となると認められる事項を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_26/1/1", term "情報を十分に確認すべき旨を提供した" paraphrase "提供される情報を十分に確認すべき旨" en "has provided a statement that the information provided should be checked thoroughly"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_情報を十分に確認すべき旨を提供した»
+attribute [provision "14_11_26/1/2", term "商品の名称を提供した" paraphrase "商品の名称（通称を含む。）" en "has provided the name of the product"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_商品の名称を提供した»
+attribute [provision "14_11_26/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "has provided whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_預金保険の保険金の支払の対象であるかどうかの別を提供した»
+attribute [provision "14_11_26/1/4", term "受入れの対象となる者の範囲を提供した" paraphrase "受入れの対象となる者の範囲" en "has provided the range of persons eligible for acceptance"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_受入れの対象となる者の範囲を提供した»
+attribute [provision "14_11_26/1/5", term "預入期間を提供した" paraphrase "預入期間（自動継続扱いの有無を含む。）" en "has provided the deposit period"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_預入期間を提供した»
+attribute [provision "14_11_26/1/6", term "最低預入金額、預入単位その他の預入れに関する事項を提供した" paraphrase "最低預入金額、預入単位その他の預入れに関する事項" en "has provided the minimum deposit amount, deposit unit and other matters concerning deposits"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_預入れに関する事項を提供した»
+attribute [provision "14_11_26/1/7", term "払戻しの方法を提供した" paraphrase "払戻しの方法" en "has provided the method of withdrawal"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_払戻しの方法を提供した»
+attribute [provision "14_11_26/1/8", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した" paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has provided the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_利息に関する事項を提供した»
+attribute [provision "14_11_26/1/9", term "付加することのできる特約に関する事項を提供した" paraphrase "付加することのできる特約に関する事項" en "has provided the matters concerning special terms that may be added"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_付加することのできる特約に関する事項を提供した»
+attribute [provision "14_11_26/1/10", term "預入期間の中途での解約時の取扱いを提供した" paraphrase "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "has provided the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_中途解約時の取扱いを提供した»
+attribute [provision "14_11_26/1/11", term "金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある" en "involves a risk of loss arising directly from changes in interest rates, currency prices, financial market prices or other indicators"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_指標に係る変動を直接の原因として損失が生ずることとなるおそれがある»
+attribute [provision "14_11_26/1/11/1", term "当該指標を提供した" paraphrase "当該指標" en "has provided the indicator"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_当該指標を提供した»
+attribute [provision "14_11_26/1/11/2", term "当該指標に係る変動により損失が生ずるおそれがある理由を提供した" paraphrase "当該指標に係る変動により損失が生ずるおそれがある理由" en "has provided the reason why changes in the indicator may cause a loss"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_損失が生ずるおそれがある理由を提供した»
+attribute [provision "14_11_26/1/12", term "当該銀行が預入期間を延長する権利を有する" en "concerns a deposit whose deposit period the bank has the right to extend"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_当該銀行が預入期間を延長する権利を有する»
+attribute [provision "14_11_26/1/12", term "市場金利を下回ることにより顧客に不利となるおそれがある旨を提供した" paraphrase "市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has provided a statement that the customer may be disadvantaged by the interest rate falling below market rates if the right is exercised"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_延長により顧客に不利となるおそれがある旨を提供した»
+attribute [provision "14_11_26/1/13", term "預入れ時の払込金が満期時に全額返還される保証のない商品を取り扱う" en "concerns a product with no guarantee that the amount paid in on deposit will be returned in full at maturity"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_払込金が満期時に全額返還される保証のない»
+attribute [provision "14_11_26/1/13", term "全額返還される保証のないことその他当該商品に関する詳細を提供した" paraphrase "預入れ時の払込金が満期時に全額返還される保証のないことその他当該商品に関する詳細" en "has provided a statement that there is no guarantee of full return at maturity and other details of the product"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_全額返還の保証のないことその他当該商品に関する詳細を提供した»
+attribute [provision "14_11_26/1/14", term "変動金利預金の金利の設定の基準となる指標及び金利の設定の方法が定められている" en "concerns a floating-rate deposit for which the reference indicator and method of setting the interest rate are prescribed"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_変動金利預金の金利の設定の基準及び方法が定められている»
+attribute [provision "14_11_26/1/14", term "当該基準及び方法並びに金利に関する事項を提供した" paraphrase "当該基準及び方法並びに金利に関する事項" en "has provided the reference and method and the matters concerning interest rates"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_金利の設定の基準及び方法並びに金利に関する事項を提供した»
+attribute [provision "14_11_26/1/15", term "租税の概要を提供した" paraphrase "当該特定預金等契約に関する租税の概要" en "has provided an outline of the taxes"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_租税の概要を提供した»
+attribute [provision "14_11_26/1/16", term "顧客が当該銀行に連絡する方法を提供した" paraphrase "顧客が当該銀行に連絡する方法" en "has provided the method by which the customer can contact the bank"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_当該銀行に連絡する方法を提供した»
+attribute [provision "14_11_26/1/17", term "対象事業者となつている認定投資者保護団体の有無を提供した" paraphrase "となつている認定投資者保護団体" en "has provided whether there is a certified investor protection organisation of which the bank is a member business"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_認定投資者保護団体の有無を提供した»
+attribute [provision "14_11_26/1/17", term "認定投資者保護団体の名称を提供した" paraphrase "対象事業者となつている場合にあつては、その名称" en "has provided the name of the certified investor protection organisation"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_認定投資者保護団体の名称を提供した»
+attribute [provision "14_11_26/1/18/1", term "指定銀行業務紛争解決機関の商号又は名称を提供した" paraphrase "指定銀行業務紛争解決機関の商号又は名称" en "has provided the trade name or name of the designated dispute resolution organisation for banking business"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_指定銀行業務紛争解決機関の商号又は名称を提供した»
+attribute [provision "14_11_26/1/18/2", term "苦情処理措置及び紛争解決措置の内容を提供した" paraphrase "苦情処理措置及び紛争解決措置の内容" en "has provided the content of the complaint handling and dispute resolution measures"] «銀行法施行規則».«第十四条の十一の二十六の提供する情報».«第十四条の十一の二十六_苦情処理措置及び紛争解決措置の内容を提供した»
 
 /-! ## 第一号〜第十号 -/
 
@@ -486,7 +511,7 @@ instance (x : «第十四条の十一の二十六の提供する情報») :
 
 /-- 第十九号: その他特定預金等の預入れに関し参考となると認められる事項を提供した（何が参考となると認められるかは
 判断に委ねられる。）。 -/
-@[provision "14_11_26/1/19", term "特定預金等の預入れに関し参考となると認められる事項（銀行）"
+@[provision "14_11_26/1/19", term "特定預金等の預入れに関し参考となると認められる事項" context "銀行"
     en "other matters deemed useful as reference for depositing specified deposits (bank)" status "open"]
 def «第十四条の十一の二十六第十九号の事項を提供した» (x : «第十四条の十一の二十六の提供する情報») : Prop :=
   x.«第十四条の十一の二十六_参考となると認められる事項を提供した» = true
@@ -500,8 +525,7 @@ instance (x : «第十四条の十一の二十六の提供する情報») :
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項
 は、次に掲げる事項（第一号〜第十九号）とする。それらをすべて提供した（条件付きの号は、その条件に当たる場合に
 限る。）。 -/
-@[provision "14_11_26/1", term "契約締結前交付書面の記載事項（銀行）"
-    en "matters to be provided before conclusion of a specified deposit contract (bank)", defines «銀行法».«第十三条の四_第三十七条の三第一項第七号の事項を提供した»]
+@[provision "14_11_26/1", term "契約締結前交付書面の記載事項" context "銀行" paraphrase "第三十七条の三第一項第七号に規定する内閣府令で定める事項" en "matters to be provided before conclusion of a specified deposit contract (bank)", defines «銀行法».«第十三条の四_第三十七条の三第一項第七号の事項を提供した»]
 def «第十四条の十一の二十六の内閣府令で定める事項をすべて提供した»
     (x : «第十四条の十一の二十六の提供する情報») : Prop :=
   «第十四条の十一の二十六第一号の事項を提供した» x ∧ «第十四条の十一の二十六第二号の事項を提供した» x ∧

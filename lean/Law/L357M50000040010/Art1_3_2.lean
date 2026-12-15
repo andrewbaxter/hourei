@@ -64,6 +64,9 @@ structure «第一条の三の二_資産の変更» where
   /-- その変更による総資産の額の変動（増加は正、減少は負、円）。 -/
   «第一条の三の二_変更による総資産の額の変動» : Int
   deriving Repr, DecidableEq
+attribute [provision "1_3_2/1", term "変更の種類" paraphrase "当該会社の資産に重要な変更" en "type of the change"] «銀行法施行規則».«第一条の三の二_資産の変更».«第一条の三の二_変更の種類»
+attribute [provision "1_3_2/1", term "変更があつた日" paraphrase "重要な変更があつた" en "date of the change"] «銀行法施行規則».«第一条の三の二_資産の変更».«第一条の三の二_変更があつた日»
+attribute [provision "1_3_2/1", term "総資産の額の変動" en "change in the amount of total assets"] «銀行法施行規則».«第一条の三の二_資産の変更».«第一条の三の二_変更による総資産の額の変動»
 
 /-- 第二項: 資産の項目の区分。 -/
 @[provision "1_3_2/2"]
@@ -82,6 +85,8 @@ structure «第一条の三の二_記載された資産» where
   /-- 記載された金額（円）。 -/
   «第一条の三の二_記載された金額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "1_3_2/3", term "資産の区分" paraphrase "前項に規定する資産" en "category of the asset"] «銀行法施行規則».«第一条の三の二_記載された資産».«第一条の三の二_資産の区分»
+attribute [provision "1_3_2/3", term "記載された金額" paraphrase "別紙様式第十五号に基づき記載された前項に規定する資産の合計金額" en "amount stated"] «銀行法施行規則».«第一条の三の二_記載された資産».«第一条の三の二_記載された金額»
 
 /-- 第一項・第三項: 基準となる貸借対照表（設立後最初の事業年度が終了しているか否かの別）。 -/
 @[provision "1_3_2/1"]
@@ -111,6 +116,8 @@ structure «第一条の三の二の事実» where
   /-- 第一項: 基準日後に当該会社の資産に生じた変更。 -/
   «第一条の三の二_基準日後の資産の変更» : List «第一条の三の二_資産の変更»
   deriving Repr, DecidableEq
+attribute [provision "1_3_2/2", term "金融庁長官が指定する銀行持株会社である" paraphrase "銀行持株会社（金融庁長官が指定するものに限る。）" en "is a bank holding company designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_金融庁長官が指定する銀行持株会社である»
+attribute [provision "1_3_2/1", term "基準となる貸借対照表" paraphrase "会社の最終の貸借対照表" en "balance sheet used as the basis"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_基準となる貸借対照表»
 
 /-! ## 第一項 総資産の額 -/
 
@@ -191,8 +198,7 @@ instance (x : «第一条の三の二の事実») :
 /-! ## 第二項 内閣府令で定める資産 -/
 
 /-- 第二項: 当該会社が銀行持株会社（金融庁長官が指定するものに限る。）である。 -/
-@[provision "1_3_2/2", term "金融庁長官が指定する銀行持株会社"
-    en "bank holding company designated by the Commissioner of the FSA"]
+@[provision "1_3_2/2", term "金融庁長官が指定する銀行持株会社" paraphrase "銀行持株会社（金融庁長官が指定するものに限る。）" en "bank holding company designated by the Commissioner of the FSA"]
 def «第一条の三の二第二項_金融庁長官が指定する銀行持株会社» (x : «第一条の三の二の事実») : Prop :=
   «銀行持株会社» x.«第一条の三の二_関係者» x.«第一条の三の二_会社» ∧
     x.«第一条の三の二_金融庁長官が指定する銀行持株会社である» = true
@@ -202,8 +208,7 @@ instance (x : «第一条の三の二の事実») :
   unfold «第一条の三の二第二項_金融庁長官が指定する銀行持株会社»; infer_instance
 
 /-- 第二項: 番号 n の者が当該銀行持株会社の子会社（金融庁長官が指定するものに限る。）である。 -/
-@[provision "1_3_2/2", term "金融庁長官が指定する子会社"
-    en "subsidiary designated by the Commissioner of the FSA"]
+@[provision "1_3_2/2", term "金融庁長官が指定する子会社" paraphrase "子会社（金融庁長官が指定するものに限る。）" en "subsidiary designated by the Commissioner of the FSA"]
 def «第一条の三の二第二項_金融庁長官が指定する子会社» (x : «第一条の三の二の事実») (n : Nat)
     («指定» : Bool) : Prop :=
   (∃ c ∈ x.«第一条の三の二_関係者».«主体», c.«番号» = n ∧
@@ -227,8 +232,7 @@ instance (k : «第一条の三の二_資産の区分») :
 
 /-- 第二項: 法第二条第十二項に規定する内閣府令で定める資産は、銀行持株会社（金融庁長官が指定するものに
 限る。）の子会社（金融庁長官が指定するものに限る。）に対する貸付金その他金融庁長官が定める資産とする。 -/
-@[provision "1_3_2/2", term "法第二条第十二項の内閣府令で定める資産"
-    en "assets specified by Cabinet Office Order under Article 2(12) of the Act"]
+@[provision "1_3_2/2", term "法第二条第十二項に規定する内閣府令で定める資産" en "assets specified by Cabinet Office Order under Article 2(12) of the Act"]
 def «第一条の三の二第二項_内閣府令で定める資産» (x : «第一条の三の二の事実») (k : «第一条の三の二_資産の区分») :
     Prop :=
   match k with

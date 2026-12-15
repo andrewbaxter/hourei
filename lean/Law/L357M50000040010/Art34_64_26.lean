@@ -22,6 +22,8 @@ import Law.L357M50000040010.Art34_63_68
   定義を `defines` 属性で示す。
 -/
 
+-- lint: allow party 34_64_26/1/4 「利用者からの苦情の内容及び処理内容」は記録する事項を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない（法第五十二条の六十一の二十三の «申出人が電子決済等代行業の利用者» は協会への苦情の申出人についての入力である。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -57,6 +59,8 @@ structure «第三十四条の六十四の二十六_提供する情報» where
   第五号までのいずれにも当たらない情報に限つて問う。）。 -/
   «第三十四条の六十四の二十六_認定業務を適正に行うために金融庁長官が必要と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_26/1", term "情報の種類" paraphrase "次に掲げる情報" en "type of the information"] «銀行法施行規則».«第三十四条の六十四の二十六_提供する情報».«第三十四条の六十四の二十六_情報の種類»
+attribute [provision "34_64_26/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める" en "is considered necessary by the Commissioner of the Financial Services Agency for the proper conduct of the certified business"] «銀行法施行規則».«第三十四条の六十四の二十六_提供する情報».«第三十四条の六十四の二十六_認定業務を適正に行うために金融庁長官が必要と認める»
 
 /-- 第一号から第三号まで: 情報の種類を、同文の第三十四条の六十三の六十八第一項第一号から第三号までの種類に
 引き直す（第四号以下は同条の対象と異なるので、同条のいずれの号にも当たらない情報とする。）。 -/
@@ -131,7 +135,7 @@ instance (x : «第三十四条の六十四の二十六_提供する情報») :
   unfold «第三十四条の六十四の二十六第一項第五号の情報»; infer_instance
 
 /-- 第一項第六号: その他認定業務を適正に行うために金融庁長官が必要と認める情報（判断に委ねられる。）。 -/
-@[provision "34_64_26/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める情報（電子決済等代行業）"
+@[provision "34_64_26/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める情報" context "電子決済等代行業"
     en "other information the Commissioner deems necessary for proper conduct of certified business (electronic payment intermediary services)"
     status "open"]
 def «第三十四条の六十四の二十六第一項第六号の情報» (x : «第三十四条の六十四の二十六_提供する情報») : Prop :=

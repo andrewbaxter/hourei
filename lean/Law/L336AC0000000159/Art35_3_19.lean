@@ -65,12 +65,17 @@ structure «事実» where
   /-- 第三項: その書面を提出するよう努めたか（判断を入力する）。 -/
   «書面を提出するよう努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_19/1", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者に対して生じている事由がある" paraphrase "当該契約に係る個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者に対して生じている事由" en "there is a ground arising against the seller or service provider under the contract"] «割賦販売法».«第三十五条の三の十九».«事実».«販売業者等に対して生じている事由がある»
+attribute [provision "35_3_19/2", term "第一項の規定に反する特約がある" paraphrase "前項の規定に反する特約" en "there is a special agreement contrary to paragraph 1"] «割賦販売法».«第三十五条の三の十九».«事実».«第一項の規定に反する特約がある»
+attribute [provision "35_3_19/2", term "特約が購入者又は役務の提供を受ける者に不利である" paraphrase "購入者又は役務の提供を受ける者に不利なもの" en "the special agreement is disadvantageous to the purchaser or service recipient"] «割賦販売法».«第三十五条の三の十九».«事実».«特約が購入者等に不利である»
+attribute [provision "35_3_19/3", term "第一項の規定による対抗をした" paraphrase "第一項の規定による対抗をする" en "the purchaser or service recipient has asserted the defence under paragraph 1"] «割賦販売法».«第三十五条の三の十九».«事実».«対抗をした»
+attribute [provision "35_3_19/3", term "同項の事由の内容を記載した書面の提出を求められた" en "the purchaser or service recipient has been asked to submit a document stating the grounds"] «割賦販売法».«第三十五条の三の十九».«事実».«事由の内容を記載した書面の提出を求められた»
+attribute [provision "35_3_19/3", term "その書面を提出するよう努めた" paraphrase "その書面を提出するよう努めなければならない" en "the purchaser or service recipient has endeavoured to submit the document"] «割賦販売法».«第三十五条の三の十九».«事実».«書面を提出するよう努めた»
 
 /-! ## 第四項 -/
 
 /-- 第四項: 政令で定める金額（割賦販売法施行令が定める）。 -/
-@[provision "35_3_19/4", term "第三十五条の三の十九第四項の政令で定める金額"
-    en "amount specified by Cabinet Order (Art. 35-3-19(4))" status "delegated"]
+@[provision "35_3_19/4", term "政令で定める金額" context "第三十五条の三の十九第四項" en "amount specified by Cabinet Order" status "delegated"]
 def «第四項の政令で定める金額» (x : «事実») : Nat := x.«政令で定める金額»
 
 /-- 第四項: 前三項の規定は、第一項の支払分の支払であつて政令で定める金額に満たない支払総額に係るもの
@@ -115,8 +120,7 @@ instance (x : «事実») : Decidable («第一項の請求» x) := by
 関係役務提供契約に係る第三十五条の三の八第三号の支払分の支払の請求を受けたときは、当該契約に係る個別
 信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者に対して生じている事由をもつて、
 当該支払の請求をする個別信用購入あつせん業者に対抗することができる。 -/
-@[provision "35_3_19/1", term "個別信用購入あつせん業者に対する抗弁"
-    en "defence against an individual credit purchase intermediary"]
+@[provision "35_3_19/1", term "個別信用購入あつせん業者に対する抗弁" paraphrase "当該支払の請求をする個別信用購入あつせん業者に対抗することができる" en "defence against an individual credit purchase intermediary"]
 def «第一項_対抗することができる» (x : «事実») : Prop :=
   ¬ «第四項_適用しない» x ∧
   «第一項の請求» x ∧
@@ -129,8 +133,7 @@ instance (x : «事実») : Decidable («第一項_対抗することができ�
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする。 -/
-@[provision "35_3_19/2", term "個別信用購入あつせん業者に対する抗弁に反する特約の無効"
-    en "nullity of agreements contrary to the defence (individual credit purchase intermediation)"]
+@[provision "35_3_19/2", term "個別信用購入あつせん業者に対する抗弁に反する特約の無効" paraphrase "前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする" en "nullity of agreements contrary to the defence (individual credit purchase intermediation)"]
 def «第二項_特約は無効» (x : «事実») : Prop :=
   ¬ «第四項_適用しない» x ∧
   «第一項の請求» x ∧
@@ -145,8 +148,7 @@ instance (x : «事実») : Decidable («第二項_特約は無効» x) := by
 /-- 第三項: 第一項の規定による対抗をする購入者又は役務の提供を受ける者は、その対抗を受けた個別信用購入
 あつせん業者からその対抗に係る同項の事由の内容を記載した書面の提出を求められたときは、その書面を提出
 するよう努めなければならない（努力義務。期限の定めはない）。 -/
-@[provision "35_3_19/3", term "個別信用購入あつせんの抗弁事由を記載した書面の提出の努力義務"
-    en "duty to endeavour to submit a document stating the defence (individual credit purchase intermediation)"]
+@[provision "35_3_19/3", term "個別信用購入あつせんの抗弁事由を記載した書面の提出の努力義務" paraphrase "その書面を提出するよう努めなければならない" en "duty to endeavour to submit a document stating the defence (individual credit purchase intermediation)"]
 def «第三項の義務» (x : «事実») : Option Deadline :=
   if «第一項_対抗することができる» x ∧ x.«対抗をした» = true ∧
       x.«事由の内容を記載した書面の提出を求められた» = true then

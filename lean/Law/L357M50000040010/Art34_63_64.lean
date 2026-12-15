@@ -27,8 +27,7 @@ structure «第三十四条の六十三の六十四の公告» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 法第五十二条の六十の二十三第三項の規定による公告は、官報によるものとする。 -/
-@[provision "34_63_64/1", term "法第五十二条の六十の二十三第三項の規定による公告の方法"
-    en "manner of public notice under Article 52-60-23(3) of the Act", defines «銀行法».«第五十二条の六十の二十三第三項_内閣府令で定めるところによる公告»]
+@[provision "34_63_64/1", term "官報による" context "法第五十二条の六十の二十三第三項" en "is made in the Official Gazette", defines «銀行法».«第五十二条の六十の二十三第三項_内閣府令で定めるところによる公告»]
 def «第三十四条の六十三の六十四_官報による公告» (a : «第三十四条の六十三の六十四の公告») : Prop :=
   a.«第三十四条の六十三の六十四_公告を官報によつてした» = true
 

@@ -72,6 +72,8 @@ structure «意見の事実» where
   （判断を要する事項）。 -/
   «経済産業大臣が適当な措置をとることが必要であると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "39_3/1", term "意見の対象となる者" paraphrase "登録包括信用購入あつせん業者、登録少額包括信用購入あつせん業者、登録個別信用購入あつせん業者又はクレジットカード番号等取扱契約締結事業者" en "person subject to the opinion"] «割賦販売法».«第三十九条の三».«意見の事実».«対象者»
+attribute [provision "39_3/1", term "意見を述べる日" paraphrase "意見を述べる" en "date of stating the opinion"] «割賦販売法».«第三十九条の三».«意見の事実».«意見を述べる日»
 
 /-! ## 該当する事由 -/
 
@@ -199,8 +201,7 @@ instance (x : «意見の事実») : Decidable («疑うに足りる相当な理
 
 /-- 第一項: 経済産業大臣が当該者に対して適当な措置をとることが必要であると（警察庁長官が）認める（判断を要する
 事項）。 -/
-@[provision "39_3/1", term "経済産業大臣が適当な措置をとることが必要であると認める場合"
-    en "where it is found necessary for the Minister to take appropriate measures" status "open"]
+@[provision "39_3/1", term "適当な措置をとることが必要であると認める" en "finds it necessary for the Minister of Economy, Trade and Industry to take appropriate measures" status "open"]
 def «適当な措置をとることが必要であると認める» (x : «意見の事実») : Prop :=
   x.«経済産業大臣が適当な措置をとることが必要であると認める» = true
 
@@ -215,8 +216,7 @@ instance (x : «意見の事実») : Decidable («適当な措置をとること
 第七号又は第三十五条の十七の五第一項第五号ホ、第六号若しくは第七号に該当する事由があると疑うに足りる相当な理由が
 あるため、経済産業大臣が当該者に対して適当な措置をとることが必要であると認める場合には、経済産業大臣に対し、
 その旨の意見を述べることができる。 -/
-@[provision "39_3/1", term "警察庁長官の経済産業大臣への意見"
-    en "opinion of the Commissioner General of the National Police Agency to the Minister"]
+@[provision "39_3/1", term "警察庁長官の経済産業大臣への意見" paraphrase "経済産業大臣に対し、その旨の意見を述べることができる" en "opinion of the Commissioner General of the National Police Agency to the Minister"]
 def «意見を述べることができる» (x : «意見の事実») : Prop :=
   «対象者に該当する事由がある» x.«意見を述べる日» x.«対象者» ∧
     «疑うに足りる相当な理由がある» x ∧

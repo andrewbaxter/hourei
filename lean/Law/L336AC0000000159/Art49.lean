@@ -104,7 +104,7 @@ instance (p : «第三十五条の十七の二の者») : Decidable («第一項
 /-! ## 第一項 罰則 -/
 
 /-- 第一項: 次の各号のいずれかに該当する場合（違反行為 a がその号に該当する。）。 -/
-@[provision "49/1", term "第四十九条の罪" en "offence under Article 49"]
+@[provision "49/1", term "第四十九条の罪" paraphrase "三年以下の拘禁刑又は三百万円以下の罰金に処し、又はこれを併科する" en "offence under Article 49"]
 def «第一項の罪» (a : «第四十九条の違反行為») : Prop :=
   match a with
   | .«第一号» d x => «第一項第一号» d x

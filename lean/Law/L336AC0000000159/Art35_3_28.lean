@@ -74,6 +74,9 @@ structure «第三十五条の三の二十八の変更» where
   /-- 第二項: 経済産業大臣が届出があつた事項を個別信用購入あつせん業者登録簿に登録したか。 -/
   «届出があつた事項を登録簿に登録した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_28/1", term "変更があつた事項" paraphrase "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつた" en "matters that have changed"] «割賦販売法».«第三十五条の三の二十八の変更».«変更があつた事項»
+attribute [provision "35_3_28/2", term "変更の届出" en "notification of the change"] «割賦販売法».«第三十五条の三の二十八の変更».«届出»
+attribute [provision "35_3_28/2", term "その届出があつた事項を個別信用購入あつせん業者登録簿に登録した" paraphrase "その届出があつた事項を個別信用購入あつせん業者登録簿に登録し" en "the Minister has entered the notified matters in the register of individual credit purchase intermediaries"] «割賦販売法».«第三十五条の三の二十八の変更».«届出があつた事項を登録簿に登録した»
 
 /-- 第三十五条の三の二十八の判断に必要な、登録個別信用購入あつせん業者とその変更・届出に関する事実。 -/
 @[provision "35_3_28"]
@@ -98,7 +101,7 @@ instance (x : «第三十五条の三の二十八の事実») :
 
 /-- 第一項: 登録個別信用購入あつせん業者は、第三十五条の三の二十四第一項第一号、第二号又は第四号に
 掲げる事項について変更があつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "35_3_28/1", term "変更の届出（登録個別信用購入あつせん業者）"
+@[provision "35_3_28/1", term "変更の届出" context "登録個別信用購入あつせん業者"
     en "notification of changes (registered individual credit purchase intermediary)"]
 def «第三十五条の三の二十八第一項の義務» (x : «第三十五条の三の二十八の事実») : Option Deadline :=
   if «登録個別信用購入あつせん業者» x.«登録» ∧ «第三十五条の三の二十八第一項_変更があつた» x then
@@ -149,8 +152,7 @@ instance (x : «第三十五条の三の二十八の事実») :
 
 /-- 第二項: 経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項を個別信用
 購入あつせん業者登録簿に登録しなければならない（期限の定めはない。）。 -/
-@[provision "35_3_28/2", term "変更の届出に係る個別信用購入あつせん業者登録簿への登録"
-    en "entry of notified changes in the register of individual credit purchase intermediaries"]
+@[provision "35_3_28/2", term "変更の届出に係る個別信用購入あつせん業者登録簿への登録" paraphrase "その届出があつた事項を個別信用購入あつせん業者登録簿に登録しなければならない" en "entry of notified changes in the register of individual credit purchase intermediaries"]
 def «第三十五条の三の二十八第二項の義務» (x : «第三十五条の三の二十八の事実») : Option Deadline :=
   if «第三十五条の三の二十八第二項_前項の届出を受理した» x then some .continuing else none
 
@@ -191,8 +193,7 @@ instance (t : «個別信用購入あつせん業者の登録申請書の添付�
 
 /-- 第三項で準用する第三十五条の三の二十四第二項: 第一項の規定による変更の届出をする場合には、届出書に
 書類を添付しなければならない（期限の定めのない義務）。 -/
-@[provision "35_3_28/3", applies "35_3_24/2", term "変更の届出書の添付書類（登録個別信用購入あつせん業者）"
-    en "documents attached to a notification of changes (registered individual credit purchase intermediary)"]
+@[provision "35_3_28/3", applies "35_3_24/2", term "変更の届出書の添付書類" context "登録個別信用購入あつせん業者" paraphrase "第一項の規定による変更の届出をする場合に準用する" en "documents attached to a notification of changes"]
 def «第三十五条の三の二十八第三項の添付義務» (x : «第三十五条の三の二十八の事実») : Option Deadline :=
   if («第三十五条の三の二十八第一項の義務» x).isSome = true ∧
       «第三十五条の三の二十八_届出があつた» x.«変更».«届出» then

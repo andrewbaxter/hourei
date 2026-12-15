@@ -52,6 +52,11 @@ structure «第三十四条の四十の事実» where
   再委託者のウェブサイトに掲載する方法により公衆の閲覧に供しているか。 -/
   «第三十四条の四十_再委託者がそのウェブサイトに掲載する方法により閲覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_40/2", term "閲覧に供する措置を当該銀行代理業者のウェブサイトに掲載する方法によりしている" paraphrase "当該銀行代理業者のウェブサイトに掲載する方法によりしなければならない" en "makes the information available for public inspection by posting it on its own website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供している»
+attribute [provision "34_40/3/1", term "常時使用する従業員の数" en "number of regular employees"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_常時使用する従業員の数»
+attribute [provision "34_40/3/2", term "ウェブサイトがある" paraphrase "そのウェブサイトがない" en "has a website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_当該銀行代理業者のウェブサイトがある»
+attribute [provision "34_40/3/3", term "その営む銀行代理業が一の銀行代理業再委託者の再委託を受けて営むもののみである" en "conducts bank agency business only on re-entrustment from a single re-entrusting bank agent"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_営む銀行代理業が再委託を受けて営むもののみである»
+attribute [provision "34_40/3/3", term "当該銀行代理業再委託者が、当該銀行代理業を営む者が公衆の閲覧に供すべき事項を当該銀行代理業再委託者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "the re-entrusting bank agent makes the matters available for public inspection by posting them on its own website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_再委託者がそのウェブサイトに掲載する方法により閲覧に供している»
 
 /-- 当該者が銀行代理業者である（法第二条第十五項）。 -/
 @[provision "34_40/2"]
@@ -65,7 +70,7 @@ instance (x : «第三十四条の四十の事実») : Decidable («第三十四
 
 /-- 第一項: 法第五十二条の四十第一項に規定する内閣府令で定める様式は、別紙様式第十七号に定めるものとする。
 標識が別紙様式第十七号（本文データなし）によるものであるかは、法第五十二条の四十の入力による。 -/
-@[provision "34_40/1", term "別紙様式第十七号の標識" en "sign in Appended Form No. 17"]
+@[provision "34_40/1", term "別紙様式第十七号に定めるもの" en "is in the form specified in Appended Form No. 17"]
 def «第三十四条の四十第一項_別紙様式第十七号の標識» (o : «第五十二条の四十の営業所又は事務所») : Prop :=
   «第五十二条の四十第一項_内閣府令で定める様式の標識» o
 
@@ -133,8 +138,7 @@ instance (x : «第三十四条の四十の事実») : Decidable («第三十四
 
 /-- 第二項: 銀行代理業者は、法第五十二条の四十第二項の規定による閲覧に供する措置をするときは、当該銀行代理業者
 のウェブサイトに掲載する方法によりしなければならない。措置をしている間の継続的な義務。 -/
-@[provision "34_40/2", term "銀行代理業者のウェブサイトへの掲載による公衆の閲覧"
-    en "public disclosure on the bank agent's website"]
+@[provision "34_40/2", term "ウェブサイトへの掲載による公衆の閲覧" paraphrase "当該銀行代理業者のウェブサイトに掲載する方法によりしなければならない" en "public disclosure on the bank agent's website"]
 def «第三十四条の四十第二項_ウェブサイトに掲載する義務» (x : «第三十四条の四十の事実») : Option Deadline :=
   if «第三十四条の四十_銀行代理業者である» x ∧
       «第五十二条の四十第二項_内閣府令で定めるところにより自動公衆送信により閲覧に供している»

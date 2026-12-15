@@ -33,6 +33,8 @@ structure «帳簿» where
   /-- 帳簿の備付け・記載・保存が経済産業省令で定めるところによるか（委任事項）。 -/
   «経済産業省令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19_2/1", term "帳簿を備えている" paraphrase "帳簿を備え" en "is kept"] «割賦販売法».«第十九条の二».«帳簿».«帳簿を備えている»
+attribute [provision "19_2/1", term "帳簿を保存している" paraphrase "これを保存しなければならない" en "is preserved"] «割賦販売法».«第十九条の二».«帳簿».«帳簿を保存している»
 
 /-- 第十九条の二の判断に必要な事実。 -/
 @[provision "19_2/1"]
@@ -44,16 +46,14 @@ structure «事実» where
   deriving Repr, DecidableEq
 
 /-- 前払式割賦販売の契約について経済産業省令で定める事項（割賦販売法施行規則が定める。）を記載している。 -/
-@[provision "19_2/1", term "帳簿に記載すべき経済産業省令で定める事項"
-    en "matters to be entered in the books specified by Ordinance of METI" status "delegated"]
+@[provision "19_2/1", term "経済産業省令で定める事項を記載している" paraphrase "経済産業省令で定める事項を記載し" en "contains the matters specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «経済産業省令で定める事項を記載している» (b : «帳簿») : Prop := b.«経済産業省令で定める事項を記載している»
 
 instance (b : «帳簿») : Decidable («経済産業省令で定める事項を記載している» b) := by
   unfold «経済産業省令で定める事項を記載している»; infer_instance
 
 /-- 経済産業省令で定めるところ（帳簿の備付け・保存の方法、期間。割賦販売法施行規則が定める。）による。 -/
-@[provision "19_2/1", term "帳簿の備付けについて経済産業省令で定めるところ"
-    en "manner of keeping books specified by Ordinance of METI" status "delegated"]
+@[provision "19_2/1", term "経済産業省令で定めるところによる" paraphrase "経済産業省令で定めるところにより" en "is kept in the manner specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «経済産業省令で定めるところによる» (b : «帳簿») : Prop := b.«経済産業省令で定めるところによる»
 
 instance (b : «帳簿») : Decidable («経済産業省令で定めるところによる» b) := by
@@ -61,7 +61,7 @@ instance (b : «帳簿») : Decidable («経済産業省令で定めるところ
 
 /-- 第十九条の二: 許可割賦販売業者は、経済産業省令で定めるところにより、帳簿を備え、前払式割賦販売の契約について
 経済産業省令で定める事項を記載し、これを保存しなければならない（期限の定めがない。）。 -/
-@[provision "19_2/1", term "帳簿の備付け" en "keeping of books"]
+@[provision "19_2/1", term "帳簿の備付け" paraphrase "帳簿を備え" en "keeping of books"]
 def «帳簿の備付けの義務» (x : «事実») : Option Deadline :=
   if «許可割賦販売業者» x.«業者» then some .continuing else none
 

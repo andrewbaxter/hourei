@@ -67,8 +67,7 @@ def «第十六条の八の四_提示の読替え» (x : «第十六条の八の
 /-- 第四条の四第一項の準用（電磁的方法）: 準用金融商品取引法第三十四条の二第十二項に規定する内閣府令で定める方法
 （施行規則第三十四条の六十三の三十四第一項）。 -/
 @[provision "16_8_4/1", applies "4_4/1" reading "銀行" "電子決済等取扱業者",
-  term "電磁的方法（電子決済等取扱業者の同意の取得）"
-    en "electronic or magnetic means (consent obtained by an electronic settlement handling service provider)"]
+  term "電磁的方法" context "電子決済等取扱業者の同意の取得" en "electronic or magnetic means (consent obtained by an electronic settlement handling service provider)"]
 def «第十六条の八の四_電磁的方法» (u : «第三十四条の六十三の三十四_同意の取得») : Prop :=
   «第三十四条の六十三の三十四第一項の方法» u
 
@@ -114,8 +113,7 @@ instance (w : «関係者») (x : «第十六条の八の四の同意の取得�
 する相手方に対し、その用いる電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない
 （同意を得ようとする日に先立つて行う。）。 -/
 @[provision "16_8_4/1", applies "4_4/1" reading "銀行" "電子決済等取扱業者",
-  term "電磁的方法による同意の取得の承諾を得る義務（電子決済等取扱業者）"
-    en "duty of an electronic settlement handling service provider to obtain approval before obtaining consent by electronic means"]
+  term "種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない" context "電子決済等取扱業者の同意の取得" en "duty to indicate the kinds and contents of the electronic means and obtain approval"]
 def «第十六条の八の四_第四条の四第一項の義務» (w : «関係者») (x : «第十六条の八の四の同意の取得の事実») : Option Deadline :=
   if «第十六条の八の四_電子決済等取扱業者が電磁的方法により同意を得ようとする» w x then
     «第四条の四第一項_あらかじめ» x.«第十六条の八の四_同意の取得の経過»
@@ -147,8 +145,7 @@ instance (w : «関係者») (x : «第十六条の八の四の同意の取得�
 規定する同意の取得を電磁的方法によつてしてはならない。ただし、当該相手方が再び前項の規定による承諾をした場合は、
 この限りでない。 -/
 @[provision "16_8_4/1", applies "4_4/2" reading "銀行" "電子決済等取扱業者",
-  term "電磁的方法による同意の取得の禁止（電子決済等取扱業者）"
-    en "prohibition on an electronic settlement handling service provider of obtaining consent by electronic means"]
+  term "同意の取得を電磁的方法によつてしてはならない" context "電子決済等取扱業者" en "must not obtain consent by electronic means"]
 def «第十六条の八の四_第四条の四第二項の禁止» (w : «関係者») (x : «第十六条の八の四の同意の取得の事実») : Prop :=
   «第五十二条の六十の十七の準用の対象となる取引» w x.«第十六条の八の四_媒介の取引» ∧
   «第四条の四第二項_同意の取得を電磁的方法によつてしてはならない場合» x.«第十六条の八の四_同意の取得の経過»
@@ -172,8 +169,7 @@ instance (w : «関係者») (x : «第十六条の八の四の同意の取得�
 得て」（電子決済等取扱業者）: 第四条の四第一項の承諾を得ており、かつ同条第二項により電磁的方法による同意の取得が
 禁じられていない。 -/
 @[provision "16_8_4/1", applies "4_4/1" reading "銀行" "電子決済等取扱業者",
-  term "政令で定めるところにより得た承諾（電子決済等取扱業者の電磁的方法による同意の取得）"
-    en "approval obtained as prescribed by Cabinet Order (consent by electronic means, electronic settlement handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»]
+  term "承諾を得た" context "電子決済等取扱業者の同意の取得" en "has obtained approval as prescribed by Cabinet Order", defines part «銀行法».«第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»]
 def «第十六条の八の四_政令で定めるところにより承諾を得た» (w : «関係者») (x : «第十六条の八の四の同意の取得の事実») : Prop :=
   «第五十二条の六十の十七の準用の対象となる取引» w x.«第十六条の八の四_媒介の取引» ∧
   «第四条の四_承諾を得て電磁的方法により同意を得ることができる» x.«第十六条の八の四_同意の取得の経過»

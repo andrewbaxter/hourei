@@ -74,6 +74,13 @@ structure «第四十一条の銀行の事実» where
   /-- 第四号括弧書: 業務を開始しないことについて内閣総理大臣の承認を受けた日。受けていなければ none。 -/
   «業務を開始しないことについて内閣総理大臣の承認を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "41/1", term "判断の日" paraphrase "次の各号のいずれかに該当するとき" en "date of determination"] «銀行法».«第四十一条の銀行の事実».«第四十一条の判断の日»
+attribute [provision "41/1/1", term "銀行業の全部を廃止した" en "has discontinued all of its banking business"] «銀行法».«第四十一条の銀行の事実».«銀行業の全部を廃止した»
+attribute [provision "41/1/2", term "会社分割により事業の全部を承継させ、又は事業の全部を譲渡した" en "has had all of its business succeeded through a company split or has transferred all of its business"] «銀行法».«第四十一条の銀行の事実».«第四十一条第二号の事業の全部の移転»
+attribute [provision "41/1/3", term "設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効とする判決" en "final judgment invalidating the incorporation, share transfer, merger or incorporation-type company split"] «銀行法».«第四十一条の銀行の事実».«第四十一条第三号の確定した無効の判決»
+attribute [provision "41/1/4", term "当該免許を受けた日" en "date of receiving the licence"] «銀行法».«第四十一条の銀行の事実».«第四条第一項の免許を受けた日»
+attribute [provision "41/1/4", term "業務を開始した日" paraphrase "六月以内に業務を開始しなかつた" en "date of commencing business"] «銀行法».«第四十一条の銀行の事実».«免許を受けた銀行が業務を開始した日»
+attribute [provision "41/1/4", term "内閣総理大臣の承認を受けた日" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of obtaining the Prime Minister's approval for not commencing business"] «銀行法».«第四十一条の銀行の事実».«業務を開始しないことについて内閣総理大臣の承認を受けた日»
 
 /-! ## 第一項各号 -/
 
@@ -128,8 +135,7 @@ instance (x : «第四十一条の銀行の事実») : Decidable («第四十一
   unfold «第四十一条第三号_解散»; infer_instance
 
 /-- 第四号: 業務を開始すべき期間（当該免許を受けた日から六月）。 -/
-@[provision "41/1/4", term "業務の開始の期間（免許を受けた日から六月）"
-    en "period for commencing business (six months from licence)"]
+@[provision "41/1/4", term "当該免許を受けた日から六月" en "period of six months from the day of receiving the licence"]
 def «第四十一条第四号の業務開始期間» : Period := .months 6
 
 /-- 第四号: 当該免許を受けた日から六月以内に業務を開始しなかつた（判断の日に六月の期間の末日が経過して
@@ -146,7 +152,7 @@ instance (x : «第四十一条の銀行の事実») :
   unfold «第四十一条第四号_六月以内に業務を開始しなかつた»; infer_instance
 
 /-- 第四号括弧書: やむを得ない理由がある（不確定概念）。 -/
-@[provision "41/1/4", term "やむを得ない理由（業務の開始）" en "unavoidable reason (commencement of business)"
+@[provision "41/1/4", term "やむを得ない理由" context "業務の開始" en "unavoidable reason (commencement of business)"
     status "open"]
 def «第四十一条第四号のやむを得ない理由» (x : «第四十一条の銀行の事実») : Prop :=
   x.«業務を開始しないことにやむを得ない理由がある» = true
@@ -179,7 +185,7 @@ instance (x : «第四十一条の銀行の事実») : Decidable («第四十一
 /-- 第一項: 銀行が次の各号のいずれかに該当するときは、第四条第一項の内閣総理大臣の免許は、効力を失う。
 第一号から第三号までは銀行（免許を受けて銀行業を営む者）について、第四号は免許を受けて未だ業務を開始して
 いない者について判断する。 -/
-@[provision "41/1", term "免許の失効" en "lapse of the banking licence"]
+@[provision "41/1", term "免許の失効" paraphrase "第四条第一項の内閣総理大臣の免許は、効力を失う" en "lapse of the banking licence"]
 def «第四十一条_免許が効力を失う» (x : «第四十一条の銀行の事実») : Prop :=
   x.«免許が失効するか判断される銀行».«処分».«第四条第一項の免許» = true ∧
   ((«銀行» x.«免許が失効するか判断される銀行» ∧

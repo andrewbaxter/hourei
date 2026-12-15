@@ -36,9 +36,7 @@ structure «報告の事実» where
 
 /-- 第一項: 経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める
 事項を報告する（時期・事項は委任事項）。 -/
-@[provision "35_2_7/1", term "利用者支払可能見込額の算定の実績その他経済産業省令で定める事項の定期的な報告（登録少額包括信用購入あつせん業者）"
-    en "periodic report on calculation results and matters specified by METI Order (registered small-amount intermediary)"
-    status "delegated"]
+@[provision "35_2_7/1", term "利用者支払可能見込額の算定の実績その他経済産業省令で定める事項の定期的な報告" context "登録少額包括信用購入あつせん業者" paraphrase "定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告し" en "periodic report on calculation results and other matters specified by METI Order" status "delegated"]
 def «府令で定める定期的な報告» (x : «報告の事実») : Prop :=
   x.«登録少額業者が府令で定めるところにより定期的に報告している» = true
 
@@ -47,8 +45,7 @@ instance (x : «報告の事実») : Decidable («府令で定める定期的な
 
 /-- 第一項: 登録少額包括信用購入あつせん業者は、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額
 の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない。 -/
-@[provision "35_2_7/1", term "登録少額包括信用購入あつせん業者の経済産業大臣への定期報告"
-    en "periodic report to the Minister by a registered small-amount intermediary"]
+@[provision "35_2_7/1", term "経済産業大臣への定期報告" context "登録少額包括信用購入あつせん業者" paraphrase "定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない" en "periodic report to the Minister"]
 def «第一項の報告義務» (x : «報告の事実») : Option Deadline :=
   if «登録少額包括信用購入あつせん業者» x.«登録» then some .continuing else none
 

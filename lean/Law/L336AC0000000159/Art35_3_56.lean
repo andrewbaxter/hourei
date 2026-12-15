@@ -106,6 +106,8 @@ structure «既存の受領契約» where
   /-- 当該指定信用情報機関への各号の事項の提供。 -/
   «事項の提供» : «情報の提供» «第三十五条の三の五十六第一項各号の事項»
   deriving Repr, DecidableEq
+attribute [provision "35_3_56/1", term "包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "comprehensive or individual credit purchase intermediation receipt contract"] «割賦販売法».«第三十五条の三の五十六».«既存の受領契約».«受領契約»
+attribute [provision "35_3_56/1", term "当該特定信用情報提供契約を締結した時点において支払時期の到来していない支払分又は弁済金（支払時期が到来しており、かつ、支払の義務が履行されていないものを含む。）がある" en "had, when the specified credit information provision contract was concluded, installment payments or repayments not yet due (including those due but unpaid)"] «割賦販売法».«第三十五条の三の五十六».«既存の受領契約».«提供契約の締結時に未払の支払分又は弁済金がある»
 
 /-- 第一項第一号: 当該購入者又は当該役務の提供を受ける者の氏名及び住所その他の当該購入者又は当該役務の提供を
 受ける者を識別することができる事項として経済産業省令で定めるもの。 -/
@@ -154,8 +156,7 @@ instance (c : «特定信用情報提供契約の事実») (r : «既存の受�
 /-- 第一項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、指定信用情報機関と特定信用情報
 提供契約を締結したときは、…受領契約…に係る次に掲げる事項を、当該指定信用情報機関に提供しなければならない。
 期限の定めはない。 -/
-@[provision "35_3_56/1", term "既存の受領契約に係る事項の提供"
-    en "provision of particulars of existing receipt contracts"]
+@[provision "35_3_56/1", term "既存の受領契約に係る事項の提供" paraphrase "次に掲げる事項を、当該指定信用情報機関に提供しなければならない" en "provision of particulars of existing receipt contracts"]
 def «第一項の提供義務» (c : «特定信用情報提供契約の事実») (r : «既存の受領契約») : Option Deadline :=
   if «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» c.«提供契約を締結した日» c ∧
     «第一項の受領契約» c r
@@ -202,12 +203,12 @@ structure «新たな受領契約» where
   /-- 加入指定信用情報機関への基礎特定信用情報の提供。 -/
   «基礎特定信用情報の提供» : «情報の提供» «契約に係る信用情報»
   deriving Repr, DecidableEq
+attribute [provision "35_3_56/2", term "包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "comprehensive or individual credit purchase intermediation receipt contract"] «割賦販売法».«第三十五条の三の五十六».«新たな受領契約».«受領契約»
 
 /-- 第二項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、購入者又は役務の提供を受ける者を
 相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、
 当該契約に係る基礎特定信用情報を加入指定信用情報機関に提供しなければならない。 -/
-@[provision "35_3_56/2", term "受領契約に係る基礎特定信用情報の提供"
-    en "provision of basic specified credit information on a new receipt contract"]
+@[provision "35_3_56/2", term "受領契約に係る基礎特定信用情報の提供" paraphrase "当該契約に係る基礎特定信用情報を加入指定信用情報機関" en "provision of basic specified credit information on a new receipt contract"]
 def «第二項の提供義務» (c : «特定信用情報提供契約の事実») (r : «新たな受領契約») : Option Deadline :=
   if «購入者等を相手方とする受領契約» r.«受領契約» ∧
     ∃ d ∈ («受領契約の締結の日» r.«受領契約»).toList,
@@ -255,6 +256,8 @@ structure «提供した情報の変更» where
   /-- 加入指定信用情報機関への変更内容の提供。 -/
   «変更内容の提供» : «情報の提供» «契約に係る信用情報»
   deriving Repr, DecidableEq
+attribute [provision "35_3_56/3", term "前二項の規定による基礎特定信用情報の提供" en "provision of basic specified credit information under the preceding two paragraphs"] «割賦販売法».«第三十五条の三の五十六».«提供した情報の変更».«前二項の提供»
+attribute [provision "35_3_56/3", term "変更があつた日" paraphrase "当該提供をした基礎特定信用情報に変更があつたとき" en "date on which the information changed"] «割賦販売法».«第三十五条の三の五十六».«提供した情報の変更».«変更があつた日»
 
 /-- 第三項: 前二項の規定による基礎特定信用情報の提供をした（その義務が生じ、提供をした。）。 -/
 @[provision "35_3_56/3"]
@@ -271,8 +274,7 @@ instance (c : «特定信用情報提供契約の事実») (p : «前二項の�
 /-- 第三項: 前二項の規定による基礎特定信用情報の提供をした加入包括信用購入あつせん業者又は加入個別信用購入
 あつせん業者は、当該提供をした基礎特定信用情報に変更があつたときは、遅滞なく、その変更内容を加入指定信用情報
 機関に提供しなければならない。 -/
-@[provision "35_3_56/3", term "基礎特定信用情報の変更内容の提供"
-    en "provision of changes to basic specified credit information"]
+@[provision "35_3_56/3", term "基礎特定信用情報の変更内容の提供" paraphrase "その変更内容を加入指定信用情報機関に提供しなければならない" en "provision of changes to basic specified credit information"]
 def «第三項の提供義務» (c : «特定信用情報提供契約の事実») (x : «提供した情報の変更») : Option Deadline :=
   if «前二項の規定による提供をした» c x.«前二項の提供» ∧
     ∃ d ∈ x.«変更があつた日».toList,

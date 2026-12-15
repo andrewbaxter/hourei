@@ -74,6 +74,9 @@ structure «第三十四条の二十四_延期の承認» where
   /-- 承認された延期後の提出の期日。 -/
   «第三十四条の二十四_承認された延期後の期日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_24/3", term "承認をした者" paraphrase "承認を受けて、当該提出を延期することができる" en "person who granted the approval"] «銀行法施行規則».«第三十四条の二十四_延期の承認».«第三十四条の二十四_延期の承認をした者»
+attribute [provision "34_24/3", term "承認を受けた日" paraphrase "承認を受けて" en "date on which the approval was obtained"] «銀行法施行規則».«第三十四条の二十四_延期の承認».«第三十四条の二十四_延期の承認を受けた日»
+attribute [provision "34_24/3", term "延期後の提出の期日" paraphrase "当該提出を延期することができる" en "approved postponed submission deadline"] «銀行法施行規則».«第三十四条の二十四_延期の承認».«第三十四条の二十四_承認された延期後の期日»
 
 /-- 第三項〜第五項: 一の報告書の提出の延期に関する事実。 -/
 @[provision "34_24/3"]
@@ -93,6 +96,11 @@ structure «第三十四条の二十四_延期の事実» where
   /-- 第三項: 受けた延期の承認（受けていなければ none）。 -/
   «第三十四条の二十四_受けた延期の承認» : Option «第三十四条の二十四_延期の承認»
   deriving Repr, DecidableEq
+attribute [provision "34_24/4", term "前項の規定による承認を受けようとする" en "seeks approval for postponement of submission"] «銀行法施行規則».«第三十四条の二十四_延期の事実».«第三十四条の二十四_延期の承認を受けようとする»
+attribute [provision "34_24/4", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十四_延期の事実».«第三十四条の二十四_承認申請書を提出した日»
+attribute [provision "34_24/4", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十四_延期の事実».«第三十四条の二十四_承認申請書を提出した先»
+attribute [provision "34_24/4", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の二十四_延期の事実».«第三十四条の二十四_承認申請書に理由書を添付した»
+attribute [provision "34_24/5", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for the postponement"] «銀行法施行規則».«第三十四条の二十四_延期の事実».«第三十四条の二十四_金融庁長官等が延期の理由を審査した»
 
 /-- 第一項・第二項: 一の報告書の作成及び提出に関する事実（提出の日は法第五十二条の二十七の事実による。）。 -/
 @[provision "34_24/1"]
@@ -108,6 +116,10 @@ structure «第三十四条の二十四_報告書の作成» where
   /-- 提出の延期に関する事実。 -/
   «第三十四条の二十四_提出の延期» : «第三十四条の二十四_延期の事実»
   deriving Repr, DecidableEq
+attribute [provision "34_24/1", term "事業概況書に分けて作成した" paraphrase "中間事業概況書、中間連結財務諸表に分けて" en "has been prepared divided into a (interim) business overview"] «銀行法施行規則».«第三十四条の二十四_報告書の作成».«第三十四条の二十四_事業概況書に分けて作成した»
+attribute [provision "34_24/1", term "連結財務諸表に分けて作成した" paraphrase "中間事業概況書、中間連結財務諸表に分けて" en "has been prepared divided into (interim) consolidated financial statements"] «銀行法施行規則».«第三十四条の二十四_報告書の作成».«第三十四条の二十四_連結財務諸表に分けて作成した»
+attribute [provision "34_24/1", term "作成した様式" paraphrase "別紙様式第十一号により作成し" en "form in which the report was prepared"] «銀行法施行規則».«第三十四条の二十四_報告書の作成».«第三十四条の二十四_作成した様式»
+attribute [provision "34_24/1", term "報告書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の二十四_報告書の作成».«第三十四条の二十四_報告書を提出した先»
 
 /-- 一の銀行持株会社の一の事業年度の中間業務報告書・業務報告書に関する事実。 -/
 @[provision "34_24/1"]
@@ -130,6 +142,10 @@ structure «第三十四条の二十四の事実» where
   /-- 第三項（令第十七条の三第四項）: 報告書の受理が、金融庁長官の指定する長官権限であるか。 -/
   «第三十四条の二十四_受理が金融庁長官の指定するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_24/1", term "事業年度が始まる年" paraphrase "事業年度開始の日" en "year in which the business year begins"] «銀行法施行規則».«第三十四条の二十四の事実».«第三十四条の二十四_事業年度の開始の年»
+attribute [provision "34_24/1", term "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について作成された" paraphrase "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について" en "has been prepared on the status of business and property from the start of the business year to September 30 of that year"] «銀行法施行規則».«第三十四条の二十四の事実».«第三十四条の二十四_中間業務報告書が九月三十日までの間の状況についてのものである»
+attribute [provision "34_24/3", term "主たる事務所の所在地" en "location of the principal office"] «銀行法施行規則».«第三十四条の二十四の事実».«第三十四条の二十四_主たる事務所の所在»
+attribute [provision "34_24/3", term "財務局長又は福岡財務支局長が当該報告書を受理する" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する" en "the report is received by the Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau"] «銀行法施行規則».«第三十四条の二十四の事実».«第三十四条の二十四_受理が金融庁長官の指定するものである»
 
 /-! ## 共通 -/
 
@@ -168,12 +184,12 @@ instance (x : «第三十四条の二十四の事実») : Decidable («第三十
   unfold «第三十四条の二十四_外国所在銀行持株会社»; infer_instance
 
 /-- 第一項・第二項: 提出の期間（当該期間又は事業年度の経過後三月以内）。 -/
-@[provision "34_24/1", term "経過後三月以内（銀行持株会社の業務報告書等）"
+@[provision "34_24/1", term "経過後三月以内" context "銀行持株会社の業務報告書等"
     en "within three months after the period (bank holding company business reports)"]
 def «第三十四条の二十四_提出期間» : Period := .months 3
 
 /-- 第一項・第二項括弧書: 外国所在銀行持株会社の提出の期間（経過後六月以内）。 -/
-@[provision "34_24/1", term "経過後六月以内（外国所在銀行持株会社の業務報告書等）"
+@[provision "34_24/1", term "経過後六月以内" context "外国所在銀行持株会社の業務報告書等"
     en "within six months after the period (foreign-located bank holding company business reports)"]
 def «第三十四条の二十四_外国所在銀行持株会社の提出期間» : Period := .months 6
 
@@ -208,7 +224,7 @@ def «第三十四条の二十四_期間内の最終日» (x : «第三十四条
 /-! ## 第三項 延期 -/
 
 /-- 第三項: やむを得ない理由により前二項に規定する期間内に報告書の提出をすることができない（判断を要する。）。 -/
-@[provision "34_24/3", term "やむを得ない理由（銀行持株会社の業務報告書等の提出の延期）"
+@[provision "34_24/3", term "やむを得ない理由" context "銀行持株会社の業務報告書等の提出の延期"
     en "unavoidable reason (postponement of bank holding company business reports)" status "open"]
 def «第三十四条の二十四第三項_やむを得ない理由» (v : «第三十四条の二十四_延期の事実») : Prop :=
   v.«第三十四条の二十四_やむを得ない理由により期間内に提出をすることができない» = true
@@ -256,8 +272,7 @@ def «第三十四条の二十四第三項_あらかじめの基準日» (x : «
 /-- 第三項: 銀行持株会社は、やむを得ない理由により前二項に規定する期間内に報告書の提出をすることができない場合には、
 あらかじめ承認をする者の承認を受けて、当該提出を延期することができる。延期することができるときは、承認された延期後の
 期日。 -/
-@[provision "34_24/3", term "業務報告書等の提出の延期（銀行持株会社）"
-    en "postponement of submission of business reports (bank holding company)"]
+@[provision "34_24/3", term "報告書の提出の延期" context "銀行持株会社" paraphrase "当該提出を延期することができる" en "postponement of submission of business reports"]
 def «第三十四条の二十四第三項_延期後の期日» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») :
     Option Date :=
   if «第三十四条の二十四_銀行持株会社» x ∧
@@ -275,8 +290,7 @@ def «第三十四条の二十四第三項_延期後の期日» (x : «第三十
 
 /-- 第一項・第二項（第三項の延期を含む。）: 報告書の提出の期限。延期の承認を受けたときは延期後の期日まで、そうでなければ
 期間の経過後三月（外国所在銀行持株会社は六月）以内（行政機関の休日による繰延べ後の日まで）。 -/
-@[provision "34_24/1", term "提出期日（銀行持株会社の業務報告書等）"
-    en "submission deadline (bank holding company business reports)", defines part «銀行法».«第五十二条の二十七_報告書の提出期日»]
+@[provision "34_24/1", term "提出期日" context "銀行持株会社の業務報告書等" paraphrase "当該期間経過後三月以内" en "submission deadline for the bank holding company's business reports", defines part «銀行法».«第五十二条の二十七_報告書の提出期日»]
 def «第三十四条の二十四_提出の期限» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») :
     Deadline :=
   match «第三十四条の二十四第三項_延期後の期日» x k with
@@ -306,8 +320,7 @@ instance (x : «第三十四条の二十四の事実») (k : «第三十四条�
 
 /-- 第一項: 中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について、
 中間事業概況書、中間連結財務諸表に分けて、別紙様式第十一号により作成する。 -/
-@[provision "34_24/1", term "中間業務報告書の作成（銀行持株会社）"
-    en "preparation of the interim business report (bank holding company)", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
+@[provision "34_24/1", term "中間業務報告書の作成" context "銀行持株会社" paraphrase "法第五十二条の二十七第一項の規定による中間業務報告書" en "preparation of the interim business report", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
 def «第三十四条の二十四第一項_作成の要件を満たす» (x : «第三十四条の二十四の事実») : Prop :=
   x.«第三十四条の二十四_中間業務報告書が九月三十日までの間の状況についてのものである» = true ∧
   x.«第三十四条の二十四_中間業務報告書の作成».«第三十四条の二十四_事業概況書に分けて作成した» = true ∧
@@ -319,8 +332,7 @@ instance (x : «第三十四条の二十四の事実») : Decidable («第三十
 
 /-- 第一項: 銀行持株会社は、中間業務報告書を作成し、当該期間経過後三月以内（外国所在銀行持株会社にあつては六月以内）に
 金融庁長官等に提出しなければならない（第三項の延期の承認を受けたときは延期後の期日まで）。 -/
-@[provision "34_24/1", term "中間業務報告書の提出（銀行持株会社）"
-    en "submission of the interim business report (bank holding company)"]
+@[provision "34_24/1", term "中間業務報告書の提出" context "銀行持株会社" paraphrase "当該期間経過後六月以内）に金融庁長官等に提出しなければならない" en "submission of the interim business report"]
 def «第三十四条の二十四第一項_提出義務» (x : «第三十四条の二十四の事実») : Option Deadline :=
   if «第三十四条の二十四_銀行持株会社» x then some («第三十四条の二十四_提出の期限» x .«中間業務報告書»)
   else none
@@ -338,8 +350,7 @@ instance (x : «第三十四条の二十四の事実») : Decidable («第三十
 /-! ## 第二項 業務報告書 -/
 
 /-- 第二項: 業務報告書は、事業概況書、連結財務諸表に分けて、別紙様式第十二号により作成する。 -/
-@[provision "34_24/2", term "業務報告書の作成（銀行持株会社）"
-    en "preparation of the business report (bank holding company)", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
+@[provision "34_24/2", term "業務報告書の作成" context "銀行持株会社" paraphrase "法第五十二条の二十七第一項の規定による業務報告書" en "preparation of the business report", defines part «銀行法».«第五十二条の二十七_報告書の記載事項を記載している»]
 def «第三十四条の二十四第二項_作成の要件を満たす» (x : «第三十四条の二十四の事実») : Prop :=
   x.«第三十四条の二十四_業務報告書の作成».«第三十四条の二十四_事業概況書に分けて作成した» = true ∧
   x.«第三十四条の二十四_業務報告書の作成».«第三十四条の二十四_連結財務諸表に分けて作成した» = true ∧
@@ -350,7 +361,7 @@ instance (x : «第三十四条の二十四の事実») : Decidable («第三十
 
 /-- 第二項: 銀行持株会社は、業務報告書を作成し、事業年度経過後三月以内（外国所在銀行持株会社にあつては六月以内）に
 金融庁長官等に提出しなければならない（第三項の延期の承認を受けたときは延期後の期日まで）。 -/
-@[provision "34_24/2", term "業務報告書の提出（銀行持株会社）"
+@[provision "34_24/2", term "業務報告書の提出" context "銀行持株会社"
     en "submission of the business report (bank holding company)"]
 def «第三十四条の二十四第二項_提出義務» (x : «第三十四条の二十四の事実») : Option Deadline :=
   if «第三十四条の二十四_銀行持株会社» x then some («第三十四条の二十四_提出の期限» x .«業務報告書»)
@@ -381,8 +392,7 @@ instance (x : «第三十四条の二十四の事実») (k : «第三十四条�
 
 /-- 第四項: 銀行持株会社は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない（前項の「あらかじめ」により、延期がなければ提出の期限となる日までに）。 -/
-@[provision "34_24/4", term "提出の延期の承認申請書の提出（銀行持株会社）"
-    en "submission of the application for approval of postponement (bank holding company)"]
+@[provision "34_24/4", term "提出の延期の承認申請書の提出" context "銀行持株会社" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of submission"]
 def «第三十四条の二十四第四項_承認申請義務» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») :
     Option Deadline :=
   if «第三十四条の二十四第四項_承認を受けようとする» x k then
@@ -424,8 +434,7 @@ instance (x : «第三十四条の二十四の事実») (k : «第三十四条�
 /-- 第五項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が報告書の提出を延期
 することについてやむを得ないと認められる理由（第三項の `«第三十四条の二十四第三項_やむを得ない理由»`）があるかどうかを
 審査するものとする（期限の定めがない。）。 -/
-@[provision "34_24/5", term "提出の延期の承認の審査（銀行持株会社）"
-    en "examination of the application for postponement (bank holding company)"]
+@[provision "34_24/5", term "提出の延期の承認の審査" context "銀行持株会社" paraphrase "提出を延期することについてやむを得ないと認められる理由があるかどうかを審査する" en "examination of the application for approval of postponement of submission"]
 def «第三十四条の二十四第五項_審査義務» (x : «第三十四条の二十四の事実») (k : «第三十四条の二十四_報告書の別») :
     Option Deadline :=
   if «第三十四条の二十四第五項_承認の申請があつた» x k then some .continuing else none

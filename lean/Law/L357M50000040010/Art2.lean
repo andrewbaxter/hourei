@@ -25,7 +25,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第二条 -/
 
 /-- 第二条: 営業の免許の予備審査の求め一件に関する事実。 -/
-@[provision "2/1", term "営業の免許の予備審査" en "preliminary examination for a business licence"]
+@[provision "2/1", term "予備審査" en "preliminary examination for a business licence"]
 structure «第二条の予備審査の求め» where
   /-- 予備審査を求める者の、法第四条第一項の営業の免許の申請に関する前条の事実（免許を受けようとするか、
   機関設計、子会社等、目的の変更等）。 -/
@@ -35,6 +35,8 @@ structure «第二条の予備審査の求め» where
   /-- 書面を金融庁長官を経由して内閣総理大臣に提出したか。 -/
   «第二条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/1", term "提出した書面" paraphrase "前条に定めるところに準じた書面" en "documents submitted for the preliminary examination"] «銀行法施行規則».«第二条の予備審査の求め».«第二条_予備審査のため提出した書面»
+attribute [provision "2/1", term "書面を金融庁長官を経由して内閣総理大臣に提出した" paraphrase "書面を金融庁長官を経由して内閣総理大臣に提出して" en "has submitted the documents to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二条の予備審査の求め».«第二条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した»
 
 /-- 第二条: 法第四条第一項の規定による営業の免許を受けようとする者である。 -/
 @[provision "2/1"]

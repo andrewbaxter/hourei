@@ -55,6 +55,14 @@ structure «第三十四条の六十三の六十一の帳簿書類» where
   «第三十四条の六十三の六十一_国内の営業所において電磁的記録の表示を遅滞なく閲覧できる状態に置いている» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_61/1", term "帳簿書類を作成した" paraphrase "委託銀行ごとに作成し" en "has prepared the books and documents"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類を作成した»
+attribute [provision "34_63_61/1/1", term "作成の日" en "date of preparation"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類の作成の日»
+attribute [provision "34_63_61/1", term "帳簿書類の保存をやめた日" paraphrase "当該各号に定める期間保存しなければならない" en "date on which retention of the books and documents ended"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類を廃棄した日»
+attribute [provision "34_63_61/2", term "国内において保存している" paraphrase "国内において保存しなければならない" en "keeps them in Japan"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類を国内において保存している»
+attribute [provision "34_63_61/2", term "外国に設けた営業所において作成された" en "was prepared at an office established in a foreign country"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類が外国に設けた営業所において作成された»
+attribute [provision "34_63_61/2", term "その作成後遅滞なく国内においてその写しを保存している" en "has kept a copy in Japan without delay after its preparation"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_作成後遅滞なく国内において帳簿書類の写しを保存している»
+attribute [provision "34_63_61/2", term "電磁的記録をもつて作成された" paraphrase "当該帳簿書類が電磁的記録をもつて作成され" en "was prepared as an electronic record"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_帳簿書類が電磁的記録をもつて作成された»
+attribute [provision "34_63_61/2", term "国内に設けた営業所において当該電磁的記録に記録された事項を表示したものを遅滞なく閲覧することができる状態に置いている" en "keeps a display of the matters recorded in the electronic record available for inspection without delay at an office in Japan"] «銀行法施行規則».«第三十四条の六十三の六十一の帳簿書類».«第三十四条の六十三の六十一_国内の営業所において電磁的記録の表示を遅滞なく閲覧できる状態に置いている»
 
 /-- 第一項: 一の委託銀行について作成する帳簿書類（委託銀行ごとに作成する。）。 -/
 @[provision "34_63_61/1"]
@@ -76,6 +84,8 @@ structure «第三十四条の六十三の六十一の委託銀行ごとの帳�
   /-- 第四号: 顧客勘定元帳。 -/
   «第三十四条の六十三の六十一_顧客勘定元帳» : «第三十四条の六十三の六十一の帳簿書類»
   deriving Repr, DecidableEq
+attribute [provision "34_63_61/1", term "帳簿書類に係る委託銀行" paraphrase "委託銀行ごとに作成し" en "entrusting bank to which the books and documents relate"] «銀行法施行規則».«第三十四条の六十三の六十一の委託銀行ごとの帳簿書類».«第三十四条の六十三の六十一_帳簿書類に係る委託銀行»
+attribute [provision "34_63_61/1/3", term "当該電子決済等関連預金媒介業務を行つた日" en "date on which the recorded deposit intermediary business was conducted"] «銀行法施行規則».«第三十四条の六十三の六十一の委託銀行ごとの帳簿書類».«第三十四条の六十三の六十一_書面に記録した電子決済等関連預金媒介業務を行つた日»
 
 /-- 第三十四条の六十三の六十一の判断に必要な事実: 帳簿書類を作成し保存すべき者と、委託銀行ごとの帳簿書類。 -/
 @[provision "34_63_61/1"]
@@ -138,8 +148,7 @@ instance (bk : «第三十四条の六十三の六十一の帳簿書類») («�
 /-- 第一項: 電子決済等取扱業者は、法第五十二条の六十の十八の規定により、電子決済等取扱業の処理及び計算を
 明らかにするため、次の各号に掲げる帳簿書類を委託銀行ごとに作成し、当該各号に定める期間保存しなければ
 ならない。期限の定めがないので、電子決済等取扱業者である間、継続して負う義務とする。 -/
-@[provision "34_63_61/1", term "電子決済等取扱業に関する帳簿書類の作成及び保存（施行規則）"
-    en "preparation and retention of books and documents of electronic payment handling services (Ordinance)"]
+@[provision "34_63_61/1", term "帳簿書類の作成及び保存" context "電子決済等取扱業" paraphrase "委託銀行ごとに作成し、当該各号に定める期間保存しなければならない" en "preparation and retention of books and documents of electronic payment handling services"]
 def «第三十四条の六十三の六十一第一項の作成保存義務» (x : «第三十四条の六十三の六十一の事実») :
     Option Deadline :=
   if «第三十四条の六十三の六十一_帳簿書類を作成する電子決済等取扱業者» x then some .continuing else none
@@ -151,7 +160,7 @@ def «第三十四条の六十三の六十一第一項の作成保存義務» (x
 def «第三十四条の六十三の六十一第一項第一号の保存期間» : Period := .years 10
 
 /-- 第一項第一号: 総勘定元帳を作成し、作成の日から十年間保存した。 -/
-@[provision "34_63_61/1/1", term "総勘定元帳（電子決済等取扱業）" en "general ledger (electronic payment handling)"]
+@[provision "34_63_61/1/1", term "総勘定元帳" context "電子決済等取扱業" en "general ledger (electronic payment handling)"]
 def «第三十四条の六十三の六十一第一項第一号_総勘定元帳を作成し保存した»
     (r : «第三十四条の六十三の六十一の委託銀行ごとの帳簿書類») : Prop :=
   «第三十四条の六十三の六十一_帳簿書類を作成し期間保存した» r.«第三十四条の六十三の六十一_総勘定元帳»
@@ -216,8 +225,7 @@ instance (x : «第三十四条の六十三の六十一の事実») (b : «主�
 
 /-- 第一項第四号: 電子決済等取扱業の顧客との間で電子決済等取扱業に係る取引を継続的に又は反復して行うことを
 内容とする契約を締結する場合（顧客勘定元帳を作成する場合）。 -/
-@[provision "34_63_61/1/4", term "顧客勘定元帳を作成する場合（電子決済等取扱業）"
-    en "case requiring a customer account ledger (electronic payment handling)"]
+@[provision "34_63_61/1/4", term "電子決済等取扱業の顧客との間で電子決済等取扱業に係る取引を継続的に又は反復して行うことを内容とする契約を締結する場合" en "case of concluding a contract with a customer for continuous or repeated transactions in electronic payment handling services"]
 def «第三十四条の六十三の六十一第一項第四号_顧客勘定元帳を作成する場合»
     (r : «第三十四条の六十三の六十一の委託銀行ごとの帳簿書類») : Prop :=
   r.«第三十四条の六十三の六十一_顧客との間で継続的又は反復的な取引の契約を締結する» = true
@@ -303,8 +311,7 @@ instance (bk : «第三十四条の六十三の六十一の帳簿書類») :
 /-- 第二項: 第一項各号に掲げる帳簿書類は、国内において保存しなければならない。ただし、外国の営業所で作成し
 遅滞なく国内で写しを保存しているとき、又は電磁的記録を国内の営業所で遅滞なく閲覧できる状態に置いている
 ときは、この限りでない。bk は電子決済等取扱業者 x が第一項各号により作成し保存する帳簿書類。 -/
-@[provision "34_63_61/2", term "電子決済等取扱業に関する帳簿書類の国内保存"
-    en "domestic retention of books and documents of electronic payment handling services"]
+@[provision "34_63_61/2", term "国内において保存しなければならない" context "電子決済等取扱業に関する帳簿書類" en "duty to keep the books and documents in Japan"]
 def «第三十四条の六十三の六十一第二項の国内保存義務» (x : «第三十四条の六十三の六十一の事実»)
     (bk : «第三十四条の六十三の六十一の帳簿書類») : Option Deadline :=
   if unless' («第三十四条の六十三の六十一_帳簿書類を作成する電子決済等取扱業者» x)
@@ -346,8 +353,7 @@ instance (x : «第三十四条の六十三の六十一の事実») (b : «主�
 
 /-- 法第五十二条の六十の十八の内閣府令で定めるところにより帳簿書類を作成し保存している: 委託銀行ごとに、
 第一項各号の帳簿書類を作成して各号に定める期間保存し、かつ、第二項により国内において保存している。 -/
-@[provision "34_63_61/1", term "法第五十二条の六十の十八の内閣府令で定めるところによる帳簿書類の作成及び保存"
-    en "preparation and retention of books as specified under Article 52-60-18 of the Act", defines «銀行法».«第五十二条の六十の十八_内閣府令で定めるところによる»]
+@[provision "34_63_61/1", term "法第五十二条の六十の十八の内閣府令で定めるところによる帳簿書類の作成及び保存" paraphrase "法第五十二条の六十の十八の規定により" en "preparation and retention of books as specified under Article 52-60-18 of the Act", defines «銀行法».«第五十二条の六十の十八_内閣府令で定めるところによる»]
 def «第三十四条の六十三の六十一_内閣府令で定めるところにより作成し保存している»
     (x : «第三十四条の六十三の六十一の事実») : Prop :=
   «第三十四条の六十三の六十一_帳簿書類を作成する電子決済等取扱業者» x ∧

@@ -45,6 +45,8 @@ structure «第三十四条の五十四の二_営業所等の事実» where
   業者の業務の健全かつ適切な運営を確保するために必要となる事務を統括する営業所等であるか。 -/
   «第三十四条の五十四の二_危機管理に関する事務その他の事務を統括する営業所等である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_54_2/1/1", term "主たる営業所又は事務所である" paraphrase "主たる営業所又は事務所" en "is the principal business office or office"] «銀行法施行規則».«第三十四条の五十四の二_営業所等の事実».«第三十四条の五十四の二_主たる営業所又は事務所である»
+attribute [provision "34_54_2/1/2", term "危機管理に関する事務その他の特定銀行代理業者の業務の健全かつ適切な運営を確保するために必要となる事務を統括する" en "oversees crisis management and other affairs necessary to ensure the sound and appropriate operation of the business of the specified bank agent"] «銀行法施行規則».«第三十四条の五十四の二_営業所等の事実».«第三十四条の五十四の二_危機管理に関する事務その他の事務を統括する営業所等である»
 
 /-- 第二項: 特定銀行代理業者がしようとする手続の別。 -/
 @[provision "34_54_2/2"]
@@ -83,6 +85,11 @@ structure «第三十四条の五十四の二_提出の事実» where
   あるか。 -/
   «第三十四条の五十四の二_理由書に顧客の利便に係る記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_54_2/2", term "提出した日" paraphrase "金融庁長官等に提出する" en "date of submission"] «銀行法施行規則».«第三十四条の五十四の二_提出の事実».«第三十四条の五十四の二_提出した日»
+attribute [provision "34_54_2/2", term "提出した先" paraphrase "金融庁長官等" en "authority to which it was submitted"] «銀行法施行規則».«第三十四条の五十四の二_提出の事実».«第三十四条の五十四の二_提出した先»
+attribute [provision "34_54_2/2", term "添付した書面" paraphrase "次に掲げる書面を添付して" en "documents attached"] «銀行法施行規則».«第三十四条の五十四の二_提出の事実».«第三十四条の五十四の二_添付した書面»
+attribute [provision "34_54_2/2/1/1", term "理由書に内国為替取引を処理する制度の運営に支障を及ぼすおそれがないことに係る記載がある" paraphrase "金融機関相互間の内国為替取引を通信回線を用いて処理する制度の運営に支障を及ぼすおそれがないこと" en "has a statement of reasons stating that there is no risk of hindering the domestic funds transfer system"] «銀行法施行規則».«第三十四条の五十四の二_提出の事実».«第三十四条の五十四の二_理由書に内国為替制度の運営に係る記載がある»
+attribute [provision "34_54_2/2/1/2", term "理由書に顧客の利便を著しく損なわないことに係る記載がある" paraphrase "当該承認の申請又は届出に係る営業所等の顧客の利便を著しく損なわないこと" en "has a statement of reasons stating that customer convenience will not be significantly impaired"] «銀行法施行規則».«第三十四条の五十四の二_提出の事実».«第三十四条の五十四の二_理由書に顧客の利便に係る記載がある»
 
 /-- 第五項: 令第十六条の七第三項の規定による閲覧に供する措置の方法。 -/
 @[provision "34_54_2/5"]
@@ -109,6 +116,11 @@ structure «第三十四条の五十四の二_掲示及び閲覧の事実» wher
   番号その他の連絡先を公衆の閲覧に供したか。 -/
   «第三十四条の五十四の二_最寄りの営業所等の名称所在地及び連絡先を公衆の閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_54_2/6/1", term "実施期間を設定する" en "has set an implementation period for the holidays"] «銀行法施行規則».«第三十四条の五十四の二_掲示及び閲覧の事実».«第三十四条の五十四の二_休日の実施期間を設定した»
+attribute [provision "34_54_2/6/1", term "休日の実施期間を店頭に掲示した" paraphrase "令第十六条の七第一項に定める日以外の休日の実施期間" en "has posted the implementation period of the holidays at the office"] «銀行法施行規則».«第三十四条の五十四の二_掲示及び閲覧の事実».«第三十四条の五十四の二_実施期間を店頭に掲示した»
+attribute [provision "34_54_2/6/1", term "休日の実施期間を公衆の閲覧に供した" paraphrase "令第十六条の七第一項に定める日以外の休日の実施期間" en "has made the implementation period of the holidays available for public inspection"] «銀行法施行規則».«第三十四条の五十四の二_掲示及び閲覧の事実».«第三十四条の五十四の二_実施期間を公衆の閲覧に供した»
+attribute [provision "34_54_2/6/2", term "最寄りの営業所等の名称、所在地及び連絡先を店頭に掲示した" paraphrase "当該営業所等の最寄りの営業所等又は当該特定銀行代理業者の所属銀行の営業所の名称、所在地及び電話番号その他の連絡先" en "has posted at the office the name, location and contact details of the nearest office"] «銀行法施行規則».«第三十四条の五十四の二_掲示及び閲覧の事実».«第三十四条の五十四の二_最寄りの営業所等の名称所在地及び連絡先を店頭に掲示した»
+attribute [provision "34_54_2/6/2", term "最寄りの営業所等の名称、所在地及び連絡先を公衆の閲覧に供した" paraphrase "当該営業所等の最寄りの営業所等又は当該特定銀行代理業者の所属銀行の営業所の名称、所在地及び電話番号その他の連絡先" en "has made the name, location and contact details of the nearest office available for public inspection"] «銀行法施行規則».«第三十四条の五十四の二_掲示及び閲覧の事実».«第三十四条の五十四の二_最寄りの営業所等の名称所在地及び連絡先を公衆の閲覧に供した»
 
 /-- 施行規則第三十四条の五十四の二: 特定銀行代理業者の一の営業所等の休日の承認・届出と掲示・閲覧に関する事実。 -/
 @[provision "34_54_2/2"]
@@ -136,6 +148,10 @@ structure «第三十四条の五十四の二の事実» where
   /-- 第六項: 店頭への掲示と公衆の閲覧。 -/
   «第三十四条の五十四の二_掲示及び閲覧» : «第三十四条の五十四の二_掲示及び閲覧の事実»
   deriving Repr, DecidableEq
+attribute [provision "34_54_2/2", term "しようとする手続" paraphrase "承認を受けようとするとき、又は同号ロの規定による届出" en "procedure to be undertaken"] «銀行法施行規則».«第三十四条の五十四の二の事実».«第三十四条の五十四の二_しようとする手続»
+attribute [provision "34_54_2/6/1", term "休日としようとする最初の日" paraphrase "令第十六条の七第一項に定める日以外の休日" en "first day intended to be a holiday"] «銀行法施行規則».«第三十四条の五十四の二の事実».«第三十四条の五十四の二_休日としようとする最初の日»
+attribute [provision "34_54_2/3", term "基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has examined whether the criteria are met"] «銀行法施行規則».«第三十四条の五十四の二の事実».«第三十四条の五十四の二_基準に適合するかどうかを審査した»
+attribute [provision "34_54_2/2/2", term "閲覧に供する措置の方法" en "method of the measure for public inspection"] «銀行法施行規則».«第三十四条の五十四の二の事実».«第三十四条の五十四の二_閲覧に供する措置の方法»
 
 /-- 第一項第二号: 当該営業所等を置く者が特定銀行代理業者（法第五十二条の四十六第一項に規定する特定銀行代理業者
 をいう。以下同じ。）である。 -/
@@ -173,8 +189,7 @@ instance (o : «第三十四条の五十四の二_営業所等の事実») :
 
 /-- 第一項: 令第十六条の七第二項第二号イに規定する内閣府令で定める営業所等は、次に掲げるもの（第一号・第二号）
 とする。 -/
-@[provision "34_54_2/1", term "令第十六条の七第二項第二号イの内閣府令で定める営業所等"
-    en "offices specified under Article 16-7(2)(ii)(a) of the Order", defines «銀行法施行令».«第十六条の七第二項第二号イ_内閣府令で定める営業所等»]
+@[provision "34_54_2/1", term "令第十六条の七第二項第二号イに規定する内閣府令で定める営業所等" en "offices specified under Article 16-7(2)(ii)(a) of the Order", defines «銀行法施行令».«第十六条の七第二項第二号イ_内閣府令で定める営業所等»]
 def «第三十四条の五十四の二第一項_内閣府令で定める営業所等» (o : «第三十四条の五十四の二_営業所等の事実») : Prop :=
   «第三十四条の五十四の二第一項第一号_主たる営業所等» o ∨
     «第三十四条の五十四の二第一項第二号_事務を統括する営業所等» o
@@ -186,8 +201,7 @@ instance (o : «第三十四条の五十四の二_営業所等の事実») :
 /-! ## 第四項 令第十六条の七第三項の内閣府令で定める場合 -/
 
 /-- 第四項: 令第十六条の七第三項に規定する内閣府令で定める場合は、第三十四条の四十第三項各号に掲げる場合とする。 -/
-@[provision "34_54_2/4", term "令第十六条の七第三項の内閣府令で定める場合"
-    en "cases specified under Article 16-7(3) of the Order", defines «銀行法施行令».«第十六条の七第三項_内閣府令で定める場合»]
+@[provision "34_54_2/4", term "令第十六条の七第三項に規定する内閣府令で定める場合" en "cases specified under Article 16-7(3) of the Order", defines «銀行法施行令».«第十六条の七第三項_内閣府令で定める場合»]
 def «第三十四条の五十四の二第四項_内閣府令で定める場合» (x : «第三十四条の四十の事実») : Prop :=
   «第三十四条の四十第三項_内閣府令で定める場合» x
 
@@ -208,7 +222,7 @@ instance (x : «第三十四条の五十四の二の事実») :
 /-! ## 第五項 閲覧に供する措置の方法 -/
 
 /-- 第五項: 当該特定銀行代理業者のウェブサイトに掲載する方法。 -/
-@[provision "34_54_2/5", term "ウェブサイトに掲載する方法（特定銀行代理業者の休日）"
+@[provision "34_54_2/5", term "ウェブサイトに掲載する方法" context "特定銀行代理業者の休日"
     en "posting on the specified bank agent's website (holidays)", defines «銀行法施行令».«第十六条の七第三項_内閣府令で定めるところによる閲覧»]
 def «第三十四条の五十四の二第五項_ウェブサイトに掲載する方法» (x : «第三十四条の五十四の二の事実») : Prop :=
   x.«第三十四条の五十四の二_閲覧に供する措置の方法» = .«ウェブサイトに掲載する方法»
@@ -232,8 +246,7 @@ def «第三十四条の五十四の二_令第十六条の七の事実» (x : «
 
 /-- 第五項: 特定銀行代理業者は、令第十六条の七第三項の規定による閲覧に供する措置をするときは、当該特定銀行
 代理業者のウェブサイトに掲載する方法によりしなければならない（期限の定めがない。）。 -/
-@[provision "34_54_2/5", term "特定銀行代理業者の休日の閲覧に供する措置の方法"
-    en "method of making holidays of a specified bank agent available for public inspection"]
+@[provision "34_54_2/5", term "ウェブサイトに掲載する方法によりしなければならない" context "特定銀行代理業者の休日" en "method of making holidays of a specified bank agent available for public inspection"]
 def «第三十四条の五十四の二第五項の義務» (x : «第三十四条の五十四の二の事実») : Option Deadline :=
   if «第三十四条の五十四の二_特定銀行代理業者である» x ∧
       («銀行法施行令».«第十六条の七第三項_公衆の閲覧に供する義務»
@@ -341,8 +354,7 @@ instance (p : «第三十四条の五十四の二_提出の事実») :
 規定による届出（同号ロに規定する営業所等を設置する際に当該営業所等についてするものを除く。）をしようとするとき
 は、承認申請書又は届出書に次に掲げる書面を添付して金融庁長官等に提出するものとする。休日としようとする日に先立つ
 て提出する。 -/
-@[provision "34_54_2/2", term "特定銀行代理業者の休日の承認申請書又は届出書の提出"
-    en "filing of the application for approval or notification of holidays of a specified bank agent"]
+@[provision "34_54_2/2", term "承認申請書又は届出書に次に掲げる書面を添付して金融庁長官等に提出する" en "filing of the application for approval or notification of holidays of a specified bank agent"]
 def «第三十四条の五十四の二第二項の提出義務» (x : «第三十四条の五十四の二の事実») : Option Deadline :=
   if «第三十四条の五十四の二第二項_承認を受けようとする» x ∨ «第三十四条の五十四の二第二項_届出をしようとする» x then
     some (.inAdvanceOf x.«第三十四条の五十四の二_休日としようとする最初の日»)
@@ -379,8 +391,7 @@ instance (x : «第三十四条の五十四の二の事実») :
 
 /-- 第三項第一号: 金融機関相互間の内国為替取引を通信回線を用いて処理する制度の運営に支障を及ぼすおそれがない
 こと（判断に委ねられる。）。 -/
-@[provision "34_54_2/3/1", term "内国為替取引を処理する制度の運営に支障を及ぼすおそれがない（特定銀行代理業者）"
-    en "no risk of hindering the interbank domestic funds transfer system (specified bank agent)" status "open"]
+@[provision "34_54_2/3/1", term "金融機関相互間の内国為替取引を通信回線を用いて処理する制度の運営に支障を及ぼすおそれがない" context "特定銀行代理業者" en "poses no risk of hindering the operation of the system for processing domestic funds transfers between financial institutions" status "open"]
 def «第三十四条の五十四の二第三項第一号_支障を及ぼすおそれがない» (x : «第三十四条の五十四の二の事実») : Prop :=
   x.«第三十四条の五十四の二_内国為替制度の運営に支障を及ぼすおそれがない» = true
 
@@ -389,7 +400,7 @@ instance (x : «第三十四条の五十四の二の事実») :
   unfold «第三十四条の五十四の二第三項第一号_支障を及ぼすおそれがない»; infer_instance
 
 /-- 第三項第二号: 当該申請に係る営業所等の顧客の利便を著しく損なわないこと（判断に委ねられる。）。 -/
-@[provision "34_54_2/3/2", term "営業所等の顧客の利便を著しく損なわない（特定銀行代理業者）"
+@[provision "34_54_2/3/2", term "営業所等の顧客の利便を著しく損なわない" context "特定銀行代理業者"
     en "not significantly impairing the convenience of the office's customers (specified bank agent)"
     status "open"]
 def «第三十四条の五十四の二第三項第二号_顧客の利便を著しく損なわない» (x : «第三十四条の五十四の二の事実») :
@@ -401,8 +412,7 @@ instance (x : «第三十四条の五十四の二の事実») :
   unfold «第三十四条の五十四の二第三項第二号_顧客の利便を著しく損なわない»; infer_instance
 
 /-- 第三項各号: 次に掲げる基準（第一号・第二号）に適合する。 -/
-@[provision "34_54_2/3", term "特定銀行代理業者の休日の承認の審査基準"
-    en "criteria for approval of holidays of a specified bank agent"]
+@[provision "34_54_2/3", term "次に掲げる基準に適合する" context "特定銀行代理業者の休日の承認" en "meets the criteria for approval of holidays of a specified bank agent"]
 def «第三十四条の五十四の二第三項_基準に適合する» (x : «第三十四条の五十四の二の事実») : Prop :=
   «第三十四条の五十四の二第三項第一号_支障を及ぼすおそれがない» x ∧
   «第三十四条の五十四の二第三項第二号_顧客の利便を著しく損なわない» x
@@ -413,8 +423,7 @@ instance (x : «第三十四条の五十四の二の事実») :
 
 /-- 第三項: 金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを審査
 するものとする（期限の定めがない。）。 -/
-@[provision "34_54_2/3", term "特定銀行代理業者の休日の承認の審査"
-    en "examination of an application for approval of holidays of a specified bank agent"]
+@[provision "34_54_2/3", term "次に掲げる基準に適合するかどうかを審査するものとする" en "examination of an application for approval of holidays of a specified bank agent"]
 def «第三十四条の五十四の二第三項の審査義務» (x : «第三十四条の五十四の二の事実») : Option Deadline :=
   if «第三十四条の五十四の二第三項_承認の申請があつた» x then some .continuing else none
 
@@ -503,16 +512,14 @@ instance (x : «第三十四条の五十四の二の事実») :
 /-- 第六項: 特定銀行代理業者は、令第十六条の七第二項第二号イの規定による承認を受けたとき、又は同号ロの規定に
 よる届出をしたときは、次に掲げる事項を当該承認又は届出に係る営業所等の店頭に掲示するものとする（期限の定めが
 ない。）。 -/
-@[provision "34_54_2/6", term "特定銀行代理業者の休日の承認・届出後の店頭掲示"
-    en "posting at the office after approval or notification of holidays of a specified bank agent"]
+@[provision "34_54_2/6", term "営業所等の店頭に掲示する" context "特定銀行代理業者の休日" en "posting at the office after approval or notification of holidays of a specified bank agent"]
 def «第三十四条の五十四の二第六項の掲示義務» (x : «第三十四条の五十四の二の事実») : Option Deadline :=
   if «第三十四条の五十四の二第六項_承認を受け又は届出をした» x then some .continuing else none
 
 /-- 第六項: 特定銀行代理業者は、令第十六条の七第二項第二号イの規定による承認を受けたとき、又は同号ロの規定に
 よる届出をしたときは、第四項に定める場合を除き、次に掲げる事項を前項に規定する方法により公衆の閲覧に供する
 ものとする（期限の定めがない。）。 -/
-@[provision "34_54_2/6", term "特定銀行代理業者の休日の承認・届出後の公衆の閲覧"
-    en "public inspection after approval or notification of holidays of a specified bank agent"]
+@[provision "34_54_2/6", term "前項に規定する方法により公衆の閲覧に供する" context "特定銀行代理業者の休日" en "public inspection after approval or notification of holidays of a specified bank agent"]
 def «第三十四条の五十四の二第六項の閲覧義務» (x : «第三十四条の五十四の二の事実») : Option Deadline :=
   if «第三十四条の五十四の二第六項_承認を受け又は届出をした» x ∧
       ¬ «第三十四条の五十四の二_第四項に定める場合に該当する» x then

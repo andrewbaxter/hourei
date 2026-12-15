@@ -109,7 +109,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (h q : 
 /-- 第一項第四号: 当該銀行持株会社 h の特定個人株主等（第十二条の三第一項第四号の定義により、当該銀行持株
 会社の総株主等の議決権の百分の五十を超える議決権を保有する個人）。第四条の二の二の同じ要件の定義を当該銀行
 持株会社について用いる。 -/
-@[provision "16_2_2/1/4", term "特定個人株主等（銀行持株会社）"
+@[provision "16_2_2/1/4", term "特定個人株主等" context "銀行持株会社"
     en "specified individual shareholder, etc. (of a bank holding company)"]
 def «第十六条の二の二_特定個人株主等» (w : «関係者») (h s : «主体») : Prop :=
   «第四条の二の二_特定個人株主» w h s
@@ -160,8 +160,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (h q : 
 
 /-- 第一項: 法第五十二条の二十一の三第二項に規定する政令で定める者は、当該銀行持株会社 h について、各号に
 掲げる者（当該銀行持株会社の子会社である銀行のために銀行代理業を営む者を除く。）とする。 -/
-@[provision "16_2_2/1", term "銀行持株会社の親金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank holding company specified by Cabinet Order (parent side)", defines «銀行法».«第五十二条の二十一の三第二項の政令で定める者»]
+@[provision "16_2_2/1", term "政令で定める者" context "銀行持株会社の親金融機関等" en "persons closely related to the bank holding company specified by Cabinet Order (parent side)", defines «銀行法».«第五十二条の二十一の三第二項の政令で定める者»]
 def «第十六条の二の二第一項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実»)
     (h q : «主体») : Prop :=
   ¬ «第十六条の二の二_子会社である銀行のために銀行代理業を営む者» w h q ∧
@@ -176,8 +175,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (h q : 
 
 /-- 第二項: 法第五十二条の二十一の三第二項に規定する政令で定める金融業を行う者は、第四条の二の二第二項各号に
 掲げる者とする。 -/
-@[provision "16_2_2/2", term "銀行持株会社の親金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (bank holding company, parent side)", defines «銀行法».«第五十二条の二十一の三第二項の政令で定める金融業を行う者»]
+@[provision "16_2_2/2", term "政令で定める金融業を行う者" context "銀行持株会社の親金融機関等" en "persons engaged in financial business specified by Cabinet Order (bank holding company, parent side)", defines «銀行法».«第五十二条の二十一の三第二項の政令で定める金融業を行う者»]
 def «第十六条の二の二第二項_政令で定める金融業を行う者» (p : «主体»)
     (f : «第四条の二の二の金融業の事実») : Prop :=
   «第四条の二の二第二項_政令で定める金融業を行う者» p f
@@ -212,8 +210,7 @@ instance (w : «関係者») (h q : «主体») :
 
 /-- 第三項: 法第五十二条の二十一の三第三項に規定する政令で定める者は、当該銀行持株会社 h について、各号に
 掲げる者（当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者を除く。）とする。 -/
-@[provision "16_2_2/3", term "銀行持株会社の子金融機関等に係る密接な関係を有する者として政令で定める者"
-    en "persons closely related to the bank holding company specified by Cabinet Order (subsidiary side)", defines «銀行法».«第五十二条の二十一の三第三項の政令で定める者»]
+@[provision "16_2_2/3", term "政令で定める者" context "銀行持株会社の子金融機関等" en "persons closely related to the bank holding company specified by Cabinet Order (subsidiary side)", defines «銀行法».«第五十二条の二十一の三第三項の政令で定める者»]
 def «第十六条の二の二第三項_政令で定める者» (w : «関係者») (x : «特定関係者の判断の事実»)
     (h q : «主体») : Prop :=
   ¬ «第十六条の二の二_子会社である銀行を所属銀行とする銀行代理業者» w h q ∧
@@ -228,8 +225,7 @@ instance (w : «関係者») (x : «特定関係者の判断の事実») (h q : 
 
 /-- 第四項: 法第五十二条の二十一の三第三項に規定する政令で定める金融業を行う者は、第四条の二の二第四項各号に
 掲げる者とする。 -/
-@[provision "16_2_2/4", term "銀行持株会社の子金融機関等に係る政令で定める金融業を行う者"
-    en "persons engaged in financial business specified by Cabinet Order (bank holding company, subsidiary side)", defines «銀行法».«第五十二条の二十一の三第三項の政令で定める金融業を行う者»]
+@[provision "16_2_2/4", term "政令で定める金融業を行う者" context "銀行持株会社の子金融機関等" en "persons engaged in financial business specified by Cabinet Order (bank holding company, subsidiary side)", defines «銀行法».«第五十二条の二十一の三第三項の政令で定める金融業を行う者»]
 def «第十六条の二の二第四項_政令で定める金融業を行う者» (p : «主体»)
     (f : «第四条の二の二の金融業の事実») : Prop :=
   «第四条の二の二第四項_政令で定める金融業を行う者» p f

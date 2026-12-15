@@ -53,6 +53,8 @@ structure «第二十条の事業報告等の事実» where
   /-- 第二項: 附属明細書（電磁的記録を含む。）を作成した様式。 -/
   «第二十条_附属明細書を作成した様式» : «第二十条_別紙様式»
   deriving Repr, DecidableEq
+attribute [provision "20/1", term "事業報告を作成した様式" paraphrase "事業報告は、別紙様式第九号" en "form in which the business report was prepared"] «銀行法施行規則».«第二十条の事業報告等の事実».«第二十条_事業報告を作成した様式»
+attribute [provision "20/2", term "附属明細書を作成した様式" paraphrase "附属明細書は、別紙様式第十号" en "form in which the annexed detailed statements were prepared"] «銀行法施行規則».«第二十条の事業報告等の事実».«第二十条_附属明細書を作成した様式»
 
 /-- 事業報告及び附属明細書を作成する者（法第二十二条）。 -/
 @[provision "20/1"]
@@ -85,7 +87,7 @@ def «第二十条第一項_事業報告の様式» (x : «第二十条の事業
   if «第二十条_特定取引勘定設置銀行である» x then .«第九号の二» else .«第九号»
 
 /-- 第一項の内容: 事業報告を別紙様式第九号（特定取引勘定設置銀行にあつては別紙様式第九号の二）により作成した。 -/
-@[provision "20/1", term "事業報告の様式" en "form of the business report", defines «銀行法».«第二十二条の事業報告の記載事項又は記録事項を満たす»]
+@[provision "20/1", term "事業報告の様式" paraphrase "事業報告は、別紙様式第九号" en "form of the business report", defines «銀行法».«第二十二条の事業報告の記載事項又は記録事項を満たす»]
 def «第二十条第一項_事業報告を様式により作成した» (x : «第二十条の事業報告等の事実») : Prop :=
   x.«第二十条_事業報告を作成した様式» = «第二十条第一項_事業報告の様式» x
 
@@ -94,7 +96,7 @@ instance (x : «第二十条の事業報告等の事実») : Decidable («第二
 
 /-- 第一項: 法第二十二条の規定による事業報告は、別紙様式第九号（特定取引勘定設置銀行にあつては別紙様式第九号の二）
 により作成しなければならない（銀行の義務。期限の定めのない義務。）。 -/
-@[provision "20/1", term "事業報告の様式による作成義務" en "duty to prepare the business report in the form"]
+@[provision "20/1", term "事業報告の様式による作成義務" paraphrase "事業報告は、別紙様式第九号" en "duty to prepare the business report in the form"]
 def «第二十条第一項_事業報告の作成義務» (x : «第二十条の事業報告等の事実») : Option Deadline :=
   if «第二十条_法第二十二条の規定による事業報告等» x then some .continuing else none
 
@@ -109,7 +111,7 @@ instance (x : «第二十条の事業報告等の事実») : Decidable («第二
 /-! ## 第二項 -/
 
 /-- 第二項の内容: 附属明細書を別紙様式第十号により作成した。 -/
-@[provision "20/2", term "附属明細書の様式" en "form of the annexed detailed statements", defines «銀行法».«第二十二条の附属明細書の記載事項又は記録事項を満たす»]
+@[provision "20/2", term "附属明細書の様式" paraphrase "附属明細書は、別紙様式第十号" en "form of the annexed detailed statements", defines «銀行法».«第二十二条の附属明細書の記載事項又は記録事項を満たす»]
 def «第二十条第二項_附属明細書を様式により作成した» (x : «第二十条の事業報告等の事実») : Prop :=
   x.«第二十条_附属明細書を作成した様式» = .«第十号»
 
@@ -118,8 +120,7 @@ instance (x : «第二十条の事業報告等の事実») : Decidable («第二
 
 /-- 第二項: 法第二十二条の規定による附属明細書は、別紙様式第十号により作成しなければならない（銀行の義務。期限の
 定めのない義務。）。 -/
-@[provision "20/2", term "附属明細書の様式による作成義務"
-    en "duty to prepare the annexed detailed statements in the form"]
+@[provision "20/2", term "附属明細書の様式による作成義務" paraphrase "附属明細書は、別紙様式第十号により作成しなければならない" en "duty to prepare the annexed detailed statements in the form"]
 def «第二十条第二項_附属明細書の作成義務» (x : «第二十条の事業報告等の事実») : Option Deadline :=
   if «第二十条_法第二十二条の規定による事業報告等» x then some .continuing else none
 

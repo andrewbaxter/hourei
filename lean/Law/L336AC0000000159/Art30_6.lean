@@ -64,6 +64,8 @@ structure «認定業者に対する改善命令の事実» where
   か（判断を要する。）。 -/
   «認定業者について利用者等の利益の保護のため必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_6/1", term "違反している規定" paraphrase "の規定に違反していると認める" en "provision violated"] «割賦販売法».«第三十条の六».«認定業者に対する改善命令の事実».«違反»
+attribute [provision "30_6/2", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議しなければならない" en "date of consulting the Prime Minister"] «割賦販売法».«第三十条の六».«認定業者に対する改善命令の事実».«認定業者に対する改善命令について協議した日»
 
 /-! ## 第一項 -/
 
@@ -110,8 +112,7 @@ def «違反した規定» (v : «違反に係る事実») : List «第三十条
 /-- 第一項: 経済産業大臣は、認定包括信用購入あつせん業者が第三十条の五の二、…又は第三十五条の三の五十九第一項の
 規定に違反していると認めるときは、その必要の限度において、当該認定包括信用購入あつせん業者に対し、包括信用購入
 あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "30_6/1", term "認定包括信用購入あつせん業者に対する改善命令"
-    en "improvement order against a certified comprehensive credit purchase intermediary"]
+@[provision "30_6/1", term "認定包括信用購入あつせん業者に対する改善命令" paraphrase "当該認定包括信用購入あつせん業者に対し、包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against a certified comprehensive credit purchase intermediary"]
 def «改善命令をすることができる» (x : «認定業者に対する改善命令の事実») (o : «業務の運営の改善命令») : Prop :=
   «認定包括信用購入あつせん業者» o.«改善命令をする日» x.«認定» ∧
   (∃ v ∈ x.«違反», «第一項の規定に違反している» v) ∧
@@ -134,8 +135,7 @@ instance (x : «認定業者に対する改善命令の事実») : Decidable («
 /-- 第二項: 経済産業大臣は、認定包括信用購入あつせん業者が第三十条の五の二、第三十条の五の五第一項本文、第二項若しく
 は第三項又は第三十条の五の六本文の規定に違反している場合において、前項の規定による命令をしようとするときは、
 あらかじめ、内閣総理大臣に協議しなければならない。 -/
-@[provision "30_6/2", term "認定業者に対する改善命令についての内閣総理大臣への協議"
-    en "consultation with the Prime Minister on an improvement order against a certified intermediary"]
+@[provision "30_6/2", term "認定業者に対する改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order against a certified intermediary"]
 def «第二項の協議義務» (x : «認定業者に対する改善命令の事実») : Option Deadline :=
   match x.«命令» with
   | some o =>
@@ -157,7 +157,7 @@ instance (x : «認定業者に対する改善命令の事実») : Decidable («
 
 /-- 第三項: 利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（判断を要
 する事項）。 -/
-@[provision "30_6/3", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき（認定業者）"
+@[provision "30_6/3", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき" context "認定業者"
     en "when necessary to protect the interests of users, purchasers or service recipients (certified intermediary)"
     status "open"]
 def «利用者等の利益を保護するため必要がある» (x : «認定業者に対する改善命令の事実») : Prop :=
@@ -170,8 +170,7 @@ instance (x : «認定業者に対する改善命令の事実») : Decidable («
 は第三項又は第三十条の五の六本文の規定に違反している場合において、利用者又は購入者若しくは役務の提供を受ける者の
 利益を保護するため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、必要な意見を述べる
 ことができる（基準日は意見を述べる日）。 -/
-@[provision "30_6/3", term "認定業者に対する改善命令に関する内閣総理大臣の意見"
-    en "Prime Minister's opinion on an improvement order against a certified intermediary"]
+@[provision "30_6/3", term "認定業者に対する改善命令に関する内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "Prime Minister's opinion on an improvement order against a certified intermediary"]
 def «意見を述べることができる» («基準日» : Date) (x : «認定業者に対する改善命令の事実») : Prop :=
   «認定包括信用購入あつせん業者» «基準日» x.«認定» ∧ (∃ v ∈ x.«違反», «第三十条の五の二等に違反している» v) ∧
   «利用者等の利益を保護するため必要がある» x

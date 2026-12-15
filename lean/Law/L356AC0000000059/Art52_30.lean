@@ -41,8 +41,7 @@ structure «第五十二条の三十の事業報告等の事実» where
 
 /-- 第五十二条の三十: 銀行持株会社が会社法第四百三十五条第二項の規定により作成する銀行持株会社の事業報告の
 記載事項又は記録事項は、内閣府令で定める（委任事項）。事業報告にその事項を記載し、又は記録した。 -/
-@[provision "52_30/1", term "銀行持株会社の事業報告の記載事項又は記録事項"
-    en "matters to be stated or recorded in a bank holding company's business report" status "delegated"]
+@[provision "52_30/1", term "銀行持株会社の事業報告の記載事項又は記録事項" paraphrase "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's business report" status "delegated"]
 def «第五十二条の三十の事業報告の記載事項又は記録事項を満たす» (x : «第五十二条の三十の事業報告等の事実») :
     Prop :=
   x.«第五十二条の三十_事業報告に内閣府令で定める事項を記載し又は記録した» = true
@@ -53,9 +52,7 @@ instance (x : «第五十二条の三十の事業報告等の事実») :
 
 /-- 第五十二条の三十: 銀行持株会社が会社法第四百三十五条第二項の規定により作成する銀行持株会社の附属明細書の
 記載事項又は記録事項は、内閣府令で定める（委任事項）。附属明細書にその事項を記載し、又は記録した。 -/
-@[provision "52_30/1", term "銀行持株会社の附属明細書の記載事項又は記録事項"
-    en "matters to be stated or recorded in a bank holding company's annexed detailed statements"
-    status "delegated"]
+@[provision "52_30/1", term "銀行持株会社の附属明細書の記載事項又は記録事項" paraphrase "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's annexed detailed statements" status "delegated"]
 def «第五十二条の三十の附属明細書の記載事項又は記録事項を満たす» (x : «第五十二条の三十の事業報告等の事実») :
     Prop :=
   x.«第五十二条の三十_附属明細書に内閣府令で定める事項を記載し又は記録した» = true
@@ -66,8 +63,7 @@ instance (x : «第五十二条の三十の事業報告等の事実») :
 
 /-- 第五十二条の三十: 銀行持株会社が作成する事業報告及び附属明細書が、内閣府令で定める記載事項又は記録事項を
 満たす（作成する者が銀行持株会社でなければ本条は適用されない。）。 -/
-@[provision "52_30/1", term "銀行持株会社の事業報告等の記載事項等"
-    en "contents of a bank holding company's business report etc."]
+@[provision "52_30/1", term "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's business report and annexed detailed statements"]
 def «第五十二条の三十の事業報告等の記載事項等を満たす» (x : «第五十二条の三十の事業報告等の事実») : Prop :=
   «銀行持株会社» x.«第五十二条の三十_関係者» x.«第五十二条の三十_事業報告等を作成する者» →
     «第五十二条の三十の事業報告の記載事項又は記録事項を満たす» x ∧

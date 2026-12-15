@@ -34,6 +34,9 @@ structure «受託事業の廃止の事実» where
   /-- 届出が遅滞なくされたか（判断を要する事項）。 -/
   «廃止を遅滞なく届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_7/1", term "受託事業を廃止した日" paraphrase "受託事業を廃止したとき" en "date of discontinuance of the trust business"] «割賦販売法».«受託事業の廃止の事実».«事業を廃止した日»
+attribute [provision "35_7/1", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notification of the discontinuance to the Minister"] «割賦販売法».«受託事業の廃止の事実».«廃止を届け出た日»
+attribute [provision "35_7/1", term "遅滞なく、その旨を経済産業大臣に届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the discontinuance without delay"] «割賦販売法».«受託事業の廃止の事実».«廃止を遅滞なく届け出た»
 
 /-- 第一項: 指定受託機関が受託事業を廃止した。 -/
 @[provision "35_7/1"]
@@ -45,7 +48,7 @@ instance (x : «受託事業の廃止の事実») : Decidable («指定受託機
 
 /-- 第一項: 指定受託機関は、受託事業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければ
 ならない。 -/
-@[provision "35_7/1", term "受託事業の廃止の届出" en "notification of discontinuance of trust business"]
+@[provision "35_7/1", term "受託事業の廃止の届出" paraphrase "受託事業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance of trust business"]
 def «受託事業の廃止届出義務» (x : «受託事業の廃止の事実») : Option Deadline :=
   if «指定受託機関が受託事業を廃止した» x then some .withoutDelay else none
 
@@ -61,7 +64,7 @@ instance (x : «受託事業の廃止の事実») : Decidable («受託事業の
 
 /-- 第二項: 前項の規定による届出があつたときは、指定は、その効力を失う（基準日に届出の日が到来して
 いる。）。 -/
-@[provision "35_7/2", term "指定の失効（受託事業の廃止）" en "lapse of designation (discontinuance of trust business)"]
+@[provision "35_7/2", term "指定の失効" context "受託事業の廃止" paraphrase "指定は、その効力を失う" en "lapse of designation (discontinuance of trust business)"]
 def «廃止の届出により指定が効力を失つた» («基準日» : Date) (x : «受託事業の廃止の事実») : Prop :=
   «指定受託機関が受託事業を廃止した» x ∧ ∃ f ∈ x.«廃止を届け出た日».toList, f ≤ «基準日»
 

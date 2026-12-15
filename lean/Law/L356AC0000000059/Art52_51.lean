@@ -50,6 +50,11 @@ structure «第五十二条の五十一_営業所の事実» where
   できる状態に置く措置として内閣府令で定めるものであるか（委任事項）。 -/
   «第五十二条の五十一_措置が内閣府令で定めるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_51/1", term "当該所属銀行のために銀行代理業を営む" en "conducts bank agency services for the principal bank"] «銀行法».«第五十二条の五十一_営業所の事実».«第五十二条の五十一_当該所属銀行のために銀行代理業を営む»
+attribute [provision "52_51/1", term "備え置き、公衆の縦覧に供した所属銀行の書類" paraphrase "当該所属銀行が第二十条第一項及び第二項並びに第二十一条第一項及び第二項の規定により作成する書類" en "principal bank's documents kept for public inspection"] «銀行法».«第五十二条の五十一_営業所の事実».«第五十二条の五十一_備え置き縦覧に供した所属銀行の書類»
+attribute [provision "52_51/1", term "備え置き、公衆の縦覧に供した銀行持株会社の書類" paraphrase "当該所属銀行を子会社とする銀行持株会社が第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成する書類" en "bank holding company's documents kept for public inspection"] «銀行法».«第五十二条の五十一_営業所の事実».«第五十二条の五十一_備え置き縦覧に供した銀行持株会社の書類»
+attribute [provision "52_51/2", term "電磁的方法による措置をとつた所属銀行の説明書類" paraphrase "状態に置く措置として内閣府令で定めるものをとることができる" en "principal bank's documents for which the electronic measure was taken"] «銀行法».«第五十二条の五十一_営業所の事実».«第五十二条の五十一_措置をとつた所属銀行の書類»
+attribute [provision "52_51/2", term "電磁的方法による措置をとつた銀行持株会社の説明書類" paraphrase "状態に置く措置として内閣府令で定めるものをとることができる" en "bank holding company's documents for which the electronic measure was taken"] «銀行法».«第五十二条の五十一_営業所の事実».«第五十二条の五十一_措置をとつた銀行持株会社の書類»
 
 /-- 第五十二条の五十一: 一の銀行代理業者と一の所属銀行の一の事業年度について、説明書類等の縦覧に関する事実。 -/
 @[provision "52_51/1"]
@@ -87,17 +92,16 @@ instance (x : «第五十二条の五十一の事実») :
     Decidable («第五十二条の五十一_銀行代理業者とその所属銀行» x) := by
   unfold «第五十二条の五十一_銀行代理業者とその所属銀行»; infer_instance
 
-/-- 第一項: 当該所属銀行を子会社とする銀行持株会社である（h はその第五十二条の二十九の事実）。 -/
+/-- 第一項: 所属銀行 b を子会社とする銀行持株会社である（h はその第五十二条の二十九の事実）。 -/
 @[provision "52_51/1"]
-def «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» (x : «第五十二条の五十一の事実»)
+def «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» (b : «主体»)
     (h : «第五十二条の二十九の事実») : Prop :=
   «第五十二条の二十九_銀行持株会社である» h ∧
   «子会社» h.«第五十二条の二十九_前条の事実».«第五十二条の二十八_公告方法の定め».«第五十七条の関係者»
-    h.«第五十二条の二十九_前条の事実».«第五十二条の二十八_公告方法の定め».«第五十七条_公告方法を定款で定める者»
-    («第五十二条の五十一の所属銀行» x)
+    h.«第五十二条の二十九_前条の事実».«第五十二条の二十八_公告方法の定め».«主体» b
 
-instance (x : «第五十二条の五十一の事実») (h : «第五十二条の二十九の事実») :
-    Decidable («第五十二条の五十一_所属銀行を子会社とする銀行持株会社» x h) := by
+instance (b : «主体») (h : «第五十二条の二十九の事実») :
+    Decidable («第五十二条の五十一_所属銀行を子会社とする銀行持株会社» b h) := by
   unfold «第五十二条の五十一_所属銀行を子会社とする銀行持株会社»; infer_instance
 
 /-! ## 第一項 縦覧すべき書類と営業所 -/
@@ -137,9 +141,7 @@ instance (o : «第五十二条の五十一_営業所の事実») : Decidable (�
 
 /-- 第二項: 説明書類の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置と
 して内閣府令で定めるもの（銀行法施行規則第三十四条の六十第五項。未符号化のため入力）。 -/
-@[provision "52_51/2", term "所属銀行の説明書類の電磁的方法による縦覧の措置として内閣府令で定めるもの"
-    en "measure specified by Cabinet Office Order for electronic inspection at a bank agent's offices"
-    status "delegated"]
+@[provision "52_51/2", term "当該説明書類の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるもの" en "measure specified by Cabinet Office Order for electronic inspection at a bank agent's offices" status "delegated"]
 def «第五十二条の五十一第二項_内閣府令で定める措置» (o : «第五十二条の五十一_営業所の事実») : Prop :=
   o.«第五十二条の五十一_措置が内閣府令で定めるものである» = true
 
@@ -182,9 +184,7 @@ instance (h : «第五十二条の二十九の事実») (o : «第五十二条�
 
 /-- 第三項: 前二項に定めるもののほか、書類を公衆の縦覧に供する期間その他同項の規定の適用に関し必要な事項は、
 内閣府令で定める（銀行法施行規則第三十四条の六十。未符号化のため入力）。 -/
-@[provision "52_51/3", term "所属銀行の説明書類等の縦覧の期間その他必要な事項"
-    en "period of public inspection and other matters for documents at a bank agent's offices"
-    status "delegated"]
+@[provision "52_51/3", term "同項の書類を公衆の縦覧に供する期間その他同項の規定の適用に関し必要な事項" en "period of public inspection and other matters for documents at a bank agent's offices" status "delegated"]
 def «第五十二条の五十一第三項_内閣府令で定める事項に従つた» (x : «第五十二条の五十一の事実») : Prop :=
   x.«第五十二条の五十一_内閣府令で定める縦覧の期間等に従つた» = true
 
@@ -197,8 +197,7 @@ instance (x : «第五十二条の五十一の事実») :
 /-- 第一項: 銀行代理業者は、所属銀行又は当該所属銀行を子会社とする銀行持株会社の事業年度ごとに、所定の書類を、
 当該所属銀行のために銀行代理業を営むすべての営業所又は事務所に備え置き、公衆の縦覧に供しなければならない
 （縦覧の期間は第三項により内閣府令で定める。継続的な義務）。 -/
-@[provision "52_51/1", term "所属銀行の説明書類等の縦覧"
-    en "public inspection of a principal bank's explanatory documents at a bank agent's offices"]
+@[provision "52_51/1", term "所属銀行の説明書類等の縦覧" paraphrase "公衆の縦覧に供しなければならない" en "public inspection of a principal bank's explanatory documents at a bank agent's offices"]
 def «第五十二条の五十一第一項_縦覧義務» (x : «第五十二条の五十一の事実») : Option Deadline :=
   if «第五十二条の五十一_銀行代理業者とその所属銀行» x then some .continuing else none
 
@@ -225,7 +224,7 @@ def «第五十二条の五十一_銀行持株会社の書類の別の全て» :
 @[provision "52_51/1"]
 def «第五十二条の五十一_銀行持株会社の書類を縦覧に供した» (x : «第五十二条の五十一の事実») : Prop :=
   ∃ h ∈ x.«第五十二条の五十一_銀行持株会社の事実».toList,
-    «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» x h ∧
+    «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» («第五十二条の五十一の所属銀行» x) h ∧
     ∀ o ∈ x.«第五十二条の五十一_営業所», «第五十二条の五十一_縦覧すべき営業所» o →
       ∀ k ∈ «第五十二条の五十一_銀行持株会社の書類の別の全て», «第五十二条の五十一_銀行持株会社が作成する書類» h k →
         (k ∈ o.«第五十二条の五十一_備え置き縦覧に供した銀行持株会社の書類» ∨

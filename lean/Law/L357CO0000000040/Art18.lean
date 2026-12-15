@@ -47,8 +47,7 @@ inductive «第十八条_法附則の規定» where
 
 /-- 第十八条: 外国銀行支店について適用しない法附則の規定（附則第二条から第四条まで、第六条第一項、第七条、
 第九条第二項及び第三項、第十三条並びに第十八条）。 -/
-@[provision "18/1", term "外国銀行支店について適用しない法附則の規定"
-    en "supplementary provisions of the Act not applied to a branch of a foreign bank"]
+@[provision "18/1", term "外国銀行支店について適用しない法附則の規定" paraphrase "法附則第二条から第四条まで、第六条第一項、第七条、第九条第二項及び第三項、第十三条並びに第十八条の規定" en "supplementary provisions of the Act not applied to a branch of a foreign bank"]
 def «第十八条_適用除外の法附則の規定» (k : «第十八条_法附則の規定») : Prop :=
   k ∈ [.«附則第二条», .«附則第三条», .«附則第四条», .«附則第六条第一項», .«附則第七条»,
     .«附則第九条第二項», .«附則第九条第三項», .«附則第十三条», .«附則第十八条»]
@@ -58,8 +57,7 @@ instance (k : «第十八条_法附則の規定») : Decidable («第十八条_�
 
 /-- 第十八条: 法附則の規定 k は、外国銀行 g の番号 n の営業所が外国銀行支店であるときは、これについては適用
 しない。 -/
-@[provision "18/1", term "外国銀行支店に対する法附則の適用除外"
-    en "exclusion of supplementary provisions of the Act for a branch of a foreign bank"]
+@[provision "18/1", term "外国銀行支店に対する法附則の適用除外" paraphrase "外国銀行支店については、適用しない" en "exclusion of supplementary provisions of the Act for a branch of a foreign bank"]
 def «第十八条_外国銀行支店について法附則の規定を適用しない» (g : «第四十七条の外国銀行の事実») (n : Nat)
     (k : «第十八条_法附則の規定») : Prop :=
   «第四十七条第二項_外国銀行支店である» g n ∧ «第十八条_適用除外の法附則の規定» k

@@ -37,6 +37,7 @@ structure «第五十二条の五十の報告書の記載事項» where
   /-- 内閣総理大臣が、当該事項を公衆の縦覧に供したか。 -/
   «第五十二条の五十_内閣総理大臣が公衆の縦覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_50/2", term "公衆の縦覧に供された" paraphrase "公衆の縦覧に供しなければならない" en "has been made available for public inspection by the Prime Minister"] «銀行法».«第五十二条の五十の報告書の記載事項».«第五十二条の五十_内閣総理大臣が公衆の縦覧に供した»
 
 /-- 一の銀行代理業者の一の事業年度について、銀行代理業に関する報告書の作成・提出と縦覧に関する事実。 -/
 @[provision "52_50/1"]
@@ -56,18 +57,17 @@ structure «第五十二条の五十の報告書の事実» where
   /-- 第二項: 内閣総理大臣が、内閣府令で定めるところ（縦覧の方法・期間等）により縦覧に供したか。 -/
   «第五十二条の五十_内閣府令で定めるところにより縦覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_50/1", term "報告書を内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date on which the report was submitted to the Prime Minister"] «銀行法».«第五十二条の五十の報告書の事実».«第五十二条の五十_報告書を内閣総理大臣に提出した日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 報告書の提出期日（内閣府令で定める）。 -/
-@[provision "52_50/1", term "銀行代理業に関する報告書の提出期日"
-    en "submission due date of the report on bank agency services" status "delegated"]
+@[provision "52_50/1", term "銀行代理業に関する報告書の提出期日" paraphrase "内閣総理大臣に提出しなければならない" en "submission due date of the report on bank agency services" status "delegated"]
 def «第五十二条の五十第一項の提出期日» (x : «第五十二条の五十の報告書の事実») : Date :=
   x.«第五十二条の五十_内閣府令で定める提出期日»
 
 /-- 第一項: 報告書が内閣府令で定めるところにより作成されている（記載事項・様式は内閣府令で定める）。 -/
-@[provision "52_50/1", term "銀行代理業に関する報告書の作成方法"
-    en "manner of preparing the report on bank agency services" status "delegated"]
+@[provision "52_50/1", term "銀行代理業に関する報告書の作成方法" paraphrase "内閣府令で定めるところにより、銀行代理業に関する報告書を作成し" en "manner of preparing the report on bank agency services" status "delegated"]
 def «第五十二条の五十第一項_内閣府令で定めるところにより作成» (x : «第五十二条の五十の報告書の事実») :
     Prop :=
   x.«第五十二条の五十_内閣府令で定めるところにより作成されている» = true
@@ -111,7 +111,7 @@ instance (e : «第五十二条の五十の報告書の記載事項») :
   unfold «第五十二条の五十第二項_顧客の秘密を害するおそれのある事項»; infer_instance
 
 /-- 第二項: 当該銀行代理業者の業務の遂行上不当な不利益を与えるおそれのある事項（判断を要する事項）。 -/
-@[provision "52_50/2", term "業務の遂行上不当な不利益を与えるおそれのある事項（銀行代理業者）"
+@[provision "52_50/2", term "業務の遂行上不当な不利益を与えるおそれのある事項" context "銀行代理業者"
     en "matters likely to cause the bank agent undue disadvantage in its business" status "open"]
 def «第五十二条の五十第二項_不当な不利益を与えるおそれのある事項» (e : «第五十二条の五十の報告書の記載事項») :
     Prop :=
@@ -133,8 +133,7 @@ instance (e : «第五十二条の五十の報告書の記載事項») :
   unfold «第五十二条の五十第二項_縦覧から除かれる事項»; infer_instance
 
 /-- 第二項: 縦覧の方法・期間等（内閣府令で定める）に従つた。 -/
-@[provision "52_50/2", term "銀行代理業に関する報告書の縦覧の方法"
-    en "manner of public inspection of the report on bank agency services" status "delegated"]
+@[provision "52_50/2", term "銀行代理業に関する報告書の縦覧の方法" paraphrase "内閣府令で定めるところにより、前項の銀行代理業に関する報告書" en "manner of public inspection of the report on bank agency services" status "delegated"]
 def «第五十二条の五十第二項_内閣府令で定めるところにより縦覧» (x : «第五十二条の五十の報告書の事実») :
     Prop :=
   x.«第五十二条の五十_内閣府令で定めるところにより縦覧に供した» = true
@@ -146,8 +145,7 @@ instance (x : «第五十二条の五十の報告書の事実») :
 /-- 第二項: 内閣総理大臣は、内閣府令で定めるところにより、前項の銀行代理業に関する報告書（銀行代理業者が
 提出したもの）のうち、顧客の秘密を害するおそれのある事項又は当該銀行代理業者の業務の遂行上不当な不利益を
 与えるおそれのある事項を除き、公衆の縦覧に供しなければならない。期限の定めはない。 -/
-@[provision "52_50/2", term "銀行代理業に関する報告書の縦覧"
-    en "public inspection of the report on bank agency services"]
+@[provision "52_50/2", term "銀行代理業に関する報告書の縦覧" paraphrase "公衆の縦覧に供しなければならない" en "public inspection of the report on bank agency services"]
 def «第五十二条の五十第二項の縦覧義務» (x : «第五十二条の五十の報告書の事実») : Option Deadline :=
   if («第五十二条の五十第一項の報告書の提出義務» x).isSome ∧
       x.«第五十二条の五十_報告書を内閣総理大臣に提出した日».isSome then

@@ -76,6 +76,8 @@ structure «銀行持株会社の業務の状況» where
   （努力の内容は判断を要する。）。 -/
   «子会社である銀行の業務の健全かつ適切な運営の確保に努めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_21/2", term "営む業務" paraphrase "業務を営むことができない" en "business conducted"] «銀行法».«銀行持株会社の業務の状況».«銀行持株会社が営む業務»
+attribute [provision "52_21/3", term "子会社である銀行の業務の健全かつ適切な運営の確保に努めている" paraphrase "健全かつ適切な運営の確保に努めなければならない" en "endeavours to ensure the sound and appropriate operation of the business of its subsidiary banks"] «銀行法».«銀行持株会社の業務の状況».«子会社である銀行の業務の健全かつ適切な運営の確保に努めている»
 
 /-- 業務を営む会社が銀行持株会社である（第二条第十三項）。 -/
 @[provision "52_21/1"]
@@ -121,8 +123,7 @@ instance (x : «銀行持株会社の業務の状況») : Decidable («第四項
 
 /-- 第四項第三号: 銀行持株会社グループの業務の執行が法令に適合することを確保するために必要なものと
 して内閣府令で定める体制の整備。 -/
-@[provision "52_21/4/3", term "法令適合を確保するために必要なものとして内閣府令で定める体制"
-    en "system for ensuring legal compliance specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_21/4/3", term "法令に適合することを確保するために必要なものとして内閣府令で定める体制" en "system for ensuring legal compliance specified by Cabinet Office Ordinance" status "delegated"]
 def «第四項第三号_法令適合確保の体制の整備» (x : «銀行持株会社の業務の状況») : Prop :=
   x.«グループの業務の執行の法令適合を確保する内閣府令で定める体制の整備を行つている»
 
@@ -166,7 +167,7 @@ instance (x : «銀行持株会社の業務の状況») : Decidable («他の銀
 
 /-- 第一項: 銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）は、当該銀行持株会社の
 属する銀行持株会社グループの経営管理を行わなければならない。 -/
-@[provision "52_21/1", term "経営管理の義務" en "duty of business management"]
+@[provision "52_21/1", term "経営管理を行わなければならない" en "must carry out business management"]
 def «第一項の経営管理の義務» (x : «銀行持株会社の業務の状況») : Option Deadline :=
   if «業務を営む会社が銀行持株会社である» x ∧ «他の銀行又は銀行持株会社の子会社でない» x
   then some .continuing else none
@@ -197,7 +198,7 @@ instance (x : «銀行持株会社の業務の状況») (b : «銀行持株会�
 
 /-- 第二項: 銀行持株会社は、経営管理及びこれに附帯する業務のほか、他の業務を営むことができない。
 銀行持株会社であるときは、営む業務がすべてこれらに当たる。 -/
-@[provision "52_21/2", term "銀行持株会社の業務範囲" en "scope of business of a bank holding company"]
+@[provision "52_21/2", term "銀行持株会社の業務範囲" paraphrase "及びこれに附帯する業務のほか、他の業務を営むことができない" en "scope of business of a bank holding company"]
 def «第二項の業務範囲に適合する» (x : «銀行持株会社の業務の状況») : Prop :=
   «業務を営む会社が銀行持株会社である» x →
     ∀ b ∈ x.«銀行持株会社が営む業務», «第二項の営むことができる業務» x b
@@ -218,8 +219,7 @@ instance (x : «銀行持株会社の業務の状況») : Decidable («子会社
 
 /-- 第三項: 銀行持株会社は、その業務を営むに当たつては、その子会社である銀行の業務の健全かつ適切な
 運営の確保に努めなければならない（努力義務）。 -/
-@[provision "52_21/3", term "健全かつ適切な運営の確保に努める義務"
-    en "duty to endeavour to ensure sound and appropriate operation"]
+@[provision "52_21/3", term "健全かつ適切な運営の確保に努めなければならない" en "must endeavour to ensure sound and appropriate operation"]
 def «第三項の努力義務» (x : «銀行持株会社の業務の状況») : Option Deadline :=
   if «業務を営む会社が銀行持株会社である» x ∧ «子会社である銀行がある» x
   then some .continuing else none

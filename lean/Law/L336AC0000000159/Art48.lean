@@ -56,6 +56,8 @@ structure «第四十八条の権限» where
   内閣総理大臣の権限についてだけ問う。）。 -/
   «政令で消費者庁長官への委任から除かれる権限に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "48/1", term "権限を有する大臣" paraphrase "主務大臣又は経済産業大臣の権限" en "minister holding the authority"] «割賦販売法».«第四十八条の権限».«権限を有する大臣»
+attribute [provision "48/1", term "権限の付与" paraphrase "主務大臣又は経済産業大臣の権限に属する事項" en "manner in which the authority is conferred"] «割賦販売法».«第四十八条の権限».«権限の付与»
 
 /-- その大臣がこの法律によりその権限を有する: 主務大臣に与えられた権限はその大臣が当該事項の主務大臣で
 あるとき（第四十六条）、名指しの権限はその大臣の権限である。 -/
@@ -81,7 +83,7 @@ instance (x : «第四十八条の権限») :
 
 /-- 第一項: 政令で定めるところにより地方支分部局の長に行わせる（委任事項。政令が符号化されるまでは
 入力）。 -/
-@[provision "48/1", term "政令で定めるところにより（地方支分部局の長に行わせる権限）"
+@[provision "48/1", term "政令で定めるところにより" context "地方支分部局の長に行わせる権限"
     en "as prescribed by Cabinet Order (authority exercised by heads of local branch bureaus)"
     status "delegated"]
 def «第四十八条第一項_政令で定めるところにより» (x : «第四十八条の権限») : Prop :=
@@ -92,8 +94,7 @@ instance (x : «第四十八条の権限») : Decidable («第四十八条第一
 
 /-- 第一項: この法律により主務大臣又は経済産業大臣の権限に属する事項は、政令で定めるところにより、
 地方支分部局の長に行わせることができる。 -/
-@[provision "48/1", term "地方支分部局の長に行わせる権限"
-    en "authority exercised by heads of local branch bureaus"]
+@[provision "48/1", term "地方支分部局の長に行わせる権限" paraphrase "地方支分部局の長に行わせることができる" en "authority exercised by heads of local branch bureaus"]
 def «第四十八条第一項_地方支分部局の長に行わせる» (x : «第四十八条の権限») : Prop :=
   «第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» x ∧
   «第四十八条第一項_政令で定めるところにより» x
@@ -103,7 +104,7 @@ instance (x : «第四十八条の権限») : Decidable («第四十八条第一
 
 /-- 第二項括弧書: 消費者庁長官に委任されない権限として政令で定めるもの（委任事項。政令が符号化される
 までは入力）。 -/
-@[provision "48/2", term "政令で定めるもの（消費者庁長官への委任から除く権限）"
+@[provision "48/2", term "政令で定めるもの" context "消費者庁長官への委任から除く権限"
     en "authority specified by Cabinet Order as not delegated to the Commissioner of the Consumer Affairs Agency"
     status "delegated"]
 def «第四十八条第二項_委任除外の権限» (x : «第四十八条の権限») : Prop :=
@@ -114,8 +115,7 @@ instance (x : «第四十八条の権限») : Decidable («第四十八条第二
 
 /-- 第二項: 内閣総理大臣は、この法律による権限（主務大臣としてのものを含む。政令で定めるものを除く。）を
 消費者庁長官に委任する。 -/
-@[provision "48/2", term "消費者庁長官への権限の委任"
-    en "delegation of authority to the Commissioner of the Consumer Affairs Agency"]
+@[provision "48/2", term "消費者庁長官への権限の委任" paraphrase "消費者庁長官に委任する" en "delegation of authority to the Commissioner of the Consumer Affairs Agency"]
 def «第四十八条第二項_消費者庁長官に委任された権限» (x : «第四十八条の権限») : Prop :=
   x.«権限を有する大臣» = .«内閣総理大臣» ∧
   «第四十八条_大臣の権限である» x ∧

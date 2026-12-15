@@ -39,6 +39,7 @@ structure «第五十二条の六十一の二十四_代行協会と会員» wher
   /-- その者が当該協会の社員であるか（第五十二条の六十一の十九第一項第二号）。 -/
   «第五十二条の六十一の二十四_その者が当該協会の社員である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_24/1", term "会員である" paraphrase "会員は" en "is a member of the association"] «銀行法».«第五十二条の六十一の二十四_代行協会と会員».«第五十二条の六十一の二十四_その者が当該協会の社員である»
 
 /-- 第一項・第二項: 会員が取得し、又は協会が保有する一の情報。 -/
 @[provision "52_61_24/1"]
@@ -60,6 +61,8 @@ structure «第五十二条の六十一の二十四_会員による情報の取�
   /-- 当該情報を協会に報告したか。 -/
   «第五十二条の六十一の二十四_情報を協会に報告した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_24/1", term "内閣府令で定めるものを取得した" en "has acquired information specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の六十一の二十四_会員による情報の取得».«第五十二条の六十一の二十四_情報を取得した»
+attribute [provision "52_61_24/1", term "認定電子決済等代行事業者協会に報告した" paraphrase "これを認定電子決済等代行事業者協会に報告しなければならない" en "has reported the information to the certified association"] «銀行法».«第五十二条の六十一の二十四_会員による情報の取得».«第五十二条の六十一の二十四_情報を協会に報告した»
 
 /-- 第二項: 会員から協会への一の情報の提供の請求と、協会による提供に関する事実。 -/
 @[provision "52_61_24/2"]
@@ -77,6 +80,9 @@ structure «第五十二条の六十一の二十四_情報の提供の請求» w
   /-- 協会が当該請求に係る情報を提供したか。 -/
   «第五十二条の六十一の二十四_請求に係る情報を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_24/2", term "協会が情報を保有している" paraphrase "その保有する前項に規定する情報" en "the association holds the information"] «銀行法».«第五十二条の六十一の二十四_情報の提供の請求».«第五十二条の六十一の二十四_協会が請求に係る情報を保有している»
+attribute [provision "52_61_24/2", term "提供の請求があつた" en "a request for provision has been made"] «銀行法».«第五十二条の六十一の二十四_情報の提供の請求».«第五十二条の六十一の二十四_提供の請求があつた»
+attribute [provision "52_61_24/2", term "当該請求に係る情報を提供した" paraphrase "当該請求に係る情報を提供しなければならない" en "the association has provided the requested information"] «銀行法».«第五十二条の六十一の二十四_情報の提供の請求».«第五十二条の六十一の二十四_請求に係る情報を提供した»
 
 /-! ## 協会と会員 -/
 
@@ -131,8 +137,7 @@ instance (x : «第五十二条の六十一の二十四_会員による情報の
 /-- 第一項: 会員は、電子決済等代行業者が行つた利用者の保護に欠ける行為に関する情報その他電子決済等代行業の
 利用者の利益を保護するために必要な情報として内閣府令で定めるものを取得したときは、これを認定電子決済等代行
 事業者協会に報告しなければならない。期限の定めはない。 -/
-@[provision "52_61_24/1", term "会員の認定電子決済等代行事業者協会への情報の報告"
-    en "member's duty to report information to the certified association of electronic payment intermediary service providers"]
+@[provision "52_61_24/1", term "会員の認定電子決済等代行事業者協会への情報の報告" paraphrase "これを認定電子決済等代行事業者協会に報告しなければならない" en "member's duty to report information to the certified association of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十四第一項の報告義務» (x : «第五十二条の六十一の二十四_会員による情報の取得») :
     Option Deadline :=
   if «第五十二条の六十一の二十四第一項_会員が情報を取得した» x then some .continuing else none
@@ -151,9 +156,7 @@ instance (x : «第五十二条の六十一の二十四_会員による情報の
 /-! ## 第二項 -/
 
 /-- 第二項: 提供しないことについて正当な理由がある（判断に委ねられる。）。 -/
-@[provision "52_61_24/2", term "情報を提供しない正当な理由（認定電子決済等代行事業者協会）"
-    en "justifiable grounds for not providing the information (certified association of electronic payment intermediary service providers)"
-    status "open"]
+@[provision "52_61_24/2", term "正当な理由がある" context "認定電子決済等代行事業者協会の情報の提供" en "has justifiable grounds for not providing the information" status "open"]
 def «第五十二条の六十一の二十四第二項_正当な理由がある»
     (x : «第五十二条の六十一の二十四_情報の提供の請求») : Prop :=
   x.«第五十二条の六十一の二十四_提供しないことについて正当な理由がある» = true
@@ -179,8 +182,7 @@ instance (x : «第五十二条の六十一の二十四_情報の提供の請求
 
 /-- 第二項: 認定電子決済等代行事業者協会は、その保有する前項に規定する情報について会員から提供の請求があつた
 ときは、正当な理由がある場合を除き、当該請求に係る情報を提供しなければならない。期限の定めはない。 -/
-@[provision "52_61_24/2", term "認定電子決済等代行事業者協会の会員への情報の提供"
-    en "certified association's duty to provide information to a requesting member (electronic payment intermediary services)"]
+@[provision "52_61_24/2", term "会員への情報の提供" context "認定電子決済等代行事業者協会" paraphrase "当該請求に係る情報を提供しなければならない" en "certified association's duty to provide information to a requesting member (electronic payment intermediary services)"]
 def «第五十二条の六十一の二十四第二項の提供義務» (x : «第五十二条の六十一の二十四_情報の提供の請求») :
     Option Deadline :=
   if «第五十二条の六十一の二十四第二項_会員から提供の請求があつた» x ∧

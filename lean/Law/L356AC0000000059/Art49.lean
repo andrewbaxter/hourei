@@ -65,6 +65,10 @@ structure «外国銀行に生じた事由» where
   /-- 内閣府令で定めるところにより（その定める期限・方法に従つて）届け出たか（委任事項）。 -/
   «内閣府令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "49/1", term "事由の種類" paraphrase "次の各号のいずれかに該当するとき" en "type of event"] «銀行法».«外国銀行に生じた事由».«種類»
+attribute [provision "49/1", term "事由が生じた日" paraphrase "次の各号のいずれかに該当するとき" en "date the event occurred"] «銀行法».«外国銀行に生じた事由».«事由が生じた日»
+attribute [provision "49/1", term "届け出た日" paraphrase "その旨を内閣総理大臣に届け出" en "date of the notification"] «銀行法».«外国銀行に生じた事由».«届出の日»
+attribute [provision "49/1", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出" en "has given the notification in the manner specified by Cabinet Office Order"] «銀行法».«外国銀行に生じた事由».«内閣府令で定めるところにより届け出た»
 
 /-- 第二項各号: 外国銀行支店がしようとする変更の種類。 -/
 @[provision "49/2"]
@@ -93,6 +97,10 @@ structure «外国銀行支店がしようとする変更» where
   /-- 内閣府令で定めるところにより届け出たか（委任事項）。 -/
   «内閣府令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "49/2", term "変更の種類" paraphrase "次の各号のいずれかに該当するとき" en "type of change"] «銀行法».«外国銀行支店がしようとする変更».«種類»
+attribute [provision "49/2", term "変更をしようとする日" paraphrase "次の各号のいずれかに該当するとき" en "date on which the change is to be made"] «銀行法».«外国銀行支店がしようとする変更».«変更をしようとする日»
+attribute [provision "49/2", term "届け出た日" paraphrase "その旨を内閣総理大臣に届け出" en "date of the notification"] «銀行法».«外国銀行支店がしようとする変更».«届出の日»
+attribute [provision "49/2", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出" en "has given the notification in the manner specified by Cabinet Office Order"] «銀行法».«外国銀行支店がしようとする変更».«内閣府令で定めるところにより届け出た»
 
 /-- 第四十九条: 届出をする者に関する事実。 -/
 @[provision "49/1"]
@@ -109,6 +117,7 @@ structure «外国銀行支店の届出の事実» where
   /-- 第二項: 外国銀行支店がしようとする変更。 -/
   «しようとする変更» : List «外国銀行支店がしようとする変更»
   deriving Repr, DecidableEq
+attribute [provision "49/1", term "外国銀行支店" en "foreign bank branch making the notification"] «銀行法».«外国銀行支店の届出の事実».«第四十九条_営業所の番号»
 
 /-- 第四十七条第二項: 外国銀行支店（第四十七条第一項の免許を受けて支店を設けた外国銀行の当該支店）。
 同条第二項の定義 `«第四十七条第二項_外国銀行支店である»` で判断する。 -/
@@ -197,7 +206,7 @@ instance (e : «外国銀行に生じた事由») : Decidable («第四十九条
 /-- 第一項: 外国銀行支店は、当該外国銀行支店に係る外国銀行が次の各号のいずれかに該当するときは、
 内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない。法律に期限の定めは
 ないので `.continuing` とし、期限・方法は内閣府令で定めるところによる。 -/
-@[provision "49/1", term "外国銀行の事由の届出" en "notification of events concerning the foreign bank"]
+@[provision "49/1", term "外国銀行の事由の届出" paraphrase "外国銀行が次の各号のいずれかに該当するとき" en "notification of events concerning the foreign bank"]
 def «第四十九条第一項の届出義務» (x : «外国銀行支店の届出の事実») (e : «外国銀行に生じた事由») :
     Option Deadline :=
   if «外国銀行支店» x ∧ «第四十九条第一項各号のいずれかに該当する» e then some .continuing else none
@@ -215,8 +224,7 @@ instance (x : «外国銀行支店の届出の事実») : Decidable («第四十
 /-! ## 第二項 -/
 
 /-- 第二項第一号括弧書: 内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "49/2/1", term "位置の変更の届出を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from notification of relocation" status "delegated"]
+@[provision "49/2/1", term "内閣府令で定める場合" context "第四十九条第二項第一号" en "cases specified by Cabinet Office Order exempt from notification of relocation" status "delegated"]
 def «第四十九条第二項第一号の内閣府令で定める場合» (c : «外国銀行支店がしようとする変更») : Prop :=
   match c.«種類» with
   | .«位置の変更» b => b = true
@@ -256,8 +264,7 @@ instance (c : «外国銀行支店がしようとする変更») : Decidable («
   unfold «第四十九条第二項第三号該当»; infer_instance
 
 /-- 第二項第四号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "49/2/4", term "第二項のその他内閣府令で定める場合"
-    en "other cases under paragraph 2 specified by Cabinet Office Order" status "delegated"]
+@[provision "49/2/4", term "その他内閣府令で定める場合に該当する" context "第四十九条第二項第四号" en "falls under other cases specified by Cabinet Office Order" status "delegated"]
 def «第四十九条第二項第四号該当» (c : «外国銀行支店がしようとする変更») : Prop :=
   match c.«種類» with
   | .«その他の変更» b => b = true
@@ -277,7 +284,7 @@ instance (c : «外国銀行支店がしようとする変更») : Decidable («
 /-- 第二項: 外国銀行支店は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を
 内閣総理大臣に届け出なければならない。「しようとするとき」の届出であり、変更をする日までに
 （あらかじめ）届け出る。 -/
-@[provision "49/2", term "外国銀行支店の変更の届出" en "notification of changes to a foreign bank branch"]
+@[provision "49/2", term "外国銀行支店の変更の届出" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "notification of changes to a foreign bank branch"]
 def «第四十九条第二項の届出義務» (x : «外国銀行支店の届出の事実») (c : «外国銀行支店がしようとする変更») :
     Option Deadline :=
   if «外国銀行支店» x ∧ «第四十九条第二項各号のいずれかに該当する» c then

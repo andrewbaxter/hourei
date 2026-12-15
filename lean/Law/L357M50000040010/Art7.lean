@@ -41,6 +41,7 @@ structure «施行規則の書類の作成形式» where
   /-- 当該書類が電磁的記録（法第二十条第三項に規定する電磁的記録）で作成されているか。 -/
   «法第二十条第三項に規定する電磁的記録で作成されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7/3", term "電磁的記録で作成されている" paraphrase "当該認可申請書等が電磁的記録" en "is prepared as an electromagnetic record"] «銀行法施行規則».«施行規則の書類の作成形式».«法第二十条第三項に規定する電磁的記録で作成されている»
 
 /-- 第三項: 書類の提出の方法（電磁的方法によるか）。 -/
 @[provision "7/3"]
@@ -48,6 +49,7 @@ structure «施行規則の書類の提出の方法» where
   /-- 当該提出が電磁的方法（法第二十条第六項に規定する電磁的方法）によるものか。 -/
   «法第二十条第六項に規定する電磁的方法による» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7/3", term "電磁的方法による" paraphrase "電磁的方法（同条第六項に規定する電磁的方法をいう。" en "is made by electromagnetic means"] «銀行法施行規則».«施行規則の書類の提出の方法».«法第二十条第六項に規定する電磁的方法による»
 
 /-- 第三項: 書類の作成形式から法第二十条第三項の作成の方式を作る（電磁的記録で作成されていれば、内閣府令で
 定める記録をもつて作成された記録とする。）。 -/
@@ -57,7 +59,7 @@ def «施行規則の書類の作成形式の法第二十条の作成の方式»
 
 /-- 第三項: 電磁的記録（法第二十条第三項に規定する電磁的記録をいう。以下同じ。）で作成されている。
 法第二十条第三項の `«第二十条第三項_電磁的記録»` による。 -/
-@[provision "7/3", term "電磁的記録（施行規則）" en "electronic or magnetic record"]
+@[provision "7/3", term "電磁的記録" context "施行規則" en "electronic or magnetic record"]
 def «施行規則の電磁的記録» (x : «施行規則の書類の作成形式») : Prop :=
   «第二十条第三項_電磁的記録» («施行規則の書類の作成形式の法第二十条の作成の方式» x)
 
@@ -77,7 +79,7 @@ def «施行規則の書類の提出の方法の法第二十条の措置» (x : 
 
 /-- 第三項: 電磁的方法（法第二十条第六項に規定する電磁的方法をいう。第十四条の十一の二十三ほかの条を
 除き、以下同じ。）による。法第二十条第六項の `«第二十条第六項_電磁的方法»` による。 -/
-@[provision "7/3", term "電磁的方法（施行規則）" en "electronic or magnetic means"]
+@[provision "7/3", term "電磁的方法" context "施行規則" en "electronic or magnetic means"]
 def «施行規則の電磁的方法» (x : «施行規則の書類の提出の方法») : Prop :=
   «第二十条第六項_電磁的方法» («施行規則の書類の提出の方法の法第二十条の措置» x)
 
@@ -125,6 +127,10 @@ structure «兼職の認可申請書の提出» where
   /-- 第三項: 当該銀行に対する認可申請書等の提出の方法。 -/
   «兼職の認可申請書等の当該銀行に対する提出の方法» : «施行規則の書類の提出の方法»
   deriving Repr, DecidableEq
+attribute [provision "7/1", term "認可申請書を提出した日" paraphrase "認可申請書に次に掲げる書面を添付し" en "date the application was submitted"] «銀行法施行規則».«兼職の認可申請書の提出».«兼職の認可申請書を提出した日»
+attribute [provision "7/1", term "認可申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«兼職の認可申請書の提出».«兼職の認可申請書を提出した先»
+attribute [provision "7/1", term "当該銀行を経由して提出した" paraphrase "当該銀行を経由して金融庁長官等に提出しなければならない" en "was submitted through the bank"] «銀行法施行規則».«兼職の認可申請書の提出».«兼職の認可申請書を当該銀行を経由して提出した»
+attribute [provision "7/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付し" en "documents attached to the application"] «銀行法施行規則».«兼職の認可申請書の提出».«兼職の認可申請書に添付した書面»
 
 /-- 施行規則第七条: 取締役等の兼職（他の会社の常務に従事すること）の認可の申請に関する事実。 -/
 @[provision "7/1"]
@@ -146,6 +152,8 @@ structure «兼職の認可の申請» where
   及ぼすおそれのないものであるか（判断を要する事項）。 -/
   «兼職が銀行の常務への従事に何らの支障を及ぼすおそれのないものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7/1", term "他の会社の常務に従事しようとする日" paraphrase "他の会社の常務に従事すること" en "date on which the director intends to engage in the ordinary business of the other company"] «銀行法施行規則».«兼職の認可の申請».«当該他の会社の常務に従事しようとする日»
+attribute [provision "7/2", term "兼職を行うことが何らの支障を及ぼすおそれのないものであるかどうかを審査した" paraphrase "何らの支障を及ぼすおそれのないものであるかどうかを審査する" en "has been examined as to whether the concurrent position poses any risk of hindrance to the bank's ordinary business"] «銀行法施行規則».«兼職の認可の申請».«兼職の支障の有無を審査した»
 
 /-! ## 第一項 認可申請書の提出 -/
 
@@ -236,8 +244,7 @@ instance (p : «兼職の認可申請書の提出») :
 規定により、他の会社の常務に従事することについて認可を受けようとするときは、認可申請書に次に掲げる
 書面を添付し、当該銀行を経由して金融庁長官等に提出しなければならない。期限の定めがないので、当該
 他の会社の常務に従事しようとする日に先立つて提出する。 -/
-@[provision "7/1", term "兼職の認可申請書の提出義務"
-    en "duty to file the application for authorization of a concurrent position"]
+@[provision "7/1", term "兼職の認可申請書の提出義務" paraphrase "当該銀行を経由して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a concurrent position"]
 def «施行規則第七条第一項の提出義務» (x : «兼職の認可の申請») : Option Deadline :=
   if «施行規則第七条第一項の申請者» x then
     some (.inAdvanceOf x.«当該他の会社の常務に従事しようとする日»)
@@ -248,8 +255,7 @@ def «施行規則第七条第一項の提出義務» (x : «兼職の認可の�
 /-- 第三項: 第一項の規定による銀行に対する認可申請書等の提出については、当該認可申請書等が電磁的記録で
 作成されている場合には、電磁的方法をもつて行うことができる。電磁的方法による提出が許されるのは
 認可申請書等が電磁的記録で作成されている場合に限る（書面による提出は常に許される。）。 -/
-@[provision "7/3", term "認可申請書等の電磁的方法による提出"
-    en "filing of application documents by electronic means"]
+@[provision "7/3", term "認可申請書等の電磁的方法による提出" paraphrase "をもつて行うことができる" en "filing of application documents by electronic means"]
 def «施行規則第七条第三項_提出の方法が許される» (p : «兼職の認可申請書の提出») : Prop :=
   «施行規則の電磁的方法» p.«兼職の認可申請書等の当該銀行に対する提出の方法» →
     «施行規則の電磁的記録» p.«兼職の認可申請書等の作成形式»
@@ -286,9 +292,7 @@ instance (x : «兼職の認可の申請») : Decidable («施行規則第七条
 
 /-- 第二項: 当該申請に係る兼職を行うことが、当該申請に係る取締役が銀行の常務に従事することに対し、
 何らの支障を及ぼすおそれのないものである（判断に委ねられる。）。 -/
-@[provision "7/2", term "兼職が銀行の常務に何らの支障を及ぼすおそれのないもの"
-    en "concurrent position posing no risk of any hindrance to the bank's ordinary business"
-    status "open"]
+@[provision "7/2", term "兼職を行うことが何らの支障を及ぼすおそれのないものである" en "concurrent position posing no risk of any hindrance to the bank's ordinary business" status "open"]
 def «施行規則第七条第二項_何らの支障を及ぼすおそれのないもの» (x : «兼職の認可の申請») : Prop :=
   x.«兼職が銀行の常務への従事に何らの支障を及ぼすおそれのないものである» = true
 
@@ -299,8 +303,7 @@ instance (x : «兼職の認可の申請») :
 /-- 第二項: 金融庁長官等は、前項の規定による認可の申請があつたときは、当該申請に係る兼職を行うことが
 当該取締役の銀行の常務への従事に何らの支障を及ぼすおそれのないものであるかどうかを審査するものとする。
 期限の定めがないので継続的な義務とする。 -/
-@[provision "7/2", term "兼職の認可の審査義務"
-    en "duty to examine an application for authorization of a concurrent position"]
+@[provision "7/2", term "兼職の認可の審査義務" paraphrase "何らの支障を及ぼすおそれのないものであるかどうかを審査する" en "duty to examine an application for authorization of a concurrent position"]
 def «施行規則第七条第二項の審査義務» (x : «兼職の認可の申請») : Option Deadline :=
   if «施行規則第七条第二項の申請があつた» x then some .continuing else none
 

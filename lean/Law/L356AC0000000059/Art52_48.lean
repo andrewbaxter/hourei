@@ -49,6 +49,12 @@ structure «第五十二条の四十八の事実» where
   /-- 自動公衆送信により閲覧に供し続けた最後の日。 -/
   «第五十二条の四十八_自動公衆送信により閲覧に供し続けた最後の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "52_48/1", term "掲示を始めた日" paraphrase "公衆の目につきやすい場所に掲示する" en "date on which posting began"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_掲示を始めた日»
+attribute [provision "52_48/1", term "掲示を続けた最後の日" paraphrase "一月を下らない期間" en "last day of posting"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_掲示を続けた最後の日»
+attribute [provision "52_48/1", term "全ての営業所又は事務所の公衆の目につきやすい場所に掲示した" paraphrase "全ての営業所又は事務所の公衆の目につきやすい場所に掲示する" en "has posted it in a conspicuous place at all offices"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_全ての営業所又は事務所の公衆の目につきやすい場所に掲示した»
+attribute [provision "52_48/1", term "通知を受けた内容を含む" paraphrase "その通知を受けた内容" en "includes the content of the notice received"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_通知を受けた内容を含む»
+attribute [provision "52_48/1", term "自動公衆送信により公衆の閲覧に供し始めた日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "date on which public inspection by automatic public transmission began"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日»
+attribute [provision "52_48/1", term "自動公衆送信により公衆の閲覧に供し続けた最後の日" paraphrase "一月を下らない期間" en "last day of public inspection by automatic public transmission"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し続けた最後の日»
 
 /-! ## 第一項 要件 -/
 
@@ -60,7 +66,7 @@ def «第五十二条の四十八第一項_所属銀行から第三十八条第�
   «銀行代理業者» x.«第五十二条の四十八_所属銀行の廃業等の事実».«第三十八条_銀行と公告方法».«第五十七条の関係者» p ∧
   «第三十八条第一項の場合» x.«第五十二条の四十八_所属銀行の廃業等の事実» ∧
   «所属銀行» x.«第五十二条の四十八_所属銀行の廃業等の事実».«第三十八条_銀行と公告方法».«第五十七条の関係者» p
-    x.«第五十二条の四十八_所属銀行の廃業等の事実».«第三十八条_銀行と公告方法».«第五十七条_公告方法を定款で定める者» ∧
+    x.«第五十二条の四十八_所属銀行の廃業等の事実».«第三十八条_銀行と公告方法».«主体» ∧
   ∃ n ∈ x.«第五十二条の四十八_所属銀行の廃業等の事実».«第三十八条_通知»,
     n.«第三十八条_通知を受けた者の番号» = p.«番号»
 
@@ -69,8 +75,7 @@ instance (x : «第五十二条の四十八の事実») (p : «主体») :
   unfold «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる掲示及び閲覧（委任事項。銀行法施行規則）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の掲示及び閲覧の方法"
-    en "manner of posting and public inspection of a principal bank's discontinuance" status "delegated"]
+@[provision "52_48/1", term "所属銀行の廃業等の掲示及び閲覧の方法" paraphrase "内閣府令で定めるところにより" en "manner of posting and public inspection of a principal bank's discontinuance" status "delegated"]
 def «第五十二条の四十八第一項の内閣府令で定めるところによる» (x : «第五十二条の四十八の事実») : Prop :=
   x.«第五十二条の四十八_内閣府令で定めるところによる» = true
 
@@ -79,7 +84,7 @@ instance (x : «第五十二条の四十八の事実») :
   unfold «第五十二条の四十八第一項の内閣府令で定めるところによる»; infer_instance
 
 /-- 第一項: その事業の規模が著しく小さい場合その他の内閣府令で定める場合（委任事項。銀行法施行規則）。 -/
-@[provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合（所属銀行の廃業等）"
+@[provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" context "所属銀行の廃業等"
     en "cases specified by Cabinet Office Order such as a very small business (principal bank's discontinuance)"
     status "delegated"]
 def «第五十二条の四十八第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»
@@ -99,7 +104,7 @@ def «第五十二条の四十八第一項の最短期間» : Period := .months 
 /-- 第一項: 銀行代理業者は、所属銀行から第三十八条第一項の通知を受けたときは、その通知を受けた内容を、内閣府令で
 定めるところにより、一月を下らない期間、当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所の公衆の目に
 つきやすい場所に掲示しなければならない（時期の定めがない。）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の掲示" en "posting of a principal bank's discontinuance"]
+@[provision "52_48/1", term "所属銀行の廃業等の掲示" paraphrase "公衆の目につきやすい場所に掲示する" en "posting of a principal bank's discontinuance"]
 def «第五十二条の四十八第一項の掲示義務» (x : «第五十二条の四十八の事実») (p : «主体») : Option Deadline :=
   if «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた» x p then some .continuing else none
 
@@ -123,8 +128,7 @@ instance (x : «第五十二条の四十八の事実») (p : «主体») :
 /-- 第一項: 銀行代理業者は、所属銀行から第三十八条第一項の通知を受けたときは、その事業の規模が著しく小さい場合
 その他の内閣府令で定める場合を除き、内閣府令で定めるところにより、一月を下らない期間、その通知を受けた内容を
 電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない（時期の定めがない。）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の自動公衆送信による閲覧"
-    en "public inspection by automatic public transmission of a principal bank's discontinuance"]
+@[provision "52_48/1", term "所属銀行の廃業等の自動公衆送信による閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "public inspection by automatic public transmission of a principal bank's discontinuance"]
 def «第五十二条の四十八第一項の閲覧義務» (x : «第五十二条の四十八の事実») (p : «主体») : Option Deadline :=
   if «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた» x p ∧
       ¬ «第五十二条の四十八第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合» x then

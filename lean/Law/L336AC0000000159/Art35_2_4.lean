@@ -72,6 +72,10 @@ structure «算定の事実» where
   /-- 第三項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «登録少額業者の算定の記録の作成及び保存が府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_4/1", term "カード等の交付若しくは付与又は極度額の増額" paraphrase "その交付若しくは付与又はその増額" en "issuance or grant of the card, or increase of its credit limit"] «割賦販売法».«第三十五条の二の四».«算定の事実».«行為»
+attribute [provision "35_2_4/1", term "前条第一項の登録に係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定した" paraphrase "前条第一項の登録に係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定し" en "has calculated the user's estimated payable amount by the method covered by the registration"] «割賦販売法».«第三十五条の二の四».«算定の事実».«登録に係る方法により算定した»
+attribute [provision "35_2_4/3", term "カード等を利用者に交付し若しくは付与し、又は極度額を増額した" paraphrase "カード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合" en "has issued or granted the card to the user or increased its credit limit"] «割賦販売法».«第三十五条の二の四».«算定の事実».«登録少額業者が当該交付等又は増額をした»
+attribute [provision "35_2_4/3", term "利用者支払可能見込額の算定に関する記録を作成し、これを保存している" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "has prepared and keeps records of the calculation of the user's estimated payable amount"] «割賦販売法».«第三十五条の二の四».«算定の事実».«登録少額業者が算定に関する記録を作成し保存している»
 
 /-! ## 第一項 -/
 
@@ -89,8 +93,7 @@ instance (x : «算定の事実») : Decidable («登録少額業者が交付等
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "35_2_4/1", term "第三十五条の二の四第一項の利用者の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to user protection (Art. 35-2-4(1))" status "delegated"]
+@[provision "35_2_4/1", term "利用者の保護に支障を生ずることがない場合" context "第三十五条の二の四第一項" en "cases with no hindrance to user protection (Art. 35-2-4(1))" status "delegated"]
 def «第一項ただし書» (x : «算定の事実») : Prop := x.«第三十五条の二の四第一項ただし書の場合に該当する» = true
 
 instance (x : «算定の事実») : Decidable («第一項ただし書» x) := by
@@ -99,8 +102,7 @@ instance (x : «算定の事実») : Decidable («第一項ただし書» x) := 
 /-- 第一項: 登録少額包括信用購入あつせん業者は、…その交付若しくは付与又はその増額に先立つて、前条第一項の登録に
 係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定しなければならない。ただし、当該利用者の
 保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない。 -/
-@[provision "35_2_4/1", term "登録少額包括信用購入あつせん業者の利用者支払可能見込額の算定"
-    en "calculation of the user's estimated payable amount by a registered small-amount intermediary"]
+@[provision "35_2_4/1", term "利用者支払可能見込額の算定" context "登録少額包括信用購入あつせん業者" en "calculation of the user's estimated payable amount by a registered small-amount intermediary"]
 def «第一項の算定義務» (x : «算定の事実») : Option Deadline :=
   if «登録少額業者が交付等又は増額をしようとする» x ∧ ¬ «第一項ただし書» x then
     some (.inAdvanceOf («交付等又は増額の日» x.«行為»))
@@ -124,8 +126,7 @@ def «算定した利用者支払可能見込額» (x : «算定の事実») : N
 
 /-- 第二項: 登録少額包括信用購入あつせん業者は、利用者支払可能見込額を算定するために必要な事項の調査を行うときは、
 指定信用情報機関が保有する特定信用情報を使用しなければならない（調査をしたとき。期限は交付等又は増額の日まで）。 -/
-@[provision "35_2_4/2", term "登録少額包括信用購入あつせん業者の調査における特定信用情報の使用"
-    en "use of specified credit information by a registered small-amount intermediary"]
+@[provision "35_2_4/2", term "調査における特定信用情報の使用" context "登録少額包括信用購入あつせん業者" paraphrase "指定信用情報機関が保有する特定信用情報を使用しなければならない" en "use of specified credit information by a registered small-amount intermediary"]
 def «第二項の使用義務» (x : «算定の事実») : Option Deadline :=
   if «登録少額業者が交付等又は増額をしようとする» x ∧ x.«調査».«算定のための調査をした日».isSome then
     some (.inAdvanceOf («交付等又は増額の日» x.«行為»))
@@ -146,15 +147,14 @@ instance (x : «算定の事実») : Decidable («第二項の使用義務を満
 /-- 第三項: 登録少額包括信用購入あつせん業者は、カード等を利用者に交付し若しくは付与した場合又は極度額を増額した
 場合には、経済産業省令・内閣府令で定めるところにより、利用者支払可能見込額の算定に関する記録を作成し、これを保存
 しなければならない。 -/
-@[provision "35_2_4/3", term "登録少額包括信用購入あつせん業者の算定に関する記録の作成及び保存"
-    en "keeping records of calculation by a registered small-amount intermediary"]
+@[provision "35_2_4/3", term "算定に関する記録の作成及び保存" context "登録少額包括信用購入あつせん業者" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "keeping records of calculation by a registered small-amount intermediary"]
 def «第三項の記録義務» (x : «算定の事実») : Option Deadline :=
   if «登録少額業者が交付等又は増額をしようとする» x ∧ x.«登録少額業者が当該交付等又は増額をした» = true then
     some .continuing
   else none
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（委任事項）。 -/
-@[provision "35_2_4/3", term "経済産業省令・内閣府令で定めるところにより（登録少額包括信用購入あつせん業者の算定に関する記録）"
+@[provision "35_2_4/3", term "経済産業省令・内閣府令で定めるところにより" context "登録少額包括信用購入あつせん業者の算定に関する記録"
     en "as specified by ordinance (records of calculation, registered small-amount intermediary)" status "delegated"]
 def «府令で定めるところによる記録» (x : «算定の事実») : Prop :=
   x.«登録少額業者の算定の記録の作成及び保存が府令で定めるところによる» = true

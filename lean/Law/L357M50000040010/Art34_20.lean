@@ -68,6 +68,9 @@ structure «第三十四条の二十第一項第九号の事実» where
   /-- そのため当該議決権を処分することができないか。 -/
   «第三十四条の二十第九号_議決権を処分することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_20/1/9", term "処分の根拠となる規定" paraphrase "第三十四条の十六第十項の規定による処分" en "provision on which the disposition is based"] «銀行法施行規則».«第三十四条の二十第一項第九号の事実».«第三十四条の二十第九号_処分の根拠»
+attribute [provision "34_20/1/9", term "処分を行おうとする日" paraphrase "処分を行おうとするとき" en "date on which the disposition is to be made"] «銀行法施行規則».«第三十四条の二十第一項第九号の事実».«第三十四条の二十第九号_処分を行おうとする日»
+attribute [provision "34_20/1/9", term "議決権を処分することができない" en "is unable to dispose of the voting rights"] «銀行法施行規則».«第三十四条の二十第一項第九号の事実».«第三十四条の二十第九号_議決権を処分することができない»
 
 /-- 第一項各号: 生じた事由。 -/
 @[provision "34_20/1"]
@@ -90,6 +93,8 @@ structure «第三十四条の二十の事由の事実» where
   /-- その事由により基準議決権数を超えて取得し、又は保有することとなる日。 -/
   «第三十四条の二十_基準議決権数を超えることとなる日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_20/1", term "生じた事由" paraphrase "内閣府令で定める事由は、次に掲げる事由" en "event that has occurred"] «銀行法施行規則».«第三十四条の二十の事由の事実».«第三十四条の二十_生じた事由»
+attribute [provision "34_20/2/3", term "基準議決権数を超えて取得し、又は保有することとなる日" paraphrase "基準議決権数を超えて取得し、又は保有することとなつた" en "date on which the voting rights acquired or held come to exceed the base number of voting rights"] «銀行法施行規則».«第三十四条の二十の事由の事実».«第三十四条の二十_基準議決権数を超えることとなる日»
 
 /-! ## 第一項第一号から第八号まで -/
 
@@ -201,7 +206,7 @@ instance (r : «第三十四条の十六_銀行持株会社の関係») (x : «�
   unfold «第三十四条の二十第一項第九号_処分の対象の会社»; split <;> infer_instance
 
 /-- 第一項第九号: やむを得ないと認められる理由（判断を要する。）。 -/
-@[provision "34_20/1/9", term "やむを得ないと認められる理由（銀行持株会社の議決権の処分）"
+@[provision "34_20/1/9", term "やむを得ないと認められる理由" context "銀行持株会社の議決権の処分"
     en "unavoidable reason (disposal of voting rights by a bank holding company)" status "open"]
 def «第三十四条の二十第一項第九号_やむを得ないと認められる理由» (x : «第三十四条の二十第一項第九号の事実») : Prop :=
   x.«第三十四条の二十第九号_やむを得ないと認められる理由がある» = true
@@ -211,7 +216,7 @@ instance (x : «第三十四条の二十第一項第九号の事実») :
   unfold «第三十四条の二十第一項第九号_やむを得ないと認められる理由»; infer_instance
 
 /-- 第一項第九号: 議決権を譲渡することが著しく困難である（判断を要する。）。 -/
-@[provision "34_20/1/9", term "議決権を譲渡することが著しく困難（銀行持株会社）"
+@[provision "34_20/1/9", term "議決権を譲渡することが著しく困難" context "銀行持株会社"
     en "transfer of voting rights is extremely difficult (bank holding company)" status "open"]
 def «第三十四条の二十第一項第九号_譲渡することが著しく困難» (x : «第三十四条の二十第一項第九号の事実») : Prop :=
   x.«第三十四条の二十第九号_議決権を譲渡することが著しく困難である» = true
@@ -351,8 +356,7 @@ instance (x : «第十七条の六第一項第十号の事実») : Decidable («
 
 /-- 第二項: 銀行持株会社は、前項第十号の承認を受けようとするときは、承認申請書に次に掲げる書面を添付して金融庁長官に提出
 しなければならない。事由 x が第十号の承認に係るものであるとき、基準議決権数を超えることとなる日に先立つて（あらかじめ）。 -/
-@[provision "34_20/2", term "第三十四条の二十第一項第十号の承認の申請"
-    en "application for approval under Article 34-20(1)(x)"]
+@[provision "34_20/2", term "第一項第十号の承認の申請" paraphrase "前項第十号の承認を受けようとするときは、承認申請書に次に掲げる書面を添付して金融庁長官に提出" en "application for approval under paragraph 1, item 10"]
 def «第三十四条の二十第二項_承認申請書の提出義務» (r : «第三十四条の十六_銀行持株会社の関係»)
     (x : «第三十四条の二十の事由の事実») : Option Deadline :=
   match x.«第三十四条の二十_生じた事由» with
@@ -392,8 +396,7 @@ instance (y : «第十七条の六第一項第十号の事実») : Decidable («
 /-- 第三項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が基準議決権数を超えて議決権を
 所有し、又は保有することについて合理的な理由があるかどうか、及び処分の方法に関する方針が妥当なものであるかどうかを審査する
 ものとする（期限の定めがない。）。 -/
-@[provision "34_20/3", term "銀行持株会社の承認の申請の審査"
-    en "examination of the application for approval (bank holding company)"]
+@[provision "34_20/3", term "銀行持株会社の承認の申請の審査" paraphrase "処分の方法に関する方針が妥当なものであるかどうかを審査する" en "examination of the application for approval (bank holding company)"]
 def «第三十四条の二十第三項_審査義務» (r : «第三十四条の十六_銀行持株会社の関係») (x : «第三十四条の二十の事由の事実») :
     Option Deadline :=
   match x.«第三十四条の二十_生じた事由» with

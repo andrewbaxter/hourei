@@ -35,7 +35,7 @@ structure «第十四条の十一の二の事実» where
 /-! ## 第一項 -/
 
 /-- 第一項: 不当に（判断を要する事項）。 -/
-@[provision "14_11_2/1", term "不当に（銀行の取引を条件とする信用供与）"
+@[provision "14_11_2/1", term "不当に" context "銀行の取引を条件とする信用供与"
     en "unjustly (credit conditioned on transactions by a bank)" status "open"]
 def «第十四条の十一の二_不当に» (x : «第十四条の十一の二の事実») : Prop :=
   x.«第十四条の十一の二_取引を行うことを条件とすることが不当である» = true
@@ -58,8 +58,7 @@ instance (x : «第十四条の十一の二の事実») :
 
 /-- 第一項: 法第十三条の三第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるものは、
 銀行が不当に取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為ではないものとする。 -/
-@[provision "14_11_2/1", term "顧客の保護に欠けるおそれのないもの（第十四条の十一の二）"
-    en "acts posing no risk to customer protection (Article 14-11-2)", defines «銀行法».«第十三条の三第三号の除外»]
+@[provision "14_11_2/1", term "顧客の保護に欠けるおそれがないもの" context "第十四条の十一の二" en "acts posing no risk to customer protection", defines «銀行法».«第十三条の三第三号の除外»]
 def «第十四条の十一の二_顧客の保護に欠けるおそれのないもの» (x : «第十四条の十一の二の事実») : Prop :=
   ¬ «第十四条の十一の二_不当に取引を条件とする信用供与» x
 

@@ -38,6 +38,7 @@ import Law.L356AC0000000059.Art52_35
 
 -- lint: allow party 52_24/3 子会社は第三項の議決権の帰属主体を示すにとどまり、合算の範囲は «第五十二条の二十四_合算する銀行持株会社又はその子会社の番号»（第二条の «子会社の番号» を用いる。）で判断する。
 -- lint: allow party 52_24/9 第九項の子会社は議決権の帰属主体を示すにとどまり、合算の範囲は «第五十二条の二十四_合算する銀行持株会社又はその子会社の番号» で判断する。
+-- lint: allow party 52_24/8 第八項の「特殊の関係のある会社」は本項の内閣府令への委任で、本条の «第五十二条の二十四_内閣府令で定める特殊の関係のある» で判断する（指摘の «第三十四条の九第一項_特殊の関係のある会社» は第五十二条の十四の銀行主要株主についての別の委任）。
 
 open Horei
 
@@ -57,6 +58,9 @@ structure «第五十二条の二十四第二項ただし書の承認» where
   /-- 基準議決権数を超える部分の議決権を速やかに処分することを条件としたか。 -/
   «第五十二条の二十四_速やかに処分することを条件とした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_24/2", term "承認をした日" paraphrase "内閣総理大臣の承認を受けた" en "date of the approval"] «銀行法».«第五十二条の二十四第二項ただし書の承認».«第五十二条の二十四_承認日»
+attribute [provision "52_24/3", term "承認の対象" en "voting rights covered by the approval"] «銀行法».«第五十二条の二十四第二項ただし書の承認».«第五十二条の二十四_承認の対象とした議決権の数»
+attribute [provision "52_24/3", term "速やかに処分することを条件とした" paraphrase "速やかに処分することを条件としなければならない" en "has made prompt disposal of the excess voting rights a condition"] «銀行法».«第五十二条の二十四第二項ただし書の承認».«第五十二条の二十四_速やかに処分することを条件とした»
 
 /-- 第一項: 第五十二条の二十三の二第十項の特例子会社対象会社に関する事実。 -/
 @[provision "52_24/1"]
@@ -67,6 +71,7 @@ structure «第五十二条の二十三の二_特例子会社対象会社の事�
   その他これらに類する者として内閣府令で定めるものの営む業務のために営んでいるか。 -/
   «第五十二条の二十四_第五十二条の二十三の二第一項第一号イの営む業務のために営んでいる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_23_2/1/1/1", term "営む業務のためにその業務を営んでいる" en "conducts its business for the business of the bank holding company, its subsidiaries or similar persons"] «銀行法».«第五十二条の二十三の二_特例子会社対象会社の事実».«第五十二条の二十四_第五十二条の二十三の二第一項第一号イの営む業務のために営んでいる»
 
 /-- 第五十二条の二十四の判断に必要な、関係者の一の会社に関する事実。 -/
 @[provision "52_24/1"]
@@ -91,6 +96,10 @@ structure «第五十二条の二十四の会社の事実» where
   /-- 第五項: 認可に際し、基準議決権数を超える部分の議決権を処分することが条件とされたか。 -/
   «第五十二条の二十四_第五項の条件が付された» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_24/8", term "内閣府令で定める特殊の関係のある会社" en "company having a special relationship specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の二十四の会社の事実».«第五十二条の二十四_内閣府令で定める特殊の関係のある会社の番号»
+attribute [provision "52_24/2", term "取得し、又は保有することとなつた日" en "date on which it came to acquire or hold voting rights in excess of the base number"] «銀行法».«第五十二条の二十四の会社の事実».«第五十二条の二十四_内閣府令で定める事由により超えることとなつた日»
+attribute [provision "52_24/4", term "当該各号に定める日に保有し、又は保有することとなる国内の会社の議決権" en "voting rights in the domestic company held or to be held on the date specified in each item"] «銀行法».«第五十二条の二十四の会社の事実».«第五十二条の二十四_第四項各号に定める日に保有することとなる議決権の数»
+attribute [provision "52_24/5", term "処分することが条件とされた" paraphrase "内閣総理大臣が定める基準に従つて処分することを条件としなければならない" en "has been made subject to the condition of disposing of the excess voting rights"] «銀行法».«第五十二条の二十四の会社の事実».«第五十二条の二十四_第五項の条件が付された»
 
 /-- 第四項各号: 銀行持株会社について生じた事由。 -/
 @[provision "52_24/4"]
@@ -133,6 +142,7 @@ structure «第五十二条の二十四の事実» where
   /-- 第四項各号の事由。 -/
   «第五十二条の二十四_第四項の事由» : List «第五十二条の二十四第四項の事由»
   deriving Repr, DecidableEq
+attribute [provision "52_24/4", term "次の各号に掲げる場合" en "case listed in the items of paragraph 4"] «銀行法».«第五十二条の二十四の事実».«第五十二条の二十四_第四項の事由»
 
 /-- 会社の第十六条の二の形の事実（第五十二条の二十三を通じて読む。）。 -/
 @[provision "52_24/1"]
@@ -154,7 +164,7 @@ def «第五十二条の二十四の議決権の数» (w : «関係者») («保
   «保有する議決権の数の合計» w «保有者たち» c.«番号»
 
 /-- 第一項括弧書: 基準議決権数（国内の会社の総株主等の議決権に百分の十五を乗じて得た議決権の数）。 -/
-@[provision "52_24/1", term "基準議決権数（第五十二条の二十四）"
+@[provision "52_24/1", term "基準議決権数" context "第五十二条の二十四"
     en "base number of voting rights (Article 52-24)"]
 def «第五十二条の二十四_基準議決権数» (c : «主体») : Rat := («総株主等の議決権» c : Rat) * (15 / 100)
 
@@ -211,9 +221,7 @@ instance (w : «関係者») (F : «第五十二条の二十四の事実») (b c
 /-! ## 第八項 特例対象会社 -/
 
 /-- 第八項: 地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社（委任事項）。 -/
-@[provision "52_24/8", term "特例対象会社として内閣府令で定める会社（銀行持株会社）"
-    en "company specified by Cabinet Office Ordinance as a special eligible company (bank holding company)"
-    status "delegated"]
+@[provision "52_24/8", term "地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社" context "銀行持株会社" en "company specified by Cabinet Office Ordinance as conducting business activities that contribute to regional revitalization" status "delegated"]
 def «第五十二条の二十四_特例対象会社として内閣府令で定める会社» (g : «第五十二条の二十四の会社の事実») : Prop :=
   g.«第五十二条の二十四_特例対象会社として内閣府令で定める会社に該当する»
 
@@ -222,7 +230,7 @@ instance (g : «第五十二条の二十四の会社の事実») :
   unfold «第五十二条の二十四_特例対象会社として内閣府令で定める会社»; infer_instance
 
 /-- 第八項: 会社 g が番号 n の会社と内閣府令で定める特殊の関係にある（委任事項）。 -/
-@[provision "52_24/8", term "内閣府令で定める特殊の関係（第五十二条の二十四）"
+@[provision "52_24/8", term "内閣府令で定める特殊の関係" context "第五十二条の二十四"
     en "special relationship specified by Cabinet Office Ordinance (Article 52-24)" status "delegated"]
 def «第五十二条の二十四_内閣府令で定める特殊の関係のある» (g : «第五十二条の二十四の会社の事実») (n : Nat) :
     Prop :=
@@ -237,7 +245,7 @@ instance (g : «第五十二条の二十四の会社の事実») (n : Nat) :
 子会社以外の子会社が、合算してその基準議決権数を超える議決権を保有していないものに限る。）及び同条第一項
 第十一号から第十三号までに掲げる会社（銀行持株会社の子会社であるものに限る。）と内閣府令で定める特殊の関係
 のある会社をいう。 -/
-@[provision "52_24/8", term "特例対象会社（銀行持株会社）" en "special eligible company (bank holding company)"]
+@[provision "52_24/8", term "特例対象会社" context "銀行持株会社" en "special eligible company (bank holding company)"]
 def «第五十二条の二十四_特例対象会社» (w : «関係者») (F : «第五十二条の二十四の事実») (b c : «主体»)
     (g : «第五十二条の二十四の会社の事実») : Prop :=
   let x := «第五十二条の二十四_子会社の範囲に関する事実の部分» F
@@ -319,7 +327,7 @@ instance (w : «関係者») (F : «第五十二条の二十四の事実») (b c
   unfold «第五十二条の二十四第一項の国内の会社から除かれる会社»; infer_instance
 
 /-- 第一項: 国内の会社（括弧書の会社を除く。第二項から第六項までにおいて同じ。）。 -/
-@[provision "52_24/1", term "国内の会社（第五十二条の二十四第一項）" en "domestic company (Article 52-24(1))"]
+@[provision "52_24/1", term "国内の会社" context "第五十二条の二十四第一項" en "domestic company (Article 52-24(1))"]
 def «第五十二条の二十四の国内の会社» (w : «関係者») (F : «第五十二条の二十四の事実») (b c : «主体»)
     (g : «第五十二条の二十四の会社の事実») : Prop :=
   «国内の会社» c ∧ ¬ «第五十二条の二十四第一項の国内の会社から除かれる会社» w F b c g
@@ -332,7 +340,7 @@ instance (w : «関係者») (F : «第五十二条の二十四の事実») (b c
 
 /-- 第二項: 担保権の実行による株式等の取得その他の内閣府令で定める事由により、基準議決権数を超えて取得し、
 又は保有することとなつた（委任事項）。 -/
-@[provision "52_24/2", term "担保権の実行による株式等の取得その他の内閣府令で定める事由（銀行持株会社）"
+@[provision "52_24/2", term "担保権の実行による株式等の取得その他の内閣府令で定める事由" context "銀行持株会社"
     en "acquisition of shares through enforcement of a security interest or other cause specified by Cabinet Office Ordinance (bank holding company)"
     status "delegated"]
 def «第五十二条の二十四_内閣府令で定める事由により超えることとなつた» (g : «第五十二条の二十四の会社の事実») :
@@ -400,7 +408,7 @@ instance (c : «主体») (a : «第五十二条の二十四第二項ただし�
 /-- 第三項: 内閣総理大臣が前項ただし書の承認をするときは、銀行持株会社又はその子会社が合算して基準議決権数を
 超えて取得し、又は保有することとなつた議決権のうち基準議決権数を超える部分の議決権を速やかに処分することを
 条件としなければならない。承認に際して（あらかじめ）条件を付する。 -/
-@[provision "52_24/3", term "承認の条件（第五十二条の二十四）" en "condition of approval (Article 52-24)"]
+@[provision "52_24/3", term "速やかに処分することを条件としなければならない" context "第五十二条の二十四" en "must make prompt disposal of the excess voting rights a condition"]
 def «第五十二条の二十四第三項の条件を付する義務» (g : «第五十二条の二十四の会社の事実») : Option Deadline :=
   if «第五十二条の二十四_内閣府令で定める事由により超えることとなつた» g then
     g.«第五十二条の二十四_第二項ただし書の承認».map fun a => .inAdvanceOf a.«第五十二条の二十四_承認日»
@@ -472,8 +480,7 @@ instance (b : «主体») (e : «第五十二条の二十四第四項の事由»
   unfold «第五十二条の二十四第四項第三号の場合»; split <;> infer_instance
 
 /-- 第四項第四号括弧書: 内閣府令で定める場合（委任事項）。 -/
-@[provision "52_24/4/4", term "第五十二条の二十四第四項第四号の内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance under Article 52-24(4)(iv)" status "delegated"]
+@[provision "52_24/4/4", term "内閣府令で定める場合" context "第五十二条の二十四第四項第四号" en "cases specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十四第四項第四号の内閣府令で定める場合» (e : «第五十二条の二十四第四項の事由») : Prop :=
   match e with
   | .«第四号» _ _ r => r = true
@@ -533,8 +540,7 @@ instance (b : «主体») (e : «第五十二条の二十四第四項の事由»
   unfold «第五十二条の二十四第四項第五号の場合»; split <;> infer_instance
 
 /-- 第四項第六号括弧書: 内閣府令で定める場合（委任事項）。 -/
-@[provision "52_24/4/6", term "第五十二条の二十四第四項第六号の内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance under Article 52-24(4)(vi)" status "delegated"]
+@[provision "52_24/4/6", term "内閣府令で定める場合" context "第五十二条の二十四第四項第六号" en "cases specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十四第四項第六号の内閣府令で定める場合» (e : «第五十二条の二十四第四項の事由») : Prop :=
   match e with
   | .«第六号» _ _ _ r => r = true
@@ -558,8 +564,7 @@ instance (e : «第五十二条の二十四第四項の事由») : Decidable («
   unfold «第五十二条の二十四第四項第六号の場合»; split <;> infer_instance
 
 /-- 第四項第七号括弧書: 内閣府令で定める場合（委任事項）。 -/
-@[provision "52_24/4/7", term "第五十二条の二十四第四項第七号の内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance under Article 52-24(4)(vii)" status "delegated"]
+@[provision "52_24/4/7", term "内閣府令で定める場合" context "第五十二条の二十四第四項第七号" en "cases specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十四第四項第七号の内閣府令で定める場合» (e : «第五十二条の二十四第四項の事由») : Prop :=
   match e with
   | .«第七号» _ _ _ r => r = true
@@ -649,7 +654,7 @@ def «第五十二条の二十四第五項の処分の期限» (e : «第五十�
 が合算してその基準議決権数を超えて保有し、又は保有することとなる国内の会社の議決権のうちその基準議決権数を
 超える部分の議決権を、同日から五年を経過する日までに内閣総理大臣が定める基準に従つて処分することを条件と
 しなければならない。認可に際して（各号に定める日に先立つて）条件を付する。 -/
-@[provision "52_24/5", term "処分の条件（第五十二条の二十四）" en "condition of disposal (Article 52-24)"]
+@[provision "52_24/5", term "内閣総理大臣が定める基準に従つて処分することを条件としなければならない" context "第五十二条の二十四" en "must make disposal in accordance with standards set by the Prime Minister a condition"]
 def «第五十二条の二十四第五項の条件を付する義務» (w : «関係者») (F : «第五十二条の二十四の事実») (b c : «主体»)
     (g : «第五十二条の二十四の会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ «第五十二条の二十四の国内の会社» w F b c g ∧
@@ -675,8 +680,7 @@ instance (w : «関係者») (F : «第五十二条の二十四の事実») (b c
 /-- 第六項: 銀行持株会社又はその子会社が、国内の会社の議決権を合算してその基準議決権数を超えて保有することと
 なつた場合には、その超える部分の議決権は、当該銀行持株会社が取得し、又は保有するものとみなす。その数（超え
 なければ零）。 -/
-@[provision "52_24/6", term "当該銀行持株会社が取得し又は保有するものとみなされる議決権"
-    en "voting rights deemed acquired or held by the bank holding company"]
+@[provision "52_24/6", term "当該銀行持株会社が取得し又は保有するものとみなされる議決権" paraphrase "その超える部分の議決権は、当該銀行持株会社が取得し、又は保有するものとみなす" en "voting rights deemed acquired or held by the bank holding company"]
 def «第五十二条の二十四_当該銀行持株会社が保有するものとみなされる議決権の数» (w : «関係者»)
     (F : «第五十二条の二十四の事実») (b c : «主体») (g : «第五十二条の二十四の会社の事実») : Rat :=
   if «銀行持株会社» w b ∧ «第五十二条の二十四の国内の会社» w F b c g ∧
@@ -691,8 +695,7 @@ def «第五十二条の二十四_当該銀行持株会社が保有するもの�
 
 /-- 第一項: 銀行持株会社又はその子会社は、国内の会社の議決権については、合算して、その基準議決権数を超える
 議決権を取得し、又は保有してはならない（第二項本文・第四項の場合を除く。）。基準日にこれに違反している。 -/
-@[provision "52_24/1", term "銀行持株会社等による議決権の取得等の制限"
-    en "restriction on acquisition of voting rights by bank holding companies, etc."]
+@[provision "52_24/1", term "銀行持株会社等による議決権の取得等の制限" paraphrase "を超える議決権を取得し、又は保有してはならない" en "restriction on acquisition of voting rights by bank holding companies, etc."]
 def «第五十二条の二十四第一項に違反して取得し又は保有している» («基準日» : Date) (w : «関係者»)
     (F : «第五十二条の二十四の事実») (b c : «主体») : Prop :=
   «銀行持株会社» w b ∧

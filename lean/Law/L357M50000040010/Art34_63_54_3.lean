@@ -60,8 +60,7 @@ inductive «第三十四条の六十三の五十四の三_提供する事項» w
 /-- 第一項: 準用金融商品取引法第三十七条の三第二項に規定する内閣府令で定める事項は、第三十四条の六十三の五十四
 第十一号に掲げる事項とする。第三十四条の六十三の五十四の各号は第十四条の十一の二十六の同じ番号の号を委託銀行に
 ついて読むものなので、同じ号の番号で第十四条の十一の二十六の三第一項の定義を呼ぶ。 -/
-@[provision "34_63_54_3/1", term "説明を要しない事項として内閣府令で定める事項（電子決済等取扱業者）"
-    en "matters not requiring explanation specified by Cabinet Office Ordinance (electronic payment handling service provider)"]
+@[provision "34_63_54_3/1", term "説明を要しない事項として内閣府令で定める事項" context "電子決済等取扱業者" paraphrase "第三十七条の三第二項に規定する内閣府令で定める事項" en "matters for which explanation is not required"]
 def «第三十四条の六十三の五十四の三第一項の事項» (e : «第三十四条の六十三の五十四の三_提供する事項») : Prop :=
   match e with
   | .«第三十四条の六十三の五十四の三_第七号の事項» n =>
@@ -108,14 +107,14 @@ structure «第三十四条の六十三の五十四の三の説明に関する�
   /-- 第二項第二号: 第三十七条の三第二項に規定する事項について説明を要しない旨の当該顧客の意思の表明があつたか。 -/
   «第三十四条の六十三の五十四の三_説明を要しない旨の顧客の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_54_3/2/1", term "情報の提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters from the information provided alone"] «銀行法施行規則».«第三十四条の六十三の五十四の三の説明に関する事実».«第三十四条の六十三の五十四の三_情報の提供のみで理解したことを適切な方法により確認した»
+attribute [provision "34_63_54_3/2/2", term "説明を要しない旨の当該顧客の意思の表明があつた" en "has received the customer's statement that no explanation is required"] «銀行法施行規則».«第三十四条の六十三の五十四の三の説明に関する事実».«第三十四条の六十三の五十四の三_説明を要しない旨の顧客の意思の表明があつた»
 
 /-- 第二項第一号: 顧客属性に照らして、準用金融商品取引法第三十七条の三第一項に規定する情報の提供のみで当該顧客が
 同条第二項に規定する事項の内容を理解したことを適切な方法により確認した場合。情報の提供をしていることを前提とし、
 確認の適切さは判断。 -/
 @[provision "34_63_54_3/2/1",
-  term "情報の提供のみで顧客が理解したことを適切な方法により確認した（電子決済等取扱業者）"
-    en "confirmed by an appropriate method that the customer understood from the information alone (electronic payment handling service provider)"
-    status "open"]
+  term "情報の提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した" context "電子決済等取扱業者" en "has confirmed by an appropriate method that the customer understood the matters from the information provided alone" status "open"]
 def «第三十四条の六十三の五十四の三第二項第一号の場合» (w : «関係者»)
     (x : «第三十四条の六十三の五十四の三の説明に関する事実») : Prop :=
   «第五十二条の六十の十七_第三十七条の三第一項の情報提供義務を満たす» w x.«第三十四条の六十三の五十四の三_媒介» ∧
@@ -137,8 +136,7 @@ instance (x : «第三十四条の六十三の五十四の三の説明に関す�
 
 /-- 第二項: 準用金融商品取引法第三十七条の三第二項ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
 @[provision "34_63_54_3/2",
-  term "説明を要しない場合として内閣府令で定める場合（電子決済等取扱業者）"
-    en "cases where explanation is not required specified by Cabinet Office Ordinance (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第二項ただし書の場合»]
+  term "説明を要しない場合として内閣府令で定める場合" context "電子決済等取扱業者" paraphrase "第三十七条の三第二項ただし書に規定する内閣府令で定める場合" en "cases where explanation is not required", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第二項ただし書の場合»]
 def «第三十四条の六十三の五十四の三第二項の場合» (w : «関係者»)
     (x : «第三十四条の六十三の五十四の三の説明に関する事実») : Prop :=
   «第三十四条の六十三の五十四の三第二項第一号の場合» w x ∨ «第三十四条の六十三の五十四の三第二項第二号の場合» x

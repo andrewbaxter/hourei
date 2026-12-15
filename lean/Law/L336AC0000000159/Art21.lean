@@ -51,6 +51,8 @@ structure «債権» where
   /-- 第二項: 権利を政令（割賦販売法施行令）で定めるところに従つて実行するか（委任事項）。 -/
   «政令で定めるところに従つて実行する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "21/1", term "その契約によつて生じた" en "arose from the prepaid installment sale contract"] «割賦販売法».«第二十一条».«債権».«その契約によつて生じた»
+attribute [provision "21/1", term "営業保証金又は前受業務保証金" en "business security deposit or advance-payment business security deposit from which payment is sought"] «割賦販売法».«第二十一条».«債権».«保証金»
 
 /-- 第一項: 当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した
 営業保証金又は前受業務保証金である。 -/
@@ -68,8 +70,7 @@ instance (g : «供託された保証金») : Decidable («当該業者又は受
 当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した営業保証金又は前受業務
 保証金について、その債権の弁済を受ける権利を有する（第八条の適用除外に当たる割賦販売の
 契約によつて生じた債権を除く。）。 -/
-@[provision "21/1", term "営業保証金及び前受業務保証金の還付を受ける権利"
-    en "right to receive payment from the business and advance-payment security deposits"]
+@[provision "21/1", term "債権の弁済を受ける権利" en "right to receive payment of the claim from the security deposits"]
 def «第一項_権利を有する» (x : «債権») : Prop :=
   ¬ «第八条の適用除外» x.«契約».«取引» x.«契約».«適用除外に係る事実» ∧
   «許可割賦販売業者» x.«業者» ∧ «前払式割賦販売» x.«契約» ∧ x.«その契約によつて生じた» = true ∧
@@ -79,8 +80,7 @@ instance (x : «債権») : Decidable («第一項_権利を有する» x) := by
   unfold «第一項_権利を有する»; infer_instance
 
 /-- 第二項: 前項の権利の実行に関し必要な事項は、政令で定める（割賦販売法施行令が定める。）。 -/
-@[provision "21/2", term "還付を受ける権利の実行に関し政令で定める事項"
-    en "matters on exercise of the right specified by Cabinet Order" status "delegated"]
+@[provision "21/2", term "前項の権利の実行に関し必要な事項" en "matters on exercise of the right specified by Cabinet Order" status "delegated"]
 def «第二項_政令で定めるところに従う» (x : «債権») : Prop := x.«政令で定めるところに従つて実行する»
 
 instance (x : «債権») : Decidable («第二項_政令で定めるところに従う» x) := by

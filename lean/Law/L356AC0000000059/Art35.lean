@@ -34,7 +34,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第三項: 当該銀行の債権者一人に関する事実。 -/
-@[provision "35/1"]
+@[provision "35/1", party, aspect «第三十五条_債権者の別»]
 structure «第三十五条の債権者» where
   /-- その債権者（預金者等であるか及び政令で定める債権者であるかを含む。）。 -/
   «第三十五条_債権者の別» : «催告の相手方たる債権者»
@@ -50,13 +50,17 @@ structure «第三十五条の債権者» where
   /-- 第三項（第三十四条第五項の準用）: 当該銀行が当該債権者に対して講じた措置。 -/
   «第三十五条_講じた措置» : List «第三十四条第五項の措置»
   deriving Repr, DecidableEq
+attribute [provision "35/1", term "知れている債権者である" paraphrase "知れている債権者" en "is a known creditor"] «銀行法».«第三十五条の債権者».«第三十五条_知れている債権者である»
+attribute [provision "35/1", term "各別に催告した日" paraphrase "各別にこれを催告しなければならない" en "date of individual notice to the creditor"] «銀行法».«第三十五条の債権者».«第三十五条_各別に催告した日»
+attribute [provision "34/5", term "異議を述べた日" paraphrase "異議を述べたとき" en "date on which the creditor stated an objection"] «銀行法».«第三十五条の債権者».«第三十五条_異議を述べた日»
+attribute [provision "34/5", term "講じた措置" paraphrase "弁済し、又は相当の担保を提供し" en "measure taken for the creditor"] «銀行法».«第三十五条の債権者».«第三十五条_講じた措置»
 
 /-- 第三十五条の判断に必要な、銀行を当事者とする事業の一部の譲渡又は譲受けの決議又は決定と、その後の
 公告・催告に関する事実。 -/
 @[provision "35/1"]
 structure «第三十五条の事実» where
   /-- 当該銀行とその定款で定めた公告方法（第五十七条）。当該銀行はその
-  `«第五十七条_公告方法を定款で定める者»` とする。 -/
+  `«主体»` とする。 -/
   «第三十五条_銀行と定款の公告方法» : «第五十七条の事実»
   /-- 当該銀行が事業を譲り渡すか譲り受けるか。 -/
   «第三十五条_銀行の立場» : «第三十四条_事業の譲渡又は譲受けにおける銀行の立場»
@@ -78,18 +82,25 @@ structure «第三十五条の事実» where
   /-- 当該銀行の債権者。 -/
   «第三十五条_債権者» : List «第三十五条の債権者»
   deriving Repr, DecidableEq
+attribute [provision "35/1", term "銀行の立場" paraphrase "銀行を当事者とする事業の一部の譲渡又は譲受け" en "whether the bank is the transferor or the acquirer"] «銀行法».«第三十五条の事実».«第三十五条_銀行の立場»
+attribute [provision "35/1", term "譲渡又は譲受けの対象となる事業の範囲" paraphrase "事業の一部の譲渡又は譲受け" en "scope of the business transferred or acquired (all or part)"] «銀行法».«第三十五条の事実».«第三十五条_譲渡又は譲受けの対象となる事業の範囲»
+attribute [provision "35/1", term "決議又は決定をした機関" paraphrase "株主総会若しくは取締役会の決議又は執行役の決定" en "body that made the resolution or decision"] «銀行法».«第三十五条の事実».«第三十五条_決議又は決定の機関»
+attribute [provision "35/1", term "決議又は決定の日" en "date of the resolution or decision"] «銀行法».«第三十五条の事実».«第三十五条_決議又は決定の日»
+attribute [provision "35/1", term "官報に公告した日" paraphrase "官報に公告することができる" en "date of the notice in the Official Gazette"] «銀行法».«第三十五条の事実».«第三十五条_官報に公告した日»
+attribute [provision "35/1", term "決議又は決定の要旨及び異議を述べるべき旨を掲げた" paraphrase "当該決議又は決定の要旨及び当該事業の一部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨" en "the notice stated the gist of the resolution or decision and that creditors with objections should state them within a certain period"] «銀行法».«第三十五条の事実».«第三十五条_公告に決議又は決定の要旨及び異議を述べるべき旨を掲げた»
+attribute [provision "35/1", term "異議を述べるべき期間の末日" paraphrase "一定の期間内に異議を述べるべき" en "last day of the period for stating objections"] «銀行法».«第三十五条の事実».«第三十五条_異議を述べるべき期間の末日»
+attribute [provision "34/3", term "官報のほかに公告をした方法" paraphrase "同条各号に掲げる公告方法" en "method of public notice used in addition to the Official Gazette"] «銀行法».«第三十五条の事実».«第三十五条_官報のほかに公告をした方法»
 
 /-! ## 第一項 決議又は決定と官報公告 -/
 
 /-- 第一項: 当該銀行。 -/
 @[provision "35/1"]
 def «第三十五条の当該銀行» (x : «第三十五条の事実») : «主体» :=
-  x.«第三十五条_銀行と定款の公告方法».«第五十七条_公告方法を定款で定める者»
+  x.«第三十五条_銀行と定款の公告方法».«主体»
 
 /-- 第一項: 銀行を当事者とする事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の
 決定がされたとき。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けの決議又は決定がされたとき"
-    en "when a resolution or decision on the transfer or acquisition of part of the business is made"]
+@[provision "35/1", term "事業の一部の譲渡又は譲受けの決議又は決定がされたとき" paraphrase "事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の決定がされたとき" en "when a resolution or decision on the transfer or acquisition of part of the business is made"]
 def «第三十五条第一項の決議又は決定がされたとき» (x : «第三十五条の事実») : Prop :=
   «銀行» («第三十五条の当該銀行» x) ∧
   x.«第三十五条_譲渡又は譲受けの対象となる事業の範囲» = .«一部» ∧
@@ -106,8 +117,7 @@ def «第三十五条第一項の公告の期間» : Period := .weeks 2
 /-- 第一項本文: 当該銀行は、当該決議又は決定の日から二週間以内に、当該決議又は決定の要旨及び当該事業の
 一部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨を官報に公告することができる。
 その公告をした（期間内に所定の事項を掲げて官報に公告した。）。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けの官報公告"
-    en "official gazette notice of the transfer or acquisition of part of the business"]
+@[provision "35/1", term "事業の一部の譲渡又は譲受けの官報公告" paraphrase "官報に公告することができる" en "official gazette notice of the transfer or acquisition of part of the business"]
 def «第三十五条第一項_官報に公告した» (x : «第三十五条の事実») : Prop :=
   «第三十五条第一項の決議又は決定がされたとき» x ∧
   x.«第三十五条_公告に決議又は決定の要旨及び異議を述べるべき旨を掲げた» = true ∧
@@ -147,8 +157,7 @@ instance (c : «第三十五条の債権者») : Decidable («第三十五条第
 /-- 第一項ただし書: 当該銀行が本文の公告をするときは、預金者等その他政令で定める債権者以外の知れている
 債権者には、各別に（公告と同じ事項を、決議又は決定の日から二週間以内に）催告しなければならない。第三項で
 準用する第三十四条第三項の場合は要しない。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けにおける知れている債権者への各別の催告"
-    en "individual notice to known creditors on the transfer or acquisition of part of the business"]
+@[provision "35/1", term "事業の一部の譲渡又は譲受けにおける知れている債権者への各別の催告" paraphrase "各別にこれを催告しなければならない" en "individual notice to known creditors on the transfer or acquisition of part of the business"]
 def «第三十五条第一項_各別の催告義務» (x : «第三十五条の事実») (c : «第三十五条の債権者») :
     Option Deadline :=
   if «第三十五条第一項の決議又は決定がされたとき» x ∧ x.«第三十五条_官報に公告した日».isSome ∧
@@ -173,8 +182,7 @@ def «第三十五条第二項の最短期間» : Period := .months 1
 
 /-- 第二項: 前項の期間（異議を述べるべき期間）は、一月を下つてはならない。期間の末日は、公告の日及び各別の
 催告の日のそれぞれから一月の期間の末日以後でなければならない。 -/
-@[provision "35/2", term "事業の一部の譲渡又は譲受けの異議を述べるべき期間が一月を下らない"
-    en "objection period on partial business transfer not shorter than one month"]
+@[provision "35/2", term "事業の一部の譲渡又は譲受けの異議を述べるべき期間が一月を下らない" paraphrase "前項の期間は、一月を下つてはならない" en "objection period on partial business transfer not shorter than one month"]
 def «第三十五条第二項_期間が一月を下らない» (x : «第三十五条の事実») : Prop :=
   «第三十五条第一項の決議又は決定がされたとき» x →
     (∀ f ∈ x.«第三十五条_官報に公告した日».toList,
@@ -207,8 +215,7 @@ instance (x : «第三十五条の事実») (c : «第三十五条の債権者»
 
 /-- 第三項（第三十四条第四項の準用）: 債権者が第三十五条第一項の期間内に異議を述べなかつたときは、当該債権者
 は、当該事業の一部の譲渡又は譲受けについて承認したものとみなす。 -/
-@[provision "35/3", applies "34/4", term "事業の一部の譲渡又は譲受けを承認したものとみなす"
-    en "deemed approval of the transfer or acquisition of part of the business"]
+@[provision "35/3", applies "34/4", term "事業の一部の譲渡又は譲受けを承認したものとみなす" paraphrase "承認したものとみなす" en "deemed approval of the transfer or acquisition of part of the business"]
 def «第三十五条第三項_承認したものとみなす» (x : «第三十五条の事実») (c : «第三十五条の債権者») : Prop :=
   «第三十五条第三項_第一項の規定によりされた公告» x ∧ ¬ «第三十五条第三項_期間内に異議を述べた» x c
 
@@ -219,8 +226,7 @@ instance (x : «第三十五条の事実») (c : «第三十五条の債権者»
 /-- 第三項（第三十四条第五項ただし書の準用）: 当該事業の一部の譲渡又は譲受けをしても当該債権者を害する
 おそれがない（判断を要する。）。 -/
 @[provision "35/3", applies "34/5",
-    term "事業の一部の譲渡又は譲受けをしても債権者を害するおそれがない"
-    en "no risk of harm to the creditor from the partial business transfer" status "open"]
+    term "事業の一部の譲渡又は譲受けをしても債権者を害するおそれがない" paraphrase "当該債権者を害するおそれがない" en "no risk of harm to the creditor from the partial business transfer" status "open"]
 def «第三十五条第三項_債権者を害するおそれがない» (c : «第三十五条の債権者») : Prop :=
   c.«第三十五条_事業の一部の譲渡又は譲受けをしても債権者を害するおそれがない» = true
 
@@ -231,8 +237,7 @@ instance (c : «第三十五条の債権者») : Decidable («第三十五条第
 弁済し、又は相当の担保を提供し、若しくは当該債権者に弁済を受けさせることを目的として信託会社若しくは
 信託業務を営む他の金融機関に相当の財産を信託しなければならない（期限の定めがない。）。ただし、当該事業の
 一部の譲渡又は譲受けをしても当該債権者を害するおそれがないときは、この限りでない。 -/
-@[provision "35/3", applies "34/5", term "事業の一部の譲渡又は譲受けに異議を述べた債権者に対する弁済等"
-    en "payment or security to a creditor objecting to the partial business transfer"]
+@[provision "35/3", applies "34/5", term "事業の一部の譲渡又は譲受けに異議を述べた債権者に対する弁済等" paraphrase "弁済し、又は相当の担保を提供し" en "payment or security to a creditor objecting to the partial business transfer"]
 def «第三十五条第三項_弁済等の義務» (x : «第三十五条の事実») (c : «第三十五条の債権者») :
     Option Deadline :=
   if «第三十五条第三項_第一項の規定によりされた公告» x ∧ «第三十五条第三項_期間内に異議を述べた» x c ∧

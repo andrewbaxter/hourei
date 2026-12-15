@@ -42,6 +42,8 @@ structure «三条の二_共同保有の合意» where
   /-- 合意の相手方（当該銀行の議決権の他の保有者）の番号。 -/
   «合意の相手方の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "3_2/1/6", term "合意に係る銀行" paraphrase "当該銀行の株主としての議決権その他の権利を行使することを合意している" en "bank to which the agreement relates"] «銀行法».«三条の二_共同保有の合意».«合意に係る銀行の番号»
+attribute [provision "3_2/1/6", term "当該銀行の議決権の他の保有者" en "other holder of the bank's voting rights"] «銀行法».«三条の二_共同保有の合意».«合意の相手方の番号»
 
 /-- 第一項第二号・第七号: 銀行ごとに内閣府令で定めるところにより計算される数。 -/
 @[provision "3_2/1/2"]
@@ -51,6 +53,8 @@ structure «三条の二_銀行ごとの計算される数» where
   /-- 内閣府令で定めるところにより計算される数。 -/
   «内閣府令で定めるところにより計算される数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "3_2/1/2", term "計算の対象となる銀行" paraphrase "当該会社の当該銀行に対する実質的な影響力" en "bank for which the number is calculated"] «銀行法».«三条の二_銀行ごとの計算される数».«計算の対象となる銀行の番号»
+attribute [provision "3_2/1/2", term "当該会社の当該銀行に対する実質的な影響力を表すものとして内閣府令で定めるところにより計算される数" en "number calculated as specified by Cabinet Office Ordinance as representing the company's substantial influence over the bank"] «銀行法».«三条の二_銀行ごとの計算される数».«内閣府令で定めるところにより計算される数»
 
 /-- 第一項各号: 一の主体について本条の判断に用いる事実（第二条の `«主体»` にない事実）。 -/
 @[provision "3_2/1"]
@@ -80,6 +84,13 @@ structure «三条の二_主体の事実» where
   対する実質的な影響力を表すものとして内閣府令で定めるところにより計算される数。 -/
   «第一号から第六号までに準ずる者として計算される数» : List «三条の二_銀行ごとの計算される数»
   deriving Repr, DecidableEq
+attribute [provision "3_2/1", term "事実の属する者" paraphrase "次の各号に掲げる者" en "person to whom the facts relate"] «銀行法».«三条の二_主体の事実».«事実の属する主体の番号»
+attribute [provision "3_2/1/1", term "法人に準ずるものとして内閣府令で定める法人でない団体である" paraphrase "法人でない団体（法人に準ずるものとして内閣府令で定めるものに限る。）" en "is an association without legal personality specified by Cabinet Office Ordinance as equivalent to a juridical person"] «銀行法».«三条の二_主体の事実».«法人に準ずるものとして内閣府令で定める法人でない団体である»
+attribute [provision "3_2/1/2", term "内閣府令で定めるところにより連結してその計算書類その他の書類を作成するものとされる" en "is required to prepare consolidated financial statements and other documents as specified by Cabinet Office Ordinance"] «銀行法».«三条の二_主体の事実».«内閣府令で定めるところにより連結して計算書類を作成するものとされる»
+attribute [provision "3_2/1/2", term "その連結する会社その他の法人" en "company or other juridical person consolidated in its financial statements"] «銀行法».«三条の二_主体の事実».«計算書類その他の書類に連結する会社等の番号»
+attribute [provision "3_2/1/3", term "当該会社等と密接な関係を有する会社等として内閣府令で定める会社等" en "company, etc. specified by Cabinet Office Ordinance as closely related to the company, etc."] «銀行法».«三条の二_主体の事実».«密接な関係を有する会社等として内閣府令で定める会社等の番号»
+attribute [provision "3_2/1/4", term "貸借対照表上の資産の額" en "amount of assets on the balance sheet"] «銀行法».«三条の二_主体の事実».«会社等集団における貸借対照表上の資産の額»
+attribute [provision "3_2/1/6", term "当該議決権の保有者と政令で定める特別な関係を有する者" en "person having a special relationship specified by Cabinet Order with the holder of voting rights"] «銀行法».«三条の二_主体の事実».«政令で定める特別な関係を有する者の番号»
 
 /-- 第一項: 本条の判断に関係する主体と議決権の保有（第二条の `«関係者»`）及び各主体の本条に係る事実。 -/
 @[provision "3_2/1"]
@@ -136,9 +147,7 @@ instance (n : Nat) (b : «主体») : Decidable («三条の二_総株主の議�
 /-! ## 第一号 法人でない団体 -/
 
 /-- 第一項第一号: 法人でない団体であつて、法人に準ずるものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "3_2/1/1", term "法人に準ずるものとして内閣府令で定める法人でない団体"
-    en "association without legal personality specified by Cabinet Office Ordinance as equivalent to a juridical person"
-    status "delegated"]
+@[provision "3_2/1/1", term "法人に準ずるものとして内閣府令で定める法人でない団体" paraphrase "法人でない団体（法人に準ずるものとして内閣府令で定めるものに限る。）" en "association without legal personality specified by Cabinet Office Ordinance as equivalent to a juridical person" status "delegated"]
 def «法人に準ずるものとして内閣府令で定める法人でない団体» (W : «三条の二_関係者») (p : «主体») : Prop :=
   ¬ «民法».«法人» p.«人» ∧
   ∃ f ∈ «三条の二_事実» W p, f.«法人に準ずるものとして内閣府令で定める法人でない団体である» = true
@@ -495,8 +504,7 @@ instance (W : «三条の二_関係者») (p b : «主体») : Decidable («三�
 
 /-- 第一項第七号に定める数: 銀行に対する実質的な影響力を表すものとして内閣府令で定めるところにより
 計算される数（委任事項）。 -/
-@[provision "3_2/1/7", term "第七号の実質的な影響力を表すものとして内閣府令で定めるところにより計算される数"
-    en "number representing substantial influence under item 7" status "delegated"]
+@[provision "3_2/1/7", term "銀行に対する実質的な影響力を表すものとして内閣府令で定めるところにより計算される数" context "第七号" en "number calculated as specified by Cabinet Office Ordinance as representing substantial influence over the bank" status "delegated"]
 def «三条の二_第七号に定める数» (W : «三条の二_関係者») (p b : «主体») : Nat :=
   (((«三条の二_事実» W p).flatMap (fun f => f.«第一号から第六号までに準ずる者として計算される数»)).find?
     (fun e => e.«計算の対象となる銀行の番号» == b.«番号»)).elim 0
@@ -507,7 +515,7 @@ def «三条の二_第七号に定める数» (W : «三条の二_関係者») (
 /-- 第一項: 次の各号に掲げる者は、それぞれ当該各号に定める数の銀行の議決権の保有者とみなして、
 第七章の三第一節及び第二節、第八章並びに第九章の規定を適用する。p は銀行 b について第一項各号の
 いずれかに掲げる者である。 -/
-@[provision "3_2/1", term "議決権の保有者とみなされる者" en "person deemed a holder of voting rights"]
+@[provision "3_2/1", term "議決権の保有者とみなされる者" paraphrase "銀行の議決権の保有者とみなして" en "person deemed a holder of voting rights"]
 def «みなし保有者である» (W : «三条の二_関係者») (p b : «主体») : Prop :=
   «三条の二_第一号に掲げる者» W p b ∨ «三条の二_第二号に掲げる者» W p b ∨
   «三条の二_第三号に掲げる者» W p b ∨ «三条の二_第四号に掲げる者» W p b ∨

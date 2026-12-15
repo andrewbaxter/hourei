@@ -75,6 +75,15 @@ structure «第三十四条の二十七の延期の承認» where
   /-- 第二項: 承認により延期された縦覧の開始の期限（承認の内容）。 -/
   «第三十四条の二十七_承認により延期された縦覧の開始の期限» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_27/2", term "金融庁長官の指定する銀行持株会社である" paraphrase "金融庁長官の指定する銀行持株会社" en "is a bank holding company designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_金融庁長官の指定する銀行持株会社である»
+attribute [provision "34_27/2", term "主たる事務所の所在地が福岡財務支局の管轄区域内にある" paraphrase "当該所在地が福岡財務支局の管轄区域内にあつては" en "has its principal office within the jurisdiction of the Fukuoka Local Finance Branch Bureau"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_主たる事務所の所在地が福岡財務支局の管轄区域内にある»
+attribute [provision "34_27/3", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_承認申請書を提出した先»
+attribute [provision "34_27/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_承認申請書を提出した日»
+attribute [provision "34_27/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_承認申請書に理由書を添付した»
+attribute [provision "34_27/4", term "やむを得ない理由があるかどうかを審査した" paraphrase "やむを得ない理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for the postponement"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_延期についてやむを得ない理由があるかどうかを審査した»
+attribute [provision "34_27/2", term "承認をした者" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "person who granted the approval"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_延期を承認した者»
+attribute [provision "34_27/2", term "承認を受けた日" paraphrase "承認を受けて" en "date on which the approval was obtained"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_延期の承認を受けた日»
+attribute [provision "34_27/2", term "延期された縦覧の開始の期限" paraphrase "当該縦覧の開始を延期することができる" en "approved postponed deadline for starting public inspection"] «銀行法施行規則».«第三十四条の二十七の延期の承認».«第三十四条の二十七_承認により延期された縦覧の開始の期限»
 
 /-- 第一項〜第四項: 一の期（中間事業年度又は事業年度）に係る縦覧書類の縦覧に関する事実。 -/
 @[provision "34_27/1"]
@@ -86,6 +95,8 @@ structure «第三十四条の二十七_期ごとの縦覧» where
   /-- 第二項: 縦覧の開始の延期の承認を受けようとしたときの事実（受けようとしなければ none）。 -/
   «第三十四条の二十七_延期の承認» : Option «第三十四条の二十七の延期の承認»
   deriving Repr, DecidableEq
+attribute [provision "34_27/1", term "縦覧書類の縦覧を開始した日" paraphrase "以内）に開始し" en "date on which public inspection of the documents started"] «銀行法施行規則».«第三十四条の二十七_期ごとの縦覧».«第三十四条の二十七_縦覧を開始した日»
+attribute [provision "34_27/1", term "翌期の縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供し" en "has kept the documents available for public inspection until public inspection of the documents for the following period started"] «銀行法施行規則».«第三十四条の二十七_期ごとの縦覧».«第三十四条の二十七_翌期の縦覧書類の縦覧を開始するまでの間縦覧に供した»
 
 /-- 第三十四条の二十七: 一の事業年度について、銀行持株会社の縦覧書類の縦覧に関する事実。 -/
 @[provision "34_27/1"]
@@ -125,7 +136,7 @@ instance (x : «第三十四条の二十七の縦覧の事実») : Decidable («
 def «第三十四条の二十七_外国所在銀行持株会社である» (x : «第三十四条の二十七の縦覧の事実») : Prop :=
   «第三十四条の二十六_外国所在銀行持株会社である»
     ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条の関係者»
-    ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条_公告方法を定款で定める者»
+    ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«主体»
 
 instance (x : «第三十四条の二十七の縦覧の事実») :
     Decidable («第三十四条の二十七_外国所在銀行持株会社である» x) := by
@@ -147,7 +158,7 @@ instance (p : «第三十四条の二十七_期の別») (k : «第五十二条�
 /-- 第一項括弧書: 「縦覧書類」とは、法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面
 （法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。）をいう（当該期に
 係るもの。外国所在銀行持株会社にあつては前条第二項及び第三項に規定する書面であり、ここには当たらない。）。 -/
-@[provision "34_27/1", term "縦覧書類（銀行持株会社）" en "documents for public inspection (bank holding company)"]
+@[provision "34_27/1", term "縦覧書類" context "銀行持株会社" en "documents for public inspection (bank holding company)"]
 def «第三十四条の二十七_縦覧書類» (x : «第三十四条の二十七の縦覧の事実») (p : «第三十四条の二十七_期の別»)
     (k : «第五十二条の二十九_書類の別») : Prop :=
   ¬ «第三十四条の二十七_外国所在銀行持株会社である» x ∧ «第三十四条の二十七_当該期に係る書類» p k ∧
@@ -164,7 +175,7 @@ def «第三十四条の二十七_前条第二項の事実» (x : «第三十四
   { «第三十四条の二十六第二項_関係者» :=
       ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条の関係者»
     «第三十四条の二十六第二項_銀行持株会社» :=
-      ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条_公告方法を定款で定める者»
+      ((x.«第三十四条の二十七_法第五十二条の二十九の事実».«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«主体»
     «第三十四条の二十六第二項_営業所» := x.«第三十四条の二十七_外国所在銀行持株会社の子会社である銀行の営業所» }
 
 /-- 第一項: 期 p の縦覧書類（外国所在銀行持株会社にあつては前条第二項・第三項の書面）を公衆の縦覧に供している。
@@ -193,7 +204,7 @@ instance (x : «第三十四条の二十七の縦覧の事実») (p : «第三�
 /-! ## 第一項 期間 -/
 
 /-- 第一項: 縦覧の開始の期間（中間事業年度及び事業年度経過後四月以内。外国所在銀行持株会社にあつては六月以内）。 -/
-@[provision "34_27/1", term "中間事業年度及び事業年度経過後四月以内（銀行持株会社）"
+@[provision "34_27/1", term "中間事業年度及び事業年度経過後四月以内" context "銀行持株会社"
     en "within four months after the end of the interim business year and business year (bank holding company)"]
 def «第三十四条の二十七第一項_縦覧開始期間» (x : «第三十四条の二十七の縦覧の事実») : Period :=
   if «第三十四条の二十七_外国所在銀行持株会社である» x then .months 6 else .months 4
@@ -225,8 +236,7 @@ def «第三十四条の二十七第二項_承認をする者» (a : «第三十
   else .«財務局長»
 
 /-- 第二項: やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない（判断を要する。）。 -/
-@[provision "34_27/2", term "縦覧を開始できないやむを得ない理由（銀行持株会社）"
-    en "unavoidable reason for not starting public inspection (bank holding company)" status "open"]
+@[provision "34_27/2", term "やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない" en "is unable, for an unavoidable reason, to start public inspection of the documents within the period" status "open"]
 def «第三十四条の二十七第二項_やむを得ない理由» (a : «第三十四条の二十七の延期の承認») : Prop :=
   a.«第三十四条の二十七_やむを得ない理由により縦覧を開始できない» = true
 
@@ -236,7 +246,7 @@ instance (a : «第三十四条の二十七の延期の承認») : Decidable («
 /-- 第二項: 銀行持株会社は、やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない場合には、
 あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、当該縦覧の開始を延期することができる。延期が
 認められる。 -/
-@[provision "34_27/2", term "縦覧の開始の延期（銀行持株会社）"
+@[provision "34_27/2", term "縦覧の開始の延期" context "銀行持株会社"
     en "postponement of the start of public inspection (bank holding company)"]
 def «第三十四条の二十七第二項_延期が認められる» (x : «第三十四条の二十七の縦覧の事実»)
     (p : «第三十四条の二十七_期の別») : Prop :=
@@ -266,8 +276,7 @@ def «第三十四条の二十七_縦覧開始の期限» (x : «第三十四条
 
 /-- 第一項: 銀行持株会社は、縦覧書類の縦覧を、当該銀行持株会社の中間事業年度及び事業年度経過後四月以内（外国所在銀行
 持株会社にあつては、六月以内）に開始しなければならない（前項の延期が認められるときは、延期された期限まで）。 -/
-@[provision "34_27/1", term "縦覧書類の縦覧の開始（銀行持株会社）"
-    en "start of public inspection of documents (bank holding company)"]
+@[provision "34_27/1", term "縦覧書類の縦覧の開始" context "銀行持株会社" paraphrase "中間事業年度及び事業年度経過後四月以内" en "start of public inspection of documents"]
 def «第三十四条の二十七第一項_縦覧開始義務» (x : «第三十四条の二十七の縦覧の事実») (p : «第三十四条の二十七_期の別») :
     Option Deadline :=
   if «第三十四条の二十七の銀行持株会社» x then
@@ -290,8 +299,7 @@ instance (x : «第三十四条の二十七の縦覧の事実») (p : «第三�
 
 /-- 第一項: 銀行持株会社は、縦覧を開始したときは、当該中間事業年度及び事業年度の翌中間事業年度及び翌事業年度に係る
 それぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない（期限のない継続的な義務）。 -/
-@[provision "34_27/1", term "縦覧書類の縦覧の継続（銀行持株会社）"
-    en "continued public inspection of documents (bank holding company)"]
+@[provision "34_27/1", term "縦覧書類の縦覧の継続" context "銀行持株会社" paraphrase "公衆の縦覧に供しなければならない" en "continued public inspection of documents"]
 def «第三十四条の二十七第一項_縦覧継続義務» (x : «第三十四条の二十七の縦覧の事実») (p : «第三十四条の二十七_期の別») :
     Option Deadline :=
   if «第三十四条の二十七の銀行持株会社» x ∧
@@ -315,8 +323,7 @@ instance (x : «第三十四条の二十七の縦覧の事実») (p : «第三�
 
 /-- 第三項: 銀行持株会社は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して、金融庁長官等に
 提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。 -/
-@[provision "34_27/3", term "縦覧の開始の延期の承認申請書の提出（銀行持株会社）"
-    en "submission of the application for approval of postponement of public inspection (bank holding company)"]
+@[provision "34_27/3", term "縦覧の開始の延期の承認申請書の提出" context "銀行持株会社" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public inspection"]
 def «第三十四条の二十七第三項_承認申請書提出義務» (x : «第三十四条の二十七の縦覧の事実»)
     (p : «第三十四条の二十七_期の別») : Option Deadline :=
   if «第三十四条の二十七の銀行持株会社» x ∧
@@ -356,8 +363,7 @@ instance (x : «第三十四条の二十七の縦覧の事実») (p : «第三�
 
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が第一項の規定による
 縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_27/4", term "縦覧の開始の延期の承認の審査（銀行持株会社）"
-    en "examination of an application for approval of postponement of public inspection (bank holding company)"]
+@[provision "34_27/4", term "縦覧の開始の延期の承認の審査" context "銀行持株会社" paraphrase "縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査する" en "examination of an application for approval of postponement of public inspection"]
 def «第三十四条の二十七第四項_審査義務» (x : «第三十四条の二十七の縦覧の事実») (p : «第三十四条の二十七_期の別») :
     Option Deadline :=
   if «第三十四条の二十七第四項_承認の申請があつた» x p then some .continuing else none

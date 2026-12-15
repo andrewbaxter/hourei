@@ -34,6 +34,7 @@ structure «定款の事実» where
   第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨を定めているか。 -/
   «違反した社員に対し権利の停止若しくは制限を命じ又は除名する旨の定めがある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_23/1", term "違反した社員に対し権利の停止若しくは制限を命じ、又は除名する旨の定めがある" paraphrase "違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨を定め" en "contains a provision for suspending or restricting the rights of, or expelling, members who have committed violations"] «割賦販売法».«第三十五条の二十三».«定款の事実».«違反した社員に対し権利の停止若しくは制限を命じ又は除名する旨の定めがある»
 
 /-- 第一項: 認定割賦販売協会は、その定款において、この法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく
 処分又は第三十五条の十八第二項第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、

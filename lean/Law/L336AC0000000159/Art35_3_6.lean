@@ -39,6 +39,7 @@ structure «事実» where
   入力する）。 -/
   «前条第一項の調査に協力するよう努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めた" paraphrase "前条第一項の規定による調査に協力するよう努めなければならない" en "has endeavoured to cooperate with the investigation under paragraph 1 of the preceding Article"] «割賦販売法».«第三十五条の三の六».«事実».«前条第一項の調査に協力するよう努めた»
 
 /-- 前条第一項の規定による調査が行われるべき場合（同項の調査義務が生ずる。）。 -/
 @[provision "35_3_6/1"]
@@ -50,8 +51,7 @@ instance (x : «事実») : Decidable («前条第一項の規定による調査
 
 /-- 第一項: 個別信用購入あつせん関係販売業者は、前条第一項の規定による調査に協力するよう努めなければ
 ならない（努力義務。期限の定めはない）。 -/
-@[provision "35_3_6/1", term "個別信用購入あつせん関係販売業者の調査への協力"
-    en "cooperation of the related seller with the investigation"]
+@[provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めなければならない" context "個別信用購入あつせん関係販売業者" en "cooperation of the related seller with the investigation"]
 def «個別信用購入あつせん関係販売業者の義務» (x : «事実») : Option Deadline :=
   if «個別信用購入あつせん関係販売業者» x.«前条の事実».«受領契約».«受領契約».«販売等» ∧
       «前条第一項の規定による調査» x then
@@ -60,8 +60,7 @@ def «個別信用購入あつせん関係販売業者の義務» (x : «事実�
 
 /-- 第一項: 個別信用購入あつせん関係役務提供事業者は、前条第一項の規定による調査に協力するよう努め
 なければならない（努力義務。期限の定めはない）。 -/
-@[provision "35_3_6/1", term "個別信用購入あつせん関係役務提供事業者の調査への協力"
-    en "cooperation of the related service provider with the investigation"]
+@[provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めなければならない" context "個別信用購入あつせん関係役務提供事業者" en "cooperation of the related service provider with the investigation"]
 def «個別信用購入あつせん関係役務提供事業者の義務» (x : «事実») : Option Deadline :=
   if «個別信用購入あつせん関係役務提供事業者» x.«前条の事実».«受領契約».«受領契約».«販売等» ∧
       «前条第一項の規定による調査» x then

@@ -83,6 +83,13 @@ structure «第三十四条の六十三の六十三_延期の承認の事実» w
   /-- 第二項: 承認により延期された提出の期限（承認の内容）。 -/
   «第三十四条の六十三の六十三_承認により延期された提出の期限» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_63_63/3", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_承認申請書を提出した先»
+attribute [provision "34_63_63/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_承認申請書を提出した日»
+attribute [provision "34_63_63/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_承認申請書に理由書を添付した»
+attribute [provision "34_63_63/4", term "審査をした者" paraphrase "審査するものとする" en "person who conducted the examination"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_延期の理由を審査した者»
+attribute [provision "34_63_63/2", term "承認をした者" paraphrase "の承認を受けて" en "person who granted the approval"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_延期を承認した者»
+attribute [provision "34_63_63/2", term "承認を受けた日" paraphrase "の承認を受けて" en "date on which the approval was received"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_延期の承認を受けた日»
+attribute [provision "34_63_63/2", term "延期された提出の期限" paraphrase "その提出を延期することができる" en "postponed deadline for submission"] «銀行法施行規則».«第三十四条の六十三の六十三_延期の承認の事実».«第三十四条の六十三の六十三_承認により延期された提出の期限»
 
 /-- 第二項: 提出の延期の承認を受けようとするかの別。受けようとするときは、その事実を伴う。 -/
 @[provision "34_63_63/2"]
@@ -117,6 +124,14 @@ structure «第三十四条の六十三の六十三の報告書の事実» where
   /-- 第五項: これらに代わる書面として添付したものが、貸借対照表及び損益計算書に代わる書面であるか（判断を要する。）。 -/
   «第三十四条の六十三の六十三_添付したものがこれらに代わる書面である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_63/1", term "事業年度の末日" en "last day of the business year"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_事業年度の末日»
+attribute [provision "34_63_63/1", term "報告書の作成に用いた様式" paraphrase "別紙様式第十九号の三（外国電子決済等取扱業者にあつては、別紙様式第十九号の四）により作成し" en "form used to prepare the report"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_作成に用いた様式»
+attribute [provision "34_63_63/1", term "報告書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_報告書を提出した先»
+attribute [provision "34_63_63/2", term "主たる営業所の所在地を管轄する財務局" paraphrase "の所在地を管轄する財務局長" en "Local Finance Bureau having jurisdiction over the location of the principal business office"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_主たる営業所の所在地を管轄する財務局等»
+attribute [provision "34_63_63/2", term "令第十七条の四の二の規定により財務局長が当該報告書を受理する" paraphrase "令第十七条の四の二の規定により" en "is received by the Director-General of the Local Finance Bureau under Article 17-4-2 of the Order"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_報告書の受理が金融庁長官の指定するものである»
+attribute [provision "34_63_63/2", term "提出の延期の承認" paraphrase "その提出を延期することができる" en "approval of postponement of submission"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_延期の承認»
+attribute [provision "34_63_63/5", term "報告書に添付した書類" paraphrase "内閣府令で定める書類" en "documents attached to the report"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_添付した書類»
+attribute [provision "34_63_63/5", term "最終事業年度に係る" en "relates to the most recent business year"] «銀行法施行規則».«第三十四条の六十三の六十三の報告書の事実».«第三十四条の六十三の六十三_添付書類が最終事業年度に係る»
 
 /-! ## 第一項 -/
 
@@ -151,7 +166,7 @@ def «第三十四条の六十三の六十三_用いるべき様式» (x : «第
 
 /-- 第一項: 報告書は、別紙様式第十九号の三（外国電子決済等取扱業者にあつては、別紙様式第十九号の四）により作成する
 （様式の内容は本文データなし）。 -/
-@[provision "34_63_63/1", term "別紙様式第十九号の三（電子決済等取扱業に関する報告書）"
+@[provision "34_63_63/1", term "別紙様式第十九号の三" context "電子決済等取扱業に関する報告書"
     en "Appended Form No. 19-3 (report on electronic payment handling service)", defines «銀行法».«第五十二条の六十の十九第一項_内閣府令で定めるところにより作成»]
 def «第三十四条の六十三の六十三_様式により作成» (x : «第三十四条の六十三の六十三の報告書の事実») : Prop :=
   x.«第三十四条の六十三の六十三_作成に用いた様式» = «第三十四条の六十三の六十三_用いるべき様式» x
@@ -161,12 +176,12 @@ instance (x : «第三十四条の六十三の六十三の報告書の事実») 
   unfold «第三十四条の六十三の六十三_様式により作成»; infer_instance
 
 /-- 第一項: 事業年度経過後三月以内の「三月」。 -/
-@[provision "34_63_63/1", term "事業年度経過後三月以内（電子決済等取扱業に関する報告書）"
+@[provision "34_63_63/1", term "事業年度経過後三月以内" context "電子決済等取扱業に関する報告書"
     en "within three months after the end of the business year (report on electronic payment handling service)"]
 def «第三十四条の六十三の六十三第一項の提出期間» : Period := .months 3
 
 /-- 第一項括弧書: 外国電子決済等取扱業者にあつては、事業年度の末日から四月以内の「四月」。 -/
-@[provision "34_63_63/1", term "事業年度の末日から四月以内（外国電子決済等取扱業者の報告書）"
+@[provision "34_63_63/1", term "事業年度の末日から四月以内" context "外国電子決済等取扱業者の報告書"
     en "within four months from the last day of the business year (foreign provider's report)"]
 def «第三十四条の六十三の六十三第一項の外国電子決済等取扱業者の提出期間» : Period := .months 4
 
@@ -209,7 +224,7 @@ def «第三十四条の六十三の六十三第二項の承認をする者» (x
   else .«金融庁長官»
 
 /-- 第二項: やむを得ない理由により第一項に規定する期間内に報告書の提出をすることができない（判断を要する。）。 -/
-@[provision "34_63_63/2", term "やむを得ない理由（電子決済等取扱業に関する報告書の提出の延期）"
+@[provision "34_63_63/2", term "やむを得ない理由" context "電子決済等取扱業に関する報告書の提出の延期"
     en "unavoidable reason (postponement of the report on electronic payment handling service)" status "open"]
 def «第三十四条の六十三の六十三_提出できないやむを得ない理由» (a : «第三十四条の六十三の六十三_延期の承認の事実») :
     Prop :=
@@ -222,8 +237,7 @@ instance (a : «第三十四条の六十三の六十三_延期の承認の事実
 /-- 第二項: 電子決済等取扱業者は、やむを得ない理由により前項に規定する期間内に同項の報告書の提出をすることができ
 ない場合には、あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、その提出を延期することができる。
 延期が認められる。 -/
-@[provision "34_63_63/2", term "電子決済等取扱業に関する報告書の提出の延期"
-    en "postponement of submission of the report on electronic payment handling service"]
+@[provision "34_63_63/2", term "その提出を延期することができる" context "電子決済等取扱業に関する報告書" en "may postpone submission of the report"]
 def «第三十四条の六十三の六十三第二項の延期が認められる» (x : «第三十四条の六十三の六十三の報告書の事実») : Prop :=
   «電子決済等取扱業者»
     x.«第三十四条の六十三の六十三_法の報告書の事実».«第五十二条の六十の十九_報告書を作成する者の関係者»
@@ -256,8 +270,7 @@ def «第三十四条の六十三の六十三の提出の期限» (x : «第三�
 /-- 第一項: 法第五十二条の六十の十九第一項の報告書は、別紙様式第十九号の三（外国電子決済等取扱業者にあつては、別紙
 様式第十九号の四）により作成し、事業年度経過後三月以内（外国電子決済等取扱業者にあつては、事業年度の末日から四月
 以内）に金融庁長官等に提出しなければならない（第二項の延期が認められるときは延期された期限まで）。 -/
-@[provision "34_63_63/1", term "電子決済等取扱業に関する報告書の金融庁長官等への提出"
-    en "submission of the report on electronic payment handling service to the Commissioner, etc."]
+@[provision "34_63_63/1", term "報告書の提出" context "電子決済等取扱業" paraphrase "金融庁長官等に提出しなければならない" en "submission of the report on electronic payment handling service to the Commissioner, etc."]
 def «第三十四条の六十三の六十三第一項の提出義務» (x : «第三十四条の六十三の六十三の報告書の事実») : Option Deadline :=
   if «第三十四条の六十三の六十三_法第五十二条の六十の十九第一項の報告書を提出すべき» x then
     some (.between x.«第三十四条の六十三の六十三_事業年度の末日» («第三十四条の六十三の六十三の提出の期限» x))
@@ -295,8 +308,7 @@ instance (x : «第三十四条の六十三の六十三の報告書の事実») 
 
 /-- 第三項: 電子決済等取扱業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁
 長官等に提出しなければならない。承認を受けるべき第一項の期間の末日に先立つて（あらかじめ）提出する。 -/
-@[provision "34_63_63/3", term "電子決済等取扱業に関する報告書の提出の延期の承認申請書の提出"
-    en "filing of the application for approval of postponement of the report on electronic payment handling service"]
+@[provision "34_63_63/3", term "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "filing of the application for approval of postponement of the report on electronic payment handling service"]
 def «第三十四条の六十三の六十三第三項の承認申請書の提出義務» (x : «第三十四条の六十三の六十三の報告書の事実») :
     Option Deadline :=
   if «第三十四条の六十三の六十三第三項_承認を受けようとする» x then
@@ -350,8 +362,7 @@ instance (x : «第三十四条の六十三の六十三の報告書の事実») 
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした電子決済等取扱業者が第二項の
 規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする。期限の定め
 はない。 -/
-@[provision "34_63_63/4", term "電子決済等取扱業に関する報告書の提出の延期の承認の審査"
-    en "examination of an application for postponement of the report on electronic payment handling service"]
+@[provision "34_63_63/4", term "やむを得ないと認められる理由があるかどうかを審査する" context "電子決済等取扱業に関する報告書" en "examination of whether there is an unavoidable reason for the postponement"]
 def «第三十四条の六十三の六十三第四項の審査義務» (x : «第三十四条の六十三の六十三の報告書の事実») : Option Deadline :=
   if «第三十四条の六十三の六十三第四項_承認の申請があつた» x then some .continuing else none
 
@@ -379,9 +390,7 @@ instance (x : «第三十四条の六十三の六十三の報告書の事実») 
 /-! ## 第五項 添付書類 -/
 
 /-- 第五項: 貸借対照表及び損益計算書に代わる書面（判断を要する。）。 -/
-@[provision "34_63_63/5", term "貸借対照表及び損益計算書に代わる書面（電子決済等取扱業に関する報告書）"
-    en "documents in lieu of the balance sheet and profit and loss statement (report on electronic payment handling service)"
-    status "open"]
+@[provision "34_63_63/5", term "これらに代わる書面" context "第三十四条の六十三の六十三第五項" en "document in lieu of the balance sheet and profit and loss statement" status "open"]
 def «第三十四条の六十三の六十三_これらに代わる書面» (x : «第三十四条の六十三の六十三の報告書の事実») : Prop :=
   x.«第三十四条の六十三の六十三_添付したものがこれらに代わる書面である» = true
 
@@ -391,7 +400,7 @@ instance (x : «第三十四条の六十三の六十三の報告書の事実») 
 
 /-- 第五項: 法第五十二条の六十の十九第二項に規定する内閣府令で定める書類は、最終事業年度に係る貸借対照表及び損益
 計算書又はこれらに代わる書面とする。これを添付した。 -/
-@[provision "34_63_63/5", term "内閣府令で定める書類（電子決済等取扱業に関する報告書の添付書類）"
+@[provision "34_63_63/5", term "内閣府令で定める書類" context "電子決済等取扱業に関する報告書の添付書類"
     en "documents specified by Cabinet Office Order (attachments to the report on electronic payment handling service)", defines «銀行法».«第五十二条の六十の十九第二項_内閣府令で定める書類»]
 def «第三十四条の六十三の六十三第五項の書類を添付した» (x : «第三十四条の六十三の六十三の報告書の事実») : Prop :=
   x.«第三十四条の六十三の六十三_添付書類が最終事業年度に係る» = true ∧

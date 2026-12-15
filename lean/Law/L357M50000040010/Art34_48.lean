@@ -71,6 +71,11 @@ structure «第三十四条の四十八_顧客に関する情報» where
   /-- 第二項・第三項: 当該情報を兼業業務において取り扱うか。 -/
   «第三十四条の四十八_兼業業務において取り扱う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_48/1", term "情報の対象" paraphrase "顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する" en "subject matter of the information"] «銀行法施行規則».«第三十四条の四十八_顧客に関する情報».«第三十四条の四十八_情報の対象»
+attribute [provision "34_48/1", term "その役員又は使用人が職務上知り得た" en "was learned by its officers or employees in the course of their duties"] «銀行法施行規則».«第三十四条の四十八_顧客に関する情報».«第三十四条の四十八_役員又は使用人が職務上知り得た»
+attribute [provision "34_48/2", term "その兼業業務上知り得た" en "was learned in the course of the side business"] «銀行法施行規則».«第三十四条の四十八_顧客に関する情報».«第三十四条の四十八_兼業業務上知り得た»
+attribute [provision "34_48/1", term "銀行代理業において取り扱う" en "is handled in bank agency business"] «銀行法施行規則».«第三十四条の四十八_顧客に関する情報».«第三十四条の四十八_銀行代理業において取り扱う»
+attribute [provision "34_48/2", term "兼業業務において取り扱う" en "is handled in the side business"] «銀行法施行規則».«第三十四条の四十八_顧客に関する情報».«第三十四条の四十八_兼業業務において取り扱う»
 
 /-- 銀行代理業者とその取り扱う顧客に関する情報及び措置に関する事実。 -/
 @[provision "34_48/1"]
@@ -160,9 +165,7 @@ instance (x : «第三十四条の四十八の事実») : Decidable («第三十
 
 /-- 第一項: 非公開金融情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく兼業業務（保険募集及び
 保険媒介業務に係る業務を除く。）に利用されないことを確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置"
-    en "measures ensuring non-public financial information is not used in concurrent business without consent"
-    status "open"]
+@[provision "34_48/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public financial information is not used in the side business without the customer's consent" status "open"]
 def «第三十四条の四十八第一項の措置を講じている» (x : «第三十四条の四十八の事実») : Prop :=
   x.«非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている» = true
 
@@ -172,8 +175,7 @@ instance (x : «第三十四条の四十八の事実») : Decidable («第三十
 /-- 第一項: 銀行代理業者は、銀行代理業において取り扱う顧客に関する非公開金融情報が、事前に書面その他の適切な方法に
 より当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置を講じなければならない（期限の定めが
 ないので継続的な義務）。 -/
-@[provision "34_48/1", term "非公開金融情報の兼業業務への利用に係る措置義務"
-    en "duty on use of non-public financial information in concurrent business"]
+@[provision "34_48/1", term "非公開金融情報の兼業業務への利用に係る措置" paraphrase "当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public financial information in concurrent business"]
 def «第三十四条の四十八第一項の措置義務» (x : «第三十四条の四十八の事実») : Option Deadline :=
   if «第三十四条の四十八の銀行代理業者» x ∧ «第三十四条の四十八第一項の情報を取り扱う» x then
     some .continuing
@@ -212,9 +214,7 @@ instance (x : «第三十四条の四十八の事実») :
 
 /-- 第二項: 非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく銀行代理業及び銀行代理業に
 付随する業務に利用されないことを確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/2", term "非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置"
-    en "measures ensuring non-public information is not used in bank agency business without consent"
-    status "open"]
+@[provision "34_48/2", term "非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not used in bank agency business and incidental business without the customer's consent" status "open"]
 def «第三十四条の四十八第二項の措置を講じている» (x : «第三十四条の四十八の事実») : Prop :=
   x.«非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置を講じている» = true
 
@@ -224,8 +224,7 @@ instance (x : «第三十四条の四十八の事実») : Decidable («第三十
 /-- 第二項: 銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に書面その他の適切な方法により
 当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じなければ
 ならない（期限の定めがないので継続的な義務）。 -/
-@[provision "34_48/2", term "非公開情報の銀行代理業等への利用に係る措置義務"
-    en "duty on use of non-public information in bank agency business"]
+@[provision "34_48/2", term "非公開情報の銀行代理業等への利用に係る措置" paraphrase "当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public information in bank agency business"]
 def «第三十四条の四十八第二項の措置義務» (x : «第三十四条の四十八の事実») : Option Deadline :=
   if «第三十四条の四十八の銀行代理業者» x ∧ «第三十四条の四十八_兼業業務の非公開情報を取り扱う» x then
     some .continuing
@@ -252,9 +251,7 @@ instance (x : «第三十四条の四十八の事実») : Decidable («第三十
 
 /-- 第三項: 非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に提供されないことを
 確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/3", term "非公開情報が同意なく所属銀行に提供されないことを確保するための措置"
-    en "measures ensuring non-public information is not provided to the principal bank without consent"
-    status "open"]
+@[provision "34_48/3", term "非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not provided to the principal bank without the customer's consent" status "open"]
 def «第三十四条の四十八第三項の措置を講じている» (x : «第三十四条の四十八の事実») : Prop :=
   x.«非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている» = true
 
@@ -264,8 +261,7 @@ instance (x : «第三十四条の四十八の事実») : Decidable («第三十
 /-- 第三項: 銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に書面その他の適切な方法により
 当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じなければならない（期限の定めがない
 ので継続的な義務）。 -/
-@[provision "34_48/3", term "非公開情報の所属銀行への提供に係る措置義務"
-    en "duty on provision of non-public information to the principal bank"]
+@[provision "34_48/3", term "非公開情報の所属銀行への提供に係る措置" paraphrase "当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じなければならない" en "duty on provision of non-public information to the principal bank"]
 def «第三十四条の四十八第三項の措置義務» (x : «第三十四条の四十八の事実») : Option Deadline :=
   if «第三十四条の四十八の銀行代理業者» x ∧ «第三十四条の四十八_所属銀行がある» x ∧
       «第三十四条の四十八_兼業業務の非公開情報を取り扱う» x then

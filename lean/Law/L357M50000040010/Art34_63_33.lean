@@ -27,7 +27,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第三十四条の六十三の三十三 -/
 
 /-- 第一号: 準用金融商品取引法第三十四条の二第十一項の規定による承諾をする日（第四号及び第五号において「承諾日」という。）。 -/
-@[provision "34_63_33/1/1", term "承諾日（電子決済等取扱業者による復帰申出の承諾）" en "date of acceptance (electronic payment handling service provider)"]
+@[provision "34_63_33/1/1", term "承諾日" context "電子決済等取扱業者による復帰申出の承諾" en "date of acceptance (electronic payment handling service provider)"]
 def «第三十四条の六十三の三十三第一項第一号の事項» (s : «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第一号の事項» s
 
@@ -87,8 +87,7 @@ instance (s : «第三十四条の二の九の二_復帰申出者が同意を行
 /-- 第一項: 準用金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項は、次に掲げる事項（第一号〜
 第五号）とする。書面にその全部の記載がある。 -/
 @[provision "34_63_33/1",
-  term "復帰申出者が同意を行う書面の記載事項（電子決済等取扱業者）"
-    en "matters to be stated in the document for consent of a person requesting to revert (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»]
+  term "内閣府令で定める事項" context "第三十四条の六十三の三十三" en "matters to be stated in the document for consent of a person requesting to revert (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»]
 def «第三十四条の六十三の三十三_内閣府令で定める事項を記載している» (s : «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の六十三の三十三第一項第一号の事項» s ∧ «第三十四条の六十三の三十三第一項第二号の事項» s ∧
   «第三十四条の六十三の三十三第一項第三号の事項» s ∧ «第三十四条の六十三の三十三第一項第四号の事項» s ∧

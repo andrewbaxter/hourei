@@ -46,10 +46,11 @@ structure «第三十八条の四_提出者の事実» where
   /-- その者が個人である場合に限つて問う事実（外国に住所を有するか）。 -/
   «第三十八条の四_個人である提出者の事実» : «個人である申請者の事実»
   deriving Repr, DecidableEq
+attribute [provision "38_4/1", term "電子決済等代行業を営もうとする" en "intends to conduct electronic payment intermediary business"] «銀行法施行規則».«第三十八条の四_提出者の事実».«第三十八条の四_電子決済等代行業を営もうとする»
 
 /-- 第一項括弧書: 電子決済等代行業を営む外国法人又は外国に住所を有する個人（電子決済等代行業を営もうとする
 外国法人又は外国に住所を有する個人を含む。以下この条において同じ。）。 -/
-@[provision "38_4/1", term "電子決済等代行業を営む外国法人又は外国に住所を有する個人（第三十八条の四）"
+@[provision "38_4/1", term "電子決済等代行業を営む外国法人又は外国に住所を有する個人" context "第三十八条の四"
     en "foreign corporation or individual domiciled abroad conducting electronic payment intermediary services (Article 38-4)"]
 def «第三十八条の四_電子決済等代行業を営む外国法人等» (x : «第三十八条の四_提出者の事実») : Prop :=
   («電子決済等代行業» x.«第三十八条の四_提出者の営業».«営む行為» ∨
@@ -84,6 +85,8 @@ structure «第三十八条の四第一項_提出書類の事実» where
   /-- 特別の事情により日本語をもつて記載することができないものであるか（判断を要する。）。 -/
   «第三十八条の四第一項_特別の事情により日本語で記載できない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_4/1", term "提出の根拠となる規定" paraphrase "法（第七章の六及び第五十三条第六項に限る。）又はこの府令の規定" en "provision under which the document is submitted"] «銀行法施行規則».«第三十八条の四第一項_提出書類の事実».«第三十八条の四第一項_提出の根拠»
+attribute [provision "38_4/1", term "書類の提出先" paraphrase "金融庁長官等に提出する書類" en "authority to which the document is submitted"] «銀行法施行規則».«第三十八条の四第一項_提出書類の事実».«第三十八条の四第一項_書類の提出先»
 
 /-- 第一項: 法（第七章の六及び第五十三条第六項に限る。）又はこの府令の規定により（電子決済等代行業を営む
 外国法人又は外国に住所を有する個人その他の者が）金融庁長官等に提出する書類である。 -/
@@ -109,7 +112,7 @@ instance (d : «第三十八条の四第一項_提出書類の事実») : Decida
 /-- 第一項: 法（第七章の六及び第五十三条第六項に限る。）又はこの府令の規定により電子決済等代行業を営む外国法人
 又は外国に住所を有する個人その他の者が金融庁長官等に提出する書類で、特別の事情により日本語をもつて記載する
 ことができないものがあるときは、英語で記載することができる。 -/
-@[provision "38_4/1", term "英語による記載" en "statement in English"]
+@[provision "38_4/1", term "英語で記載することができる" en "may be prepared in English"]
 def «第三十八条の四第一項_英語で記載することができる» (d : «第三十八条の四第一項_提出書類の事実») : Prop :=
   «第三十八条の四第一項_対象となる書類» d ∧ «第三十八条の四第一項_特別の事情» d
 
@@ -148,11 +151,15 @@ structure «第三十八条の四_添付書類の事実» where
   /-- 本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができないか（判断を要する。）。 -/
   «第三十八条の四_正当な事由により添付書類等を提出できない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_4/2", term "書類の別" paraphrase "法第五十二条の六十一の三第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面" en "kind of document"] «銀行法施行規則».«第三十八条の四_添付書類の事実».«第三十八条の四_書類の別»
+attribute [provision "38_4/2", term "書面の提出先" paraphrase "申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面" en "authority to which the document is to be submitted"] «銀行法施行規則».«第三十八条の四_添付書類の事実».«第三十八条の四_書面の提出先»
+attribute [provision "38_4/2", term "添付書類を金融庁長官等に提出した" paraphrase "申請書若しくは届出書に添付して金融庁長官等に提出する" en "has been submitted to the Commissioner of the Financial Services Agency etc."] «銀行法施行規則».«第三十八条の四_添付書類の事実».«第三十八条の四_添付書類を提出した»
+attribute [provision "38_4/2", term "添付書類に代えて提出したものがある" paraphrase "当該添付書類に代えてこれに準ずるもの" en "has something submitted in place of it"] «銀行法施行規則».«第三十八条の四_添付書類の事実».«第三十八条の四_添付書類に代えて提出したものがある»
 
 /-- 第二項: 「添付書類」とは、法第五十二条の六十一の三第二項に規定する書類又はこの府令の規定により申請書
 若しくは届出書に添付して金融庁長官等に提出することとされる書面をいう（同項の書類は、同項の添付義務が生じる
 登録申請に添付するものとする。）。 -/
-@[provision "38_4/2", term "添付書類（第三十八条の四）" en "attached documents (Article 38-4)"]
+@[provision "38_4/2", term "添付書類" context "第三十八条の四" en "attached documents (Article 38-4)"]
 def «第三十八条の四第二項_添付書類» (a : «第三十八条の四_添付書類の事実») : Prop :=
   (a.«第三十八条の四_書類の別» = .«法第五十二条の六十一の三第二項に規定する書類» ∧
     («第五十二条の六十一の三第二項_添付義務» a.«第三十八条の四_書類を添付する登録申請»).isSome) ∨
@@ -163,7 +170,7 @@ instance (a : «第三十八条の四_添付書類の事実») : Decidable («�
   unfold «第三十八条の四第二項_添付書類»; infer_instance
 
 /-- 第二項: 当該添付書類に代えて提出したものが、これに準ずるものである。 -/
-@[provision "38_4/2", term "添付書類に準ずるもの" en "equivalent of an attached document" status "open"]
+@[provision "38_4/2", term "これに準ずるもの" en "equivalent of an attached document" status "open"]
 def «第三十八条の四第二項_これに準ずるもの» (a : «第三十八条の四_添付書類の事実») : Prop :=
   a.«第三十八条の四_代えて提出したものが添付書類に準ずる» = true
 
@@ -172,8 +179,7 @@ instance (a : «第三十八条の四_添付書類の事実») : Decidable («�
 
 /-- 第二項: 電子決済等代行業を営む外国法人又は外国に住所を有する個人は、添付書類については、当該添付書類に
 代えてこれに準ずるものを金融庁長官等に提出することができる。 -/
-@[provision "38_4/2", term "添付書類に代えて準ずるものを提出すること"
-    en "submission of an equivalent in place of an attached document"]
+@[provision "38_4/2", term "当該添付書類に代えてこれに準ずるものを金融庁長官等に提出することができる" en "may submit an equivalent in place of an attached document"]
 def «第三十八条の四第二項_準ずるものを提出することができる»
     (x : «第三十八条の四_提出者の事実») (a : «第三十八条の四_添付書類の事実») : Prop :=
   «第三十八条の四_電子決済等代行業を営む外国法人等» x ∧ «第三十八条の四第二項_添付書類» a
@@ -197,8 +203,7 @@ instance (a : «第三十八条の四_添付書類の事実») : Decidable («�
 /-- 第三項: 電子決済等代行業を営む外国法人又は外国に住所を有する個人がその本国の法令又は慣行その他の正当な
 事由により添付書類等のいずれをも金融庁長官等に提出することができない場合には、当該添付書類等は、金融庁長官等
 に提出することを要しない。 -/
-@[provision "38_4/3", term "添付書類等の提出を要しない場合"
-    en "case where attached documents etc. need not be submitted"]
+@[provision "38_4/3", term "提出することを要しない" en "attached documents etc. need not be submitted"]
 def «第三十八条の四第三項_提出を要しない»
     (x : «第三十八条の四_提出者の事実») (a : «第三十八条の四_添付書類の事実») : Prop :=
   «第三十八条の四_電子決済等代行業を営む外国法人等» x ∧ «第三十八条の四第二項_添付書類» a ∧

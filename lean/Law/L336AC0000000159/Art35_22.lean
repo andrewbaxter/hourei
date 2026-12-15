@@ -64,6 +64,10 @@ structure «役職員と秘密の事実» where
   /-- 第二項: その秘密の利用。 -/
   «利用» : «秘密の利用»
   deriving Repr, DecidableEq
+attribute [provision "35_22/1", term "協会との関係" paraphrase "認定割賦販売協会の役員若しくは職員又はこれらの職にあつた者" en "relationship with the association"] «割賦販売法».«第三十五条の二十二».«役職員と秘密の事実».«協会との関係»
+attribute [provision "35_22/1", term "秘密を漏らした" paraphrase "その職務に関して知り得た秘密を漏らし" en "has divulged the secret"] «割賦販売法».«第三十五条の二十二».«役職員と秘密の事実».«漏らした»
+attribute [provision "35_22/1", term "秘密を盗用した" paraphrase "又は盗用してはならない" en "has misappropriated the secret"] «割賦販売法».«第三十五条の二十二».«役職員と秘密の事実».«盗用した»
+attribute [provision "35_22/2", term "秘密の利用" paraphrase "認定業務の用に供する目的以外に利用" en "use of the secret"] «割賦販売法».«第三十五条の二十二».«役職員と秘密の事実».«利用»
 
 /-! ## 役員若しくは職員又はこれらの職にあつた者 -/
 
@@ -77,7 +81,7 @@ instance (x : «役職員と秘密の事実») :
   unfold «認定割賦販売協会の役員若しくは職員又はこれらの職にあつた者»; infer_instance
 
 /-- 第一項・第二項: その職務に関して知り得た秘密。 -/
-@[provision "35_22/1", term "職務に関して知り得た秘密（認定割賦販売協会の役職員）"
+@[provision "35_22/1", term "職務に関して知り得た秘密" context "認定割賦販売協会の役職員"
     en "secret learned in the course of duties" status "open"]
 def «職務に関して知り得た秘密» (x : «役職員と秘密の事実») : Prop :=
   x.«職務に関して知り得た秘密である» = true

@@ -130,13 +130,15 @@ inductive «第十七条の四_対象となる者» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 一の従たる営業所等（銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設）。 -/
-@[provision "17_4/2", term "従たる営業所等（銀行代理業者）" en "secondary business offices, etc. (bank agents)"]
+@[provision "17_4/2", term "従たる営業所等" context "銀行代理業者" en "secondary business offices, etc. (bank agents)"]
 structure «第十七条の四_従たる営業所等» where
   /-- 従たる営業所等を互いに区別する番号。 -/
   «第十七条の四_従たる営業所等の番号» : Nat
   /-- 従たる営業所等の所在地を管轄する財務局等。 -/
   «第十七条の四_従たる営業所等の所在地を管轄する財務局等» : «第十七条の二_財務局等»
   deriving Repr, DecidableEq
+attribute [provision "17_4/2", term "従たる営業所等の番号" paraphrase "従たる営業所等" en "number of the secondary business office, etc."] «銀行法施行令».«第十七条の四_従たる営業所等».«第十七条の四_従たる営業所等の番号»
+attribute [provision "17_4/2", term "従たる営業所等の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the secondary business office, etc."] «銀行法施行令».«第十七条の四_従たる営業所等».«第十七条の四_従たる営業所等の所在地を管轄する財務局等»
 
 /-- 長官権限の行使の相手方。 -/
 @[provision "17_4/2"]
@@ -173,6 +175,11 @@ structure «第十七条の四の長官権限の行使» where
   /-- 第三項: 前項の規定により従たる営業所等に対して先に行つた検査等。 -/
   «第十七条の四_前項の規定により先に行つた検査等» : List «第十七条の四_先に行つた検査等»
   deriving Repr, DecidableEq
+attribute [provision "17_4/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の四の長官権限の行使».«第十七条の四_行使する長官権限»
+attribute [provision "17_4/1", term "権限の対象となる者" paraphrase "銀行代理業者" en "person subject to the authority"] «銀行法施行令».«第十七条の四の長官権限の行使».«第十七条の四_対象となる者»
+attribute [provision "17_4/1", term "主たる営業所等の所在地を管轄する財務局長" paraphrase "所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the principal business office, etc."] «銀行法施行令».«第十七条の四の長官権限の行使».«第十七条の四_主たる営業所等の所在地を管轄する財務局等»
+attribute [provision "17_4/3", term "権限の相手方" paraphrase "当該主たる営業所等又は当該従たる営業所等以外の従たる営業所等" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の四の長官権限の行使».«第十七条の四_権限の相手方»
+attribute [provision "17_4/4", term "金融庁長官の指定する" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の四の長官権限の行使».«第十七条の四_金融庁長官の指定するものである»
 
 /-! ## 第一項各号 -/
 
@@ -292,7 +299,7 @@ instance (k : «第十七条の四_長官権限») : Decidable («第十七条�
 
 /-- 第一項括弧書: 銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。
 以下この条において同じ。）である。 -/
-@[provision "17_4/1", term "銀行代理業者（みなされた銀行等を含む。）"
+@[provision "17_4/1", term "銀行代理業者" context "みなされた銀行等を含む。"
     en "bank agent (including banks etc. deemed to be bank agents)"]
 def «第十七条の四_銀行代理業者» (p : «第十七条の四_対象となる者») : Prop :=
   match p with
@@ -325,8 +332,7 @@ instance (x : «第十七条の四の長官権限の行使») : Decidable («第
 
 /-- 第一項本文: 申請者又は銀行代理業者に係る長官権限のうち第一項各号に掲げるもの（第四項の指定するものを除く。）は、
 主たる営業所等の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
-@[provision "17_4/1", term "銀行代理業者に関する長官権限の財務局長等への委任"
-    en "delegation of Commissioner's authority over bank agents to bureau chiefs", defines part «銀行法».«政令による再委任»]
+@[provision "17_4/1", term "銀行代理業者に関する長官権限の財務局長等への委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する" en "delegation of Commissioner's authority over bank agents to bureau chiefs", defines part «銀行法».«政令による再委任»]
 def «第十七条の四第一項_財務局長等に委任される» (x : «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の四_申請者又は銀行代理業者» x.«第十七条の四_対象となる者» ∧
   «第十七条の四第一項各号に掲げる長官権限» x.«第十七条の四_行使する長官権限» ∧
@@ -389,7 +395,7 @@ instance (x : «第十七条の四の長官権限の行使») (a : «第十七�
 
 /-- 第三項: 検査等を行つた財務局長又は福岡財務支局長が、当該銀行代理業者の主たる営業所等又は当該従たる営業所等
 以外の従たる営業所等に対して検査等の必要を認めた（判断）。 -/
-@[provision "17_4/3", term "検査等の必要を認めたとき（銀行代理業者）"
+@[provision "17_4/3", term "検査等の必要を認めたとき" context "銀行代理業者"
     en "when deemed necessary to conduct inspections, etc. (bank agents)" status "open"]
 def «第十七条の四第三項_検査等の必要を認めた» (e : «第十七条の四_先に行つた検査等») : Prop :=
   e.«第十七条の四_主たる営業所等又は他の従たる営業所等に対して検査等の必要を認めた» = true
@@ -448,7 +454,7 @@ instance (x : «第十七条の四の長官権限の行使») (a : «第十七�
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更
 したときも、同様とする（第十七条の二第五項と同じ。期限の定めはない。）。 -/
-@[provision "17_4/5", term "指定の告示（銀行代理業者）" en "public notice of designation (bank agents)"]
+@[provision "17_4/5", term "指定の告示" context "銀行代理業者" paraphrase "その旨を告示する" en "public notice of designation"]
 def «第十七条の四第五項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   «第十七条の二第五項_告示義務» y
 

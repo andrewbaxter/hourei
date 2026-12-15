@@ -59,6 +59,12 @@ structure «第十三条の七_定めた規則» where
   応じたものであるか（判断を含む。）。 -/
   «第十三条の七_業務の内容及び方法に応じた健全かつ適切な業務の運営を確保するための措置に関する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_7/1", term "社内規則等の別" paraphrase "社内規則その他これに準ずるもの" en "whether it is internal rules or an equivalent"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_定めた規則の別»
+attribute [provision "13_7/1", term "重要な事項の顧客に対する説明に関するものである" paraphrase "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明" en "concerns explaining important matters to customers in light of their knowledge, experience, financial situation and purpose of the transaction"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_顧客の知識等を踏まえた重要な事項の説明に関する»
+attribute [provision "13_7/1", term "商品又は取引の内容及びリスクの説明に関するものである" paraphrase "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "concerns explaining the content and risks of products or transactions by delivering documents or other appropriate means"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_商品又は取引の内容及びリスクの説明に関する»
+attribute [provision "13_7/1", term "法第十二条の三第一項に定める措置の内容の説明に関するものである" paraphrase "法第十二条の三第一項に定める措置の内容の説明" en "concerns explaining the measures the bank takes under Article 12-3(1) of the Act"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_法第十二条の三第一項に定める措置の内容の説明に関する»
+attribute [provision "13_7/1", term "犯罪を防止するための措置に関するものである" paraphrase "犯罪を防止するための措置" en "concerns measures to prevent crime"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_犯罪を防止するための措置に関する»
+attribute [provision "13_7/1", term "健全かつ適切な業務の運営を確保するための措置に関するものである" paraphrase "健全かつ適切な業務の運営を確保するための措置" en "concerns other measures to ensure sound and appropriate business operations suited to the nature and methods of the bank's business"] «銀行法施行規則».«第十三条の七_定めた規則».«第十三条の七_業務の内容及び方法に応じた健全かつ適切な業務の運営を確保するための措置に関する»
 
 /-- 第十三条の七の判断に必要な、一の銀行の社内規則等と体制に関する事実。 -/
 @[provision "13_7/1"]
@@ -123,8 +129,7 @@ instance (x : «第十三条の七の事実») : Decidable («第十三条の七
 商品又は取引の内容及びリスク並びに当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止する
 ための措置を含む。）に関する社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営
 されるための十分な体制を整備しなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "13_7/1", term "社内規則等の制定及び体制の整備"
-    en "establishment of internal rules and framework", defines part «銀行法».«第十二条の二第二項の重要な事項の顧客への説明», part «銀行法».«第十二条の二第二項のその他の健全かつ適切な運営の確保»]
+@[provision "13_7/1", term "社内規則等を定めるとともに、十分な体制を整備しなければならない" paraphrase "十分な体制を整備しなければならない" en "duty to establish internal rules and an adequate framework", defines part «銀行法».«第十二条の二第二項の重要な事項の顧客への説明», part «銀行法».«第十二条の二第二項のその他の健全かつ適切な運営の確保»]
 def «第十三条の七第一項の義務» (x : «第十三条の七の事実») : Option Deadline :=
   if «銀行» x.«第十三条の七_業務を営む者» then some .continuing else none
 

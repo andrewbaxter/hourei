@@ -147,6 +147,11 @@ structure «第十三条の六の四_講じている措置» where
   /-- 第二号ト: 払出しの上限額の設定及び当該上限額を超えることを防止するための措置を講じているか。 -/
   «第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_4/1/1/1", term "金融庁長官が別に定める者に委託するための措置を講じている" paraphrase "に委託するための措置" en "has taken measures to entrust the affairs to a person specified by the Commissioner"] «銀行法施行規則».«第十三条の六の四_講じている措置».«第十三条の六の四第一項第一号イ_委託するための措置を講じている»
+attribute [provision "13_6_4/1/2/4", term "役割の分担の明確化を図るための措置を講じている" paraphrase "それぞれの役割の分担の明確化を図るための措置" en "has taken measures to clarify the respective roles of the bank and the outsourcee"] «銀行法施行規則».«第十三条の六の四_講じている措置».«第十三条の六の四第一項第二号ニ_役割の分担の明確化を図るための措置を講じている»
+attribute [provision "13_6_4/1/2/5", term "事務の正確性を確保するための措置を講じている" paraphrase "事務の正確性を確保するための措置" en "has taken measures to ensure the accuracy of the withdrawal affairs"] «銀行法施行規則».«第十三条の六の四_講じている措置».«第十三条の六の四第一項第二号ホ_事務の正確性を確保するための措置を講じている»
+attribute [provision "13_6_4/1/2/6", term "損失の分担の明確化を図るための措置を講じている" paraphrase "当該損失の分担の明確化を図るための措置" en "has taken measures to clarify how losses from unauthorized operation are shared among the bank, the outsourcee and customers"] «銀行法施行規則».«第十三条の六の四_講じている措置».«第十三条の六の四第一項第二号ヘ_損失の分担の明確化を図るための措置を講じている»
+attribute [provision "13_6_4/1/2/7", term "払出しの上限額の設定及び当該上限額を超えることを防止するための措置を講じている" paraphrase "払出しの上限額の設定及び当該上限額を超えることを防止するための措置" en "has set a withdrawal limit and taken measures to prevent it from being exceeded"] «銀行法施行規則».«第十三条の六の四_講じている措置».«第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている»
 
 /-- 第一項: 銀行が預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する一の委託。 -/
 @[provision "13_6_4/1"]
@@ -168,6 +173,10 @@ structure «第十三条の六の四_事務の委託» where
   /-- 講じている措置。 -/
   «第十三条の六の四_措置» : «第十三条の六の四_講じている措置»
   deriving Repr, DecidableEq
+attribute [provision "13_6_4/1", term "銀行代理業に係る業務として委託する" en "entrusts the affairs to a bank agent as bank agency business"] «銀行法施行規則».«第十三条の六の四_事務の委託».«第十三条の六の四_銀行代理業に係る業務として委託する»
+attribute [provision "13_6_4/1", term "事務に係る業務" paraphrase "預金又は資金の貸付けの業務" en "business to which the affairs pertain"] «銀行法施行規則».«第十三条の六の四_事務の委託».«第十三条の六の四_事務に係る業務»
+attribute [provision "13_6_4/1", term "受入れ又は払出しの別" paraphrase "金銭の受入れ又は払出し" en "whether the affairs concern receipt or payment of money"] «銀行法施行規則».«第十三条の六の四_事務の委託».«第十三条の六の四_受入れ又は払出しの別»
+attribute [provision "13_6_4/1/1", term "事務を行う方法" paraphrase "現金自動支払機又は現金自動預入払出兼用機を用いて" en "method of performing the affairs"] «銀行法施行規則».«第十三条の六の四_事務の委託».«第十三条の六の四_事務を行う方法»
 
 /-! ## 柱書 -/
 
@@ -222,8 +231,7 @@ instance (x : «第十三条の六の四_事務の委託») : Decidable («第�
 
 /-- 第一号イ: 現金自動支払機又は現金自動預入払出兼用機の管理業務に経験を有するものとして金融庁長官が別に定める者
 （金融庁長官の定めに委ねられる。）。 -/
-@[provision "13_6_4/1/1/1", term "現金自動支払機等の管理業務に経験を有するものとして金融庁長官が別に定める者"
-    en "person specified by the Commissioner as experienced in managing ATMs" status "delegated"]
+@[provision "13_6_4/1/1/1", term "管理業務に経験を有するものとして金融庁長官が別に定める者" en "person specified by the Commissioner as experienced in managing ATMs" status "delegated"]
 def «第十三条の六の四第一項第一号イ_金融庁長官が別に定める者» (r : «第十三条の六の四_受託者の事実») : Prop :=
   r.«第十三条の六の四_管理業務に経験を有するものとして金融庁長官が別に定める者に該当する» = true
 
@@ -267,8 +275,7 @@ instance (x : «第十三条の六の四_事務の委託») : Decidable («第�
   unfold «第十三条の六の四第一項第一号イの措置»; infer_instance
 
 /-- 第一号ロ: 顧客に関する情報が漏えいしないための的確な措置（「的確な」は判断を要する。）。 -/
-@[provision "13_6_4/1/1/2", term "現金自動支払機等受払事務の委託における情報漏えい防止の的確な措置"
-    en "proper measures against leakage of customer information (ATM services)" status "open"]
+@[provision "13_6_4/1/1/2", term "顧客に関する情報が漏えいしないための的確な措置" context "現金自動支払機等受払事務" en "proper measures against leakage of customer information (ATM services)" status "open"]
 def «第十三条の六の四第一項第一号ロの措置» (m : «第十三条の六の四_講じている措置») : Prop :=
   m.«第十三条の六の四第一項第一号ロ_情報が漏えいしないための的確な措置を講じている» = true
 
@@ -277,8 +284,7 @@ instance (m : «第十三条の六の四_講じている措置») : Decidable (�
 
 /-- 第一号ハ: 顧客が当該銀行と当該現金自動支払機等受払事務の委託を受けた者その他の者を誤認することを防止するための
 適切な措置（「適切な」は判断を要する。）。 -/
-@[provision "13_6_4/1/1/3", term "現金自動支払機等受払事務の委託における誤認防止の適切な措置"
-    en "appropriate measures against customer confusion (ATM services)" status "open"]
+@[provision "13_6_4/1/1/3", term "誤認することを防止するための適切な措置" context "現金自動支払機等受払事務" en "appropriate measures against customer confusion (ATM services)" status "open"]
 def «第十三条の六の四第一項第一号ハの措置» (m : «第十三条の六の四_講じている措置») : Prop :=
   m.«第十三条の六の四第一項第一号ハ_誤認を防止するための適切な措置を講じている» = true
 
@@ -353,8 +359,7 @@ def «第十三条の六の四第一項第二号_受託者» (x : «第十三条
 
 /-- 第二号イ: 払出しに関する事務に支障を及ぼすことがないよう的確、公正かつ効率的に遂行することができる能力を有する者に
 当該事務を委託するための措置（能力の有無は判断を要する。）。 -/
-@[provision "13_6_4/1/2/1", term "払出しに関する事務を的確、公正かつ効率的に遂行することができる能力を有する者への委託"
-    en "outsourcing to a person capable of performing withdrawal services properly" status "open"]
+@[provision "13_6_4/1/2/1", term "的確、公正かつ効率的に遂行することができる能力を有する者に当該事務を委託するための措置" en "outsourcing to a person capable of performing withdrawal services properly" status "open"]
 def «第十三条の六の四第一項第二号イの措置» (m : «第十三条の六の四_講じている措置») : Prop :=
   m.«第十三条の六の四第一項第二号イ_能力を有する者に委託するための措置を講じている» = true
 
@@ -362,8 +367,7 @@ instance (m : «第十三条の六の四_講じている措置») : Decidable (�
   unfold «第十三条の六の四第一項第二号イの措置»; infer_instance
 
 /-- 第二号ロ: 顧客に関する情報が漏えいしないための的確な措置（「的確な」は判断を要する。）。 -/
-@[provision "13_6_4/1/2/2", term "払出し事務の委託における情報漏えい防止の的確な措置"
-    en "proper measures against leakage of customer information (withdrawal services)" status "open"]
+@[provision "13_6_4/1/2/2", term "顧客に関する情報が漏えいしないための的確な措置" context "金銭の払出し" en "proper measures against leakage of customer information (withdrawal services)" status "open"]
 def «第十三条の六の四第一項第二号ロの措置» (m : «第十三条の六の四_講じている措置») : Prop :=
   m.«第十三条の六の四第一項第二号ロ_情報が漏えいしないための的確な措置を講じている» = true
 
@@ -371,8 +375,7 @@ instance (m : «第十三条の六の四_講じている措置») : Decidable (�
   unfold «第十三条の六の四第一項第二号ロの措置»; infer_instance
 
 /-- 第二号ハ: 顧客が当該銀行と受託者その他の者を誤認することを防止するための適切な措置（「適切な」は判断を要する。）。 -/
-@[provision "13_6_4/1/2/3", term "払出し事務の委託における誤認防止の適切な措置"
-    en "appropriate measures against customer confusion (withdrawal services)" status "open"]
+@[provision "13_6_4/1/2/3", term "誤認することを防止するための適切な措置" context "金銭の払出し" en "appropriate measures against customer confusion (withdrawal services)" status "open"]
 def «第十三条の六の四第一項第二号ハの措置» (m : «第十三条の六の四_講じている措置») : Prop :=
   m.«第十三条の六の四第一項第二号ハ_誤認を防止するための適切な措置を講じている» = true
 
@@ -442,8 +445,7 @@ instance (x : «第十三条の六の四_事務の委託») : Decidable («第�
 /-- 第一項: 銀行は、預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合（銀行
 代理業者に銀行代理業に係る業務として委託する場合を除く。）には、次の各号のいずれかの措置を講じなければならない（期限の
 定めのない継続的な義務）。 -/
-@[provision "13_6_4/1", term "預金の受払事務の委託に係る措置"
-    en "measures for outsourcing deposit receipt and payment services"]
+@[provision "13_6_4/1", term "次の各号のいずれかの措置を講じなければならない" en "measures for outsourcing deposit receipt and payment services"]
 def «第十三条の六の四第一項の措置義務» (x : «第十三条の六の四_事務の委託») : Option Deadline :=
   if «銀行» x.«第十三条の六の四_委託する者» ∧ «第十三条の六の四_受払事務を第三者に委託する場合» x then
     some .continuing

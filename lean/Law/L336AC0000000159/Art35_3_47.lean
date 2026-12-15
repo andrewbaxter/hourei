@@ -61,6 +61,7 @@ structure «提供の依頼» where
   /-- 依頼に応じた情報の提供（提供した日、提供した情報）。 -/
   «提供» : «情報の提供» «契約に係る信用情報»
   deriving Repr, DecidableEq
+attribute [provision "35_3_47/1", term "依頼を受けた日" paraphrase "基礎特定信用情報の提供の依頼を受けたとき" en "date the request was received"] «割賦販売法».«第三十五条の三の四十七».«提供の依頼».«依頼を受けた日»
 
 /-! ## 第一項 -/
 
@@ -75,7 +76,7 @@ instance (r : «提供の依頼») : Decidable («第一項の依頼を受けた
   unfold «第一項の依頼を受けた»; infer_instance
 
 /-- 第一項: 正当な理由がある場合（判断を要する事項）。 -/
-@[provision "35_3_47/1", term "正当な理由（基礎特定信用情報の提供の拒否）"
+@[provision "35_3_47/1", term "正当な理由" context "基礎特定信用情報の提供の拒否"
     en "justifiable reason (refusal to provide basic specified credit information)" status "open"]
 def «正当な理由がある場合» (r : «提供の依頼») : Prop := r.«提供しない正当な理由がある» = true
 
@@ -83,7 +84,7 @@ instance (r : «提供の依頼») : Decidable («正当な理由がある場合
   unfold «正当な理由がある場合»; infer_instance
 
 /-- 第一項: その他経済産業省令で定める場合（委任事項）。 -/
-@[provision "35_3_47/1", term "経済産業省令で定める場合（基礎特定信用情報の提供の拒否）"
+@[provision "35_3_47/1", term "経済産業省令で定める場合" context "基礎特定信用情報の提供の拒否"
     en "cases specified by ordinance (refusal to provide basic specified credit information)"
     status "delegated"]
 def «経済産業省令で定める場合» (r : «提供の依頼») : Prop :=
@@ -94,8 +95,7 @@ instance (r : «提供の依頼») : Decidable («経済産業省令で定める
 
 /-- 第一項: 指定信用情報機関は、…依頼を受けたときは、正当な理由がある場合その他経済産業省令で定める場合を除き、
 当該依頼に応じ、基礎特定信用情報を提供しなければならない。期限の定めはない。 -/
-@[provision "35_3_47/1", term "指定信用情報機関間の基礎特定信用情報の提供"
-    en "provision of basic specified credit information between designated credit information agencies"]
+@[provision "35_3_47/1", term "当該依頼に応じ、基礎特定信用情報を提供しなければならない" en "provision of basic specified credit information between designated credit information agencies"]
 def «第一項の提供義務» (r : «提供の依頼») : Option Deadline :=
   if «第一項の依頼を受けた» r ∧ ¬ («正当な理由がある場合» r ∨ «経済産業省令で定める場合» r)
   then some .continuing else none
@@ -130,8 +130,7 @@ instance (r : «提供の依頼») : Decidable («第一項の規定による提
 /-! ## 第二項・第三項 -/
 
 /-- 第二項: 指定信用情報機関は、前項の規定による基礎特定信用情報の提供に関し、手数料を徴収することができる。 -/
-@[provision "35_3_47/2", term "基礎特定信用情報の提供に関する手数料"
-    en "fee for providing basic specified credit information"]
+@[provision "35_3_47/2", term "手数料を徴収することができる" en "may collect a fee for providing basic specified credit information"]
 def «手数料を徴収することができる» (r : «提供の依頼») : Prop := «第一項の規定による提供» r
 
 instance (r : «提供の依頼») : Decidable («手数料を徴収することができる» r) := by
@@ -158,8 +157,7 @@ instance (f : «基礎特定信用情報の提供に関する手数料») : Deci
 
 /-- 第三項: 指定信用情報機関は、前項の規定により手数料を徴収する場合には、第一項の規定による基礎特定信用情報の
 提供に関する能率的な業務運営の下における適正な原価に照らし公正妥当な手数料を定めなければならない。 -/
-@[provision "35_3_47/3", term "公正妥当な手数料を定める義務"
-    en "duty to set a fair and reasonable fee"]
+@[provision "35_3_47/3", term "公正妥当な手数料を定めなければならない" en "duty to set a fair and reasonable fee"]
 def «第三項の義務» (r : «提供の依頼») (f : «基礎特定信用情報の提供に関する手数料») : Option Deadline :=
   if «前項の規定により手数料を徴収する場合» r f then some .continuing else none
 

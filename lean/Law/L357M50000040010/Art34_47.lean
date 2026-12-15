@@ -35,8 +35,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の
 防止を図るために必要かつ適切な措置を講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_5/1",
-  term "個人顧客情報の安全管理措置等（銀行代理業者）"
-    en "security management measures for individual customer information (bank agent)"]
+  term "個人顧客情報の安全管理措置" context "銀行代理業者" paraphrase "当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "security management measures for individual customer information (bank agent)"]
 def «第三十四条の四十七_第十三条の六の五の措置義務» (w : «関係者»)
     (x : «第十三条の六の五_顧客情報の取扱いの事実») : Option Deadline :=
   if «銀行代理業者» w x.«第十三条の六の五_情報を取り扱う者» ∧
@@ -62,8 +61,7 @@ instance (w : «関係者») (x : «第十三条の六の五_顧客情報の取�
 毀損が発生し、又は発生したおそれがある事態が生じたときは、当該事態が生じた旨を金融庁長官等に速やかに報告する
 ことその他の適切な措置を講じなければならない（速やかに）。 -/
 @[provision "34_47/1", applies "13_6_5_2/1",
-  term "個人顧客情報の漏えい等の報告（銀行代理業者）"
-    en "report of leakage, etc. of individual customer information (bank agent)"]
+  term "個人顧客情報の漏えい等の報告" context "銀行代理業者" paraphrase "当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない" en "report of leakage, etc. of individual customer information (bank agent)"]
 def «第三十四条の四十七_第十三条の六の五の二の報告等の措置義務» (w : «関係者»)
     (x : «第十三条の六の五の二_漏えい等の事態の事実») : Option Deadline :=
   if «銀行代理業者» w x.«第十三条の六の五の二_情報を取り扱う者» ∧
@@ -90,8 +88,7 @@ instance (w : «関係者») (x : «第十三条の六の五の二_漏えい等�
 受けた情報であつて個人である資金需要者の借入金返済能力に関するものを、資金需要者の返済能力の調査以外の目的の
 ために利用しないことを確保するための措置を講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_6/1",
-  term "返済能力情報の取扱いに係る措置義務（銀行代理業者）"
-    en "duty to take measures on handling repayment capacity information (bank agent)"]
+  term "返済能力情報の取扱いに係る措置" context "銀行代理業者" paraphrase "資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling repayment capacity information (bank agent)"]
 def «第三十四条の四十七_第十三条の六の六の措置義務» (w : «関係者») (x : «第十三条の六の六の事実») :
     Option Deadline :=
   if «銀行代理業者» w x.«第十三条の六の六_提供を受けた者» ∧
@@ -116,8 +113,7 @@ instance (w : «関係者») (x : «第十三条の六の六の事実») :
 情報）を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を
 講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_7/1",
-  term "特別の非公開情報の取扱いに係る措置義務（銀行代理業者）"
-    en "duty to take measures on handling special non-public information (bank agent)"]
+  term "特別の非公開情報の取扱いに係る措置" context "銀行代理業者" paraphrase "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling special non-public information (bank agent)"]
 def «第三十四条の四十七_第十三条の六の七の措置義務» (w : «関係者») (x : «第十三条の六の七の事実») :
     Option Deadline :=
   if «銀行代理業者» w x.«第十三条の六の七_情報を取り扱う者» ∧

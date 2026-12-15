@@ -45,6 +45,8 @@ structure «標準条件の告示» where
   告示したもの（告示していなければ none）。 -/
   «告示した支払の期間の月数» : Option Nat
   deriving Repr, DecidableEq
+attribute [provision "9/1", term "割賦販売価格に対する第一回の賦払金の額の標準となるべき割合" en "standard ratio of the first installment to the installment sale price, as publicly notified"] «割賦販売法».«第九条».«標準条件の告示».«告示した第一回の賦払金の割合»
+attribute [provision "9/1", term "代金の支払の標準となるべき期間" en "standard payment period in months, as publicly notified"] «割賦販売法».«第九条».«標準条件の告示».«告示した支払の期間の月数»
 
 /-- 主務大臣の判断に関する事実。 -/
 @[provision "9/1"]
@@ -54,8 +56,7 @@ structure «主務大臣の判断» where
   deriving Repr, DecidableEq
 
 /-- その（割賦販売の）健全な発達を図るため必要があるとき（主務大臣の判断）。 -/
-@[provision "9/1", term "割賦販売の健全な発達を図るため必要があるとき"
-  en "when necessary for the sound development of installment sales" status "open"]
+@[provision "9/1", term "その健全な発達を図るため必要があるとき" en "when necessary for the sound development of installment sales" status "open"]
 def «健全な発達を図るため必要があるとき» (j : «主務大臣の判断») : Prop :=
   j.«健全な発達を図るため必要がある» = true
 
@@ -65,7 +66,7 @@ instance (j : «主務大臣の判断») : Decidable («健全な発達を図る
 /-- 第九条: 主務大臣は、第二条第一項第一号に規定する割賦販売（前払式割賦販売を除く。）について、
 その健全な発達を図るため必要があるときは、指定商品ごとに、割賦販売価格に対する第一回の賦払金の額
 の標準となるべき割合及び代金の支払の標準となるべき期間を定め、これを告示するものとする。 -/
-@[provision "9/1", term "標準条件の公示" en "public notice of standard terms"]
+@[provision "9/1", term "これを告示するものとする" en "public notice of standard terms"]
 def «主務大臣の告示の義務» (j : «主務大臣の判断») (t : «標準条件の告示») : Option Deadline :=
   if «健全な発達を図るため必要があるとき» j ∧ «指定商品» t.«告示に係る商品» then some .continuing
   else none

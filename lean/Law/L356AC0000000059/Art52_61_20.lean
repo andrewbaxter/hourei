@@ -10,6 +10,7 @@ import Law.L356AC0000000059.Art2
 （電子決済等代行業者）であり、この条の義務は協会に係るもので会員ごとの事実は問わない。
 第三号の規則は第三号の業務（規則の制定）の結果であり、第一号・第四号はその規則に言及する。 -/
 
+-- lint: allow party 52_61_20/1/6 「利用者」は電子決済等代行業の利用者で、本法に定義はなく、指摘の割賦販売法第二条の «第一項の利用者»・«第三項の利用者»（カード等の利用者）とは別の者。協会の業務の実施を問うだけで、特定の利用者を判定しない。
 
 open Horei
 
@@ -41,6 +42,14 @@ structure «認定協会の業務の実施» where
   /-- 第八号: 前各号に掲げるもののほか、電子決済等代行業の健全な発展及び電子決済等代行業の利用者の保護に資する業務を行つているか（判断であり入力）。 -/
   «電子決済等代行業の健全な発展及び利用者の保護に資する業務を行つている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_20/1/1", term "法令の規定及び規則を遵守させるための会員に対する指導、勧告その他の業務を行つている" paraphrase "この法律その他の法令の規定及び第三号の規則を遵守させるための会員に対する指導、勧告その他の業務" en "conducts guidance, recommendations and other services to make members comply with laws and regulations and the rules"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の会員に法令及び規則を遵守させるための指導勧告等を行つている»
+attribute [provision "52_61_20/1/2", term "利用者の利益の保護を図るために必要な指導、勧告その他の業務を行つている" paraphrase "電子決済等代行業の利用者の利益の保護を図るために必要な指導、勧告その他の業務" en "conducts guidance, recommendations and other services necessary to protect users' interests"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の利用者の利益の保護を図るための指導勧告等を行つている»
+attribute [provision "52_61_20/1/3", term "必要な規則の制定を行つている" paraphrase "会員の営む電子決済等代行業の適正化並びにその取り扱う情報の適正な取扱い及び安全管理のために必要な規則の制定" en "establishes the rules necessary for the proper conduct of members' services and the proper handling and security management of the information they handle"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の規則の制定を行つている»
+attribute [provision "52_61_20/1/4", term "遵守の状況の調査を行つている" paraphrase "会員のこの法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigates members' compliance with this Act, orders and dispositions under it, and the rules"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の遵守の状況の調査を行つている»
+attribute [provision "52_61_20/1/5", term "情報の収集、整理及び提供を行つている" paraphrase "電子決済等代行業の利用者の利益を保護するために必要な情報の収集、整理及び提供" en "collects, organizes and provides information necessary to protect users' interests"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の情報の収集整理及び提供を行つている»
+attribute [provision "52_61_20/1/6", term "苦情の処理を行つている" paraphrase "会員の営む電子決済等代行業に関する利用者からの苦情の処理" en "handles complaints from users about members' electronic payment intermediary services"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の苦情の処理を行つている»
+attribute [provision "52_61_20/1/7", term "利用者に対する広報を行つている" paraphrase "電子決済等代行業の利用者に対する広報" en "conducts public relations for users of electronic payment intermediary services"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の利用者に対する広報を行つている»
+attribute [provision "52_61_20/1/8", term "健全な発展及び利用者の保護に資する業務を行つている" paraphrase "電子決済等代行業の健全な発展及び電子決済等代行業の利用者の保護に資する業務" en "conducts other services contributing to the sound development of electronic payment intermediary services and the protection of their users"] «銀行法».«認定協会の業務の実施».«電子決済等代行業の健全な発展及び利用者の保護に資する業務を行つている»
 
 /-- 第一項柱書: 業務を行う者が認定電子決済等代行事業者協会である。 -/
 @[provision "52_61_20/1"]
@@ -172,8 +181,7 @@ instance (x : «認定協会の業務の実施») : Decidable («代行協会第
 
 /-- 第一項: 認定電子決済等代行事業者協会は、次に掲げる業務（第一号〜第八号）をすべて行う
 ものとされ、そのいずれも行つている。 -/
-@[provision "52_61_20/1", term "認定電子決済等代行事業者協会の業務"
-    en "services of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_20/1", term "認定電子決済等代行事業者協会の業務" paraphrase "認定電子決済等代行事業者協会は、次に掲げる業務を行う" en "services of a certified association of electronic payment intermediary service providers"]
 def «認定電子決済等代行事業者協会の業務を行う義務を満たす» (x : «認定協会の業務の実施») : Prop :=
   «代行協会第一号_会員に法令及び規則を遵守させるための指導勧告等の義務を満たす» x ∧
   «代行協会第二号_利用者の利益の保護を図るための指導勧告等の義務を満たす» x ∧

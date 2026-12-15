@@ -82,7 +82,7 @@ def «第五十二条の二十三_第十六条の二の形の事実» (x : «第
 /-- 第一項第十一号（第五十二条の二十四第一項）: 番号が「保有者たち」に含まれる者が、会社 c の議決権を、合算して
 その基準議決権数（国内の会社の総株主等の議決権に百分の十五を乗じて得た議決権の数）を超えて保有する。百倍して
 自然数で比べる。第五十二条の二十四は本条を参照するので、その文言どおりここで計算する。 -/
-@[provision "52_23/1/11", term "基準議決権数（銀行持株会社）" en "base number of voting rights (bank holding company)"]
+@[provision "52_23/1/11", term "基準議決権数" context "銀行持株会社" en "base number of voting rights (bank holding company)"]
 def «第五十二条の二十三_合算して基準議決権数を超える議決権を保有する» (w : «関係者») («保有者たち» : List Nat)
     (c : «主体») : Prop :=
   «保有する議決権の数の合計» w «保有者たち» c.«番号» * 100 > «総株主等の議決権» c * 15
@@ -241,7 +241,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第一項第十一号括弧書: 当該銀行持株会社 b 又はその子会社のうち前号に掲げる会社で内閣府令で定めるもの
 （特定子会社）。d は b の特定子会社である。 -/
-@[provision "52_23/1/11", term "特定子会社（銀行持株会社）" en "specified subsidiary company (bank holding company)"
+@[provision "52_23/1/11", term "特定子会社" context "銀行持株会社" en "specified subsidiary company (bank holding company)"
     status "delegated"]
 def «第五十二条の二十三_特定子会社» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b d : «主体») : Prop :=
@@ -380,7 +380,7 @@ def «第五十二条の二十三_子会社対象会社であるか» (w : «関
 
 /-- 第一項: 「子会社対象会社」とは、銀行及び次に掲げる会社をいう。会社 c は銀行持株会社 b の子会社対象会社である
 （子会社の連鎖は関係者の数を超えない。）。 -/
-@[provision "52_23/1", term "子会社対象会社（銀行持株会社）"
+@[provision "52_23/1", term "子会社対象会社" context "銀行持株会社"
     en "company eligible to be a subsidiary (bank holding company)"]
 def «第五十二条の二十三_子会社対象会社» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b c : «主体») : Prop :=
@@ -458,7 +458,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第三項: 「子会社対象銀行等」とは、銀行又は第一項第一号から第十号まで若しくは第十四号から第十六号までに
 掲げる会社（同項第十号イに掲げる業務又は銀行業に付随し、若しくは関連する業務として内閣府令で定めるものを専ら
 営む会社を除く。）をいう。 -/
-@[provision "52_23/3", term "子会社対象銀行等（銀行持株会社）"
+@[provision "52_23/3", term "子会社対象銀行等" context "銀行持株会社"
     en "banks, etc. eligible to be subsidiaries (bank holding company)"]
 def «第五十二条の二十三_子会社対象銀行等» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») : Prop :=
@@ -472,8 +472,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第三項括弧書: 第一項第十四号に掲げる会社（内閣府令で定める会社を除く。）。この会社については、子会社としよう
 とするときに代えて、当該銀行持株会社又はその子会社が合算してその基準議決権数を超える議決権を取得し、又は保有
 しようとするときに認可を要する（内閣府令で定める会社であるかは第十六条の二第四項の入力を本項について読む。）。 -/
-@[provision "52_23/3", term "第十四号に掲げる会社のうち内閣府令で定める会社（銀行持株会社）"
-    en "item (xiv) company specified by Cabinet Office Ordinance (bank holding company)" status "delegated"]
+@[provision "52_23/3", term "第一項第十四号に掲げる会社（内閣府令で定める会社を除く。）" context "銀行持株会社" en "company listed in paragraph 1 item 14, other than one specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十三_基準議決権数で判断する第十四号に掲げる会社» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Prop :=
   «第五十二条の二十三第一項第十四号に掲げる会社» w x b c f ∧ ¬ f.«第四項の内閣府令で定める会社に該当する»
@@ -522,8 +521,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 第一項第十一号から第十三号までに掲げる会社の株式等の取得その他内閣府令で定める事由を除く。）の生じた日から一年を
 経過する日までに子会社でなくなるよう、所要の措置を講じなければならない（除かれる事由は第十六条の二第三項
 ただし書の定義による。）。 -/
-@[provision "52_23/2", term "子会社でなくなるよう所要の措置を講ずる義務（銀行持株会社）"
-    en "duty to take measures so that the company ceases to be a subsidiary (bank holding company)"]
+@[provision "52_23/2", term "子会社でなくなるよう、所要の措置を講じなければならない" context "第五十二条の二十三第二項" en "must take the necessary measures so that the company ceases to be a subsidiary"]
 def «第五十二条の二十三第二項ただし書の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ «第五十二条の二十三第二項により第一項を適用しない» w x b c f ∧
@@ -561,8 +559,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第四項ただし書: 当該銀行持株会社は、その子会社となつた子会社対象銀行等を引き続き子会社とすることについて内閣
 総理大臣の認可を受けた場合を除き、当該子会社対象銀行等が当該事由の生じた日から一年を経過する日までに子会社で
 なくなるよう、所要の措置を講じなければならない。 -/
-@[provision "52_23/4", term "子会社対象銀行等が子会社でなくなるよう所要の措置を講ずる義務（銀行持株会社）"
-    en "duty to take measures so that the eligible bank ceases to be a subsidiary (bank holding company)"]
+@[provision "52_23/4", term "子会社でなくなるよう、所要の措置を講じなければならない" context "第五十二条の二十三第四項" en "must take the necessary measures so that the eligible bank, etc. ceases to be a subsidiary"]
 def «第五十二条の二十三第四項ただし書の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ «第五十二条の二十三第四項により第三項を適用しない» w x b c f ∧
@@ -588,8 +585,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 定める会社を除く。）にあつては、当該銀行持株会社又はその子会社が、合算してその基準議決権数を超える議決権を取得し、
 又は保有しようとするとき）は、第五十二条の三十五第一項から第三項までの規定により合併、会社分割又は事業の譲受けの
 認可を受ける場合を除き、あらかじめ、内閣総理大臣の認可を受けなければならない（次項の場合を除く。）。 -/
-@[provision "52_23/3", term "子会社対象銀行等を子会社とすることの認可（銀行持株会社）"
-    en "authorization to make an eligible bank, etc. a subsidiary (bank holding company)"]
+@[provision "52_23/3", term "子会社対象銀行等を子会社とすることの認可" context "銀行持株会社" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "authorization to make an eligible bank, etc. a subsidiary"]
 def «第五十二条の二十三第三項の認可を受ける義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三_会社の事実») :
     Option Deadline :=
@@ -605,7 +601,7 @@ def «第五十二条の二十三第三項の認可を受ける義務» (w : «�
 /-! ## 第五項 子会社対象外国会社・外国特定金融関連業務会社 -/
 
 /-- 第五項第一号: 特例持株会社（持株会社であつて、子会社対象会社を子会社としているもの）。 -/
-@[provision "52_23/5/1", term "特例持株会社（銀行持株会社）" en "special holding company (bank holding company)"]
+@[provision "52_23/5/1", term "特例持株会社" context "銀行持株会社" en "special holding company (bank holding company)"]
 def «第五十二条の二十三_特例持株会社» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b d : «主体») : Prop :=
   «持株会社» w d ∧ ∃ e ∈ w.«主体», «子会社» w d e ∧ «第五十二条の二十三_子会社対象会社» w x b e
@@ -631,7 +627,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第五項第一号: 「子会社対象外国会社」とは、第一項第六号から第十号まで及び第十四号に掲げる会社（同項第十号及び
 第十四号に掲げる会社にあつては、外国の会社に限る。）、特例持株会社又は外国の会社であつて持株会社と同種のもの
 若しくは持株会社に類似するもの（子会社対象会社を子会社としているものに限り、持株会社を除く。）をいう。 -/
-@[provision "52_23/5/1", term "子会社対象外国会社（銀行持株会社）"
+@[provision "52_23/5/1", term "子会社対象外国会社" context "銀行持株会社"
     en "eligible foreign subsidiary company (bank holding company)"]
 def «第五十二条の二十三_子会社対象外国会社» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b d : «主体») (fd : «会社の事実») : Prop :=
@@ -646,7 +642,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第五項第一号: 「外国特定金融関連業務会社」とは、金融関連業務のうち内閣府令で定めるものを主として営む外国の
 会社をいい、第一項第十号に掲げる会社を除く。 -/
-@[provision "52_23/5/1", term "外国特定金融関連業務会社（銀行持株会社）"
+@[provision "52_23/5/1", term "外国特定金融関連業務会社" context "銀行持株会社"
     en "foreign specified finance-related company (bank holding company)"]
 def «第五十二条の二十三_外国特定金融関連業務会社» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Prop :=
@@ -738,8 +734,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 外国特定金融関連業務会社を子会社としようとする場合における当該子会社対象銀行等又は他の外国特定金融関連業務会社が
 現に子会社としているものを除く。）を子会社としようとするときは、第五十二条の三十五の認可を受ける場合を除き、
 あらかじめ、内閣総理大臣の認可を受けなければならない。 -/
-@[provision "52_23/6", applies "52_23/3", term "外国特定金融関連業務会社を子会社とすることの認可（銀行持株会社）"
-    en "authorization to make a foreign specified finance-related company a subsidiary (bank holding company)"]
+@[provision "52_23/6", applies "52_23/3", term "外国特定金融関連業務会社を子会社とすることの認可" context "銀行持株会社" paraphrase "を子会社としようとするときについて準用する" en "authorization to make a foreign specified finance-related company a subsidiary"]
 def «第五十二条の二十三第六項において準用する第三項の認可を受ける義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三_会社の事実») :
     Option Deadline :=
@@ -768,7 +763,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 掲げる会社に限る。）又は外国特定金融関連業務会社の競争力の確保その他の事情に照らして、当該銀行持株会社が子会社
 対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を引き続き子会社とすることが必要であると認められる
 場合（判断を要する事項。第十六条の二第九項第一号の入力を本号について読む。）。 -/
-@[provision "52_23/8/1", term "引き続き子会社とすることが必要であると認められる（銀行持株会社）"
+@[provision "52_23/8/1", term "引き続き子会社とすることが必要であると認められる" context "銀行持株会社"
     en "found necessary to continue to hold as a subsidiary (bank holding company)" status "open"]
 def «第五十二条の二十三第八項第一号の場合» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») : Prop :=
@@ -782,7 +777,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第八項第二号: 銀行持株会社が現に子会社としている子会社対象外国会社又は外国特定金融関連業務会社の競争力の確保
 その他の事情に照らして、外国特定金融関連業務会社が引き続き金融関連業務以外の業務を営むことが必要であると認められる
 場合（判断を要する事項）。 -/
-@[provision "52_23/8/2", term "引き続き金融関連業務以外の業務を営むことが必要であると認められる（銀行持株会社）"
+@[provision "52_23/8/2", term "引き続き金融関連業務以外の業務を営むことが必要であると認められる" context "銀行持株会社"
     en "found necessary to continue non-finance-related business (bank holding company)" status "open"]
 def «第五十二条の二十三第八項第二号の場合» (w : «関係者») (x : «第五十二条の二十三_子会社の範囲に関する事実»)
     (b c : «主体») (f : «会社の事実») : Prop :=
@@ -805,7 +800,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第八項: 内閣総理大臣は、次の各号のいずれかに該当する場合には、前項の承認をするものとする。承認の申請（第十六条
 の二第八項の入力を本条第七項について読む。）があつた場合に生ずる。期限の定めはないので `.continuing` とする。 -/
-@[provision "52_23/8", term "第五十二条の二十三第七項の承認" en "approval under Article 52-23(7)"]
+@[provision "52_23/8", term "前項の承認をするものとする" context "第七項" en "shall grant the approval under paragraph 7"]
 def «第五十二条の二十三第七項の承認をする義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ f.«第八項の承認を申請した» ∧ «第五十二条の二十三第五項各号の場合» w x b c f ∧
@@ -853,7 +848,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 /-- 第九項: 内閣総理大臣は、銀行持株会社につき次の各号のいずれかに該当する場合には、当該銀行持株会社の申請により、
 一年を限り、第五項の期間又はこの項の規定により延長された期間を延長することができる（申請は第十六条の二第十項の
 入力を本項について読む。）。 -/
-@[provision "52_23/9", term "期間の延長（銀行持株会社）" en "extension of the period (bank holding company)"]
+@[provision "52_23/9", term "期間を延長することができる" context "銀行持株会社" en "may extend the period"]
 def «第五十二条の二十三第九項により延長することができる» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Prop :=
   «銀行持株会社» w b ∧ «第五十二条の二十三第五項各号の場合» w x b c f ∧ f.«第十項の延長を申請した» ∧
@@ -902,8 +897,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 引き続き子会社とすることについて内閣総理大臣の認可を受けた場合を除き、当該事由（第十一号から第十三号までに掲げる
 会社の株式等の取得その他内閣府令で定める事由を除く。）の生じた日から一年を経過する日までに子会社でなくなるよう、
 所要の措置を講じなければならない（認可は第十六条の二第十二項ただし書の入力を本項について読む。）。 -/
-@[provision "52_23/11", term "子会社対象会社以外の外国の会社が子会社でなくなるよう所要の措置を講ずる義務（銀行持株会社）"
-    en "duty to take measures so that the foreign company ceases to be a subsidiary (bank holding company)"]
+@[provision "52_23/11", term "子会社でなくなるよう、所要の措置を講じなければならない" context "第五十二条の二十三第十一項" en "must take the necessary measures so that the foreign company ceases to be a subsidiary"]
 def «第五十二条の二十三第十一項ただし書の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ «第五十二条の二十三第十一項により適用しない» w x b c f ∧
@@ -982,8 +976,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第十二項（第三項の準用）: 銀行持株会社は、前段又は後段の変更をしようとするときは、第五十二条の三十五の認可を
 受ける場合を除き、あらかじめ、内閣総理大臣の認可を受けなければならない。 -/
-@[provision "52_23/12", applies "52_23/3", term "号の変更についての認可（銀行持株会社）"
-    en "authorization to change the category of a subsidiary (bank holding company)"]
+@[provision "52_23/12", applies "52_23/3", term "号の変更についての認可" context "銀行持株会社" paraphrase "当該各号のうち他の号に掲げる会社" en "authorization to change the item under which a subsidiary falls"]
 def «第五十二条の二十三第十二項において準用する第三項の認可を受ける義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (g : «第五十二条の二十三_会社の事実»)
     (p : «号の変更の計画») : Option Deadline :=
@@ -1051,7 +1044,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第十四項（第八項の準用）: 内閣総理大臣は、第八項各号のいずれかに該当する場合には、前項の承認をするものとする。
 承認の申請があつた場合に生ずる。期限の定めはないので `.continuing` とする。 -/
-@[provision "52_23/14", applies "52_23/8", term "第五十二条の二十三第十三項の承認" en "approval under Article 52-23(13)"]
+@[provision "52_23/14", applies "52_23/8", term "前項の承認をするものとする" context "第十三項" paraphrase "第八項の規定は、前項の承認について準用する" en "shall grant the approval under paragraph 13"]
 def «第五十二条の二十三第十三項の承認をする義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ f.«第十四項の承認を申請した» ∧ «第五十二条の二十三第十三項各号の場合» w x b c f ∧
@@ -1073,9 +1066,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第十五項: 第一項第十四号に掲げる会社（内閣府令で定める会社を除く。）となつたことその他内閣府令で定める事実
 （委任事項。第十六条の二第十六項の入力を本項について読む。）。 -/
-@[provision "52_23/15", term "第十四号に掲げる会社となつたことその他内閣府令で定める事実（銀行持株会社）"
-    en "becoming an item (xiv) company or other facts specified by Cabinet Office Ordinance (bank holding company)"
-    status "delegated"]
+@[provision "52_23/15", term "同号に掲げる会社となつたことその他内閣府令で定める事実" context "銀行持株会社" en "fact of having become a company listed in item 14 or other fact specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の二十三第十五項の事実» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Prop :=
   «第五十二条の二十三_基準議決権数で判断する第十四号に掲げる会社» w x b c f ∨ f.«第十六項の内閣府令で定める事実に該当する»
@@ -1090,8 +1081,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 を保有することについて内閣総理大臣の認可を受けた場合を除き、これを知つた日から一年を経過する日までに当該会社が当該
 銀行持株会社又はその子会社が合算してその基準議決権数を超える議決権を保有する会社でなくなるよう、所要の措置を講じなけ
 ればならない（知つた日・認可は第十六条の二第十六項の入力を本項について読む。）。 -/
-@[provision "52_23/15", term "基準議決権数を超える議決権を保有する会社でなくなるよう所要の措置を講ずる義務（銀行持株会社）"
-    en "duty to reduce holdings to the base number of voting rights (bank holding company)"]
+@[provision "52_23/15", term "基準議決権数を超える議決権を保有する会社でなくなるよう、所要の措置を講じなければならない" context "銀行持株会社" en "must take the necessary measures so that the company ceases to be one in which more than the base number of voting rights is held"]
 def «第五十二条の二十三第十五項の措置義務» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») (b c : «主体») (f : «会社の事実») : Option Deadline :=
   if «銀行持株会社» w b ∧ ¬ «子会社» w b c ∧
@@ -1132,8 +1122,7 @@ instance (w : «関係者») (x : «第五十二条の二十三_子会社の範�
 
 /-- 第一項: 銀行持株会社は、銀行及び子会社対象会社以外の会社を子会社としてはならない。銀行持株会社 b が基準日に
 おいて、子会社対象会社以外の会社を、第二項・第五項・第七項・第十項・第十一項・第十三項によらずに子会社としている。 -/
-@[provision "52_23/1", term "銀行持株会社の子会社の範囲の制限"
-    en "restriction on the scope of subsidiaries of a bank holding company"]
+@[provision "52_23/1", term "銀行持株会社の子会社の範囲の制限" paraphrase "以外の会社を子会社としてはならない" en "restriction on the scope of subsidiaries of a bank holding company"]
 def «第五十二条の二十三第一項に違反して子会社としている» (w : «関係者»)
     (x : «第五十二条の二十三_子会社の範囲に関する事実») («基準日» : Date) (b : «主体») : Prop :=
   «銀行持株会社» w b ∧

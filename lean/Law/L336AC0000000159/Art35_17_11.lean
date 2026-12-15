@@ -71,6 +71,11 @@ structure «第三十五条の十七の十一の事実» where
   /-- 経済産業大臣がした登録の取消し。 -/
   «登録の取消し» : «第三十五条の十七の十一の取消し»
   deriving Repr, DecidableEq
+attribute [provision "35_17_11/1/1", term "判断の日" paraphrase "第三十五条の十七の五第一項第二号又は第四号から第七号までのいずれかに該当することとなつたとき" en "date of determination"] «割賦販売法».«第三十五条の十七の十一の事実».«判断の日»
+attribute [provision "35_17_11/1/2", term "不正の手段により第三十五条の十七の二の登録を受けた" en "has obtained the registration under Article 35-17-2 by wrongful means"] «割賦販売法».«第三十五条の十七の十一の事実».«不正の手段により第三十五条の十七の二の登録を受けた»
+attribute [provision "35_17_11/2/1", term "前条の規定による命令" en "order under the preceding Article"] «割賦販売法».«第三十五条の十七の十一の事実».«改善命令»
+attribute [provision "35_17_11/2/2", term "虚偽の届出をした" en "has made a false notification"] «割賦販売法».«第三十五条の十七の十一の事実».«変更の届出の内容が虚偽である»
+attribute [provision "35_17_11/1", term "登録の取消し" paraphrase "その登録を取り消さなければならない" en "rescission of registration"] «割賦販売法».«第三十五条の十七の十一の事実».«登録の取消し»
 
 namespace «第三十五条の十七の十一»
 
@@ -112,7 +117,7 @@ instance (e : «第三十五条の十七の五».«事業者の事実»)
 
 /-- 第一項: 経済産業大臣は、クレジットカード番号等取扱契約締結事業者が次の各号のいずれかに該当するときは、その
 登録を取り消さなければならない（期限の定めはない。）。 -/
-@[provision "35_17_11/1", term "登録の取消し" en "rescission of registration"]
+@[provision "35_17_11/1", term "登録の取消し" paraphrase "その登録を取り消さなければならない" en "rescission of registration"]
 def «第一項の義務»
     (e : «第三十五条の十七の五».«事業者の事実») (x : «第三十五条の十七の十一の事実») : Option Deadline :=
   if «第一項各号のいずれかに該当する» e x
@@ -165,7 +170,7 @@ instance (p : «第三十五条の十七の二の者») (x : «第三十五条�
 
 /-- 第二項: 経済産業大臣は、クレジットカード番号等取扱契約締結事業者が次の各号のいずれかに該当するときは、その
 登録を取り消すことができる（取り消すかどうかは裁量）。 -/
-@[provision "35_17_11/2", term "登録の取消し（裁量）" en "discretionary rescission of registration"]
+@[provision "35_17_11/2", term "登録の取消し" context "裁量" paraphrase "その登録を取り消すことができる" en "discretionary rescission of registration"]
 def «第二項_取り消すことができる» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の十一の事実») : Prop :=
   «第二項各号のいずれかに該当する» p x
 
@@ -208,7 +213,7 @@ def «取消しの通知» (x : «第三十五条の十七の十一の事実») 
 
 /-- 第三項: 経済産業大臣は、前二項の規定により登録を取り消したときは、遅滞なく、その理由を示して、その旨を当該
 クレジットカード番号等取扱契約締結事業者であつた者に通知しなければならない。 -/
-@[provision "35_17_11/3", term "登録の取消しの通知" en "notice of rescission of registration"]
+@[provision "35_17_11/3", term "登録の取消しの通知" paraphrase "その旨を当該クレジットカード番号等取扱契約締結事業者であつた者に通知しなければならない" en "notice of rescission of registration"]
 def «第三項の義務»
     (e : «第三十五条の十七の五».«事業者の事実») (x : «第三十五条の十七の十一の事実») : Option Deadline :=
   if «前二項の規定により登録を取り消した» e x

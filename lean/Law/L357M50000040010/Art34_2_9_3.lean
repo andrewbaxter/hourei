@@ -59,13 +59,16 @@ structure «第三十四条の二の九の三_同意の取得» where
   /-- 第二項: 外国銀行代理銀行がファイルへの記録を出力することにより書面を作成することができるか。 -/
   «第三十四条の二の九の三_ファイルへの記録を出力して書面を作成できる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_9_3/1", term "同意を得る方法" paraphrase "内閣府令で定めるものは、次に掲げるものとする" en "method of obtaining consent"] «銀行法施行規則».«第三十四条の二の九の三_同意の取得».«第三十四条の二の九の三_方法»
+attribute [provision "34_2_9_3/3", term "外国銀行代理銀行の使用に係る電子計算機と、顧客の使用に係る電子計算機とを電気通信回線で接続した" en "the computer used by the foreign bank agency bank and the computer used by the customer are connected through a telecommunications line"] «銀行法施行規則».«第三十四条の二の九の三_同意の取得».«第三十四条の二の九の三_外国銀行代理銀行と顧客の電子計算機を電気通信回線で接続している»
+attribute [provision "34_2_9_3/2", term "ファイルへの記録を出力することにより書面を作成することができる" en "can produce a written document by outputting the records in the file"] «銀行法施行規則».«第三十四条の二の九の三_同意の取得».«第三十四条の二の九の三_ファイルへの記録を出力して書面を作成できる»
 
 /-! ## 第三項 電子情報処理組織 -/
 
 /-- 第三項: 第一項第一号の「電子情報処理組織」とは、外国銀行代理銀行の使用に係る電子計算機と、顧客の使用
 に係る電子計算機とを電気通信回線で接続した電子情報処理組織をいう。 -/
 @[provision "34_2_9_3/3",
-  term "電子情報処理組織（外国銀行代理銀行の同意の取得）"
+  term "電子情報処理組織" context "外国銀行代理銀行の同意の取得"
     en "electronic data processing system (consent obtained by a foreign bank agency bank)"]
 def «第三十四条の二の九の三_電子情報処理組織を使用する» (x : «第三十四条の二の九の三_同意の取得») : Prop :=
   «法第五十二条の二の五の外国銀行代理銀行» x.«第三十四条の二の九の三_同意を得る者» ∧
@@ -120,8 +123,7 @@ instance (x : «第三十四条の二の九の三_同意の取得») :
 第三項（同法第三十四条の四第六項において準用する場合を含む。）において準用する場合を含む。）に規定する
 内閣府令で定めるものは、次に掲げるもの（第一号・第二号）とする。 -/
 @[provision "34_2_9_3/1",
-  term "情報通信の技術を利用して同意を得る方法（外国銀行代理銀行）"
-    en "method of obtaining consent using information and communications technology (foreign bank agency bank)"]
+  term "情報通信の技術を利用して同意を得る方法" paraphrase "法第五十二条の二の五において準用する金融商品取引法第三十四条の二第十二項" en "method of obtaining consent using information and communications technology"]
 def «第三十四条の二の九の三_内閣府令で定める方法» (x : «第三十四条の二の九の三_同意の取得») : Prop :=
   «第三十四条の二の九の三第一項第一号の方法» x ∨ «第三十四条の二の九の三第一項第二号の方法» x
 
@@ -134,8 +136,7 @@ instance (x : «第三十四条の二の九の三_同意の取得») :
 /-- 第二項: 前項各号に掲げる方法は、外国銀行代理銀行がファイルへの記録を出力することにより書面を作成する
 ことができるものでなければならない。前項各号の方法により同意を得る外国銀行代理銀行が継続して負う義務
 （期限の定めはない。）。 -/
-@[provision "34_2_9_3/2", term "書面を作成することができる方法とする義務（第三十四条の二の九の三第二項）"
-    en "duty that the method allows a written document to be produced (Article 34-2-9-3(2))"]
+@[provision "34_2_9_3/2", term "ファイルへの記録を出力することにより書面を作成することができるものでなければならない" en "duty that the method allows a written document to be produced"]
 def «第三十四条の二の九の三第二項の義務» (x : «第三十四条の二の九の三_同意の取得») : Option Deadline :=
   if «法第五十二条の二の五の外国銀行代理銀行» x.«第三十四条の二の九の三_同意を得る者» ∧
       «第三十四条の二の九の三_内閣府令で定める方法» x

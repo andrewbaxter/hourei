@@ -37,6 +37,7 @@ structure «行為» where
   /-- その取引を結了する目的の範囲内の行為であるか（判断を要する事項）。 -/
   «取引を結了する目的の範囲内である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_2/1", term "取引を結了する目的の範囲内である" paraphrase "取引を結了する目的の範囲内においては" en "is within the scope of the purpose of completing the transactions"] «割賦販売法».«第三十五条の二の二».«行為».«取引を結了する目的の範囲内である»
 
 /-- 第一項: 登録包括信用購入あつせん業者が第三十四条の二第一項若しくは第二項の規定により登録を取り消されたとき、
 又は第三十四条の三第一項第二号若しくは第三号の規定により登録が消除されたとき。 -/
@@ -62,8 +63,7 @@ instance (x : «第三十四条の三».«事実») (a : «行為») :
 あつせん業者であつた者又はその一般承継人は、当該登録包括信用購入あつせん業者が交付し又は付与したカード等に係る
 取引を結了する目的の範囲内においては、なお登録包括信用購入あつせん業者とみなす。行為 a について登録包括信用購入
 あつせん業者とみなされる。 -/
-@[provision "35_2_2/1", term "取引の結了のための登録包括信用購入あつせん業者のみなし"
-    en "deemed registered comprehensive credit purchase intermediary for completing transactions"]
+@[provision "35_2_2/1", term "登録包括信用購入あつせん業者のみなし" context "取引の結了" paraphrase "取引を結了する目的の範囲内においては、なお登録包括信用購入あつせん業者とみなす" en "deemed registered comprehensive credit purchase intermediary for completing transactions"]
 def «登録包括信用購入あつせん業者とみなす» (x : «第三十四条の三».«事実») (a : «行為») : Prop :=
   «登録を取り消され又は登録が消除された» x ∧
     «当該業者が交付し又は付与したカード等» x a ∧

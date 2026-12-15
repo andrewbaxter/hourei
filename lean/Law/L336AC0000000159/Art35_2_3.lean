@@ -66,6 +66,7 @@ structure «少額包括信用購入あつせんの登録に関する事実» wh
   /-- 経済産業省に備える少額包括信用購入あつせん業者登録簿に現に登録を受けているか。 -/
   «少額包括信用購入あつせん業者登録簿に登録を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_3/1", term "少額包括信用購入あつせん業者登録簿に登録を受けた" en "has been registered in the register of small-amount comprehensive credit purchase intermediaries"] «割賦販売法».«少額包括信用購入あつせんの登録に関する事実».«少額包括信用購入あつせん業者登録簿に登録を受けている»
 
 /-- 第一項: 経済産業省に備える少額包括信用購入あつせん業者登録簿に登録を受けた法人（以下「登録少額包括信用
 購入あつせん業者」という。）。 -/
@@ -91,9 +92,7 @@ structure «政令で定める金額の定め» where
   deriving Repr, DecidableEq
 
 /-- 第一項括弧書: 政令で定める金額（カード等に係る極度額の上限。割賦販売法施行令が定める。）。 -/
-@[provision "35_2_3/1", term "少額包括信用購入あつせんの極度額の上限として政令で定める金額"
-    en "credit-limit ceiling for small-amount comprehensive credit purchase intermediation specified by Cabinet Order"
-    status "delegated"]
+@[provision "35_2_3/1", term "政令で定める金額" context "少額包括信用購入あつせんの極度額" en "credit-limit ceiling for small-amount comprehensive credit purchase intermediation specified by Cabinet Order" status "delegated"]
 def «政令で定める金額» (g : «政令で定める金額の定め») : Nat :=
   g.«少額包括信用購入あつせんの極度額の上限として政令で定める金額»
 
@@ -143,8 +142,7 @@ structure «第一項の事実» where
 登録少額包括信用購入あつせん業者であり、交付し又は付与するカード等（第三十五条の三の六十第一項の適用除外に当たる
 カード等の交付等（第三十条の `«適用除外に当たるカード等の交付等»`）を除く。）のすべての極度額が政令で定める金額
 以下である。 -/
-@[provision "35_2_3/1", term "登録少額包括信用購入あつせん業者の営業"
-    en "business of a registered small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_3/1", term "登録少額包括信用購入あつせん業者の営業" paraphrase "業として営むことができる" en "business of a registered small-amount comprehensive credit purchase intermediary"]
 def «第一項_業として営むことができる» (x : «第一項の事実») : Prop :=
   «登録少額包括信用購入あつせん業者» x.«登録» ∧
   ∀ c ∈ x.«交付し又は付与するカード等»,
@@ -153,15 +151,24 @@ def «第一項_業として営むことができる» (x : «第一項の事実
 instance (x : «第一項の事実») : Decidable («第一項_業として営むことができる» x) := by
   unfold «第一項_業として営むことができる»; infer_instance
 
-/-- 第一項: 「第三十一条の規定にかかわらず」。第一項により営むことができる者は、第三十一条第一項の禁止に違反
-しない。 -/
+/-- 第一項: 第三十一条の禁止の判断に用いる、その者の第三十一条の登録の事実（その者と、包括信用購入あつせん業者
+登録簿に登録を受けているか）。 -/
 @[provision "35_2_3/1"]
-def «第一項適用後の第三十一条の禁止に違反する» (y : «包括信用購入あつせんの登録に関する事実»)
-    (x : «第一項の事実») : Prop :=
-  «第三十一条».«禁止に違反する» y ∧ ¬ «第一項_業として営むことができる» x
+def «第三十一条の登録の事実» (x : «第一項の事実») («包括信用購入あつせん業者登録簿に登録を受けている» : Bool) :
+    «包括信用購入あつせんの登録に関する事実» :=
+  { «者» := x.«登録».«者»
+    «包括信用購入あつせん業者登録簿に登録を受けている» := «包括信用購入あつせん業者登録簿に登録を受けている» }
 
-instance (y : «包括信用購入あつせんの登録に関する事実») (x : «第一項の事実») :
-    Decidable («第一項適用後の第三十一条の禁止に違反する» y x) := by
+/-- 第一項: 「第三十一条の規定にかかわらず」。第一項により営むことができる者は、第三十一条第一項の禁止に違反
+しない（第三十一条の禁止はその同じ者について判断する。）。 -/
+@[provision "35_2_3/1"]
+def «第一項適用後の第三十一条の禁止に違反する» (x : «第一項の事実»)
+    («包括信用購入あつせん業者登録簿に登録を受けている» : Bool) : Prop :=
+  «第三十一条».«禁止に違反する» («第三十一条の登録の事実» x «包括信用購入あつせん業者登録簿に登録を受けている») ∧
+    ¬ «第一項_業として営むことができる» x
+
+instance (x : «第一項の事実») (b : Bool) :
+    Decidable («第一項適用後の第三十一条の禁止に違反する» x b) := by
   unfold «第一項適用後の第三十一条の禁止に違反する»; infer_instance
 
 /-! ## 第二項 -/

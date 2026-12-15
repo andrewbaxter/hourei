@@ -80,6 +80,10 @@ structure «第五十二条の二十一の三の取引» where
   対象とされているか。 -/
   «第五十二条の二十一の三の取引が措置の対象とされている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_21_3/1", term "取引を行う者" paraphrase "子金融機関等が行う取引" en "person conducting the transaction"] «銀行法».«第五十二条の二十一の三の取引».«第五十二条の二十一の三の取引を行う者の番号»
+attribute [provision "52_21_3/1", term "業務を行う者" paraphrase "子金融機関等が行う業務" en "person conducting the business"] «銀行法».«第五十二条の二十一の三の取引».«第五十二条の二十一の三の業務を行う者の番号»
+attribute [provision "52_21_3/1", term "業務の種類" paraphrase "銀行業、銀行代理業その他の内閣府令で定める業務" en "type of business"] «銀行法».«第五十二条の二十一の三の取引».«第五十二条の二十一の三の顧客の利益が害されるおそれのある業務の種類»
+attribute [provision "52_21_3/1", term "措置の対象とされている" paraphrase "体制の整備その他必要な措置" en "is covered by the systems and other measures"] «銀行法».«第五十二条の二十一の三の取引».«第五十二条の二十一の三の取引が措置の対象とされている»
 
 /-- 第一項: 顧客の利益の保護のための体制の整備を行う銀行持株会社に関する事実。 -/
 @[provision "52_21_3/1"]
@@ -96,6 +100,7 @@ structure «第五十二条の二十一の三の銀行持株会社の事実» wh
   ための体制の整備その他必要な措置を講じているか（判断を要する事項）。 -/
   «第五十二条の二十一の三の体制の整備その他必要な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_21_3/1", term "銀行持株会社" en "bank holding company"] «銀行法».«第五十二条の二十一の三の銀行持株会社の事実».«第五十二条の二十一の三の銀行持株会社の番号»
 
 /-! ## 第二項 親金融機関等 -/
 
@@ -103,7 +108,7 @@ structure «第五十二条の二十一の三の銀行持株会社の事実» wh
 -- PLACEHOLDER 357CO0000000040:16_2_2/1 «第五十二条の二十一の三第二項の政令で定める者»
 /-- 第二項: 当該銀行持株会社と密接な関係を有する者として政令で定める者（銀行法施行令第十六条の二の二
 第一項）。同令が本条を参照するので入力とする。 -/
-@[provision "52_21_3/2", term "銀行持株会社と密接な関係を有する者として政令で定める者（親金融機関等）"
+@[provision "52_21_3/2", term "銀行持株会社と密接な関係を有する者として政令で定める者" context "親金融機関等"
     en "person specified by Cabinet Order as closely related to the bank holding company (parent financial institution)"
     status "delegated"]
 def «第五十二条の二十一の三第二項の政令で定める者» (f : «第五十二条の二十一の三の金融機関等の事実») :
@@ -118,7 +123,7 @@ instance (f : «第五十二条の二十一の三の金融機関等の事実») 
 -- PLACEHOLDER 357CO0000000040:16_2_2/2 «第五十二条の二十一の三第二項の政令で定める金融業を行う者»
 /-- 第二項: その他政令で定める金融業を行う者（銀行法施行令第十六条の二の二第二項。同令が本条を参照するので
 入力）。 -/
-@[provision "52_21_3/2", term "政令で定める金融業を行う者（銀行持株会社の親金融機関等）"
+@[provision "52_21_3/2", term "政令で定める金融業を行う者" context "銀行持株会社の親金融機関等"
     en "person engaged in financial business specified by Cabinet Order (parent financial institution of a bank holding company)"
     status "delegated"]
 def «第五十二条の二十一の三第二項の政令で定める金融業を行う者»
@@ -155,7 +160,7 @@ instance (p : «主体») (f : «第五十二条の二十一の三の金融機�
 /-- 第二項: 前項の「親金融機関等」とは、銀行持株会社 h の総株主の議決権の過半数を保有している者その他の
 当該銀行持株会社と密接な関係を有する者として政令で定める者のうち、銀行、金融商品取引業者、保険会社その他
 政令で定める金融業を行う者をいう。h は銀行持株会社であり、p は事実 f を持つ者（番号が一致する。）。 -/
-@[provision "52_21_3/2", term "親金融機関等（銀行持株会社）"
+@[provision "52_21_3/2", term "親金融機関等" context "銀行持株会社"
     en "parent financial institution, etc. (of a bank holding company)"]
 def «銀行持株会社の親金融機関等» (w : «関係者») (h p : «主体»)
     (f : «第五十二条の二十一の三の金融機関等の事実») : Prop :=
@@ -174,7 +179,7 @@ instance (w : «関係者») (h p : «主体») (f : «第五十二条の二十�
 -- PLACEHOLDER 357CO0000000040:16_2_2/3 «第五十二条の二十一の三第三項の政令で定める者»
 /-- 第三項: 当該銀行持株会社と密接な関係を有する者として政令で定める者（銀行法施行令第十六条の二の二
 第三項。同令が本条を参照するので入力）。 -/
-@[provision "52_21_3/3", term "銀行持株会社と密接な関係を有する者として政令で定める者（子金融機関等）"
+@[provision "52_21_3/3", term "銀行持株会社と密接な関係を有する者として政令で定める者" context "子金融機関等"
     en "person specified by Cabinet Order as closely related to the bank holding company (subsidiary financial institution)"
     status "delegated"]
 def «第五十二条の二十一の三第三項の政令で定める者» (f : «第五十二条の二十一の三の金融機関等の事実») :
@@ -189,7 +194,7 @@ instance (f : «第五十二条の二十一の三の金融機関等の事実») 
 -- PLACEHOLDER 357CO0000000040:16_2_2/4 «第五十二条の二十一の三第三項の政令で定める金融業を行う者»
 /-- 第三項: その他政令で定める金融業を行う者（銀行法施行令第十六条の二の二第四項。同令が本条を参照するので
 入力）。 -/
-@[provision "52_21_3/3", term "政令で定める金融業を行う者（銀行持株会社の子金融機関等）"
+@[provision "52_21_3/3", term "政令で定める金融業を行う者" context "銀行持株会社の子金融機関等"
     en "person engaged in financial business specified by Cabinet Order (subsidiary financial institution of a bank holding company)"
     status "delegated"]
 def «第五十二条の二十一の三第三項の政令で定める金融業を行う者»
@@ -228,7 +233,7 @@ instance (w : «関係者») (h p : «主体») (f : «第五十二条の二十�
 /-- 第三項: 第一項の「子金融機関等」とは、銀行持株会社 h が総株主等の議決権の過半数を保有している者その他
 の当該銀行持株会社と密接な関係を有する者として政令で定める者のうち、銀行（当該銀行持株会社の子会社である
 銀行を除く。）、金融商品取引業者、保険会社その他政令で定める金融業を行う者をいう。h は銀行持株会社である。 -/
-@[provision "52_21_3/3", term "子金融機関等（銀行持株会社）"
+@[provision "52_21_3/3", term "子金融機関等" context "銀行持株会社"
     en "subsidiary financial institution, etc. (of a bank holding company)"]
 def «銀行持株会社の子金融機関等» (w : «関係者») (h p : «主体»)
     (f : «第五十二条の二十一の三の金融機関等の事実») : Prop :=
@@ -317,7 +322,7 @@ instance (x : «第五十二条の二十一の三の銀行持株会社の事実�
 -- PLACEHOLDER 357M50000040010:34_14_6 «第五十二条の二十一の三第一項の内閣府令で定める業務»
 /-- 第一項括弧書: 銀行業、銀行代理業その他の内閣府令で定める業務（銀行法施行規則第三十四条の十四の六。
 同条が本条を参照するので入力）。 -/
-@[provision "52_21_3/1", term "銀行業、銀行代理業その他の内閣府令で定める業務（銀行持株会社）"
+@[provision "52_21_3/1", term "銀行業、銀行代理業その他の内閣府令で定める業務" context "銀行持株会社"
     en "banking business, bank agency service and other business specified by Cabinet Office Ordinance (bank holding company)"
     status "delegated"]
 def «第五十二条の二十一の三第一項の内閣府令で定める業務» (k : «第五十二条の二十一の三の業務の種類») :
@@ -363,8 +368,7 @@ instance (x : «第五十二条の二十一の三の銀行持株会社の事実�
 /-- 第一項: 銀行持株会社は、…顧客の利益が不当に害されることのないよう、内閣府令で定めるところにより、当該
 業務に関する情報を適正に管理し、かつ、当該業務の実施状況を適切に監視するための体制の整備その他必要な措置
 を講じなければならない。期限の定めのない継続的な義務。 -/
-@[provision "52_21_3/1", term "顧客の利益の保護のための体制整備（銀行持株会社）"
-    en "establishment of systems for protecting customers' interests (bank holding company)"]
+@[provision "52_21_3/1", term "体制の整備その他必要な措置を講じなければならない" context "銀行持株会社" en "must establish systems and take other necessary measures"]
 def «第五十二条の二十一の三第一項の措置義務» (x : «第五十二条の二十一の三の銀行持株会社の事実») :
     Option Deadline :=
   if «第五十二条の二十一の三の銀行持株会社である» x then some .continuing else none
@@ -372,9 +376,7 @@ def «第五十二条の二十一の三第一項の措置義務» (x : «第五�
 /-- 第一項: 内閣府令で定めるところにより、情報を適正に管理し、実施状況を適切に監視するための体制の整備その他
 必要な措置を講じている（「不当に」「適正に」「適切に」「必要な」を含む判断を要する事項）。 -/
 @[provision "52_21_3/1",
-    term "情報を適正に管理し実施状況を適切に監視するための体制の整備その他必要な措置（銀行持株会社）"
-    en "system for proper management of information and appropriate monitoring of operations and other necessary measures (bank holding company)"
-    status "open"]
+    term "当該業務に関する情報を適正に管理し、かつ、当該業務の実施状況を適切に監視するための体制の整備その他必要な措置" context "銀行持株会社" en "system for properly managing information on the business and appropriately monitoring its conduct, and other necessary measures" status "open"]
 def «第五十二条の二十一の三の体制の整備その他必要な措置を講じている»
     (x : «第五十二条の二十一の三の銀行持株会社の事実») : Prop :=
   x.«第五十二条の二十一の三の体制の整備その他必要な措置を講じている» = true

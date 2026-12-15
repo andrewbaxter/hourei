@@ -138,8 +138,7 @@ def «第十六条の四_取締役等が常務に従事する他の会社» (r :
 
 /-- 表（第五十二条の十九第一項）: 銀行持株会社（銀行を子会社とする外国の持株会社）の常務に従事する取締役若しくは
 執行役又はこれらに類する職にある者。 -/
-@[provision "16_4/1", term "銀行持株会社の常務に従事する取締役若しくは執行役又はこれらに類する職にある者"
-    en "director, executive officer or person in a similar position engaged in the ordinary business"]
+@[provision "16_4/1", term "銀行持株会社の常務に従事する取締役若しくは執行役又はこれらに類する職にある者" paraphrase "法の規定の適用についての技術的読替え" en "director, executive officer or person in a similar position engaged in the ordinary business"]
 def «第十六条の四_常務に従事する取締役等» (w : «関係者») (x : «第五十二条の十九の事実»)
     (r : «第十六条の四_外国の持株会社の取締役等») : Prop :=
   «第十六条の四_銀行を子会社とする外国の持株会社» w («第五十二条の十九の対象の会社» x) ∧
@@ -275,6 +274,7 @@ structure «第十六条の四_定款に準ずる定めの事実» where
   /-- 当該持株会社が定款に準ずる定め（外国の法令に準拠して設立された会社の定款に相当する定め）に違反したか。 -/
   «第十六条の四_定款に準ずる定めに違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_4/1", term "定款に準ずる定めに違反した" paraphrase "法の規定の適用についての技術的読替え" en "has violated provisions equivalent to articles of incorporation"] «銀行法施行令».«第十六条の四_定款に準ずる定めの事実».«第十六条の四_定款に準ずる定めに違反した»
 
 /-- 表（第五十二条の三十四第一項）: 銀行持株会社（銀行を子会社とする外国の持株会社）が法令、定款若しくはこれに
 準ずる定め若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をしたとき。 -/
@@ -347,6 +347,8 @@ structure «第十六条の四_第六十三条第七号の事実» where
   /-- 当該命令に違反したか。 -/
   «第十六条の四_第六十三条第七号_命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_4/1", term "第五十二条の三十四第一項の規定による命令" paraphrase "法の規定の適用についての技術的読替え" en "order received under Article 52-34(1) of the Act"] «銀行法施行令».«第十六条の四_第六十三条第七号の事実».«第十六条の四_第六十三条第七号_受けた命令»
+attribute [provision "16_4/1", term "命令に違反した" paraphrase "法の規定の適用についての技術的読替え" en "has violated the order"] «銀行法施行令».«第十六条の四_第六十三条第七号の事実».«第十六条の四_第六十三条第七号_命令に違反した»
 
 /-- 表（第六十三条第七号）: 第五十二条の三十四第一項の規定による命令のうち、取締役、執行役、会計参与、監査役若しく
 は会計監査人若しくはこれらに類する職にある者の解任又は業務の全部若しくは一部の停止の命令を除くもの（その他監督
@@ -418,6 +420,7 @@ structure «第十六条の四_第六十五条の事実» where
   /-- 当該行為の時に、過料に処せられるかを判断する者が当該持株会社において就いていた職。 -/
   «第十六条の四_第六十五条_その者の職» : «第十六条の四_外国の持株会社における職»
   deriving Repr, DecidableEq
+attribute [provision "16_4/1", term "過料に処せられる者の職" paraphrase "法の規定の適用についての技術的読替え" en "position held in the holding company at the time of the act"] «銀行法施行令».«第十六条の四_第六十五条の事実».«第十六条の四_第六十五条_その者の職»
 
 /-- 表（第六十五条）: 第六十五条各号のいずれかに該当する行為に関する事実。 -/
 @[provision "16_4/1"]
@@ -425,10 +428,10 @@ structure «第十六条の四_第六十五条各号の行為の事実» where
   /-- 当該持株会社がした行為の、第六十五条第一項各号（第一号〜第二十一号）の事案。 -/
   «第十六条の四_第六十五条第一項各号の事案» : List «第六十五条第一項各号の事案»
   deriving Repr, DecidableEq
+attribute [provision "16_4/1", term "法第六十五条第一項各号の事案" paraphrase "法の規定の適用についての技術的読替え" en "case under the items of Article 65(1) of the Act"] «銀行法施行令».«第十六条の四_第六十五条各号の行為の事実».«第十六条の四_第六十五条第一項各号の事案»
 
 /-- 法第六十五条各号のいずれかに該当する（事案のいずれかが同条第一項各号のいずれかに該当する。）。 -/
-@[provision "16_4/1", term "第六十五条各号のいずれかに該当する場合"
-    en "cases falling under any item of Article 65 of the Banking Act"]
+@[provision "16_4/1", term "法第六十五条各号のいずれかに該当する" paraphrase "法の規定の適用についての技術的読替え" en "falls under any item of Article 65 of the Act"]
 def «第十六条の四_第六十五条各号のいずれかに該当する» (a : «第十六条の四_第六十五条各号の行為の事実») : Prop :=
   ∃ e ∈ a.«第十六条の四_第六十五条第一項各号の事案», «第六十五条第一項各号のいずれかに該当する» e
 

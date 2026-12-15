@@ -60,6 +60,10 @@ structure «第十三条の二の取引又は行為» where
   /-- ただし書: 内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けたか。 -/
   «第十三条の二の要件を満たすものとしての承認を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_2/1", term "相手方の別" paraphrase "又はその特定関係者の顧客" en "whether the counterparty is the specified related party or its customer"] «銀行法».«第十三条の二の取引又は行為».«第十三条の二の相手方の別»
+attribute [provision "13_2/1", term "特定関係者" en "specified related party concerned"] «銀行法».«第十三条の二の取引又は行為».«第十三条の二の相手方に係る特定関係者の番号»
+attribute [provision "13_2/1", term "やむを得ない理由がある場合において、内閣総理大臣の承認を受けた" en "has obtained the Prime Minister's approval on the ground of unavoidable reasons"] «銀行法».«第十三条の二の取引又は行為».«第十三条の二のやむを得ない理由による承認を受けた»
+attribute [provision "13_2/1", term "内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けた" en "has obtained the Prime Minister's approval as meeting the requirements specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為».«第十三条の二の要件を満たすものとしての承認を受けた»
 
 /-! ## 特定関係者 -/
 
@@ -72,7 +76,7 @@ instance (w : «関係者») (b q : «主体») : Decidable («第十三条の�
   unfold «第十三条の二_銀行持株会社の子会社»; infer_instance
 
 /-- 第一項括弧書: 当該銀行と政令で定める特殊の関係のある者（銀行法施行令第四条の二）。 -/
-@[provision "13_2/1", term "政令で定める特殊の関係のある者（特定関係者）"
+@[provision "13_2/1", term "政令で定める特殊の関係のある者" context "特定関係者"
     en "person in a special relationship specified by Cabinet Order"]
 def «第十三条の二の政令で定める特殊の関係のある者» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (b q : «主体») : Prop :=
@@ -160,7 +164,7 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
 /-! ## ただし書 -/
 
 /-- ただし書: 当該取引又は行為をすることにつき内閣府令で定めるやむを得ない理由がある（委任事項）。 -/
-@[provision "13_2/1", term "内閣府令で定めるやむを得ない理由（特定関係者との取引）"
+@[provision "13_2/1", term "内閣府令で定めるやむを得ない理由" context "特定関係者との取引"
     en "unavoidable reason specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の二の内閣府令で定めるやむを得ない理由» (t : «第十三条の二の取引又は行為») : Prop :=
   t.«第十三条の二の内閣府令で定めるやむを得ない理由がある» = true
@@ -221,8 +225,7 @@ instance (w : «関係者») (b : «主体») (t : «第十三条の二の取引
 /-- 第一項: 銀行は、その特定関係者又はその特定関係者の顧客との間で、次に掲げる取引又は行為をしては
 ならない。ただし、ただし書の承認を受けたときは、この限りでない。銀行 b が取引又は行為 t をすることが
 この禁止に違反する。 -/
-@[provision "13_2/1", term "特定関係者との間の取引等の禁止"
-    en "prohibition of transactions with specified related parties"]
+@[provision "13_2/1", term "次に掲げる取引又は行為をしてはならない" en "prohibition of transactions with specified related parties"]
 def «第十三条の二第一項に違反する» (w : «関係者») (x : «銀行法施行令».«特定関係者の判断の事実»)
     (b : «主体») (t : «第十三条の二の取引又は行為») : Prop :=
   «銀行» b ∧

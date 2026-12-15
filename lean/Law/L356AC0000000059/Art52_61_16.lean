@@ -48,15 +48,15 @@ structure «第五十二条の六十一の十六の命令の事実» where
   限つて問う。 -/
   «第五十二条の六十一の十六_命ずる措置が監督上必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_16/1", term "業務の内容及び方法の変更その他監督上必要な措置" en "measure ordered"] «銀行法».«第五十二条の六十一の十六の命令の事実».«第五十二条の六十一の十六_命ずる措置»
+attribute [provision "52_61_16/1", term "監督上必要な措置である" paraphrase "監督上必要な措置" en "is a measure necessary for supervision"] «銀行法».«第五十二条の六十一の十六の命令の事実».«第五十二条の六十一の十六_命ずる措置が監督上必要である»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき
 （判断を要する事項）。 -/
 @[provision "52_61_16/1",
-    term "業務改善命令について電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき"
-    en "when deemed necessary for a business improvement order to ensure the sound and appropriate operation of electronic payment intermediary services"
-    status "open"]
+    term "電子決済等代行業の健全かつ適切な運営を確保するため必要があると認める" context "第五十二条の六十一の十六" en "is deemed necessary to ensure the sound and appropriate operation of the electronic payment intermediary services" status "open"]
 def «第五十二条の六十一の十六の必要があると認める» (x : «第五十二条の六十一の十六の命令の事実») : Prop :=
   x.«第五十二条の六十一の十六_電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めた»
 
@@ -65,7 +65,7 @@ instance (x : «第五十二条の六十一の十六の命令の事実») :
   unfold «第五十二条の六十一の十六の必要があると認める»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_61_16/1", term "その必要の限度において（第五十二条の六十一の十六）"
+@[provision "52_61_16/1", term "その必要の限度において" context "第五十二条の六十一の十六"
     en "to the extent necessary (Article 52-61-16)" status "open"]
 def «第五十二条の六十一の十六の必要の限度において» (x : «第五十二条の六十一の十六の命令の事実») : Prop :=
   x.«第五十二条の六十一の十六_命令がその必要の限度においてのものである»
@@ -75,7 +75,7 @@ instance (x : «第五十二条の六十一の十六の命令の事実») :
   unfold «第五十二条の六十一の十六の必要の限度において»; infer_instance
 
 /-- 第一項: 監督上必要な措置（判断を要する事項）。業務の内容及び方法の変更は、その例示として常に含まれる。 -/
-@[provision "52_61_16/1", term "監督上必要な措置（第五十二条の六十一の十六）"
+@[provision "52_61_16/1", term "監督上必要な措置" context "第五十二条の六十一の十六"
     en "measures necessary for supervisory purposes (Article 52-61-16)" status "open"]
 def «第五十二条の六十一の十六の監督上必要な措置» (x : «第五十二条の六十一の十六の命令の事実») : Prop :=
   x.«第五十二条の六十一の十六_命ずる措置» = .«業務の内容及び方法の変更» ∨
@@ -88,8 +88,7 @@ instance (x : «第五十二条の六十一の十六の命令の事実») :
 /-- 第一項: 内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要がある
 と認めるときは、当該電子決済等代行業者に対し、その必要の限度において、業務の内容及び方法の変更その他監督上
 必要な措置を命ずることができる。 -/
-@[provision "52_61_16/1", term "電子決済等代行業者に対する業務改善命令"
-    en "business improvement order to an electronic payment intermediary service provider"]
+@[provision "52_61_16/1", term "監督上必要な措置を命ずる" context "電子決済等代行業者" en "business improvement order to an electronic payment intermediary service provider"]
 def «第五十二条の六十一の十六_監督上必要な措置を命ずることができる»
     (x : «第五十二条の六十一の十六の命令の事実») : Prop :=
   «電子決済等代行業者» x.«第五十二条の六十一の十六_業務改善命令を受ける電子決済等代行業者» ∧

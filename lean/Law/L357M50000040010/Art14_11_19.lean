@@ -34,6 +34,7 @@ structure «第十四条の十一の十九_手数料等の種類» where
   含む。）の概要を表示したか。 -/
   «第十四条の十一の十九_種類ごとの金額若しくは上限額又は計算方法の概要を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_19/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has displayed an outline of the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第十四条の十一の十九_手数料等の種類».«第十四条の十一の十九_種類ごとの金額若しくは上限額又は計算方法の概要を表示した»
 
 /-- 第一項: 銀行がする一の広告等と、それに表示した手数料等に関する事項。 -/
 @[provision "14_11_19/1"]
@@ -52,6 +53,9 @@ structure «第十四条の十一の十九の対価の表示» where
   /-- ただし書: これらの表示をすることができない理由を表示したか。 -/
   «第十四条の十一の十九_表示をすることができない理由を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_19/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の十九の対価の表示».«第十四条の十一の十九_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "14_11_19/1", term "表示をすることができない旨を表示した" paraphrase "その旨及びその理由" en "has displayed that the display cannot be made"] «銀行法施行規則».«第十四条の十一の十九の対価の表示».«第十四条の十一の十九_表示をすることができない旨を表示した»
+attribute [provision "14_11_19/1", term "表示をすることができない理由を表示した" paraphrase "その旨及びその理由" en "has displayed the reason why the display cannot be made"] «銀行法施行規則».«第十四条の十一の十九の対価の表示».«第十四条の十一の十九_表示をすることができない理由を表示した»
 
 /-! ## 第一項 -/
 
@@ -75,8 +79,7 @@ instance (x : «第十四条の十一の十九の対価の表示») :
   unfold «第十四条の十一の十九_種類ごとの金額等及び合計額等を表示した»; infer_instance
 
 /-- 第一項ただし書: これらの表示をすることができない場合（判断を要する）。 -/
-@[provision "14_11_19/1", term "手数料等の表示をすることができない場合"
-    en "case where the fees, etc. cannot be indicated" status "open"]
+@[provision "14_11_19/1", term "これらの表示をすることができない場合" en "case where the fees, etc. cannot be indicated" status "open"]
 def «第十四条の十一の十九_表示をすることができない場合» (x : «第十四条の十一の十九の対価の表示») : Prop :=
   x.«第十四条の十一の十九_これらの表示をすることができない» = true
 
@@ -98,8 +101,7 @@ instance (x : «第十四条の十一の十九の対価の表示») :
 関する事項）は、手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法の概要及び当該金額の合計額若しくは
 その上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及び
 その理由とする。特定預金等契約の広告等において、それを表示した。 -/
-@[provision "14_11_19/1", term "特定預金等契約に関して顧客が支払うべき対価に関する事項として内閣府令で定めるもの"
-    en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法施行令».«第四条の五第一項第一号の事項を表示した»]
+@[provision "14_11_19/1", term "特定預金等契約に関して顧客が支払うべき対価に関する事項として内閣府令で定めるもの" paraphrase "令第四条の五第一項第一号に規定する内閣府令で定めるもの" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法施行令».«第四条の五第一項第一号の事項を表示した»]
 def «第十四条の十一の十九の対価に関する事項を表示した» (x : «第十四条の十一の十九の対価の表示») : Prop :=
   «第四条の五_特定預金等契約の広告等» x.«第十四条の十一の十九_広告の事実» ∧
   (if «第十四条の十一の十九_表示をすることができない場合» x then

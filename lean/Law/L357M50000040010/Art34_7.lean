@@ -30,8 +30,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第三十四条の七: 銀行の主要株主基準値以上の数の議決権の保有者になろうとする場合の予備審査の求め一件に
 関する事実。 -/
-@[provision "34_7/1", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする場合の予備審査"
-    en "preliminary examination for becoming a holder of bank voting rights at or above the major shareholder threshold"]
+@[provision "34_7/1", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする場合の予備審査" paraphrase "予備審査を求める" en "preliminary examination for becoming a holder of bank voting rights at or above the major shareholder threshold"]
 structure «第三十四条の七の予備審査の求め» where
   /-- 予備審査のために提出した書面について問う、前条の認可の申請の事実（法第五十二条の九の事実、
   認可を受けようとするか、金融庁長官に提出したか、添付した書面等）。「認可申請書」は予備審査の書面と

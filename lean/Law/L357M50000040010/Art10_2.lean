@@ -65,7 +65,7 @@ def «第十条の二_子会社等の番号» (w : «関係者») (p : «主体�
 /-- 第二項: 前項各号に規定する「子会社等」とは、親会社等によりその総株主等の議決権の百分の五十を超える
 議決権を保有されている他の法人等をいう。この場合において、子会社等が保有する議決権は、当該子会社等の
 親会社等が保有する議決権とみなす。c は p の子会社等である。 -/
-@[provision "10_2/2", term "子会社等（外国銀行代理業務の委託の届出）"
+@[provision "10_2/2", term "子会社等" context "外国銀行代理業務の委託の届出"
     en "subsidiary entity, etc. (notification of entrustment to foreign banks)"]
 def «第十条の二_子会社等» (w : «関係者») (p c : «主体») : Prop :=
   c.«番号» ∈ «第十条の二_子会社等の番号» w p
@@ -75,7 +75,7 @@ instance (w : «関係者») (p c : «主体») : Decidable («第十条の二_�
 
 /-- 第二項: 前項第四号に規定する「親会社等」とは、他の法人等の総株主等の議決権の百分の五十を超える
 議決権を保有する法人等をいう（子会社等の議決権のみなしを含む。）。p は c の親会社等である。 -/
-@[provision "10_2/2", term "親会社等（外国銀行代理業務の委託の届出）"
+@[provision "10_2/2", term "親会社等" context "外国銀行代理業務の委託の届出"
     en "parent entity, etc. (notification of entrustment to foreign banks)"]
 def «第十条の二_親会社等» (w : «関係者») (p c : «主体») : Prop :=
   «民法».«法人» p.«人» ∧ «第十条の二_子会社等» w p c
@@ -87,7 +87,7 @@ instance (w : «関係者») (p c : «主体») : Decidable («第十条の二_�
 
 /-- 第一項第一号括弧書: 「外国銀行」とは、外国の法令に準拠して外国において銀行業を営む者をいう
 （第一項において同じ。）。 -/
-@[provision "10_2/1/1", term "外国銀行（第十条の二第一項）" en "foreign bank (Article 10-2(1))"]
+@[provision "10_2/1/1", term "外国銀行" context "第十条の二第一項" en "foreign bank (Article 10-2(1))"]
 def «第十条の二第一項_外国銀行» (y : «銀行法施行令».«特殊関係者の判定に関係する者») : Prop :=
   «外国において銀行業を営む者» y
 
@@ -211,6 +211,9 @@ structure «第十条の二_委託契約の届出» where
   /-- 届出書に添付した書面。 -/
   «第十条の二_委託契約の届出書に添付した書面» : List «第十条の二_届出書の添付書面»
   deriving Repr, DecidableEq
+attribute [provision "10_2/3", term "委託契約の締結又は終了の別" paraphrase "次の各号に掲げる場合の区分" en "whether the entrustment contract is to be concluded or terminated"] «銀行法施行規則».«第十条の二_委託契約の届出».«第十条の二_委託契約の締結又は終了»
+attribute [provision "10_2/3", term "届出書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第十条の二_委託契約の届出».«第十条の二_委託契約の届出書を提出した先»
+attribute [provision "10_2/3", term "届出書に添付した書面" paraphrase "当該各号に定める書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«第十条の二_委託契約の届出».«第十条の二_委託契約の届出書に添付した書面»
 
 /-- 第三項: 銀行 b が、法第八条第四項の規定による届出をしようとする（同項の届出義務が生じる。）。 -/
 @[provision "10_2/3"]
@@ -366,8 +369,7 @@ instance (b : «主体») (x : «第十条の二_委託契約の届出») : Deci
 /-- 第三項: 銀行は、法第八条第四項の規定による届出をしようとするときは、届出書に、次の各号に掲げる場合の
 区分に応じ当該各号に定める書面を添付して金融庁長官等に提出しなければならない。届出は同項により
 あらかじめ（委託契約の締結又は終了の日までに）する。 -/
-@[provision "10_2/3", term "外国銀行代理業者との委託契約の届出書の提出義務"
-    en "duty to file the notification of entrustment contracts with foreign bank agents"]
+@[provision "10_2/3", term "外国銀行代理業者との委託契約の届出書の提出義務" paraphrase "金融庁長官等に提出しなければならない" en "duty to file the notification of entrustment contracts with foreign bank agents"]
 def «第十条の二第三項の提出義務» (w : «関係者») (b : «主体») (x : «第十条の二_委託契約の届出») :
     Option Deadline :=
   if «第十条の二第三項の届出をしようとする» w b x then

@@ -47,6 +47,9 @@ structure «第三十四条の二の十の期限日の定め» where
   あるか（判断事項）。 -/
   «第三十四条の二の十_営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_10/1", term "外国銀行代理銀行が定めた一定の日" paraphrase "外国銀行代理銀行が一定の日を定め" en "fixed date set by the foreign bank agency bank"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_外国銀行代理銀行が定めた一定の日»
+attribute [provision "34_2_10/1", term "当該日を公表している" paraphrase "次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している" en "has made the date public"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_当該日を公表している»
+attribute [provision "34_2_10/1", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している" en "has made public that the date specified in the following paragraph is the expiry date"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_次項に規定する日を期限日とする旨を公表している»
 
 /-! ## 第一項 -/
 
@@ -86,8 +89,7 @@ instance (x : «第三十四条の二の十の期限日の定め») :
 は、外国銀行代理銀行が一定の日を定め、次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示
 その他の適切な方法により公表している場合とする。 -/
 @[provision "34_2_10/1",
-  term "期限日を一年を経過する日前の日とすることができる内閣府令で定める場合（外国銀行代理銀行）"
-    en "case in which the expiry date may precede the one-year date (foreign bank agency bank)"]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合" en "case in which the expiry date may precede the one-year date (foreign bank agency bank)"]
 def «第三十四条の二の十第一項の場合» (x : «第三十四条の二の十の期限日の定め») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» x.«第三十四条の二の十_日を定めた者の外国銀行代理業務» ∧
   «第三十四条の二の十第一項第一号の事項を公表している» x ∧
@@ -122,8 +124,7 @@ def «第三十四条の二の十_一年以内の定めた日のうち最も遅�
 の日のうち最も遅い日とする。前項の場合に当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。
 r は申出（承諾日は申出を承諾した日）。 -/
 @[provision "34_2_10/2",
-  term "期限日として内閣府令で定める日（外国銀行代理銀行）"
-    en "expiry date specified by Cabinet Office Ordinance (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の内閣府令で定める期限日»]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める日" en "expiry date specified by Cabinet Office Ordinance (foreign bank agency bank)", defines «銀行法».«第五十二条の二の五_特定投資家として取り扱う申出».«第五十二条の二の五_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の二の十第二項の内閣府令で定める日» (x : «第三十四条の二の十の期限日の定め»)
     (r : «第五十二条の二の五_特定投資家として取り扱う申出») : Option Date :=
   if «第三十四条の二の十第一項の場合» x then

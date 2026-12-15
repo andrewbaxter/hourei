@@ -56,6 +56,8 @@ structure «施行規則第十五条_営業所の事実» where
   適切な運営を確保するために必要となる事務を統括する営業所であるか。 -/
   «施行規則第十五条_危機管理に関する事務その他の事務を統括する営業所である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "15/1/1", term "営業所の区分" paraphrase "本店（外国銀行支店にあつては、法第四十七条第一項に規定する主たる外国銀行支店）" en "classification of the business office"] «銀行法施行規則».«施行規則第十五条_営業所の事実».«施行規則第十五条_営業所の所属»
+attribute [provision "15/1/2", term "銀行の危機管理に関する事務その他の銀行の業務の健全かつ適切な運営を確保するために必要となる事務を統括する" en "oversees the affairs necessary to ensure the sound and appropriate operation of the bank's business, including crisis management when a disaster or other event occurs"] «銀行法施行規則».«施行規則第十五条_営業所の事実».«施行規則第十五条_危機管理に関する事務その他の事務を統括する営業所である»
 
 /-- 第二項: 銀行がしようとする手続の別。 -/
 @[provision "15/2"]
@@ -94,6 +96,11 @@ structure «施行規則第十五条_提出の事実» where
   あるか。 -/
   «施行規則第十五条_理由書に顧客の利便に係る記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "15/2", term "提出した日" paraphrase "金融庁長官等に提出する" en "date of submission"] «銀行法施行規則».«施行規則第十五条_提出の事実».«施行規則第十五条_提出した日»
+attribute [provision "15/2", term "提出した先" paraphrase "金融庁長官等に提出する" en "authority to which it was submitted"] «銀行法施行規則».«施行規則第十五条_提出の事実».«施行規則第十五条_提出した先»
+attribute [provision "15/2", term "添付した書面" paraphrase "次に掲げる書面を添付して" en "documents attached"] «銀行法施行規則».«施行規則第十五条_提出の事実».«施行規則第十五条_添付した書面»
+attribute [provision "15/2/1/1", term "理由書に内国為替取引を処理する制度の運営に支障を及ぼすおそれがないことに係る記載がある" paraphrase "次に掲げる事項に係る記載がある" en "has a statement of reasons that addresses there being no risk of hindering the operation of the system for processing interbank domestic funds transfers"] «銀行法施行規則».«施行規則第十五条_提出の事実».«施行規則第十五条_理由書に内国為替制度の運営に係る記載がある»
+attribute [provision "15/2/1/2", term "理由書に営業所の顧客の利便を著しく損なわないことに係る記載がある" paraphrase "当該承認の申請又は届出に係る営業所の顧客の利便を著しく損なわないこと" en "has a statement of reasons that addresses the convenience of the business office's customers not being seriously impaired"] «銀行法施行規則».«施行規則第十五条_提出の事実».«施行規則第十五条_理由書に顧客の利便に係る記載がある»
 
 /-- 第四項: 令第五条第三項の規定による閲覧に供する措置の方法。 -/
 @[provision "15/4"]
@@ -122,6 +129,13 @@ structure «施行規則第十五条_掲示及び閲覧の事実» where
   /-- 第三号: 当該営業所の最寄りの営業所の名称、所在地及び電話番号その他の連絡先を公衆の閲覧に供したか。 -/
   «施行規則第十五条_最寄りの営業所の名称所在地及び連絡先を公衆の閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "15/5/1", term "店頭に掲示した休日" paraphrase "営業所の店頭に掲示する" en "holidays posted at the business office"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_店頭に掲示した休日»
+attribute [provision "15/5/1", term "公衆の閲覧に供した休日" paraphrase "公衆の閲覧に供する" en "holidays made available for public inspection"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_公衆の閲覧に供した休日»
+attribute [provision "15/5/2", term "実施期間を設定する" en "has set an implementation period"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_休日の実施期間を設定した»
+attribute [provision "15/5/2", term "休日の実施期間を店頭に掲示した" paraphrase "前号の休日の実施期間" en "has posted the implementation period of the holidays at the business office"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_実施期間を店頭に掲示した»
+attribute [provision "15/5/2", term "休日の実施期間を公衆の閲覧に供した" paraphrase "前号の休日の実施期間" en "has made the implementation period of the holidays available for public inspection"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_実施期間を公衆の閲覧に供した»
+attribute [provision "15/5/3", term "最寄りの営業所の名称、所在地及び電話番号その他の連絡先を店頭に掲示した" paraphrase "当該営業所の最寄りの営業所の名称、所在地及び電話番号その他の連絡先" en "has posted the name, location and telephone number or other contact details of the nearest business office at the business office"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_最寄りの営業所の名称所在地及び連絡先を店頭に掲示した»
+attribute [provision "15/5/3", term "最寄りの営業所の名称、所在地及び電話番号その他の連絡先を公衆の閲覧に供した" paraphrase "当該営業所の最寄りの営業所の名称、所在地及び電話番号その他の連絡先" en "has made the name, location and telephone number or other contact details of the nearest business office available for public inspection"] «銀行法施行規則».«施行規則第十五条_掲示及び閲覧の事実».«施行規則第十五条_最寄りの営業所の名称所在地及び連絡先を公衆の閲覧に供した»
 
 /-- 施行規則第十五条: 銀行の一の営業所の休日の承認・届出と掲示・閲覧に関する事実。 -/
 @[provision "15/2"]
@@ -148,6 +162,10 @@ structure «施行規則第十五条の事実» where
   /-- 第五項: 店頭への掲示と公衆の閲覧。 -/
   «施行規則第十五条_掲示及び閲覧» : «施行規則第十五条_掲示及び閲覧の事実»
   deriving Repr, DecidableEq
+attribute [provision "15/2", term "承認又は届出の別" paraphrase "承認申請書又は届出書" en "procedure sought (approval or notification)"] «銀行法施行規則».«施行規則第十五条の事実».«施行規則第十五条_しようとする手続»
+attribute [provision "15/2", term "休日としようとする最初の日" paraphrase "承認又は届出に係る" en "first day to be made a holiday"] «銀行法施行規則».«施行規則第十五条の事実».«施行規則第十五条_休日としようとする最初の日»
+attribute [provision "15/3", term "基準に適合するかどうかを審査する" en "has been examined by the Commissioner for conformity with the criteria"] «銀行法施行規則».«施行規則第十五条の事実».«施行規則第十五条_基準に適合するかどうかを審査した»
+attribute [provision "15/2/2", term "閲覧に供する措置の方法" en "method of the measure for public inspection"] «銀行法施行規則».«施行規則第十五条の事実».«施行規則第十五条_閲覧に供する措置の方法»
 
 /-! ## 第一項 内閣府令で定める営業所 -/
 
@@ -174,8 +192,7 @@ instance (o : «施行規則第十五条_営業所の事実») :
   unfold «施行規則第十五条第一項第二号_事務を統括する営業所»; infer_instance
 
 /-- 第一項: 令第五条第二項第二号に規定する内閣府令で定める営業所は、次に掲げるもの（第一号・第二号）とする。 -/
-@[provision "15/1", term "令第五条第二項第二号の内閣府令で定める営業所"
-    en "business offices specified under Article 5(2)(ii) of the Order"]
+@[provision "15/1", term "令第五条第二項第二号に規定する内閣府令で定める営業所" en "business offices specified under Article 5(2)(ii) of the Order"]
 def «施行規則第十五条第一項_内閣府令で定める営業所» (o : «施行規則第十五条_営業所の事実») : Prop :=
   «施行規則第十五条第一項第一号_本店» o ∨ «施行規則第十五条第一項第二号_事務を統括する営業所» o
 
@@ -276,8 +293,7 @@ instance (p : «施行規則第十五条_提出の事実») :
 /-- 第二項: 銀行は、令第五条第二項第二号の規定による承認を受けようとするとき、又は同項第三号の規定による届出
 （同号に規定する営業所を設置する際に当該営業所についてするものを除く。）をしようとするときは、承認申請書又は
 届出書に次に掲げる書面を添付して金融庁長官等に提出するものとする。休日としようとする日に先立つて提出する。 -/
-@[provision "15/2", term "休日の承認申請書又は届出書の提出"
-    en "filing of the application for approval or notification of business office holidays"]
+@[provision "15/2", term "休日の承認申請書又は届出書の提出" paraphrase "承認申請書又は届出書に次に掲げる書面を添付して金融庁長官等に提出する" en "filing of the application for approval or notification of business office holidays"]
 def «施行規則第十五条第二項の提出義務» (x : «施行規則第十五条の事実») : Option Deadline :=
   if «施行規則第十五条第二項_承認を受けようとする» x ∨ «施行規則第十五条第二項_届出をしようとする» x then
     some (.inAdvanceOf x.«施行規則第十五条_休日としようとする最初の日»)
@@ -311,8 +327,7 @@ instance (x : «施行規則第十五条の事実») : Decidable («施行規則
 
 /-- 第三項第一号: 金融機関相互間の内国為替取引を通信回線を用いて処理する制度の運営に支障を及ぼすおそれがない
 こと（判断に委ねられる。）。 -/
-@[provision "15/3/1", term "内国為替取引を処理する制度の運営に支障を及ぼすおそれがない"
-    en "no risk of hindering the interbank domestic funds transfer system" status "open"]
+@[provision "15/3/1", term "金融機関相互間の内国為替取引を通信回線を用いて処理する制度の運営に支障を及ぼすおそれがない" en "poses no risk of hindering the operation of the system for processing interbank domestic funds transfers through telecommunication lines" status "open"]
 def «施行規則第十五条第三項第一号_支障を及ぼすおそれがない» (x : «施行規則第十五条の事実») : Prop :=
   x.«施行規則第十五条_内国為替制度の運営に支障を及ぼすおそれがない» = true
 
@@ -331,7 +346,7 @@ instance (x : «施行規則第十五条の事実») :
   unfold «施行規則第十五条第三項第二号_顧客の利便を著しく損なわない»; infer_instance
 
 /-- 第三項各号: 次に掲げる基準（第一号・第二号）に適合する。 -/
-@[provision "15/3", term "休日の承認の審査基準" en "criteria for approval of business office holidays"]
+@[provision "15/3", term "次に掲げる基準に適合する" context "休日の承認" en "meets the criteria for approval of business office holidays"]
 def «施行規則第十五条第三項_基準に適合する» (x : «施行規則第十五条の事実») : Prop :=
   «施行規則第十五条第三項第一号_支障を及ぼすおそれがない» x ∧
   «施行規則第十五条第三項第二号_顧客の利便を著しく損なわない» x
@@ -341,7 +356,7 @@ instance (x : «施行規則第十五条の事実») : Decidable («施行規則
 
 /-- 第三項: 金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを審査
 するものとする（期限の定めがない。）。 -/
-@[provision "15/3", term "休日の承認の審査" en "examination of an application for approval of holidays"]
+@[provision "15/3", term "休日の承認の審査" paraphrase "基準に適合するかどうかを審査する" en "examination of an application for approval of holidays"]
 def «施行規則第十五条第三項の審査義務» (x : «施行規則第十五条の事実») : Option Deadline :=
   if «施行規則第十五条第三項_承認の申請があつた» x then some .continuing else none
 
@@ -357,7 +372,7 @@ instance (x : «施行規則第十五条の事実») : Decidable («施行規則
 /-! ## 第四項 閲覧に供する措置の方法 -/
 
 /-- 第四項: 当該銀行のウェブサイトに掲載する方法。 -/
-@[provision "15/4", term "ウェブサイトに掲載する方法（営業所の休日）"
+@[provision "15/4", term "ウェブサイトに掲載する方法" context "営業所の休日"
     en "posting on the bank's website (business office holidays)"]
 def «施行規則第十五条第四項_ウェブサイトに掲載する方法» (x : «施行規則第十五条の事実») : Prop :=
   x.«施行規則第十五条_閲覧に供する措置の方法» = .«ウェブサイトに掲載する方法»
@@ -368,8 +383,7 @@ instance (x : «施行規則第十五条の事実») :
 
 /-- 第四項: 銀行は、令第五条第三項の規定による閲覧に供する措置をするときは、当該銀行のウェブサイトに掲載する
 方法によりしなければならない（期限の定めがない。）。 -/
-@[provision "15/4", term "営業所の休日の閲覧に供する措置の方法"
-    en "method of making business office holidays available for public inspection"]
+@[provision "15/4", term "営業所の休日の閲覧に供する措置の方法" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "method of making business office holidays available for public inspection"]
 def «施行規則第十五条第四項の義務» (x : «施行規則第十五条の事実») : Option Deadline :=
   if («銀行法施行令».«第五条第三項_公衆の閲覧に供する義務» («施行規則第十五条_令第五条の事実» x)).isSome then
     some .continuing
@@ -444,8 +458,7 @@ instance (x : «施行規則第十五条の事実») :
 /-- 第五項: 銀行は、令第五条第二項第二号の規定による承認を受けたとき、又は同項第三号の規定による届出をしたとき
 は、次に掲げる事項を当該承認又は届出に係る営業所の店頭に掲示するとともに、前項に規定する方法により公衆の閲覧に
 供するものとする（期限の定めがない。）。 -/
-@[provision "15/5", term "休日の承認・届出後の掲示及び閲覧"
-    en "posting and public inspection after approval or notification of holidays"]
+@[provision "15/5", term "休日の承認又は届出後の掲示及び閲覧" paraphrase "次に掲げる事項を当該承認又は届出に係る営業所の店頭に掲示するとともに、前項に規定する方法により公衆の閲覧に供する" en "posting and public inspection after approval or notification of holidays"]
 def «施行規則第十五条第五項の義務» (x : «施行規則第十五条の事実») : Option Deadline :=
   if «施行規則第十五条第五項_承認を受け又は届出をした» x then some .continuing else none
 

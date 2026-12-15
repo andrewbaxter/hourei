@@ -59,6 +59,7 @@ structure «第三十四条の二の十三の申出をする者» where
   /-- その者が締結した契約。 -/
   «第三十四条の二の十三_締結した契約» : List «第三十四条の二の十三_締結した契約»
   deriving Repr, DecidableEq
+attribute [provision "34_2_13/1/2", term "締結した契約" paraphrase "その締結した商法第五百三十五条に規定する匿名組合契約" en "contract concluded"] «銀行法施行規則».«第三十四条の二の十三の申出をする者».«第三十四条の二の十三_締結した契約»
 
 /-! ## 第一項 匿名組合契約の営業者から除かれるもの -/
 
@@ -130,8 +131,7 @@ instance (x : «第三十四条の二の十三の申出をする者») :
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で
 定めるもの（匿名組合契約を締結した営業者である個人から除かれるもの）は、次に掲げる要件のいずれかに該当する
 ものとする。 -/
-@[provision "34_2_13/1", term "匿名組合契約を締結した営業者である個人から除かれる内閣府令で定めるもの"
-    en "persons excluded by Cabinet Office Ordinance from individual operators under silent partnership contracts"]
+@[provision "34_2_13/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定めるもの" en "persons excluded by Cabinet Office Ordinance from individual operators under silent partnership contracts"]
 def «第三十四条の二の十三第一項_内閣府令で定めるもの» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «民法».«個人» x.«第三十四条の二の十三_申出をする者の人» ∧
   «第三十四条の二の十三_匿名組合契約を締結した営業者» x ∧
@@ -235,8 +235,7 @@ instance (x : «第三十四条の二の十三の申出をする者») :
 
 /-- 第二項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で
 定める個人（匿名組合契約を締結した営業者である個人に類するもの）は、次に掲げる者（第一号又は第二号）とする。 -/
-@[provision "34_2_13/2", term "匿名組合契約を締結した営業者である個人に類するものとして内閣府令で定める個人"
-    en "individuals specified by Cabinet Office Ordinance as similar to individual operators under silent partnership contracts"]
+@[provision "34_2_13/2", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める個人" en "individuals specified by Cabinet Office Ordinance as similar to individual operators under silent partnership contracts"]
 def «第三十四条の二の十三第二項_内閣府令で定める個人» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «第三十四条の二の十三第二項第一号に掲げる者» x ∨ «第三十四条の二の十三第二項第二号に掲げる者» x
 

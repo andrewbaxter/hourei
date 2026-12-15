@@ -87,6 +87,10 @@ structure «立案等» where
   だけ問う。）。 -/
   «政令で定めるところにより諮問した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "36/1", term "立案等の対象" paraphrase "政令の制定若しくは改廃の立案をし、又は第九条の割合若しくは期間を定めようとする" en "subject of the drafting or determination"] «割賦販売法».«第三十六条».«立案等».«対象»
+attribute [provision "36/1", term "立案等をする日" paraphrase "立案をし、又は第九条の割合若しくは期間を定めようとするとき" en "date of the drafting or determination"] «割賦販売法».«第三十六条».«立案等».«立案等をする日»
+attribute [provision "36/1", term "消費経済審議会に諮問した日" paraphrase "消費経済審議会に諮問しなければならない" en "date of consultation with the Consumer Economy Council"] «割賦販売法».«第三十六条».«立案等».«消費経済審議会に諮問した日»
+attribute [provision "36/2", term "消費者委員会に諮問した日" paraphrase "消費経済審議会及び消費者委員会に諮問しなければならない" en "date of consultation with the Consumer Commission"] «割賦販売法».«第三十六条».«立案等».«消費者委員会に諮問した日»
 
 /-! ## 第一項 -/
 
@@ -94,8 +98,7 @@ structure «立案等» where
 含む。）、第三十三条の二第一項第三号、第三十五条の三の二十六第一項第二号、第三十五条の三の六十一第一号
 若しくは第四十条第十項（密接関係者の定めに係るものに限る。）に規定する政令の制定若しくは改廃の立案を
 し、又は第九条の割合若しくは期間を定めようとするとき。 -/
-@[provision "36/1", term "消費経済審議会への諮問を要する立案等"
-    en "drafting requiring consultation with the Consumer Economy Council"]
+@[provision "36/1", term "消費経済審議会への諮問を要する立案等" paraphrase "政令の制定若しくは改廃の立案をし、又は第九条の割合若しくは期間を定めようとする" en "drafting requiring consultation with the Consumer Economy Council"]
 def «第一項_諮問を要する立案等» (x : «立案等») : Prop :=
   x.«対象» ∈ [.«第七条の政令», .«第十一条第一号の政令», .«第十五条第一項第二号の政令»,
     .«第三十五条の三の六十二において準用する第十五条第一項第二号の政令»,
@@ -108,7 +111,7 @@ instance (x : «立案等») : Decidable («第一項_諮問を要する立案�
 
 /-- 第一項: 主務大臣は、前記の立案をし、又は定めようとするときは、（あらかじめ）消費経済審議会に
 諮問しなければならない。義務者: 主務大臣。 -/
-@[provision "36/1", term "消費経済審議会への諮問" en "consultation with the Consumer Economy Council"]
+@[provision "36/1", term "消費経済審議会への諮問" paraphrase "消費経済審議会に諮問しなければならない" en "consultation with the Consumer Economy Council"]
 def «第一項の義務» (x : «立案等») : Option Deadline :=
   if «第一項_諮問を要する立案等» x then some (.inAdvanceOf x.«立案等をする日») else none
 
@@ -125,8 +128,7 @@ instance (x : «立案等») : Decidable («第一項の義務を守った» x) 
 
 /-- 第二項: 第二条第五項若しくは第六項、第三十条の四第四項、第三十条の五第二項又は第三十五条の三の十九
 第四項に規定する政令の制定又は改廃の立案をしようとするとき。 -/
-@[provision "36/2", term "消費経済審議会及び消費者委員会への諮問を要する立案"
-    en "drafting requiring consultation with the Consumer Economy Council and the Consumer Commission"]
+@[provision "36/2", term "消費経済審議会及び消費者委員会への諮問を要する立案" paraphrase "政令の制定又は改廃の立案をしようとする" en "drafting requiring consultation with the Consumer Economy Council and the Consumer Commission"]
 def «第二項_諮問を要する立案» (x : «立案等») : Prop :=
   x.«対象» ∈ [.«第二条第五項の政令», .«第二条第六項の政令», .«第三十条の四第四項の政令»,
     .«第三十条の五第二項の政令», .«第三十五条の三の十九第四項の政令»]
@@ -135,7 +137,7 @@ instance (x : «立案等») : Decidable («第二項_諮問を要する立案»
   unfold «第二項_諮問を要する立案»; infer_instance
 
 /-- 第二項: 政令で定めるところにより（諮問の手続。委任事項。政令が符号化されるまでは入力）。 -/
-@[provision "36/2", term "政令で定めるところにより（消費経済審議会及び消費者委員会への諮問）"
+@[provision "36/2", term "政令で定めるところにより" context "消費経済審議会及び消費者委員会への諮問"
     en "as prescribed by Cabinet Order (consultation with the Council and the Commission)"
     status "delegated"]
 def «第二項_政令で定めるところにより» (x : «立案等») : Prop :=
@@ -146,8 +148,7 @@ instance (x : «立案等») : Decidable («第二項_政令で定めるとこ�
 
 /-- 第二項: 主務大臣は、前記の立案をしようとするときは、政令で定めるところにより、（あらかじめ）消費経済
 審議会及び消費者委員会に諮問しなければならない。義務者: 主務大臣。 -/
-@[provision "36/2", term "消費経済審議会及び消費者委員会への諮問"
-    en "consultation with the Consumer Economy Council and the Consumer Commission"]
+@[provision "36/2", term "消費経済審議会及び消費者委員会への諮問" paraphrase "消費経済審議会及び消費者委員会に諮問しなければならない" en "consultation with the Consumer Economy Council and the Consumer Commission"]
 def «第二項の義務» (x : «立案等») : Option Deadline :=
   if «第二項_諮問を要する立案» x then some (.inAdvanceOf x.«立案等をする日») else none
 

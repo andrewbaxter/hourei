@@ -44,6 +44,7 @@ structure «第一条の五_関連会社の純資産の帰属» where
   /-- 当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合。 -/
   «第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合» : Rat
   deriving Repr, DecidableEq
+attribute [provision "1_5/2/3", term "当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合" en "ratio of the portion of the associate's net assets attributable to the company"] «銀行法施行規則».«第一条の五_関連会社の純資産の帰属».«第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合»
 
 /-- 第二項各号: 財務諸表等規則第八条に定める、当該会社（自己）と他の会社等との関係の別（同規則による。）。 -/
 @[provision "1_5/2"]
@@ -64,6 +65,8 @@ structure «第一条の五_財務諸表等規則上の関係» where
   /-- 関係の別。 -/
   «第一条の五_関係の別» : «第一条の五_財務諸表等規則上の関係の別»
   deriving Repr, DecidableEq
+attribute [provision "1_5/2", term "連結する会社等" en "consolidated company, etc."] «銀行法施行規則».«第一条の五_財務諸表等規則上の関係».«第一条の五_関係の相手方の番号»
+attribute [provision "1_5/2", term "区分" en "category"] «銀行法施行規則».«第一条の五_財務諸表等規則上の関係».«第一条の五_関係の別»
 
 /-- 第二項第二号: 当該会社（自己）と他の者について、一の銀行に係る議決権の行使に関する財務諸表等規則第八条第六項
 第三号の関係。 -/
@@ -78,6 +81,8 @@ structure «第一条の五_議決権の行使に係る関係» where
   同意している者（財務諸表等規則第八条第六項第三号）となる者であるか。 -/
   «第一条の五_認められる者及び同意している者となる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1_5/2/2", term "認められる者及び同意している者となる者" en "person recognised as acting in concert, or consenting, in the exercise of voting rights"] «銀行法施行規則».«第一条の五_議決権の行使に係る関係».«第一条の五_議決権の行使に係る者の番号»
+attribute [provision "1_5/2/2", term "当該銀行" en "bank concerned"] «銀行法施行規則».«第一条の五_議決権の行使に係る関係».«第一条の五_議決権の行使に係る銀行の番号»
 
 /-- 第一項・第二項: 一の会社について本条の判断に用いる事実（法第二条・第三条の二の事実にないもの）。 -/
 @[provision "1_5/1"]
@@ -91,6 +96,8 @@ structure «第一条の五_会社の事実» where
   /-- 第二項第二号: 銀行に係る議決権の行使についての他の者との関係。 -/
   «第一条の五_議決権の行使に係る他の者との関係» : List «第一条の五_議決権の行使に係る関係»
   deriving Repr, DecidableEq
+attribute [provision "1_5/1", term "会社" paraphrase "作成するものとされる会社" en "company"] «銀行法施行規則».«第一条の五_会社の事実».«第一条の五_事実の属する会社の番号»
+attribute [provision "1_5/1", term "連結財務諸表提出会社である" paraphrase "連結財務諸表提出会社" en "is a company submitting consolidated financial statements"] «銀行法施行規則».«第一条の五_会社の事実».«第一条の五_連結財務諸表提出会社である»
 
 /-- 第二項括弧書: ある者の保有する一の銀行の議決権のうち、会社法第八百七十九条第三項の規定により議決権を有する
 ものとみなされる株式についての議決権の数。 -/
@@ -103,6 +110,9 @@ structure «第一条の五_保有するみなし議決権» where
   /-- 会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権の数。 -/
   «第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "1_5/2", term "議決権の保有者" paraphrase "当該会社の保有する当該銀行の特定議決権" en "holder of the voting rights"] «銀行法施行規則».«第一条の五_保有するみなし議決権».«第一条の五_みなし議決権の保有者の番号»
+attribute [provision "1_5/2", term "当該銀行" en "bank concerned"] «銀行法施行規則».«第一条の五_保有するみなし議決権».«第一条の五_みなし議決権に係る銀行の番号»
+attribute [provision "1_5/2", term "みなされる株式についての議決権の数" paraphrase "会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権" en "number of voting rights on shares deemed to carry voting rights under Article 879(3) of the Companies Act"] «銀行法施行規則».«第一条の五_保有するみなし議決権».«第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数»
 
 /-- 本条の判断に必要な事実: 法第三条の二の関係者と、会社ごとの事実、みなされる株式についての議決権の保有。 -/
 @[provision "1_5/1"]
@@ -134,7 +144,7 @@ def «第一条の五_第十三条の十の法人等の事実» (p : «主体»)
 
 /-- 第一項: 法第三条の二第一項第二号に規定する内閣府令で定めるところにより連結してその計算書類その他の書類を
 作成するものとされる会社は、連結財務諸表規則第二条第一号に規定する連結財務諸表提出会社とする。 -/
-@[provision "1_5/1", term "連結基準対象会社（施行規則）" en "company subject to consolidation standards (Ordinance)", defines «銀行法».«連結基準対象会社»]
+@[provision "1_5/1", term "連結してその計算書類その他の書類を作成するものとされる会社" en "company that prepares its financial documents on a consolidated basis", defines «銀行法».«連結基準対象会社»]
 def «第一条の五第一項_連結基準対象会社» (x : «第一条の五の事実») (p : «主体») : Prop :=
   «会社» p ∧
   ∃ f ∈ «第一条の五_事実» x p, «第十三条の十の連結財務諸表提出会社» («第一条の五_第十三条の十の法人等の事実» p f)
@@ -322,8 +332,7 @@ def «第一条の五_合算した特定議決権の数» (x : «第一条の五
 /-- 第二項: 法第三条の二第一項第二号に規定する内閣府令で定めるところにより計算される数（会社 p の銀行 b に対する
 実質的な影響力を表す数）は、合算した数に係る特定議決権比率を当該銀行の総株主の議決権の数に乗じて得た数とする。
 端数の処理は定められていない。 -/
-@[provision "1_5/2", term "実質的な影響力を表す数（施行規則）"
-    en "number representing substantial influence (Ordinance)", defines «銀行法».«三条の二_第二号に定める数»]
+@[provision "1_5/2", term "内閣府令で定めるところにより計算される数" en "number calculated as specified by Cabinet Office Order", defines «銀行法».«三条の二_第二号に定める数»]
 def «第一条の五第二項_計算される数» (x : «第一条の五の事実») (p b : «主体») : Rat :=
   «第一条の五_特定議決権比率» («第一条の五_合算した特定議決権の数» x p b) b * («総株主等の議決権» b : Rat)
 

@@ -41,6 +41,7 @@ structure «第十五条の三_他の変更報告書の計算の基礎» where
   /-- 計算の基礎となつた日における関係者（議決権の保有と総株主の議決権）。 -/
   «第十五条の三_他の変更報告書の計算の基礎となつた日の関係者» : «関係者»
   deriving Repr, DecidableEq
+attribute [provision "15_3/1", term "計算の基礎となつた日" en "date used as the basis of calculation"] «銀行法施行令».«第十五条の三_他の変更報告書の計算の基礎».«第十五条の三_他の変更報告書の計算の基礎となつた日»
 
 /-- 第十五条の三: 短期大量譲渡の基準の判断に関する事実。 -/
 @[provision "15_3/1"]
@@ -57,7 +58,7 @@ structure «第十五条の三の事実» where
 /-- 法第五十二条の二の十一第一項第一号の議決権保有割合を、計算の基礎となつた日の関係者 w において、保有者 k が
 番号 n の銀行又は銀行持株会社について保有する議決権の数と総株主の議決権の組（分子, 分母）として計算する。
 番号 n の者が関係者にいないか総株主の議決権が零であれば none（割合が定まらない。）。 -/
-@[provision "15_3/1", term "議決権保有割合（第十五条の三）" en "voting rights holding ratio (Article 15-3)"]
+@[provision "15_3/1", term "議決権保有割合" context "第十五条の三" en "voting rights holding ratio (Article 15-3)"]
 def «第十五条の三_議決権保有割合» (w : «関係者») (k : «銀行議決権の保有者の事実») (n : Nat) :
     Option (Nat × Nat) :=
   match w.«主体».find? (fun c => c.«番号» == n) with
@@ -122,7 +123,7 @@ def «第十五条の三_比べる議決権保有割合の一覧» (x : «第十
       x.«第十五条の三_変更報告書に係る変更».«変更に係る大量保有の事実».«大量保有に係る銀行又は銀行持株会社の番号»)
 
 /-- そのうち最も高いもの（分数 a/b と c/d は a·d と c·b で比べる。）。なければ none。 -/
-@[provision "15_3/1", term "最も高い議決権保有割合" en "highest voting rights holding ratio"]
+@[provision "15_3/1", term "最も高い議決権保有割合" paraphrase "のうち最も高いもの" en "highest voting rights holding ratio"]
 def «第十五条の三_最も高い議決権保有割合» (x : «第十五条の三の事実») : Option (Nat × Nat) :=
   («第十五条の三_比べる議決権保有割合の一覧» x).foldl
     (fun acc r => match acc with
@@ -154,8 +155,7 @@ instance (r m : Nat × Nat) :
 同項の変更報告書に記載すべき変更後の議決権保有割合が、当該変更報告書に係る銀行議決権保有届出書又は当該届出書に
 係る他の変更報告書に記載された又は記載されるべきであつた議決権保有割合（括弧書の範囲に限る。）のうち最も高い
 ものの二分の一未満となり、かつ、当該最も高いものより百分の五を超えて減少したこととする。 -/
-@[provision "15_3/1", term "短期間に大量の議決権を譲渡したものとして政令で定める基準"
-    en "criteria for transfer of a large volume of voting rights in a short period", defines «銀行法».«短期間に大量の議決権を譲渡したものとして政令で定める基準»]
+@[provision "15_3/1", term "短期的に大量の議決権を譲渡した" en "has transferred a large volume of voting rights in a short period", defines «銀行法».«短期間に大量の議決権を譲渡したものとして政令で定める基準»]
 def «第十五条の三_短期大量譲渡の基準に該当する» (x : «第十五条の三の事実») : Prop :=
   match «第十五条の三_変更後の議決権保有割合» x, «第十五条の三_最も高い議決権保有割合» x with
   | some r, some m =>

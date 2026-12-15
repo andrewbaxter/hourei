@@ -34,6 +34,7 @@ Source: e-Gov law 356AC0000000059, revision 356AC0000000059_20260812_508AC000000
 
 -- lint: allow reference 2/25 「第十条及び第十一条の規定により営む業務」は業務の区分（«業務の区分»）として問う。第十条・第十一条のモジュールは本条（主体・関係者の共通モデル）をimportするので、本条からその定義を呼べない（循環）。
 -- lint: allow duplicate-field 2/1 «主体».«番号» は関係者の中で主体を識別する番号（共通モデル）であり、重複は第十六条の二の «会社の事実».«番号»（同じ主体を指すための番号）の側にある。«会社の事実» は法・施行令・施行規則の三十余りのモジュールが用いており、本条の変更では解消できない。
+-- lint: allow unnamed-question 2/1 «番号» は同じ種類の記録を互いに区別するための番号であり、本文に対応する文言がない。
 
 
 open Horei
@@ -57,6 +58,9 @@ structure «受け入れる金銭» where
   約して、当該期間内において受け入れる掛金であるか。 -/
   «一定の期間内に受け入れその中途又は満了の時に一定の金額を給付する掛金» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/3", term "期限を定めて一定金額の給付を行うことを約する" paraphrase "期限を定めて一定金額の給付を行うことを約して" en "is received under a promise to pay a fixed amount at a fixed time"] «銀行法».«受け入れる金銭».«期限を定めて一定金額の給付を行うことを約する»
+attribute [provision "2/3", term "定期に又は一定の期間内において数回にわたり受け入れる" en "is received periodically or several times within a fixed period"] «銀行法».«受け入れる金銭».«定期に又は一定の期間内において数回にわたり受け入れる»
+attribute [provision "2/4", term "一定の期間を定め、その中途又は満了の時において一定の金額の給付を行うことを約して当該期間内において受け入れる掛金である" paraphrase "一定の期間を定め、その中途又は満了の時において一定の金額の給付を行うことを約して、当該期間内において受け入れる掛金" en "is an installment received within a fixed period under a promise to pay a fixed amount during or at the end of the period"] «銀行法».«受け入れる金銭».«一定の期間内に受け入れその中途又は満了の時に一定の金額を給付する掛金»
 
 /-- 預金。この法律は預金を定義しない（借用概念）。定義する法令が符号化されるまでは入力とする。 -/
 @[provision "2/2/1", term "預金" en "deposit" status "external"]
@@ -85,7 +89,7 @@ instance (r : «受け入れる金銭») : Decidable («定期積金等» r) := 
   unfold «定期積金等»; infer_instance
 
 /-- 第五項の判断に必要な、金銭を預け入れ又は払い込んだ者に関する事実。 -/
-@[provision "2/5"]
+@[provision "2/5", party, aspect «人»]
 structure «金銭を預け入れた者» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -164,6 +168,10 @@ structure «保有する出資» where
   /-- 最終の貸借対照表において別に付した価額（円）。別に付していなければ none。 -/
   «最終の貸借対照表において別に付した価額» : Option Nat
   deriving Repr, DecidableEq
+attribute [provision "2/12", term "株式等の発行者" paraphrase "子会社（国内の会社に限る。）の株式等" en "issuer"] «銀行法».«保有する出資».«発行者»
+attribute [provision "2/7", term "株式又は持分の別" paraphrase "株式又は持分" en "whether it is shares or an equity interest"] «銀行法».«保有する出資».«種類»
+attribute [provision "2/12", term "取得価額" en "acquisition price"] «銀行法».«保有する出資».«取得価額»
+attribute [provision "2/12", term "最終の貸借対照表において別に付した価額" en "value separately assigned in the latest balance sheet"] «銀行法».«保有する出資».«最終の貸借対照表において別に付した価額»
 
 /-- 法人である主体に限つて問う事実。 -/
 @[provision "2/6"]
@@ -184,6 +192,9 @@ structure «法人としての事実» where
   /-- 第十二項: 内閣府令で定める資産の額（内閣府令で定めるところにより算出した額、円）。 -/
   «内閣府令で定める資産の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "2/6", term "組織の形態" paraphrase "株式会社にあつては" en "form of organization"] «銀行法».«法人としての事実».«形態»
+attribute [provision "2/6", term "総株主又は総出資者の議決権の数" paraphrase "総株主又は総出資者の議決権" en "number of voting rights of all shareholders or all investors"] «銀行法».«法人としての事実».«総株主又は総出資者の議決権の数»
+attribute [provision "2/6", term "議決権を有するものとみなされる株式についての議決権の数" paraphrase "議決権を有するものとみなされる株式についての議決権" en "number of voting rights for shares deemed to carry voting rights under Article 879(3) of the Companies Act"] «銀行法».«法人としての事実».«特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数»
 
 /-- 第十四項: 銀行代理業の行為において締結の代理又は媒介を行う契約の内容。 -/
 @[provision "2/14"]
@@ -208,6 +219,8 @@ structure «銀行代理行為» where
   /-- 金銭の受入れを内容とする契約である場合に、受け入れる金銭。 -/
   «受け入れる金銭» : «受け入れる金銭»
   deriving Repr, DecidableEq
+attribute [provision "2/14", term "代理又は媒介の本人" paraphrase "銀行のために" en "principal for whom the agency or intermediation is performed"] «銀行法».«銀行代理行為».«本人»
+attribute [provision "2/14", term "契約の内容" paraphrase "を内容とする契約の締結の代理又は媒介" en "subject matter of the contract"] «銀行法».«銀行代理行為».«契約の内容»
 
 /-- 第十七項: 営業として行う、預金債権の額の増減に係る行為の一類型に関する事実。 -/
 @[provision "2/17"]
@@ -231,6 +244,11 @@ structure «電子決済等取扱行為» where
   契約の締結の媒介を行うか。 -/
   «委託をした者のために預金の受入れを内容とする契約の締結の媒介を行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/17/1", term "委託をした銀行" paraphrase "銀行の委託を受けて" en "bank that entrusted the act"] «銀行法».«電子決済等取扱行為».«委託をした者»
+attribute [provision "2/17/1", term "銀行に代わつて預金者との間で合意をする" paraphrase "当該銀行に代わつて当該銀行に預金の口座を開設している預金者との間で" en "reaches an agreement with the depositor on behalf of the entrusting bank"] «銀行法».«電子決済等取扱行為».«委託者に代わつて預金者との間で合意をする»
+attribute [provision "2/17/1", term "電子情報処理組織を使用する方法により行うことについての合意である" paraphrase "電子情報処理組織を使用する方法により行うことについて合意をし" en "is an agreement to carry out the matters by means of an electronic data processing system"] «銀行法».«電子決済等取扱行為».«電子情報処理組織を使用する方法により行うことについての合意»
+attribute [provision "2/17/1", term "合意に基づき預金債権の額を増加させ、又は減少させる" paraphrase "の額を増加させ、又は減少させる" en "increases or decreases the deposit claim on the basis of the agreement"] «銀行法».«電子決済等取扱行為».«合意に基づき預金債権の額を増加させ又は減少させる»
+attribute [provision "2/17/2", term "預金の受入れを内容とする契約の締結の媒介を行う" en "acts as an intermediary in concluding deposit contracts for the entrusting bank"] «銀行法».«電子決済等取扱行為».«委託をした者のために預金の受入れを内容とする契約の締結の媒介を行う»
 
 /-- 第二項・第十四項・第十七項: ある主体が営業として行う行為。 -/
 @[provision "2/2"]
@@ -246,6 +264,7 @@ structure «営業» where
   /-- 第十七項: 営業として行う預金債権の額の増減に係る行為。 -/
   «預金債権の額の増減に係る行為» : List «電子決済等取扱行為»
   deriving Repr, DecidableEq
+attribute [provision "2/2/1", term "資金の貸付け又は手形の割引を行う" paraphrase "資金の貸付け又は手形の割引とを併せ行う" en "conducts lending of funds or discounting of bills"] «銀行法».«営業».«資金の貸付け又は手形の割引を行う»
 
 /-- 主体が受けている免許、許可、登録、認可、認定及び指定。それぞれ本条を参照する後続の
 条文による処分であり、その処分を受けているかを問う。 -/
@@ -273,10 +292,15 @@ structure «処分» where
   /-- 第二十四項: 第五十二条の六十二第一項の規定による指定を受けているか。 -/
   «第五十二条の六十二第一項の指定» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/1", term "第四条第一項の内閣総理大臣の免許を受けている" paraphrase "第四条第一項の内閣総理大臣の免許を受けて" en "has received the license of the Prime Minister under Article 4(1)"] «銀行法».«処分».«第四条第一項の免許»
+attribute [provision "2/10", term "認可に係る銀行" paraphrase "第五十二条の九第一項の認可を受けて設立され、又は同項若しくは同条第二項ただし書の認可を受けている" en "bank to which the authorization under Article 52-9 relates"] «銀行法».«処分».«第五十二条の九の認可に係る銀行»
+attribute [provision "2/19", term "外国の法令の規定により同種類の登録を受けている" paraphrase "この法律に相当する外国の法令の規定により当該外国において第五十二条の六十の三の登録と同種類の登録" en "has received, under foreign laws equivalent to this Act, a registration of the same kind as the registration under Article 52-60-3"] «銀行法».«処分».«外国の法令による同種類の登録»
+attribute [provision "2/20", term "第五十二条の六十の二十五の規定による認定を受けた" en "has received the certification under Article 52-60-25"] «銀行法».«処分».«第五十二条の六十の二十五の認定»
+attribute [provision "2/23", term "第五十二条の六十一の十九の規定による認定を受けた" en "has received the certification under Article 52-61-19"] «銀行法».«処分».«第五十二条の六十一の十九の認定»
 
 /-- 権利義務の主体一人に関する事実。銀行、議決権の保有者、会社、銀行代理業者、
 電子決済等取扱業者、協会及び指定紛争解決機関は、いずれもこの構造で表す。 -/
-@[provision "2/1"]
+@[provision "2/1", party, aspect «人»]
 structure «主体» where
   /-- 関係者の中でこの主体を識別する番号。 -/
   «番号» : Nat
@@ -294,6 +318,8 @@ structure «主体» where
   /-- 第十九項: 外国の法令に準拠して電子決済等取扱業に相当する業務を営むか。 -/
   «外国の法令に準拠して電子決済等取扱業に相当する業務を営む» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/9", term "重要な影響を与えることが推測される事実が存在する会社" paraphrase "会社の財務及び営業の方針の決定に対して重要な影響を与えることが推測される事実が存在するものとして内閣府令で定める要件" en "company on whose financial and business policy decisions it is presumed to have a material influence"] «銀行法».«主体».«内閣府令で定める重要な影響の要件に該当する会社»
+attribute [provision "2/19", term "外国の法令に準拠して電子決済等取扱業に相当する業務を営む" paraphrase "当該外国の法令に準拠してこれに相当する業務を営む" en "conducts business equivalent to electronic settlement handling business under foreign laws"] «銀行法».«主体».«外国の法令に準拠して電子決済等取扱業に相当する業務を営む»
 
 /-- 第十一項: 議決権の保有の態様。 -/
 @[provision "2/11"]
@@ -328,6 +354,10 @@ structure «議決権の保有» where
   議決権に該当するか。その態様である場合に限つて問う。 -/
   «委託者等として行使できるもののうち内閣府令で定める議決権» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/10", term "議決権の保有者" en "holder of the voting rights"] «銀行法».«議決権の保有».«保有者»
+attribute [provision "2/11", term "発行者" en "issuer"] «銀行法».«議決権の保有».«発行者»
+attribute [provision "2/10", term "議決権の数" paraphrase "主要株主基準値以上の数の議決権" en "number of voting rights"] «銀行法».«議決権の保有».«議決権の数»
+attribute [provision "2/11", term "保有の態様" paraphrase "金銭又は有価証券の信託に係る信託財産として所有する株式等に係る議決権" en "manner of holding"] «銀行法».«議決権の保有».«態様»
 
 /-- 判断に関係する主体と、その間の議決権の保有。子会社、持株会社、銀行主要株主、
 銀行代理業、電子決済等取扱業など、他の主体との関係で決まる定義はこれを引数に取る。
@@ -466,8 +496,7 @@ instance (h : «議決権の保有») :
 /-- 第十一項: 信託財産である株式等に係る議決権で、保有者が委託者若しくは受益者として行使し、
 又はその行使について指図を行うことができるもの（内閣府令で定める議決権を除く。）は、保有する
 議決権に含む。 -/
-@[provision "2/11", term "委託者若しくは受益者として行使し又は指図を行うことができる議決権"
-    en "voting rights exercisable as settlor or beneficiary"]
+@[provision "2/11", term "委託者若しくは受益者として行使し、又はその行使について指図を行うことができる" en "can be exercised, or its exercise directed, as settlor or beneficiary"]
 def «委託者又は受益者として行使し又は指図を行うことができる議決権» (h : «議決権の保有») : Prop :=
   h.«態様» = .«委託者又は受益者として行使又は指図できる» ∧
   ¬ «委託者等として行使できるもののうち内閣府令で定める議決権» h
@@ -748,8 +777,7 @@ instance (w : «関係者») (p b : «主体») : Decidable («所属銀行» w 
 /-! ## 第十七項〜第二十項 電子決済等取扱業 -/
 
 /-- 第十七項第一号イ: 当該口座に係る資金を移動させ、当該資金の額に相当する預金債権の額を減少させること。 -/
-@[provision "2/17/1/1", term "資金を移動させ預金債権の額を減少させること"
-    en "moving funds and reducing the deposit claim"]
+@[provision "2/17/1/1", term "当該口座に係る資金を移動させ、当該資金の額に相当する預金債権の額を減少させる" en "moves funds in the account and reduces the deposit claim by the corresponding amount"]
 def «イ_預金債権の額の減少» (x : «電子決済等取扱行為») : Prop :=
   x.«資金を移動させ預金債権の額を減少させることを含む»
 
@@ -768,7 +796,7 @@ instance (x : «電子決済等取扱行為») : Decidable («ロ_預金債権�
 /-- 第十七項第一号: 銀行の委託を受けて、当該銀行に代わつて当該銀行に預金の口座を開設している預金者
 との間でイ又はロの事項のいずれかを電子情報処理組織を使用する方法により行うことについて合意をし、
 かつ、当該合意に基づき預金債権の額を増加させ、又は減少させること。 -/
-@[provision "2/17/1", term "電子決済等取扱業第一号の行為" en "act listed in Article 2(17)(i)"]
+@[provision "2/17/1", term "電子決済等取扱業第一号の行為" paraphrase "当該銀行に代わつて当該銀行に預金の口座を開設している預金者との間で" en "act listed in Article 2(17)(i)"]
 def «第十七項第一号の行為» (w : «関係者») (x : «電子決済等取扱行為») : Prop :=
   «番号の者が銀行である» w x.«委託をした者» ∧
   x.«委託者に代わつて預金者との間で合意をする» ∧
@@ -870,6 +898,11 @@ structure «行為» where
   /-- 柱書括弧書: 預金者による特定の者に対する定期的な支払を目的として行う第一号の行為その他の利用者の保護に欠けるおそれが少ないと認められるものとして内閣府令で定める行為に該当するか。 -/
   «内閣府令で定める除外行為に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/21/1", term "委託をした者" paraphrase "預金者の委託" en "person who entrusted the act"] «銀行法».«行為».«委託者»
+attribute [provision "2/21/1", term "電子情報処理組織を使用する" en "uses an electronic data processing system"] «銀行法».«行為».«電子情報処理組織を使用する»
+attribute [provision "2/21/1", term "為替取引の指図の伝達を受け、これを銀行に対して伝達する" paraphrase "これを当該銀行に対して伝達する" en "receives instructions to the bank for exchange transactions and relays them to the bank"] «銀行法».«行為».«為替取引の指図の伝達を受け銀行に伝達する»
+attribute [provision "2/21/1", term "指図の内容のみの伝達である" paraphrase "当該指図の内容のみの伝達" en "relays only the content of the instruction"] «銀行法».«行為».«指図の内容のみの伝達である»
+attribute [provision "2/21/2", term "当該銀行から当該口座に係る情報を取得し、これを当該預金者等に提供する" en "obtains information on the account from the bank and provides it to the depositor"] «銀行法».«行為».«口座情報を銀行から取得し預金者等に提供する»
 
 /-- 第一号: 銀行に預金の口座を開設している預金者の委託を受けている。 -/
 @[provision "2/21/1", term "預金者の委託" en "entrusted by a depositor"]
@@ -897,7 +930,7 @@ instance (x : «行為») : Decidable («内閣府令で定める方法による
 
 /-- 第二条第二十一項第一号の行為（為替取引の指図の伝達）。指図の内容のみを伝達する
 ものは、内閣府令で定める方法による場合に限る。 -/
-@[provision "2/21/1", term "第一号に掲げる行為" en "act listed in item (i): relaying payment instructions"]
+@[provision "2/21/1", term "第一号に掲げる行為" paraphrase "当該口座に係る資金を移動させる為替取引を行うことの当該銀行に対する指図" en "act listed in item (i): relaying payment instructions"]
 def «第一号行為» (x : «行為») : Prop :=
   «預金者の委託を受けている» x ∧
   x.«電子情報処理組織を使用する» ∧
@@ -935,13 +968,14 @@ instance (acts : List «行為») : Decidable («電子決済等代行業» acts
   unfold «電子決済等代行業»; infer_instance
 
 /-- 電子決済等代行業者かどうかを判断するための、ある者に関する事実。 -/
-@[provision "2/22"]
+@[provision "2/22", party]
 structure «者» where
   /-- 第五十二条の六十一の二の登録を受けているか。 -/
   «第五十二条の六十一の二の登録を受けている» : Bool
   /-- 営業として行う行為。 -/
   «営む行為» : List «行為»
   deriving Repr, DecidableEq
+attribute [provision "2/22", term "第五十二条の六十一の二の登録を受けている" paraphrase "第五十二条の六十一の二の登録を受けて" en "has been registered under Article 52-61-2"] «銀行法».«者».«第五十二条の六十一の二の登録を受けている»
 
 /-- 第二条第二十二項: 電子決済等代行業者とは、第五十二条の六十一の二の登録を受けて電子決済等代行業を営む者をいう。 -/
 @[provision "2/22", term "電子決済等代行業者" en "electronic payment intermediary service provider"]
@@ -1000,6 +1034,8 @@ structure «業務» where
   /-- 区分が第十七項各号に掲げる行為に係る業務である場合に、その業務に係る行為。 -/
   «第十七項の行為» : «電子決済等取扱行為»
   deriving Repr, DecidableEq
+attribute [provision "2/25", term "業務を営む者" paraphrase "銀行代理業を営む者" en "person conducting the business"] «銀行法».«業務».«営む者»
+attribute [provision "2/25", term "業務の区分" paraphrase "第十条及び第十一条の規定により営む業務" en "category of business"] «銀行法».«業務».«区分»
 
 /-- 第二十五項: 「銀行業務」とは、銀行が第十条及び第十一条の規定により営む業務並びに担保付社債信託法
 その他の法律により営む業務並びに当該銀行のために銀行代理業を営む者が営む銀行代理業をいう。
@@ -1058,6 +1094,8 @@ structure «苦情又は紛争» where
   /-- 第二十九項: 当事者が和解をすることができるものか。紛争である場合に限つて問う。 -/
   «当事者が和解をすることができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/28", term "苦情又は紛争の別" paraphrase "銀行業務等に関する苦情" en "whether it is a complaint or a dispute"] «銀行法».«苦情又は紛争».«別»
+attribute [provision "2/29", term "当事者が和解をすることができる" en "is one that the parties can settle"] «銀行法».«苦情又は紛争».«当事者が和解をすることができる»
 
 /-- 第二十八項: 銀行業務等関連苦情（銀行業務等に関する苦情をいう。）。 -/
 @[provision "2/28", term "銀行業務等関連苦情" en "complaint related to banking services, etc."]
@@ -1094,6 +1132,7 @@ structure «苦情処理等の手続» where
   /-- 手続の内容。 -/
   «内容» : «手続の内容»
   deriving Repr, DecidableEq
+attribute [provision "2/28", term "手続の内容" paraphrase "を処理する手続" en "content of the procedure"] «銀行法».«苦情処理等の手続».«内容»
 
 /-- 第二十八項: 「苦情処理手続」とは、銀行業務等関連苦情を処理する手続をいう。 -/
 @[provision "2/28", term "苦情処理手続" en "complaint handling procedure"]
@@ -1162,6 +1201,9 @@ structure «締結される契約» where
   /-- 紛争解決等業務の実施に関する契約であるか。 -/
   «紛争解決等業務の実施に関する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "2/32", term "指定紛争解決機関" en "designated dispute resolution organization"] «銀行法».«締結される契約».«一方の当事者»
+attribute [provision "2/32", term "銀行業関係業者" en "bank-related business operator"] «銀行法».«締結される契約».«他方の当事者»
+attribute [provision "2/32", term "紛争解決等業務の実施に関する契約である" paraphrase "紛争解決等業務の実施に関し" en "is a contract concerning the performance of dispute resolution services"] «銀行法».«締結される契約».«紛争解決等業務の実施に関する»
 
 /-- 第三十二項: 「手続実施基本契約」とは、紛争解決等業務の実施に関し指定紛争解決機関と銀行業関係業者
 との間で締結される契約をいう。 -/

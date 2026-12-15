@@ -44,6 +44,8 @@ structure «第一条_親族関係» where
   /-- 両者の民法上の親族関係の区分（親等のある親族とその親等、配偶者、親族でない、の別）。 -/
   «第一条_民法上の親族関係» : «第一条_親族の区分»
   deriving Repr, DecidableEq
+attribute [provision "1/1", term "親族関係にある一方の者" paraphrase "三親等以内の親族関係" en "one party to the kinship relationship"] «銀行法施行令».«第一条_親族関係».«第一条_親族関係にある一方の者の番号»
+attribute [provision "1/1", term "親族関係にある他方の者" paraphrase "三親等以内の親族関係" en "other party to the kinship relationship"] «銀行法施行令».«第一条_親族関係».«第一条_親族関係にある他方の者の番号»
 
 /-! ## 第一条 -/
 

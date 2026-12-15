@@ -196,8 +196,7 @@ instance (x : «第三十四条の五十三の十七の信用格付の提供») 
 /-- 第一項・第二項: 準用金融商品取引法第三十八条第三号に規定する「登録の意義その他の事項として内閣府令で定める
 事項」をすべて告げた。特定関係法人の付与した信用格付については、前項の規定にかかわらず第二項の事項により、それ以外の
 信用格付については第一項の事項による。 -/
-@[provision "34_53_17/2", term "登録の意義その他の内閣府令で定める事項（銀行代理業者）"
-    en "significance of registration and other matters specified by Cabinet Office Order (bank agent)"]
+@[provision "34_53_17/2", term "内閣府令で定める事項" context "登録の意義その他の事項・銀行代理業者" en "significance of registration and other matters specified by Cabinet Office Order (bank agent)"]
 def «第三十四条の五十三の十七_内閣府令で定める事項を告げた» (x : «第三十四条の五十三の十七の信用格付の提供») : Prop :=
   if «第三十四条の五十三の十七_特定関係法人の付与した信用格付» x then
     «第三十四条の五十三の十七第二項の事項を告げた» x

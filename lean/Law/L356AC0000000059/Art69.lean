@@ -57,6 +57,10 @@ structure «登記等の嘱託に関する事実» where
   /-- これらの登記等の抹消を関係機関に嘱託した日。嘱託していなければ none。 -/
   «抹消を嘱託した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "69/1", term "没収により効力を失つた処分の制限に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration of a restriction on disposition that lost effect by the forfeiture"] «銀行法».«登記等の嘱託に関する事実».«没収により効力を失った処分の制限に係る登記等がある»
+attribute [provision "69/1", term "没収により消滅した権利の取得に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration of acquisition of a right extinguished by the forfeiture"] «銀行法».«登記等の嘱託に関する事実».«没収により消滅した権利の取得に係る登記等がある»
+attribute [provision "69/1", term "没収保全命令又は附帯保全命令に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration relating to a preservation order for forfeiture or an incidental preservation order"] «銀行法».«登記等の嘱託に関する事実».«没収保全命令又は附帯保全命令に係る登記等がある»
+attribute [provision "69/1", term "登記等の抹消を嘱託した日" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "date on which cancellation of the registrations was requested"] «銀行法».«登記等の嘱託に関する事実».«抹消を嘱託した日»
 
 /-- 第六十九条の判断に必要な、没収の対象となった一つの財産に関する事実。 -/
 @[provision "69/1"]
@@ -81,6 +85,12 @@ structure «没収財産» where
   /-- 金融商品取引法第二百九条の六: 嘱託をした場合の登記等の状況と抹消の嘱託。 -/
   «嘱託に関する事実» : «登記等の嘱託に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "69/1", term "財産の種別" paraphrase "没収された債権等" en "type of property"] «銀行法».«没収財産».«種別»
+attribute [provision "69/1", term "没収の裁判が確定した日" paraphrase "没収の裁判が確定したとき" en "date on which the forfeiture judgment became final"] «銀行法».«没収財産».«没収の裁判が確定した日»
+attribute [provision "69/1", term "検察官が没収された債権等を処分した" paraphrase "金融商品取引法第二百九条の五第一項（没収された債権等の処分等）" en "the public prosecutor has disposed of the forfeited claims"] «銀行法».«没収財産».«検察官が処分した»
+attribute [provision "69/1", term "検察官が債務者に没収の裁判の裁判書の抄本を送付して没収の旨を通知した" paraphrase "同法第二百九条の五第二項" en "the public prosecutor has notified the debtor of the forfeiture by sending an extract of the judgment"] «銀行法».«没収財産».«検察官が債務者に抄本を送付して通知した»
+attribute [provision "69/1", term "権利の移転について登記又は登録を要する" en "requires registration for the transfer of rights"] «銀行法».«没収財産».«権利の移転について登記又は登録を要する»
+attribute [provision "69/1", term "権利の移転の登記又は登録を関係機関に嘱託した日" paraphrase "権利の移転の登記又は登録を関係機関に嘱託する" en "date on which registration of the transfer of rights was requested of the relevant authorities"] «銀行法».«没収財産».«権利の移転の登記等を嘱託した日»
 
 /-- 第六十三条の二の二の罪に関し没収された（没収すべき）財産である（第六十三条の二の三第一項により
 没収する財産上の利益である。）。 -/

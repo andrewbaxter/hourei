@@ -54,6 +54,8 @@ structure «第十四条の十一の三の三の記録» where
   /-- 記録を保存した最後の日（廃棄した日の前日）。現に保存していれば none。 -/
   «第十四条の十一の三の三_記録を保存した最後の日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "14_11_3_3/2", term "作成の日" en "date the record was made"] «銀行法施行規則».«第十四条の十一の三の三の記録».«第十四条の十一の三の三_記録の作成の日»
+attribute [provision "14_11_3_3/2", term "記録を保存した最後の日" paraphrase "五年間保存しなければならない" en "last date on which the record was retained"] «銀行法施行規則».«第十四条の十一の三の三の記録».«第十四条の十一の三の三_記録を保存した最後の日»
 
 /-- 第一項・第三項: 一の取引に関する事実。 -/
 @[provision "14_11_3_3/3"]
@@ -74,6 +76,8 @@ structure «第十四条の十一の三の三の取引» where
   /-- 第一項第四号ロ: 顧客の保護を適正に確保するための措置に係る記録（作成していなければ none）。 -/
   «第十四条の十一の三の三_保護の措置に係る記録» : Option «第十四条の十一の三の三の記録»
   deriving Repr, DecidableEq
+attribute [provision "14_11_3_3/1/4/1", term "第一号の体制の下で対象取引として特定した" paraphrase "第一号の体制の下で実施した対象取引の特定" en "has been identified as a covered transaction under the system in item 1"] «銀行法施行規則».«第十四条の十一の三の三の取引».«第十四条の十一の三の三_第一号の体制の下で特定した»
+attribute [provision "14_11_3_3/1/2", term "顧客の保護を適正に確保するために講じた方法" paraphrase "次に掲げる方法その他の方法により当該顧客の保護を適正に確保するための体制の整備" en "method taken to properly ensure the protection of the customer"] «銀行法施行規則».«第十四条の十一の三の三の取引».«第十四条の十一の三の三_講じた保護の方法»
 
 /-- 第一項: 措置を講ずる銀行に関する事実。 -/
 @[provision "14_11_3_3/1"]
@@ -91,6 +95,7 @@ structure «第十四条の十一の三の三の銀行の事実» where
   /-- 第三号: 方針の概要を適切な方法により公表しているか（判断を要する事項）。 -/
   «第十四条の十一の三の三_方針の概要を適切な方法により公表している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_3_3/1/3", term "前二号に掲げる措置の実施の方針を策定している" paraphrase "前二号に掲げる措置の実施の方針の策定" en "has formulated a policy for implementing the measures in the preceding two items"] «銀行法施行規則».«第十四条の十一の三の三の銀行の事実».«第十四条の十一の三の三_措置の実施の方針を策定している»
 
 /-! ## 第三項 対象取引 -/
 
@@ -278,8 +283,7 @@ instance (x : «第十四条の十一の三の三の銀行の事実») (b : «�
   unfold «第十四条の十一の三の三第一項第二号の措置»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる措置の実施の方針の概要を適切な方法により公表している（判断を要する事項）。 -/
-@[provision "14_11_3_3/1/3", term "方針の概要の適切な方法による公表"
-    en "publication of an outline of the policy by appropriate methods" status "open"]
+@[provision "14_11_3_3/1/3", term "その概要の適切な方法による公表" en "publication of an outline of the policy by appropriate methods" status "open"]
 def «第十四条の十一の三の三第一項第三号_概要の適切な方法による公表» (x : «第十四条の十一の三の三の銀行の事実») :
     Prop :=
   x.«第十四条の十一の三の三_方針の概要を適切な方法により公表している» = true
@@ -301,8 +305,7 @@ instance (x : «第十四条の十一の三の三の銀行の事実») :
 /-! ## 第二項 保存期間 -/
 
 /-- 第二項: 保存の期間（作成の日から五年間）。 -/
-@[provision "14_11_3_3/2", term "記録の保存期間（第十四条の十一の三の三）"
-    en "retention period of records (Article 14-11-3-3)"]
+@[provision "14_11_3_3/2", term "記録の保存期間" context "第十四条の十一の三の三" paraphrase "その作成の日から五年間" en "retention period of records"]
 def «第十四条の十一の三の三_記録の保存期間» : Period := .years 5
 
 /-- 第二項: 記録を、その作成の日から五年間保存した（保存した最後の日が期間の末日以後であり、又は現に保存して
@@ -370,8 +373,7 @@ instance (x : «第十四条の十一の三の三の銀行の事実») :
 
 /-- 第一項: 次に掲げる措置（第一号から第四号まで）を講じている。主体の身分を問わない措置の内容で、銀行 b に
 係る対象取引について判断する。 -/
-@[provision "14_11_3_3/1", term "顧客の利益が不当に害されることのないよう必要な措置"
-    en "measures necessary to prevent customers' interests from being unjustly harmed", defines part «銀行法».«第十三条の三の二の体制の整備その他必要な措置を講じている»]
+@[provision "14_11_3_3/1", term "顧客の利益が不当に害されることのないよう必要な措置" paraphrase "顧客の利益が不当に害されることのないよう、次に掲げる措置" en "measures necessary to prevent customers' interests from being unjustly harmed", defines part «銀行法».«第十三条の三の二の体制の整備その他必要な措置を講じている»]
 def «第十四条の十一の三の三第一項の措置を講じている» (x : «第十四条の十一の三の三の銀行の事実») (b : «主体») :
     Prop :=
   «第十四条の十一の三の三第一項第一号の措置» x b ∧ «第十四条の十一の三の三第一項第二号の措置» x b ∧
@@ -421,8 +423,7 @@ def «第十四条の十一の三の三_取引に係る第四号の記録» (t :
 
 /-- 第二項: 前項第四号に規定する記録は、その作成の日から五年間保存しなければならない。銀行が前項第四号の記録を
 作成したときに生ずる、期限の定めのない保存の義務。 -/
-@[provision "14_11_3_3/2", term "顧客の利益の保護に係る記録の保存"
-    en "retention of records on the protection of customers' interests"]
+@[provision "14_11_3_3/2", term "記録の保存" context "第十四条の十一の三の三" en "retention of records on the protection of customers' interests"]
 def «第十四条の十一の三の三第二項の保存義務» (x : «第十四条の十一の三の三の銀行の事実») : Option Deadline :=
   if «第十四条の十一の三の三_措置を講ずる者が銀行である» x ∧
       (∃ t ∈ x.«第十四条の十一の三の三_取引の一覧», («第十四条の十一の三の三_取引に係る第四号の記録» t).isEmpty = false)

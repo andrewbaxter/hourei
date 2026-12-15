@@ -52,6 +52,10 @@ structure «第三十四条の三十九の届出» where
   /-- 国民の祝日に関する法律に規定する休日の一覧（行政機関の休日の判断に用いる。）。 -/
   «第三十四条の三十九_国民の祝日の一覧» : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»
   deriving Repr, DecidableEq
+attribute [provision "34_39/1", term "変更の日" paraphrase "届出を行う" en "date of the change"] «銀行法施行規則».«第三十四条の三十九の届出».«第三十四条の三十九_変更の日»
+attribute [provision "34_38_2/1/1", term "所在地の変更の別" paraphrase "所在地の変更" en "type of change of location"] «銀行法施行規則».«第三十四条の三十九の届出».«第三十四条の三十九_所在地の変更の別»
+attribute [provision "34_39/1", term "届出書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date of submission of the notification"] «銀行法施行規則».«第三十四条の三十九の届出».«第三十四条の三十九_届出書を提出した日»
+attribute [provision "34_39/1", term "届出書の提出先" paraphrase "金融庁長官等" en "recipient of the notification"] «銀行法施行規則».«第三十四条の三十九の届出».«第三十四条の三十九_届出書を提出した先»
 
 /-! ## 区分と法第五十二条の三十九の届出 -/
 
@@ -81,8 +85,7 @@ def «第三十四条の三十九_区分による所在地の変更の別» (x :
 
 /-- 第一項: 別表第二上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、
 金融庁長官等に提出した（法第五十二条の三十九第一項及び第二項の「内閣府令で定めるところにより」）。 -/
-@[provision "34_39/1", term "変更の届出書の提出（銀行代理業者）"
-    en "submission of the notification of changes (bank agent)", defines «銀行法».«第五十二条の三十九第一項の内閣府令で定めるところによる», «銀行法».«第五十二条の三十九第二項の内閣府令で定めるところによる»]
+@[provision "34_39/1", term "届出書及び添付書類を金融庁長官等に提出した" context "銀行代理業者" paraphrase "届出書及び同表下欄に定める添付書類を、金融庁長官等に提出し" en "has submitted the notification and attached documents to the Commissioner of the Financial Services Agency, etc.", defines «銀行法».«第五十二条の三十九第一項の内閣府令で定めるところによる», «銀行法».«第五十二条の三十九第二項の内閣府令で定めるところによる»]
 def «第三十四条の三十九_別表第二による届出書を提出した» (x : «第三十四条の三十九の届出») : Prop :=
   (∃ k ∈ x.«第三十四条の三十九_届出書を提出した先».toList, «金融庁長官等» k) ∧
   «別表第二に適合する» x.«第三十四条の三十九_別表第二の届出»
@@ -149,8 +152,7 @@ instance (x : «第三十四条の三十九の届出») : Decidable («第三十
 /-- 第一項: 法第五十二条の三十九第一項及び第二項の規定により届出を行う銀行代理業者は、別表第二上欄に掲げる区分に
 より、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない。
 期限は法第五十二条の三十九の届出義務（第一項は変更があつた日から三十日以内、第二項はあらかじめ）による。 -/
-@[provision "34_39/1", term "変更の届出書及び添付書類の提出義務（銀行代理業者）"
-    en "duty to submit the notification of changes and attached documents (bank agent)"]
+@[provision "34_39/1", term "変更の届出書及び添付書類の提出" context "銀行代理業者" paraphrase "金融庁長官等に提出しなければならない" en "duty to submit the notification of changes and attached documents (bank agent)"]
 def «第三十四条の三十九の提出義務» (x : «第三十四条の三十九の届出») : Option Deadline :=
   if «第三十四条の三十九_銀行代理業者である» x then
     match «第三十四条の三十九_区分に対応する変更した事項»

@@ -50,6 +50,9 @@ structure «第十四条の十一の十八_前条の行為の事実» where
   /-- 前条第一号〜第三号: 配布し又は提供するものの別。 -/
   «第十四条の十一の十八_配布し又は提供するもの» : «第十四条の十一の十七_提供するもの»
   deriving Repr, DecidableEq
+attribute [provision "14_11_18/1", term "多数の者に対して行う情報の提供である" paraphrase "前条に規定する行為" en "is a provision of information made to a large number of persons"] «銀行法施行規則».«第十四条の十一の十八_前条の行為の事実».«第十四条の十一の十八_多数の者に対して行う情報の提供である»
+attribute [provision "14_11_18/1", term "同様の内容で行う情報の提供である" paraphrase "前条に規定する行為" en "is a provision of information made with the same content"] «銀行法施行規則».«第十四条の十一の十八_前条の行為の事実».«第十四条の十一の十八_同様の内容で行う情報の提供である»
+attribute [provision "14_11_18/1", term "配布し又は提供するもの" paraphrase "前条に規定する行為" en "item distributed or provided"] «銀行法施行規則».«第十四条の十一の十八_前条の行為の事実».«第十四条の十一の十八_配布し又は提供するもの»
 
 /-- 第一項括弧書: 広告であるか、前条に規定する行為であるかの別。 -/
 @[provision "14_11_18/1"]
@@ -79,6 +82,8 @@ structure «第十四条の十一の十八の広告等» where
   と著しく異ならない大きさで表示したか（判断）。 -/
   «第十四条の十一の十八_令第四条の五第二項第一号の事項を著しく異ならない大きさで表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_18/1", term "広告等の別" paraphrase "広告又は前条に規定する行為" en "type of advertising, etc."] «銀行法施行規則».«第十四条の十一の十八の広告等».«第十四条の十一の十八_広告等の別»
+attribute [provision "14_11_18/3", term "音声により放送をさせる方法である" paraphrase "音声により放送をさせる方法" en "is a method of having audio broadcast"] «銀行法施行規則».«第十四条の十一の十八の広告等».«第十四条の十一の十八_音声により放送をさせる方法である»
 
 /-- 令第四条の五の広告等の事実。 -/
 @[provision "14_11_18/1"]
@@ -107,7 +112,7 @@ def «第十四条の十一の十八_前条の情報の提供» (x : «第十四
   «第十四条の十一の十七_提供するもの» := f.«第十四条の十一の十八_配布し又は提供するもの» }
 
 /-- 第一項括弧書: 「広告等」とは、広告又は前条に規定する行為をいう（次項において同じ）。 -/
-@[provision "14_11_18/1", term "広告等（特定預金等契約）" en "advertising, etc. (specified deposit contracts)"]
+@[provision "14_11_18/1", term "広告等" context "特定預金等契約" en "advertising, etc. (specified deposit contracts)"]
 def «第十四条の十一の十八_広告等» (x : «第十四条の十一の十八の広告等») : Prop :=
   match x.«第十四条の十一の十八_広告等の別» with
   | .«広告» => True
@@ -149,7 +154,7 @@ instance (x : «第十四条の十一の十八の広告等») :
   unfold «第十四条の十一の十八第一項_第三十七条第一項各号の事項を表示した»; infer_instance
 
 /-- 第一項: 明瞭かつ正確に表示した（判断）。 -/
-@[provision "14_11_18/1", term "明瞭かつ正確に表示（広告等）" en "clear and accurate display (advertising)"
+@[provision "14_11_18/1", term "明瞭かつ正確に表示" context "広告等" en "clear and accurate display (advertising)"
     status "open"]
 def «第十四条の十一の十八第一項_明瞭かつ正確に表示した» (x : «第十四条の十一の十八の広告等») : Prop :=
   x.«第十四条の十一の十八_第三十七条第一項各号の事項を明瞭かつ正確に表示した» = true
@@ -170,7 +175,7 @@ instance (x : «第十四条の十一の十八の広告等») : Decidable («第
 /-- 第一項: 銀行がその行う特定預金等契約の締結の業務の内容について広告等をするときは、法第十三条の四において準用する
 金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ正確に表示しなければならない。
 広告等をする間の常時の義務。 -/
-@[provision "14_11_18/1", term "広告等における明瞭かつ正確な表示義務" en "duty of clear and accurate display"]
+@[provision "14_11_18/1", term "広告等における明瞭かつ正確な表示義務" paraphrase "明瞭かつ正確に表示しなければならない" en "duty of clear and accurate display"]
 def «第十四条の十一の十八第一項の表示義務» (x : «第十四条の十一の十八の広告等») : Option Deadline :=
   if «第十四条の十一の十八_広告等をするとき» x then some .continuing else none
 
@@ -220,7 +225,7 @@ instance (x : «第十四条の十一の十八の広告等») : Decidable («第
 
 /-- 第三項: 令第四条の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなもの
 と著しく異ならない大きさで表示した（判断）。 -/
-@[provision "14_11_18/3", term "最も大きなものと著しく異ならない大きさ（第三項）"
+@[provision "14_11_18/3", term "最も大きなものと著しく異ならない大きさ" context "第三項"
     en "size not significantly different from the largest characters (para. 3)" status "open"]
 def «第十四条の十一の十八第三項_著しく異ならない大きさ» (x : «第十四条の十一の十八の広告等») : Prop :=
   x.«第十四条の十一の十八_令第四条の五第二項第一号の事項を著しく異ならない大きさで表示した» = true
@@ -245,8 +250,7 @@ instance (x : «第十四条の十一の十八の広告等») : Decidable («第
 第十四条の十一の二十一第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告をするときは、前項の規定
 にかかわらず、令第四条の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示するものとする。広告をする間の常時の義務。 -/
-@[provision "14_11_18/3", term "放送等による広告の文字の大きさの義務"
-    en "duty on character size in broadcast and similar advertising"]
+@[provision "14_11_18/3", term "放送等による広告の文字の大きさの義務" paraphrase "令第四条の五第二項第一号に掲げる事項の文字又は数字" en "duty on character size in broadcast and similar advertising"]
 def «第十四条の十一の十八第三項の表示義務» (x : «第十四条の十一の十八の広告等») : Option Deadline :=
   if «第十四条の十一の十八第三項の広告をするとき» x then some .continuing else none
 
@@ -262,7 +266,7 @@ instance (x : «第十四条の十一の十八の広告等») : Decidable («第
 
 /-- 第二項: 令第四条の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなもの
 と著しく異ならない大きさで表示した（判断）。 -/
-@[provision "14_11_18/2", term "最も大きなものと著しく異ならない大きさ（第二項）"
+@[provision "14_11_18/2", term "最も大きなものと著しく異ならない大きさ" context "第二項"
     en "size not significantly different from the largest characters (para. 2)" status "open"]
 def «第十四条の十一の十八第二項_著しく異ならない大きさ» (x : «第十四条の十一の十八の広告等») : Prop :=
   x.«第十四条の十一の十八_令第四条の五第一項第二号の事項を著しく異ならない大きさで表示した» = true
@@ -286,7 +290,7 @@ instance (x : «第十四条の十一の十八の広告等») : Decidable («第
 /-- 第二項: 銀行がその行う特定預金等契約の締結の業務の内容について広告等をするときは、令第四条の五第一項第二号に
 掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示する
 ものとする。第三項の場合（前項の規定にかかわらず）を除く。広告等をする間の常時の義務。 -/
-@[provision "14_11_18/2", term "広告等の文字の大きさの義務" en "duty on character size in advertising"]
+@[provision "14_11_18/2", term "広告等の文字の大きさの義務" paraphrase "令第四条の五第一項第二号に掲げる事項の文字又は数字" en "duty on character size in advertising"]
 def «第十四条の十一の十八第二項の表示義務» (x : «第十四条の十一の十八の広告等») : Option Deadline :=
   if «第十四条の十一の十八_広告等をするとき» x ∧ ¬ «第十四条の十一の十八第三項の広告をするとき» x then
     some .continuing

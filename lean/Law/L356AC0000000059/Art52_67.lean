@@ -96,6 +96,15 @@ structure «手続実施基本契約の内容» where
   として内閣府令で定める事項を内容とするか（委任事項）。 -/
   «第十一号_内閣府令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/2/1", term "苦情処理手続又は紛争解決手続を開始することを内容とする" paraphrase "申立てに基づき苦情処理手続又は紛争解決手続を開始すること" en "provides that the organization commences complaint handling or dispute resolution procedures upon a petition"] «銀行法».«手続実施基本契約の内容».«第一号_手続を開始すること»
+attribute [provision "52_67/2/2", term "加入銀行業関係業者にこれらの手続に応じるよう求めることができることを内容とする" paraphrase "加入銀行業関係業者にこれらの手続に応じるよう求めることができ" en "provides that the member operator may be requested to respond to the procedures and may not refuse without justifiable grounds"] «銀行法».«手続実施基本契約の内容».«第二号_手続に応じるよう求めることができること»
+attribute [provision "52_67/2/3", term "報告又は帳簿書類その他の物件の提出を求めることができることを内容とする" paraphrase "報告又は帳簿書類その他の物件の提出を求めることができ" en "provides that the member operator may be requested to report or submit books, documents and other articles and may not refuse without justifiable grounds"] «銀行法».«手続実施基本契約の内容».«第三号_報告又は物件の提出を求めることができること»
+attribute [provision "52_67/2/5", term "特別調停案を作成し、理由を付して当事者に提示することができることを内容とする" paraphrase "特別調停案を作成し、理由を付して当事者に提示することができること" en "provides that the commissioner may prepare a special conciliation proposal and present it to the parties with reasons"] «銀行法».«手続実施基本契約の内容».«第五号_特別調停案を提示することができること»
+attribute [provision "52_67/2/6", term "訴訟が係属している旨等を報告しなければならないことを内容とする" paraphrase "当該訴訟が係属している旨、当該訴訟における請求の理由及び当該訴訟の程度を指定紛争解決機関に報告しなければならないこと" en "provides that the member operator must report pending litigation, the grounds of the claim and the stage of the litigation"] «銀行法».«手続実施基本契約の内容».«第六号_係属している訴訟の報告»
+attribute [provision "52_67/2/7", term "訴訟が提起された旨等を報告しなければならないことを内容とする" paraphrase "当該訴訟が提起された旨及び当該訴訟における請求の理由を指定紛争解決機関に報告しなければならないこと" en "provides that the member operator must report the filing of a lawsuit and the grounds of the claim"] «銀行法».«手続実施基本契約の内容».«第七号_提起された訴訟の報告»
+attribute [provision "52_67/2/8", term "報告を求められた事項を報告しなければならないことを内容とする" paraphrase "当該事項を指定紛争解決機関に報告しなければならないこと" en "provides that the member operator must report the stage of the litigation and other matters when requested"] «銀行法».«手続実施基本契約の内容».«第八号_求められた事項の報告»
+attribute [provision "52_67/2/9", term "訴訟が係属しなくなつた旨等を報告しなければならないことを内容とする" paraphrase "その旨及びその内容を指定紛争解決機関に報告しなければならないこと" en "provides that the member operator must report when the litigation ceases to be pending or a judgment in it becomes final, and its content"] «銀行法».«手続実施基本契約の内容».«第九号_訴訟の終了の報告»
+attribute [provision "52_67/2/10", term "顧客に対し周知するため必要な措置を講じなければならないことを内容とする" paraphrase "必要な情報の提供その他の措置を講じなければならないこと" en "provides that the member operator must take measures such as providing information to inform its customers of the dispute resolution services"] «銀行法».«手続実施基本契約の内容».«第十号_顧客への周知の措置»
 
 /-- 第四項: 第一項第三号に掲げる事項（紛争解決等業務の実施）に関する業務規程の内容。 -/
 @[provision "52_67/4"]
@@ -140,6 +149,19 @@ structure «紛争解決等業務の実施に関する定め» where
   /-- 第十四号: 紛争解決委員、役員及び職員が知り得た秘密を確実に保持するための措置を定めているか。 -/
   «第十四号_役職員の秘密保持» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/4/1", term "苦情処理手続と紛争解決手続との連携を確保するための措置が講じられている" en "has measures in place to ensure coordination between complaint handling and dispute resolution procedures"] «銀行法».«紛争解決等業務の実施に関する定め».«第一号_連携を確保する措置»
+attribute [provision "52_67/4/2", term "紛争解決委員の選任の方法及び紛争解決委員を排除するための方法を定めている" paraphrase "当該紛争解決委員を排除するための方法を定めていること" en "provides for the method of appointing commissioners and of excluding a commissioner where there are grounds that may impair a fair procedure"] «銀行法».«紛争解決等業務の実施に関する定め».«第二号_選任及び排除の方法»
+attribute [provision "52_67/4/3", term "紛争解決委員に対して不当な影響を及ぼすことを排除するための措置が講じられている" en "has measures in place to prevent undue influence on commissioners"] «銀行法».«紛争解決等業務の実施に関する定め».«第三号_不当な影響を排除する措置»
+attribute [provision "52_67/4/4", term "弁護士の助言を受けることができるようにするための措置を定めている" en "provides for measures enabling commissioners to receive advice from an attorney"] «銀行法».«紛争解決等業務の実施に関する定め».«第四号_弁護士の助言を受ける措置»
+attribute [provision "52_67/4/5", term "紛争解決手続の実施に際して行う通知について相当な方法を定めている" en "provides for appropriate methods of notice in dispute resolution procedures"] «銀行法».«紛争解決等業務の実施に関する定め».«第五号_通知の方法を定めている»
+attribute [provision "52_67/4/7", term "紛争解決手続の申立てをする場合の要件及び方式を定めている" en "provides for the requirements and formalities for filing a complaint or a petition for dispute resolution"] «銀行法».«紛争解決等業務の実施に関する定め».«第七号_申立ての要件及び方式»
+attribute [provision "52_67/4/8", term "紛争解決手続の実施を依頼するか否かを確認するための手続を定めている" en "provides for procedures to notify the customer and confirm whether the customer requests dispute resolution when a member operator files a petition"] «銀行法».«紛争解決等業務の実施に関する定め».«第八号_業者からの申立ての通知及び確認»
+attribute [provision "52_67/4/9", term "速やかにその旨を通知する手続を定めている" en "provides for procedures to promptly notify the member operator when a customer files a petition"] «銀行法».«紛争解決等業務の実施に関する定め».«第九号_顧客からの申立ての通知»
+attribute [provision "52_67/4/10", term "帳簿書類その他の物件の保管、返還その他の取扱いの方法を定めている" en "provides for the custody, return and other handling of submitted books, documents and other articles"] «銀行法».«紛争解決等業務の実施に関する定め».«第十号_物件の取扱い»
+attribute [provision "52_67/4/11", term "当該秘密の性質に応じてこれを適切に保持するための取扱いの方法を定めている" en "provides for methods of handling that appropriately protect the secrets of the parties or third parties"] «銀行法».«紛争解決等業務の実施に関する定め».«第十一号_秘密の取扱い»
+attribute [provision "52_67/4/12", term "当事者が紛争解決手続を終了させるための要件及び方式を定めている" en "provides for the requirements and formalities for the parties to terminate the dispute resolution procedure"] «銀行法».«紛争解決等業務の実施に関する定め».«第十二号_当事者による終了»
+attribute [provision "52_67/4/13", term "速やかに当該紛争解決手続を終了し、その旨を銀行業務等関連紛争の当事者に通知することを定めている" en "provides that the procedure is promptly terminated and the parties notified when a settlement is judged unlikely"] «銀行法».«紛争解決等業務の実施に関する定め».«第十三号_見込みがない場合の終了»
+attribute [provision "52_67/4/14", term "知り得た秘密を確実に保持するための措置を定めている" en "provides for measures to ensure that commissioners, officers and employees keep secrets learned in dispute resolution services"] «銀行法».«紛争解決等業務の実施に関する定め».«第十四号_役職員の秘密保持»
 
 /-- 第一項: 指定紛争解決機関の業務規程に関する事実。 -/
 @[provision "52_67/1"]
@@ -179,9 +201,18 @@ structure «業務規程» where
   /-- 第五項第二号: 負担金額等が著しく不当なものであるか（判断を要する事項）。 -/
   «負担金額等が著しく不当» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/1/1", term "手続実施基本契約の内容に関する事項を定めている" paraphrase "手続実施基本契約の内容に関する事項" en "provides for matters concerning the content of the basic procedure implementation contract"] «銀行法».«業務規程».«手続実施基本契約の内容に関する事項»
+attribute [provision "52_67/1/2", term "手続実施基本契約の締結に関する事項を定めている" paraphrase "手続実施基本契約の締結に関する事項" en "provides for matters concerning the conclusion of the basic procedure implementation contract"] «銀行法».«業務規程».«手続実施基本契約の締結に関する事項»
+attribute [provision "52_67/1/3", term "紛争解決等業務の実施に関する事項を定めている" paraphrase "紛争解決等業務の実施に関する事項" en "provides for matters concerning the implementation of dispute resolution services"] «銀行法».«業務規程».«紛争解決等業務の実施に関する事項»
+attribute [provision "52_67/1/5", term "当事者から徴収する料金に関する事項を定めている" paraphrase "当事者から紛争解決等業務の実施に関する料金を徴収する場合にあつては、当該料金に関する事項" en "provides for matters concerning fees collected from the parties"] «銀行法».«業務規程».«当事者から徴収する料金に関する事項»
+attribute [provision "52_67/1/6", term "他の指定紛争解決機関その他の者との連携に関する事項を定めている" paraphrase "民間事業者その他の者との連携に関する事項" en "provides for matters concerning cooperation with other designated dispute resolution organizations and other bodies"] «銀行法».«業務規程».«連携に関する事項»
+attribute [provision "52_67/1/7", term "紛争解決等業務に関する苦情の処理に関する事項を定めている" paraphrase "紛争解決等業務に関する苦情の処理に関する事項" en "provides for matters concerning the handling of complaints about dispute resolution services"] «銀行法».«業務規程».«苦情の処理に関する事項»
+attribute [provision "52_67/3", term "拒否してはならないことを内容とする" en "provides that an application to conclude a basic procedure implementation contract may not be refused"] «銀行法».«業務規程».«申込みを拒否してはならないことを内容とする»
+attribute [provision "52_67/5/1", term "負担金の額又は算定方法及び支払方法を定めている" paraphrase "第一項第四号に規定する負担金及び同項第五号に規定する料金の額又は算定方法及び支払方法" en "provides for the amount or calculation method and the payment method of the contributions"] «銀行法».«業務規程».«負担金の額又は算定方法及び支払方法»
+attribute [provision "52_67/5/1", term "料金の額又は算定方法及び支払方法を定めている" paraphrase "第一項第四号に規定する負担金及び同項第五号に規定する料金の額又は算定方法及び支払方法" en "provides for the amount or calculation method and the payment method of the fees"] «銀行法».«業務規程».«料金の額又は算定方法及び支払方法»
 
 /-- 第四項第三号: 指定紛争解決機関と株式の所有、融資その他の事由を通じて関係を有する者。 -/
-@[provision "52_67/4/3"]
+@[provision "52_67/4/3", party]
 structure «関係を有する者» where
   /-- 指定紛争解決機関の事業を実質的に支配し、又はその事業に重要な影響を与える関係にあるものと
   して内閣府令で定める者に該当するか（委任事項）。 -/
@@ -192,9 +223,10 @@ structure «関係を有する者» where
   /-- その者を当事者とする銀行業務等関連紛争について紛争解決手続の業務を行うこととしているか。 -/
   «当事者とする紛争について紛争解決手続の業務を行うこととしている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/4/3", term "銀行業務等関連紛争の当事者とする銀行業務等関連紛争について紛争解決手続の業務を行うこととしている" en "is a party to banking-related disputes for which the organization conducts dispute resolution procedures"] «銀行法».«関係を有する者».«当事者とする紛争について紛争解決手続の業務を行うこととしている»
 
 /-- 第一項〜第五項: 業務規程を定める者に関する事実。 -/
-@[provision "52_67/1"]
+@[provision "52_67/1", party, aspect «機関»]
 structure «業務規程を定める者» where
   /-- その者（指定紛争解決機関であるかは第二条第二十四項による。）。 -/
   «機関» : «主体»
@@ -205,6 +237,7 @@ structure «業務規程を定める者» where
   /-- 定めた業務規程。 -/
   «業務規程» : «業務規程»
   deriving Repr, DecidableEq
+attribute [provision "52_67/1/5", term "当事者から紛争解決等業務の実施に関する料金を徴収する" en "collects fees for the implementation of dispute resolution services from the parties"] «銀行法».«業務規程を定める者».«当事者から料金を徴収する»
 
 /-! ## 第一項 業務規程の作成義務 -/
 
@@ -378,9 +411,7 @@ instance (c : «手続実施基本契約の内容») : Decidable («第二項第
 
 /-- 第二項第十一号: 銀行業務等関連苦情の処理又は銀行業務等関連紛争の解決の促進のために必要である
 ものとして内閣府令で定める事項（委任事項。内閣府令が符号化されるまでは入力とする。）。 -/
-@[provision "52_67/2/11", term "苦情の処理又は紛争の解決の促進のために必要であるものとして内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order as necessary for promoting complaint handling or dispute resolution"
-    status "delegated"]
+@[provision "52_67/2/11", term "銀行業務等関連苦情の処理又は銀行業務等関連紛争の解決の促進のために必要であるものとして内閣府令で定める事項" en "matters specified by Cabinet Office Order as necessary for promoting complaint handling or dispute resolution" status "delegated"]
 def «第二項第十一号の内容» (c : «手続実施基本契約の内容») : Prop := c.«第十一号_内閣府令で定める事項»
 
 instance (c : «手続実施基本契約の内容») : Decidable («第二項第十一号の内容» c) := by
@@ -426,8 +457,7 @@ instance (a : «締結の申込み») : Decidable («義務を履行すること
 
 /-- 第三項: 業務規程に従い、指定紛争解決機関は、銀行業関係業者から手続実施基本契約の締結の申込み
 があつた場合には、義務を履行することが確実でないと見込まれるときを除き、これを拒否してはならない。 -/
-@[provision "52_67/3", term "締結の申込みの拒否の禁止"
-    en "prohibition on refusing an application to conclude the basic contract"]
+@[provision "52_67/3", term "締結の申込みの拒否の禁止" paraphrase "これを拒否してはならないことを内容とする" en "prohibition on refusing an application to conclude the basic contract"]
 def «締結の申込みを拒否してはならない» (a : «締結の申込み») : Prop :=
   «指定紛争解決機関» a.«申込先» ∧ «銀行業関係業者» a.«関係者» a.«申込者» ∧
   ¬ «義務を履行することが確実でないと見込まれる» a
@@ -686,6 +716,7 @@ structure «当事者間の合意» where
   /-- 仲裁法第二条第一項に規定する仲裁合意であるか（仲裁法は未符号化）。 -/
   «仲裁法第二条第一項に規定する仲裁合意である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/6/4", term "仲裁合意がされた日" paraphrase "仲裁合意がされ" en "date on which the arbitration agreement was made"] «銀行法».«当事者間の合意».«合意がされた日»
 
 /-- 第六項第四号: 当事者間で成立した和解又は調停。 -/
 @[provision "52_67/6/4"]
@@ -695,6 +726,8 @@ structure «成立した和解又は調停» where
   /-- 当該和解案によるものであるか。 -/
   «当該和解案によるもの» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/6/4", term "和解若しくは調停が成立した日" paraphrase "和解若しくは調停が成立した" en "date on which the settlement or conciliation was reached"] «銀行法».«成立した和解又は調停».«和解又は調停が成立した日»
+attribute [provision "52_67/6/4", term "当該和解案による" paraphrase "当該和解案によらずに" en "is based on the settlement proposal"] «銀行法».«成立した和解又は調停».«当該和解案によるもの»
 
 /-- 第六項: 紛争解決委員が作成し提示した和解案とその後の事実。 -/
 @[provision "52_67/6"]
@@ -722,6 +755,12 @@ structure «提示された和解案» where
   /-- 第四号: 当該紛争について当事者間で成立した和解又は調停。 -/
   «成立した和解又は調停» : List «成立した和解又は調停»
   deriving Repr, DecidableEq
+attribute [provision "52_67/2/5", term "理由を付して当事者に提示された" paraphrase "特別調停案を作成し、理由を付して当事者に提示する" en "was prepared by the commissioner and presented to the parties with reasons under paragraph 2, item 5"] «銀行法».«提示された和解案».«第二項第五号により理由を付して提示された»
+attribute [provision "52_67/6/2", term "顧客が当該和解案を受諾した" en "has been accepted by the customer"] «銀行法».«提示された和解案».«顧客が受諾した»
+attribute [provision "52_67/6/2", term "顧客が当該和解案を受諾したことを加入銀行業関係業者が知つた日" en "date on which the member operator learned that the customer accepted the proposal"] «銀行法».«提示された和解案».«受諾を知つた日»
+attribute [provision "52_67/6/3", term "当該和解案の提示の時において当該紛争解決手続の目的となつた請求に係る訴訟が提起されている" en "was presented when a lawsuit on the claim had already been filed"] «銀行法».«提示された和解案».«提示の時に訴訟が提起されている»
+attribute [provision "52_67/6/2", term "当該請求に係る訴訟が提起された日" paraphrase "当該請求に係る訴訟が提起され" en "date on which a lawsuit on the claim was filed after the presentation"] «銀行法».«提示された和解案».«提示の後に訴訟が提起された日»
+attribute [provision "52_67/6/2", term "当該訴訟が取り下げられた日" paraphrase "当該訴訟が取り下げられない" en "date on which the lawsuit was withdrawn"] «銀行法».«提示された和解案».«訴訟が取り下げられた日»
 
 -- PLACEHOLDER 415AC0000000138:2/1 «仲裁合意»
 /-- 第六項第四号: 仲裁法（平成十五年法律第百三十八号）第二条第一項に規定する仲裁合意（仲裁法は
@@ -808,7 +847,7 @@ instance (x : «提示された和解案») : Decidable («特別調停案» x) 
 
 /-- 第六項: 加入銀行業関係業者は、特別調停案を、第一号から第四号までに掲げる場合を除き、受諾しな
 ければならない。期限の定めはないので `.continuing` とする。 -/
-@[provision "52_67/6", term "特別調停案の受諾" en "acceptance of a special conciliation proposal"]
+@[provision "52_67/6", term "特別調停案の受諾" paraphrase "加入銀行業関係業者が受諾しなければならないもの" en "acceptance of a special conciliation proposal"]
 def «特別調停案の受諾義務» (x : «提示された和解案») : Option Deadline :=
   if «特別調停案» x ∧ ¬ «受諾を要しない場合» x then some .continuing else none
 
@@ -827,10 +866,13 @@ structure «業務規程の変更» where
   業務に係る部分に限る。）に適合していることについてのものであるか。 -/
   «協議が第四項各号及び第五項各号の基準に係る» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_67/7", term "認可の日" paraphrase "内閣総理大臣の認可を受けなければ" en "date of the approval"] «銀行法».«業務規程の変更».«認可の日»
+attribute [provision "52_67/8", term "法務大臣に協議した日" paraphrase "法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«業務規程の変更».«変更の認可について法務大臣に協議した日»
+attribute [provision "52_67/8", term "第四項各号及び第五項各号に掲げる基準に適合していることについてのものである" paraphrase "第四項各号及び第五項各号に掲げる基準（紛争解決手続の業務に係る部分に限る。）に適合していることについて" en "concerns conformity with the standards in the items of paragraphs 4 and 5"] «銀行法».«業務規程の変更».«協議が第四項各号及び第五項各号の基準に係る»
 
 /-- 第七項: 業務規程の変更は、内閣総理大臣の認可を受けなければ、その効力を生じない。asOf の日に
 おいて変更が効力を生じ得る（認可を受けている）。 -/
-@[provision "52_67/7", term "業務規程の変更の認可" en "approval of changes to operational rules"]
+@[provision "52_67/7", term "業務規程の変更の認可" paraphrase "業務規程の変更は、内閣総理大臣の認可を受けなければ、その効力を生じない" en "approval of changes to operational rules"]
 def «業務規程の変更が効力を生じ得る» («基準日» : Date) (c : «業務規程の変更») : Prop :=
   «指定紛争解決機関» c.«機関» ∧ ∃ d ∈ c.«認可の日».toList, d ≤ «基準日»
 
@@ -841,8 +883,7 @@ instance («基準日» : Date) (c : «業務規程の変更») :
 /-- 第八項: 内閣総理大臣は、前項の規定による認可をしようとするときは、当該認可に係る業務規程が
 第四項各号及び第五項各号に掲げる基準（紛争解決手続の業務に係る部分に限る。）に適合していることに
 ついて、あらかじめ、法務大臣に協議しなければならない。 -/
-@[provision "52_67/8", term "変更の認可に係る法務大臣への協議"
-    en "consultation with the Minister of Justice on approval of changes"]
+@[provision "52_67/8", term "変更の認可に係る法務大臣への協議" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "consultation with the Minister of Justice on approval of changes"]
 def «変更の認可に係る法務大臣への協議義務» (c : «業務規程の変更») : Option Deadline :=
   if «指定紛争解決機関» c.«機関» then c.«認可の日».map fun d => .inAdvanceOf d else none
 

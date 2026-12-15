@@ -55,6 +55,8 @@ structure «第十七条の五の三の経営管理の内容» where
   問う。 -/
   «銀行グループの再建計画を策定しその適正な実施を確保している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_5_3/2", term "職務の執行が法令に適合することを確保するための体制を整備している会社" paraphrase "職務の執行が法令に適合することを確保するための体制" en "companies for which a system to ensure that the execution of duties complies with laws and regulations has been established"] «銀行法施行規則».«第十七条の五の三の経営管理の内容».«職務の執行の法令適合を確保する体制を整備している会社の番号»
+attribute [provision "17_5_3/3", term "再建計画を策定し、その適正な実施を確保する" en "has formulated a recovery plan for the bank group and ensures its proper implementation"] «銀行法施行規則».«第十七条の五の三の経営管理の内容».«銀行グループの再建計画を策定しその適正な実施を確保している»
 
 /-! ## 第一項 方針 -/
 

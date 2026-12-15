@@ -80,6 +80,8 @@ structure «第十四条の八の取引又は行為» where
   /-- 第二項第二号: 当該銀行が特定取引等の条件を明確に定めているか（判断を要する。）。 -/
   «第十四条の八_特定取引等の条件を明確に定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_8/1/1", term "当該銀行の取引の通常の条件に照らして当該銀行に不利益を与える" en "is disadvantageous to the bank in light of its ordinary terms of transactions"] «銀行法施行規則».«第十四条の八の取引又は行為».«第十四条の八_当該銀行の取引の通常の条件に照らして当該銀行に不利益を与える»
+attribute [provision "14_8/1/1", term "相手方が破綻金融機関の権利義務の全部又は一部を承継する金融機関である" paraphrase "破綻金融機関の権利義務の全部又は一部を承継する金融機関" en "is with a financial institution that succeeds to all or part of the rights and obligations of a failed financial institution"] «銀行法施行規則».«第十四条の八の取引又は行為».«第十四条の八_相手方が破綻金融機関の権利義務の全部又は一部を承継する金融機関である»
 
 /-- 取引又は行為の相手方に係る特定関係者の番号。 -/
 @[provision "14_8/1"]
@@ -168,8 +170,7 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
 
 /-- 第一項第二号括弧書: 当該外国銀行が所在する国において当該銀行が支店その他の営業所を設置することができない
 ことについてやむを得ない事由がある（判断を要する。）。 -/
-@[provision "14_8/1/2", term "支店その他の営業所を設置することができないことについてのやむを得ない事由"
-    en "unavoidable reason for being unable to establish a branch" status "open"]
+@[provision "14_8/1/2", term "支店その他の営業所を設置することができないことについてやむを得ない事由がある" en "there is an unavoidable reason for being unable to establish a branch or other office" status "open"]
 def «第十四条の八第一項第二号_営業所を設置することができないやむを得ない事由» (t : «第十四条の八の取引又は行為») :
     Prop :=
   t.«第十四条の八_外国銀行の所在国に支店その他の営業所を設置することができないやむを得ない事由がある» = true
@@ -282,8 +283,7 @@ instance (w : «関係者») (x : «銀行法施行令».«特定関係者の判
 
 /-- 第一項: 法第十三条の二ただし書に規定する内閣府令で定めるやむを得ない理由は、第一号から第四号までに掲げる
 理由とする。銀行 b が取引又は行為 t をすることにつき、そのいずれかがある。 -/
-@[provision "14_8/1", term "特定関係者との間の取引等を行うやむを得ない理由"
-    en "unavoidable reason for transactions with specified related parties", defines «銀行法».«第十三条の二の内閣府令で定めるやむを得ない理由»]
+@[provision "14_8/1", term "内閣府令で定めるやむを得ない理由" context "特定関係者との間の取引等" en "unavoidable reason for transactions with specified related parties", defines «銀行法».«第十三条の二の内閣府令で定めるやむを得ない理由»]
 def «第十四条の八_内閣府令で定めるやむを得ない理由» (w : «関係者») (x : «銀行法施行令».«特定関係者の判断の事実»)
     (b : «主体») (t : «第十四条の八の取引又は行為») : Prop :=
   «第十四条の八第一項第一号の理由» w x b t ∨ «第十四条の八第一項第二号の理由» w x b t ∨
@@ -311,7 +311,7 @@ instance (w : «関係者») (b : «主体») (t : «第十四条の八の取引
   unfold «第十四条の八_特定取引等»; infer_instance
 
 /-- 第二項第一号: 当該銀行が特定取引等を行うことが当該銀行の経営の健全性を損なうおそれがない（判断を要する。）。 -/
-@[provision "14_8/2/1", term "経営の健全性を損なうおそれがない（特定取引等）"
+@[provision "14_8/2/1", term "経営の健全性を損なうおそれがない" context "特定取引等"
     en "no risk of impairing the soundness of management (specified transactions)" status "open"]
 def «第十四条の八第二項第一号の要件» (t : «第十四条の八の取引又は行為») : Prop :=
   t.«第十四条の八_特定取引等を行うことが経営の健全性を損なうおそれがない» = true
@@ -330,8 +330,7 @@ instance (t : «第十四条の八の取引又は行為») : Decidable («第十
 
 /-- 第二項: 法第十三条の二ただし書に規定する内閣府令で定める要件は、当該銀行が行う特定取引等に関し、第一号及び
 第二号に掲げる要件の全てに該当することとする。 -/
-@[provision "14_8/2", term "経営の健全性を損なうおそれがないことその他の要件（特定関係者との取引）"
-    en "requirements including no risk to the soundness of management (transactions with specified related parties)", defines «銀行法».«第十三条の二の内閣府令で定める要件»]
+@[provision "14_8/2", term "内閣府令で定める要件" context "特定関係者との間の取引等" en "requirements for transactions with specified related parties", defines «銀行法».«第十三条の二の内閣府令で定める要件»]
 def «第十四条の八_内閣府令で定める要件» (w : «関係者») (b : «主体») (t : «第十四条の八の取引又は行為») : Prop :=
   «第十四条の八_特定取引等» w b t ∧
   «第十四条の八第二項第一号の要件» t ∧

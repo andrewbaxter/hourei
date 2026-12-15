@@ -31,16 +31,17 @@ inductive «第三十五条の廃止の届出» where
   | «届出あり» («包括信用購入あつせんの営業の廃止を遅滞なく届け出た» : Bool)
   deriving Repr, DecidableEq
 
-/-- 第三十五条の判断に必要な、登録包括信用購入あつせん業者とその営業の廃止・届出に関する事実。 -/
+/-- 第三十五条の判断に必要な、登録包括信用購入あつせん業者の営業の廃止・届出に関する事実（届出をする者とその登録の
+事実（第三十一条）は規定ごとに別に受け取る。）。 -/
 @[provision "35/1"]
 structure «第三十五条の事実» where
-  /-- 届出をする者とその登録の事実（第三十一条）。 -/
-  «登録» : «包括信用購入あつせんの登録に関する事実»
   /-- 包括信用購入あつせんの営業を廃止したか。 -/
   «包括信用購入あつせんの営業を廃止した» : Bool
   /-- 廃止の届出。 -/
   «廃止の届出» : «第三十五条の廃止の届出»
   deriving Repr, DecidableEq
+attribute [provision "35/1", term "包括信用購入あつせんの営業を廃止した" en "has discontinued its comprehensive credit purchase intermediation business"] «割賦販売法».«第三十五条の事実».«包括信用購入あつせんの営業を廃止した»
+attribute [provision "35/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出" en "notification of discontinuance"] «割賦販売法».«第三十五条の事実».«廃止の届出»
 
 namespace «第三十五条»
 
@@ -56,19 +57,18 @@ instance (n : «第三十五条の廃止の届出») : Decidable («遅滞なく
 
 /-- 第一項: 登録包括信用購入あつせん業者は、包括信用購入あつせんの営業を廃止したときは、遅滞なく、その旨を
 経済産業大臣に届け出なければならない。 -/
-@[provision "35/1", term "廃止の届出（登録包括信用購入あつせん業者）"
-    en "notification of discontinuance (registered comprehensive credit purchase intermediary)"]
-def «義務» (x : «第三十五条の事実») : Option Deadline :=
-  if «登録包括信用購入あつせん業者» x.«登録» ∧ x.«包括信用購入あつせんの営業を廃止した» = true then
+@[provision "35/1", term "廃止の届出" context "登録包括信用購入あつせん業者" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance (registered comprehensive credit purchase intermediary)"]
+def «義務» (r : «包括信用購入あつせんの登録に関する事実») (x : «第三十五条の事実») : Option Deadline :=
+  if «登録包括信用購入あつせん業者» r ∧ x.«包括信用購入あつせんの営業を廃止した» = true then
     some .withoutDelay
   else none
 
 /-- 義務を満たす: 義務が生じているときは、遅滞なく届け出た。 -/
 @[provision "35/1"]
-def «義務を満たす» (x : «第三十五条の事実») : Prop :=
-  ∀ _d ∈ («義務» x).toList, «遅滞なく届け出た» x.«廃止の届出»
+def «義務を満たす» (r : «包括信用購入あつせんの登録に関する事実») (x : «第三十五条の事実») : Prop :=
+  ∀ _d ∈ («義務» r x).toList, «遅滞なく届け出た» x.«廃止の届出»
 
-instance (x : «第三十五条の事実») : Decidable («義務を満たす» x) := by
+instance (r : «包括信用購入あつせんの登録に関する事実») (x : «第三十五条の事実») : Decidable («義務を満たす» r x) := by
   unfold «義務を満たす»; infer_instance
 
 end «第三十五条»

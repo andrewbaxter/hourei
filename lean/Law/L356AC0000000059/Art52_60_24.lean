@@ -47,6 +47,8 @@ structure «第五十二条の六十の二十四の事実» where
   /-- 内閣総理大臣が当該電子決済等取扱業者の登録を抹消したか（期限の定めのない義務の履行）。 -/
   «第五十二条の六十の二十四_内閣総理大臣が登録を抹消した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_24/1", term "次に掲げる場合" en "case listed in the items that has arisen"] «銀行法».«第五十二条の六十の二十四の事実».«第五十二条の六十の二十四_生じた事態»
+attribute [provision "52_60_24/1", term "登録を抹消した" paraphrase "登録を抹消しなければならない" en "the Prime Minister has deleted the registration"] «銀行法».«第五十二条の六十の二十四の事実».«第五十二条の六十の二十四_内閣総理大臣が登録を抹消した»
 
 /-! ## 第一項 -/
 
@@ -96,8 +98,7 @@ instance (x : «第五十二条の六十の二十四の事実») : Decidable («
 
 /-- 第一項: 内閣総理大臣は、次に掲げる場合には、電子決済等取扱業者の登録を抹消しなければならない（期限の定め
 がないので、その場合が生じた時からの継続的な義務）。 -/
-@[provision "52_60_24/1", term "電子決済等取扱業者の登録の抹消"
-    en "deletion of the registration of an electronic payment handling service provider"]
+@[provision "52_60_24/1", term "電子決済等取扱業者の登録の抹消" paraphrase "電子決済等取扱業者の登録を抹消しなければならない" en "deletion of the registration of an electronic payment handling service provider"]
 def «第五十二条の六十の二十四_登録の抹消義務» (x : «第五十二条の六十の二十四の事実») : Option Deadline :=
   if «第五十二条の六十の二十四第一項の場合» x then some .continuing else none
 

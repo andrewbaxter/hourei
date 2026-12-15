@@ -33,7 +33,7 @@ inductive «第七条_債権に係る契約の別» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 合併等の場合に異議の催告の相手方となりうる一の債権者に関する事実。 -/
-@[provision "7/1"]
+@[provision "7/1", party]
 structure «第七条の債権者» where
   /-- 当該債権者の債権に係る契約の別。 -/
   «第七条_債権に係る契約» : «第七条_債権に係る契約の別»
@@ -41,6 +41,7 @@ structure «第七条の債権者» where
   されるまでは入力とする。定型的契約の債権者である場合に限つて問う。）。 -/
   «第七条_内閣府令で定める債権者に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "7/1", term "債権に係る契約の別" paraphrase "多数人を相手方とする定型的契約" en "type of contract under which the claim arises"] «銀行法施行令».«第七条の債権者».«第七条_債権に係る契約»
 
 /-! ## 第一項 -/
 
@@ -67,8 +68,7 @@ instance (c : «第七条の債権者») : Decidable («第七条_内閣府令�
 /-- 第一項: 法第三十三条、第三十三条の二第一項、第三十四条第一項及び第三十五条第一項ただし書に規定する政令で
 定める債権者は、保護預り契約に係る債権者その他の銀行の業務に係る多数人を相手方とする定型的契約の債権者で
 内閣府令で定めるものとする。 -/
-@[provision "7/1", term "合併等の場合に各別に異議の催告をすることを要しない政令で定める債権者"
-    en "creditors specified by Cabinet Order who need not be individually notified in a merger, etc.", defines «銀行法».«政令で定める債権者»]
+@[provision "7/1", term "政令で定める債権者" en "creditors specified by Cabinet Order who need not be individually notified in a merger, etc.", defines «銀行法».«政令で定める債権者»]
 def «第七条_政令で定める債権者» (c : «第七条の債権者») : Prop :=
   «第七条_銀行の業務に係る多数人を相手方とする定型的契約の債権者» c ∧
   «第七条_内閣府令で定める債権者» c

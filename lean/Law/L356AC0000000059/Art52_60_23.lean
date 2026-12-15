@@ -64,6 +64,8 @@ structure «第五十二条の六十の二十三第三項の公告» where
   /-- 当該電子決済等取扱業者から申出があつた日。申出がなければ none。 -/
   «第五十二条の六十の二十三第三項の申出の日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_60_23/3", term "公告の日" en "date of the public notice"] «銀行法».«第五十二条の六十の二十三第三項の公告».«第五十二条の六十の二十三第三項の公告の日»
+attribute [provision "52_60_23/3", term "申出があつた日" paraphrase "当該電子決済等取扱業者から申出がない" en "date on which the provider came forward"] «銀行法».«第五十二条の六十の二十三第三項の公告».«第五十二条の六十の二十三第三項の申出の日»
 
 /-- 第五十二条の六十の二十三の判断に必要な、一の電子決済等取扱業者とこれに対する処分に関する事実。 -/
 @[provision "52_60_23"]
@@ -97,6 +99,11 @@ structure «第五十二条の六十の二十三の事実» where
   /-- 第三項: その事実の公告（公告していなければ none）。 -/
   «第五十二条の六十の二十三_所在を確知できない事実の公告» : Option «第五十二条の六十の二十三第三項の公告»
   deriving Repr, DecidableEq
+attribute [provision "52_60_23/1/2", term "不正の手段により第五十二条の六十の三の登録を受けた" en "has obtained the registration under Article 52-60-3 by wrongful means"] «銀行法».«第五十二条の六十の二十三の事実».«第五十二条の六十の二十三_不正の手段により登録を受けた»
+attribute [provision "52_60_23/1/3", term "この法律又はこの法律に基づく内閣総理大臣の処分に違反した" en "has violated this Act or a disposition of the Prime Minister under this Act"] «銀行法».«第五十二条の六十の二十三の事実».«第五十二条の六十の二十三_この法律又はこの法律に基づく処分に違反した»
+attribute [provision "52_60_23/2", term "同条第二項の規定により適用するこの法律の規定又は当該規定に基づく内閣総理大臣の処分に違反した" en "has violated the provisions of this Act applied under paragraph 2 of Article 52-60-8 or a disposition of the Prime Minister under them"] «銀行法».«第五十二条の六十の二十三の事実».«第五十二条の六十の二十三_第五十二条の六十の八第二項により適用する規定等に違反した»
+attribute [provision "52_60_23/3", term "営業所の所在地を確知できない" en "has a business office whose location cannot be ascertained"] «銀行法».«第五十二条の六十の二十三の事実».«第五十二条の六十の二十三_営業所の所在地を確知できない»
+attribute [provision "52_60_23/3", term "代表する役員の所在を確知できない" en "has a representative officer whose whereabouts cannot be ascertained"] «銀行法».«第五十二条の六十の二十三の事実».«第五十二条の六十の二十三_代表する役員の所在を確知できない»
 
 /-- 第一項第一号: 対象の者が第五十二条の六十の六第一項各号のいずれかに該当することとなつた（同条を、対象の者を
 登録申請者とし、本条の関係者で当てはめる。）。 -/
@@ -186,7 +193,7 @@ instance (x : «第五十二条の六十の二十三の事実») : Decidable («
 /-! ## 第二項 -/
 
 /-- 第二項: 電子決済等代行業の業務に関し著しく不適当な行為をしたと認められる（判断を要する。）。 -/
-@[provision "52_60_23/2", term "電子決済等代行業の業務に関し著しく不適当な行為（電子決済等取扱業者）"
+@[provision "52_60_23/2", term "電子決済等代行業の業務に関し著しく不適当な行為" context "電子決済等取扱業者"
     en "grossly inappropriate conduct in electronic payment agency services (handling service provider)"
     status "open"]
 def «第五十二条の六十の二十三第二項_著しく不適当な行為» (x : «第五十二条の六十の二十三の事実») : Prop :=
@@ -224,9 +231,7 @@ instance (x : «第五十二条の六十の二十三の事実») :
   unfold «第五十二条の六十の二十三第三項_所在を確知できない»; infer_instance
 
 /-- 第三項: 内閣府令で定めるところによる公告（委任事項）。 -/
-@[provision "52_60_23/3", term "所在を確知できない事実の公告の方法（電子決済等取扱業者）"
-    en "manner of public notice of unknown location (electronic payment handling service provider)"
-    status "delegated"]
+@[provision "52_60_23/3", term "所在を確知できない事実の公告の方法" context "電子決済等取扱業者" paraphrase "内閣府令で定めるところにより、その事実を公告し" en "manner of public notice of an unknown location" status "delegated"]
 def «第五十二条の六十の二十三第三項_内閣府令で定めるところによる公告» (a : «第五十二条の六十の二十三第三項の公告») :
     Prop :=
   a.«第五十二条の六十の二十三第三項の公告が内閣府令で定めるところによる» = true
@@ -236,7 +241,7 @@ instance (a : «第五十二条の六十の二十三第三項の公告») :
   unfold «第五十二条の六十の二十三第三項_内閣府令で定めるところによる公告»; infer_instance
 
 /-- 第三項: 公告の日から三十日の期間。 -/
-@[provision "52_60_23/3", term "公告の日から三十日（電子決済等取扱業者）"
+@[provision "52_60_23/3", term "公告の日から三十日" context "電子決済等取扱業者"
     en "thirty days from public notice (electronic payment handling service provider)"]
 def «第五十二条の六十の二十三第三項の申出の期間» : Period := .days 30
 
@@ -272,8 +277,7 @@ instance (x : «第五十二条の六十の二十三の事実») (d : Date) :
 /-- 第一項: 内閣総理大臣は、電子決済等取扱業者が次の各号のいずれかに該当するときは、当該電子決済等取扱業者に対し、
 第五十二条の六十の三の登録を取り消し、又は六月以内の期間を定めて電子決済等取扱業の全部若しくは一部の停止を命ずる
 ことができる。第二項: 電子決済等代行業の廃止を命ずることができる。第三項: 公告の後、登録を取り消すことができる。 -/
-@[provision "52_60_23/1", term "電子決済等取扱業者の登録の取消し等"
-    en "revocation of registration etc. of an electronic payment handling service provider"]
+@[provision "52_60_23/1", term "電子決済等取扱業者の登録の取消し等" paraphrase "第五十二条の六十の三の登録を取り消し" en "revocation of registration etc. of an electronic payment handling service provider"]
 def «第五十二条の六十の二十三の処分をすることができる» (x : «第五十二条の六十の二十三の事実»)
     (d : «第五十二条の六十の二十三の処分») : Prop :=
   match d with
@@ -290,8 +294,7 @@ instance (x : «第五十二条の六十の二十三の事実») (d : «第五�
 
 /-- 第四項: 前項の規定による処分については、行政手続法第三章（不利益処分）の規定は、適用しない。処分 d に同章の
 規定が適用されない（第三項による登録の取消しである。）。 -/
-@[provision "52_60_23/4", term "行政手続法第三章の適用除外（電子決済等取扱業者の登録の取消し）"
-    en "exclusion of Chapter III of the Administrative Procedure Act (revocation of registration)"]
+@[provision "52_60_23/4", term "行政手続法第三章の適用除外" context "電子決済等取扱業者の登録の取消し" paraphrase "行政手続法第三章（不利益処分）の規定は、適用しない" en "exclusion of Chapter III of the Administrative Procedure Act"]
 def «第五十二条の六十の二十三第四項_行政手続法第三章の規定を適用しない処分» (d : «第五十二条の六十の二十三の処分») :
     Prop :=
   match d with

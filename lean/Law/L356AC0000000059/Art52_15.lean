@@ -48,6 +48,7 @@ structure «第五十二条の十五第二項の措置» where
   /-- 措置を講じた後の関係者。 -/
   «第五十二条の十五第二項の措置を講じた後の関係者» : «関係者»
   deriving Repr, DecidableEq
+attribute [provision "52_15/2", term "措置を講じた日" paraphrase "所要の措置を講じ" en "date on which the measures were taken"] «銀行法».«第五十二条の十五第二項の措置».«第五十二条の十五第二項の措置を講じた日»
 
 /-- 第一項・第二項: 認可の取消しに関する事実。 -/
 @[provision "52_15/2"]
@@ -59,6 +60,8 @@ structure «第五十二条の十五の認可の取消し» where
   /-- 第二項: 講じた措置。講じていなければ none。 -/
   «第五十二条の十五第二項の講じた措置» : Option «第五十二条の十五第二項の措置»
   deriving Repr, DecidableEq
+attribute [provision "52_15/2", term "認可を取り消された日" paraphrase "前項の規定により第五十二条の九第一項又は第二項ただし書の認可を取り消された" en "date on which the authorization was revoked"] «銀行法».«第五十二条の十五の認可の取消し».«第五十二条の十五第一項により認可を取り消された日»
+attribute [provision "52_15/2", term "内閣総理大臣が指定する期間の末日" paraphrase "内閣総理大臣が指定する期間" en "last day of the period designated by the Prime Minister"] «銀行法».«第五十二条の十五の認可の取消し».«第五十二条の十五第二項の内閣総理大臣が指定する期間の末日»
 
 /-- 第五十二条の十五の判断に必要な、一の者とこれに対する処分等に関する事実。 -/
 @[provision "52_15"]
@@ -80,11 +83,13 @@ structure «第五十二条の十五の事実» where
   /-- 第一項・第二項: 認可の取消し。取り消されていなければ none。 -/
   «第五十二条の十五の認可の取消し» : Option «第五十二条の十五の認可の取消し»
   deriving Repr, DecidableEq
+attribute [provision "52_15/1", term "法令に違反した" paraphrase "法令若しくは法令に基づく内閣総理大臣の処分に違反した" en "has violated laws and regulations"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_法令に違反した»
+attribute [provision "52_15/1", term "法令に基づく内閣総理大臣の処分に違反した" en "has violated a disposition of the Prime Minister under laws and regulations"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_法令に基づく内閣総理大臣の処分に違反した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 公益を害する行為をした。 -/
-@[provision "52_15/1", term "公益を害する行為（銀行主要株主）"
+@[provision "52_15/1", term "公益を害する行為" context "銀行主要株主"
     en "act harmful to the public interest (bank major shareholder)" status "open"]
 def «第五十二条の十五_公益を害する行為» (x : «第五十二条の十五の事実») : Prop :=
   x.«第五十二条の十五_公益を害する行為をした» = true
@@ -93,7 +98,7 @@ instance (x : «第五十二条の十五の事実») : Decidable («第五十二
   unfold «第五十二条の十五_公益を害する行為»; infer_instance
 
 /-- 第一項: 監督上必要な措置。 -/
-@[provision "52_15/1", term "監督上必要な措置（銀行主要株主）"
+@[provision "52_15/1", term "監督上必要な措置" context "銀行主要株主"
     en "measures necessary for supervision (bank major shareholder)" status "open"]
 def «第五十二条の十五_監督上必要な措置» (x : «第五十二条の十五の事実») : Prop :=
   x.«第五十二条の十五_命ずる措置が監督上必要である» = true
@@ -103,8 +108,7 @@ instance (x : «第五十二条の十五の事実») : Decidable («第五十二
 
 /-- 第一項: 銀行主要株主が法令若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する
 行為をしたとき。 -/
-@[provision "52_15/1", term "銀行主要株主の法令違反等"
-    en "violation of laws etc. by a bank major shareholder"]
+@[provision "52_15/1", term "銀行主要株主の法令違反等" paraphrase "法令若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をしたとき" en "violation of laws etc. by a bank major shareholder"]
 def «第五十二条の十五第一項の事由» (x : «第五十二条の十五の事実») : Prop :=
   «銀行主要株主» x.«第五十二条の十五の関係者» x.«第五十二条の十五の対象の者» x.«第五十二条の十五の銀行» ∧
   (x.«第五十二条の十五_法令に違反した» = true ∨
@@ -117,8 +121,7 @@ instance (x : «第五十二条の十五の事実») : Decidable («第五十二
 /-- 第一項後段: 第五十二条の九第一項の認可のうち設立に係るものは、当該認可を受けて設立された会社その他の
 法人である銀行主要株主に対して与えられているものとみなす。したがつて取り消すことができる認可は、当該
 銀行主要株主が同項の認可を受けて設立され、又は同項若しくは同条第二項ただし書の認可を受けていることである。 -/
-@[provision "52_15/1", term "取り消すことができる第五十二条の九の認可"
-    en "authorization under Article 52-9 that may be revoked"]
+@[provision "52_15/1", term "第五十二条の九第一項若しくは第二項ただし書の認可を受けている" paraphrase "当該銀行主要株主の第五十二条の九第一項若しくは第二項ただし書の認可" en "holds authorization under Article 52-9(1) or the proviso to Article 52-9(2)"]
 def «第五十二条の十五_取り消すことができる認可を受けている» (x : «第五十二条の十五の事実») : Prop :=
   «第五十二条の九の認可を受けている» x.«第五十二条の十五の対象の者» x.«第五十二条の十五の銀行»
 
@@ -129,8 +132,7 @@ instance (x : «第五十二条の十五の事実») :
 /-- 第一項: 内閣総理大臣は、銀行主要株主が法令若しくは法令に基づく内閣総理大臣の処分に違反したとき又は
 公益を害する行為をしたときは、当該銀行主要株主に対し監督上必要な措置を命じ、又は当該銀行主要株主の
 第五十二条の九第一項若しくは第二項ただし書の認可を取り消すことができる。 -/
-@[provision "52_15/1", term "銀行主要株主に係る認可の取消し等"
-    en "revocation of authorization etc. for a bank major shareholder"]
+@[provision "52_15/1", term "銀行主要株主に係る認可の取消し等" paraphrase "監督上必要な措置を命じ、又は当該銀行主要株主の第五十二条の九第一項若しくは第二項ただし書の認可を取り消すことができる" en "revocation of authorization etc. for a bank major shareholder"]
 def «第五十二条の十五第一項の処分をすることができる» (x : «第五十二条の十五の事実»)
     (d : «第五十二条の十五第一項の処分») : Prop :=
   «第五十二条の十五第一項の事由» x ∧
@@ -164,8 +166,7 @@ def «第五十二条の十五の講じた措置» (x : «第五十二条の十�
 /-- 第二項: 措置により銀行の主要株主基準値以上の数の議決権の保有者でなくなつた（前項の規定により認可を
 取り消された者が講じた措置であつて、措置後の関係者において当該銀行の主要株主基準値以上の数の議決権の
 保有者でないもの）。 -/
-@[provision "52_15/2", term "第五十二条の十五第二項に規定する措置"
-    en "measures under Article 52-15(2)"]
+@[provision "52_15/2", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、所要の措置を講じ" en "has ceased, through the measures, to hold voting rights at or above the major shareholder threshold of the bank"]
 def «第五十二条の十五第二項の措置が講じられた» (x : «第五十二条の十五の事実»)
     (m : «第五十二条の十五第二項の措置») : Prop :=
   «第五十二条の十五第一項の規定により認可を取り消された» x ∧
@@ -180,8 +181,7 @@ instance (x : «第五十二条の十五の事実») (m : «第五十二条の�
 /-- 第二項: 銀行主要株主は、前項の規定により第五十二条の九第一項又は第二項ただし書の認可を取り消された
 ときは、内閣総理大臣が指定する期間内に銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、
 所要の措置を講じなければならない。期間は取消しの日から指定された末日までとする。 -/
-@[provision "52_15/2", term "認可を取り消された銀行主要株主の措置義務"
-    en "duty of a bank major shareholder whose authorization was revoked to take measures"]
+@[provision "52_15/2", term "認可を取り消された銀行主要株主の措置義務" paraphrase "所要の措置を講じなければならない" en "duty of a bank major shareholder whose authorization was revoked to take measures"]
 def «第五十二条の十五第二項の措置を講ずる義務» (x : «第五十二条の十五の事実») : Option Deadline :=
   if «第五十二条の十五第一項の規定により認可を取り消された» x then
     x.«第五十二条の十五の認可の取消し».map fun t =>

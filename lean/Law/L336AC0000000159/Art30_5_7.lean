@@ -55,7 +55,7 @@ structure «特例の事実» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 政令で定める金額（委任事項）。 -/
-@[provision "30_5_7/1", term "政令で定める金額（契約の解除等の制限の特例）"
+@[provision "30_5_7/1", term "政令で定める金額" context "契約の解除等の制限の特例"
     en "amount specified by Cabinet Order (special rule on cancellation)" status "delegated"]
 def «政令で定める金額» (x : «特例の事実») : Nat := x.«第三十条の五の七の政令で定める金額»
 
@@ -92,8 +92,7 @@ instance (x : «特例の事実») : Decidable («読み替えた催告を経て
 
 /-- 第一項: 特例を適用した第三十条の二の四第一項（解除等の制限）。特例の場合は読み替えた日数により、それ以外は
 同項による。 -/
-@[provision "30_5_7/1", term "契約の解除等の制限の特例"
-    en "special rule on restriction of cancellation"]
+@[provision "30_5_7/1", term "契約の解除等の制限の特例" paraphrase "第三十条の二の四第一項の規定の適用については" en "special rule on restriction of cancellation"]
 def «特例適用後の解除等の制限» (x : «特例の事実») : Prop :=
   if «特例の場合» x then
     «第三十条の二の四».«遅滞を理由とする解除等» x.«解除等» ∧ ¬ «読み替えた催告を経て期間内に履行されない» x

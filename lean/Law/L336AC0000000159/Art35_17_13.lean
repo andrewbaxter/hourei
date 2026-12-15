@@ -30,7 +30,7 @@ structure «第三十五条の十七の十三の事実» where
 namespace «第三十五条の十七の十三»
 
 /-- 経済産業省令で定めるところにより、その旨を公示した（委任事項。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_13/1", term "処分の公示" en "public notice of the disposition" status "delegated"]
+@[provision "35_17_13/1", term "処分の公示" paraphrase "その旨を公示しなければならない" en "public notice of the disposition" status "delegated"]
 def «経済産業省令で定めるところにより公示した» (y : «第三十五条の十七の十三の事実») : Prop :=
   y.«経済産業省令で定めるところにより公示した»
 

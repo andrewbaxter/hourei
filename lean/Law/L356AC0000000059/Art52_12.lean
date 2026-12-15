@@ -62,13 +62,17 @@ structure «第五十二条の十二の立入検査の事実» where
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の十二_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_12/1", term "措置の別" paraphrase "立ち入らせ、当該銀行若しくは当該銀行主要株主の業務若しくは財産の状況に関し質問させ、又は当該銀行主要株主の帳簿書類その他の物件を検査させる" en "type of measure (entry, questioning or inspection)"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_措置»
+attribute [provision "52_12/1", term "当該銀行若しくは当該銀行主要株主の業務若しくは財産の状況に関する" paraphrase "当該銀行若しくは当該銀行主要株主の業務若しくは財産の状況に関し質問させ" en "concerns the business or financial condition of the bank or the bank major shareholder"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_質問が銀行又は銀行主要株主の業務又は財産の状況に関するものである»
+attribute [provision "52_12/2", term "身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "carries identification showing their official status"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_12/2", term "関係人の請求があつた" en "a person concerned has requested it"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_関係人から証明書の提示の請求があつた»
+attribute [provision "52_12/2", term "証明書を提示した" paraphrase "これを提示しなければならない" en "has presented the identification"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_当該職員が証明書を提示した»
+attribute [provision "52_12/3", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の十二の立入検査の事実».«第五十二条の十二_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき（評価を要する概念）。 -/
-@[provision "52_12/1", term "銀行主要株主に対する立入検査について特に必要があると認めるとき"
-    en "when deemed particularly necessary for on-site inspection of a bank major shareholder"
-    status "open"]
+@[provision "52_12/1", term "特に必要があると認める" context "第五十二条の十二第一項" en "deems it particularly necessary" status "open"]
 def «第五十二条の十二第一項の特に必要があると認める» (x : «第五十二条の十二の立入検査の事実») : Prop :=
   x.«第五十二条の十二_特に必要があると認めた»
 
@@ -77,7 +81,7 @@ instance (x : «第五十二条の十二の立入検査の事実») :
   unfold «第五十二条の十二第一項の特に必要があると認める»; infer_instance
 
 /-- 第一項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_12/1", term "その必要の限度において（第五十二条の十二第一項）"
+@[provision "52_12/1", term "その必要の限度において" context "第五十二条の十二第一項"
     en "to the extent necessary (Article 52-12(1))" status "open"]
 def «第五十二条の十二第一項の必要の限度において» (x : «第五十二条の十二の立入検査の事実») : Prop :=
   x.«第五十二条の十二_措置がその必要の限度においてのものである»
@@ -113,8 +117,7 @@ instance (x : «第五十二条の十二の立入検査の事実») : Decidable 
 必要の限度において、当該職員に当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主の事務所その
 他の施設に立ち入らせ、当該銀行若しくは当該銀行主要株主の業務若しくは財産の状況に関し質問させ、又は当該銀行
 主要株主の帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_12/1", term "銀行主要株主に対する立入検査"
-    en "on-site inspection of bank major shareholders"]
+@[provision "52_12/1", term "銀行主要株主に対する立入検査" paraphrase "銀行主要株主の事務所その他の施設に立ち入らせ" en "on-site inspection of bank major shareholders"]
 def «第五十二条の十二第一項_立入検査をさせることができる» (x : «第五十二条の十二の立入検査の事実») : Prop :=
   «第五十二条の十二第一項の相手方» x ∧
   «第五十二条の十二第一項の特に必要があると認める» x ∧
@@ -129,14 +132,12 @@ instance (x : «第五十二条の十二の立入検査の事実») :
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めのない、
 立入検査等の間を通じての義務）。 -/
-@[provision "52_12/2", term "銀行主要株主に対する立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification in inspecting bank major shareholders"]
+@[provision "52_12/2", term "銀行主要株主に対する立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification in inspecting bank major shareholders"]
 def «第五十二条の十二第二項_証明書の携帯義務» (x : «第五十二条の十二の立入検査の事実») : Option Deadline :=
   if «第五十二条の十二第一項_立入検査をさせることができる» x then some .continuing else none
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "52_12/2", term "銀行主要株主に対する立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification in inspecting bank major shareholders"]
+@[provision "52_12/2", term "銀行主要株主に対する立入検査をする職員の身分を示す証明書の提示" paraphrase "これを提示しなければならない" en "presentation of identification in inspecting bank major shareholders"]
 def «第五十二条の十二第二項_証明書の提示義務» (x : «第五十二条の十二の立入検査の事実») : Option Deadline :=
   if «第五十二条の十二第一項_立入検査をさせることができる» x ∧
       x.«第五十二条の十二_関係人から証明書の提示の請求があつた» = true then
@@ -158,8 +159,7 @@ instance (x : «第五十二条の十二の立入検査の事実») : Decidable 
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_12/3", term "銀行主要株主に対する立入検査の権限"
-    en "authority for on-site inspection of bank major shareholders"]
+@[provision "52_12/3", term "銀行主要株主に対する立入検査の権限" paraphrase "第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない" en "authority for on-site inspection of bank major shareholders"]
 def «第五十二条の十二第三項_立入検査が権限の範囲内である» (x : «第五十二条の十二の立入検査の事実») : Prop :=
   «第五十二条の十二第一項_立入検査をさせることができる» x ∧
   x.«第五十二条の十二_措置が犯罪捜査のために行われる» = false

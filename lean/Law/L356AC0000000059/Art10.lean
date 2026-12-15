@@ -64,6 +64,13 @@ structure «外国法人の発行する債券の事実» where
   /-- ハ: 利息の支払期限をロの元本の償還期限と同じ日とする旨の定めがあるか。 -/
   «利息の支払期限を元本の償還期限と同じ日とする旨の定めがある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/3/8", term "振替口座簿の記載又は記録により定まる" en "has its rights determined by entries or records in a transfer account book"] «銀行法».«外国法人の発行する債券の事実».«権利の帰属が振替口座簿の記載又は記録により定まる»
+attribute [provision "10/3/8", term "新株予約権付社債券の性質を有する" en "has the nature of bonds with share options"] «銀行法».«外国法人の発行する債券の事実».«新株予約権付社債券の性質を有する»
+attribute [provision "10/3/8/1", term "各権利の金額" en "amount of each right"] «銀行法».«外国法人の発行する債券の事実».«各権利の金額»
+attribute [provision "10/3/8/2", term "権利の総額の払込みのあつた日" en "date of payment of the total amount of the rights"] «銀行法».«外国法人の発行する債券の事実».«権利の総額の払込みのあつた日»
+attribute [provision "10/3/8/2", term "確定期限" en "fixed due date for redemption of principal"] «銀行法».«外国法人の発行する債券の事実».«元本の償還の確定期限»
+attribute [provision "10/3/8/2", term "分割払の定めがある" paraphrase "分割払の定めがない" en "provides for redemption in installments"] «銀行法».«外国法人の発行する債券の事実».«分割払の定めがある»
+attribute [provision "10/3/8/3", term "ロの元本の償還期限と同じ日とする旨の定めがある" en "provides that interest is payable on the same day as the principal redemption date"] «銀行法».«外国法人の発行する債券の事実».«利息の支払期限を元本の償還期限と同じ日とする旨の定めがある»
 
 /-- 第三項各号: 短期社債等に当たり得る債券の別。 -/
 @[provision "10/3"]
@@ -196,6 +203,7 @@ structure «有価証券又は金銭債権» where
   /-- 第三項: 短期社債等に当たり得る債券の別。 -/
   «短期社債等の別» : «短期社債等の別»
   deriving Repr, DecidableEq
+attribute [provision "10/3", term "短期社債等の別" paraphrase "短期社債等" en "type of short-term bond etc."] «銀行法».«有価証券又は金銭債権».«短期社債等の別»
 
 /-- 金融商品取引法第二条第一項又は第二項に規定する有価証券。この法律は有価証券を定義しない。 -/
 @[provision "10/2/2", term "有価証券" en "securities" status "external"]
@@ -283,6 +291,8 @@ structure «有価証券の売買等の事実» where
   /-- 第四項: 金融商品取引法第三十三条第二項に規定する書面取次ぎ行為に該当するか。 -/
   «金融商品取引法第三十三条第二項の書面取次ぎ行為に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/2", term "取引の区分" paraphrase "有価証券関連デリバティブ取引に該当するもの" en "category of the transaction"] «銀行法».«有価証券の売買等の事実».«区分»
+attribute [provision "10/2/2", term "投資の目的をもつてする" en "is for investment purposes"] «銀行法».«有価証券の売買等の事実».«投資の目的をもつてする»
 
 /-- 第四項: 「書面取次ぎ行為」とは、金融商品取引法第三十三条第二項に規定する書面取次ぎ行為をいう。 -/
 @[provision "10/4", term "書面取次ぎ行為" en "written brokerage"]
@@ -368,6 +378,7 @@ structure «金銭債権等に係る行為の事実» where
   /-- 行為の別。 -/
   «行為» : «取得等の行為»
   deriving Repr, DecidableEq
+attribute [provision "10/2/5", term "取得又は譲渡の別" paraphrase "取得又は譲渡" en "whether it is acquisition or transfer"] «銀行法».«金銭債権等に係る行為の事実».«行為»
 
 /-- 第六項前段: 第二項第五号に掲げる業務には、同号に規定する証書をもつて表示される金銭債権のうち
 有価証券に該当するものについて、金融商品取引法第二条第八項第一号から第六号まで及び第八号から
@@ -405,8 +416,7 @@ inductive «第十条第二項第五号の二_債権の別» where
 
 /-- 第二項第五号の二括弧書: 金銭債権（指図証券等に係る債権及び電子記録債権を除く。）である。施行規則第十二条の二等が
 「法第十条第二項第五号の二に規定する金銭債権」として用いる。 -/
-@[provision "10/2/5_2", term "指図証券等に係る債権及び電子記録債権を除く金銭債権"
-    en "monetary claims excluding claims on instruments to order etc. and electronically recorded claims"]
+@[provision "10/2/5_2", term "金銭債権" context "第五号の二" en "monetary claims excluding claims on instruments to order etc. and electronically recorded claims"]
 def «第十条第二項第五号の二_金銭債権» (k : «第十条第二項第五号の二_債権の別») : Prop :=
   k = .«その他の金銭債権»
 
@@ -498,6 +508,8 @@ structure «特定社債等の引受け等の事実» where
   /-- 引受け又は当該引受けに係る募集の取扱いの別。 -/
   «行為» : «引受け等の別»
   deriving Repr, DecidableEq
+attribute [provision "10/2/5_2", term "引受けの対象" paraphrase "特定社債等" en "object of the underwriting"] «銀行法».«特定社債等の引受け等の事実».«対象»
+attribute [provision "10/2/5_2", term "引受け又は募集の取扱いの別" paraphrase "当該引受けに係る特定社債等の募集の取扱い" en "whether it is underwriting or handling of a public offering"] «銀行法».«特定社債等の引受け等の事実».«行為»
 
 /-- 第二項第六号・第八項: 有価証券の私募の取扱いに関する事実。 -/
 @[provision "10/8"]
@@ -556,9 +568,7 @@ instance (k : «代理又は媒介の本人») : Decidable («金融業を行う
   unfold «金融業を行う者（外国銀行を除く。）»; split <;> infer_instance
 
 /-- 第二項第八号: 代理又は媒介のうち内閣府令で定めるもの（委任事項）。 -/
-@[provision "10/2/8", term "第八号の内閣府令で定める代理又は媒介"
-    en "agency or intermediary services specified by Cabinet Office Ordinance (item viii)"
-    status "delegated"]
+@[provision "10/2/8", term "内閣府令で定めるもの" context "第八号" en "agency or intermediary services specified by Cabinet Office Ordinance (item viii)" status "delegated"]
 def «第八号の内閣府令で定める代理又は媒介» (k : «代理又は媒介の本人») : Prop :=
   match k with
   | .«銀行その他金融業を行う者» d => d = true
@@ -570,9 +580,7 @@ instance (k : «代理又は媒介の本人») : Decidable («第八号の内閣
 
 /-- 第二項第八号の二: 外国銀行の業務の代理又は媒介のうち、銀行の子会社である外国銀行の業務の代理
 又は媒介を当該銀行が行う場合における当該代理又は媒介その他の内閣府令で定めるもの（委任事項）。 -/
-@[provision "10/2/8_2", term "第八号の二の内閣府令で定める代理又は媒介"
-    en "agency or intermediary services for foreign banks specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "10/2/8_2", term "内閣府令で定めるもの" context "第八号の二" en "agency or intermediary services for foreign banks specified by Cabinet Office Ordinance" status "delegated"]
 def «第八号の二の内閣府令で定める代理又は媒介» (k : «代理又は媒介の本人») : Prop :=
   match k with
   | .«外国の法令に準拠して外国において銀行業を営む者» _ _ d => d = true
@@ -606,10 +614,11 @@ structure «デリバティブ取引の事実» where
   /-- 当該取引が第五号に掲げる業務（金銭債権の取得又は譲渡）にも該当するか。 -/
   «第五号に掲げる業務に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/12", term "取引の区分" paraphrase "有価証券関連デリバティブ取引に該当するものを除く" en "category of the transaction"] «銀行法».«デリバティブ取引の事実».«区分»
+attribute [provision "10/2/12", term "第五号に掲げる業務に該当する" en "falls under the business listed in item 5"] «銀行法».«デリバティブ取引の事実».«第五号に掲げる業務に該当する»
 
 /-- 第二項第十二号: デリバティブ取引であつて内閣府令で定めるもの（委任事項）。 -/
-@[provision "10/2/12", term "第十二号の内閣府令で定めるデリバティブ取引"
-    en "derivative transactions specified by Cabinet Office Ordinance (item xii)" status "delegated"]
+@[provision "10/2/12", term "内閣府令で定めるもの" context "第十二号" en "derivative transactions specified by Cabinet Office Ordinance (item xii)" status "delegated"]
 def «第十二号の内閣府令で定めるもの» (a : «デリバティブ取引の事実») : Prop :=
   a.«内閣府令で定めるものに該当する»
 
@@ -624,10 +633,10 @@ structure «デリバティブ取引の媒介等の事実» where
   /-- 対象の取引が内閣府令で定めるものに該当するか（委任事項）。 -/
   «内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/13", term "媒介、取次ぎ又は代理の対象となる取引の区分" paraphrase "デリバティブ取引（内閣府令で定めるものに限る。）の媒介、取次ぎ又は代理" en "category of the transaction brokered, intermediated or handled as agent"] «銀行法».«デリバティブ取引の媒介等の事実».«区分»
 
 /-- 第二項第十三号: デリバティブ取引（内閣府令で定めるものに限る。）（委任事項）。 -/
-@[provision "10/2/13", term "第十三号の内閣府令で定めるデリバティブ取引"
-    en "derivative transactions specified by Cabinet Office Ordinance (item xiii)" status "delegated"]
+@[provision "10/2/13", term "内閣府令で定めるもの" context "第十三号" en "derivative transactions specified by Cabinet Office Ordinance (item xiii)" status "delegated"]
 def «第十三号の内閣府令で定めるもの» (a : «デリバティブ取引の媒介等の事実») : Prop :=
   a.«内閣府令で定めるものに該当する»
 
@@ -665,6 +674,7 @@ structure «金融等デリバティブ取引を行う事実» where
   /-- 当該取引が第五号又は第十二号に掲げる業務にも該当するか。 -/
   «第五号又は第十二号に掲げる業務に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/14", term "第五号及び第十二号に掲げる業務に該当する" en "falls under the business listed in item 5 or item 12"] «銀行法».«金融等デリバティブ取引を行う事実».«第五号又は第十二号に掲げる業務に該当する»
 
 /-- 第二項第十四号: 銀行の経営の健全性を損なうおそれがないと認められる取引として内閣府令で定める
 もの（委任事項）。 -/
@@ -687,10 +697,10 @@ structure «金融等デリバティブ取引の媒介等の事実» where
   /-- 除かれるものとして内閣府令で定めるものに該当するか（委任事項）。 -/
   «除かれるものとして内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/15", term "第十三号に掲げる業務に該当する" en "falls under the business listed in item 13"] «銀行法».«金融等デリバティブ取引の媒介等の事実».«第十三号に掲げる業務に該当する»
 
 /-- 第二項第十五号括弧書: 除かれるものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "10/2/15", term "第十五号の内閣府令で定めるもの"
-    en "intermediation excluded by Cabinet Office Ordinance (item xv)" status "delegated"]
+@[provision "10/2/15", term "内閣府令で定めるもの" context "第十五号" en "intermediation excluded by Cabinet Office Ordinance (item xv)" status "delegated"]
 def «第十五号の内閣府令で定める除外» (a : «金融等デリバティブ取引の媒介等の事実») : Prop :=
   a.«除かれるものとして内閣府令で定めるものに該当する»
 
@@ -707,6 +717,8 @@ structure «店頭デリバティブ取引の事実» where
   /-- 差金の授受によつて決済されるものであるか。 -/
   «差金の授受によつて決済される» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/16", term "取引の区分" paraphrase "有価証券関連店頭デリバティブ取引" en "category of the transaction"] «銀行法».«店頭デリバティブ取引の事実».«区分»
+attribute [provision "10/2/16", term "差金の授受によつて決済される" en "is settled by payment of the difference"] «銀行法».«店頭デリバティブ取引の事実».«差金の授受によつて決済される»
 
 /-- 第二項第十六号括弧書: 有価証券関連店頭デリバティブ取引（当該取引に係る有価証券が第五号に規定する
 証書をもつて表示される金銭債権に該当するもの及び短期社債等以外のものである場合には、差金の授受に
@@ -743,6 +755,12 @@ structure «リース契約» where
   相手方に移転する旨の定めがあるか。 -/
   «所有権又は使用収益権が相手方に移転する旨の定めがある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/18/1", term "契約の解除をすることができない" en "cannot be cancelled during the period of use"] «銀行法».«リース契約».«使用期間の中途において契約の解除をすることができない»
+attribute [provision "10/2/18/2", term "リース物件の取得価額" en "acquisition cost of the leased property"] «銀行法».«リース契約».«リース物件の取得価額»
+attribute [provision "10/2/18/2", term "使用期間の満了の時において譲渡するとした場合に見込まれるその譲渡対価の額" en "expected consideration if the leased property were transferred at the end of the period of use"] «銀行法».«リース契約».«満了時に譲渡するとした場合に見込まれる譲渡対価の額»
+attribute [provision "10/2/18/2", term "固定資産税に相当する額" en "amount equivalent to fixed asset tax"] «銀行法».«リース契約».«固定資産税に相当する額»
+attribute [provision "10/2/18/2", term "対価として受領する額" paraphrase "対価として受領することを内容とする" en "amount to be received as consideration"] «銀行法».«リース契約».«対価として受領する額»
+attribute [provision "10/2/18/3", term "リース物件の所有権又はリース物件の使用及び収益を目的とする権利が相手方に移転する旨の定めがある" paraphrase "相手方に移転する旨の定めがない" en "provides that ownership of, or the right to use and profit from, the leased property passes to the other party"] «銀行法».«リース契約».«所有権又は使用収益権が相手方に移転する旨の定めがある»
 
 /-- 第十八号イ: 中途解約不能に準ずるものとして内閣府令で定めるもの（委任事項）。 -/
 @[provision "10/2/18/1", term "これに準ずるものとして内閣府令で定めるもの"
@@ -810,8 +828,7 @@ structure «情報提供業務の事実» where
   deriving Repr, DecidableEq
 
 /-- 第二項第二十号: 当該銀行の営む銀行業の高度化又は当該銀行の利用者の利便の向上に資するもの。 -/
-@[provision "10/2/20", term "銀行業の高度化又は利用者の利便の向上に資する"
-    en "contributing to the advancement of banking business or the convenience of users" status "open"]
+@[provision "10/2/20", term "当該銀行の営む銀行業の高度化又は当該銀行の利用者の利便の向上に資する" en "contributes to the advancement of the bank's banking business or the convenience of its users" status "open"]
 def «銀行業の高度化又は利用者の利便の向上に資する» (a : «情報提供業務の事実») : Prop :=
   a.«銀行業の高度化又は利用者の利便の向上に資する»
 
@@ -946,7 +963,7 @@ instance (u : «銀行の業務») : Decidable («第一項第三号の業務» 
   unfold «第一項第三号の業務»; infer_instance
 
 /-- 第一項: 銀行は、次に掲げる業務を営むことができる。 -/
-@[provision "10/1", term "固有業務" en "core banking business"]
+@[provision "10/1", term "固有業務" paraphrase "次に掲げる業務を営むことができる" en "core banking business"]
 def «第一項の業務» (u : «銀行の業務») : Prop :=
   «第一項第一号の業務» u ∨ «第一項第二号の業務» u ∨ «第一項第三号の業務» u
 
@@ -1232,7 +1249,7 @@ instance (u : «銀行の業務») : Decidable («第二項のその他の付随
 
 /-- 第二項: 銀行は、前項各号に掲げる業務のほか、次に掲げる業務その他の銀行業に付随する業務を営む
 ことができる。 -/
-@[provision "10/2", term "付随業務" en "incidental business"]
+@[provision "10/2", term "銀行業に付随する業務" en "business incidental to banking business"]
 def «第二項の業務» (u : «銀行の業務») : Prop :=
   «第二項第一号の業務» u ∨ «第二項第二号の業務» u ∨ «第二項第三号の業務» u ∨
   «第二項第四号の業務» u ∨ «第二項第五号の業務» u ∨ «第二項第五号の二の業務» u ∨
@@ -1264,7 +1281,7 @@ instance (b : «主体») (u : «銀行の業務») : Decidable («第二項に�
   unfold «第二項により営むことができる»; infer_instance
 
 /-- 第十条: 銀行 b は、業務 u を第一項又は第二項の規定により営むことができる。 -/
-@[provision "10", term "業務の範囲" en "scope of business"]
+@[provision "10", term "営むことができる" context "第十条" en "may carry on the business"]
 def «第十条により営むことができる業務» (b : «主体») (u : «銀行の業務») : Prop :=
   «第一項により営むことができる» b u ∨ «第二項により営むことができる» b u
 

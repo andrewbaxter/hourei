@@ -200,6 +200,9 @@ structure «別表第二の就任する役員» where
   /-- ハ: ロに掲げる書面が当該旧氏及び名を証するものであるか。 -/
   «別表第二のロに掲げる書面が旧氏及び名を証するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "別表第二/3", term "就任する役員に係る書面" paraphrase "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面" en "attached documents concerning the officer assuming office"] «銀行法施行規則».«別表第二の就任する役員».«別表第二の添付した役員に係る書面»
+attribute [provision "別表第二/3", term "旧氏及び名を、氏名に併せて第三十四条の三十九の届出書に記載した" en "has stated the former surname and given name together with the full name in the notification"] «銀行法施行規則».«別表第二の就任する役員».«旧氏及び名を第三十四条の三十九の届出書に記載した»
+attribute [provision "別表第二/3", term "ロに掲げる書面が当該旧氏及び名を証するものである" paraphrase "ロに掲げる書面が当該旧氏及び名を証するものでない" en "has a document listed in (b) that certifies the former surname and given name"] «銀行法施行規則».«別表第二の就任する役員».«別表第二のロに掲げる書面が旧氏及び名を証するものである»
 
 /-- 別表第二による一の届出に関する事実。 -/
 @[provision "別表第二"]
@@ -217,6 +220,9 @@ structure «別表第二の届出» where
   /-- 第三行: 就任する役員。 -/
   «別表第二の届出に係る就任する役員» : List «別表第二の就任する役員»
   deriving Repr, DecidableEq
+attribute [provision "別表第二", term "届出事項" en "matter notified"] «銀行法施行規則».«別表第二の届出».«別表第二の届出に係る届出事項»
+attribute [provision "別表第二", term "記載事項" en "matters stated"] «銀行法施行規則».«別表第二の届出».«別表第二の届出書に記載した事項»
+attribute [provision "別表第二", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第二の届出».«別表第二の届出書に添付した書類»
 
 /-- 届出をする者が銀行代理業者である。 -/
 @[provision "別表第二"]
@@ -394,8 +400,7 @@ instance (x : «別表第二の届出») : Decidable («別表第二の添付書
   unfold «別表第二の添付書類がすべて添付されている»; infer_instance
 
 /-- 別表第二: 銀行代理業者の届出について、その記載事項が記載され、添付書類が添付されている。 -/
-@[provision "別表第二", term "別表第二に定める記載事項及び添付書類"
-    en "matters to be stated and documents to be attached under Appended Table 2"]
+@[provision "別表第二", term "記載事項及び添付書類" context "別表第二" paraphrase "記載事項" en "matters to be stated and documents to be attached"]
 def «別表第二に適合する» (x : «別表第二の届出») : Prop :=
   «別表第二の届出者が銀行代理業者である» x ∧ «別表第二の記載事項がすべて記載されている» x ∧
   «別表第二の添付書類がすべて添付されている» x

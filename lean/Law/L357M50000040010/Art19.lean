@@ -124,6 +124,8 @@ structure «第十九条第七項の方法の事実» where
   /-- 第八項: 受信者がファイルへの記録を出力することにより書面を作成することができるものであるか。 -/
   «第十九条_受信者がファイルへの記録を出力することにより書面を作成することができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19/7", term "情報通信の技術を利用する方法" en "method using information and communications technology"] «銀行法施行規則».«第十九条第七項の方法の事実».«第十九条_用いる情報通信の技術を利用する方法»
+attribute [provision "19/8", term "受信者がファイルへの記録を出力することにより書面を作成することができる" en "allows the recipient to create a document by outputting the record in the file"] «銀行法施行規則».«第十九条第七項の方法の事実».«第十九条_受信者がファイルへの記録を出力することにより書面を作成することができる»
 
 /-- 第九項: 措置に使用する装置に関する事実。 -/
 @[provision "19/9"]
@@ -134,6 +136,7 @@ structure «第十九条第九項_装置の事実» where
   部分に記録され、又は当該装置に入力される情報を自動公衆送信する機能を有するか。 -/
   «第十九条_装置が情報を自動公衆送信する機能を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19/9", term "インターネットに接続された" en "is connected to the Internet"] «銀行法施行規則».«第十九条第九項_装置の事実».«第十九条_装置がインターネットに接続されている»
 
 /-- 第九項: 法第二十条第六項の措置に関する事実。 -/
 @[provision "19/9"]
@@ -165,6 +168,13 @@ structure «第十九条の書類の事実» where
   /-- 第九項: 法第二十条第六項の措置（措置をとつた場合に限り問う。）。 -/
   «第十九条_法第二十条第六項の措置» : «第十九条第九項の措置の事実»
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "書類を作成した様式" paraphrase "別紙様式第六号第一" en "form in which the document was prepared"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_書類を作成した様式»
+attribute [provision "19/6", term "公告した要旨を定めた様式" paraphrase "中間貸借対照表等の要旨は別紙様式第六号第二" en "form specifying the summary that was publicly notified"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告した要旨を定めた様式»
+attribute [provision "19/4", term "法第二十条第四項ただし書の規定による公告の延期の承認を受けようとする" en "seeks approval of postponement of public notice under the proviso to Article 20, paragraph 4 of the Act"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告の延期の承認を受けようとする»
+attribute [provision "19/4", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date of submission of the written application for approval"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告の延期の承認申請書を提出した日»
+attribute [provision "19/4", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the written application for approval was submitted"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告の延期の承認申請書を提出した先»
+attribute [provision "19/4", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the written application for approval"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告の延期の承認申請書に理由書を添付した»
+attribute [provision "19/5", term "公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査した" paraphrase "公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for postponing the public notice"] «銀行法施行規則».«第十九条の書類の事実».«第十九条_公告の延期についてやむを得ない理由があるかどうかを審査した»
 
 /-- 施行規則第十四条: 特定取引勘定届出外国銀行支店の判定に用いる届出の事実。 -/
 @[provision "19/1"]
@@ -174,6 +184,8 @@ structure «第十四条_特定取引勘定の届出の事実» where
   /-- 法第五十三条の規定による（同号に掲げる場合の）届出を行つたか。 -/
   «第十九条_法第五十三条の規定による届出を行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "第三十五条第一項第二十八号に掲げる場合に該当する" paraphrase "特定取引勘定届出外国銀行支店" en "falls under the case listed in Article 35, paragraph 1, item 28"] «銀行法施行規則».«第十四条_特定取引勘定の届出の事実».«第十九条_第三十五条第一項第二十八号に掲げる場合に該当する»
+attribute [provision "19/1", term "法第五十三条の規定による届出を行つた" paraphrase "特定取引勘定届出外国銀行支店" en "has made a notification under Article 53 of the Act"] «銀行法施行規則».«第十四条_特定取引勘定の届出の事実».«第十九条_法第五十三条の規定による届出を行つた»
 
 /-- 本条の銀行の別。外国銀行の日本における営業所であるかと、その場合に限り問う事実。 -/
 @[provision "19/1"]
@@ -201,6 +213,7 @@ structure «第十九条の事実» where
   /-- 連結貸借対照表等についての本条の事実。 -/
   «第十九条_連結貸借対照表等の事実» : «第十九条の書類の事実»
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "銀行の別" paraphrase "特定取引勘定設置銀行にあつては" en "category of the bank"] «銀行法施行規則».«第十九条の事実».«第十九条_銀行の別»
 
 /-- 四つの書類の別。 -/
 @[provision "19/1"]
@@ -377,8 +390,7 @@ def «第十九条_作成すべき様式» (x : «第十九条の事実») (k : 
 /-- 第一項: 法第二十条第一項の規定により作成すべき中間貸借対照表等及び貸借対照表等（同条第三項の規定により作成
 された電磁的記録を含む。）は、各様式により作成しなければならない。書類 k（中間貸借対照表等又は貸借対照表等）に
 ついて法第二十条第一項の作成の義務が生ずるとき、期限の定めのない義務として生ずる。 -/
-@[provision "19/1", term "中間貸借対照表等及び貸借対照表等の様式"
-    en "forms of the interim balance sheet, etc. and the balance sheet, etc."]
+@[provision "19/1", term "中間貸借対照表等及び貸借対照表等の様式" paraphrase "法第二十条第一項の規定により作成すべき中間貸借対照表等" en "forms of the interim balance sheet, etc. and the balance sheet, etc."]
 def «第十九条第一項_様式による作成義務» (x : «第十九条の事実») (k : «第十九条_書類の別») : Option Deadline :=
   if k ∈ [.«中間貸借対照表等», .«貸借対照表等»] ∧ («第十九条_法第二十条の作成義務» x k).isSome = true then
     some .continuing
@@ -386,8 +398,7 @@ def «第十九条第一項_様式による作成義務» (x : «第十九条の
 
 /-- 第二項: 法第二十条第二項の規定により作成すべき中間連結貸借対照表等及び連結貸借対照表等（同条第三項の規定に
 より作成された電磁的記録を含む。）は、各様式により作成しなければならない。 -/
-@[provision "19/2", term "中間連結貸借対照表等及び連結貸借対照表等の様式"
-    en "forms of the interim consolidated balance sheet, etc. and the consolidated balance sheet, etc."]
+@[provision "19/2", term "中間連結貸借対照表等及び連結貸借対照表等の様式" paraphrase "法第二十条第二項の規定により作成すべき中間連結貸借対照表等" en "forms of the interim consolidated balance sheet, etc. and the consolidated balance sheet, etc."]
 def «第十九条第二項_様式による作成義務» (x : «第十九条の事実») (k : «第十九条_書類の別») : Option Deadline :=
   if k ∈ [.«中間連結貸借対照表等», .«連結貸借対照表等»] ∧
       («第十九条_法第二十条の作成義務» x k).isSome = true then
@@ -430,8 +441,7 @@ instance (x : «第十九条の事実») : Decidable («第十九条第二項の
 
 /-- 第三項: 法第二十条第三項に規定する内閣府令で定めるものは、電子計算機に備えられたファイル又は電磁的記録媒体を
 もつて調製するファイルに情報を記録したものとする。 -/
-@[provision "19/3", term "法第二十条第三項に規定する内閣府令で定める電磁的記録"
-    en "electronic or magnetic record specified under Article 20(3) of the Act", defines «銀行法».«第二十条第三項_電磁的記録»]
+@[provision "19/3", term "法第二十条第三項に規定する内閣府令で定めるもの" en "electronic or magnetic record specified under Article 20(3) of the Act", defines «銀行法».«第二十条第三項_電磁的記録»]
 def «第十九条第三項_内閣府令で定める電磁的記録» (k : «第十九条第三項_記録の別») : Prop :=
   k ∈ [.«電子計算機に備えられたファイルに情報を記録したもの»,
     .«電磁的記録媒体をもつて調製するファイルに情報を記録したもの»]
@@ -451,8 +461,7 @@ def «第十九条第四項_三月の期間の末日» (x : «第十九条の事
 /-- 第四項: 銀行は、法第二十条第四項ただし書（同条第五項において準用する場合を含む。）の規定による公告の延期の
 承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない。書類 k の公告の
 義務を負う銀行が承認を受けようとするとき、延期を要する三月の期間の末日に先立つて提出する。 -/
-@[provision "19/4", term "公告の延期の承認申請書の提出"
-    en "submission of the application for approval of postponement of public notice"]
+@[provision "19/4", term "公告の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public notice"]
 def «第十九条第四項_承認申請書提出義務» (x : «第十九条の事実») (k : «第十九条_書類の別») : Option Deadline :=
   if «第二十条_前各項の適用を受ける銀行» x.«第十九条_法第二十条の事実» ∧
       («第十九条_法第二十条第四項の公告義務» x k).isSome = true ∧
@@ -492,8 +501,7 @@ instance (x : «第十九条の事実») (k : «第十九条_書類の別») :
 /-- 第五項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が法第二十条第四項
 ただし書の規定による公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものと
 する。期限の定めはない。 -/
-@[provision "19/5", term "公告の延期の承認の審査"
-    en "examination of an application for approval of postponement of public notice"]
+@[provision "19/5", term "公告の延期の承認の審査" paraphrase "公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for approval of postponement of public notice"]
 def «第十九条第五項_審査義務» (x : «第十九条の事実») (k : «第十九条_書類の別») : Option Deadline :=
   if «第十九条第五項_承認の申請があつた» x k then some .continuing else none
 
@@ -527,7 +535,7 @@ instance (x : «第十九条の事実») (k : «第十九条_書類の別») :
 勘定届出外国銀行支店にあつては、第七号の二第二））、貸借対照表等の要旨は第六号の三第二（特定取引勘定設置銀行に
 あつては第六号の四第二、外国銀行支店にあつては第七号の三第二（特定取引勘定届出外国銀行支店にあつては、第七号の
 四第二））、中間連結貸借対照表等の要旨は第八号第二、連結貸借対照表等の要旨は第八号の二第二に定めるものとする。 -/
-@[provision "19/6", term "公告すべき貸借対照表等の要旨" en "summary of the balance sheet, etc. to be publicly notified"]
+@[provision "19/6", term "公告すべき貸借対照表等の要旨" paraphrase "公告すべき中間貸借対照表等の要旨" en "summary of the balance sheet, etc. to be publicly notified"]
 def «第十九条第六項_要旨の様式» (c : «第十九条_様式の区分») (k : «第十九条_書類の別») : «第十九条_別紙様式» :=
   match k, c with
   | .«中間貸借対照表等», .«その他の銀行» => .«第六号第二»
@@ -610,8 +618,7 @@ instance (m : «第十九条第七項の方法の事実») : Decidable («第十
 
 /-- 第七項・第八項: 法第二十条第六項に規定する内閣府令で定める情報通信の技術を利用する方法（電磁的方法）。第七項
 各号に掲げる方法であつて、第八項の要件を満たすもの。 -/
-@[provision "19/7", term "法第二十条第六項に規定する内閣府令で定める方法"
-    en "method specified under Article 20(6) of the Act", defines «銀行法».«第二十条第六項_電磁的方法»]
+@[provision "19/7", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order", defines «銀行法».«第二十条第六項_電磁的方法»]
 def «第十九条_法第二十条第六項の内閣府令で定める方法» (m : «第十九条第七項の方法の事実») : Prop :=
   «第十九条第七項_掲げる方法» m.«第十九条_用いる情報通信の技術を利用する方法» ∧
     «第十九条第八項_書面を作成することができる» m
@@ -645,7 +652,7 @@ instance (m : «第十九条第九項の措置の事実») : Decidable («第十
 /-- 第九項: 法第二十条第六項の規定による措置は、第七項第一号ロに掲げる方法のうち、インターネットに接続された
 自動公衆送信装置を使用する方法によつて行うものとする。法第二十条第五項に規定する銀行が書類 k について措置を
 とつたときに、期限の定めのない義務として生ずる。 -/
-@[provision "19/9", term "法第二十条第六項の措置の方法" en "method of the measure under Article 20(6) of the Act"]
+@[provision "19/9", term "法第二十条第六項の措置の方法" paraphrase "法第二十条第六項の規定による措置" en "method of the measure under Article 20(6) of the Act"]
 def «第十九条第九項_措置の方法の義務» (x : «第十九条の事実») (k : «第十九条_書類の別») : Option Deadline :=
   if «第二十条第五項に規定する銀行» x.«第十九条_法第二十条の事実» ∧
       («第十九条_法第二十条の書類» x k).«第二十条_電磁的方法による措置».«第二十条_措置をとつた日».isSome = true then

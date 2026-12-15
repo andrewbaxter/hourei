@@ -69,6 +69,9 @@ structure «解除等の事実» where
   されたか。第五条の構造で問う。）。 -/
   «催告» : Option «第五条».«書面による催告»
   deriving Repr, DecidableEq
+attribute [provision "35_3_17/1", term "解除又は請求の別" paraphrase "契約を解除し、又は支払時期の到来していない支払分の支払を請求する" en "whether it is a cancellation or a demand"] «割賦販売法».«第三十五条の三の十七».«解除等の事実».«行為»
+attribute [provision "35_3_17/1", term "解除又は請求をした日" paraphrase "契約を解除し、又は支払時期の到来していない支払分の支払を請求する" en "date of the cancellation or demand"] «割賦販売法».«第三十五条の三の十七».«解除等の事実».«解除又は請求をした日»
+attribute [provision "35_3_17/1", term "支払分の支払の遅滞を理由とする" paraphrase "支払分の支払の遅滞を理由として" en "is based on delay in payment of an installment"] «割賦販売法».«第三十五条の三の十七».«解除等の事実».«支払分の支払の遅滞を理由とする»
 
 /-! ## 第一項 -/
 
@@ -109,8 +112,7 @@ instance (x : «解除等の事実») : Decidable («遅滞を理由とする解
 定める支払分の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面で催告し、
 その期間内にその義務が履行されないときでなければ、支払分の支払の遅滞を理由として、契約を解除し、又は支払
 時期の到来していない支払分の支払を請求することができない。その要件を欠く解除又は請求をする（禁止に当たる）。 -/
-@[provision "35_3_17/1", term "個別信用購入あつせん関係受領契約の解除等の制限"
-    en "restriction on cancellation for default (individual credit purchase intermediation)"]
+@[provision "35_3_17/1", term "個別信用購入あつせん関係受領契約の解除等の制限" paraphrase "支払分の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない支払分の支払を請求することができない" en "restriction on cancellation for default (individual credit purchase intermediation)"]
 def «第一項_することができない» (x : «解除等の事実») : Prop :=
   «遅滞を理由とする解除等» x ∧ ¬ «催告を経て期間内に履行されない» x
 
@@ -129,8 +131,7 @@ instance (t : «第五条».«特約») : Decidable («前項の規定に反す�
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（個別信用購入あつせん業者との個別信用購入あつせん関係受領
 契約の特約について）。 -/
-@[provision "35_3_17/2", term "第三十五条の三の十七第一項の規定に反する特約の無効"
-    en "nullity of special agreements contrary to Art. 35-3-17(1)"]
+@[provision "35_3_17/2", term "第三十五条の三の十七第一項の規定に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to Art. 35-3-17(1)"]
 def «第二項_無効» (x : «解除等の事実») (t : «第五条».«特約») : Prop :=
   ¬ «適用除外に当たる個別信用購入あつせん関係受領契約» x.«受領契約» ∧
   «個別信用購入あつせん業者» x.«受領契約».«受領する者» ∧

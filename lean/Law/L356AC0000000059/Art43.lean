@@ -47,6 +47,7 @@ structure «第四十三条の残存する債務» where
   /-- 残存する債務の額（円）。 -/
   «第四十三条_残存する債務の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "43/1", term "残存する債務の額" paraphrase "従前の預金又は定期積金等の債務が残存する" en "amount of the remaining debts"] «銀行法».«第四十三条の残存する債務».«第四十三条_残存する債務の額»
 
 /-- 第一項: 会社の債務の状況と、政令で定める場合に当たるか。 -/
 @[provision "43/1"]
@@ -59,6 +60,7 @@ structure «第四十三条の会社の債務の状況» where
   更生手続が裁判所に係属している場合）に当たるか（委任事項）。 -/
   «第四十三条_政令で定める場合に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "43/1", term "当該債務を完済する日" en "date of full repayment of the debts"] «銀行法».«第四十三条の会社の債務の状況».«第四十三条_債務を完済した日»
 
 /-- 第一項: 第四十一条第一号に該当して免許が効力を失つた銀行であつた会社の場面。 -/
 @[provision "43/1"]
@@ -70,6 +72,7 @@ structure «第四十三条第一項の場面» where
   /-- 当該銀行であつた会社の債務の状況。 -/
   «第四十三条第一項_会社の債務の状況» : «第四十三条の会社の債務の状況»
   deriving Repr, DecidableEq
+attribute [provision "43/1", term "当該免許が効力を失つた日" en "date on which the licence lapsed"] «銀行法».«第四十三条第一項の場面».«第四十三条第一項_免許が効力を失つた日»
 
 /-- 第二項: 承継の方法。 -/
 @[provision "43/2"]
@@ -98,6 +101,8 @@ structure «第四十三条第二項の場面» where
   /-- 承継した会社の債務の状況（承継した債務を含む。）。 -/
   «第四十三条第二項_会社の債務の状況» : «第四十三条の会社の債務の状況»
   deriving Repr, DecidableEq
+attribute [provision "43/2", term "合併又は会社分割" en "method of succession (merger or company split)"] «銀行法».«第四十三条第二項の場面».«第四十三条第二項_承継の方法»
+attribute [provision "43/2", term "債務を承継した日" paraphrase "銀行の預金又は定期積金等の債務を承継した" en "date on which the succession took effect"] «銀行法».«第四十三条第二項の場面».«第四十三条第二項_承継の効力が生じた日»
 
 /-- 第一項又は第二項の場面。 -/
 @[provision "43/1"]
@@ -130,6 +135,9 @@ structure «第四十三条の命令の事実» where
   （評価を要する概念）。その命令である場合に限つて問う。 -/
   «第四十三条_預金者等の保護を図るため必要な命令である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "43/3", term "第一項又は第二項の場合の別" paraphrase "前二項の規定の適用を受ける会社" en "case under paragraph 1 or paragraph 2"] «銀行法».«第四十三条の命令の事実».«第四十三条_命令の場面»
+attribute [provision "43/1", term "命令の種類" paraphrase "財産の供託を命じ、又は預金者等の保護を図るため当該債務の処理若しくは資産の管理若しくは運用に関し必要な命令" en "type of order"] «銀行法».«第四十三条の命令の事実».«第四十三条_命令の種類»
+attribute [provision "43/1", term "命令をする日" paraphrase "必要な命令をすることができる" en "date of the order"] «銀行法».«第四十三条の命令の事実».«第四十三条_命令をする日»
 
 /-! ## 共通の定義 -/
 
@@ -152,7 +160,7 @@ instance (c : «第四十三条の会社の債務の状況») :
   unfold «第四十三条_預金又は定期積金等の債務が残存する»; infer_instance
 
 /-- 第一項: 当該債務の総額（残存する預金又は定期積金等の債務の額の合計、円）。 -/
-@[provision "43/1", term "当該債務の総額（第四十三条）" en "total amount of the obligations (Article 43)"]
+@[provision "43/1", term "当該債務の総額" context "第四十三条" en "total amount of the obligations (Article 43)"]
 def «第四十三条_当該債務の総額» (c : «第四十三条の会社の債務の状況») : Nat :=
   ((c.«第四十三条_残存する債務».filter
       (fun d => decide («第四十三条_預金又は定期積金等の債務» d))).map
@@ -161,7 +169,7 @@ def «第四十三条_当該債務の総額» (c : «第四十三条の会社の
 -- Kept as a placeholder: import cycle (銀行法施行令 Art8 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:8 «第四十三条_政令で定める場合»
 /-- 第一項: 政令で定める場合（銀行法施行令第八条。同令が本条を参照するので入力とする。）。 -/
-@[provision "43/1", term "政令で定める場合（第四十三条第一項）"
+@[provision "43/1", term "政令で定める場合" context "第四十三条第一項"
     en "cases specified by Cabinet Order (Article 43(1))" status "delegated"]
 def «第四十三条_政令で定める場合» (c : «第四十三条の会社の債務の状況») : Prop :=
   c.«第四十三条_政令で定める場合に当たる» = true
@@ -249,8 +257,7 @@ instance (s : «第四十三条第二項の場面») (d : Date) : Decidable («�
 /-! ## 命令 -/
 
 /-- 前二項の規定の適用を受ける会社: 日 d に第一項又は第二項の規定の適用がある。 -/
-@[provision "43/3", term "第四十三条第一項又は第二項の規定の適用を受ける会社"
-    en "company subject to Article 43(1) or (2)"]
+@[provision "43/3", term "前二項の規定の適用を受ける会社" context "第四十三条" en "company subject to Article 43(1) or (2)"]
 def «第四十三条_前二項の規定の適用を受ける会社» (s : «第四十三条の場面») (d : Date) : Prop :=
   match s with
   | .«第一項» s1 => «第四十三条第一項の適用がある» s1 d
@@ -269,8 +276,7 @@ def «第四十三条_場面の会社の債務の状況» (s : «第四十三条
 
 /-- 第一項: 預金者等の保護を図るため当該債務の処理若しくは資産の管理若しくは運用に関し必要な命令
 （評価を要する概念）。 -/
-@[provision "43/1", term "預金者等の保護を図るため必要な命令（第四十三条）"
-    en "order necessary to protect depositors, etc. (Article 43)" status "open"]
+@[provision "43/1", term "預金者等の保護を図るため当該債務の処理若しくは資産の管理若しくは運用に関し必要な命令" en "order necessary to protect depositors, etc. concerning the handling of the debts or the management or investment of assets" status "open"]
 def «第四十三条_預金者等の保護を図るため必要な命令» (x : «第四十三条の命令の事実») : Prop :=
   x.«第四十三条_預金者等の保護を図るため必要な命令である» = true
 
@@ -292,7 +298,7 @@ instance (x : «第四十三条の命令の事実») : Decidable («第四十三
 /-- 第一項（第二項において準用する場合を含む。）: 内閣総理大臣は、当該会社に対し、当該債務の総額を限度として
 財産の供託を命じ、又は預金者等の保護を図るため当該債務の処理若しくは資産の管理若しくは運用に関し必要な
 命令をすることができる（命令をする日にその期間内にある場合に限る。）。 -/
-@[provision "43/1", term "他業会社に対する供託命令等" en "deposit order, etc. to a former bank company"]
+@[provision "43/1", term "他業会社に対する供託命令等" paraphrase "当該債務の総額を限度として財産の供託を命じ、又は預金者等の保護を図るため当該債務の処理若しくは資産の管理若しくは運用に関し必要な命令をすることができる" en "deposit order, etc. to a former bank company"]
 def «第四十三条_命令をすることができる» (x : «第四十三条の命令の事実») : Prop :=
   «第四十三条_前二項の規定の適用を受ける会社» x.«第四十三条_命令の場面» x.«第四十三条_命令をする日» ∧
   «第四十三条_命令の内容が範囲内である» x
@@ -339,11 +345,18 @@ structure «第四十三条第三項の監督の事実» where
   /-- 第二十五条第四項の準用: 措置が犯罪捜査のために行われるものであるか。 -/
   «第四十三条第三項_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "43/3", term "第一項又は第二項の場合の別" paraphrase "前二項の規定の適用を受ける会社" en "case under paragraph 1 or paragraph 2"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_会社の場面»
+attribute [provision "24/1", term "措置の別" paraphrase "報告又は資料の提出を求める" en "type of measure"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_措置»
+attribute [provision "25/1", term "措置をとる日" paraphrase "営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させる" en "date on which the measure is taken"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_措置をとる日»
+attribute [provision "24/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し報告又は資料の提出を求める" en "concerns the status of business or property"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_業務又は財産の状況に関するものである»
+attribute [provision "25/3", term "その身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries identification showing his or her status"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_当該職員が身分を示す証明書を携帯している»
+attribute [provision "25/3", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_関係人から証明書の提示の請求があつた»
+attribute [provision "25/3", term "証明書を提示した" paraphrase "これを提示しなければならない" en "the official presented the identification"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_当該職員が証明書を提示した»
+attribute [provision "25/4", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "is carried out for a criminal investigation"] «銀行法».«第四十三条第三項の監督の事実».«第四十三条第三項_措置が犯罪捜査のために行われる»
 
 /-- 第三項（第二十四条第一項・第二十五条第一項の準用）: 業務の健全かつ適切な運営を確保するため必要がある
 と認めるとき（評価を要する概念）。 -/
-@[provision "43/3", term "業務の健全かつ適切な運営を確保するため必要があると認めるとき（第四十三条第三項）"
-    en "when deemed necessary to ensure sound and appropriate management (Article 43(3))" status "open"]
+@[provision "43/3", term "業務の健全かつ適切な運営を確保するため必要があると認めるとき" context "第四十三条第三項" paraphrase "第二十四条第一項並びに第二十五条第一項" en "when deemed necessary to ensure sound and appropriate management of business" status "open"]
 def «第四十三条第三項の必要があると認める» (x : «第四十三条第三項の監督の事実») : Prop :=
   x.«第四十三条第三項_必要があると認めた» = true
 
@@ -361,8 +374,7 @@ instance (x : «第四十三条第三項の監督の事実») : Decidable («第
 
 /-- 第三項（第二十四条第一項の準用）: 内閣総理大臣は、必要があると認めるときは、前二項の規定の適用を受ける
 会社に対し、その業務又は財産の状況に関し報告又は資料の提出を求めることができる。 -/
-@[provision "43/3", applies "24/1", term "他業会社に対する報告又は資料の提出の求め"
-    en "request to a former bank company for reports or materials"]
+@[provision "43/3", applies "24/1", term "他業会社に対する報告又は資料の提出の求め" paraphrase "その業務又は財産の状況に関し報告又は資料の提出を求めることができる" en "request to a former bank company for reports or materials"]
 def «第四十三条第三項_報告又は資料の提出を求めることができる» (x : «第四十三条第三項の監督の事実») : Prop :=
   x.«第四十三条第三項_措置» = .«報告又は資料の提出の求め» ∧
   «第四十三条第三項の相手方» x ∧
@@ -376,8 +388,7 @@ instance (x : «第四十三条第三項の監督の事実») :
 /-- 第三項（第二十五条第一項の準用）: 内閣総理大臣は、必要があると認めるときは、当該職員に前二項の規定の
 適用を受ける会社の営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類
 その他の物件を検査させることができる。 -/
-@[provision "43/3", applies "25/1", term "他業会社に対する立入検査"
-    en "on-site inspection of a former bank company"]
+@[provision "43/3", applies "25/1", term "他業会社に対する立入検査" paraphrase "営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる" en "on-site inspection of a former bank company"]
 def «第四十三条第三項_立入検査をさせることができる» (x : «第四十三条第三項の監督の事実») : Prop :=
   (x.«第四十三条第三項_措置» = .«立入り» ∨ x.«第四十三条第三項_措置» = .«質問» ∨
     x.«第四十三条第三項_措置» = .«検査») ∧
@@ -391,15 +402,13 @@ instance (x : «第四十三条第三項の監督の事実») :
 
 /-- 第三項（第二十五条第三項の準用）: 立入り、質問又は検査をする場合において、当該職員は、その身分を
 示す証明書を携帯しなければならない（立入検査等の間を通じての義務）。 -/
-@[provision "43/3", applies "25/3", term "他業会社の立入検査をする職員の証明書の携帯"
-    en "carrying identification in inspecting a former bank company"]
+@[provision "43/3", applies "25/3", term "他業会社の立入検査をする職員の証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification in inspecting a former bank company"]
 def «第四十三条第三項_証明書の携帯義務» (x : «第四十三条第三項の監督の事実») : Option Deadline :=
   if «第四十三条第三項_立入検査をさせることができる» x then some .continuing else none
 
 /-- 第三項（第二十五条第三項の準用）: 関係人の請求があつたときは、当該職員は、証明書を提示しなければ
 ならない。 -/
-@[provision "43/3", applies "25/3", term "他業会社の立入検査をする職員の証明書の提示"
-    en "presenting identification in inspecting a former bank company"]
+@[provision "43/3", applies "25/3", term "他業会社の立入検査をする職員の証明書の提示" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presenting identification in inspecting a former bank company"]
 def «第四十三条第三項_証明書の提示義務» (x : «第四十三条第三項の監督の事実») : Option Deadline :=
   if «第四十三条第三項_立入検査をさせることができる» x ∧
       x.«第四十三条第三項_関係人から証明書の提示の請求があつた» = true then
@@ -420,8 +429,7 @@ instance (x : «第四十三条第三項の監督の事実») :
 
 /-- 第三項（第二十五条第四項の準用）: 立入り、質問又は検査の権限は、犯罪捜査のために認められたものと
 解してはならない。措置がその権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "43/3", applies "25/4", term "他業会社に対する立入検査の権限"
-    en "authority for on-site inspection of a former bank company"]
+@[provision "43/3", applies "25/4", term "他業会社に対する立入検査の権限" paraphrase "犯罪捜査のために認められたものと解してはならない" en "authority for on-site inspection of a former bank company"]
 def «第四十三条第三項_立入検査が権限の範囲内である» (x : «第四十三条第三項の監督の事実») : Prop :=
   «第四十三条第三項_立入検査をさせることができる» x ∧
   x.«第四十三条第三項_措置が犯罪捜査のために行われる» = false

@@ -111,8 +111,7 @@ instance (c : «第五十七条の六の通知の契機») : Decidable («第十
 
 /-- 第一項: 法第五十九条第一項に規定する政令で定めるもの（金融庁長官へ委任される権限から除かれる権限）は、
 次に掲げるものとする。 -/
-@[provision "17/1", term "金融庁長官へ委任される権限から除かれる権限"
-    en "authority excluded from delegation to the Commissioner of the Financial Services Agency", defines «銀行法».«委任除外の権限»]
+@[provision "17/1", term "金融庁長官へ委任される権限から除かれる権限" paraphrase "法第五十九条第一項に規定する政令で定めるもの" en "authority excluded from delegation to the Commissioner of the Financial Services Agency", defines «銀行法».«委任除外の権限»]
 def «第十七条_金融庁長官へ委任される権限から除かれる権限» (k : «第十七条_内閣総理大臣の権限») : Prop :=
   match k with
   | .«処分» p =>

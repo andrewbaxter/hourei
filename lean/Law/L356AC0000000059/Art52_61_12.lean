@@ -35,6 +35,8 @@ structure «第五十二条の六十一の十二の帳簿書類» where
   /-- 作成した帳簿書類を保存しているか。 -/
   «第五十二条の六十一の十二_電子決済等代行業に関する帳簿書類を保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_12/1", term "電子決済等代行業に関する帳簿書類を作成した" paraphrase "電子決済等代行業に関する帳簿書類を作成し" en "has prepared books and documents on its electronic payment intermediary services"] «銀行法».«第五十二条の六十一の十二の帳簿書類».«第五十二条の六十一の十二_電子決済等代行業に関する帳簿書類を作成した»
+attribute [provision "52_61_12/1", term "帳簿書類を保存している" paraphrase "これを保存しなければならない" en "preserves the books and documents"] «銀行法».«第五十二条の六十一の十二の帳簿書類».«第五十二条の六十一の十二_電子決済等代行業に関する帳簿書類を保存している»
 
 /-- 第五十二条の六十一の十二の判断に必要な事実: 帳簿書類を作成し、保存すべき者と、その帳簿書類。 -/
 @[provision "52_61_12/1"]
@@ -50,9 +52,7 @@ structure «第五十二条の六十一の十二の事実» where
 /-- 第五十二条の六十一の十二: 帳簿書類の作成及び保存が内閣府令で定めるところによるものである（内閣府令
 （銀行法施行規則）に委任）。 -/
 @[provision "52_61_12/1",
-    term "内閣府令で定めるところによる電子決済等代行業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents as specified by Cabinet Office Order (electronic payment intermediary services)"
-    status "delegated"]
+    term "内閣府令で定めるところ" en "preparation and preservation of books and documents as specified by Cabinet Office Order (electronic payment intermediary services)" status "delegated"]
 def «第五十二条の六十一の十二_内閣府令で定めるところによる» (b : «第五十二条の六十一の十二の帳簿書類») :
     Prop :=
   b.«第五十二条の六十一の十二_帳簿書類が内閣府令で定めるところによるものである» = true
@@ -77,8 +77,7 @@ instance (b : «第五十二条の六十一の十二の帳簿書類») :
 /-- 第五十二条の六十一の十二: 電子決済等代行業者は、内閣府令で定めるところにより、電子決済等代行業に関する
 帳簿書類を作成し、これを保存しなければならない。期限の定めがないので、電子決済等代行業者である間、継続して
 負う義務とする。 -/
-@[provision "52_61_12/1", term "電子決済等代行業に関する帳簿書類の作成及び保存"
-    en "preparation and preservation of books and documents on electronic payment intermediary services"]
+@[provision "52_61_12/1", term "電子決済等代行業に関する帳簿書類の作成及び保存" paraphrase "電子決済等代行業に関する帳簿書類を作成し、これを保存しなければならない" en "preparation and preservation of books and documents on electronic payment intermediary services"]
 def «第五十二条の六十一の十二_帳簿書類の作成及び保存義務» (x : «第五十二条の六十一の十二の事実») :
     Option Deadline :=
   if «電子決済等代行業者» x.«第五十二条の六十一の十二_帳簿書類を作成する電子決済等代行業者» then

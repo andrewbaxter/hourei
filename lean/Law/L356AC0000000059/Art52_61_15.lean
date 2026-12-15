@@ -72,13 +72,22 @@ structure «第五十二条の六十一の十五の立入検査の事実» where
   /-- 第五項: 質問又は検査を拒むことについて正当な理由があるか。 -/
   «第五十二条の六十一の十五_質問又は検査を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_15/2", term "立入り、質問又は検査を受ける者" paraphrase "前項の規定による立入り、質問又は検査" en "person subject to the entry, questioning or inspection"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_立入検査を受ける者»
+attribute [provision "52_61_15/2", term "措置の別" paraphrase "立入り、質問又は検査" en "type of measure"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_措置»
+attribute [provision "52_61_15/1", term "業務若しくは財産の状況に関する質問である" paraphrase "その業務若しくは財産の状況に関し質問させ" en "is a question concerning the status of the business or assets"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_質問が業務若しくは財産の状況に関するものである»
+attribute [provision "52_61_15/2", term "前項の規定による立入り、質問又は検査を行う" en "is conducting the entry, questioning or inspection under paragraph 1"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_当該電子決済等代行業者に前項の立入り質問又は検査を行つている»
+attribute [provision "52_61_15/2", term "電子決済等代行業者に対する質問若しくは検査に必要な事項に関するものである" paraphrase "電子決済等代行業者に対する質問若しくは検査に必要な事項に関し質問させ" en "concerns matters necessary for the questioning or inspection of the intermediary"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_質問が電子決済等代行業者に対する質問若しくは検査に必要な事項に関する»
+attribute [provision "52_61_15/3", term "当該職員がその身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries a certificate showing their identity"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_61_15/3", term "関係人の請求があつた" en "a person concerned has requested presentation of the certificate"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_関係人から証明書の提示の請求があつた»
+attribute [provision "52_61_15/3", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the certificate"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_当該職員が証明書を提示した»
+attribute [provision "52_61_15/4", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for criminal investigation"] «銀行法».«第五十二条の六十一の十五の立入検査の事実».«第五十二条の六十一の十五_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき
 （評価を要する概念）。 -/
 @[provision "52_61_15/1",
-    term "電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき（立入検査）"
+    term "電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき" context "立入検査"
     en "when deemed necessary to ensure sound and appropriate electronic payment intermediary services (on-site inspection)"
     status "open"]
 def «第五十二条の六十一の十五第一項の必要があると認める» (x : «第五十二条の六十一の十五の立入検査の事実») : Prop :=
@@ -102,8 +111,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 /-- 第一項: 内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要が
 あると認めるときは、当該職員に当該電子決済等代行業者の営業所若しくは事務所その他の施設に立ち入らせ、その
 業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_61_15/1", term "電子決済等代行業者に対する立入検査"
-    en "on-site inspection of electronic payment intermediary service providers"]
+@[provision "52_61_15/1", term "電子決済等代行業者に対する立入検査" paraphrase "当該職員に当該電子決済等代行業者の営業所若しくは事務所その他の施設に立ち入らせ" en "on-site inspection of electronic payment intermediary service providers"]
 def «第五十二条の六十一の十五第一項_立入検査をさせることができる» (x : «第五十二条の六十一の十五の立入検査の事実») :
     Prop :=
   «電子決済等代行業者»
@@ -133,7 +141,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
   unfold «第五十二条の六十一の十五第二項_前項の立入検査を行う場合»; infer_instance
 
 /-- 第二項: 特に必要があると認めるとき（評価を要する概念）。 -/
-@[provision "52_61_15/2", term "特に必要があると認めるとき（第五十二条の六十一の十五第二項）"
+@[provision "52_61_15/2", term "特に必要があると認めるとき" context "第五十二条の六十一の十五第二項"
     en "when deemed particularly necessary (Article 52-61-15(2))" status "open"]
 def «第五十二条の六十一の十五第二項の特に必要があると認める» (x : «第五十二条の六十一の十五の立入検査の事実») :
     Prop :=
@@ -144,7 +152,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
   unfold «第五十二条の六十一の十五第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_61_15/2", term "その必要の限度において（第五十二条の六十一の十五第二項）"
+@[provision "52_61_15/2", term "その必要の限度において" context "第五十二条の六十一の十五第二項"
     en "to the extent necessary (Article 52-61-15(2))" status "open"]
 def «第五十二条の六十一の十五第二項の必要の限度において» (x : «第五十二条の六十一の十五の立入検査の事実») : Prop :=
   x.«第五十二条の六十一の十五第二項の措置がその必要の限度においてのものである» = true
@@ -184,8 +192,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 ときは、その必要の限度において、当該職員に電子決済等代行業者と電子決済等代行業の業務に関して取引する者若しくは
 電子決済等代行業者から電子決済等代行業の業務の委託を受けた者の施設に立ち入らせ、電子決済等代行業者に対する
 質問若しくは検査に必要な事項に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_61_15/2", term "電子決済等代行業者と取引する者等に対する立入検査"
-    en "on-site inspection of counterparties or contractors of an electronic payment intermediary service provider"]
+@[provision "52_61_15/2", term "電子決済等代行業者と取引する者等に対する立入検査" paraphrase "電子決済等代行業者から電子決済等代行業の業務の委託を受けた者の施設に立ち入らせ" en "on-site inspection of counterparties or contractors of an electronic payment intermediary service provider"]
 def «第五十二条の六十一の十五第二項_立入検査をさせることができる» (x : «第五十二条の六十一の十五の立入検査の事実») :
     Prop :=
   «第五十二条の六十一の十五第二項_前項の立入検査を行う場合» x ∧
@@ -212,15 +219,13 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 
 /-- 第三項: 前二項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務）。 -/
-@[provision "52_61_15/3", term "電子決済等代行業者の立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by officials inspecting electronic payment intermediary service providers"]
+@[provision "52_61_15/3", term "電子決済等代行業者の立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting electronic payment intermediary service providers"]
 def «第五十二条の六十一の十五第三項_証明書の携帯義務» (x : «第五十二条の六十一の十五の立入検査の事実») :
     Option Deadline :=
   if «第五十二条の六十一の十五第三項_前二項の場合» x then some .continuing else none
 
 /-- 第三項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "52_61_15/3", term "電子決済等代行業者の立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by officials inspecting electronic payment intermediary service providers"]
+@[provision "52_61_15/3", term "電子決済等代行業者の立入検査をする職員の身分を示す証明書の提示" paraphrase "これを提示しなければならない" en "presentation of identification by officials inspecting electronic payment intermediary service providers"]
 def «第五十二条の六十一の十五第三項_証明書の提示義務» (x : «第五十二条の六十一の十五の立入検査の事実») :
     Option Deadline :=
   if «第五十二条の六十一の十五第三項_前二項の場合» x ∧
@@ -244,8 +249,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 
 /-- 第四項: 第一項及び第二項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、
 当該措置が両項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_61_15/4", term "電子決済等代行業者に対する立入検査の権限"
-    en "authority for on-site inspection of electronic payment intermediary service providers"]
+@[provision "52_61_15/4", term "第一項及び第二項の規定による権限" en "authority for on-site inspection of electronic payment intermediary service providers"]
 def «第五十二条の六十一の十五第四項_権限の範囲内である» (x : «第五十二条の六十一の十五の立入検査の事実») : Prop :=
   («第五十二条の六十一の十五第一項_立入検査をさせることができる» x ∨
     «第五十二条の六十一の十五第二項_立入検査をさせることができる» x) ∧
@@ -258,8 +262,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 /-! ## 第五項 前条第三項の準用 -/
 
 /-- 第五項で準用する前条第三項: 正当な理由（評価を要する概念）。 -/
-@[provision "52_61_15/5", term "正当な理由（第五十二条の六十一の十五第五項）"
-    en "justifiable grounds (Article 52-61-15(5))" status "open"]
+@[provision "52_61_15/5", term "正当な理由" context "第五十二条の六十一の十五第五項" paraphrase "前条第三項の規定は" en "justifiable grounds (Article 52-61-15(5))" status "open"]
 def «第五十二条の六十一の十五第五項の正当な理由» (x : «第五十二条の六十一の十五の立入検査の事実») : Prop :=
   x.«第五十二条の六十一の十五_質問又は検査を拒む正当な理由がある» = true
 
@@ -271,8 +274,7 @@ instance (x : «第五十二条の六十一の十五の立入検査の事実») 
 代行業者から電子決済等代行業の業務の委託を受けた者は、正当な理由があるときは、第二項の規定による質問及び検査
 を拒むことができる（立入りには準用されない。）。 -/
 @[provision "52_61_15/5", applies "52_61_14/3",
-    term "電子決済等代行業者と取引する者等による質問及び検査の拒否"
-    en "refusal by counterparties or contractors of an intermediary of questioning and inspection"]
+    term "電子決済等代行業者と取引する者等による質問及び検査の拒否" paraphrase "質問及び検査について準用する" en "refusal by counterparties or contractors of an intermediary of questioning and inspection"]
 def «第五十二条の六十一の十五第五項_質問及び検査を拒むことができる»
     (x : «第五十二条の六十一の十五の立入検査の事実») : Prop :=
   x.«第五十二条の六十一の十五_措置» ≠ .«立入り» ∧

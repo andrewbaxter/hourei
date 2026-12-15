@@ -105,6 +105,7 @@ structure «改善命令» where
   三十一の命令と同じ問い。）。 -/
   «措置» : «第三十五条の三の三十一の命令»
   deriving Repr, DecidableEq
+attribute [provision "35_3_21/1", term "命令の日" paraphrase "必要な措置をとるべきことを命ずる" en "date of the order"] «割賦販売法».«第三十五条の三の二十一».«改善命令».«個別信用購入あつせんに係る改善命令の日»
 
 /-- 第三十五条の三の二十一の判断に必要な、個別信用購入あつせん業者の違反とこれに対する命令に関する事実（名宛人
 は定義の引数とする。）。 -/
@@ -120,6 +121,8 @@ structure «改善命令の事実» where
   あると認めるか（判断を要する。）。 -/
   «第一項の命令に関し購入者等の利益の保護のため必要があると認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_21/1", term "違反している規定" paraphrase "第三十五条の三の五十九第一項の規定に違反している" en "provision violated"] «割賦販売法».«第三十五条の三の二十一».«改善命令の事実».«違反»
+attribute [provision "35_3_21/2", term "内閣総理大臣に協議した日" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "date of consultation with the Prime Minister"] «割賦販売法».«第三十五条の三の二十一».«改善命令の事実».«第一項の命令について協議した日»
 
 /-! ## 第一項 -/
 
@@ -159,8 +162,7 @@ instance (v : «違反に係る事実») : Decidable («第一項の規定に違
 /-- 第一項: 経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は第三十五条の三の五十九
 第一項の規定に違反していると認めるときは、その必要の限度において、当該個別信用購入あつせん業者に対し、個別信用
 購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。 -/
-@[provision "35_3_21/1", term "個別信用購入あつせん業者に対する改善命令"
-    en "improvement order against an individual credit purchase intermediary"]
+@[provision "35_3_21/1", term "個別信用購入あつせん業者に対する改善命令" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against an individual credit purchase intermediary"]
 def «改善命令をすることができる» (a : «個別信用購入あつせんを行う者») (x : «改善命令の事実»)
     (o : «改善命令») : Prop :=
   «個別信用購入あつせん業者» a ∧ (∃ v ∈ x.«違反», «第一項の規定に違反している» v) ∧
@@ -202,8 +204,7 @@ instance (a : «個別信用購入あつせんを行う者») (x : «改善命�
 
 /-- 第二項: 経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は前条の規定に違反して
 いる場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない。 -/
-@[provision "35_3_21/2", term "個別信用購入あつせん業者に対する改善命令についての内閣総理大臣への協議"
-    en "consultation with the Prime Minister on an improvement order (individual credit purchase intermediary)"]
+@[provision "35_3_21/2", term "個別信用購入あつせん業者に対する改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order (individual credit purchase intermediary)"]
 def «第二項の協議義務» (a : «個別信用購入あつせんを行う者») (x : «改善命令の事実») : Option Deadline :=
   if «第二項の場合» a x then
     x.«命令».map fun o => .inAdvanceOf o.«個別信用購入あつせんに係る改善命令の日»
@@ -222,7 +223,7 @@ instance (a : «個別信用購入あつせんを行う者») (x : «改善命�
 /-! ## 第三項 -/
 
 /-- 第三項: 購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき（判断を要する事項）。 -/
-@[provision "35_3_21/3", term "購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき（改善命令）"
+@[provision "35_3_21/3", term "購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき" context "改善命令"
     en "when necessary to protect the interests of purchasers or service recipients (improvement order)"
     status "open"]
 def «利益を保護するため必要がある» (x : «改善命令の事実») : Prop :=
@@ -234,8 +235,7 @@ instance (x : «改善命令の事実») : Decidable («利益を保護するた
 /-- 第三項: 内閣総理大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は前条の規定に違反して
 いる場合において、購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるときは、経済産業大臣に
 対し、第一項の規定による命令に関し、必要な意見を述べることができる。 -/
-@[provision "35_3_21/3", term "個別信用購入あつせん業者に対する改善命令に関する内閣総理大臣の意見"
-    en "Prime Minister's opinion on an improvement order (individual credit purchase intermediary)"]
+@[provision "35_3_21/3", term "個別信用購入あつせん業者に対する改善命令に関する内閣総理大臣の意見" paraphrase "第一項の規定による命令に関し、必要な意見を述べることができる" en "Prime Minister's opinion on an improvement order (individual credit purchase intermediary)"]
 def «意見を述べることができる» (a : «個別信用購入あつせんを行う者») (x : «改善命令の事実») : Prop :=
   «第二項の場合» a x ∧ «利益を保護するため必要がある» x
 

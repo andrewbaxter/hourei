@@ -52,16 +52,12 @@ instance (x : «第四十七条の二の事実») : Decidable («第四十七条
   unfold «第四十七条の二_外国銀行支店である»; infer_instance
 
 /-- 第一項: 政令で定めるところにより算定した、国内において保有している資本金に対応する資産の額（委任事項）。 -/
-@[provision "47_2/1", term "政令で定めるところにより算定した資本金に対応する資産の額（外国銀行支店）"
-    en "assets corresponding to stated capital held in Japan, computed as specified by Cabinet Order"
-    status "delegated"]
+@[provision "47_2/1", term "国内において保有している資本金に対応する資産の額" paraphrase "資本金に対応する資産を国内において保有" en "assets corresponding to stated capital held in Japan, computed as specified by Cabinet Order" status "delegated"]
 def «第四十七条の二_国内において保有する資本金に対応する資産の額» (x : «第四十七条の二の事実») : Nat :=
   x.«第四十七条の二_政令で定めるところにより算定した国内において保有する資本金に対応する資産の額»
 
 /-- 第一項: 十億円を下回らない範囲内において政令で定める額（委任事項）。 -/
-@[provision "47_2/1", term "外国銀行支店の資本金に対応する資産の政令で定める額"
-    en "amount specified by Cabinet Order for assets corresponding to stated capital of a foreign bank branch"
-    status "delegated"]
+@[provision "47_2/1", term "政令で定める額" context "第四十七条の二" en "amount specified by Cabinet Order for assets corresponding to stated capital of a foreign bank branch" status "delegated"]
 def «第四十七条の二_政令で定める額» (x : «第四十七条の二の事実») : Nat :=
   x.«第四十七条の二_資本金に対応する資産の額として政令で定める額»
 
@@ -77,8 +73,7 @@ def «第四十七条の二_保有すべき資産の額» (x : «第四十七条
 
 /-- 第一項: 外国銀行支店は、常時、政令で定めるところにより、十億円を下回らない範囲内において政令で定める額
 以上の資本金に対応する資産を国内において保有していなければならない（常時の義務）。 -/
-@[provision "47_2/1", term "外国銀行支店の資本金に対応する資産の国内保有義務"
-    en "duty of a foreign bank branch to hold assets corresponding to stated capital in Japan"]
+@[provision "47_2/1", term "資本金に対応する資産を国内において保有" en "duty of a foreign bank branch to hold assets corresponding to stated capital in Japan"]
 def «第四十七条の二_資産の国内保有義務» (x : «第四十七条の二の事実») : Option Deadline :=
   if «第四十七条の二_外国銀行支店である» x then some .continuing else none
 

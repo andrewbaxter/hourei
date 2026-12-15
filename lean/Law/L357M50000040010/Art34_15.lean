@@ -52,8 +52,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 関係のある者は、当該銀行持株会社の子法人等（令第四条の二第二項に規定する子法人等をいい、金融庁長官が定める者を除く。）
 とする。c は銀行持株会社 h と特殊の関係のある者である。 -/
 @[provision "34_15/1", applies "14_4" reading "当該銀行" "当該銀行持株会社",
-    term "当該銀行持株会社と特殊の関係のある者"
-    en "person having a special relationship with the bank holding company", defines «銀行法».«銀行持株会社と特殊の関係のある者»]
+    term "当該銀行持株会社と内閣府令で定める特殊の関係のある者" en "person having a special relationship with the bank holding company", defines «銀行法».«銀行持株会社と特殊の関係のある者»]
 def «第三十四条の十五第一項_当該銀行持株会社と特殊の関係のある者» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (e : «第十四条の四_金融庁長官が定める者に関する事実»)
     (h c : «主体») : Prop :=
@@ -97,6 +96,9 @@ structure «第三十四条の十五_貸付け又は社債の引受け» where
   /-- 当該貸付けの額又は引受けの額（円）。 -/
   «第三十四条の十五_貸付け又は引受けの額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_15/3", term "貸付け又は引受けの相手方の番号" paraphrase "当該同一人" en "number of the counterparty of the loan or underwriting"] «銀行法施行規則».«第三十四条の十五_貸付け又は社債の引受け».«第三十四条の十五_貸付け又は引受けの相手方の番号»
+attribute [provision "34_15/3", term "劣後特約付の種類" paraphrase "劣後特約付金銭消費貸借" en "type of subordinated instrument"] «銀行法施行規則».«第三十四条の十五_貸付け又は社債の引受け».«第三十四条の十五_劣後特約付の種類»
+attribute [provision "34_15/3", term "貸付けの額又は引受けの額" paraphrase "による貸付けの額" en "amount of the loan or underwriting"] «銀行法施行規則».«第三十四条の十五_貸付け又は社債の引受け».«第三十四条の十五_貸付け又は引受けの額»
 
 /-- 第四項: 子会社等がする一の資金の貸付けについての保証。 -/
 @[provision "34_15/4"]
@@ -108,6 +110,9 @@ structure «第三十四条の十五_保証されている貸付け» where
   /-- 当該貸付けの額のうち保証している額（円）。 -/
   «第三十四条の十五_貸付けの額のうち保証している額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_15/4", term "貸付けの相手方の番号" paraphrase "当該子会社等のする資金の貸付け" en "number of the borrower of the loan"] «銀行法施行規則».«第三十四条の十五_保証されている貸付け».«第三十四条の十五_保証されている貸付けの相手方の番号»
+attribute [provision "34_15/4", term "貸付けを保証している者の番号" paraphrase "当該銀行持株会社又は他の子会社等が保証している" en "number of the person guaranteeing the loan"] «銀行法施行規則».«第三十四条の十五_保証されている貸付け».«第三十四条の十五_貸付けを保証している者の番号»
+attribute [provision "34_15/4", term "資金の貸付けの額のうち当該銀行持株会社又は他の子会社等が保証している額" en "guaranteed portion of the loan amount"] «銀行法施行規則».«第三十四条の十五_保証されている貸付け».«第三十四条の十五_貸付けの額のうち保証している額»
 
 /-- 第三項・第四項: 一の信用の供与等を行う者（銀行持株会社又はその子会社等）の、同一人に対する信用の供与等に関する事実。 -/
 @[provision "34_15/3"]
@@ -221,8 +226,7 @@ instance (s : «銀行持株会社に係る信用の供与等の状況») (y : �
   unfold «第三十四条の十五第四項_銀行持株会社又は他の子会社等が保証している»; infer_instance
 
 /-- 第四項: その他金融庁長官が定める額（告示への委任）。 -/
-@[provision "34_15/4", term "金融庁長官が定める調整対象額" en "adjustment amount specified by the FSA Commissioner"
-    status "delegated"]
+@[provision "34_15/4", term "金融庁長官が定める額" en "other amount specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第三十四条の十五第四項_金融庁長官が定める額» (y : «第三十四条の十五_信用の供与等を行う者の事実») : Nat :=
   y.«第三十四条の十五_金融庁長官が定める調整対象額»
 
@@ -270,16 +274,16 @@ structure «第三十四条の十五第五項の事実» where
   /-- 金融庁長官が定めるところにより加える調整の額（円。減ずる調整は負。告示への委任）。 -/
   «第三十四条の十五_金融庁長官が定めるところにより加える調整の額» : Int
   deriving Repr, DecidableEq
+attribute [provision "34_15/5", term "法第五十二条の二十五に規定する基準に従い算出される自己資本の額" en "amount of equity capital calculated under the standards of Article 52-25 of the Act"] «銀行法施行規則».«第三十四条の十五第五項の事実».«第三十四条の十五_法第五十二条の二十五の基準に従い算出される自己資本の額»
 
 /-- 第五項: 金融庁長官が定めるところにより必要な調整（告示への委任）。 -/
-@[provision "34_15/5", term "金融庁長官が定めるところにより加える必要な調整（銀行持株会社）"
-    en "adjustments specified by the Commissioner of the FSA (bank holding company)" status "delegated"]
+@[provision "34_15/5", term "金融庁長官が定めるところにより必要な調整" context "銀行持株会社" en "necessary adjustments specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第三十四条の十五第五項_必要な調整» (x : «第三十四条の十五第五項の事実») : Int :=
   x.«第三十四条の十五_金融庁長官が定めるところにより加える調整の額»
 
 /-- 第五項: 法第五十二条の二十二第一項本文に規定する自己資本の純合計額は、法第五十二条の二十五に規定する基準に従い算出
 される自己資本の額について金融庁長官が定めるところにより必要な調整を加えた額とする（負となるときは零。）。 -/
-@[provision "34_15/5", term "自己資本の純合計額（施行規則第三十四条の十五第五項）"
+@[provision "34_15/5", term "自己資本の純合計額" context "施行規則第三十四条の十五第五項"
     en "net total amount of equity capital (Ordinance Article 34-15(5))", defines «銀行法».«自己資本の純合計額»]
 def «第三十四条の十五第五項_自己資本の純合計額» (x : «第三十四条の十五第五項の事実») : Nat :=
   ((x.«第三十四条の十五_法第五十二条の二十五の基準に従い算出される自己資本の額» : Int) +
@@ -304,6 +308,9 @@ structure «第三十四条の十五第六項の承認の申請» where
   /-- 第十四条の三第三項第三号: 金融庁長官が記載を必要と認める事項があるか（判断を要する事項）。 -/
   «第三十四条の十五_承認申請について金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_15/6", term "銀行持株会社に係る信用供与等限度額を超えることの承認を受けようとする" en "seeks approval for exceeding the credit limit for a bank holding company"] «銀行法施行規則».«第三十四条の十五第六項の承認の申請».«第三十四条の十五_限度額を超えることの承認を受けようとする»
+attribute [provision "34_15/6", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の十五第六項の承認の申請».«第三十四条の十五_承認申請書を提出した先»
+attribute [provision "34_15/6", term "承認申請書に添付した書面" paraphrase "承認申請書に第十四条の三第三項各号に掲げる書面を添付して" en "documents attached to the application for approval"] «銀行法施行規則».«第三十四条の十五第六項の承認の申請».«第三十四条の十五_承認申請書に添付した書面»
 
 /-- 第六項: 銀行持株会社が、法第五十二条の二十二第一項ただし書の承認を受けようとする。 -/
 @[provision "34_15/6"]
@@ -315,8 +322,7 @@ instance (x : «第三十四条の十五第六項の承認の申請») : Decidab
   unfold «第三十四条の十五第六項の申請者»; infer_instance
 
 /-- 第六項（第十四条の三第三項第三号）: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
-@[provision "34_15/6", term "金融庁長官が必要と認める事項（銀行持株会社）"
-    en "matters the Commissioner finds necessary (bank holding company)" status "open"]
+@[provision "34_15/6", term "金融庁長官が必要と認める事項" context "銀行持株会社" paraphrase "第十四条の三第三項各号に掲げる書面" en "matters the Commissioner of the Financial Services Agency finds necessary" status "open"]
 def «第三十四条の十五第六項_必要と認める事項がある» (x : «第三十四条の十五第六項の承認の申請») : Prop :=
   x.«第三十四条の十五_承認申請について金融庁長官が必要と認める事項がある» = true
 
@@ -338,8 +344,7 @@ instance (x : «第三十四条の十五第六項の承認の申請») :
 
 /-- 第六項: 銀行持株会社は、法第五十二条の二十二第一項ただし書の承認を受けようとするときは、承認申請書に第十四条の三第三項
 各号に掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "34_15/6", term "銀行持株会社に係る信用供与等限度額超過の承認申請書の提出義務"
-    en "duty to file the application for approval to exceed the credit limit (bank holding company)"]
+@[provision "34_15/6", term "銀行持株会社に係る信用供与等限度額超過の承認申請書の提出義務" paraphrase "承認申請書に第十四条の三第三項各号に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for approval to exceed the credit limit (bank holding company)"]
 def «第三十四条の十五第六項の提出義務» (x : «第三十四条の十五第六項の承認の申請») : Option Deadline :=
   if «第三十四条の十五第六項の申請者» x then some .continuing else none
 
@@ -359,7 +364,7 @@ instance (x : «第三十四条の十五第六項の承認の申請») :
 /-- 第七項: 法第五十二条の二十二第二項第二号に規定する信用の供与等を行う銀行持株会社又はその子会社等と実質的に同一と
 認められる者とは、当該銀行持株会社又は当該銀行持株会社の子法人等（第一項において準用する第十四条の四に規定する子法人等）
 をいう。c は銀行持株会社 h と実質的に同一と認められる者である。 -/
-@[provision "34_15/7", term "実質的に同一と認められる者（銀行持株会社）"
+@[provision "34_15/7", term "実質的に同一と認められる者" context "銀行持株会社"
     en "person deemed substantially identical (bank holding company)"]
 def «第三十四条の十五第七項_実質的に同一と認められる者» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (e : «第十四条の四_金融庁長官が定める者に関する事実»)

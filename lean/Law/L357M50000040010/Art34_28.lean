@@ -49,7 +49,7 @@ instance (x : «第三十四条の二十八の事実») :
 /-! ## 第一項 -/
 
 /-- 第一項: 法第五十二条の三十の規定による事業報告を、別紙様式第十四号により作成した。 -/
-@[provision "34_28/1", term "銀行持株会社の事業報告の様式" en "form of a bank holding company's business report", defines «銀行法».«第五十二条の三十の事業報告の記載事項又は記録事項を満たす»]
+@[provision "34_28/1", term "銀行持株会社の事業報告の様式" paraphrase "法第五十二条の三十の規定による事業報告は、別紙様式第十四号により作成" en "form of a bank holding company's business report", defines «銀行法».«第五十二条の三十の事業報告の記載事項又は記録事項を満たす»]
 def «第三十四条の二十八第一項_事業報告の様式を満たす» (x : «第三十四条の二十八の事実») : Prop :=
   x.«第三十四条の二十八_事業報告を別紙様式第十四号により作成した» = true
 
@@ -88,8 +88,7 @@ instance (x : «第三十四条の二十八の事実») :
 /-! ## 第二項 -/
 
 /-- 第二項: 法第五十二条の三十の規定による附属明細書を、別紙様式第十五号により作成した。 -/
-@[provision "34_28/2", term "銀行持株会社の附属明細書の様式"
-    en "form of a bank holding company's annexed detailed statements", defines «銀行法».«第五十二条の三十の附属明細書の記載事項又は記録事項を満たす»]
+@[provision "34_28/2", term "銀行持株会社の附属明細書の様式" paraphrase "法第五十二条の三十の規定による附属明細書は、別紙様式第十五号により作成" en "form of a bank holding company's annexed detailed statements", defines «銀行法».«第五十二条の三十の附属明細書の記載事項又は記録事項を満たす»]
 def «第三十四条の二十八第二項_附属明細書の様式を満たす» (x : «第三十四条の二十八の事実») : Prop :=
   x.«第三十四条の二十八_附属明細書を別紙様式第十五号により作成した» = true
 

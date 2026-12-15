@@ -88,6 +88,8 @@ structure «登録の取消し» where
   /-- 取消しの日（処分のあつた日）。 -/
   «取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35_2_11/1/4", term "取消しの根拠" paraphrase "第三十五条の二の十四第一項又は第二項の規定により登録を取り消され" en "legal basis of the rescission of registration"] «割賦販売法».«第三十五条の二の十一».«登録の取消し».«根拠»
+attribute [provision "35_2_11/1/4", term "取消しの日" en "date of the rescission"] «割賦販売法».«第三十五条の二の十一».«登録の取消し».«取消しの日»
 
 /-- 第六号ニ: その者が役員であつた登録少額包括信用購入あつせん業者が受けた登録の取消し。 -/
 @[provision "35_2_11/1/6/4"]
@@ -97,9 +99,10 @@ structure «役員であつた登録少額包括信用購入あつせん業者�
   /-- その者がその登録少額包括信用購入あつせん業者の役員を退いた日。処分のあつた日に在任していれば none。 -/
   «役員を退いた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_2_11/1/6/4", term "役員を退いた日" paraphrase "処分のあつた日前三十日以内にその登録少額包括信用購入あつせん業者の役員であつた" en "date of leaving office as an officer"] «割賦販売法».«第三十五条の二の十一».«役員であつた登録少額包括信用購入あつせん業者の登録の取消し».«役員を退いた日»
 
 /-- 第六号: 法人の役員等（役員に当たるかが問われる者）一人に関する事実。 -/
-@[provision "35_2_11/1/6"]
+@[provision "35_2_11/1/6", party, aspect «第三十三条の二と共通の役員の事実»]
 structure «役員等の事実» where
   /-- その者と法人における地位、イ（破産）・ロ・ハ（処せられた刑）・ホ（暴力団員との関係）の事実（第三十三条の二
   第一項第七号と同じ問い。同構造の登録包括信用購入あつせん業者の取消しの欄は本条では問わない。）。 -/
@@ -134,14 +137,13 @@ structure «経済産業省令で定める要件の定め» where
   下限、円、委任事項）。 -/
   «資産の合計額から負債の合計額を控除した額の下限» : Int
   deriving Repr, DecidableEq
+attribute [provision "35_2_11/1/3", term "資産の合計額から負債の合計額を控除した額の下限" paraphrase "資産の合計額から負債の合計額を控除した額が経済産業省令で定める要件" en "minimum amount of total assets less total liabilities"] «割賦販売法».«第三十五条の二の十一».«経済産業省令で定める要件の定め».«資産の合計額から負債の合計額を控除した額の下限»
 
 /-! ## 委任事項 -/
 
 /-- 第三号: 資産の合計額から負債の合計額を控除した額が経済産業省令で定める要件を満たす（施行規則が定める。
 その額が省令の定める下限以上である。）。 -/
-@[provision "35_2_11/1/3", term "登録少額包括信用購入あつせん業者の登録の純資産額の要件"
-    en "net asset requirement for registration of small-amount comprehensive credit purchase intermediaries specified by METI Order"
-    status "delegated"]
+@[provision "35_2_11/1/3", term "経済産業省令で定める要件" context "資産の合計額から負債の合計額を控除した額" en "net asset requirement for registration of small-amount comprehensive credit purchase intermediaries specified by METI Order" status "delegated"]
 def «経済産業省令で定める要件を満たす» (g : «経済産業省令で定める要件の定め») (n : Int) : Prop :=
   g.«資産の合計額から負債の合計額を控除した額の下限» ≤ n
 
@@ -163,7 +165,7 @@ def «負債の合計額» (f : «法人としての事実») : Nat :=
 必要な体制、利用者又は購入者若しくは役務の提供を受ける者の苦情を適切かつ迅速に処理するために必要な体制その他の
 包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されている
 と認められる（委任事項。施行規則が定める。）。 -/
-@[provision "35_2_11/1/10", term "包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制（登録少額包括信用購入あつせん業者）"
+@[provision "35_2_11/1/10", term "包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制" context "登録少額包括信用購入あつせん業者"
     en "systems specified by METI Order as necessary to ensure fair and proper comprehensive credit purchase intermediation (small-amount registration)"
     status "delegated"]
 def «体制が整備されている» (f : «法人としての事実») : Prop :=
@@ -399,6 +401,12 @@ structure «登録の申請の審査に関する事実» where
   /-- 第二項（第十五条第三項の準用）: 通知に拒否の理由を示したか。 -/
   «少額登録の拒否の理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_11/1", term "当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載がある" paraphrase "当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり" en "the application or its attached documents contain a false statement on an important matter"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«少額登録の申請書又は添付書類に重要な事項について虚偽の記載がある»
+attribute [provision "35_2_11/1", term "重要な事実の記載が欠けている" en "the application or its attached documents omit a statement of an important fact"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«少額登録の申請書又は添付書類に重要な事実の記載が欠けている»
+attribute [provision "35_2_11/1", term "経済産業大臣の処分" paraphrase "その登録を拒否しなければならない" en "disposition by the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«処分»
+attribute [provision "35_2_11/2", term "登録を拒否した旨を申請者に通知した日" paraphrase "第十五条第二項及び第三項の規定" en "date of notifying the applicant of the refusal of registration"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«少額登録を拒否した旨を通知した日»
+attribute [provision "35_2_11/2", term "遅滞なく登録を拒否した旨を通知した" paraphrase "第十五条第二項及び第三項の規定" en "has given notice of the refusal of registration without delay"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«少額登録の拒否の旨を遅滞なく通知した»
+attribute [provision "35_2_11/2", term "登録の拒否の理由を示した" paraphrase "第十五条第二項及び第三項の規定" en "has stated the reasons for the refusal of registration"] «割賦販売法».«第三十五条の二の十一».«登録の申請の審査に関する事実».«少額登録の拒否の理由を示した»
 
 /-- 第一項: 第三十五条の二の九第一項の申請書を提出した者（第三十五条の二の三第一項の登録を受けようとする者が、
 申請書を経済産業大臣に提出した。）。 -/
@@ -423,8 +431,7 @@ instance (x : «登録の申請の審査に関する事実») : Decidable («申
 
 /-- 第一項: 申請書を提出した者が各号のいずれかに該当するとき、又は申請書等に虚偽の記載等があるとき（登録を
 拒否すべき場合）。 -/
-@[provision "35_2_11/1", term "登録少額包括信用購入あつせん業者の登録の拒否"
-    en "refusal of registration of small-amount comprehensive credit purchase intermediaries"]
+@[provision "35_2_11/1", term "登録の拒否" context "第三十五条の二の十一" paraphrase "その登録を拒否しなければならない" en "refusal of registration of small-amount comprehensive credit purchase intermediaries"]
 def «登録を拒否すべき場合» («基準日» : Date) (x : «登録の申請の審査に関する事実») : Prop :=
   «第三十五条の二の九第一項の申請書を提出した者» x ∧
   («各号のいずれかに該当する» «基準日» x.«申請».«申請».«申請者» x.«法人としての事実»

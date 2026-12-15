@@ -66,6 +66,7 @@ structure «第六十五条各号の該当の状況» where
   /-- その行為をした者（当該外国銀行主要株主）がした行為の、法第六十五条第一項各号の事案。 -/
   «第十六条_第六十五条第一項各号の事案» : List «第六十五条第一項各号の事案»
   deriving Repr, DecidableEq
+attribute [provision "16/1", term "法第六十五条第一項各号の事案" paraphrase "法の規定の適用についての技術的読替え" en "case under the items of Article 65(1) of the Act"] «銀行法施行令».«第六十五条各号の該当の状況».«第十六条_第六十五条第一項各号の事案»
 
 /-- 表（法第六十五条）: 外国銀行主要株主の役員等が過料に処せられるかの判断に必要な事実。 -/
 @[provision "16/1"]
@@ -79,13 +80,13 @@ structure «第十六条_外国銀行主要株主の役員等の事実» where
   /-- 当該外国銀行主要株主についての法第六十五条各号の該当の状況。 -/
   «第十六条_第六十五条各号の該当の状況» : «第六十五条各号の該当の状況»
   deriving Repr, DecidableEq
+attribute [provision "16/1", term "過料に処せられる者の職" paraphrase "法の規定の適用についての技術的読替え" en "position of the person who may be punished with a non-penal fine"] «銀行法施行令».«第十六条_外国銀行主要株主の役員等の事実».«第十六条_問われる者の職»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 法第五十二条の十六の規定による外国銀行主要株主（同条に規定する外国銀行主要株主をいう。）に対する
 法の規定の適用の場合である。 -/
-@[provision "16/1", term "外国銀行主要株主に対する法の規定の適用"
-    en "application of the Act to a foreign major shareholder of a bank", defines «銀行法».«第五十二条の十六_政令で定める事項»]
+@[provision "16/1", term "外国銀行主要株主に対する法の規定の適用" paraphrase "に対する法の規定の適用" en "application of the Act to a foreign major shareholder of a bank", defines «銀行法».«第五十二条の十六_政令で定める事項»]
 def «第十六条_外国銀行主要株主に対する法の適用» (x : «第十六条_外国銀行主要株主の役員等の事実») : Prop :=
   «外国銀行主要株主» x.«第十六条_外国銀行主要株主の事実»
 
@@ -95,8 +96,7 @@ instance (x : «第十六条_外国銀行主要株主の役員等の事実») :
 
 /-- 法第六十五条各号のいずれかに該当する場合（認可を受けない行為、届出・公告の懈怠、命令違反など）。事案の
 いずれかが法第六十五条第一項各号のいずれかに該当する。 -/
-@[provision "16/1", term "法第六十五条各号のいずれかに該当する場合"
-    en "case falling under any item of Article 65 of the Act"]
+@[provision "16/1", term "法第六十五条各号のいずれかに該当する" paraphrase "法の規定の適用についての技術的読替え" en "falls under any item of Article 65 of the Act"]
 def «第六十五条各号のいずれかに該当する» (s : «第六十五条各号の該当の状況») : Prop :=
   ∃ a ∈ s.«第十六条_第六十五条第一項各号の事案», «第六十五条第一項各号のいずれかに該当する» a
 

@@ -40,6 +40,8 @@ structure «銀行等からの業務の委託» where
   /-- 業務の委託を受けた者の番号。 -/
   «業務の委託を受けた者の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "24/2", term "業務を委託した者の番号" paraphrase "二以上の段階にわたる委託" en "number of the person who entrusted the business"] «銀行法».«銀行等からの業務の委託».«業務を委託した者の番号»
+attribute [provision "24/2", term "業務の委託を受けた者の番号" paraphrase "業務の委託を受けた者" en "number of the person entrusted with the business"] «銀行法».«銀行等からの業務の委託».«業務の委託を受けた者の番号»
 
 /-- 第二項: 子法人等及び業務の委託を受けた者の判断に必要な、銀行と他の者との関係。 -/
 @[provision "24/2"]
@@ -126,6 +128,7 @@ structure «第二十四条の報告又は資料の提出の求めの事実» wh
   /-- 第三項: 報告又は資料の提出を拒むことについて正当な理由があるか。 -/
   «第二十四条第三項_報告又は資料の提出を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "24/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し" en "concerns the status of the business or assets"] «銀行法».«第二十四条の報告又は資料の提出の求めの事実».«第二十四条_求めが業務又は財産の状況に関するものである»
 
 /-! ## 第一項 -/
 
@@ -155,8 +158,7 @@ instance (x : «第二十四条の報告又は資料の提出の求めの事実�
 /-- 第一項: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため必要があると認めるときは、銀行
 （当該銀行を所属銀行とする銀行代理業者を含む。）に対し、その業務又は財産の状況に関し報告又は資料の提出を
 求めることができる。 -/
-@[provision "24/1", term "銀行に対する報告又は資料の提出の求め"
-    en "request to a bank for reports or materials"]
+@[provision "24/1", term "銀行に対する報告又は資料の提出の求め" paraphrase "その業務又は財産の状況に関し報告又は資料の提出を求める" en "request to a bank for reports or materials"]
 def «第二十四条第一項_報告又は資料の提出を求めることができる»
     (x : «第二十四条の報告又は資料の提出の求めの事実») : Prop :=
   «第二十四条第一項の相手方» x ∧
@@ -181,7 +183,7 @@ instance (x : «第二十四条の報告又は資料の提出の求めの事実�
   unfold «第二十四条第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "24/2", term "その必要の限度において（第二十四条第二項）"
+@[provision "24/2", term "その必要の限度において" context "第二十四条第二項"
     en "to the extent necessary (Article 24(2))" status "open"]
 def «第二十四条第二項の必要の限度において» (x : «第二十四条の報告又は資料の提出の求めの事実») : Prop :=
   x.«第二十四条第二項の求めがその必要の限度においてのものである»
@@ -205,8 +207,7 @@ instance (x : «第二十四条の報告又は資料の提出の求めの事実�
 /-- 第二項: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるときは、
 その必要の限度において、当該銀行の子法人等又は当該銀行から業務の委託を受けた者に対し、当該銀行の業務又は
 財産の状況に関し参考となるべき報告又は資料の提出を求めることができる。 -/
-@[provision "24/2", term "子法人等等に対する報告又は資料の提出の求め"
-    en "request to subsidiary corporations or contractors for reports or materials"]
+@[provision "24/2", term "子法人等等に対する報告又は資料の提出の求め" paraphrase "参考となるべき報告又は資料の提出を求める" en "request to subsidiary corporations or contractors for reports or materials"]
 def «第二十四条第二項_報告又は資料の提出を求めることができる»
     (x : «第二十四条の報告又は資料の提出の求めの事実») : Prop :=
   «第二十四条第二項の相手方» x ∧
@@ -221,7 +222,7 @@ instance (x : «第二十四条の報告又は資料の提出の求めの事実�
 /-! ## 第三項 -/
 
 /-- 第三項: 報告又は資料の提出を拒むことについての正当な理由（評価を要する概念）。 -/
-@[provision "24/3", term "正当な理由（第二十四条第三項）" en "justifiable grounds (Article 24(3))"
+@[provision "24/3", term "正当な理由" context "第二十四条第三項" en "justifiable grounds (Article 24(3))"
     status "open"]
 def «第二十四条第三項の正当な理由» (x : «第二十四条の報告又は資料の提出の求めの事実») : Prop :=
   x.«第二十四条第三項_報告又は資料の提出を拒む正当な理由がある»
@@ -232,7 +233,7 @@ instance (x : «第二十四条の報告又は資料の提出の求めの事実�
 
 /-- 第三項: 銀行の子法人等又は当該銀行から業務の委託を受けた者は、正当な理由があるときは、前項の規定に
 よる報告又は資料の提出を拒むことができる。 -/
-@[provision "24/3", term "報告又は資料の提出の拒否" en "refusal to submit reports or materials"]
+@[provision "24/3", term "報告又は資料の提出の拒否" paraphrase "報告又は資料の提出を拒むことができる" en "refusal to submit reports or materials"]
 def «第二十四条第三項_提出を拒むことができる» (x : «第二十四条の報告又は資料の提出の求めの事実») : Prop :=
   «第二十四条第二項_報告又は資料の提出を求めることができる» x ∧
   «第二十四条第三項の正当な理由» x

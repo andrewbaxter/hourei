@@ -40,6 +40,8 @@ import Law.L357M50000040010.Art17_4_3
 -- lint: allow reference 34_19_6/1/8 「子会社対象会社（法第五十二条の二十三第一項に規定する…、同項第十一号から第十四号までに掲げる会社を除く。）が営むことができる」は業務の種類についての判断であり、特定の会社の該当性（同項の定義）では判断できないので、一つの入力として問う（第十七条の四の三第一項第八号と同じ。）。
 -- lint: allow party 34_19_6/1/8 子会社対象会社は特定の相手方ではなく、業務の種類を「子会社対象会社（第十一号から第十四号までを除く。）が営むことができるもの」と限定するために挙げられているだけであり、特定の会社の該当性を問う規定ではない。
 
+-- lint: allow party 34_19_6/1/3 「利用者」は第十三条の二の五第二号の「当該銀行の利用者である事業者等」（銀行の取引先）をいい、割賦販売法第二条のカード等の利用者ではない（同号の業務の定義を呼ぶ。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -104,9 +106,10 @@ structure «第三十四条の十九の六_業務» where
   /-- 当該業務を行う相手方（「他の事業者等」であるかを判断する。）。 -/
   «第三十四条の十九の六_業務の相手方» : «第十三条の二の五_相手方»
   deriving Repr, DecidableEq
+attribute [provision "34_19_6/1", term "業務が該当する各号の記述" paraphrase "次に掲げる業務" en "descriptions in the items that the business falls under"] «銀行法施行規則».«第三十四条の十九の六_業務».«第三十四条の十九の六_業務が該当する記述»
 
 /-- 業務を営む会社（当該銀行持株会社の子会社とする会社）。 -/
-@[provision "34_19_6/1"]
+@[provision "34_19_6/1", party, aspect «第三十四条の十九の六_当該会社»]
 structure «第三十四条の十九の六_会社» where
   /-- 当該会社（法第二条の主体。会社であるかを判断する。）。 -/
   «第三十四条の十九の六_当該会社» : «主体»
@@ -120,9 +123,7 @@ structure «第三十四条の十九の六_会社» where
 
 /-- 第一号: 記述 d が、専ら情報通信技術を活用した当該銀行持株会社の子会社である銀行の営む銀行業の高度化若しくは当該
 銀行の利用者の利便の向上に資する業務又はこれに資すると見込まれる業務に当たる（判断）。 -/
-@[provision "34_19_6/1/1", term "専ら情報通信技術を活用した子会社である銀行の銀行業の高度化若しくは利用者の利便の向上に資する業務"
-    en "business exclusively using ICT that contributes to the advancement of the subsidiary bank's banking or user convenience"
-    status "open"]
+@[provision "34_19_6/1/1", term "専ら情報通信技術を活用した当該銀行持株会社の子会社である銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務" en "business exclusively using ICT that contributes to the advancement of the subsidiary bank's banking or user convenience" status "open"]
 def «第三十四条の十九の六第一項第一号_銀行業の高度化等に資する業務» (d : «第三十四条の十九の六_業務の記述») : Prop :=
   match d with
   | .«情報通信技術を活用した業務» b => b = true
@@ -305,8 +306,7 @@ def «第三十四条の十九の六_関し必要となる対象の業務の位�
 /-- 第八号: 記述 d が、子会社対象会社（法第五十二条の二十三第一項に規定する子会社対象会社をいい、同項第十一号から第十四号
 までに掲げる会社を除く。）が営むことができる業務に当たる（業務の種類についての判断であり、入力とする。）。 -/
 @[provision "34_19_6/1/8",
-    term "子会社対象会社（法第五十二条の二十三第一項第十一号から第十四号までに掲げる会社を除く。）が営むことができるもの"
-    en "business that a company eligible to be a subsidiary of a bank holding company (excluding items xi to xiv) may conduct"]
+    term "子会社対象会社が営むことができる業務" paraphrase "が営むことができるもの" en "business that a company eligible to be a subsidiary of a bank holding company (excluding items xi to xiv) may conduct"]
 def «第三十四条の十九の六第一項第八号_子会社対象会社が営むことができる» (d : «第三十四条の十九の六_業務の記述») : Prop :=
   match d with
   | .«関し必要となる業務» _ b => b = true

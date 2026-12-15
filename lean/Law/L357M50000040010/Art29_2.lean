@@ -33,9 +33,7 @@ structure «第二十九条の二_取引の仲介に関する事実» where
 
 /-- 第二十九条の二: 外国銀行支店と外国銀行外国営業所を別の法人とみなした場合に、当該外国銀行外国営業所の代理
 又は媒介に該当すると認められる行為である（評価にわたる。）。 -/
-@[provision "29_2/1", term "別の法人とみなした場合に外国銀行外国営業所の代理又は媒介に該当すると認められる行為"
-    en "act recognised as agency or intermediation for the foreign office if treated as a separate legal person"
-    status "open"]
+@[provision "29_2/1", term "別の法人とみなした場合に、当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為" en "act recognised as agency or intermediation for the foreign office if treated as a separate legal person" status "open"]
 def «第二十九条の二_別の法人とみなした場合に代理又は媒介に該当すると認められる»
     (x : «第二十九条の二_取引の仲介に関する事実») : Prop :=
   x.«第二十九条の二_別の法人とみなした場合に外国銀行外国営業所の代理又は媒介に該当すると認められる» = true

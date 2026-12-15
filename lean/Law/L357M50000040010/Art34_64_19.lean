@@ -41,6 +41,7 @@ structure «第三十四条の六十四の十九の基準の事実» where
   を確保するために整備すべき体制が含まれているか。 -/
   «第三十四条の六十四の十九_基準に法令適合性を確保するために整備すべき体制が含まれている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_19/1/2", term "電子決済等代行業の業務の執行が法令に適合することを確保するために整備すべき体制が含まれている" paraphrase "電子決済等代行業の業務の執行が法令に適合することを確保するために整備すべき体制" en "includes the framework to be established to ensure that the execution of electronic payment intermediary business complies with laws and regulations"] «銀行法施行規則».«第三十四条の六十四の十九の基準の事実».«第三十四条の六十四の十九_基準に法令適合性を確保するために整備すべき体制が含まれている»
 
 /-! ## 各号の事項 -/
 

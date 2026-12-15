@@ -70,6 +70,9 @@ structure «第二十条第一項の命令» where
   /-- 第一項第三号: その命令に違反したか。 -/
   «命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "23/1/2", term "命令の日" context "第二十条第一項の規定による命令" en "date of the order"] «割賦販売法».«第二十三条».«第二十条第一項の命令».«命令の日»
+attribute [provision "23/1/2", term "取消し" context "同条第二項の規定による取消し" en "revocation of the order under Article 20(2)"] «割賦販売法».«第二十三条».«第二十条第一項の命令».«取消し»
+attribute [provision "23/1/3", term "命令に違反した" context "第二十条第一項の規定による命令" en "has been violated"] «割賦販売法».«第二十三条».«第二十条第一項の命令».«命令に違反した»
 
 /-- 第二十条の二第一項の規定による命令（改善命令）の一件（第二十条の二で、命令をすることができるかを判断する
 命令を含む。）と、同項第三号に該当するかの事実。 -/
@@ -86,6 +89,8 @@ structure «第二十条の二第一項の命令» where
   /-- 第二項第四号: その命令に違反したか（命令をした場合に限つて問う。）。 -/
   «命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "23/1/2", term "命令の日" context "第二十条の二第一項の規定による命令" en "date of the order"] «割賦販売法».«第二十三条».«第二十条の二第一項の命令».«命令の日»
+attribute [provision "23/2/4", term "命令に違反した" context "第二十条の二第一項の規定による命令" en "has been violated"] «割賦販売法».«第二十三条».«第二十条の二第一項の命令».«命令に違反した»
 
 /-! ## 事実 -/
 
@@ -142,6 +147,13 @@ structure «事実» where
   /-- 第五項: 通知にその理由を示したか。 -/
   «理由を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "23/1/4", term "不正の手段により第十一条の許可を受けた" en "has obtained the permission under Article 11 by wrongful means"] «割賦販売法».«第二十三条».«事実».«不正の手段により許可を受けた»
+attribute [provision "23/3", term "処分" en "disposition made by the Minister of Economy, Trade and Industry"] «割賦販売法».«第二十三条».«事実».«処分»
+attribute [provision "23/3", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議しなければならない" en "date of the consultation with the Prime Minister"] «割賦販売法».«第二十三条».«事実».«内閣総理大臣に協議した日»
+attribute [provision "23/4", term "購入者の利益を保護するため必要があると認める" context "内閣総理大臣" en "is a case where the Prime Minister finds it necessary to protect the interests of purchasers"] «割賦販売法».«第二十三条».«事実».«内閣総理大臣が購入者の利益を保護するため必要があると認める»
+attribute [provision "23/5", term "取消しの旨を通知した日" paraphrase "その旨を当該許可割賦販売業者であつた者に通知しなければならない" en "date of the notice of revocation"] «割賦販売法».«第二十三条».«事実».«取消しの旨を通知した日»
+attribute [provision "23/5", term "遅滞なく通知した" paraphrase "遅滞なく、その理由を示して、その旨を当該許可割賦販売業者であつた者に通知" en "has given the notice without delay"] «割賦販売法».«第二十三条».«事実».«遅滞なく通知した»
+attribute [provision "23/5", term "理由を示した" paraphrase "その理由を示して" en "has stated the reasons in the notice"] «割賦販売法».«第二十三条».«事実».«理由を示した»
 
 /-! ## 第一項 -/
 
@@ -201,7 +213,7 @@ instance («日» : Date) (x : «事実») : Decidable («第一項の事由» �
 
 /-- 第一項: 経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、その許可を取り消さなければ
 ならない（期限の定めはない。）。 -/
-@[provision "23/1", term "許可の取消し" en "revocation of permission"]
+@[provision "23/1", term "許可の取消し" paraphrase "その許可を取り消さなければならない" en "revocation of permission"]
 def «第一項の義務» («日» : Date) (x : «事実») : Option Deadline :=
   if «第一項の事由» «日» x then some .continuing else none
 
@@ -290,8 +302,7 @@ instance («日» : Date) (x : «事実») : Decidable («第二項の事由» �
 /-- 第二項: 経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、当該許可割賦販売業者に
 対し、三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す
 ことができる。処分 p がこの項の処分として許される（処分の日に事由があり、命令の期間は初日から三月の期間内）。 -/
-@[provision "23/2", term "契約締結禁止命令又は許可の取消し"
-    en "order prohibiting conclusion of contracts or revocation of permission"]
+@[provision "23/2", term "契約締結禁止命令又は許可の取消し" paraphrase "三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す" en "order prohibiting conclusion of contracts or revocation of permission"]
 def «第二項の処分をすることができる» (x : «事実») (p : «処分») : Prop :=
   match p with
   | .«第二項による許可の取消し» d => «第二項の事由» d x
@@ -327,7 +338,7 @@ def «第二項の処分の日» (p : «処分») : Option Date :=
 /-- 第三項: 経済産業大臣は、許可割賦販売業者が前項第四号の命令（第二十条の二第一項第三号に該当する場合
 におけるものに限る。）に違反した場合において、前項の規定による処分をしようとするときは、あらかじめ、
 内閣総理大臣に協議しなければならない。 -/
-@[provision "23/3", term "内閣総理大臣への協議" en "consultation with the Prime Minister"]
+@[provision "23/3", term "内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister"]
 def «第三項の義務» (x : «事実») : Option Deadline :=
   if «許可割賦販売業者» x.«状況».«業者» ∧ «第三号の場合の改善命令に違反した» x then
     («第二項の処分の日» x.«処分»).map Deadline.inAdvanceOf
@@ -345,7 +356,7 @@ instance (x : «事実») : Decidable («第三項の義務を履行した» x) 
 /-- 第四項: 内閣総理大臣は、許可割賦販売業者が第二項第四号の命令（前項括弧書の命令）に違反した場合に
 おいて、購入者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、同項の規定による処分に
 関し、必要な意見を述べることができる。 -/
-@[provision "23/4", term "内閣総理大臣の意見" en "opinion of the Prime Minister"]
+@[provision "23/4", term "内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "opinion of the Prime Minister"]
 def «第四項_意見を述べることができる» (x : «事実») : Prop :=
   «許可割賦販売業者» x.«状況».«業者» ∧ «第三号の場合の改善命令に違反した» x ∧
   x.«内閣総理大臣が購入者の利益を保護するため必要があると認める» = true
@@ -357,7 +368,7 @@ instance (x : «事実») : Decidable («第四項_意見を述べることが�
 
 /-- 第五項: 経済産業大臣は、第一項又は第二項の規定により許可を取り消したときは、遅滞なく、その理由を
 示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない。 -/
-@[provision "23/5", term "許可の取消しの通知" en "notice of revocation of permission"]
+@[provision "23/5", term "許可の取消しの通知" paraphrase "その理由を示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない" en "notice of revocation of permission"]
 def «第五項の義務» (x : «事実») : Option Deadline :=
   if «許可割賦販売業者» x.«状況».«業者» then
     match x.«処分» with

@@ -38,6 +38,8 @@ structure «第五十二条の七十一の記録» where
   /-- 作成した記録を保存しているか。 -/
   «第五十二条の七十一_紛争解決等業務に関する記録を保存している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_71/1", term "紛争解決等業務に関する記録を作成した" paraphrase "紛争解決等業務に関する記録を作成し" en "has been prepared as a record of dispute resolution services"] «銀行法».«第五十二条の七十一の記録».«第五十二条の七十一_紛争解決等業務に関する記録を作成した»
+attribute [provision "52_71/1", term "記録を保存している" paraphrase "これを保存しなければならない" en "is being kept"] «銀行法».«第五十二条の七十一の記録».«第五十二条の七十一_紛争解決等業務に関する記録を保存している»
 
 /-- 第五十二条の七十一の判断に必要な事実: 記録を作成し、保存すべき者と、その記録。 -/
 @[provision "52_71/1"]
@@ -53,9 +55,7 @@ structure «第五十二条の七十一の事実» where
 /-- 第五十二条の七十一: 記録の作成及び保存が内閣府令で定めるところによるものである（内閣府令（銀行法施行規則）
 に委任）。 -/
 @[provision "52_71/1",
-    term "内閣府令で定めるところによる紛争解決等業務に関する記録の作成及び保存"
-    en "preparation and preservation of records on dispute resolution services as specified by Cabinet Office Order"
-    status "delegated"]
+    term "内閣府令で定めるところ" context "第五十二条の七十一" en "preparation and preservation of records on dispute resolution services as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の七十一_内閣府令で定めるところによる» (r : «第五十二条の七十一の記録») : Prop :=
   r.«第五十二条の七十一_記録が内閣府令で定めるところによるものである» = true
 
@@ -78,8 +78,7 @@ instance (r : «第五十二条の七十一の記録») :
 /-- 第五十二条の七十一: 指定紛争解決機関は、第五十二条の七十三第九項の規定によるもののほか、内閣府令で定める
 ところにより、紛争解決等業務に関する記録を作成し、これを保存しなければならない。期限の定めがないので、指定
 紛争解決機関である間、継続して負う義務とする。 -/
-@[provision "52_71/1", term "紛争解決等業務に関する記録の作成及び保存"
-    en "preparation and preservation of records on dispute resolution services"]
+@[provision "52_71/1", term "紛争解決等業務に関する記録の作成及び保存" paraphrase "紛争解決等業務に関する記録を作成し、これを保存しなければならない" en "preparation and preservation of records on dispute resolution services"]
 def «第五十二条の七十一_記録の作成及び保存義務» (x : «第五十二条の七十一の事実») : Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の七十一_記録を作成する指定紛争解決機関» then some .continuing
   else none

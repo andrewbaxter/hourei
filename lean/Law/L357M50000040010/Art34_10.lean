@@ -156,8 +156,7 @@ inductive «第三十四条の十の設立の方法» where
 
 /-- 第三十四条の十第一項から第三項までの判断に必要な、法第五十二条の十七第一項の認可の申請一件に関する
 事実。 -/
-@[provision "34_10/1", term "銀行を子会社とする持株会社になろうとする場合の認可の申請"
-    en "application for authorization to become a holding company with a bank subsidiary"]
+@[provision "34_10/1", term "銀行を子会社とする持株会社になろうとする場合の認可の申請" paraphrase "法第五十二条の十七第一項の認可を受けようとする" en "application for authorization to become a holding company with a bank subsidiary"]
 structure «第三十四条の十の認可の申請» where
   /-- 法第五十二条の十七の事実（当該会社又は設立会社、取引等の前後の関係者、取引等の類型等）。 -/
   «第三十四条の十の銀行持株会社認可等の事実» : «銀行持株会社認可等の事実»
@@ -204,6 +203,17 @@ structure «第三十四条の十の認可の申請» where
   的確かつ公正に遂行することができ、かつ、十分な社会的信用を有する者であるか（判断を要する事項）。 -/
   «第三十四条の十_申請者等が銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_10/1/2/7", term "取引又は行為が株主総会又は取締役会の決議を要するものである" en "the transaction or act subject to the authorization requires a resolution of a shareholders meeting or the board of directors"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_取引又は行為が株主総会又は取締役会の決議を要する»
+attribute [provision "34_10/2/2/6", term "設立が創立総会の決議を要するものである" en "the incorporation requires a resolution of an organizational meeting"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_設立が創立総会の決議を要する»
+attribute [provision "34_10/2/2/6", term "設立会社の設立の方法" paraphrase "株式移転、合併又は会社分割により設立される" en "method of incorporation of the company to be incorporated"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_設立会社の設立の方法»
+attribute [provision "34_10/1/2", term "外国の会社であることその他の理由によりない書面" paraphrase "外国の会社であることその他の理由により次に掲げる書面の一部がない" en "documents unavailable because the company is a foreign company or for another reason"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_当該会社についてない書面»
+attribute [provision "34_10/1/3", term "子会社等から除かれる会社の番号" paraphrase "法第五十二条の二十二第一項本文に規定する子会社等" en "number of the company excluded from the subsidiaries, etc."] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_子会社等から除かれる会社の番号»
+attribute [provision "34_10/1/3", term "当該会社と特殊の関係のある者の番号" paraphrase "法第五十二条の二十二第一項本文に規定する子会社等" en "number of the person having a special relationship with the company"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_当該会社と特殊の関係のある者の番号»
+attribute [provision "34_10/1/3", term "当該会社と特殊の関係のある会社の番号" paraphrase "法第五十二条の二十五に規定する子会社等" en "number of the company having a special relationship with the company under Article 52-25 of the Act"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十_法第五十二条の二十五の特殊の関係のある会社の番号»
+attribute [provision "34_10/1", term "認可申請書を金融庁長官を経由して内閣総理大臣に提出した" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出" en "has submitted the application to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十の認可申請書を金融庁長官を経由して内閣総理大臣に提出した»
+attribute [provision "34_10/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十の認可の申請».«第三十四条の十の認可申請書に添付した書面»
+attribute [provision "34_10/3", term "法第五十二条の十八第一項の規定による審査をする" en "is examined by the Prime Minister under Article 52-18(1) of the Act"] «銀行法施行規則».«第三十四条の十の認可の申請».«内閣総理大臣が第三十四条の十の申請について法第五十二条の十八第一項の審査をする»
+attribute [provision "34_10/3", term "次に掲げる事項に配慮した" paraphrase "次に掲げる事項に配慮する" en "has had the matters listed in the items of paragraph 3 taken into account by the Prime Minister"] «銀行法施行規則».«第三十四条の十の認可の申請».«内閣総理大臣が第三十四条の十第三項各号の事項に配慮した»
 
 /-! ## 用語 -/
 
@@ -367,7 +377,7 @@ instance (x : «第三十四条の十の認可の申請») (n : Nat) :
 
 /-- 第一項第三号: 「子会社等」とは、法第五十二条の二十二第一項本文に規定する子会社等又は法第五十二条の
 二十五に規定する子会社等のいずれかに該当するものをいう。番号 n の者が当該会社（設立会社）の子会社等である。 -/
-@[provision "34_10/1/3", term "子会社等（第三十四条の十）" en "subsidiary companies, etc. (Article 34-10)"]
+@[provision "34_10/1/3", term "子会社等" context "第三十四条の十" en "subsidiary companies, etc. (Article 34-10)"]
 def «第三十四条の十の子会社等» (x : «第三十四条の十の認可の申請») (n : Nat) : Prop :=
   n ≠ «第三十四条の十_当該会社の番号» x ∧
   ((∃ p ∈ («第三十四条の十_当該会社» x).toList,
@@ -608,7 +618,7 @@ def «第三十四条の十第二項第二号ルの書面» : List «第三十�
   [.«従業員の確保の状況を記載した書面»]
 
 /-- 第二項第二号: 設立会社に関するイからルまでの書面。 -/
-@[provision "34_10/2/2", term "設立会社（第三十四条の十）" en "company to be incorporated (Article 34-10)"]
+@[provision "34_10/2/2", term "設立会社" context "第三十四条の十" en "company to be incorporated (Article 34-10)"]
 def «第三十四条の十第二項第二号の書面» (x : «第三十四条の十の認可の申請») :
     List «第三十四条の十の会社に関する書面» :=
   «第三十四条の十第二項第二号イの書面» ++ «第三十四条の十第二項第二号ロの書面» x ++
@@ -694,8 +704,7 @@ instance (x : «第三十四条の十の認可の申請») (s : «第三十四�
 /-- 第一項: 銀行を子会社とする持株会社になろうとする会社は、法第五十二条の十七第一項の認可を受けようとする
 ときは、認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない。
 期限の定めはない。 -/
-@[provision "34_10/1", term "銀行を子会社とする持株会社になろうとする会社の認可申請書の提出"
-    en "submission of an application by a company intending to become a holding company with a bank subsidiary"]
+@[provision "34_10/1", term "銀行を子会社とする持株会社になろうとする会社の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない" en "submission of an application by a company intending to become a holding company with a bank subsidiary"]
 def «第三十四条の十第一項の認可申請書の提出義務» (x : «第三十四条の十の認可の申請») : Option Deadline :=
   if «第三十四条の十第一項の認可を受けようとする» x then some .continuing else none
 
@@ -713,8 +722,7 @@ instance (x : «第三十四条の十の認可の申請») : Decidable («第三
 /-- 第二項: 銀行を子会社とする持株会社の設立をしようとする者は、法第五十二条の十七第一項の認可を受けようと
 するときは、認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない。
 期限の定めはない。 -/
-@[provision "34_10/2", term "銀行を子会社とする持株会社の設立をしようとする者の認可申請書の提出"
-    en "submission of an application by a person intending to incorporate a holding company with a bank subsidiary"]
+@[provision "34_10/2", term "銀行を子会社とする持株会社の設立をしようとする者の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない" en "submission of an application by a person intending to incorporate a holding company with a bank subsidiary"]
 def «第三十四条の十第二項の認可申請書の提出義務» (x : «第三十四条の十の認可の申請») : Option Deadline :=
   if «第三十四条の十第二項の認可を受けようとする» x then some .continuing else none
 
@@ -733,8 +741,7 @@ instance (x : «第三十四条の十の認可の申請») : Decidable («第三
 
 /-- 第三項第一号: 当該認可の申請をした会社又は当該認可を受けて設立される会社（申請者等）及びその子会社等の
 収支が当該認可後又は設立後三事業年度において良好に推移することが見込まれること（判断を要する事項）。 -/
-@[provision "34_10/3/1", term "収支が三事業年度において良好に推移することが見込まれる"
-    en "income and expenditure expected to remain sound for three business years" status "open"]
+@[provision "34_10/3/1", term "収支が当該認可後又は設立後三事業年度において良好に推移することが見込まれる" en "income and expenditure expected to remain sound for three business years" status "open"]
 def «第三十四条の十第三項第一号の事項» (x : «第三十四条の十の認可の申請») : Prop :=
   x.«第三十四条の十_申請者等及び子会社等の収支が三事業年度において良好に推移することが見込まれる»
 
@@ -743,8 +750,7 @@ instance (x : «第三十四条の十の認可の申請») : Decidable («第三
 
 /-- 第三項第二号: 申請者等及びその子会社等の連結自己資本比率が当該認可後又は設立後三事業年度において適正な
 水準となることが見込まれること（判断を要する事項）。 -/
-@[provision "34_10/3/2", term "連結自己資本比率が適正な水準となることが見込まれる"
-    en "consolidated capital adequacy ratio expected to be at an appropriate level" status "open"]
+@[provision "34_10/3/2", term "連結自己資本比率が当該認可後又は設立後三事業年度において適正な水準となることが見込まれる" en "consolidated capital adequacy ratio expected to be at an appropriate level" status "open"]
 def «第三十四条の十第三項第二号の事項» (x : «第三十四条の十の認可の申請») : Prop :=
   x.«第三十四条の十_連結自己資本比率が三事業年度において適正な水準となることが見込まれる»
 
@@ -754,8 +760,7 @@ instance (x : «第三十四条の十の認可の申請») : Decidable («第三
 /-- 第三項第三号: 銀行の業務に関する十分な知識及び経験を有する役員又は従業員の確保の状況、子会社の経営管理に
 係る体制等に照らし、申請者等が、その子会社であり、又はその子会社となる銀行の経営管理を的確かつ公正に遂行
 することができ、かつ、十分な社会的信用を有する者であること（判断を要する事項）。 -/
-@[provision "34_10/3/3", term "銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する"
-    en "able to manage the bank properly and fairly and having sufficient social credibility" status "open"]
+@[provision "34_10/3/3", term "銀行の経営管理を的確かつ公正に遂行することができ、かつ、十分な社会的信用を有する" en "able to manage the bank properly and fairly and having sufficient social credibility" status "open"]
 def «第三十四条の十第三項第三号の事項» (x : «第三十四条の十の認可の申請») : Prop :=
   x.«第三十四条の十_申請者等が銀行の経営管理を的確かつ公正に遂行でき十分な社会的信用を有する»
 
@@ -774,8 +779,7 @@ instance (x : «第三十四条の十の認可の申請») : Decidable («第三
 
 /-- 第三項: 内閣総理大臣は、前二項の規定による認可の申請に係る法第五十二条の十八第一項の規定による審査を
 するときは、次に掲げる事項に配慮するものとする。期限の定めはない。 -/
-@[provision "34_10/3", term "銀行持株会社に係る認可の審査における配慮"
-    en "considerations in examining authorization for a bank holding company"]
+@[provision "34_10/3", term "銀行持株会社に係る認可の審査における配慮" paraphrase "次に掲げる事項に配慮する" en "considerations in examining authorization for a bank holding company"]
 def «第三十四条の十第三項の配慮義務» (x : «第三十四条の十の認可の申請») : Option Deadline :=
   if «第三十四条の十第三項の認可の申請があつた» x ∧
       x.«内閣総理大臣が第三十四条の十の申請について法第五十二条の十八第一項の審査をする» = true then
@@ -937,6 +941,7 @@ structure «第三十四条の十第四項の事実» where
   /-- 銀行の議決権の取得の原因となつた事由の類型。 -/
   «第三十四条の十第四項の議決権の取得の事由» : «第三十四条の十第四項の事由の類型»
   deriving Repr, DecidableEq
+attribute [provision "34_10/4", term "内閣府令で定める事由" context "法第五十二条の十七第一項第一号" en "ground for the acquisition of voting rights of the bank"] «銀行法施行規則».«第三十四条の十第四項の事実».«第三十四条の十第四項の議決権の取得の事由»
 
 /-- 第四項: 法第五十二条の十七の事実のうち、同条第一項第一号括弧書の内閣府令で定める事由によるかの入力
 （委任事項）を本項の判断で置き換えたもの。 -/
@@ -977,6 +982,7 @@ structure «第三十四条の十第五項の事実» where
   /-- 会社の議決権の取得の原因となつた事由の類型（前項各号の事由を会社の株式又は持分について読む。）。 -/
   «第三十四条の十第五項の議決権の取得の事由» : «第三十四条の十第四項の事由の類型»
   deriving Repr, DecidableEq
+attribute [provision "34_10/5", term "内閣府令で定める事由" context "令第十六条の二第一号" en "ground for the acquisition of voting rights of the company"] «銀行法施行規則».«第三十四条の十第五項の事実».«第三十四条の十第五項の議決権の取得の事由»
 
 /-- 第五項: 前項の規定は、令第十六条の二第一号に規定する内閣府令で定める事由について準用する。前項各号の
 事由（「当該銀行」は議決権の取得の対象となる会社と読む。）。 -/

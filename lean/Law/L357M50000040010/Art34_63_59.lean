@@ -61,7 +61,7 @@ instance (x : «第三十四条の六十三の五十九の行為») :
 /-! ## 各号 -/
 
 /-- 第一号: 虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をした（判断を要する）。 -/
-@[provision "34_63_59/1/1", term "重要な事項につき誤解を生ぜしめるべき表示（特定預金等契約の媒介の勧誘）"
+@[provision "34_63_59/1/1", term "重要な事項につき誤解を生ぜしめるべき表示" context "特定預金等契約の媒介の勧誘"
     en "misleading representation on important matters (solicitation for intermediation of specified deposit contract)"
     status "open"]
 def «第三十四条の六十三の五十九第一号_虚偽表示等をした» (x : «第三十四条の六十三の五十九の行為») : Prop :=
@@ -82,7 +82,7 @@ instance (x : «第三十四条の六十三の五十九の行為») :
   unfold «第三十四条の六十三の五十九第一号_虚偽表示等»; infer_instance
 
 /-- 第二号: 特別の利益の提供を約し、又は提供した（判断を要する）。 -/
-@[provision "34_63_59/1/2", term "特別の利益（特定預金等契約の媒介）"
+@[provision "34_63_59/1/2", term "特別の利益" context "特定預金等契約の媒介"
     en "special benefit (intermediation of specified deposit contract)" status "open"]
 def «第三十四条の六十三の五十九第二号_特別の利益の提供等をした» (x : «第三十四条の六十三の五十九の行為») : Prop :=
   x.«第三十四条の六十三の五十九_特別の利益の提供を約し又は提供した» = true
@@ -103,7 +103,7 @@ instance (x : «第三十四条の六十三の五十九の行為») :
   unfold «第三十四条の六十三の五十九第二号_特別の利益の提供»; infer_instance
 
 /-- 第三号: 迷惑を覚えさせるような時間に電話又は訪問により勧誘した（判断を要する）。 -/
-@[provision "34_63_59/1/3", term "迷惑を覚えさせるような時間（特定預金等契約の媒介の勧誘）"
+@[provision "34_63_59/1/3", term "迷惑を覚えさせるような時間" context "特定預金等契約の媒介の勧誘"
     en "time that causes nuisance (solicitation for intermediation of specified deposit contract)" status "open"]
 def «第三十四条の六十三の五十九第三号_迷惑時間の勧誘をした» (x : «第三十四条の六十三の五十九の行為») : Prop :=
   x.«第三十四条の六十三の五十九_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» = true
@@ -138,7 +138,7 @@ instance (x : «第三十四条の六十三の五十九の行為») :
 
 /-- 第一項: 準用金融商品取引法第三十八条第九号に規定する内閣府令で定める行為は、次に掲げる行為とする。 -/
 @[provision "34_63_59/1",
-  term "準用金融商品取引法第三十八条第九号に規定する内閣府令で定める行為（電子決済等取扱業者）"
+  term "準用金融商品取引法第三十八条第九号に規定する内閣府令で定める行為" context "電子決済等取扱業者"
     en "acts specified under Article 38(ix) of the FIEA as applied by Article 52-60-17 of the Act", defines «銀行法».«第五十二条の六十の十七_第三十八条第九号の行為»]
 def «第三十四条の六十三の五十九の内閣府令で定める行為» (x : «第三十四条の六十三の五十九の行為») : Prop :=
   «第三十四条の六十三の五十九第一号_虚偽表示等» x ∨

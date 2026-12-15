@@ -40,6 +40,7 @@ structure «第一条の四_団体» where
   /-- 法人でない団体である場合の、社団又は財団の別と代表者又は管理人の定めの有無。 -/
   «第一条の四_法人でない団体の種類» : «第一条の四_法人でない団体の種類»
   deriving Repr, DecidableEq
+attribute [provision "1_4/1", term "法人でない団体の種類" paraphrase "法人でない社団又は財団で代表者又は管理人の定めがある" en "type of unincorporated association"] «銀行法施行規則».«第一条の四_団体».«第一条の四_法人でない団体の種類»
 
 /-- 第一条の四: 社団又は財団で代表者又は管理人の定めがあるもの。 -/
 @[provision "1_4/1"]

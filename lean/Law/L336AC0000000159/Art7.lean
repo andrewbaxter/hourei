@@ -40,10 +40,10 @@ structure «販売された商品» where
   /-- 賦払金の全部の支払の義務が履行された日（履行されていなければ none）。 -/
   «賦払金の全部の支払の義務が履行された日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "7/1", term "賦払金の全部の支払の義務が履行された日" paraphrase "賦払金の全部の支払の義務が履行される時" en "date on which all installment payments were made"] «割賦販売法».«第七条».«販売された商品».«賦払金の全部の支払の義務が履行された日»
 
 /-- 耐久性を有するものとして政令で定めるもの（割賦販売法施行令が定める。）。 -/
-@[provision "7/1", term "耐久性を有するものとして政令で定める指定商品"
-  en "durable designated goods specified by Cabinet Order" status "delegated"]
+@[provision "7/1", term "耐久性を有するものとして政令で定めるもの" en "durable designated goods specified by Cabinet Order" status "delegated"]
 def «耐久性を有するものとして政令で定めるもの» (x : «販売された商品») : Prop :=
   x.«耐久性を有するものとして政令で定めるものに該当する» = true
 
@@ -76,7 +76,7 @@ instance (x : «販売された商品») (d : Date) :
 /-- 第七条: 第二条第一項第一号に規定する割賦販売の方法により販売された指定商品（耐久性を有する
 ものとして政令で定めるものに限る。）の所有権は、賦払金の全部の支払の義務が履行される時までは、
 割賦販売業者に留保されたものと推定する。日 `d` においてこの推定が及ぶ。 -/
-@[provision "7/1", term "所有権に関する推定" en "presumption of retention of title"]
+@[provision "7/1", term "割賦販売業者に留保されたものと推定する" en "has its title presumed to remain with the installment seller"]
 def «所有権が割賦販売業者に留保されたものと推定する» (x : «販売された商品») (d : Date) : Prop :=
   «第一号の割賦販売の方法により販売された指定商品» x ∧
   «賦払金の全部の支払の義務が履行される時まで» x d

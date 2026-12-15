@@ -62,7 +62,7 @@ instance (x : «第二十九条の命令の事実») :
   unfold «第二十九条_公益のため必要があると認めるとき»; infer_instance
 
 /-- 第二十九条: その必要の限度において（判断を要する事項）。 -/
-@[provision "29/1", term "その必要の限度において（第二十九条）"
+@[provision "29/1", term "その必要の限度において" context "第二十九条"
     en "to the extent necessary (Article 29)" status "open"]
 def «第二十九条_その必要の限度において» (x : «第二十九条の命令の事実») : Prop :=
   x.«第二十九条_その必要の限度においてする» = true
@@ -71,7 +71,7 @@ instance (x : «第二十九条の命令の事実») : Decidable («第二十九
   unfold «第二十九条_その必要の限度において»; infer_instance
 
 /-- 第二十九条: 政令で定めるところにより（政令への委任事項であり入力とする。）。 -/
-@[provision "29/1", term "政令で定めるところにより（第二十九条）"
+@[provision "29/1", term "政令で定めるところにより" context "第二十九条"
     en "as prescribed by Cabinet Order (Article 29)" status "delegated"]
 def «第二十九条_政令で定めるところにより» (x : «第二十九条の命令の事実») : Prop :=
   x.«第二十九条_政令で定めるところによりする» = true
@@ -80,8 +80,7 @@ instance (x : «第二十九条の命令の事実») : Decidable («第二十九
   unfold «第二十九条_政令で定めるところにより»; infer_instance
 
 /-- 第二十九条: その資産のうち政令で定めるもの（政令への委任事項であり入力とする。）。 -/
-@[provision "29/1", term "国内において保有すべき資産として政令で定めるもの"
-    en "assets specified by Cabinet Order to be held in Japan" status "delegated"]
+@[provision "29/1", term "その資産のうち政令で定めるもの" en "assets specified by Cabinet Order to be held in Japan" status "delegated"]
 def «第二十九条_政令で定める資産» (a : «第二十九条の保有を命ずる資産») : Prop :=
   a.«第二十九条の政令で定める資産に該当する» = true
 
@@ -104,7 +103,7 @@ instance (x : «第二十九条の命令の事実») :
 /-- 第二十九条: 内閣総理大臣は、預金者等の保護その他公益のため必要があると認めるときは、その必要の
 限度において、政令で定めるところにより、銀行に対し、その資産のうち政令で定めるものを国内において
 保有することを命ずることができる。 -/
-@[provision "29/1", term "資産の国内保有の命令" en "order to hold assets in Japan"]
+@[provision "29/1", term "資産の国内保有の命令" paraphrase "国内において保有することを命ずることができる" en "order to hold assets in Japan"]
 def «第二十九条_資産の国内保有を命ずることができる» (x : «第二十九条の命令の事実») : Prop :=
   «銀行» x.«第二十九条の命令の相手方» ∧
   «第二十九条_公益のため必要があると認めるとき» x ∧

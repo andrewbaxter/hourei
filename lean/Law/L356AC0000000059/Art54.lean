@@ -39,6 +39,7 @@ structure «処分に付する条件» where
   /-- 第二項: 条件が認可等に係る事項の確実な実施を図るため必要最小限のものであるか（不確定概念）。 -/
   «確実な実施を図るため必要最小限» : Bool
   deriving Repr, DecidableEq
+attribute [provision "54/1", term "認可、承認又は認定" en "authorization, approval or certification"] «銀行法».«処分に付する条件».«処分の種類»
 
 /-- 第一項: この法律の規定による認可、承認又は認定（「認可等」）である。 -/
 @[provision "54/1", term "認可等" en "authorization, approval or certification under this Act"]
@@ -51,7 +52,7 @@ instance (x : «処分に付する条件») : Decidable («認可等» x) := by
 
 /-- 第一項: 内閣総理大臣は、認可等に条件を付し、及びこれを変更することができる。
 条件を付し又は変更する権限が第一項により与えられている。 -/
-@[provision "54/1", term "認可等の条件" en "conditions attached to authorizations etc."]
+@[provision "54/1", term "条件を付し、及びこれを変更することができる" en "may attach conditions to the authorization etc. and change them"]
 def «条件を付し及び変更することができる» (x : «処分に付する条件») : Prop :=
   «認可等» x
 
@@ -59,8 +60,7 @@ instance (x : «処分に付する条件») : Decidable («条件を付し及び
   unfold «条件を付し及び変更することができる»; infer_instance
 
 /-- 第二項: 認可等の趣旨に照らして必要最小限のものである（不確定概念）。 -/
-@[provision "54/2", term "認可等の趣旨に照らして必要最小限" en
-    "the minimum necessary in light of the purpose of the authorization etc." status "open"]
+@[provision "54/2", term "認可等の趣旨に照らして必要最小限" paraphrase "認可等の趣旨に照らして、又は認可等に係る事項の確実な実施を図るため必要最小限のもの" en "the minimum necessary in light of the purpose of the authorization etc." status "open"]
 def «趣旨に照らして必要最小限» (x : «処分に付する条件») : Prop :=
   x.«認可等の趣旨に照らして必要最小限»
 

@@ -41,7 +41,7 @@ structure «法第五十五条第一項ただし書の承認の事実» where
   deriving Repr, DecidableEq
 
 /-- 第三十六条: 認可の効力に係る承認の申請一件に関する事実。関係者は各定義の引数 w として別に受け取る。 -/
-@[provision "36/1", term "認可の効力に係る承認の申請" en "application for approval concerning the effect of an authorization"]
+@[provision "36/1", term "承認の申請" en "application for approval concerning the effect of an authorization"]
 structure «第三十六条の承認の申請» where
   /-- 承認を受けようとする者。 -/
   «第三十六条_申請をする者» : «主体»
@@ -66,6 +66,9 @@ structure «第三十六条の承認の申請» where
   重大な変更がないと見込まれるか（判断を要する事項）。 -/
   «第三十六条_審査の基礎となつた事項について重大な変更がないと見込まれる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "36/1", term "承認申請書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十六条の承認の申請».«第三十六条の承認申請書を提出した先»
+attribute [provision "36/1", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十六条の承認の申請».«第三十六条の承認申請書に理由書を添付した»
+attribute [provision "36/2", term "金融庁長官等が基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency etc. for conformity with the criteria of paragraph 2"] «銀行法施行規則».«第三十六条の承認の申請».«金融庁長官等が第三十六条第二項の基準に適合するかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -129,8 +132,7 @@ instance (w : «関係者») (x : «第三十六条の承認の申請») : Decid
 /-- 第一項: 銀行、銀行主要株主（法第五十二条の九第一項の認可のうち設立に係るものを受けた者を含む。）又は銀行
 持株会社（法第五十二条の十七第一項の認可を受けた者を含む。）は、法第五十五条第一項ただし書の規定による承認を
 受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない。期限の定めはない。 -/
-@[provision "36/1", term "認可の効力に係る承認申請書の提出義務"
-    en "duty to file the application for approval concerning the effect of an authorization"]
+@[provision "36/1", term "承認申請書の提出義務" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "duty to file the application for approval concerning the effect of an authorization"]
 def «第三十六条第一項の提出義務» (w : «関係者») (x : «第三十六条の承認の申請») : Option Deadline :=
   if «第三十六条第一項の承認を受けようとする» w x then some .continuing else none
 
@@ -148,8 +150,7 @@ instance (w : «関係者») (x : «第三十六条の承認の申請») : Decid
 
 /-- 第二項第一号: 法の規定による認可を受けた日から六月以内に当該認可を受けた事項を実行することができないことに
 ついてやむを得ないと認められる理由があること（判断を要する事項）。 -/
-@[provision "36/2/1", term "六月以内に実行することができないことについてやむを得ないと認められる理由"
-    en "unavoidable reason for being unable to carry out the authorized matter within six months" status "open"]
+@[provision "36/2/1", term "六月以内に当該認可を受けた事項を実行することができないことについてやむを得ないと認められる理由" en "unavoidable reason for being unable to carry out the authorized matter within six months" status "open"]
 def «第三十六条第二項第一号の基準» (x : «第三十六条の承認の申請») : Prop :=
   x.«第三十六条_六月以内に実行することができないことについてやむを得ないと認められる理由がある» = true
 
@@ -157,8 +158,7 @@ instance (x : «第三十六条の承認の申請») : Decidable («第三十六
   unfold «第三十六条第二項第一号の基準»; infer_instance
 
 /-- 第二項第二号: 合理的な期間内に当該認可を受けた事項を実行することができると見込まれること（判断を要する事項）。 -/
-@[provision "36/2/2", term "合理的な期間内に実行することができると見込まれる"
-    en "expected to be carried out within a reasonable period" status "open"]
+@[provision "36/2/2", term "合理的な期間内に当該認可を受けた事項を実行することができると見込まれる" en "is expected to be able to carry out the authorized matter within a reasonable period" status "open"]
 def «第三十六条第二項第二号の基準» (x : «第三十六条の承認の申請») : Prop :=
   x.«第三十六条_合理的な期間内に認可を受けた事項を実行することができると見込まれる» = true
 
@@ -167,8 +167,7 @@ instance (x : «第三十六条の承認の申請») : Decidable («第三十六
 
 /-- 第二項第三号: 当該認可の際に審査の基礎となつた事項について当該認可を受けた事項の実行が見込まれる時期までに
 重大な変更がないと見込まれること（判断を要する事項）。 -/
-@[provision "36/2/3", term "審査の基礎となつた事項について重大な変更がないと見込まれる"
-    en "no material change expected in the matters underlying the examination" status "open"]
+@[provision "36/2/3", term "審査の基礎となつた事項について当該認可を受けた事項の実行が見込まれる時期までに重大な変更がないと見込まれる" en "is expected to see no material change in the matters underlying the examination by the time the authorized matter is carried out" status "open"]
 def «第三十六条第二項第三号の基準» (x : «第三十六条の承認の申請») : Prop :=
   x.«第三十六条_審査の基礎となつた事項について重大な変更がないと見込まれる» = true
 
@@ -195,7 +194,7 @@ instance (w : «関係者») (x : «第三十六条の承認の申請») : Decid
 
 /-- 第二項: 金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを審査する
 ものとする。期限の定めはない。 -/
-@[provision "36/2", term "認可の効力に係る承認の審査" en "examination of an application for approval concerning the effect of an authorization"]
+@[provision "36/2", term "承認の申請の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for approval concerning the effect of an authorization"]
 def «第三十六条第二項の審査義務» (w : «関係者») (x : «第三十六条の承認の申請») : Option Deadline :=
   if «第三十六条第二項の承認の申請があつた» w x then some .continuing else none
 

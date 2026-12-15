@@ -46,6 +46,9 @@ import Law.L357M50000040010.Art34_63_52
 -- lint: allow reference 34_53_9/1/4/1/1 「前条第三項から第五項までに規定する方法に準じて」は書面の記載の規定を映像面の表示に類推して当てはめる判断であり、同項の定義（書面の記載の要件）をそのまま呼ぶことはできない（判断の入力とする）。
 -- lint: allow reference 34_53_9/1/4/2 「前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る」は説明すべき事項の範囲を限るだけであり、説明をしたか（判断の入力）の問い方に読み込む。
 
+-- lint: allow party-duplicate 34_53_9/1/1 過去の情報の提供の記録 p（一覧の要素）と当該事実 x は別の記録であり、p が当該顧客・当該銀行（代理業者）に対するものであるかを番号の一致で判断する（同一人を二度問うものではない。）。
+-- lint: allow party-duplicate 34_53_9/1/3 過去の情報の提供の記録 p（一覧の要素）と当該事実 x は別の記録であり、p が当該顧客・当該銀行（代理業者）に対するものであるかを番号の一致で判断する（同一人を二度問うものではない。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -91,6 +94,8 @@ structure «第三十四条の五十三の九の事実» where
   /-- 第四号括弧書: 当該顧客から前条第一項に規定する方法による同項に規定する情報の提供の請求があつたか。 -/
   «第三十四条の五十三の九_前条第一項の方法による提供の請求があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_9/1/1", term "同一の内容の特定預金等契約に係る事績" paraphrase "当該特定預金等契約と同一の内容の特定預金等契約" en "record concerning specified deposit contracts with the same content"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_同一の内容の契約に係る事績»
+attribute [provision "34_53_9/1/4", term "前条第一項に規定する方法による同項に規定する情報の提供の請求があつた" en "has received a request from the customer for provision of the information by the method in paragraph 1 of the preceding Article"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_前条第一項の方法による提供の請求があつた»
 
 /-- 当該代理又は媒介の業務（銀行代理業者、所属銀行、関係者）。 -/
 @[provision "34_53_9/1"]
@@ -364,8 +369,7 @@ instance (x : «第三十四条の五十三の九の事実») : Decidable («第
 
 /-- 第一項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項ただし書に規定する内閣府令で定める
 場合は、次に掲げる場合（第一号から第四号まで）とする。 -/
-@[provision "34_53_9/1", term "契約締結前の情報の提供を要しない場合（銀行代理業者）"
-    en "cases where pre-contract information is not required (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第一項ただし書の場合»]
+@[provision "34_53_9/1", term "内閣府令で定める場合" context "契約締結前の情報の提供を要しない場合・銀行代理業者" en "cases where pre-contract information is not required (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第一項ただし書の場合»]
 def «第三十四条の五十三の九_第三十七条の三第一項ただし書の場合» (x : «第三十四条の五十三の九の事実») : Prop :=
   «第三十四条の五十三の九第一項第一号の場合» x ∨
   «第三十四条の五十三の九第一項第二号の場合» x ∨

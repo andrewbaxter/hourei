@@ -45,6 +45,11 @@ structure «第三十四条の六十九の業務規程の事実» where
   /-- 第五号: 業務規程がその他紛争解決等業務に関し必要な事項を定めているか（判断を要する事項）。 -/
   «第三十四条の六十九第五号_その他紛争解決等業務に関し必要な事項を定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_69/1/1", term "紛争解決等業務を行う時間及び休日に関する事項を定めている" paraphrase "紛争解決等業務を行う時間及び休日に関する事項" en "specifies matters concerning the hours and holidays for dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第一号_業務を行う時間及び休日に関する事項»
+attribute [provision "34_69/1/2", term "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項を定めている" paraphrase "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項" en "specifies matters concerning the names and locations of business offices or offices and the areas in which they perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第二号_営業所又は事務所の名称所在地及び区域に関する事項»
+attribute [provision "34_69/1/3", term "紛争解決等業務を行う職員の監督体制に関する事項を定めている" paraphrase "紛争解決等業務を行う職員の監督体制に関する事項" en "specifies matters concerning the system for supervising staff who perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第三号_職員の監督体制に関する事項»
+attribute [provision "34_69/1/4", term "苦情処理手続又は紛争解決手続の業務を委託する" en "entrusts the work of complaint handling procedures or dispute resolution procedures to another person"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第四号_苦情処理手続又は紛争解決手続の業務を委託する»
+attribute [provision "34_69/1/4", term "その委託に関する事項を定めている" paraphrase "その委託に関する事項" en "specifies matters concerning the entrustment"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第四号_委託に関する事項»
 
 /-- 第一項第一号: 紛争解決等業務を行う時間及び休日に関する事項。 -/
 @[provision "34_69/1/1"]
@@ -97,8 +102,7 @@ instance (x : «第三十四条の六十九の業務規程の事実») :
 
 /-- 第一項: 法第五十二条の六十七第一項第八号に規定する内閣府令で定めるものは、次に掲げる事項とする。
 業務規程がこれらの事項（第一号〜第五号）をすべて定めている。 -/
-@[provision "34_69/1", term "業務規程で定めるべき事項"
-    en "matters to be specified in operational rules"]
+@[provision "34_69/1", term "業務規程で定めるべき事項" paraphrase "次に掲げる事項" en "matters to be specified in operational rules"]
 def «第三十四条の六十九各号の事項を定めている» (x : «第三十四条の六十九の業務規程の事実») : Prop :=
   «第三十四条の六十九第一号の事項» x ∧ «第三十四条の六十九第二号の事項» x ∧
   «第三十四条の六十九第三号の事項» x ∧ «第三十四条の六十九第四号の事項» x ∧

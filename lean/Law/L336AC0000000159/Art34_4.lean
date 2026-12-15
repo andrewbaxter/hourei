@@ -50,9 +50,7 @@ structure «事実» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 経済産業省令で定めるところにより公示する（割賦販売法施行規則が定める。委任事項）。 -/
-@[provision "34_4/1", term "処分の公示の方法（登録包括信用購入あつせん業者）"
-    en "manner of public notice of dispositions (registered comprehensive credit purchase intermediary)"
-    status "delegated"]
+@[provision "34_4/1", term "処分の公示の方法" context "登録包括信用購入あつせん業者" paraphrase "経済産業省令で定めるところにより" en "manner of public notice of dispositions (registered comprehensive credit purchase intermediary)" status "delegated"]
 def «経済産業省令で定めるところによる公示» (k : «第二十四条».«公示») : Prop :=
   k.«公示の方法が経済産業省令で定めるところによる» = true
 
@@ -88,8 +86,7 @@ def «公示すべき処分の一覧» (x : «事実») : List «公示すべき
 
 /-- 第一項: 経済産業大臣は、…ときは、経済産業省令で定めるところにより、その旨を公示しなければならない（期限の定め
 はない。）。処分 p についての公示の義務。 -/
-@[provision "34_4/1", term "処分の公示（登録包括信用購入あつせん業者）"
-    en "public notice of dispositions (registered comprehensive credit purchase intermediary)"]
+@[provision "34_4/1", term "処分の公示" context "登録包括信用購入あつせん業者" paraphrase "その旨を公示しなければならない" en "public notice of dispositions (registered comprehensive credit purchase intermediary)"]
 def «公示の義務» (x : «事実») (p : «公示すべき処分») : Option Deadline :=
   if p ∈ «公示すべき処分の一覧» x then some .continuing else none
 

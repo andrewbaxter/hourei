@@ -41,6 +41,7 @@ structure «貸金業法第二条第一項の貸付けに関する事実» where
   対して行うもの、政令で定める者が行うもの）に掲げるものに該当するか。 -/
   «貸金業法第二条第一項各号に掲げるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_4/1", term "業として行う" en "conducts it as a business"] «銀行法».«貸金業法第二条第一項の貸付けに関する事実».«貸金業法第二条第一項_業として行う»
 
 /-- 第一項: 所属外国銀行が行う貸付けと、その外国銀行代理業務に関する事実。 -/
 @[provision "52_2_4/1"]
@@ -54,6 +55,7 @@ structure «第五十二条の二の四の事実» where
   /-- 当該行為が当該外国銀行代理業務に係るもの（外国銀行代理業務により代理又は媒介されるもの）であるか。 -/
   «第五十二条の二の四_当該外国銀行代理業務に係るものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_4/1", term "当該外国銀行代理業務に係るものである" paraphrase "であつて当該外国銀行代理業務に係るもの" en "pertains to the foreign bank agency services concerned"] «銀行法».«第五十二条の二の四の事実».«第五十二条の二の四_当該外国銀行代理業務に係るものである»
 
 /-! ## 貸金業法（未符号化） -/
 
@@ -82,7 +84,7 @@ instance (k : «貸金業法第二条第一項の貸付けに関する事実») 
 
 /-- 第一項: 貸金業法第二条第一項に規定する貸金業（貸付けで業として行うもの。ただし、同項各号に掲げるものを
 除く。）。同法の文言（e-Gov）による。本条のみなしは考慮しない。 -/
-@[provision "52_2_4/1", term "貸金業（貸金業法第二条第一項）"
+@[provision "52_2_4/1", term "貸金業" context "貸金業法第二条第一項"
     en "money lending business (Money Lending Business Act, Article 2(1))"]
 def «貸金業法第二条第一項に規定する貸金業» (k : «貸金業法第二条第一項の貸付けに関する事実») : Prop :=
   «貸金業法第二条第一項に規定する貸付け» k ∧ k.«貸金業法第二条第一項_業として行う» = true ∧
@@ -111,8 +113,7 @@ instance (x : «第五十二条の二の四の事実») :
   unfold «第五十二条の二の四_所属外国銀行が業として行う当該外国銀行代理業務に係る貸付け»; infer_instance
 
 /-- 第一項: 前の場合の貸付けについては、貸金業法第二条第一項に規定する貸金業に該当しないものとみなす。 -/
-@[provision "52_2_4/1", term "貸金業法の特例（外国銀行代理業務）"
-    en "exception to the Money Lending Business Act for foreign bank agency services"]
+@[provision "52_2_4/1", term "貸金業法の特例" context "外国銀行代理業務" paraphrase "同法第二条第一項に規定する貸金業に該当しないものとみなす" en "exception to the Money Lending Business Act for foreign bank agency services"]
 def «第五十二条の二の四_貸金業に該当しないものとみなす» (x : «第五十二条の二の四の事実») : Prop :=
   «第五十二条の二の四_所属外国銀行が業として行う当該外国銀行代理業務に係る貸付け» x
 

@@ -36,6 +36,8 @@ structure «第二十六条の公告等の方法の事実» where
   /-- 第二項: 閲覧に供する措置を当該銀行のウェブサイトに掲載する方法によりしたか。 -/
   «第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "26/1", term "取引の処理の方針を示した" paraphrase "預金等その他金融庁長官が定める業務に係る取引の処理の方針を示す" en "has indicated the policy for handling transactions relating to deposits, etc."] «銀行法施行規則».«第二十六条の公告等の方法の事実».«第二十六条_預金等に係る取引の処理の方針を示した»
+attribute [provision "26/2", term "当該銀行のウェブサイトに掲載する方法により閲覧に供した" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "has made it available for inspection by posting it on its website"] «銀行法施行規則».«第二十六条の公告等の方法の事実».«第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した»
 
 /-! ## 第一項 -/
 
@@ -51,7 +53,7 @@ instance (x : «第二十六条の公告等の方法の事実») : Decidable («
   unfold «第二十六条第一項_公告及び掲示をするとき»; infer_instance
 
 /-- 第一項: 金融庁長官が定める業務に係る取引の処理の方針を示した（その業務は金融庁長官の告示への委任事項）。 -/
-@[provision "26/1", term "金融庁長官が定める業務（廃業等の公告）"
+@[provision "26/1", term "金融庁長官が定める業務" context "廃業等の公告"
     en "business specified by the Commissioner of the Financial Services Agency (public notice of discontinuance)"
     status "delegated"]
 def «第二十六条第一項_金融庁長官が定める業務に係る取引の処理の方針を示した» (x : «第二十六条の公告等の方法の事実») :
@@ -73,8 +75,7 @@ instance (x : «第二十六条の公告等の方法の事実») : Decidable («
 
 /-- 第一項: 銀行は、法第三十八条第一項の規定による公告及び掲示をするときは、預金等その他金融庁長官が定める業務に
 係る取引の処理の方針を示すものとする（期限の定めなし）。 -/
-@[provision "26/1", term "廃業等の公告及び掲示における取引の処理の方針の明示"
-    en "statement of the policy for handling transactions in the public notice and posting of discontinuance"]
+@[provision "26/1", term "廃業等の公告及び掲示における取引の処理の方針の明示" paraphrase "取引の処理の方針を示すものとする" en "statement of the policy for handling transactions in the public notice and posting of discontinuance"]
 def «第二十六条第一項_方針を示す義務» (x : «第二十六条の公告等の方法の事実») : Option Deadline :=
   if «第二十六条第一項_公告及び掲示をするとき» x then some .continuing else none
 
@@ -101,7 +102,7 @@ instance (x : «第二十六条の公告等の方法の事実») : Decidable («
 
 /-- 第二項: 法第三十八条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、当該銀行のウェブサイトに
 掲載する方法によりしなければならない（期限の定めなし）。 -/
-@[provision "26/2", term "廃業等の閲覧のウェブサイト掲載" en "posting on the bank's website (discontinuance)"]
+@[provision "26/2", term "廃業等の閲覧のウェブサイト掲載" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "posting on the bank's website for public inspection upon discontinuance"]
 def «第二十六条第二項_ウェブサイト掲載義務» (x : «第二十六条の公告等の方法の事実») : Option Deadline :=
   if «第二十六条第二項_閲覧に供する措置をするとき» x then some .continuing else none
 

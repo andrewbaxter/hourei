@@ -39,7 +39,7 @@ structure «目的に照らした判断» where
 クレジットカード番号等の適切な管理等に必要な措置を講ずることにより、割賦販売等に係る取引の健全な
 発達を図るとともに、購入者等の利益を保護し、あわせて商品等の流通及び役務の提供を円滑にし、もつて
 国民経済の発展に寄与することを目的とする。 -/
-@[provision "1/1", term "この法律の目的" en "purpose of this Act" status "open"]
+@[provision "1/1", term "この法律の目的" paraphrase "国民経済の発展に寄与することを目的とする" en "purpose of this Act" status "open"]
 def «この法律の目的に適う» (x : «目的に照らした判断») : Prop := x.«この法律の目的に適う» = true
 
 instance (x : «目的に照らした判断») : Decidable («この法律の目的に適う» x) := by
@@ -53,16 +53,15 @@ structure «この法律の運用» where
   /-- 当該運用に当たつて、割賦販売等を行う中小商業者の事業の安定及び振興に留意したか（判断を要する。）。 -/
   «中小商業者の事業の安定及び振興に留意した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "1/2", term "中小商業者の事業の安定及び振興に留意した" paraphrase "中小商業者の事業の安定及び振興に留意" en "has had regard to the stability and promotion of the business of small and medium-sized merchants"] «割賦販売法».«第一条».«この法律の運用».«中小商業者の事業の安定及び振興に留意した»
 
 /-- 第二項: この法律の運用にあたつては、割賦販売等を行なう中小商業者の事業の安定及び振興に留意しなければ
 ならない。この法律を運用する者が運用の間を通じて負う期限の定めのない義務。 -/
-@[provision "1/2", term "中小商業者の事業の安定及び振興への留意"
-    en "regard for the stability and promotion of small and medium-sized merchants"]
+@[provision "1/2", term "中小商業者の事業の安定及び振興への留意" paraphrase "中小商業者の事業の安定及び振興に留意しなければならない" en "regard for the stability and promotion of small and medium-sized merchants"]
 def «第二項の留意義務» (_x : «この法律の運用») : Option Deadline := some .continuing
 
 /-- 第二項の義務を満たす: 割賦販売等を行う中小商業者の事業の安定及び振興に留意した（判断を要する。）。 -/
-@[provision "1/2", term "中小商業者の事業の安定及び振興に留意した"
-    en "had regard to the stability and promotion of small and medium-sized merchants" status "open"]
+@[provision "1/2", term "中小商業者の事業の安定及び振興に留意した" paraphrase "中小商業者の事業の安定及び振興に留意" en "had regard to the stability and promotion of small and medium-sized merchants" status "open"]
 def «第二項の留意義務を満たす» (x : «この法律の運用») : Prop :=
   ∀ _d ∈ («第二項の留意義務» x).toList, x.«中小商業者の事業の安定及び振興に留意した» = true
 

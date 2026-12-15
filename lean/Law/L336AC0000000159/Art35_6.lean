@@ -56,6 +56,10 @@ structure «受託機関の届出事項の変更» where
   /-- 届出が遅滞なくされたか（判断を要する事項）。 -/
   «変更の旨を遅滞なく届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_6/1", term "変更があつた事項" paraphrase "第三十五条の四第二項各号の事項又は定款、業務方法書若しくは前受業務保証金供託委託契約約款に記載し、若しくは記録した事項" en "matter that has changed"] «割賦販売法».«受託機関の届出事項の変更».«対象»
+attribute [provision "35_6/1", term "変更があつた日" paraphrase "変更があつたとき" en "date of the change"] «割賦販売法».«受託機関の届出事項の変更».«変更があつた日»
+attribute [provision "35_6/1", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notification to the Minister"] «割賦販売法».«受託機関の届出事項の変更».«変更の旨を届け出た日»
+attribute [provision "35_6/1", term "遅滞なく、その旨を経済産業大臣に届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the Minister without delay"] «割賦販売法».«受託機関の届出事項の変更».«変更の旨を遅滞なく届け出た»
 
 /-- 第三十五条の六: 指定受託機関とその変更に関する事実。 -/
 @[provision "35_6/1"]
@@ -83,7 +87,7 @@ instance (c : «受託機関の届出事項の変更») : Decidable («届出を
 /-- 第三十五条の六: 指定受託機関は、第三十五条の四第二項各号の事項又は定款、業務方法書若しくは前受
 業務保証金供託委託契約約款に記載し、若しくは記録した事項について変更があつたときは、遅滞なく、その旨を
 経済産業大臣に届け出なければならない（変更ごとの義務）。 -/
-@[provision "35_6/1", term "変更の届出（指定受託機関）" en "notification of changes (designated trust institution)"]
+@[provision "35_6/1", term "変更の届出" context "指定受託機関" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notification of changes (designated trust institution)"]
 def «受託機関の変更届出義務» (x : «受託機関の変更の事実») (c : «受託機関の届出事項の変更») :
     Option Deadline :=
   if «指定受託機関» x.«受託機関» ∧ «届出を要する変更» c then some .withoutDelay else none

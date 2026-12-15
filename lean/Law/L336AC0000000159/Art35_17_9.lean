@@ -42,7 +42,7 @@ instance (x : «第三十五条の十七の九の事実») : Decidable («必要
 /-- クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、そのクレジットカード番号等
 取扱契約の締結に係る業務に関して取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を
 講じなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "35_17_9/1", term "業務の運営に関する措置" en "measures concerning business operation"]
+@[provision "35_17_9/1", term "業務の運営に関する措置" paraphrase "情報の適切な管理のために必要な措置" en "measures concerning business operation"]
 def «措置の義務» (p : «第三十五条の十七の二の者») : Option Deadline :=
   if «クレジットカード番号等取扱契約締結事業者» p then some .continuing else none
 

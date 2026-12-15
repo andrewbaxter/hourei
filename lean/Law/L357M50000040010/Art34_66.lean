@@ -39,6 +39,7 @@ structure «意見聴取の説明会» where
   （判断に委ねられる。）。 -/
   «日時及び場所が参集の便を考慮して定められた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_66/1/2", term "説明会の開催日" en "date of the briefing session"] «銀行法施行規則».«意見聴取の説明会».«開催日»
 
 /-- 第一項第二号・第四項: 業務規程等の交付又は送付の方法。 -/
 @[provision "34_66/1/2"]
@@ -71,6 +72,12 @@ structure «業務規程等の交付» where
   /-- 第四項: 業務規程等が電磁的記録で作成されているか。 -/
   «電磁的記録で作成されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_66/1/2", term "交付し、又は送付した日" paraphrase "を交付し、又は送付すること" en "date of delivery or sending"] «銀行法施行規則».«業務規程等の交付».«交付日»
+attribute [provision "34_66/4", term "業務規程等の交付若しくは送付の方法" paraphrase "業務規程等の交付若しくは送付" en "method of delivery or sending"] «銀行法施行規則».«業務規程等の交付».«方法»
+attribute [provision "34_66/1/2/1", term "商号又は名称、主たる営業所又は事務所の所在地及び電話番号その他の連絡先の記載がある" paraphrase "当該申請をしようとする者の商号又は名称、主たる営業所又は事務所の所在地及び電話番号その他の連絡先" en "states the applicant's trade name or name, the location of its principal business office or other office, and its telephone number and other contact details"] «銀行法施行規則».«業務規程等の交付».«商号名称所在地及び連絡先の記載がある»
+attribute [provision "34_66/1/2/2", term "説明会の開催年月日時及び場所の記載がある" paraphrase "説明会の開催年月日時及び場所" en "states the date, time and place of the briefing session"] «銀行法施行規則».«業務規程等の交付».«説明会の開催年月日時及び場所の記載がある»
+attribute [provision "34_66/1/2/3", term "一定の期間内に意見書を提出しなければならない旨の記載がある" paraphrase "一定の期間内に意見書を提出しなければならない旨" en "states that bank-related business operators must submit written opinions within a certain period"] «銀行法施行規則».«業務規程等の交付».«一定の期間内に意見書を提出すべき旨の記載がある»
+attribute [provision "34_66/4", term "電磁的記録で作成されている" en "is prepared as an electronic or magnetic record"] «銀行法施行規則».«業務規程等の交付».«電磁的記録で作成されている»
 
 /-- 第四項: 意見書の提出の方法。 -/
 @[provision "34_66/4"]
@@ -89,6 +96,8 @@ structure «意見書» where
   /-- 意見書が電磁的記録で作成されているか。 -/
   «電磁的記録で作成されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_66/4", term "意見書の提出の方法" paraphrase "意見書の提出については" en "method of submission of the written opinion"] «銀行法施行規則».«意見書».«方法»
+attribute [provision "34_66/4", term "電磁的記録で作成されている" en "is prepared as an electronic or magnetic record"] «銀行法施行規則».«意見書».«電磁的記録で作成されている»
 
 /-- 一の銀行業関係業者に関する説明会の手続の事実。 -/
 @[provision "34_66/1"]
@@ -100,6 +109,7 @@ structure «銀行業関係業者に対する手続» where
   /-- 提出を受けた意見書。提出がなければ none。 -/
   «意見書» : Option «意見書»
   deriving Repr, DecidableEq
+attribute [provision "34_66/1", term "銀行業関係業者の番号" paraphrase "銀行業関係業者に対し" en "number identifying the bank-related business operator"] «銀行法施行規則».«銀行業関係業者に対する手続».«銀行業関係業者の番号»
 
 /-- 第二項・第三項: 法第五十二条の六十二第二項に規定する結果を記載した書類の記載及び添付。 -/
 @[provision "34_66/2"]
@@ -118,6 +128,12 @@ structure «意見聴取の結果を記載した書類» where
   /-- 第三項: 銀行業関係業者から提出を受けた全ての意見書を添付したか。 -/
   «全ての意見書を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_66/2/1", term "全ての説明会の開催年月日時及び場所の記載がある" paraphrase "全ての説明会の開催年月日時及び場所" en "states the dates, times and places of all briefing sessions"] «銀行法施行規則».«意見聴取の結果を記載した書類».«全ての説明会の開催年月日時及び場所»
+attribute [provision "34_66/2/2", term "全ての銀行業関係業者の説明会への出席の有無の記載がある" paraphrase "全ての銀行業関係業者の説明会への出席の有無" en "states whether each bank-related business operator attended the briefing sessions"] «銀行法施行規則».«意見聴取の結果を記載した書類».«全ての銀行業関係業者の説明会への出席の有無»
+attribute [provision "34_66/2/3", term "全ての銀行業関係業者の意見書の提出の有無の記載がある" paraphrase "全ての銀行業関係業者の意見書の提出の有無" en "states whether each bank-related business operator submitted a written opinion"] «銀行法施行規則».«意見聴取の結果を記載した書類».«全ての銀行業関係業者の意見書の提出の有無»
+attribute [provision "34_66/2/4", term "提出を受けた意見書における異議の記載の有無の記載がある" paraphrase "提出を受けた意見書における異議の記載の有無" en "states whether the submitted written opinions contain objections"] «銀行法施行規則».«意見聴取の結果を記載した書類».«意見書における異議の記載の有無»
+attribute [provision "34_66/2/5", term "異議に該当しない異議の記載がある旨及び該当しないと判断した理由の記載がある" paraphrase "その旨及び同号に規定する異議に該当しないと判断した理由" en "states that a submitted written opinion contains an objection not falling under item (viii) and the reasons for that judgment"] «銀行法施行規則».«意見聴取の結果を記載した書類».«第八号の異議に該当しない旨及びその理由»
+attribute [provision "34_66/3", term "銀行業関係業者から提出を受けた全ての意見書を添付した" paraphrase "銀行業関係業者から提出を受けた全ての意見書を添付する" en "has attached all written opinions submitted by bank-related business operators"] «銀行法施行規則».«意見聴取の結果を記載した書類».«全ての意見書を添付した»
 
 /-- 法第五十二条の六十二第一項の申請をしようとする者が同条第二項により行う、説明会による
 意見聴取に関する事実。 -/
@@ -134,6 +150,7 @@ structure «説明会による意見聴取» where
   /-- 第二項・第三項: 結果を記載した書類。 -/
   «結果を記載した書類» : «意見聴取の結果を記載した書類»
   deriving Repr, DecidableEq
+attribute [provision "34_66/1/3", term "一定の期間" en "period for submitting written opinions"] «銀行法施行規則».«説明会による意見聴取».«意見書の提出期間»
 
 /-- 第一項第一号: 説明会を開催する日時及び場所は、全ての銀行業関係業者の参集の便を考慮して
 定めること。 -/
@@ -213,7 +230,7 @@ instance (o : «意見書») : Decidable («認められる方法による意見
 /-- 第一項: 法第五十二条の六十二第一項の申請をしようとする者は、同条第二項の規定により銀行業関係
 業者に対し業務規程の内容を説明し意見を聴取する場合には、説明会を開催してしなければならない。
 同項の義務と同じく、申請の日に先立つて行う。 -/
-@[provision "34_66/1", term "説明会の開催による意見聴取" en "hearing opinions by holding briefing sessions"]
+@[provision "34_66/1", term "説明会の開催による意見聴取" paraphrase "説明会を開催してしなければならない" en "hearing opinions by holding briefing sessions"]
 def «説明会開催義務» (x : «説明会による意見聴取») : Option Deadline :=
   «意見聴取義務» x.«申請者»
 
@@ -225,7 +242,7 @@ def «業務規程等の交付期限» (x : «説明会による意見聴取») 
 
 /-- 第一項第二号: 申請をしようとする者は、全ての銀行業関係業者に対し、最初の説明会の開催日の
 二週間前までに、業務規程等を交付し、又は送付すること。 -/
-@[provision "34_66/1/2", term "業務規程等の交付又は送付" en "delivery of the operational rules etc."]
+@[provision "34_66/1/2", term "業務規程等の交付又は送付" paraphrase "を交付し、又は送付すること" en "delivery of the operational rules etc."]
 def «業務規程等の交付義務» (x : «説明会による意見聴取») : Option Deadline :=
   if («意見聴取義務» x.«申請者»).isSome then («業務規程等の交付期限» x).map .onOrBefore else none
 
@@ -328,8 +345,7 @@ instance (x : «説明会による意見聴取») : Decidable («第二項第五
 
 /-- 第二項: 法第五十二条の六十二第二項に規定する結果を記載した書類には、次に掲げる事項の全てを
 記載しなければならない。書類は同項により申請の日に先立つて作成する。 -/
-@[provision "34_66/2", term "意見聴取の結果を記載した書類の記載事項"
-    en "contents of the record of the opinion hearing"]
+@[provision "34_66/2", term "結果を記載した書類の記載事項" paraphrase "次に掲げる事項の全てを記載しなければならない" en "contents of the record of the opinion hearing"]
 def «結果を記載した書類の記載義務» (x : «説明会による意見聴取») : Option Deadline :=
   «意見聴取義務» x.«申請者»
 
@@ -347,7 +363,7 @@ instance (x : «説明会による意見聴取») : Decidable («結果を記載
 
 /-- 第三項: 前項の書類には、銀行業関係業者から提出を受けた全ての意見書を添付するものとする。
 銀行業関係業者から意見書の提出を受けた場合に生じる。 -/
-@[provision "34_66/3", term "意見書の添付" en "attachment of written opinions"]
+@[provision "34_66/3", term "全ての意見書の添付" paraphrase "銀行業関係業者から提出を受けた全ての意見書を添付するものとする" en "attachment of written opinions"]
 def «意見書の添付義務» (w : «関係者») (x : «説明会による意見聴取») : Option Deadline :=
   if ∃ p ∈ w.«主体», «銀行業関係業者» w p ∧
       ∃ f ∈ x.«銀行業関係業者に対する手続», f.«銀行業関係業者の番号» = p.«番号» ∧ f.«意見書».isSome then

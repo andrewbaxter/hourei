@@ -73,11 +73,10 @@ inductive «第十四条の十一の八_承諾の方式» where
   | «その他の方式»
   deriving Repr, DecidableEq
 
-/-- 本条の判断に必要な、銀行が記載事項を顧客に提供する方法とその運用に関する事実。 -/
+/-- 本条の判断に必要な、銀行が記載事項を顧客に提供する方法とその運用に関する事実（提供する銀行は含まず、これを
+問う定義の引数とする。）。 -/
 @[provision "14_11_8/1"]
 structure «第十四条の十一の八_記載事項の提供» where
-  /-- 記載事項を提供する銀行（当該銀行との契約によりファイルを備え置く者を含む。）。 -/
-  «提供する銀行» : «主体»
   /-- 提供の方法。 -/
   «第十四条の十一の八_方法» : «第十四条の十一の八_提供の方法»
   /-- 第三項: 銀行の使用に係る電子計算機と、顧客ファイルを備えた顧客等又は銀行の使用に係る電子計算機
@@ -113,12 +112,24 @@ structure «第十四条の十一の八_記載事項の提供» where
   不要である旨通知したか。 -/
   «第十四条の十一の八_顧客が接続の維持は不要である旨通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_8/1", term "提供の方法" paraphrase "規定する内閣府令で定めるものは、次に掲げるもの" en "method of provision"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_方法»
+attribute [provision "14_11_8/2/1", term "顧客が顧客ファイル又は閲覧ファイルへの記録を出力することにより書面を作成できる" en "allows the customer to make a document by outputting the record in the customer file or viewing file"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_出力により書面を作成できる»
+attribute [provision "14_11_8/2/2", term "記載事項を顧客ファイル又は閲覧ファイルに記録する旨又は記録した旨を顧客に対し通知する" en "notifies the customer that the stated matters will be or have been recorded in the customer file or viewing file"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_記録する旨又は記録した旨を通知する»
+attribute [provision "14_11_8/2/2", term "顧客が当該記載事項を閲覧していたことを確認した" en "has confirmed that the customer had viewed the stated matters"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_顧客が閲覧していたことを確認した»
+attribute [provision "14_11_8/2/3", term "記載事項に掲げられた取引を最後に行つた日" en "date of the last transaction listed in the stated matters"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_取引を最後に行つた日»
+attribute [provision "14_11_8/2/3", term "閲覧に供している記載事項を書面により交付する" en "delivers in writing the stated matters made available for viewing"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_閲覧に供している記載事項を書面により交付した»
+attribute [provision "14_11_8/2/3", term "顧客の承諾の方式" paraphrase "書面、銀行の使用に係る電子計算機に備えられたファイルに記録する方法又は同項第二号に掲げる方法による承諾" en "form of the customer's consent"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_承諾»
+attribute [provision "14_11_8/2/3", term "承諾を得て提供した方法" paraphrase "同項第一号イ若しくはロ若しくは同項第二号に掲げる方法により提供する" en "method by which the stated matters were provided again with consent"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_承諾を得て提供した方法»
+attribute [provision "14_11_8/2/3", term "顧客による当該記載事項に係る消去の指図がある" en "has an instruction from the customer to erase the stated matters"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_顧客による消去の指図がある»
+attribute [provision "14_11_8/2/4/1", term "顧客が閲覧ファイルを閲覧するために必要な情報を顧客ファイルに記録する" en "records in the customer file the information the customer needs to view the viewing file"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_閲覧に必要な情報を顧客ファイルに記録する»
+attribute [provision "14_11_8/2/4/2", term "接続可能な状態になかつた日" paraphrase "接続可能な状態を維持させること" en "date on which the files were not connectable"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_接続可能な状態になかつた日»
+attribute [provision "14_11_8/2/4/2", term "閲覧の提供を受けた顧客が接続可能な状態を維持させることについて不要である旨通知した" en "has been notified by the customer receiving the viewing that maintaining the connectable state is unnecessary"] «銀行法施行規則».«第十四条の十一の八_記載事項の提供».«第十四条の十一の八_顧客が接続の維持は不要である旨通知した»
 
 /-! ### 第三項 電子情報処理組織 -/
 
 /-- 第三項: 第一項第一号の「電子情報処理組織」とは、銀行の使用に係る電子計算機と、顧客ファイルを
 備えた顧客等又は銀行の使用に係る電子計算機とを電気通信回線で接続した電子情報処理組織をいう。 -/
-@[provision "14_11_8/3", term "電子情報処理組織（第十四条の十一の八）"
+@[provision "14_11_8/3", term "電子情報処理組織" context "第十四条の十一の八"
     en "electronic data processing system (Article 14-11-8)"]
 def «第十四条の十一の八_電子情報処理組織を使用する» (x : «第十四条の十一の八_記載事項の提供») : Prop :=
   x.«第十四条の十一の八_電気通信回線で接続している» = true
@@ -190,8 +201,7 @@ instance (m : «第十四条の十一の八_提供の方法») : Decidable («�
 第十二項（同法第三十四条の四第六項において準用する場合を含む。）及び第三十四条の四第三項において
 準用する場合を含む。）に規定する内閣府令で定めるもの（情報通信の技術を利用する方法）は、次に
 掲げるものとする。 -/
-@[provision "14_11_8/1", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの（特定預金等）"
-    en "information and communications technology means specified by Cabinet Office Order"]
+@[provision "14_11_8/1", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" context "特定預金等" paraphrase "規定する内閣府令で定めるものは、次に掲げるもの" en "information and communications technology means specified by Cabinet Office Order"]
 def «第十四条の十一の八_内閣府令で定める方法» (x : «第十四条の十一の八_記載事項の提供») : Prop :=
   «第十四条の十一の八_第一号の方法» x ∨ «第十四条の十一の八_第二号の方法» x.«第十四条の十一の八_方法»
 
@@ -245,8 +255,7 @@ def «第十四条の十一の八_五年間の末日» (x : «第十四条の十
 /-- 第二項第三号: 日 d が、記載事項に掲げられた取引を最後に行つた日以後五年間（当該期間が終了する
 日までの間に当該記載事項に係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した
 日のいずれか遅い日までの間）にある。 -/
-@[provision "14_11_8/2/3", term "第十四条の十一の八第二項第三号に規定する期間"
-    en "retention period (Article 14-11-8)"]
+@[provision "14_11_8/2/3", term "記載事項に掲げられた取引を最後に行つた日以後五年間" en "five-year period after the date of the last transaction listed in the stated matters"]
 def «第十四条の十一の八_消去改変禁止期間内» (x : «第十四条の十一の八_記載事項の提供») (d : Date) : Prop :=
   x.«第十四条の十一の八_取引を最後に行つた日» ≤ d ∧
   (d ≤ «第十四条の十一の八_五年間の末日» x ∨
@@ -356,8 +365,7 @@ instance (x : «第十四条の十一の八_記載事項の提供») :
   unfold «第十四条の十一の八第二項第四号基準»; infer_instance
 
 /-- 第二項: 前項各号に掲げる方法が、次に掲げる基準（第一号から第四号まで）に適合する。 -/
-@[provision "14_11_8/2", term "第十四条の十一の八の基準"
-    en "standards for electronic provision (Article 14-11-8)"]
+@[provision "14_11_8/2", term "次に掲げる基準に適合する" context "第十四条の十一の八" en "conforms to the standards for electronic provision"]
 def «第十四条の十一の八_基準に適合する» (x : «第十四条の十一の八_記載事項の提供») : Prop :=
   «第十四条の十一の八第二項第一号基準» x ∧ «第十四条の十一の八第二項第二号基準» x ∧
   «第十四条の十一の八第二項第三号基準» x ∧ «第十四条の十一の八第二項第四号基準» x
@@ -368,19 +376,20 @@ instance (x : «第十四条の十一の八_記載事項の提供») :
 
 /-- 第二項: 前項各号に掲げる方法は、次に掲げる基準に適合するものでなければならない。
 銀行が前項の方法により記載事項を提供するときに、その間継続して負う。 -/
-@[provision "14_11_8/2", term "第十四条の十一の八の基準への適合義務"
-    en "duty to conform electronic provision to the standards (Article 14-11-8)"]
-def «第十四条の十一の八_基準適合義務» (x : «第十四条の十一の八_記載事項の提供») : Option Deadline :=
-  if «銀行» x.«提供する銀行» ∧ «第十四条の十一の八_内閣府令で定める方法» x then some .continuing
+@[provision "14_11_8/2", term "次に掲げる基準に適合するものでなければならない" context "第十四条の十一の八" en "duty to conform electronic provision to the standards"]
+def «第十四条の十一の八_基準適合義務» (a : «主体») (x : «第十四条の十一の八_記載事項の提供») :
+    Option Deadline :=
+  if «銀行» a ∧ «第十四条の十一の八_内閣府令で定める方法» x then some .continuing
   else none
 
 /-- 第二項: 基準適合義務が果たされている（用いる方法が各号の基準に適合する）。 -/
 @[provision "14_11_8/2"]
-def «第十四条の十一の八_基準適合義務を果たしている» (x : «第十四条の十一の八_記載事項の提供») : Prop :=
-  ∀ _d ∈ («第十四条の十一の八_基準適合義務» x).toList, «第十四条の十一の八_基準に適合する» x
+def «第十四条の十一の八_基準適合義務を果たしている» (a : «主体») (x : «第十四条の十一の八_記載事項の提供») :
+    Prop :=
+  ∀ _d ∈ («第十四条の十一の八_基準適合義務» a x).toList, «第十四条の十一の八_基準に適合する» x
 
-instance (x : «第十四条の十一の八_記載事項の提供») :
-    Decidable («第十四条の十一の八_基準適合義務を果たしている» x) := by
+instance (a : «主体») (x : «第十四条の十一の八_記載事項の提供») :
+    Decidable («第十四条の十一の八_基準適合義務を果たしている» a x) := by
   unfold «第十四条の十一の八_基準適合義務を果たしている»; infer_instance
 
 end «銀行法施行規則»

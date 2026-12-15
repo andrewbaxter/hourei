@@ -95,6 +95,9 @@ structure «記録の消去又は改変» where
   /-- 消去又は改変がされた記録のあるファイル。 -/
   «ファイル» : «ファイルの別»
   deriving Repr, DecidableEq
+attribute [provision "34_53_10/2/3", term "消去又は改変がされた日" paraphrase "消去し又は改変する" en "date of the erasure or alteration"] «銀行法施行規則».«記録の消去又は改変».«日»
+attribute [provision "34_53_10/2/3", term "消去又は改変の別" paraphrase "消去し又は改変する" en "whether the record was erased or altered"] «銀行法施行規則».«記録の消去又は改変».«別»
+attribute [provision "34_53_10/2/3", term "消去又は改変がされた記録のあるファイル" paraphrase "次に掲げる事項を消去し又は改変する" en "file containing the erased or altered record"] «銀行法施行規則».«記録の消去又は改変».«ファイル»
 
 /-- 第二項第三号: 当該記載事項に係る苦情の申出。 -/
 @[provision "34_53_10/2/3"]
@@ -104,6 +107,8 @@ structure «苦情の申出» where
   /-- 当該苦情が解決した日（解決していなければない。）。 -/
   «解決日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_53_10/2/3", term "苦情の申出があつた日" paraphrase "苦情の申出があつた" en "date the complaint was filed"] «銀行法施行規則».«苦情の申出».«申出日»
+attribute [provision "34_53_10/2/3", term "当該苦情が解決した日" en "date the complaint was resolved"] «銀行法施行規則».«苦情の申出».«解決日»
 
 /-- 第二項第三号ただし書: 顧客の承諾の方式。 -/
 @[provision "34_53_10/2/3"]
@@ -120,12 +125,10 @@ inductive «承諾の方式» where
   | «その他の方式»
   deriving Repr, DecidableEq
 
-/-- 本条の判断に必要な、銀行代理業者が記載事項を顧客に提供する方法とその運用に関する事実。 -/
+/-- 本条の判断に必要な、銀行代理業者が記載事項を顧客に提供する方法とその運用に関する事実（提供する者は含まず、
+これを問う定義の引数とする。）。 -/
 @[provision "34_53_10/1"]
 structure «記載事項の提供» where
-  /-- 記載事項を提供する銀行代理業者（銀行法第二条第十五項の定義による。その者との契約により
-  ファイルを備え置く者を含む。）。 -/
-  «提供者» : «主体»
   /-- 提供の方法。 -/
   «方法» : «提供の方法»
   /-- 使用する電子計算機の構成が、銀行代理業者の使用に係る電子計算機と、顧客ファイルを備えた
@@ -160,6 +163,18 @@ structure «記載事項の提供» where
   通知したか。 -/
   «顧客が接続の維持は不要である旨通知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_10/1", term "電磁的方法" en "electronic or magnetic means used"] «銀行法施行規則».«記載事項の提供».«方法»
+attribute [provision "34_53_10/2/1", term "顧客が顧客ファイル又は閲覧ファイルへの記録を出力することにより書面を作成できる" en "allows the customer to create a document by outputting the records in the customer file or browsing file"] «銀行法施行規則».«記載事項の提供».«出力により書面を作成できる»
+attribute [provision "34_53_10/2/2", term "記載事項を顧客ファイル又は閲覧ファイルに記録する旨又は記録した旨を顧客に対し通知する" en "notifies the customer that the matters will be or have been recorded in the customer file or browsing file"] «銀行法施行規則».«記載事項の提供».«記録する旨又は記録した旨を通知する»
+attribute [provision "34_53_10/2/2", term "顧客が当該記載事項を閲覧していたことを確認した" en "has confirmed that the customer had viewed the matters"] «銀行法施行規則».«記載事項の提供».«顧客が閲覧していたことを確認した»
+attribute [provision "34_53_10/2/3", term "記載事項に掲げられた取引を最後に行つた日" en "date of the last transaction listed in the matters"] «銀行法施行規則».«記載事項の提供».«取引を最後に行つた日»
+attribute [provision "34_53_10/2/3", term "閲覧に供している記載事項を書面により交付する" en "has delivered in writing the matters made available for viewing"] «銀行法施行規則».«記載事項の提供».«閲覧に供している記載事項を書面により交付した»
+attribute [provision "34_53_10/2/3", term "顧客の承諾" en "customer's consent"] «銀行法施行規則».«記載事項の提供».«承諾»
+attribute [provision "34_53_10/2/3", term "承諾を得て改めて提供した方法" paraphrase "同項第一号イ若しくはロ若しくは同項第二号に掲げる方法により提供する" en "method by which the matters were provided again with consent"] «銀行法施行規則».«記載事項の提供».«承諾を得て提供した方法»
+attribute [provision "34_53_10/2/3", term "顧客による当該記載事項に係る消去の指図がある" en "has an instruction from the customer to erase the matters"] «銀行法施行規則».«記載事項の提供».«顧客による消去の指図がある»
+attribute [provision "34_53_10/2/4/1", term "顧客が閲覧ファイルを閲覧するために必要な情報を顧客ファイルに記録する" en "records in the customer file the information the customer needs to view the browsing file"] «銀行法施行規則».«記載事項の提供».«閲覧に必要な情報を顧客ファイルに記録する»
+attribute [provision "34_53_10/2/4/2", term "接続可能な状態になかつた日" paraphrase "接続可能な状態を維持させる" en "date on which the files were not in a connectable state"] «銀行法施行規則».«記載事項の提供».«接続可能な状態になかつた日»
+attribute [provision "34_53_10/2/4/2", term "閲覧の提供を受けた顧客が接続可能な状態を維持させることについて不要である旨通知した" en "has been notified by the customer receiving the viewing that maintaining the connectable state is unnecessary"] «銀行法施行規則».«記載事項の提供».«顧客が接続の維持は不要である旨通知した»
 
 /-! ### 第三項 電子情報処理組織 -/
 
@@ -373,7 +388,7 @@ instance (x : «記載事項の提供») : Decidable («第三十四条の五十
   unfold «第三十四条の五十三の十第二項第四号の基準»; infer_instance
 
 /-- 第二項: 前項各号に掲げる方法が、次に掲げる基準（第一号から第四号まで）に適合する。 -/
-@[provision "34_53_10/2", term "電磁的方法の基準" en "standards for electronic or magnetic means"]
+@[provision "34_53_10/2", term "次に掲げる基準に適合する" en "conforms to the standards for electronic or magnetic means"]
 def «第三十四条の五十三の十第二項の基準に適合する» (x : «記載事項の提供») : Prop :=
   «第三十四条の五十三の十第二項第一号の基準» x ∧ «第三十四条の五十三の十第二項第二号の基準» x ∧ «第三十四条の五十三の十第二項第三号の基準» x ∧ «第三十四条の五十三の十第二項第四号の基準» x
 
@@ -382,17 +397,19 @@ instance (x : «記載事項の提供») : Decidable («第三十四条の五十
 
 /-- 第二項: 前項各号に掲げる方法は、次に掲げる基準に適合するものでなければならない。
 銀行代理業者が電磁的方法により記載事項を提供するときに、その間継続して負う。 -/
-@[provision "34_53_10/2", term "電磁的方法の基準への適合義務"
-    en "duty to conform electronic means to the standards"]
-def «第三十四条の五十三の十第二項の基準適合義務» (w : «関係者») (x : «記載事項の提供») : Option Deadline :=
-  if «銀行代理業者» w x.«提供者» ∧ «電磁的方法» x then some .continuing else none
+@[provision "34_53_10/2", term "次に掲げる基準に適合するものでなければならない" en "duty to conform electronic means to the standards"]
+def «第三十四条の五十三の十第二項の基準適合義務» (w : «関係者») (a : «主体») (x : «記載事項の提供») :
+    Option Deadline :=
+  if «銀行代理業者» w a ∧ «電磁的方法» x then some .continuing else none
 
 /-- 第二項: 基準適合義務が果たされている（用いる方法が各号の基準に適合する）。 -/
 @[provision "34_53_10/2"]
-def «第三十四条の五十三の十第二項の基準適合義務を果たしている» (w : «関係者») (x : «記載事項の提供») : Prop :=
-  ∀ _d ∈ («第三十四条の五十三の十第二項の基準適合義務» w x).toList, «第三十四条の五十三の十第二項の基準に適合する» x
+def «第三十四条の五十三の十第二項の基準適合義務を果たしている» (w : «関係者») (a : «主体») (x : «記載事項の提供») :
+    Prop :=
+  ∀ _d ∈ («第三十四条の五十三の十第二項の基準適合義務» w a x).toList, «第三十四条の五十三の十第二項の基準に適合する» x
 
-instance (w : «関係者») (x : «記載事項の提供») : Decidable («第三十四条の五十三の十第二項の基準適合義務を果たしている» w x) := by
+instance (w : «関係者») (a : «主体») (x : «記載事項の提供») :
+    Decidable («第三十四条の五十三の十第二項の基準適合義務を果たしている» w a x) := by
   unfold «第三十四条の五十三の十第二項の基準適合義務を果たしている»; infer_instance
 
 end «銀行法施行規則»

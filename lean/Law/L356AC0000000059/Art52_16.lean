@@ -73,9 +73,7 @@ instance (x : «第五十二条の十六の外国銀行主要株主の事実») 
 
 /-- 第一項: 外国銀行主要株主に対しこの法律を適用する場合における特例及び技術的読替えその他外国銀行主要
 株主に対するこの法律の規定の適用に関し必要な事項は、政令で定める。 -/
-@[provision "52_16/1", term "外国銀行主要株主に対する法の適用に関し政令で定める事項"
-    en "matters specified by Cabinet Order on applying this Act to foreign major shareholders of a bank"
-    status "delegated"]
+@[provision "52_16/1", term "外国銀行主要株主に対するこの法律の規定の適用に関し必要な事項" en "matters specified by Cabinet Order on applying this Act to foreign major shareholders of a bank" status "delegated"]
 def «第五十二条の十六_政令で定める事項» (g : «第五十二条の十六_政令の定め») : Prop :=
   g.«第五十二条の十六_政令で定める事項に当たる» = true
 

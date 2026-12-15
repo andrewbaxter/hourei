@@ -81,7 +81,7 @@ structure «主体として行う取引の事実» where
 
 /-- 包括信用購入あつせん業者（包括信用購入あつせんを業とする者）に当たるかを判断される者に
 関する事実。 -/
-@[provision "30/1"]
+@[provision "30/1", party, aspect «人»]
 structure «包括信用購入あつせんをする者» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -95,6 +95,8 @@ structure «包括信用購入あつせんをする者» where
   /-- その取引を業として（反復継続する意思をもつて）行うか。 -/
   «業として行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30/1", term "包括信用購入あつせんをする者の別" paraphrase "包括信用購入あつせんを業とする者" en "category of the person conducting comprehensive credit purchase intermediation"] «割賦販売法».«包括信用購入あつせんをする者».«あつせんをする者の別»
+attribute [provision "30/1", term "包括信用購入あつせんを業とする" en "conducts comprehensive credit purchase intermediation as a business"] «割賦販売法».«包括信用購入あつせんをする者».«業として行う»
 
 /-- 第一項: 包括信用購入あつせんを業とする者（以下「包括信用購入あつせん業者」という。）。業として
 行い、主体として行う取引のうちに、第三十五条の三の六十第一項の適用除外に当たらない包括信用購入あつせんが
@@ -135,6 +137,9 @@ structure «包括信用購入あつせん業者によるカード等の交付�
   `«あつせんをする者の別»` による。）。 -/
   «適用除外に係る事実» : «第三十五条の三の六十».«カード等の交付等に係る適用除外の事実»
   deriving Repr, DecidableEq
+attribute [provision "30/1", term "カード等を交付し又は付与する日" paraphrase "カード等を利用者に交付し又は付与する" en "date on which the card is issued or granted"] «割賦販売法».«包括信用購入あつせん業者によるカード等の交付等».«交付又は付与の日»
+attribute [provision "30/1", term "第二条第三項第一号に規定する包括信用購入あつせんをするためカード等を利用者に交付し又は付与する" en "is issued or granted for comprehensive credit purchase intermediation under Article 2(3)(i)"] «割賦販売法».«包括信用購入あつせん業者によるカード等の交付等».«第二条第三項第一号に規定する包括信用購入あつせんをするため»
+attribute [provision "30/2", term "第二条第三項第二号に規定する包括信用購入あつせんをするためカード等を利用者に交付し又は付与する" en "is issued or granted for comprehensive credit purchase intermediation under Article 2(3)(ii)"] «割賦販売法».«包括信用購入あつせん業者によるカード等の交付等».«第二条第三項第二号に規定する包括信用購入あつせんをするため»
 
 /-- 第三十五条の三の六十第一項（第二号〜第五号）: このカード等の交付等が同項の適用除外に当たる包括信用購入
 あつせんのためのものであり、第三章の規定のうちカード等の交付等に係るものはこれに適用されない。 -/
@@ -194,6 +199,9 @@ structure «情報の提供» (κ : Type) where
   /-- 期限が「遅滞なく」であるとき、遅滞なく提供したか（判断を入力する）。 -/
   «遅滞なく提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30/1", term "情報を提供した日" paraphrase "情報を当該利用者に提供しなければならない" en "date on which the information was provided"] «割賦販売法».«情報の提供».«提供した日»
+attribute [provision "30/1", term "経済産業省令・内閣府令で定めるところにより提供した" paraphrase "経済産業省令・内閣府令で定めるところにより、当該包括信用購入あつせん" en "has provided the information in the manner specified by ordinance"] «割賦販売法».«情報の提供».«経済産業省令・内閣府令で定めるところにより提供した»
+attribute [provision "30/1", term "遅滞なく情報を提供した" paraphrase "情報を当該利用者に提供しなければならない" en "has provided the information without delay"] «割賦販売法».«情報の提供».«遅滞なく提供した»
 
 /-- 書面の交付を求められたこと及びその交付に関する事実。`κ` は記載すべき事項の種類。 -/
 @[provision "30/3"]
@@ -212,6 +220,10 @@ structure «書面の交付の求め» (κ : Type) where
   経済産業省令・内閣府令で定める場合に該当するか。府令が符号化されるまでは入力とする。 -/
   «保護に支障を生ずることがない場合として府令で定める場合に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30/3", term "書面の交付を求められた" en "has been asked to deliver a document"] «割賦販売法».«書面の交付の求め».«書面の交付を求められた»
+attribute [provision "30/3", term "書面を交付した日" paraphrase "当該書面を交付しなければならない" en "date on which the document was delivered"] «割賦販売法».«書面の交付の求め».«交付した日»
+attribute [provision "30/3", term "経済産業省令・内閣府令で定めるところにより交付した" paraphrase "経済産業省令・内閣府令で定めるところにより、当該書面を交付" en "has delivered the document in the manner specified by ordinance"] «割賦販売法».«書面の交付の求め».«経済産業省令・内閣府令で定めるところにより交付した»
+attribute [provision "30/3", term "遅滞なく交付した" paraphrase "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該書面を交付" en "has delivered the document without delay"] «割賦販売法».«書面の交付の求め».«遅滞なく交付した»
 
 /-- 取引条件についての一の広告に関する事実。`κ` は表示すべき事項の種類。 -/
 @[provision "30/4"]
@@ -227,6 +239,9 @@ structure «取引条件の広告» (κ : Type) where
   /-- 経済産業省令・内閣府令で定めるところにより表示したか。 -/
   «経済産業省令・内閣府令で定めるところにより表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30/4", term "第二条第三項第一号に規定する包括信用購入あつせんをする場合の取引条件についての広告である" paraphrase "第一項又は第二項に規定する包括信用購入あつせんをする場合の取引条件について広告をする" en "is an advertisement of the terms for comprehensive credit purchase intermediation under Article 2(3)(i)"] «割賦販売法».«取引条件の広告».«第二条第三項第一号に規定する包括信用購入あつせんの取引条件についての広告»
+attribute [provision "30/4", term "第二条第三項第二号に規定する包括信用購入あつせんをする場合の取引条件についての広告である" paraphrase "第一項又は第二項に規定する包括信用購入あつせんをする場合の取引条件について広告をする" en "is an advertisement of the terms for comprehensive credit purchase intermediation under Article 2(3)(ii)"] «割賦販売法».«取引条件の広告».«第二条第三項第二号に規定する包括信用購入あつせんの取引条件についての広告»
+attribute [provision "30/4", term "経済産業省令・内閣府令で定めるところにより表示した" paraphrase "経済産業省令・内閣府令で定めるところにより、当該広告に" en "has displayed the matters in the manner specified by ordinance"] «割賦販売法».«取引条件の広告».«経済産業省令・内閣府令で定めるところにより表示した»
 
 /-! ## 第一項 -/
 
@@ -265,8 +280,7 @@ instance (ks : List «第三十条の取引条件の事項») : Decidable («第
 
 /-- 第一項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項（府令が
 定める）。 -/
-@[provision "30/1/3", term "第三十条第一項第三号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 30(1)(iii))" status "delegated"]
+@[provision "30/1/3", term "経済産業省令・内閣府令で定める事項" context "第三十条第一項第三号" en "matters specified by ordinance (Art. 30(1)(iii))" status "delegated"]
 def «第三十条第一項第三号» (ks : List «第三十条の取引条件の事項») : Prop :=
   «第三十条の取引条件の事項».«第一項の府令で定める事項» ∈ ks
 
@@ -299,8 +313,7 @@ structure «第三十条のカード等の交付等の事実» where
 するためカード等を利用者に交付し又は付与するときは、府令で定めるところにより、取引条件に
 関する第一項各号の事項に係る情報を当該利用者に提供しなければならない（交付又は付与の時
 まで）。 -/
-@[provision "30/1", term "包括信用購入あつせんの取引条件に関する情報の提供"
-    en "provision of information on terms of comprehensive credit purchase intermediation"]
+@[provision "30/1", term "包括信用購入あつせんの取引条件に関する情報の提供" context "第二条第三項第一号" paraphrase "取引条件に関する次の事項に係る情報を当該利用者に提供しなければならない" en "provision of information on terms of comprehensive credit purchase intermediation"]
 def «第三十条第一項の義務» (x : «第三十条のカード等の交付等の事実») : Option Deadline :=
   if ¬ «適用除外に当たるカード等の交付等» x.«交付等» ∧
       «包括信用購入あつせん業者がカード等を利用者に交付等する» x.«交付等» ∧
@@ -343,8 +356,7 @@ instance (ks : List «第三十条の取引条件の事項») : Decidable («第
 
 /-- 第二項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項（府令が
 定める）。 -/
-@[provision "30/2/3", term "第三十条第二項第三号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 30(2)(iii))" status "delegated"]
+@[provision "30/2/3", term "経済産業省令・内閣府令で定める事項" context "第三十条第二項第三号" en "matters specified by ordinance (Art. 30(2)(iii))" status "delegated"]
 def «第三十条第二項第三号» (ks : List «第三十条の取引条件の事項») : Prop :=
   «第三十条の取引条件の事項».«第二項の府令で定める事項» ∈ ks
 
@@ -363,8 +375,7 @@ instance (ks : List «第三十条の取引条件の事項») : Decidable («第
 するためカード等を利用者に交付し又は付与するときは、府令で定めるところにより、取引条件に
 関する第二項各号の事項に係る情報を当該利用者に提供しなければならない（交付又は付与の時
 まで）。 -/
-@[provision "30/2", term "包括信用購入あつせん（リボルビング方式）の取引条件に関する情報の提供"
-    en "provision of information on terms of revolving comprehensive credit purchase intermediation"]
+@[provision "30/2", term "包括信用購入あつせんの取引条件に関する情報の提供" context "第二条第三項第二号" paraphrase "取引条件に関する次の事項に係る情報を当該利用者に提供しなければならない" en "provision of information on terms of revolving comprehensive credit purchase intermediation"]
 def «第三十条第二項の義務» (x : «第三十条のカード等の交付等の事実») : Option Deadline :=
   if ¬ «適用除外に当たるカード等の交付等» x.«交付等» ∧
       «包括信用購入あつせん業者がカード等を利用者に交付等する» x.«交付等» ∧
@@ -390,8 +401,7 @@ instance (x : «第三十条のカード等の交付等の事実») :
 
 /-- 第三項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令
 で定める場合（府令が定める）。 -/
-@[provision "30/3", term "第三十条第三項の利用者の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to user protection (Art. 30(3))" status "delegated"]
+@[provision "30/3", term "利用者の保護に支障を生ずることがない場合" en "cases with no hindrance to user protection (Art. 30(3))" status "delegated"]
 def «第三十条第三項ただし書» (x : «第三十条のカード等の交付等の事実») : Prop :=
   x.«書面の交付の求め».«保護に支障を生ずることがない場合として府令で定める場合に該当する»
 
@@ -413,8 +423,7 @@ instance (x : «第三十条のカード等の交付等の事実») :
 利用者から第一項各号又は前項各号の事項を記載した書面の交付を求められたときは、遅滞なく、
 府令で定めるところにより、当該書面を交付しなければならない。ただし、当該利用者の保護に支障を
 生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "30/3", term "包括信用購入あつせんの取引条件を記載した書面の交付"
-    en "delivery of a document stating terms of comprehensive credit purchase intermediation"]
+@[provision "30/3", term "第一項各号又は前項各号の事項を記載した書面の交付" en "delivery of a document stating terms of comprehensive credit purchase intermediation"]
 def «第三十条第三項の義務» (x : «第三十条のカード等の交付等の事実») : Option Deadline :=
   if ¬ «適用除外に当たるカード等の交付等» x.«交付等» ∧
       «包括信用購入あつせん業者がカード等を利用者に交付等する» x.«交付等» ∧
@@ -456,8 +465,7 @@ instance (x : «第三十条のカード等の交付等の事実») :
 /-- 第四項: 包括信用購入あつせん業者は、第一項又は第二項に規定する包括信用購入あつせんを
 する場合の取引条件について広告をするときは、府令で定めるところにより、当該広告に、それぞれ
 第一項各号又は第二項各号の事項を表示しなければならない（広告をしている間を通じた義務）。 -/
-@[provision "30/4", term "包括信用購入あつせんの取引条件の広告における表示"
-    en "disclosure in advertisements of terms of comprehensive credit purchase intermediation"]
+@[provision "30/4", term "包括信用購入あつせんの取引条件の広告における表示" paraphrase "当該広告に、それぞれ第一項各号又は第二項各号の事項を表示しなければならない" en "disclosure in advertisements of terms of comprehensive credit purchase intermediation"]
 def «第三十条第四項の義務» (a : «取引条件の広告» «第三十条の取引条件の事項») : Option Deadline :=
   if «包括信用購入あつせん業者» a.«広告をする者» ∧
       (a.«第二条第三項第一号に規定する包括信用購入あつせんの取引条件についての広告» = true ∨

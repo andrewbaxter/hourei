@@ -50,6 +50,10 @@ structure «法人等の議決権の所有» where
   /-- 自己の計算において所有しているか（第一号の「自己の計算において所有している議決権」）。 -/
   «自己の計算において所有している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_72/1/1", term "議決権を所有している者" paraphrase "所有している議決権" en "holder of the voting rights"] «銀行法施行規則».«法人等の議決権の所有».«議決権を所有している者»
+attribute [provision "34_72/1/1", term "法人等" en "corporation, etc. to which the voting rights belong"] «銀行法施行規則».«法人等の議決権の所有».«議決権に係る法人等»
+attribute [provision "34_72/1/1", term "所有している議決権の数" paraphrase "所有している議決権" en "number of voting rights held"] «銀行法施行規則».«法人等の議決権の所有».«所有している議決権の数»
+attribute [provision "34_72/1/1", term "自己の計算において所有している" en "holds them for its own account"] «銀行法施行規則».«法人等の議決権の所有».«自己の計算において所有している»
 
 /-- 第一号・第七号: ある者と他の者（支配する側）との間の関係に関する事実。 -/
 @[provision "34_72/1/1"]
@@ -66,6 +70,10 @@ structure «支配する側との関係» where
   /-- 第一号: 相手方の意思と同一の内容の議決権を行使することに同意しているか。 -/
   «相手方の意思と同一の内容の議決権を行使することに同意している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_72/1/1", term "緊密な関係がある者" paraphrase "出資、人事、資金、技術、取引等において緊密な関係がある" en "person in a close relationship"] «銀行法施行規則».«支配する側との関係».«関係にある者»
+attribute [provision "34_72/1/1", term "緊密な関係の相手方" paraphrase "出資、人事、資金、技術、取引等において緊密な関係がある" en "counterparty to the close relationship"] «銀行法施行規則».«支配する側との関係».«関係の相手方»
+attribute [provision "34_72/1/1", term "相手方の意思と同一の内容の議決権を行使すると認められる" paraphrase "指定紛争解決機関の意思と同一の内容の議決権を行使すると認められる" en "is recognized as exercising voting rights in line with the counterparty's intention"] «銀行法施行規則».«支配する側との関係».«相手方の意思と同一の内容の議決権を行使すると認められる»
+attribute [provision "34_72/1/1", term "相手方の意思と同一の内容の議決権を行使することに同意している" paraphrase "指定紛争解決機関の意思と同一の内容の議決権を行使することに同意している" en "has agreed to exercise voting rights in line with the counterparty's intention"] «銀行法施行規則».«支配する側との関係».«相手方の意思と同一の内容の議決権を行使することに同意している»
 
 /-- 第三号: 個人と、その者が親族である役員との親族関係。 -/
 @[provision "34_72/1/3"]
@@ -77,6 +85,9 @@ structure «役員との親族関係» where
   /-- 親等。 -/
   «親族関係の親等» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_72/1/3", term "親族" en "relative"] «銀行法施行規則».«役員との親族関係».«親族である者»
+attribute [provision "34_72/1/3", term "指定紛争解決機関の役員" en "officer of the designated dispute resolution organization"] «銀行法施行規則».«役員との親族関係».«親族関係の相手方»
+attribute [provision "34_72/1/3", term "親等" en "degree of kinship"] «銀行法施行規則».«役員との親族関係».«親族関係の親等»
 
 /-- 第七号: 特定の者に対して行われている融資。 -/
 @[provision "34_72/1/7"]
@@ -86,6 +97,8 @@ structure «特定の者に対する融資» where
   /-- 融資の額（円）。 -/
   «融資の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_72/1/7", term "融資を行つている者" paraphrase "融資を行つている" en "lender"] «銀行法施行規則».«特定の者に対する融資».«融資を行つている者»
+attribute [provision "34_72/1/7", term "融資の額" en "amount of the loan"] «銀行法施行規則».«特定の者に対する融資».«融資の額»
 
 /-- 第一項: 子会社等に該当するかを判断する者一人（指定紛争解決機関自身を含む。）に関する事実。 -/
 @[provision "34_72/1"]
@@ -117,6 +130,16 @@ structure «子会社等の判定に関係する者» where
   できないことが明らかであると認められるか（判断を要する事項）。 -/
   «指定紛争解決機関が事業の方針の決定を支配することができないことが明らかである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_72/1", term "判定に関係する者の番号" paraphrase "次の各号に掲げる者" en "identifying number of the person concerned"] «銀行法施行規則».«子会社等の判定に関係する者».«判定に関係する者の番号»
+attribute [provision "34_72/1/1", term "法人若しくは人又は法人でない団体の別" paraphrase "他の法人又は法人でない団体で代表者又は管理人の定めのあるもの" en "whether a corporation, an individual or an unincorporated association"] «銀行法施行規則».«子会社等の判定に関係する者».«法人若しくは人又は法人でない団体»
+attribute [provision "34_72/1/1", term "法人等の議決権の総数" paraphrase "議決権の三分の一以上を占めている" en "total number of voting rights of the corporation, etc."] «銀行法施行規則».«子会社等の判定に関係する者».«法人等の議決権の総数»
+attribute [provision "34_72/1/5", term "役員である者" en "officer"] «銀行法施行規則».«子会社等の判定に関係する者».«役員である者の番号»
+attribute [provision "34_72/1/2", term "使用人" en "employee"] «銀行法施行規則».«子会社等の判定に関係する者».«使用人である者の番号»
+attribute [provision "34_72/1/2", term "役員又は使用人であつた者" paraphrase "これらであつた者" en "former officer or employee"] «銀行法施行規則».«子会社等の判定に関係する者».«役員又は使用人であつた者の番号»
+attribute [provision "34_72/1/4", term "代表者" en "representative"] «銀行法施行規則».«子会社等の判定に関係する者».«代表者である者の番号»
+attribute [provision "34_72/1/6", term "事業の方針の決定を支配する契約の相手方" paraphrase "特定の者との間に当該特定の者の事業の方針の決定を支配する契約を締結している" en "counterparty to a contract for controlling decisions on business policy"] «銀行法施行規則».«子会社等の判定に関係する者».«事業の方針の決定を支配する契約の相手方»
+attribute [provision "34_72/1/7", term "資金調達額の総額" en "total amount of funds raised"] «銀行法施行規則».«子会社等の判定に関係する者».«資金調達額の総額»
+attribute [provision "34_72/1/8", term "事業の方針の決定を支配していることが推測される事実が存在する特定の者" paraphrase "特定の者の事業の方針の決定を支配していることが推測される事実が存在する" en "person in respect of whom facts exist from which control of business policy decisions is presumed"] «銀行法施行規則».«子会社等の判定に関係する者».«事業の方針の決定を支配していることが推測される事実が存在する者»
 
 /-- 第一項: 判断に関係する者と、その間の議決権の所有、緊密な関係及び親族関係。 -/
 @[provision "34_72/1"]
@@ -165,9 +188,7 @@ instance (c : «子会社等の判定に関係する者») (n : Nat) :
 
 /-- 第一項柱書: 事業上の関係に照らして指定紛争解決機関がその者の事業の方針の決定を支配することが
 できないことが明らかであると認められる。 -/
-@[provision "34_72/1", term "事業上の関係に照らして事業の方針の決定を支配することができないことが明らか"
-    en "evidently unable to control business policy decisions in light of business relationships"
-    status "open"]
+@[provision "34_72/1", term "事業上の関係に照らして指定紛争解決機関が当該各号に掲げる者の事業の方針の決定を支配することができないことが明らか" en "evidently unable to control business policy decisions in light of business relationships" status "open"]
 def «支配することができないことが明らか» (x : «子会社等の判定に関係する者») : Prop :=
   x.«指定紛争解決機関が事業の方針の決定を支配することができないことが明らかである»
 
@@ -447,8 +468,7 @@ instance (w : «第三十四条の七十二の関係者») (b : «主体») (x :
 /-- 第一項: 指定紛争解決機関 `b` の子会社等（法第五十二条の六十七第四項第三号）は、第一号から第九号まで
 に掲げる者であつて、事業上の関係に照らして指定紛争解決機関が当該者の事業の方針の決定を支配すること
 ができないことが明らかでないと認められる者とする。 -/
-@[provision "34_72/1", term "子会社等（指定紛争解決機関）"
-    en "subsidiary, etc. (of a designated dispute resolution organization)"]
+@[provision "34_72/1", term "子会社等" context "指定紛争解決機関" paraphrase "指定紛争解決機関が株式の所有その他の事由を通じてその事業を実質的に支配する関係にあるもの" en "subsidiary, etc."]
 def «子会社等» (w : «第三十四条の七十二の関係者») (b : «主体») (x : «子会社等の判定に関係する者») :
     Prop :=
   x.«判定に関係する者の番号» ≠ b.«番号» ∧

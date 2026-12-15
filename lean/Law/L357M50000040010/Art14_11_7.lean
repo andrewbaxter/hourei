@@ -39,8 +39,7 @@ structure «第十四条の十一の七の交付する書面» where
 事項は、申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた銀行のみから対象契約（同項に
 規定する対象契約をいう。）に関して特定投資家（金融商品取引法第二条第三十一項に規定する特定投資家をいう。）以外の
 顧客として取り扱われることになる旨とする。書面にその旨を記載した。 -/
-@[provision "14_11_7/1", term "特定投資家以外の顧客として取り扱う場合の書面のその他の記載事項"
-    en "other matters to be stated in the document on treatment as a non-professional investor", defines «銀行法».«第十三条の四_第三十四条の二第三項第四号の事項を記載した»]
+@[provision "14_11_7/1", term "特定投資家以外の顧客として取り扱われることになる旨" paraphrase "以外の顧客として取り扱われることになる旨" en "statement that the requester will be treated as a customer other than a professional investor", defines «銀行法».«第十三条の四_第三十四条の二第三項第四号の事項を記載した»]
 def «第十四条の十一の七第一項の事項を記載した» (x : «第十四条の十一の七の交付する書面») : Prop :=
   x.«第十四条の十一の七_承諾を行つた銀行のみから特定投資家以外の顧客として取り扱われる旨を記載した» = true
 

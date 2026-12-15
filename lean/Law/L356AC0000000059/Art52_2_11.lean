@@ -58,6 +58,8 @@ structure «銀行議決権の保有者の事実» where
   /-- 第一項第四号: 事業を行つているか。 -/
   «事業を行つている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_11/1", term "国又は地方公共団体の別" paraphrase "国、地方公共団体" en "classification as the State or a local government"] «銀行法».«銀行議決権の保有者の事実».«国又は地方公共団体の別»
+attribute [provision "52_2_11/1/4", term "事業を行つている" en "conducts business"] «銀行法».«銀行議決権の保有者の事実».«事業を行つている»
 
 /-- 第一項括弧書: 提出の期限の区分。 -/
 @[provision "52_2_11/1"]
@@ -86,6 +88,11 @@ structure «提出した銀行議決権保有届出書» where
   /-- 第四号: 営業所の名称及び所在地並びに事業の種類の記載があるか（事業を行つている場合に限つて問う。）。 -/
   «営業所の名称及び所在地並びに事業の種類の記載がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_11/1", term "提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission"] «銀行法».«提出した銀行議決権保有届出書».«銀行議決権保有届出書を提出した日»
+attribute [provision "52_2_11/1", term "内閣府令で定めるところにより作成した" paraphrase "内閣府令で定めるところにより" en "has been prepared as specified by Cabinet Office Order"] «銀行法».«提出した銀行議決権保有届出書».«内閣府令で定めるところにより作成した»
+attribute [provision "52_2_11/1/2", term "商号、名称又は氏名及び住所を記載した" paraphrase "商号、名称又は氏名及び住所" en "states the trade name, name, and address"] «銀行法».«提出した銀行議決権保有届出書».«商号名称又は氏名及び住所の記載がある»
+attribute [provision "52_2_11/1/3", term "資本金の額（出資総額を含む。）及び代表者の氏名を記載した" paraphrase "その資本金の額（出資総額を含む。）及びその代表者の氏名" en "states the amount of stated capital (including total contributions) and the name of the representative"] «銀行法».«提出した銀行議決権保有届出書».«資本金の額及び代表者の氏名の記載がある»
+attribute [provision "52_2_11/1/4", term "営業所の名称及び所在地並びに事業の種類を記載した" paraphrase "営業所の名称及び所在地並びにその事業の種類" en "states the name and location of business offices and the type of business"] «銀行法».«提出した銀行議決権保有届出書».«営業所の名称及び所在地並びに事業の種類の記載がある»
 
 /-- 第一項: 一の銀行又は一の銀行持株会社について銀行議決権大量保有者となつたことに関する事実。 -/
 @[provision "52_2_11/1"]
@@ -108,6 +115,9 @@ structure «銀行議決権大量保有の事実» where
   /-- 提出した銀行議決権保有届出書。提出していなければ none。 -/
   «提出した銀行議決権保有届出書» : Option «提出した銀行議決権保有届出書»
   deriving Repr, DecidableEq
+attribute [provision "52_2_11/1/1", term "銀行又は銀行持株会社" en "bank or bank holding company concerned"] «銀行法».«銀行議決権大量保有の事実».«大量保有に係る銀行又は銀行持株会社の番号»
+attribute [provision "52_2_11/1", term "銀行議決権大量保有者となつた日" en "date of becoming a large-volume holder of bank voting rights"] «銀行法».«銀行議決権大量保有の事実».«銀行議決権大量保有者となつた日»
+attribute [provision "52_2_11/1", term "提出の期限の区分" paraphrase "保有する議決権の数に増加がない場合その他の内閣府令で定める場合" en "category of the submission deadline"] «銀行法».«銀行議決権大量保有の事実».«銀行議決権保有届出書の提出期限の区分»
 
 /-! ## 第二項 議決権の数え方 -/
 
@@ -134,9 +144,7 @@ instance (w : «関係者») (h c : «主体») :
 -- PLACEHOLDER 357CO0000000040:15 «国及び地方公共団体に準ずるものとして政令で定める法人»
 /-- 第一項括弧書: 国及び地方公共団体に準ずるものとして政令で定める法人（銀行法施行令第十五条: 投資者保護
 基金、預金保険機構その他の法人）。同令が本条を参照するので入力とする。 -/
-@[provision "52_2_11/1", term "国及び地方公共団体に準ずるものとして政令で定める法人"
-    en "juridical person specified by Cabinet Order as equivalent to the State or a local government"
-    status "delegated"]
+@[provision "52_2_11/1", term "国及び地方公共団体に準ずるものとして政令で定める法人" paraphrase "国、地方公共団体その他これらに準ずるものとして政令で定める法人" en "juridical person specified by Cabinet Order as equivalent to the State or a local government" status "delegated"]
 def «国及び地方公共団体に準ずるものとして政令で定める法人» (k : «銀行議決権の保有者の事実») : Prop :=
   k.«国及び地方公共団体に準ずるものとして政令で定める法人に該当する» = true
 
@@ -312,7 +320,7 @@ instance (k : «銀行議決権の保有者の事実») (f : «提出した銀�
 /-- 第一項: 銀行議決権大量保有者は、銀行議決権大量保有者となつた日から五日（日曜日その他政令で定める休日の
 日数は、算入しない。）以内（内閣府令で定める場合にあつては、内閣府令で定める日以内）に、銀行議決権保有届出書
 を内閣総理大臣に提出しなければならない。 -/
-@[provision "52_2_11/1", term "銀行議決権保有届出書の提出" en "submission of the notification of holding of bank voting rights"]
+@[provision "52_2_11/1", term "銀行議決権保有届出書の提出" paraphrase "銀行議決権保有届出書」という。）を内閣総理大臣に提出しなければならない" en "submission of the notification of holding of bank voting rights"]
 def «銀行議決権保有届出書の提出義務» (x : «銀行議決権大量保有の事実») : Option Deadline :=
   if «銀行議決権大量保有者となつた» x then
     some (.between x.«銀行議決権大量保有者となつた日» («銀行議決権保有届出書の提出期限» x))

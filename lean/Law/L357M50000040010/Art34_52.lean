@@ -35,6 +35,7 @@ structure «第三十四条の五十二の事実» where
   あるか。 -/
   «第三十四条の五十二_行為が当該取引又は行為に係る» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_52/1", term "承認を受けた取引又は行為に係るものである" paraphrase "所属銀行が法第十三条の二ただし書の規定による承認を受けた取引又は行為に係るもの" en "relates to a transaction or act for which the principal bank has obtained approval under the proviso to Article 13-2 of the Act"] «銀行法施行規則».«第三十四条の五十二の事実».«第三十四条の五十二_行為が当該取引又は行為に係る»
 
 /-- 第一項: 所属銀行 b が当該取引又は行為について法第十三条の二ただし書の規定による承認を受けた。 -/
 @[provision "34_52/1"]
@@ -50,7 +51,7 @@ instance (w : «関係者») (b : «主体») (t : «第十三条の二の取引
 /-- 第一項: 法第五十二条の四十五第四号に規定する所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがない
 ものとして内閣府令で定めるものは、所属銀行が法第十三条の二ただし書の規定による承認を受けた取引又は行為に係る
 ものとする。 -/
-@[provision "34_52/1", term "所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないもの（第三十四条の五十二）"
+@[provision "34_52/1", term "所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないもの" context "第三十四条の五十二"
     en "cases posing no risk to the principal bank's sound and appropriate operation (Article 34-52)", defines «銀行法».«第五十二条の四十五第四号の除外»]
 def «第三十四条の五十二_内閣府令で定めるもの» (x : «第三十四条の五十二の事実») : Prop :=
   «行為が係る所属銀行がある» x.«第三十四条の五十二_銀行代理業者の行為» ∧

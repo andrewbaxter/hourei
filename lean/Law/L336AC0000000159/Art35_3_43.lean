@@ -78,6 +78,10 @@ structure «特定信用情報提供契約の事実» where
   /-- 契約が終了した日（終了していなければ none）。 -/
   «提供契約が終了した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_43/1/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者" en "counterparty"] «割賦販売法».«特定信用情報提供契約の事実».«相手方»
+attribute [provision "35_3_43/1/1", term "特定信用情報の提供を内容とする" en "provides for the provision of specified credit information"] «割賦販売法».«特定信用情報提供契約の事実».«特定信用情報の提供を内容とする»
+attribute [provision "35_3_43/1/7", term "特定信用情報提供契約を締結した日" paraphrase "特定信用情報提供契約を締結した相手方" en "date the contract was concluded"] «割賦販売法».«特定信用情報提供契約の事実».«提供契約を締結した日»
+attribute [provision "35_3_43/1/1", term "特定信用情報提供契約が終了した日" paraphrase "特定信用情報提供契約" en "date the contract ended"] «割賦販売法».«特定信用情報提供契約の事実».«提供契約が終了した日»
 
 /-- 第一項第一号括弧書: 包括信用購入あつせん業者又は個別信用購入あつせん業者との特定信用情報の提供を内容と
 する契約（以下「特定信用情報提供契約」という。）。 -/
@@ -164,8 +168,7 @@ inductive «第三十五条の三の五十六第一項各号の事項» where
 
 /-- 第三十五条の三の五十六第一項第一号: 購入者又は役務の提供を受ける者を識別することができる事項として経済
 産業省令で定めるもの（氏名及び住所のほかのもの。委任事項）。 -/
-@[provision "35_3_43/1/6", term "購入者等を識別することができる事項として経済産業省令で定めるもの"
-    en "identifying particulars specified by ordinance" status "delegated"]
+@[provision "35_3_43/1/6", term "購入者等を識別することができる事項として経済産業省令で定めるもの" paraphrase "第三十五条の三の五十六第一項各号に掲げる事項" en "identifying particulars specified by ordinance" status "delegated"]
 def «経済産業省令で定める識別事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop :=
   match k with
   | .«その他の識別事項» b => b = true
@@ -175,9 +178,7 @@ instance (k : «第三十五条の三の五十六第一項各号の事項») : D
   unfold «経済産業省令で定める識別事項»; split <;> infer_instance
 
 /-- 第三十五条の三の五十六第一項第四号: 前三号に掲げるもののほか、経済産業省令で定める事項（委任事項）。 -/
-@[provision "35_3_43/1/6", term "基礎特定信用情報として提供する事項として経済産業省令で定める事項"
-    en "further particulars specified by ordinance (basic specified credit information)"
-    status "delegated"]
+@[provision "35_3_43/1/6", term "基礎特定信用情報として提供する事項として経済産業省令で定める事項" paraphrase "第三十五条の三の五十六第一項各号に掲げる事項" en "further particulars specified by ordinance (basic specified credit information)" status "delegated"]
 def «第三十五条の三の五十六第一項第四号の事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop :=
   match k with
   | .«その他の事項» b => b = true
@@ -231,6 +232,8 @@ structure «契約に係る信用情報» where
   /-- 情報が係る事項（第三十五条の三の五十六第一項各号）。 -/
   «係る事項» : «第三十五条の三の五十六第一項各号の事項»
   deriving Repr, DecidableEq
+attribute [provision "35_3_43/1/6", term "包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "contract to which the information relates"] «割賦販売法».«契約に係る信用情報».«係る契約»
+attribute [provision "35_3_43/1/6", term "第三十五条の三の五十六第一項各号に掲げる事項" en "particular to which the information relates"] «割賦販売法».«契約に係る信用情報».«係る事項»
 
 /-- 第一項第六号括弧書: 包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約に係る。 -/
 @[provision "35_3_43/1/6"]
@@ -268,6 +271,7 @@ structure «基礎特定信用情報の提供に関する手数料» where
   ものであるか（判断を要する事項。徴収する場合に限つて問う。）。 -/
   «適正な原価に照らし公正妥当である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_43/1/6", term "手数料を徴収する" en "collects a fee"] «割賦販売法».«基礎特定信用情報の提供に関する手数料».«徴収する»
 
 /-- 第一項〜第三項: 一の業務規程の内容。 -/
 @[provision "35_3_43/1"]
@@ -309,6 +313,18 @@ structure «指定信用情報機関の業務規程» where
   ものであることを内容とするか（判断を要する事項）。 -/
   «料金が適正な原価に照らし公正妥当なものであること» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_43/1/1", term "特定信用情報提供契約の締結に関する事項を定めている" paraphrase "という。）の締結に関する事項" en "sets out matters concerning the conclusion of specified credit information provision contracts"] «割賦販売法».«指定信用情報機関の業務規程».«特定信用情報提供契約の締結に関する事項»
+attribute [provision "35_3_43/1/2", term "特定信用情報の収集及び提供に関する事項を定めている" paraphrase "特定信用情報の収集及び提供に関する事項" en "sets out matters concerning the collection and provision of specified credit information"] «割賦販売法».«指定信用情報機関の業務規程».«特定信用情報の収集及び提供に関する事項»
+attribute [provision "35_3_43/1/3", term "特定信用情報の安全管理に関する事項を定めている" paraphrase "特定信用情報の安全管理に関する事項" en "sets out matters concerning the security management of specified credit information"] «割賦販売法».«指定信用情報機関の業務規程».«特定信用情報の安全管理に関する事項»
+attribute [provision "35_3_43/1/4", term "特定信用情報の正確性の確保に関する事項を定めている" paraphrase "特定信用情報の正確性の確保に関する事項" en "sets out matters concerning ensuring the accuracy of specified credit information"] «割賦販売法».«指定信用情報機関の業務規程».«特定信用情報の正確性の確保に関する事項»
+attribute [provision "35_3_43/1/5", term "料金に関する事項を定めている" paraphrase "料金に関する事項" en "sets out matters concerning charges"] «割賦販売法».«指定信用情報機関の業務規程».«料金に関する事項を定めている»
+attribute [provision "35_3_43/1/6", term "他の指定信用情報機関との特定信用情報提供等業務の連携に関する事項を定めている" paraphrase "当該他の指定信用情報機関との特定信用情報提供等業務の連携に関する事項" en "sets out matters concerning cooperation with other designated credit information agencies"] «割賦販売法».«指定信用情報機関の業務規程».«他の指定信用情報機関との連携に関する事項»
+attribute [provision "35_3_43/1/6", term "当該手数料に関する事項を定めている" paraphrase "当該手数料に関する事項" en "sets out matters concerning the fee"] «割賦販売法».«指定信用情報機関の業務規程».«手数料に関する事項»
+attribute [provision "35_3_43/1/7", term "加入業者に対する監督に関する事項を定めている" paraphrase "という。）に対する監督に関する事項" en "sets out matters concerning supervision of member intermediaries"] «割賦販売法».«指定信用情報機関の業務規程».«加入業者に対する監督に関する事項»
+attribute [provision "35_3_43/1/8", term "委託した業務の適正かつ確実な遂行を確保するための措置に関する事項を定めている" paraphrase "その委託した業務の適正かつ確実な遂行を確保するための措置に関する事項" en "sets out matters concerning measures to ensure proper and reliable performance of entrusted business"] «割賦販売法».«指定信用情報機関の業務規程».«委託した業務の適正かつ確実な遂行を確保するための措置に関する事項»
+attribute [provision "35_3_43/1/9", term "苦情の処理に関する事項を定めている" paraphrase "苦情の処理に関する事項" en "sets out matters concerning the handling of complaints"] «割賦販売法».«指定信用情報機関の業務規程».«苦情の処理に関する事項を定めている»
+attribute [provision "35_3_43/2/1", term "すべての特定信用情報を提供することを内容とする" paraphrase "すべての特定信用情報を提供すること" en "provides that all specified credit information on the person is provided on request"] «割賦販売法».«指定信用情報機関の業務規程».«すべての特定信用情報を提供すること»
+attribute [provision "35_3_43/2/2", term "すべての基礎特定信用情報の提供を受けることを内容とする" paraphrase "すべての基礎特定信用情報の提供を受けること" en "provides that all basic specified credit information on each purchaser or service recipient is received"] «割賦販売法».«指定信用情報機関の業務規程».«すべての基礎特定信用情報の提供を受けること»
 
 /-- 第一項: 業務規程の制定又は変更と、その認可。 -/
 @[provision "35_3_43/1"]
@@ -320,6 +336,8 @@ structure «業務規程の定め» where
   /-- 経済産業大臣の認可を受けた日（受けていなければ none）。 -/
   «業務規程の認可を受けた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_43/1", term "効力を生ずる日" paraphrase "これを変更しようとするとき" en "date the operational rules take effect"] «割賦販売法».«業務規程の定め».«効力を生ずる日»
+attribute [provision "35_3_43/1", term "経済産業大臣の認可を受けた日" paraphrase "経済産業大臣の認可を受けなければならない" en "date of the approval of the operational rules"] «割賦販売法».«業務規程の定め».«業務規程の認可を受けた日»
 
 /-- 第一項〜第四項: 一の機関の業務規程に関する事実。 -/
 @[provision "35_3_43/1"]
@@ -353,7 +371,7 @@ instance (v : «業務規程の定め») : Decidable («経済産業大臣の認
 
 /-- 第一項: 基準日に、指定信用情報機関が経済産業大臣の認可を受けた業務規程（第三十五条の三の四十の
 「業務規程」）。基準日に効力を有する定めが認可を受けていなければ none。 -/
-@[provision "35_3_43/1", term "業務規程（指定信用情報機関）"
+@[provision "35_3_43/1", term "業務規程" context "指定信用情報機関"
     en "operational rules (designated credit information agency)"]
 def «認可を受けた業務規程» («基準日» : Date) (x : «業務規程の認可に係る事実») :
     Option «指定信用情報機関の業務規程» :=
@@ -490,7 +508,7 @@ instance («基準日» : Date) (x : «業務規程の認可に係る事実») (
 
 /-- 第一項: 指定信用情報機関は、特定信用情報提供等業務に係る次に掲げる事項に関する業務規程を定め、経済産業
 大臣の認可を受けなければならない。期限の定めのない継続的な義務。 -/
-@[provision "35_3_43/1", term "業務規程の認可" en "approval of operational rules"]
+@[provision "35_3_43/1", term "業務規程を定め、経済産業大臣の認可を受けなければならない" en "approval of operational rules"]
 def «業務規程を定め認可を受ける義務» («基準日» : Date) (x : «業務規程の認可に係る事実») :
     Option Deadline :=
   if «指定信用情報機関» «基準日» x.«機関» then some .continuing else none
@@ -508,7 +526,7 @@ instance («基準日» : Date) (x : «業務規程の認可に係る事実») :
 
 /-- 第一項: 業務規程を定め、又は変更しようとするとき（これを変更しようとするときも、同様とする。）は、その
 効力を生ずる日に先立ち、経済産業大臣の認可を受けなければならない。 -/
-@[provision "35_3_43/1", term "業務規程の変更の認可" en "approval of changes to operational rules"]
+@[provision "35_3_43/1", term "経済産業大臣の認可を受けなければならない" context "業務規程の定め又は変更" en "approval of changes to operational rules"]
 def «定め又は変更の認可を受ける義務» (x : «業務規程の認可に係る事実») (v : «業務規程の定め») :
     Option Deadline :=
   if «指定信用情報機関» v.«効力を生ずる日» x.«機関» then some (.inAdvanceOf v.«効力を生ずる日») else none
@@ -555,8 +573,7 @@ instance (b : «指定信用情報機関の業務規程») : Decidable («第二
 
 /-- 第三項: 料金が能率的な業務運営の下における適正な原価に照らし公正妥当なものであることを内容とする（判断を
 要する事項）。 -/
-@[provision "35_3_43/3", term "適正な原価に照らし公正妥当な料金（特定信用情報提供等業務）"
-    en "fair and reasonable charges in light of proper cost" status "open"]
+@[provision "35_3_43/3", term "料金が能率的な業務運営の下における適正な原価に照らし公正妥当なものであることを内容とする" en "provides that the charges are fair and reasonable in light of proper cost under efficient business operation" status "open"]
 def «料金が公正妥当なものであることを内容とする» (b : «指定信用情報機関の業務規程») : Prop :=
   b.«料金が適正な原価に照らし公正妥当なものであること» = true
 
@@ -586,7 +603,7 @@ instance (x : «業務規程の認可に係る事実») : Decidable («業務規
 
 /-- 第四項: 経済産業大臣は、第一項の認可をした業務規程が特定信用情報提供等業務の適正かつ確実な実施上不適当と
 なつたと認めるときは、指定信用情報機関に対し、その業務規程を変更すべきことを命ずることができる。 -/
-@[provision "35_3_43/4", term "業務規程の変更命令" en "order to change operational rules"]
+@[provision "35_3_43/4", term "その業務規程を変更すべきことを命ずることができる" en "order to change operational rules"]
 def «変更を命ずることができる» («基準日» : Date) (x : «業務規程の認可に係る事実») : Prop :=
   «指定信用情報機関» «基準日» x.«機関» ∧ («認可を受けた業務規程» «基準日» x).isSome ∧
   «業務規程が不適当となつた» x

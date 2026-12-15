@@ -56,7 +56,6 @@ import Law.L336AC0000000159.Art30
   `«適用除外に当たる交付等又は増額»` で限定する（条件を先に置く。第三項の義務は第一項の義務による。）。
 -/
 
--- lint: allow party 30_2/2 第二項は額の定義であり、その額が誰（利用者）のものかは額を用いる規定（第一項の調査、第三十条の二の二）が «個人である利用者»（«第三項の利用者» を呼ぶ）で判断する。
 -- lint: allow duplicate-field 30_2/3 «受託機関» の «指定を受けた日» は第十八条の三第四項（指定受託機関）の指定の日であり、本条の «信用情報機関» の欄は第三十五条の三の三十六第一項の指定（別の者・別の処分）の日である。
 -- lint: allow duplicate-field 30_2/3 銀行法の «指定の取消し» は銀行法第五十二条の八十四第一項（指定紛争解決機関）による取消しの記録であり、本条の記録は割賦販売法第三十五条の三の五十四第一項（指定信用情報機関）による取消しの記録である。
 -- lint: allow duplicate-field 30_2/1 «調査をした日» は本条第一項本文の包括支払可能見込額の調査（カード等の交付等又は極度額の増額ごと）の日であり、第三十五条の三の三の個別支払可能見込額の調査（個別信用購入あつせん関係受領契約ごと）の日ではない。«事実» のただし書・記録の欄は本条第一項ただし書・第四項（カード等の交付等ごと）の問いで、第三十五条の三の三の同名の欄（受領契約ごと、別の府令の場合）とは別の問いである。
@@ -71,7 +70,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第一項括弧書: 利用者（個人である利用者に限る。以下この条、次条、第三十条の五の五、第三十条の五の六、
 第三十五条の二の四、第三十五条の二の五及び第三節において同じ。）。 -/
-@[provision "30_2/1", term "利用者（個人である利用者に限る。）" en "user (limited to individuals)"]
+@[provision "30_2/1", term "利用者" context "個人である利用者に限る。" en "user (limited to individuals)"]
 def «個人である利用者» (k : «カード等の交付又は付与») : Prop :=
   «第三項の利用者» k ∧ «民法».«個人» k.«交付又は付与を受けた者»
 
@@ -151,9 +150,7 @@ def «生活維持費» (s : «生活維持費の算定の基礎») : Nat := s.�
 /-- 第二項: 主として自己の居住の用に供する住宅その他の経済産業省令・内閣府令で定める資産を譲渡し、又は
 担保に供することなく、一年間に支払に充てることができると見込まれる金銭の額（府令が定める。）。 -/
 @[provision "30_2/2",
-  term "経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく支払に充てることができると見込まれる一年間当たりの金銭の額"
-    en "annual funds expected to be available without disposing of or pledging assets specified by ordinance"
-    status "delegated"]
+  term "経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく支払に充てることができると見込まれる一年間当たりの金銭の額" paraphrase "支払に充てることができると見込まれる一年間当たりの額" en "annual funds expected to be available without disposing of or pledging assets specified by ordinance" status "delegated"]
 def «府令で定める資産によらずに支払に充てることができる金銭の見込額»
     (b : «包括支払可能見込額の算定の基礎») : Nat :=
   b.«府令で定める資産によらずに一年間に支払に充てることができる金銭の見込額»
@@ -189,16 +186,19 @@ structure «指定信用情報機関の指定の取消し» where
   /-- 取消しの日。 -/
   «取消しの日» : Date
   deriving Repr, DecidableEq
+attribute [provision "30_2/3", term "指定の取消しの根拠" paraphrase "第三十五条の三の三十六第一項の規定による指定" en "legal basis of the revocation of the designation"] «割賦販売法».«指定信用情報機関の指定の取消し».«根拠»
+attribute [provision "30_2/3", term "指定の取消しの日" paraphrase "第三十五条の三の三十六第一項の規定による指定" en "date of the revocation of the designation"] «割賦販売法».«指定信用情報機関の指定の取消し».«取消しの日»
 
 /-- 第三十五条の三の三十六第一項の規定による指定の申請・指定の対象となる者（特定信用情報を保有し、
 又は特定信用情報提供等業務を行おうとする者）に関する事実。 -/
-@[provision "30_2/3"]
+@[provision "30_2/3", party]
 structure «信用情報機関» where
   /-- 第三十五条の三の三十六第一項の規定による指定を受けた日。受けていなければ none。 -/
   «指定を受けた日» : Option Date
   /-- その者が受けた指定（又は外国において受けている指定に類する行政処分）の取消し。 -/
   «受けた指定の取消し» : List «指定信用情報機関の指定の取消し»
   deriving Repr, DecidableEq
+attribute [provision "30_2/3", term "指定を受けた日" paraphrase "第三十五条の三の三十六第一項の規定による指定を受けた者" en "date of receiving the designation under Article 35-3-36, paragraph 1"] «割賦販売法».«信用情報機関».«指定を受けた日»
 
 /-- 第三十五条の三の三十六第一項の規定による指定の、第三十五条の三の五十四第一項の規定による取消し。 -/
 @[provision "30_2/3"]
@@ -263,10 +263,12 @@ structure «信用情報» where
   限つて問う。）。 -/
   «経済産業省令・内閣府令で定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2/3", term "情報に係る支払可能見込額の種類" paraphrase "包括支払可能見込額、第三十条の五の四第一項に規定する利用者支払可能見込額又は第三十五条の三の三第二項に規定する個別支払可能見込額に関する情報" en "kind of estimated payable amount the information concerns"] «割賦販売法».«信用情報».«関する見込額»
+attribute [provision "30_2/3", term "情報の内容" paraphrase "信用購入あつせんに係る債務の支払の状況その他経済産業省令・内閣府令で定めるもの" en "content of the information"] «割賦販売法».«信用情報».«内容»
 
 /-- 第三項括弧書: 購入者（個人である購入者に限る。以下この項、第三十五条の三の三、第三十五条の三の四
 及び第三節において同じ。）。取引の購入者等が個人であつて、目的物が商品又は権利であるもの。 -/
-@[provision "30_2/3", term "購入者（個人である購入者に限る。）" en "purchaser (limited to individuals)"]
+@[provision "30_2/3", term "購入者" context "個人である購入者に限る。" en "purchaser (limited to individuals)"]
 def «個人である購入者» (t : «取引») : Prop :=
   «民法».«個人» t.«購入者等» ∧
   match t.«目的物» with
@@ -278,7 +280,7 @@ instance (t : «取引») : Decidable («個人である購入者» t) := by
 
 /-- 第三項括弧書: 役務の提供を受ける者（個人である役務の提供を受ける者に限る。以下この項、第三十五条の
 三の三、第三十五条の三の四及び同節において同じ。）。 -/
-@[provision "30_2/3", term "役務の提供を受ける者（個人である役務の提供を受ける者に限る。）"
+@[provision "30_2/3", term "役務の提供を受ける者" context "個人である役務の提供を受ける者に限る。"
     en "service recipient (limited to individuals)"]
 def «個人である役務の提供を受ける者» (t : «取引») : Prop :=
   «民法».«個人» t.«購入者等» ∧
@@ -290,8 +292,7 @@ instance (t : «取引») : Decidable («個人である役務の提供を受け
   unfold «個人である役務の提供を受ける者»; split <;> infer_instance
 
 /-- 第三項括弧書: その他経済産業省令・内閣府令で定めるもの（特定信用情報の範囲。府令が定める。）。 -/
-@[provision "30_2/3", term "特定信用情報として経済産業省令・内閣府令で定めるもの"
-    en "information specified by ordinance as specified credit information" status "delegated"]
+@[provision "30_2/3", term "経済産業省令・内閣府令で定めるもの" context "特定信用情報" en "information specified by ordinance as specified credit information" status "delegated"]
 def «府令で定める特定信用情報» (i : «信用情報») : Prop :=
   i.«経済産業省令・内閣府令で定めるものに該当する» = true
 
@@ -363,6 +364,8 @@ structure «包括支払可能見込額の調査» where
   /-- 第三項: 調査において使用した情報。 -/
   «使用した情報» : List «信用情報の使用»
   deriving Repr, DecidableEq
+attribute [provision "30_2/1", term "調査をした日" paraphrase "調査しなければならない" en "date of the investigation"] «割賦販売法».«包括支払可能見込額の調査».«調査をした日»
+attribute [provision "30_2/1", term "包括支払可能見込額を算定するために必要な事項" en "matters necessary for calculating the comprehensive estimated payable amount"] «割賦販売法».«包括支払可能見込額の調査».«調査した事項»
 
 /-- 第一項: 当該利用者の包括支払可能見込額を算定するために必要な事項として経済産業省令・内閣府令で定める
 ものを調査した（府令が定める。）。 -/
@@ -376,7 +379,7 @@ instance (s : «包括支払可能見込額の調査») : Decidable («府令で
   unfold «府令で定める調査事項を調査した»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより調査した（府令が定める。）。 -/
-@[provision "30_2/1", term "経済産業省令・内閣府令で定めるところにより（包括支払可能見込額の調査）"
+@[provision "30_2/1", term "経済産業省令・内閣府令で定めるところにより" context "包括支払可能見込額の調査"
     en "as specified by ordinance (investigation of the comprehensive estimated payable amount)"
     status "delegated"]
 def «府令で定めるところによる調査» (s : «包括支払可能見込額の調査») : Prop :=
@@ -423,13 +426,16 @@ structure «事実» where
   /-- 第四項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «記録の作成及び保存が府令で定めるところによる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2/1", term "交付若しくは付与又は増額の別" paraphrase "その交付若しくは付与又はその増額" en "kind of act (issuing or granting a card, or increasing its credit limit)"] «割賦販売法».«第三十条の二».«事実».«行為»
+attribute [provision "30_2/4", term "カード等を交付し若しくは付与し、又は極度額を増額した" paraphrase "カード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合" en "has issued or granted a card or increased its credit limit"] «割賦販売法».«第三十条の二».«事実».«交付等又は増額をした»
+attribute [provision "30_2/4", term "調査に関する記録を作成し、保存している" paraphrase "調査に関する記録を作成し、これを保存しなければならない" en "has prepared and keeps records of the investigation"] «割賦販売法».«第三十条の二».«事実».«調査に関する記録を作成し保存している»
+attribute [provision "30_2/4", term "記録の作成及び保存が経済産業省令・内閣府令で定めるところによる" paraphrase "経済産業省令・内閣府令で定めるところにより、第一項本文の規定による調査に関する記録を作成し" en "has prepared and kept the records as specified by ordinance"] «割賦販売法».«第三十条の二».«事実».«記録の作成及び保存が府令で定めるところによる»
 
 /-! ## 第一項 -/
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める
 場合（府令が定める。）。 -/
-@[provision "30_2/1", term "第三十条の二第一項の利用者の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to user protection (Art. 30-2(1))" status "delegated"]
+@[provision "30_2/1", term "当該利用者の保護に支障を生ずることがない場合" context "第三十条の二第一項" en "cases with no hindrance to user protection (Art. 30-2(1))" status "delegated"]
 def «第一項ただし書» (x : «事実») : Prop := x.«第一項ただし書の府令で定める場合に該当する» = true
 
 instance (x : «事実») : Decidable («第一項ただし書» x) := by
@@ -441,7 +447,7 @@ instance (x : «事実») : Decidable («第一項ただし書» x) := by
 信用購入あつせんに係る債務の支払の状況、借入れの状況その他の当該利用者の包括支払可能見込額を算定する
 ために必要な事項として府令で定めるものを調査しなければならない。ただし、当該利用者の保護に支障を
 生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "30_2/1", term "包括支払可能見込額の調査" en "investigation of the comprehensive estimated payable amount"]
+@[provision "30_2/1", term "包括支払可能見込額の調査" paraphrase "包括支払可能見込額を算定するために必要な事項として経済産業省令・内閣府令で定めるものを調査しなければならない" en "investigation of the comprehensive estimated payable amount"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if ¬ «適用除外に当たる交付等又は増額» x.«行為» ∧
       «包括信用購入あつせんをするため交付等又は増額をしようとする» x.«行為» ∧ ¬ «第一項ただし書» x then
@@ -462,8 +468,7 @@ instance (x : «事実») : Decidable («第一項の義務を履行した» x) 
 
 /-- 第三項: 包括信用購入あつせん業者は、第一項本文の規定による調査を行うときは、指定信用情報機関が保有
 する特定信用情報を使用しなければならない（調査は交付等又は増額に先立つ。）。 -/
-@[provision "30_2/3", term "指定信用情報機関の特定信用情報の使用"
-    en "use of specified credit information held by a designated credit information agency"]
+@[provision "30_2/3", term "指定信用情報機関が保有する特定信用情報の使用" paraphrase "保有する特定信用情報" en "use of specified credit information held by a designated credit information agency"]
 def «第三項の義務» (x : «事実») : Option Deadline := «第一項の義務» x
 
 /-- 第三項の義務が生じたときは、調査において、調査をした日に指定信用情報機関である者が保有する特定信用
@@ -483,8 +488,7 @@ instance (x : «事実») : Decidable («第三項の義務を履行した» x) 
 付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合には、
 府令で定めるところにより、第一項本文の規定による調査に関する記録を作成し、これを保存しなければならない。
 第一項本文の調査義務が生じた交付等又は増額をした場合に生じ、保存は継続する。 -/
-@[provision "30_2/4", term "包括支払可能見込額の調査に関する記録の作成及び保存"
-    en "keeping records of the investigation of the comprehensive estimated payable amount"]
+@[provision "30_2/4", term "包括支払可能見込額の調査に関する記録の作成及び保存" paraphrase "第一項本文の規定による調査に関する記録を作成し、これを保存しなければならない" en "keeping records of the investigation of the comprehensive estimated payable amount"]
 def «第四項の義務» (x : «事実») : Option Deadline :=
   if ¬ «適用除外に当たる交付等又は増額» x.«行為» ∧
       «包括信用購入あつせんをするため交付等又は増額をしようとする» x.«行為» ∧

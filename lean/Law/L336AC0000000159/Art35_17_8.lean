@@ -67,6 +67,9 @@ structure «クレジットカード番号等取扱契約の締結等» where
   /-- 第四項: クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置を講じたか（委任事項）。 -/
   «解除その他の経済産業省令で定める必要な措置を講じた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_8/1", term "契約の締結の日" paraphrase "その契約の締結" en "date of conclusion of the contract"] «割賦販売法».«クレジットカード番号等取扱契約の締結等».«締結の日»
+attribute [provision "35_17_8/3", term "クレジットカード番号等取扱契約を締結した" en "has concluded the credit card number handling contract"] «割賦販売法».«クレジットカード番号等取扱契約の締結等».«締結した»
+attribute [provision "35_17_8/1", term "調査をした日" paraphrase "経済産業省令で定める事項を調査しなければならない" en "date of the investigation under paragraph 1"] «割賦販売法».«クレジットカード番号等取扱契約の締結等».«第一項の調査をした日»
 
 /-- 第三十五条の十七の八の判断に必要な、クレジットカード番号等取扱契約締結事業者の契約と記録に関する事実（事業者は
 各定義の別の引数）。 -/
@@ -96,7 +99,7 @@ instance (p : «第三十五条の十七の二の者») (c : «クレジット�
 /-- 第一項: 経済産業省令で定めるところにより、クレジットカード番号等の適切な管理等に支障を及ぼすおそれの有無に
 関する事項であつて経済産業省令で定める事項を調査した（事項と方法は経済産業省令（割賦販売法施行規則）が定める。
 省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/1", term "経済産業省令で定める事項（クレジットカード番号等の適切な管理等に支障を及ぼすおそれの有無に関する事項）"
+@[provision "35_17_8/1", term "経済産業省令で定める事項" context "クレジットカード番号等の適切な管理等に支障を及ぼすおそれの有無に関する事項"
     en "matters specified by METI ordinance (risk to proper management of credit card numbers)"
     status "delegated"]
 def «経済産業省令で定める事項を調査した» (c : «クレジットカード番号等取扱契約の締結等») : Prop :=
@@ -109,8 +112,7 @@ instance (c : «クレジットカード番号等取扱契約の締結等») : D
 その契約の締結に先立つて、経済産業省令で定めるところにより、販売業者又は役務提供事業者に関し、クレジットカード
 番号等の適切な管理等に支障を及ぼすおそれの有無に関する事項であつて経済産業省令で定める事項を調査しなければ
 ならない。 -/
-@[provision "35_17_8/1", term "クレジットカード番号等取扱契約締結事業者の締結前の調査"
-    en "pre-contract investigation by credit card number handling contract concluding business operator"]
+@[provision "35_17_8/1", term "クレジットカード番号等取扱契約締結事業者の調査" context "締結前" paraphrase "その契約の締結に先立つて" en "pre-contract investigation by credit card number handling contract concluding business operator"]
 def «第一項の義務» (p : «第三十五条の十七の二の者») (c : «クレジットカード番号等取扱契約の締結等») :
     Option Deadline :=
   if «事業者のクレジットカード番号等取扱契約» p c then some (.inAdvanceOf c.«締結の日») else none
@@ -129,7 +131,7 @@ instance (p : «第三十五条の十七の二の者») (c : «クレジット�
 /-! ## 第二項・第四項に共通: 基準に適合せず、又は適合しないおそれがあると認める -/
 
 /-- 第二項・第四項: 適合しないおそれがある（判断を要する。）。 -/
-@[provision "35_17_8/2", term "基準に適合しないおそれ" en "risk of non-conformity with standards" status "open"]
+@[provision "35_17_8/2", term "基準に適合しないおそれ" paraphrase "基準に適合せず、又は適合しないおそれがある" en "risk of non-conformity with standards" status "open"]
 def «適合しないおそれがある» (c : «クレジットカード番号等取扱契約の締結等») : Prop :=
   c.«基準に適合しないおそれがあると認める»
 
@@ -155,8 +157,7 @@ instance (c : «クレジットカード番号等取扱契約の締結等») :
 /-- 第二項: クレジットカード番号等取扱契約締結事業者は、前項の規定による調査その他の方法により知つた事項からみて、
 販売業者又は役務提供事業者が講じようとする措置がそれぞれの基準に適合せず、又は適合しないおそれがあると認める
 ときは、クレジットカード番号等取扱契約を締結してはならない（締結してはならない場合）。 -/
-@[provision "35_17_8/2", term "クレジットカード番号等取扱契約の締結の禁止"
-    en "prohibition of concluding credit card number handling contracts"]
+@[provision "35_17_8/2", term "クレジットカード番号等取扱契約の締結の禁止" paraphrase "クレジットカード番号等取扱契約を締結してはならない" en "prohibition of concluding credit card number handling contracts"]
 def «締結してはならない» (p : «第三十五条の十七の二の者») (c : «クレジットカード番号等取扱契約の締結等») :
     Prop :=
   «事業者のクレジットカード番号等取扱契約» p c ∧ «基準に適合せず又は適合しないおそれがあると認める» c
@@ -191,7 +192,7 @@ instance (p : «第三十五条の十七の二の者») (c : «クレジット�
 
 /-- 第三項: 定期的に、又は必要に応じて、経済産業省令で定めるところにより、第一項に規定する事項を調査している
 （方法は経済産業省令が定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/3", term "定期的に、又は必要に応じて（クレジットカード番号等取扱契約締結後の調査）"
+@[provision "35_17_8/3", term "定期的に、又は必要に応じて" context "クレジットカード番号等取扱契約締結後の調査"
     en "periodically or as necessary (post-contract investigation)" status "delegated"]
 def «定期的に又は必要に応じて調査している» (c : «クレジットカード番号等取扱契約の締結等») : Prop :=
   c.«定期的に又は必要に応じて第一項に規定する事項を調査している»
@@ -204,8 +205,7 @@ instance (c : «クレジットカード番号等取扱契約の締結等») :
 カード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者について、定期的に、又は
 必要に応じて、経済産業省令で定めるところにより、第一項に規定する事項を調査しなければならない（期限の定めのない
 継続的な義務）。 -/
-@[provision "35_17_8/3", term "クレジットカード番号等取扱契約締結後の調査"
-    en "post-contract investigation"]
+@[provision "35_17_8/3", term "クレジットカード番号等取扱契約締結事業者の調査" context "締結後" paraphrase "定期的に、又は必要に応じて" en "post-contract investigation"]
 def «第三項の義務» (p : «第三十五条の十七の二の者») (c : «クレジットカード番号等取扱契約の締結等») :
     Option Deadline :=
   if «締結した関係販売業者等との契約» p c then some .continuing else none
@@ -237,8 +237,7 @@ instance (c : «クレジットカード番号等取扱契約の締結等») : D
 みて、クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者が講ずる
 措置がそれぞれの基準に適合せず、又は適合しないおそれがあると認めるときは、クレジットカード番号等取扱契約の解除
 その他の経済産業省令で定める必要な措置を講じなければならない（期限の定めはない。）。 -/
-@[provision "35_17_8/4", term "クレジットカード番号等取扱契約の解除等の措置"
-    en "termination of credit card number handling contracts and other measures"]
+@[provision "35_17_8/4", term "クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置" en "termination of the credit card number handling contract and other necessary measures specified by Order of the Ministry of Economy, Trade and Industry"]
 def «第四項の義務» (p : «第三十五条の十七の二の者») (c : «クレジットカード番号等取扱契約の締結等») :
     Option Deadline :=
   if «締結した関係販売業者等との契約» p c ∧ «基準に適合せず又は適合しないおそれがあると認める» c
@@ -258,8 +257,7 @@ instance (p : «第三十五条の十七の二の者») (c : «クレジット�
 
 /-- 第五項: 経済産業省令で定めるところにより、調査に関する記録を作成し、これを保存している（方法は経済産業省令が
 定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/5", term "調査に関する記録の作成及び保存の方法"
-    en "method of preparing and keeping investigation records" status "delegated"]
+@[provision "35_17_8/5", term "調査に関する記録の作成及び保存の方法" paraphrase "経済産業省令で定めるところにより、第一項及び第三項の規定による調査に関する記録を作成し、これを保存" en "method of preparing and keeping investigation records" status "delegated"]
 def «記録を作成し保存している» (x : «第三十五条の十七の八の事実») : Prop :=
   x.«経済産業省令で定めるところにより調査に関する記録を作成し保存している»
 
@@ -269,8 +267,7 @@ instance (x : «第三十五条の十七の八の事実») : Decidable («記録
 /-- 第五項: クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、第一項及び第三項の規定に
 よる調査に関する記録を作成し、これを保存しなければならない（第一項又は第三項の調査の義務が生ずる契約がある間の、
 期限の定めのない継続的な義務）。 -/
-@[provision "35_17_8/5", term "調査に関する記録の作成及び保存"
-    en "preparation and keeping of investigation records"]
+@[provision "35_17_8/5", term "調査に関する記録の作成及び保存" paraphrase "調査に関する記録を作成し、これを保存しなければならない" en "preparation and keeping of investigation records"]
 def «第五項の義務» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の八の事実») : Option Deadline :=
   if ∃ c ∈ x.«契約», («第一項の義務» p c).isSome ∨ («第三項の義務» p c).isSome
   then some .continuing else none

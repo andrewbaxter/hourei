@@ -117,7 +117,7 @@ instance (x : «銀行グループの経営管理の状況») :
   unfold «第十六条の三第二項第四号_健全かつ適切な運営の確保に資するもの»; infer_instance
 
 /-- 第二項: 前項の「経営管理」とは、次に掲げるものをいう。その全部を行つている。 -/
-@[provision "16_3/2", term "経営管理（銀行グループ）" en "business management (bank group)"]
+@[provision "16_3/2", term "経営管理" context "銀行グループ" en "business management (bank group)"]
 def «銀行グループの経営管理を行つている» (x : «銀行グループの経営管理の状況») : Prop :=
   «第十六条の三第二項第一号_基本方針等の策定及び適正な実施の確保» x ∧
   «第十六条の三第二項第二号_利益相反の必要な調整» x ∧
@@ -161,7 +161,7 @@ instance (x : «銀行グループの経営管理の状況») :
 /-- 第一項: 銀行（子会社対象会社又は外国特定金融関連業務会社を子会社としているものであつて、他の銀行
 又は銀行持株会社の子会社でないものに限る。）は、当該銀行の属する銀行グループの経営管理を行わなければ
 ならない。期限の定めはない。 -/
-@[provision "16_3/1", term "銀行グループの経営管理の義務" en "duty of business management of a bank group"]
+@[provision "16_3/1", term "銀行グループの経営管理の義務" paraphrase "の経営管理を行わなければならない" en "duty of business management of a bank group"]
 def «第十六条の三第一項の経営管理の義務» (x : «銀行グループの経営管理の状況») : Option Deadline :=
   if «銀行» x.«銀行グループの経営管理を行う銀行» ∧
       «子会社対象会社又は外国特定金融関連業務会社を子会社としている» x ∧

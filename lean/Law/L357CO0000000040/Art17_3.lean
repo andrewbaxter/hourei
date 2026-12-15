@@ -61,6 +61,7 @@ structure «第十七条の三_会社分割等の事実» where
   /-- 会社分割等の後の各会社に関する法第五十二条の二十三の事実。 -/
   «第十七条の三_会社分割等の後の子会社の範囲に関する事実» : «第五十二条の二十三_子会社の範囲に関する事実»
   deriving Repr, DecidableEq
+attribute [provision "17_3/1/1", term "事業の一部を承継させ、又は承継する" en "causes another to succeed to, or succeeds to, part of the business"] «銀行法施行令».«第十七条の三_会社分割等の事実».«第十七条の三_事業の一部に係る»
 
 /-- 第一項第一号: 掲げる認可及び承認の別。 -/
 @[provision "17_3/1/1"]
@@ -155,6 +156,8 @@ structure «第十七条の三_子会社である銀行の本店» where
   /-- 当該銀行の本店の所在地を管轄する財務局等。 -/
   «第十七条の三_本店の所在地を管轄する財務局等» : «第十七条の二_財務局等»
   deriving Repr, DecidableEq
+attribute [provision "17_3/2", term "子会社である銀行の番号" paraphrase "子会社である銀行" en "number of the subsidiary bank"] «銀行法施行令».«第十七条の三_子会社である銀行の本店».«第十七条の三_子会社である銀行の番号»
+attribute [provision "17_3/2", term "本店の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the head office"] «銀行法施行令».«第十七条の三_子会社である銀行の本店».«第十七条の三_本店の所在地を管轄する財務局等»
 
 /-- 第三項: 支店等の別。 -/
 @[provision "17_3/3"]
@@ -175,6 +178,8 @@ structure «第十七条の三_支店等» where
   /-- 支店等の所在地を管轄する財務局等。 -/
   «第十七条の三_支店等の所在地を管轄する財務局等» : «第十七条の二_財務局等»
   deriving Repr, DecidableEq
+attribute [provision "17_3/3", term "支店等の別" paraphrase "主たる事務所以外の事務所その他の施設" en "type of branch, etc."] «銀行法施行令».«第十七条の三_支店等».«第十七条の三_支店等の別»
+attribute [provision "17_3/3", term "支店等の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the branch, etc."] «銀行法施行令».«第十七条の三_支店等».«第十七条の三_支店等の所在地を管轄する財務局等»
 
 /-- 長官権限の行使の相手方。 -/
 @[provision "17_3/3"]
@@ -207,6 +212,11 @@ structure «第十七条の三の長官権限の行使» where
   /-- 第四項: 当該長官権限が、金融庁長官の指定するものであるか。 -/
   «第十七条の三_金融庁長官の指定するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_3/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の三の長官権限の行使».«第十七条の三_行使する長官権限»
+attribute [provision "17_3/1", term "銀行を子会社とする持株会社であつた" en "was a holding company having a bank as its subsidiary"] «銀行法施行令».«第十七条の三の長官権限の行使».«第十七条の三_銀行を子会社とする持株会社であつた»
+attribute [provision "17_3/1", term "主たる事務所の所在地" en "location of the principal office"] «銀行法施行令».«第十七条の三の長官権限の行使».«第十七条の三_主たる事務所の所在»
+attribute [provision "17_3/3", term "権限の相手方" paraphrase "銀行持株会社の主たる事務所以外の事務所その他の施設" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の三の長官権限の行使».«第十七条の三_権限の相手方»
+attribute [provision "17_3/4", term "金融庁長官の指定する" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の三の長官権限の行使».«第十七条の三_金融庁長官の指定するものである»
 
 /-! ## 第一項各号 -/
 
@@ -432,8 +442,7 @@ instance (x : «第十七条の三の長官権限の行使») : Decidable («第
 /-- 第一項: 銀行を子会社とする持株会社又はであつた会社に係る長官権限のうち第一項各号に掲げるもの（第四項の指定する
 ものを除く。）は、その主たる事務所の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に
 委任する。 -/
-@[provision "17_3/1", term "持株会社に係る財務局長等への長官権限の委任"
-    en "delegation of Commissioner's authority over holding companies to bureau chiefs", defines part «銀行法».«政令による再委任»]
+@[provision "17_3/1", term "持株会社に係る財務局長等への長官権限の委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する" en "delegation of Commissioner's authority over holding companies to bureau chiefs", defines part «銀行法».«政令による再委任»]
 def «第十七条の三第一項_財務局長等に委任される» (x : «第十七条の三の長官権限の行使») : Prop :=
   «第十七条の三_銀行を子会社とする持株会社又はであつた会社» x ∧
   «第十七条の三第一項各号に掲げる長官権限» x.«第十七条の三_持株会社» x.«第十七条の三_行使する長官権限» ∧
@@ -499,7 +508,7 @@ instance (x : «第十七条の三の長官権限の行使») (a : «第十七�
 /-- 第三項括弧書: 支店等の別に応じ、銀行持株会社 h の支店等である（子法人等は法第五十二条の三十一第二項に規定する
 子法人等（h の子会社である銀行のいずれかについて）、業務の委託を受けた者は h から業務の委託を受けた者（その者から委託
 （二以上の段階にわたる委託を含む。）を受けた者を含む。））。 -/
-@[provision "17_3/3", term "支店等（銀行持株会社）" en "branches, etc. (bank holding company)"]
+@[provision "17_3/3", term "支店等" context "銀行持株会社" en "branches, etc. (bank holding company)"]
 def «第十七条の三第三項_支店等» (x : «第十七条の三の長官権限の行使») (s : «第十七条の三_支店等») : Prop :=
   match s.«第十七条の三_支店等の別» with
   | .«主たる事務所以外の事務所その他の施設» => True
@@ -555,8 +564,7 @@ instance (x : «第十七条の三の長官権限の行使») (a : «第十七�
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更した
 ときも、同様とする（第十七条の二第五項と同じ文言の義務。期限の定めはない。）。 -/
-@[provision "17_3/5", term "指定の告示（持株会社に係る長官権限）"
-    en "public notice of designation (holding companies)"]
+@[provision "17_3/5", term "指定の告示" context "持株会社に係る長官権限" paraphrase "その旨を告示する" en "public notice of designation"]
 def «第十七条の三第五項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   «第十七条の二第五項_告示義務» y
 

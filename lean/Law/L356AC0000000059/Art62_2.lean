@@ -44,6 +44,8 @@ structure «第六十二条の二第一号の事実» where
   したか。 -/
   «第六十二条の二_添付すべき書類又は電磁的記録に虚偽の記載又は記録をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "62_2/1/1", term "指定申請書に虚偽の記載をした" paraphrase "指定申請書又は同条第二項の規定によりこれに添付すべき書類若しくは電磁的記録に虚偽の記載又は記録をして" en "has made a false entry in the application for designation"] «銀行法».«第六十二条の二第一号の事実».«第六十二条の二_指定申請書に虚偽の記載をした»
+attribute [provision "62_2/1/1", term "添付すべき書類若しくは電磁的記録に虚偽の記載又は記録をした" paraphrase "添付すべき書類若しくは電磁的記録に虚偽の記載又は記録をして" en "has made a false entry or record in the documents or electronic records to be attached"] «銀行法».«第六十二条の二第一号の事実».«第六十二条の二_添付すべき書類又は電磁的記録に虚偽の記載又は記録をした»
 
 /-- 第一項第三号: 第五十二条の八十第一項の報告書と、その記載の虚偽に関する事実。 -/
 @[provision "62_2/1/3"]
@@ -53,6 +55,7 @@ structure «第六十二条の二第三号の事実» where
   /-- 提出した報告書に虚偽の記載をしたか。 -/
   «第六十二条の二_報告書に虚偽の記載をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "62_2/1/3", term "虚偽の記載をした報告書を提出した" en "has submitted a report containing a false entry"] «銀行法».«第六十二条の二第三号の事実».«第六十二条の二_報告書に虚偽の記載をした»
 
 /-- 第一項第四号: 第五十二条の八十一第一項又は第二項の規定による報告徴収等に対する違反の態様。 -/
 @[provision "62_2/1/4"]
@@ -81,6 +84,7 @@ structure «第六十二条の二第五号の事実» where
   /-- 当該命令に違反する行為をしたか（命じられた措置を講じなかつたことなど）。 -/
   «第六十二条の二_業務改善命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "62_2/1/5", term "命令に違反した" en "has violated the order"] «銀行法».«第六十二条の二第五号の事実».«第六十二条の二_業務改善命令に違反した»
 
 /-! ## 第一項第一号 -/
 
@@ -218,7 +222,7 @@ inductive «第六十二条の二の違反行為» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 次の各号のいずれかに該当する場合（違反行為 a がその号に該当する。）。 -/
-@[provision "62_2/1", term "第六十二条の二の違反" en "violation under Article 62-2"]
+@[provision "62_2/1", term "第六十二条の二の違反" paraphrase "一年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する" en "violation under Article 62-2"]
 def «第六十二条の二第一項の違反があつた» (a : «第六十二条の二の違反行為») : Prop :=
   match a with
   | .«第六十二条の二_第一号» x => «第六十二条の二第一号に該当する» x

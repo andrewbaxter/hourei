@@ -38,6 +38,8 @@ structure «第三十四条の四十二_財産の管理の状態» where
   判別できる状態で管理しているか。 -/
   «第三十四条の四十二_いずれの所属銀行に係るものであるかが直ちに判別できる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_42/1", term "自己の固有財産であるかが直ちに判別できる" paraphrase "自己の固有財産であるか" en "allows immediate identification of whether it is the agent's own property"] «銀行法施行規則».«第三十四条の四十二_財産の管理の状態».«第三十四条の四十二_固有財産であるかが直ちに判別できる»
+attribute [provision "34_42/1", term "いずれの所属銀行に係るものであるかが直ちに判別できる" en "allows immediate identification of which principal bank it relates to"] «銀行法施行規則».«第三十四条の四十二_財産の管理の状態».«第三十四条の四十二_いずれの所属銀行に係るものであるかが直ちに判別できる»
 
 /-- 第三十四条の四十二: 銀行代理業者が交付を受けた財産（法第五十二条の四十三）と、その管理の状態。 -/
 @[provision "34_42/1"]
@@ -53,8 +55,7 @@ structure «第三十四条の四十二の分別管理の事実» where
 /-- 第一項（管理の内容）: 管理場所を区別することその他の方法により、顧客から交付を受けた金銭その他の財産が
 自己の固有財産であるか、又はいずれの所属銀行に係るものであるかが直ちに判別できる状態で管理している。管理する者の
 地位は問わない。 -/
-@[provision "34_42/1", term "直ちに判別できる状態での管理"
-    en "management in a state allowing immediate identification"]
+@[provision "34_42/1", term "直ちに判別できる状態で管理している" paraphrase "直ちに判別できる状態で管理し" en "manages the property in a state allowing immediate identification"]
 def «第三十四条の四十二_直ちに判別できる状態で管理している» (m : «第三十四条の四十二_財産の管理の状態») : Prop :=
   m.«第三十四条の四十二_固有財産であるかが直ちに判別できる» = true ∧
   m.«第三十四条の四十二_いずれの所属銀行に係るものであるかが直ちに判別できる» = true
@@ -78,8 +79,7 @@ instance (x : «第三十四条の四十二の分別管理の事実») :
 代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属銀行に係るもの
 であるかが直ちに判別できる状態で管理しなければならない。義務が生じるとき（銀行代理業者が銀行代理行為に関して
 交付を受けたとき）は法第五十二条の四十三による。期限の定めのない継続的な義務。 -/
-@[provision "34_42/1", term "銀行代理業者の財産の判別できる状態での管理義務"
-    en "bank agent's duty to manage received property in an identifiable state"]
+@[provision "34_42/1", term "判別できる状態での管理" paraphrase "直ちに判別できる状態で管理しなければならない" en "bank agent's duty to manage received property in an identifiable state"]
 def «第三十四条の四十二の管理義務» (x : «第三十四条の四十二の分別管理の事実») : Option Deadline :=
   if «銀行代理業者» x.«第三十四条の四十二_法第五十二条の四十三の事実».«第五十二条の四十三の関係者»
       x.«第三十四条の四十二_法第五十二条の四十三の事実».«第五十二条の四十三の交付を受けた者» then

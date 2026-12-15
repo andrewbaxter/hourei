@@ -50,11 +50,14 @@ structure «第三十六条の事実» where
   /-- 第一項: 遅滞なくその旨を公告したか（判断を要する。）。 -/
   «第三十六条_遅滞なくその旨を公告した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "36/1", term "会社分割により事業の全部若しくは一部を承継させ、又は事業の全部若しくは一部を譲渡した" en "has had all or part of its business succeeded through a company split, or has transferred all or part of its business"] «銀行法».«第三十六条の事実».«第三十六条_会社分割又は事業の譲渡»
+attribute [provision "36/1", term "その旨を公告した日" paraphrase "遅滞なくその旨を公告しなければならない" en "date of public notice to that effect"] «銀行法».«第三十六条の事実».«第三十六条_その旨を公告した日»
+attribute [provision "36/1", term "遅滞なくその旨を公告した" paraphrase "遅滞なくその旨を公告しなければならない" en "has given public notice to that effect without delay"] «銀行法».«第三十六条の事実».«第三十六条_遅滞なくその旨を公告した»
 
 /-- 本条の銀行（公告方法を定款で定める者）。 -/
 @[provision "36/1"]
 def «第三十六条の銀行» (x : «第三十六条の事実») : «主体» :=
-  x.«第三十六条_銀行と公告方法の事実».«第五十七条_公告方法を定款で定める者»
+  x.«第三十六条_銀行と公告方法の事実».«主体»
 
 /-! ## 第一項 -/
 
@@ -71,7 +74,7 @@ instance (x : «第三十六条の事実») :
 
 /-- 第一項: 銀行は、会社分割により事業の全部若しくは一部を承継させ、又は事業の全部若しくは一部を譲渡した
 ときは、遅滞なくその旨を公告しなければならない。 -/
-@[provision "36/1", term "会社分割又は事業の譲渡の公告" en "public notice of company split or business transfer"]
+@[provision "36/1", term "会社分割又は事業の譲渡の公告" paraphrase "遅滞なくその旨を公告しなければならない" en "public notice of company split or business transfer"]
 def «第三十六条第一項_公告義務» (x : «第三十六条の事実») : Option Deadline :=
   if «第三十六条第一項_銀行が会社分割により承継させ又は事業を譲渡した» x then some .withoutDelay else none
 
@@ -89,8 +92,7 @@ instance (x : «第三十六条の事実») : Decidable («第三十六条第一
 
 /-- 第二項: その公告方法が第五十七条第一号に掲げる方法（時事に関する事項を掲載する日刊新聞紙に掲載する方法）
 である銀行。 -/
-@[provision "36/2", term "公告方法が日刊新聞紙に掲載する方法である銀行（第三十六条）"
-    en "bank whose method of public notice is publication in a daily newspaper (Art. 36)"]
+@[provision "36/2", term "公告方法が日刊新聞紙に掲載する方法である銀行" context "第三十六条" paraphrase "第五十七条第一号に掲げる方法である銀行" en "bank whose method of public notice is publication in a daily newspaper"]
 def «第三十六条第二項に規定する銀行» (x : «第三十六条の事実») : Prop :=
   «銀行» («第三十六条の銀行» x) ∧
     ∃ m ∈ x.«第三十六条_銀行と公告方法の事実».«第五十七条_定款で定めた公告方法»,
@@ -101,8 +103,7 @@ instance (x : «第三十六条の事実») : Decidable («第三十六条第二
 
 /-- 第二項: その公告方法が第五十七条第一号に掲げる方法である銀行が前項の規定による公告をしたときは、当該公告を
 した銀行の債務者に対して民法第四百六十七条の規定による確定日付のある証書による通知があつたものとみなす。 -/
-@[provision "36/2", term "確定日付のある証書による通知のみなし"
-    en "deemed notice by an instrument bearing a certified date"]
+@[provision "36/2", term "確定日付のある証書による通知があつたものとみなす" en "notice by an instrument bearing a certified date is deemed to have been given"]
 def «第三十六条第二項_確定日付のある証書による通知があつたものとみなす» (x : «第三十六条の事実») : Prop :=
   «第三十六条第二項に規定する銀行» x ∧
     («第三十六条第一項_公告義務» x).isSome ∧ x.«第三十六条_その旨を公告した日».isSome
@@ -112,7 +113,7 @@ instance (x : «第三十六条の事実») :
   unfold «第三十六条第二項_確定日付のある証書による通知があつたものとみなす»; infer_instance
 
 /-- 第二項後段: この場合においては、当該公告の日付をもつて確定日付とする（みなしが生じないときは none）。 -/
-@[provision "36/2", term "公告の日付による確定日付" en "certified date given by the date of the public notice"]
+@[provision "36/2", term "公告の日付による確定日付" paraphrase "当該公告の日付をもつて確定日付とする" en "certified date given by the date of the public notice"]
 def «第三十六条第二項_確定日付» (x : «第三十六条の事実») : Option Date :=
   if «第三十六条第二項_確定日付のある証書による通知があつたものとみなす» x then
     x.«第三十六条_その旨を公告した日»

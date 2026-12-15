@@ -115,6 +115,8 @@ structure «第十七条の二_業務» where
   /-- その者の営む業務のために当該業務を営む者の番号（法第二条の関係者の主体の番号）。 -/
   «第十七条の二_その営む業務のために営む者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "17_2/1", term "当てはまる各号の業務" paraphrase "内閣府令で定める業務は、次に掲げるものとする" en "items of this Article that the business falls under"] «銀行法施行規則».«第十七条の二_業務».«第十七条の二_本条の記述»
+attribute [provision "17_2/2/2", term "その営む業務のために当該業務を営む者" paraphrase "当該銀行等の営む業務のために営むもの" en "persons for whose business the business is conducted"] «銀行法施行規則».«第十七条の二_業務».«第十七条の二_その営む業務のために営む者の番号»
 
 /-- 第六項第八号: 特定金融機関等に当たり得る金融機関の種類（銀行、保険会社及び銀行持株会社は法第二条・第十六条の二の
 定義で判断する。）。 -/
@@ -142,6 +144,8 @@ structure «第十七条の二_金融機関の事実» where
   /-- 金融機関の種類。 -/
   «第十七条の二_金融機関の種類» : «第十七条の二_金融機関の種類»
   deriving Repr, DecidableEq
+attribute [provision "17_2/6/8", term "特定金融機関等" en "specified financial institution, etc."] «銀行法施行規則».«第十七条の二_金融機関の事実».«第十七条の二_金融機関の番号»
+attribute [provision "17_2/6/8", term "金融機関の種類" paraphrase "株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社" en "type of financial institution"] «銀行法施行規則».«第十七条の二_金融機関の事実».«第十七条の二_金融機関の種類»
 
 /-- 当該銀行と、本条の判断に必要な関係者の事実。 -/
 @[provision "17_2/1/1"]
@@ -199,6 +203,9 @@ structure «第十七条の二_第六項第八号の計画» where
   /-- 当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれるか（判断を要する事項）。 -/
   «第十七条の二第六項第八号_相当の期間内に経営の状況が改善されることが見込まれる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_2/6/8", term "合理的な経営改善のための計画を実施している" context "第六項第八号" paraphrase "合理的な経営改善のための計画" en "is implementing the plan for reasonable management improvement"] «銀行法施行規則».«第十七条の二_第六項第八号の計画».«第十七条の二第六項第八号_実施している»
+attribute [provision "17_2/6/8", term "措置を実施する特定金融機関等" paraphrase "当該特定金融機関等に対する会社の債務について次に掲げる措置のいずれかを実施する" en "specified financial institutions, etc. implementing the measures"] «銀行法施行規則».«第十七条の二_第六項第八号の計画».«第十七条の二第六項第八号_措置を実施する者の番号»
+attribute [provision "17_2/6/8", term "実施する措置" paraphrase "次に掲げる措置のいずれか" en "measure to be implemented"] «銀行法施行規則».«第十七条の二_第六項第八号の計画».«第十七条の二第六項第八号_措置»
 
 /-- 第六項第九号イからトまで: 計画の策定に関与した者。 -/
 @[provision "17_2/6/9"]
@@ -237,6 +244,9 @@ structure «第十七条の二_第六項第九号の計画» where
   /-- 当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれるか（判断を要する事項）。 -/
   «第十七条の二第六項第九号_相当の期間内に経営の状況が改善されることが見込まれる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_2/6/9", term "合理的な経営改善のための計画を実施している" context "第六項第九号" paraphrase "合理的な経営改善のための計画" en "is implementing the plan for reasonable management improvement"] «銀行法施行規則».«第十七条の二_第六項第九号の計画».«第十七条の二第六項第九号_実施している»
+attribute [provision "17_2/6/9", term "計画の策定に関与した者" paraphrase "次のいずれかに該当するものが関与して策定した" en "persons involved in formulating the plan"] «銀行法施行規則».«第十七条の二_第六項第九号の計画».«第十七条の二第六項第九号_策定に関与した者»
+attribute [provision "17_2/6/9", term "当該会社に対してその事業に必要な資金を出資する特定金融機関等" paraphrase "特定金融機関等が当該会社に対してその事業に必要な資金を出資する" en "specified financial institutions, etc. investing funds necessary for the company's business"] «銀行法施行規則».«第十七条の二_第六項第九号の計画».«第十七条の二第六項第九号_出資する者の番号»
 
 /-- 第七項・第八項第二号: 事業計画（第七項にあつては法第十六条の二第一項第十三号の事業に係る計画）。 -/
 @[provision "17_2/7"]
@@ -249,6 +259,9 @@ structure «第十七条の二_事業計画» where
   /-- 事業計画の策定に関与した者。 -/
   «第十七条の二_事業計画の策定に関与した者» : List «第十七条の二_関与者»
   deriving Repr, DecidableEq
+attribute [provision "17_2/8/2", term "事業計画を実施している" en "is implementing the business plan"] «銀行法施行規則».«第十七条の二_事業計画».«第十七条の二_事業計画を実施している»
+attribute [provision "17_2/7/1", term "事業の再生のための支援を行う銀行等" paraphrase "銀行等による人的な又は財政上の支援その他の当該銀行等が行う事業の再生のための支援" en "banks, etc. providing support for business revitalization included in the business plan"] «銀行法施行規則».«第十七条の二_事業計画».«第十七条の二_事業計画の内容に含まれる支援を行う者の番号»
+attribute [provision "17_2/7/2", term "事業計画の策定に関与した者" paraphrase "いずれかに該当するものが関与して策定している" en "persons involved in formulating the business plan"] «銀行法施行規則».«第十七条の二_事業計画».«第十七条の二_事業計画の策定に関与した者»
 
 /-- 第八項第一号: 会社に出資をした投資事業有限責任組合。 -/
 @[provision "17_2/8/1"]
@@ -263,6 +276,9 @@ structure «第十七条の二_出資をした組合» where
   /-- 当該株式会社に出資している者の番号。 -/
   «第十七条の二_当該株式会社に出資している者の番号» : List Nat
   deriving Repr, DecidableEq
+attribute [provision "17_2/8/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる" en "has as its general partner a stock company established through the business under Article 22(1)(vi) of the Regional Economy Vitalization Corporation of Japan Act"] «銀行法施行規則».«第十七条の二_出資をした組合».«第十七条の二_機構法第二十二条第一項第六号の株式会社が無限責任組合員である»
+attribute [provision "17_2/8/1/1", term "当該投資事業有限責任組合の組合員" en "partners of the investment limited partnership"] «銀行法施行規則».«第十七条の二_出資をした組合».«第十七条の二_組合員の番号»
+attribute [provision "17_2/8/1/2", term "当該株式会社に出資している者" paraphrase "当該株式会社に当該銀行又はその子会社が出資している" en "persons who have invested in the stock company"] «銀行法施行規則».«第十七条の二_出資をした組合».«第十七条の二_当該株式会社に出資している者の番号»
 
 /-- 第五項から第十三項まで: 議決権を取得される会社の、ある時点における状況。 -/
 @[provision "17_2/5"]
@@ -317,6 +333,21 @@ structure «第十七条の二_投資先会社の状況» where
   /-- 第八項: 事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与しているか。 -/
   «第十七条の二_事業の再生の計画の作成に機構が関与している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_2/9/2", term "株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された日" paraphrase "その発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された" en "date on which its shares were listed on a financial instruments exchange or registered in the over-the-counter securities registry"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_株式が上場され又は登録された日»
+attribute [provision "17_2/5", term "設立の日" en "date of incorporation"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_設立の日»
+attribute [provision "17_2/5", term "新事業活動開始日" en "date of commencement of new business activities"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_新事業活動開始日»
+attribute [provision "17_2/6/1", term "中小企業等経営強化法第十四条第一項に規定する承認を受けている" en "has received approval under Article 14(1) of the Act on Enhancement of Small and Medium-Sized Enterprises' Business Operations"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_経営強化法の承認を受けている»
+attribute [provision "17_2/6/2", term "再生計画認可の決定を受けている" en "has received an order confirming a rehabilitation plan under the Civil Rehabilitation Act"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_再生計画認可の決定を受けている»
+attribute [provision "17_2/6/3", term "更生計画認可の決定を受けている" en "has received an order approving a reorganization plan under the Corporate Reorganization Act"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_更生計画認可の決定を受けている»
+attribute [provision "17_2/6/4", term "再生支援決定を受けている" en "has received a revitalization support decision from the Regional Economy Vitalization Corporation of Japan"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_再生支援決定を受けている»
+attribute [provision "17_2/6/5", term "第十九条第四項に規定する支援決定を受けている" en "has received a support decision under Article 19(4) of the Great East Japan Earthquake Business Rehabilitation Support Corporation Act"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_東日本大震災事業者再生支援機構の支援決定を受けている»
+attribute [provision "17_2/6/6", term "産業復興機構による支援を受けている" en "is receiving support from an industrial reconstruction organization"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_産業復興機構による支援を受けている»
+attribute [provision "17_2/12", term "当該支援が終了する日" en "date on which the support ends"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_支援が終了する日»
+attribute [provision "17_2/6/7", term "第二十三条第一項の認定を受けている" en "has received certification under Article 23(1) of the Industrial Competitiveness Enhancement Act"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_産業競争力強化法の認定を受けている»
+attribute [provision "17_2/6/9", term "当該会社に対する金銭債権を有する銀行等" en "banks, etc. holding monetary claims against the company"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_金銭債権を有する者の番号»
+attribute [provision "17_2/6/10", term "その事業の承継のために支援の必要が生じた" en "has come to need support for the succession of its business"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_事業の承継のために支援の必要が生じた»
+attribute [provision "17_2/6/10", term "当該事業の承継に係る計画に基づく支援を受けている" en "is receiving support based on a plan for the business succession"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_事業の承継に係る計画に基づく支援を受けている»
+attribute [provision "17_2/8", term "事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している" en "has had the Regional Economy Vitalization Corporation of Japan involved in preparing its business revitalization plan"] «銀行法施行規則».«第十七条の二_投資先会社の状況».«第十七条の二_事業の再生の計画の作成に機構が関与している»
 
 /-- 第十二項・第十三項: 処分基準日における議決権の数（第十六項により法第二条第十一項を準用して数える。）。 -/
 @[provision "17_2/12"]
@@ -329,6 +360,9 @@ structure «第十七条の二_処分基準日における議決権の数» wher
   /-- 処分基準日における当該会社の総株主等の議決権の数。 -/
   «第十七条の二_総株主等の議決権の数» : Nat
   deriving Repr, DecidableEq
+attribute [provision "17_2/12", term "当該銀行又はその子会社が保有する議決権の数" paraphrase "当該銀行又はその子会社が保有する当該新規事業分野開拓会社等の議決権の数" en "number of voting rights held by the bank or its subsidiaries"] «銀行法施行規則».«第十七条の二_処分基準日における議決権の数».«第十七条の二_当該銀行又はその子会社が保有する議決権の数»
+attribute [provision "17_2/12", term "処分していない議決権の数" paraphrase "までに処分しないとき" en "number of acquired voting rights not yet disposed of"] «銀行法施行規則».«第十七条の二_処分基準日における議決権の数».«第十七条の二_処分していない議決権の数»
+attribute [provision "17_2/12", term "総株主等の議決権" en "number of voting rights of all shareholders, etc."] «銀行法施行規則».«第十七条の二_処分基準日における議決権の数».«第十七条の二_総株主等の議決権の数»
 
 /-- 第九項・第十二項・第十三項: 銀行又はその子会社（子会社となる会社を含む。）による一回の議決権の取得。 -/
 @[provision "17_2/9"]
@@ -342,6 +376,7 @@ structure «第十七条の二_議決権の取得» where
   /-- 処分基準日における議決権の数。 -/
   «第十七条の二_処分基準日における議決権の数» : «第十七条の二_処分基準日における議決権の数»
   deriving Repr, DecidableEq
+attribute [provision "17_2/12", term "取得の日" en "date of acquisition"] «銀行法施行規則».«第十七条の二_議決権の取得».«第十七条の二_取得の日»
 
 /-- 第五項から第十三項まで: 議決権を取得される会社。 -/
 @[provision "17_2/5"]
@@ -409,8 +444,7 @@ instance (r : «第十七条の二_銀行の関係») (d : «主体») : Decidab
 
 /-- 第四項: 法第十六条の二第一項第十一号に規定する内閣府令で定めるもの（当該銀行、その子会社その他これらに類する者）は、
 次に掲げるものとする。 -/
-@[provision "17_2/4", term "法第十六条の二第一項第十一号の銀行その他これらに類する者として内閣府令で定めるもの"
-    en "persons similar to the bank specified under Article 16-2(1)(xi) of the Act"]
+@[provision "17_2/4", term "法第十六条の二第一項第十一号に規定する内閣府令で定めるもの" en "persons similar to the bank specified under Article 16-2(1)(xi) of the Act"]
 def «第十七条の二第四項の者» (r : «第十七条の二_銀行の関係») (d : «主体») : Prop :=
   «第十七条の二第四項第一号の者» r d ∨ «第十七条の二第四項第二号の者» r d
 
@@ -954,7 +988,7 @@ instance (k : «第十七条の二_金融機関の種類») : Decidable («第�
   unfold «第十七条の二_令第十六条の八第一項各号に掲げる者の種類»; split <;> infer_instance
 
 /-- 第六項第八号: 銀行等（銀行又は令第十六条の八第一項各号に掲げる者）。d がそれに当たる。 -/
-@[provision "17_2/6/8", term "銀行等（第十七条の二第六項第八号）" en "banks, etc. (Article 17-2(6)(viii))"]
+@[provision "17_2/6/8", term "銀行等" context "第十七条の二第六項第八号" en "banks, etc. (Article 17-2(6)(viii))"]
 def «第十七条の二_銀行等» (r : «第十七条の二_銀行の関係») (d : «主体») : Prop :=
   «銀行» d ∨ ∃ e ∈ r.«第十七条の二_金融機関の事実», e.«第十七条の二_金融機関の番号» = d.«番号» ∧
     «第十七条の二_令第十六条の八第一項各号に掲げる者の種類» e.«第十七条の二_金融機関の種類»
@@ -1039,8 +1073,7 @@ instance (g : «第十七条の二_第六項第八号の計画») : Decidable (�
 
 /-- 第六項第八号: 当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれる（判断を要する
 事項）。 -/
-@[provision "17_2/6/8", term "相当の期間内に経営の状況が改善されることが見込まれる"
-    en "expected to improve within a reasonable period" status "open"]
+@[provision "17_2/6/8", term "当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれる" en "is expected, through implementation of the measures, to improve the company's business condition within a reasonable period" status "open"]
 def «第十七条の二第六項第八号_改善が見込まれる» (g : «第十七条の二_第六項第八号の計画») : Prop :=
   g.«第十七条の二第六項第八号_相当の期間内に経営の状況が改善されることが見込まれる» = true
 
@@ -1156,7 +1189,7 @@ instance (r : «第十七条の二_銀行の関係») (s : «第十七条の二_
   unfold «第十七条の二第六項第九号_金銭債権を有する銀行等が関与した»; infer_instance
 
 /-- 第六項第九号: 合理的な経営改善のための計画である（判断を要する事項）。 -/
-@[provision "17_2/6/9", term "合理的な経営改善のための計画（出資）" en "reasonable business improvement plan (investment)"
+@[provision "17_2/6/9", term "合理的な経営改善のための計画" context "出資" en "reasonable business improvement plan (investment)"
     status "open"]
 def «第十七条の二第六項第九号_合理的な経営改善のための計画» (g : «第十七条の二_第六項第九号の計画») : Prop :=
   g.«第十七条の二第六項第九号_合理的な経営改善のための計画である» = true
@@ -1165,8 +1198,7 @@ instance (g : «第十七条の二_第六項第九号の計画») : Decidable (�
   unfold «第十七条の二第六項第九号_合理的な経営改善のための計画»; infer_instance
 
 /-- 第六項第九号: 当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれる（判断を要する事項）。 -/
-@[provision "17_2/6/9", term "出資により相当の期間内に経営の状況が改善されることが見込まれる"
-    en "expected to improve within a reasonable period by the investment" status "open"]
+@[provision "17_2/6/9", term "当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれる" en "is expected, through the investment, to improve the company's business condition within a reasonable period" status "open"]
 def «第十七条の二第六項第九号_改善が見込まれる» (g : «第十七条の二_第六項第九号の計画») : Prop :=
   g.«第十七条の二第六項第九号_相当の期間内に経営の状況が改善されることが見込まれる» = true
 
@@ -1733,7 +1765,7 @@ instance (u : «第十七条の二_業務») : Decidable («第十七条の二�
 
 /-- 第十四項: 法第十六条の二第一項第十二号に規定する内閣府令で定めるもの（特定子会社）は、次に掲げる業務及びこれらに附帯
 する業務を専ら営む会社とする。 -/
-@[provision "17_2/14", term "法第十六条の二第一項第十二号に規定する内閣府令で定めるもの（特定子会社）"
+@[provision "17_2/14", term "法第十六条の二第一項第十二号に規定する内閣府令で定めるもの" context "特定子会社"
     en "specified subsidiary companies under Article 16-2(1)(xii) of the Act", defines «銀行法».«特定子会社»]
 def «第十七条の二第十四項の会社» (c : «第十七条の二_会社») : Prop :=
   c.«第十七条の二_営む業務» ≠ [] ∧
@@ -1874,8 +1906,7 @@ instance (c : «第十七条の二_会社») : Decidable («第十七条の二�
   unfold «第十七条の二第十五項第二号の持株会社»; infer_instance
 
 /-- 第十五項: 法第十六条の二第一項第十六号に規定する内閣府令で定めるものは、次に掲げるものとする。 -/
-@[provision "17_2/15", term "法第十六条の二第一項第十六号に規定する内閣府令で定める持株会社"
-    en "holding companies specified under Article 16-2(1)(xvi) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
+@[provision "17_2/15", term "法第十六条の二第一項第十六号に規定する内閣府令で定めるもの" en "holding companies specified under Article 16-2(1)(xvi) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
 def «第十七条の二第十五項の持株会社» (c : «第十七条の二_会社») : Prop :=
   «第十七条の二第十五項第一号の持株会社» c ∨ «第十七条の二第十五項第二号の持株会社» c
 

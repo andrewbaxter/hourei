@@ -219,6 +219,8 @@ pub enum Decl {
 pub struct DeclExport {
     #[serde(default)]
     pub applies: Option<Application>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aspects: Vec<String>,
     #[serde(default)]
     pub defines: Vec<Definition>,
     #[serde(default)]
@@ -232,6 +234,8 @@ pub struct DeclExport {
     pub kind: String,
     pub module: String,
     pub name: String,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub party: bool,
     #[serde(default)]
     pub provision: Option<Provision>,
     #[serde(default)]
@@ -673,6 +677,10 @@ pub enum FieldKind {
     Record {
         ty: String,
         fields: Vec<FormField>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        party: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        term: Option<Term>,
     },
 }
 
@@ -680,6 +688,8 @@ pub enum FieldKind {
 #[serde(rename_all = "camelCase")]
 pub struct FieldTerm {
     pub decl: String,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub direct: bool,
     #[serde(default)]
     pub provision: Option<Provision>,
     pub term: Term,
@@ -692,6 +702,8 @@ fn first_ir_version() -> u32 {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FormField {
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub aspect: bool,
     #[serde(default)]
     pub doc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -924,6 +936,10 @@ pub enum SourceKind {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Term {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paraphrase: Option<String>,
     pub source: String,
     pub status: TermStatus,
     #[serde(default)]

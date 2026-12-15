@@ -46,6 +46,7 @@ structure «第五十二条の四十三_交付を受けた財産の管理» wher
   委任）。 -/
   «第五十二条の四十三_内閣府令で定めるところにより固有財産と分別して管理している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_43/1", term "顧客から金銭その他の財産の交付を受けた" en "has received money or other property from a customer"] «銀行法».«第五十二条の四十三_交付を受けた財産の管理».«第五十二条の四十三_顧客から金銭その他の財産の交付を受けた»
 
 /-- 第一項: 銀行代理業者による財産の管理に関する事実。 -/
 @[provision "52_43/1"]
@@ -88,7 +89,7 @@ def «第五十二条の四十三_分別管理の内容» (x : «第五十二条
 
 /-- 第一項: 銀行代理業者は、銀行代理行為に関して顧客から金銭その他の財産の交付を受けた場合には、内閣府令で
 定めるところにより、自己の固有財産と分別して管理しなければならない。 -/
-@[provision "52_43/1", term "銀行代理業者の分別管理" en "segregated management by bank agent"]
+@[provision "52_43/1", term "銀行代理業者の分別管理" paraphrase "自己の固有財産と分別して管理しなければならない" en "segregated management by bank agent"]
 def «第五十二条の四十三第一項_分別管理義務» (x : «第五十二条の四十三_銀行代理業者の財産の管理») :
     Option Deadline :=
   if «銀行代理業者» x.«第五十二条の四十三の関係者» x.«第五十二条の四十三の交付を受けた者» then
@@ -96,8 +97,7 @@ def «第五十二条の四十三第一項_分別管理義務» (x : «第五十
   else none
 
 /-- 第一項: 内閣府令で定めるところにより自己の固有財産と分別して管理する（方法は内閣府令に委任）。 -/
-@[provision "52_43/1", term "内閣府令で定めるところによる分別管理（銀行代理業者）"
-    en "segregated management as specified by Cabinet Office Order (bank agent)" status "delegated"]
+@[provision "52_43/1", term "内閣府令で定めるところにより、自己の固有財産と分別して管理" en "segregated management as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の四十三_内閣府令で定めるところにより分別して管理»
     (x : «第五十二条の四十三_交付を受けた財産の管理») : Prop :=
   x.«第五十二条の四十三_内閣府令で定めるところにより固有財産と分別して管理している» = true

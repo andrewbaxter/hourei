@@ -165,7 +165,7 @@ structure «第二十二条の二_会社分割に関する他の法律の事実�
   deriving Repr, DecidableEq
 
 /-- 第二十二条の二の判断に必要な、銀行がする一の会社分割の認可の申請に関する事実。 -/
-@[provision "22_2/1", term "会社分割の認可の申請" en "application for authorization of a company split"]
+@[provision "22_2/1", term "会社分割の認可の申請" paraphrase "会社分割の認可を受けようとするとき" en "application for authorization of a company split"]
 structure «第二十二条の二の認可の申請» where
   /-- 法第三十条第二項の事実（会社分割の当事者、会社分割が係る業務、認可）。 -/
   «第二十二条の二_会社分割の事実» : «第三十条第二項の会社分割の事実»
@@ -203,6 +203,15 @@ structure «第二十二条の二の認可の申請» where
   /-- 認可申請書に添付した書面。 -/
   «第二十二条の二_認可申請書に添付した書面» : List «第二十二条の二の書面»
   deriving Repr, DecidableEq
+attribute [provision "22_2/1", term "会社分割の効力が生ずる日" paraphrase "会社分割の認可を受けようとするとき" en "date on which the company split takes effect"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_会社分割の効力が生ずる日»
+attribute [provision "22_2/1/6", term "会社法第七百八十四条の二、第七百九十六条の二又は第八百五条の二の規定による請求をした株主がある" en "has shareholders who made a demand under Article 784-2, 796-2 or 805-2 of the Companies Act"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_会社分割をやめることの請求をした株主がある»
+attribute [provision "22_2/1/6_2", term "公告を官報のほか時事に関する事項を掲載する日刊新聞紙又は電子公告によつてした" en "made the public notice in a daily newspaper or by electronic public notice in addition to the Official Gazette"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_公告を官報のほか日刊新聞紙又は電子公告によつてした»
+attribute [provision "22_2/1/6_2", term "異議を述べた債権者がある" en "has creditors who raised objections"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_会社分割に異議を述べた債権者がある»
+attribute [provision "22_2/1/7", term "株式の併合をする" en "carries out a share consolidation"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_会社分割に当たり株式の併合をする»
+attribute [provision "22_2/1/7_2", term "会社分割をする会社が新株予約権を発行している" en "the company carrying out the split has issued share options"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_会社分割をする会社が新株予約権を発行している»
+attribute [provision "22_2/1", term "認可申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_認可申請書を提出した先»
+attribute [provision "22_2/1", term "認可申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date on which the application was submitted"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_認可申請書を提出した日»
+attribute [provision "22_2/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第二十二条の二の認可の申請».«第二十二条の二_認可申請書に添付した書面»
 
 /-! ## 用語 -/
 
@@ -476,7 +485,7 @@ def «第二十二条の二第一項第十一号の書面» (x : «第二十二�
 
 /-- 第十一号の二: 他業銀行業高度化等会社（第十七条の五第三項: 法第十六条の二第一項第十五号に掲げる会社（第十七条の
 四の三に規定する会社及び外国の会社を除く。））。会社分割の後の関係者と事実 f の会社 c について判断する。 -/
-@[provision "22_2/1/11_2", term "他業銀行業高度化等会社（第二十二条の二）"
+@[provision "22_2/1/11_2", term "他業銀行業高度化等会社" context "第二十二条の二"
     en "other-business banking advancement company (Article 22-2)"]
 def «第二十二条の二_他業銀行業高度化等会社» (x : «第二十二条の二の認可の申請») (c : «主体») (f : «会社の事実») :
     Prop :=
@@ -490,7 +499,7 @@ instance (x : «第二十二条の二の認可の申請») (c : «主体») (f :
 
 /-- 第十一号の二: 外国の銀行業高度化等会社（法第十六条の二第一項第十五号に掲げる会社であつて外国の会社であるもの）。
 会社分割の後の関係者と事実 f の会社 c について判断する。 -/
-@[provision "22_2/1/11_2", term "外国の銀行業高度化等会社（第二十二条の二）"
+@[provision "22_2/1/11_2", term "外国の銀行業高度化等会社" context "第二十二条の二"
     en "foreign banking advancement company (Article 22-2)"]
 def «第二十二条の二_外国の銀行業高度化等会社» (x : «第二十二条の二の認可の申請») (c : «主体») (f : «会社の事実») :
     Prop :=
@@ -608,8 +617,7 @@ instance (x : «第二十二条の二の認可の申請») : Decidable («第二
 
 /-- 第一項: 銀行は、法第三十条第二項の規定による会社分割の認可を受けようとするときは、認可申請書に次に掲げる書面を
 添付して金融庁長官等に提出しなければならない。認可を要する会社分割の効力が生ずる日までに（あらかじめ）提出する。 -/
-@[provision "22_2/1", term "会社分割の認可申請書の提出義務"
-    en "duty to file the application for authorization of a company split"]
+@[provision "22_2/1", term "会社分割の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a company split"]
 def «第二十二条の二第一項の提出義務» (x : «第二十二条の二の認可の申請») : Option Deadline :=
   if «第二十二条の二第一項の認可を受けようとする» x then
     some (.inAdvanceOf x.«第二十二条の二_会社分割の効力が生ずる日»)

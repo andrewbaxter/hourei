@@ -41,6 +41,9 @@ structure «第三十四条の五十八の帳簿書類» where
   /-- 帳簿書類を廃棄した日（保存をやめた日）。保存を続けているときは `none`。 -/
   «第三十四条の五十八_帳簿書類を廃棄した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_58/1", term "帳簿書類を作成した" paraphrase "所属銀行ごとに作成し" en "has prepared the books and documents"] «銀行法施行規則».«第三十四条の五十八の帳簿書類».«第三十四条の五十八_帳簿書類を作成した»
+attribute [provision "34_58/1/1", term "作成の日" en "date of preparation of the books and documents"] «銀行法施行規則».«第三十四条の五十八の帳簿書類».«第三十四条の五十八_帳簿書類の作成の日»
+attribute [provision "34_58/1", term "保存をやめた日" paraphrase "当該各号に定める期間保存しなければならない" en "date on which retention of the books and documents ended"] «銀行法施行規則».«第三十四条の五十八の帳簿書類».«第三十四条の五十八_帳簿書類を廃棄した日»
 
 /-- 第一項: 一の所属銀行について作成する帳簿書類（所属銀行ごとに作成する。）。 -/
 @[provision "34_58/1"]
@@ -64,6 +67,10 @@ structure «第三十四条の五十八の所属銀行ごとの帳簿書類» wh
   /-- 第三号: 当該書面に記録した媒介を行つた日。 -/
   «第三十四条の五十八_書面に記録した媒介を行つた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_58/1", term "所属銀行" en "principal bank to which the books and documents relate"] «銀行法施行規則».«第三十四条の五十八の所属銀行ごとの帳簿書類».«第三十四条の五十八_帳簿書類に係る所属銀行»
+attribute [provision "34_58/1", term "法第二条第十四項各号に規定する契約の締結の代理を行う" paraphrase "法第二条第十四項各号に規定する契約の締結の代理を行わない" en "acts as agent for the conclusion of contracts specified in the items of Article 2(14) of the Act"] «銀行法施行規則».«第三十四条の五十八の所属銀行ごとの帳簿書類».«第三十四条の五十八_所属銀行について契約の締結の代理を行う»
+attribute [provision "34_58/1/3", term "顧客に対して契約の締結の媒介を行つた" paraphrase "銀行代理業に係る顧客に対して行つた法第二条第十四項各号に規定する契約の締結の媒介" en "has acted as intermediary for the conclusion of contracts with customers"] «銀行法施行規則».«第三十四条の五十八の所属銀行ごとの帳簿書類».«第三十四条の五十八_所属銀行について顧客に対して契約の締結の媒介を行つた»
+attribute [provision "34_58/1/3", term "当該媒介を行つた日" en "date on which the intermediation was performed"] «銀行法施行規則».«第三十四条の五十八の所属銀行ごとの帳簿書類».«第三十四条の五十八_書面に記録した媒介を行つた日»
 
 /-- 第三十四条の五十八の判断に必要な事実: 帳簿書類を作成し保存すべき者と、所属銀行ごとの帳簿書類。 -/
 @[provision "34_58/1"]
@@ -122,8 +129,7 @@ instance (bk : «第三十四条の五十八の帳簿書類») («起算日» : 
 /-- 第一項: 銀行代理業者は、法第五十二条の四十九の規定により、銀行代理業の処理及び計算を明らかにするため、各号に
 定める帳簿書類を所属銀行ごとに作成し、当該各号に定める期間保存しなければならない。期限の定めがないので、銀行
 代理業者である間、継続して負う義務とする。 -/
-@[provision "34_58/1", term "銀行代理業に関する帳簿書類の作成及び保存（施行規則）"
-    en "preparation and retention of books and documents of bank agency services (Ordinance)"]
+@[provision "34_58/1", term "帳簿書類の作成及び保存" context "施行規則" paraphrase "所属銀行ごとに作成し、当該各号に定める期間保存しなければならない" en "preparation and retention of books and documents for bank agency services"]
 def «第三十四条の五十八第一項の作成保存義務» (x : «第三十四条の五十八の事実») : Option Deadline :=
   if «第三十四条の五十八_帳簿書類を作成する銀行代理業者» x then some .continuing else none
 
@@ -134,7 +140,7 @@ def «第三十四条の五十八第一項の作成保存義務» (x : «第三�
 def «第三十四条の五十八第一項第一号の保存期間» : Period := .years 5
 
 /-- 第一項第一号: 総勘定元帳を作成し、作成の日から五年間保存した（契約の締結の代理を行う場合に限る。）。 -/
-@[provision "34_58/1/1", term "総勘定元帳（銀行代理業）" en "general ledger (bank agency services)"]
+@[provision "34_58/1/1", term "総勘定元帳" context "銀行代理業" en "general ledger (bank agency services)"]
 def «第三十四条の五十八第一項第一号_総勘定元帳を作成し保存した»
     (r : «第三十四条の五十八の所属銀行ごとの帳簿書類») : Prop :=
   «第三十四条の五十八_契約の締結の代理を行う場合» r →
@@ -184,7 +190,7 @@ def «第三十四条の五十八第一項第三号の保存期間» : Period :=
 
 /-- 第一項第三号: 銀行代理業に係る顧客に対して法第二条第十四項各号に規定する契約の締結の媒介を行つたときは、
 その内容を記録した書面を作成し、当該媒介を行つた日から五年間保存した。 -/
-@[provision "34_58/1/3", term "契約の締結の媒介の内容を記録した書面（銀行代理業）"
+@[provision "34_58/1/3", term "契約の締結の媒介の内容を記録した書面" context "銀行代理業"
     en "document recording intermediation of contracts (bank agency services)"]
 def «第三十四条の五十八第一項第三号_媒介の内容を記録した書面を作成し保存した»
     (r : «第三十四条の五十八の所属銀行ごとの帳簿書類») : Prop :=
@@ -238,8 +244,7 @@ instance (x : «第三十四条の五十八の事実») :
 
 /-- 法第五十二条の四十九の内閣府令で定めるところにより帳簿書類を作成し保存している: 銀行代理業者が、所属銀行
 ごとに、第一項各号の帳簿書類を作成して各号に定める期間保存している。 -/
-@[provision "34_58/1", term "法第五十二条の四十九の内閣府令で定めるところによる帳簿書類の作成及び保存"
-    en "preparation and retention of books as specified under Article 52-49 of the Act", defines «銀行法».«第五十二条の四十九_内閣府令で定めるところによる»]
+@[provision "34_58/1", term "帳簿書類を所属銀行ごとに作成し保存している" paraphrase "所属銀行ごとに作成し、当該各号に定める期間保存" en "has prepared books and documents for each principal bank and retained them for the specified periods", defines «銀行法».«第五十二条の四十九_内閣府令で定めるところによる»]
 def «第三十四条の五十八_内閣府令で定めるところにより作成し保存している» (x : «第三十四条の五十八の事実») :
     Prop :=
   «第三十四条の五十八_帳簿書類を作成する銀行代理業者» x ∧

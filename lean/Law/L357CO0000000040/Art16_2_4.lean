@@ -37,6 +37,7 @@ structure «第十六条の二の四_交付する金銭等» where
   /-- 当該金銭等が当該銀行持株会社の株式等（会社法第百七条第二項第二号ホに規定する株式等）であるか。 -/
   «第十六条の二の四_当該銀行持株会社の株式等に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_2_4/1/2/2", term "交付する金銭等の帳簿価額" paraphrase "吸収分割会社に対して交付する金銭等" en "book value of the money, etc. delivered"] «銀行法施行令».«第十六条の二の四_交付する金銭等».«第十六条の二の四_交付する金銭等の帳簿価額»
 
 /-- 第一項第一号: 当該会社分割により当該銀行持株会社が事業の一部を承継させる場合の額（第二項により、
 いずれも当該会社分割の直前における帳簿価額）。 -/
@@ -47,6 +48,8 @@ structure «第十六条の二の四_承継させる会社分割の額» where
   /-- 当該会社分割により承継させる負債の額（直前における帳簿価額、円）。 -/
   «第十六条の二の四_承継させる負債の直前の帳簿価額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "16_2_4/1/1", term "承継させる資産の額" paraphrase "承継させる資産又は負債の額" en "book value of the assets transferred, immediately before the company split"] «銀行法施行令».«第十六条の二の四_承継させる会社分割の額».«第十六条の二の四_承継させる資産の直前の帳簿価額»
+attribute [provision "16_2_4/1/1", term "承継させる負債の額" paraphrase "承継させる資産又は負債の額" en "book value of the liabilities transferred, immediately before the company split"] «銀行法施行令».«第十六条の二の四_承継させる会社分割の額».«第十六条の二の四_承継させる負債の直前の帳簿価額»
 
 /-- 第一項第二号: 当該会社分割（吸収分割）により当該銀行持株会社が吸収分割会社（会社法第七百五十八条
 第一号）の事業の一部を承継する場合の額。 -/
@@ -63,6 +66,8 @@ structure «第十六条の二の四_承継する会社分割の額» where
   /-- 第二号ロ: 当該銀行持株会社が吸収分割会社に対して交付する金銭等。 -/
   «第十六条の二の四_吸収分割会社に対して交付する金銭等» : List «第十六条の二の四_交付する金銭等»
   deriving Repr, DecidableEq
+attribute [provision "16_2_4/1/2", term "承継する資産の額" paraphrase "承継する資産又は負債の額" en "book value to be assigned to the assets succeeded to in the company split"] «銀行法施行令».«第十六条の二の四_承継する会社分割の額».«第十六条の二の四_承継する資産の付すこととなる帳簿価額»
+attribute [provision "16_2_4/1/2", term "承継する負債の額" paraphrase "承継する資産又は負債の額" en "book value to be assigned to the liabilities succeeded to in the company split"] «銀行法施行令».«第十六条の二の四_承継する会社分割の額».«第十六条の二の四_承継する負債の付すこととなる帳簿価額»
 
 /-- 第一項柱書: 当該会社分割における当該銀行持株会社の立場（当該会社分割により事業の一部を承継させるか、
 承継するか、そのいずれでもない（事業の全部を承継させる等）か。互いに排他的である。）。 -/
@@ -90,6 +95,10 @@ structure «第十六条の二の四の事実» where
   /-- 当該会社分割における当該銀行持株会社の立場と額。 -/
   «第十六条の二の四_立場» : «第十六条の二の四_当該銀行持株会社の立場»
   deriving Repr, DecidableEq
+attribute [provision "16_2_4/1/1", term "当該銀行持株会社" en "bank holding company concerned"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_当該銀行持株会社の番号»
+attribute [provision "16_2_4/2", term "総資産の額" paraphrase "総資産若しくは総負債の額" en "book value of total assets immediately before the company split"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_当該銀行持株会社の総資産の直前の帳簿価額»
+attribute [provision "16_2_4/2", term "総負債の額" paraphrase "総資産若しくは総負債の額" en "book value of total liabilities immediately before the company split"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_当該銀行持株会社の総負債の直前の帳簿価額»
+attribute [provision "16_2_4/1", term "会社分割における立場" paraphrase "事業の一部を承継させ、又は承継する" en "role in the company split"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_立場»
 
 /-! ## 第二項 額の基準 -/
 
@@ -221,8 +230,7 @@ instance (x : «第十六条の二の四の事実») : Decidable («第十六条
 /-- 第一項: 法第五十二条の三十五第二項に規定する政令で定めるもの（金融庁長官の認可を要しない会社分割）は、
 銀行持株会社を当事者とする会社分割（事業の一部を承継させ、又は承継するものに限る。）で、次に掲げるもの
 （第一号又は第二号）とする。 -/
-@[provision "16_2_4/1", term "認可を要しない銀行持株会社に係る会社分割"
-    en "company splits of a bank holding company not requiring authorization"]
+@[provision "16_2_4/1", term "政令で定めるもの" context "銀行持株会社に係る会社分割で金融庁長官の認可を要しないもの" en "company splits of a bank holding company not requiring authorization"]
 def «第十六条の二の四第一項の会社分割» (x : «第十六条の二の四の事実») : Prop :=
   «第十六条の二の四_銀行持株会社を当事者とする会社分割» x ∧
     («第十六条の二の四第一項第一号の会社分割» x ∨ «第十六条の二の四第一項第二号の会社分割» x)

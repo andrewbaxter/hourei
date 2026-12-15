@@ -52,14 +52,13 @@ structure «第五十二条の十一の報告徴求の事実» where
   /-- 求めが、その必要の限度においてのものであるか（判断を要する事項）。 -/
   «第五十二条の十一_求めがその必要の限度においてのものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_11/1", term "報告又は資料の提出の別" paraphrase "報告又は資料の提出" en "whether reports or materials are requested"] «銀行法».«第五十二条の十一の報告徴求の事実».«第五十二条の十一_求めの別»
 
 /-! ## 判断を要する事項 -/
 
 /-- 第五十二条の十一: 銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき（判断を要する
 事項）。 -/
-@[provision "52_11/1", term "銀行主要株主からの報告徴求について特に必要があると認めるとき"
-    en "when deemed particularly necessary for requiring reports from a bank major shareholder"
-    status "open"]
+@[provision "52_11/1", term "特に必要があると認める" context "第五十二条の十一" en "deems it particularly necessary" status "open"]
 def «第五十二条の十一の特に必要があると認める» (x : «第五十二条の十一の報告徴求の事実») : Prop :=
   x.«第五十二条の十一_特に必要があると認めた» = true
 
@@ -68,7 +67,7 @@ instance (x : «第五十二条の十一の報告徴求の事実») :
   unfold «第五十二条の十一の特に必要があると認める»; infer_instance
 
 /-- 第五十二条の十一: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_11/1", term "その必要の限度において（第五十二条の十一）"
+@[provision "52_11/1", term "その必要の限度において" context "第五十二条の十一"
     en "to the extent necessary (Article 52-11)" status "open"]
 def «第五十二条の十一の必要の限度において» (x : «第五十二条の十一の報告徴求の事実») : Prop :=
   x.«第五十二条の十一_求めがその必要の限度においてのものである» = true
@@ -106,8 +105,7 @@ instance (x : «第五十二条の十一の報告徴求の事実») : Decidable 
 /-- 第五十二条の十一: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため特に必要があると認める
 ときは、その必要の限度において、当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主に対し、
 当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求めることができる。 -/
-@[provision "52_11/1", term "銀行主要株主による報告又は資料の提出"
-    en "reports or submission of materials by bank major shareholders"]
+@[provision "52_11/1", term "参考となるべき報告又は資料の提出を求めることができる" en "may request reports or materials for reference"]
 def «第五十二条の十一_報告又は資料の提出を求めることができる» (x : «第五十二条の十一の報告徴求の事実») :
     Prop :=
   «第五十二条の十一の相手方» x ∧

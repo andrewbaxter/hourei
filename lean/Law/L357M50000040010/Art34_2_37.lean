@@ -51,6 +51,13 @@ structure «第三十四条の二の三十七の外国銀行代理行為» where
   /-- 第四号: 顧客の取引の相手方となる所属外国銀行の商号又は名称を顧客に明らかにしたか。 -/
   «取引の相手方となる所属外国銀行の商号又は名称を明らかにした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_37/1/1", term "外国銀行代理行為に関して顧客から金銭その他の財産の交付を受ける" en "receives money or other property from the customer in connection with the foreign bank agency act"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«外国銀行代理行為に関して顧客から金銭その他の財産の交付を受ける»
+attribute [provision "34_2_37/1/1", term "所属外国銀行からの権限の付与がある旨を明らかにした" paraphrase "当該交付を受けることについての所属外国銀行からの権限の付与がある旨" en "has made clear to the customer that it has been granted authority by the affiliated foreign bank to receive the property"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«財産の交付を受けることについての所属外国銀行からの権限の付与がある旨を明らかにした»
+attribute [provision "34_2_37/1/2", term "顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる" en "the fee payable by the customer differs from the fee payable to another affiliated foreign bank for the same type of contract"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«顧客が支払うべき手数料と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる»
+attribute [provision "34_2_37/1/2", term "手数料が異なる旨を明らかにした" paraphrase "手数料が異なるときは、その旨" en "has made clear to the customer that the fees differ"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«所属外国銀行間で手数料が異なる旨を明らかにした»
+attribute [provision "34_2_37/1/3", term "同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている" en "acts as agent or intermediary in concluding the same type of contract for another affiliated foreign bank"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている»
+attribute [provision "34_2_37/1/3", term "同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている旨を明らかにした" paraphrase "他の所属外国銀行のために行つているときは、その旨" en "has made clear to the customer that it acts as agent or intermediary for another affiliated foreign bank in the same type of contract"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«他の所属外国銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
+attribute [provision "34_2_37/1/4", term "取引の相手方となる所属外国銀行の商号又は名称を明らかにした" paraphrase "顧客の取引の相手方となる所属外国銀行の商号又は名称" en "has made clear the trade name or name of the affiliated foreign bank that is the customer's counterparty"] «銀行法施行規則».«第三十四条の二の三十七の外国銀行代理行為».«取引の相手方となる所属外国銀行の商号又は名称を明らかにした»
 
 /-- 法第五十二条の二第一項: 外国銀行代理業務の委託を受ける旨の契約の相手方である外国銀行（所属外国銀行）の
 数（同項の定義に当たる委託契約の相手方の番号を重複なく数える。）。 -/
@@ -175,8 +182,7 @@ instance (x : «第三十四条の二の三十七の外国銀行代理行為») 
 
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号に規定する内閣府令で定める
 事項は、次に掲げる事項とする。各号の事項のうち要件に該当するもののすべてを顧客に明らかにした。 -/
-@[provision "34_2_37/1", term "法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号の内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) as applied by Art. 52-2-10"]
+@[provision "34_2_37/1", term "法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) as applied by Art. 52-2-10"]
 def «第三十四条の二の三十七の明示事項をすべて明らかにした» (x : «第三十四条の二の三十七の外国銀行代理行為») :
     Prop :=
   «第三十四条の二の三十七第一号の事項を明らかにした» x ∧

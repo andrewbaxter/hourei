@@ -66,6 +66,14 @@ structure «第三十四条の六十三の二十六の預託» where
   /-- 第四号: 当該金銭を交付する相手方の番号。 -/
   «預託を受けた金銭の交付先の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "34_63_26/1/1", term "金融機関の別" paraphrase "銀行等" en "type of financial institution"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受ける者の第四条の二の金融機関の別»
+attribute [provision "34_63_26/1/1", term "銀行等が業として行う" en "is carried out by a bank, etc. as its business"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けることを業として行う»
+attribute [provision "34_63_26/1/2", term "信託会社等が信託業として行う" en "is carried out by a trust company, etc. as trust business"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けることを信託業として行う»
+attribute [provision "34_63_26/1/3", term "資金移動業者が資金移動業として行う" en "is carried out by a funds transfer service provider as funds transfer business"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けることを資金移動業として行う»
+attribute [provision "34_63_26/1/4", term "顧客から金銭の預託を受けた" en "is a deposit of money received from a customer"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«顧客から預託を受ける財産が金銭である»
+attribute [provision "34_63_26/1/4", term "預託を受けた後直ちに、当該金銭を自己の固有財産と区分して管理する" paraphrase "当該金銭を自己の固有財産と区分して管理し" en "manages the money separately from its own property immediately after receiving the deposit"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けた後直ちに金銭を固有財産と区分して管理する»
+attribute [provision "34_63_26/1/4", term "預託を受けた後直ちに、当該金銭を委託銀行に交付する" paraphrase "委託銀行に交付する" en "delivers the money to the entrusting bank immediately after receiving the deposit"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けた後直ちに金銭を交付する»
+attribute [provision "34_63_26/1/4", term "金銭の交付先" paraphrase "委託銀行に交付する" en "recipient of the money"] «銀行法施行規則».«第三十四条の六十三の二十六の預託».«預託を受けた金銭の交付先の番号»
 
 /-! ## 借用概念 -/
 
@@ -100,7 +108,7 @@ instance (x : «第三十四条の六十三の二十六の預託») :
 
 /-- 第二号（第三十四条の六十三の二十三第二号）: 預託を受ける者が信託会社等（信託業法第二条第二項に規定する
 信託会社及び同条第六項に規定する外国信託会社）である。 -/
-@[provision "34_63_26/1/2", term "信託会社等（第三十四条の六十三の二十三第二号）"
+@[provision "34_63_26/1/2", term "信託会社等" context "第三十四条の六十三の二十三第二号"
     en "trust companies, etc. (Art. 34-63-23(ii))"]
 def «第三十四条の六十三の二十六の信託会社等» (x : «第三十四条の六十三の二十六の預託») : Prop :=
   («会社» x.«預託を受ける者» ∧ «信託会社» x.«預託を受ける会社の事実») ∨
@@ -172,8 +180,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の二十六の�
 
 /-- 第一項: 法第五十二条の六十の十三ただし書に規定する内閣府令で定める場合（顧客の保護に欠けるおそれが少ない
 場合）は、次に掲げる場合とする。 -/
-@[provision "34_63_26/1", term "顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合（金銭等の預託）"
-    en "cases specified by Cabinet Office Ordinance where customer protection is unlikely to be impaired (deposit of money, etc.)"]
+@[provision "34_63_26/1", term "内閣府令で定める場合" context "第三十四条の六十三の二十六" en "cases specified by Cabinet Office Ordinance where customer protection is unlikely to be impaired (deposit of money, etc.)"]
 def «第三十四条の六十三の二十六の内閣府令で定める場合» (w : «関係者») (x : «第三十四条の六十三の二十六の預託») :
     Prop :=
   «第三十四条の六十三の二十六の電子決済等取扱業に関する預託» w x ∧

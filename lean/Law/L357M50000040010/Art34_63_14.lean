@@ -52,6 +52,9 @@ structure «第三十四条の六十三の十四の事実» where
   /-- 当該説明の方法。 -/
   «第三十四条の六十三の十四_説明の方法» : «第三十四条の六十三の十四_説明の方法»
   deriving Repr, DecidableEq
+attribute [provision "34_63_14/1", term "行為を行う日" paraphrase "法第二条第十七項各号に掲げる行為を行う" en "date on which the act is conducted"] «銀行法施行規則».«第三十四条の六十三の十四の事実».«第三十四条の六十三の十四_行為を行う日»
+attribute [provision "34_63_14/1", term "銀行が営むものではないことの説明を行つた日" paraphrase "銀行が営むものではないことの説明を行わなければ" en "date on which the explanation that the business is not conducted by a bank was given"] «銀行法施行規則».«第三十四条の六十三の十四の事実».«第三十四条の六十三の十四_銀行が営むものではないことの説明を行つた日»
+attribute [provision "34_63_14/1", term "説明の方法" paraphrase "その他の適切な方法" en "method of the explanation"] «銀行法施行規則».«第三十四条の六十三の十四の事実».«第三十四条の六十三の十四_説明の方法»
 
 /-! ## 第一項 -/
 
@@ -80,8 +83,7 @@ instance (m : «第三十四条の六十三の十四_説明の方法») : Decida
 
 /-- 第一項（義務の内容）: 行為を行う日までに（あらかじめ）、適切な方法により、電子決済等取扱業者の業務を銀行が
 営むものではないことの説明を行つた。説明をする者の地位は問わない。 -/
-@[provision "34_63_14/1", term "銀行が営む業務との誤認を防止するための説明"
-    en "explanation that the business is not conducted by a bank"]
+@[provision "34_63_14/1", term "あらかじめ、適切な方法により銀行が営むものではないことの説明を行つた" paraphrase "電子決済等取扱業者の業務を銀行が営むものではないことの説明" en "has explained in advance, by an appropriate method, that the business is not conducted by a bank"]
 def «第三十四条の六十三の十四_あらかじめ適切な方法で説明を行つた» (x : «第三十四条の六十三の十四の事実») : Prop :=
   (∃ f ∈ x.«第三十四条の六十三の十四_銀行が営むものではないことの説明を行つた日».toList,
     (Deadline.inAdvanceOf x.«第三十四条の六十三の十四_行為を行う日»).metBy f false = true) ∧
@@ -95,8 +97,7 @@ instance (x : «第三十四条の六十三の十四の事実») :
 には、あらかじめ、当該顧客に対し、インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法
 その他の適切な方法により、電子決済等取扱業者の業務を銀行が営むものではないことの説明を行わなければならない。
 期限は行為を行う日（あらかじめ）。 -/
-@[provision "34_63_14/1", term "電子決済等取扱業者の銀行が営むものではないことの説明義務"
-    en "electronic payment handler's duty to explain that its business is not banking"]
+@[provision "34_63_14/1", term "電子決済等取扱業者の業務を銀行が営むものではないことの説明" en "electronic payment handler's duty to explain that its business is not banking"]
 def «第三十四条の六十三の十四の説明義務» (w : «関係者») (x : «第三十四条の六十三の十四の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«第三十四条の六十三の十四_行為を行う者» ∧

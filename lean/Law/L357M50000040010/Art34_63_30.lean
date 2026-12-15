@@ -35,6 +35,7 @@ structure «第三十四条の六十三の三十の交付する書面» where
   «第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_30/1", term "承諾を行つた電子決済等取扱業者のみから対象契約に関して特定投資家以外の顧客として取り扱われることになる旨を記載した" paraphrase "特定投資家以外の顧客として取り扱われることになる旨" en "has stated that the applicant will be treated as a customer other than a professional investor only by the electronic payment handling service provider that gave consent"] «銀行法施行規則».«第三十四条の六十三の三十の交付する書面».«第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した»
 
 /-- 第三十四条の六十三の三十: 電子決済等取扱業者の交付する書面を、銀行についての第十四条の十一の七の書面として
 読む（承諾を行つた「銀行」を「電子決済等取扱業者」と読む。）。 -/
@@ -50,8 +51,7 @@ def «第三十四条の六十三の三十_第十四条の十一の七の書面�
 申出者をいう。）は、同条第二項の規定による承諾を行つた電子決済等取扱業者のみから対象契約（同項に規定する対象契約
 をいう。）に関して特定投資家以外の顧客として取り扱われることになる旨とする。書面にその旨を記載した（第十四条の
 十一の七と同じ。）。 -/
-@[provision "34_63_30/1", term "特定投資家以外の顧客として取り扱う場合の書面のその他の記載事項（電子決済等取扱業者）"
-    en "other matters to be stated in the document on treatment as a non-professional investor (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第三項第四号の事項を記載した»]
+@[provision "34_63_30/1", term "特定投資家以外の顧客として取り扱われることになる旨" context "電子決済等取扱業者" en "statement that the applicant will be treated as a customer other than a professional investor", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第三項第四号の事項を記載した»]
 def «第三十四条の六十三の三十第一項の事項を記載した» (x : «第三十四条の六十三の三十の交付する書面») : Prop :=
   «第十四条の十一の七第一項の事項を記載した» («第三十四条の六十三の三十_第十四条の十一の七の書面» x)
 

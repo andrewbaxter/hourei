@@ -40,6 +40,8 @@ structure «銀行持株会社が経営を支配している法人の関係» wh
   /-- 経営を支配されている法人の番号。 -/
   «銀行持株会社に経営を支配されている法人の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "52_31/2", term "経営を支配している銀行持株会社" paraphrase "銀行持株会社がその経営を支配している法人" en "bank holding company controlling the management"] «銀行法».«銀行持株会社が経営を支配している法人の関係».«経営を支配している銀行持株会社の番号»
+attribute [provision "52_31/2", term "銀行持株会社がその経営を支配している法人" en "corporation whose management the bank holding company controls"] «銀行法».«銀行持株会社が経営を支配している法人の関係».«銀行持株会社に経営を支配されている法人の番号»
 
 /-- 第二項: 銀行持株会社の子法人等及び業務の委託を受けた者の判断に必要な、銀行持株会社と他の者との関係。 -/
 @[provision "52_31/2"]
@@ -70,7 +72,7 @@ instance (r : «第五十二条の三十一の子法人等及び業務の委託�
 
 /-- 第二項括弧書: 「子法人等」とは、子会社その他銀行持株会社がその経営を支配している法人として内閣府令で
 定めるものをいい、当該銀行を除く。c は、銀行 b を子会社とする銀行持株会社 h の子法人等である。 -/
-@[provision "52_31/2", term "子法人等（銀行持株会社）" en "subsidiary corporation, etc. (of a bank holding company)"]
+@[provision "52_31/2", term "子法人等" context "銀行持株会社" en "subsidiary corporation, etc. (of a bank holding company)"]
 def «銀行持株会社の子法人等» (w : «関係者») (r : «第五十二条の三十一の子法人等及び業務の委託の関係»)
     (h b c : «主体») : Prop :=
   («子会社» w h c ∨
@@ -130,13 +132,16 @@ structure «第五十二条の三十一の報告又は資料の提出の求め�
   /-- 第三項: 報告又は資料の提出を拒むことについて正当な理由があるか。 -/
   «第五十二条の三十一第三項_報告又は資料の提出を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_31/1", term "当該銀行の業務又は財産の状況に関し参考となるべきものである" paraphrase "当該銀行の業務又は財産の状況に関し参考となるべき" en "is relevant to the status of the business or property of the bank"] «銀行法».«第五十二条の三十一の報告又は資料の提出の求めの事実».«第五十二条の三十一_求めが業務又は財産の状況に関し参考となるべきものである»
+attribute [provision "52_31/2", term "第二十四条第一項の規定により銀行に対して報告又は資料の提出を求めている" paraphrase "第二十四条第一項の規定により銀行に対して報告又は資料の提出を求め" en "has requested the bank to submit reports or materials under Article 24(1)"] «銀行法».«第五十二条の三十一の報告又は資料の提出の求めの事実».«第五十二条の三十一_第二十四条第一項により当該銀行に求めている»
+attribute [provision "52_31/2", term "銀行に対する求めが当該銀行の業務又は財産の状況に関するものである" paraphrase "第二十四条第一項の規定により銀行に対して報告又は資料の提出を求め" en "the request to the bank concerns the status of its business or property"] «銀行法».«第五十二条の三十一の報告又は資料の提出の求めの事実».«第五十二条の三十一_当該銀行に対する求めが業務又は財産の状況に関するものである»
+attribute [provision "52_31/2", term "前項の規定により当該銀行を子会社とする銀行持株会社に対して報告又は資料の提出を求めている" paraphrase "前項の規定により当該銀行を子会社とする銀行持株会社に対して報告又は資料の提出を求め" en "has requested the bank holding company to submit reports or materials under the preceding paragraph"] «銀行法».«第五十二条の三十一の報告又は資料の提出の求めの事実».«第五十二条の三十一_前項により当該銀行持株会社に求めている»
+attribute [provision "52_31/1", term "銀行持株会社に対する求めが当該銀行の業務又は財産の状況に関し参考となるべきものである" paraphrase "当該銀行の業務又は財産の状況に関し参考となるべき" en "the request to the bank holding company is relevant to the status of the business or property of the bank"] «銀行法».«第五十二条の三十一の報告又は資料の提出の求めの事実».«第五十二条の三十一_当該銀行持株会社に対する求めが参考となるべきものである»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき（評価を要する概念）。 -/
-@[provision "52_31/1", term "銀行持株会社への求めについて銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき"
-    en "when deemed necessary to ensure the sound and appropriate management of a bank (request to its holding company)"
-    status "open"]
+@[provision "52_31/1", term "銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき" context "銀行持株会社への求め" en "when it is deemed necessary to ensure the sound and appropriate management of the bank" status "open"]
 def «第五十二条の三十一第一項の必要があると認める» (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») :
     Prop :=
   x.«第五十二条の三十一_健全かつ適切な運営を確保するため必要があると認めた» = true
@@ -160,8 +165,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
 /-- 第一項: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため必要があると認めるときは、当該銀行を
 子会社とする銀行持株会社に対し、当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求める
 ことができる。 -/
-@[provision "52_31/1", term "銀行持株会社に対する報告又は資料の提出の求め"
-    en "request to a bank holding company for reports or materials"]
+@[provision "52_31/1", term "銀行持株会社に対する報告又は資料の提出の求め" paraphrase "銀行持株会社に対し、当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求める" en "request to a bank holding company for reports or materials"]
 def «第五十二条の三十一第一項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の三十一第一項の相手方» x ∧
@@ -224,9 +228,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
   unfold «第五十二条の三十一第二項_銀行及び銀行持株会社に求める場合»; infer_instance
 
 /-- 第二項: 特に必要があると認めるとき（評価を要する概念）。 -/
-@[provision "52_31/2", term "銀行持株会社の子法人等等への求めについて特に必要があると認めるとき"
-    en "when deemed particularly necessary (request to subsidiaries or contractors of a bank holding company)"
-    status "open"]
+@[provision "52_31/2", term "特に必要があると認めるとき" context "銀行持株会社の子法人等等への求め" en "when it is deemed particularly necessary" status "open"]
 def «第五十二条の三十一第二項の特に必要があると認める» (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») :
     Prop :=
   x.«第五十二条の三十一_特に必要があると認めた» = true
@@ -236,7 +238,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
   unfold «第五十二条の三十一第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_31/2", term "その必要の限度において（第五十二条の三十一第二項）"
+@[provision "52_31/2", term "その必要の限度において" context "第五十二条の三十一第二項"
     en "to the extent necessary (Article 52-31(2))" status "open"]
 def «第五十二条の三十一第二項の必要の限度において» (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») :
     Prop :=
@@ -267,8 +269,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
 認めるときは、その必要の限度において、当該銀行持株会社の子法人等又は当該銀行持株会社から業務の委託を受けた者
 に対し、当該銀行又は当該銀行持株会社の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求めることが
 できる。 -/
-@[provision "52_31/2", term "銀行持株会社の子法人等等に対する報告又は資料の提出の求め"
-    en "request to subsidiary corporations or contractors of a bank holding company for reports or materials"]
+@[provision "52_31/2", term "銀行持株会社の子法人等等に対する報告又は資料の提出の求め" paraphrase "当該銀行又は当該銀行持株会社の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求めることができる" en "request to subsidiary corporations or contractors of a bank holding company for reports or materials"]
 def «第五十二条の三十一第二項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の三十一第二項_銀行及び銀行持株会社に求める場合» x ∧
@@ -284,7 +285,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
 /-! ## 第三項 -/
 
 /-- 第三項: 報告又は資料の提出を拒むことについての正当な理由（評価を要する概念）。 -/
-@[provision "52_31/3", term "正当な理由（第五十二条の三十一第三項）"
+@[provision "52_31/3", term "正当な理由" context "第五十二条の三十一第三項"
     en "justifiable grounds (Article 52-31(3))" status "open"]
 def «第五十二条の三十一第三項の正当な理由» (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») : Prop :=
   x.«第五十二条の三十一第三項_報告又は資料の提出を拒む正当な理由がある» = true
@@ -295,8 +296,7 @@ instance (x : «第五十二条の三十一の報告又は資料の提出の求�
 
 /-- 第三項: 銀行持株会社の子法人等又は当該銀行持株会社から業務の委託を受けた者は、正当な理由があるときは、
 前項の規定による報告又は資料の提出を拒むことができる。 -/
-@[provision "52_31/3", term "銀行持株会社の子法人等等による報告又は資料の提出の拒否"
-    en "refusal by subsidiaries or contractors of a bank holding company to submit reports or materials"]
+@[provision "52_31/3", term "報告又は資料の提出を拒むことができる" en "may refuse to submit reports or materials"]
 def «第五十二条の三十一第三項_提出を拒むことができる»
     (x : «第五十二条の三十一の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の三十一第二項_報告又は資料の提出を求めることができる» x ∧

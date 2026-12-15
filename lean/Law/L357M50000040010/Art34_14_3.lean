@@ -56,13 +56,14 @@ structure «第三十四条の十四の三の経営管理の内容» where
   限つて問う。 -/
   «銀行持株会社グループの再建計画を策定しその適正な実施を確保している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_14_3/2", term "体制を整備している銀行持株会社グループに属する会社の番号" paraphrase "当該銀行持株会社グループに属する会社" en "number of the group company for which the system is in place"] «銀行法施行規則».«第三十四条の十四の三の経営管理の内容».«銀行持株会社が職務の執行の法令適合を確保する体制を整備している会社の番号»
+attribute [provision "34_14_3/3", term "再建計画を策定し、その適正な実施を確保する" en "formulates the recovery plan of the bank holding company group and ensures its proper implementation"] «銀行法施行規則».«第三十四条の十四の三の経営管理の内容».«銀行持株会社グループの再建計画を策定しその適正な実施を確保している»
 
 /-! ## 第一項 方針 -/
 
 /-- 第一項第一号: 銀行持株会社グループの収支、資本の分配及び自己資本の充実に係る方針その他のリスク管理に
 係る方針（の策定及びその適正な実施の確保）。 -/
-@[provision "34_14_3/1/1", term "銀行持株会社グループのリスク管理に係る方針"
-    en "risk management policy of a bank holding company group"]
+@[provision "34_14_3/1/1", term "リスク管理に係る方針" en "risk management policy of a bank holding company group"]
 def «第三十四条の十四の三第一項第一号_リスク管理に係る方針» (x : «第三十四条の十四の三の経営管理の内容») :
     Prop :=
   x.«銀行持株会社グループのリスク管理に係る方針の策定及び適正な実施の確保を行つている»
@@ -101,8 +102,7 @@ instance (x : «第三十四条の十四の三の経営管理の内容») :
 銀行持株会社グループに属する会社の取締役、執行役、業務を執行する社員、会社法第五百九十八条第一項の職務を
 行うべき者その他これらの者に相当する者及び使用人の職務の執行が法令に適合することを確保するための体制と
 する。当該銀行持株会社グループに属するすべての会社についてその体制を整備している。 -/
-@[provision "34_14_3/2", term "銀行持株会社における職務の執行が法令に適合することを確保するための体制"
-    en "system of a bank holding company for ensuring that the execution of duties complies with laws"]
+@[provision "34_14_3/2", term "職務の執行が法令に適合することを確保するための体制" en "system of a bank holding company for ensuring that the execution of duties complies with laws"]
 def «第三十四条の十四の三第二項の体制の整備» (x : «第三十四条の十四の三の経営管理の内容») : Prop :=
   ∀ c ∈ x.«第三十四条の十四の三に係る業務の状況».«業務の状況に係る関係者».«主体»,
     («会社» c ∧
@@ -118,7 +118,7 @@ instance (x : «第三十四条の十四の三の経営管理の内容») :
 
 /-- 第三項括弧書: 再建計画（業務の運営又は財産の状況に関し改善が必要な場合における銀行持株会社グループの
 経営の再建のための計画）の策定が必要なものとして金融庁長官が指定した銀行持株会社グループである。 -/
-@[provision "34_14_3/3", term "銀行持株会社グループの再建計画" en "recovery plan of a bank holding company group"]
+@[provision "34_14_3/3", term "銀行持株会社グループの再建計画" paraphrase "銀行持株会社グループの経営の再建のための計画" en "recovery plan of a bank holding company group"]
 def «再建計画の策定が必要なものとして指定された銀行持株会社グループ» (x : «第三十四条の十四の三の経営管理の内容») :
     Prop :=
   x.«再建計画の策定が必要なものとして金融庁長官が指定した銀行持株会社グループである»

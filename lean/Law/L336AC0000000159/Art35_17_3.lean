@@ -61,6 +61,8 @@ structure «第三十五条の十七の三の添付書類» where
   /-- 第二項本文: その他経済産業省令で定める書類を添付したか（委任事項）。 -/
   «経済産業省令で定める書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_3/2", term "定款の添付の方法" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付" en "manner of attaching the articles of incorporation"] «割賦販売法».«第三十五条の十七の三の添付書類».«定款の添付»
+attribute [provision "35_17_3/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書その他経済産業省令で定める書類を添付" en "has attached a certificate of registered matters"] «割賦販売法».«第三十五条の十七の三の添付書類».«登記事項証明書を添付した»
 
 /-- 第一項: 申請書の記載に関する事実。 -/
 @[provision "35_17_3/1"]
@@ -77,6 +79,10 @@ structure «第三十五条の十七の三の申請書» where
   /-- 第二項・第三項: 添付書類。 -/
   «添付書類» : «第三十五条の十七の三の添付書類»
   deriving Repr, DecidableEq
+attribute [provision "35_17_3/1/1", term "名称を記載した" paraphrase "名称" en "states the name"] «割賦販売法».«第三十五条の十七の三の申請書».«名称を記載した»
+attribute [provision "35_17_3/1/2", term "本店その他の営業所の名称及び所在地を記載した" paraphrase "本店その他の営業所（外国法人にあつては、本店及び国内における主たる営業所その他の営業所）の名称及び所在地" en "states the names and locations of the head office and other business offices"] «割賦販売法».«第三十五条の十七の三の申請書».«本店その他の営業所の名称及び所在地を記載した»
+attribute [provision "35_17_3/1/2", term "本店及び国内における主たる営業所その他の営業所の名称及び所在地を記載した" paraphrase "外国法人にあつては、本店及び国内における主たる営業所その他の営業所" en "states the names and locations of the head office and of the principal and other business offices in Japan"] «割賦販売法».«第三十五条の十七の三の申請書».«本店及び国内における主たる営業所その他の営業所の名称及び所在地を記載した»
+attribute [provision "35_17_3/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "states the names of the officers"] «割賦販売法».«第三十五条の十七の三の申請書».«役員の氏名を記載した»
 
 /-- 第三十五条の十七の三の判断に必要な、登録の申請に関する事実。 -/
 @[provision "35_17_3/1"]
@@ -90,6 +96,8 @@ structure «第三十五条の十七の三の登録申請» where
   /-- 第一項: 申請書を経済産業大臣に提出したか。 -/
   «申請書を経済産業大臣に提出した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_17_3/1", term "前条の登録を受けようとする" en "seeks the registration under the preceding Article"] «割賦販売法».«第三十五条の十七の三の登録申請».«前条の登録を受けようとする»
+attribute [provision "35_17_3/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出" en "has submitted the application to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の十七の三の登録申請».«申請書を経済産業大臣に提出した»
 
 namespace «第三十五条の十七の三»
 
@@ -131,7 +139,7 @@ instance (p : «民法».«人») (a : «第三十五条の十七の三の申請
 
 /-- 第一項: 前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない。
 期限の定めはなく、登録を受けようとする間継続する。 -/
-@[provision "35_17_3/1", term "登録の申請" en "application for registration"]
+@[provision "35_17_3/1", term "登録の申請" paraphrase "申請書を経済産業大臣に提出しなければならない" en "application for registration"]
 def «第一項の義務» (x : «第三十五条の十七の三の登録申請») : Option Deadline :=
   if x.«前条の登録を受けようとする» = true then some .continuing else none
 
@@ -158,9 +166,7 @@ instance (t : «第三十五条の十七の三の添付書類») :
   unfold «第三項_電磁的記録を添付することができる»; infer_instance
 
 /-- 第三項: 電磁的記録（経済産業省令で定めるものに限る。）。省令が符号化されるまでは入力とする。 -/
-@[provision "35_17_3/3", term "経済産業省令で定める電磁的記録"
-    en "electromagnetic record specified by Order of the Ministry of Economy, Trade and Industry"
-    status "delegated"]
+@[provision "35_17_3/3", term "経済産業省令で定める電磁的記録" paraphrase "電磁的記録（経済産業省令で定めるものに限る。）" en "electromagnetic record specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «経済産業省令で定める電磁的記録» (b : Bool) : Prop := b = true
 
 instance (b : Bool) : Decidable («経済産業省令で定める電磁的記録» b) := by
@@ -180,8 +186,7 @@ instance (t : «第三十五条の十七の三の添付書類») : Decidable («
 /-! ## 第二項 -/
 
 /-- 第二項ただし書: 経済産業省令で定める場合（委任事項。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_3/2", term "登記事項証明書の添付を省略することができる場合"
-    en "cases where attaching a certificate of registered matters may be omitted" status "delegated"]
+@[provision "35_17_3/2", term "経済産業省令で定める場合" context "登記事項証明書の添付の省略" en "cases where attaching a certificate of registered matters may be omitted" status "delegated"]
 def «第二項ただし書_経済産業省令で定める場合» (t : «第三十五条の十七の三の添付書類») : Prop :=
   t.«経済産業省令で定める登記事項証明書の添付を省略できる場合に該当する»
 
@@ -211,7 +216,7 @@ instance (t : «第三十五条の十七の三の添付書類») : Decidable («
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない。
 登録を受けようとして申請書を提出する間継続する。 -/
-@[provision "35_17_3/2", term "申請書の添付書類" en "documents attached to the application"]
+@[provision "35_17_3/2", term "申請書の添付書類" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application"]
 def «第二項の義務» (x : «第三十五条の十七の三の登録申請») : Option Deadline :=
   if x.«前条の登録を受けようとする» = true then some .continuing else none
 

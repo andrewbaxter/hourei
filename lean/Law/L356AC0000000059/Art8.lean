@@ -70,11 +70,16 @@ structure «第八条_営業所についてしようとする行為» where
   /-- 第二項: 内閣府令で定めるところにより認可を受けたか。 -/
   «第八条第二項_内閣府令で定めるところにより認可を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "8/1", term "営業所の所在" paraphrase "日本において支店その他の営業所" en "location of the business office (in Japan or abroad)"] «銀行法».«第八条_営業所についてしようとする行為».«第八条_営業所の所在»
+attribute [provision "8/1", term "営業所についてしようとする行為" paraphrase "支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止" en "act to be taken regarding the business office"] «銀行法».«第八条_営業所についてしようとする行為».«第八条_営業所についてしようとする行為の種類»
+attribute [provision "8/1", term "行為をしようとする日" paraphrase "変更又は廃止をしようとするとき" en "date on which the act is to be taken"] «銀行法».«第八条_営業所についてしようとする行為».«第八条_営業所について行為をしようとする日»
+attribute [provision "8/1", term "届け出た日" paraphrase "内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第八条_営業所についてしようとする行為».«第八条第一項_営業所の設置等を届け出た日»
+attribute [provision "8/1", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、内閣総理大臣に届け出なければならない" en "has made the notification in the manner specified by Cabinet Office Order"] «銀行法».«第八条_営業所についてしようとする行為».«第八条第一項_内閣府令で定めるところにより届け出た»
+attribute [provision "8/2", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization was obtained"] «銀行法».«第八条_営業所についてしようとする行為».«第八条第二項_外国の営業所の設置等の認可を受けた日»
+attribute [provision "8/2", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "has obtained the authorization in the manner specified by Cabinet Office Order"] «銀行法».«第八条_営業所についてしようとする行為».«第八条第二項_内閣府令で定めるところにより認可を受けた»
 
 /-- 第一項: 届出を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "8/1", term "営業所の設置等の届出を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from notification of establishment etc. of offices"
-    status "delegated"]
+@[provision "8/1", term "内閣府令で定める場合" context "第八条第一項" en "cases specified by Cabinet Office Order exempt from notification of establishment etc. of offices" status "delegated"]
 def «第八条第一項の内閣府令で定める場合» (x : «第八条_営業所についてしようとする行為») : Prop :=
   match x.«第八条_営業所の所在» with
   | .«日本» e => e = true
@@ -98,7 +103,7 @@ instance (x : «第八条_営業所についてしようとする行為») : Dec
 /-- 第一項: 銀行は、日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の
 変更又は廃止をしようとするときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣に
 届け出なければならない。「しようとするとき」の届出であり、当該行為をする日までに（あらかじめ）届け出る。 -/
-@[provision "8/1", term "営業所の設置等の届出" en "notification of establishment etc. of business offices"]
+@[provision "8/1", term "営業所の設置等の届出" paraphrase "内閣総理大臣に届け出なければならない" en "notification of establishment etc. of business offices"]
 def «第八条第一項の届出義務» (b : «主体») (x : «第八条_営業所についてしようとする行為») : Option Deadline :=
   if «銀行» b ∧ «第八条第一項の届出を要する行為» x then
     some (.inAdvanceOf x.«第八条_営業所について行為をしようとする日»)
@@ -116,9 +121,7 @@ instance (b : «主体») (x : «第八条_営業所についてしようとす�
   unfold «第八条第一項の届出義務を満たす»; infer_instance
 
 /-- 第二項: 認可を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "8/2", term "外国の営業所の設置等の認可を要しない内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of offices abroad"
-    status "delegated"]
+@[provision "8/2", term "内閣府令で定める場合" context "第八条第二項" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of offices abroad" status "delegated"]
 def «第八条第二項の内閣府令で定める場合» (x : «第八条_営業所についてしようとする行為») : Prop :=
   match x.«第八条_営業所の所在» with
   | .«外国» e => e = true
@@ -143,8 +146,7 @@ instance (x : «第八条_営業所についてしようとする行為») : Dec
 /-- 第二項: 銀行は、外国において支店その他の営業所の設置、種類の変更又は廃止をしようとするときは、
 内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない。
 「しようとするとき」の認可であり、当該行為をする日までに（あらかじめ）受ける。 -/
-@[provision "8/2", term "外国の営業所の設置等の認可"
-    en "authorization of establishment etc. of business offices abroad"]
+@[provision "8/2", term "外国の営業所の設置等の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of establishment etc. of business offices abroad"]
 def «第八条第二項の認可を受ける義務» (b : «主体») (x : «第八条_営業所についてしようとする行為») :
     Option Deadline :=
   if «銀行» b ∧ «第八条第二項の認可を要する行為» x then
@@ -187,6 +189,12 @@ structure «第八条第三項_委託する旨の契約» where
   /-- 第四項: 内閣府令で定めるところにより届け出たか。 -/
   «第八条第四項_内閣府令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "8/3", term "外国において委託する" en "entrusts the acts abroad"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第三項_外国において委託する»
+attribute [provision "8/3", term "契約を締結し、又は終了しようとする日" paraphrase "契約を締結しようとするとき、又は当該契約を終了しようとするとき" en "date on which the contract is to be concluded or terminated"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第三項_契約を締結し又は終了しようとする日»
+attribute [provision "8/3", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization was obtained"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第三項_委託契約の認可を受けた日»
+attribute [provision "8/3", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "has obtained the authorization in the manner specified by Cabinet Office Order"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第三項_内閣府令で定めるところにより認可を受けた»
+attribute [provision "8/4", term "届け出た日" paraphrase "あらかじめ、内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第四項_委託契約を届け出た日»
+attribute [provision "8/4", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、あらかじめ、内閣総理大臣に届け出なければならない" en "has made the notification in the manner specified by Cabinet Office Order"] «銀行法».«第八条第三項_委託する旨の契約».«第八条第四項_内閣府令で定めるところにより届け出た»
 
 /-- 第三項: 銀行 b が、第二条第十四項各号に掲げる行為を外国において委託する旨の契約である。 -/
 @[provision "8/3"]
@@ -201,9 +209,7 @@ instance (b : «主体») (x : «第八条第三項_委託する旨の契約») 
 /-- 第四項: 当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める
 者（委任事項。例示の者は子会社であること及び外国において銀行業を営むことで判定し、その他の者は入力と
 する。）。 -/
-@[provision "8/4", term "当該銀行の子会社である外国銀行その他の内閣府令で定める者"
-    en "a foreign bank that is a subsidiary of the bank and other persons specified by Cabinet Office Order"
-    status "delegated"]
+@[provision "8/4", term "当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める者" en "a foreign bank that is a subsidiary of the bank and other persons specified by Cabinet Office Order" status "delegated"]
 def «第八条第四項_その他の内閣府令で定める者» (x : «第八条第三項_委託する旨の契約») : Prop :=
   x.«第八条第四項_相手方がその他の内閣府令で定める者に該当する» = true
 
@@ -238,8 +244,7 @@ instance (w : «関係者») (b : «主体») (x : «第八条第三項_委託�
 /-- 第三項: 銀行は、第二条第十四項各号に掲げる行為を外国において委託する旨の契約を締結しようとするとき、
 又は当該契約を終了しようとするときは、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければ
 ならない（第四項前段の場合を除く。）。「しようとするとき」の認可であり、締結又は終了の日までに受ける。 -/
-@[provision "8/3", term "外国における業務の委託契約の認可"
-    en "authorization of contracts entrusting banking agency acts abroad"]
+@[provision "8/3", term "外国における業務の委託契約の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of contracts entrusting banking agency acts abroad"]
 def «第八条第三項の認可を受ける義務» (w : «関係者») (b : «主体») (x : «第八条第三項_委託する旨の契約») :
     Option Deadline :=
   if «銀行» b ∧ «第八条第三項の契約» b x ∧ ¬ «第八条第四項により第三項を適用しない» w b x then
@@ -260,8 +265,7 @@ instance (w : «関係者») (b : «主体») (x : «第八条第三項_委託�
 
 /-- 第四項後段: この場合において、当該銀行は、内閣府令で定めるところにより、あらかじめ、内閣総理大臣に
 届け出なければならない。 -/
-@[provision "8/4", term "子会社等との外国における業務の委託契約の届出"
-    en "notification of contracts entrusting banking agency acts abroad to subsidiaries etc."]
+@[provision "8/4", term "子会社等との外国における業務の委託契約の届出" paraphrase "あらかじめ、内閣総理大臣に届け出なければならない" en "notification of contracts entrusting banking agency acts abroad to subsidiaries etc."]
 def «第八条第四項の届出義務» (w : «関係者») (b : «主体») (x : «第八条第三項_委託する旨の契約») :
     Option Deadline :=
   if «銀行» b ∧ «第八条第四項により第三項を適用しない» w b x then

@@ -36,6 +36,8 @@ structure «第五十二条の六十一の二十二_提供を受けた情報の�
   /-- 協会が当該情報を電子決済等代行業の利用者に提供できるようにしているか。 -/
   «第五十二条の六十一の二十二_利用者に提供できるようにしている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_22/1", term "内閣総理大臣から提供を受けた" en "has been received from the Prime Minister"] «銀行法».«第五十二条の六十一の二十二_提供を受けた情報の事実».«第五十二条の六十一の二十二_内閣総理大臣から提供を受けた»
+attribute [provision "52_61_22/1", term "電子決済等代行業の利用者に提供できるようにしている" paraphrase "電子決済等代行業の利用者に提供できるようにしなければならない" en "has been made available to users of electronic payment intermediary services"] «銀行法».«第五十二条の六十一の二十二_提供を受けた情報の事実».«第五十二条の六十一の二十二_利用者に提供できるようにしている»
 
 /-! ## 第一項 -/
 
@@ -67,8 +69,7 @@ instance (x : «第五十二条の六十一の二十二_提供を受けた情報
 /-- 第一項: 認定電子決済等代行事業者協会は、第五十二条の六十一の二十九の規定により内閣総理大臣から提供を受けた
 情報のうち電子決済等代行業の利用者の保護に資する情報について、電子決済等代行業の利用者に提供できるようにしなければ
 ならない（期限の定めがない。）。 -/
-@[provision "52_61_22/1", term "利用者の保護に資する情報の提供（認定電子決済等代行事業者協会）"
-    en "making information for user protection available (certified association of electronic payment intermediary service providers)"]
+@[provision "52_61_22/1", term "利用者の保護に資する情報の提供" context "認定電子決済等代行事業者協会" paraphrase "電子決済等代行業の利用者に提供できるようにしなければならない" en "making information for user protection available (certified association of electronic payment intermediary service providers)"]
 def «第五十二条の六十一の二十二_情報提供義務» (x : «第五十二条の六十一の二十二_提供を受けた情報の事実») :
     Option Deadline :=
   if «認定電子決済等代行事業者協会»

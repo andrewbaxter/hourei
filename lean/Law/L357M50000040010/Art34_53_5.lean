@@ -46,6 +46,10 @@ structure «第三十四条の五十三の五の広告の事実» where
   /-- 第二号: その顧客の不利益となる事実を表示したか。 -/
   «第三十四条の五十三の五_顧客の不利益となる事実を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_5/1/1", term "当該銀行代理業者の所属銀行が預入期間を延長する権利を有する" en "is a deposit for which the principal bank of the bank agent has the right to extend the deposit period"] «銀行法施行規則».«第三十四条の五十三の五の広告の事実».«第三十四条の五十三の五_所属銀行が預入期間を延長する権利を有する特定預金等である»
+attribute [provision "34_53_5/1/1", term "顧客に不利となるおそれがある旨を表示した" paraphrase "市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that the interest rate may fall below market rates to the disadvantage of the customer"] «銀行法施行規則».«第三十四条の五十三の五の広告の事実».«第三十四条の五十三の五_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
+attribute [provision "34_53_5/1/2", term "重要な事項について顧客の不利益となる事実がある" paraphrase "当該特定預金等契約に関する重要な事項について顧客の不利益となる事実" en "involves a fact disadvantageous to the customer concerning an important matter of the contract"] «銀行法施行規則».«第三十四条の五十三の五の広告の事実».«第三十四条の五十三の五_重要な事項について顧客の不利益となる事実がある»
+attribute [provision "34_53_5/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed the fact disadvantageous to the customer"] «銀行法施行規則».«第三十四条の五十三の五の広告の事実».«第三十四条の五十三の五_顧客の不利益となる事実を表示した»
 
 /-- 本条の事実を、銀行について同じ事項を定める第十四条の十一の二十の事実として読む（広告等は令第十六条の六の二の
 読替えにより令第四条の五の広告等として読み、「当該銀行」は契約の当事者となる所属銀行となる。）。 -/
@@ -107,8 +111,7 @@ instance (x : «第三十四条の五十三の五の広告の事実») :
 /-- 柱書: 令第十六条の六の二第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号
 及び第二号の事項（各号の場合に当たるもの）を表示した。 -/
 @[provision "34_53_5/1",
-  term "令第十六条の六の二第一項第三号の内閣府令で定める事項（銀行代理業者の広告）"
-    en "matters specified by Cabinet Office Ordinance under Article 16-6-2(1)(iii) of the Order", defines «銀行法施行令».«第十六条の六の二第一項第三号の事項を表示した»]
+  term "令第十六条の六の二第一項第三号に規定する内閣府令で定める事項" context "銀行代理業者の広告" en "matters specified by Cabinet Office Ordinance under Article 16-6-2(1)(iii) of the Order", defines «銀行法施行令».«第十六条の六の二第一項第三号の事項を表示した»]
 def «第三十四条の五十三の五の事項を表示した» (x : «第三十四条の五十三の五の広告の事実») : Prop :=
   «第三十四条の五十三の五第一号の事項を表示した» x ∧ «第三十四条の五十三の五第二号の事項を表示した» x
 

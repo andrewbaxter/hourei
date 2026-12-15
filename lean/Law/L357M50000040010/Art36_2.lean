@@ -50,6 +50,9 @@ structure «第三十六条の二_登記した符号» where
   ファイルに当該情報を記録することができるものであるか。 -/
   «第三十六条の二_入力により閲覧しファイルに記録することができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "36_2/1", term "法第二十条第六項又は第五十二条の二十八第五項の規定による措置" en "measure for which the automatic public transmission server is used"] «銀行法施行規則».«第三十六条の二_登記した符号».«第三十六条の二_符号を使用する措置»
+attribute [provision "36_2/1", term "用に供する部分をインターネットにおいて識別するための符号である" paraphrase "当該行為をするための用に供する部分をインターネットにおいて識別するための文字、記号その他の符号又はこれらの結合" en "is a code of characters, symbols or other marks, or a combination of them, identifying on the Internet the part of the automatic public transmission server used for the measure"] «銀行法施行規則».«第三十六条の二_登記した符号».«第三十六条の二_用に供する部分をインターネットにおいて識別するための符号である»
+attribute [provision "36_2/1", term "情報の提供を受ける者がその使用に係る電子計算機に入力することによつて当該情報の内容を閲覧し、当該電子計算機に備えられたファイルに当該情報を記録することができる" en "lets a person receiving the information view its contents and record it in a file on their computer by entering it into that computer"] «銀行法施行規則».«第三十六条の二_登記した符号».«第三十六条の二_入力により閲覧しファイルに記録することができる»
 
 /-- 第一項: 符号 s が、その措置のために使用する自動公衆送信装置の用に供する部分をインターネットにおいて識別するための符号で
 あつて、情報の提供を受ける者が入力することによつて情報の内容を閲覧し、ファイルに記録することができるものである。 -/
@@ -64,8 +67,7 @@ instance (s : «第三十六条の二_登記した符号») :
 
 /-- 第一項: 法第五十七条の四第一号に規定する内閣府令で定めるもの（銀行が法第二十条第六項の規定による措置をするために使用する
 自動公衆送信装置に係る符号であつて、上の要件を満たすもの）。 -/
-@[provision "36_2/1", term "法第五十七条の四第一号に規定する内閣府令で定めるもの"
-    en "matters specified under Article 57-4(i) of the Act"]
+@[provision "36_2/1", term "内閣府令で定めるもの" context "法第五十七条の四第一号" en "matters specified under Article 57-4(i) of the Act"]
 def «第三十六条の二第一項_第一号の内閣府令で定めるもの» (s : «第三十六条の二_登記した符号») : Prop :=
   s.«第三十六条の二_符号を使用する措置» = .«法第二十条第六項の措置» ∧
     «第三十六条の二第一項_識別し閲覧し記録することができる符号» s
@@ -76,8 +78,7 @@ instance (s : «第三十六条の二_登記した符号») :
 
 /-- 第一項: 法第五十七条の四第二号に規定する内閣府令で定めるもの（銀行持株会社が法第五十二条の二十八第五項の規定による措置を
 するために使用する自動公衆送信装置に係る符号であつて、上の要件を満たすもの）。 -/
-@[provision "36_2/1", term "法第五十七条の四第二号に規定する内閣府令で定めるもの"
-    en "matters specified under Article 57-4(ii) of the Act"]
+@[provision "36_2/1", term "内閣府令で定めるもの" context "法第五十七条の四第二号" en "matters specified under Article 57-4(ii) of the Act"]
 def «第三十六条の二第一項_第二号の内閣府令で定めるもの» (s : «第三十六条の二_登記した符号») : Prop :=
   s.«第三十六条の二_符号を使用する措置» = .«法第五十二条の二十八第五項の措置» ∧
     «第三十六条の二第一項_識別し閲覧し記録することができる符号» s
@@ -175,6 +176,8 @@ structure «第三十六条の二第二項の登記する事項» where
   /-- その事項を、当該事項であつて他の種類の公告の内容である情報の提供を受けるためのものと別に登記するか。 -/
   «第三十六条の二_別に登記する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "36_2/2", term "情報の提供を受けるための公告の種類" paraphrase "公告の内容である情報の提供を受けるためのもの" en "type of public notice whose information the matter is for"] «銀行法施行規則».«第三十六条の二第二項の登記する事項».«第三十六条の二_情報を内容とする公告»
+attribute [provision "36_2/2", term "別に登記する" en "is registered separately from the matter for other types of public notice"] «銀行法施行規則».«第三十六条の二第二項の登記する事項».«第三十六条の二_別に登記する»
 
 /-- 第二項括弧書: 中間決算公告等（法第二十条第四項の規定により銀行が行う公告（同条第一項の事業年度に係る貸借対照表及び損益
 計算書に関する公告を除く。）又は法第五十二条の二十八第三項の規定により銀行持株会社が行う公告）。 -/
@@ -204,8 +207,8 @@ instance (e : «第三十六条の二第二項の登記する事項») :
 銀行持株会社である（定款で定めた公告方法による。）。 -/
 @[provision "36_2/2"]
 def «第三十六条の二第二項_公告方法が電子公告である銀行又は銀行持株会社» (x : «第五十七条の事実») : Prop :=
-  («銀行» x.«第五十七条_公告方法を定款で定める者» ∨
-      «銀行持株会社» x.«第五十七条の関係者» x.«第五十七条_公告方法を定款で定める者») ∧
+  («銀行» x.«主体» ∨
+      «銀行持株会社» x.«第五十七条の関係者» x.«主体») ∧
     ∃ m ∈ x.«第五十七条_定款で定めた公告方法», «第五十七条第一項第二号_電子公告» m
 
 instance (x : «第五十七条の事実») :
@@ -215,8 +218,7 @@ instance (x : «第五十七条の事実») :
 /-- 第二項: その公告方法が法第五十七条第二号に掲げる方法である銀行及び銀行持株会社は、会社法第九百十一条第三項第二十八号イに
 掲げる事項であつて、中間決算公告等の内容である情報の提供を受けるためのものを、当該事項であつて中間決算公告等以外の公告の内容で
 ある情報の提供を受けるためのものと別に登記することができる。事項 e を別に登記することが本項により許される。 -/
-@[provision "36_2/2", term "中間決算公告等に係る事項の別の登記"
-    en "separate registration of the matter for interim financial statement notices"]
+@[provision "36_2/2", term "中間決算公告等に係る事項の別の登記" paraphrase "別に登記することができる" en "separate registration of the matter for interim financial statement notices"]
 def «第三十六条の二第二項_別に登記することができる» (x : «第五十七条の事実») (e : «第三十六条の二第二項の登記する事項») :
     Prop :=
   «第三十六条の二第二項_公告方法が電子公告である銀行又は銀行持株会社» x ∧

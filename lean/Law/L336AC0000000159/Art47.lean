@@ -36,7 +36,7 @@ structure «第四十七条の事務» where
 
 /-- 第四十七条: 政令で定めるところにより（都道府県知事が行うこととされた事務。委任事項。政令が符号化される
 までは入力）。 -/
-@[provision "47/1", term "政令で定めるところにより（都道府県知事が行う事務）"
+@[provision "47/1", term "政令で定めるところにより" context "都道府県知事が行う事務"
     en "as prescribed by Cabinet Order (affairs handled by prefectural governors)" status "delegated"]
 def «第四十七条_政令で定めるところにより» (x : «第四十七条の事務») : Prop :=
   x.«政令で定めるところにより都道府県知事が行うこととされている» = true
@@ -46,7 +46,7 @@ instance (x : «第四十七条の事務») : Decidable («第四十七条_政�
 
 /-- 第四十七条: この法律に規定する主務大臣又は経済産業大臣の権限に属する事務の一部は、政令で定めるところ
 により、都道府県知事が行うこととすることができる。この事務を都道府県知事が行う。 -/
-@[provision "47/1", term "都道府県が処理する事務" en "affairs handled by prefectures"]
+@[provision "47/1", term "都道府県が処理する事務" paraphrase "都道府県知事が行うこととすることができる" en "affairs handled by prefectures"]
 def «第四十七条_都道府県知事が行う事務» (x : «第四十七条の事務») : Prop :=
   «第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» x.«権限» ∧
   «第四十七条_政令で定めるところにより» x

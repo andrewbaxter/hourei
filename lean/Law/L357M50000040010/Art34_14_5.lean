@@ -73,6 +73,12 @@ structure «共通業務の認可の申請» where
   （不確定概念）。 -/
   «人的構成に照らし業務を的確かつ公正に遂行することができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_14_5/1", term "認可申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«共通業務の認可の申請».«認可申請書を提出した»
+attribute [provision "34_14_5/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«共通業務の認可の申請».«添付した書面»
+attribute [provision "34_14_5/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency for conformity with the standards"] «銀行法施行規則».«共通業務の認可の申請».«基準に適合するかどうかを審査した»
+attribute [provision "34_14_5/2/1", term "当該銀行持株会社グループの業務の一体的かつ効率的な運営が促進されると見込まれる" en "is expected to promote the integrated and efficient operation of the business of the bank holding company group"] «銀行法施行規則».«共通業務の認可の申請».«一体的かつ効率的な運営が促進されると見込まれる»
+attribute [provision "34_14_5/2/2", term "当該銀行持株会社の属する銀行持株会社グループの経営管理を的確かつ公正に遂行することができる" en "can manage the bank holding company group properly and fairly after starting the business"] «銀行法施行規則».«共通業務の認可の申請».«グループの経営管理を的確かつ公正に遂行することができる»
+attribute [provision "34_14_5/2/3", term "その人的構成に照らし、当該認可に係る業務を的確かつ公正に遂行することができる" en "can conduct the authorized business properly and fairly in light of its personnel composition"] «銀行法施行規則».«共通業務の認可の申請».«人的構成に照らし業務を的確かつ公正に遂行することができる»
 
 /-- 法第五十二条の二十一の二第二項の認可（グループに属する会社に共通する業務を行うことについての認可）を
 要する共通業務の代行についての申請である（同項の認可を受ける義務が生ずる。）。 -/
@@ -129,8 +135,7 @@ def «共通業務の認可の添付すべき書面» : List «共通業務の�
 
 /-- 第一項: 銀行持株会社は、法第五十二条の二十一の二第二項の認可を受けようとするときは、認可申請書
 に第一号から第七号までの書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_14_5/1", term "共通業務の認可申請書の提出義務"
-    en "duty to file the application for authorization of group-common business"]
+@[provision "34_14_5/1", term "共通業務の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for authorization of group-common business"]
 def «共通業務の認可申請書の提出義務» (w : «関係者») (x : «共通業務の認可の申請») : Option Deadline :=
   if «共通業務の認可を受けようとする» w x then some .continuing else none
 
@@ -166,8 +171,7 @@ instance (w : «関係者») (x : «共通業務の認可の申請») : Decidabl
 
 /-- 第二項第三号: 申請をした銀行持株会社が、その人的構成に照らし、認可に係る業務を的確かつ公正に
 遂行することができること。 -/
-@[provision "34_14_5/2/3", term "人的構成に照らし業務を的確かつ公正に遂行することができること"
-    en "able to conduct the business properly and fairly in light of its personnel" status "open"]
+@[provision "34_14_5/2/3", term "その人的構成に照らし、当該認可に係る業務を的確かつ公正に遂行することができる" en "able to conduct the business properly and fairly in light of its personnel" status "open"]
 def «共通業務_第二項第三号の基準» (w : «関係者») (x : «共通業務の認可の申請») : Prop :=
   «銀行持株会社» w x.«申請者» ∧ x.«人的構成に照らし業務を的確かつ公正に遂行することができる»
 
@@ -175,8 +179,7 @@ instance (w : «関係者») (x : «共通業務の認可の申請») : Decidabl
   unfold «共通業務_第二項第三号の基準»; infer_instance
 
 /-- 第二項各号: 次に掲げる基準のすべてに適合する。 -/
-@[provision "34_14_5/2", term "第三十四条の十四の五第二項の基準"
-    en "examination standards of Article 34-14-5(2)"]
+@[provision "34_14_5/2", term "次に掲げる基準に適合する" en "meets the standards listed in Article 34-14-5(2)"]
 def «共通業務の認可の審査基準に適合する» (w : «関係者») (x : «共通業務の認可の申請») : Prop :=
   «共通業務_第二項第一号の基準» w x ∧ «共通業務_第二項第二号の基準» w x ∧ «共通業務_第二項第三号の基準» w x
 
@@ -186,8 +189,7 @@ instance (w : «関係者») (x : «共通業務の認可の申請») :
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するか
 どうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_14_5/2", term "共通業務の認可の審査義務"
-    en "duty of the Commissioner to examine (group-common business)"]
+@[provision "34_14_5/2", term "共通業務の認可の審査義務" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "duty of the Commissioner of the Financial Services Agency to examine an application for group-common business"]
 def «共通業務の認可の審査義務» (w : «関係者») (x : «共通業務の認可の申請») : Option Deadline :=
   if «共通業務の認可を受けようとする» w x ∧ x.«認可申請書を提出した» then some .continuing else none
 

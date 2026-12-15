@@ -73,7 +73,7 @@ instance (x : «第十四条の十一の三十の二の行為») :
   unfold «第十四条の十一の三十の二第一号_第十四条の十一の三各号に掲げる行為»; infer_instance
 
 /-- 第二号: 虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をした（判断を要する）。 -/
-@[provision "14_11_30_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示（特定預金等契約）"
+@[provision "14_11_30_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示" context "特定預金等契約"
     en "misleading representation on important matters (specified deposit contract)" status "open"]
 def «第十四条の十一の三十の二第二号_虚偽表示等をした» (x : «第十四条の十一の三十の二の行為») : Prop :=
   x.«第十四条の十一の三十の二_虚偽の表示をし又は重要な事項につき誤解を生ぜしめるべき表示をした» = true
@@ -91,7 +91,7 @@ instance (x : «第十四条の十一の三十の二の行為») : Decidable («
   unfold «第十四条の十一の三十の二第二号_虚偽表示等»; infer_instance
 
 /-- 第三号: 特別の利益の提供を約し、又は提供した（判断を要する）。 -/
-@[provision "14_11_30_2/1/3", term "特別の利益（特定預金等契約）"
+@[provision "14_11_30_2/1/3", term "特別の利益" context "特定預金等契約"
     en "special benefit (specified deposit contract)" status "open"]
 def «第十四条の十一の三十の二第三号_特別の利益の提供等をした» (x : «第十四条の十一の三十の二の行為») : Prop :=
   x.«第十四条の十一の三十の二_特別の利益の提供を約し又は提供した» = true
@@ -111,7 +111,7 @@ instance (x : «第十四条の十一の三十の二の行為») :
   unfold «第十四条の十一の三十の二第三号_特別の利益の提供»; infer_instance
 
 /-- 第四号: 迷惑を覚えさせるような時間に電話又は訪問により勧誘した（判断を要する）。 -/
-@[provision "14_11_30_2/1/4", term "迷惑を覚えさせるような時間（特定預金等契約の勧誘）"
+@[provision "14_11_30_2/1/4", term "迷惑を覚えさせるような時間" context "特定預金等契約の勧誘"
     en "time that causes nuisance (solicitation of specified deposit contract)" status "open"]
 def «第十四条の十一の三十の二第四号_迷惑時間の勧誘をした» (x : «第十四条の十一の三十の二の行為») : Prop :=
   x.«第十四条の十一の三十の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» = true

@@ -93,6 +93,10 @@ structure «第十三条の六_店舗貸しの事実» where
   /-- その他の適切な措置を講じているか（判断を要する。）。 -/
   «第十三条の六_その他の適切な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6/1", term "取り扱う有価証券の種類" paraphrase "受益証券等" en "type of securities handled"] «銀行法施行規則».«第十三条の六_店舗貸しの事実».«第十三条の六_営業所の一部を使用して取り扱う有価証券»
+attribute [provision "13_6/1", term "明確に区分する" en "clearly separates the place where the bank handles deposits from the place where beneficiary certificates etc. are handled"] «銀行法施行規則».«第十三条の六_店舗貸しの事実».«第十三条の六_取り扱う場所を明確に区分している»
+attribute [provision "13_6/1", term "顧客の誤解を招くおそれのある掲示を行わない" en "does not post notices likely to mislead customers"] «銀行法施行規則».«第十三条の六_店舗貸しの事実».«第十三条の六_顧客の誤解を招くおそれのある掲示を行つていない»
+attribute [provision "13_6/1", term "その他の適切な措置を講じている" paraphrase "適切な措置" en "has taken other appropriate measures"] «銀行法施行規則».«第十三条の六_店舗貸しの事実».«第十三条の六_その他の適切な措置を講じている»
 
 /-! ## 第一項 -/
 
@@ -107,7 +111,7 @@ instance (s : «投資信託及び投資法人に関する法律上の地位») 
 
 /-- 第一項: 「受益証券等」とは、投資信託及び投資法人に関する法律に規定する投資信託若しくは外国投資信託の受益証券、
 投資証券、新投資口予約権証券、投資法人債券又は外国投資証券をいう（この条において）。 -/
-@[provision "13_6/1", term "受益証券等（第十三条の六）" en "beneficiary certificates, etc. (Article 13-6)"]
+@[provision "13_6/1", term "受益証券等" context "第十三条の六" en "beneficiary certificates, etc. (Article 13-6)"]
 def «第十三条の六_受益証券等» (k : «第十三条の六_取り扱う有価証券の種類») : Prop :=
   k ∈ [.«投資信託の受益証券», .«外国投資信託の受益証券», .«投資証券», .«新投資口予約権証券», .«投資法人債券»,
     .«外国投資証券»]
@@ -127,8 +131,7 @@ instance (x : «第十三条の六_店舗貸しの事実») :
 
 /-- 第一項: 銀行が預金等を取り扱う場所と投資信託委託会社又は資産運用会社が受益証券等を取り扱う場所とを明確に区分
 するとともに、顧客の誤解を招くおそれのある掲示を行わない等の適切な措置（判断を要する。）を講じている。 -/
-@[provision "13_6/1", term "受益証券等を取り扱う場所の区分等の適切な措置"
-    en "appropriate measures such as clear separation of places handling beneficiary certificates" status "open"]
+@[provision "13_6/1", term "適切な措置" en "appropriate measures such as clear separation of places handling beneficiary certificates" status "open"]
 def «第十三条の六_適切な措置を講じている» (x : «第十三条の六_店舗貸しの事実») : Prop :=
   x.«第十三条の六_取り扱う場所を明確に区分している» = true ∧
     x.«第十三条の六_顧客の誤解を招くおそれのある掲示を行つていない» = true ∧
@@ -139,8 +142,7 @@ instance (x : «第十三条の六_店舗貸しの事実») : Decidable («第�
 
 /-- 第一項: 銀行は、投資信託委託会社又は資産運用会社が当該銀行の営業所の一部を使用して受益証券等を取り扱う場合
 には、適切な措置を講じなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "13_6/1", term "店舗貸しにおける受益証券等の取扱いに係る措置義務"
-    en "duty to take measures when lending branch space for handling beneficiary certificates"]
+@[provision "13_6/1", term "適切な措置を講じなければならない" en "duty to take appropriate measures"]
 def «第十三条の六の措置義務» (x : «第十三条の六_店舗貸しの事実») : Option Deadline :=
   if «銀行» x.«第十三条の六_営業所の一部を使用させる者» ∧
       «第十三条の六_営業所の一部を使用して受益証券等を取り扱う場合» x then some .continuing

@@ -39,7 +39,7 @@ structure «第七条の他の会社の常務への従事» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 銀行の取締役又は執行役一人と、その者が常務に従事する他の会社。 -/
-@[provision "7/1"]
+@[provision "7/1", party, aspect «第七条の銀行の取締役等»]
 structure «第七条の取締役等» where
   /-- 銀行の取締役等としての事実（役職と、銀行の常務に従事するか。第七条の二と共通）。 -/
   «第七条の銀行の取締役等» : «銀行の取締役等»
@@ -69,7 +69,7 @@ instance (b : «第四条の二_銀行の機関の事実») (r : «第七条の�
   unfold «第七条の銀行の常務に従事する取締役等»; split <;> infer_instance
 
 /-- 第一項: 他の会社（当該銀行以外の会社）である。 -/
-@[provision "7/1", term "他の会社（銀行の取締役の兼職）" en "another company (of a bank director)"]
+@[provision "7/1", term "他の会社" context "銀行の取締役の兼職" en "another company (of a bank director)"]
 def «第七条の他の会社» (b : «第四条の二_銀行の機関の事実»)
     (c : «第七条の他の会社の常務への従事») : Prop :=
   «会社» c.«第七条の常務に従事する会社» ∧
@@ -80,7 +80,7 @@ instance (b : «第四条の二_銀行の機関の事実») (c : «第七条の�
   unfold «第七条の他の会社»; infer_instance
 
 /-- 第一項: 内閣総理大臣の認可を受けた場合。 -/
-@[provision "7/1", term "第七条第一項の認可" en "authorization under Article 7(1)"]
+@[provision "7/1", term "内閣総理大臣の認可を受けた" en "has obtained the authorization of the Prime Minister"]
 def «第七条第一項の認可を受けている» (c : «第七条の他の会社の常務への従事») : Prop :=
   c.«第七条第一項の認可を受けた» = true
 
@@ -90,8 +90,7 @@ instance (c : «第七条の他の会社の常務への従事») :
 
 /-- 第一項: 銀行の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）は、内閣総理大臣の
 認可を受けた場合を除くほか、他の会社の常務に従事してはならない。これに違反している状態を判定する。 -/
-@[provision "7/1", term "銀行の取締役の兼職の制限"
-    en "restriction on concurrent positions of bank directors"]
+@[provision "7/1", term "銀行の取締役の兼職の制限" paraphrase "他の会社の常務に従事してはならない" en "restriction on concurrent positions of bank directors"]
 def «第七条第一項に違反して他の会社の常務に従事している» (b : «第四条の二_銀行の機関の事実»)
     (r : «第七条の取締役等») : Prop :=
   «第七条の銀行の常務に従事する取締役等» b r ∧
@@ -119,7 +118,7 @@ structure «第七条第一項の認可の申請» where
 /-- 第二項: 当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める
 場合。おそれの有無は内閣総理大臣の判断とする。 -/
 @[provision "7/2",
-  term "銀行の業務の健全かつ適切な運営を妨げるおそれがない（第七条第二項）"
+  term "銀行の業務の健全かつ適切な運営を妨げるおそれがない" context "第七条第二項"
     en "no risk of hindering the sound and appropriate operation of the bank's business"
     status "open"]
 def «第七条第二項の業務の運営を妨げるおそれがない» (a : «第七条第一項の認可の申請») : Prop :=
@@ -132,8 +131,7 @@ instance (a : «第七条第一項の認可の申請») :
 /-- 第二項: 内閣総理大臣は、前項の認可の申請があつたときは、当該申請に係る事項が当該銀行の業務の
 健全かつ適切な運営を妨げるおそれがないと認める場合でなければ、これを認可してはならない。
 認可をしてはならない場合（前項の認可の申請であつて、おそれがないと認めないもの）を判定する。 -/
-@[provision "7/2", term "第七条第二項の認可をしてはならない場合"
-    en "case in which authorization under Article 7(1) must not be granted"]
+@[provision "7/2", term "第七条第二項の認可をしてはならない場合" paraphrase "これを認可してはならない" en "case in which authorization under Article 7(1) must not be granted"]
 def «第七条第二項により認可をしてはならない» (b : «第四条の二_銀行の機関の事実»)
     (a : «第七条第一項の認可の申請») : Prop :=
   «第七条の銀行の常務に従事する取締役等» b a.«第七条の認可の申請に係る取締役等» ∧
@@ -145,8 +143,7 @@ instance (b : «第四条の二_銀行の機関の事実») (a : «第七条第�
   unfold «第七条第二項により認可をしてはならない»; infer_instance
 
 /-- 第二項: 認可をしてはならない場合に認可をした（第二項に違反する認可）。 -/
-@[provision "7/2", term "第七条第二項に違反する認可"
-    en "authorization granted in breach of Article 7(2)"]
+@[provision "7/2", term "第七条第二項に違反する認可" paraphrase "これを認可してはならない" en "authorization granted in breach of Article 7(2)"]
 def «第七条第二項に違反して認可をした» (b : «第四条の二_銀行の機関の事実»)
     (a : «第七条第一項の認可の申請») : Prop :=
   «第七条第二項により認可をしてはならない» b a ∧

@@ -44,6 +44,7 @@ structure «第十四条の二の銀行の事実» where
   （基準の内容は内閣総理大臣が定める。）。 -/
   «第十四条の二第一項のその他の基準に適合する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_2/1/2", term "当該銀行と内閣府令で定める特殊の関係のある会社" en "company having a special relationship with the bank as specified by Cabinet Office Order"] «銀行法».«第十四条の二の銀行の事実».«第十四条の二第二号の内閣府令で定める特殊の関係のある会社の番号»
 
 /-! ### 第二号 子会社等 -/
 
@@ -62,7 +63,7 @@ instance (x : «第十四条の二の銀行の事実») (c : «主体») :
 
 /-- 第二号: 「子会社等」とは、銀行の子会社その他の当該銀行と内閣府令で定める特殊の関係のある会社を
 いう（この号、第三章及び第四章において同じ。）。c は銀行の子会社等である。 -/
-@[provision "14_2/1/2", term "子会社等（第十四条の二第二号）"
+@[provision "14_2/1/2", term "子会社等" context "第十四条の二第二号"
     en "subsidiary companies, etc. (Article 14-2(ii))"]
 def «第十四条の二の子会社等» (w : «関係者») (x : «第十四条の二の銀行の事実») (c : «主体») : Prop :=
   «銀行» x.«第十四条の二の対象の銀行» ∧
@@ -149,6 +150,7 @@ structure «第十四条の二の基準の制定» where
   /-- 当該基準を定めることが銀行の業務の健全な運営に資するためであるか（判断を要する事項）。 -/
   «第十四条の二の基準が銀行の業務の健全な運営に資するためのものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_2/1", term "定めようとする基準の種類" paraphrase "次に掲げる基準その他の基準" en "kind of standard to be set"] «銀行法».«第十四条の二の基準の制定».«第十四条の二で定めようとする基準の種類»
 
 /-- 第一項柱書: 銀行の業務の健全な運営に資するため（判断を要する事項）。 -/
 @[provision "14_2/1", term "銀行の業務の健全な運営に資するため"
@@ -162,8 +164,7 @@ instance (x : «第十四条の二の基準の制定») :
 
 /-- 第一項柱書: 内閣総理大臣は、銀行の業務の健全な運営に資するため、銀行がその経営の健全性を判断する
 ための基準として次に掲げる基準その他の基準を定めることができる。 -/
-@[provision "14_2/1", term "経営の健全性を判断するための基準を定める権限"
-    en "power to set standards for judging soundness of management"]
+@[provision "14_2/1", term "経営の健全性を判断するための基準を定める権限" paraphrase "経営の健全性を判断するための基準として次に掲げる基準その他の基準を定めることができる" en "power to set standards for judging soundness of management"]
 def «第十四条の二_内閣総理大臣が基準を定めることができる» (x : «第十四条の二の基準の制定») : Prop :=
   «第十四条の二_銀行の業務の健全な運営に資する» x ∧
   (x.«第十四条の二で定めようとする基準の種類» = .«第一号の基準» ∨

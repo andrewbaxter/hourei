@@ -44,6 +44,8 @@ structure «施行規則第三十二条の二の事実» where
   /-- 第一項: 金融庁長官等が第十五条第三項各号に掲げる基準に適合するかどうかを審査したか。 -/
   «施行規則第三十二条の二_第十五条第三項各号の基準に適合するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "32_2/1", term "休日とする旨の記載がある日" paraphrase "指定休日以外の日を休日とする旨の記載がある申請書" en "day stated in the application as a holiday"] «銀行法施行規則».«施行規則第三十二条の二の事実».«施行規則第三十二条の二_申請書に休日とする旨の記載がある日»
+attribute [provision "32_2/1", term "第十五条第三項各号に掲げる基準に適合するかどうかの審査をした" paraphrase "第十五条第三項各号に掲げる基準に適合するかどうかの審査をするものとする" en "has been examined for whether it meets the criteria in the items of Article 15(3)"] «銀行法施行規則».«施行規則第三十二条の二の事実».«施行規則第三十二条の二_第十五条第三項各号の基準に適合するかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -93,8 +95,7 @@ instance (z : «施行規則第三十二条の二の事実») :
 /-- 第一項: 従たる外国銀行支店において、指定休日以外の日を休日とする旨の記載がある申請書による前条第二項の規定による
 認可の申請があつたときは、金融庁長官等は、同条第三項の規定による審査のほか、第十五条第三項各号に掲げる基準に適合する
 かどうかの審査をするものとする（期限の定めがない。）。 -/
-@[provision "32_2/1", term "従たる外国銀行支店の休日に係る審査"
-    en "examination concerning holidays of a secondary branch of a foreign bank"]
+@[provision "32_2/1", term "従たる外国銀行支店の休日に係る審査" paraphrase "第十五条第三項各号に掲げる基準に適合するかどうかの審査をするものとする" en "examination concerning holidays of a secondary branch of a foreign bank"]
 def «施行規則第三十二条の二第一項の審査義務» (z : «施行規則第三十二条の二の事実») : Option Deadline :=
   if «施行規則第三十二条の二第一項_休日の記載がある申請があつた» z then some .continuing else none
 
@@ -142,8 +143,7 @@ def «施行規則第三十二条の二第二項_みなし承認の令第五条�
 
 /-- 第二項: 外国銀行支店が前項に規定する申請書に基づく法第四十七条の三に規定する認可を受けたときは、当該認可に係る
 従たる外国銀行支店が指定休日以外の日 d を休日とすることについて、令第五条第二項第二号の承認を受けたものとみなす。 -/
-@[provision "32_2/2", term "従たる外国銀行支店の休日の承認のみなし"
-    en "deemed approval of holidays of a secondary branch of a foreign bank"]
+@[provision "32_2/2", term "従たる外国銀行支店の休日の承認のみなし" paraphrase "令第五条第二項第二号の承認を受けたものとみなす" en "deemed approval of holidays of a secondary branch of a foreign bank"]
 def «施行規則第三十二条の二第二項_承認を受けたものとみなす日» (z : «施行規則第三十二条の二の事実») (d : Date) : Prop :=
   «銀行法施行令».«第五条第二項第二号_承認した日» («施行規則第三十二条の二第二項_みなし承認の令第五条の事実» z) d
 

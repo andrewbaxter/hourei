@@ -44,6 +44,8 @@ structure «第十三条の十の法人等の事実» where
   書類を作成するものとされる者であるか。 -/
   «外国の法令の規定により連結して書類を作成するものとされる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_10/1/2", term "当該規定に類する他の法令の規定により連結してその計算書類その他の書類を作成するものとされる" en "is required to prepare its financial statements and other documents on a consolidated basis under provisions of other laws similar to the first sentence of Article 21(2) of the Act"] «銀行法施行規則».«第十三条の十の法人等の事実».«法第二十一条第二項前段に類する他の法令の規定により連結して書類を作成するものとされる»
+attribute [provision "13_10/1/3", term "連結財務諸表規則又は前号の法令の規定に相当する外国の法令の規定により連結してその計算書類その他の書類を作成するものとされる" en "is required to prepare financial statements and other documents on a consolidated basis under provisions of foreign laws equivalent to the Consolidated Financial Statements Regulation or the laws in the preceding item"] «銀行法施行規則».«第十三条の十の法人等の事実».«外国の法令の規定により連結して書類を作成するものとされる»
 
 /-! ## 参照される未符号化の規定 -/
 
@@ -106,8 +108,7 @@ instance (f : «第十三条の十の法人等の事実») : Decidable («第十
 
 /-- 第一項: 令第四条第二項第一号括弧書に規定する連結してその計算書類その他の書類を作成するものとされる法人等として
 内閣府令で定めるもの（受信者連結基準法人等）は、次の各号のいずれかに該当する法人等とする。 -/
-@[provision "13_10/1", term "受信者連結基準法人等として内閣府令で定めるもの"
-    en "credit-recipient consolidation-basis entity specified by Cabinet Office Ordinance"]
+@[provision "13_10/1", term "連結してその計算書類その他の書類を作成するものとされる法人等として内閣府令で定めるもの" context "受信者連結基準法人等" en "credit-recipient consolidation-basis entity specified by Cabinet Office Ordinance"]
 def «第十三条の十の受信者連結基準法人等» (x : «銀行法施行令».«受信合算対象者の判断の事実»)
     (f : «第十三条の十の法人等の事実») : Prop :=
   «銀行法施行令».«第四条の法人等» x f.«第十三条の十_法人等» ∧

@@ -93,6 +93,9 @@ structure «第五十二条の六十の三十二の定款の定め» where
   /-- 停止又は制限の対象となる会員の権利を定款で定めているか。 -/
   «第五十二条の六十の三十二_停止又は制限の対象となる会員の権利を定款で定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_32/1", term "対象とする違反" paraphrase "第五十二条の六十の二十六第三号の規則に違反した" en "violation covered"] «銀行法».«第五十二条の六十の三十二の定款の定め».«第五十二条の六十の三十二_定めの対象とする違反»
+attribute [provision "52_60_32/1", term "定款に掲げる措置" paraphrase "会員の権利の停止若しくは制限を命じ、又は除名する" en "measure provided for in the articles"] «銀行法».«第五十二条の六十の三十二の定款の定め».«第五十二条の六十の三十二_定めに掲げる措置»
+attribute [provision "52_60_32/1", term "会員の権利を定款で定めている" paraphrase "定款で定める会員の権利" en "has specified in its articles the members' rights subject to suspension or restriction"] «銀行法».«第五十二条の六十の三十二の定款の定め».«第五十二条の六十の三十二_停止又は制限の対象となる会員の権利を定款で定めている»
 
 /-- 第五十二条の六十の三十二の判断に必要な事実: 協会（認定の申請者とその社員）と、その定款。 -/
 @[provision "52_60_32/1"]
@@ -158,8 +161,7 @@ instance (t : «第五十二条の六十の三十二の定款の定め») :
 /-- 第五十二条の六十の三十二: 定款において、この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は
 第五十二条の六十の二十六第三号の規則に違反した会員に対し、定款で定める会員の権利の停止若しくは制限を命じ、又は
 除名する旨を定めている（義務の内容。主体の地位を問わない。）。 -/
-@[provision "52_60_32/1", term "違反した会員に対する権利の停止若しくは制限又は除名の定款の定め"
-    en "articles of incorporation provision on suspension, restriction or expulsion of violating members"]
+@[provision "52_60_32/1", term "違反した会員に対する権利の停止若しくは制限又は除名の定款の定め" paraphrase "定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨を定め" en "articles of incorporation provision on suspension, restriction or expulsion of violating members"]
 def «第五十二条の六十の三十二_違反した会員に対する措置を定めている» (t : «第五十二条の六十の三十二の定款の定め») :
     Prop :=
   «第五十二条の六十の三十二_定めが全ての違反を対象とする» t ∧ «第五十二条の六十の三十二_停止制限又は除名の定め» t
@@ -171,8 +173,7 @@ instance (t : «第五十二条の六十の三十二の定款の定め») :
 /-- 第五十二条の六十の三十二: 認定電子決済等取扱事業者協会は、その定款において、違反した会員に対し、定款で定める
 会員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない。期限の定めがないので、協会である間の
 継続的な義務とする。 -/
-@[provision "52_60_32/1", term "認定電子決済等取扱事業者協会の定款の必要的記載事項"
-    en "mandatory provisions of the articles of a certified association of electronic payment handling service providers"]
+@[provision "52_60_32/1", term "認定電子決済等取扱事業者協会の定款の必要的記載事項" paraphrase "除名する旨を定めなければならない" en "mandatory provisions of the articles of a certified association of electronic payment handling service providers"]
 def «第五十二条の六十の三十二_定款に定める義務» (x : «第五十二条の六十の三十二の事実») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«第五十二条の六十の三十二_協会».«申請者» then some .continuing else none
 

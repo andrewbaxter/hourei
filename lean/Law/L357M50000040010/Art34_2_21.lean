@@ -65,6 +65,7 @@ structure «第三十四条の二の二十一の広告等» where
   情報を十分に確認すべき旨）を表示したか。 -/
   «第三十四条の二の二十一_情報を十分に確認すべき旨を広告等に表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_21/1", term "広告等の方法の別" paraphrase "内閣府令で定める方法" en "kind of method used for the advertising"] «銀行法施行規則».«第三十四条の二の二十一の広告等».«第三十四条の二の二十一_その他の方法の別»
 
 /-- 広告等に係る外国銀行代理業務（第二号の「外国銀行代理銀行」であるかを問う業務）。 -/
 @[provision "34_2_21/1/2"]
@@ -174,8 +175,7 @@ instance (x : «第三十四条の二の二十一の広告等») : Decidable («
   unfold «第三十四条の二の二十一第三号の方法»; infer_instance
 
 /-- 第一項: 令第十四条の五第二項に規定する内閣府令で定める方法は、次に掲げるもの（第一号〜第三号）とする。 -/
-@[provision "34_2_21/1", term "基幹放送事業者の放送設備により放送をさせる方法に準ずる方法（外国銀行代理銀行）"
-    en "methods equivalent to broadcasting through a basic broadcaster's facilities (foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第二項_これに準ずるものとして内閣府令で定める方法»]
+@[provision "34_2_21/1", term "内閣府令で定める方法" context "第三十四条の二の二十一第一項" en "methods equivalent to broadcasting through a basic broadcaster's facilities (foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第二項_これに準ずるものとして内閣府令で定める方法»]
 def «第三十四条の二の二十一第一項の方法» (x : «第三十四条の二の二十一の広告等») : Prop :=
   «第三十四条の二の二十一第一号の方法» x ∨ «第三十四条の二の二十一第二号の方法» x ∨
     «第三十四条の二の二十一第三号の方法» x

@@ -272,8 +272,7 @@ instance (x : «第十六条の十二の業務の事実») : Decidable («第十
 役員等（法第五十二条の六十一の二十五第一項に規定する役員等）が当該一般社団法人の同表の下欄に掲げる業務に従事する
 役員等である場合における当該業務とする。 -/
 @[provision "16_12/1",
-  term "認定電子決済等代行事業者協会の役員等が情報を利用することができる業務として政令で定める業務"
-    en "business specified by Cabinet Order for which officers, etc. of a certified association of electronic payment intermediary service providers may use information", defines «銀行法».«第五十二条の六十一の二十五第二項の政令で定める業務»]
+  term "法第五十二条の六十一の二十五第二項に規定する政令で定める業務" en "business specified by Cabinet Order for which officers, etc. of a certified association of electronic payment intermediary service providers may use information", defines «銀行法».«第五十二条の六十一の二十五第二項の政令で定める業務»]
 def «第十六条の十二の政令で定める業務» (x : «第十六条の十二の業務の事実») : Prop :=
   «第五十二条の六十一の二十五_役員等» x.«第十六条の十二_役員等» ∧
   («第十六条の十二_表第一行の業務» x ∨ «第十六条の十二_表第二行の業務» x ∨

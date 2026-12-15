@@ -109,6 +109,10 @@ structure «事実» where
   /-- 個別信用購入あつせん業者が申込みをし、又は申込みを承諾したか。 -/
   «業者の行為» : «業者の行為»
   deriving Repr, DecidableEq
+attribute [provision "35_3_7/1", term "勧誘に際ししたと認める行為" paraphrase "勧誘をするに際し、次の各号のいずれかに該当する行為をしたと認める" en "acts found to have been committed in the solicitation"] «割賦販売法».«第三十五条の三の七».«事実».«勧誘に際ししたと認める行為»
+attribute [provision "35_3_7/1", term "締結を必要とする特別の事情があることを確認した" en "has confirmed that the solicited party has special circumstances requiring conclusion of the contract"] «割賦販売法».«第三十五条の三の七».«事実».«締結を必要とする特別の事情があることを確認した»
+attribute [provision "35_3_7/1", term "当該勧誘の相手方の利益の保護に欠け、又は欠けることとなるおそれがないと認める" en "finds that the solicited party's interests are not, and are not likely to be, left unprotected"] «割賦販売法».«第三十五条の三の七».«事実».«相手方の利益の保護に欠けるおそれがないと認める»
+attribute [provision "35_3_7/1", term "申込み又は承諾の別" paraphrase "受領契約の申込みをし、又は当該勧誘の相手方から受けた" en "type of act by the intermediary (application or acceptance)"] «割賦販売法».«第三十五条の三の七».«事実».«業者の行為»
 
 -- PLACEHOLDER 351AC0000000057:6/1 «第三十五条の三の七».«特定商取引に関する法律の規定に違反する行為»
 -- PLACEHOLDER 351AC0000000057:21 «第三十五条の三の七».«特定商取引に関する法律の規定に違反する行為»
@@ -214,8 +218,7 @@ instance (x : «事実») : Decidable («ただし書» x) := by
 勧誘をするに際し、次の各号のいずれかに該当する行為をしたと認めるときは、当該勧誘の相手方に対し当該
 契約に係る個別信用購入あつせん関係受領契約の申込みをし、又は当該勧誘の相手方から受けた当該契約に係る
 個別信用購入あつせん関係受領契約の申込みを承諾してはならない。ただし、…この限りでない。 -/
-@[provision "35_3_7/1", term "個別信用購入あつせん関係受領契約の申込みの承諾等の禁止"
-    en "prohibition on applying for or accepting receipt contracts after improper solicitation"]
+@[provision "35_3_7/1", term "個別信用購入あつせん関係受領契約の申込みの承諾等の禁止" paraphrase "個別信用購入あつせん関係受領契約の申込みを承諾してはならない" en "prohibition on applying for or accepting receipt contracts after improper solicitation"]
 def «申込み又は承諾をしてはならない» (x : «事実») : Prop :=
   «第一項の場合» x ∧ ¬ «ただし書» x
 

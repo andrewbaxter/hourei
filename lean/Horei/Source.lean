@@ -126,11 +126,16 @@ inductive TermStatus where
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 /-- A term record attached to a symbol: the Japanese term as it appears in the
-source, translations keyed by locale, and the term's status. -/
+source, translations keyed by locale, and the term's status. `context`
+tells apart two terms with the same wording (「会員」 of different
+associations) and is shown with it; `paraphrase` is the wording in the cited
+text that `source` restates, when the text has no span saying it directly. -/
 structure Term where
   source : String
   translations : List (String × String) := []
   status : TermStatus := .defined
+  context : Option String := none
+  paraphrase : Option String := none
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 end Horei

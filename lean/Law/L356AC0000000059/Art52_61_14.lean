@@ -48,6 +48,8 @@ structure «電子決済等代行業の業務の委託» where
   /-- 電子決済等代行業の業務の委託を受けた者の番号。 -/
   «電子決済等代行業の業務の委託を受けた者の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "52_61_14/2", term "電子決済等代行業の業務を委託した者" paraphrase "電子決済等代行業の業務の委託を受けた者" en "person who entrusted the electronic payment intermediary business"] «銀行法».«電子決済等代行業の業務の委託».«電子決済等代行業の業務を委託した者»
+attribute [provision "52_61_14/2", term "電子決済等代行業の業務の委託を受けた者" en "person entrusted with the electronic payment intermediary business"] «銀行法».«電子決済等代行業の業務の委託».«電子決済等代行業の業務の委託を受けた者の番号»
 
 /-- 第二項: 取引する者及び業務の委託を受けた者の判断に必要な、一の電子決済等代行業者と他の者との関係。 -/
 @[provision "52_61_14/2"]
@@ -59,6 +61,7 @@ structure «電子決済等代行業者の取引及び委託の関係» where
   /-- 行われている電子決済等代行業の業務の委託（二以上の段階にわたる委託の各段階を含む。）。 -/
   «行われている電子決済等代行業の業務の委託» : List «電子決済等代行業の業務の委託»
   deriving Repr, DecidableEq
+attribute [provision "52_61_14/2", term "電子決済等代行業の業務に関して取引する者" en "person transacting with the intermediary in connection with its electronic payment intermediary business"] «銀行法».«電子決済等代行業者の取引及び委託の関係».«電子決済等代行業の業務に関する取引の相手方の番号»
 
 /-- 第二項: 番号 n の者は、電子決済等代行業者と電子決済等代行業の業務に関して取引する者である。 -/
 @[provision "52_61_14/2", term "電子決済等代行業者と電子決済等代行業の業務に関して取引する者"
@@ -146,6 +149,8 @@ structure «第五十二条の六十一の十四の報告又は資料の提出�
   /-- 第三項: 報告又は資料の提出を拒むことについて正当な理由があるか。 -/
   «第五十二条の六十一の十四第三項_報告又は資料の提出を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_61_14/1", term "報告又は資料の提出を求められる者" paraphrase "報告又は資料の提出を求めることができる" en "person requested to submit reports or materials"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四_報告又は資料の提出を求められる者»
+attribute [provision "52_61_14/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し" en "concerns the status of the business or assets"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四_求めが業務又は財産の状況に関するものである»
 
 /-! ## 第一項 -/
 
@@ -178,8 +183,7 @@ instance (x : «第五十二条の六十一の十四の報告又は資料の提�
 /-- 第一項: 内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要が
 あると認めるときは、当該電子決済等代行業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求める
 ことができる。 -/
-@[provision "52_61_14/1", term "電子決済等代行業者に対する報告又は資料の提出の求め"
-    en "request to an electronic payment intermediary service provider for reports or materials"]
+@[provision "52_61_14/1", term "電子決済等代行業者に対する報告又は資料の提出の求め" paraphrase "当該電子決済等代行業者に対し" en "request to an electronic payment intermediary service provider for reports or materials"]
 def «第五十二条の六十一の十四第一項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十一の十四第一項の相手方» x ∧
@@ -207,7 +211,7 @@ instance (x : «第五十二条の六十一の十四の報告又は資料の提�
   unfold «第五十二条の六十一の十四第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_61_14/2", term "その必要の限度において（第五十二条の六十一の十四第二項）"
+@[provision "52_61_14/2", term "その必要の限度において" context "第五十二条の六十一の十四第二項"
     en "to the extent necessary (Article 52-61-14(2))" status "open"]
 def «第五十二条の六十一の十四第二項の必要の限度において»
     (x : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») : Prop :=
@@ -238,8 +242,7 @@ instance (x : «第五十二条の六十一の十四の報告又は資料の提�
 があると認めるときは、その必要の限度において、当該電子決済等代行業者と電子決済等代行業の業務に関して取引
 する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者に対し、当該電子決済等代行業者の
 業務又は財産の状況に関し報告又は資料の提出を求めることができる。 -/
-@[provision "52_61_14/2", term "電子決済等代行業者と取引する者等に対する報告又は資料の提出の求め"
-    en "request to counterparties or contractors of an electronic payment intermediary service provider for reports or materials"]
+@[provision "52_61_14/2", term "電子決済等代行業者と取引する者等に対する報告又は資料の提出の求め" paraphrase "その必要の限度において、当該電子決済等代行業者と電子決済等代行業の業務に関して取引する者" en "request to counterparties or contractors of an electronic payment intermediary service provider for reports or materials"]
 def «第五十二条の六十一の十四第二項_報告又は資料の提出を求めることができる»
     (x : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十一の十四第二項の相手方» x ∧
@@ -254,7 +257,7 @@ instance (x : «第五十二条の六十一の十四の報告又は資料の提�
 /-! ## 第三項 -/
 
 /-- 第三項: 報告又は資料の提出を拒むことについての正当な理由（評価を要する概念）。 -/
-@[provision "52_61_14/3", term "正当な理由（第五十二条の六十一の十四第三項）"
+@[provision "52_61_14/3", term "正当な理由" context "第五十二条の六十一の十四第三項"
     en "justifiable grounds (Article 52-61-14(3))" status "open"]
 def «第五十二条の六十一の十四第三項の正当な理由»
     (x : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») : Prop :=
@@ -267,8 +270,7 @@ instance (x : «第五十二条の六十一の十四の報告又は資料の提�
 /-- 第三項: 電子決済等代行業者と電子決済等代行業の業務に関して取引する者又は電子決済等代行業者から電子決済
 等代行業の業務の委託を受けた者は、正当な理由があるときは、前項の規定による報告又は資料の提出を拒むことが
 できる。 -/
-@[provision "52_61_14/3", term "電子決済等代行業者と取引する者等による報告又は資料の提出の拒否"
-    en "refusal by counterparties or contractors of an intermediary to submit reports or materials"]
+@[provision "52_61_14/3", term "電子決済等代行業者と取引する者等による報告又は資料の提出の拒否" paraphrase "前項の規定による報告又は資料の提出を拒むことができる" en "refusal by counterparties or contractors of an intermediary to submit reports or materials"]
 def «第五十二条の六十一の十四第三項_提出を拒むことができる»
     (x : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») : Prop :=
   «第五十二条の六十一の十四第二項_報告又は資料の提出を求めることができる» x ∧

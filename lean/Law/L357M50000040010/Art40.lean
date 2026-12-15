@@ -132,6 +132,18 @@ structure «第四十条_申請の事実» where
   /-- 当該申請に対する処分をした日。していなければ none。 -/
   «第四十条_処分をした日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "40/1", term "処分をする者" paraphrase "内閣総理大臣又は金融庁長官等" en "authority that makes the disposition on the application"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_処分をする者»
+attribute [provision "40/1", term "処分の種類" paraphrase "免許、許可、認可、承認、登録、認定又は指定" en "type of disposition applied for"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_処分の種類»
+attribute [provision "40/1", term "法、令又はこの府令の規定による" en "is made under the Act, the Order or this Ordinance"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_法令又はこの府令の規定による»
+attribute [provision "40/1", term "認可等の根拠" paraphrase "次に掲げる認可等" en "basis of the authorization etc."] «銀行法施行規則».«第四十条_申請の事実».«第四十条_認可等の根拠»
+attribute [provision "40/1", term "予備審査に係る" en "relates to a preliminary examination"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_予備審査に係る»
+attribute [provision "40/1/1", term "金融庁長官が別に定める銀行" en "bank separately specified by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_金融庁長官が別に定める銀行の番号»
+attribute [provision "40/1/2_2", term "申請者の企図" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" en "what the applicant intends with respect to major shareholding"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_主要株主に係る申請者の企図»
+attribute [provision "40/1", term "事務所に到着した日" paraphrase "その事務所に到着してから" en "date the application arrived at the office"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_申請が事務所に到着した日»
+attribute [provision "40/2/1", term "当該申請を補正するために要する期間" en "period required to amend the application"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_申請を補正するために要した日数»
+attribute [provision "40/2/2", term "当該申請の内容を変更するために要する期間" en "period required to change the content of the application"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_申請の内容を変更するために要した日数»
+attribute [provision "40/2/3", term "審査に必要と認められる資料を追加するために要する期間" en "period required to add materials deemed necessary for the examination"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_審査に必要と認められる資料を追加するために要した日数»
+attribute [provision "40/1", term "処分をした日" paraphrase "当該申請に対する処分をする" en "date of the disposition on the application"] «銀行法施行規則».«第四十条_申請の事実».«第四十条_処分をした日»
 
 /-! ## 第一項本文 -/
 
@@ -146,7 +158,7 @@ instance (k : «第四十条_処分をする者») : Decidable («第四十条_�
   unfold «第四十条_内閣総理大臣又は金融庁長官等»; split <;> infer_instance
 
 /-- 第一項: 「認可等」とは、法、令又はこの府令の規定による免許、許可、認可、承認、登録、認定又は指定をいう。 -/
-@[provision "40/1", term "認可等（第四十条）" en "authorization, etc. (Article 40)"]
+@[provision "40/1", term "認可等" context "第四十条" en "authorization, etc. (Article 40)"]
 def «第四十条_認可等» (x : «第四十条_申請の事実») : Prop :=
   x.«第四十条_法令又はこの府令の規定による» = true ∧ x.«第四十条_処分の種類» ≠ .«その他の処分»
 
@@ -164,7 +176,7 @@ instance (x : «第四十条_申請の事実») : Decidable («第四十条_認�
 /-! ## 第一項各号 -/
 
 /-- 第一号等: 金融庁長官が別に定める銀行（告示への委任）。 -/
-@[provision "40/1/1", term "金融庁長官が別に定める銀行（第四十条）"
+@[provision "40/1/1", term "金融庁長官が別に定める銀行" context "第四十条"
     en "bank separately specified by the Commissioner (Article 40)" status "delegated"]
 def «第四十条_金融庁長官が別に定める銀行» (x : «第四十条_申請の事実») (b : «主体») : Prop :=
   «銀行» b ∧ b.«番号» ∈ x.«第四十条_金融庁長官が別に定める銀行の番号»
@@ -207,8 +219,7 @@ instance (x : «第四十条_申請の事実») : Decidable («第四十条第�
   unfold «第四十条第一項第一号の二»; infer_instance
 
 /-- 第二号・第四号〜第六号: 他の財務局（福岡財務支局を含む。）の管轄区域に影響を及ぼすと認められる（判断）。 -/
-@[provision "40/1/2", term "他の財務局の管轄区域に影響を及ぼすと認められる（第四十条）"
-    en "deemed to affect the jurisdiction of another Local Finance Bureau (Article 40)" status "open"]
+@[provision "40/1/2", term "他の財務局の管轄区域に影響を及ぼすと認められる" context "第四十条" paraphrase "他の財務局（福岡財務支局を含む。）の管轄区域に影響を及ぼすと認められる" en "is deemed to affect the jurisdictional district of another Local Finance Bureau" status "open"]
 def «第四十条_他の財務局の管轄区域に影響を及ぼすと認められる» (r : «第四十条_認可等の根拠») : Prop :=
   match r with
   | .«令第十七条の二第一項による認可等» _ e => e = true
@@ -401,7 +412,7 @@ def «第四十条_処分をするよう努める期間の末日» (x : «第四
 /-- 第一項: 内閣総理大臣又は金融庁長官等は、認可等に関する申請（予備審査に係るものを除く。）がその事務所に到着
 してから一月以内（第一項各号の認可等にあつては二月以内。第二項の期間を含まない。）に、当該申請に対する処分をする
 よう努めるものとする（努力義務）。 -/
-@[provision "40/1", term "標準処理期間" en "standard processing period"]
+@[provision "40/1", term "標準処理期間" paraphrase "一月以内に、当該申請に対する処分をするよう努める" en "standard processing period"]
 def «第四十条_処分をするよう努める義務» (x : «第四十条_申請の事実») : Option Deadline :=
   if «第四十条_内閣総理大臣又は金融庁長官等» x.«第四十条_処分をする者» ∧ «第四十条_認可等に関する申請» x then
     some (.between x.«第四十条_申請が事務所に到着した日» («第四十条_処分をするよう努める期間の末日» x))

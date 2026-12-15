@@ -59,6 +59,8 @@ structure «第五十二条の六十一の十七第二項の公告» where
   /-- 当該電子決済等代行業者から申出があつた日。申出がなければ none。 -/
   «第五十二条の六十一の十七第二項の申出の日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_61_17/2", term "公告の日" en "date of the public notice"] «銀行法».«第五十二条の六十一の十七第二項の公告».«第五十二条の六十一の十七第二項の公告の日»
+attribute [provision "52_61_17/2", term "申出があつた日" paraphrase "当該電子決済等代行業者から申出がない" en "date on which the provider came forward"] «銀行法».«第五十二条の六十一の十七第二項の公告».«第五十二条の六十一の十七第二項の申出の日»
 
 /-- 第五十二条の六十一の十七の判断に必要な、一の電子決済等代行業者とこれに対する処分に関する事実。 -/
 @[provision "52_61_17"]
@@ -85,6 +87,12 @@ structure «第五十二条の六十一の十七の事実» where
   /-- 第二項: その事実の公告（公告していなければ none）。 -/
   «第五十二条の六十一の十七_所在を確知できない事実の公告» : Option «第五十二条の六十一の十七第二項の公告»
   deriving Repr, DecidableEq
+attribute [provision "52_61_17/1", term "処分をする日" paraphrase "登録を取り消し、又は六月以内の期間を定めて業務の全部若しくは一部の停止を命ずる" en "date of the disposition"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_処分をする日»
+attribute [provision "52_61_17/1/2", term "不正の手段により第五十二条の六十一の二の登録を受けた" en "has obtained the registration by wrongful means"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_不正の手段により登録を受けた»
+attribute [provision "52_61_17/1/3", term "この法律又はこの法律に基づく内閣総理大臣の処分に違反した" en "has violated this Act or a disposition by the Prime Minister under this Act"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_この法律又はこの法律に基づく処分に違反した»
+attribute [provision "52_61_17/2", term "営業所若しくは事務所の所在地を確知できない" en "has a business office or office whose location cannot be ascertained"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_営業所若しくは事務所の所在地を確知できない»
+attribute [provision "52_61_17/2", term "所在を確知できない" paraphrase "電子決済等代行業者の所在" en "cannot be located"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_個人である電子決済等代行業者の所在を確知できない»
+attribute [provision "52_61_17/2", term "法人を代表する役員の所在を確知できない" paraphrase "その法人を代表する役員の所在" en "has a representative officer who cannot be located"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_法人を代表する役員の所在を確知できない»
 
 /-- 当該者が電子決済等代行業者である（第二条第二十二項）。 -/
 @[provision "52_61_17/1"]
@@ -116,7 +124,7 @@ instance (x : «第五十二条の六十一の十七の事実») : Decidable («
   unfold «第五十二条の六十一の十七第一項第二号»; infer_instance
 
 /-- 第三号: 電子決済等代行業の業務に関し著しく不適当な行為をしたと認められる（判断を要する。）。 -/
-@[provision "52_61_17/1/3", term "電子決済等代行業の業務に関し著しく不適当な行為（電子決済等代行業者）"
+@[provision "52_61_17/1/3", term "電子決済等代行業の業務に関し著しく不適当な行為" context "電子決済等代行業者"
     en "grossly inappropriate conduct in electronic payment intermediary services (service provider)"
     status "open"]
 def «第五十二条の六十一の十七第一項第三号_著しく不適当な行為» (x : «第五十二条の六十一の十七の事実») : Prop :=
@@ -147,7 +155,7 @@ instance (x : «第五十二条の六十一の十七の事実») : Decidable («
   unfold «第五十二条の六十一の十七第一項の事由»; infer_instance
 
 /-- 第一項: 業務の停止の期間の上限（六月）。 -/
-@[provision "52_61_17/1", term "六月以内の期間（電子決済等代行業者の業務の停止）"
+@[provision "52_61_17/1", term "六月以内の期間" context "電子決済等代行業者の業務の停止"
     en "period not exceeding six months (suspension of electronic payment intermediary services)"]
 def «第五十二条の六十一の十七の停止期間の上限» : Period := .months 6
 
@@ -177,9 +185,7 @@ instance (x : «第五十二条の六十一の十七の事実») :
   unfold «第五十二条の六十一の十七第二項_所在を確知できない»; infer_instance
 
 /-- 第二項: 内閣府令で定めるところによる公告（委任事項）。 -/
-@[provision "52_61_17/2", term "所在を確知できない事実の公告の方法（電子決済等代行業者）"
-    en "manner of public notice of unknown location (electronic payment intermediary service provider)"
-    status "delegated"]
+@[provision "52_61_17/2", term "所在を確知できない事実の公告の方法" context "電子決済等代行業者" paraphrase "内閣府令で定めるところにより、その事実を公告し" en "manner of public notice of unknown location (electronic payment intermediary service provider)" status "delegated"]
 def «第五十二条の六十一の十七第二項_内閣府令で定めるところによる公告» (a : «第五十二条の六十一の十七第二項の公告») :
     Prop :=
   a.«第五十二条の六十一の十七第二項の公告が内閣府令で定めるところによる» = true
@@ -189,7 +195,7 @@ instance (a : «第五十二条の六十一の十七第二項の公告») :
   unfold «第五十二条の六十一の十七第二項_内閣府令で定めるところによる公告»; infer_instance
 
 /-- 第二項: 公告の日から三十日の期間。 -/
-@[provision "52_61_17/2", term "公告の日から三十日（電子決済等代行業者）"
+@[provision "52_61_17/2", term "公告の日から三十日" context "電子決済等代行業者"
     en "thirty days from public notice (electronic payment intermediary service provider)"]
 def «第五十二条の六十一の十七第二項の申出の期間» : Period := .days 30
 
@@ -225,8 +231,7 @@ instance (x : «第五十二条の六十一の十七の事実») (d : Date) :
 /-- 第一項: 内閣総理大臣は、電子決済等代行業者が次の各号のいずれかに該当するときは、第五十二条の六十一の二の登録を
 取り消し、又は六月以内の期間を定めて業務の全部若しくは一部の停止を命ずることができる。第二項: 公告の後、登録を
 取り消すことができる。 -/
-@[provision "52_61_17/1", term "電子決済等代行業者の登録の取消し等"
-    en "revocation of registration etc. of an electronic payment intermediary service provider"]
+@[provision "52_61_17/1", term "登録の取消し等" context "電子決済等代行業者" paraphrase "登録を取り消し、又は六月以内の期間を定めて業務の全部若しくは一部の停止を命ずる" en "revocation of registration etc. of an electronic payment intermediary service provider"]
 def «第五十二条の六十一の十七の処分をすることができる» (x : «第五十二条の六十一の十七の事実»)
     (d : «第五十二条の六十一の十七の処分») : Prop :=
   match d with
@@ -243,8 +248,7 @@ instance (x : «第五十二条の六十一の十七の事実») (d : «第五�
 
 /-- 第三項: 前項の規定による処分については、行政手続法第三章（不利益処分）の規定は、適用しない。処分 d に同章の
 規定が適用されない（第二項による登録の取消しである。）。 -/
-@[provision "52_61_17/3", term "行政手続法第三章の適用除外（電子決済等代行業者の登録の取消し）"
-    en "exclusion of Chapter III of the Administrative Procedure Act (revocation of intermediary registration)"]
+@[provision "52_61_17/3", term "行政手続法第三章の適用除外" context "電子決済等代行業者の登録の取消し" paraphrase "行政手続法第三章（不利益処分）の規定は、適用しない" en "exclusion of Chapter III of the Administrative Procedure Act (revocation of intermediary registration)"]
 def «第五十二条の六十一の十七第三項_行政手続法第三章の規定を適用しない処分» (d : «第五十二条の六十一の十七の処分») :
     Prop :=
   match d with

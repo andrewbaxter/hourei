@@ -124,10 +124,15 @@ structure «受託事業の指定の申請» where
   電磁的記録を添付した場合に限つて問う。 -/
   «経済産業省令で定める電磁的記録である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_4/2", term "指定を受けようとする" en "seeks designation"] «割賦販売法».«受託事業の指定の申請».«受託事業の指定を受けようとする»
+attribute [provision "35_4/2", term "申請書を提出した日" paraphrase "申請書を経済産業大臣に提出しなければならない" en "date on which the application was submitted"] «割賦販売法».«受託事業の指定の申請».«申請書を提出した日»
+attribute [provision "35_4/2", term "申請書に記載した事項" paraphrase "次の事項を記載した申請書" en "matters stated in the application"] «割賦販売法».«受託事業の指定の申請».«申請書に記載した事項»
+attribute [provision "35_4/3", term "申請書に添付した書類" paraphrase "その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application"] «割賦販売法».«受託事業の指定の申請».«申請書に添付した書類»
+attribute [provision "35_4/4", term "書面に代えて電磁的記録を添付した" paraphrase "書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる" en "has attached an electromagnetic record of the articles of incorporation in place of a paper document"] «割賦販売法».«受託事業の指定の申請».«定款の電磁的記録を添付した»
 
 /-- 受託事業を営み、又は営もうとする者（指定の申請者及び指定を受けた者）に関する事実。
 第三章の四の各条はこの構造を受け取る。 -/
-@[provision "35_4/1"]
+@[provision "35_4/1", party, aspect «者»]
 structure «受託機関» where
   /-- その者。 -/
   «者» : «民法».«人»
@@ -208,8 +213,7 @@ instance (x : «受託機関») : Decidable («指定申請書の記載事項を
 
 /-- 第二項: 指定を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない。期限の定めはなく、指定を受けようとする間継続する。 -/
-@[provision "35_4/2", term "指定の申請書の提出（受託事業）"
-    en "submission of the application for designation (trust business)"]
+@[provision "35_4/2", term "指定の申請書の提出" context "受託事業" paraphrase "申請書を経済産業大臣に提出しなければならない" en "submission of the application for designation (trust business)"]
 def «指定申請書提出義務» (x : «受託機関») : Option Deadline :=
   if «指定を受けようとする者» x then some .continuing else none
 
@@ -225,7 +229,7 @@ instance (x : «受託機関») : Decidable («指定申請書提出義務を満
 /-! ## 第三十五条の四第三項・第四項 -/
 
 /-- 第三項: その他経済産業省令で定める書類（委任事項。施行規則が符号化されるまでは入力。）。 -/
-@[provision "35_4/3", term "経済産業省令で定める書類（受託事業の指定の申請書）"
+@[provision "35_4/3", term "経済産業省令で定める書類" context "受託事業の指定の申請書"
     en "documents specified by Ordinance of METI (application for designation, trust business)"
     status "delegated"]
 def «指定申請書添付_経済産業省令で定める書類» (x : «受託機関») : Prop :=
@@ -235,9 +239,7 @@ instance (x : «受託機関») : Decidable («指定申請書添付_経済産�
   unfold «指定申請書添付_経済産業省令で定める書類»; infer_instance
 
 /-- 第四項括弧書: 電磁的記録（経済産業省令で定めるものに限る。）（委任事項）。 -/
-@[provision "35_4/4", term "経済産業省令で定める電磁的記録（受託事業の指定の申請書の定款）"
-    en "electromagnetic record specified by Ordinance of METI (articles of incorporation)"
-    status "delegated"]
+@[provision "35_4/4", term "電磁的記録（経済産業省令で定めるものに限る。）" en "electromagnetic record specified by Ordinance of METI (articles of incorporation)" status "delegated"]
 def «指定申請書添付_経済産業省令で定める電磁的記録» (x : «受託機関») : Prop :=
   x.«指定の申請».«経済産業省令で定める電磁的記録である» = true
 
@@ -272,8 +274,7 @@ instance (x : «受託機関») : Decidable («指定申請書の添付書類を
 /-- 第三項: 前項の申請書には、定款、業務方法書、事業計画書、前受業務保証金供託委託契約約款
 その他経済産業省令で定める書類を添付しなければならない。義務者は申請書を提出する指定を
 受けようとする者。期限の定めはなく、申請書の提出に伴い継続する。 -/
-@[provision "35_4/3", term "指定の申請書の添付書類（受託事業）"
-    en "documents attached to the application for designation (trust business)"]
+@[provision "35_4/3", term "指定の申請書の添付書類" context "受託事業" paraphrase "その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application for designation (trust business)"]
 def «指定申請書添付義務» (x : «受託機関») : Option Deadline :=
   if «指定を受けようとする者» x then some .continuing else none
 

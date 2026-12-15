@@ -128,8 +128,7 @@ inductive «第十七条の五の書面» where
 
 /-- 第十七条の五の判断に必要な、銀行がする一の申請に関する事実。申請時の関係者は各定義の引数 w
 として別に受け取る。 -/
-@[provision "17_5/1", term "子会社対象銀行等を子会社とすることについての認可の申請等"
-    en "application for authorization to make an eligible bank, etc. a subsidiary, etc."]
+@[provision "17_5/1", term "子会社対象銀行等を子会社とすることについての認可の申請等" paraphrase "を子会社とすることについての認可を受けようとする" en "application for authorization to make an eligible bank, etc. a subsidiary, etc."]
 structure «第十七条の五の申請» where
   /-- 申請する認可、承認又は延長の種類。 -/
   «申請の種類» : «第十七条の五の申請の種類»
@@ -181,6 +180,13 @@ structure «第十七条の五の申請» where
   必要であると認められるか（判断を要する事項）。 -/
   «競争力の確保その他の事情に照らして子会社対象会社以外の外国の会社を子会社とすることが必要である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_5/1", term "申請する認可、承認又は延長の種類" paraphrase "を子会社とすることについての認可を受けようとする" en "type of authorization, approval or extension applied for"] «銀行法施行規則».«第十七条の五の申請».«申請の種類»
+attribute [provision "17_5/1/2/3", term "子会社対象銀行等を子会社とする方法" paraphrase "株式交換により子会社対象銀行等を子会社とする" en "method of making the eligible bank, etc. a subsidiary"] «銀行法施行規則».«第十七条の五の申請».«子会社対象銀行等を子会社とする方法»
+attribute [provision "17_5/1", term "申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十七条の五の申請».«第十七条の五の申請書を金融庁長官に提出した»
+attribute [provision "17_5/1", term "申請書に添付した書面" paraphrase "次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第十七条の五の申請».«第十七条の五の申請書に添付した書面»
+attribute [provision "17_5/2", term "基準に適合するかどうかを審査する" en "has been examined by the Commissioner for conformity with the criteria"] «銀行法施行規則».«第十七条の五の申請».«金融庁長官が第十七条の五の基準に適合するかどうかを審査した»
+attribute [provision "17_5/2/4", term "申請の時において申請銀行及びその子会社等の収支が良好である" paraphrase "当該申請の時において申請銀行及びその子会社等の収支が良好であり" en "has sound income and expenditure of the applicant bank and its subsidiaries, etc. at the time of the application"] «銀行法施行規則».«第十七条の五の申請».«申請の時において申請銀行及びその子会社等の収支が良好である»
+attribute [provision "17_5/2/4", term "子会社とした後も良好に推移することが見込まれる" en "is expected to remain sound after the company becomes a subsidiary"] «銀行法施行規則».«第十七条の五の申請».«申請に係る会社を子会社とした後も収支が良好に推移することが見込まれる»
 
 /-! ## 用語 -/
 
@@ -216,7 +222,7 @@ instance (w : «関係者») (b d : «主体») :
 
 /-- 第一項: この条の子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項
 第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。）。事実 f の会社について判断する。 -/
-@[provision "17_5/1", term "子会社対象銀行等（第十七条の五）"
+@[provision "17_5/1", term "子会社対象銀行等" context "第十七条の五"
     en "eligible bank, etc. (Article 17-5)"]
 def «第十七条の五の子会社対象銀行等» (x : «第十七条の五の申請») (f : «会社の事実») : Prop :=
   «子会社対象銀行等» x.«申請に係る子会社化等の後の関係者» x.«申請に係る法第十六条の二の事実»
@@ -531,8 +537,7 @@ instance (x : «第十七条の五の申請») (ss : List «第十七条の五�
 
 /-- 第一項: 銀行は、子会社対象銀行等を子会社とすることについての認可を受けようとするときは、認可申請書に
 各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/1", term "子会社対象銀行等を子会社とすることについての認可申請書の提出"
-    en "submission of an application for authorization to make an eligible bank, etc. a subsidiary"]
+@[provision "17_5/1", term "子会社対象銀行等を子会社とすることについての認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for authorization to make an eligible bank, etc. a subsidiary"]
 def «第十七条の五第一項の認可申請書の提出義務» (x : «第十七条の五の申請») : Option Deadline :=
   if «第十七条の五第一項の認可を受けようとする» x then some .continuing else none
 
@@ -587,8 +592,7 @@ instance (w : «関係者») (x : «第十七条の五の申請») :
 
 /-- 第二項第一号・第七項第一号: 申請銀行の資本金の額が当該申請に係る会社の議決権を取得し、又は保有するに
 足りる十分な額であること（議決権は第十一項により法第二条第十一項を準用して数える。）。 -/
-@[provision "17_5/2/1", term "議決権を取得し又は保有するに足りる十分な額"
-    en "amount sufficient to acquire or hold the voting rights (Article 17-5)" status "open"]
+@[provision "17_5/2/1", term "議決権を取得し、又は保有するに足りる十分な額" context "第十七条の五" en "amount sufficient to acquire or hold the voting rights" status "open"]
 def «第十七条の五第二項第一号の基準» (x : «第十七条の五の申請») : Prop :=
   x.«資本金の額が申請に係る会社の議決権を取得し又は保有するに足りる十分な額である»
 
@@ -616,8 +620,7 @@ instance (x : «第十七条の五の申請») : Decidable («第十七条の五
 
 /-- 第二項第四号: 当該申請の時において申請銀行及びその子会社等の収支が良好であり、当該認可に係る子会社
 対象銀行等を子会社とした後も良好に推移することが見込まれること。 -/
-@[provision "17_5/2/4", term "収支が良好であり子会社とした後も良好に推移することが見込まれる"
-    en "income and expenditure sound and expected to remain so after the acquisition" status "open"]
+@[provision "17_5/2/4", term "収支が良好であり、当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれる" en "has sound income and expenditure that are expected to remain sound after the eligible bank, etc. becomes a subsidiary" status "open"]
 def «第十七条の五第二項第四号の基準» (x : «第十七条の五の申請») : Prop :=
   x.«申請の時において申請銀行及びその子会社等の収支が良好である» ∧
   x.«申請に係る会社を子会社とした後も収支が良好に推移することが見込まれる»
@@ -636,7 +639,7 @@ instance (x : «第十七条の五の申請») : Decidable («第十七条の五
   unfold «第十七条の五第二項第五号の基準»; infer_instance
 
 /-- 第二項第六号: 当該認可に係る子会社対象銀行等がその業務を的確かつ公正に遂行することができること。 -/
-@[provision "17_5/2/6", term "業務を的確かつ公正に遂行することができる（第十七条の五）"
+@[provision "17_5/2/6", term "業務を的確かつ公正に遂行することができる" context "第十七条の五"
     en "able to conduct its business properly and fairly (Article 17-5)" status "open"]
 def «第十七条の五第二項第六号の基準» (x : «第十七条の五の申請») : Prop :=
   x.«申請に係る会社がその業務を的確かつ公正に遂行することができる»
@@ -662,8 +665,7 @@ def «第十七条の五第二項の基準による審査義務» (x : «第十�
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
 ものとする。期限の定めはない。 -/
-@[provision "17_5/2", term "子会社対象銀行等を子会社とすることについての認可の審査"
-    en "examination of an application for authorization to make an eligible bank, etc. a subsidiary"]
+@[provision "17_5/2", term "子会社対象銀行等を子会社とすることについての認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for authorization to make an eligible bank, etc. a subsidiary"]
 def «第十七条の五第二項の審査義務» (x : «第十七条の五の申請») : Option Deadline :=
   «第十七条の五第二項の基準による審査義務» x (decide («第十七条の五第一項の認可を受けようとする» x))
 
@@ -733,8 +735,7 @@ def «第十七条の五第四項の添付書面» (x : «第十七条の五の�
 
 /-- 第四項: 銀行は、法第十六条の二第八項の承認を受けようとするときは、承認申請書に各号の書面を添付して
 金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/4", term "法第十六条の二第八項の承認申請書の提出"
-    en "submission of an application for approval under Article 16-2(8) of the Act"]
+@[provision "17_5/4", term "法第十六条の二第八項の承認申請書の提出" paraphrase "法第十六条の二第八項の承認を受けようとするときは、承認申請書" en "submission of an application for approval under Article 16-2(8) of the Act"]
 def «第十七条の五第四項の承認申請書の提出義務» (x : «第十七条の五の申請») : Option Deadline :=
   if «第十七条の五第四項の承認を受けようとする» x then some .continuing else none
 
@@ -816,7 +817,7 @@ def «第十七条の五第五項の添付書面» (x : «第十七条の五の�
 
 /-- 第五項: 銀行は、法第十六条の二第十項の規定による延長を申請しようとするときは、延長申請書に各号の書面を
 添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/5", term "延長申請書の提出" en "submission of an application for extension"]
+@[provision "17_5/5", term "延長申請書の提出" paraphrase "延長申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for extension"]
 def «第十七条の五第五項の延長申請書の提出義務» (x : «第十七条の五の申請») : Option Deadline :=
   if «第十七条の五第五項の延長を申請しようとする» x then some .continuing else none
 
@@ -917,8 +918,7 @@ def «第十七条の五第六項の添付書面» (w : «関係者») (x : «�
 
 /-- 第六項: 銀行は、法第十六条の二第十一項の認可を受けようとするときは、認可申請書に各号の書面を添付して
 金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/6", term "法第十六条の二第十一項の認可申請書の提出"
-    en "submission of an application for authorization under Article 16-2(11) of the Act"]
+@[provision "17_5/6", term "法第十六条の二第十一項の認可申請書の提出" paraphrase "法第十六条の二第十一項の認可を受けようとするときは、認可申請書" en "submission of an application for authorization under Article 16-2(11) of the Act"]
 def «第十七条の五第六項の認可申請書の提出義務» (x : «第十七条の五の申請») : Option Deadline :=
   if «第十七条の五第六項の認可を受けようとする» x then some .continuing else none
 
@@ -1003,8 +1003,7 @@ instance (x : «第十七条の五の申請») : Decidable («第十七条の五
 （外国特定金融関連業務会社にあつては、その営む金融関連業務における競争力に限る。）の確保その他の事情に
 照らして、申請銀行が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を子会社とすること
 が必要であると認められること。 -/
-@[provision "17_5/7/7", term "競争力の確保その他の事情に照らして子会社とすることが必要であると認められる"
-    en "found necessary to make it a subsidiary in light of securing competitiveness, etc." status "open"]
+@[provision "17_5/7/7", term "子会社とすることが必要であると認められる" en "is found necessary to make the foreign company a subsidiary in light of securing competitiveness and other circumstances" status "open"]
 def «第十七条の五第七項第七号の基準» (x : «第十七条の五の申請») : Prop :=
   x.«競争力の確保その他の事情に照らして子会社対象会社以外の外国の会社を子会社とすることが必要である»
 
@@ -1030,8 +1029,7 @@ def «第十七条の五第七項の基準による審査義務» (x : «第十�
 
 /-- 第七項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
 ものとする。期限の定めはない。 -/
-@[provision "17_5/7", term "法第十六条の二第十一項の認可の審査"
-    en "examination of an application for authorization under Article 16-2(11) of the Act"]
+@[provision "17_5/7", term "法第十六条の二第十一項の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for authorization under Article 16-2(11) of the Act"]
 def «第十七条の五第七項の審査義務» (x : «第十七条の五の申請») : Option Deadline :=
   «第十七条の五第七項の基準による審査義務» x (decide («第十七条の五第六項の認可を受けようとする» x))
 

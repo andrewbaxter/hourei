@@ -36,6 +36,7 @@ structure «事実» where
   規定により第二章の規定が適用されない割賦販売の契約に基づく取引は数えない。）。 -/
   «結了していない取引がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "28/1", term "結了していない取引がある" paraphrase "当該許可割賦販売業者が締結した前払式割賦販売の契約に基づく取引" en "has transactions that have not yet been completed"] «割賦販売法».«第二十八条».«事実».«結了していない取引がある»
 
 /-- 当該許可割賦販売業者であつた者又はその一般承継人がする一の行為。 -/
 @[provision "28/1"]
@@ -44,6 +45,7 @@ structure «行為» where
   （判断を要する事項）。 -/
   «取引を結了する目的の範囲内である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "28/1", term "取引を結了する目的の範囲内である" paraphrase "取引を結了する目的の範囲内" en "is within the scope of the purpose of completing the transactions"] «割賦販売法».«第二十八条».«行為».«取引を結了する目的の範囲内である»
 
 /-- その許可割賦販売業者（取消し又は失効の時のもの）。 -/
 @[provision "28/1"]
@@ -82,8 +84,7 @@ instance (x : «事実») : Decidable («みなされる者である» x) := by
 /-- 第二十八条: …当該許可割賦販売業者であつた者又はその一般承継人は、当該許可割賦販売業者が締結した前払式割賦販売の
 契約に基づく取引を結了する目的の範囲内においては、なお許可割賦販売業者とみなす。行為 a について許可割賦販売業者と
 みなされる。 -/
-@[provision "28/1", term "取引の結了のための許可割賦販売業者のみなし"
-    en "deemed permitted operator for completing transactions"]
+@[provision "28/1", term "取引の結了のための許可割賦販売業者のみなし" paraphrase "なお許可割賦販売業者とみなす" en "deemed permitted operator for completing transactions"]
 def «許可割賦販売業者とみなす» (x : «事実») (a : «行為») : Prop :=
   «許可を取り消され又は許可が効力を失つた» x ∧ a.«取引を結了する目的の範囲内である» = true
 

@@ -50,6 +50,11 @@ structure «第三十四条の六十三の六十五の役員に係る書類» wh
   /-- 第五号: 当該旧氏及び名を証する書面を添付したか。 -/
   «認定申請の役員の旧氏及び名を証する書面を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_65/1/4", term "役員の履歴書を添付した" paraphrase "役員の履歴書" en "has attached the resumes of the officers"] «銀行法施行規則».«第三十四条の六十三の六十五の役員に係る書類».«認定申請の役員の履歴書を添付した»
+attribute [provision "34_63_65/1/4", term "役員の住民票の抄本又はこれに代わる書面を添付した" paraphrase "住民票の抄本又はこれに代わる書面" en "has attached extracts of the officers' resident records or documents in lieu of them"] «銀行法施行規則».«第三十四条の六十三の六十五の役員に係る書類».«認定申請の役員の住民票の抄本又はこれに代わる書面を添付した»
+attribute [provision "34_63_65/1/5", term "役員の旧氏及び名を当該役員の氏名に併せて令第十六条の八の七第一項の申請書に記載した" en "has stated an officer's former surname and given name together with the officer's name in the application"] «銀行法施行規則».«第三十四条の六十三の六十五の役員に係る書類».«認定申請書に役員の旧氏及び名を氏名に併せて記載した»
+attribute [provision "34_63_65/1/5", term "当該旧氏及び名を証するものである" paraphrase "前号に掲げる書類が当該旧氏及び名を証するものでない" en "proves the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の役員に係る書類».«認定申請の役員の住民票の抄本等が旧氏及び名を証する»
+attribute [provision "34_63_65/1/5", term "当該旧氏及び名を証する書面を添付した" paraphrase "当該旧氏及び名を証する書面" en "has attached a document proving the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の役員に係る書類».«認定申請の役員の旧氏及び名を証する書面を添付した»
 
 /-- 令第十六条の八の七第二項の内閣府令で定める書類（本条各号の書類）の添付に関する事実。 -/
 @[provision "34_63_65/1"]
@@ -76,6 +81,13 @@ structure «第三十四条の六十三の六十五の添付書類» where
   /-- 第六号: その他参考となるべき事項を記載した書類を添付したか。 -/
   «認定申請の参考となるべき事項を記載した書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_65/1/1", term "認定業務の実施の方法を記載した書類を添付した" paraphrase "の実施の方法を記載した書類" en "has attached a document describing how the certified business will be conducted"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定業務の実施の方法を記載した書類を添付した»
+attribute [provision "34_63_65/1/2", term "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した" paraphrase "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類" en "has attached a document showing that it has the knowledge and ability to conduct the certified business properly and reliably"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した»
+attribute [provision "34_63_65/1/3", term "申請の日" en "date of the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定の申請の日»
+attribute [provision "34_63_65/1/3", term "申請の日を含む事業年度の開始の日" paraphrase "申請の日を含む事業年度" en "first day of the business year that includes the date of the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定の申請の日を含む事業年度の開始の日»
+attribute [provision "34_63_65/1/3", term "法人の設立の日" paraphrase "当該法人の設立の時" en "date of incorporation"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定を申請した法人の設立の日»
+attribute [provision "34_63_65/1/3", term "財産的基礎を有することを明らかにする書類の時点" paraphrase "における財産目録その他の財産的基礎を有することを明らかにする書類" en "point in time of the document showing the financial basis"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«添付した財産的基礎を明らかにする書類の時点»
+attribute [provision "34_63_65/1/6", term "その他参考となるべき事項を記載した書類を添付した" paraphrase "その他参考となるべき事項を記載した書類" en "has attached a document stating other matters for reference"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類».«認定申請の参考となるべき事項を記載した書類を添付した»
 
 /-- 第一号: 認定業務（法第五十二条の六十の二十五に規定する認定業務）の実施の方法を記載した書類。 -/
 @[provision "34_63_65/1/1"]

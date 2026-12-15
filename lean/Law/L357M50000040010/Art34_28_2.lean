@@ -26,8 +26,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 法第五十二条の三十一第二項に規定する内閣府令で定めるもの: 法人 c は、銀行持株会社 h の子法人等（令第四条の
 二第二項）であつて、当該銀行持株会社の子会社でないものである。 -/
-@[provision "34_28_2/1", term "銀行持株会社がその経営を支配している法人として内閣府令で定めるもの（第三十四条の二十八の二）"
-    en "corporation controlled by a bank holding company as specified in Article 34-28-2", defines «銀行法».«銀行持株会社がその経営を支配している法人として内閣府令で定めるもの»]
+@[provision "34_28_2/1", term "法第五十二条の三十一第二項に規定する内閣府令で定めるもの" en "corporation controlled by a bank holding company as specified by Cabinet Office Order under Article 52-31(2) of the Act", defines «銀行法».«銀行持株会社がその経営を支配している法人として内閣府令で定めるもの»]
 def «第三十四条の二十八の二_銀行持株会社がその経営を支配している法人» (w : «関係者»)
     (x : «銀行法施行令».«特定関係者の判断の事実») (h c : «主体») : Prop :=
   «銀行持株会社» w h ∧ «銀行法施行令».«子法人等» w x h c ∧ ¬ «子会社» w h c

@@ -47,8 +47,7 @@ instance (x : «第十二条の四の事実») :
 
 /-- 第十二条の四: 銀行は、持分会社の無限責任社員又は業務を執行する社員となることができない。
 銀行がこれに反していずれかの持分会社の無限責任社員又は業務を執行する社員となつているかを判定する。 -/
-@[provision "12_4/1", term "銀行の無限責任社員等となることの禁止"
-    en "prohibition on a bank becoming an unlimited-liability or managing partner"]
+@[provision "12_4/1", term "持分会社の無限責任社員又は業務を執行する社員となる" en "has become an unlimited partner or managing partner of a membership company"]
 def «第十二条の四に反して持分会社の無限責任社員等となつている» (x : «第十二条の四の事実») : Prop :=
   «銀行» x.«第十二条の四の対象の主体» ∧
   «第十二条の四_持分会社の無限責任社員又は業務を執行する社員となつている» x

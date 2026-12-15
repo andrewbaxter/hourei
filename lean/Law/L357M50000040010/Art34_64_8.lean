@@ -54,6 +54,8 @@ structure «代行業者の廃業等の届出書» where
   /-- 第一項: 廃業等の届出書を提出した先（提出していなければ none）。 -/
   «廃業等の届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_64_8/1", term "届出書に記載した事項" paraphrase "次に掲げる事項を記載した届出書" en "matters stated in the notification"] «銀行法施行規則».«代行業者の廃業等の届出書».«廃業等の届出書に記載した第三十四条の六十四の八の事項»
+attribute [provision "34_64_8/1", term "金融庁長官等" en "authority to which the notification was submitted"] «銀行法施行規則».«代行業者の廃業等の届出書».«廃業等の届出書を提出した先»
 
 /-- 届出書に事項 k を記載した。 -/
 @[provision "34_64_8/1"]
@@ -138,8 +140,7 @@ instance (x : «代行業者の廃業等の届出書») :
 
 /-- 第一項: 法第五十二条の六十一の七第一項の規定により届出を行う者は、次に掲げる事項を記載した届出書を、
 金融庁長官等に提出するものとする。期限は同項の届出義務（その日から三十日以内）による。 -/
-@[provision "34_64_8/1", term "廃業等の届出書の提出"
-    en "submission of the notification of discontinuance of business, etc."]
+@[provision "34_64_8/1", term "廃業等の届出書の提出" paraphrase "次に掲げる事項を記載した届出書を、金融庁長官等に提出する" en "submission of the notification of discontinuance of business, etc."]
 def «第三十四条の六十四の八の届出書提出義務» (x : «代行業者の廃業等の届出書») : Option Deadline :=
   «廃業等の届出義務» x.«法第五十二条の六十一の七の廃業等の事実»
 

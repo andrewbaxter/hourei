@@ -72,6 +72,7 @@ structure «第三十四条の三十五_委託契約書の案» where
   /-- 第十号: その他必要と認められる事項を記載したか（不確定概念）。 -/
   «第三十四条の三十五_その他必要と認められる事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_35/1", term "委託契約書の案に記載した事項" paraphrase "委託契約書の案に記載すべき事項" en "matters stated in the draft entrustment contract"] «銀行法施行規則».«第三十四条の三十五_委託契約書の案».«第三十四条の三十五_記載した事項»
 
 /-! ## 第一項 所属銀行との間の委託契約書の案 -/
 
@@ -165,7 +166,7 @@ instance (c : «第三十四条の三十五_委託契約書の案») : Decidable
   unfold «第三十四条の三十五第九号の事項»; infer_instance
 
 /-- 第十号: その他必要と認められる事項（不確定概念。記載したかを入力とする。）。 -/
-@[provision "34_35/1/10", term "その他必要と認められる事項（委託契約書の案）"
+@[provision "34_35/1/10", term "その他必要と認められる事項" context "委託契約書の案"
     en "other matters deemed necessary (draft entrustment contract)" status "open"]
 def «第三十四条の三十五第十号の事項» (c : «第三十四条の三十五_委託契約書の案») : Prop :=
   c.«第三十四条の三十五_その他必要と認められる事項を記載した» = true
@@ -175,7 +176,7 @@ instance (c : «第三十四条の三十五_委託契約書の案») : Decidable
 
 /-- 第一項: 前条第一項第三号に規定する委託契約書の案に記載すべき事項は、次に掲げる事項とする。各号の事項が
 すべて記載されている。 -/
-@[provision "34_35/1", term "委託契約書の案の記載事項" en "matters to be stated in the draft entrustment contract"]
+@[provision "34_35/1", term "委託契約書の案に記載すべき事項" en "matters to be stated in the draft entrustment contract"]
 def «第三十四条の三十五第一項の記載事項を満たす» (c : «第三十四条の三十五_委託契約書の案») : Prop :=
   «第三十四条の三十五第一号の事項» c ∧ «第三十四条の三十五第二号の事項» c ∧
   «第三十四条の三十五第三号の事項» c ∧ «第三十四条の三十五第四号の規定» c ∧

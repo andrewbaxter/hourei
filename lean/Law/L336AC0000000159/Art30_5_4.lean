@@ -59,6 +59,8 @@ structure «利用者支払可能見込額の算定» where
   充てることができると見込まれる額。 -/
   «算定した額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "30_5_4/1", term "算定をした日" paraphrase "の算定を行おうとする" en "date of the calculation"] «割賦販売法».«利用者支払可能見込額の算定».«算定をした日»
+attribute [provision "30_5_4/3", term "第一項の認定に係る同項第一号の方法により算定した" paraphrase "当該認定に係る同項第一号の方法" en "has calculated by the method covered by the certification under paragraph 1"] «割賦販売法».«利用者支払可能見込額の算定».«認定に係る方法により算定した»
 
 /-- 第一項括弧書: 利用者支払可能見込額（最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせん
 に係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する
@@ -88,6 +90,7 @@ structure «利用者支払可能見込額の算定に係る認定の申請» wh
   /-- 算定の方法と体制。 -/
   «方法及び体制» : «利用者支払可能見込額の算定の方法及び体制»
   deriving Repr, DecidableEq
+attribute [provision "30_5_4/1", term "包括支払可能見込額に代えて、利用者支払可能見込額の算定を行おうとする" paraphrase "包括支払可能見込額に代えて、利用者支払可能見込額" en "intends to calculate the user's estimated payable amount instead of the comprehensive estimated payable amount"] «割賦販売法».«利用者支払可能見込額の算定に係る認定の申請».«利用者支払可能見込額の算定を行おうとする»
 
 /-- 第三項: 認定に係る方法又は体制の一の変更。 -/
 @[provision "30_5_4/3"]
@@ -101,6 +104,8 @@ structure «算定の方法又は体制の変更» where
   /-- 経済産業省令で定めるところにより変更の認定を受けたか（委任事項）。 -/
   «府令で定めるところにより変更の認定を受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5_4/3", term "変更をする日" paraphrase "同項第二号の体制を変更しようとする" en "date of the change"] «割賦販売法».«算定の方法又は体制の変更».«変更の日»
+attribute [provision "30_5_4/3", term "変更の認定を受けた日" paraphrase "経済産業大臣の認定を受けなければならない" en "date of receiving the certification of the change"] «割賦販売法».«算定の方法又は体制の変更».«変更の認定を受けた日»
 
 /-- 第五項第三号: 第三十条の六第一項の命令が係る規定。 -/
 @[provision "30_5_4/5/3"]
@@ -129,6 +134,8 @@ structure «第三十条の六第一項の規定による命令» where
   /-- 当該命令に違反したか。 -/
   «当該命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_5_4/5/3", term "命令に係る規定" paraphrase "第三十条の六第一項（次条第一項本文、第二項及び第三項並びに第三十条の五の六本文に係る部分に限る。）の規定による命令" en "provision to which the order relates"] «割賦販売法».«第三十条の六第一項の規定による命令».«命令に係る規定»
+attribute [provision "30_5_4/5/3", term "命令に違反した" en "has violated the order"] «割賦販売法».«第三十条の六第一項の規定による命令».«当該命令に違反した»
 
 /-- 一の包括信用購入あつせん業者の第一項の認定と、その後の変更、命令、取消しに関する事実。 -/
 @[provision "30_5_4/3"]
@@ -148,14 +155,16 @@ structure «利用者支払可能見込額の算定に係る認定の事実» wh
   /-- 認定を取り消された日（取り消されていなければ none）。 -/
   «認定を取り消された日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "30_5_4/3", term "第一項の認定を受けた日" paraphrase "第一項の認定を受けた包括信用購入あつせん業者" en "date of receiving the certification under paragraph 1"] «割賦販売法».«利用者支払可能見込額の算定に係る認定の事実».«認定を受けた日»
+attribute [provision "30_5_4/5/4", term "不正の手段により第一項の認定又は第三項の変更の認定を受けた" en "has obtained the certification under paragraph 1 or the certification of a change under paragraph 3 by wrongful means"] «割賦販売法».«利用者支払可能見込額の算定に係る認定の事実».«不正の手段により認定を受けた»
+attribute [provision "30_5_4/5", term "認定を取り消された日" paraphrase "その認定を取り消すことができる" en "date on which the certification was revoked"] «割賦販売法».«利用者支払可能見込額の算定に係る認定の事実».«認定を取り消された日»
 
 namespace «第三十条の五の四»
 
 /-! ## 第一項・第二項 -/
 
 /-- 第一項第一号: 当該算定の方法が、…経済産業省令で定める基準に適合するものであること（委任事項）。 -/
-@[provision "30_5_4/1/1", term "利用者支払可能見込額の算定の方法の基準"
-    en "standard for the method of calculating the user's estimated payable amount" status "delegated"]
+@[provision "30_5_4/1/1", term "利用者支払可能見込額の算定の方法の基準" paraphrase "利用者支払可能見込額を適確に算定することを可能とするものとして経済産業省令で定める基準" en "standard for the method of calculating the user's estimated payable amount" status "delegated"]
 def «第一号の基準に適合する» (m : «利用者支払可能見込額の算定の方法及び体制») : Prop :=
   m.«算定の方法が府令で定める基準に適合する» = true
 
@@ -163,8 +172,7 @@ instance (m : «利用者支払可能見込額の算定の方法及び体制») 
   unfold «第一号の基準に適合する»; infer_instance
 
 /-- 第一項第二号: 当該算定を行う体制が、経済産業省令で定める基準に適合するものであること（委任事項）。 -/
-@[provision "30_5_4/1/2", term "利用者支払可能見込額の算定を行う体制の基準"
-    en "standard for the system for calculating the user's estimated payable amount" status "delegated"]
+@[provision "30_5_4/1/2", term "利用者支払可能見込額の算定を行う体制の基準" paraphrase "当該算定を行う体制が、経済産業省令で定める基準" en "standard for the system for calculating the user's estimated payable amount" status "delegated"]
 def «第二号の基準に適合する» (m : «利用者支払可能見込額の算定の方法及び体制») : Prop :=
   m.«算定を行う体制が府令で定める基準に適合する» = true
 
@@ -181,8 +189,7 @@ instance (m : «利用者支払可能見込額の算定の方法及び体制») 
 
 /-- 第一項: 包括信用購入あつせん業者は、包括支払可能見込額に代えて、利用者支払可能見込額の算定を行おうとする場合
 は、経済産業省令で定めるところにより、次の各号のいずれにも該当する旨の経済産業大臣の認定を受けることができる。 -/
-@[provision "30_5_4/1", term "利用者支払可能見込額の算定に係る認定"
-    en "certification for calculating the user's estimated payable amount"]
+@[provision "30_5_4/1", term "利用者支払可能見込額の算定に係る認定" paraphrase "経済産業大臣の認定を受けることができる" en "certification for calculating the user's estimated payable amount"]
 def «第一項の認定を受けることができる» (a : «利用者支払可能見込額の算定に係る認定の申請») : Prop :=
   «包括信用購入あつせん業者» a.«認定を申請する者» ∧
   a.«利用者支払可能見込額の算定を行おうとする» = true ∧ «第一項各号のいずれにも該当する» a.«方法及び体制»
@@ -216,13 +223,12 @@ namespace «第三十条の五の四»
 
 /-- 第三項: 認定包括信用購入あつせん業者は、当該認定に係る同項第一号の方法又は同項第二号の体制を変更しようとする
 ときは、経済産業省令で定めるところにより、経済産業大臣の認定を受けなければならない。 -/
-@[provision "30_5_4/3", term "算定の方法又は体制の変更の認定"
-    en "certification of a change in calculation method or system"]
+@[provision "30_5_4/3", term "算定の方法又は体制の変更の認定" paraphrase "経済産業大臣の認定を受けなければならない" en "certification of a change in calculation method or system"]
 def «変更の認定を受ける義務» (n : «利用者支払可能見込額の算定に係る認定の事実») (v : «算定の方法又は体制の変更») : Option Deadline :=
   if «認定包括信用購入あつせん業者» v.«変更の日» n then some (.inAdvanceOf v.«変更の日») else none
 
 /-- 第三項: 経済産業省令で定めるところにより（変更の認定。委任事項）。 -/
-@[provision "30_5_4/3", term "経済産業省令で定めるところにより（変更の認定）"
+@[provision "30_5_4/3", term "経済産業省令で定めるところにより" context "変更の認定"
     en "as specified by METI Order (certification of change)" status "delegated"]
 def «府令で定めるところによる変更の認定» (v : «算定の方法又は体制の変更») : Prop :=
   v.«府令で定めるところにより変更の認定を受けた» = true
@@ -290,8 +296,7 @@ instance (n : «利用者支払可能見込額の算定に係る認定の事実�
 
 /-- 第五項: 経済産業大臣は、認定包括信用購入あつせん業者が次の各号のいずれかに該当するときは、その認定を取り消す
 ことができる（基準日は取消しをする日）。 -/
-@[provision "30_5_4/5", term "認定包括信用購入あつせん業者の認定の取消し"
-    en "revocation of certification"]
+@[provision "30_5_4/5", term "認定包括信用購入あつせん業者の認定の取消し" paraphrase "その認定を取り消すことができる" en "revocation of certification"]
 def «認定を取り消すことができる» («基準日» : Date) (n : «利用者支払可能見込額の算定に係る認定の事実») : Prop :=
   «認定包括信用購入あつせん業者» «基準日» n ∧
   («第五項第一号» n ∨ «第五項第二号» n ∨ «第五項第三号» n ∨ «第五項第四号» n)

@@ -46,8 +46,7 @@ instance (x : «第三十四条の六十三の十五の事実») :
 
 /-- 第一項: 電子決済等取扱業者は、その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を
 十分に行うための措置を講じなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "34_63_15/1", term "電子決済等取扱業に係る情報の安全管理措置"
-    en "security management measures for information of electronic payment handling services"]
+@[provision "34_63_15/1", term "電子情報処理組織の管理を十分に行うための措置" en "measures to adequately manage the electronic data processing system"]
 def «第三十四条の六十三の十五の措置義務» (w : «関係者») (x : «第三十四条の六十三の十五の事実») :
     Option Deadline :=
   if «電子決済等取扱業者» w x.«第三十四条の六十三の十五_措置を講ずべき者» then some .continuing else none

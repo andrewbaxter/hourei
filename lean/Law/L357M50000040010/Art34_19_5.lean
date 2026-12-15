@@ -139,6 +139,11 @@ structure «第三十四条の十九の五_認可の申請» where
   である銀行の業務の健全かつ適切な運営に支障を来すおそれがないか（判断）。 -/
   «第三十四条の十九の五_銀行の業務の健全かつ適切な運営に支障を来すおそれがない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_19_5/1", term "申請する認可の種類" paraphrase "とすることについての認可を受けようとする" en "type of authorization applied for"] «銀行法施行規則».«第三十四条の十九の五_認可の申請».«第三十四条の十九の五_申請する認可»
+attribute [provision "34_19_5/1/2/3", term "特例子会社対象業務会社を持株特定子会社とする方法" paraphrase "株式交換により特例子会社対象業務会社を持株特定子会社とする" en "method of making the company a holding-company special subsidiary"] «銀行法施行規則».«第三十四条の十九の五_認可の申請».«第三十四条の十九の五_持株特定子会社とする方法»
+attribute [provision "34_19_5/1", term "認可申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十九の五_認可の申請».«第三十四条の十九の五_認可申請書を提出した»
+attribute [provision "34_19_5/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十九の五_認可の申請».«第三十四条の十九の五_添付した書面»
+attribute [provision "34_19_5/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency for conformity with the standards"] «銀行法施行規則».«第三十四条の十九の五_認可の申請».«第三十四条の十九の五_基準に適合するかどうかを審査した»
 
 /-! ## 特例子会社対象業務会社・持株特定子会社 -/
 
@@ -325,8 +330,7 @@ instance (x : «第三十四条の十九の五_認可の申請») :
 /-- 第一項: 銀行持株会社は、法第五十二条の二十三の二第三項の規定による特例子会社対象業務会社を持株特定子会社と
 することについての認可を受けようとするときは、認可申請書に第一号から第五号までの書面を添付して金融庁長官に提出
 しなければならない。期限の定めはない。 -/
-@[provision "34_19_5/1", term "特例子会社対象業務会社を持株特定子会社とすることの認可申請書の提出義務"
-    en "duty to file an application to make a company conducting special-subsidiary business a holding-company special subsidiary"]
+@[provision "34_19_5/1", term "特例子会社対象業務会社を持株特定子会社とすることの認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file an application to make a company conducting special-subsidiary business a holding-company special subsidiary"]
 def «第三十四条の十九の五第一項の提出義務» (w : «関係者») (x : «第三十四条の十九の五_認可の申請») :
     Option Deadline :=
   if «第三十四条の十九の五第一項の認可を受けようとする» w x then some .continuing else none
@@ -346,9 +350,7 @@ instance (w : «関係者») (x : «第三十四条の十九の五_認可の申�
 
 /-- 第二項第一号: 当該申請の時において申請をした銀行持株会社及びその子会社等の収支が良好であり、当該認可に係る
 特例子会社対象業務会社を持株特定子会社とした後も良好に推移することが見込まれること。 -/
-@[provision "34_19_5/2/1", term "収支が良好であり持株特定子会社とした後も良好に推移することが見込まれること"
-    en "sound income and expenditure expected to remain sound after the company becomes a special subsidiary"
-    status "open"]
+@[provision "34_19_5/2/1", term "収支が良好であり、当該認可に係る特例子会社対象業務会社を持株特定子会社とした後も良好に推移することが見込まれる" en "sound income and expenditure expected to remain sound after the company becomes a special subsidiary" status "open"]
 def «第三十四条の十九の五第二項第一号の基準» (x : «第三十四条の十九の五_認可の申請») : Prop :=
   x.«第三十四条の十九の五_収支が良好であり良好に推移することが見込まれる» = true
 
@@ -360,8 +362,7 @@ instance (x : «第三十四条の十九の五_認可の申請») : Decidable (�
 である銀行及びその子会社等（法第十四条の二第二号に規定する子会社等）の連結自己資本比率（第十七条の五第一項第三号
 ロに規定する連結自己資本比率）並びに当該銀行の単体自己資本比率がいずれも十分な水準にあり、当該認可に係る特例子会社
 対象業務会社を持株特定子会社とした後も十分な水準となることが見込まれること。 -/
-@[provision "34_19_5/2/2", term "自己資本比率が十分な水準にあり持株特定子会社とした後も十分な水準となることが見込まれること"
-    en "capital adequacy ratios sufficient and expected to remain sufficient" status "open"]
+@[provision "34_19_5/2/2", term "自己資本比率が十分な水準にあり、持株特定子会社とした後も十分な水準となることが見込まれる" paraphrase "いずれも十分な水準にあり、当該認可に係る特例子会社対象業務会社を持株特定子会社とした後も十分な水準となることが見込まれる" en "capital adequacy ratios are at a sufficient level and are expected to remain so after the company becomes a holding-company special subsidiary" status "open"]
 def «第三十四条の十九の五第二項第二号の基準» (x : «第三十四条の十九の五_認可の申請») : Prop :=
   x.«第三十四条の十九の五_自己資本比率が十分な水準にあり十分な水準となることが見込まれる» = true
 
@@ -379,8 +380,7 @@ instance (x : «第三十四条の十九の五_認可の申請») : Decidable (�
   unfold «第三十四条の十九の五第二項第三号の基準»; infer_instance
 
 /-- 第二項第四号: 当該認可に係る特例子会社対象業務会社がその業務を的確かつ公正に遂行することができること。 -/
-@[provision "34_19_5/2/4", term "特例子会社対象業務会社が業務を的確かつ公正に遂行することができること"
-    en "the special-subsidiary-business company able to conduct its business properly and fairly" status "open"]
+@[provision "34_19_5/2/4", term "特例子会社対象業務会社がその業務を的確かつ公正に遂行することができる" en "the company conducting special-subsidiary business can conduct its business properly and fairly" status "open"]
 def «第三十四条の十九の五第二項第四号の基準» (x : «第三十四条の十九の五_認可の申請») : Prop :=
   x.«第三十四条の十九の五_特例子会社対象業務会社が業務を的確かつ公正に遂行することができる» = true
 
@@ -390,8 +390,7 @@ instance (x : «第三十四条の十九の五_認可の申請») : Decidable (�
 /-- 第二項第五号: 申請をした銀行持株会社の業務の状況に照らし、当該銀行持株会社が当該認可に係る特例子会社対象業務
 会社を持株特定子会社とした後も当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営に支障を来すおそれが
 ないこと。 -/
-@[provision "34_19_5/2/5", term "持株特定子会社とした後も子会社である銀行の業務の健全かつ適切な運営に支障を来すおそれがないこと"
-    en "no risk of hindering sound and appropriate operation of the subsidiary bank" status "open"]
+@[provision "34_19_5/2/5", term "持株特定子会社とした後も当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営に支障を来すおそれがない" en "is not likely to hinder the sound and appropriate operation of the subsidiary bank after the company becomes a holding-company special subsidiary" status "open"]
 def «第三十四条の十九の五第二項第五号の基準» (x : «第三十四条の十九の五_認可の申請») : Prop :=
   x.«第三十四条の十九の五_銀行の業務の健全かつ適切な運営に支障を来すおそれがない» = true
 
@@ -399,8 +398,7 @@ instance (x : «第三十四条の十九の五_認可の申請») : Decidable (�
   unfold «第三十四条の十九の五第二項第五号の基準»; infer_instance
 
 /-- 第二項各号: 次に掲げる基準（第一号から第五号まで）のすべてに適合する。 -/
-@[provision "34_19_5/2", term "第三十四条の十九の五第二項の基準"
-    en "examination standards of Article 34-19-5(2)"]
+@[provision "34_19_5/2", term "次に掲げる基準に適合する" en "meets the standards listed in Article 34-19-5(2)"]
 def «第三十四条の十九の五第二項の基準に適合する» (x : «第三十四条の十九の五_認可の申請») : Prop :=
   «第三十四条の十九の五第二項第一号の基準» x ∧ «第三十四条の十九の五第二項第二号の基準» x ∧
   «第三十四条の十九の五第二項第三号の基準» x ∧ «第三十四条の十九の五第二項第四号の基準» x ∧
@@ -412,8 +410,7 @@ instance (x : «第三十四条の十九の五_認可の申請») :
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査する
 ものとする。期限の定めはない。 -/
-@[provision "34_19_5/2", term "金融庁長官の審査義務（特例子会社対象業務会社を持株特定子会社とすることの認可）"
-    en "duty of the Commissioner to examine (holding-company special subsidiary)"]
+@[provision "34_19_5/2", term "金融庁長官の審査義務" context "特例子会社対象業務会社を持株特定子会社とすることの認可" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "duty of the Commissioner of the Financial Services Agency to examine"]
 def «第三十四条の十九の五第二項の審査義務» (w : «関係者») (x : «第三十四条の十九の五_認可の申請») :
     Option Deadline :=
   if «第三十四条の十九の五第一項の認可を受けようとする» w x ∧

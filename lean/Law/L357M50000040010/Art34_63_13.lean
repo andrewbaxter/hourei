@@ -83,6 +83,10 @@ structure «第三十四条の六十三の十三の事実» where
   明らかにしたか（判断を要する。）。 -/
   «その他電子決済等取扱業に関し参考となると認められる事項を明らかにした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_13/1/1", term "顧客との間で継続的に法第二条第十七項各号に掲げる行為を行う" en "conducts the acts listed in the items of Article 2(17) of the Act with the customer on a continuing basis"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«顧客との間で継続的に第二条第十七項各号に掲げる行為を行う»
+attribute [provision "34_63_13/1/1", term "直前に当該顧客との間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がない" en "has had no change in the matters listed in the items of Article 52-60-11(1) of the Act since the act was last conducted with the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«直前に当該顧客との間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がない»
+attribute [provision "34_63_13/1/2", term "顧客に対し同項各号に掲げる事項を明らかにした委託銀行" paraphrase "委託銀行が顧客に対し法第五十二条の六十の十一第一項の規定に準じて同項各号に掲げる事項を明らかにした" en "entrusting bank that disclosed the matters to the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第五十二条の六十の十一第一項に準じて事項を顧客に明らかにした銀行の番号»
+attribute [provision "34_63_13/2", term "顧客に明らかにした事項" paraphrase "内閣府令で定める事項は、次に掲げる事項とする" en "matters disclosed to the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第三十四条の六十三の十三_顧客に明らかにした事項»
 
 /-! ## 第一項 説明を要しない場合 -/
 

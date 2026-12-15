@@ -44,6 +44,9 @@ structure «第三十四条の六十五の二_銀行業関係業者の公表» w
   /-- 公表を終えた日（公表が続いていれば none）。 -/
   «第三十四条の六十五の二_公表を終えた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_65_2/1", term "公表されている銀行業関係業者の番号" paraphrase "金融庁長官により公表されている銀行業関係業者" en "number of the published bank-related business operator"] «銀行法施行規則».«第三十四条の六十五の二_銀行業関係業者の公表».«第三十四条の六十五の二_公表された銀行業関係業者の番号»
+attribute [provision "34_65_2/1", term "金融庁長官により公表された日" paraphrase "金融庁長官により公表されている" en "date of publication by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の六十五の二_銀行業関係業者の公表».«第三十四条の六十五の二_公表された日»
+attribute [provision "34_65_2/1", term "公表を終えた日" paraphrase "金融庁長官により公表されている" en "date on which the publication ended"] «銀行法施行規則».«第三十四条の六十五の二_銀行業関係業者の公表».«第三十四条の六十五の二_公表を終えた日»
 
 /-- 第三十四条の六十五の二: 割合の算定に必要な事実。 -/
 @[provision "34_65_2/1"]
@@ -60,7 +63,7 @@ structure «第三十四条の六十五の二の事実» where
 
 /-- 業務規程（法第五十二条の六十二第一項第七号に規定する業務規程。以下この条、次条第一項及び第三十四条の七十七第二項に
 おいて同じ。）: 申請をしようとする者が業務規程等として交付し、又は送付した業務規程（次条第一項第二号）。 -/
-@[provision "34_65_2/1", term "業務規程（施行規則第三十四条の六十五の二）"
+@[provision "34_65_2/1", term "業務規程" context "施行規則第三十四条の六十五の二"
     en "operational rules (Ordinance Article 34-65-2)"]
 def «第三十四条の六十五の二_業務規程を交付し又は送付した» (t : «業務規程等の交付») : Prop :=
   t.«業務規程を含む» = true
@@ -75,7 +78,7 @@ def «第三十四条の六十五の二_申請に係る種別» (x : «第三十
 
 /-- 銀行業関係業者（法第二条第三十二項に規定する銀行業関係業者をいい、当該申請により法第五十二条の六十二第一項の規定に
 よる指定を受けようとする紛争解決等業務の種別に係るものに限る。以下この章において同じ。）。 -/
-@[provision "34_65_2/1", term "銀行業関係業者（施行規則第三十四条の六十五の二）"
+@[provision "34_65_2/1", term "銀行業関係業者" context "施行規則第三十四条の六十五の二"
     en "banking-related business operator (Ordinance Article 34-65-2)"]
 def «第三十四条の六十五の二_銀行業関係業者» (x : «第三十四条の六十五の二の事実») (p : «主体») : Prop :=
   «種別に係る銀行業関係業者» x.«第三十四条の六十五の二_関係者» («第三十四条の六十五の二_申請に係る種別» x) p

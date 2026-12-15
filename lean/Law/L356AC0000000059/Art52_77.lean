@@ -75,9 +75,7 @@ instance (s : «金融商品取引法第百五十六条の三十九第一項の�
 -- 同条は `-- defines` 行でこの定義に答える。
 /-- 括弧書: その他これに類する者として政令で定めるもの（銀行法施行令第十六条の十六。未符号化であり
 入力とする。）。 -/
-@[provision "52_77/1", term "指定紛争解決機関に類する者として政令で定めるもの"
-    en "person similar to a designated dispute resolution organization as specified by Cabinet Order"
-    status "delegated"]
+@[provision "52_77/1", term "これに類する者として政令で定めるもの" en "person similar to a designated dispute resolution organization as specified by Cabinet Order" status "delegated"]
 def «第五十二条の七十七の政令で定めるもの»
     (s : «指定紛争解決機関に類する者として政令で定めるものの状況») : Prop :=
   s.«指定紛争解決機関に類する者として政令で定めるものに当たる» = true
@@ -102,8 +100,7 @@ instance (x : «第五十二条の七十七_名称を使用する者の事実»)
 その他これに類する者として政令で定めるものを除く。）は、その名称又は商号中に、指定紛争解決機関と誤認
 されるおそれのある文字を使用してはならない。これに当たる者がそのような文字を使用していれば、本項に
 違反する。 -/
-@[provision "52_77/1", term "指定紛争解決機関の名称の使用制限"
-    en "restriction on the use of the name of a designated dispute resolution organization"]
+@[provision "52_77/1", term "指定紛争解決機関の名称の使用制限" paraphrase "指定紛争解決機関と誤認されるおそれのある文字を使用してはならない" en "restriction on the use of the name of a designated dispute resolution organization"]
 def «第五十二条の七十七違反» (x : «第五十二条の七十七_名称を使用する者の事実») : Prop :=
   ¬ «指定紛争解決機関» x.«第五十二条の七十七_名称を使用する者» ∧
   ¬ «金融商品取引法第百五十六条の三十九第一項の規定による指定を受けた者»

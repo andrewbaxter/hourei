@@ -36,7 +36,7 @@ inductive «第四十条の免許の取消しの根拠» where
 
 /-- 第四十条: 銀行は、第二十七条又は第二十八条の規定により第四条第一項の内閣総理大臣の免許を
 取り消されたときは、解散する。 -/
-@[provision "40/1", term "免許の取消しによる解散" en "dissolution by revocation of licence"]
+@[provision "40/1", term "免許の取消しによる解散" paraphrase "第四条第一項の内閣総理大臣の免許を取り消されたときは、解散する" en "dissolution by revocation of licence"]
 def «第四十条_免許の取消しにより解散する» (r : «第四十条の免許の取消しの根拠») : Prop :=
   match r with
   | .«第二十七条» x => «第二十七条の処分をすることができる» x .«免許の取消し»

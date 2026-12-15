@@ -30,8 +30,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 特定持株会社が法第五十二条の十七第三項ただし書の認可を受けようとする場合の認可の申請。 -/
-@[provision "34_13/1", term "特定持株会社に係る認可の申請"
-    en "application for authorization by a specified holding company"]
+@[provision "34_13/1", term "特定持株会社に係る認可の申請" paraphrase "法第五十二条の十七第三項ただし書の規定による認可を受けようとする" en "application for authorization by a specified holding company"]
 structure «第三十四条の十三の認可の申請» where
   /-- 当該特定持株会社に関する事実（法第五十二条の十七の事実、会社の機関設計、子会社等、国内の会社、
   認可申請書の提出と添付書面、審査と配慮）。第三十四条の十の申請の構造による。 -/
@@ -43,6 +42,7 @@ structure «第三十四条の十三の認可の申請» where
   同項の「前条第一項又は第三項ただし書の認可の申請があつた」の入力は本条の申請の判断に置き換える。 -/
   «第三十四条の十三_法第五十二条の十八の審査の事実» : «第五十二条の十八の認可の申請»
   deriving Repr, DecidableEq
+attribute [provision "34_13/1", term "法第五十二条の十七第三項ただし書の規定による認可を受けようとする" en "seeks authorization under the proviso to Article 52-17(3) of the Act"] «銀行法施行規則».«第三十四条の十三の認可の申請».«第三十四条の十三_第五十二条の十七第三項ただし書の認可を受けようとする»
 
 /-! ## 第一項 -/
 
@@ -80,8 +80,7 @@ def «第三十四条の十三第一項の添付書面» (x : «第三十四条�
 /-- 第一項: 特定持株会社は、法第五十二条の十七第三項ただし書の規定による認可を受けようとするときは、認可
 申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない。期限の定めは
 ない。 -/
-@[provision "34_13/1", term "特定持株会社の認可申請書の提出"
-    en "submission of an application by a specified holding company"]
+@[provision "34_13/1", term "特定持株会社の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官を経由して内閣総理大臣に提出しなければならない" en "submission of an application by a specified holding company"]
 def «第三十四条の十三第一項の認可申請書の提出義務» (x : «第三十四条の十三の認可の申請») : Option Deadline :=
   if «第三十四条の十三第一項の認可を受けようとする» x then some .continuing else none
 
@@ -124,8 +123,7 @@ def «第三十四条の十三_法第五十二条の十八の申請» (x : «第
 十八第一項の規定による審査をするとき（同項の審査義務が生ずるとき）は、第三十四条の十第三項各号に掲げる
 事項に配慮するものとする。期限の定めはない。 -/
 @[provision "34_13/2", applies "34_10/3",
-  term "特定持株会社に係る認可の審査における配慮"
-    en "considerations in examining authorization for a specified holding company"]
+  term "特定持株会社に係る認可の審査における配慮" paraphrase "第三十四条の十第三項の規定" en "considerations in examining authorization for a specified holding company"]
 def «第三十四条の十三第二項の配慮義務» (x : «第三十四条の十三の認可の申請») : Option Deadline :=
   if «第三十四条の十三第一項の認可の申請があつた» x ∧
       («第五十二条の十八の審査義務» («第三十四条の十三_法第五十二条の十八の申請» x)).isSome then

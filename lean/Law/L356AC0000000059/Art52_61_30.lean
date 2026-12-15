@@ -65,9 +65,7 @@ instance (x : «第五十二条の六十一の三十の事実») :
 /-- 第一項: 当該外国法人又は個人に対するこの法律の規定の適用に当たつての技術的読替えその他その適用に関し必要な
 事項は、政令で定める（委任事項。政令が符号化されるまでは入力とする。）。 -/
 @[provision "52_61_30/1",
-    term "外国法人等である電子決済等代行業者に対する適用に関し政令で定める事項"
-    en "matters specified by Cabinet Order on applying this Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad"
-    status "delegated"]
+    term "この法律の規定の適用に関し必要な事項" context "電子決済等代行業者" en "matters specified by Cabinet Order on applying this Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad" status "delegated"]
 def «第五十二条の六十一の三十_政令で定める事項に従う» (x : «第五十二条の六十一の三十の事実») : Prop :=
   x.«第五十二条の六十一の三十_政令で定めるところに従つている» = true
 

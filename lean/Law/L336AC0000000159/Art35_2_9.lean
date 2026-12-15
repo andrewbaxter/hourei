@@ -44,6 +44,8 @@ structure «第三十五条の二の三第一項の登録の申請» where
   /-- 第一項第五号: 利用者支払可能見込額の算定を行う体制を記載したか。 -/
   «利用者支払可能見込額の算定を行う体制を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_2_9/1/4", term "利用者支払可能見込額の算定の方法を記載した" paraphrase "利用者支払可能見込額の算定の方法" en "has stated the method of calculating the user's estimated payable amount"] «割賦販売法».«第三十五条の二の三第一項の登録の申請».«利用者支払可能見込額の算定の方法を記載した»
+attribute [provision "35_2_9/1/5", term "利用者支払可能見込額の算定を行う体制を記載した" paraphrase "利用者支払可能見込額の算定を行う体制" en "has stated the system for calculating the user's estimated payable amount"] «割賦販売法».«第三十五条の二の三第一項の登録の申請».«利用者支払可能見込額の算定を行う体制を記載した»
 
 /-- 第一項: 第三十五条の二の三第一項の登録を受けようとする者である。 -/
 @[provision "35_2_9/1", term "第三十五条の二の三第一項の登録を受けようとする者"
@@ -122,8 +124,7 @@ instance (x : «第三十五条の二の三第一項の登録の申請») :
 
 /-- 第一項: 第三十五条の二の三第一項の登録を受けようとする者は、次の事項を記載した申請書を経済産業
 大臣に提出しなければならない。期限の定めはなく、登録を受けようとする間継続する。 -/
-@[provision "35_2_9/1", term "登録少額包括信用購入あつせん業者の登録の申請書の提出"
-    en "submission of the application for registration as a registered small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_9/1", term "登録の申請書の提出" context "登録少額包括信用購入あつせん業者" paraphrase "次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "submission of the application for registration as a registered small-amount comprehensive credit purchase intermediary"]
 def «第三十五条の二の九第一項_申請書提出義務» (x : «第三十五条の二の三第一項の登録の申請») :
     Option Deadline :=
   if «第三十五条の二の三第一項の登録を受けようとする者» x then some .continuing else none
@@ -141,7 +142,7 @@ instance (x : «第三十五条の二の三第一項の登録の申請») :
 /-! ## 第二項・第三項 添付書類 -/
 
 /-- 第二項: その他経済産業省令で定める書類を添付した（委任事項。省令が符号化されるまでは入力）。 -/
-@[provision "35_2_9/2", term "経済産業省令で定める書類（登録少額包括信用購入あつせん業者の登録の申請書の添付書類）"
+@[provision "35_2_9/2", term "経済産業省令で定める書類" context "登録少額包括信用購入あつせん業者の登録の申請書の添付書類"
     en "documents specified by METI Order (attachments to the application for registration as a registered small-amount comprehensive credit purchase intermediary)"
     status "delegated"]
 def «第三十五条の二の九第二項_経済産業省令で定める書類» (t : «登録申請書の添付書類») : Prop :=
@@ -153,7 +154,7 @@ instance (t : «登録申請書の添付書類») :
 
 /-- 第二項ただし書: 登記事項証明書の添付を省略することができる場合として経済産業省令で定める場合
 （委任事項。省令が符号化されるまでは入力）。 -/
-@[provision "35_2_9/2", term "経済産業省令で定める場合（登録少額包括信用購入あつせん業者の登録の申請における登記事項証明書の添付の省略）"
+@[provision "35_2_9/2", term "経済産業省令で定める場合" context "登録少額包括信用購入あつせん業者の登録の申請における登記事項証明書の添付の省略"
     en "cases specified by METI Order (omission of the certificate of registered matters, registered small-amount comprehensive credit purchase intermediary)"
     status "delegated"]
 def «第三十五条の二の九第二項ただし書_経済産業省令で定める場合» (t : «登録申請書の添付書類») : Prop :=
@@ -175,7 +176,7 @@ instance (t : «登録申請書の添付書類») :
 
 /-- 第三項括弧書: 書面に代えて添付する電磁的記録として経済産業省令で定めるもの（委任事項。省令が
 符号化されるまでは入力）。 -/
-@[provision "35_2_9/3", term "経済産業省令で定めるもの（登録少額包括信用購入あつせん業者の登録の申請における定款の電磁的記録）"
+@[provision "35_2_9/3", term "経済産業省令で定めるもの" context "登録少額包括信用購入あつせん業者の登録の申請における定款の電磁的記録"
     en "electromagnetic records specified by METI Order (articles of incorporation, registered small-amount comprehensive credit purchase intermediary)"
     status "delegated"]
 def «第三十五条の二の九第三項_経済産業省令で定める電磁的記録» (t : «登録申請書の添付書類») : Prop :=
@@ -223,8 +224,7 @@ instance (t : «登録申請書の添付書類») : Decidable («第三十五条
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければ
 ならない。義務者は申請書を提出する者（第三十五条の二の三第一項の登録を受けようとする者）。期限の
 定めはなく、申請書の提出に伴い継続する。 -/
-@[provision "35_2_9/2", term "登録少額包括信用購入あつせん業者の登録の申請書の添付書類"
-    en "documents attached to the application for registration as a registered small-amount comprehensive credit purchase intermediary"]
+@[provision "35_2_9/2", term "登録の申請書の添付書類" context "登録少額包括信用購入あつせん業者" paraphrase "前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application for registration as a registered small-amount comprehensive credit purchase intermediary"]
 def «第三十五条の二の九第二項_添付義務» (x : «第三十五条の二の三第一項の登録の申請») : Option Deadline :=
   if «第三十五条の二の三第一項の登録を受けようとする者» x then some .continuing else none
 

@@ -79,8 +79,7 @@ instance (w : «関係者») (x : «第五十二条の六十六_業務の委託�
 
 /-- 第一項: 指定紛争解決機関は、受託紛争解決機関以外の者に対して、苦情処理手続又は紛争解決手続の
 業務を委託してはならない。この委託がその禁止に違反する。 -/
-@[provision "52_66/1", term "受託紛争解決機関以外の者への業務の委託の禁止"
-  en "prohibition on entrusting procedures to others than entrusted organizations"]
+@[provision "52_66/1", term "受託紛争解決機関以外の者への業務の委託の禁止" paraphrase "以外の者に対して、苦情処理手続又は紛争解決手続の業務を委託してはならない" en "prohibition on entrusting procedures to others than entrusted organizations"]
 def «第五十二条の六十六_委託の制限に違反する» (w : «関係者»)
     (x : «第五十二条の六十六_業務の委託») : Prop :=
   «指定紛争解決機関» x.«業務を委託する者» ∧

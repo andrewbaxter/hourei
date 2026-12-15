@@ -53,12 +53,13 @@ structure «第十六条の十三_外国法人等の事実» where
   /-- その者が個人である場合に限つて問う事実（外国に住所を有するか）。 -/
   «第十六条の十三_個人である当該者の事実» : «個人である申請者の事実»
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "当該電子決済等代行業者とみなされる者の区分" paraphrase "当該電子決済等代行業者とみなされる" en "category of person deemed an electronic payment intermediary service provider"] «銀行法施行令».«第十六条の十三_外国法人等の事実».«第十六条の十三_みなされる者としての資格»
 
 /-- 第一項括弧書: 電子決済等代行業者（法第二条第二十二項に規定する電子決済等代行業者をいい、法第五十二条の六十の
 八第二項の規定により当該電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等
 に関する法律第十八条第二項の規定により当該電子決済等代行業者とみなされる金融サービス仲介業者を含む。第十七条の五に
 おいて同じ。）。 -/
-@[provision "16_13/1", term "電子決済等代行業者（第十六条の十三）"
+@[provision "16_13/1", term "電子決済等代行業者" context "第十六条の十三"
     en "electronic payment intermediary service provider (Article 16-13)"]
 def «第十六条の十三_電子決済等代行業者» (x : «第十六条の十三_外国法人等の事実») : Prop :=
   «銀行法施行規則».«第三十四条の六十四の七第二項_電子決済等代行業者»
@@ -79,8 +80,7 @@ instance (p : «民法».«人») (i : «個人である申請者の事実») :
 
 /-- 第一項: 電子決済等代行業者が外国法人又は外国に住所を有する個人である場合（この場合における法の規定の適用に
 当たつての法第五十二条の六十一の三十の規定による技術的読替えは、次の表のとおりとする。）。 -/
-@[provision "16_13/1", term "外国法人等である電子決済等代行業者に対する法の規定の適用"
-    en "application of the Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad", defines «銀行法».«第五十二条の六十一の三十_政令で定める事項に従う»]
+@[provision "16_13/1", term "外国法人又は外国に住所を有する個人である" en "is a foreign corporation or an individual who has an address in a foreign country", defines «銀行法».«第五十二条の六十一の三十_政令で定める事項に従う»]
 def «第十六条の十三_外国法人等である電子決済等代行業者» (x : «第十六条の十三_外国法人等の事実») : Prop :=
   «第十六条の十三_電子決済等代行業者» x ∧
   «第十六条の十三_外国法人又は外国に住所を有する個人» x.«第十六条の十三_当該者の人としての別»
@@ -123,6 +123,11 @@ structure «第十六条の十三_登録申請の事実» where
   /-- 国内における主たる営業所又は事務所の登記事項証明書を添付したか。 -/
   «第十六条の十三_国内における主たる営業所又は事務所の登記事項証明書を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "日本における代理人の商号、名称又は氏名を記載した" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has stated the trade name or name of its agent in Japan"] «銀行法施行令».«第十六条の十三_登録申請の事実».«第十六条の十三_日本における代理人の商号名称又は氏名を記載した»
+attribute [provision "16_13/1", term "外国に主たる営業所又は事務所を有する" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has its principal office in a foreign country"] «銀行法施行令».«第十六条の十三_登録申請の事実».«第十六条の十三_外国に主たる営業所又は事務所を有する»
+attribute [provision "16_13/1", term "主たる営業所又は事務所の名称及び所在地を記載した" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has stated the name and location of its principal office"] «銀行法施行令».«第十六条の十三_登録申請の事実».«第十六条の十三_主たる営業所又は事務所の名称及び所在地を記載した»
+attribute [provision "16_13/1", term "国内に営業所又は事務所を有する" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has an office in Japan"] «銀行法施行令».«第十六条の十三_登録申請の事実».«第十六条の十三_国内に営業所又は事務所を有する»
+attribute [provision "16_13/1", term "国内における主たる営業所又は事務所の登記事項証明書を添付した" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has attached a certificate of registered matters for its principal office in Japan"] «銀行法施行令».«第十六条の十三_登録申請の事実».«第十六条の十三_国内における主たる営業所又は事務所の登記事項証明書を添付した»
 
 /-- 表（法第五十二条の六十一の三）: 登録を受けようとする者が外国法人又は外国に住所を有する個人である。 -/
 @[provision "16_13/1"]
@@ -227,6 +232,8 @@ structure «第十六条の十三_変更の届出の事実» where
   ついて変更があつたか。 -/
   «第十六条の十三_金融サービス提供法第十八条第四項第二号の書類に記載した業務の内容又は方法に変更があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "金融サービスの提供及び利用環境の整備等に関する法律第十八条第三項に規定する事項について変更があつた日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date on which the matters under Article 18(3) of the Act on the Provision of Financial Services changed"] «銀行法施行令».«第十六条の十三_変更の届出の事実».«第十六条の十三_金融サービス提供法第十八条第三項に規定する事項の変更の日»
+attribute [provision "16_13/1", term "同法第十八条第四項第二号に掲げる書類に記載した業務の内容又は方法について変更があつた" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has changed the content or method of business stated in the documents under Article 18(4)(ii) of the Act on the Provision of Financial Services"] «銀行法施行令».«第十六条の十三_変更の届出の事実».«第十六条の十三_金融サービス提供法第十八条第四項第二号の書類に記載した業務の内容又は方法に変更があつた»
 
 /-- 表（法第五十二条の六十一の六第一項）: 読み替えた第一項の変更の事実。みなされる金融サービス仲介業者にあつては、
 「第五十二条の六十一の三第一項各号に掲げる事項」を同法第十八条第三項に規定する事項と読み、その変更の日による。 -/
@@ -335,6 +342,11 @@ structure «第十六条の十三_廃業等の事実» where
   /-- 届出をした者。 -/
   «第十六条の十三_届出をした者» : «第十六条の十三_読み替えた廃業等の届出をする者»
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "該当することとなつた事由" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "ground that has come to apply"] «銀行法施行令».«第十六条の十三_廃業等の事実».«第十六条の十三_該当することとなつた事由»
+attribute [provision "16_13/1", term "事由に該当することとなつた日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date on which the ground came to apply"] «銀行法施行令».«第十六条の十三_廃業等の事実».«第十六条の十三_事由に該当することとなつた日»
+attribute [provision "16_13/1", term "行政機関の休日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "holidays of administrative organs"] «銀行法施行令».«第十六条の十三_廃業等の事実».«第十六条の十三_届出期限に係る行政機関の休日»
+attribute [provision "16_13/1", term "その旨を内閣総理大臣に届け出た日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date of notification to the Prime Minister"] «銀行法施行令».«第十六条の十三_廃業等の事実».«第十六条の十三_その旨を届け出た日»
+attribute [provision "16_13/1", term "届出をした者" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "person who made the notification"] «銀行法施行令».«第十六条の十三_廃業等の事実».«第十六条の十三_届出をした者»
 
 /-- 表（法第五十二条の六十一の七第一項）: 読み替えた事由に対応する同項の事由。 -/
 @[provision "16_13/1"]
@@ -449,6 +461,8 @@ structure «第十六条の十三_利用者に対する説明の事実» where
   /-- 日本における代表者又は代理人（の連絡先）を明らかにしたか。 -/
   «第十六条の十三_日本における代表者又は代理人を明らかにした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "苦情又は相談に応ずる営業所又は事務所を国内に有しない" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "does not have an office in Japan that handles complaints or consultations"] «銀行法施行令».«第十六条の十三_利用者に対する説明の事実».«第十六条の十三_国内に苦情又は相談に応ずる営業所又は事務所を有しない»
+attribute [provision "16_13/1", term "日本における代表者又は代理人を明らかにした" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "has made known its representative or agent in Japan"] «銀行法施行令».«第十六条の十三_利用者に対する説明の事実».«第十六条の十三_日本における代表者又は代理人を明らかにした»
 
 /-- 表（法第五十二条の六十一の八第一項第四号）: 読み替えた第四号「電子決済等代行業に関する利用者からの苦情又は相談に
 応ずる営業所又は事務所の連絡先及び国内に当該営業所又は事務所を有しない場合にあつては、日本における代表者又は代理人
@@ -500,6 +514,11 @@ structure «第十六条の十三_所在不明による取消しの事実» wher
   /-- 取消しをするかを判断する日。 -/
   «第十六条の十三_取消しを判断する日» : Date
   deriving Repr, DecidableEq
+attribute [provision "16_13/1", term "国内における営業所又は事務所の所在地を確知できない" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "the location of its business office in Japan cannot be ascertained"] «銀行法施行令».«第十六条の十三_所在不明による取消しの事実».«第十六条の十三_国内における営業所又は事務所の所在地を確知できない»
+attribute [provision "16_13/1", term "日本における代表者又は代理人の所在を確知できない" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "the whereabouts of its representative or agent in Japan cannot be ascertained"] «銀行法施行令».«第十六条の十三_所在不明による取消しの事実».«第十六条の十三_日本における代表者又は代理人の所在を確知できない»
+attribute [provision "16_13/1", term "所在を確知できない事実を公告した日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date of public notice that the whereabouts cannot be ascertained"] «銀行法施行令».«第十六条の十三_所在不明による取消しの事実».«第十六条の十三_所在を確知できない事実を公告した日»
+attribute [provision "16_13/1", term "当該電子決済等代行業者から申出があつた日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date on which the provider made a request"] «銀行法施行令».«第十六条の十三_所在不明による取消しの事実».«第十六条の十三_当該電子決済等代行業者から申出があつた日»
+attribute [provision "16_13/1", term "取消しを判断する日" paraphrase "法第五十二条の六十一の三十の規定による技術的読替え" en "date on which the revocation is decided"] «銀行法施行令».«第十六条の十三_所在不明による取消しの事実».«第十六条の十三_取消しを判断する日»
 
 /-- 表（法第五十二条の六十一の十七第二項）: 内閣府令で定めるところによる公告（委任事項。銀行法施行規則の該当条が
 符号化されるまでは入力）。 -/

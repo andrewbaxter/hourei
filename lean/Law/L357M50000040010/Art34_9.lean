@@ -86,8 +86,7 @@ instance (x : «第一条の五の事実») (h c : «主体») :
 
 /-- 第一項: 法第五十二条の十四第一項に規定する内閣府令で定める特殊の関係のある会社は、銀行 b の銀行主要株主 h に
 ついて、次に掲げる者 c とする（第一号〜第三号）。 -/
-@[provision "34_9/1", term "銀行主要株主と特殊の関係のある会社"
-    en "company having a special relationship with a bank major shareholder", defines «銀行法».«第五十二条の十四_内閣府令で定める特殊の関係のある会社»]
+@[provision "34_9/1", term "特殊の関係のある会社" en "company having a special relationship with a bank major shareholder", defines «銀行法».«第五十二条の十四_内閣府令で定める特殊の関係のある会社»]
 def «第三十四条の九第一項_特殊の関係のある会社» (x : «第一条の五の事実») (h b c : «主体») : Prop :=
   «第三十四条の九_当該銀行主要株主» x h b ∧
   («第三十四条の九第一項第一号_子会社» x h c ∨

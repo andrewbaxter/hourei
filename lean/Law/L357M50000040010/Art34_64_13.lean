@@ -37,6 +37,7 @@ structure «第三十四条の六十四の十三_取り扱う利用者に関す�
   /-- 当該情報の取扱いを委託しているか。 -/
   «第三十四条の六十四の十三_情報の取扱いを委託する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_13/1", term "当該情報の取扱いを委託する" en "entrusts the handling of the information to another person"] «銀行法施行規則».«第三十四条の六十四の十三_取り扱う利用者に関する情報».«第三十四条の六十四の十三_情報の取扱いを委託する»
 
 /-- 第三十四条の六十四の十三: 措置を講ずべき者、その取り扱う利用者に関する情報と、講じている措置の事実。 -/
 @[provision "34_64_13/1"]
@@ -57,6 +58,7 @@ structure «第三十四条の六十四の十三_利用者情報の取扱いの�
   適切な措置を講じているか（判断を要する。）。 -/
   «個人利用者情報の取扱いの委託先の監督について必要かつ適切な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_13/1", term "電子決済等代行業者" en "status of the person handling the information as an electronic payment intermediary service provider"] «銀行法施行規則».«第三十四条の六十四の十三_利用者情報の取扱いの事実».«第三十四条の六十四の十三_情報を取り扱う者の資格»
 
 /-- 第三十四条の六十四の十三: 個人である電子決済等代行業の利用者に関する情報である。 -/
 @[provision "34_64_13/1", term "個人である電子決済等代行業の利用者に関する情報"
@@ -93,9 +95,7 @@ instance (x : «第三十四条の六十四の十三_利用者情報の取扱い
 
 /-- 第三十四条の六十四の十三: 当該情報の安全管理について、漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "個人利用者情報の安全管理のための必要かつ適切な措置"
-    en "necessary and appropriate measures for security management of individual user information"
-    status "open"]
+@[provision "34_64_13/1", term "必要かつ適切な措置" context "安全管理" en "necessary and appropriate measures for security management of individual user information" status "open"]
 def «第三十四条の六十四の十三_安全管理の必要かつ適切な措置»
     (x : «第三十四条の六十四の十三_利用者情報の取扱いの事実») : Prop :=
   x.«個人利用者情報の安全管理について必要かつ適切な措置を講じている»
@@ -106,9 +106,7 @@ instance (x : «第三十四条の六十四の十三_利用者情報の取扱い
 
 /-- 第三十四条の六十四の十三: 従業者の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ
 適切な措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "個人利用者情報に係る従業者の監督のための必要かつ適切な措置"
-    en "necessary and appropriate measures for supervision of employees (individual user information)"
-    status "open"]
+@[provision "34_64_13/1", term "必要かつ適切な措置" context "従業者の監督" en "necessary and appropriate measures for supervision of employees (individual user information)" status "open"]
 def «第三十四条の六十四の十三_従業者の監督の必要かつ適切な措置»
     (x : «第三十四条の六十四の十三_利用者情報の取扱いの事実») : Prop :=
   x.«個人利用者情報に係る従業者の監督について必要かつ適切な措置を講じている»
@@ -119,9 +117,7 @@ instance (x : «第三十四条の六十四の十三_利用者情報の取扱い
 
 /-- 第三十四条の六十四の十三: 委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ
 適切な措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "個人利用者情報の取扱いの委託先の監督のための必要かつ適切な措置"
-    en "necessary and appropriate measures for supervision of outsourcees (individual user information)"
-    status "open"]
+@[provision "34_64_13/1", term "必要かつ適切な措置" context "委託先の監督" en "necessary and appropriate measures for supervision of outsourcees (individual user information)" status "open"]
 def «第三十四条の六十四の十三_委託先の監督の必要かつ適切な措置»
     (x : «第三十四条の六十四の十三_利用者情報の取扱いの事実») : Prop :=
   x.«個人利用者情報の取扱いの委託先の監督について必要かつ適切な措置を講じている»
@@ -146,8 +142,7 @@ instance (x : «第三十四条の六十四の十三_利用者情報の取扱い
 
 /-- 第三十四条の六十四の十三: 電子決済等代行業者は、その取り扱う個人である電子決済等代行業の利用者に関する情報に
 ついて、必要かつ適切な措置を講じなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "34_64_13/1", term "個人利用者情報の安全管理措置等"
-    en "security management measures for individual user information"]
+@[provision "34_64_13/1", term "当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置" en "necessary and appropriate measures to prevent leakage, loss or damage of individual user information"]
 def «第三十四条の六十四の十三_措置義務» (x : «第三十四条の六十四の十三_利用者情報の取扱いの事実») :
     Option Deadline :=
   if «第三十四条の六十四の七第二項_電子決済等代行業者» x.«第三十四条の六十四の十三_情報を取り扱う者»

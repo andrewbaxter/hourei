@@ -63,13 +63,16 @@ structure «第三十五条の三の六十一の営業» where
   「指定役務」と読んで答える。）。 -/
   «指定役務の指定» : «第十一条».«指定の時期»
   deriving Repr, DecidableEq
+attribute [provision "35_3_61/1/2", term "取引をした日" paraphrase "当該指定役務につき取引をするとき" en "date of the transaction"] «割賦販売法».«第三十五条の三の六十一の営業».«取引をした日»
+attribute [provision "35_3_61/1/3", term "前払式特定取引の契約を締結した日" paraphrase "その期間の末日までに締結した同号の指定役務についての前払式特定取引の契約" en "date on which the prepaid specified transaction contract was concluded"] «割賦販売法».«第三十五条の三の六十一の営業».«前払式特定取引の契約を締結した日»
+attribute [provision "35_3_61/1/2", term "前払式特定取引の方法による取引を業として営んでいる" en "conducts prepaid specified transactions as a business"] «割賦販売法».«第三十五条の三の六十一の営業».«前払式特定取引を業として営む»
+attribute [provision "35_3_61/1/1", term "前払式特定取引の方法による年間の取引額" en "annual transaction amount by way of prepaid specified transactions"] «割賦販売法».«第三十五条の三の六十一の営業».«前払式特定取引の方法による年間の取引額»
+attribute [provision "35_3_61/1/2", term "指定役務の新たな定め" paraphrase "指定役務が新たに定められた場合" en "new specification of the designated service"] «割賦販売法».«第三十五条の三の六十一の営業».«指定役務の指定»
 
 /-! ## ただし書 -/
 
 /-- 第一項第一号: 政令で定める金額。政令（割賦販売法施行令）が定める。 -/
-@[provision "35_3_61/1/1", term "前払式特定取引業の許可を要しない年間の取引額の上限"
-  en "annual transaction amount below which no permit is required (prepaid specified transactions)"
-  status "delegated"]
+@[provision "35_3_61/1/1", term "政令で定める金額" en "annual transaction amount below which no permit is required (prepaid specified transactions)" status "delegated"]
 def «第三十五条の三の六十一第一項第一号の政令で定める金額» (x : «第三十五条の三の六十一の営業») :
     Nat :=
   x.«第一号の政令で定める金額»
@@ -153,8 +156,7 @@ instance (x : «第三十五条の三の六十一の営業») :
 ただし、次の場合は、この限りでない。`x` は許可を受けずに前払式特定取引を業として営み、ただし書
 のいずれにも当たらない（第一項に違反する）。第八条の準用（次条）により適用除外となる前払式特定取引
 には本条は適用されない。 -/
-@[provision "35_3_61/1", term "許可を受けずに前払式特定取引を業として営む"
-  en "conducting prepaid specified transactions as a business without a permit"]
+@[provision "35_3_61/1", term "許可を受けずに前払式特定取引を業として営む" paraphrase "前払式特定取引は、経済産業大臣の許可を受けた者でなければ、業として営んではならない" en "conducting prepaid specified transactions as a business without a permit"]
 def «許可を受けずに前払式特定取引を業として営む» (x : «第三十五条の三の六十一の営業») : Prop :=
   ¬ «第三十五条の三の六十二».«第八条の準用» x.«契約» ∧
   «前払式特定取引» x.«契約».«取引» ∧ x.«前払式特定取引を業として営む» = true ∧

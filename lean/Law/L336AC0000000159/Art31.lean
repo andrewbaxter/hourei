@@ -40,6 +40,7 @@ structure «包括信用購入あつせんの登録に関する事実» where
   /-- 経済産業省に備える包括信用購入あつせん業者登録簿に登録を受けているか。 -/
   «包括信用購入あつせん業者登録簿に登録を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "31/1", term "包括信用購入あつせん業者登録簿に登録を受けた" en "has been registered in the register of comprehensive credit purchase intermediaries"] «割賦販売法».«包括信用購入あつせんの登録に関する事実».«包括信用購入あつせん業者登録簿に登録を受けている»
 
 /-- 第一項: 「登録包括信用購入あつせん業者」とは、経済産業省に備える包括信用購入あつせん業者登録簿に
 登録を受けた法人をいう。 -/
@@ -67,8 +68,7 @@ instance (x : «包括信用購入あつせんの登録に関する事実») : D
 法人（登録包括信用購入あつせん業者）でなければ、業として営んではならない（ただし書の団体を除く。）。
 この禁止に違反する: 包括信用購入あつせんを業とする者（包括信用購入あつせん業者）が登録包括信用購入
 あつせん業者でなく、ただし書の団体でもない。 -/
-@[provision "31/1", term "包括信用購入あつせん業者の登録"
-    en "registration of comprehensive credit purchase intermediaries"]
+@[provision "31/1", term "包括信用購入あつせん業者の登録" paraphrase "業として営んではならない" en "registration of comprehensive credit purchase intermediaries"]
 def «禁止に違反する» (x : «包括信用購入あつせんの登録に関する事実») : Prop :=
   «包括信用購入あつせん業者» x.«者» ∧
   ¬ «登録包括信用購入あつせん業者» x ∧

@@ -129,8 +129,7 @@ inductive «第三十四条の十九の書面» where
 
 /-- 第三十四条の十九の判断に必要な、銀行持株会社がする一の申請に関する事実。申請時の関係者は各定義の
 引数 w として別に受け取る。 -/
-@[provision "34_19/1", term "子会社対象銀行等を子会社とすることについての認可の申請等（銀行持株会社）"
-    en "application by a bank holding company for authorization to make an eligible bank, etc. a subsidiary, etc."]
+@[provision "34_19/1", term "子会社対象銀行等を子会社とすることについての認可の申請等" context "銀行持株会社" paraphrase "を子会社とすることについての認可を受けようとする" en "application by a bank holding company for authorization to make an eligible bank, etc. a subsidiary, etc."]
 structure «第三十四条の十九の申請» where
   /-- 申請する認可、承認又は延長の種類。 -/
   «第三十四条の十九_申請の種類» : «第三十四条の十九の申請の種類»
@@ -175,6 +174,13 @@ structure «第三十四条の十九の申請» where
   認められるか（判断を要する事項）。 -/
   «第三十四条の十九_子会社対象会社以外の外国の会社を子会社とすることが必要であると認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_19/1", term "申請の種類" paraphrase "認可を受けようとする" en "type of application"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九_申請の種類»
+attribute [provision "34_19/1/2/3", term "子会社対象銀行等を子会社とする方法" paraphrase "株式交換により子会社対象銀行等を子会社とする" en "method of making the eligible bank, etc. a subsidiary"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九_子会社対象銀行等を子会社とする方法»
+attribute [provision "34_19/1", term "申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九の申請書を金融庁長官に提出した»
+attribute [provision "34_19/1", term "申請書に添付した書面" paraphrase "次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九の申請書に添付した書面»
+attribute [provision "34_19/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency for conformity with the standards"] «銀行法施行規則».«第三十四条の十九の申請».«金融庁長官が第三十四条の十九の基準に適合するかどうかを審査した»
+attribute [provision "34_19/2/1", term "当該申請の時において申請をした銀行持株会社及びその子会社等の収支が良好である" paraphrase "当該申請の時において申請をした銀行持株会社及びその子会社等の収支が良好であり" en "the income and expenditure of the applicant bank holding company and its subsidiaries, etc. are sound at the time of the application"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九_申請の時において銀行持株会社及びその子会社等の収支が良好である»
+attribute [provision "34_19/2/1", term "当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれる" en "income and expenditure are expected to remain sound after the company concerned becomes a subsidiary"] «銀行法施行規則».«第三十四条の十九の申請».«第三十四条の十九_申請に係る会社を子会社とした後も収支が良好に推移することが見込まれる»
 
 /-! ## 用語 -/
 
@@ -217,7 +223,7 @@ instance (w : «関係者») (b d : «主体») :
 
 /-- 第一項: この条の子会社対象銀行等（法第五十二条の二十三第三項に規定する子会社対象銀行等をいい、同条第一項
 第十四号に掲げる会社（第三十四条の十八の二に規定する会社を除く。）を除く。）。事実 f の会社について判断する。 -/
-@[provision "34_19/1", term "子会社対象銀行等（第三十四条の十九）"
+@[provision "34_19/1", term "子会社対象銀行等" context "第三十四条の十九"
     en "eligible bank, etc. (Article 34-19)"]
 def «第三十四条の十九の子会社対象銀行等» (x : «第三十四条の十九の申請») (f : «会社の事実») : Prop :=
   let w := x.«第三十四条の十九_申請に係る子会社化等の後の関係者»
@@ -233,7 +239,7 @@ instance (x : «第三十四条の十九の申請») (f : «会社の事実») :
 
 /-- 第三項: 「他業銀行業高度化等会社」とは、法第五十二条の二十三第一項第十四号に掲げる会社（第三十四条の十八の
 二に規定する会社及び外国の会社を除く。）をいう。事実 f の会社について判断する。 -/
-@[provision "34_19/3", term "他業銀行業高度化等会社（銀行持株会社）"
+@[provision "34_19/3", term "他業銀行業高度化等会社" context "銀行持株会社"
     en "other-business banking advancement company (bank holding company)"]
 def «第三十四条の十九第三項の他業銀行業高度化等会社» (x : «第三十四条の十九の申請») (f : «会社の事実») : Prop :=
   «第五十二条の二十三第一項第十四号に掲げる会社» x.«第三十四条の十九_申請に係る子会社化等の後の関係者»
@@ -567,8 +573,7 @@ def «第三十四条の十九第一項の添付書面» (w : «関係者») (x 
 /-- 第一項: 銀行持株会社は、法第五十二条の二十三第三項の規定による子会社対象銀行等を子会社とすることについての
 認可を受けようとするときは、認可申請書に各号の書面を添付して金融庁長官に提出しなければならない。期限の定めは
 ない。 -/
-@[provision "34_19/1", term "子会社対象銀行等を子会社とすることについての認可申請書の提出（銀行持株会社）"
-    en "submission by a bank holding company of an application for authorization to make an eligible bank, etc. a subsidiary"]
+@[provision "34_19/1", term "子会社対象銀行等を子会社とすることについての認可申請書の提出" context "銀行持株会社" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission by a bank holding company of an application for authorization to make an eligible bank, etc. a subsidiary"]
 def «第三十四条の十九第一項の認可申請書の提出義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   if «第三十四条の十九第一項の認可を受けようとする» x then some .continuing else none
 
@@ -620,8 +625,7 @@ instance (w : «関係者») (x : «第三十四条の十九の申請») :
 
 /-- 第二項第一号・第七項第一号: 当該申請の時において申請をした銀行持株会社及びその子会社等の収支が良好であり、
 当該申請に係る会社を子会社とした後も良好に推移することが見込まれること。 -/
-@[provision "34_19/2/1", term "収支が良好であり子会社とした後も良好に推移することが見込まれる（銀行持株会社）"
-    en "income and expenditure sound and expected to remain so (bank holding company)" status "open"]
+@[provision "34_19/2/1", term "収支が良好であり、当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれる" context "銀行持株会社" en "income and expenditure are sound and expected to remain sound after the eligible bank, etc. becomes a subsidiary" status "open"]
 def «第三十四条の十九第二項第一号の基準» (x : «第三十四条の十九の申請») : Prop :=
   x.«第三十四条の十九_申請の時において銀行持株会社及びその子会社等の収支が良好である» ∧
   x.«第三十四条の十九_申請に係る会社を子会社とした後も収支が良好に推移することが見込まれる»
@@ -631,7 +635,7 @@ instance (x : «第三十四条の十九の申請») : Decidable («第三十四
 
 /-- 第二項第二号・第七項第二号: 申請をした銀行持株会社及びその子会社等（当該申請に係る会社を含む。）の連結自己
 資本比率が適正な水準となることが見込まれること。 -/
-@[provision "34_19/2/2", term "連結自己資本比率が適正な水準となることが見込まれる（銀行持株会社）"
+@[provision "34_19/2/2", term "連結自己資本比率が適正な水準となることが見込まれる" context "銀行持株会社"
     en "consolidated capital adequacy ratio expected to be appropriate (bank holding company)" status "open"]
 def «第三十四条の十九第二項第二号の基準» (x : «第三十四条の十九の申請») : Prop :=
   x.«第三十四条の十九_申請に係る会社を含む連結自己資本比率が適正な水準となることが見込まれる»
@@ -641,7 +645,7 @@ instance (x : «第三十四条の十九の申請») : Decidable («第三十四
 
 /-- 第二項第三号・第七項第三号: 申請をした銀行持株会社が、その人的構成及び子会社の経営管理に係る体制等に照らし、
 当該申請に係る会社の経営管理を的確かつ公正に遂行することができること。 -/
-@[provision "34_19/2/3", term "経営管理を的確かつ公正に遂行することができる（第三十四条の十九）"
+@[provision "34_19/2/3", term "経営管理を的確かつ公正に遂行することができる" context "第三十四条の十九"
     en "able to manage the company properly and fairly (Article 34-19)" status "open"]
 def «第三十四条の十九第二項第三号の基準» (x : «第三十四条の十九の申請») : Prop :=
   x.«第三十四条の十九_申請に係る会社の経営管理を的確かつ公正に遂行することができる»
@@ -650,7 +654,7 @@ instance (x : «第三十四条の十九の申請») : Decidable («第三十四
   unfold «第三十四条の十九第二項第三号の基準»; infer_instance
 
 /-- 第二項第四号・第七項第四号: 当該申請に係る会社がその業務を的確かつ公正に遂行することができること。 -/
-@[provision "34_19/2/4", term "業務を的確かつ公正に遂行することができる（第三十四条の十九）"
+@[provision "34_19/2/4", term "業務を的確かつ公正に遂行することができる" context "第三十四条の十九"
     en "able to conduct its business properly and fairly (Article 34-19)" status "open"]
 def «第三十四条の十九第二項第四号の基準» (x : «第三十四条の十九の申請») : Prop :=
   x.«第三十四条の十九_申請に係る会社がその業務を的確かつ公正に遂行することができる»
@@ -675,8 +679,7 @@ def «第三十四条の十九の基準による審査義務» (x : «第三十�
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査するもの
 とする。 -/
-@[provision "34_19/2", term "子会社対象銀行等を子会社とすることについての認可の審査（銀行持株会社）"
-    en "examination of an application by a bank holding company for authorization to make an eligible bank, etc. a subsidiary"]
+@[provision "34_19/2", term "子会社対象銀行等を子会社とすることについての認可の審査" context "銀行持株会社" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application by a bank holding company for authorization to make an eligible bank, etc. a subsidiary"]
 def «第三十四条の十九第二項の審査義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   «第三十四条の十九の基準による審査義務» x (decide («第三十四条の十九第一項の認可を受けようとする» x))
 
@@ -745,8 +748,7 @@ def «第三十四条の十九第四項の添付書面» (x : «第三十四条�
 
 /-- 第四項: 銀行持株会社は、法第五十二条の二十三第七項の承認を受けようとするときは、承認申請書に各号の書面を添付
 して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_19/4", term "法第五十二条の二十三第七項の承認申請書の提出"
-    en "submission of an application for approval under Article 52-23(7) of the Act"]
+@[provision "34_19/4", term "法第五十二条の二十三第七項の承認申請書の提出" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for approval under Article 52-23(7) of the Act"]
 def «第三十四条の十九第四項の承認申請書の提出義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   if «第三十四条の十九第四項の承認を受けようとする» x then some .continuing else none
 
@@ -824,8 +826,7 @@ def «第三十四条の十九第五項の添付書面» (x : «第三十四条�
 
 /-- 第五項: 銀行持株会社は、法第五十二条の二十三第九項の規定による延長を申請しようとするときは、延長申請書に各号の
 書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_19/5", term "延長申請書の提出（銀行持株会社）"
-    en "submission of an application for extension (bank holding company)"]
+@[provision "34_19/5", term "延長申請書の提出" context "銀行持株会社" paraphrase "延長申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for extension"]
 def «第三十四条の十九第五項の延長申請書の提出義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   if «第三十四条の十九第五項の延長を申請しようとする» x then some .continuing else none
 
@@ -926,8 +927,7 @@ def «第三十四条の十九第六項の添付書面» (w : «関係者») (x 
 
 /-- 第六項: 銀行持株会社は、法第五十二条の二十三第十項の認可を受けようとするときは、認可申請書に各号の書面を添付
 して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_19/6", term "法第五十二条の二十三第十項の認可申請書の提出"
-    en "submission of an application for authorization under Article 52-23(10) of the Act"]
+@[provision "34_19/6", term "法第五十二条の二十三第十項の認可申請書の提出" paraphrase "法第五十二条の二十三第十項の認可を受けようとする" en "submission of an application for authorization under Article 52-23(10) of the Act"]
 def «第三十四条の十九第六項の認可申請書の提出義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   if «第三十四条の十九第六項の認可を受けようとする» x then some .continuing else none
 
@@ -996,7 +996,7 @@ instance (x : «第三十四条の十九の申請») : Decidable («第三十四
 又は外国特定金融関連業務会社（同条第五項第一号）の競争力（外国特定金融関連業務会社にあつては、その営む金融関連
 業務における競争力に限る。）の確保その他の事情に照らして、当該銀行持株会社が子会社対象会社以外の外国の会社
 （外国特定金融関連業務会社を除く。）を子会社とすることが必要であると認められること。 -/
-@[provision "34_19/7/5", term "子会社とすることが必要であると認められる（銀行持株会社）"
+@[provision "34_19/7/5", term "子会社とすることが必要であると認められる" context "銀行持株会社"
     en "found necessary to make it a subsidiary (bank holding company)" status "open"]
 def «第三十四条の十九第七項第五号の基準» (x : «第三十四条の十九の申請») : Prop :=
   x.«第三十四条の十九_子会社対象会社以外の外国の会社を子会社とすることが必要であると認められる»
@@ -1016,8 +1016,7 @@ instance (x : «第三十四条の十九の申請») : Decidable («第三十四
 
 /-- 第七項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査するもの
 とする。期限の定めはない。 -/
-@[provision "34_19/7", term "法第五十二条の二十三第十項の認可の審査"
-    en "examination of an application for authorization under Article 52-23(10) of the Act"]
+@[provision "34_19/7", term "法第五十二条の二十三第十項の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for authorization under Article 52-23(10) of the Act"]
 def «第三十四条の十九第七項の審査義務» (x : «第三十四条の十九の申請») : Option Deadline :=
   «第三十四条の十九の基準による審査義務» x (decide («第三十四条の十九第六項の認可を受けようとする» x))
 

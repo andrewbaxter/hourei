@@ -44,12 +44,13 @@ structure «第十四条の十一の三の行為» where
   与えたか（判断を要する）。 -/
   «第十四条の十一の三_銀行としての取引上の優越的地位を不当に利用して顧客に不利益を与えた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_3/1/2", term "自己の指定する事業者" en "business operator designated by the bank"] «銀行法施行規則».«第十四条の十一の三の行為».«第十四条の十一の三_銀行の指定する事業者の番号»
 
 /-! ## 各号 -/
 
 /-- 第一号: 顧客に対し、その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を
 踏まえた重要な事項について告げず、又は誤解させるおそれのあることを告げる行為。 -/
-@[provision "14_11_3/1/1", term "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項（銀行）"
+@[provision "14_11_3/1/1", term "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項" context "銀行"
     en "important matters in light of the customer's knowledge, experience, assets and purpose (bank)"
     status "open"]
 def «第十四条の十一の三第一号_重要な事項の不告知等» (x : «第十四条の十一の三の行為») : Prop :=
@@ -60,7 +61,7 @@ instance (x : «第十四条の十一の三の行為») : Decidable («第十四
   unfold «第十四条の十一の三第一号_重要な事項の不告知等»; infer_instance
 
 /-- 第二号: 取引を行うことを条件とすることが不当である（判断を要する）。 -/
-@[provision "14_11_3/1/2", term "不当に（指定する事業者との取引を条件とする信用供与）"
+@[provision "14_11_3/1/2", term "不当に" context "指定する事業者との取引を条件とする信用供与"
     en "unjustly (credit conditioned on transactions with a designated business operator)" status "open"]
 def «第十四条の十一の三第二号_不当に» (x : «第十四条の十一の三の行為») : Prop :=
   x.«第十四条の十一の三_取引を行うことを条件として信用を供与することが不当である» = true
@@ -87,8 +88,7 @@ instance (x : «第十四条の十一の三の行為») :
 
 /-- 第三号: 銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について顧客に不利益を与えた
 （判断を要する）。 -/
-@[provision "14_11_3/1/3", term "銀行としての取引上の優越的地位の不当な利用"
-    en "abuse of a superior bargaining position as a bank" status "open"]
+@[provision "14_11_3/1/3", term "銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える" en "gives a disadvantage in the terms or performance of a transaction by unjustly using its superior bargaining position as a bank" status "open"]
 def «第十四条の十一の三第三号_優越的地位の不当な利用» (x : «第十四条の十一の三の行為») : Prop :=
   x.«第十四条の十一の三_銀行としての取引上の優越的地位を不当に利用して顧客に不利益を与えた» = true
 

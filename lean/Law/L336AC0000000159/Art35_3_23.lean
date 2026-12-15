@@ -42,6 +42,7 @@ structure «個別信用購入あつせんの登録に関する事実» where
   /-- 経済産業省に備える個別信用購入あつせん業者登録簿に登録を受けているか。 -/
   «個別信用購入あつせん業者登録簿に登録を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_23/1", term "個別信用購入あつせん業者登録簿に登録を受けている" paraphrase "個別信用購入あつせん業者登録簿に登録を受けた" en "is registered in the register of individual credit purchase intermediaries"] «割賦販売法».«個別信用購入あつせんの登録に関する事実».«個別信用購入あつせん業者登録簿に登録を受けている»
 
 /-- 第一項: 「登録個別信用購入あつせん業者」とは、経済産業省に備える個別信用購入あつせん業者登録簿に
 登録を受けた法人をいう。 -/
@@ -68,7 +69,7 @@ instance (x : «個別信用購入あつせんの登録に関する事実») :
 法人（登録個別信用購入あつせん業者）でなければ、業として営んではならない（ただし書の団体を除く。）。
 この禁止に違反する: 個別信用購入あつせんを業とする者（個別信用購入あつせん業者）が登録個別信用購入
 あつせん業者でなく、ただし書の団体でもない。 -/
-@[provision "35_3_23/1", term "個別信用購入あつせん業者の登録" en "registration of individual credit purchase intermediaries"]
+@[provision "35_3_23/1", term "個別信用購入あつせん業者の登録" paraphrase "業として営んではならない" en "registration of individual credit purchase intermediaries"]
 def «第三十五条の三の二十三の禁止に違反する» (x : «個別信用購入あつせんの登録に関する事実») : Prop :=
   «個別信用購入あつせん業者» x.«者» ∧
   ¬ «登録個別信用購入あつせん業者» x ∧

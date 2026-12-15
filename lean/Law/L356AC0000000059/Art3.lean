@@ -38,7 +38,7 @@ instance (x : «営業») (r : «受け入れる金銭») : Decidable («みな�
 
 /-- 第三条: 預金又は定期積金等の受入れ（前条第二項第一号に掲げる行為に該当するものを除く。）を
 行う営業は、銀行業とみなす。 -/
-@[provision "3/1", term "銀行業とみなす営業" en "business deemed to be banking business"]
+@[provision "3/1", term "銀行業とみなす営業" paraphrase "銀行業とみなして" en "business deemed to be banking business"]
 def «銀行業とみなされる営業» (x : «営業») : Prop :=
   ∃ r ∈ x.«受け入れる金銭», «みなし銀行業に当たる受入れ» x r
 
@@ -46,7 +46,7 @@ instance (x : «営業») : Decidable («銀行業とみなされる営業» x) 
   unfold «銀行業とみなされる営業»; infer_instance
 
 /-- 第三条: この法律の適用上、銀行業（第二条第二項）であるか、又は銀行業とみなされる営業である。 -/
-@[provision "3/1", term "この法律の適用上の銀行業" en "banking business for the purposes of this Act"]
+@[provision "3/1", term "この法律の適用上の銀行業" paraphrase "銀行業とみなして、この法律を適用する" en "banking business for the purposes of this Act"]
 def «この法律の適用上の銀行業» (x : «営業») : Prop :=
   «銀行業» x ∨ «銀行業とみなされる営業» x
 

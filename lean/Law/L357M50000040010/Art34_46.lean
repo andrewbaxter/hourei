@@ -39,6 +39,8 @@ structure «第三十四条の四十六の情報提供の事実» where
   /-- 求めに応じ、他の所属銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行つたか。 -/
   «第三十四条の四十六_他の所属銀行の同種の契約の内容その他の情報の提供を行つた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_46/1", term "顧客の求めがあつた" paraphrase "顧客の求めに応じ" en "the customer has made a request"] «銀行法施行規則».«第三十四条の四十六の情報提供の事実».«第三十四条の四十六_顧客の求めがあつた»
+attribute [provision "34_46/1", term "他の所属銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行つた" paraphrase "他の所属銀行の同種の契約の内容その他顧客に参考となるべき情報の提供" en "has provided information on similar contracts of other principal banks and other information useful to the customer"] «銀行法施行規則».«第三十四条の四十六の情報提供の事実».«第三十四条の四十六_他の所属銀行の同種の契約の内容その他の情報の提供を行つた»
 
 /-! ## 第二項 準用 -/
 
@@ -73,8 +75,7 @@ instance (w : «関係者») (x : «第三十四条の四十六の情報提供�
 /-- 第一項: 銀行代理業者は、第三十四条の四十三第一項第三号に規定する事項を明らかにしたときは、顧客の求めに応じ、
 他の所属銀行（第二項により準用する第三十四条の四十三第二項のものを含む。）の同種の契約の内容その他顧客に参考と
 なるべき情報の提供を行わなければならない（時期の定めがない。）。 -/
-@[provision "34_46/1", term "他の所属銀行の同種の契約に係る情報提供"
-    en "provision of information on similar contracts of other principal banks"]
+@[provision "34_46/1", term "他の所属銀行の同種の契約の内容その他顧客に参考となるべき情報の提供" en "provision of information on similar contracts of other principal banks"]
 def «第三十四条の四十六第一項の情報提供義務» (w : «関係者») (x : «第三十四条の四十六の情報提供の事実») :
     Option Deadline :=
   if «第三十四条の四十六_第三号の事項を明らかにした» w x ∧ «第三十四条の四十六第二項_他の所属銀行がある» w x ∧

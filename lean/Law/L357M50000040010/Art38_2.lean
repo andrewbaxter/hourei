@@ -46,6 +46,8 @@ structure «第三十八条の二の外国の法人の判定» where
   /-- 銀行代理業を営む外国の法人の設立をしようとする者であるか。 -/
   «銀行代理業を営む外国の法人の設立をしようとする» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_2/1", term "銀行代理業を営もうとする" en "intends to conduct bank agency business"] «銀行法施行規則».«第三十八条の二の外国の法人の判定».«外国の法人が銀行代理業を営もうとする»
+attribute [provision "38_2/1", term "銀行代理業を営む外国の法人の設立をしようとする" en "intends to incorporate a foreign corporation conducting bank agency business"] «銀行法施行規則».«第三十八条の二の外国の法人の判定».«銀行代理業を営む外国の法人の設立をしようとする»
 
 /-- 第一項: 「銀行代理業を営む外国の法人」とは、銀行代理業を営む外国の法人をいい、銀行代理業を営もうとする
 外国の法人又は銀行代理業を営む外国の法人の設立をしようとする者を含む（以下この条において同じ。）。 -/
@@ -97,6 +99,9 @@ structure «第三十八条の二の添付書類の提出» where
   又はこれに準ずる書面のいずれをも提出することができないか（判断を要する事項）。 -/
   «本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "38_2/1", term "添付書類の種類" paraphrase "法第五十二条の三十七第二項第三号に規定する書類又はこの府令の規定により申請書又は届出書に添付して金融庁長官等に提出することとされる書面" en "type of attached document"] «銀行法施行規則».«第三十八条の二の添付書類の提出».«第三十八条の二の添付書類の種類»
+attribute [provision "38_2/1", term "添付書類について提出したもの" paraphrase "当該添付書類に代えてこれに準ずるもの" en "what was submitted in respect of the attached documents"] «銀行法施行規則».«第三十八条の二の添付書類の提出».«添付書類について提出したもの»
+attribute [provision "38_2/1", term "提出先" paraphrase "金融庁長官等に提出することができる" en "authority to which the documents were submitted"] «銀行法施行規則».«第三十八条の二の添付書類の提出».«添付書類等を提出した先»
 
 /-! ## 第一項 -/
 
@@ -115,7 +120,7 @@ instance (x : «第三十八条の二の添付書類の提出») :
 府令の規定により申請書又は届出書に添付して金融庁長官等に提出することとされる書面）については、当該添付書類に
 代えてこれに準ずるものを金融庁長官等に提出することができる。これに準ずるものを提出したことにより添付書類の
 提出に代えた。 -/
-@[provision "38_2/1", term "添付書類に準ずるものの提出" en "submission of equivalents of attached documents"]
+@[provision "38_2/1", term "添付書類に準ずるものの提出" paraphrase "当該添付書類に代えてこれに準ずるもの" en "submission of equivalents of attached documents"]
 def «第三十八条の二第一項_添付書類に代えてこれに準ずるものを提出した» (x : «第三十八条の二の添付書類の提出») :
     Prop :=
   «第三十八条の二の銀行代理業を営む外国の法人» x.«添付書類を提出する者» ∧
@@ -130,8 +135,7 @@ instance (x : «第三十八条の二の添付書類の提出») :
 
 /-- 第二項: 本国の法令又は慣行その他の正当な事由により添付書類等（添付書類又は前項に規定するこれに準ずる
 書面）のいずれをも金融庁長官等に提出することができない（判断を要する事項）。 -/
-@[provision "38_2/2", term "本国の法令又は慣行その他の正当な事由" en "laws, regulations or practices of the home country or other justifiable grounds"
-    status "open"]
+@[provision "38_2/2", term "本国の法令又は慣行その他の正当な事由" paraphrase "法令又は慣行その他の正当な事由" en "laws, regulations or practices of the home country or other justifiable grounds" status "open"]
 def «第三十八条の二第二項_正当な事由により添付書類等を提出することができない»
     (x : «第三十八条の二の添付書類の提出») : Prop :=
   x.«本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» = true
@@ -142,7 +146,7 @@ instance (x : «第三十八条の二の添付書類の提出») :
 
 /-- 第二項: 銀行代理業を営む外国の法人がその本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも
 金融庁長官等に提出することができない場合には、当該添付書類等は、金融庁長官等に提出することを要しない。 -/
-@[provision "38_2/2", term "添付書類等の提出を要しない場合" en "case where attached documents need not be submitted"]
+@[provision "38_2/2", term "提出することを要しない" en "attached documents need not be submitted"]
 def «第三十八条の二第二項_添付書類等の提出を要しない» (x : «第三十八条の二の添付書類の提出») : Prop :=
   «第三十八条の二の銀行代理業を営む外国の法人» x.«添付書類を提出する者» ∧
     «第三十八条の二第二項_正当な事由により添付書類等を提出することができない» x
@@ -191,12 +195,13 @@ structure «第三十八条の二第三項の営業所又は事務所» where
   /-- その者の国内における主たる営業所又は事務所の番号。 -/
   «国内における主たる営業所又は事務所の番号» : Nat
   deriving Repr, DecidableEq
+attribute [provision "38_2/3", term "主たる営業所又は事務所" en "principal business office or office"] «銀行法施行規則».«第三十八条の二第三項の営業所又は事務所».«主たる営業所又は事務所の番号»
+attribute [provision "38_2/3", term "国内における主たる営業所又は事務所" en "principal business office or office in Japan"] «銀行法施行規則».«第三十八条の二第三項の営業所又は事務所».«国内における主たる営業所又は事務所の番号»
 
 /-- 第三項: 銀行代理業を営む外国の法人に対するこの府令の規定の適用については、銀行代理業を営む外国の法人の
 国内における主たる営業所又は事務所を主たる営業所又は事務所とみなす。この府令の適用上の主たる営業所又は
 事務所の番号。 -/
-@[provision "38_2/3", term "この府令の適用上の主たる営業所又は事務所"
-    en "principal business office for the purposes of this Ordinance"]
+@[provision "38_2/3", term "主たる営業所又は事務所" en "principal business office for the purposes of this Ordinance"]
 def «第三十八条の二第三項_府令の適用上の主たる営業所又は事務所» (x : «第三十八条の二第三項の営業所又は事務所») :
     Nat :=
   if «第三十八条の二の銀行代理業を営む外国の法人» x.«営業所又は事務所を有する者» then

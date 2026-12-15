@@ -31,6 +31,7 @@ import Law.L356AC0000000059.Art16_2
 
 -- lint: allow party 16_4/3 子会社は第三項の議決権の帰属主体を示すにとどまり、合算の範囲は «合算する銀行又はその子会社の番号»（第二条の «子会社» を用いる。）で判断する。
 -- lint: allow party 16_4/9 第九項の子会社は議決権の帰属主体を示すにとどまり、合算の範囲は «合算する銀行又はその子会社の番号» で判断する。
+-- lint: allow party 16_4/8 第八項の「特殊の関係のある会社」は本項の内閣府令への委任で、本条の «内閣府令で定める特殊の関係のある» で判断する（指摘の «第三十四条の九第一項_特殊の関係のある会社» は第五十二条の十四の銀行主要株主についての別の委任）。
 
 open Horei
 
@@ -50,6 +51,9 @@ structure «第二項ただし書の承認» where
   /-- 基準議決権数を超える部分の議決権を速やかに処分することを条件としたか。 -/
   «速やかに処分することを条件とした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_4/2", term "承認をした日" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of the approval"] «銀行法».«第二項ただし書の承認».«承認日»
+attribute [provision "16_4/3", term "承認の対象とした議決権の数" paraphrase "内閣総理大臣がする同項の承認の対象" en "number of voting rights covered by the approval"] «銀行法».«第二項ただし書の承認».«承認の対象とした議決権の数»
+attribute [provision "16_4/3", term "速やかに処分することを条件とした" paraphrase "基準議決権数を超える部分の議決権を速やかに処分することを条件としなければならない" en "has made prompt disposal of the voting rights exceeding the base number a condition"] «銀行法».«第二項ただし書の承認».«速やかに処分することを条件とした»
 
 /-- 第十六条の四の判断に必要な、関係者の一の会社に関する事実。 -/
 @[provision "16_4/1"]
@@ -71,6 +75,10 @@ structure «第十六条の四の会社の事実» where
   /-- 第五項: 認可に際し、基準議決権数を超える部分の議決権を処分することが条件とされたか。 -/
   «第五項の条件が付された» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_4/8", term "内閣府令で定める特殊の関係のある会社" en "company having a special relationship specified by Cabinet Office Order"] «銀行法».«第十六条の四の会社の事実».«内閣府令で定める特殊の関係のある会社の番号»
+attribute [provision "16_4/2", term "その取得し、又は保有することとなつた日" en "date on which the voting rights exceeding the base number came to be acquired or held"] «銀行法».«第十六条の四の会社の事実».«内閣府令で定める事由により超えることとなつた日»
+attribute [provision "16_4/4", term "各号に定める日に保有することとなる議決権の数" paraphrase "当該各号に定める日に保有することとなる国内の会社の議決権" en "number of voting rights to be held on the date specified in each item of paragraph 4"] «銀行法».«第十六条の四の会社の事実».«第四項各号に定める日に保有することとなる議決権の数»
+attribute [provision "16_4/5", term "処分することを条件とされた" paraphrase "内閣総理大臣が定める基準に従つて処分することを条件としなければならない" en "has been made subject to the condition of disposing of the voting rights exceeding the base number"] «銀行法».«第十六条の四の会社の事実».«第五項の条件が付された»
 
 /-- 第四項第二号・第三号: 合併の認可の根拠。 -/
 @[provision "16_4/4/2"]
@@ -112,6 +120,7 @@ structure «第十六条の四の事実» where
   /-- 第四項各号の事由。 -/
   «第四項の事由» : List «第四項の事由»
   deriving Repr, DecidableEq
+attribute [provision "16_4/4", term "第四項各号に掲げる場合" paraphrase "次の各号に掲げる場合" en "case listed in the items of paragraph 4"] «銀行法».«第十六条の四の事実».«第四項の事由»
 
 /-- 第十六条の二の判断に用いる、関係者の各会社の事実。 -/
 @[provision "16_4/1"]
@@ -182,8 +191,7 @@ instance (w : «関係者») (F : «第十六条の四の事実») (b c : «主�
 /-! ## 第八項 特例対象会社 -/
 
 /-- 第八項: 地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社（委任事項）。 -/
-@[provision "16_4/8", term "特例対象会社として内閣府令で定める会社"
-    en "company specified by Cabinet Office Ordinance as a special eligible company" status "delegated"]
+@[provision "16_4/8", term "特例対象会社として内閣府令で定める会社" paraphrase "地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社" en "company specified by Cabinet Office Ordinance as a special eligible company" status "delegated"]
 def «特例対象会社として内閣府令で定める会社» (g : «第十六条の四の会社の事実») : Prop :=
   g.«特例対象会社として内閣府令で定める会社に該当する»
 
@@ -244,7 +252,7 @@ instance (w : «関係者») (F : «第十六条の四の事実») (b c : «主�
   unfold «第一項の国内の会社から除かれる会社»; infer_instance
 
 /-- 第一項: 国内の会社（括弧書の会社を除く。第二項から第六項までにおいて同じ。）。 -/
-@[provision "16_4/1", term "国内の会社（第十六条の四第一項）" en "domestic company (Article 16-4(1))"]
+@[provision "16_4/1", term "国内の会社" context "第十六条の四第一項" en "domestic company (Article 16-4(1))"]
 def «第十六条の四の国内の会社» (w : «関係者») (F : «第十六条の四の事実») (b c : «主体»)
     (g : «第十六条の四の会社の事実») : Prop :=
   «国内の会社» c ∧ ¬ «第一項の国内の会社から除かれる会社» w F b c g
@@ -319,7 +327,7 @@ instance (c : «主体») (a : «第二項ただし書の承認») : Decidable (
 
 /-- 第三項: 内閣総理大臣が前項ただし書の承認をするときは、基準議決権数を超える部分の議決権を速やかに処分する
 ことを条件としなければならない。承認に際して（あらかじめ）条件を付する。 -/
-@[provision "16_4/3", term "承認の条件" en "condition of approval"]
+@[provision "16_4/3", term "承認の条件" paraphrase "速やかに処分することを条件としなければならない" en "condition of approval"]
 def «第三項の条件を付する義務» (g : «第十六条の四の会社の事実») : Option Deadline :=
   if «内閣府令で定める事由により超えることとなつた» g then
     g.«第二項ただし書の承認».map fun a => .inAdvanceOf a.«承認日»
@@ -367,7 +375,7 @@ instance (w : «関係者») (F : «第十六条の四の事実») (b : «主体
 -- Kept as a placeholder: Art30 «第三十条第N項の認可を受けた» needs Art30 facts on «第四項の事由», which 施行規則 34_10/34_17/34_22/17_7_2 construct (request filed).
 -- PLACEHOLDER 356AC0000000059:30/1 «第四項の第三十条第一項の認可»
 /-- 第四項第二号・第三号: 第三十条第一項の認可を受けた（同条の事実は本条で構成しないので入力）。 -/
-@[provision "16_4/4/2", term "第三十条第一項の認可" en "authorization under Article 30(1)"]
+@[provision "16_4/4/2", term "第三十条第一項の認可" paraphrase "第三十条第一項又は金融機関の合併及び転換に関する法律第五条第一項（認可）の認可" en "authorization under Article 30(1)"]
 def «第四項の第三十条第一項の認可» (e : «第四項の事由») : Prop :=
   match e with
   | .«第二号» _ .«第三十条第一項» a => a = true
@@ -529,7 +537,7 @@ def «第五項の処分の期限» (e : «第四項の事由») : Date := Perio
 合算してその基準議決権数を超えて保有することとなる国内の会社の議決権のうちその基準議決権数を超える部分の
 議決権を、同日から五年を経過する日までに内閣総理大臣が定める基準に従つて処分することを条件としなければ
 ならない。認可に際して（各号に定める日に先立つて）条件を付する。 -/
-@[provision "16_4/5", term "処分の条件" en "condition of disposal"]
+@[provision "16_4/5", term "処分の条件" paraphrase "内閣総理大臣が定める基準に従つて処分することを条件としなければならない" en "condition of disposal"]
 def «第五項の条件を付する義務» (w : «関係者») (F : «第十六条の四の事実») (b c : «主体»)
     (g : «第十六条の四の会社の事実») : Option Deadline :=
   if «銀行» b ∧ «第十六条の四の国内の会社» w F b c g ∧ «各号に定める日に基準議決権数を超える» c g then
@@ -551,8 +559,7 @@ instance (w : «関係者») (F : «第十六条の四の事実») (b c : «主�
 
 /-- 第六項: 銀行又はその子会社が、国内の会社の議決権を合算してその基準議決権数を超えて保有することとなつた
 場合には、その超える部分の議決権は、当該銀行が取得し、又は保有するものとみなす。その数（超えなければ零）。 -/
-@[provision "16_4/6", term "当該銀行が取得し又は保有するものとみなされる議決権"
-    en "voting rights deemed acquired or held by the bank"]
+@[provision "16_4/6", term "当該銀行が取得し又は保有するものとみなされる議決権" paraphrase "その超える部分の議決権は、当該銀行が取得し、又は保有するものとみなす" en "voting rights deemed acquired or held by the bank"]
 def «当該銀行が保有するものとみなされる議決権の数» (w : «関係者») (F : «第十六条の四の事実») (b c : «主体»)
     (g : «第十六条の四の会社の事実») : Rat :=
   if «第十六条の四の国内の会社» w F b c g ∧ «銀行又はその子会社が合算して基準議決権数を超えて保有する» w F b c g then
@@ -564,8 +571,7 @@ def «当該銀行が保有するものとみなされる議決権の数» (w : 
 
 /-- 第一項: 銀行又はその子会社は、国内の会社の議決権については、合算して、その基準議決権数を超える議決権を
 取得し、又は保有してはならない（第二項本文・第四項の場合を除く。）。基準日にこれに違反している。 -/
-@[provision "16_4/1", term "銀行等による議決権の取得等の制限"
-    en "restriction on acquisition of voting rights by banks, etc."]
+@[provision "16_4/1", term "銀行等による議決権の取得等の制限" paraphrase "超える議決権を取得し、又は保有してはならない" en "restriction on acquisition of voting rights by banks, etc."]
 def «第一項に違反して取得し又は保有している» («基準日» : Date) (w : «関係者») (F : «第十六条の四の事実»)
     (b c : «主体») : Prop :=
   «銀行» b ∧

@@ -74,6 +74,7 @@ structure «第十三条の六の十一の業務の事実» where
   当該業務の適正かつ確実な遂行を確保するために必要な体制を整備する措置を講じているか（判断を要する。）。 -/
   «第十三条の六の十一_健全性及び適正かつ確実な遂行の確保に必要な体制を整備する措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_11/1", term "業務の別" paraphrase "その営む業務" en "type of business"] «銀行法施行規則».«第十三条の六の十一の業務の事実».«第十三条の六の十一_業務»
 
 /-! ## 用語 -/
 
@@ -115,9 +116,7 @@ instance (x : «第十三条の六の十一の業務の事実») : Decidable («
   unfold «第十三条の六の十一_業務を営む者が銀行である»; infer_instance
 
 /-- 第一項・第二項: 必要な体制を整備する措置（判断を要する。）。 -/
-@[provision "13_6_11/1", term "銀行の経営の健全性の確保を図り、及び業務の適正かつ確実な遂行を確保するために必要な体制を整備する措置"
-    en "measures to establish systems necessary for soundness of bank management and proper and reliable performance of the business"
-    status "open"]
+@[provision "13_6_11/1", term "必要な体制を整備する措置" en "measures to establish systems necessary for soundness of bank management and proper and reliable performance of the business" status "open"]
 def «第十三条の六の十一_必要な体制を整備する措置» (x : «第十三条の六の十一の業務の事実») : Prop :=
   x.«第十三条の六の十一_健全性及び適正かつ確実な遂行の確保に必要な体制を整備する措置を講じている» = true
 
@@ -139,8 +138,7 @@ instance (u : «第十三条の六の十一_業務の別») : Decidable («第�
 /-- 第一項: 銀行は、その営む業務のうち、電子決済手段を取得し、又は保有することとなる業務について、電子決済手段の
 特性、取引の内容その他の事情に応じ、銀行の経営の健全性の確保を図り、及び当該業務の適正かつ確実な遂行を確保するために
 必要な体制を整備する措置を講じなければならない。期限の定めはない。 -/
-@[provision "13_6_11/1", term "電子決済手段の取得等に係る健全性確保を図るための措置"
-    en "measures for soundness concerning acquisition or holding of electronic payment instruments"]
+@[provision "13_6_11/1", term "必要な体制を整備する措置を講じなければならない" context "電子決済手段" en "measures for soundness concerning acquisition or holding of electronic payment instruments"]
 def «第十三条の六の十一第一項の措置義務» (x : «第十三条の六の十一の業務の事実») : Option Deadline :=
   if «第十三条の六の十一_業務を営む者が銀行である» x ∧ «第十三条の六の十一第一項の業務» x.«第十三条の六の十一_業務» then
     some .continuing
@@ -181,8 +179,7 @@ instance (u : «第十三条の六の十一_業務の別») : Decidable («第�
 /-- 第二項: 銀行は、その営む業務のうち、暗号等資産を取得し、又は保有することとなる業務及び暗号等資産に係る投資助言
 業務について、暗号等資産の特性、取引の内容その他の事情に応じ、銀行の経営の健全性の確保を図り、及びこれらの業務の適正
 かつ確実な遂行を確保するために必要な体制を整備する措置を講じなければならない。期限の定めはない。 -/
-@[provision "13_6_11/2", term "暗号等資産の取得等に係る健全性確保を図るための措置"
-    en "measures for soundness concerning acquisition or holding of crypto-assets and related investment advice"]
+@[provision "13_6_11/2", term "必要な体制を整備する措置を講じなければならない" context "暗号等資産" en "measures for soundness concerning acquisition or holding of crypto-assets and related investment advice"]
 def «第十三条の六の十一第二項の措置義務» (x : «第十三条の六の十一の業務の事実») : Option Deadline :=
   if «第十三条の六の十一_業務を営む者が銀行である» x ∧ «第十三条の六の十一第二項の業務» x.«第十三条の六の十一_業務» then
     some .continuing

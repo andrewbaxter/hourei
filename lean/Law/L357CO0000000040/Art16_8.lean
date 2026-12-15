@@ -264,7 +264,7 @@ instance (k : «第十六条の八の金融業を行う者の種類») : Decidab
   unfold «第十六条の八第一項第七号_農林中央金庫»; infer_instance
 
 /-- 第一項: 法第五十二条の六十の二第一項に規定する政令で定める金融業を行う者は、次に掲げる者とする。 -/
-@[provision "16_8/1", term "政令で定める金融業を行う者（銀行代理業の許可を要しない銀行等）"
+@[provision "16_8/1", term "政令で定める金融業を行う者" context "銀行代理業の許可を要しない銀行等"
     en "person engaged in financial business specified by Cabinet Order (banks etc. exempt from bank agency permission)", defines «銀行法».«第五十二条の六十の二第一項の政令で定める金融業を行う者»]
 def «第十六条の八第一項_政令で定める金融業を行う者» (k : «第十六条の八の金融業を行う者の種類») : Prop :=
   «第十六条の八第一項第一号_長期信用銀行» k ∨

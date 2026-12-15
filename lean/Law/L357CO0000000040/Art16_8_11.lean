@@ -49,6 +49,9 @@ structure «第十六条の八の十一の登録申請の事実» where
   /-- 国内における主たる営業所の登記事項証明書を添付したか。 -/
   «第十六条の八の十一_国内における主たる営業所の登記事項証明書を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_8_11/1", term "外国に主たる営業所を有する" paraphrase "法第五十二条の六十一の規定による技術的読替え" en "has its principal business office in a foreign country"] «銀行法施行令».«第十六条の八の十一の登録申請の事実».«第十六条の八の十一_外国に主たる営業所を有する»
+attribute [provision "16_8_11/1", term "主たる営業所の名称及び所在地を記載した" paraphrase "法第五十二条の六十一の規定による技術的読替え" en "has stated the name and location of its principal business office"] «銀行法施行令».«第十六条の八の十一の登録申請の事実».«第十六条の八の十一_主たる営業所の名称及び所在地を記載»
+attribute [provision "16_8_11/1", term "国内における主たる営業所の登記事項証明書を添付した" paraphrase "法第五十二条の六十一の規定による技術的読替え" en "has attached a certificate of registered matters for its principal business office in Japan"] «銀行法施行令».«第十六条の八の十一の登録申請の事実».«第十六条の八の十一_国内における主たる営業所の登記事項証明書を添付»
 
 /-- 第一項: 電子決済等取扱業者が外国法人である場合（登録の申請については、登録を受けようとする申請者が外国法人
 である場合）。 -/

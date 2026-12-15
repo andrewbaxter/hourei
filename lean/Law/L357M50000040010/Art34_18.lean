@@ -50,8 +50,7 @@ instance (u : «第十七条の三_業務») : Decidable («第三十四条の�
 /-! ## 第二号 -/
 
 /-- 第二号: その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "34_18/1/2", term "第三十四条の十八第一号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to Article 34-18, item 1" status "delegated"]
+@[provision "34_18/1/2", term "前号に掲げる業務に準ずるものとして金融庁長官が定める業務" en "business specified by the Commissioner of the Financial Services Agency as equivalent to the business in the preceding item" status "delegated"]
 def «第三十四条の十八第一項第二号の業務» (c : «第三十四条の十八_会社») (u : «第十七条の三_業務») : Prop :=
   u ∈ c.«第三十四条の十八_金融庁長官が定める業務に当たる業務»
 

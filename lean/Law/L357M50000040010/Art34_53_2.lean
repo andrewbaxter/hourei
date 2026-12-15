@@ -60,6 +60,9 @@ structure «第三十四条の五十三の二の情報の提供» where
   確認すべき旨を表示したかとして問う。）。 -/
   «第三十四条の五十三の二_提供するもの» : «第十四条の十一の十七_提供するもの»
   deriving Repr, DecidableEq
+attribute [provision "34_53_2/1", term "多数の者に対して行う" paraphrase "多数の者に対して同様の内容で行う" en "is directed at a large number of persons"] «銀行法施行規則».«第三十四条の五十三の二の情報の提供».«第三十四条の五十三の二_多数の者に対して行う»
+attribute [provision "34_53_2/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第三十四条の五十三の二の情報の提供».«第三十四条の五十三の二_同様の内容で行う»
+attribute [provision "34_53_2/1", term "配布し又は提供するもの" paraphrase "次に掲げるもの" en "what is distributed or provided"] «銀行法施行規則».«第三十四条の五十三の二の情報の提供».«第三十四条の五十三の二_提供するもの»
 
 /-- 情報の提供に係る代理又は媒介の業務（情報の提供をするのは代理又は媒介をする者。第三号ロの「銀行代理業者」であるかを
 問う。）。 -/
@@ -179,8 +182,7 @@ instance (x : «第三十四条の五十三の二の情報の提供») :
 信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布する方法その他の
 方法（次に掲げるもの（第一号〜第三号）を除く。）により多数の者に対して同様の内容で行う情報の提供とする。準用の対象
 （銀行代理業者が行う銀行代理業に係る特定預金等契約の締結の代理又は媒介の業務についてのもの）に限る。 -/
-@[provision "34_53_2/1", term "広告類似行為（銀行代理業者）"
-    en "act similar to advertising specified by Cabinet Office Ordinance (bank agent)", defines part «銀行法».«第五十二条の四十五の二_第三十七条の広告等»]
+@[provision "34_53_2/1", term "多数の者に対して同様の内容で行う情報の提供" context "広告類似行為・銀行代理業者" en "act similar to advertising specified by Cabinet Office Ordinance (bank agent)", defines part «銀行法».«第五十二条の四十五の二_第三十七条の広告等»]
 def «第三十四条の五十三の二_広告類似行為» (x : «第三十四条の五十三の二の情報の提供») : Prop :=
   «第五十二条の四十五の二の準用の対象となる代理又は媒介» («第三十四条の五十三の二_情報の提供に係る業務» x) ∧
   «第三十四条の五十三の二_多数の者に対して同様の内容で行う情報の提供» x ∧

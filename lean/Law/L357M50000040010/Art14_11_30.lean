@@ -50,6 +50,7 @@ structure «第十四条の十一の三十_信用格付を付与した者» wher
   あつて、金融庁長官が有効期間を定めて指定した者）であるか（他の府令の定義。未符号化）。 -/
   «金商業府令第百十六条の三第二項の特定関係法人である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_30/1/2/2", term "信用格付を付与した者の形態" paraphrase "法人（法人でない団体で代表者又は管理人の定めのあるものを含む。）であるとき" en "legal form of the person who assigned the credit rating"] «銀行法施行規則».«第十四条の十一の三十_信用格付を付与した者».«第十四条の十一の三十_付与した者の形態»
 
 -- PLACEHOLDER 419M60000002052:116_3/2 «第十四条の十一の三十_特定関係法人»
 /-- 第二項括弧書: 「特定関係法人」とは、金融商品取引業等に関する内閣府令第百十六条の三第二項に規定する
@@ -104,6 +105,15 @@ structure «第十四条の十一の三十_告げた事項» where
   /-- 第二項第四号: 方針及び方法の概要に関する情報を第二号に規定する信用格付業者から入手する方法を告げたか。 -/
   «第十四条の十一の三十_概要に関する情報を信用格付業者から入手する方法を告げた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_30/1/1", term "登録の意義を告げた" paraphrase "金融商品取引法第六十六条の二十七の登録の意義" en "has informed the customer of the significance of registration under Article 66-27 of the Financial Instruments and Exchange Act"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_登録の意義を告げた»
+attribute [provision "14_11_30/1/2/1", term "信用格付を付与した者の商号、名称又は氏名を告げた" paraphrase "商号、名称又は氏名" en "has informed the customer of the trade name or name of the person who assigned the credit rating"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_付与した者の商号名称又は氏名を告げた»
+attribute [provision "14_11_30/1/2/2", term "信用格付を付与した者の役員の氏名又は名称を告げた" paraphrase "役員（法人でない団体で代表者又は管理人の定めのあるものにあつては、その代表者又は管理人）の氏名又は名称" en "has informed the customer of the names of the officers (or representative or administrator) of the person who assigned the credit rating"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_付与した者の役員又は代表者若しくは管理人の氏名又は名称を告げた»
+attribute [provision "14_11_30/1/2/3", term "信用格付を付与した者の主たる営業所又は事務所の名称及び所在地を告げた" paraphrase "本店その他の主たる営業所又は事務所の名称及び所在地" en "has informed the customer of the name and location of the principal business office of the person who assigned the credit rating"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_付与した者の主たる営業所又は事務所の名称及び所在地を告げた»
+attribute [provision "14_11_30/1/3", term "信用格付を付与するために用いる方針及び方法の概要を告げた" paraphrase "当該信用格付を付与するために用いる方針及び方法の概要" en "has informed the customer of an outline of the policies and methods used to assign the credit rating"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_付与のために用いる方針及び方法の概要を告げた»
+attribute [provision "14_11_30/1/4", term "信用格付の前提、意義及び限界を告げた" paraphrase "信用格付の前提、意義及び限界" en "has informed the customer of the assumptions, significance and limitations of the credit rating"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_信用格付の前提意義及び限界を告げた»
+attribute [provision "14_11_30/2/2", term "特定関係法人として指定した信用格付業者の商号又は名称及び登録番号を告げた" paraphrase "信用格付業者の商号又は名称及び登録番号" en "has informed the customer of the trade name or name and registration number of the credit rating agency for which the specified related corporation was designated"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_指定に係る信用格付業者の商号又は名称及び登録番号を告げた»
+attribute [provision "14_11_30/2/3", term "特定関係法人が信用格付業を示すものとして使用する呼称を告げた" paraphrase "を示すものとして使用する呼称" en "has informed the customer of the designation the specified related corporation uses to indicate its credit rating business"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_特定関係法人が信用格付業を示すものとして使用する呼称を告げた»
+attribute [provision "14_11_30/2/4", term "概要に関する情報を信用格付業者から入手する方法を告げた" paraphrase "当該概要に関する情報を第二号に規定する信用格付業者から入手する方法" en "has informed the customer of how to obtain information on the outline from the credit rating agency"] «銀行法施行規則».«第十四条の十一の三十_告げた事項».«第十四条の十一の三十_概要に関する情報を信用格付業者から入手する方法を告げた»
 
 /-- 一の信用格付を提供して特定預金等契約の締結の勧誘をする場合の事実。 -/
 @[provision "14_11_30/1"]

@@ -42,11 +42,18 @@ structure «認定電子決済等取扱事業者協会の業務の状況» where
   /-- 第八号: 前各号に掲げるもののほか、電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務を行つているか（判断に委ねられる。）。 -/
   «第八号の業務を行つている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_26/1/1", term "法令等の遵守のための指導、勧告その他の業務を行つている" paraphrase "遵守させるための会員に対する指導、勧告その他の業務" en "conducts guidance, recommendations and other services to members for compliance with laws and regulations and its rules"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第一号の業務を行つている»
+attribute [provision "52_60_26/1/2", term "顧客の利益の保護を図るために必要な指導、勧告その他の業務を行つている" paraphrase "顧客の利益の保護を図るために必要な指導、勧告その他の業務" en "conducts guidance, recommendations and other services necessary for protecting customers' interests"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第二号の業務を行つている»
+attribute [provision "52_60_26/1/3", term "必要な規則の制定を行つている" paraphrase "安全管理のために必要な規則の制定" en "establishes rules necessary for the proper conduct of members' business and the proper handling and security management of information"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第三号の業務を行つている»
+attribute [provision "52_60_26/1/4", term "遵守の状況の調査を行つている" paraphrase "前号の規則の遵守の状況の調査" en "investigates members' compliance with laws, dispositions and its rules"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第四号の業務を行つている»
+attribute [provision "52_60_26/1/5", term "情報の収集、整理及び提供を行つている" paraphrase "情報の収集、整理及び提供" en "collects, organizes and provides information necessary to protect customers' interests"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第五号の業務を行つている»
+attribute [provision "52_60_26/1/6", term "顧客からの苦情の処理を行つている" paraphrase "顧客からの苦情の処理" en "handles complaints from customers concerning members' business"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第六号の業務を行つている»
+attribute [provision "52_60_26/1/7", term "顧客に対する広報を行つている" paraphrase "電子決済等取扱業の顧客に対する広報" en "conducts public relations for customers"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第七号の業務を行つている»
+attribute [provision "52_60_26/1/8", term "顧客の保護に資する業務を行つている" paraphrase "健全な発展及び電子決済等取扱業の顧客の保護に資する業務" en "conducts other services contributing to the sound development of the business and the protection of customers"] «銀行法».«認定電子決済等取扱事業者協会の業務の状況».«第八号の業務を行つている»
 
 /-- 第一号: 認定電子決済等取扱事業者協会は、会員が電子決済等取扱業を営むに当たり、この法律その他の法令の規定及び第三号の規則を遵守させるための会員に対する指導、勧告その他の業務を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/1", term "法令等の遵守のための指導勧告等（認定電子決済等取扱事業者協会の業務）"
-    en "certified association's duty (item 1) under Article 52-60-26"]
+@[provision "52_60_26/1/1", term "遵守させるための会員に対する指導、勧告その他の業務" en "guidance, recommendations and other services to members for compliance with laws and regulations"]
 def «第一号_法令等の遵守のための指導勧告等を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
 
@@ -61,8 +68,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第二号: 認定電子決済等取扱事業者協会は、会員の営む電子決済等取扱業に関し、契約の内容の適正化その他電子決済等取扱業の顧客の利益の保護を図るために必要な指導、勧告その他の業務を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/2", term "顧客の利益の保護のための指導勧告等（認定電子決済等取扱事業者協会の業務）"
-    en "certified association's duty (item 2) under Article 52-60-26"]
+@[provision "52_60_26/1/2", term "顧客の利益の保護を図るために必要な指導、勧告その他の業務" en "guidance, recommendations and other services necessary for protecting customers' interests"]
 def «第二号_顧客の利益の保護のための指導勧告等を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
 
@@ -77,7 +83,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第三号: 認定電子決済等取扱事業者協会は、会員の営む電子決済等取扱業の適正化並びにその取り扱う情報の適正な取扱い及び安全管理のために必要な規則の制定を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/3", term "規則の制定（認定電子決済等取扱事業者協会の業務）"
+@[provision "52_60_26/1/3", term "規則の制定" context "認定電子決済等取扱事業者協会の業務"
     en "certified association's duty (item 3) under Article 52-60-26"]
 def «第三号_規則の制定を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
@@ -93,7 +99,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第四号: 認定電子決済等取扱事業者協会は、会員のこの法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/4", term "遵守の状況の調査（認定電子決済等取扱事業者協会の業務）"
+@[provision "52_60_26/1/4", term "遵守の状況の調査" context "認定電子決済等取扱事業者協会の業務"
     en "certified association's duty (item 4) under Article 52-60-26"]
 def «第四号_遵守の状況の調査を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
@@ -109,8 +115,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第五号: 認定電子決済等取扱事業者協会は、電子決済等取扱業の顧客の利益を保護するために必要な情報の収集、整理及び提供を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/5", term "情報の収集整理及び提供（認定電子決済等取扱事業者協会の業務）"
-    en "certified association's duty (item 5) under Article 52-60-26"]
+@[provision "52_60_26/1/5", term "情報の収集、整理及び提供" en "collection, organization and provision of information"]
 def «第五号_情報の収集整理及び提供を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
 
@@ -125,7 +130,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第六号: 認定電子決済等取扱事業者協会は、会員の営む電子決済等取扱業に関する顧客からの苦情の処理を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/6", term "苦情の処理（認定電子決済等取扱事業者協会の業務）"
+@[provision "52_60_26/1/6", term "苦情の処理" context "認定電子決済等取扱事業者協会の業務"
     en "certified association's duty (item 6) under Article 52-60-26"]
 def «第六号_苦情の処理を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
@@ -141,7 +146,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第七号: 認定電子決済等取扱事業者協会は、電子決済等取扱業の顧客に対する広報を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/7", term "顧客に対する広報（認定電子決済等取扱事業者協会の業務）"
+@[provision "52_60_26/1/7", term "顧客に対する広報" context "認定電子決済等取扱事業者協会の業務"
     en "certified association's duty (item 7) under Article 52-60-26"]
 def «第七号_顧客に対する広報を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
@@ -157,8 +162,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第八号: 認定電子決済等取扱事業者協会は、前各号に掲げるもののほか、電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務を行うものとする。協会である限り
 存続する義務。 -/
-@[provision "52_60_26/1/8", term "健全な発展及び顧客の保護に資する業務（認定電子決済等取扱事業者協会の業務）"
-    en "certified association's duty (item 8) under Article 52-60-26"]
+@[provision "52_60_26/1/8", term "電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務" en "services contributing to the sound development of electronic payment handling services and the protection of their customers"]
 def «第八号_健全な発展及び顧客の保護に資する業務を行う義務» (x : «認定電子決済等取扱事業者協会の業務の状況») : Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«協会» then some .continuing else none
 
@@ -173,8 +177,7 @@ instance (x : «認定電子決済等取扱事業者協会の業務の状況») 
 
 /-- 第一項: 認定電子決済等取扱事業者協会は、次に掲げる業務（第一号〜第八号）を行うものとする。
 そのすべてを満たす。 -/
-@[provision "52_60_26/1", term "認定電子決済等取扱事業者協会の業務"
-    en "services of a certified association of electronic payment handling service providers"]
+@[provision "52_60_26/1", term "認定電子決済等取扱事業者協会の業務" paraphrase "次に掲げる業務を行うものとする" en "services of a certified association of electronic payment handling service providers"]
 def «認定電子決済等取扱事業者協会の業務を行う義務を満たす» (x : «認定電子決済等取扱事業者協会の業務の状況») : Prop :=
   «第一号_法令等の遵守のための指導勧告等を行う義務を満たす» x ∧
   «第二号_顧客の利益の保護のための指導勧告等を行う義務を満たす» x ∧

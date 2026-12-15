@@ -69,6 +69,13 @@ structure «第五十二条の八十一の報告徴収等の事実» where
   /-- 第四項: 立入検査が犯罪捜査のために行われるものであるか。 -/
   «立入検査が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_81/2", term "当該指定紛争解決機関から業務の委託を受けた者" en "person entrusted with business by the designated dispute resolution organization"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«当該機関から業務の委託を受けた者の番号»
+attribute [provision "52_81/1", term "報告徴収等の措置の別" paraphrase "報告若しくは資料の提出を命じ" en "kind of measure (order to report, entry, questioning or inspection)"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«報告徴収等の措置»
+attribute [provision "52_81/1", term "当該指定紛争解決機関の業務に関するものである" paraphrase "その業務に関し報告若しくは資料の提出を命じ" en "concerns the business of the designated dispute resolution organization"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«当該機関の業務に関するものである»
+attribute [provision "52_81/3", term "立入検査をする職員がその身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the inspecting official carries identification showing their status"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«立入検査をする職員が身分を示す証明書を携帯している»
+attribute [provision "52_81/3", term "関係者の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«立入検査の関係者から証明書の提示の請求があつた»
+attribute [provision "52_81/3", term "立入検査をする職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the inspecting official has presented the identification"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«立入検査をする職員が証明書を提示した»
+attribute [provision "52_81/4", term "立入検査が犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "the on-site inspection is carried out for a criminal investigation"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«立入検査が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
@@ -87,8 +94,7 @@ instance (x : «第五十二条の八十一の報告徴収等の事実») :
 解決機関に対し、その業務に関し報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは
 事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の
 物件を検査させることができる。 -/
-@[provision "52_81/1", term "指定紛争解決機関に対する報告徴収及び立入検査"
-    en "collection of reports from and on-site inspection of designated dispute resolution organizations"]
+@[provision "52_81/1", term "指定紛争解決機関に対する報告徴収及び立入検査" paraphrase "指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ" en "collection of reports from and on-site inspection of designated dispute resolution organizations"]
 def «第五十二条の八十一第一項_報告徴収等をすることができる»
     (x : «第五十二条の八十一の報告徴収等の事実») : Prop :=
   «指定紛争解決機関» x.«報告徴収等に係る機関» ∧
@@ -148,8 +154,7 @@ instance (x : «第五十二条の八十一の報告徴収等の事実») :
 対し、当該指定紛争解決機関の業務に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に、これらの者
 の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは
 これらの者の帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_81/2", term "加入銀行業関係業者等に対する報告徴収及び立入検査"
-    en "collection of reports from and on-site inspection of member operators and contractors"]
+@[provision "52_81/2", term "加入銀行業関係業者等に対する報告徴収及び立入検査" paraphrase "指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し" en "collection of reports from and on-site inspection of member operators and contractors"]
 def «第五十二条の八十一第二項_報告徴収等をすることができる»
     (x : «第五十二条の八十一の報告徴収等の事実») : Prop :=
   «指定紛争解決機関» x.«報告徴収等に係る機関» ∧
@@ -179,13 +184,13 @@ instance (x : «第五十二条の八十一の報告徴収等の事実») :
 
 /-- 第三項: 前二項の規定により立入検査をする職員は、その身分を示す証明書を携帯しなければならない（期限の
 定めのない、立入検査の間を通じての義務）。 -/
-@[provision "52_81/3", term "身分を示す証明書の携帯" en "carrying identification"]
+@[provision "52_81/3", term "身分を示す証明書の携帯" context "第五十二条の八十一" paraphrase "その身分を示す証明書を携帯し" en "carrying identification"]
 def «第五十二条の八十一第三項_証明書の携帯義務» (x : «第五十二条の八十一の報告徴収等の事実») :
     Option Deadline :=
   if «第五十二条の八十一第三項_前二項の規定による立入検査» x then some .continuing else none
 
 /-- 第三項: 関係者の請求があつたときは、立入検査をする職員は、証明書を提示しなければならない。 -/
-@[provision "52_81/3", term "身分を示す証明書の提示" en "presentation of identification"]
+@[provision "52_81/3", term "身分を示す証明書の提示" context "第五十二条の八十一" paraphrase "これを提示しなければならない" en "presentation of identification"]
 def «第五十二条の八十一第三項_証明書の提示義務» (x : «第五十二条の八十一の報告徴収等の事実») :
     Option Deadline :=
   if «第五十二条の八十一第三項_前二項の規定による立入検査» x ∧

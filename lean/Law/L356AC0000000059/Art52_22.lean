@@ -20,6 +20,7 @@ import Law.L356AC0000000059.Art13
 -/
 
 -- lint: allow party 52_22/5 第五項は計算方法を内閣府令に委任するだけで、銀行持株会社の地位は額を用いる第一項・第三項の定義（«第一項の信用供与等限度額を超えない» 等）で判断する。
+-- lint: allow party 52_22/1 「当該銀行持株会社と内閣府令で定める特殊の関係のある者」は «銀行持株会社と特殊の関係のある者» で判断しており、施行規則第三十四条の十五第一項の «第三十四条の十五第一項_当該銀行持株会社と特殊の関係のある者» はこれを `defines` で埋める（本法から施行規則は参照できない。）。
 
 open Horei
 
@@ -54,6 +55,11 @@ structure «銀行持株会社グループの信用の供与等の一口» where
   定める信用の供与等に当たるか（委任事項）。 -/
   «実質的に同一の者に対する信用の供与等として政令で定めるものに当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_22/2/2", term "信用の供与等を行う銀行持株会社又はその子会社等" en "bank holding company or subsidiary, etc. extending the credit"] «銀行法».«銀行持株会社グループの信用の供与等の一口».«信用の供与等を行う者の番号»
+attribute [provision "52_22/4", term "名義人" en "nominal party"] «銀行法».«銀行持株会社グループの信用の供与等の一口».«信用の供与等の名義人の番号»
+attribute [provision "52_22/4", term "実質的に当該信用の供与等を受ける者" en "person substantially receiving the credit"] «銀行法».«銀行持株会社グループの信用の供与等の一口».«実質的に信用の供与等を受ける者の番号»
+attribute [provision "52_22/4", term "第一項本文の規定の適用を免れる目的で信用の供与等を行つた" en "was extended for the purpose of evading the main clause of paragraph 1"] «銀行法».«銀行持株会社グループの信用の供与等の一口».«第一項本文の適用を免れる目的で行つた»
+attribute [provision "52_22/1", term "政令で定める区分" en "category specified by Cabinet Order"] «銀行法».«銀行持株会社グループの信用の供与等の一口».«信用の供与等の政令で定める区分»
 
 /-- 第一項ただし書: 限度額を超えることとなる理由。 -/
 @[provision "52_22/1"]
@@ -80,6 +86,9 @@ structure «信用供与等限度額超過の承認» where
   /-- 限度額を超えることとなる理由。 -/
   «限度額を超えることとなる理由» : «信用供与等限度額を超える理由»
   deriving Repr, DecidableEq
+attribute [provision "52_22/1", term "同一人" en "the same person"] «銀行法».«信用供与等限度額超過の承認».«承認に係る同一人の番号»
+attribute [provision "52_22/1", term "政令で定める区分" en "category specified by Cabinet Order"] «銀行法».«信用供与等限度額超過の承認».«承認に係る区分»
+attribute [provision "52_22/1", term "限度額を超えることとなる理由" paraphrase "政令で定めるやむを得ない理由" en "reason for exceeding the credit limit"] «銀行法».«信用供与等限度額超過の承認».«限度額を超えることとなる理由»
 
 /-- 第五十二条の二十二の判断に必要な、銀行持株会社及びその子会社等の信用の供与等に関する事実。 -/
 @[provision "52_22/1"]
@@ -105,12 +114,13 @@ structure «銀行持株会社に係る信用の供与等の状況» where
   /-- 第一項ただし書: 受けた内閣総理大臣の承認。 -/
   «受けた信用供与等限度額超過の承認» : List «信用供与等限度額超過の承認»
   deriving Repr, DecidableEq
+attribute [provision "52_22/1", term "内閣府令で定める会社" context "子会社等" en "company excluded from subsidiaries by Cabinet Office Ordinance"] «銀行法».«銀行持株会社に係る信用の供与等の状況».«子会社等から除かれる内閣府令で定める会社の番号»
+attribute [provision "52_22/1", term "当該銀行持株会社と内閣府令で定める特殊の関係のある者" en "person having a special relationship with the bank holding company specified by Cabinet Office Ordinance"] «銀行法».«銀行持株会社に係る信用の供与等の状況».«銀行持株会社と内閣府令で定める特殊の関係のある者の番号»
 
 /-! ## 第一項 定義 -/
 
 /-- 第一項括弧書: 子会社から除かれる内閣府令で定める会社（委任事項）。 -/
-@[provision "52_22/1", term "子会社等から除かれる内閣府令で定める会社"
-    en "companies excluded by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_22/1", term "内閣府令で定める会社" context "子会社等" en "company excluded from subsidiaries by Cabinet Office Ordinance" status "delegated"]
 def «子会社等から除かれる会社» (x : «銀行持株会社に係る信用の供与等の状況») (n : Nat) : Prop :=
   n ∈ x.«子会社等から除かれる内閣府令で定める会社の番号»
 
@@ -177,8 +187,7 @@ def «政令で定める率の百分率» (x : «銀行持株会社に係る信�
 /-! ## 第五項 計算方法の委任 -/
 
 /-- 第五項: 信用の供与等の額の計算方法は内閣府令で定める（委任事項）。 -/
-@[provision "52_22/5", term "信用の供与等の額の計算方法"
-    en "method of calculating the amount of credit extension" status "delegated"]
+@[provision "52_22/5", term "信用の供与等の額" en "amount of credit extension" status "delegated"]
 def «信用の供与等の額» (c : «銀行持株会社グループの信用の供与等の一口») : Nat :=
   c.«内閣府令で定める計算方法による信用の供与等の額»
 
@@ -192,8 +201,7 @@ def «自己資本の純合計額» (x : «銀行持株会社に係る信用の�
 
 /-- 第二項第一号: 国及び地方公共団体に対する信用の供与、政府が元本の返済及び利息の支払について保証して
 いる信用の供与その他これらに準ずるものとして政令で定める信用の供与等。 -/
-@[provision "52_22/2/1", term "国等に対する信用の供与等" en "credit to the State, etc."
-    status "delegated"]
+@[provision "52_22/2/1", term "国等に対する信用の供与等" paraphrase "国及び地方公共団体に対する信用の供与" en "credit to the State, etc." status "delegated"]
 def «第二項第一号_国等に対する信用の供与等» (c : «銀行持株会社グループの信用の供与等の一口») : Prop :=
   c.«国等に対する信用の供与等として政令で定めるものに当たる»
 
@@ -214,7 +222,7 @@ instance (c : «銀行持株会社グループの信用の供与等の一口») 
   unfold «第二項第二号_実質的に同一の者に対する信用の供与等»; infer_instance
 
 /-- 第二項: 前項の規定は、次に掲げる信用の供与等については、適用しない。 -/
-@[provision "52_22/2", term "限度額規制の適用除外" en "exemption from the credit limit"]
+@[provision "52_22/2", term "限度額規制の適用除外" paraphrase "次に掲げる信用の供与等については、適用しない" en "exemption from the credit limit"]
 def «第二項の適用除外» (c : «銀行持株会社グループの信用の供与等の一口») : Prop :=
   «第二項第一号_国等に対する信用の供与等» c ∨ «第二項第二号_実質的に同一の者に対する信用の供与等» c
 
@@ -226,7 +234,7 @@ instance (c : «銀行持株会社グループの信用の供与等の一口») 
 /-- 第四項: いかなる名義・方法をもつてするかを問わず、第一項本文の適用を免れる目的で信用の供与等を
 行つた場合であつて、名義人以外の者が実質的に受けるときは、実質的に受ける者に対する信用の供与等として
 同項本文を適用する。第一項本文を適用する相手方の番号。 -/
-@[provision "52_22/4", term "実質的に信用の供与等を受ける者" en "person substantially receiving credit"]
+@[provision "52_22/4", term "実質的に当該信用の供与等を受ける者" en "person substantially receiving credit"]
 def «第一項本文を適用する相手方» (c : «銀行持株会社グループの信用の供与等の一口») : Nat :=
   if c.«第一項本文の適用を免れる目的で行つた» = true ∧
       c.«実質的に信用の供与等を受ける者の番号» ≠ c.«信用の供与等の名義人の番号»
@@ -251,8 +259,7 @@ instance (x : «銀行持株会社に係る信用の供与等の状況») (h k :
   unfold «合算の対象となる信用の供与等»; infer_instance
 
 /-- 第一項: 銀行持株会社又はその子会社等の同一人 h に対する区分 k の信用の供与等の額の合算額。 -/
-@[provision "52_22/1", term "同一人に対する信用の供与等の額の合算額"
-    en "aggregate credit extended to the same person"]
+@[provision "52_22/1", term "同一人に対する信用の供与等の額の合算額" paraphrase "同一人に対する信用の供与等の額が合算して" en "aggregate credit extended to the same person"]
 def «同一人に対する信用の供与等の合算額» (x : «銀行持株会社に係る信用の供与等の状況») (h k : Nat) :
     Nat :=
   ((x.«銀行持株会社グループの信用の供与等».filter (fun c => «合算の対象となる信用の供与等» x h k c)).map
@@ -277,7 +284,7 @@ instance (x : «銀行持株会社に係る信用の供与等の状況») (h k :
 
 /-- 第一項ただし書: 合併、共同新設分割若しくは吸収分割又は営業の譲受けにより限度額を超えることとなる
 場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けたとき。 -/
-@[provision "52_22/1", term "限度額超過の承認" en "approval for exceeding the credit limit"]
+@[provision "52_22/1", term "内閣総理大臣の承認を受けた" en "has received the approval of the Prime Minister"]
 def «第一項ただし書の承認を受けている» (x : «銀行持株会社に係る信用の供与等の状況») (h k : Nat) :
     Prop :=
   ∃ a ∈ x.«受けた信用供与等限度額超過の承認»,
@@ -298,8 +305,7 @@ def «信用の供与等の相手方の番号» (x : «銀行持株会社に係�
 /-- 第一項: 銀行持株会社又はその子会社等の同一人に対する信用の供与等の額は、政令で定める区分ごとに、
 合算して、銀行持株会社に係る信用供与等限度額を超えてはならない。ただし、承認を受けたときは、この限り
 でない。銀行持株会社であるときは、すべての同一人と区分についてこれを満たす。 -/
-@[provision "52_22/1", term "銀行持株会社に係る同一人に対する信用の供与等の制限"
-    en "limit on credit extended to the same person by a bank holding company group"]
+@[provision "52_22/1", term "銀行持株会社に係る信用供与等限度額を超えない" paraphrase "合算して銀行持株会社に係る信用供与等限度額を超える" en "does not exceed the credit limit for the bank holding company"]
 def «第一項の信用供与等限度額を超えない» (x : «銀行持株会社に係る信用の供与等の状況») : Prop :=
   «銀行持株会社» x.«信用の供与等に係る関係者» x.«信用の供与等に係る銀行持株会社» →
     ∀ h ∈ «信用の供与等の相手方の番号» x, ∀ c ∈ x.«銀行持株会社グループの信用の供与等»,

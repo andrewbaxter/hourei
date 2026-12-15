@@ -26,8 +26,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第三十四条の三十八 -/
 
 /-- 第三十四条の三十八: 銀行代理業の許可の予備審査の求め一件に関する事実。 -/
-@[provision "34_38/1", term "銀行代理業の許可の予備審査"
-    en "preliminary examination for bank agency permission"]
+@[provision "34_38/1", term "予備審査" context "銀行代理業の許可" en "preliminary examination for bank agency permission"]
 structure «第三十四条の三十八の予備審査の求め» where
   /-- 予備審査のために提出した書面について問う、法第五十二条の三十七の許可申請の事実（申請者、許可を
   受けようとするか、記載事項及び添付書類）。「申請書」は予備審査の書面と読む。 -/
@@ -35,6 +34,7 @@ structure «第三十四条の三十八の予備審査の求め» where
   /-- 予備審査の書面を提出した相手（金融庁長官、財務局長、福岡財務支局長又はその他の者）。 -/
   «第三十四条の三十八_予備審査の書面の提出先» : «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_38/1", term "書面の提出先" paraphrase "金融庁長官等に提出して" en "recipient of the document"] «銀行法施行規則».«第三十四条の三十八の予備審査の求め».«第三十四条の三十八_予備審査の書面の提出先»
 
 /-- 第三十四条の三十八: 法第五十二条の三十六第一項の規定により銀行代理業の許可を受けようとする者である。 -/
 @[provision "34_38/1"]

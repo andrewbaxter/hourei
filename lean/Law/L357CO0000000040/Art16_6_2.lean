@@ -57,6 +57,15 @@ structure «第十六条の六の二の広告の事実» where
   /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項を表示したか（委任事項）。 -/
   «第十六条の六の二_第二項第二号の内閣府令で定める事項を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_6_2/2", term "広告等の方法" paraphrase "基幹放送事業者の放送設備により放送をさせる方法" en "method of advertising"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_広告等の方法»
+attribute [provision "16_6_2/2", term "これに準ずるものとして内閣府令で定める方法による" paraphrase "その他これに準ずるものとして内閣府令で定める方法" en "uses a method equivalent to broadcasting specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_放送に準ずるものとして内閣府令で定める方法による»
+attribute [provision "16_6_2/1/1", term "対価に関する事項であつて内閣府令で定めるものを表示した" paraphrase "対価に関する事項であつて内閣府令で定めるもの" en "has indicated the matters on fees and other consideration payable by customers specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_内閣府令で定める対価に関する事項を表示した»
+attribute [provision "16_6_2/1/2", term "指標に係る変動を直接の原因として損失が生ずることとなるおそれがある" en "involves a risk of loss arising directly from fluctuations in interest rates, currency prices, market prices or other indicators"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_指標に係る変動を直接の原因として損失が生ずることとなるおそれがある»
+attribute [provision "16_6_2/1/2/1", term "当該指標を表示した" paraphrase "当該指標" en "has indicated the indicator"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_当該指標を表示した»
+attribute [provision "16_6_2/1/2/2", term "当該指標に係る変動により損失が生ずるおそれがある旨を表示した" paraphrase "当該指標に係る変動により損失が生ずるおそれがある旨" en "has indicated that fluctuations in the indicator may cause a loss"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_損失が生ずるおそれがある旨を表示した»
+attribute [provision "16_6_2/1/2/2", term "損失が生ずるおそれがある理由を表示した" paraphrase "損失が生ずるおそれがある旨及びその理由" en "has indicated the reasons why a loss may arise"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_損失が生ずるおそれがある理由を表示した»
+attribute [provision "16_6_2/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項を表示した" paraphrase "前二号に掲げる事項に準ずるものとして内閣府令で定める事項" en "has indicated the matters equivalent to those in the preceding two items specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_第一項第三号の内閣府令で定める事項を表示した»
+attribute [provision "16_6_2/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項を表示した" paraphrase "前号に掲げる事項に準ずるものとして内閣府令で定める事項" en "has indicated the matters equivalent to the matter in the preceding item specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の六の二の広告の事実».«第十六条の六の二_第二項第二号の内閣府令で定める事項を表示した»
 
 /-- 本条の事実を、銀行について同じ事項を定める第四条の五の事実として読む（広告等は法第五十二条の四十五の二の読替えに
 より法第十三条の四の広告等として読む。）。 -/
@@ -187,8 +196,7 @@ instance (x : «第十六条の六の二の広告の事実») : Decidable («第
 /-- 第一項・第二項: 銀行代理業者がする広告等について、準用金融商品取引法第三十七条第一項第三号に規定する政令で定める
 ものを表示した。第二項の方法による広告等では同項各号に掲げるもの（前項の規定にかかわらず）、それ以外では第一項各号に
 掲げるもの。 -/
-@[provision "16_6_2/1", term "銀行代理業者が締結の代理等を行う特定預金等契約に関して顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの"
-    en "important matters affecting customers' judgment concerning specified deposit contracts handled by bank agents (Cabinet Order)", defines «銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»]
+@[provision "16_6_2/1", term "政令で定めるもの" context "銀行代理業者" en "important matters affecting customers' judgment specified by Cabinet Order", defines «銀行法».«第五十二条の四十五の二_第三十七条第一項第三号の事項を表示した»]
 def «第十六条の六の二の政令で定めるものを表示した» (x : «第十六条の六の二の広告の事実») : Prop :=
   «第十六条の六の二_銀行代理業者の広告等» x ∧
   (if «第十六条の六の二第二項の方法によりする場合» x then «第十六条の六の二第二項の事項を表示した» x

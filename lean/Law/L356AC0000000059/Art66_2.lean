@@ -47,6 +47,8 @@ structure «第六十六条の二第一号_縦覧の拒否» where
   /-- 縦覧を拒んだことについて正当な理由があるか（評価を要する）。 -/
   «第六十六条の二第一号_縦覧を拒んだことに正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "66_2/1/1", term "名簿" en "register"] «銀行法».«第六十六条の二第一号_縦覧の拒否».«第六十六条の二第一号_名簿»
+attribute [provision "66_2/1/1", term "名簿の縦覧を拒んだ" en "has refused inspection of the register"] «銀行法».«第六十六条の二第一号_縦覧の拒否».«第六十六条の二第一号_名簿の縦覧を拒んだ»
 
 /-- 第一項第二号: 第五十二条の六十の三十六第一項・第四項の届出に関する一の事案。 -/
 @[provision "66_2/1/2"]
@@ -60,6 +62,9 @@ structure «第六十六条の二第二号_届出の事実» where
   /-- 第五十二条の六十の三十六第四項の公告をした旨の届出に虚偽のものがあつたか。 -/
   «第六十六条の二第二号_第四項の届出が虚偽である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "66_2/1/2", term "第一項第一号の場合の届出が虚偽である" context "第五十二条の六十の三十六第一項第一号" paraphrase "虚偽の届出をした" en "has made a false notification for the case in Article 52-60-36(1)(i)"] «銀行法».«第六十六条の二第二号_届出の事実».«第六十六条の二第二号_第一項第一号の場合の届出が虚偽である»
+attribute [provision "66_2/1/2", term "第一項第二号の場合の届出が虚偽である" context "第五十二条の六十の三十六第一項第二号" paraphrase "虚偽の届出をした" en "has made a false notification for the case in Article 52-60-36(1)(ii)"] «銀行法».«第六十六条の二第二号_届出の事実».«第六十六条の二第二号_第一項第二号の場合の届出が虚偽である»
+attribute [provision "66_2/1/2", term "第四項の届出が虚偽である" context "第五十二条の六十の三十六第四項" paraphrase "虚偽の届出をした" en "has made a false notification that the public notice under Article 52-60-36(4) was given"] «銀行法».«第六十六条の二第二号_届出の事実».«第六十六条の二第二号_第四項の届出が虚偽である»
 
 /-- 第六十六条の二: 過料の判断に必要な事実（各号の事案の一覧）。 -/
 @[provision "66_2/1"]
@@ -148,7 +153,7 @@ instance (x : «第六十六条の二第二号_届出の事実») :
 /-! ## 第一項 過料 -/
 
 /-- 第一項: 次の各号のいずれかに該当する者である（いずれかの事案が第一号又は第二号に該当する。）。 -/
-@[provision "66_2/1", term "第六十六条の二の過料に該当する者" en "person subject to a non-penal fine under Article 66-2"]
+@[provision "66_2/1", term "第六十六条の二の過料に該当する者" paraphrase "五十万円以下の過料に処する" en "person subject to a non-penal fine under Article 66-2"]
 def «第六十六条の二第一項に該当する» (x : «第六十六条の二の事実») : Prop :=
   (∃ r ∈ x.«第六十六条の二_縦覧の拒否の事案», «第六十六条の二第一項第一号に該当する» r) ∨
   (∃ f ∈ x.«第六十六条の二_届出の事案», «第六十六条の二第一項第二号に該当する» f)

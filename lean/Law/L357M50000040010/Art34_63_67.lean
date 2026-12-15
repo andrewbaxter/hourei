@@ -74,6 +74,8 @@ structure «第三十四条の六十三の六十七_会員に係る情報» wher
   委ねられる。）。 -/
   «第三十四条の六十三の六十七_顧客の利益を保護するために協会が必要と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_67/1", term "情報の区分" paraphrase "次に掲げる情報" en "category of the information"] «銀行法施行規則».«第三十四条の六十三の六十七_会員に係る情報».«第三十四条の六十三の六十七_情報の区分»
+attribute [provision "34_63_67/1/3", term "顧客の利益を保護するために認定電子決済等取扱事業者協会が必要と認める" en "is deemed necessary by the certified association to protect customers' interests"] «銀行法施行規則».«第三十四条の六十三の六十七_会員に係る情報».«第三十四条の六十三の六十七_顧客の利益を保護するために協会が必要と認める»
 
 /-! ## 第一項第一号 -/
 
@@ -122,8 +124,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の六十七_会�
 /-- 第一項第二号: 法第二条第十七項各号に掲げる行為を行う前に、委託銀行との間で、法第五十二条の六十の十四に
 規定する契約を締結せずに電子決済等取扱業を営んでいる電子決済等取扱業者である（委託銀行に係る電子決済等取扱業を
 営み、その営み始める日までに定めるべき事項を定めた契約を締結していない。）。 -/
-@[provision "34_63_67/1/2", term "委託銀行との契約を締結せずに電子決済等取扱業を営んでいる電子決済等取扱業者"
-    en "provider conducting electronic payment handling services without a contract with the entrusting bank"]
+@[provision "34_63_67/1/2", term "委託銀行との間で、法第五十二条の六十の十四に規定する契約を締結せずに電子決済等取扱業を営んでいる電子決済等取扱業者" en "provider conducting electronic payment handling services without a contract with the entrusting bank"]
 def «第三十四条の六十三の六十七第一項第二号_契約を締結せずに営んでいる電子決済等取扱業者»
     (w : «関係者») (c : «第五十二条の六十の十四の事実») : Prop :=
   «電子決済等取扱業者» w c.«第五十二条の六十の十四_契約を締結すべき電子決済等取扱業者» ∧
@@ -170,8 +171,7 @@ instance (x : «第三十四条の六十三の六十七_会員に係る情報»)
 
 /-- 第一項: 法第五十二条の六十の三十第一項に規定する内閣府令で定めるものは、次に掲げる情報（第一号から第三号
 までのいずれか）とする。 -/
-@[provision "34_63_67/1", term "法第五十二条の六十の三十第一項に規定する内閣府令で定める情報"
-    en "information specified by Cabinet Office Order under Article 52-60-30(1) of the Act", defines «銀行法».«第五十二条の六十の三十第一項の情報»]
+@[provision "34_63_67/1", term "法第五十二条の六十の三十第一項に規定する内閣府令で定める情報" paraphrase "法第五十二条の六十の三十第一項に規定する内閣府令で定めるもの" en "information specified by Cabinet Office Order under Article 52-60-30(1) of the Act", defines «銀行法».«第五十二条の六十の三十第一項の情報»]
 def «第三十四条の六十三の六十七_内閣府令で定める情報» (w : «関係者»)
     (x : «第三十四条の六十三の六十七_会員に係る情報») : Prop :=
   «第三十四条の六十三の六十七第一項第一号の情報» w x ∨

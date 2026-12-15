@@ -43,9 +43,11 @@ structure «締結の希望» where
   /-- 拒否に正当な理由があるか（判断を要する事項）。 -/
   «拒否に正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_44/1", term "締結の希望を受けた日" paraphrase "特定信用情報提供契約の締結を希望する場合" en "date the request was received"] «割賦販売法».«第三十五条の三の四十四».«締結の希望».«希望を受けた日»
+attribute [provision "35_3_44/1", term "締結を拒否した" paraphrase "これを拒否してはならない" en "has refused to conclude the contract"] «割賦販売法».«第三十五条の三の四十四».«締結の希望».«締結を拒否した»
 
 /-- 第一項: 正当な理由（判断を要する事項）。 -/
-@[provision "35_3_44/1", term "正当な理由（特定信用情報提供契約の締結の拒否）"
+@[provision "35_3_44/1", term "正当な理由" context "特定信用情報提供契約の締結の拒否"
     en "justifiable reason (refusal to conclude a specified credit information provision contract)"
     status "open"]
 def «正当な理由がある» (x : «締結の希望») : Prop := x.«拒否に正当な理由がある» = true
@@ -55,8 +57,7 @@ instance (x : «締結の希望») : Decidable («正当な理由がある» x) 
 
 /-- 第一項: 指定信用情報機関は、包括信用購入あつせん業者又は個別信用購入あつせん業者が特定信用情報提供契約の
 締結を希望する場合には、正当な理由なくこれを拒否してはならない。違反が成立する。 -/
-@[provision "35_3_44/1", term "特定信用情報提供契約の締結の拒否の禁止"
-    en "prohibition of refusal to conclude a specified credit information provision contract"]
+@[provision "35_3_44/1", term "正当な理由なく特定信用情報提供契約の締結を拒否した" paraphrase "正当な理由なくこれを拒否してはならない" en "has refused without justifiable grounds to conclude a specified credit information provision contract"]
 def «第一項に違反する» (x : «締結の希望») : Prop :=
   «指定信用情報機関» x.«希望を受けた日» x.«契約».«機関» ∧
   «包括信用購入あつせん業者又は個別信用購入あつせん業者» x.«契約».«相手方» ∧
@@ -78,9 +79,10 @@ structure «加入業者に対する取扱い» where
   /-- 特定の者に対する不当な差別的取扱いであるか（判断を要する事項）。 -/
   «不当な差別的取扱いである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_44/2", term "取扱いの日" paraphrase "不当な差別的取扱い" en "date of the treatment"] «割賦販売法».«第三十五条の三の四十四».«加入業者に対する取扱い».«取扱いの日»
 
 /-- 第二項: 不当な差別的取扱い（判断を要する事項）。 -/
-@[provision "35_3_44/2", term "不当な差別的取扱い（指定信用情報機関）"
+@[provision "35_3_44/2", term "不当な差別的取扱い" context "指定信用情報機関"
     en "unjust discriminatory treatment (designated credit information agency)" status "open"]
 def «不当な差別的取扱い» (x : «加入業者に対する取扱い») : Prop := x.«不当な差別的取扱いである» = true
 
@@ -89,8 +91,7 @@ instance (x : «加入業者に対する取扱い») : Decidable («不当な差
 
 /-- 第二項: 指定信用情報機関は、特定の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に対し不当な
 差別的取扱いをしてはならない。違反が成立する。 -/
-@[provision "35_3_44/2", term "加入業者に対する差別的取扱いの禁止"
-    en "prohibition of discriminatory treatment of member intermediaries"]
+@[provision "35_3_44/2", term "不当な差別的取扱いをした" paraphrase "不当な差別的取扱いをしてはならない" en "has given unjust discriminatory treatment to a particular member intermediary"]
 def «第二項に違反する» (x : «加入業者に対する取扱い») : Prop :=
   «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» x.«取扱いの日» x.«相手方の契約» ∧
   «不当な差別的取扱い» x

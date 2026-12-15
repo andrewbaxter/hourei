@@ -73,6 +73,10 @@ structure «第五十二条の二の九_営業所における掲示» where
   /-- 掲示をした場所が公衆の目につきやすい場所であるか（判断を要する。）。 -/
   «第五十二条の二の九_公衆の目につきやすい場所に掲示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_9/2", term "掲示をした営業所の番号" paraphrase "当該外国銀行代理銀行の全ての営業所" en "number of the business office where the notice was posted"] «銀行法».«第五十二条の二の九_営業所における掲示».«第五十二条の二の九_掲示をした営業所の番号»
+attribute [provision "52_2_9/2", term "掲示を開始した日" paraphrase "一月を下らない期間" en "date on which posting began"] «銀行法».«第五十二条の二の九_営業所における掲示».«第五十二条の二の九_掲示を開始した日»
+attribute [provision "52_2_9/2", term "継続して掲示をした最後の日" paraphrase "一月を下らない期間" en "last day of continuous posting"] «銀行法».«第五十二条の二の九_営業所における掲示».«第五十二条の二の九_継続して掲示をした最後の日»
+attribute [provision "52_2_9/2", term "公衆の目につきやすい場所に掲示した" paraphrase "公衆の目につきやすい場所に掲示しなければならない" en "has been posted in a place easily visible to the public"] «銀行法».«第五十二条の二の九_営業所における掲示».«第五十二条の二の九_公衆の目につきやすい場所に掲示した»
 
 /-- 第一項〜第三項: 所属外国銀行に生じた一の事由と、それについての届出、公告、掲示及び閲覧。 -/
 @[provision "52_2_9/1"]
@@ -98,6 +102,15 @@ structure «第五十二条の二の九_所属外国銀行に生じた事由» w
   /-- 第三項: 内閣府令で定めるところにより公衆の閲覧に供したか（委任事項）。 -/
   «第五十二条の二の九_内閣府令で定めるところにより閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_9/1", term "事由の種類" paraphrase "次の各号のいずれかに該当するとき" en "type of the event"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_事由の種類»
+attribute [provision "52_2_9/1", term "事由が生じた日" paraphrase "次の各号のいずれかに該当するとき" en "date on which the event occurred"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_事由が生じた日»
+attribute [provision "52_2_9/1", term "届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_届出の日»
+attribute [provision "52_2_9/1", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "has given notification as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_内閣府令で定めるところにより届け出た»
+attribute [provision "52_2_9/2", term "公告した日" paraphrase "その届出をした内容を公告する" en "date of public notice"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_公告の日»
+attribute [provision "52_2_9/2", term "内閣府令で定めるところにより公告し、掲示した" paraphrase "内閣府令で定めるところにより、その届出をした内容を公告する" en "has given public notice and posted it as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_内閣府令で定めるところにより公告し掲示した»
+attribute [provision "52_2_9/3", term "自動公衆送信により公衆の閲覧に供することを開始した日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "date on which availability for public inspection by automatic public transmission began"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_自動公衆送信を開始した日»
+attribute [provision "52_2_9/3", term "継続して自動公衆送信により公衆の閲覧に供した最後の日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "last day of continuous availability by automatic public transmission"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_継続して自動公衆送信をした最後の日»
+attribute [provision "52_2_9/3", term "内閣府令で定めるところにより公衆の閲覧に供した" paraphrase "内閣府令で定めるところにより、同項の期間" en "has made it available for public inspection as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九_所属外国銀行に生じた事由».«第五十二条の二の九_内閣府令で定めるところにより閲覧に供した»
 
 /-- 外国銀行代理銀行が外国銀行支店（第四十七条第二項）であるかの別。 -/
 @[provision "52_2_9/1"]
@@ -120,6 +133,8 @@ structure «第五十二条の二の九の事実» where
   /-- 所属外国銀行に生じた事由。 -/
   «第五十二条の二の九_所属外国銀行に生じた事由» : List «第五十二条の二の九_所属外国銀行に生じた事由»
   deriving Repr, DecidableEq
+attribute [provision "52_2_9/1", term "外国銀行代理銀行の別" paraphrase "外国銀行代理銀行（外国銀行支店に限る。）" en "classification of the foreign bank agency bank"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_外国銀行代理銀行の別»
+attribute [provision "52_2_9/2", term "外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所" en "business offices of the foreign bank agency bank carrying on the foreign bank agency services"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_当該外国銀行代理業務を営む営業所»
 
 /-! ## 外国銀行代理銀行・所属外国銀行 -/
 
@@ -225,9 +240,7 @@ instance (k : «第五十二条の二の九_所属外国銀行の事由の種類
   unfold «第五十二条の二の九第一項第六号該当»; infer_instance
 
 /-- 第一項第七号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "52_2_9/1/7", term "所属外国銀行に関する届出を要する内閣府令で定める場合"
-    en "other cases specified by Cabinet Office Order (notification concerning a principal foreign bank)"
-    status "delegated"]
+@[provision "52_2_9/1/7", term "内閣府令で定める場合" context "所属外国銀行に関する届出" en "other cases specified by Cabinet Office Order (notification concerning a principal foreign bank)" status "delegated"]
 def «第五十二条の二の九第一項第七号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
   match k with
   | .«その他の事由» b => b = true
@@ -266,7 +279,7 @@ instance (k : «第五十二条の二の九_所属外国銀行の事由の種類
 /-- 第一項: 外国銀行代理銀行は、その所属外国銀行（括弧書のものを除く。）が次の各号のいずれかに該当するときは、
 内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない。法律に期限の定めはないので
 `.continuing` とする。 -/
-@[provision "52_2_9/1", term "所属外国銀行に関する届出" en "notification concerning a principal foreign bank"]
+@[provision "52_2_9/1", term "所属外国銀行に関する届出" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "notification concerning a principal foreign bank"]
 def «第五十二条の二の九第一項の届出義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九第一項_届出の対象となる所属外国銀行» x ∧
@@ -306,16 +319,14 @@ def «第五十二条の二の九第二項の掲示の期間» : Period := .mont
 
 /-- 第二項: 外国銀行代理銀行は、届出をした内容を、内閣府令で定めるところにより公告しなければならない。期限の
 定めはないので `.continuing` とする。 -/
-@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の公告"
-    en "public notice of a notification concerning a principal foreign bank"]
+@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の公告" paraphrase "その届出をした内容を公告する" en "public notice of a notification concerning a principal foreign bank"]
 def «第五十二条の二の九第二項の公告義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九第二項_第二号から第六号までに係る届出をした» x e then some .continuing else none
 
 /-- 第二項: 外国銀行代理銀行は、届出をした内容を、一月を下らない期間、当該届出に係る所属外国銀行に係る外国
 銀行代理業務を営む当該外国銀行代理銀行の全ての営業所の公衆の目につきやすい場所に掲示しなければならない。 -/
-@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の掲示"
-    en "posting of a notification concerning a principal foreign bank"]
+@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の掲示" paraphrase "公衆の目につきやすい場所に掲示しなければならない" en "posting of a notification concerning a principal foreign bank"]
 def «第五十二条の二の九第二項の掲示義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九第二項_第二号から第六号までに係る届出をした» x e then some .continuing else none
@@ -369,8 +380,7 @@ instance (x : «第五十二条の二の九の事実») :
 /-- 第三項: 前項の場合において、日刊新聞紙に掲載する方法を公告方法として定めている外国銀行代理銀行は、前項の
 規定によるもののほか、内閣府令で定めるところにより、同項の期間、同項の規定による掲示の内容を電気通信回線に
 接続して行う自動公衆送信により公衆の閲覧に供しなければならない。期限の定めはないので `.continuing` とする。 -/
-@[provision "52_2_9/3", term "掲示の内容の自動公衆送信による閲覧"
-    en "making the posted content available by automatic public transmission"]
+@[provision "52_2_9/3", term "掲示の内容の自動公衆送信による閲覧" paraphrase "掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "making the posted content available by automatic public transmission"]
 def «第五十二条の二の九第三項の閲覧義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if («第五十二条の二の九第二項の掲示義務» x e).isSome = true ∧

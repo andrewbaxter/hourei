@@ -43,13 +43,14 @@ structure «第三十四条の七十の手続実施基本契約» where
   できることを内容とするか。 -/
   «第三十四条の七十_義務の履行を勧告することができること» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_70/1", term "和解で定められた義務の履行状況を調査することができることを内容とする" paraphrase "和解で定められた義務の履行状況を調査し" en "provides that the organization may investigate the status of performance of obligations set in a settlement"] «銀行法施行規則».«第三十四条の七十の手続実施基本契約».«第三十四条の七十_和解で定められた義務の履行状況を調査することができること»
+attribute [provision "34_70/1", term "その義務の履行を勧告することができることを内容とする" paraphrase "その義務の履行を勧告することができること" en "provides that the organization may recommend that the member perform the obligations"] «銀行法施行規則».«第三十四条の七十の手続実施基本契約».«第三十四条の七十_義務の履行を勧告することができること»
 
 /-- 第一項: 法第五十二条の六十七第二項第十一号に規定する内閣府令で定める事項は、指定紛争解決機関は、当事者で
 ある加入銀行業関係業者の顧客の申出があるときは、紛争解決手続における和解で定められた義務の履行状況を調査し、
 当該加入銀行業関係業者に対して、その義務の履行を勧告することができることとする。手続実施基本契約がこれを
 内容とする。 -/
-@[provision "34_70/1", term "和解で定められた義務の履行状況の調査及び履行の勧告"
-    en "investigation of performance of settlement obligations and recommendation to perform", defines «銀行法».«第二項第十一号の内容»]
+@[provision "34_70/1", term "和解で定められた義務の履行状況の調査及び履行の勧告" paraphrase "義務の履行状況を調査し、当該加入銀行業関係業者に対して、その義務の履行を勧告する" en "investigation of performance of settlement obligations and recommendation to perform", defines «銀行法».«第二項第十一号の内容»]
 def «第三十四条の七十の事項を内容とする» (x : «第三十四条の七十の手続実施基本契約») : Prop :=
   x.«第三十四条の七十_和解で定められた義務の履行状況を調査することができること» = true ∧
     x.«第三十四条の七十_義務の履行を勧告することができること» = true

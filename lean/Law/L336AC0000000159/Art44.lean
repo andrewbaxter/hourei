@@ -59,9 +59,11 @@ structure «第四十四条の裁決» where
   /-- 裁決の種類。 -/
   «種類» : «第四十四条の裁決の種類»
   deriving Repr, DecidableEq
+attribute [provision "44/1", term "裁決をした日" paraphrase "審査請求に対する裁決" en "date of the determination"] «割賦販売法».«第四十四条の裁決».«裁決をした日»
+attribute [provision "44/1", term "裁決の種類" paraphrase "当該審査請求を却下する場合" en "type of the determination"] «割賦販売法».«第四十四条の裁決».«種類»
 
 /-- 第一項: 意見の聴取を行つた者（行政不服審査法第十一条第二項に規定する審理員であるか）。 -/
-@[provision "44/1"]
+@[provision "44/1", party]
 structure «審理員であるか判断される者» where
   /-- 行政不服審査法第十一条第二項に規定する審理員であるか（同法が符号化されるまでは入力）。 -/
   «行政不服審査法第十一条第二項に規定する審理員である» : Bool
@@ -88,6 +90,7 @@ structure «第四十四条の事実» where
   /-- 審査請求に対する裁決（していなければ none）。 -/
   «裁決» : Option «第四十四条の裁決»
   deriving Repr, DecidableEq
+attribute [provision "44/1", term "審査請求の対象" paraphrase "この法律又はこの法律に基づく命令の規定による処分又はその不作為" en "subject of the request for review"] «割賦販売法».«第四十四条の事実».«対象»
 
 namespace «第四十四条»
 
@@ -126,7 +129,7 @@ instance (x : «第四十四条の事実») : Decidable («第一項に規定す
 /-- 第一項: 審査請求に対する裁決は、行政不服審査法第二十四条の規定により当該審査請求を却下する場合を除き、審査
 請求人に対し、相当な期間をおいて予告をした上、同法第十一条第二項に規定する審理員が公開による意見の聴取を行つた後に
 しなければならない（裁決に先立つて意見の聴取を行う。）。 -/
-@[provision "44/1", term "審査請求の手続における意見の聴取" en "public hearing in examination of a request for review"]
+@[provision "44/1", term "審査請求の手続における意見の聴取" paraphrase "公開による意見の聴取を行つた後にしなければならない" en "public hearing in examination of a request for review"]
 def «第一項の義務» (x : «第四十四条の事実») : Option Deadline :=
   if «第一項に規定する審査請求» x then
     match x.«裁決» with
@@ -174,7 +177,7 @@ instance (x : «第四十四条の事実») : Decidable («第一項の意見の
 
 /-- 第三項前段: 第一項に規定する審査請求については、行政不服審査法第三十一条（口頭意見陳述）の規定は適用しない。
 後段（同条第二項から第五項までの規定の準用）は同法が未符号化なので符号化しない。 -/
-@[provision "44/3", term "行政不服審査法第三十一条の適用除外" en "non-application of Article 31 of the Administrative Complaint Review Act"]
+@[provision "44/3", term "行政不服審査法第三十一条の適用除外" paraphrase "行政不服審査法第三十一条の規定は適用せず" en "non-application of Article 31 of the Administrative Complaint Review Act"]
 def «行政不服審査法第三十一条の規定を適用しない審査請求» (x : «第四十四条の事実») : Prop :=
   «第一項に規定する審査請求» x
 

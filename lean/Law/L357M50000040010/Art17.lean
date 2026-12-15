@@ -152,11 +152,24 @@ structure «第十七条の臨時休業等の事実» where
   内容である情報を提供するか（判断を要する。）。 -/
   «第十七条_適切な方法により公告すべき内容である情報を提供する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17/1", term "届出書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_届出書を提出した先»
+attribute [provision "17/1", term "届出書に添付した書面" paraphrase "届出書に次に掲げる書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_届出書に添付した書面»
+attribute [provision "17/2/1", term "休止の原因となつた命令又は処分" paraphrase "業務の全部又は一部の停止を命ぜられた" en "order or disposition that caused the suspension"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_休止の原因となつた命令»
+attribute [provision "17/2/2", term "業務を休止する時" paraphrase "当該休日又は時間における業務の全部又は一部を休止する" en "time at which business is suspended"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_休止する時»
+attribute [provision "17/2/2", term "休日又は前条第一項に規定する営業時間以外の時間に、業務の全部又は一部を営む" en "conducts all or part of its business on holidays or outside business hours"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_営業所が当該休日又は時間に業務を営む»
+attribute [provision "17/2/4", term "休業期間の営業日数" paraphrase "休業期間が一営業日以内" en "number of business days in the closure period"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_休業期間の営業日数»
+attribute [provision "17/2/6", term "外国に所在する銀行又はその委託を受けて当該銀行の業務を営む者の当該業務を営む営業所である" paraphrase "外国に所在する銀行又はその委託を受けて当該銀行の業務を営む者の当該業務を営む営業所" en "is a business office located in a foreign country where the bank or a person entrusted by it conducts the bank's business"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_外国に所在する営業所である»
+attribute [provision "17/2/7", term "銀行代理業の業務の全部又は一部の休止に伴う" paraphrase "銀行代理業の業務の全部又は一部の休止に伴い" en "results from the suspension of all or part of the bank agency business conducted for the bank by a bank agent"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_銀行代理業の業務の休止に伴う休止である»
+attribute [provision "17/2/7", term "銀行代理業の業務を休止した銀行代理業者" paraphrase "当該銀行を所属銀行とする銀行代理業者" en "bank agent that suspended the bank agency business"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_銀行代理業の業務を休止した者の番号»
+attribute [provision "17/3/1", term "業務の全部又は一部を再開する日" en "date of resuming all or part of the business"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_業務を再開する日»
+attribute [provision "17/3", term "店頭への掲示を継続した最後の日" paraphrase "継続して営業所の店頭に掲示しなければならない" en "last day of continued posting at the business office"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_店頭への掲示を継続した最後の日»
+attribute [provision "17/4", term "閲覧に供する措置を当該銀行のウェブサイトに掲載する方法によりした" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "has taken the measure for public inspection by posting on the bank's website"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_閲覧に供する措置をウェブサイトに掲載する方法によりした»
+attribute [provision "17/4", term "ウェブサイトへの掲載を継続した最後の日" paraphrase "前項の期間、当該銀行のウェブサイトに掲載する" en "last day of continued posting on the website"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_ウェブサイトへの掲載を継続した最後の日»
 
 /-- 休止し、又は再開する銀行。 -/
 @[provision "17/1"]
 def «第十七条の銀行» (x : «第十七条の臨時休業等の事実») : «主体» :=
-  x.«第十七条_法第十六条の事実».«第十六条_休止する者と公告方法».«第五十七条_公告方法を定款で定める者»
+  x.«第十七条_法第十六条の事実».«第十六条_休止する者と公告方法».«主体»
 
 /-- 本条の関係者。 -/
 @[provision "17/2/7"]
@@ -243,8 +256,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
 /-- 第二項第五号: 台風、地震その他の異常な気象、海象又は地象により営業所においてその業務を営むことが当該
 営業所の役員、職員又は利用者の生命又は身体に重大な危険を生じさせるおそれがあることにより当該営業所の業務の
 全部又は一部を休止する場合（判断を要する。）。 -/
-@[provision "17/2/5", term "異常な気象等により生命又は身体に重大な危険を生じさせるおそれ"
-    en "risk of serious danger to life or body due to abnormal weather etc." status "open"]
+@[provision "17/2/5", term "異常な気象、海象又は地象により営業所においてその業務を営むことが当該営業所の役員、職員又は利用者の生命又は身体に重大な危険を生じさせるおそれがある" en "involves a risk that, due to abnormal weather, sea or earth conditions, conducting business at the business office would seriously endanger the life or body of its officers, employees or users" status "open"]
 def «第十七条第二項第五号» (x : «第十七条の臨時休業等の事実») : Prop :=
   x.«第十七条_異常な気象等により生命又は身体に重大な危険を生じさせるおそれがあることにより休止する» = true
 
@@ -288,8 +300,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
 
 /-- 第二項: 法第十六条第一項に規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第七号のいずれか）
 とする。 -/
-@[provision "17/2", term "臨時休業等の届出等を要しない場合"
-    en "cases exempt from notification of temporary closure"]
+@[provision "17/2", term "法第十六条第一項に規定する内閣府令で定める場合" en "cases exempt from notification of temporary closure"]
 def «第十七条第二項の場合» (x : «第十七条の臨時休業等の事実») : Prop :=
   «第十七条第二項第一号» x ∨ «第十七条第二項第二号» x ∨ «第十七条第二項第三号» x ∨
     «第十七条第二項第四号» x ∨ «第十七条第二項第五号» x ∨ «第十七条第二項第六号» x ∨
@@ -320,8 +331,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
 
 /-- 第五項第三号: 銀行のウェブサイトへの掲載その他の適切な方法により法第十六条第一項の規定により公告すべき
 内容である情報を提供する場合（「適切な方法」は判断を要する。）。 -/
-@[provision "17/5/3", term "適切な方法による公告すべき内容である情報の提供"
-    en "provision of the information to be publicly notified by appropriate means" status "open"]
+@[provision "17/5/3", term "適切な方法により法第十六条第一項の規定により公告すべき内容である情報を提供する" en "provides, by appropriate means, the information that is to be publicly notified under Article 16(1) of the Act" status "open"]
 def «第十七条第五項第三号» (x : «第十七条の臨時休業等の事実») : Prop :=
   x.«第十七条_適切な方法により公告すべき内容である情報を提供する» = true
 
@@ -329,8 +339,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
   unfold «第十七条第五項第三号»; infer_instance
 
 /-- 第五項: 法第十六条第三項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "17/5", term "臨時休業等の公告等を要しない場合"
-    en "cases exempt from public notice of temporary closure"]
+@[provision "17/5", term "法第十六条第三項に規定する内閣府令で定める場合" en "cases exempt from public notice of temporary closure"]
 def «第十七条第五項の場合» (x : «第十七条の臨時休業等の事実») : Prop :=
   «第十七条第五項第一号» x ∨ «第十七条第五項第二号» x ∨ «第十七条第五項第三号» x
 
@@ -358,8 +367,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
   unfold «第十七条第六項第二号»; infer_instance
 
 /-- 第六項: 法第十六条第四項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "17/6", term "臨時休業等の店頭の掲示を要しない場合"
-    en "cases exempt from posting of temporary closure at the office"]
+@[provision "17/6", term "法第十六条第四項に規定する内閣府令で定める場合" en "cases exempt from posting of temporary closure at the office"]
 def «第十七条第六項の場合» (x : «第十七条の臨時休業等の事実») : Prop :=
   «第十七条第六項第一号» x ∨ «第十七条第六項第二号» x
 
@@ -378,7 +386,7 @@ def «第十七条_法第十六条の事実として» (x : «第十七条の臨
 
 /-- 第一項: 銀行は、法第十六条第一項の規定によるその業務の全部又は一部の休止又は再開の届出をしようとする
 ときは、届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。届出は同項により直ちにする。 -/
-@[provision "17/1", term "臨時休業等の届出書の提出" en "filing of notification of temporary closure"]
+@[provision "17/1", term "臨時休業等の届出書の提出" paraphrase "届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "filing of notification of temporary closure"]
 def «第十七条第一項の提出義務» (x : «第十七条の臨時休業等の事実») : Option Deadline :=
   «第十六条第一項の届出義務» («第十七条_法第十六条の事実として» x)
 
@@ -446,8 +454,7 @@ def «第十七条第三項の定める日» (x : «第十七条の臨時休業�
 
 /-- 第三項ただし書: その業務の全部又は一部の再開に関する情報が既に当該営業所の利用者に広範に提供されている
 （判断を要する。）。 -/
-@[provision "17/3", term "再開に関する情報が既に利用者に広範に提供されている"
-    en "information on resumption already widely provided to users" status "open"]
+@[provision "17/3", term "再開に関する情報が既に当該営業所の利用者に広範に提供されている" en "information on the resumption has already been widely provided to the users of the business office" status "open"]
 def «第十七条第三項_再開に関する情報が広範に提供されている» (x : «第十七条の臨時休業等の事実») : Prop :=
   x.«第十七条_再開に関する情報が既に利用者に広範に提供されている» = true
 
@@ -470,7 +477,7 @@ instance (l e : Option Date) : Decidable («第十七条_定める日までの�
 /-- 第三項: 法第十六条第一項の規定により掲示する場合には、各号の掲示の区分に応じ、当該各号に定める日までの間、
 継続して営業所の店頭に掲示しなければならない。ただし、第二号に掲げる掲示については、再開に関する情報が既に
 当該営業所の利用者に広範に提供されているときは、この限りでない。 -/
-@[provision "17/3", term "臨時休業等の店頭掲示の継続" en "continued posting of temporary closure at the office"]
+@[provision "17/3", term "臨時休業等の店頭掲示の継続" paraphrase "継続して営業所の店頭に掲示しなければならない" en "continued posting of temporary closure at the office"]
 def «第十七条第三項の継続掲示義務» (x : «第十七条の臨時休業等の事実») : Option Deadline :=
   if («第十六条第一項の掲示義務» («第十七条_法第十六条の事実として» x)).isSome ∧
       ¬ (x.«第十七条_法第十六条の事実».«第十六条_休止又は再開の別» = .«臨時に休止した業務の再開» ∧
@@ -491,7 +498,7 @@ instance (x : «第十七条の臨時休業等の事実») : Decidable («第十
 
 /-- 第四項: 法第十六条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、前項の期間、当該銀行の
 ウェブサイトに掲載する方法によりしなければならない。 -/
-@[provision "17/4", term "臨時休業等のウェブサイトへの掲載" en "posting of temporary closure on the bank's website"]
+@[provision "17/4", term "臨時休業等のウェブサイトへの掲載" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "posting of temporary closure on the bank's website"]
 def «第十七条第四項の掲載義務» (x : «第十七条の臨時休業等の事実») : Option Deadline :=
   if («第十六条第二項の閲覧義務» («第十七条_法第十六条の事実として» x)).isSome then some .continuing
   else none

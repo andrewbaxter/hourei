@@ -36,8 +36,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第一項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第二項に規定する内閣府令で定める事項は、
 第三十四条の五十三の十二第十一号に掲げる事項とする（事項の別は第十四条の十一の二十六の三のものにより、第七号の事項の
 号の番号は第三十四条の五十三の十二の号の番号である。）。 -/
-@[provision "34_53_13/1", term "説明を要しない事項として内閣府令で定める事項（銀行代理業者）"
-    en "matters not requiring explanation specified by Cabinet Office Ordinance (bank agent)"]
+@[provision "34_53_13/1", term "内閣府令で定める事項" context "説明を要しない事項・銀行代理業者" en "matters not requiring explanation specified by Cabinet Office Ordinance (bank agent)"]
 def «第三十四条の五十三の十三第一項の事項» (e : «第十四条の十一の二十六の三_提供する事項») : Prop :=
   «第十四条の十一の二十六の三第一項の事項» e
 
@@ -59,12 +58,12 @@ instance (e : «第十四条の十一の二十六の三_提供する事項») :
 場合であり、その事項は説明を要しない。 -/
 @[provision "34_53_13/1"]
 def «第三十四条の五十三の十三_説明を要しない第十一号の事項がある»
-    (x : «第三十四条の五十三の十二の提供する情報») : Prop :=
+    (t : «第五十二条の四十五の二の取引») (x : «第三十四条の五十三の十二の提供する情報») : Prop :=
   «第十四条の十一の二十六の三_説明を要しない第十一号の事項がある»
-    («第三十四条の五十三の十二_第十四条の十一の二十六の提供する情報» x)
+    («第三十四条の五十三の十二_第十四条の十一の二十六の提供する情報» t x)
 
-instance (x : «第三十四条の五十三の十二の提供する情報») :
-    Decidable («第三十四条の五十三の十三_説明を要しない第十一号の事項がある» x) := by
+instance (t : «第五十二条の四十五の二の取引») (x : «第三十四条の五十三の十二の提供する情報») :
+    Decidable («第三十四条の五十三の十三_説明を要しない第十一号の事項がある» t x) := by
   unfold «第三十四条の五十三の十三_説明を要しない第十一号の事項がある»; infer_instance
 
 /-! ## 第二項 説明を要しない場合 -/
@@ -80,6 +79,8 @@ structure «第三十四条の五十三の十三の説明に関する事実» wh
   /-- 第二項第二号: 第三十七条の三第二項に規定する事項について説明を要しない旨の当該顧客の意思の表明があつたか。 -/
   «第三十四条の五十三の十三_説明を要しない旨の顧客の意思の表明があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_13/2/1", term "情報の提供のみで当該顧客が同条第二項に規定する事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters from the information provided alone"] «銀行法施行規則».«第三十四条の五十三の十三の説明に関する事実».«第三十四条の五十三の十三_情報の提供のみで理解したことを適切な方法により確認した»
+attribute [provision "34_53_13/2/2", term "説明を要しない旨の当該顧客の意思の表明があつた" en "has received from the customer an expression of intention that no explanation is required"] «銀行法施行規則».«第三十四条の五十三の十三の説明に関する事実».«第三十四条の五十三の十三_説明を要しない旨の顧客の意思の表明があつた»
 
 /-- 第二項: 本条の事実を、銀行について同じ場合を定める第十四条の十一の二十六の三の事実として読む（代理又は媒介を
 法第五十二条の四十五の二の読替えにより法第十三条の四の締結とする。）。 -/
@@ -116,8 +117,7 @@ instance (x : «第三十四条の五十三の十三の説明に関する事実�
 
 /-- 第二項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第二項ただし書に規定する内閣府令で
 定める場合は、次に掲げる場合とする。 -/
-@[provision "34_53_13/2", term "説明を要しない場合として内閣府令で定める場合（銀行代理業者）"
-    en "cases where explanation is not required specified by Cabinet Office Ordinance (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第二項ただし書の場合»]
+@[provision "34_53_13/2", term "内閣府令で定める場合" context "説明を要しない場合・銀行代理業者" en "cases where explanation is not required specified by Cabinet Office Ordinance (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第二項ただし書の場合»]
 def «第三十四条の五十三の十三第二項の場合» (x : «第三十四条の五十三の十三の説明に関する事実») : Prop :=
   «第三十四条の五十三の十三第二項第一号の場合» x ∨ «第三十四条の五十三の十三第二項第二号の場合» x
 

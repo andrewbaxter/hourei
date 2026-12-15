@@ -70,6 +70,8 @@ structure «第三十四条の二の三十_信用格付の提供» where
   /-- 信用格付の提供に際して告げた事項。 -/
   «第三十四条の二の三十_告げた事項» : List «第三十四条の二の三十_告げる事項»
   deriving Repr, DecidableEq
+attribute [provision "34_2_30/1/2", term "信用格付を付与した者" en "person that assigned the credit rating"] «銀行法施行規則».«第三十四条の二の三十_信用格付の提供».«第三十四条の二の三十_信用格付を付与した者»
+attribute [provision "34_2_30/1", term "信用格付の提供に際して告げた事項" paraphrase "内閣府令で定める事項は、次に掲げるもの" en "matters stated when providing the credit rating"] «銀行法施行規則».«第三十四条の二の三十_信用格付の提供».«第三十四条の二の三十_告げた事項»
 
 /-- 事項 k を告げた。 -/
 @[provision "34_2_30/1"]

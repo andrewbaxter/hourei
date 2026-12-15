@@ -49,6 +49,9 @@ structure «第十四条の十一の二十七_一部の変更の事実» where
   /-- 当該変更すべき事項を記載した（電磁的方法による場合は提供した）か。 -/
   «第十四条の十一の二十七_変更すべき事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_27/1/1/2", term "既に成立している特定預金等契約の一部の変更をすることを内容とする" en "has as its content a partial change to a specified deposit contract already concluded"] «銀行法施行規則».«第十四条の十一の二十七_一部の変更の事実».«第十四条の十一の二十七_既に成立している特定預金等契約の一部の変更をすることを内容とする»
+attribute [provision "14_11_27/1/1/2", term "変更すべきものがある" en "has matters that need to be changed as a result of the change"] «銀行法施行規則».«第十四条の十一の二十七_一部の変更の事実».«第十四条の十一の二十七_変更に伴い変更すべき事項がある»
+attribute [provision "14_11_27/1/1/2", term "当該変更すべき事項を記載した" en "has stated the matters to be changed"] «銀行法施行規則».«第十四条の十一の二十七_一部の変更の事実».«第十四条の十一の二十七_変更すべき事項を記載した»
 
 /-- 第一項: 情報の提供の方法の別（方法ごとの事実を伴う）。 -/
 @[provision "14_11_27/1"]
@@ -77,6 +80,8 @@ structure «第十四条の十一の二十七の情報の提供» where
   /-- 第一項括弧書: 顧客から第一号に掲げる方法（書面の交付）による当該情報の提供の請求があつたか。 -/
   «第十四条の十一の二十七_顧客から書面の交付による提供の請求があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_27/1", term "提供の方法" paraphrase "次に掲げる方法のいずれか" en "method of providing the information"] «銀行法施行規則».«第十四条の十一の二十七の情報の提供».«第十四条の十一の二十七_提供の方法»
+attribute [provision "14_11_27/1", term "顧客から第一号に掲げる方法による当該情報の提供の請求があつた" en "has been requested by the customer to be made by the method in item 1"] «銀行法施行規則».«第十四条の十一の二十七の情報の提供».«第十四条の十一の二十七_顧客から書面の交付による提供の請求があつた»
 
 /-- 法第十三条の四の契機の事実。 -/
 @[provision "14_11_27/1"]
@@ -155,7 +160,7 @@ instance (x : «第十四条の十一の二十七の情報の提供») : Decidab
 /-! ## 第一項第二号 -/
 
 /-- 第一項第二号: 前号の書面に記載すべき事項の電磁的方法（第十四条の十一の八第一項に規定する方法）による提供。 -/
-@[provision "14_11_27/1/2", term "電磁的方法（第十四条の十一の二十七）"
+@[provision "14_11_27/1/2", term "電磁的方法" context "第十四条の十一の二十七"
     en "electronic or magnetic means (Article 14-11-27)"]
 def «第十四条の十一の二十七第一項第二号の方法» (x : «第十四条の十一の二十七の情報の提供») : Prop :=
   match x.«第十四条の十一の二十七_提供の方法» with

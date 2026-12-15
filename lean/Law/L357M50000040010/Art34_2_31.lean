@@ -45,10 +45,11 @@ structure «外国銀行代理業務に係る適用除外の例外の判断» wh
   回答できる体制が整備されているか（不確定概念）。 -/
   «外国銀行代理銀行に照会に対して速やかに回答できる体制が整備されている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_31/1", term "適用が問題となる規定" paraphrase "法第五十二条の二の五において準用する金融商品取引法第三十七条の四の規定" en "provision whose application is in question"] «銀行法施行規則».«外国銀行代理業務に係る適用除外の例外の判断».«規定»
 
 /-- 第三十四条の二の三十一: 顧客の締結した特定預金等契約に関する照会に対して速やかに回答
 できる体制が整備されている。整備の程度は判断に委ねられるので入力とする。 -/
-@[provision "34_2_31/1", term "照会に対して速やかに回答できる体制（外国銀行代理銀行）" en
+@[provision "34_2_31/1", term "照会に対して速やかに回答できる体制" context "外国銀行代理銀行" en
     "a system able to respond promptly to inquiries (foreign bank agency bank)" status "open"]
 def «外国銀行代理銀行に速やかに回答できる体制が整備されている»
     (x : «外国銀行代理業務に係る適用除外の例外の判断») : Prop :=
@@ -62,7 +63,7 @@ instance (x : «外国銀行代理業務に係る適用除外の例外の判断�
 ただし書に規定する内閣府令で定める場合は、法第五十二条の二の五において準用する同法
 第三十七条の四の規定の適用について、顧客の締結した特定預金等契約に関する照会に対して
 速やかに回答できる体制が整備されていない場合とする。 -/
-@[provision "34_2_31/1", term "内閣府令で定める場合（法第五十二条の二の五において準用する金融商品取引法第四十五条ただし書）" en
+@[provision "34_2_31/1", term "内閣府令で定める場合" context "法第五十二条の二の五において準用する金融商品取引法第四十五条ただし書" en
     "cases specified by Cabinet Office Ordinance (exception to the exemption for professional investors, foreign bank agency services)"]
 def «外国銀行代理業務に係る内閣府令で定める場合»
     (x : «外国銀行代理業務に係る適用除外の例外の判断») : Prop :=

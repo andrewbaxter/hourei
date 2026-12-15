@@ -66,6 +66,15 @@ structure «第五十二条の六十の二十九_苦情の解決の申出» wher
   /-- 第四項: 協会が当該申出、苦情に係る事情及びその解決の結果について会員に周知させたか。 -/
   «第五十二条の六十の二十九_申出事情及び解決の結果を会員に周知させた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_29/1", term "電子決済等取扱業の顧客である" paraphrase "電子決済等取扱業の顧客から" en "the complainant is a customer of electronic payment handling services"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_申出人が電子決済等取扱業の顧客である»
+attribute [provision "52_60_29/1", term "会員の営む電子決済等取扱業に関する" en "concerns the electronic payment handling services conducted by a member"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_苦情が会員の営む電子決済等取扱業に関する»
+attribute [provision "52_60_29/1", term "相談に応じた" paraphrase "その相談に応じ" en "the association has responded to the consultation"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_相談に応じた»
+attribute [provision "52_60_29/1", term "申出人に必要な助言をした" paraphrase "申出人に必要な助言をし" en "the association has given the necessary advice to the complainant"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_申出人に必要な助言をした»
+attribute [provision "52_60_29/1", term "苦情に係る事情を調査した" paraphrase "その苦情に係る事情を調査する" en "the association has investigated the circumstances of the complaint"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_苦情に係る事情を調査した»
+attribute [provision "52_60_29/1", term "当該会員に対しその苦情の内容を通知してその迅速な処理を求めた" paraphrase "その苦情の内容を通知してその迅速な処理を求めなければならない" en "the association has notified the member of the complaint and requested its prompt handling"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_会員に苦情の内容を通知して迅速な処理を求めた»
+attribute [provision "52_60_29/3", term "前項の規定による求め" en "request made to the member"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_会員に対してした求め»
+attribute [provision "52_60_29/3", term "会員が求めを拒んだ" paraphrase "これを拒んではならない" en "the member has refused the request"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_会員が求めを拒んだ»
+attribute [provision "52_60_29/4", term "会員に周知させた" paraphrase "その解決の結果について会員に周知させなければならない" en "the association has informed members of the complaint, its circumstances and the result of its resolution"] «銀行法».«第五十二条の六十の二十九_苦情の解決の申出».«第五十二条の六十の二十九_申出事情及び解決の結果を会員に周知させた»
 
 /-! ## 第一項 -/
 
@@ -89,8 +98,7 @@ instance (w : «関係者») (x : «第五十二条の六十の二十九_苦情�
 苦情について解決の申出があつたときは、その相談に応じ、申出人に必要な助言をし、その苦情に係る事情を調査
 するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を求めなければならない。期限の定めは
 ない。 -/
-@[provision "52_60_29/1", term "認定電子決済等取扱事業者協会の苦情の解決の申出への対応"
-    en "certified association's handling of requests to resolve customer complaints"]
+@[provision "52_60_29/1", term "認定電子決済等取扱事業者協会の苦情の解決の申出への対応" paraphrase "苦情について解決の申出があつたときは、その相談に応じ" en "certified association's handling of requests to resolve customer complaints"]
 def «第五十二条の六十の二十九第一項の苦情対応義務» (w : «関係者»)
     (x : «第五十二条の六十の二十九_苦情の解決の申出») : Option Deadline :=
   if «第五十二条の六十の二十九第一項の申出» w x then some .continuing else none
@@ -124,8 +132,7 @@ instance (x : «第五十二条の六十の二十九_苦情の解決の申出»)
 
 /-- 第二項: 認定電子決済等取扱事業者協会は、前項の申出に係る苦情の解決について必要があると認めるときは、
 当該会員に対し、文書若しくは口頭による説明を求め、又は資料の提出を求めることができる。 -/
-@[provision "52_60_29/2", term "会員に対する説明又は資料の提出の求め"
-    en "request to a member for explanations or materials"]
+@[provision "52_60_29/2", term "会員に対する説明又は資料の提出の求め" paraphrase "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "request to a member for explanations or materials"]
 def «第五十二条の六十の二十九第二項の求めをすることができる» (w : «関係者»)
     (x : «第五十二条の六十の二十九_苦情の解決の申出») : Prop :=
   «第五十二条の六十の二十九第一項の申出» w x ∧
@@ -149,8 +156,7 @@ instance (w : «関係者») (x : «第五十二条の六十の二十九_苦情�
 /-! ## 第三項 -/
 
 /-- 第三項: 拒んだことについて正当な理由がある（判断に委ねられる。）。 -/
-@[provision "52_60_29/3", term "求めを拒む正当な理由" en "justifiable grounds for refusing the request"
-    status "open"]
+@[provision "52_60_29/3", term "正当な理由" context "求めを拒む" en "justifiable grounds for refusing the request" status "open"]
 def «第五十二条の六十の二十九_拒む正当な理由がある» (x : «第五十二条の六十の二十九_苦情の解決の申出») : Prop :=
   x.«第五十二条の六十の二十九_拒んだことについて正当な理由がある» = true
 
@@ -160,7 +166,7 @@ instance (x : «第五十二条の六十の二十九_苦情の解決の申出»)
 
 /-- 第三項: 会員は、認定電子決済等取扱事業者協会から前項の規定による求めがあつたときは、正当な理由がない
 のに、これを拒んではならない。この禁止に違反した（会員が正当な理由なく求めを拒んだ）。 -/
-@[provision "52_60_29/3", term "協会の求めを拒むことの禁止" en "prohibition on refusing the association's request"]
+@[provision "52_60_29/3", term "協会の求めを拒むことの禁止" paraphrase "正当な理由がないのに、これを拒んではならない" en "prohibition on refusing the association's request"]
 def «第五十二条の六十の二十九第三項違反» (w : «関係者») (x : «第五十二条の六十の二十九_苦情の解決の申出») :
     Prop :=
   «取扱事業者協会の会員» x.«第五十二条の六十の二十九_申出を受けた協会»
@@ -177,8 +183,7 @@ instance (w : «関係者») (x : «第五十二条の六十の二十九_苦情�
 
 /-- 第四項: 認定電子決済等取扱事業者協会は、第一項の申出、苦情に係る事情及びその解決の結果について会員に
 周知させなければならない。期限の定めはない。 -/
-@[provision "52_60_29/4", term "苦情の申出等の会員への周知"
-    en "informing members of complaints and their resolution"]
+@[provision "52_60_29/4", term "苦情の申出等の会員への周知" paraphrase "会員に周知させなければならない" en "informing members of complaints and their resolution"]
 def «第五十二条の六十の二十九第四項の周知義務» (w : «関係者»)
     (x : «第五十二条の六十の二十九_苦情の解決の申出») : Option Deadline :=
   if «第五十二条の六十の二十九第一項の申出» w x then some .continuing else none

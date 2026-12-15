@@ -46,6 +46,7 @@ import Law.L357M50000040010.Art34_26
   五十一の `«銀行法».«第五十二条の五十一第二項_内閣府令で定める措置»` に答える（defines）。
 -/
 
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -72,6 +73,10 @@ structure «第三十四条の六十_営業所の事実» where
   公衆の縦覧に供したか。 -/
   «第三十四条の六十_第三十四条の二十六第三項の書面を縦覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_60/1", term "第十九条の二第三項に規定する書面を公衆の縦覧に供した" paraphrase "第十九条の二第三項及び第四項に規定する書面を含む" en "has made the documents prescribed in Article 19-2(3) available for public inspection"] «銀行法施行規則».«第三十四条の六十_営業所の事実».«第三十四条の六十_第十九条の二第三項の書面を縦覧に供した»
+attribute [provision "34_60/1", term "第十九条の二第四項に規定する書面を公衆の縦覧に供した" paraphrase "第十九条の二第三項及び第四項に規定する書面を含む" en "has made the documents prescribed in Article 19-2(4) available for public inspection"] «銀行法施行規則».«第三十四条の六十_営業所の事実».«第三十四条の六十_第十九条の二第四項の書面を縦覧に供した»
+attribute [provision "34_60/1", term "第三十四条の二十六第二項に規定する書面を公衆の縦覧に供した" paraphrase "第三十四条の二十六第二項及び第三項に規定する書面" en "has made the documents prescribed in Article 34-26(2) available for public inspection"] «銀行法施行規則».«第三十四条の六十_営業所の事実».«第三十四条の六十_第三十四条の二十六第二項の書面を縦覧に供した»
+attribute [provision "34_60/1", term "第三十四条の二十六第三項に規定する書面を公衆の縦覧に供した" paraphrase "第三十四条の二十六第二項及び第三項に規定する書面" en "has made the documents prescribed in Article 34-26(3) available for public inspection"] «銀行法施行規則».«第三十四条の六十_営業所の事実».«第三十四条の六十_第三十四条の二十六第三項の書面を縦覧に供した»
 
 /-- 第一項: 縦覧に供する縦覧書類を作成する者の別（法第五十二条の五十一第一項の選択）。 -/
 @[provision "34_60/1"]
@@ -106,6 +111,15 @@ structure «第三十四条の六十の延期の承認» where
   /-- 第二項: 承認により延期された縦覧の開始の期限（承認の内容）。 -/
   «第三十四条の六十_承認により延期された縦覧の開始の期限» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_60/2", term "金融庁長官の指定する銀行代理業者である" paraphrase "金融庁長官の指定する銀行代理業者以外の銀行代理業者" en "is a bank agent designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_金融庁長官の指定する銀行代理業者である»
+attribute [provision "34_60/2", term "主たる営業所又は事務所の所在地が福岡財務支局の管轄区域内にある" paraphrase "当該所在地が福岡財務支局の管轄区域内にあつては" en "has its principal business office located within the district of the Fukuoka Local Finance Branch Bureau"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_主たる営業所又は事務所の所在地が福岡財務支局の管轄区域内にある»
+attribute [provision "34_60/3", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_承認申請書を提出した先»
+attribute [provision "34_60/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date of submission of the application for approval"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_承認申請書を提出した日»
+attribute [provision "34_60/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_承認申請書に理由書を添付した»
+attribute [provision "34_60/4", term "縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査する" en "has been examined as to whether there is an unavoidable reason for postponing the start of public inspection"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_延期についてやむを得ない理由があるかどうかを審査した»
+attribute [provision "34_60/2", term "承認をした者" paraphrase "の承認を受けて、当該縦覧の開始を延期" en "person who granted the approval"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_延期を承認した者»
+attribute [provision "34_60/2", term "承認を受けた日" paraphrase "の承認を受けて、当該縦覧の開始を延期" en "date on which the approval was obtained"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_延期の承認を受けた日»
+attribute [provision "34_60/2", term "延期された縦覧の開始の期限" paraphrase "当該縦覧の開始を延期することができる" en "postponed deadline for starting public inspection"] «銀行法施行規則».«第三十四条の六十の延期の承認».«第三十四条の六十_承認により延期された縦覧の開始の期限»
 
 /-- 第三十四条の六十: 一の銀行代理業者と一の所属銀行の一の事業年度について、縦覧書類の縦覧に関する事実。 -/
 @[provision "34_60/1"]
@@ -134,6 +148,9 @@ structure «第三十四条の六十の縦覧の事実» where
   /-- 第二項: 縦覧の開始の延期の承認を受けようとしたときの事実（受けようとしなければ none）。 -/
   «第三十四条の六十_延期の承認» : Option «第三十四条の六十の延期の承認»
   deriving Repr, DecidableEq
+attribute [provision "34_60/1", term "縦覧書類を作成する者" paraphrase "所属銀行又は当該所属銀行を子会社とする銀行持株会社" en "person who prepares the documents for public inspection"] «銀行法施行規則».«第三十四条の六十の縦覧の事実».«第三十四条の六十_縦覧に供する縦覧書類を作成する者»
+attribute [provision "34_60/1", term "縦覧を開始した日" paraphrase "事業年度経過後四月以内" en "date on which public inspection started"] «銀行法施行規則».«第三十四条の六十の縦覧の事実».«第三十四条の六十_縦覧を開始した日»
+attribute [provision "34_60/1", term "翌事業年度に係る縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "has kept the documents available for public inspection until starting inspection of the documents for the following business year"] «銀行法施行規則».«第三十四条の六十の縦覧の事実».«第三十四条の六十_翌事業年度の縦覧書類の縦覧を開始するまでの間縦覧に供した»
 
 /-- 本条の事実から組み立てた法第五十二条の五十一の事実。同条第三項の「内閣府令で定める縦覧の期間等に従つた」は本条が
 定めるもので、本条の定義が判断するので、ここでは問わない（真とする。）。 -/
@@ -167,14 +184,19 @@ def «第三十四条の六十_所属銀行が外国銀行支店である» (x :
 instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第三十四条の六十_所属銀行が外国銀行支店である» x) := by
   unfold «第三十四条の六十_所属銀行が外国銀行支店である»; infer_instance
 
-/-- 第一項: h が当該所属銀行を子会社とする銀行持株会社である（法第五十二条の五十一）。 -/
+/-- 本条の所属銀行（法第五十二条の五十一）。 -/
 @[provision "34_60/1"]
-def «第三十四条の六十_所属銀行を子会社とする銀行持株会社» (x : «第三十四条の六十の縦覧の事実»)
-    (h : «第五十二条の二十九の事実») : Prop :=
-  «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» («第三十四条の六十_法第五十二条の五十一の事実» x) h
+def «第三十四条の六十の所属銀行» (x : «第三十四条の六十の縦覧の事実») : «主体» :=
+  «第五十二条の五十一の所属銀行» («第三十四条の六十_法第五十二条の五十一の事実» x)
 
-instance (x : «第三十四条の六十の縦覧の事実») (h : «第五十二条の二十九の事実») :
-    Decidable («第三十四条の六十_所属銀行を子会社とする銀行持株会社» x h) := by
+/-- 第一項: h が所属銀行 b を子会社とする銀行持株会社である（法第五十二条の五十一）。 -/
+@[provision "34_60/1"]
+def «第三十四条の六十_所属銀行を子会社とする銀行持株会社» (b : «主体»)
+    (h : «第五十二条の二十九の事実») : Prop :=
+  «第五十二条の五十一_所属銀行を子会社とする銀行持株会社» b h
+
+instance (b : «主体») (h : «第五十二条の二十九の事実») :
+    Decidable («第三十四条の六十_所属銀行を子会社とする銀行持株会社» b h) := by
   unfold «第三十四条の六十_所属銀行を子会社とする銀行持株会社»; infer_instance
 
 /-- 第一項括弧書: 銀行持株会社 h が外国所在銀行持株会社（第三十四条の二十六第二項）である。 -/
@@ -182,7 +204,7 @@ instance (x : «第三十四条の六十の縦覧の事実») (h : «第五十�
 def «第三十四条の六十_銀行持株会社が外国所在銀行持株会社である» (h : «第五十二条の二十九の事実») : Prop :=
   «第三十四条の二十六_外国所在銀行持株会社である»
     ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条の関係者»
-    ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条_公告方法を定款で定める者»
+    ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«主体»
 
 instance (h : «第五十二条の二十九の事実») :
     Decidable («第三十四条の六十_銀行持株会社が外国所在銀行持株会社である» h) := by
@@ -192,7 +214,7 @@ instance (h : «第五十二条の二十九の事実») :
 @[provision "34_60/1"]
 def «第三十四条の六十_所属銀行を子会社とする外国所在銀行持株会社がある» (x : «第三十四条の六十の縦覧の事実») : Prop :=
   ∃ h ∈ x.«第三十四条の六十_銀行持株会社の事実».toList,
-    «第三十四条の六十_所属銀行を子会社とする銀行持株会社» x h ∧
+    «第三十四条の六十_所属銀行を子会社とする銀行持株会社» («第三十四条の六十の所属銀行» x) h ∧
     «第三十四条の六十_銀行持株会社が外国所在銀行持株会社である» h
 
 instance (x : «第三十四条の六十の縦覧の事実») :
@@ -212,22 +234,23 @@ instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第
 
 /-- 外国所在銀行持株会社 h の第三十四条の二十六第二項の事実（本条の事実の子会社である銀行の営業所から組み立てる。）。 -/
 @[provision "34_60/1"]
-def «第三十四条の六十_第三十四条の二十六第二項の事実» (x : «第三十四条の六十の縦覧の事実»)
+def «第三十四条の六十_第三十四条の二十六第二項の事実» (os : List «第三十四条の二十六_営業所の事実»)
     (h : «第五十二条の二十九の事実») : «第三十四条の二十六第二項の事実» :=
   { «第三十四条の二十六第二項_関係者» :=
       ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条の関係者»
     «第三十四条の二十六第二項_銀行持株会社» :=
-      ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«第五十七条_公告方法を定款で定める者»
-    «第三十四条の二十六第二項_営業所» := x.«第三十四条の六十_外国所在銀行持株会社の子会社である銀行の営業所» }
+      ((h.«第五十二条の二十九_前条の事実»).«第五十二条の二十八_公告方法の定め»).«主体»
+    «第三十四条の二十六第二項_営業所» := os }
 
 /-- 第一項括弧書: 所属銀行を子会社とする外国所在銀行持株会社があり、第三十四条の二十六第二項の書面に日本語以外で記載
 されたものがあるので、同条第三項に規定する書面（日本語で記載された書面）がある。 -/
 @[provision "34_60/1"]
 def «第三十四条の六十_第三十四条の二十六第三項の書面がある» (x : «第三十四条の六十の縦覧の事実») : Prop :=
   ∃ h ∈ x.«第三十四条の六十_銀行持株会社の事実».toList,
-    «第三十四条の六十_所属銀行を子会社とする銀行持株会社» x h ∧
+    «第三十四条の六十_所属銀行を子会社とする銀行持株会社» («第三十四条の六十の所属銀行» x) h ∧
     «第三十四条の六十_銀行持株会社が外国所在銀行持株会社である» h ∧
-    «第三十四条の二十六第三項_日本語以外で記載された書面がある» («第三十四条の六十_第三十四条の二十六第二項の事実» x h)
+    «第三十四条の二十六第三項_日本語以外で記載された書面がある» («第三十四条の六十_第三十四条の二十六第二項の事実»
+      x.«第三十四条の六十_外国所在銀行持株会社の子会社である銀行の営業所» h)
 
 instance (x : «第三十四条の六十の縦覧の事実») :
     Decidable («第三十四条の六十_第三十四条の二十六第三項の書面がある» x) := by
@@ -279,7 +302,7 @@ def «第三十四条の六十_縦覧書類を作成する者» (d : «第三十
 当該所属銀行を子会社とする銀行持株会社が法第五十二条の二十八及び第五十二条の二十九第一項の規定により作成する書面
 （外国所在銀行持株会社である場合にあつては、第三十四条の二十六第二項及び第三項に規定する書面）（電磁的記録を含む。）
 をいう。 -/
-@[provision "34_60/1", term "縦覧書類（銀行代理業者）" en "documents for public inspection (bank agent)"]
+@[provision "34_60/1", term "縦覧書類" context "銀行代理業者" en "documents for public inspection (bank agent)"]
 def «第三十四条の六十_縦覧書類» (x : «第三十四条の六十の縦覧の事実») (d : «第三十四条の六十_縦覧書類の別») : Prop :=
   match d with
   | .«所属銀行の書類» k =>
@@ -289,7 +312,7 @@ def «第三十四条の六十_縦覧書類» (x : «第三十四条の六十の
   | .«第十九条の二第四項の書面» => «第三十四条の六十_第十九条の二第四項の書面がある» x
   | .«銀行持株会社の書類» k =>
     ∃ h ∈ x.«第三十四条の六十_銀行持株会社の事実».toList,
-      «第三十四条の六十_所属銀行を子会社とする銀行持株会社» x h ∧
+      «第三十四条の六十_所属銀行を子会社とする銀行持株会社» («第三十四条の六十の所属銀行» x) h ∧
       ¬ «第三十四条の六十_銀行持株会社が外国所在銀行持株会社である» h ∧
       «第五十二条の二十九_縦覧に供すべき書類» h k
   | .«第三十四条の二十六第二項の書面» =>
@@ -342,7 +365,7 @@ instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第
 @[provision "34_60/1"]
 def «第三十四条の六十_選んだ縦覧書類を作成する者がある» (x : «第三十四条の六十の縦覧の事実») : Prop :=
   x.«第三十四条の六十_縦覧に供する縦覧書類を作成する者» = .«銀行持株会社» →
-    ∃ h ∈ x.«第三十四条の六十_銀行持株会社の事実».toList, «第三十四条の六十_所属銀行を子会社とする銀行持株会社» x h
+    ∃ h ∈ x.«第三十四条の六十_銀行持株会社の事実».toList, «第三十四条の六十_所属銀行を子会社とする銀行持株会社» («第三十四条の六十の所属銀行» x) h
 
 instance (x : «第三十四条の六十の縦覧の事実») :
     Decidable («第三十四条の六十_選んだ縦覧書類を作成する者がある» x) := by
@@ -352,7 +375,7 @@ instance (x : «第三十四条の六十の縦覧の事実») :
 
 /-- 第一項: 縦覧の開始の期間（事業年度経過後四月以内。所属銀行が外国銀行支店である場合又は所属銀行を子会社とする銀行
 持株会社が外国所在銀行持株会社である場合にあつては六月以内）。 -/
-@[provision "34_60/1", term "事業年度経過後四月以内（銀行代理業者）"
+@[provision "34_60/1", term "事業年度経過後四月以内" context "銀行代理業者"
     en "within four months after the end of the business year (bank agent)"]
 def «第三十四条の六十第一項_縦覧開始期間» (x : «第三十四条の六十の縦覧の事実») : Period :=
   if «第三十四条の六十_所属銀行が外国銀行支店である» x ∨
@@ -383,8 +406,7 @@ def «第三十四条の六十第二項_承認をする者» (a : «第三十四
   else .«財務局長»
 
 /-- 第二項: やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない（判断を要する。）。 -/
-@[provision "34_60/2", term "縦覧を開始できないやむを得ない理由（銀行代理業者）"
-    en "unavoidable reason for not starting public inspection (bank agent)" status "open"]
+@[provision "34_60/2", term "やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない" en "is unable, for unavoidable reasons, to start public inspection of the documents within the period" status "open"]
 def «第三十四条の六十第二項_やむを得ない理由» (a : «第三十四条の六十の延期の承認») : Prop :=
   a.«第三十四条の六十_やむを得ない理由により縦覧を開始できない» = true
 
@@ -393,8 +415,7 @@ instance (a : «第三十四条の六十の延期の承認») : Decidable («第
 
 /-- 第二項: 銀行代理業者は、やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない場合には、
 あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、当該縦覧の開始を延期することができる。延期が認められる。 -/
-@[provision "34_60/2", term "縦覧の開始の延期（銀行代理業者）"
-    en "postponement of the start of public inspection (bank agent)"]
+@[provision "34_60/2", term "縦覧の開始を延期することができる" en "may postpone the start of public inspection"]
 def «第三十四条の六十第二項_延期が認められる» (x : «第三十四条の六十の縦覧の事実») : Prop :=
   «第三十四条の六十_銀行代理業者とその所属銀行» x ∧
   ∃ a ∈ x.«第三十四条の六十_延期の承認».toList,
@@ -420,8 +441,7 @@ def «第三十四条の六十_縦覧開始の期限» (x : «第三十四条の
 
 /-- 第一項: 銀行代理業者は、縦覧書類の縦覧を、所属銀行又は銀行持株会社の事業年度経過後四月以内（外国銀行支店又は外国
 所在銀行持株会社にあつては六月以内）に開始しなければならない（前項の延期が認められるときは、延期された期限まで）。 -/
-@[provision "34_60/1", term "縦覧書類の縦覧の開始（銀行代理業者）"
-    en "start of public inspection of documents (bank agent)"]
+@[provision "34_60/1", term "縦覧書類の縦覧の開始" context "銀行代理業者" paraphrase "事業年度経過後四月以内" en "start of public inspection of the documents for public inspection"]
 def «第三十四条の六十第一項_縦覧開始義務» (x : «第三十四条の六十の縦覧の事実») : Option Deadline :=
   if «第三十四条の六十_銀行代理業者とその所属銀行» x then
     some (.between («第三十四条の六十_事業年度の末日» x) («第三十四条の六十_縦覧開始の期限» x))
@@ -441,8 +461,7 @@ instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第
 
 /-- 第一項: 銀行代理業者は、縦覧を開始したときは、当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまで
 の間、公衆の縦覧に供しなければならない（期限のない継続的な義務）。 -/
-@[provision "34_60/1", term "縦覧書類の縦覧の継続（銀行代理業者）"
-    en "continued public inspection of documents (bank agent)"]
+@[provision "34_60/1", term "縦覧書類の縦覧の継続" context "銀行代理業者" paraphrase "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "continued public inspection of the documents for public inspection"]
 def «第三十四条の六十第一項_縦覧継続義務» (x : «第三十四条の六十の縦覧の事実») : Option Deadline :=
   if «第三十四条の六十_銀行代理業者とその所属銀行» x ∧ x.«第三十四条の六十_縦覧を開始した日».isSome = true then
     some .continuing
@@ -470,8 +489,7 @@ instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第
 
 /-- 第三項: 銀行代理業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。 -/
-@[provision "34_60/3", term "縦覧の開始の延期の承認申請書の提出（銀行代理業者）"
-    en "submission of the application for approval of postponement of public inspection (bank agent)"]
+@[provision "34_60/3", term "縦覧の開始の延期の承認申請書の提出" context "銀行代理業者" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public inspection"]
 def «第三十四条の六十第三項_承認申請書提出義務» (x : «第三十四条の六十の縦覧の事実») : Option Deadline :=
   if «第三十四条の六十_銀行代理業者とその所属銀行» x ∧ x.«第三十四条の六十_延期の承認».isSome = true then
     some (.inAdvanceOf («第三十四条の六十第一項_期間の末日» x))
@@ -505,8 +523,7 @@ instance (x : «第三十四条の六十の縦覧の事実») : Decidable («第
 
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行代理業者が第一項の規定による
 縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "34_60/4", term "縦覧の開始の延期の承認の審査（銀行代理業者）"
-    en "examination of an application for approval of postponement of public inspection (bank agent)"]
+@[provision "34_60/4", term "縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査する" en "examines whether there is an unavoidable reason for postponing the start of public inspection"]
 def «第三十四条の六十第四項_審査義務» (x : «第三十四条の六十の縦覧の事実») : Option Deadline :=
   if «第三十四条の六十第四項_承認の申請があつた» x then some .continuing else none
 

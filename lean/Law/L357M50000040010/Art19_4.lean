@@ -26,7 +26,6 @@ import Law.L357M50000040010.Art5
 * 第一項後段の「翌中間事業年度及び翌事業年度に係る縦覧書類の縦覧を開始するまでの間」縦覧に供し続ける
   義務は `Deadline.continuing` とし、供し続けたかは入力とする。
 -/
--- lint: allow reference 19_4/1 「法第二十一条第一項若しくは第二項の規定により作成した書面」は縦覧書類の範囲を書面の種類で示すもの。法第二十一条（Law.L356AC0000000059.Art21）は同条第六項の «第二十一条_施行規則上の書面の種類» のために本条を import しているので、同条の定義を呼ぶと循環する。書面の種類は «第十九条の四の書面の種類» の «法第二十一条第二項の書面» で問う。
 
 open Horei «銀行法»
 
@@ -81,6 +80,15 @@ structure «第十九条の四の延期の承認» where
   /-- 第二項: 承認により延期された縦覧の開始の期限（承認の内容）。 -/
   «承認により延期された縦覧の開始の期限» : Date
   deriving Repr, DecidableEq
+attribute [provision "19_4/2", term "金融庁長官の指定する銀行である" paraphrase "金融庁長官の指定する銀行" en "is a bank designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十九条の四の延期の承認».«金融庁長官の指定する銀行である»
+attribute [provision "19_4/2", term "本店の所在地が福岡財務支局の管轄区域内にある" paraphrase "当該所在地が福岡財務支局の管轄区域内にあつては" en "has its head office within the jurisdictional district of the Fukuoka Local Finance Branch Bureau"] «銀行法施行規則».«第十九条の四の延期の承認».«本店の所在地が福岡財務支局の管轄区域内にある»
+attribute [provision "19_4/3", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the written application for approval was submitted"] «銀行法施行規則».«第十九条の四の延期の承認».«第十九条の四の承認申請書を提出した先»
+attribute [provision "19_4/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date of submission of the written application for approval"] «銀行法施行規則».«第十九条の四の延期の承認».«第十九条の四の承認申請書を提出した日»
+attribute [provision "19_4/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the written application for approval"] «銀行法施行規則».«第十九条の四の延期の承認».«第十九条の四の承認申請書に理由書を添付した»
+attribute [provision "19_4/4", term "縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査した" paraphrase "縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for postponing the start of public inspection"] «銀行法施行規則».«第十九条の四の延期の承認».«縦覧の開始の延期についてやむを得ない理由があるかどうかを審査した»
+attribute [provision "19_4/2", term "延期の承認をした者" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "authority that approved the postponement"] «銀行法施行規則».«第十九条の四の延期の承認».«縦覧の開始の延期を承認した者»
+attribute [provision "19_4/2", term "延期の承認を受けた日" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "date on which the approval of postponement was obtained"] «銀行法施行規則».«第十九条の四の延期の承認».«縦覧の開始の延期の承認を受けた日»
+attribute [provision "19_4/2", term "承認により延期された縦覧の開始の期限" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "postponed deadline for starting public inspection"] «銀行法施行規則».«第十九条の四の延期の承認».«承認により延期された縦覧の開始の期限»
 
 /-- 第十九条の四: 一の中間事業年度又は事業年度に係る縦覧書類の縦覧に関する事実。 -/
 @[provision "19_4/1"]
@@ -100,6 +108,11 @@ structure «第十九条の四の縦覧の事実» where
   /-- 第二項: 縦覧の開始の延期の承認を受けようとしたときの事実（受けようとしなければ none）。 -/
   «縦覧の開始の延期の承認» : Option «第十九条の四の延期の承認»
   deriving Repr, DecidableEq
+attribute [provision "19_4/1", term "中間事業年度又は事業年度の末日" paraphrase "当該銀行の中間事業年度及び事業年度" en "last day of the interim business year or business year"] «銀行法施行規則».«第十九条の四の縦覧の事実».«縦覧に係る中間事業年度又は事業年度の末日»
+attribute [provision "19_4/1", term "法第二十条第一項又は第二項及び法第二十一条第一項又は第二項の規定により作成した書面" en "documents prepared under Article 20, paragraph 1 or 2 and Article 21, paragraph 1 or 2 of the Act"] «銀行法施行規則».«第十九条の四の縦覧の事実».«縦覧に係る期間について作成した書面»
+attribute [provision "19_4/1", term "公衆の縦覧に供した書面" paraphrase "公衆の縦覧に供しなければならない" en "documents made available for public inspection"] «銀行法施行規則».«第十九条の四の縦覧の事実».«公衆の縦覧に供した書面»
+attribute [provision "19_4/1", term "縦覧書類の縦覧を開始した日" paraphrase "縦覧書類の縦覧を開始" en "date on which public inspection of the documents started"] «銀行法施行規則».«第十九条の四の縦覧の事実».«縦覧書類の縦覧を開始した日»
+attribute [provision "19_4/1", term "翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "has kept the documents available for public inspection until public inspection of the documents for the next interim business year or business year started"] «銀行法施行規則».«第十九条の四の縦覧の事実».«翌期の縦覧書類の縦覧を開始するまでの間縦覧に供した»
 
 /-! ## 第一項 -/
 
@@ -156,7 +169,7 @@ instance (a : «第十九条の四の延期の承認») : Decidable («縦覧を
 /-- 第二項: 銀行は、やむを得ない理由により前項に規定する期間までに縦覧を開始できない場合には、
 あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、縦覧の開始を延期することができる。
 延期が認められる。 -/
-@[provision "19_4/2", term "縦覧の開始の延期" en "postponement of the start of public inspection"]
+@[provision "19_4/2", term "縦覧の開始の延期" paraphrase "縦覧の開始を延期することができる" en "postponement of the start of public inspection"]
 def «第十九条の四第二項の延期が認められる» (x : «第十九条の四の縦覧の事実») : Prop :=
   «第十九条の四の銀行» x ∧
   ∃ a ∈ x.«縦覧の開始の延期の承認».toList,
@@ -182,7 +195,7 @@ def «第十九条の四の縦覧開始の期限» (x : «第十九条の四の�
 
 /-- 第一項: 銀行は、縦覧書類の縦覧を、中間事業年度及び事業年度経過後四月以内（外国銀行支店にあつては
 六月以内）に開始しなければならない（前項の延期が認められるときは、延期された期限まで）。 -/
-@[provision "19_4/1", term "縦覧書類の縦覧の開始" en "start of public inspection of documents"]
+@[provision "19_4/1", term "縦覧書類の縦覧の開始" paraphrase "経過後四月以内（外国銀行支店にあつては、中間事業年度及び事業年度経過後六月以内）に開始し" en "start of public inspection of documents"]
 def «第十九条の四第一項の縦覧開始義務» (x : «第十九条の四の縦覧の事実») : Option Deadline :=
   if «第十九条の四の銀行» x then
     some (.between x.«縦覧に係る中間事業年度又は事業年度の末日» («第十九条の四の縦覧開始の期限» x))
@@ -211,7 +224,7 @@ instance (x : «第十九条の四の縦覧の事実») : Decidable («第十九
 /-- 第一項: 銀行は、縦覧を開始したときは、当該中間事業年度及び事業年度の翌中間事業年度及び翌事業年度に
 係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない（期限のない継続的な
 義務）。 -/
-@[provision "19_4/1", term "縦覧書類の縦覧の継続" en "continued public inspection of documents"]
+@[provision "19_4/1", term "縦覧書類の縦覧の継続" paraphrase "公衆の縦覧に供しなければならない" en "continued public inspection of documents"]
 def «第十九条の四第一項の縦覧継続義務» (x : «第十九条の四の縦覧の事実») : Option Deadline :=
   if «第十九条の四の銀行» x ∧ x.«縦覧書類の縦覧を開始した日».isSome = true then some .continuing
   else none
@@ -230,8 +243,7 @@ instance (x : «第十九条の四の縦覧の事実») : Decidable («第十九
 
 /-- 第三項: 銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。 -/
-@[provision "19_4/3", term "縦覧の開始の延期の承認申請書の提出"
-    en "submission of the application for approval of postponement of public inspection"]
+@[provision "19_4/3", term "縦覧の開始の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public inspection"]
 def «第十九条の四第三項の承認申請書提出義務» (x : «第十九条の四の縦覧の事実») : Option Deadline :=
   if «第十九条の四の銀行» x ∧ x.«縦覧の開始の延期の承認».isSome = true then
     some (.inAdvanceOf («第十九条の四第一項の期間の末日» x))
@@ -267,8 +279,7 @@ instance (x : «第十九条の四の縦覧の事実») : Decidable («第十九
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が第一項の規定に
 よる縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査するものとする。期限の定めは
 ない。 -/
-@[provision "19_4/4", term "縦覧の開始の延期の承認の審査"
-    en "examination of an application for approval of postponement of public inspection"]
+@[provision "19_4/4", term "縦覧の開始の延期の承認の審査" paraphrase "縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査する" en "examination of an application for approval of postponement of public inspection"]
 def «第十九条の四第四項の審査義務» (x : «第十九条の四の縦覧の事実») : Option Deadline :=
   if «第十九条の四第三項の承認の申請があつた» x then some .continuing else none
 
@@ -313,12 +324,12 @@ structure «法第二十一条第四項の営業所における措置» where
   /-- 措置の方法。 -/
   «第十九条の四第五項の措置の方法» : «第十九条の四第五項の措置の方法»
   deriving Repr, DecidableEq
+attribute [provision "19_4/5", term "措置の方法" paraphrase "紙面又は映像面に表示する方法" en "method of the measure"] «銀行法施行規則».«法第二十一条第四項の営業所における措置».«第十九条の四第五項の措置の方法»
 
 /-- 第五項: 法第二十一条第四項（同条第五項において準用する場合を含む。）に規定する内閣府令で定める措置は、
 電磁的記録に記録された事項又は当該電磁的記録に記録された事項を掲載したウェブサイトのアドレス
 （二次元コードその他のこれに代わるものを含む。）を紙面又は映像面に表示する方法とする。 -/
-@[provision "19_4/5", term "法第二十一条第四項に規定する内閣府令で定める措置"
-    en "measures specified by Cabinet Office Ordinance under Article 21(4) of the Act"]
+@[provision "19_4/5", term "法第二十一条第四項に規定する内閣府令で定める措置" paraphrase "法第二十一条第四項（同条第五項において準用する場合を含む。）に規定する内閣府令で定める措置" en "measures specified by Cabinet Office Ordinance under Article 21(4) of the Act"]
 def «法第二十一条第四項の内閣府令で定める措置» (m : «法第二十一条第四項の営業所における措置») : Prop :=
   m.«第十九条の四第五項の措置の方法» ∈
     [.«記録された事項を紙面又は映像面に表示する», .«ウェブサイトのアドレスを紙面又は映像面に表示する»]

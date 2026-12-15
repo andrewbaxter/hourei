@@ -73,6 +73,9 @@ structure «第三十四条の六十三の二十八の事実» where
   /-- 第二項各号: 電子決済等取扱業務関連紛争の解決を図る手段。 -/
   «第三十四条の六十三の二十八_紛争の解決を図る手段» : List «第十三条の八_紛争の解決の手段»
   deriving Repr, DecidableEq
+attribute [provision "34_63_28/3", term "判断の基準日" paraphrase "第十三条の八第三項各号のいずれかに該当する法人" en "reference date of the determination"] «銀行法施行規則».«第三十四条の六十三の二十八の事実».«第三十四条の六十三の二十八_基準日»
+attribute [provision "34_63_28/1", term "苦情処理措置" en "complaint handling measure"] «銀行法施行規則».«第三十四条の六十三の二十八の事実».«第三十四条の六十三の二十八_苦情の処理を図る手段»
+attribute [provision "34_63_28/2", term "紛争解決措置" en "dispute resolution measure"] «銀行法施行規則».«第三十四条の六十三の二十八の事実».«第三十四条の六十三の二十八_紛争の解決を図る手段»
 
 /-- 第十三条の八の定義を呼ぶための、同条の事実（措置を講ずる者を当該電子決済等取扱業者とする。）。 -/
 @[provision "34_63_28/1"]
@@ -170,7 +173,7 @@ instance (x : «第三十四条の六十三の二十八の事実») : Decidable 
 
 /-- 第一項: 法第五十二条の六十の十五第一項第二号に規定する苦情処理措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
-@[provision "34_63_28/1", term "苦情処理措置として内閣府令で定める措置（電子決済等取扱業務）"
+@[provision "34_63_28/1", term "苦情処理措置として内閣府令で定める措置" context "電子決済等取扱業務"
     en "complaint handling measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_苦情処理措置に準ずる措置»]
 def «第三十四条の六十三の二十八_苦情処理措置» (x : «第三十四条の六十三の二十八の事実») : Prop :=
   «第三十四条の六十三の二十八第一項第一号» x ∨ «第三十四条の六十三の二十八第一項第二号» x ∨
@@ -229,7 +232,7 @@ instance (x : «第三十四条の六十三の二十八の事実») : Decidable 
 
 /-- 第二項: 法第五十二条の六十の十五第一項第二号に規定する紛争解決措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
-@[provision "34_63_28/2", term "紛争解決措置として内閣府令で定める措置（電子決済等取扱業務）"
+@[provision "34_63_28/2", term "紛争解決措置として内閣府令で定める措置" context "電子決済等取扱業務"
     en "dispute resolution measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_紛争解決措置に準ずる措置»]
 def «第三十四条の六十三の二十八_紛争解決措置» (x : «第三十四条の六十三の二十八の事実») : Prop :=
   «第三十四条の六十三の二十八第二項第一号» x ∨ «第三十四条の六十三の二十八第二項第二号» x ∨
@@ -243,8 +246,7 @@ instance (x : «第三十四条の六十三の二十八の事実») : Decidable 
 /-- 第三項: 前二項（第一項第四号及び第二項第四号に限る。）の規定にかかわらず、電子決済等取扱業者は、第十三条の八
 第三項各号のいずれかに該当する法人が実施する手続により電子決済等取扱業務関連苦情の処理又は電子決済等取扱業務関連
 紛争の解決を図つてはならない。電子決済等取扱業者がこれに違反している。 -/
-@[provision "34_63_28/3", term "苦情処理又は紛争解決の手続を利用してはならない法人（電子決済等取扱業者）"
-    en "prohibition on electronic settlement handling service providers using procedures of disqualified juridical persons"]
+@[provision "34_63_28/3", term "第十三条の八第三項各号のいずれかに該当する法人が実施する手続により苦情の処理又は紛争の解決を図る" paraphrase "第十三条の八第三項各号のいずれかに該当する法人が実施する手続" en "resolves complaints or disputes through procedures conducted by a juridical person falling under any item of Article 13-8(3)"]
 def «第三十四条の六十三の二十八第三項に違反する» (x : «第三十四条の六十三の二十八の事実») : Prop :=
   «電子決済等取扱業者» x.«第三十四条の六十三の二十八_関係者» x.«第三十四条の六十三の二十八_措置を講ずる電子決済等取扱業者» ∧
   ((∃ m ∈ x.«第三十四条の六十三の二十八_苦情の処理を図る手段»,

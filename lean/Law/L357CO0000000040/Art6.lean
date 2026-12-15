@@ -39,6 +39,7 @@ structure «会社分割等» where
   若しくは譲り受けられる事業に含まれる業務）。 -/
   «係る業務» : List «業務»
   deriving Repr, DecidableEq
+attribute [provision "6/1", term "会社分割又は事業の譲渡若しくは譲受けに係る業務" paraphrase "業務のみに係る会社分割又は事業の譲渡若しくは譲受け" en "business to which the company split or business transfer relates"] «銀行法施行令».«会社分割等».«係る業務»
 
 /-- 第一号: 国、地方公共団体、会社等の金銭の収納その他金銭に係る事務の取扱い。 -/
 @[provision "6/1/1", term "金銭に係る事務の取扱い" en "handling of affairs related to money"]

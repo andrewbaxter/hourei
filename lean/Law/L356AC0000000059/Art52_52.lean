@@ -91,6 +91,11 @@ structure «銀行代理業者の廃業等» where
   /-- 届出の期間の末日の前後の行政機関の休日（行政機関の休日に関する法律第一条）。 -/
   «廃業等の届出期間に係る行政機関の休日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "52_52/1", term "該当することとなつた事由" paraphrase "次の各号のいずれかに該当することとなつた" en "event that has occurred"] «銀行法».«銀行代理業者の廃業等».«廃業等の事由»
+attribute [provision "52_52/1", term "該当することとなつた日" paraphrase "その日から三十日以内" en "date on which the event occurred"] «銀行法».«銀行代理業者の廃業等».«銀行代理業者の廃業等の事由に該当することとなつた日»
+attribute [provision "52_52/1", term "内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«銀行代理業者の廃業等».«銀行代理業者の廃業等の旨を届け出た日»
+attribute [provision "52_52/1", term "届出をした者の資格" paraphrase "当該各号に定める者" en "capacity of the person who filed the notification"] «銀行法».«銀行代理業者の廃業等».«廃業等の届出をした者の資格»
+attribute [provision "52_52/1", term "届出の期間の末日の前後の行政機関の休日" paraphrase "その日から三十日以内" en "administrative holidays around the end of the notification period"] «銀行法».«銀行代理業者の廃業等».«廃業等の届出期間に係る行政機関の休日»
 
 /-- 事由が生ずる直前に銀行代理業者（第二条第十五項）であつた。 -/
 @[provision "52_52/1"]
@@ -272,13 +277,13 @@ instance (x : «銀行代理業者の廃業等») :
   unfold «第五十二条の五十二第一項の当該各号に定める者が届け出た»; infer_instance
 
 /-- 第一項: 届出の期間（その日から三十日以内）。 -/
-@[provision "52_52/1", term "廃業等の届出の期間" en "period for notification of discontinuance, etc."]
+@[provision "52_52/1", term "廃業等の届出の期間" paraphrase "その日から三十日以内" en "period for notification of discontinuance, etc."]
 def «第五十二条の五十二第一項の届出期間» : Period := .days 30
 
 /-- 第一項: 銀行代理業者が次の各号のいずれかに該当することとなつたときは、当該各号に定める者は、
 その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない。期間の末日が行政機関の休日に
 当たるときは、その翌日（休日でない日）が末日となる（行政機関の休日に関する法律第二条）。 -/
-@[provision "52_52/1", term "廃業等の届出" en "notification of discontinuance, etc. of bank agency services"]
+@[provision "52_52/1", term "廃業等の届出" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "notification of discontinuance, etc. of bank agency services"]
 def «第五十二条の五十二第一項の廃業等の届出義務» (x : «銀行代理業者の廃業等») : Option Deadline :=
   if «第五十二条の五十二第一項各号のいずれかに該当することとなつた» x then
     some (Deadline.withinRolled x.«銀行代理業者の廃業等の事由に該当することとなつた日»

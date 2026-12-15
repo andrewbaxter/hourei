@@ -120,10 +120,11 @@ structure «第三十五条_選退任» where
   やむを得ない事情があるか（判断を要する事項）。 -/
   «第三十五条_事前に届出をすることができないことについてやむを得ない事情がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35/1/3_2", term "選任又は退任" en "appointment or resignation"] «銀行法施行規則».«第三十五条_選退任».«第三十五条_選退任の別»
 
 /-- 第一項第三号の二等: 選退任の前に届出をすることができないことについて、やむを得ない事情がある
 （判断を要する事項）。 -/
-@[provision "35/1/3_2", term "やむを得ない事情（選退任の届出）" en "unavoidable circumstances (prior notification)"
+@[provision "35/1/3_2", term "やむを得ない事情" context "選退任の届出" en "unavoidable circumstances (prior notification)"
     status "open"]
 def «第三十五条_事前に届出をすることができないやむを得ない事情» (s : «第三十五条_選退任») : Prop :=
   s.«第三十五条_事前に届出をすることができないことについてやむを得ない事情がある» = true
@@ -170,7 +171,7 @@ inductive «第三十五条_役員の地位» where
 /-- 第一項第三号・第三項第三号: 「役員等」。会社 k の機関設計に応じ、代表する取締役、常務に従事する取締役
 又は監査役（監査等委員会設置会社にあつては代表する取締役、常務に従事する取締役又は監査等委員、指名委員会等
 設置会社にあつては常務に従事する取締役、代表執行役、執行役又は監査委員）の地位にある者。 -/
-@[provision "35/1/3", term "役員等（第三十五条）" en "officers, etc. (Article 35)"]
+@[provision "35/1/3", term "役員等" context "第三十五条" en "officers, etc. (Article 35)"]
 def «第三十五条_役員等» (k : «会社法».«会社») (ps : List «第三十五条_役員の地位») : Prop :=
   if «会社法».«指名委員会等設置会社» k then
     ∃ p ∈ ps, p ∈ [.«常務に従事する取締役», .«代表執行役», .«執行役», .«監査委員»]
@@ -284,7 +285,7 @@ inductive «第三十五条_子会社の行為» where
   deriving Repr, DecidableEq
 
 /-- 第一項第十二号・第三項第九号: 変更前の位置に復することが明らか（判断を要する事項）。 -/
-@[provision "35/1/12", term "変更前の位置に復することが明らか（子会社の位置の変更）"
+@[provision "35/1/12", term "変更前の位置に復することが明らか" context "子会社の位置の変更"
     en "clearly to return to the former location (subsidiary)" status "open"]
 def «第三十五条_子会社の変更前の位置に復することが明らか» (g : Bool) : Prop := g = true
 
@@ -347,6 +348,7 @@ structure «第三十五条_銀行の関係» where
   /-- 判断の日（新規事業分野開拓会社等の判断に用いる。）。 -/
   «第三十五条_銀行の関係の判断の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35/1/12", term "判断の日" paraphrase "新規事業分野開拓会社等" en "date of the determination"] «銀行法施行規則».«第三十五条_銀行の関係».«第三十五条_銀行の関係の判断の日»
 
 /-- 関係者。 -/
 @[provision "35/1/8"]
@@ -435,7 +437,7 @@ instance (r : «第三十五条_銀行の関係») (c : «主体») :
 
 /-- 新規事業分野開拓会社等（第十七条の二第十二項）: 特定子会社がその議決権を処分基準日までに処分しないため、処分
 基準日の翌日から新規事業分野開拓会社、事業再生会社又は地域活性化事業会社に該当しないものとされる会社。 -/
-@[provision "35/1/12", term "新規事業分野開拓会社等（第三十五条第一項）" en "new business field development companies, etc."]
+@[provision "35/1/12", term "新規事業分野開拓会社等" context "第三十五条第一項" en "new business field development companies, etc."]
 def «第三十五条_銀行の新規事業分野開拓会社等» (r : «第三十五条_銀行の関係») (c : «主体») : Prop :=
   ∃ i ∈ r.«第三十五条_銀行の投資先会社», i.«第十七条の二_投資先の主体».«番号» = c.«番号» ∧
     («第十七条の二第十二項_新規事業分野開拓会社に該当しない» r.«第三十五条_第十七条の二の関係» i
@@ -567,7 +569,7 @@ instance (r : «第三十五条_銀行の関係») (d c : «主体») :
 
 /-- 第一項第十五号: 「特殊関係者」。第十四条の十二各号に掲げる者のいずれかに該当する者（子会社及び新規事業分野
 開拓会社等又は事業再生会社（銀行の子会社であるものに限る。）の子法人等又は関連法人等を除く。）。 -/
-@[provision "35/1/15", term "特殊関係者（第三十五条第一項）" en "specially related person (Article 35(1))"]
+@[provision "35/1/15", term "特殊関係者" context "第三十五条第一項" en "specially related person (Article 35(1))"]
 def «第三十五条_銀行の特殊関係者» (r : «第三十五条_銀行の関係») (c : «主体») : Prop :=
   «第十四条の十二_特殊の関係のある者» («第三十五条_銀行の関係者» r)
       ⟨r.«第三十五条_第十七条の二の関係».«第十七条の二_当該銀行の事実», r.«第三十五条_銀行の子法人等の判断の事実»⟩ c ∧
@@ -616,6 +618,8 @@ structure «第三十五条_営業所についての行為» where
   /-- 種類の変更の後の営業所の業務の予定（種類の変更の場合に限つて問う。）。 -/
   «第三十五条_変更後の営業所の業務の予定» : «第九条_営業所の業務の予定»
   deriving Repr, DecidableEq
+attribute [provision "35/1/3_7", term "営業所の区分" paraphrase "第九条第一項第一号に規定する営業所" en "category of the business office"] «銀行法施行規則».«第三十五条_営業所についての行為».«第三十五条_営業所の区分»
+attribute [provision "35/1/4_3", term "変更後の営業所の区分" paraphrase "出張所の種類の変更" en "category of the business office after the change"] «銀行法施行規則».«第三十五条_営業所についての行為».«第三十五条_変更後の営業所の区分»
 
 /-- 第一項第七号・第七号の二: 営業時間の変更と、当該営業所に関する事実。 -/
 @[provision "35/1/7"]
@@ -630,6 +634,8 @@ structure «第三十五条_営業時間の変更» where
   /-- 当該営業時間の変更が営業所の種類の変更に伴うもの（第一項第三号の七・第三号の八の行為）であれば、その行為。 -/
   «第三十五条_営業時間の変更に伴う営業所の行為» : Option «第三十五条_営業所についての行為»
   deriving Repr, DecidableEq
+attribute [provision "35/1/7", term "営業時間を変更する営業所の区分" paraphrase "銀行の営業所（出張所を除く。）の全部又は一部" en "category of the business office whose business hours are changed"] «銀行法施行規則».«第三十五条_営業時間の変更».«第三十五条_営業時間を変更する営業所の区分»
+attribute [provision "35/1/7", term "営業時間以外の時間においてのみその業務を営むものの設置に係る" en "relates to the establishment of an office that operates only outside business hours"] «銀行法施行規則».«第三十五条_営業時間の変更».«第三十五条_営業時間以外の時間においてのみ業務を営むものの設置に係る»
 
 /-- 第一項第十五号〜第二十一号等: 議決権の取得若しくは保有又は会社の区分の変動と、その前後の関係。 -/
 @[provision "35/1/8"]
@@ -643,6 +649,9 @@ structure «第三十五条_議決権の変動» (ρ : Type) where
   /-- 法第十六条の二第四項（法第五十二条の二十三第三項）の認可を受けて取得し、又は保有したか。 -/
   «第三十五条_第四項の認可を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35/1/8", term "他の会社" en "other company concerned"] «銀行法施行規則».«第三十五条_議決権の変動».«第三十五条_対象の会社の番号»
+attribute [provision "35/1/8", term "第十七条の四第一項各号に掲げる事由" en "ground under the items of Article 17-4(1)"] «銀行法施行規則».«第三十五条_議決権の変動».«第三十五条_変動の事由»
+attribute [provision "35/1/9", term "法第十六条の二第四項の認可を受けて取得し、又は保有した" paraphrase "法第十六条の二第四項の認可を受けて" en "acquired or held the voting rights under authorization under Article 16-2(4) of the Act"] «銀行法施行規則».«第三十五条_議決権の変動».«第三十五条_第四項の認可を受けている»
 
 /-- 第一項第二十七号: 所属外国銀行の事由。 -/
 @[provision "35/1/27"]
@@ -720,6 +729,11 @@ structure «第三十五条_不祥事件の事実» where
   /-- 第十項第一号: 不祥事件の発生を銀行、銀行代理業者又は電子決済等取扱業者が知つた日。 -/
   «第三十五条_不祥事件の発生を知つた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35/9", term "行為を行つた者" paraphrase "次の各号のいずれかに該当する行為を行つた" en "person who committed the act"] «銀行法施行規則».«第三十五条_不祥事件の事実».«第三十五条_行為者»
+attribute [provision "35/9", term "次の各号のいずれかに該当する行為" en "act committed"] «銀行法施行規則».«第三十五条_不祥事件の事実».«第三十五条_行為»
+attribute [provision "35/1/38", term "業務の委託先において発生した" paraphrase "業務の委託先（第九項において「銀行等」という。）において不祥事件" en "occurred at an outsourcing contractor"] «銀行法施行規則».«第三十五条_不祥事件の事実».«第三十五条_業務の委託先において発生した»
+attribute [provision "35/1/38", term "当該銀行が委託する業務に係る" en "relates to business outsourced by the bank"] «銀行法施行規則».«第三十五条_不祥事件の事実».«第三十五条_当該銀行が委託する業務に係る»
+attribute [provision "35/10/1", term "不祥事件の発生を銀行、銀行代理業者又は電子決済等取扱業者が知つた日" en "date on which the bank, bank agent or electronic settlement handling service provider learned of the misconduct"] «銀行法施行規則».«第三十五条_不祥事件の事実».«第三十五条_不祥事件の発生を知つた日»
 
 /-- 第一項: 銀行について届出を要するかを問う一の事由の種類。 -/
 @[provision "35/1"]
@@ -795,6 +809,7 @@ structure «第三十五条第一項の事実» where
   /-- 第十八号: 国内の会社の判断に用いる法第十六条の四の事実（事由の後のもの）。 -/
   «第三十五条第一項_法第十六条の四の事実» : «第十六条の四の事実»
   deriving Repr, DecidableEq
+attribute [provision "35/1", term "届出の事由" context "第一項" paraphrase "法第五十三条第一項第八号に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第一項の事実».«第三十五条第一項_事由»
 
 /-- 第一項: 当該銀行。 -/
 @[provision "35/1"]
@@ -962,7 +977,7 @@ instance (o : «第三十五条_営業所についての行為») : Decidable (�
 @[provision "35/1/3_7"]
 def «第三十五条_出張所でない第九条第一項第一号の営業所» (o : «第三十五条_営業所についての行為») : Prop :=
   «第九条第一項第一号に規定する営業所» o.«第三十五条_第九条の営業所の設置等» ∧
-  ¬ «第八条の出張所» o.«第三十五条_第九条の営業所の設置等».«第九条_行為に係る営業所»
+  ¬ «第八条の出張所» («第九条_営業所を有する銀行» o.«第三十五条_第九条の営業所の設置等») o.«第三十五条_第九条の営業所の設置等».«第九条_行為に係る営業所»
 
 instance (o : «第三十五条_営業所についての行為») :
     Decidable («第三十五条_出張所でない第九条第一項第一号の営業所» o) := by
@@ -972,9 +987,11 @@ instance (o : «第三十五条_営業所についての行為») :
 規定する営業所（休日以外の日の営業時間の全部においてその業務を営む営業所）でないもの。 -/
 @[provision "35/1/3_7"]
 def «第三十五条_変更後が第一号及び第三号の営業所以外の営業所» (o : «第三十五条_営業所についての行為») : Prop :=
-  «第八条の営業所» o.«第三十五条_第九条の営業所の設置等».«第九条_種類の変更後の営業所» ∧
-  ¬ «第九条_休日又は営業時間以外の時間においてのみ営む» o.«第三十五条_変更後の営業所の業務の予定» ∧
-  ¬ «第九条_休日以外の日の営業時間の全部において営む» o.«第三十五条_変更後の営業所の業務の予定»
+  «第八条の営業所» («第九条_営業所を有する銀行» o.«第三十五条_第九条の営業所の設置等») o.«第三十五条_第九条の営業所の設置等».«第九条_種類の変更後の営業所» ∧
+  ¬ «第九条_休日又は営業時間以外の時間においてのみ営む» o.«第三十五条_第九条の営業所の設置等».«第九条_営業所を有する銀行の休日»
+      o.«第三十五条_変更後の営業所の業務の予定» ∧
+  ¬ «第九条_休日以外の日の営業時間の全部において営む» o.«第三十五条_第九条の営業所の設置等».«第九条_営業所を有する銀行の休日»
+      o.«第三十五条_変更後の営業所の業務の予定»
 
 instance (o : «第三十五条_営業所についての行為») :
     Decidable («第三十五条_変更後が第一号及び第三号の営業所以外の営業所» o) := by
@@ -1011,8 +1028,9 @@ def «第三十五条第一項第三号の八» (y : «第三十五条第一項�
    | .«営業所についての行為» o =>
        «第三十五条_営業所の行為の種類» o = .«種類の変更» ∧
          «第九条第一項第一号に規定する営業所» o.«第三十五条_第九条の営業所の設置等» ∧
-         «第八条の営業所» o.«第三十五条_第九条の営業所の設置等».«第九条_種類の変更後の営業所» ∧
-         ¬ «第九条_休日又は営業時間以外の時間においてのみ営む» o.«第三十五条_変更後の営業所の業務の予定» ∧
+         «第八条の営業所» («第九条_営業所を有する銀行» o.«第三十五条_第九条の営業所の設置等») o.«第三十五条_第九条の営業所の設置等».«第九条_種類の変更後の営業所» ∧
+         ¬ «第九条_休日又は営業時間以外の時間においてのみ営む» o.«第三十五条_第九条の営業所の設置等».«第九条_営業所を有する銀行の休日»
+      o.«第三十五条_変更後の営業所の業務の予定» ∧
          o.«第三十五条_変更後の営業所の区分» ≠ .«臨時若しくは巡回型の施設又は無人の設備である出張所»
    | _ => False) ∧
   ¬ «第三十五条第一項第三号の七» y ∧ ¬ «第三十五条第一項第四号の三» y
@@ -1646,7 +1664,7 @@ instance (y : «第三十五条第一項の事実») : Decidable («第三十五
 /-! ### 特定取引勘定（第二十八号・第二十九号） -/
 
 /-- 第二十八号: 軽微な変更（判断を要する事項）。 -/
-@[provision "35/1/28", term "軽微な変更（特定取引の書面事項）" en "minor change (trading account documents)" status "open"]
+@[provision "35/1/28", term "軽微な変更" context "特定取引の書面事項" en "minor change (trading account documents)" status "open"]
 def «第三十五条第一項第二十八号_軽微な変更» (g : Bool) : Prop := g = true
 
 instance (g : Bool) : Decidable («第三十五条第一項第二十八号_軽微な変更» g) := by
@@ -1809,7 +1827,7 @@ instance (g : Bool) : Decidable («第三十五条第九項第三号_重大な�
   unfold «第三十五条第九項第三号_重大な紛失»; infer_instance
 
 /-- 第九項第四号・第五号: 前各号に掲げる行為に準ずるもの（判断を要する事項）。 -/
-@[provision "35/9/5", term "前各号に掲げる行為に準ずるもの（不祥事件）" en "acts equivalent to the preceding items (misconduct)"
+@[provision "35/9/5", term "前各号に掲げる行為に準ずるもの" context "不祥事件" en "acts equivalent to the preceding items (misconduct)"
     status "open"]
 def «第三十五条第九項_準ずるもの» (g : Bool) : Prop := g = true
 
@@ -2054,6 +2072,7 @@ structure «第三十五条_銀行持株会社の関係» where
   /-- 判断の日（新規事業分野開拓会社等の判断に用いる。）。 -/
   «第三十五条_銀行持株会社の関係の判断の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "35/3/9", term "判断の日" paraphrase "新規事業分野開拓会社等" en "date of the determination"] «銀行法施行規則».«第三十五条_銀行持株会社の関係».«第三十五条_銀行持株会社の関係の判断の日»
 
 /-- 関係者。 -/
 @[provision "35/3/5"]
@@ -2150,7 +2169,7 @@ instance (r : «第三十五条_銀行持株会社の関係») (c : «主体») 
 
 /-- 新規事業分野開拓会社等（第三十四条の十六第十項）: 処分基準日の翌日から新規事業分野開拓会社、事業再生会社又は
 地域活性化事業会社に該当しないものとされる会社。 -/
-@[provision "35/3/9", term "新規事業分野開拓会社等（第三十五条第三項）"
+@[provision "35/3/9", term "新規事業分野開拓会社等" context "第三十五条第三項"
     en "new business field development companies, etc. (bank holding company)"]
 def «第三十五条_銀行持株会社の新規事業分野開拓会社等» (r : «第三十五条_銀行持株会社の関係») (c : «主体») : Prop :=
   ∃ i ∈ r.«第三十五条_銀行持株会社の投資先会社», i.«第十七条の二_投資先の主体».«番号» = c.«番号» ∧
@@ -2326,7 +2345,7 @@ instance (r : «第三十五条_銀行持株会社の関係») (d c : «主体»
 
 /-- 第三項第十二号: 「特殊関係者」。第三十四条の二十三各号に掲げる者のいずれかに該当する者（子会社及び新規事業分野開拓
 会社等又は事業再生会社（銀行持株会社の子会社であるものに限る。）の子法人等又は関連法人等を除く。）。 -/
-@[provision "35/3/12", term "特殊関係者（第三十五条第三項）" en "specially related person (Article 35(3))"]
+@[provision "35/3/12", term "特殊関係者" context "第三十五条第三項" en "specially related person (Article 35(3))"]
 def «第三十五条_銀行持株会社の特殊関係者» (r : «第三十五条_銀行持株会社の関係») (c : «主体») : Prop :=
   «第三十四条の二十三_銀行持株会社と特殊の関係のある会社» («第三十五条_銀行持株会社の関係者» r)
       r.«第三十五条_第三十四条の十六の関係».«第三十四条の十六_子法人等の判断の事実» («第三十五条_当該銀行持株会社» r) c ∧
@@ -2387,6 +2406,8 @@ structure «第三十五条_銀行持株会社に係る議決権の変動» wher
   /-- 第六号・第十二号: 法第五十二条の二十三第三項の認可を受けて取得し、又は保有したか。 -/
   «第三十五条第三項_法第五十二条の二十三第三項の認可を受けている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35/3/5", term "他の会社" en "other company concerned"] «銀行法施行規則».«第三十五条_銀行持株会社に係る議決権の変動».«第三十五条第三項_対象の会社の番号»
+attribute [provision "35/3/6", term "法第五十二条の二十三第三項の認可を受けて取得し、又は保有した" paraphrase "法第五十二条の二十三第三項の認可を受けて" en "acquired or held the voting rights under authorization under Article 52-23(3) of the Act"] «銀行法施行規則».«第三十五条_銀行持株会社に係る議決権の変動».«第三十五条第三項_法第五十二条の二十三第三項の認可を受けている»
 
 /-- 第三項: 銀行持株会社について届出を要するかを問う一の事由の種類。 -/
 @[provision "35/3/4"]
@@ -2431,6 +2452,7 @@ structure «第三十五条第三項の事実» where
   /-- 第十五号: 国内の会社の判断に用いる法第五十二条の二十四の事実（事由の前のもの）。 -/
   «第三十五条第三項_法第五十二条の二十四の事実» : «第五十二条の二十四の事実»
   deriving Repr, DecidableEq
+attribute [provision "35/3", term "届出の事由" context "第三項" paraphrase "法第五十三条第三項第九号に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第三項の事実».«第三十五条第三項_事由»
 
 /-- 第三項: 関係者。 -/
 @[provision "35/3"]
@@ -3198,6 +3220,7 @@ structure «第三十五条第二項の事実» where
   /-- 事由の種類。 -/
   «第三十五条第二項_事由» : «第三十五条第二項の事由の種類»
   deriving Repr, DecidableEq
+attribute [provision "35/2", term "届出の事由" context "第二項" paraphrase "法第五十三条第二項第七号に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第二項の事実».«第三十五条第二項_事由»
 
 /-- 第二項第一号: 定款又はこれに準ずる定めを変更した場合。 -/
 @[provision "35/2/1"]
@@ -3284,6 +3307,7 @@ structure «第三十五条第四項の事実» where
   /-- 事由の種類。 -/
   «第三十五条第四項_事由» : «第三十五条第四項の事由の種類»
   deriving Repr, DecidableEq
+attribute [provision "35/4", term "届出の事由" context "第四項" paraphrase "法第五十三条第四項に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第四項の事実».«第三十五条第四項_事由»
 
 /-- 第四項第一号: 定款又はこれに準ずる定めを変更した場合（銀行である銀行代理業者が変更した場合を除く。）。 -/
 @[provision "35/4/1"]
@@ -3401,6 +3425,8 @@ structure «第三十五条第五項の事実» where
   /-- 事由の種類。 -/
   «第三十五条第五項_事由» : «第三十五条第五項の事由の種類»
   deriving Repr, DecidableEq
+attribute [provision "35/5", term "金融機関の別" paraphrase "銀行等でない電子決済等取扱業者" en "type of financial institution"] «銀行法施行規則».«第三十五条第五項の事実».«第三十五条第五項_金融機関の別»
+attribute [provision "35/5", term "届出の事由" context "第五項" paraphrase "法第五十三条第五項に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第五項の事実».«第三十五条第五項_事由»
 
 /-- 第五項第一号: 定款又はこれに準ずる定めを変更した場合。 -/
 @[provision "35/5/1"]
@@ -3494,6 +3520,8 @@ structure «第三十五条第六項の事実» where
   /-- 事由の種類。 -/
   «第三十五条第六項_事由» : «第三十五条第六項の事由の種類»
   deriving Repr, DecidableEq
+attribute [provision "35/6", term "金融機関の種類" paraphrase "銀行等でない電子決済等代行業者" en "type of financial institution"] «銀行法施行規則».«第三十五条第六項の事実».«第三十五条第六項_金融機関の種類»
+attribute [provision "35/6", term "届出の事由" context "第六項" paraphrase "法第五十三条第六項に規定する内閣府令で定める場合" en "ground for notification"] «銀行法施行規則».«第三十五条第六項の事実».«第三十五条第六項_事由»
 
 /-- 第六項第一号: 定款又はこれに準ずる定めを変更した場合。 -/
 @[provision "35/6/1"]
@@ -3650,6 +3678,13 @@ structure «第三十五条第七項の届出書の事実» where
   /-- 第十項: 国民の祝日に関する法律に規定する休日の一覧（行政機関の休日の判断に用いる。）。 -/
   «第三十五条第十項_国民の祝日に関する法律の休日の一覧» : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»
   deriving Repr, DecidableEq
+attribute [provision "35/7", term "銀行主要株主であつた者である" paraphrase "銀行主要株主であつた者" en "is a former bank major shareholder"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_銀行主要株主であつた者である»
+attribute [provision "35/7", term "銀行持株会社であつた会社である" paraphrase "銀行持株会社であつた会社" en "is a former bank holding company"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_銀行持株会社であつた会社である»
+attribute [provision "35/7", term "届出をしようとする事由" paraphrase "法第五十三条第一項から第六項までの規定による届出" en "ground for the notification to be made"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_届出の事由»
+attribute [provision "35/7", term "届出をしようとする日" paraphrase "届出をしようとするときは" en "date on which the notification is to be made"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_届出をしようとする日»
+attribute [provision "35/7", term "届出書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification form is submitted"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_提出先»
+attribute [provision "35/7", term "届出書に添付した書面" paraphrase "理由書その他参考となるべき事項を記載した書面" en "documents attached to the notification form"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_添付した書面»
+attribute [provision "35/7", term "届出書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date of submission of the notification form"] «銀行法施行規則».«第三十五条第七項の届出書の事実».«第三十五条第七項_届出書を提出した日»
 
 /-- 第七項: 届出の根拠となる法第五十三条の項。 -/
 @[provision "35/7"]
@@ -3843,7 +3878,7 @@ def «第三十五条第七項_届出書の提出義務の内容» (x : «第三
 
 /-- 第七項: 銀行は、法第五十三条第一項の規定による届出をしようとするときは、届出書に理由書等を添付して金融庁長官等に提出
 しなければならない。 -/
-@[provision "35/7", term "届出書の提出（第三十五条第七項）" en "submission of a notification form (Article 35(7))"]
+@[provision "35/7", term "届出書の提出" context "第三十五条第七項" paraphrase "金融庁長官等に提出しなければならない" en "submission of a notification form"]
 def «第三十五条第七項_銀行の届出書の提出義務» (x : «第三十五条第七項の届出書の事実») : Option Deadline :=
   if «第三十五条第七項_銀行が届け出る» x then «第三十五条第七項_届出書の提出義務の内容» x else none
 
@@ -3966,7 +4001,7 @@ instance (x : «第三十五条第七項の届出書の事実») : Decidable («
   unfold «第三十五条第八項第六号»; split <;> infer_instance
 
 /-- 第八項: 次に掲げる届出は、半期ごとに一括して行うことができる。 -/
-@[provision "35/8", term "半期ごとの一括届出" en "semiannual consolidated notification"]
+@[provision "35/8", term "半期ごとに一括して行うことができる" en "may be made together on a semiannual basis"]
 def «第三十五条第八項_半期ごとに一括して行うことができる» (x : «第三十五条第七項の届出書の事実») : Prop :=
   «第三十五条第八項第一号» x ∨ «第三十五条第八項第二号» x ∨ «第三十五条第八項第三号» x ∨
     «第三十五条第八項第四号» x ∨ «第三十五条第八項第五号» x ∨ «第三十五条第八項第六号» x
@@ -4027,7 +4062,7 @@ def «第三十五条第十項_行政機関の休日» (x : «第三十五条第
 
 /-- 第十項: 次の各号に掲げる場合の届出は、当該各号に定める日から三十日以内に行わなければならない（末日が行政機関の休日に
 当たるときは、その翌日以後の最初の休日でない日まで）。 -/
-@[provision "35/10", term "届出の期限（第三十五条第十項）" en "deadline for notification (Article 35(10))"]
+@[provision "35/10", term "届出の期限" context "第三十五条第十項" paraphrase "当該各号に定める日から三十日以内" en "deadline for notification"]
 def «第三十五条第十項_届出の義務» (x : «第三十五条第七項の届出書の事実») : Option Deadline :=
   match «第三十五条第十項第一号に定める日» x, «第三十五条第十項第二号に定める日» x with
   | some d, _ => some (Deadline.withinRolled d «第三十五条第十項_届出の期間» («第三十五条第十項_行政機関の休日» x d))

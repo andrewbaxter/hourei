@@ -77,6 +77,10 @@ structure «第十条_委託契約の認可の申請» where
   /-- 第二号: 金融庁長官が、理由書のほかに記載を必要と認める事項があるか（判断を要する事項）。 -/
   «第十条_金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/1", term "認可を受けようとする行為" paraphrase "締結又は当該委託契約の終了の認可を受けようとする" en "act for which authorization is sought"] «銀行法施行規則».«第十条_委託契約の認可の申請».«第十条_認可を受けようとする行為»
+attribute [provision "10/1", term "認可申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for authorization was submitted"] «銀行法施行規則».«第十条_委託契約の認可の申請».«第十条_委託契約の認可申請書を提出した先»
+attribute [provision "10/1", term "認可申請書を提出した日" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出" en "date on which the application for authorization was submitted"] «銀行法施行規則».«第十条_委託契約の認可の申請».«第十条_委託契約の認可申請書を提出した日»
+attribute [provision "10/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application for authorization"] «銀行法施行規則».«第十条_委託契約の認可の申請».«第十条_委託契約の認可申請書に添付した書面»
 
 /-- 第二項第二号: 外国銀行代理業者（委託契約の締結の相手方）についての審査の事実。 -/
 @[provision "10/2/2"]
@@ -92,6 +96,9 @@ structure «第十条_外国銀行代理業者の審査の事実» where
   認められるか（判断を要する事項）。 -/
   «第十条_他に業務を営むことにより委託業務に支障を及ぼすおそれがあると認められる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2/2/2", term "委託業務を的確、公正かつ効率的に遂行するために必要な能力を有する" paraphrase "委託業務を的確、公正かつ効率的に遂行するために必要な能力を有し" en "has the ability necessary to perform the entrusted business properly, fairly and efficiently"] «銀行法施行規則».«第十条_外国銀行代理業者の審査の事実».«第十条_委託業務を的確公正かつ効率的に遂行するために必要な能力を有する»
+attribute [provision "10/2/2/2", term "社会的信用を有する" en "has social credibility"] «銀行法施行規則».«第十条_外国銀行代理業者の審査の事実».«第十条_外国銀行代理業者が社会的信用を有する»
+attribute [provision "10/2/2/3", term "他に業務を営むことによりその委託業務を適正かつ確実に営むことにつき支障を及ぼすおそれがあると認められる" paraphrase "支障を及ぼすおそれがあると認められない" en "is found likely to hinder the proper and secure performance of the entrusted business by conducting other business"] «銀行法施行規則».«第十条_外国銀行代理業者の審査の事実».«第十条_他に業務を営むことにより委託業務に支障を及ぼすおそれがあると認められる»
 
 /-- 区分等を定める命令第一条第一項（単体）: 銀行の自己資本の充実の状況が各表の非対象区分等に該当するか
 （同令は未符号化）。 -/
@@ -152,6 +159,11 @@ structure «第十条_委託契約の認可の審査» where
   /-- 第四項: 顧客に著しい影響を及ぼさないものであるかどうかを審査したか。 -/
   «第十条第四項_顧客に著しい影響を及ぼさないかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "10/2", term "審査をする者" paraphrase "金融庁長官等" en "person conducting the examination"] «銀行法施行規則».«第十条_委託契約の認可の審査».«第十条_審査をする者»
+attribute [provision "10/2/3", term "委託業務の健全かつ適切な運営を確保するための措置を講ずることができる" en "is able to take measures to ensure the sound and appropriate operation of the entrusted business"] «銀行法施行規則».«第十条_委託契約の認可の審査».«第十条_委託業務の健全かつ適切な運営を確保するための措置を講ずることができる»
+attribute [provision "10/2", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has examined whether the application conforms to the standards listed in paragraph 2"] «銀行法施行規則».«第十条_委託契約の認可の審査».«第十条第二項の基準に適合するかどうかを審査した»
+attribute [provision "10/3", term "第三十四条の三十七各号に掲げる事項に配慮した" paraphrase "第三十四条の三十七各号に掲げる事項に配慮する" en "has given consideration to the matters listed in the items of Article 34-37"] «銀行法施行規則».«第十条_委託契約の認可の審査».«第十条第三項_第三十四条の三十七各号に掲げる事項に配慮した»
+attribute [provision "10/4", term "顧客に著しい影響を及ぼさないものであるかどうかを審査した" paraphrase "顧客に著しい影響を及ぼさないものであるかどうかを審査する" en "has examined whether the termination will not significantly affect customers"] «銀行法施行規則».«第十条_委託契約の認可の審査».«第十条第四項_顧客に著しい影響を及ぼさないかどうかを審査した»
 
 /-! ## 定義語 -/
 
@@ -207,7 +219,7 @@ instance (x : «第十条_委託契約の認可の申請») : Decidable («第�
   unfold «第十条第一項第一号の書面を添付した»; infer_instance
 
 /-- 第二号: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
-@[provision "10/1/2", term "金融庁長官が必要と認める事項（委託契約の認可申請）"
+@[provision "10/1/2", term "金融庁長官が必要と認める事項" context "委託契約の認可申請"
     en "matters the Commissioner deems necessary (entrustment contract application)" status "open"]
 def «第十条第一項第二号_金融庁長官が必要と認める事項がある» (x : «第十条_委託契約の認可の申請») : Prop :=
   x.«第十条_金融庁長官が必要と認める事項がある» = true
@@ -237,8 +249,7 @@ instance (x : «第十条_委託契約の認可の申請») : Decidable («第�
 /-- 第一項: 銀行は、法第八条第三項の規定により委託契約の締結又は当該委託契約の終了の認可を受けようとする
 ときは、認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。認可を受けようとする
 ときの申請であり、締結又は終了の日までに（あらかじめ）提出する。 -/
-@[provision "10/1", term "委託契約の締結又は終了の認可申請書の提出義務"
-    en "duty to file the application for authorization of concluding or terminating an entrustment contract"]
+@[provision "10/1", term "委託契約の締結又は終了の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of concluding or terminating an entrustment contract"]
 def «第十条第一項の提出義務» (x : «第十条_委託契約の認可の申請») : Option Deadline :=
   if «第十条第一項の申請者» x then
     some (.inAdvanceOf x.«第十条_委託する旨の契約».«第八条第三項_契約を締結し又は終了しようとする日»)
@@ -279,8 +290,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第一号: 当該委託契約の締結が当該申請をした銀行の経営の健全性確保に資すると認められるものである
 （判断を要する事項）。 -/
-@[provision "10/2/1", term "委託契約の締結が経営の健全性確保に資すると認められる"
-    en "conclusion of the entrustment contract is found to contribute to sound management" status "open"]
+@[provision "10/2/1", term "委託契約の締結が当該申請をした銀行の経営の健全性確保に資すると認められる" en "conclusion of the entrustment contract is found to contribute to sound management" status "open"]
 def «第十条第二項第一号_経営の健全性確保に資すると認められる» (y : «第十条_委託契約の認可の審査») : Prop :=
   y.«第十条_委託契約の締結が経営の健全性確保に資すると認められる» = true
 
@@ -422,8 +432,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第二号イ: 外国銀行代理業者が、委託業務を遂行するために必要と認められる財産的基礎を有する者であること
 （判断を要する事項）。 -/
-@[provision "10/2/2/1", term "委託業務を遂行するために必要と認められる財産的基礎"
-    en "financial basis found necessary to perform the entrusted business" status "open"]
+@[provision "10/2/2/1", term "遂行するために必要と認められる財産的基礎を有する" en "has a financial basis found necessary to perform the entrusted business" status "open"]
 def «第十条第二項第二号イ» (y : «第十条_委託契約の認可の審査») : Prop :=
   y.«第十条_外国銀行代理業者».«第十条_委託業務を遂行するために必要と認められる財産的基礎を有する» = true
 
@@ -432,9 +441,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第二号ロ: 外国銀行代理業者が、人的構成等に照らして、委託業務を的確、公正かつ効率的に遂行するために必要な
 能力を有し、かつ、社会的信用を有する者であること（判断を要する事項）。 -/
-@[provision "10/2/2/2", term "委託業務を的確、公正かつ効率的に遂行するために必要な能力及び社会的信用"
-    en "ability to perform the entrusted business properly, fairly and efficiently, and social credibility"
-    status "open"]
+@[provision "10/2/2/2", term "委託業務を的確、公正かつ効率的に遂行するために必要な能力を有し、かつ、社会的信用を有する" en "has the ability necessary to perform the entrusted business properly, fairly and efficiently, and has social credibility" status "open"]
 def «第十条第二項第二号ロ» (y : «第十条_委託契約の認可の審査») : Prop :=
   y.«第十条_外国銀行代理業者».«第十条_委託業務を的確公正かつ効率的に遂行するために必要な能力を有する» = true ∧
   y.«第十条_外国銀行代理業者».«第十条_外国銀行代理業者が社会的信用を有する» = true
@@ -444,8 +451,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第二号ハ: 外国銀行代理業者が、他に業務を営むことによりその委託業務を適正かつ確実に営むことにつき支障を
 及ぼすおそれがあると認められない者であること（判断を要する事項）。 -/
-@[provision "10/2/2/3", term "他に業務を営むことにより委託業務に支障を及ぼすおそれ"
-    en "risk that other business hinders the entrusted business" status "open"]
+@[provision "10/2/2/3", term "他に業務を営むことによりその委託業務を適正かつ確実に営むことにつき支障を及ぼすおそれがあると認められない" en "is not found likely to hinder the proper and secure performance of the entrusted business by conducting other business" status "open"]
 def «第十条第二項第二号ハ» (y : «第十条_委託契約の認可の審査») : Prop :=
   y.«第十条_外国銀行代理業者».«第十条_他に業務を営むことにより委託業務に支障を及ぼすおそれがあると認められる» = false
 
@@ -481,7 +487,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第二項: 金融庁長官等は、前項の規定による委託契約の締結の認可の申請があつたときは、次に掲げる基準に適合する
 かどうかを審査するものとする。期限の定めはない。 -/
-@[provision "10/2", term "委託契約の締結の認可の審査" en "examination of authorization of an entrustment contract"]
+@[provision "10/2", term "委託契約の締結の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "examination of authorization of an entrustment contract"]
 def «第十条第二項の審査義務» (y : «第十条_委託契約の認可の審査») : Option Deadline :=
   if «第十条第二項_締結の認可の申請があつた» y then some .continuing else none
 
@@ -497,8 +503,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第三項: 前項第二号に掲げる基準に適合するか審査をするときは、第三十四条の三十七各号に掲げる事項に配慮する
 ものとする。前項の審査をする金融庁長官等の義務であり、期限の定めはない。 -/
-@[provision "10/3", term "外国銀行代理業者の審査における配慮"
-    en "considerations in examining the foreign bank agent"]
+@[provision "10/3", term "外国銀行代理業者の審査における配慮" paraphrase "第三十四条の三十七各号に掲げる事項に配慮するものとする" en "considerations in examining the foreign bank agent"]
 def «第十条第三項の配慮義務» (y : «第十条_委託契約の認可の審査») : Option Deadline :=
   if («第十条第二項の審査義務» y).isSome then some .continuing else none
 
@@ -535,8 +540,7 @@ instance (y : «第十条_委託契約の認可の審査») : Decidable («第�
 
 /-- 第四項: 金融庁長官等は、第一項の規定による委託契約の終了の認可の申請があつたときは、当該外国銀行代理業者の
 委託業務に関する顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする。期限の定めはない。 -/
-@[provision "10/4", term "委託契約の終了の認可の審査"
-    en "examination of authorization of termination of an entrustment contract"]
+@[provision "10/4", term "委託契約の終了の認可の審査" paraphrase "顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする" en "examination of authorization of termination of an entrustment contract"]
 def «第十条第四項の審査義務» (y : «第十条_委託契約の認可の審査») : Option Deadline :=
   if «第十条第四項_終了の認可の申請があつた» y then some .continuing else none
 

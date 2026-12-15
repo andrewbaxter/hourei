@@ -41,6 +41,8 @@ structure «権利の実行» where
   /-- 許可割賦販売業者が、権利の実行により不足することとなつた事実を知つた日。 -/
   «不足の事実を知つた日» : Date
   deriving Repr, DecidableEq
+attribute [provision "22/2", term "権利を実行した日" en "date on which the right was exercised"] «割賦販売法».«第二十二条».«権利の実行».«権利を実行した日»
+attribute [provision "22/1", term "事実を知つた日" en "date on which the operator learned of the shortfall"] «割賦販売法».«第二十二条».«権利の実行».«不足の事実を知つた日»
 
 /-- 権利の実行が営業保証金についてのものである。 -/
 @[provision "22/1"]
@@ -71,6 +73,10 @@ structure «第一項の事実» where
   /-- 第三項（第十六条第二項の準用）: 届出に供託物受入れの記載のある供託書の写しを添附したか。 -/
   «不足額の供託の届出に供託書の写しを添附した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "22/1", term "権利の実行後の営業保証金の供託物" paraphrase "営業保証金が第十七条第一項に規定する額に不足することとなつた" en "property remaining in the business security deposit after the exercise of the right"] «割賦販売法».«第二十二条».«第一項の事実».«実行後の営業保証金の供託物»
+attribute [provision "22/1", term "遅滞なく不足額を供託した" paraphrase "遅滞なく、その不足額を供託" en "has deposited the shortfall without delay"] «割賦販売法».«第二十二条».«第一項の事実».«不足額の供託が遅滞なくされた»
+attribute [provision "16/2", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date on which the deposit of the shortfall was notified to the Minister"] «割賦販売法».«第二十二条».«第一項の事実».«不足額の供託の届出の日»
+attribute [provision "16/2", term "供託物受入れの記載のある供託書の写しを添附した" paraphrase "供託物受入れの記載のある供託書の写しを添附して" en "has attached to the notification a copy of the deposit certificate stating receipt of the deposit"] «割賦販売法».«第二十二条».«第一項の事実».«不足額の供託の届出に供託書の写しを添附した»
 
 /-- 第一項: その不足額（第十七条第一項に規定する額から、実行後の営業保証金の供託物により充てた額を差し引いた額）。 -/
 @[provision "22/1"]
@@ -88,7 +94,7 @@ instance (b : «前払式割賦販売業者») (x : «第一項の事実») : De
   unfold «第一項の要件»; infer_instance
 
 /-- 第一項: …その事実を知つた日以後遅滞なく、その不足額を供託しなければならない。 -/
-@[provision "22/1", term "営業保証金の不足額の供託" en "deposit of the shortfall of the business security deposit"]
+@[provision "22/1", term "営業保証金の不足額の供託" paraphrase "不足額を供託しなければならない" en "deposit of the shortfall of the business security deposit"]
 def «第一項の義務» (b : «前払式割賦販売業者») (x : «第一項の事実») : Option Deadline :=
   if «第一項の要件» b x then some .withoutDelay else none
 
@@ -123,7 +129,7 @@ instance («日» : Date) (b : «前払式割賦販売業者») (x : «第一項
 
 /-- 第三項: 第十六条第二項の規定は第一項の規定により供託する場合に準用する。許可割賦販売業者は、不足額を供託したとき
 は、供託書の写しを添附して、その旨を経済産業大臣に届け出なければならない（期限の定めはない。）。 -/
-@[provision "22/3", applies "16/2", term "不足額の供託の届出" en "notification of the deposit of the shortfall"]
+@[provision "22/3", applies "16/2", term "不足額の供託の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of the deposit of the shortfall"]
 def «第三項_第十六条第二項の準用» («日» : Date) (b : «前払式割賦販売業者») (x : «第一項の事実») :
     Option Deadline :=
   if «第一項の要件» b x ∧ «不足額を供託した» «日» x then some .continuing else none
@@ -162,6 +168,11 @@ structure «第二項の事実» where
   /-- 第三項（第十八条の四第二項の準用）: 届出の書面に添附した書類（措置とその書類の組）。 -/
   «新たな措置の届出に添附した書類» : List («第十八条の三».«前受金保全措置» × «第十八条の四».«書類»)
   deriving Repr, DecidableEq
+attribute [provision "22/2", term "当該前受金保全措置により前払式割賦販売の契約によつて生じた債務の弁済に充てることができる額" en "amount available under the advance payment security measures to pay debts arising from prepaid installment sale contracts after the exercise of the right"] «割賦販売法».«第二十二条».«第二項の事実».«実行後に措置により充てることができる額»
+attribute [provision "22/2", term "新たに講じた前受金保全措置" paraphrase "新たに前受金保全措置を講じ" en "advance payment security measure newly taken for the shortfall"] «割賦販売法».«第二十二条».«第二項の事実».«新たに講じた前受金保全措置»
+attribute [provision "22/2", term "その旨を届け出た日" paraphrase "その旨を経済産業大臣に届け出" en "date on which the new measure was notified to the Minister"] «割賦販売法».«第二十二条».«第二項の事実».«新たな措置の届出の日»
+attribute [provision "22/2", term "書面で届け出た" paraphrase "書面で、その旨を経済産業大臣に届け出" en "has made the notification in writing"] «割賦販売法».«第二十二条».«第二項の事実».«新たな措置の届出を書面でした»
+attribute [provision "22/2", term "遅滞なく新たに前受金保全措置を講じて届け出た" paraphrase "遅滞なく、その不足額について新たに前受金保全措置を講じ" en "has taken the new measure and notified it without delay"] «割賦販売法».«第二十二条».«第二項の事実».«新たな措置の届出が遅滞なくされた»
 
 /-- 第二項: 権利の実行が前受業務保証金（許可割賦販売業者又は受託者が供託したもの）についてのものである。 -/
 @[provision "22/2"]
@@ -202,8 +213,7 @@ def «第二項_不足額» (b : «前払式割賦販売業者») (x : «第二�
 
 /-- 第二項: …その事実を知つた日以後遅滞なく、その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に
 届け出なければならない。 -/
-@[provision "22/2", term "前受金保全措置の不足額についての新たな措置と届出"
-    en "new measures for the shortfall of advance payment security and notification"]
+@[provision "22/2", term "前受金保全措置の不足額についての新たな措置と届出" paraphrase "その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に届け出なければならない" en "new measures for the shortfall of advance payment security and notification"]
 def «第二項の義務» (b : «前払式割賦販売業者») (x : «第二項の事実») : Option Deadline :=
   if «第二項の要件» b x then some .withoutDelay else none
 
@@ -233,8 +243,7 @@ instance («日» : Date) (b : «前払式割賦販売業者») (x : «第二項
 
 /-- 第三項: 第十八条の四第二項の規定は、前項の規定による届出に準用する。新たな前受金保全措置 m について、前受業務保証金の
 供託であるときは供託書の写しを、供託委託契約の締結であるときは契約書の写しを、届出の書面に添附しなければならない。 -/
-@[provision "22/3", applies "18_4/2", term "不足額についての措置の届出の添附書類"
-    en "documents attached to the notification of new measures for the shortfall"]
+@[provision "22/3", applies "18_4/2", term "不足額についての措置の届出の添附書類" paraphrase "書面に添附しなければならない" en "documents attached to the notification of new measures for the shortfall"]
 def «第三項_第十八条の四第二項の準用» (b : «前払式割賦販売業者») (x : «第二項の事実»)
     (m : «第十八条の三».«前受金保全措置») : Option Deadline :=
   if «第二項の要件» b x ∧ x.«新たな措置の届出の日».isSome = true ∧ m ∈ x.«新たに講じた前受金保全措置» then

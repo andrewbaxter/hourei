@@ -51,6 +51,12 @@ structure «第五十二条の七十二の苦情の解決の申立て» where
   /-- 機関が当該加入銀行業関係業者に対し、苦情の内容を通知してその迅速な処理を求めたか。 -/
   «第五十二条の七十二_業者に苦情の内容を通知し迅速な処理を求めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_72/1", term "苦情の相手方である業者" paraphrase "当該加入銀行業関係業者" en "operator against which the complaint is made"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_苦情の相手方である業者の番号»
+attribute [provision "52_72/1", term "申立人が加入銀行業関係業者の顧客である" paraphrase "加入銀行業関係業者の顧客から" en "was filed by a customer of the member operator"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_申立人が当該業者の顧客である»
+attribute [provision "52_72/1", term "相談に応じた" paraphrase "その相談に応じ" en "has been responded to with consultation"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_相談に応じた»
+attribute [provision "52_72/1", term "当該顧客に必要な助言をした" paraphrase "当該顧客に必要な助言をし" en "has led to necessary advice being given to the customer"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_顧客に必要な助言をした»
+attribute [provision "52_72/1", term "当該銀行業務等関連苦情に係る事情を調査した" paraphrase "当該銀行業務等関連苦情に係る事情を調査する" en "has led to an investigation of the circumstances of the complaint"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_苦情に係る事情を調査した»
+attribute [provision "52_72/1", term "当該銀行業務等関連苦情の内容を通知してその迅速な処理を求めた" paraphrase "当該銀行業務等関連苦情の内容を通知してその迅速な処理を求めなければならない" en "has led to the member operator being notified of the complaint and asked to handle it promptly"] «銀行法».«第五十二条の七十二の苦情の解決の申立て».«第五十二条の七十二_業者に苦情の内容を通知し迅速な処理を求めた»
 
 /-! ## 第一項 -/
 
@@ -83,8 +89,7 @@ instance (x : «第五十二条の七十二の苦情の解決の申立て») :
 あつたときは、その相談に応じ、当該顧客に必要な助言をし、当該銀行業務等関連苦情に係る事情を調査する
 とともに、当該加入銀行業関係業者に対し、当該銀行業務等関連苦情の内容を通知してその迅速な処理を求め
 なければならない。期限の定めがないので、申立てがあつた時からの継続的な義務とする。 -/
-@[provision "52_72/1", term "指定紛争解決機関による苦情処理手続の義務"
-    en "duty of a designated dispute resolution organization to handle complaints"]
+@[provision "52_72/1", term "指定紛争解決機関による苦情処理手続の義務" paraphrase "当該銀行業務等関連苦情の内容を通知してその迅速な処理を求めなければならない" en "duty of a designated dispute resolution organization to handle complaints"]
 def «第五十二条の七十二_苦情処理の義務» (x : «第五十二条の七十二の苦情の解決の申立て») :
     Option Deadline :=
   if «指定紛争解決機関» x.«第五十二条の七十二_申立てを受けた機関» ∧

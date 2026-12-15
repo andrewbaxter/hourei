@@ -33,6 +33,7 @@ structure «第五十条後段の事実» where
   /-- 提供を受けた者が、提供をした者の違反行為の情を知つていたか。 -/
   «違反行為の情を知つていた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "50/1", term "情を知つていた" paraphrase "情を知つて" en "knew the circumstances of the violation"] «割賦販売法».«第五十条後段の事実».«違反行為の情を知つていた»
 
 /-- 第一項: 一件の違反行為。号又は後段ごとに、その判断に必要な事実を持つ。 -/
 @[provision "50/1"]
@@ -109,7 +110,7 @@ instance (x : «第五十条後段の事実») : Decidable («第一項後段» 
 /-! ## 第一項 罰則 -/
 
 /-- 第一項: 次の各号のいずれかに該当する場合、又は後段に該当する場合（罪が成立する。）。 -/
-@[provision "50/1", term "第五十条の罪" en "offence under Article 50"]
+@[provision "50/1", term "第五十条の罪" paraphrase "二年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する" en "offence under Article 50"]
 def «第一項の罪» (a : «第五十条の違反行為») : Prop :=
   match a with
   | .«第一号» x => «第一項第一号» x

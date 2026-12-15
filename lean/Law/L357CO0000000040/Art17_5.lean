@@ -265,6 +265,8 @@ structure «第十七条の五_従たる営業所等» where
   /-- 従たる営業所等の所在地を管轄する財務局等（福岡財務支局の管轄区域内にあれば福岡財務支局）。 -/
   «第十七条の五_従たる営業所等の所在地を管轄する財務局等» : «第十七条の二_財務局等»
   deriving Repr, DecidableEq
+attribute [provision "17_5/2", term "従たる営業所等の番号" paraphrase "従たる営業所等" en "number of the secondary business office, etc."] «銀行法施行令».«第十七条の五_従たる営業所等».«第十七条の五_従たる営業所等の番号»
+attribute [provision "17_5/2", term "従たる営業所等の所在地を管轄する財務局長" en "director of the local finance bureau with jurisdiction over the location of the secondary business office, etc."] «銀行法施行令».«第十七条の五_従たる営業所等».«第十七条の五_従たる営業所等の所在地を管轄する財務局等»
 
 /-- 長官権限の行使の相手方。 -/
 @[provision "17_5/2"]
@@ -301,6 +303,11 @@ structure «第十七条の五の長官権限の行使» where
   /-- 第三項: 第二項の規定により先に行つた検査等。 -/
   «第十七条の五_前項の規定により先に行つた検査等» : List «第十七条の五_先に行つた検査等»
   deriving Repr, DecidableEq
+attribute [provision "17_5/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の五の長官権限の行使».«第十七条の五_行使する長官権限»
+attribute [provision "17_5/1", term "権限に係る者" paraphrase "電子決済等代行業者" en "person to whom the authority relates"] «銀行法施行令».«第十七条の五の長官権限の行使».«第十七条の五_権限に係る者»
+attribute [provision "17_5/1", term "主たる営業所等の所在地" paraphrase "主たる営業所又は事務所" en "location of the principal business office, etc."] «銀行法施行令».«第十七条の五の長官権限の行使».«第十七条の五_主たる営業所等の所在地»
+attribute [provision "17_5/3", term "権限の相手方" paraphrase "当該主たる営業所等又は当該従たる営業所等以外の従たる営業所等" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の五の長官権限の行使».«第十七条の五_権限の相手方»
+attribute [provision "17_5/4", term "金融庁長官の指定する" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の五の長官権限の行使».«第十七条の五_金融庁長官の指定するものである»
 
 /-! ## 第一項・第四項 -/
 
@@ -315,8 +322,7 @@ instance (x : «第十七条の五の長官権限の行使») : Decidable («第
 
 /-- 第一項本文: 登録申請者又は電子決済等代行業者に係る長官権限のうち第一項各号に掲げるもの（第四項の指定する
 ものを除く。）は、主たる営業所等の所在地を管轄する財務局長等に委任する。 -/
-@[provision "17_5/1", term "電子決済等代行業者等に係る長官権限の財務局長等への委任"
-    en "delegation of Commissioner's authority over electronic payment intermediaries to bureau chiefs", defines part «銀行法».«政令による再委任»]
+@[provision "17_5/1", term "電子決済等代行業者等に係る長官権限の財務局長等への委任" paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては福岡財務支局長、当該登録申請者又は電子決済等代行業者が国内に営業所又は事務所を有しない場合にあつては関東財務局長）に委任する" en "delegation of Commissioner's authority over electronic payment intermediaries to bureau chiefs", defines part «銀行法».«政令による再委任»]
 def «第十七条の五第一項_財務局長等に委任される» (x : «第十七条の五の長官権限の行使») : Prop :=
   «第十七条の五_登録申請者又は電子決済等代行業者» x.«第十七条の五_権限に係る者» ∧
   «第十七条の五第一項各号に掲げる長官権限» x.«第十七条の五_行使する長官権限» ∧
@@ -386,7 +392,7 @@ instance (x : «第十七条の五の長官権限の行使») (a : «第十七�
 
 /-- 第三項: 検査等を行つた財務局長又は福岡財務支局長が、当該電子決済等代行業者の主たる営業所等又は当該従たる営業所
 等以外の従たる営業所等に対して検査等の必要を認めた（判断）。 -/
-@[provision "17_5/3", term "検査等の必要を認めたとき（第十七条の五）"
+@[provision "17_5/3", term "検査等の必要を認めたとき" context "第十七条の五"
     en "when deemed necessary to conduct inspections, etc. (Article 17-5)" status "open"]
 def «第十七条の五第三項_検査等の必要を認めた» (e : «第十七条の五_先に行つた検査等») : Prop :=
   e.«第十七条の五_主たる営業所等又は他の従たる営業所等に対して検査等の必要を認めた» = true
@@ -446,7 +452,7 @@ instance (x : «第十七条の五の長官権限の行使») (a : «第十七�
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更
 したときも、同様とする。期限の定めはない。指定に関する一の行為と告示の事実は第十七条の二第五項の型で受け取る。 -/
-@[provision "17_5/5", term "指定の告示（第十七条の五）" en "public notice of designation (Article 17-5)"]
+@[provision "17_5/5", term "指定の告示" context "第十七条の五" paraphrase "その旨を告示する" en "public notice of designation"]
 def «第十七条の五第五項_告示義務» (y : «第十七条の二第五項_指定の事実») : Option Deadline :=
   if y.«第十七条の二第五項_行為» = .«行為なし» then none else some .continuing
 

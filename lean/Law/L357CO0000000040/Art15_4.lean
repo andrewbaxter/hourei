@@ -59,6 +59,7 @@ structure «第十五条の四の取引又は行為の事実» where
   /-- 取引又は行為の類型。 -/
   «第十五条の四の取引又は行為の類型» : «第十五条の四の取引又は行為の類型»
   deriving Repr, DecidableEq
+attribute [provision "15_4/1", term "政令で定める取引又は行為" en "type of transaction or act specified by Cabinet Order"] «銀行法施行令».«第十五条の四の取引又は行為の事実».«第十五条の四の取引又は行為の類型»
 
 /-- 取引又は行為の前の関係者（法第五十二条の九の事実による。）。 -/
 @[provision "15_4/1"]
@@ -78,7 +79,7 @@ def «第十五条の四_当該株主になろうとする者» (x : «第十五
     (fun p => p.«番号» == x.«第十五条の四の主要株主認可等の事実».«主要株主基準値以上の議決権の保有者となる者の番号»)
 
 /-- 第一項第二号: 当該株主になろうとする者が会社である（「当該会社」）。 -/
-@[provision "15_4/1/2", term "当該会社（銀行主要株主）" en "the company concerned (bank major shareholder)"]
+@[provision "15_4/1/2", term "当該会社" context "銀行主要株主" en "the company concerned (bank major shareholder)"]
 def «第十五条の四_当該会社である» (x : «第十五条の四の取引又は行為の事実») : Prop :=
   ∃ p ∈ «第十五条の四_当該株主になろうとする者» x, «会社» p
 
@@ -88,7 +89,7 @@ instance (x : «第十五条の四の取引又は行為の事実») : Decidable 
 /-! ## 第一号 会社等の議決権の取得 -/
 
 /-- 第一項第一号括弧書: 担保権の実行による株式又は持分の取得その他の内閣府令で定める事由（委任事項）。 -/
-@[provision "15_4/1/1", term "担保権の実行による株式又は持分の取得その他の内閣府令で定める事由（第十五条の四）"
+@[provision "15_4/1/1", term "担保権の実行による株式又は持分の取得その他の内閣府令で定める事由" context "第十五条の四"
     en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares or equity by enforcement of a security interest (Art. 15-4)"
     status "delegated"]
 def «第十五条の四_内閣府令で定める事由» (x : «第十五条の四の取引又は行為の事実») : Prop :=
@@ -157,7 +158,7 @@ instance (x : «第十五条の四の取引又は行為の事実») :
 
 /-- 第一項: 法第五十二条の九第一項第三号に規定する政令で定める取引又は行為は、次に掲げる取引又は行為
 （第一号から第四号まで）とする。 -/
-@[provision "15_4/1", term "政令で定める取引又は行為（第十五条の四）"
+@[provision "15_4/1", term "政令で定める取引又は行為" context "第十五条の四"
     en "transactions or acts specified by Cabinet Order (Art. 15-4)"]
 def «第十五条の四第一項の取引又は行為» (x : «第十五条の四の取引又は行為の事実») : Prop :=
   «第十五条の四第一号の取得» x ∨ «第十五条の四第二号の合併» x ∨

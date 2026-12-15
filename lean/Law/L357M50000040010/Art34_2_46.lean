@@ -59,6 +59,13 @@ structure «第三十四条の二の四十六_延期の承認の事実» where
   /-- 第二項: 承認により延期された提出の期限（承認の内容）。 -/
   «第三十四条の二の四十六_承認により延期された提出の期限» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_2_46/3", term "承認申請書の提出先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_承認申請書を提出した先»
+attribute [provision "34_2_46/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_承認申請書を提出した日»
+attribute [provision "34_2_46/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_承認申請書に理由書を添付した»
+attribute [provision "34_2_46/4", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has examined whether there are unavoidable reasons for the postponement"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_延期の理由を審査した»
+attribute [provision "34_2_46/2", term "承認をした者" paraphrase "承認を受けて、当該提出を延期する" en "person who gave the approval"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_延期を承認した者»
+attribute [provision "34_2_46/2", term "承認を受けた日" paraphrase "承認を受けて、当該提出を延期する" en "date on which the approval was received"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_延期の承認を受けた日»
+attribute [provision "34_2_46/2", term "延期された提出の期限" paraphrase "当該提出を延期する" en "postponed submission deadline"] «銀行法施行規則».«第三十四条の二の四十六_延期の承認の事実».«第三十四条の二の四十六_承認により延期された提出の期限»
 
 /-- 第二項: 提出の延期の承認を受けようとするかの別。受けようとするときは、その事実を伴う。 -/
 @[provision "34_2_46/2"]
@@ -88,6 +95,11 @@ structure «第三十四条の二の四十六の報告書の事実» where
   /-- 第二項〜第四項: 提出の延期の承認。 -/
   «第三十四条の二の四十六_延期の承認» : «第三十四条の二の四十六_延期の承認の別»
   deriving Repr, DecidableEq
+attribute [provision "34_2_46/1", term "事業年度の末日" paraphrase "事業年度経過後三月以内" en "last day of the business year"] «銀行法施行規則».«第三十四条の二の四十六の報告書の事実».«第三十四条の二の四十六_事業年度の末日»
+attribute [provision "34_2_46/1", term "報告書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の二の四十六の報告書の事実».«第三十四条の二の四十六_報告書を提出した先»
+attribute [provision "34_2_46/2", term "本店の所在地を管轄する財務局長" en "Director-General of the Local Finance Bureau with jurisdiction over the location of the head office"] «銀行法施行規則».«第三十四条の二の四十六の報告書の事実».«第三十四条の二の四十六_本店の所在地を管轄する財務局等»
+attribute [provision "34_2_46/2", term "報告書の受理が金融庁長官の指定するものである" paraphrase "令第十七条の二の規定により" en "the receipt of the report is one designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二の四十六の報告書の事実».«第三十四条の二の四十六_報告書の受理が金融庁長官の指定するものである»
+attribute [provision "34_2_46/2", term "提出の延期の承認" paraphrase "承認を受けて、当該提出を延期する" en "approval of postponement of submission"] «銀行法施行規則».«第三十四条の二の四十六の報告書の事実».«第三十四条の二の四十六_延期の承認»
 
 /-! ## 外国銀行代理銀行 -/
 
@@ -116,7 +128,7 @@ instance (x : «第三十四条の二の四十六の報告書の事実») :
   unfold «第三十四条の二の四十六_法第五十二条の五十第一項の報告書を提出すべき»; infer_instance
 
 /-- 第一項: 報告書の提出の期間（事業年度経過後三月以内）。 -/
-@[provision "34_2_46/1", term "事業年度経過後三月以内（外国銀行代理業務に関する報告書）"
+@[provision "34_2_46/1", term "事業年度経過後三月以内" context "外国銀行代理業務に関する報告書"
     en "within three months after the end of the business year (report on foreign bank agency services)"]
 def «第三十四条の二の四十六第一項の提出期間» : Period := .months 3
 
@@ -155,7 +167,7 @@ def «第三十四条の二の四十六第二項の承認をする者» (x : «�
   else .«金融庁長官»
 
 /-- 第二項: やむを得ない理由により第一項に規定する期間内に報告書の提出をすることができない（判断を要する。）。 -/
-@[provision "34_2_46/2", term "やむを得ない理由（外国銀行代理業務に関する報告書の提出の延期）"
+@[provision "34_2_46/2", term "やむを得ない理由" context "外国銀行代理業務に関する報告書の提出の延期"
     en "unavoidable reason (postponement of the report on foreign bank agency services)" status "open"]
 def «第三十四条の二の四十六_提出できないやむを得ない理由» (a : «第三十四条の二の四十六_延期の承認の事実») :
     Prop :=
@@ -168,8 +180,7 @@ instance (a : «第三十四条の二の四十六_延期の承認の事実») :
 /-- 第二項: 外国銀行代理銀行は、やむを得ない理由により前項に規定する期間内に外国銀行代理業務に関する報告書の
 提出をすることができない場合には、あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、当該提出を
 延期することができる。延期が認められる。 -/
-@[provision "34_2_46/2", term "外国銀行代理業務に関する報告書の提出の延期"
-    en "postponement of submission of the report on foreign bank agency services"]
+@[provision "34_2_46/2", term "外国銀行代理業務に関する報告書の提出の延期" paraphrase "当該提出を延期することができる" en "postponement of submission of the report on foreign bank agency services"]
 def «第三十四条の二の四十六第二項の延期が認められる» (x : «第三十四条の二の四十六の報告書の事実») : Prop :=
   «第三十四条の二の四十六_外国銀行代理銀行である» x ∧
   (match x.«第三十四条の二の四十六_延期の承認» with
@@ -198,7 +209,7 @@ def «第三十四条の二の四十六の提出の期限» (x : «第三十四�
   | .«承認を受けようとしない» => «第三十四条の二の四十六第一項の期間の末日» x
 
 /-- 第一項: 報告書は、別紙様式第十号の二の二により作成する（様式の内容は本文データなし）。 -/
-@[provision "34_2_46/1", term "別紙様式第十号の二の二（外国銀行代理業務に関する報告書）"
+@[provision "34_2_46/1", term "別紙様式第十号の二の二" context "外国銀行代理業務に関する報告書"
     en "Appended Form No. 10-2-2 (report on foreign bank agency services)", defines «銀行法».«第五十二条の二の十_報告書が内閣府令で定めるところにより作成»]
 def «第三十四条の二の四十六_別紙様式第十号の二の二による» (x : «第三十四条の二の四十六の報告書の事実») : Prop :=
   x.«第三十四条の二の四十六_別紙様式第十号の二の二により作成した» = true
@@ -210,8 +221,7 @@ instance (x : «第三十四条の二の四十六の報告書の事実») :
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の五十第一項の規定による外国銀行代理業務に関する
 報告書は、別紙様式第十号の二の二により作成し、事業年度経過後三月以内（第二項の延期が認められるときは延期された
 期限まで）に金融庁長官等に提出しなければならない。 -/
-@[provision "34_2_46/1", term "外国銀行代理業務に関する報告書の金融庁長官等への提出"
-    en "submission of the report on foreign bank agency services to the Commissioner etc."]
+@[provision "34_2_46/1", term "外国銀行代理業務に関する報告書の金融庁長官等への提出" paraphrase "事業年度経過後三月以内に金融庁長官等に提出しなければならない" en "submission of the report on foreign bank agency services to the Commissioner etc."]
 def «第三十四条の二の四十六第一項の提出義務» (x : «第三十四条の二の四十六の報告書の事実») : Option Deadline :=
   if «第三十四条の二の四十六_法第五十二条の五十第一項の報告書を提出すべき» x then
     some (.between x.«第三十四条の二の四十六_事業年度の末日» («第三十四条の二の四十六の提出の期限» x))
@@ -247,8 +257,7 @@ instance (x : «第三十四条の二の四十六の報告書の事実») :
 
 /-- 第三項: 外国銀行代理銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁
 長官等に提出しなければならない。承認を受けるべき第一項の期間の末日に先立つて（あらかじめ）提出する。 -/
-@[provision "34_2_46/3", term "外国銀行代理業務に関する報告書の提出の延期の承認申請書の提出"
-    en "filing of the application for approval of postponement of the report on foreign bank agency services"]
+@[provision "34_2_46/3", term "外国銀行代理業務に関する報告書の提出の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "filing of the application for approval of postponement of the report on foreign bank agency services"]
 def «第三十四条の二の四十六第三項の承認申請書の提出義務» (x : «第三十四条の二の四十六の報告書の事実») :
     Option Deadline :=
   if «第三十四条の二の四十六第三項_承認を受けようとする» x then
@@ -302,8 +311,7 @@ instance (x : «第三十四条の二の四十六の報告書の事実») :
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした外国銀行代理銀行が第二項の
 規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする。期限の
 定めはない。 -/
-@[provision "34_2_46/4", term "外国銀行代理業務に関する報告書の提出の延期の承認の審査"
-    en "examination of an application for postponement of the report on foreign bank agency services"]
+@[provision "34_2_46/4", term "外国銀行代理業務に関する報告書の提出の延期の承認の審査" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for postponement of the report on foreign bank agency services"]
 def «第三十四条の二の四十六第四項の審査義務» (x : «第三十四条の二の四十六の報告書の事実») : Option Deadline :=
   if «第三十四条の二の四十六第四項_承認の申請があつた» x then some .continuing else none
 

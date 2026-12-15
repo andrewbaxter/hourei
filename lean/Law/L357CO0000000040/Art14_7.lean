@@ -109,8 +109,7 @@ instance (x : «第十四条の七の事実») (y : «特殊関係者の判定�
 
 /-- 第一項: 法第五十二条の二の八に規定する政令で定める特殊の関係のある者（所属外国銀行と特殊の関係のある者）は、
 次に掲げる者とする。 -/
-@[provision "14_7/1", term "所属外国銀行と政令で定める特殊の関係のある者（施行令）"
-    en "person in a special relationship with the principal foreign bank (Cabinet Order Article 14-7)", defines «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»]
+@[provision "14_7/1", term "政令で定める特殊の関係のある者" context "所属外国銀行" en "person in a special relationship with the principal foreign bank specified by Cabinet Order", defines «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»]
 def «所属外国銀行と特殊の関係のある者» (x : «第十四条の七の事実») (y : «特殊関係者の判定に関係する者») :
     Prop :=
   «第十四条の七第一号に掲げる者» x y ∨ «第十四条の七第二号に掲げる者» x y ∨

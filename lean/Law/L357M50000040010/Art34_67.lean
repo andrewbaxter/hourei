@@ -38,6 +38,7 @@ structure «第三十四条の六十七の事実» where
   /-- 提出期間の末日の判断に用いる行政機関の休日（行政機関の休日に関する法律第一条）の一覧。 -/
   «第三十四条の六十七_行政機関の休日» : List Date
   deriving Repr, DecidableEq
+attribute [provision "34_67/1", term "行政機関の休日" paraphrase "起算して三月以内に提出しなければならない" en "holidays of administrative organs"] «銀行法施行規則».«第三十四条の六十七の事実».«第三十四条の六十七_行政機関の休日»
 
 /-- 第一項: 指定申請書の提出期間（三月）。 -/
 @[provision "34_67/1"]
@@ -61,7 +62,7 @@ def «第三十四条の六十七_提出期限» (x : «第三十四条の六十
 
 /-- 第一項: 法第五十二条の六十三第一項の指定申請書は、業務規程等を交付し、又は送付した日から起算して三月以内に
 提出しなければならない。申請をする（申請の日がある）場合に生じ、交付・送付の日からその期間の末日までに提出する。 -/
-@[provision "34_67/1", term "指定申請書の提出期間" en "time limit for submitting the application for designation"]
+@[provision "34_67/1", term "指定申請書の提出期間" paraphrase "業務規程等を交付し、又は送付した日から起算して三月以内" en "time limit for submitting the application for designation"]
 def «第三十四条の六十七の提出義務» (x : «第三十四条の六十七の事実») : Option Deadline :=
   if («第三十四条の六十七_意見聴取の手続» x).«申請者».«申請の日».isSome then
     («第三十四条の六十七_業務規程等を交付し又は送付した日» x).map fun d =>

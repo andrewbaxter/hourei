@@ -62,6 +62,8 @@ structure «第十四条の十一の二十九_過去の外貨預金等の締結�
   /-- その契約の締結の日。 -/
   «第十四条の十一の二十九_過去の外貨預金等の締結の日» : Date
   deriving Repr, DecidableEq
+attribute [provision "14_11_29/2", term "情報の提供を要しない旨の意思の表明があつた" en "the customer has expressed an intention not to require the information to be stated in the post-contract document"] «銀行法施行規則».«第十四条の十一の二十九_過去の外貨預金等の締結».«第十四条の十一の二十九_過去の締結について締結時の情報の提供を要しない旨の意思の表明があつた»
+attribute [provision "14_11_29/2", term "締結の日" en "date of conclusion of the contract"] «銀行法施行規則».«第十四条の十一の二十九_過去の外貨預金等の締結».«第十四条の十一の二十九_過去の外貨預金等の締結の日»
 
 /-- 第一項第一号: 一の特定預金等契約について第一号に当たるかの事実。 -/
 @[provision "14_11_29/1/1"]
@@ -77,6 +79,7 @@ structure «第十四条の十一の二十九_第一号の事実» where
   /-- 第二項: 当該顧客との過去の外貨預金等に係る特定預金等契約の締結。 -/
   «第十四条の十一の二十九_過去の外貨預金等の締結の一覧» : List «第十四条の十一の二十九_過去の外貨預金等の締結»
   deriving Repr, DecidableEq
+attribute [provision "14_11_29/1/1", term "情報の提供を要しない旨の意思の表明があつた" en "the customer has expressed an intention not to require the information to be stated in the post-contract document"] «銀行法施行規則».«第十四条の十一の二十九_第一号の事実».«第十四条の十一の二十九_締結時の情報の提供を要しない旨の意思の表明があつた»
 
 /-- 第一項第二号・第三項: 同一の内容の過去の特定預金等契約について、契約締結時の情報をどう扱つたか。 -/
 @[provision "14_11_29/1/2"]
@@ -97,6 +100,9 @@ structure «第十四条の十一の二十九_過去の契約» where
   /-- 契約締結時の情報の扱い。 -/
   «第十四条の十一の二十九_過去の契約の扱い» : «第十四条の十一の二十九_同一の内容の契約の扱い»
   deriving Repr, DecidableEq
+attribute [provision "14_11_29/1/2", term "当該特定預金等契約と同一の内容である" paraphrase "当該特定預金等契約と同一の内容の特定預金等契約" en "has the same content as the specified deposit contract"] «銀行法施行規則».«第十四条の十一の二十九_過去の契約».«第十四条の十一の二十九_当該特定預金等契約と同一の内容である»
+attribute [provision "14_11_29/3", term "特定預金等契約の締結の日" en "date of conclusion of the specified deposit contract"] «銀行法施行規則».«第十四条の十一の二十九_過去の契約».«第十四条の十一の二十九_過去の契約の締結の日»
+attribute [provision "14_11_29/1/2", term "契約締結時の情報の提供の扱い" paraphrase "契約締結時交付書面に記載すべき事項に係る情報の提供を行つている場合" en "treatment of the information to be provided on conclusion of the contract"] «銀行法施行規則».«第十四条の十一の二十九_過去の契約».«第十四条の十一の二十九_過去の契約の扱い»
 
 /-- 第一項第四号: 金融サービス仲介業者による情報の提供に関する事実（金融サービスの提供及び利用環境の整備等に関する
 法律が符号化されるまでの入力）。 -/
@@ -399,8 +405,7 @@ instance (x : «第十四条の十一の二十九の事実») : Decidable («第
 
 /-- 第一項: 特定預金等契約が成立したときにおける法第十三条の四において準用する金融商品取引法第三十七条の四ただし書に
 規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第四号）とする。 -/
-@[provision "14_11_29/1", term "契約締結時の情報の提供を要しない場合（銀行・特定預金等契約の成立）"
-    en "cases where post-contract information is not required (bank)", defines part «銀行法».«第十三条の四_第三十七条の四ただし書の場合»]
+@[provision "14_11_29/1", term "契約締結時の情報の提供を要しない場合" context "特定預金等契約の成立" paraphrase "金融商品取引法第三十七条の四ただし書に規定する内閣府令で定める場合" en "case in which information need not be provided on conclusion of the contract", defines part «銀行法».«第十三条の四_第三十七条の四ただし書の場合»]
 def «第十四条の十一の二十九_契約締結時の情報の提供を要しない場合» (x : «第十四条の十一の二十九の事実») : Prop :=
   «第十四条の十一の二十九_特定預金等契約が成立したとき» x ∧
     («第十四条の十一の二十九第一号の場合» x ∨ «第十四条の十一の二十九第二号の場合» x ∨

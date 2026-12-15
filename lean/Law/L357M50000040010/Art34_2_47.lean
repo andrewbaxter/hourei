@@ -54,6 +54,8 @@ structure «第三十四条の二の四十七の事実» where
   /-- 第一項: 銀行議決権保有届出書を提出した先（提出していなければ none）。 -/
   «銀行議決権保有届出書を提出した先» : Option «金融庁長官等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_2_47/2/1", term "銀行議決権大量保有者となつたことを知つた日" en "date on which it learned that it had become a large holder of bank voting rights"] «銀行法施行規則».«第三十四条の二の四十七の事実».«銀行議決権大量保有者となつたことを知つた日»
+attribute [provision "34_2_47/1", term "銀行議決権保有届出書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification of holding of bank voting rights was submitted"] «銀行法施行規則».«第三十四条の二の四十七の事実».«銀行議決権保有届出書を提出した先»
 
 /-- 大量保有の事実のうち保有者。 -/
 @[provision "34_2_47/2"]
@@ -203,8 +205,7 @@ def «第三十四条の二の四十七第二項第三号に定める日» (y : 
 
 /-- 第二項: 法第五十二条の二の十一第一項に規定する内閣府令で定める日（各号に掲げる場合の区分に応じ当該各号に
 定める日）。内閣府令で定める場合に当たらなければ none。 -/
-@[provision "34_2_47/2", term "法第五十二条の二の十一第一項に規定する内閣府令で定める日"
-    en "day specified under Article 52-2-11(1) of the Act"]
+@[provision "34_2_47/2", term "法第五十二条の二の十一第一項に規定する内閣府令で定める日" paraphrase "法第五十二条の二の十一第一項に規定する内閣府令で定める場合及び内閣府令で定める日" en "day specified under Article 52-2-11(1) of the Act"]
 def «第三十四条の二の四十七第二項に定める日» (y : «第三十四条の二の四十七の事実») : Option Date :=
   if «第三十四条の二の四十七第二項第三号の場合» y then some («第三十四条の二の四十七第二項第三号に定める日» y)
   else if «第三十四条の二の四十七第二項第二号の場合» y then some («第三十四条の二の四十七第二項第二号に定める日» y)
@@ -231,8 +232,7 @@ def «第三十四条の二の四十七_提出期限» (y : «第三十四条の
 /-- 第一項: 法第五十二条の二の十一第一項の規定により銀行議決権保有届出書を提出すべき者は、別紙様式第十号の二の
 三により当該銀行議決権保有届出書を作成し、金融庁長官等に提出しなければならない（期限は同項（本条第二項を適用
 したもの）による。）。 -/
-@[provision "34_2_47/1", term "銀行議決権保有届出書の金融庁長官等への提出"
-    en "submission of the notification of holding of bank voting rights to the Commissioner, etc."]
+@[provision "34_2_47/1", term "銀行議決権保有届出書の金融庁長官等への提出" paraphrase "金融庁長官等に提出しなければならない" en "submission of the notification of holding of bank voting rights to the Commissioner, etc."]
 def «第三十四条の二の四十七第一項の提出義務» (y : «第三十四条の二の四十七の事実») : Option Deadline :=
   «銀行法».«銀行議決権保有届出書の提出義務» («第三十四条の二の四十七を適用した大量保有の事実» y)
 

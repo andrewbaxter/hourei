@@ -36,6 +36,8 @@ import Law.L357M50000040010.Art17_3
 
 -- lint: allow party 17_4_3/1/8 子会社対象会社は特定の相手方ではなく、業務の種類を「子会社対象会社（第十二号から第十五号までを除く。）が営むことができるもの」と限定するために挙げられているだけであり、特定の会社の該当性を問う規定ではない。
 
+-- lint: allow party 17_4_3/1/3 「利用者」は第十三条の二の五第二号の「当該銀行の利用者である事業者等」（銀行の取引先）をいい、割賦販売法第二条のカード等の利用者ではない（同号の業務の定義を呼ぶ。）。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -178,9 +180,10 @@ structure «第十七条の四の三_業務» where
   /-- 当該業務を行う相手方（「他の事業者等」であるかを判断する。）。 -/
   «第十七条の四の三_業務の相手方» : «第十三条の二の五_相手方»
   deriving Repr, DecidableEq
+attribute [provision "17_4_3/1", term "当てはまる各号の業務" paraphrase "次に掲げる業務を専ら営む会社" en "items of business the business falls under"] «銀行法施行規則».«第十七条の四の三_業務».«第十七条の四の三_業務が該当する記述»
 
 /-- 銀行業高度化等会社に当たるかを判断する会社。 -/
-@[provision "17_4_3/1"]
+@[provision "17_4_3/1", party, aspect «第十七条の四の三_当該会社»]
 structure «第十七条の四の三_会社» where
   /-- 当該会社（法第二条の主体。会社であるか、外国の会社であるかを判断する。）。 -/
   «第十七条の四の三_当該会社» : «主体»
@@ -194,9 +197,7 @@ structure «第十七条の四の三_会社» where
 
 /-- 第一号: 記述 d が、専ら情報通信技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に
 資する業務又はこれに資すると見込まれる業務に当たる（判断）。 -/
-@[provision "17_4_3/1/1", term "専ら情報通信技術を活用した銀行業の高度化若しくは利用者の利便の向上に資する業務"
-    en "business exclusively using ICT that contributes to the advancement of banking or user convenience"
-    status "open"]
+@[provision "17_4_3/1/1", term "専ら情報通信技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務" en "business exclusively using ICT that contributes to the advancement of banking or user convenience" status "open"]
 def «第十七条の四の三第一項第一号_銀行業の高度化等に資する業務» (d : «第十七条の四の三_業務の記述») : Prop :=
   match d with
   | .«情報通信技術を活用した業務» b => b = true
@@ -371,8 +372,7 @@ def «第十七条の四の三_関し必要となる対象の業務の位置» (
 
 /-- 第八号: 記述 d が、子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいい、同項第十二号から第十五号までに
 掲げる会社を除く。）が営むことができる業務に当たる（業務の種類についての判断であり、入力とする。）。 -/
-@[provision "17_4_3/1/8", term "子会社対象会社（第十二号から第十五号までに掲げる会社を除く。）が営むことができるもの"
-    en "business that a company eligible to be a subsidiary (excluding items xii to xv) may conduct"]
+@[provision "17_4_3/1/8", term "子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいい、同項第十二号から第十五号までに掲げる会社を除く。）が営むことができるもの" en "business that a company eligible to be a subsidiary (excluding items xii to xv) may conduct"]
 def «第十七条の四の三第一項第八号_子会社対象会社が営むことができる» (d : «第十七条の四の三_業務の記述») : Prop :=
   match d with
   | .«関し必要となる業務» _ b => b = true

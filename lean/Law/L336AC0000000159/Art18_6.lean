@@ -51,6 +51,11 @@ structure «事実» where
   /-- 第二項: その事実を証する書面を添附したか。 -/
   «事実を証する書面を添附した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "18_6/1", term "承継の原因" paraphrase "事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割" en "cause of the succession"] «割賦販売法».«第十八条の六».«事実».«承継の原因»
+attribute [provision "18_6/1", term "譲渡、合併又は分割の日" paraphrase "事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割" en "date of the transfer, merger or split"] «割賦販売法».«第十八条の六».«事実».«承継の日»
+attribute [provision "18_6/2", term "承継の届出の日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notifying the succession"] «割賦販売法».«第十八条の六».«事実».«承継の届出の日»
+attribute [provision "18_6/2", term "遅滞なく届け出た" paraphrase "遅滞なく" en "has made the notification without delay"] «割賦販売法».«第十八条の六».«事実».«承継の届出が遅滞なくされた»
+attribute [provision "18_6/2", term "その事実を証する書面を添附した" paraphrase "その事実を証する書面を添附して" en "has attached a document proving the fact"] «割賦販売法».«第十八条の六».«事実».«事実を証する書面を添附した»
 
 /-- 第一項: 許可割賦販売業者が事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割（当該事業の
 全部を承継させるものに限る。）があつた。 -/
@@ -78,7 +83,7 @@ instance (x : «事実») : Decidable («第一項ただし書» x) := by
 /-- 第一項: …事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により
 当該事業の全部を承継した法人は、その許可割賦販売業者の地位を承継する。ただし、ただし書に該当するときは、この限り
 でない。 -/
-@[provision "18_6/1", term "許可割賦販売業者の地位の承継" en "succession to the status of permitted operator"]
+@[provision "18_6/1", term "許可割賦販売業者の地位を承継する" en "succeeds to the status of the permitted installment sale business operator"]
 def «第一項_地位を承継する» (x : «事実») : Prop :=
   «譲渡合併又は分割があつた» x ∧ «民法».«法人» x.«承継した法人».«業者».«人» ∧ ¬ «第一項ただし書» x
 
@@ -87,7 +92,7 @@ instance (x : «事実») : Decidable («第一項_地位を承継する» x) :=
 
 /-- 第二項: 前項の規定により許可割賦販売業者の地位を承継した者は、遅滞なく、その事実を証する書面を添附して、
 その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "18_6/2", term "承継の届出" en "notification of succession"]
+@[provision "18_6/2", term "承継の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of succession"]
 def «第二項の義務» (x : «事実») : Option Deadline :=
   if «第一項_地位を承継する» x then some .withoutDelay else none
 

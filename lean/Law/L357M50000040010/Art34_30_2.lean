@@ -61,6 +61,7 @@ structure «第三十四条の三十の二_交付する金銭等» where
   有していた社債であるかの別。 -/
   «第三十四条の三十の二_株式等の別» : «第三十四条の三十の二_株式等の別»
   deriving Repr, DecidableEq
+attribute [provision "34_30_2/1/1", term "株式等の別" paraphrase "吸収分割の直前に当該銀行持株会社が有していた社債" en "category of the shares, etc."] «銀行法施行規則».«第三十四条の三十の二_交付する金銭等».«第三十四条の三十の二_株式等の別»
 
 /-- 第三十四条の三十の二: 当該銀行持株会社が吸収分割により吸収分割会社の事業の一部を承継する場合に、
 承継債務額及び承継資産額を算定するための事実。 -/
@@ -89,6 +90,10 @@ structure «第三十四条の三十の二の事実» where
   /-- 当該銀行持株会社が吸収分割会社に対して交付する金銭等（会社法第七百九十五条第二項第二号）。 -/
   «第三十四条の三十の二_吸収分割会社に対して交付する金銭等» : List «第三十四条の三十の二_交付する金銭等»
   deriving Repr, DecidableEq
+attribute [provision "34_30_2/1/1", term "吸収分割の直後に当該銀行持株会社の貸借対照表の作成があつたものとする場合における当該貸借対照表の負債の部に計上すべき額" en "amount to be recorded in the liabilities section of the balance sheet if prepared immediately after the absorption-type split"] «銀行法施行規則».«第三十四条の三十の二の事実».«吸収分割の直後の貸借対照表の負債の部に計上すべき額»
+attribute [provision "34_30_2/1/2", term "吸収分割の直前に当該銀行持株会社の貸借対照表の作成があつたものとする場合における当該貸借対照表の負債の部に計上すべき額" en "amount to be recorded in the liabilities section of the balance sheet if prepared immediately before the absorption-type split"] «銀行法施行規則».«第三十四条の三十の二の事実».«吸収分割の直前の貸借対照表の負債の部に計上すべき額»
+attribute [provision "34_30_2/2/1", term "吸収分割の直後に当該銀行持株会社の貸借対照表の作成があつたものとする場合における当該貸借対照表の資産の部に計上すべき額" en "amount to be recorded in the assets section of the balance sheet if prepared immediately after the absorption-type split"] «銀行法施行規則».«第三十四条の三十の二の事実».«吸収分割の直後の貸借対照表の資産の部に計上すべき額»
+attribute [provision "34_30_2/2/2", term "吸収分割の直前に当該銀行持株会社の貸借対照表の作成があつたものとする場合における当該貸借対照表の資産の部に計上すべき額" en "amount to be recorded in the assets section of the balance sheet if prepared immediately before the absorption-type split"] «銀行法施行規則».«第三十四条の三十の二の事実».«吸収分割の直前の貸借対照表の資産の部に計上すべき額»
 
 /-! ## 他の法令の概念 -/
 
@@ -134,8 +139,7 @@ def «第三十四条の三十の二第一項第二号の額» (x : «第三十�
 
 /-- 第一項: 令第十六条の二の四第一項第二号イに規定する債務の額として内閣府令で定める額（承継債務額）は、
 第一号に掲げる額から第二号に掲げる額を減じて得た額とする（円）。 -/
-@[provision "34_30_2/1", term "承継債務額（内閣府令で定める額）"
-    en "amount of succeeded debts (as specified by Cabinet Office Ordinance)"]
+@[provision "34_30_2/1", term "債務の額として内閣府令で定める額" en "amount of debts specified by Cabinet Office Ordinance"]
 def «第三十四条の三十の二_承継債務額» (x : «第三十四条の三十の二の事実») : Int :=
   «第三十四条の三十の二第一項第一号の額» x - «第三十四条の三十の二第一項第二号の額» x
 
@@ -200,8 +204,7 @@ def «第三十四条の三十の二第三項第二号の額» (x : «第三十�
 
 /-- 第二項・第三項: 令第十六条の二の四第一項第二号イに規定する資産の額として内閣府令で定める額（承継資産額）。
 前項の規定にかかわらず、第三項の場合には、次に掲げる額（第一号・第二号）のうちいずれか高い額とする（円）。 -/
-@[provision "34_30_2/3", term "承継資産額（内閣府令で定める額）"
-    en "amount of succeeded assets (as specified by Cabinet Office Ordinance)"]
+@[provision "34_30_2/3", term "資産の額として内閣府令で定める額" en "amount of assets specified by Cabinet Office Ordinance"]
 def «第三十四条の三十の二_承継資産額» (x : «第三十四条の三十の二の事実») : Int :=
   if «第三十四条の三十の二第三項の場合» x then
     max («第三十四条の三十の二第三項第一号の額» x) («第三十四条の三十の二第三項第二号の額» x)

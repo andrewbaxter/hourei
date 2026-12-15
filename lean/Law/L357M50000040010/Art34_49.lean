@@ -57,6 +57,10 @@ structure «第三十四条の四十九の事実» where
   要する。）。 -/
   «第三十四条の四十九_社内規則等に基づいて業務が運営されるための十分な体制を整備している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_49/1", term "社内規則等を定めている" paraphrase "社内規則等を定める" en "has established internal rules"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_社内規則等を定めている»
+attribute [provision "34_49/1", term "所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明の定めがある" paraphrase "所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明" en "the internal rules provide for explaining the measures taken by the principal bank under Article 12-3(1) of the Act"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定めがある»
+attribute [provision "34_49/1", term "犯罪を防止するための措置の定めがある" paraphrase "犯罪を防止するための措置" en "the internal rules provide for crime prevention measures"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_犯罪を防止するための措置の定めがある»
+attribute [provision "34_49/1", term "健全かつ適切な業務の運営を確保するための措置の定めがある" paraphrase "その他の健全かつ適切な業務の運営を確保するための措置" en "the internal rules provide for other measures to ensure sound and appropriate business operation"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_その他の健全かつ適切な業務の運営を確保するための措置の定めがある»
 
 /-! ## 判断を要する事項 -/
 
@@ -82,9 +86,7 @@ instance (x : «第三十四条の四十九の事実») : Decidable («第三十
 
 /-- 括弧書: 書面の交付その他の適切な方法による商品又は取引の内容及びリスクの説明の定めがある（適切な方法かは判断を
 要する。）。 -/
-@[provision "34_49/1", term "書面の交付その他の適切な方法による商品又は取引の内容及びリスクの説明"
-    en "explanation of the content and risks of products or transactions by delivery of documents or other appropriate means"
-    status "open"]
+@[provision "34_49/1", term "書面の交付その他の適切な方法による商品又は取引の内容及びリスクの説明" paraphrase "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "explanation of the content and risks of products or transactions by delivery of documents or other appropriate means" status "open"]
 def «第三十四条の四十九_内容及びリスクの説明の定め» (x : «第三十四条の四十九の事実») : Prop :=
   x.«第三十四条の四十九_商品又は取引の内容及びリスクの説明の定めがある» = true
 
@@ -133,7 +135,7 @@ instance (w : «関係者») (x : «第三十四条の四十九の事実») :
 目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な
 方法による商品又は取引の内容及びリスク並びに所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止
 するための措置を含む。）に関する社内規則等を定めている。 -/
-@[provision "34_49/1", term "銀行代理業に係る社内規則等" en "internal rules concerning bank agency business", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_49/1", term "銀行代理業に係る社内規則等" paraphrase "措置を含む。）に関する社内規則等" en "internal rules concerning bank agency business", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十九_社内規則等を定めている» (w : «関係者») (x : «第三十四条の四十九の事実») : Prop :=
   x.«第三十四条の四十九_社内規則等を定めている» = true ∧
     «第三十四条の四十九_銀行代理業の内容及び方法に応じたもの» x ∧
@@ -149,7 +151,7 @@ instance (w : «関係者») (x : «第三十四条の四十九の事実») :
 
 /-- 銀行代理業者は、社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための
 十分な体制を整備しなければならない（期限の定めのない継続的な義務）。 -/
-@[provision "34_49/1", term "社内規則等の制定及び体制の整備" en "establishment of internal rules and framework"]
+@[provision "34_49/1", term "社内規則等の制定及び体制の整備" paraphrase "社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備しなければならない" en "establishment of internal rules and framework"]
 def «第三十四条の四十九_社内規則等の制定及び体制整備義務» (w : «関係者») (x : «第三十四条の四十九の事実») :
     Option Deadline :=
   if «銀行代理業者» w x.«第三十四条の四十九_社内規則等を定めるべき者» then some .continuing else none

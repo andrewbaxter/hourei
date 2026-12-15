@@ -43,6 +43,9 @@ structure «第三十四条の二の二十の広告の事実» where
   /-- 第二号: その顧客の不利益となる事実を表示したか。 -/
   «第三十四条の二の二十_顧客の不利益となる事実を表示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_20/1/1", term "所属外国銀行が預入期間を延長する権利を有する特定預金等である" paraphrase "所属外国銀行が預入期間を延長する権利を有する特定預金等" en "is a specified deposit for which the affiliated foreign bank has the right to extend the deposit period"] «銀行法施行規則».«第三十四条の二の二十の広告の事実».«第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等である»
+attribute [provision "34_2_20/1/1", term "顧客に不利となるおそれがある旨を表示した" paraphrase "当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that the interest rate may fall below market rates to the customer's disadvantage"] «銀行法施行規則».«第三十四条の二の二十の広告の事実».«第三十四条の二の二十_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
+attribute [provision "34_2_20/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed facts disadvantageous to the customer"] «銀行法施行規則».«第三十四条の二の二十の広告の事実».«第三十四条の二の二十_顧客の不利益となる事実を表示した»
 
 /-! ## 第一号 -/
 
@@ -78,7 +81,7 @@ instance (x : «第三十四条の二の二十の広告の事実») :
 
 /-- 第二号: 当該特定預金等契約に関する重要な事項について顧客の不利益となる事実がある（判断に委ねられる語）。 -/
 @[provision "34_2_20/1/2",
-  term "特定預金等契約に関する重要な事項について顧客の不利益となる事実（外国銀行代理銀行の広告）"
+  term "特定預金等契約に関する重要な事項について顧客の不利益となる事実" context "外国銀行代理銀行の広告"
     en "facts disadvantageous to customers on important matters of the specified deposit contract (foreign bank agency bank advertising)"
     status "open"]
 def «第三十四条の二の二十_重要な事項について顧客の不利益となる事実» (x : «第三十四条の二の二十の広告の事実») :
@@ -105,8 +108,7 @@ instance (x : «第三十四条の二の二十の広告の事実») :
 /-- 柱書: 令第十四条の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号及び
 第二号の事項（各号の場合に当たるもの）を表示した。 -/
 @[provision "34_2_20/1",
-  term "令第十四条の五第一項第三号の内閣府令で定める事項（外国銀行代理銀行の広告）"
-    en "matters specified by Cabinet Office Ordinance under Article 14-5(1)(iii) of the Order", defines «銀行法施行令».«第十四条の五第一項第三号の事項を表示した»]
+  term "内閣府令で定める事項" context "第三十四条の二の二十" en "matters specified by Cabinet Office Ordinance under Article 14-5(1)(iii) of the Order", defines «銀行法施行令».«第十四条の五第一項第三号の事項を表示した»]
 def «第三十四条の二の二十の事項を表示した» (x : «第三十四条の二の二十の広告の事実») : Prop :=
   «第三十四条の二の二十第一号の事項を表示した» x ∧ «第三十四条の二の二十第二号の事項を表示した» x
 

@@ -39,6 +39,7 @@ structure «第五十二条の六十の二十七_会員名簿の縦覧の事実�
   /-- 会員名簿を公衆の縦覧に供しているか。 -/
   «第五十二条の六十の二十七_会員名簿を公衆の縦覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_27/1", term "会員名簿を公衆の縦覧に供している" paraphrase "会員名簿を公衆の縦覧に供しなければならない" en "makes its member list available for public inspection"] «銀行法».«第五十二条の六十の二十七_会員名簿の縦覧の事実».«第五十二条の六十の二十七_会員名簿を公衆の縦覧に供している»
 
 /-- 第二項括弧書: ある者が信用金庫法第八十五条の三の四の規定による認定を受けているかの状況（同法は
 未符号化）。 -/
@@ -102,8 +103,7 @@ structure «第五十二条の六十の二十七_名称を使用する者の事�
 
 /-- 第一項: 認定電子決済等取扱事業者協会は、会員名簿を公衆の縦覧に供しなければならない（期限の定めのない
 継続的な義務）。 -/
-@[provision "52_60_27/1", term "認定電子決済等取扱事業者協会の会員名簿の縦覧"
-    en "public inspection of the member list of a certified association of electronic payment handling service providers"]
+@[provision "52_60_27/1", term "会員名簿の縦覧" paraphrase "会員名簿を公衆の縦覧に供しなければならない" en "public inspection of the member list"]
 def «第五十二条の六十の二十七第一項_会員名簿の縦覧義務» (x : «第五十二条の六十の二十七_会員名簿の縦覧の事実») :
     Option Deadline :=
   if «認定電子決済等取扱事業者協会» x.«第五十二条の六十の二十七_協会として問われる者» then
@@ -139,8 +139,7 @@ instance (s : «信用金庫法第八十五条の三の四の認定の状況») 
 -- PLACEHOLDER 357CO0000000040:16_8_8/1 «第五十二条の六十の二十七第二項の政令で定めるもの»
 /-- 第二項括弧書: その他これに類する者として政令で定めるもの（銀行法施行令第十六条の八の八第一項。同条は本条を
 import するので呼べず、入力とする。）。 -/
-@[provision "52_60_27/2", term "認定電子決済等取扱事業者協会に類する者として政令で定めるもの"
-    en "person similar to a certified association as specified by Cabinet Order" status "delegated"]
+@[provision "52_60_27/2", term "これに類する者として政令で定めるもの" context "認定信用金庫電子決済等取扱事業者協会の認定" en "person similar to a certified association as specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十の二十七第二項の政令で定めるもの»
     (s : «認定電子決済等取扱事業者協会に類する者として政令で定めるものの状況») : Prop :=
   s.«認定電子決済等取扱事業者協会に類する者として政令で定めるものに当たる» = true
@@ -163,8 +162,7 @@ instance (x : «第五十二条の六十の二十七_名称を使用する者の
 /-- 第二項: 認定電子決済等取扱事業者協会でない者（信用金庫法第八十五条の三の四の規定による認定を受けた者その他
 これに類する者として政令で定めるものを除く。）は、その名称中に、認定電子決済等取扱事業者協会と誤認される
 おそれのある文字を使用してはならない。これに当たる者がそのような文字を使用していれば、本項に違反する。 -/
-@[provision "52_60_27/2", term "認定電子決済等取扱事業者協会の名称の使用制限"
-    en "restriction on the use of the name of a certified association"]
+@[provision "52_60_27/2", term "認定電子決済等取扱事業者協会の名称の使用制限" paraphrase "認定電子決済等取扱事業者協会と誤認されるおそれのある文字を使用してはならない" en "restriction on the use of the name of a certified association"]
 def «第五十二条の六十の二十七第二項違反» (x : «第五十二条の六十の二十七_名称を使用する者の事実») : Prop :=
   ¬ «認定電子決済等取扱事業者協会» x.«第五十二条の六十の二十七_名称を使用する者» ∧
   ¬ «信用金庫法第八十五条の三の四の規定による認定を受けた者» x.«第五十二条の六十の二十七_信用金庫法の認定の状況» ∧
@@ -208,9 +206,7 @@ instance (s : «認定信用金庫電子決済等取扱事業者協会の社員�
 -- PLACEHOLDER 357CO0000000040:16_8_8/2 «第五十二条の六十の二十七第三項の政令で定めるもの»
 /-- 第三項括弧書: その他これに類する者として政令で定めるもの（銀行法施行令第十六条の八の八第二項。同条は本条を
 import するので呼べず、入力とする。）。 -/
-@[provision "52_60_27/3", term "認定信用金庫電子決済等取扱事業者協会の社員に類する者として政令で定めるもの"
-    en "person similar to a member of a certified shinkin association as specified by Cabinet Order"
-    status "delegated"]
+@[provision "52_60_27/3", term "これに類する者として政令で定めるもの" context "認定信用金庫電子決済等取扱事業者協会の社員" en "person similar to a member of a certified shinkin association as specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十の二十七第三項の政令で定めるもの»
     (s : «認定信用金庫電子決済等取扱事業者協会の社員に類する者として政令で定めるものの状況») : Prop :=
   s.«認定信用金庫電子決済等取扱事業者協会の社員に類する者として政令で定めるものに当たる» = true
@@ -234,8 +230,7 @@ instance (x : «第五十二条の六十の二十七_名称を使用する者の
 電子決済等取扱事業者協会の社員である者その他これに類する者として政令で定めるものを除く。）は、その名称中に、
 認定電子決済等取扱事業者協会の会員と誤認されるおそれのある文字を使用してはならない。これに当たる者がそのような
 文字を使用していれば、本項に違反する。 -/
-@[provision "52_60_27/3", term "認定電子決済等取扱事業者協会の会員の名称の使用制限"
-    en "restriction on the use of the name of a member of a certified association"]
+@[provision "52_60_27/3", term "認定電子決済等取扱事業者協会の会員の名称の使用制限" paraphrase "認定電子決済等取扱事業者協会の会員と誤認されるおそれのある文字を使用してはならない" en "restriction on the use of the name of a member of a certified association"]
 def «第五十二条の六十の二十七第三項違反» (x : «第五十二条の六十の二十七_名称を使用する者の事実») : Prop :=
   ¬ «第五十二条の六十の二十七第三項_協会の会員である» x ∧
   ¬ «認定信用金庫電子決済等取扱事業者協会の社員である者»

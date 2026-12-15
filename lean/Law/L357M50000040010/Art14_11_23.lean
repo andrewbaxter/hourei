@@ -67,6 +67,12 @@ structure «第十四条の十一の二十三_契約締結前交付書面の記�
   /-- 第五項: 同項各号の事項を前項に規定する事項の次に記載したか。 -/
   «第十四条の十一の二十三第五項_前項に規定する事項の次に記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_23/3", term "記載に用いた文字及び数字の大きさ" context "第三項" paraphrase "八ポイント以上の大きさの文字及び数字" en "size of the characters and numerals used"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第三項_記載に用いた文字及び数字の大きさ»
+attribute [provision "14_11_23/4", term "記載に用いた文字及び数字の大きさ" context "第四項" paraphrase "十二ポイント以上の大きさの文字及び数字を用いて当該契約締結前交付書面の最初に" en "size of the characters and numerals used for the matters at the beginning"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第四項_記載に用いた文字及び数字の大きさ»
+attribute [provision "14_11_23/4", term "当該契約締結前交付書面の最初に記載した" paraphrase "当該契約締結前交付書面の最初に平易に記載する" en "has stated them at the beginning of the pre-contract document"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第四項_書面の最初に記載した»
+attribute [provision "14_11_23/5", term "枠の中に記載した" paraphrase "次に掲げる事項を枠の中に" en "has stated them within a frame"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第五項_枠の中に記載した»
+attribute [provision "14_11_23/5", term "記載に用いた文字及び数字の大きさ" context "第五項" paraphrase "枠の中に日本産業規格Ｚ八三〇五に規定する十二ポイント以上の大きさの文字及び数字" en "size of the characters and numerals used for the matters in the frame"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第五項_記載に用いた文字及び数字の大きさ»
+attribute [provision "14_11_23/5", term "前項に規定する事項の次に記載した" paraphrase "前項に規定する事項の次に記載する" en "has stated them after the matters provided in the preceding paragraph"] «銀行法施行規則».«第十四条の十一の二十三_契約締結前交付書面の記載».«第十四条の十一の二十三第五項_前項に規定する事項の次に記載した»
 
 /-- 第一項第一号ロ: 既に成立している特定預金等契約の一部の変更をすることを内容とする特定預金等契約の締結と、変更
 すべき事項を記載した書面に関する事実。 -/
@@ -80,6 +86,9 @@ structure «第十四条の十一の二十三_変更の事実» where
   /-- 交付した書面に当該変更すべき事項を記載したか。 -/
   «第十四条の十一の二十三_変更すべき事項を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_23/1/1/2", term "既に成立している特定預金等契約の一部の変更をすることを内容とする" en "has as its content a partial change to a specified deposit contract already concluded"] «銀行法施行規則».«第十四条の十一の二十三_変更の事実».«第十四条の十一の二十三_既に成立している特定預金等契約の一部の変更をすることを内容とする»
+attribute [provision "14_11_23/1/1/2", term "変更すべきものがある" en "has matters that need to be changed as a result of the change"] «銀行法施行規則».«第十四条の十一の二十三_変更の事実».«第十四条の十一の二十三_変更に伴い変更すべき事項がある»
+attribute [provision "14_11_23/1/1/2", term "当該変更すべき事項を記載した" en "has stated the matters to be changed"] «銀行法施行規則».«第十四条の十一の二十三_変更の事実».«第十四条の十一の二十三_変更すべき事項を記載した»
 
 /-- 第二項: 電磁的方法による提供をしようとする銀行が顧客に示し、告知し、又は顧客から得た承諾に関する事実。 -/
 @[provision "14_11_23/2"]
@@ -99,6 +108,9 @@ structure «第十四条の十一の二十三_第二項の事実» where
   したか。 -/
   «第十四条の十一の二十三_書面による提供を請求することができる旨を告知した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_23/2", term "その旨及び事項を示し、又は告知した日" paraphrase "顧客に対し、その旨及び" en "date on which that intention and the matters were shown or notified"] «銀行法施行規則».«第十四条の十一の二十三_第二項の事実».«第十四条の十一の二十三_その旨及び事項を示し又は告知した日»
+attribute [provision "14_11_23/2", term "電磁的方法により情報の提供を行う旨を示し、又は告知した" paraphrase "顧客に対し、その旨及び" en "has shown or notified the customer that the information will be provided by electromagnetic means"] «銀行法施行規則».«第十四条の十一の二十三_第二項の事実».«第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した»
+attribute [provision "14_11_23/2/2/2", term "当該情報の提供を請求することができる旨を告知した" paraphrase "当該情報の提供を請求することができる旨" en "has notified that the customer may request provision of the information by delivery of a document"] «銀行法施行規則».«第十四条の十一の二十三_第二項の事実».«第十四条の十一の二十三_書面による提供を請求することができる旨を告知した»
 
 /-- 第一項: 情報の提供の方法の別（方法ごとの事実を伴う）。 -/
 @[provision "14_11_23/1"]
@@ -128,6 +140,8 @@ structure «第十四条の十一の二十三の情報の提供» where
   /-- 第一項括弧書: 顧客から第一号に掲げる方法（書面の交付）による当該情報の提供の請求があつたか。 -/
   «第十四条の十一の二十三_顧客から書面の交付による提供の請求があつた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_23/1", term "提供の方法" paraphrase "次に掲げる方法のいずれか" en "method of providing the information"] «銀行法施行規則».«第十四条の十一の二十三の情報の提供».«第十四条の十一の二十三_提供の方法»
+attribute [provision "14_11_23/1", term "顧客から第一号に掲げる方法による当該情報の提供の請求があつた" en "has been requested by the customer to be made by the method in item 1"] «銀行法施行規則».«第十四条の十一の二十三の情報の提供».«第十四条の十一の二十三_顧客から書面の交付による提供の請求があつた»
 
 /-- 法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定による情報の提供である（銀行が行う
 特定預金等契約の締結に関するもの）。 -/
@@ -210,7 +224,7 @@ instance (x : «第十四条の十一の二十三の情報の提供») :
   unfold «第十四条の十一の二十三第一項第一号の方法»; infer_instance
 
 /-- 第一項第二号: 前号の書面に記載すべき事項の電磁的方法（第十四条の十一の八第一項に規定する方法）による提供。 -/
-@[provision "14_11_23/1/2", term "電磁的方法（第十四条の十一の二十三）"
+@[provision "14_11_23/1/2", term "電磁的方法" context "第十四条の十一の二十三"
     en "electronic or magnetic means (Article 14-11-23)"]
 def «第十四条の十一の二十三第一項第二号の方法» (x : «第十四条の十一の二十三の情報の提供») : Prop :=
   match x.«第十四条の十一の二十三_提供の方法» with
@@ -347,7 +361,7 @@ def «第十四条の十一の二十三第三項_八ポイント» : Nat := 8
 def «第十四条の十一の二十三第四項_十二ポイント» : Nat := 12
 
 /-- 第三項: 明瞭かつ正確に記載した（判断）。 -/
-@[provision "14_11_23/3", term "明瞭かつ正確に（契約締結前交付書面）"
+@[provision "14_11_23/3", term "明瞭かつ正確に" context "契約締結前交付書面"
     en "clearly and accurately (pre-contract document)" status "open"]
 def «第十四条の十一の二十三第三項_明瞭かつ正確に» (s : «第十四条の十一の二十三_契約締結前交付書面の記載») : Prop :=
   s.«第十四条の十一の二十三第三項_明瞭かつ正確に記載した» = true
@@ -393,7 +407,7 @@ instance (s : «第十四条の十一の二十三_契約締結前交付書面の
   unfold «第十四条の十一の二十三第四項第二号の事項を記載した»; infer_instance
 
 /-- 第四項: 平易に記載した（判断）。 -/
-@[provision "14_11_23/4", term "平易に（契約締結前交付書面）" en "plainly (pre-contract document)" status "open"]
+@[provision "14_11_23/4", term "平易に" context "契約締結前交付書面" en "plainly (pre-contract document)" status "open"]
 def «第十四条の十一の二十三第四項_平易に» (s : «第十四条の十一の二十三_契約締結前交付書面の記載») : Prop :=
   s.«第十四条の十一の二十三第四項_平易に記載した» = true
 
@@ -441,7 +455,7 @@ instance (x : «第十四条の十一の二十三の情報の提供») :
   unfold «第十四条の十一の二十三第五項第二号の事項を記載した»; infer_instance
 
 /-- 第五項: 明瞭かつ正確に記載した（判断）。 -/
-@[provision "14_11_23/5", term "明瞭かつ正確に（契約締結前交付書面の枠内）"
+@[provision "14_11_23/5", term "明瞭かつ正確に" context "契約締結前交付書面の枠内"
     en "clearly and accurately (framed part of the pre-contract document)" status "open"]
 def «第十四条の十一の二十三第五項_明瞭かつ正確に» (s : «第十四条の十一の二十三_契約締結前交付書面の記載») : Prop :=
   s.«第十四条の十一の二十三第五項_明瞭かつ正確に記載した» = true

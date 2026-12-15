@@ -36,8 +36,7 @@ instance (x : «第四十七条の外国銀行の事実») :
 
 /-- 第一項: 法第四十七条第一項の規定に基づき法第四条第一項の内閣総理大臣の免許を申請する者は、
 株式会社であることを要しないものとする。 -/
-@[provision "10/1", term "株式会社であることを要しない外国銀行の免許の申請者"
-    en "applicant for a foreign bank licence not required to be a stock company", defines part «銀行法».«第四十七条第四項_政令で定める事項»]
+@[provision "10/1", term "株式会社であることを要しない" en "is not required to be a stock company", defines part «銀行法».«第四十七条第四項_政令で定める事項»]
 def «第十条_株式会社であることを要しない» (x : «第四十七条の外国銀行の事実») : Prop :=
   «第十条_法第四十七条第一項の規定に基づき免許を申請する者» x
 

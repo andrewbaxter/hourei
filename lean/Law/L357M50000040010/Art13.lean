@@ -110,6 +110,9 @@ structure «第十三条_本人の他の法律上の地位» where
   /-- 第六号: 特別の法律により設立された法人で、特別の法律により銀行に業務の一部を委託し得るものであるか。 -/
   «第十三条_特別の法律により設立され銀行に業務の一部を委託し得る法人である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1/5", term "予算について国会の議決を経なければならない法人である" paraphrase "予算について国会の議決を経なければならない法人で" en "is a corporation whose budget must be approved by the Diet"] «銀行法施行規則».«第十三条_本人の他の法律上の地位».«第十三条_予算について国会の議決を経なければならない法人である»
+attribute [provision "13/1/5", term "金融業を行う" en "conducts financial business"] «銀行法施行規則».«第十三条_本人の他の法律上の地位».«第十三条_金融業を行う»
+attribute [provision "13/1/6", term "特別の法律により設立された法人で、特別の法律により銀行に業務の一部を委託し得るものである" paraphrase "特別の法律により設立された法人で、特別の法律により銀行に業務の一部を委託し得るもの" en "is a corporation established by a special law that may entrust part of its business to a bank under a special law"] «銀行法施行規則».«第十三条_本人の他の法律上の地位».«第十三条_特別の法律により設立され銀行に業務の一部を委託し得る法人である»
 
 /-- 第十三条: 一の業務の代理又は媒介に関する事実。 -/
 @[provision "13/1"]
@@ -137,6 +140,11 @@ structure «第十三条_業務の代理又は媒介» where
   （委任事項）。 -/
   «第十三条_金融庁長官が別に定めるものに該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13/1/1", term "本人の種類" paraphrase "株式会社商工組合中央金庫又は信用金庫、信用協同組合若しくは労働金庫" en "type of the principal"] «銀行法施行規則».«第十三条_業務の代理又は媒介».«第十三条_本人の金融業を行う者の種類»
+attribute [provision "13/1/1", term "本人の金融機関の別" paraphrase "株式会社商工組合中央金庫" en "category of financial institution of the principal"] «銀行法施行規則».«第十三条_業務の代理又は媒介».«第十三条_本人の第四条の二の金融機関の別»
+attribute [provision "13/1", term "代理又は媒介の対象の業務" paraphrase "業務の代理又は媒介" en "business that is the subject of the agency or intermediation"] «銀行法施行規則».«第十三条_業務の代理又は媒介».«第十三条_対象の業務»
+attribute [provision "13/1", term "代理又は媒介の別" paraphrase "代理又は媒介" en "whether it is agency or intermediation"] «銀行法施行規則».«第十三条_業務の代理又は媒介».«第十三条_代理又は媒介の別»
+attribute [provision "13/1/7", term "前各号に掲げる業務の代理又は媒介のいずれかに準ずるもので金融庁長官が別に定めるものに該当する" paraphrase "前各号に掲げる業務の代理又は媒介のいずれかに準ずるもので金融庁長官が別に定めるもの" en "falls under what the Commissioner of the Financial Services Agency separately specifies as equivalent to any of the preceding items"] «銀行法施行規則».«第十三条_業務の代理又は媒介».«第十三条_金融庁長官が別に定めるものに該当する»
 
 /-! ## 他の法律の定義 -/
 
@@ -417,9 +425,7 @@ instance (x : «第十三条_業務の代理又は媒介») :
 
 /-- 第七号: 前各号に掲げる業務の代理又は媒介のいずれかに準ずるもの（前各号のいずれにも当たらないもの）で金融庁
 長官が別に定めるもの（告示による委任事項。別に定めるものに該当するかは入力とする。）。 -/
-@[provision "13/1/7", term "前各号に準ずるもので金融庁長官が別に定めるもの（業務の代理又は媒介）"
-    en "agency or intermediary services designated by the Commissioner of the FSA (Article 13)"
-    status "delegated"]
+@[provision "13/1/7", term "前各号に掲げる業務の代理又は媒介のいずれかに準ずるもので金融庁長官が別に定めるもの" en "agency or intermediation equivalent to any of the preceding items and separately specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十三条第一項第七号_金融庁長官が別に定める代理又は媒介» (x : «第十三条_業務の代理又は媒介») : Prop :=
   ¬ «第十三条第一項第一号から第六号までの代理又は媒介» x ∧
   x.«第十三条_金融庁長官が別に定めるものに該当する» = true
@@ -430,8 +436,7 @@ instance (x : «第十三条_業務の代理又は媒介») :
 
 /-- 第十三条: 法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるものは、次に掲げるもの（第一号〜
 第七号）とする。 -/
-@[provision "13/1", term "法第十条第二項第八号の内閣府令で定める業務の代理又は媒介"
-    en "agency or intermediary services specified by Cabinet Office Ordinance under Article 10(2)(viii)", defines «銀行法».«第八号の内閣府令で定める代理又は媒介»]
+@[provision "13/1", term "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "agency or intermediary services specified by Cabinet Office Ordinance under Article 10(2)(viii)", defines «銀行法».«第八号の内閣府令で定める代理又は媒介»]
 def «第十三条第一項_法第十条第二項第八号の内閣府令で定める代理又は媒介» (x : «第十三条_業務の代理又は媒介») :
     Prop :=
   «第十三条第一項第一号から第六号までの代理又は媒介» x ∨

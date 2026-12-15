@@ -51,6 +51,8 @@ structure «第三十四条の六十三の六十八_提供する情報» where
   第五号までのいずれにも当たらない情報に限つて問う。）。 -/
   «第三十四条の六十三の六十八_認定業務を適正に行うために金融庁長官が必要と認める» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_68/1", term "情報の種類" paraphrase "次に掲げる情報" en "type of the information"] «銀行法施行規則».«第三十四条の六十三の六十八_提供する情報».«第三十四条の六十三の六十八_情報の種類»
+attribute [provision "34_63_68/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める" en "is deemed necessary by the Commissioner of the Financial Services Agency for the proper conduct of the certified business"] «銀行法施行規則».«第三十四条の六十三の六十八_提供する情報».«第三十四条の六十三の六十八_認定業務を適正に行うために金融庁長官が必要と認める»
 
 /-! ## 第一項各号 -/
 
@@ -102,7 +104,7 @@ instance (x : «第三十四条の六十三の六十八_提供する情報») :
   unfold «第三十四条の六十三の六十八第一項第五号の情報»; infer_instance
 
 /-- 第一項第六号: その他認定業務を適正に行うために金融庁長官が必要と認める情報（判断に委ねられる。）。 -/
-@[provision "34_63_68/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める情報（電子決済等取扱業）"
+@[provision "34_63_68/1/6", term "認定業務を適正に行うために金融庁長官が必要と認める情報" context "電子決済等取扱業"
     en "other information the Commissioner deems necessary for proper conduct of certified business (electronic payment handling)"
     status "open"]
 def «第三十四条の六十三の六十八第一項第六号の情報» (x : «第三十四条の六十三の六十八_提供する情報») : Prop :=

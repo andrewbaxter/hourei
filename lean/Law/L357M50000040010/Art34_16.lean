@@ -81,6 +81,7 @@ structure «第三十四条の十六_業務» where
   /-- 本条に固有の記述（当てはまるものをすべて挙げる。）。 -/
   «第三十四条の十六_本条の記述» : List «第三十四条の十六_業務の記述»
   deriving Repr, DecidableEq
+attribute [provision "34_16/2", term "業務が該当する本条の記述" paraphrase "次に掲げる業務" en "descriptions in this article that the business falls under"] «銀行法施行規則».«第三十四条の十六_業務».«第三十四条の十六_本条の記述»
 
 /-- 当該銀行持株会社と、本条の判断に必要な関係者の事実。 -/
 @[provision "34_16/1"]
@@ -172,8 +173,7 @@ def «第三十四条の十六_附帯の対象となる業務» (c : «第三十
 
 /-- 第一項: 当該銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等をいい、当該子会社を除く。）。d が
 それに当たる。 -/
-@[provision "34_16/1", term "法第五十二条の二十三第一項第十号の当該銀行持株会社又はその子会社に類する者"
-    en "persons similar to the bank holding company or its subsidiaries under Article 52-23(1)(x) of the Act"]
+@[provision "34_16/1", term "当該銀行持株会社又はその子会社に類する者" context "法第五十二条の二十三第一項第十号" en "persons similar to the bank holding company or its subsidiaries under Article 52-23(1)(x) of the Act"]
 def «第三十四条の十六第一項の者» (r : «第三十四条の十六_銀行持株会社の関係») (d : «主体») : Prop :=
   «第三十四条の二十三_法第五十二条の二十五の子会社等» r.«第三十四条の十六_関係者»
       («第三十四条の十六_法第五十二条の二十五の事実» r) r.«第三十四条の十六_子法人等の判断の事実» d ∧
@@ -198,7 +198,7 @@ instance (r : «第三十四条の十六_銀行持株会社の関係») (d : «�
 
 /-- 法第五十二条の二十三第一項第十号括弧書・第十三項第二号イ: 当該銀行持株会社、その子会社（銀行並びに同項第一号、
 第一号の二及び第六号に掲げる会社に限る。）その他第一項に規定するもの（当該銀行持株会社等）。 -/
-@[provision "34_16/13/2/1", term "当該銀行持株会社等" en "the bank holding company, etc."]
+@[provision "34_16/13/2/1", term "当該銀行持株会社等" paraphrase "当該銀行持株会社、その子会社" en "the bank holding company, etc."]
 def «第三十四条の十六_当該銀行持株会社等» (r : «第三十四条の十六_銀行持株会社の関係») (d : «主体») : Prop :=
   («銀行持株会社» r.«第三十四条の十六_関係者» r.«第三十四条の十六_当該銀行持株会社» ∧
       d.«番号» = r.«第三十四条の十六_当該銀行持株会社».«番号») ∨
@@ -471,8 +471,7 @@ instance (c : «第三十四条の十六_会社») (u : «第三十四条の十�
   unfold «第三十四条の十六第二項第二十四号の業務»; infer_instance
 
 /-- 第二項第二十五号: その他前各号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "34_16/2/25", term "第三十四条の十六第二項各号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to those in Article 34-16(2)" status "delegated"]
+@[provision "34_16/2/25", term "前各号に掲げる業務に準ずるものとして金融庁長官が定める業務" en "business specified by the Commissioner of the Financial Services Agency as equivalent to the businesses in the preceding items" status "delegated"]
 def «第三十四条の十六第二項第二十五号の業務» (u : «第三十四条の十六_業務») : Prop :=
   .«第三十四条の十六第二項各号に準ずるものとして金融庁長官が定める業務» ∈ u.«第三十四条の十六_本条の記述»
 
@@ -855,7 +854,7 @@ instance (r : «第三十四条の十六_銀行持株会社の関係») (i : «�
   unfold «第三十四条の十六第七項第一号の会社»; infer_instance
 
 /-- 第七項第二号: 取得が特定子会社（法第五十二条の二十三第一項第十一号に規定する特定子会社）によるものである。 -/
-@[provision "34_16/7/2", term "特定子会社（第三十四条の十六）" en "specified subsidiary company (Article 34-16)"]
+@[provision "34_16/7/2", term "特定子会社" context "第三十四条の十六" en "specified subsidiary company (Article 34-16)"]
 def «第三十四条の十六_特定子会社による取得» (r : «第三十四条の十六_銀行持株会社の関係») (e : «子会社化の事由») : Prop :=
   ∃ d ∈ r.«第三十四条の十六_関係者».«主体», d.«番号» = e.«取得し又は株式等を所有する者の番号» ∧
     «第五十二条の二十三_特定子会社» r.«第三十四条の十六_関係者» r.«第三十四条の十六_法第五十二条の二十三の事実»
@@ -1108,7 +1107,7 @@ instance (r : «第三十四条の十六_銀行持株会社の関係») (i : «�
 
 /-- 第十二項: 法第五十二条の二十三第一項第十一号に規定する内閣府令で定めるもの（特定子会社）は、第十七条の二第十四項各号に
 掲げる業務及びこれらに附帯する業務を専ら営む会社とする。 -/
-@[provision "34_16/12", term "法第五十二条の二十三第一項第十一号に規定する内閣府令で定めるもの（特定子会社）"
+@[provision "34_16/12", term "法第五十二条の二十三第一項第十一号に規定する内閣府令で定めるもの" context "特定子会社"
     en "specified subsidiary companies under Article 52-23(1)(xi) of the Act", defines «銀行法».«第五十二条の二十三_特定子会社»]
 def «第三十四条の十六第十二項の会社» (c : «第三十四条の十六_会社») : Prop :=
   c.«第三十四条の十六_営む業務» ≠ [] ∧
@@ -1249,8 +1248,7 @@ instance (c : «第三十四条の十六_会社») : Decidable («第三十四�
   unfold «第三十四条の十六第十三項第二号の持株会社»; infer_instance
 
 /-- 第十三項: 法第五十二条の二十三第一項第十五号に規定する内閣府令で定めるものは、次に掲げるものとする。 -/
-@[provision "34_16/13", term "法第五十二条の二十三第一項第十五号に規定する内閣府令で定める持株会社"
-    en "holding companies specified under Article 52-23(1)(xv) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
+@[provision "34_16/13", term "法第五十二条の二十三第一項第十五号に規定する内閣府令で定める持株会社" paraphrase "法第五十二条の二十三第一項第十五号に規定する内閣府令で定めるもの" en "holding companies specified under Article 52-23(1)(xv) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
 def «第三十四条の十六第十三項の持株会社» (c : «第三十四条の十六_会社») : Prop :=
   «第三十四条の十六第十三項第一号の持株会社» c ∨ «第三十四条の十六第十三項第二号の持株会社» c
 

@@ -75,6 +75,10 @@ structure «第二項の記載» where
   /-- 第四号: 経済産業省令・内閣府令で定める事項を記載したか（委任事項）。 -/
   «第二項第四号の府令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_9/2/2", term "当該契約の申込みの撤回又は当該契約の解除に関する事項を記載した" paraphrase "当該契約の申込みの撤回又は当該契約の解除に関する事項" en "has stated matters concerning withdrawal of the application or cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«申込みの撤回又は契約の解除に関する事項»
+attribute [provision "35_3_9/2/2", term "第三十五条の三の十第一項から第三項まで、第五項から第七項まで及び第九項から第十四項までの規定に関する事項を記載した" paraphrase "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項" en "has stated matters concerning Article 35-3-10, paragraphs 1 to 3, 5 to 7 and 9 to 14"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十の規定に関する事項»
+attribute [provision "35_3_9/2/2", term "第三十五条の三の十一第一項から第五項まで、第七項から第九項まで及び第十一項から第十四項までの規定に関する事項を記載した" paraphrase "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項" en "has stated matters concerning Article 35-3-11, paragraphs 1 to 5, 7 to 9 and 11 to 14"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十一の規定に関する事項»
+attribute [provision "35_3_9/2/3", term "第三十五条の三の五第一項の規定による調査の対象となるべき事項を記載した" paraphrase "第三十五条の三の五第一項の規定による調査の対象となるべき事項" en "has stated the matters to be covered by the investigation under Article 35-3-5(1)"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«調査の対象となるべき事項»
 
 /-- 第四項: 第三項の書面の記載事項。 -/
 @[provision "35_3_9/4"]
@@ -94,6 +98,10 @@ structure «第四項の記載» where
   /-- 第四号: 経済産業省令・内閣府令で定める事項を記載したか（委任事項）。 -/
   «第四項第四号の府令で定める事項» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_9/4/2", term "当該契約の解除に関する事項を記載した" paraphrase "当該契約の解除に関する事項" en "has stated matters concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«契約の解除に関する事項»
+attribute [provision "35_3_9/4/2", term "第三十五条の三の十の規定に関する事項のうち契約の解除に関する事項を記載した" paraphrase "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "has stated the matters concerning cancellation among those under Article 35-3-10"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十の規定に関する事項のうち契約の解除に関する事項»
+attribute [provision "35_3_9/4/2", term "第三十五条の三の十一の規定に関する事項のうち契約の解除に関する事項を記載した" paraphrase "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "has stated the matters concerning cancellation among those under Article 35-3-11"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十一の規定に関する事項のうち契約の解除に関する事項»
+attribute [provision "35_3_9/4/3", term "第三十五条の三の五第一項の規定による調査の結果に関する事項を記載した" paraphrase "第三十五条の三の五第一項の規定による調査の結果に関する事項" en "has stated matters concerning the results of the investigation under Article 35-3-5(1)"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«調査の結果に関する事項»
 
 /-! ## 事実 -/
 
@@ -113,6 +121,9 @@ structure «事実» where
   /-- 第三項: 書面を遅滞なく交付したか（「遅滞なく」は判断を入力する）。 -/
   «第三項の書面を遅滞なく交付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_9/1", term "受領契約の申込みを受けた日" paraphrase "個別信用購入あつせん関係受領契約の申込みを受けたとき" en "date on which the application for the receipt contract was received"] «割賦販売法».«第三十五条の三の九».«事実».«受領契約の申込みを受けた日»
+attribute [provision "35_3_9/1", term "第一項の書面を遅滞なく交付した" paraphrase "書面を当該申込みをした者に交付しなければならない" en "has delivered the document under paragraph 1 without delay"] «割賦販売法».«第三十五条の三の九».«事実».«第一項の書面を遅滞なく交付した»
+attribute [provision "35_3_9/3", term "第三項の書面を遅滞なく交付した" paraphrase "書面を購入者又は役務の提供を受ける者に交付しなければならない" en "has delivered the document under paragraph 3 without delay"] «割賦販売法».«第三十五条の三の九».«事実».«第三項の書面を遅滞なく交付した»
 
 /-- 当該個別信用購入あつせん関係受領契約（販売契約等の態様と書面の受領を含む。）。 -/
 @[provision "35_3_9/1"]
@@ -223,8 +234,7 @@ instance (c : «書面の交付に係る個別信用購入あつせん関係販�
   unfold «第二項第三号»; infer_instance
 
 /-- 第二項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "35_3_9/2/4", term "第三十五条の三の九第二項第四号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 35-3-9(2)(iv))" status "delegated"]
+@[provision "35_3_9/2/4", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の九第二項第四号" en "matters specified by ordinance (Art. 35-3-9(2)(iv))" status "delegated"]
 def «第二項第四号» (w : «第二項の記載») : Prop :=
   w.«第二項第四号の府令で定める事項» = true
 
@@ -244,8 +254,7 @@ instance (c : «書面の交付に係る個別信用購入あつせん関係販�
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "35_3_9/1", term "第三十五条の三の九第一項の経済産業省令・内閣府令で定めるところ"
-    en "manner specified by ordinance (Art. 35-3-9(1))" status "delegated"]
+@[provision "35_3_9/1", term "経済産業省令・内閣府令で定めるところ" context "第三十五条の三の九第一項" en "manner specified by ordinance (Art. 35-3-9(1))" status "delegated"]
 def «第一項の府令で定めるところによる» (w : «第二十九条の二の書面» «第二項の記載») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
 
@@ -266,8 +275,7 @@ instance (x : «事実») : Decidable («第一項の申込みを受けたとき
 /-- 第一項: 個別信用購入あつせん業者は、次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係
 役務提供契約に係る個別信用購入あつせん関係受領契約の申込みを受けたときは、遅滞なく、経済産業省令・内閣府令で
 定めるところにより、当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付しなければならない。 -/
-@[provision "35_3_9/1", term "個別信用購入あつせん業者による申込みの内容を記載した書面の交付"
-    en "delivery of a document upon application by an individual credit purchase intermediary"]
+@[provision "35_3_9/1", term "個別信用購入あつせん業者による申込みの内容を記載した書面の交付" paraphrase "当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付しなければならない" en "delivery of a document upon application by an individual credit purchase intermediary"]
 def «第一項の義務» (x : «事実») : Option Deadline :=
   if «第一項の申込みを受けたとき» x then some .withoutDelay else none
 
@@ -388,8 +396,7 @@ instance (c : «書面の交付に係る個別信用購入あつせん関係販�
   unfold «第四項第三号»; infer_instance
 
 /-- 第四項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "35_3_9/4/4", term "第三十五条の三の九第四項第四号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 35-3-9(4)(iv))" status "delegated"]
+@[provision "35_3_9/4/4", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の九第四項第四号" en "matters specified by ordinance (Art. 35-3-9(4)(iv))" status "delegated"]
 def «第四項第四号» (w : «第四項の記載») : Prop :=
   w.«第四項第四号の府令で定める事項» = true
 
@@ -409,8 +416,7 @@ instance (c : «書面の交付に係る個別信用購入あつせん関係販�
 /-! ## 第三項 -/
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "35_3_9/3", term "第三十五条の三の九第三項の経済産業省令・内閣府令で定めるところ"
-    en "manner specified by ordinance (Art. 35-3-9(3))" status "delegated"]
+@[provision "35_3_9/3", term "経済産業省令・内閣府令で定めるところ" context "第三十五条の三の九第三項" en "manner specified by ordinance (Art. 35-3-9(3))" status "delegated"]
 def «第三項の府令で定めるところによる» (w : «第二十九条の二の書面» «第四項の記載») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» = true
 
@@ -432,8 +438,7 @@ instance (x : «事実») : Decidable («第三項の締結したとき» x) := 
 役務提供契約に係る個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、経済産業省令・内閣府令で定める
 ところにより、当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければ
 ならない。 -/
-@[provision "35_3_9/3", term "個別信用購入あつせん業者による契約の内容を記載した書面の交付"
-    en "delivery of a document upon conclusion by an individual credit purchase intermediary"]
+@[provision "35_3_9/3", term "個別信用購入あつせん業者による契約の内容を記載した書面の交付" paraphrase "当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければならない" en "delivery of a document upon conclusion by an individual credit purchase intermediary"]
 def «第三項の義務» (x : «事実») : Option Deadline :=
   if «第三項の締結したとき» x then some .withoutDelay else none
 

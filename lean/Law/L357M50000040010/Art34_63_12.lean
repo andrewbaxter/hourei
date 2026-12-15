@@ -46,12 +46,15 @@ structure «第三十四条の六十三の十二の事実» where
   限つて問う。 -/
   «第三十四条の六十三の十二_協会に加入していない旨を公表している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_12/3/1", term "登録番号を公表している" paraphrase "登録番号" en "has published its registration number"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_登録番号を公表している»
+attribute [provision "34_63_12/3/2", term "加入している認定電子決済等取扱事業者協会の名称を公表している" paraphrase "加入している認定電子決済等取扱事業者協会の名称" en "has published the name of the authorized electronic payment handling business association it has joined"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_加入している協会の名称を公表している»
+attribute [provision "34_63_12/3/2", term "認定電子決済等取扱事業者協会に加入していない旨を公表している" paraphrase "認定電子決済等取扱事業者協会に加入していない場合にあつては、その旨" en "has published that it has not joined an authorized electronic payment handling business association"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_協会に加入していない旨を公表している»
 
 /-! ## 第一項 標識の様式 -/
 
 /-- 第一項: 法第五十二条の六十の九第一項に規定する内閣府令で定める様式は、別紙様式第十九号の二に定めるものと
 する。標識が別紙様式第十九号の二（本文データなし）によるものであるかは、同条の入力による。 -/
-@[provision "34_63_12/1", term "別紙様式第十九号の二の標識" en "sign in Appended Form No. 19-2"]
+@[provision "34_63_12/1", term "別紙様式第十九号の二の標識" paraphrase "別紙様式第十九号の二に定めるもの" en "sign in Appended Form No. 19-2"]
 def «第三十四条の六十三の十二第一項_別紙様式第十九号の二の標識» (o : «第五十二条の六十の九の営業所») : Prop :=
   «第五十二条の六十の九第一項_内閣府令で定める様式の標識» o
 

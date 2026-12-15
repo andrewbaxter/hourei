@@ -54,6 +54,15 @@ structure «第十六条の十の認定申請書» where
   /-- 第二項: その他内閣府令で定める書類を添付したか（委任事項）。 -/
   «代行事業者協会の認定申請書に内閣府令で定める書類を添付した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "16_10/1", term "認定の申請をした" paraphrase "法第五十二条の六十一の十九の規定による認定の申請" en "has applied for certification"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定の申請をした»
+attribute [provision "16_10/1/4", term "法第五十二条の六十一の十九第二号に規定する会員" en "member of the association"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の会員の番号»
+attribute [provision "16_10/1", term "申請書を金融庁長官に提出した" paraphrase "申請書を金融庁長官に提出して" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書を金融庁長官に提出した»
+attribute [provision "16_10/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に名称を記載した»
+attribute [provision "16_10/1/2", term "事務所の所在地を記載した" paraphrase "事務所の所在地" en "has stated the location of the office"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に事務所の所在地を記載した»
+attribute [provision "16_10/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に役員の氏名を記載した»
+attribute [provision "16_10/1/4", term "氏名又は名称を記載した会員" paraphrase "会員の氏名又は名称" en "member whose name is stated"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に氏名又は名称を記載した会員の番号»
+attribute [provision "16_10/2", term "定款を添付した" paraphrase "定款" en "has attached the articles of incorporation"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に定款を添付した»
+attribute [provision "16_10/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書" en "has attached a certificate of registered matters"] «銀行法施行令».«第十六条の十の認定申請書».«代行事業者協会の認定申請書に登記事項証明書を添付した»
 
 /-! ## 第一項 申請書の記載事項と提出 -/
 
@@ -103,8 +112,7 @@ instance (x : «第十六条の十の認定申請書») :
 
 /-- 第一項: 法第五十二条の六十一の十九の規定による認定の申請は、次に掲げる事項を記載した申請書を
 金融庁長官に提出してしなければならない（申請をする一般社団法人の義務。期限の定めはない。）。 -/
-@[provision "16_10/1", term "認定電子決済等代行事業者協会の認定申請書の提出"
-    en "submission of application for certification of an association of electronic payment intermediary service providers"]
+@[provision "16_10/1", term "申請書を金融庁長官に提出" context "認定電子決済等代行事業者協会" en "submission of the application to the Commissioner of the Financial Services Agency"]
 def «第十六条の十第一項の申請書提出義務» (x : «第十六条の十の認定申請書») : Option Deadline :=
   if x.«代行事業者協会の認定の申請をした» = true then some .continuing else none
 
@@ -122,9 +130,7 @@ instance (x : «第十六条の十の認定申請書») :
 /-! ## 第二項 添付書類 -/
 
 /-- 第二項: その他内閣府令で定める書類を添付した（委任事項。内閣府令が符号化されるまでは入力）。 -/
-@[provision "16_10/2", term "第十六条の十第二項の内閣府令で定める書類"
-    en "other documents specified by Cabinet Office Ordinance (Enforcement Order art. 16-10(2))"
-    status "delegated"]
+@[provision "16_10/2", term "その他内閣府令で定める書類" context "認定電子決済等代行事業者協会" en "other documents specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の十第二項の内閣府令で定める書類を添付した» (x : «第十六条の十の認定申請書») : Prop :=
   x.«代行事業者協会の認定申請書に内閣府令で定める書類を添付した» = true
 
@@ -134,8 +140,7 @@ instance (x : «第十六条の十の認定申請書») :
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他内閣府令で定める書類を添付しなければ
 ならない。 -/
-@[provision "16_10/2", term "認定電子決済等代行事業者協会の認定申請書の添付書類"
-    en "documents attached to the application for certification of an association of electronic payment intermediary service providers"]
+@[provision "16_10/2", term "定款、登記事項証明書その他内閣府令で定める書類" context "認定電子決済等代行事業者協会" en "articles of incorporation, certificate of registered matters and other documents specified by Cabinet Office Ordinance"]
 def «第十六条の十第二項の添付義務» (x : «第十六条の十の認定申請書») : Option Deadline :=
   if x.«代行事業者協会の認定の申請をした» = true then some .continuing else none
 

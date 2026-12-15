@@ -121,7 +121,7 @@ instance (t : «取引») (x : «適用除外に係る事実») : Decidable («�
 /-! ## 第二項 第三十条の四の準用 -/
 
 /-- 第二項: ローン提携販売の購入者又は役務の提供を受ける者に金銭の貸付けをする者に関する事実。 -/
-@[provision "29_4/2"]
+@[provision "29_4/2", party, aspect «人»]
 structure «金銭の貸付けをする者» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -129,6 +129,7 @@ structure «金銭の貸付けをする者» where
   貸付けを業として（反復継続する意思をもつて）行うか。 -/
   «金銭の貸付けを業として行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_4/2", term "金銭の貸付けを業として行う" en "engages in the business of lending money"] «割賦販売法».«第二十九条の四».«金銭の貸付けをする者».«金銭の貸付けを業として行う»
 
 /-- 第二項・第三項: ローン提供業者に対する抗弁に関する事実（ローン提携販売の契約、貸付けをする者、
 事由、特約、対抗と書面の提出）。 -/
@@ -155,6 +156,12 @@ structure «抗弁の事実» where
   /-- その書面を提出するよう努めたか（判断を入力する）。 -/
   «その書面を提出するよう努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_4/2", term "ローン提携販売業者に対して生じている事由がある" paraphrase "ローン提携販売業者に対して生じている事由" en "has grounds arising against the loan-tie-up seller"] «割賦販売法».«第二十九条の四».«抗弁の事実».«ローン提携販売業者に対して生じている事由がある»
+attribute [provision "30_4/2", term "前項の規定に反する特約がある" context "第二十九条の四第二項において準用" paraphrase "前項の規定に反する特約" en "has a special agreement contrary to Article 30-4(1) as applied"] «割賦販売法».«第二十九条の四».«抗弁の事実».«準用する第三十条の四第一項の規定に反する特約がある»
+attribute [provision "30_4/2", term "購入者又は役務の提供を受ける者に不利なものである" paraphrase "購入者又は役務の提供を受ける者に不利なもの" en "has a special agreement that is disadvantageous to the purchaser or service recipient"] «割賦販売法».«第二十九条の四».«抗弁の事実».«その特約が購入者等に不利である»
+attribute [provision "29_4/2", term "ローン提供業者に対抗をした" paraphrase "ローン提携販売業者に対して生じている事由をもつてローン提供業者" en "has asserted the grounds against the loan provider"] «割賦販売法».«第二十九条の四».«抗弁の事実».«ローン提供業者に対抗をした»
+attribute [provision "30_4/3", term "その対抗に係る同項の事由の内容を記載した書面の提出を求められた" en "has been asked by the loan provider to submit a document stating the grounds"] «割賦販売法».«第二十九条の四».«抗弁の事実».«ローン提供業者から事由の内容を記載した書面の提出を求められた»
+attribute [provision "30_4/3", term "その書面を提出するよう努めた" paraphrase "その書面を提出するよう努めなければならない" en "has endeavored to submit the document"] «割賦販売法».«第二十九条の四».«抗弁の事実».«その書面を提出するよう努めた»
 
 /-- 第二項の判断に必要な、分割返済金の支払の請求に関する事実。 -/
 @[provision "29_4/2"]
@@ -164,6 +171,7 @@ structure «第二項の事実» where
   /-- 購入者等が支払の請求を受けた分割返済金の額（円）。請求を受けていなければ none。 -/
   «支払の請求を受けた分割返済金の額» : Option Nat
   deriving Repr, DecidableEq
+attribute [provision "29_4/2", term "支払の請求を受けた分割返済金の額" paraphrase "分割返済金の返済" en "amount of the installment repayment for which payment was claimed"] «割賦販売法».«第二十九条の四».«第二項の事実».«支払の請求を受けた分割返済金の額»
 
 /-- 第二項括弧書: 「ローン提供業者」とは、第二条第二項第一号に規定する債務の保証を受けてローン
 提携販売に係る購入者又は役務の提供を受ける者に対して同号に規定する金銭の貸付けを業として行う者を
@@ -176,8 +184,7 @@ instance (l : «金銭の貸付けをする者») (t : «取引») : Decidable (
   unfold «ローン提供業者»; infer_instance
 
 /-- 第二項（準用する第三十条の四第四項）: 政令で定める金額（割賦販売法施行令が定める）。 -/
-@[provision "29_4/2", term "第二十九条の四において準用する第三十条の四第四項の政令で定める金額"
-    en "amount specified by Cabinet Order (Art. 30-4(4) as applied by Art. 29-4)" status "delegated"]
+@[provision "29_4/2", term "政令で定める金額" context "第二十九条の四において準用する第三十条の四第四項" paraphrase "第三十条の四の規定" en "amount specified by Cabinet Order (Art. 30-4(4) as applied by Art. 29-4)" status "delegated"]
 def «政令で定める金額» (y : «抗弁の事実») : Nat :=
   y.«準用する第三十条の四第四項の政令で定める金額»
 
@@ -219,7 +226,7 @@ instance (x : «第二項の事実») : Decidable («第二項_分割返済金�
 @[provision "29_4/2", applies "30_4/1" reading "商品" "指定商品" reading "役務に" "指定役務に"
     reading "第三十条の二の三第一項第二号の支払分" "第二十九条の三第一項第二号の分割返済金"
     reading "当該役務" "当該指定役務",
-  term "ローン提供業者に対する抗弁" en "defence against a loan provider"]
+  term "ローン提供業者に対する抗弁" paraphrase "ローン提携販売業者に対して生じている事由をもつてローン提供業者" en "defence against a loan provider"]
 def «第二項_対抗することができる» (x : «第二項の事実») : Prop :=
   ¬ «第二項_第三十条の四第四項_適用しない» x ∧
   «第二項_準用する場合» x.«抗弁» ∧
@@ -278,10 +285,11 @@ structure «第三項の事実» where
   適合するか（委任事項）。 -/
   «政令で定める技術的読替えに適合する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "29_4/3", term "支払の請求を受けた弁済金の額" paraphrase "第三十条の五の規定" en "amount of the payment for which payment was claimed"] «割賦販売法».«第二十九条の四».«第三項の事実».«支払の請求を受けた弁済金の額»
+attribute [provision "29_4/3", term "指定商品若しくは指定権利の現金販売価格又は指定役務の現金提供価格" paraphrase "第三十条の五の規定" en "cash sale price of the designated goods or rights or cash provision price of the designated services"] «割賦販売法».«第二十九条の四».«第三項の事実».«ローン提携販売の現金販売価格又は現金提供価格»
 
 /-- 第三項: 必要な技術的読替えは、政令で定める（政令が符号化されるまでは入力による）。 -/
-@[provision "29_4/3", term "第二十九条の四第三項の必要な技術的読替え"
-    en "technical replacement of terms (Art. 29-4(3))" status "delegated"]
+@[provision "29_4/3", term "必要な技術的読替え" context "第二十九条の四第三項" en "technical replacement of terms (Art. 29-4(3))" status "delegated"]
 def «必要な技術的読替え» (x : «第三項の事実») : Prop :=
   x.«政令で定める技術的読替えに適合する» = true
 

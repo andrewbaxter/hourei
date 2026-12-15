@@ -75,6 +75,9 @@ structure «第五十二条の二の二の事実» where
   /-- 当該業務が当該外国銀行代理業務に係る業務（外国銀行代理業務により代理又は媒介される業務）であるか。 -/
   «第五十二条の二の二_当該外国銀行代理業務に係る業務である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_2_2/1/1", term "外国銀行代理業務を営んでいる者" paraphrase "外国銀行代理業務を営んでいる" en "person carrying on foreign bank agency services"] «銀行法».«第五十二条の二の二の事実».«第五十二条の二の二_外国銀行代理業務を営む者»
+attribute [provision "52_2_2/1/1", term "所属外国銀行の業務" paraphrase "所属外国銀行の当該外国銀行代理業務に係る業務" en "business of the principal foreign bank"] «銀行法».«第五十二条の二の二の事実».«第五十二条の二の二_所属外国銀行の業務»
+attribute [provision "52_2_2/1/1", term "当該外国銀行代理業務に係る業務である" paraphrase "当該外国銀行代理業務に係る業務" en "is business pertaining to the foreign bank agency services concerned"] «銀行法».«第五十二条の二の二の事実».«第五十二条の二の二_当該外国銀行代理業務に係る業務である»
 
 /-! ## 他の法律の規定（未符号化） -/
 
@@ -218,8 +221,7 @@ instance (u : «銀行の業務») : Decidable («第五十二条の二の二_�
 
 /-- 第一項: 次の各号に掲げる場合には、当該各号に定める業務（第十条第一項第一号又は第三号に掲げる業務に限る。）
 については、第四条第一項及び第四十七条第一項の規定は、適用しない。 -/
-@[provision "52_2_2/1", term "外国銀行の免許に関する特例"
-    en "exception to the licence requirement for foreign banks"]
+@[provision "52_2_2/1", term "外国銀行の免許に関する特例" paraphrase "第四条第一項及び第四十七条第一項の規定は、適用しない" en "exception to the licence requirement for foreign banks"]
 def «第五十二条の二の二_第四条第一項及び第四十七条第一項を適用しない» (x : «第五十二条の二の二の事実») :
     Prop :=
   («第五十二条の二の二第一項第一号該当» x ∨ «第五十二条の二の二第一項第二号該当» x ∨

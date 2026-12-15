@@ -97,7 +97,7 @@ instance (x : «第三十条の四の外国銀行支店の事実») (p : «主�
 銀行支店、当該外国銀行支店に係る外国銀行、当該外国銀行支店を所属銀行とする銀行代理業者又は当該外国銀行支店に係る
 外国銀行の子金融機関等が行う銀行関連業務に係る顧客の利益が不当に害されるおそれがある場合における当該取引をいう
 （不当に害されるおそれは第十四条の十一の三の三の判断を要する事項による。）。 -/
-@[provision "30_4/3", term "対象取引（外国銀行支店）" en "covered transaction (branch of a foreign bank)"]
+@[provision "30_4/3", term "対象取引" context "外国銀行支店" en "covered transaction (branch of a foreign bank)"]
 def «第三十条の四_対象取引» (x : «第三十条の四の外国銀行支店の事実») (t : «第十四条の十一の三の三の取引») : Prop :=
   (∃ p ∈ (x.«第三十条の四_措置の事実».«第十四条の十一の三の三_法第十三条の三の二の事実»).«第十三条の三の二の関係者».«主体»,
     p.«番号» = t.«第十四条の十一の三の三_取引を行う者と業務を行う者».«第十三条の三の二の取引を行う者の番号» ∧
@@ -248,8 +248,7 @@ instance (x : «第三十条の四の外国銀行支店の事実») : Decidable 
 
 /-- 第一項: 次に掲げる措置（第一号から第四号まで）を講じている。主体の身分を問わない措置の内容で、外国銀行支店に
 係る対象取引について判断する（令第九条第一項により読み替えられた法第十三条の三の二第一項の措置）。 -/
-@[provision "30_4/1", term "顧客の利益が不当に害されることのないよう必要な措置（外国銀行支店）"
-    en "measures necessary to prevent customers' interests from being unjustly harmed (branch of a foreign bank)", defines part «銀行法».«第十三条の三の二の体制の整備その他必要な措置を講じている»]
+@[provision "30_4/1", term "顧客の利益が不当に害されることのないよう必要な措置" context "外国銀行支店" paraphrase "顧客の利益が不当に害されることのないよう、次に掲げる措置を講じなければならない" en "measures necessary to prevent customers' interests from being unjustly harmed", defines part «銀行法».«第十三条の三の二の体制の整備その他必要な措置を講じている»]
 def «第三十条の四第一項の措置を講じている» (x : «第三十条の四の外国銀行支店の事実») : Prop :=
   «第三十条の四第一項第一号の措置» x ∧ «第三十条の四第一項第二号の措置» x ∧
   «第三十条の四第一項第三号の措置» x ∧ «第三十条の四第一項第四号の措置» x
@@ -295,8 +294,7 @@ def «第三十条の四_取引に係る第四号の記録» (t : «第十四条
 
 /-- 第二項: 前項第四号に規定する記録は、その作成の日から五年間保存しなければならない。外国銀行支店が前項第四号の
 記録を作成したときに生ずる、期限の定めのない保存の義務。 -/
-@[provision "30_4/2", term "顧客の利益の保護に係る記録の保存（外国銀行支店）"
-    en "retention of records on the protection of customers' interests (branch of a foreign bank)"]
+@[provision "30_4/2", term "顧客の利益の保護に係る記録の保存" context "外国銀行支店" paraphrase "その作成の日から五年間保存しなければならない" en "retention of records on the protection of customers' interests"]
 def «第三十条の四第二項の保存義務» (x : «第三十条の四の外国銀行支店の事実») : Option Deadline :=
   if «第三十条の四_措置を講ずる者が外国銀行支店である» x ∧
       (∃ t ∈ x.«第三十条の四_措置の事実».«第十四条の十一の三の三_取引の一覧»,

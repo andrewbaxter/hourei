@@ -31,6 +31,8 @@ structure «第十三条の六の六_情報を提供した者の事実» where
   /-- 銀行に対する当該情報の提供を行うか。 -/
   «第十三条の六の六_銀行に対する当該情報の提供を行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_6/1", term "借入金返済能力に関する情報の収集を行う" paraphrase "資金需要者の借入金返済能力に関する情報の収集" en "collects information on fund seekers' capacity to repay borrowings"] «銀行法施行規則».«第十三条の六の六_情報を提供した者の事実».«第十三条の六の六_借入金返済能力に関する情報の収集を行う»
+attribute [provision "13_6_6/1", term "銀行に対する当該情報の提供を行う" en "provides the information to banks"] «銀行法施行規則».«第十三条の六の六_情報を提供した者の事実».«第十三条の六の六_銀行に対する当該情報の提供を行う»
 
 /-- 銀行が提供を受けた一の情報。 -/
 @[provision "13_6_6/1"]
@@ -42,6 +44,7 @@ structure «第十三条の六の六_提供を受けた情報» where
   /-- 当該情報が資金需要者の借入金返済能力に関するものであるか。 -/
   «第十三条の六の六_借入金返済能力に関する情報である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_6/1", term "資金需要者の借入金返済能力に関する情報である" paraphrase "資金需要者の借入金返済能力に関するもの" en "is information on a fund seeker's capacity to repay borrowings"] «銀行法施行規則».«第十三条の六の六_提供を受けた情報».«第十三条の六の六_借入金返済能力に関する情報である»
 
 /-- 銀行の返済能力情報の取扱いに関する事実。 -/
 @[provision "13_6_6/1"]
@@ -69,8 +72,7 @@ instance (o : «第十三条の六の六_情報を提供した者の事実») :
   unfold «第十三条の六の六_信用情報に関する機関»; infer_instance
 
 /-- 第一項: 信用情報に関する機関から提供を受けた情報であつて個人である資金需要者の借入金返済能力に関するもの。 -/
-@[provision "13_6_6/1", term "個人である資金需要者の返済能力情報"
-    en "repayment capacity information on individual borrowers"]
+@[provision "13_6_6/1", term "個人である資金需要者の借入金返済能力に関するもの" en "repayment capacity information on individual borrowers"]
 def «第十三条の六の六_返済能力情報» (i : «第十三条の六の六_提供を受けた情報») : Prop :=
   «第十三条の六の六_信用情報に関する機関» i.«第十三条の六の六_提供した者» ∧
     «民法».«個人» i.«第十三条の六の六_情報に係る資金需要者» ∧
@@ -81,9 +83,7 @@ instance (i : «第十三条の六の六_提供を受けた情報») : Decidable
 
 /-- 第一項: 資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置（足りるかは判断を
 要する。）を講じている。 -/
-@[provision "13_6_6/1", term "返済能力情報の目的外利用をしないことを確保するための措置"
-    en "measures to ensure repayment capacity information is used only for assessing repayment capacity"
-    status "open"]
+@[provision "13_6_6/1", term "資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置" en "measures to ensure repayment capacity information is used only for assessing repayment capacity" status "open"]
 def «第十三条の六の六_措置を講じている» (x : «第十三条の六の六の事実») : Prop :=
   x.«第十三条の六の六_目的外利用をしないことを確保するための措置を講じている» = true
 
@@ -93,8 +93,7 @@ instance (x : «第十三条の六の六の事実») : Decidable («第十三条
 /-- 第一項: 銀行は、返済能力情報（信用情報に関する機関から提供を受けた個人である資金需要者の借入金返済能力に関する
 情報）を、資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置を講じなければならない
 （期限の定めがないので継続的な義務。当該情報の提供を受けている場合に生ずる。）。 -/
-@[provision "13_6_6/1", term "返済能力情報の取扱いに係る措置義務"
-    en "duty to take measures on handling repayment capacity information"]
+@[provision "13_6_6/1", term "利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling repayment capacity information"]
 def «第十三条の六の六の措置義務» (x : «第十三条の六の六の事実») : Option Deadline :=
   if «銀行» x.«第十三条の六の六_提供を受けた者» ∧
       ∃ i ∈ x.«第十三条の六の六_提供を受けた情報の一覧», «第十三条の六の六_返済能力情報» i then

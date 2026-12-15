@@ -40,6 +40,8 @@ structure «没収の執行に対する補償» where
   /-- 既に処分されている場合の、没収された債権等の時価（円）。処分されている場合にだけ問う。 -/
   «没収された債権等の時価» : Nat
   deriving Repr, DecidableEq
+attribute [provision "70/1", term "没収された債権等がまだ処分されていない" paraphrase "同法第四条第六項（補償の内容）" en "the forfeited claims have not yet been disposed of"] «銀行法».«没収の執行に対する補償».«没収された債権等がまだ処分されていない»
+attribute [provision "70/1", term "没収された債権等の時価" paraphrase "同法第四条第六項（補償の内容）" en "market value of the forfeited claims"] «銀行法».«没収の執行に対する補償».«没収された債権等の時価»
 
 /-- 刑事補償法第四条第六項（第七十条により準用）による補償の内容。 -/
 @[provision "70/1"]

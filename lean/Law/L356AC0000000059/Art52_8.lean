@@ -57,13 +57,19 @@ structure «第五十二条の八の立入検査の事実» where
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の八_措置が犯罪捜査のために行われる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_8/1", term "当該提出書類を提出した" en "has submitted the documents concerned"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_立入検査を受ける者が当該提出書類を提出した»
+attribute [provision "52_8/1", term "立入り、質問又は検査の別" paraphrase "事務所その他の施設に立ち入らせ" en "kind of measure (entry, questioning or inspection)"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置»
+attribute [provision "52_8/1", term "質問が当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関するものである" paraphrase "当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ" en "the questions concern matters to be stated in the submitted documents or facts necessary to avoid misunderstanding"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_質問が記載すべき事項又は必要な事実に関するものである»
+attribute [provision "52_8/2", term "当該職員がその身分を示す証明書を携帯している" paraphrase "当該職員は、その身分を示す証明書を携帯し" en "the official carries identification showing their status"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_8/2", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_関係人から証明書の提示の請求があつた»
+attribute [provision "52_8/2", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が証明書を提示した»
+attribute [provision "52_8/3", term "措置が犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "the measure is carried out for a criminal investigation"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置が犯罪捜査のために行われる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは
 誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき（評価を要する概念）。 -/
-@[provision "52_8/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認めるとき"
-    en "when suspecting a material false statement or omission in a submitted document" status "open"]
+@[provision "52_8/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認めるとき" paraphrase "重要な事実の記載が欠けている疑いがあると認めるとき" en "when suspecting a material false statement or omission in a submitted document" status "open"]
 def «第五十二条の八第一項_虚偽記載等の疑いがあると認める» (x : «第五十二条の八の立入検査の事実») : Prop :=
   x.«第五十二条の八_虚偽記載又は記載の欠落の疑いがあると認めた» = true
 
@@ -97,8 +103,7 @@ instance (x : «第五十二条の八の立入検査の事実») : Decidable («
 当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、当該提出書類に
 記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の
 帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_8/1", term "銀行議決権大量保有者に対する立入検査"
-    en "on-site inspection of large-volume holders of bank voting rights"]
+@[provision "52_8/1", term "銀行議決権大量保有者に対する立入検査" paraphrase "当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ" en "on-site inspection of large-volume holders of bank voting rights"]
 def «第五十二条の八第一項_立入検査をさせることができる» (x : «第五十二条の八の立入検査の事実») : Prop :=
   «第五十二条の八第一項の相手方» x ∧
   «第五十二条の八第一項_虚偽記載等の疑いがあると認める» x ∧
@@ -112,14 +117,12 @@ instance (x : «第五十二条の八の立入検査の事実») :
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務）。 -/
-@[provision "52_8/2", term "銀行議決権大量保有者への立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by officials inspecting large-volume holders"]
+@[provision "52_8/2", term "身分を示す証明書の携帯" context "第五十二条の八" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting large-volume holders"]
 def «第五十二条の八第二項_証明書の携帯義務» (x : «第五十二条の八の立入検査の事実») : Option Deadline :=
   if «第五十二条の八第一項_立入検査をさせることができる» x then some .continuing else none
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "52_8/2", term "銀行議決権大量保有者への立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by officials inspecting large-volume holders"]
+@[provision "52_8/2", term "身分を示す証明書の提示" context "第五十二条の八" paraphrase "これを提示しなければならない" en "presentation of identification by officials inspecting large-volume holders"]
 def «第五十二条の八第二項_証明書の提示義務» (x : «第五十二条の八の立入検査の事実») : Option Deadline :=
   if «第五十二条の八第一項_立入検査をさせることができる» x ∧
       x.«第五十二条の八_関係人から証明書の提示の請求があつた» = true then
@@ -141,8 +144,7 @@ instance (x : «第五十二条の八の立入検査の事実») : Decidable («
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_8/3", term "立入検査の権限（第五十二条の八）"
-    en "authority for on-site inspection (Article 52-8)"]
+@[provision "52_8/3", term "第一項の規定による権限" context "第五十二条の八" en "authority under paragraph 1"]
 def «第五十二条の八第三項_立入検査が権限の範囲内である» (x : «第五十二条の八の立入検査の事実») : Prop :=
   «第五十二条の八第一項_立入検査をさせることができる» x ∧
   x.«第五十二条の八_措置が犯罪捜査のために行われる» = false

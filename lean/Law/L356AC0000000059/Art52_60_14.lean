@@ -51,6 +51,10 @@ structure «第五十二条の六十の十四の事実» where
   /-- 当該契約に従つて当該委託銀行に係る電子決済等取扱業を営んでいるか。 -/
   «第五十二条の六十の十四_契約に従つて委託銀行に係る電子決済等取扱業を営んでいる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_14/1", term "電子決済等取扱業を営み始める日" paraphrase "電子決済等取扱業を営む場合" en "date of starting electronic payment handling services for the entrusting bank"] «銀行法».«第五十二条の六十の十四の事実».«第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営み始める日»
+attribute [provision "52_60_14/1", term "電子決済等取扱業に係る契約を締結した日" paraphrase "電子決済等取扱業に係る契約を締結し" en "date of concluding the contract on electronic payment handling services"] «銀行法».«第五十二条の六十の十四の事実».«第五十二条の六十の十四_電子決済等取扱業に係る契約を締結した日»
+attribute [provision "52_60_14/1", term "賠償責任の分担に関する事項を定めている" paraphrase "賠償責任の分担に関する事項" en "provides in the contract for the allocation of liability for damages suffered by customers"] «銀行法».«第五十二条の六十の十四の事実».«第五十二条の六十の十四_契約に顧客の損害の賠償責任の分担に関する事項を定めている»
+attribute [provision "52_60_14/1", term "契約に従つて電子決済等取扱業を営んでいる" paraphrase "これに従つて当該委託銀行に係る電子決済等取扱業を営まなければならない" en "conducts electronic payment handling services in accordance with the contract"] «銀行法».«第五十二条の六十の十四の事実».«第五十二条の六十の十四_契約に従つて委託銀行に係る電子決済等取扱業を営んでいる»
 
 /-- 電子決済等取扱業者が、電子決済等取扱業として、当該委託銀行に係る電子決済等取扱業を営む（委託銀行の
 委託に係る第二条第十七項の行為を営業として行い、その委託をした銀行が当該委託銀行である。）。 -/
@@ -80,9 +84,7 @@ instance (x : «第五十二条の六十の十四の事実») :
 
 /-- 契約に、その他の内閣府令で定める事項を定めている（銀行法施行規則への委任。同規則が符号化される
 までは入力とする。）。 -/
-@[provision "52_60_14/1", term "電子決済等取扱業に係る契約に定める内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order for the contract on electronic payment handling services"
-    status "delegated"]
+@[provision "52_60_14/1", term "内閣府令で定める事項" en "matters specified by Cabinet Office Order for the contract on electronic payment handling services" status "delegated"]
 def «第五十二条の六十の十四_内閣府令で定める事項を定めている»
     (x : «第五十二条の六十の十四の事実») : Prop :=
   x.«第五十二条の六十の十四_契約に内閣府令で定める事項を定めている» = true
@@ -104,7 +106,7 @@ instance (x : «第五十二条の六十の十四の事実») :
 
 /-- 第五十二条の六十の十四の契約: 電子決済等取扱業者が委託銀行との間で締結した、定めるべき事項を定めた
 電子決済等取扱業に係る契約（第五十三条第五項等の「第五十二条の六十の十四の契約」）。 -/
-@[provision "52_60_14/1", term "第五十二条の六十の十四の契約" en "contract under Article 52-60-14"]
+@[provision "52_60_14/1", term "電子決済等取扱業に係る契約" context "第五十二条の六十の十四" en "contract under Article 52-60-14"]
 def «第五十二条の六十の十四の契約» (w : «関係者») (x : «第五十二条の六十の十四の事実») : Prop :=
   «第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営む» w x ∧
   x.«第五十二条の六十の十四_電子決済等取扱業に係る契約を締結した日».isSome = true ∧
@@ -117,8 +119,7 @@ instance (w : «関係者») (x : «第五十二条の六十の十四の事実»
 /-- 電子決済等取扱業者は、電子決済等取扱業を営む場合には、委託銀行との間で、賠償責任の分担に関する事項
 その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約を締結しなければならない（当該委託銀行に
 係る電子決済等取扱業を営み始めるまでに）。 -/
-@[provision "52_60_14/1", term "委託銀行との契約締結義務"
-    en "duty of an electronic payment handling service provider to conclude a contract with the entrusting bank"]
+@[provision "52_60_14/1", term "委託銀行との契約締結義務" paraphrase "電子決済等取扱業に係る契約を締結し" en "duty of an electronic payment handling service provider to conclude a contract with the entrusting bank"]
 def «第五十二条の六十の十四_契約締結義務» (w : «関係者») (x : «第五十二条の六十の十四の事実») :
     Option Deadline :=
   if «第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営む» w x
@@ -140,8 +141,7 @@ instance (w : «関係者») (x : «第五十二条の六十の十四の事実»
 
 /-- 電子決済等取扱業者は、これ（当該契約）に従つて当該委託銀行に係る電子決済等取扱業を営まなければ
 ならない（期限の定めのない継続的な義務）。 -/
-@[provision "52_60_14/1", term "契約に従つて電子決済等取扱業を営む義務"
-    en "duty to conduct electronic payment handling services in accordance with the contract"]
+@[provision "52_60_14/1", term "契約に従つて電子決済等取扱業を営む義務" paraphrase "これに従つて当該委託銀行に係る電子決済等取扱業を営まなければならない" en "duty to conduct electronic payment handling services in accordance with the contract"]
 def «第五十二条の六十の十四_契約に従つて営む義務» (w : «関係者») (x : «第五十二条の六十の十四の事実») :
     Option Deadline :=
   if «第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営む» w x then some .continuing else none

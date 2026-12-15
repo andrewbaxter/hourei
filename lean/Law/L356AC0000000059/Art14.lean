@@ -54,6 +54,8 @@ structure «第十四条の定款で定めた割合» where
   /-- 割合の分母。 -/
   «第十四条の割合の分母» : Nat
   deriving Repr, DecidableEq
+attribute [provision "14/2", term "定款で定めた割合の分子" paraphrase "これを上回る割合を定款で定めた場合" en "numerator of the ratio set by the articles of incorporation"] «銀行法».«第十四条の定款で定めた割合».«第十四条の割合の分子»
+attribute [provision "14/2", term "定款で定めた割合の分母" paraphrase "これを上回る割合を定款で定めた場合" en "denominator of the ratio set by the articles of incorporation"] «銀行法».«第十四条の定款で定めた割合».«第十四条の割合の分母»
 
 /-- 第二項: 信用の供与の承認に係る取締役会の決議に関する事実。 -/
 @[provision "14/2"]
@@ -72,6 +74,9 @@ structure «第十四条の取締役会の決議» where
   /-- 決議の要件について定款で定めた割合（定めがなければない。）。 -/
   «第十四条の決議要件について定款で定めた割合» : Option «第十四条の定款で定めた割合»
   deriving Repr, DecidableEq
+attribute [provision "14/2", term "議決に加わることができる取締役の数" paraphrase "同法第三百六十九条第一項（取締役会の決議）の規定" en "number of directors who may participate in the vote"] «銀行法».«第十四条の取締役会の決議».«第十四条の議決に加わることができる取締役の数»
+attribute [provision "14/2", term "出席した取締役の数" paraphrase "同法第三百六十九条第一項（取締役会の決議）の規定" en "number of directors present"] «銀行法».«第十四条の取締役会の決議».«第十四条の出席した取締役の数»
+attribute [provision "14/2", term "決議に賛成した取締役の数" paraphrase "以上に当たる多数" en "number of directors who voted in favour of the resolution"] «銀行法».«第十四条の取締役会の決議».«第十四条の賛成した取締役の数»
 
 /-! ## 取締役又は執行役 -/
 
@@ -90,8 +95,7 @@ instance (x : «第十四条の信用の供与») :
 
 /-- 第一項: 信用の供与の条件が、当該銀行の信用の供与の通常の条件に照らして、当該銀行に不利益を
 与えるものである（判断を要する。）。 -/
-@[provision "14/1", term "通常の条件に照らして銀行に不利益を与える"
-    en "disadvantageous to the bank in light of its ordinary terms of credit" status "open"]
+@[provision "14/1", term "通常の条件に照らして、当該銀行に不利益を与える" en "is disadvantageous to the bank in light of its ordinary terms of credit" status "open"]
 def «第十四条_通常の条件に照らして銀行に不利益を与える» (x : «第十四条の信用の供与») : Prop :=
   x.«第十四条の条件が通常の条件に照らして銀行に不利益を与える» = true
 
@@ -102,8 +106,7 @@ instance (x : «第十四条の信用の供与») :
 /-- 第一項: 銀行の取締役又は執行役が当該銀行から受ける信用の供与については、その条件が、当該銀行の
 信用の供与の通常の条件に照らして、当該銀行に不利益を与えるものであつてはならない。その禁止に
 違反している。 -/
-@[provision "14/1", term "取締役等に対する信用の供与の条件の制限への違反"
-    en "breach of the restriction on terms of credit to directors"]
+@[provision "14/1", term "取締役等に対する信用の供与の条件の制限への違反" paraphrase "当該銀行に不利益を与えるものであつてはならない" en "breach of the restriction on terms of credit to directors"]
 def «第十四条第一項に違反する» (x : «第十四条の信用の供与») : Prop :=
   «第十四条_取締役又は執行役が銀行から受ける信用の供与» x ∧
   «第十四条_通常の条件に照らして銀行に不利益を与える» x
@@ -158,8 +161,7 @@ instance (y : «第十四条の取締役会の決議») : Decidable («第十四
 は、会社法第三百六十九条第一項の定足数を満たし、出席した取締役の三分の二（これを上回る割合を定款で
 定めた場合にあつては、その割合）以上に当たる多数をもつて行われたときに成立する。第二項の場合で
 なければ、本条は決議要件を変えない（会社法の原則による。）ので、この定義は成り立たない。 -/
-@[provision "14/2", term "取締役等に対する信用の供与の承認の決議の成立"
-    en "valid board approval of credit to a director"]
+@[provision "14/2", term "取締役等に対する信用の供与の承認の決議の成立" paraphrase "その三分の二" en "valid board approval of credit to a director"]
 def «第十四条第二項の承認の決議が成立する» (y : «第十四条の取締役会の決議») : Prop :=
   «第十四条第二項の場合» y.«第十四条の決議に係る信用の供与» ∧
   «第十四条_定足数を満たす» y ∧ «第十四条_三分の二以上に当たる多数» y

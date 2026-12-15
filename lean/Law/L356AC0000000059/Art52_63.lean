@@ -78,6 +78,19 @@ structure «指定申請書» where
   /-- 第二項第七号: その他内閣府令で定める書類の添付（委任事項）。 -/
   «その他内閣府令で定める書類を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_63/1", term "指定を受けようとする" en "seeks the designation"] «銀行法».«指定申請書».«指定を受けようとする»
+attribute [provision "52_63/1/1", term "指定を受けようとする紛争解決等業務の種別を記載した" paraphrase "指定を受けようとする紛争解決等業務の種別" en "states the type of dispute resolution services for which designation is sought"] «銀行法».«指定申請書».«種別を記載»
+attribute [provision "52_63/1/2", term "商号又は名称を記載した" paraphrase "商号又は名称" en "states the trade name or name"] «銀行法».«指定申請書».«商号又は名称を記載»
+attribute [provision "52_63/1/3", term "紛争解決等業務を行う営業所又は事務所の名称及び所在地を記載した" paraphrase "主たる営業所又は事務所その他紛争解決等業務を行う営業所又は事務所の名称及び所在地" en "states the names and locations of the principal office and other offices conducting dispute resolution services"] «銀行法».«指定申請書».«紛争解決等業務を行う営業所又は事務所の名称及び所在地を記載»
+attribute [provision "52_63/1/4", term "役員の氏名又は商号若しくは名称を記載した" paraphrase "役員の氏名又は商号若しくは名称" en "states the names or trade names of the officers"] «銀行法».«指定申請書».«役員の氏名又は商号若しくは名称を記載»
+attribute [provision "52_63/2/1", term "前条第一項第三号及び第四号に掲げる要件に該当することを誓約する書面を添付した" paraphrase "前条第一項第三号及び第四号に掲げる要件に該当することを誓約する書面" en "has attached a written pledge that the requirements of items 3 and 4 of paragraph 1 of the preceding Article are met"] «銀行法».«指定申請書».«誓約する書面を添付»
+attribute [provision "52_63/2/2", term "定款の添付の形式" paraphrase "定款及び法人の登記事項証明書" en "form in which the articles of incorporation are attached"] «銀行法».«指定申請書».«定款の添付»
+attribute [provision "52_63/2/2", term "法人の登記事項証明書を添付した" paraphrase "法人の登記事項証明書（これらに準ずるものを含む。）" en "has attached a certificate of the registered matters of the corporation"] «銀行法».«指定申請書».«登記事項証明書を添付»
+attribute [provision "52_63/2/3", term "業務規程を添付した" paraphrase "業務規程" en "has attached the operational rules"] «銀行法».«指定申請書».«業務規程を添付»
+attribute [provision "52_63/2/4", term "組織に関する事項を記載した書類を添付した" paraphrase "組織に関する事項を記載した書類" en "has attached a document stating matters concerning the organization"] «銀行法».«指定申請書».«組織に関する事項を記載した書類を添付»
+attribute [provision "52_63/2/5", term "財産目録の添付の形式" paraphrase "財産目録" en "form in which the inventory of property is attached"] «銀行法».«指定申請書».«財産目録の添付»
+attribute [provision "52_63/2/5", term "貸借対照表の添付の形式" paraphrase "貸借対照表" en "form in which the balance sheet is attached"] «銀行法».«指定申請書».«貸借対照表の添付»
+attribute [provision "52_63/2/6", term "前条第二項に規定する書類を添付した" paraphrase "前条第二項に規定する書類" en "has attached the documents prescribed in paragraph 2 of the preceding Article"] «銀行法».«指定申請書».«前条第二項に規定する書類を添付»
 
 /-! ### 第一項 -/
 
@@ -123,7 +136,7 @@ instance (x : «指定申請書») : Decidable («指定申請書の記載事項
 
 /-- 第一項: 前条第一項の規定による指定を受けようとする者は、次に掲げる事項を記載した指定申請書を
 内閣総理大臣に提出しなければならない。期限の定めはなく、指定を受けようとする間継続する。 -/
-@[provision "52_63/1", term "指定申請書の提出" en "submission of the application for designation"]
+@[provision "52_63/1", term "指定申請書の提出" paraphrase "指定申請書を内閣総理大臣に提出しなければならない" en "submission of the application for designation"]
 def «指定申請書提出義務» (x : «指定申請書») : Option Deadline :=
   if x.«指定を受けようとする» = true then some .continuing else none
 
@@ -140,7 +153,7 @@ instance (x : «指定申請書») : Decidable («指定申請書提出義務を
 
 /-- 第三項: 定款、財産目録又は貸借対照表が電磁的記録で作成されているときは、書類に代えて当該
 電磁的記録を添付することができる。電磁的記録による添付が認められる。 -/
-@[provision "52_63/3", term "電磁的記録の添付" en "attachment of an electronic or magnetic record"]
+@[provision "52_63/3", term "電磁的記録の添付" paraphrase "書類に代えて当該電磁的記録を添付することができる" en "attachment of an electronic or magnetic record"]
 def «電磁的記録の添付が認められる» (f : «添付の形式») : Prop :=
   match f with
   | .«電磁的記録» c => c = true
@@ -239,9 +252,7 @@ instance (w : «関係者») (x : «指定申請書») :
 もの（前条第二項に規定する書類以外のもの）が添付されている。内閣府令への委任事項であり、府令が
 符号化されるまでは入力とする。 -/
 @[provision "52_63/2/6",
-  term "前条第一項第八号に掲げる要件に該当することを証する書類として内閣府令で定めるもの"
-    en "documents specified by Cabinet Office Ordinance evidencing the requirement of Article 52-62(1)(viii)"
-    status "delegated"]
+  term "同条第一項第八号に掲げる要件に該当することを証する書類として内閣府令で定めるもの" en "documents specified by Cabinet Office Ordinance evidencing the requirement of Article 52-62(1)(viii)" status "delegated"]
 def «第八号の要件を証する内閣府令で定める書類» (x : «指定申請書») : Prop :=
   x.«第八号の要件を証する内閣府令で定める書類を添付» = true
 
@@ -286,7 +297,7 @@ instance (x : «指定申請書») : Decidable («指定申請書の添付書類
 
 /-- 第二項: 前項の指定申請書には、次に掲げる書類を添付しなければならない。期限の定めはなく、
 指定申請書の提出に伴い継続する。 -/
-@[provision "52_63/2", term "指定申請書の添付書類" en "documents attached to the application for designation"]
+@[provision "52_63/2", term "指定申請書の添付書類" paraphrase "次に掲げる書類を添付しなければならない" en "documents attached to the application for designation"]
 def «添付義務» (x : «指定申請書») : Option Deadline :=
   if x.«指定を受けようとする» = true then some .continuing else none
 

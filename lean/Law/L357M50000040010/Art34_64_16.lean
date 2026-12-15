@@ -46,6 +46,8 @@ structure «第三十四条の六十四の十六の事実» where
   いるか。 -/
   «第三十四条の六十四の十六_代行業者が措置を行わないときに銀行が行うことができる措置を契約に定めている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_64_16/1", term "電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために電子決済等代行業者が行う措置に関する事項を契約に定めている" paraphrase "当該電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う措置" en "has stipulated in the contract matters concerning the measures the electronic payment intermediary takes for the proper handling and security management of user information acquired by the re-entrusting person"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_再委託者が取得した利用者情報の安全管理等の措置を契約に定めている»
+attribute [provision "34_64_16/1", term "電子決済等代行業者が当該措置を行わないときに銀行が行うことができる措置に関する事項を契約に定めている" paraphrase "当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項" en "has stipulated in the contract matters concerning the measures the bank may take when the electronic payment intermediary does not take those measures"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_代行業者が措置を行わないときに銀行が行うことができる措置を契約に定めている»
 
 /-! ## 第三十四条の六十四の十六 -/
 
@@ -108,8 +110,7 @@ instance (z : «第三十四条の六十四の十六の事実») :
 電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項とする（その場合でなければ本条
 は事項を加えない。）。 -/
 @[provision "34_64_16/1",
-  term "銀行との間の契約に定めなければならない事項（第三十四条の六十四の十六）"
-    en "matters to be stipulated in the contract with the bank (Article 34-64-16)", defines «銀行法».«第五十二条の六十一の十第二項第三号の事項»]
+  term "法第五十二条の六十一の十第二項第三号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Order under Article 52-61-10, paragraph (2), item (iii) of the Act", defines «銀行法».«第五十二条の六十一の十第二項第三号の事項»]
 def «第三十四条の六十四の十六_内閣府令で定める事項» (z : «第三十四条の六十四の十六の事実») : Prop :=
   «第三十四条の六十四の十六_再委託者の委託を受けて行為を行う場合» z →
     «第三十四条の六十四の十六_代行業者が行う措置に関する事項» z ∧

@@ -58,6 +58,10 @@ structure «変更» where
   /-- 届出に添付した書類（第四項で準用する第十二条第二項・第三項）。 -/
   «添付書類» : «第十二条».«添付書類»
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "変更があつた事項" paraphrase "第十二条第一項各号に掲げる事項について変更があつた" en "matter that has changed"] «割賦販売法».«第十九条».«変更».«事項»
+attribute [provision "19/1", term "変更があつた日" paraphrase "変更があつたとき" en "date of the change"] «割賦販売法».«第十九条».«変更».«変更があつた日»
+attribute [provision "19/1", term "変更の届出の日" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "date of notifying the change"] «割賦販売法».«第十九条».«変更».«変更の届出の日»
+attribute [provision "19/1", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the change without delay"] «割賦販売法».«第十九条».«変更».«変更を遅滞なく届け出た»
 
 /-- 第二項: 前払式割賦販売契約約款の一の変更。 -/
 @[provision "19/2"]
@@ -71,6 +75,8 @@ structure «約款の変更» where
   /-- 届出に添付した書類（第四項で準用する第十二条第二項）。 -/
   «添付書類» : «第十二条».«添付書類»
   deriving Repr, DecidableEq
+attribute [provision "19/2", term "約款を変更しようとする日" paraphrase "前払式割賦販売契約約款を変更しようとする" en "date on which the contract terms are to be changed"] «割賦販売法».«第十九条».«約款の変更».«約款を変更しようとする日»
+attribute [provision "19/2", term "約款の変更の届出の日" paraphrase "前払式割賦販売契約約款を変更しようとするときは、その旨を経済産業大臣に届け出なければならない" en "date of notifying the change of the contract terms"] «割賦販売法».«第十九条».«約款の変更».«約款の変更の届出の日»
 
 /-- 第三項の規定による命令（約款の内容の変更の命令）の一件。 -/
 @[provision "19/3"]
@@ -80,6 +86,8 @@ structure «第三項の命令» where
   /-- その命令に違反したか。 -/
   «命令に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "19/3", term "命令の日" paraphrase "その内容の変更を命ずる" en "date of the order"] «割賦販売法».«第十九条».«第三項の命令».«命令の日»
+attribute [provision "19/3", term "命令に違反した" paraphrase "その内容の変更を命ずる" en "has violated the order"] «割賦販売法».«第十九条».«第三項の命令».«命令に違反した»
 
 /-- 第十九条の判断に必要な、一の許可割賦販売業者に関する事実。 -/
 @[provision "19/1"]
@@ -131,8 +139,7 @@ instance (b : «前払式割賦販売業者») (x : «事実») (c : «変更»)
 
 /-- 第二項: 許可割賦販売業者は、前払式割賦販売契約約款を変更しようとするときは、その旨を経済産業大臣に届け出
 なければならない（変更しようとする日までに）。 -/
-@[provision "19/2", term "前払式割賦販売契約約款の変更の届出"
-    en "notification of changes to prepaid installment sale contract terms"]
+@[provision "19/2", term "前払式割賦販売契約約款の変更の届出" paraphrase "前払式割賦販売契約約款を変更しようとするときは、その旨を経済産業大臣に届け出なければならない" en "notification of changes to prepaid installment sale contract terms"]
 def «第二項の義務» (b : «前払式割賦販売業者») (x : «事実») (c : «約款の変更») : Option Deadline :=
   if «許可割賦販売業者» b ∧ c ∈ x.«約款の変更» then
     some (.inAdvanceOf c.«約款を変更しようとする日»)
@@ -173,8 +180,7 @@ instance (b : «前払式割賦販売業者») (x : «事実») (c : «約款の
 /-- 第三項: 経済産業大臣は、前項の規定による変更の届出があつた場合において、その変更後の前払式割賦販売契約
 約款の内容が第十五条第一項第五号の経済産業省令・内閣府令で定める基準に適合しなくなると認めるときは、当該
 許可割賦販売業者に対し、その内容の変更を命ずることができる。 -/
-@[provision "19/3", term "前払式割賦販売契約約款の変更命令"
-    en "order to change prepaid installment sale contract terms"]
+@[provision "19/3", term "前払式割賦販売契約約款の変更命令" paraphrase "その内容の変更を命ずることができる" en "order to change prepaid installment sale contract terms"]
 def «第三項の命令をすることができる» (b : «前払式割賦販売業者») (x : «事実») (c : «約款の変更») : Prop :=
   «許可割賦販売業者» b ∧ «前項の届出があつた» b x c ∧
   ¬ «第十五条».«約款の内容が基準に適合する» c.«変更後の約款»

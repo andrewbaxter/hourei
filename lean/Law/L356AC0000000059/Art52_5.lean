@@ -62,6 +62,9 @@ structure «第五十二条の五の訂正報告書の提出命令に関する�
   /-- 当該命令に係る聴聞を行つた日。行つていなければ none。 -/
   «第五十二条の五_聴聞を行つた日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_5/1", term "提出書類の提出を受けた規定" paraphrase "の規定により提出書類の提出を受けた" en "provision under which the document was submitted"] «銀行法».«第五十二条の五の訂正報告書の提出命令に関する事実».«第五十二条の五_提出を受けた規定»
+attribute [provision "52_5/1", term "訂正報告書の提出を命じた日" paraphrase "訂正報告書の提出を命ずることができる" en "date of the order to submit an amendment report"] «銀行法».«第五十二条の五の訂正報告書の提出命令に関する事実».«第五十二条の五_訂正報告書の提出命令の日»
+attribute [provision "52_5/1", term "聴聞を行つた日" paraphrase "聴聞を行わなければならない" en "date on which the hearing was held"] «銀行法».«第五十二条の五の訂正報告書の提出命令に関する事実».«第五十二条の五_聴聞を行つた日»
 
 /-- 第一項: 各規定により提出を受けた提出書類の種類（第五十二条の三第三項の「提出書類」）。 -/
 @[provision "52_5/1"]
@@ -109,7 +112,7 @@ instance (x : «第五十二条の五の訂正報告書の提出命令に関す�
 /-- 第一項前段: 内閣総理大臣は、…の規定により提出書類の提出を受けた場合において、当該提出書類に形式上の不備が
 あり、又は記載すべき事項のうち重要なものの記載が不十分であると認めるときは、当該提出書類の提出をした者に対し、
 訂正報告書の提出を命ずることができる。 -/
-@[provision "52_5/1", term "訂正報告書の提出命令" en "order to submit an amendment report"]
+@[provision "52_5/1", term "訂正報告書の提出命令" paraphrase "訂正報告書の提出を命ずることができる" en "order to submit an amendment report"]
 def «第五十二条の五_訂正報告書の提出を命ずることができる»
     (x : «第五十二条の五の訂正報告書の提出命令に関する事実») : Prop :=
   «第五十二条の五_提出書類の提出を受けた» x ∧

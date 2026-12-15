@@ -42,13 +42,13 @@ structure «第十三条の六の九_発行による為替取引» where
   /-- 支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置を講じているか（判断を含む。）。 -/
   «第十三条の六の九_発行しないために必要な措置を講じている» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_9/1", term "顧客との間で電子決済手段の発行による為替取引を行う" paraphrase "の発行による為替取引を行う" en "conducts the exchange transactions with customers by issuing the instrument"] «銀行法施行規則».«第十三条の六の九_発行による為替取引».«第十三条の六の九_顧客との間で発行により為替取引を行う»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 顧客との間で電子決済手段（資金決済に関する法律第二条第五項に規定する電子決済手段をいう。以下同じ。）の
 発行による為替取引を行う場合。 -/
-@[provision "13_6_9/1", term "電子決済手段の発行による為替取引"
-    en "exchange transactions by issuing electronic payment instruments"]
+@[provision "13_6_9/1", term "電子決済手段の発行による為替取引を行う" paraphrase "の発行による為替取引を行う" en "conducts exchange transactions by issuing electronic payment instruments"]
 def «第十三条の六の九_電子決済手段の発行による為替取引を行う» (x : «第十三条の六の九_発行による為替取引») : Prop :=
   x.«第十三条の六の九_顧客との間で発行により為替取引を行う» = true ∧
   «資金決済に関する法律第二条第五項の電子決済手段» x.«第十三条の六の九_発行するものの事実»
@@ -59,9 +59,7 @@ instance (x : «第十三条の六の九_発行による為替取引») :
 
 /-- 第一項: 電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を
 及ぼすおそれがあると認められる電子決済手段（判断を含む。）。 -/
-@[provision "13_6_9/1", term "顧客の保護又は業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段"
-    en "electronic payment instruments deemed likely to impair customer protection or sound operations"
-    status "open"]
+@[provision "13_6_9/1", term "支障を及ぼすおそれがあると認められる電子決済手段" en "electronic payment instruments deemed likely to impair customer protection or sound operations" status "open"]
 def «第十三条の六の九_支障を及ぼすおそれがあると認められる電子決済手段»
     (x : «第十三条の六の九_発行による為替取引») : Prop :=
   x.«第十三条の六の九_支障を及ぼすおそれがあると認められる» = true
@@ -85,8 +83,7 @@ instance (x : «第十三条の六の九_発行による為替取引») :
 /-- 第一項: 銀行は、顧客との間で電子決済手段の発行による為替取引を行う場合には、電子決済手段の特性及び自己の業務
 体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段を発行
 しないために必要な措置を講じなければならない（期限の定めがないので継続的な義務）。 -/
-@[provision "13_6_9/1", term "電子決済手段の発行に係る措置義務"
-    en "duty to take measures concerning issuance of electronic payment instruments"]
+@[provision "13_6_9/1", term "発行しないために必要な措置を講じなければならない" en "duty to take measures concerning issuance of electronic payment instruments"]
 def «第十三条の六の九第一項の措置義務» (x : «第十三条の六の九_発行による為替取引») : Option Deadline :=
   if «銀行» x.«第十三条の六の九_為替取引を行う者» ∧ «第十三条の六の九_電子決済手段の発行による為替取引を行う» x
   then some .continuing else none

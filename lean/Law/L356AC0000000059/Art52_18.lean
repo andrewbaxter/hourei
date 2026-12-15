@@ -35,8 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 前条第一項又は第三項ただし書の認可の申請一件に関する事実と、各号の基準についての
 内閣総理大臣の判断。 -/
-@[provision "52_18/1", term "第五十二条の十八の審査に係る認可の申請"
-    en "application for authorization examined under Article 52-18"]
+@[provision "52_18/1", term "前条第一項又は第三項ただし書の認可の申請" en "application for authorization examined under Article 52-18"]
 structure «第五十二条の十八の認可の申請» where
   /-- 内閣総理大臣に対し、前条（第五十二条の十七）第一項又は第三項ただし書の認可の申請が
   あつたか（準用する規定はこれを置き換える。）。 -/
@@ -58,6 +57,9 @@ structure «第五十二条の十八の認可の申請» where
   /-- 第一項: 内閣総理大臣が各号に掲げる基準に適合するかどうかを審査したか。 -/
   «第五十二条の十八の基準に適合するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_18/1/3", term "銀行の経営管理を的確かつ公正に遂行することができる知識及び経験を有する" paraphrase "銀行の経営管理を的確かつ公正に遂行することができる知識及び経験を有し" en "has the knowledge and experience to carry out management of the bank properly and fairly"] «銀行法».«第五十二条の十八の認可の申請».«第五十二条の十八第三号_銀行の経営管理を的確かつ公正に遂行できる知識及び経験を有する»
+attribute [provision "52_18/1/3", term "十分な社会的信用を有する" en "has sufficient social credibility"] «銀行法».«第五十二条の十八の認可の申請».«第五十二条の十八第三号_十分な社会的信用を有する»
+attribute [provision "52_18/1", term "基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査し" en "has examined whether the standards are met"] «銀行法».«第五十二条の十八の認可の申請».«第五十二条の十八の基準に適合するかどうかを審査した»
 
 /-- 第一項柱書: 前条第一項又は第三項ただし書の認可の申請があつた（申請は前条が定めないので入力。第五十二条の
 三十五第四項等の準用はこの入力を置き換える。）。 -/
@@ -73,7 +75,7 @@ instance (x : «第五十二条の十八の認可の申請») :
 
 /-- 第一号: 当該認可の申請をした会社又は当該認可を受けて設立される会社（「申請者等」）。申請者等は
 会社である。 -/
-@[provision "52_18/1/1", term "申請者等（第五十二条の十八）" en "applicant etc. (Article 52-18)"]
+@[provision "52_18/1/1", term "申請者等" context "第五十二条の十八" en "applicant etc. (Article 52-18)"]
 def «第五十二条の十八の申請者等が会社である» (x : «第五十二条の十八の認可の申請») : Prop :=
   «会社» x.«申請者等»
 
@@ -83,9 +85,7 @@ instance (x : «第五十二条の十八の認可の申請») :
 
 /-- 第一号: 当該認可の申請をした会社又は当該認可を受けて設立される会社（申請者等）及びその
 子会社（子会社となる会社を含む。）の収支の見込みが良好であること。 -/
-@[provision "52_18/1/1", term "申請者等及びその子会社の収支の見込みが良好であること"
-    en "sound income and expenditure prospects of the applicant etc. and its subsidiaries"
-    status "open"]
+@[provision "52_18/1/1", term "申請者等及びその子会社の収支の見込みが良好である" paraphrase "収支の見込みが良好であること" en "the income and expenditure prospects of the applicant etc. and its subsidiaries are sound" status "open"]
 def «第五十二条の十八第一号の基準» (x : «第五十二条の十八の認可の申請») : Prop :=
   x.«第五十二条の十八第一号_申請者等及び子会社の収支の見込みが良好»
 
@@ -94,7 +94,7 @@ instance (x : «第五十二条の十八の認可の申請») : Decidable («第
 
 /-- 第二号: 申請者等及びその子会社（子会社となる会社を含む。）が保有する資産等に照らしこれらの
 者の自己資本の充実の状況が適当であること。 -/
-@[provision "52_18/1/2", term "自己資本の充実の状況が適当であること（申請者等及びその子会社）"
+@[provision "52_18/1/2", term "自己資本の充実の状況が適当であること" context "申請者等及びその子会社"
     en "adequate capital of the applicant etc. and its subsidiaries" status "open"]
 def «第五十二条の十八第二号の基準» (x : «第五十二条の十八の認可の申請») : Prop :=
   x.«第五十二条の十八第二号_自己資本の充実の状況が適当»
@@ -105,9 +105,7 @@ instance (x : «第五十二条の十八の認可の申請») : Decidable («第
 /-- 第三号: 申請者等が、その人的構成等に照らして、その子会社であり、又はその子会社となる銀行の
 経営管理を的確かつ公正に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を
 有する者であること。 -/
-@[provision "52_18/1/3", term "銀行の経営管理を的確かつ公正に遂行することができる知識及び経験並びに十分な社会的信用"
-    en "knowledge and experience to manage subsidiary banks properly and fairly, and sufficient social credibility"
-    status "open"]
+@[provision "52_18/1/3", term "銀行の経営管理を的確かつ公正に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を有する者である" en "has the knowledge and experience to manage the bank properly and fairly, and sufficient social credibility" status "open"]
 def «第五十二条の十八第三号の基準» (x : «第五十二条の十八の認可の申請») : Prop :=
   x.«第五十二条の十八第三号_銀行の経営管理を的確かつ公正に遂行できる知識及び経験を有する» = true ∧
     x.«第五十二条の十八第三号_十分な社会的信用を有する» = true
@@ -116,8 +114,7 @@ instance (x : «第五十二条の十八の認可の申請») : Decidable («第
   unfold «第五十二条の十八第三号の基準»; infer_instance
 
 /-- 第一項各号: 次に掲げる基準（第一号から第三号まで）のすべてに適合する。 -/
-@[provision "52_18/1", term "第五十二条の十八第一項の基準"
-    en "examination standards of Article 52-18(1)"]
+@[provision "52_18/1", term "次に掲げる基準に適合する" context "第五十二条の十八第一項" en "meets the standards of Article 52-18(1)"]
 def «第五十二条の十八第一項の基準に適合する» (x : «第五十二条の十八の認可の申請») : Prop :=
   «第五十二条の十八第一号の基準» x ∧ «第五十二条の十八第二号の基準» x ∧
     «第五十二条の十八第三号の基準» x
@@ -129,8 +126,7 @@ instance (x : «第五十二条の十八の認可の申請») :
 /-- 第一項: 内閣総理大臣は、前条第一項又は第三項ただし書の認可の申請があつたときは、次に掲げる
 基準に適合するかどうかを審査しなければならない。申請は会社（申請者等）に係るものであり、
 期限の定めはない。 -/
-@[provision "52_18/1", term "第五十二条の十八の内閣総理大臣の審査義務"
-    en "duty of the Prime Minister to examine under Article 52-18"]
+@[provision "52_18/1", term "基準に適合するかどうかの審査" context "第五十二条の十八" paraphrase "次に掲げる基準に適合するかどうかを審査しなければならない" en "duty of the Prime Minister to examine under Article 52-18"]
 def «第五十二条の十八の審査義務» (x : «第五十二条の十八の認可の申請») : Option Deadline :=
   if «第五十二条の十七第一項又は第三項ただし書の認可の申請» x ∧ «第五十二条の十八の申請者等が会社である» x
   then some .continuing else none
@@ -204,8 +200,7 @@ instance (x : «第五十二条の十八第二項の事実») :
   unfold «第五十二条の十八第二項第三号_会計監査人»; infer_instance
 
 /-- 第二項: 株式会社であつて次に掲げる機関（第一号から第三号まで）を置くものである。 -/
-@[provision "52_18/2", term "株式会社であつて取締役会、監査役会等及び会計監査人を置くもの"
-    en "stock company with a board of directors, audit body and financial auditor"]
+@[provision "52_18/2", term "株式会社であつて次に掲げる機関を置く" context "第五十二条の十八第二項" en "is a stock company with the organs listed in the items"]
 def «第五十二条の十八第二項の要件を満たす» (x : «第五十二条の十八第二項の事実») : Prop :=
   «株式会社» x.«対象の会社» ∧ «第五十二条の十八第二項第一号_取締役会» x ∧
     «第五十二条の十八第二項第二号_監査役会等» x ∧ «第五十二条の十八第二項第三号_会計監査人» x
@@ -216,8 +211,7 @@ instance (x : «第五十二条の十八第二項の事実») :
 
 /-- 第二項: 銀行持株会社（外国の法令に準拠して設立されたものを除く。）は、株式会社であつて
 次に掲げる機関を置くものでなければならない。銀行持株会社である間、継続して負う。 -/
-@[provision "52_18/2", term "銀行持株会社の機関の設置義務"
-    en "duty of a bank holding company to be a stock company with specified organs"]
+@[provision "52_18/2", term "銀行持株会社の機関の設置義務" paraphrase "株式会社であつて次に掲げる機関を置くものでなければならない" en "duty of a bank holding company to be a stock company with specified organs"]
 def «第五十二条の十八第二項の義務» (w : «関係者») (x : «第五十二条の十八第二項の事実») :
     Option Deadline :=
   if «第五十二条の十八第二項の銀行持株会社» w x then some .continuing else none

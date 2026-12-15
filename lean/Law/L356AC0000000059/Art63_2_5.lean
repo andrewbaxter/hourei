@@ -430,7 +430,7 @@ def «第六十三条の二の五の法定刑» : Sanction := .criminal (some 6)
 
 /-- 第六十三条の二の五: 当該違反行為をした者は、六月以下の拘禁刑若しくは五十万円以下の罰金に処し、又はこれを
 併科する。違反がなければ none。 -/
-@[provision "63_2_5/1", term "第六十三条の二の五の刑" en "penalty under Article 63-2-5"]
+@[provision "63_2_5/1", term "第六十三条の二の五の刑" paraphrase "六月以下の拘禁刑若しくは五十万円以下の罰金に処し、又はこれを併科する" en "penalty under Article 63-2-5"]
 def «第六十三条の二の五の刑» (v : «第六十三条の二の五の違反行為») : Option Sanction :=
   if «第六十三条の二の五の違反があつた» v then some «第六十三条の二の五の法定刑» else none
 

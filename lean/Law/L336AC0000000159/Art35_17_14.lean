@@ -32,6 +32,8 @@ structure «第三十五条の十七の十四の事実» where
   /-- 廃止の届出。 -/
   «廃止の届出» : «第三十五条の十七の十四の届出»
   deriving Repr, DecidableEq
+attribute [provision "35_17_14/1", term "クレジットカード番号等取扱契約の締結に係る業務を廃止した" en "has discontinued the business of concluding credit card number handling contracts"] «割賦販売法».«第三十五条の十七の十四の事実».«クレジットカード番号等取扱契約の締結に係る業務を廃止した»
+attribute [provision "35_17_14/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出" en "notification of discontinuance"] «割賦販売法».«第三十五条の十七の十四の事実».«廃止の届出»
 
 namespace «第三十五条の十七の十四»
 
@@ -47,7 +49,7 @@ instance (n : «第三十五条の十七の十四の届出») : Decidable («遅
 
 /-- クレジットカード番号等取扱契約締結事業者は、クレジットカード番号等取扱契約の締結に係る業務を廃止したときは、
 遅滞なく、その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "35_17_14/1", term "廃止の届出" en "notification of discontinuance"]
+@[provision "35_17_14/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance"]
 def «廃止の届出の義務» (p : «第三十五条の十七の二の者») (x : «第三十五条の十七の十四の事実») : Option Deadline :=
   if «クレジットカード番号等取扱契約締結事業者» p ∧
       x.«クレジットカード番号等取扱契約の締結に係る業務を廃止した» = true

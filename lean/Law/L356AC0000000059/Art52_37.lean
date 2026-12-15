@@ -57,10 +57,18 @@ structure «銀行代理業の許可申請» where
   /-- 第二項第三号: その他内閣府令で定める書類の添付（委任事項）。 -/
   «許可申請書に内閣府令で定める書類を添付» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_37/1", term "申請書を内閣総理大臣に提出した" paraphrase "申請書を内閣総理大臣に提出しなければならない" en "has submitted the application to the Prime Minister"] «銀行法».«銀行代理業の許可申請».«許可申請書を内閣総理大臣に提出した»
+attribute [provision "52_37/1/1", term "商号、名称又は氏名を記載した" paraphrase "商号、名称又は氏名" en "has stated its trade name, name or personal name"] «銀行法».«銀行代理業の許可申請».«許可申請書に商号名称又は氏名を記載»
+attribute [provision "52_37/1/2", term "役員の氏名を記載した" paraphrase "その役員の氏名" en "has stated the names of its officers"] «銀行法».«銀行代理業の許可申請».«許可申請書に役員の氏名を記載»
+attribute [provision "52_37/1/3", term "銀行代理業を営む営業所又は事務所の名称及び所在地を記載した" paraphrase "銀行代理業を営む営業所又は事務所の名称及び所在地" en "has stated the names and locations of the business offices where it conducts bank agency services"] «銀行法».«銀行代理業の許可申請».«許可申請書に銀行代理業を営む営業所又は事務所の名称及び所在地を記載»
+attribute [provision "52_37/1/4", term "所属銀行の商号を記載した" paraphrase "所属銀行の商号" en "has stated the trade name of the principal bank"] «銀行法».«銀行代理業の許可申請».«許可申請書に所属銀行の商号を記載»
+attribute [provision "52_37/1/5", term "他に業務を営む" en "conducts other business"] «銀行法».«銀行代理業の許可申請».«銀行代理業のほかに業務を営む»
+attribute [provision "52_37/1/5", term "その業務の種類を記載した" paraphrase "その業務の種類" en "has stated the type of the other business"] «銀行法».«銀行代理業の許可申請».«許可申請書に他に営む業務の種類を記載»
+attribute [provision "52_37/2/1", term "定款及び登記事項証明書を添付した" paraphrase "定款及び登記事項証明書（これらに準ずるものを含む。）" en "has attached its articles of incorporation and certificate of registered matters"] «銀行法».«銀行代理業の許可申請».«許可申請書に定款及び登記事項証明書を添付»
 
 /-- 第一項: 前条（第五十二条の三十六）第一項の許可を受けようとする者（「申請者」）である（受けようとする
 ことは申請者の意思であり、入力とする。）。 -/
-@[provision "52_37/1", term "申請者（銀行代理業の許可）" en "applicant (for bank agency permission)"]
+@[provision "52_37/1", term "申請者" context "銀行代理業の許可" en "applicant (for bank agency permission)"]
 def «第五十二条の三十六第一項の許可を受けようとする者» (x : «銀行代理業の許可申請») : Prop :=
   x.«第五十二条の三十六第一項の許可を受けようとする»
 
@@ -109,7 +117,7 @@ instance (x : «銀行代理業の許可申請») : Decidable («許可申請書
   unfold «許可申請書第五号_他に営む業務の種類»; infer_instance
 
 /-- 第一項第六号: その他内閣府令で定める事項（委任事項であり入力）。 -/
-@[provision "52_37/1/6", term "内閣府令で定める事項（銀行代理業の許可申請書）"
+@[provision "52_37/1/6", term "内閣府令で定める事項" context "銀行代理業の許可申請書"
     en "matters specified by Cabinet Office Ordinance (application for bank agency permission)"
     status "delegated"]
 def «許可申請書第六号_内閣府令で定める事項» (x : «銀行代理業の許可申請») : Prop :=
@@ -130,8 +138,7 @@ instance (x : «銀行代理業の許可申請») : Decidable («許可申請書
 
 /-- 第一項: 前条第一項の許可を受けようとする者は、次に掲げる事項を記載した申請書を内閣総理大臣に
 提出しなければならない。期限の定めはなく、許可を受けようとする間継続する。 -/
-@[provision "52_37/1", term "銀行代理業の許可申請書の提出"
-    en "submission of the application for bank agency permission"]
+@[provision "52_37/1", term "銀行代理業の許可申請書の提出" paraphrase "次に掲げる事項を記載した申請書を内閣総理大臣に提出しなければならない" en "submission of the application for bank agency permission"]
 def «許可申請書提出義務» (x : «銀行代理業の許可申請») : Option Deadline :=
   if «第五十二条の三十六第一項の許可を受けようとする者» x then some .continuing else none
 
@@ -165,7 +172,7 @@ instance (x : «銀行代理業の許可申請») : Decidable («許可申請書
   unfold «許可申請書添付第二号_業務の内容及び方法»; infer_instance
 
 /-- 第二項第三号: その他内閣府令で定める書類（委任事項であり入力）。 -/
-@[provision "52_37/2/3", term "内閣府令で定める書類（銀行代理業の許可申請書）"
+@[provision "52_37/2/3", term "内閣府令で定める書類" context "銀行代理業の許可申請書"
     en "documents specified by Cabinet Office Ordinance (application for bank agency permission)"
     status "delegated"]
 def «許可申請書添付第三号_内閣府令で定める書類» (x : «銀行代理業の許可申請») : Prop :=
@@ -186,8 +193,7 @@ instance (x : «銀行代理業の許可申請») : Decidable («許可申請書
 
 /-- 第二項: 前項の申請書には、次に掲げる書類を添付しなければならない。期限の定めはなく、申請書の
 提出に伴い継続する。 -/
-@[provision "52_37/2", term "銀行代理業の許可申請書の添付書類"
-    en "documents attached to the application for bank agency permission"]
+@[provision "52_37/2", term "銀行代理業の許可申請書の添付書類" paraphrase "前項の申請書には、次に掲げる書類を添付しなければならない" en "documents attached to the application for bank agency permission"]
 def «許可申請書添付義務» (x : «銀行代理業の許可申請») : Option Deadline :=
   if «第五十二条の三十六第一項の許可を受けようとする者» x then some .continuing else none
 

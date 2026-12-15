@@ -39,8 +39,7 @@ structure «第二十二条の事業報告等の事実» where
 
 /-- 第二十二条: 銀行が会社法第四百三十五条第二項の規定により作成する事業報告の記載事項又は記録事項は、
 内閣府令で定める（委任事項）。事業報告にその事項を記載し、又は記録した。 -/
-@[provision "22/1", term "事業報告の記載事項又は記録事項"
-    en "matters to be stated or recorded in the business report" status "delegated"]
+@[provision "22/1", term "記載事項又は記録事項" context "事業報告" en "matters to be stated or recorded in the business report" status "delegated"]
 def «第二十二条の事業報告の記載事項又は記録事項を満たす» (x : «第二十二条の事業報告等の事実») : Prop :=
   x.«第二十二条_事業報告に内閣府令で定める事項を記載し又は記録した» = true
 
@@ -61,7 +60,7 @@ instance (x : «第二十二条の事業報告等の事実») :
 
 /-- 第二十二条: 銀行が作成する事業報告及び附属明細書が、内閣府令で定める記載事項又は記録事項を満たす
 （作成する者が銀行でなければ本条は適用されない。）。 -/
-@[provision "22/1", term "事業報告等の記載事項等" en "contents of the business report etc."]
+@[provision "22/1", term "事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in the business report and annexed detailed statements"]
 def «第二十二条の事業報告等の記載事項等を満たす» (x : «第二十二条の事業報告等の事実») : Prop :=
   «銀行» x.«第二十二条_事業報告等を作成する者» →
     «第二十二条の事業報告の記載事項又は記録事項を満たす» x ∧

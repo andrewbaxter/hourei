@@ -62,6 +62,9 @@ structure «届出» where
   /-- 第二項: 経済産業大臣が官報で公示した日（公示していなければ none）。 -/
   «官報で公示した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "35_3_50/1", term "経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of the notification to the Minister"] «割賦販売法».«第三十五条の三の五十».«届出».«届け出た日»
+attribute [provision "35_3_50/1", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notified without delay"] «割賦販売法».«第三十五条の三の五十».«届出».«遅滞なく届け出た»
+attribute [provision "35_3_50/2", term "官報で公示した日" paraphrase "その旨を官報で公示しなければならない" en "date of publication in the Official Gazette"] «割賦販売法».«第三十五条の三の五十».«届出».«官報で公示した日»
 
 /-- 一の変更（変更をした指定信用情報機関、変更があつた日と事項、その届出）。 -/
 @[provision "35_3_50/1"]
@@ -75,6 +78,8 @@ structure «変更» where
   /-- 届出（していなければ none）。 -/
   «届出» : Option «届出»
   deriving Repr, DecidableEq
+attribute [provision "35_3_50/1", term "変更があつた日" paraphrase "変更があつたとき" en "date of the change"] «割賦販売法».«第三十五条の三の五十».«変更».«変更があつた日»
+attribute [provision "35_3_50/1", term "第三十五条の三の三十七第一項第一号から第三号までのいずれかに掲げる事項" en "matter that changed"] «割賦販売法».«第三十五条の三の五十».«変更».«事項»
 
 /-! ## 第一項 -/
 
@@ -88,8 +93,7 @@ instance (k : «変更があつた事項の別») : Decidable («第一号から
 
 /-- 第一項: 指定信用情報機関は、第三十五条の三の三十七第一項第一号から第三号までのいずれかに掲げる事項に変更が
 あつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない。 -/
-@[provision "35_3_50/1", term "指定信用情報機関の変更の届出"
-    en "notification of changes by a designated credit information agency"]
+@[provision "35_3_50/1", term "その旨を経済産業大臣に届け出なければならない" context "指定信用情報機関の変更" en "notification of changes by a designated credit information agency"]
 def «第一項の届出義務» (v : «変更») : Option Deadline :=
   if «指定信用情報機関» v.«変更があつた日» v.«機関» ∧ «第一号から第三号までに掲げる事項» v.«事項»
   then some .withoutDelay else none
@@ -108,8 +112,7 @@ instance (v : «変更») : Decidable («第一項の届出義務を満たす» 
 
 /-- 第二項: 経済産業大臣は、前項の規定により指定信用情報機関の商号若しくは名称又は主たる営業所若しくは事務所の
 所在地の変更の届出があつたときは、その旨を官報で公示しなければならない。期限の定めはない。 -/
-@[provision "35_3_50/2", term "指定信用情報機関の変更の公示"
-    en "public notice of changes of a designated credit information agency"]
+@[provision "35_3_50/2", term "その旨を官報で公示しなければならない" context "指定信用情報機関の変更" en "public notice of changes of a designated credit information agency"]
 def «第二項の公示義務» (v : «変更») : Option Deadline :=
   if («第一項の届出義務» v).isSome ∧
       (v.«事項» = .«商号又は名称» ∨ v.«事項» = .«主たる営業所又は事務所の所在地») ∧

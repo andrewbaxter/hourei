@@ -35,6 +35,8 @@ structure «第三十五条の三の三十一の命令» where
   /-- 命令がその必要の限度においてされるものであるか（判断を要する。）。 -/
   «必要の限度におけるものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_31/1", term "個別信用購入あつせんに係る業務の運営を改善するため必要な措置である" paraphrase "個別信用購入あつせんに係る業務の運営を改善するため必要な措置" en "is a measure necessary to improve the operation of the individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十一の命令».«業務の運営を改善するため必要な措置である»
+attribute [provision "35_3_31/1", term "その必要の限度におけるものである" paraphrase "その必要の限度において" en "is within the limit of necessity"] «割賦販売法».«第三十五条の三の三十一の命令».«必要の限度におけるものである»
 
 /-- 第三十五条の三の三十一の判断に必要な、登録個別信用購入あつせん業者とこれに対する命令に関する事実。 -/
 @[provision "35_3_31/1"]
@@ -60,7 +62,7 @@ instance (x : «第三十五条の三の三十一の事実») :
 
 /-- 第一項: その必要の限度において、個別信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を
 要する。）。 -/
-@[provision "35_3_31/1", term "業務の運営を改善するため必要な措置（登録個別信用購入あつせん業者）"
+@[provision "35_3_31/1", term "業務の運営を改善するため必要な措置" context "登録個別信用購入あつせん業者"
     en "measures necessary to improve business operation (registered individual credit purchase intermediary)"
     status "open"]
 def «第三十五条の三の三十一_必要の限度において業務の運営を改善するため必要な措置»
@@ -75,8 +77,7 @@ instance (c : «第三十五条の三の三十一の命令») :
 こととなつたと認めるときは、その必要の限度において、当該登録個別信用購入あつせん業者に対し、個別信用購入
 あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。その命令をすることが
 できる（命令をするかは裁量）。 -/
-@[provision "35_3_31/1", term "改善命令（登録個別信用購入あつせん業者）"
-    en "business improvement order (registered individual credit purchase intermediary)"]
+@[provision "35_3_31/1", term "改善命令" context "登録個別信用購入あつせん業者" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "business improvement order"]
 def «第三十五条の三の三十一の改善命令をすることができる» (x : «第三十五条の三の三十一の事実») : Prop :=
   «登録個別信用購入あつせん業者» x.«登録» ∧
   «第三十五条の三の三十一_第三十五条の三の二十六第一項第九号に該当することとなつたと認める» x ∧

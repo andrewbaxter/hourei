@@ -51,8 +51,7 @@ instance (x : «第三十四条の二の十三の申出をする者») :
 
 /-- 第一項: 準用金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定めるもの（匿名組合契約を締結した
 営業者である個人から除かれるもの）は、次に掲げる要件のいずれかに該当するものとする。 -/
-@[provision "34_63_39/1", term "匿名組合契約を締結した営業者である個人から除かれる内閣府令で定めるもの（電子決済等取扱業者）"
-    en "persons excluded from individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
+@[provision "34_63_39/1", term "内閣府令で定めるもの" context "第三十四条の六十三の三十九第一項" en "persons excluded from individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
 def «第三十四条の六十三の三十九第一項_内閣府令で定めるもの» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «民法».«個人» x.«第三十四条の二の十三_申出をする者の人» ∧
   «第三十四条の二の十三_匿名組合契約を締結した営業者» x ∧
@@ -151,8 +150,7 @@ instance (x : «第三十四条の二の十三の申出をする者») :
 
 /-- 第二項: 準用金融商品取引法第三十四条の四第一項第一号に規定する内閣府令で定める個人（匿名組合契約を締結した
 営業者である個人に類するもの）は、次に掲げる者（第一号又は第二号）とする。 -/
-@[provision "34_63_39/2", term "匿名組合契約を締結した営業者である個人に類するものとして内閣府令で定める個人（電子決済等取扱業者）"
-    en "individuals similar to individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
+@[provision "34_63_39/2", term "内閣府令で定める個人" context "第三十四条の六十三の三十九第二項" en "individuals similar to individual silent partnership operators (electronic payment handling service providers)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第一号の個人»]
 def «第三十四条の六十三の三十九第二項_内閣府令で定める個人» (x : «第三十四条の二の十三の申出をする者») : Prop :=
   «第三十四条の六十三の三十九第二項第一号に掲げる者» x ∨ «第三十四条の六十三の三十九第二項第二号に掲げる者» x
 

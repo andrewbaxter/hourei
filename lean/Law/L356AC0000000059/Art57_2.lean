@@ -87,13 +87,20 @@ structure «第五十七条の二の電子公告の事実» where
   /-- 第二項後段: 政令で定める必要な技術的読替えによる要件を満たしているか（委任事項）。 -/
   «第五十七条の二_政令で定める技術的読替えによる要件を満たす» : Bool
   deriving Repr, DecidableEq
+attribute [provision "57_2/1", term "公告をする方法" paraphrase "電子公告により" en "method of public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_公告をする方法»
+attribute [provision "57_2/1", term "公告の区分" en "category of public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_公告の根拠»
+attribute [provision "57_2/1/4", term "電子公告による公告を開始した日" en "date of commencement of the electronic public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_電子公告による公告を開始した日»
+attribute [provision "57_2/1", term "継続して電子公告による公告をした最後の日" paraphrase "継続して電子公告による公告をしなければならない" en "last day of continuous electronic public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_継続して電子公告による公告をした最後の日»
+attribute [provision "57_2/2", term "公告の中断が生じた時間の合計" paraphrase "会社法第九百四十条第三項" en "total duration of interruptions of the public notice, in minutes"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_公告の中断が生じた時間の合計の分数»
+attribute [provision "57_2/2", term "公告の中断が生ずることにつき善意でかつ重大な過失がない又は正当な事由がある" paraphrase "会社法第九百四十条第三項" en "was in good faith and without gross negligence, or had a justifiable reason, as to the interruption of the public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_公告の中断につき善意無重過失又は正当な事由がある»
+attribute [provision "57_2/2", term "公告の中断が生じたことを知つた後速やかにその旨、中断が生じた時間及び中断の内容を当該公告に付して公告した" paraphrase "会社法第九百四十条第三項" en "promptly after learning of the interruption, gave notice of it, its duration and its content together with the public notice"] «銀行法».«第五十七条の二の電子公告の事実».«第五十七条の二_公告の中断を知つた後速やかにその旨等を付して公告した»
 
 /-! ## 第一項 適用される場合 -/
 
 /-- 第一項: 公告をする者。 -/
 @[provision "57_2/1"]
 def «第五十七条の二_公告をする者» (e : «第五十七条の二の電子公告の事実») : «主体» :=
-  e.«第五十七条の二_公告をする者と公告方法».«第五十七条_公告方法を定款で定める者»
+  e.«第五十七条の二_公告をする者と公告方法».«主体»
 
 /-- 第一項: この法律又は他の法律の規定による公告（会社法の規定による公告を除く。）を電子公告によりする。 -/
 @[provision "57_2/1"]
@@ -183,7 +190,7 @@ def «第五十七条の二第一項第三号_定める日» (k : «第五十七
 
 /-- 第一項第四号: 第二十条第四項（貸借対照表等の公告）の規定による公告である。同項により中間貸借対照表等、
 中間連結貸借対照表等、貸借対照表等又は連結貸借対照表等のいずれかを公告しなければならない銀行の公告である。 -/
-@[provision "57_2/1/4", term "第二十条第四項の規定による公告" en "public notice under Article 20(4)"]
+@[provision "57_2/1/4", term "第二十条第四項の規定による公告" paraphrase "第二十条第四項又は第五十二条の二十八第三項の規定による公告" en "public notice under Article 20(4)"]
 def «第五十七条の二_第二十条第四項の規定による公告» (y : «第二十条第四項の公告の事実») : Prop :=
   let x := y.«第五十七条の二_第二十条の事実»
   («第二十条第四項_中間貸借対照表等の公告義務» x).isSome ∨
@@ -254,8 +261,7 @@ def «第五十七条の二第一項第五号_定める日» (e : «第五十七
 
 /-- 第一項: 次の各号に掲げる公告の区分に応じ、それぞれ当該各号に定める日。各号の区分は互いに排他的で、
 いずれか一つが定まる（第五号は前各号以外のすべての公告）。 -/
-@[provision "57_2/1", term "電子公告による公告をする期間の末日"
-    en "last day of the period of electronic public notice"]
+@[provision "57_2/1", term "当該各号に定める日" context "第五十七条の二第一項" en "last day of the period of electronic public notice"]
 def «第五十七条の二第一項_定める日» (e : «第五十七条の二の電子公告の事実») : Date :=
   match «第五十七条の二第一項第一号_定める日» e.«第五十七条の二_公告の根拠»,
       «第五十七条の二第一項第二号_定める日» e.«第五十七条の二_公告の根拠»,
@@ -272,8 +278,7 @@ def «第五十七条の二第一項_定める日» (e : «第五十七条の二
 /-! ## 第二項 公告の中断（会社法第九百四十条第三項の準用） -/
 
 /-- 第二項後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "57_2/2", term "第五十七条の二第二項の必要な技術的読替え"
-    en "necessary technical replacement of terms under Article 57-2(2)" status "delegated"]
+@[provision "57_2/2", term "必要な技術的読替え" context "第五十七条の二第二項" en "necessary technical replacement of terms" status "delegated"]
 def «第五十七条の二第二項の政令で定める技術的読替えによる» (e : «第五十七条の二の電子公告の事実») : Prop :=
   e.«第五十七条の二_政令で定める技術的読替えによる要件を満たす» = true
 
@@ -318,14 +323,13 @@ instance (e : «第五十七条の二の電子公告の事実») :
 /-- 第一項: 銀行は、電子公告によりこの法律又は他の法律の規定による公告（会社法の規定による公告を除く。）を
 する場合には、各号に掲げる公告の区分に応じ、それぞれ当該各号に定める日までの間、継続して電子公告による公告を
 しなければならない（期限ではなく継続の義務。定める日は `«第五十七条の二第一項_定める日»`）。 -/
-@[provision "57_2/1", term "銀行の電子公告の継続" en "bank's continuation of electronic public notice"]
+@[provision "57_2/1", term "銀行の電子公告の継続" paraphrase "継続して電子公告による公告をしなければならない" en "bank's continuation of electronic public notice"]
 def «第五十七条の二第一項_銀行の電子公告継続義務» (e : «第五十七条の二の電子公告の事実») : Option Deadline :=
   if «第五十七条の二_銀行が電子公告により公告をする場合» e then some .continuing else none
 
 /-- 第一項: 銀行持株会社は、電子公告によりこの法律又は他の法律の規定による公告（会社法の規定による公告を
 除く。）をする場合には、各号に定める日までの間、継続して電子公告による公告をしなければならない。 -/
-@[provision "57_2/1", term "銀行持株会社の電子公告の継続"
-    en "bank holding company's continuation of electronic public notice"]
+@[provision "57_2/1", term "銀行持株会社の電子公告の継続" paraphrase "継続して電子公告による公告をしなければならない" en "bank holding company's continuation of electronic public notice"]
 def «第五十七条の二第一項_銀行持株会社の電子公告継続義務» (e : «第五十七条の二の電子公告の事実») :
     Option Deadline :=
   if «第五十七条の二_銀行持株会社が電子公告により公告をする場合» e then some .continuing else none

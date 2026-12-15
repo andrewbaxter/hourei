@@ -43,6 +43,7 @@ structure «第三十四条の六十三の四十_媒介により締結した契�
   /-- 契約を締結した日。 -/
   «第三十四条の六十三の四十_契約を締結した日» : Date
   deriving Repr, DecidableEq
+attribute [provision "34_63_40/1/3", term "特定預金等契約を締結した日" en "date on which the contract was concluded"] «銀行法施行規則».«第三十四条の六十三の四十_媒介により締結した契約».«第三十四条の六十三の四十_契約を締結した日»
 
 /-- 第一号〜第三号: 特定投資家として取り扱うよう申し出る個人（申出者）に関する事実。 -/
 @[provision "34_63_40/1"]
@@ -64,9 +65,7 @@ structure «第三十四条の六十三の四十の申出に関する事実» wh
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の負債の合計額として見込まれる額
 （判断を要する事項）。 -/
-@[provision "34_63_40/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額（第三十四条の六十三の四十）"
-    en "total liabilities reasonably expected in light of the state of transactions and other circumstances (Article 34-63-40)"
-    status "open"]
+@[provision "34_63_40/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額" context "第三十四条の六十三の四十" paraphrase "負債の合計額" en "total liabilities reasonably expected in light of the state of transactions and other circumstances" status "open"]
 def «第三十四条の六十三の四十の合理的に判断して見込まれる負債の合計額»
     (x : «第三十四条の六十三の四十の申出に関する事実») : Nat :=
   x.«第三十四条の六十三の四十_承諾日における負債の合計額の見込額»
@@ -114,7 +113,7 @@ instance (x : «第三十四条の六十三の四十の申出に関する事実�
 /-! ## 第三号 -/
 
 /-- 第三号: 一年。 -/
-@[provision "34_63_40/1/3", term "一年を経過している（第三十四条の六十三の四十）"
+@[provision "34_63_40/1/3", term "一年を経過している" context "第三十四条の六十三の四十"
     en "one year has elapsed (Article 34-63-40)"]
 def «第三十四条の六十三の四十第三号の期間» : Period := .years 1
 
@@ -152,8 +151,7 @@ instance (w : «関係者») (x : «第三十四条の六十三の四十の申�
 
 /-- 柱書: 準用金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件（その知識、経験及び財産の
 状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる要件の全てに該当することとする。 -/
-@[provision "34_63_40/1", term "特定投資家に相当する者として内閣府令で定める要件（電子決済等取扱業者）"
-    en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (electronic payment handling service providers)", defines «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»]
+@[provision "34_63_40/1", term "内閣府令で定める要件" context "第三十四条の六十三の四十" en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (electronic payment handling service providers)", defines «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»]
 def «第三十四条の六十三の四十の特定投資家に相当する者の要件» (w : «関係者»)
     (x : «第三十四条の六十三の四十の申出に関する事実») : Prop :=
   «第三十四条の六十三の四十第一号の要件» x ∧ «第三十四条の六十三の四十第二号の要件» x ∧

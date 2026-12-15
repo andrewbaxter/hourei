@@ -674,6 +674,8 @@ structure «第六十三条第十号の事実» where
   /-- 当該条件に違反したか。 -/
   «第六十三条第十号_条件に違反した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "63/1/10", term "第五十二条の十七第一項又は第三項ただし書の規定による認可に係る" en "relates to an authorization under Article 52-17(1) or the proviso to paragraph (3)"] «銀行法».«第六十三条第十号の事実».«第六十三条第十号_第五十二条の十七第一項又は第三項ただし書の認可に係る»
+attribute [provision "63/1/10", term "条件に違反した" paraphrase "第五十四条第一項の規定により付した条件" en "has violated the condition"] «銀行法».«第六十三条第十号の事実».«第六十三条第十号_条件に違反した»
 
 /-- 第十号: 第五十四条第一項の規定により付した条件（第五十二条の十七第一項又は第三項ただし書の規定による認可に
 係るものに限る。）に違反したとき。 -/
@@ -731,7 +733,7 @@ inductive «第六十三条の違反行為» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 次の各号のいずれかに該当する場合（違反行為 v がその号に該当する。）。 -/
-@[provision "63/1", term "第六十三条の違反" en "violation under Article 63"]
+@[provision "63/1", term "第六十三条の違反" paraphrase "一年以下の拘禁刑又は三百万円以下の罰金に処する" en "violation under Article 63"]
 def «第六十三条第一項の違反があつた» (v : «第六十三条の違反行為») : Prop :=
   match v with
   | .«第六十三条_第一号» x => «第六十三条第一号に該当する» x

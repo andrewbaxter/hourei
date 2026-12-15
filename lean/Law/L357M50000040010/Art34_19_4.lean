@@ -45,12 +45,12 @@ structure «第三十四条の十九の四_業務の事実» where
   /-- 業務の内容。 -/
   «第三十四条の十九の四_業務の内容» : «第三十四条の十九の四_業務の内容»
   deriving Repr, DecidableEq
+attribute [provision "34_19_4/1", term "業務の内容" paraphrase "金融等デリバティブ取引に係る同号に規定する商品の売買" en "content of the business"] «銀行法施行規則».«第三十四条の十九の四_業務の事実».«第三十四条の十九の四_業務の内容»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 法第十条第二項第十四号に規定する金融等デリバティブ取引に係る同号に規定する商品の売買である。 -/
-@[provision "34_19_4/1", term "金融等デリバティブ取引に係る商品の売買"
-    en "purchase and sale of commodities relating to financial and other derivative transactions"]
+@[provision "34_19_4/1", term "金融等デリバティブ取引に係る同号に規定する商品の売買" en "purchase and sale of commodities relating to financial and other derivative transactions"]
 def «第三十四条の十九の四_金融等デリバティブ取引に係る商品の売買»
     (c : «第三十四条の十九の四_業務の内容») : Prop :=
   match c with
@@ -65,8 +65,7 @@ instance (c : «第三十四条の十九の四_業務の内容») :
 /-- 第一項: 法第五十二条の二十三の二第二項に規定する内閣府令で定めるもの（特例子会社対象業務: 特定業務以外の
 業務であつて、特定業務に準ずるものとして内閣府令で定めるもの）は、法第十条第二項第十四号に規定する金融等
 デリバティブ取引に係る同号に規定する商品の売買とする。 -/
-@[provision "34_19_4/1", term "特例子会社対象業務（第三十四条の十九の四）"
-    en "business eligible for special subsidiaries (Article 34-19-4)", defines «銀行法».«特例子会社対象業務»]
+@[provision "34_19_4/1", term "特例子会社対象業務" context "第三十四条の十九の四" paraphrase "法第五十二条の二十三の二第二項に規定する内閣府令で定めるもの" en "business eligible for special subsidiaries", defines «銀行法».«特例子会社対象業務»]
 def «第三十四条の十九の四_特例子会社対象業務» (u : «第三十四条の十九の四_業務の事実») : Prop :=
   ¬ «第五十二条の二十三の二_特定業務» u.«第三十四条の十九の四_法の業務» ∧
     «第三十四条の十九の四_金融等デリバティブ取引に係る商品の売買» u.«第三十四条の十九の四_業務の内容»

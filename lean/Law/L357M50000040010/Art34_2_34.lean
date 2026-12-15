@@ -51,6 +51,12 @@ structure «第三十四条の二の三十四の届出等の事実» where
   /-- 第四項: 閲覧に供する措置を、当該外国銀行代理銀行のウェブサイトに掲載する方法によりしたか。 -/
   «第三十四条の二の三十四_ウェブサイトに掲載する方法により閲覧に供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_34/2", term "届出書に理由書その他参考となるべき事項を記載した書面を添付した" paraphrase "届出書に理由書その他参考となるべき事項を記載した書面を添付して" en "has attached to the notification a statement of reasons and other documents stating matters for reference"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_届出書に理由書その他参考となるべき事項を記載した書面を添付した»
+attribute [provision "34_2_34/2", term "届出書を提出した先" paraphrase "金融庁長官等に提出" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_届出書を提出した先»
+attribute [provision "34_2_34/2", term "遅滞なく提出した" paraphrase "遅滞なく、金融庁長官等に提出" en "has submitted the notification without delay"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_届出書を遅滞なく提出した»
+attribute [provision "34_2_34/2", term "半期ごとに一括して届出を行つた" paraphrase "半期ごとに一括して行うことができる" en "has made the notifications together for each half-year"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_半期ごとに一括して届出を行つた»
+attribute [provision "34_2_34/3", term "取引の処理の方針を示した" paraphrase "取引の処理の方針を示す" en "has shown the policy for handling transactions at the affiliated foreign bank in the public notice and posting"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_公告及び掲示に取引の処理の方針を示した»
+attribute [provision "34_2_34/4", term "ウェブサイトに掲載する方法により閲覧に供した" paraphrase "ウェブサイトに掲載する方法により" en "has made the information available for inspection by posting it on its website"] «銀行法施行規則».«第三十四条の二の三十四の届出等の事実».«第三十四条の二の三十四_ウェブサイトに掲載する方法により閲覧に供した»
 
 /-! ## 第一項 法第五十二条の二の九第一項第七号の場合 -/
 
@@ -83,8 +89,7 @@ instance (k : «第五十二条の二の九_所属外国銀行の事由の種類
 /-- 第二項: 外国銀行代理銀行は、法第五十二条の二の九第一項の規定による届出をしようとするときは、届出書に理由書
 その他参考となるべき事項を記載した書面を添付して、遅滞なく、金融庁長官等に提出しなければならない。同項の届出
 義務が生ずる事由について生ずる。 -/
-@[provision "34_2_34/2", term "所属外国銀行に関する届出書の提出"
-    en "submission of the notification form concerning a principal foreign bank"]
+@[provision "34_2_34/2", term "所属外国銀行に関する届出書の提出" paraphrase "金融庁長官等に提出しなければならない" en "submission of the notification form concerning a principal foreign bank"]
 def «第三十四条の二の三十四第二項の提出義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九_外国銀行代理銀行» x ∧ («第五十二条の二の九第一項の届出義務» x e).isSome = true then
@@ -150,8 +155,7 @@ instance (k : «第五十二条の二の九_所属外国銀行の事由の種類
 /-- 第三項: 外国銀行代理銀行は、法第五十二条の二の九第二項による公告及び掲示をするとき（同条第一項第三号から
 第六号までに掲げる届出を行つた場合に限る。）は、所属外国銀行における預金等その他その営む外国銀行代理業務に係る
 取引の処理の方針を示すものとする（期限の定めがないので `.continuing`）。 -/
-@[provision "34_2_34/3", term "所属外国銀行における取引の処理の方針の表示"
-    en "statement of the policy for handling transactions at the principal foreign bank"]
+@[provision "34_2_34/3", term "所属外国銀行における取引の処理の方針の表示" paraphrase "取引の処理の方針を示すものとする" en "statement of the policy for handling transactions at the principal foreign bank"]
 def «第三十四条の二の三十四第三項の方針を示す義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九_外国銀行代理銀行» x ∧ («第五十二条の二の九第二項の公告義務» x e).isSome = true ∧
@@ -176,8 +180,7 @@ instance (x : «第五十二条の二の九の事実») (e : «第五十二条�
 /-- 第四項: 法第五十二条の二の九第三項の外国銀行代理銀行は、同項の規定による閲覧に供する措置をするときは、
 当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない（期限の定めがないので
 `.continuing`）。 -/
-@[provision "34_2_34/4", term "ウェブサイトに掲載する方法による閲覧"
-    en "making available for inspection by posting on the bank's website"]
+@[provision "34_2_34/4", term "ウェブサイトに掲載する方法による閲覧" paraphrase "当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない" en "making available for inspection by posting on the bank's website"]
 def «第三十四条の二の三十四第四項のウェブサイトに掲載する義務» (x : «第五十二条の二の九の事実»)
     (e : «第五十二条の二の九_所属外国銀行に生じた事由») : Option Deadline :=
   if «第五十二条の二の九_外国銀行代理銀行» x ∧ («第五十二条の二の九第三項の閲覧義務» x e).isSome = true then

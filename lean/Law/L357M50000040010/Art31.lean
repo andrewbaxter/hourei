@@ -38,6 +38,8 @@ structure «第三十一条_貸付金の事実» where
   /-- 第二号: 国内において確実な担保を徴しているか（担保が確実であるかは判断を要する。）。 -/
   «第三十一条_国内において確実な担保を徴している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "31/1", term "貸付けの相手方" paraphrase "特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）に対するもの" en "borrower"] «銀行法施行規則».«第三十一条_貸付金の事実».«第三十一条_貸付けの相手方の番号»
+attribute [provision "31/1/1", term "貸借対照表のコールローン勘定に計上される" en "is recorded in the call loan account of the balance sheet"] «銀行法施行規則».«第三十一条_貸付金の事実».«第三十一条_貸借対照表のコールローン勘定に計上される»
 
 /-! ## 第一項各号 -/
 
@@ -84,8 +86,7 @@ instance (x : «第十三条の外国銀行支店の資産の事実») (l : «�
 
 /-- 第一項: 令第十三条第一項第九号に規定する内閣府令で定めるものは、次に掲げるもの（外国銀行支店に係る令第十二条
 の二に規定する特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）に対するものを除く。）とする。 -/
-@[provision "31/1", term "国内に住所又は居所を有する者に対する貸付金として内閣府令で定めるもの"
-    en "loans to persons domiciled or resident in Japan specified by Cabinet Office Ordinance (Art. 31)", defines «銀行法施行令».«第十三条_内閣府令で定める貸付金»]
+@[provision "31/1", term "国内に住所又は居所を有する者に対する貸付金として内閣府令で定めるもの" paraphrase "令第十三条第一項第九号に規定する内閣府令で定めるもの" en "loans to persons domiciled or resident in Japan specified by Cabinet Office Ordinance", defines «銀行法施行令».«第十三条_内閣府令で定める貸付金»]
 def «第三十一条_内閣府令で定める貸付金» (x : «第十三条の外国銀行支店の資産の事実»)
     (l : «第三十一条_貸付金の事実») : Prop :=
   unless' («第三十一条第一号» l ∨ «第三十一条第二号» l) («第三十一条_相手方が特殊の関係のある者である» x l)

@@ -62,6 +62,13 @@ structure «第三十四条の二の三十三の措置の状況» where
   措置を講じているか。 -/
   «第三十四条の二の三十三_苦情を適切かつ迅速に処理するために必要な措置» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_33/1/1", term "照会に対して速やかに回答できる体制の整備等の措置を講じている" paraphrase "照会に対して速やかに回答できる体制の整備等の措置" en "has taken measures such as establishing a system to respond promptly to inquiries about the affiliated foreign bank's business or financial condition"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_照会に対して速やかに回答できる体制の整備等の措置»
+attribute [provision "34_2_33/1/2", term "所属外国銀行との間の委託契約の内容を変更し、又は解除するための措置を講じている" paraphrase "所属外国銀行との間の委託契約の内容を変更し、又は解除するための措置" en "has taken measures to amend or terminate the entrustment contract with the affiliated foreign bank when necessary"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_所属外国銀行との委託契約を変更し又は解除するための措置»
+attribute [provision "34_2_33/1/3", term "自ら審査を行うための措置を講じている" paraphrase "必要に応じて自ら審査を行うための措置" en "has taken measures to examine on its own, as needed, whether the affiliated foreign bank's business falls under Article 10(1) and (2) of the Act"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_所属外国銀行の業務について自ら審査を行うための措置»
+attribute [provision "34_2_33/1/4", term "外国電子決済手段を取り扱わないために必要な措置を講じている" paraphrase "支障を及ぼすおそれがあると認められる外国電子決済手段を取り扱わないために必要な措置" en "has taken the measures necessary not to handle foreign electronic payment instruments that may impair customer protection or the proper conduct of the services"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_支障を及ぼすおそれのある外国電子決済手段を取り扱わないための措置»
+attribute [provision "34_2_33/1/5", term "顧客情報の適切な管理を確保するための措置を講じている" paraphrase "顧客情報の適切な管理を確保するための措置" en "has taken measures to ensure proper management of customer information"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_顧客情報の適切な管理を確保するための措置»
+attribute [provision "34_2_33/1/6", term "顧客に著しい影響を及ぼさないようにするための措置を講じている" paraphrase "当該営業所の顧客に著しい影響を及ぼさないようにするための措置" en "has taken measures so that abolishing an office does not significantly affect its customers"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_営業所の廃止にあたり顧客に著しい影響を及ぼさないための措置»
+attribute [provision "34_2_33/1/7", term "苦情を適切かつ迅速に処理するために必要な措置を講じている" paraphrase "顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "has taken the measures necessary to handle customer complaints appropriately and promptly"] «銀行法施行規則».«第三十四条の二の三十三の措置の状況».«第三十四条の二の三十三_苦情を適切かつ迅速に処理するために必要な措置»
 
 /-- 第三号: 代理又は媒介を行おうとする所属外国銀行の一の業務。 -/
 @[provision "34_2_33/1/3"]
@@ -72,6 +79,8 @@ structure «第三十四条の二の三十三_代理又は媒介を行おうと�
   第十七号・第十九号の業務に当たるか否かの判断に用いる。）。 -/
   «第三十四条の二の三十三_当該業務の代理又は媒介の類型» : «銀行の業務»
   deriving Repr, DecidableEq
+attribute [provision "34_2_33/1/3", term "所属外国銀行の業務の類型" paraphrase "法第十条第一項及び第二項に規定する業務" en "category of the affiliated foreign bank's business under Article 10 of the Act"] «銀行法施行規則».«第三十四条の二の三十三_代理又は媒介を行おうとする業務».«第三十四条の二の三十三_所属外国銀行の業務の類型»
+attribute [provision "34_2_33/1/3", term "代理又は媒介の類型" paraphrase "銀行が同項（第八号及び第八号の二を除く。）の規定により代理又は媒介を行うことができる業務" en "category under Article 10 of the Act of acting as agent or intermediary for the business"] «銀行法施行規則».«第三十四条の二の三十三_代理又は媒介を行おうとする業務».«第三十四条の二の三十三_当該業務の代理又は媒介の類型»
 
 /-- 第四号: 顧客との間で行う為替取引の代理又は媒介においてその発行が用いられる一の電子決済手段。 -/
 @[provision "34_2_33/1/4"]
@@ -97,6 +106,7 @@ structure «第三十四条の二の三十三の事実» where
   /-- 第六号: 外国銀行代理業務を営む営業所を廃止する（廃止しようとしている）か。 -/
   «第三十四条の二の三十三_外国銀行代理業務を営む営業所を廃止する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_2_33/1/6", term "外国銀行代理業務を営む営業所を廃止する" paraphrase "外国銀行代理業務を営む営業所の廃止" en "is abolishing an office conducting foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三十三の事実».«第三十四条の二の三十三_外国銀行代理業務を営む営業所を廃止する»
 
 /-- 外国銀行代理業務の事実（法第五十二条の二）。 -/
 @[provision "34_2_33/1"]
@@ -262,8 +272,7 @@ instance (x : «第三十四条の二の三十三の事実») : Decidable («第
 /-! ## 第一項 -/
 
 /-- 第一項: 外国銀行代理業務の健全かつ適切な運営を確保するため、次に掲げる措置（第一号〜第七号）をすべて講じている。 -/
-@[provision "34_2_33/1", term "外国銀行代理銀行が講ずべき外国銀行代理業務の健全化措置"
-    en "measures a foreign bank agency bank must take for sound foreign bank agency services", defines «銀行法».«第五十二条の二の七_内閣府令で定める健全化措置»]
+@[provision "34_2_33/1", term "外国銀行代理銀行が講ずべき外国銀行代理業務の健全化措置" paraphrase "外国銀行代理業務の健全かつ適切な運営を確保するため、次に掲げる措置" en "measures a foreign bank agency bank must take for sound foreign bank agency services", defines «銀行法».«第五十二条の二の七_内閣府令で定める健全化措置»]
 def «第三十四条の二の三十三第一項の措置をすべて講じている» (x : «第三十四条の二の三十三の事実») : Prop :=
   «第三十四条の二の三十三第一項第一号の措置» x ∧ «第三十四条の二の三十三第一項第二号の措置» x ∧
   «第三十四条の二の三十三第一項第三号の措置» x ∧ «第三十四条の二の三十三第一項第四号の措置» x ∧
@@ -277,8 +286,7 @@ instance (x : «第三十四条の二の三十三の事実») :
 /-- 第一項: 外国銀行代理銀行は、法第五十二条の二の七の規定により、外国銀行代理業務の健全かつ適切な運営を確保する
 ため、次に掲げる措置を講じなければならない。外国銀行代理銀行であるとき、期限のない継続的な義務が生ずる（法第五十二条
 の二の七の義務）。 -/
-@[provision "34_2_33/1", term "外国銀行代理銀行の健全化措置義務"
-    en "foreign bank agency bank's duty to take measures for sound foreign bank agency services"]
+@[provision "34_2_33/1", term "外国銀行代理銀行の健全化措置義務" paraphrase "次に掲げる措置を講じなければならない" en "foreign bank agency bank's duty to take measures for sound foreign bank agency services"]
 def «第三十四条の二の三十三第一項_外国銀行代理銀行の措置義務» (x : «第三十四条の二の三十三の事実») :
     Option Deadline :=
   «第五十二条の二の七_措置義務» x.«第三十四条の二の三十三_法第五十二条の二の七の事実»

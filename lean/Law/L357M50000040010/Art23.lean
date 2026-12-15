@@ -125,7 +125,7 @@ structure «第二十三条_独占禁止法の届出の事実» where
   deriving Repr, DecidableEq
 
 /-- 第二十三条の判断に必要な、銀行がする一の事業譲渡等の認可の申請に関する事実。 -/
-@[provision "23/1", term "事業譲渡等の認可の申請" en "application for authorization of a business transfer"]
+@[provision "23/1", term "事業譲渡等の認可の申請" paraphrase "事業の譲渡又は譲受け" en "application for authorization of a business transfer"]
 structure «第二十三条の認可の申請» where
   /-- 法第三十条第三項の事実（事業を譲り渡す者・譲り受ける者、範囲、係る業務、認可）。 -/
   «第二十三条_事業の譲渡又は譲受けの事実» : «第三十条第三項の事業の譲渡又は譲受けの事実»
@@ -152,6 +152,11 @@ structure «第二十三条の認可の申請» where
   /-- 認可申請書に添付した書面。 -/
   «第二十三条_認可申請書に添付した書面» : List «第二十三条の書面»
   deriving Repr, DecidableEq
+attribute [provision "23/1", term "事業譲渡等がその効力を生ずる日" paraphrase "事業の譲渡又は譲受け" en "date on which the business transfer takes effect"] «銀行法施行規則».«第二十三条の認可の申請».«第二十三条_事業譲渡等の効力が生ずる日»
+attribute [provision "23/1/5", term "債権者の異議の手続" paraphrase "法第三十四条第一項又は第三十五条第一項の規定による公告及び催告" en "creditor objection procedure"] «銀行法施行規則».«第二十三条の認可の申請».«第二十三条_債権者の異議の手続»
+attribute [provision "23/1", term "認可申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«第二十三条の認可の申請».«第二十三条_認可申請書を提出した先»
+attribute [provision "23/1", term "認可申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date on which the application was submitted"] «銀行法施行規則».«第二十三条の認可の申請».«第二十三条_認可申請書を提出した日»
+attribute [provision "23/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第二十三条の認可の申請».«第二十三条_認可申請書に添付した書面»
 
 /-! ## 用語 -/
 
@@ -185,7 +190,7 @@ instance (x : «第二十三条の認可の申請») : Decidable («第二十三
 
 /-- 第一項: 「事業譲渡等」とは、法第三十条第三項の規定による事業の譲渡又は譲受け（認可を要するもの）をいう（この条に
 おいて同じ。）。 -/
-@[provision "23/1", term "事業譲渡等（第二十三条）" en "business transfer, etc. (Article 23)"]
+@[provision "23/1", term "事業譲渡等" context "第二十三条" en "business transfer, etc. (Article 23)"]
 def «第二十三条_事業譲渡等» (x : «第二十三条の認可の申請») : Prop :=
   «第三十条第三項の認可を要する事業の譲渡又は譲受け» x.«第二十三条_事業の譲渡又は譲受けの事実»
 
@@ -380,7 +385,7 @@ def «第二十三条第一項第九号の書面» (x : «第二十三条の認�
 
 /-- 第九号の二: 他業銀行業高度化等会社（第十七条の五第三項: 法第十六条の二第一項第十五号に掲げる会社（第十七条の四の三
 に規定する会社及び外国の会社を除く。））。事業譲渡等の後の関係者と事実 f の会社 c について判断する。 -/
-@[provision "23/1/9_2", term "他業銀行業高度化等会社（第二十三条）"
+@[provision "23/1/9_2", term "他業銀行業高度化等会社" context "第二十三条"
     en "other-business banking advancement company (Article 23)"]
 def «第二十三条_他業銀行業高度化等会社» (x : «第二十三条の認可の申請») (c : «主体») (f : «会社の事実») : Prop :=
   «基準議決権数で判断する第十五号に掲げる会社» («第二十三条_後の関係者» x)
@@ -393,7 +398,7 @@ instance (x : «第二十三条の認可の申請») (c : «主体») (f : «会
 
 /-- 第九号の二: 外国の銀行業高度化等会社（法第十六条の二第一項第十五号に掲げる会社であつて外国の会社であるもの）。
 事業譲渡等の後の関係者と事実 f の会社 c について判断する。 -/
-@[provision "23/1/9_2", term "外国の銀行業高度化等会社（第二十三条）"
+@[provision "23/1/9_2", term "外国の銀行業高度化等会社" context "第二十三条"
     en "foreign banking advancement company (Article 23)"]
 def «第二十三条_外国の銀行業高度化等会社» (x : «第二十三条の認可の申請») (c : «主体») (f : «会社の事実») : Prop :=
   «第十六条の二第一項第十五号に掲げる会社» («第二十三条_後の関係者» x)
@@ -476,8 +481,7 @@ instance (x : «第二十三条の認可の申請») : Decidable («第二十三
 
 /-- 第一項: 銀行は、法第三十条第三項の規定による事業譲渡等の認可を受けようとするときは、認可申請書に次に掲げる書面を
 添付して金融庁長官等に提出しなければならない。認可を要する事業譲渡等がその効力を生ずる日までに（あらかじめ）提出する。 -/
-@[provision "23/1", term "事業譲渡等の認可申請書の提出義務"
-    en "duty to file the application for authorization of a business transfer"]
+@[provision "23/1", term "事業譲渡等の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization of a business transfer"]
 def «第二十三条第一項の提出義務» (x : «第二十三条の認可の申請») : Option Deadline :=
   if «第二十三条第一項の認可を受けようとする» x then
     some (.inAdvanceOf x.«第二十三条_事業譲渡等の効力が生ずる日»)

@@ -33,6 +33,7 @@ structure «第五十二条の六十の三十八の勧誘» where
   /-- 勧誘の相手方が国内にある者であるか。 -/
   «第五十二条の六十の三十八_勧誘の相手方が国内にある者である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_60_38/1", term "国内にある者に対するものである" paraphrase "国内にある者に対して" en "is directed at a person in Japan"] «銀行法».«第五十二条の六十の三十八の勧誘».«第五十二条の六十の三十八_勧誘の相手方が国内にある者である»
 
 /-- 第五十二条の六十の三十八の判断に必要な、一の者がした勧誘に関する事実。 -/
 @[provision "52_60_38/1"]
@@ -59,8 +60,7 @@ instance (x : «第五十二条の六十の三十八の事実») :
   unfold «第五十二条の六十の三十八_登録を受けていない外国電子決済等取扱業者»; infer_instance
 
 /-- 第一項: 第二条第十七項各号に掲げる行為に相当する行為（評価を要する概念）。 -/
-@[provision "52_60_38/1", term "第二条第十七項各号に掲げる行為に相当する行為"
-    en "act equivalent to the acts listed in the items of Article 2(17)" status "open"]
+@[provision "52_60_38/1", term "第二条第十七項各号に掲げる行為に相当する行為" paraphrase "第二条第十七項各号に掲げる行為又はこれらに相当する行為" en "act equivalent to the acts listed in the items of Article 2(17)" status "open"]
 def «第五十二条の六十の三十八_第二条第十七項各号に掲げる行為に相当する行為» (k : «第五十二条の六十の三十八の勧誘») :
     Prop :=
   k.«第五十二条の六十の三十八_勧誘の対象の行為が第二条第十七項各号に掲げる行為に相当する»
@@ -97,8 +97,7 @@ instance (w : «関係者») (k : «第五十二条の六十の三十八の勧�
 /-- 第一項: 第五十二条の六十の三の登録を受けていない外国電子決済等取扱業者は、国内にある者に対して、第二条
 第十七項各号に掲げる行為又はこれらに相当する行為の勧誘をしてはならない。これに当たる者がそのような勧誘を
 していれば、本項に違反する。 -/
-@[provision "52_60_38/1", term "外国電子決済等取扱業者の勧誘の禁止"
-    en "prohibition of solicitation by foreign electronic payment handling service providers"]
+@[provision "52_60_38/1", term "外国電子決済等取扱業者の勧誘の禁止" paraphrase "勧誘をしてはならない" en "prohibition of solicitation by foreign electronic payment handling service providers"]
 def «第五十二条の六十の三十八違反» (x : «第五十二条の六十の三十八の事実») : Prop :=
   «第五十二条の六十の三十八_登録を受けていない外国電子決済等取扱業者» x ∧
   ∃ k ∈ x.«第五十二条の六十の三十八_した勧誘»,

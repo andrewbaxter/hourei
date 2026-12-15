@@ -82,6 +82,9 @@ structure «第十三条の六の五の二_事態が生じた旨の報告» wher
   /-- 報告が速やかにされたか（判断を要する。）。 -/
   «第十三条の六の五の二_速やかに報告した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_5_2/1", term "報告の相手方" paraphrase "金融庁長官等" en "person to whom the report was made"] «銀行法施行規則».«第十三条の六の五の二_事態が生じた旨の報告».«第十三条の六の五の二_報告の相手方»
+attribute [provision "13_6_5_2/1", term "報告をした日" paraphrase "速やかに報告すること" en "date of the report"] «銀行法施行規則».«第十三条の六の五の二_事態が生じた旨の報告».«第十三条の六の五の二_報告をした日»
+attribute [provision "13_6_5_2/1", term "速やかに報告した" paraphrase "速やかに報告すること" en "has reported promptly"] «銀行法施行規則».«第十三条の六の五の二_事態が生じた旨の報告».«第十三条の六の五の二_速やかに報告した»
 
 /-- 第十三条の六の五の二: 銀行が取り扱う情報に生じた一の事態と、講じた措置の事実。 -/
 @[provision "13_6_5_2/1"]
@@ -101,6 +104,8 @@ structure «第十三条の六の五の二_漏えい等の事態の事実» wher
   /-- 報告のほか、当該事態について適切な措置を講じたか（判断を要する。）。 -/
   «第十三条の六の五の二_その他の適切な措置を講じた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_5_2/1", term "事態の態様" paraphrase "漏えい、滅失若しくは毀損" en "kind of incident (leakage, loss or damage)"] «銀行法施行規則».«第十三条の六の五の二_漏えい等の事態の事実».«第十三条の六の五の二_事態の態様»
+attribute [provision "13_6_5_2/1", term "発生の別" paraphrase "発生し、又は発生したおそれがある" en "whether the incident has occurred or may have occurred"] «銀行法施行規則».«第十三条の六の五の二_漏えい等の事態の事実».«第十三条の六の五の二_発生の別»
 
 /-! ## 第十三条の六の五の二 -/
 
@@ -117,7 +122,7 @@ instance (x : «第十三条の六の五の二_漏えい等の事態の事実»)
   unfold «第十三条の六の五の二_個人データに該当する個人顧客情報»; infer_instance
 
 /-- 第十三条の六の五の二: 漏えい、滅失若しくは毀損が発生し、又は発生したおそれがある事態である。 -/
-@[provision "13_6_5_2/1", term "漏えい等の事態" en "leakage, loss or damage situation"]
+@[provision "13_6_5_2/1", term "漏えい、滅失若しくは毀損が発生し、又は発生したおそれがある事態" en "leakage, loss or damage situation"]
 def «第十三条の六の五の二_漏えい等が発生し又は発生したおそれがある事態»
     (x : «第十三条の六の五の二_漏えい等の事態の事実») : Prop :=
   (x.«第十三条の六の五の二_事態の態様» = .«漏えい» ∨ x.«第十三条の六の五の二_事態の態様» = .«滅失» ∨
@@ -143,7 +148,7 @@ instance (x : «第十三条の六の五の二_漏えい等の事態の事実»)
 
 /-- 第十三条の六の五の二: 銀行は、個人顧客情報の漏えい等の事態が生じたときは、当該事態が生じた旨を金融庁長官等に
 速やかに報告することその他の適切な措置を講じなければならない（速やかに）。 -/
-@[provision "13_6_5_2/1", term "個人顧客情報の漏えい等の報告" en "report of leakage, etc. of individual customer information"]
+@[provision "13_6_5_2/1", term "速やかに報告することその他の適切な措置を講じなければならない" en "duty to report promptly and take other appropriate measures"]
 def «第十三条の六の五の二_報告等の措置義務» (x : «第十三条の六の五の二_漏えい等の事態の事実») : Option Deadline :=
   if «銀行» x.«第十三条の六の五の二_情報を取り扱う者» ∧
       «第十三条の六の五の二_個人顧客情報の漏えい等の事態が生じた» x then

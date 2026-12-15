@@ -31,6 +31,10 @@ structure DeclExport where
   /-- The delegated definitions this one supplies: stated with `@[defines]`,
   or found where a superior instrument's declaration calls this one directly. -/
   defines : Array Definition := #[]
+  /-- A structure marked `@[party]`: a value of it is one person or organization. -/
+  party : Bool := false
+  /-- Fields marked `@[aspect …]`: they describe the enclosing party itself. -/
+  aspects : Array String := #[]
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -164,6 +168,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     name := n.toString, module := mod.toString, provision := p, term := t,
     applies := appliesAttr.getParam? env n, type := ty,
     defines := (definesAttr.getParam? env n).getD #[],
+    party := partyAttr.hasTag env n, aspects := (aspectAttr.getParam? env n).getD #[],
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)
 

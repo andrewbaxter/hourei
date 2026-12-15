@@ -63,6 +63,19 @@ structure «第三十四条の五十三の十五の提供する情報» where
   /-- 第十一号: 顧客が当該銀行代理業者の所属銀行に連絡する方法を提供したか。 -/
   «第三十四条の五十三の十五_顧客が所属銀行に連絡する方法を提供した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_53_15/1/1", term "所属銀行の商号を提供した" paraphrase "当該銀行代理業者の所属銀行の商号" en "has provided the trade name of the principal bank"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_所属銀行の商号を提供した»
+attribute [provision "34_53_15/1/2", term "預入金額を提供した" paraphrase "預入金額" en "has provided the deposit amount"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_預入金額を提供した»
+attribute [provision "34_53_15/1/2", term "外国通貨で表示される元本の額を提供した" paraphrase "当該外国通貨で表示される元本の額" en "has provided the principal amount denominated in the foreign currency"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_外国通貨で表示される元本の額を提供した»
+attribute [provision "34_53_15/1/3", term "保険金の支払の対象であるかどうかの別を提供した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "has provided whether the deposit is covered by deposit insurance payments"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_預金保険の保険金の支払の対象であるかどうかの別を提供した»
+attribute [provision "34_53_15/1/4", term "預入日及び満期日を提供した" paraphrase "預入日及び満期日（自動継続扱いの有無を含む。）" en "has provided the deposit date and maturity date"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_預入日及び満期日を提供した»
+attribute [provision "34_53_15/1/5", term "払戻しの方法を提供した" paraphrase "払戻しの方法" en "has provided the method of withdrawal"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_払戻しの方法を提供した»
+attribute [provision "34_53_15/1/6", term "利息に関する事項を提供した" paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has provided the matters concerning interest"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_利息に関する事項を提供した»
+attribute [provision "34_53_15/1/7", term "中途での解約時の取扱いを提供した" paraphrase "預入期間の中途での解約時の取扱い" en "has provided the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_中途解約時の取扱いを提供した»
+attribute [provision "34_53_15/1/8", term "契約の成立の年月日を提供した" paraphrase "当該特定預金等契約の成立の年月日" en "has provided the date the contract was concluded"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_契約の成立の年月日を提供した»
+attribute [provision "34_53_15/1/9", term "手数料等に関する事項を提供した" paraphrase "当該特定預金等契約に係る手数料等に関する事項" en "has provided the matters concerning fees"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_手数料等に関する事項を提供した»
+attribute [provision "34_53_15/1/10", term "顧客の氏名又は名称を提供した" paraphrase "顧客の氏名又は名称" en "has provided the name of the customer"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_顧客の氏名又は名称を提供した»
+attribute [provision "34_53_15/1/11", term "所属銀行に連絡する方法を提供した" paraphrase "顧客が当該銀行代理業者の所属銀行に連絡する方法" en "has provided how the customer may contact the principal bank"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_顧客が所属銀行に連絡する方法を提供した»
+attribute [provision "34_53_15/1/2", term "元本の額が外国通貨で表示される" en "has its principal amount denominated in a foreign currency"] «銀行法施行規則».«第三十四条の五十三の十五の提供する情報».«第三十四条の五十三の十五_元本の額が外国通貨で表示される»
 
 /-- 本条の記録を、法第十三条の四について同じ事項を定める第十四条の十一の二十八の記録として読む（契機は法第五十二条
 の四十五の二の読替えにより法第十三条の四の契機とし、所属銀行を同条の銀行とする。第一号・第十一号の欄には所属銀行に
@@ -238,8 +251,7 @@ instance (x : «第三十四条の五十三の十五の提供する情報») :
 /-- 第一項: 特定預金等契約が成立したときにおける法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四
 に規定する内閣府令で定める事項は、次に掲げる事項（第一号〜第十一号）とする。特定預金等契約が成立したときに、それらを
 すべて提供した。 -/
-@[provision "34_53_15/1", term "契約締結時交付書面の記載事項（銀行代理業者・特定預金等契約の成立）"
-    en "matters to be provided on conclusion of a specified deposit contract (foreign bank agency bank)", defines part «銀行法».«第五十二条の四十五の二_第三十七条の四の内閣府令で定める事項に係る情報を提供した日»]
+@[provision "34_53_15/1", term "内閣府令で定める事項" context "契約締結時交付書面・銀行代理業者" en "matters to be provided on conclusion of a specified deposit contract (bank agent)", defines part «銀行法».«第五十二条の四十五の二_第三十七条の四の内閣府令で定める事項に係る情報を提供した日»]
 def «第三十四条の五十三の十五の内閣府令で定める事項をすべて提供した» (x : «第三十四条の五十三の十五の提供する情報») : Prop :=
   «第三十四条の五十三の十五_特定預金等契約が成立したとき» x ∧
   «第三十四条の五十三の十五第一号の事項を提供した» x ∧ «第三十四条の五十三の十五第二号の事項を提供した» x ∧

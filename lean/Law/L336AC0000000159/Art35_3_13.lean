@@ -191,15 +191,21 @@ structure «勧誘に際しての行為» where
   /-- 購入者等がその行為により誤認（告げられた内容が事実である、又は当該事実が存在しないとの誤認）をしたか。 -/
   «誤認をした» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_13/1", term "行為の態様" paraphrase "不実のことを告げる行為" en "type of conduct"] «割賦販売法».«第三十五条の三の十三».«勧誘に際しての行為».«態様»
+attribute [provision "35_3_13/1", term "次に掲げる事項" en "matter concerned"] «割賦販売法».«第三十五条の三の十三».«勧誘に際しての行為».«事項»
+attribute [provision "35_3_13/1", term "勧誘をするに際してした" paraphrase "締結について勧誘をするに際し" en "was done by the seller or service provider when soliciting the conclusion of the receipt contract"] «割賦販売法».«第三十五条の三の十三».«勧誘に際しての行為».«販売業者等が勧誘をするに際してした»
+attribute [provision "35_3_13/1", term "誤認をした" paraphrase "当該告げられた内容が事実であるとの誤認をし" en "the purchaser was misled by the conduct"] «割賦販売法».«第三十五条の三の十三».«勧誘に際しての行為».«誤認をした»
 
 /-- 民法第九十六条の第三者。 -/
-@[provision "35_3_13/5"]
+@[provision "35_3_13/5", party]
 structure «第三者» where
   /-- 取消しの原因となつた事実を知らないか（善意）。 -/
   «善意である» : Bool
   /-- 知らないことに過失がないか。 -/
   «過失がない» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_13/5", term "善意である" paraphrase "善意でかつ過失がない第三者" en "is in good faith"] «割賦販売法».«第三十五条の三の十三».«第三者».«善意である»
+attribute [provision "35_3_13/5", term "過失がない" en "is without negligence"] «割賦販売法».«第三十五条の三の十三».«第三者».«過失がない»
 
 /-- 第三十五条の三の十三の判断に必要な事実。 -/
 @[provision "35_3_13/1"]
@@ -226,6 +232,13 @@ structure «事実» where
   （同法は未符号化）。 -/
   «民法第九十六条の規定により取り消すことができる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_13/1", term "これらによつて当該契約の申込み又はその承諾の意思表示をした" en "has made the offer or acceptance of the contract because of such a misunderstanding"] «割賦販売法».«第三十五条の三の十三».«事実».«誤認によつて申込み又は承諾の意思表示をした»
+attribute [provision "35_3_13/1", term "取消しの意思表示をした日" paraphrase "これを取り消すことができる" en "date of declaring the rescission"] «割賦販売法».«第三十五条の三の十三».«事実».«取消しの意思表示をした日»
+attribute [provision "35_3_13/7", term "追認をすることができる時" en "time when ratification becomes possible"] «割賦販売法».«第三十五条の三の十三».«事実».«追認をすることができる時»
+attribute [provision "35_3_13/2", term "取消しその他の事由により初めから無効である" en "the sales or service contract is void from the beginning by rescission or another cause"] «割賦販売法».«第三十五条の三の十三».«事実».«販売契約等が初めから無効である»
+attribute [provision "35_3_13/3", term "当該交付を受けた商品若しくは指定権利の代金又は役務の対価の全部又は一部に相当する金額" en "amount corresponding to all or part of the price or consideration received from the intermediary"] «割賦販売法».«第三十五条の三の十三».«事実».«販売業者等が交付を受けた金額»
+attribute [provision "35_3_13/3", term "交付を受けた金額を返還した" paraphrase "当該交付を受けた商品若しくは指定権利の代金又は役務の対価の全部又は一部に相当する金額を返還し" en "the seller or service provider has returned the amount received to the intermediary"] «割賦販売法».«第三十五条の三の十三».«事実».«販売業者等が交付を受けた金額を返還した»
+attribute [provision "35_3_13/4", term "個別信用購入あつせん業者に対して支払つている金銭の額" paraphrase "個別信用購入あつせん関係受領契約に関連して個別信用購入あつせん業者に対して金銭を支払つている" en "amount of money paid to the intermediary in connection with the receipt contract"] «割賦販売法».«第三十五条の三の十三».«事実».«購入者等が個別信用購入あつせん業者に支払つた金銭の額»
 
 /-! ## 第三十五条の三の六十（適用除外） -/
 
@@ -282,8 +295,7 @@ instance (x : «事実») : Decidable («第一項の取消しの原因» x) := 
 
 /-- 第七項: 追認をすることができる時から一年間行わないとき、又は受領契約の締結の時から五年を経過したとき（`asOf`
 の日において、取消権は時効によつて消滅している。）。 -/
-@[provision "35_3_13/7", term "個別信用購入あつせん関係受領契約の取消権の期間の制限"
-    en "limitation period of the right of rescission (individual credit purchase intermediation)"]
+@[provision "35_3_13/7", term "取消権の期間の制限" context "個別信用購入あつせん関係受領契約" paraphrase "第一項の規定による取消権は、追認をすることができる時から一年間行わないときは、時効によつて消滅する" en "limitation period of the right of rescission"]
 def «第七項_取消権が時効によつて消滅した» (asOf : Date) (x : «事実») : Prop :=
   (∃ t, x.«追認をすることができる時» = some t ∧ Period.lastDay t (.years 1) < asOf) ∨
   Period.lastDay x.«受領契約».«受領契約».«締結の日» (.years 5) < asOf
@@ -325,8 +337,7 @@ instance (x : «事実») : Decidable («第二項の場合» x) := by
 
 /-- 第二項: 当該個別信用購入あつせん業者は、購入者等に対し、販売業者等に対して交付をした代金又は対価の全部又は一部に
 相当する金額の支払を請求することができない（請求が禁じられる場合に当たる。）。 -/
-@[provision "35_3_13/2", term "取消しの場合の交付をした金額の支払の請求の制限"
-    en "prohibition of claims for amounts paid to the seller after rescission"]
+@[provision "35_3_13/2", term "交付をした金額の支払の請求の制限" context "取消しの場合" paraphrase "全部又は一部に相当する金額の支払を請求することができない" en "prohibition of claims for amounts paid to the seller after rescission"]
 def «第二項_交付をした金額の支払を請求することができない» (x : «事実») : Prop :=
   «第二項の場合» x ∧ «個別信用購入あつせん業者» x.«受領契約».«受領契約».«受領する者»
 
@@ -336,8 +347,7 @@ instance (x : «事実») : Decidable («第二項_交付をした金額の支�
 /-- 第三項: 前項の場合において、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、
 個別信用購入あつせん業者に対し、当該交付を受けた代金又は対価の全部又は一部に相当する金額を返還しなければならない
 （期限の定めがない。）。 -/
-@[provision "35_3_13/3", term "取消しの場合の販売業者等による交付を受けた金額の返還"
-    en "refund by the seller to the intermediary after rescission"]
+@[provision "35_3_13/3", term "交付を受けた金額の返還" context "取消しの場合" paraphrase "当該交付を受けた商品若しくは指定権利の代金又は役務の対価の全部又は一部に相当する金額を返還しなければならない" en "refund by the seller to the intermediary after rescission"]
 def «第三項の義務» (x : «事実») : Option Deadline :=
   if «第二項の場合» x ∧
       «個別信用購入あつせん関係販売契約等» x.«受領契約».«受領契約».«販売等» ∧
@@ -356,8 +366,7 @@ instance (x : «事実») : Decidable («第三項の義務を履行した» x) 
 
 /-- 第四項: 第二項の場合において、購入者又は役務の提供を受ける者は、受領契約に関連して個別信用購入あつせん業者に
 対して金銭を支払つているときは、その返還を請求することができる。 -/
-@[provision "35_3_13/4", term "取消しの場合の購入者等による支払つた金銭の返還の請求"
-    en "claim for refund by the purchaser after rescission"]
+@[provision "35_3_13/4", term "支払つた金銭の返還の請求" context "取消しの場合" paraphrase "その返還を請求することができる" en "claim for refund by the purchaser after rescission"]
 def «第四項_返還を請求することができる» (x : «事実») : Prop :=
   «第二項の場合» x ∧ «個別信用購入あつせん業者» x.«受領契約».«受領契約».«受領する者» ∧
   0 < x.«購入者等が個別信用購入あつせん業者に支払つた金銭の額»
@@ -374,8 +383,7 @@ def «第四項_返還を請求することができる金額» (x : «事実»)
 
 /-- 第五項: 第一項の規定による受領契約の申込み又はその承諾の意思表示の取消しは、これをもつて善意でかつ過失がない
 第三者に対抗することができない。 -/
-@[provision "35_3_13/5", term "取消しの第三者に対する効力の制限"
-    en "rescission not opposable to a bona fide third party without negligence"]
+@[provision "35_3_13/5", term "取消しの第三者に対する効力の制限" paraphrase "善意でかつ過失がない第三者に対抗することができない" en "rescission not opposable to a bona fide third party without negligence"]
 def «第五項_第三者に対抗することができない» (x : «事実») (t : «第三者») : Prop :=
   «第一項の取消しがあつた» x ∧ t.«善意である» = true ∧ t.«過失がない» = true
 
@@ -396,8 +404,7 @@ instance (x : «事実») : Decidable («民法第九十六条の規定により
 /-- 第六項: 第一項の規定は、同項の受領契約の申込み又はその承諾の意思表示に対する民法第九十六条の規定の適用を
 妨げるものと解してはならない。第一項の取消しができる場合のほか、同条により取り消すことができる場合にも
 取り消すことができる（`asOf` の日において）。 -/
-@[provision "35_3_13/6", term "民法第九十六条の規定の適用"
-    en "application of Art. 96 of the Civil Code not precluded"]
+@[provision "35_3_13/6", term "第九十六条の規定の適用" context "民法" en "application of Art. 96 of the Civil Code not precluded"]
 def «第六項_取り消すことができる» (asOf : Date) (x : «事実») : Prop :=
   «第一項_取り消すことができる» asOf x ∨
   («個別信用購入あつせん関係受領契約である» x.«受領契約».«受領契約» ∧

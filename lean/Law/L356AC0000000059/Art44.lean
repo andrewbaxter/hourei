@@ -53,6 +53,7 @@ structure «第四十四条の解散した銀行の事実» where
   /-- 解散の事由。 -/
   «第四十四条の解散の事由» : «第四十四条の解散の事由»
   deriving Repr, DecidableEq
+attribute [provision "44/1", term "解散の事由" paraphrase "免許の取消しにより解散した" en "ground for dissolution"] «銀行法».«第四十四条の解散した銀行の事実».«第四十四条の解散の事由»
 
 /-- 裁判所がする清算人の選任又は解任の別。 -/
 @[provision "44/2"]
@@ -86,10 +87,12 @@ structure «第四十四条の清算人の選任又は解任の手続» where
   /-- 手続の端緒。 -/
   «清算人の選任又は解任の手続の端緒» : «第四十四条の手続の端緒»
   deriving Repr, DecidableEq
+attribute [provision "44/1", term "清算人の選任又は解任の別" paraphrase "清算人を選任する" en "appointment or dismissal of liquidators"] «銀行法».«第四十四条の清算人の選任又は解任の手続».«裁判所がする清算人の選任又は解任の別»
+attribute [provision "44/1", term "手続の端緒" paraphrase "利害関係人若しくは内閣総理大臣の請求により又は職権をもつて" en "trigger of the proceedings"] «銀行法».«第四十四条の清算人の選任又は解任の手続».«清算人の選任又は解任の手続の端緒»
 
 /-- 第一項: 銀行が第四条第一項の内閣総理大臣の免許の取消しにより解散した（第四十条: 第二十七条又は
 第二十八条の規定により免許を取り消されたときは解散する。）。 -/
-@[provision "44/1", term "免許の取消しによる解散" en "dissolution by revocation of licence"]
+@[provision "44/1", term "免許の取消しにより解散した" en "has dissolved due to revocation of its licence"]
 def «第四十四条第一項_免許の取消しにより解散した» (x : «第四十四条の解散した銀行の事実») : Prop :=
   match x.«第四十四条の解散の事由» with
   | .«第四条第一項の免許の取消し» r => «第四十条_免許の取消しにより解散する» r
@@ -112,8 +115,7 @@ instance (t : «第四十四条の清算人の選任又は解任の手続») :
 
 /-- 第一項前段: 銀行が第四条第一項の内閣総理大臣の免許の取消しにより解散した場合には、裁判所は、
 利害関係人若しくは内閣総理大臣の請求により又は職権をもつて、清算人を選任する。 -/
-@[provision "44/1", term "裁判所による清算人の選任（免許の取消しによる解散）"
-    en "appointment of liquidators by the court (dissolution by revocation of licence)"]
+@[provision "44/1", term "清算人を選任する" context "免許の取消しにより解散した場合" en "the court appoints liquidators"]
 def «第四十四条第一項前段_裁判所が清算人を選任する»
     (x : «第四十四条の解散した銀行の事実») (t : «第四十四条の清算人の選任又は解任の手続») : Prop :=
   «清算銀行» x.«解散した銀行の清算» ∧
@@ -127,8 +129,7 @@ instance (x : «第四十四条の解散した銀行の事実») (t : «第四�
 
 /-- 第一項後段: 当該清算人の解任についても、同様とする（裁判所は、利害関係人若しくは内閣総理大臣の
 請求により又は職権をもつて、当該清算人を解任する。）。 -/
-@[provision "44/1", term "裁判所による清算人の解任（免許の取消しによる解散）"
-    en "dismissal of liquidators by the court (dissolution by revocation of licence)"]
+@[provision "44/1", term "当該清算人の解任" en "dismissal of the liquidators by the court"]
 def «第四十四条第一項後段_裁判所が清算人を解任する»
     (x : «第四十四条の解散した銀行の事実») (t : «第四十四条の清算人の選任又は解任の手続») : Prop :=
   «清算銀行» x.«解散した銀行の清算» ∧
@@ -142,7 +143,7 @@ instance (x : «第四十四条の解散した銀行の事実») (t : «第四�
 
 /-- 第二項前段: 前項の場合を除くほか、裁判所は、利害関係人若しくは内閣総理大臣の請求により又は
 職権をもつて、清算人を解任することができる。 -/
-@[provision "44/2", term "裁判所による清算人の解任" en "dismissal of liquidators by the court"]
+@[provision "44/2", term "清算人を解任することができる" en "the court may dismiss liquidators"]
 def «第四十四条第二項前段_裁判所が清算人を解任することができる»
     (x : «第四十四条の解散した銀行の事実») (t : «第四十四条の清算人の選任又は解任の手続») : Prop :=
   «清算銀行» x.«解散した銀行の清算» ∧
@@ -156,8 +157,7 @@ instance (x : «第四十四条の解散した銀行の事実») (t : «第四�
 
 /-- 第二項後段: この場合（前段により清算人を解任する場合）においては、裁判所は、清算人を選任する
 ことができる。 -/
-@[provision "44/2", term "清算人の解任に伴う裁判所による選任"
-    en "appointment of liquidators by the court upon dismissal"]
+@[provision "44/2", term "清算人を選任することができる" en "the court may appoint liquidators"]
 def «第四十四条第二項後段_裁判所が清算人を選任することができる»
     (x : «第四十四条の解散した銀行の事実») (t : «第四十四条の清算人の選任又は解任の手続») : Prop :=
   «第四十四条第二項前段_裁判所が清算人を解任することができる» x t ∧
@@ -168,7 +168,7 @@ instance (x : «第四十四条の解散した銀行の事実») (t : «第四�
   unfold «第四十四条第二項後段_裁判所が清算人を選任することができる»; infer_instance
 
 /-- 清算銀行の清算人（就こうとする者を含む。）一人に関する事実。 -/
-@[provision "44/3"]
+@[provision "44/3", party, aspect «清算人の自然人としての事実»]
 structure «清算銀行の清算人» where
   /-- 第三項第二号: 個人としての事実（破産手続開始の決定を受けて復権を得ない者又は外国の法令上
   これと同様に取り扱われている者であるか。第五十二条の六十一の五と共通）。 -/
@@ -184,7 +184,7 @@ structure «清算銀行の清算人» where
 /-- 第三項第一号: 心身の故障のため職務を適正に執行することができない者として内閣府令で定める者
 （委任事項であり入力）。 -/
 @[provision "44/3/1",
-  term "心身の故障のため職務を適正に執行することができない者として内閣府令で定める者（清算銀行の清算人）"
+  term "心身の故障のため職務を適正に執行することができない者として内閣府令で定める者" context "清算銀行の清算人"
     en "person specified by Cabinet Office Ordinance as unable to properly perform duties due to a mental or physical disorder (liquidators of a bank in liquidation)"
     status "delegated"]
 def «第四十四条第三項第一号_心身の故障のため職務を適正に執行できない者» (r : «清算銀行の清算人») :
@@ -206,8 +206,7 @@ instance (r : «清算銀行の清算人») : Decidable («第四十四条第三
   unfold «第四十四条第三項第二号_復権を得ない者»; infer_instance
 
 /-- 第三項: 次に掲げる者は、清算をする銀行（清算銀行）の清算人となることができない。 -/
-@[provision "44/3", term "清算銀行の清算人の欠格事由"
-    en "disqualification of liquidators of a bank in liquidation"]
+@[provision "44/3", term "清算人となることができない" en "is disqualified from becoming a liquidator of a bank in liquidation"]
 def «第四十四条第三項により清算銀行の清算人となることができない»
     (x : «第四十四条の解散した銀行の事実») (r : «清算銀行の清算人») : Prop :=
   «清算銀行» x.«解散した銀行の清算» ∧

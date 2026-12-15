@@ -64,12 +64,18 @@ structure «第三十条の四の事実» where
   /-- 第三項: その書面を提出するよう努めたか（判断を入力する）。 -/
   «書面を提出するよう努めた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_4/1", term "支払分の支払の請求を受けた" en "has received a claim for payment of the installment"] «割賦販売法».«第三十条の四の事実».«支払の請求を受けた»
+attribute [provision "30_4/1", term "販売業者又は役務提供事業者に対して生じている事由がある" paraphrase "包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用購入あつせん関係役務提供事業者に対して生じている事由" en "has a ground arising against the seller or the service provider"] «割賦販売法».«第三十条の四の事実».«販売業者等に対して生じている事由がある»
+attribute [provision "30_4/2", term "第一項の規定に反する特約がある" paraphrase "前項の規定に反する特約" en "has a special agreement contrary to paragraph 1"] «割賦販売法».«第三十条の四の事実».«第一項の規定に反する特約がある»
+attribute [provision "30_4/2", term "特約が購入者又は役務の提供を受ける者に不利なものである" paraphrase "購入者又は役務の提供を受ける者に不利なもの" en "has a special agreement that is disadvantageous to the purchaser or the service recipient"] «割賦販売法».«第三十条の四の事実».«特約が購入者等に不利である»
+attribute [provision "30_4/3", term "第一項の規定による対抗をした" paraphrase "第一項の規定による対抗をする" en "has asserted the defence under paragraph 1"] «割賦販売法».«第三十条の四の事実».«対抗をした»
+attribute [provision "30_4/3", term "事由の内容を記載した書面の提出を求められた" en "has been requested to submit a document stating the grounds of the defence"] «割賦販売法».«第三十条の四の事実».«事由の内容を記載した書面の提出を求められた»
+attribute [provision "30_4/3", term "その書面を提出するよう努めた" paraphrase "その書面を提出するよう努めなければならない" en "has endeavoured to submit the document"] «割賦販売法».«第三十条の四の事実».«書面を提出するよう努めた»
 
 /-! ## 第四項 -/
 
 /-- 第四項: 政令で定める金額（割賦販売法施行令が定める）。 -/
-@[provision "30_4/4", term "第三十条の四第四項の政令で定める金額"
-    en "amount specified by Cabinet Order (Art. 30-4(4))" status "delegated"]
+@[provision "30_4/4", term "政令で定める金額" context "第三十条の四第四項" en "amount specified by Cabinet Order (Art. 30-4(4))" status "delegated"]
 def «第三十条の四第四項の政令で定める金額» (x : «第三十条の四の事実») : Nat :=
   x.«政令で定める金額»
 
@@ -103,8 +109,7 @@ instance (x : «第三十条の四の事実») : Decidable («第三十条の四
 それを販売した包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用
 購入あつせん関係役務提供事業者に対して生じている事由をもつて、当該支払の請求をする包括信用購入
 あつせん業者に対抗することができる。 -/
-@[provision "30_4/1", term "包括信用購入あつせん業者に対する抗弁"
-    en "defence against a comprehensive credit purchase intermediary"]
+@[provision "30_4/1", term "包括信用購入あつせん業者に対する抗弁" paraphrase "当該支払の請求をする包括信用購入あつせん業者に対抗することができる" en "defence against a comprehensive credit purchase intermediary"]
 def «第三十条の四第一項_対抗することができる» (x : «第三十条の四の事実») : Prop :=
   ¬ «第三十条の四第四項_適用しない» x ∧
   «第三十条の四第一項の請求» x ∧
@@ -118,8 +123,7 @@ instance (x : «第三十条の四の事実») : Decidable («第三十条の四
 
 /-- 第二項: 前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、
 無効とする。 -/
-@[provision "30_4/2", term "包括信用購入あつせん業者に対する抗弁に反する特約の無効"
-    en "nullity of agreements contrary to the defence"]
+@[provision "30_4/2", term "包括信用購入あつせん業者に対する抗弁に反する特約の無効" paraphrase "前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする" en "nullity of agreements contrary to the defence"]
 def «第三十条の四第二項_特約は無効» (x : «第三十条の四の事実») : Prop :=
   ¬ «第三十条の四第四項_適用しない» x ∧
   «第三十条の四第一項の請求» x ∧
@@ -134,8 +138,7 @@ instance (x : «第三十条の四の事実») : Decidable («第三十条の四
 /-- 第三項: 第一項の規定による対抗をする購入者又は役務の提供を受ける者は、その対抗を受けた
 包括信用購入あつせん業者からその対抗に係る同項の事由の内容を記載した書面の提出を求められた
 ときは、その書面を提出するよう努めなければならない（努力義務。期限の定めはない）。 -/
-@[provision "30_4/3", term "抗弁事由を記載した書面の提出の努力義務"
-    en "duty to endeavour to submit a document stating the defence"]
+@[provision "30_4/3", term "抗弁事由を記載した書面の提出の努力義務" paraphrase "その書面を提出するよう努めなければならない" en "duty to endeavour to submit a document stating the defence"]
 def «第三十条の四第三項の義務» (x : «第三十条の四の事実») : Option Deadline :=
   if «第三十条の四第一項_対抗することができる» x ∧ x.«対抗をした» = true ∧
       x.«事由の内容を記載した書面の提出を求められた» = true then

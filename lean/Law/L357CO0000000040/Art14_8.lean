@@ -82,6 +82,8 @@ structure «第十四条の八_公衆の閲覧の事実» where
   /-- 所属外国銀行の主たる営業所が所在する国を公衆の閲覧に供しているか。 -/
   «第十四条の八_所属外国銀行の主たる営業所が所在する国を閲覧に供している» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_8/1", term "届出をして外国銀行代理業務を営む者である旨を公衆の閲覧に供している" paraphrase "法第五十二条の二の十の規定による技術的読替え" en "makes available for public inspection that it carries on foreign bank agency services after notification"] «銀行法施行令».«第十四条の八_公衆の閲覧の事実».«第十四条の八_届出をして外国銀行代理業務を営む者である旨を閲覧に供している»
+attribute [provision "14_8/1", term "所属外国銀行の主たる営業所が所在する国を公衆の閲覧に供している" paraphrase "法第五十二条の二の十の規定による技術的読替え" en "makes available for public inspection the country where the principal foreign bank's principal business office is located"] «銀行法施行令».«第十四条の八_公衆の閲覧の事実».«第十四条の八_所属外国銀行の主たる営業所が所在する国を閲覧に供している»
 
 /-- 表（第五十二条の四十第二項の行）: 外国銀行代理銀行の閲覧に供する義務（義務が生ずる場合は読替えによつて変わら
 ない。期限の定めのない継続的な義務）。 -/

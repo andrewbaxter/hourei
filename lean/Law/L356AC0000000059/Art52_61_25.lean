@@ -36,7 +36,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 「役員等」とは、認定電子決済等代行事業者協会の役員若しくは職員又はこれらの職にあつた者をいう
 （次項において同じ。）。 -/
-@[provision "52_61_25/1", term "役員等（認定電子決済等代行事業者協会）"
+@[provision "52_61_25/1", term "役員等" context "認定電子決済等代行事業者協会"
     en "officers, etc. (certified association of electronic payment intermediary service providers)"]
 def «第五十二条の六十一の二十五_役員等» (x : «第五十二条の六十の三十一_役員等の事実») : Prop :=
   «認定電子決済等代行事業者協会» x.«第五十二条の六十の三十一_協会» ∧
@@ -50,8 +50,7 @@ instance (x : «第五十二条の六十の三十一_役員等の事実») : Dec
 /-- 第一項: 認定電子決済等代行事業者協会の役員若しくは職員又はこれらの職にあつた者は、その職務に関して知り得た
 秘密を漏らし、又は盗用してはならない。役員等がこれをすれば本項に違反する（禁止の内容は第五十二条の六十の三十一
 第一項と同文であり、同項の定義を呼ぶ。）。 -/
-@[provision "52_61_25/1", term "認定電子決済等代行事業者協会の役員等の秘密保持義務"
-    en "duty of confidentiality of officers, etc. of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_25/1", term "役員等の秘密保持義務" context "認定電子決済等代行事業者協会" paraphrase "その職務に関して知り得た秘密を漏らし、又は盗用してはならない" en "duty of confidentiality of officers, etc. of a certified association of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十五第一項違反» (x : «第五十二条の六十の三十一第一項_秘密の取扱い») : Prop :=
   «第五十二条の六十一の二十五_役員等» x.«第五十二条の六十の三十一第一項_取り扱つた者» ∧
   «第五十二条の六十の三十一第一項_職務上知り得た秘密を漏らし又は盗用する» x
@@ -86,7 +85,7 @@ inductive «代行事業者協会の業務» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 認定業務（第五十二条の六十一の十九第一項。次条（第五十二条の六十一の二十）に規定する業務）である。 -/
-@[provision "52_61_25/2", term "認定業務（認定電子決済等代行事業者協会）"
+@[provision "52_61_25/2", term "認定業務" context "認定電子決済等代行事業者協会"
     en "certified business (certified association of electronic payment intermediary service providers)"]
 def «代行事業者協会の認定業務» (u : «代行事業者協会の業務») : Prop :=
   u ≠ .«第五十二条の六十一の二十に規定する業務以外の業務»
@@ -142,6 +141,8 @@ structure «第五十二条の六十一の二十五第二項_情報の利用» w
   /-- 利用の目的であるその他の業務が政令で定める業務に当たるかの状況。 -/
   «第五十二条の六十一の二十五第二項_政令で定める業務の状況» : «第五十二条の六十一の二十五第二項の政令で定める業務の状況»
   deriving Repr, DecidableEq
+attribute [provision "52_61_25/2", term "その職務に関して知り得た" en "was learned by the officer in the course of duties"] «銀行法».«第五十二条の六十一の二十五第二項_情報の利用».«第五十二条の六十一の二十五第二項_職務に関して知り得た»
+attribute [provision "52_61_25/2", term "利用の目的" paraphrase "の用に供する目的以外に利用" en "purpose of use"] «銀行法».«第五十二条の六十一の二十五第二項_情報の利用».«第五十二条の六十一の二十五第二項_利用の目的»
 
 -- PLACEHOLDER 326AC1000000238:85_10 «信用金庫法第八十五条の十に規定する業務に従事する役員等»
 /-- 第二項括弧書: 当該一般社団法人の信用金庫法第八十五条の十（認定信用金庫電子決済等代行事業者協会の業務）に規定
@@ -160,9 +161,7 @@ instance (s : «信用金庫法第八十五条の十に規定する業務への�
 -- PLACEHOLDER 357CO0000000040:16_12 «第五十二条の六十一の二十五第二項の政令で定める業務»
 /-- 第二項括弧書: その他これに類する業務として政令で定める業務（銀行法施行令第十六条の十二。未符号化であり入力
 とする。）。 -/
-@[provision "52_61_25/2", term "信用金庫法第八十五条の十に規定する業務に類する業務として政令で定める業務"
-    en "business similar thereto specified by Cabinet Order (certified association of electronic payment intermediary service providers)"
-    status "delegated"]
+@[provision "52_61_25/2", term "これに類する業務として政令で定める業務" context "信用金庫法第八十五条の十に規定する業務" en "business similar thereto specified by Cabinet Order (certified association of electronic payment intermediary service providers)" status "delegated"]
 def «第五十二条の六十一の二十五第二項の政令で定める業務»
     (s : «第五十二条の六十一の二十五第二項の政令で定める業務の状況») : Prop :=
   s.«第五十二条の六十一の二十五第二項の政令で定める業務に当たる» = true
@@ -216,8 +215,7 @@ instance (x : «第五十二条の六十一の二十五第二項_情報の利用
 
 /-- 第二項: 認定電子決済等代行事業者協会の役員等は、その職務に関して知り得た情報を、認定業務（括弧書の業務を含む。）
 の用に供する目的以外に利用してはならない。役員等がこれをすれば本項に違反する。 -/
-@[provision "52_61_25/2", term "認定電子決済等代行事業者協会の役員等の情報の目的外利用の禁止"
-    en "prohibition on use of information for other purposes by officers, etc. of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_25/2", term "役員等の情報の目的外利用の禁止" context "認定電子決済等代行事業者協会" paraphrase "の用に供する目的以外に利用してはならない" en "prohibition on use of information for other purposes by officers, etc. of a certified association of electronic payment intermediary service providers"]
 def «第五十二条の六十一の二十五第二項違反» (x : «第五十二条の六十一の二十五第二項_情報の利用») : Prop :=
   «第五十二条の六十一の二十五_役員等» x.«第五十二条の六十一の二十五第二項_利用した者» ∧
   «第五十二条の六十一の二十五第二項_職務上知り得た情報を目的外に利用する» x

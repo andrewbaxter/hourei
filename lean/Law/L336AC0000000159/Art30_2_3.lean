@@ -85,7 +85,7 @@ structure «自己の名をもつて交付をする取引の事実» where
 交付をする者）に関する事実。包括信用購入あつせん関係立替払取次業者（第五項）に当たるかのほか、
 第三十五条の十六第一項第三号の立替払取次業者（クレジットカード等購入あつせん業者のために交付をする
 者）に当たるかもこの構造の上で判断する。 -/
-@[provision "30_2_3/5"]
+@[provision "30_2_3/5", party, aspect «人»]
 structure «立替払取次ぎをする者» where
   /-- その者。 -/
   «人» : «民法».«人»
@@ -99,6 +99,7 @@ structure «立替払取次ぎをする者» where
   /-- その交付を業として（反復継続する意思をもつて）行うか。 -/
   «立替払取次ぎを業として行う» : Bool
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎを業として行う" paraphrase "包括信用購入あつせん関係立替払取次業者" en "carries on intermediary advance payment for comprehensive credit purchase intermediation as a business"] «割賦販売法».«立替払取次ぎをする者».«立替払取次ぎを業として行う»
 
 /-- 第五項括弧書: 特定の包括信用購入あつせん業者のために、利用者がカード等を提示し若しくは
 通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の
@@ -215,6 +216,8 @@ structure «包括信用購入あつせんに係る購入等» where
   購入者等が本邦外に在るか、販売業者等の別、購入者等があつせんをする者の構成員・従業者か、商品が不動産か等）。 -/
   «適用除外に係る事実» : «第三十五条の三の六十».«第三章の適用除外に係る事実»
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/5", term "包括信用購入あつせんに係る契約" en "contract relating to comprehensive credit purchase intermediation concluded by the seller or service provider"] «割賦販売法».«包括信用購入あつせんに係る購入等».«販売業者等が締結した契約»
+attribute [provision "30_2_3/2/1", term "当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格" en "cash sale price of the goods or right, or cash provision price of the service"] «割賦販売法».«包括信用購入あつせんに係る購入等».«現金販売価格又は現金提供価格»
 
 /-- 第二条第三項第一号に規定する包括信用購入あつせんに係る受領契約に限つて問う事実。 -/
 @[provision "30_2_3/1/1"]
@@ -222,6 +225,7 @@ structure «第一号に係る受領契約の事実» where
   /-- 包括信用購入あつせんの手数料の額（円）。 -/
   «包括信用購入あつせんの手数料» : Nat
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/1/1", term "包括信用購入あつせんの手数料" en "fee for comprehensive credit purchase intermediation"] «割賦販売法».«第一号に係る受領契約の事実».«包括信用購入あつせんの手数料»
 
 /-- 包括信用購入あつせんをする者と購入者又は役務の提供を受ける者との間の、代金又は対価に
 相当する額の受領に係る一の契約に関する事実。 -/
@@ -236,6 +240,7 @@ structure «包括信用購入あつせん関係受領契約» where
   /-- 第二条第三項第一号に係るものである場合に限つて問う事実。 -/
   «第一号に係る事実» : «第一号に係る受領契約の事実»
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/1", term "締結した日" paraphrase "包括信用購入あつせんに係るものを締結したときは" en "date of conclusion of the contract"] «割賦販売法».«包括信用購入あつせん関係受領契約».«締結した日»
 
 /-- 第一項: 包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利
 の代金又は受領される役務の対価に相当する額の受領に係る契約（以下「包括信用購入あつせん関係
@@ -305,6 +310,9 @@ structure «弁済金の支払の請求» where
   /-- 当該時期に支払われるべき弁済金の額（円）。 -/
   «弁済金の額» : Nat
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/3", term "請求をする日" paraphrase "弁済金の支払を請求するときは" en "date of the claim"] «割賦販売法».«弁済金の支払の請求».«請求の日»
+attribute [provision "30_2_3/3/1", term "弁済金を支払うべき時期" en "time when the repayment is to be paid"] «割賦販売法».«弁済金の支払の請求».«弁済金を支払うべき時期»
+attribute [provision "30_2_3/3/2", term "支払われるべき弁済金の額" en "amount of the repayment to be paid at that time"] «割賦販売法».«弁済金の支払の請求».«弁済金の額»
 
 /-- 第三項: 商品、指定権利又は役務に係る第二条第三項第二号に規定する包括信用購入あつせんに
 係る弁済金の支払の請求である（第三十五条の三の六十第一項の適用除外に当たらない受領契約に係るものに
@@ -369,8 +377,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第一項第二号»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/1/3", term "第三十条の二の三第一項第三号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 30-2-3(1)(iii))" status "delegated"]
+@[provision "30_2_3/1/3", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第一項第三号" en "matters specified by ordinance (Art. 30-2-3(1)(iii))" status "delegated"]
 def «第三十条の二の三第一項第三号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第一項の府令で定める事項» ∈ ks
 
@@ -403,8 +410,7 @@ structure «第三十条の二の三の受領契約の締結の事実» where
 第一号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第一項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない。 -/
-@[provision "30_2_3/1", term "包括信用購入あつせん関係受領契約に関する情報の提供"
-    en "provision of information on a receipt contract (comprehensive credit purchase intermediation)"]
+@[provision "30_2_3/1", term "包括信用購入あつせん関係受領契約に関する情報の提供" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a receipt contract (comprehensive credit purchase intermediation)"]
 def «第三十条の二の三第一項の義務» (x : «第三十条の二の三の受領契約の締結の事実») :
     Option Deadline :=
   if ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» x.«受領契約» ∧
@@ -447,8 +453,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第二項第二号»; infer_instance
 
 /-- 第二項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/2/3", term "第三十条の二の三第二項第三号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 30-2-3(2)(iii))" status "delegated"]
+@[provision "30_2_3/2/3", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第二項第三号" en "matters specified by ordinance (Art. 30-2-3(2)(iii))" status "delegated"]
 def «第三十条の二の三第二項第三号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第二項の府令で定める事項» ∈ ks
 
@@ -469,8 +474,7 @@ instance (ks : List «第三十条の二の三の事項») :
 第二号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第二項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない。 -/
-@[provision "30_2_3/2", term "包括信用購入あつせん関係受領契約（リボルビング方式）に関する情報の提供"
-    en "provision of information on a revolving receipt contract"]
+@[provision "30_2_3/2", term "包括信用購入あつせん関係受領契約に関する情報の提供" context "リボルビング方式" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a revolving receipt contract"]
 def «第三十条の二の三第二項の義務» (x : «第三十条の二の三の受領契約の締結の事実») :
     Option Deadline :=
   if ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» x.«受領契約» ∧
@@ -535,8 +539,7 @@ structure «第三十条の二の三の弁済金の請求の事実» where
 /-- 第三項: 包括信用購入あつせん業者は、商品、指定権利又は役務に係る第二条第三項第二号に規定
 する包括信用購入あつせんに係る弁済金の支払を請求するときは、あらかじめ、府令で定めるところに
 より、第三項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない。 -/
-@[provision "30_2_3/3", term "弁済金の支払の請求に関する情報の提供"
-    en "provision of information before claiming a revolving repayment"]
+@[provision "30_2_3/3", term "弁済金の支払の請求に関する情報の提供" paraphrase "弁済金の支払を請求するときは、あらかじめ" en "provision of information before claiming a revolving repayment"]
 def «第三十条の二の三第三項の義務» (x : «第三十条の二の三の弁済金の請求の事実») :
     Option Deadline :=
   if «包括信用購入あつせん業者» x.«請求».«請求する者» ∧
@@ -563,8 +566,7 @@ instance (x : «第三十条の二の三の弁済金の請求の事実») :
 
 /-- 第四項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合
 として経済産業省令・内閣府令で定める場合（府令が定める）。 -/
-@[provision "30_2_3/4", term "第三十条の二の三第四項の購入者等の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to purchaser protection (Art. 30-2-3(4))" status "delegated"]
+@[provision "30_2_3/4", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の三第四項" en "cases with no hindrance to purchaser protection (Art. 30-2-3(4))" status "delegated"]
 def «第三十条の二の三第四項ただし書» (s : «書面の交付の求め» «第三十条の二の三の事項») : Prop :=
   s.«保護に支障を生ずることがない場合として府令で定める場合に該当する»
 
@@ -576,8 +578,7 @@ instance (s : «書面の交付の求め» «第三十条の二の三の事項»
 おいて、購入者又は役務の提供を受ける者から第一項各号若しくは第二項各号の事項を記載した書面の
 交付を求められたときは、遅滞なく、府令で定めるところにより、当該書面を交付しなければならない。
 ただし、府令で定める場合は、この限りでない。 -/
-@[provision "30_2_3/4", term "包括信用購入あつせん関係受領契約に関する書面の交付"
-    en "delivery of a document on a receipt contract"]
+@[provision "30_2_3/4", term "包括信用購入あつせん関係受領契約に関する書面の交付" paraphrase "当該書面を交付しなければならない" en "delivery of a document on a receipt contract"]
 def «第三十条の二の三第四項の契約の締結の場合の義務»
     (x : «第三十条の二の三の受領契約の締結の事実») : Option Deadline :=
   if «包括信用購入あつせん業者» x.«受領契約».«受領する者» ∧
@@ -609,8 +610,7 @@ instance (x : «第三十条の二の三の受領契約の締結の事実») :
 役務の提供を受ける者から前項各号の事項を記載した書面の交付を求められたときは、遅滞なく、
 府令で定めるところにより、当該書面を交付しなければならない。ただし、府令で定める場合は、
 この限りでない。 -/
-@[provision "30_2_3/4", term "弁済金の支払の請求に関する書面の交付"
-    en "delivery of a document on a revolving repayment claim"]
+@[provision "30_2_3/4", term "弁済金の支払の請求に関する書面の交付" paraphrase "前項に規定する支払を請求する場合" en "delivery of a document on a revolving repayment claim"]
 def «第三十条の二の三第四項の請求の場合の義務» (x : «第三十条の二の三の弁済金の請求の事実») :
     Option Deadline :=
   if «包括信用購入あつせん業者» x.«請求».«請求する者» ∧
@@ -652,6 +652,8 @@ structure «第三十条の二の三の販売契約の締結の事実» where
   /-- 第六項: 契約の締結時における書面の交付の求めとその交付。 -/
   «書面の交付の求め» : «書面の交付の求め» «第三十条の二の三の事項»
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/5/2", term "契約の締結時において商品の引渡し若しくは権利の移転又は役務の提供をしない" en "does not deliver the goods, transfer the right or provide the service at the time of conclusion of the contract"] «割賦販売法».«第三十条の二の三の販売契約の締結の事実».«契約の締結時において引渡し等をしない»
+attribute [provision "30_2_3/5/3", term "契約の解除に関する定めがある" en "has a provision on cancellation of the contract"] «割賦販売法».«第三十条の二の三の販売契約の締結の事実».«契約の解除に関する定めがある»
 
 /-- 第五項第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格。 -/
 @[provision "30_2_3/5/1"]
@@ -687,8 +689,7 @@ instance (x : «第三十条の二の三の販売契約の締結の事実») (ks
   unfold «第三十条の二の三第五項第三号»; infer_instance
 
 /-- 第五項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/5/4", term "第三十条の二の三第五項第四号の経済産業省令・内閣府令で定める事項"
-    en "matters specified by ordinance (Art. 30-2-3(5)(iv))" status "delegated"]
+@[provision "30_2_3/5/4", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第五項第四号" en "matters specified by ordinance (Art. 30-2-3(5)(iv))" status "delegated"]
 def «第三十条の二の三第五項第四号» (_x : «第三十条の二の三の販売契約の締結の事実»)
     (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第五項の府令で定める事項» ∈ ks
@@ -731,8 +732,7 @@ instance (b : «包括信用購入あつせんに係る購入等») :
 あつせんに係る提供の方法により役務を提供する契約を締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第五項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係販売業者等による販売契約に関する情報の提供"
-    en "provision of information on a sales contract by a related seller"]
+@[provision "30_2_3/5", term "包括信用購入あつせん関係販売業者等による販売契約に関する情報の提供" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a sales contract by a related seller"]
 def «第三十条の二の三第五項の義務» (x : «第三十条の二の三の販売契約の締結の事実») :
     Option Deadline :=
   if «第三十条の二の三第五項の契約を締結した» x.«購入等» then some .withoutDelay else none
@@ -756,8 +756,7 @@ instance (x : «第三十条の二の三の販売契約の締結の事実») :
 
 /-- 第六項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合
 として経済産業省令・内閣府令で定める場合（府令が定める）。 -/
-@[provision "30_2_3/6", term "第三十条の二の三第六項の購入者等の保護に支障を生ずることがない場合"
-    en "cases with no hindrance to purchaser protection (Art. 30-2-3(6))" status "delegated"]
+@[provision "30_2_3/6", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の三第六項" en "cases with no hindrance to purchaser protection (Art. 30-2-3(6))" status "delegated"]
 def «第三十条の二の三第六項ただし書» (x : «第三十条の二の三の販売契約の締結の事実») : Prop :=
   x.«書面の交付の求め».«保護に支障を生ずることがない場合として府令で定める場合に該当する»
 
@@ -769,8 +768,7 @@ instance (x : «第三十条の二の三の販売契約の締結の事実») :
 に規定する契約の締結時において購入者又は役務の提供を受ける者から同項各号の事項を記載した書面の
 交付を求められたときは、遅滞なく、府令で定めるところにより、当該書面を交付しなければならない。
 ただし、府令で定める場合は、この限りでない。 -/
-@[provision "30_2_3/6", term "包括信用購入あつせん関係販売業者等による書面の交付"
-    en "delivery of a document by a related seller"]
+@[provision "30_2_3/6", term "包括信用購入あつせん関係販売業者等による書面の交付" paraphrase "当該書面を交付しなければならない" en "delivery of a document by a related seller"]
 def «第三十条の二の三第六項の義務» (x : «第三十条の二の三の販売契約の締結の事実») :
     Option Deadline :=
   if «第三十条の二の三第五項の契約を締結した» x.«購入等» ∧

@@ -88,6 +88,11 @@ structure «事項» where
   /-- 当該役務の提供を行う事業を所管する大臣（各省設置法による。役務に係る事項についてだけ問う。）。 -/
   «当該役務の提供を行う事業を所管する大臣» : List «大臣»
   deriving Repr, DecidableEq
+attribute [provision "46/1/4", term "事項の区分" paraphrase "諮問に関する事項" en "category of the matter"] «割賦販売法».«第四十六条».«事項».«事項の別»
+attribute [provision "46/1/1", term "事項が係る商品、権利又は役務" paraphrase "商品に係る事項" en "goods, right or service to which the matter relates"] «割賦販売法».«第四十六条».«事項».«係る目的物»
+attribute [provision "46/1/1", term "当該商品の流通を所掌する大臣" en "minister in charge of the distribution of the goods"] «割賦販売法».«第四十六条».«事項».«当該商品の流通を所掌する大臣»
+attribute [provision "46/1/2", term "当該権利に係る施設又は役務の提供を行う事業を所管する大臣" en "minister with jurisdiction over the business providing the facilities or services relating to the right"] «割賦販売法».«第四十六条».«事項».«当該権利に係る施設又は役務の提供を行う事業を所管する大臣»
+attribute [provision "46/1/3", term "当該役務の提供を行う事業を所管する大臣" en "minister with jurisdiction over the business providing the service"] «割賦販売法».«第四十六条».«事項».«当該役務の提供を行う事業を所管する大臣»
 
 /-- 第一項各号: 当該商品の流通を所掌する大臣、当該権利に係る施設若しくは役務の提供を行う事業を所管する
 大臣又は当該役務の提供を行う事業を所管する大臣（事項が係る目的物の別による）。 -/

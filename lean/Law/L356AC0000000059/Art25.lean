@@ -76,6 +76,14 @@ structure «第二十五条の立入検査の事実» where
   /-- 第五項（第二十四条第三項の準用）: 質問又は検査を拒むことについて正当な理由があるか。 -/
   «第二十五条第五項_質問又は検査を拒む正当な理由がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "25/2", term "立入り、質問又は検査" en "type of measure (entry, questioning or inspection)"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_措置»
+attribute [provision "25/1", term "業務若しくは財産の状況に関するものである" paraphrase "その業務若しくは財産の状況に関し質問させ" en "concerns the status of the business or assets"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_質問が所定の事項に関するものである»
+attribute [provision "25/2", term "前項の規定による立入り、質問又は検査を行う" en "conducts entry, questioning or inspection under paragraph 1"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_当該銀行に対し第一項の立入り質問又は検査を行う»
+attribute [provision "25/3", term "当該職員がその身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries a certificate showing their identity"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_当該職員が身分を示す証明書を携帯している»
+attribute [provision "25/3", term "関係人の請求があつた" en "a person concerned has requested presentation of the certificate"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_関係人から証明書の提示の請求があつた»
+attribute [provision "25/3", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the certificate"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_当該職員が証明書を提示した»
+attribute [provision "25/4", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "is carried out for a criminal investigation"] «銀行法».«第二十五条の立入検査の事実».«第二十五条_措置が犯罪捜査のために行われる»
+attribute [provision "24/3", term "正当な理由がある" en "has a justifiable reason to refuse the questioning or inspection"] «銀行法».«第二十五条の立入検査の事実».«第二十五条第五項_質問又は検査を拒む正当な理由がある»
 
 /-- 措置が質問であるときは、質問が所定の事項に関するものである（立入り・検査については問わない。）。 -/
 @[provision "25/1"]
@@ -88,9 +96,7 @@ instance (x : «第二十五条の立入検査の事実») : Decidable («第二
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき（評価を要する概念）。 -/
-@[provision "25/1", term "立入検査について銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき"
-    en "when deemed necessary for on-site inspection to ensure the sound and appropriate management of a bank"
-    status "open"]
+@[provision "25/1", term "銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき" en "when it is deemed necessary to ensure the sound and appropriate management of a bank" status "open"]
 def «第二十五条第一項の必要があると認める» (x : «第二十五条の立入検査の事実») : Prop :=
   x.«第二十五条_健全かつ適切な運営を確保するため必要があると認めた»
 
@@ -111,7 +117,7 @@ instance (x : «第二十五条の立入検査の事実») : Decidable («第二
 /-- 第一項: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため必要があると認めるときは、当該職員に
 銀行（当該銀行を所属銀行とする銀行代理業者を含む。）の営業所その他の施設に立ち入らせ、その業務若しくは財産の
 状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "25/1", term "銀行に対する立入検査" en "on-site inspection of banks"]
+@[provision "25/1", term "銀行に対する立入検査" paraphrase "営業所その他の施設に立ち入らせ" en "on-site inspection of banks"]
 def «第二十五条第一項_立入検査をさせることができる» (x : «第二十五条の立入検査の事実») : Prop :=
   «第二十五条第一項の相手方» x ∧
   «第二十五条第一項の必要があると認める» x ∧
@@ -125,8 +131,7 @@ instance (x : «第二十五条の立入検査の事実») :
 
 /-- 第二項: 前項の規定による立入り、質問又は検査を行う場合において特に必要があると認めるとき（評価を要する
 概念）。 -/
-@[provision "25/2", term "立入検査について特に必要があると認めるとき"
-    en "when deemed particularly necessary in conducting an on-site inspection" status "open"]
+@[provision "25/2", term "特に必要があると認めるとき" en "when it is deemed particularly necessary" status "open"]
 def «第二十五条第二項の特に必要があると認める» (x : «第二十五条の立入検査の事実») : Prop :=
   x.«第二十五条_特に必要があると認めた»
 
@@ -134,7 +139,7 @@ instance (x : «第二十五条の立入検査の事実») : Decidable («第二
   unfold «第二十五条第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "25/2", term "その必要の限度において（第二十五条第二項）"
+@[provision "25/2", term "その必要の限度において" context "第二十五条第二項"
     en "to the extent necessary (Article 25(2))" status "open"]
 def «第二十五条第二項の必要の限度において» (x : «第二十五条の立入検査の事実») : Prop :=
   x.«第二十五条第二項の措置がその必要の限度においてのものである»
@@ -158,8 +163,7 @@ instance (x : «第二十五条の立入検査の事実») : Decidable («第二
 /-- 第二項: 内閣総理大臣は、前項の規定による立入り、質問又は検査を行う場合において特に必要があると認めるときは、
 その必要の限度において、当該職員に銀行の子法人等若しくは当該銀行から業務の委託を受けた者の施設に立ち入らせ、
 銀行に対する質問若しくは検査に必要な事項に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "25/2", term "子法人等等に対する立入検査"
-    en "on-site inspection of subsidiary corporations or contractors"]
+@[provision "25/2", term "子法人等等に対する立入検査" paraphrase "当該銀行から業務の委託を受けた者の施設に立ち入らせ" en "on-site inspection of subsidiary corporations or contractors"]
 def «第二十五条第二項_立入検査をさせることができる» (x : «第二十五条の立入検査の事実») : Prop :=
   x.«第二十五条_当該銀行に対し第一項の立入り質問又は検査を行う» = true ∧
   «第二十五条第二項の相手方» x ∧
@@ -184,14 +188,12 @@ instance (x : «第二十五条の立入検査の事実») :
 
 /-- 第三項: 前二項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務）。 -/
-@[provision "25/3", term "立入検査をする職員の身分を示す証明書の携帯"
-    en "carrying identification by inspecting officials"]
+@[provision "25/3", term "立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by inspecting officials"]
 def «第二十五条第三項_証明書の携帯義務» (x : «第二十五条の立入検査の事実») : Option Deadline :=
   if «第二十五条第三項_前二項の規定による立入検査等» x then some .continuing else none
 
 /-- 第三項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない。 -/
-@[provision "25/3", term "立入検査をする職員の身分を示す証明書の提示"
-    en "presentation of identification by inspecting officials"]
+@[provision "25/3", term "立入検査をする職員の身分を示す証明書の提示" paraphrase "これを提示しなければならない" en "presentation of identification by inspecting officials"]
 def «第二十五条第三項_証明書の提示義務» (x : «第二十五条の立入検査の事実») : Option Deadline :=
   if «第二十五条第三項_前二項の規定による立入検査等» x ∧
       x.«第二十五条_関係人から証明書の提示の請求があつた» = true then
@@ -213,7 +215,7 @@ instance (x : «第二十五条の立入検査の事実») : Decidable («第二
 
 /-- 第四項: 第一項及び第二項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この
 定義は、当該措置がこれらの規定の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "25/4", term "立入検査の権限（第二十五条）" en "authority for on-site inspection (Article 25)"]
+@[provision "25/4", term "第一項及び第二項の規定による権限" en "authority under paragraphs 1 and 2"]
 def «第二十五条第四項_立入検査が権限の範囲内である» (x : «第二十五条の立入検査の事実») : Prop :=
   «第二十五条第三項_前二項の規定による立入検査等» x ∧
   x.«第二十五条_措置が犯罪捜査のために行われる» = false
@@ -246,8 +248,7 @@ def «第二十五条第五項_第二十四条の事実として» (x : «第二
 /-- 第五項: 第二十四条第三項の規定は、第二項の規定による銀行の子法人等又は当該銀行から業務の委託を受けた者に
 対する質問及び検査について準用する。準用後の文言: 銀行の子法人等又は当該銀行から業務の委託を受けた者は、
 正当な理由があるときは、第二項の規定による質問及び検査を拒むことができる（立入りについては準用されない。）。 -/
-@[provision "25/5", applies "24/3", term "子法人等等による質問及び検査の拒否"
-    en "refusal of questioning and inspection by subsidiary corporations or contractors"]
+@[provision "25/5", applies "24/3", term "子法人等等による質問及び検査の拒否" paraphrase "質問及び検査について準用する" en "refusal of questioning and inspection by subsidiary corporations or contractors"]
 def «第二十五条第五項_質問及び検査を拒むことができる» (x : «第二十五条の立入検査の事実») : Prop :=
   (x.«第二十五条_措置» = .«質問» ∨ x.«第二十五条_措置» = .«検査») ∧
   «第二十五条第二項_立入検査をさせることができる» x ∧

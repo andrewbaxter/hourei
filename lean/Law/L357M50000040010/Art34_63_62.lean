@@ -70,6 +70,11 @@ structure «第三十四条の六十三の六十二の顧客勘定元帳» where
   /-- 第二号: 当該預金債権の差引残高を記載したか。 -/
   «顧客勘定元帳に預金債権の差引残高を記載した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_63_62/1", term "電子決済等取扱業の顧客ごとに作成した" paraphrase "電子決済等取扱業の顧客ごとに作成し" en "has been prepared for each customer of the electronic payment handling service"] «銀行法施行規則».«第三十四条の六十三の六十二の顧客勘定元帳».«顧客勘定元帳を電子決済等取扱業の顧客ごとに作成した»
+attribute [provision "34_63_62/1/1", term "顧客の氏名又は名称を記載した" paraphrase "顧客の氏名又は名称" en "states the name of the customer"] «銀行法施行規則».«第三十四条の六十三の六十二の顧客勘定元帳».«顧客勘定元帳に顧客の氏名又は名称を記載した»
+attribute [provision "34_63_62/1/2", term "顧客の有する預金債権の額の増減を記載した" paraphrase "顧客の有する預金債権（法第二条第十七項第一号に規定する預金債権をいう。）の額の増減" en "states the increases and decreases in the amount of the customer's deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の顧客勘定元帳».«顧客勘定元帳に顧客の有する預金債権の額の増減を記載した»
+attribute [provision "34_63_62/1/2", term "預金債権の額の増減の年月日を記載した" paraphrase "額の増減及びその年月日" en "states the dates of the increases and decreases in the amount of the deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の顧客勘定元帳».«顧客勘定元帳に預金債権の額の増減の年月日を記載した»
+attribute [provision "34_63_62/1/2", term "預金債権の差引残高を記載した" paraphrase "当該預金債権の差引残高" en "states the balance of the deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の顧客勘定元帳».«顧客勘定元帳に預金債権の差引残高を記載した»
 
 /-! ## 第一項 -/
 
@@ -86,7 +91,7 @@ instance (x : «第三十四条の六十三の六十二の顧客勘定元帳») 
 
 /-- 第一項: 前条第一項第四号の顧客勘定元帳は、電子決済等取扱業の顧客ごとに作成し、次に掲げる事項を記載
 しなければならない。期限の定めがないので、顧客勘定元帳を作成する間、継続して負う義務とする。 -/
-@[provision "34_63_62/1", term "顧客勘定元帳の作成及び記載" en "preparation and entries of the customer account ledger"]
+@[provision "34_63_62/1", term "顧客勘定元帳の作成及び記載" paraphrase "顧客ごとに作成し、次に掲げる事項を記載しなければならない" en "preparation and entries of the customer account ledger"]
 def «第三十四条の六十三の六十二の顧客勘定元帳の記載義務» (x : «第三十四条の六十三の六十二の顧客勘定元帳») :
     Option Deadline :=
   if «第三十四条の六十三の六十二_顧客勘定元帳を作成する電子決済等取扱業者» x then some .continuing else none

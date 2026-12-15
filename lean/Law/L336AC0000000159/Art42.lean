@@ -50,6 +50,7 @@ structure «予告» where
   /-- 予告から意見の聴取までに相当な期間をおいたか（判断を要する事項）。 -/
   «相当な期間をおいた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "42/1", term "予告をした日" paraphrase "予告をした上" en "date of the advance notice"] «割賦販売法».«予告».«予告をした日»
 
 /-- 第二項: 予告において示した事項。 -/
 @[provision "42/2"]
@@ -61,6 +62,9 @@ structure «予告において示した事項» where
   /-- 事案の内容を示したか。 -/
   «事案の内容を示した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "42/2", term "期日を示した" paraphrase "期日、場所及び事案の内容を示さなければならない" en "has stated the date"] «割賦販売法».«予告において示した事項».«期日を示した»
+attribute [provision "42/2", term "場所を示した" paraphrase "期日、場所及び事案の内容を示さなければならない" en "has stated the place"] «割賦販売法».«予告において示した事項».«場所を示した»
+attribute [provision "42/2", term "事案の内容を示した" paraphrase "期日、場所及び事案の内容を示さなければならない" en "has stated the substance of the case"] «割賦販売法».«予告において示した事項».«事案の内容を示した»
 
 /-- 第一項・第三項: 行つた意見の聴取。 -/
 @[provision "42/1"]
@@ -74,6 +78,10 @@ structure «意見の聴取» where
   /-- 第三項: 利害関係人に対し、当該事案について証拠を提示し、意見を述べる機会を与えたか。 -/
   «利害関係人に証拠を提示し意見を述べる機会を与えた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "42/1", term "意見の聴取を行つた日" paraphrase "公開による意見の聴取を行わなければならない" en "date on which the hearing of opinions was held"] «割賦販売法».«意見の聴取».«意見の聴取を行つた日»
+attribute [provision "42/1", term "公開による" en "is held in public"] «割賦販売法».«意見の聴取».«公開による»
+attribute [provision "42/3", term "当該処分に係る者に対し、当該事案について証拠を提示し、意見を述べる機会を与えた" paraphrase "当該処分に係る者及び利害関係人に対し、当該事案について証拠を提示し、意見を述べる機会を与えなければならない" en "has given the person subject to the disposition an opportunity to present evidence and state opinions on the case"] «割賦販売法».«意見の聴取».«当該処分に係る者に証拠を提示し意見を述べる機会を与えた»
+attribute [provision "42/3", term "利害関係人に対し、当該事案について証拠を提示し、意見を述べる機会を与えた" paraphrase "利害関係人に対し、当該事案について証拠を提示し、意見を述べる機会を与えなければならない" en "has given interested persons an opportunity to present evidence and state opinions on the case"] «割賦販売法».«意見の聴取».«利害関係人に証拠を提示し意見を述べる機会を与えた»
 
 /-- 第一項: しようとする処分がどの規定によるものか。 -/
 @[provision "42/1"]
@@ -109,6 +117,7 @@ structure «第四十二条の事実» where
   /-- 行つた公開による意見の聴取（行つていなければ none）。 -/
   «意見の聴取» : Option «意見の聴取»
   deriving Repr, DecidableEq
+attribute [provision "42/1", term "しようとする処分" paraphrase "処分をしようとする" en "disposition to be made"] «割賦販売法».«第四十二条の事実».«処分»
 
 namespace «第四十二条»
 
@@ -188,7 +197,7 @@ instance (n : Option «予告») (h : «意見の聴取») :
 
 /-- 第一項: 第三十三条の二第一項…又は第三十五条の十七の五第一項の規定による処分をしようとするときは、当該処分に
 係る者に対し、相当な期間をおいて予告をした上、公開による意見の聴取を行わなければならない（処分に先立つて）。 -/
-@[provision "42/1", term "意見の聴取（登録の拒否）" en "public hearing before refusal of registration"]
+@[provision "42/1", term "意見の聴取" context "登録の拒否" en "public hearing before refusal of registration"]
 def «第一項の義務» (x : «第四十二条の事実») : Option Deadline :=
   («処分の日» x.«処分»).map fun d => .inAdvanceOf d
 
@@ -206,7 +215,7 @@ instance (x : «第四十二条の事実») : Decidable («第一項の義務を
 
 /-- 第二項: 前項の予告においては、期日、場所及び事案の内容を示さなければならない（予告をしたときに、その予告に
 おいて（予告の日までに）。）。 -/
-@[provision "42/2", term "予告の記載事項" en "contents of the advance notice"]
+@[provision "42/2", term "予告の記載事項" paraphrase "期日、場所及び事案の内容を示さなければならない" en "contents of the advance notice"]
 def «第二項の義務» (x : «第四十二条の事実») : Option Deadline :=
   if («処分の日» x.«処分»).isSome = true then
     x.«予告».map fun n => .onOrBefore n.«予告をした日»
@@ -227,7 +236,7 @@ instance (x : «第四十二条の事実») : Decidable («第二項の義務を
 
 /-- 第三項: 第一項の意見の聴取に際しては、当該処分に係る者及び利害関係人に対し、当該事案について証拠を提示し、
 意見を述べる機会を与えなければならない（その意見の聴取の日に）。 -/
-@[provision "42/3", term "証拠を提示し意見を述べる機会" en "opportunity to present evidence and state opinions"]
+@[provision "42/3", term "証拠を提示し、意見を述べる機会" en "opportunity to present evidence and state opinions"]
 def «第三項の義務» (h : «意見の聴取») : Option Deadline :=
   some (.between h.«意見の聴取を行つた日» h.«意見の聴取を行つた日»)
 

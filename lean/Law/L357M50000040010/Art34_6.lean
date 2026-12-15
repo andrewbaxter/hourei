@@ -161,6 +161,16 @@ structure «第三十四条の六の認可の申請» where
   /-- 第四項: 金融庁長官が審査に当たり各号の事項に配慮したか。 -/
   «第三十四条の六_金融庁長官が第四項各号の事項に配慮した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "34_6/1", term "同項の認可を受けようとする" en "seeks the authorization under Article 52-9(1) of the Act"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_同項の認可を受けようとする»
+attribute [provision "34_6/1", term "認可申請書を金融庁長官に提出した" paraphrase "添付して金融庁長官に提出しなければならない" en "has submitted the application for authorization to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_認可申請書を金融庁長官に提出した»
+attribute [provision "34_6/1/2", term "外国の法人であることその他の理由によりない書面" paraphrase "外国の法人であることその他の理由により次に掲げる書面の一部がない" en "documents unavailable because the juridical person is a foreign juridical person or for other reasons"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_外国の法人であることその他の理由によりない書面»
+attribute [provision "34_6/1/2/6", term "株主総会又は取締役会（これらに準ずる機関を含む。）の決議を要する" en "requires a resolution of the shareholders' meeting or the board of directors (including equivalent bodies)"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_取引又は行為が株主総会又は取締役会の決議を要する»
+attribute [provision "34_6/3/2/5", term "創立総会の決議を要する" en "requires a resolution of the organizational meeting"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_設立が創立総会の決議を要する»
+attribute [provision "34_6/4/1", term "銀行の業務の公共性を損なわないことが明らか" en "clearly does not impair the public nature of banking business"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_保有の目的が公共性を損なわないことが明らか»
+attribute [provision "34_6/4/1", term "運営が損なわれるおそれが極めて少ないと認められる体制が整備されている" en "has a system in place under which the risk of impairing the sound and appropriate operation of the bank's business is deemed extremely small"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_運営が損なわれるおそれが極めて少ない体制が整備されている»
+attribute [provision "34_6/4/2", term "的確かつ公正な経営管理の遂行を妨げないことが明らか" en "clearly does not obstruct the proper and fair management of the bank"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_経営管理の遂行を妨げないことが明らか»
+attribute [provision "34_6/4/2", term "十分な社会的信用を有する" en "has sufficient social credibility"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_申請者等が十分な社会的信用を有する»
+attribute [provision "34_6/4", term "金融庁長官が次に掲げる事項に配慮した" paraphrase "次に掲げる事項に配慮する" en "was examined by the Commissioner with consideration given to the matters listed in the items of paragraph 4"] «銀行法施行規則».«第三十四条の六の認可の申請».«第三十四条の六_金融庁長官が第四項各号の事項に配慮した»
 
 /-- 法第五十二条の九の保有者（取引又は行為の前の関係者における主体）。第一項・第二項の「当該法人」
 「当該者」。 -/
@@ -172,7 +182,7 @@ def «第三十四条の六_当該法人» (x : «第三十四条の六の認可
 
 /-- 第三項第二号: 当該認可を受けて設立される会社その他の法人（設立法人。設立後の関係者における
 法第五十二条の九の保有者）。 -/
-@[provision "34_6/3/2", term "設立法人（第三十四条の六）" en "corporation to be incorporated (Art. 34-6)"]
+@[provision "34_6/3/2", term "設立法人" context "第三十四条の六" en "corporation to be incorporated (Art. 34-6)"]
 def «第三十四条の六_設立法人» (x : «第三十四条の六の認可の申請») : List «主体» :=
   x.«第三十四条の六の主要株主認可等の事実».«主要株主となる取引等の後の関係者».«主体».filter
     (fun p => p.«番号» ==
@@ -205,7 +215,7 @@ instance (x : «第三十四条の六の認可の申請») (s : «第三十四�
 
 /-- 第一項: 法第五十二条の九第一項各号に掲げる取引又は行為により一の銀行の主要株主基準値以上の数の議決権
 を保有する者になろうとする会社その他の法人が、同項の認可を受けようとする。 -/
-@[provision "34_6/1", term "主要株主基準値以上の数の議決権を保有する者になろうとする会社その他の法人（認可の申請）"
+@[provision "34_6/1", term "主要株主基準値以上の数の議決権を保有する者になろうとする会社その他の法人" context "認可の申請"
     en "company or other juridical person intending to become a holder of voting rights at or above the major shareholder threshold"]
 def «第三十四条の六第一項の申請者» (x : «第三十四条の六の認可の申請») : Prop :=
   x.«第三十四条の六_同項の認可を受けようとする» = true ∧
@@ -326,6 +336,10 @@ structure «第三十四条の六_キャッシュ・フロー» where
   /-- 当該議決権の取得資金に係る、それぞれに対応する期間の金利（一期間当たり）。 -/
   «取得資金に係る対応する期間の金利» : Rat
   deriving Repr, DecidableEq
+attribute [provision "34_6/1/3", term "増加又は減少の別" paraphrase "収入又は支出の増加及び減少のそれぞれ" en "classification as an increase or a decrease in income or expenditure"] «銀行法施行規則».«第三十四条の六_キャッシュ・フロー».«キャッシュ・フローの区分»
+attribute [provision "34_6/1/3", term "増加又は減少の額" paraphrase "収入又は支出の増加及び減少のそれぞれ" en "amount of the increase or decrease"] «銀行法施行規則».«第三十四条の六_キャッシュ・フロー».«キャッシュ・フローの額»
+attribute [provision "34_6/1/3", term "増加又は減少が生ずるまでの期間の数" paraphrase "それぞれに対応する期間の金利を用いて現在価値として割り引いて" en "number of periods until the increase or decrease arises"] «銀行法施行規則».«第三十四条の六_キャッシュ・フロー».«キャッシュ・フローまでの期間数»
+attribute [provision "34_6/1/3", term "当該議決権の取得資金に係るそれぞれに対応する期間の金利" en "interest rate for the corresponding period on the funds for acquiring the voting rights"] «銀行法施行規則».«第三十四条の六_キャッシュ・フロー».«取得資金に係る対応する期間の金利»
 
 /-- 第一項第三号括弧書: 一件の増加又は減少を、取得資金に係る対応する期間の金利を用いて現在価値として
 割り引いて得た値（増加する収入と減少する支出を正、減少する収入と増加する支出を負とする。）。 -/
@@ -380,8 +394,7 @@ def «第三十四条の六第一項の第二号以外の書面» : List «第�
 
 /-- 第一項: 会社その他の法人は、認可を受けようとするときは、認可申請書に第一号から第六号までの書面を添付
 して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_6/1", term "銀行主要株主の認可申請書の提出義務（会社その他の法人）"
-    en "duty to file the application for bank major shareholder authorization (juridical person)"]
+@[provision "34_6/1", term "認可申請書の提出" context "会社その他の法人" paraphrase "次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for bank major shareholder authorization (juridical person)"]
 def «第三十四条の六第一項の提出義務» (x : «第三十四条の六の認可の申請») : Option Deadline :=
   if «第三十四条の六第一項の申請者» x then some .continuing else none
 
@@ -442,8 +455,7 @@ def «第三十四条の六第二項の書面» : List «第三十四条の六�
 
 /-- 第二項: 認可を受けようとするときは、認可申請書に同項の書面を添付して金融庁長官に提出しなければならない。
 期限の定めはない。 -/
-@[provision "34_6/2", term "銀行主要株主の認可申請書の提出義務（法人以外の者）"
-    en "duty to file the application for bank major shareholder authorization (other persons)"]
+@[provision "34_6/2", term "認可申請書の提出" context "法人以外の者" paraphrase "次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for bank major shareholder authorization (other persons)"]
 def «第三十四条の六第二項の提出義務» (x : «第三十四条の六の認可の申請») : Option Deadline :=
   if «第三十四条の六第二項の申請者» x then some .continuing else none
 
@@ -585,8 +597,7 @@ def «第三十四条の六第三項の第二号以外の書面» : List «第�
 
 /-- 第三項: 設立をしようとする者は、認可を受けようとするときは、認可申請書に第一号から第六号までの書面を
 添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "34_6/3", term "銀行主要株主の認可申請書の提出義務（法人の設立）"
-    en "duty to file the application for bank major shareholder authorization (incorporation)"]
+@[provision "34_6/3", term "認可申請書の提出" context "法人の設立をしようとする者" paraphrase "次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for bank major shareholder authorization (incorporation)"]
 def «第三十四条の六第三項の提出義務» (x : «第三十四条の六の認可の申請») : Option Deadline :=
   if «第三十四条の六第三項の申請者» x then some .continuing else none
 
@@ -607,8 +618,7 @@ instance (x : «第三十四条の六の認可の申請») : Decidable («第三
 /-- 第四項第一号: 申請者等が当該銀行の議決権を取得又は保有する目的が銀行の業務の公共性を損なわないことが
 明らかであり、かつ、財産及び収支の状況、当該銀行と有する関係その他の保有に係る事由により当該銀行の業務の
 健全かつ適切な運営が損なわれるおそれが極めて少ないと認められる体制が整備されていること。 -/
-@[provision "34_6/4/1", term "保有の目的が公共性を損なわず運営が損なわれるおそれが極めて少ない体制の整備"
-    en "holding purpose not impairing public nature and system minimizing risk to sound operation" status "open"]
+@[provision "34_6/4/1", term "保有の目的が公共性を損なわず運営が損なわれるおそれが極めて少ない体制の整備" paraphrase "公共性を損なわないことが明らかであり、かつ" en "holding purpose not impairing public nature and system minimizing risk to sound operation" status "open"]
 def «第三十四条の六第四項第一号の事項» (x : «第三十四条の六の認可の申請») : Prop :=
   x.«第三十四条の六_保有の目的が公共性を損なわないことが明らか» = true ∧
   x.«第三十四条の六_運営が損なわれるおそれが極めて少ない体制が整備されている» = true
@@ -618,8 +628,7 @@ instance (x : «第三十四条の六の認可の申請») : Decidable («第三
 
 /-- 第四項第二号: 議決権の保有に係る体制等に照らし、申請者等が当該銀行の的確かつ公正な経営管理の遂行を
 妨げないことが明らかであり、かつ、十分な社会的信用を有する者であること。 -/
-@[provision "34_6/4/2", term "経営管理の遂行を妨げず十分な社会的信用を有する"
-    en "not obstructing proper management and having sufficient social credibility" status "open"]
+@[provision "34_6/4/2", term "的確かつ公正な経営管理の遂行を妨げないことが明らかであり、かつ、十分な社会的信用を有する" en "clearly does not obstruct the proper and fair management of the bank and has sufficient social credibility" status "open"]
 def «第三十四条の六第四項第二号の事項» (x : «第三十四条の六の認可の申請») : Prop :=
   x.«第三十四条の六_経営管理の遂行を妨げないことが明らか» = true ∧
   x.«第三十四条の六_申請者等が十分な社会的信用を有する» = true
@@ -637,8 +646,7 @@ instance (x : «第三十四条の六の認可の申請») : Decidable («第三
 
 /-- 第四項: 金融庁長官は、前三項の規定による認可の申請に係る法第五十二条の十の規定による審査をするときは、
 各号に掲げる事項に配慮するものとする。申請が提出されたときに生じ、期限の定めはない。 -/
-@[provision "34_6/4", term "第三十四条の六第四項の金融庁長官の配慮義務"
-    en "duty of the Commissioner to take into account (Art. 34-6(4))"]
+@[provision "34_6/4", term "次に掲げる事項に配慮する" en "takes into consideration the matters listed in the items"]
 def «第三十四条の六第四項の配慮義務» (x : «第三十四条の六の認可の申請») : Option Deadline :=
   if («第三十四条の六第一項の申請者» x ∨ «第三十四条の六第二項の申請者» x ∨
       «第三十四条の六第三項の申請者» x) ∧
@@ -755,8 +763,7 @@ instance (e : «第三十四条の六第五項の事由の別») : Decidable («
 
 /-- 第五項: 法第五十二条の九第一項第一号に規定する内閣府令で定める事由は、各号に掲げる事由とする。
 同号の銀行の議決権の取得が、各号の事由 e によるものである。 -/
-@[provision "34_6/5", term "担保権の実行による株式の取得その他の内閣府令で定める事由（第三十四条の六第五項）"
-    en "grounds specified by Cabinet Office Ordinance (Art. 34-6(5))"]
+@[provision "34_6/5", term "内閣府令で定める事由" context "第三十四条の六第五項" en "grounds specified by Cabinet Office Ordinance"]
 def «第三十四条の六第五項の内閣府令で定める事由による取得» (x : «銀行主要株主認可等の事実»)
     (e : «第三十四条の六第五項の事由の別») : Prop :=
   (match x.«主要株主となる取引等の類型» with

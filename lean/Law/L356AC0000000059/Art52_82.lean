@@ -73,6 +73,10 @@ structure «第五十二条の八十二_業務改善命令の事実» where
   /-- 第二項: 法務大臣に協議した日。協議していなければ none。 -/
   «第五十二条の八十二_法務大臣に協議した日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "52_82/2", term "命令の日" paraphrase "前項の規定による命令をしようとするとき" en "date of the order"] «銀行法».«第五十二条の八十二_業務改善命令の事実».«第五十二条の八十二_業務改善命令の日»
+attribute [provision "52_82/2/1", term "不適合が紛争解決手続の業務に係る部分についてのものである" paraphrase "紛争解決手続の業務に係る部分に限り" en "the non-conformity concerns the part relating to dispute resolution procedures"] «銀行法».«第五十二条の八十二_業務改善命令の事実».«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る»
+attribute [provision "52_82/2/2", term "その違反行為が紛争解決手続の業務に係るものである" en "the violation relates to dispute resolution procedure services"] «銀行法».«第五十二条の八十二_業務改善命令の事実».«第五十二条の八十二_違反行為が紛争解決手続の業務に係る»
+attribute [provision "52_82/2", term "法務大臣に協議した日" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«第五十二条の八十二_業務改善命令の事実».«第五十二条の八十二_法務大臣に協議した日»
 
 /-! ## 第一項 -/
 
@@ -109,8 +113,7 @@ instance (x : «第五十二条の八十二_業務改善命令の事実») :
 /-- 第一項: 内閣総理大臣は、指定紛争解決機関の紛争解決等業務の運営に関し、紛争解決等業務の公正かつ
 的確な遂行を確保するため必要があると認めるときは、その必要の限度において、当該指定紛争解決機関に対して、
 その業務の運営の改善に必要な措置を命ずることができる。 -/
-@[provision "52_82/1", term "業務改善命令（指定紛争解決機関）"
-    en "business improvement order to a designated dispute resolution organization"]
+@[provision "52_82/1", term "その業務の運営の改善に必要な措置を命ずることができる" en "may order measures necessary to improve the operation of its business"]
 def «第五十二条の八十二第一項の命令をすることができる» (x : «第五十二条の八十二_業務改善命令の事実») : Prop :=
   «指定紛争解決機関» x.«第五十二条の八十二_機関» ∧ «第五十二条の八十二_必要があると認める» x
 
@@ -249,8 +252,7 @@ instance (x : «第五十二条の八十二_業務改善命令の事実») : Dec
 
 /-- 第二項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定に
 よる命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない。命令の日までに行う。 -/
-@[provision "52_82/2", term "業務改善命令についての法務大臣への協議"
-    en "consultation with the Minister of Justice on a business improvement order"]
+@[provision "52_82/2", term "業務改善命令についての法務大臣への協議" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "consultation with the Minister of Justice on a business improvement order"]
 def «第五十二条の八十二第二項の法務大臣への協議義務» (x : «第五十二条の八十二_業務改善命令の事実») :
     Option Deadline :=
   if «第五十二条の八十二第一項の命令をすることができる» x ∧

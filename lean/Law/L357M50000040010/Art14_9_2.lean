@@ -82,6 +82,12 @@ structure «第十四条の九の二_特定取引等の承認の申請» where
   /-- 第五号: 金融庁長官が、理由書等のほかに記載を必要と認める事項があるか（判断を要する事項）。 -/
   «第十四条の九の二_金融庁長官が必要と認める事項がある» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_9_2/1", term "要件を満たすことについての承認を受けようとする" en "seeks approval that the requirements are met"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_要件を満たすことについての承認を受けようとする»
+attribute [provision "14_9_2/1", term "取引又は行為をしようとする日" paraphrase "承認を受けようとするとき" en "date on which the transaction or act is to be carried out"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_取引又は行為をしようとする日»
+attribute [provision "14_9_2/1", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_承認申請書を提出した先»
+attribute [provision "14_9_2/1", term "承認申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date the application for approval was submitted"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_承認申請書を提出した日»
+attribute [provision "14_9_2/1", term "承認申請書に添付した書面" paraphrase "承認申請書に次に掲げる書面を添付して" en "documents attached to the application for approval"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_承認申請書に添付した書面»
+attribute [provision "14_9_2/1/4", term "条件の決定が取締役会の決議を要する" en "the determination of the terms requires a resolution of the board of directors"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の申請».«第十四条の九の二_条件の決定の取締役会の決議»
 
 /-- 第二項: 金融庁長官等による承認の申請の審査一件に関する事実。 -/
 @[provision "14_9_2/2"]
@@ -93,6 +99,8 @@ structure «第十四条の九の二_特定取引等の承認の審査» where
   /-- 当該申請をした銀行が第十四条の八第二項に掲げる要件の全てに該当するかどうかを審査したか。 -/
   «第十四条の九の二_要件の全てに該当するかどうかを審査した» : Bool
   deriving Repr, DecidableEq
+attribute [provision "14_9_2/2", term "審査をする者" paraphrase "金融庁長官等は" en "person conducting the examination"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の審査».«第十四条の九の二_審査をする者»
+attribute [provision "14_9_2/2", term "要件の全てに該当するかどうかを審査した" paraphrase "要件の全てに該当するかどうかを審査する" en "has examined whether all the requirements are met"] «銀行法施行規則».«第十四条の九の二_特定取引等の承認の審査».«第十四条の九の二_要件の全てに該当するかどうかを審査した»
 
 /-! ## 第一項 -/
 
@@ -179,7 +187,7 @@ instance (x : «第十四条の九の二_特定取引等の承認の申請») :
   unfold «第十四条の九の二第一項第四号の書面を添付した»; split <;> infer_instance
 
 /-- 第五号: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
-@[provision "14_9_2/1/5", term "金融庁長官が必要と認める事項（特定取引等の承認申請）"
+@[provision "14_9_2/1/5", term "金融庁長官が必要と認める事項" context "特定取引等の承認申請"
     en "matters the Commissioner deems necessary (application for approval of specified transactions)"
     status "open"]
 def «第十四条の九の二第一項第五号_金融庁長官が必要と認める事項がある» (x : «第十四条の九の二_特定取引等の承認の申請») :
@@ -214,8 +222,7 @@ instance (x : «第十四条の九の二_特定取引等の承認の申請») :
 /-- 第一項: 銀行は、法第十三条の二ただし書の規定による要件を満たすことについての承認を受けようとするときは、承認
 申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。承認を受けようとするときの申請であり、当該
 取引又は行為をしようとする日までに（あらかじめ）提出する。 -/
-@[provision "14_9_2/1", term "特定取引等の承認申請書の提出義務"
-    en "duty to file the application for approval of specified transactions"]
+@[provision "14_9_2/1", term "承認申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" context "特定取引等" en "duty to file the application for approval of specified transactions"]
 def «第十四条の九の二第一項の提出義務» (x : «第十四条の九の二_特定取引等の承認の申請») : Option Deadline :=
   if «第十四条の九の二第一項の申請者» x then
     some (.inAdvanceOf x.«第十四条の九の二_取引又は行為をしようとする日»)
@@ -272,8 +279,7 @@ instance (y : «第十四条の九の二_特定取引等の承認の審査») :
 
 /-- 第二項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が第十四条の八第二項に掲げる
 要件の全てに該当するかどうかを審査するものとする（期限の定めがない。）。 -/
-@[provision "14_9_2/2", term "特定取引等の承認の申請の審査"
-    en "examination of the application for approval of specified transactions"]
+@[provision "14_9_2/2", term "第十四条の八第二項に掲げる要件の全てに該当するかどうかを審査する" en "examination of the application for approval of specified transactions"]
 def «第十四条の九の二第二項_審査義務» (y : «第十四条の九の二_特定取引等の承認の審査») : Option Deadline :=
   if «第十四条の九の二第二項_承認の申請があつた» y then some .continuing else none
 

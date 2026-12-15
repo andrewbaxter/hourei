@@ -81,6 +81,19 @@ structure «第三十四条の七十三の苦情処理手続の事実» where
   /-- 第二項: 記録を保存した最後の日。現に保存を続けていれば none。 -/
   «第三十四条の七十三_記録を保存した最後の日» : Option Date
   deriving Repr, DecidableEq
+attribute [provision "34_73/1/2", term "当該加入銀行業関係業者" en "bank-related business operator against which the complaint was made"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情の相手方である業者の番号»
+attribute [provision "34_73/1/2", term "苦情の解決の申立てをした者" paraphrase "前号の申立てをした加入銀行業関係業者の顧客" en "person who applied for resolution of the complaint"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_申立人»
+attribute [provision "34_73/1/1", term "申立てをした年月日" en "date of the application for resolution of the complaint"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情の解決の申立てをした日»
+attribute [provision "34_73/2", term "苦情処理手続が終了した日" en "date on which the complaint handling procedure ended"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情処理手続が終了した日»
+attribute [provision "34_73/1", term "記録を作成した" paraphrase "記録を作成しなければならない" en "has prepared the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_記録を作成した»
+attribute [provision "34_73/1/1", term "記録に記載された申立ての年月日" paraphrase "申立てをした年月日" en "date of the application as stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_記載された苦情の解決の申立ての年月日»
+attribute [provision "34_73/1/1", term "記録に申立ての内容が記載されている" paraphrase "申立てをした年月日及びその内容" en "has the content of the application stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情の解決の申立ての内容が記載されている»
+attribute [provision "34_73/1/2", term "記録に顧客及びその代理人の氏名、商号又は名称が記載されている" paraphrase "顧客及びその代理人の氏名、商号又は名称" en "has the names or trade names of the customer and the customer's agent stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_顧客及びその代理人の氏名商号又は名称が記載されている»
+attribute [provision "34_73/1/2", term "記録に加入銀行業関係業者の商号が記載されている" paraphrase "当該加入銀行業関係業者の商号" en "has the trade name of the member bank-related business operator stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_加入銀行業関係業者の商号が記載されている»
+attribute [provision "34_73/1/3", term "記録に苦情処理手続の実施の経緯が記載されている" paraphrase "苦情処理手続の実施の経緯" en "has the course of the complaint handling procedure stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情処理手続の実施の経緯が記載されている»
+attribute [provision "34_73/1/4", term "記録に苦情処理手続の結果が記載されている" paraphrase "苦情処理手続の結果" en "has the result of the complaint handling procedure stated in the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_苦情処理手続の結果が記載されている»
+attribute [provision "34_73/2", term "記録を保存している" paraphrase "保存しなければならない" en "currently retains the record"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_記録を保存している»
+attribute [provision "34_73/2", term "記録を保存した最後の日" paraphrase "少なくとも五年間保存しなければならない" en "last day on which the record was retained"] «銀行法施行規則».«第三十四条の七十三の苦情処理手続の事実».«第三十四条の七十三_記録を保存した最後の日»
 
 /-! ## 第一項 記録の作成 -/
 
@@ -160,7 +173,7 @@ instance (x : «第三十四条の七十三の苦情処理手続の事実») :
 
 /-- 第一項: 法第五十二条の七十一の規定により、指定紛争解決機関は、その実施した苦情処理手続に関し、次に掲げる
 事項を記載した記録を作成しなければならない。期限の定めのない義務。 -/
-@[provision "34_73/1", term "苦情処理手続に関する記録の作成" en "preparation of the complaint handling record"]
+@[provision "34_73/1", term "苦情処理手続に関する記録の作成" paraphrase "記録を作成しなければならない" en "preparation of the complaint handling record"]
 def «第三十四条の七十三第一項の作成義務» (x : «第三十四条の七十三の苦情処理手続の事実») : Option Deadline :=
   if «第三十四条の七十三_実施した苦情処理手続である» x then some .continuing else none
 
@@ -179,8 +192,7 @@ instance (x : «第三十四条の七十三の苦情処理手続の事実») :
 /-! ## 第二項 保存期間 -/
 
 /-- 第二項: 保存の期間（苦情処理手続が終了した日から少なくとも五年間）。 -/
-@[provision "34_73/2", term "苦情処理手続に関する記録の保存期間"
-    en "retention period of the complaint handling record"]
+@[provision "34_73/2", term "苦情処理手続に関する記録の保存期間" paraphrase "苦情処理手続が終了した日から少なくとも五年間" en "retention period of the complaint handling record"]
 def «第三十四条の七十三_記録の保存期間» : Period := .years 5
 
 /-- 第二項: 苦情処理手続が終了した日から五年間の末日（初日不算入）。終了していなければ none。 -/
@@ -192,7 +204,7 @@ def «第三十四条の七十三_保存期間の末日» (x : «第三十四条
 /-- 第二項: 指定紛争解決機関は、前項に規定する事項を記載した記録を、その実施した苦情処理手続が終了した日から
 少なくとも五年間保存しなければならない。苦情処理手続を実施し、その手続が終了したときに生ずる期限の定めの
 ない保存の義務。 -/
-@[provision "34_73/2", term "苦情処理手続に関する記録の保存" en "retention of the complaint handling record"]
+@[provision "34_73/2", term "苦情処理手続に関する記録の保存" paraphrase "少なくとも五年間保存しなければならない" en "retention of the complaint handling record"]
 def «第三十四条の七十三第二項の保存義務» (x : «第三十四条の七十三の苦情処理手続の事実») : Option Deadline :=
   if «第三十四条の七十三_実施した苦情処理手続である» x ∧
       x.«第三十四条の七十三_苦情処理手続が終了した日».isSome then
@@ -216,8 +228,7 @@ instance (x : «第三十四条の七十三の苦情処理手続の事実») :
 
 /-- 法第五十二条の七十一の「内閣府令で定めるところにより」のうち、苦情処理手続に関する記録について本条が定める
 ところ: 第一項の記載事項を記載した記録を作成し、第二項の期間保存している。 -/
-@[provision "34_73/1", term "苦情処理手続に関する記録の作成及び保存の内閣府令で定めるところ"
-    en "Cabinet Office Order requirements for the complaint handling record", defines «銀行法».«第五十二条の七十一_内閣府令で定めるところによる»]
+@[provision "34_73/1", term "苦情処理手続に関する記録の作成及び保存の内閣府令で定めるところ" paraphrase "苦情処理手続に関し、次に掲げる事項を記載した記録" en "Cabinet Office Order requirements for the complaint handling record", defines «銀行法».«第五十二条の七十一_内閣府令で定めるところによる»]
 def «第三十四条の七十三_苦情処理手続に関する記録が内閣府令で定めるところによる»
     (x : «第三十四条の七十三の苦情処理手続の事実») : Prop :=
   «第三十四条の七十三第一項の作成義務を満たす» x ∧ «第三十四条の七十三第二項の保存義務を満たす» x

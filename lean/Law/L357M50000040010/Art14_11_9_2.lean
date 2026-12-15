@@ -51,12 +51,18 @@ structure «第十四条の十一の九の二の同意を得る書面» where
   «復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した» :
     Bool
   deriving Repr, DecidableEq
+attribute [provision "14_11_9_2/1/1", term "書面に承諾日として記載した日" paraphrase "承諾をする日" en "date stated in the document as the date of consent"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«書面に承諾日として記載した日»
+attribute [provision "14_11_9_2/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the covered contract is a specified deposit contract"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«対象契約が特定預金等契約である旨を記載した»
+attribute [provision "14_11_9_2/1/3/1", term "第四十五条各号に掲げる規定が適用されない旨を復帰申出者が理解している旨を記載した" paraphrase "（同条ただし書に規定する場合を除く。）には適用されない旨" en "has stated that the requester understands that the provisions of the items of Article 45 do not apply"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«第四十五条各号の規定が適用されない旨を復帰申出者が理解している旨を記載した»
+attribute [provision "14_11_9_2/1/3/2", term "保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した" paraphrase "当該者の保護に欠けることとなるおそれがある旨" en "has stated that the requester understands that a person may lack protection"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した»
+attribute [provision "14_11_9_2/1/4", term "承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した" paraphrase "復帰申出者を再び特定投資家として取り扱う旨" en "has stated that the requester will again be treated as a professional investor from the date of consent"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した»
+attribute [provision "14_11_9_2/1/5", term "復帰申出者が承諾日以後いつでも申出ができる旨を記載した" paraphrase "承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "has stated that the requester may at any time after the date of consent request to be treated as a customer other than a professional investor"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面».«復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した»
 
 /-! ## 第一号 承諾日 -/
 
 /-- 第一号: 「承諾日」とは、法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定による
 承諾をする日をいう（第四号及び第五号において同じ。）。 -/
-@[provision "14_11_9_2/1/1", term "承諾日（復帰申出）" en "date of acceptance (request to return to professional investor status)"]
+@[provision "14_11_9_2/1/1", term "承諾日" context "復帰申出" en "date of acceptance (request to return to professional investor status)"]
 def «第十四条の十一の九の二の承諾日» (x : «第十四条の十一の九の二の同意を得る書面») : Date :=
   x.«復帰申出を承諾する日»
 
@@ -137,8 +143,7 @@ instance (x : «第十四条の十一の九の二の同意を得る書面») :
 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める
 事項は、次に掲げる事項とする。書面に第一号から第五号までの事項をすべて記載した。 -/
-@[provision "14_11_9_2/1", term "復帰申出者の同意を得る書面の記載事項"
-    en "matters to be stated in the document for consent of a person requesting to return to professional investor status"]
+@[provision "14_11_9_2/1", term "復帰申出者の同意を得る書面の記載事項" paraphrase "第三十四条の二第十一項に規定する内閣府令で定める事項" en "matters to be stated in the document for consent of a person requesting to return to professional investor status"]
 def «第十四条の十一の九の二の内閣府令で定める事項をすべて記載した»
     (x : «第十四条の十一の九の二の同意を得る書面») : Prop :=
   «第十四条の十一の九の二第一号の事項を記載した» x ∧

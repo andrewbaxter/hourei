@@ -54,6 +54,9 @@ import Law.L357M50000040010.Art13_2_5
 -- lint: allow reference 17_3/2/3 「同項第二十一号」は法第十条第二項第二十一号であり、«第二項第二十一号の業務»（法第十条）で判断している。
 -- lint: allow duplicate-definition 17_3/2/35 第十七条の二（Law.L357M50000040010.Art17_2）が本条を import しているため、同条の «第十七条の二_信託専門会社等» を呼ぶと循環する。本条の定義は同条第一項第二号の文言（法第十六条の二第一項第六号の信託専門会社、同項第十一号ロの信託兼営銀行又は信託業を営む外国の会社）どおりの PLACEHOLDER である。
 
+-- lint: allow party 17_3/2/7 「利用者」「役務提供事業者」は本号が自ら定義する者（「以下この号及び次号において」）で、本号は個々の利用者・役務提供事業者を判断せず、業務がこの類型に当たるか（入力）を問う。
+-- lint: allow party 17_3/2/8 「利用者」「役務提供事業者」は本号が自ら定義する者（「以下この号及び次号において」）で、本号は個々の利用者・役務提供事業者を判断せず、業務がこの類型に当たるか（入力）を問う。
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -290,6 +293,7 @@ structure «第十七条の三_業務» where
   /-- 当該業務を行う相手方（「他の事業者等」であるかを判断する。）。 -/
   «第十七条の三_業務の相手方» : «第十三条の二の五_相手方»
   deriving Repr, DecidableEq
+attribute [provision "17_3/1", term "当てはまる各号の業務" paraphrase "内閣府令で定めるものは、次に掲げるものとする" en "items of business the business falls under"] «銀行法施行規則».«第十七条の三_業務».«第十七条の三_業務が該当する記述»
 
 /-- 第二項第三十六号: 信託専門会社等についての事実。 -/
 @[provision "17_3/2/36"]
@@ -299,9 +303,10 @@ structure «第十七条の三_信託専門会社等の事実» where
   /-- 信託兼営銀行に相当するものであるか（判断）。 -/
   «第十七条の三_信託兼営銀行に相当するものである» : Bool
   deriving Repr, DecidableEq
+attribute [provision "17_3/2/36", term "信託専門会社等" en "trust specialized company, etc."] «銀行法施行規則».«第十七条の三_信託専門会社等の事実».«第十七条の三_信託専門会社等の番号»
 
 /-- 業務を営む会社と、その判断に必要な関係者の事実。 -/
-@[provision "17_3/1"]
+@[provision "17_3/1", party, aspect «第十七条の三_業務を営む会社»]
 structure «第十七条の三_会社» where
   /-- 法第二条の関係者（業務を営む会社を含む。）。 -/
   «第十七条の三_関係者» : «関係者»
@@ -655,8 +660,7 @@ instance (c : «第十七条の三_会社») (u : «第十七条の三_業務»)
   unfold «第十七条の三第一項第二十四号の業務»; infer_instance
 
 /-- 第一項第二十五号: その他前各号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_3/1/25", term "第一項各号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to those in paragraph 1" status "delegated"]
+@[provision "17_3/1/25", term "その他前各号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第一項" en "business specified by the Commissioner as equivalent to those in paragraph 1" status "delegated"]
 def «第十七条の三第一項第二十五号の業務» (u : «第十七条の三_業務») : Prop :=
   .«金融庁長官が定める業務» .«第一項第二十五号» ∈ u.«第十七条の三_業務が該当する記述»
 
@@ -1502,8 +1506,7 @@ instance (u : «第十七条の三_業務») : Decidable («第十七条の三�
   unfold «第十七条の三第二項第三十七号の業務»; infer_instance
 
 /-- 第二項第三十八号: その他前各号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_3/2/38", term "第二項各号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to those in paragraph 2" status "delegated"]
+@[provision "17_3/2/38", term "その他前各号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第二項" en "business specified by the Commissioner as equivalent to those in paragraph 2" status "delegated"]
 def «第十七条の三第二項第三十八号の業務» (u : «第十七条の三_業務») : Prop :=
   .«金融庁長官が定める業務» .«第二項第三十八号» ∈ u.«第十七条の三_業務が該当する記述»
 
@@ -1606,8 +1609,7 @@ instance (u : «第十七条の三_業務») : Decidable («第十七条の三�
   unfold «第十七条の三第三項第一号の業務»; infer_instance
 
 /-- 第三項第二号: その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_3/3/2", term "第三項第一号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to paragraph 3, item 1" status "delegated"]
+@[provision "17_3/3/2", term "その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第三項" en "business specified by the Commissioner as equivalent to paragraph 3, item 1" status "delegated"]
 def «第十七条の三第三項第二号の業務» (u : «第十七条の三_業務») : Prop :=
   .«金融庁長官が定める業務» .«第三項第二号» ∈ u.«第十七条の三_業務が該当する記述»
 
@@ -1660,8 +1662,7 @@ instance (u : «第十七条の三_業務») : Decidable («第十七条の三�
   unfold «第十七条の三第四項第一号の業務»; infer_instance
 
 /-- 第四項第二号: その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_3/4/2", term "第四項第一号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to paragraph 4, item 1" status "delegated"]
+@[provision "17_3/4/2", term "その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第四項" en "business specified by the Commissioner as equivalent to paragraph 4, item 1" status "delegated"]
 def «第十七条の三第四項第二号の業務» (u : «第十七条の三_業務») : Prop :=
   .«金融庁長官が定める業務» .«第四項第二号» ∈ u.«第十七条の三_業務が該当する記述»
 
@@ -1707,8 +1708,7 @@ instance (c : «第十七条の三_会社») (u : «第十七条の三_業務»)
   unfold «第十七条の三第五項第一号の業務»; infer_instance
 
 /-- 第五項第二号: その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "17_3/5/2", term "第五項第一号に準ずるものとして金融庁長官が定める業務"
-    en "business specified by the Commissioner as equivalent to paragraph 5, item 1" status "delegated"]
+@[provision "17_3/5/2", term "その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務" context "第五項" en "business specified by the Commissioner as equivalent to paragraph 5, item 1" status "delegated"]
 def «第十七条の三第五項第二号の業務» (u : «第十七条の三_業務») : Prop :=
   .«金融庁長官が定める業務» .«第五項第二号» ∈ u.«第十七条の三_業務が該当する記述»
 

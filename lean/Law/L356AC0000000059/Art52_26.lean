@@ -17,13 +17,11 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の二十六: 銀行持株会社の事業年度は、四月一日から翌年三月三十一日までとする。y 年四月一日に
 始まる事業年度の初日。 -/
-@[provision "52_26/1", term "事業年度の初日（銀行持株会社）"
-    en "first day of the business year (bank holding company)"]
+@[provision "52_26/1", term "事業年度の初日" context "銀行持株会社" paraphrase "四月一日から" en "first day of the business year"]
 def «銀行持株会社の事業年度の初日» (y : Nat) : Date := ⟨y, 4, 1⟩
 
 /-- 第五十二条の二十六: y 年四月一日に始まる銀行持株会社の事業年度の末日（翌年三月三十一日）。 -/
-@[provision "52_26/1", term "事業年度の末日（銀行持株会社）"
-    en "last day of the business year (bank holding company)"]
+@[provision "52_26/1", term "事業年度の末日" context "銀行持株会社" paraphrase "翌年三月三十一日まで" en "last day of the business year"]
 def «銀行持株会社の事業年度の末日» (y : Nat) : Date := ⟨y + 1, 3, 31⟩
 
 /-- 第五十二条の二十六: 関係者 w において銀行持株会社である p について、日 d が y 年四月一日に始まる

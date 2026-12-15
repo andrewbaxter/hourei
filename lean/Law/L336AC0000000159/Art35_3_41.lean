@@ -69,6 +69,8 @@ structure «情報» where
   /-- その者の支払能力に関する情報であるか。 -/
   «支払能力に関する情報である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_41/1", term "情報が関する者" paraphrase "購入者若しくは役務の提供を受ける者の支払能力に関する情報" en "person to whom the information relates"] «割賦販売法».«第三十五条の三の四十一».«情報».«本人»
+attribute [provision "35_3_41/1", term "支払能力に関する情報である" paraphrase "支払能力に関する情報" en "is information on the ability to pay"] «割賦販売法».«第三十五条の三の四十一».«情報».«支払能力に関する情報である»
 
 /-- 第一項: 一の情報の提供（相手方と提供する情報）。 -/
 @[provision "35_3_41/1"]
@@ -101,6 +103,7 @@ structure «承認» where
   /-- 経済産業省令で定めるところにより受けたか（委任事項）。 -/
   «経済産業省令で定めるところにより受けた» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_41/1", term "経済産業大臣の承認を受けた日" paraphrase "経済産業大臣の承認を受けたとき" en "date of the approval"] «割賦販売法».«第三十五条の三の四十一».«承認».«承認を受けた日»
 
 /-- 第二項: 廃止の届出。 -/
 @[provision "35_3_41/2"]
@@ -110,6 +113,7 @@ structure «廃止の届出» where
   /-- 経済産業省令で定めるところにより届け出たか（委任事項）。 -/
   «経済産業省令で定めるところにより届け出た» : Bool
   deriving Repr, DecidableEq
+attribute [provision "35_3_41/2", term "経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of the notification to the Minister"] «割賦販売法».«第三十五条の三の四十一».«廃止の届出».«届け出た日»
 
 /-- 指定信用情報機関（又は指定の申請者）が行い、又は行おうとする一の業務。 -/
 @[provision "35_3_41/1"]
@@ -132,6 +136,10 @@ structure «行う業務» where
   /-- 第二項: 廃止の届出（していなければ none）。 -/
   «届出» : Option «廃止の届出»
   deriving Repr, DecidableEq
+attribute [provision "35_3_41/1", term "業務の内容" paraphrase "他の業務" en "description of the business"] «割賦販売法».«第三十五条の三の四十一».«行う業務».«内容»
+attribute [provision "35_3_41/3", term "業務を行う旨の記載がある" en "is stated in the application for designation as a business to be conducted"] «割賦販売法».«第三十五条の三の四十一».«行う業務».«申請書に行う旨の記載がある»
+attribute [provision "35_3_41/1", term "承認の取消しの日" paraphrase "経済産業大臣の承認" en "date the approval was revoked"] «割賦販売法».«第三十五条の三の四十一».«行う業務».«承認の取消しの日»
+attribute [provision "35_3_41/2", term "業務を廃止した日" paraphrase "承認を受けた業務を廃止したとき" en "date the business was discontinued"] «割賦販売法».«第三十五条の三の四十一».«行う業務».«廃止した日»
 
 /-- 第三十五条の三の四十一の判断に要する、一の指定信用情報機関に関する事実。 -/
 @[provision "35_3_41/1"]
@@ -158,7 +166,7 @@ instance (p : «情報の本人») : Decidable («信用情報の本人» p) := 
 /-- 第一項括弧書: 信用情報（利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者を
 いう。）又は購入者若しくは役務の提供を受ける者の支払能力に関する情報をいう。第三十八条及び第三十九条に
 おいて同じ。）。 -/
-@[provision "35_3_41/1", term "信用情報（第三十五条の三の四十一第一項）"
+@[provision "35_3_41/1", term "信用情報" context "第三十五条の三の四十一第一項"
     en "credit information (Article 35-3-41(1))"]
 def «支払能力に関する信用情報» (i : «情報») : Prop :=
   «信用情報の本人» i.«本人» ∧ i.«支払能力に関する情報である» = true
@@ -243,7 +251,7 @@ instance (w : «行う業務») : Decidable («承認の対象となる業務» 
   unfold «承認の対象となる業務»; infer_instance
 
 /-- 第一項ただし書: 経済産業省令で定めるところにより（承認）。 -/
-@[provision "35_3_41/1", term "経済産業省令で定めるところにより（兼業の承認）"
+@[provision "35_3_41/1", term "経済産業省令で定めるところにより" context "兼業の承認"
     en "as provided by ordinance (approval of other business)" status "delegated"]
 def «経済産業省令で定めるところによる承認» (a : «承認») : Prop :=
   a.«経済産業省令で定めるところにより受けた» = true
@@ -278,8 +286,7 @@ instance («基準日» : Date) (a : «信用情報機関») (w : «行う業務
 
 /-- 第一項ただし書・第三項: 基準日に、当該業務について第一項ただし書の承認を受けている（承認を受け、又は
 受けたものとみなされ、基準日までに第三十五条の三の五十四第一項の規定により取り消されていない）。 -/
-@[provision "35_3_41/1", term "第三十五条の三の四十一第一項ただし書の承認"
-    en "approval under the proviso of Article 35-3-41(1)"]
+@[provision "35_3_41/1", term "第一項ただし書の承認を受けた" en "has received the approval under the proviso to paragraph 1"]
 def «第一項ただし書の承認を受けている» («基準日» : Date) (a : «信用情報機関») (w : «行う業務») :
     Prop :=
   («経済産業大臣の承認を受けた» «基準日» w ∨ «第三項のみなし» «基準日» a w) ∧
@@ -311,8 +318,7 @@ instance («基準日» : Date) (a : «信用情報機関») (w : «行う業務
 /-- 第一項: 指定信用情報機関は、特定信用情報提供等業務及び特定信用情報提供等業務に付随する業務のほか、他の
 業務を行うことができない（ただし書の承認を受けたときを除く。）。基準日に指定信用情報機関である者が、行うことが
 できない業務を行つている。 -/
-@[provision "35_3_41/1", term "指定信用情報機関の兼業の制限"
-    en "restriction on other business of a designated credit information agency"]
+@[provision "35_3_41/1", term "特定信用情報提供等業務及び特定信用情報提供等業務に付随する業務のほか、他の業務を行う" en "conducts business other than the specified credit information provision business and business incidental to it"]
 def «第一項に違反する» («基準日» : Date) (x : «事実») : Prop :=
   «指定信用情報機関» «基準日» x.«機関» ∧
   ∃ w ∈ x.«行う業務», «業務を行つている» «基準日» w ∧ «行うことができない業務» «基準日» x.«機関» w
@@ -325,15 +331,14 @@ instance («基準日» : Date) (x : «事実») : Decidable («第一項に違�
 /-- 第二項: 指定信用情報機関は、前項ただし書の承認を受けた業務を廃止したときは、経済産業省令で定めるところ
 により、その旨を経済産業大臣に届け出なければならない。廃止の日に指定信用情報機関であり、その業務について
 承認を受けていた場合に生ずる。期限の定めはない。 -/
-@[provision "35_3_41/2", term "承認を受けた業務の廃止の届出"
-    en "notification of discontinuance of approved business"]
+@[provision "35_3_41/2", term "その旨を経済産業大臣に届け出なければならない" context "承認を受けた業務の廃止" en "notification of discontinuance of approved business"]
 def «第二項の届出義務» (x : «事実») (w : «行う業務») : Option Deadline :=
   if ∃ d ∈ w.«廃止した日».toList,
       «指定信用情報機関» d x.«機関» ∧ «第一項ただし書の承認を受けている» d x.«機関» w
   then some .continuing else none
 
 /-- 第二項: 経済産業省令で定めるところにより（廃止の届出）。 -/
-@[provision "35_3_41/2", term "経済産業省令で定めるところにより（承認を受けた業務の廃止の届出）"
+@[provision "35_3_41/2", term "経済産業省令で定めるところにより" context "承認を受けた業務の廃止の届出"
     en "as provided by ordinance (notification of discontinuance)" status "delegated"]
 def «経済産業省令で定めるところによる届出» (f : «廃止の届出») : Prop :=
   f.«経済産業省令で定めるところにより届け出た» = true
