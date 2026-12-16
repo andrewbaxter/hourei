@@ -39,6 +39,8 @@ structure DeclExport where
   entity : Bool := false
   /-- A structure marked `@[situation]`: its fields are facts about entities. -/
   situation : Bool := false
+  /-- For a structure: every structure it extends, transitively (their fields are copied, not its own). -/
+  parents : Array String := #[]
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -163,6 +165,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     catch ex =>
       pure (none, some (← ex.toMessageData.toString), #[])
   let helpers ← helpers.mapM fun (key, c, ir) => helperExport key c ir
+  let parents ← if isStructure env n then pure ((← getAllParentStructures n).map (·.toString)) else pure #[]
   let ranges ← findDeclarationRanges? origin
   let range := ranges.map fun r => (r.range.pos.line, r.range.endPos.line)
   let source ← match range with
@@ -174,6 +177,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     defines := (definesAttr.getParam? env n).getD #[],
     party := partyAttr.hasTag env n, aspects := (aspectAttr.getParam? env n).getD #[],
     entity := entityAttr.hasTag env n, situation := situationAttr.hasTag env n,
+    parents := parents,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)
 

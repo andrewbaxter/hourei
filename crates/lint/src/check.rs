@@ -610,7 +610,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     for d in &mine {
         match &d.ir {
             Some(Decl::Structure { fields, .. }) => {
-                for f in fields {
+                let inherited: BTreeSet<&str> =
+                    d.parents.iter().filter_map(|p| match export.decl(p).and_then(|x| x.ir.as_ref()) {
+                        Some(Decl::Structure { fields, .. }) => Some(fields.iter().map(|f| f.name.as_str())),
+                        _ => None,
+                    }).flatten().collect();
+                for f in fields.iter().filter(|f| !inherited.contains(f.name.as_str())) {
                     let name = short(&f.name);
                     let result = match &f.ty {
                         Ty::Fn { ret, .. } => &**ret,

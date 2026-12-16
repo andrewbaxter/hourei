@@ -252,6 +252,8 @@ pub struct DeclExport {
     pub kind: String,
     pub module: String,
     pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parents: Vec<String>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub party: bool,
     #[serde(default)]
