@@ -129,13 +129,18 @@ inductive TermStatus where
 source, translations keyed by locale, and the term's status. `context`
 tells apart two terms with the same wording (「会員」 of different
 associations) and is shown with it; `paraphrase` is the wording in the cited
-text that `source` restates, when the text has no span saying it directly. -/
+text that `source` restates, when the text has no span saying it directly. `actor`
+names the grammatical subject of the term in the statute when that is not the
+entity a question asks the term of: 「登録を拒否した」 is asked of the applicant,
+but the 内閣総理大臣 refuses (`actor "内閣総理大臣"`), so the form asks
+「Aについて、内閣総理大臣が登録を拒否したか。」, never "did A refuse". -/
 structure Term where
   source : String
   translations : List (String × String) := []
   status : TermStatus := .defined
   context : Option String := none
   paraphrase : Option String := none
+  actor : Option String := none
   deriving Repr, DecidableEq, Inhabited, BEq, Hashable, Lean.ToJson, Lean.FromJson
 
 end Horei

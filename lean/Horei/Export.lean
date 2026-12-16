@@ -35,6 +35,10 @@ structure DeclExport where
   party : Bool := false
   /-- Fields marked `@[aspect …]`: they describe the enclosing party itself. -/
   aspects : Array String := #[]
+  /-- A structure marked `@[entity]`: a kind of entity referred to by `Horei.Ref`. -/
+  entity : Bool := false
+  /-- A structure marked `@[situation]`: its fields are facts about entities. -/
+  situation : Bool := false
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -169,6 +173,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     applies := appliesAttr.getParam? env n, type := ty,
     defines := (definesAttr.getParam? env n).getD #[],
     party := partyAttr.hasTag env n, aspects := (aspectAttr.getParam? env n).getD #[],
+    entity := entityAttr.hasTag env n, situation := situationAttr.hasTag env n,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)
 

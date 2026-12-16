@@ -33,7 +33,7 @@ use {
 };
 
 pub const FACTS: &str = "decls/facts.json";
-pub const FORMAT: u32 = 1;
+pub const FORMAT: u32 = 2;
 pub const PAGE_BYTES: usize = 64 << 10;
 pub const PAGES: &str = "decls/pages.bin";
 pub const ROOT: &str = "decls/root.json";

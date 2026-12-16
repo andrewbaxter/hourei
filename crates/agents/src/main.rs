@@ -34,6 +34,8 @@ mod tests {
                 ir: None,
                 ir_error: Some("recursive helper «法».«再帰» is outside the IR".into()),
                 party: false,
+                entity: false,
+                situation: false,
                 range: None,
                 source: None,
             }],

@@ -42,85 +42,102 @@ theorem «個人は法人でない» (p : «民法».«人») : «民法».«個
 theorem «外国法人は法人» (p : «民法».«人») (h : «民法».«外国法人» p) : «民法».«法人» p := by
   unfold «民法».«外国法人» at h; unfold «民法».«法人»; exact Or.inr h
 
-def «法人申請者の事実» : «法人である申請者の事実» := {
-  «日本における代表者を定めている» := true
-  «役員» := [«清廉な役員», «清廉な役員»] }
-
 def «個人申請者の事実» : «個人である申請者の事実» := {
   «外国に住所を有する» := false
   «日本における代理人を定めている» := false
   «業を適正に行えない者として内閣府令で定める者» := false
   «本人» := «清廉な役員» }
 
-def «清廉な法人» : «登録申請者» := {
-  «人» := «内国法人»
-  «法人としての事実» := «法人申請者の事実»
-  «個人としての事実» := «個人申請者の事実»
-  «内閣府令で定める基準に適合する財産的基礎を有する» := true
-  «適正かつ確実に遂行する体制の整備が行われている» := true
-  «受けた登録取消し処分» := []
-  «受けた廃止命令» := []
-  «受けた罰金刑» := []
-  «申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» := false }
+/-! ### 登録の拒否（関係による符号化）
 
-example : «登録を拒否されない» «基準日» «清廉な法人» := by decide
+The applicant and its officers are persons of one situation; every fact is
+asked of a person. -/
+
+def «申請者» : Ref «民法».«人» := ⟨0⟩
+def «役員甲» : Ref «民法».«人» := ⟨1⟩
+def «役員乙» : Ref «民法».«人» := ⟨2⟩
+
+/-- A clean domestic corporation with two clean officers. -/
+def «清廉な法人» : «登録の申請に関する事実» where
+  «人としての事実» := fun _ => «内国法人»
+  «内閣府令で定める基準に適合する財産的基礎を有する» := fun _ => true
+  «適正かつ確実に遂行する体制の整備が行われている» := fun _ => true
+  «受けた登録取消し処分» := fun _ => []
+  «受けた廃止命令» := fun _ => []
+  «受けた罰金刑» := fun _ => []
+  «日本における代表者を定めている» := fun _ => true
+  «役員» := fun p => if p = «申請者» then [«役員甲», «役員乙»] else []
+  «自然人としての事実» := fun _ => «清廉な役員»
+  «個人である申請者としての事実» := fun _ => «個人申請者の事実»
+  «申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» := fun _ => false
+
+example : «登録を拒否されない» «基準日» «清廉な法人» «申請者» := by decide
 
 /-- Same corporation, but one officer's prison sentence ended four years ago. -/
 def «前科のある役員» : «自然人» :=
   { «清廉な役員» with «拘禁刑以上の刑の執行終了等の日» := some ⟨2022, 12, 4⟩ }
 
-def «前科役員法人» : «登録申請者» :=
-  { «清廉な法人» with «法人としての事実» := { «法人申請者の事実» with «役員» := [«清廉な役員», «前科のある役員»] } }
+def «前科役員法人» : «登録の申請に関する事実» :=
+  { «清廉な法人» with «自然人としての事実» := fun r => if r = «役員乙» then «前科のある役員» else «清廉な役員» }
 
-example : «登録拒否事由» «基準日» «前科役員法人» := by decide
+example : «登録拒否事由» «基準日» «前科役員法人» «申請者» := by decide
 
 /-- Five years and a day later the same officer is no longer a ground. -/
-def «前科役員のみの法人» : «登録申請者» :=
-  { «清廉な法人» with «法人としての事実» := { «法人申請者の事実» with «役員» := [«前科のある役員»] } }
+def «前科役員のみの法人» : «登録の申請に関する事実» :=
+  { «前科役員法人» with «役員» := fun p => if p = «申請者» then [«役員乙»] else [] }
 
-example : «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人» := by decide
+example : «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人» «申請者» := by decide
+
+/-- The officer's record is the officer's: it is no ground against an applicant
+whose officers do not include them. -/
+example : «登録を拒否されない» «基準日»
+    { «前科役員法人» with «役員» := fun p => if p = «申請者» then [«役員甲»] else [] } «申請者» := by decide
+
+/-- One person's facts serve every role they play: the same officer, applying
+as an individual, is caught by 第三号ハ on the same record. -/
+example : «第三号該当» «基準日» { «前科役員法人» with «人としての事実» := fun _ => «個人» } «役員乙» := by decide
 
 /-- A foreign corporation without a representative in Japan is refused. -/
-def «外国法人_代表者なし» : «登録申請者» :=
+def «外国法人_代表者なし» : «登録の申請に関する事実» :=
   { «清廉な法人» with
-    «人» := «外国法人»
-    «法人としての事実» := { «法人申請者の事実» with «日本における代表者を定めている» := false } }
+    «人としての事実» := fun _ => «外国法人»
+    «日本における代表者を定めている» := fun _ => false }
 
-example : «登録拒否事由» «基準日» «外国法人_代表者なし» := by decide
+example : «登録拒否事由» «基準日» «外国法人_代表者なし» «申請者» := by decide
 
 /-- A domestic corporation is not asked for a representative in Japan: the
 same missing representative is no ground for it. -/
-example : «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人» := «内国法人» } := by decide
+example : «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人としての事実» := fun _ => «内国法人» } «申請者» := by decide
 
 /-- An individual applicant who lives abroad with no agent in Japan is refused,
 and the corporate-only grounds do not fire for them. -/
-def «在外個人_代理人なし» : «登録申請者» :=
+def «在外個人_代理人なし» : «登録の申請に関する事実» :=
   { «清廉な法人» with
-    «人» := «個人»
-    «個人としての事実» := { «個人申請者の事実» with «外国に住所を有する» := true } }
+    «人としての事実» := fun _ => «個人»
+    «個人である申請者としての事実» := fun _ => { «個人申請者の事実» with «外国に住所を有する» := true } }
 
-example : «登録拒否事由» «基準日» «在外個人_代理人なし» := by decide
-example : «第三号該当» «基準日» «在外個人_代理人なし» := by decide
+example : «登録拒否事由» «基準日» «在外個人_代理人なし» «申請者» := by decide
+example : «第三号該当» «基準日» «在外個人_代理人なし» «申請者» := by decide
 
 /-- Facts on the side that does not apply never matter: an individual whose
 "officers" include a disqualified person is not caught by 第二号, and a
 corporation whose individual-side facts say "lives abroad, no agent" is not
 caught by 第三号. -/
-example : ¬ «第二号該当» «基準日»
-    { «前科役員法人» with «人» := «個人» } := by decide
-example : ¬ «第三号該当» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» } := by decide
-example : «登録を拒否されない» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» } := by decide
+example : ¬ «第二号該当» «基準日» { «前科役員法人» with «人としての事実» := fun _ => «個人» } «申請者» := by decide
+example : ¬ «第三号該当» «基準日» { «在外個人_代理人なし» with «人としての事実» := fun _ => «内国法人» } «申請者» := by decide
+example : «登録を拒否されない» «基準日» { «在外個人_代理人なし» with «人としての事実» := fun _ => «内国法人» } «申請者» := by decide
 
 /-- 第三号ロ and 第三号ハ each suffice for an individual. -/
 example : «登録拒否事由» «基準日»
     { «清廉な法人» with
-      «人» := «個人»
-      «個人としての事実» := { «個人申請者の事実» with «業を適正に行えない者として内閣府令で定める者» := true } } := by decide
+      «人としての事実» := fun _ => «個人»
+      «個人である申請者としての事実» := fun _ =>
+        { «個人申請者の事実» with «業を適正に行えない者として内閣府令で定める者» := true } } «申請者» := by decide
 example : «登録拒否事由» «基準日»
     { «清廉な法人» with
-      «人» := «個人»
-      «個人としての事実» := { «個人申請者の事実» with «本人» := «前科のある役員» } } := by decide
-example : «登録を拒否されない» «基準日» { «清廉な法人» with «人» := «個人» } := by decide
+      «人としての事実» := fun _ => «個人»
+      «自然人としての事実» := fun _ => «前科のある役員» } «申請者» := by decide
+example : «登録を拒否されない» «基準日» { «清廉な法人» with «人としての事実» := fun _ => «個人» } «申請者» := by decide
 
 /-- A business relaying payment instructions for depositors is 電子決済等代行業,
 and an unregistered one breaches 52-61-2. -/
@@ -161,14 +178,14 @@ theorem «除外行為は業を構成しない» (x : «行為») (h : «除外�
   exact hyu.2 h
 
 /-- General property: a clean record can only be refused on the non-record grounds. -/
-theorem «処分歴なし法人の拒否事由» (d : Date) (x : «登録申請者»)
-    («h法人» : x.«人».«種別» = .«内国法人»)
-    («h役員» : x.«法人としての事実».«役員» = [])
-    («h処分» : x.«受けた登録取消し処分» = []) («h命令» : x.«受けた廃止命令» = []) («h罰金» : x.«受けた罰金刑» = [])
-    («h虚偽» : x.«申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» = false) :
-    «登録拒否事由» d x ↔ («イ_財産的基礎を有しない» x ∨ «ロ_体制の整備が行われていない» x) := by
+theorem «処分歴なし法人の拒否事由» (d : Date) (w : «登録の申請に関する事実») (p : Ref «民法».«人»)
+    («h法人» : (w.«人としての事実» p).«種別» = .«内国法人»)
+    («h役員» : w.«役員» p = [])
+    («h処分» : w.«受けた登録取消し処分» p = []) («h命令» : w.«受けた廃止命令» p = []) («h罰金» : w.«受けた罰金刑» p = [])
+    («h虚偽» : w.«申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» p = false) :
+    «登録拒否事由» d w p ↔ («イ_財産的基礎を有しない» w p ∨ «ロ_体制の整備が行われていない» w p) := by
   simp [«登録拒否事由», «第五十二条の六十一の五_登録申請書等の重要な虚偽記載等», «第一号該当», «第二号該当», «第三号該当»,
-        «ハ_五年内の登録取消し»,
+        «欠格事由に該当する役員がある», «ハ_五年内の登録取消し»,
         «ニ_五年内の廃止命令», «ホ_五年内の罰金刑», «民法».«法人», «民法».«外国法人», «民法».«個人»,
         «h法人», «h役員», «h処分», «h命令», «h罰金», «h虚偽»]
 
@@ -181,17 +198,18 @@ def «未登録業者» : «者» := { «第五十二条の六十一の二の登
 def «登録業者» : «者» := { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] }
 def «除外された指図伝達» : «行為» := { «指図伝達» with «内閣府令で定める除外行為に該当する» := true }
 
-#vector «登録を拒否されない» «基準日» «清廉な法人»
-#vector «登録拒否事由» «基準日» «清廉な法人»
-#vector «登録拒否事由» «基準日» «前科役員法人»
-#vector «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人»
-#vector «登録拒否事由» «基準日» «外国法人_代表者なし»
-#vector «登録拒否事由» «基準日» «在外個人_代理人なし»
-#vector «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人» := «内国法人» }
-#vector «第二号該当» «基準日» { «前科役員法人» with «人» := «個人» }
-#vector «第三号該当» «基準日» «在外個人_代理人なし»
-#vector «第三号該当» «基準日» { «在外個人_代理人なし» with «人» := «内国法人» }
-#vector «登録を拒否されない» «基準日» { «清廉な法人» with «人» := «個人» }
+#vector «登録を拒否されない» «基準日» «清廉な法人» «申請者»
+#vector «登録拒否事由» «基準日» «清廉な法人» «申請者»
+#vector «登録拒否事由» «基準日» «前科役員法人» «申請者»
+#vector «登録を拒否されない» ⟨2027, 12, 5⟩ «前科役員のみの法人» «申請者»
+#vector «登録拒否事由» «基準日» «外国法人_代表者なし» «申請者»
+#vector «登録拒否事由» «基準日» «在外個人_代理人なし» «申請者»
+#vector «登録を拒否されない» «基準日» { «外国法人_代表者なし» with «人としての事実» := fun _ => «内国法人» } «申請者»
+#vector «第二号該当» «基準日» { «前科役員法人» with «人としての事実» := fun _ => «個人» } «申請者»
+#vector «第三号該当» «基準日» «在外個人_代理人なし» «申請者»
+#vector «第三号該当» «基準日» { «在外個人_代理人なし» with «人としての事実» := fun _ => «内国法人» } «申請者»
+#vector «登録を拒否されない» «基準日» { «清廉な法人» with «人としての事実» := fun _ => «個人» } «申請者»
+#vector «第三号該当» «基準日» { «前科役員法人» with «人としての事実» := fun _ => «個人» } «役員乙»
 #vector «民法».«法人» «内国法人»
 #vector «民法».«法人» «外国法人»
 #vector «民法».«法人» «個人»

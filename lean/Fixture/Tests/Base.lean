@@ -18,6 +18,26 @@ theorem «合格者は受験資格を有する» (x : «受験者») («点» : 
 #vector «受験料» «十九歳»
 #vector «受験料» { «年齢» := 17, «欠格» := false }
 #vector «算術例» 10 2
+
+def «甲» : Ref «者» := ⟨0⟩
+def «乙» : Ref «者» := ⟨1⟩
+def «与信» : «与信の事実» where
+  «年収» := fun p => if p = «甲» then 900 else 0
+  «貸付業者である» := fun p => p = «乙»
+  «した審査» := fun b a => if b = «乙» ∧ a = «甲» then [⟨0⟩] else []
+  «審査で得た額» := fun _ => 250
+  «登録を受けていた» := fun p d => p = «乙» ∧ d ≥ ⟨2020, 4, 1⟩
+
+example : «貸付可能額» «与信» «甲» = 300 := by decide
+example : «審査済み» «与信» «乙» «甲» := by decide
+example : ¬ «審査済み» «与信» «甲» «乙» := by decide
+example : («審査義務» «与信» «乙» «甲»).isSome ∧ («審査義務» «与信» «甲» «乙»).isNone := by decide
+#vector «貸付可能額» «与信» «甲»
+#vector «審査済み» «与信» «乙» «甲»
+#vector «審査済み» «与信» «甲» «乙»
+#vector «審査義務» «与信» «乙» «甲»
+#vector «貸付の日に登録を受けていた» «与信» «乙» ⟨2021, 1, 1⟩
+#vector «貸付の日に登録を受けていた» «与信» «乙» ⟨2019, 1, 1⟩
 #vector «算術例» 2 10
 #vector «ゼロ除算例» 37
 #vector «料金又はゼロ» «十九歳»

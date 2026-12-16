@@ -1,5 +1,8 @@
 import Law.L129AC0000000089.InterestRate
 import Law.L129AC0000000089.Persons
+import Law.L322AC0000000005.Organs
+import Law.L323AC0000000120.Organs
+import Law.L410AC0000000130.Organs
 import Law.L323AC0000000103.Auditors
 import Law.L325AC0000000147.Nationality
 import Law.L336AC0000000159.Art1

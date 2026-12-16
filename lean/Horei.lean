@@ -3,6 +3,7 @@ import Horei.Attr
 import Horei.Rule
 import Horei.Date
 import Horei.Duty
+import Horei.Relation
 import Horei.Check
 import Horei.IR
 import Horei.Vectors

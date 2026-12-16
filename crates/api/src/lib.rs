@@ -69,8 +69,24 @@ use {
     std::collections::BTreeMap,
 };
 
-pub const IR_VERSION: u32 = 3;
+pub const IR_VERSION: u32 = 4;
 pub const SITE_VERSION: u32 = 2;
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AppArg {
+    Ref(u64),
+    Value(String),
+}
+
+impl std::fmt::Display for AppArg {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        return match self {
+            AppArg::Ref(id) => write!(f, "{id}"),
+            AppArg::Value(json) => f.write_str(json),
+        };
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -227,6 +243,8 @@ pub struct DeclExport {
     pub deps: Vec<String>,
     #[serde(default)]
     pub doc: Option<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub entity: bool,
     #[serde(default)]
     pub ir: Option<Decl>,
     #[serde(default)]
@@ -240,6 +258,8 @@ pub struct DeclExport {
     pub provision: Option<Provision>,
     #[serde(default)]
     pub range: Option<(u64, u64)>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub situation: bool,
     #[serde(default)]
     pub source: Option<String>,
     #[serde(default)]
@@ -641,6 +661,15 @@ impl std::fmt::Display for Fact {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FactQuestion {
+    pub arg_names: Vec<Option<String>>,
+    pub args: Vec<(AppArg, Option<String>)>,
+    pub field: FormField,
+    pub records: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FailedTest {
     pub reason: String,
     pub source: String,
@@ -648,6 +677,8 @@ pub struct FailedTest {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Field {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub args: Vec<String>,
     #[serde(default)]
     pub doc: Option<String>,
     pub name: String,
@@ -681,6 +712,11 @@ pub enum FieldKind {
         party: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         term: Option<Term>,
+    },
+    Ref {
+        kind: String,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        party: bool,
     },
 }
 
@@ -752,6 +788,10 @@ impl std::fmt::Display for InputPath {
                 },
                 PathSeg::Index(n) => write!(f, "[{n}]")?,
                 PathSeg::Some => f.write_str("?")?,
+                PathSeg::App(args) => {
+                    let args: Vec<String> = args.iter().map(ToString::to_string).collect();
+                    write!(f, "({})", args.join(","))?
+                },
             }
         }
         return Ok(());
@@ -763,9 +803,33 @@ impl std::str::FromStr for InputPath {
 
     fn from_str(s: &str) -> std::result::Result<Self, String> {
         let mut segs = Vec::new();
-        for part in s.split('.') {
+        let mut parts = Vec::new();
+        let (mut depth, mut quoted, mut escaped, mut start) = (0i32, false, false, 0usize);
+        for (i, c) in s.char_indices() {
+            if quoted {
+                match (escaped, c) {
+                    (true, _) => escaped = false,
+                    (false, '\\') => escaped = true,
+                    (false, '"') => quoted = false,
+                    _ => { },
+                }
+                continue;
+            }
+            match c {
+                '"' => quoted = true,
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                '.' if depth == 0 => {
+                    parts.push(&s[start .. i]);
+                    start = i + 1;
+                },
+                _ => { },
+            }
+        }
+        parts.push(&s[start..]);
+        for part in parts {
             let mut rest = part;
-            let cut = rest.find(['[', '?']).unwrap_or(rest.len());
+            let cut = rest.find(['[', '?', '(']).unwrap_or(rest.len());
             if cut > 0 {
                 segs.push(PathSeg::Field(rest[..cut].to_string()));
             } else if part.is_empty() {
@@ -776,6 +840,44 @@ impl std::str::FromStr for InputPath {
                 if let Some(r) = rest.strip_prefix('?') {
                     segs.push(PathSeg::Some);
                     rest = r;
+                } else if let Some(r) = rest.strip_prefix('(') {
+                    let (mut depth, mut quoted, mut escaped, mut start, mut end) =
+                        (0i32, false, false, 0usize, None);
+                    let mut args = Vec::new();
+                    for (i, c) in r.char_indices() {
+                        if quoted {
+                            match (escaped, c) {
+                                (true, _) => escaped = false,
+                                (false, '\\') => escaped = true,
+                                (false, '"') => quoted = false,
+                                _ => { },
+                            }
+                            continue;
+                        }
+                        match c {
+                            '"' => quoted = true,
+                            '{' | '[' => depth += 1,
+                            '}' | ']' => depth -= 1,
+                            ',' | ')' if depth == 0 => {
+                                let a = &r[start .. i];
+                                if !a.is_empty() {
+                                    args.push(match a.parse::<u64>() {
+                                        Ok(id) => AppArg::Ref(id),
+                                        Err(_) => AppArg::Value(a.to_string()),
+                                    });
+                                }
+                                start = i + 1;
+                                if c == ')' {
+                                    end = Some(i);
+                                    break;
+                                }
+                            },
+                            _ => { },
+                        }
+                    }
+                    let end = end.ok_or_else(|| format!("unclosed ( in {s:?}"))?;
+                    segs.push(PathSeg::App(args));
+                    rest = &r[end + 1..];
                 } else if let Some(r) = rest.strip_prefix('[') {
                     let end = r.find(']').ok_or_else(|| format!("unclosed [ in {s:?}"))?;
                     let n: usize = r[..end].parse().map_err(|e| format!("{e} in {s:?}"))?;
@@ -821,6 +923,7 @@ pub struct Param {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum PathSeg {
+    App(Vec<AppArg>),
     Field(String),
     Index(usize),
     Some,
@@ -912,6 +1015,23 @@ impl Provision {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RelParam {
+    Entity {
+        name: String,
+        kind: String,
+        party: bool,
+    },
+    Situation {
+        name: String,
+        ty: String,
+    },
+    Value {
+        field: FormField,
+    },
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Selection<'a> {
     Conflict(&'a Conflict),
@@ -935,7 +1055,15 @@ pub enum SourceKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TableRow {
+    pub args: Vec<AppArg>,
+    pub value: Value,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Term {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actor: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub context: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1029,6 +1157,9 @@ pub enum Value {
         fields: BTreeMap<String, Value>,
     },
     Some(Box<Value>),
+    Table {
+        rows: Vec<TableRow>,
+    },
     Unknown,
 }
 
