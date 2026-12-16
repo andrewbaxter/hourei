@@ -49,7 +49,8 @@ Rules:
   statutory language it stands for. Inductive constructors may carry plain-data
   arguments; put mutually exclusive alternatives in one inductive. Structures
   and inductives may take type parameters (`structure «組» (α β : Type)`). No
-  functions in fields, no `String`, no `Prop` fields (a proof field stating an
+  functions in fields (except the facts of a situation: see **Persons, organs
+  and the situation**), no `String`, no `Prop` fields (a proof field stating an
   invariant is allowed but never asked). Indices of an indexed family are
   erased from the forms, which then offer every constructor; prefer a
   parameter or a plain field.
@@ -60,17 +61,17 @@ Rules:
     decides it, call the definition. A form built from your structure then asks
     what the definition asks.
   - *Never a second field for a fact that already has one.* A fact about a
-    person, an act or a document belongs to the structure for that subject.
-    Take the existing structure as a parameter or a field (`«人» : «民法».«人»`)
-    instead of restating `«法人である» : Bool` in yours; the same field of the
-    same structure is the same question wherever it is asked.
+    person, an act or a document is a fact of that entity in a situation
+    (below), declared once; extend the situation that has it instead of
+    restating `«法人である» : Bool` in yours. The same fact of the same entity
+    is the same question wherever it is asked.
   - *No two fields that can contradict each other.* Alternatives that exclude
     one another are one enumeration field (`個人 | 内国法人 | 外国法人`), not
     several `Bool`s, so an impossible combination cannot be entered.
-  - *Facts that matter only in one case sit behind that case.* Group them in
-    their own structure (`«法人としての事実»`, `«個人としての事実»`) and guard
-    every use with the case (`«民法».«法人» x.«人» ∧ …`). They are then neither
-    asked nor able to change the result when the case does not apply. Do not
+  - *Facts that matter only in one case sit behind that case.* Guard every
+    use with the case (`«民法».«法人» (w.«人としての事実» p) ∧ …`). They are
+    then neither asked nor able to change the result when the case does not
+    apply. Do not
     use `Option.none` as a false predicate. A value calculation may return
     `none` when the encoded provision defines a known absent/N/A result.
 - **Definitions may return propositions or plain values.** Build them from
@@ -216,6 +217,66 @@ Rules:
   lacks, define a new structure in your module and say so in the header.
 - **No `sorry`, no `native_decide`, no `axiom`, no `unsafe`, no `partial`.**
 
+## Persons, organs and the situation
+
+Law draws boundaries around persons (what one is, has, did) and between them
+(who did what to whom). Encode the situation the way the text describes it: a
+set of **entities**, the **facts** about each, and the **relations** among them.
+Never put a person inside another value. (Background: `plan-relational.md`.)
+
+- **Entities are references.** A person is `Ref «民法».«人»` (people and
+  organizations alike; 個人/法人 is a fact about them). Other things the text
+  treats as individuals that can recur between the same persons — an
+  application, an examination, a 処分, an office — are kinds of their own: a
+  fieldless structure marked `@[entity]`, referred to as `Ref «K»`. An organ
+  that acts (内閣総理大臣, 金融庁長官, a 財務局長) is `Ref «国家行政組織法».«行政機関»`;
+  an organ is not a person.
+- **Named entities are constants.** What a statute names — an organ, a power
+  (権限) it confers — is a cited constant with its term:
+  `@[provision "52_61_5/1", term "登録を拒否する権限" …] def «…の権限» : Ref «権限» := named% "銀行法第五十二条の六十一の五第一項の登録の拒否"`.
+  `named%` gives it the same identity in every situation. An organ is declared
+  in the module of the law that establishes it (a placeholder module like
+  `Law/L322AC0000000005/Organs.lean` until that law is encoded).
+- **Facts live in a situation.** A `@[situation]` structure's fields are facts,
+  each a function of the entities it is about: about one person
+  (`«財産的基礎を有する» : Ref «民法».«人» → Bool`), between several
+  (`«親会社である» : Ref 人 → Ref 人 → Bool`), introducing others
+  (`«役員» : Ref 人 → List (Ref 人)`: the complete set, as the text means it),
+  or of a person at a time (`«登録を受けていた» : Ref 人 → Date → Bool`). Name
+  the arguments when a fact has several (`(«権限» : Ref «権限») → («権限に係る者» : Ref 人) → …`);
+  the forms show the names. A fact may return a record describing the one
+  person it is about if the record holds no other person (`Ref 人 → «自然人»`);
+  any other person inside a value is an error. A value about no one (a date the
+  rule is judged at, a ratio the minister sets) is not a fact: it is a rule
+  parameter. A fact must not share its name with a kind used in the same
+  situation.
+- **Situations compose.** A rule that needs the facts of several provisions
+  takes a situation that `extends` theirs and passes the parent on
+  (`w.«to登録の申請に関する事実»`). Declare each fact once, in the module of
+  the provision that first needs it.
+- **Rules take the situation and the entities they are about.**
+  `def «登録拒否事由» («基準日» : Date) (w : «登録の申請に関する事実») («登録申請者» : Ref «民法».«人») : Prop`.
+  Name an entity parameter by its role's term: the forms list it as a party
+  (「A — 登録申請者」) and the `party` check accepts it. A role is a definition
+  the rule checks of a person, never a type. Reach other persons through facts
+  (`∃ r ∈ w.«役員» p, «役員の欠格» 基準日 (w.«自然人としての事実» r)`). An
+  inductive that names an event of another provision carries the entity
+  (`| «停止命令» («業者» : Ref «民法».«人») …`), not that provision's facts.
+- **Who does what.** When the term of a fact or definition has a statutory
+  subject other than the entity it is asked of, record it:
+  `term "登録を拒否した" actor "内閣総理大臣"` (asked of the applicant; the
+  minister refuses). The forms then ask 「Aについて、内閣総理大臣が登録を拒否したか。」.
+- **Duties name both sides.** A duty is `Option (Duty «民法».«人» «国家行政組織法».«行政機関»)`:
+  `some { obligor, owedTo, deadline }`, each side `.person r`, `.organ o` or
+  `.none` (owed to no one in particular). The obligor of a power the 行政庁
+  exercises is the organ competent for it, from the rules on delegation
+  (銀行法 第五十九条: `«権限を行う行政機関» w «…の権限» 申請者`), not the organ the
+  sentence names.
+- **Tests** build a situation with functions and decide as before:
+  `def «申請者» : Ref «民法».«人» := ⟨0⟩`,
+  `def «清廉な法人» : «登録の申請に関する事実» where «役員» := fun p => if p = «申請者» then [⟨1⟩] else [] …`,
+  variants with `{ w with «f» := fun … }`. Vectors take the same arguments.
+
 ## Dates, periods, duties and sanctions
 
 Periods follow the Civil Code (民法 第百四十条〜第百四十三条) unless the statute
@@ -239,10 +300,11 @@ day, months and years run by the calendar, and a period ends the day before the
   行政機関の休日に関する法律 第二条 for filings with an authority) moves a
   deadline off a holiday; the holiday list is an input on the facts structure.
 
-**Duties** (「…しなければならない」) are cited definitions from the facts to
-`Option Deadline`: `none` when the duty does not arise, `some d` when it does.
-Who owes it, to whom and what act it requires are in the citation, `@[term]`
-and docstring. Deadlines:
+**Duties** (「…しなければならない」) are cited definitions from the situation and
+its parties to `Option (Duty «民法».«人» «国家行政組織法».«行政機関»)` (see **Persons,
+organs and the situation**): `none` when the duty does not arise, `some` with the
+obligor, the one it is owed to and the deadline when it does. What act it
+requires is in the citation, `@[term]` and docstring. Deadlines:
 
 - `Deadline.within event p` — 「…の日から三十日以内に」 (`.days 30`): performed
   on or after the event and by the period's last day; an act before the event
@@ -284,12 +346,16 @@ import Law
 open Horei «銀行法»
 
 -- concrete cases, each with a docstring saying which provision it exercises
-def «…» : «登録申請者» := { … }
-example : «登録拒否事由» ⟨2026, 12, 4⟩ «…» := by decide
-example : ¬ «登録拒否事由» ⟨2026, 12, 4⟩ «…» := by decide
+def «申請者» : Ref «民法».«人» := ⟨0⟩
+def «清廉な法人» : «登録の申請に関する事実» where
+  «人としての事実» := fun _ => { «種別» := .«内国法人» }
+  … -- every fact, as a function of the persons
+example : ¬ «登録拒否事由» ⟨2026, 12, 4⟩ «清廉な法人» «申請者» := by decide
+example : «登録拒否事由» ⟨2026, 12, 4⟩
+    { «清廉な法人» with «受けた罰金刑» := fun _ => [⟨⟨2024, 1, 1⟩⟩] } «申請者» := by decide
 
 -- the same cases recorded for the interpreter
-#vector «登録拒否事由» ⟨2026, 12, 4⟩ «…»
+#vector «登録拒否事由» ⟨2026, 12, 4⟩ «清廉な法人» «申請者»
 ```
 
 Rules: at least one positive and one negative case per top-level predicate; one
@@ -382,7 +448,14 @@ and shows the parse). Each finding is reported as a build problem:
 - `obligors` — a duty on several persons (「銀行及び電子決済等代行業者は」) is a
   duty for each.
 - `duty-form` — a 「…しなければならない」 provision has a cited definition
-  returning `Option Deadline`.
+  returning `Option (Duty …)`.
+- `embedded-person` — no structure or inductive holds a person as a value
+  (a person's own `@[party]` record holding no other person may be a fact of
+  that person alone).
+- `situation-only-facts` — every field of a situation is a fact of some entity
+  (a function of `Ref`s), and a rule that takes a situation takes persons only
+  as `Ref`, never inside another parameter.
+- `term-text` — a term, its `paraphrase` and its `actor` are in the cited text.
 - `holiday` — a filing with an authority within a number of days rolls its
   last day off the authority's holidays (`Date.rollForward`).
 - `field-is-defined`, `duplicate-field`, `duplicate-definition` — a field

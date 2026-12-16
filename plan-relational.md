@@ -404,3 +404,25 @@ A's officers are answered, and asks B's disqualification facts of B; the
 - A fact read through a person-free record (`«人としての事実»` › 種別) is asked
   under "About: 人としての事実 of A"; acceptable, but the record's own label is
   encoding vocabulary, not statute.
+
+## Step 3: the migration (started 2026-12-16)
+
+Converting in place breaks every user of a converted record at once (the pilot
+had to pull in four other articles for one). So the corpus is **re-encoded
+into a parallel tree**, article by article in dependency order, the way it was
+first translated:
+
+- `lean/LawR/` (library `LawR`) and `lean/TestsR/` hold the new encoding; the
+  old `lean/Law/` keeps building and serving until the new tree is complete.
+  Placeholders (民法 persons, organs) and the pilot modules are copied in first.
+- Each task is one module of the old tree, re-encoded per the guide's
+  **Persons, organs and the situation**, with the old module as the reference
+  for readings, terms and citations, and its tests ported (every case and
+  vector kept). Cross-module structures dissolve into situation facts declared
+  once, in the module of the provision that first needs them.
+- The dispatcher (`tx/rel.py`, brief `tx/WORKER-REL.md`) orders tasks by the
+  old import graph (definitions first), with the placeholder mechanism for
+  cycles, per-worker build trees, and check/integrate against `LawR`.
+- When every task is integrated: delete `lean/Law`, rename `LawR`→`Law` and
+  `TestsR`→`Tests`, remove `@[party]`/`@[aspect]`/`party-duplicate` and the
+  explorer's tree-form party code, rebuild, regenerate content.
