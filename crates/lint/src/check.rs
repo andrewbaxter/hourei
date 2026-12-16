@@ -574,6 +574,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     }
                 },
                 ty if is_situation(ty) => { },
+                Ty::List { elem } if matches!(&**elem, Ty::Named { name, .. } if name == "Horei.Ref") => { },
                 _ => add(
                     "situation-only-facts",
                     &at(d),
@@ -1211,7 +1212,9 @@ fn reaches_person(export: &Export, ty: &Ty, top_ok: bool) -> Option<String> {
                 if name == "Horei.Ref" {
                     continue;
                 }
-                todo.extend(args.iter().map(|a| (a, false)));
+                if name != "Horei.Duty" && name != "Horei.Party" {
+                    todo.extend(args.iter().map(|a| (a, false)));
+                }
                 let d = export.decl(name);
                 if d.is_some_and(|x| x.party) && !top {
                     return Some(name.clone());
