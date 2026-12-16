@@ -1812,7 +1812,9 @@ impl<'a> Interpreter<'a> {
                     party: party,
                 });
             }
-            return Ok(RelParam::Value { field: self.field(&p.name, None, None, &p.ty, &mut Vec::new())? });
+            return Ok(
+                RelParam::Value { field: Box::new(self.field(&p.name, None, None, &p.ty, &mut Vec::new())?) },
+            );
         }).collect::<Result<Vec<_>>>().map(Some);
     }
 
@@ -2937,7 +2939,7 @@ impl<'a> Interpreter<'a> {
         return Ok(operand(&mut values));
     }
 
-    pub fn situation_facts(&self, ty: &str) -> Vec<(Vec<(String, String)>, Fact, Vec<String>)> {
+    pub fn situation_facts(&self, ty: &str) -> Vec<SituationFact> {
         let mut out = Vec::new();
         let mut todo: Vec<(String, Vec<(String, String)>)> = vec![(ty.to_string(), Vec::new())];
         while let Some((tn, prefix)) = todo.pop() {
@@ -2951,10 +2953,14 @@ impl<'a> Interpreter<'a> {
                 match &f.ty {
                     Ty::Fn { params, .. } => {
                         let kinds = params.iter().filter_map(|p| self.ref_kind(p).map(|k| k.0)).collect();
-                        out.push((path, Fact {
-                            owner: tn.clone(),
-                            field: f.name.clone(),
-                        }, kinds));
+                        out.push(SituationFact {
+                            path: path,
+                            fact: Fact {
+                                owner: tn.clone(),
+                                field: f.name.clone(),
+                            },
+                            kinds: kinds,
+                        });
                     },
                     Ty::Named { name, .. } if self.index.get(name.as_str()).is_some_and(|d| d.situation) => {
                         todo.push((name.clone(), path));
@@ -3070,6 +3076,12 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
+
+pub struct SituationFact {
+    pub fact: Fact,
+    pub kinds: Vec<String>,
+    pub path: Vec<(String, String)>,
+}
 
 fn truth(v: &Val) -> Result<Option<bool>> {
     return match v {

@@ -1028,7 +1028,7 @@ pub enum RelParam {
         ty: String,
     },
     Value {
-        field: FormField,
+        field: Box<FormField>,
     },
 }
 
