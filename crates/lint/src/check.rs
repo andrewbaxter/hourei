@@ -522,6 +522,28 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let at = |d: &DeclExport| path_of(d).map(|(_, p)| p).unwrap_or_else(|| module.to_owned());
     let is_situation =
         |ty: &Ty| matches!(ty, Ty::Named { name, .. } if export.decl(name).is_some_and(|x| x.situation));
+    for d in mine.iter().filter(|d| !d.situation) {
+        let tys: Vec<(&str, &Ty)> = match &d.ir {
+            Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| (f.name.as_str(), &f.ty)).collect(),
+            Some(Decl::Enum { ctors, .. }) => ctors
+                .iter()
+                .flat_map(|c| c.fields.iter().map(|p| (p.name.as_str(), &p.ty)))
+                .collect(),
+            _ => continue,
+        };
+        for (field, ty) in tys {
+            if let Some(p) = reaches_person(export, ty, false) {
+                add(
+                    "embedded-person",
+                    &at(d),
+                    format!(
+                        "«{field}» of «{}» holds {p}, a person, as a value; a person is an entity: refer to them with `Ref` and state what is known of them as facts of a situation.",
+                        short(&d.name)
+                    ),
+                );
+            }
+        }
+    }
     for d in mine.iter().filter(|d| d.situation) {
         let Some(Decl::Structure { fields, .. }) = &d.ir else {
             continue
