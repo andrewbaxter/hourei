@@ -1,4 +1,6 @@
 import Horei
+import Law.L129AC0000000089.Persons
+import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 
 /-! # 銀行法 第一条（目的）
@@ -10,6 +12,14 @@ import Law.L356AC0000000059.Art2
   とし、後の規定が「この法律の目的に照らし」等で参照できるようにする。
 * 第二項はこの法律を運用する者（内閣総理大臣その他の行政機関）の義務であり、期限の定めのない継続的な義務
   （`.continuing`）とする。配慮したかは判断を要する入力とする。
+
+関係による符号化（`Horei.Relation`）:
+* 目的に照らして判断される一の措置・解釈は実体（`«第一条_目的に照らした判断»`）であり、それがこの法律の目的に
+  適うかはその判断についての事実とする（割賦販売法第一条と同じ形）。
+* 一の運用（処分その他の措置）は実体（`«第一条_この法律の運用»`）であり、それをする行政機関
+  （`«第一条_運用をする行政機関»`）が第二項の義務を負う（`.organ`）。義務は特定の者に対して負うものではない
+  （`owedTo := .none`）。配慮したかはその運用についての事実とする。旧符号化は期限のみ（`Option Deadline`）を
+  返していたが、義務者を示す `Option (Duty …)` とする。
 -/
 
 open Horei
@@ -18,46 +28,60 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
-/-! ## 第一項 -/
+/-! ## 実体と事実 -/
 
-/-- 第一項: 目的に照らした判断の対象（ある措置・解釈）。 -/
-@[provision "1/1"]
+/-- 第一項: 目的に照らして判断される一の措置又は解釈。 -/
+@[provision "1/1", entity]
 structure «第一条_目的に照らした判断» where
+  deriving Repr, DecidableEq
+
+/-- 第二項: この法律の一の運用（内閣総理大臣その他の行政機関による処分その他の措置）。 -/
+@[provision "1/2", entity]
+structure «第一条_この法律の運用» where
+  deriving Repr, DecidableEq
+
+/-- 第一条の判断に必要な、目的に照らした判断と、この法律の運用に関する事実。 -/
+@[provision "1", situation]
+structure «第一条の事実» where
   /-- 第一項: この法律は、銀行の業務の公共性にかんがみ、信用を維持し、預金者等の保護を確保するとともに金融の
   円滑を図るため、銀行の業務の健全かつ適切な運営を期し、もつて国民経済の健全な発展に資することを目的とする。
   当該措置・解釈がこの目的に適うか（判断を要する。）。 -/
-  «第一条_この法律の目的に適う» : Bool
-  deriving Repr, DecidableEq
+  «第一条_この法律の目的に適う» : Ref «第一条_目的に照らした判断» → Bool
+  /-- 第二項: その運用をする行政機関（この法律を運用する者）。 -/
+  «第一条_運用をする行政機関» : Ref «第一条_この法律の運用» → Ref «国家行政組織法».«行政機関»
+  /-- 第二項: 当該運用に当たつて、銀行の業務の運営についての自主的な努力を尊重するよう配慮したか（判断を
+  要する。）。 -/
+  «第一条_銀行の自主的な努力を尊重するよう配慮した» : Ref «第一条_この法律の運用» → Bool
+attribute [provision "1/2", term "この法律の運用" paraphrase "この法律の運用に当たつては" en "administration of this Act"] «銀行法».«第一条の事実».«第一条_運用をする行政機関»
+attribute [provision "1/2", term "銀行の業務の運営についての自主的な努力を尊重するよう配慮した" paraphrase "銀行の業務の運営についての自主的な努力を尊重するよう配慮しなければならない" en "has had regard to respecting banks' voluntary efforts in managing their business"] «銀行法».«第一条の事実».«第一条_銀行の自主的な努力を尊重するよう配慮した»
+
+/-! ## 第一項 -/
 
 /-- 第一項: この法律は、銀行の業務の公共性にかんがみ、信用を維持し、預金者等の保護を確保するとともに金融の
 円滑を図るため、銀行の業務の健全かつ適切な運営を期し、もつて国民経済の健全な発展に資することを目的とする。 -/
 @[provision "1/1", term "この法律の目的に適う" paraphrase "国民経済の健全な発展に資することを目的とする" en "is consistent with the purpose of this Act" status "open"]
-def «銀行法の目的に適う» (x : «第一条_目的に照らした判断») : Prop := x.«第一条_この法律の目的に適う» = true
+def «銀行法の目的に適う» (w : «第一条の事実») (x : Ref «第一条_目的に照らした判断») : Prop :=
+  w.«第一条_この法律の目的に適う» x = true
 
-instance (x : «第一条_目的に照らした判断») : Decidable («銀行法の目的に適う» x) := by
+instance (w : «第一条の事実») (x : Ref «第一条_目的に照らした判断») : Decidable («銀行法の目的に適う» w x) := by
   unfold «銀行法の目的に適う»; infer_instance
 
 /-! ## 第二項 -/
 
-/-- 第二項: この法律の運用（内閣総理大臣その他の行政機関による処分その他の措置）に関する事実。 -/
-@[provision "1/2"]
-structure «第一条_この法律の運用» where
-  /-- 当該運用に当たつて、銀行の業務の運営についての自主的な努力を尊重するよう配慮したか（判断を要する。）。 -/
-  «第一条_銀行の自主的な努力を尊重するよう配慮した» : Bool
-  deriving Repr, DecidableEq
-attribute [provision "1/2", term "銀行の業務の運営についての自主的な努力を尊重するよう配慮した" paraphrase "銀行の業務の運営についての自主的な努力を尊重するよう配慮しなければならない" en "has had regard to respecting banks' voluntary efforts in managing their business"] «銀行法».«第一条_この法律の運用».«第一条_銀行の自主的な努力を尊重するよう配慮した»
-
 /-- 第二項: この法律の運用に当たつては、銀行の業務の運営についての自主的な努力を尊重するよう配慮しなければ
-ならない。この法律を運用する者が運用の間を通じて負う期限の定めのない義務。 -/
+ならない。その運用をする行政機関が運用の間を通じて負う期限の定めのない義務（特定の者に対して負うものでは
+ない。）。 -/
 @[provision "1/2", term "銀行の業務の運営についての自主的な努力を尊重するよう配慮しなければならない" en "duty to have regard to respecting banks' voluntary efforts in managing their business"]
-def «第一条第二項の配慮義務» (_x : «第一条_この法律の運用») : Option Deadline := some .continuing
+def «第一条第二項の配慮義務» (w : «第一条の事実») («運用» : Ref «第一条_この法律の運用») :
+    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
+  some { obligor := .organ (w.«第一条_運用をする行政機関» «運用»), owedTo := .none, deadline := .continuing }
 
 /-- 第二項の義務を満たす: 銀行の業務の運営についての自主的な努力を尊重するよう配慮した（判断を要する。）。 -/
 @[provision "1/2", term "銀行の業務の運営についての自主的な努力を尊重するよう配慮した" paraphrase "自主的な努力を尊重するよう配慮しなければならない" en "had regard to respecting banks' voluntary efforts in managing their business" status "open"]
-def «第一条第二項の配慮義務を満たす» (x : «第一条_この法律の運用») : Prop :=
-  ∀ _d ∈ («第一条第二項の配慮義務» x).toList, x.«第一条_銀行の自主的な努力を尊重するよう配慮した» = true
+def «第一条第二項の配慮義務を満たす» (w : «第一条の事実») («運用» : Ref «第一条_この法律の運用») : Prop :=
+  ∀ _d ∈ («第一条第二項の配慮義務» w «運用»).toList, w.«第一条_銀行の自主的な努力を尊重するよう配慮した» «運用» = true
 
-instance (x : «第一条_この法律の運用») : Decidable («第一条第二項の配慮義務を満たす» x) := by
+instance (w : «第一条の事実») (x : Ref «第一条_この法律の運用») : Decidable («第一条第二項の配慮義務を満たす» w x) := by
   unfold «第一条第二項の配慮義務を満たす»; infer_instance
 
 end «銀行法»

@@ -7,10 +7,14 @@ import Law.L356AC0000000059.Art52_61_6
 # Tests for the Banking Act encoding
 
 Concrete applicants run through the encoded rules with `decide`, a few general
-properties proven, then the corpus-wide checks and the export.
+properties proven, then the corpus-wide checks and the export. Relational
+encoding: persons are `Ref «民法».«人»`, acts of 電子決済等代行業 are `Ref «行為»`,
+and every fact is a function of them in a situation.
 -/
 
 open Horei «銀行法»
+
+namespace «Tests_Banking»
 
 /-- A clean domestic corporation applying on 2026-12-04. -/
 def «基準日» : Date := ⟨2026, 12, 4⟩
@@ -28,16 +32,20 @@ def «清廉な役員» : «自然人» := {
 def «内国法人» : «民法».«人» := { «種別» := .«内国法人» }
 def «外国法人» : «民法».«人» := { «種別» := .«外国法人» }
 def «個人» : «民法».«人» := { «種別» := .«個人» }
+def «人格のない社団» : «民法».«人» := { «種別» := .«法人でない社団又は財団» }
 
 /-- The terms other instruments borrow partition a person's kind. -/
 example : «民法».«法人» «内国法人» ∧ ¬ «民法».«外国法人» «内国法人» ∧ ¬ «民法».«個人» «内国法人» := by decide
 example : «民法».«法人» «外国法人» ∧ «民法».«外国法人» «外国法人» ∧ ¬ «民法».«個人» «外国法人» := by decide
 example : ¬ «民法».«法人» «個人» ∧ ¬ «民法».«外国法人» «個人» ∧ «民法».«個人» «個人» := by decide
+/-- An association without legal personality is neither an individual nor a corporation. -/
+example : ¬ «民法».«法人» «人格のない社団» ∧ ¬ «民法».«個人» «人格のない社団» := by decide
 
-/-- 個人 is exactly "not a 法人", and a 外国法人 is always a 法人: the contradictory
-answers a flat pair of yes/no inputs allowed cannot be written down. -/
-theorem «個人は法人でない» (p : «民法».«人») : «民法».«個人» p ↔ ¬ «民法».«法人» p := by
-  cases p with | mk k => cases k <;> simp [«民法».«個人», «民法».«法人»]
+/-- An individual is never a 法人, and a 外国法人 is always a 法人: the contradictory
+answers a flat pair of yes/no inputs allowed cannot be written down. (The converse
+of the first no longer holds: a 法人でない社団又は財団 is neither.) -/
+theorem «個人は法人でない» (p : «民法».«人») (h : «民法».«個人» p) : ¬ «民法».«法人» p := by
+  cases p with | mk k => cases k <;> simp_all [«民法».«個人», «民法».«法人»]
 
 theorem «外国法人は法人» (p : «民法».«人») (h : «民法».«外国法人» p) : «民法».«法人» p := by
   unfold «民法».«外国法人» at h; unfold «民法».«法人»; exact Or.inr h
@@ -45,8 +53,7 @@ theorem «外国法人は法人» (p : «民法».«人») (h : «民法».«外
 def «個人申請者の事実» : «個人である申請者の事実» := {
   «外国に住所を有する» := false
   «日本における代理人を定めている» := false
-  «業を適正に行えない者として内閣府令で定める者» := false
-  «本人» := «清廉な役員» }
+  «業を適正に行えない者として内閣府令で定める者» := false }
 
 /-! ### 登録の拒否（関係による符号化）
 
@@ -139,43 +146,73 @@ example : «登録拒否事由» «基準日»
       «自然人としての事実» := fun _ => «前科のある役員» } «申請者» := by decide
 example : «登録を拒否されない» «基準日» { «清廉な法人» with «人としての事実» := fun _ => «個人» } «申請者» := by decide
 
+/-! ### 電子決済等代行業（第二条第二十一項）と登録（第五十二条の六十一の二）
+
+The business is a person's; what it does is a list of acts, each an entity
+with its own facts. -/
+
+/-- The business operator. -/
+def «業者» : Ref «民法».«人» := ⟨0⟩
+/-- Relaying payment instructions for depositors. -/
+def «指図伝達» : Ref «行為» := ⟨0⟩
+/-- The same relay, but carved out by the ordinance. -/
+def «除外された指図伝達» : Ref «行為» := ⟨1⟩
+
+/-- A business relaying payment instructions for depositors, unregistered; the
+second act is the same relay but excluded by the ordinance. Each case below sets
+the facts of the act it examines. -/
+def «代行の事実» : «電子決済等代行業の事実» where
+  «人としての事実» := fun _ => «内国法人»
+  «組織の形態» := fun _ => .«株式会社»
+  «総株主又は総出資者の議決権の数» := fun _ => 0
+  «特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数» := fun _ => 0
+  «営む行為» := fun _ => [«指図伝達»]
+  «委託をした者の別» := fun _ => .«預金者»
+  «電子情報処理組織を使用する» := fun _ => true
+  «為替取引の指図の伝達を受け銀行に伝達する» := fun _ => true
+  «指図の内容のみの伝達である» := fun _ => false
+  «内容のみの伝達が内閣府令で定める方法による» := fun _ => false
+  «口座情報を銀行から取得し預金者等に提供する» := fun _ => false
+  «内閣府令で定める除外行為に該当する» := fun x => x == «除外された指図伝達»
+  «第五十二条の六十一の二の登録を受けている» := fun _ => false
+  «第五十二条の六十一の十九の認定を受けている» := fun _ => false
+
 /-- A business relaying payment instructions for depositors is 電子決済等代行業,
 and an unregistered one breaches 52-61-2. -/
-def «指図伝達» : «行為» := {
-  «委託者» := .«預金者»
-  «電子情報処理組織を使用する» := true
-  «為替取引の指図の伝達を受け銀行に伝達する» := true
-  «指図の内容のみの伝達である» := false
-  «内容のみの伝達が内閣府令で定める方法による» := false
-  «口座情報を銀行から取得し預金者等に提供する» := false
-  «内閣府令で定める除外行為に該当する» := false }
-
-example : «電子決済等代行業» [«指図伝達»] := by decide
-example : ¬ «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := false, «営む行為» := [«指図伝達»] } := by decide
-example : «登録義務を満たす» { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] } := by decide
+example : «電子決済等代行業» «代行の事実» «業者» := by decide
+example : ¬ «登録義務を満たす» «代行の事実» «業者» := by decide
+example : «登録義務を満たす» { «代行の事実» with «第五十二条の六十一の二の登録を受けている» := fun _ => true } «業者» := by
+  decide
 
 /-- Relaying only the content of an instruction counts only by the ordinance's
 method; when the whole instruction is relayed the method is not asked. -/
-example : ¬ «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true } := by decide
-example : «第一号行為» { «指図伝達» with
-    «指図の内容のみの伝達である» := true, «内容のみの伝達が内閣府令で定める方法による» := true } := by decide
+example : ¬ «第一号行為» { «代行の事実» with «指図の内容のみの伝達である» := fun _ => true } «指図伝達» := by decide
+example : «第一号行為» { «代行の事実» with
+    «指図の内容のみの伝達である» := fun _ => true
+    «内容のみの伝達が内閣府令で定める方法による» := fun _ => true } «指図伝達» := by decide
 
 /-- A depositor is also a 預金者等: one answer serves both items, and an
 installment-savings-only customer reaches item (ii) but not item (i). -/
-example : «預金者等の委託を受けている» «指図伝達» := by decide
-example : ¬ «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» } := by decide
-example : «第二号行為» { «指図伝達» with
-    «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true } := by decide
+example : «預金者等の委託を受けている» «代行の事実» «指図伝達» := by decide
+example : ¬ «第一号行為» { «代行の事実» with «委託をした者の別» := fun _ => .«定期積金等のみの預金者等» } «指図伝達» := by
+  decide
+example : «第二号行為» { «代行の事実» with
+    «委託をした者の別» := fun _ => .«定期積金等のみの預金者等»
+    «口座情報を銀行から取得し預金者等に提供する» := fun _ => true } «指図伝達» := by decide
 
 /-- The ordinance carve-out removes an act from the definition. -/
-example : ¬ «電子決済等代行業» [{ «指図伝達» with «内閣府令で定める除外行為に該当する» := true }] := by decide
+example : ¬ «電子決済等代行業» { «代行の事実» with «営む行為» := fun _ => [«除外された指図伝達»] } «業者» := by decide
+
+/-- Relational: the business is the operator's. Another person of the same
+situation who performs none of the acts is not in the business. -/
+example : ¬ «電子決済等代行業» { «代行の事実» with
+    «営む行為» := fun p => if p = «業者» then [«指図伝達»] else [] } ⟨5⟩ := by decide
 
 /-- General property: the carve-out never creates liability. -/
-theorem «除外行為は業を構成しない» (x : «行為») (h : «除外行為» x) : ¬ «電子決済等代行業» [x] := by
+theorem «除外行為は業を構成しない» (w : «電子決済等代行業の事実») (p : Ref «民法».«人»)
+    (h : ∀ x ∈ w.«営む行為» p, «除外行為» w x) : ¬ «電子決済等代行業» w p := by
   intro ⟨y, hy, hyu⟩
-  simp at hy
-  subst hy
-  exact hyu.2 h
+  exact hyu.2 (h y hy)
 
 /-- General property: a clean record can only be refused on the non-record grounds. -/
 theorem «処分歴なし法人の拒否事由» (d : Date) (w : «登録の申請に関する事実») (p : Ref «民法».«人»)
@@ -194,9 +231,8 @@ theorem «処分歴なし法人の拒否事由» (d : Date) (w : «登録の申�
 The same cases as above, recorded as data so the interpreter can be checked
 against Lean's evaluation. -/
 
-def «未登録業者» : «者» := { «第五十二条の六十一の二の登録を受けている» := false, «営む行為» := [«指図伝達»] }
-def «登録業者» : «者» := { «第五十二条の六十一の二の登録を受けている» := true, «営む行為» := [«指図伝達»] }
-def «除外された指図伝達» : «行為» := { «指図伝達» with «内閣府令で定める除外行為に該当する» := true }
+def «登録業者の事実» : «電子決済等代行業の事実» :=
+  { «代行の事実» with «第五十二条の六十一の二の登録を受けている» := fun _ => true }
 
 #vector «登録を拒否されない» «基準日» «清廉な法人» «申請者»
 #vector «登録拒否事由» «基準日» «清廉な法人» «申請者»
@@ -213,20 +249,23 @@ def «除外された指図伝達» : «行為» := { «指図伝達» with «�
 #vector «民法».«法人» «内国法人»
 #vector «民法».«法人» «外国法人»
 #vector «民法».«法人» «個人»
+#vector «民法».«法人» «人格のない社団»
 #vector «民法».«外国法人» «内国法人»
 #vector «民法».«外国法人» «外国法人»
 #vector «民法».«個人» «個人»
 #vector «民法».«個人» «外国法人»
-#vector «電子決済等代行業» [«指図伝達»]
-#vector «電子決済等代行業» [«除外された指図伝達»]
-#vector «電子決済等代行業» []
-#vector «登録義務を満たす» «未登録業者»
-#vector «登録義務を満たす» «登録業者»
-#vector «第一号行為» «指図伝達»
-#vector «第二号行為» «指図伝達»
-#vector «第一号行為» { «指図伝達» with «指図の内容のみの伝達である» := true }
-#vector «第一号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等» }
-#vector «第二号行為» { «指図伝達» with «委託者» := .«定期積金等のみの預金者等», «口座情報を銀行から取得し預金者等に提供する» := true }
+#vector «電子決済等代行業» «代行の事実» «業者»
+#vector «電子決済等代行業» { «代行の事実» with «営む行為» := fun _ => [«除外された指図伝達»] } «業者»
+#vector «電子決済等代行業» { «代行の事実» with «営む行為» := fun _ => [] } «業者»
+#vector «登録義務を満たす» «代行の事実» «業者»
+#vector «登録義務を満たす» «登録業者の事実» «業者»
+#vector «第一号行為» «代行の事実» «指図伝達»
+#vector «第二号行為» «代行の事実» «指図伝達»
+#vector «第一号行為» { «代行の事実» with «指図の内容のみの伝達である» := fun _ => true } «指図伝達»
+#vector «第一号行為» { «代行の事実» with «委託をした者の別» := fun _ => .«定期積金等のみの預金者等» } «指図伝達»
+#vector «第二号行為» { «代行の事実» with
+  «委託をした者の別» := fun _ => .«定期積金等のみの預金者等»
+  «口座情報を銀行から取得し預金者等に提供する» := fun _ => true } «指図伝達»
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«銀行法の登録の取消し», ⟨2022, 1, 1⟩⟩]
 #vector «ハ_五年内の登録取消し» «基準日» [⟨.«外国法令による同種の登録の取消し», ⟨2021, 12, 4⟩⟩]
 -- 民法 第百四十条・第百四十三条: five years from 4 December 2021 run from the
@@ -249,3 +288,5 @@ def «完全な法人申請書» : «登録申請書» := {
 #vector «登録申請書が要件を満たす» «外国法人» { «完全な法人申請書» with «定款及び登記事項証明書を添付» := false }
 #vector «登録申請書が要件を満たす» «個人» { «完全な法人申請書» with «役員の氏名を記載» := false, «定款及び登記事項証明書を添付» := false }
 #vector «登録申請書が要件を満たす» «内国法人» { «完全な法人申請書» with «内閣府令で定める書類を添付» := false }
+
+end «Tests_Banking»

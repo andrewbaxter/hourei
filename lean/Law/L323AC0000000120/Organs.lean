@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Persons
 
 /-!
 # 国家行政組織法 — 行政機関: placeholder
@@ -27,5 +28,12 @@ instrument "323AC0000000120" "" "法律" "国家行政組織法"
 @[provision "3", entity, term "行政機関" en "administrative organ" status "external"]
 structure «行政機関» where
   deriving Repr, DecidableEq
+
+
+/-- 行政機関の職員に関する事実。「当該職員」に課される義務（身分を示す証明書の携帯・提示 …）は、その職員（人）が負う。 -/
+@[provision "3", situation]
+structure «行政機関の職員の事実» where
+  /-- その者（人）がその行政機関の職員であるか。 -/
+  «職員である» : («職員» : Ref «民法».«人») → («行政機関» : Ref «行政機関») → Bool := fun _ _ => false
 
 end «国家行政組織法»
