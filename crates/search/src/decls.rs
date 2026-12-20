@@ -33,7 +33,7 @@ use {
 };
 
 pub const FACTS: &str = "decls/facts.json";
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 3;
 pub const PAGE_BYTES: usize = 64 << 10;
 pub const PAGES: &str = "decls/pages.bin";
 pub const ROOT: &str = "decls/root.json";
@@ -45,25 +45,6 @@ pub fn build(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>) -> Files {
 }
 
 pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_bytes: usize) -> Files {
-    fn strings<'v>(v: &'v serde_json::Value, out: &mut BTreeSet<&'v str>) {
-        match v {
-            serde_json::Value::String(s) => {
-                out.insert(s);
-            },
-            serde_json::Value::Array(a) => {
-                for x in a {
-                    strings(x, out);
-                }
-            },
-            serde_json::Value::Object(o) => {
-                for x in o.values() {
-                    strings(x, out);
-                }
-            },
-            _ => { },
-        }
-    }
-
     let mut by_name: BTreeMap<&str, &DeclExport> = BTreeMap::new();
     for d in &export.decls {
         by_name.insert(d.name.as_str(), d);
@@ -94,10 +75,38 @@ pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_
         page.clear();
     };
     for (&name, &d) in &by_name {
-        let refs = {
-            let ir = serde_json::to_value(&d.ir).expect("IR serializes");
+        let mut stored = Stored {
+            refs: Vec::new(),
+            used_by: used_by.get(name).cloned().unwrap_or_default(),
+            values: Vec::new(),
+            vectors: vectors.get(name).cloned().unwrap_or_default(),
+            decl: d.clone(),
+        };
+        stored.values = horei_api::hash_cons_values(stored.exprs_mut());
+        stored.refs = {
+            let ir = serde_json::to_value(&stored.decl.ir).expect("IR serializes");
+            let values: Vec<serde_json::Value> =
+                stored.values.iter().map(|v| serde_json::to_value(v).expect("IR serializes")).collect();
             let mut found = BTreeSet::new();
-            strings(&ir, &mut found);
+            let mut seen = BTreeSet::new();
+            let mut pending = vec![&ir];
+            while let Some(v) = pending.pop() {
+                match v {
+                    serde_json::Value::String(s) => {
+                        found.insert(s.as_str());
+                    },
+                    serde_json::Value::Array(a) => pending.extend(a),
+                    serde_json::Value::Object(o) => match (o.len(), o.get("ref").and_then(|n| n.as_u64())) {
+                        (1, Some(n)) => {
+                            if seen.insert(n) {
+                                pending.extend(values.get(n as usize));
+                            }
+                        },
+                        _ => pending.extend(o.values()),
+                    },
+                    _ => { },
+                }
+            }
             found.extend(d.deps.iter().map(String::as_str));
             found
                 .into_iter()
@@ -105,13 +114,7 @@ pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_
                 .map(str::to_string)
                 .collect::<Vec<_>>()
         };
-        let record = Record {
-            refs: refs,
-            used_by: used_by.get(name).cloned().unwrap_or_default(),
-            vectors: vectors.get(name).cloned().unwrap_or_default(),
-            decl: d.clone(),
-        };
-        let json = serde_json::to_vec(&record).expect("a record serializes");
+        let json = serde_json::to_vec(&stored).expect("a record serializes");
         if page_first.is_some() && page.len() + json.len() > page_bytes {
             flush(&mut page, &mut page_first);
         }
@@ -312,9 +315,18 @@ impl PageData {
         return e.full.get_or_init(|| {
             let mut de = serde_json::Deserializer::from_slice(&self.json[e.span.0 .. e.span.1]);
             de.disable_recursion_limit();
-            return Record::deserialize(&mut de)
-                .map(Arc::new)
-                .map_err(|err| format!("declaration {}: {err}", e.name));
+            let mut stored = Stored::deserialize(&mut de).map_err(|err| format!("declaration {}: {err}", e.name))?;
+            let values = std::mem::take(&mut stored.values);
+            horei_api::resolve_values(
+                values,
+                stored.exprs_mut(),
+            ).map_err(|err| format!("declaration {}: {err}", e.name))?;
+            return Ok(Arc::new(Record {
+                decl: stored.decl,
+                refs: stored.refs,
+                used_by: stored.used_by,
+                vectors: stored.vectors,
+            }));
         }).as_ref().map_err(String::clone);
     }
 }
@@ -433,4 +445,24 @@ pub fn rules_page(
         total += 1;
     }
     return Ok((total, out));
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Stored {
+    decl: DeclExport,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    refs: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    used_by: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    values: Vec<horei_api::Expr>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    vectors: Vec<Vector>,
+}
+
+impl Stored {
+    fn exprs_mut(&mut self) -> impl Iterator<Item = &mut horei_api::Expr> {
+        return self.decl.body_mut().into_iter().chain(self.vectors.iter_mut().flat_map(Vector::exprs_mut));
+    }
 }

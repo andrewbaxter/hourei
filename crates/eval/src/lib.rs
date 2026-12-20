@@ -398,13 +398,13 @@ mod tests {
         }
 
         let ask = |path: &str| interp.question(REFUSAL, &path.parse().unwrap()).unwrap().field;
-        let person_facts = ask("w.人としての事実(0)");
+        let person_facts = ask("w.to人の事実.人としての事実(0)");
         let kind = find(&person_facts, &["種別"]);
         let fact = kind.fact.as_ref().unwrap();
         assert_eq!(fact.to_string(), "«民法».«人».種別");
         let mut terms: Vec<&str> = kind.terms.iter().map(|t| t.term.source.as_str()).collect();
         terms.sort();
-        assert_eq!(terms, ["個人", "外国法人", "法人"]);
+        assert_eq!(terms, ["個人", "外国法人", "法人", "法人でない社団又は財団"]);
         assert!(kind.terms.iter().all(|t| t.term.status == horei_api::TermStatus::External));
         let other = interp.form("«銀行法».«登録申請書が要件を満たす»").unwrap();
         let p = other.iter().find(|f| f.name == "p").unwrap();
@@ -495,10 +495,18 @@ mod tests {
     fn named_entities_are_distinct() {
         let export = load();
         let named = Interpreter::new(&export).named_entities();
-        let mut ids: BTreeMap<u64, &str> = BTreeMap::new();
+        let index = export.index();
+        let designator = |name: &str| {
+            let source = index[name].source.as_deref().unwrap_or_else(|| panic!("{name} has no source"));
+            let (_, rest) =
+                source.split_once("named% \"").unwrap_or_else(|| panic!("{name} is not named%: {source}"));
+            return rest.split('"').next().unwrap().to_string();
+        };
+        let mut ids: BTreeMap<u64, (&str, String)> = BTreeMap::new();
         for (id, name, _) in &named {
-            if let Some(other) = ids.insert(*id, name) {
-                panic!("{name} and {other} share the id {id}");
+            let s = designator(name);
+            if let Some((other, t)) = ids.insert(*id, (name, s.clone())) {
+                assert_eq!(s, t, "{name} and {other} name different entities but share the id {id}");
             }
         }
         for name in ["«内閣法».«内閣総理大臣»", "«金融庁設置法».«金融庁長官»"] {
@@ -517,17 +525,17 @@ mod tests {
         let ask = |facts: &[(&str, Value)]| {
             let mut inputs = BTreeMap::new();
             inputs.insert("登録申請者".to_string(), applicant_ref(0));
-            inputs.insert(
-                "w".to_string(),
-                rec(SITUATION, &facts.iter().map(|(f, v)| (*f, about(0, v.clone()))).collect::<Vec<_>>()),
-            );
+            inputs.insert("w".to_string(), rec(SITUATION, &facts.iter().map(|(f, v)| match *f {
+                "人としての事実" => ("to人の事実", rec("«民法».«人の事実»", &[(*f, about(0, v.clone()))])),
+                _ => (*f, about(0, v.clone())),
+            }).collect::<Vec<_>>()));
             return interp.evaluate(REFUSAL, &inputs).unwrap();
         };
         let corporate = ["w.役員(0)", "w.日本における代表者を定めている(0)"];
         let individual = "w.個人である申請者としての事実(0)";
         let r = ask(&[]);
         let (needed, next) = (names(&r.needed), names(&r.next));
-        assert!(next.iter().any(|p| p == "w.人としての事実(0).種別"), "{next:?}");
+        assert!(next.iter().any(|p| p == "w.to人の事実.人としての事実(0).種別"), "{next:?}");
         assert!(!next.iter().any(|p| corporate.contains(&p.as_str()) || p.starts_with(individual)), "{next:?}");
         assert!(needed.iter().any(|p| p == corporate[0]), "{needed:?}");
         assert!(next.iter().all(|p| needed.contains(p)));
@@ -555,26 +563,35 @@ mod tests {
         let export = load();
         let interp = Interpreter::new(&export);
         let fn_ = "«銀行法».«第一号行為»";
-        let r = interp.evaluate(fn_, &BTreeMap::new()).unwrap();
-        assert_eq!(names(&r.next), ["x.委託者"]);
         let act = |fields: &[(&str, Value)]| {
-            let mut all = vec![("委託者", Value::Ctor {
-                ty: "«銀行法».«委託者»".into(),
-                name: "預金者".into(),
-                args: vec![],
-            }), ("電子情報処理組織を使用する", Value::Bool(true)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))];
-            all.extend(fields.iter().cloned());
             let mut inputs = BTreeMap::new();
-            inputs.insert("x".to_string(), rec("«銀行法».«行為»", &all));
+            inputs.insert("x".to_string(), rec(REF, &[("id", Value::Nat(0u64.into()))]));
+            inputs.insert(
+                "w".to_string(),
+                rec(
+                    "«銀行法».«電子決済等代行業の事実»",
+                    &fields.iter().map(|(f, v)| (*f, about(0, v.clone()))).collect::<Vec<_>>(),
+                ),
+            );
             return interp.evaluate(fn_, &inputs).unwrap();
         };
         let r = act(&[]);
-        assert_eq!(names(&r.next), ["x.指図の内容のみの伝達である"]);
-        let r = act(&[("指図の内容のみの伝達である", Value::Bool(false))]);
+        assert_eq!(names(&r.next), ["w.委託をした者の別(0)"]);
+        let given = [("委託をした者の別", Value::Ctor {
+            ty: "«銀行法».«委託者»".into(),
+            name: "預金者".into(),
+            args: vec![],
+        }), ("電子情報処理組織を使用する", Value::Bool(true)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))];
+        let with = |extra: &[(&str, Value)]| {
+            return act(&given.iter().chain(extra).cloned().collect::<Vec<_>>());
+        };
+        let r = with(&[]);
+        assert_eq!(names(&r.next), ["w.指図の内容のみの伝達である(0)"]);
+        let r = with(&[("指図の内容のみの伝達である", Value::Bool(false))]);
         assert_eq!(r.value, Value::Bool(true));
         assert!(r.needed.is_empty());
-        let r = act(&[("指図の内容のみの伝達である", Value::Bool(true))]);
-        assert_eq!(names(&r.next), ["x.内容のみの伝達が内閣府令で定める方法による"]);
+        let r = with(&[("指図の内容のみの伝達である", Value::Bool(true))]);
+        assert_eq!(names(&r.next), ["w.内容のみの伝達が内閣府令で定める方法による(0)"]);
     }
 
     #[test]
@@ -691,8 +708,11 @@ mod tests {
         let r = interp.evaluate(REFUSAL, &inputs).unwrap();
         assert_eq!(r.value, Value::Unknown);
         let needed = names(&r.needed);
-        assert!(needed.iter().any(|p| p == "w.人としての事実(0).種別"), "{needed:?}");
-        assert!(!needed.iter().any(|p| p == "w" || p == "w.人としての事実"), "roots should be pruned: {needed:?}");
+        assert!(needed.iter().any(|p| p == "w.to人の事実.人としての事実(0).種別"), "{needed:?}");
+        assert!(
+            !needed.iter().any(|p| p == "w" || p == "w.to人の事実" || p == "w.to人の事実.人としての事実"),
+            "roots should be pruned: {needed:?}"
+        );
         assert!(needed.iter().any(|p| p == "基準日"), "{needed:?}");
         let round: InputPath = "w.役員(0)[1].受けた罰金刑[0].執行終了等の日?".parse().unwrap();
         assert_eq!(round.to_string(), "w.役員(0)[1].受けた罰金刑[0].執行終了等の日?");
@@ -1137,15 +1157,16 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
         let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
             continue;
         };
-        let read = |e: &Expr| match e {
+        let read = |e: &Expr| match e.unshared() {
             Expr::Proj { .. } => true,
             Expr::App { fn_, args } => {
-                matches!(&**fn_, Expr::Proj { .. }) && args.iter().all(|a| matches!(a, Expr::Var { .. }))
+                matches!(fn_.unshared(), Expr::Proj { .. }) &&
+                    args.iter().all(|a| matches!(a.unshared(), Expr::Var { .. }))
             },
             _ => false,
         };
-        let direct = match body {
-            Expr::Eq { left, right } => match (&**left, &**right) {
+        let direct = match body.unshared() {
+            Expr::Eq { left, right } => match (left.unshared(), right.unshared()) {
                 (x, Expr::BoolLit { value: true }) | (Expr::BoolLit { value: true }, x) => read(x),
                 _ => false,
             },
@@ -1318,15 +1339,12 @@ impl<'a> Interpreter<'a> {
                                 field: f.name.clone(),
                             };
                             let ty = f.ty.subst(params, args);
-                            let mut out = self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack)?;
-                            out.aspect = d.aspects.contains(&f.name);
-                            return Ok(out);
+                            return self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack);
                         }).collect::<Result<_>>()?;
                         stack.pop();
                         FieldKind::Record {
                             ty: ty_name.clone(),
                             fields: fs,
-                            party: d.party,
                             term: d.term.clone(),
                         }
                     },
@@ -1343,7 +1361,6 @@ impl<'a> Interpreter<'a> {
             },
         };
         return Ok(FormField {
-            aspect: false,
             name: name.to_string(),
             doc: doc.map(str::to_string),
             kind: kind,
@@ -1740,46 +1757,6 @@ impl<'a> Interpreter<'a> {
         });
     }
 
-    pub fn read_fields(&self, fn_: &str) -> BTreeSet<String> {
-        let mut out = BTreeSet::new();
-        let mut seen = BTreeSet::new();
-        let mut todo = vec![fn_.to_string()];
-        while let Some(name) = todo.pop() {
-            if !seen.insert(name.clone()) {
-                continue;
-            }
-            let Some(Some(Decl::Function { body, .. })) = self.index.get(name.as_str()).map(|d| &d.ir) else {
-                continue
-            };
-            let mut stack = vec![serde_json::to_value(body).unwrap_or(serde_json::Value::Null)];
-            while let Some(v) = stack.pop() {
-                match v {
-                    serde_json::Value::Object(m) => {
-                        for (k, v) in m {
-                            match (k.as_str(), &v) {
-                                ("proj", serde_json::Value::Object(p)) => {
-                                    if let Some(f) = p.get("field").and_then(|f| f.as_str()) {
-                                        out.insert(f.to_string());
-                                    }
-                                },
-                                ("call", serde_json::Value::Object(c)) => {
-                                    if let Some(f) = c.get("fn").and_then(|f| f.as_str()) {
-                                        todo.push(f.to_string());
-                                    }
-                                },
-                                _ => { },
-                            }
-                            stack.push(v);
-                        }
-                    },
-                    serde_json::Value::Array(a) => stack.extend(a),
-                    _ => { },
-                }
-            }
-        }
-        return out;
-    }
-
     fn ref_kind(&self, ty: &Ty) -> Option<(String, bool)> {
         let Ty::Named { name, args } = ty else {
             return None;
@@ -1826,6 +1803,8 @@ impl<'a> Interpreter<'a> {
         while let Some(item) = work.pop() {
             match item {
                 Work::Eval(e, env) => match e {
+                    Expr::Shared(inner) => work.push(Work::Eval(inner, env)),
+                    Expr::Ref(n) => return Err(Error::Type(format!("unresolved shared value {n}"))),
                     Expr::Var { name } => {
                         let v =
                             env
@@ -3091,28 +3070,46 @@ fn truth(v: &Val) -> Result<Option<bool>> {
     };
 }
 
-fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Option<(String, Vec<String>)>> {
+fn undecided_read<
+    'b,
+>(index: &BTreeMap<&str, &DeclExport>, body: &'b Expr) -> Option<Option<(String, Vec<String>)>> {
     let mut bound: BTreeSet<&str> = BTreeSet::new();
     let mut reads: BTreeSet<(String, Vec<String>)> = BTreeSet::new();
     let mut pending = vec![body];
     let mut patterns: Vec<&Pattern> = Vec::new();
+    let mut applied: Vec<((String, Vec<String>), Vec<&str>)> = Vec::new();
+    let parent = |field: &str| {
+        return field.strip_prefix("to").is_some_and(|rest| {
+            let tail = format!("«{rest}»");
+            return index.values().any(|d| d.parents.iter().any(|p| p.ends_with(&tail)));
+        });
+    };
+    let path = |e: &'b Expr| -> std::result::Result<Option<(String, Vec<String>)>, &'b Expr> {
+        let mut fields = Vec::new();
+        let mut target = e.unshared();
+        while let Expr::Proj { target: inner, field } = target {
+            fields.push(field.clone());
+            target = inner.unshared();
+        }
+        let Expr::Var { name } = target else {
+            return Err(target);
+        };
+        fields.reverse();
+        while fields.last().is_some_and(|f| parent(f)) {
+            fields.pop();
+        }
+        if fields.is_empty() {
+            return Ok(None);
+        }
+        return Ok(Some((name.clone(), fields)));
+    };
     while let Some(e) = pending.pop() {
         match e {
-            Expr::Var { .. } => { },
-            Expr::Proj { .. } => {
-                let mut fields = Vec::new();
-                let mut target = e;
-                while let Expr::Proj { target: inner, field } = target {
-                    fields.push(field.clone());
-                    target = inner;
-                }
-                match target {
-                    Expr::Var { name } => {
-                        fields.reverse();
-                        reads.insert((name.clone(), fields));
-                    },
-                    other => pending.push(other),
-                }
+            Expr::Var { .. } | Expr::Ref(_) => { },
+            Expr::Shared(inner) => pending.push(inner),
+            Expr::Proj { .. } => match path(e) {
+                Ok(read) => reads.extend(read),
+                Err(other) => pending.push(other),
             },
             Expr::BoolLit { .. } |
             Expr::NatLit { .. } |
@@ -3190,7 +3187,16 @@ fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Op
                 pending.push(body);
             },
             Expr::App { fn_, args } => {
-                pending.push(fn_);
+                match (fn_.unshared(), path(fn_)) {
+                    (Expr::Proj { .. }, Ok(Some(read))) => {
+                        let vars = args.iter().filter_map(|a| match a.unshared() {
+                            Expr::Var { name } => Some(name.as_str()),
+                            _ => None,
+                        }).collect();
+                        applied.push((read, vars));
+                    },
+                    _ => pending.push(fn_),
+                }
                 pending.extend(args);
             },
         }
@@ -3208,6 +3214,9 @@ fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Op
             Pattern::Any | Pattern::Int { .. } | Pattern::Nat { .. } | Pattern::Rat { .. } => { },
         }
     }
+    reads.extend(
+        applied.into_iter().filter(|(_, vars)| !vars.iter().any(|v| bound.contains(v))).map(|(read, _)| read),
+    );
     reads.retain(
         |(var, fields)| !bound.contains(var.as_str()) && fields.last().map(String::as_str) != Some("番号"),
     );

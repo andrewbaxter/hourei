@@ -7,7 +7,8 @@ import Horei.History
 /-!
 # Export
 
-`#export_corpus "path.json"` writes everything downstream tools need: the registered
+The export, written by `#export_corpus "path.json"` (`Horei.ExportWrite`), holds
+everything downstream tools need: the registered
 instruments, and for every annotated constant its citation, term record, type,
 docstring, module, declaration kind, and the annotated constants it depends on
 (through its type and its body). Then, for every view built by `Horei.History`
@@ -31,10 +32,8 @@ structure DeclExport where
   /-- The delegated definitions this one supplies: stated with `@[defines]`,
   or found where a superior instrument's declaration calls this one directly. -/
   defines : Array Definition := #[]
-  /-- A structure marked `@[party]`: a value of it is one person or organization. -/
+  /-- A structure marked `@[party]`: the person kind; a `Ref` to it is one person or organization. -/
   party : Bool := false
-  /-- Fields marked `@[aspect …]`: they describe the enclosing party itself. -/
-  aspects : Array String := #[]
   /-- A structure marked `@[entity]`: a kind of entity referred to by `Horei.Ref`. -/
   entity : Bool := false
   /-- A structure marked `@[situation]`: its fields are facts about entities. -/
@@ -175,7 +174,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     name := n.toString, module := mod.toString, provision := p, term := t,
     applies := appliesAttr.getParam? env n, type := ty,
     defines := (definesAttr.getParam? env n).getD #[],
-    party := partyAttr.hasTag env n, aspects := (aspectAttr.getParam? env n).getD #[],
+    party := partyAttr.hasTag env n,
     entity := entityAttr.hasTag env n, situation := situationAttr.hasTag env n,
     parents := parents,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
@@ -323,15 +322,5 @@ def buildExport : CommandElabM Export := do
     { members := members.map label, reason := prefixes.foldl (fun s p => s.replace p "") reason : ConflictExport }
   return { instruments, vectors, views, conflicts
            decls := decls.qsort (fun a b => a.name < b.name) }
-
-syntax (name := exportCmd) "#export_corpus " str : command
-
-@[command_elab exportCmd] def elabExport : CommandElab := fun stx => do
-  match stx with
-  | `(#export_corpus $path:str) =>
-    let out ← buildExport
-    IO.FS.writeFile path.getString (toJson out).pretty
-    logInfo m!"#export_corpus: wrote {out.decls.size} declarations, {out.instruments.size} instruments, {out.vectors.size} vectors, {out.views.size} views to {path.getString}"
-  | _ => throwUnsupportedSyntax
 
 end Horei

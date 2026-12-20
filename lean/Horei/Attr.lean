@@ -25,10 +25,9 @@ import Horei.Source
   no span of the text says it directly, and `actor` names the term's
   grammatical subject in the statute when it is not the entity the term is
   asked of (`term "登録を拒否した" actor "内閣総理大臣"`: the applicant is refused).
-* `@[party]` on a structure — a value of it is one person or organization (a
-  party). The forms list the parties of a rule and ask about each once.
-* `@[aspect «人» «本人»]` on a structure — those fields describe the party the
-  structure belongs to (the nearest enclosing party), not another one.
+* `@[party]` on a structure — the person kind (`«民法».«人»`): a `Ref` to it is
+  a person or organization, a party of the rules that take one. See
+  `Horei.Relation`.
 * `@[entity]` on a fieldless structure — a kind of entity (a 調査, a カード等の
   交付等) that situations refer to with `Horei.Ref`. See `Horei.Relation`.
 * `@[situation]` on a structure — its fields are facts: functions of entities
@@ -154,27 +153,13 @@ initialize termAttr : ParametricAttribute Term ←
   }
 
 initialize partyAttr : TagAttribute ←
-  registerTagAttribute `party "a value of this structure is one person or organization (a party)"
+  registerTagAttribute `party "the person kind: a `Ref` to this structure is one person or organization (a party)"
 
 initialize entityAttr : TagAttribute ←
   registerTagAttribute `entity "a kind of entity: a fieldless structure whose individuals a situation refers to with `Ref`"
 
 initialize situationAttr : TagAttribute ←
   registerTagAttribute `situation "a situation: a structure whose fields are facts, functions of entities (`Ref`)"
-
-syntax (name := aspect) "aspect " ident+ : attr
-
-initialize aspectAttr : ParametricAttribute (Array String) ←
-  registerParametricAttribute {
-    name := `aspect
-    descr := "fields of this structure that describe the enclosing party itself, not another party"
-    getParam := fun _ stx => do
-      match stx with
-      | `(attr| aspect $fields:ident*) =>
-        if fields.isEmpty then throwError "aspect: name at least one field"
-        pure (fields.map fun f => f.getId.toString (escape := false))
-      | _ => throwError "unexpected aspect attribute syntax"
-  }
 
 syntax (name := applies) "applies " str ("reading " str str)* : attr
 

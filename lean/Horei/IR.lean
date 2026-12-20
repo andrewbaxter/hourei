@@ -50,8 +50,10 @@ items and subitems by their number as written (strings, not integers) and
 adds delegated definitions (`defines`). Version 4 adds the relational encoding:
 situations and entity kinds (`situation`, `entity`), facts' argument names,
 terms' `actor`, and the library types `Horei.Ref`, `Horei.Party`,
-`Horei.Duty`; inputs gain tables and paths gain applications. -/
-def version : Nat := 4
+`Horei.Duty`; inputs gain tables and paths gain applications. Version 5 shares
+repeated vector values: the top-level `values` array holds IR expressions that
+vectors (and later entries) refer to as `{"ref": n}` (`Horei.ExportWrite`). -/
+def version : Nat := 5
 
 inductive Ty where
   | bool | nat | int | rat | date | prop

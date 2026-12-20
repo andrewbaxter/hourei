@@ -463,7 +463,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     closure(export, duties.iter().copied())
                         .iter()
                         .any(|n| n.contains("rollForward") || n.contains("withinRolled")) ||
-                        duties.iter().any(|n| {
+                        closure(export, duties.iter().copied()).into_iter().chain(duties.iter().copied()).any(|n| {
                             return export.decl(n).and_then(|d| d.ir.as_ref()).is_some_and(|ir| {
                                 return {
                                     let j = serde_json::to_string(ir).unwrap_or_default();
@@ -487,7 +487,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         let mut m: FieldOwners = std::collections::HashMap::new();
         for d in &export.decls {
             if let Some(Decl::Structure { fields, .. }) = &d.ir {
-                for f in fields {
+                let inherited: BTreeSet<&str> =
+                    d.parents.iter().filter_map(|p| match export.decl(p).and_then(|x| x.ir.as_ref()) {
+                        Some(Decl::Structure { fields, .. }) => Some(fields.iter().map(|f| f.name.as_str())),
+                        _ => None,
+                    }).flatten().collect();
+                for f in fields.iter().filter(|f| !inherited.contains(f.name.as_str())) {
                     m
                         .entry((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()))
                         .or_default()
@@ -632,7 +637,11 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                             .filter(|x| {
                                 return function(x).is_some_and(|(_, ret, body)| {
                                     return is_truth(ret) &&
-                                        !matches!(body, horei_api::Expr::Proj { field, .. } if short(field) == name);
+                                        !matches!(
+                                            body.unshared(),
+                                            horei_api::Expr::Proj { field, .. }
+                                            if short(field) == name
+                                        );
                                 });
                             })
                             .map(|x| x.name.as_str())
@@ -772,61 +781,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 ),
             ),
             _ => { },
-        }
-    }
-    for d in &mine {
-        let Some((params, _, _)) = function(d) else {
-            continue
-        };
-        if d.provision.is_none() {
-            continue;
-        }
-        let mut seen: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
-        let mut todo: Vec<(&Ty, String, String, bool, Vec<&str>)> =
-            params.iter().map(|p| (&p.ty, p.name.clone(), p.name.clone(), false, vec![])).collect();
-        while let Some((ty, path, role, aspect, stack)) = todo.pop() {
-            match ty {
-                Ty::Option { elem } => todo.push((elem, path, role, aspect, stack)),
-                Ty::Named { name, .. } => {
-                    if stack.contains(&name.as_str()) {
-                        continue;
-                    }
-                    let Some(sd) = export.decl(name) else {
-                        continue
-                    };
-                    let Some(Decl::Structure { fields, .. }) = &sd.ir else {
-                        continue
-                    };
-                    if sd.party && !aspect {
-                        seen.entry((name.clone(), role.clone())).or_default().push(path.clone());
-                    }
-                    let mut inner = stack.clone();
-                    inner.push(name.as_str());
-                    for f in fields {
-                        let own = match &f.ty {
-                            Ty::Named { name: t, .. } if short(t) == f.name => role.clone(),
-                            _ => f.name.clone(),
-                        };
-                        todo.push(
-                            (&f.ty, format!("{path}.{}", f.name), own, sd.aspects.contains(&f.name), inner.clone()),
-                        );
-                    }
-                },
-                _ => { },
-            }
-        }
-        for ((ty, role), paths) in seen.into_iter().filter(|(_, p)| p.len() > 1) {
-            add(
-                "party-duplicate",
-                &at(d),
-                format!(
-                    "«{}» takes the party «{}» as «{role}» in {} places ({}); if they are one party, take it once and pass it to each use; if they are different parties, name each by its role in the text.",
-                    short(&d.name),
-                    short(&ty),
-                    paths.len(),
-                    paths.join(", ")
-                ),
-            );
         }
     }
     let facts = law.facts_cache.get_or_init(|| horei_eval::facts(&export.decls));
