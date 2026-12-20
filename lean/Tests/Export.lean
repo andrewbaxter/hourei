@@ -1,6 +1,7 @@
 import Law
-import Tests.Banking
 import Tests.Law
+import Tests.Banking
+import Horei.ExportWrite
 
 /-!
 # Corpus-wide checks and export

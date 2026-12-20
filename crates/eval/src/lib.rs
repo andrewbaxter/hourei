@@ -8,8 +8,8 @@ mod tests {
         super::*,
     };
 
-    const APPLICANT: &str = "«銀行法».«登録申請者»";
     const REFUSAL: &str = "«銀行法».«登録拒否事由»";
+    const SITUATION: &str = "«銀行法».«登録の申請に関する事実»";
 
     #[test]
     fn a_date_selects_the_law_in_force() {
@@ -38,6 +38,13 @@ mod tests {
         };
         assert_eq!(revision(&export), "20200401_000000000000000");
         assert_eq!(revision(&y2024), "20240401_FIXTUREA002");
+    }
+
+    fn about(id: u64, v: Value) -> Value {
+        return Value::Table { rows: vec![horei_api::TableRow {
+            args: vec![AppArg::Ref(id)],
+            value: v,
+        }] };
     }
 
     #[test]
@@ -98,6 +105,17 @@ mod tests {
         });
         assert_eq!(read(exists), list);
         assert_eq!(read(and(field("c", "a"), field("c", "b"))), None);
+    }
+
+    fn any_form(interp: &Interpreter, name: &str) -> Result<()> {
+        if interp.relational(name)?.is_some() {
+            return Ok(());
+        }
+        return interp.form(name).map(|_| ());
+    }
+
+    fn applicant_ref(id: u64) -> Value {
+        return rec(REF, &[("id", Value::Nat(id.into()))]);
     }
 
     #[test]
@@ -232,7 +250,7 @@ mod tests {
         for export in [load(), load_fixture()] {
             let interp = Interpreter::new(&export);
             for d in export.decls.iter().filter(|d| has_form(d)) {
-                interp.form(&d.name).unwrap_or_else(|e| panic!("{}: {e}", d.name));
+                any_form(&interp, &d.name).unwrap_or_else(|e| panic!("{}: {e}", d.name));
             }
         }
     }
@@ -247,7 +265,7 @@ mod tests {
                 let interp = Interpreter::new(&corpus);
                 for d in &corpus.decls {
                     if has_form(d) {
-                        interp.form(&d.name).unwrap_or_else(|e| panic!("{}: {}: {e}", v.id, d.name));
+                        any_form(&interp, &d.name).unwrap_or_else(|e| panic!("{}: {}: {e}", v.id, d.name));
                     }
                     for dep in &d.deps {
                         assert!(
@@ -379,29 +397,34 @@ mod tests {
             );
         }
 
-        let form = interp.form(REFUSAL).unwrap();
-        let x = form.iter().find(|f| f.name == "x").unwrap();
-        let kind = find(x, &["人", "種別"]);
+        let ask = |path: &str| interp.question(REFUSAL, &path.parse().unwrap()).unwrap().field;
+        let person_facts = ask("w.to人の事実.人としての事実(0)");
+        let kind = find(&person_facts, &["種別"]);
         let fact = kind.fact.as_ref().unwrap();
         assert_eq!(fact.to_string(), "«民法».«人».種別");
         let mut terms: Vec<&str> = kind.terms.iter().map(|t| t.term.source.as_str()).collect();
         terms.sort();
-        assert_eq!(terms, ["個人", "外国法人", "法人"]);
+        assert_eq!(terms, ["個人", "外国法人", "法人", "法人でない社団又は財団"]);
         assert!(kind.terms.iter().all(|t| t.term.status == horei_api::TermStatus::External));
         let other = interp.form("«銀行法».«登録申請書が要件を満たす»").unwrap();
         let p = other.iter().find(|f| f.name == "p").unwrap();
         assert_eq!(find(p, &["種別"]).fact, kind.fact);
-        let basis = find(x, &["内閣府令で定める基準に適合する財産的基礎を有する"]);
+        let basis = ask("w.内閣府令で定める基準に適合する財産的基礎を有する(0)");
         assert_eq!(basis.terms.len(), 1);
         assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有する»");
         assert!(basis.terms[0].direct);
         assert_eq!(basis.terms[0].term.status, horei_api::TermStatus::Delegated);
-        let false_statement = find(x, &["申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある"]);
+        let false_statement = ask("w.申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある(0)");
         assert_eq!(false_statement.terms.len(), 1);
         assert_eq!(false_statement.terms[0].decl, "«銀行法».«第五十二条の六十一の五_登録申請書等の重要な虚偽記載等»");
         assert_eq!(false_statement.terms[0].term.status, horei_api::TermStatus::OpenTextured);
-        let revocations = find(x, &["受けた登録取消し処分"]);
+        let revocations = ask("w.受けた登録取消し処分(0)");
         assert!(revocations.fact.is_some() && revocations.terms.is_empty());
+        let officers = ask("w.役員(0)");
+        let FieldKind::List { elem } = &officers.kind else {
+            panic!("{:?}", officers.kind)
+        };
+        assert!(matches!(&elem.kind, FieldKind::Ref { party: true, .. }));
     }
 
     fn has_form(d: &DeclExport) -> bool {
@@ -468,6 +491,29 @@ mod tests {
         return Export::from_json(&s).expect("fixture.json does not match horei-api types");
     }
 
+    #[test]
+    fn named_entities_are_distinct() {
+        let export = load();
+        let named = Interpreter::new(&export).named_entities();
+        let index = export.index();
+        let designator = |name: &str| {
+            let source = index[name].source.as_deref().unwrap_or_else(|| panic!("{name} has no source"));
+            let (_, rest) =
+                source.split_once("named% \"").unwrap_or_else(|| panic!("{name} is not named%: {source}"));
+            return rest.split('"').next().unwrap().to_string();
+        };
+        let mut ids: BTreeMap<u64, (&str, String)> = BTreeMap::new();
+        for (id, name, _) in &named {
+            let s = designator(name);
+            if let Some((other, t)) = ids.insert(*id, (name, s.clone())) {
+                assert_eq!(s, t, "{name} and {other} name different entities but share the id {id}");
+            }
+        }
+        for name in ["«内閣法».«内閣総理大臣»", "«金融庁設置法».«金融庁長官»"] {
+            assert!(named.iter().any(|(_, n, k)| n == name && k == "«国家行政組織法».«行政機関»"), "{name}");
+        }
+    }
+
     fn names(paths: &[InputPath]) -> Vec<String> {
         return paths.iter().map(ToString::to_string).collect();
     }
@@ -476,32 +522,40 @@ mod tests {
     fn next_asks_conditions_before_what_they_guard() {
         let export = load();
         let interp = Interpreter::new(&export);
-        let ask = |fields: &[(&str, Value)]| {
+        let ask = |facts: &[(&str, Value)]| {
             let mut inputs = BTreeMap::new();
-            inputs.insert("x".to_string(), rec(APPLICANT, fields));
+            inputs.insert("登録申請者".to_string(), applicant_ref(0));
+            inputs.insert("w".to_string(), rec(SITUATION, &facts.iter().map(|(f, v)| match *f {
+                "人としての事実" => ("to人の事実", rec("«民法».«人の事実»", &[(*f, about(0, v.clone()))])),
+                _ => (*f, about(0, v.clone())),
+            }).collect::<Vec<_>>()));
             return interp.evaluate(REFUSAL, &inputs).unwrap();
         };
-        let corporate = "x.法人としての事実.";
-        let individual = "x.個人としての事実.";
+        let corporate = ["w.役員(0)", "w.日本における代表者を定めている(0)"];
+        let individual = "w.個人である申請者としての事実(0)";
         let r = ask(&[]);
         let (needed, next) = (names(&r.needed), names(&r.next));
-        assert!(next.iter().any(|p| p == "x.人.種別"), "{next:?}");
-        assert!(!next.iter().any(|p| p.starts_with(corporate) || p.starts_with(individual)), "{next:?}");
-        assert!(needed.iter().any(|p| p.starts_with(corporate)), "{needed:?}");
+        assert!(next.iter().any(|p| p == "w.to人の事実.人としての事実(0).種別"), "{next:?}");
+        assert!(!next.iter().any(|p| corporate.contains(&p.as_str()) || p.starts_with(individual)), "{next:?}");
+        assert!(needed.iter().any(|p| p == corporate[0]), "{needed:?}");
         assert!(next.iter().all(|p| needed.contains(p)));
-        let r = ask(&[("人", person("内国法人"))]);
+        let r = ask(&[("人としての事実", person("内国法人"))]);
         let (needed, next) = (names(&r.needed), names(&r.next));
-        assert!(next.iter().any(|p| p == "x.法人としての事実.役員"), "{next:?}");
-        assert!(!needed.iter().any(|p| p.starts_with(individual) || p == "x.法人としての事実.日本における代表者を定めている"), "{needed:?}");
-        let next = names(&ask(&[("人", person("外国法人"))]).next);
-        assert!(next.iter().any(|p| p == "x.法人としての事実.日本における代表者を定めている"), "{next:?}");
-        let r = ask(&[("人", person("個人"))]);
+        assert!(next.iter().any(|p| p == "w.役員(0)"), "{next:?}");
+        assert!(!needed.iter().any(|p| p.starts_with(individual) || p == corporate[1]), "{needed:?}");
+        let next = names(&ask(&[("人としての事実", person("外国法人"))]).next);
+        assert!(next.iter().any(|p| p == corporate[1]), "{next:?}");
+        let r = ask(&[("人としての事実", person("個人"))]);
         let (needed, next) = (names(&r.needed), names(&r.next));
-        assert!(!needed.iter().any(|p| p.starts_with(corporate)), "{needed:?}");
-        assert!(next.iter().any(|p| p == "x.個人としての事実.外国に住所を有する"), "{next:?}");
-        let agent = "x.個人としての事実.日本における代理人を定めている";
+        assert!(!needed.iter().any(|p| corporate.contains(&p.as_str())), "{needed:?}");
+        assert!(next.iter().any(|p| p == "w.個人である申請者としての事実(0).外国に住所を有する"), "{next:?}");
+        let agent = "w.個人である申請者としての事実(0).日本における代理人を定めている";
         assert!(needed.iter().any(|p| p == agent), "{needed:?}");
         assert!(!next.iter().any(|p| p == agent), "{next:?}");
+        let officers = Value::List(vec![applicant_ref(1)]);
+        let r = ask(&[("人としての事実", person("内国法人")), ("役員", officers)]);
+        assert!(names(&r.needed).iter().any(|p| p.starts_with("w.自然人としての事実(1).")), "{:?}", names(&r.needed));
+        assert!(!names(&r.needed).iter().any(|p| p.starts_with("w.自然人としての事実(0)")), "{:?}", names(&r.needed));
     }
 
     #[test]
@@ -509,26 +563,35 @@ mod tests {
         let export = load();
         let interp = Interpreter::new(&export);
         let fn_ = "«銀行法».«第一号行為»";
-        let r = interp.evaluate(fn_, &BTreeMap::new()).unwrap();
-        assert_eq!(names(&r.next), ["x.委託者"]);
         let act = |fields: &[(&str, Value)]| {
-            let mut all = vec![("委託者", Value::Ctor {
-                ty: "«銀行法».«委託者»".into(),
-                name: "預金者".into(),
-                args: vec![],
-            }), ("電子情報処理組織を使用する", Value::Bool(true)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))];
-            all.extend(fields.iter().cloned());
             let mut inputs = BTreeMap::new();
-            inputs.insert("x".to_string(), rec("«銀行法».«行為»", &all));
+            inputs.insert("x".to_string(), rec(REF, &[("id", Value::Nat(0u64.into()))]));
+            inputs.insert(
+                "w".to_string(),
+                rec(
+                    "«銀行法».«電子決済等代行業の事実»",
+                    &fields.iter().map(|(f, v)| (*f, about(0, v.clone()))).collect::<Vec<_>>(),
+                ),
+            );
             return interp.evaluate(fn_, &inputs).unwrap();
         };
         let r = act(&[]);
-        assert_eq!(names(&r.next), ["x.指図の内容のみの伝達である"]);
-        let r = act(&[("指図の内容のみの伝達である", Value::Bool(false))]);
+        assert_eq!(names(&r.next), ["w.委託をした者の別(0)"]);
+        let given = [("委託をした者の別", Value::Ctor {
+            ty: "«銀行法».«委託者»".into(),
+            name: "預金者".into(),
+            args: vec![],
+        }), ("電子情報処理組織を使用する", Value::Bool(true)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))];
+        let with = |extra: &[(&str, Value)]| {
+            return act(&given.iter().chain(extra).cloned().collect::<Vec<_>>());
+        };
+        let r = with(&[]);
+        assert_eq!(names(&r.next), ["w.指図の内容のみの伝達である(0)"]);
+        let r = with(&[("指図の内容のみの伝達である", Value::Bool(false))]);
         assert_eq!(r.value, Value::Bool(true));
         assert!(r.needed.is_empty());
-        let r = act(&[("指図の内容のみの伝達である", Value::Bool(true))]);
-        assert_eq!(names(&r.next), ["x.内容のみの伝達が内閣府令で定める方法による"]);
+        let r = with(&[("指図の内容のみの伝達である", Value::Bool(true))]);
+        assert_eq!(names(&r.next), ["w.内容のみの伝達が内閣府令で定める方法による(0)"]);
     }
 
     #[test]
@@ -640,16 +703,23 @@ mod tests {
     fn partial_inputs_report_needed_paths() {
         let export = load();
         let interp = Interpreter::new(&export);
-        let r = interp.evaluate(REFUSAL, &BTreeMap::new()).unwrap();
+        let mut inputs = BTreeMap::new();
+        inputs.insert("登録申請者".to_string(), applicant_ref(0));
+        let r = interp.evaluate(REFUSAL, &inputs).unwrap();
         assert_eq!(r.value, Value::Unknown);
         let needed = names(&r.needed);
-        assert!(needed.iter().any(|p| p == "x.人.種別"), "{needed:?}");
-        assert!(!needed.iter().any(|p| p == "x"), "root should be pruned: {needed:?}");
+        assert!(needed.iter().any(|p| p == "w.to人の事実.人としての事実(0).種別"), "{needed:?}");
+        assert!(
+            !needed.iter().any(|p| p == "w" || p == "w.to人の事実" || p == "w.to人の事実.人としての事実"),
+            "roots should be pruned: {needed:?}"
+        );
         assert!(needed.iter().any(|p| p == "基準日"), "{needed:?}");
-        let round: InputPath = "x.役員[1].受けた罰金刑[0].執行終了等の日?".parse().unwrap();
-        assert_eq!(round.to_string(), "x.役員[1].受けた罰金刑[0].執行終了等の日?");
-        let mut inputs = BTreeMap::new();
-        inputs.insert("x".to_string(), rec(APPLICANT, &[("申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある", Value::Bool(true))]));
+        let round: InputPath = "w.役員(0)[1].受けた罰金刑[0].執行終了等の日?".parse().unwrap();
+        assert_eq!(round.to_string(), "w.役員(0)[1].受けた罰金刑[0].執行終了等の日?");
+        inputs.insert(
+            "w".to_string(),
+            rec(SITUATION, &[("申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある", about(0, Value::Bool(true)))]),
+        );
         let r = interp.evaluate(REFUSAL, &inputs).unwrap();
         assert_eq!(r.value, Value::Bool(true));
         assert!(r.needed.is_empty() && r.next.is_empty(), "{r:?}");
@@ -712,6 +782,114 @@ mod tests {
     }
 
     #[test]
+    fn relational_questions_name_their_entities() {
+        let export = load_fixture();
+        let interp = Interpreter::new(&export);
+        let r = |id: u64| rec(REF, &[("id", Value::Nat(id.into()))]);
+        let table =
+            |rows: Vec<(Vec<u64>, Value)>| Value::Table {
+                rows: rows.into_iter().map(|(args, value)| horei_api::TableRow {
+                    args: args.into_iter().map(AppArg::Ref).collect(),
+                    value: value,
+                }).collect(),
+            };
+        let fact = "«試験法».«与信の事実»";
+        let next = |ev: &Evaluation| ev.next.iter().map(ToString::to_string).collect::<Vec<_>>();
+        let mut inputs = BTreeMap::new();
+        inputs.insert("業者".to_string(), r(1));
+        inputs.insert("借主".to_string(), r(0));
+        let ev = interp.evaluate("«試験法».«審査済み»", &inputs).unwrap();
+        assert_eq!(ev.value, Value::Unknown);
+        assert_eq!(next(&ev), ["w.した審査(1,0)"]);
+        inputs.insert(
+            "w".to_string(),
+            rec(fact, &[("した審査", table(vec![(vec![1, 0], Value::List(vec![r(7)]))]))]),
+        );
+        let ev = interp.evaluate("«試験法».«審査済み»", &inputs).unwrap();
+        assert_eq!(next(&ev), ["w.審査で得た額(7)", "w.年収(0)"]);
+        inputs.insert(
+            "w".to_string(),
+            rec(
+                fact,
+                &[
+                    ("した審査", table(vec![(vec![1, 0], Value::List(vec![r(7)]))])),
+                    ("審査で得た額", table(vec![(vec![7], Value::Nat(250u64.into()))])),
+                    ("年収", table(vec![(vec![0], Value::Nat(900u64.into())), (vec![1], Value::Unknown)])),
+                ],
+            ),
+        );
+        let ev = interp.evaluate("«試験法».«審査済み»", &inputs).unwrap();
+        assert_eq!(ev.value, Value::Bool(true));
+        inputs.insert("w".to_string(), rec(fact, &[("貸付業者である", table(vec![(vec![1], Value::Bool(true))]))]));
+        let ev = interp.evaluate("«試験法».«審査義務»", &inputs).unwrap();
+        let Value::Some(duty) = ev.value else {
+            panic!("no duty: {:?}", ev.value)
+        };
+        let Value::Record { fields, .. } = *duty else {
+            panic!("not a duty: {duty:?}")
+        };
+        let person = |id: u64| Value::Ctor {
+            ty: "Horei.Party".into(),
+            name: "person".into(),
+            args: vec![r(id)],
+        };
+        assert_eq!(fields["obligor"], person(1));
+        assert_eq!(fields["owedTo"], person(0));
+        let params = interp.relational("«試験法».«審査済み»").unwrap().expect("a rule over a situation");
+        assert_eq!(params.len(), 3);
+        assert!(matches!(&params[0], RelParam::Situation { name, .. } if name == "w"));
+        assert!(matches!(&params[1], RelParam::Entity {
+            name,
+            party: true,
+            ..
+        } if name == "業者"));
+        assert!(interp.relational("«試験法».«受験資格»").unwrap().is_none());
+        let q = interp.question("«試験法».«審査済み»", &"w.審査で得た額(7)".parse().unwrap()).unwrap();
+        assert_eq!(q.args, vec![(AppArg::Ref(7), Some("«試験法».«審査»".to_string()))]);
+        assert_eq!(q.records, vec![fact.to_string()]);
+        assert_eq!(q.field.kind, FieldKind::Nat);
+        assert!(q.field.terms.iter().any(|t| t.term.source == "審査で得た額"));
+        let q = interp.question("«試験法».«審査済み»", &"w.した審査(1,0)".parse().unwrap()).unwrap();
+        let FieldKind::List { elem } = &q.field.kind else {
+            panic!("{:?}", q.field.kind)
+        };
+        assert_eq!(elem.kind, FieldKind::Ref {
+            kind: "«試験法».«審査»".into(),
+            party: false,
+        });
+        let q = interp.question("«試験法».«貸付可能額»", &"w.年収(0)".parse().unwrap()).unwrap();
+        assert!(q.field.terms.iter().any(|t| t.term.source == "年収"));
+        let fn_ = "«試験法».«貸付の日に登録を受けていた»";
+        let mut inputs = BTreeMap::new();
+        inputs.insert("業者".to_string(), r(1));
+        inputs.insert("貸付の日".to_string(), Value::Date(Date {
+            year: 2021,
+            month: 1,
+            day: 1,
+        }));
+        let ev = interp.evaluate(fn_, &inputs).unwrap();
+        let [asked] = ev.next.as_slice() else {
+            panic!("{:?}", ev.next)
+        };
+        let text = asked.to_string();
+        assert!(text.starts_with("w.登録を受けていた(1,{"), "{text}");
+        assert_eq!(&text.parse::<InputPath>().unwrap(), asked);
+        let q = interp.question(fn_, asked).unwrap();
+        assert_eq!(q.args[0], (AppArg::Ref(1), Some("«試験法».«者»".to_string())));
+        assert!(matches!(&q.args[1], (AppArg::Value(_), None)));
+        let Some(PathSeg::App(key)) = asked.0.last() else {
+            panic!("{asked}")
+        };
+        inputs.insert("w".to_string(), rec(fact, &[("登録を受けていた", Value::Table { rows: vec![horei_api::TableRow {
+            args: key.clone(),
+            value: Value::Bool(true),
+        }] })]));
+        assert_eq!(interp.evaluate(fn_, &inputs).unwrap().value, Value::Bool(true));
+        let p: InputPath = "w.した審査(1,0)".parse().unwrap();
+        assert_eq!(p.to_string(), "w.した審査(1,0)");
+    }
+
+    #[test]
     fn structure_patterns_ask_for_fields() {
         let export = load_fixture();
         let interp = Interpreter::new(&export);
@@ -754,6 +932,7 @@ mod tests {
 pub use horei_api;
 use {
     horei_api::{
+        AppArg,
         Ctor,
         Date,
         Decl,
@@ -762,6 +941,7 @@ use {
         Export,
         Expr,
         Fact,
+        FactQuestion,
         FieldKind,
         FieldTerm,
         FormField,
@@ -772,6 +952,7 @@ use {
         Pattern,
         Period,
         Rat,
+        RelParam,
         Ty,
         Value,
     },
@@ -792,7 +973,20 @@ use {
 
 const MAX_DEPTH: usize = 20_000;
 pub static NO_FACTS: Facts = BTreeMap::new();
+pub const REF: &str = "Horei.Ref";
 const UNLESS: &str = "Horei.unless'";
+
+fn app_args(argv: &[Val]) -> Option<Vec<AppArg>> {
+    return argv.iter().map(|a| match a {
+        Val::Record { ty, fields } if ty == REF => match fields.get("id") {
+            Some(Val::Nat(n)) => n.to_u64().map(AppArg::Ref),
+            _ => None,
+        },
+        Val::Closure { .. } | Val::Table { .. } => None,
+        v if v.is_known() => serde_json::to_string(&v.to_value()).ok().map(AppArg::Value),
+        _ => None,
+    }).collect();
+}
 
 struct Cases<'e> {
     arm: usize,
@@ -963,13 +1157,20 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
         let (Some(term), Some(Decl::Function { params, body, .. })) = (&d.term, &d.ir) else {
             continue;
         };
-        let direct = match body {
+        let read = |e: &Expr| match e.unshared() {
             Expr::Proj { .. } => true,
-            Expr::Eq { left, right } => matches!(
-                (&**left, &**right),
-                (Expr::Proj { .. }, Expr::BoolLit { value: true }) | (Expr::BoolLit { value: true }, Expr::Proj { .. })
-            ),
+            Expr::App { fn_, args } => {
+                matches!(fn_.unshared(), Expr::Proj { .. }) &&
+                    args.iter().all(|a| matches!(a.unshared(), Expr::Var { .. }))
+            },
             _ => false,
+        };
+        let direct = match body.unshared() {
+            Expr::Eq { left, right } => match (left.unshared(), right.unshared()) {
+                (x, Expr::BoolLit { value: true }) | (Expr::BoolLit { value: true }, x) => read(x),
+                _ => false,
+            },
+            x => read(x),
         };
         let Some(Some((var, fields))) = undecided_read(&index, body) else {
             continue;
@@ -1018,7 +1219,20 @@ pub struct Interpreter<'a> {
 
 impl<'a> Interpreter<'a> {
     pub fn apply(&self, fn_: &str, args: &[Expr]) -> Result<Evaluation> {
-        return self.evaluate(fn_, &self.inputs_of(fn_, args)?);
+        let (params, _) = self.function(fn_)?;
+        if params.len() != args.len() {
+            return Err(Error::Arity {
+                fn_: fn_.into(),
+                expected: params.len(),
+                got: args.len(),
+            });
+        }
+        let mut ctx = Ctx::new();
+        let mut env: Env = Vec::new();
+        for (p, a) in params.iter().zip(args) {
+            env.push((p.name.clone(), self.run(a, Vec::new(), &mut ctx)?));
+        }
+        return self.evaluate_env(fn_, env);
     }
 
     pub fn constructor_form(&self, ty: &str, args: &[Ty], ctor: &str) -> Result<Vec<FormField>> {
@@ -1037,7 +1251,7 @@ impl<'a> Interpreter<'a> {
     }
 
     pub fn evaluate(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Evaluation> {
-        let (params, body) = self.function(fn_)?;
+        let (params, _) = self.function(fn_)?;
         let mut env: Env = Vec::new();
         for p in params {
             let path = InputPath::root(&p.name);
@@ -1047,6 +1261,13 @@ impl<'a> Interpreter<'a> {
             };
             env.push((p.name.clone(), v));
         }
+        return self.evaluate_env(fn_, env);
+    }
+
+    fn evaluate_env<'e>(&self, fn_: &str, env: Env<'e>) -> Result<Evaluation>
+    where
+        'a: 'e {
+        let (_, body) = self.function(fn_)?;
         let mut ctx = Ctx::new();
         ctx.consulted.insert(fn_.to_string());
         let v = self.run(body, env, &mut ctx)?;
@@ -1084,6 +1305,15 @@ impl<'a> Interpreter<'a> {
             Ty::Var { .. } | Ty::Fn { .. } => {
                 return Err(Error::Type(format!("a form cannot ask for {name}, of type {ty:?}")))
             },
+            Ty::Named { name: ty_name, args } if ty_name == REF => {
+                let Some(Ty::Named { name: k, .. }) = args.first() else {
+                    return Err(Error::Type(format!("a reference without a kind: {ty:?}")));
+                };
+                FieldKind::Ref {
+                    kind: k.clone(),
+                    party: self.index.get(k.as_str()).is_some_and(|d| d.party),
+                }
+            },
             Ty::Named { name: ty_name, args } => {
                 let d = self.index.get(ty_name.as_str()).ok_or_else(|| Error::UnknownFunction(ty_name.clone()))?;
                 match &d.ir {
@@ -1109,15 +1339,12 @@ impl<'a> Interpreter<'a> {
                                 field: f.name.clone(),
                             };
                             let ty = f.ty.subst(params, args);
-                            let mut out = self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack)?;
-                            out.aspect = d.aspects.contains(&f.name);
-                            return Ok(out);
+                            return self.field(&f.name, f.doc.as_deref(), Some(fact), &ty, stack);
                         }).collect::<Result<_>>()?;
                         stack.pop();
                         FieldKind::Record {
                             ty: ty_name.clone(),
                             fields: fs,
-                            party: d.party,
                             term: d.term.clone(),
                         }
                     },
@@ -1134,7 +1361,6 @@ impl<'a> Interpreter<'a> {
             },
         };
         return Ok(FormField {
-            aspect: false,
             name: name.to_string(),
             doc: doc.map(str::to_string),
             kind: kind,
@@ -1178,6 +1404,10 @@ impl<'a> Interpreter<'a> {
         return Ok(inputs);
     }
 
+    fn is_situation(&self, ty: &Ty) -> bool {
+        return matches!(ty, Ty::Named { name, .. } if self.index.get(name.as_str()).is_some_and(|d| d.situation));
+    }
+
     fn load_untyped<'e>(v: &Value, path: &InputPath) -> Val<'e> {
         return match v {
             Value::Unknown => Val::Unknown(Some(path.clone())),
@@ -1211,6 +1441,13 @@ impl<'a> Interpreter<'a> {
                 fields: fields.iter().map(|(k, x)| {
                     return (k.clone(), Self::load_untyped(x, &path.child(PathSeg::Field(k.clone()))));
                 }).collect(),
+            },
+            Value::Table { rows } => Val::Table {
+                path: Some(path.clone()),
+                rows: Rc::new(rows.iter().map(|r| {
+                    let p = path.child(PathSeg::App(r.args.clone()));
+                    return (r.args.clone(), Self::load_untyped(&r.value, &p));
+                }).collect()),
             },
         };
     }
@@ -1293,6 +1530,13 @@ impl<'a> Interpreter<'a> {
                     ty: tn.clone(),
                     fields: out,
                 }
+            },
+            (Value::Table { rows }, Ty::Fn { ret, .. }) => Val::Table {
+                path: Some(path.clone()),
+                rows: Rc::new(rows.iter().map(|r| {
+                    let p = path.child(PathSeg::App(r.args.clone()));
+                    return Ok((r.args.clone(), self.load_value(&r.value, ret, &p)?));
+                }).collect::<Result<_>>()?),
             },
             (v, Ty::Var { .. }) => Self::load_untyped(v, path),
             (v, _) => return Err(mismatch(v)),
@@ -1425,10 +1669,130 @@ impl<'a> Interpreter<'a> {
         };
     }
 
+    pub fn named_entities(&self) -> Vec<(u64, String, String)> {
+        let mut out = Vec::new();
+        for (name, d) in &self.index {
+            let Some(Decl::Function { params, ret, .. }) = &d.ir else {
+                continue
+            };
+            let Some((kind, _)) = self.ref_kind(ret) else {
+                continue
+            };
+            if !params.is_empty() {
+                continue;
+            }
+            let Ok(ev) = self.evaluate(name, &BTreeMap::new()) else {
+                continue
+            };
+            let Value::Record { fields, .. } = ev.value else {
+                continue
+            };
+            if let Some(Value::Nat(n)) = fields.get("id") {
+                if let Some(id) = n.to_u64() {
+                    out.push((id, name.to_string(), kind));
+                }
+            }
+        }
+        return out;
+    }
+
     pub fn new(export: &'a Export) -> Self {
         let mut i = Interpreter::with_decls(&export.decls, &NO_FACTS);
         i.terms = std::borrow::Cow::Owned(facts(&export.decls));
         return i;
+    }
+
+    pub fn question(&self, fn_: &str, path: &InputPath) -> Result<FactQuestion> {
+        let (params, _) = self.function(fn_)?;
+        let bad = || Error::Type(format!("{path} is not a question of {fn_}"));
+        let Some(PathSeg::Field(root)) = path.0.first() else {
+            return Err(bad());
+        };
+        let param = params.iter().find(|p| &p.name == root).ok_or_else(bad)?;
+        let mut ty = param.ty.clone();
+        let mut name = root.clone();
+        let mut doc = None;
+        let mut fact = None;
+        let mut arg_names: Vec<String> = Vec::new();
+        let mut args = Vec::new();
+        let mut records = Vec::new();
+        for seg in &path.0[1..] {
+            ty = match (seg, &ty) {
+                (PathSeg::Field(f), Ty::Named { name: tn, args: targs }) => {
+                    let Some(Decl::Structure { fields, params }) =
+                        self.index.get(tn.as_str()).and_then(|d| d.ir.as_ref()) else {
+                            return Err(bad());
+                        };
+                    let sf = fields.iter().find(|sf| &sf.name == f).ok_or_else(bad)?;
+                    records.push(tn.clone());
+                    name = f.clone();
+                    doc = sf.doc.clone();
+                    arg_names = sf.args.clone();
+                    fact = Some(Fact {
+                        owner: tn.clone(),
+                        field: f.clone(),
+                    });
+                    sf.ty.subst(params, targs)
+                },
+                (PathSeg::App(ids), Ty::Fn { params: ps, ret }) if ids.len() == ps.len() => {
+                    for (a, p) in ids.iter().zip(ps) {
+                        let kind = self.ref_kind(p).map(|k| k.0);
+                        if matches!(a, AppArg::Ref(_)) != kind.is_some() {
+                            return Err(bad());
+                        }
+                        args.push((a.clone(), kind));
+                    }
+                    (**ret).clone()
+                },
+                (PathSeg::Some, Ty::Option { elem }) | (PathSeg::Index(_), Ty::List { elem }) => (**elem).clone(),
+                _ => return Err(bad()),
+            };
+        }
+        let field = self.field(&name, doc.as_deref(), fact, &ty, &mut Vec::new())?;
+        return Ok(FactQuestion {
+            arg_names: (0 .. args.len()).map(|i| arg_names.get(i).cloned()).collect(),
+            args: args,
+            field: field,
+            records: records,
+        });
+    }
+
+    fn ref_kind(&self, ty: &Ty) -> Option<(String, bool)> {
+        let Ty::Named { name, args } = ty else {
+            return None;
+        };
+        if name != REF {
+            return None;
+        }
+        let Some(Ty::Named { name: k, .. }) = args.first() else {
+            return None;
+        };
+        return Some((k.clone(), self.index.get(k.as_str()).is_some_and(|d| d.party)));
+    }
+
+    pub fn relational(&self, fn_: &str) -> Result<Option<Vec<RelParam>>> {
+        let (params, _) = self.function(fn_)?;
+        if !params.iter().any(|p| self.is_situation(&p.ty)) {
+            return Ok(None);
+        }
+        return params.iter().map(|p| {
+            if let (true, Ty::Named { name, .. }) = (self.is_situation(&p.ty), &p.ty) {
+                return Ok(RelParam::Situation {
+                    name: p.name.clone(),
+                    ty: name.clone(),
+                });
+            }
+            if let Some((kind, party)) = self.ref_kind(&p.ty) {
+                return Ok(RelParam::Entity {
+                    name: p.name.clone(),
+                    kind: kind,
+                    party: party,
+                });
+            }
+            return Ok(
+                RelParam::Value { field: Box::new(self.field(&p.name, None, None, &p.ty, &mut Vec::new())?) },
+            );
+        }).collect::<Result<Vec<_>>>().map(Some);
     }
 
     fn run<'e>(&self, e: &'e Expr, env: Env<'e>, ctx: &mut Ctx<'e>) -> Result<Val<'e>>
@@ -1439,6 +1803,8 @@ impl<'a> Interpreter<'a> {
         while let Some(item) = work.pop() {
             match item {
                 Work::Eval(e, env) => match e {
+                    Expr::Shared(inner) => work.push(Work::Eval(inner, env)),
+                    Expr::Ref(n) => return Err(Error::Type(format!("unresolved shared value {n}"))),
                     Expr::Var { name } => {
                         let v =
                             env
@@ -1812,7 +2178,21 @@ impl<'a> Interpreter<'a> {
                         });
                         work.push(Work::Eval(body, env));
                     },
-                    Val::Unknown(_) => values.push(Val::Unknown(None)),
+                    Val::Unknown(path) => {
+                        let asked = match (path, app_args(&argv)) {
+                            (Some(p), Some(args)) => Some(p.child(PathSeg::App(args))),
+                            _ => None,
+                        };
+                        values.push(ctx.unknown(&asked));
+                    },
+                    Val::Table { path, rows } => match app_args(&argv) {
+                        Some(ids) => match rows.get(&ids) {
+                            Some(Val::Unknown(p)) => values.push(ctx.unknown(p)),
+                            Some(v) => values.push(v.clone()),
+                            None => values.push(ctx.unknown(&path.map(|p| p.child(PathSeg::App(ids))))),
+                        },
+                        None => values.push(Val::Unknown(None)),
+                    },
                     other => return Err(Error::Type(format!("applying {other:?} as a function"))),
                 },
                 Work::Return { partial, rest } => {
@@ -2538,6 +2918,39 @@ impl<'a> Interpreter<'a> {
         return Ok(operand(&mut values));
     }
 
+    pub fn situation_facts(&self, ty: &str) -> Vec<SituationFact> {
+        let mut out = Vec::new();
+        let mut todo: Vec<(String, Vec<(String, String)>)> = vec![(ty.to_string(), Vec::new())];
+        while let Some((tn, prefix)) = todo.pop() {
+            let Some(Decl::Structure { fields, .. }) =
+                self.index.get(tn.as_str()).and_then(|d| d.ir.as_ref()) else {
+                    continue;
+                };
+            for f in fields {
+                let mut path = prefix.clone();
+                path.push((f.name.clone(), tn.clone()));
+                match &f.ty {
+                    Ty::Fn { params, .. } => {
+                        let kinds = params.iter().filter_map(|p| self.ref_kind(p).map(|k| k.0)).collect();
+                        out.push(SituationFact {
+                            path: path,
+                            fact: Fact {
+                                owner: tn.clone(),
+                                field: f.name.clone(),
+                            },
+                            kinds: kinds,
+                        });
+                    },
+                    Ty::Named { name, .. } if self.index.get(name.as_str()).is_some_and(|d| d.situation) => {
+                        todo.push((name.clone(), path));
+                    },
+                    _ => { },
+                }
+            }
+        }
+        return out;
+    }
+
     fn structure_fields(&self, ctor: &str) -> Option<Vec<String>> {
         if ctor == "Horei.Date.mk" {
             return Some(vec!["year".into(), "month".into(), "day".into()]);
@@ -2643,6 +3056,12 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
+pub struct SituationFact {
+    pub fact: Fact,
+    pub kinds: Vec<String>,
+    pub path: Vec<(String, String)>,
+}
+
 fn truth(v: &Val) -> Result<Option<bool>> {
     return match v {
         Val::Bool(b) => Ok(Some(*b)),
@@ -2651,28 +3070,46 @@ fn truth(v: &Val) -> Result<Option<bool>> {
     };
 }
 
-fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Option<(String, Vec<String>)>> {
+fn undecided_read<
+    'b,
+>(index: &BTreeMap<&str, &DeclExport>, body: &'b Expr) -> Option<Option<(String, Vec<String>)>> {
     let mut bound: BTreeSet<&str> = BTreeSet::new();
     let mut reads: BTreeSet<(String, Vec<String>)> = BTreeSet::new();
     let mut pending = vec![body];
     let mut patterns: Vec<&Pattern> = Vec::new();
+    let mut applied: Vec<((String, Vec<String>), Vec<&str>)> = Vec::new();
+    let parent = |field: &str| {
+        return field.strip_prefix("to").is_some_and(|rest| {
+            let tail = format!("«{rest}»");
+            return index.values().any(|d| d.parents.iter().any(|p| p.ends_with(&tail)));
+        });
+    };
+    let path = |e: &'b Expr| -> std::result::Result<Option<(String, Vec<String>)>, &'b Expr> {
+        let mut fields = Vec::new();
+        let mut target = e.unshared();
+        while let Expr::Proj { target: inner, field } = target {
+            fields.push(field.clone());
+            target = inner.unshared();
+        }
+        let Expr::Var { name } = target else {
+            return Err(target);
+        };
+        fields.reverse();
+        while fields.last().is_some_and(|f| parent(f)) {
+            fields.pop();
+        }
+        if fields.is_empty() {
+            return Ok(None);
+        }
+        return Ok(Some((name.clone(), fields)));
+    };
     while let Some(e) = pending.pop() {
         match e {
-            Expr::Var { .. } => { },
-            Expr::Proj { .. } => {
-                let mut fields = Vec::new();
-                let mut target = e;
-                while let Expr::Proj { target: inner, field } = target {
-                    fields.push(field.clone());
-                    target = inner;
-                }
-                match target {
-                    Expr::Var { name } => {
-                        fields.reverse();
-                        reads.insert((name.clone(), fields));
-                    },
-                    other => pending.push(other),
-                }
+            Expr::Var { .. } | Expr::Ref(_) => { },
+            Expr::Shared(inner) => pending.push(inner),
+            Expr::Proj { .. } => match path(e) {
+                Ok(read) => reads.extend(read),
+                Err(other) => pending.push(other),
             },
             Expr::BoolLit { .. } |
             Expr::NatLit { .. } |
@@ -2750,7 +3187,16 @@ fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Op
                 pending.push(body);
             },
             Expr::App { fn_, args } => {
-                pending.push(fn_);
+                match (fn_.unshared(), path(fn_)) {
+                    (Expr::Proj { .. }, Ok(Some(read))) => {
+                        let vars = args.iter().filter_map(|a| match a.unshared() {
+                            Expr::Var { name } => Some(name.as_str()),
+                            _ => None,
+                        }).collect();
+                        applied.push((read, vars));
+                    },
+                    _ => pending.push(fn_),
+                }
                 pending.extend(args);
             },
         }
@@ -2768,6 +3214,9 @@ fn undecided_read(index: &BTreeMap<&str, &DeclExport>, body: &Expr) -> Option<Op
             Pattern::Any | Pattern::Int { .. } | Pattern::Nat { .. } | Pattern::Rat { .. } => { },
         }
     }
+    reads.extend(
+        applied.into_iter().filter(|(_, vars)| !vars.iter().any(|v| bound.contains(v))).map(|(read, _)| read),
+    );
     reads.retain(
         |(var, fields)| !bound.contains(var.as_str()) && fields.last().map(String::as_str) != Some("番号"),
     );
@@ -2801,6 +3250,10 @@ enum Val<'e> {
         fields: BTreeMap<String, Val<'e>>,
     },
     Some(Box<Val<'e>>),
+    Table {
+        path: Option<InputPath>,
+        rows: Rc<BTreeMap<Vec<AppArg>, Val<'e>>>,
+    },
     Unknown(Option<InputPath>),
 }
 
@@ -2832,6 +3285,10 @@ impl<'e> Val<'e> {
                 fields: fields.iter().map(|(k, v)| (k.clone(), v.to_value())).collect(),
             },
             Val::Closure { .. } => Value::Unknown,
+            Val::Table { rows, .. } => Value::Table { rows: rows.iter().map(|(args, v)| horei_api::TableRow {
+                args: args.clone(),
+                value: v.to_value(),
+            }).collect() },
         };
     }
 
@@ -2843,6 +3300,7 @@ impl<'e> Val<'e> {
                 Val::Some(x) => pending.push(x),
                 Val::List(xs) | Val::Ctor { args: xs, .. } => pending.extend(xs.iter().rev()),
                 Val::Record { fields, .. } => pending.extend(fields.values().rev()),
+                Val::Table { rows, .. } => pending.extend(rows.values().rev()),
                 _ => { },
             }
         }

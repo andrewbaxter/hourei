@@ -54,6 +54,74 @@ mod tests {
         assert_eq!(d(2026, 12, 5).roll_forward(&[], true), d(2026, 12, 7));
         assert_eq!(d(2026, 12, 5).roll_forward(&[d(2026, 12, 7)], true), d(2026, 12, 8));
     }
+
+    #[test]
+    fn shared_values_load_once_and_write_in_place() {
+        let one = r#"{"natLit":{"value":"1"}}"#;
+        let pair = format!(r#"{{"list":{{"elems":[{one},{{"ref":0}}]}}}}"#);
+        let json =
+            format!(
+                r#"{{"irVersion":{IR_VERSION},"values":[{one},{pair}],"vectors":[{{"fn":"f","args":[{{"ref":1}},{{"ref":1}}],"expected":{{"ref":0}}}}]}}"#
+            );
+        let export = Export::from_json(&json).unwrap();
+        let v = &export.vectors[0];
+        let (Expr::Shared(a), Expr::Shared(b)) = (&v.args[0], &v.args[1]) else {
+            panic!("arguments are not shared: {v:?}");
+        };
+        assert!(std::sync::Arc::ptr_eq(a, b));
+        let inline: Expr = serde_json::from_str(&format!(r#"{{"list":{{"elems":[{one},{one}]}}}}"#)).unwrap();
+        assert_eq!(v.args[0], inline);
+        assert_eq!(serde_json::to_value(&v.args[0]).unwrap(), serde_json::to_value(&inline).unwrap());
+        assert!(export.values.is_empty());
+        let mut page = export.vectors.clone();
+        let values = hash_cons_values(page.iter_mut().flat_map(Vector::exprs_mut));
+        assert_eq!(serde_json::to_value(&values).unwrap(), serde_json::to_value([&inline]).unwrap());
+        assert_eq!(serde_json::to_value(&page[0]).unwrap(), serde_json::json!({
+            "fn": "f",
+            "args":[{
+                "ref": 0
+            }, {
+                "ref": 0
+            }],
+            "expected": {
+                "natLit": {
+                    "value": "1"
+                }
+            },
+            "source": ""
+        }));
+        resolve_values(values, page.iter_mut().flat_map(Vector::exprs_mut)).unwrap();
+        assert_eq!(page, export.vectors);
+        let field = r#"{"proj":{"field":"a field long enough to share","target":{"var":{"name":"w"}}}}"#;
+        let mut body: Expr =
+            serde_json::from_str(
+                &format!(r#"{{"and":{{"left":{field},"right":{{"not":{{"operand":{field}}}}}}}}}"#),
+            ).unwrap();
+        let tree = body.clone();
+        let values = hash_cons_values([&mut body]);
+        assert_eq!(
+            serde_json::to_value(&values).unwrap(),
+            serde_json::from_str::<serde_json::Value>(&format!("[{field}]")).unwrap()
+        );
+        assert_eq!(serde_json::to_value(&body).unwrap(), serde_json::json!({
+            "and": {
+                "left": {
+                    "ref": 0
+                },
+                "right": {
+                    "not": {
+                        "operand": {
+                            "ref": 0
+                        }
+                    }
+                }
+            }
+        }));
+        resolve_values(values, [&mut body]).unwrap();
+        assert_eq!(body, tree);
+        let forward = format!(r#"{{"irVersion":{IR_VERSION},"values":[{{"ref":0}}]}}"#);
+        assert!(matches!(Export::from_json(&forward), Err(ExportError::Ref(0))));
+    }
 }
 
 pub use number::{
@@ -69,8 +137,24 @@ use {
     std::collections::BTreeMap,
 };
 
-pub const IR_VERSION: u32 = 3;
+pub const IR_VERSION: u32 = 5;
 pub const SITE_VERSION: u32 = 2;
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AppArg {
+    Ref(u64),
+    Value(String),
+}
+
+impl std::fmt::Display for AppArg {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        return match self {
+            AppArg::Ref(id) => write!(f, "{id}"),
+            AppArg::Value(json) => f.write_str(json),
+        };
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -219,14 +303,14 @@ pub enum Decl {
 pub struct DeclExport {
     #[serde(default)]
     pub applies: Option<Application>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub aspects: Vec<String>,
     #[serde(default)]
     pub defines: Vec<Definition>,
     #[serde(default)]
     pub deps: Vec<String>,
     #[serde(default)]
     pub doc: Option<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub entity: bool,
     #[serde(default)]
     pub ir: Option<Decl>,
     #[serde(default)]
@@ -234,18 +318,31 @@ pub struct DeclExport {
     pub kind: String,
     pub module: String,
     pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parents: Vec<String>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub party: bool,
     #[serde(default)]
     pub provision: Option<Provision>,
     #[serde(default)]
     pub range: Option<(u64, u64)>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub situation: bool,
     #[serde(default)]
     pub source: Option<String>,
     #[serde(default)]
     pub term: Option<Term>,
     #[serde(rename = "type")]
     pub type_: String,
+}
+
+impl DeclExport {
+    pub fn body_mut(&mut self) -> Option<&mut Expr> {
+        return match &mut self.ir {
+            Some(Decl::Function { body, .. }) => Some(body),
+            _ => None,
+        };
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -287,6 +384,8 @@ pub struct Export {
     pub instruments: Vec<Instrument>,
     #[serde(rename = "irVersion", default = "first_ir_version")]
     pub ir_version: u32,
+    #[serde(default, skip_serializing)]
+    pub values: Vec<Expr>,
     #[serde(default)]
     pub vectors: Vec<Vector>,
     #[serde(default)]
@@ -325,8 +424,19 @@ impl Export {
         }
         let mut de = serde_json::Deserializer::from_str(s);
         de.disable_recursion_limit();
-        let out = Self::deserialize(&mut de)?;
+        let mut out = Self::deserialize(&mut de)?;
         de.end()?;
+        let values = std::mem::take(&mut out.values);
+        let bodies = out.decls.iter_mut().filter_map(DeclExport::body_mut);
+        let vectors = out.vectors.iter_mut().flat_map(Vector::exprs_mut);
+        let views = out.views.iter_mut().flat_map(|v| {
+            return v
+                .decls
+                .iter_mut()
+                .filter_map(DeclExport::body_mut)
+                .chain(v.vectors.iter_mut().flat_map(Vector::exprs_mut));
+        });
+        resolve_values(values, bodies.chain(vectors).chain(views))?;
         return Ok(out);
     }
 
@@ -353,6 +463,7 @@ impl Export {
                 vectors: Vec::new(),
                 ..v.clone()
             }).collect(),
+            values: Vec::new(),
             by_name: Default::default(),
             conflicts: self.conflicts.clone(),
         };
@@ -384,6 +495,7 @@ impl Export {
             decls: decls,
             vectors: view.vectors.clone(),
             views: Vec::new(),
+            values: Vec::new(),
             by_name: Default::default(),
             conflicts: Vec::new(),
         });
@@ -431,6 +543,7 @@ impl Default for Export {
             decls: Vec::new(),
             vectors: Vec::new(),
             views: Vec::new(),
+            values: Vec::new(),
             by_name: Default::default(),
             conflicts: Vec::new(),
         };
@@ -444,6 +557,8 @@ pub enum ExportError {
         #[from]
         serde_json::Error,
     ),
+    #[error("a value refers to shared value {0}, which is not before it in the export")]
+    Ref(usize),
     #[error("the corpus uses IR version {found}, but this program reads up to version {supported}; \
          it must be rebuilt against the hourei that wrote the corpus")]
     Version {
@@ -452,8 +567,8 @@ pub enum ExportError {
     },
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", remote = "Self")]
 pub enum Expr {
     Add {
         left: Box<Expr>,
@@ -614,6 +729,9 @@ pub enum Expr {
         ty: String,
         fields: Vec<(String, Expr)>,
     },
+    Ref(usize),
+    #[serde(skip)]
+    Shared(std::sync::Arc<Expr>),
     Some {
         value: Box<Expr>,
     },
@@ -624,6 +742,201 @@ pub enum Expr {
     Var {
         name: String,
     },
+}
+
+impl Expr {
+    pub fn children(&self) -> Vec<&Expr> {
+        return match self {
+            Expr::Var { .. } |
+            Expr::BoolLit { .. } |
+            Expr::NatLit { .. } |
+            Expr::IntLit { .. } |
+            Expr::RatLit { .. } |
+            Expr::Date { .. } |
+            Expr::None |
+            Expr::Ref(_) |
+            Expr::Shared(_) => vec![
+            ],
+            Expr::Proj { target, .. } => vec![&**target],
+            Expr::Not { operand } | Expr::Neg { operand } => vec![&**operand],
+            Expr::Some { value } => vec![&**value],
+            Expr::Ite { condition, then_branch, else_branch } => {
+                vec![&**condition, &**then_branch, &**else_branch]
+            },
+            Expr::Add { left, right } |
+            Expr::And { left, right } |
+            Expr::Div { left, right } |
+            Expr::Eq { left, right } |
+            Expr::Iff { left, right } |
+            Expr::Le { left, right } |
+            Expr::Lt { left, right } |
+            Expr::Max { left, right } |
+            Expr::Min { left, right } |
+            Expr::Mod { left, right } |
+            Expr::Mul { left, right } |
+            Expr::Or { left, right } |
+            Expr::Sub { left, right } => vec![
+                &**left,
+                &**right,
+            ],
+            Expr::Implies { premise, conclusion } => vec![&**premise, &**conclusion],
+            Expr::Pow { base, exponent } => vec![&**base, &**exponent],
+            Expr::Cons { head, tail } => vec![&**head, &**tail],
+            Expr::Exists { over, body, .. } |
+            Expr::Forall { over, body, .. } |
+            Expr::Map { over, body, .. } |
+            Expr::Filter { over, body, .. } => vec![
+                &**over,
+                &**body,
+            ],
+            Expr::Fold { init, over, body, .. } => vec![&**init, &**over, &**body],
+            Expr::OptionBind { value, body, .. } => vec![&**value, &**body],
+            Expr::Lam { body, .. } => vec![&**body],
+            Expr::Call { args, .. } | Expr::Ctor { args, .. } => args.iter().collect(),
+            Expr::List { elems } => elems.iter().collect(),
+            Expr::App { fn_, args } => std::iter::once(&**fn_).chain(args.iter()).collect(),
+            Expr::Cases { targets, arms } => targets.iter().chain(arms.iter().map(|(_, e)| e)).collect(),
+            Expr::Record { fields, .. } => fields.iter().map(|(_, e)| e).collect(),
+        };
+    }
+
+    pub fn children_mut(&mut self) -> Vec<&mut Expr> {
+        return match self {
+            Expr::Var { .. } |
+            Expr::BoolLit { .. } |
+            Expr::NatLit { .. } |
+            Expr::IntLit { .. } |
+            Expr::RatLit { .. } |
+            Expr::Date { .. } |
+            Expr::None |
+            Expr::Ref(_) |
+            Expr::Shared(_) => vec![
+            ],
+            Expr::Proj { target, .. } => vec![&mut **target],
+            Expr::Not { operand } | Expr::Neg { operand } => vec![&mut **operand],
+            Expr::Some { value } => vec![&mut **value],
+            Expr::Ite { condition, then_branch, else_branch } => {
+                vec![&mut **condition, &mut **then_branch, &mut **else_branch]
+            },
+            Expr::Add { left, right } |
+            Expr::And { left, right } |
+            Expr::Div { left, right } |
+            Expr::Eq { left, right } |
+            Expr::Iff { left, right } |
+            Expr::Le { left, right } |
+            Expr::Lt { left, right } |
+            Expr::Max { left, right } |
+            Expr::Min { left, right } |
+            Expr::Mod { left, right } |
+            Expr::Mul { left, right } |
+            Expr::Or { left, right } |
+            Expr::Sub { left, right } => vec![
+                &mut **left,
+                &mut **right,
+            ],
+            Expr::Implies { premise, conclusion } => vec![&mut **premise, &mut **conclusion],
+            Expr::Pow { base, exponent } => vec![&mut **base, &mut **exponent],
+            Expr::Cons { head, tail } => vec![&mut **head, &mut **tail],
+            Expr::Exists { over, body, .. } |
+            Expr::Forall { over, body, .. } |
+            Expr::Map { over, body, .. } |
+            Expr::Filter { over, body, .. } => vec![
+                &mut **over,
+                &mut **body,
+            ],
+            Expr::Fold { init, over, body, .. } => vec![&mut **init, &mut **over, &mut **body],
+            Expr::OptionBind { value, body, .. } => vec![&mut **value, &mut **body],
+            Expr::Lam { body, .. } => vec![&mut **body],
+            Expr::Call { args, .. } | Expr::Ctor { args, .. } => args.iter_mut().collect(),
+            Expr::List { elems } => elems.iter_mut().collect(),
+            Expr::App { fn_, args } => std::iter::once(&mut **fn_).chain(args.iter_mut()).collect(),
+            Expr::Cases { targets, arms } => targets.iter_mut().chain(arms.iter_mut().map(|(_, e)| e)).collect(),
+            Expr::Record { fields, .. } => fields.iter_mut().map(|(_, e)| e).collect(),
+        };
+    }
+
+    fn same_children(&self, other: &Expr) -> bool {
+        let (a, b) = (self.children(), other.children());
+        return a.len() == b.len() && a.iter().zip(b).all(|(x, y)| *x == y);
+    }
+
+    fn share(&mut self, values: &[std::sync::Arc<Expr>]) -> Result<(), ExportError> {
+        let mut pending = vec![self];
+        while let Some(e) = pending.pop() {
+            if let Expr::Ref(n) = *e {
+                *e = Expr::Shared(values.get(n).ok_or(ExportError::Ref(n))?.clone());
+                continue;
+            }
+            pending.extend(e.children_mut());
+        }
+        return Ok(());
+    }
+
+    pub fn unshared(&self) -> &Expr {
+        let mut e = self;
+        while let Expr::Shared(inner) = e {
+            e = inner;
+        }
+        return e;
+    }
+}
+
+impl Eq for Expr { }
+
+impl PartialEq for Expr {
+    fn eq(&self, other: &Expr) -> bool {
+        return match (self, other) {
+            (Expr::Shared(a), Expr::Shared(b)) if std::sync::Arc::ptr_eq(a, b) => true,
+            (Expr::Shared(a), b) => **a == *b,
+            (a, Expr::Shared(b)) => *a == **b,
+            (Expr::Var { name: a }, Expr::Var { name: b }) => a == b,
+            (Expr::BoolLit { value: a }, Expr::BoolLit { value: b }) => a == b,
+            (Expr::NatLit { value: a }, Expr::NatLit { value: b }) => a == b,
+            (Expr::IntLit { value: a }, Expr::IntLit { value: b }) => a == b,
+            (Expr::RatLit { numerator: n, denominator: d }, Expr::RatLit { numerator: m, denominator: e }) => n ==
+                m &&
+                d == e,
+            (Expr::Date { year: y, month: m, day: d }, Expr::Date { year: z, month: n, day: e }) => y == z &&
+                m == n &&
+                d == e,
+            (Expr::None, Expr::None) => true,
+            (Expr::Ref(a), Expr::Ref(b)) => a == b,
+            (Expr::Proj { target: a, field: f }, Expr::Proj { target: b, field: g }) => f == g && a == b,
+            (Expr::Call { fn_: f, args: a }, Expr::Call { fn_: g, args: b }) => f == g && a == b,
+            (Expr::Ctor { ty: t, name: n, args: a }, Expr::Ctor { ty: u, name: m, args: b }) => {
+                t == u && n == m && a == b
+            },
+            (Expr::Record { ty: t, fields: a }, Expr::Record { ty: u, fields: b }) => t == u && a == b,
+            (Expr::Lam { params: p, body: a }, Expr::Lam { params: q, body: b }) => p == q && a == b,
+            (Expr::Cases { targets: t, arms: a }, Expr::Cases { targets: u, arms: b }) => t == u && a == b,
+            (Expr::Exists { var: v, .. }, Expr::Exists { var: w, .. }) |
+            (Expr::Forall { var: v, .. }, Expr::Forall { var: w, .. }) |
+            (Expr::Map { var: v, .. }, Expr::Map { var: w, .. }) |
+            (Expr::Filter { var: v, .. }, Expr::Filter { var: w, .. }) |
+            (Expr::OptionBind { var: v, .. }, Expr::OptionBind { var: w, .. }) => {
+                v == w && self.same_children(other)
+            },
+            (Expr::Fold { acc: a, var: v, .. }, Expr::Fold { acc: b, var: w, .. }) => {
+                a == b && v == w && self.same_children(other)
+            },
+            (a, b) => std::mem::discriminant(a) == std::mem::discriminant(b) && a.same_children(b),
+        };
+    }
+}
+
+impl Serialize for Expr {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        return match self {
+            Expr::Shared(e) => Serialize::serialize(&**e, s),
+            e => Expr::serialize(e, s),
+        };
+    }
+}
+
+impl<'de> Deserialize<'de> for Expr {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        return Expr::deserialize(d);
+    }
 }
 
 //# genemichaels-norm-skip
@@ -641,6 +954,15 @@ impl std::fmt::Display for Fact {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FactQuestion {
+    pub arg_names: Vec<Option<String>>,
+    pub args: Vec<(AppArg, Option<String>)>,
+    pub field: FormField,
+    pub records: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FailedTest {
     pub reason: String,
     pub source: String,
@@ -648,6 +970,8 @@ pub struct FailedTest {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Field {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub args: Vec<String>,
     #[serde(default)]
     pub doc: Option<String>,
     pub name: String,
@@ -677,10 +1001,13 @@ pub enum FieldKind {
     Record {
         ty: String,
         fields: Vec<FormField>,
-        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-        party: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         term: Option<Term>,
+    },
+    Ref {
+        kind: String,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        party: bool,
     },
 }
 
@@ -702,8 +1029,6 @@ fn first_ir_version() -> u32 {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FormField {
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub aspect: bool,
     #[serde(default)]
     pub doc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -712,6 +1037,104 @@ pub struct FormField {
     pub name: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub terms: Vec<FieldTerm>,
+}
+
+pub fn hash_cons_values<'e>(exprs: impl IntoIterator<Item = &'e mut Expr>) -> Vec<Expr> {
+    enum Work {
+        Enter(Expr),
+        Exit(Expr, usize),
+        Shared(std::sync::Arc<Expr>),
+    }
+
+    let mut roots: Vec<&mut Expr> = exprs.into_iter().collect();
+    let mut ids: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut by_arc: std::collections::HashMap<*const Expr, usize> = std::collections::HashMap::new();
+    let mut kept = Vec::new();
+    let mut shells: Vec<(Expr, Vec<usize>)> = Vec::new();
+    let mut uses: Vec<usize> = Vec::new();
+    let mut sizes: Vec<usize> = Vec::new();
+    let mut root_ids = Vec::with_capacity(roots.len());
+    for root in &mut roots {
+        let mut done: Vec<usize> = Vec::new();
+        let mut work = vec![Work::Enter(std::mem::replace(&mut **root, Expr::None))];
+        while let Some(w) = work.pop() {
+            match w {
+                Work::Enter(Expr::Shared(a)) => match by_arc.get(&std::sync::Arc::as_ptr(&a)) {
+                    Some(&id) => done.push(id),
+                    None => {
+                        let inner = (*a).clone();
+                        work.push(Work::Shared(a));
+                        work.push(Work::Enter(inner));
+                    },
+                },
+                Work::Enter(mut e) => {
+                    let kids: Vec<Expr> =
+                        e.children_mut().into_iter().map(|c| std::mem::replace(c, Expr::None)).collect();
+                    work.push(Work::Exit(e, kids.len()));
+                    work.extend(kids.into_iter().rev().map(Work::Enter));
+                },
+                Work::Exit(mut e, n) => {
+                    let kids = done.split_off(done.len() - n);
+                    let mut size = 0;
+                    for (c, &k) in e.children_mut().into_iter().zip(&kids) {
+                        *c = Expr::Ref(k);
+                        size += sizes[k];
+                    }
+                    let key = serde_json::to_string(&e).expect("IR serializes");
+                    let id = match ids.get(&key) {
+                        Some(&id) => id,
+                        None => {
+                            for &k in &kids {
+                                uses[k] += 1;
+                            }
+                            let id = shells.len();
+                            sizes.push(size + key.len());
+                            uses.push(0);
+                            shells.push((e, kids));
+                            ids.insert(key, id);
+                            id
+                        },
+                    };
+                    done.push(id);
+                },
+                Work::Shared(a) => {
+                    by_arc.insert(std::sync::Arc::as_ptr(&a), *done.last().expect("a shared value was interned"));
+                    kept.push(a);
+                },
+            }
+        }
+        let id = done.pop().expect("a root was interned");
+        uses[id] += 1;
+        root_ids.push(id);
+    }
+    let mut values = Vec::new();
+    let mut table: Vec<Option<usize>> = vec![
+        None;
+        shells.len()
+    ];
+    let mut built: Vec<Option<Expr>> = (0 .. shells.len()).map(|_| None).collect();
+    let take = |k: usize, table: &[Option<usize>], built: &mut [Option<Expr>]| {
+        return match table[k] {
+            Some(n) => Expr::Ref(n),
+            None if uses[k] == 1 => built[k].take().expect("a value is used once"),
+            None => built[k].clone().expect("a value is built before its users"),
+        };
+    };
+    for (id, (mut e, kids)) in shells.into_iter().enumerate() {
+        for (c, k) in e.children_mut().into_iter().zip(kids) {
+            *c = take(k, &table, &mut built);
+        }
+        if uses[id] > 1 && sizes[id] >= 48 {
+            table[id] = Some(values.len());
+            values.push(e);
+        } else {
+            built[id] = Some(e);
+        }
+    }
+    for (root, id) in roots.into_iter().zip(root_ids) {
+        *root = take(id, &table, &mut built);
+    }
+    return values;
 }
 
 //# genemichaels-norm-skip
@@ -752,6 +1175,10 @@ impl std::fmt::Display for InputPath {
                 },
                 PathSeg::Index(n) => write!(f, "[{n}]")?,
                 PathSeg::Some => f.write_str("?")?,
+                PathSeg::App(args) => {
+                    let args: Vec<String> = args.iter().map(ToString::to_string).collect();
+                    write!(f, "({})", args.join(","))?
+                },
             }
         }
         return Ok(());
@@ -763,9 +1190,33 @@ impl std::str::FromStr for InputPath {
 
     fn from_str(s: &str) -> std::result::Result<Self, String> {
         let mut segs = Vec::new();
-        for part in s.split('.') {
+        let mut parts = Vec::new();
+        let (mut depth, mut quoted, mut escaped, mut start) = (0i32, false, false, 0usize);
+        for (i, c) in s.char_indices() {
+            if quoted {
+                match (escaped, c) {
+                    (true, _) => escaped = false,
+                    (false, '\\') => escaped = true,
+                    (false, '"') => quoted = false,
+                    _ => { },
+                }
+                continue;
+            }
+            match c {
+                '"' => quoted = true,
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                '.' if depth == 0 => {
+                    parts.push(&s[start .. i]);
+                    start = i + 1;
+                },
+                _ => { },
+            }
+        }
+        parts.push(&s[start..]);
+        for part in parts {
             let mut rest = part;
-            let cut = rest.find(['[', '?']).unwrap_or(rest.len());
+            let cut = rest.find(['[', '?', '(']).unwrap_or(rest.len());
             if cut > 0 {
                 segs.push(PathSeg::Field(rest[..cut].to_string()));
             } else if part.is_empty() {
@@ -776,6 +1227,44 @@ impl std::str::FromStr for InputPath {
                 if let Some(r) = rest.strip_prefix('?') {
                     segs.push(PathSeg::Some);
                     rest = r;
+                } else if let Some(r) = rest.strip_prefix('(') {
+                    let (mut depth, mut quoted, mut escaped, mut start, mut end) =
+                        (0i32, false, false, 0usize, None);
+                    let mut args = Vec::new();
+                    for (i, c) in r.char_indices() {
+                        if quoted {
+                            match (escaped, c) {
+                                (true, _) => escaped = false,
+                                (false, '\\') => escaped = true,
+                                (false, '"') => quoted = false,
+                                _ => { },
+                            }
+                            continue;
+                        }
+                        match c {
+                            '"' => quoted = true,
+                            '{' | '[' => depth += 1,
+                            '}' | ']' => depth -= 1,
+                            ',' | ')' if depth == 0 => {
+                                let a = &r[start .. i];
+                                if !a.is_empty() {
+                                    args.push(match a.parse::<u64>() {
+                                        Ok(id) => AppArg::Ref(id),
+                                        Err(_) => AppArg::Value(a.to_string()),
+                                    });
+                                }
+                                start = i + 1;
+                                if c == ')' {
+                                    end = Some(i);
+                                    break;
+                                }
+                            },
+                            _ => { },
+                        }
+                    }
+                    let end = end.ok_or_else(|| format!("unclosed ( in {s:?}"))?;
+                    segs.push(PathSeg::App(args));
+                    rest = &r[end + 1..];
                 } else if let Some(r) = rest.strip_prefix('[') {
                     let end = r.find(']').ok_or_else(|| format!("unclosed [ in {s:?}"))?;
                     let n: usize = r[..end].parse().map_err(|e| format!("{e} in {s:?}"))?;
@@ -821,6 +1310,7 @@ pub struct Param {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum PathSeg {
+    App(Vec<AppArg>),
     Field(String),
     Index(usize),
     Some,
@@ -912,6 +1402,37 @@ impl Provision {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RelParam {
+    Entity {
+        name: String,
+        kind: String,
+        party: bool,
+    },
+    Situation {
+        name: String,
+        ty: String,
+    },
+    Value {
+        field: Box<FormField>,
+    },
+}
+
+pub fn resolve_values<
+    'e,
+>(values: Vec<Expr>, exprs: impl IntoIterator<Item = &'e mut Expr>) -> Result<(), ExportError> {
+    let mut shared = Vec::with_capacity(values.len());
+    for mut v in values {
+        v.share(&shared)?;
+        shared.push(std::sync::Arc::new(v));
+    }
+    for e in exprs {
+        e.share(&shared)?;
+    }
+    return Ok(());
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Selection<'a> {
     Conflict(&'a Conflict),
@@ -935,7 +1456,15 @@ pub enum SourceKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TableRow {
+    pub args: Vec<AppArg>,
+    pub value: Value,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Term {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actor: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub context: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1029,6 +1558,9 @@ pub enum Value {
         fields: BTreeMap<String, Value>,
     },
     Some(Box<Value>),
+    Table {
+        rows: Vec<TableRow>,
+    },
     Unknown,
 }
 
@@ -1040,6 +1572,12 @@ pub struct Vector {
     pub fn_: String,
     #[serde(default)]
     pub source: String,
+}
+
+impl Vector {
+    pub fn exprs_mut(&mut self) -> impl Iterator<Item = &mut Expr> {
+        return self.args.iter_mut().chain(std::iter::once(&mut self.expected));
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

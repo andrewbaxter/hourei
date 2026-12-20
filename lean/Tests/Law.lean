@@ -1,3 +1,4 @@
+-- Per-module tests, added as modules are migrated.
 import Tests.Law.L336AC0000000159_Art1
 import Tests.Law.L336AC0000000159_Art10
 import Tests.Law.L336AC0000000159_Art11
@@ -998,7 +999,3 @@ import Tests.Law.L357M50000040010_Table3
 import Tests.Law.L357M50000040010_Table3_2
 import Tests.Law.L357M50000040010_Table3_3
 import Tests.Law.L357M50000040010_Table4
-/-!
-Test modules written by the encoding agents, one per statute module. The agent
-runner appends an import here when it adds a module; keep it sorted.
--/

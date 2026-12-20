@@ -4,6 +4,7 @@ import Fixture.BillB
 import Fixture.BillC
 import Fixture.Tests.Base
 import Fixture.Tests.Amend2
+import Horei.ExportWrite
 
 /-! Finishes the fixture's views, states a few things about them, and writes
 them out for the Rust tests. -/

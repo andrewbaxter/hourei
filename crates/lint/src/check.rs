@@ -347,12 +347,20 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         for (term, defs) in &terms {
             let person = ["者", "人", "銀行", "会社", "法人", "組合", "機関", "団体"].iter().any(|w| term.ends_with(w));
             let article = e.split('/').next().unwrap_or(e);
+            let role = || export.decls.iter().any(|d| {
+                return in_law(d, article) && function(d).is_some_and(|(params, _, _)| {
+                    return params.iter().any(|p| {
+                        return p.name == *term && matches!(&p.ty, Ty::Named { name, .. } if name == "Horei.Ref");
+                    });
+                });
+            });
             let own = || export.decls.iter().any(|d| {
                 return (short(&d.name) == *term || d.term.as_ref().is_some_and(|t| t.source == *term)) &&
                     in_law(d, article);
             });
             let ordinary = ["第三者", "当事者", "役員", "関係者", "利害関係人"].contains(term);
-            if !person || ordinary || duty_subjects.contains(*term) || !party_mention(&node.text, term) || own() {
+            if !person || ordinary || duty_subjects.contains(*term) || !party_mention(&node.text, term) || own() ||
+                role() {
                 continue;
             }
             if node.tag == "Item" && parent_text.contains(*term) {
@@ -392,7 +400,11 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     matches!(
                         ret,
                         Ty::Option { elem }
-                        if matches !(&**elem, Ty::Named { name, .. } if name.ends_with("Deadline"))
+                        if matches !(
+                            &**elem,
+                            Ty::Named { name, .. }
+                            if name.ends_with("Deadline") || name == "Horei.Duty"
+                        )
                     )
                 });
             }).collect();
@@ -402,7 +414,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     "duty-form",
                     e,
                     format!(
-                        "{e} states a duty (「…{}」) but no declaration citing it returns `Option Deadline`; encode the duty as one, and whether it was met as a separate `Prop`.",
+                        "{e} states a duty (「…{}」) but no declaration citing it returns `Option Deadline` (or `Option (Duty …)`); encode the duty as one, and whether it was met as a separate `Prop`.",
                         tail(&s.predicate)
                     ),
                 );
@@ -451,7 +463,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     closure(export, duties.iter().copied())
                         .iter()
                         .any(|n| n.contains("rollForward") || n.contains("withinRolled")) ||
-                        duties.iter().any(|n| {
+                        closure(export, duties.iter().copied()).into_iter().chain(duties.iter().copied()).any(|n| {
                             return export.decl(n).and_then(|d| d.ir.as_ref()).is_some_and(|ir| {
                                 return {
                                     let j = serde_json::to_string(ir).unwrap_or_default();
@@ -475,7 +487,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         let mut m: FieldOwners = std::collections::HashMap::new();
         for d in &export.decls {
             if let Some(Decl::Structure { fields, .. }) = &d.ir {
-                for f in fields {
+                let inherited: BTreeSet<&str> =
+                    d.parents.iter().filter_map(|p| match export.decl(p).and_then(|x| x.ir.as_ref()) {
+                        Some(Decl::Structure { fields, .. }) => Some(fields.iter().map(|f| f.name.as_str())),
+                        _ => None,
+                    }).flatten().collect();
+                for f in fields.iter().filter(|f| !inherited.contains(f.name.as_str())) {
                     m
                         .entry((f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default()))
                         .or_default()
@@ -508,12 +525,111 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             .map(|(n, _)| n.clone());
     };
     let at = |d: &DeclExport| path_of(d).map(|(_, p)| p).unwrap_or_else(|| module.to_owned());
+    let is_situation =
+        |ty: &Ty| matches!(ty, Ty::Named { name, .. } if export.decl(name).is_some_and(|x| x.situation));
+    for d in mine.iter().filter(|d| !d.situation) {
+        let tys: Vec<(&str, &Ty)> = match &d.ir {
+            Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| (f.name.as_str(), &f.ty)).collect(),
+            Some(Decl::Enum { ctors, .. }) => ctors
+                .iter()
+                .flat_map(|c| c.fields.iter().map(|p| (p.name.as_str(), &p.ty)))
+                .collect(),
+            _ => continue,
+        };
+        for (field, ty) in tys {
+            if let Some(p) = reaches_person(export, ty, false) {
+                add(
+                    "embedded-person",
+                    &at(d),
+                    format!(
+                        "«{field}» of «{}» holds {p}, a person, as a value; a person is an entity: refer to them with `Ref` and state what is known of them as facts of a situation.",
+                        short(&d.name)
+                    ),
+                );
+            }
+        }
+    }
+    for d in mine.iter().filter(|d| d.situation) {
+        let Some(Decl::Structure { fields, .. }) = &d.ir else {
+            continue
+        };
+        for f in fields {
+            let name = short(&f.name);
+            match &f.ty {
+                Ty::Fn { params, ret } => {
+                    let people = params.iter().filter(|p| {
+                        let Ty::Named { name, args } = p else {
+                            return false;
+                        };
+                        return name == "Horei.Ref" &&
+                            matches!(
+                                args.first(),
+                                Some(Ty::Named { name: k, .. }) if export.decl(k).is_some_and(|x| x.party)
+                            );
+                    }).count();
+                    if let Some(p) = reaches_person(export, ret, params.len() == 1 && people == 1) {
+                        add(
+                            "embedded-person",
+                            &at(d),
+                            format!(
+                                "fact «{name}» of «{}» holds {p}, a person, inside its value; a person is an entity: give the fact `Ref` to them and state what is known of them as facts of that `Ref`.",
+                                short(&d.name)
+                            ),
+                        );
+                    }
+                },
+                ty if is_situation(ty) => { },
+                Ty::List { elem } if matches!(&**elem, Ty::Named { name, .. } if name == "Horei.Ref") => { },
+                _ => add(
+                    "situation-only-facts",
+                    &at(d),
+                    format!(
+                        "field «{name}» of the situation «{}» is not a fact of any entity; a fact takes the entities it is about (`Ref K → …`), and a value about no one is a parameter of the rule.",
+                        short(&d.name)
+                    ),
+                ),
+            }
+        }
+    }
+    for d in &mine {
+        let Some((params, _, _)) = function(d) else {
+            continue
+        };
+        if !params.iter().any(|p| is_situation(&p.ty)) {
+            continue;
+        }
+        for p in params.iter().filter(|p| !is_situation(&p.ty)) {
+            if let Some(person) = reaches_person(export, &p.ty, false) {
+                add(
+                    "situation-only-facts",
+                    &at(d),
+                    format!(
+                        "«{}» takes the situation and also «{}», a value holding {person}, a person; take the person as `Ref` and the facts about them from the situation.",
+                        short(&d.name),
+                        p.name
+                    ),
+                );
+            }
+        }
+    }
     for d in &mine {
         match &d.ir {
             Some(Decl::Structure { fields, .. }) => {
-                for f in fields {
+                let inherited: BTreeSet<&str> =
+                    d.parents.iter().filter_map(|p| match export.decl(p).and_then(|x| x.ir.as_ref()) {
+                        Some(Decl::Structure { fields, .. }) => Some(fields.iter().map(|f| f.name.as_str())),
+                        _ => None,
+                    }).flatten().collect();
+                for f in fields.iter().filter(|f| !inherited.contains(f.name.as_str())) {
                     let name = short(&f.name);
-                    let defs: Vec<&str> =
+                    let result = match &f.ty {
+                        Ty::Fn { ret, .. } => &**ret,
+                        ty => ty,
+                    };
+                    let truth = !matches!(f.ty, Ty::Fn { .. }) || matches!(result, Ty::Bool | Ty::Prop);
+                    let defs: Vec<&str> = if !truth {
+                        Vec::new()
+                    } else {
                         export
                             .decls
                             .iter()
@@ -521,11 +637,16 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                             .filter(|x| {
                                 return function(x).is_some_and(|(_, ret, body)| {
                                     return is_truth(ret) &&
-                                        !matches!(body, horei_api::Expr::Proj { field, .. } if short(field) == name);
+                                        !matches!(
+                                            body.unshared(),
+                                            horei_api::Expr::Proj { field, .. }
+                                            if short(field) == name
+                                        );
                                 });
                             })
                             .map(|x| x.name.as_str())
-                            .collect();
+                            .collect()
+                    };
                     if !defs.is_empty() {
                         add(
                             "field-is-defined",
@@ -627,6 +748,19 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             text.push_str(&applied);
         }
         let article = p.split('/').next().unwrap_or(&p);
+        let whole = article_text(&l, article).unwrap_or_default();
+        if let Some(actor) =
+            term.actor.as_ref().filter(|a| !text.contains(a.as_str()) && !whole.contains(a.as_str())) {
+            add(
+                "term-text",
+                &p,
+                format!(
+                    "the actor 「{actor}」 given for the term 「{}」 of «{}» is not in the text of article {article}; name the subject as the text does.",
+                    term.source,
+                    short(&d.name)
+                ),
+            );
+        }
         match &term.paraphrase {
             Some(span) if !text.contains(span.as_str()) => add(
                 "term-text",
@@ -647,61 +781,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 ),
             ),
             _ => { },
-        }
-    }
-    for d in &mine {
-        let Some((params, _, _)) = function(d) else {
-            continue
-        };
-        if d.provision.is_none() {
-            continue;
-        }
-        let mut seen: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
-        let mut todo: Vec<(&Ty, String, String, bool, Vec<&str>)> =
-            params.iter().map(|p| (&p.ty, p.name.clone(), p.name.clone(), false, vec![])).collect();
-        while let Some((ty, path, role, aspect, stack)) = todo.pop() {
-            match ty {
-                Ty::Option { elem } => todo.push((elem, path, role, aspect, stack)),
-                Ty::Named { name, .. } => {
-                    if stack.contains(&name.as_str()) {
-                        continue;
-                    }
-                    let Some(sd) = export.decl(name) else {
-                        continue
-                    };
-                    let Some(Decl::Structure { fields, .. }) = &sd.ir else {
-                        continue
-                    };
-                    if sd.party && !aspect {
-                        seen.entry((name.clone(), role.clone())).or_default().push(path.clone());
-                    }
-                    let mut inner = stack.clone();
-                    inner.push(name.as_str());
-                    for f in fields {
-                        let own = match &f.ty {
-                            Ty::Named { name: t, .. } if short(t) == f.name => role.clone(),
-                            _ => f.name.clone(),
-                        };
-                        todo.push(
-                            (&f.ty, format!("{path}.{}", f.name), own, sd.aspects.contains(&f.name), inner.clone()),
-                        );
-                    }
-                },
-                _ => { },
-            }
-        }
-        for ((ty, role), paths) in seen.into_iter().filter(|(_, p)| p.len() > 1) {
-            add(
-                "party-duplicate",
-                &at(d),
-                format!(
-                    "«{}» takes the party «{}» as «{role}» in {} places ({}); if they are one party, take it once and pass it to each use; if they are different parties, name each by its role in the text.",
-                    short(&d.name),
-                    short(&ty),
-                    paths.len(),
-                    paths.join(", ")
-                ),
-            );
         }
     }
     let facts = law.facts_cache.get_or_init(|| horei_eval::facts(&export.decls));
@@ -1076,6 +1155,44 @@ fn party_mention(text: &str, term: &str) -> bool {
 
 fn path_of(d: &DeclExport) -> Option<(String, String)> {
     return d.provision.as_ref().map(|p| (p.instrument.law_id.clone(), p.path()));
+}
+
+fn reaches_person(export: &Export, ty: &Ty, top_ok: bool) -> Option<String> {
+    let mut todo: Vec<(&Ty, bool)> = vec![(ty, top_ok)];
+    let mut seen: BTreeSet<String> = BTreeSet::new();
+    while let Some((t, top)) = todo.pop() {
+        match t {
+            Ty::Option { elem } | Ty::List { elem } => todo.push((elem, false)),
+            Ty::Fn { params, ret } => {
+                todo.extend(params.iter().map(|p| (p, false)));
+                todo.push((ret, false));
+            },
+            Ty::Named { name, args } => {
+                if name == "Horei.Ref" {
+                    continue;
+                }
+                if name != "Horei.Duty" && name != "Horei.Party" {
+                    todo.extend(args.iter().map(|a| (a, false)));
+                }
+                let d = export.decl(name);
+                if d.is_some_and(|x| x.party) && !top {
+                    return Some(name.clone());
+                }
+                if !seen.insert(name.clone()) {
+                    continue;
+                }
+                match d.and_then(|x| x.ir.as_ref()) {
+                    Some(Decl::Structure { fields, .. }) => todo.extend(fields.iter().map(|f| (&f.ty, false))),
+                    Some(Decl::Enum { ctors, .. }) => {
+                        todo.extend(ctors.iter().flat_map(|c| c.fields.iter().map(|p| (&p.ty, false))))
+                    },
+                    _ => { },
+                }
+            },
+            _ => { },
+        }
+    }
+    return None;
 }
 
 fn rule_path(export: &Export, d: &DeclExport) -> Option<(String, String)> {

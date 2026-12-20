@@ -641,4 +641,66 @@ def «点数を逆順に» (x : «申請») : List Nat := «逆順の汎用» x.
 @[provision "11/6"]
 def «先頭又は既定» {α : Type} (xs : List α) (d : α) : α := xs.headD d
 
+
+/-! ## Relational encoding: entities, facts about them, rules over parties -/
+
+/-- A person (the party kind of this statute). -/
+@[provision "11", party]
+structure «者» where
+  deriving DecidableEq, Repr
+
+/-- An organ that supervises lenders. -/
+@[provision "11", entity]
+structure «機関» where
+  deriving DecidableEq, Repr
+
+/-- One examination of a borrower by a lender. -/
+@[provision "11", entity]
+structure «審査» where
+  deriving DecidableEq, Repr
+
+/-- The facts of lending: about persons, between them, and about each 審査. -/
+@[provision "11", situation]
+structure «与信の事実» where
+  /-- 年収 (円). -/
+  «年収» : Ref «者» → Nat
+  /-- Whether the person is registered as a lender. -/
+  «貸付業者である» : Ref «者» → Bool
+  /-- The examinations the first person made of the second. -/
+  «した審査» : Ref «者» → Ref «者» → List (Ref «審査»)
+  /-- The amount the examination found the borrower could repay. -/
+  «審査で得た額» : Ref «審査» → Nat
+  /-- Whether the person held a lender's registration on the day. -/
+  «登録を受けていた» : Ref «者» → Date → Bool
+  deriving Inhabited
+attribute [provision "11", term "年収" en "annual income"] «試験法».«与信の事実».«年収»
+attribute [provision "11", term "貸付業者" en "registered lender"] «試験法».«与信の事実».«貸付業者である»
+attribute [provision "11", term "審査をした" en "examined"] «試験法».«与信の事実».«した審査»
+attribute [provision "11", term "審査で得た額" en "amount found by the examination"] «試験法».«与信の事実».«審査で得た額»
+
+@[provision "11", term "貸付可能額" en "lendable amount"]
+def «貸付可能額» (w : «与信の事実») (p : Ref «者») : Nat := w.«年収» p / 3
+
+/-- The lender must examine the borrower; the duty is owed to the borrower. -/
+@[provision "11", term "審査義務" en "duty to examine"]
+def «審査義務» (w : «与信の事実») («業者» «借主» : Ref «者») : Option (Duty «者» «機関») :=
+  if w.«貸付業者である» «業者» = true then
+    some { obligor := .person «業者», owedTo := .person «借主», deadline := .continuing }
+  else none
+
+@[provision "11"]
+def «審査済み» (w : «与信の事実») («業者» «借主» : Ref «者») : Prop :=
+  ∃ c ∈ w.«した審査» «業者» «借主», w.«審査で得た額» c ≤ «貸付可能額» w «借主»
+
+instance (w : «与信の事実») («業者» «借主» : Ref «者») : Decidable («審査済み» w «業者» «借主») := by
+  unfold «審査済み»; infer_instance
+
+/-- A fact of a person on a date: the question names both. -/
+@[provision "11", term "貸付の日に登録を受けていた" en "was registered on the day of the loan"]
+def «貸付の日に登録を受けていた» (w : «与信の事実») («業者» : Ref «者») («貸付の日» : Date) : Prop :=
+  w.«登録を受けていた» «業者» «貸付の日» = true
+
+instance (w : «与信の事実») (p : Ref «者») (d : Date) : Decidable («貸付の日に登録を受けていた» w p d) := by
+  unfold «貸付の日に登録を受けていた»; infer_instance
+
 end «試験法»

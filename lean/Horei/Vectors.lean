@@ -57,7 +57,8 @@ unsafe def normalizeClosedNumbers (e : Lean.Expr) : TermElabM Lean.Expr := do
 
 unsafe def compileVectorValue (e : Lean.Expr) : TermElabM IR.Expr := do
   let e ← normalizeClosedNumbers e
-  IR.compileExpr (← IR.reduceValue e)
+  -- reducing exposes constructors (`some r`) whose numeric arguments are only then closed
+  IR.compileExpr (← normalizeClosedNumbers (← IR.reduceValue e))
 
 /-- Registered in `Horei.History`, which records the command before running it. -/
 unsafe def elabVector : CommandElab := fun stx => do

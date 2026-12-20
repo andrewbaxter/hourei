@@ -1,20 +1,29 @@
-import Law
+import Law.L336AC0000000159.Art35_17_7
+import Law.L322AC0000000005.Organs
 
 open Horei «割賦販売法» «割賦販売法».«第三十五条の十七の七»
 
 namespace «割賦販売法第三十五条の十七の七のテスト»
 
 /-- 閲覧に供している。 -/
-def «供している» : «第三十五条の十七の七の事実» := ⟨true⟩
+def «供している» : «第三十五条の十七の七の事実» where
+  «登録簿を一般の閲覧に供している» := fun _ => true
 /-- 閲覧に供していない。 -/
-def «供していない» : «第三十五条の十七の七の事実» := ⟨false⟩
+def «供していない» : «第三十五条の十七の七の事実» where
+  «登録簿を一般の閲覧に供している» := fun _ => false
+/-- 経済産業大臣でない行政機関（内閣総理大臣）が閲覧に供していても、本条の義務は満たされない。 -/
+def «他の機関が供している» : «第三十五条の十七の七の事実» where
+  «登録簿を一般の閲覧に供している» := fun o => o = «内閣法».«内閣総理大臣»
 
-example : «閲覧の義務» «供している» = some .continuing := by decide
+example : «閲覧の義務» «供している» =
+    some { obligor := .organ «経済産業大臣», owedTo := .none, deadline := .continuing } := by decide
 example : «閲覧の義務を満たす» «供している» := by decide
 example : ¬ «閲覧の義務を満たす» «供していない» := by decide
+example : ¬ «閲覧の義務を満たす» «他の機関が供している» := by decide
 
 #vector «閲覧の義務» «供している»
 #vector «閲覧の義務を満たす» «供している»
 #vector «閲覧の義務を満たす» «供していない»
+#vector «閲覧の義務を満たす» «他の機関が供している»
 
 end «割賦販売法第三十五条の十七の七のテスト»

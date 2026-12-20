@@ -4,6 +4,7 @@ import Horei.Attr
 import Horei.Rule
 import Horei.Date
 import Horei.Duty
+import Horei.Relation
 
 /-!
 # Intermediate representation
@@ -46,8 +47,13 @@ one rather than misread it. Bump it, and `IR_VERSION` with it, whenever the
 export gains something an older reader cannot handle. Version 2 added type
 parameters, closures, named patterns and recursive helpers. Version 3 cites
 items and subitems by their number as written (strings, not integers) and
-adds delegated definitions (`defines`). -/
-def version : Nat := 3
+adds delegated definitions (`defines`). Version 4 adds the relational encoding:
+situations and entity kinds (`situation`, `entity`), facts' argument names,
+terms' `actor`, and the library types `Horei.Ref`, `Horei.Party`,
+`Horei.Duty`; inputs gain tables and paths gain applications. Version 5 shares
+repeated vector values: the top-level `values` array holds IR expressions that
+vectors (and later entries) refer to as `{"ref": n}` (`Horei.ExportWrite`). -/
+def version : Nat := 5
 
 inductive Ty where
   | bool | nat | int | rat | date | prop
@@ -134,6 +140,10 @@ structure Field where
   name : String
   ty : Ty
   doc : Option String
+  /-- For a fact of a situation (a field of function type): the names its
+  arguments are given in the encoding (`(«業者» «借主» : Ref «者») → …`), in
+  order; empty when they are unnamed. -/
+  args : List String := []
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
 structure Param where
@@ -168,7 +178,9 @@ def builtins : List Name :=
 
 /-- Library types that encodings use as plain data. They are exported with
 the corpus (without a citation) so forms and the interpreter know their shape. -/
-def libraryTypes : List Name := [``Horei.Period, ``Horei.Deadline, ``Horei.Sanction, ``Prod]
+def libraryTypes : List Name :=
+  [``Horei.Period, ``Horei.Deadline, ``Horei.Sanction, ``Prod, ``Horei.Ref, ``Horei.Party,
+   ``Horei.Duty]
 
 /-! ## Compiler -/
 
@@ -1009,10 +1021,15 @@ def compileDeclOnly (n : Name) : MetaM (Option Decl) := do
           let projInfo ← getConstInfo projFn
           let projTy ← instantiateForall
             (projInfo.type.instantiateLevelParams projInfo.levelParams (ci.levelParams.map mkLevelParam)) ps
-          let field ← forallTelescope projTy fun _ body => do
+          -- only the structure itself is bound: a field of function type (a fact of a
+          -- situation) keeps its arguments
+          let field ← forallBoundedTelescope projTy (some 1) fun _ body => do
             -- proof fields (invariants) are erased
             if ← isProp body then return Option.none
-            pure (some { name := rawName f, ty := ← compileTy body, doc := ← findDocString? env projFn : Field })
+            let names := forallNames body
+            let args := if names.any (fun n => n.isAnonymous || n.hasMacroScopes) then []
+              else names.toList.map rawName
+            pure (some { name := rawName f, ty := ← compileTy body, doc := ← findDocString? env projFn, args : Field })
           out := out ++ field.toList
         return some (.structure out params)
       else
