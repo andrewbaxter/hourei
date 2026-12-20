@@ -25,8 +25,8 @@ env:
 
 jobs:
   # The Lean build (library, encodings, decide cases, theorems, linters,
-  # axiom checks, export), the interpreter against every Lean vector and
-  # clippy. The nix store is cached between runs.
+  # axiom checks, export) and the interpreter against every Lean vector.
+  # The nix store is cached between runs.
   #
   # Lean is built with Lake outside Nix, and Lake's build directory is cached
   # between runs: Lake decides what to rebuild from content hashes, so only

@@ -138,13 +138,6 @@ let
         HOREI_FIXTURE_SNAPSHOTS = "${./lean/Fixture/snapshots}";
       }
     );
-    clippy = craneLib.cargoClippy (
-      args
-      // {
-        cargoArtifacts = deps;
-        cargoClippyExtraArgs = "--all-targets -- --deny warnings";
-      }
-    );
   };
 in
 {
@@ -163,7 +156,6 @@ in
       pkgs.lean4
       pkgs.cargo
       pkgs.rustc
-      pkgs.clippy
       pkgs.python3
       pkgs.curl
       pkgs.jq

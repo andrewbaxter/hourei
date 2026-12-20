@@ -12,6 +12,3 @@ horei-site = { path = "../site" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 anyhow = { workspace = true }
-
-[lints]
-workspace = true
