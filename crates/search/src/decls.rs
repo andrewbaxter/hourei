@@ -350,7 +350,7 @@ pub fn part_of(by_name: &BTreeMap<&str, &DeclExport>, decl: &DeclExport) -> Vec<
         let Some(x) = by_name.get(dep.as_str()) else {
             continue
         };
-        if x.term.is_some() {
+        if x.term.is_some() || x.situation || x.entity || x.party {
             continue;
         }
         if let Some(p) = &x.provision {

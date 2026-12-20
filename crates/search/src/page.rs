@@ -123,8 +123,6 @@ pub fn edges_file(law_id: &str, path: &str) -> String {
 pub struct EdgesPage {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub applied_by: Vec<Ref>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub part_of: Vec<Ref>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -174,10 +172,6 @@ pub struct Pills {
     pub filled: Vec<Typed>,
     #[serde(default, skip_serializing_if = "is_false")]
     pub open: bool,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub part_of: Vec<Ref>,
-    #[serde(default, skip_serializing_if = "is_zero")]
-    pub part_of_more: usize,
 }
 
 impl Pills {

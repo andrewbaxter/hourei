@@ -45,7 +45,6 @@ struct Ctx<'e> {
     applied_by: BTreeMap<(&'e str, &'e str), Vec<&'e str>>,
     by_name: BTreeMap<&'e str, &'e DeclExport>,
     defined_by: BTreeMap<&'e str, Vec<(&'e str, &'e Definition)>>,
-    part_of: BTreeMap<(String, String), Vec<&'e str>>,
     places: BTreeMap<&'e str, Place>,
     terms: BTreeMap<char, Vec<(Vec<char>, &'e str)>>,
     vectors: BTreeMap<&'e str, usize>,
@@ -304,17 +303,6 @@ fn element(
         let shown = horei_search::page::SHOWN;
         let mut pills = Pills::default();
         let mut full = EdgesPage::default();
-        let users: Vec<Ref> =
-            ctx
-                .part_of
-                .get(&(law_id.to_string(), path.to_string()))
-                .map(|v| v.iter().filter(|u| !own.iter().any(|o| o == *u)).map(|u| ctx.r(u)).collect())
-                .unwrap_or_default();
-        pills.part_of = users.iter().take(shown).cloned().collect();
-        pills.part_of_more = users.len().saturating_sub(shown);
-        if pills.part_of_more > 0 {
-            full.part_of = users;
-        }
         let applied: Vec<Ref> =
             ctx
                 .applied_by
@@ -363,6 +351,14 @@ fn node_label(n: &Json) -> String {
         .join("　");
 }
 
+fn node_text(n: &Json) -> String {
+    let own = str_of(n, "text");
+    if !own.is_empty() {
+        return own.to_string();
+    }
+    return children(n).iter().map(node_text).filter(|s| !s.is_empty()).collect::<Vec<_>>().join("\n");
+}
+
 fn step(n: &Json) -> Step {
     let (tag, title, num) = (str_of(n, "tag"), str_of(n, "title"), str_of(n, "num"));
     let label = match tag {
@@ -392,7 +388,6 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
         applied_by: BTreeMap::new(),
         by_name: by_name.clone(),
         defined_by: BTreeMap::new(),
-        part_of: BTreeMap::new(),
         places: BTreeMap::new(),
         terms: BTreeMap::new(),
         vectors: BTreeMap::new(),
@@ -400,9 +395,6 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
     let mut used_by: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
     for d in &export.decls {
         let p = horei_search::decls::part_of(&by_name, d);
-        for x in &p {
-            ctx.part_of.entry((x.law_id.clone(), x.path.clone())).or_default().push(&d.name);
-        }
         let place = match horei_search::scope::placement_law(d.provision.as_ref(), d.term.is_some(), &d.module, &p) {
             None => Place::default(),
             Some(law_id) => match trees.get(law_id.as_str()) {
@@ -466,6 +458,33 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
     for d in &export.decls {
         let p = &parts[d.name.as_str()];
         let folded: BTreeSet<&str> = p.iter().filter_map(|x| x.via.as_deref()).collect();
+        let mut quotes: Vec<Quote> = Vec::new();
+        let mut add = |law_id: &str, path: &str, via: Option<&str>| {
+            if quotes.iter().any(|q| q.law_id == law_id && q.path == path) {
+                return;
+            }
+            quotes.push(Quote {
+                law_id: law_id.to_string(),
+                path: path.to_string(),
+                text: trees
+                    .get(law_id)
+                    .and_then(|(_, tree)| tree.chain(path))
+                    .and_then(|c| c.last().map(|n| node_text(n)))
+                    .filter(|s| !s.is_empty()),
+                via: via.map(str::to_string),
+            });
+        };
+        for x in p {
+            add(&x.law_id, &x.path, x.via.as_deref());
+        }
+        for (filler, def) in ctx.defined_by.get(d.name.as_str()).map(Vec::as_slice).unwrap_or_default() {
+            if def.role != DefinitionRole::FillIn {
+                continue;
+            }
+            if let Some(p) = ctx.by_name.get(filler).and_then(|f| f.provision.as_ref()) {
+                add(&p.instrument.law_id, &p.path(), Some(filler));
+            }
+        }
         cards.push(Card {
             defined_by: ctx
                 .defined_by
@@ -475,23 +494,24 @@ pub fn write(out: &Path, export: &Export, laws: &[Json], search: &horei_search::
             defines: d.defines.iter().map(|def| ctx.typed(&def.name, def)).collect(),
             name: d.name.clone(),
             place: ctx.places[d.name.as_str()].clone(),
-            quotes: p.iter().map(|x| Quote {
-                law_id: x.law_id.clone(),
-                path: x.path.clone(),
-                text: trees
-                    .get(x.law_id.as_str())
-                    .and_then(|(_, tree)| tree.chain(&x.path))
-                    .and_then(|c| c.last())
-                    .map(|n| str_of(n, "text").to_string())
-                    .filter(|s| !s.is_empty()),
-                via: x.via.clone(),
-            }).collect(),
+            quotes: quotes,
             term: d.term.clone(),
             used_by: used_by
                 .get(d.name.as_str())
                 .map(|v| v.iter().map(|u| ctx.r(u)).collect())
                 .unwrap_or_default(),
-            uses: d.deps.iter().filter(|x| !folded.contains(x.as_str())).map(|x| ctx.r(x)).collect(),
+            uses: d
+                .deps
+                .iter()
+                .filter(|x| !folded.contains(x.as_str()))
+                .filter(
+                    |x| ctx
+                        .by_name
+                        .get(x.as_str())
+                        .is_some_and(|x| !x.situation && !x.module.starts_with("Horei")),
+                )
+                .map(|x| ctx.r(x))
+                .collect(),
         });
     }
     let (root, pages) = horei_search::page::cards(cards, horei_search::decls::PAGE_BYTES);
