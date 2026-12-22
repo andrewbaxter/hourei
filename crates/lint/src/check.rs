@@ -432,7 +432,14 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     return !(o.starts_with('第') || o.starts_with("法第") || o.starts_with("同") ||
                         o.contains("の規定により"));
                 }).count();
-                if matches!(subject, Coord::All(_)) && persons > 1 && duties.len() < obligors.len() {
+                let parametric = duties.iter().any(|n| {
+                    return export.decl(n).and_then(function).is_some_and(|(params, _, _)| {
+                        return params
+                            .iter()
+                            .any(|p| matches!(&p.ty, Ty::Named { name, .. } if name == "Horei.Ref"));
+                    });
+                });
+                if matches!(subject, Coord::All(_)) && persons > 1 && duties.len() < obligors.len() && !parametric {
                     add(
                         "obligors",
                         e,

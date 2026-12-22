@@ -44,7 +44,7 @@ def «C貸付» : Ref «第十三条の取引» := ⟨11⟩
 def «区分1» : «第十三条の区分» := ⟨1, 25 / 100, 25 / 100⟩
 
 /-- ただし書の事情がない。 -/
-def «事情なし» : «第十三条ただし書の事情» := ⟨false, 0, false, false, false, false, false⟩
+def «事情なし» : «第十三条ただし書の事情» := ⟨⟨false, 0, false⟩, false, false, false, false⟩
 
 /-- 子会社等を有しない銀行A（会社C は子会社でない。）。自己資本 1000（限度額 250）、同一人 100（特殊の関係の
 ある者 101）。銀行A が行つた取引は `ts`。 -/
@@ -99,15 +99,15 @@ def «ただし書» (s : «第十三条ただし書の事情») : «第十三�
   { «限度超過» with «第一項ただし書の事情» := fun _ _ => s }
 
 /-- 第一項ただし書: 合併により超えることとなり、承認を受けた。 -/
-def «合併承認» := «ただし書» ⟨true, 0, false, false, true, false, true⟩
+def «合併承認» := «ただし書» ⟨⟨true, 0, false⟩, false, true, false, true⟩
 /-- 承認がない。 -/
-def «合併承認なし» := «ただし書» ⟨true, 0, false, false, true, false, false⟩
+def «合併承認なし» := «ただし書» ⟨⟨true, 0, false⟩, false, true, false, false⟩
 /-- 単独の新設分割は共同新設分割でない。 -/
-def «単独新設分割» := «ただし書» ⟨false, 1, false, false, true, false, true⟩
+def «単独新設分割» := «ただし書» ⟨⟨false, 1, false⟩, false, true, false, true⟩
 /-- 二の会社による共同新設分割。 -/
-def «共同新設分割承認» := «ただし書» ⟨false, 2, false, false, true, false, true⟩
+def «共同新設分割承認» := «ただし書» ⟨⟨false, 2, false⟩, false, true, false, true⟩
 /-- 政令で定めるやむを得ない理由があり、承認を受けた。 -/
-def «やむを得ない理由» := «ただし書» ⟨false, 0, false, false, false, true, true⟩
+def «やむを得ない理由» := «ただし書» ⟨⟨false, 0, false⟩, false, false, true, true⟩
 /-- 銀行でない者（免許なし）。 -/
 def «銀行でない» : «第十三条の事実» :=
   { «限度超過» with «第四条第一項の免許を受けている» := fun _ => false }
@@ -162,7 +162,7 @@ def «特殊関係会社» : «第十三条の事実» :=
 
 /-- 第二項後段: 準用する前項ただし書（吸収分割・承認）。 -/
 def «合算承認» : «第十三条の事実» :=
-  { «合算» 151 with «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨false, 0, true, false, true, false, true⟩ }
+  { «合算» 151 with «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, true⟩, false, true, false, true⟩ }
 
 -- 第二項: 合算 300 は超えず、350 は超える。
 example : ¬ «第十三条第二項に違反する» («合算» 100) «区分1» «銀行A» «同一人» := by decide +kernel

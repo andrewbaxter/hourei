@@ -205,7 +205,7 @@ structure «認定割賦販売協会の事実» extends «割賦販売業者等�
   /-- 第二号: その者に割賦販売業者等を社員とする旨の定款の定めがあるか。 -/
   «割賦販売業者等を社員とする旨の定款の定めがある» : Ref «民法».«人» → Bool
   /-- 第三号: その者が認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めているか（判断を要する）。 -/
-  «認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» : Ref «民法».«人» → Bool
+  «第三十五条の十八_認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» : Ref «民法».«人» → Bool
   /-- 第四号: その者が認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有するか
   （判断を要する）。 -/
   «認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する» : Ref «民法».«人» → Bool
@@ -239,9 +239,9 @@ attribute [provision "35_18/2", term "前項の規定により認定された" e
 attribute [provision "35_18/1", term "その申請" en "the applicant's own application (person who filed it)"] «割賦販売法».«認定割賦販売協会の事実».«認定割賦販売協会の認定の申請をした者»
 attribute [provision "35_18/1/1", term "割賦販売、ローン提携販売、包括信用購入あつせん又は個別信用購入あつせんに係る取引（以下この章において「割賦販売等に係る取引」という。）の健全な発達及び利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）又は購入者若しくは役務の提供を受ける者（以下この章において「利用者等」という。）の利益の保護に資することを目的とすること" en "having as its purpose contributing to the sound development of transactions related to installment sales, etc. and to the protection of the interests of users, etc."] «割賦販売法».«認定割賦販売協会の事実».«取引の健全な発達及び利用者等の利益の保護に資することを目的とする»
 attribute [provision "35_18/1/2", term "割賦販売業者等を社員とする旨の定款の定めがあること" en "having a provision in its articles of incorporation making installment sellers, etc. its members"] «割賦販売法».«認定割賦販売協会の事実».«割賦販売業者等を社員とする旨の定款の定めがある»
-attribute [provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法を定めているものであること" en "having established methods of operation necessary to perform the business prescribed in the following paragraph properly and reliably"] «割賦販売法».«認定割賦販売協会の事実».«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
+attribute [provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法を定めているものであること" en "having established methods of operation necessary to perform the business prescribed in the following paragraph properly and reliably"] «割賦販売法».«認定割賦販売協会の事実».«第三十五条の十八_認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
 attribute [provision "35_18/1/4", term "次項に規定する業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有するものであること" en "having knowledge, ability and a financial basis sufficient to perform the business prescribed in the following paragraph properly and reliably"] «割賦販売法».«認定割賦販売協会の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する»
-attribute [provision "35_18/1", term "次項に規定する業務" en "business prescribed in the following paragraph"] «割賦販売法».«認定割賦販売協会の事実».«次項に規定する業務である»
+attribute [provision "35_18/1", term "次項に規定する業務（以下「認定業務」という。）" en "the business prescribed in the following paragraph (hereinafter \"certified services\")"] «割賦販売法».«認定割賦販売協会の事実».«次項に規定する業務である»
 attribute [provision "35_18/2/1", term "割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な管理等を図るために必要な規則の制定" en "establishes the rules necessary to ensure fair transactions related to installment sales, etc. and proper management of credit card numbers, etc."] «割賦販売法».«認定割賦販売協会の事実».«規則の制定を行つている»
 attribute [provision "35_18/2/2", term "会員のこの法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigates members' compliance with the provisions of this Act, orders under this Act or dispositions under them, or the rules under the preceding item"] «割賦販売法».«認定割賦販売協会の事実».«遵守の状況の調査を行つている»
 attribute [provision "35_18/2/3", term "会員にこの法律の規定若しくはこの法律に基づく命令又は第一号の規則を遵守させるための会員に対する指導又は勧告その他の業務" en "guidance, recommendations and other business directed at members to have them comply with the provisions of this Act, orders under this Act or the rules under item 1"] «割賦販売法».«認定割賦販売協会の事実».«会員に対する指導勧告等を行つている»
@@ -278,16 +278,6 @@ def «会員» (w : «認定割賦販売協会の事実») («認定割賦販売
 
 instance (w : «認定割賦販売協会の事実») (a m : Ref «民法».«人») : Decidable («会員» w a m) := by
   unfold «会員»; infer_instance
-
-/-! ## 認定業務 -/
-
-/-- 第一項: 次項に規定する業務（以下「認定業務」という。）。第二項各号に掲げる業務である。 -/
-@[provision "35_18/1", term "次項に規定する業務（以下「認定業務」という。）" en "the business prescribed in the following paragraph (hereinafter \"certified services\")"]
-def «認定業務» (w : «認定割賦販売協会の事実») (g : Ref «協会の行う業務») : Prop :=
-  w.«次項に規定する業務である» g = true
-
-instance (w : «認定割賦販売協会の事実») (g : Ref «協会の行う業務») : Decidable («認定業務» w g) := by
-  unfold «認定業務»; infer_instance
 
 namespace «第三十五条の十八»
 
@@ -328,7 +318,7 @@ instance (w : «認定割賦販売協会の事実») (a : Ref «認定割賦販�
 ものであること。 -/
 @[provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法" en "methods of operation necessary to perform the business prescribed in the following paragraph properly and reliably" status "open"]
 def «第一項第三号» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
-  w.«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» «申請者» = true
+  w.«第三十五条の十八_認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» «申請者» = true
 
 instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第一項第三号» w p) := by
   unfold «第一項第三号»; infer_instance

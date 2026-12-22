@@ -58,13 +58,15 @@ attribute [provision "16_3/2/4", term "前三号に掲げるもののほか、�
 /-! ## 銀行グループ -/
 
 /-- 第一項括弧書: 「銀行グループ」とは、銀行及びその子会社の集団をいう。会社 c が当該銀行の属する銀行グループに
-属する。 -/
+属する: 当該銀行が銀行（第二条第一項）であり、c がその銀行自身又はその子会社である（銀行持株会社グループ
+（第五十二条の二十一）が銀行持株会社とその子会社の集団であるのに対し、銀行グループは銀行の集団なので、
+銀行であることも読む。）。 -/
 @[provision "16_3/1", term "当該銀行の属する銀行グループ（銀行及びその子会社の集団をいう。次項において同じ。）"
     en "the bank group to which the bank belongs (the group of a bank and its subsidiaries; the same applies in the next paragraph)"]
-def «銀行グループに属する» (w : «子会社の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
-  c = «当該銀行» ∨ «子会社» w «当該銀行» c
+def «銀行グループに属する» (w : «持株会社の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ (c = «当該銀行» ∨ «子会社» w.«to子会社の事実» «当該銀行» c)
 
-instance (w : «子会社の事実») (b c : Ref «民法».«人») : Decidable («銀行グループに属する» w b c) := by
+instance (w : «持株会社の事実») (b c : Ref «民法».«人») : Decidable («銀行グループに属する» w b c) := by
   unfold «銀行グループに属する»; infer_instance
 
 /-! ## 第二項 経営管理 -/

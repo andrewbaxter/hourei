@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L356AC0000000059.Art44
 
 /-! # 銀行法施行規則 第二十七条の二（心身の故障のため職務を適正に執行することができない者）
 
@@ -11,12 +12,10 @@ import Law.L129AC0000000089.Persons
 * 清算人（その者が就き、又は就こうとするもの）は人（`Ref «民法».«人»`）であり、精神の機能の障害のため必要な
   認知、判断及び意思疎通を適切に行うことができないかは、その人についての事実
   （`«第二十七条の二_清算人の精神の機能に関する事実»`）として問う。規定は清算人を `«清算人»` として受け取る。
-* 参照符号化では、本条の定義は法第四十四条の `«銀行法».«第四十四条第三項第一号_心身の故障のため職務を適正に執行できない者»`
-  に `defines` で答えていた。同条はまだ移行されておらず、存在しない名を `defines` で指すと書き出しが失敗するので、
-  ここでは `defines` を外している。法第四十四条の移行後、本条に
-  `defines «銀行法».«第四十四条第三項第一号_心身の故障のため職務を適正に執行できない者»` を戻すこと（同条の語は清算人
-  という人についての事実を読む形になり、本条の事実と同じ人について問う。）。
+* 本条の定義は法第四十四条の `«銀行法».«第四十四条第三項第一号_心身の故障のため職務を適正に執行できない者»` に
+  `defines` で答える（同条の語は清算人という人についての事実を読み、本条の事実と同じ人について問う。）。
 -/
+-- lint: allow party 27_2/1 「内閣府令で定める者」は法第四十四条第三項第一号の委任事項であり、本条がその内容を定める（«第二十七条の二_心身の故障のため職務を適正に執行することができない者» が `defines` で答える。）。法第五十二条の二第二項の «第五十二条の二の外国銀行グループに属する内閣府令で定める者» は外国銀行グループに関する別の委任事項である。
 
 open Horei
 
@@ -37,7 +36,8 @@ attribute [provision "27_2/1", term "精神の機能の障害のため職務を�
 執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "27_2/1",
   term "法第四十四条第三項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
-    en "the person specified by Cabinet Office Ordinance under Article 44(3)(i) of the Act is a person who, due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute the duties"]
+    en "the person specified by Cabinet Office Ordinance under Article 44(3)(i) of the Act is a person who, due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute the duties",
+    defines «銀行法».«第四十四条第三項第一号_心身の故障のため職務を適正に執行できない者»]
 def «第二十七条の二_心身の故障のため職務を適正に執行することができない者»
     (w : «第二十七条の二_清算人の精神の機能に関する事実») («清算人» : Ref «民法».«人») : Prop :=
   w.«第二十七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»

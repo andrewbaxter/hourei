@@ -2,6 +2,7 @@ import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art52_21_3
 import Law.L357M50000040010.Art14_11_3_3
+import Law.L357M50000040010.Art30_4
 
 /-! # 銀行法施行規則 第三十四条の十四の七（顧客の利益が不当に害されることのないよう必要な措置）
 
@@ -156,40 +157,40 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
     Decidable («第三十四条の十四の七第一項第一号の措置» w h) := by
   unfold «第三十四条の十四の七第一項第一号の措置»; infer_instance
 
-/-- 第一項第二号イ: 対象取引を行う部門と当該顧客との取引を行う部門を分離する方法（第十四条の十一の三の三と同じ。）。 -/
+/-- 第一項第二号イ: 対象取引を行う部門と当該顧客との取引を行う部門を分離する方法（第十四条の十一の三の三と同じ。）。第三十条の四第一項第二号イの定義を呼ぶ。 -/
 @[provision "34_14_7/1/2/1", term "対象取引を行う部門と当該顧客との取引を行う部門を分離する方法" en "method of separating the division conducting covered transactions from the division conducting transactions with the customer"]
 def «第三十四条の十四の七第一項第二号イ_部門を分離する方法» (m : «第十四条の十一の三の三の保護の方法») : Prop :=
-  m = .«部門を分離する方法»
+  «第三十条の四第一項第二号イ_部門を分離する方法» m
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号イ_部門を分離する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号イ_部門を分離する方法»; infer_instance
 
-/-- 第一項第二号ロ: 対象取引又は当該顧客との取引の条件又は方法を変更する方法。 -/
+/-- 第一項第二号ロ: 対象取引又は当該顧客との取引の条件又は方法を変更する方法。第三十条の四第一項第二号ロの定義を呼ぶ。 -/
 @[provision "34_14_7/1/2/2", term "対象取引又は当該顧客との取引の条件又は方法を変更する方法" en "method of changing the terms or manner of the covered transaction or of the transaction with the customer"]
 def «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» (m : «第十四条の十一の三の三の保護の方法») :
     Prop :=
-  m = .«取引の条件又は方法を変更する方法»
+  «第三十条の四第一項第二号ロ_条件又は方法を変更する方法» m
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法»; infer_instance
 
-/-- 第一項第二号ハ: 対象取引又は当該顧客との取引を中止する方法。 -/
+/-- 第一項第二号ハ: 対象取引又は当該顧客との取引を中止する方法。第三十条の四第一項第二号ハの定義を呼ぶ。 -/
 @[provision "34_14_7/1/2/3", term "対象取引又は当該顧客との取引を中止する方法" en "method of discontinuing the covered transaction or the transaction with the customer"]
 def «第三十四条の十四の七第一項第二号ハ_取引を中止する方法» (m : «第十四条の十一の三の三の保護の方法») : Prop :=
-  m = .«取引を中止する方法»
+  «第三十条の四第一項第二号ハ_取引を中止する方法» m
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ハ_取引を中止する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号ハ_取引を中止する方法»; infer_instance
 
 /-- 第一項第二号ニ: 対象取引に伴い、当該顧客の利益が不当に害されるおそれがあることについて、当該顧客に適切に開示
-する方法。 -/
+する方法。第三十条の四第一項第二号ニの定義を呼ぶ。 -/
 @[provision "34_14_7/1/2/4", term "対象取引に伴い、当該顧客の利益が不当に害されるおそれがあることについて、当該顧客に適切に開示する方法" en "method of appropriately disclosing to the customer that the customer's interests risk being unjustly harmed by the covered transaction"]
 def «第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» (m : «第十四条の十一の三の三の保護の方法») :
     Prop :=
-  m = .«顧客に適切に開示する方法»
+  «第三十条の四第一項第二号ニ_顧客に適切に開示する方法» m
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» m) := by

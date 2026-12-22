@@ -144,12 +144,13 @@ instance (w : «営業時間の事実») (o : Ref «商法».«営業所») : De
 /-! ## 第三項 -/
 
 /-- 第三項第一号: 当該営業所の所在地又は設置場所の特殊事情その他の事情により第一項に規定する
-営業時間とは異なる営業時間とする必要がある場合（その必要があるかは判断に委ねられる。本文は必要を問うだけで、営業時間が
-現に異なることは求めない。）。 -/
+営業時間とは異なる営業時間とする必要がある場合（その必要があるかは判断に委ねられる。「第一項に規定する営業時間とは異なる営業時間」
+は、当該営業所の営業時間が第一項の営業時間（`«第一項の営業時間である»`）でないことで判断する。）。 -/
 @[provision "16/3/1", term "当該営業所の所在地又は設置場所の特殊事情その他の事情により第一項に規定する営業時間とは異なる営業時間とする必要がある場合"
     en "where it is necessary, owing to special circumstances of the location or place of installation of the office or other circumstances, to set business hours different from those prescribed in paragraph 1"
     status "open"]
 def «第三項第一号_異なる営業時間とする必要がある» (w : «営業時間の事実») (o : Ref «商法».«営業所») : Prop :=
+  ¬ «第一項の営業時間である» w o ∧
   w.«特殊事情その他の事情により異なる営業時間とする必要がある» o = true
 
 instance (w : «営業時間の事実») (o : Ref «商法».«営業所») :

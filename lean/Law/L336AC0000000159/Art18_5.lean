@@ -96,8 +96,8 @@ structure «第十八条の五の事実» extends «第十八条の三».«第�
   «第十八条の五_経済産業大臣の承認を受けた» : Ref «第十八条の五の取戻し又は解除» → Bool
   /-- 第四項: 取戻しが法務省令・経済産業省令で定めるところに従うか（委任事項）。 -/
   «第十八条の五_前受業務保証金の取戻しに関し省令で定めるところに従う» : Ref «第十八条の五の取戻し又は解除» → Bool
-  /-- 第七項: 前項の規定に反する（同項で解除することができない場合に解除を認める）特約であるか。 -/
-  «第十八条の五_第六項の規定に反する» : Ref «第十八条の五の特約» → Bool
+  /-- 第七項: その特約が供託委託契約の解除として定める（することができるものとする）取戻し又は解除。 -/
+  «第十八条の五_特約が定める解除» : Ref «第十八条の五の特約» → List (Ref «第十八条の五の取戻し又は解除»)
 attribute [provision "18_5/1", term "前受業務保証金の全部を取り戻し" "供託委託契約の全部を解除" en "recoveries of the advance-payment security deposit and cancellations of entrustment contracts made by the person"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_取戻し又は解除»
 attribute [provision "18_5/1", term "取り戻し" "解除" en "date of the recovery or cancellation"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_取戻し又は解除の日»
 attribute [provision "18_5/2", term "前受業務保証金を取り戻し" "供託委託契約の全部若しくは一部を解除" en "whether it recovers the advance-payment security deposit or cancels all or part of the entrustment contract"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_取戻し又は解除の別»
@@ -106,7 +106,7 @@ attribute [provision "18_5/2", term "供託委託契約" en "entrustment contrac
 attribute [provision "18_5/6", term "なお当該供託委託契約" en "the entrustment contract as it still stands (after the partial cancellation)"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_解除後の供託委託契約»
 attribute [provision "18_5/3", term "経済産業大臣の承認を受け" en "obtain the approval of the Minister of Economy, Trade and Industry"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_経済産業大臣の承認を受けた»
 attribute [provision "18_5/4", term "法務省令・経済産業省令で定める" en "specified by Order of the Ministry of Justice and Order of the Ministry of Economy, Trade and Industry"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_前受業務保証金の取戻しに関し省令で定めるところに従う»
-attribute [provision "18_5/7", term "前項の規定に反する" en "contrary to the provisions of the preceding paragraph"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_第六項の規定に反する»
+attribute [provision "18_5/7", term "特約" en "special agreement (the cancellations of the entrustment contract it provides for)"] «割賦販売法».«第十八条の五».«第十八条の五の事実».«第十八条の五_特約が定める解除»
 
 /-! ## 基準日と措置の額 -/
 
@@ -345,15 +345,13 @@ def «第六項ただし書» (w : «第十八条の五の事実») («取戻し
 instance (w : «第十八条の五の事実») (a : Ref «第十八条の五の取戻し又は解除») : Decidable («第六項ただし書» w a) := by
   unfold «第六項ただし書»; split <;> infer_instance
 
-/-- 第六項: 前受金保全措置としての供託委託契約は、第一項又は第二項の規定による場合のほか、その全部又は一部を解除
-することができない。ただし、一部を解除した場合においてなお第十八条の三第三項の要件を満たすときは、この限りでない。
-業者がした解除は第六項に反する。 -/
-@[provision "18_5/6", term "前受金保全措置としての供託委託契約は、第一項又は第二項の規定による場合のほか、その全部又は一部を解除することができない" en "an entrustment contract as an advance-payment security measure may not be cancelled in whole or in part except under paragraph (1) or (2); provided that this does not apply where, after a partial cancellation, the contract still meets the requirements under Article 18-3(3)"]
-def «第六項に反する» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
+/-- 第六項: 供託委託契約の解除で、第一項又は第二項の規定による場合でなく、ただし書にも当たらないもの（業者の供託委託
+契約を解除するものであつて、解除することができないもの）。 -/
+@[provision "18_5/6", term "その全部又は一部を解除することができない" en "may not be cancelled in whole or in part (the cancellation is one that may not be made)"]
+def «第六項_解除することができない» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の五の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («取戻し又は解除» : Ref «第十八条の五の取戻し又は解除») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
-  «取戻し又は解除» ∈ w.«第十八条の五_取戻し又は解除» «許可割賦販売業者» ∧
   w.«第十八条の五_取戻し又は解除の別» «取戻し又は解除» = .«供託委託契約の解除» ∧
   w.«第十八条の五_解除する供託委託契約» «取戻し又は解除» ∈
     w.«第十八条の三_締結した供託委託契約» «許可割賦販売業者» «基準日» ∧
@@ -361,15 +359,33 @@ def «第六項に反する» («基準日» : Date) («基準日における状
   ¬ «第六項ただし書» w «取戻し又は解除»
 
 instance («基準日» : Date) (s : «第十七条».«第十七条の事実») (w : «第十八条の五の事実») (p : Ref «民法».«人»)
+    (a : Ref «第十八条の五の取戻し又は解除») : Decidable («第六項_解除することができない» «基準日» s w p a) := by
+  unfold «第六項_解除することができない»; infer_instance
+
+/-- 第六項: 前受金保全措置としての供託委託契約は、第一項又は第二項の規定による場合のほか、その全部又は一部を解除
+することができない。ただし、一部を解除した場合においてなお第十八条の三第三項の要件を満たすときは、この限りでない。
+業者がした解除は第六項に反する。 -/
+@[provision "18_5/6", term "前受金保全措置としての供託委託契約は、第一項又は第二項の規定による場合のほか、その全部又は一部を解除することができない" en "an entrustment contract as an advance-payment security measure may not be cancelled in whole or in part except under paragraph (1) or (2); provided that this does not apply where, after a partial cancellation, the contract still meets the requirements under Article 18-3(3)"]
+def «第六項に反する» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
+    (w : «第十八条の五の事実») («許可割賦販売業者» : Ref «民法».«人»)
+    («取戻し又は解除» : Ref «第十八条の五の取戻し又は解除») : Prop :=
+  «取戻し又は解除» ∈ w.«第十八条の五_取戻し又は解除» «許可割賦販売業者» ∧
+  «第六項_解除することができない» «基準日» «基準日における状況» w «許可割賦販売業者» «取戻し又は解除»
+
+instance («基準日» : Date) (s : «第十七条».«第十七条の事実») (w : «第十八条の五の事実») (p : Ref «民法».«人»)
     (a : Ref «第十八条の五の取戻し又は解除») : Decidable («第六項に反する» «基準日» s w p a) := by
   unfold «第六項に反する»; infer_instance
 
-/-- 第七項: 前項の規定に反する特約は、無効とする。 -/
+/-- 第七項: 前項の規定に反する特約は、無効とする（その特約が定める解除のうちに、前項により解除することができない
+ものがある。）。 -/
 @[provision "18_5/7", term "前項の規定に反する特約は、無効とする" en "a special agreement contrary to the provisions of the preceding paragraph is void"]
-def «第七項_無効である» (w : «第十八条の五の事実») («特約» : Ref «第十八条の五の特約») : Prop :=
-  w.«第十八条の五_第六項の規定に反する» «特約» = true
+def «第七項_無効である» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
+    (w : «第十八条の五の事実») («許可割賦販売業者» : Ref «民法».«人») («特約» : Ref «第十八条の五の特約») : Prop :=
+  ∃ a ∈ w.«第十八条の五_特約が定める解除» «特約»,
+    «第六項_解除することができない» «基準日» «基準日における状況» w «許可割賦販売業者» a
 
-instance (w : «第十八条の五の事実») (k : Ref «第十八条の五の特約») : Decidable («第七項_無効である» w k) := by
+instance («基準日» : Date) (s : «第十七条».«第十七条の事実») (w : «第十八条の五の事実») (p : Ref «民法».«人»)
+    (k : Ref «第十八条の五の特約») : Decidable («第七項_無効である» «基準日» s w p k) := by
   unfold «第七項_無効である»; infer_instance
 
 end «第十八条の五»

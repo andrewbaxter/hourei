@@ -45,6 +45,8 @@ import Law.L356AC0000000059.Art2
 -/
 
 -- lint: allow reference 13/6 第六項は第一項・第二項の額の計算方法を内閣府令に委任するもので、委任された計算の結果（信用の供与等の額、自己資本の額、自己資本の純合計額）を入力として読む。第二項の判断はその結果を用いる «合算信用供与等限度額» などが行う。
+-- lint: allow subject 13/2 「子会社等」は第二項が「以下この条において」と定める本条独自の用語（«第十三条の子会社等»：子会社（内閣府令で定める会社を除く。）その他の内閣府令で定める特殊の関係のある者）であり、第十四条の二第一項第二号の「子会社等」（この号、第三章及び第四章において）は第二章の本条に及ばない。義務の主体は銀行で、«第十三条第二項に違反する» は «第十三条の子会社等を有する» により子会社等を判断する。
+-- lint: allow party 13/2 「当該銀行」は本項の主体である銀行自身（第二条第一項の «銀行» で判断する。）を指す。提示された «第三十七条_事項に係る銀行» は第三十七条の届出事項に係る銀行を定める定義であり、本項の「当該銀行」の意味ではない。
 
 open Horei
 
@@ -60,33 +62,42 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 structure «第十三条の取引» where
   deriving Repr, DecidableEq
 
-/-- 第一項ただし書（第二項後段において準用する場合を含む。）の事情（銀行と同一人の組について）: 信用の供与等を
-受けている者が合併をし、共同新設分割若しくは吸収分割をし、又は事業を譲り受けたことにより限度額を超えることと
-なる場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けたか。 -/
-@[provision "13/1", term "信用の供与等を受けている者が合併をし、共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割をいう。第十六条の四第四項第四号及び第五十二条の二十二第一項において同じ。）若しくは吸収分割をし、又は事業を譲り受けたことにより銀行の同一人に対する信用の供与等の額が信用供与等限度額を超えることとなる場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けた"
-    en "where the credit recipient's merger, joint incorporation-type split, absorption-type split or business acquisition causes the limit to be exceeded, or there is another unavoidable reason specified by Cabinet Order, and the approval of the Prime Minister has been obtained"]
-structure «第十三条ただし書の事情» where
+/-- 第一項ただし書: 信用の供与等を受けている者が合併をし、共同新設分割若しくは吸収分割をしたか。同じ者についての
+同じ事実を第五十二条の二十二第一項ただし書も読むので、両条のただし書の事情が共に継承する記録とする（共同新設分割の
+定義は同項も本項のものによる。）。 -/
+@[provision "13/1", term "合併をし、共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割をいう。第十六条の四第四項第四号及び第五十二条の二十二第一項において同じ。）若しくは吸収分割をし"
+    en "has merged, or carried out a joint incorporation-type split or an absorption-type split"]
+structure «信用の供与等を受けている者の合併、共同新設分割又は吸収分割» where
   /-- 信用の供与等を受けている者が合併をしたか。 -/
   «合併をし» : Bool
   /-- 信用の供与等を受けている者がした新設分割を共同してする株式会社又は合同会社の数（新設分割をしていなければ零）。 -/
   «共同して新設分割をした株式会社又は合同会社の数» : Nat
   /-- 信用の供与等を受けている者が吸収分割をしたか。 -/
   «吸収分割をし» : Bool
+  deriving Repr, DecidableEq
+attribute [provision "13/1", term "合併をし" en "has merged"] «銀行法».«信用の供与等を受けている者の合併、共同新設分割又は吸収分割».«合併をし»
+attribute [provision "13/1", term "株式会社又は合同会社が共同してする新設分割" en "incorporation-type split jointly conducted by stock or limited liability companies (number of them)"] «銀行法».«信用の供与等を受けている者の合併、共同新設分割又は吸収分割».«共同して新設分割をした株式会社又は合同会社の数»
+attribute [provision "13/1", term "吸収分割をし" en "has carried out an absorption-type split"] «銀行法».«信用の供与等を受けている者の合併、共同新設分割又は吸収分割».«吸収分割をし»
+
+/-- 第一項ただし書（第二項後段において準用する場合を含む。）の事情（銀行と同一人の組について）: 信用の供与等を
+受けている者が合併をし、共同新設分割若しくは吸収分割をし、又は事業を譲り受けたことにより限度額を超えることと
+なる場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けたか。 -/
+@[provision "13/1", term "信用の供与等を受けている者が合併をし、共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割をいう。第十六条の四第四項第四号及び第五十二条の二十二第一項において同じ。）若しくは吸収分割をし、又は事業を譲り受けたことにより銀行の同一人に対する信用の供与等の額が信用供与等限度額を超えることとなる場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けた"
+    en "where the credit recipient's merger, joint incorporation-type split, absorption-type split or business acquisition causes the limit to be exceeded, or there is another unavoidable reason specified by Cabinet Order, and the approval of the Prime Minister has been obtained"]
+structure «第十三条ただし書の事情» extends «信用の供与等を受けている者の合併、共同新設分割又は吸収分割» where
   /-- 信用の供与等を受けている者が事業を譲り受けたか。 -/
   «事業を譲り受けた» : Bool
   /-- そのことにより銀行の同一人に対する信用の供与等の額が信用供与等限度額を超えることとなるか。 -/
   «合併等をしたことにより信用供与等限度額を超えることとなる» : Bool
-  /-- 政令で定めるやむを得ない理由があるか（委任事項）。 -/
-  «政令で定めるやむを得ない理由がある» : Bool
+  /-- 第十三条第一項ただし書の政令で定めるやむを得ない理由があるか（委任事項。第五十二条の二十二第一項ただし書の
+  政令で定める理由とは別の委任。）。 -/
+  «第十三条第一項ただし書の政令で定めるやむを得ない理由がある» : Bool
   /-- 内閣総理大臣の承認を受けたか。 -/
   «限度額を超えることについて内閣総理大臣の承認を受けた» : Bool
   deriving Repr, DecidableEq
-attribute [provision "13/1", term "合併をし" en "has merged"] «銀行法».«第十三条ただし書の事情».«合併をし»
-attribute [provision "13/1", term "株式会社又は合同会社が共同してする新設分割" en "incorporation-type split jointly conducted by stock or limited liability companies (number of them)"] «銀行法».«第十三条ただし書の事情».«共同して新設分割をした株式会社又は合同会社の数»
-attribute [provision "13/1", term "吸収分割をし" en "has carried out an absorption-type split"] «銀行法».«第十三条ただし書の事情».«吸収分割をし»
 attribute [provision "13/1", term "事業を譲り受けた" en "has acquired a business"] «銀行法».«第十三条ただし書の事情».«事業を譲り受けた»
 attribute [provision "13/1", term "ことにより銀行の同一人に対する信用の供与等の額が信用供与等限度額を超えることとなる" en "thereby the amount of the bank's credit extension, etc. to the same person comes to exceed the credit limit"] «銀行法».«第十三条ただし書の事情».«合併等をしたことにより信用供与等限度額を超えることとなる»
-attribute [provision "13/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"] «銀行法».«第十三条ただし書の事情».«政令で定めるやむを得ない理由がある»
+attribute [provision "13/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"] «銀行法».«第十三条ただし書の事情».«第十三条第一項ただし書の政令で定めるやむを得ない理由がある»
 attribute [provision "13/1", term "内閣総理大臣の承認を受けた" en "has obtained the approval of the Prime Minister"] «銀行法».«第十三条ただし書の事情».«限度額を超えることについて内閣総理大臣の承認を受けた»
 
 /-- 第一項・第二項: 政令で定める区分と、その区分について政令で定める率。だれの事実でもない
@@ -234,7 +245,7 @@ structure «第十三条第六項の委任» where
 @[provision "13/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"
     status "delegated"]
 def «第十三条の政令で定めるやむを得ない理由がある» (s : «第十三条ただし書の事情») : Prop :=
-  s.«政令で定めるやむを得ない理由がある»
+  s.«第十三条第一項ただし書の政令で定めるやむを得ない理由がある»
 
 instance (s : «第十三条ただし書の事情») :
     Decidable («第十三条の政令で定めるやむを得ない理由がある» s) := by
@@ -450,10 +461,10 @@ instance (w : «第十三条の事実») (k : «第十三条の区分») (b s : 
 /-- 第一項ただし書: 共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割）。 -/
 @[provision "13/1", term "共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割をいう。第十六条の四第四項第四号及び第五十二条の二十二第一項において同じ。）"
     en "joint incorporation-type company split (an incorporation-type split jointly conducted by two or more stock or limited liability companies)"]
-def «共同新設分割» (s : «第十三条ただし書の事情») : Prop :=
+def «共同新設分割» (s : «信用の供与等を受けている者の合併、共同新設分割又は吸収分割») : Prop :=
   2 ≤ s.«共同して新設分割をした株式会社又は合同会社の数»
 
-instance (s : «第十三条ただし書の事情») : Decidable («共同新設分割» s) := by
+instance (s : «信用の供与等を受けている者の合併、共同新設分割又は吸収分割») : Decidable («共同新設分割» s) := by
   unfold «共同新設分割»; infer_instance
 
 /-- 第一項ただし書: 信用の供与等を受けている者が合併をし、共同新設分割若しくは吸収分割をし、又は事業を
@@ -461,7 +472,8 @@ instance (s : «第十三条ただし書の事情») : Decidable («共同新設
 @[provision "13/1", term "合併をし、共同新設分割（二以上の株式会社又は合同会社が共同してする新設分割をいう。第十六条の四第四項第四号及び第五十二条の二十二第一項において同じ。）若しくは吸収分割をし、又は事業を譲り受けた"
     en "has merged, carried out a joint incorporation-type split or an absorption-type split, or acquired a business"]
 def «合併等をした» (s : «第十三条ただし書の事情») : Prop :=
-  s.«合併をし» = true ∨ «共同新設分割» s ∨ s.«吸収分割をし» = true ∨ s.«事業を譲り受けた» = true
+  s.«合併をし» = true ∨ «共同新設分割» s.«to信用の供与等を受けている者の合併、共同新設分割又は吸収分割» ∨
+  s.«吸収分割をし» = true ∨ s.«事業を譲り受けた» = true
 
 instance (s : «第十三条ただし書の事情») : Decidable («合併等をした» s) := by
   unfold «合併等をした»; infer_instance

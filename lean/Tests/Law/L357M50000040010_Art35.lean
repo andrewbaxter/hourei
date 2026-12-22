@@ -532,8 +532,8 @@ def «第一項の世界» : «第三十五条第一項の事実» := {
   «銀行と内閣府令で定める特殊の関係のある者に該当する» := fun _ _ => false
   «内閣府令で定める方法により計算した銀行の自己資本の額» := fun _ => 0
   «内閣府令で定める方法により計算した銀行及び子会社等の自己資本の純合計額» := fun _ => 0
-  «第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
-  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
+  «第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
+  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
   «第十二条_払戻しについて期限の定めがある» := fun _ => false
   «第十二条_譲渡禁止の特約がある» := fun _ => false
   «第十二条_証書の種類である» := fun _ _ => false
@@ -1151,8 +1151,8 @@ def «承認の世界» : «第三十五条第一項の事実» := {
   «銀行と内閣府令で定める特殊の関係のある者に該当する» := fun _ _ => false
   «内閣府令で定める方法により計算した銀行の自己資本の額» := fun _ => 0
   «内閣府令で定める方法により計算した銀行及び子会社等の自己資本の純合計額» := fun _ => 0
-  «第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
-  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
+  «第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
+  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
   «第十二条_払戻しについて期限の定めがある» := fun _ => false
   «第十二条_譲渡禁止の特約がある» := fun _ => false
   «第十二条_証書の種類である» := fun _ _ => false

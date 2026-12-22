@@ -31,7 +31,7 @@ import Law.L356AC0000000059.Art13
   代わる。）。
 * 自己資本の純合計額は当該銀行持株会社の事実とする（第五項の計算方法による。）。
 * 第一項ただし書の承認は、銀行持株会社、同一人と区分の番号についての事実であり、他の人を含まない記録
-  `«第五十二条の二十二ただし書の事情»`（合併・共同新設分割・吸収分割・営業の譲受けをしたか、そのことにより限度額を
+  `«第五十二条の二十二ただし書の事情»`（第十三条の記録 `«信用の供与等を受けている者の合併、共同新設分割又は吸収分割»` を継承し、営業の譲受けをしたか、そのことにより限度額を
   超えることとなるか、政令で定めるやむを得ない理由があるか、承認を受けたか）を返す。旧符号化の承認の
   一覧の「同一人の番号」「区分」の用語は、事実の引数となつたので置かない。
 * 第四項の名義人・行う者の用語は、第十三条の事実を読む本条の定義（`«第五十二条の二十二の名義人»`、
@@ -55,6 +55,8 @@ import Law.L356AC0000000059.Art13
 
 
 
+-- lint: allow reference 52_22/5 第五項は第一項の額（信用の供与等の額、自己資本の純合計額、信用供与等限度額）の計算方法を内閣府令に委任する規定であり、第一項の定義（«銀行持株会社に係る信用供与等限度額» 等）が本項の委任事項 «信用の供与等の額»・«自己資本の純合計額» を読む。本項から第一項の規則を呼ぶと循環する。
+
 open Horei
 
 namespace «銀行法»
@@ -68,29 +70,21 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 理由がある場合において、内閣総理大臣の承認を受けたか。 -/
 @[provision "52_22/1", term "信用の供与等を受けている者が合併をし、共同新設分割若しくは吸収分割をし、又は営業を譲り受けたことにより銀行持株会社又はその子会社等の同一人に対する信用の供与等の額が合算して銀行持株会社に係る信用供与等限度額を超えることとなる場合その他政令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けた"
     en "where the credit recipient's merger, joint incorporation-type split, absorption-type split or acquisition of business causes the limit to be exceeded, or there is another unavoidable reason specified by Cabinet Order, and the approval of the Prime Minister has been obtained"]
-structure «第五十二条の二十二ただし書の事情» where
-  /-- 信用の供与等を受けている者が合併をしたか。 -/
-  «合併をし» : Bool
-  /-- 信用の供与等を受けている者が共同新設分割（第十三条第一項の定義による。）をしたか。 -/
-  «共同新設分割をし» : Bool
-  /-- 信用の供与等を受けている者が吸収分割をしたか。 -/
-  «吸収分割をし» : Bool
+structure «第五十二条の二十二ただし書の事情» extends «信用の供与等を受けている者の合併、共同新設分割又は吸収分割» where
   /-- 信用の供与等を受けている者が営業を譲り受けたか。 -/
   «営業を譲り受けた» : Bool
   /-- そのことにより銀行持株会社又はその子会社等の同一人に対する信用の供与等の額が合算して限度額を超えることと
   なるか。 -/
   «合併等をしたことにより銀行持株会社に係る信用供与等限度額を超えることとなる» : Bool
-  /-- 政令で定めるやむを得ない理由があるか（委任事項）。 -/
-  «政令で定めるやむを得ない理由がある» : Bool
+  /-- 第五十二条の二十二第一項ただし書の政令で定めるやむを得ない理由があるか（委任事項。第十三条第一項ただし書の
+  政令で定める理由とは別の委任。）。 -/
+  «第五十二条の二十二第一項ただし書の政令で定めるやむを得ない理由がある» : Bool
   /-- 内閣総理大臣の承認を受けたか。 -/
   «内閣総理大臣の承認を受けた» : Bool
   deriving Repr, DecidableEq
-attribute [provision "52_22/1", term "合併をし" en "has merged"] «銀行法».«第五十二条の二十二ただし書の事情».«合併をし»
-attribute [provision "52_22/1", term "共同新設分割" en "has carried out a joint incorporation-type split"] «銀行法».«第五十二条の二十二ただし書の事情».«共同新設分割をし»
-attribute [provision "52_22/1", term "吸収分割をし" en "has carried out an absorption-type split"] «銀行法».«第五十二条の二十二ただし書の事情».«吸収分割をし»
 attribute [provision "52_22/1", term "営業を譲り受けた" en "has acquired a business"] «銀行法».«第五十二条の二十二ただし書の事情».«営業を譲り受けた»
 attribute [provision "52_22/1", term "ことにより銀行持株会社又はその子会社等の同一人に対する信用の供与等の額が合算して銀行持株会社に係る信用供与等限度額を超えることとなる" en "thereby the amount of credit extension, etc. by the bank holding company or its subsidiaries, etc. to the same person, aggregated, comes to exceed the credit limit for the bank holding company"] «銀行法».«第五十二条の二十二ただし書の事情».«合併等をしたことにより銀行持株会社に係る信用供与等限度額を超えることとなる»
-attribute [provision "52_22/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"] «銀行法».«第五十二条の二十二ただし書の事情».«政令で定めるやむを得ない理由がある»
+attribute [provision "52_22/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"] «銀行法».«第五十二条の二十二ただし書の事情».«第五十二条の二十二第一項ただし書の政令で定めるやむを得ない理由がある»
 attribute [provision "52_22/1", term "内閣総理大臣の承認を受けた" en "has obtained the approval of the Prime Minister"] «銀行法».«第五十二条の二十二ただし書の事情».«内閣総理大臣の承認を受けた»
 
 /-- 第一項: 政令で定める区分と、その区分について政令で定める率（百分率）。だれの事実でもない（政令が定める
@@ -364,7 +358,7 @@ instance (w : «第五十二条の二十二の事実») (k : «第五十二条�
 @[provision "52_22/1", term "政令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Order"
     status "delegated"]
 def «第五十二条の二十二の政令で定めるやむを得ない理由がある» (s : «第五十二条の二十二ただし書の事情») : Prop :=
-  s.«政令で定めるやむを得ない理由がある» = true
+  s.«第五十二条の二十二第一項ただし書の政令で定めるやむを得ない理由がある» = true
 
 instance (s : «第五十二条の二十二ただし書の事情») :
     Decidable («第五十二条の二十二の政令で定めるやむを得ない理由がある» s) := by
@@ -375,7 +369,8 @@ instance (s : «第五十二条の二十二ただし書の事情») :
 @[provision "52_22/1", term "合併をし、共同新設分割若しくは吸収分割をし、又は営業を譲り受けた"
     en "has merged, carried out a joint incorporation-type split or an absorption-type split, or acquired a business"]
 def «第五十二条の二十二の合併等をした» (s : «第五十二条の二十二ただし書の事情») : Prop :=
-  s.«合併をし» = true ∨ s.«共同新設分割をし» = true ∨ s.«吸収分割をし» = true ∨ s.«営業を譲り受けた» = true
+  s.«合併をし» = true ∨ «共同新設分割» s.«to信用の供与等を受けている者の合併、共同新設分割又は吸収分割» ∨
+  s.«吸収分割をし» = true ∨ s.«営業を譲り受けた» = true
 
 instance (s : «第五十二条の二十二ただし書の事情») : Decidable («第五十二条の二十二の合併等をした» s) := by
   unfold «第五十二条の二十二の合併等をした»; infer_instance

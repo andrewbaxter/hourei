@@ -105,7 +105,7 @@ structure «取扱事業者協会の認定の事実» extends «電子決済等�
   «電子決済等取扱業者を社員に含む旨の定款の定めがある» : Ref «民法».«人» → Bool
   /-- 第三号: 認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めているか
   （不確定概念）。 -/
-  «認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» : Ref «民法».«人» → Bool
+  «取扱事業者協会の認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» : Ref «民法».«人» → Bool
   /-- 第四号: 認定業務を適正かつ確実に行うに足りる知識及び能力を有するか（不確定概念）。 -/
   «認定業務を適正かつ確実に行うに足りる知識及び能力を有する» : Ref «民法».«人» → Bool
   /-- 第四号: 認定業務を適正かつ確実に行うに足りる財産的基礎を有するか（不確定概念）。 -/
@@ -115,7 +115,7 @@ attribute [provision "52_60_25/1", term "政令で定めるところにより" e
 attribute [provision "52_60_25/1/2", term "社員" en "member"] «銀行法».«取扱事業者協会の認定の事実».«社員»
 attribute [provision "52_60_25/1", term "その申請" en "the applicant's own application (person who filed it)"] «銀行法».«取扱事業者協会の認定の事実».«認定の申請をした者»
 attribute [provision "52_60_25/1/1", term "電子決済等取扱業の業務の適正を確保し、並びにその健全な発展及び顧客の利益の保護に資することを目的とする" en "has the purpose of ensuring the proper conduct of electronic payment handling services and contributing to their sound development and the protection of customers' interests"] «銀行法».«取扱事業者協会の認定の事実».«業務の適正確保健全な発展及び顧客の利益の保護に資することを目的とする»
-attribute [provision "52_60_25/1/3", term "認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている" en "has established methods of conducting business necessary to perform the certified business properly and reliably"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
+attribute [provision "52_60_25/1/3", term "認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている" en "has established methods of conducting business necessary to perform the certified business properly and reliably"] «銀行法».«取扱事業者協会の認定の事実».«取扱事業者協会の認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
 attribute [provision "52_60_25/1/4", term "知識及び能力" en "knowledge and ability (whether sufficient for the certified business)"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力を有する»
 attribute [provision "52_60_25/1/4", term "財産的基礎" en "financial basis (whether sufficient for the certified business)"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに足りる財産的基礎を有する»
 attribute [provision "52_60_25/1/2", term "電子決済等取扱業者を社員（以下この節及び第六十三条の三第五号において「会員」という。）に含む旨の定款の定めがある" en "has a provision in its articles of incorporation including electronic payment handling service providers as members"] «銀行法».«取扱事業者協会の認定の事実».«電子決済等取扱業者を社員に含む旨の定款の定めがある»
@@ -176,7 +176,7 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
     en "having established methods of conducting business necessary to perform the certified business properly and reliably"
     status "open"]
 def «取扱事業者協会_第三号_業務の実施の方法» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») : Prop :=
-  w.«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» p = true
+  w.«取扱事業者協会の認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» p = true
 
 instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») :
     Decidable («取扱事業者協会_第三号_業務の実施の方法» w p) := by

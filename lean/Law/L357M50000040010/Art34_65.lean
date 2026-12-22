@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L356AC0000000059.Art52_62
 
 /-! # 銀行法施行規則 第三十四条の六十五（心身の故障のため紛争解決等業務に係る職務を適正に執行することができない者）
 
@@ -12,12 +13,11 @@ import Law.L129AC0000000089.Persons
   （`Ref «民法».«人»`）であり、精神の機能の障害のため必要な認知、判断及び意思疎通を適切に行うことができないかは、
   その人についての事実（`«第三十四条の六十五_役員の精神の機能に関する事実»`）として問う。規定は役員を `«役員»` として
   受け取る。
-* 参照符号化では、本条の定義は法第五十二条の六十二の `«銀行法».«第四号イ_職務を適正に執行できない»` に
-  `defines` で答えていた。同条はまだ移行されておらず、存在しない名を `defines` で指すと書き出しが失敗するので、
-  ここでは `defines` を外している。法第五十二条の六十二の移行後、本条に
-  `defines «銀行法».«第四号イ_職務を適正に執行できない»` を戻すこと（同条の語は役員という人についての事実を読む形に
-  なり、本条の事実と同じ人について問う。）。
+* 本条の定義は法第五十二条の六十二の `«銀行法».«第四号イ_職務を適正に執行できない»` に `defines` で答える
+  （同条の語は役員という人についての事実を読み、本条の事実と同じ人について問う。）。
 -/
+
+-- lint: allow party 34_65/1 「内閣府令で定める者」は本項が法第五十二条の六十二第一項第四号イについて定める者そのもの（defines で同項に答える。）であり、第五十二条の二の外国銀行グループに属する内閣府令で定める者の定義ではない。
 
 open Horei
 
@@ -39,7 +39,8 @@ attribute [provision "34_65/1", term "精神の機能の障害のため紛争解
 紛争解決等業務に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "34_65/1",
   term "法第五十二条の六十二第一項第四号イに規定する内閣府令で定める者は、精神の機能の障害のため紛争解決等業務に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
-    en "the person specified by Cabinet Office Ordinance under Article 52-62(1)(iv)(a) of the Act is a person who, due to a mental disorder, cannot appropriately perform the cognition, judgment and communication necessary to properly execute duties related to dispute resolution services"]
+    en "the person specified by Cabinet Office Ordinance under Article 52-62(1)(iv)(a) of the Act is a person who, due to a mental disorder, cannot appropriately perform the cognition, judgment and communication necessary to properly execute duties related to dispute resolution services",
+    defines «銀行法».«第四号イ_職務を適正に執行できない»]
 def «第三十四条の六十五_紛争解決等業務に係る職務を適正に執行することができない者»
     (w : «第三十四条の六十五_役員の精神の機能に関する事実») («役員» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十五_精神の機能の障害のため紛争解決等業務に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»

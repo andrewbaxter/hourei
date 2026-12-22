@@ -121,12 +121,9 @@ instance (w : «第三十二条の登録の申請の事実») (a : Ref «登録�
 の名称及び所在地。 -/
 @[provision "35_17_3/1/2", term "本店その他の営業所（外国法人にあつては、本店及び国内における主たる営業所その他の営業所）の名称及び所在地"
     en "names and locations of the head office and other business offices (for a foreign juridical person, the head office, the principal business office in Japan and other business offices)"]
--- lint: allow duplicate-definition 35_17_3/1/2 本条第一項第二号は第三十二条第一項第二号と同じ文言の並行規定（別の登録の申請書の記載事項）であり、本条の引用で定義する
 def «第一項第二号» (w : «第三十二条の登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Prop :=
-  w.«本店その他の営業所の名称及び所在地を記載した» «登録の申請» = true ∧
-  («民法».«外国法人» (w.«人としての事実» «申請者») →
-    w.«国内における主たる営業所の名称及び所在地を記載した» «登録の申請» = true)
+  «割賦販売法».«第三十二条第一項第二号_営業所の名称及び所在地» w «申請者» «登録の申請»
 
 instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項第二号» w p a) := by
@@ -135,12 +132,9 @@ instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法�
 /-- 第一項第三号: 役員の氏名（この状況の人のうち申請者の役員（第三十二条第一項第四号括弧書）である者すべての
 氏名）。役員は法人の役員であるから、申請者が法人であるときに問う。 -/
 @[provision "35_17_3/1/3", term "役員の氏名" en "names of the officers"]
--- lint: allow duplicate-definition 35_17_3/1/3 本条第一項第三号は第三十二条第一項第四号と同じ文言の並行規定（別の登録の申請書の記載事項）であり、本条の引用で定義する
 def «第一項第三号» (w : «第三十二条の登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Prop :=
-  «民法».«法人» (w.«人としての事実» «申請者») →
-    ∀ o ∈ w.«この状況の人», «役員» w.«to第三十二条の役員の事実» «申請者» o →
-      w.«申請書に氏名を記載した» «登録の申請» o = true
+  «割賦販売法».«第三十二条第一項第四号_役員の氏名» w «申請者» «登録の申請»
 
 instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項第三号» w p a) := by
@@ -199,9 +193,8 @@ instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録�
 /-- 第三項: 電磁的記録（経済産業省令で定めるものに限る。）。省令が符号化されるまでは、書面に代えて添付した記録に
 ついての入力とする。 -/
 @[provision "35_17_3/3", term "経済産業省令で定めるもの" en "electromagnetic record specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
--- lint: allow duplicate-definition 35_17_3/3 本条第三項は第三十二条第三項と同じ文言の並行規定（別の登録の申請書の添付）であり、本条の引用で定義する
 def «経済産業省令で定める電磁的記録» (w : «第三十二条の登録の申請の事実») («記録» : Ref «第十二条».«記録») : Prop :=
-  w.«添付した電磁的記録が経済産業省令で定めるものに該当する» «記録» = true
+  «割賦販売法».«第三十二条第三項_経済産業省令で定める電磁的記録» w «記録»
 
 instance (w : «第三十二条の登録の申請の事実») (r : Ref «第十二条».«記録») :
     Decidable («経済産業省令で定める電磁的記録» w r) := by
@@ -232,10 +225,9 @@ instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録�
 
 /-- 第二項ただし書: 経済産業省令で定める場合（委任事項。省令が符号化されるまでは入力とする。）。 -/
 @[provision "35_17_3/2", term "ただし、経済産業省令で定める場合は、登記事項証明書の添付を省略することができる" en "provided, however, that the certificate of registered matters may be omitted in the cases specified by METI Order" status "delegated"]
--- lint: allow duplicate-definition 35_17_3/2 本条第二項ただし書は第三十二条第二項ただし書と同じ文言の並行規定であり、本条の委任として本条の引用で定義する
 def «第二項ただし書_経済産業省令で定める場合» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») :
     Prop :=
-  w.«登記事項証明書の添付を省略できる経済産業省令で定める場合に該当する» «添付書類» = true
+  «割賦販売法».«第三十二条第二項ただし書_登記事項証明書の添付を省略することができる» w «添付書類»
 
 instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («第二項ただし書_経済産業省令で定める場合» w t) := by
@@ -244,9 +236,8 @@ instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録�
 /-- 第二項本文: その他経済産業省令で定める書類（委任事項）を添付した。 -/
 @[provision "35_17_3/2", term "経済産業省令で定める書類"
     en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
--- lint: allow duplicate-definition 35_17_3/2 本条第二項の経済産業省令で定める書類は第三十二条第二項と同じ文言の並行規定であり、本条の委任として本条の引用で定義する
 def «経済産業省令で定める書類を添付した» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
-  w.«第三十二条_経済産業省令で定める書類を添付した» «添付書類» = true
+  «割賦販売法».«第三十二条第二項_経済産業省令で定める書類» w «添付書類»
 
 instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («経済産業省令で定める書類を添付した» w t) := by

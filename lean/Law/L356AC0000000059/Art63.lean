@@ -39,7 +39,6 @@ import Law.L356AC0000000059.Art52_61_13
 import Law.L356AC0000000059.Art52_61_14
 import Law.L356AC0000000059.Art52_61_15
 import Law.L356AC0000000059.Art54
-import Law.L356AC0000000059.Art63_3
 
 
 /-! # 銀行法 第六十三条（罰則: 書類の不提出・公告・縦覧違反、報告徴収・検査の拒否、命令違反等）

@@ -78,6 +78,61 @@ def citationRequiredLinter : Linter where
 
 initialize addLinter citationRequiredLinter
 
+register_option linter.shadowedSource : Bool := {
+  defValue := true
+  descr := "flag a structure-instance source none of whose fields are used, because earlier sources or explicit fields give them all"
+}
+
+/-- The structure a source term of a structure instance has, from the info tree of the command. -/
+private def sourceStructure? (trees : PersistentArray InfoTree) (src : Syntax) : CommandElabM (Option Name) := do
+  let some pos := src.getPos? | return none
+  let some tail := src.getTailPos? | return none
+  for t in trees do
+    let found ← t.collectTermInfoM fun ctx ti => do
+      unless ti.stx.getPos? == some pos && ti.stx.getTailPos? == some tail do return none
+      let ty ← ctx.runMetaM ti.lctx do
+        let ty ← instantiateMVars (← Meta.inferType ti.expr)
+        Meta.whnfR ty
+      return ty.getAppFn.constName?
+    if let n :: _ := found then return some n
+  return none
+
+/-- Every structure instance in `stx`, outermost first. -/
+private partial def structInsts (stx : Syntax) : Array Syntax :=
+  let here := if stx.isOfKind ``Parser.Term.structInst then #[stx] else #[]
+  stx.getArgs.foldl (fun acc a => acc ++ structInsts a) here
+
+/-- `{ a, b with f := … }` takes each field from the first of `a`, `b` that has it; a source whose
+every field is given by an earlier source or explicitly contributes nothing, which is at best dead and
+at worst a merge that silently kept the other value. The lint holds in every module (tests build
+worlds this way). -/
+def shadowedSourceLinter : Linter where
+  name := `shadowedSource
+  run := withSetOptionIn fun stx => do
+    unless getLinterValue linter.shadowedSource (← getLinterOptions) do return
+    let env ← getEnv
+    let trees ← getInfoTrees
+    for inst in structInsts stx do
+      let srcs := if inst[1].getNumArgs == 0 then #[] else inst[1][0].getSepArgs
+      if srcs.size < 2 then continue
+      -- explicit fields: `f := …`, `f`, `f.g := …` (only the head name matters)
+      let mut given : Array Name := #[]
+      for f in inst[2][0].getSepArgs do
+        let head : Syntax := f[0][0]
+        if head.isIdent then given := given.push head.getId.eraseMacroScopes
+      let mut seen : Array Name := given
+      for src in srcs do
+        let some sName ← sourceStructure? trees src | continue
+        unless isStructure env sName do continue
+        let fields := getStructureFieldsFlattened env sName (includeSubobjectFields := false)
+        if fields.isEmpty then continue
+        if fields.all seen.contains then
+          logLint linter.shadowedSource src
+            m!"source `{src}` contributes nothing: every field of `{sName}` is given by an earlier source or explicitly. Drop it, or move it first if its values were meant to win."
+        seen := seen ++ fields
+
+initialize addLinter shadowedSourceLinter
+
 /-- The only axioms an encoding may depend on. `Lean.ofReduceBool` (from
 `native_decide`) is deliberately absent. -/
 def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]

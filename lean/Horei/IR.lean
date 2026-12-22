@@ -481,19 +481,35 @@ def typeArity (fn : Lean.Expr) : MetaM Nat := do
 
 /-- `e` as a constructor application, if unfolding unannotated non-recursive helpers (typically the
 `to<Parent>` projections Lean generates for structure parents) and taking fields of such values gets
-there: the constructor's field arguments. Without this, `w.«toA».«toB».f` would inline the whole
-record for each field read of it, and nested parents multiply that into an exponential IR. -/
-private partial def ctorFields? (e : Lean.Expr) : MetaM (Option (Array Lean.Expr)) := do
+there. Without this, `w.«toA».«toB».f` would inline the whole record for each field read of it, and
+nested parents multiply that into an exponential IR. -/
+initialize ctorAppCache : IO.Ref (Std.HashMap Lean.Expr (Option Lean.Expr)) ← IO.mkRef {}
+
+private partial def ctorApp? (e : Lean.Expr) : MetaM (Option Lean.Expr) := do
   let e := e.headBeta
+  -- A closed target (a test world built from other worlds) is unfolded once per process: every field
+  -- read of it would otherwise redo the whole chain of `{ x with … }` definitions, multiplying at each layer.
+  let closed := !e.hasFVar && !e.hasMVar && !e.hasLooseBVars
+  if closed then
+    if let some r := (← ctorAppCache.get).get? e then return r
+  let r ← ctorAppCore e
+  if closed then ctorAppCache.modify (·.insert e r)
+  return r
+where
+  ctorAppCore (e : Lean.Expr) : MetaM (Option Lean.Expr) := do
   let env ← getEnv
   let fieldOf (target : Lean.Expr) (i : Nat) : MetaM (Option Lean.Expr) := do
-    let some fs ← ctorFields? target | return Option.none
-    return fs[i]?
+    let some c ← ctorApp? target | return Option.none
+    let .const n _ := c.getAppFn | return Option.none
+    let some (.ctorInfo ci) := env.find? n | return Option.none
+    return c.getAppArgs[ci.numParams + i]?
   match e with
   | .proj _ i x => do
     let some a ← fieldOf x i | return Option.none
-    ctorFields? a
-  | .mdata _ x => ctorFields? x
+    ctorApp? a
+  | .mdata _ x => ctorApp? x
+  -- `{ x with … }` elaborates to `let src := x; ⟨src.1, …⟩`
+  | .letE _ _ v b _ => ctorApp? (b.instantiate1 v)
   | _ =>
     let fn := e.getAppFn
     let args := e.getAppArgs
@@ -501,17 +517,25 @@ private partial def ctorFields? (e : Lean.Expr) : MetaM (Option (Array Lean.Expr
     if let some pinfo := env.getProjectionFnInfo? c then
       if args.size != pinfo.numParams + 1 then return Option.none
       let some a ← fieldOf args[pinfo.numParams]! pinfo.i | return Option.none
-      return ← ctorFields? a
+      return ← ctorApp? a
     match env.find? c with
     | some (.ctorInfo ci) =>
       if args.size != ci.numParams + ci.numFields then return Option.none
-      return some (args.extract ci.numParams args.size)
+      return some e
     | some (.defnInfo di) =>
       if (provisionAttr.getParam? env c).isSome || builtins.contains c then return Option.none
       if ← isRecursiveValue c di.value then return Option.none
       if args.size != di.value.getNumHeadLambdas then return Option.none
-      ctorFields? ((di.value.instantiateLevelParams di.levelParams ls).beta args)
+      ctorApp? ((di.value.instantiateLevelParams di.levelParams ls).beta args)
     | _ => return Option.none
+
+/-- The field arguments of `ctorApp? e`. -/
+private def ctorFields? (e : Lean.Expr) : MetaM (Option (Array Lean.Expr)) := do
+  let some c ← ctorApp? e | return Option.none
+  let .const n _ := c.getAppFn | return Option.none
+  let some (.ctorInfo ci) := (← getEnv).find? n | return Option.none
+  let args := c.getAppArgs
+  return some (args.extract ci.numParams args.size)
 
 /-- Field `i` of a structure value reachable through generated parent projections (see
 `ctorFields?`): the constructor argument itself, so that `w.«toParent».f` compiles to the one
@@ -1153,26 +1177,43 @@ def compileDecl (n : Name) : MetaM (Option Decl) := (·.1) <$> compileDeclWithHe
 /-! ## Closed values
 
 Test vectors need their arguments as literal IR. `reduceValue` normalises a
-closed term of a first-order type to constructor form by weak-head reduction at
-every node, after which `compileExpr` produces literals. -/
+closed term of a first-order type to constructor form, after which
+`compileExpr` produces literals. Constructor applications are descended;
+projections and non-recursive helpers (a test's world, Lean's generated parent
+projections) are unfolded structurally (`ctorApp?`), so a field read of a record
+built from other records costs one lookup rather than a weak-head reduction of
+the whole record per field; `whnf` is the fallback for anything else (`if`,
+`match`, library functions). Identical closed subterms are reduced once. -/
 
-partial def reduceValue (e : Lean.Expr) : MetaM Lean.Expr := do
-  let ty ← whnfR (← inferType e)
-  if ty.isConstOf ``Rat then return e
-  let e ← whnf e
-  match e.getAppFn with
-  | .const c _ =>
-    match (← getEnv).find? c with
-    | some (.ctorInfo ci) =>
-      let args := e.getAppArgs
-      let mut out := args
-      for i in [ci.numParams:args.size] do
-        let ty ← inferType args[i]!
-        -- leave proofs and types alone, reduce data
-        if (← isProp ty) || (← isType args[i]!) then continue
-        out := out.set! i (← reduceValue args[i]!)
-      return mkAppN e.getAppFn out
+private partial def reduceValueCore (cache : IO.Ref (Std.HashMap Lean.Expr Lean.Expr)) (e : Lean.Expr) :
+    MetaM Lean.Expr := do
+  if let some r := (← cache.get).get? e then return r
+  let r ← go e
+  cache.modify (·.insert e r)
+  return r
+where
+  go (e : Lean.Expr) : MetaM Lean.Expr := do
+    let ty ← whnfR (← inferType e)
+    if ty.isConstOf ``Rat then return e
+    let e ← match ← ctorApp? e with
+      | some c => pure c
+      | none => whnf e
+    match e.getAppFn with
+    | .const c _ =>
+      match (← getEnv).find? c with
+      | some (.ctorInfo ci) =>
+        let args := e.getAppArgs
+        let mut out := args
+        for i in [ci.numParams:args.size] do
+          let ty ← inferType args[i]!
+          -- leave proofs and types alone, reduce data
+          if (← isProp ty) || (← isType args[i]!) then continue
+          out := out.set! i (← reduceValueCore cache args[i]!)
+        return mkAppN e.getAppFn out
+      | _ => return e
     | _ => return e
-  | _ => return e
+
+def reduceValue (e : Lean.Expr) : MetaM Lean.Expr := do
+  reduceValueCore (← IO.mkRef {}) e
 
 end Horei.IR

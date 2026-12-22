@@ -168,8 +168,8 @@ def «基本» : «第十八条の事実» where
   «銀行と内閣府令で定める特殊の関係のある者に該当する» := fun _ _ => false
   «内閣府令で定める方法により計算した銀行の自己資本の額» := fun _ => 0
   «内閣府令で定める方法により計算した銀行及び子会社等の自己資本の純合計額» := fun _ => 0
-  «第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
-  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨false, 0, false, false, false, false, false⟩
+  «第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
+  «第二項後段において準用する第一項ただし書の事情» := fun _ _ => ⟨⟨false, 0, false⟩, false, false, false, false⟩
   «業務の類型» := fun _ => «銀行法».«銀行の業務の類型».«その他の業務»
   «業務に係る受け入れる金銭» := fun _ => ⟨0⟩
   «業務の対象» := fun _ => ⟨0⟩

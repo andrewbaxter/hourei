@@ -35,7 +35,6 @@ import Law.L357M50000040010.Art34_53_10
   について継続して負う義務（`.continuing`）とし、その履行は基準への適合で判断する。義務は特定の者に対して負うもの
   ではない（`owedTo := .none`）。 -/
 
--- lint: allow duplicate-definition 34_2_8/1/1/1 外国銀行代理銀行による提供について第三十四条の六十三の三十一第一項第一号イ（電子決済等取扱業者による提供）と同文の方法を本条が定める（両条は互いに import しない。いずれも第三十四条の五十三の十の列挙を読む。）。
 
 open Horei «銀行法»
 
@@ -170,6 +169,14 @@ instance (w : «記載事項の提供の事実») (x : Ref «記載事項の提�
     Decidable («第三十四条の二の八第二項第三号の期間内» w x d) := by
   unfold «第三十四条の二の八第二項第三号の期間内»; infer_instance
 
+/-- 第二項第三号括弧書: 前号に規定する期間が終了する日。五年間の末日、又は当該期間が終了する日までの間に当該記載事項に
+係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日（第三十四条の五十三の十
+第二項第三号と同じ期間。知れている終期のうち最も遅い日。）。 -/
+@[provision "34_2_8/2/3", term "当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日" en "the later of the day the period ends or the day the complaint was resolved"]
+def «第三十四条の二の八第二項第三号の期間が終了する日» (w : «記載事項の提供の事実») («提供» : Ref «記載事項の提供») :
+    Date :=
+  «第三十四条の五十三の十第二項第三号の期間が終了する日» w «提供»
+
 /-- 第二項第三号イ: 前項第一号ハに掲げる方法については、顧客ファイルに記録された記載事項（消去又は改変がこれに
 対してされた。）。 -/
 @[provision "34_2_8/2/3/1", term "前項第一号ハに掲げる方法については、顧客ファイルに記録された記載事項" en "for the method in (1)(i)(c), the stated matters recorded in the customer file"]
@@ -242,7 +249,8 @@ instance (w : «記載事項の提供の事実») (x : Ref «記載事項の提�
 ない。 -/
 @[provision "34_2_8/2/4/2", term "前号に規定する期間を経過するまでの間において、イの規定により顧客が閲覧ファイルを閲覧するために必要な情報を記録した顧客ファイルと当該閲覧ファイルとを電気通信回線を通じて接続可能な状態を維持させること。ただし、閲覧の提供を受けた顧客が接続可能な状態を維持させることについて不要である旨通知した場合は、この限りでない" en "keeps the customer file and the viewing file connectable via a telecommunications line until the period in the preceding item has elapsed, unless the customer notifies that this is unnecessary"]
 def «第三十四条の二の八第二項第四号ロの基準» (w : «記載事項の提供の事実») («提供» : Ref «記載事項の提供») : Prop :=
-  «第三十四条の五十三の十第二項第四号ロの基準» w «提供»
+  w.«顧客が接続の維持は不要である旨通知した» «提供» = false →
+    w.«接続可能な状態を維持させた» «提供» («第三十四条の二の八第二項第三号の期間が終了する日» w «提供») = true
 
 instance (w : «記載事項の提供の事実») (x : Ref «記載事項の提供») :
     Decidable («第三十四条の二の八第二項第四号ロの基準» w x) := by

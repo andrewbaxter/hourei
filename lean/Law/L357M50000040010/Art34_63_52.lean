@@ -251,8 +251,7 @@ instance (w : «第三十四条の六十三の五十二の事実») (t : Ref «�
 @[provision "34_63_52/1/3", term "一の特定預金等契約の締結について、当該特定預金等契約に係る委託銀行が法第十三条の四において準用する金融商品取引法第三十七条の三第一項本文の規定により当該顧客に対し第十四条の十一の二十三第一項に規定する方法による同項に規定する情報の提供を行つている場合" en "case where, for the conclusion of one specified deposit contract, the entrusting bank for that contract has provided that customer with the information in Article 14-11-23(1) by the method in that paragraph under the main clause of Article 37-3(1) of the FIEA as applied under Article 13-4 of the Act"]
 def «第三十四条の六十三の五十二第一項第三号の場合» (w : «第三十四条の六十三の五十二の事実»)
     («取引» : Ref «第五十二条の六十の十七の取引») : Prop :=
-  «委託銀行» w.«to電子決済等取扱業の事実» (w.«媒介に係る電子決済等取扱行為» «取引»)
-      (w.«取引の当事者たる銀行» (w.«取引に係る契約» «取引») ) ∧
+  «第三十四条の六十三の五十四_当該特定預金等契約に係る委託銀行である» w.«to第三十四条の六十三の五十四の事実» «取引» ∧
   «第十四条の十一の二十三_第三十七条の三第一項の規定による情報の提供» w.«to第十四条の十一の二十三の事実»
       (w.«取引に係る契約» «取引») ∧
   (w.«第十三条の四_第三十七条の三第一項の情報を提供した日» (w.«取引に係る契約» «取引»)).isSome ∧
