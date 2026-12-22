@@ -49,14 +49,14 @@ structure «第三十四条の六十四の十六の事実» extends «第五十�
   いるか。 -/
   «第三十四条の六十四の十六_代行業者が措置を行わないときに銀行が行うことができる措置を契約に定めている» :
     Ref «電子決済等代行業に係る契約» → Bool
-attribute [provision "34_64_16/1", term "電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために電子決済等代行業者が行う措置に関する事項を契約に定めている" paraphrase "当該電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う措置" en "has stipulated in the contract matters concerning the measures the electronic payment intermediary takes for the proper handling and security management of user information acquired by the re-entrusting person"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_再委託者が取得した利用者情報の安全管理等の措置を契約に定めている»
-attribute [provision "34_64_16/1", term "電子決済等代行業者が当該措置を行わないときに銀行が行うことができる措置に関する事項を契約に定めている" paraphrase "当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項" en "has stipulated in the contract matters concerning the measures the bank may take when the electronic payment intermediary does not take those measures"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_代行業者が措置を行わないときに銀行が行うことができる措置を契約に定めている»
+attribute [provision "34_64_16/1", term "当該電子決済等代行業再委託者の業務（当該電子決済等代行業者に委託した業務に関するものに限る。）に関して当該電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う措置" en "has stipulated in the contract matters concerning the measures the electronic payment intermediary takes for the proper handling and security management of user information acquired by the re-entrusting person"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_再委託者が取得した利用者情報の安全管理等の措置を契約に定めている»
+attribute [provision "34_64_16/1", term "当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置" en "has stipulated in the contract matters concerning the measures the bank may take when the electronic payment intermediary does not take those measures"] «銀行法施行規則».«第三十四条の六十四の十六の事実».«第三十四条の六十四の十六_代行業者が措置を行わないときに銀行が行うことができる措置を契約に定めている»
 
 /-! ## 第三十四条の六十四の十六 -/
 
 /-- 当該電子決済等代行業者が電子決済等代行業再委託者（第三十四条の六十四の九第三項）の委託を受けて法第二条第二十一項
 各号に掲げる行為（第一条の三の三に定める行為を除く。）を当該銀行について行う場合（その実施について）。 -/
-@[provision "34_64_16/1"]
+@[provision "34_64_16/1", term "当該電子決済等代行業者が電子決済等代行業再委託者の委託を受けて法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合" en "where the electronic payment intermediary performs the acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) on entrustment by a re-entrusting person"]
 def «第三十四条の六十四の十六_再委託者の委託を受けて行為を行う場合» (w : «第三十四条の六十四の十六の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») («実施» : Ref «利用者に対する行為の実施») : Prop :=
   w.«当該各号の銀行» (w.«利用者に対して行う行為» «実施») = «銀行» ∧
@@ -71,7 +71,7 @@ instance (w : «第三十四条の六十四の十六の事実») (p b : Ref «�
 /-- 当該電子決済等代行業再委託者の業務（当該電子決済等代行業者に委託した業務に関するものに限る。）に関して当該
 電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う
 措置に関する事項（契約に定めている。）。 -/
-@[provision "34_64_16/1"]
+@[provision "34_64_16/1", term "当該電子決済等代行業再委託者の業務（当該電子決済等代行業者に委託した業務に関するものに限る。）に関して当該電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う措置" "に関する事項" en "matters concerning the measures the electronic payment intermediary takes for the proper handling and security management of user information acquired by the re-entrusting person"]
 def «第三十四条の六十四の十六_代行業者が行う措置に関する事項» (w : «第三十四条の六十四の十六の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («契約» : Ref «電子決済等代行業に係る契約») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
@@ -82,7 +82,7 @@ instance (w : «第三十四条の六十四の十六の事実») (p : Ref «民�
   unfold «第三十四条の六十四の十六_代行業者が行う措置に関する事項»; infer_instance
 
 /-- 当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項（契約に定めている。）。 -/
-@[provision "34_64_16/1"]
+@[provision "34_64_16/1", term "当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項" en "matters concerning the measures the bank may take when the electronic payment intermediary does not take those measures"]
 def «第三十四条の六十四の十六_銀行が行うことができる措置に関する事項» (w : «第三十四条の六十四の十六の事実»)
     («銀行» : Ref «民法».«人») («契約» : Ref «電子決済等代行業に係る契約») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -98,7 +98,7 @@ instance (w : «第三十四条の六十四の十六の事実») (b : Ref «民�
 電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項とする（その実施が再委託者の
 委託を受けて当該銀行について行うものでなければ本条は事項を加えない。）。 -/
 @[provision "34_64_16/1",
-  term "法第五十二条の六十一の十第二項第三号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Order under Article 52-61-10, paragraph (2), item (iii) of the Act", defines «銀行法».«第五十二条の六十一の十第二項第三号の事項»]
+  term "法第五十二条の六十一の十第二項第三号に規定する内閣府令で定める事項は、当該電子決済等代行業者が電子決済等代行業再委託者の委託を受けて法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合において、当該電子決済等代行業再委託者の業務（当該電子決済等代行業者に委託した業務に関するものに限る。）に関して当該電子決済等代行業再委託者が取得した利用者に関する情報の適正な取扱い及び安全管理のために当該電子決済等代行業者が行う措置並びに当該電子決済等代行業者が当該措置を行わないときに当該銀行が行うことができる措置に関する事項とする" en "the matters specified by Cabinet Office Order under Article 52-61-10(2)(iii) of the Act are, where the electronic payment intermediary performs acts on entrustment by a re-entrusting person, matters concerning the measures it takes for the proper handling and security management of user information acquired by the re-entrusting person and the measures the bank may take when it does not take them", defines «銀行法».«第五十二条の六十一の十第二項第三号の事項»]
 def «第三十四条の六十四の十六_内閣府令で定める事項» (w : «第三十四条の六十四の十六の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») («契約» : Ref «電子決済等代行業に係る契約»)
     («実施» : Ref «利用者に対する行為の実施») : Prop :=

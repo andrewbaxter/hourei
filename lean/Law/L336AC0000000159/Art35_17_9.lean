@@ -32,13 +32,14 @@ structure «第三十五条の十七の九の事実» extends «第三十五条�
   /-- その者が、経済産業省令で定めるところにより、そのクレジットカード番号等取扱契約の締結に係る業務に関して
   取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を講じているか（委任事項）。 -/
   «経済産業省令で定めるところにより情報の適切な管理のために必要な措置を講じている» : Ref «民法».«人» → Bool
+attribute [provision "35_17_9/1", term "情報の適切な管理のために必要な措置を講じ" en "takes measures necessary for the proper management of information"] «割賦販売法».«第三十五条の十七の九の事実».«経済産業省令で定めるところにより情報の適切な管理のために必要な措置を講じている»
 
 namespace «第三十五条の十七の九»
 
 /-- 経済産業省令で定めるところにより、取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を
 講じている（委任事項。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_9/1", term "情報の適切な管理のために必要な措置"
-    en "measures necessary for the proper management of information" status "delegated"]
+@[provision "35_17_9/1", term "そのクレジットカード番号等取扱契約の締結に係る業務に関して取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を講じ"
+    en "taking measures necessary for the proper management of information on credit card numbers etc. acquired in its business of concluding credit card number handling contracts" status "delegated"]
 def «必要な措置を講じている» (w : «第三十五条の十七の九の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
   w.«経済産業省令で定めるところにより情報の適切な管理のために必要な措置を講じている»
@@ -50,7 +51,8 @@ instance (w : «第三十五条の十七の九の事実») (p : Ref «民法».�
 /-- クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、そのクレジットカード番号等
 取扱契約の締結に係る業務に関して取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を
 講じなければならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "35_17_9/1", term "業務の運営に関する措置" paraphrase "情報の適切な管理のために必要な措置" en "measures concerning business operation"]
+@[provision "35_17_9/1", term "クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、そのクレジットカード番号等取扱契約の締結に係る業務に関して取得したクレジットカード番号等に関する情報の適切な管理のために必要な措置を講じなければならない"
+    en "a credit card number handling contract concluding business operator shall, as specified by METI ordinance, take measures necessary for the proper management of information on credit card numbers etc. acquired in its business"]
 def «措置の義務» (w : «第三十五条の十七の九の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

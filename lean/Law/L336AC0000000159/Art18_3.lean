@@ -59,7 +59,6 @@ import Law.L356AC0000000059.Art2
 -/
 
 -- lint: allow reference 18_3/1 次条第一項の届出の義務は本条を import する第十八条の四が定め（循環するので呼べない。）、本条は届け出た日を業者と基準日の事実 «第十八条の三_届出の日» として問う。
--- lint: allow reference 18_3/3 第三項は供託委託契約の内容（約定）を定めるもので、第二十七条第一項各号への該当・第二十条の三第三項の指示の有無を契約締結時に判断するものではない（両条は本条を import する。）。
 
 open Horei
 
@@ -73,13 +72,13 @@ namespace «第十八条の三»
 /-! ## 事実 -/
 
 /-- 第三項: 前受金保全措置として締結する一の前受業務保証金供託委託契約。 -/
-@[provision "18_3/3", entity]
+@[provision "18_3/3", term "前受業務保証金供託委託契約" en "advance-payment business security deposit entrustment contract (one contract)", entity]
 structure «第十八条の三の供託委託契約» where
   deriving Repr, DecidableEq
 
 /-- 第十八条の三の判断に必要な、許可割賦販売業者の前受金、前受金保全措置（前受業務保証金の供託・供託委託契約）、
 受託者と届出に関する事実（業者と基準日ごと、契約ごと、受託者ごと）。 -/
-@[provision "18_3/1", situation]
+@[provision "18_3", situation]
 structure «第十八条の三の事実» extends «第十一条».«第十一条の事実», «第十六条».«第十六条の事実»,
     «銀行法».«銀行の事実» where
   /-- 第一項: 基準日において前払式割賦販売の契約を締結している者から基準日までにその契約に係る商品の代金の
@@ -112,20 +111,21 @@ structure «第十八条の三の事実» extends «第十一条».«第十一�
   /-- 第一項・第三項: 当該基準日に係る基準額についての次条第一項の規定による届出の日（届け出ていなければ
   none）。 -/
   «第十八条の三_届出の日» : («許可割賦販売業者» : Ref «民法».«人») → («基準日» : Date) → Option Date
-attribute [provision "18_3/1", term "前受金の合計額" en "total amount of advance payments received"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_前受金の合計額»
+attribute [provision "18_3/1", term "前払式割賦販売の契約を締結している者から基準日までにその契約に係る商品の代金の全部又は一部として受領した前受金の合計額" en "total amount of advance payments received, by the reference date, as all or part of the price of goods, from persons who are parties to prepaid instalment sale contracts on the reference date"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_前受金の合計額»
 attribute [provision "18_3/2", term "前受業務保証金の供託" en "deposits of the advance-payment business security deposit"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_前受業務保証金の供託»
 attribute [provision "18_3/2", term "前受業務保証金供託委託契約の締結" en "deposit entrustment contracts concluded"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_締結した供託委託契約»
-attribute [provision "18_3/2", term "供託委託契約を締結した日" paraphrase "前受業務保証金供託委託契約の締結" en "date of concluding the deposit entrustment contract"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_供託委託契約を締結した日»
+attribute [provision "18_3/3", term "締結する" en "conclude (the date the contract is concluded)"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_供託委託契約を締結した日»
 attribute [provision "18_3/4", term "受託者" en "trustee"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_受託者»
 attribute [provision "18_3/3", term "委託額" en "entrusted amount"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_委託額»
-attribute [provision "18_3/3", term "委託額に相当する額の前受業務保証金を供託することを約する" en "provides that the trustee will deposit the advance-payment business security deposit in the entrusted amount"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_第三項の場合に委託額に相当する前受業務保証金を供託することを約する»
-attribute [provision "18_3/4", term "指定を受けた日" actor "経済産業大臣" paraphrase "経済産業大臣の指定する者" en "date of the designation"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_経済産業大臣の指定を受けた日»
-attribute [provision "18_3/3", term "届出の日" en "date of the notification"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_届出の日»
+attribute [provision "18_3/3", term "次条第一項の規定による届出の翌日以降次の基準日の翌日から起算して五十日を経過する日（その日前に当該次の基準日に係る基準額について同項の規定による届出があつたときは、その届出の日）までの間に、委託者たる許可割賦販売業者が第二十七条第一項各号の一に該当することとなつた場合又は受託者が第二十条の三第三項の規定による指示を受けた場合において、受託者が委託者のために委託額に相当する額の前受業務保証金を供託することを約する" en "provides that, where during the period from the day after the notification under Article 18-4(1) until the fiftieth day counted from the day after the next reference date (or the date of an earlier notification for that next reference date) the entrusting licensed instalment seller falls under any item of Article 27(1) or the trustee receives an instruction under Article 20-3(3), the trustee will deposit for the entrusting party the advance-payment business security deposit in an amount equal to the entrusted amount"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_第三項の場合に委託額に相当する前受業務保証金を供託することを約する»
+attribute [provision "18_3/4", term "政令で定める金融機関" en "a financial institution specified by Cabinet Order"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_政令で定める金融機関である»
+attribute [provision "18_3/4", term "指定する" actor "経済産業大臣" en "designates (the date of the designation)"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_経済産業大臣の指定を受けた日»
+attribute [provision "18_3/1", term "次条第一項の規定によりその旨を経済産業大臣に届け出た" en "has notified the Minister of Economy, Trade and Industry to that effect under Article 18-4(1) (the date)"] «割賦販売法».«第十八条の三».«第十八条の三の事実».«第十八条の三_届出の日»
 
 /-! ## 基準日 -/
 
 /-- 第一項: 毎年三月三十一日及び九月三十日（以下これらの日を「基準日」という。）。 -/
-@[provision "18_3/1", term "基準日" en "reference date"]
+@[provision "18_3/1", term "毎年三月三十一日及び九月三十日（以下これらの日を「基準日」という" en "March 31 and September 30 of each year (hereinafter \"reference dates\")"]
 def «基準日» (d : Date) : Prop :=
   (d.month = 3 ∧ d.day = 31) ∨ (d.month = 9 ∧ d.day = 30)
 
@@ -133,13 +133,13 @@ instance (d : Date) : Decidable («基準日» d) := by
   unfold «基準日»; infer_instance
 
 /-- 第一項・第二十七条第一項第一号: 基準日の翌日から起算して五十日を経過する日。 -/
-@[provision "18_3/1"]
+@[provision "18_3/1", term "基準日の翌日から起算して五十日を経過" en "the lapse of fifty days counted from the day after the reference date"]
 def «五十日を経過する日» (d : Date) : Date := Period.endFrom (d.addDays 1) (.days 50)
 
 /-! ## 受託者と供託委託契約 -/
 
 /-- 第四項: 経済産業大臣の指定する者（第三十五条の四第一項の申請による指定を受けた者）。 -/
-@[provision "18_3/4"]
+@[provision "18_3/4", term "経済産業大臣の指定する者" en "person designated by the Minister of Economy, Trade and Industry"]
 def «経済産業大臣の指定する者» (w : «第十八条の三の事実») («受託者» : Ref «民法».«人») : Prop :=
   (w.«第十八条の三_経済産業大臣の指定を受けた日» «受託者»).isSome = true
 
@@ -156,7 +156,7 @@ instance (w : «第十八条の三の事実») (p : Ref «民法».«人») : De
 
 /-- 第四項: 銀行その他政令で定める金融機関又は経済産業大臣の指定する者でなければ、供託委託契約の受託者と
 なることができない。その者は受託者となることができる（銀行であるかは銀行法第二条第一項による。）。 -/
-@[provision "18_3/4"]
+@[provision "18_3/4", term "銀行その他政令で定める金融機関又は経済産業大臣の指定する者" en "a bank or other financial institution specified by Cabinet Order, or a person designated by the Minister of Economy, Trade and Industry"]
 def «第四項_受託者となることができる» (w : «第十八条の三の事実») («受託者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «受託者» ∨ «政令で定める金融機関» w «受託者» ∨
     «経済産業大臣の指定する者» w «受託者»
@@ -167,7 +167,7 @@ instance (w : «第十八条の三の事実») (p : Ref «民法».«人») :
 
 /-- 第三項: 前受金保全措置として締結する前受業務保証金供託委託契約は、…受託者が委託者のために委託額に
 相当する額の前受業務保証金を供託することを約する契約とする。 -/
-@[provision "18_3/3", term "前受業務保証金供託委託契約" en "advance-payment business security deposit entrustment contract"]
+@[provision "18_3/3", term "前受金保全措置として締結する前受業務保証金供託委託契約は、次条第一項の規定による届出の翌日以降次の基準日の翌日から起算して五十日を経過する日（その日前に当該次の基準日に係る基準額について同項の規定による届出があつたときは、その届出の日）までの間に、委託者たる許可割賦販売業者が第二十七条第一項各号の一に該当することとなつた場合又は受託者が第二十条の三第三項の規定による指示を受けた場合において、受託者が委託者のために委託額に相当する額の前受業務保証金を供託することを約する契約とする" en "the advance-payment business security deposit entrustment contract concluded as a measure to secure advance payments is a contract under which the trustee promises to deposit for the entrusting party the deposit equal to the entrusted amount where, during the stated period, the entrusting seller falls under Article 27(1) or the trustee receives an instruction under Article 20-3(3)"]
 def «前受業務保証金供託委託契約» (w : «第十八条の三の事実») («契約» : Ref «第十八条の三の供託委託契約») :
     Prop :=
   w.«第十八条の三_第三項の場合に委託額に相当する前受業務保証金を供託することを約する» «契約» = true
@@ -178,7 +178,7 @@ instance (w : «第十八条の三の事実») (k : Ref «第十八条の三の�
 
 /-- 第四項: 前項の前受業務保証金供託委託契約（以下単に「供託委託契約」という。）で、受託者が受託者と
 なることができる者であるもの。 -/
-@[provision "18_3/4", term "供託委託契約" en "deposit entrustment contract"]
+@[provision "18_3/4", term "銀行その他政令で定める金融機関又は経済産業大臣の指定する者でなければ、前項の前受業務保証金供託委託契約（以下単に「供託委託契約」という。）の受託者となることができない" en "no one other than a bank or other financial institution specified by Cabinet Order or a person designated by the Minister of Economy, Trade and Industry may be the trustee of the deposit entrustment contract"]
 def «有効な供託委託契約» (w : «第十八条の三の事実») («契約» : Ref «第十八条の三の供託委託契約») : Prop :=
   «前受業務保証金供託委託契約» w «契約» ∧ «第四項_受託者となることができる» w (w.«第十八条の三_受託者» «契約»)
 
@@ -190,14 +190,14 @@ instance (w : «第十八条の三の事実») (k : Ref «第十八条の三の�
 
 /-- 第五項: 第十七条第二項の規定は、前受金保全措置として前受業務保証金を供託する場合に準用する。供託物に
 より前受業務保証金に充てた額（有価証券は経済産業省令で定めるものに限り、省令で定めるところによる額）。 -/
-@[provision "18_3/5", applies "17/2" reading "営業保証金" "前受業務保証金"]
+@[provision "18_3/5", applies "17/2" reading "営業保証金" "前受業務保証金", term "これに充てることができる" en "may be appropriated to it (amount appropriated by the deposited property)"]
 def «第五項_第十七条第二項の準用» (w : «第十七条».«第十七条の事実») (ms : List (Ref «第十七条».«供託物»)) :
     Nat :=
   «第十七条».«供託物により充てた額» w ms
 
 /-- 第五項: 第十六条第一項の規定は、前受金保全措置として前受業務保証金を供託する場合に準用する。前受業務保証金
 を主たる営業所のもよりの供託所に供託した。 -/
-@[provision "18_3/5", applies "16/1" reading "営業保証金" "前受業務保証金"]
+@[provision "18_3/5", applies "16/1" reading "営業保証金" "前受業務保証金", term "前受業務保証金を主たる営業所のもよりの供託所に供託" en "deposit the advance-payment business security deposit at the deposit office nearest to the principal business office"]
 def «第五項_第十六条第一項の準用» (w : «第十六条».«第十六条の事実») («供託» : Ref «第十六条».«営業保証金の供託») :
     Prop :=
   «第十六条».«第一項_もよりの供託所への供託» w «供託»
@@ -209,13 +209,13 @@ instance (w : «第十六条».«第十六条の事実») (k : Ref «第十六�
 /-! ## 基準額と前受金保全措置 -/
 
 /-- 第一項: 当該基準日における第十七条第一項に規定する営業保証金の額（基準日の状況の営業所・代理店による。）。 -/
-@[provision "18_3/1"]
+@[provision "18_3/1", term "当該基準日における第十七条第一項に規定する営業保証金の額" en "the amount of the business security deposit under Article 17(1) as of that reference date"]
 def «基準日における営業保証金の額» («基準日における状況» : «第十七条».«第十七条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Nat :=
   «第十七条».«営業保証金の額» «基準日における状況» «許可割賦販売業者»
 
 /-- 第一項: 前受金の合計額の二分の一に相当する額が当該基準日における営業保証金の額をこえる。 -/
-@[provision "18_3/1"]
+@[provision "18_3/1", term "前払式割賦販売の契約を締結している者から基準日までにその契約に係る商品の代金の全部又は一部として受領した前受金の合計額の二分の一に相当する額が当該基準日における第十七条第一項に規定する営業保証金の額をこえるときは" en "where one half of the total advance payments received exceeds the amount of the business security deposit as of that reference date"]
 def «前受金の二分の一が営業保証金の額をこえる» («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の三の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
@@ -228,7 +228,7 @@ instance («基準日» : Date) (s : «第十七条».«第十七条の事実»)
 
 /-- 第二項: 前受金の合計額の二分の一に相当する額から当該基準日における第十七条第一項に規定する営業保証金
 の額を差し引いた額に相当する額（以下「基準額」という。）。負となるときは零。 -/
-@[provision "18_3/2", term "基準額" en "reference amount"]
+@[provision "18_3/2", term "基準日において前払式割賦販売の契約を締結している者から当該基準日までにその契約に係る商品の代金の全部又は一部として受領した前受金の合計額の二分の一に相当する額から当該基準日における第十七条第一項に規定する営業保証金の額を差し引いた額に相当する額（以下「基準額」という" en "the amount equal to one half of the total advance payments received minus the business security deposit as of that reference date (hereinafter \"reference amount\")"]
 def «基準額» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の三の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Rat :=
   max 0 (((w.«第十八条の三_前受金の合計額» «許可割賦販売業者» «基準日» : Nat) : Rat) / 2 -
@@ -236,7 +236,7 @@ def «基準額» («基準日» : Date) («基準日における状況» : «�
 
 /-- 第二項: 一の前受業務保証金の供託により債務の弁済に充てることができる額（第五項で準用する第十六条第一項の
 供託所への供託に限り、第十七条第二項による額）。 -/
-@[provision "18_3/2"]
+@[provision "18_3/5", term "第十六条第一項及び第十七条第二項の規定は、前受金保全措置として前受業務保証金を供託する場合に準用する" en "Article 16(1) and Article 17(2) apply mutatis mutandis where the advance-payment business security deposit is deposited as a measure to secure advance payments"]
 def «前受業務保証金の供託により充てることができる額» (w : «第十八条の三の事実»)
     («供託» : Ref «第十六条».«営業保証金の供託») : Nat :=
   if «第五項_第十六条第一項の準用» w.«to第十六条の事実» «供託» then
@@ -244,14 +244,14 @@ def «前受業務保証金の供託により充てることができる額» (w
   else 0
 
 /-- 第二項: 一の供託委託契約により債務の弁済に充てることができる額（有効な供託委託契約の委託額）。 -/
-@[provision "18_3/2"]
+@[provision "18_3/3", term "委託額に相当する額" en "an amount equal to the entrusted amount"]
 def «供託委託契約により充てることができる額» (w : «第十八条の三の事実»)
     («契約» : Ref «第十八条の三の供託委託契約») : Nat :=
   if «有効な供託委託契約» w «契約» then w.«第十八条の三_委託額» «契約» else 0
 
 /-- 第二項: 「日」までに当該基準日に係る基準額について講じた措置（供託の日・契約を締結した日が「日」以前の
 もの）により債務の弁済に充てることができる額の合計。 -/
-@[provision "18_3/2"]
+@[provision "18_3/2", term "その契約によつて生じた債務の弁済に充てることができる" en "can be appropriated to the performance of obligations arising from those contracts (the amount)"]
 def «措置により充てることができる額» («日» : Date) («基準日» : Date) (w : «第十八条の三の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Nat :=
   (((w.«第十八条の三_前受業務保証金の供託» «許可割賦販売業者» «基準日»).filter
@@ -265,7 +265,7 @@ def «措置により充てることができる額» («日» : Date) («基準
 により、許可割賦販売業者が…基準額をその契約によつて生じた債務の弁済に充てることができるものとする。
 「日」までに講じた措置により基準額を弁済に充てることができる。
 （充てることができる額の合計が基準額以上であることを、二倍して整数で比較する: 2 ×（合計 + 営業保証金の額）≥ 前受金の合計額。） -/
-@[provision "18_3/2", term "前受金保全措置" en "measures to secure advance payments"]
+@[provision "18_3/2", term "前受金保全措置は、前受業務保証金の供託又は前受業務保証金供託委託契約の締結であつて、その措置により、許可割賦販売業者が、基準日において前払式割賦販売の契約を締結している者から当該基準日までにその契約に係る商品の代金の全部又は一部として受領した前受金の合計額の二分の一に相当する額から当該基準日における第十七条第一項に規定する営業保証金の額を差し引いた額に相当する額（以下「基準額」という。）をその契約によつて生じた債務の弁済に充てることができるものとする" en "measures to secure advance payments are the deposit of the advance-payment business security deposit or the conclusion of a deposit entrustment contract by which the seller can appropriate the reference amount to the performance of obligations arising from prepaid instalment sale contracts"]
 def «前受金保全措置を講じた» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の三の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   w.«第十八条の三_前受金の合計額» «許可割賦販売業者» «基準日» ≤
@@ -277,7 +277,7 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
   unfold «前受金保全措置を講じた»; infer_instance
 
 /-- 第二項: 許可割賦販売業者が、「日」までに、当該基準日に係る基準額について前受金保全措置を講じた。 -/
-@[provision "18_3/2"]
+@[provision "18_3/1", term "次項の前受金保全措置を講じ" en "has taken the measures to secure advance payments under the following paragraph"]
 def «許可割賦販売業者が前受金保全措置を講じた» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の三の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
@@ -292,7 +292,7 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 
 /-- 第一項: 「日」に新たに契約を締結することについて、前受金保全措置を講じ、次条第一項の規定によりその旨を
 届け出た後である。 -/
-@[provision "18_3/1"]
+@[provision "18_3/1", term "次項の前受金保全措置を講じ、次条第一項の規定によりその旨を経済産業大臣に届け出た後" en "after taking the measures to secure advance payments and notifying the Minister to that effect under Article 18-4(1)"]
 def «措置を講じ届け出た後である» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の三の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
@@ -305,7 +305,7 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 
 /-- 第一項: その業者が営む割賦販売の契約のうち、前払式割賦販売の契約（第八条の適用除外に当たる割賦販売の契約を
 除く。）。 -/
-@[provision "18_3/1", term "新たに前払式割賦販売の契約を締結した" paraphrase "新たに前払式割賦販売の契約を締結" en "concluded a new prepaid installment sale contract"]
+@[provision "18_3/1", term "新たに前払式割賦販売の契約" en "new prepaid instalment sale contract"]
 def «新たに締結した前払式割賦販売の契約» (w : «第十八条の三の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («契約» : Ref «取引») : Prop :=
   «契約» ∈ w.«営む割賦販売の契約» «許可割賦販売業者» ∧
@@ -320,7 +320,7 @@ instance (w : «第十八条の三の事実») (p : Ref «民法».«人») (t :
 第十七条第一項に規定する営業保証金の額をこえるときは、次項の前受金保全措置を講じ、次条第一項の規定により
 その旨を経済産業大臣に届け出た後でなければ、基準日の翌日から起算して五十日を経過した日以後においては、
 新たに前払式割賦販売の契約を締結してはならない。その契約を、この禁止に違反して締結した。 -/
-@[provision "18_3/1"]
+@[provision "18_3/1", term "許可割賦販売業者は、毎年三月三十一日及び九月三十日（以下これらの日を「基準日」という。）において前払式割賦販売の契約を締結している者から基準日までにその契約に係る商品の代金の全部又は一部として受領した前受金の合計額の二分の一に相当する額が当該基準日における第十七条第一項に規定する営業保証金の額をこえるときは、次項の前受金保全措置を講じ、次条第一項の規定によりその旨を経済産業大臣に届け出た後でなければ、基準日の翌日から起算して五十日を経過した日以後においては、新たに前払式割賦販売の契約を締結してはならない" en "a licensed instalment seller whose half of advance payments received exceeds the business security deposit as of a reference date shall not conclude new prepaid instalment sale contracts on or after the fiftieth day counted from the day after the reference date unless it has taken the measures and notified the Minister"]
 def «第一項の禁止に違反して締結した» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の三の事実») («許可割賦販売業者» : Ref «民法».«人») («契約» : Ref «取引») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
@@ -338,7 +338,7 @@ instance («基準日» : Date) (s : «第十七条».«第十七条の事実»)
 
 /-- 第一項: 許可割賦販売業者が、その基準日について、前受金保全措置を講じ届け出た後でなければ新たに前払式割賦
 販売の契約を締結してはならないとの禁止に違反して、いずれかの契約を締結した。 -/
-@[provision "18_3/1", term "前受金保全措置を講じない新規契約の禁止" paraphrase "新たに前払式割賦販売の契約を締結してはならない" en "prohibition of new contracts without measures to secure advance payments"]
+@[provision "18_3/1", term "新たに前払式割賦販売の契約を締結してはならない" en "shall not conclude new prepaid instalment sale contracts (some contract was concluded in breach)"]
 def «第一項の禁止に違反する» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の三の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«営む割賦販売の契約» «許可割賦販売業者»,

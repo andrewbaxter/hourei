@@ -33,15 +33,15 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 第五十二条の七十七の事実）。 -/
 @[provision "67/1", situation]
 structure «第六十七条の事実» extends «第五十二条の六十の二十七の事実», «第五十二条の六十一の二十一の事実»,
-    «名称の使用制限の事実»
+    «第五十二条の七十七の事実»
 
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 第五十二条の六十の二十七第二項又は第五十二条の六十一の二十一第二項の規定に違反して、その名称中に
 認定電子決済等取扱事業者協会又は認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用した者。 -/
-@[provision "67/1/1", term "誤認されるおそれのある文字の使用"
-    paraphrase "認定電子決済等取扱事業者協会又は認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用した"
-    en "use of characters likely to be mistaken for a certified association"]
+@[provision "67/1/1",
+    term "第五十二条の六十の二十七第二項又は第五十二条の六十一の二十一第二項の規定に違反して、その名称中に認定電子決済等取扱事業者協会又は認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用した者"
+    en "person who, in violation of Article 52-60-27(2) or 52-61-21(2), has used in its name characters likely to be mistaken for a certified electronic payment handling or agency service providers association"]
 def «第六十七条第一項第一号に該当する» (w : «第六十七条の事実») («該当する者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の二十七第二項違反» w.«to第五十二条の六十の二十七の事実» «該当する者» ∨
   «第五十二条の六十一の二十一第二項違反» w.«to第五十二条の六十一の二十一の事実» «該当する者»
@@ -51,9 +51,11 @@ instance (w : «第六十七条の事実») (p : Ref «民法».«人») : Decid
 
 /-- 第一項第二号: 第五十二条の七十七の規定に違反してその名称又は商号中に指定紛争解決機関と誤認されるおそれのある
 文字を使用した者。 -/
-@[provision "67/1/2"]
+@[provision "67/1/2",
+    term "第五十二条の七十七の規定に違反してその名称又は商号中に指定紛争解決機関と誤認されるおそれのある文字を使用した者"
+    en "person who, in violation of Article 52-77, has used in its name or trade name characters likely to be mistaken for a designated dispute resolution organization"]
 def «第六十七条第一項第二号に該当する» (w : «第六十七条の事実») («該当する者» : Ref «民法».«人») : Prop :=
-  «第五十二条の七十七違反» w.«to名称の使用制限の事実» «該当する者»
+  «第五十二条の七十七違反» w.«to第五十二条の七十七の事実» «該当する者»
 
 instance (w : «第六十七条の事実») (p : Ref «民法».«人») : Decidable («第六十七条第一項第二号に該当する» w p) := by
   unfold «第六十七条第一項第二号に該当する»; infer_instance
@@ -61,8 +63,8 @@ instance (w : «第六十七条の事実») (p : Ref «民法».«人») : Decid
 /-! ## 第一項 過料 -/
 
 /-- 第一項: 次の各号のいずれかに該当する者である。 -/
-@[provision "67/1", term "第六十七条の過料に該当する者" paraphrase "十万円以下の過料に処する"
-    en "person subject to a non-penal fine under Article 67"]
+@[provision "67/1", term "次の各号のいずれかに該当する者"
+    en "person who falls under any of the following items"]
 def «第六十七条第一項に該当する» (w : «第六十七条の事実») («該当する者» : Ref «民法».«人») : Prop :=
   «第六十七条第一項第一号に該当する» w «該当する者» ∨ «第六十七条第一項第二号に該当する» w «該当する者»
 
@@ -70,11 +72,12 @@ instance (w : «第六十七条の事実») (p : Ref «民法».«人») : Decid
   unfold «第六十七条第一項に該当する»; infer_instance
 
 /-- 第一項: 十万円以下の過料の上限額。 -/
-@[provision "67/1"]
+@[provision "67/1", term "十万円以下の過料" en "non-penal fine of not more than 100,000 yen"]
 def «第六十七条の過料の上限額» : Nat := 100000
 
 /-- 第一項: 次の各号のいずれかに該当する者は、十万円以下の過料に処する。該当しなければ none。 -/
-@[provision "67/1"]
+@[provision "67/1", term "次の各号のいずれかに該当する者は、十万円以下の過料に処する"
+    en "a person who falls under any of the following items is punished by a non-penal fine of not more than 100,000 yen"]
 def «第六十七条第一項の過料» (w : «第六十七条の事実») («該当する者» : Ref «民法».«人») : Option Sanction :=
   if «第六十七条第一項に該当する» w «該当する者» then some (.administrativeFine «第六十七条の過料の上限額») else none
 

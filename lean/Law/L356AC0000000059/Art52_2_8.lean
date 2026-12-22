@@ -47,8 +47,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 外国銀行代理銀行に対し、その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）
 の業務又は財産の状況に関する報告又は資料の提出を求める権限。 -/
-@[provision "52_2_8/1", term "報告又は資料の提出を求める" context "外国銀行代理銀行"
-    paraphrase "報告又は資料の提出を求めることができる"
+@[provision "52_2_8/1", term "外国銀行代理銀行に対し、その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出を求めることができる"
     en "authority to request reports or materials from a foreign bank agency bank"]
 def «第五十二条の二の八の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の二の八の報告又は資料の提出の求め"
@@ -56,7 +55,7 @@ def «第五十二条の二の八の報告又は資料の提出の求めの権�
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣がする一の報告又は資料の提出の求め。 -/
-@[provision "52_2_8/1", entity]
+@[provision "52_2_8/1", term "報告又は資料の提出" en "request for reports or materials", entity]
 structure «第五十二条の二の八の報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
@@ -76,8 +75,10 @@ structure «第五十二条の二の八の事実» extends «第五十二条の�
   /-- 銀行法施行令第十四条の七: その者が所属外国銀行と政令で定める特殊の関係のある者に該当するか（委任事項）。 -/
   «所属外国銀行と政令で定める特殊の関係のある者に該当する» :
     («所属外国銀行» : Ref «民法».«人») → («特殊の関係のある者» : Ref «民法».«人») → Bool
-attribute [provision "52_2_8/1", term "業務又は財産の状況が求められる者" paraphrase "その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）" en "person whose business or financial condition is requested"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_状況が求められる者»
-attribute [provision "52_2_8/1", term "業務又は財産の状況に関する報告又は資料の提出の求めである" paraphrase "業務又は財産の状況に関する報告又は資料の提出" en "is a request for reports or materials on the business or financial condition"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_求めが業務又は財産の状況に関する報告又は資料の提出である»
+attribute [provision "52_2_8/1", term "その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況" en "its principal foreign bank (including persons in a special relationship with it) whose business or financial condition is requested (the person)"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_状況が求められる者»
+attribute [provision "52_2_8/1", term "その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出" en "reports or materials concerning the business or financial condition (whether the request is for them)"] «銀行法».«第五十二条の二の八の事実».«第五十二条の二の八_求めが業務又は財産の状況に関する報告又は資料の提出である»
+attribute [provision "52_2_8/1", term "外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認める" actor "内閣総理大臣" en "finds it necessary to ensure the sound and appropriate operation of foreign bank agency services" status "open"] «銀行法».«第五十二条の二の八の事実».«外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めた»
+attribute [provision "52_2_8/1", term "当該所属外国銀行と政令で定める特殊の関係のある者" en "person having a special relationship with the principal foreign bank specified by Cabinet Order (whether the person is one)" status "delegated"] «銀行法».«第五十二条の二の八の事実».«所属外国銀行と政令で定める特殊の関係のある者に該当する»
 
 /-! ## 第一項 -/
 
@@ -111,7 +112,8 @@ instance (w : «第五十二条の二の八の事実») (r : Ref «第五十二�
 
 /-- 第一項: 求めにより状況が求められる者が、外国銀行代理業務 u に係るその所属外国銀行（当該所属外国銀行と政令で
 定める特殊の関係のある者を含む。）である。 -/
-@[provision "52_2_8/1"]
+@[provision "52_2_8/1", term "その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）"
+    en "its principal foreign bank (including persons having a special relationship with it specified by Cabinet Order)"]
 def «第五十二条の二の八_所属外国銀行等» (w : «第五十二条の二の八の事実») («所属外国銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («求め» : Ref «第五十二条の二の八の報告又は資料の提出の求め») : Prop :=
   «第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務» «所属外国銀行» ∧
@@ -127,7 +129,8 @@ instance (w : «第五十二条の二の八の事実») (f : Ref «民法».«�
 /-- 第一項: 内閣総理大臣は、外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めるときは、外国銀行
 代理銀行に対し、その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況
 に関する報告又は資料の提出を求めることができる。 -/
-@[provision "52_2_8/1", term "所属外国銀行に関する報告又は資料の提出の求め" paraphrase "報告又は資料の提出を求めることができる" en "request to a foreign bank agency bank for reports or materials on its principal foreign bank"]
+@[provision "52_2_8/1", term "内閣総理大臣は、外国銀行代理業務の健全かつ適切な運営を確保するため必要があると認めるときは、外国銀行代理銀行に対し、その所属外国銀行（当該所属外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出を求めることができる"
+    en "the Prime Minister may, when finding it necessary to ensure the sound and appropriate operation of foreign bank agency services, request a foreign bank agency bank to submit reports or materials concerning the business or financial condition of its principal foreign bank (including persons in a special relationship with it)"]
 def «第五十二条の二の八_報告又は資料の提出を求めることができる» (w : «第五十二条の二の八の事実»)
     («外国銀行代理銀行» «所属外国銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («求め» : Ref «第五十二条の二の八の報告又は資料の提出の求め») : Prop :=
@@ -143,7 +146,7 @@ instance (w : «第五十二条の二の八の事実») (b f : Ref «民法».«
 
 /-- 第一項・第五十九条: 外国銀行代理銀行に対する報告又は資料の提出の求めをする行政機関（内閣総理大臣の権限を、
 第五十九条の委任により行う行政機関）。 -/
-@[provision "52_2_8/1"]
+@[provision "52_2_8/1", term "内閣総理大臣" en "the Prime Minister (organ making the request, under Article 59)"]
 def «第五十二条の二の八の求めをする行政機関» (w : «第五十二条の二の八の事実») («外国銀行代理銀行» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の二の八の報告又は資料の提出の求めの権限» «外国銀行代理銀行»

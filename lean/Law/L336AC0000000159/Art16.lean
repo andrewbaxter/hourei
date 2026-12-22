@@ -41,13 +41,13 @@ namespace «第十六条»
 /-! ## 事実 -/
 
 /-- 一の営業保証金の供託。 -/
-@[provision "16/1", entity]
+@[provision "16/1", term "供託" en "deposit", entity]
 structure «営業保証金の供託» where
   deriving Repr, DecidableEq
 
 /-- 第十六条の判断に必要な、許可割賦販売業者とその営業保証金の供託・届出・営業の開始に関する事実（人ごと、
 供託ごと）。 -/
-@[provision "16/1", situation]
+@[provision "16", situation]
 structure «第十六条の事実» extends «前払式割賦販売の事実», «第十七条».«第十七条の事実»,
     «第四十八条の権限の事実» where
   /-- 第一項: その者がした営業保証金の供託（すべて）。 -/
@@ -64,24 +64,23 @@ structure «第十六条の事実» extends «前払式割賦販売の事実», 
   «第十六条_供託書の写しを添附した» : Ref «民法».«人» → Bool
   /-- 第三項: 前払式割賦販売の営業を開始した日（開始していなければ none）。 -/
   «第十六条_営業を開始した日» : Ref «民法».«人» → Option Date
-attribute [provision "16/1", term "営業保証金の供託" context "した供託" paraphrase "供託所に供託しなければならない" en "deposits of the business security deposit made"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_した供託»
-attribute [provision "16/1", term "供託の日" paraphrase "供託所に供託しなければならない" en "date of the deposit"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託の日»
+attribute [provision "16/1", term "許可割賦販売業者は、営業保証金を主たる営業所のもよりの供託所に供託" en "deposits made by the permitted operator (of the business security deposit)"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_した供託»
+attribute [provision "16/1", term "供託" en "date of depositing"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託の日»
+attribute [provision "16/1", term "主たる営業所のもよりの供託所に供託" en "deposited at the deposit office nearest to the principal business office"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_主たる営業所のもよりの供託所に供託した»
 attribute [provision "16/2", term "供託物" en "deposited property"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託物»
-attribute [provision "16/1", term "主たる営業所のもよりの供託所に供託した" paraphrase "主たる営業所のもよりの供託所に供託しなければならない" en "has made the deposit at the deposit office nearest to its principal business office"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_主たる営業所のもよりの供託所に供託した»
-attribute [provision "16/2", term "営業保証金の供託の届出の日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notifying the deposit of the business security deposit"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業保証金の供託の届出の日»
-attribute [provision "16/2", term "供託書の写しを添附した" paraphrase "供託物受入れの記載のある供託書の写しを添附して" en "has attached a copy of the deposit certificate stating the receipt of the deposited property"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託書の写しを添附した»
-attribute [provision "16/3", term "営業を開始した日" paraphrase "前払式割賦販売の営業を開始して" en "date of commencing business"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業を開始した日»
+attribute [provision "16/2", term "その旨を経済産業大臣に届け出" en "date of notifying the Minister of Economy, Trade and Industry thereof"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業保証金の供託の届出の日»
+attribute [provision "16/2", term "供託物受入れの記載のある供託書の写しを添附し" en "has attached a copy of the deposit certificate stating the receipt of the deposited property"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託書の写しを添附した»
+attribute [provision "16/3", term "前払式割賦販売の営業を開始し" en "date of commencing the prepaid installment sale business"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業を開始した日»
 
 /-- 第二項: 営業保証金の供託の届出を受ける経済産業大臣の権限。 -/
-@[provision "16/2", term "届出を受理する権限" context "営業保証金の供託"
-    paraphrase "その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of the deposit of the business security deposit"]
+@[provision "16/2", term "経済産業大臣"
+    en "Minister of Economy, Trade and Industry (authority to receive the notification of the deposit)"]
 def «第十六条第二項の届出の受理の権限» : Ref «第四十八条の権限» := named% "割賦販売法第十六条第二項の届出の受理"
 
 /-! ## 第一項 -/
 
 /-- 第一項: 主たる営業所のもよりの供託所に供託した。 -/
-@[provision "16/1"]
+@[provision "16/1", term "主たる営業所のもよりの供託所に供託" en "deposit at the deposit office nearest to the principal business office"]
 def «第一項_もよりの供託所への供託» (w : «第十六条の事実») («供託» : Ref «営業保証金の供託») : Prop :=
   w.«第十六条_主たる営業所のもよりの供託所に供託した» «供託» = true
 
@@ -89,23 +88,16 @@ instance (w : «第十六条の事実») (k : Ref «営業保証金の供託») 
     Decidable («第一項_もよりの供託所への供託» w k) := by
   unfold «第一項_もよりの供託所への供託»; infer_instance
 
-/-- 第一項: 「日」までにその者が主たる営業所のもよりの供託所にした供託により営業保証金に充てた額の合計
-（第十七条第二項）。 -/
-@[provision "16/1"]
-def «営業保証金として供託した額» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
-    Nat :=
-  (((w.«第十六条_した供託» «許可割賦販売業者»).filter
-      (fun k => decide (w.«第十六条_供託の日» k ≤ «日» ∧ «第一項_もよりの供託所への供託» w k))).map
-    (fun k => «第十七条».«供託物により充てた額» w.«to第十七条の事実» (w.«第十六条_供託物» k))).sum
-
-/-- 第一項: 許可割賦販売業者が、「日」までに、営業保証金（第十七条第一項の額）を主たる営業所のもよりの供託所に
-供託した。 -/
-@[provision "16/1"]
+/-- 第二項: 許可割賦販売業者が、「日」までに、営業保証金（第十七条第一項の額）を供託した（主たる営業所のもよりの
+供託所にした供託により充てた額（第十七条第二項）の合計が営業保証金の額以上である。）。 -/
+@[provision "16/2", term "営業保証金を供託した" en "has deposited the business security deposit"]
 def «営業保証金を供託した» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   «第十七条».«営業保証金の額» w.«to第十七条の事実» «許可割賦販売業者» ≤
-    «営業保証金として供託した額» «日» w «許可割賦販売業者»
+    (((w.«第十六条_した供託» «許可割賦販売業者»).filter
+        (fun k => decide (w.«第十六条_供託の日» k ≤ «日» ∧ «第一項_もよりの供託所への供託» w k))).map
+      (fun k => «第十七条».«供託物により充てた額» w.«to第十七条の事実» (w.«第十六条_供託物» k))).sum
 
 instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«人») :
     Decidable («営業保証金を供託した» «日» w p) := by
@@ -113,7 +105,7 @@ instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«
 
 /-- 第一項: 許可割賦販売業者は、営業保証金を主たる営業所のもよりの供託所に供託しなければならない（期限の定めは
 ない。特定の者に対して負うものではない。）。 -/
-@[provision "16/1", term "営業保証金の供託" paraphrase "営業保証金を主たる営業所のもよりの供託所に供託しなければならない" en "deposit of the business security deposit"]
+@[provision "16/1", term "許可割賦販売業者は、営業保証金を主たる営業所のもよりの供託所に供託しなければならない" en "a permitted installment sale business operator shall deposit the business security deposit at the deposit office nearest to its principal business office"]
 def «第一項の義務» (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» then
@@ -122,20 +114,20 @@ def «第一項の義務» (w : «第十六条の事実») («許可割賦販売
 
 /-- 第一項の義務が生じたときは、「日」までに営業保証金を供託した。 -/
 @[provision "16/1"]
-def «第一項の義務を履行した» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
+def «第一項の義務を満たす» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   ∀ _d ∈ («第一項の義務» w «許可割賦販売業者»).toList, «営業保証金を供託した» «日» w «許可割賦販売業者»
 
 instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«人») :
-    Decidable («第一項の義務を履行した» «日» w p) := by
-  unfold «第一項の義務を履行した»; infer_instance
+    Decidable («第一項の義務を満たす» «日» w p) := by
+  unfold «第一項の義務を満たす»; infer_instance
 
 /-! ## 第二項 -/
 
 /-- 第二項: 許可割賦販売業者は、営業保証金を供託したときは、供託物受入れの記載のある供託書の写しを添附して、
 その旨を経済産業大臣に届け出なければならない（期限の定めはない。届出を受ける権限を第四十八条により行使する
 行政機関に対して負う。）。 -/
-@[provision "16/2", term "営業保証金の供託の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of the deposit of the business security deposit"]
+@[provision "16/2", term "許可割賦販売業者は、営業保証金を供託したときは、供託物受入れの記載のある供託書の写しを添附して、その旨を経済産業大臣に届け出なければならない" en "a permitted installment sale business operator that has deposited the business security deposit shall notify the Minister of Economy, Trade and Industry, attaching a copy of the deposit certificate"]
 def «第二項の義務» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
@@ -146,8 +138,8 @@ def «第二項の義務» («日» : Date) (w : «第十六条の事実») («�
            deadline := .continuing }
   else none
 
-/-- 第二項: 「日」までに、営業保証金を供託した後、供託書の写しを添附して届出をした。 -/
-@[provision "16/2"]
+/-- 第三項: 「日」までに、前項の規定による届出（営業保証金を供託した後、供託書の写しを添附してした届出）をした。 -/
+@[provision "16/3", term "前項の規定による届出をした" en "has made the notification under the preceding paragraph"]
 def «第二項の届出をした» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   ∃ f ∈ (w.«第十六条_営業保証金の供託の届出の日» «許可割賦販売業者»).toList,
@@ -159,7 +151,7 @@ instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«
   unfold «第二項の届出をした»; infer_instance
 
 /-- 第二項の義務が生じたときは、「日」までに届出をした。 -/
-@[provision "16/2"]
+@[provision "16/2", term "供託物受入れの記載のある供託書の写しを添附して、その旨を経済産業大臣に届け出" en "notified the Minister, attaching a copy of the deposit certificate"]
 def «第二項の義務を履行した» («日» : Date) (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   ∀ _d ∈ («第二項の義務» «日» w «許可割賦販売業者»).toList, «第二項の届出をした» «日» w «許可割賦販売業者»
@@ -172,7 +164,7 @@ instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«
 
 /-- 第三項: 許可割賦販売業者は、前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始しては
 ならない。営業を開始した日に、その届出をした後でなかつた（第二十三条第二項第一号）。 -/
-@[provision "16/3", term "営業保証金の供託の届出前の営業開始の禁止" paraphrase "前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "prohibition of commencing business before notifying the deposit"]
+@[provision "16/3", term "許可割賦販売業者は、前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "a permitted installment sale business operator shall not commence prepaid installment sale business until after making the notification under the preceding paragraph"]
 def «第三項の規定に違反して営業を開始した» (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧

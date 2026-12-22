@@ -40,8 +40,8 @@ import Law.L357M50000040010.Art34_53
   ので、本条には置かない（同じ委任事項を二度問わないため。）。
 * 「不当に」（第一号〜第三号）と第四号の「違反するおそれ」は判断を要する事項（open）とする。第二号・第四号の事実は
   本条の事実とする。
-* `«第三十四条の二の四十四を適用した第五十二条の二の十の禁止行為に該当する»` は、法第五十二条の二の十の委任事項の
-  事実を本条の判断で置き換えた状況で、準用される法第五十二条の四十五を適用する。
+* 法第五十二条の二の十の委任事項には `defines` で答える。委任事項の事実を本条の判断で置き換えて準用される
+  法第五十二条の四十五を適用する当てはめは、本文に文言がないのでテストに置く。
 -/
 
 
@@ -65,6 +65,8 @@ structure «第三十四条の二の四十四の事実» extends «第五十二�
   があるか（判断を要する事項）。 -/
   «第三十四条の二の四十四_所属外国銀行の行為が法令等に違反し又は違反するおそれがある» :
     Ref «第五十二条の四十五の行為» → Bool
+attribute [provision "34_2_44/1/2", term "外国銀行代理銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える" en "unjustly using its superior bargaining position as a foreign bank agency bank to cause a disadvantage in the terms or performance of a transaction"] «銀行法施行規則».«第三十四条の二の四十四の事実».«第三十四条の二の四十四_外国銀行代理銀行としての優越的地位を不当に利用して不利益を与えた»
+attribute [provision "34_2_44/1/4", term "法令等（外国の法令等を含む。）に違反し、又は違反するおそれのある所属外国銀行の行為" en "an act of the affiliated foreign bank that violates or is likely to violate laws and regulations (including foreign ones)"] «銀行法施行規則».«第三十四条の二の四十四の事実».«第三十四条の二の四十四_所属外国銀行の行為が法令等に違反し又は違反するおそれがある»
 
 /-! ## 外国銀行代理銀行・所属外国銀行 -/
 
@@ -84,7 +86,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 所属外国銀行（法第五十二条の二第一項）の業務に係る契約の締結の代理又は媒介である: 行為が係る代理又は媒介が、
 行為をした外国銀行代理銀行がその外国銀行代理業務として行う、所属外国銀行を本人とする代理又は媒介である。 -/
-@[provision "34_2_44/1"]
+@[provision "34_2_44/1", term "所属外国銀行の業務に係る契約の締結の代理又は媒介"
+    en "acting as agent or intermediary for the conclusion of a contract relating to the business of the affiliated foreign bank"]
 def «第三十四条の二の四十四の所属外国銀行の業務に係る代理又は媒介» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   ∃ u, w.«第五十二条の二の十_行為に係る外国銀行代理業務» (w.«第五十二条の四十五_行為が係る代理又は媒介» x) = some u ∧
@@ -99,8 +102,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第一号・第三号: その事業者が、当該行為をした外国銀行代理銀行の指定する事業者である（本府令第三十四条の五十三の
 事実「自己の指定する事業者」を、行為をした外国銀行代理銀行について読む。）。 -/
-@[provision "34_2_44/1/1", term "取引の相手方が外国銀行代理銀行の指定する事業者である" paraphrase "自己の指定する事業者"
-    en "the counterparty of the tied transaction is a business operator designated by the foreign bank agency bank"]
+@[provision "34_2_44/1/1", term "自己の指定する事業者"
+    en "a business operator designated by itself"]
 def «第三十四条の二の四十四_外国銀行代理銀行の指定する事業者» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») («事業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の五十三_銀行代理業者の指定する事業者である» (w.«第五十二条の四十五_行為をした者» x) «事業者» = true
@@ -111,8 +114,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第一号・第三号: 抱合せに係る取引の相手方が、自己（当該行為をした外国銀行代理銀行）又は自己の指定する事業者で
 ある。 -/
-@[provision "34_2_44/1/1", term "抱合せに係る取引の相手方" paraphrase "自己又は自己の指定する事業者"
-    en "counterparty of the tied transaction"]
+@[provision "34_2_44/1/1", term "自己又は自己の指定する事業者"
+    en "itself or a business operator designated by itself"]
 def «抱合せの相手方が自己又は自己の指定する事業者» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») («事業者» : Ref «民法».«人») : Prop :=
   «事業者» = w.«第五十二条の四十五_行為をした者» x ∨
@@ -124,8 +127,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第一号: 顧客に対し、自己又は自己の指定する事業者と取引を行うことを条件とした（条件とした取引に係る業務を営む
 者のいずれかが、自己又は自己の指定する事業者である。）。 -/
-@[provision "34_2_44/1/1", term "抱合せの態様" paraphrase "自己又は自己の指定する事業者と取引を行うことを条件として"
-    en "form of the tie-in"]
+@[provision "34_2_44/1/1", term "自己又は自己の指定する事業者と取引を行うことを条件として"
+    en "on the condition that a transaction be carried out with itself or a business operator designated by itself"]
 def «第三十四条の二の四十四_自己又は自己の指定する事業者と取引を行うことを条件とした»
     (w : «第三十四条の二の四十四の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   ∃ q ∈ w.«第五十二条の四十五_条件とした取引に係る業務を営む者» x,
@@ -136,7 +139,7 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
   unfold «第三十四条の二の四十四_自己又は自己の指定する事業者と取引を行うことを条件とした»; infer_instance
 
 /-- 第一号: 不当に（判断を要する事項。取引を行うことを条件として代理又は媒介をすることが不当であるか。）。 -/
-@[provision "34_2_44/1/1", term "不当に" context "外国銀行代理銀行の抱合せ" en "unjustly (tying by foreign bank agency bank)"
+@[provision "34_2_44/1/1", term "不当に" en "unjustly"
     status "open"]
 def «外国銀行代理銀行の抱合せが不当» (w : «第三十四条の二の四十四の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第三十四条の五十三_取引を行うことを条件として代理又は媒介をすることが不当である» x = true
@@ -146,8 +149,7 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
   unfold «外国銀行代理銀行の抱合せが不当»; infer_instance
 
 /-- 第三号: 不当に（判断を要する事項。代理又は媒介を行うことを条件として取引をすることが不当であるか。）。 -/
-@[provision "34_2_44/1/3", term "不当に" context "外国銀行代理銀行の代理又は媒介を条件とする取引"
-    en "unjustly (transactions conditioned on agency by foreign bank agency bank)" status "open"]
+@[provision "34_2_44/1/3", term "不当に" en "unjustly" status "open"]
 def «外国銀行代理銀行の代理又は媒介を条件とする取引が不当» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第三十四条の五十三_代理又は媒介を行うことを条件として取引をすることが不当である» x = true
@@ -160,7 +162,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 又はその密接関係者の営む業務に係る取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の
 代理又は媒介をする行為。顧客の保護に欠けるおそれがないものとして内閣府令で定めるものを除く。）。法第五十二条の二の十
 の定義による。 -/
-@[provision "34_2_44/1/1"]
+@[provision "34_2_44/1/1", term "法第五十条の二の十において準用する法第五十二条の四十五第三号に掲げるもの"
+    en "those listed in Article 52-45(iii) of the Act as applied under Article 52-2-10 (written 50-2-10 in the text)"]
 def «準用第五十二条の四十五第三号に掲げる行為_外国銀行代理銀行» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第五十二条の二の十_第五十二条の四十五第三号の行為» w.«to第五十二条の二の十_禁止行為の事実» x
@@ -174,7 +177,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 /-- 第一号: 顧客に対し、不当に、自己又は自己の指定する事業者と取引を行うことを条件として、所属外国銀行の業務に
 係る契約の締結の代理又は媒介をする行為（法第五十二条の二の十において準用する法第五十二条の四十五第三号に掲げる
 ものを除く。）。 -/
-@[provision "34_2_44/1/1"]
+@[provision "34_2_44/1/1", term "顧客に対し、不当に、自己又は自己の指定する事業者と取引を行うことを条件として、所属外国銀行の業務に係る契約の締結の代理又は媒介をする行為（法第五十条の二の十において準用する法第五十二条の四十五第三号に掲げるものを除く。）"
+    en "acting, on the unjust condition that the customer transact with itself or a business operator it designates, as agent or intermediary for a contract relating to the business of the affiliated foreign bank (excluding acts under Article 52-45(iii) as applied)"]
 def «第三十四条の二の四十四第一号_取引を条件とする代理又は媒介» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   unless'
@@ -189,7 +193,7 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第二号: 外国銀行代理銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を
 与えた（「不当に」は判断を要する。）。 -/
-@[provision "34_2_44/1/2", term "外国銀行代理銀行としての取引上の優越的地位の不当な利用" paraphrase "外国銀行代理銀行としての取引上の優越的地位を不当に利用して" en "abuse of superior bargaining position as a foreign bank agency bank" status "open"]
+@[provision "34_2_44/1/2", term "外国銀行代理銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える" en "unjustly using its superior bargaining position as a foreign bank agency bank to cause a disadvantage in the terms or performance of a transaction" status "open"]
 def «外国銀行代理銀行としての優越的地位の不当な利用» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第三十四条の二の四十四_外国銀行代理銀行としての優越的地位を不当に利用して不利益を与えた» x = true
@@ -200,7 +204,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第二号: 顧客に対し、外国銀行代理銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について
 不利益を与える行為（行為をした者が外国銀行代理銀行であるものに限る。）。 -/
-@[provision "34_2_44/1/2"]
+@[provision "34_2_44/1/2", term "顧客に対し、外国銀行代理銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える行為"
+    en "unjustly using its superior bargaining position as a foreign bank agency bank to cause the customer a disadvantage in the terms or performance of a transaction"]
 def «第三十四条の二の四十四第二号_優越的地位の不当な利用» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第三十四条の二の四十四の外国銀行代理銀行» w x ∧ «外国銀行代理銀行としての優越的地位の不当な利用» w x
@@ -211,7 +216,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第三号: 顧客に対し、不当に、所属外国銀行の業務に係る契約の締結の代理又は媒介を行うことを条件として、自己又は
 自己の指定する事業者と取引をする行為。 -/
-@[provision "34_2_44/1/3"]
+@[provision "34_2_44/1/3", term "顧客に対し、不当に、所属外国銀行の業務に係る契約の締結の代理又は媒介を行うことを条件として、自己又は自己の指定する事業者と取引をする行為"
+    en "transacting, on the unjust condition of acting as agent or intermediary for a contract relating to the business of the affiliated foreign bank, with itself or a business operator it designates"]
 def «第三十四条の二の四十四第三号_代理又は媒介を条件とする取引» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第三十四条の二の四十四の所属外国銀行の業務に係る代理又は媒介» w x ∧
@@ -236,7 +242,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第四号: 法令等（外国の法令等を含む。）に違反し、又は違反するおそれのある所属外国銀行の行為に係る契約の締結の
 代理又は媒介を行う行為。 -/
-@[provision "34_2_44/1/4"]
+@[provision "34_2_44/1/4", term "法令等（外国の法令等を含む。）に違反し、又は違反するおそれのある所属外国銀行の行為に係る契約の締結の代理又は媒介を行う行為"
+    en "acting as agent or intermediary for a contract relating to an act of the affiliated foreign bank that violates or is likely to violate laws and regulations (including foreign ones)"]
 def «第三十四条の二の四十四第四号_法令違反のおそれのある行為に係る代理又は媒介» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第三十四条の二の四十四の所属外国銀行の業務に係る代理又は媒介» w x ∧
@@ -250,7 +257,8 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の四十五第五号に規定する内閣府令で定める行為は、
 次に掲げる行為とする。外国銀行代理銀行の行為がそのいずれかに該当する。 -/
-@[provision "34_2_44/1", term "法第五十二条の二の十において準用する法第五十二条の四十五第五号に規定する内閣府令で定める行為" en "prohibited acts in foreign bank agency services specified by Cabinet Office Ordinance", defines «銀行法».«第五十二条の二の十_第五十二条の四十五第五号の行為»]
+@[provision "34_2_44/1", term "法第五十二条の二の十において準用する法第五十二条の四十五第五号に規定する内閣府令で定める行為は、次に掲げる行為とする"
+    en "the acts specified by Cabinet Office Order under Article 52-45(v) of the Act as applied under Article 52-2-10 are the following", defines «銀行法».«第五十二条の二の十_第五十二条の四十五第五号の行為»]
 def «外国銀行代理業務に係る内閣府令で定める禁止行為» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第三十四条の二の四十四の外国銀行代理銀行» w x ∧
@@ -262,26 +270,5 @@ def «外国銀行代理業務に係る内閣府令で定める禁止行為» (w
 instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五十二条の四十五の行為») :
     Decidable («外国銀行代理業務に係る内閣府令で定める禁止行為» w x) := by
   unfold «外国銀行代理業務に係る内閣府令で定める禁止行為»; infer_instance
-
-/-- 法第五十二条の二の十の禁止行為の事実のうち、準用する法第五十二条の四十五第五号の内閣府令で定める行為に該当する
-かを本条の判断で置き換えたもの。 -/
-@[provision "34_2_44/1"]
-def «第三十四条の二の四十四を反映した第五十二条の二の十の禁止行為の事実» (w : «第三十四条の二の四十四の事実») :
-    «第五十二条の二の十_禁止行為の事実» :=
-  { w.«to第五十二条の二の十_禁止行為の事実» with
-    «第五十二条の二の十_内閣府令で定める禁止行為に該当する» := fun x =>
-      if «外国銀行代理業務に係る内閣府令で定める禁止行為» w x then true else false }
-
-/-- 第一項・法第五十二条の二の十（法第五十二条の四十五の準用）: 外国銀行代理銀行が外国銀行代理業務に関してした
-当該行為が、本条の各号を準用する同条第五号に当てはめて、同条の禁止行為に該当する。 -/
-@[provision "34_2_44/1"]
-def «第三十四条の二の四十四を適用した第五十二条の二の十の禁止行為に該当する» (w : «第三十四条の二の四十四の事実»)
-    (x : Ref «第五十二条の四十五の行為») («外国銀行代理業務» : Ref «業務») : Prop :=
-  «第五十二条の二の十_第五十二条の四十五の禁止行為に該当する»
-    («第三十四条の二の四十四を反映した第五十二条の二の十の禁止行為の事実» w) x «外国銀行代理業務»
-
-instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五十二条の四十五の行為») (u : Ref «業務») :
-    Decidable («第三十四条の二の四十四を適用した第五十二条の二の十の禁止行為に該当する» w x u) := by
-  unfold «第三十四条の二の四十四を適用した第五十二条の二の十の禁止行為に該当する»; infer_instance
 
 end «銀行法施行規則»

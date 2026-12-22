@@ -29,7 +29,7 @@ import Law.L336AC0000000159.Art30_2_3
   する取引»`）で判断する（そのために交付をする者は、取引の代金に相当する額の交付をする者（第二条）であり、それが
   クレジットカード等購入あつせん業者であり、取引がクレジットカード等購入あつせんであること。）。
 * `«クレジットカード番号等取扱業者»` は人についての定義で、第一項各号のそれぞれを `«第三十五条の十六».«第一項第一号»`
-  …`«第一項第七号»` が判断する。第三項の `«クレジットカード番号等取扱受託業者»` は取扱業者と受託業者の二人の間の
+  …`«第一項第七号»`（第三号は `«立替払取次業者»`）が判断する。第三項の `«クレジットカード番号等取扱受託業者»` は取扱業者と受託業者の二人の間の
   定義。
 * 第一項・第三項の措置が経済産業省令で定める基準に適合しているかは人の事実（委任事項）で、`«第一項の基準に適合する
   措置»`・`«第三項の基準に適合する措置»` が読む。第三十五条の十七・第三十五条の十七の八が用いる。
@@ -64,7 +64,7 @@ import Law.L336AC0000000159.Art30_2_3
   措置を講じていることで満たされる。義務は取扱業者が負い、特定の者に対して負うものではない。第三項の義務は、
   クレジットカード番号等取扱受託業者がいる場合に生ずる。
 * 第五号の「決済用情報」は、当該クレジットカード番号等以外の情報であつて、提示し又は通知して特定の販売業者等から
-  購入等ができるもの（第二条の `«提示等により購入等ができる相手方»` が特定のもの）とする。
+  購入等ができるもの（第二条の `«提示等により特定の販売業者等から購入等ができる»` が真のもの）とする。
 * 「業とする」は第三十条と同じく、業として（反復継続する意思をもつて）行うかを入力とする。二月払購入あつせんを
   業とするかは本条の人の事実とする（第三十条の「包括信用購入あつせんを業とする」とは別の事実。）。
 * 二月払購入あつせんを業とする者の取引は、第三十条の `«包括信用購入あつせんの主体として行う取引»`（主体として
@@ -91,7 +91,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 通じた交付を含む。）をするとともに、当該利用者から当該代金又は当該対価に相当する額を、契約を締結した時から二月を
 超えない範囲内においてあらかじめ定められた時期までに受領することをいう。カード等を交付し又は付与するのは、代金に
 相当する額の交付をする者。 -/
-@[provision "35_16/2", term "二月払購入あつせん" en "two-month payment purchase intermediation"]
+@[provision "35_16/2", term "前項の「二月払購入あつせん」とは、カード等を利用者に交付し又は付与し、当該利用者がそのカード等を提示し若しくは通知して、又はそれと引換えに特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けるときは、当該販売業者又は当該役務提供事業者に当該商品若しくは当該権利の代金又は当該役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をするとともに、当該利用者から当該代金又は当該対価に相当する額を、当該利用者が当該販売業者から商品若しくは権利を購入する契約を締結し、又は当該役務提供事業者から役務の提供を受ける契約を締結した時から二月を超えない範囲内においてあらかじめ定められた時期までに受領することをいう" en "\"two-month payment purchase intermediation\" under the preceding paragraph means ..."]
 def «二月払購入あつせん» (w : «取引の事実») (t : Ref «取引») : Prop :=
   match w.«代金の支払» t with
   | .«販売業者等以外の者が交付する» a =>
@@ -108,8 +108,8 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («二月払
 
 /-- 第一項第二号: 包括信用購入あつせん又は二月払購入あつせん（第一項及び第三十五条の十七の二において
 「クレジットカード等購入あつせん」という。）。 -/
-@[provision "35_16/1/2", term "クレジットカード等購入あつせん"
-    en "credit card purchase intermediation"]
+@[provision "35_16/1/2", term "包括信用購入あつせん又は二月払購入あつせん（以下この項及び第三十五条の十七の二において「クレジットカード等購入あつせん」という"
+    en "comprehensive credit purchase intermediation or two-month payment purchase intermediation (\"credit card purchase intermediation\")"]
 def «クレジットカード等購入あつせん» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «包括信用購入あつせん» w t ∨ «二月払購入あつせん» w t
 
@@ -119,7 +119,7 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («クレジ
 /-! ## 事実 -/
 
 /-- 第一項第五号: 利用者から提供を受けた番号等を情報と結び付け、その情報を当該利用者に提供する一の行為。 -/
-@[provision "35_16/1/5", entity]
+@[provision "35_16/1/5", term "当該クレジットカード番号等を決済用情報（当該クレジットカード番号等以外の番号、記号その他の情報であつて、当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けることができるものをいう。以下この項において同じ。）と結び付け、当該決済用情報を当該利用者に提供する" en "linking the credit card number, etc. to payment information and providing the payment information to the user", entity]
 structure «第三十五条の十六の決済用情報の提供» where
   deriving Repr, DecidableEq
 
@@ -177,21 +177,33 @@ structure «第三十五条の十六の事実» extends «包括信用購入あ�
   /-- 第三項: その者が講ずる、クレジットカード番号等取扱受託業者に対する必要な指導その他の措置が、経済産業省令で
   定める基準に適合しているか（委任事項）。 -/
   «第三項の措置が経済産業省令で定める基準に適合している» : Ref «民法».«人» → Bool
-attribute [provision "35_16/1", term "二月払購入あつせんを業とする" paraphrase "二月払購入あつせんを業とする者" en "conducts two-month payment purchase intermediation as a business"] «割賦販売法».«第三十五条の十六の事実».«二月払購入あつせんを業として行う»
-attribute [provision "35_16/1", term "番号、記号その他の符号である" paraphrase "第二条第三項第一号の番号、記号その他の符号" en "is a number, symbol or other code"] «割賦販売法».«第三十五条の十六の事実».«番号記号その他の符号である»
-attribute [provision "35_16/1/4", term "特定の立替払取次業者のために交付をすることを業とする" paraphrase "特定の立替払取次業者のために" en "carries on as a business delivering amounts for a specific payment-intermediary business operator"] «割賦販売法».«第三十五条の十六の事実».«立替払取次業者のための交付を業として行う»
-attribute [provision "35_16/1/5", term "当該決済用情報を当該利用者に提供することを業とする" en "carries on as a business providing the payment information to the user"] «割賦販売法».«第三十五条の十六の事実».«決済用情報の提供を業として行う»
+attribute [provision "35_16/1", term "二月払購入あつせんを業とする" en "conducts two-month payment purchase intermediation as a business"] «割賦販売法».«第三十五条の十六の事実».«二月払購入あつせんを業として行う»
+attribute [provision "35_16/1", term "番号、記号その他の符号" en "number, symbol or other code"] «割賦販売法».«第三十五条の十六の事実».«番号記号その他の符号である»
+attribute [provision "35_16/1/2", term "商品若しくは権利を販売する" "役務を提供する" en "sells goods or rights / provides services (transactions)"] «割賦販売法».«第三十五条の十六の事実».«販売業者等として販売し又は提供する取引»
+attribute [provision "35_16/1/7", term "大量のクレジットカード番号等を取り扱う者として経済産業省令で定める者" en "a person specified by METI Order as handling a large quantity of credit card numbers, etc."] «割賦販売法».«第三十五条の十六の事実».«大量のクレジットカード番号等を取り扱う者として経済産業省令で定める者に該当する»
+attribute [provision "35_16/1", term "経済産業省令で定める基準" en "standards set by METI ordinance (whether the measures conform)"] «割賦販売法».«第三十五条の十六の事実».«第一項の措置が経済産業省令で定める基準に適合している»
+attribute [provision "35_16/3", term "経済産業省令で定める基準" en "standards set by METI ordinance (whether the measures conform)"] «割賦販売法».«第三十五条の十六の事実».«第三項の措置が経済産業省令で定める基準に適合している»
+attribute [provision "35_16/1/4", term "自己の名をもつて特定のクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者にクレジットカード等購入あつせんに係る購入の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付" en "delivery in its own name to a specific related seller or service provider of an amount equivalent to the price or consideration (transactions)"] «割賦販売法».«第三十五条の十六の事実».«そのために自己の名をもつて交付をする取引»
+attribute [provision "35_16/1/4", term "業とする" en "carries on as a business"] «割賦販売法».«第三十五条の十六の事実».«立替払取次業者のための交付を業として行う»
+attribute [provision "35_16/1/5", term "利用者からクレジットカード番号等の提供を受けて、当該クレジットカード番号等を決済用情報（当該クレジットカード番号等以外の番号、記号その他の情報であつて、当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けることができるものをいう。以下この項において同じ。）と結び付け、当該決済用情報を当該利用者に提供する" en "receiving credit card numbers, etc. from users, linking them to payment information and providing it to the users (acts)"] «割賦販売法».«第三十五条の十六の事実».«結び付けて提供する行為»
+attribute [provision "35_16/1/5", term "クレジットカード番号等の提供を受け" en "receives the provision of the credit card number, etc. (its grant)"] «割賦販売法».«第三十五条の十六の事実».«提供を受けた番号等の付与»
+attribute [provision "35_16/1/5", term "利用者から" en "from the user"] «割賦販売法».«第三十五条の十六の事実».«番号等の提供をした者»
+attribute [provision "35_16/1/5", term "当該クレジットカード番号等を決済用情報（当該クレジットカード番号等以外の番号、記号その他の情報であつて、当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けることができるものをいう。以下この項において同じ。）と結び付け" en "links the credit card number, etc. to payment information (the information)"] «割賦販売法».«第三十五条の十六の事実».«結び付けて提供する情報»
+attribute [provision "35_16/1/5", term "当該利用者に" en "to the user"] «割賦販売法».«第三十五条の十六の事実».«情報の提供を受ける者»
+attribute [provision "35_16/1/5", term "業とする" en "carries on as a business"] «割賦販売法».«第三十五条の十六の事実».«決済用情報の提供を業として行う»
+attribute [provision "35_16/1/6", term "委託（二以上の段階にわたる委託を含む。）を受け" en "receives an entrustment (including entrustment in two or more stages)"] «割賦販売法».«第三十五条の十六の事実».«特定できる状態での管理の委託を受けた»
+attribute [provision "35_16/1/6", term "クレジットカード番号等をその結び付けられた決済用情報により特定することができる状態で管理する" en "manages credit card numbers, etc. in a state identifiable by the linked payment information"] «割賦販売法».«第三十五条の十六の事実».«特定できる状態で管理する番号等の付与»
 attribute [provision "35_16/1/6", term "クレジットカード番号等をその結び付けられた決済用情報により特定することができる状態で管理することを業とする" en "carries on as a business the management of credit card numbers, etc. in a state identifiable by the linked payment information"] «割賦販売法».«第三十五条の十六の事実».«特定できる状態での管理を業として行う»
-attribute [provision "35_16/3", term "クレジットカード番号等の取扱いの全部若しくは一部の委託である" paraphrase "クレジットカード番号等の取扱いの全部若しくは一部の委託" en "is an entrustment of all or part of the handling of credit card numbers, etc."] «割賦販売法».«第三十五条の十六の事実».«クレジットカード番号等の取扱いの全部又は一部の委託をした»
-attribute [provision "35_16/3", term "委託をした者" paraphrase "当該クレジットカード番号等取扱業者からクレジットカード番号等の取扱いの全部若しくは一部の委託を受けた第三者又は当該第三者から委託" en "person who entrusted the handling"] «割賦販売法».«第三十五条の十六の事実».«第三者から委託を受けた»
+attribute [provision "35_16/3", term "クレジットカード番号等の取扱いの全部若しくは一部の委託" en "entrustment of all or part of the handling of credit card numbers, etc."] «割賦販売法».«第三十五条の十六の事実».«クレジットカード番号等の取扱いの全部又は一部の委託をした»
+attribute [provision "35_16/3", term "当該第三者から委託（二以上の段階にわたる委託を含む。）を受けた" en "has received an entrustment (including in two or more stages) from the third party"] «割賦販売法».«第三十五条の十六の事実».«第三者から委託を受けた»
 
 /-! ## 第一項括弧書 クレジットカード等購入あつせん業者・クレジットカード番号等 -/
 
 /-- 第一項括弧書: 包括信用購入あつせん業者又は二月払購入あつせんを業とする者（以下「クレジットカード等購入
 あつせん業者」という。）。二月払購入あつせんを業とする者は、業として行い、主体として行う取引のうちに、その者が
 代金に相当する額の交付をする二月払購入あつせんがあること。 -/
-@[provision "35_16/1", term "クレジットカード等購入あつせん業者"
-    en "credit card purchase intermediary"]
+@[provision "35_16/1", term "包括信用購入あつせん業者又は二月払購入あつせんを業とする者（以下「クレジットカード等購入あつせん業者」という"
+    en "comprehensive credit purchase intermediary or person conducting two-month payment purchase intermediation as a business (\"credit card purchase intermediary\")"]
 def «クレジットカード等購入あつせん業者» (w : «第三十五条の十六の事実»)
     («クレジットカード等購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実»
@@ -209,7 +221,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 する第二条第三項第一号の番号、記号その他の符号をいう。その付与（`k`）について、付与をした者がクレジットカード等
 購入あつせん業者であり、付与を受けた者がその付与について利用者であり、付与したものが番号、記号その他の符号で
 ある。 -/
-@[provision "35_16/1", term "クレジットカード番号等" en "credit card number, etc."]
+@[provision "35_16/1", term "クレジットカード番号等（包括信用購入あつせん業者又は二月払購入あつせんを業とする者（以下「クレジットカード等購入あつせん業者」という。）が、その業務上利用者に付与する第二条第三項第一号の番号、記号その他の符号をいう。以下同じ。）" en "credit card number, etc. (a number, symbol or other code under Article 2(3)(i) a credit card purchase intermediary grants to users in its business)"]
 def «クレジットカード番号等» (w : «第三十五条の十六の事実») (k : Ref «カード等の交付又は付与») : Prop :=
   «クレジットカード等購入あつせん業者» w (w.«交付し又は付与した者» k) ∧
   «第三項の利用者» w.«toカード等の交付の事実» (w.«交付又は付与を受けた者» k) k ∧
@@ -221,26 +233,16 @@ instance (w : «第三十五条の十六の事実») (k : Ref «カード等の�
 
 /-! ## 第一項第二号 クレジットカード等購入あつせん関係販売業者等 -/
 
-/-- 第一項第二号: 商品若しくは権利の販売である（役務の提供でない）。 -/
-@[provision "35_16/1/2"]
-def «商品若しくは権利の販売» (m : «目的物») : Prop :=
-  match m with
-  | .«役務» _ => False
-  | _ => True
-
-instance (m : «目的物») : Decidable («商品若しくは権利の販売» m) := by
-  unfold «商品若しくは権利の販売»; split <;> infer_instance
-
 /-- 第一項第二号: クレジットカード等購入あつせんに係る販売の方法により商品若しくは権利を販売する販売業者（以下
 「クレジットカード等購入あつせん関係販売業者」という。）。その者が販売業者等として販売する取引のうちに、
 商品若しくは権利の販売であつてクレジットカード等購入あつせんであるものがある。 -/
-@[provision "35_16/1/2", term "クレジットカード等購入あつせん関係販売業者"
-    en "seller related to credit card purchase intermediation"]
+@[provision "35_16/1/2", term "包括信用購入あつせん又は二月払購入あつせん（以下この項及び第三十五条の十七の二において「クレジットカード等購入あつせん」という。）に係る販売の方法により商品若しくは権利を販売する販売業者（以下「クレジットカード等購入あつせん関係販売業者」という"
+    en "seller selling goods or rights by the sales method relating to credit card purchase intermediation (\"seller related to credit card purchase intermediation\")"]
 def «クレジットカード等購入あつせん関係販売業者» (w : «第三十五条の十六の事実»)
     («クレジットカード等購入あつせん関係販売業者» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«販売業者等として販売し又は提供する取引» «クレジットカード等購入あつせん関係販売業者»,
     w.«販売業者等» t = «クレジットカード等購入あつせん関係販売業者» ∧
-    «商品若しくは権利の販売» (w.«取引の目的物» t) ∧
+    (match w.«取引の目的物» t with | .«役務» _ => false | _ => true) = true ∧
     «クレジットカード等購入あつせん» w.«to取引の事実» t
 
 instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») :
@@ -249,14 +251,14 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 
 /-- 第一項第二号: クレジットカード等購入あつせんに係る提供の方法により役務を提供する役務提供事業者（以下
 「クレジットカード等購入あつせん関係役務提供事業者」という。）。 -/
-@[provision "35_16/1/2", term "クレジットカード等購入あつせん関係役務提供事業者"
-    en "service provider related to credit card purchase intermediation"]
+@[provision "35_16/1/2", term "クレジットカード等購入あつせんに係る提供の方法により役務を提供する役務提供事業者（以下「クレジットカード等購入あつせん関係役務提供事業者」という"
+    en "service provider providing services by the provision method relating to credit card purchase intermediation (\"service provider related to credit card purchase intermediation\")"]
 def «クレジットカード等購入あつせん関係役務提供事業者» (w : «第三十五条の十六の事実»)
     («クレジットカード等購入あつせん関係役務提供事業者» : Ref «民法».«人») : Prop :=
   «役務提供事業者» w.«to取引の事実» «クレジットカード等購入あつせん関係役務提供事業者» ∧
   ∃ t ∈ w.«販売業者等として販売し又は提供する取引» «クレジットカード等購入あつせん関係役務提供事業者»,
     w.«販売業者等» t = «クレジットカード等購入あつせん関係役務提供事業者» ∧
-    ¬ «商品若しくは権利の販売» (w.«取引の目的物» t) ∧
+    (match w.«取引の目的物» t with | .«役務» _ => true | _ => false) = true ∧
     «クレジットカード等購入あつせん» w.«to取引の事実» t
 
 instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») :
@@ -270,7 +272,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 係る購入の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（他の者を通じた
 交付を含む。）をすることを業とする者（「立替払取次業者」）。そのために交付をする者は、取引の代金に相当する額の
 交付をする者（第二条）。 -/
-@[provision "35_16/1/3", term "立替払取次業者" en "intermediary payment agent"]
+@[provision "35_16/1/3", term "特定のクレジットカード等購入あつせん業者のために、自己の名をもつて特定のクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者にクレジットカード等購入あつせんに係る購入の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者以外の者を通じた当該クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者への交付を含む。次号において同じ。）をすることを業とする者（同号において「立替払取次業者」という" en "person who carries on as a business, for a specific credit card purchase intermediary, delivering in its own name to a specific related seller or service provider amounts equivalent to the price or consideration (\"intermediary payment agent\")"]
 def «立替払取次業者» (w : «第三十五条の十六の事実») («立替払取次業者» : Ref «民法».«人») : Prop :=
   w.«立替払取次ぎを業として行う» «立替払取次業者» = true ∧
   ∃ t ∈ w.«自己の名をもつて交付をする取引» «立替払取次業者»,
@@ -284,9 +286,8 @@ instance (w : «第三十五条の十六の事実») (q : Ref «民法».«人»
 
 /-- 第一項第五号括弧書: その情報が当該クレジットカード番号等（その符号）以外の番号、記号その他の情報である
 （同一の符号でない。）。 -/
-@[provision "35_16/1/5", term "当該クレジットカード番号等以外の番号、記号その他の情報である"
-    paraphrase "当該クレジットカード番号等以外の番号、記号その他の情報"
-    en "is a number, symbol or other information other than the credit card number, etc."]
+@[provision "35_16/1/5", term "当該クレジットカード番号等以外の番号、記号その他の情報"
+    en "a number, symbol or other information other than the credit card number, etc."]
 def «当該クレジットカード番号等以外の情報である»
     («クレジットカード番号等» «情報» : Ref «カードその他の物又は符号») : Prop :=
   «情報» ≠ «クレジットカード番号等»
@@ -298,11 +299,11 @@ instance (c i : Ref «カードその他の物又は符号») :
 /-- 第一項第五号括弧書: 「決済用情報」とは、当該クレジットカード番号等以外の番号、記号その他の情報であつて、
 当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から
 役務の提供を受けることができるものをいう（第一項において）。 -/
-@[provision "35_16/1/5", term "決済用情報" en "payment information"]
+@[provision "35_16/1/5", term "決済用情報（当該クレジットカード番号等以外の番号、記号その他の情報であつて、当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けることができるものをいう。以下この項において同じ。）" en "payment information (a number, symbol or other information other than the credit card number, etc. by presenting or notifying which the user can purchase from specific sellers or receive services from specific providers)"]
 def «決済用情報» (w : «第三十五条の十六の事実»)
     («クレジットカード番号等» «情報» : Ref «カードその他の物又は符号») : Prop :=
   «当該クレジットカード番号等以外の情報である» «クレジットカード番号等» «情報» ∧
-  w.«提示等により購入等ができる相手方» «情報» = .«特定の販売業者又は特定の役務提供事業者»
+  w.«提示等により特定の販売業者等から購入等ができる» «情報» = true
 
 instance (w : «第三十五条の十六の事実») (c i : Ref «カードその他の物又は符号») :
     Decidable («決済用情報» w c i) := by
@@ -313,8 +314,8 @@ instance (w : «第三十五条の十六の事実») (c i : Ref «カードそ�
 /-- 第三項括弧書: 「クレジットカード番号等取扱受託業者」とは、当該クレジットカード番号等取扱業者からクレジット
 カード番号等の取扱いの全部若しくは一部の委託を受けた第三者又は当該第三者から委託（二以上の段階にわたる委託を
 含む。）を受けた者をいう。その第三者は状況の人のうちから探す。 -/
-@[provision "35_16/3", term "クレジットカード番号等取扱受託業者"
-    en "entrusted credit card number handler"]
+@[provision "35_16/3", term "クレジットカード番号等取扱受託業者（当該クレジットカード番号等取扱業者からクレジットカード番号等の取扱いの全部若しくは一部の委託を受けた第三者又は当該第三者から委託（二以上の段階にわたる委託を含む。）を受けた者をいう。以下同じ。）"
+    en "entrusted credit card number handler (a third party entrusted by the handler with all or part of the handling of credit card numbers, etc., or a person entrusted by that third party, including in two or more stages)"]
 def «クレジットカード番号等取扱受託業者» (w : «第三十五条の十六の事実»)
     («クレジットカード番号等取扱業者» «クレジットカード番号等取扱受託業者» : Ref «民法».«人») : Prop :=
   w.«クレジットカード番号等の取扱いの全部又は一部の委託をした»
@@ -332,8 +333,8 @@ instance (w : «第三十五条の十六の事実») (x k : Ref «民法».«人
 /-- 第一項: 経済産業省令で定める基準に従い、その取り扱うクレジットカード番号等の漏えい、滅失又は毀損の防止
 その他のクレジットカード番号等の適切な管理のために必要な措置（基準は経済産業省令（割賦販売法施行規則）が定める。
 省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_16/1", term "経済産業省令で定める基準" context "クレジットカード番号等の適切な管理のために必要な措置"
-    en "standards set by METI ordinance (measures for proper management of credit card numbers)"
+@[provision "35_16/1", term "経済産業省令で定める基準"
+    en "standards set by METI ordinance"
     status "delegated"]
 def «第一項の基準に適合する措置» (w : «第三十五条の十六の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
     Prop :=
@@ -344,8 +345,8 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 
 /-- 第三項: 経済産業省令で定める基準に従い、クレジットカード番号等取扱受託業者に対する必要な指導その他の措置
 （基準は経済産業省令が定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_16/3", term "経済産業省令で定める基準" context "クレジットカード番号等取扱受託業者に対する指導その他の措置"
-    en "standards set by METI ordinance (guidance and other measures for entrusted handlers)"
+@[provision "35_16/3", term "経済産業省令で定める基準"
+    en "standards set by METI ordinance"
     status "delegated"]
 def «第三項の基準に適合する措置» (w : «第三十五条の十六の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
     Prop :=
@@ -359,7 +360,7 @@ namespace «第三十五条の十六»
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: クレジットカード等購入あつせん業者。 -/
-@[provision "35_16/1/1"]
+@[provision "35_16/1/1", term "クレジットカード等購入あつせん業者" en "credit card purchase intermediary"]
 def «第一項第一号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   «クレジットカード等購入あつせん業者» w p
 
@@ -368,26 +369,18 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 
 /-- 第一項第二号: クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供
 事業者。 -/
-@[provision "35_16/1/2"]
+@[provision "35_16/1/2", term "包括信用購入あつせん又は二月払購入あつせん（以下この項及び第三十五条の十七の二において「クレジットカード等購入あつせん」という。）に係る販売の方法により商品若しくは権利を販売する販売業者（以下「クレジットカード等購入あつせん関係販売業者」という。）又はクレジットカード等購入あつせんに係る提供の方法により役務を提供する役務提供事業者（以下「クレジットカード等購入あつせん関係役務提供事業者」という。）" en "a seller related to credit card purchase intermediation or a service provider related to credit card purchase intermediation"]
 def «第一項第二号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   «クレジットカード等購入あつせん関係販売業者» w p ∨ «クレジットカード等購入あつせん関係役務提供事業者» w p
 
 instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Decidable («第一項第二号» w p) := by
   unfold «第一項第二号»; infer_instance
 
-/-- 第一項第三号: 立替払取次業者。 -/
-@[provision "35_16/1/3"]
-def «第一項第三号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
-  «立替払取次業者» w p
-
-instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Decidable («第一項第三号» w p) := by
-  unfold «第一項第三号»; infer_instance
-
 /-- 第一項第四号: 特定の立替払取次業者のために、自己の名をもつて特定のクレジットカード等購入あつせん関係販売業者
 又はクレジットカード等購入あつせん関係役務提供事業者にクレジットカード等購入あつせんに係る購入の方法により購入
 された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付をすることを業とする者。そのために交付を
 する者を状況の人のうちから探す。 -/
-@[provision "35_16/1/4"]
+@[provision "35_16/1/4", term "特定の立替払取次業者のために、自己の名をもつて特定のクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者にクレジットカード等購入あつせんに係る購入の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付をすることを業とする者" en "a person who carries on as a business, for a specific intermediary payment agent, delivering in its own name to a specific related seller or service provider amounts equivalent to the price or consideration"]
 def «第一項第四号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   w.«立替払取次業者のための交付を業として行う» p = true ∧
   ∃ q ∈ w.«この状況の人», «立替払取次業者» w q ∧
@@ -400,7 +393,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 付け、当該決済用情報を当該利用者に提供することを業とする者。行為のうちに、提供を受けた番号等がクレジット
 カード番号等であり、その付与を受けた利用者から提供を受け、結び付けた情報がそれについての決済用情報であり、
 その利用者に提供するものがある。 -/
-@[provision "35_16/1/5"]
+@[provision "35_16/1/5", term "利用者からクレジットカード番号等の提供を受けて、当該クレジットカード番号等を決済用情報（当該クレジットカード番号等以外の番号、記号その他の情報であつて、当該利用者がそれを提示し又は通知して、特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から役務の提供を受けることができるものをいう。以下この項において同じ。）と結び付け、当該決済用情報を当該利用者に提供することを業とする者" en "a person who carries on as a business receiving credit card numbers, etc. from users, linking them to payment information and providing the payment information to those users"]
 def «第一項第五号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   w.«決済用情報の提供を業として行う» p = true ∧
   ∃ a ∈ w.«結び付けて提供する行為» p,
@@ -416,7 +409,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 /-- 第一項第六号: 前号に掲げる者から委託（二以上の段階にわたる委託を含む。）を受け、クレジットカード番号等をその
 結び付けられた決済用情報により特定することができる状態で管理することを業とする者。委託をした者を状況の人の
 うちから探す。 -/
-@[provision "35_16/1/6"]
+@[provision "35_16/1/6", term "前号に掲げる者から委託（二以上の段階にわたる委託を含む。）を受け、クレジットカード番号等をその結び付けられた決済用情報により特定することができる状態で管理することを業とする者" en "a person who, entrusted by a person in the preceding item (including in two or more stages), carries on as a business managing credit card numbers, etc. in a state identifiable by the linked payment information"]
 def «第一項第六号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   w.«特定できる状態での管理を業として行う» p = true ∧
   (∃ y ∈ w.«この状況の人», w.«特定できる状態での管理の委託を受けた» p y = true ∧ «第一項第五号» w y) ∧
@@ -427,8 +420,8 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 
 /-- 第一項第七号: 第三号から前号までに掲げる者のほか、大量のクレジットカード番号等を取り扱う者として経済産業省令で
 定める者（省令（割賦販売法施行規則）が定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_16/1/7", term "大量のクレジットカード番号等を取り扱う者として経済産業省令で定める者"
-    en "person handling a large volume of credit card numbers specified by METI ordinance"
+@[provision "35_16/1/7", term "第三号から前号までに掲げる者のほか、大量のクレジットカード番号等を取り扱う者として経済産業省令で定める者"
+    en "besides the persons in items (iii) to (vi), a person handling a large volume of credit card numbers specified by METI ordinance"
     status "delegated"]
 def «第一項第七号» (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Prop :=
   w.«大量のクレジットカード番号等を取り扱う者として経済産業省令で定める者に該当する» p = true
@@ -439,12 +432,12 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 end «第三十五条の十六»
 
 /-- 第一項: 「クレジットカード番号等取扱業者」とは、次の各号のいずれかに該当する者をいう。 -/
-@[provision "35_16/1", term "クレジットカード番号等取扱業者" en "credit card number handler"]
+@[provision "35_16/1", term "クレジットカード番号等取扱業者（次の各号のいずれかに該当する者をいう。以下同じ。）" en "credit card number handler (a person falling under any of the following items)"]
 def «クレジットカード番号等取扱業者» (w : «第三十五条の十六の事実»)
     («クレジットカード番号等取扱業者» : Ref «民法».«人») : Prop :=
   «第三十五条の十六».«第一項第一号» w «クレジットカード番号等取扱業者» ∨
   «第三十五条の十六».«第一項第二号» w «クレジットカード番号等取扱業者» ∨
-  «第三十五条の十六».«第一項第三号» w «クレジットカード番号等取扱業者» ∨
+  «立替払取次業者» w «クレジットカード番号等取扱業者» ∨
   «第三十五条の十六».«第一項第四号» w «クレジットカード番号等取扱業者» ∨
   «第三十五条の十六».«第一項第五号» w «クレジットカード番号等取扱業者» ∨
   «第三十五条の十六».«第一項第六号» w «クレジットカード番号等取扱業者» ∨
@@ -461,8 +454,8 @@ namespace «第三十五条の十六»
 /-- 第一項: クレジットカード番号等取扱業者は、経済産業省令で定める基準に従い、その取り扱うクレジットカード番号等の
 漏えい、滅失又は毀損の防止その他のクレジットカード番号等の適切な管理のために必要な措置を講じなければならない
 （期限の定めのない継続的な義務。取扱業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "35_16/1", term "クレジットカード番号等の適切な管理"
-    en "proper management of credit card numbers, etc."]
+@[provision "35_16/1", term "クレジットカード番号等取扱業者（次の各号のいずれかに該当する者をいう。以下同じ。）は、経済産業省令で定める基準に従い、その取り扱うクレジットカード番号等（包括信用購入あつせん業者又は二月払購入あつせんを業とする者（以下「クレジットカード等購入あつせん業者」という。）が、その業務上利用者に付与する第二条第三項第一号の番号、記号その他の符号をいう。以下同じ。）の漏えい、滅失又は毀損の防止その他のクレジットカード番号等の適切な管理のために必要な措置を講じなければならない"
+    en "a credit card number handler must take measures necessary for the proper management of the credit card numbers, etc. it handles, such as preventing their leakage, loss or damage, in accordance with the standards specified by Order of the Ministry of Economy, Trade and Industry"]
 def «第一項の義務» (w : «第三十五条の十六の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«クレジットカード番号等取扱業者» w «クレジットカード番号等取扱業者» then
@@ -485,7 +478,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 適切な管理が図られるよう、経済産業省令で定める基準に従い、クレジットカード番号等取扱受託業者に対する必要な指導
 その他の措置を講じなければならない（クレジットカード番号等取扱受託業者がいる間の、期限の定めのない継続的な
 義務。取扱業者が負い、特定の者に対して負うものではない。）。受託業者を状況の人のうちから探す。 -/
-@[provision "35_16/3", term "クレジットカード番号等取扱受託業者に対する必要な指導その他の措置" en "necessary guidance and other measures for entrusted credit card number handlers"]
+@[provision "35_16/3", term "クレジットカード番号等取扱業者は、クレジットカード番号等取扱受託業者（当該クレジットカード番号等取扱業者からクレジットカード番号等の取扱いの全部若しくは一部の委託を受けた第三者又は当該第三者から委託（二以上の段階にわたる委託を含む。）を受けた者をいう。以下同じ。）の取り扱うクレジットカード番号等の適切な管理が図られるよう、経済産業省令で定める基準に従い、クレジットカード番号等取扱受託業者に対する必要な指導その他の措置を講じなければならない" en "a credit card number handler must, so that the credit card numbers, etc. handled by entrusted handlers are properly managed, take necessary guidance and other measures for the entrusted handlers in accordance with the standards specified by METI Order"]
 def «第三項の義務» (w : «第三十五条の十六の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«クレジットカード番号等取扱業者» w «クレジットカード番号等取扱業者» ∧

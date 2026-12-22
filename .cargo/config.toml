@@ -1,0 +1,3 @@
+# Build output goes under nosync/, which is never synced or committed.
+[build]
+target-dir = "nosync/target"

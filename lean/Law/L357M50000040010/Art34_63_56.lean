@@ -65,57 +65,46 @@ structure «第三十四条の六十三の五十六の事実» extends «第五�
   «第三十四条の六十三の五十六_顧客の氏名又は名称を提供した» : Ref «第五十二条の六十の十七_第三十七条の四の契機» → Bool
   /-- 第十一号: 顧客が当該特定預金等契約に係る委託銀行に連絡する方法を提供したか。 -/
   «第三十四条の六十三の五十六_顧客が委託銀行に連絡する方法を提供した» : Ref «第五十二条の六十の十七_第三十七条の四の契機» → Bool
-attribute [provision "34_63_56/1/1", term "委託銀行の商号を提供した" paraphrase "当該特定預金等契約に係る委託銀行の商号" en "has provided the trade name of the entrusting bank"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_委託銀行の商号を提供した»
+attribute [provision "34_63_56/1/1", term "当該特定預金等契約に係る委託銀行の商号" en "the trade name of the entrusting bank"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_委託銀行の商号を提供した»
 attribute [provision "34_63_56/1/2", term "元本の額が外国通貨で表示される" en "has its principal amount denominated in a foreign currency"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_元本の額が外国通貨で表示される»
-attribute [provision "34_63_56/1/2", term "預入金額を提供した" paraphrase "預入金額" en "has provided the deposit amount"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預入金額を提供した»
-attribute [provision "34_63_56/1/2", term "外国通貨で表示される元本の額を提供した" paraphrase "当該外国通貨で表示される元本の額" en "has provided the principal amount denominated in the foreign currency"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_外国通貨で表示される元本の額を提供した»
-attribute [provision "34_63_56/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "has provided whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預金保険の保険金の支払の対象であるかどうかの別を提供した»
-attribute [provision "34_63_56/1/4", term "預入日及び満期日を提供した" paraphrase "預入日及び満期日（自動継続扱いの有無を含む。）" en "has provided the deposit date and maturity date"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預入日及び満期日を提供した»
-attribute [provision "34_63_56/1/5", term "払戻しの方法を提供した" paraphrase "払戻しの方法" en "has provided the method of withdrawal"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_払戻しの方法を提供した»
-attribute [provision "34_63_56/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した" paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has provided the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_利息に関する事項を提供した»
-attribute [provision "34_63_56/1/7", term "預入期間の中途での解約時の取扱いを提供した" paraphrase "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "has provided the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_中途解約時の取扱いを提供した»
-attribute [provision "34_63_56/1/8", term "特定預金等契約の成立の年月日を提供した" paraphrase "当該特定預金等契約の成立の年月日" en "has provided the date on which the specified deposit contract was concluded"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_契約の成立の年月日を提供した»
-attribute [provision "34_63_56/1/9", term "手数料等に関する事項を提供した" paraphrase "当該特定預金等契約に係る手数料等に関する事項" en "has provided the matters concerning fees, etc."] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_手数料等に関する事項を提供した»
-attribute [provision "34_63_56/1/10", term "顧客の氏名又は名称を提供した" paraphrase "顧客の氏名又は名称" en "has provided the name of the customer"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_顧客の氏名又は名称を提供した»
-attribute [provision "34_63_56/1/11", term "顧客が当該特定預金等契約に係る委託銀行に連絡する方法を提供した" paraphrase "顧客が当該特定預金等契約に係る委託銀行に連絡する方法" en "has provided the method by which the customer can contact the entrusting bank"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_顧客が委託銀行に連絡する方法を提供した»
-
-/-- 媒介に係る取引（電子決済等取扱業者・特定預金等契約・顧客）。 -/
-@[provision "34_63_56/1"]
-def «第三十四条の六十三の五十六_媒介の取引» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Ref «第五十二条の六十の十七の取引» :=
-  w.«第三十七条の四の契機に係る取引» k
+attribute [provision "34_63_56/1/2", term "預入金額" en "the deposit amount"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預入金額を提供した»
+attribute [provision "34_63_56/1/2", term "当該外国通貨で表示される元本の額" en "the principal amount denominated in the foreign currency"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_外国通貨で表示される元本の額を提供した»
+attribute [provision "34_63_56/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預金保険の保険金の支払の対象であるかどうかの別を提供した»
+attribute [provision "34_63_56/1/4", term "預入日及び満期日（自動継続扱いの有無を含む。）" en "the deposit date and maturity date"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_預入日及び満期日を提供した»
+attribute [provision "34_63_56/1/5", term "払戻しの方法" en "the method of withdrawal"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_払戻しの方法を提供した»
+attribute [provision "34_63_56/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_利息に関する事項を提供した»
+attribute [provision "34_63_56/1/7", term "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_中途解約時の取扱いを提供した»
+attribute [provision "34_63_56/1/8", term "当該特定預金等契約の成立の年月日" en "the date on which the specified deposit contract was concluded"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_契約の成立の年月日を提供した»
+attribute [provision "34_63_56/1/9", term "当該特定預金等契約に係る手数料等に関する事項" en "the matters concerning fees, etc."] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_手数料等に関する事項を提供した»
+attribute [provision "34_63_56/1/10", term "顧客の氏名又は名称" en "the name of the customer"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_顧客の氏名又は名称を提供した»
+attribute [provision "34_63_56/1/11", term "顧客が当該特定預金等契約に係る委託銀行に連絡する方法" en "the method by which the customer can contact the entrusting bank"] «銀行法施行規則».«第三十四条の六十三の五十六の事実».«第三十四条の六十三の五十六_顧客が委託銀行に連絡する方法を提供した»
 
 /-- 当該特定預金等契約（媒介に係る取引の契約）。 -/
-@[provision "34_63_56/1"]
+@[provision "34_63_56/1/8", term "当該特定預金等契約" en "the specified deposit contract"]
 def «第三十四条の六十三の五十六_当該特定預金等契約» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Ref «第十三条の四の契約» :=
-  w.«取引に係る契約» («第三十四条の六十三の五十六_媒介の取引» w k)
+  w.«取引に係る契約» (w.«第三十七条の四の契機に係る取引» k)
 
 /-! ## 柱書 -/
 
 /-- 第一項柱書: 特定預金等契約が成立したとき（電子決済等取扱業者が電子決済等関連預金媒介業務として媒介をした特定
 預金等契約であつて（準用の対象となる取引）、準用金融商品取引法第三十七条の四の内閣府令で定めるときに当たる事由では
 なく、成立の日があるとき）。 -/
-@[provision "34_63_56/1"]
+@[provision "34_63_56/1", term "特定預金等契約が成立したとき" en "when a specified deposit contract has been concluded"]
 def «第三十四条の六十三の五十六_特定預金等契約が成立したとき» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   «第五十二条の六十の十七の準用の対象となる取引» w.«to第五十二条の六十の十七の取引の事実»
-      («第三十四条の六十三の五十六_媒介の取引» w k) ∧
+      (w.«第三十七条の四の契機に係る取引» k) ∧
     ¬ «第五十二条の六十の十七_第三十七条の四の内閣府令で定めるとき» w.«to第五十二条の六十の十七_第三十七条の四の事実» k ∧
     (w.«特定預金等契約が成立し又は内閣府令で定めるときに当たる事由が生じた日» k).isSome = true
 
 instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Decidable («第三十四条の六十三の五十六_特定預金等契約が成立したとき» w k) := by
   unfold «第三十四条の六十三の五十六_特定預金等契約が成立したとき»; infer_instance
 
-/-- 第一号・第十一号: 当該特定預金等契約に係る委託銀行（契約の当事者たる銀行であつて、媒介に係る電子決済等取扱行為の
-委託をした銀行。法第二条第十七項第二号）。 -/
-@[provision "34_63_56/1"]
-def «第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Ref «民法».«人» :=
-  w.«取引の当事者たる銀行» («第三十四条の六十三の五十六_当該特定預金等契約» w k)
-
 /-- 第一号・第十一号: 当該特定預金等契約に係る委託銀行がある（契約の当事者たる銀行が、媒介に係る電子決済等取扱行為の
 委託銀行である。）。 -/
-@[provision "34_63_56/1"]
+@[provision "34_63_56/1/1", term "当該特定預金等契約に係る委託銀行" en "the entrusting bank relating to the specified deposit contract"]
 def «第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行がある» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
-  «委託銀行» w.«to電子決済等取扱業の事実» (w.«媒介に係る電子決済等取扱行為» («第三十四条の六十三の五十六_媒介の取引» w k))
-    («第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行» w k)
+  «委託銀行» w.«to電子決済等取扱業の事実» (w.«媒介に係る電子決済等取扱行為» (w.«第三十七条の四の契機に係る取引» k))
+    (w.«取引の当事者たる銀行» («第三十四条の六十三の五十六_当該特定預金等契約» w k))
 
 instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Decidable («第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行がある» w k) := by
   unfold «第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行がある»; infer_instance
@@ -123,7 +112,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
 /-! ## 各号 -/
 
 /-- 第一号: 当該特定預金等契約に係る委託銀行の商号（法第二条第十七項第二号の委託銀行）を提供した。 -/
-@[provision "34_63_56/1/1"]
+@[provision "34_63_56/1/1", term "当該特定預金等契約に係る委託銀行の商号" en "the trade name of the entrusting bank"]
 def «第三十四条の六十三の五十六第一号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   «第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行がある» w k ∧
     w.«第三十四条の六十三の五十六_委託銀行の商号を提供した» k = true
@@ -132,7 +121,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第一号の事項を提供した»; infer_instance
 
 /-- 第二号: 預入金額（元本の額が外国通貨で表示される場合にあつては、当該外国通貨で表示される元本の額）を提供した。 -/
-@[provision "34_63_56/1/2"]
+@[provision "34_63_56/1/2", term "預入金額（元本の額が外国通貨で表示される場合にあつては、当該外国通貨で表示される元本の額）" en "the deposit amount (where the principal amount is denominated in a foreign currency, the principal amount denominated in that foreign currency)"]
 def «第三十四条の六十三の五十六第二号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   if w.«第三十四条の六十三の五十六_元本の額が外国通貨で表示される» («第三十四条の六十三の五十六_当該特定預金等契約» w k) = true then
     w.«第三十四条の六十三の五十六_外国通貨で表示される元本の額を提供した» k = true
@@ -142,7 +131,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第二号の事項を提供した»; infer_instance
 
 /-- 第三号: 預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した。 -/
-@[provision "34_63_56/1/3"]
+@[provision "34_63_56/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"]
 def «第三十四条の六十三の五十六第三号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_預金保険の保険金の支払の対象であるかどうかの別を提供した» k = true
 
@@ -150,7 +139,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第三号の事項を提供した»; infer_instance
 
 /-- 第四号: 預入日及び満期日（自動継続扱いの有無を含む。）を提供した。 -/
-@[provision "34_63_56/1/4"]
+@[provision "34_63_56/1/4", term "預入日及び満期日（自動継続扱いの有無を含む。）" en "the deposit date and maturity date"]
 def «第三十四条の六十三の五十六第四号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_預入日及び満期日を提供した» k = true
 
@@ -158,7 +147,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第四号の事項を提供した»; infer_instance
 
 /-- 第五号: 払戻しの方法を提供した。 -/
-@[provision "34_63_56/1/5"]
+@[provision "34_63_56/1/5", term "払戻しの方法" en "the method of withdrawal"]
 def «第三十四条の六十三の五十六第五号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_払戻しの方法を提供した» k = true
 
@@ -166,7 +155,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第五号の事項を提供した»; infer_instance
 
 /-- 第六号: 利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した。 -/
-@[provision "34_63_56/1/6"]
+@[provision "34_63_56/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "the method of setting, paying and calculating interest and other matters concerning interest"]
 def «第三十四条の六十三の五十六第六号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_利息に関する事項を提供した» k = true
 
@@ -174,7 +163,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第六号の事項を提供した»; infer_instance
 
 /-- 第七号: 預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）を提供した。 -/
-@[provision "34_63_56/1/7"]
+@[provision "34_63_56/1/7", term "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "the treatment on cancellation before the end of the deposit period"]
 def «第三十四条の六十三の五十六第七号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_中途解約時の取扱いを提供した» k = true
 
@@ -182,7 +171,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第七号の事項を提供した»; infer_instance
 
 /-- 第八号: 当該特定預金等契約の成立の年月日を提供した。 -/
-@[provision "34_63_56/1/8"]
+@[provision "34_63_56/1/8", term "当該特定預金等契約の成立の年月日" en "the date on which the specified deposit contract was concluded"]
 def «第三十四条の六十三の五十六第八号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_契約の成立の年月日を提供した» k = true
 
@@ -190,7 +179,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第八号の事項を提供した»; infer_instance
 
 /-- 第九号: 当該特定預金等契約に係る手数料等に関する事項を提供した。 -/
-@[provision "34_63_56/1/9"]
+@[provision "34_63_56/1/9", term "当該特定預金等契約に係る手数料等に関する事項" en "the matters concerning fees, etc."]
 def «第三十四条の六十三の五十六第九号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_手数料等に関する事項を提供した» k = true
 
@@ -198,7 +187,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第九号の事項を提供した»; infer_instance
 
 /-- 第十号: 顧客の氏名又は名称を提供した。 -/
-@[provision "34_63_56/1/10"]
+@[provision "34_63_56/1/10", term "顧客の氏名又は名称" en "the name of the customer"]
 def «第三十四条の六十三の五十六第十号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   w.«第三十四条の六十三の五十六_顧客の氏名又は名称を提供した» k = true
 
@@ -206,7 +195,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
   unfold «第三十四条の六十三の五十六第十号の事項を提供した»; infer_instance
 
 /-- 第十一号: 顧客が当該特定預金等契約に係る委託銀行に連絡する方法（法第二条第十七項第二号の委託銀行）を提供した。 -/
-@[provision "34_63_56/1/11"]
+@[provision "34_63_56/1/11", term "顧客が当該特定預金等契約に係る委託銀行に連絡する方法" en "the method by which the customer can contact the entrusting bank"]
 def «第三十四条の六十三の五十六第十一号の事項を提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   «第三十四条の六十三の五十六_当該特定預金等契約に係る委託銀行がある» w k ∧
     w.«第三十四条の六十三の五十六_顧客が委託銀行に連絡する方法を提供した» k = true
@@ -218,7 +207,7 @@ instance (w : «第三十四条の六十三の五十六の事実») (k : Ref «�
 
 /-- 第一項: 特定預金等契約が成立したときにおける準用金融商品取引法第三十七条の四に規定する内閣府令で定める事項は、
 次に掲げる事項（第一号〜第十一号）とする。特定預金等契約が成立したときに、それらをすべて提供した。 -/
-@[provision "34_63_56/1", term "契約締結時交付書面の記載事項" context "電子決済等取扱業者" paraphrase "第三十七条の四に規定する内閣府令で定める事項" en "matters to be stated in the post-contract document"]
+@[provision "34_63_56/1", term "特定預金等契約が成立したときにおける準用金融商品取引法第三十七条の四に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 37-4 of the Financial Instruments and Exchange Act as applied mutatis mutandis, when a specified deposit contract has been concluded, are the following"]
 def «第三十四条の六十三の五十六の内閣府令で定める事項をすべて提供した» (w : «第三十四条の六十三の五十六の事実») (k : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   «第三十四条の六十三の五十六_特定預金等契約が成立したとき» w k ∧
   «第三十四条の六十三の五十六第一号の事項を提供した» w k ∧

@@ -44,7 +44,8 @@ structure «第五十二条の六十の十三の事実» extends «銀行法施�
   /-- その者が、当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に該当するか（委任事項）。 -/
   «第五十二条の六十の十三_政令で定める密接な関係を有する者に該当する» :
     («電子決済等取扱業者» : Ref «民法».«人») → («預託を受ける者» : Ref «民法».«人») → Bool
-attribute [provision "52_60_13/1", term "顧客の金銭その他の財産である" paraphrase "顧客の金銭その他の財産" en "is money or other property of a customer"] «銀行法».«第五十二条の六十の十三の事実».«第五十二条の六十の十三_顧客の金銭その他の財産である»
+attribute [provision "52_60_13/1", term "顧客の金銭その他の財産" en "money or other property of a customer"] «銀行法».«第五十二条の六十の十三の事実».«第五十二条の六十の十三_顧客の金銭その他の財産である»
+attribute [provision "52_60_13/1", term "電子決済等取扱業者と密接な関係を有する者として政令で定める者" en "person closely related to the electronic payment handling service provider specified by Cabinet Order" status "delegated"] «銀行法».«第五十二条の六十の十三の事実».«第五十二条の六十の十三_政令で定める密接な関係を有する者に該当する»
 
 /-! ## 第一項本文 -/
 
@@ -61,7 +62,7 @@ instance (w : «第五十二条の六十の十三の事実») (p q : Ref «民�
   unfold «第五十二条の六十の十三_密接な関係を有する者として政令で定める者»; infer_instance
 
 /-- 第一項: 電子決済等取扱業者が、その営む電子決済等取扱業に関してする預託である。 -/
-@[provision "52_60_13/1"]
+@[provision "52_60_13/1", term "その営む電子決済等取扱業に関して" en "in connection with the electronic payment handling services it conducts"]
 def «第五十二条の六十の十三_電子決済等取扱業者がその営む電子決済等取扱業に関して» (w : «第五十二条の六十の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («預託» : Ref «銀行法施行規則».«第三十四条の六十三の二十六の預託») :
     Prop :=
@@ -75,7 +76,7 @@ instance (w : «第五十二条の六十の十三の事実») (p : Ref «民法�
   unfold «第五十二条の六十の十三_電子決済等取扱業者がその営む電子決済等取扱業に関して»; infer_instance
 
 /-- 第一項: 顧客から金銭その他の財産の預託を受ける（預託を受ける者が当該電子決済等取扱業者自身である。）。 -/
-@[provision "52_60_13/1"]
+@[provision "52_60_13/1", term "顧客から金銭その他の財産の預託を受け" en "accepting deposit of money or other property from customers"]
 def «第五十二条の六十の十三_顧客から金銭その他の財産の預託を受ける» (w : «第五十二条の六十の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («預託» : Ref «銀行法施行規則».«第三十四条の六十三の二十六の預託») :
     Prop :=
@@ -89,7 +90,7 @@ instance (w : «第五十二条の六十の十三の事実») (p : Ref «民法�
 
 /-- 第一項: 当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に顧客の金銭その他の財産を預託させる
 （預託を受ける者が当該電子決済等取扱業者以外の者で、政令で定める者である。）。 -/
-@[provision "52_60_13/1"]
+@[provision "52_60_13/1", term "当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に顧客の金銭その他の財産を預託させ" en "having a closely related person specified by Cabinet Order hold customers' money or other property in deposit"]
 def «第五十二条の六十の十三_密接な関係を有する者に顧客の金銭その他の財産を預託させる»
     (w : «第五十二条の六十の十三の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («預託» : Ref «銀行法施行規則».«第三十四条の六十三の二十六の預託») : Prop :=
@@ -107,7 +108,7 @@ instance (w : «第五十二条の六十の十三の事実») (p : Ref «民法�
 
 /-- 第一項ただし書: 顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合（銀行法施行規則第三十四条の
 六十三の二十六）。 -/
-@[provision "52_60_13/1"]
+@[provision "52_60_13/1", term "顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance as unlikely to be detrimental to the protection of customers"]
 def «第五十二条の六十の十三ただし書_顧客の保護に欠けるおそれが少ない場合» (w : «第五十二条の六十の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («預託» : Ref «銀行法施行規則».«第三十四条の六十三の二十六の預託») :
     Prop :=
@@ -125,7 +126,7 @@ instance (w : «第五十二条の六十の十三の事実») (p : Ref «民法�
 その他の財産の預託を受け、又は当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に顧客の金銭その他の
 財産を預託させてはならない。ただし、顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合は、この限りで
 ない。電子決済等取扱業者がこれをすれば本項に違反する。 -/
-@[provision "52_60_13/1", term "電子決済等取扱業者の金銭等の預託の禁止" paraphrase "顧客から金銭その他の財産の預託を受け" en "prohibition on deposit of money, etc. by an electronic payment handling service provider"]
+@[provision "52_60_13/1", term "電子決済等取扱業者は、いかなる名目によるかを問わず、その営む電子決済等取扱業に関して、顧客から金銭その他の財産の預託を受け、又は当該電子決済等取扱業者と密接な関係を有する者として政令で定める者に顧客の金銭その他の財産を預託させてはならない。ただし、顧客の保護に欠けるおそれが少ない場合として内閣府令で定める場合は、この限りでない" en "an electronic payment handling service provider shall not, under any name, accept deposits of money or other property from customers or have closely related persons hold them, except in cases specified by Cabinet Office Ordinance as unlikely to harm customer protection"]
 def «第五十二条の六十の十三第一項違反» (w : «第五十二条の六十の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («預託» : Ref «銀行法施行規則».«第三十四条の六十三の二十六の預託») :
     Prop :=

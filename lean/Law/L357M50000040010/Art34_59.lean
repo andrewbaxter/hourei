@@ -13,7 +13,7 @@ import Law.L357M50000040010.Art5
 方法（第五項）を符号化する。
 
 * 別紙様式第十六号・第十八号・第十九号は本文データがないので、その様式により作成したかを報告書の事実とする。法人の
-  添付書類の「これらに代わる書面」は判断を要する（`status "open"`）。
+  添付書類の「これらに代わる書面」は添付書類の別の構成子とする。
 * 「事業年度経過後三月以内」は当該事業年度の末日から起算する（`Period.lastDay`）。
 * 承認は第一項の期間の末日まで（あらかじめ）に受けたときに限り効力を持ち、提出の期限は承認により延期された期限と
   なる（承認を受けた申請が二以上あるときは、挙げた順で最初のもの）。第三項の承認申請書の提出は第一項の期間の末日に
@@ -28,7 +28,7 @@ import Law.L357M50000040010.Art5
   報告書に記載された一の事項は同条の実体 `«銀行代理業に関する報告書の記載事項»` である。規定は銀行代理業者と報告書
   を受け取る。銀行代理業者であるかは法第五十二条の五十第一項の提出義務が生ずるか（法第二条の `«銀行代理業者»`）で、
   個人・法人の別は `«民法».«個人»`・`«民法».«法人»`（その者の `«人としての事実»`）で判断する。本条の状況
-  `«第三十四条の五十九の事実»` は法第五十二条の五十の `«銀行代理業に関する報告書の事実»`（提出した日、記載された
+  `«第三十四条の五十九の事実»` は法第五十二条の五十の `«第五十二条の五十の事実»`（提出した日、記載された
   事項とその縦覧を含む。）と第五条の `«金融庁長官等の事実»` を拡張する。参照符号化の報告書の記録（法の報告書の事実の
   記録と報告書を作成する者の記録を持つ。）と縦覧の事項の記録はなくなつた。
 * 提出先・承認申請書の提出先・承認をした者は行政機関（`Ref «国家行政組織法».«行政機関»`）である（参照符号化は
@@ -65,7 +65,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 報告書に添付した書類の別。 -/
-@[provision "34_59/1"]
+@[provision "34_59/1", term "それぞれ添付し" en "attach respectively"]
 inductive «第三十四条の五十九_添付書類の別» where
   /-- 個人: 別紙様式第十六号により作成した財産に関する調書。 -/
   | «別紙様式第十六号により作成した財産に関する調書»
@@ -78,27 +78,33 @@ inductive «第三十四条の五十九_添付書類の別» where
   /-- 法人: 貸借対照表及び損益計算書に代わる書面として添付したもの。 -/
   | «これらに代わる書面として添付したもの»
   deriving Repr, DecidableEq
+attribute [provision "34_59/1", term "別紙様式第十六号により作成した財産に関する調書" en "statement of property prepared using Appended Form No. 16"] «銀行法施行規則».«第三十四条の五十九_添付書類の別».«別紙様式第十六号により作成した財産に関する調書»
+attribute [provision "34_59/1", term "収支の状況を記載した書面" en "document stating the status of income and expenditure"] «銀行法施行規則».«第三十四条の五十九_添付書類の別».«収支の状況を記載した書面»
+attribute [provision "34_59/1", term "貸借対照表" en "balance sheet"] «銀行法施行規則».«第三十四条の五十九_添付書類の別».«貸借対照表»
+attribute [provision "34_59/1", term "損益計算書" en "profit and loss statement"] «銀行法施行規則».«第三十四条の五十九_添付書類の別».«損益計算書»
+attribute [provision "34_59/1", term "これらに代わる書面" en "documents in lieu thereof"] «銀行法施行規則».«第三十四条の五十九_添付書類の別».«これらに代わる書面として添付したもの»
 
-/-- 第五項: 報告書を備え置いた場所。 -/
-@[provision "34_59/5"]
+/-- 第五項: 報告書を備え置く場所。 -/
+@[provision "34_59/5", term "金融庁（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局）"
+    en "the Financial Services Agency (or, where the competent Director-General receives the report under Article 17-4 of the Order, the Local Finance Bureau or Fukuoka Local Finance Branch Bureau whose district covers the location of the principal business office)"]
 inductive «第三十四条の五十九_備置きの場所» where
   /-- 金融庁。 -/
   | «金融庁»
   /-- 財務局又は福岡財務支局（その長である財務局長又は福岡財務支局長で示す。）。 -/
   | «財務局等» («局長» : Ref «国家行政組織法».«行政機関»)
-  /-- 備え置いていない。 -/
-  | «備え置いていない»
   deriving Repr, DecidableEq
+attribute [provision "34_59/5", term "金融庁" en "the Financial Services Agency"] «銀行法施行規則».«第三十四条の五十九_備置きの場所».«金融庁»
+attribute [provision "34_59/5", term "当該銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局" en "the Local Finance Bureau or Fukuoka Local Finance Branch Bureau whose district covers the location of the principal business office of the bank agent"] «銀行法施行規則».«第三十四条の五十九_備置きの場所».«財務局等»
 
 /-- 第二項〜第四項: 銀行代理業に関する報告書の提出の延期の承認の一の申請（承認申請書の提出）。 -/
-@[provision "34_59/3", entity]
+@[provision "34_59/3", term "承認申請書" en "written application for approval", entity]
 structure «第三十四条の五十九の延期の承認の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項〜第五項の判断に必要な、銀行代理業に関する報告書の作成・提出・縦覧と提出の延期の承認に関する事実。
 銀行代理業者であるか、報告書を提出した日、記載された事項とその縦覧は法第五十二条の五十の事実による。 -/
-@[provision "34_59/1", situation]
-structure «第三十四条の五十九の事実» extends «銀行代理業に関する報告書の事実», «民法».«人の事実»,
+@[provision "34_59", situation]
+structure «第三十四条の五十九の事実» extends «第五十二条の五十の事実», «民法».«人の事実»,
     «金融庁長官等の事実» where
   /-- 第一項: その報告書に係る事業年度の末日。 -/
   «第三十四条の五十九_事業年度の末日» : Ref «銀行代理業に関する報告書» → Date
@@ -108,9 +114,6 @@ structure «第三十四条の五十九の事実» extends «銀行代理業に�
   «第三十四条の五十九_別紙様式第十九号により作成した» : Ref «銀行代理業に関する報告書» → Bool
   /-- 第一項: その報告書に添付した書類。 -/
   «第三十四条の五十九_添付した書類» : Ref «銀行代理業に関する報告書» → List «第三十四条の五十九_添付書類の別»
-  /-- 第一項: 代わる書面として添付したものが、貸借対照表及び損益計算書に代わる書面であるか（判断を要する。代わる
-  書面として添付したものがある場合に限つて問う。）。 -/
-  «第三十四条の五十九_添付したものがこれらに代わる書面である» : Ref «銀行代理業に関する報告書» → Bool
   /-- 第一項: その報告書を提出した先（提出していなければ none）。 -/
   «第三十四条の五十九_報告書を提出した先» :
     Ref «銀行代理業に関する報告書» → Option (Ref «国家行政組織法».«行政機関»)
@@ -141,31 +144,37 @@ structure «第三十四条の五十九の事実» extends «銀行代理業に�
   «第三十四条の五十九_承認により延期された提出の期限» : Ref «第三十四条の五十九の延期の承認の申請» → Date
   /-- 第五項: その報告書が直前事業年度に係るものであるか。 -/
   «第三十四条の五十九_直前事業年度に係る» : Ref «銀行代理業に関する報告書» → Bool
-  /-- 第五項: その報告書を備え置いた場所。 -/
-  «第三十四条の五十九_備置きの場所» : Ref «銀行代理業に関する報告書» → «第三十四条の五十九_備置きの場所»
+  /-- 第五項: その報告書を備え置いた場所（備え置いていなければ none）。 -/
+  «第三十四条の五十九_備置きの場所» : Ref «銀行代理業に関する報告書» → Option «第三十四条の五十九_備置きの場所»
   /-- 第五項: その事項が顧客の保護に必要と認められる部分であるか（判断を要する。）。 -/
   «第三十四条の五十九_顧客の保護に必要と認められる» : Ref «銀行代理業に関する報告書の記載事項» → Bool
-attribute [provision "34_59/1", term "事業年度の末日" paraphrase "事業年度経過後" en "last day of the business year"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_事業年度の末日»
-attribute [provision "34_59/1", term "添付した書類" paraphrase "それぞれ添付して" en "documents attached to the report"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_添付した書類»
-attribute [provision "34_59/1", term "報告書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_報告書を提出した先»
-attribute [provision "34_59/2", term "提出の延期の承認" paraphrase "承認を受けて、当該提出を延期する" en "approval of postponement of the submission"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の承認を受けようとする»
-attribute [provision "34_59/3", term "承認申請書の提出先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書を提出した先»
-attribute [provision "34_59/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書を提出した日»
-attribute [provision "34_59/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書に理由書を添付した»
-attribute [provision "34_59/4", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" actor "金融庁長官等" en "has examined whether there are unavoidable reasons for the postponement"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の理由を審査した»
-attribute [provision "34_59/2", term "承認をした者" paraphrase "承認を受けて、当該提出を延期する" en "person who gave the approval"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期を承認した行政機関»
-attribute [provision "34_59/2", term "承認を受けた日" paraphrase "承認を受けて、当該提出を延期する" en "date on which the approval was received"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の承認を受けた日»
-attribute [provision "34_59/2", term "延期された提出の期限" paraphrase "当該提出を延期する" en "postponed submission deadline"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認により延期された提出の期限»
+attribute [provision "34_59/1", term "事業年度経過" en "end of the business year"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_事業年度の末日»
+attribute [provision "34_59/1", term "別紙様式第十八号により" en "using Appended Form No. 18"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_別紙様式第十八号により作成した»
+attribute [provision "34_59/1", term "別紙様式第十九号により" en "using Appended Form No. 19"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_別紙様式第十九号により作成した»
+attribute [provision "34_59/1", term "それぞれ添付し" en "attach respectively"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_添付した書類»
+attribute [provision "34_59/1", term "金融庁長官等に提出" en "submit to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_報告書を提出した先»
+attribute [provision "34_59/2", term "やむを得ない理由により前項に規定する期間内に銀行代理業に関する報告書の提出をすることができない" en "cannot submit the report on bank agency services within the period prescribed in the preceding paragraph for an unavoidable reason"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_やむを得ない理由により期間内に提出できない»
+attribute [provision "34_59/3", term "承認を受けようとする" en "intends to obtain the approval"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の承認を受けようとする»
+attribute [provision "34_59/3", term "承認申請書" en "written applications for approval"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の承認の申請の一覧»
+attribute [provision "34_59/3", term "金融庁長官等に提出" en "submit to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書を提出した先»
+attribute [provision "34_59/3", term "承認申請書に理由書を添付して金融庁長官等に提出" en "submit the written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書を提出した日»
+attribute [provision "34_59/3", term "承認申請書に理由書を添付し" en "attach a statement of reasons to the written application for approval"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認申請書に理由書を添付した»
+attribute [provision "34_59/4", term "当該申請をした銀行代理業者が第二項の規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査" actor "金融庁長官等" en "examine whether the bank agent that filed the application has an unavoidable reason for postponing the submission under paragraph (2)"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の理由を審査した»
+attribute [provision "34_59/2", term "金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認" en "approval of the Commissioner of the Financial Services Agency (or, where the competent Director-General of the Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau receives the report under Article 17-4 of the Order, that Director-General)"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期を承認した行政機関»
+attribute [provision "34_59/2", term "金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受け" en "obtain the approval of the Commissioner of the Financial Services Agency (or the competent Director-General)"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_延期の承認を受けた日»
+attribute [provision "34_59/2", term "当該提出を延期" en "postpone the submission"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_承認により延期された提出の期限»
 attribute [provision "34_59/5", term "直前事業年度に係る" en "relates to the immediately preceding business year"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_直前事業年度に係る»
-attribute [provision "34_59/5", term "報告書を備え置いた場所" paraphrase "財務局又は福岡財務支局）に備え置き" en "place where the report is kept"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_備置きの場所»
+attribute [provision "34_59/5", term "金融庁（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局）に備え置き" en "keep at the Financial Services Agency (or the competent Local Finance Bureau or Fukuoka Local Finance Branch Bureau)"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_備置きの場所»
+attribute [provision "34_59/5", term "顧客の保護に必要と認められる部分" en "part deemed necessary for protecting customers"] «銀行法施行規則».«第三十四条の五十九の事実».«第三十四条の五十九_顧客の保護に必要と認められる»
 
 /-! ## 共通 -/
 
 /-- 第一項: 銀行代理業者に、法第五十二条の五十第一項のその報告書の提出義務が生ずる（銀行代理業者である。）。 -/
-@[provision "34_59/1"]
+@[provision "34_59/1", term "法第五十二条の五十第一項の規定による銀行代理業に関する報告書"
+    en "report on bank agency services under Article 52-50(1) of the Act"]
 def «第三十四条の五十九_法第五十二条の五十第一項の報告書を提出すべき» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  («第五十二条の五十第一項の報告書の提出義務» w.«to銀行代理業に関する報告書の事実» «銀行代理業者» «報告書»).isSome
+  («第五十二条の五十第一項の報告書の提出義務» w.«to第五十二条の五十の事実» «銀行代理業者» «報告書»).isSome
     = true
 
 instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«人») (r : Ref «銀行代理業に関する報告書») :
@@ -174,8 +183,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 
 /-- 第二項括弧書・第五項括弧書: 令第十七条の四の規定により（法第五十九条により）、当該銀行代理業者について法第
 五十二条の五十第一項の報告書を受理する行政機関。 -/
-@[provision "34_59/2", term "報告書を受理する行政機関" paraphrase "令第十七条の四の規定により"
-    en "authority receiving the report (bank agency services)"]
+@[provision "34_59/2", term "当該銀行代理業に関する報告書を受理する"
+    en "receives the report on bank agency services"]
 def «第三十四条の五十九_報告書を受理する行政機関» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の五十第一項の報告書の受理の権限» «銀行代理業者»
@@ -183,7 +192,8 @@ def «第三十四条の五十九_報告書を受理する行政機関» (w : «
 /-- 第二項括弧書・第五項括弧書: 令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄
 する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する
 場合。 -/
-@[provision "34_59/2"]
+@[provision "34_59/2", term "令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合"
+    en "where the Director-General of the Local Finance Bureau with jurisdiction over the location of the principal business office (or the Director-General of the Fukuoka Local Finance Branch Bureau) receives the report under Article 17-4 of the Order"]
 def «第三十四条の五十九_財務局長等が受理する» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   «財務省設置法».«財務局長又は財務支局長» («第三十四条の五十九_報告書を受理する行政機関» w «銀行代理業者»)
@@ -195,9 +205,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-- 第二項: 承認をする者。金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を
 管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に
 関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）。 -/
-@[provision "34_59/2", term "主たる営業所又は事務所の所在地を管轄する財務局長"
-    paraphrase "主たる営業所又は事務所の所在地を管轄する財務局長"
-    en "Director-General of the Local Finance Bureau with jurisdiction over the location of the principal business office"]
+@[provision "34_59/2", term "金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）"
+    en "the Commissioner of the Financial Services Agency (or, where the competent Director-General of the Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau receives the report under Article 17-4 of the Order, that Director-General)"]
 def «第三十四条の五十九_承認をする者» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   if «第三十四条の五十九_財務局長等が受理する» w «銀行代理業者» then
@@ -207,12 +216,12 @@ def «第三十四条の五十九_承認をする者» (w : «第三十四条の
 /-! ## 第一項 期間 -/
 
 /-- 第一項: 報告書の提出の期間（事業年度経過後三月以内）。 -/
-@[provision "34_59/1", term "事業年度経過後三月以内" context "銀行代理業に関する報告書"
-    en "within three months after the end of the business year (report on bank agency services)"]
+@[provision "34_59/1", term "事業年度経過後三月以内"
+    en "within three months after the end of the business year"]
 def «第三十四条の五十九第一項の提出期間» : Period := .months 3
 
 /-- 第一項に規定する期間の末日（事業年度経過後三月の末日）。 -/
-@[provision "34_59/1"]
+@[provision "34_59/2", term "前項に規定する期間" en "the period prescribed in the preceding paragraph"]
 def «第三十四条の五十九第一項の期間の末日» (w : «第三十四条の五十九の事実»)
     («報告書» : Ref «銀行代理業に関する報告書») : Date :=
   Period.lastDay (w.«第三十四条の五十九_事業年度の末日» «報告書») «第三十四条の五十九第一項の提出期間»
@@ -221,8 +230,8 @@ def «第三十四条の五十九第一項の期間の末日» (w : «第三十�
 
 /-- 第二項: やむを得ない理由により前項に規定する期間内に銀行代理業に関する報告書の提出をすることができない
 （判断を要する。）。 -/
-@[provision "34_59/2", term "やむを得ない理由" context "銀行代理業に関する報告書の提出の延期"
-    en "unavoidable reason (postponement of the report on bank agency services)" status "open"]
+@[provision "34_59/2", term "やむを得ない理由により前項に規定する期間内に銀行代理業に関する報告書の提出をすることができない"
+    en "cannot submit the report on bank agency services within the period prescribed in the preceding paragraph for an unavoidable reason" status "open"]
 def «第三十四条の五十九_提出できないやむを得ない理由» (w : «第三十四条の五十九の事実»)
     («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   w.«第三十四条の五十九_やむを得ない理由により期間内に提出できない» «報告書» = true
@@ -231,13 +240,12 @@ instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理�
     Decidable («第三十四条の五十九_提出できないやむを得ない理由» w r) := by
   unfold «第三十四条の五十九_提出できないやむを得ない理由»; infer_instance
 
-/-- 第二項: 報告書についての一の申請により、やむを得ない理由がある場合に、あらかじめ（第一項の期間の末日までに）
-承認をする者の承認を受けた。 -/
-@[provision "34_59/2"]
+/-- 第二項: 報告書についての一の申請により、あらかじめ（第一項の期間の末日までに）承認をする者の承認を受けた。 -/
+@[provision "34_59/2", term "あらかじめ金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受け"
+    en "obtain in advance the approval of the Commissioner of the Financial Services Agency (or the competent Director-General)"]
 def «第三十四条の五十九_あらかじめ承認を受けた申請» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書»)
     (a : Ref «第三十四条の五十九の延期の承認の申請») : Prop :=
-  «第三十四条の五十九_提出できないやむを得ない理由» w «報告書» ∧
   ∃ d ∈ (w.«第三十四条の五十九_延期の承認を受けた日» a).toList,
     w.«第三十四条の五十九_延期を承認した行政機関» a = «第三十四条の五十九_承認をする者» w «銀行代理業者» ∧
     (Deadline.inAdvanceOf («第三十四条の五十九第一項の期間の末日» w «報告書»)).metBy d false = true
@@ -250,10 +258,12 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-- 第二項: 銀行代理業者は、やむを得ない理由により前項に規定する期間内に報告書の提出をすることができない場合には、
 あらかじめ（同項の期間の末日までに）金融庁長官（令第十七条の四の規定により財務局長等が報告書を受理する場合は
 その財務局長又は福岡財務支局長）の承認を受けて、当該提出を延期することができる。延期が認められる。 -/
-@[provision "34_59/2", term "提出を延期することができる" en "may postpone the submission of the report on bank agency services"]
+@[provision "34_59/2", term "銀行代理業者は、やむを得ない理由により前項に規定する期間内に銀行代理業に関する報告書の提出をすることができない場合には、あらかじめ金融庁長官（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該銀行代理業に関する報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受けて、当該提出を延期することができる"
+    en "a bank agent that cannot submit the report within the period for an unavoidable reason may, with prior approval of the Commissioner (or the competent Director-General), postpone the submission"]
 def «第三十四条の五十九第二項の延期が認められる» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   «第三十四条の五十九_法第五十二条の五十第一項の報告書を提出すべき» w «銀行代理業者» «報告書» ∧
+  «第三十四条の五十九_提出できないやむを得ない理由» w «報告書» ∧
   w.«第三十四条の五十九_延期の承認を受けようとする» «報告書» = true ∧
   ∃ a ∈ w.«第三十四条の五十九_延期の承認の申請の一覧» «報告書»,
     «第三十四条の五十九_あらかじめ承認を受けた申請» w «銀行代理業者» «報告書» a
@@ -266,7 +276,7 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 
 /-- 第一項・第二項: 報告書の提出の期限。事業年度経過後三月以内（その期間の末日）、ただし第二項の延期が認められる
 ときは承認により延期された期限（挙げた順で最初に承認を受けた申請によるもの）。 -/
-@[provision "34_59/1", defines «銀行法».«第五十二条の五十第一項の提出期日»]
+@[provision "34_59/2", term "当該提出を延期することができる" en "may postpone the submission", defines «銀行法».«第五十二条の五十第一項の提出期日»]
 def «第三十四条の五十九の提出の期限» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Date :=
   if «第三十四条の五十九第二項の延期が認められる» w «銀行代理業者» «報告書» then
@@ -276,40 +286,9 @@ def «第三十四条の五十九の提出の期限» (w : «第三十四条の�
     | none => «第三十四条の五十九第一項の期間の末日» w «報告書»
   else «第三十四条の五十九第一項の期間の末日» w «報告書»
 
-/-- 第一項: 個人である場合に、報告書を別紙様式第十八号により作成した（様式の内容は本文データなし）。 -/
-@[provision "34_59/1", term "別紙様式第十八号" context "銀行代理業に関する報告書・個人"
-    en "Appended Form No. 18 (report on bank agency services, individual)"]
-def «第三十四条の五十九_別紙様式第十八号による» (w : «第三十四条の五十九の事実»)
-    («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  w.«第三十四条の五十九_別紙様式第十八号により作成した» «報告書» = true
-
-instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理業に関する報告書») :
-    Decidable («第三十四条の五十九_別紙様式第十八号による» w r) := by
-  unfold «第三十四条の五十九_別紙様式第十八号による»; infer_instance
-
-/-- 第一項: 法人である場合に、報告書を別紙様式第十九号により作成した（様式の内容は本文データなし）。 -/
-@[provision "34_59/1", term "別紙様式第十九号" context "銀行代理業に関する報告書・法人"
-    en "Appended Form No. 19 (report on bank agency services, juridical person)"]
-def «第三十四条の五十九_別紙様式第十九号による» (w : «第三十四条の五十九の事実»)
-    («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  w.«第三十四条の五十九_別紙様式第十九号により作成した» «報告書» = true
-
-instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理業に関する報告書») :
-    Decidable («第三十四条の五十九_別紙様式第十九号による» w r) := by
-  unfold «第三十四条の五十九_別紙様式第十九号による»; infer_instance
-
-/-- 第一項: 貸借対照表及び損益計算書に代わる書面（判断を要する。）。 -/
-@[provision "34_59/1", term "貸借対照表及び損益計算書に代わる書面" context "銀行代理業に関する報告書" paraphrase "これらに代わる書面" en "documents in lieu of a balance sheet and profit and loss statement" status "open"]
-def «第三十四条の五十九_これらに代わる書面» (w : «第三十四条の五十九の事実»)
-    («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  w.«第三十四条の五十九_添付したものがこれらに代わる書面である» «報告書» = true
-
-instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理業に関する報告書») :
-    Decidable («第三十四条の五十九_これらに代わる書面» w r) := by
-  unfold «第三十四条の五十九_これらに代わる書面»; infer_instance
-
 /-- 第一項: 個人にあつては別紙様式第十六号により作成した財産に関する調書及び収支の状況を記載した書面を添付した。 -/
-@[provision "34_59/1"]
+@[provision "34_59/1", term "個人にあつては別紙様式第十六号により作成した財産に関する調書及び収支の状況を記載した書面"
+    en "for an individual, a statement of property prepared using Appended Form No. 16 and a document stating the status of income and expenditure"]
 def «第三十四条の五十九_個人の添付書類を添付した» (w : «第三十四条の五十九の事実»)
     («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   .«別紙様式第十六号により作成した財産に関する調書» ∈ w.«第三十四条の五十九_添付した書類» «報告書» ∧
@@ -320,13 +299,13 @@ instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理�
   unfold «第三十四条の五十九_個人の添付書類を添付した»; infer_instance
 
 /-- 第一項: 法人にあつては貸借対照表及び損益計算書又はこれらに代わる書面を添付した。 -/
-@[provision "34_59/1"]
+@[provision "34_59/1", term "法人にあつては貸借対照表及び損益計算書又はこれらに代わる書面"
+    en "for a juridical person, a balance sheet and profit and loss statement or documents in lieu thereof"]
 def «第三十四条の五十九_法人の添付書類を添付した» (w : «第三十四条の五十九の事実»)
     («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   (.«貸借対照表» ∈ w.«第三十四条の五十九_添付した書類» «報告書» ∧
     .«損益計算書» ∈ w.«第三十四条の五十九_添付した書類» «報告書») ∨
-  (.«これらに代わる書面として添付したもの» ∈ w.«第三十四条の五十九_添付した書類» «報告書» ∧
-    «第三十四条の五十九_これらに代わる書面» w «報告書»)
+  .«これらに代わる書面として添付したもの» ∈ w.«第三十四条の五十九_添付した書類» «報告書»
 
 instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理業に関する報告書») :
     Decidable («第三十四条の五十九_法人の添付書類を添付した» w r) := by
@@ -334,15 +313,16 @@ instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理�
 
 /-- 第一項: 報告書は、銀行代理業者が個人である場合においては別紙様式第十八号により、法人である場合においては別紙
 様式第十九号により、それぞれ作成し、個人にあつては財産に関する調書及び収支の状況を記載した書面を、法人にあつては
-貸借対照表及び損益計算書又はこれらに代わる書面を、それぞれ添付する。 -/
-@[provision "34_59/1", term "銀行代理業に関する報告書の様式及び添付書類" paraphrase "別紙様式第十九号により、それぞれ作成し" en "form and attachments of the report on bank agency services", defines «銀行法».«第五十二条の五十第一項_内閣府令で定めるところにより作成»]
+貸借対照表及び損益計算書又はこれらに代わる書面を、それぞれ添付する（様式の内容は本文データなし）。 -/
+@[provision "34_59/1", term "銀行代理業者が個人である場合においては別紙様式第十八号により、法人である場合においては別紙様式第十九号により、それぞれ作成し、個人にあつては別紙様式第十六号により作成した財産に関する調書及び収支の状況を記載した書面を、法人にあつては貸借対照表及び損益計算書又はこれらに代わる書面を、それぞれ添付し"
+    en "prepared using Appended Form No. 18 for an individual bank agent or No. 19 for a juridical person, with the respective documents attached", defines «銀行法».«第五十二条の五十第一項_内閣府令で定めるところにより作成»]
 def «第三十四条の五十九_様式により作成し書類を添付した» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   («民法».«個人» (w.«人としての事実» «銀行代理業者») →
-    «第三十四条の五十九_別紙様式第十八号による» w «報告書» ∧
+    w.«第三十四条の五十九_別紙様式第十八号により作成した» «報告書» = true ∧
     «第三十四条の五十九_個人の添付書類を添付した» w «報告書») ∧
   («民法».«法人» (w.«人としての事実» «銀行代理業者») →
-    «第三十四条の五十九_別紙様式第十九号による» w «報告書» ∧
+    w.«第三十四条の五十九_別紙様式第十九号により作成した» «報告書» = true ∧
     «第三十四条の五十九_法人の添付書類を添付した» w «報告書»)
 
 instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«人») (r : Ref «銀行代理業に関する報告書») :
@@ -352,7 +332,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-- 第一項: 法第五十二条の五十第一項の規定による銀行代理業に関する報告書は、所定の様式により作成し、所定の書類を
 添付して、事業年度経過後三月以内（第二項の延期が認められるときは延期された期限まで）に金融庁長官等に提出しなければ
 ならない（銀行代理業者が、報告書を受理する行政機関に対して負う。）。 -/
-@[provision "34_59/1", term "銀行代理業に関する報告書の提出" en "submission of the report on bank agency services to the Commissioner etc."]
+@[provision "34_59/1", term "法第五十二条の五十第一項の規定による銀行代理業に関する報告書は、銀行代理業者が個人である場合においては別紙様式第十八号により、法人である場合においては別紙様式第十九号により、それぞれ作成し、個人にあつては別紙様式第十六号により作成した財産に関する調書及び収支の状況を記載した書面を、法人にあつては貸借対照表及び損益計算書又はこれらに代わる書面を、それぞれ添付して、事業年度経過後三月以内に金融庁長官等に提出しなければならない"
+    en "the report on bank agency services under Article 52-50(1) of the Act must be prepared using the prescribed form, with the prescribed documents attached, and submitted to the Commissioner, etc. within three months after the end of the business year"]
 def «第三十四条の五十九第一項の提出義務» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -363,16 +344,6 @@ def «第三十四条の五十九第一項の提出義務» (w : «第三十四�
              («第三十四条の五十九の提出の期限» w «銀行代理業者» «報告書») }
   else none
 
-/-- 第一項: 報告書を金融庁長官等に提出した。 -/
-@[provision "34_59/1"]
-def «第三十四条の五十九_金融庁長官等に提出した» (w : «第三十四条の五十九の事実»)
-    («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  ∃ k ∈ (w.«第三十四条の五十九_報告書を提出した先» «報告書»).toList, «金融庁長官等» w.«to金融庁長官等の事実» k
-
-instance (w : «第三十四条の五十九の事実») (r : Ref «銀行代理業に関する報告書») :
-    Decidable («第三十四条の五十九_金融庁長官等に提出した» w r) := by
-  unfold «第三十四条の五十九_金融庁長官等に提出した»; infer_instance
-
 /-- 第一項の義務を満たす: 所定の様式で作成し所定の書類を添付した報告書を、期限内に金融庁長官等に提出した（義務が
 生じない場合を含む。）。 -/
 @[provision "34_59/1"]
@@ -380,7 +351,7 @@ def «第三十四条の五十九第一項の提出義務を満たす» (w : «�
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   ∀ d ∈ («第三十四条の五十九第一項の提出義務» w «銀行代理業者» «報告書»).toList,
     «第三十四条の五十九_様式により作成し書類を添付した» w «銀行代理業者» «報告書» ∧
-    «第三十四条の五十九_金融庁長官等に提出した» w «報告書» ∧
+    (∃ k ∈ (w.«第三十四条の五十九_報告書を提出した先» «報告書»).toList, «金融庁長官等» w.«to金融庁長官等の事実» k) ∧
     ∃ f ∈ (w.«報告書を内閣総理大臣に提出した日» «報告書»).toList, d.deadline.metBy f false = true
 
 instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«人») (r : Ref «銀行代理業に関する報告書») :
@@ -390,7 +361,7 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-! ## 第三項 承認申請書 -/
 
 /-- 第三項: 銀行代理業者が、その報告書について前項の規定による承認を受けようとする。 -/
-@[provision "34_59/3"]
+@[provision "34_59/3", term "前項の規定による承認を受けようとする" en "intends to obtain the approval under the preceding paragraph"]
 def «第三十四条の五十九第三項_承認を受けようとする» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
   «第三十四条の五十九_法第五十二条の五十第一項の報告書を提出すべき» w «銀行代理業者» «報告書» ∧
@@ -402,7 +373,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 
 /-- 第三項: 銀行代理業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に
 提出しなければならない。承認を受けるべき第一項の期間の末日に先立つて（あらかじめ）、承認をする者に提出する。 -/
-@[provision "34_59/3", term "銀行代理業に関する報告書の提出の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "filing of the application for approval of postponement of the report on bank agency services"]
+@[provision "34_59/3", term "銀行代理業者は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない"
+    en "a bank agent intending to obtain the approval must submit a written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の五十九第三項の承認申請書の提出義務» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -413,7 +385,8 @@ def «第三十四条の五十九第三項の承認申請書の提出義務» (w
   else none
 
 /-- 第三項: 理由書を添付した承認申請書を、期限 `d` までに金融庁長官等に提出した申請がある。 -/
-@[provision "34_59/3"]
+@[provision "34_59/3", term "承認申請書に理由書を添付して金融庁長官等に提出"
+    en "submit the written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の五十九第三項_承認申請書を提出した» (w : «第三十四条の五十九の事実»)
     («報告書» : Ref «銀行代理業に関する報告書») (d : Deadline) : Prop :=
   ∃ a ∈ w.«第三十四条の五十九_延期の承認の申請の一覧» «報告書»,
@@ -441,7 +414,7 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 
 /-- 第四項: 前項の規定による承認の申請があつた（銀行代理業者が承認を受けようとして、その申請の承認申請書を
 金融庁長官等に提出した。）。 -/
-@[provision "34_59/4"]
+@[provision "34_59/4", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の五十九第四項_承認の申請があつた» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書»)
     (a : Ref «第三十四条の五十九の延期の承認の申請») : Prop :=
@@ -457,7 +430,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-- 第四項: 金融庁長官等は前項の規定による承認の申請があつたときは、当該申請をした銀行代理業者が第二項の規定による
 提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする。期限の定めはない
 （承認申請書の提出を受けた金融庁長官等が、申請をした銀行代理業者に対して負う。）。 -/
-@[provision "34_59/4", term "提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "examines whether there are reasons deemed unavoidable for postponing the submission"]
+@[provision "34_59/4", term "金融庁長官等は前項の規定による承認の申請があつたときは、当該申請をした銀行代理業者が第二項の規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする"
+    en "when an application for approval is filed, the Commissioner of the Financial Services Agency, etc. is to examine whether the bank agent has an unavoidable reason for postponing the submission"]
 def «第三十四条の五十九第四項の審査義務» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書»)
     (a : Ref «第三十四条の五十九の延期の承認の申請») :
@@ -484,8 +458,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-! ## 第五項 縦覧 -/
 
 /-- 第五項: 顧客の保護に必要と認められる部分（判断を要する。）。 -/
-@[provision "34_59/5", term "顧客の保護に必要と認められる部分" context "銀行代理業に関する報告書"
-    en "part deemed necessary for protecting customers (report on bank agency services)" status "open"]
+@[provision "34_59/5", term "顧客の保護に必要と認められる部分"
+    en "part deemed necessary for protecting customers" status "open"]
 def «第三十四条の五十九_顧客の保護に必要と認められる» (w : «第三十四条の五十九の事実»)
     («事項» : Ref «銀行代理業に関する報告書の記載事項») : Prop :=
   w.«第三十四条の五十九_顧客の保護に必要と認められる» «事項» = true
@@ -496,31 +470,28 @@ instance (w : «第三十四条の五十九の事実») (e : Ref «銀行代理�
 
 /-- 第五項: 縦覧に供すべき事項（顧客の秘密を害するおそれのある事項又は当該銀行代理業者の業務の遂行上不当な不利益を
 与えるおそれのある事項を除き、顧客の保護に必要と認められる部分）。 -/
-@[provision "34_59/5"]
+@[provision "34_59/5", term "顧客の秘密を害するおそれのある事項又は当該銀行代理業者の業務の遂行上不当な不利益を与えるおそれのある事項を除き顧客の保護に必要と認められる部分"
+    en "the part deemed necessary for protecting customers, excluding matters likely to harm customer confidentiality or to cause undue disadvantage to the bank agent's business"]
 def «第三十四条の五十九_縦覧に供すべき事項» (w : «第三十四条の五十九の事実»)
     («事項» : Ref «銀行代理業に関する報告書の記載事項») : Prop :=
   unless' («第三十四条の五十九_顧客の保護に必要と認められる» w «事項»)
-    («第五十二条の五十第二項_縦覧から除かれる事項» w.«to銀行代理業に関する報告書の事実» «事項»)
+    («第五十二条の五十第二項_縦覧から除かれる事項» w.«to第五十二条の五十の事実» «事項»)
 
 instance (w : «第三十四条の五十九の事実») (e : Ref «銀行代理業に関する報告書の記載事項») :
     Decidable («第三十四条の五十九_縦覧に供すべき事項» w e) := by
   unfold «第三十四条の五十九_縦覧に供すべき事項»; infer_instance
 
-/-- 第五項: 報告書を備え置くべき場所（金融庁、又は令第十七条の四の規定により財務局長等が受理する場合は当該銀行代理業者
-の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局。受理する局長の財務局等で示す。）。 -/
-@[provision "34_59/5", term "主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局"
-    en "Local Finance Bureau or Fukuoka Local Finance Branch Bureau whose district covers the location of the principal business office"]
-def «第三十四条の五十九_備え置くべき場所» (w : «第三十四条の五十九の事実») («銀行代理業者» : Ref «民法».«人») :
-    «第三十四条の五十九_備置きの場所» :=
-  if «第三十四条の五十九_財務局長等が受理する» w «銀行代理業者» then
-    .«財務局等» («第三十四条の五十九_報告書を受理する行政機関» w «銀行代理業者»)
-  else .«金融庁»
-
-/-- 第五項の縦覧の内容: 報告書を所定の場所に備え置き、縦覧に供すべき事項をすべて公衆の縦覧に供している。 -/
-@[provision "34_59/5", term "備え置き、公衆の縦覧に供する" en "is kept and made available for public inspection", defines «銀行法».«第五十二条の五十第二項_内閣府令で定めるところにより縦覧»]
+/-- 第五項の縦覧の内容: 報告書を所定の場所（金融庁、又は令第十七条の四の規定により財務局長等が受理する場合は当該
+銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局。受理する局長の財務局等で
+示す。）に備え置き、縦覧に供すべき事項をすべて公衆の縦覧に供している。 -/
+@[provision "34_59/5", term "顧客の秘密を害するおそれのある事項又は当該銀行代理業者の業務の遂行上不当な不利益を与えるおそれのある事項を除き顧客の保護に必要と認められる部分を、金融庁（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局）に備え置き、公衆の縦覧に供する"
+    en "keeps the part deemed necessary for protecting customers at the Financial Services Agency (or the competent Local Finance Bureau) and makes it available for public inspection", defines «銀行法».«第五十二条の五十第二項_内閣府令で定めるところにより縦覧»]
 def «第三十四条の五十九第五項_備え置き縦覧に供している» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») : Prop :=
-  w.«第三十四条の五十九_備置きの場所» «報告書» = «第三十四条の五十九_備え置くべき場所» w «銀行代理業者» ∧
+  w.«第三十四条の五十九_備置きの場所» «報告書» =
+    some (if «第三十四条の五十九_財務局長等が受理する» w «銀行代理業者» then
+      .«財務局等» («第三十四条の五十九_報告書を受理する行政機関» w «銀行代理業者»)
+    else .«金融庁») ∧
   ∀ e ∈ w.«報告書に記載された事項» «報告書», «第三十四条の五十九_縦覧に供すべき事項» w e →
     w.«内閣総理大臣が公衆の縦覧に供した» e = true
 
@@ -531,7 +502,8 @@ instance (w : «第三十四条の五十九の事実») (p : Ref «民法».«�
 /-- 第五項: 金融庁長官等は、その許可をした銀行代理業者の直前事業年度に係る報告書（提出されたもの）のうち縦覧に
 供すべき部分を、金融庁（又は財務局等）に備え置き、公衆の縦覧に供するものとする。法第五十二条の五十第二項の縦覧の
 権限を行う行政機関が負い、期限の定めはなく、特定の者に対して負うものではない。 -/
-@[provision "34_59/5", term "銀行代理業に関する報告書の備置き及び縦覧" paraphrase "備え置き、公衆の縦覧に供するものとする" en "keeping and public inspection of the report on bank agency services"]
+@[provision "34_59/5", term "金融庁長官等は、その許可をした銀行代理業者の直前事業年度に係る銀行代理業に関する報告書のうち、顧客の秘密を害するおそれのある事項又は当該銀行代理業者の業務の遂行上不当な不利益を与えるおそれのある事項を除き顧客の保護に必要と認められる部分を、金融庁（令第十七条の四の規定により当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄区域とする財務局又は福岡財務支局）に備え置き、公衆の縦覧に供するものとする"
+    en "the Commissioner, etc. is to keep the part of the report for the immediately preceding business year of a bank agent it has licensed that is necessary for protecting customers at the designated office and make it available for public inspection"]
 def «第三十四条の五十九第五項の縦覧義務» (w : «第三十四条の五十九の事実»)
     («銀行代理業者» : Ref «民法».«人») («報告書» : Ref «銀行代理業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

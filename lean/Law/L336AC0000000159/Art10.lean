@@ -55,28 +55,22 @@ structure «第十条の事実» extends «第九条».«第九条の事実», �
     («割賦販売業者» : Ref «民法».«人») → («指定商品» : Ref «第十一条».«指定商品の種類») → Bool
 attribute [provision "10/1", term "告示した割合より著しく低い" actor "主務大臣" en "has a ratio of the first installment payment significantly lower than the publicly notified ratio"] «割賦販売法».«第十条».«第十条の事実».«第十条_割合が著しく低い»
 attribute [provision "10/1", term "告示した期間より著しく長い" actor "主務大臣" en "has a payment period significantly longer than the publicly notified period"] «割賦販売法».«第十条».«第十条の事実».«第十条_期間が著しく長い»
+attribute [provision "10/1", term "当該商品の同号に規定する割賦販売の健全な発達に著しい支障が生じ、又は生ずるおそれがあると認める" actor "主務大臣" en "finds that the sound development of such instalment sales of the goods is seriously hindered or is likely to be"] «割賦販売法».«第十条».«第十条の事実».«第十条_健全な発達に著しい支障が生じ又は生ずるおそれがあると認める»
 
 /-- 第一回の賦払金の額の割賦販売価格に対する割合（割賦販売価格がないときは none）。 -/
-@[provision "10/1"]
+@[provision "10/1", term "第一回の賦払金の額の割賦販売価格に対する割合" en "ratio of the amount of the first instalment payment to the instalment sale price"]
 def «第一回の賦払金の割合» (w : «第十条の事実») («取引» : Ref «取引») : Option Rat :=
   match («賦払金» w.«to割賦販売の契約の内容の事実» «取引»).head?,
       «割賦販売価格» w.«to割賦販売の価格の事実» «取引» with
   | some (_, a), some p => some ((Nat.cast a : Rat) / (Nat.cast p : Rat))
   | _, _ => none
 
-/-- 第一回の賦払金の額の割賦販売価格に対する割合が、告示した割合より低い。 -/
-@[provision "10/1"]
-def «告示した割合より低い» (w : «第十条の事実») («取引» : Ref «取引») : Prop :=
-  ∃ r ∈ («第一回の賦払金の割合» w «取引»).toList,
-    ∃ s ∈ (w.«告示した第一回の賦払金の割合» (w.«取引の指定商品» «取引»)).toList, r < s
-
-instance (w : «第十条の事実») (t : Ref «取引») : Decidable («告示した割合より低い» w t) := by
-  unfold «告示した割合より低い»; infer_instance
-
 /-- 告示した割合より著しく低い第一回の賦払金の額の割賦販売価格に対する割合。 -/
 @[provision "10/1", term "告示した割合より著しく低い第一回の賦払金の額の割賦販売価格に対する割合" en "ratio significantly lower than the notified standard" status "open"]
 def «著しく低い割合» (w : «第十条の事実») («取引» : Ref «取引») : Prop :=
-  «告示した割合より低い» w «取引» ∧ w.«第十条_割合が著しく低い» «取引» = true
+  (∃ r ∈ («第一回の賦払金の割合» w «取引»).toList,
+    ∃ s ∈ (w.«告示した第一回の賦払金の割合» (w.«取引の指定商品» «取引»)).toList, r < s) ∧
+  w.«第十条_割合が著しく低い» «取引» = true
 
 instance (w : «第十条の事実») (t : Ref «取引») : Decidable («著しく低い割合» w t) := by
   unfold «著しく低い割合»; infer_instance
@@ -93,7 +87,7 @@ instance (w : «第十条の事実») (t : Ref «取引») : Decidable («著し
   unfold «著しく長い期間»; infer_instance
 
 /-- 当該商品の割賦販売の健全な発達に著しい支障が生じ、又は生ずるおそれがあると認める。 -/
-@[provision "10/1", term "割賦販売の健全な発達に著しい支障" actor "主務大臣" en "serious hindrance to sound development"
+@[provision "10/1", term "当該商品の同号に規定する割賦販売の健全な発達に著しい支障が生じ、又は生ずるおそれがあると認める" actor "主務大臣" en "finds that the sound development of such instalment sales of the goods is seriously hindered or is likely to be"
   status "open"]
 def «著しい支障» (w : «第十条の事実») («割賦販売業者» : Ref «民法».«人»)
     («指定商品» : Ref «第十一条».«指定商品の種類») : Prop :=
@@ -108,7 +102,7 @@ instance (w : «第十条の事実») (p : Ref «民法».«人») (g : Ref «�
 指定商品の第二条第一項第一号に規定する割賦販売を行つているため、当該商品の同号に規定する割賦販売の
 健全な発達に著しい支障が生じ、又は生ずるおそれがあると認めるときは、当該割賦販売業者に対し、
 その割合を引き上げ、又はその期間を短縮すべきことを勧告することができる。 -/
-@[provision "10/1", term "割賦販売の条件についての勧告" paraphrase "その割合を引き上げ、又はその期間を短縮すべきことを勧告" en "recommendation on installment sale terms"]
+@[provision "10/1", term "主務大臣は、割賦販売業者が前条の規定により告示した割合より著しく低い第一回の賦払金の額の割賦販売価格に対する割合又は同条の規定により告示した期間より著しく長い代金の支払の期間によつて指定商品の第二条第一項第一号に規定する割賦販売を行つているため、当該商品の同号に規定する割賦販売の健全な発達に著しい支障が生じ、又は生ずるおそれがあると認めるときは、当該割賦販売業者に対し、その割合を引き上げ、又はその期間を短縮すべきことを勧告することができる" en "where the competent minister finds that an instalment seller, by a first-instalment ratio significantly lower than the notified ratio or a payment period significantly longer than the notified period, is seriously hindering or likely to hinder the sound development of instalment sales of the goods, the minister may recommend that the seller raise the ratio or shorten the period"]
 def «勧告をすることができる» (w : «第十条の事実») («割賦販売業者» : Ref «民法».«人») («取引» : Ref «取引») :
     Prop :=
   «割賦販売法».«割賦販売業者» w.«to割賦販売業者の事実» «割賦販売業者» ∧
@@ -123,7 +117,7 @@ instance (w : «第十条の事実») (p : Ref «民法».«人») (t : Ref «�
   unfold «勧告をすることができる»; infer_instance
 
 /-- 第二項: 前項の規定による勧告は、告示により行なうことができる。 -/
-@[provision "10/2"]
+@[provision "10/2", term "前項の規定による勧告は、告示により行なうことができる" en "the recommendation under the preceding paragraph may be made by public notice"]
 def «告示により勧告を行うことができる» (w : «第十条の事実») («割賦販売業者» : Ref «民法».«人»)
     («取引» : Ref «取引») : Prop :=
   «勧告をすることができる» w «割賦販売業者» «取引»

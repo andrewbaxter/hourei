@@ -66,20 +66,18 @@ structure «第三十四条の六十三の四十五の事実» extends «第十�
   六十三の五十一第一項に規定する方法により提供される情報を十分に確認すべき旨を表示したかとして問う。）。 -/
   «第三十四条の六十三の四十五_配布し又は提供するもの» : Ref «第五十二条の六十の十七_第三十七条の広告» →
     «第十四条の十一の十七_提供するもの»
-attribute [provision "34_63_45/1", term "多数の者に対して行う" paraphrase "多数の者に対して同様の内容で行う情報の提供" en "is made to a large number of persons"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_多数の者に対して行う»
+  /-- 第二号: 配布する個別の企業の分析及び評価に関する資料が、特定預金等契約の締結の勧誘に使用しないものであるか。 -/
+  «第三十四条の六十三の四十五_特定預金等契約の締結の勧誘に使用しない» : Ref «第五十二条の六十の十七_第三十七条の広告» → Bool
+attribute [provision "34_63_45/1", term "多数の者に対して" en "to a large number of persons"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_多数の者に対して行う»
 attribute [provision "34_63_45/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_同様の内容で行う»
-attribute [provision "34_63_45/1", term "配布し又は提供するもの" paraphrase "次に掲げるものを除く" en "item distributed or provided"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_配布し又は提供するもの»
-
-/-- 情報の提供をする者（第三号ロの「電子決済等取扱業者」であるかを問う者）: 広告をした媒介業者。 -/
-@[provision "34_63_45/1/3/2"]
-def «第三十四条の六十三の四十五_情報の提供をする者» (w : «第三十四条の六十三の四十五の事実»)
-    («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Ref «民法».«人» :=
-  w.«広告をした媒介業者» «情報の提供»
+attribute [provision "34_63_45/1", term "次に掲げるもの" en "the thing distributed or provided (whether one of those listed below)"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_配布し又は提供するもの»
+attribute [provision "34_63_45/1/2", term "特定預金等契約の締結の勧誘に使用しない" en "is not used to solicit specified deposit contracts"] «銀行法施行規則».«第三十四条の六十三の四十五の事実».«第三十四条の六十三の四十五_特定預金等契約の締結の勧誘に使用しない»
 
 /-! ## 第一号〜第三号 除かれる方法 -/
 
 /-- 第一号: 法令又は法令に基づく行政官庁の処分に基づき作成された書類を配布する方法。 -/
-@[provision "34_63_45/1/1"]
+@[provision "34_63_45/1/1", term "法令又は法令に基づく行政官庁の処分に基づき作成された書類を配布する方法"
+    en "method of distributing documents prepared under laws and regulations or dispositions of administrative agencies based on them"]
 def «第三十四条の六十三の四十五第一号の方法» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«第三十四条の六十三の四十五_配布し又は提供するもの» «情報の提供» = .«法令又は行政官庁の処分に基づき作成された書類»
@@ -90,17 +88,20 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
 
 /-- 第二号: 個別の企業の分析及び評価に関する資料であつて、特定預金等契約の締結の勧誘に使用しないものを配布する
 方法。 -/
-@[provision "34_63_45/1/2"]
+@[provision "34_63_45/1/2", term "個別の企業の分析及び評価に関する資料であつて、特定預金等契約の締結の勧誘に使用しないものを配布する方法"
+    en "method of distributing materials on the analysis and evaluation of individual companies that are not used to solicit specified deposit contracts"]
 def «第三十四条の六十三の四十五第二号の方法» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
-  w.«第三十四条の六十三の四十五_配布し又は提供するもの» «情報の提供» = .«個別の企業の分析及び評価に関する資料» true
+  w.«第三十四条の六十三の四十五_配布し又は提供するもの» «情報の提供» = .«個別の企業の分析及び評価に関する資料» ∧
+    w.«第三十四条の六十三の四十五_特定預金等契約の締結の勧誘に使用しない» «情報の提供» = true
 
 instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告») :
     Decidable («第三十四条の六十三の四十五第二号の方法» w a) := by
   unfold «第三十四条の六十三の四十五第二号の方法»; infer_instance
 
 /-- 第三号イ: 商品の名称（通称を含む。）（第十四条の十一の十七第三号イと同じ。）。 -/
-@[provision "34_63_45/1/3/1"]
+@[provision "34_63_45/1/3/1", term "商品の名称（通称を含む。）"
+    en "name of the product (including its common name)"]
 def «第三十四条の六十三の四十五第三号イの事項を表示した» (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十四条の十一の十七第三号イの事項を表示した» p
 
@@ -111,11 +112,12 @@ instance (p : «第十四条の十一の十七_物品の表示») :
 /-- 第三号ロ: この号に規定する方法により多数の者に対して同様の内容で行う情報の提供をする電子決済等取扱業者（法第二条
 第十八項）の商号又はその通称（情報の提供をする者が電子決済等取扱業者であつて、物品の表示の商号の欄を、電子決済等
 取扱業者の商号又はその通称を表示したかとして問う。）。 -/
-@[provision "34_63_45/1/3/2"]
+@[provision "34_63_45/1/3/2", term "この号に規定する方法により多数の者に対して同様の内容で行う情報の提供をする電子決済等取扱業者の商号又はその通称"
+    en "trade name or common name of the electronic payment handling service provider providing information with the same content to a large number of persons by the method in this item"]
 def «第三十四条の六十三の四十五第三号ロの事項を表示した» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実»
-    («第三十四条の六十三の四十五_情報の提供をする者» w «情報の提供») ∧
+    (w.«広告をした媒介業者» «情報の提供») ∧
   p.«第十四条の十一の十七_銀行の商号又はその通称を表示した» = true
 
 instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告»)
@@ -127,7 +129,8 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
 おそれがある旨）（当該事項の文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない
 大きさで表示されているものに限る。大きさの判断は第十四条の十一の十七第三号ハと同じ。）。おそれがない場合は表示
 すべき事項がない。 -/
-@[provision "34_63_45/1/3/3"]
+@[provision "34_63_45/1/3/3", term "令第十六条の八の五第二項第一号に掲げる事項（当該事項の文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示されているものに限る。）"
+    en "the matters listed in Article 16-8-5(2)(i) of the Order (limited to where displayed in a size not significantly different from the largest characters)"]
 def «第三十四条の六十三の四十五第三号ハの事項を表示した» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十六条の八の五第二項第一号の事項を表示した» w.«to第十六条の八の五の広告の事実» «情報の提供» ∧
@@ -142,7 +145,8 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
 
 /-- 第三号ニ: 第三十四条の六十三の五十一第一項に規定する方法により提供される情報を十分に確認すべき旨（物品の表示の
 欄をこの文言で問う。第十四条の十一の十七第三号ニの定義を呼ぶ。）。 -/
-@[provision "34_63_45/1/3/4"]
+@[provision "34_63_45/1/3/4", term "第三十四条の六十三の五十一第一項に規定する方法により提供される情報を十分に確認すべき旨"
+    en "a statement that the information provided by the method prescribed in Article 34-63-51(1) should be checked thoroughly"]
 def «第三十四条の六十三の四十五第三号ニの事項を表示した» (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十四条の十一の十七第三号ニの事項を表示した» p
 
@@ -153,14 +157,15 @@ instance (p : «第十四条の十一の十七_物品の表示») :
 /-- 第三号: 次に掲げる事項（イ〜ニ）の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について
 明瞭かつ正確に表示されているものに限る。判断は第十四条の十一の十七第三号と同じ。）（表示されていない事項を表示した
 他の物品と一体のものとして提供するものを含む。）。 -/
-@[provision "34_63_45/1/3"]
+@[provision "34_63_45/1/3", term "次に掲げる事項の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について明瞭かつ正確に表示されているものに限る。）"
+    en "premiums and other goods on which all and only the listed matters are displayed (limited to those clearly and accurately displaying (b) to (d))"]
 def «第三十四条の六十三の四十五第三号の物品» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第三十四条の六十三の四十五第三号イの事項を表示した» p ∧
   «第三十四条の六十三の四十五第三号ロの事項を表示した» w «情報の提供» p ∧
   «第三十四条の六十三の四十五第三号ハの事項を表示した» w «情報の提供» p ∧
   «第三十四条の六十三の四十五第三号ニの事項を表示した» p ∧
-  p.«第十四条の十一の十七_イからニまでに掲げる事項以外の事項を表示した» = false ∧
+  p.«第十四条の十一の十七_次に掲げる事項のみが表示されている» = true ∧
   «第十四条の十一の十七第三号_明瞭かつ正確に表示されている» p
 
 instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告»)
@@ -169,7 +174,8 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
   unfold «第三十四条の六十三の四十五第三号の物品»; infer_instance
 
 /-- 第三号: その景品その他の物品を提供する方法。 -/
-@[provision "34_63_45/1/3"]
+@[provision "34_63_45/1/3", term "次に掲げる事項の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について明瞭かつ正確に表示されているものに限る。）を提供する方法（当該事項のうち景品その他の物品に表示されていない事項がある場合にあつては、当該景品その他の物品と当該事項が表示されている他の物品とを一体のものとして提供する方法を含む。）"
+    en "method of providing premiums and other goods displaying all and only the listed matters (including providing them together with other goods displaying the missing matters)"]
 def «第三十四条の六十三の四十五第三号の方法» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   match w.«第三十四条の六十三の四十五_配布し又は提供するもの» «情報の提供» with
@@ -183,7 +189,8 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
 /-! ## 柱書 広告類似行為 -/
 
 /-- 柱書: 多数の者に対して同様の内容で行う情報の提供である。 -/
-@[provision "34_63_45/1"]
+@[provision "34_63_45/1", term "多数の者に対して同様の内容で行う情報の提供"
+    en "provision of information with the same content to a large number of persons"]
 def «第三十四条の六十三の四十五_多数の者に対して同様の内容で行う情報の提供» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«第三十四条の六十三の四十五_多数の者に対して行う» «情報の提供» = true ∧
@@ -197,7 +204,7 @@ instance (w : «第三十四条の六十三の四十五の事実») (a : Ref «�
 行為は、郵便、信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布
 する方法その他の方法（次に掲げるもの（第一号〜第三号）を除く。）により多数の者に対して同様の内容で行う情報の提供
 とする。 -/
-@[provision "34_63_45/1", term "多数の者に対して同様の内容で行う情報の提供" context "電子決済等取扱業者" en "provision of information with the same content to a large number of persons", defines part «銀行法».«第五十二条の六十の十七_第三十七条の広告等»]
+@[provision "34_63_45/1", term "準用金融商品取引法第三十七条各項に規定する内閣府令で定める行為は、郵便、信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布する方法その他の方法（次に掲げるものを除く。）により多数の者に対して同様の内容で行う情報の提供とする" en "the acts specified by Cabinet Office Ordinance under the paragraphs of the applied Article 37 are the provision of information with the same content to a large number of persons by mail, correspondence delivery, facsimile, electronic mail, distributing leaflets or pamphlets or other methods (excluding those listed below)", defines part «銀行法».«第五十二条の六十の十七_第三十七条の広告等»]
 def «第三十四条の六十三の四十五_広告類似行為» (w : «第三十四条の六十三の四十五の事実»)
     («情報の提供» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十五_多数の者に対して同様の内容で行う情報の提供» w «情報の提供» ∧

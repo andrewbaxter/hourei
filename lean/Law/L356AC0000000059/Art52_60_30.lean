@@ -35,8 +35,6 @@ import Law.L356AC0000000059.Art52_60_25
 * 同じ構造の第五十二条の六十一の二十四（認定電子決済等代行事業者協会）に倣う。
 -/
 
--- lint: allow party 52_60_30/1 「電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報」は内閣府令で定める情報の例示であり、情報の範囲全体が内閣府令（施行規則第三十四条の六十三の六十七）に委ねられている。本条はある者が電子決済等取扱業者であるかを判断しない。
-
 open Horei
 
 namespace «銀行法»
@@ -46,17 +44,17 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 会員が取得し、又は協会が保有する一の情報。 -/
-@[provision "52_60_30/1", entity]
+@[provision "52_60_30/1", term "情報" en "information", entity]
 structure «第五十二条の六十の三十_情報» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 会員から協会への一の情報の提供の請求。 -/
-@[provision "52_60_30/2", entity]
+@[provision "52_60_30/2", term "提供の請求" en "request for provision (of information)", entity]
 structure «第五十二条の六十の三十_情報の提供の請求» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十の三十の判断に必要な、協会、会員、情報及び提供の請求に関する事実。 -/
-@[provision "52_60_30/1", situation]
+@[provision "52_60_30", situation]
 structure «第五十二条の六十の三十の事実» extends «取扱事業者協会の認定の事実» where
   /-- 第一項: その情報が、電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の
   顧客の利益を保護するために必要な情報として内閣府令で定めるものに当たるか（委任事項。施行規則第三十四条の
@@ -84,30 +82,22 @@ structure «第五十二条の六十の三十の事実» extends «取扱事業�
     Ref «第五十二条の六十の三十_情報の提供の請求» → Bool
   /-- 第二項: 協会が当該請求に係る情報を提供したか。 -/
   «第五十二条の六十の三十_請求に係る情報を提供した» : Ref «第五十二条の六十の三十_情報の提供の請求» → Bool
-attribute [provision "52_60_30/1", term "取得した" en "has obtained the information"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_会員が取得した情報»
-attribute [provision "52_60_30/1", term "認定電子決済等取扱事業者協会に報告した" paraphrase "これを認定電子決済等取扱事業者協会に報告しなければならない" en "has reported the information to the certified association"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_情報を協会に報告した»
-attribute [provision "52_60_30/2", term "前項に規定する情報を保有している" paraphrase "その保有する前項に規定する情報" en "the association holds the requested information"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_協会が請求に係る情報を保有している»
-attribute [provision "52_60_30/2", term "提供の請求があつた" en "a request for provision has been made"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_提供の請求をした者»
-attribute [provision "52_60_30/2", term "当該請求に係る情報を提供した" paraphrase "当該請求に係る情報を提供しなければならない" en "the association has provided the requested information"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_請求に係る情報を提供した»
-
-/-! ## 協会 -/
-
-/-- 協会が認定電子決済等取扱事業者協会（第二条第二十項）である。 -/
-@[provision "52_60_30/1"]
-def «第五十二条の六十の三十_認定電子決済等取扱事業者協会である» (w : «第五十二条の六十の三十の事実»)
-    («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
-  «銀行法».«認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «認定電子決済等取扱事業者協会»
-
-instance (w : «第五十二条の六十の三十の事実») (a : Ref «民法».«人») :
-    Decidable («第五十二条の六十の三十_認定電子決済等取扱事業者協会である» w a) := by
-  unfold «第五十二条の六十の三十_認定電子決済等取扱事業者協会である»; infer_instance
+attribute [provision "52_60_30/1", term "電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の利益を保護するために必要な情報として内閣府令で定めるもの" en "information on conduct by an electronic payment handling service provider lacking in customer protection, and other information necessary to protect the interests of customers of electronic payment handling services, specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_顧客の利益を保護するために必要な情報として内閣府令で定めるものに当たる»
+attribute [provision "52_60_30/1", term "取得した" en "has obtained"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_会員が取得した情報»
+attribute [provision "52_60_30/1", term "これを認定電子決済等取扱事業者協会に報告" en "has reported it to the certified association"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_情報を協会に報告した»
+attribute [provision "52_60_30/2", term "その保有する前項に規定する情報" en "the information prescribed in the preceding paragraph that it holds"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_協会が請求に係る情報を保有している»
+attribute [provision "52_60_30/2", term "会員から提供の請求" en "a request for provision from a member (the member making it)"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_提供の請求をした者»
+attribute [provision "52_60_30/2", term "認定電子決済等取扱事業者協会は、その保有する前項に規定する情報について会員から提供の請求があつた" en "the certified association to which a member has made a request for provision of information it holds"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_請求を受けた協会»
+attribute [provision "52_60_30/2", term "当該請求に係る情報" en "the information pertaining to the request"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_請求に係る情報»
+attribute [provision "52_60_30/2", term "正当な理由がある" en "there are justifiable grounds"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_提供しないことについて正当な理由がある»
+attribute [provision "52_60_30/2", term "当該請求に係る情報を提供" en "has provided the information pertaining to the request"] «銀行法».«第五十二条の六十の三十の事実».«第五十二条の六十の三十_請求に係る情報を提供した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の利益を
 保護するために必要な情報として内閣府令で定めるもの（委任事項）。 -/
-@[provision "52_60_30/1", term "顧客の利益を保護するために必要な情報として内閣府令で定めるもの" context "認定電子決済等取扱事業者協会への報告"
-    en "information necessary to protect customers' interests specified by Cabinet Office Ordinance"
+@[provision "52_60_30/1", term "電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の利益を保護するために必要な情報として内閣府令で定めるもの"
+    en "information on conduct by an electronic payment handling service provider lacking in customer protection, and other information necessary to protect the interests of customers of electronic payment handling services, specified by Cabinet Office Ordinance"
     status "delegated"]
 def «第五十二条の六十の三十第一項の情報» (w : «第五十二条の六十の三十の事実») (i : Ref «第五十二条の六十の三十_情報») :
     Prop :=
@@ -118,10 +108,11 @@ instance (w : «第五十二条の六十の三十の事実») (i : Ref «第五�
   unfold «第五十二条の六十の三十第一項の情報»; infer_instance
 
 /-- 第一項: 認定電子決済等取扱事業者協会の会員が、前記の情報を取得した。 -/
-@[provision "52_60_30/1"]
+@[provision "52_60_30/1", term "会員は、電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の利益を保護するために必要な情報として内閣府令で定めるものを取得した"
+    en "a member has obtained information on conduct lacking in customer protection or other information specified by Cabinet Office Ordinance"]
 def «第五十二条の六十の三十第一項_会員が情報を取得した» (w : «第五十二条の六十の三十の事実»)
     («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人») (i : Ref «第五十二条の六十の三十_情報») : Prop :=
-  «第五十二条の六十の三十_認定電子決済等取扱事業者協会である» w «認定電子決済等取扱事業者協会» ∧
+  «銀行法».«認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «認定電子決済等取扱事業者協会» ∧
   «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» «認定電子決済等取扱事業者協会» «会員» ∧
   «第五十二条の六十の三十第一項の情報» w i ∧
   i ∈ w.«第五十二条の六十の三十_会員が取得した情報» «会員»
@@ -133,7 +124,8 @@ instance (w : «第五十二条の六十の三十の事実») (a m : Ref «民�
 /-- 第一項: 会員は、電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の
 利益を保護するために必要な情報として内閣府令で定めるものを取得したときは、これを認定電子決済等取扱事業者協会に
 報告しなければならない。期限の定めはない。会員が協会に対して負う。 -/
-@[provision "52_60_30/1", term "会員の認定電子決済等取扱事業者協会への情報の報告" paraphrase "これを認定電子決済等取扱事業者協会に報告しなければならない" en "member's duty to report information to the certified association"]
+@[provision "52_60_30/1", term "会員は、電子決済等取扱業者が行つた顧客の保護に欠ける行為に関する情報その他電子決済等取扱業の顧客の利益を保護するために必要な情報として内閣府令で定めるものを取得したときは、これを認定電子決済等取扱事業者協会に報告しなければならない"
+    en "when a member has obtained information on conduct lacking in customer protection or other information specified by Cabinet Office Ordinance, it shall report it to the certified association"]
 def «第五十二条の六十の三十第一項の報告義務» (w : «第五十二条の六十の三十の事実»)
     («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人») (i : Ref «第五十二条の六十の三十_情報») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -155,7 +147,7 @@ instance (w : «第五十二条の六十の三十の事実») (a m : Ref «民�
 /-! ## 第二項 -/
 
 /-- 第二項: 提供しないことについて正当な理由がある（判断に委ねられる。）。 -/
-@[provision "52_60_30/2", term "正当な理由がある" context "情報を提供しない" en "has justifiable grounds for not providing the information" status "open"]
+@[provision "52_60_30/2", term "正当な理由がある" en "there are justifiable grounds (for not providing the information)" status "open"]
 def «第五十二条の六十の三十第二項_正当な理由がある» (w : «第五十二条の六十の三十の事実»)
     (r : Ref «第五十二条の六十の三十_情報の提供の請求») : Prop :=
   w.«第五十二条の六十の三十_提供しないことについて正当な理由がある» r = true
@@ -166,11 +158,12 @@ instance (w : «第五十二条の六十の三十の事実») (r : Ref «第五�
 
 /-- 第二項: 認定電子決済等取扱事業者協会が保有する前項に規定する情報について、会員から提供の請求があつた
 （その会員がその協会に対してした請求である。）。 -/
-@[provision "52_60_30/2"]
+@[provision "52_60_30/2", term "認定電子決済等取扱事業者協会は、その保有する前項に規定する情報について会員から提供の請求があつた"
+    en "a member has requested the certified association to provide information prescribed in the preceding paragraph that it holds"]
 def «第五十二条の六十の三十第二項_会員から提供の請求があつた» (w : «第五十二条の六十の三十の事実»)
     («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人»)
     (r : Ref «第五十二条の六十の三十_情報の提供の請求») : Prop :=
-  «第五十二条の六十の三十_認定電子決済等取扱事業者協会である» w «認定電子決済等取扱事業者協会» ∧
+  «銀行法».«認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «認定電子決済等取扱事業者協会» ∧
   w.«第五十二条の六十の三十_請求を受けた協会» r = «認定電子決済等取扱事業者協会» ∧
   w.«第五十二条の六十の三十_協会が請求に係る情報を保有している» (w.«第五十二条の六十の三十_請求に係る情報» r)
     «認定電子決済等取扱事業者協会» = true ∧
@@ -186,7 +179,8 @@ instance (w : «第五十二条の六十の三十の事実») (a m : Ref «民�
 /-- 第二項: 認定電子決済等取扱事業者協会は、その保有する前項に規定する情報について会員から提供の請求があつたとき
 は、正当な理由がある場合を除き、当該請求に係る情報を提供しなければならない。期限の定めはない。協会が請求をした
 会員に対して負う。 -/
-@[provision "52_60_30/2", term "認定電子決済等取扱事業者協会の会員への情報の提供" paraphrase "当該請求に係る情報を提供しなければならない" en "certified association's duty to provide information to a requesting member"]
+@[provision "52_60_30/2", term "認定電子決済等取扱事業者協会は、その保有する前項に規定する情報について会員から提供の請求があつたときは、正当な理由がある場合を除き、当該請求に係る情報を提供しなければならない"
+    en "when a member requests information prescribed in the preceding paragraph that the certified association holds, the association shall provide it unless there are justifiable grounds"]
 def «第五十二条の六十の三十第二項の提供義務» (w : «第五十二条の六十の三十の事実»)
     («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人»)
     (r : Ref «第五十二条の六十の三十_情報の提供の請求») :

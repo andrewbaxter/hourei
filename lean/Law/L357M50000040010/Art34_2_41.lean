@@ -48,13 +48,14 @@ structure «第三十四条の二の四十一の事実» extends «第五十二�
   含む。）を遵守させるための研修の実施等の措置を講じているか（判断を要する事項）。 -/
   «第三十四条の二の四十一_従事者に対する指導及び法令等を遵守させるための研修の実施等の措置を講じている» :
     Ref «業務» → Bool
+attribute [provision "34_2_41/1", term "外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に関する法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置" en "guidance on foreign bank agency services, training and other measures for ensuring compliance with laws and regulations (including foreign ones) given to persons engaged in foreign bank agency services"] «銀行法施行規則».«第三十四条の二の四十一の事実».«第三十四条の二の四十一_従事者に対する指導及び法令等を遵守させるための研修の実施等の措置を講じている»
 
 /-! ## 第一項 -/
 
 /-- 第一項（措置の内容）: 外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に関する
 法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置を講じている。措置を講ずる者の地位は
 問わない。 -/
-@[provision "34_2_41/1", term "研修の実施等の措置" en "measures such as training of persons engaged in foreign bank agency services" status "open", defines part «銀行法».«第五十二条の二の十_第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_2_41/1", term "外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に関する法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置" en "guidance, training and other compliance measures for persons engaged in foreign bank agency services" status "open", defines part «銀行法».«第五十二条の二の十_第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の二の四十一_研修の実施等の措置を講じている» (w : «第三十四条の二の四十一の事実»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   w.«第三十四条の二の四十一_従事者に対する指導及び法令等を遵守させるための研修の実施等の措置を講じている»
@@ -68,7 +69,7 @@ instance (w : «第三十四条の二の四十一の事実») (u : Ref «業務�
 関する法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置を講じなければならない。期限の定めが
 ないので、外国銀行代理業務を営む間、継続して負う義務とする（外国銀行代理銀行が負い、特定の者に対して負うもの
 ではない。）。 -/
-@[provision "34_2_41/1", term "研修の実施等の措置を講じなければならない" en "duty to take measures such as training"]
+@[provision "34_2_41/1", term "外国銀行代理銀行は、外国銀行代理業務の従事者に対し、外国銀行代理業務の指導、外国銀行代理業務に関する法令等（外国の法令等を含む。）を遵守させるための研修の実施等の措置を講じなければならない" en "a foreign bank agency bank must take guidance, training and other compliance measures for persons engaged in foreign bank agency services"]
 def «第三十四条の二の四十一の措置義務» (w : «第三十四条の二の四十一の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二の五_外国銀行代理銀行» w.«to第五十二条の二の二の事実» «外国銀行代理銀行» «外国銀行代理業務» then

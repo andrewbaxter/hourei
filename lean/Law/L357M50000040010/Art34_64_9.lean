@@ -36,13 +36,7 @@ import Law.L357M50000040010.Art1_3_3
   `«銀行法».«第五十二条の六十一の八第一項第五号の事項»` に答える（`defines`）。
 -/
 
--- lint: allow party 34_64_9/2 ただし書の「同項各号の銀行」は事項を明らかにする経路を述べるもので、銀行である者を当事者として判定しない。法第二条第二十一項の «行為» は相手方の銀行を主体として持たず、同項各号の行為（銀行への伝達・銀行からの取得）であることは «第一号行為»・«第二号行為» が判定している。
--- lint: allow party 34_64_9/3/1 「同号の銀行」は法第二条第二十一項第一号の指図の伝達先であり、行為が同号の行為であることは «第一号行為» が判定している。同項の «行為» は銀行を主体として持たない。
--- lint: allow party 34_64_9/3/2 「同号の銀行」は法第二条第二十一項第二号の情報の取得先であり、行為が同号の行為であることは «第二号行為» が判定している。同項の «行為» は銀行を主体として持たない。
 
--- lint: allow party 34_64_9/4/2 「利用者が支払うべき手数料」は明らかにする事項を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない。
--- lint: allow party 34_64_9/4/4 「利用者との間で継続的に…行う」は明らかにする事項を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない。
--- lint: allow party 34_64_9/4/5 「利用者から当該利用者に係る識別符号等を取得して」は明らかにする事項を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない。
 
 open Horei «銀行法»
 
@@ -53,7 +47,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 電子決済等代行業者が利用者に対して行う行為と、その利用者に対する説明に関する事実（実施ごと）。 -/
-@[provision "34_64_9/2", situation]
+@[provision "34_64_9", situation]
 structure «第三十四条の六十四の九の事実» extends «第五十二条の六十一の八の事実», «第一条の三の三の事実» where
   /-- 第一項・第四項第四号: その実施において、利用者との間で継続的に行為を行うか。 -/
   «第三十四条の六十四の九_利用者との間で継続的に行う» : Ref «利用者に対する行為の実施» → Bool
@@ -100,22 +94,25 @@ structure «第三十四条の六十四の九の事実» extends «第五十二�
   /-- 第四項第六号: その他当該電子決済等代行業者の行う電子決済等代行業に関し参考となると認められる事項を明らか
   にしたか（判断）。 -/
   «第三十四条の六十四の九_参考となると認められる事項を明らかにした» : Ref «利用者に対する行為の実施» → Bool
-attribute [provision "34_64_9/1", term "利用者との間で継続的に行為を行う" paraphrase "利用者との間で継続的に" en "performs the acts with the user on a continuing basis"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_利用者との間で継続的に行う»
-attribute [provision "34_64_9/1", term "直前に当該利用者との間で当該行為を行つた時" en "time when the act was last performed with the user"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_直前の実施»
-attribute [provision "34_64_9/1", term "法第五十二条の六十一の八第一項各号に掲げる事項に変更" paraphrase "法第五十二条の六十一の八第一項各号に掲げる事項に変更がない" en "change in the matters listed in the items of Article 52-61-8(1) of the Act"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_直前の実施以後に事項に変更があつた»
-attribute [provision "34_64_9/2", term "電子決済等代行業再委託者の委託を受けて行う" paraphrase "電子決済等代行業再委託者の委託" en "performs the acts upon entrustment from a re-entrusting person"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_行為を委託した者»
-attribute [provision "34_64_9/3/1", term "指図の伝達を受け、電子決済等代行業者に対し、当該指図を同号の銀行に対して伝達することの委託" paraphrase "指図の伝達を受け、電子決済等代行業者に対し、当該指図を同号の銀行に対して伝達することの委託" en "received instructions and entrusted their relay to the bank"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_預金者の委託を受けて指図の伝達を受け伝達を委託した»
-attribute [provision "34_64_9/3/2", term "同号の銀行から当該情報を取得することの委託" paraphrase "同号の銀行から当該情報を取得することの委託" en "entrusted obtaining the information from the bank"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_預金者等に情報を提供することを目的として取得を委託した»
-attribute [provision "34_64_9/2", term "当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにした" paraphrase "当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにする" en "has made the matters clear through the re-entrusting person or the bank"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_再委託者又は銀行を介して明らかにした»
-attribute [provision "34_64_9/4/3", term "為替取引の額の上限を設定している" en "has set an upper limit on the amount of exchange transactions"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_為替取引の額の上限を設定している»
-attribute [provision "34_64_9/4/1", term "登録番号を明らかにした" paraphrase "登録番号" en "has made its registration number clear"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_登録番号を明らかにした»
-attribute [provision "34_64_9/4/2", term "利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法を明らかにした" paraphrase "利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法" en "has made clear the amount or upper limit of the fees, remuneration or expenses payable by users, or the method of calculating them"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_手数料報酬又は費用の金額若しくは上限額又は計算方法を明らかにした»
-attribute [provision "34_64_9/4/3", term "為替取引の額の上限の額を明らかにした" paraphrase "指図に係る為替取引の額の上限を設定している場合には、その額" en "has made clear the upper limit on the amount of exchange transactions"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_為替取引の額の上限の額を明らかにした»
-attribute [provision "34_64_9/4/4", term "契約期間及びその中途での解約時の取扱いを明らかにした" paraphrase "契約期間及びその中途での解約時の取扱い" en "has made clear the contract period and the treatment upon cancellation during that period"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_契約期間及び中途での解約時の取扱いを明らかにした»
-attribute [provision "34_64_9/4/5", term "識別符号等を取得して行為を行う旨を明らかにした" paraphrase "利用者から当該利用者に係る識別符号等を取得して" en "has made clear that it performs the acts by obtaining the user's identification codes, etc."] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_識別符号等を取得して行う旨を明らかにした»
+attribute [provision "34_64_9/1", term "利用者との間で継続的に" en "with the user on a continuing basis"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_利用者との間で継続的に行う»
+attribute [provision "34_64_9/1", term "直前に当該利用者との間で当該行為を行つた時" en "the time when the act was last performed with the user"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_直前の実施»
+attribute [provision "34_64_9/1", term "法第五十二条の六十一の八第一項各号に掲げる事項に変更" en "change in the matters listed in the items of Article 52-61-8(1) of the Act"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_直前の実施以後に事項に変更があつた»
+attribute [provision "34_64_9/2", term "電子決済等代行業再委託者の委託（二以上の段階にわたる委託を含む。次条、第三十四条の六十四の十一及び第三十四条の六十四の十六において同じ。）を受けて" en "upon entrustment from a re-entrusting electronic payment intermediary party (including entrustment over two or more tiers)"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_行為を委託した者»
+attribute [provision "34_64_9/3/1", term "預金者の委託（二以上の段階にわたる委託を含む。）を受けて、法第二条第二十一項第一号に規定する指図の伝達を受け、電子決済等代行業者に対し、当該指図を同号の銀行に対して伝達することの委託（二以上の段階にわたる委託を含む。）" en "upon entrustment by a depositor, received the relay of instructions and entrusted the electronic payment intermediary with relaying them to the bank"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_預金者の委託を受けて指図の伝達を受け伝達を委託した»
+attribute [provision "34_64_9/3/2", term "法第二条第二十一項第二号に規定する預金者等の委託（二以上の段階にわたる委託を含む。）を受けて、同号に規定する情報を当該預金者等に提供すること（他の者を介する方法により提供すること及び当該情報を加工した情報を提供することを含む。）を目的として、電子決済等代行業者に対し、同号の銀行から当該情報を取得することの委託（二以上の段階にわたる委託を含む。）" en "upon entrustment by depositors etc., entrusted the electronic payment intermediary with obtaining the information from the bank for the purpose of providing it to them"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_預金者等に情報を提供することを目的として取得を委託した»
+attribute [provision "34_64_9/2", term "インターネットを利用して閲覧に供する方法その他の適切な方法" en "making available for viewing via the internet or another appropriate method"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_インターネットを利用して閲覧に供する方法その他の適切な方法により明らかにした»
+attribute [provision "34_64_9/2", term "当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにする" en "make those matters clear through the re-entrusting party or the bank under those items"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_再委託者又は銀行を介して明らかにした»
+attribute [provision "34_64_9/4/3", term "同号に規定する指図に係る為替取引の額の上限を設定している" en "has set an upper limit on the amount of exchange transactions related to the instructions prescribed in that item"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_為替取引の額の上限を設定している»
+attribute [provision "34_64_9/4/1", term "登録番号" en "registration number"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_登録番号を明らかにした»
+attribute [provision "34_64_9/4/2", term "利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法" en "the amount or upper limit of the fees, remuneration or expenses payable by users, or the method of calculating them"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_手数料報酬又は費用の金額若しくは上限額又は計算方法を明らかにした»
+attribute [provision "34_64_9/4/3", term "その額" en "that amount"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_為替取引の額の上限の額を明らかにした»
+attribute [provision "34_64_9/4/4", term "契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）" en "the contract period and the treatment upon cancellation during it (including the method of calculating fees, remuneration or expenses)"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_契約期間及び中途での解約時の取扱いを明らかにした»
+attribute [provision "34_64_9/4/5", term "その旨" en "that fact"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_識別符号等を取得して行う旨を明らかにした»
+attribute [provision "34_64_9/4/6", term "その他当該電子決済等代行業者の行う電子決済等代行業に関し参考となると認められる事項" en "other matters deemed useful as reference concerning the electronic payment intermediary services performed by that intermediary"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_参考となると認められる事項を明らかにした»
 
 /-- 電子決済等代行業者（法第二条第二十二項）である。 -/
-@[provision "34_64_9/2"]
+@[provision "34_64_9/2", term "電子決済等代行業者"
+    en "electronic payment intermediary"]
 def «第三十四条の六十四の九_電子決済等代行業者» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者»
@@ -126,7 +123,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 
 /-- その実施において、その者が営む法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を
 行う。 -/
-@[provision "34_64_9/2"]
+@[provision "34_64_9/2", term "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う"
+    en "performs an act listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3)"]
 def «第三十四条の六十四の九_法第二条第二十一項各号に掲げる行為を行う» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   w.«利用者に対して行う行為» e ∈ w.«営む行為» «電子決済等代行業者» ∧
@@ -142,7 +140,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 
 /-- 第一項: 直前に当該利用者との間で当該行為を行つた時以後に法第五十二条の六十一の八第一項各号に掲げる事項に変更が
 ない（直前の実施が同じ利用者との間の同じ行為であり、その時以後に変更がない。）。 -/
-@[provision "34_64_9/1"]
+@[provision "34_64_9/1", term "直前に当該利用者との間で当該行為を行つた時以後に法第五十二条の六十一の八第一項各号に掲げる事項に変更がない"
+    en "there has been no change in the matters listed in the items of Article 52-61-8(1) of the Act since the act was last performed with that user"]
 def «第三十四条の六十四の九第一項_直前の行為以後に変更がない» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   ∃ d ∈ (w.«第三十四条の六十四の九_直前の実施» e).toList,
@@ -157,7 +156,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 /-- 第一項: 法第五十二条の六十一の八第一項に規定する内閣府令で定める場合は、電子決済等代行業者が、利用者との間で
 継続的に法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合において、直前に当該
 利用者との間で当該行為を行つた時以後に法第五十二条の六十一の八第一項各号に掲げる事項に変更がないときとする。 -/
-@[provision "34_64_9/1", term "法第五十二条の六十一の八第一項に規定する内閣府令で定める場合" en "case specified by Cabinet Office Order under Article 52-61-8, paragraph (1) of the Act", defines «銀行法».«第五十二条の六十一の八第一項の内閣府令で定める場合»]
+@[provision "34_64_9/1", term "法第五十二条の六十一の八第一項に規定する内閣府令で定める場合は、電子決済等代行業者が、利用者との間で継続的に法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合において、直前に当該利用者との間で当該行為を行つた時以後に法第五十二条の六十一の八第一項各号に掲げる事項に変更がないときとする"
+    en "the case specified by Cabinet Office Ordinance under Article 52-61-8(1) of the Act is where an electronic payment intermediary performs acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) with a user on a continuing basis and there has been no change in the matters listed in the items of Article 52-61-8(1) since the act was last performed with that user", defines «銀行法».«第五十二条の六十一の八第一項の内閣府令で定める場合»]
 def «第三十四条の六十四の九第一項_内閣府令で定める場合» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第三十四条の六十四の九_電子決済等代行業者» w «電子決済等代行業者» ∧
@@ -174,7 +174,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 /-- 第三項第一号: 預金者の委託（二以上の段階にわたる委託を含む。）を受けて、法第二条第二十一項第一号に規定する指図
 の伝達を受け、電子決済等代行業者に対し、当該指図を同号の銀行に対して伝達することの委託（二以上の段階にわたる委託を
 含む。）をする者（その実施の行為が同号の行為であり、その者がその行為を委託した。）。 -/
-@[provision "34_64_9/3/1"]
+@[provision "34_64_9/3/1", term "預金者の委託（二以上の段階にわたる委託を含む。）を受けて、法第二条第二十一項第一号に規定する指図の伝達を受け、電子決済等代行業者に対し、当該指図を同号の銀行に対して伝達することの委託（二以上の段階にわたる委託を含む。）をする者"
+    en "a person who, upon entrustment by a depositor, receives the relay of instructions and entrusts the electronic payment intermediary with relaying them to the bank"]
 def «第三十四条の六十四の九第三項第一号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») («電子決済等代行業再委託者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十四の九_行為を委託した者» e = some «電子決済等代行業再委託者» ∧
@@ -189,7 +190,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 同号に規定する情報を当該預金者等に提供すること（他の者を介する方法により提供すること及び当該情報を加工した情報を
 提供することを含む。）を目的として、電子決済等代行業者に対し、同号の銀行から当該情報を取得することの委託（二以上の
 段階にわたる委託を含む。）をする者（その実施の行為が同号の行為であり、その者がその行為を委託した。）。 -/
-@[provision "34_64_9/3/2"]
+@[provision "34_64_9/3/2", term "法第二条第二十一項第二号に規定する預金者等の委託（二以上の段階にわたる委託を含む。）を受けて、同号に規定する情報を当該預金者等に提供すること（他の者を介する方法により提供すること及び当該情報を加工した情報を提供することを含む。）を目的として、電子決済等代行業者に対し、同号の銀行から当該情報を取得することの委託（二以上の段階にわたる委託を含む。）をする者"
+    en "a person who, upon entrustment by depositors etc., entrusts the electronic payment intermediary with obtaining the information from the bank for the purpose of providing it to them"]
 def «第三十四条の六十四の九第三項第二号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») («電子決済等代行業再委託者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十四の九_行為を委託した者» e = some «電子決済等代行業再委託者» ∧
@@ -202,7 +204,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
   unfold «第三十四条の六十四の九第三項第二号»; infer_instance
 
 /-- 第三項: 前項の電子決済等代行業再委託者とは、次のいずれかに該当する者をいう（その実施について）。 -/
-@[provision "34_64_9/3", term "電子決済等代行業再委託者" en "electronic payment intermediary re-entrusting party"]
+@[provision "34_64_9/3", term "前項の電子決済等代行業再委託者とは、次のいずれかに該当する者をいう"
+    en "the re-entrusting electronic payment intermediary party in the preceding paragraph means a person falling under any of the following"]
 def «第三十四条の六十四の九_電子決済等代行業再委託者» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») («電子決済等代行業再委託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の九第三項第一号» w e «電子決済等代行業再委託者» ∨
@@ -214,7 +217,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 
 /-- 第二項ただし書: 電子決済等代行業再委託者の委託（二以上の段階にわたる委託を含む。）を受けて行う（その実施の行為を
 委託した者が電子決済等代行業再委託者である。）。 -/
-@[provision "34_64_9/2"]
+@[provision "34_64_9/2", term "電子決済等代行業再委託者の委託（二以上の段階にわたる委託を含む。次条、第三十四条の六十四の十一及び第三十四条の六十四の十六において同じ。）を受けて"
+    en "upon entrustment from a re-entrusting electronic payment intermediary party (including entrustment over two or more tiers)"]
 def «第三十四条の六十四の九_電子決済等代行業再委託者の委託を受けて行う» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   ∃ r ∈ (w.«第三十四条の六十四の九_行為を委託した者» e).toList,
@@ -227,7 +231,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 /-! ## 第四項 -/
 
 /-- 第四項第一号: 登録番号。 -/
-@[provision "34_64_9/4/1"]
+@[provision "34_64_9/4/1", term "登録番号"
+    en "registration number"]
 def «第三十四条の六十四の九第四項第一号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   w.«第三十四条の六十四の九_登録番号を明らかにした» e = true
@@ -237,7 +242,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
   unfold «第三十四条の六十四の九第四項第一号»; infer_instance
 
 /-- 第四項第二号: 利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法。 -/
-@[provision "34_64_9/4/2"]
+@[provision "34_64_9/4/2", term "利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法"
+    en "the amount or upper limit of the fees, remuneration or expenses payable by users, or the method of calculating them"]
 def «第三十四条の六十四の九第四項第二号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   w.«第三十四条の六十四の九_手数料報酬又は費用の金額若しくは上限額又は計算方法を明らかにした» e = true
@@ -248,7 +254,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 
 /-- 第四項第三号: 法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合において、
 同号に規定する指図に係る為替取引の額の上限を設定している場合には、その額。 -/
-@[provision "34_64_9/4/3"]
+@[provision "34_64_9/4/3", term "法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合において、同号に規定する指図に係る為替取引の額の上限を設定している場合には、その額"
+    en "where acts listed in Article 2(21)(i) of the Act (excluding acts specified in Article 1-3-3) are performed and an upper limit is set on the amount of exchange transactions related to the instructions, that amount"]
 def «第三十四条の六十四の九第四項第三号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   («第一号行為» w.«to電子決済等代行業の事実» (w.«利用者に対して行う行為» e) ∧
@@ -262,7 +269,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 
 /-- 第四項第四号: 利用者との間で継続的に法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を
 行う場合には、契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）。 -/
-@[provision "34_64_9/4/4"]
+@[provision "34_64_9/4/4", term "利用者との間で継続的に法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合には、契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）"
+    en "where acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) are performed with a user on a continuing basis, the contract period and the treatment upon cancellation during it (including the method of calculating fees, remuneration or expenses)"]
 def «第三十四条の六十四の九第四項第四号» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   (w.«第三十四条の六十四の九_利用者との間で継続的に行う» e = true ∧
@@ -276,7 +284,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 /-- 第四項第五号: 利用者から当該利用者に係る識別符号等を取得して法第二条第二十一項各号に掲げる行為（第一条の三の三
 に定める行為を除く。）を行う場合には、その旨。識別符号等を取得して行うかは第一条の三の三ただし書の行為の事実に
 よる。 -/
-@[provision "34_64_9/4/5"]
+@[provision "34_64_9/4/5", term "利用者から当該利用者に係る識別符号等を取得して法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合には、その旨"
+    en "where acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) are performed by obtaining the user's identification codes etc. from the user, that fact"]
 def «第三十四条の六十四の九第四項第五号» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   («第一条の三の三ただし書_識別符号等を取得して行う» w.«to第一条の三の三の事実» (w.«利用者に対して行う行為» e) ∧
@@ -288,9 +297,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
   unfold «第三十四条の六十四の九第四項第五号»; infer_instance
 
 /-- 第四項第六号: その他当該電子決済等代行業者の行う電子決済等代行業に関し参考となると認められる事項（判断）。 -/
-@[provision "34_64_9/4/6", term "電子決済等代行業に関し参考となると認められる事項"
-    en "other matters deemed useful as reference concerning the electronic payment intermediary services"
-    status "open"]
+@[provision "34_64_9/4/6", term "その他当該電子決済等代行業者の行う電子決済等代行業に関し参考となると認められる事項"
+    en "other matters deemed useful as reference concerning the electronic payment intermediary services performed by that intermediary" status "open"]
 def «第三十四条の六十四の九第四項第六号» (w : «第三十四条の六十四の九の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   w.«第三十四条の六十四の九_参考となると認められる事項を明らかにした» e = true
@@ -301,7 +309,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 
 /-- 第四項: 法第五十二条の六十一の八第一項第五号に規定する内閣府令で定める事項は、次に掲げる事項（第一号〜第六号）
 とする。そのすべてを明らかにした。 -/
-@[provision "34_64_9/4", term "法第五十二条の六十一の八第一項第五号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Order under Article 52-61-8, paragraph (1), item (v) of the Act", defines «銀行法».«第五十二条の六十一の八第一項第五号の事項»]
+@[provision "34_64_9/4", term "法第五十二条の六十一の八第一項第五号に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Ordinance under Article 52-61-8(1)(v) of the Act are the following matters", defines «銀行法».«第五十二条の六十一の八第一項第五号の事項»]
 def «第三十四条の六十四の九第四項_内閣府令で定める事項を明らかにした» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第三十四条の六十四の九第四項第一号» w e ∧ «第三十四条の六十四の九第四項第二号» w e ∧
@@ -318,7 +327,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 
 /-- 第二項: 法第五十二条の六十一の八第一項各号に掲げる事項（第一号〜第四号と、第五号の第四項の事項）のすべてを
 明らかにした。 -/
-@[provision "34_64_9/2"]
+@[provision "34_64_9/2", term "法第五十二条の六十一の八第一項各号に掲げる事項を明らかに"
+    en "make clear the matters listed in the items of Article 52-61-8(1) of the Act"]
 def «第三十四条の六十四の九第二項_各号に掲げる事項を明らかにした» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第五十二条の六十一の八第一項第一号の事項» w.«to第五十二条の六十一の八の事実» e ∧
@@ -345,7 +355,8 @@ instance (w : «第三十四条の六十四の九の事実») (e : Ref «利用�
 /-- 第二項ただし書: 電子決済等代行業再委託者の委託を受けて法第二条第二十一項各号に掲げる行為（第一条の三の三に定める
 行為を除く。）を行う場合においては、当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにする
 ことができる。 -/
-@[provision "34_64_9/2"]
+@[provision "34_64_9/2", term "電子決済等代行業再委託者の委託（二以上の段階にわたる委託を含む。次条、第三十四条の六十四の十一及び第三十四条の六十四の十六において同じ。）を受けて、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合においては、当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにすることができる"
+    en "where acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) are performed upon entrustment from a re-entrusting party, the matters may be made clear through that re-entrusting party or the bank under those items"]
 def «第三十四条の六十四の九第二項ただし書» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第三十四条の六十四の九_電子決済等代行業再委託者の委託を受けて行う» w e ∧
@@ -359,7 +370,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 /-- 第二項: 内閣府令で定めるところによる（インターネットを利用して閲覧に供する方法その他の適切な方法により、又は
 ただし書の場合は電子決済等代行業再委託者若しくは銀行を介して、法第五十二条の六十一の八第一項各号に掲げる事項を
 明らかにした。）。 -/
-@[provision "34_64_9/2", defines «銀行法».«第五十二条の六十一の八第一項の内閣府令で定めるところによる»]
+@[provision "34_64_9/2", term "電子決済等代行業者は、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行うときは、インターネットを利用して閲覧に供する方法その他の適切な方法により、利用者に対し、法第五十二条の六十一の八第一項各号に掲げる事項を明らかにしなければならない。ただし、電子決済等代行業再委託者の委託（二以上の段階にわたる委託を含む。次条、第三十四条の六十四の十一及び第三十四条の六十四の十六において同じ。）を受けて、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合においては、当該電子決済等代行業再委託者又は同項各号の銀行を介して当該事項を明らかにすることができる"
+    en "an electronic payment intermediary must make clear to users the matters listed in the items of Article 52-61-8(1) of the Act by making them available via the internet or another appropriate method when performing the acts; however, upon entrustment from a re-entrusting party it may make them clear through that party or the bank", defines «銀行法».«第五十二条の六十一の八第一項の内閣府令で定めるところによる»]
 def «第三十四条の六十四の九第二項_内閣府令で定めるところによる» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   («第三十四条の六十四の九第二項_適切な方法» w e ∨
@@ -374,7 +386,8 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 インターネットを利用して閲覧に供する方法その他の適切な方法により、利用者に対し、法第五十二条の六十一の八第一項各号
 に掲げる事項を明らかにしなければならない（その実施の相手方である利用者に対して負う。）。期限は同項の「あらかじめ」
 （行為を行う日まで）による。 -/
-@[provision "34_64_9/2", term "電子決済等代行業者の利用者に対する事項の明示義務" paraphrase "利用者に対し、法第五十二条の六十一の八第一項各号に掲げる事項を明らかにしなければならない" en "duty of an electronic payment intermediary to make matters clear to users"]
+@[provision "34_64_9/2", term "電子決済等代行業者は、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行うときは、インターネットを利用して閲覧に供する方法その他の適切な方法により、利用者に対し、法第五十二条の六十一の八第一項各号に掲げる事項を明らかにしなければならない"
+    en "an electronic payment intermediary must, when performing acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3), make clear to users the matters listed in the items of Article 52-61-8(1) of the Act by making them available via the internet or another appropriate method"]
 def «第三十四条の六十四の九第二項_明らかにする義務» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

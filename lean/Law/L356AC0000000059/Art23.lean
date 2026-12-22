@@ -26,7 +26,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 会計帳簿又はこれに関する資料の一の閲覧又は謄写の請求。 -/
-@[provision "23/1", entity]
+@[provision "23/1", term "会計帳簿の閲覧等の請求" en "request to inspect accounting books, etc.", entity]
 structure «第二十三条の会計帳簿の閲覧等の請求» where
   deriving Repr, DecidableEq
 
@@ -40,6 +40,8 @@ structure «第二十三条の請求の事実» extends «銀行の事実» wher
   請求をすることができる者に当たるか（同条第二項・第四項の拒絶事由を含め、会社法の判断による。同条が符号化される
   までは、同条の要件の判断をそのまま問う。）。 -/
   «会社法第四百三十三条の請求の要件を満たす» : Ref «第二十三条の会計帳簿の閲覧等の請求» → Bool
+attribute [provision "23/1", term "銀行の会計帳簿及びこれに関する資料" en "accounting books of a bank and materials relating thereto (the company whose books are requested)"] «銀行法».«第二十三条の請求の事実».«第二十三条_請求を受けた会社»
+attribute [provision "23/1", term "会社法第四百三十三条（会計帳簿の閲覧等の請求）の規定" en "provisions of Article 433 of the Companies Act (request to inspect accounting books, etc.)"] «銀行法».«第二十三条の請求の事実».«会社法第四百三十三条の請求の要件を満たす»
 
 /-! ## 第一項 -/
 
@@ -48,8 +50,8 @@ structure «第二十三条の請求の事実» extends «銀行の事実» wher
 発行済株式の百分の三以上の数の株式を有する株主は、株式会社の営業時間内は、いつでも、会計帳簿又はこれに関する
 資料の閲覧又は謄写の請求をすることができ（第一項）、株式会社の親会社社員は、裁判所の許可を得て同様の請求を
 することができる（第三項）。会社法が符号化されるまでは入力。 -/
-@[provision "23/1", term "会社法第四百三十三条の会計帳簿の閲覧等の請求"
-    en "request to inspect accounting books under Article 433 of the Companies Act" status "external"]
+@[provision "23/1", term "会社法第四百三十三条（会計帳簿の閲覧等の請求）の規定"
+    en "provisions of Article 433 of the Companies Act (request to inspect accounting books, etc.)" status "external"]
 def «会社法第四百三十三条の請求をすることができる» (w : «第二十三条の請求の事実»)
     («請求» : Ref «第二十三条の会計帳簿の閲覧等の請求») : Prop :=
   w.«会社法第四百三十三条の請求の要件を満たす» «請求» = true
@@ -60,7 +62,7 @@ instance (w : «第二十三条の請求の事実») (x : Ref «第二十三条�
 
 /-- 第一項: 会社法第四百三十三条の規定は、銀行の会計帳簿及びこれに関する資料については、適用しない。
 請求を受けた会社が銀行であるときは、同条は適用されない。 -/
-@[provision "23/1", term "会社法第四百三十三条の適用除外" paraphrase "銀行の会計帳簿及びこれに関する資料については、適用しない" en "non-application of Companies Act Article 433 to banks' accounting books"]
+@[provision "23/1", term "銀行の会計帳簿及びこれに関する資料については、適用しない" en "do not apply to the accounting books of a bank and materials relating thereto"]
 def «第二十三条_会社法第四百三十三条を適用しない» (w : «第二十三条の請求の事実»)
     («請求» : Ref «第二十三条の会計帳簿の閲覧等の請求») : Prop :=
   «銀行» w.«to銀行の事実» (w.«第二十三条_請求を受けた会社» «請求»)
@@ -71,7 +73,8 @@ instance (w : «第二十三条の請求の事実») (x : Ref «第二十三条�
 
 /-- 第一項の結果: 会計帳簿又はこれに関する資料について会社法第四百三十三条の請求をすることができるのは、
 請求を受けた会社が銀行でなく、かつ、同条の要件を満たすときに限る。 -/
-@[provision "23/1"]
+@[provision "23/1", term "会社法第四百三十三条（会計帳簿の閲覧等の請求）の規定は、銀行の会計帳簿及びこれに関する資料については、適用しない"
+    en "the provisions of Article 433 of the Companies Act do not apply to the accounting books of a bank and materials relating thereto"]
 def «第二十三条_会計帳簿の閲覧等の請求をすることができる» (w : «第二十三条の請求の事実»)
     («請求» : Ref «第二十三条の会計帳簿の閲覧等の請求») : Prop :=
   ¬ «第二十三条_会社法第四百三十三条を適用しない» w «請求» ∧

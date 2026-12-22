@@ -30,7 +30,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第二十二条: 会社法第四百三十五条第二項の規定により作成される一の事業年度に係る一の事業報告及び
 附属明細書。 -/
-@[provision "22/1", entity]
+@[provision "22/1", term "事業報告及び附属明細書" en "business report and annexed detailed statements", entity]
 structure «第二十二条の事業報告等» where
   deriving Repr, DecidableEq
 
@@ -43,11 +43,14 @@ structure «第二十二条の事業報告等の事実» extends «銀行の事�
   «第二十二条_事業報告に内閣府令で定める事項を記載し又は記録した» : Ref «第二十二条の事業報告等» → Bool
   /-- 附属明細書に、内閣府令で定める記載事項又は記録事項を記載し、又は記録したか（委任事項）。 -/
   «第二十二条_附属明細書に内閣府令で定める事項を記載し又は記録した» : Ref «第二十二条の事業報告等» → Bool
+attribute [provision "22/1", term "会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する" en "prepare under Article 435(2) of the Companies Act (who prepares them)"] «銀行法».«第二十二条の事業報告等の事実».«第二十二条_事業報告等を作成する者»
+attribute [provision "22/1", term "事業報告" "の記載事項又は記録事項" en "matters to be stated or recorded in the business report"] «銀行法».«第二十二条の事業報告等の事実».«第二十二条_事業報告に内閣府令で定める事項を記載し又は記録した»
+attribute [provision "22/1", term "附属明細書" "の記載事項又は記録事項" en "matters to be stated or recorded in the annexed detailed statements"] «銀行法».«第二十二条の事業報告等の事実».«第二十二条_附属明細書に内閣府令で定める事項を記載し又は記録した»
 
 /-! ## 第二十二条 -/
 
 /-- 第二十二条: 事業報告等が、その銀行が会社法第四百三十五条第二項の規定により作成するものである。 -/
-@[provision "22/1"]
+@[provision "22/1", term "銀行が会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する" en "a bank prepares under Article 435(2) of the Companies Act"]
 def «第二十二条_銀行が作成する事業報告等» (w : «第二十二条の事業報告等の事実») («銀行» : Ref «民法».«人»)
     («事業報告等» : Ref «第二十二条の事業報告等») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«第二十二条_事業報告等を作成する者» «事業報告等» = «銀行»
@@ -58,7 +61,7 @@ instance (w : «第二十二条の事業報告等の事実») (p : Ref «民法�
 
 /-- 第二十二条: 銀行が会社法第四百三十五条第二項の規定により作成する事業報告の記載事項又は記録事項は、
 内閣府令で定める（委任事項）。事業報告にその事項を記載し、又は記録した。 -/
-@[provision "22/1", term "記載事項又は記録事項" context "事業報告" en "matters to be stated or recorded in the business report" status "delegated"]
+@[provision "22/1", term "事業報告" "の記載事項又は記録事項" en "matters to be stated or recorded in the business report" status "delegated"]
 def «第二十二条の事業報告の記載事項又は記録事項を満たす» (w : «第二十二条の事業報告等の事実»)
     («事業報告等» : Ref «第二十二条の事業報告等») : Prop :=
   w.«第二十二条_事業報告に内閣府令で定める事項を記載し又は記録した» «事業報告等» = true
@@ -69,7 +72,7 @@ instance (w : «第二十二条の事業報告等の事実») (r : Ref «第二�
 
 /-- 第二十二条: 銀行が会社法第四百三十五条第二項の規定により作成する附属明細書の記載事項又は記録事項は、
 内閣府令で定める（委任事項）。附属明細書にその事項を記載し、又は記録した。 -/
-@[provision "22/1", term "附属明細書の記載事項又は記録事項"
+@[provision "22/1", term "附属明細書" "の記載事項又は記録事項"
     en "matters to be stated or recorded in the annexed detailed statements" status "delegated"]
 def «第二十二条の附属明細書の記載事項又は記録事項を満たす» (w : «第二十二条の事業報告等の事実»)
     («事業報告等» : Ref «第二十二条の事業報告等») : Prop :=
@@ -81,7 +84,8 @@ instance (w : «第二十二条の事業報告等の事実») (r : Ref «第二�
 
 /-- 第二十二条: 銀行が作成する事業報告及び附属明細書が、内閣府令で定める記載事項又は記録事項を満たす
 （その銀行が作成するものでなければ本条は適用されない。）。 -/
-@[provision "22/1", term "事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in the business report and annexed detailed statements"]
+@[provision "22/1", term "銀行が会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する事業報告及び附属明細書の記載事項又は記録事項は、内閣府令で定める"
+    en "the matters to be stated or recorded in the business report and annexed detailed statements prepared by a bank under Article 435(2) of the Companies Act are specified by Cabinet Office Order"]
 def «第二十二条の事業報告等の記載事項等を満たす» (w : «第二十二条の事業報告等の事実»)
     («銀行» : Ref «民法».«人») («事業報告等» : Ref «第二十二条の事業報告等») : Prop :=
   «第二十二条_銀行が作成する事業報告等» w «銀行» «事業報告等» →

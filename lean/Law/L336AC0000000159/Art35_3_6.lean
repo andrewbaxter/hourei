@@ -45,11 +45,11 @@ structure «第三十五条の三の六の事実» extends «第三十五条の�
   /-- その者が、その受領契約についての前条第一項の規定による調査に協力するよう努めたか（判断を入力する）。 -/
   «第三十五条の三の六_前条第一項の調査に協力するよう努めた» :
     («協力する者» : Ref «民法».«人») → («受領契約» : Ref «個別信用購入あつせん関係受領契約») → Bool
-attribute [provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めた" paraphrase "前条第一項の規定による調査に協力するよう努めなければならない" en "has endeavoured to cooperate with the investigation under paragraph 1 of the preceding Article"] «割賦販売法».«第三十五条の三の六».«第三十五条の三の六の事実».«第三十五条の三の六_前条第一項の調査に協力するよう努めた»
+attribute [provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努め" en "endeavours to cooperate with the investigation under paragraph 1 of the preceding Article"] «割賦販売法».«第三十五条の三の六».«第三十五条の三の六の事実».«第三十五条の三の六_前条第一項の調査に協力するよう努めた»
 
 /-- 前条第一項の規定による調査が行われるべき場合（受領契約の取引の代金に相当する額の交付をする者に同項の調査
 義務が生ずる。）。 -/
-@[provision "35_3_6/1"]
+@[provision "35_3_6/1", term "前条第一項の規定による調査" en "the investigation under paragraph 1 of the preceding Article"]
 def «前条第一項の規定による調査» (w : «第三十五条の三の六の事実»)
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   («第三十五条の三の五».«第一項の義務» w.«to第三十五条の三の五の事実»
@@ -62,7 +62,7 @@ instance (w : «第三十五条の三の六の事実») (c : Ref «個別信用�
 
 /-- 第一項: 個別信用購入あつせん関係販売業者は、前条第一項の規定による調査に協力するよう努めなければ
 ならない（努力義務。期限の定めはない）。 -/
-@[provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めなければならない" context "個別信用購入あつせん関係販売業者" en "cooperation of the related seller with the investigation"]
+@[provision "35_3_6/1", term "個別信用購入あつせん関係販売業者" "は、前条第一項の規定による調査に協力するよう努めなければならない" en "related sellers shall endeavour to cooperate with the investigation under paragraph 1 of the preceding Article"]
 def «個別信用購入あつせん関係販売業者の義務» (w : «第三十五条の三の六の事実»)
     («個別信用購入あつせん関係販売業者» : Ref «民法».«人»)
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -74,7 +74,7 @@ def «個別信用購入あつせん関係販売業者の義務» (w : «第三�
 
 /-- 第一項: 個別信用購入あつせん関係役務提供事業者は、前条第一項の規定による調査に協力するよう努め
 なければならない（努力義務。期限の定めはない。その受領契約の取引の役務提供事業者として。）。 -/
-@[provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めなければならない" context "個別信用購入あつせん関係役務提供事業者" en "cooperation of the related service provider with the investigation"]
+@[provision "35_3_6/1", term "個別信用購入あつせん関係役務提供事業者は、前条第一項の規定による調査に協力するよう努めなければならない" en "related service providers shall endeavour to cooperate with the investigation under paragraph 1 of the preceding Article"]
 def «個別信用購入あつせん関係役務提供事業者の義務» (w : «第三十五条の三の六の事実»)
     («個別信用購入あつせん関係役務提供事業者» : Ref «民法».«人»)
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -90,7 +90,7 @@ def «個別信用購入あつせん関係役務提供事業者の義務» (w : 
   else none
 
 /-- いずれかの義務がその者に生じているときは、その受領契約についての調査に協力するよう努めた。 -/
-@[provision "35_3_6/1"]
+@[provision "35_3_6/1", term "前条第一項の規定による調査に協力するよう努めなければならない" en "shall endeavour to cooperate with the investigation (complied with)"]
 def «義務を守った» (w : «第三十五条の三の六の事実») («協力する者» : Ref «民法».«人»)
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∀ _d ∈ («個別信用購入あつせん関係販売業者の義務» w «協力する者» «受領契約»).toList ++

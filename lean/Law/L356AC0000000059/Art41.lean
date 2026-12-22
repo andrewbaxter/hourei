@@ -33,44 +33,41 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 事実 -/
 
-/-- 第二号: 事業の全部の承継又は譲渡の別。 -/
-@[provision "41/1/2"]
-inductive «第四十一条第二号の事業の全部の移転の別» where
-  /-- 会社分割により事業の全部を承継させた。 -/
-  | «会社分割により事業の全部を承継させた»
-  /-- 事業の全部を譲渡した。 -/
-  | «事業の全部を譲渡した»
-  /-- 事業の全部を承継させても譲渡してもいない。 -/
-  | «事業の全部を移転していない»
-  deriving Repr, DecidableEq
-
 /-- 第三号括弧書: 確定した無効の判決の種類。 -/
-@[provision "41/1/3"]
+@[provision "41/1/3", term "設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効とする判決"
+    en "judgment invalidating the incorporation, share transfer, merger (limited to one incorporating a bank) or incorporation-type company split"]
 inductive «第四十一条第三号の無効の判決の別» where
   /-- 設立を無効とする判決が確定した。 -/
   | «設立を無効とする判決»
   /-- 株式移転を無効とする判決が確定した。 -/
   | «株式移転を無効とする判決»
-  /-- 合併を無効とする判決が確定した。`«当該合併により銀行を設立した»` は、当該合併が銀行を設立する
-  もの（新設合併）であつたか。 -/
-  | «合併を無効とする判決» («当該合併により銀行を設立した» : Bool)
+  /-- 合併を無効とする判決が確定した（当該合併が銀行を設立するものであるかは
+  `«第四十一条第三号_当該合併により銀行を設立する»` による。）。 -/
+  | «合併を無効とする判決»
   /-- 新設分割を無効とする判決が確定した。 -/
   | «新設分割を無効とする判決»
-  /-- 無効の判決は確定していない。 -/
-  | «無効の判決の確定なし»
   deriving Repr, DecidableEq
+attribute [provision "41/1/3", term "設立" en "incorporation"] «銀行法».«第四十一条第三号の無効の判決の別».«設立を無効とする判決»
+attribute [provision "41/1/3", term "株式移転" en "share transfer"] «銀行法».«第四十一条第三号の無効の判決の別».«株式移転を無効とする判決»
+attribute [provision "41/1/3", term "合併（当該合併により銀行を設立するものに限る。）" en "merger (limited to one by which a bank is incorporated)"] «銀行法».«第四十一条第三号の無効の判決の別».«合併を無効とする判決»
+attribute [provision "41/1/3", term "新設分割" en "incorporation-type company split"] «銀行法».«第四十一条第三号の無効の判決の別».«新設分割を無効とする判決»
 
 /-- 第一項: 銀行の免許の失効の判断に必要な事実（人ごと）。免許を受けているかは第二条の事実による。 -/
 @[provision "41/1", situation]
 structure «第四十一条の事実» extends «銀行の事実» where
   /-- 第一号: 判断の日までにその者が銀行業の全部を廃止したか。 -/
   «銀行業の全部を廃止した» : Ref «民法».«人» → Bool
-  /-- 第二号: 判断の日までにその者が会社分割により事業の全部を承継させ、又は事業の全部を譲渡したか。 -/
-  «第四十一条第二号の事業の全部の移転» : Ref «民法».«人» → «第四十一条第二号の事業の全部の移転の別»
+  /-- 第二号: 判断の日までにその者が会社分割により事業の全部を承継させたか。 -/
+  «第四十一条_会社分割により事業の全部を承継させた» : Ref «民法».«人» → Bool
+  /-- 第二号: 判断の日までにその者が事業の全部を譲渡したか。 -/
+  «第四十一条_事業の全部を譲渡した» : Ref «民法».«人» → Bool
   /-- 第三号: 判断の日までにその者が解散したか（会社法の解散。下記の無効の判決の確定を除く。）。 -/
   «第四十一条の銀行が解散した» : Ref «民法».«人» → Bool
-  /-- 第三号括弧書: 判断の日までにその者について確定した無効の判決。 -/
-  «第四十一条第三号の確定した無効の判決» : Ref «民法».«人» → «第四十一条第三号の無効の判決の別»
+  /-- 第三号括弧書: 判断の日までにその者について確定した無効の判決。確定していなければ none。 -/
+  «第四十一条第三号の確定した無効の判決» : Ref «民法».«人» → Option «第四十一条第三号の無効の判決の別»
+  /-- 第三号括弧書: 無効とされた合併が、当該合併により銀行を設立するもの（新設合併）であるか（合併を無効とする
+  判決である場合に限つて問う。）。 -/
+  «第四十一条第三号_当該合併により銀行を設立する» : Ref «民法».«人» → Bool
   /-- 第四号: その者が当該免許を受けた日。 -/
   «第四条第一項の免許を受けた日» : Ref «民法».«人» → Date
   /-- 第四号: その者が業務を開始した日。開始していなければ none。 -/
@@ -80,22 +77,25 @@ structure «第四十一条の事実» extends «銀行の事実» where
   /-- 第四号括弧書: その者が業務を開始しないことについて内閣総理大臣の承認を受けた日。受けていなければ none。 -/
   «業務を開始しないことについて内閣総理大臣の承認を受けた日» : Ref «民法».«人» → Option Date
 attribute [provision "41/1/1", term "銀行業の全部を廃止した" en "has discontinued all of its banking business"] «銀行法».«第四十一条の事実».«銀行業の全部を廃止した»
-attribute [provision "41/1/2", term "会社分割により事業の全部を承継させ、又は事業の全部を譲渡した" en "has had all of its business succeeded through a company split or has transferred all of its business"] «銀行法».«第四十一条の事実».«第四十一条第二号の事業の全部の移転»
-attribute [provision "41/1/3", term "設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効とする判決" en "final judgment invalidating the incorporation, share transfer, merger or incorporation-type company split"] «銀行法».«第四十一条の事実».«第四十一条第三号の確定した無効の判決»
+attribute [provision "41/1/2", term "会社分割により事業の全部を承継させ" en "has had all of its business succeeded through a company split"] «銀行法».«第四十一条の事実».«第四十一条_会社分割により事業の全部を承継させた»
+attribute [provision "41/1/2", term "事業の全部を譲渡した" en "has transferred all of its business"] «銀行法».«第四十一条の事実».«第四十一条_事業の全部を譲渡した»
+attribute [provision "41/1/3", term "解散" en "has dissolved"] «銀行法».«第四十一条の事実».«第四十一条の銀行が解散した»
+attribute [provision "41/1/3", term "設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効とする判決が確定した" en "a judgment invalidating the incorporation, share transfer, merger or incorporation-type company split has become final"] «銀行法».«第四十一条の事実».«第四十一条第三号の確定した無効の判決»
+attribute [provision "41/1/3", term "当該合併により銀行を設立する" en "the merger is one by which a bank is incorporated"] «銀行法».«第四十一条の事実».«第四十一条第三号_当該合併により銀行を設立する»
 attribute [provision "41/1/4", term "当該免許を受けた日" en "date of receiving the licence"] «銀行法».«第四十一条の事実».«第四条第一項の免許を受けた日»
-attribute [provision "41/1/4", term "業務を開始した日" paraphrase "六月以内に業務を開始しなかつた" en "date of commencing business"] «銀行法».«第四十一条の事実».«免許を受けた銀行が業務を開始した日»
-attribute [provision "41/1/4", term "内閣総理大臣の承認を受けた日" actor "内閣総理大臣" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of obtaining the Prime Minister's approval for not commencing business"] «銀行法».«第四十一条の事実».«業務を開始しないことについて内閣総理大臣の承認を受けた日»
+attribute [provision "41/1/4", term "業務を開始" en "commence business (date)"] «銀行法».«第四十一条の事実».«免許を受けた銀行が業務を開始した日»
+attribute [provision "41/1/4", term "内閣総理大臣の承認を受け" actor "内閣総理大臣" en "obtain the approval of the Prime Minister (date)"] «銀行法».«第四十一条の事実».«業務を開始しないことについて内閣総理大臣の承認を受けた日»
+attribute [provision "41/1/4", term "やむを得ない理由" en "unavoidable reason"] «銀行法».«第四十一条の事実».«業務を開始しないことにやむを得ない理由がある»
 
 /-- 第四号括弧書: 業務を開始しないことについて承認をする権限。 -/
-@[provision "41/1/4", term "承認" context "業務を開始しないこと"
-    paraphrase "あらかじめ内閣総理大臣の承認を受けた"
-    en "authority to approve not commencing business within six months of the licence"]
+@[provision "41/1/4", term "承認"
+    en "approval (authority to approve not commencing business within six months of the licence)"]
 def «第四十一条第四号の承認の権限» : Ref «権限» := named% "銀行法第四十一条第四号の承認"
 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 銀行業の全部を廃止したとき。 -/
-@[provision "41/1/1"]
+@[provision "41/1/1", term "銀行業の全部を廃止したとき" en "when it has discontinued all of its banking business"]
 def «第四十一条第一号_銀行業の全部の廃止» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«銀行業の全部を廃止した» «銀行» = true
 
@@ -103,10 +103,11 @@ instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decid
   unfold «第四十一条第一号_銀行業の全部の廃止»; infer_instance
 
 /-- 第二号: 会社分割により事業の全部を承継させ、又は事業の全部を譲渡したとき。 -/
-@[provision "41/1/2"]
+@[provision "41/1/2", term "会社分割により事業の全部を承継させ、又は事業の全部を譲渡したとき"
+    en "when it has had all of its business succeeded through a company split, or has transferred all of its business"]
 def «第四十一条第二号_事業の全部の承継又は譲渡» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
-  w.«第四十一条第二号の事業の全部の移転» «銀行» = .«会社分割により事業の全部を承継させた» ∨
-  w.«第四十一条第二号の事業の全部の移転» «銀行» = .«事業の全部を譲渡した»
+  w.«第四十一条_会社分割により事業の全部を承継させた» «銀行» = true ∨
+  w.«第四十一条_事業の全部を譲渡した» «銀行» = true
 
 instance (w : «第四十一条の事実») (p : Ref «民法».«人») :
     Decidable («第四十一条第二号_事業の全部の承継又は譲渡» w p) := by
@@ -121,34 +122,16 @@ def «第四十一条の解散» (w : «第四十一条の事実») («銀行» 
 instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decidable («第四十一条の解散» w p) := by
   unfold «第四十一条の解散»; infer_instance
 
-/-- 第三号括弧書: 確定した無効の判決が、設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は
-新設分割を無効とする判決である。 -/
-@[provision "41/1/3"]
-def «第四十一条第三号_無効の判決» (j : «第四十一条第三号の無効の判決の別») : Prop :=
-  match j with
-  | .«設立を無効とする判決» => True
-  | .«株式移転を無効とする判決» => True
-  | .«合併を無効とする判決» b => b = true
-  | .«新設分割を無効とする判決» => True
-  | .«無効の判決の確定なし» => False
-
-instance (j : «第四十一条第三号の無効の判決の別») : Decidable («第四十一条第三号_無効の判決» j) := by
-  unfold «第四十一条第三号_無効の判決»; split <;> infer_instance
-
-/-- 第三号括弧書: 設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効と
-する判決が確定した。 -/
-@[provision "41/1/3"]
-def «第四十一条第三号_無効の判決の確定» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
-  «第四十一条第三号_無効の判決» (w.«第四十一条第三号の確定した無効の判決» «銀行»)
-
-instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decidable («第四十一条第三号_無効の判決の確定» w p) := by
-  unfold «第四十一条第三号_無効の判決の確定»; infer_instance
-
 /-- 第三号: 解散したとき（設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を
 無効とする判決が確定したときを含む。）。 -/
-@[provision "41/1/3"]
+@[provision "41/1/3", term "解散したとき（設立、株式移転、合併（当該合併により銀行を設立するものに限る。）又は新設分割を無効とする判決が確定したときを含む。）"
+    en "when it has dissolved (including when a judgment invalidating its incorporation, share transfer, merger (limited to one incorporating a bank) or incorporation-type company split has become final)"]
 def «第四十一条第三号_解散» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
-  «第四十一条の解散» w «銀行» ∨ «第四十一条第三号_無効の判決の確定» w «銀行»
+  «第四十一条の解散» w «銀行» ∨
+  (w.«第四十一条第三号の確定した無効の判決» «銀行»).any (fun j =>
+    match j with
+    | .«合併を無効とする判決» => w.«第四十一条第三号_当該合併により銀行を設立する» «銀行»
+    | _ => true) = true
 
 instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decidable («第四十一条第三号_解散» w p) := by
   unfold «第四十一条第三号_解散»; infer_instance
@@ -159,7 +142,8 @@ def «第四十一条第四号の業務開始期間» : Period := .months 6
 
 /-- 第四号: 当該免許を受けた日から六月以内に業務を開始しなかつた（判断の日に六月の期間の末日が経過して
 おり、その期間内に業務を開始した日がない。）。 -/
-@[provision "41/1/4"]
+@[provision "41/1/4", term "当該免許を受けた日から六月以内に業務を開始しなかつた"
+    en "did not commence business within six months from the day of receiving the licence"]
 def «第四十一条第四号_六月以内に業務を開始しなかつた» («判断の日» : Date) (w : «第四十一条の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   Period.lastDay (w.«第四条第一項の免許を受けた日» «銀行») «第四十一条第四号の業務開始期間» < «判断の日» ∧
@@ -171,7 +155,7 @@ instance («判断の日» : Date) (w : «第四十一条の事実») (p : Ref �
   unfold «第四十一条第四号_六月以内に業務を開始しなかつた»; infer_instance
 
 /-- 第四号括弧書: やむを得ない理由がある（不確定概念）。 -/
-@[provision "41/1/4", term "やむを得ない理由" context "業務の開始" en "unavoidable reason (commencement of business)"
+@[provision "41/1/4", term "やむを得ない理由" en "unavoidable reason"
     status "open"]
 def «第四十一条第四号のやむを得ない理由» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«業務を開始しないことにやむを得ない理由がある» «銀行» = true
@@ -181,7 +165,8 @@ instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decid
 
 /-- 第四号括弧書: やむを得ない理由がある場合において、あらかじめ（六月の期間の末日までに）内閣総理大臣の
 承認を受けたとき。 -/
-@[provision "41/1/4"]
+@[provision "41/1/4", term "やむを得ない理由がある場合において、あらかじめ内閣総理大臣の承認を受けた"
+    en "where there is an unavoidable reason, has obtained the approval of the Prime Minister in advance"]
 def «第四十一条第四号_あらかじめ承認を受けた» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «第四十一条第四号のやむを得ない理由» w «銀行» ∧
   ∃ a ∈ (w.«業務を開始しないことについて内閣総理大臣の承認を受けた日» «銀行»).toList,
@@ -193,7 +178,8 @@ instance (w : «第四十一条の事実») (p : Ref «民法».«人») :
 
 /-- 第四号: 当該免許を受けた日から六月以内に業務を開始しなかつたとき（やむを得ない理由がある場合に
 おいて、あらかじめ内閣総理大臣の承認を受けたときを除く。）。 -/
-@[provision "41/1/4"]
+@[provision "41/1/4", term "当該免許を受けた日から六月以内に業務を開始しなかつたとき（やむを得ない理由がある場合において、あらかじめ内閣総理大臣の承認を受けたときを除く。）"
+    en "when it has not commenced business within six months from the day of receiving the licence (excluding where, there being an unavoidable reason, it has obtained the Prime Minister's approval in advance)"]
 def «第四十一条第四号_業務の不開始» («判断の日» : Date) (w : «第四十一条の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   unless' («第四十一条第四号_六月以内に業務を開始しなかつた» «判断の日» w «銀行»)
@@ -208,7 +194,8 @@ instance («判断の日» : Date) (w : «第四十一条の事実») (p : Ref �
 /-- 第一項: 銀行が次の各号のいずれかに該当するときは、第四条第一項の内閣総理大臣の免許は、効力を失う。
 第一号から第三号までは銀行（免許を受けて銀行業を営む者）について、第四号は免許を受けて未だ業務を開始して
 いない者について判断する。 -/
-@[provision "41/1", term "免許の失効" paraphrase "第四条第一項の内閣総理大臣の免許は、効力を失う" en "lapse of the banking licence"]
+@[provision "41/1", term "銀行が次の各号のいずれかに該当するときは、第四条第一項の内閣総理大臣の免許は、効力を失う"
+    en "where a bank falls under any of the following items, the Prime Minister's licence under Article 4(1) ceases to be effective"]
 def «第四十一条_免許が効力を失う» («判断の日» : Date) (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«第四条第一項の免許を受けている» «銀行» = true ∧
   ((«銀行法».«銀行» w.«to銀行の事実» «銀行» ∧

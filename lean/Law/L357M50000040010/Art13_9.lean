@@ -7,7 +7,6 @@ import Law.L357M50000040010.Art1_5
 銀行法施行令第四条第一項第一号ロの「当該同一人自身を合算子法人等とする法人等に準ずる者として内閣府令で定める者」を
 定める。同令の `«銀行法施行令».«合算子法人等とする法人等に準ずる者»` は（準ずる者, 同一人自身）についての委任事項の
 事実を読む定義であり、本条の判断 `«第十三条の九_合算子法人等とする法人等に準ずる者»` がそれに答える（`defines`）。
-その事実が本条に適合することを `«第十三条の九_準ずる者の入力が本条に適合する»` がこの状況の人の各組について表す。
 
 * 本条の者は、(a) 会社である同一人自身、又は (b) 当該同一人自身を合算子法人等（令第四条第二項。
   `«銀行法施行令».«合算子法人等»`）とする法人等（令第四条の `«銀行法施行令».«第四条の法人等»`。当該同一人自身又は
@@ -40,7 +39,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項括弧書: その者が連結財務諸表提出会社（連結財務諸表規則第二条第一号に規定する者）に該当する（第十三条の
 十の定義による。）。 -/
-@[provision "13_9/1"]
+@[provision "13_9/1", term "連結財務諸表提出会社（連結財務諸表規則第二条第一号に規定する者をいう。以下この条、次条第一号及び第十三条の十一第一項第一号において同じ。）に該当する"
+    en "falls under a consolidated financial statements submitting company (a person specified in Article 2(i) of the Consolidated Financial Statements Regulation; the same applies hereinafter in this Article, item (i) of the following Article and Article 13-11(1)(i))"]
 def «第十三条の九_連結財務諸表提出会社に該当する» (w : «第一条の五の事実») («法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十の連結財務諸表提出会社» w.«to第十三条の十の事実» «法人等»
 
@@ -50,8 +50,8 @@ instance (w : «第一条の五の事実») (p : Ref «民法».«人») :
 
 /-- 第一項括弧書: 親会社が会社等の親会社（財務諸表等規則第八条第三項に規定する親会社。会社等の意思決定機関を支配
 している会社等）である。会社等が親会社の子会社（同項）であることによる。 -/
-@[provision "13_9/1", term "親会社" context "財務諸表等規則第八条第三項"
-    en "parent company (Article 8(3) of the Financial Statements Regulation)"]
+@[provision "13_9/1", term "財務諸表等規則第八条第三項に規定する親会社"
+    en "parent company specified in Article 8(3) of the Financial Statements Regulation"]
 def «第十三条の九_財務諸表等規則第八条第三項の親会社» (w : «第一条の五の事実»)
     («会社等» «親会社» : Ref «民法».«人») : Prop :=
   «第一条の五_財務諸表等規則第八条第三項の子会社» w «親会社» «会社等»
@@ -64,7 +64,8 @@ instance (w : «第一条の五の事実») (t q : Ref «民法».«人») :
 
 /-- 第一項: 当該同一人自身を合算子法人等（令第四条第二項）とする法人等（当該同一人自身又は当該法人等が
 連結財務諸表提出会社に該当する場合に限る。）。 -/
-@[provision "13_9/1"]
+@[provision "13_9/1", term "当該同一人自身を合算子法人等（同条第二項に規定する合算子法人等をいう。以下この条において同じ。）とする法人等（当該同一人自身又は当該法人等が連結財務諸表提出会社（連結財務諸表規則第二条第一号に規定する者をいう。以下この条、次条第一号及び第十三条の十一第一項第一号において同じ。）に該当する場合に限る。）"
+    en "a juridical person, etc. which has the same person itself as its aggregated subsidiary, etc. (aggregated subsidiary, etc. as specified in paragraph (2) of that Article; the same applies hereinafter in this Article) (limited to cases where the same person itself or the juridical person, etc. falls under a consolidated financial statements submitting company (...))"]
 def «第十三条の九_同一人自身を合算子法人等とする法人等» (w : «第一条の五の事実»)
     («同一人自身» «法人等» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«第四条の法人等» w.«to受信合算対象者の判断の事実» «法人等» ∧
@@ -77,7 +78,8 @@ instance (w : «第一条の五の事実») (s t : Ref «民法».«人») :
   unfold «第十三条の九_同一人自身を合算子法人等とする法人等»; infer_instance
 
 /-- 第一項: 親会社から除かれる者: 当該同一人自身（連結財務諸表提出会社に限る。）を合算子法人等とする法人等。 -/
-@[provision "13_9/1"]
+@[provision "13_9/1", term "当該同一人自身（連結財務諸表提出会社に限る。）を合算子法人等とする法人等"
+    en "a juridical person, etc. which has the same person itself (limited to a consolidated financial statements submitting company) as its aggregated subsidiary, etc."]
 def «第十三条の九_親会社から除かれる法人等» (w : «第一条の五の事実») («同一人自身» «法人等» : Ref «民法».«人») :
     Prop :=
   «第十三条の九_連結財務諸表提出会社に該当する» w «同一人自身» ∧
@@ -92,7 +94,8 @@ instance (w : «第一条の五の事実») (s q : Ref «民法».«人») :
 自身）又は当該同一人自身を合算子法人等とする法人等（当該同一人自身又は当該法人等が連結財務諸表提出会社に該当する
 場合に限る。）の親会社（財務諸表等規則第八条第三項に規定する親会社をいい、当該同一人自身（連結財務諸表提出会社に
 限る。）を合算子法人等とする法人等を除く。）とする。者がその者である。 -/
-@[provision "13_9/1", term "令第四条第一項第一号ロに規定する内閣府令で定める者" en "person equivalent to an entity having the same person itself as aggregated subsidiary, specified by Cabinet Office Ordinance", defines «銀行法施行令».«合算子法人等とする法人等に準ずる者»]
+@[provision "13_9/1", term "令第四条第一項第一号ロに規定する内閣府令で定める者は、会社である同一人自身（同項に規定する同一人自身をいう。）又は当該同一人自身を合算子法人等（同条第二項に規定する合算子法人等をいう。以下この条において同じ。）とする法人等（当該同一人自身又は当該法人等が連結財務諸表提出会社（連結財務諸表規則第二条第一号に規定する者をいう。以下この条、次条第一号及び第十三条の十一第一項第一号において同じ。）に該当する場合に限る。）の親会社（財務諸表等規則第八条第三項に規定する親会社をいい、当該同一人自身（連結財務諸表提出会社に限る。）を合算子法人等とする法人等を除く。）とする"
+    en "The person specified by Cabinet Office Ordinance as provided in Article 4(1)(i)(b) of the Order is the parent company (the parent company specified in Article 8(3) of the Financial Statements Regulation, excluding a juridical person, etc. which has the same person itself (limited to a consolidated financial statements submitting company) as its aggregated subsidiary, etc.) of the same person itself being a company or of a juridical person, etc. which has the same person itself as its aggregated subsidiary, etc. (limited to cases where either falls under a consolidated financial statements submitting company)", defines «銀行法施行令».«合算子法人等とする法人等に準ずる者»]
 def «第十三条の九_合算子法人等とする法人等に準ずる者» (w : «第一条の五の事実») («同一人自身» «者» : Ref «民法».«人») :
     Prop :=
   ((«会社» w.«to人及び法人の事実» «同一人自身» ∧
@@ -105,16 +108,5 @@ def «第十三条の九_合算子法人等とする法人等に準ずる者» (
 instance (w : «第一条の五の事実») (s q : Ref «民法».«人») :
     Decidable («第十三条の九_合算子法人等とする法人等に準ずる者» w s q) := by
   unfold «第十三条の九_合算子法人等とする法人等に準ずる者»; infer_instance
-
-/-- 第一項: 令第四条の「合算子法人等とする法人等に準ずる者として内閣府令で定める者」の事実が、この状況の人の各組
-（同一人自身, 者）について本条に適合する（本条に該当する組はその事実が真であり、該当しない組は偽である。）。 -/
-@[provision "13_9/1"]
-def «第十三条の九_準ずる者の入力が本条に適合する» (w : «第一条の五の事実») : Prop :=
-  ∀ s ∈ w.«この状況の人», ∀ q ∈ w.«この状況の人»,
-    («銀行法施行令».«合算子法人等とする法人等に準ずる者» w.«to受信合算対象者の判断の事実» s q ↔
-      «第十三条の九_合算子法人等とする法人等に準ずる者» w s q)
-
-instance (w : «第一条の五の事実») : Decidable («第十三条の九_準ずる者の入力が本条に適合する» w) := by
-  unfold «第十三条の九_準ずる者の入力が本条に適合する»; infer_instance
 
 end «銀行法施行規則»

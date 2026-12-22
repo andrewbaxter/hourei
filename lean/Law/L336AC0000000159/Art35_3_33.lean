@@ -59,9 +59,8 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 第三十五条の三の三十五（第二十六条第一項の準用）の事実と定義 -/
 
 /-- 第三十五条の三の三十五第一項（第二十六条第一項の準用）: 営業の廃止の届出を受ける経済産業大臣の権限。 -/
-@[provision "35_3_35/1", term "届出を受理する権限" context "個別信用購入あつせんの営業の廃止"
-    paraphrase "第二十六条第一項"
-    en "authority to receive the notification of discontinuance of the individual credit purchase intermediation business"]
+@[provision "35_3_35/1", applies "26/1", term "経済産業大臣に届け出"
+    en "notify the Minister of Economy, Trade and Industry (authority to receive the notification of discontinuance)"]
 def «第三十五条の三の三十五第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の三十五において準用する第二十六条第一項の届出の受理"
 
@@ -78,14 +77,15 @@ structure «第三十五条の三の三十五の廃止の届出の事実» exten
   «第三十五条の三の三十五_廃止の届出の日» : Ref «民法».«人» → Option Date
   /-- 届出が遅滞なくされたか（判断を要する事項）。 -/
   «第三十五条の三の三十五_廃止の届出が遅滞なくされた» : Ref «民法».«人» → Bool
-attribute [provision "35_3_35/1", term "個別信用購入あつせんの営業を廃止した" paraphrase "第二十六条第一項" en "has discontinued its individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_個別信用購入あつせんの営業を廃止した»
-attribute [provision "35_3_35/1", term "廃止の旨を経済産業大臣に届け出た日" paraphrase "第二十六条第一項" en "date of notification of the discontinuation"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_廃止の届出の日»
-attribute [provision "35_3_35/1", term "遅滞なく、廃止の旨を経済産業大臣に届け出た" paraphrase "第二十六条第一項" en "has notified the discontinuation without delay"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_廃止の届出が遅滞なくされた»
+attribute [provision "35_3_35/1", applies "26/1", term "営業を廃止した" en "has discontinued the business"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_個別信用購入あつせんの営業を廃止した»
+attribute [provision "35_3_35/1", applies "26/1", term "その旨を経済産業大臣に届け出" en "notified the Minister of Economy, Trade and Industry of the discontinuance (date)"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_廃止の届出の日»
+attribute [provision "35_3_35/1", applies "26/1", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «割賦販売法».«第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実».«第三十五条の三の三十五_廃止の届出が遅滞なくされた»
 
 /-- 第三十五条の三の三十五第一項（第二十六条第一項の準用）: 登録個別信用購入あつせん業者が、個別信用購入あつせんの
 営業を廃止した（許可割賦販売業者は登録個別信用購入あつせん業者と、前払式割賦販売の営業は個別信用購入あつせんの営業と
 読む。）。 -/
-@[provision "35_3_35/1", applies "26/1"]
+@[provision "35_3_35/1", applies "26/1", term "許可割賦販売業者は、前払式割賦販売の営業を廃止したときは"
+    en "when the (registered) business operator has discontinued the business"]
 def «第二十六条第一項の準用_営業を廃止した» (w : «第三十五条の三の三十五の廃止の届出の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«登録個別信用購入あつせん業者» w.«to個別信用購入あつせんの登録に関する事実»
@@ -99,7 +99,9 @@ instance (w : «第三十五条の三の三十五の廃止の届出の事実») 
 /-- 第三十五条の三の三十五第一項（第二十六条第一項の準用）: 登録個別信用購入あつせん業者は、個別信用購入あつせんの
 営業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない（届出を受ける権限を第四十八条により
 行使する行政機関に対して負う。）。 -/
-@[provision "35_3_35/1", applies "26/1"]
+@[provision "35_3_35/1", applies "26/1",
+  term "許可割賦販売業者は、前払式割賦販売の営業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+  en "when the (registered) business operator has discontinued the business, it must notify the Minister of Economy, Trade and Industry thereof without delay"]
 def «第二十六条第一項の準用_廃止の届出の義務» (w : «第三十五条の三の三十五の廃止の届出の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -111,7 +113,8 @@ def «第二十六条第一項の準用_廃止の届出の義務» (w : «第三
   else none
 
 /-- 第三十五条の三の三十五第一項（第二十六条第一項の準用）の義務が生じたときは、遅滞なく届け出た。 -/
-@[provision "35_3_35/1", applies "26/1"]
+@[provision "35_3_35/1", applies "26/1", term "遅滞なく、その旨を経済産業大臣に届け出"
+    en "notified the Minister of Economy, Trade and Industry thereof without delay"]
 def «第二十六条第一項の準用_廃止の届出の義務を履行した» (w : «第三十五条の三の三十五の廃止の届出の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∀ d ∈ («第二十六条第一項の準用_廃止の届出の義務» w «登録個別信用購入あつせん業者»).toList,
@@ -124,7 +127,8 @@ instance (w : «第三十五条の三の三十五の廃止の届出の事実») 
 
 /-- 第三十五条の三の三十五において準用する第二十六条第一項の規定による届出があつた（登録個別信用購入あつせん業者が
 個別信用購入あつせんの営業を廃止し、その旨を届け出た。）。 -/
-@[provision "35_3_35/1", applies "26/1"]
+@[provision "35_3_33/1/3", term "第三十五条の三の三十五において準用する第二十六条第一項の規定による届出があつた"
+    en "a notification under Article 26(1) as applied mutatis mutandis under Article 35-3-35 has been made"]
 def «第二十六条第一項の準用_届出があつた» (w : «第三十五条の三の三十五の廃止の届出の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第二十六条第一項の準用_営業を廃止した» w «登録個別信用購入あつせん業者» ∧
@@ -139,13 +143,13 @@ end «第三十五条の三の三十五»
 /-! ## 実体と事実 -/
 
 /-- 第一項: 経済産業大臣が個別信用購入あつせん業者登録簿につきした一の登録の消除。 -/
-@[provision "35_3_33/1", entity]
+@[provision "35_3_33/1", term "登録を消除" en "deletion of registration", entity]
 structure «第三十五条の三の三十三の規定による登録の消除» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の三十三の判断に必要な、登録の失効・取消し、営業の廃止とその判明、登録の消除とその通知に関する
 事実（人ごと、消除ごと）。第三十五条の三の三十二・二十七・三十五の事実を拡張する。 -/
-@[provision "35_3_33/1", situation]
+@[provision "35_3_33", situation]
 structure «第三十五条の三の三十三の事実» extends «第三十五条の三の三十二の事実»,
     «第三十五条の三の二十七».«第三十五条の三の二十七の事実»,
     «第三十五条の三の三十五».«第三十五条の三の三十五の廃止の届出の事実» where
@@ -163,17 +167,16 @@ structure «第三十五条の三の三十三の事実» extends «第三十五�
   «第三十五条の三の三十三_消除の通知が遅滞なく行われた» :
     Ref «第三十五条の三の三十三の規定による登録の消除» → Bool
 attribute [provision "35_3_33/1/3", term "個別信用購入あつせんの営業を廃止したことが判明した" en "it has become known that the intermediary has discontinued its individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_営業を廃止したことが判明した»
-attribute [provision "35_3_33/1", term "個別信用購入あつせん業者登録簿につき、その登録個別信用購入あつせん業者に関する登録を消除した" paraphrase "その登録個別信用購入あつせん業者に関する登録を消除し" en "the Minister has deleted the registration of the intermediary from the register"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_受けた登録の消除»
-attribute [provision "35_3_33/2", term "登録を消除した旨を通知した日" paraphrase "前条第五項の規定" en "date of notice of the deletion"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の旨を通知した日»
-attribute [provision "35_3_33/2", term "通知に消除の理由を示した" paraphrase "前条第五項の規定" en "the reasons for the deletion have been stated in the notice"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の通知に理由を示した»
-attribute [provision "35_3_33/2", term "遅滞なく、消除の旨を通知した" paraphrase "前条第五項の規定" en "the notice of deletion was given without delay"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の通知が遅滞なく行われた»
+attribute [provision "35_3_33/2", term "登録を消除した" en "has had its registration deleted"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_受けた登録の消除»
+attribute [provision "35_3_33/2", applies "35_3_32/5", term "その旨を当該登録個別信用購入あつせん業者であつた者に通知し" actor "経済産業大臣" en "notified the former registered individual credit purchase intermediary thereof (date)"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の旨を通知した日»
+attribute [provision "35_3_33/2", applies "35_3_32/5", term "その理由を示して" actor "経済産業大臣" en "stating the reasons"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の通知に理由を示した»
+attribute [provision "35_3_33/2", applies "35_3_32/5", term "遅滞なく" actor "経済産業大臣" en "without delay (the notice)" status "open"] «割賦販売法».«第三十五条の三の三十三の事実».«第三十五条の三の三十三_消除の通知が遅滞なく行われた»
 
 /-! ## 権限 -/
 
 /-- 第一項: 個別信用購入あつせん業者登録簿につき登録を消除する経済産業大臣の権限。 -/
-@[provision "35_3_33/1", term "登録を消除する権限" context "登録個別信用購入あつせん業者"
-    paraphrase "登録を消除しなければならない"
-    en "authority to delete the registration (registered individual credit purchase intermediary)"]
+@[provision "35_3_33/1", term "その登録個別信用購入あつせん業者に関する登録を消除"
+    en "delete the registration of the registered individual credit purchase intermediary (authority)"]
 def «第三十五条の三の三十三第一項の登録の消除の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の三十三第一項の登録の消除"
 
@@ -182,7 +185,8 @@ namespace «第三十五条の三の三十三»
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 第三十五条の三の二十七第一項の規定により登録が効力を失つたとき（基準日について）。 -/
-@[provision "35_3_33/1/1"]
+@[provision "35_3_33/1/1", term "第三十五条の三の二十七第一項の規定により登録が効力を失つたとき"
+    en "when the registration has ceased to be effective under Article 35-3-27(1)"]
 def «第一項第一号» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の二十七».«期間の経過によつて効力を失つている» «基準日» w.«to第三十五条の三の二十七の事実»
@@ -194,7 +198,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 
 /-- 第一項第二号: 前条第一項又は第二項の規定により登録を取り消したとき（その者が同条の規定による登録の取消しを
 受けた。）。 -/
-@[provision "35_3_33/1/2"]
+@[provision "35_3_33/1/2", term "前条第一項又は第二項の規定により登録を取り消したとき"
+    en "when the registration has been revoked under paragraph (1) or (2) of the preceding Article"]
 def «第一項第二号» (w : «第三十五条の三の三十三の事実») («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∃ c ∈ w.«第三十五条の三の二十六_受けた登録の取消し» «登録個別信用購入あつせん業者»,
     «第三十五条の三の三十二第五項_登録を取り消した» w.«to第三十五条の三の三十二の事実» «登録個別信用購入あつせん業者» c
@@ -204,7 +209,9 @@ instance (w : «第三十五条の三の三十三の事実») (p : Ref «民法�
 
 /-- 第一項第三号: 第三十五条の三の三十五において準用する第二十六条第一項の規定による届出があつたときその他個別信用
 購入あつせんの営業を廃止したことが判明したとき。 -/
-@[provision "35_3_33/1/3"]
+@[provision "35_3_33/1/3",
+  term "第三十五条の三の三十五において準用する第二十六条第一項の規定による届出があつたときその他個別信用購入あつせんの営業を廃止したことが判明したとき"
+  en "when a notification under Article 26(1) as applied mutatis mutandis under Article 35-3-35 has been made or it has otherwise been found that the individual credit purchase intermediation business has been discontinued"]
 def «第一項第三号» (w : «第三十五条の三の三十三の事実») («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の三十五».«第二十六条第一項の準用_届出があつた» w.«to第三十五条の三の三十五の廃止の届出の事実»
     «登録個別信用購入あつせん業者» ∨
@@ -215,7 +222,7 @@ instance (w : «第三十五条の三の三十三の事実») (p : Ref «民法�
   unfold «第一項第三号»; infer_instance
 
 /-- 第一項: 登録個別信用購入あつせん業者について、次の各号のいずれかに該当する（基準日について）。 -/
-@[provision "35_3_33/1"]
+@[provision "35_3_33/1", term "次の各号のいずれかに該当する" en "falls under any of the following items"]
 def «第一項各号のいずれかに該当する» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«登録個別信用購入あつせん業者» w.«to個別信用購入あつせんの登録に関する事実»
@@ -230,7 +237,9 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 /-- 第一項: 経済産業大臣は、次の各号のいずれかに該当するときは、個別信用購入あつせん業者登録簿につき、その登録
 個別信用購入あつせん業者に関する登録を消除しなければならない（期限の定めはなく、特定の者に対して負うものではない。
 消除の権限を第四十八条により行使する行政機関が負う。）。 -/
-@[provision "35_3_33/1", term "登録の消除" context "個別信用購入あつせん業者" paraphrase "その登録個別信用購入あつせん業者に関する登録を消除しなければならない" en "deletion of registration"]
+@[provision "35_3_33/1",
+  term "経済産業大臣は、次の各号のいずれかに該当するときは、個別信用購入あつせん業者登録簿につき、その登録個別信用購入あつせん業者に関する登録を消除しなければならない"
+  en "when any of the following items applies, the Minister of Economy, Trade and Industry must delete the registration of the registered individual credit purchase intermediary from the register of individual credit purchase intermediaries"]
 def «第一項の義務» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -254,7 +263,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 
 /-- 第一項第一号又は第三号の規定により登録を消除した: 登録個別信用購入あつせん業者で第一項第一号又は第三号に該当する
 者の登録を消除した（第二項、第三十五条の三の三十四、第三十五条の三の三十五が用いる。）。 -/
-@[provision "35_3_33/2"]
+@[provision "35_3_33/2", term "前項第一号又は第三号の規定により登録を消除した"
+    en "the registration has been deleted under item (i) or (iii) of the preceding paragraph"]
 def «第一項第一号又は第三号の規定により登録を消除した» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者であつた者» : Ref «民法».«人»)
     («消除» : Ref «第三十五条の三の三十三の規定による登録の消除») : Prop :=
@@ -275,7 +285,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 なく、その理由を示して、その旨を当該登録個別信用購入あつせん業者であつた者に通知しなければならない（消除の権限を
 第四十八条により行使する行政機関が、消除を受けた者に対して負う。）。 -/
 @[provision "35_3_33/2", applies "35_3_32/5",
-  term "登録の消除の通知" context "個別信用購入あつせん業者" paraphrase "前項第一号又は第三号の規定により登録を消除した場合に準用する" en "notice of deletion of registration"]
+  term "前条第五項の規定は、前項第一号又は第三号の規定により登録を消除した場合に準用する"
+  en "paragraph (5) of the preceding Article applies mutatis mutandis where the registration has been deleted under item (i) or (iii) of the preceding paragraph (duty to give notice)"]
 def «第二項の通知義務» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者であつた者» : Ref «民法».«人»)
     («消除» : Ref «第三十五条の三の三十三の規定による登録の消除») :

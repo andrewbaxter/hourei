@@ -38,7 +38,7 @@ structure «第三十四条の六十三の三十の書面の記載の事実» wh
   以外の顧客として取り扱われることになる旨を記載したか。 -/
   «第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した» :
     Ref «銀行法».«第五十二条の六十の十七_第三十四条の二の申出» → Bool
-attribute [provision "34_63_30/1", term "承諾を行つた電子決済等取扱業者のみから対象契約に関して特定投資家以外の顧客として取り扱われることになる旨を記載した" paraphrase "特定投資家以外の顧客として取り扱われることになる旨" en "has stated that the applicant will be treated as a customer other than a professional investor only by the electronic payment handling service provider that gave consent"] «銀行法施行規則».«第三十四条の六十三の三十の書面の記載の事実».«第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した»
+attribute [provision "34_63_30/1", term "申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた電子決済等取扱業者のみから対象契約（同項に規定する対象契約をいう。第三十四条の六十三の三十三において同じ。）に関して特定投資家以外の顧客として取り扱われることになる旨" en "that the requester will be treated as a customer other than a professional investor in relation to target contracts only by the electronic payment handling service provider that gave consent under paragraph 2 of that Article"] «銀行法施行規則».«第三十四条の六十三の三十の書面の記載の事実».«第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した»
 
 /-! ## 第一項 -/
 
@@ -46,7 +46,7 @@ attribute [provision "34_63_30/1", term "承諾を行つた電子決済等取扱
 申出者をいう。）は、同条第二項の規定による承諾を行つた電子決済等取扱業者のみから対象契約（同項に規定する対象契約
 をいう。）に関して特定投資家以外の顧客として取り扱われることになる旨とする。その申出について交付する書面にその旨を
 記載した（第十四条の十一の七と同じ。）。 -/
-@[provision "34_63_30/1", term "特定投資家以外の顧客として取り扱われることになる旨" context "電子決済等取扱業者" en "statement that the applicant will be treated as a customer other than a professional investor", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第三項第四号の事項を記載した»]
+@[provision "34_63_30/1", term "準用金融商品取引法第三十四条の二第三項第四号に規定する内閣府令で定める事項は、申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた電子決済等取扱業者のみから対象契約（同項に規定する対象契約をいう。第三十四条の六十三の三十三において同じ。）に関して特定投資家以外の顧客として取り扱われることになる旨とする" en "the matters specified by Cabinet Office Ordinance under Article 34-2(3)(iv) of the applied Financial Instruments and Exchange Act are that the requester will be treated as a customer other than a professional investor in relation to target contracts only by the electronic payment handling service provider that gave consent under paragraph 2 of that Article", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第三項第四号の事項を記載した»]
 def «第三十四条の六十三の三十第一項の事項を記載した» (w : «第三十四条の六十三の三十の書面の記載の事実»)
     («申出» : Ref «銀行法».«第五十二条の六十の十七_第三十四条の二の申出») : Prop :=
   w.«第三十四条の六十三の三十_承諾を行つた電子決済等取扱業者のみから特定投資家以外の顧客として取り扱われる旨を記載した»

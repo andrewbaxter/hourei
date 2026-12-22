@@ -52,7 +52,7 @@ structure «第三十四条の六十三の十七の事実» extends «第十三�
 /-- 第三十四条の六十三の十七: その取り扱う個人である電子決済等取扱業の顧客に関する情報（個人情報の保護に関する
 法律第十六条第三項に規定する個人データに該当するものに限る。）の漏えい、滅失若しくは毀損が発生し、又は発生した
 おそれがある事態が生じた（第十三条の六の五の二と同じ内容であり、措置を講ずる者の地位を問わない。）。 -/
-@[provision "34_63_17/1"]
+@[provision "34_63_17/1", term "その取り扱う個人である電子決済等取扱業の顧客に関する情報（個人情報の保護に関する法律第十六条第三項に規定する個人データに該当するものに限る。）の漏えい、滅失若しくは毀損が発生し、又は発生したおそれがある事態が生じた" en "a situation has arisen in which leakage, loss or damage of the information on individual customers it handles (limited to personal data) has occurred or may have occurred"]
 def «第三十四条の六十三の十七_個人顧客情報の漏えい等の事態が生じた» (w : «第三十四条の六十三の十七の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («事態» : Ref «第十三条の六の五の二_漏えい等の事態») : Prop :=
   «第十三条の六の五の二_個人顧客情報の漏えい等の事態が生じた» w.«to第十三条の六の五の二の事実»
@@ -66,7 +66,7 @@ instance (w : «第三十四条の六十三の十七の事実») (p : Ref «民�
 /-- 第三十四条の六十三の十七: 電子決済等取扱業者は、個人顧客情報の漏えい等の事態が生じたときは、当該事態が
 生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない（速やかに。電子決済等
 取扱業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_63_17/1", term "個人顧客情報の漏えい等の報告" context "電子決済等取扱業者" paraphrase "当該事態が生じた旨を金融庁長官等に速やかに報告する" en "report of leakage, etc. of individual customer information"]
+@[provision "34_63_17/1", term "電子決済等取扱業者は、その取り扱う個人である電子決済等取扱業の顧客に関する情報（個人情報の保護に関する法律第十六条第三項に規定する個人データに該当するものに限る。）の漏えい、滅失若しくは毀損が発生し、又は発生したおそれがある事態が生じたときは、当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない" en "an electronic payment handling service provider must, when leakage, loss or damage of the information on individual customers it handles (limited to personal data) has occurred or may have occurred, promptly report it to the Commissioner, etc. and take other appropriate measures"]
 def «第三十四条の六十三の十七_報告等の措置義務» (w : «第三十四条の六十三の十七の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («事態» : Ref «第十三条の六の五の二_漏えい等の事態») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -77,18 +77,17 @@ def «第三十四条の六十三の十七_報告等の措置義務» (w : «第
 
 /-- 第三十四条の六十三の十七: 当該事態が生じた旨を金融庁長官等に報告し（報告の日と速やかさは義務の期限で判断
 する。）、その他の適切な措置を講じた（第十三条の六の五の二の内容による。）。 -/
-@[provision "34_63_17/1"]
+@[provision "34_63_17/1", term "当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じ" en "promptly reports to the Commissioner, etc. that the incident has occurred and takes other appropriate measures"]
 def «第三十四条の六十三の十七_報告等の措置を講じた» (w : «第三十四条の六十三の十七の事実»)
     («事態» : Ref «第十三条の六の五の二_漏えい等の事態») (d : Deadline) : Prop :=
-  «第十三条の六の五の二_金融庁長官等に報告した» w.«to第十三条の六の五の二の事実» «事態» d ∧
-  «第十三条の六の五の二_その他の適切な措置» w.«to第十三条の六の五の二の事実» «事態»
+  «第十三条の六の五の二_その他の適切な措置» w.«to第十三条の六の五の二の事実» «事態» d
 
 instance (w : «第三十四条の六十三の十七の事実») (e : Ref «第十三条の六の五の二_漏えい等の事態») (d : Deadline) :
     Decidable («第三十四条の六十三の十七_報告等の措置を講じた» w e d) := by
   unfold «第三十四条の六十三の十七_報告等の措置を講じた»; infer_instance
 
 /-- 第三十四条の六十三の十七: 報告等の措置義務を果たしている（義務が生じないときも真）。 -/
-@[provision "34_63_17/1"]
+@[provision "34_63_17/1", term "当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない" en "has reported and taken other appropriate measures as required"]
 def «第三十四条の六十三の十七_報告等の措置義務を果たしている» (w : «第三十四条の六十三の十七の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («事態» : Ref «第十三条の六の五の二_漏えい等の事態») : Prop :=
   ∀ d ∈ («第三十四条の六十三の十七_報告等の措置義務» w «電子決済等取扱業者» «事態»).toList,

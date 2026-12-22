@@ -47,7 +47,8 @@ open «銀行法施行令»
 
 /-- 第一項: 外国銀行代理銀行が外国銀行支店であつて、「外国銀行」がその外国銀行支店に係る外国銀行である（令第九条に
 より当該外国銀行の外国銀行支店に法が適用され、一の銀行とみなされる外国銀行支店が当該外国銀行代理銀行である。）。 -/
-@[provision "34_2_42/1"]
+@[provision "34_2_42/1", term "当該外国銀行支店に係る外国銀行"
+    en "the foreign bank to which the foreign bank branch relates"]
 def «第三十四条の二の四十二_外国銀行支店に係る外国銀行» (w : «第十二条の二の事実»)
     («外国銀行代理銀行» «外国銀行» : Ref «民法».«人») : Prop :=
   «第九条_外国銀行支店に対する法の適用» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -59,7 +60,8 @@ instance (w : «第十二条の二の事実») (b f : Ref «民法».«人») :
 
 /-- 第一項: 当該外国銀行代理銀行が外国銀行支店である場合（この状況の人のうちに、その外国銀行支店に係る外国銀行が
 ある。）。 -/
-@[provision "34_2_42/1"]
+@[provision "34_2_42/1", term "当該外国銀行代理銀行が外国銀行支店である"
+    en "the foreign bank agency bank is a foreign bank branch"]
 def «第三十四条の二の四十二_外国銀行支店である» (w : «第十二条の二の事実») («外国銀行代理銀行» : Ref «民法».«人») :
     Prop :=
   ∃ f ∈ w.«この状況の人», «第三十四条の二の四十二_外国銀行支店に係る外国銀行» w «外国銀行代理銀行» f
@@ -70,7 +72,8 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») :
 
 /-- 第一項（銀行である場合）: その者は、外国銀行代理銀行である銀行の特定関係者（法第十三条の二に規定する特定関係者）
 であつて、当該外国銀行代理銀行である銀行の子会社でない者である。 -/
-@[provision "34_2_42/1"]
+@[provision "34_2_42/1", term "当該銀行の特定関係者（法第十三条の二に規定する特定関係者をいい、当該外国銀行代理銀行である銀行の子会社を除く。）"
+    en "a specified related party of the bank (as prescribed in Article 13-2 of the Act, excluding subsidiaries of the bank that is the foreign bank agency bank)"]
 def «第三十四条の二の四十二_銀行の特定関係者» (w : «第十二条の二の事実»)
     («外国銀行代理銀行» «関係を有する者» : Ref «民法».«人») : Prop :=
   «特定関係者» w.«to特定関係者の判断の事実» «外国銀行代理銀行» «関係を有する者» ∧
@@ -83,7 +86,8 @@ instance (w : «第十二条の二の事実») (b q : Ref «民法».«人») :
 /-- 第一項（外国銀行支店である場合）: この状況の人のうちに当該外国銀行支店に係る外国銀行があり、その者は、当該外国
 銀行支店の特殊関係者（令第九条第一項の規定により読み替えられた法第十三条の二に規定する特殊関係者）であつて、当該外国
 銀行支店に係る外国銀行の子会社でない者である。 -/
-@[provision "34_2_42/1"]
+@[provision "34_2_42/1", term "当該外国銀行支店の特殊関係者（令第九条第一項の規定により読み替えられた法第十三条の二に規定する特殊関係者をいい、当該外国銀行支店に係る外国銀行の子会社を除く。）"
+    en "a person with a special relationship with the foreign bank branch (as prescribed in Article 13-2 of the Act as read under Article 9(1) of the Order, excluding subsidiaries of the foreign bank to which the branch relates)"]
 def «第三十四条の二の四十二_外国銀行支店の特殊関係者» (w : «第十二条の二の事実»)
     («外国銀行代理銀行» «関係を有する者» : Ref «民法».«人») : Prop :=
   ∃ f ∈ w.«この状況の人», «第三十四条の二の四十二_外国銀行支店に係る外国銀行» w «外国銀行代理銀行» f ∧
@@ -98,8 +102,8 @@ instance (w : «第十二条の二の事実») (b q : Ref «民法».«人») :
 と密接な関係を有する者は、当該外国銀行代理銀行が銀行である場合にあつては当該銀行の特定関係者（当該外国銀行代理銀行で
 ある銀行の子会社を除く。）とし、当該外国銀行代理銀行が外国銀行支店である場合にあつては当該外国銀行支店の特殊関係者
 （当該外国銀行支店に係る外国銀行の子会社を除く。）とする。 -/
-@[provision "34_2_42/1", term "外国銀行代理銀行と密接な関係を有する者" context "第三十四条の二の四十二"
-    en "person in a close relationship with a foreign bank agency bank (Article 34-2-42)",
+@[provision "34_2_42/1", term "法第五十二条の二の十において準用する法第五十二条の四十五第三号に規定する内閣府令で定める外国銀行代理銀行と密接な関係を有する者は、当該外国銀行代理銀行が銀行である場合にあつては、当該銀行の特定関係者（法第十三条の二に規定する特定関係者をいい、当該外国銀行代理銀行である銀行の子会社を除く。）とし、当該外国銀行代理銀行が外国銀行支店である場合にあつては、当該外国銀行支店の特殊関係者（令第九条第一項の規定により読み替えられた法第十三条の二に規定する特殊関係者をいい、当該外国銀行支店に係る外国銀行の子会社を除く。）とする"
+    en "the persons in a close relationship with a foreign bank agency bank specified by Cabinet Office Order under Article 52-45(iii) of the Act as applied under Article 52-2-10 are, where the agency bank is a bank, its specified related parties (excluding its subsidiaries), and where it is a foreign bank branch, the persons with a special relationship with the branch (excluding subsidiaries of its foreign bank)",
   defines «銀行法».«第五十二条の二の十_内閣府令で定める密接な関係を有する者»]
 def «第三十四条の二の四十二_外国銀行代理銀行と密接な関係を有する者» (w : «第十二条の二の事実»)
     («外国銀行代理銀行» «関係を有する者» : Ref «民法».«人») : Prop :=

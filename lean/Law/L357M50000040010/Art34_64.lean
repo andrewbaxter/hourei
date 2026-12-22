@@ -40,13 +40,13 @@ structure «第三十四条の六十四の事実» extends «第五十二条の�
   か。 -/
   «第三十四条の六十四_電子決済等取扱業の全部を承継させた» :
     («承継させた者» : Ref «民法».«人») → («承継した者» : Ref «民法».«人») → Bool
-attribute [provision "34_64/1", term "電子決済等取扱業の全部を承継した者" paraphrase "電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた" en "person that succeeded to the entire electronic payment handling service"] «銀行法施行規則».«第三十四条の六十四の事実».«第三十四条の六十四_電子決済等取扱業の全部を承継させた»
+attribute [provision "34_64/1", term "事業譲渡、合併又は会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた" en "has had another provider succeed to the entire electronic payment handling service by business transfer, merger, company split or other cause"] «銀行法施行規則».«第三十四条の六十四の事実».«第三十四条の六十四_電子決済等取扱業の全部を承継させた»
 
 /-! ## 第一項 -/
 
 /-- 承継した者が、当該電子決済等取扱業者と異なる者（他の者）であつて、電子決済等取扱業者（法第二条第十八項）で
 ある。 -/
-@[provision "34_64/1"]
+@[provision "34_64/1", term "他の電子決済等取扱業者" en "another electronic payment handling service provider"]
 def «第三十四条の六十四_他の電子決済等取扱業者である» (w : «第三十四条の六十四の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («承継した者» : Ref «民法».«人») : Prop :=
   «承継した者» ≠ «電子決済等取扱業者» ∧
@@ -58,7 +58,7 @@ instance (w : «第三十四条の六十四の事実») (p q : Ref «民法».«
 
 /-- 電子決済等取扱業者が、事業譲渡、合併又は会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等
 取扱業者に承継させた。 -/
-@[provision "34_64/1"]
+@[provision "34_64/1", term "電子決済等取扱業者が事業譲渡、合併又は会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた" en "an electronic payment handling service provider has had another provider succeed to its entire electronic payment handling service by business transfer, merger, company split or other cause"]
 def «第三十四条の六十四_全部を他の電子決済等取扱業者に承継させた» (w : «第三十四条の六十四の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の二十三_電子決済等取扱業者である» w.«to第五十二条の六十の二十三の事実» «電子決済等取扱業者» ∧
@@ -73,7 +73,7 @@ instance (w : «第三十四条の六十四の事実») (p : Ref «民法».«�
 /-- 第一項: 法第五十二条の六十の三十七に規定する内閣府令で定める場合は、電子決済等取扱業者が事業譲渡、合併又は
 会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた場合とする（その登録の取消しの
 相手方である電子決済等取扱業者について判断する。）。 -/
-@[provision "34_64/1", term "登録の取消しに伴う債務の履行の完了等が不要な場合" paraphrase "法第五十二条の六十の三十七に規定する内閣府令で定める場合" en "cases where completion of performance of obligations etc. upon revocation of registration is not required", defines «銀行法».«第五十二条の六十の三十七_おそれが少ない場合として内閣府令で定める場合»]
+@[provision "34_64/1", term "法第五十二条の六十の三十七に規定する内閣府令で定める場合は、電子決済等取扱業者が事業譲渡、合併又は会社分割その他の事由により電子決済等取扱業の全部を他の電子決済等取扱業者に承継させた場合とする" en "the case specified by Cabinet Office Order under Article 52-60-37 of the Act is where an electronic payment handling service provider has had another provider succeed to its entire electronic payment handling service by business transfer, merger, company split or other cause", defines «銀行法».«第五十二条の六十の三十七_おそれが少ない場合として内閣府令で定める場合»]
 def «第三十四条の六十四_内閣府令で定める場合» (w : «第三十四条の六十四の事実»)
     («取消し» : Ref «第五十二条の六十の二十三の処分又は命令») : Prop :=
   «第三十四条の六十四_全部を他の電子決済等取扱業者に承継させた» w

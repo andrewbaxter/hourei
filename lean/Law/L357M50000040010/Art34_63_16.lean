@@ -48,7 +48,7 @@ structure «第三十四条の六十三の十六の事実» extends «第十三�
 /-! ## 第三十四条の六十三の十六 -/
 
 /-- 第三十四条の六十三の十六: 個人である電子決済等取扱業の顧客に関する情報を取り扱う。 -/
-@[provision "34_63_16/1"]
+@[provision "34_63_16/1", term "その取り扱う個人である電子決済等取扱業の顧客に関する情報" en "information on individual customers of electronic payment handling services that it handles"]
 def «第三十四条の六十三の十六_個人である顧客に関する情報を取り扱う» (w : «第三十四条の六十三の十六の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第十三条の六の五_個人である顧客に関する情報を取り扱う» w.«to第十三条の六の五の事実» «電子決済等取扱業者»
@@ -60,7 +60,7 @@ instance (w : «第三十四条の六十三の十六の事実») (p : Ref «民�
 /-- 第三十四条の六十三の十六: 当該情報の安全管理、従業者の監督及び（取扱いを委託する場合には）委託先の監督に
 ついて、漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じている（第十三条の六の五と同じ内容で
 あり、措置を講ずる者の地位を問わない。）。 -/
-@[provision "34_63_16/1"]
+@[provision "34_63_16/1", term "その取り扱う個人である電子決済等取扱業の顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置" en "necessary and appropriate measures, for security management of the information on individual customers it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第三十四条の六十三の十六_必要かつ適切な措置を講じている» (w : «第三十四条の六十三の十六の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第十三条の六の五_必要かつ適切な措置を講じている» w.«to第十三条の六の五の事実» «電子決済等取扱業者»
@@ -72,7 +72,7 @@ instance (w : «第三十四条の六十三の十六の事実») (p : Ref «民�
 /-- 第三十四条の六十三の十六: 電子決済等取扱業者は、その取り扱う個人である電子決済等取扱業の顧客に関する情報に
 ついて、必要かつ適切な措置を講じなければならない（期限の定めのない継続的な義務。電子決済等取扱業者が負い、特定の
 者に対して負うものではない。）。 -/
-@[provision "34_63_16/1"]
+@[provision "34_63_16/1", term "電子決済等取扱業者は、その取り扱う個人である電子決済等取扱業の顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "an electronic payment handling service provider must take necessary and appropriate measures for security management of the information on individual customers it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第三十四条の六十三の十六_措置義務» (w : «第三十四条の六十三の十六の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -81,7 +81,7 @@ def «第三十四条の六十三の十六_措置義務» (w : «第三十四条
   else none
 
 /-- 第三十四条の六十三の十六: 措置義務を果たしている（義務が生じないときも真）。 -/
-@[provision "34_63_16/1"]
+@[provision "34_63_16/1", term "その取り扱う個人である電子決済等取扱業の顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "has taken the necessary and appropriate measures as required"]
 def «第三十四条の六十三の十六_措置義務を果たしている» (w : «第三十四条の六十三の十六の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の十六_措置義務» w «電子決済等取扱業者»).toList,

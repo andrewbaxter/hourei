@@ -61,20 +61,22 @@ structure «第三十四条の六十三の四十の事実»
   /-- 第三号: その者を顧客とする（その者が相手方となる）契約の締結の媒介（すべてを挙げる。）。 -/
   «第三十四条の六十三の四十_申出者を顧客とする媒介» :
     Ref «民法».«人» → List (Ref «第五十二条の六十の十七の取引»)
-attribute [provision "34_63_40/1/3", term "電子決済等関連預金媒介業務に係る特定預金等契約" paraphrase "当該電子決済等取扱業者の行う電子決済等関連預金媒介業務に係る特定預金等契約" en "intermediations of specified deposit contracts for the applicant"] «銀行法施行規則».«第三十四条の六十三の四十の事実».«第三十四条の六十三の四十_申出者を顧客とする媒介»
+attribute [provision "34_63_40/1/1", term "資産" en "assets (amount expected for each asset on the consent date)"] «銀行法施行規則».«第三十四条の六十三の四十の事実».«第三十四条の六十三の四十_承諾日における資産の見込額»
+attribute [provision "34_63_40/1/1", term "負債の合計額" en "total liabilities (expected on the consent date)"] «銀行法施行規則».«第三十四条の六十三の四十の事実».«第三十四条の六十三の四十_承諾日における負債の合計額の見込額»
+attribute [provision "34_63_40/1/3", term "電子決済等関連預金媒介業務に係る特定預金等契約" en "intermediations of specified deposit contracts for the applicant"] «銀行法施行規則».«第三十四条の六十三の四十の事実».«第三十四条の六十三の四十_申出者を顧客とする媒介»
 
 /-! ## 見込額 -/
 
 /-- 第一号・第二号: 取引の状況その他の事情から合理的に判断して、承諾日における資産 a の額として見込まれる額
 （判断を要する事項）。 -/
-@[provision "34_63_40/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる資産の額" context "第三十四条の六十三の四十" paraphrase "資産の合計額" en "amount of assets reasonably expected in light of the state of transactions and other circumstances" status "open"]
+@[provision "34_63_40/1/1", term "資産" en "assets (amount expected for each asset on the consent date)" status "open"]
 def «第三十四条の六十三の四十の合理的に判断して見込まれる資産の額» (w : «第三十四条の六十三の四十の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Nat :=
   w.«第三十四条の六十三の四十_承諾日における資産の見込額» a
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の負債の合計額として見込まれる額
 （判断を要する事項）。 -/
-@[provision "34_63_40/1/1", term "取引の状況その他の事情から合理的に判断して見込まれる負債の合計額" context "第三十四条の六十三の四十" paraphrase "負債の合計額" en "total liabilities reasonably expected in light of the state of transactions and other circumstances" status "open"]
+@[provision "34_63_40/1/1", term "負債の合計額" en "total liabilities (expected on the consent date)" status "open"]
 def «第三十四条の六十三の四十の合理的に判断して見込まれる負債の合計額» (w : «第三十四条の六十三の四十の事実»)
     («申出者» : Ref «民法».«人») : Nat :=
   w.«第三十四条の六十三の四十_承諾日における負債の合計額の見込額» «申出者»
@@ -82,7 +84,8 @@ def «第三十四条の六十三の四十の合理的に判断して見込ま�
 /-! ## 第一号 -/
 
 /-- 第一号: 承諾日における申出者の資産の合計額から負債の合計額を控除した額（見込み、円）。 -/
-@[provision "34_63_40/1/1"]
+@[provision "34_63_40/1/1", term "資産の合計額から負債の合計額を控除した額"
+    en "the amount obtained by deducting total liabilities from total assets"]
 def «第三十四条の六十三の四十の資産の合計額から負債の合計額を控除した額» (w : «第三十四条の六十三の四十の事実»)
     («申出者» : Ref «民法».«人») : Int :=
   ((w.«第十四条の十一の十四_申出者の資産» «申出者»).map
@@ -91,7 +94,8 @@ def «第三十四条の六十三の四十の資産の合計額から負債の�
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産の合計額から負債の合計額を
 控除した額が三億円以上になると見込まれること。 -/
-@[provision "34_63_40/1/1"]
+@[provision "34_63_40/1/1", term "取引の状況その他の事情から合理的に判断して、承諾日（準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第二項第一号に規定する承諾日をいう。次号、次条第二項、第三十四条の六十三の四十二第二項第三号及び第三十四条の六十三の四十三において同じ。）における申出者（準用金融商品取引法第三十四条の四第二項に規定する申出者をいう。以下この条及び第三十四条の六十三の四十二において同じ。）の資産の合計額から負債の合計額を控除した額が三億円以上になると見込まれること"
+    en "judging reasonably from the state of transactions and other circumstances, the amount obtained by deducting total liabilities from total assets of the applicant on the consent date is expected to be 300 million yen or more"]
 def «第三十四条の六十三の四十第一号の要件» (w : «第三十四条の六十三の四十の事実») («申出者» : Ref «民法».«人») :
     Prop :=
   («第十四条の十一の十四の三億円» : Int) ≤
@@ -105,7 +109,8 @@ instance (w : «第三十四条の六十三の四十の事実») (p : Ref «民�
 
 /-- 第二号: 承諾日における申出者の資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の合計額
 （見込み、円）。 -/
-@[provision "34_63_40/1/2"]
+@[provision "34_63_40/1/2", term "資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の合計額"
+    en "total of the assets (limited to those listed in Article 14-11-14, item 2, (a) to (h))"]
 def «第三十四条の六十三の四十第二号の資産の合計額» (w : «第三十四条の六十三の四十の事実»)
     («申出者» : Ref «民法».«人») : Nat :=
   (((w.«第十四条の十一の十四_申出者の資産» «申出者»).filter
@@ -114,7 +119,8 @@ def «第三十四条の六十三の四十第二号の資産の合計額» (w : 
 
 /-- 第二号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産（第十四条の十一の十四第二号
 イからチまでに掲げるものに限る。）の合計額が三億円以上になると見込まれること。 -/
-@[provision "34_63_40/1/2"]
+@[provision "34_63_40/1/2", term "取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の合計額が三億円以上になると見込まれること"
+    en "judging reasonably from the state of transactions and other circumstances, the total of the applicant's assets (limited to those listed in Article 14-11-14, item 2, (a) to (h)) on the consent date is expected to be 300 million yen or more"]
 def «第三十四条の六十三の四十第二号の要件» (w : «第三十四条の六十三の四十の事実») («申出者» : Ref «民法».«人») :
     Prop :=
   «第十四条の十一の十四の三億円» ≤ «第三十四条の六十三の四十第二号の資産の合計額» w «申出者»
@@ -126,13 +132,14 @@ instance (w : «第三十四条の六十三の四十の事実») (p : Ref «民�
 /-! ## 第三号 -/
 
 /-- 第三号: 一年。 -/
-@[provision "34_63_40/1/3", term "一年を経過している" context "第三十四条の六十三の四十"
-    en "one year has elapsed (Article 34-63-40)"]
+@[provision "34_63_40/1/3", term "一年を経過している"
+    en "one year has elapsed"]
 def «第三十四条の六十三の四十第三号の期間» : Period := .years 1
 
 /-- 第三号: 媒介 t が、当該電子決済等取扱業者の行う電子決済等関連預金媒介業務に係る、申出者を相手方とする特定預金等
 契約の締結の媒介である。 -/
-@[provision "34_63_40/1/3"]
+@[provision "34_63_40/1/3", term "当該電子決済等取扱業者の行う電子決済等関連預金媒介業務に係る特定預金等契約"
+    en "specified deposit contract pertaining to the electronic payment-related deposit intermediation services conducted by the said provider"]
 def «第三十四条の六十三の四十_当該電子決済等取扱業者の媒介に係る特定預金等契約» (w : «第三十四条の六十三の四十の事実»)
     («申出者» «電子決済等取扱業者» : Ref «民法».«人») (t : Ref «第五十二条の六十の十七の取引») : Prop :=
   w.«取引の媒介業者» t = «電子決済等取扱業者» ∧
@@ -149,7 +156,8 @@ instance (w : «第三十四条の六十三の四十の事実») (p q : Ref «�
 から起算して一年を経過していること（申出者がその業者にした申出について、申出をした日に、そのような契約の
 いずれかについて、締結の日を初日に算入した一年の末日が申出をした日より前である。最初の契約について経過して
 いることと同値。）。 -/
-@[provision "34_63_40/1/3"]
+@[provision "34_63_40/1/3", term "申出者が最初に当該電子決済等取扱業者の行う電子決済等関連預金媒介業務に係る特定預金等契約を締結した日から起算して一年を経過していること"
+    en "one year has elapsed counting from the day the applicant first concluded a specified deposit contract pertaining to the electronic payment-related deposit intermediation services conducted by the said provider"]
 def «第三十四条の六十三の四十第三号の要件» (w : «第三十四条の六十三の四十の事実»)
     («申出者» «電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ r, w.«第五十二条の六十の十七の特定投資家として取り扱う申出» «申出者» «電子決済等取扱業者» = some r ∧
@@ -166,7 +174,8 @@ instance (w : «第三十四条の六十三の四十の事実») (p q : Ref «�
 
 /-- 柱書: 準用金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件（その知識、経験及び財産の
 状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる要件の全てに該当することとする。 -/
-@[provision "34_63_40/1", term "内閣府令で定める要件" context "第三十四条の六十三の四十" en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (electronic payment handling service providers)", defines «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»]
+@[provision "34_63_40/1", term "準用金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件は、次に掲げる要件の全てに該当することとする"
+    en "the requirements specified by Cabinet Office Order under Article 34-4, paragraph 1, item 2 of the applied FIEA are meeting all of the following requirements", defines «銀行法».«第五十二条の六十の十七_第三十四条の四第一項第二号の個人»]
 def «第三十四条の六十三の四十の特定投資家に相当する者の要件» (w : «第三十四条の六十三の四十の事実»)
     («申出者» «電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の四十第一号の要件» w «申出者» ∧ «第三十四条の六十三の四十第二号の要件» w «申出者» ∧

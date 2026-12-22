@@ -70,10 +70,10 @@ structure «第三十四条の六十三の四の添付書類の事実» extends 
   /-- 第五号: 株主の名簿を添付したか。 -/
   «第三十四条の六十三の四_株主の名簿を添付した» : Ref «第五十二条の六十の四の登録申請書» → Bool
   /-- 第六号: 外国において登録と同種類の登録を受けて電子決済等取扱業を営む者又は外国の法令に準拠してこれに相当
-  する業務を営む者であることを証する書面（添付していなければ none、添付していれば官公署が証明する書類であるか
-  （その場合は発行された日））。外国電子決済等取扱業者である場合に限つて問う。 -/
+  する業務を営む者であることを証する書面（添付していなければ none、添付していれば some c。c は官公署が証明する書類であるときは
+  その発行された日（some）、そうでなければ none）。外国電子決済等取扱業者である場合に限つて問う。 -/
   «第三十四条の六十三の四_外国の登録等を証する書面» :
-    Ref «第五十二条の六十の四の登録申請書» → Option «第三十四条の六十四の四_書面の証明»
+    Ref «第五十二条の六十の四の登録申請書» → Option (Option Date)
   /-- 第九号: 事業開始後三事業年度における電子決済等取扱業に係る収支の見込みを記載した書面を添付したか。 -/
   «第三十四条の六十三の四_事業開始後三事業年度の収支の見込みを記載した書面を添付した» :
     Ref «第五十二条の六十の四の登録申請書» → Bool
@@ -102,25 +102,27 @@ structure «第三十四条の六十三の四の添付書類の事実» extends 
   /-- 第十七号: その他参考となるべき事項を記載した書面を添付したか（参考となるべきかは判断）。 -/
   «第三十四条の六十三の四_その他参考となるべき事項を記載した書面を添付した» :
     Ref «第五十二条の六十の四の登録申請書» → Bool
-attribute [provision "34_63_4/1/4", term "第九号イからヘまでのいずれにも該当しない者であることを誓約する書面を添付した" paraphrase "役員が法第五十二条の六十の六第一項第九号イからヘまでのいずれにも該当しない者であることを当該役員が誓約する書面" en "has attached a written pledge by the officer that the officer does not fall under any of (a) to (f) of Article 52-60-6(1)(ix) of the Act"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_第九号イからヘまでに該当しないことを役員が誓約する書面を添付した»
-attribute [provision "34_63_4/1/5", term "株主の名簿を添付した" paraphrase "株主の名簿" en "has attached the shareholder register"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_株主の名簿を添付した»
-attribute [provision "34_63_4/1/6", term "外国の登録等を証する書面" paraphrase "電子決済等取扱業を営む者又は当該外国の法令に準拠してこれに相当する業務を営む者であることを証する書面" en "document certifying registration or equivalent business in the foreign state"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_外国の登録等を証する書面»
-attribute [provision "34_63_4/1/9", term "事業開始後三事業年度における電子決済等取扱業に係る収支の見込みを記載した書面を添付した" paraphrase "収支の見込みを記載した書面" en "has attached a document stating projected income and expenditure for the first three business years"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_事業開始後三事業年度の収支の見込みを記載した書面を添付した»
-attribute [provision "34_63_4/1/10", term "電子決済等取扱業に関する組織図を添付した" paraphrase "電子決済等取扱業に関する組織図" en "has attached an organisation chart for the electronic payment handling business"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業に関する組織図を添付した»
-attribute [provision "34_63_4/1/11", term "電子決済等取扱業を管理する責任者の履歴書を添付した" paraphrase "電子決済等取扱業を管理する責任者の履歴書" en "has attached the resume of the person responsible for managing the electronic payment handling business"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業を管理する責任者の履歴書を添付した»
-attribute [provision "34_63_4/1/12", term "電子決済等取扱業に関する社内規則等を添付した" paraphrase "電子決済等取扱業に関する社内規則等" en "has attached the internal rules, etc. for the electronic payment handling business"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業に関する社内規則等を添付した»
-attribute [provision "34_63_4/1/13", term "顧客と取引を行う際に使用する契約書類を添付した" paraphrase "取引を行う際に使用する契約書類" en "has attached the contract documents used in transactions with customers"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_顧客との取引に使用する契約書類を添付した»
-attribute [provision "34_63_4/1/14", term "業務の委託契約書の案を添付した委託銀行" paraphrase "委託銀行との間の電子決済等取扱業に係る業務の委託契約書の案" en "entrusting bank for which a draft outsourcing contract has been attached"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_業務の委託契約書の案を添付した委託銀行»
-attribute [provision "34_63_4/1/15", term "当該委託に係る契約の契約書の案を添付した" paraphrase "当該委託に係る契約の契約書の案" en "has attached a draft of the contract for outsourcing to a third party"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_第三者への委託に係る契約の契約書の案を添付した»
-attribute [provision "34_63_4/1/16/1", term "指定電子決済等取扱業務紛争解決機関の商号又は名称を記載した書面を添付した" paraphrase "指定電子決済等取扱業務紛争解決機関の商号又は名称" en "has attached a document stating the trade name or name of the designated dispute resolution organisation"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_紛争解決機関の商号又は名称を記載した書面を添付した»
-attribute [provision "34_63_4/1/16/2", term "苦情処理措置及び紛争解決措置の内容を記載した書面を添付した" paraphrase "苦情処理措置及び紛争解決措置の内容" en "has attached a document stating the content of the complaint handling and dispute resolution measures"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_苦情処理措置及び紛争解決措置の内容を記載した書面を添付した»
+attribute [provision "34_63_4/1/4", term "役員が法第五十二条の六十の六第一項第九号イからヘまでのいずれにも該当しない者であることを当該役員が誓約する書面" en "written pledge by the officer that the officer does not fall under any of (a) to (f) of Article 52-60-6(1)(ix) of the Act (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_第九号イからヘまでに該当しないことを役員が誓約する書面を添付した»
+attribute [provision "34_63_4/1/5", term "株主の名簿" en "shareholder register (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_株主の名簿を添付した»
+attribute [provision "34_63_4/1/6", term "法に相当する外国の法令の規定により当該外国において法第五十二条の六十の三の登録と同種類の登録（当該登録に類するその他の行政処分を含む。）を受けて電子決済等取扱業を営む者又は当該外国の法令に準拠してこれに相当する業務を営む者であることを証する書面" en "document certifying that the applicant carries on the business under a registration in the foreign state of the same kind as the registration under Article 52-60-3, or carries on equivalent business in compliance with the foreign laws"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_外国の登録等を証する書面»
+attribute [provision "34_63_4/1/9", term "事業開始後三事業年度における電子決済等取扱業に係る収支の見込みを記載した書面" en "document stating projected income and expenditure of the electronic payment handling business for the three business years after commencement (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_事業開始後三事業年度の収支の見込みを記載した書面を添付した»
+attribute [provision "34_63_4/1/10", term "電子決済等取扱業に関する組織図（内部管理に関する業務を行う組織を含む。）" en "organisation chart for the electronic payment handling business, including the internal control organisation (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業に関する組織図を添付した»
+attribute [provision "34_63_4/1/11", term "電子決済等取扱業を管理する責任者の履歴書" en "resume of the person responsible for managing the electronic payment handling business (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業を管理する責任者の履歴書を添付した»
+attribute [provision "34_63_4/1/12", term "電子決済等取扱業に関する社内規則等" en "internal rules, etc. for the electronic payment handling business (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_電子決済等取扱業に関する社内規則等を添付した»
+attribute [provision "34_63_4/1/13", term "電子決済等取扱業の顧客と電子決済等取扱業に係る取引を行う際に使用する契約書類" en "contract documents used in transactions with customers of the electronic payment handling business (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_顧客との取引に使用する契約書類を添付した»
+attribute [provision "34_63_4/1/14", term "業務の委託契約書の案" en "draft outsourcing contract (entrusting banks for which it is attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_業務の委託契約書の案を添付した委託銀行»
+attribute [provision "34_63_4/1/15", term "当該委託に係る契約の契約書の案" en "draft of the contract for the said outsourcing (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_第三者への委託に係る契約の契約書の案を添付した»
+attribute [provision "34_63_4/1/16/1", term "当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称" en "trade name or name of the designated dispute resolution organisation that is the counterparty to the basic contract for implementation of procedures (document stating it attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_紛争解決機関の商号又は名称を記載した書面を添付した»
+attribute [provision "34_63_4/1/16/2", term "法第五十二条の六十の十五第一項第二号に定める苦情処理措置及び紛争解決措置の内容" en "content of the complaint handling and dispute resolution measures under Article 52-60-15(1)(ii) of the Act (document stating it attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_苦情処理措置及び紛争解決措置の内容を記載した書面を添付した»
+attribute [provision "34_63_4/1/17", term "その他参考となるべき事項を記載した書面" en "document stating other matters for reference (attached)"] «銀行法施行規則».«第三十四条の六十三の四の添付書類の事実».«第三十四条の六十三の四_その他参考となるべき事項を記載した書面を添付した»
 
 /-! ## 役員 -/
 
 /-- 第一号括弧書: その者が当該法人において法第五十二条の六十の四第一項第四号の役員の地位（業務を執行する社員、
 取締役、執行役、会計参与、監査役、理事、監事又はこれらに準ずる者。外国電子決済等取扱業者にあつては、外国の法令上
 これと同様に取り扱われている者（これらに準ずる者）及び日本における代表者を含む。）に就いている。 -/
-@[provision "34_63_4/1/1"]
+@[provision "34_63_4/1/1", term "法第五十二条の六十の四第一項第四号に規定する役員"
+    en "officer as provided in Article 52-60-4(1)(iv) of the Act"]
 def «第三十四条の六十三の四_役員の地位に就いている» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» «者» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «登録申請者» «者»).any (fun k => decide (k ∈
@@ -139,9 +141,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (c 
 /-- 第一号括弧書: 「役員」（法第五十二条の六十の四第一項第四号に規定する役員をいい、役員が法人であるときは、その
 職務を行うべき者を含む。以下この号から第四号まで及び第三十四条の六十三の十九第一項において同じ。）。その者が
 登録申請者の役員である（役員である法人はこの状況の人から探す。）。 -/
-@[provision "34_63_4/1/1", term "役員" context "電子決済等取扱業の登録申請書の添付書類"
-    paraphrase "役員が法人であるときは、その職務を行うべき者を含む"
-    en "officer (documents attached to the application for registration of electronic payment handling service)"]
+@[provision "34_63_4/1/1", term "役員（法第五十二条の六十の四第一項第四号に規定する役員をいい、役員が法人であるときは、その職務を行うべき者を含む。以下この号から第四号まで及び第三十四条の六十三の十九第一項において同じ。）"
+    en "officer (meaning an officer as provided in Article 52-60-4(1)(iv) of the Act, including, where the officer is a juridical person, the person who is to perform its duties)"]
 def «第三十四条の六十三の四_役員» (w : «第三十四条の六十三の四の添付書類の事実») («登録申請者» «役員» : Ref «民法».«人») :
     Prop :=
   «第三十四条の六十三の四_役員の地位に就いている» w «登録申請者» «役員» ∨
@@ -156,22 +157,23 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (c 
 
 /-- 柱書括弧書: 書面の証明が、官公署が証明する書類であるときは申請の日前三月以内に発行されたものである（施行規則
 第三十四条の六十四の四と同じ期間）。官公署が証明する書類でない書面には期間の制限がない。 -/
-@[provision "34_63_4/1"]
+@[provision "34_63_4/1", term "官公署が証明する書類については、申請の日前三月以内に発行されたものに限る"
+    en "documents certified by a public agency are limited to those issued within three months before the date of application"]
 def «第三十四条の六十三の四_申請の日前三月以内に発行された» («申請の日» : Date)
-    (c : «第三十四条の六十四の四_書面の証明») : Prop :=
+    (c : Option Date) : Prop :=
   match c with
-  | .«官公署が証明する書類» f =>
-    withinPeriod f «第三十四条の六十四の四_官公署が証明する書類の発行の期間» «申請の日»
-  | .«官公署が証明する書類でない» => True
+  | some f => withinPeriod f «第三十四条の六十四の四_官公署が証明する書類の発行の期間» «申請の日»
+  | none => True
 
-instance («申請の日» : Date) (c : «第三十四条の六十四の四_書面の証明») :
+instance («申請の日» : Date) (c : Option Date) :
     Decidable («第三十四条の六十三の四_申請の日前三月以内に発行された» «申請の日» c) := by
   unfold «第三十四条の六十三の四_申請の日前三月以内に発行された»; split <;> infer_instance
 
 /-! ## 第一号〜第四号 役員 -/
 
 /-- 第一号: 役員の履歴書（役員が法人であるときは、当該役員の沿革を記載した書面）。 -/
-@[provision "34_63_4/1/1"]
+@[provision "34_63_4/1/1", term "役員（法第五十二条の六十の四第一項第四号に規定する役員をいい、役員が法人であるときは、その職務を行うべき者を含む。以下この号から第四号まで及び第三十四条の六十三の十九第一項において同じ。）の履歴書（役員が法人であるときは、当該役員の沿革を記載した書面）"
+    en "officer's resume (where the officer is a juridical person, a document stating its history)"]
 def «第三十四条の六十三の四第一号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» «役員» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四第一号イの役員の書類» w.«to第三十四条の六十四の四の添付書類の事実» «登録申請者» «役員»
@@ -181,7 +183,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第一号の書類»; infer_instance
 
 /-- 第二号: 役員の住民票の抄本（役員が法人であるときは、当該役員の登記事項証明書）又はこれに代わる書面。 -/
-@[provision "34_63_4/1/2"]
+@[provision "34_63_4/1/2", term "役員の住民票の抄本（役員が法人であるときは、当該役員の登記事項証明書）又はこれに代わる書面"
+    en "extract of the officer's certificate of residence (where a juridical person, its certificate of registered matters) or a substitute document"]
 def «第三十四条の六十三の四第二号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» «役員» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四第一号ロの役員の書類» w.«to第三十四条の六十四の四の添付書類の事実» «登録申請者» «役員»
@@ -193,7 +196,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 -- lint: allow reference 34_63_4/1/3 「前号に掲げる書類が当該役員の旧氏及び名を証するものでないとき」は前号の書類の内容（旧氏及び名を証するか）を問うもので、前号の添付の有無の判断ではない
 /-- 第三号: 役員の旧氏及び名を当該役員の氏名に併せて登録申請書に記載した場合において、前号に掲げる書類が当該役員
 の旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面。 -/
-@[provision "34_63_4/1/3"]
+@[provision "34_63_4/1/3", term "役員の旧氏及び名を当該役員の氏名に併せて登録申請書に記載した場合において、前号に掲げる書類が当該役員の旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面"
+    en "where the officer's former surname and given name are stated together with the name in the application and the document under the preceding item does not certify them, a document certifying them"]
 def «第三十四条の六十三の四第三号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» «役員» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四第一号ハの役員の書類» w.«to第三十四条の六十四の四の添付書類の事実» «登録申請者» «役員»
@@ -204,7 +208,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 
 /-- 第四号: 役員が法第五十二条の六十の六第一項第九号イからヘまでのいずれにも該当しない者であることを当該役員が
 誓約する書面。 -/
-@[provision "34_63_4/1/4"]
+@[provision "34_63_4/1/4", term "役員が法第五十二条の六十の六第一項第九号イからヘまでのいずれにも該当しない者であることを当該役員が誓約する書面"
+    en "written pledge by the officer that the officer does not fall under any of (a) to (f) of Article 52-60-6(1)(ix) of the Act (attached)"]
 def «第三十四条の六十三の四第四号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») («役員» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の四_第九号イからヘまでに該当しないことを役員が誓約する書面を添付した» «登録申請書» «役員» = true
@@ -213,26 +218,11 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
     (p : Ref «民法».«人») : Decidable («第三十四条の六十三の四第四号の書類» w a p) := by
   unfold «第三十四条の六十三の四第四号の書類»; infer_instance
 
-/-- 第一号〜第四号: すべての役員（この状況の人のうち登録申請者の役員である者）について、第一号から第四号までの
-書類を添付した。 -/
-@[provision "34_63_4/1"]
-def «第三十四条の六十三の四第一号から第四号までの書類» (w : «第三十四条の六十三の四の添付書類の事実»)
-    («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  ∀ o ∈ w.«この状況の人», «第三十四条の六十三の四_役員» w «登録申請者» o →
-    «第三十四条の六十三の四第一号の書類» w «登録申請者» o ∧
-    «第三十四条の六十三の四第二号の書類» w «登録申請者» o ∧
-    «第三十四条の六十三の四第三号の書類» w «登録申請者» o ∧
-    «第三十四条の六十三の四第四号の書類» w «登録申請書» o
-
-instance (w : «第三十四条の六十三の四の添付書類の事実») (p : Ref «民法».«人»)
-    (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第三十四条の六十三の四第一号から第四号までの書類» w p a) := by
-  unfold «第三十四条の六十三の四第一号から第四号までの書類»; infer_instance
-
 /-! ## 第五号〜第八号 -/
 
 /-- 第五号: 株主の名簿。 -/
-@[provision "34_63_4/1/5"]
+@[provision "34_63_4/1/5", term "株主の名簿"
+    en "shareholder register (attached)"]
 def «第三十四条の六十三の四第五号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_株主の名簿を添付した» «登録申請書» = true
@@ -245,7 +235,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 法第五十二条の六十の三の登録と同種類の登録（当該登録に類するその他の行政処分を含む。）を受けて電子決済等取扱業を
 営む者又は当該外国の法令に準拠してこれに相当する業務を営む者であることを証する書面（官公署が証明する書類については
 申請の日前三月以内に発行されたもの）。 -/
-@[provision "34_63_4/1/6"]
+@[provision "34_63_4/1/6", term "外国電子決済等取扱業者である場合にあつては、法に相当する外国の法令の規定により当該外国において法第五十二条の六十の三の登録と同種類の登録（当該登録に類するその他の行政処分を含む。）を受けて電子決済等取扱業を営む者又は当該外国の法令に準拠してこれに相当する業務を営む者であることを証する書面"
+    en "for a foreign electronic payment handling service provider, a document certifying that it carries on the business under a registration in the foreign state of the same kind as the registration under Article 52-60-3 or carries on equivalent business in compliance with the foreign laws"]
 def «第三十四条の六十三の四第六号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «外国電子決済等取扱業者» w.«to電子決済等取扱業の事実» «登録申請者» →
@@ -259,7 +250,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 /-- 第七号: 登録の申請の日を含む事業年度の前事業年度に係る貸借対照表（前事業年度の末日、すなわち申請の日を含む
 事業年度の初日の前日のもの）又はこれに代わる書面。ただし、登録の申請の日を含む事業年度に設立された法人にあつては、
 当該法人の設立の時における貸借対照表又はこれに代わる書面（第三十四条の六十四の四第一号ホと同文）。 -/
-@[provision "34_63_4/1/7"]
+@[provision "34_63_4/1/7", term "登録の申請の日を含む事業年度の前事業年度に係る貸借対照表又はこれに代わる書面。ただし、登録の申請の日を含む事業年度に設立された法人にあつては、当該法人の設立の時における貸借対照表又はこれに代わる書面"
+    en "balance sheet (or substitute) for the business year preceding the one that includes the application date; for a juridical person incorporated in that business year, the balance sheet (or substitute) at incorporation"]
 def «第三十四条の六十三の四第七号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四第一号ホの書類» w.«to第三十四条の六十四の四の添付書類の事実» «登録申請者»
@@ -270,7 +262,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 
 /-- 第八号: 登録申請者が会計監査人設置会社（会社法第二条第十一号）であるときは、登録の申請の日を含む事業年度の
 前事業年度の会計監査報告の内容を記載した書面（第三十四条の六十四の四第一号ヘと同文）。 -/
-@[provision "34_63_4/1/8"]
+@[provision "34_63_4/1/8", term "登録申請者が会計監査人設置会社であるときは、登録の申請の日を含む事業年度の前事業年度の会計監査報告の内容を記載した書面"
+    en "where the applicant is a company with an accounting auditor, a document stating the content of the accounting audit report for the business year preceding the one that includes the application date"]
 def «第三十四条の六十三の四第八号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四第一号ヘの書類» w.«to第三十四条の六十四の四の添付書類の事実» «登録申請者»
@@ -282,7 +275,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 /-! ## 第九号〜第十五号 -/
 
 /-- 第九号: 事業開始後三事業年度における電子決済等取扱業に係る収支の見込みを記載した書面。 -/
-@[provision "34_63_4/1/9"]
+@[provision "34_63_4/1/9", term "事業開始後三事業年度における電子決済等取扱業に係る収支の見込みを記載した書面"
+    en "document stating projected income and expenditure of the electronic payment handling business for the three business years after commencement (attached)"]
 def «第三十四条の六十三の四第九号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_事業開始後三事業年度の収支の見込みを記載した書面を添付した» «登録申請書» = true
@@ -292,7 +286,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第九号の書類»; infer_instance
 
 /-- 第十号: 電子決済等取扱業に関する組織図（内部管理に関する業務を行う組織を含む。）。 -/
-@[provision "34_63_4/1/10"]
+@[provision "34_63_4/1/10", term "電子決済等取扱業に関する組織図（内部管理に関する業務を行う組織を含む。）"
+    en "organisation chart for the electronic payment handling business, including the internal control organisation (attached)"]
 def «第三十四条の六十三の四第十号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_電子決済等取扱業に関する組織図を添付した» «登録申請書» = true
@@ -302,7 +297,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第十号の書類»; infer_instance
 
 /-- 第十一号: 電子決済等取扱業を管理する責任者の履歴書。 -/
-@[provision "34_63_4/1/11"]
+@[provision "34_63_4/1/11", term "電子決済等取扱業を管理する責任者の履歴書"
+    en "resume of the person responsible for managing the electronic payment handling business (attached)"]
 def «第三十四条の六十三の四第十一号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_電子決済等取扱業を管理する責任者の履歴書を添付した» «登録申請書» = true
@@ -312,7 +308,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第十一号の書類»; infer_instance
 
 /-- 第十二号: 電子決済等取扱業に関する社内規則等。 -/
-@[provision "34_63_4/1/12"]
+@[provision "34_63_4/1/12", term "電子決済等取扱業に関する社内規則等"
+    en "internal rules, etc. for the electronic payment handling business (attached)"]
 def «第三十四条の六十三の四第十二号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_電子決済等取扱業に関する社内規則等を添付した» «登録申請書» = true
@@ -322,7 +319,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第十二号の書類»; infer_instance
 
 /-- 第十三号: 電子決済等取扱業の顧客と電子決済等取扱業に係る取引を行う際に使用する契約書類。 -/
-@[provision "34_63_4/1/13"]
+@[provision "34_63_4/1/13", term "電子決済等取扱業の顧客と電子決済等取扱業に係る取引を行う際に使用する契約書類"
+    en "contract documents used in transactions with customers of the electronic payment handling business (attached)"]
 def «第三十四条の六十三の四第十三号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の四_顧客との取引に使用する契約書類を添付した» «登録申請書» = true
@@ -333,7 +331,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 
 /-- 第十四号: 委託銀行との間の電子決済等取扱業に係る業務の委託契約書の案（登録申請者が営業として行う電子決済等
 取扱業の行為のそれぞれについて、その委託銀行との間のもの）。 -/
-@[provision "34_63_4/1/14"]
+@[provision "34_63_4/1/14", term "委託銀行との間の電子決済等取扱業に係る業務の委託契約書の案"
+    en "draft outsourcing contract with the entrusting bank for the electronic payment handling business"]
 def «第三十四条の六十三の四第十四号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ∀ a ∈ w.«営業として行う預金債権の額の増減に係る行為» «登録申請者»,
@@ -346,7 +345,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 
 /-- 第十五号: 電子決済等取扱業の業務の一部を第三者に委託する場合（施行規則第三十四条の六十三の三第一項第四号の
 委託があるとき）。 -/
-@[provision "34_63_4/1/15"]
+@[provision "34_63_4/1/15", term "電子決済等取扱業の業務の一部を第三者に委託する場合"
+    en "where part of the electronic payment handling business is outsourced to a third party"]
 def «第三十四条の六十三の四_業務の一部を第三者に委託する場合» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   (w.«第三十四条の六十三の三_業務の一部の第三者への委託» «登録申請者»).isEmpty = false
@@ -357,7 +357,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 
 /-- 第十五号: 電子決済等取扱業の業務の一部を第三者に委託する場合にあつては、当該委託に係る契約の契約書の案（委託の
 それぞれについて）。 -/
-@[provision "34_63_4/1/15"]
+@[provision "34_63_4/1/15", term "電子決済等取扱業の業務の一部を第三者に委託する場合にあつては、当該委託に係る契約の契約書の案"
+    en "where part of the business is outsourced to a third party, a draft of the contract for that outsourcing"]
 def «第三十四条の六十三の四第十五号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第三十四条の六十三の四_業務の一部を第三者に委託する場合» w «登録申請者» →
@@ -373,7 +374,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 /-- 第十六号イ: 指定電子決済等取扱業務紛争解決機関が存在する場合には、法第五十二条の六十の十五第一項第一号に定める
 手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は
 名称を記載した書面（この状況の人のうちの指定電子決済等取扱業務紛争解決機関の一について）。 -/
-@[provision "34_63_4/1/16/1"]
+@[provision "34_63_4/1/16/1", term "指定電子決済等取扱業務紛争解決機関（法第五十二条の六十の十五第一項第一号に規定する指定電子決済等取扱業務紛争解決機関をいう。以下この号及び第三十四条の六十三の十三第二項第九号において同じ。）が存在する場合法第五十二条の六十の十五第一項第一号に定める手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称"
+    en "where a designated dispute resolution organisation exists: the trade name or name of the designated organisation that is the counterparty to the basic contract for implementation of procedures under Article 52-60-15(1)(i) of the Act"]
 def «第三十四条の六十三の四第十六号イの書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第五十二条の六十の十五第一項第一号に掲げる場合» w.«to第五十二条の六十の十五の事実» →
@@ -386,7 +388,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 
 /-- 第十六号ロ: 指定電子決済等取扱業務紛争解決機関が存在しない場合には、法第五十二条の六十の十五第一項第二号に定める
 苦情処理措置及び紛争解決措置の内容を記載した書面。 -/
-@[provision "34_63_4/1/16/2"]
+@[provision "34_63_4/1/16/2", term "指定電子決済等取扱業務紛争解決機関が存在しない場合法第五十二条の六十の十五第一項第二号に定める苦情処理措置及び紛争解決措置の内容"
+    en "where no designated dispute resolution organisation exists: the content of the complaint handling and dispute resolution measures under Article 52-60-15(1)(ii) of the Act"]
 def «第三十四条の六十三の四第十六号ロの書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第五十二条の六十の十五第一項第二号に掲げる場合» w.«to第五十二条の六十の十五の事実» →
@@ -397,7 +400,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第十六号ロの書類»; infer_instance
 
 /-- 第十六号: 次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項を記載した書面。 -/
-@[provision "34_63_4/1/16"]
+@[provision "34_63_4/1/16", term "次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項を記載した書面"
+    en "document stating the matters specified in (a) or (b) according to the case listed therein"]
 def «第三十四条の六十三の四第十六号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第三十四条の六十三の四第十六号イの書類» w «登録申請書» ∧ «第三十四条の六十三の四第十六号ロの書類» w «登録申請書»
@@ -407,8 +411,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
   unfold «第三十四条の六十三の四第十六号の書類»; infer_instance
 
 /-- 第十七号: その他参考となるべき事項を記載した書面（何が参考となるべき事項かは判断）。 -/
-@[provision "34_63_4/1/17", term "参考となるべき事項" context "電子決済等取扱業の登録申請"
-    en "other matters for reference (application for registration of electronic payment handling service)"
+@[provision "34_63_4/1/17", term "その他参考となるべき事項を記載した書面"
+    en "document stating other matters for reference (attached)"
     status "open"]
 def «第三十四条の六十三の四第十七号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
@@ -420,11 +424,17 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
 
 /-! ## 柱書・ただし書 -/
 
-/-- 柱書: 次に掲げる書類（第一号〜第十七号）がすべて添付されている。 -/
-@[provision "34_63_4/1"]
+/-- 柱書: 次に掲げる書類（第一号〜第十七号）がすべて添付されている（第一号〜第四号はすべての役員（この状況の人のうち
+登録申請者の役員である者）について）。 -/
+@[provision "34_63_4/1", term "次に掲げる書類"
+    en "the following documents"]
 def «第三十四条の六十三の四_各号の書類» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  «第三十四条の六十三の四第一号から第四号までの書類» w «登録申請者» «登録申請書» ∧
+  (∀ o ∈ w.«この状況の人», «第三十四条の六十三の四_役員» w «登録申請者» o →
+    «第三十四条の六十三の四第一号の書類» w «登録申請者» o ∧
+    «第三十四条の六十三の四第二号の書類» w «登録申請者» o ∧
+    «第三十四条の六十三の四第三号の書類» w «登録申請者» o ∧
+    «第三十四条の六十三の四第四号の書類» w «登録申請書» o) ∧
   «第三十四条の六十三の四第五号の書類» w «登録申請書» ∧
   «第三十四条の六十三の四第六号の書類» w «登録申請者» «登録申請書» ∧
   «第三十四条の六十三の四第七号の書類» w «登録申請者» ∧
@@ -444,7 +454,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
   unfold «第三十四条の六十三の四_各号の書類»; infer_instance
 
 /-- ただし書: 銀行等（施行規則第三十四条の六十三の三第二項）が法第五十二条の六十の三の登録の申請をする場合。 -/
-@[provision "34_63_4/1"]
+@[provision "34_63_4/1", term "銀行等が法第五十二条の六十の三の登録の申請をする場合"
+    en "where a bank, etc. applies for the registration under Article 52-60-3 of the Act"]
 def «第三十四条の六十三の四ただし書_銀行等が登録の申請をする» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の四_登録申請者» w.«to第五十二条の六十の四の登録申請の事実» «登録申請者» ∧
@@ -457,7 +468,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 /-- 第一項: 法第五十二条の六十の四第二項第三号に規定する内閣府令で定める書類は、次に掲げる書類（官公署が証明する書類
 については、申請の日前三月以内に発行されたものに限る。）とする。ただし、銀行等が法第五十二条の六十の三の登録の申請を
 する場合は、この限りでない。銀行等の申請であるか、又は各号の書類がすべて添付されている。 -/
-@[provision "34_63_4/1", term "内閣府令で定める書類" context "第三十四条の六十三の四" en "other documents attached to the application for registration (electronic payment handling service)", defines «銀行法».«第五十二条の六十の四第二項第三号_内閣府令で定める書類»]
+@[provision "34_63_4/1", term "法第五十二条の六十の四第二項第三号に規定する内閣府令で定める書類は、次に掲げる書類（官公署が証明する書類については、申請の日前三月以内に発行されたものに限る。）とする。ただし、銀行等が法第五十二条の六十の三の登録の申請をする場合は、この限りでない"
+    en "the documents specified by Cabinet Office Order under Article 52-60-4(2)(iii) of the Act are the following documents (those certified by a public agency limited to ones issued within three months before the application date); this does not apply where a bank, etc. applies for the registration under Article 52-60-3 of the Act", defines «銀行法».«第五十二条の六十の四第二項第三号_内閣府令で定める書類»]
 def «第三十四条の六十三の四の書類が添付されている» (w : «第三十四条の六十三の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第三十四条の六十三の四ただし書_銀行等が登録の申請をする» w «登録申請者» ∨

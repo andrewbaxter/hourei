@@ -25,7 +25,7 @@ import Law.L357M50000040010.Art34_64_7
   遅滞なく公表したかはその方針の事実とする（参照符号化は一の銀行についての記録に決定した方針と変更後の公表を
   別の欄で問うていた。変更後の方針の公表も同じ方針の事実で問う。）。決定した方針と変更後の方針のいずれも各号の
   事項を定めていなければならない。
-* 第二号・第三号の「整備を行うかどうかの別」は、定めていない・行わない・行うの一つの列挙とし、行う場合に限つて
+* 第二号・第三号の「整備を行うかどうかの別」を定めたか、「当該整備を行う」と定めたか、「その理由」を定めたかを問い、行う場合に限つて
   完了予定時期を問う（方針についての人を含まない記録 `«第十三条の六の十二の体制の整備に関する定め»`）。
 * 方針の決定には期限の定めがないので `Deadline.continuing`、公表は「遅滞なく」で `.withoutDelay`、
   第二項の努力義務は期限の定めがないので `.continuing` とする。いずれも銀行が負い、特定の者に対して負うものでは
@@ -40,8 +40,6 @@ import Law.L357M50000040010.Art34_64_7
 
 -- lint: allow reference 13_6_12/1/2 法第二条第二十一項第一号に掲げる行為は整備する体制の種類を特定するだけで、個々の行為がそれに該当するかを判断しない。方針がその体制の整備について定めているかを問う。
 -- lint: allow reference 13_6_12/1/3 第二号と同じ理由による（法第二条第二十一項第二号に掲げる行為を行うことができる体制の整備の定め）。
--- lint: allow party 13_6_12/1/2 「電子決済等代行業の利用者」「当該利用者」は整備する体制の内容（利用者から識別符号等を取得することなく営むことができること）を述べる語で、特定の者を判断の対象としない。割賦販売法第二条のカード等の利用者や法第五十二条の六十一の二十三の申出人である利用者でもない。方針がその体制の整備について定めているかを問う。
--- lint: allow party 13_6_12/2 第一項第二号と同じ理由による（努力義務の対象の体制の内容を述べる語）。
 
 open Horei «銀行法»
 
@@ -52,40 +50,34 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 銀行が決定した一の電子決済等代行業者との連携及び協働に係る方針（変更後の方針も一の方針とする。）。 -/
-@[provision "13_6_12/1", entity]
+@[provision "13_6_12/1", term "電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者をいう。以下この条において同じ。）との連携及び協働に係る方針"
+    en "policy on collaboration and cooperation with electronic payment intermediary service providers", entity]
 structure «第十三条の六の十二の連携及び協働に係る方針» where
-  deriving Repr, DecidableEq
-
-/-- 第一項第二号・第三号: 体制の整備を行うかどうかについての方針の定め。 -/
-@[provision "13_6_12/1/2"]
-inductive «第十三条の六の十二の整備を行うかどうかの定め» where
-  /-- 整備を行うかどうかの別を定めていない。 -/
-  | «定めていない»
-  /-- 整備を行わないと定めた。 -/
-  | «行わない»
-  /-- 整備を行うと定めた。 -/
-  | «行う»
   deriving Repr, DecidableEq
 
 /-- 第一項第二号・第三号: 一の行為（法第二条第二十一項第一号又は第二号）を行うことができる体制の
 整備について方針が定める事項（人を含まない。）。 -/
-@[provision "13_6_12/1/2"]
+@[provision "13_6_12/1/2", term "整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する時期"
+    en "whether the development is to be carried out and the reasons, and where it is carried out, the scheduled time of its completion"]
 structure «第十三条の六の十二の体制の整備に関する定め» where
-  /-- 整備を行うかどうかの別。 -/
-  «整備を行うかどうかの別» : «第十三条の六の十二の整備を行うかどうかの定め»
+  /-- 整備を行うかどうかの別を定めたか。 -/
+  «整備を行うかどうかの別を定めた» : Bool
+  /-- 整備を行うと定めたか（当該整備を行う場合）。 -/
+  «当該整備を行う» : Bool
   /-- その理由を定めたか。 -/
-  «整備を行うかどうかの理由を定めた» : Bool
+  «その理由を定めた» : Bool
   /-- 整備を行う場合に、当該整備の完了を予定する時期を定めたか。整備を行う場合に限つて問う。 -/
-  «整備の完了を予定する時期を定めた» : Bool
+  «当該整備の完了を予定する時期を定めた» : Bool
   deriving Repr, DecidableEq
-attribute [provision "13_6_12/1/2", term "整備を行うかどうかの別" en "whether the development is to be carried out"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備を行うかどうかの別»
-attribute [provision "13_6_12/1/2", term "整備を行うかどうかの理由を定めた" paraphrase "整備を行うかどうかの別及びその理由" en "has set out the reasons for whether to carry out the development"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備を行うかどうかの理由を定めた»
-attribute [provision "13_6_12/1/2", term "当該整備の完了を予定する時期を定めた" paraphrase "当該整備の完了を予定する時期" en "has set out the scheduled completion time of the development"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備の完了を予定する時期を定めた»
+attribute [provision "13_6_12/1/2", term "整備を行うかどうかの別" en "whether the development is to be carried out"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«整備を行うかどうかの別を定めた»
+attribute [provision "13_6_12/1/2", term "当該整備を行う" en "the development is carried out"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«当該整備を行う»
+attribute [provision "13_6_12/1/2", term "その理由" en "the reasons"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«その理由を定めた»
+attribute [provision "13_6_12/1/2", term "当該整備の完了を予定する時期" en "the scheduled time of completion of the development"] «銀行法施行規則».«第十三条の六の十二の体制の整備に関する定め».«当該整備の完了を予定する時期を定めた»
 
 /-- 第一項・第二項: 銀行の連携及び協働に係る方針とその公表、電子決済等代行業者との契約の締結と体制の整備に関する
 事実（銀行ごと、方針ごと、銀行と電子決済等代行業者の間）。電子決済等代行業者であるかは第三十四条の六十四の七
 第二項の事実、行為と銀行は法第二条・第五十二条の六十一の十の事実による。 -/
-@[provision "13_6_12/1", situation]
+@[provision "13_6_12", situation]
 structure «第十三条の六の十二の事実» extends «第三十四条の六十四の七第二項の電子決済等代行業者の事実» where
   /-- 第一項: その者（銀行）が決定した電子決済等代行業者との連携及び協働に係る方針（決定していなければ none）。 -/
   «第十三条の六の十二_決定した連携及び協働に係る方針» :
@@ -128,37 +120,25 @@ structure «第十三条の六の十二の事実» extends «第三十四条の�
   営むことができるよう、体制の整備に努めたか（努力義務の履行。不確定概念）。 -/
   «第十三条の六の十二_識別符号等を取得することなく営むことができる体制の整備に努めた» :
     («銀行» : Ref «民法».«人») → («電子決済等代行業者» : Ref «民法».«人») → Bool
-attribute [provision "13_6_12/1", term "連携及び協働に係る方針を決定した" paraphrase "連携及び協働に係る方針を決定し" en "has adopted a policy on collaboration and cooperation with electronic payment intermediary service providers"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_決定した連携及び協働に係る方針»
-attribute [provision "13_6_12/1", term "方針を変更した" paraphrase "これを変更したとき" en "has amended the policy"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_変更後の連携及び協働に係る方針»
-attribute [provision "13_6_12/1/1", term "連携及び協働に係る基本方針を定めた" paraphrase "連携及び協働に係る基本方針" en "has set out a basic policy on collaboration and cooperation"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る基本方針を定めた»
-attribute [provision "13_6_12/1/4", term "システムの構築に関する方針を定めた" paraphrase "当該整備に係るシステムの構築に関する方針" en "has set out a policy on building the systems for the development"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_システムの構築に関する方針を定めた»
-attribute [provision "13_6_12/1/5", term "業務を行う部門の名称及び連絡先を定めた" paraphrase "業務を行う部門の名称及び連絡先" en "has set out the name and contact details of the department handling collaboration and cooperation"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る業務を行う部門の名称及び連絡先を定めた»
-attribute [provision "13_6_12/1/6", term "参考となるべき情報を定めた" paraphrase "参考となるべき情報" en "has set out other information useful for providers considering collaboration and cooperation"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働の検討に当たつて参考となるべき情報を定めた»
-attribute [provision "13_6_12/1", term "方針を公表した日" paraphrase "これをインターネットの利用その他の方法により公表し" en "date the policy was published"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る方針を公表した日»
-attribute [provision "13_6_12/1", term "方針を遅滞なく公表した" paraphrase "遅滞なく、これをインターネットの利用その他の方法により公表し" en "has published the policy without delay"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る方針を遅滞なく公表した»
-attribute [provision "13_6_12/2", term "法第五十二条の六十一の十第一項の契約を締結しようとする" en "intends to conclude a contract under Article 52-61-10(1) of the Act"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_法第五十二条の六十一の十第一項の契約を締結しようとする»
-attribute [provision "13_6_12/2", term "体制の整備に努めた" paraphrase "体制の整備に努めなければならない" en "has endeavoured to develop systems enabling the provider to conduct its business without obtaining users' identification codes"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_識別符号等を取得することなく営むことができる体制の整備に努めた»
+attribute [provision "13_6_12/1", term "次に掲げる事項について定めた電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者をいう。以下この条において同じ。）との連携及び協働に係る方針を決定し" en "has adopted a policy on collaboration and cooperation with electronic payment intermediary service providers providing for the listed matters"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_決定した連携及び協働に係る方針»
+attribute [provision "13_6_12/1", term "これを変更し" en "amends it"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_変更後の連携及び協働に係る方針»
+attribute [provision "13_6_12/1/1", term "電子決済等代行業者との連携及び協働に係る基本方針" en "basic policy on collaboration and cooperation with electronic payment intermediary service providers"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る基本方針を定めた»
+attribute [provision "13_6_12/1/2", term "電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等を取得することなく当該銀行に係る電子決済等代行業を営むことができる体制のうち、法第二条第二十一項第一号に掲げる行為を行うことができるものの整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する時期" en "whether to develop systems enabling providers to conduct business for the bank without obtaining users' identification codes, capable of the acts in Article 2(21)(i) of the Act, the reasons, and the scheduled completion time"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_第一号行為を行うことができる体制の整備の定め»
+attribute [provision "13_6_12/1/3", term "前号に規定する体制のうち、法第二条第二十一項第二号に掲げる行為を行うことができるものの整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する時期" en "whether to develop such systems capable of the acts in Article 2(21)(ii) of the Act, the reasons, and the scheduled completion time"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_第二号行為を行うことができる体制の整備の定め»
+attribute [provision "13_6_12/1/4", term "システムの設計、運用及び保守を自ら行うか、又は第三者に委託して行わせるかの別その他の当該整備に係るシステムの構築に関する方針" en "policy on building the systems for the development, such as whether the bank designs, operates and maintains them itself or entrusts a third party"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_システムの構築に関する方針を定めた»
+attribute [provision "13_6_12/1/5", term "当該銀行において電子決済等代行業者との連携及び協働に係る業務を行う部門の名称及び連絡先" en "name and contact details of the bank's department handling collaboration and cooperation with providers"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る業務を行う部門の名称及び連絡先を定めた»
+attribute [provision "13_6_12/1/6", term "その他電子決済等代行業者が当該銀行との連携及び協働を検討するに当たつて参考となるべき情報" en "other information useful for providers considering collaboration and cooperation with the bank"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働の検討に当たつて参考となるべき情報を定めた»
+attribute [provision "13_6_12/1", term "これをインターネットの利用その他の方法により公表し" en "publishes it by use of the Internet or other means"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る方針を公表した日»
+attribute [provision "13_6_12/1", term "遅滞なく、これをインターネットの利用その他の方法により公表し" en "publishes it without delay by use of the Internet or other means"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_連携及び協働に係る方針を遅滞なく公表した»
+attribute [provision "13_6_12/2", term "電子決済等代行業者との間で法第五十二条の六十一の十第一項の契約を締結しようとする" en "intends to conclude a contract under Article 52-61-10(1) of the Act with an electronic payment intermediary service provider"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_法第五十二条の六十一の十第一項の契約を締結しようとする»
+attribute [provision "13_6_12/2", term "当該電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等を取得することなく当該銀行に係る電子決済等代行業を営むことができるよう、体制の整備に努め" en "endeavours to develop systems enabling the provider to conduct its business for the bank without obtaining users' identification codes"] «銀行法施行規則».«第十三条の六の十二の事実».«第十三条の六の十二_識別符号等を取得することなく営むことができる体制の整備に努めた»
 
 /-! ## 電子決済等代行業者（第三十四条の六十四の七第二項） -/
 
-/-- 第三十四条の六十四の七第二項括弧書: 法第五十二条の六十の八第二項の規定により電子決済等代行業者と
-みなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の
-規定により電子決済等代行業者とみなされる金融サービス仲介業者（同項の
-`«第三十四条の六十四の七第二項_電子決済等代行業者とみなされる»` による。）。 -/
-@[provision "13_6_12/1", term "電子決済等代行業者とみなされる者" paraphrase "第三十四条の六十四の七第二項に規定する電子決済等代行業者" en "persons deemed electronic payment intermediary service providers"]
-def «電子決済等代行業者とみなされる者» («基準日» : Date) (w : «第十三条の六の十二の事実»)
-    («者» : Ref «民法».«人») : Prop :=
-  «第三十四条の六十四の七第二項_電子決済等代行業者とみなされる» «基準日»
-    w.«to第三十四条の六十四の七第二項の電子決済等代行業者の事実» «者»
-
-instance («基準日» : Date) (w : «第十三条の六の十二の事実») (p : Ref «民法».«人») :
-    Decidable («電子決済等代行業者とみなされる者» «基準日» w p) := by
-  unfold «電子決済等代行業者とみなされる者»; infer_instance
-
 /-- 第一項括弧書: 電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者を
 いう。）。法第二条第二十二項の電子決済等代行業者及びそれとみなされる者。 -/
-@[provision "13_6_12/1", term "電子決済等代行業者" context "第三十四条の六十四の七第二項"
-    en "electronic payment intermediary service provider (Article 34-64-7(2))"]
+@[provision "13_6_12/1", term "電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者をいう。以下この条において同じ。）"
+    en "electronic payment intermediary service provider (as provided in Article 34-64-7(2); the same applies in this Article)"]
 def «第十三条の六の十二の電子決済等代行業者» («基準日» : Date) (w : «第十三条の六の十二の事実»)
     («者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の七第二項_電子決済等代行業者» «基準日»
@@ -171,7 +151,7 @@ instance («基準日» : Date) (w : «第十三条の六の十二の事実») (
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 電子決済等代行業者との連携及び協働に係る基本方針。 -/
-@[provision "13_6_12/1/1"]
+@[provision "13_6_12/1/1", term "電子決済等代行業者との連携及び協働に係る基本方針" en "basic policy on collaboration and cooperation with electronic payment intermediary service providers"]
 def «第十三条の六の十二第一項第一号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
   w.«第十三条の六の十二_連携及び協働に係る基本方針を定めた» «方針» = true
@@ -180,25 +160,16 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
     Decidable («第十三条の六の十二第一項第一号の事項» w k) := by
   unfold «第十三条の六の十二第一項第一号の事項»; infer_instance
 
-/-- 第一項第二号・第三号: 体制の整備を行うかどうかの別及びその理由並びに当該整備を行う場合には
-当該整備の完了を予定する時期を定めている。 -/
-@[provision "13_6_12/1/2"]
-def «第十三条の六の十二の整備の定めが足りる» (e : «第十三条の六の十二の体制の整備に関する定め») : Prop :=
-  e.«整備を行うかどうかの別» ≠ .«定めていない» ∧
-    e.«整備を行うかどうかの理由を定めた» = true ∧
-    (e.«整備を行うかどうかの別» = .«行う» → e.«整備の完了を予定する時期を定めた» = true)
-
-instance (e : «第十三条の六の十二の体制の整備に関する定め») :
-    Decidable («第十三条の六の十二の整備の定めが足りる» e) := by
-  unfold «第十三条の六の十二の整備の定めが足りる»; infer_instance
-
 /-- 第一項第二号: 利用者から識別符号等を取得することなく電子決済等代行業を営むことができる体制の
 うち、法第二条第二十一項第一号に掲げる行為を行うことができるものの整備を行うかどうかの別及びその
 理由並びに当該整備を行う場合には、当該整備の完了を予定する時期。 -/
-@[provision "13_6_12/1/2"]
+@[provision "13_6_12/1/2", term "電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等を取得することなく当該銀行に係る電子決済等代行業を営むことができる体制のうち、法第二条第二十一項第一号に掲げる行為を行うことができるものの整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する時期"
+    en "whether to develop systems enabling providers to conduct business for the bank without obtaining users' identification codes, capable of the acts in Article 2(21)(i) of the Act, the reasons, and the scheduled completion time"]
 def «第十三条の六の十二第一項第二号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
-  «第十三条の六の十二の整備の定めが足りる» (w.«第十三条の六の十二_第一号行為を行うことができる体制の整備の定め» «方針»)
+  let e := w.«第十三条の六の十二_第一号行為を行うことができる体制の整備の定め» «方針»
+  e.«整備を行うかどうかの別を定めた» = true ∧ e.«その理由を定めた» = true ∧
+    (e.«当該整備を行う» = true → e.«当該整備の完了を予定する時期を定めた» = true)
 
 instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条の六の十二の連携及び協働に係る方針») :
     Decidable («第十三条の六の十二第一項第二号の事項» w k) := by
@@ -207,10 +178,13 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
 /-- 第一項第三号: 前号に規定する体制のうち、法第二条第二十一項第二号に掲げる行為を行うことができる
 ものの整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する
 時期。 -/
-@[provision "13_6_12/1/3"]
+@[provision "13_6_12/1/3", term "前号に規定する体制のうち、法第二条第二十一項第二号に掲げる行為を行うことができるものの整備を行うかどうかの別及びその理由並びに当該整備を行う場合には、当該整備の完了を予定する時期"
+    en "whether to develop such systems capable of the acts in Article 2(21)(ii) of the Act, the reasons, and the scheduled completion time"]
 def «第十三条の六の十二第一項第三号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
-  «第十三条の六の十二の整備の定めが足りる» (w.«第十三条の六の十二_第二号行為を行うことができる体制の整備の定め» «方針»)
+  let e := w.«第十三条の六の十二_第二号行為を行うことができる体制の整備の定め» «方針»
+  e.«整備を行うかどうかの別を定めた» = true ∧ e.«その理由を定めた» = true ∧
+    (e.«当該整備を行う» = true → e.«当該整備の完了を予定する時期を定めた» = true)
 
 instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条の六の十二の連携及び協働に係る方針») :
     Decidable («第十三条の六の十二第一項第三号の事項» w k) := by
@@ -218,12 +192,12 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
 
 /-- 第一項第四号: 前二号に規定する整備を行う場合には、システムの設計、運用及び保守を自ら行うか、
 又は第三者に委託して行わせるかの別その他の当該整備に係るシステムの構築に関する方針。 -/
-@[provision "13_6_12/1/4"]
+@[provision "13_6_12/1/4", term "前二号に規定する整備を行う場合には、システムの設計、運用及び保守を自ら行うか、又は第三者に委託して行わせるかの別その他の当該整備に係るシステムの構築に関する方針"
+    en "where the development under the preceding two items is carried out, the policy on building the systems for it"]
 def «第十三条の六の十二第一項第四号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
-  ((w.«第十三条の六の十二_第一号行為を行うことができる体制の整備の定め» «方針»).«整備を行うかどうかの別» = .«行う» ∨
-      (w.«第十三条の六の十二_第二号行為を行うことができる体制の整備の定め» «方針»).«整備を行うかどうかの別» =
-        .«行う») →
+  ((w.«第十三条の六の十二_第一号行為を行うことができる体制の整備の定め» «方針»).«当該整備を行う» = true ∨
+      (w.«第十三条の六の十二_第二号行為を行うことができる体制の整備の定め» «方針»).«当該整備を行う» = true) →
     w.«第十三条の六の十二_システムの構築に関する方針を定めた» «方針» = true
 
 instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条の六の十二の連携及び協働に係る方針») :
@@ -232,7 +206,7 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
 
 /-- 第一項第五号: 当該銀行において電子決済等代行業者との連携及び協働に係る業務を行う部門の名称及び
 連絡先。 -/
-@[provision "13_6_12/1/5"]
+@[provision "13_6_12/1/5", term "当該銀行において電子決済等代行業者との連携及び協働に係る業務を行う部門の名称及び連絡先" en "name and contact details of the bank's department handling collaboration and cooperation with providers"]
 def «第十三条の六の十二第一項第五号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
   w.«第十三条の六の十二_連携及び協働に係る業務を行う部門の名称及び連絡先を定めた» «方針» = true
@@ -243,7 +217,7 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
 
 /-- 第一項第六号: その他電子決済等代行業者が当該銀行との連携及び協働を検討するに当たつて参考となる
 べき情報。 -/
-@[provision "13_6_12/1/6"]
+@[provision "13_6_12/1/6", term "その他電子決済等代行業者が当該銀行との連携及び協働を検討するに当たつて参考となるべき情報" en "other information useful for providers considering collaboration and cooperation with the bank"]
 def «第十三条の六の十二第一項第六号の事項» (w : «第十三条の六の十二の事実»)
     («方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») : Prop :=
   w.«第十三条の六の十二_連携及び協働の検討に当たつて参考となるべき情報を定めた» «方針» = true
@@ -266,7 +240,8 @@ instance (w : «第十三条の六の十二の事実») (k : Ref «第十三条�
 
 /-- 第一項: 銀行は、次に掲げる事項について定めた電子決済等代行業者との連携及び協働に係る方針を
 決定しなければならない（銀行が負い、特定の者に対して負うものではない。期限の定めはない。）。 -/
-@[provision "13_6_12/1", term "連携及び協働に係る方針を決定しなければならない" paraphrase "連携及び協働に係る方針を決定し" en "duty to adopt a collaboration policy"]
+@[provision "13_6_12/1", term "銀行は、次に掲げる事項について定めた電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者をいう。以下この条において同じ。）との連携及び協働に係る方針を決定し"
+    en "a bank adopts a policy on collaboration and cooperation with electronic payment intermediary service providers providing for the listed matters"]
 def «連携及び協働に係る方針の決定義務» (w : «第十三条の六の十二の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» then
@@ -290,7 +265,8 @@ instance (w : «第十三条の六の十二の事実») (p : Ref «民法».«�
 
 /-- 第一項: 銀行は、方針を決定したときは、遅滞なく、これをインターネットの利用その他の方法により
 公表しなければならない（銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "13_6_12/1", term "遅滞なく、これをインターネットの利用その他の方法により公表しなければならない" en "duty to publish the collaboration policy"]
+@[provision "13_6_12/1", term "銀行は、次に掲げる事項について定めた電子決済等代行業者（第三十四条の六十四の七第二項に規定する電子決済等代行業者をいう。以下この条において同じ。）との連携及び協働に係る方針を決定し、遅滞なく、これをインターネットの利用その他の方法により公表しなければならない"
+    en "a bank must adopt a policy on collaboration and cooperation with electronic payment intermediary service providers providing for the listed matters and publish it without delay by use of the Internet or other means"]
 def «連携及び協働に係る方針の公表義務» (w : «第十三条の六の十二の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -313,7 +289,7 @@ instance (w : «第十三条の六の十二の事実») (p : Ref «民法».«�
 
 /-- 第一項後段: 方針を変更したときも、同様とする（遅滞なく、変更後の方針をインターネットの利用
 その他の方法により公表しなければならない。変更後の方針ごとに、銀行が負う。）。 -/
-@[provision "13_6_12/1", term "遅滞なく、これをインターネットの利用その他の方法により公表しなければならない" context "変更したとき" en "duty to publish the amended collaboration policy"]
+@[provision "13_6_12/1", term "これを変更したときも、同様とする" en "the same applies when the bank amends it"]
 def «変更後の連携及び協働に係る方針の公表義務» (w : «第十三条の六の十二の事実») («銀行» : Ref «民法».«人»)
     («変更後の方針» : Ref «第十三条の六の十二の連携及び協働に係る方針») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -340,8 +316,8 @@ instance (w : «第十三条の六の十二の事実») (p : Ref «民法».«�
 第二十一項各号の行為を行うため締結すべき契約。相手方が営む行為のうちに、当該各号の銀行がその銀行であつて同項の
 `«第五十二条の六十一の十_第二条第二十一項各号の行為を銀行について行う»` に当たるものがある。）を締結しようと
 する。 -/
-@[provision "13_6_12/2", term "法第五十二条の六十一の十第一項の契約"
-    en "contract under Article 52-61-10(1) of the Act"]
+@[provision "13_6_12/2", term "電子決済等代行業者との間で法第五十二条の六十一の十第一項の契約を締結しようとするとき"
+    en "when the bank intends to conclude a contract under Article 52-61-10(1) of the Act with an electronic payment intermediary service provider"]
 def «法第五十二条の六十一の十第一項の契約の締結» (w : «第十三条の六の十二の事実»)
     («銀行» «電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«第十三条の六の十二_法第五十二条の六十一の十第一項の契約を締結しようとする» «銀行» «電子決済等代行業者» = true ∧
@@ -357,7 +333,8 @@ instance (w : «第十三条の六の十二の事実») (b p : Ref «民法».«
 するときは、当該電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等
 を取得することなく当該銀行に係る電子決済等代行業を営むことができるよう、体制の整備に努めなければ
 ならない（努力義務。銀行が負い、特定の者に対して負うものではない。期限の定めはない。）。 -/
-@[provision "13_6_12/2", term "体制の整備に努めなければならない" en "duty to endeavour to develop systems not requiring user credentials"]
+@[provision "13_6_12/2", term "銀行は、電子決済等代行業者との間で法第五十二条の六十一の十第一項の契約を締結しようとするときは、当該電子決済等代行業者がその営む電子決済等代行業の利用者から当該利用者に係る識別符号等を取得することなく当該銀行に係る電子決済等代行業を営むことができるよう、体制の整備に努めなければならない"
+    en "a bank intending to conclude a contract under Article 52-61-10(1) of the Act with a provider must endeavour to develop systems enabling the provider to conduct its business for the bank without obtaining users' identification codes"]
 def «第十三条の六の十二第二項の体制整備の努力義務» («基準日» : Date) (w : «第十三条の六の十二の事実»)
     («銀行» «電子決済等代行業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

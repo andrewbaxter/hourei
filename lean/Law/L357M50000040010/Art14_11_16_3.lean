@@ -26,7 +26,6 @@ import Law.L356AC0000000059.Art13_4
 -/
 
 -- lint: allow party 14_11_16_3/1/3 「申出をした個人」は書面に記載する旨の内容（その個人を再び特定投資家以外の顧客として取り扱う旨）を示す語であり、本号はある者が個人であるかを判断しない。第三十四条の四第四項の申出をすることができる者であるかは法第十三条の四で判断される。
--- lint: allow duplicate-definition 14_11_16_3/1/1 第三十四条の二の十六の三の «第三十四条の二の十六の三_書面に承諾日として記載した日» は、外国銀行代理銀行について同文の号が別の用語（承諾をする日）を付すために本条の事実を一の入力で読む引用の定義であり、事実は本条の一つだけである。
 
 open Horei «銀行法»
 
@@ -51,21 +50,21 @@ structure «第十四条の十一の十六の三の交付する書面の事実»
   «第十四条の十一の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した» :
     Ref «第十三条の四_特定投資家として取り扱う申出» → Bool
 attribute [provision "14_11_16_3/1/1", term "承諾日" en "consent date stated in the document"] «銀行法施行規則».«第十四条の十一の十六の三の交付する書面の事実».«第十四条の十一の十六の三_書面に承諾日として記載した日»
-attribute [provision "14_11_16_3/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the target contract is a specified deposit contract"] «銀行法施行規則».«第十四条の十一の十六の三の交付する書面の事実».«第十四条の十一の十六の三_対象契約が特定預金等契約である旨を記載した»
-attribute [provision "14_11_16_3/1/3", term "承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "has stated that, from the consent date onward, the individual that made the request will again be treated as a customer other than a professional investor"] «銀行法施行規則».«第十四条の十一の十六の三の交付する書面の事実».«第十四条の十一の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
+attribute [provision "14_11_16_3/1/2", term "対象契約が特定預金等契約である旨" en "that the target contract is a specified deposit contract"] «銀行法施行規則».«第十四条の十一の十六の三の交付する書面の事実».«第十四条の十一の十六の三_対象契約が特定預金等契約である旨を記載した»
+attribute [provision "14_11_16_3/1/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、法第十三条の四において準用する金融商品取引法第三十四条の四第四項の規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "that, when soliciting or concluding a target contract on or after the consent date, the individual who made the request under Article 34-4(4) of the Financial Instruments and Exchange Act as applied mutatis mutandis will again be treated as a customer other than a professional investor"] «銀行法施行規則».«第十四条の十一の十六の三の交付する書面の事実».«第十四条の十一の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
 
 /-! ## 第一号 承諾日 -/
 
 /-- 第一号: 「承諾日」とは、法第十三条の四において準用する金融商品取引法第三十四条の四第五項の規定により承諾を
 する日をいう（第三号において同じ。）。申出 r について承諾をしていなければ none。 -/
-@[provision "14_11_16_3/1/1", term "承諾日" context "個人の特定投資家以外の顧客への復帰申出"
-    en "date of acceptance (individual's request to return to non-professional treatment)"]
+@[provision "14_11_16_3/1/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第五項の規定により承諾をする日（第三号において「承諾日」という"
+    en "the date on which consent is given under Article 34-4(5) of the Financial Instruments and Exchange Act as applied mutatis mutandis (referred to as the consent date in item 3)"]
 def «第十四条の十一の十六の三の承諾日» (w : «第十四条の十一の十六の三の交付する書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Option Date :=
   w.«第十三条の四_第三十四条の三第九項の申出を承諾した日» r
 
 /-- 第一号: 承諾日を記載した（承諾をする日があり、書面に記載した日がその日である。）。 -/
-@[provision "14_11_16_3/1/1"]
+@[provision "14_11_16_3/1/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第五項の規定により承諾をする日" en "the date on which consent is given under Article 34-4(5) of the Financial Instruments and Exchange Act as applied mutatis mutandis"]
 def «第十四条の十一の十六の三第一号の事項を記載した» (w : «第十四条の十一の十六の三の交付する書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   ∃ a, «第十四条の十一の十六の三の承諾日» w r = some a ∧
@@ -78,7 +77,7 @@ instance (w : «第十四条の十一の十六の三の交付する書面の事�
 /-! ## 第二号・第三号 -/
 
 /-- 第二号: 対象契約が特定預金等契約である旨を記載した。 -/
-@[provision "14_11_16_3/1/2"]
+@[provision "14_11_16_3/1/2", term "対象契約が特定預金等契約である旨" en "that the target contract is a specified deposit contract"]
 def «第十四条の十一の十六の三第二号の事項を記載した» (w : «第十四条の十一の十六の三の交付する書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十六の三_対象契約が特定預金等契約である旨を記載した» r = true
@@ -89,7 +88,7 @@ instance (w : «第十四条の十一の十六の三の交付する書面の事�
 
 /-- 第三号: 承諾日以後に対象契約の締結の勧誘又は締結をする場合において、法第十三条の四において準用する金融商品
 取引法第三十四条の四第四項の規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した。 -/
-@[provision "14_11_16_3/1/3"]
+@[provision "14_11_16_3/1/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、法第十三条の四において準用する金融商品取引法第三十四条の四第四項の規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "that the requesting individual will again be treated as a customer other than a professional investor on or after the consent date"]
 def «第十四条の十一の十六の三第三号の事項を記載した» (w : «第十四条の十一の十六の三の交付する書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十六の三_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
@@ -104,7 +103,7 @@ instance (w : «第十四条の十一の十六の三の交付する書面の事�
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三
 第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする。申出 r について交付する書面に第一号から第三号まで
 の事項をすべて記載した。 -/
-@[provision "14_11_16_3/1", term "特定投資家以外の顧客への復帰申出をした個人に交付する書面の記載事項" paraphrase "第三十四条の三第十一項に規定する内閣府令で定める事項" en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment", defines «銀行法».«第十三条の四_第三十四条の三第十一項の事項を記載した»]
+@[provision "14_11_16_3/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Ordinance under Article 34-3(11) of the Financial Instruments and Exchange Act as applied mutatis mutandis are the matters listed below", defines «銀行法».«第十三条の四_第三十四条の三第十一項の事項を記載した»]
 def «第十四条の十一の十六の三の内閣府令で定める事項をすべて記載した»
     (w : «第十四条の十一の十六の三の交付する書面の事実») (r : Ref «第十三条の四_特定投資家として取り扱う申出») :
     Prop :=

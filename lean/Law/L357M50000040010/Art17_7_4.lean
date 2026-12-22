@@ -17,7 +17,7 @@ import Law.L356AC0000000059.Art2
   `17_7_5/1/2/1`）。次条は第一号ロ・第二号ロで本条第一項第二号・第二項第二号に定める額を呼ぶため本条を
   import しており、次条第一号イ・第二号イの定義を呼ぶと循環する（旧符号化はこのため `reference` の検査を
   `lint: allow` としていた。次条の移行後に全体の検査が報告したので、同じ理由で allow を戻した。両条の定義は
-  同じ配当の事実（`«その他資本剰余金から減ずるべき額と定めた額»` 等）を読むので、事実は一つである。）。
+  同じ配当の事実（`«銀行がその他資本剰余金から減ずるべき額と定めた額»` 等）を読むので、事実は一つである。）。
 * 額は円単位の整数を入力とし、計算結果は有理数で返す（本条は端数処理を定めない。）。
 
 関係による符号化（`Horei.Relation`）:
@@ -30,8 +30,8 @@ import Law.L356AC0000000059.Art2
   その銀行のするものであることを確かめる。額の計算の定義は配当だけを受け取る。
 -/
 
--- lint: allow reference 17_7_4/1/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第一号イの «その他資本剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «その他資本剰余金から減ずるべき額と定めた額» を読む。
--- lint: allow reference 17_7_4/2/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第二号イの «その他利益剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «その他利益剰余金から減ずるべき額と定めた額» を読む。
+-- lint: allow reference 17_7_4/1/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第一号イの «その他資本剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «銀行がその他資本剰余金から減ずるべき額と定めた額» を読む。
+-- lint: allow reference 17_7_4/2/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第二号イの «その他利益剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «銀行がその他利益剰余金から減ずるべき額と定めた額» を読む。
 
 open Horei
 
@@ -42,13 +42,13 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項・第二項: ある者がする一の剰余金の配当。 -/
-@[provision "17_7_4/1", entity]
+@[provision "17_7_4/1", term "剰余金の配当" en "dividend of surplus", entity]
 structure «第十七条の七の四の剰余金の配当» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項の判断に必要な、剰余金の配当とその前後の準備金等の額に関する事実。銀行であるかは法第二条の
 事実で判断する。 -/
-@[provision "17_7_4/1", situation]
+@[provision "17_7_4", situation]
 structure «第十七条の七の四の剰余金の配当の事実» extends «銀行法».«銀行の事実» where
   /-- その剰余金の配当をする者。 -/
   «配当をする者» : Ref «第十七条の七の四の剰余金の配当» → Ref «民法».«人»
@@ -67,23 +67,25 @@ structure «第十七条の七の四の剰余金の配当の事実» extends «�
   金銭分配請求権を行使した株主に交付した金銭の額の合計額及び基準未満株式の株主に支払つた
   金銭の額の合計額の合計額、円）。 -/
   «会社法第四百四十六条第六号に掲げる額の入力» : Ref «第十七条の七の四の剰余金の配当» → Nat
-  /-- 第十七条の七の五第一号イ: 会社法第四百四十六条第六号に掲げる額のうち、銀行がその他資本
-  剰余金から減ずるべき額と定めた額（円）。 -/
-  «その他資本剰余金から減ずるべき額と定めた額» : Ref «第十七条の七の四の剰余金の配当» → Nat
-  /-- 第十七条の七の五第二号イ: 会社法第四百四十六条第六号に掲げる額のうち、銀行がその他利益
-  剰余金から減ずるべき額と定めた額（円）。 -/
-  «その他利益剰余金から減ずるべき額と定めた額» : Ref «第十七条の七の四の剰余金の配当» → Nat
+  /-- 第一項第二号: 次条第一号イに掲げる額（会社法第四百四十六条第六号に掲げる額のうち、銀行がその他資本
+  剰余金から減ずるべき額と定めた額、円）。 -/
+  «銀行がその他資本剰余金から減ずるべき額と定めた額» : Ref «第十七条の七の四の剰余金の配当» → Nat
+  /-- 第二項第二号: 次条第二号イに掲げる額（会社法第四百四十六条第六号に掲げる額のうち、銀行がその他利益
+  剰余金から減ずるべき額と定めた額、円）。 -/
+  «銀行がその他利益剰余金から減ずるべき額と定めた額» : Ref «第十七条の七の四の剰余金の配当» → Nat
 attribute [provision "17_7_4/1", term "剰余金の配当の直前の資本準備金の額" en "amount of capital reserve immediately before the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当の直前の資本準備金の額»
 attribute [provision "17_7_4/2", term "剰余金の配当の直前の利益準備金の額" en "amount of retained earnings reserve immediately before the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当の直前の利益準備金の額»
-attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における資本準備金の額" paraphrase "当該剰余金の配当をする日における資本準備金又は利益準備金" en "amount of capital reserve on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における資本準備金の額»
-attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における利益準備金の額" paraphrase "当該剰余金の配当をする日における資本準備金又は利益準備金" en "amount of retained earnings reserve on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における利益準備金の額»
-attribute [provision "17_7_4/1/1", term "剰余金の配当をする日における資本金の額" paraphrase "当該日における資本金の額" en "amount of stated capital on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における資本金の額»
-attribute [provision "17_7_5/1/1/1", term "銀行がその他資本剰余金から減ずるべき額と定めた額" en "amount the bank has determined to be deducted from other capital surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«その他資本剰余金から減ずるべき額と定めた額»
-attribute [provision "17_7_5/1/2/1", term "銀行がその他利益剰余金から減ずるべき額と定めた額" en "amount the bank has determined to be deducted from other retained earnings"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«その他利益剰余金から減ずるべき額と定めた額»
+attribute [provision "17_7_4/1/1", term "当該剰余金の配当をする日における資本準備金" en "capital reserve on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における資本準備金の額»
+attribute [provision "17_7_4/1/1", term "当該剰余金の配当をする日における" "利益準備金" en "retained earnings reserve on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における利益準備金の額»
+attribute [provision "17_7_4/1/1", term "当該日における資本金の額" en "amount of stated capital on the day of the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«剰余金の配当をする日における資本金の額»
+attribute [provision "17_7_4/1/2", term "次条第一号イに掲げる額" en "amount listed in item (i)(a) of the following Article"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«銀行がその他資本剰余金から減ずるべき額と定めた額»
+attribute [provision "17_7_4/2/2", term "次条第二号イに掲げる額" en "amount listed in item (ii)(a) of the following Article"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«銀行がその他利益剰余金から減ずるべき額と定めた額»
+attribute [provision "17_7_4/1", term "銀行が剰余金の配当をする" en "the bank pays the dividend of surplus"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«配当をする者»
+attribute [provision "17_7_4/1/2/2", term "会社法第四百四十六条第六号に掲げる額" en "amount under Companies Act art. 446 item 6"] «銀行法施行規則».«第十七条の七の四の剰余金の配当の事実».«会社法第四百四十六条第六号に掲げる額の入力»
 
 /-- 第一項・第二項: 銀行が剰余金の配当をする場合（その者が法第二条第一項の銀行であり、その配当がその者のするもの
 である。）。 -/
-@[provision "17_7_4/1"]
+@[provision "17_7_4/1", term "銀行が剰余金の配当をする" en "a bank pays a dividend of surplus"]
 def «銀行が剰余金の配当をする» (w : «第十七条の七の四の剰余金の配当の事実») («銀行» : Ref «民法».«人»)
     («剰余金の配当» : Ref «第十七条の七の四の剰余金の配当») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«配当をする者» «剰余金の配当» = «銀行»
@@ -107,44 +109,46 @@ def «会社法第四百四十六条第六号に掲げる額» (w : «第十七�
 -- 循環のため PLACEHOLDER のまま: 次条（Law.L357M50000040010.Art17_7_5）が本条を import している。
 /-- 次条（第十七条の七の五）第一号イに掲げる額: 会社法第四百四十六条第六号に掲げる額のうち、
 銀行がその他資本剰余金から減ずるべき額と定めた額。次条は本条を import するため、入力とする。 -/
-@[provision "17_7_4/1/2"]
+@[provision "17_7_4/1/2", term "次条第一号イに掲げる額" en "amount listed in item (i)(a) of the following Article"]
 def «次条第一号イに掲げる額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Nat :=
-  w.«その他資本剰余金から減ずるべき額と定めた額» d
+  w.«銀行がその他資本剰余金から減ずるべき額と定めた額» d
 
 -- PLACEHOLDER 357M50000040010:17_7_5/1/2/1 «次条第二号イに掲げる額»
 -- 循環のため PLACEHOLDER のまま: 次条（Law.L357M50000040010.Art17_7_5）が本条を import している。
 /-- 次条（第十七条の七の五）第二号イに掲げる額: 会社法第四百四十六条第六号に掲げる額のうち、
 銀行がその他利益剰余金から減ずるべき額と定めた額。次条は本条を import するため、入力とする。 -/
-@[provision "17_7_4/2/2"]
+@[provision "17_7_4/2/2", term "次条第二号イに掲げる額" en "amount listed in item (ii)(a) of the following Article"]
 def «次条第二号イに掲げる額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Nat :=
-  w.«その他利益剰余金から減ずるべき額と定めた額» d
+  w.«銀行がその他利益剰余金から減ずるべき額と定めた額» d
 
 /-! ## 準備金・準備金計上限度額 -/
 
 /-- 第一項第一号: 当該剰余金の配当をする日における資本準備金又は利益準備金（「準備金」と総称する。）
 の額。 -/
-@[provision "17_7_4/1/1", term "準備金" en "reserves"]
+@[provision "17_7_4/1/1", term "当該剰余金の配当をする日における資本準備金又は利益準備金（以下この条において「準備金」と総称する。）の額"
+  en "amount of capital reserve or retained earnings reserve (collectively \"reserves\") on the day of the dividend of surplus"]
 def «準備金計上_配当をする日における準備金の額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Nat :=
   w.«剰余金の配当をする日における資本準備金の額» d + w.«剰余金の配当をする日における利益準備金の額» d
 
 /-- 第一項第二号イ: 当該剰余金の配当をする日における準備金計上限度額（資本金の額から準備金の額を
 減じて得た額をいう。）。 -/
-@[provision "17_7_4/1/2/1", term "準備金計上限度額" en "reserve recording limit"]
+@[provision "17_7_4/1/2/1", term "当該剰余金の配当をする日における準備金計上限度額（資本金の額から準備金の額を減じて得た額をいう。以下この条において同じ。）"
+  en "reserve recording limit on the day of the dividend (stated capital less reserves)"]
 def «準備金計上限度額» (w : «第十七条の七の四の剰余金の配当の事実») (d : Ref «第十七条の七の四の剰余金の配当») :
     Nat :=
   w.«剰余金の配当をする日における資本金の額» d - «準備金計上_配当をする日における準備金の額» w d
 
 /-- 第一項第二号ロ・第二項第二号ロ: 会社法第四百四十六条第六号に掲げる額に五分の一を乗じて得た額。 -/
-@[provision "17_7_4/1/2/2"]
+@[provision "17_7_4/1/2/2", term "会社法第四百四十六条第六号に掲げる額に五分の一を乗じて得た額" en "one fifth of the amount under Companies Act art. 446 item 6"]
 def «準備金計上_配当額の五分の一» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   («会社法第四百四十六条第六号に掲げる額» w d : Rat) * (1 / 5)
 
 /-- 第一項第二号・第二項第二号: イ又はロに掲げる額のうちいずれか少ない額。 -/
-@[provision "17_7_4/1/2"]
+@[provision "17_7_4/1/2", term "イ又はロに掲げる額のうちいずれか少ない額" en "the lesser of the amounts in (a) and (b)"]
 def «準備金計上_イ又はロのいずれか少ない額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   min («準備金計上限度額» w d : Rat) («準備金計上_配当額の五分の一» w d)
@@ -153,7 +157,8 @@ def «準備金計上_イ又はロのいずれか少ない額» (w : «第十七
 
 /-- 第一項第一号: 当該剰余金の配当をする日における準備金の額が当該日における資本金の額以上で
 ある場合。 -/
-@[provision "17_7_4/1/1"]
+@[provision "17_7_4/1/1", term "当該剰余金の配当をする日における資本準備金又は利益準備金（以下この条において「準備金」と総称する。）の額が当該日における資本金の額以上である場合"
+  en "where the reserves on the day of the dividend are not less than the stated capital on that day"]
 def «準備金計上_準備金の額が資本金の額以上» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Prop :=
   «準備金計上_配当をする日における準備金の額» w d ≥ w.«剰余金の配当をする日における資本金の額» d
@@ -164,7 +169,8 @@ instance (w : «第十七条の七の四の剰余金の配当の事実») (d : R
 
 /-- 第一項第二号: 当該剰余金の配当をする日における準備金の額が当該日における資本金の額未満で
 ある場合。 -/
-@[provision "17_7_4/1/2"]
+@[provision "17_7_4/1/2", term "当該剰余金の配当をする日における準備金の額が当該日における資本金の額未満である場合"
+  en "where the reserves on the day of the dividend are less than the stated capital on that day"]
 def «準備金計上_準備金の額が資本金の額未満» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Prop :=
   «準備金計上_配当をする日における準備金の額» w d < w.«剰余金の配当をする日における資本金の額» d
@@ -175,25 +181,27 @@ instance (w : «第十七条の七の四の剰余金の配当の事実») (d : R
 
 /-- 第一項第二号: 資本剰余金配当割合（次条第一号イに掲げる額を会社法第四百四十六条第六号に掲げる
 額で除して得た割合をいう。）。 -/
-@[provision "17_7_4/1/2", term "資本剰余金配当割合" en "capital surplus dividend ratio"]
+@[provision "17_7_4/1/2", term "資本剰余金配当割合（次条第一号イに掲げる額を会社法第四百四十六条第六号に掲げる額で除して得た割合をいう。）"
+  en "capital surplus dividend ratio (item (i)(a) amount of the following Article divided by the Companies Act art. 446 item 6 amount)"]
 def «資本剰余金配当割合» (w : «第十七条の七の四の剰余金の配当の事実») (d : Ref «第十七条の七の四の剰余金の配当») :
     Rat :=
   («次条第一号イに掲げる額» w d : Rat) / («会社法第四百四十六条第六号に掲げる額» w d : Rat)
 
 /-- 第一項第一号に定める額: 零。 -/
-@[provision "17_7_4/1/1"]
+@[provision "17_7_4/1/1", term "零" en "zero"]
 def «資本準備金_第一号に定める額» (_w : «第十七条の七の四の剰余金の配当の事実»)
     (_d : Ref «第十七条の七の四の剰余金の配当») : Rat := 0
 
 /-- 第一項第二号に定める額: イ（準備金計上限度額）又はロ（会社法第四百四十六条第六号に掲げる額に
 五分の一を乗じて得た額）に掲げる額のうちいずれか少ない額に資本剰余金配当割合を乗じて得た額。 -/
-@[provision "17_7_4/1/2"]
+@[provision "17_7_4/1/2", term "イ又はロに掲げる額のうちいずれか少ない額に資本剰余金配当割合（次条第一号イに掲げる額を会社法第四百四十六条第六号に掲げる額で除して得た割合をいう。）を乗じて得た額"
+  en "the lesser of (a) and (b) multiplied by the capital surplus dividend ratio"]
 def «資本準備金_第二号に定める額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   «準備金計上_イ又はロのいずれか少ない額» w d * «資本剰余金配当割合» w d
 
 /-- 第一項: 次の各号に掲げる場合の区分に応じ、当該各号に定める額（資本準備金に加算する額）。 -/
-@[provision "17_7_4/1"]
+@[provision "17_7_4/1", term "次の各号に掲げる場合の区分に応じ、当該各号に定める額" en "the amount specified in each item according to the case listed in it"]
 def «資本準備金に加算する額» (w : «第十七条の七の四の剰余金の配当の事実») (d : Ref «第十七条の七の四の剰余金の配当») :
     Rat :=
   if «準備金計上_準備金の額が資本金の額以上» w d then «資本準備金_第一号に定める額» w d
@@ -202,8 +210,8 @@ def «資本準備金に加算する額» (w : «第十七条の七の四の剰�
 /-- 第一項: 銀行が剰余金の配当をする場合には、剰余金の配当後の資本準備金の額は、当該剰余金の
 配当の直前の資本準備金の額に、各号の区分に応じ当該各号に定める額を加算して得た額とする。
 銀行がする配当でないときは本項は適用されない（none）。 -/
-@[provision "17_7_4/1", term "剰余金の配当後の資本準備金の額"
-  en "capital reserve after dividend of surplus"]
+@[provision "17_7_4/1", term "銀行が剰余金の配当をする場合には、剰余金の配当後の資本準備金の額は、当該剰余金の配当の直前の資本準備金の額に、次の各号に掲げる場合の区分に応じ、当該各号に定める額を加算して得た額とする"
+  en "where a bank pays a dividend of surplus, the capital reserve after the dividend is the capital reserve immediately before it plus the amount specified in each item"]
 def «剰余金の配当後の資本準備金の額» (w : «第十七条の七の四の剰余金の配当の事実») («銀行» : Ref «民法».«人»)
     («剰余金の配当» : Ref «第十七条の七の四の剰余金の配当») : Option Rat :=
   if «銀行が剰余金の配当をする» w «銀行» «剰余金の配当» then
@@ -214,7 +222,8 @@ def «剰余金の配当後の資本準備金の額» (w : «第十七条の七�
 
 /-- 第二項第一号: 当該剰余金の配当をする日における準備金の額が当該日における資本金の額以上で
 ある場合（第一項第一号と同じ区分）。 -/
-@[provision "17_7_4/2/1"]
+@[provision "17_7_4/2/1", term "当該剰余金の配当をする日における準備金の額が当該日における資本金の額以上である場合"
+  en "where the reserves on the day of the dividend are not less than the stated capital on that day"]
 def «利益準備金_第一号に掲げる場合» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Prop :=
   «準備金計上_準備金の額が資本金の額以上» w d
@@ -225,7 +234,8 @@ instance (w : «第十七条の七の四の剰余金の配当の事実») (d : R
 
 /-- 第二項第二号: 当該剰余金の配当をする日における準備金の額が当該日における資本金の額未満で
 ある場合（第一項第二号と同じ区分）。 -/
-@[provision "17_7_4/2/2"]
+@[provision "17_7_4/2/2", term "当該剰余金の配当をする日における準備金の額が当該日における資本金の額未満である場合"
+  en "where the reserves on the day of the dividend are less than the stated capital on that day"]
 def «利益準備金_第二号に掲げる場合» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Prop :=
   «準備金計上_準備金の額が資本金の額未満» w d
@@ -236,37 +246,39 @@ instance (w : «第十七条の七の四の剰余金の配当の事実») (d : R
 
 /-- 第二項第二号: 利益剰余金配当割合（次条第二号イに掲げる額を会社法第四百四十六条第六号に掲げる
 額で除して得た割合をいう。）。 -/
-@[provision "17_7_4/2/2", term "利益剰余金配当割合" en "retained earnings dividend ratio"]
+@[provision "17_7_4/2/2", term "利益剰余金配当割合（次条第二号イに掲げる額を会社法第四百四十六条第六号に掲げる額で除して得た割合をいう。）"
+  en "retained earnings dividend ratio (item (ii)(a) amount of the following Article divided by the Companies Act art. 446 item 6 amount)"]
 def «利益剰余金配当割合» (w : «第十七条の七の四の剰余金の配当の事実») (d : Ref «第十七条の七の四の剰余金の配当») :
     Rat :=
   («次条第二号イに掲げる額» w d : Rat) / («会社法第四百四十六条第六号に掲げる額» w d : Rat)
 
 /-- 第二項第二号イ: 当該剰余金の配当をする日における準備金計上限度額。 -/
-@[provision "17_7_4/2/2/1"]
+@[provision "17_7_4/2/2/1", term "当該剰余金の配当をする日における準備金計上限度額" en "reserve recording limit on the day of the dividend"]
 def «利益準備金_イに掲げる額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   («準備金計上限度額» w d : Rat)
 
 /-- 第二項第二号ロ: 会社法第四百四十六条第六号に掲げる額に五分の一を乗じて得た額。 -/
-@[provision "17_7_4/2/2/2"]
+@[provision "17_7_4/2/2/2", term "会社法第四百四十六条第六号に掲げる額に五分の一を乗じて得た額" en "one fifth of the amount under Companies Act art. 446 item 6"]
 def «利益準備金_ロに掲げる額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   «準備金計上_配当額の五分の一» w d
 
 /-- 第二項第一号に定める額: 零。 -/
-@[provision "17_7_4/2/1"]
+@[provision "17_7_4/2/1", term "零" en "zero"]
 def «利益準備金_第一号に定める額» (_w : «第十七条の七の四の剰余金の配当の事実»)
     (_d : Ref «第十七条の七の四の剰余金の配当») : Rat := 0
 
 /-- 第二項第二号に定める額: イ又はロに掲げる額のうちいずれか少ない額に利益剰余金配当割合を乗じて
 得た額。 -/
-@[provision "17_7_4/2/2"]
+@[provision "17_7_4/2/2", term "イ又はロに掲げる額のうちいずれか少ない額に利益剰余金配当割合（次条第二号イに掲げる額を会社法第四百四十六条第六号に掲げる額で除して得た割合をいう。）を乗じて得た額"
+  en "the lesser of (a) and (b) multiplied by the retained earnings dividend ratio"]
 def «利益準備金_第二号に定める額» (w : «第十七条の七の四の剰余金の配当の事実»)
     (d : Ref «第十七条の七の四の剰余金の配当») : Rat :=
   min («利益準備金_イに掲げる額» w d) («利益準備金_ロに掲げる額» w d) * «利益剰余金配当割合» w d
 
 /-- 第二項: 次の各号に掲げる場合の区分に応じ、当該各号に定める額（利益準備金に加算する額）。 -/
-@[provision "17_7_4/2"]
+@[provision "17_7_4/2", term "次の各号に掲げる場合の区分に応じ、当該各号に定める額" en "the amount specified in each item according to the case listed in it"]
 def «利益準備金に加算する額» (w : «第十七条の七の四の剰余金の配当の事実») (d : Ref «第十七条の七の四の剰余金の配当») :
     Rat :=
   if «利益準備金_第一号に掲げる場合» w d then «利益準備金_第一号に定める額» w d
@@ -275,8 +287,8 @@ def «利益準備金に加算する額» (w : «第十七条の七の四の剰�
 /-- 第二項: 銀行が剰余金の配当をする場合には、剰余金の配当後の利益準備金の額は、当該剰余金の
 配当の直前の利益準備金の額に、各号の区分に応じ当該各号に定める額を加算して得た額とする。
 銀行がする配当でないときは本項は適用されない（none）。 -/
-@[provision "17_7_4/2", term "剰余金の配当後の利益準備金の額"
-  en "retained earnings reserve after dividend of surplus"]
+@[provision "17_7_4/2", term "銀行が剰余金の配当をする場合には、剰余金の配当後の利益準備金の額は、当該剰余金の配当の直前の利益準備金の額に、次の各号に掲げる場合の区分に応じ、当該各号に定める額を加算して得た額とする"
+  en "where a bank pays a dividend of surplus, the retained earnings reserve after the dividend is the reserve immediately before it plus the amount specified in each item"]
 def «剰余金の配当後の利益準備金の額» (w : «第十七条の七の四の剰余金の配当の事実») («銀行» : Ref «民法».«人»)
     («剰余金の配当» : Ref «第十七条の七の四の剰余金の配当») : Option Rat :=
   if «銀行が剰余金の配当をする» w «銀行» «剰余金の配当» then

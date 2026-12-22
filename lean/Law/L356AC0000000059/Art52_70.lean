@@ -29,7 +29,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第五十二条の七十 -/
 
 /-- 第五十二条の七十: 指定紛争解決機関が業者に対してした一の取扱い。 -/
-@[provision "52_70/1", entity]
+@[provision "52_70/1", term "取扱い" en "treatment", entity]
 structure «第五十二条の七十の取扱い» where
   deriving Repr, DecidableEq
 
@@ -42,6 +42,8 @@ structure «第五十二条の七十の事実» extends «指定紛争解決機�
       List (Ref «第五十二条の七十の取扱い»)
   /-- その取扱いが不当な差別的取扱いであるか（不確定概念）。 -/
   «第五十二条の七十_取扱いが不当な差別的取扱いである» : Ref «第五十二条の七十の取扱い» → Bool
+attribute [provision "52_70/1", term "特定の加入銀行業関係業者に対し不当な差別的取扱いをし" en "treatment given to a specific member banking-related business operator"] «銀行法».«第五十二条の七十の事実».«第五十二条の七十_機関が業者に対してした取扱い»
+attribute [provision "52_70/1", term "不当な差別的取扱い" en "unjust discriminatory treatment" status "open"] «銀行法».«第五十二条の七十の事実».«第五十二条の七十_取扱いが不当な差別的取扱いである»
 
 /-- 第五十二条の七十: 取扱いが不当な差別的取扱いである（判断に委ねられる。）。 -/
 @[provision "52_70/1", term "不当な差別的取扱い" en "unjust discriminatory treatment" status "open"]
@@ -54,7 +56,7 @@ instance (w : «第五十二条の七十の事実») (t : Ref «第五十二条�
   unfold «第五十二条の七十_不当な差別的取扱い»; infer_instance
 
 /-- 第五十二条の七十: 取扱いを受けた業者が、当該機関の加入銀行業関係業者である（第五十二条の六十五第二項）。 -/
-@[provision "52_70/1"]
+@[provision "52_70/1", term "特定の加入銀行業関係業者" en "a specific member banking-related business operator"]
 def «第五十二条の七十_取扱いを受けた業者が加入銀行業関係業者である» (w : «第五十二条の七十の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十五第二項の加入銀行業関係業者» w.«to指定紛争解決機関の業務の事実» «指定紛争解決機関»
@@ -67,7 +69,7 @@ instance (w : «第五十二条の七十の事実») (a n : Ref «民法».«人
 /-- 第五十二条の七十: 指定紛争解決機関は、特定の加入銀行業関係業者に対し不当な差別的取扱いをしてはならない。
 指定紛争解決機関が、その加入銀行業関係業者である特定の業者に対してした取扱いのうちに不当な差別的取扱いが
 あれば、本条に違反する。 -/
-@[provision "52_70/1", term "加入銀行業関係業者に対する差別的取扱いの禁止" paraphrase "特定の加入銀行業関係業者に対し不当な差別的取扱いをしてはならない" en "prohibition of discriminatory treatment of member banking-related business operators"]
+@[provision "52_70/1", term "指定紛争解決機関は、特定の加入銀行業関係業者に対し不当な差別的取扱いをしてはならない" en "a designated dispute resolution organization must not give unjust discriminatory treatment to a specific member banking-related business operator"]
 def «第五十二条の七十違反» (w : «第五十二条の七十の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧

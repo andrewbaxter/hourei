@@ -49,22 +49,22 @@ structure «第五十条の事実» extends «第四十九条の事実» where
   «第五十条_銀行業の一部の廃止である» : Ref «第四十九条第一項の事由» → Bool
 attribute [provision "50/1", term "当該合併後当該外国銀行支店に係る外国銀行が消滅することとなる" en "the foreign bank will cease to exist after the merger"] «銀行法».«第五十条の事実».«第五十条_合併後当該外国銀行が消滅することとなる»
 attribute [provision "50/1", term "当該外国銀行支店に係る事業の全部を承継させることとなる" en "is a company split that transfers the entire business relating to the foreign bank branch"] «銀行法».«第五十条の事実».«第五十条_外国銀行支店に係る事業の全部を承継させることとなる会社分割である»
-attribute [provision "50/1", term "事業の全部の譲渡である" paraphrase "事業の全部の譲渡" en "is a transfer of the entire business"] «銀行法».«第五十条の事実».«第五十条_事業の全部の譲渡である»
-attribute [provision "50/1", term "銀行業の一部の廃止である" paraphrase "銀行業の一部の廃止" en "is a discontinuation of part of the banking business"] «銀行法».«第五十条の事実».«第五十条_銀行業の一部の廃止である»
+attribute [provision "50/1", term "事業の全部の譲渡" en "transfer of the entire business"] «銀行法».«第五十条の事実».«第五十条_事業の全部の譲渡である»
+attribute [provision "50/1", term "銀行業の一部の廃止" en "discontinuation of part of the banking business"] «銀行法».«第五十条の事実».«第五十条_銀行業の一部の廃止である»
 
 /-! ## 失効の事由 -/
 
 /-- 第五十条括弧書: 第四十九条第一項第三号に係る届出にあつては、当該合併後当該外国銀行支店に係る外国銀行が消滅する
 こととなる合併、当該外国銀行支店に係る事業の全部を承継させることとなる会社分割及び事業の全部の譲渡に係る届出に
 限る。 -/
-@[provision "50/1"]
+@[provision "50/1", term "同項第三号に係る届出にあつては当該合併後当該外国銀行支店に係る外国銀行が消滅することとなる合併、当該外国銀行支店に係る事業の全部を承継させることとなる会社分割及び事業の全部の譲渡に係る届出に限るものとし" en "for a notification under item (iii) of that paragraph, limited to a notification of a merger after which the foreign bank will cease to exist, a company split transferring the entire business of the branch, or a transfer of the entire business"]
 def «第五十条_第三号に係る届出の事由» (w : «第五十条の事実») («事由» : Ref «第四十九条第一項の事由») : Prop :=
   «第四十九条第一項第三号該当» w.«to第四十九条の事実» «事由» ∧
   match w.«第四十九条第一項_事由の種類» «事由» with
   | .«合併» => w.«第五十条_合併後当該外国銀行が消滅することとなる» «事由» = true
   | .«会社分割による事業の承継» =>
     w.«第五十条_外国銀行支店に係る事業の全部を承継させることとなる会社分割である» «事由» = true
-  | .«事業の全部又は重要な一部の譲渡又は譲受け» _ => w.«第五十条_事業の全部の譲渡である» «事由» = true
+  | .«事業の全部又は重要な一部の譲渡又は譲受け» => w.«第五十条_事業の全部の譲渡である» «事由» = true
   | _ => False
 
 instance (w : «第五十条の事実») («事由» : Ref «第四十九条第一項の事由») :
@@ -72,7 +72,7 @@ instance (w : «第五十条の事実») («事由» : Ref «第四十九条第�
   unfold «第五十条_第三号に係る届出の事由»; split <;> infer_instance
 
 /-- 第五十条括弧書: 第四十九条第一項第四号に係る届出にあつては、銀行業の一部の廃止に係る届出を除く。 -/
-@[provision "50/1"]
+@[provision "50/1", term "同項第四号に係る届出にあつては銀行業の一部の廃止に係る届出を除く" en "for a notification under item (iv) of that paragraph, excluding a notification of discontinuation of part of the banking business"]
 def «第五十条_第四号に係る届出の事由» (w : «第五十条の事実») («事由» : Ref «第四十九条第一項の事由») : Prop :=
   «第四十九条第一項第四号該当» w.«to第四十九条の事実» «事由» ∧
   (w.«第四十九条第一項_事由の種類» «事由» = .«銀行業の廃止» →
@@ -83,12 +83,12 @@ instance (w : «第五十条の事実») («事由» : Ref «第四十九条第�
   unfold «第五十条_第四号に係る届出の事由»; infer_instance
 
 /-- 第五十条: 第四十九条第一項第三号から第六号までのいずれかに該当する（括弧書の限定による。）。 -/
-@[provision "50/1"]
+@[provision "50/1", term "第四十九条第一項第三号から第六号までのいずれかに該当" en "falls under any of items (iii) to (vi) of Article 49(1)"]
 def «第五十条_第三号から第六号までのいずれかに該当する» (w : «第五十条の事実»)
     («事由» : Ref «第四十九条第一項の事由») : Prop :=
   «第五十条_第三号に係る届出の事由» w «事由» ∨ «第五十条_第四号に係る届出の事由» w «事由» ∨
-  «第四十九条第一項第五号該当» w.«to第四十九条の事実» «事由» ∨
-  «第四十九条第一項第六号該当» w.«to第四十九条の事実» «事由»
+  w.«第四十九条第一項_事由の種類» «事由» = .«銀行業に係る免許の取消し» ∨
+  w.«第四十九条第一項_事由の種類» «事由» = .«破産手続開始の決定»
 
 instance (w : «第五十条の事実») («事由» : Ref «第四十九条第一項の事由») :
     Decidable («第五十条_第三号から第六号までのいずれかに該当する» w «事由») := by
@@ -96,7 +96,7 @@ instance (w : «第五十条の事実») («事由» : Ref «第四十九条第�
 
 /-- 第五十条: 同項（第四十九条第一項）の規定による届出があつた（外国銀行支店を有する外国銀行に生じた事由について、
 判断の日までに届け出た。）。 -/
-@[provision "50/1"]
+@[provision "50/1", term "同項の規定による届出" en "notification under that paragraph (made by the date of judgment)"]
 def «第五十条_同項の規定による届出があつた» («判断の日» : Date) (w : «第五十条の事実»)
     («外国銀行» : Ref «民法».«人») («事由» : Ref «第四十九条第一項の事由») : Prop :=
   «外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -111,7 +111,7 @@ instance («判断の日» : Date) (w : «第五十条の事実») («外国銀�
 
 /-- 第五十条: その事由について、第四十九条第一項第三号から第六号までのいずれかに該当して同項の規定による届出が
 あつたため、当該外国銀行に対する第四条第一項の免許が効力を失う。 -/
-@[provision "50/1"]
+@[provision "50/1", term "第四十九条第一項第三号から第六号までのいずれかに該当して同項の規定による届出（同項第三号に係る届出にあつては当該合併後当該外国銀行支店に係る外国銀行が消滅することとなる合併、当該外国銀行支店に係る事業の全部を承継させることとなる会社分割及び事業の全部の譲渡に係る届出に限るものとし、同項第四号に係る届出にあつては銀行業の一部の廃止に係る届出を除く。）があつた" en "a notification under Article 49(1) has been made, falling under any of items (iii) to (vi) of that paragraph (with the limitations in parentheses)"]
 def «第五十条_事由により免許が効力を失う» («判断の日» : Date) (w : «第五十条の事実»)
     («外国銀行» : Ref «民法».«人») («事由» : Ref «第四十九条第一項の事由») : Prop :=
   «第五十条_同項の規定による届出があつた» «判断の日» w «外国銀行» «事由» ∧
@@ -125,7 +125,7 @@ instance («判断の日» : Date) (w : «第五十条の事実») («外国銀�
 /-- 第五十条: 第四十九条第一項第三号から第六号までのいずれかに該当して同項の規定による届出があつたときは、当該届出を
 した外国銀行支店に係る外国銀行に対する第四条第一項の内閣総理大臣の免許は、効力を失う（その外国銀行に生じた事由の
 いずれかについて、判断の日までに）。 -/
-@[provision "50/1", term "免許は、効力を失う" en "the licence of the foreign bank lapses"]
+@[provision "50/1", term "第四十九条第一項第三号から第六号までのいずれかに該当して同項の規定による届出（同項第三号に係る届出にあつては当該合併後当該外国銀行支店に係る外国銀行が消滅することとなる合併、当該外国銀行支店に係る事業の全部を承継させることとなる会社分割及び事業の全部の譲渡に係る届出に限るものとし、同項第四号に係る届出にあつては銀行業の一部の廃止に係る届出を除く。）があつたときは、当該届出をした外国銀行支店に係る外国銀行に対する第四条第一項の内閣総理大臣の免許は、効力を失う" en "when a notification under Article 49(1) has been made falling under any of items (iii) to (vi), the Prime Minister's licence under Article 4(1) granted to the foreign bank of the notifying foreign bank branch lapses"]
 def «第五十条_外国銀行に対する免許が効力を失う» («判断の日» : Date) (w : «第五十条の事実»)
     («外国銀行» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«外国銀行に生じた事由» «外国銀行», «第五十条_事由により免許が効力を失う» «判断の日» w «外国銀行» e

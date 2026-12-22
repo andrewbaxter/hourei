@@ -45,7 +45,6 @@ def «持株世界» («dがH» : Bool := false) : «第四条の二の二の事
     «相手方の法人等» := fun r =>
       if r = «MがHを» ∨ r = «DがHを» then «H» else if r = «MがNを» then «N» else if r = «HがEを» then «E»
       else if r = «HがGに影響» then «G» else «R»
-    «特定関係者の判断に関係する者» := fun _ => [«P», «D», «M»]
     «組合その他これらに準ずる事業体である» := fun _ => false }
 
 def «本» : «第四条の二の二の事実» := «持株世界»

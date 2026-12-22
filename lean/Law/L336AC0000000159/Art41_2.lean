@@ -45,12 +45,13 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 第四十一条の二 -/
 
 /-- 第四十一条の二: 内閣総理大臣が経済産業大臣に対してする一の資料の提供、説明その他必要な協力の求め。 -/
-@[provision "41_2/1", entity]
+@[provision "41_2/1", term "資料の提供、説明その他必要な協力を求める" en "request for the provision of materials, explanations or other necessary cooperation", entity]
 structure «第四十一条の二の求め» where
   deriving Repr, DecidableEq
 
 /-- 第四十一条の二: 求めによりその利益の保護を図る者（その者を定める実体で示す。）。 -/
-@[provision "41_2/1"]
+@[provision "41_2/1", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者"
+    en "users, purchasers or service recipients, or recipients of designated services"]
 inductive «第四十一条の二の保護の対象» where
   /-- カード等の交付又は付与を受けた者（利用者に当たるかは第二条第三項第一号で判断する。）。 -/
   | «カード等の交付又は付与を受けた者» («交付又は付与» : Ref «カード等の交付又は付与»)
@@ -58,10 +59,11 @@ inductive «第四十一条の二の保護の対象» where
   | «購入者又は役務の提供を受ける者» («取引» : Ref «取引»)
   /-- 前払式の取引の相手方（その取引が指定役務の提供又はその取次ぎであるかは第二条第六項第二号で
   判断する。）。 -/
-  | «役務の提供を受ける者» («前払式の取引» : Ref «前払式の取引»)
-  /-- その他の者。 -/
-  | «その他の者»
+  | «指定役務の提供を受ける者» («前払式の取引» : Ref «前払式の取引»)
   deriving Repr, DecidableEq
+attribute [provision "41_2/1", term "利用者" en "user"] «割賦販売法».«第四十一条の二の保護の対象».«カード等の交付又は付与を受けた者»
+attribute [provision "41_2/1", term "購入者若しくは役務の提供を受ける者" en "purchaser or service recipient"] «割賦販売法».«第四十一条の二の保護の対象».«購入者又は役務の提供を受ける者»
+attribute [provision "41_2/1", term "指定役務の提供を受ける者" en "recipient of designated services"] «割賦販売法».«第四十一条の二の保護の対象».«指定役務の提供を受ける者»
 
 /-- 第四十一条の二の判断に必要な、求めに関する事実。利益の保護を図る者は第二条の事実で定まる。 -/
 @[provision "41_2/1", situation]
@@ -74,21 +76,22 @@ structure «第四十一条の二の求めの事実» extends «取引の事実�
   «保護の対象» : Ref «第四十一条の二の求め» → «第四十一条の二の保護の対象»
   /-- 内閣総理大臣が、その者の利益の保護を図るため必要があると認めたか（評価を要する。）。 -/
   «内閣総理大臣が必要があると認めた» : Ref «第四十一条の二の求め» → Bool
-attribute [provision "41_2/1", term "協力を求める" actor "内閣総理大臣" paraphrase "資料の提供、説明その他必要な協力を求めることができる" en "organ that made the request for cooperation"] «割賦販売法».«第四十一条の二の求めの事実».«求めをした行政機関»
-attribute [provision "41_2/1", term "経済産業大臣に対し" paraphrase "経済産業大臣に対し、資料の提供、説明その他必要な協力を求める" en "organ to which the request is made"] «割賦販売法».«第四十一条の二の求めの事実».«求めを受けた行政機関»
-attribute [provision "41_2/1", term "利益の保護を図る者" paraphrase "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図る" en "persons whose interests are to be protected"] «割賦販売法».«第四十一条の二の求めの事実».«保護の対象»
+attribute [provision "41_2/1", term "協力を求める" actor "内閣総理大臣" en "organ that made the request for cooperation"] «割賦販売法».«第四十一条の二の求めの事実».«求めをした行政機関»
+attribute [provision "41_2/1", term "経済産業大臣に対し" en "organ to which the request is made"] «割賦販売法».«第四十一条の二の求めの事実».«求めを受けた行政機関»
+attribute [provision "41_2/1", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図るため必要があると認めるとき" actor "内閣総理大臣" en "when deemed necessary for protecting the interests of users, purchasers or service recipients, or recipients of designated services" status "open"] «割賦販売法».«第四十一条の二の求めの事実».«内閣総理大臣が必要があると認めた»
+attribute [provision "41_2/1", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益" en "the interests of users, purchasers or service recipients, or recipients of designated services (whose interests the request protects)"] «割賦販売法».«第四十一条の二の求めの事実».«保護の対象»
 
 /-- 第四十一条の二: 利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者
 （その求めにより利益の保護を図る者が、そのいずれかである。）。 -/
-@[provision "41_2/1"]
+@[provision "41_2/1", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図る"
+    en "protect the interests of users, purchasers or service recipients, or recipients of designated services"]
 def «第四十一条の二_利用者又は購入者等» (w : «第四十一条の二の求めの事実»)
     («求め» : Ref «第四十一条の二の求め») : Prop :=
   match w.«保護の対象» «求め» with
   | .«カード等の交付又は付与を受けた者» k =>
     «第三項の利用者» w.«toカード等の交付の事実» (w.«交付又は付与を受けた者» k) k
   | .«購入者又は役務の提供を受ける者» _ => True
-  | .«役務の提供を受ける者» x => «第六項第二号» w.«to前払式の取引の事実» x
-  | .«その他の者» => False
+  | .«指定役務の提供を受ける者» x => «第六項第二号» w.«to前払式の取引の事実» x
 
 instance (w : «第四十一条の二の求めの事実») (x : Ref «第四十一条の二の求め») :
     Decidable («第四十一条の二_利用者又は購入者等» w x) := by
@@ -96,9 +99,9 @@ instance (w : «第四十一条の二の求めの事実») (x : Ref «第四十�
 
 /-- 第四十一条の二: 内閣総理大臣が、それらの者の利益の保護を図るため必要があると認めるとき（評価を
 要する概念）。 -/
-@[provision "41_2/1", term "利益の保護を図るため必要があると認めるとき" context "第四十一条の二"
+@[provision "41_2/1", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図るため必要があると認めるとき"
     actor "内閣総理大臣"
-    en "when deemed necessary for protecting the interests (Article 41-2)" status "open"]
+    en "when deemed necessary for protecting the interests of users, purchasers or service recipients, or recipients of designated services" status "open"]
 def «第四十一条の二_必要があると認める» (w : «第四十一条の二の求めの事実»)
     («求め» : Ref «第四十一条の二の求め») : Prop :=
   w.«内閣総理大臣が必要があると認めた» «求め» = true
@@ -110,7 +113,8 @@ instance (w : «第四十一条の二の求めの事実») (x : Ref «第四十�
 /-- 第四十一条の二: 内閣総理大臣は、利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を
 受ける者の利益の保護を図るため必要があると認めるときは、経済産業大臣に対し、資料の提供、説明その他必要な
 協力を求めることができる。 -/
-@[provision "41_2/1", term "内閣総理大臣への資料提供等" paraphrase "資料の提供、説明その他必要な協力を求めることができる" en "provision of materials, etc. to the Prime Minister"]
+@[provision "41_2/1", term "内閣総理大臣は、利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益の保護を図るため必要があると認めるときは、経済産業大臣に対し、資料の提供、説明その他必要な協力を求めることができる"
+    en "the Prime Minister may, when deeming it necessary for protecting the interests of users, purchasers or service recipients, or recipients of designated services, request the Minister of Economy, Trade and Industry to provide materials, explanations or other necessary cooperation"]
 def «第四十一条の二_協力を求めることができる» (w : «第四十一条の二の求めの事実»)
     («求め» : Ref «第四十一条の二の求め») : Prop :=
   w.«求めをした行政機関» «求め» = «内閣法».«内閣総理大臣» ∧

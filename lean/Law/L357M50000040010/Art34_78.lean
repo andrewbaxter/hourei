@@ -21,19 +21,18 @@ import Law.L356AC0000000059.Art52_80
   同条第二項の委任のうち提出期日（事業年度経過後三月以内）と様式（別紙様式第二十四号。記載事項とその他必要な
   事項）に答える（`defines` 属性）。
 * 「事業年度経過後三月以内」は当該事業年度の末日から起算する（`Period.lastDay`）。
-* 提出先・承認申請書の提出先・承認をした者・審査をする者は行政機関（`Ref «国家行政組織法».«行政機関»`）であり、
-  本条が名指す金融庁長官は `«金融庁設置法».«金融庁長官»` である（旧符号化は第五条の `«金融庁長官等の別»` の列挙で
-  問うた。）。本条は提出先を金融庁長官と定めるので、第一項・第二項・第四項の義務は金融庁長官に対して負い、
-  第五項の審査は金融庁長官が申請をした指定紛争解決機関に対して負う。
+* 本条が名指す金融庁長官は `«金融庁設置法».«金融庁長官»` である。報告書・承認申請書を金融庁長官に提出したかは
+  報告書・申請の事実（Bool）であり、承認を受けた日は金融庁長官の承認を受けた日である（旧符号化は提出先・承認を
+  した行政機関を問うた。）。第一項・第二項・第四項の義務は金融庁長官に対して負い、第五項の審査は金融庁長官が
+  申請をした指定紛争解決機関に対して負う。
 * 別紙様式第二十四号は本文データがないので、その様式により作成したかを報告書の事実とする。
-* 第二項の添付書類は書類の別の列挙で問う。「これらに準ずるもの」は判断を要する事項（`status "open"`）とする。
-  添付の義務は報告書の提出義務と同じ期限とする。
+* 第二項の添付書類は書類の別の列挙で問う。「これらに準ずるもの」は列挙の構成子で、添付したものがそれに当たるか
+  は判断を要する事項（`status "open"`）である。添付の義務は報告書の提出義務と同じ期限とする。
 * 延期の承認の申請は実体 `«第三十四条の七十八の延期の承認の申請»` であり、報告書について承認を受けようとするとき
-  に、その報告書についての申請をすべて挙げる。申請書の提出先・提出した日・理由書の添付、審査したか、承認を受けた
-  日・承認をした行政機関・延期された期限は申請の事実である（旧符号化は承認を受けようとするかの列挙の構成子に
-  一の承認の記録を持たせていた。）。「やむを得ない理由」は判断を要する事項とし、報告書の事実とする。承認は
-  第一項の期間の末日まで（あらかじめ）に受けたときに限り効力を持ち、提出の期限は承認により延期された期限となる
-  （承認を受けた申請が二以上あるときは、挙げた順で最初のもの）。
+  に、その報告書についての承認申請書をすべて挙げる。金融庁長官に提出したか・提出した日・理由書の添付、審査したか、
+  承認を受けた日・延期された期限は申請の事実である。「やむを得ない理由」は判断を要する事項とし、報告書の事実と
+  する。承認は第一項に規定する期間の末日まで（あらかじめ）に受けたときに限り効力を持ち、提出の期限は承認により
+  延期された期限となる（承認を受けた申請が二以上あるときは、挙げた順で最初のもの）。
 * 第四項の承認申請書の提出は承認を受けるべき第一項の期間の末日に対する `Deadline.inAdvanceOf`、第五項の
   審査は期限の定めがないので `.continuing` とし、金融庁長官に提出された申請ごとに生ずる。
 -/
@@ -44,10 +43,12 @@ namespace «銀行法施行規則»
 
 instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省令" "銀行法施行規則"
 
+
 /-! ## 事実 -/
 
 /-- 第二項: 報告書に添付した書類の別。 -/
-@[provision "34_78/2"]
+@[provision "34_78/2", term "財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに準ずるもの"
+    en "inventory of assets, balance sheet and statement of income and expenditure or profit and loss statement, or documents equivalent thereto"]
 inductive «第三十四条の七十八_添付書類の別» where
   /-- 財産目録。 -/
   | «財産目録»
@@ -57,77 +58,73 @@ inductive «第三十四条の七十八_添付書類の別» where
   | «収支計算書»
   /-- 損益計算書。 -/
   | «損益計算書»
-  /-- 財産目録、貸借対照表及び収支計算書若しくは損益計算書に準ずるものとして添付したもの。 -/
-  | «これらに準ずるものとして添付したもの»
+  /-- 財産目録、貸借対照表及び収支計算書若しくは損益計算書に準ずるもの（判断を要する。）。 -/
+  | «これらに準ずるもの»
   deriving Repr, DecidableEq
+attribute [provision "34_78/2", term "財産目録" en "inventory of assets"] «銀行法施行規則».«第三十四条の七十八_添付書類の別».«財産目録»
+attribute [provision "34_78/2", term "貸借対照表" en "balance sheet"] «銀行法施行規則».«第三十四条の七十八_添付書類の別».«貸借対照表»
+attribute [provision "34_78/2", term "収支計算書" en "statement of income and expenditure"] «銀行法施行規則».«第三十四条の七十八_添付書類の別».«収支計算書»
+attribute [provision "34_78/2", term "損益計算書" en "profit and loss statement"] «銀行法施行規則».«第三十四条の七十八_添付書類の別».«損益計算書»
+attribute [provision "34_78/2", term "これらに準ずるもの" en "documents equivalent thereto" status "open"] «銀行法施行規則».«第三十四条の七十八_添付書類の別».«これらに準ずるもの»
 
-/-- 第三項〜第五項: 報告書の提出の延期の承認の一の申請（承認申請書の提出）。 -/
-@[provision "34_78/3", entity]
+/-- 第四項・第五項: 報告書の提出の延期の承認の一の申請（承認申請書の提出）。 -/
+@[provision "34_78/5", term "承認の申請" en "application for approval", entity]
 structure «第三十四条の七十八の延期の承認の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項〜第五項の判断に必要な、紛争解決等業務に関する報告書の作成・提出と提出の延期の承認に関する事実。
 報告書を作成する機関と提出した日は法第五十二条の八十の事実による。 -/
-@[provision "34_78/1", situation]
+@[provision "34_78", situation]
 structure «第三十四条の七十八の事実» extends «第五十二条の八十の報告書の事実» where
-  /-- 第一項: その報告書に係る事業年度の末日。 -/
+  /-- 第一項: その報告書に係る事業年度が経過した日（事業年度の末日）。 -/
   «第三十四条の七十八_事業年度の末日» : Ref «紛争解決等業務に関する報告書» → Date
   /-- 第一項: その報告書を別紙様式第二十四号により作成したか（様式は本文データなし）。 -/
   «第三十四条の七十八_別紙様式第二十四号により作成した» : Ref «紛争解決等業務に関する報告書» → Bool
-  /-- 第一項: その報告書を提出した先（提出していなければ none）。 -/
-  «第三十四条の七十八_報告書を提出した先» :
-    Ref «紛争解決等業務に関する報告書» → Option (Ref «国家行政組織法».«行政機関»)
-  /-- 第二項: その報告書に添付した書類。 -/
+  /-- 第一項: その報告書を金融庁長官に提出したか（提出した日は法第五十二条の八十の事実による。）。 -/
+  «第三十四条の七十八_報告書を金融庁長官に提出した» : Ref «紛争解決等業務に関する報告書» → Bool
+  /-- 第二項: その報告書に添付した書類（これらに準ずるものは、準ずるものと認められるものに限つて挙げる。）。 -/
   «第三十四条の七十八_添付した書類» : Ref «紛争解決等業務に関する報告書» → List «第三十四条の七十八_添付書類の別»
   /-- 第二項: 添付した書類が最終事業年度に係るものであるか。 -/
   «第三十四条の七十八_添付書類が最終事業年度に係る» : Ref «紛争解決等業務に関する報告書» → Bool
-  /-- 第二項: これらに準ずるものとして添付したものが、財産目録、貸借対照表及び収支計算書若しくは損益計算書に
-  準ずるものであるか（判断を要する。準ずるものとして添付したものがある場合に限つて問う。）。 -/
-  «第三十四条の七十八_添付したものがこれらに準ずるものである» : Ref «紛争解決等業務に関する報告書» → Bool
   /-- 第三項: やむを得ない理由によりその報告書を第一項に規定する期間内に提出をすることができないか（判断を
   要する。）。 -/
   «第三十四条の七十八_やむを得ない理由により期間内に提出できない» : Ref «紛争解決等業務に関する報告書» → Bool
-  /-- 第三項・第四項: その報告書の提出の延期について金融庁長官の承認を受けようとするか。 -/
+  /-- 第四項: その報告書の提出の延期について前項の規定による承認を受けようとするか。 -/
   «第三十四条の七十八_延期の承認を受けようとする» : Ref «紛争解決等業務に関する報告書» → Bool
-  /-- 第四項: その報告書の提出の延期の承認の申請（すべてを挙げる。承認を受けようとする場合に限つて問う。）。 -/
+  /-- 第四項: その報告書の提出の延期の承認申請書（すべてを挙げる。承認を受けようとする場合に限つて問う。）。 -/
   «第三十四条の七十八_延期の承認の申請の一覧» :
     Ref «紛争解決等業務に関する報告書» → List (Ref «第三十四条の七十八の延期の承認の申請»)
-  /-- 第四項: その承認申請書を提出した先。 -/
-  «第三十四条の七十八_承認申請書を提出した先» :
-    Ref «第三十四条の七十八の延期の承認の申請» → Ref «国家行政組織法».«行政機関»
-  /-- 第四項: その承認申請書を提出した日。 -/
-  «第三十四条の七十八_承認申請書を提出した日» : Ref «第三十四条の七十八の延期の承認の申請» → Date
+  /-- 第四項: その承認申請書を金融庁長官に提出した日（金融庁長官に提出していなければ none）。 -/
+  «第三十四条の七十八_承認申請書を提出した日» : Ref «第三十四条の七十八の延期の承認の申請» → Option Date
   /-- 第四項: その承認申請書に理由書を添付したか。 -/
   «第三十四条の七十八_承認申請書に理由書を添付した» : Ref «第三十四条の七十八の延期の承認の申請» → Bool
   /-- 第五項: その申請について、提出の延期をすることについてやむを得ないと認められる理由があるかどうかを
   審査したか。 -/
   «第三十四条の七十八_延期の理由を審査した» : Ref «第三十四条の七十八の延期の承認の申請» → Bool
-  /-- 第三項: その申請について承認を受けた日（承認を受けていなければ none）。 -/
+  /-- 第三項: その申請について金融庁長官の承認を受けた日（承認を受けていなければ none）。 -/
   «第三十四条の七十八_延期の承認を受けた日» : Ref «第三十四条の七十八の延期の承認の申請» → Option Date
-  /-- 第三項: その申請について承認をした行政機関（承認を受けた場合に限つて問う。）。 -/
-  «第三十四条の七十八_延期を承認した行政機関» :
-    Ref «第三十四条の七十八の延期の承認の申請» → Ref «国家行政組織法».«行政機関»
   /-- 第三項: 承認により延期された提出の期限（承認の内容。承認を受けた場合に限つて問う。）。 -/
   «第三十四条の七十八_承認により延期された提出の期限» : Ref «第三十四条の七十八の延期の承認の申請» → Date
-attribute [provision "34_78/1", term "事業年度の末日" paraphrase "事業年度経過後三月以内" en "last day of the business year"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_事業年度の末日»
-attribute [provision "34_78/1", term "報告書の提出先" paraphrase "金融庁長官に提出しなければならない" en "authority to which the report was submitted"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_報告書を提出した先»
-attribute [provision "34_78/2", term "報告書に添付した書類" paraphrase "最終事業年度に係る財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに準ずるもの" en "documents attached to the report"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_添付した書類»
+attribute [provision "34_78/1", term "事業年度経過" en "the business year has elapsed"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_事業年度の末日»
+attribute [provision "34_78/1", term "別紙様式第二十四号により作成し" en "prepared using Appended Form No. 24"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_別紙様式第二十四号により作成した»
+attribute [provision "34_78/1", term "金融庁長官に提出" en "submitted to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_報告書を金融庁長官に提出した»
+attribute [provision "34_78/2", term "財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに準ずるものを添付" en "attached an inventory of assets, balance sheet and statement of income and expenditure or profit and loss statement, or documents equivalent thereto"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_添付した書類»
 attribute [provision "34_78/2", term "最終事業年度に係る" en "relates to the most recent business year"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_添付書類が最終事業年度に係る»
-attribute [provision "34_78/3", term "提出の延期の承認" paraphrase "金融庁長官の承認を受けて、当該提出を延期する" en "approval of postponement of submission"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認を受けようとする»
-attribute [provision "34_78/4", term "承認の申請" paraphrase "承認申請書に理由書を添付して金融庁長官に提出" en "applications for approval of postponement"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認の申請の一覧»
-attribute [provision "34_78/4", term "承認申請書の提出先" paraphrase "承認申請書に理由書を添付して金融庁長官に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認申請書を提出した先»
-attribute [provision "34_78/4", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官に提出" en "date of submission of the application for approval"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認申請書を提出した日»
-attribute [provision "34_78/4", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認申請書に理由書を添付した»
-attribute [provision "34_78/5", term "提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" actor "金融庁長官" en "has had it examined whether there are unavoidable reasons for the postponement"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の理由を審査した»
-attribute [provision "34_78/3", term "承認をした者" paraphrase "金融庁長官の承認を受けて" en "person who granted the approval"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期を承認した行政機関»
-attribute [provision "34_78/3", term "承認を受けた日" paraphrase "金融庁長官の承認を受けて" en "date on which the approval was received"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認を受けた日»
-attribute [provision "34_78/3", term "延期された提出の期限" paraphrase "当該提出を延期することができる" en "postponed deadline for submission"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認により延期された提出の期限»
+attribute [provision "34_78/3", term "やむを得ない理由により第一項に規定する期間内に同項の報告書の提出をすることができない" en "cannot submit the report within the period prescribed in paragraph 1 due to unavoidable reasons" status "open"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_やむを得ない理由により期間内に提出できない»
+attribute [provision "34_78/4", term "前項の規定による承認を受けようとする" en "seeks the approval under the preceding paragraph"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認を受けようとする»
+attribute [provision "34_78/4", term "承認申請書" en "written applications for approval"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認の申請の一覧»
+attribute [provision "34_78/4", term "金融庁長官に提出" en "date of submission to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認申請書を提出した日»
+attribute [provision "34_78/4", term "承認申請書に理由書を添付" en "attached a statement of reasons to the written application for approval"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認申請書に理由書を添付した»
+attribute [provision "34_78/5", term "当該申請をした指定紛争解決機関が第三項の規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" actor "金融庁長官" en "examines whether there are reasons deemed unavoidable for the designated dispute resolution organization that made the application to postpone the submission under paragraph 3"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の理由を審査した»
+attribute [provision "34_78/3", term "金融庁長官の承認を受け" en "received the approval of the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_延期の承認を受けた日»
+attribute [provision "34_78/3", term "当該提出を延期" en "postpone the submission"] «銀行法施行規則».«第三十四条の七十八の事実».«第三十四条の七十八_承認により延期された提出の期限»
 
 /-! ## 第一項 期間 -/
 
-/-- 第一項: 報告書を作成する機関が指定紛争解決機関であり、法第五十二条の八十第一項の報告書の提出義務が
-生ずる。 -/
-@[provision "34_78/1"]
+/-- 第一項: 法第五十二条の八十第一項の規定による指定紛争解決機関が作成すべき紛争解決等業務に関する報告書である
+（報告書を作成する機関が指定紛争解決機関であり、同項の報告書の提出義務が生ずる。）。 -/
+@[provision "34_78/1", term "法第五十二条の八十第一項の規定による指定紛争解決機関が作成すべき紛争解決等業務に関する報告書"
+    en "report on dispute resolution services to be prepared by a designated dispute resolution organization under Article 52-80(1) of the Act"]
 def «第三十四条の七十八_法第五十二条の八十第一項の報告書を提出すべき» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   («第五十二条の八十第一項の報告書の提出義務» w.«to第五十二条の八十の報告書の事実» «指定紛争解決機関» «報告書»).isSome
@@ -137,22 +134,17 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
     Decidable («第三十四条の七十八_法第五十二条の八十第一項の報告書を提出すべき» w p r) := by
   unfold «第三十四条の七十八_法第五十二条の八十第一項の報告書を提出すべき»; infer_instance
 
-/-- 第一項: 報告書の提出の期間（事業年度経過後三月以内）。 -/
-@[provision "34_78/1", term "事業年度経過後三月以内" context "紛争解決等業務に関する報告書"
-    en "within three months after the end of the business year (report on dispute resolution services)"]
-def «第三十四条の七十八第一項の提出期間» : Period := .months 3
-
-/-- 第一項に規定する期間の末日（事業年度経過後三月の末日）。 -/
-@[provision "34_78/1"]
+/-- 第三項: 第一項に規定する期間（事業年度経過後三月以内）の末日。事業年度の末日から起算する。 -/
+@[provision "34_78/3", term "第一項に規定する期間" en "the period prescribed in paragraph 1"]
 def «第三十四条の七十八第一項の期間の末日» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Date :=
-  Period.lastDay (w.«第三十四条の七十八_事業年度の末日» «報告書») «第三十四条の七十八第一項の提出期間»
+  Period.lastDay (w.«第三十四条の七十八_事業年度の末日» «報告書») (.months 3)
 
 /-! ## 第三項 延期 -/
 
 /-- 第三項: やむを得ない理由により第一項に規定する期間内に報告書の提出をすることができない（判断を要する。）。 -/
-@[provision "34_78/3", term "やむを得ない理由" context "紛争解決等業務に関する報告書の提出の延期"
-    en "unavoidable reason (postponement of the report on dispute resolution services)" status "open"]
+@[provision "34_78/3", term "やむを得ない理由により第一項に規定する期間内に同項の報告書の提出をすることができない"
+    en "cannot submit the report within the period prescribed in paragraph 1 due to unavoidable reasons" status "open"]
 def «第三十四条の七十八_提出できないやむを得ない理由» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   w.«第三十四条の七十八_やむを得ない理由により期間内に提出できない» «報告書» = true
@@ -161,14 +153,12 @@ instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決�
     Decidable («第三十四条の七十八_提出できないやむを得ない理由» w r) := by
   unfold «第三十四条の七十八_提出できないやむを得ない理由»; infer_instance
 
-/-- 第三項: 報告書についての一の申請により、やむを得ない理由がある場合に、あらかじめ（第一項の期間の末日までに）
-金融庁長官の承認を受けた。 -/
-@[provision "34_78/3"]
+/-- 第三項: 報告書についての一の申請により、あらかじめ（第一項に規定する期間の末日までに）金融庁長官の承認を
+受けた。 -/
+@[provision "34_78/3", term "あらかじめ金融庁長官の承認を受け" en "received the approval of the Commissioner in advance"]
 def «第三十四条の七十八_あらかじめ承認を受けた申請» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») (a : Ref «第三十四条の七十八の延期の承認の申請») : Prop :=
-  «第三十四条の七十八_提出できないやむを得ない理由» w «報告書» ∧
   ∃ d ∈ (w.«第三十四条の七十八_延期の承認を受けた日» a).toList,
-    w.«第三十四条の七十八_延期を承認した行政機関» a = «金融庁設置法».«金融庁長官» ∧
     (Deadline.inAdvanceOf («第三十四条の七十八第一項の期間の末日» w «報告書»)).metBy d false = true
 
 instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決等業務に関する報告書»)
@@ -179,11 +169,13 @@ instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決�
 /-- 第三項: 指定紛争解決機関は、やむを得ない理由により第一項に規定する期間内に同項の報告書の提出をすることが
 できない場合には、あらかじめ（同項の期間の末日までに）金融庁長官の承認を受けて、当該提出を延期することが
 できる。延期が認められる。 -/
-@[provision "34_78/3", term "紛争解決等業務に関する報告書の提出の延期" paraphrase "当該提出を延期することができる" en "postponement of submission of the report on dispute resolution services"]
+@[provision "34_78/3", term "指定紛争解決機関は、やむを得ない理由により第一項に規定する期間内に同項の報告書の提出をすることができない場合には、あらかじめ金融庁長官の承認を受けて、当該提出を延期することができる"
+    en "a designated dispute resolution organization that cannot submit the report within the period prescribed in paragraph 1 due to unavoidable reasons may postpone the submission with the prior approval of the Commissioner"]
 def «第三十四条の七十八第三項の延期が認められる» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
   w.«第五十二条の八十_報告書を作成する機関» «報告書» = «指定紛争解決機関» ∧
+  «第三十四条の七十八_提出できないやむを得ない理由» w «報告書» ∧
   w.«第三十四条の七十八_延期の承認を受けようとする» «報告書» = true ∧
   ∃ a ∈ w.«第三十四条の七十八_延期の承認の申請の一覧» «報告書»,
     «第三十四条の七十八_あらかじめ承認を受けた申請» w «報告書» a
@@ -196,7 +188,8 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 
 /-- 第一項・第三項: 報告書の提出の期限。事業年度経過後三月以内（その期間の末日）、ただし報告書を作成する機関に
 第三項の延期が認められるときは承認により延期された期限（挙げた順で最初に承認を受けた申請によるもの）。 -/
-@[provision "34_78/1", defines «銀行法».«第五十二条の八十第二項の提出期日»]
+@[provision "34_78/1", term "事業年度経過後三月以内" en "within three months after the end of the business year",
+    defines «銀行法».«第五十二条の八十第二項の提出期日»]
 def «第三十四条の七十八の提出の期限» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Date :=
   if «第三十四条の七十八第三項の延期が認められる» w (w.«第五十二条の八十_報告書を作成する機関» «報告書») «報告書» then
@@ -207,8 +200,8 @@ def «第三十四条の七十八の提出の期限» (w : «第三十四条の�
   else «第三十四条の七十八第一項の期間の末日» w «報告書»
 
 /-- 第一項: 報告書は、別紙様式第二十四号により作成する（様式の内容は本文データなし）。 -/
-@[provision "34_78/1", term "別紙様式第二十四号" context "紛争解決等業務に関する報告書"
-    en "Appended Form No. 24 (report on dispute resolution services)", defines «銀行法».«第五十二条の八十第二項のその他必要な事項に従う», «銀行法».«第五十二条の八十第二項の記載事項を記載した»]
+@[provision "34_78/1", term "別紙様式第二十四号により作成し" en "prepared using Appended Form No. 24",
+    defines «銀行法».«第五十二条の八十第二項のその他必要な事項に従う», «銀行法».«第五十二条の八十第二項の記載事項を記載した»]
 def «第三十四条の七十八_別紙様式第二十四号による» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   w.«第三十四条の七十八_別紙様式第二十四号により作成した» «報告書» = true
@@ -220,7 +213,8 @@ instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決�
 /-- 第一項: 法第五十二条の八十第一項の規定による指定紛争解決機関が作成すべき紛争解決等業務に関する報告書は、
 別紙様式第二十四号により作成し、事業年度経過後三月以内（第三項の延期が認められるときは延期された期限まで）に
 金融庁長官に提出しなければならない（指定紛争解決機関が金融庁長官に対して負う。）。 -/
-@[provision "34_78/1", term "紛争解決等業務に関する報告書の金融庁長官への提出" paraphrase "事業年度経過後三月以内に金融庁長官に提出しなければならない" en "submission of the report on dispute resolution services to the Commissioner"]
+@[provision "34_78/1", term "法第五十二条の八十第一項の規定による指定紛争解決機関が作成すべき紛争解決等業務に関する報告書は、別紙様式第二十四号により作成し、事業年度経過後三月以内に金融庁長官に提出しなければならない"
+    en "the report on dispute resolution services to be prepared by a designated dispute resolution organization under Article 52-80(1) of the Act must be prepared using Appended Form No. 24 and submitted to the Commissioner within three months after the end of the business year"]
 def «第三十四条の七十八第一項の提出義務» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -237,7 +231,7 @@ def «第三十四条の七十八第一項の提出義務を満たす» (w : «�
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   ∀ d ∈ («第三十四条の七十八第一項の提出義務» w «指定紛争解決機関» «報告書»).toList,
     «第三十四条の七十八_別紙様式第二十四号による» w «報告書» ∧
-    w.«第三十四条の七十八_報告書を提出した先» «報告書» = some «金融庁設置法».«金融庁長官» ∧
+    w.«第三十四条の七十八_報告書を金融庁長官に提出した» «報告書» = true ∧
     ∃ f ∈ (w.«第五十二条の八十_報告書を内閣総理大臣に提出した日» «報告書»).toList,
       d.deadline.metBy f false = true
 
@@ -247,47 +241,27 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 
 /-! ## 第二項 添付書類 -/
 
-/-- 第二項: 財産目録、貸借対照表及び収支計算書若しくは損益計算書に準ずるもの（判断を要する。）。 -/
-@[provision "34_78/2", term "財産目録、貸借対照表及び収支計算書若しくは損益計算書に準ずるもの" paraphrase "これらに準ずるもの" en "documents equivalent to an inventory of assets, balance sheet and statement of income and expenditure or profit and loss statement" status "open"]
-def «第三十四条の七十八_これらに準ずるもの» (w : «第三十四条の七十八の事実»)
-    («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
-  w.«第三十四条の七十八_添付したものがこれらに準ずるものである» «報告書» = true
-
-instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決等業務に関する報告書») :
-    Decidable («第三十四条の七十八_これらに準ずるもの» w r) := by
-  unfold «第三十四条の七十八_これらに準ずるもの»; infer_instance
-
-/-- 第二項: 最終事業年度に係る財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに準ずるものを
-添付した。 -/
-@[provision "34_78/2"]
-def «第三十四条の七十八第二項の書類を添付した» (w : «第三十四条の七十八の事実»)
-    («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
-  w.«第三十四条の七十八_添付書類が最終事業年度に係る» «報告書» = true ∧
-  ((.«財産目録» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∧
-      .«貸借対照表» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∧
-      (.«収支計算書» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∨
-        .«損益計算書» ∈ w.«第三十四条の七十八_添付した書類» «報告書»)) ∨
-    (.«これらに準ずるものとして添付したもの» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∧
-      «第三十四条の七十八_これらに準ずるもの» w «報告書»))
-
-instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決等業務に関する報告書») :
-    Decidable («第三十四条の七十八第二項の書類を添付した» w r) := by
-  unfold «第三十四条の七十八第二項の書類を添付した»; infer_instance
-
 /-- 第二項: 前項の報告書には、最終事業年度に係る財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに
 準ずるものを添付しなければならない。報告書の提出と同じ期限で、金融庁長官に対して負う。 -/
-@[provision "34_78/2", term "紛争解決等業務に関する報告書の添付書類" paraphrase "又はこれらに準ずるものを添付しなければならない" en "attachments to the report on dispute resolution services"]
+@[provision "34_78/2", term "前項の報告書には、最終事業年度に係る財産目録、貸借対照表及び収支計算書若しくは損益計算書又はこれらに準ずるものを添付しなければならない"
+    en "the report under the preceding paragraph must have attached an inventory of assets, balance sheet and statement of income and expenditure or profit and loss statement for the most recent business year, or documents equivalent thereto"]
 def «第三十四条の七十八第二項の添付義務» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第三十四条の七十八第一項の提出義務» w «指定紛争解決機関» «報告書»
 
-/-- 第二項の義務を満たす: 義務が生じていれば、所定の書類を添付した。 -/
+/-- 第二項の義務を満たす: 義務が生じていれば、最終事業年度に係る財産目録、貸借対照表及び収支計算書若しくは
+損益計算書又はこれらに準ずるものを添付した。 -/
 @[provision "34_78/2"]
 def «第三十四条の七十八第二項の添付義務を満たす» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   ∀ _d ∈ («第三十四条の七十八第二項の添付義務» w «指定紛争解決機関» «報告書»).toList,
-    «第三十四条の七十八第二項の書類を添付した» w «報告書»
+    w.«第三十四条の七十八_添付書類が最終事業年度に係る» «報告書» = true ∧
+    ((.«財産目録» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∧
+        .«貸借対照表» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∧
+        (.«収支計算書» ∈ w.«第三十四条の七十八_添付した書類» «報告書» ∨
+          .«損益計算書» ∈ w.«第三十四条の七十八_添付した書類» «報告書»)) ∨
+      .«これらに準ずるもの» ∈ w.«第三十四条の七十八_添付した書類» «報告書»)
 
 instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«人») (r : Ref «紛争解決等業務に関する報告書») :
     Decidable («第三十四条の七十八第二項の添付義務を満たす» w p r) := by
@@ -296,7 +270,8 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 /-! ## 第四項 承認申請書 -/
 
 /-- 第四項: 指定紛争解決機関が、その報告書について前項の規定による承認を受けようとする。 -/
-@[provision "34_78/4"]
+@[provision "34_78/4", term "指定紛争解決機関は、前項の規定による承認を受けようとする"
+    en "a designated dispute resolution organization seeks the approval under the preceding paragraph"]
 def «第三十四条の七十八第四項_承認を受けようとする» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
@@ -309,7 +284,8 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 
 /-- 第四項: 指定紛争解決機関は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁
 長官に提出しなければならない。承認を受けるべき第一項の期間の末日に先立つて（あらかじめ）提出する。 -/
-@[provision "34_78/4", term "紛争解決等業務に関する報告書の提出の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官に提出しなければならない" en "filing of the application for approval of postponement of the report on dispute resolution services"]
+@[provision "34_78/4", term "指定紛争解決機関は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官に提出しなければならない"
+    en "a designated dispute resolution organization seeking the approval under the preceding paragraph must submit a written application with a statement of reasons attached to the Commissioner"]
 def «第三十四条の七十八第四項の承認申請書の提出義務» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -318,26 +294,15 @@ def «第三十四条の七十八第四項の承認申請書の提出義務» (w
            deadline := .inAdvanceOf («第三十四条の七十八第一項の期間の末日» w «報告書») }
   else none
 
-/-- 第四項: 理由書を添付した承認申請書を、期限 `d` までに金融庁長官に提出した申請がある。 -/
-@[provision "34_78/4"]
-def «第三十四条の七十八第四項_承認申請書を提出した» (w : «第三十四条の七十八の事実»)
-    («報告書» : Ref «紛争解決等業務に関する報告書») (d : Deadline) : Prop :=
-  ∃ a ∈ w.«第三十四条の七十八_延期の承認の申請の一覧» «報告書»,
-    w.«第三十四条の七十八_承認申請書を提出した先» a = «金融庁設置法».«金融庁長官» ∧
-    w.«第三十四条の七十八_承認申請書に理由書を添付した» a = true ∧
-    d.metBy (w.«第三十四条の七十八_承認申請書を提出した日» a) false = true
-
-instance (w : «第三十四条の七十八の事実») (r : Ref «紛争解決等業務に関する報告書») (d : Deadline) :
-    Decidable («第三十四条の七十八第四項_承認申請書を提出した» w r d) := by
-  unfold «第三十四条の七十八第四項_承認申請書を提出した»; infer_instance
-
-/-- 第四項の義務を満たす: 理由書を添付した承認申請書を期限までに金融庁長官に提出した（義務が生じない場合を
-含む。）。 -/
+/-- 第四項の義務を満たす: 理由書を添付した承認申請書を期限までに金融庁長官に提出した申請がある（義務が生じない
+場合を含む。）。 -/
 @[provision "34_78/4"]
 def «第三十四条の七十八第四項の承認申請書の提出義務を満たす» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   ∀ d ∈ («第三十四条の七十八第四項の承認申請書の提出義務» w «指定紛争解決機関» «報告書»).toList,
-    «第三十四条の七十八第四項_承認申請書を提出した» w «報告書» d.deadline
+    ∃ a ∈ w.«第三十四条の七十八_延期の承認の申請の一覧» «報告書»,
+      w.«第三十四条の七十八_承認申請書に理由書を添付した» a = true ∧
+      ∃ s ∈ (w.«第三十四条の七十八_承認申請書を提出した日» a).toList, d.deadline.metBy s false = true
 
 instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«人») (r : Ref «紛争解決等業務に関する報告書») :
     Decidable («第三十四条の七十八第四項の承認申請書の提出義務を満たす» w p r) := by
@@ -347,13 +312,13 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 
 /-- 第五項: 前項の規定による承認の申請があつた（指定紛争解決機関が承認を受けようとして、その申請の承認申請書を
 金融庁長官に提出した。）。 -/
-@[provision "34_78/5"]
+@[provision "34_78/5", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の七十八第五項_承認の申請があつた» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書»)
     (a : Ref «第三十四条の七十八の延期の承認の申請») : Prop :=
   «第三十四条の七十八第四項_承認を受けようとする» w «指定紛争解決機関» «報告書» ∧
   a ∈ w.«第三十四条の七十八_延期の承認の申請の一覧» «報告書» ∧
-  w.«第三十四条の七十八_承認申請書を提出した先» a = «金融庁設置法».«金融庁長官»
+  (w.«第三十四条の七十八_承認申請書を提出した日» a).isSome = true
 
 instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«人») (r : Ref «紛争解決等業務に関する報告書»)
     (a : Ref «第三十四条の七十八の延期の承認の申請») :
@@ -363,7 +328,8 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 /-- 第五項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした指定紛争解決機関が第三項の
 規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする。期限の
 定めはない（金融庁長官が申請をした指定紛争解決機関に対して負う。）。 -/
-@[provision "34_78/5", term "紛争解決等業務に関する報告書の提出の延期の承認の審査" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for postponement of the report on dispute resolution services"]
+@[provision "34_78/5", term "金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした指定紛争解決機関が第三項の規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする"
+    en "upon an application for approval under the preceding paragraph, the Commissioner examines whether there are reasons deemed unavoidable for the applicant to postpone the submission under paragraph 3"]
 def «第三十四条の七十八第五項の審査義務» (w : «第三十四条の七十八の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書»)
     (a : Ref «第三十四条の七十八の延期の承認の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

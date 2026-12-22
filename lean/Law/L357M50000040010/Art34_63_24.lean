@@ -54,7 +54,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項〜第三項の判断に必要な、会社等と他の会社等についての事実（令第十六条の八の二の事実に加えて問うもの）。 -/
-@[provision "34_63_24/1", situation]
+@[provision "34_63_24", situation]
 structure «第三十四条の六十三の二十四の事実» extends «銀行法施行令».«第十六条の八の二の事実» where
   /-- 第一項第一号括弧書: 当該他の会社等が破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた会社等
   その他これらに準ずる会社等であつて、当該会社等との間に有効な支配従属関係が存在しないと認められるものであるか（判断を
@@ -124,19 +124,34 @@ structure «第三十四条の六十三の二十四の事実» extends «銀行�
   «第三十四条の六十三の二十四_資産を譲渡した» : («譲渡会社等» «特別目的会社» : Ref «民法».«人») → Bool
   /-- 第三項: 当該特別目的会社が当該譲渡会社等から独立しているとの推定が反証により覆されたか。 -/
   «第三十四条の六十三の二十四_推定が覆された» : («譲渡会社等» «特別目的会社» : Ref «民法».«人») → Bool
-attribute [provision "34_63_24/3", term "適正な価額で譲り受けた資産から生ずる収益を証券の所有者に享受させることを目的として設立されている" paraphrase "に享受させることを目的として設立されており" en "has been established for the purpose of having the holders of its securities enjoy the income from assets acquired at a fair price"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立»
-attribute [provision "34_63_24/3", term "事業がその目的に従つて適切に遂行されている" en "conducts its business properly in accordance with that purpose"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている»
-attribute [provision "34_63_24/3", term "譲渡会社等" en "transferor entity"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_資産を譲渡した»
-attribute [provision "34_63_24/3", term "譲渡会社等から独立しているとの推定が覆された" paraphrase "譲渡会社等の子会社等に該当しないものと推定する" en "has had the presumption of independence from the transferor rebutted"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_推定が覆された»
+attribute [provision "34_63_24/1/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた他の会社等その他これらに準ずる他の会社等であつて、有効な支配従属関係が存在しないと認められるもの" en "other entity subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, recognised as having no effective relationship of control"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_有効な支配従属関係が存在しないと認められる»
+attribute [provision "34_63_24/1/2/1", term "当該会社等と出資、人事、資金、技術、取引等において緊密な関係がある" en "has a close relationship with the entity through investment, personnel, funds, technology, transactions, etc."] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_緊密な関係がある»
+attribute [provision "34_63_24/1/2/1", term "当該会社等の意思と同一の内容の議決権を行使すると認められる" en "is recognised as exercising voting rights in line with the entity's intention"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_意思と同一の内容の議決権を行使すると認められる»
+attribute [provision "34_63_24/1/2/1", term "当該会社等の意思と同一の内容の議決権を行使することに同意している" en "has agreed to exercise voting rights in line with the entity's intention"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_意思と同一の内容の議決権を行使することに同意している»
+attribute [provision "34_63_24/1/2/2", term "当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができる" en "the entity can influence the other entity's financial and operating or business policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_方針の決定に関して影響を与えることができる»
+attribute [provision "34_63_24/1/2/3", term "当該会社等と当該他の会社等との間に当該他の会社等の重要な財務及び営業又は事業の方針の決定を支配する契約等が存在すること" en "there is a contract, etc. between the entity and the other entity controlling the other entity's important financial and operating or business policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_方針の決定を支配する契約等が存在する»
+attribute [provision "34_63_24/1/2/4", term "当該他の会社等の資金調達額（貸借対照表の負債の部に計上されているものに限る。ニにおいて同じ。）の総額" en "total amount of funds raised by the other entity (limited to those recorded in the liabilities section of the balance sheet)"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_資金調達額の総額»
+attribute [provision "34_63_24/1/2/4", term "融資（債務の保証及び担保の提供を含む。ニ及び次項第二号ロにおいて同じ。）" en "financing (including guarantees of obligations and provision of collateral)"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_融資の額»
+attribute [provision "34_63_24/1/2/5", term "その他当該会社等が当該他の会社等の意思決定機関を支配していることが推測される事実が存在すること" en "other facts exist from which it is inferred that the entity controls the other entity's decision-making body"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_支配が推測される事実が存在する»
+attribute [provision "34_63_24/1", term "財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関（同項に規定する意思決定機関をいう。第二号ホにおいて同じ。）を支配していないことが明らかであると認められる" en "it is recognised as clear, in view of financial, operating or business relationships, that the entity does not control the other entity's decision-making body"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_支配していないことが明らか»
+attribute [provision "34_63_24/2/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた子会社等以外の他の会社等その他これらに準ずる子会社等以外の他の会社等であつて、当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないと認められるもの" en "non-subsidiary entity subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, over whose policy decisions the entity is recognised as unable to exert significant influence"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な影響を与えることができないと認められる破産会社等»
+attribute [provision "34_63_24/2/2/2", term "当該会社等から重要な融資を受けていること" en "receives significant financing from the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な融資を受けている»
+attribute [provision "34_63_24/2/2/3", term "当該会社等から重要な技術の提供を受けていること" en "receives significant technology from the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な技術の提供を受けている»
+attribute [provision "34_63_24/2/2/4", term "当該会社等との間に重要な販売、仕入れその他の営業上又は事業上の取引があること" en "has significant sales, purchases or other operating or business transactions with the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な取引がある»
+attribute [provision "34_63_24/2/2/5", term "その他当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができることが推測される事実が存在すること" en "other facts exist from which it is inferred that the entity can exert significant influence over its financial and operating or business policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_影響が推測される事実が存在する»
+attribute [provision "34_63_24/2", term "財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められる" en "it is recognised as clear, in view of financial, operating or business relationships, that the entity (including its subsidiaries, etc.) cannot exert significant influence over the non-subsidiary entity's policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な影響を与えることができないことが明らか»
 attribute [provision "34_63_24/3", term "特別目的会社" en "special purpose company"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_特別目的会社である»
-attribute [provision "34_63_24/1/2/4", term "資金調達額の総額" en "total amount of funds raised"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_資金調達額の総額»
-attribute [provision "34_63_24/1/2/4", term "融資" paraphrase "融資（債務の保証及び担保の提供を含む。" en "amount of financing provided"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_融資の額»
+attribute [provision "34_63_24/3", term "適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者（資産の流動化に関する法律第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立されて" en "was established for the purpose of letting the holders of securities it issues (including creditors of specified borrowings under Article 2(12) of the Act on Securitization of Assets) enjoy the income from assets acquired at a fair price"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立»
+attribute [provision "34_63_24/3", term "当該特別目的会社の事業がその目的に従つて適切に遂行されている" en "the business of the special purpose company is properly conducted in accordance with that purpose"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている»
+attribute [provision "34_63_24/3", term "当該特別目的会社に資産を譲渡した会社等（以下この項において「譲渡会社等」という" en "entity that transferred assets to the special purpose company (\"transferor entity\")"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_資産を譲渡した»
+attribute [provision "34_63_24/3", term "推定する" en "presume (the presumption has been rebutted)"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_推定が覆された»
 
 /-! ## 議決権の数 -/
 
 /-- 第一項・第二項: 「保有者たち」に含まれる者が、他の会社等の議決権を自己の計算において保有している数（保有の態様が
 自己の財産としての保有（他人名義のものを含む。）であるもの）。 -/
-@[provision "34_63_24/1/1"]
+@[provision "34_63_24/1/1", term "自己の計算において保有している"
+    en "held for its own account (number of voting rights)"]
 def «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» (w : «子会社の事実»)
     («保有者たち» : List (Ref «民法».«人»)) («他の会社等» : Ref «民法».«人») : Nat :=
   ((«保有者たち».flatMap w.«保有する議決権»).filter (fun h =>
@@ -146,7 +161,8 @@ def «第三十四条の六十三の二十四_自己の計算において保有�
 /-- 第一項第二号イ・第三号、第二項第三号: その者が、当該会社等と出資、人事、資金、技術、取引等において緊密な関係がある
 ことにより当該会社等の意思と同一の内容の議決権を行使すると認められる者又は当該会社等の意思と同一の内容の議決権を行使
 することに同意している者である。 -/
-@[provision "34_63_24/1/2/1", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"]
+@[provision "34_63_24/1/2/1", term "当該会社等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者"
+    en "persons recognised as voting in line with the entity because of a close relationship through investment, personnel, funds, technology, transactions, etc., and persons who have agreed to vote in line with it"]
 def «第三十四条の六十三の二十四_緊密な者及び同意している者» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «者» : Ref «民法».«人») : Prop :=
   «者» ≠ «会社等» ∧
@@ -160,7 +176,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref �
 
 /-- 第一項第二号イ・第三号、第二項第三号: 当該会社等の緊密な者及び同意している者（この状況の人から探す。）が他の会社等に
 ついて保有している議決権の数。 -/
-@[provision "34_63_24/1/2/1"]
+@[provision "34_63_24/1/2/1", term "当該会社等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者が保有している議決権"
+    en "voting rights held by persons closely related to the entity and voting in line with it, or who have agreed to do so"]
 def «第三十四条の六十三の二十四_緊密な者及び同意している者が保有している議決権の数» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Nat :=
   «保有する議決権の数の合計» w.«to子会社の事実»
@@ -168,7 +185,8 @@ def «第三十四条の六十三の二十四_緊密な者及び同意してい�
     «他の会社等»
 
 /-- 他の会社等の総株主等の議決権（銀行法第二条）。 -/
-@[provision "34_63_24/1/1"]
+@[provision "34_63_24/1/2", term "他の会社等の議決権"
+    en "voting rights of the other entity (all shareholders' voting rights)"]
 def «第三十四条の六十三の二十四_他の会社等の議決権» (w : «第三十四条の六十三の二十四の事実») («他の会社等» : Ref «民法».«人») :
     Nat :=
   «総株主等の議決権» w.«to人及び法人の事実» «他の会社等»
@@ -178,8 +196,8 @@ def «第三十四条の六十三の二十四_他の会社等の議決権» (w :
 /-- 第一項第二号ロ: 当該会社等の役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における
 代表者を含む。次項第二号イにおいて同じ。）。通常の意味の役員の地位（外国の法令上同様に取り扱われている者は「これらに
 準ずる者」）と、外国法人の日本における代表者。 -/
-@[provision "34_63_24/1/2/2", term "役員" context "第三十四条の六十三の二十四"
-    en "officer (Article 34-63-24)"]
+@[provision "34_63_24/1/2/2", term "役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。次項第二号イにおいて同じ。）"
+    en "officer (for a foreign corporation, including persons treated likewise under foreign law and its representative in Japan)"]
 def «第三十四条の六十三の二十四_役員» (w : «第三十四条の六十三の二十四の事実») («会社等» «者» : Ref «民法».«人») : Prop :=
   «民法».«通常の意味の役員» w.«to人の事実» «会社等» «者» ∨
   («民法».«外国法人» (w.«人としての事実» «会社等») ∧
@@ -189,24 +207,16 @@ instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref �
     Decidable («第三十四条の六十三の二十四_役員» w p q) := by
   unfold «第三十四条の六十三の二十四_役員»; infer_instance
 
-/-- 第一項第二号ロ: 当該会社等の役員であつた者（いずれかの役員の地位を退いた日がある。）。 -/
-@[provision "34_63_24/1/2/2"]
-def «第三十四条の六十三の二十四_役員であつた» (w : «第三十四条の六十三の二十四の事実») («会社等» «者» : Ref «民法».«人») :
-    Prop :=
-  «民法».«通常の意味の役員であつた» w.«to人の事実» «会社等» «者» ∨
-  («民法».«外国法人» (w.«人としての事実» «会社等») ∧
-    (w.«地位を退いた日» «会社等» «者» .«日本における代表者»).isSome = true)
-
-instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の二十四_役員であつた» w p q) := by
-  unfold «第三十四条の六十三の二十四_役員であつた»; infer_instance
-
 /-- 第一項第二号ロ・第二項第二号イ: 当該会社等の役員若しくは使用人である者又はこれらであつた者。 -/
-@[provision "34_63_24/1/2/2"]
+@[provision "34_63_24/1/2/2", term "当該会社等の役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。次項第二号イにおいて同じ。）若しくは使用人である者又はこれらであつた者"
+    en "person who is or was an officer or employee of the entity"]
 def «第三十四条の六十三の二十四_役員若しくは使用人である者又はこれらであつた者» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_役員» w «会社等» «者» ∨ w.«法人の職員である» «会社等» «者» = true ∨
-  «第三十四条の六十三の二十四_役員であつた» w «会社等» «者» ∨ (w.«職員の職を退いた日» «会社等» «者»).isSome = true
+  «民法».«通常の意味の役員であつた» w.«to人の事実» «会社等» «者» ∨
+  («民法».«外国法人» (w.«人としての事実» «会社等») ∧
+    (w.«地位を退いた日» «会社等» «者» .«日本における代表者»).isSome = true) ∨
+  (w.«職員の職を退いた日» «会社等» «者»).isSome = true
 
 instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十四_役員若しくは使用人である者又はこれらであつた者» w p q) := by
@@ -214,7 +224,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref �
 
 /-- 第一項第二号ロ・第二項第二号イ: 当該会社等の役員若しくは使用人である者又はこれらであつた者であつて、当該会社等が
 当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの。 -/
-@[provision "34_63_24/1/2/2"]
+@[provision "34_63_24/1/2/2", term "当該会社等の役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。次項第二号イにおいて同じ。）若しくは使用人である者又はこれらであつた者であつて当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの"
+    en "current or former officer or employee of the entity through whom the entity can influence the other entity's financial and operating or business policy decisions"]
 def «第三十四条の六十三の二十四_影響を与えることができる役員等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» «者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_役員若しくは使用人である者又はこれらであつた者» w «会社等» «者» ∧
@@ -237,7 +248,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (c q : Ref �
   unfold «第三十四条の六十三の二十四_取締役会その他これに準ずる機関の構成員»; infer_instance
 
 /-- 第一項第二号ロ: 当該他の会社等の取締役会その他これに準ずる機関の構成員の数（この状況の人から数える。）。 -/
-@[provision "34_63_24/1/2/2", term "取締役会その他これに準ずる機関の構成員の数" paraphrase "取締役会その他これに準ずる機関の構成員の過半数" en "number of members of the board of directors or equivalent body"]
+@[provision "34_63_24/1/2/2", term "当該他の会社等の取締役会その他これに準ずる機関の構成員"
+    en "(number of) members of the other entity's board of directors or equivalent body"]
 def «第三十四条の六十三の二十四_取締役会等の構成員の数» (w : «第三十四条の六十三の二十四の事実»)
     («他の会社等» : Ref «民法».«人») : Nat :=
   (w.«この状況の人».filter (fun q =>
@@ -245,7 +257,8 @@ def «第三十四条の六十三の二十四_取締役会等の構成員の数�
 
 /-- 第一項第二号ロ: そのうち、当該会社等の役員若しくは使用人である者又はこれらであつた者であつて当該会社等が影響を与える
 ことができるものの数。 -/
-@[provision "34_63_24/1/2/2", term "取締役会等の構成員のうち当該会社等の役員若しくは使用人である者又はこれらであつた者の数" paraphrase "これらであつた者であつて当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの" en "number of board members who are or were officers or employees of the entity"]
+@[provision "34_63_24/1/2/2", term "当該会社等の役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。次項第二号イにおいて同じ。）若しくは使用人である者又はこれらであつた者であつて当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、当該他の会社等の取締役会その他これに準ずる機関の構成員"
+    en "(number of) such current or former officers or employees who are members of the other entity's board of directors or equivalent body"]
 def «第三十四条の六十三の二十四_取締役会等の構成員のうち役員等の数» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Nat :=
   (w.«この状況の人».filter (fun q =>
@@ -256,7 +269,8 @@ def «第三十四条の六十三の二十四_取締役会等の構成員のう�
 
 /-- 第一項第一号括弧書（「以下この項において同じ」）: 他の会社等から、破産手続開始の決定等を受けた会社等であつて有効な
 支配従属関係が存在しないと認められるものを除く。 -/
-@[provision "34_63_24/1/1", term "有効な支配従属関係が存在しないと認められるもの" en "entity in which no effective control relationship is recognised" status "open"]
+@[provision "34_63_24/1/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた他の会社等その他これらに準ずる他の会社等であつて、有効な支配従属関係が存在しないと認められるもの"
+    en "other entity subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, recognised as having no effective relationship of control" status "open"]
 def «第三十四条の六十三の二十四_有効な支配従属関係が存在しない» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_有効な支配従属関係が存在しないと認められる» «会社等» «他の会社等» = true
@@ -266,7 +280,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四_有効な支配従属関係が存在しない»; infer_instance
 
 /-- 第一項第一号: 他の会社等の議決権の過半数を自己の計算において保有している会社等。 -/
-@[provision "34_63_24/1/1"]
+@[provision "34_63_24/1/1", term "他の会社等（破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた他の会社等その他これらに準ずる他の会社等であつて、有効な支配従属関係が存在しないと認められるものを除く。以下この項において同じ。）の議決権の過半数を自己の計算において保有している会社等"
+    en "entity holding for its own account a majority of the voting rights of another entity (excluding bankrupt and similar entities without effective control)"]
 def «第三十四条の六十三の二十四第一項第一号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«会社等»] «他の会社等» * 100 >
@@ -278,7 +293,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項第二号イ・第三号: 当該会社等が自己の計算において保有している議決権と、緊密な関係がある者及び同意している者が
 保有している議決権とを合わせて、当該他の会社等の議決権の過半数を占めている。 -/
-@[provision "34_63_24/1/2/1"]
+@[provision "34_63_24/1/2/1", term "当該会社等が自己の計算において保有している議決権と当該会社等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者が保有している議決権とを合わせて、当該他の会社等の議決権の過半数を占めていること"
+    en "the voting rights the entity holds for its own account, together with those held by closely related persons voting in line with it and persons who have agreed to do so, make up a majority of the other entity's voting rights"]
 def «第三十四条の六十三の二十四第一項第二号イ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   («第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«会社等»] «他の会社等» +
@@ -291,7 +307,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項第二号ロ: 当該会社等の役員若しくは使用人である者又はこれらであつた者であつて影響を与えることができるものが、
 当該他の会社等の取締役会その他これに準ずる機関の構成員の過半数を占めている。 -/
-@[provision "34_63_24/1/2/2"]
+@[provision "34_63_24/1/2/2", term "当該会社等の役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。次項第二号イにおいて同じ。）若しくは使用人である者又はこれらであつた者であつて当該会社等が当該他の会社等の財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、当該他の会社等の取締役会その他これに準ずる機関の構成員の過半数を占めていること"
+    en "current or former officers or employees through whom the entity can influence the other entity's policy decisions make up a majority of its board of directors or equivalent body"]
 def «第三十四条の六十三の二十四第一項第二号ロ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_取締役会等の構成員のうち役員等の数» w «会社等» «他の会社等» * 2 >
@@ -303,7 +320,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項第二号ハ: 当該会社等と当該他の会社等との間に当該他の会社等の重要な財務及び営業又は事業の方針の決定を支配する
 契約等が存在する。 -/
-@[provision "34_63_24/1/2/3", term "重要な財務及び営業又は事業の方針の決定を支配する契約等" en "contract, etc. controlling important policy decisions" status "open"]
+@[provision "34_63_24/1/2/3", term "当該会社等と当該他の会社等との間に当該他の会社等の重要な財務及び営業又は事業の方針の決定を支配する契約等が存在すること"
+    en "there is a contract, etc. between the entity and the other entity controlling the other entity's important financial and operating or business policy decisions" status "open"]
 def «第三十四条の六十三の二十四第一項第二号ハ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_方針の決定を支配する契約等が存在する» «会社等» «他の会社等» = true
@@ -312,15 +330,10 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
     Decidable («第三十四条の六十三の二十四第一項第二号ハ» w p c) := by
   unfold «第三十四条の六十三の二十四第一項第二号ハ»; infer_instance
 
-/-- 第一項第二号ニ: 当該会社等が当該他の会社等に対して行う融資の額。 -/
-@[provision "34_63_24/1/2/4", term "当該会社等が行う融資の額" paraphrase "当該会社等が融資" en "amount of loans made by the entity"]
-def «第三十四条の六十三の二十四_当該会社等が行う融資の額» (w : «第三十四条の六十三の二十四の事実»)
-    («会社等» «他の会社等» : Ref «民法».«人») : Nat :=
-  w.«第三十四条の六十三の二十四_融資の額» «会社等» «他の会社等»
-
 /-- 第一項第二号ニ括弧書: 当該会社等と出資、人事、資金、技術、取引等において緊密な関係のある者（この状況の人から
 探す。）が当該他の会社等に対して行う融資の額の合計。 -/
-@[provision "34_63_24/1/2/4", term "緊密な関係のある者が行う融資の額" en "amount of loans made by persons closely related to the entity"]
+@[provision "34_63_24/1/2/4", term "当該会社等と出資、人事、資金、技術、取引等において緊密な関係のある者が行う融資の額"
+    en "amount of financing provided by persons closely related to the entity"]
 def «第三十四条の六十三の二十四_緊密な関係のある者が行う融資の額» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Nat :=
   ((w.«この状況の人».filter (fun q =>
@@ -329,10 +342,11 @@ def «第三十四条の六十三の二十四_緊密な関係のある者が行�
 
 /-- 第一項第二号ニ: 当該他の会社等の資金調達額（負債の部に計上されているもの）の総額の過半について当該会社等が融資
 （債務の保証及び担保の提供を含む。）を行つている（緊密な関係のある者が行う融資の額を合わせて過半となる場合を含む。）。 -/
-@[provision "34_63_24/1/2/4"]
+@[provision "34_63_24/1/2/4", term "当該他の会社等の資金調達額（貸借対照表の負債の部に計上されているものに限る。ニにおいて同じ。）の総額の過半について当該会社等が融資（債務の保証及び担保の提供を含む。ニ及び次項第二号ロにおいて同じ。）を行つていること（当該会社等と出資、人事、資金、技術、取引等において緊密な関係のある者が行う融資の額を合わせて資金調達額の総額の過半となる場合を含む。）"
+    en "the entity provides financing for more than half of the other entity's total funds raised (including where this is reached together with financing by closely related persons)"]
 def «第三十四条の六十三の二十四第一項第二号ニ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
-  («第三十四条の六十三の二十四_当該会社等が行う融資の額» w «会社等» «他の会社等» +
+  (w.«第三十四条の六十三の二十四_融資の額» «会社等» «他の会社等» +
       «第三十四条の六十三の二十四_緊密な関係のある者が行う融資の額» w «会社等» «他の会社等») * 2 >
     w.«第三十四条の六十三の二十四_資金調達額の総額» «他の会社等»
 
@@ -341,7 +355,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第一項第二号ニ»; infer_instance
 
 /-- 第一項第二号ホ: その他当該会社等が当該他の会社等の意思決定機関を支配していることが推測される事実が存在する。 -/
-@[provision "34_63_24/1/2/5", term "意思決定機関を支配していることが推測される事実" en "facts suggesting control of the decision-making body" status "open"]
+@[provision "34_63_24/1/2/5", term "その他当該会社等が当該他の会社等の意思決定機関を支配していることが推測される事実が存在すること"
+    en "other facts exist from which it is inferred that the entity controls the other entity's decision-making body" status "open"]
 def «第三十四条の六十三の二十四第一項第二号ホ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_支配が推測される事実が存在する» «会社等» «他の会社等» = true
@@ -351,7 +366,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第一項第二号ホ»; infer_instance
 
 /-- 第一項第二号ロからホまでに掲げるいずれかの要件に該当する（第三号が引く。）。 -/
-@[provision "34_63_24/1/2"]
+@[provision "34_63_24/1/3", term "前号ロからホまでに掲げるいずれかの要件に該当する"
+    en "meets any of the requirements in (b) to (e) of the preceding item"]
 def «第三十四条の六十三の二十四第一項第二号ロからホまで» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四第一項第二号ロ» w «会社等» «他の会社等» ∨
@@ -365,7 +381,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項第二号: 他の会社等の議決権の百分の四十以上、百分の五十以下を自己の計算において保有している会社等であつて、
 イからホまでのいずれかの要件に該当するもの。 -/
-@[provision "34_63_24/1/2"]
+@[provision "34_63_24/1/2", term "他の会社等の議決権の百分の四十以上、百分の五十以下を自己の計算において保有している会社等であつて、次に掲げるいずれかの要件に該当するもの"
+    en "entity holding for its own account at least 40% and at most 50% of another entity's voting rights that meets any of the following requirements"]
 def «第三十四条の六十三の二十四第一項第二号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_他の会社等の議決権» w «他の会社等» > 0 ∧
@@ -383,7 +400,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 /-- 第一項第三号: 会社等が自己の計算において保有している議決権と緊密な関係がある者及び同意している者が保有している
 議決権とを合わせて他の会社等の議決権の過半数を占めている場合（当該会社等が自己の計算において議決権を保有していない
 場合を含む。）における当該会社等であつて、前号ロからホまでに掲げるいずれかの要件に該当するもの。 -/
-@[provision "34_63_24/1/3"]
+@[provision "34_63_24/1/3", term "会社等が自己の計算において保有している議決権と当該会社等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者が保有している議決権とを合わせて、他の会社等の議決権の過半数を占めている場合（当該会社等が自己の計算において議決権を保有していない場合を含む。）における当該会社等であつて、前号ロからホまでに掲げるいずれかの要件に該当するもの"
+    en "entity whose own voting rights, together with those of closely related persons voting in line with it and persons who have agreed to do so, make up a majority of another entity's voting rights (including where it holds none itself), and that meets any of the requirements in (b) to (e) of the preceding item"]
 def «第三十四条の六十三の二十四第一項第三号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四第一項第二号イ» w «会社等» «他の会社等» ∧
@@ -395,7 +413,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項ただし書: 財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが明らかで
 あると認められるとき。 -/
-@[provision "34_63_24/1", term "意思決定機関を支配していないことが明らか" paraphrase "支配していないことが明らかであると認められるとき" en "clearly not controlling the decision-making body" status "open"]
+@[provision "34_63_24/1", term "財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関（同項に規定する意思決定機関をいう。第二号ホにおいて同じ。）を支配していないことが明らかであると認められる"
+    en "it is recognised as clear, in view of financial, operating or business relationships, that the entity does not control the other entity's decision-making body" status "open"]
 def «第三十四条の六十三の二十四第一項ただし書» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_支配していないことが明らか» «会社等» «他の会社等» = true
@@ -410,7 +429,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 設立されており、その事業がその目的に従つて適切に遂行されているときは、譲渡会社等から独立しているものと認め、第一項の
 規定にかかわらず、譲渡会社等の子会社等に該当しないものと推定する。会社等が当該特別目的会社の譲渡会社等であつて、推定が
 覆されていない。 -/
-@[provision "34_63_24/3", term "特別目的会社の譲渡会社等からの独立の推定" paraphrase "譲渡会社等の子会社等に該当しないものと推定する" en "presumption that a special purpose company is independent of its transferor"]
+@[provision "34_63_24/3", term "特別目的会社については、適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者（資産の流動化に関する法律第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立されており、当該特別目的会社の事業がその目的に従つて適切に遂行されているときは、当該特別目的会社に資産を譲渡した会社等（以下この項において「譲渡会社等」という。）から独立しているものと認め、第一項の規定にかかわらず、譲渡会社等の子会社等に該当しないものと推定する"
+    en "a special purpose company established to let holders of its securities enjoy the income from assets acquired at a fair price, whose business is properly conducted for that purpose, is deemed independent of its transferor entity and, notwithstanding paragraph 1, presumed not to be a subsidiary, etc. of the transferor"]
 def «第三十四条の六十三の二十四第三項_子会社等に該当しないと推定する» (w : «第三十四条の六十三の二十四の事実»)
     («譲渡会社等» «特別目的会社» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_特別目的会社である» «特別目的会社» = true ∧
@@ -427,7 +447,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第一項: 会社等が他の会社等について第一項各号のいずれかに該当し（ただし書・第三項の場合を除く。）、令第十六条の八の二
 第四項に規定する内閣府令で定めるもの（他の会社等の意思決定機関を支配している会社等）に当たる。 -/
-@[provision "34_63_24/1"]
+@[provision "34_63_24/1", term "次に掲げる会社等（同項に規定する会社等をいう。以下この条及び次条において同じ。）とする。ただし、財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関（同項に規定する意思決定機関をいう。第二号ホにおいて同じ。）を支配していないことが明らかであると認められるときは、この限りでない"
+    en "shall be the following entities, unless it is recognised as clear, in view of financial, operating or business relationships, that the entity does not control the other entity's decision-making body"]
 def «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «他の会社等» ≠ «会社等» ∧
@@ -450,18 +471,13 @@ def «第三十四条の六十三の二十四_他の会社等» (w : «第三十
     (r : Ref «銀行法施行令».«法人等の間の関係») : Ref «民法».«人» :=
   w.«相手方の法人等» r
 
-/-- 第一項・第二項: 関係において支配し、又は影響を与える会社等（合わせて支配等をする者すべて）。 -/
-@[provision "34_63_24/1", term "会社等" context "第三十四条の六十三の二十四" en "entity whose control or influence is assessed"]
-def «第三十四条の六十三の二十四_関係の会社等» (w : «第三十四条の六十三の二十四の事実»)
-    (r : Ref «銀行法施行令».«法人等の間の関係») : List (Ref «民法».«人») :=
-  w.«支配等をする法人等» r
-
 /-- 第一項: 一の関係が、令第十六条の八の二第四項の内閣府令で定める意思決定機関の支配の関係（会社等が単独で支配する者
 であり、相手方の他の会社等について意思決定機関を支配している会社等に当たる。）である。 -/
-@[provision "34_63_24/1", defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
+@[provision "34_63_24/1", term "令第十六条の八の二第四項に規定する内閣府令で定めるもの"
+    en "those specified by Cabinet Office Order under Article 16-8-2(4) of the Order", defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
 def «第三十四条の六十三の二十四第一項_支配の関係» (w : «第三十四条の六十三の二十四の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
-  ∃ f ∈ «第三十四条の六十三の二十四_関係の会社等» w r, «第三十四条の六十三の二十四_関係の会社等» w r = [f] ∧
+  ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
     «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w f («第三十四条の六十三の二十四_他の会社等» w r)
 
 instance (w : «第三十四条の六十三の二十四の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
@@ -470,7 +486,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (r : Ref «�
 
 /-- 第一項: この状況の人のうち、会社等が他の会社等の意思決定機関を支配している会社等に当たる組はすべて、令の入力（その
 会社等の `«意思決定機関の支配の関係»`）に、その会社等が単独で支配する関係として挙げられている。 -/
-@[provision "34_63_24/1"]
+@[provision "34_63_24/1", term "令第十六条の八の二第四項に規定する内閣府令で定めるものは、次に掲げる会社等（同項に規定する会社等をいう。以下この条及び次条において同じ。）とする。ただし、財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関（同項に規定する意思決定機関をいう。第二号ホにおいて同じ。）を支配していないことが明らかであると認められるときは、この限りでない"
+    en "those specified by Cabinet Office Order under Article 16-8-2(4) of the Order shall be the following entities, unless the entity clearly does not control the other entity's decision-making body"]
 def «第三十四条の六十三の二十四第一項_支配の関係の入力が本条に適合する» (w : «第三十四条の六十三の二十四の事実») : Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
     «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w f c →
@@ -483,7 +500,8 @@ instance (w : «第三十四条の六十三の二十四の事実») :
 /-! ## 第二項（重要な影響を与えることができる他の会社等） -/
 
 /-- 第二項各号: 会社等及びその子会社等（令第十六条の八の二第四項。この状況の人から探す。）。 -/
-@[provision "34_63_24/2"]
+@[provision "34_63_24/2", term "会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）"
+    en "entity (including its subsidiaries, etc.)"]
 def «第三十四条の六十三の二十四_会社等及びその子会社等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» : Ref «民法».«人») : List (Ref «民法».«人») :=
   «会社等» :: w.«この状況の人».filter (fun c =>
@@ -491,7 +509,8 @@ def «第三十四条の六十三の二十四_会社等及びその子会社等�
 
 /-- 第二項第一号括弧書（「以下この条において同じ」）: 子会社等以外の他の会社等から、破産手続開始の決定等を受けた会社等で
 あつて重要な影響を与えることができないと認められるものを除く。 -/
-@[provision "34_63_24/2/1", term "重要な影響を与えることができないと認められるもの" en "bankrupt entity over which no significant influence is recognised" status "open"]
+@[provision "34_63_24/2/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた子会社等以外の他の会社等その他これらに準ずる子会社等以外の他の会社等であつて、当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないと認められるもの"
+    en "non-subsidiary entity subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, over which the entity is recognised as unable to exert significant influence" status "open"]
 def «第三十四条の六十三の二十四_重要な影響を与えることができない破産会社等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な影響を与えることができないと認められる破産会社等» «会社等» «他の会社等» = true
@@ -501,7 +520,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四_重要な影響を与えることができない破産会社等»; infer_instance
 
 /-- 第二項各号: 会社等（その子会社等を含む。）が子会社等以外の他の会社等の議決権を自己の計算において保有している数。 -/
-@[provision "34_63_24/2/1", term "子会社等以外の他の会社等" en "other entity that is not a subsidiary, etc."]
+@[provision "34_63_24/2/3", term "会社等（当該会社等の子会社等を含む。）が自己の計算において保有している議決権"
+    en "voting rights held for its own account by the entity (including its subsidiaries, etc.)"]
 def «第三十四条の六十三の二十四第二項_自己の計算において保有している議決権の数» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Nat :=
   «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
@@ -509,7 +529,8 @@ def «第三十四条の六十三の二十四第二項_自己の計算におい�
 
 /-- 第二項第一号: 会社等（その子会社等を含む。）が子会社等以外の他の会社等の議決権の百分の二十以上を自己の計算において
 保有している場合における当該他の会社等。 -/
-@[provision "34_63_24/2/1"]
+@[provision "34_63_24/2/1", term "会社等（当該会社等の子会社等を含む。）が子会社等以外の他の会社等（破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた子会社等以外の他の会社等その他これらに準ずる子会社等以外の他の会社等であつて、当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないと認められるものを除く。以下この条において同じ。）の議決権の百分の二十以上を自己の計算において保有している場合における当該子会社等以外の他の会社等"
+    en "non-subsidiary entity of which the entity (including its subsidiaries, etc.) holds for its own account 20% or more of the voting rights (excluding bankrupt and similar entities)"]
 def «第三十四条の六十三の二十四第二項第一号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_他の会社等の議決権» w «他の会社等» > 0 ∧
@@ -522,7 +543,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項第二号イ: 当該会社等の役員若しくは使用人である者又はこれらであつた者であつて影響を与えることができるものが、
 その（当該他の会社等の）取締役若しくは執行役又はこれらに準ずる役職に就任している（この状況の人から探す。）。 -/
-@[provision "34_63_24/2/2/1", term "その取締役若しくは執行役又はこれらに準ずる役職に就任している" en "has as its director, executive officer or equivalent a current or former officer or employee of the entity who can influence its policy decisions"]
+@[provision "34_63_24/2/2/1", term "当該会社等の役員若しくは使用人である者又はこれらであつた者であつて当該会社等がその財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、その取締役若しくは執行役又はこれらに準ずる役職に就任していること"
+    en "a current or former officer or employee of the entity through whom the entity can influence its policy decisions has taken office as its director, executive officer or equivalent"]
 def «第三十四条の六十三の二十四第二項第二号イ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», «第三十四条の六十三の二十四_影響を与えることができる役員等» w «会社等» «他の会社等» q ∧
@@ -533,7 +555,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第二項第二号イ»; infer_instance
 
 /-- 第二項第二号ロ: 当該会社等から重要な融資（債務の保証及び担保の提供を含む。）を受けている。 -/
-@[provision "34_63_24/2/2/2", term "重要な融資" en "significant financing" status "open"]
+@[provision "34_63_24/2/2/2", term "当該会社等から重要な融資を受けていること"
+    en "receives significant financing from the entity" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ロ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な融資を受けている» «会社等» «他の会社等» = true
@@ -543,7 +566,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第二項第二号ロ»; infer_instance
 
 /-- 第二項第二号ハ: 当該会社等から重要な技術の提供を受けている。 -/
-@[provision "34_63_24/2/2/3", term "重要な技術の提供" en "provision of significant technology" status "open"]
+@[provision "34_63_24/2/2/3", term "当該会社等から重要な技術の提供を受けていること"
+    en "receives significant technology from the entity" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ハ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な技術の提供を受けている» «会社等» «他の会社等» = true
@@ -553,7 +577,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第二項第二号ハ»; infer_instance
 
 /-- 第二項第二号ニ: 当該会社等との間に重要な販売、仕入れその他の営業上又は事業上の取引がある。 -/
-@[provision "34_63_24/2/2/4", term "重要な販売、仕入れその他の営業上又は事業上の取引" en "significant business transactions" status "open"]
+@[provision "34_63_24/2/2/4", term "当該会社等との間に重要な販売、仕入れその他の営業上又は事業上の取引があること"
+    en "has significant sales, purchases or other operating or business transactions with the entity" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ニ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な取引がある» «会社等» «他の会社等» = true
@@ -564,7 +589,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項第二号ホ: その他当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができることが
 推測される事実が存在する。 -/
-@[provision "34_63_24/2/2/5", term "重要な影響を与えることができることが推測される事実" en "facts suggesting significant influence" status "open"]
+@[provision "34_63_24/2/2/5", term "その他当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができることが推測される事実が存在すること"
+    en "other facts exist from which it is inferred that the entity can exert significant influence over its policy decisions" status "open"]
 def «第三十四条の六十三の二十四第二項第二号ホ» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_影響が推測される事実が存在する» «会社等» «他の会社等» = true
@@ -574,7 +600,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
   unfold «第三十四条の六十三の二十四第二項第二号ホ»; infer_instance
 
 /-- 第二項第二号イからホまでに掲げるいずれかの要件に該当する（第三号が引く。）。 -/
-@[provision "34_63_24/2/2"]
+@[provision "34_63_24/2/3", term "前号イからホまでに掲げるいずれかの要件に該当する"
+    en "meets any of the requirements in (a) to (e) of the preceding item"]
 def «第三十四条の六十三の二十四第二項第二号イからホまで» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四第二項第二号イ» w «会社等» «他の会社等» ∨
@@ -589,7 +616,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項第二号: 会社等（その子会社等を含む。）が子会社等以外の他の会社等の議決権の百分の十五以上、百分の二十未満を
 自己の計算において保有している場合における当該他の会社等であつて、イからホまでのいずれかの要件に該当するもの。 -/
-@[provision "34_63_24/2/2"]
+@[provision "34_63_24/2/2", term "会社等（当該会社等の子会社等を含む。）が子会社等以外の他の会社等の議決権の百分の十五以上、百分の二十未満を自己の計算において保有している場合における当該子会社等以外の他の会社等であつて、次に掲げるいずれかの要件に該当するもの"
+    en "non-subsidiary entity of which the entity (including its subsidiaries, etc.) holds for its own account at least 15% but less than 20% of the voting rights, and which meets any of the following requirements"]
 def «第三十四条の六十三の二十四第二項第二号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_他の会社等の議決権» w «他の会社等» > 0 ∧
@@ -607,7 +635,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 いる者が保有している議決権とを合わせて子会社等以外の他の会社等の議決権の百分の二十以上を占めている場合（当該会社等が
 自己の計算において議決権を保有していない場合を含む。）における当該他の会社等であつて、前号イからホまでに掲げるいずれか
 の要件に該当するもの。 -/
-@[provision "34_63_24/2/3"]
+@[provision "34_63_24/2/3", term "会社等（当該会社等の子会社等を含む。）が自己の計算において保有している議決権と当該会社等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該会社等の意思と同一の内容の議決権を行使すると認められる者及び当該会社等の意思と同一の内容の議決権を行使することに同意している者が保有している議決権とを合わせて、子会社等以外の他の会社等の議決権の百分の二十以上を占めている場合（当該会社等が自己の計算において議決権を保有していない場合を含む。）における当該子会社等以外の他の会社等であつて、前号イからホまでに掲げるいずれかの要件に該当するもの"
+    en "non-subsidiary entity of which the entity's own voting rights, together with those of closely related persons and persons who have agreed, make up 20% or more (including where it holds none itself), and which meets any of the requirements in (a) to (e) of the preceding item"]
 def «第三十四条の六十三の二十四第二項第三号» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_他の会社等の議決権» w «他の会社等» > 0 ∧
@@ -622,8 +651,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項ただし書: 財務上又は営業上若しくは事業上の関係からみて会社等（その子会社等を含む。）が子会社等以外の他の会社等
 の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるとき。 -/
-@[provision "34_63_24/2", term "重要な影響を与えることができないことが明らか"
-    en "clearly unable to exert significant influence" status "open"]
+@[provision "34_63_24/2", term "財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められる"
+    en "it is recognised as clear, in view of financial, operating or business relationships, that the entity (including its subsidiaries, etc.) cannot exert significant influence over the non-subsidiary entity's policy decisions" status "open"]
 def «第三十四条の六十三の二十四第二項ただし書» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な影響を与えることができないことが明らか» «会社等» «他の会社等» = true
@@ -634,7 +663,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項: 子会社等以外の他の会社等が、会社等（その子会社等を含む。）について第二項各号のいずれかに該当し（ただし書の
 場合を除く。）、令第十六条の八の二第五項に規定する内閣府令で定めるものに当たる。 -/
-@[provision "34_63_24/2"]
+@[provision "34_63_24/2", term "次に掲げる会社等とする。ただし、財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
+    en "shall be the following entities, unless the entity clearly cannot exert significant influence over the non-subsidiary entity's policy decisions"]
 def «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «他の会社等» ≠ «会社等» ∧
@@ -653,10 +683,11 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項: 一の関係が、令第十六条の八の二第五項の内閣府令で定める重要な影響の関係（会社等が単独で影響を与える者であり、
 相手方の他の会社等が重要な影響を与えることができる他の会社等に当たる。）である。 -/
-@[provision "34_63_24/2", defines part «銀行法施行令».«内閣府令で定める重要な影響»]
+@[provision "34_63_24/2", term "令第十六条の八の二第五項に規定する内閣府令で定めるもの"
+    en "those specified by Cabinet Office Order under Article 16-8-2(5) of the Order", defines part «銀行法施行令».«内閣府令で定める重要な影響»]
 def «第三十四条の六十三の二十四第二項_重要な影響の関係» (w : «第三十四条の六十三の二十四の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
-  ∃ f ∈ «第三十四条の六十三の二十四_関係の会社等» w r, «第三十四条の六十三の二十四_関係の会社等» w r = [f] ∧
+  ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
     «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» w f
       («第三十四条の六十三の二十四_他の会社等» w r)
 
@@ -666,7 +697,8 @@ instance (w : «第三十四条の六十三の二十四の事実») (r : Ref «�
 
 /-- 第二項: この状況の人のうち、他の会社等が会社等について重要な影響を与えることができる他の会社等に当たる組はすべて、
 令の入力（その会社等の `«重要な影響の関係»`）に、その会社等が単独で影響を与える関係として挙げられている。 -/
-@[provision "34_63_24/2"]
+@[provision "34_63_24/2", term "令第十六条の八の二第五項に規定する内閣府令で定めるものは、次に掲げる会社等とする。ただし、財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
+    en "those specified by Cabinet Office Order under Article 16-8-2(5) of the Order shall be the following entities, unless the entity clearly cannot exert significant influence"]
 def «第三十四条の六十三の二十四第二項_重要な影響の関係の入力が本条に適合する» (w : «第三十四条の六十三の二十四の事実») :
     Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,

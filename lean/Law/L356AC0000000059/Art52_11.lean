@@ -20,7 +20,7 @@ import Law.L356AC0000000059.Art59
 * 当該銀行と銀行主要株主は人（`Ref «民法».«人»`）であり、規定はそれぞれを `«当該銀行»`・`«銀行主要株主»` と
   して受け取る（旧符号化は `«関係者»` の中の `«主体»` の記録を持たせていた。）。議決権の保有、認可等は第二条の
   `«銀行主要株主の事実»` の事実である。
-* 内閣総理大臣がする一の報告又は資料の提出の求めは実体（`«第五十二条の十一の報告又は資料の提出の求め»`）であり、求めるものの別、
+* 内閣総理大臣がする一の報告又は資料の提出の求めは実体（`«第五十二条の十一の報告又は資料の提出の求め»`）であり、
   参考となるべきものであるか、必要の限度においてのものであるか、内閣総理大臣が特に必要があると認めたかは、
   その求めの事実である。
 * 求める権限は `Ref «権限»` の定数 `«第五十二条の十一の報告又は資料の提出の求めの権限»`（施行令第十七条の二の三
@@ -38,25 +38,15 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の十一: 銀行主要株主に対し、当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を
 求める権限。 -/
-@[provision "52_11/1", term "報告又は資料の提出を求める" context "銀行主要株主"
-    paraphrase "報告又は資料の提出を求めることができる"
-    en "authority to request reports or materials from a bank major shareholder"]
+@[provision "52_11/1", term "報告又は資料の提出を求めることができる"
+    en "may request reports or materials (authority)"]
 def «第五十二条の十一の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の十一の報告又は資料の提出の求め"
 
 /-! ## 事実 -/
 
-/-- 第五十二条の十一: 求めるものの別。 -/
-@[provision "52_11/1"]
-inductive «第五十二条の十一の求めの別» where
-  /-- 報告。 -/
-  | «報告»
-  /-- 資料の提出。 -/
-  | «資料の提出»
-  deriving Repr, DecidableEq
-
 /-- 第五十二条の十一: 内閣総理大臣がする一の報告又は資料の提出の求め。 -/
-@[provision "52_11/1", entity]
+@[provision "52_11/1", term "報告又は資料の提出" en "request for reports or materials", entity]
 structure «第五十二条の十一の報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
@@ -64,8 +54,6 @@ structure «第五十二条の十一の報告又は資料の提出の求め» wh
 報告又は資料の提出の求めに関する事実。 -/
 @[provision "52_11/1", situation]
 structure «第五十二条の十一の事実» extends «銀行主要株主の事実», «権限の委任の事実» where
-  /-- 求めるものの別。 -/
-  «第五十二条の十一_求めの別» : Ref «第五十二条の十一の報告又は資料の提出の求め» → «第五十二条の十一の求めの別»
   /-- 求める報告又は資料が、当該銀行の業務又は財産の状況に関し参考となるべきものであるか（判断を要する
   事項）。 -/
   «第五十二条の十一_銀行の業務又は財産の状況に関し参考となるべきものである» :
@@ -75,14 +63,16 @@ structure «第五十二条の十一の事実» extends «銀行主要株主の�
   «第五十二条の十一_特に必要があると認めた» : Ref «第五十二条の十一の報告又は資料の提出の求め» → Bool
   /-- 求めが、その必要の限度においてのものであるか（判断を要する事項）。 -/
   «第五十二条の十一_求めがその必要の限度においてのものである» : Ref «第五十二条の十一の報告又は資料の提出の求め» → Bool
-attribute [provision "52_11/1", term "報告又は資料の提出の別" paraphrase "報告又は資料の提出" en "whether reports or materials are requested"] «銀行法».«第五十二条の十一の事実».«第五十二条の十一_求めの別»
-attribute [provision "52_11/1", term "特に必要があると認めた" actor "内閣総理大臣" paraphrase "特に必要があると認める" en "deemed it particularly necessary"] «銀行法».«第五十二条の十一の事実».«第五十二条の十一_特に必要があると認めた»
+attribute [provision "52_11/1", term "当該銀行の業務又は財産の状況に関し参考となるべき" en "that would serve as a reference concerning the bank's business or financial condition" status "open"] «銀行法».«第五十二条の十一の事実».«第五十二条の十一_銀行の業務又は財産の状況に関し参考となるべきものである»
+attribute [provision "52_11/1", term "銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき" actor "内閣総理大臣" en "when deemed particularly necessary to ensure the sound and appropriate management of a bank's business" status "open"] «銀行法».«第五十二条の十一の事実».«第五十二条の十一_特に必要があると認めた»
+attribute [provision "52_11/1", term "その必要の限度において" en "to the extent necessary" status "open"] «銀行法».«第五十二条の十一の事実».«第五十二条の十一_求めがその必要の限度においてのものである»
 
 /-! ## 判断を要する事項 -/
 
 /-- 第五十二条の十一: 銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき（判断を要する
 事項）。 -/
-@[provision "52_11/1", term "特に必要があると認める" context "第五十二条の十一" actor "内閣総理大臣" en "deems it particularly necessary" status "open"]
+@[provision "52_11/1", term "銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき" actor "内閣総理大臣"
+    en "when deemed particularly necessary to ensure the sound and appropriate management of a bank's business" status "open"]
 def «第五十二条の十一の特に必要があると認める» (w : «第五十二条の十一の事実»)
     («求め» : Ref «第五十二条の十一の報告又は資料の提出の求め») : Prop :=
   w.«第五十二条の十一_特に必要があると認めた» «求め» = true
@@ -92,8 +82,8 @@ instance (w : «第五十二条の十一の事実») (r : Ref «第五十二条�
   unfold «第五十二条の十一の特に必要があると認める»; infer_instance
 
 /-- 第五十二条の十一: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_11/1", term "その必要の限度において" context "第五十二条の十一"
-    en "to the extent necessary (Article 52-11)" status "open"]
+@[provision "52_11/1", term "その必要の限度において"
+    en "to the extent necessary" status "open"]
 def «第五十二条の十一の必要の限度において» (w : «第五十二条の十一の事実»)
     («求め» : Ref «第五十二条の十一の報告又は資料の提出の求め») : Prop :=
   w.«第五十二条の十一_求めがその必要の限度においてのものである» «求め» = true
@@ -103,8 +93,8 @@ instance (w : «第五十二条の十一の事実») (r : Ref «第五十二条�
   unfold «第五十二条の十一の必要の限度において»; infer_instance
 
 /-- 第五十二条の十一: 当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料（判断を要する事項）。 -/
-@[provision "52_11/1", term "当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料"
-    en "reports or materials that would serve as a reference concerning the bank's business or financial condition"
+@[provision "52_11/1", term "当該銀行の業務又は財産の状況に関し参考となるべき"
+    en "that would serve as a reference concerning the bank's business or financial condition"
     status "open"]
 def «第五十二条の十一の参考となるべき報告又は資料» (w : «第五十二条の十一の事実»)
     («求め» : Ref «第五十二条の十一の報告又は資料の提出の求め») : Prop :=
@@ -118,7 +108,8 @@ instance (w : «第五十二条の十一の事実») (r : Ref «第五十二条�
 
 /-- 第五十二条の十一: 求めを受ける者が、当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主
 である（第二条第一項・第九項・第十項）。 -/
-@[provision "52_11/1"]
+@[provision "52_11/1", term "当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主に対し"
+    en "to a bank major shareholder holding voting rights equal to or above the major shareholder threshold of the bank"]
 def «第五十二条の十一の相手方» (w : «第五十二条の十一の事実»)
     («当該銀行» «銀行主要株主» : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧
@@ -131,7 +122,8 @@ instance (w : «第五十二条の十一の事実») (b h : Ref «民法».«人
 /-- 第五十二条の十一: 内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため特に必要があると認める
 ときは、その必要の限度において、当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主に対し、
 当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求めることができる。 -/
-@[provision "52_11/1", term "参考となるべき報告又は資料の提出を求めることができる" en "may request reports or materials for reference"]
+@[provision "52_11/1", term "内閣総理大臣は、銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるときは、その必要の限度において、当該銀行の主要株主基準値以上の数の議決権の保有者である銀行主要株主に対し、当該銀行の業務又は財産の状況に関し参考となるべき報告又は資料の提出を求めることができる"
+    en "the Prime Minister may, when deemed particularly necessary to ensure the sound and appropriate management of a bank's business, to the extent necessary, request a bank major shareholder holding voting rights equal to or above the major shareholder threshold of the bank to report or submit materials that would serve as a reference concerning the bank's business or financial condition"]
 def «第五十二条の十一_報告又は資料の提出を求めることができる» (w : «第五十二条の十一の事実»)
     («当該銀行» «銀行主要株主» : Ref «民法».«人») («求め» : Ref «第五十二条の十一の報告又は資料の提出の求め») : Prop :=
   «第五十二条の十一の相手方» w «当該銀行» «銀行主要株主» ∧
@@ -145,7 +137,7 @@ instance (w : «第五十二条の十一の事実») (b h : Ref «民法».«人
 
 /-- 第五十二条の十一・第五十九条: 銀行主要株主に対する報告又は資料の提出の求めをする行政機関（内閣総理大臣の
 権限を、第五十九条の委任により行う行政機関）。 -/
-@[provision "52_11/1"]
+@[provision "52_11/1", term "内閣総理大臣" en "the Prime Minister (organ making the request, under Article 59)"]
 def «第五十二条の十一の求めをする行政機関» (w : «第五十二条の十一の事実») («銀行主要株主» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の十一の報告又は資料の提出の求めの権限» «銀行主要株主»

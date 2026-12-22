@@ -13,7 +13,7 @@ import Law.L356AC0000000059.Art59
 * 「提出書類」は第五十二条の三第三項の `«第五十二条の三の提出書類の種類»`（銀行議決権保有届出書又は
   変更報告書）による。どの規定により提出を受けたかを一つの列挙の入力とし、その規定から提出書類の種類を
   定める（第五十二条の二の十一第一項・第五十二条の四第一項は銀行議決権保有届出書、第五十二条の三第一項・
-  第三項・第五十二条の四第二項は変更報告書）。
+  第三項・第五十二条の四第二項は変更報告書）。これらの規定のいずれかによるかを Bool で問い、規定はそのときに限り読む。
 * 「形式上の不備」「重要なもの」「認めるとき」は内閣総理大臣の判断に委ねられるので `status "open"` の入力とする。
 * 聴聞は不利益処分である命令に先立つて行うものとして、命令の日に対する「あらかじめ」の期限で表す
   （第五十二条の六の `«聴聞義務»` と同じ形）。行政手続法第十三条第一項は「にかかわらず」として参照される
@@ -47,7 +47,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第五十二条の五 -/
 
 /-- 第一項: 内閣総理大臣が提出書類の提出を受けた規定。 -/
-@[provision "52_5/1"]
+@[provision "52_5/1", term "第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は前条第一項若しくは第二項の規定" en "the provisions of Article 52-2-11(1), Article 52-3(1) or (3), or paragraph (1) or (2) of the preceding Article"]
 inductive «第五十二条の五_提出を受けた規定» where
   /-- 第五十二条の二の十一第一項（銀行議決権保有届出書）。 -/
   | «第五十二条の二の十一第一項»
@@ -59,15 +59,20 @@ inductive «第五十二条の五_提出を受けた規定» where
   | «第五十二条の四第一項»
   /-- 第五十二条の四第二項（特例対象議決権に係る変更報告書）。 -/
   | «第五十二条の四第二項»
-  /-- 以上のいずれでもない規定。 -/
-  | «その他»
   deriving Repr, DecidableEq
+attribute [provision "52_5/1", term "第五十二条の二の十一第一項" en "Article 52-2-11(1)"] «銀行法».«第五十二条の五_提出を受けた規定».«第五十二条の二の十一第一項»
+attribute [provision "52_5/1", term "第五十二条の三第一項" en "Article 52-3(1)"] «銀行法».«第五十二条の五_提出を受けた規定».«第五十二条の三第一項»
+attribute [provision "52_5/1", term "第五十二条の三" "第三項" en "Article 52-3(3)"] «銀行法».«第五十二条の五_提出を受けた規定».«第五十二条の三第三項»
+attribute [provision "52_5/1", term "前条第一項" en "paragraph (1) of the preceding Article (Article 52-4(1))"] «銀行法».«第五十二条の五_提出を受けた規定».«第五十二条の四第一項»
+attribute [provision "52_5/1", term "前条" "第二項" en "paragraph (2) of the preceding Article (Article 52-4(2))"] «銀行法».«第五十二条の五_提出を受けた規定».«第五十二条の四第二項»
 
 /-- 第五十二条の五の判断に必要な、提出書類とそれに対する内閣総理大臣の判断及び措置に関する事実（第五十二条の三
 の事実と権限の委任の事実を拡張する。）。 -/
 @[provision "52_5/1", situation]
 structure «第五十二条の五の事実» extends «第五十二条の三の事実», «権限の委任の事実» where
-  /-- その提出書類の提出を受けた規定。 -/
+  /-- その提出書類の提出をこれらの規定のいずれかにより受けたか。 -/
+  «第五十二条の五_これらの規定により提出を受けた» : Ref «第五十二条の三の提出書類» → Bool
+  /-- その提出書類の提出を受けた規定（前の事実が成り立つときに限り読む。）。 -/
   «第五十二条の五_提出を受けた規定» :
     Ref «第五十二条の三の提出書類» → «銀行法».«第五十二条の五_提出を受けた規定»
   /-- その提出書類に形式上の不備があると内閣総理大臣が認めるか（判断に委ねられる。）。 -/
@@ -80,39 +85,38 @@ structure «第五十二条の五の事実» extends «第五十二条の三の�
   «第五十二条の五_訂正報告書の提出命令の日» : Ref «第五十二条の三の提出書類» → Option Date
   /-- 当該命令に係る聴聞を行つた日。行つていなければ none。 -/
   «第五十二条の五_聴聞を行つた日» : Ref «第五十二条の三の提出書類» → Option Date
-attribute [provision "52_5/1", term "提出書類の提出を受けた規定" paraphrase "の規定により提出書類の提出を受けた" en "provision under which the document was submitted"] «銀行法».«第五十二条の五の事実».«第五十二条の五_提出を受けた規定»
-attribute [provision "52_5/1", term "訂正報告書の提出を命じた日" actor "内閣総理大臣" paraphrase "訂正報告書の提出を命ずることができる" en "date of the order to submit an amendment report"] «銀行法».«第五十二条の五の事実».«第五十二条の五_訂正報告書の提出命令の日»
-attribute [provision "52_5/1", term "聴聞を行つた日" actor "内閣総理大臣" paraphrase "聴聞を行わなければならない" en "date on which the hearing was held"] «銀行法».«第五十二条の五の事実».«第五十二条の五_聴聞を行つた日»
+attribute [provision "52_5/1", term "第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は前条第一項若しくは第二項の規定により提出書類の提出を受けた" en "received the submission of the document under one of those provisions"] «銀行法».«第五十二条の五の事実».«第五十二条の五_これらの規定により提出を受けた»
+attribute [provision "52_5/1", term "第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は前条第一項若しくは第二項の規定" en "the provision under which the document was submitted"] «銀行法».«第五十二条の五の事実».«第五十二条の五_提出を受けた規定»
+attribute [provision "52_5/1", term "形式上の不備" actor "内閣総理大臣" en "formal defect (as found by the Prime Minister)"] «銀行法».«第五十二条の五の事実».«第五十二条の五_形式上の不備があると認める»
+attribute [provision "52_5/1", term "記載すべき事項のうち重要なものの記載が不十分" actor "内閣総理大臣" en "insufficient statement of material matters (as found by the Prime Minister)"] «銀行法».«第五十二条の五の事実».«第五十二条の五_重要なものの記載が不十分であると認める»
+attribute [provision "52_5/1", term "訂正報告書の提出を命ず" actor "内閣総理大臣" en "order the submission of an amendment report (date)"] «銀行法».«第五十二条の五の事実».«第五十二条の五_訂正報告書の提出命令の日»
+attribute [provision "52_5/1", term "聴聞を行" actor "内閣総理大臣" en "hold a hearing (date it was held)"] «銀行法».«第五十二条の五の事実».«第五十二条の五_聴聞を行つた日»
 
 /-- 第一項: 提出書類の提出をした者に対し訂正報告書の提出を命ずる内閣総理大臣の権限。 -/
-@[provision "52_5/1", term "訂正報告書の提出を命ずる権限" context "形式上の不備等がある提出書類"
-    paraphrase "訂正報告書の提出を命ずることができる"
-    en "authority to order the submission of an amendment report (formal defects, etc.)"]
+@[provision "52_5/1", term "訂正報告書の提出を命ずることができる" actor "内閣総理大臣"
+    en "may order the submission of an amendment report (authority)"]
 def «第五十二条の五の訂正報告書の提出命令の権限» : Ref «権限» := named% "銀行法第五十二条の五の命令"
 
-/-- 第一項: 各規定により提出を受けた提出書類の種類（第五十二条の三第三項の「提出書類」）。 -/
-@[provision "52_5/1"]
-def «第五十二条の五_提出を受けた提出書類» :
-    «第五十二条の五_提出を受けた規定» → Option «第五十二条の三の提出書類の種類»
-  | .«第五十二条の二の十一第一項» => some .«銀行議決権保有届出書»
-  | .«第五十二条の三第一項» => some .«変更報告書»
-  | .«第五十二条の三第三項» => some .«変更報告書»
-  | .«第五十二条の四第一項» => some .«銀行議決権保有届出書»
-  | .«第五十二条の四第二項» => some .«変更報告書»
-  | .«その他» => none
-
 /-- 第一項: 第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は第五十二条の四第一項若しくは
-第二項の規定により提出書類の提出を受けた（その規定による種類の提出書類が提出された。）。 -/
-@[provision "52_5/1"]
+第二項の規定により提出書類の提出を受けた（その規定による種類の提出書類が提出された。第五十二条の二の十一第一項・
+第五十二条の四第一項は銀行議決権保有届出書、第五十二条の三第一項・第三項・第五十二条の四第二項は変更報告書）。 -/
+@[provision "52_5/1", term "第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は前条第一項若しくは第二項の規定により提出書類の提出を受けた"
+    en "has received the submission of a document under those provisions"]
 def «第五十二条の五_提出書類の提出を受けた» (w : «第五十二条の五の事実»)
     («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
-  («第五十二条の五_提出を受けた提出書類» (w.«第五十二条の五_提出を受けた規定» «提出書類»)) =
-      some (w.«訂正に係る提出書類の種類» «提出書類») ∧
+  w.«第五十二条の五_これらの規定により提出を受けた» «提出書類» = true ∧
+  (match w.«第五十二条の五_提出を受けた規定» «提出書類» with
+    | .«第五十二条の二の十一第一項» | .«第五十二条の四第一項» =>
+      w.«訂正に係る提出書類の種類» «提出書類» = .«銀行議決権保有届出書»
+    | .«第五十二条の三第一項» | .«第五十二条の三第三項» | .«第五十二条の四第二項» =>
+      w.«訂正に係る提出書類の種類» «提出書類» = .«変更報告書») ∧
   (w.«訂正に係る提出書類を提出した日» «提出書類»).isSome
 
 instance (w : «第五十二条の五の事実») (d : Ref «第五十二条の三の提出書類») :
     Decidable («第五十二条の五_提出書類の提出を受けた» w d) := by
-  unfold «第五十二条の五_提出書類の提出を受けた»; infer_instance
+  unfold «第五十二条の五_提出書類の提出を受けた»
+  generalize w.«第五十二条の五_提出を受けた規定» d = k
+  cases k <;> infer_instance
 
 /-- 第一項: 当該提出書類に形式上の不備があると認める（内閣総理大臣の判断に委ねられる。）。 -/
 @[provision "52_5/1", term "形式上の不備" actor "内閣総理大臣" en "formal defect" status "open"]
@@ -139,7 +143,8 @@ instance (w : «第五十二条の五の事実») (d : Ref «第五十二条の�
 /-- 第一項前段: 内閣総理大臣は、…の規定により提出書類の提出を受けた場合において、当該提出書類に形式上の不備が
 あり、又は記載すべき事項のうち重要なものの記載が不十分であると認めるときは、当該提出書類の提出をした者に対し、
 訂正報告書の提出を命ずることができる。 -/
-@[provision "52_5/1", term "訂正報告書の提出命令" paraphrase "訂正報告書の提出を命ずることができる" en "order to submit an amendment report"]
+@[provision "52_5/1", term "内閣総理大臣は、第五十二条の二の十一第一項、第五十二条の三第一項若しくは第三項又は前条第一項若しくは第二項の規定により提出書類の提出を受けた場合において、当該提出書類に形式上の不備があり、又は当該提出書類に記載すべき事項のうち重要なものの記載が不十分であると認めるときは、当該提出書類の提出をした者に対し、訂正報告書の提出を命ずることができる"
+    en "where the Prime Minister has received the submission of a document under those provisions and finds a formal defect in it or an insufficient statement of material matters required to be stated in it, the Prime Minister may order the person who submitted it to submit an amendment report"]
 def «第五十二条の五_訂正報告書の提出を命ずることができる» (w : «第五十二条の五の事実»)
     («提出書類の提出をした者» : Ref «民法».«人») («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
   «第五十二条の五_提出書類の提出を受けた» w «提出書類» ∧
@@ -150,21 +155,11 @@ instance (w : «第五十二条の五の事実») (p : Ref «民法».«人») (
     Decidable («第五十二条の五_訂正報告書の提出を命ずることができる» w p d) := by
   unfold «第五十二条の五_訂正報告書の提出を命ずることができる»; infer_instance
 
-/-- 第一項前段: 命令をした場合には、それが前段の要件を満たして行われている。 -/
-@[provision "52_5/1"]
-def «第五十二条の五_命令が適法な根拠を有する» (w : «第五十二条の五の事実»)
-    («提出書類の提出をした者» : Ref «民法».«人») («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
-  (w.«第五十二条の五_訂正報告書の提出命令の日» «提出書類»).isSome →
-    «第五十二条の五_訂正報告書の提出を命ずることができる» w «提出書類の提出をした者» «提出書類»
-
-instance (w : «第五十二条の五の事実») (p : Ref «民法».«人») (d : Ref «第五十二条の三の提出書類») :
-    Decidable («第五十二条の五_命令が適法な根拠を有する» w p d) := by
-  unfold «第五十二条の五_命令が適法な根拠を有する»; infer_instance
-
 /-- 第一項後段: この場合（訂正報告書の提出を命ずる場合）においては、内閣総理大臣は、行政手続法第十三条第一項の
 意見陳述のための手続の区分にかかわらず、聴聞を行わなければならない。不利益処分である命令に先立つて、その
 名あて人となる提出をした者に対して行う。義務を負うのは、第五十九条により命ずる権限を行う行政機関である。 -/
-@[provision "52_5/1", term "聴聞" en "hearing"]
+@[provision "52_5/1", term "この場合においては、行政手続法（平成五年法律第八十八号）第十三条第一項（不利益処分をしようとする場合の手続）の規定による意見陳述のための手続の区分にかかわらず、聴聞を行わなければならない"
+    en "in this case, a hearing must be held regardless of the categories of procedures for hearing statements of opinion under Article 13(1) of the Administrative Procedure Act"]
 def «第五十二条の五_聴聞義務» (w : «第五十二条の五の事実»)
     («提出書類の提出をした者» : Ref «民法».«人») («提出書類» : Ref «第五十二条の三の提出書類») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

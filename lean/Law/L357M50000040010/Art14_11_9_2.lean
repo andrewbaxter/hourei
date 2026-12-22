@@ -33,7 +33,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定により復帰申出者が同意を行う
 一の書面。 -/
-@[provision "14_11_9_2/1", entity]
+@[provision "14_11_9_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項" en "(the document under) Article 34-2(11) of the FIEA as applied mutatis mutandis under Article 13-4 of the Act", entity]
 structure «第十四条の十一の九の二_復帰申出者が同意を行う書面» where
   deriving Repr, DecidableEq
 
@@ -65,24 +65,25 @@ structure «第十四条の十一の九の二の同意を得る書面の事実»
   第一項の規定による申出ができる旨を記載したか。 -/
   «復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した» :
     Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面» → Bool
-attribute [provision "14_11_9_2/1/1", term "書面に承諾日として記載した日" paraphrase "承諾をする日" en "date stated in the document as the date of consent"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«書面に承諾日として記載した日»
-attribute [provision "14_11_9_2/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the covered contract is a specified deposit contract"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«対象契約が特定預金等契約である旨を記載した»
-attribute [provision "14_11_9_2/1/3/1", term "第四十五条各号に掲げる規定が適用されない旨を復帰申出者が理解している旨を記載した" paraphrase "（同条ただし書に規定する場合を除く。）には適用されない旨" en "has stated that the requester understands that the provisions of the items of Article 45 do not apply"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«第四十五条各号の規定が適用されない旨を復帰申出者が理解している旨を記載した»
-attribute [provision "14_11_9_2/1/3/2", term "保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した" paraphrase "当該者の保護に欠けることとなるおそれがある旨" en "has stated that the requester understands that a person may lack protection"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した»
-attribute [provision "14_11_9_2/1/4", term "承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した" paraphrase "復帰申出者を再び特定投資家として取り扱う旨" en "has stated that the requester will again be treated as a professional investor from the date of consent"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した»
-attribute [provision "14_11_9_2/1/5", term "復帰申出者が承諾日以後いつでも申出ができる旨を記載した" paraphrase "承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "has stated that the requester may at any time after the date of consent request to be treated as a customer other than a professional investor"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した»
+attribute [provision "14_11_9_2/1/1", term "承諾をする日" en "date of acceptance"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«復帰申出を承諾する日»
+attribute [provision "14_11_9_2/1/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定による承諾をする日（第四号及び第五号において「承諾日」という。）" en "the date of acceptance under Article 34-2(11) of the FIEA as applied under Article 13-4 of the Act (as stated in the document)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«書面に承諾日として記載した日»
+attribute [provision "14_11_9_2/1/2", term "対象契約が特定預金等契約である旨" en "that the covered contract is a specified deposit contract (stated)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«対象契約が特定預金等契約である旨を記載した»
+attribute [provision "14_11_9_2/1/3/1", term "法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約に関して復帰申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には適用されない旨" en "that the provisions of the items of Article 45 (excluding items 3 and 4) of the FIEA as applied mutatis mutandis under Article 13-4 of the Act do not apply where the requester is a person specified in those items with regard to the covered contract (excluding cases under the proviso) (stated)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«第四十五条各号の規定が適用されない旨を復帰申出者が理解している旨を記載した»
+attribute [provision "14_11_9_2/1/3/2", term "対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当ではない者が特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨" en "that where a person for whom treatment as a professional investor is not appropriate in light of knowledge, experience and financial situation is so treated, that person's protection may be lacking (stated)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した»
+attribute [provision "14_11_9_2/1/4", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、復帰申出者を再び特定投資家として取り扱う旨" en "that the requester will again be treated as a professional investor when soliciting or concluding covered contracts on or after the date of acceptance (stated)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した»
+attribute [provision "14_11_9_2/1/5", term "復帰申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "that the requester may at any time on or after the date of acceptance make the request under Article 34-2(1) of the FIEA as applied under Article 13-4 of the Act (stated)"] «銀行法施行規則».«第十四条の十一の九の二の同意を得る書面の事実».«復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した»
 
 /-! ## 第一号 承諾日 -/
 
 /-- 第一号: 「承諾日」とは、法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定による
 承諾をする日をいう（第四号及び第五号において同じ。）。 -/
-@[provision "14_11_9_2/1/1", term "承諾日" context "復帰申出" en "date of acceptance (request to return to professional investor status)"]
+@[provision "14_11_9_2/1/1", term "承諾をする日（第四号及び第五号において「承諾日」という" en "date of acceptance (hereinafter \"date of acceptance\" in items 4 and 5)"]
 def «第十四条の十一の九の二の承諾日» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Date :=
   w.«復帰申出を承諾する日» «書面»
 
 /-- 第一号: 承諾日を記載した（書面に記載した日が承諾日である。）。 -/
-@[provision "14_11_9_2/1/1"]
+@[provision "14_11_9_2/1/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定による承諾をする日（第四号及び第五号において「承諾日」という。）" en "the date of acceptance under Article 34-2(11) of the FIEA as applied under Article 13-4 of the Act (stated in the document)"]
 def «第十四条の十一の九の二第一号の事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«書面に承諾日として記載した日» «書面» = some («第十四条の十一の九の二の承諾日» w «書面»)
@@ -95,7 +96,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 /-! ## 第二号〜第五号 -/
 
 /-- 第二号: 対象契約が特定預金等契約である旨を記載した。 -/
-@[provision "14_11_9_2/1/2"]
+@[provision "14_11_9_2/1/2", term "対象契約が特定預金等契約である旨" en "that the covered contract is a specified deposit contract"]
 def «第十四条の十一の九の二第二号の事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«対象契約が特定預金等契約である旨を記載した» «書面» = true
@@ -108,7 +109,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 /-- 第三号イ: 法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる
 規定は、対象契約に関して復帰申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には
 適用されない旨を、復帰申出者が理解している旨を記載した。 -/
-@[provision "14_11_9_2/1/3/1"]
+@[provision "14_11_9_2/1/3/1", term "法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約に関して復帰申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には適用されない旨" en "that the provisions of the items of Article 45 (excluding items 3 and 4) do not apply where the requester is a person specified in those items (excluding cases under the proviso)"]
 def «第十四条の十一の九の二第三号イの事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«第四十五条各号の規定が適用されない旨を復帰申出者が理解している旨を記載した» «書面» = true
@@ -121,7 +122,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 /-- 第三号ロ: 対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当
 ではない者が特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨を、復帰申出者
 が理解している旨を記載した。 -/
-@[provision "14_11_9_2/1/3/2"]
+@[provision "14_11_9_2/1/3/2", term "対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当ではない者が特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨" en "that a person for whom treatment as a professional investor is not appropriate may lack protection if so treated"]
 def «第十四条の十一の九の二第三号ロの事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«保護に欠けることとなるおそれがある旨を復帰申出者が理解している旨を記載した» «書面» = true
@@ -133,7 +134,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 
 /-- 第三号: 復帰申出者（法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する復帰
 申出者）が次に掲げる事項（イ及びロ）を理解している旨を記載した。 -/
-@[provision "14_11_9_2/1/3"]
+@[provision "14_11_9_2/1/3", term "復帰申出者（法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する復帰申出者をいう。以下この条において同じ。）が次に掲げる事項を理解している旨" en "that the requester (as defined in Article 34-2(11) of the FIEA as applied under Article 13-4 of the Act) understands the following matters"]
 def «第十四条の十一の九の二第三号の事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第十四条の十一の九の二第三号イの事項を記載した» w «書面» ∧ «第十四条の十一の九の二第三号ロの事項を記載した» w «書面»
@@ -145,7 +146,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 
 /-- 第四号: 承諾日以後に対象契約の締結の勧誘又は締結をする場合において、復帰申出者を再び特定投資家として
 取り扱う旨を記載した。 -/
-@[provision "14_11_9_2/1/4"]
+@[provision "14_11_9_2/1/4", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、復帰申出者を再び特定投資家として取り扱う旨" en "that the requester will again be treated as a professional investor when soliciting or concluding covered contracts on or after the date of acceptance"]
 def «第十四条の十一の九の二第四号の事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«承諾日以後に復帰申出者を再び特定投資家として取り扱う旨を記載した» «書面» = true
@@ -157,7 +158,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 
 /-- 第五号: 復帰申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の二
 第一項の規定による申出ができる旨を記載した。 -/
-@[provision "14_11_9_2/1/5"]
+@[provision "14_11_9_2/1/5", term "復帰申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "that the requester may at any time on or after the date of acceptance make the request under Article 34-2(1) of the FIEA as applied under Article 13-4 of the Act"]
 def «第十四条の十一の九の二第五号の事項を記載した» (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=
   w.«復帰申出者が承諾日以後いつでも特定投資家以外の顧客として取り扱うよう申し出ることができる旨を記載した» «書面» =
@@ -172,7 +173,7 @@ instance (w : «第十四条の十一の九の二の同意を得る書面の事�
 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める
 事項は、次に掲げる事項とする。書面に第一号から第五号までの事項をすべて記載した。 -/
-@[provision "14_11_9_2/1", term "復帰申出者の同意を得る書面の記載事項" paraphrase "第三十四条の二第十一項に規定する内閣府令で定める事項" en "matters to be stated in the document for consent of a person requesting to return to professional investor status"]
+@[provision "14_11_9_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 34-2(11) of the FIEA as applied under Article 13-4 of the Act are the following"]
 def «第十四条の十一の九の二の内閣府令で定める事項をすべて記載した»
     (w : «第十四条の十一の九の二の同意を得る書面の事実»)
     («書面» : Ref «第十四条の十一の九の二_復帰申出者が同意を行う書面») : Prop :=

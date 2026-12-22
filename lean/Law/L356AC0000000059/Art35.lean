@@ -19,10 +19,11 @@ import Law.L356AC0000000059.Art57
 * 第一項本文の公告は義務ではなく（「公告することができる」）、当該銀行が官報に公告した場合に限り、
   ただし書の各別の催告の義務と第三項の準用規定が働く。ただし書の「これを催告」は本文と同じ事項を
   同じ期間（決議又は決定の日から二週間以内）に催告するものと解する。
-* 第三項の準用は、第三十四条第三項・第四項の定義が同条第一項の公告によらず、譲渡又は譲受け・銀行・債権者に
-  ついての事実だけで判断するので、それらをそのまま呼ぶ（読替えは「第一項」→「第三十五条第一項」、「事業の
-  全部」→「事業の一部」）。第五項は、同項の義務が第三十四条第一項の決議又は決定を条件とするため、置き換えた
-  文言で書き（`applies`）、同項の措置の判定 `«第三十四条第五項の措置に当たる»` を用いる。
+* 第三項の準用は一の宣言（`«第三十五条第三項の準用»`）とし、準用される各定義（`applies`）はその内側に置く。
+  第三十四条第三項・第四項の定義は同条第一項の公告によらず、譲渡又は譲受け・銀行・債権者についての事実だけで
+  判断するので、それらをそのまま呼ぶ。第五項は、同項の義務が第三十四条第一項の決議又は決定を条件とするため、
+  第一項の規定によりされた公告を条件として書く（`applies`）。本条には読替えの定めがないので、準用される規定の
+  文言（「第一項」「事業の全部」）はそのまま用語とし、本条第一項・事業の一部に当てはめるのは準用の趣旨による。
 * 第三項で準用する第三十四条第五項の義務には期限の定めがないので `.continuing` とする。
   「債権者を害するおそれがない」は判断を要する語（`status "open"`）とする。
 
@@ -33,7 +34,7 @@ import Law.L356AC0000000059.Art57
   旧符号化の「銀行の立場」の列挙は置かず、当該銀行が譲り渡す者か譲り受ける者かで判断する。
 * 決議又は決定をした機関・その日、官報に公告した日、公告に掲げた事項、異議を述べるべき期間の末日、官報のほか
   にした公告方法、当該銀行の債権者、知れている債権者であるか、各別に催告した日、異議を述べた日、害するおそれが
-  ないか、講じた措置は、第三十四条と同じ事実（譲渡又は譲受け・銀行・債権者についての事実）であり、同条の
+  ないか、弁済等の行為は、第三十四条と同じ事実（譲渡又は譲受け・銀行・債権者についての事実）であり、同条の
   事実（`«第三十四条の事実»`）をそのまま用いる。新たな事実は置かない（旧符号化の `«第三十五条の事実»`・
   `«第三十五条の債権者»` の項目は、同条の事実の項目とその用語に対応する。事実の名が「第三十四条_」で始まり、
   害するおそれの事実の名が「事業の全部の」を含むのは、その事実を最初に置いた条によるものである。）。
@@ -50,11 +51,13 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
+
 /-! ## 第一項 決議又は決定と官報公告 -/
 
 /-- 第一項: 銀行を当事者とする事業の一部の譲渡又は譲受け（当該銀行が事業を譲り渡す者又は譲り受ける者であり、
 対象が事業の一部である。）。 -/
-@[provision "35/1"]
+@[provision "35/1", term "銀行を当事者とする事業の一部の譲渡又は譲受け"
+    en "transfer or acquisition of part of the business to which a bank is a party"]
 def «第三十五条_銀行を当事者とする事業の一部の譲渡又は譲受け» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -69,7 +72,8 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
 
 /-- 第一項: 銀行を当事者とする事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の
 決定がされたとき。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けの決議又は決定がされたとき" paraphrase "事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の決定がされたとき" en "when a resolution or decision on the transfer or acquisition of part of the business is made"]
+@[provision "35/1", term "銀行を当事者とする事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の決定がされたときは"
+    en "when a resolution of the shareholders' meeting or board of directors or a decision of an executive officer has been made on a transfer or acquisition of part of the business to which a bank is a party"]
 def «第三十五条第一項の決議又は決定がされたとき» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十五条_銀行を当事者とする事業の一部の譲渡又は譲受け» w «銀行» «事業の譲渡又は譲受け» ∧
@@ -82,13 +86,14 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
   unfold «第三十五条第一項の決議又は決定がされたとき»; infer_instance
 
 /-- 第一項: 「当該決議又は決定の日から二週間以内に」。 -/
-@[provision "35/1"]
+@[provision "35/1", term "二週間以内" en "within two weeks"]
 def «第三十五条第一項の公告の期間» : Period := .weeks 2
 
 /-- 第一項本文: 当該銀行は、当該決議又は決定の日から二週間以内に、当該決議又は決定の要旨及び当該事業の
 一部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨を官報に公告することができる。
-その公告をした（期間内に所定の事項を掲げて官報に公告した。）。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けの官報公告" paraphrase "官報に公告することができる" en "official gazette notice of the transfer or acquisition of part of the business"]
+その公告をした（決議又は決定がされ、期間内に所定の事項を掲げて官報に公告した。）。 -/
+@[provision "35/1", term "銀行を当事者とする事業の一部の譲渡又は譲受けについて株主総会若しくは取締役会の決議又は執行役の決定がされたときは、当該銀行は、当該決議又は決定の日から二週間以内に、当該決議又は決定の要旨及び当該事業の一部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨を官報に公告することができる"
+    en "when the resolution or decision has been made, the bank may, within two weeks from its date, give public notice in the Official Gazette of its gist and that objecting creditors should state their objections within a certain period (and it has done so)"]
 def «第三十五条第一項_官報に公告した» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十五条第一項の決議又は決定がされたとき» w «銀行» «事業の譲渡又は譲受け» ∧
@@ -100,12 +105,20 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     Decidable («第三十五条第一項_官報に公告した» w b x) := by
   unfold «第三十五条第一項_官報に公告した»; infer_instance
 
-/-! ## 第三項 各別の催告を要しない場合（第三十四条第三項の準用） -/
+/-! ## 第三項 準用 -/
 
-/-- 第三項（第三十四条第三項の準用）: 第三十五条第一項の規定にかかわらず、銀行が、同項の規定による公告を、
-官報のほか、第五十七条の規定による定款の定めに従い、同条各号に掲げる公告方法によりするときは、同項の各別の
-催告は、することを要しない（同条第三項の定義を、この譲渡又は譲受けとこの銀行の事実について呼ぶ。）。 -/
-@[provision "35/3", applies "34/3"]
+/-- 第三項: 前条第三項から第五項までの規定は、第一項の規定によりされた公告及び催告に係る債権者の異議について
+準用する。 -/
+@[provision "35/3", term "前条第三項から第五項までの規定は、第一項の規定によりされた公告及び催告に係る債権者の異議について準用する"
+    en "the provisions of paragraphs (3) to (5) of the preceding Article apply mutatis mutandis to creditors' objections relating to the notice and individual notice given under paragraph (1)", entity]
+structure «第三十五条第三項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第三項（第三十四条第三項の準用）: 第一項の規定にかかわらず、銀行が、同項の規定による公告を、官報のほか、
+第五十七条の規定による定款の定めに従い、同条各号に掲げる公告方法によりするときは、同項の各別の催告は、
+することを要しない（同条第三項の定義を、この譲渡又は譲受けとこの銀行の事実について呼ぶ。）。 -/
+@[provision "35/3", applies "34/3", term "第一項の規定にかかわらず、銀行が、同項の規定による公告を、官報のほか、第五十七条の規定による定款の定めに従い、同条各号に掲げる公告方法によりするときは、同項の各別の催告は、することを要しない"
+    en "(as applied) notwithstanding paragraph (1), when the bank gives the notice, in addition to the Official Gazette, by a method listed in the items of Article 57 in accordance with its articles of incorporation, the individual notice is not required"]
 def «第三十五条第三項_各別の催告を要しない» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十四条第三項_各別の催告を要しない» w «銀行» «事業の譲渡又は譲受け»
@@ -119,7 +132,8 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
 /-- 第一項ただし書: 当該銀行が本文の公告をするときは、預金者等その他政令で定める債権者以外の知れている
 債権者には、各別に（公告と同じ事項を、決議又は決定の日から二週間以内に）催告しなければならない（当該債権者に
 対して負う。）。第三項で準用する第三十四条第三項の場合は要しない。 -/
-@[provision "35/1", term "事業の一部の譲渡又は譲受けにおける知れている債権者への各別の催告" paraphrase "各別にこれを催告しなければならない" en "individual notice to known creditors on the transfer or acquisition of part of the business"]
+@[provision "35/1", term "ただし、預金者等その他政令で定める債権者以外の知れている債権者には、各別にこれを催告しなければならない"
+    en "provided that the bank shall give individual notice of it to known creditors other than depositors etc. and other creditors specified by Cabinet Order"]
 def «第三十五条第一項_各別の催告義務» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -133,7 +147,8 @@ def «第三十五条第一項_各別の催告義務» (w : «第三十四条の
   else none
 
 /-- 第一項ただし書: 当該債権者について各別の催告の義務を果たした。 -/
-@[provision "35/1"]
+@[provision "35/1", term "預金者等その他政令で定める債権者以外の知れている債権者には、各別にこれを催告し"
+    en "gave individual notice to the known creditor other than depositors etc. and other creditors specified by Cabinet Order"]
 def «第三十五条第一項_債権者への各別の催告義務を履行した» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Prop :=
@@ -146,26 +161,15 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     Decidable («第三十五条第一項_債権者への各別の催告義務を履行した» w b x c) := by
   unfold «第三十五条第一項_債権者への各別の催告義務を履行した»; infer_instance
 
-/-- 第一項ただし書: 当該銀行のすべての債権者について各別の催告義務を果たした。 -/
-@[provision "35/1"]
-def «第三十五条第一項_各別の催告義務を履行した» (w : «第三十四条の事実»)
-    («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
-  ∀ c ∈ w.«第三十四条_債権者» «銀行»,
-    «第三十五条第一項_債権者への各別の催告義務を履行した» w «銀行» «事業の譲渡又は譲受け» c
-
-instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Ref «銀行法施行令».«会社分割等») :
-    Decidable («第三十五条第一項_各別の催告義務を履行した» w b x) := by
-  unfold «第三十五条第一項_各別の催告義務を履行した»; infer_instance
-
 /-! ## 第二項 異議を述べるべき期間 -/
 
 /-- 第二項: 前項の期間は、一月を下つてはならない。 -/
-@[provision "35/2"]
+@[provision "35/2", term "一月" en "one month"]
 def «第三十五条第二項の最短期間» : Period := .months 1
 
 /-- 第二項: 前項の期間（異議を述べるべき期間）は、一月を下つてはならない。期間の末日は、公告の日及び各別の
 催告の日のそれぞれから一月の期間の末日以後でなければならない。 -/
-@[provision "35/2", term "事業の一部の譲渡又は譲受けの異議を述べるべき期間が一月を下らない" paraphrase "前項の期間は、一月を下つてはならない" en "objection period on partial business transfer not shorter than one month"]
+@[provision "35/2", term "前項の期間は、一月を下つてはならない" en "the period under the preceding paragraph shall not be shorter than one month"]
 def «第三十五条第二項_期間が一月を下らない» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十五条第一項の決議又は決定がされたとき» w «銀行» «事業の譲渡又は譲受け» →
@@ -183,9 +187,9 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
 
 /-! ## 第三項 第三十四条第四項・第五項の準用 -/
 
-/-- 第三項: 第一項の規定によりされた公告及び催告（期間内に所定の事項を掲げた官報公告で、第二項の期間を
-満たすもの）に係る債権者の異議であること。 -/
-@[provision "35/3"]
+/-- 第三項: 第一項の規定によりされた公告（期間内に所定の事項を掲げた官報公告で、第二項の期間を満たすもの）で
+あること。 -/
+@[provision "35/3", term "第一項の規定によりされた公告" en "notice given under paragraph (1)"]
 def «第三十五条第三項_第一項の規定によりされた公告» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十五条第一項_官報に公告した» w «銀行» «事業の譲渡又は譲受け» ∧
@@ -195,9 +199,10 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     Decidable («第三十五条第三項_第一項の規定によりされた公告» w b x) := by
   unfold «第三十五条第三項_第一項の規定によりされた公告»; infer_instance
 
-/-- 第三項（第三十四条第四項・第五項の準用）: 債権者が第三十五条第一項の期間内に異議を述べた（同条の定義を、
+/-- 第三項（第三十四条第四項・第五項の準用）: 債権者が第一項の期間内に異議を述べた（同条の定義を、
 この譲渡又は譲受け・銀行・債権者について呼ぶ。）。 -/
-@[provision "35/3", applies "34/4"]
+@[provision "35/3", applies "34/4", term "債権者が第一項の期間内に異議を述べ"
+    en "(as applied) the creditor stated an objection within the period under paragraph (1)"]
 def «第三十五条第三項_期間内に異議を述べた» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Prop :=
@@ -207,9 +212,10 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     (c : Ref «民法».«人») : Decidable («第三十五条第三項_期間内に異議を述べた» w b x c) := by
   unfold «第三十五条第三項_期間内に異議を述べた»; infer_instance
 
-/-- 第三項（第三十四条第四項の準用）: 債権者が第三十五条第一項の期間内に異議を述べなかつたときは、当該債権者
-は、当該事業の一部の譲渡又は譲受けについて承認したものとみなす。 -/
-@[provision "35/3", applies "34/4", term "事業の一部の譲渡又は譲受けを承認したものとみなす" paraphrase "承認したものとみなす" en "deemed approval of the transfer or acquisition of part of the business"]
+/-- 第三項（第三十四条第四項の準用）: 債権者が第一項の期間内に異議を述べなかつたときは、当該債権者は、当該事業
+の（一部の）譲渡又は譲受けについて承認したものとみなす。 -/
+@[provision "35/3", applies "34/4", term "債権者が第一項の期間内に異議を述べなかつたときは、当該債権者は、当該事業の全部の譲渡又は譲受けについて承認したものとみなす"
+    en "(as applied to a partial transfer) when a creditor has not stated an objection within the period, the creditor is deemed to have approved the transfer or acquisition"]
 def «第三十五条第三項_承認したものとみなす» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Prop :=
@@ -220,10 +226,11 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     (c : Ref «民法».«人») : Decidable («第三十五条第三項_承認したものとみなす» w b x c) := by
   unfold «第三十五条第三項_承認したものとみなす»; infer_instance
 
-/-- 第三項（第三十四条第五項ただし書の準用）: 当該事業の一部の譲渡又は譲受けをしても当該債権者を害する
+/-- 第三項（第三十四条第五項ただし書の準用）: 当該事業の（一部の）譲渡又は譲受けをしても当該債権者を害する
 おそれがない（判断を要する。第三十四条と同じ、譲渡又は譲受け・銀行・債権者についての事実を問う。）。 -/
 @[provision "35/3", applies "34/5",
-    term "事業の一部の譲渡又は譲受けをしても債権者を害するおそれがない" paraphrase "当該債権者を害するおそれがない" en "no risk of harm to the creditor from the partial business transfer" status "open"]
+    term "当該事業の全部の譲渡又は譲受けをしても当該債権者を害するおそれがない"
+    en "(as applied to a partial transfer) the transfer or acquisition is not likely to harm the creditor" status "open"]
 def «第三十五条第三項_債権者を害するおそれがない» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Prop :=
@@ -234,11 +241,12 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
     (c : Ref «民法».«人») : Decidable («第三十五条第三項_債権者を害するおそれがない» w b x c) := by
   unfold «第三十五条第三項_債権者を害するおそれがない»; infer_instance
 
-/-- 第三項（第三十四条第五項の準用）: 債権者が第三十五条第一項の期間内に異議を述べたときは、当該銀行は、
+/-- 第三項（第三十四条第五項の準用）: 債権者が第一項の期間内に異議を述べたときは、当該銀行は、
 弁済し、又は相当の担保を提供し、若しくは当該債権者に弁済を受けさせることを目的として信託会社若しくは
 信託業務を営む他の金融機関に相当の財産を信託しなければならない（期限の定めがない。当該債権者に対して負う。）。
-ただし、当該事業の一部の譲渡又は譲受けをしても当該債権者を害するおそれがないときは、この限りでない。 -/
-@[provision "35/3", applies "34/5", term "事業の一部の譲渡又は譲受けに異議を述べた債権者に対する弁済等" paraphrase "弁済し、又は相当の担保を提供し" en "payment or security to a creditor objecting to the partial business transfer"]
+ただし、当該事業の（一部の）譲渡又は譲受けをしても当該債権者を害するおそれがないときは、この限りでない。 -/
+@[provision "35/3", applies "34/5", term "債権者が第一項の期間内に異議を述べたときは、当該銀行は、弁済し、又は相当の担保を提供し、若しくは当該債権者に弁済を受けさせることを目的として信託会社若しくは信託業務を営む他の金融機関に相当の財産を信託しなければならない。ただし、当該事業の全部の譲渡又は譲受けをしても当該債権者を害するおそれがないときは、この限りでない"
+    en "(as applied to a partial transfer) when a creditor has stated an objection within the period, the bank shall pay, provide reasonable security, or entrust reasonable property in trust for the creditor; this does not apply when the transfer or acquisition is not likely to harm the creditor"]
 def «第三十五条第三項_弁済等の義務» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -248,30 +256,24 @@ def «第三十五条第三項_弁済等の義務» (w : «第三十四条の事
     some { obligor := .person «銀行», owedTo := .person «債権者», deadline := .continuing }
   else none
 
-/-- 第三項（第三十四条第五項の準用）: 当該債権者について弁済等の義務を果たした（義務が生じていれば、弁済、
-相当の担保の提供又は相当の財産の信託のいずれかをした。）。 -/
-@[provision "35/3", applies "34/5"]
+/-- 第三項（第三十四条第五項の準用）: 当該債権者について弁済等の義務を果たした（義務が生じていれば、弁済し、
+又は相当の担保を提供し、若しくは信託会社若しくは信託業務を営む他の金融機関に相当の財産を信託した。）。 -/
+@[provision "35/3", applies "34/5", term "弁済し、又は相当の担保を提供し、若しくは当該債権者に弁済を受けさせることを目的として信託会社若しくは信託業務を営む他の金融機関に相当の財産を信託し"
+    en "(as applied) paid, provided reasonable security, or entrusted reasonable property to a trust company or another financial institution carrying on trust business for the purpose of having the creditor receive payment"]
 def «第三十五条第三項_債権者への弁済等の義務を履行した» (w : «第三十四条の事実»)
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
     («債権者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十五条第三項_弁済等の義務» w «銀行» «事業の譲渡又は譲受け» «債権者»).toList,
-    ∃ m ∈ w.«第三十四条第五項_講じた措置» «事業の譲渡又は譲受け» «銀行» «債権者»,
-      «第三十四条第五項の措置に当たる» w «銀行» m
+    w.«第三十四条第五項_弁済した» «事業の譲渡又は譲受け» «銀行» «債権者» = true ∨
+    (w.«第三十四条第五項_担保を提供した» «事業の譲渡又は譲受け» «銀行» «債権者» = true ∧
+      «第三十四条第五項の相当の担保» w «銀行» «事業の譲渡又は譲受け» «債権者») ∨
+    ∃ t ∈ w.«第三十四条第五項_財産を信託した者» «事業の譲渡又は譲受け» «銀行» «債権者»,
+      «第三十四条第五項の信託会社又は信託業務を営む他の金融機関» w «銀行» t ∧
+      «第三十四条第五項の相当の財産» w «銀行» «事業の譲渡又は譲受け» «債権者» t
 
 instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Ref «銀行法施行令».«会社分割等»)
     (c : Ref «民法».«人») :
     Decidable («第三十五条第三項_債権者への弁済等の義務を履行した» w b x c) := by
   unfold «第三十五条第三項_債権者への弁済等の義務を履行した»; infer_instance
-
-/-- 第三項（第三十四条第五項の準用）: 当該銀行のすべての債権者について弁済等の義務を果たした。 -/
-@[provision "35/3", applies "34/5"]
-def «第三十五条第三項_弁済等の義務を履行した» (w : «第三十四条の事実»)
-    («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
-  ∀ c ∈ w.«第三十四条_債権者» «銀行»,
-    «第三十五条第三項_債権者への弁済等の義務を履行した» w «銀行» «事業の譲渡又は譲受け» c
-
-instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Ref «銀行法施行令».«会社分割等») :
-    Decidable («第三十五条第三項_弁済等の義務を履行した» w b x) := by
-  unfold «第三十五条第三項_弁済等の義務を履行した»; infer_instance
 
 end «銀行法»

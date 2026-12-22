@@ -28,8 +28,10 @@ import Law.L336AC0000000159.Art35_17_15
 * 第三項（定期的に、又は必要に応じて）、第四項（解除その他の経済産業省令で定める必要な措置）、第五項（記録の
   作成・保存）は期限の定めのない継続的な義務（`.continuing`）とし、満たしたかは委任事項の入力とする。いずれも
   事業者が負い、特定の者に対して負うものではない（`.none`）。
-* `«第三十五条の十七の八».«規定に違反している»` は本条のいずれかの規定への違反をまとめ、第三十五条の十七の十
-  （改善命令の「前二条の規定に違反している」）と第五十三条が用いる。
+* 本条の規定への違反（第二項の違反は、締結してはならない場合に締結したこと）は、第三十五条の十七の十の
+  `«前二条の規定に違反している»` が各項の定義から判断する。
+* 第二項と第四項の「…基準に適合せず、又は適合しないおそれがあると認めるとき」は、各項の文言ごとに定義する
+  （第四項の定義は、措置が同じ相手方の事実であるので第二項の定義で判断する。）。
 
 関係による符号化（`Horei.Relation`）: 参照符号化の、事業者の記録 `«第三十五条の十七の二の者»` と契約の記録
 `«クレジットカード番号等取扱契約の締結等»`（契約の相手方の記録と、その措置の記録を含む。）及び契約の一覧と記録の
@@ -56,7 +58,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-- 第三十五条の十七の八の判断に必要な、クレジットカード番号等取扱契約締結事業者が締結しようとし、又は締結した
 取扱いを認める契約と、事業者の調査等に関する事実。第三十五条の十七の二（事業者と契約）と第三十五条の十七の十五
 （相手方の不正利用防止の措置）の状況を拡張する。 -/
-@[provision "35_17_8/1", situation]
+@[provision "35_17_8", situation]
 structure «第三十五条の十七の八の事実» extends «第三十五条の十七の二の事実», «第三十五条の十七の十五の事実» where
   /-- その契約を締結した日、又は締結しようとする日。 -/
   «取扱契約の締結の日» : Ref «クレジットカード番号等の取扱いを認める契約» → Date
@@ -82,15 +84,21 @@ structure «第三十五条の十七の八の事実» extends «第三十五条�
   /-- 第五項: その者が、経済産業省令で定めるところにより、第一項及び第三項の規定による調査に関する記録を作成し、
   これを保存しているか（委任事項）。 -/
   «経済産業省令で定めるところにより調査に関する記録を作成し保存している» : Ref «民法».«人» → Bool
-attribute [provision "35_17_8/1", term "契約の締結の日" paraphrase "その契約の締結" en "date of conclusion of the contract"] «割賦販売法».«第三十五条の十七の八の事実».«取扱契約の締結の日»
+attribute [provision "35_17_8/1", term "その契約の締結" en "the conclusion of that contract (its date)"] «割賦販売法».«第三十五条の十七の八の事実».«取扱契約の締結の日»
 attribute [provision "35_17_8/3", term "クレジットカード番号等取扱契約を締結した" en "has concluded the credit card number handling contract"] «割賦販売法».«第三十五条の十七の八の事実».«取扱契約を締結した»
-attribute [provision "35_17_8/1", term "調査をした日" paraphrase "経済産業省令で定める事項を調査しなければならない" en "date of the investigation under paragraph 1"] «割賦販売法».«第三十五条の十七の八の事実».«締結前の調査をした日»
+attribute [provision "35_17_8/1", term "調査" en "the investigation (its date)"] «割賦販売法».«第三十五条の十七の八の事実».«締結前の調査をした日»
+attribute [provision "35_17_8/1", term "経済産業省令で定める事項を調査" en "investigates the matters specified by METI ordinance"] «割賦販売法».«第三十五条の十七の八の事実».«経済産業省令で定める事項を経済産業省令で定めるところにより調査した»
+attribute [provision "35_17_8/2", term "適合しないおそれがあると認める" en "finds a risk of non-conformity"] «割賦販売法».«第三十五条の十七の八の事実».«基準に適合しないおそれがあると認める»
+attribute [provision "35_17_8/3", term "第一項に規定する事項を調査" en "investigates the matters prescribed in paragraph (1)"] «割賦販売法».«第三十五条の十七の八の事実».«定期的に又は必要に応じて第一項に規定する事項を調査している»
+attribute [provision "35_17_8/4", term "経済産業省令で定める必要な措置" en "the necessary measures specified by METI ordinance"] «割賦販売法».«第三十五条の十七の八の事実».«解除その他の経済産業省令で定める必要な措置を講じた»
+attribute [provision "35_17_8/5", term "調査に関する記録を作成し、これを保存" en "prepares records of the investigations and keeps them"] «割賦販売法».«第三十五条の十七の八の事実».«経済産業省令で定めるところにより調査に関する記録を作成し保存している»
 
 namespace «第三十五条の十七の八»
 
 /-- 事業者がクレジットカード番号等取扱契約締結事業者であり、当該契約がその者の業として締結する（締結しようとする）
 クレジットカード番号等取扱契約である。 -/
-@[provision "35_17_8/1"]
+@[provision "35_17_8/1", term "クレジットカード番号等取扱契約を締結しようとする場合"
+    en "where it intends to conclude a credit card number handling contract"]
 def «事業者のクレジットカード番号等取扱契約» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
@@ -109,8 +117,8 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
 /-- 第一項: 経済産業省令で定めるところにより、クレジットカード番号等の適切な管理等に支障を及ぼすおそれの有無に
 関する事項であつて経済産業省令で定める事項を調査した（事項と方法は経済産業省令（割賦販売法施行規則）が定める。
 省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/1", term "経済産業省令で定める事項" context "クレジットカード番号等の適切な管理等に支障を及ぼすおそれの有無に関する事項"
-    en "matters specified by METI ordinance (risk to proper management of credit card numbers)"
+@[provision "35_17_8/1", term "経済産業省令で定めるところにより、販売業者又は役務提供事業者によるクレジットカード番号等の適切な管理及び利用者によるクレジットカード番号等の不正な利用の防止を図るため、クレジットカード番号等取扱契約を締結しようとする販売業者又は役務提供事業者に関し、クレジットカード番号等の適切な管理又は利用者によるクレジットカード番号等の不正な利用の防止（以下「クレジットカード番号等の適切な管理等」という。）に支障を及ぼすおそれの有無に関する事項であつて経済産業省令で定める事項を調査"
+    en "investigates, as specified by METI ordinance, the matters specified by METI ordinance concerning whether there is a risk of hindrance to the proper management of credit card numbers etc."
     status "delegated"]
 def «経済産業省令で定める事項を調査した» (w : «第三十五条の十七の八の事実»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
@@ -124,7 +132,8 @@ instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジ�
 その契約の締結に先立つて、経済産業省令で定めるところにより、販売業者又は役務提供事業者に関し、クレジットカード
 番号等の適切な管理等に支障を及ぼすおそれの有無に関する事項であつて経済産業省令で定める事項を調査しなければ
 ならない（事業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "35_17_8/1", term "クレジットカード番号等取扱契約締結事業者の調査" context "締結前" paraphrase "その契約の締結に先立つて" en "pre-contract investigation by credit card number handling contract concluding business operator"]
+@[provision "35_17_8/1", term "クレジットカード番号等取扱契約締結事業者は、クレジットカード番号等取扱契約を締結しようとする場合には、その契約の締結に先立つて、経済産業省令で定めるところにより、販売業者又は役務提供事業者によるクレジットカード番号等の適切な管理及び利用者によるクレジットカード番号等の不正な利用の防止を図るため、クレジットカード番号等取扱契約を締結しようとする販売業者又は役務提供事業者に関し、クレジットカード番号等の適切な管理又は利用者によるクレジットカード番号等の不正な利用の防止（以下「クレジットカード番号等の適切な管理等」という。）に支障を及ぼすおそれの有無に関する事項であつて経済産業省令で定める事項を調査しなければならない"
+    en "a credit card number handling contract concluding business operator, where it intends to conclude a credit card number handling contract, shall, prior to concluding it, investigate the matters specified by METI ordinance"]
 def «第一項の義務» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») :
@@ -148,10 +157,10 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
     Decidable («第一項の義務を満たす» w p c) := by
   unfold «第一項の義務を満たす»; infer_instance
 
-/-! ## 第二項・第四項に共通: 基準に適合せず、又は適合しないおそれがあると認める -/
+/-! ## 第二項 -/
 
 /-- 第二項・第四項: 適合しないおそれがある（判断を要する。）。 -/
-@[provision "35_17_8/2", term "基準に適合しないおそれ" paraphrase "基準に適合せず、又は適合しないおそれがある" en "risk of non-conformity with standards" status "open"]
+@[provision "35_17_8/2", term "適合しないおそれがある" en "there is a risk of non-conformity" status "open"]
 def «適合しないおそれがある» (w : «第三十五条の十七の八の事実»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
   w.«基準に適合しないおそれがあると認める» c = true
@@ -160,11 +169,12 @@ instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジ�
     Decidable («適合しないおそれがある» w c) := by
   unfold «適合しないおそれがある»; infer_instance
 
-/-- 第二項・第四項: 販売業者又は役務提供事業者（契約の相手方）が講じ、又は講じようとする第三十五条の十六第一項
-若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の十六第一項若しくは第三項又は
-第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認める。第三十五条の十六第三項の措置は
-相手方にクレジットカード番号等取扱受託業者がいるときに問う。 -/
-@[provision "35_17_8/2"]
+/-- 第二項: 前項の規定による調査その他の方法により知つた事項からみて、販売業者又は役務提供事業者（契約の相手方）が
+講じようとする第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の
+十六第一項若しくは第三項又は第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認める。
+第三十五条の十六第三項の措置は相手方にクレジットカード番号等取扱受託業者がいるときに問う。 -/
+@[provision "35_17_8/2", term "前項の規定による調査その他の方法により知つた事項からみて、販売業者又は役務提供事業者が講じようとする第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認める"
+    en "finds, in light of matters learned through the investigation under the preceding paragraph or otherwise, that the measures the seller or service provider intends to take do not conform, or are at risk of not conforming, to the respective standards"]
 def «基準に適合せず又は適合しないおそれがあると認める» (w : «第三十五条の十七の八の事実»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
   ¬ «第一項の基準に適合する措置» w.«to第三十五条の十六の事実» (w.«取扱いを認める契約の相手方» c) ∨
@@ -180,12 +190,11 @@ instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジ�
     Decidable («基準に適合せず又は適合しないおそれがあると認める» w c) := by
   unfold «基準に適合せず又は適合しないおそれがあると認める»; infer_instance
 
-/-! ## 第二項 -/
-
 /-- 第二項: クレジットカード番号等取扱契約締結事業者は、前項の規定による調査その他の方法により知つた事項からみて、
 販売業者又は役務提供事業者が講じようとする措置がそれぞれの基準に適合せず、又は適合しないおそれがあると認める
 ときは、クレジットカード番号等取扱契約を締結してはならない（締結してはならない場合）。 -/
-@[provision "35_17_8/2", term "クレジットカード番号等取扱契約の締結の禁止" paraphrase "クレジットカード番号等取扱契約を締結してはならない" en "prohibition of concluding credit card number handling contracts"]
+@[provision "35_17_8/2", term "クレジットカード番号等取扱契約締結事業者は、前項の規定による調査その他の方法により知つた事項からみて、販売業者又は役務提供事業者が講じようとする第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認めるときは、クレジットカード番号等取扱契約を締結してはならない"
+    en "a credit card number handling contract concluding business operator shall not conclude a credit card number handling contract when it finds that the measures do not conform or are at risk of not conforming to the standards"]
 def «締結してはならない» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
@@ -196,21 +205,12 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Decidable («締結してはならない» w p c) := by
   unfold «締結してはならない»; infer_instance
 
-/-- 第二項に違反する: 締結してはならない場合に締結した。 -/
-@[provision "35_17_8/2"]
-def «第二項に違反する» (w : «第三十五条の十七の八の事実») (p : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
-  «締結してはならない» w p c ∧ w.«取扱契約を締結した» c = true
-
-instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Decidable («第二項に違反する» w p c) := by
-  unfold «第二項に違反する»; infer_instance
-
 /-! ## 第三項 -/
 
 /-- 第三項: そのクレジットカード番号等取扱契約を締結したクレジットカード等購入あつせん関係販売業者又は
 クレジットカード等購入あつせん関係役務提供事業者（との契約）。 -/
-@[provision "35_17_8/3"]
+@[provision "35_17_8/3", term "そのクレジットカード番号等取扱契約を締結したクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者"
+    en "the credit card purchase intermediation related seller or service provider with which it has concluded the credit card number handling contract"]
 def «締結した関係販売業者等との契約» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
@@ -226,10 +226,10 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
     Decidable («締結した関係販売業者等との契約» w p c) := by
   unfold «締結した関係販売業者等との契約»; infer_instance
 
-/-- 第三項: 定期的に、又は必要に応じて、経済産業省令で定めるところにより、第一項に規定する事項を調査している
-（方法は経済産業省令が定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/3", term "定期的に、又は必要に応じて" context "クレジットカード番号等取扱契約締結後の調査"
-    en "periodically or as necessary (post-contract investigation)" status "delegated"]
+/-- 第三項: 経済産業省令で定めるところにより、第一項に規定する事項を調査している（方法は経済産業省令が定める。
+省令が符号化されるまでは入力とする。定期的に、又は必要に応じて調査しているかを含む。）。 -/
+@[provision "35_17_8/3", term "経済産業省令で定めるところにより、第一項に規定する事項を調査"
+    en "investigating the matters prescribed in paragraph (1) as specified by METI ordinance" status "delegated"]
 def «定期的に又は必要に応じて調査している» (w : «第三十五条の十七の八の事実»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
   w.«定期的に又は必要に応じて第一項に規定する事項を調査している» c = true
@@ -242,7 +242,8 @@ instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジ�
 カード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者について、定期的に、又は
 必要に応じて、経済産業省令で定めるところにより、第一項に規定する事項を調査しなければならない（期限の定めのない
 継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "35_17_8/3", term "クレジットカード番号等取扱契約締結事業者の調査" context "締結後" paraphrase "定期的に、又は必要に応じて" en "post-contract investigation"]
+@[provision "35_17_8/3", term "クレジットカード番号等取扱契約締結事業者は、そのクレジットカード番号等取扱契約を締結したクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者について、定期的に、又は必要に応じて、経済産業省令で定めるところにより、第一項に規定する事項を調査しなければならない"
+    en "a credit card number handling contract concluding business operator shall investigate, periodically or as necessary, the matters prescribed in paragraph (1) regarding the related sellers or service providers with which it has concluded contracts"]
 def «第三項の義務» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») :
@@ -265,6 +266,19 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
 
 /-! ## 第四項 -/
 
+/-- 第四項: 前項の規定による調査その他の方法により知つた事項からみて、クレジットカード等購入あつせん関係販売業者
+又はクレジットカード等購入あつせん関係役務提供事業者が講ずる措置がそれぞれの基準に適合せず、又は適合しないおそれが
+あると認める（措置は相手方の事実であり、第二項の定義で判断する。）。 -/
+@[provision "35_17_8/4", term "前項の規定による調査その他の方法により知つた事項からみて、クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者が講ずる第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認める"
+    en "finds, in light of matters learned through the investigation under the preceding paragraph or otherwise, that the measures the related seller or service provider takes do not conform, or are at risk of not conforming, to the respective standards"]
+def «第四項の基準に適合せず又は適合しないおそれがあると認める» (w : «第三十五条の十七の八の事実»)
+    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
+  «基準に適合せず又は適合しないおそれがあると認める» w c
+
+instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジットカード番号等の取扱いを認める契約») :
+    Decidable («第四項の基準に適合せず又は適合しないおそれがあると認める» w c) := by
+  unfold «第四項の基準に適合せず又は適合しないおそれがあると認める»; infer_instance
+
 /-- 第四項: クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置を講じた（措置は経済産業
 省令が定める。省令が符号化されるまでは入力とする。）。 -/
 @[provision "35_17_8/4", term "クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置"
@@ -283,13 +297,14 @@ instance (w : «第三十五条の十七の八の事実») (c : Ref «クレジ�
 措置がそれぞれの基準に適合せず、又は適合しないおそれがあると認めるときは、クレジットカード番号等取扱契約の解除
 その他の経済産業省令で定める必要な措置を講じなければならない（期限の定めはない。特定の者に対して負うものでは
 ない。）。 -/
-@[provision "35_17_8/4", term "クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置" en "termination of the credit card number handling contract and other necessary measures specified by Order of the Ministry of Economy, Trade and Industry"]
+@[provision "35_17_8/4", term "クレジットカード番号等取扱契約締結事業者は、前項の規定による調査その他の方法により知つた事項からみて、クレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者が講ずる第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する措置がそれぞれ第三十五条の十六第一項若しくは第三項又は第三十五条の十七の十五に規定する基準に適合せず、又は適合しないおそれがあると認めるときは、クレジットカード番号等取扱契約の解除その他の経済産業省令で定める必要な措置を講じなければならない"
+    en "a credit card number handling contract concluding business operator, when it finds non-conformity or risk of it, shall take termination of the contract and other necessary measures specified by METI ordinance"]
 def «第四項の義務» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «締結した関係販売業者等との契約» w «クレジットカード番号等取扱契約締結事業者» c ∧
-      «基準に適合せず又は適合しないおそれがあると認める» w c then
+      «第四項の基準に適合せず又は適合しないおそれがあると認める» w c then
     some { obligor := .person «クレジットカード番号等取扱契約締結事業者»
            owedTo := .none
            deadline := .continuing }
@@ -307,9 +322,10 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
 
 /-! ## 第五項 -/
 
-/-- 第五項: 経済産業省令で定めるところにより、調査に関する記録を作成し、これを保存している（方法は経済産業省令が
+/-- 第五項: 第一項及び第三項の規定による調査に関する記録を作成し、これを保存している（方法は経済産業省令が
 定める。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_8/5", term "調査に関する記録の作成及び保存の方法" paraphrase "経済産業省令で定めるところにより、第一項及び第三項の規定による調査に関する記録を作成し、これを保存" en "method of preparing and keeping investigation records" status "delegated"]
+@[provision "35_17_8/5", term "第一項及び第三項の規定による調査に関する記録を作成し、これを保存"
+    en "preparing records of the investigations under paragraphs (1) and (3) and keeping them" status "delegated"]
 def «記録を作成し保存している» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
   w.«経済産業省令で定めるところにより調査に関する記録を作成し保存している»
@@ -322,7 +338,8 @@ instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».�
 /-- 第五項: クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、第一項及び第三項の規定に
 よる調査に関する記録を作成し、これを保存しなければならない（第一項又は第三項の調査の義務が生ずる契約がある間の、
 期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "35_17_8/5", term "調査に関する記録の作成及び保存" paraphrase "調査に関する記録を作成し、これを保存しなければならない" en "preparation and keeping of investigation records"]
+@[provision "35_17_8/5", term "クレジットカード番号等取扱契約締結事業者は、経済産業省令で定めるところにより、第一項及び第三項の規定による調査に関する記録を作成し、これを保存しなければならない"
+    en "a credit card number handling contract concluding business operator shall, as specified by METI ordinance, prepare records of the investigations under paragraphs (1) and (3) and keep them"]
 def «第五項の義務» (w : «第三十五条の十七の八の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -342,25 +359,6 @@ def «第五項の義務を満たす» (w : «第三十五条の十七の八の�
 instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».«人») :
     Decidable («第五項の義務を満たす» w p) := by
   unfold «第五項の義務を満たす»; infer_instance
-
-/-! ## 本条の規定への違反 -/
-
-/-- 本条の規定に違反している: その者の業として締結する（締結しようとする）いずれかの契約について第一項、第三項
-若しくは第四項の義務を満たさず、若しくは第二項に違反し、又は第五項の義務を満たさない（第三十五条の十七の十が
-用いる。）。 -/
-@[provision "35_17_8"]
-def «規定に違反している» (w : «第三十五条の十七の八の事実»)
-    («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
-  (∃ c ∈ w.«業として締結する取扱いを認める契約» «クレジットカード番号等取扱契約締結事業者»,
-    ¬ «第一項の義務を満たす» w «クレジットカード番号等取扱契約締結事業者» c ∨
-      «第二項に違反する» w «クレジットカード番号等取扱契約締結事業者» c ∨
-      ¬ «第三項の義務を満たす» w «クレジットカード番号等取扱契約締結事業者» c ∨
-      ¬ «第四項の義務を満たす» w «クレジットカード番号等取扱契約締結事業者» c) ∨
-    ¬ «第五項の義務を満たす» w «クレジットカード番号等取扱契約締結事業者»
-
-instance (w : «第三十五条の十七の八の事実») (p : Ref «民法».«人») :
-    Decidable («規定に違反している» w p) := by
-  unfold «規定に違反している»; infer_instance
 
 end «第三十五条の十七の八»
 

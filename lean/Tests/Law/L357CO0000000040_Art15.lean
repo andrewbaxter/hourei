@@ -31,15 +31,15 @@ def «法人の状況» : «第十五条の法人の事実» := { «P保有» 51
   «人としての事実» := fun p =>
     if p = «個人株主P» then «個人» else if p = «外国政府X» then «外国法人» else «内国法人»
   «第十五条の該当する法人の別» := fun p =>
-    if p = «基金» then .«投資者保護基金»
-    else if p = «預金保険» then .«預金保険機構»
-    else if p = «貯金保険» then .«農水産業協同組合貯金保険機構»
-    else if p = «保護機構» then .«保険契約者保護機構»
-    else if p = «年金法人» then .«年金積立金管理運用独立行政法人»
-    else if p = «取得機構» then .«銀行等保有株式取得機構»
-    else if p = «外国政府X» then .«外国政府»
-    else if p = «個人株主P» then .«預金保険機構»
-    else .«各号に掲げる法人以外の法人» }
+    if p = «基金» then some .«投資者保護基金»
+    else if p = «預金保険» then some .«預金保険機構»
+    else if p = «貯金保険» then some .«農水産業協同組合貯金保険機構»
+    else if p = «保護機構» then some .«保険契約者保護機構»
+    else if p = «年金法人» then some .«年金積立金管理運用独立行政法人»
+    else if p = «取得機構» then some .«銀行等保有株式取得機構»
+    else if p = «外国政府X» then some .«外国政府»
+    else if p = «個人株主P» then some .«預金保険機構»
+    else none }
 
 -- 各号がそれぞれ単独で該当する。
 example : «第十五条の国及び地方公共団体に準ずる法人» «法人の状況» «基金» := by decide

@@ -17,7 +17,7 @@ import Law.L336AC0000000159.Art11
   `«商法».«営業所の事実»` の事実である。その他の営業所は、置く営業所のうち主たる営業所でないものとする。
   代理店はその者のために業務を行う場所であり、営業所と同じ種類の実体として、その者の代理店（`«第十七条_代理店»`、
   すべてを挙げる。）を本条の事実とする。参照符号化は営業所と代理店の数を一つの記録（`«営業所及び代理店»`）で
-  問うていたが、数は挙げられた営業所・代理店から数える（`«その他の営業所の数»`・`«代理店の数»`）。
+  問うていたが、数は挙げられた営業所・代理店から数える（`«その他の営業所の数»`。代理店の数は額の定義で数える。）。
   主たる営業所がない（`none`）ときは、主たる営業所についての十万円は加えない。
 * 営業所及び代理店はその時点の状況の事実であり、第十六条（供託の時）、第十八条の二（廃止の前後）、第十八条の三
   （基準日）はそれぞれの時点の状況でこの額を求める。
@@ -41,21 +41,23 @@ namespace «第十七条»
 /-! ## 事実 -/
 
 /-- 第二項: 営業保証金（前受業務保証金）として供託する一の供託物（金銭又は有価証券）。 -/
-@[provision "17/2", entity]
+@[provision "17/2", term "前項の営業保証金" en "(an item of property deposited as) the business security deposit under the preceding paragraph", entity]
 structure «供託物» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 供託物が金銭であるか有価証券であるかの別。 -/
-@[provision "17/2"]
+@[provision "17/2", term "有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）" en "securities (including book-entry transfer bonds) as the kind of deposited property (otherwise money)"]
 inductive «供託物の別» where
   /-- 金銭。 -/
   | «金銭»
   /-- 有価証券（振替債を含む。）。 -/
   | «有価証券»
   deriving Repr, DecidableEq
+attribute [provision "17/1", term "営業保証金" en "money (the business security deposit itself, as opposed to securities covering it)"] «割賦販売法».«第十七条».«供託物の別».«金銭»
+attribute [provision "17/2", term "有価証券" en "securities"] «割賦販売法».«第十七条».«供託物の別».«有価証券»
 
 /-- 第十七条の判断に必要な、営業所・代理店と供託物に関する事実。 -/
-@[provision "17/1", situation]
+@[provision "17", situation]
 structure «第十七条の事実» extends «商法».«営業所の事実» where
   /-- 第一項: その者の代理店（その者のために業務を行う場所。挙げたものがすべてである。）。 -/
   «第十七条_代理店» : Ref «民法».«人» → List (Ref «商法».«営業所»)
@@ -69,32 +71,31 @@ structure «第十七条の事実» extends «商法».«営業所の事実» wh
   «経済産業省令で定める有価証券である» : Ref «供託物» → Bool
   /-- 第二項: 経済産業省令で定めるところにより、その有価証券をもつて営業保証金に充てる額（円、委任事項）。 -/
   «経済産業省令で定めるところにより充てる額» : Ref «供託物» → Nat
-attribute [provision "17/1", term "代理店" paraphrase "代理店ごとに" en "agencies"] «割賦販売法».«第十七条».«第十七条の事実».«第十七条_代理店»
+attribute [provision "17/2", term "有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）" en "whether the deposited property is securities (otherwise money)"] «割賦販売法».«第十七条».«第十七条の事実».«供託物の種類»
+attribute [provision "17/1", term "代理店" en "agencies"] «割賦販売法».«第十七条».«第十七条の事実».«第十七条_代理店»
+attribute [provision "17/1", term "金額" en "amount of money (of deposited money)"] «割賦販売法».«第十七条».«第十七条の事実».«金銭の額»
+attribute [provision "17/2", term "経済産業省令で定める有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）" en "whether the securities are ones specified by Order of the Ministry of Economy, Trade and Industry (including book-entry transfer bonds)"] «割賦販売法».«第十七条».«第十七条の事実».«経済産業省令で定める有価証券である»
+attribute [provision "17/2", term "経済産業省令で定めるところにより" en "the amount covered by the securities as specified by Order of the Ministry of Economy, Trade and Industry"] «割賦販売法».«第十七条».«第十七条の事実».«経済産業省令で定めるところにより充てる額»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 主たる営業所以外の営業所（その者の営業所のうち主たる営業所でないもの）の数。 -/
-@[provision "17/1", term "その他の営業所の数" paraphrase "その他の営業所" en "number of business offices other than the principal business office"]
+@[provision "17/1", term "その他の営業所" en "(number of) business offices other than the principal business office"]
 def «その他の営業所の数» (w : «第十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Nat :=
   ((w.«置く営業所» «許可割賦販売業者»).filter
     (fun o => w.«主たる営業所» «許可割賦販売業者» != some o)).length
 
-/-- 第一項: 代理店の数。 -/
-@[provision "17/1", term "代理店の数" paraphrase "代理店ごとに" en "number of agencies"]
-def «代理店の数» (w : «第十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Nat :=
-  (w.«第十七条_代理店» «許可割賦販売業者»).length
-
 /-- 第一項: 前条第一項の営業保証金の額は、主たる営業所につき十万円、その他の営業所又は代理店に
 つき営業所又は代理店ごとに五万円の割合による金額の合計額とする。 -/
-@[provision "17/1", term "営業保証金の額" en "amount of the business security deposit"]
+@[provision "17/1", term "前条第一項の営業保証金の額は、主たる営業所につき十万円、その他の営業所又は代理店につき営業所又は代理店ごとに五万円の割合による金額の合計額とする" en "the amount of the business security deposit under paragraph (1) of the preceding Article is the total of 100,000 yen for the principal business office and 50,000 yen for each other business office or agency"]
 def «営業保証金の額» (w : «第十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Nat :=
   100000 * (w.«主たる営業所» «許可割賦販売業者»).toList.length +
-    50000 * («その他の営業所の数» w «許可割賦販売業者» + «代理店の数» w «許可割賦販売業者»)
+    50000 * («その他の営業所の数» w «許可割賦販売業者» + (w.«第十七条_代理店» «許可割賦販売業者»).length)
 
 /-! ## 第二項 -/
 
 /-- 第二項: 国債証券、地方債証券その他の経済産業省令で定める有価証券（振替債を含む。）。 -/
-@[provision "17/2", term "経済産業省令で定める有価証券" en "securities that may be used for the business security deposit" status "delegated"]
+@[provision "17/2", term "経済産業省令で定める有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）" en "securities specified by Order of the Ministry of Economy, Trade and Industry (including book-entry transfer bonds)" status "delegated"]
 def «経済産業省令で定める有価証券» (w : «第十七条の事実») (s : Ref «供託物») : Prop :=
   w.«経済産業省令で定める有価証券である» s = true
 
@@ -102,14 +103,14 @@ instance (w : «第十七条の事実») (s : Ref «供託物») : Decidable («
   unfold «経済産業省令で定める有価証券»; infer_instance
 
 /-- 第二項: 経済産業省令で定めるところにより有価証券をもつて充てる額（委任事項）。 -/
-@[provision "17/2", term "有価証券をもつて営業保証金に充てる額" paraphrase "有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）をもつて、これに充てることができる" en "amount of the deposit covered by securities" status "delegated"]
+@[provision "17/2", term "経済産業省令で定めるところにより" en "(the amount covered by securities) as specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «有価証券をもつて充てる額» (w : «第十七条の事実») (s : Ref «供託物») : Nat :=
   w.«経済産業省令で定めるところにより充てる額» s
 
 /-- 第二項: 前項の営業保証金は、経済産業省令で定めるところにより、国債証券、地方債証券その他の
 経済産業省令で定める有価証券（振替債を含む。）をもつて、これに充てることができる。供託物を
 営業保証金に充てることができる（金銭は常に、有価証券は省令で定めるものに限る。）。 -/
-@[provision "17/2"]
+@[provision "17/2", term "前項の営業保証金は、経済産業省令で定めるところにより、国債証券、地方債証券その他の経済産業省令で定める有価証券（社債、株式等の振替に関する法律（平成十三年法律第七十五号）第二百七十八条第一項に規定する振替債を含む。）をもつて、これに充てることができる" en "the business security deposit under the preceding paragraph may be covered, as specified by METI Order, by national government bonds, local government bonds and other securities specified by METI Order (including book-entry transfer bonds)"]
 def «第二項_充てることができる» (w : «第十七条の事実») (m : Ref «供託物») : Prop :=
   match w.«供託物の種類» m with
   | .«金銭» => True
@@ -118,18 +119,14 @@ def «第二項_充てることができる» (w : «第十七条の事実») (m
 instance (w : «第十七条の事実») (m : Ref «供託物») : Decidable («第二項_充てることができる» w m) := by
   unfold «第二項_充てることができる»; split <;> infer_instance
 
-/-- 第二項: 供託物により営業保証金に充てた額（金銭はその額、有価証券は省令で定めるところにより充てる額。充てる
-ことができないものは零）。 -/
-@[provision "17/2"]
-def «充てた額» (w : «第十七条の事実») (m : Ref «供託物») : Nat :=
-  match w.«供託物の種類» m with
-  | .«金銭» => w.«金銭の額» m
-  | .«有価証券» => if «経済産業省令で定める有価証券» w m then «有価証券をもつて充てる額» w m else 0
-
-/-- 第二項: 供託物の全体により営業保証金に充てた額。 -/
-@[provision "17/2"]
+/-- 第二項: 供託物の全体により営業保証金に充てた額（金銭はその額、有価証券は省令で定めるところにより充てる額。
+充てることができないものは零）。 -/
+@[provision "17/2", term "これに充てる" en "amount applied to the business security deposit by the deposited property"]
 def «供託物により充てた額» (w : «第十七条の事実») (ms : List (Ref «供託物»)) : Nat :=
-  (ms.map («充てた額» w)).sum
+  (ms.map (fun m => match w.«供託物の種類» m with
+    | .«金銭» => w.«金銭の額» m
+    | .«有価証券» =>
+      if «経済産業省令で定める有価証券» w m then «有価証券をもつて充てる額» w m else 0)).sum
 
 end «第十七条»
 

@@ -6,7 +6,6 @@ import Law.L356AC0000000059.Art2
 import Law.L357CO0000000040.Art16_4
 import Law.L357CO0000000040.Art17_3
 import Law.L357M50000040010.Art5
-import Law.L357M50000040010.Art38_2
 import Law.L357M50000040010.Art40
 
 /-! # 銀行法施行規則 第三十八条（銀行を子会社とする外国の持株会社に係る特例）
@@ -25,11 +24,11 @@ import Law.L357M50000040010.Art40
   するかは本条で問うその者の事実である。「銀行を子会社とする持株会社であつた」は令第十七条の三が問う同じ事実
   `«第十七条の三_銀行を子会社とする持株会社であつた»` を用いる（状況は令第十七条の三の状況を拡張する。）。
   参照符号化は判定の対象となる者とその関係者を一つの記録に持たせていた。
-* 一の添付書類は実体（`«第三十八条の添付書類»`）である。その添付書類を提出することとされる者、提出したものの
-  別（同文の第三十八条の二の `«第三十八条の二の提出したもの»` を用いる。）、提出した先（行政機関）、第二項の正当な
+* 一の添付書類は実体（`«第三十八条の添付書類»`）である。その添付書類を提出することとされる者と第二項の正当な
   事由は、その添付書類の事実である。添付書類の実体は第三十八条の二のもの（銀行代理業を営む外国の法人の添付書類）
-  と提出者の別が異なるので本条で置く。提出先が「内閣総理大臣又は金融庁長官等」であるかは第四十条の
-  `«第四十条_内閣総理大臣又は金融庁長官等»` で判定する。
+  と提出者の別が異なるので本条で置く。第一項は、添付書類に代えてこれに準ずるものを提出することができるという許容
+  として、第二項は提出を要しない場合として符号化する。参照符号化は提出したもの、提出先を問い、本文にない
+  「添付書類の提出が満たされる」の判断を置いていたが、本文が定めていないので除いた。
 * 第二項の「本国の法令又は慣行その他の正当な事由により…提出することができない」は判断を要する事項（open）と
   する。「本国」（設立に当たつて準拠した法令を制定した国）は、その事由の判断の中で考慮される。
 * 第三項のみなしは、府令の適用上の主たる事務所（`«商法».«営業所»`）と、その所在地を管轄する財務局長等を返す
@@ -51,13 +50,14 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項: 銀行を子会社とする外国の持株会社が提出することとされる一の添付書類（この府令の規定により申請書又は
 届出書に添付して内閣総理大臣又は金融庁長官等に提出することとされる書類）。 -/
-@[provision "38/1", entity]
+@[provision "38/1", term "この府令の規定により申請書又は届出書に添付して内閣総理大臣又は金融庁長官等に提出することとされる書類"
+    en "documents to be attached to an application or notification and submitted to the Prime Minister or the Commissioner of the Financial Services Agency etc. under this Ordinance", entity]
 structure «第三十八条の添付書類» where
   deriving Repr, DecidableEq
 
 /-- 第三十八条の判断に必要な、銀行を子会社とする外国の持株会社（令第十七条の三の状況）、その添付書類と行政機関に
 関する事実。 -/
-@[provision "38/1", situation]
+@[provision "38", situation]
 structure «第三十八条の事実» extends «第十七条の三の事実», «金融庁長官等の事実» where
   /-- 第一項括弧書: その者（外国法人である会社）が銀行を子会社とする外国の持株会社になろうとするか。 -/
   «第三十八条_外国の持株会社になろうとする» : Ref «民法».«人» → Bool
@@ -65,18 +65,14 @@ structure «第三十八条の事実» extends «第十七条の三の事実», 
   «第三十八条_外国の持株会社の設立をしようとする» : Ref «民法».«人» → Bool
   /-- 第一項: その添付書類を提出することとされる者。 -/
   «第三十八条_添付書類を提出することとされる者» : Ref «第三十八条の添付書類» → Ref «民法».«人»
-  /-- 第一項・第二項: その添付書類について提出したもの（添付書類、これに準ずるもの、提出なし）。 -/
-  «第三十八条_添付書類について提出したもの» : Ref «第三十八条の添付書類» → «第三十八条の二の提出したもの»
-  /-- 第一項: 添付書類又はこれに準ずるものを提出した先（提出していなければ none）。 -/
-  «第三十八条_添付書類等を提出した先» : Ref «第三十八条の添付書類» → Option (Ref «国家行政組織法».«行政機関»)
-  /-- 第二項: 本国（設立に当たつて準拠した法令を制定した国）の法令又は慣行その他の正当な事由により添付書類又は
+  /-- 第二項: その本国（設立に当たつて準拠した法令を制定した国）の法令又は慣行その他の正当な事由により添付書類又は
   これに準ずる書類のいずれをも提出することができないか（判断を要する事項）。 -/
   «第三十八条_本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» :
     Ref «第三十八条の添付書類» → Bool
 attribute [provision "38/1", term "銀行を子会社とする外国の持株会社になろうとする" en "is about to become a foreign holding company with a bank subsidiary"] «銀行法施行規則».«第三十八条の事実».«第三十八条_外国の持株会社になろうとする»
 attribute [provision "38/1", term "銀行を子会社とする外国の持株会社の設立をしようとする" en "intends to incorporate a foreign holding company with a bank subsidiary"] «銀行法施行規則».«第三十八条の事実».«第三十八条_外国の持株会社の設立をしようとする»
-attribute [provision "38/1", term "添付書類について提出したもの" paraphrase "当該添付書類に代えてこれに準ずるもの" en "what was submitted in respect of the attached documents"] «銀行法施行規則».«第三十八条の事実».«第三十八条_添付書類について提出したもの»
-attribute [provision "38/1", term "提出先" paraphrase "内閣総理大臣又は金融庁長官等" en "authority to which the documents were submitted"] «銀行法施行規則».«第三十八条の事実».«第三十八条_添付書類等を提出した先»
+attribute [provision "38/1", term "当該銀行を子会社とする外国の持株会社がこの府令の規定により申請書又は届出書に添付して内閣総理大臣又は金融庁長官等に提出することとされる書類" en "the foreign holding company is to submit the documents to be attached under this Ordinance"] «銀行法施行規則».«第三十八条の事実».«第三十八条_添付書類を提出することとされる者»
+attribute [provision "38/2", term "その本国（当該銀行を子会社とする外国の持株会社の設立に当たつて準拠した法令を制定した国をいう。）の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずる書類（以下この項において「添付書類等」という。）のいずれをも内閣総理大臣又は金融庁長官等に提出することができない" en "cannot submit either the attached documents or the equivalent documents (the attached documents etc.) to the Prime Minister or the Commissioner of the Financial Services Agency etc. owing to the laws or practices of its home country (the country that enacted the laws under which it was incorporated) or other justifiable grounds"] «銀行法施行規則».«第三十八条の事実».«第三十八条_本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない»
 
 /-! ## 銀行を子会社とする外国の持株会社 -/
 
@@ -94,8 +90,8 @@ instance (w : «第三十八条の事実») (p : Ref «民法».«人») :
 /-- 第一項: 「銀行を子会社とする外国の持株会社」（令第十六条の四）をいい、銀行を子会社とする外国の持株会社になろう
 とする会社、銀行を子会社とする外国の持株会社の設立をしようとする者及び銀行を子会社とする外国の持株会社であつた
 会社を含む（以下この条において同じ。）。 -/
-@[provision "38/1", term "銀行を子会社とする外国の持株会社" context "第三十八条"
-    en "foreign holding company with a bank subsidiary (Article 38)"]
+@[provision "38/1", term "銀行を子会社とする外国の持株会社（銀行を子会社とする外国の持株会社になろうとする会社、銀行を子会社とする外国の持株会社の設立をしようとする者及び銀行を子会社とする外国の持株会社であつた会社を含む。以下この条において同じ。）"
+    en "foreign holding company with a bank subsidiary (including a company about to become one, a person intending to incorporate one and a company that was one; the same applies hereinafter in this Article)"]
 def «第三十八条_銀行を子会社とする外国の持株会社» (w : «第三十八条の事実») (p : Ref «民法».«人») : Prop :=
   «第十六条の四_銀行を子会社とする外国の持株会社» w.«to持株会社の事実» p ∨
   («民法».«外国法人» (w.«人としての事実» p) ∧ «銀行法».«会社» w.«to人及び法人の事実» p ∧
@@ -109,19 +105,10 @@ instance (w : «第三十八条の事実») (p : Ref «民法».«人») :
 
 /-! ## 第一項 -/
 
-/-- 第一項: その添付書類（又はこれに準ずるもの）を内閣総理大臣又は金融庁長官等に提出した。 -/
-@[provision "38/1"]
-def «第三十八条_内閣総理大臣又は金融庁長官等に提出した» (w : «第三十八条の事実») (a : Ref «第三十八条の添付書類») :
-    Prop :=
-  ∃ o, w.«第三十八条_添付書類等を提出した先» a = some o ∧
-    «第四十条_内閣総理大臣又は金融庁長官等» w.«to金融庁長官等の事実» o
-
-instance (w : «第三十八条の事実») (a : Ref «第三十八条の添付書類») :
-    Decidable («第三十八条_内閣総理大臣又は金融庁長官等に提出した» w a) := by
-  unfold «第三十八条_内閣総理大臣又は金融庁長官等に提出した»; infer_instance
-
-/-- 第一項: 当該銀行を子会社とする外国の持株会社の添付書類である（その者が提出することとされる。）。 -/
-@[provision "38/1"]
+/-- 第一項: 当該銀行を子会社とする外国の持株会社がこの府令の規定により申請書又は届出書に添付して内閣総理大臣又は
+金融庁長官等に提出することとされる書類（以下この項及び次項において「添付書類」という。）である。 -/
+@[provision "38/1", term "当該銀行を子会社とする外国の持株会社がこの府令の規定により申請書又は届出書に添付して内閣総理大臣又は金融庁長官等に提出することとされる書類（以下この項及び次項において「添付書類」という。）"
+    en "documents the foreign holding company with a bank subsidiary is to submit (the attached documents)"]
 def «第三十八条_銀行を子会社とする外国の持株会社の添付書類» (w : «第三十八条の事実»)
     («銀行を子会社とする外国の持株会社» : Ref «民法».«人») (a : Ref «第三十八条の添付書類») : Prop :=
   «第三十八条_銀行を子会社とする外国の持株会社» w «銀行を子会社とする外国の持株会社» ∧
@@ -132,23 +119,23 @@ instance (w : «第三十八条の事実») (p : Ref «民法».«人») (a : Re
   unfold «第三十八条_銀行を子会社とする外国の持株会社の添付書類»; infer_instance
 
 /-- 第一項: 銀行を子会社とする外国の持株会社は、添付書類については、当該添付書類に代えてこれに準ずるものを内閣
-総理大臣又は金融庁長官等に提出することができる。これに準ずるものを提出したことにより添付書類の提出に代えた。 -/
-@[provision "38/1", term "添付書類に準ずるものの提出" context "銀行を子会社とする外国の持株会社" paraphrase "当該添付書類に代えてこれに準ずるもの" en "submission of equivalents of attached documents"]
-def «第三十八条第一項_添付書類に代えてこれに準ずるものを提出した» (w : «第三十八条の事実»)
+総理大臣又は金融庁長官等に提出することができる。 -/
+@[provision "38/1", term "銀行を子会社とする外国の持株会社（銀行を子会社とする外国の持株会社になろうとする会社、銀行を子会社とする外国の持株会社の設立をしようとする者及び銀行を子会社とする外国の持株会社であつた会社を含む。以下この条において同じ。）は、当該銀行を子会社とする外国の持株会社がこの府令の規定により申請書又は届出書に添付して内閣総理大臣又は金融庁長官等に提出することとされる書類（以下この項及び次項において「添付書類」という。）については、当該添付書類に代えてこれに準ずるものを内閣総理大臣又は金融庁長官等に提出することができる"
+    en "a foreign holding company with a bank subsidiary may submit, in place of the attached documents, their equivalents to the Prime Minister or the Commissioner of the Financial Services Agency etc."]
+def «第三十八条第一項_添付書類に代えてこれに準ずるものを提出することができる» (w : «第三十八条の事実»)
     («銀行を子会社とする外国の持株会社» : Ref «民法».«人») (a : Ref «第三十八条の添付書類») : Prop :=
-  «第三十八条_銀行を子会社とする外国の持株会社の添付書類» w «銀行を子会社とする外国の持株会社» a ∧
-    w.«第三十八条_添付書類について提出したもの» a = .«添付書類に準ずるもの» ∧
-    «第三十八条_内閣総理大臣又は金融庁長官等に提出した» w a
+  «第三十八条_銀行を子会社とする外国の持株会社の添付書類» w «銀行を子会社とする外国の持株会社» a
 
 instance (w : «第三十八条の事実») (p : Ref «民法».«人») (a : Ref «第三十八条の添付書類») :
-    Decidable («第三十八条第一項_添付書類に代えてこれに準ずるものを提出した» w p a) := by
-  unfold «第三十八条第一項_添付書類に代えてこれに準ずるものを提出した»; infer_instance
+    Decidable («第三十八条第一項_添付書類に代えてこれに準ずるものを提出することができる» w p a) := by
+  unfold «第三十八条第一項_添付書類に代えてこれに準ずるものを提出することができる»; infer_instance
 
 /-! ## 第二項 -/
 
 /-- 第二項: その本国の法令又は慣行その他の正当な事由により添付書類等（添付書類又は前項に規定するこれに準ずる書類）
 のいずれをも内閣総理大臣又は金融庁長官等に提出することができない（判断を要する事項）。 -/
-@[provision "38/2", term "本国の法令又は慣行その他の正当な事由" context "銀行を子会社とする外国の持株会社" paraphrase "法令又は慣行その他の正当な事由" en "laws, regulations or practices of the home country or other justifiable grounds" status "open"]
+@[provision "38/2", term "その本国（当該銀行を子会社とする外国の持株会社の設立に当たつて準拠した法令を制定した国をいう。）の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずる書類（以下この項において「添付書類等」という。）のいずれをも内閣総理大臣又は金融庁長官等に提出することができない"
+    en "cannot submit either the attached documents or the equivalent documents (the attached documents etc.) owing to the laws or practices of its home country or other justifiable grounds" status "open"]
 def «第三十八条第二項_正当な事由により添付書類等を提出することができない» (w : «第三十八条の事実»)
     (a : Ref «第三十八条の添付書類») : Prop :=
   w.«第三十八条_本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも提出することができない» a = true
@@ -159,7 +146,8 @@ instance (w : «第三十八条の事実») (a : Ref «第三十八条の添付�
 
 /-- 第二項: 銀行を子会社とする外国の持株会社が正当な事由により添付書類等のいずれをも提出することができない場合
 には、当該添付書類等は、内閣総理大臣又は金融庁長官等に提出することを要しない。 -/
-@[provision "38/2", term "提出することを要しない" context "銀行を子会社とする外国の持株会社" en "attached documents etc. need not be submitted"]
+@[provision "38/2", term "銀行を子会社とする外国の持株会社がその本国（当該銀行を子会社とする外国の持株会社の設立に当たつて準拠した法令を制定した国をいう。）の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずる書類（以下この項において「添付書類等」という。）のいずれをも内閣総理大臣又は金融庁長官等に提出することができない場合には、当該添付書類等は、内閣総理大臣又は金融庁長官等に提出することを要しない"
+    en "where a foreign holding company with a bank subsidiary cannot submit the attached documents etc. owing to the laws or practices of its home country or other justifiable grounds, the attached documents etc. need not be submitted"]
 def «第三十八条第二項_添付書類等の提出を要しない» (w : «第三十八条の事実»)
     («銀行を子会社とする外国の持株会社» : Ref «民法».«人») (a : Ref «第三十八条の添付書類») : Prop :=
   «第三十八条_銀行を子会社とする外国の持株会社の添付書類» w «銀行を子会社とする外国の持株会社» a ∧
@@ -169,22 +157,6 @@ instance (w : «第三十八条の事実») (p : Ref «民法».«人») (a : Re
     Decidable («第三十八条第二項_添付書類等の提出を要しない» w p a) := by
   unfold «第三十八条第二項_添付書類等の提出を要しない»; infer_instance
 
-/-! ## 添付書類の提出が満たされるか -/
-
-/-- 第一項・第二項: その者の添付書類の提出が満たされる（添付書類を内閣総理大臣又は金融庁長官等に提出したか、
-第一項によりこれに準ずるものを提出したか、第二項により提出を要しない。）。 -/
-@[provision "38/1"]
-def «第三十八条_添付書類の提出が満たされる» (w : «第三十八条の事実»)
-    («銀行を子会社とする外国の持株会社» : Ref «民法».«人») (a : Ref «第三十八条の添付書類») : Prop :=
-  (w.«第三十八条_添付書類について提出したもの» a = .«添付書類» ∧
-      «第三十八条_内閣総理大臣又は金融庁長官等に提出した» w a) ∨
-  «第三十八条第一項_添付書類に代えてこれに準ずるものを提出した» w «銀行を子会社とする外国の持株会社» a ∨
-  «第三十八条第二項_添付書類等の提出を要しない» w «銀行を子会社とする外国の持株会社» a
-
-instance (w : «第三十八条の事実») (p : Ref «民法».«人») (a : Ref «第三十八条の添付書類») :
-    Decidable («第三十八条_添付書類の提出が満たされる» w p a) := by
-  unfold «第三十八条_添付書類の提出が満たされる»; infer_instance
-
 /-! ## 第三項 -/
 
 /-- 第三項: その者の主たる事務所（本項のみなしの前のもの）。 -/
@@ -193,7 +165,7 @@ def «第三十八条_主たる事務所» (w : «第三十八条の事実») (p
   w.«主たる営業所» p
 
 /-- 第三項: その者の国内における主たる事務所（国内に事務所を有しなければ none）。 -/
-@[provision "38/3", term "国内の事務所" paraphrase "国内に事務所を有する" en "offices in Japan"]
+@[provision "38/3", term "国内における主たる事務所" en "principal office in Japan"]
 def «第三十八条_国内における主たる事務所» (w : «第三十八条の事実») (p : Ref «民法».«人») :
     Option (Ref «商法».«営業所») :=
   w.«第十七条の三_国内における主たる事務所» p
@@ -201,16 +173,19 @@ def «第三十八条_国内における主たる事務所» (w : «第三十八
 /-- 第三項: 銀行を子会社とする外国の持株会社で国内に事務所を有するものについては、国内における主たる事務所を主たる
 事務所とみなす。この府令の適用上のその者の主たる事務所（銀行を子会社とする外国の持株会社で国内に事務所を有しない
 ものは none。その所在地は次の定義による。）。 -/
-@[provision "38/3", term "主たる事務所" context "銀行を子会社とする外国の持株会社" en "principal office for the purposes of this Ordinance"]
+@[provision "38/3", term "銀行を子会社とする外国の持株会社で国内に事務所を有するものについては国内における主たる事務所を主たる事務所と"
+    en "for a foreign holding company with a bank subsidiary that has an office in Japan, its principal office in Japan is deemed its principal office"]
 def «第三十八条第三項_府令の適用上の主たる事務所» (w : «第三十八条の事実») (p : Ref «民法».«人») :
     Option (Ref «商法».«営業所») :=
   if «第三十八条_銀行を子会社とする外国の持株会社» w p then «第三十八条_国内における主たる事務所» w p
   else «第三十八条_主たる事務所» w p
 
-/-- 第三項: この府令の適用上の主たる事務所の所在地を管轄する財務局長等（福岡財務支局の管轄区域内にあつては
-福岡財務支局長）。銀行を子会社とする外国の持株会社で国内に事務所を有しないものは、主たる事務所が関東財務局の
-管轄区域内に所在するものとみなす。 -/
-@[provision "38/3"]
+/-- 第三項: 銀行を子会社とする外国の持株会社に対するこの府令の規定の適用については、国内に事務所を有するものは
+国内における主たる事務所を主たる事務所と、国内に事務所を有しないものは主たる事務所が関東財務局の管轄区域内に所在
+するものとみなす。そのみなしによる主たる事務所の所在地を管轄する財務局長等（福岡財務支局の管轄区域内にあつては
+福岡財務支局長）。 -/
+@[provision "38/3", term "銀行を子会社とする外国の持株会社に対するこの府令の規定の適用については、銀行を子会社とする外国の持株会社で国内に事務所を有するものについては国内における主たる事務所を主たる事務所と、銀行を子会社とする外国の持株会社で国内に事務所を有しないものについては主たる事務所が関東財務局の管轄区域内に所在するものとみなす"
+    en "for the application of this Ordinance to a foreign holding company with a bank subsidiary, its principal office in Japan is deemed its principal office if it has an office in Japan, and its principal office is deemed located within the jurisdiction of the Kanto Local Finance Bureau if it has none"]
 def «第三十八条第三項_主たる事務所の所在地を管轄する財務局長等» (w : «第三十八条の事実») (p : Ref «民法».«人») :
     Option (Ref «国家行政組織法».«行政機関») :=
   match «第三十八条第三項_府令の適用上の主たる事務所» w p with

@@ -41,7 +41,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第三十四条の十四の五 -/
 
 /-- 第一項各号: 共通業務の認可の認可申請書に添付する書面。 -/
-@[provision "34_14_5/1"]
+@[provision "34_14_5/1", term "次に掲げる書面" en "the following documents"]
 inductive «共通業務の認可の添付書面» where
   /-- 第一号: 理由書。 -/
   | «理由書»
@@ -60,16 +60,23 @@ inductive «共通業務の認可の添付書面» where
   /-- 第七号: その他審査をするため参考となるべき事項を記載した書面。 -/
   | «審査の参考となるべき事項»
   deriving Repr, DecidableEq
+attribute [provision "34_14_5/1/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«共通業務の認可の添付書面».«理由書»
+attribute [provision "34_14_5/1/2", term "当該銀行持株会社及びその子会社等（法第五十二条の二十五に規定する子会社等をいう。第四号において同じ。）につき連結して記載した最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他これらの会社の最近における業務、財産及び損益の状況を知ることができる書面" en "the latest consolidated balance sheet, profit and loss statement and statement of changes in shareholders' equity (including documents similar to these) of the bank holding company and its subsidiaries, etc. (subsidiaries, etc. as prescribed in Article 52-25 of the Act; the same applies in item 4), and other documents showing the recent state of business, assets and profit and loss of these companies"] «銀行法施行規則».«共通業務の認可の添付書面».«連結した最終の貸借対照表等»
+attribute [provision "34_14_5/1/3", term "当該認可後における当該認可に係る業務の収支の見込みを記載した書面" en "a document stating the projected income and expenditure of the business pertaining to the authorization after the authorization"] «銀行法施行規則».«共通業務の認可の添付書面».«認可に係る業務の収支の見込み»
+attribute [provision "34_14_5/1/4", term "当該認可後における当該銀行持株会社及びその子会社等の収支の見込みを記載した書面" en "a document stating the projected income and expenditure of the bank holding company and its subsidiaries, etc. after the authorization"] «銀行法施行規則».«共通業務の認可の添付書面».«銀行持株会社及び子会社等の収支の見込み»
+attribute [provision "34_14_5/1/5", term "当該認可に係る業務の内容及び当該業務を遂行する体制について記載した書面" en "a document describing the content of the business pertaining to the authorization and the system for conducting it"] «銀行法施行規則».«共通業務の認可の添付書面».«業務の内容及び遂行体制»
+attribute [provision "34_14_5/1/6", term "当該認可に係る業務に関する知識及び経験を有する従業員の確保の状況を記載した書面" en "a document stating the status of securing employees with knowledge and experience of the business pertaining to the authorization"] «銀行法施行規則».«共通業務の認可の添付書面».«従業員の確保の状況»
+attribute [provision "34_14_5/1/7", term "その他審査をするため参考となるべき事項を記載した書面" en "a document stating other matters that serve as reference for the examination"] «銀行法施行規則».«共通業務の認可の添付書面».«審査の参考となるべき事項»
 
 /-- 第一項・第二項: 銀行持株会社がする、法第五十二条の二十一の二第二項の認可（グループに属する会社に共通する
 業務を行うことについての認可）についての一の申請。 -/
-@[provision "34_14_5/1", entity]
+@[provision "34_14_5/2", term "認可の申請" en "application for authorization", entity]
 structure «第三十四条の十四の五の認可の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 共通業務の認可の申請と審査に関する事実。銀行持株会社と共通業務の事実は法第五十二条の
 二十一の二の `«第五十二条の二十一の二の事実»` による。 -/
-@[provision "34_14_5/1", situation]
+@[provision "34_14_5", situation]
 structure «第三十四条の十四の五の事実» extends «第五十二条の二十一の二の事実» where
   /-- 第一項: その者がその申請により法第五十二条の二十一の二第二項の認可を受けようとするか。 -/
   «第三十四条の十四の五_認可を受けようとする» :
@@ -94,9 +101,9 @@ structure «第三十四条の十四の五の事実» extends «第五十二条�
   «人的構成に照らし業務を的確かつ公正に遂行することができる» : Ref «第三十四条の十四の五の認可の申請» → Bool
 attribute [provision "34_14_5/1", term "法第五十二条の二十一の二第二項の認可を受けようとする" en "seeks the authorization under Article 52-21-2(2) of the Act"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可を受けようとする»
 attribute [provision "34_14_5/1", term "当該認可に係る業務" en "the business to which the authorization pertains"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可に係る業務»
-attribute [provision "34_14_5/1", term "認可申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可申請書を提出した»
-attribute [provision "34_14_5/1", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_添付した書面»
-attribute [provision "34_14_5/2", term "次に掲げる基準に適合するかどうかを審査した" actor "金融庁長官" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency for conformity with the standards"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_基準に適合するかどうかを審査した»
+attribute [provision "34_14_5/1", term "金融庁長官に提出" en "submits to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可申請書を提出した»
+attribute [provision "34_14_5/1", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the application"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_添付した書面»
+attribute [provision "34_14_5/2", term "次に掲げる基準に適合するかどうかを審査する" actor "金融庁長官" en "examines whether the following standards are met"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_基準に適合するかどうかを審査した»
 attribute [provision "34_14_5/2/1", term "当該銀行持株会社グループの業務の一体的かつ効率的な運営が促進されると見込まれる" en "is expected to promote the integrated and efficient operation of the business of the bank holding company group"] «銀行法施行規則».«第三十四条の十四の五の事実».«一体的かつ効率的な運営が促進されると見込まれる»
 attribute [provision "34_14_5/2/2", term "当該銀行持株会社の属する銀行持株会社グループの経営管理を的確かつ公正に遂行することができる" en "can manage the bank holding company group properly and fairly after starting the business"] «銀行法施行規則».«第三十四条の十四の五の事実».«グループの経営管理を的確かつ公正に遂行することができる»
 attribute [provision "34_14_5/2/3", term "その人的構成に照らし、当該認可に係る業務を的確かつ公正に遂行することができる" en "can conduct the authorized business properly and fairly in light of its personnel composition"] «銀行法施行規則».«第三十四条の十四の五の事実».«人的構成に照らし業務を的確かつ公正に遂行することができる»
@@ -106,7 +113,7 @@ attribute [provision "34_14_5/2/3", term "その人的構成に照らし、当�
 /-- 法第五十二条の二十一の二第二項の認可（グループに属する会社に共通する業務を行うことについての認可）を
 要する共通業務についての申請である（その銀行持株会社に、申請に係る業務について同項の認可を受ける義務が
 生ずる。）。 -/
-@[provision "34_14_5/1"]
+@[provision "34_14_5/1", term "法第五十二条の二十一の二第二項の認可" en "the authorization under Article 52-21-2(2) of the Act"]
 def «法第五十二条の二十一の二第二項の認可» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   («第五十二条の二十一の二第二項_認可を受ける義務» w.«to第五十二条の二十一の二の事実» «銀行持株会社»
@@ -117,7 +124,7 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
   unfold «法第五十二条の二十一の二第二項の認可»; infer_instance
 
 /-- 第一項: 銀行持株会社が、その申請により法第五十二条の二十一の二第二項の認可を受けようとするとき。 -/
-@[provision "34_14_5/1"]
+@[provision "34_14_5/1", term "銀行持株会社は、法第五十二条の二十一の二第二項の認可を受けようとするとき" en "a bank holding company seeks the authorization under Article 52-21-2(2) of the Act"]
 def «共通業務の認可を受けようとする» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
@@ -128,45 +135,10 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
     Decidable («共通業務の認可を受けようとする» w h a) := by
   unfold «共通業務の認可を受けようとする»; infer_instance
 
-/-- 第一項第一号: 理由書。 -/
-@[provision "34_14_5/1/1"]
-def «共通業務_第一号の書面» : «共通業務の認可の添付書面» := .«理由書»
-
-/-- 第一項第二号: 連結して記載した最終の貸借対照表等。 -/
-@[provision "34_14_5/1/2"]
-def «共通業務_第二号の書面» : «共通業務の認可の添付書面» := .«連結した最終の貸借対照表等»
-
-/-- 第一項第三号: 認可に係る業務の収支の見込みを記載した書面。 -/
-@[provision "34_14_5/1/3"]
-def «共通業務_第三号の書面» : «共通業務の認可の添付書面» := .«認可に係る業務の収支の見込み»
-
-/-- 第一項第四号: 銀行持株会社及びその子会社等の収支の見込みを記載した書面。 -/
-@[provision "34_14_5/1/4"]
-def «共通業務_第四号の書面» : «共通業務の認可の添付書面» := .«銀行持株会社及び子会社等の収支の見込み»
-
-/-- 第一項第五号: 業務の内容及び遂行体制について記載した書面。 -/
-@[provision "34_14_5/1/5"]
-def «共通業務_第五号の書面» : «共通業務の認可の添付書面» := .«業務の内容及び遂行体制»
-
-/-- 第一項第六号: 従業員の確保の状況を記載した書面。 -/
-@[provision "34_14_5/1/6"]
-def «共通業務_第六号の書面» : «共通業務の認可の添付書面» := .«従業員の確保の状況»
-
-/-- 第一項第七号: その他審査をするため参考となるべき事項を記載した書面。 -/
-@[provision "34_14_5/1/7"]
-def «共通業務_第七号の書面» : «共通業務の認可の添付書面» := .«審査の参考となるべき事項»
-
-/-- 第一項各号: 認可申請書に添付すべき書面。 -/
-@[provision "34_14_5/1"]
-def «共通業務の認可の添付すべき書面» : List «共通業務の認可の添付書面» :=
-  [«共通業務_第一号の書面», «共通業務_第二号の書面», «共通業務_第三号の書面»,
-    «共通業務_第四号の書面», «共通業務_第五号の書面», «共通業務_第六号の書面»,
-    «共通業務_第七号の書面»]
-
 /-- 第一項: 銀行持株会社は、法第五十二条の二十一の二第二項の認可を受けようとするときは、認可申請書
 に第一号から第七号までの書面を添付して金融庁長官に提出しなければならない。期限の定めはない。
 銀行持株会社が、本条が提出先と定める金融庁長官に対して負う。 -/
-@[provision "34_14_5/1", term "共通業務の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to file the application for authorization of group-common business"]
+@[provision "34_14_5/1", term "銀行持株会社は、法第五十二条の二十一の二第二項の認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank holding company seeking the authorization under Article 52-21-2(2) of the Act must submit an application for authorization with the following documents attached to the Commissioner of the Financial Services Agency"]
 def «共通業務の認可申請書の提出義務» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -182,7 +154,9 @@ def «共通業務の認可申請書の提出義務を満たす» (w : «第三�
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   ∀ _d ∈ («共通業務の認可申請書の提出義務» w «銀行持株会社» «申請»).toList,
     w.«第三十四条の十四の五_認可申請書を提出した» «申請» = true ∧
-    ∀ s ∈ «共通業務の認可の添付すべき書面», s ∈ w.«第三十四条の十四の五_添付した書面» «申請»
+    ∀ s ∈ [«共通業務の認可の添付書面».«理由書», .«連結した最終の貸借対照表等», .«認可に係る業務の収支の見込み»,
+        .«銀行持株会社及び子会社等の収支の見込み», .«業務の内容及び遂行体制», .«従業員の確保の状況»,
+        .«審査の参考となるべき事項»], s ∈ w.«第三十四条の十四の五_添付した書面» «申請»
 
 instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».«人») (a : Ref «第三十四条の十四の五の認可の申請») :
     Decidable («共通業務の認可申請書の提出義務を満たす» w h a) := by
@@ -192,8 +166,8 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
 
 /-- 第二項第一号: 申請をした銀行持株会社が認可に係る業務を行うことにより、当該銀行持株会社グループの
 業務の一体的かつ効率的な運営が促進されると見込まれること。 -/
-@[provision "34_14_5/2/1", term "業務の一体的かつ効率的な運営が促進されると見込まれること"
-    en "expected to promote integrated and efficient group operations" status "open"]
+@[provision "34_14_5/2/1", term "申請をした銀行持株会社が当該認可に係る業務を行うことにより、当該銀行持株会社グループの業務の一体的かつ効率的な運営が促進されると見込まれること"
+    en "the applicant bank holding company's conducting the business pertaining to the authorization is expected to promote the integrated and efficient operation of the business of the bank holding company group" status "open"]
 def «共通業務_第二項第一号の基準» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
@@ -205,8 +179,8 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
 
 /-- 第二項第二号: 申請をした銀行持株会社が、子会社の経営管理に係る体制等に照らし、業務を開始した後も、
 当該銀行持株会社の属する銀行持株会社グループの経営管理を的確かつ公正に遂行することができること。 -/
-@[provision "34_14_5/2/2", term "グループの経営管理を的確かつ公正に遂行することができること"
-    en "able to manage the group properly and fairly" status "open"]
+@[provision "34_14_5/2/2", term "申請をした銀行持株会社が、子会社の経営管理に係る体制等に照らし、当該認可に係る業務を開始した後も、当該銀行持株会社の属する銀行持株会社グループの経営管理を的確かつ公正に遂行することができること"
+    en "the applicant bank holding company, in light of its system for managing subsidiaries, etc., can manage the bank holding company group to which it belongs properly and fairly even after starting the business pertaining to the authorization" status "open"]
 def «共通業務_第二項第二号の基準» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
@@ -218,7 +192,7 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
 
 /-- 第二項第三号: 申請をした銀行持株会社が、その人的構成に照らし、認可に係る業務を的確かつ公正に
 遂行することができること。 -/
-@[provision "34_14_5/2/3", term "その人的構成に照らし、当該認可に係る業務を的確かつ公正に遂行することができる" en "able to conduct the business properly and fairly in light of its personnel" status "open"]
+@[provision "34_14_5/2/3", term "申請をした銀行持株会社が、その人的構成に照らし、当該認可に係る業務を的確かつ公正に遂行することができること" en "the applicant bank holding company can conduct the business pertaining to the authorization properly and fairly in light of its personnel composition" status "open"]
 def «共通業務_第二項第三号の基準» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
@@ -242,7 +216,7 @@ instance (w : «第三十四条の十四の五の事実») (h : Ref «民法».�
 
 /-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するか
 どうかを審査するものとする。期限の定めはない。金融庁長官が申請をした銀行持株会社に対して負う。 -/
-@[provision "34_14_5/2", term "共通業務の認可の審査義務" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "duty of the Commissioner of the Financial Services Agency to examine an application for group-common business"]
+@[provision "34_14_5/2", term "金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for authorization under the preceding paragraph has been filed, the Commissioner of the Financial Services Agency is to examine whether the following standards are met"]
 def «共通業務の認可の審査義務» (w : «第三十四条の十四の五の事実»)
     («銀行持株会社» : Ref «民法».«人») («申請» : Ref «第三十四条の十四の五の認可の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

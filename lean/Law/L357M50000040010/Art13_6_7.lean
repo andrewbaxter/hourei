@@ -38,7 +38,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 情報が何についての情報であるかの別。 -/
-@[provision "13_6_7/1"]
+@[provision "13_6_7/1", term "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報" en "information on race, creed, family origin, registered domicile, health care or criminal record"]
 inductive «第十三条の六の七_情報の内容の別» where
   /-- 人種についての情報。 -/
   | «人種»
@@ -57,7 +57,7 @@ inductive «第十三条の六の七_情報の内容の別» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 銀行が取り扱う顧客に関する一の情報。 -/
-@[provision "13_6_7/1", entity]
+@[provision "13_6_7/1", term "個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報" en "information on an individual customer (race, creed, ..., or other special non-public information)", entity]
 structure «第十三条の六の七_顧客に関する情報» where
   deriving Repr, DecidableEq
 
@@ -80,15 +80,25 @@ structure «第十三条の六の七の事実» extends «銀行の事実», «�
   /-- その者が、特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しない
   ことを確保するための措置を講じているか（必要と認められる目的か、確保するに足りるかは判断を要する。）。 -/
   «特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "13_6_7/1", term "取り扱う顧客に関する情報" paraphrase "その取り扱う個人である顧客に関する" en "information on customers handled by the bank"] «銀行法施行規則».«第十三条の六の七の事実».«取り扱う顧客に関する情報»
-attribute [provision "13_6_7/1", term "情報の内容" paraphrase "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報" en "subject matter of the information"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_情報の内容»
+attribute [provision "13_6_7/1", term "人種" en "race"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«人種»
+attribute [provision "13_6_7/1", term "信条" en "creed"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«信条»
+attribute [provision "13_6_7/1", term "門地" en "family origin"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«門地»
+attribute [provision "13_6_7/1", term "本籍地" en "registered domicile"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«本籍地»
+attribute [provision "13_6_7/1", term "保健医療" en "health care"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«保健医療»
+attribute [provision "13_6_7/1", term "犯罪経歴" en "criminal record"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«犯罪経歴»
+attribute [provision "13_6_7/1", term "その他" en "other"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«その他»
+attribute [provision "13_6_7/1", term "その取り扱う個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報" en "information on individual customers handled by the bank"] «銀行法施行規則».«第十三条の六の七の事実».«取り扱う顧客に関する情報»
+attribute [provision "13_6_7/1", term "個人である顧客に関する" en "the individual customer the information concerns"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_情報が関する顧客»
+attribute [provision "13_6_7/1", term "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報" en "subject matter of the information (race, creed, family origin, registered domicile, health care or criminal record)"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_情報の内容»
+attribute [provision "13_6_7/1", term "その他の特別の" en "is other special information"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_その他の特別の情報である»
 attribute [provision "13_6_7/1", term "その業務上知り得た" en "was learned in the course of the bank's business"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_業務上知り得た»
-attribute [provision "13_6_7/1", term "公表されている" paraphrase "公表されていない情報" en "has been made public"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_公表されている»
+attribute [provision "13_6_7/1", term "公表されてい" en "has been made public"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_公表されている»
+attribute [provision "13_6_7/1", term "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じ" en "takes measures to ensure the information is not used for purposes other than ensuring proper business operation or other purposes deemed necessary"] «銀行法施行規則».«第十三条の六の七の事実».«特別の非公開情報を目的外に利用しないことを確保するための措置を講じている»
 
 /-! ## 第一項 定義 -/
 
 /-- 第一項: 非公開情報（その業務上知り得た公表されていない情報をいう。）。銀行がその業務上知り得た情報である。 -/
-@[provision "13_6_7/1", term "非公開情報" en "non-public information"]
+@[provision "13_6_7/1", term "その業務上知り得た公表されていない情報" en "information learned in the course of its business that has not been made public"]
 def «第十三条の六の七_非公開情報» (w : «第十三条の六の七の事実») («銀行» : Ref «民法».«人»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   w.«第十三条の六の七_業務上知り得た» i «銀行» = true ∧ w.«第十三条の六の七_公表されている» i = false
@@ -98,7 +108,7 @@ instance (w : «第十三条の六の七の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の七_非公開情報»; infer_instance
 
 /-- 第一項: 「その他の特別の」情報（列挙された情報に類する特別の情報か。判断を要する。）。 -/
-@[provision "13_6_7/1", term "その他の特別の非公開情報" en "other special non-public information" status "open"]
+@[provision "13_6_7/1", term "その他の特別の" en "other special" status "open"]
 def «第十三条の六の七_その他の特別の情報» (w : «第十三条の六の七の事実»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   w.«第十三条の六の七_その他の特別の情報である» i = true
@@ -108,7 +118,7 @@ instance (w : «第十三条の六の七の事実») (i : Ref «第十三条の�
   unfold «第十三条の六の七_その他の特別の情報»; infer_instance
 
 /-- 第一項: 人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の情報である。 -/
-@[provision "13_6_7/1"]
+@[provision "13_6_7/1", term "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の" en "information on race, creed, family origin, registered domicile, health care or criminal record, or other special information"]
 def «第十三条の六の七_特別の情報» (w : «第十三条の六の七の事実») (i : Ref «第十三条の六の七_顧客に関する情報») :
     Prop :=
   if w.«第十三条の六の七_情報の内容» i = .«その他» then «第十三条の六の七_その他の特別の情報» w i
@@ -119,7 +129,7 @@ instance (w : «第十三条の六の七の事実») (i : Ref «第十三条の�
   unfold «第十三条の六の七_特別の情報»; infer_instance
 
 /-- 第一項: その銀行の取り扱う、個人である顧客に関する特別の非公開情報。 -/
-@[provision "13_6_7/1", term "特別の非公開情報" en "special non-public information"]
+@[provision "13_6_7/1", term "その取り扱う個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）" en "special non-public information on individual customers handled by the bank (information learned in the course of its business that has not been made public)"]
 def «第十三条の六の七_個人である顧客に関する特別の非公開情報» (w : «第十三条の六の七の事実»)
     («銀行» : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   «民法».«個人» (w.«人としての事実» (w.«第十三条の六の七_情報が関する顧客» i)) ∧
@@ -132,30 +142,9 @@ instance (w : «第十三条の六の七の事実») (b : Ref «民法».«人»
 
 /-! ## 第一項 措置義務 -/
 
-/-- 第一項: 情報を取り扱う者が銀行（法第二条第一項）である。 -/
-@[provision "13_6_7/1"]
-def «第十三条の六の七_情報を取り扱う者が銀行である» (w : «第十三条の六の七の事実») («銀行» : Ref «民法».«人») :
-    Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «銀行»
-
-instance (w : «第十三条の六の七の事実») (b : Ref «民法».«人») :
-    Decidable («第十三条の六の七_情報を取り扱う者が銀行である» w b) := by
-  unfold «第十三条の六の七_情報を取り扱う者が銀行である»; infer_instance
-
-/-- 第一項: その取り扱う情報に個人である顧客に関する特別の非公開情報がある。 -/
-@[provision "13_6_7/1"]
-def «第十三条の六の七_特別の非公開情報を取り扱う» (w : «第十三条の六の七の事実») («銀行» : Ref «民法».«人») :
-    Prop :=
-  ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行»,
-    «第十三条の六の七_個人である顧客に関する特別の非公開情報» w «銀行» i
-
-instance (w : «第十三条の六の七の事実») (b : Ref «民法».«人») :
-    Decidable («第十三条の六の七_特別の非公開情報を取り扱う» w b) := by
-  unfold «第十三条の六の七_特別の非公開情報を取り扱う»; infer_instance
-
 /-- 第一項: 特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しない
 ことを確保するための措置（必要と認められる目的か、確保するに足りるかは判断を要する。）を講じている。 -/
-@[provision "13_6_7/1", term "目的以外の目的のために利用しないことを確保するための措置" en "measures ensuring special non-public information is not used for other purposes" status "open"]
+@[provision "13_6_7/1", term "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じ" en "takes measures to ensure the information is not used for purposes other than ensuring proper business operation or other purposes deemed necessary" status "open"]
 def «第十三条の六の七_目的外利用をしないことを確保するための措置を講じている» (w : «第十三条の六の七の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» «銀行» = true
@@ -167,11 +156,12 @@ instance (w : «第十三条の六の七の事実») (b : Ref «民法».«人»
 /-- 第一項: 銀行は、その取り扱う個人である顧客に関する特別の非公開情報を、適切な業務の運営の確保その他必要と
 認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない（期限の定めがないので
 継続的な義務。銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "13_6_7/1", term "利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling special non-public information"]
+@[provision "13_6_7/1", term "銀行は、その取り扱う個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "a bank must take measures to ensure that special non-public information on individual customers it handles is not used for purposes other than ensuring proper business operation or other purposes deemed necessary"]
 def «第十三条の六の七第一項の措置義務» (w : «第十三条の六の七の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第十三条の六の七_情報を取り扱う者が銀行である» w «銀行» ∧
-      «第十三条の六の七_特別の非公開情報を取り扱う» w «銀行» then
+  if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
+      ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行»,
+        «第十三条の六の七_個人である顧客に関する特別の非公開情報» w «銀行» i then
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
 

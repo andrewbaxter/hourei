@@ -19,7 +19,8 @@ import Law.L356AC0000000059.Art52_67
 * 第五号「その他紛争解決等業務に関し必要な事項」は判断を要する事項（open）とする。
 * 本条の `«第三十四条の六十九各号の事項を定めている»` は法第五十二条の六十七の `«第一項第八号の事項»` に答える
   （`defines`。参照符号化は defines を置かず、同条の側から呼ぶものとしていた。）。
-  `«法第五十二条の六十七第一項各号の事項を定めている_本条による»` は、同項第一号〜第七号に本条の各号を併せた判断である。 -/
+  同項第一号〜第七号に本条の各号を併せた判断（`«法第五十二条の六十七第一項各号の事項を定めている_本条による»`）は、
+  本文に文言のない補助であるため置かない。 -/
 
 open Horei «銀行法»
 
@@ -48,16 +49,17 @@ structure «第三十四条の六十九の業務規程の事実» extends «第�
   /-- 第五号: その業務規程がその他紛争解決等業務に関し必要な事項を定めているか（判断を要する事項）。 -/
   «第三十四条の六十九第五号_その他紛争解決等業務に関し必要な事項を定めている» :
     Ref «第五十二条の六十七の業務規程» → Bool
-attribute [provision "34_69/1/1", term "紛争解決等業務を行う時間及び休日に関する事項を定めている" paraphrase "紛争解決等業務を行う時間及び休日に関する事項" en "specifies matters concerning the hours and holidays for dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第一号_業務を行う時間及び休日に関する事項»
-attribute [provision "34_69/1/2", term "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項を定めている" paraphrase "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項" en "specifies matters concerning the names and locations of business offices or offices and the areas in which they perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第二号_営業所又は事務所の名称所在地及び区域に関する事項»
-attribute [provision "34_69/1/3", term "紛争解決等業務を行う職員の監督体制に関する事項を定めている" paraphrase "紛争解決等業務を行う職員の監督体制に関する事項" en "specifies matters concerning the system for supervising staff who perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第三号_職員の監督体制に関する事項»
+attribute [provision "34_69/1/1", term "紛争解決等業務を行う時間及び休日に関する事項" en "matters concerning the hours and holidays for dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第一号_業務を行う時間及び休日に関する事項»
+attribute [provision "34_69/1/2", term "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項" en "matters concerning the names and locations of business offices or offices and the areas in which they perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第二号_営業所又は事務所の名称所在地及び区域に関する事項»
+attribute [provision "34_69/1/3", term "紛争解決等業務を行う職員の監督体制に関する事項" en "matters concerning the system for supervising staff who perform dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第三号_職員の監督体制に関する事項»
 attribute [provision "34_69/1/4", term "苦情処理手続又は紛争解決手続の業務を委託する" en "entrusts the work of complaint handling procedures or dispute resolution procedures to another person"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第四号_苦情処理手続又は紛争解決手続の業務を委託する»
-attribute [provision "34_69/1/4", term "その委託に関する事項を定めている" paraphrase "その委託に関する事項" en "specifies matters concerning the entrustment"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第四号_委託に関する事項»
+attribute [provision "34_69/1/4", term "その委託に関する事項" en "matters concerning the entrustment"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第四号_委託に関する事項»
+attribute [provision "34_69/1/5", term "その他紛争解決等業務に関し必要な事項" en "other matters necessary for dispute resolution services"] «銀行法施行規則».«第三十四条の六十九の業務規程の事実».«第三十四条の六十九第五号_その他紛争解決等業務に関し必要な事項を定めている»
 
 /-! ## 第三十四条の六十九 -/
 
 /-- 第一項第一号: 紛争解決等業務を行う時間及び休日に関する事項。 -/
-@[provision "34_69/1/1"]
+@[provision "34_69/1/1", term "紛争解決等業務を行う時間及び休日に関する事項" en "matters concerning the hours and holidays for dispute resolution services"]
 def «第三十四条の六十九第一号の事項» (w : «第三十四条の六十九の業務規程の事実»)
     («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   w.«第三十四条の六十九第一号_業務を行う時間及び休日に関する事項» «業務規程» = true
@@ -68,7 +70,7 @@ instance (w : «第三十四条の六十九の業務規程の事実») (k : Ref 
 
 /-- 第一項第二号: 営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う
 区域に関する事項。 -/
-@[provision "34_69/1/2"]
+@[provision "34_69/1/2", term "営業所又は事務所の名称及び所在地並びにその営業所又は事務所が紛争解決等業務を行う区域に関する事項" en "matters concerning the names and locations of business offices or offices and the areas in which they perform dispute resolution services"]
 def «第三十四条の六十九第二号の事項» (w : «第三十四条の六十九の業務規程の事実»)
     («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   w.«第三十四条の六十九第二号_営業所又は事務所の名称所在地及び区域に関する事項» «業務規程» = true
@@ -78,7 +80,7 @@ instance (w : «第三十四条の六十九の業務規程の事実») (k : Ref 
   unfold «第三十四条の六十九第二号の事項»; infer_instance
 
 /-- 第一項第三号: 紛争解決等業務を行う職員の監督体制に関する事項。 -/
-@[provision "34_69/1/3"]
+@[provision "34_69/1/3", term "紛争解決等業務を行う職員の監督体制に関する事項" en "matters concerning the system for supervising staff who perform dispute resolution services"]
 def «第三十四条の六十九第三号の事項» (w : «第三十四条の六十九の業務規程の事実»)
     («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   w.«第三十四条の六十九第三号_職員の監督体制に関する事項» «業務規程» = true
@@ -89,7 +91,7 @@ instance (w : «第三十四条の六十九の業務規程の事実») (k : Ref 
 
 /-- 第一項第四号: 苦情処理手続又は紛争解決手続の業務を委託する場合には、その委託に関する事項。
 その指定紛争解決機関が委託しない場合は定めることを要しない。 -/
-@[provision "34_69/1/4"]
+@[provision "34_69/1/4", term "苦情処理手続又は紛争解決手続の業務を委託する場合には、その委託に関する事項" en "where the work of complaint handling or dispute resolution procedures is entrusted, matters concerning the entrustment"]
 def «第三十四条の六十九第四号の事項» (w : «第三十四条の六十九の業務規程の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   w.«第三十四条の六十九第四号_苦情処理手続又は紛争解決手続の業務を委託する» «指定紛争解決機関» = true →
@@ -112,7 +114,7 @@ instance (w : «第三十四条の六十九の業務規程の事実») (k : Ref 
 
 /-- 第一項: 法第五十二条の六十七第一項第八号に規定する内閣府令で定めるものは、次に掲げる事項とする。
 その指定紛争解決機関の業務規程がこれらの事項（第一号〜第五号）をすべて定めている。 -/
-@[provision "34_69/1", term "業務規程で定めるべき事項" paraphrase "次に掲げる事項" en "matters to be specified in operational rules", defines «銀行法».«第一項第八号の事項»]
+@[provision "34_69/1", term "法第五十二条の六十七第一項第八号に規定する内閣府令で定めるものは、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 52-67, paragraph 1, item 8 of the Act are the following", defines «銀行法».«第一項第八号の事項»]
 def «第三十四条の六十九各号の事項を定めている» (w : «第三十四条の六十九の業務規程の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   «第三十四条の六十九第一号の事項» w «業務規程» ∧ «第三十四条の六十九第二号の事項» w «業務規程» ∧
@@ -124,24 +126,5 @@ instance (w : «第三十四条の六十九の業務規程の事実») (a : Ref 
     (k : Ref «第五十二条の六十七の業務規程») :
     Decidable («第三十四条の六十九各号の事項を定めている» w a k) := by
   unfold «第三十四条の六十九各号の事項を定めている»; infer_instance
-
-/-- 第一項: 法第五十二条の六十七第一項各号の事項を定めている（第八号の内閣府令で定めるものを本条の
-各号として判断する。）。 -/
-@[provision "34_69/1"]
-def «法第五十二条の六十七第一項各号の事項を定めている_本条による» (w : «第三十四条の六十九の業務規程の事実»)
-    («指定紛争解決機関» : Ref «民法».«人») («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
-  «第一項第一号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第一項第二号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第一項第三号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第一項第四号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第一項第五号の事項» w.«to第五十二条の六十七の業務規程の事実» «指定紛争解決機関» «業務規程» ∧
-  «第一項第六号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第一項第七号の事項» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第三十四条の六十九各号の事項を定めている» w «指定紛争解決機関» «業務規程»
-
-instance (w : «第三十四条の六十九の業務規程の事実») (a : Ref «民法».«人»)
-    (k : Ref «第五十二条の六十七の業務規程») :
-    Decidable («法第五十二条の六十七第一項各号の事項を定めている_本条による» w a k) := by
-  unfold «法第五十二条の六十七第一項各号の事項を定めている_本条による»; infer_instance
 
 end «銀行法施行規則»

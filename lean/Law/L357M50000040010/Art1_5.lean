@@ -34,7 +34,7 @@ import Law.L357M50000040010.Art13_10
 * 会社、銀行、連結する会社等はいずれも人（`Ref «民法».«人»`）である。旧符号化の番号による参照（会社ごとの事実の
   記録、関係の相手方の番号、銀行の番号、みなし議決権の保有の記録）はなくなり、本条の事実は法第三条の二の状況
   `«議決権の保有者とみなす者の事実»` と第十三条の十の状況 `«第十三条の十の事実»` を合わせた `«第一条の五の事実»` に、
-  人の間の事実（会社と会社等の財務諸表等規則上の関係の別、関連会社の純資産の帰属割合、会社・者・銀行の間の
+  人の間の事実（会社等が会社の子会社又は関連会社であるか、関連会社の純資産の帰属割合、会社・者・銀行の間の
   議決権の行使に係る関係）又は議決権の保有の一口の事実として置く。旧符号化の「会社」「当該銀行」「議決権の保有者」の
   用語は番号の欄に付いていたが、規定の当事者の引数の名になつた。
 * 連結財務諸表提出会社であるかは第十三条の十の事実（同条第一号）を読む（旧符号化は同条の記録を組み立てていた。）。
@@ -48,26 +48,16 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第二項各号: 財務諸表等規則第八条に定める、当該会社（自己）と他の会社等との関係の別（同規則による。）。 -/
-@[provision "1_5/2"]
-inductive «第一条の五_財務諸表等規則上の関係の別» where
-  /-- 他の会社等が当該会社の子会社（財務諸表等規則第八条第三項）である。 -/
-  | «子会社»
-  /-- 他の会社等が当該会社の関連会社（財務諸表等規則第八条第五項）である。 -/
-  | «関連会社»
-  /-- そのいずれでもない。 -/
-  | «いずれでもない»
-  deriving Repr, DecidableEq
-
 /-- 第一項・第二項: 本条の判断に用いる事実（法第三条の二の事実と第十三条の十の事実に加えて問うもの）。 -/
 @[provision "1_5/2", situation]
 structure «第一条の五の事実» extends «議決権の保有者とみなす者の事実», «第十三条の十の事実» where
   /-- 第二項括弧書: 保有する議決権の一口のうち、会社法第八百七十九条第三項の規定により議決権を有するものと
   みなされる株式についての議決権の数（第二条第十一項により算入される一口に限つて問う。）。 -/
   «第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数» : Ref «議決権の保有» → Nat
-  /-- 第二項各号: 当該会社と他の会社等との財務諸表等規則上の関係の別。 -/
-  «第一条の五_財務諸表等規則上の関係» : («会社» : Ref «民法».«人») → («会社等» : Ref «民法».«人») →
-    «第一条の五_財務諸表等規則上の関係の別»
+  /-- 第二項第一号: 会社等が当該会社の子会社（財務諸表等規則第八条第三項に規定する子会社）であるか。 -/
+  «第一条の五_子会社である» : («会社» : Ref «民法».«人») → («会社等» : Ref «民法».«人») → Bool
+  /-- 第二項第三号: 会社等が当該会社の関連会社（財務諸表等規則第八条第五項に規定する関連会社）であるか。 -/
+  «第一条の五_関連会社である» : («会社» : Ref «民法».«人») → («会社等» : Ref «民法».«人») → Bool
   /-- 第二項第三号: 当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合（関連会社である
   場合に限つて問う。）。 -/
   «第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合» : («会社» : Ref «民法».«人») →
@@ -77,8 +67,9 @@ structure «第一条の五の事実» extends «議決権の保有者とみな�
   意思と同一の内容の議決権を行使することに同意している者（財務諸表等規則第八条第六項第三号）となる者であるか。 -/
   «第一条の五_認められる者及び同意している者となる» : («会社» : Ref «民法».«人») → («者» : Ref «民法».«人») →
     («当該銀行» : Ref «民法».«人») → Bool
-attribute [provision "1_5/2", term "みなされる株式についての議決権の数" paraphrase "会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権" en "number of voting rights on shares deemed to carry voting rights under Article 879(3) of the Companies Act"] «銀行法施行規則».«第一条の五の事実».«第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数»
-attribute [provision "1_5/2", term "区分" en "category"] «銀行法施行規則».«第一条の五の事実».«第一条の五_財務諸表等規則上の関係»
+attribute [provision "1_5/2", term "会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権" en "voting rights on shares deemed to carry voting rights under Article 879(3) of the Companies Act"] «銀行法施行規則».«第一条の五の事実».«第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数»
+attribute [provision "1_5/2/1", term "財務諸表等規則第八条第三項に規定する子会社" en "subsidiary as defined in Article 8(3) of the Financial Statements Regulation"] «銀行法施行規則».«第一条の五の事実».«第一条の五_子会社である»
+attribute [provision "1_5/2/3", term "財務諸表等規則第八条第五項に規定する関連会社" en "affiliate as defined in Article 8(5) of the Financial Statements Regulation"] «銀行法施行規則».«第一条の五の事実».«第一条の五_関連会社である»
 attribute [provision "1_5/2/3", term "当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合" en "ratio of the portion of the associate's net assets attributable to the company"] «銀行法施行規則».«第一条の五の事実».«第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合»
 attribute [provision "1_5/2/2", term "認められる者及び同意している者となる者" en "person recognised as acting in concert, or consenting, in the exercise of voting rights"] «銀行法施行規則».«第一条の五の事実».«第一条の五_認められる者及び同意している者となる»
 
@@ -86,7 +77,7 @@ attribute [provision "1_5/2/2", term "認められる者及び同意している
 
 /-- 第一項: その会社が連結財務諸表規則第二条第一号に規定する連結財務諸表提出会社である（同規則は未符号化。第十三条の
 十第一号の事実による。）。 -/
-@[provision "1_5/1", term "連結財務諸表提出会社である" paraphrase "連結財務諸表提出会社" en "is a company submitting consolidated financial statements"]
+@[provision "1_5/1", term "連結財務諸表の用語、様式及び作成方法に関する規則（昭和五十一年大蔵省令第二十八号。以下「連結財務諸表規則」という。）第二条第一号に規定する連結財務諸表提出会社" en "company submitting consolidated financial statements as defined in Article 2(i) of the Regulation on Terminology, Forms and Preparation Methods of Consolidated Financial Statements (Ministry of Finance Order No. 28 of 1976; the \"Consolidated Financial Statements Regulation\")"]
 def «第一条の五_連結財務諸表提出会社» (w : «第一条の五の事実») («会社» : Ref «民法».«人») : Prop :=
   «第十三条の十の連結財務諸表提出会社» w.«to第十三条の十の事実» «会社»
 
@@ -95,7 +86,7 @@ instance (w : «第一条の五の事実») (p : Ref «民法».«人») : Decid
 
 /-- 第一項: 法第三条の二第一項第二号に規定する内閣府令で定めるところにより連結してその計算書類その他の書類を
 作成するものとされる会社は、連結財務諸表規則第二条第一号に規定する連結財務諸表提出会社とする。 -/
-@[provision "1_5/1", term "連結してその計算書類その他の書類を作成するものとされる会社" en "company that prepares its financial documents on a consolidated basis", defines «銀行法».«連結基準対象会社»]
+@[provision "1_5/1", term "法第三条の二第一項第二号に規定する内閣府令で定めるところにより連結してその計算書類その他の書類を作成するものとされる会社は、連結財務諸表の用語、様式及び作成方法に関する規則（昭和五十一年大蔵省令第二十八号。以下「連結財務諸表規則」という。）第二条第一号に規定する連結財務諸表提出会社とする" en "the company that, as specified by Cabinet Office Order under Article 3-2(1)(ii) of the Act, prepares its financial documents on a consolidated basis is a company submitting consolidated financial statements as defined in Article 2(i) of the Consolidated Financial Statements Regulation", defines «銀行法».«連結基準対象会社»]
 def «第一条の五第一項_連結基準対象会社» (w : «第一条の五の事実») («会社» : Ref «民法».«人») : Prop :=
   «銀行法».«会社» w.«to人及び法人の事実» «会社» ∧ «第一条の五_連結財務諸表提出会社» w «会社»
 
@@ -104,27 +95,20 @@ instance (w : «第一条の五の事実») (p : Ref «民法».«人») : Decid
 
 /-! ## 第二項 特定議決権 -/
 
-/-- 第二項括弧書: 議決権の保有者の保有する当該銀行の議決権（第二条第十一項により算入されるもの）のうち、会社法
-第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権の数。 -/
-@[provision "1_5/2"]
-def «第一条の五_保有するみなされる株式についての議決権の数» (w : «第一条の五の事実»)
-    («議決権の保有者» «当該銀行» : Ref «民法».«人») : Nat :=
-  (((w.«保有する議決権» «議決権の保有者»).filter (fun h =>
-      decide (w.«議決権の発行者» h = «当該銀行» ∧ «保有する議決権に算入される» w.«to子会社の事実» h))).map
-    w.«第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数»).sum
-
 /-- 第二項括弧書: 議決権の保有者の保有する当該銀行の特定議決権（法第二条第六項に規定する議決権から会社法第八百七十九条
 第三項の規定により議決権を有するものとみなされる株式についての議決権を除いたもの）の数。保有する議決権の数は
 法第三条の二第二項による。 -/
-@[provision "1_5/2", term "特定議決権" en "specified voting rights"]
+@[provision "1_5/2", term "当該会社の保有する当該銀行の特定議決権（法第二条第六項に規定する議決権から会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権を除いたものをいう。以下この条において同じ。）の数" en "number of specified voting rights in the bank held by the company (voting rights under Article 2(6) of the Act excluding voting rights on shares deemed to carry voting rights under Article 879(3) of the Companies Act; the same applies in this Article)"]
 def «第一条の五_保有する特定議決権の数» (w : «第一条の五の事実») («議決権の保有者» «当該銀行» : Ref «民法».«人») :
     Nat :=
   «三条の二_保有する議決権の数» w.«to議決権の保有者とみなす者の事実» «議決権の保有者» «当該銀行» -
-    «第一条の五_保有するみなされる株式についての議決権の数» w «議決権の保有者» «当該銀行»
+    (((w.«保有する議決権» «議決権の保有者»).filter (fun h =>
+        decide (w.«議決権の発行者» h = «当該銀行» ∧ «保有する議決権に算入される» w.«to子会社の事実» h))).map
+      w.«第一条の五_会社法第八百七十九条第三項によりみなされる株式についての議決権の数»).sum
 
 /-- 第二項括弧書: 当該銀行の総株主の特定議決権の数（法第二条第六項の総株主等の議決権から、会社法第八百七十九条
 第三項の規定により議決権を有するものとみなされる株式についての議決権を除いたもの）。 -/
-@[provision "1_5/2"]
+@[provision "1_5/2", term "当該銀行の総株主の特定議決権の数" en "number of specified voting rights of all shareholders of the bank"]
 def «第一条の五_総株主の特定議決権の数» (w : «第一条の五の事実») («当該銀行» : Ref «民法».«人») : Nat :=
   if «株式会社» w.«to人及び法人の事実» «当該銀行» then
     «総株主等の議決権» w.«to人及び法人の事実» «当該銀行» -
@@ -133,14 +117,14 @@ def «第一条の五_総株主の特定議決権の数» (w : «第一条の五
 
 /-- 第二項括弧書: 特定議決権比率（その保有する一の銀行の特定議決権の数を当該銀行の総株主の特定議決権の数で除して
 得た数）。 -/
-@[provision "1_5/2", term "特定議決権比率" en "specified voting rights ratio"]
+@[provision "1_5/2", term "特定議決権比率（その保有する一の銀行の特定議決権の数を当該銀行の総株主の特定議決権の数で除して得た数をいう。）" en "specified voting rights ratio (the number of specified voting rights held in a bank divided by the number of specified voting rights of all its shareholders)"]
 def «第一条の五_特定議決権比率» («特定議決権の数» : Rat) (w : «第一条の五の事実») («当該銀行» : Ref «民法».«人») :
     Rat :=
   «特定議決権の数» / («第一条の五_総株主の特定議決権の数» w «当該銀行» : Rat)
 
 /-- 第二項括弧書: 会社等がその会社の連結する会社等（法第三条の二第一項第二号に規定する会社等であつて、その会社の
 計算書類その他の書類に連結されるもの）である。 -/
-@[provision "1_5/2", term "連結する会社等" en "consolidated companies, etc."]
+@[provision "1_5/2", term "その連結する会社等（同号に規定する会社等をいう。以下この条から第一条の七までにおいて同じ。）" en "companies, etc. it consolidates (companies, etc. as defined in that item; the same applies from this Article through Article 1-7)"]
 def «第一条の五_連結する会社等» (w : «第一条の五の事実») («会社» «会社等» : Ref «民法».«人») : Prop :=
   «三条の二_会社等» w.«to議決権の保有者とみなす者の事実» «会社等» ∧
     «三条の二_計算書類に連結される» w.«to議決権の保有者とみなす者の事実» «会社» «会社等»
@@ -154,18 +138,19 @@ instance (w : «第一条の五の事実») (p c : Ref «民法».«人») : Dec
 /-- 財務諸表等規則第八条第三項: 「子会社」とは、親会社が他の会社等の財務及び営業又は事業の方針を決定する機関
 （意思決定機関）を支配している場合の当該他の会社等をいう（親会社及び子会社又は子会社が他の会社等の意思決定機関を
 支配している場合の当該他の会社等を含む。）。同規則が符号化されるまでは入力とする。 -/
-@[provision "1_5/2/1", term "子会社（財務諸表等規則第八条第三項）"
-    en "subsidiary (Article 8(3) of the Financial Statements Regulation)" status "external"]
+@[provision "1_5/2/1", term "財務諸表等規則第八条第三項に規定する子会社"
+    en "subsidiary as defined in Article 8(3) of the Financial Statements Regulation" status "external"]
 def «第一条の五_財務諸表等規則第八条第三項の子会社» (w : «第一条の五の事実») («会社» «会社等» : Ref «民法».«人») :
     Prop :=
-  w.«第一条の五_財務諸表等規則上の関係» «会社» «会社等» = .«子会社»
+  w.«第一条の五_子会社である» «会社» «会社等» = true
 
 instance (w : «第一条の五の事実») (p c : Ref «民法».«人») :
     Decidable («第一条の五_財務諸表等規則第八条第三項の子会社» w p c) := by
   unfold «第一条の五_財務諸表等規則第八条第三項の子会社»; infer_instance
 
 /-- 第二項第一号: 会社等が当該会社の子会社（財務諸表等規則第八条第三項に規定する子会社）である。 -/
-@[provision "1_5/2/1"]
+@[provision "1_5/2/1", term "当該会社の子会社（財務諸表等規則第八条第三項に規定する子会社をいう。）"
+    en "a subsidiary of the company (a subsidiary as defined in Article 8(3) of the Financial Statements Regulation)"]
 def «第一条の五第二項第一号に掲げる会社等» (w : «第一条の五の事実») («会社» «会社等» : Ref «民法».«人») : Prop :=
   «第一条の五_財務諸表等規則第八条第三項の子会社» w «会社» «会社等»
 
@@ -174,7 +159,8 @@ instance (w : «第一条の五の事実») (p c : Ref «民法».«人») :
   unfold «第一条の五第二項第一号に掲げる会社等»; infer_instance
 
 /-- 第二項第一号に定める数: その（子会社の）保有する当該銀行の特定議決権の数。 -/
-@[provision "1_5/2/1"]
+@[provision "1_5/2/1", term "その保有する当該銀行の特定議決権の数"
+    en "the number of specified voting rights in the bank that it holds"]
 def «第一条の五第二項第一号に定める数» (w : «第一条の五の事実») («子会社» «当該銀行» : Ref «民法».«人») : Nat :=
   «第一条の五_保有する特定議決権の数» w «子会社» «当該銀行»
 
@@ -184,8 +170,8 @@ def «第一条の五第二項第一号に定める数» (w : «第一条の五�
 /-- 財務諸表等規則第八条第六項第三号: 自己と出資、人事、資金、技術、取引等において緊密な関係があることにより自己の
 意思と同一の内容の議決権を行使すると認められる者及び自己の意思と同一の内容の議決権を行使することに同意している者。
 同規則が符号化されるまでは入力とする。 -/
-@[provision "1_5/2/2", term "認められる者及び同意している者（財務諸表等規則第八条第六項第三号）"
-    en "persons recognised as, and persons consenting to, exercising voting rights in line with one's intent (Article 8(6)(iii) of the Financial Statements Regulation)"
+@[provision "1_5/2/2", term "認められる者及び同意している者となる者"
+    en "person who becomes a person recognised as, and consenting to, exercising voting rights in line with one's intent (Article 8(6)(iii) of the Financial Statements Regulation)"
     status "external"]
 def «第一条の五_財務諸表等規則第八条第六項第三号の認められる者及び同意している者»
     (w : «第一条の五の事実») («会社» «者» «当該銀行» : Ref «民法».«人») : Prop :=
@@ -197,7 +183,8 @@ instance (w : «第一条の五の事実») (p c b : Ref «民法».«人») :
 
 /-- 第二項第二号: その者が、当該銀行に係る議決権の行使について財務諸表等規則第八条第六項第三号に規定する認められる者
 及び同意している者（当該会社を自己とする。）となる者である。 -/
-@[provision "1_5/2/2"]
+@[provision "1_5/2/2", term "当該銀行に係る議決権の行使について財務諸表等規則第八条第六項第三号に規定する認められる者及び同意している者となる者"
+    en "person who, in exercising voting rights in the bank, becomes a person recognised as and consenting to acting in concert under Article 8(6)(iii) of the Financial Statements Regulation"]
 def «第一条の五第二項第二号に掲げる者» (w : «第一条の五の事実») («会社» «者» «当該銀行» : Ref «民法».«人») : Prop :=
   «第一条の五_財務諸表等規則第八条第六項第三号の認められる者及び同意している者» w «会社» «者» «当該銀行»
 
@@ -206,7 +193,8 @@ instance (w : «第一条の五の事実») (p c b : Ref «民法».«人») :
   unfold «第一条の五第二項第二号に掲げる者»; infer_instance
 
 /-- 第二項第二号に定める数: その（第二号に掲げる者の）保有する当該銀行の特定議決権の数。 -/
-@[provision "1_5/2/2"]
+@[provision "1_5/2/2", term "その保有する当該銀行の特定議決権の数"
+    en "the number of specified voting rights in the bank that it holds"]
 def «第一条の五第二項第二号に定める数» (w : «第一条の五の事実») («者» «当該銀行» : Ref «民法».«人») : Nat :=
   «第一条の五_保有する特定議決権の数» w «者» «当該銀行»
 
@@ -216,11 +204,11 @@ def «第一条の五第二項第二号に定める数» (w : «第一条の五�
 /-- 財務諸表等規則第八条第五項: 「関連会社」とは、会社等及び当該会社等の子会社が、出資、人事、資金、技術、取引等の
 関係を通じて、子会社以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができる場合に
 おける当該子会社以外の他の会社等をいう。同規則が符号化されるまでは入力とする。 -/
-@[provision "1_5/2/3", term "関連会社（財務諸表等規則第八条第五項）"
-    en "affiliate (Article 8(5) of the Financial Statements Regulation)" status "external"]
+@[provision "1_5/2/3", term "財務諸表等規則第八条第五項に規定する関連会社"
+    en "affiliate as defined in Article 8(5) of the Financial Statements Regulation" status "external"]
 def «第一条の五_財務諸表等規則第八条第五項の関連会社» (w : «第一条の五の事実») («会社» «会社等» : Ref «民法».«人») :
     Prop :=
-  w.«第一条の五_財務諸表等規則上の関係» «会社» «会社等» = .«関連会社»
+  w.«第一条の五_関連会社である» «会社» «会社等» = true
 
 instance (w : «第一条の五の事実») (p c : Ref «民法».«人») :
     Decidable («第一条の五_財務諸表等規則第八条第五項の関連会社» w p c) := by
@@ -228,7 +216,8 @@ instance (w : «第一条の五の事実») (p c : Ref «民法».«人») :
 
 /-- 第二項第三号: 会社等が当該会社の関連会社（財務諸表等規則第八条第五項に規定する関連会社）であつて、前号に掲げる者
 （当該銀行について）でないもの。 -/
-@[provision "1_5/2/3"]
+@[provision "1_5/2/3", term "当該会社の関連会社（財務諸表等規則第八条第五項に規定する関連会社をいう。）（前号に掲げる者を除く。）"
+    en "an affiliate of the company (an affiliate as defined in Article 8(5) of the Financial Statements Regulation), excluding persons listed in the preceding item"]
 def «第一条の五第二項第三号に掲げる会社等» (w : «第一条の五の事実») («会社» «会社等» «当該銀行» : Ref «民法».«人») :
     Prop :=
   «第一条の五_財務諸表等規則第八条第五項の関連会社» w «会社» «会社等» ∧
@@ -238,27 +227,23 @@ instance (w : «第一条の五の事実») (p c b : Ref «民法».«人») :
     Decidable («第一条の五第二項第三号に掲げる会社等» w p c b) := by
   unfold «第一条の五第二項第三号に掲げる会社等»; infer_instance
 
-/-- 第二項第三号: 関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合（関連会社でなければ零）。 -/
-@[provision "1_5/2/3"]
-def «第一条の五_純資産のうち当該会社に帰属する部分の割合» (w : «第一条の五の事実») («会社» «関連会社» : Ref «民法».«人») :
-    Rat :=
-  if «第一条の五_財務諸表等規則第八条第五項の関連会社» w «会社» «関連会社» then
-    w.«第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合» «会社» «関連会社»
-  else 0
-
 /-- 第二項第三号に定める数: 当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合を当該関連会社の
-保有する当該銀行の特定議決権の数に乗じて得た数。 -/
-@[provision "1_5/2/3"]
+保有する当該銀行の特定議決権の数に乗じて得た数（割合は関連会社である場合に限つて問い、そうでなければ零）。 -/
+@[provision "1_5/2/3", term "当該関連会社の純資産のうち当該会社に帰属する部分の当該純資産に対する割合を当該関連会社の保有する当該銀行の特定議決権の数に乗じて得た数"
+    en "the ratio of the portion of the affiliate's net assets attributable to the company to those net assets, multiplied by the number of specified voting rights in the bank held by the affiliate"]
 def «第一条の五第二項第三号に定める数» (w : «第一条の五の事実») («会社» «関連会社» «当該銀行» : Ref «民法».«人») :
     Rat :=
-  «第一条の五_純資産のうち当該会社に帰属する部分の割合» w «会社» «関連会社» *
+  (if «第一条の五_財務諸表等規則第八条第五項の関連会社» w «会社» «関連会社» then
+      w.«第一条の五_関連会社の純資産のうち当該会社に帰属する部分の割合» «会社» «関連会社»
+    else 0) *
     («第一条の五_保有する特定議決権の数» w «関連会社» «当該銀行» : Rat)
 
 /-! ## 第二項 計算される数 -/
 
 /-- 第二項: 連結する会社等について、各号に掲げる区分に従い、それぞれ当該各号に定める当該銀行の特定議決権の数
 （いずれの号にも掲げられないときは零）。 -/
-@[provision "1_5/2"]
+@[provision "1_5/2", term "次の各号に掲げる区分に従い、それぞれ当該各号に定める当該銀行の特定議決権の数"
+    en "the number of specified voting rights in the bank specified in each of the following items according to the categories listed there"]
 def «第一条の五_各号の区分に従い定める特定議決権の数» (w : «第一条の五の事実») («会社» «会社等» «当該銀行» : Ref «民法».«人») :
     Rat :=
   if «第一条の五第二項第一号に掲げる会社等» w «会社» «会社等» then
@@ -271,7 +256,8 @@ def «第一条の五_各号の区分に従い定める特定議決権の数» (
 
 /-- 第二項: 当該会社の保有する当該銀行の特定議決権の数に、その連結する会社等（当該会社の計算書類その他の書類に連結する
 会社等として挙げられた者）について各号の区分に従い定める特定議決権の数を合算した数。 -/
-@[provision "1_5/2"]
+@[provision "1_5/2", term "当該会社の保有する当該銀行の特定議決権（法第二条第六項に規定する議決権から会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権を除いたものをいう。以下この条において同じ。）の数に、その連結する会社等（同号に規定する会社等をいう。以下この条から第一条の七までにおいて同じ。）について、次の各号に掲げる区分に従い、それぞれ当該各号に定める当該銀行の特定議決権の数を合算した数"
+    en "the number of specified voting rights in the bank held by the company plus, for the companies, etc. it consolidates, the numbers specified in each item according to its category"]
 def «第一条の五_合算した特定議決権の数» (w : «第一条の五の事実») («会社» «当該銀行» : Ref «民法».«人») : Rat :=
   («第一条の五_保有する特定議決権の数» w «会社» «当該銀行» : Rat) +
     (((w.«計算書類その他の書類に連結する会社等» «会社»).eraseDups.filter (fun c =>
@@ -281,7 +267,8 @@ def «第一条の五_合算した特定議決権の数» (w : «第一条の五
 /-- 第二項: 法第三条の二第一項第二号に規定する内閣府令で定めるところにより計算される数（当該会社の当該銀行に対する
 実質的な影響力を表す数）は、合算した数に係る特定議決権比率を当該銀行の総株主の議決権の数に乗じて得た数とする。
 端数の処理は定められていない。 -/
-@[provision "1_5/2", term "内閣府令で定めるところにより計算される数" en "number calculated as specified by Cabinet Office Order", defines «銀行法».«三条の二_第二号に定める数»]
+@[provision "1_5/2", term "法第三条の二第一項第二号に規定する内閣府令で定めるところにより計算される数は、当該会社の保有する当該銀行の特定議決権（法第二条第六項に規定する議決権から会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権を除いたものをいう。以下この条において同じ。）の数に、その連結する会社等（同号に規定する会社等をいう。以下この条から第一条の七までにおいて同じ。）について、次の各号に掲げる区分に従い、それぞれ当該各号に定める当該銀行の特定議決権の数を合算した数に係る特定議決権比率（その保有する一の銀行の特定議決権の数を当該銀行の総株主の特定議決権の数で除して得た数をいう。）を当該銀行の総株主の議決権の数に乗じて得た数とする"
+    en "the number calculated as specified by Cabinet Office Order under Article 3-2(1)(ii) of the Act is the specified voting rights ratio of that combined number multiplied by the number of voting rights of all shareholders of the bank", defines «銀行法».«三条の二_第二号に定める数»]
 def «第一条の五第二項_計算される数» (w : «第一条の五の事実») («会社» «当該銀行» : Ref «民法».«人») : Rat :=
   «第一条の五_特定議決権比率» («第一条の五_合算した特定議決権の数» w «会社» «当該銀行») w «当該銀行» *
     («総株主等の議決権» w.«to人及び法人の事実» «当該銀行» : Rat)

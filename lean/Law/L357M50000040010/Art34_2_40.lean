@@ -47,14 +47,15 @@ structure «第三十四条の二の四十の情報提供の事実» extends «�
   行つたか。 -/
   «第三十四条の二の四十_他の所属外国銀行の同種の契約の内容その他の情報の提供を行つた» :
     («外国銀行代理行為» : Ref «第三十四条の二の三十七の外国銀行代理行為») → («顧客» : Ref «民法».«人») → Bool
-attribute [provision "34_2_40/1", term "顧客の求めがあつた" paraphrase "顧客の求めに応じ" en "has received a request from the customer"] «銀行法施行規則».«第三十四条の二の四十の情報提供の事実».«第三十四条の二の四十_顧客の求めがあつた»
-attribute [provision "34_2_40/1", term "他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行つた" paraphrase "他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行わなければならない" en "has provided information on the content of similar contracts of other affiliated foreign banks and other information useful to the customer"] «銀行法施行規則».«第三十四条の二の四十の情報提供の事実».«第三十四条の二の四十_他の所属外国銀行の同種の契約の内容その他の情報の提供を行つた»
+attribute [provision "34_2_40/1", term "顧客の求め" en "a request from the customer"] «銀行法施行規則».«第三十四条の二の四十の情報提供の事実».«第三十四条の二の四十_顧客の求めがあつた»
+attribute [provision "34_2_40/1", term "他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供" en "has provided information on the content of similar contracts of other affiliated foreign banks and other information useful to the customer"] «銀行法施行規則».«第三十四条の二の四十の情報提供の事実».«第三十四条の二の四十_他の所属外国銀行の同種の契約の内容その他の情報の提供を行つた»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 第三十四条の二の三十七第三号に掲げる事項（所属外国銀行が二以上ある場合において、同種の契約の締結の代理
 又は媒介を他の所属外国銀行のために行つている旨）を明らかにした。 -/
-@[provision "34_2_40/1"]
+@[provision "34_2_40/1", term "第三十四条の二の三十七第三号に掲げる事項を明らかにした"
+    en "has made clear the matter listed in Article 34-2-37(iii)"]
 def «第三十四条の二の四十_第三号の事項を明らかにした» (w : «第三十四条の二の四十の情報提供の事実»)
     («外国銀行代理行為» : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第三号の事項がある» w.«to第三十四条の二の三十七の事実» «外国銀行代理行為» ∧
@@ -66,7 +67,8 @@ instance (w : «第三十四条の二の四十の情報提供の事実») (x : R
 
 /-- 第一項（義務の内容）: 第三十四条の二の三十七第三号に掲げる事項を明らかにした者は、顧客の求めがあつたときは、
 他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行う（主体の身分を問わない。）。 -/
-@[provision "34_2_40/1"]
+@[provision "34_2_40/1", term "第三十四条の二の三十七第三号に掲げる事項を明らかにしたときは、顧客の求めに応じ"
+    en "when it has made clear the matter listed in Article 34-2-37(iii), at the request of the customer"]
 def «第三十四条の二の四十_情報の提供を要する» (w : «第三十四条の二の四十の情報提供の事実»)
     («外国銀行代理行為» : Ref «第三十四条の二の三十七の外国銀行代理行為») («顧客» : Ref «民法».«人») : Prop :=
   «第三十四条の二の四十_第三号の事項を明らかにした» w «外国銀行代理行為» ∧
@@ -79,7 +81,8 @@ instance (w : «第三十四条の二の四十の情報提供の事実») (x : R
 /-- 第一項: 外国銀行代理銀行は、第三十四条の二の三十七第三号に掲げる事項を明らかにしたときは、顧客の求めに応じ、
 他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行わなければならない（時期の定めが
 ない。外国銀行代理行為が属する外国銀行代理業務を営む外国銀行代理銀行が、求めをした顧客に対して負う。）。 -/
-@[provision "34_2_40/1", term "他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供" en "provision of information on similar contracts of other principal foreign banks"]
+@[provision "34_2_40/1", term "外国銀行代理銀行は、第三十四条の二の三十七第三号に掲げる事項を明らかにしたときは、顧客の求めに応じ、他の所属外国銀行の同種の契約の内容その他顧客に参考となるべき情報の提供を行わなければならない"
+    en "a foreign bank agency bank that has made clear the matter listed in Article 34-2-37(iii) must, at the request of the customer, provide information on the content of similar contracts of other affiliated foreign banks and other information useful to the customer"]
 def «第三十四条の二の四十第一項の情報提供義務» (w : «第三十四条の二の四十の情報提供の事実»)
     («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理行為» : Ref «第三十四条の二の三十七の外国銀行代理行為») («顧客» : Ref «民法».«人») :

@@ -20,7 +20,9 @@ import Law.L336AC0000000159.Art35_3_33
 * 「将来に向かつて」解除する（遡及しない）ことは解除の効果であり、定義の docstring に記す。
 * 第二項: 前項の規定に反する特約（解除権を排除し又は制限するもの）は無効。特約は実体
   （`«第三十五条の三の三十四第二項の特約»`）であり、販売業者等と業者の間の個別信用購入あつせんに係る契約の特約（すべて）
-  はその二人の事実、前項の規定に反するかは特約の事実（判断を要する事項）とする。
+  はその二人の事実とする。前項の規定に反するかは、第五条第二項と同じく特約の内容（将来に向かつてその契約を解除する
+  ことができるとするか、できないとするか、何も定めないか。第一項の語句を引用する欄）を第一項と比べて判断する
+  （`«前項の規定に反する»`: 解除することができないとするもの）。
 * 第三十五条の三の六十第二項（適用除外）: 本条の解除の対象は販売業者等と登録個別信用購入あつせん業者との間の
   個別信用購入あつせんに係る契約（加盟店契約）で、同項が掲げる「個別信用購入あつせん及び個別信用購入あつせんに
   係る販売又は提供の方法による販売又は提供」そのものではない。登録の取消し・消除は業者についての処分（業者の
@@ -44,35 +46,40 @@ namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
+-- lint: allow reference 35_3_34/2 「前項の規定に反する」は特約の内容（将来に向かつてその契約を解除することができるとするか。第一項の語句を引用する欄）を第一項の文言と比べる判断であり、第一項の規則（今解除できるか）は特約の内容を定めないので呼ばない。
+
 namespace «第三十五条の三の三十四»
 
 /-! ## 実体と事実 -/
 
 /-- 第二項: 販売業者等と登録個別信用購入あつせん業者との個別信用購入あつせんに係る契約の一の特約。 -/
-@[provision "35_3_34/2", entity]
+@[provision "35_3_34/2", term "特約" en "special agreement", entity]
 structure «第三十五条の三の三十四第二項の特約» where
   deriving Repr, DecidableEq
 
 /-- 第二項の判断に必要な、販売業者等と登録個別信用購入あつせん業者との契約の特約に関する事実（二人ごと、特約ごと）。
 第三十五条の三の三十三の状況を拡張する。 -/
-@[provision "35_3_34/2", situation]
+@[provision "35_3_34", situation]
 structure «第三十五条の三の三十四の事実» extends «第三十五条の三の三十三の事実» where
   /-- 第二項: その販売業者又は役務提供事業者とその登録個別信用購入あつせん業者との個別信用購入あつせんに係る契約の
   特約（すべて）。 -/
   «第三十五条の三の三十四_契約の特約» :
     («販売業者等» : Ref «民法».«人») → («登録個別信用購入あつせん業者» : Ref «民法».«人») →
       List (Ref «第三十五条の三の三十四第二項の特約»)
-  /-- 第二項: その特約が前項の規定に反する（販売業者等の解除を排除し、又は制限する）ものであるか（判断を要する
-  事項）。 -/
-  «第三十五条の三の三十四_前項の規定に反する» : Ref «第三十五条の三の三十四第二項の特約» → Bool
-attribute [provision "35_3_34/2", term "契約の特約" context "個別信用購入あつせんに係る契約" paraphrase "特約" en "special agreements of the contract pertaining to individual credit purchase intermediation"] «割賦販売法».«第三十五条の三の三十四».«第三十五条の三の三十四の事実».«第三十五条の三の三十四_契約の特約»
-attribute [provision "35_3_34/2", term "前項の規定に反する" context "個別信用購入あつせんに係る契約の特約" en "is contrary to paragraph 1"] «割賦販売法».«第三十五条の三の三十四».«第三十五条の三の三十四の事実».«第三十五条の三の三十四_前項の規定に反する»
+  /-- 第二項: その特約が、第一項の場合に販売業者等が将来に向かつてその契約を解除することについて定めるところ
+  （定めないときは none、解除することができるとするときは some true、排除し又は制限するときは some false）。 -/
+  «第三十五条の三の三十四_特約が定める将来に向かつての解除の可否» :
+    Ref «第三十五条の三の三十四第二項の特約» → Option Bool
+attribute [provision "35_3_34/2", term "特約" en "special agreements (of the contract between the seller etc. and the registered intermediary)"] «割賦販売法».«第三十五条の三の三十四».«第三十五条の三の三十四の事実».«第三十五条の三の三十四_契約の特約»
+attribute [provision "35_3_34/1", term "将来に向かつてその契約を解除することができる" en "what the special agreement provides about the seller etc. being able to cancel the contract with effect for the future"] «割賦販売法».«第三十五条の三の三十四».«第三十五条の三の三十四の事実».«第三十五条の三の三十四_特約が定める将来に向かつての解除の可否»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 登録個別信用購入あつせん業者が第三十五条の三の三十二第一項若しくは第二項の規定により登録を取り消され
 （取消しの日が基準日以前）、又は前条第一項第一号若しくは第三号の規定により登録を消除された（基準日について）。 -/
-@[provision "35_3_34/1"]
+@[provision "35_3_34/1",
+  term "登録個別信用購入あつせん業者が第三十五条の三の三十二第一項若しくは第二項の規定により登録を取り消され、又は前条第一項第一号若しくは第三号の規定により登録を消除された"
+  en "a registered individual credit purchase intermediary has had its registration revoked under Article 35-3-32(1) or (2), or deleted under item (i) or (iii) of paragraph (1) of the preceding Article"]
 def «登録を取り消され又は登録を消除された» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   (∃ c ∈ w.«第三十五条の三の二十六_受けた登録の取消し» «登録個別信用購入あつせん業者»,
@@ -90,7 +97,9 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 /-- 第一項: 当該登録個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者
 （当該業者が業として行う取引のいずれかの個別信用購入あつせん関係販売業者、又は個別信用購入あつせん関係役務提供
 事業者であつて、当該業者と個別信用購入あつせんに係る契約を締結した。）。 -/
-@[provision "35_3_34/1"]
+@[provision "35_3_34/1",
+  term "当該登録個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者"
+  en "a seller or service provider that has concluded a contract pertaining to individual credit purchase intermediation with the registered intermediary"]
 def «当該業者と契約を締結した販売業者等» (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» «販売業者等» : Ref «民法».«人») : Prop :=
   ((∃ t ∈ w.«個別信用購入あつせんとして業として行う取引» «登録個別信用購入あつせん業者»,
@@ -105,7 +114,9 @@ instance (w : «第三十五条の三の三十三の事実») (p q : Ref «民�
 /-- 第一項: 登録個別信用購入あつせん業者が登録を取り消され、又は登録を消除されたときは、当該登録個別信用購入
 あつせん業者と個別信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者は、将来に向かつてその契約を
 解除することができる（解除は遡及しない。）。 -/
-@[provision "35_3_34/1", term "将来に向かつてその契約を解除することができる" en "may cancel the contract with effect for the future"]
+@[provision "35_3_34/1",
+  term "登録個別信用購入あつせん業者が第三十五条の三の三十二第一項若しくは第二項の規定により登録を取り消され、又は前条第一項第一号若しくは第三号の規定により登録を消除されたときは、当該登録個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した販売業者又は役務提供事業者は、将来に向かつてその契約を解除することができる"
+  en "when a registered individual credit purchase intermediary has had its registration revoked under Article 35-3-32(1) or (2), or deleted under item (i) or (iii) of paragraph (1) of the preceding Article, a seller or service provider that has concluded a contract pertaining to individual credit purchase intermediation with it may cancel that contract with effect for the future"]
 def «第一項_将来に向かつて解除することができる» («基準日» : Date) (w : «第三十五条の三の三十三の事実»)
     («登録個別信用購入あつせん業者» «販売業者等» : Ref «民法».«人») : Prop :=
   «登録を取り消され又は登録を消除された» «基準日» w «登録個別信用購入あつせん業者» ∧
@@ -117,29 +128,27 @@ instance («基準日» : Date) (w : «第三十五条の三の三十三の事�
 
 /-! ## 第二項 -/
 
+/-- 第二項: 前項の規定に反する（特約が、将来に向かつてその契約を解除することができないとする（解除権を排除し、又は
+制限する）。第五条第二項と同じ形。）。 -/
+@[provision "35_3_34/2", term "前項の規定に反する" en "contrary to the preceding paragraph"]
+def «前項の規定に反する» (w : «第三十五条の三の三十四の事実») («特約» : Ref «第三十五条の三の三十四第二項の特約») : Prop :=
+  w.«第三十五条の三の三十四_特約が定める将来に向かつての解除の可否» «特約» = some false
+
+instance (w : «第三十五条の三の三十四の事実») (s : Ref «第三十五条の三の三十四第二項の特約») :
+    Decidable («前項の規定に反する» w s) := by
+  unfold «前項の規定に反する»; infer_instance
+
 /-- 第二項: 前項の規定に反する特約は、無効とする（販売業者等と業者の間の契約の特約で、前項の規定に反するもの）。 -/
-@[provision "35_3_34/2", term "前項の規定に反する特約" en "special agreement contrary to the right of cancellation under the preceding paragraph"]
+@[provision "35_3_34/2", term "前項の規定に反する特約は、無効とする" en "a special agreement contrary to the preceding paragraph is void"]
 def «第二項_無効である» (w : «第三十五条の三の三十四の事実»)
     («販売業者等» «登録個別信用購入あつせん業者» : Ref «民法».«人»)
     («特約» : Ref «第三十五条の三の三十四第二項の特約») : Prop :=
   «特約» ∈ w.«第三十五条の三の三十四_契約の特約» «販売業者等» «登録個別信用購入あつせん業者» ∧
-    w.«第三十五条の三の三十四_前項の規定に反する» «特約» = true
+    «前項の規定に反する» w «特約»
 
 instance (w : «第三十五条の三の三十四の事実») (p q : Ref «民法».«人»)
     (s : Ref «第三十五条の三の三十四第二項の特約») : Decidable («第二項_無効である» w p q s) := by
   unfold «第二項_無効である»; infer_instance
-
-/-- 第二項: 前項の規定に反する特約は無効であるから、契約にどのような特約があつても、前項の場合には将来に向かつて
-解除することができる（契約の特約を問わない。）。 -/
-@[provision "35_3_34/2"]
-def «第二項_特約にかかわらず解除することができる» («基準日» : Date) (w : «第三十五条の三の三十四の事実»)
-    («登録個別信用購入あつせん業者» «販売業者等» : Ref «民法».«人») : Prop :=
-  «第一項_将来に向かつて解除することができる» «基準日» w.«to第三十五条の三の三十三の事実»
-    «登録個別信用購入あつせん業者» «販売業者等»
-
-instance («基準日» : Date) (w : «第三十五条の三の三十四の事実») (p q : Ref «民法».«人») :
-    Decidable («第二項_特約にかかわらず解除することができる» «基準日» w p q) := by
-  unfold «第二項_特約にかかわらず解除することができる»; infer_instance
 
 end «第三十五条の三の三十四»
 

@@ -41,11 +41,12 @@ structure «第四十七条の事実» extends «第四十八条の権限の事�
   /-- その者に係るその権限に属する事務を行うこととされた都道府県知事（政令が定める。）。 -/
   «事務を行う都道府県知事» :
     («権限» : Ref «第四十八条の権限») → («権限に係る者» : Ref «民法».«人») → Ref «国家行政組織法».«行政機関»
-attribute [provision "47/1", term "都道府県知事" paraphrase "都道府県知事が行うこととすることができる" en "prefectural governor performing the affairs"] «割賦販売法».«第四十七条の事実».«事務を行う都道府県知事»
+attribute [provision "47/1", term "都道府県知事" en "prefectural governor performing the affairs"] «割賦販売法».«第四十七条の事実».«事務を行う都道府県知事»
+attribute [provision "47/1", term "政令で定めるところにより" en "is so prescribed by Cabinet Order"] «割賦販売法».«第四十七条の事実».«政令で定めるところにより都道府県知事が行うこととされている»
 
 /-- 第四十七条: 政令で定めるところにより（都道府県知事が行うこととされた事務。委任事項。政令が符号化される
 までは入力）。 -/
-@[provision "47/1", term "政令で定めるところにより" context "都道府県知事が行う事務"
+@[provision "47/1", term "政令で定めるところにより"
     en "as prescribed by Cabinet Order (affairs handled by prefectural governors)" status "delegated"]
 def «第四十七条_政令で定めるところにより» (w : «第四十七条の事実») («権限» : Ref «第四十八条の権限»)
     («権限に係る者» : Ref «民法».«人») : Prop :=
@@ -57,7 +58,8 @@ instance (w : «第四十七条の事実») (k : Ref «第四十八条の権限�
 
 /-- 第四十七条: この法律に規定する主務大臣又は経済産業大臣の権限に属する事務の一部は、政令で定めるところ
 により、都道府県知事が行うこととすることができる。その者に係るその権限に属する事務を都道府県知事が行う。 -/
-@[provision "47/1", term "都道府県が処理する事務" paraphrase "都道府県知事が行うこととすることができる" en "affairs handled by prefectures"]
+@[provision "47/1", term "この法律に規定する主務大臣又は経済産業大臣の権限に属する事務の一部は、政令で定めるところにより、都道府県知事が行うこととすることができる"
+    en "part of the affairs within the authority of the competent minister or the Minister of Economy, Trade and Industry provided for in this Act may, as prescribed by Cabinet Order, be performed by prefectural governors"]
 def «第四十七条_都道府県知事が行う事務» (w : «第四十七条の事実») («権限» : Ref «第四十八条の権限»)
     («権限に係る者» : Ref «民法».«人») : Prop :=
   «第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» w.«to第四十八条の権限の事実» «権限» ∧
@@ -69,7 +71,7 @@ instance (w : «第四十七条の事実») (k : Ref «第四十八条の権限�
 
 /-- 第四十七条: その者に係るその権限に属する事務を行う都道府県知事（本条により都道府県知事が行う事務で
 なければ none）。 -/
-@[provision "47/1"]
+@[provision "47/1", term "都道府県知事が行う" en "prefectural governor who performs the affairs"]
 def «第四十七条_事務を行う都道府県知事» (w : «第四十七条の事実») («権限» : Ref «第四十八条の権限»)
     («権限に係る者» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
   if «第四十七条_都道府県知事が行う事務» w «権限» «権限に係る者» then

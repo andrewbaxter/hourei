@@ -21,7 +21,7 @@ import Law.L357M50000040010.Art5
   `«第三十四条の四の事実»`（同条の事実と第五条の `«金融庁長官等の事実»` を拡張する。）に置く。
 * 法第五十二条の三の委任事項（変更ごとの事実 `«変更報告書の提出期限の区分»` と
   `«第五十二条の三第一項ただし書の内閣府令で定める場合に該当する»`）は、本条の第二項・第三項で決まる値に置き換えた
-  直後の状況（`«第三十四条の四を適用した変更の事実»`）を同条の義務に渡して用いる。
+  直後の状況を、第一項の義務の中で同条の義務に渡して用いる。
 * 保有する議決権の数の増減は、変更の直前と直後の状況で法第五十二条の三第五項の
   `«第五十二条の三の保有する議決権の数»` を比べて判断し、議決権保有割合の百分の一以上の増減は同条の
   `«議決権保有割合が百分の一以上増加した»` / `«…減少した»` を用いる（自然数の交差乗算による。法第五十二条の二の十一
@@ -53,7 +53,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第二項第二号・第三号: 外国人（個人であつて国籍法第四条第一項の外国人（日本国民でない者）であるもの。
 この法令で定義されない借用概念）。日本の国籍を有するかは個人である場合に限つて問う。 -/
-@[provision "34_4/2/2", term "日本の国籍を有しない" paraphrase "外国人" en "does not have Japanese nationality"]
+@[provision "34_4/2/2", term "外国人" en "foreign national"]
 def «第三十四条の四の外国人» (w : «民法».«人の事実») (p : Ref «民法».«人») : Prop :=
   «民法».«個人» (w.«人としての事実» p) ∧ «国籍法».«外国人» ⟨w.«日本の国籍を有する» p⟩
 
@@ -63,7 +63,7 @@ instance (w : «民法».«人の事実») (p : Ref «民法».«人») : Decida
 /-! ## 事実 -/
 
 /-- 第一項〜第三項: 変更報告書の提出に関する事実（法第五十二条の三の事実と金融庁長官等の事実を拡張する。）。 -/
-@[provision "34_4/1", situation]
+@[provision "34_4", situation]
 structure «第三十四条の四の事実» extends «銀行法».«第五十二条の三の事実», «金融庁長官等の事実» where
   /-- 第二項第一号・第三号: その変更について、議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日
   （保有する議決権の数に増加又は減少がなく議決権保有割合が百分の一以上増減した場合に限つて問う。）。 -/
@@ -71,13 +71,13 @@ structure «第三十四条の四の事実» extends «銀行法».«第五十�
   /-- 第一項: その変更報告書を提出した先（行政機関）。 -/
   «第三十四条の四の変更報告書の提出先» : Ref «第五十二条の三の変更報告書» → Ref «国家行政組織法».«行政機関»
 attribute [provision "34_4/2/1", term "議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日" en "date of becoming aware that the voting rights holding ratio increased or decreased by one percent or more"] «銀行法施行規則».«第三十四条の四の事実».«議決権保有割合が百分の一以上増加し又は減少したことを知つた日»
-attribute [provision "34_4/1", term "変更報告書の提出先" paraphrase "金融庁長官等に提出しなければならない" en "recipient of the change report"] «銀行法施行規則».«第三十四条の四の事実».«第三十四条の四の変更報告書の提出先»
+attribute [provision "34_4/1", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc. (recipient of the change report)"] «銀行法施行規則».«第三十四条の四の事実».«第三十四条の四の変更報告書の提出先»
 
 /-! ## 第二項 内閣府令で定める場合及び内閣府令で定める日 -/
 
 /-- 第二項第一号・第三号: 保有する議決権の数に増加又は減少がない（変更の直前と直後の状況において、保有者が
 当該銀行又は銀行持株会社について保有する議決権の数が等しい。）。 -/
-@[provision "34_4/2/1"]
+@[provision "34_4/2/1", term "保有する議決権の数に増加又は減少がない" en "there is no increase or decrease in the number of voting rights held"]
 def «第三十四条の四の保有する議決権の数に増加又は減少がない» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の三の保有する議決権の数» «変更の直前の状況».«to子会社の事実» «銀行議決権大量保有者»
@@ -90,7 +90,8 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
 
 /-- 第二項第一号・第三号: 議決権保有割合（法第五十二条の二の十一第一項第一号）が百分の一以上増加し又は
 減少した。 -/
-@[provision "34_4/2/1"]
+@[provision "34_4/2/1", term "議決権保有割合（法第五十二条の二の十一第一項第一号に規定する議決権保有割合をいう。以下この条及び次条において同じ。）が百分の一以上増加し又は減少した"
+    en "the voting rights holding ratio (meaning the ratio under Article 52-2-11(1)(i) of the Act; the same applies hereinafter in this Article and the following Article) has increased or decreased by one percent or more"]
 def «第三十四条の四の議決権保有割合が百分の一以上増加し又は減少した» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «議決権保有割合が百分の一以上増加した» «変更の直前の状況» w.«to第五十二条の三の事実» «銀行議決権大量保有者»
@@ -104,7 +105,7 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
 
 /-- 第二項第二号・第三号: 銀行議決権大量保有者（変更の直前の状況において当該銀行又は銀行持株会社について
 銀行議決権大量保有者である者）が外国人又は外国の法人である。 -/
-@[provision "34_4/2/2"]
+@[provision "34_4/2/2", term "銀行議決権大量保有者が外国人又は外国の法人である" en "the major bank shareholder is a foreign national or a foreign juridical person"]
 def «第三十四条の四の銀行議決権大量保有者が外国人又は外国の法人である»
     («変更の直前の状況» : «銀行議決権の保有者の事実») (w : «第三十四条の四の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
@@ -118,7 +119,8 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
 
 /-- 第二項第三号: 銀行議決権大量保有者が外国人又は外国の法人であつてその保有する議決権の数に増加又は減少が
 ない場合（議決権保有割合が百分の一以上増加し又は減少した場合に限る。）。 -/
-@[provision "34_4/2/3"]
+@[provision "34_4/2/3", term "銀行議決権大量保有者が外国人又は外国の法人であつてその保有する議決権の数に増加又は減少がない場合（議決権保有割合が百分の一以上増加し又は減少した場合に限る。）"
+    en "where the major bank shareholder is a foreign national or foreign juridical person and there is no increase or decrease in the number of voting rights it holds (limited to where the voting rights holding ratio has increased or decreased by one percent or more)"]
 def «第三十四条の四第二項第三号の場合» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の四の銀行議決権大量保有者が外国人又は外国の法人である» «変更の直前の状況» w «銀行議決権大量保有者»
@@ -134,7 +136,8 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
 
 /-- 第二項第一号: 保有する議決権の数に増加又は減少がない場合（議決権保有割合が百分の一以上増加し又は減少
 した場合に限り、第三号に掲げる場合を除く。）。 -/
-@[provision "34_4/2/1"]
+@[provision "34_4/2/1", term "保有する議決権の数に増加又は減少がない場合（議決権保有割合（法第五十二条の二の十一第一項第一号に規定する議決権保有割合をいう。以下この条及び次条において同じ。）が百分の一以上増加し又は減少した場合に限り、第三号に掲げる場合を除く。）"
+    en "where there is no increase or decrease in the number of voting rights held (limited to where the voting rights holding ratio has increased or decreased by one percent or more, excluding the case in item (iii))"]
 def «第三十四条の四第二項第一号の場合» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の四の保有する議決権の数に増加又は減少がない» «変更の直前の状況» w «銀行議決権大量保有者»
@@ -148,7 +151,8 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
   unfold «第三十四条の四第二項第一号の場合»; infer_instance
 
 /-- 第二項第二号: 銀行議決権大量保有者が外国人又は外国の法人である場合（次号に掲げる場合を除く。）。 -/
-@[provision "34_4/2/2"]
+@[provision "34_4/2/2", term "銀行議決権大量保有者が外国人又は外国の法人である場合（次号に掲げる場合を除く。）"
+    en "where the major bank shareholder is a foreign national or a foreign juridical person (excluding the case in the following item)"]
 def «第三十四条の四第二項第二号の場合» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の四の銀行議決権大量保有者が外国人又は外国の法人である» «変更の直前の状況» w «銀行議決権大量保有者»
@@ -167,65 +171,45 @@ def «第三十四条の四第二項第一号の期間» : Period := .days 5
 @[provision "34_4/2/2", term "一月を経過した日" en "the day on which one month has elapsed"]
 def «第三十四条の四第二項第二号及び第三号の期間» : Period := .months 1
 
-/-- 第二項第一号・第三号: 日 d を含む月の翌月十五日。 -/
-@[provision "34_4/2/1"]
-def «第三十四条の四の日を含む月の翌月十五日» (d : Date) : Date :=
-  { (d.addMonths 1) with day := 15 }
-
-/-- 第二項各号: 日 e（その日のうちに生じた事実の日）から期間 p を経過した日（初日不算入、末日の翌日）。 -/
-@[provision "34_4/2"]
-def «第三十四条の四の日から期間を経過した日» (e : Date) (p : Period) : Date :=
-  (Period.lastDay e p).addDays 1
-
-/-- 第二項第一号・第三号: 翌月十五日 f（その日の午前零時から始まる。）から期間 p を経過した日（初日算入、
-末日の翌日）。 -/
-@[provision "34_4/2"]
-def «第三十四条の四の翌月十五日から期間を経過した日» (f : Date) (p : Period) : Date :=
-  (Period.endFrom f p).addDays 1
-
-/-- 第二項第一号・第三号: 二つの日のいずれか早い日。 -/
-@[provision "34_4/2"]
-def «第三十四条の四のいずれか早い日» (a b : Date) : Date := if a ≤ b then a else b
-
-/-- 第二項第一号・第三号: 議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日から期間 p を経過
-した日又は議決権保有割合が百分の一以上増加し若しくは減少した日（変更があつた日）を含む月の翌月十五日から
-期間 p を経過した日のいずれか早い日。 -/
-@[provision "34_4/2/1"]
-def «第三十四条の四の知つた日又は翌月十五日から期間を経過した日のいずれか早い日»
-    (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») (p : Period) : Date :=
-  «第三十四条の四のいずれか早い日»
-    («第三十四条の四の日から期間を経過した日»
-      (w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更») p)
-    («第三十四条の四の翌月十五日から期間を経過した日»
-      («第三十四条の四の日を含む月の翌月十五日» (w.«前条第一項各号に掲げる事項の変更があつた日» «変更»)) p)
-
-/-- 第二項第一号に定める日: 知つた日から五日を経過した日又は翌月十五日から五日を経過した日のいずれか
-早い日。 -/
-@[provision "34_4/2/1"]
+/-- 第二項第一号に定める日: 議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日から五日を経過した日
+又は議決権保有割合が百分の一以上増加し若しくは減少した日（変更があつた日）を含む月の翌月十五日から五日を経過した
+日のいずれか早い日。知つた日からの期間は初日を算入せず、翌月十五日からの期間はその日の午前零時から始まるので初日を
+算入する。経過した日は期間の末日の翌日。 -/
+@[provision "34_4/2/1", term "議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日から五日を経過した日又は議決権保有割合が百分の一以上増加し若しくは減少した日を含む月の翌月十五日から五日を経過した日のいずれか早い日"
+    en "the earlier of the day on which five days have elapsed from the day of becoming aware that the voting rights holding ratio increased or decreased by one percent or more, or the day on which five days have elapsed from the fifteenth day of the month following the month containing the day of that increase or decrease"]
 def «第三十四条の四第二項第一号に定める日» (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») :
     Date :=
-  «第三十四条の四の知つた日又は翌月十五日から期間を経過した日のいずれか早い日» w «変更»
-    «第三十四条の四第二項第一号の期間»
+  let p := «第三十四条の四第二項第一号の期間»
+  let e := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»
+  let a := (Period.lastDay (w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更») p).addDays 1
+  let b := (Period.endFrom { (e.addMonths 1) with day := 15 } p).addDays 1
+  if a ≤ b then a else b
 
 /-- 第二項第二号に定める日: 法第五十二条の二の十一第一項各号に掲げる事項の変更があつた日から一月を経過した
-日。 -/
-@[provision "34_4/2/2"]
+日（初日不算入、期間の末日の翌日）。 -/
+@[provision "34_4/2/2", term "法第五十二条の二の十一第一項各号に掲げる事項の変更があつた日から一月を経過した日"
+    en "the day on which one month has elapsed from the day of the change in the matters listed in the items of Article 52-2-11(1) of the Act"]
 def «第三十四条の四第二項第二号に定める日» (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») :
     Date :=
-  «第三十四条の四の日から期間を経過した日» (w.«前条第一項各号に掲げる事項の変更があつた日» «変更»)
-    «第三十四条の四第二項第二号及び第三号の期間»
+  (Period.lastDay (w.«前条第一項各号に掲げる事項の変更があつた日» «変更»)
+    «第三十四条の四第二項第二号及び第三号の期間»).addDays 1
 
 /-- 第二項第三号に定める日: 知つた日から一月を経過した日又は翌月十五日から一月を経過した日のいずれか
-早い日。 -/
-@[provision "34_4/2/3"]
+早い日（数え方は第一号に同じ。）。 -/
+@[provision "34_4/2/3", term "議決権保有割合が百分の一以上増加し若しくは減少したことを知つた日から一月を経過した日又は議決権保有割合が百分の一以上増加し若しくは減少した日を含む月の翌月十五日から一月を経過した日のいずれか早い日"
+    en "the earlier of the day on which one month has elapsed from the day of becoming aware that the voting rights holding ratio increased or decreased by one percent or more, or the day on which one month has elapsed from the fifteenth day of the month following the month containing the day of that increase or decrease"]
 def «第三十四条の四第二項第三号に定める日» (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») :
     Date :=
-  «第三十四条の四の知つた日又は翌月十五日から期間を経過した日のいずれか早い日» w «変更»
-    «第三十四条の四第二項第二号及び第三号の期間»
+  let p := «第三十四条の四第二項第二号及び第三号の期間»
+  let e := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»
+  let a := (Period.lastDay (w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更») p).addDays 1
+  let b := (Period.endFrom { (e.addMonths 1) with day := 15 } p).addDays 1
+  if a ≤ b then a else b
 
 /-- 第二項: 法第五十二条の三第一項本文に規定する内閣府令で定める場合及び内閣府令で定める日は、次の各号に
 掲げる場合の区分に応じ当該各号に定める日とする。いずれにも当たらなければ同項本文の五日以内による。 -/
-@[provision "34_4/2"]
+@[provision "34_4/2", term "法第五十二条の三第一項本文に規定する内閣府令で定める場合及び内閣府令で定める日は、次の各号に掲げる場合及びその区分に応じ当該各号に定める日とする"
+    en "the cases and the day specified by Cabinet Office Order under the main clause of Article 52-3(1) of the Act are the cases listed in the following items and, according to the category, the day specified in each item"]
 def «第三十四条の四第二項の提出期限の区分» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の三の変更») : «変更報告書の提出期限の区分» :=
@@ -242,32 +226,19 @@ def «第三十四条の四第二項の提出期限の区分» («変更の直�
 /-- 第三項: 法第五十二条の三第一項ただし書に規定する内閣府令で定める場合は、議決権保有割合が百分の一以上
 減少したことによる変更報告書で当該変更報告書に記載された議決権保有割合が百分の五以下であるものを既に提出
 している場合とする。 -/
-@[provision "34_4/3"]
+@[provision "34_4/3", term "法第五十二条の三第一項ただし書に規定する内閣府令で定める場合は、議決権保有割合が百分の一以上減少したことによる変更報告書で当該変更報告書に記載された議決権保有割合が百分の五以下であるものを既に提出している場合とする"
+    en "the case specified by Cabinet Office Order under the proviso of Article 52-3(1) of the Act is where a change report due to a decrease of one percent or more in the voting rights holding ratio stating a ratio of five percent or less has already been submitted"]
 def «第三十四条の四第三項の場合» (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») : Prop :=
   w.«百分の五以下の議決権保有割合を記載した減少による変更報告書を既に提出している» «変更» = true
 
 instance (w : «第三十四条の四の事実») (e : Ref «第五十二条の三の変更») : Decidable («第三十四条の四第三項の場合» w e) := by
   unfold «第三十四条の四第三項の場合»; infer_instance
 
-/-! ## 法第五十二条の三への適用 -/
-
-/-- 第二項・第三項: 法第五十二条の三の委任事項（変更ごとの提出期限の区分と、ただし書の内閣府令で定める場合に
-該当するか）を本条で決まる値に置き換えた、変更の直後の状況。 -/
-@[provision "34_4/2"]
-def «第三十四条の四を適用した変更の事実» («変更の直前の状況» : «銀行議決権の保有者の事実»)
-    (w : «第三十四条の四の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») :
-    «銀行法».«第五十二条の三の事実» :=
-  { w.«to第五十二条の三の事実» with
-    «変更報告書の提出期限の区分» := fun e =>
-      «第三十四条の四第二項の提出期限の区分» «変更の直前の状況» w «銀行議決権大量保有者» «銀行又は銀行持株会社» e
-    «第五十二条の三第一項ただし書の内閣府令で定める場合に該当する» := fun e =>
-      decide («第三十四条の四第三項の場合» w e) }
-
 /-! ## 第一項 変更報告書の作成及び提出 -/
 
 /-- 第一項: 別紙様式第十号の二の三により作成した変更報告書である（様式は画像でのみ公表されているので、法
 第五十二条の三の「内閣府令で定めるところにより作成した」かの入力を、この様式により作成したかとして読む。）。 -/
-@[provision "34_4/1", term "別紙様式第十号の二の三" en "Appended Form No. 10-2-3"]
+@[provision "34_4/1", term "別紙様式第十号の二の三により当該変更報告書を作成し" en "prepares the change report using Appended Form No. 10-2-3"]
 def «別紙様式第十号の二の三により作成した変更報告書» (w : «第三十四条の四の事実»)
     («変更報告書» : Ref «第五十二条の三の変更報告書») : Prop :=
   «変更報告書が内閣府令で定めるところにより作成された» w.«to第五十二条の三の事実» «変更報告書»
@@ -278,14 +249,20 @@ instance (w : «第三十四条の四の事実») (f : Ref «第五十二条の�
 
 /-- 第一項: 法第五十二条の三第一項の規定により変更報告書を提出すべき者は、別紙様式第十号の二の三により当該
 変更報告書を作成し、金融庁長官等に提出しなければならない（期限は同条第一項（本条第二項）及び第三項による。
-保有者が負い、同条のとおり内閣総理大臣に対して負う。）。 -/
-@[provision "34_4/1", term "変更報告書の提出" paraphrase "当該変更報告書を作成し、金融庁長官等に提出しなければならない" en "submission of the change report to the Commissioner of the FSA, etc."]
+保有者が負い、同条のとおり内閣総理大臣に対して負う。）。法第五十二条の三の委任事項（変更ごとの提出期限の区分と、
+ただし書の内閣府令で定める場合に該当するか）は、第二項・第三項で決まる値に置き換えて同条の義務に渡す。 -/
+@[provision "34_4/1", term "法第五十二条の三第一項の規定により同項に規定する変更報告書（以下この項及び第三項並びに次条において「変更報告書」という。）を提出すべき者は、別紙様式第十号の二の三により当該変更報告書を作成し、金融庁長官等に提出しなければならない"
+    en "a person who is to submit a change report under Article 52-3(1) of the Act (referred to as a \"change report\" in this paragraph, paragraph (3) and the following Article) must prepare it using Appended Form No. 10-2-3 and submit it to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の四第一項の変更報告書の提出義務» («行政機関の休日» : List Date)
     («変更の直前の状況» : «銀行議決権の保有者の事実») (w : «第三十四条の四の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») («変更» : Ref «第五十二条の三の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «変更報告書の提出義務» «行政機関の休日» «変更の直前の状況»
-    («第三十四条の四を適用した変更の事実» «変更の直前の状況» w «銀行議決権大量保有者» «銀行又は銀行持株会社»)
+    { w.«to第五十二条の三の事実» with
+      «変更報告書の提出期限の区分» := fun e =>
+        «第三十四条の四第二項の提出期限の区分» «変更の直前の状況» w «銀行議決権大量保有者» «銀行又は銀行持株会社» e
+      «第五十二条の三第一項ただし書の内閣府令で定める場合に該当する» := fun e =>
+        decide («第三十四条の四第三項の場合» w e) }
     «銀行議決権大量保有者» «銀行又は銀行持株会社» «変更»
 
 /-- 第一項の義務を満たす: 義務が生じていれば、期限内に、別紙様式第十号の二の三により作成した変更報告書を

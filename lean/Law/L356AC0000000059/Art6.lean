@@ -33,12 +33,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第三項: 銀行がその商号を変更しようとする一の行為。 -/
-@[provision "6/3", entity]
+@[provision "6/3", term "商号を変更" en "change of trade name", entity]
 structure «第六条第三項の商号の変更» where
   deriving Repr, DecidableEq
 
 /-- 第六条の判断に必要な、名称又は商号を使用する者とその商号の変更に関する事実。 -/
-@[provision "6/1", situation]
+@[provision "6", situation]
 structure «第六条の事実» extends «銀行の事実», «権限の委任の事実» where
   /-- 第一項: その者がその商号中に銀行という文字を使用しているか（銀行である場合に限つて問う。）。 -/
   «商号中に銀行という文字を使用している» : Ref «民法».«人» → Bool
@@ -51,17 +51,17 @@ structure «第六条の事実» extends «銀行の事実», «権限の委任�
   «商号を変更しようとする日» : Ref «第六条第三項の商号の変更» → Date
   /-- 第三項: 当該商号の変更について内閣総理大臣の認可を受けた日（受けていなければない。）。 -/
   «商号の変更の認可を受けた日» : Ref «第六条第三項の商号の変更» → Option Date
-attribute [provision "6/1", term "商号中に銀行という文字を使用している" paraphrase "商号中に銀行という文字を使用" en "uses the word \"bank\" in its trade name"] «銀行法».«第六条の事実».«商号中に銀行という文字を使用している»
-attribute [provision "6/2", term "名称又は商号中に銀行であることを示す文字を使用している" paraphrase "名称又は商号中に銀行であることを示す文字を使用" en "uses characters indicating a bank in its name or trade name"] «銀行法».«第六条の事実».«名称又は商号中に銀行であることを示す文字を使用している»
-attribute [provision "6/3", term "商号を変更しようとする" paraphrase "その商号を変更しようとするとき" en "intends to change its trade name"] «銀行法».«第六条の事実».«第六条_商号の変更»
-attribute [provision "6/3", term "商号を変更しようとする日" paraphrase "その商号を変更しようとするとき" en "date on which the trade name is to be changed"] «銀行法».«第六条の事実».«商号を変更しようとする日»
-attribute [provision "6/3", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization of the change was obtained"] «銀行法».«第六条の事実».«商号の変更の認可を受けた日»
+attribute [provision "6/1", term "その商号中に銀行という文字を使用し" en "uses the word \"bank\" in its trade name"] «銀行法».«第六条の事実».«商号中に銀行という文字を使用している»
+attribute [provision "6/2", term "その名称又は商号中に銀行であることを示す文字を使用し" en "uses characters indicating a bank in its name or trade name"] «銀行法».«第六条の事実».«名称又は商号中に銀行であることを示す文字を使用している»
+attribute [provision "6/3", term "商号を変更しようとする" en "intends to change its trade name"] «銀行法».«第六条の事実».«第六条_商号の変更»
+attribute [provision "6/3", term "商号を変更しようとするとき" en "when (the date on which) the trade name is to be changed"] «銀行法».«第六条の事実».«商号を変更しようとする日»
+attribute [provision "6/3", term "内閣総理大臣の認可を受け" en "date on which authorization of the change was obtained"] «銀行法».«第六条の事実».«商号の変更の認可を受けた日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行は、その商号中に銀行という文字を使用しなければならない。期限の定めのない継続的な義務であり、
 特定の者に対して負うものではない。銀行でなければ none。 -/
-@[provision "6/1", term "商号中に銀行という文字を使用する義務" paraphrase "その商号中に銀行という文字を使用しなければならない" en "duty to use the word \"bank\" in the trade name"]
+@[provision "6/1", term "銀行は、その商号中に銀行という文字を使用しなければならない" en "a bank must use the word \"bank\" in its trade name"]
 def «第六条第一項の銀行という文字を使用する義務» (w : «第六条の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» then
@@ -81,7 +81,7 @@ instance (w : «第六条の事実») (p : Ref «民法».«人») : Decidable (
 
 /-- 第二項: 銀行でない者は、その名称又は商号中に銀行であることを示す文字を使用してはならない。
 銀行でない者がこれを使用している（禁止に違反する）。 -/
-@[provision "6/2", term "銀行であることを示す文字の使用の禁止" paraphrase "銀行であることを示す文字を使用してはならない" en "prohibition on non-banks using characters indicating a bank"]
+@[provision "6/2", term "銀行でない者は、その名称又は商号中に銀行であることを示す文字を使用してはならない" en "a person that is not a bank must not use characters indicating a bank in its name or trade name"]
 def «第六条第二項に違反する» (w : «第六条の事実») («銀行でない者» : Ref «民法».«人») : Prop :=
   ¬ «銀行法».«銀行» w.«to銀行の事実» «銀行でない者» ∧
   w.«名称又は商号中に銀行であることを示す文字を使用している» «銀行でない者» = true
@@ -92,14 +92,14 @@ instance (w : «第六条の事実») (p : Ref «民法».«人») : Decidable (
 /-! ## 第三項 -/
 
 /-- 第三項: 銀行が商号を変更しようとするときに認可をする内閣総理大臣の権限。 -/
-@[provision "6/3", term "商号の変更の認可をする権限" paraphrase "内閣総理大臣の認可を受けなければならない"
-    en "authority to authorize a change of trade name"]
+@[provision "6/3", term "内閣総理大臣の認可"
+    en "authorization by the Prime Minister (authority to authorize a change of trade name)"]
 def «第六条第三項の認可の権限» : Ref «権限» := named% "銀行法第六条第三項の認可"
 
 /-- 第三項: 銀行は、その商号を変更しようとするときは、内閣総理大臣の認可を受けなければならない。
 変更しようとする日までに（あらかじめ）、その認可の権限を行う行政機関の認可を受ける義務。銀行でなければ、
 又はその銀行が変更しようとする行為でなければ none。 -/
-@[provision "6/3", term "商号の変更の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of change of trade name"]
+@[provision "6/3", term "銀行は、その商号を変更しようとするときは、内閣総理大臣の認可を受けなければならない" en "a bank intending to change its trade name must obtain authorization from the Prime Minister"]
 def «第六条第三項の認可を受ける義務» (w : «第六条の事実») («銀行» : Ref «民法».«人»)
     («変更» : Ref «第六条第三項の商号の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «変更» ∈ w.«第六条_商号の変更» «銀行» then
@@ -119,8 +119,8 @@ instance (w : «第六条の事実») (p : Ref «民法».«人») (r : Ref «�
     Decidable («第六条第三項の認可を受ける義務を満たす» w p r) := by
   unfold «第六条第三項の認可を受ける義務を満たす»; infer_instance
 
-/-- 第三項: 銀行が商号を変更しようとする行為のいずれについても認可を受ける義務を満たす。 -/
-@[provision "6/3"]
+/-- 第三項: 銀行が商号を変更しようとする行為のいずれについても（変更しようとするときは）認可を受ける義務を満たす。 -/
+@[provision "6/3", term "その商号を変更しようとするときは、内閣総理大臣の認可を受け" en "obtains authorization whenever it intends to change its trade name"]
 def «第六条第三項の義務をすべて満たす» (w : «第六条の事実») («銀行» : Ref «民法».«人») : Prop :=
   ∀ r ∈ w.«第六条_商号の変更» «銀行», «第六条第三項の認可を受ける義務を満たす» w «銀行» r
 

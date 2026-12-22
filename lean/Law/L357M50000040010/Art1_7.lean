@@ -35,7 +35,7 @@ import Law.L356AC0000000059.Art52_25
   事実は法第三条の二の状況と法第五十二条の二十五の状況を拡張した `«第一条の七の事実»` により、読替えは
   状況の当該銀行持株会社についての事実（免許を受けている、為替取引を行う）だけを書き換えて行う。
 * 連結する会社等は法第三条の二の事実 `«計算書類その他の書類に連結する会社等»` が挙げる者、子会社等は
-  法第五十二条の二十五の一覧、合算議決権数・共同保有者の候補は法第三条の二の関係する者から探す。
+  法第五十二条の二十五の一覧、合算議決権数・共同保有者は、この状況の人（共同保有者は合意の相手方及び政令で定める特別な関係を有する者を加える。）から探す。
 -/
 
 open Horei «銀行法»
@@ -54,7 +54,7 @@ structure «第一条の七の事実» extends «議決権の保有者とみな�
 /-! ## 銀行持株会社とその子会社である銀行 -/
 
 /-- 第一項各号: 当該銀行が、当該銀行持株会社の子会社である銀行である。 -/
-@[provision "1_7/1"]
+@[provision "1_7/1/1", term "当該銀行持株会社の子会社である銀行" en "bank that is a subsidiary of the bank holding company"]
 def «第一条の七_銀行持株会社の子会社である銀行» (w : «第一条の七の事実»)
     («当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧ «銀行» w.«to銀行の事実» «当該銀行» ∧
@@ -65,23 +65,16 @@ instance (w : «第一条の七の事実») (h b : Ref «民法».«人») :
   unfold «第一条の七_銀行持株会社の子会社である銀行»; infer_instance
 
 /-- 第一項各号: 当該銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等）。 -/
-@[provision "1_7/1/1"]
+@[provision "1_7/1/1", term "当該銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等をいう。次号において同じ。）"
+    en "subsidiaries, etc. of the bank holding company (as defined in Article 52-25 of the Act; the same applies in the next item)"]
 def «第一条の七_銀行持株会社の子会社等» (w : «第一条の七の事実») («当該銀行持株会社» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   «第五十二条の二十五の子会社等の一覧» w.«to第五十二条の二十五の銀行持株会社の事実» «当該銀行持株会社»
 
-/-- 第一項各号: 銀行持株会社の議決権の数を当該銀行持株会社の総株主の議決権の数で除して得た数に当該銀行持株
-会社の子会社である銀行の総株主の議決権の数を乗じて得た数（端数処理の定めがないので有理数）。 -/
-@[provision "1_7/1"]
-def «第一条の七_銀行の議決権に換算した数» (w : «第一条の七の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («銀行持株会社の議決権の数» : Nat) («当該銀行» : Ref «民法».«人») : Rat :=
-  ((«銀行持株会社の議決権の数» : Rat) /
-      («総株主等の議決権» w.«to人及び法人の事実» «当該銀行持株会社» : Rat)) *
-    («総株主等の議決権» w.«to人及び法人の事実» «当該銀行» : Rat)
-
-/-- 第一項各号: 「保有者たち」、当該銀行持株会社及びその子会社等が保有する当該銀行の議決権の数を合算して得た数
-（重複を除き、法第三条の二第二項により数える。）。 -/
-@[provision "1_7/1"]
+/-- 第一項各号: 「保有者たち」（第一号では当該者）、当該銀行持株会社及びその子会社等が保有する当該銀行の議決権の数を
+合算して得た数（重複を除き、法第三条の二第二項により数える。）。 -/
+@[provision "1_7/1/1", term "当該者、当該銀行持株会社及び当該銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等をいう。次号において同じ。）が保有する当該銀行持株会社の子会社である銀行の議決権の数を合算して得た数"
+    en "the sum of the voting rights in the bank that is a subsidiary of the bank holding company held by that person, the bank holding company and its subsidiaries, etc."]
 def «第一条の七_合算して得た銀行の議決権の数» (w : «第一条の七の事実») («当該銀行持株会社» : Ref «民法».«人»)
     («保有者たち» : List (Ref «民法».«人»)) («当該銀行» : Ref «民法».«人») : Nat :=
   «三条の二_保有する議決権の数の合計» w.«to議決権の保有者とみなす者の事実»
@@ -91,7 +84,8 @@ def «第一条の七_合算して得た銀行の議決権の数» (w : «第一
 
 /-- 第一項第一号: 議決権の保有者が当該銀行持株会社の主要株主基準値以上の数の議決権の保有者（法第三条の二第一項
 第一号に掲げる者（法人でない団体）を含む。）である（法第二条第九項・第十一項による。）。 -/
-@[provision "1_7/1/1"]
+@[provision "1_7/1/1", term "銀行持株会社の主要株主基準値以上の数の議決権の保有者"
+    en "holder of voting rights in the bank holding company at or above the major shareholder threshold"]
 def «第一条の七_銀行持株会社の主要株主基準値以上の数の議決権の保有者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -105,7 +99,8 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
 
 /-- 第一項第一号・第二号括弧書: 議決権の保有者が当該銀行について法第三条の二第一項第二号から第六号までに掲げる者
 である。 -/
-@[provision "1_7/1/1"]
+@[provision "1_7/1/1", term "同項第二号から第六号までに掲げる者"
+    en "persons listed in items (ii) to (vi) of that paragraph"]
 def «第一条の七_法第三条の二第一項第二号から第六号までに掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行» : Ref «民法».«人») : Prop :=
   let v := w.«to議決権の保有者とみなす者の事実»
@@ -119,7 +114,8 @@ instance (w : «第一条の七の事実») (p b : Ref «民法».«人») :
 
 /-- 第一項第一号: 銀行持株会社の主要株主基準値以上の数の議決権の保有者（法第三条の二第一項第一号に掲げる者を
 含み、同項第二号から第六号までに掲げる者を除く。）。当該銀行は当該銀行持株会社の子会社である銀行。 -/
-@[provision "1_7/1/1"]
+@[provision "1_7/1/1", term "銀行持株会社の主要株主基準値以上の数の議決権の保有者（法第三条の二第一項第一号に掲げる者を含み、同項第二号から第六号までに掲げる者を除く。）"
+    en "holder of voting rights in a bank holding company at or above the major shareholder threshold (including persons listed in Article 3-2(1)(i) of the Act and excluding those listed in items (ii) to (vi) of that paragraph)"]
 def «第一条の七第一号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Prop :=
   «第一条の七_銀行持株会社の子会社である銀行» w «当該銀行持株会社» «当該銀行» ∧
@@ -133,12 +129,13 @@ instance (w : «第一条の七の事実») (p h b : Ref «民法».«人») :
 /-- 第一項第一号に定める数: その保有する当該銀行持株会社の議決権の数を当該銀行持株会社の総株主の議決権の数で
 除して得た数に当該銀行持株会社の子会社である銀行の総株主の議決権の数を乗じて得た数又は当該者、当該銀行持株
 会社及び当該銀行持株会社の子会社等が保有する当該銀行の議決権の数を合算して得た数のうちいずれか少ない数。 -/
-@[provision "1_7/1/1"]
+@[provision "1_7/1/1", term "その保有する当該銀行持株会社の議決権の数を当該銀行持株会社の総株主の議決権の数で除して得た数に当該銀行持株会社の子会社である銀行の総株主の議決権の数を乗じて得た数又は当該者、当該銀行持株会社及び当該銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等をいう。次号において同じ。）が保有する当該銀行持株会社の子会社である銀行の議決権の数を合算して得た数のうちいずれか少ない数"
+    en "the number of voting rights in the bank holding company that it holds, divided by the voting rights of all its shareholders and multiplied by the voting rights of all shareholders of its subsidiary bank, or the sum of the voting rights in that bank held by that person, the bank holding company and its subsidiaries, etc., whichever is smaller"]
 def «第一条の七第一号に定める数» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Rat :=
-  min («第一条の七_銀行の議決権に換算した数» w «当該銀行持株会社»
-      («三条の二_保有する議決権の数» w.«to議決権の保有者とみなす者の事実» «議決権の保有者» «当該銀行持株会社»)
-      «当該銀行»)
+  min (((«三条の二_保有する議決権の数» w.«to議決権の保有者とみなす者の事実» «議決権の保有者» «当該銀行持株会社» : Rat) /
+        («総株主等の議決権» w.«to人及び法人の事実» «当該銀行持株会社» : Rat)) *
+      («総株主等の議決権» w.«to人及び法人の事実» «当該銀行» : Rat))
     («第一条の七_合算して得た銀行の議決権の数» w «当該銀行持株会社» [«議決権の保有者»] «当該銀行» : Rat)
 
 /-! ## 第二号 -/
@@ -146,7 +143,8 @@ def «第一条の七第一号に定める数» (w : «第一条の七の事実�
 /-- 第一項第二号: 法第三条の二第一項の規定中「銀行」を「銀行持株会社」と読み替えて適用するための、当該銀行持株
 会社が銀行であるとした状況（その他の事実はそのままとし、当該銀行持株会社について銀行であるかの判断だけが
 成り立つ。）。 -/
-@[provision "1_7/1/2"]
+@[provision "1_7/1/2", term "「銀行」を「銀行持株会社」と読み替えて適用することとしたならば"
+    en "if applied reading \"bank\" as \"bank holding company\""]
 def «第一条の七_銀行と読み替えた状況» (w : «第一条の七の事実») («当該銀行持株会社» : Ref «民法».«人») :
     «議決権の保有者とみなす者の事実» :=
   { w.«to議決権の保有者とみなす者の事実» with
@@ -156,7 +154,7 @@ def «第一条の七_銀行と読み替えた状況» (w : «第一条の七の
 
 /-- 第一項第二号: 法第三条の二第一項第二号の規定中「銀行」を「銀行持株会社」と読み替えて適用することとした
 ならば同号に掲げる者となる者。 -/
-@[provision "1_7/1/2", applies "356AC0000000059:3_2/1/2" reading "銀行" "銀行持株会社"]
+@[provision "1_7/1/2", term "他の会社の計算書類その他の書類に連結される会社以外の会社" en "company other than one consolidated in the financial documents of another company", applies "356AC0000000059:3_2/1/2" reading "銀行" "銀行持株会社"]
 def «第一条の七_読み替えた第二号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -168,7 +166,7 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
   unfold «第一条の七_読み替えた第二号に掲げる者»; infer_instance
 
 /-- 第一項第二号: 法第三条の二第一項第三号を読み替えて適用したならば同号に掲げる者となる者。 -/
-@[provision "1_7/1/2", applies "356AC0000000059:3_2/1/3" reading "銀行" "銀行持株会社"]
+@[provision "1_7/1/2", term "その会社等に係る議決権の過半数の保有者である会社等がない会社等" en "company, etc. with no company, etc. holding a majority of its voting rights", applies "356AC0000000059:3_2/1/3" reading "銀行" "銀行持株会社"]
 def «第一条の七_読み替えた第三号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -180,7 +178,7 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
   unfold «第一条の七_読み替えた第三号に掲げる者»; infer_instance
 
 /-- 第一項第二号: 法第三条の二第一項第四号を読み替えて適用したならば同号に掲げる者となる者。 -/
-@[provision "1_7/1/2", applies "356AC0000000059:3_2/1/4" reading "銀行" "銀行持株会社"]
+@[provision "1_7/1/2", term "その貸借対照表上の資産の額が最も多い会社等" en "company, etc. with the largest assets on its balance sheet", applies "356AC0000000059:3_2/1/4" reading "銀行" "銀行持株会社"]
 def «第一条の七_読み替えた第四号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -192,7 +190,7 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
   unfold «第一条の七_読み替えた第四号に掲げる者»; infer_instance
 
 /-- 第一項第二号: 法第三条の二第一項第五号を読み替えて適用したならば同号に掲げる者となる者。 -/
-@[provision "1_7/1/2", applies "356AC0000000059:3_2/1/5" reading "銀行" "銀行持株会社"]
+@[provision "1_7/1/2", term "議決権の過半数の保有者である個人" en "individual holding a majority of the voting rights", applies "356AC0000000059:3_2/1/5" reading "銀行" "銀行持株会社"]
 def «第一条の七_読み替えた第五号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -204,7 +202,7 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
   unfold «第一条の七_読み替えた第五号に掲げる者»; infer_instance
 
 /-- 第一項第二号: 法第三条の二第一項第六号を読み替えて適用したならば同号に掲げる者となる者。 -/
-@[provision "1_7/1/2", applies "356AC0000000059:3_2/1/6" reading "銀行" "銀行持株会社"]
+@[provision "1_7/1/2", term "総株主の議決権の百分の二十以上の数である者" en "person holding at least twenty percent of the voting rights of all shareholders", applies "356AC0000000059:3_2/1/6" reading "銀行" "銀行持株会社"]
 def «第一条の七_読み替えた第六号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
@@ -218,7 +216,8 @@ instance (w : «第一条の七の事実») (p h : Ref «民法».«人») :
 /-- 第一項第二号: 法第三条の二第一項第二号から第六号までの規定中「銀行」を「銀行持株会社」と読み替えて適用する
 こととしたならば当該各号に掲げる者となる者（当該各号に掲げる者及び前号に掲げる者を除く。）。当該銀行は当該銀行
 持株会社の子会社である銀行。 -/
-@[provision "1_7/1/2"]
+@[provision "1_7/1/2", term "法第三条の二第一項第二号から第六号までの規定中「銀行」を「銀行持株会社」と読み替えて適用することとしたならば当該各号に掲げる者となる者（当該各号に掲げる者及び前号に掲げる者を除く。）"
+    en "person who would be listed in items (ii) to (vi) of Article 3-2(1) of the Act if those items were applied reading \"bank\" as \"bank holding company\" (excluding persons listed in those items and in the preceding item)"]
 def «第一条の七第二号に掲げる者» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Prop :=
   «第一条の七_銀行持株会社の子会社である銀行» w «当該銀行持株会社» «当該銀行» ∧
@@ -235,7 +234,7 @@ instance (w : «第一条の七の事実») (p h b : Ref «民法».«人») :
   unfold «第一条の七第二号に掲げる者»; infer_instance
 
 /-- 第一項第二号: 読み替えた当該各号に定める議決権の数（二以上の号に当たるときは最も前の号に定める数）。 -/
-@[provision "1_7/1/2"]
+@[provision "1_7/1/2", term "それぞれ当該各号に定める議決権の数" en "the number of voting rights specified in each of those items"]
 def «第一条の七_読み替えた各号に定める議決権の数» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») : Nat :=
   let v := «第一条の七_銀行と読み替えた状況» w «当該銀行持株会社»
@@ -254,7 +253,8 @@ def «第一条の七_読み替えた各号に定める議決権の数» (w : «
 /-- 第一項第二号: 当該者とともに議決権の数を合算する者。当該者、当該者の連結する会社等（読み替えた第二号）、
 当該者に係る会社等集団に属する会社等（同第三号・第四号）、当該者の合算議決権数を計算する場合においてその保有する
 議決権を合算する会社等（同第五号）、当該者の共同保有者（同第六号）。 -/
-@[provision "1_7/1/2"]
+@[provision "1_7/1/2", term "当該者、当該者の連結する会社等、当該者に係る会社等集団（同項第三号に規定する会社等集団をいう。）に属する会社等、当該者の合算議決権数（同項第五号に規定する合算議決権数をいう。）を計算する場合においてその保有する議決権を合算若しくは加算する会社等若しくは個人若しくは当該者の共同保有者（同項第六号に規定する共同保有者をいう。第三十四条の五において同じ。）"
+    en "that person, the companies, etc. it consolidates, the companies, etc. belonging to its group of companies, etc., the companies, etc. or individuals whose voting rights are combined or added in calculating its combined voting rights, or its joint holders"]
 def «第一条の七第二号_合算する者» (w : «第一条の七の事実») («議決権の保有者» «当該銀行持株会社» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   let v := «第一条の七_銀行と読み替えた状況» w «当該銀行持株会社»
@@ -268,11 +268,12 @@ def «第一条の七第二号_合算する者» (w : «第一条の七の事実
         (fun y => «会社等集団» v y)
     else []) ++
    (if «第一条の七_読み替えた第五号に掲げる者» w «議決権の保有者» «当該銀行持株会社» then
-      («三条の二_関係する者» v «当該銀行持株会社»).filter (fun z => decide (z ≠ «議決権の保有者» ∧
+      v.«この状況の人».eraseDups.filter (fun z => decide (z ≠ «議決権の保有者» ∧
         «三条の二_個人が過半数を保有する会社等» v «議決権の保有者» «当該銀行持株会社» z))
     else []) ++
    (if «第一条の七_読み替えた第六号に掲げる者» w «議決権の保有者» «当該銀行持株会社» then
-      («三条の二_共同保有者の候補» v «議決権の保有者» «当該銀行持株会社»).filter
+      (v.«この状況の人» ++ v.«共同保有の合意の相手方» «議決権の保有者» «当該銀行持株会社» ++
+        v.«政令で定める特別な関係を有する者» «議決権の保有者»).eraseDups.filter
         (fun g => decide («三条の二_共同保有者» v «議決権の保有者» «当該銀行持株会社» g))
     else []))
 
@@ -281,11 +282,13 @@ def «第一条の七第二号_合算する者» (w : «第一条の七の事実
 当該者、当該者の連結する会社等、会社等集団に属する会社等、合算議決権数を計算する場合においてその保有する議決権
 を合算若しくは加算する会社等若しくは個人若しくは当該者の共同保有者、当該銀行持株会社及び当該銀行持株会社の
 子会社等が保有する当該銀行の議決権の数をそれぞれ合算して得た数のうちいずれか少ない数。 -/
-@[provision "1_7/1/2"]
+@[provision "1_7/1/2", term "それぞれ当該各号に定める議決権の数を当該議決権に係る株式を発行した銀行持株会社の総株主の議決権の数で除して得た数に当該銀行持株会社の子会社である銀行の総株主の議決権の数を乗じて得た数又は当該者、当該者の連結する会社等、当該者に係る会社等集団（同項第三号に規定する会社等集団をいう。）に属する会社等、当該者の合算議決権数（同項第五号に規定する合算議決権数をいう。）を計算する場合においてその保有する議決権を合算若しくは加算する会社等若しくは個人若しくは当該者の共同保有者（同項第六号に規定する共同保有者をいう。第三十四条の五において同じ。）、当該銀行持株会社及び当該銀行持株会社の子会社等が保有する当該銀行持株会社の子会社である銀行の議決権の数をそれぞれ合算して得た数のうちいずれか少ない数"
+    en "the number of voting rights specified in each of those items divided by the voting rights of all shareholders of the bank holding company that issued the shares and multiplied by the voting rights of all shareholders of its subsidiary bank, or the sum of the voting rights in that bank held by that person, its related persons listed, the bank holding company and its subsidiaries, etc., whichever is smaller"]
 def «第一条の七第二号に定める数» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Rat :=
-  min («第一条の七_銀行の議決権に換算した数» w «当該銀行持株会社»
-      («第一条の七_読み替えた各号に定める議決権の数» w «議決権の保有者» «当該銀行持株会社») «当該銀行»)
+  min (((«第一条の七_読み替えた各号に定める議決権の数» w «議決権の保有者» «当該銀行持株会社» : Rat) /
+        («総株主等の議決権» w.«to人及び法人の事実» «当該銀行持株会社» : Rat)) *
+      («総株主等の議決権» w.«to人及び法人の事実» «当該銀行» : Rat))
     («第一条の七_合算して得た銀行の議決権の数» w «当該銀行持株会社»
       («第一条の七第二号_合算する者» w «議決権の保有者» «当該銀行持株会社») «当該銀行» : Rat)
 
@@ -305,8 +308,8 @@ instance (w : «第一条の七の事実») (p h b : Ref «民法».«人») :
 
 /-- 第一項: 法第三条の二第一項第七号に規定する内閣府令で定めるところにより計算される数は、次の各号に掲げる者の
 区分に応じ当該各号に定める数とする。いずれにも掲げる者でなければ none。 -/
-@[provision "1_7/1", term "内閣府令で定めるところにより計算される数" context "第一条の七"
-    en "number calculated as specified by Cabinet Office Ordinance (Article 1-7)"]
+@[provision "1_7/1", term "内閣府令で定めるところにより計算される数は、次の各号に掲げる者の区分に応じ当該各号に定める数とする"
+    en "the number calculated as specified by Cabinet Office Order is the number specified in each of the following items according to the category of person listed there"]
 def «第一条の七_計算される数» (w : «第一条の七の事実»)
     («議決権の保有者» «当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Option Rat :=
   if «第一条の七第一号に掲げる者» w «議決権の保有者» «当該銀行持株会社» «当該銀行» then

@@ -50,7 +50,8 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体・事実 -/
 
 /-- 弁済金の充当の対象となる債務の種類。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1/1", term "遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、これら以外の債務"
+    en "late-payment damages, then the fees of that comprehensive credit purchase intermediation, then other debts (the kinds of debt)"]
 inductive «充当の対象となる債務の種類» where
   /-- 遅延損害金（その発生した日）。 -/
   | «遅延損害金» («発生した日» : Date)
@@ -60,15 +61,18 @@ inductive «充当の対象となる債務の種類» where
   した時期）。 -/
   | «その他の債務» («手数料の料率» : Rat) («発生した時期» : Date)
   deriving Repr, DecidableEq
+attribute [provision "30_5/1/1", term "遅延損害金" en "late-payment damages"] «割賦販売法».«充当の対象となる債務の種類».«遅延損害金»
+attribute [provision "30_5/1/1", term "当該包括信用購入あつせんの手数料" en "the fees of that comprehensive credit purchase intermediation"] «割賦販売法».«充当の対象となる債務の種類».«手数料»
+attribute [provision "30_5/1/1", term "これら以外の債務" en "debts other than these"] «割賦販売法».«充当の対象となる債務の種類».«その他の債務»
 
 /-- 第一項: 弁済金の支払の時期において充当の対象となる一の債務。 -/
-@[provision "30_5/1", entity]
+@[provision "30_5/1", term "当該包括信用購入あつせんに係る債務" en "a debt relating to that comprehensive credit purchase intermediation", entity]
 structure «第三十条の五の充当の対象となる債務» where
   deriving Repr, DecidableEq
 
 /-- 第三十条の五の判断に必要な、弁済金の支払の請求、充当の対象となる債務と抗弁に関する事実。第三十条の四の
 事実を拡張する。 -/
-@[provision "30_5/1", situation]
+@[provision "30_5", situation]
 structure «第三十条の五の事実» extends «第三十条の四の事実» where
   /-- 第一項: その請求に係る弁済金の支払の時期において充当の対象となる債務（すべてを挙げる。）。 -/
   «第三十条の五_充当の対象となる債務» :
@@ -92,16 +96,21 @@ structure «第三十条の五の事実» extends «第三十条の四の事実�
   /-- 第二項: その請求について充当の対象とした債務及びその順序が、政令（割賦販売法施行令）で定める弁済金の
   充当について必要な事項に適合するか。政令が符号化されるまでは入力とする。 -/
   «第三十条の五_政令で定める充当について必要な事項に適合する» : Ref «弁済金の支払の請求» → Bool
-attribute [provision "30_5/1/1", term "債務の種類" paraphrase "遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、これら以外の債務" en "kind of debt"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務の種類»
-attribute [provision "30_5/1", term "債務の額" paraphrase "当該包括信用購入あつせんに係る債務" en "amount of the debt"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務の額»
-attribute [provision "30_5/1", term "抗弁事由が生じている購入等に係る債務である" paraphrase "前条の規定を準用する" en "is a debt relating to a purchase for which a ground of defence has arisen"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務に係る受領契約»
-attribute [provision "30_5/1", term "弁済金の支払の請求を受けた" paraphrase "弁済金の支払" en "has received a claim for payment of the repayment"] «割賦販売法».«第三十条の五の事実».«第三十条の五_弁済金の支払の請求を受けた者»
+attribute [provision "30_5/1", term "当該各号に掲げる" en "listed in the respective item (the kind of the debt)"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務の種類»
+attribute [provision "30_5/1", term "当該包括信用購入あつせんに係る債務" en "the debt (its amount, up to which the payment is appropriated)"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務の額»
+attribute [provision "30_5/1", term "当該包括信用購入あつせんに係る" en "relating to that comprehensive credit purchase intermediation (the receipt contract the debt relates to)"] «割賦販売法».«第三十条の五の事実».«第三十条の五_債務に係る受領契約»
+attribute [provision "30_5/1", applies "30_4/1" reading "第三十条の二の三第一項第二号の支払分" "第三十条の二の三第三項第二号の弁済金", term "支払の請求を受けた" en "who received the claim for payment"] «割賦販売法».«第三十条の五の事実».«第三十条の五_弁済金の支払の請求を受けた者»
+attribute [provision "30_5/1", term "当該各号に掲げる当該包括信用購入あつせんに係る債務" en "the debts of that comprehensive credit purchase intermediation listed in the items (at the time of payment)"] «割賦販売法».«第三十条の五の事実».«第三十条の五_充当の対象となる債務»
+attribute [provision "30_5/1", applies "30_4/3", term "対抗をする" en "asserts the defence"] «割賦販売法».«第三十条の五の事実».«第三十条の五_対抗をした»
+attribute [provision "30_5/1", applies "30_4/3", term "その対抗に係る同項の事由の内容を記載した書面の提出を求められた" en "has been asked to submit a document stating the grounds relating to that defence"] «割賦販売法».«第三十条の五の事実».«第三十条の五_事由の内容を記載した書面の提出を求められた»
+attribute [provision "30_5/1", applies "30_4/3", term "提出するよう努め" en "endeavours to submit"] «割賦販売法».«第三十条の五の事実».«第三十条の五_書面を提出するよう努めた»
+attribute [provision "30_5/2", term "弁済金の充当について必要な事項" en "matters necessary for the appropriation of repayments (the claim conforms to them)"] «割賦販売法».«第三十条の五の事実».«第三十条の五_政令で定める充当について必要な事項に適合する»
 
 /-! ## 充当（第一項各号） -/
 
 /-- 第一項第一号: 遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、
 これら以外の債務の順で、それぞれに充当する（順位: 小さいほど先）。 -/
-@[provision "30_5/1/1"]
+@[provision "30_5/1/1", term "遅延損害金があるときは、それを優先し、次に、当該包括信用購入あつせんの手数料、これら以外の債務の順で、それぞれに充当する" en "late-payment damages first, then the fees, then other debts, each appropriated in that order"]
 def «第三十条の五第一項第一号の順位» (k : «充当の対象となる債務の種類») : Nat :=
   match k with
   | .«遅延損害金» _ => 0
@@ -110,17 +119,17 @@ def «第三十条の五第一項第一号の順位» (k : «充当の対象と�
 
 /-- 第一項第二号: 遅延損害金については、その発生が早いものから順次に充当する（`a` を `b` より
 先に、又は同時に充当する）。 -/
-@[provision "30_5/1/2"]
+@[provision "30_5/1/2", term "前号の遅延損害金については、その発生が早いものから順次に充当する" en "late-payment damages are appropriated in order from the earliest arising"]
 def «第三十条の五第一項第二号_先に充当する» (a b : Date) : Bool := decide (a ≤ b)
 
 /-- 第一項第三号: 手数料については、その支払うべき時期が早いものから順次に充当する。 -/
-@[provision "30_5/1/3"]
+@[provision "30_5/1/3", term "第一号の手数料については、その支払うべき時期が早いものから順次に充当する" en "fees are appropriated in order from the earliest due"]
 def «第三十条の五第一項第三号_先に充当する» (a b : Date) : Bool := decide (a ≤ b)
 
 /-- 第一項第四号: 遅延損害金及び手数料以外の債務については、その手数料の料率が高いものから順次
 に充当し、その充当の順位が等しいものについては、その債務が発生した時期が早いものから順次に
 充当する。 -/
-@[provision "30_5/1/4"]
+@[provision "30_5/1/4", term "遅延損害金及び包括信用購入あつせんの手数料以外の債務については、その包括信用購入あつせんの手数料の料率が高いものから順次に充当し、その充当の順位が等しいものについては、その債務が発生した時期が早いものから順次に充当する" en "other debts are appropriated in order from the highest fee rate and, for equal rank, from the earliest arising"]
 def «第三十条の五第一項第四号_先に充当する» (ra : Rat) (da : Date) (rb : Rat) (db : Date) : Prop :=
   rb < ra ∨ (ra = rb ∧ da ≤ db)
 
@@ -129,7 +138,7 @@ instance (ra : Rat) (da : Date) (rb : Rat) (db : Date) :
   unfold «第三十条の五第一項第四号_先に充当する»; infer_instance
 
 /-- 第一項各号: 債務 `a` を債務 `b` より先に（又は同順位として）充当する。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1", term "次の各号に規定するところにより" en "as provided in the following items (order of appropriation)"]
 def «先に充当する» (w : «第三十条の五の事実») (a b : Ref «第三十条の五の充当の対象となる債務») : Bool :=
   match w.«第三十条の五_債務の種類» a, w.«第三十条の五_債務の種類» b with
   | .«遅延損害金» da, .«遅延損害金» db => «第三十条の五第一項第二号_先に充当する» da db
@@ -138,33 +147,23 @@ def «先に充当する» (w : «第三十条の五の事実») (a b : Ref «�
       decide («第三十条の五第一項第四号_先に充当する» ra da rb db)
   | ka, kb => decide («第三十条の五第一項第一号の順位» ka < «第三十条の五第一項第一号の順位» kb)
 
-/-- 債務 `d` を、充当の順序に並んだ一覧のうち、`d` をそれより先に（又は同順位として）充当する
-最初の債務の前に置く。 -/
-@[provision "30_5/1"]
-def «充当の順序に置く» (w : «第三十条の五の事実») (d : Ref «第三十条の五の充当の対象となる債務») :
-    List (Ref «第三十条の五の充当の対象となる債務») → List (Ref «第三十条の五の充当の対象となる債務»)
-  | [] => [d]
-  | e :: es => if «先に充当する» w d e = true then d :: e :: es else e :: «充当の順序に置く» w d es
-
-/-- 第一項各号の順序に並べた債務の一覧（同順位の債務は入力の順）。 -/
-@[provision "30_5/1"]
-def «充当の順序» (w : «第三十条の五の事実») (ds : List (Ref «第三十条の五の充当の対象となる債務»)) :
-    List (Ref «第三十条の五の充当の対象となる債務») :=
-  ds.foldr («充当の順序に置く» w) []
-
 /-- 第一項: 弁済金の額を、各号に規定するところにより、各債務にその額まで順次充当したものと
-みなした結果（債務とそれに充当された額の一覧）。 -/
-@[provision "30_5/1"]
+みなした結果（債務とそれに充当された額の一覧）。債務は各号の順序に並べ（同順位の債務は入力の順）、
+その順に充当する。 -/
+@[provision "30_5/1", term "次の各号に規定するところにより当該各号に掲げる当該包括信用購入あつせんに係る債務に充当" en "appropriation to the debts listed in each item as provided in each item"]
 def «充当» (w : «第三十条の五の事実») («弁済金の額» : Nat) (ds : List (Ref «第三十条の五の充当の対象となる債務»)) :
     List (Ref «第三十条の五の充当の対象となる債務» × Nat) :=
-  ((«充当の順序» w ds).foldl
+  ((ds.foldr
+      (fun d es =>
+        es.takeWhile (fun e => !«先に充当する» w d e) ++ d :: es.dropWhile (fun e => !«先に充当する» w d e))
+      []).foldl
     (fun (acc : Nat × List (Ref «第三十条の五の充当の対象となる債務» × Nat)) d =>
       (acc.1 - min acc.1 (w.«第三十条の五_債務の額» d),
         acc.2 ++ [(d, min acc.1 (w.«第三十条の五_債務の額» d))]))
     («弁済金の額», [])).2
 
 /-- 第一項: その請求に係る弁済金を、その支払の時期において充当の対象となる債務に充当したものとみなした結果。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1", term "当該弁済金の支払が、その支払の時期ごとに、次の各号に規定するところにより当該各号に掲げる当該包括信用購入あつせんに係る債務に充当" en "the payment, at each time of payment, appropriated to the debts listed in the items as provided in them"]
 def «請求に係る弁済金の充当» (w : «第三十条の五の事実») («請求» : Ref «弁済金の支払の請求») :
     List (Ref «第三十条の五の充当の対象となる債務» × Nat) :=
   «充当» w (w.«弁済金の額» «請求») (w.«第三十条の五_充当の対象となる債務» «請求»)
@@ -177,7 +176,9 @@ def «請求に係る弁済金の充当» (w : «第三十条の五の事実») 
 購入あつせん関係販売業者又は包括信用購入あつせん関係役務提供事業者によるもの（第三十条の二の三第五項の契約）で
 あり、請求を受けた者がその購入者等である。 -/
 @[provision "30_5/1", applies "30_4/1"
-    reading "第三十条の二の三第一項第二号の支払分" "第三十条の二の三第三項第二号の弁済金"]
+    reading "第三十条の二の三第一項第二号の支払分" "第三十条の二の三第三項第二号の弁済金",
+    term "第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払"
+    en "payment of the repayment for comprehensive credit purchase intermediation under Article 2(3)(ii) (the claim for it received)"]
 def «第三十条の五第一項_第三十条の四第一項の請求» (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
@@ -203,7 +204,9 @@ instance (w : «第三十条の五の事実») (p q : Ref «民法».«人») (r
 金額に満たない第三十条の二の三第二項第一号の現金販売価格又は現金提供価格に係るものについては、
 適用しない。 -/
 @[provision "30_5/1", applies "30_4/4" reading "支払分" "弁済金"
-    reading "支払総額" "第三十条の二の三第二項第一号の現金販売価格又は現金提供価格"]
+    reading "支払総額" "第三十条の二の三第二項第一号の現金販売価格又は現金提供価格",
+    term "同条第四項中「支払分」とあるのは「弁済金」と、「支払総額」とあるのは「第三十条の二の三第二項第一号の現金販売価格又は現金提供価格」と"
+    en "Article 30-4(4) read with the repayment and the cash price (not applicable below the Cabinet Order amount)"]
 def «第三十条の五第一項_第三十条の四第四項の準用» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   w.«包括信用購入あつせんに係る現金販売価格又は現金提供価格» (w.«受領契約に係る取引» «受領契約») <
@@ -214,7 +217,7 @@ instance (n : Nat) (w : «第三十条の五の事実») (c : Ref «包括信用
   unfold «第三十条の五第一項_第三十条の四第四項の準用»; infer_instance
 
 /-- 第一項: 弁済金のうち、抗弁事由が生じている購入等の受領契約に係る債務に充当されたものとみなされる額。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1", term "当該弁済金の支払が、その支払の時期ごとに、次の各号に規定するところにより当該各号に掲げる当該包括信用購入あつせんに係る債務に充当されたものとみなして" en "the payment deemed appropriated at each time of payment to the debts (the amount on the debts of the disputed contract)"]
 def «第三十条の五第一項_対抗に係る債務に充当されたものとみなされる額» (w : «第三十条の五の事実»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Nat :=
   ((«請求に係る弁済金の充当» w «請求»).filter
@@ -226,14 +229,15 @@ def «第三十条の五第一項_対抗に係る債務に充当されたもの�
 提供事業者に対して生じている事由をもつて、当該支払の請求をする包括信用購入あつせん業者に対抗
 することができる（弁済金が第一項各号により充当されたものとみなした債務の範囲で）。 -/
 @[provision "30_5/1", applies "30_4/1"
-    reading "第三十条の二の三第一項第二号の支払分" "第三十条の二の三第三項第二号の弁済金"]
+    reading "第三十条の二の三第一項第二号の支払分" "第三十条の二の三第三項第二号の弁済金",
+    term "この場合において、同条第一項中「第三十条の二の三第一項第二号の支払分」とあるのは「第三十条の二の三第三項第二号の弁済金」と、同条第四項中「支払分」とあるのは「弁済金」と、「支払総額」とあるのは「第三十条の二の三第二項第一号の現金販売価格又は現金提供価格」と読み替えるものとする" en "In this case, the preceding Article is applied with its paragraph 1 and paragraph 4 read as stated (the defence may be asserted)"]
 def «第三十条の五第一項_第三十条の四第一項の準用» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   ¬ «第三十条の五第一項_第三十条の四第四項の準用» «政令で定める金額» w «受領契約» ∧
   «第三十条の五第一項_第三十条の四第一項の請求» w «購入者又は役務の提供を受ける者» «包括信用購入あつせん業者»
     «請求» «受領契約» ∧
-  «第三十条の四_販売業者等に対して生じている事由» w.«to第三十条の四の事実» «受領契約»
+  w.«第三十条の四_販売業者等に対して生じている事由がある» (w.«受領契約に係る取引» «受領契約») = true
 
 instance (n : Nat) (w : «第三十条の五の事実») (p q : Ref «民法».«人») (r : Ref «弁済金の支払の請求»)
     (c : Ref «包括信用購入あつせん関係受領契約») :
@@ -241,7 +245,7 @@ instance (n : Nat) (w : «第三十条の五の事実») (p q : Ref «民法».�
   unfold «第三十条の五第一項_第三十条の四第一項の準用»; infer_instance
 
 /-- 第一項: 対抗することができる弁済金の額（対抗することができないときは零）。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1", term "第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払については、当該弁済金の支払が、その支払の時期ごとに、次の各号に規定するところにより当該各号に掲げる当該包括信用購入あつせんに係る債務に充当されたものとみなして、前条の規定を準用する" en "For payment of the repayment for comprehensive credit purchase intermediation under Article 2(3)(ii), the preceding Article applies as if the payment were appropriated at each time of payment to the debts as provided in the items (the amount that may be asserted)"]
 def «第三十条の五第一項_対抗することができる弁済金の額» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Nat :=
@@ -252,7 +256,7 @@ def «第三十条の五第一項_対抗することができる弁済金の額�
 
 /-- 第三十条の四第二項（準用）: 前項の規定に反する特約であつて購入者又は役務の提供を受ける者に
 不利なものは、無効とする（その受領契約における特約について）。 -/
-@[provision "30_5/1", applies "30_4/2"]
+@[provision "30_5/1", applies "30_4/2", term "前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする" en "a special agreement contrary to the preceding paragraph and disadvantageous to the purchaser or service recipient is void"]
 def «第三十条の五第一項_第三十条の四第二項の準用» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約»)
@@ -273,7 +277,7 @@ instance (n : Nat) (w : «第三十条の五の事実») (p q : Ref «民法».�
 包括信用購入あつせん業者から事由の内容を記載した書面の提出を求められたときは、その書面を提出
 するよう努めなければならない（努力義務。期限の定めはない。購入者等が、対抗を受けた包括信用購入あつせん業者に
 対して負う。）。 -/
-@[provision "30_5/1", applies "30_4/3"]
+@[provision "30_5/1", applies "30_4/3", term "第一項の規定による対抗をする購入者又は役務の提供を受ける者は、その対抗を受けた包括信用購入あつせん業者からその対抗に係る同項の事由の内容を記載した書面の提出を求められたときは、その書面を提出するよう努めなければならない" en "a purchaser or service recipient asserting the defence must endeavour to submit, when asked, a document stating the grounds"]
 def «第三十条の五第一項_第三十条の四第三項の準用» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») :
@@ -288,7 +292,7 @@ def «第三十条の五第一項_第三十条の四第三項の準用» («政�
   else none
 
 /-- 準用される第三十条の四第三項の義務が生じたときは、書面を提出するよう努めた。 -/
-@[provision "30_5/1"]
+@[provision "30_5/1", applies "30_4/3", term "その書面を提出するよう努め" en "endeavoured to submit the document (performing the duty)"]
 def «第三十条の五第一項_第三十条の四第三項の義務を守った» («政令で定める金額» : Nat) (w : «第三十条の五の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
@@ -307,8 +311,8 @@ instance (n : Nat) (w : «第三十条の五の事実») (p q : Ref «民法».�
 
 /-- 第二項: 前項に定めるもののほか、第二条第三項第二号に規定する包括信用購入あつせんに係る
 弁済金の支払に関し前条の規定を準用するために弁済金の充当について必要な事項は、政令で定める。 -/
-@[provision "30_5/2", term "弁済金の充当について必要な事項"
-    en "matters necessary for appropriation of revolving repayments" status "delegated"]
+@[provision "30_5/2", term "前項に定めるもののほか、第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払に関し前条の規定を準用するために弁済金の充当について必要な事項は、政令で定める"
+    en "Beyond the preceding paragraph, matters necessary for the appropriation of repayments in applying the preceding Article to them are specified by Cabinet Order" status "delegated"]
 def «第三十条の五第二項の政令で定める事項に適合する» (w : «第三十条の五の事実») («請求» : Ref «弁済金の支払の請求») :
     Prop :=
   w.«第三十条の五_政令で定める充当について必要な事項に適合する» «請求» = true

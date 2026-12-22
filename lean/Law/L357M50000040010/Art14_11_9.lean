@@ -53,22 +53,22 @@ structure «第十四条の十一の九の事実» extends «記載事項の提�
   /-- 第二号: 銀行が相手方にファイルへの記録の方式を示したか。 -/
   «第十四条の十一の九_ファイルへの記録の方式を示した» :
     («銀行» : Ref «民法».«人») → («相手方» : Ref «民法».«人») → Bool
-attribute [provision "14_11_9/1/1", term "銀行が使用するもの" context "記載事項の提供" paraphrase "前条第一項各号又は第十四条の十一の九の三第一項各号に掲げる方法のうち銀行が使用するもの" en "provisions of stated matters by the methods the bank uses"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_銀行が使用する提供»
-attribute [provision "14_11_9/1/1", term "銀行が使用するもの" context "同意の取得" paraphrase "前条第一項各号又は第十四条の十一の九の三第一項各号に掲げる方法のうち銀行が使用するもの" en "obtainings of consent by the methods the bank uses"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_銀行が使用する同意の取得»
-attribute [provision "14_11_9/1/1", term "示した記載事項の提供の方法" paraphrase "前条第一項各号" en "method of providing the stated matters that was indicated"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_示した提供の方法»
-attribute [provision "14_11_9/1/1", term "示した同意を得る方法" paraphrase "第十四条の十一の九の三第一項各号に掲げる方法" en "method of obtaining consent that was indicated"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_示した同意を得る方法»
-attribute [provision "14_11_9/1/2", term "ファイルへの記録の方式を示した" paraphrase "ファイルへの記録の方式" en "has indicated the method of recording in files"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_ファイルへの記録の方式を示した»
+attribute [provision "14_11_9/1/1", term "前条第一項各号" "に掲げる方法のうち銀行が使用するもの" en "those of the methods listed in the items of paragraph (1) of the preceding Article that the bank uses"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_銀行が使用する提供»
+attribute [provision "14_11_9/1/1", term "第十四条の十一の九の三第一項各号に掲げる方法のうち銀行が使用するもの" en "those of the methods listed in the items of Article 14-11-9-3(1) that the bank uses"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_銀行が使用する同意の取得»
+attribute [provision "14_11_9/1", term "令第四条の三第一項" "の規定により示すべき方法の種類" en "type of means to be indicated under Article 4-3(1) of the Order"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_示した提供の方法»
+attribute [provision "14_11_9/1", term "第四条の四第一項の規定により示すべき方法の種類" en "type of means to be indicated under Article 4-4(1) of the Order"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_示した同意を得る方法»
+attribute [provision "14_11_9/1/2", term "ファイルへの記録の方式" en "method of recording in files (indicated)"] «銀行法施行規則».«第十四条の十一の九の事実».«第十四条の十一の九_ファイルへの記録の方式を示した»
 
 /-! ## 各号 -/
 
 /-- 第一号: 前条第一項各号に掲げる方法のうち銀行が使用するものを示した（使用する提供であつて同項各号に
 掲げる方法によるものの方法は、いずれも相手方に示した方法に含まれている。）。 -/
-@[provision "14_11_9/1/1"]
+@[provision "14_11_9/1/1", term "前条第一項各号" en "the methods listed in the items of paragraph (1) of the preceding Article"]
 def «第十四条の十一の九第一項第一号_前条第一項各号の方法を示した» (w : «第十四条の十一の九の事実»)
     («銀行» «相手方» : Ref «民法».«人») : Prop :=
   ∀ u ∈ w.«第十四条の十一の九_銀行が使用する提供» «銀行»,
     «第十四条の十一の八_内閣府令で定める方法» w.«to記載事項の提供の事実» u →
-      «第十四条の十一の八_方法» w.«to記載事項の提供の事実» u ∈
+      w.«方法» u ∈
         w.«第十四条の十一の九_示した提供の方法» «銀行» «相手方»
 
 instance (w : «第十四条の十一の九の事実») (b c : Ref «民法».«人») :
@@ -76,7 +76,7 @@ instance (w : «第十四条の十一の九の事実») (b c : Ref «民法».«
   unfold «第十四条の十一の九第一項第一号_前条第一項各号の方法を示した»; infer_instance
 
 /-- 第一号: 第十四条の十一の九の三第一項各号に掲げる方法のうち銀行が使用するものを示した。 -/
-@[provision "14_11_9/1/1"]
+@[provision "14_11_9/1/1", term "第十四条の十一の九の三第一項各号" en "the methods listed in the items of Article 14-11-9-3(1)"]
 def «第十四条の十一の九第一項第一号_第十四条の十一の九の三第一項各号の方法を示した» (w : «第十四条の十一の九の事実»)
     («銀行» «相手方» : Ref «民法».«人») : Prop :=
   ∀ x ∈ w.«第十四条の十一の九_銀行が使用する同意の取得» «銀行»,
@@ -89,7 +89,7 @@ instance (w : «第十四条の十一の九の事実») (b c : Ref «民法».«
 
 /-- 第一号: 前条第一項各号又は第十四条の十一の九の三第一項各号に掲げる方法のうち銀行（銀行法第二条第一項）が
 使用するもの。 -/
-@[provision "14_11_9/1/1"]
+@[provision "14_11_9/1/1", term "前条第一項各号又は第十四条の十一の九の三第一項各号に掲げる方法のうち銀行が使用するもの" en "those of the methods listed in the items of paragraph (1) of the preceding Article or of Article 14-11-9-3(1) that the bank uses"]
 def «第十四条の十一の九第一項第一号_銀行が使用する方法を示した» (w : «第十四条の十一の九の事実»)
     («銀行» «相手方» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -101,7 +101,7 @@ instance (w : «第十四条の十一の九の事実») (b c : Ref «民法».«
   unfold «第十四条の十一の九第一項第一号_銀行が使用する方法を示した»; infer_instance
 
 /-- 第二号: ファイルへの記録の方式。 -/
-@[provision "14_11_9/1/2"]
+@[provision "14_11_9/1/2", term "ファイルへの記録の方式" en "method of recording in files"]
 def «第十四条の十一の九第一項第二号_ファイルへの記録の方式を示した» (w : «第十四条の十一の九の事実»)
     («銀行» «相手方» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の九_ファイルへの記録の方式を示した» «銀行» «相手方» = true
@@ -114,7 +114,7 @@ instance (w : «第十四条の十一の九の事実») (b c : Ref «民法».«
 
 /-- 第一項: 令第四条の三第一項及び第四条の四第一項の規定により示すべき方法の種類及び内容は、次に
 掲げる事項（第一号及び第二号）とする。銀行が相手方に示すべき種類及び内容をすべて示した。 -/
-@[provision "14_11_9/1", term "示すべき方法の種類及び内容" en "type and content of the means to be indicated"]
+@[provision "14_11_9/1", term "令第四条の三第一項及び第四条の四第一項の規定により示すべき方法の種類及び内容は、次に掲げる事項とする" en "the type and content of the means to be indicated under Article 4-3(1) and Article 4-4(1) of the Order are the following matters"]
 def «第十四条の十一の九第一項_示すべき種類及び内容を示した» (w : «第十四条の十一の九の事実»)
     («銀行» «相手方» : Ref «民法».«人») : Prop :=
   «第十四条の十一の九第一項第一号_銀行が使用する方法を示した» w «銀行» «相手方» ∧

@@ -38,8 +38,8 @@ import Law.L357M50000040010.Art17_4
   符号化では会社の日付付きの事実を取得の日で引く。
 * 計画（第六項第八号・第九号の合理的な経営改善のための計画、第七項・第八項第二号の事業計画）は実体とし、会社がその日に
   実施している（作成されている）計画を日付付きで問う。措置を実施し、又は出資する特定金融機関等、計画の策定に関与した者は
-  人である。関与した者の種別（官公署、商工会又は商工会議所、これらに準ずるもの、弁護士等、税理士又は税理士法人）は
-  `«第十七条の二_関与者の種別»` で、ホ（公認会計士又は監査法人）は公認会計士法の監査人の事実で、ト は会社であることと
+  人である。関与した者が官公署、商工会又は商工会議所、これらに準ずるもの、弁護士等、税理士又は税理士法人であるかは
+  それぞれの事実（`«第十七条の二_官公署である»` など）で、ホ（公認会計士又は監査法人）は公認会計士法の監査人の事実で、ト は会社であることと
   他の事業者等の経営に関する相談に応ずる業務を営むかで判断する。第六項第九号の「当該会社に対する金銭債権を有する
   銀行等」は、民法の人の事実の `«債務を負う»`（状況の時点の債務）で、状況の人から探す。
 * 第十二項・第十三項の結果を合わせた `«第十七条の二_法第十六条の二第一項第十二号の会社»` 等が、法第十六条の二の
@@ -54,8 +54,8 @@ import Law.L357M50000040010.Art17_4
   数で判断する（`«第十七条の二第十六項_議決権を保有する»`）。第六項第九号・第七項・第九項の「議決権を取得する」は
   取得の事実として問い、第十二項・第十三項の処分基準日における議決権の数は同項により算入した数を入力とする。
 * 第六項第八号の特定金融機関等のうち、株式会社商工組合中央金庫・外国保険会社等は民法の人の事実の
-  `«金融機関としての種類»` で、長期信用銀行持株会社・保険持株会社は本条の `«第十七条の二_持株会社としての種類»`
-  （共有の事実の候補）で問う。
+  `«金融機関としての種類»` で、長期信用銀行持株会社・保険持株会社は本条の事実
+  （`«第十七条の二_長期信用銀行持株会社である»`・`«第十七条の二_保険持株会社である»`。共有の事実の候補）で問う。
 * 未符号化の他の法令の概念（PLACEHOLDER）: 中小企業等経営強化法の中小企業者（第二条第一項）・承認（第十四条第一項）、
   民事再生法第百七十四条第一項・会社更生法第百九十九条第一項の認可の決定、株式会社地域経済活性化支援機構法の再生支援
   決定（第二十五条第四項）・同法第二十二条第一項第六号の業務により設立された株式会社、株式会社東日本大震災事業者再生
@@ -75,30 +75,24 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第二項: 金融商品取引法第三十五条第二項第一号に掲げる業務の内容。 -/
-@[provision "17_2/2"]
-inductive «第十七条の二_第三十五条第二項第一号の業務の内容» where
-  /-- 取引（第十三条の二の三第一項各号の取引に当たるかを判断する。）。 -/
-  | «取引» («取引» : Ref «取引»)
-  /-- 商品先物取引法第二条第二十一項に規定する商品市場における取引等の委託を受ける業務。 -/
-  | «商品市場における取引等の委託を受ける業務»
-  deriving Repr, DecidableEq
-
 /-- 第二項から第四項まで・第十四項・第十五項: 業務が当てはまる、本条に固有の記述。 -/
-@[provision "17_2/2"]
+@[provision "17_2/2", term "行為を行う業務" en "business conducting the acts (descriptions of this Article)"]
 inductive «第十七条の二_業務の記述» where
   /-- 金融商品取引法第三十五条第一項各号に掲げる行為を行う業務。引数はその号の番号。 -/
   | «金融商品取引法第三十五条第一項の行為» («号» : Nat)
-  /-- 金融商品取引法第三十五条第二項第一号に掲げる業務。 -/
-  | «金融商品取引法第三十五条第二項第一号の業務» («内容» : «第十七条の二_第三十五条第二項第一号の業務の内容»)
+  /-- 金融商品取引法第三十五条第二項第一号に掲げる業務。引数はその取引（第十三条の二の三第一項各号の取引に当たるかを
+  判断する。）。 -/
+  | «金融商品取引法第三十五条第二項第一号の業務» («取引» : Ref «取引»)
+  /-- 商品先物取引法第二条第二十一項に規定する商品市場における取引等の委託を受ける業務（金融商品取引法第三十五条第二項
+  第一号に掲げる業務に当たる。）。 -/
+  | «商品市場における取引等の委託を受ける業務»
   /-- 金融商品取引法第三十五条第二項第二号に掲げる業務。引数はその取引。 -/
   | «金融商品取引法第三十五条第二項第二号の業務» («取引» : Ref «取引»)
   /-- 金融商品取引法第三十五条第二項第三号に掲げる業務。 -/
   | «金融商品取引法第三十五条第二項第三号の業務»
-  /-- 金融商品取引法第二条第八項各号に掲げる行為を行う業務。引数はその号の番号と、暗号等資産の価値等の分析に
-  基づく投資判断に基づいて財産の運用を行うものであるか（第十二号・第十四号・第十五号の行為に限つて問う。）。 -/
+  /-- 金融商品取引法第二条第八項各号に掲げる行為を行う業務。引数はその号の番号。暗号等資産の価値等の分析に基づく
+  投資判断に基づいて財産の運用を行うものであるかは業務の事実 `«第十七条の二_暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う»` による。 -/
   | «金融商品取引法第二条第八項の行為» («号» : Nat)
-      («暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う» : Bool)
   /-- 金融商品取引法施行令第一条の十二各号に掲げる行為を行う業務。引数はその号の番号。 -/
   | «金融商品取引法施行令第一条の十二の行為» («号» : Nat)
   /-- 第三項第二号: 累積投資契約（金融商品取引法第三十五条第一項第七号）の締結の媒介。 -/
@@ -106,92 +100,83 @@ inductive «第十七条の二_業務の記述» where
   /-- 第三項第三号: 金融商品取引法第三十五条第一項第一号に規定する有価証券の貸借の媒介。 -/
   | «有価証券の貸借の媒介»
   /-- 第十四項第二号: 他の事業者等の経営に関する相談の実施、当該他の事業者等の業務に関連する事業者等又は顧客の紹介
-  その他の必要な情報の提供及び助言。引数は、第十四項第一号の業務による資金の供給を受け、又は受けることが見込まれる
-  国内の会社その他の団体に係るものを主として行うか。 -/
-  | «経営に関する相談等» («資金の供給を受ける団体に係るものを主として行う» : Bool)
+  その他の必要な情報の提供及び助言。第十四項第一号の業務による資金の供給を受け、又は受けることが見込まれる国内の
+  会社その他の団体に係るものを主として行うかは業務の事実 `«第十七条の二_資金の供給を受ける団体に係るものを主として行う»` による。 -/
+  | «経営に関する相談等»
   /-- 第十五項第二号: 当該持株会社の子会社の経営管理を行う業務。 -/
   | «子会社の経営管理»
   deriving Repr, DecidableEq
+attribute [provision "17_2/2", term "金融商品取引法第三十五条第一項第一号から第十号まで、第十三号、第十六号及び第十七号に掲げる行為を行う業務" en "business of performing acts listed in FIEA Article 35(1) (item number as argument)"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法第三十五条第一項の行為»
+attribute [provision "17_2/2", term "同項第一号に掲げる業務" en "business listed in FIEA Article 35(2)(i)"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法第三十五条第二項第一号の業務»
+attribute [provision "17_2/2", term "商品先物取引法第二条第二十一項に規定する商品市場における取引等の委託を受ける業務" en "business of accepting consignment of transactions on a commodity market under Article 2(21) of the Commodity Derivatives Act"] «銀行法施行規則».«第十七条の二_業務の記述».«商品市場における取引等の委託を受ける業務»
+attribute [provision "17_2/2", term "金融商品取引法第三十五条第二項第二号に掲げる業務" en "business listed in FIEA Article 35(2)(ii)"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法第三十五条第二項第二号の業務»
+attribute [provision "17_2/2", term "同条第二項第一号から第三号までに掲げる業務" en "business listed in FIEA Article 35(2) (item iii; items i and ii are separate descriptions)"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法第三十五条第二項第三号の業務»
+attribute [provision "17_2/2/1", term "金融商品取引法第二条第八項第七号及び第十一号から第十七号までに掲げる行為" en "acts listed in FIEA Article 2(8) (item number as argument)"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法第二条第八項の行為»
+attribute [provision "17_2/2/1", term "金融商品取引法施行令第一条の十二各号に掲げる行為" en "acts listed in the items of Article 1-12 of the FIEA Enforcement Order"] «銀行法施行規則».«第十七条の二_業務の記述».«金融商品取引法施行令第一条の十二の行為»
+attribute [provision "17_2/3/2", term "累積投資契約（金融商品取引法第三十五条第一項第七号に規定する累積投資契約をいう。）の締結の媒介" en "intermediation for conclusion of cumulative investment contracts"] «銀行法施行規則».«第十七条の二_業務の記述».«累積投資契約の締結の媒介»
+attribute [provision "17_2/3/3", term "金融商品取引法第三十五条第一項第一号に規定する有価証券の貸借の媒介" en "intermediation of lending and borrowing of securities under FIEA Article 35(1)(i)"] «銀行法施行規則».«第十七条の二_業務の記述».«有価証券の貸借の媒介»
+attribute [provision "17_2/14/2", term "他の事業者等の経営に関する相談の実施、当該他の事業者等の業務に関連する事業者等又は顧客の紹介その他の必要な情報の提供及び助言" en "management consulting for other businesses, introductions and provision of necessary information and advice"] «銀行法施行規則».«第十七条の二_業務の記述».«経営に関する相談等»
+attribute [provision "17_2/15/2", term "子会社の経営管理" en "management of subsidiaries"] «銀行法施行規則».«第十七条の二_業務の記述».«子会社の経営管理»
 
-/-- 第六項第八号: 長期信用銀行持株会社又は保険持株会社であるかの別（銀行持株会社は法第二条、株式会社商工組合中央金庫・
-外国保険会社等は民法の人の事実の金融機関としての種類による。）。 -/
-@[provision "17_2/6/8"]
-inductive «第十七条の二_金融機関の種類» where
-  /-- 長期信用銀行持株会社（長期信用銀行法第十六条の四第一項）。 -/
-  | «長期信用銀行持株会社»
-  /-- 保険持株会社（保険業法第二条第十六項）。 -/
-  | «保険持株会社»
-  /-- 以上のいずれでもない。 -/
-  | «その他»
-  deriving Repr, DecidableEq
-
-/-- 第六項第八号ハ・第八号: 特定金融機関等が会社の債務について実施する措置。 -/
-@[provision "17_2/6/8"]
+/-- 第六項第八号: 特定金融機関等が会社の債務について実施する措置（イからハまで。その他の措置は挙げない。）。 -/
+@[provision "17_2/6/8", term "次に掲げる措置" en "the measures listed below"]
 inductive «第十七条の二_債務についての措置» where
   /-- イ: 当該債務の全部又は一部を免除する措置。 -/
   | «債務の免除»
   /-- ロ: 当該債務の全部又は一部を消滅させるために株式を取得する措置。 -/
   | «債務を消滅させるための株式の取得»
-  /-- ハ: 当該債務に係る債権の全部又は一部が当該会社に対する他の債権に後れることとする措置。引数は、当該会社の
-  財務指標があらかじめ定めた一定の基準を下回つた場合に当該会社が期限の利益を喪失する措置を併せて講じているか。 -/
-  | «債権の劣後化» («期限の利益を喪失する措置を併せて講じている» : Bool)
-  /-- その他の措置。 -/
-  | «その他»
+  /-- ハ: 当該債務に係る債権の全部又は一部が当該会社に対する他の債権に後れることとする措置。当該会社の財務指標が
+  あらかじめ定めた一定の基準を下回つた場合に当該会社が期限の利益を喪失する措置を併せて講じているかは計画の事実
+  `«第十七条の二第六項第八号_期限の利益を喪失する措置を併せて講じている»` による。 -/
+  | «債権の劣後化»
   deriving Repr, DecidableEq
-
-/-- 第六項第九号イからヘまで: 計画の策定に関与した者の種別（ホ は公認会計士法の監査人の事実、ト は会社であることと
-その業務による。）。 -/
-@[provision "17_2/6/9"]
-inductive «第十七条の二_関与者» where
-  /-- イ: 官公署。 -/
-  | «官公署»
-  /-- ロ: 商工会又は商工会議所。 -/
-  | «商工会又は商工会議所»
-  /-- ハ: イ又はロに準ずるもの。 -/
-  | «官公署等に準ずるもの»
-  /-- ニ: 弁護士、弁護士法人又は弁護士・外国法事務弁護士共同法人。 -/
-  | «弁護士等»
-  /-- ヘ: 税理士又は税理士法人。 -/
-  | «税理士又は税理士法人»
-  /-- その他の者。 -/
-  | «その他»
-  deriving Repr, DecidableEq
+attribute [provision "17_2/6/8/1", term "当該債務の全部又は一部を免除する措置" en "measure of exempting all or part of the debt"] «銀行法施行規則».«第十七条の二_債務についての措置».«債務の免除»
+attribute [provision "17_2/6/8/2", term "当該債務の全部又は一部を消滅させるために株式を取得する措置" en "measure of acquiring shares to extinguish all or part of the debt"] «銀行法施行規則».«第十七条の二_債務についての措置».«債務を消滅させるための株式の取得»
+attribute [provision "17_2/6/8/3", term "当該債務に係る債権の全部又は一部が当該会社に対する他の債権に後れることとする措置" en "measure subordinating all or part of the claims to other claims against the company"] «銀行法施行規則».«第十七条の二_債務についての措置».«債権の劣後化»
 
 /-- 第六項第八号: 合理的な経営改善のための計画（債務についての措置を内容とするもの）。 -/
-@[provision "17_2/6/8", entity]
+@[provision "17_2/6/8", term "計画" en "plan (para. 6, item 8)", entity]
 structure «第十七条の二_第六項第八号の計画» where
   deriving Repr, DecidableEq
 
 /-- 第六項第九号: 合理的な経営改善のための計画（出資を内容とするもの）。 -/
-@[provision "17_2/6/9", entity]
+@[provision "17_2/6/9", term "計画" en "plan (para. 6, item 9)", entity]
 structure «第十七条の二_第六項第九号の計画» where
   deriving Repr, DecidableEq
 
 /-- 第七項・第八項第二号: 事業計画（第七項にあつては法第十六条の二第一項第十三号の事業に係る計画）。 -/
-@[provision "17_2/7", entity]
+@[provision "17_2/7/1", term "事業計画" en "business plan", entity]
 structure «第十七条の二_事業計画» where
   deriving Repr, DecidableEq
 
 /-- 第九項・第十二項・第十三項: 銀行又はその子会社（子会社となる会社を含む。）による一回の議決権の取得。 -/
-@[provision "17_2/9", entity]
+@[provision "17_2/9/1", term "取得" en "acquisition (of voting rights)", entity]
 structure «第十七条の二の議決権の取得» where
   deriving Repr, DecidableEq
 
 /-- 本条の判断に必要な事実。業務は次条（第十七条の三）、子会社・持株会社・法第十六条の二の各会社は法第二条・第十六条の二、
 子会社等は法第十四条の二・第五十二条の二十五、令第十六条の八第一項各号に掲げる者は同項、子会社化の事由は第十七条の四、
 投資事業有限責任組合は第一条の三、公認会計士・監査法人は公認会計士法の事実による。 -/
-@[provision "17_2/1", situation]
+@[provision "17_2", situation]
 structure «第十七条の二の事実» extends «第十七条の三の事実», «第十四条の二の銀行の事実»,
     «第五十二条の二十五の銀行持株会社の事実», «銀行法施行令».«第十六条の八第一項の事実», «第十七条の四の事実»,
     «第十三条の二の三の事実», «第一条の三_投資事業有限責任組合等の事実», «公認会計士法».«監査人の事実» where
   /-- 当該業務が当てはまる、本条に固有の記述（当てはまるものをすべて挙げる。）。 -/
   «第十七条の二_業務が該当する本条の記述» : Ref «業務» → List «第十七条の二_業務の記述»
+  /-- 第二項第一号・第三項第一号: 当該業務（金融商品取引法第二条第八項第十二号、第十四号又は第十五号の行為）が、暗号等資産の
+  価値等の分析に基づく投資判断に基づいて財産の運用を行うものであるか。 -/
+  «第十七条の二_暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う» : Ref «業務» → Bool
+  /-- 第十四項第二号: 当該業務（経営に関する相談等）が、前号の業務による資金の供給を受け、又は受けることが見込まれる国内の
+  会社その他の団体に係るものを主として行うものであるか。 -/
+  «第十七条の二_資金の供給を受ける団体に係るものを主として行う» : Ref «業務» → Bool
   /-- 第一項第一号等: その者の営む業務のために当該業務を営む、その者（すべてを挙げる。）。 -/
   «第十七条の二_その営む業務のために営む者» : Ref «業務» → List (Ref «民法».«人»)
   /-- 第四項・第十四項・第十五項: その会社の営む業務（すべてを挙げる。）。 -/
   «第十七条の二_会社が営む業務» : Ref «民法».«人» → List (Ref «業務»)
-  /-- 第六項第八号: その者が長期信用銀行持株会社又は保険持株会社であるか。 -/
-  «第十七条の二_持株会社としての種類» : Ref «民法».«人» → «第十七条の二_金融機関の種類»
+  /-- 第六項第八号: その者が長期信用銀行持株会社（長期信用銀行法第十六条の四第一項）であるか。 -/
+  «第十七条の二_長期信用銀行持株会社である» : Ref «民法».«人» → Bool
+  /-- 第六項第八号: その者が保険持株会社（保険業法第二条第十六項）であるか。 -/
+  «第十七条の二_保険持株会社である» : Ref «民法».«人» → Bool
   /-- 第五項・第九項第二号: 発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された日。上場も
   登録もされていなければ none。 -/
   «第十七条の二_株式が上場され又は登録された日» : Ref «民法».«人» → Option Date
@@ -226,6 +211,9 @@ structure «第十七条の二の事実» extends «第十七条の三の事実�
   «第十七条の二第六項第八号_措置を実施する者» : Ref «第十七条の二_第六項第八号の計画» → Ref «民法».«人»
   /-- 第六項第八号: 実施することを内容とする措置。 -/
   «第十七条の二第六項第八号_措置» : Ref «第十七条の二_第六項第八号の計画» → List «第十七条の二_債務についての措置»
+  /-- 第六項第八号ハ: 当該会社の財務指標があらかじめ定めた一定の基準を下回つた場合に当該会社が期限の利益を喪失する措置を
+  併せて講じているか。 -/
+  «第十七条の二第六項第八号_期限の利益を喪失する措置を併せて講じている» : Ref «第十七条の二_第六項第八号の計画» → Bool
   /-- 第六項第八号: 当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれるか（判断を要する
   事項）。 -/
   «第十七条の二第六項第八号_相当の期間内に経営の状況が改善されることが見込まれる» :
@@ -241,8 +229,16 @@ structure «第十七条の二の事実» extends «第十七条の三の事実�
   /-- 第六項第九号: 当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれるか（判断を要する事項）。 -/
   «第十七条の二第六項第九号_相当の期間内に経営の状況が改善されることが見込まれる» :
     Ref «第十七条の二_第六項第九号の計画» → Bool
-  /-- 第六項第九号イからヘまで: 関与した者の種別。 -/
-  «第十七条の二_関与者の種別» : Ref «民法».«人» → «第十七条の二_関与者»
+  /-- 第六項第九号イ: その者が官公署であるか。 -/
+  «第十七条の二_官公署である» : Ref «民法».«人» → Bool
+  /-- 第六項第九号ロ: その者が商工会又は商工会議所であるか。 -/
+  «第十七条の二_商工会又は商工会議所である» : Ref «民法».«人» → Bool
+  /-- 第六項第九号ハ: その者がイ又はロに準ずるものであるか（判断を要する事項）。 -/
+  «第十七条の二_イ又はロに準ずるものである» : Ref «民法».«人» → Bool
+  /-- 第六項第九号ニ: その者が弁護士、弁護士法人又は弁護士・外国法事務弁護士共同法人であるか。 -/
+  «第十七条の二_弁護士等である» : Ref «民法».«人» → Bool
+  /-- 第六項第九号ヘ: その者が税理士又は税理士法人であるか。 -/
+  «第十七条の二_税理士又は税理士法人である» : Ref «民法».«人» → Bool
   /-- 第六項第九号ト: その会社が他の事業者等の経営に関する相談に応ずる業務を営むか。 -/
   «第十七条の二_他の事業者等の経営に関する相談に応ずる業務を営む» : Ref «民法».«人» → Bool
   /-- 第六項第十号: その日において、代表者の死亡、高齢化その他の事由に起因して、その事業の承継のために支援の必要が
@@ -285,48 +281,72 @@ structure «第十七条の二の事実» extends «第十七条の三の事実�
   «第十七条の二_処分していない議決権の数» : Ref «第十七条の二の議決権の取得» → Nat
   /-- 第十二項・第十三項: 処分基準日における当該会社の総株主等の議決権の数。 -/
   «第十七条の二_総株主等の議決権の数» : Ref «第十七条の二の議決権の取得» → Nat
-attribute [provision "17_2/1", term "当てはまる各号の業務" paraphrase "内閣府令で定める業務は、次に掲げるものとする" en "items of this Article that the business falls under"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_業務が該当する本条の記述»
-attribute [provision "17_2/2/2", term "その営む業務のために当該業務を営む者" paraphrase "当該銀行等の営む業務のために営むもの" en "persons for whose business the business is conducted"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_その営む業務のために営む者»
-attribute [provision "17_2/6/8", term "金融機関の種類" paraphrase "株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社" en "type of financial institution"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_持株会社としての種類»
-attribute [provision "17_2/6/8", term "合理的な経営改善のための計画を実施している" context "第六項第八号" paraphrase "合理的な経営改善のための計画" en "is implementing the plan for reasonable management improvement"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第六項第八号の計画»
-attribute [provision "17_2/6/8", term "措置を実施する特定金融機関等" paraphrase "当該特定金融機関等に対する会社の債務について次に掲げる措置のいずれかを実施する" en "specified financial institutions, etc. implementing the measures"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_措置を実施する者»
-attribute [provision "17_2/6/8", term "実施する措置" paraphrase "次に掲げる措置のいずれか" en "measure to be implemented"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_措置»
-attribute [provision "17_2/6/9", term "合理的な経営改善のための計画を実施している" context "第六項第九号" paraphrase "合理的な経営改善のための計画" en "is implementing the plan for reasonable management improvement"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第六項第九号の計画»
-attribute [provision "17_2/6/9", term "計画の策定に関与した者" paraphrase "次のいずれかに該当するものが関与して策定した" en "persons involved in formulating the plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_策定に関与した者»
-attribute [provision "17_2/6/9", term "当該会社に対してその事業に必要な資金を出資する特定金融機関等" paraphrase "特定金融機関等が当該会社に対してその事業に必要な資金を出資する" en "specified financial institutions, etc. investing funds necessary for the company's business"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_出資する者»
-attribute [provision "17_2/8/2", term "事業計画を実施している" en "is implementing the business plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第八項第二号の事業計画»
-attribute [provision "17_2/7/1", term "事業の再生のための支援を行う銀行等" paraphrase "銀行等による人的な又は財政上の支援その他の当該銀行等が行う事業の再生のための支援" en "banks, etc. providing support for business revitalization included in the business plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業計画の内容に含まれる支援を行う者»
-attribute [provision "17_2/7/2", term "事業計画の策定に関与した者" paraphrase "いずれかに該当するものが関与して策定している" en "persons involved in formulating the business plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業計画の策定に関与した者»
-attribute [provision "17_2/8/1/1", term "当該投資事業有限責任組合の組合員" en "partners of the investment limited partnership"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_組合の組合員»
-attribute [provision "17_2/9/2", term "株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された日" paraphrase "その発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された" en "date on which its shares were listed on a financial instruments exchange or registered in the over-the-counter securities registry"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_株式が上場され又は登録された日»
+attribute [provision "17_2/2", term "行為を行う業務" en "descriptions of this Article that the business falls under"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_業務が該当する本条の記述»
+attribute [provision "17_2/2/2", term "当該銀行等の営む業務のために営むもの" en "persons for whose business the business is conducted"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_その営む業務のために営む者»
+attribute [provision "17_2/14", term "次に掲げる業務及びこれらに附帯する業務を専ら営む会社" en "businesses conducted by the company"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_会社が営む業務»
+attribute [provision "17_2/6/8", term "長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）" en "is a long-term credit bank holding company"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_長期信用銀行持株会社である»
+attribute [provision "17_2/6/8", term "保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という" en "is an insurance holding company"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_保険持株会社である»
+attribute [provision "17_2/9/2", term "その発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された" en "date its shares were listed on an exchange or registered in the OTC securities registry"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_株式が上場され又は登録された日»
+attribute [provision "17_2/5", term "中小企業者" en "is a small and medium-sized enterprise"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_中小企業者である»
+attribute [provision "17_2/5", term "新事業活動（新商品の開発又は生産、新役務の開発又は提供、商品の新たな生産又は販売の方式の導入、役務の新たな提供の方式の導入、技術に関する研究開発及びその成果の利用その他の新たな事業活動をいう。以下この項において同じ。）を行う" en "conducts new business activities"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_新事業活動を行う»
 attribute [provision "17_2/5", term "新事業活動開始日" en "date of commencement of new business activities"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_新事業活動開始日»
-attribute [provision "17_2/6/1", term "中小企業等経営強化法第十四条第一項に規定する承認を受けている" en "has received approval under Article 14(1) of the Act on Enhancement of Small and Medium-Sized Enterprises' Business Operations"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_経営強化法の承認を受けている»
-attribute [provision "17_2/6/2", term "再生計画認可の決定を受けている" en "has received an order confirming a rehabilitation plan under the Civil Rehabilitation Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_再生計画認可の決定を受けている»
-attribute [provision "17_2/6/3", term "更生計画認可の決定を受けている" en "has received an order approving a reorganization plan under the Corporate Reorganization Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_更生計画認可の決定を受けている»
-attribute [provision "17_2/6/4", term "再生支援決定を受けている" en "has received a revitalization support decision from the Regional Economy Vitalization Corporation of Japan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_再生支援決定を受けている»
-attribute [provision "17_2/6/5", term "第十九条第四項に規定する支援決定を受けている" en "has received a support decision under Article 19(4) of the Great East Japan Earthquake Business Rehabilitation Support Corporation Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_東日本大震災事業者再生支援機構の支援決定を受けている»
+attribute [provision "17_2/6/1", term "中小企業等経営強化法第十四条第一項に規定する承認を受けている" en "has received the approval under Article 14(1) of the SME Business Enhancement Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_経営強化法の承認を受けている»
+attribute [provision "17_2/6/2", term "再生計画認可の決定を受けている" en "has received an order confirming a rehabilitation plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_再生計画認可の決定を受けている»
+attribute [provision "17_2/6/3", term "更生計画認可の決定を受けている" en "has received an order approving a reorganization plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_更生計画認可の決定を受けている»
+attribute [provision "17_2/6/4", term "再生支援決定を受けている" en "has received a rehabilitation support decision"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_再生支援決定を受けている»
+attribute [provision "17_2/6/5", term "第十九条第四項に規定する支援決定を受けている" en "has received a support decision under Article 19(4)"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_東日本大震災事業者再生支援機構の支援決定を受けている»
 attribute [provision "17_2/6/6", term "産業復興機構による支援を受けている" en "is receiving support from an industrial reconstruction organization"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_産業復興機構による支援を受けている»
 attribute [provision "17_2/12", term "当該支援が終了する日" en "date on which the support ends"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_支援が終了する日»
-attribute [provision "17_2/6/7", term "第二十三条第一項の認定を受けている" en "has received certification under Article 23(1) of the Industrial Competitiveness Enhancement Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_産業競争力強化法の認定を受けている»
-attribute [provision "17_2/6/10", term "その事業の承継のために支援の必要が生じた" en "has come to need support for the succession of its business"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業の承継のために支援の必要が生じた»
+attribute [provision "17_2/6/7", term "第二十三条第一項の認定を受けている" en "has received the certification under Article 23(1)"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_産業競争力強化法の認定を受けている»
+attribute [provision "17_2/6/8", term "合理的な経営改善のための計画（銀行等（銀行又は令第十六条の八第一項各号に掲げる者をいう。次号及び次項第一号並びに第三十四条の十六第四項第二号及び第五項第一号において同じ。）、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）若しくは保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という。）又はこれらの子会社（以下この号及び次号並びに第三十四条の十六第四項第二号において「特定金融機関等」という。）が、当該特定金融機関等に対する会社の債務について次に掲げる措置のいずれかを実施することを内容とするものであつて、当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれるものに限る。）を実施している" en "plans (para. 6, item 8) the company is implementing"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第六項第八号の計画»
+attribute [provision "17_2/6/8", term "合理的な経営改善のための計画" en "is a reasonable business improvement plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_合理的な経営改善のための計画である»
+attribute [provision "17_2/6/8", term "当該特定金融機関等に対する会社の債務について次に掲げる措置のいずれかを実施する" en "the specified financial institution, etc. implementing the measures on the company's debt owed to it"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_措置を実施する者»
+attribute [provision "17_2/6/8", term "次に掲げる措置のいずれか" en "the measures the plan provides for"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_措置»
+attribute [provision "17_2/6/8/3", term "当該会社の財務指標が当該特定金融機関等及び当該会社の間であらかじめ定めた一定の基準を下回つた場合に、当該会社が期限の利益を喪失する措置を併せて講じている" en "acceleration upon the company falling below pre-agreed financial covenants is also arranged"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_期限の利益を喪失する措置を併せて講じている»
+attribute [provision "17_2/2/1", term "暗号等資産の価値等（暗号等資産の価値、暗号等資産関連オプション（同法第百八十五条の二十三第一項に規定する暗号等資産関連オプションをいう。）の対価の額又は暗号等資産関連金融指標の動向をいう。次項第一号並びに次条第二項第四号及び第十四号において同じ。）の分析に基づく投資判断（同法第二条第八項第十一号ロに規定する投資判断をいう。次項第一号並びに次条第二項第四号及び第十四号において同じ。）に基づいて財産の運用を行う" en "manages assets based on investment decisions based on analysis of the value, etc. of crypto-assets, etc."] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う»
+attribute [provision "17_2/14/2", term "前号に掲げる業務による資金の供給を受け、又は受けることが見込まれる国内の会社その他の団体に係るものを主として行う" en "mainly concerns domestic companies or other organizations receiving or expected to receive funds under the preceding item"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_資金の供給を受ける団体に係るものを主として行う»
+attribute [provision "17_2/6/8", term "当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれる" en "improvement is expected within a reasonable period"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第八号_相当の期間内に経営の状況が改善されることが見込まれる»
+attribute [provision "17_2/6/9", term "合理的な経営改善のための計画（特定金融機関等が当該会社に対してその事業に必要な資金を出資することを内容とするものであつて、当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれるものに限る。）を実施している" en "plans (para. 6, item 9) the company is implementing"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第六項第九号の計画»
+attribute [provision "17_2/6/9", term "合理的な経営改善のための計画" en "is a reasonable business improvement plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_合理的な経営改善のための計画である»
+attribute [provision "17_2/6/9", term "当該会社に対する金銭債権を有する銀行等（当該銀行等がない場合にあつては、銀行又はその子会社が当該会社の議決権を取得するときにおける当該銀行）及び次のいずれかに該当するものが関与して策定した" en "persons involved in formulating the plan (formulated with the involvement of the banks, etc. holding claims and persons falling under any of the following)"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_策定に関与した者»
+attribute [provision "17_2/6/9", term "特定金融機関等が当該会社に対してその事業に必要な資金を出資する" en "the specified financial institution, etc. investing funds necessary for the company's business"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_出資する者»
+attribute [provision "17_2/6/9", term "当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれる" en "improvement is expected within a reasonable period"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二第六項第九号_相当の期間内に経営の状況が改善されることが見込まれる»
+attribute [provision "17_2/6/9/1", term "官公署" en "is a government agency"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_官公署である»
+attribute [provision "17_2/6/9/2", term "商工会又は商工会議所" en "is a society or chamber of commerce and industry"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_商工会又は商工会議所である»
+attribute [provision "17_2/6/9/3", term "イ又はロに準ずるもの" en "is equivalent to (a) or (b)"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_イ又はロに準ずるものである»
+attribute [provision "17_2/6/9/4", term "弁護士、弁護士法人又は弁護士・外国法事務弁護士共同法人" en "is an attorney, legal professional corporation or joint corporation"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_弁護士等である»
+attribute [provision "17_2/6/9/6", term "税理士又は税理士法人" en "is a tax accountant or tax accountant corporation"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_税理士又は税理士法人である»
+attribute [provision "17_2/6/9/7", term "他の事業者等の経営に関する相談に応ずる業務を営む" en "conducts business of consulting on the management of other businesses"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_他の事業者等の経営に関する相談に応ずる業務を営む»
+attribute [provision "17_2/6/10", term "その事業の承継のために支援の必要が生じた" en "has come to need support for business succession"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業の承継のために支援の必要が生じた»
 attribute [provision "17_2/6/10", term "当該事業の承継に係る計画に基づく支援を受けている" en "is receiving support based on a plan for the business succession"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業の承継に係る計画に基づく支援を受けている»
-attribute [provision "17_2/8", term "事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している" en "has had the Regional Economy Vitalization Corporation of Japan involved in preparing its business revitalization plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業の再生の計画の作成に機構が関与している»
-attribute [provision "17_2/12", term "当該銀行又はその子会社が保有する議決権の数" paraphrase "当該銀行又はその子会社が保有する当該新規事業分野開拓会社等の議決権の数" en "number of voting rights held by the bank or its subsidiaries"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_当該銀行又はその子会社が保有する議決権の数»
-attribute [provision "17_2/12", term "処分していない議決権の数" paraphrase "までに処分しないとき" en "number of acquired voting rights not yet disposed of"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_処分していない議決権の数»
-attribute [provision "17_2/12", term "総株主等の議決権" en "number of voting rights of all shareholders, etc."] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_総株主等の議決権の数»
+attribute [provision "17_2/7/1", term "事業計画（法第十六条の二第一項第十三号の事業に係る計画をいう。）が作成されている" en "business plans (for business under Article 16-2(1)(xiii)) that have been prepared"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_第十三号の事業に係る計画»
+attribute [provision "17_2/7/1", term "銀行等による人的な又は財政上の支援その他の当該銀行等が行う事業の再生のための支援をその内容に含む" en "persons whose business revitalization support the plan includes"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業計画の内容に含まれる支援を行う者»
+attribute [provision "17_2/7/2", term "前項第九号イからトまでのいずれかに該当するものが関与して策定している" en "persons involved in formulating the business plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業計画の策定に関与した者»
+attribute [provision "17_2/8/1", term "投資事業有限責任組合であつて、次のいずれかに該当するものから出資を受けている" en "partnerships from which the company receives investment"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_出資を受けている組合»
+attribute [provision "17_2/8/1", term "無限責任組合員となる" en "general partners of the partnership (who become its general partner)"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_組合の無限責任組合員»
+attribute [provision "17_2/8/1/1", term "当該投資事業有限責任組合の組合員" en "partners of the investment limited partnership"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_組合の組合員»
+attribute [provision "17_2/8/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社" en "is a stock company established through the business under Article 22(1)(vi) of the REVIC Act"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_機構法第二十二条第一項第六号の業務により設立される株式会社である»
+attribute [provision "17_2/8/2", term "事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを目的とした会社" en "is a company whose purpose is business activities contributing to regional economic revitalization"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_地域経済の活性化に資する事業活動を行うことを目的とする»
+attribute [provision "17_2/8/2", term "事業計画を実施している" en "business plans the company is implementing"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_実施している第八項第二号の事業計画»
+attribute [provision "17_2/8", term "事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している" en "REVIC has been involved in preparing its business revitalization plan"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_事業の再生の計画の作成に機構が関与している»
+attribute [provision "17_2/9/1", term "当該会社の議決権が当該銀行又はその子会社により二回以上にわたり取得された" en "acquisitions of the company's voting rights by the bank or its subsidiaries"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_議決権の取得»
 attribute [provision "17_2/12", term "取得の日" en "date of acquisition"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_取得の日»
+attribute [provision "17_2/9/1", term "担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由" en "the manner (cause) of acquisition"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_取得の事由»
+attribute [provision "17_2/12", term "当該銀行又はその子会社が保有する当該新規事業分野開拓会社等の議決権の数" en "number of voting rights held by the bank or its subsidiaries"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_当該銀行又はその子会社が保有する議決権の数»
+attribute [provision "17_2/12", term "までに処分しない" en "number of acquired voting rights not disposed of by the reference date"] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_処分していない議決権の数»
+attribute [provision "17_2/12", term "総株主等の議決権" en "number of voting rights of all shareholders, etc."] «銀行法施行規則».«第十七条の二の事実».«第十七条の二_総株主等の議決権の数»
 
 
 /-! ## 当該銀行等（第一項第一号・第四項） -/
 
 /-- 第一項第一号: 当該銀行の子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）。 -/
-@[provision "17_2/1/1"]
+@[provision "17_2/1/1", term "その子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）" en "its subsidiaries (limited to companies listed in Article 16-2(1)(i) to (ii-2) and (vii) of the Act)"]
 def «第十七条の二第一項第一号_限られた子会社» (w : «第十七条の二の事実») («当該銀行» d : Ref «民法».«人») : Prop :=
   «子会社» w.«to子会社の事実» «当該銀行» d ∧
     («第十六条の二第一項第一号に掲げる会社» w.«to銀行の事実» d ∨
-      «長期信用銀行» w.«to子会社の範囲に関する事実» d ∨
-      «資金移動専門会社» w.«to子会社の範囲に関する事実» d ∨
-      «第十六条の二第一項第七号に掲げる会社» w.«to子会社の範囲に関する事実» d)
+      «長期信用銀行» w.«to第十六条の二の事実» d ∨
+      «資金移動専門会社» w.«to第十六条の二の事実» d ∨
+      «第十六条の二第一項第七号に掲げる会社» w.«to第十六条の二の事実» d)
 
 instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») :
     Decidable («第十七条の二第一項第一号_限られた子会社» w b d) := by
@@ -334,7 +354,7 @@ instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») :
 
 /-- 第四項第一号: 当該銀行の子会社等（法第十四条の二第二号に規定する子会社等をいい、当該銀行の子会社（法第十六条の二
 第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）を除く。）。 -/
-@[provision "17_2/4/1"]
+@[provision "17_2/4/1", term "当該銀行の子会社等（法第十四条の二第二号に規定する子会社等をいい、当該銀行の子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）を除く。）" en "the bank's subsidiaries, etc. (Article 14-2(ii)), excluding its limited subsidiaries"]
 def «第十七条の二第四項第一号の者» (w : «第十七条の二の事実») («当該銀行» d : Ref «民法».«人») : Prop :=
   «第十四条の二の子会社等» w.«to第十四条の二の銀行の事実» «当該銀行» d ∧
     ¬ «第十七条の二第一項第一号_限られた子会社» w «当該銀行» d
@@ -343,7 +363,7 @@ instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») : 
   unfold «第十七条の二第四項第一号の者»; infer_instance
 
 /-- 当該銀行を子会社とする銀行持株会社 h。 -/
-@[provision "17_2/4/2"]
+@[provision "17_2/4/2", term "当該銀行を子会社とする銀行持株会社" en "the bank holding company having the bank as its subsidiary"]
 def «第十七条の二_当該銀行を子会社とする銀行持株会社» (w : «第十七条の二の事実») («当該銀行» h : Ref «民法».«人») :
     Prop :=
   «銀行持株会社» w.«to持株会社の事実» h ∧ «子会社» w.«to子会社の事実» h «当該銀行»
@@ -354,7 +374,7 @@ instance (w : «第十七条の二の事実») (b h : Ref «民法».«人») :
 
 /-- 第四項第二号: 当該銀行を子会社とする銀行持株会社及びその子会社等（法第五十二条の二十五に規定する子会社等をいい、
 当該銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。）を除く。）。 -/
-@[provision "17_2/4/2"]
+@[provision "17_2/4/2", term "当該銀行を子会社とする銀行持株会社及びその子会社等（法第五十二条の二十五に規定する子会社等をいい、当該銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。）を除く。）" en "the bank holding company having the bank as its subsidiary and its subsidiaries, etc., excluding the bank and its subsidiaries, etc."]
 def «第十七条の二第四項第二号の者» (w : «第十七条の二の事実») («当該銀行» d : Ref «民法».«人») : Prop :=
   ∃ h ∈ w.«この状況の人», «第十七条の二_当該銀行を子会社とする銀行持株会社» w «当該銀行» h ∧
     (d = h ∨
@@ -366,7 +386,7 @@ instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») : 
 
 /-- 第四項: 法第十六条の二第一項第十一号に規定する内閣府令で定めるもの（当該銀行、その子会社その他これらに類する者）は、
 次に掲げるものとする。 -/
-@[provision "17_2/4", term "法第十六条の二第一項第十一号に規定する内閣府令で定めるもの" en "persons similar to the bank specified under Article 16-2(1)(xi) of the Act"]
+@[provision "17_2/4", term "法第十六条の二第一項第十一号に規定する内閣府令で定めるもの" en "persons specified by Cabinet Office Order under Article 16-2(1)(xi) of the Act"]
 def «第十七条の二第四項の者» (w : «第十七条の二の事実») («当該銀行» d : Ref «民法».«人») : Prop :=
   «第十七条の二第四項第一号の者» w «当該銀行» d ∨ «第十七条の二第四項第二号の者» w «当該銀行» d
 
@@ -375,7 +395,7 @@ instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») : 
 
 /-- 第一項第一号: 当該銀行、その子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）
 その他第四項各号に掲げる者（当該銀行等）。 -/
-@[provision "17_2/1/1", term "当該銀行等" en "the bank, etc."]
+@[provision "17_2/1/1", term "当該銀行、その子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他第四項各号に掲げる者（次項第二号及び第十五項第二号イにおいて「当該銀行等」という" en "the bank, etc."]
 def «第十七条の二_当該銀行等» (w : «第十七条の二の事実») («当該銀行» d : Ref «民法».«人») : Prop :=
   d = «当該銀行» ∨ «第十七条の二第一項第一号_限られた子会社» w «当該銀行» d ∨ «第十七条の二第四項の者» w «当該銀行» d
 
@@ -384,7 +404,7 @@ instance (w : «第十七条の二の事実») (b d : Ref «民法».«人») : 
 
 /-- 第一項第一号: 業務 u が、当該銀行等の営む業務のために営むもの（そのために営む相手があり、そのすべてが当該銀行等で
 ある。）。 -/
-@[provision "17_2/1/1"]
+@[provision "17_2/2/2", term "当該銀行等の営む業務のために営むもの" en "conducted for the business conducted by the bank, etc."]
 def «第十七条の二_当該銀行等の営む業務のために営む» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (u : Ref «業務») : Prop :=
   w.«第十七条の二_その営む業務のために営む者» u ≠ [] ∧
@@ -397,7 +417,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 /-- 第四項（法第十六条の二第一項第十一号括弧書）: 会社 c が、その営む従属業務（次条第一項の業務）を、当該銀行、その
 子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他これらに類する者として
 内閣府令で定めるもの（第四項各号に掲げる者）の営む業務のために営んでいる。 -/
-@[provision "17_2/4", defines «銀行法».«第十六条の二第一項第十一号に掲げる会社»]
+@[provision "17_2/4", term "法第十六条の二第一項第十一号に規定する内閣府令で定めるものは、次に掲げるものとする" en "the persons specified by Cabinet Office Order under Article 16-2(1)(xi) of the Act are those listed below", defines «銀行法».«第十六条の二第一項第十一号に掲げる会社»]
 def «第十七条の二第四項_銀行その他内閣府令で定めるものの営む業務のために営んでいる» (w : «第十七条の二の事実»)
     («当該銀行» c : Ref «民法».«人») : Prop :=
   ∀ u ∈ w.«第十七条の二_会社が営む業務» c,
@@ -413,81 +433,112 @@ instance (w : «第十七条の二の事実») (b c : Ref «民法».«人») :
 
 /-- 第一項第二号: 証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社、同項第四号に規定する証券仲介専門
 会社又は有価証券関連業を営む外国の会社）。d がそれに当たる。 -/
-@[provision "17_2/1/2", term "証券専門会社等" en "specialized securities companies, etc."]
-def «第十七条の二_証券専門会社等» (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社（第十七条の七の二及び第三十四条の二十二において「証券専門会社」という。）、同項第四号に規定する証券仲介専門会社（第十七条の七の二及び第三十四条の二十二において「証券仲介専門会社」という。）又は有価証券関連業を営む外国の会社をいう" en "specialized securities companies, etc."]
+def «第十七条の二_証券専門会社等» (x : «第十六条の二の事実») (d : Ref «民法».«人») : Prop :=
   «証券専門会社» x d ∨ «証券仲介専門会社» x d ∨ («外国の会社» x.«to人及び法人の事実» d ∧ «有価証券関連業を営む» x d)
 
-instance (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Decidable («第十七条の二_証券専門会社等» x d) := by
+instance (x : «第十六条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二_証券専門会社等» x d) := by
   unfold «第十七条の二_証券専門会社等»; infer_instance
 
 /-- 第一項第二号: 保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者又は保険業を営む外国の会社）。 -/
-@[provision "17_2/1/2", term "保険会社等" en "insurance companies, etc."]
-def «第十七条の二_保険会社等» (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者（以下「少額短期保険業者」という。）又は保険業を営む外国の会社をいう" en "insurance companies, etc."]
+def «第十七条の二_保険会社等» (x : «第十六条の二の事実») (d : Ref «民法».«人») : Prop :=
   «保険会社» x d ∨ «少額短期保険業者» x d ∨ («外国の会社» x.«to人及び法人の事実» d ∧ «保険業を営む» x d)
 
-instance (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Decidable («第十七条の二_保険会社等» x d) := by
+instance (x : «第十六条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二_保険会社等» x d) := by
   unfold «第十七条の二_保険会社等»; infer_instance
 
 /-- 第一項第二号: 信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営
 銀行又は信託業（信託業法第二条第一項）を営む外国の会社）。 -/
-@[provision "17_2/1/2", term "信託専門会社等" en "specialized trust companies, etc."]
-def «第十七条の二_信託専門会社等» (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営銀行（以下「信託兼営銀行」という。）又は信託業（信託業法第二条第一項に規定する信託業をいう。第三十四条の五第二項第二号及び第三十四条の六十三の二十六第二号において同じ。）を営む外国の会社をいう" en "specialized trust companies, etc."]
+def «第十七条の二_信託専門会社等» (x : «第十六条の二の事実») (d : Ref «民法».«人») : Prop :=
   «信託専門会社» x d ∨ «信託兼営銀行» x d ∨ («外国の会社» x.«to人及び法人の事実» d ∧ «信託業を営む» x d)
 
-instance (x : «子会社の範囲に関する事実») (d : Ref «民法».«人») : Decidable («第十七条の二_信託専門会社等» x d) := by
+instance (x : «第十六条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二_信託専門会社等» x d) := by
   unfold «第十七条の二_信託専門会社等»; infer_instance
 
 /-- 第一項第二号・第十五項第二号ロ: p（当該銀行又は持株会社）が証券専門会社等を子会社としていない。 -/
-@[provision "17_2/1/2"]
-def «第十七条の二_証券専門会社等を子会社としていない» (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "当該銀行が証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社（第十七条の七の二及び第三十四条の二十二において「証券専門会社」という。）、同項第四号に規定する証券仲介専門会社（第十七条の七の二及び第三十四条の二十二において「証券仲介専門会社」という。）又は有価証券関連業を営む外国の会社をいう。第十五項第二号ロ及び第三十四条の十六第十三項第二号ロにおいて同じ。）を子会社としていない" en "the bank does not have specialized securities companies, etc. as subsidiaries"]
+def «第十七条の二_証券専門会社等を子会社としていない» (x : «第十六条の二の事実») (p : Ref «民法».«人») : Prop :=
   ∀ d ∈ «子会社の一覧» x.«to子会社の事実» p, ¬ «第十七条の二_証券専門会社等» x d
 
-instance (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») :
+instance (x : «第十六条の二の事実») (p : Ref «民法».«人») :
     Decidable («第十七条の二_証券専門会社等を子会社としていない» x p) := by
   unfold «第十七条の二_証券専門会社等を子会社としていない»; infer_instance
 
 /-- 第一項第二号・第十五項第二号ロ: p が保険会社等を子会社としていない。 -/
-@[provision "17_2/1/2"]
-def «第十七条の二_保険会社等を子会社としていない» (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "当該銀行が保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者（以下「少額短期保険業者」という。）又は保険業を営む外国の会社をいう。以下同じ。）を子会社としていない" en "the bank does not have insurance companies, etc. as subsidiaries"]
+def «第十七条の二_保険会社等を子会社としていない» (x : «第十六条の二の事実») (p : Ref «民法».«人») : Prop :=
   ∀ d ∈ «子会社の一覧» x.«to子会社の事実» p, ¬ «第十七条の二_保険会社等» x d
 
-instance (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») :
+instance (x : «第十六条の二の事実») (p : Ref «民法».«人») :
     Decidable («第十七条の二_保険会社等を子会社としていない» x p) := by
   unfold «第十七条の二_保険会社等を子会社としていない»; infer_instance
 
 /-- 第一項第二号・第十五項第二号ロ: p が信託専門会社等を子会社としていない。 -/
-@[provision "17_2/1/2"]
-def «第十七条の二_信託専門会社等を子会社としていない» (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») : Prop :=
+@[provision "17_2/1/2", term "当該銀行が信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営銀行（以下「信託兼営銀行」という。）又は信託業（信託業法第二条第一項に規定する信託業をいう。第三十四条の五第二項第二号及び第三十四条の六十三の二十六第二号において同じ。）を営む外国の会社をいう。以下同じ。）を子会社としていない" en "the bank does not have specialized trust companies, etc. as subsidiaries"]
+def «第十七条の二_信託専門会社等を子会社としていない» (x : «第十六条の二の事実») (p : Ref «民法».«人») : Prop :=
   ∀ d ∈ «子会社の一覧» x.«to子会社の事実» p, ¬ «第十七条の二_信託専門会社等» x d
 
-instance (x : «子会社の範囲に関する事実») (p : Ref «民法».«人») :
+instance (x : «第十六条の二の事実») (p : Ref «民法».«人») :
     Decidable («第十七条の二_信託専門会社等を子会社としていない» x p) := by
   unfold «第十七条の二_信託専門会社等を子会社としていない»; infer_instance
 
-/-- 第一項第二号・第二項第三号・第三項第五号・第十五項第二号ロ: 次条第二項各号に掲げる業務から、p が証券専門会社等
-（`«証券専門会社等を除く»` のとき）・保険会社等・信託専門会社等を子会社としていない場合の業務を除いた業務（信託専門会社
-等については「信託兼営銀行である場合」`«信託の除外の例外»` を除く。）。 -/
-@[provision "17_2/1/2"]
-def «第十七条の二_子会社としていない場合の業務を除く» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
-    («証券専門会社等を除く» «信託の除外の例外» : Prop) [Decidable «証券専門会社等を除く»] [Decidable «信託の除外の例外»]
+/-- 第一項第二号（第二項第三号・第三項第五号も呼ぶ。）: 業務 u が、当該銀行 p が証券専門会社等を子会社としていない場合に
+除かれる業務（次条第二項第十九号から第二十三号までに掲げる業務）である。 -/
+@[provision "17_2/1/2", term "当該銀行が証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社（第十七条の七の二及び第三十四条の二十二において「証券専門会社」という。）、同項第四号に規定する証券仲介専門会社（第十七条の七の二及び第三十四条の二十二において「証券仲介専門会社」という。）又は有価証券関連業を営む外国の会社をいう。第十五項第二号ロ及び第三十四条の十六第十三項第二号ロにおいて同じ。）を子会社としていない場合にあつては次条第二項第十九号から第二十三号までに掲げる業務を" en "where the bank does not have a specialized securities company, etc. as a subsidiary, the businesses listed in items (xix) to (xxiii) of paragraph 2 of the following Article"]
+def «第十七条の二_証券専門会社等を子会社としていない場合に除かれる業務» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
     (u : Ref «業務») : Prop :=
-  «第十七条の三第二項の業務» w.«to第十七条の三の事実» u ∧
-    ¬ («証券専門会社等を除く» ∧ «第十七条の三第三項第一号の業務» w.«to第十七条の三の事実» u ∧
-      «第十七条の二_証券専門会社等を子会社としていない» w.«to子会社の範囲に関する事実» p) ∧
-    ¬ («第十七条の三第四項第一号の業務» w.«to第十七条の三の事実» u ∧
-      «第十七条の二_保険会社等を子会社としていない» w.«to子会社の範囲に関する事実» p) ∧
-    ¬ («第十七条の三第五項第一号の業務» w.«to第十七条の三の事実» u ∧
-      unless' («第十七条の二_信託専門会社等を子会社としていない» w.«to子会社の範囲に関する事実» p) «信託の除外の例外»)
+  «第十七条の三第三項第一号の業務» w.«to第十七条の三の事実» u ∧
+    «第十七条の二_証券専門会社等を子会社としていない» w.«to第十六条の二の事実» p
 
-instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (a b : Prop) [Decidable a] [Decidable b] (u : Ref «業務») :
-    Decidable («第十七条の二_子会社としていない場合の業務を除く» w p a b u) := by
+instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十七条の二_証券専門会社等を子会社としていない場合に除かれる業務» w p u) := by
+  unfold «第十七条の二_証券専門会社等を子会社としていない場合に除かれる業務»; infer_instance
+
+/-- 第一項第二号（第二項第三号・第三項第五号・第十五項第二号ロも呼ぶ。）: 業務 u が、当該銀行 p が保険会社等を子会社として
+いない場合に除かれる業務（次条第二項第二十四号から第三十四号までに掲げる業務）である。 -/
+@[provision "17_2/1/2", term "当該銀行が保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者（以下「少額短期保険業者」という。）又は保険業を営む外国の会社をいう。以下同じ。）を子会社としていない場合にあつては次条第二項第二十四号から第三十四号までに掲げる業務を" en "where the bank does not have an insurance company, etc. as a subsidiary, the businesses listed in items (xxiv) to (xxxiv) of paragraph 2 of the following Article"]
+def «第十七条の二_保険会社等を子会社としていない場合に除かれる業務» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  «第十七条の三第四項第一号の業務» w.«to第十七条の三の事実» u ∧
+    «第十七条の二_保険会社等を子会社としていない» w.«to第十六条の二の事実» p
+
+instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十七条の二_保険会社等を子会社としていない場合に除かれる業務» w p u) := by
+  unfold «第十七条の二_保険会社等を子会社としていない場合に除かれる業務»; infer_instance
+
+/-- 第一項第二号（第二項第三号・第三項第五号も呼ぶ。）: 業務 u が、当該銀行 p が信託専門会社等を子会社としていない場合
+（当該銀行が信託兼営銀行である場合を除く。）に除かれる業務（次条第二項第三十五号から第三十七号までに掲げる業務）である。 -/
+@[provision "17_2/1/2", term "当該銀行が信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営銀行（以下「信託兼営銀行」という。）又は信託業（信託業法第二条第一項に規定する信託業をいう。第三十四条の五第二項第二号及び第三十四条の六十三の二十六第二号において同じ。）を営む外国の会社をいう。以下同じ。）を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては次条第二項第三十五号から第三十七号までに掲げる業務を" en "where the bank does not have a specialized trust company, etc. as a subsidiary (except where the bank is a trust bank), the businesses listed in items (xxxv) to (xxxvii) of paragraph 2 of the following Article"]
+def «第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  «第十七条の三第五項第一号の業務» w.«to第十七条の三の事実» u ∧
+    unless' («第十七条の二_信託専門会社等を子会社としていない» w.«to第十六条の二の事実» p)
+      («当該銀行が信託兼営銀行である» w.«to第十六条の二の事実» p)
+
+instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務» w p u) := by
+  unfold «第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務»; infer_instance
+
+/-- 第一項第二号: 業務 u が、当該銀行 p について除かれる業務（証券専門会社等・保険会社等・信託専門会社等を子会社として
+いない場合のそれぞれの業務）のいずれにも当たらない。 -/
+@[provision "17_2/1/2", term "当該銀行が証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社（第十七条の七の二及び第三十四条の二十二において「証券専門会社」という。）、同項第四号に規定する証券仲介専門会社（第十七条の七の二及び第三十四条の二十二において「証券仲介専門会社」という。）又は有価証券関連業を営む外国の会社をいう。第十五項第二号ロ及び第三十四条の十六第十三項第二号ロにおいて同じ。）を子会社としていない場合にあつては次条第二項第十九号から第二十三号までに掲げる業務を、当該銀行が保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者（以下「少額短期保険業者」という。）又は保険業を営む外国の会社をいう。以下同じ。）を子会社としていない場合にあつては次条第二項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営銀行（以下「信託兼営銀行」という。）又は信託業（信託業法第二条第一項に規定する信託業をいう。第三十四条の五第二項第二号及び第三十四条の六十三の二十六第二号において同じ。）を営む外国の会社をいう。以下同じ。）を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては次条第二項第三十五号から第三十七号までに掲げる業務を、それぞれ除く" en "excluding, respectively, the businesses listed for the cases where the bank does not have those companies as subsidiaries"]
+def «第十七条の二_子会社としていない場合の業務を除く» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  ¬ «第十七条の二_証券専門会社等を子会社としていない場合に除かれる業務» w p u ∧
+    ¬ «第十七条の二_保険会社等を子会社としていない場合に除かれる業務» w p u ∧
+    ¬ «第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務» w p u
+
+instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十七条の二_子会社としていない場合の業務を除く» w p u) := by
   unfold «第十七条の二_子会社としていない場合の業務を除く»; infer_instance
 
 
 /-! ## 第一項（資金移動専門会社の業務） -/
 
 /-- 第一項第一号: 次条第一項各号に掲げる業務であつて、当該銀行等の営む業務のために営むもの。 -/
-@[provision "17_2/1/1"]
+@[provision "17_2/1/1", term "次条第一項各号に掲げる業務であつて、当該銀行、その子会社（法第十六条の二第一項第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他第四項各号に掲げる者（次項第二号及び第十五項第二号イにおいて「当該銀行等」という。）の営む業務のために営むもの" en "businesses listed in the items of paragraph 1 of the following Article that are conducted for the business of the bank, etc."]
 def «第十七条の二第一項第一号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
   «第十七条の三第一項の業務» w.«to第十七条の三の事実» u ∧ «第十七条の二_当該銀行等の営む業務のために営む» w «当該銀行» u
 
@@ -499,18 +550,17 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 から第二十三号までに掲げる業務を、保険会社等を子会社としていない場合にあつては同項第二十四号から第三十四号までに掲げる
 業務を、信託専門会社等を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては同項第三十五号から
 第三十七号までに掲げる業務を、それぞれ除く。）。 -/
-@[provision "17_2/1/2"]
+@[provision "17_2/1/2", term "次条第二項各号に掲げる業務（当該銀行が証券専門会社等（法第十六条の二第一項第三号に規定する証券専門会社（第十七条の七の二及び第三十四条の二十二において「証券専門会社」という。）、同項第四号に規定する証券仲介専門会社（第十七条の七の二及び第三十四条の二十二において「証券仲介専門会社」という。）又は有価証券関連業を営む外国の会社をいう。第十五項第二号ロ及び第三十四条の十六第十三項第二号ロにおいて同じ。）を子会社としていない場合にあつては次条第二項第十九号から第二十三号までに掲げる業務を、当該銀行が保険会社等（保険会社、保険業法第二条第十八項に規定する少額短期保険業者（以下「少額短期保険業者」という。）又は保険業を営む外国の会社をいう。以下同じ。）を子会社としていない場合にあつては次条第二項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等（法第十六条の二第一項第六号に規定する信託専門会社、同項第十一号ロに規定する信託兼営銀行（以下「信託兼営銀行」という。）又は信託業（信託業法第二条第一項に規定する信託業をいう。第三十四条の五第二項第二号及び第三十四条の六十三の二十六第二号において同じ。）を営む外国の会社をいう。以下同じ。）を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては次条第二項第三十五号から第三十七号までに掲げる業務を、それぞれ除く。）" en "businesses listed in the items of paragraph 2 of the following Article, with the stated exclusions"]
 def «第十七条の二第一項第二号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
-  «第十七条の二_子会社としていない場合の業務を除く» w «当該銀行» True
-    («当該銀行が信託兼営銀行である» w.«to子会社の範囲に関する事実» «当該銀行») u
+  «第十七条の三第二項の業務» w.«to第十七条の三の事実» u ∧
+    «第十七条の二_子会社としていない場合の業務を除く» w «当該銀行» u
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第十七条の二第一項第二号の業務» w b u) := by
   unfold «第十七条の二第一項第二号の業務»; infer_instance
 
 /-- 第一項: 法第十六条の二第一項第二号の二に規定する内閣府令で定める業務は、次に掲げるものとする。 -/
-@[provision "17_2/1", term "法第十六条の二第一項第二号の二に規定する内閣府令で定める業務"
-    en "business specified under Article 16-2(1)(ii-2) of the Act", defines «銀行法».«資金移動専門会社»]
+@[provision "17_2/1", term "法第十六条の二第一項第二号の二に規定する内閣府令で定める業務は、次に掲げるものとする" en "the businesses specified by Cabinet Office Order under Article 16-2(1)(ii-2) of the Act are those listed below", defines «銀行法».«資金移動専門会社»]
 def «第十七条の二第一項の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
   «第十七条の二第一項第一号の業務» w «当該銀行» u ∨ «第十七条の二第一項第二号の業務» w «当該銀行» u
 
@@ -523,10 +573,10 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-- 第二項: 取引が、第十三条の二の三第一項第三号に掲げるもののうち同項第一号に係る部分（商品デリバティブ取引を成立
 させる権利を付与する取引）である。 -/
-@[provision "17_2/2"]
+@[provision "17_2/2", term "同項第一号に係る部分に限る" en "limited to the part relating to item 1 of that paragraph"]
 def «第十七条の二第二項_第一号に係る第十三条の二の三第一項第三号の取引» (w : «第十七条の二の事実») (t : Ref «取引») :
     Prop :=
-  w.«第十三条の二の三_取引の類型» t = .«原取引を成立させる権利を付与する取引» ∧
+  w.«第十三条の二の三_権利を付与し対価を支払うことを約する取引である» t = true ∧
     «第十三条の二の三_商品デリバティブ取引» w.«to第十三条の二の三の事実» (w.«第十三条の二の三_成立させることができる取引» t)
 
 instance (w : «第十七条の二の事実») (t : Ref «取引») :
@@ -534,10 +584,10 @@ instance (w : «第十七条の二の事実») (t : Ref «取引») :
   unfold «第十七条の二第二項_第一号に係る第十三条の二の三第一項第三号の取引»; infer_instance
 
 /-- 第二項: 第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるもの。 -/
-@[provision "17_2/2"]
+@[provision "17_2/2", term "第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるもの" en "those listed in Article 13-2-3(1)(i) and (iii) (limited to the part relating to item (i))"]
 def «第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» (w : «第十七条の二の事実»)
     (t : Ref «取引») : Prop :=
-  «第十三条の二の三第一項第一号の取引» w.«to第十三条の二の三の事実» t ∨
+  «第十三条の二の三_商品デリバティブ取引» w.«to第十三条の二の三の事実» t ∨
     («第十三条の二の三第一項第三号の取引» w.«to第十三条の二の三の事実» t ∧
       «第十七条の二第二項_第一号に係る第十三条の二の三第一項第三号の取引» w t)
 
@@ -545,100 +595,62 @@ instance (w : «第十七条の二の事実») (t : Ref «取引») :
     Decidable («第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» w t) := by
   unfold «第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの»; infer_instance
 
-/-- 第二項本文: 金融商品取引法第三十五条第二項第一号に掲げる業務の内容が、第十三条の二の三第一項第一号及び第三号（同項
-第一号に係る部分に限る。）に掲げるもの又は商品市場における取引等の委託を受ける業務である。 -/
-@[provision "17_2/2"]
-def «第十七条の二第二項_第三十五条第二項第一号の業務の限定» (w : «第十七条の二の事実»)
-    (k : «第十七条の二_第三十五条第二項第一号の業務の内容») : Prop :=
-  match k with
-  | .«取引» t => «第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» w t
-  | .«商品市場における取引等の委託を受ける業務» => True
-
-instance (w : «第十七条の二の事実») (k : «第十七条の二_第三十五条第二項第一号の業務の内容») :
-    Decidable («第十七条の二第二項_第三十五条第二項第一号の業務の限定» w k) := by
-  unfold «第十七条の二第二項_第三十五条第二項第一号の業務の限定»; split <;> infer_instance
-
-/-- 第二項本文: 記述 d が、金融商品取引法第三十五条第一項第一号から第十号まで、第十三号、第十六号及び第十七号に掲げる
-行為を行う業務又は同条第二項第一号から第三号までに掲げる業務（第一号・第二号の業務にあつては限定がある。）に当たる。 -/
-@[provision "17_2/2"]
-def «第十七条の二第二項本文の記述» (w : «第十七条の二の事実») (d : «第十七条の二_業務の記述») : Prop :=
-  match d with
-  | .«金融商品取引法第三十五条第一項の行為» n => n ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 16, 17]
-  | .«金融商品取引法第三十五条第二項第一号の業務» k => «第十七条の二第二項_第三十五条第二項第一号の業務の限定» w k
-  | .«金融商品取引法第三十五条第二項第二号の業務» t =>
-      «第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» w t
-  | .«金融商品取引法第三十五条第二項第三号の業務» => True
-  | _ => False
-
-instance (w : «第十七条の二の事実») (d : «第十七条の二_業務の記述») : Decidable («第十七条の二第二項本文の記述» w d) := by
-  unfold «第十七条の二第二項本文の記述»; split <;> infer_instance
-
 /-- 第二項本文: 金融商品取引法第三十五条第一項第一号から第十号まで、第十三号、第十六号及び第十七号に掲げる行為を行う
 業務並びに同条第二項第一号から第三号までに掲げる業務（限定付き）。 -/
-@[provision "17_2/2"]
+@[provision "17_2/2", term "金融商品取引法第三十五条第一項第一号から第十号まで、第十三号、第十六号及び第十七号に掲げる行為を行う業務並びに同条第二項第一号から第三号までに掲げる業務（同項第一号に掲げる業務にあつては、第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるもの並びに商品先物取引法第二条第二十一項に規定する商品市場における取引等の委託を受ける業務に限り、金融商品取引法第三十五条第二項第二号に掲げる業務にあつては、第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるものに限る。）" en "businesses of performing the acts in FIEA Article 35(1)(i)-(x), (xiii), (xvi) and (xvii) and the businesses in Article 35(2)(i)-(iii) (with the stated limits)"]
 def «第十七条の二第二項本文の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  ∃ d ∈ w.«第十七条の二_業務が該当する本条の記述» u, «第十七条の二第二項本文の記述» w d
+  (w.«第十七条の二_業務が該当する本条の記述» u).any (fun d => match d with
+    | .«金融商品取引法第三十五条第一項の行為» n => decide (n ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 16, 17])
+    | .«金融商品取引法第三十五条第二項第一号の業務» t =>
+        decide («第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» w t)
+    | .«商品市場における取引等の委託を受ける業務» => true
+    | .«金融商品取引法第三十五条第二項第二号の業務» t =>
+        decide («第十七条の二第二項_第十三条の二の三第一項第一号及び第三号に掲げるもの» w t)
+    | .«金融商品取引法第三十五条第二項第三号の業務» => true
+    | _ => false) = true
 
 instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第二項本文の業務» w u) := by
   unfold «第十七条の二第二項本文の業務»; infer_instance
 
-/-- 第二項第一号: 記述 d が、金融商品取引法第二条第八項第七号及び第十一号から第十七号までに掲げる行為（同項第十二号、
-第十四号及び第十五号に掲げる行為にあつては、暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行うものを
-除く。）又は金融商品取引法施行令第一条の十二各号に掲げる行為を行う業務に当たる。 -/
-@[provision "17_2/2/1"]
-def «第十七条の二第二項第一号の記述» (d : «第十七条の二_業務の記述») : Prop :=
-  match d with
-  | .«金融商品取引法第二条第八項の行為» n b =>
-      n ∈ [7, 11, 12, 13, 14, 15, 16, 17] ∧ (n ∈ [12, 14, 15] → b = false)
-  | .«金融商品取引法施行令第一条の十二の行為» _ => True
-  | _ => False
-
-instance (d : «第十七条の二_業務の記述») : Decidable («第十七条の二第二項第一号の記述» d) := by
-  unfold «第十七条の二第二項第一号の記述»; split <;> infer_instance
-
-/-- 第二項第一号に掲げる業務。 -/
-@[provision "17_2/2/1"]
+/-- 第二項第一号: 金融商品取引法第二条第八項第七号及び第十一号から第十七号までに掲げる行為（同項第十二号、第十四号及び
+第十五号に掲げる行為にあつては、暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行うものを除く。）並びに
+金融商品取引法施行令第一条の十二各号に掲げる行為を行う業務。 -/
+@[provision "17_2/2/1", term "金融商品取引法第二条第八項第七号及び第十一号から第十七号までに掲げる行為（同項第十二号、第十四号及び第十五号に掲げる行為にあつては、暗号等資産の価値等（暗号等資産の価値、暗号等資産関連オプション（同法第百八十五条の二十三第一項に規定する暗号等資産関連オプションをいう。）の対価の額又は暗号等資産関連金融指標の動向をいう。次項第一号並びに次条第二項第四号及び第十四号において同じ。）の分析に基づく投資判断（同法第二条第八項第十一号ロに規定する投資判断をいう。次項第一号並びに次条第二項第四号及び第十四号において同じ。）に基づいて財産の運用を行うものを除く。）並びに金融商品取引法施行令第一条の十二各号に掲げる行為を行う業務" en "business of performing the acts in FIEA Article 2(8)(vii) and (xi)-(xvii) (with the stated exclusion) and Order Article 1-12"]
 def «第十七条の二第二項第一号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  ∃ d ∈ w.«第十七条の二_業務が該当する本条の記述» u, «第十七条の二第二項第一号の記述» d
+  (w.«第十七条の二_業務が該当する本条の記述» u).any (fun d => match d with
+    | .«金融商品取引法第二条第八項の行為» n =>
+        decide (n ∈ [7, 11, 12, 13, 14, 15, 16, 17] ∧
+          (n ∈ [12, 14, 15] → w.«第十七条の二_暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う» u = false))
+    | .«金融商品取引法施行令第一条の十二の行為» _ => true
+    | _ => false) = true
 
 instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第二項第一号の業務» w u) := by
   unfold «第十七条の二第二項第一号の業務»; infer_instance
 
-/-- 第二項第二号: 次条第一項第一号から第二十五号まで（第二十三号を除く。）に掲げる業務。 -/
-@[provision "17_2/2/2"]
-def «第十七条の二_次条第一項第一号から第二十五号まで（第二十三号を除く。）の業務» (w : «第十七条の三の事実»)
-    (u : Ref «業務») : Prop :=
-  «第十七条の三第一項第一号の業務» w u ∨ «第十七条の三第一項第二号の業務» w u ∨
-  «第十七条の三第一項第三号の業務» w u ∨ «第十七条の三第一項第四号の業務» w u ∨
-  «第十七条の三第一項第五号の業務» w u ∨ «第十七条の三第一項第六号の業務» w u ∨
-  «第十七条の三第一項第七号の業務» w u ∨ «第十七条の三第一項第八号の業務» w u ∨
-  «第十七条の三第一項第九号の業務» w u ∨ «第十七条の三第一項第十号の業務» w u ∨
-  «第十七条の三第一項第十一号の業務» w u ∨ «第十七条の三第一項第十二号の業務» w u ∨
-  «第十七条の三第一項第十三号の業務» w u ∨ «第十七条の三第一項第十四号の業務» w u ∨
-  «第十七条の三第一項第十五号の業務» w u ∨ «第十七条の三第一項第十六号の業務» w u ∨
-  «第十七条の三第一項第十七号の業務» w u ∨ «第十七条の三第一項第十八号の業務» w u ∨
-  «第十七条の三第一項第十九号の業務» w u ∨ «第十七条の三第一項第二十号の業務» w u ∨
-  «第十七条の三第一項第二十一号の業務» w u ∨ «第十七条の三第一項第二十二号の業務» w u ∨
-  «第十七条の三第一項第二十四号の業務» w u ∨ «第十七条の三第一項第二十五号の業務» w u
-
-instance (w : «第十七条の三の事実») (u : Ref «業務») :
-    Decidable («第十七条の二_次条第一項第一号から第二十五号まで（第二十三号を除く。）の業務» w u) := by
-  unfold «第十七条の二_次条第一項第一号から第二十五号まで（第二十三号を除く。）の業務»; infer_instance
-
 /-- 第二項第二号: 次条第一項各号（第二十三号を除く。）に掲げる業務（同項第二十六号の附帯する業務にあつては、第二十三号
 以外の各号に掲げる業務に附帯するもの）。 -/
-@[provision "17_2/2/2"]
+@[provision "17_2/2/2", term "次条第一項各号（第二十三号を除く。）に掲げる業務" en "businesses listed in the items of paragraph 1 of the following Article (excluding item 23)"]
 def «第十七条の二_次条第一項各号（第二十三号を除く。）の業務» (w : «第十七条の三の事実») (u : Ref «業務») : Prop :=
-  «第十七条の二_次条第一項第一号から第二十五号まで（第二十三号を除く。）の業務» w u ∨
-    ∃ m ∈ «第十七条の三_附帯の対象となる業務» w u,
-      «第十七条の二_次条第一項第一号から第二十五号まで（第二十三号を除く。）の業務» w m
+  ∃ v ∈ u :: «第十七条の三_附帯の対象となる業務» w u,
+    «第十七条の三第一項第一号の業務» w v ∨ «第十七条の三第一項第二号の業務» w v ∨
+    «第十七条の三第一項第三号の業務» w v ∨ «第十七条の三第一項第四号の業務» w v ∨
+    «第十七条の三第一項第五号の業務» w v ∨ «第十七条の三第一項第六号の業務» w v ∨
+    «第十七条の三第一項第七号の業務» w v ∨ «第十七条の三第一項第八号の業務» w v ∨
+    «第十七条の三第一項第九号の業務» w v ∨ «第十七条の三第一項第十号の業務» w v ∨
+    «第十七条の三第一項第十一号の業務» w v ∨ «第十七条の三第一項第十二号の業務» w v ∨
+    «第十七条の三第一項第十三号の業務» w v ∨ «第十七条の三第一項第十四号の業務» w v ∨
+    «第十七条の三第一項第十五号の業務» w v ∨ «第十七条の三第一項第十六号の業務» w v ∨
+    «第十七条の三第一項第十七号の業務» w v ∨ «第十七条の三第一項第十八号の業務» w v ∨
+    «第十七条の三第一項第十九号の業務» w v ∨ «第十七条の三第一項第二十号の業務» w v ∨
+    «第十七条の三第一項第二十一号の業務» w v ∨ «第十七条の三第一項第二十二号の業務» w v ∨
+    «第十七条の三第一項第二十四号の業務» w v ∨ «第十七条の三第一項第二十五号の業務» w v
 
 instance (w : «第十七条の三の事実») (u : Ref «業務») :
     Decidable («第十七条の二_次条第一項各号（第二十三号を除く。）の業務» w u) := by
   unfold «第十七条の二_次条第一項各号（第二十三号を除く。）の業務»; infer_instance
 
 /-- 第二項第二号: 次条第一項各号（第二十三号を除く。）に掲げる業務であつて、当該銀行等の営む業務のために営むもの。 -/
-@[provision "17_2/2/2"]
+@[provision "17_2/2/2", term "次条第一項各号（第二十三号を除く。）に掲げる業務であつて、当該銀行等の営む業務のために営むもの" en "such businesses conducted for the business of the bank, etc."]
 def «第十七条の二第二項第二号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
   «第十七条の二_次条第一項各号（第二十三号を除く。）の業務» w.«to第十七条の三の事実» u ∧
     «第十七条の二_当該銀行等の営む業務のために営む» w «当該銀行» u
@@ -651,10 +663,11 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 していない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等を子会社としていない
 場合（当該銀行が信託兼営銀行である場合を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ
 除く。）。 -/
-@[provision "17_2/2/3"]
+@[provision "17_2/2/3", term "次条第二項各号に掲げる業務（第一号に掲げる業務に該当するものを除き、当該銀行が保険会社等を子会社としていない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ除く。）" en "businesses listed in the items of paragraph 2 of the following Article, with the stated exclusions"]
 def «第十七条の二第二項第三号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
-  «第十七条の二_子会社としていない場合の業務を除く» w «当該銀行» False
-    («当該銀行が信託兼営銀行である» w.«to子会社の範囲に関する事実» «当該銀行») u ∧
+  «第十七条の三第二項の業務» w.«to第十七条の三の事実» u ∧
+    ¬ «第十七条の二_保険会社等を子会社としていない場合に除かれる業務» w «当該銀行» u ∧
+    ¬ «第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務» w «当該銀行» u ∧
     ¬ «第十七条の二第二項第一号の業務» w u
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
@@ -663,8 +676,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-- 第二項: 法第十六条の二第一項第三号に規定する内閣府令で定める業務は、本文の業務のほか、第一号から第三号までに掲げる
 ものとする。 -/
-@[provision "17_2/2", term "法第十六条の二第一項第三号に規定する内閣府令で定める業務"
-    en "business specified under Article 16-2(1)(iii) of the Act", defines «銀行法».«証券専門会社»]
+@[provision "17_2/2", term "法第十六条の二第一項第三号に規定する内閣府令で定める業務は、金融商品取引法第三十五条第一項第一号から第十号まで、第十三号、第十六号及び第十七号に掲げる行為を行う業務並びに同条第二項第一号から第三号までに掲げる業務（同項第一号に掲げる業務にあつては、第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるもの並びに商品先物取引法第二条第二十一項に規定する商品市場における取引等の委託を受ける業務に限り、金融商品取引法第三十五条第二項第二号に掲げる業務にあつては、第十三条の二の三第一項第一号及び第三号（同項第一号に係る部分に限る。）に掲げるものに限る。）のほか、次に掲げるものとする" en "the businesses specified by Cabinet Office Order under Article 16-2(1)(iii) of the Act", defines «銀行法».«証券専門会社»]
 def «第十七条の二第二項の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
   «第十七条の二第二項本文の業務» w u ∨ «第十七条の二第二項第一号の業務» w u ∨
     «第十七条の二第二項第二号の業務» w «当該銀行» u ∨ «第十七条の二第二項第三号の業務» w «当該銀行» u
@@ -676,67 +688,38 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-! ## 第三項（証券仲介専門会社等の業務） -/
 
-/-- 第三項本文: 記述 d が、金融商品取引法第三十五条第一項第十号及び第十三号に掲げる行為を行う業務又は同条第二項第一号
-から第三号までに掲げる業務に当たる。 -/
-@[provision "17_2/3"]
-def «第十七条の二第三項本文の記述» (d : «第十七条の二_業務の記述») : Prop :=
-  match d with
-  | .«金融商品取引法第三十五条第一項の行為» n => n = 10 ∨ n = 13
-  | .«金融商品取引法第三十五条第二項第一号の業務» _ => True
-  | .«金融商品取引法第三十五条第二項第二号の業務» _ => True
-  | .«金融商品取引法第三十五条第二項第三号の業務» => True
-  | _ => False
-
-instance (d : «第十七条の二_業務の記述») : Decidable («第十七条の二第三項本文の記述» d) := by
-  unfold «第十七条の二第三項本文の記述»; split <;> infer_instance
-
-/-- 第三項本文の業務。 -/
-@[provision "17_2/3"]
+/-- 第三項本文: 金融商品取引法第三十五条第一項第十号及び第十三号に掲げる行為を行う業務並びに同条第二項第一号から第三号
+までに掲げる業務。 -/
+@[provision "17_2/3", term "金融商品取引法第三十五条第一項第十号及び第十三号に掲げる行為を行う業務並びに同条第二項第一号から第三号までに掲げる業務" en "businesses of performing the acts in FIEA Article 35(1)(x) and (xiii) and the businesses in Article 35(2)(i)-(iii)"]
 def «第十七条の二第三項本文の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  ∃ d ∈ w.«第十七条の二_業務が該当する本条の記述» u, «第十七条の二第三項本文の記述» d
+  (w.«第十七条の二_業務が該当する本条の記述» u).any (fun d => match d with
+    | .«金融商品取引法第三十五条第一項の行為» n => decide (n = 10 ∨ n = 13)
+    | .«金融商品取引法第三十五条第二項第一号の業務» _ => true
+    | .«商品市場における取引等の委託を受ける業務» => true
+    | .«金融商品取引法第三十五条第二項第二号の業務» _ => true
+    | .«金融商品取引法第三十五条第二項第三号の業務» => true
+    | _ => false) = true
 
 instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第三項本文の業務» w u) := by
   unfold «第十七条の二第三項本文の業務»; infer_instance
 
-/-- 第三項第一号: 記述 d が、金融商品取引法第二条第八項第十一号、第十二号及び第十四号に掲げる行為（同項第十二号及び
-第十四号に掲げる行為にあつては、暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行うものを除く。）又は
-金融商品取引法施行令第一条の十二第一号に掲げる行為を行う業務に当たる。 -/
-@[provision "17_2/3/1"]
-def «第十七条の二第三項第一号の記述» (d : «第十七条の二_業務の記述») : Prop :=
-  match d with
-  | .«金融商品取引法第二条第八項の行為» n b => n = 11 ∨ ((n = 12 ∨ n = 14) ∧ b = false)
-  | .«金融商品取引法施行令第一条の十二の行為» n => n = 1
-  | _ => False
-
-instance (d : «第十七条の二_業務の記述») : Decidable («第十七条の二第三項第一号の記述» d) := by
-  unfold «第十七条の二第三項第一号の記述»; split <;> infer_instance
-
-/-- 第三項第一号に掲げる業務。 -/
-@[provision "17_2/3/1"]
+/-- 第三項第一号: 金融商品取引法第二条第八項第十一号、第十二号及び第十四号に掲げる行為（同項第十二号及び第十四号に掲げる
+行為にあつては、暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行うものを除く。）並びに金融商品取引法
+施行令第一条の十二第一号に掲げる行為を行う業務。 -/
+@[provision "17_2/3/1", term "金融商品取引法第二条第八項第十一号、第十二号及び第十四号に掲げる行為（同項第十二号及び第十四号に掲げる行為にあつては、暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行うものを除く。）並びに金融商品取引法施行令第一条の十二第一号に掲げる行為を行う業務" en "business of performing the acts in FIEA Article 2(8)(xi), (xii) and (xiv) (with the stated exclusion) and Order Article 1-12(i)"]
 def «第十七条の二第三項第一号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  ∃ d ∈ w.«第十七条の二_業務が該当する本条の記述» u, «第十七条の二第三項第一号の記述» d
+  (w.«第十七条の二_業務が該当する本条の記述» u).any (fun d => match d with
+    | .«金融商品取引法第二条第八項の行為» n =>
+        decide (n = 11 ∨ ((n = 12 ∨ n = 14) ∧
+          w.«第十七条の二_暗号等資産の価値等の分析に基づく投資判断に基づいて財産の運用を行う» u = false))
+    | .«金融商品取引法施行令第一条の十二の行為» n => decide (n = 1)
+    | _ => false) = true
 
 instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第三項第一号の業務» w u) := by
   unfold «第十七条の二第三項第一号の業務»; infer_instance
 
-/-- 第三項第二号: 累積投資契約（金融商品取引法第三十五条第一項第七号に規定する累積投資契約）の締結の媒介。 -/
-@[provision "17_2/3/2"]
-def «第十七条の二第三項第二号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  .«累積投資契約の締結の媒介» ∈ w.«第十七条の二_業務が該当する本条の記述» u
-
-instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第三項第二号の業務» w u) := by
-  unfold «第十七条の二第三項第二号の業務»; infer_instance
-
-/-- 第三項第三号: 金融商品取引法第三十五条第一項第一号に規定する有価証券の貸借の媒介。 -/
-@[provision "17_2/3/3"]
-def «第十七条の二第三項第三号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  .«有価証券の貸借の媒介» ∈ w.«第十七条の二_業務が該当する本条の記述» u
-
-instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第三項第三号の業務» w u) := by
-  unfold «第十七条の二第三項第三号の業務»; infer_instance
-
 /-- 第三項第四号: 前項第二号に掲げる業務。 -/
-@[provision "17_2/3/4"]
+@[provision "17_2/3/4", term "前項第二号に掲げる業務" en "the businesses listed in item 2 of the preceding paragraph"]
 def «第十七条の二第三項第四号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
   «第十七条の二第二項第二号の業務» w «当該銀行» u
 
@@ -748,10 +731,11 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 していない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等を子会社としていない
 場合（当該銀行が信託兼営銀行である場合を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ
 除く。）。 -/
-@[provision "17_2/3/5"]
+@[provision "17_2/3/5", term "次条第二項各号に掲げる業務（第一号に掲げる業務に該当するものを除き、当該銀行が保険会社等を子会社としていない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、当該銀行が信託専門会社等を子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ除く。）" en "businesses listed in the items of paragraph 2 of the following Article, with the stated exclusions"]
 def «第十七条の二第三項第五号の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
-  «第十七条の二_子会社としていない場合の業務を除く» w «当該銀行» False
-    («当該銀行が信託兼営銀行である» w.«to子会社の範囲に関する事実» «当該銀行») u ∧
+  «第十七条の三第二項の業務» w.«to第十七条の三の事実» u ∧
+    ¬ «第十七条の二_保険会社等を子会社としていない場合に除かれる業務» w «当該銀行» u ∧
+    ¬ «第十七条の二_信託専門会社等を子会社としていない場合に除かれる業務» w «当該銀行» u ∧
     ¬ «第十七条の二第三項第一号の業務» w u
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
@@ -760,11 +744,11 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-- 第三項: 法第十六条の二第一項第四号及び第四号の二に規定する内閣府令で定める業務は、本文の業務のほか、第一号から
 第五号までに掲げる業務とする。 -/
-@[provision "17_2/3", term "法第十六条の二第一項第四号及び第四号の二に規定する内閣府令で定める業務"
-    en "business specified under Article 16-2(1)(iv) and (iv-2) of the Act", defines «銀行法».«証券仲介専門会社», «銀行法».«第十六条の二第一項第四号の二に掲げる会社»]
+@[provision "17_2/3", term "法第十六条の二第一項第四号及び第四号の二に規定する内閣府令で定める業務は、金融商品取引法第三十五条第一項第十号及び第十三号に掲げる行為を行う業務並びに同条第二項第一号から第三号までに掲げる業務のほか、次に掲げる業務とする" en "the businesses specified by Cabinet Office Order under Article 16-2(1)(iv) and (iv-2) of the Act", defines «銀行法».«証券仲介専門会社», «銀行法».«第十六条の二第一項第四号の二に掲げる会社»]
 def «第十七条の二第三項の業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») : Prop :=
-  «第十七条の二第三項本文の業務» w u ∨ «第十七条の二第三項第一号の業務» w u ∨ «第十七条の二第三項第二号の業務» w u ∨
-    «第十七条の二第三項第三号の業務» w u ∨ «第十七条の二第三項第四号の業務» w «当該銀行» u ∨
+  «第十七条の二第三項本文の業務» w u ∨ «第十七条の二第三項第一号の業務» w u ∨
+    .«累積投資契約の締結の媒介» ∈ w.«第十七条の二_業務が該当する本条の記述» u ∨
+    .«有価証券の貸借の媒介» ∈ w.«第十七条の二_業務が該当する本条の記述» u ∨ «第十七条の二第三項第四号の業務» w «当該銀行» u ∨
     «第十七条の二第三項第五号の業務» w «当該銀行» u
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
@@ -775,7 +759,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-- 第五項: 上場会社等（金融商品取引所に上場されている株式又は店頭売買有価証券登録原簿に登録されている株式の発行者で
 ある会社）。会社 p が、日「判断の日」において上場会社等である。 -/
-@[provision "17_2/5", term "上場会社等" en "listed companies, etc."]
+@[provision "17_2/5", term "金融商品取引所に上場されている株式又は店頭売買有価証券登録原簿（金融商品取引法第六十七条の十一第一項に規定する店頭売買有価証券登録原簿をいう。第九項第二号及び第三十四条の十六第七項第二号において同じ。）に登録されている株式の発行者である会社（以下この条及び第三十四条の十六において「上場会社等」という" en "listed companies, etc."]
 def «第十七条の二_上場会社等» (w : «第十七条の二の事実») (p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «会社» w.«to人及び法人の事実» p ∧
     ∃ d ∈ (w.«第十七条の二_株式が上場され又は登録された日» p).toList, d ≤ «判断の日»
@@ -795,7 +779,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 /-- 第五項: 新事業活動（新商品の開発又は生産、新役務の開発又は提供、商品の新たな生産又は販売の方式の導入、役務の新たな
 提供の方式の導入、技術に関する研究開発及びその成果の利用その他の新たな事業活動）を行う（判断を要する事項）。 -/
-@[provision "17_2/5", term "新事業活動" en "new business activities" status "open"]
+@[provision "17_2/5", term "新事業活動（新商品の開発又は生産、新役務の開発又は提供、商品の新たな生産又は販売の方式の導入、役務の新たな提供の方式の導入、技術に関する研究開発及びその成果の利用その他の新たな事業活動をいう。以下この項において同じ。）を行う" en "conducts new business activities" status "open"]
 def «第十七条の二_新事業活動を行う» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_新事業活動を行う» p «日» = true
 
@@ -804,7 +788,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
   unfold «第十七条の二_新事業活動を行う»; infer_instance
 
 /-- 第五項: 設立の日又は新事業活動開始日（その日までに開始したもの）以後二十年を経過していない。 -/
-@[provision "17_2/5"]
+@[provision "17_2/5", term "設立の日又は新事業活動開始日（会社が現に行つている事業活動と異なる種類の新事業活動を開始した日をいう。）以後二十年を経過していない" en "twenty years have not elapsed since the date of incorporation or the date of commencement of new business activities"]
 def «第十七条の二第五項_二十年を経過していない» (w : «第十七条の二の事実») (p : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
   (∃ s ∈ (w.«設立の日» p).toList, notYetElapsedYears s 20 «判断の日») ∨
@@ -816,7 +800,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 /-- 第五項: 法第十六条の二第一項第十二号に規定する内閣府令で定める会社は、上場会社等以外の新事業活動を行う中小企業者で
 ある会社であつて、設立の日又は新事業活動開始日以後二十年を経過していない会社とする。 -/
-@[provision "17_2/5"]
+@[provision "17_2/5", term "法第十六条の二第一項第十二号に規定する内閣府令で定める会社は、金融商品取引所に上場されている株式又は店頭売買有価証券登録原簿（金融商品取引法第六十七条の十一第一項に規定する店頭売買有価証券登録原簿をいう。第九項第二号及び第三十四条の十六第七項第二号において同じ。）に登録されている株式の発行者である会社（以下この条及び第三十四条の十六において「上場会社等」という。）以外の新事業活動（新商品の開発又は生産、新役務の開発又は提供、商品の新たな生産又は販売の方式の導入、役務の新たな提供の方式の導入、技術に関する研究開発及びその成果の利用その他の新たな事業活動をいう。以下この項において同じ。）を行う中小企業者（中小企業等経営強化法（平成十一年法律第十八号）第二条第一項に規定する中小企業者をいう。第九項第二号及び第十三項並びに第三十四条の十六第七項第二号において同じ。）である会社であつて、設立の日又は新事業活動開始日（会社が現に行つている事業活動と異なる種類の新事業活動を開始した日をいう。）以後二十年を経過していない会社とする" en "the companies specified by Cabinet Office Order under Article 16-2(1)(xii) of the Act"]
 def «第十七条の二第五項の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «会社» w.«to人及び法人の事実» p ∧ ¬ «第十七条の二_上場会社等» w p «判断の日» ∧
     «第十七条の二_新事業活動を行う» w p «判断の日» ∧ «第十七条の二_中小企業者» w p «判断の日» ∧
@@ -830,7 +814,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 -- PLACEHOLDER 411AC0000000018:14/1 «第十七条の二第六項第一号の会社»
 /-- 第六項第一号: 中小企業等経営強化法第十四条第一項に規定する承認を受けている会社（同法は未符号化）。 -/
-@[provision "17_2/6/1"]
+@[provision "17_2/6/1", term "中小企業等経営強化法第十四条第一項に規定する承認を受けている会社" en "a company that has received the approval under Article 14(1) of the SME Business Enhancement Act"]
 def «第十七条の二第六項第一号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_経営強化法の承認を受けている» p «日» = true
 
@@ -839,7 +823,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 -- PLACEHOLDER 411AC0000000225:174/1 «第十七条の二第六項第二号の会社»
 /-- 第六項第二号: 民事再生法第百七十四条第一項の規定による再生計画認可の決定を受けている会社（同法は未符号化）。 -/
-@[provision "17_2/6/2"]
+@[provision "17_2/6/2", term "民事再生法（平成十一年法律第二百二十五号）第百七十四条第一項の規定による再生計画認可の決定を受けている会社" en "a company that has received an order confirming a rehabilitation plan under Article 174(1) of the Civil Rehabilitation Act"]
 def «第十七条の二第六項第二号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_再生計画認可の決定を受けている» p «日» = true
 
@@ -848,7 +832,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 -- PLACEHOLDER 414AC0000000154:199/1 «第十七条の二第六項第三号の会社»
 /-- 第六項第三号: 会社更生法第百九十九条第一項の規定による更生計画認可の決定を受けている会社（同法は未符号化）。 -/
-@[provision "17_2/6/3"]
+@[provision "17_2/6/3", term "会社更生法（平成十四年法律第百五十四号）第百九十九条第一項の規定による更生計画認可の決定を受けている会社" en "a company that has received an order approving a reorganization plan under Article 199(1) of the Corporate Reorganization Act"]
 def «第十七条の二第六項第三号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_更生計画認可の決定を受けている» p «日» = true
 
@@ -858,7 +842,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 -- PLACEHOLDER 421AC0000000063:25/4 «第十七条の二第六項第四号の会社»
 /-- 第六項第四号: 株式会社地域経済活性化支援機構法第二十五条第四項に規定する再生支援決定を受けている会社（同法は
 未符号化）。 -/
-@[provision "17_2/6/4"]
+@[provision "17_2/6/4", term "株式会社地域経済活性化支援機構法（平成二十一年法律第六十三号）第二十五条第四項に規定する再生支援決定を受けている会社" en "a company that has received a rehabilitation support decision under Article 25(4) of the REVIC Act"]
 def «第十七条の二第六項第四号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_再生支援決定を受けている» p «日» = true
 
@@ -868,7 +852,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 -- PLACEHOLDER 423AC0000000113:19/4 «第十七条の二第六項第五号の会社»
 /-- 第六項第五号: 株式会社東日本大震災事業者再生支援機構法第十九条第四項に規定する支援決定を受けている会社（同法は
 未符号化）。 -/
-@[provision "17_2/6/5"]
+@[provision "17_2/6/5", term "株式会社東日本大震災事業者再生支援機構法（平成二十三年法律第百十三号）第十九条第四項に規定する支援決定を受けている会社" en "a company that has received a support decision under Article 19(4) of the Great East Japan Earthquake Business Rehabilitation Support Corporation Act"]
 def «第十七条の二第六項第五号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_東日本大震災事業者再生支援機構の支援決定を受けている» p «日» = true
 
@@ -878,7 +862,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 -- PLACEHOLDER 423AC0000000113:59/1 «第十七条の二第六項第六号の会社»
 /-- 第六項第六号: 株式会社東日本大震災事業者再生支援機構法第五十九条第一項に規定する産業復興機構による支援を受けている
 会社（同法は未符号化）。 -/
-@[provision "17_2/6/6"]
+@[provision "17_2/6/6", term "株式会社東日本大震災事業者再生支援機構法第五十九条第一項に規定する産業復興機構による支援を受けている会社" en "a company receiving support from an industrial reconstruction organization under Article 59(1) of that Act"]
 def «第十七条の二第六項第六号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_産業復興機構による支援を受けている» p «日» = true
 
@@ -887,7 +871,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 -- PLACEHOLDER 425AC0000000098:23/1 «第十七条の二第六項第七号の会社»
 /-- 第六項第七号: 産業競争力強化法第二十三条第一項の認定を受けている会社（同法は未符号化）。 -/
-@[provision "17_2/6/7"]
+@[provision "17_2/6/7", term "産業競争力強化法（平成二十五年法律第九十八号）第二十三条第一項の認定を受けている会社" en "a company that has received the certification under Article 23(1) of the Industrial Competitiveness Enhancement Act"]
 def «第十七条の二第六項第七号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_産業競争力強化法の認定を受けている» p «日» = true
 
@@ -895,7 +879,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
   unfold «第十七条の二第六項第七号の会社»; infer_instance
 
 /-- 第六項第八号: 銀行等（銀行又は令第十六条の八第一項各号に掲げる者）。d がそれに当たる。 -/
-@[provision "17_2/6/8", term "銀行等" context "第十七条の二第六項第八号" en "banks, etc. (Article 17-2(6)(viii))"]
+@[provision "17_2/6/8", term "銀行等（銀行又は令第十六条の八第一項各号に掲げる者をいう" en "banks, etc. (Article 17-2(6)(viii))"]
 def «第十七条の二_銀行等» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» d ∨
     «銀行法施行令».«第十六条の八第一項_政令で定める金融業を行う者» w.«to第十六条の八第一項の事実» d
@@ -906,40 +890,29 @@ instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : De
 -- PLACEHOLDER 407AC0000000105:2/7 «第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社»
 /-- 第六項第八号: 長期信用銀行持株会社（長期信用銀行法第十六条の四第一項）又は保険持株会社（保険業法第二条第十六項）で
 ある（これらの法律は未符号化）。 -/
-@[provision "17_2/6/8", term "長期信用銀行持株会社" en "long-term credit bank holding company" status "external"]
+@[provision "17_2/6/8", term "長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）若しくは保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という" en "long-term credit bank holding company or insurance holding company" status "external"]
 def «第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社» (w : «第十七条の二の事実») (d : Ref «民法».«人») :
     Prop :=
-  w.«第十七条の二_持株会社としての種類» d = .«長期信用銀行持株会社» ∨
-    w.«第十七条の二_持株会社としての種類» d = .«保険持株会社»
+  w.«第十七条の二_長期信用銀行持株会社である» d = true ∨ w.«第十七条の二_保険持株会社である» d = true
 
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») :
     Decidable («第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社» w d) := by
   unfold «第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社»; infer_instance
 
-/-- 第六項第八号: 株式会社商工組合中央金庫、外国保険会社等（保険業法第二条第七項）、長期信用銀行持株会社又は保険持株会社
-である。 -/
-@[provision "17_2/6/8"]
-def «第十七条の二第六項第八号_その他の特定金融機関の種類» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
-  w.«金融機関としての種類» d = .«株式会社商工組合中央金庫» ∨ w.«金融機関としての種類» d = .«外国保険会社等» ∨
-    «第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社» w d
-
-instance (w : «第十七条の二の事実») (d : Ref «民法».«人») :
-    Decidable («第十七条の二第六項第八号_その他の特定金融機関の種類» w d) := by
-  unfold «第十七条の二第六項第八号_その他の特定金融機関の種類»; infer_instance
-
 /-- 第六項第八号: 銀行等、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行持株会社又は
 保険持株会社（子会社を含まない。）。 -/
-@[provision "17_2/6/8"]
+@[provision "17_2/6/8", term "銀行等（銀行又は令第十六条の八第一項各号に掲げる者をいう。次号及び次項第一号並びに第三十四条の十六第四項第二号及び第五項第一号において同じ。）、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）若しくは保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という。）" en "banks, etc., the Shoko Chukin Bank, insurance companies, foreign insurance companies, etc., bank holding companies, long-term credit bank holding companies or insurance holding companies"]
 def «第十七条の二第六項第八号_特定金融機関» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
-  «第十七条の二_銀行等» w d ∨ «第十七条の二第六項第八号_その他の特定金融機関の種類» w d ∨
-    «保険会社» w.«to子会社の範囲に関する事実» d ∨ «銀行持株会社» w.«to持株会社の事実» d
+  «第十七条の二_銀行等» w d ∨ w.«金融機関としての種類» d = .«株式会社商工組合中央金庫» ∨
+    «保険会社» w.«to第十六条の二の事実» d ∨ w.«金融機関としての種類» d = .«外国保険会社等» ∨
+    «銀行持株会社» w.«to持株会社の事実» d ∨ «第十七条の二第六項第八号_長期信用銀行持株会社又は保険持株会社» w d
 
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二第六項第八号_特定金融機関» w d) := by
   unfold «第十七条の二第六項第八号_特定金融機関»; infer_instance
 
 /-- 第六項第八号: 特定金融機関等（銀行等、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行
 持株会社若しくは保険持株会社又はこれらの子会社）。d がそれに当たる。 -/
-@[provision "17_2/6/8", term "特定金融機関等" en "specified financial institutions, etc."]
+@[provision "17_2/6/8", term "銀行等（銀行又は令第十六条の八第一項各号に掲げる者をいう。次号及び次項第一号並びに第三十四条の十六第四項第二号及び第五項第一号において同じ。）、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）若しくは保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という。）又はこれらの子会社（以下この号及び次号並びに第三十四条の十六第四項第二号において「特定金融機関等」という" en "specified financial institutions, etc."]
 def «第十七条の二_特定金融機関等» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
   «第十七条の二第六項第八号_特定金融機関» w d ∨
     ∃ q ∈ w.«この状況の人», «第十七条の二第六項第八号_特定金融機関» w q ∧ «子会社» w.«to子会社の事実» q d
@@ -947,28 +920,15 @@ def «第十七条の二_特定金融機関等» (w : «第十七条の二の事
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二_特定金融機関等» w d) := by
   unfold «第十七条の二_特定金融機関等»; infer_instance
 
-/-- 第六項第八号イ: 当該債務の全部又は一部を免除する措置。 -/
-@[provision "17_2/6/8/1"]
-def «第十七条の二第六項第八号イの措置» (m : «第十七条の二_債務についての措置») : Prop := m = .«債務の免除»
-
-instance (m : «第十七条の二_債務についての措置») : Decidable («第十七条の二第六項第八号イの措置» m) := by
-  unfold «第十七条の二第六項第八号イの措置»; infer_instance
-
-/-- 第六項第八号ロ: 当該債務の全部又は一部を消滅させるために株式を取得する措置。 -/
-@[provision "17_2/6/8/2"]
-def «第十七条の二第六項第八号ロの措置» (m : «第十七条の二_債務についての措置») : Prop :=
-  m = .«債務を消滅させるための株式の取得»
-
-instance (m : «第十七条の二_債務についての措置») : Decidable («第十七条の二第六項第八号ロの措置» m) := by
-  unfold «第十七条の二第六項第八号ロの措置»; infer_instance
-
 /-- 第六項第八号ハ: 当該債務に係る債権の全部又は一部が当該会社に対する他の債権に後れることとする措置（当該会社の財務
 指標があらかじめ定めた一定の基準を下回つた場合に、当該会社が期限の利益を喪失する措置を併せて講じているものに限る。）。 -/
-@[provision "17_2/6/8/3"]
-def «第十七条の二第六項第八号ハの措置» (m : «第十七条の二_債務についての措置») : Prop :=
-  m = .«債権の劣後化» true
+@[provision "17_2/6/8/3", term "当該債務に係る債権の全部又は一部が当該会社に対する他の債権に後れることとする措置（当該会社の財務指標が当該特定金融機関等及び当該会社の間であらかじめ定めた一定の基準を下回つた場合に、当該会社が期限の利益を喪失する措置を併せて講じているものに限る。）" en "subordination of the claims (limited to cases where acceleration upon breach of financial covenants is also arranged)"]
+def «第十七条の二第六項第八号ハの措置» (w : «第十七条の二の事実») (g : Ref «第十七条の二_第六項第八号の計画»)
+    (m : «第十七条の二_債務についての措置») : Prop :=
+  m = .«債権の劣後化» ∧ w.«第十七条の二第六項第八号_期限の利益を喪失する措置を併せて講じている» g = true
 
-instance (m : «第十七条の二_債務についての措置») : Decidable («第十七条の二第六項第八号ハの措置» m) := by
+instance (w : «第十七条の二の事実») (g : Ref «第十七条の二_第六項第八号の計画») (m : «第十七条の二_債務についての措置») :
+    Decidable («第十七条の二第六項第八号ハの措置» w g m) := by
   unfold «第十七条の二第六項第八号ハの措置»; infer_instance
 
 /-- 第六項第八号・第九号: 合理的な経営改善のための計画である（判断を要する事項）。 -/
@@ -995,52 +955,52 @@ instance (w : «第十七条の二の事実») (g : Ref «第十七条の二_第
 /-- 第六項第八号: 合理的な経営改善のための計画（特定金融機関等が、当該特定金融機関等に対する会社の債務についてイからハ
 までの措置のいずれかを実施することを内容とするものであつて、当該措置の実施により相当の期間内に当該会社の経営の状況が
 改善されることが見込まれるものに限る。）を実施している会社。 -/
-@[provision "17_2/6/8"]
+@[provision "17_2/6/8", term "合理的な経営改善のための計画（銀行等（銀行又は令第十六条の八第一項各号に掲げる者をいう。次号及び次項第一号並びに第三十四条の十六第四項第二号及び第五項第一号において同じ。）、株式会社商工組合中央金庫、保険会社、外国保険会社等、銀行持株会社、長期信用銀行持株会社（長期信用銀行法第十六条の四第一項に規定する長期信用銀行持株会社をいう。次条第二項第十八号及び第十八号の二において同じ。）若しくは保険業法第二条第十六項に規定する保険持株会社（次条第二項第三十二号において「保険持株会社」という。）又はこれらの子会社（以下この号及び次号並びに第三十四条の十六第四項第二号において「特定金融機関等」という。）が、当該特定金融機関等に対する会社の債務について次に掲げる措置のいずれかを実施することを内容とするものであつて、当該措置の実施により相当の期間内に当該会社の経営の状況が改善されることが見込まれるものに限る。）を実施している会社" en "a company implementing a reasonable business improvement plan of the stated content"]
 def «第十七条の二第六項第八号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   ∃ g ∈ w.«第十七条の二_実施している第六項第八号の計画» p «日»,
     «第十七条の二第六項第八号_合理的な経営改善のための計画» w g ∧
     «第十七条の二_特定金融機関等» w (w.«第十七条の二第六項第八号_措置を実施する者» g) ∧
     (∃ m ∈ w.«第十七条の二第六項第八号_措置» g,
-      «第十七条の二第六項第八号イの措置» m ∨ «第十七条の二第六項第八号ロの措置» m ∨ «第十七条の二第六項第八号ハの措置» m) ∧
+      m = .«債務の免除» ∨ m = .«債務を消滅させるための株式の取得» ∨ «第十七条の二第六項第八号ハの措置» w g m) ∧
     «第十七条の二第六項第八号_改善が見込まれる» w g
 
 instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t : Date) : Decidable («第十七条の二第六項第八号の会社» w p t) := by
   unfold «第十七条の二第六項第八号の会社»; infer_instance
 
 /-- 第六項第九号イ: 官公署。 -/
-@[provision "17_2/6/9/1"]
+@[provision "17_2/6/9/1", term "官公署" en "government agency"]
 def «第十七条の二第六項第九号イの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_関与者の種別» k = .«官公署»
+  w.«第十七条の二_官公署である» k = true
 
 instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : Decidable («第十七条の二第六項第九号イの者» w k) := by
   unfold «第十七条の二第六項第九号イの者»; infer_instance
 
 /-- 第六項第九号ロ: 商工会又は商工会議所。 -/
-@[provision "17_2/6/9/2"]
+@[provision "17_2/6/9/2", term "商工会又は商工会議所" en "society of commerce and industry or chamber of commerce and industry"]
 def «第十七条の二第六項第九号ロの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_関与者の種別» k = .«商工会又は商工会議所»
+  w.«第十七条の二_商工会又は商工会議所である» k = true
 
 instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : Decidable («第十七条の二第六項第九号ロの者» w k) := by
   unfold «第十七条の二第六項第九号ロの者»; infer_instance
 
 /-- 第六項第九号ハ: イ又はロに準ずるもの。 -/
-@[provision "17_2/6/9/3"]
+@[provision "17_2/6/9/3", term "イ又はロに準ずるもの" en "a person equivalent to (a) or (b)"]
 def «第十七条の二第六項第九号ハの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_関与者の種別» k = .«官公署等に準ずるもの»
+  w.«第十七条の二_イ又はロに準ずるものである» k = true
 
 instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : Decidable («第十七条の二第六項第九号ハの者» w k) := by
   unfold «第十七条の二第六項第九号ハの者»; infer_instance
 
 /-- 第六項第九号ニ: 弁護士、弁護士法人又は弁護士・外国法事務弁護士共同法人。 -/
-@[provision "17_2/6/9/4"]
+@[provision "17_2/6/9/4", term "弁護士、弁護士法人又は弁護士・外国法事務弁護士共同法人" en "attorney, legal professional corporation or joint corporation"]
 def «第十七条の二第六項第九号ニの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_関与者の種別» k = .«弁護士等»
+  w.«第十七条の二_弁護士等である» k = true
 
 instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : Decidable («第十七条の二第六項第九号ニの者» w k) := by
   unfold «第十七条の二第六項第九号ニの者»; infer_instance
 
 /-- 第六項第九号ホ: 公認会計士又は監査法人。 -/
-@[provision "17_2/6/9/5"]
+@[provision "17_2/6/9/5", term "公認会計士又は監査法人" en "certified public accountant or audit firm"]
 def «第十七条の二第六項第九号ホの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
   «公認会計士法».«公認会計士» (w.«監査人としての事実» k) ∨ «公認会計士法».«監査法人» (w.«監査人としての事実» k)
 
@@ -1048,16 +1008,16 @@ instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : De
   unfold «第十七条の二第六項第九号ホの者»; infer_instance
 
 /-- 第六項第九号ヘ: 税理士又は税理士法人。 -/
-@[provision "17_2/6/9/6"]
+@[provision "17_2/6/9/6", term "税理士又は税理士法人" en "certified public tax accountant or tax accountant corporation"]
 def «第十七条の二第六項第九号ヘの者» (w : «第十七条の二の事実») (k : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_関与者の種別» k = .«税理士又は税理士法人»
+  w.«第十七条の二_税理士又は税理士法人である» k = true
 
 instance (w : «第十七条の二の事実») (k : Ref «民法».«人») : Decidable («第十七条の二第六項第九号ヘの者» w k) := by
   unfold «第十七条の二第六項第九号ヘの者»; infer_instance
 
 /-- 第六項第九号ト: 当該銀行の子会社等（法第十四条の二第二号）又は当該銀行を子会社とする銀行持株会社の子会社等（法第
 五十二条の二十五）である。 -/
-@[provision "17_2/6/9/7"]
+@[provision "17_2/6/9/7", term "当該銀行の子会社等（法第十四条の二第二号に規定する子会社等をいう。）" en "the bank's subsidiaries, etc. and the subsidiaries, etc. of the bank holding company having the bank as its subsidiary"]
 def «第十七条の二第六項第九号ト_除かれる子会社等» (w : «第十七条の二の事実») («当該銀行» k : Ref «民法».«人») : Prop :=
   «第十四条の二の子会社等» w.«to第十四条の二の銀行の事実» «当該銀行» k ∨
     ∃ h ∈ w.«この状況の人», «第十七条の二_当該銀行を子会社とする銀行持株会社» w «当該銀行» h ∧
@@ -1069,7 +1029,7 @@ instance (w : «第十七条の二の事実») (b k : Ref «民法».«人») :
 
 /-- 第六項第九号ト: 他の事業者等の経営に関する相談に応ずる業務を営む会社（当該銀行の子会社等及び当該銀行を子会社とする
 銀行持株会社の子会社等以外の会社に限る。）。 -/
-@[provision "17_2/6/9/7"]
+@[provision "17_2/6/9/7", term "他の事業者等の経営に関する相談に応ずる業務を営む会社（当該銀行の子会社等（法第十四条の二第二号に規定する子会社等をいう。）及び当該銀行を子会社とする銀行持株会社の子会社等（法第五十二条の二十五に規定する子会社等をいう。）以外の会社に限る。）" en "a company conducting business of consulting on the management of other businesses (other than the excluded subsidiaries, etc.)"]
 def «第十七条の二第六項第九号トの者» (w : «第十七条の二の事実») («当該銀行» k : Ref «民法».«人») : Prop :=
   «会社» w.«to人及び法人の事実» k ∧
     w.«第十七条の二_他の事業者等の経営に関する相談に応ずる業務を営む» k = true ∧
@@ -1079,7 +1039,7 @@ instance (w : «第十七条の二の事実») (b k : Ref «民法».«人») : 
   unfold «第十七条の二第六項第九号トの者»; infer_instance
 
 /-- 第六項第九号イからトまで: いずれかに該当するもの。 -/
-@[provision "17_2/6/9"]
+@[provision "17_2/6/9", term "次のいずれかに該当するもの" en "a person falling under any of the following"]
 def «第十七条の二第六項第九号イからトまでのいずれかに該当するもの» (w : «第十七条の二の事実»)
     («当該銀行» k : Ref «民法».«人») : Prop :=
   «第十七条の二第六項第九号イの者» w k ∨ «第十七条の二第六項第九号ロの者» w k ∨ «第十七条の二第六項第九号ハの者» w k ∨
@@ -1101,7 +1061,7 @@ instance (w : «第十七条の二の事実») (p q : Ref «民法».«人») :
 
 /-- 第六項第九号: 会社 p に対する金銭債権を有する銀行等（当該銀行等がない場合にあつては、銀行又はその子会社が当該会社の
 議決権を取得するときにおける当該銀行）が、関与した者の中にある。 -/
-@[provision "17_2/6/9"]
+@[provision "17_2/6/9", term "当該会社に対する金銭債権を有する銀行等（当該銀行等がない場合にあつては、銀行又はその子会社が当該会社の議決権を取得するときにおける当該銀行）" en "banks, etc. holding monetary claims against the company (if none, the bank at the time the bank or its subsidiary acquires voting rights)"]
 def «第十七条の二第六項第九号_金銭債権を有する銀行等が関与した» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («関与した者» : List (Ref «民法».«人»)) : Prop :=
   if ∃ q ∈ w.«この状況の人», «第十七条の二第六項第九号_金銭債権を有する銀行等» w p q then
@@ -1113,8 +1073,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (k
   unfold «第十七条の二第六項第九号_金銭債権を有する銀行等が関与した»; infer_instance
 
 /-- 第六項第九号: 合理的な経営改善のための計画である（判断を要する事項）。 -/
-@[provision "17_2/6/9", term "合理的な経営改善のための計画" context "出資" en "reasonable business improvement plan (investment)"
-    status "open"]
+@[provision "17_2/6/9", term "合理的な経営改善のための計画" en "reasonable business improvement plan (investment)" status "open"]
 def «第十七条の二第六項第九号_合理的な経営改善のための計画» (w : «第十七条の二の事実»)
     (g : Ref «第十七条の二_第六項第九号の計画») : Prop :=
   w.«第十七条の二第六項第九号_合理的な経営改善のための計画である» g = true
@@ -1137,7 +1096,7 @@ instance (w : «第十七条の二の事実») (g : Ref «第十七条の二_第
 関与して策定した合理的な経営改善のための計画（特定金融機関等が当該会社に対してその事業に必要な資金を出資することを内容と
 するものであつて、当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれるものに限る。）を実施して
 いる会社。 -/
-@[provision "17_2/6/9"]
+@[provision "17_2/6/9", term "当該会社に対する金銭債権を有する銀行等（当該銀行等がない場合にあつては、銀行又はその子会社が当該会社の議決権を取得するときにおける当該銀行）及び次のいずれかに該当するものが関与して策定した合理的な経営改善のための計画（特定金融機関等が当該会社に対してその事業に必要な資金を出資することを内容とするものであつて、当該出資により相当の期間内に当該会社の経営の状況が改善されることが見込まれるものに限る。）を実施している会社" en "a company implementing a reasonable business improvement plan of the stated content formulated with the stated involvement"]
 def «第十七条の二第六項第九号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («日» : Date) : Prop :=
   ∃ g ∈ w.«第十七条の二_実施している第六項第九号の計画» p «日»,
     «第十七条の二第六項第九号_合理的な経営改善のための計画» w g ∧
@@ -1154,7 +1113,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第六項第十号: 代表者の死亡、高齢化その他の事由に起因して、その事業の承継のために支援の必要が生じた会社であつて、
 当該事業の承継に係る計画に基づく支援を受けている会社。 -/
-@[provision "17_2/6/10"]
+@[provision "17_2/6/10", term "代表者の死亡、高齢化その他の事由に起因して、その事業の承継のために支援の必要が生じた会社であつて、当該事業の承継に係る計画に基づく支援を受けている会社" en "a company that has come to need support for business succession and is receiving support based on a succession plan"]
 def «第十七条の二第六項第十号の会社» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_事業の承継のために支援の必要が生じた» p «日» = true ∧
     w.«第十七条の二_事業の承継に係る計画に基づく支援を受けている» p «日» = true
@@ -1162,28 +1121,26 @@ def «第十七条の二第六項第十号の会社» (w : «第十七条の二�
 instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t : Date) : Decidable («第十七条の二第六項第十号の会社» w p t) := by
   unfold «第十七条の二第六項第十号の会社»; infer_instance
 
-/-- 第六項第一号から第九号まで: いずれかに該当する。 -/
-@[provision "17_2/6"]
-def «第十七条の二第六項第一号から第九号までの会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
+/-- 第六項: 次の各号のいずれかに該当する会社。 -/
+@[provision "17_2/6", term "次の各号のいずれかに該当する会社" en "a company falling under any of the following items"]
+def «第十七条の二第六項各号のいずれかに該当する会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («日» : Date) : Prop :=
   «第十七条の二第六項第一号の会社» w p «日» ∨ «第十七条の二第六項第二号の会社» w p «日» ∨
     «第十七条の二第六項第三号の会社» w p «日» ∨ «第十七条の二第六項第四号の会社» w p «日» ∨
     «第十七条の二第六項第五号の会社» w p «日» ∨ «第十七条の二第六項第六号の会社» w p «日» ∨
     «第十七条の二第六項第七号の会社» w p «日» ∨ «第十七条の二第六項第八号の会社» w p «日» ∨
-    «第十七条の二第六項第九号の会社» w «当該銀行» p «日»
+    «第十七条の二第六項第九号の会社» w «当該銀行» p «日» ∨ «第十七条の二第六項第十号の会社» w p «日»
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) :
-    Decidable («第十七条の二第六項第一号から第九号までの会社» w b p t) := by
-  unfold «第十七条の二第六項第一号から第九号までの会社»; infer_instance
+    Decidable («第十七条の二第六項各号のいずれかに該当する会社» w b p t) := by
+  unfold «第十七条の二第六項各号のいずれかに該当する会社»; infer_instance
 
 /-- 第六項: 法第十六条の二第一項第十三号に規定する内閣府令で定める会社は、次の各号のいずれかに該当する会社であつて、
 上場会社等以外の会社（第十号に該当する会社にあつては、上場会社等を含む。）とする。 -/
-@[provision "17_2/6"]
+@[provision "17_2/6", term "法第十六条の二第一項第十三号に規定する内閣府令で定める会社は、次の各号のいずれかに該当する会社であつて、上場会社等以外の会社（第十号に該当する会社にあつては、上場会社等を含む。）とする" en "the companies specified by Cabinet Office Order under Article 16-2(1)(xiii) of the Act"]
 def «第十七条の二第六項の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
-  «会社» w.«to人及び法人の事実» p ∧
-    ((«第十七条の二第六項第一号から第九号までの会社» w «当該銀行» p «判断の日» ∧
-        ¬ «第十七条の二_上場会社等» w p «判断の日») ∨
-      «第十七条の二第六項第十号の会社» w p «判断の日»)
+  «会社» w.«to人及び法人の事実» p ∧ «第十七条の二第六項各号のいずれかに該当する会社» w «当該銀行» p «判断の日» ∧
+    («第十七条の二第六項第十号の会社» w p «判断の日» ∨ ¬ «第十七条の二_上場会社等» w p «判断の日»)
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) : Decidable («第十七条の二第六項の会社» w b p t) := by
   unfold «第十七条の二第六項の会社»; infer_instance
@@ -1193,7 +1150,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第七項第一号: 銀行等による人的な又は財政上の支援その他の当該銀行等が行う事業の再生のための支援をその内容に含む
 事業計画（法第十六条の二第一項第十三号の事業に係る計画）が作成されていること。 -/
-@[provision "17_2/7/1"]
+@[provision "17_2/7/1", term "銀行等による人的な又は財政上の支援その他の当該銀行等が行う事業の再生のための支援をその内容に含む事業計画（法第十六条の二第一項第十三号の事業に係る計画をいう。）が作成されていること。" en "a business plan including business revitalization support by banks, etc. has been prepared"]
 def «第十七条の二第七項第一号の要件» (w : «第十七条の二の事実») (g : Ref «第十七条の二_事業計画») : Prop :=
   ∃ q ∈ w.«第十七条の二_事業計画の内容に含まれる支援を行う者» g, «第十七条の二_銀行等» w q
 
@@ -1201,7 +1158,7 @@ instance (w : «第十七条の二の事実») (g : Ref «第十七条の二_事
   unfold «第十七条の二第七項第一号の要件»; infer_instance
 
 /-- 第七項第二号: 前号の事業計画について、前項第九号イからトまでのいずれかに該当するものが関与して策定していること。 -/
-@[provision "17_2/7/2"]
+@[provision "17_2/7/2", term "前号の事業計画について、前項第九号イからトまでのいずれかに該当するものが関与して策定していること。" en "a person falling under paragraph 6, item 9 (a) to (g) was involved in formulating that business plan"]
 def «第十七条の二第七項第二号の要件» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (g : Ref «第十七条の二_事業計画») : Prop :=
   ∃ k ∈ w.«第十七条の二_事業計画の策定に関与した者» g,
@@ -1213,8 +1170,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (g :
 
 /-- 第七項: 法第十六条の二第一項第十三号に規定する内閣府令で定める要件は、銀行又はその子会社が前項に規定する会社（同項
 第十号に掲げる会社に該当するものを除く。）の議決権を取得する場合において、次に掲げる要件のいずれにも該当することとする。 -/
-@[provision "17_2/7", term "法第十六条の二第一項第十三号に規定する内閣府令で定める要件"
-    en "requirements specified under Article 16-2(1)(xiii) of the Act", defines «銀行法».«計画又は措置が内閣府令で定める要件に該当する»]
+@[provision "17_2/7", term "法第十六条の二第一項第十三号に規定する内閣府令で定める要件は、銀行又はその子会社が前項に規定する会社（同項第十号に掲げる会社に該当するものを除く。）の議決権を取得する場合において、次に掲げる要件のいずれにも該当することとする" en "the requirements specified by Cabinet Office Order under Article 16-2(1)(xiii) of the Act", defines «銀行法».«計画又は措置が内閣府令で定める要件に該当する»]
 def «第十七条の二第七項の要件» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «第十七条の二第六項の会社» w «当該銀行» p «判断の日» ∧ ¬ «第十七条の二第六項第十号の会社» w p «判断の日» ∧
     ∃ g ∈ w.«第十七条の二_第十三号の事業に係る計画» p «判断の日»,
@@ -1229,7 +1185,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 -- PLACEHOLDER 421AC0000000063:22/1/6 «第十七条の二第八項第一号_機構の株式会社が無限責任組合員である»
 /-- 第八項第一号: 株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が
 組合の無限責任組合員となる（同法は未符号化）。 -/
-@[provision "17_2/8/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる" en "has as its general partner a stock company established through the business under Article 22(1)(vi) of the Regional Economy Vitalization Corporation of Japan Act"]
+@[provision "17_2/8/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる" en "has as its general partner a stock company established through the business under Article 22(1)(vi) of the REVIC Act"]
 def «第十七条の二第八項第一号_機構の株式会社が無限責任組合員である» (w : «第十七条の二の事実»)
     (g : Ref «第一条の三の投資事業有限責任組合等») : Prop :=
   ∃ k ∈ w.«第十七条の二_組合の無限責任組合員» g,
@@ -1240,7 +1196,7 @@ instance (w : «第十七条の二の事実») (g : Ref «第一条の三の投�
   unfold «第十七条の二第八項第一号_機構の株式会社が無限責任組合員である»; infer_instance
 
 /-- 第八項第一号イ: 当該銀行又はその子会社が当該投資事業有限責任組合の組合員となつているもの。 -/
-@[provision "17_2/8/1/1"]
+@[provision "17_2/8/1/1", term "当該銀行又はその子会社が当該投資事業有限責任組合の組合員となつているもの" en "one in which the bank or its subsidiary is a partner of the partnership"]
 def «第十七条の二第八項第一号イの組合» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (g : Ref «第一条の三の投資事業有限責任組合等») : Prop :=
   ∃ q ∈ w.«第十七条の二_組合の組合員» g, q ∈ «当該銀行又はその子会社» w.«to子会社の事実» «当該銀行»
@@ -1250,7 +1206,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (g :
   unfold «第十七条の二第八項第一号イの組合»; infer_instance
 
 /-- 第八項第一号ロ: 株式会社 k に当該銀行又はその子会社が出資している（法第二条第十二項の出資の事実による。）。 -/
-@[provision "17_2/8/1/2", term "当該株式会社に出資している者" paraphrase "当該株式会社に当該銀行又はその子会社が出資している" en "persons who have invested in the stock company"]
+@[provision "17_2/8/1/2", term "当該株式会社に当該銀行又はその子会社が出資している" en "the bank or its subsidiary has invested in the stock company"]
 def «第十七条の二第八項第一号ロ_当該株式会社に出資している» (w : «第十七条の二の事実») («当該銀行» k : Ref «民法».«人») :
     Prop :=
   ∃ q ∈ «当該銀行又はその子会社» w.«to子会社の事実» «当該銀行», ∃ e ∈ w.«保有する出資» q, w.«出資の発行者» e = k
@@ -1261,7 +1217,7 @@ instance (w : «第十七条の二の事実») (b k : Ref «民法».«人») :
 
 /-- 第八項第一号ロ: 当該株式会社（組合の無限責任組合員である機構法第二十二条第一項第六号の株式会社）に当該銀行又はその
 子会社が出資しているもの。 -/
-@[provision "17_2/8/1/2"]
+@[provision "17_2/8/1/2", term "当該株式会社に当該銀行又はその子会社が出資しているもの" en "one in whose stock company the bank or its subsidiary has invested"]
 def «第十七条の二第八項第一号ロの組合» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (g : Ref «第一条の三の投資事業有限責任組合等») : Prop :=
   ∃ k ∈ w.«第十七条の二_組合の無限責任組合員» g,
@@ -1274,7 +1230,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (g :
 
 /-- 第八項第一号: 機構法第二十二条第一項第六号の株式会社が無限責任組合員となる投資事業有限責任組合であつて、イ又はロに
 該当するものから出資を受けている会社。 -/
-@[provision "17_2/8/1"]
+@[provision "17_2/8/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる投資事業有限責任組合であつて、次のいずれかに該当するものから出資を受けている会社" en "a company receiving investment from such an investment limited partnership falling under (a) or (b)"]
 def «第十七条の二第八項第一号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («日» : Date) : Prop :=
   ∃ g ∈ w.«第十七条の二_出資を受けている組合» p «日»,
     «第一条の三_投資事業有限責任組合» w.«to第一条の三_投資事業有限責任組合等の事実» g ∧
@@ -1287,8 +1243,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第八項第二号: 事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを
 目的とする（判断を要する事項）。 -/
-@[provision "17_2/8/2", term "地域経済の活性化に資する事業活動を行うことを目的とした会社"
-    en "company whose purpose is business activities contributing to regional economic revitalization" status "open"]
+@[provision "17_2/8/2", term "事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを目的とした会社" en "a company whose purpose is business activities contributing to regional economic revitalization" status "open"]
 def «第十七条の二第八項第二号_地域経済の活性化を目的とする» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
     («日» : Date) : Prop :=
   w.«第十七条の二_地域経済の活性化に資する事業活動を行うことを目的とする» p «日» = true
@@ -1299,7 +1254,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 /-- 第八項第二号: 地域経済の活性化に資する事業活動を行うことを目的とした会社であつて、第六項第九号イからトまでのいずれかに
 該当するものが関与して策定した事業計画を実施している会社。 -/
-@[provision "17_2/8/2"]
+@[provision "17_2/8/2", term "事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを目的とした会社であつて、第六項第九号イからトまでのいずれかに該当するものが関与して策定した事業計画を実施している会社" en "such a company implementing a business plan formulated with the involvement of a person under paragraph 6, item 9 (a) to (g)"]
 def «第十七条の二第八項第二号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («日» : Date) : Prop :=
   «第十七条の二第八項第二号_地域経済の活性化を目的とする» w p «日» ∧
     ∃ g ∈ w.«第十七条の二_実施している第八項第二号の事業計画» p «日»,
@@ -1312,7 +1267,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 -- PLACEHOLDER 421AC0000000063:1 «第十七条の二第八項_機構が関与している»
 /-- 第八項: 事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している（同法は未符号化）。 -/
-@[provision "17_2/8"]
+@[provision "17_2/8", term "事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社" en "a company in whose business revitalization plan REVIC has been involved"]
 def «第十七条の二第八項_機構が関与している» (w : «第十七条の二の事実») (p : Ref «民法».«人») («日» : Date) : Prop :=
   w.«第十七条の二_事業の再生の計画の作成に機構が関与している» p «日» = true
 
@@ -1322,7 +1277,7 @@ instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (t :
 
 /-- 第八項: 法第十六条の二第一項第十四号に規定する内閣府令で定める会社は、上場会社等以外の会社であつて、次の各号のいずれかに
 該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社とする。 -/
-@[provision "17_2/8"]
+@[provision "17_2/8", term "法第十六条の二第一項第十四号に規定する内閣府令で定める会社は、上場会社等以外の会社であつて、次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社とする" en "the companies specified by Cabinet Office Order under Article 16-2(1)(xiv) of the Act"]
 def «第十七条の二第八項の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «会社» w.«to人及び法人の事実» p ∧ ¬ «第十七条の二_上場会社等» w p «判断の日» ∧
     («第十七条の二第八項第一号の会社» w «当該銀行» p «判断の日» ∨ «第十七条の二第八項第二号の会社» w «当該銀行» p «判断の日» ∨
@@ -1336,10 +1291,10 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第九項第一号: 銀行若しくはその子会社の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由による
 取得。 -/
-@[provision "17_2/9/1"]
+@[provision "17_2/9/1", term "銀行若しくはその子会社（子会社となる会社を含む。以下この号において同じ。）の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由" en "acquisition of shares, etc. through enforcement of a security interest by the bank or its subsidiary, or the cause listed in Article 17-4(1)(i)"]
 def «第十七条の二第九項第一号_除かれる取得» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (e : Ref «子会社化の事由») : Prop :=
-  w.«第十七条の四_事由の類型» e = .«担保権の実行による株式等の取得» ∨
+  (w.«第十七条の四_次に掲げる事由である» e = true ∧ w.«第十七条の四_事由の類型» e = .«担保権の実行による株式等の取得») ∨
     «第十七条の四第一項第一号の事由» w.«to第十七条の四の事実» «当該銀行» e
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
@@ -1348,72 +1303,72 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (e :
 
 /-- 第九項第一号: 会社 p の議決権の取得のうち、担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由に
 よらずに取得されたもの。 -/
-@[provision "17_2/9/1"]
+@[provision "17_2/9/1", term "議決権を銀行若しくはその子会社（子会社となる会社を含む。以下この号において同じ。）の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由によらずに取得された" en "acquisitions of voting rights other than by enforcement of a security interest or the cause in Article 17-4(1)(i)"]
 def «第十七条の二第九項第一号_算入する取得» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») :
     List (Ref «第十七条の二の議決権の取得») :=
   (w.«第十七条の二_議決権の取得» p).filter
     (fun a => !decide («第十七条の二第九項第一号_除かれる取得» w «当該銀行» (w.«第十七条の二_取得の事由» a)))
 
-/-- 第九項第一号（第十項・第十一項において準用する場合を含む。）: 議決権が担保権の実行等によらずに（二回以上にわたり取得
-された場合にあつては最後に）取得された時に、その取得の日について P が成り立ち、その後に議決権が担保権の実行等によらずに
-新たに取得されていない。 -/
-@[provision "17_2/9/1"]
-def «第十七条の二第九項第一号_最後に取得された時に該当していた» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
-    (P : Date → Bool) (p : Ref «民法».«人») : Prop :=
-  ∃ a ∈ («第十七条の二第九項第一号_算入する取得» w «当該銀行» p).getLast?.toList,
-    P (w.«第十七条の二_取得の日» a) = true ∧
-    ∀ a' ∈ «第十七条の二第九項第一号_算入する取得» w «当該銀行» p,
-      w.«第十七条の二_取得の日» a' ≤ w.«第十七条の二_取得の日» a
+/-- 第九項第一号: 議決権を銀行若しくはその子会社の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由
+によらずに取得された時（二回以上にわたり取得された場合にあつては、それらによらずに最後に取得された時）。 -/
+@[provision "17_2/9/1", term "議決権を銀行若しくはその子会社（子会社となる会社を含む。以下この号において同じ。）の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由によらずに取得された時（当該会社の議決権が当該銀行又はその子会社により二回以上にわたり取得された場合にあつては、当該銀行若しくはその子会社の担保権の実行による株式等の取得又は同号に掲げる事由によらずに最後に取得された時）" en "the time the voting rights were so acquired (if acquired twice or more, the last time)"]
+def «第十七条の二第九項第一号_取得された時» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») : Option Date :=
+  ((«第十七条の二第九項第一号_算入する取得» w «当該銀行» p).getLast?).map (w.«第十七条の二_取得の日» ·)
 
-instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (P : Date → Bool) (p : Ref «民法».«人») :
-    Decidable («第十七条の二第九項第一号_最後に取得された時に該当していた» w b P p) := by
-  unfold «第十七条の二第九項第一号_最後に取得された時に該当していた»; infer_instance
+/-- 第九項第一号（第十項・第十一項において準用する場合を含む。）: 日 t の後に、その議決権が当該銀行若しくはその子会社の
+担保権の実行による株式等の取得又は同号に掲げる事由によらずに新たに取得されていない。 -/
+@[provision "17_2/9/1", term "その議決権が当該銀行若しくはその子会社の担保権の実行による株式等の取得又は同号に掲げる事由によらずに新たに取得されていない" en "the voting rights have not been newly so acquired"]
+def «第十七条の二第九項第一号_新たに取得されていない» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
+    (t : Date) : Prop :=
+  ∀ a ∈ «第十七条の二第九項第一号_算入する取得» w «当該銀行» p, w.«第十七条の二_取得の日» a ≤ t
+
+instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) :
+    Decidable («第十七条の二第九項第一号_新たに取得されていない» w b p t) := by
+  unfold «第十七条の二第九項第一号_新たに取得されていない»; infer_instance
 
 /-- 第九項第一号: 議決権を銀行若しくはその子会社（子会社となる会社を含む。）の担保権の実行による株式等の取得又は第十七条の
 四第一項第一号に掲げる事由によらずに取得された時（二回以上にわたり取得された場合にあつては最後に取得された時）に第五項に
 規定する会社に該当していた会社であつて、その議決権がそれらによらずに新たに取得されていない会社。 -/
-@[provision "17_2/9/1"]
+@[provision "17_2/9/1", term "議決権を銀行若しくはその子会社（子会社となる会社を含む。以下この号において同じ。）の担保権の実行による株式等の取得又は第十七条の四第一項第一号に掲げる事由によらずに取得された時（当該会社の議決権が当該銀行又はその子会社により二回以上にわたり取得された場合にあつては、当該銀行若しくはその子会社の担保権の実行による株式等の取得又は同号に掲げる事由によらずに最後に取得された時）に第五項に規定する会社に該当していた会社であつて、その議決権が当該銀行若しくはその子会社の担保権の実行による株式等の取得又は同号に掲げる事由によらずに新たに取得されていない会社" en "a company that fell under paragraph 5 at the time its voting rights were so acquired and whose voting rights have not been newly so acquired"]
 def «第十七条の二第九項第一号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») : Prop :=
-  «第十七条の二第九項第一号_最後に取得された時に該当していた» w «当該銀行»
-    (fun d => decide («第十七条の二第五項の会社» w p d)) p
+  ∃ t ∈ («第十七条の二第九項第一号_取得された時» w «当該銀行» p).toList,
+    «第十七条の二第五項の会社» w p t ∧ «第十七条の二第九項第一号_新たに取得されていない» w «当該銀行» p t
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») : Decidable («第十七条の二第九項第一号の会社» w b p) := by
   unfold «第十七条の二第九項第一号の会社»; infer_instance
 
 /-- 第九項第二号: 取得が特定子会社（法第十六条の二第一項第十二号に規定する特定子会社）によるものである。 -/
-@[provision "17_2/9/2"]
+@[provision "17_2/9/2", term "議決権を特定子会社（法第十六条の二第一項第十二号に規定する特定子会社をいう。以下この条及び第十七条の七の三第三項において同じ。）に取得された" en "the voting rights were acquired by a specified subsidiary"]
 def «第十七条の二_特定子会社による取得» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (e : Ref «子会社化の事由») : Prop :=
-  «特定子会社» w.«to子会社の範囲に関する事実» «当該銀行» (w.«第十七条の四_取得し又は株式等を所有する者» e)
+  «特定子会社» w.«to第十六条の二の事実» «当該銀行» (w.«第十七条の四_取得し又は株式等を所有する者» e)
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
     Decidable («第十七条の二_特定子会社による取得» w b e) := by
   unfold «第十七条の二_特定子会社による取得»; infer_instance
 
-/-- 第九項第二号（第十一項において準用する場合を含む。）: 議決権を特定子会社に取得された時に、その取得の日について P が
-成り立ち、当該議決権を特定子会社に取得されてから七年を経過した日以後に、判断の日までに、その発行する株式が金融商品取引所に
-上場され、又は店頭売買有価証券登録原簿に登録された。 -/
-@[provision "17_2/9/2"]
-def «第十七条の二第九項第二号_特定子会社に取得され七年経過後に上場された» (w : «第十七条の二の事実»)
-    («当該銀行» : Ref «民法».«人») (P : Date → Bool) (p : Ref «民法».«人») («判断の日» : Date) : Prop :=
-  ∃ a ∈ w.«第十七条の二_議決権の取得» p,
-    «第十七条の二_特定子会社による取得» w «当該銀行» (w.«第十七条の二_取得の事由» a) ∧
-    P (w.«第十七条の二_取得の日» a) = true ∧
-    ∃ l ∈ (w.«第十七条の二_株式が上場され又は登録された日» p).toList,
-      Period.lastDay (w.«第十七条の二_取得の日» a) (.years 7) < l ∧ l ≤ «判断の日»
+/-- 第九項第二号（第十一項において準用する場合を含む。）: 当該議決権を特定子会社に取得されてから（取得 a の日から）七年を
+経過した日以後に、判断の日までに、その発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された。 -/
+@[provision "17_2/9/2", term "当該議決権を特定子会社に取得されてから七年を経過した日以後にその発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された" en "its shares were listed or registered on or after the day seven years elapsed from acquisition by the specified subsidiary"]
+def «第十七条の二第九項第二号_七年を経過した日以後に上場され又は登録された» (w : «第十七条の二の事実»)
+    (p : Ref «民法».«人») (a : Ref «第十七条の二の議決権の取得») («判断の日» : Date) : Prop :=
+  ∃ l ∈ (w.«第十七条の二_株式が上場され又は登録された日» p).toList,
+    Period.lastDay (w.«第十七条の二_取得の日» a) (.years 7) < l ∧ l ≤ «判断の日»
 
-instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (P : Date → Bool) (p : Ref «民法».«人») (t : Date) :
-    Decidable («第十七条の二第九項第二号_特定子会社に取得され七年経過後に上場された» w b P p t) := by
-  unfold «第十七条の二第九項第二号_特定子会社に取得され七年経過後に上場された»; infer_instance
+instance (w : «第十七条の二の事実») (p : Ref «民法».«人») (a : Ref «第十七条の二の議決権の取得») (t : Date) :
+    Decidable («第十七条の二第九項第二号_七年を経過した日以後に上場され又は登録された» w p a t) := by
+  unfold «第十七条の二第九項第二号_七年を経過した日以後に上場され又は登録された»; infer_instance
 
 /-- 第九項第二号: 議決権を特定子会社に取得された時に第五項に規定する会社に該当していた会社であつて、当該議決権を特定子会社に
 取得されてから七年を経過した日以後にその発行する株式が上場され、又は登録された場合における当該会社（中小企業者に該当しなく
 なつた会社を含む。判断の日に中小企業者であるかは問わない。）。 -/
-@[provision "17_2/9/2"]
+@[provision "17_2/9/2", term "議決権を特定子会社（法第十六条の二第一項第十二号に規定する特定子会社をいう。以下この条及び第十七条の七の三第三項において同じ。）に取得された時に第五項に規定する会社に該当していた会社であつて、当該議決権を特定子会社に取得されてから七年を経過した日以後にその発行する株式が金融商品取引所に上場され、又は店頭売買有価証券登録原簿に登録された場合における当該会社（中小企業者に該当しなくなつた会社を含む。）" en "a company that fell under paragraph 5 when acquired by a specified subsidiary and was listed or registered seven years or more afterwards"]
 def «第十七条の二第九項第二号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
-  «第十七条の二第九項第二号_特定子会社に取得され七年経過後に上場された» w «当該銀行»
-    (fun d => decide («第十七条の二第五項の会社» w p d)) p «判断の日»
+  ∃ a ∈ w.«第十七条の二_議決権の取得» p,
+    «第十七条の二_特定子会社による取得» w «当該銀行» (w.«第十七条の二_取得の事由» a) ∧
+    «第十七条の二第五項の会社» w p (w.«第十七条の二_取得の日» a) ∧
+    «第十七条の二第九項第二号_七年を経過した日以後に上場され又は登録された» w p a «判断の日»
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) :
     Decidable («第十七条の二第九項第二号の会社» w b p t) := by
@@ -1421,35 +1376,46 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第九項: 第五項に規定する会社のほか、次に掲げる会社については、法第十六条の二第一項第十二号に規定する内閣府令で定める
 会社に該当するものとする。 -/
-@[provision "17_2/9"]
+@[provision "17_2/9", term "第五項に規定する会社のほか、次に掲げる会社については、法第十六条の二第一項第十二号に規定する内閣府令で定める会社に該当するものとする" en "in addition to paragraph 5 companies, the companies listed below fall under the companies specified under Article 16-2(1)(xii)"]
 def «第十七条の二第九項の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «第十七条の二第九項第一号の会社» w «当該銀行» p ∨ «第十七条の二第九項第二号の会社» w «当該銀行» p «判断の日»
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) : Decidable («第十七条の二第九項の会社» w b p t) := by
   unfold «第十七条の二第九項の会社»; infer_instance
 
+/-- 第十項: 第九項（第二号を除く。）の第六項に規定する会社に該当していたものについての準用。 -/
+@[provision "17_2/10", term "前項（第二号を除く。）の規定は、第六項に規定する会社に該当していたものについて準用する。この場合において、前項中「第十六条の二第一項第十二号」とあるのは、「第十六条の二第一項第十三号」と読み替えるものとする" en "the preceding paragraph (excluding item 2) applies mutatis mutandis to companies that fell under paragraph 6, reading Article 16-2(1)(xii) as Article 16-2(1)(xiii)", entity]
+structure «第十七条の二第十項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第十項: 前項（第二号を除く。）の規定は、第六項に規定する会社に該当していたものについて準用する（「第十六条の二第一項
 第十二号」は「第十六条の二第一項第十三号」と読み替える。）。最後に取得された時に第六項に規定する会社に該当していた会社
 であつて、その議決権が新たに取得されていない会社は、同号の内閣府令で定める会社に該当する。 -/
-@[provision "17_2/10", applies "17_2/9/1" reading "第十六条の二第一項第十二号" "第十六条の二第一項第十三号"]
+@[provision "17_2/10", term "第六項に規定する会社に該当していたもの" en "companies that fell under paragraph 6", applies "17_2/9/1" reading "第十六条の二第一項第十二号" "第十六条の二第一項第十三号"]
 def «第十七条の二第十項の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») : Prop :=
-  «第十七条の二第九項第一号_最後に取得された時に該当していた» w «当該銀行»
-    (fun d => decide («第十七条の二第六項の会社» w «当該銀行» p d)) p
+  ∃ t ∈ («第十七条の二第九項第一号_取得された時» w «当該銀行» p).toList,
+    «第十七条の二第六項の会社» w «当該銀行» p t ∧ «第十七条の二第九項第一号_新たに取得されていない» w «当該銀行» p t
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») : Decidable («第十七条の二第十項の会社» w b p) := by
   unfold «第十七条の二第十項の会社»; infer_instance
 
+/-- 第十一項: 第九項の第八項に規定する会社に該当していたものについての準用。 -/
+@[provision "17_2/11", term "第九項の規定は、第八項に規定する会社に該当していたものについて準用する。この場合において、第九項中「第十六条の二第一項第十二号に規定する内閣府令」とあるのは「第十六条の二第一項第十四号に規定する内閣府令」と、同項第二号中「会社（中小企業者に該当しなくなつた会社を含む。）」とあるのは「会社」と読み替えるものとする" en "paragraph 9 applies mutatis mutandis to companies that fell under paragraph 8, with the stated readings", entity]
+structure «第十七条の二第十一項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第十一項: 第九項の規定は、第八項に規定する会社に該当していたものについて準用する（「第十六条の二第一項第十二号に規定
 する内閣府令」は「第十六条の二第一項第十四号に規定する内閣府令」と、同項第二号中「会社（中小企業者に該当しなくなつた会社を
 含む。）」は「会社」と読み替える。）。 -/
-@[provision "17_2/11", applies "17_2/9" reading "第十六条の二第一項第十二号に規定する内閣府令"
-    "第十六条の二第一項第十四号に規定する内閣府令" reading "会社（中小企業者に該当しなくなつた会社を含む。）" "会社"]
+@[provision "17_2/11", term "第八項に規定する会社に該当していたもの" en "companies that fell under paragraph 8", applies "17_2/9" reading "第十六条の二第一項第十二号に規定する内閣府令" "第十六条の二第一項第十四号に規定する内閣府令" reading "会社（中小企業者に該当しなくなつた会社を含む。）" "会社"]
 def «第十七条の二第十一項の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
-  «第十七条の二第九項第一号_最後に取得された時に該当していた» w «当該銀行»
-      (fun d => decide («第十七条の二第八項の会社» w «当該銀行» p d)) p ∨
-    «第十七条の二第九項第二号_特定子会社に取得され七年経過後に上場された» w «当該銀行»
-      (fun d => decide («第十七条の二第八項の会社» w «当該銀行» p d)) p «判断の日»
+  (∃ t ∈ («第十七条の二第九項第一号_取得された時» w «当該銀行» p).toList,
+      «第十七条の二第八項の会社» w «当該銀行» p t ∧ «第十七条の二第九項第一号_新たに取得されていない» w «当該銀行» p t) ∨
+    ∃ a ∈ w.«第十七条の二_議決権の取得» p,
+      «第十七条の二_特定子会社による取得» w «当該銀行» (w.«第十七条の二_取得の事由» a) ∧
+      «第十七条の二第八項の会社» w «当該銀行» p (w.«第十七条の二_取得の日» a) ∧
+      «第十七条の二第九項第二号_七年を経過した日以後に上場され又は登録された» w p a «判断の日»
 
 instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t : Date) :
     Decidable («第十七条の二第十一項の会社» w b p t) := by
@@ -1459,7 +1425,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 /-! ## 第十二項・第十三項（処分基準日） -/
 
 /-- 第十二項: 新規事業分野開拓会社（第五項若しくは第九項に規定する会社）。 -/
-@[provision "17_2/12", term "新規事業分野開拓会社" en "company developing new business fields"]
+@[provision "17_2/12", term "第五項若しくは第九項に規定する会社（以下この項において「新規事業分野開拓会社」という" en "company developing new business fields"]
 def «第十七条の二_新規事業分野開拓会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
   «第十七条の二第五項の会社» w p «判断の日» ∨ «第十七条の二第九項の会社» w «当該銀行» p «判断の日»
@@ -1470,7 +1436,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第十二項: 事業再生会社（第六項に規定する会社若しくは第十項において読み替えて準用する第九項の内閣府令で定める会社に
 該当するもの）。 -/
-@[provision "17_2/12", term "事業再生会社" en "business revitalization company"]
+@[provision "17_2/12", term "第六項に規定する会社若しくは第十項において読み替えて準用する第九項の内閣府令で定める会社に該当するもの（以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において「事業再生会社」という" en "business revitalization company"]
 def «第十七条の二_事業再生会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «第十七条の二第六項の会社» w «当該銀行» p «判断の日» ∨ «第十七条の二第十項の会社» w «当該銀行» p
 
@@ -1478,7 +1444,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
   unfold «第十七条の二_事業再生会社»; infer_instance
 
 /-- 第十二項ただし書: 事業再生会社（第七項に定める要件に該当するものに限る。以下この章において同じ。）。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "事業再生会社（第七項に定める要件に該当するものに限る。以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において同じ。）" en "business revitalization company (limited to those meeting the requirements of paragraph 7)"]
 def «第十七条の二_第七項の要件に該当する事業再生会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_事業再生会社» w «当該銀行» p «判断の日» ∧ «第十七条の二第七項の要件» w «当該銀行» p «判断の日»
@@ -1489,7 +1455,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第十二項: 地域活性化事業会社（第八項に規定する会社若しくは前項において読み替えて準用する第九項の内閣府令で定める会社に
 該当するもの）。 -/
-@[provision "17_2/12", term "地域活性化事業会社" en "regional revitalization business company"]
+@[provision "17_2/12", term "第八項に規定する会社若しくは前項において読み替えて準用する第九項の内閣府令で定める会社に該当するもの（以下この項において「地域活性化事業会社」という" en "regional revitalization business company"]
 def «第十七条の二_地域活性化事業会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
   «第十七条の二第八項の会社» w «当該銀行» p «判断の日» ∨ «第十七条の二第十一項の会社» w «当該銀行» p «判断の日»
@@ -1499,7 +1465,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
   unfold «第十七条の二_地域活性化事業会社»; infer_instance
 
 /-- 第十二項: 新規事業分野開拓会社の議決権の処分基準日（その取得の日から十五年を経過する日）。 -/
-@[provision "17_2/12", term "処分基準日" en "disposal reference date"]
+@[provision "17_2/12", term "新規事業分野開拓会社の議決権にあつてはその取得の日から十五年を経過する日" en "disposal reference date: for voting rights of a company developing new business fields, the day fifteen years elapse from acquisition"]
 def «第十七条の二第十二項_新規事業分野開拓会社の処分基準日» (w : «第十七条の二の事実»)
     (a : Ref «第十七条の二の議決権の取得») : Date :=
   Period.lastDay (w.«第十七条の二_取得の日» a) (.years 15)
@@ -1507,7 +1473,7 @@ def «第十七条の二第十二項_新規事業分野開拓会社の処分基�
 /-- 第十二項: 事業再生会社及び地域活性化事業会社の議決権の処分基準日（その取得の日から十年を経過する日。当該議決権が第六項
 第五号又は第六号に該当する会社の議決権である場合（取得の日においてそれに該当していた場合）であつて、当該会社が当該支援を
 受けている期間が取得の日から十年を超えるときは、当該支援が終了する日）。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "事業再生会社及び地域活性化事業会社の議決権にあつてはその取得の日から十年を経過する日（当該議決権が第六項に規定する会社（同項第五号又は第六号に該当するものに限る。）の議決権である場合であつて、当該会社が当該支援を受けている期間が当該議決権の取得の日から十年を超えるときは、当該支援が終了する日）" en "disposal reference date for business revitalization and regional revitalization companies: ten years from acquisition, or the end of support"]
 def «第十七条の二第十二項_事業再生会社等の処分基準日» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
     (a : Ref «第十七条の二の議決権の取得») : Date :=
   match w.«第十七条の二_支援が終了する日» p with
@@ -1520,7 +1486,7 @@ def «第十七条の二第十二項_事業再生会社等の処分基準日» (
 
 /-- 第十二項ただし書: 基礎議決権数の総株主等の議決権に対する百分率（国内の会社及び第七項に定める要件に該当する事業再生会社
 の議決権については百分の五、外国の会社の議決権については百分の五十）。 -/
-@[provision "17_2/12", term "基礎議決権数" en "base number of voting rights (Article 17-2(12))"]
+@[provision "17_2/12", term "基礎議決権数（国内の会社（法第十六条の四第一項に規定する国内の会社をいう。第十四項第二号及び次条第二項第十二号を除き、以下この章及び第五章において同じ。）及び事業再生会社（第七項に定める要件に該当するものに限る。以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において同じ。）の議決権についてはその総株主等の議決権に百分の五を乗じて得た議決権の数、外国の会社の議決権についてはその総株主等の議決権に百分の五十を乗じて得た議決権の数をいう" en "base number of voting rights (5% for domestic companies and qualifying business revitalization companies, 50% for foreign companies)"]
 def «第十七条の二第十二項_基礎議決権数の百分率» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Nat :=
   if «国内の会社» w.«to人及び法人の事実» p ∨
@@ -1530,7 +1496,7 @@ def «第十七条の二第十二項_基礎議決権数の百分率» (w : «第
 /-- 第十二項ただし書・第十三項ただし書: 当該処分を行えば当該銀行又はその子会社が保有する議決権の数が処分基準日における
 基礎議決権数を下回ることとなる場合において、取得の日から処分基準日までの間に基礎議決権数を超える部分の議決権を処分した
 （百倍して自然数で比べる。）。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "当該処分を行えば当該銀行又はその子会社が保有する当該新規事業分野開拓会社等の議決権の数が当該処分基準日における基礎議決権数（国内の会社（法第十六条の四第一項に規定する国内の会社をいう。第十四項第二号及び次条第二項第十二号を除き、以下この章及び第五章において同じ。）及び事業再生会社（第七項に定める要件に該当するものに限る。以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において同じ。）の議決権についてはその総株主等の議決権に百分の五を乗じて得た議決権の数、外国の会社の議決権についてはその総株主等の議決権に百分の五十を乗じて得た議決権の数をいう。以下この項及び次項において同じ。）を下回ることとなる場合において、当該特定子会社が当該取得の日から処分基準日までの間に当該銀行又はその子会社の保有する当該新規事業分野開拓会社等の議決権のうち当該処分基準日における基礎議決権数を超える部分の議決権を処分したとき" en "disposal would bring holdings below the base number, and the portion exceeding the base number was disposed of by the reference date"]
 def «第十七条の二第十二項_基礎議決権数を超える部分を処分した» (w : «第十七条の二の事実»)
     (a : Ref «第十七条の二の議決権の取得») («百分率» : Nat) : Prop :=
   (w.«第十七条の二_当該銀行又はその子会社が保有する議決権の数» a - w.«第十七条の二_処分していない議決権の数» a) * 100 <
@@ -1543,7 +1509,7 @@ instance (w : «第十七条の二の事実») (a : Ref «第十七条の二の�
 
 /-- 第十二項・第十三項: 取得 a による議決権を処分基準日までに処分せず（ただし書に当たらない。）、判断の日が処分基準日の翌日
 以後である。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "第五項から前項まで（第七項を除く。）の規定にかかわらず、特定子会社がその取得した第五項若しくは第九項に規定する会社（以下この項において「新規事業分野開拓会社」という。）、第六項に規定する会社若しくは第十項において読み替えて準用する第九項の内閣府令で定める会社に該当するもの（以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において「事業再生会社」という。）又は第八項に規定する会社若しくは前項において読み替えて準用する第九項の内閣府令で定める会社に該当するもの（以下この項において「地域活性化事業会社」という。）の議決権を処分基準日（新規事業分野開拓会社の議決権にあつてはその取得の日から十五年を経過する日をいい、事業再生会社及び地域活性化事業会社の議決権にあつてはその取得の日から十年を経過する日（当該議決権が第六項に規定する会社（同項第五号又は第六号に該当するものに限る。）の議決権である場合であつて、当該会社が当該支援を受けている期間が当該議決権の取得の日から十年を超えるときは、当該支援が終了する日）をいう。以下この項において同じ。）までに処分しないときは、当該新規事業分野開拓会社、当該事業再生会社及び当該地域活性化事業会社（以下この項、第十七条の六第一項第九号、第十七条の七の三第四項並びに第三十五条第一項第十二号、第十五号及び第十七号において「新規事業分野開拓会社等」という。）は、処分基準日の翌日からは新規事業分野開拓会社にあつては当該銀行に係る法第十六条の二第一項第十二号に規定する内閣府令で定める会社に、事業再生会社にあつては当該銀行に係る同項第十三号に規定する内閣府令で定める会社に、地域活性化事業会社にあつては当該銀行に係る同項第十四号に規定する内閣府令で定める会社に、それぞれ該当しないものとする。ただし、当該処分を行えば当該銀行又はその子会社が保有する当該新規事業分野開拓会社等の議決権の数が当該処分基準日における基礎議決権数（国内の会社（法第十六条の四第一項に規定する国内の会社をいう。第十四項第二号及び次条第二項第十二号を除き、以下この章及び第五章において同じ。）及び事業再生会社（第七項に定める要件に該当するものに限る。以下この章並びに第三十五条第一項第十二号、第十五号及び第十七号において同じ。）の議決権についてはその総株主等の議決権に百分の五を乗じて得た議決権の数、外国の会社の議決権についてはその総株主等の議決権に百分の五十を乗じて得た議決権の数をいう。以下この項及び次項において同じ。）を下回ることとなる場合において、当該特定子会社が当該取得の日から処分基準日までの間に当該銀行又はその子会社の保有する当該新規事業分野開拓会社等の議決権のうち当該処分基準日における基礎議決権数を超える部分の議決権を処分したときは、この限りでない" en "unless the voting rights acquired are disposed of by the disposal reference date (subject to the proviso), the company ceases to qualify from the next day"]
 def «第十七条の二第十二項_処分基準日までに処分しない» (w : «第十七条の二の事実») (a : Ref «第十七条の二の議決権の取得»)
     («処分基準日» : Date) («百分率» : Nat) («判断の日» : Date) : Prop :=
   «処分基準日» < «判断の日» ∧ w.«第十七条の二_処分していない議決権の数» a > 0 ∧
@@ -1555,7 +1521,7 @@ instance (w : «第十七条の二の事実») (a : Ref «第十七条の二の�
 
 /-- 第十二項: 特定子会社がその取得した新規事業分野開拓会社の議決権を処分基準日までに処分しないときは、当該新規事業分野開拓
 会社は、処分基準日の翌日からは当該銀行に係る法第十六条の二第一項第十二号に規定する内閣府令で定める会社に該当しない。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "新規事業分野開拓会社にあつては当該銀行に係る法第十六条の二第一項第十二号に規定する内閣府令で定める会社に" en "for a company developing new business fields, (ceases to be) a company specified under Article 16-2(1)(xii) for the bank"]
 def «第十七条の二第十二項_新規事業分野開拓会社に該当しない» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_新規事業分野開拓会社» w «当該銀行» p «判断の日» ∧
@@ -1570,7 +1536,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第十二項: 特定子会社がその取得した事業再生会社の議決権を処分基準日までに処分しないときは、当該事業再生会社は、処分基準日
 の翌日からは当該銀行に係る法第十六条の二第一項第十三号に規定する内閣府令で定める会社に該当しない。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "事業再生会社にあつては当該銀行に係る同項第十三号に規定する内閣府令で定める会社に" en "for a business revitalization company, (ceases to be) a company specified under item (xiii) for the bank"]
 def «第十七条の二第十二項_事業再生会社に該当しない» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_事業再生会社» w «当該銀行» p «判断の日» ∧
@@ -1585,7 +1551,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第十二項: 特定子会社がその取得した地域活性化事業会社の議決権を処分基準日までに処分しないときは、当該地域活性化事業会社
 は、処分基準日の翌日からは当該銀行に係る法第十六条の二第一項第十四号に規定する内閣府令で定める会社に該当しない。 -/
-@[provision "17_2/12"]
+@[provision "17_2/12", term "地域活性化事業会社にあつては当該銀行に係る同項第十四号に規定する内閣府令で定める会社に" en "for a regional revitalization business company, (ceases to be) a company specified under item (xiv) for the bank"]
 def «第十七条の二第十二項_地域活性化事業会社に該当しない» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_地域活性化事業会社» w «当該銀行» p «判断の日» ∧
@@ -1599,16 +1565,16 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
   unfold «第十七条の二第十二項_地域活性化事業会社に該当しない»; infer_instance
 
 /-- 第十三項第一号: 中小企業者の発行する株式等に係る議決権の期間（十年）。 -/
-@[provision "17_2/13/1"]
+@[provision "17_2/13/1", term "中小企業者の発行する株式等に係る議決権十年" en "voting rights on shares, etc. issued by an SME: ten years"]
 def «第十七条の二第十三項第一号の期間» : Period := .years 10
 
 /-- 第十三項第二号: 中小企業者以外の会社の発行する株式等に係る議決権の期間（三年）。 -/
-@[provision "17_2/13/2"]
+@[provision "17_2/13/2", term "中小企業者以外の会社の発行する株式等に係る議決権三年" en "voting rights on shares, etc. issued by a company other than an SME: three years"]
 def «第十七条の二第十三項第二号の期間» : Period := .years 3
 
 /-- 第十三項: 取得 a に係る処分基準日（その取得の日から、議決権の区分に応じ第一号又は第二号に定める期間を経過する日。発行者
 が中小企業者であるかは取得の日による。）。 -/
-@[provision "17_2/13"]
+@[provision "17_2/13", term "処分基準日（その取得の日から次の各号に掲げる議決権の区分に応じ、当該各号に定める期間を経過する日をいう" en "disposal reference date: the day the period set out in the following items elapses from acquisition"]
 def «第十七条の二第十三項_処分基準日» (w : «第十七条の二の事実») (p : Ref «民法».«人»)
     (a : Ref «第十七条の二の議決権の取得») : Date :=
   if «第十七条の二_中小企業者» w p (w.«第十七条の二_取得の日» a) then
@@ -1616,11 +1582,11 @@ def «第十七条の二第十三項_処分基準日» (w : «第十七条の二
   else Period.lastDay (w.«第十七条の二_取得の日» a) «第十七条の二第十三項第二号の期間»
 
 /-- 第十三項: 取得が当該銀行又はその特定子会社以外の子会社によるものである。 -/
-@[provision "17_2/13"]
+@[provision "17_2/13", term "銀行又はその特定子会社以外の子会社がその取得した" en "acquired by the bank or a subsidiary other than its specified subsidiaries"]
 def «第十七条の二第十三項_銀行又は特定子会社以外の子会社による取得» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人»)
     (e : Ref «子会社化の事由») : Prop :=
   w.«第十七条の四_取得し又は株式等を所有する者» e ∈
-    «当該銀行又はその特定子会社以外の子会社» w.«to子会社の範囲に関する事実» «当該銀行»
+    «当該銀行又はその特定子会社以外の子会社» w.«to第十六条の二の事実» «当該銀行»
 
 instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
     Decidable («第十七条の二第十三項_銀行又は特定子会社以外の子会社による取得» w b e) := by
@@ -1629,7 +1595,7 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (e :
 /-- 第十三項: 銀行又はその特定子会社以外の子会社がその取得した事業再生会社（第七項に定める要件に該当するもの）の議決権を
 処分基準日までに処分しないとき（ただし書の場合を除く。）は、当該事業再生会社は、処分基準日の翌日からは当該銀行に係る
 法第十六条の二第一項第十三号に規定する内閣府令で定める会社に該当しない。 -/
-@[provision "17_2/13"]
+@[provision "17_2/13", term "第六項及び第十項の規定にかかわらず、銀行又はその特定子会社以外の子会社がその取得した事業再生会社の議決権を処分基準日（その取得の日から次の各号に掲げる議決権の区分に応じ、当該各号に定める期間を経過する日をいう。以下この項において同じ。）までに処分しないときは、当該事業再生会社は、処分基準日の翌日からは当該銀行に係る法第十六条の二第一項第十三号に規定する内閣府令で定める会社に該当しないものとする。ただし、当該処分を行えば当該銀行又はその特定子会社以外の子会社が保有する当該事業再生会社の議決権の数が当該処分基準日における基礎議決権数を下回ることとなる場合において、当該銀行又はその特定子会社以外の子会社が当該取得の日から処分基準日までの間に当該銀行又はその特定子会社以外の子会社の保有する当該事業再生会社の議決権のうち当該処分基準日における基礎議決権数を超える部分の議決権を処分したときは、この限りでない" en "a business revitalization company whose voting rights are not disposed of by the reference date ceases to qualify from the next day (subject to the proviso)"]
 def «第十七条の二第十三項_事業再生会社に該当しない» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_第七項の要件に該当する事業再生会社» w «当該銀行» p «判断の日» ∧
@@ -1644,7 +1610,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第五項・第九項・第十二項: 当該銀行に係る法第十六条の二第一項第十二号に規定する内閣府令で定める会社（新規事業分野開拓
 会社であつて、第十二項により該当しないものとされないもの）。 -/
-@[provision "17_2/12", defines «銀行法».«新たな事業分野を開拓する会社»]
+@[provision "17_2/12", term "当該銀行に係る法第十六条の二第一項第十二号に規定する内閣府令で定める会社" en "company specified by Cabinet Office Order under Article 16-2(1)(xii) of the Act for the bank", defines «銀行法».«新たな事業分野を開拓する会社»]
 def «第十七条の二_法第十六条の二第一項第十二号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_新規事業分野開拓会社» w «当該銀行» p «判断の日» ∧
@@ -1656,7 +1622,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第六項・第十項・第十二項・第十三項: 当該銀行に係る法第十六条の二第一項第十三号に規定する内閣府令で定める会社（事業再生
 会社であつて、第十二項又は第十三項により該当しないものとされないもの）。 -/
-@[provision "17_2/13", defines «銀行法».«経営の向上に寄与する新たな事業活動を行う会社»]
+@[provision "17_2/13", term "当該銀行に係る法第十六条の二第一項第十三号に規定する内閣府令で定める会社" en "company specified by Cabinet Office Order under Article 16-2(1)(xiii) of the Act for the bank", defines «銀行法».«経営の向上に寄与する新たな事業活動を行う会社»]
 def «第十七条の二_法第十六条の二第一項第十三号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_事業再生会社» w «当該銀行» p «判断の日» ∧
@@ -1669,7 +1635,7 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-- 第八項・第十一項・第十二項: 当該銀行に係る法第十六条の二第一項第十四号に規定する内閣府令で定める会社（地域活性化事業会社
 であつて、第十二項により該当しないものとされないもの）。 -/
-@[provision "17_2/12", defines «銀行法».«地域の活性化に資する事業活動を行う会社»]
+@[provision "17_2/12", term "当該銀行に係る同項第十四号に規定する内閣府令で定める会社" en "company specified by Cabinet Office Order under item (xiv) of that paragraph for the bank", defines «銀行法».«地域の活性化に資する事業活動を行う会社»]
 def «第十七条の二_法第十六条の二第一項第十四号の会社» (w : «第十七条の二の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の二_地域活性化事業会社» w «当該銀行» p «判断の日» ∧
@@ -1682,13 +1648,8 @@ instance (w : «第十七条の二の事実») (b p : Ref «民法».«人») (t
 
 /-! ## 第十四項（特定子会社） -/
 
-/-- 第十四項・第十五項第二号: 業務 u が附帯する、同じ会社の営む業務（次条の附帯する業務の事実による。）。 -/
-@[provision "17_2/14"]
-def «第十七条の二_附帯の対象となる業務» (w : «第十七条の二の事実») (u : Ref «業務») : List (Ref «業務») :=
-  «第十七条の三_附帯の対象となる業務» w.«to第十七条の三の事実» u
-
 /-- 第十四項第一号: 次条第二項第十二号に掲げる業務。 -/
-@[provision "17_2/14/1"]
+@[provision "17_2/14/1", term "次条第二項第十二号に掲げる業務" en "business listed in paragraph 2, item 12 of the following Article"]
 def «第十七条の二第十四項第一号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
   «第十七条の三第二項第十二号の業務» w.«to第十七条の三の事実» u
 
@@ -1698,15 +1659,16 @@ instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable 
 /-- 第十四項第二号: 他の事業者等の経営に関する相談の実施、当該他の事業者等の業務に関連する事業者等又は顧客の紹介その他の
 必要な情報の提供及び助言（前号に掲げる業務による資金の供給を受け、又は受けることが見込まれる国内の会社その他の団体に係る
 ものを主として行うものに限る。）。 -/
-@[provision "17_2/14/2"]
+@[provision "17_2/14/2", term "他の事業者等の経営に関する相談の実施、当該他の事業者等の業務に関連する事業者等又は顧客の紹介その他の必要な情報の提供及び助言（前号に掲げる業務による資金の供給を受け、又は受けることが見込まれる国内の会社その他の団体に係るものを主として行うものに限る。）" en "management consulting, introductions and information/advice, mainly for entities receiving funds under item 1"]
 def «第十七条の二第十四項第二号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
-  .«経営に関する相談等» true ∈ w.«第十七条の二_業務が該当する本条の記述» u
+  .«経営に関する相談等» ∈ w.«第十七条の二_業務が該当する本条の記述» u ∧
+    w.«第十七条の二_資金の供給を受ける団体に係るものを主として行う» u = true
 
 instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable («第十七条の二第十四項第二号の業務» w u) := by
   unfold «第十七条の二第十四項第二号の業務»; infer_instance
 
 /-- 第十四項第三号: 次条第二項第十四号の三に掲げる業務。 -/
-@[provision "17_2/14/3"]
+@[provision "17_2/14/3", term "次条第二項第十四号の三に掲げる業務" en "business listed in paragraph 2, item 14-3 of the following Article"]
 def «第十七条の二第十四項第三号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
   «第十七条の三第二項第十四号の三の業務» w.«to第十七条の三の事実» u
 
@@ -1714,7 +1676,7 @@ instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable 
   unfold «第十七条の二第十四項第三号の業務»; infer_instance
 
 /-- 第十四項各号に掲げる業務。 -/
-@[provision "17_2/14"]
+@[provision "17_2/14", term "次に掲げる業務" en "the businesses listed below"]
 def «第十七条の二第十四項各号の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
   «第十七条の二第十四項第一号の業務» w u ∨ «第十七条の二第十四項第二号の業務» w u ∨ «第十七条の二第十四項第三号の業務» w u
 
@@ -1723,13 +1685,12 @@ instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable 
 
 /-- 第十四項: 法第十六条の二第一項第十二号に規定する内閣府令で定めるもの（特定子会社）は、次に掲げる業務及びこれらに附帯
 する業務を専ら営む会社とする。会社 c がそれに当たる。 -/
-@[provision "17_2/14", term "法第十六条の二第一項第十二号に規定する内閣府令で定めるもの" context "特定子会社"
-    en "specified subsidiary companies under Article 16-2(1)(xii) of the Act", defines «銀行法».«特定子会社»]
+@[provision "17_2/14", term "法第十六条の二第一項第十二号に規定する内閣府令で定めるものは、次に掲げる業務及びこれらに附帯する業務を専ら営む会社とする" en "specified subsidiary companies under Article 16-2(1)(xii) of the Act", defines «銀行法».«特定子会社»]
 def «第十七条の二第十四項の会社» (w : «第十七条の二の事実») (c : Ref «民法».«人») : Prop :=
   w.«第十七条の二_会社が営む業務» c ≠ [] ∧
     ∀ u ∈ w.«第十七条の二_会社が営む業務» c,
       «第十七条の二第十四項各号の業務» w u ∨
-        ∃ m ∈ «第十七条の二_附帯の対象となる業務» w u, «第十七条の二第十四項各号の業務» w m
+        ∃ m ∈ «第十七条の三_附帯の対象となる業務» w.«to第十七条の三の事実» u, «第十七条の二第十四項各号の業務» w m
 
 instance (w : «第十七条の二の事実») (c : Ref «民法».«人») : Decidable («第十七条の二第十四項の会社» w c) := by
   unfold «第十七条の二第十四項の会社»; infer_instance
@@ -1738,7 +1699,7 @@ instance (w : «第十七条の二の事実») (c : Ref «民法».«人») : De
 /-! ## 第十五項（法第十六条の二第一項第十六号の持株会社） -/
 
 /-- 第十五項第一号イ: 銀行。 -/
-@[provision "17_2/15/1/1"]
+@[provision "17_2/15/1/1", term "銀行" en "bank"]
 def «第十七条の二第十五項第一号イの会社» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» d
 
@@ -1746,31 +1707,31 @@ instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : De
   unfold «第十七条の二第十五項第一号イの会社»; infer_instance
 
 /-- 第十五項第一号ロ: 長期信用銀行。 -/
-@[provision "17_2/15/1/2"]
+@[provision "17_2/15/1/2", term "長期信用銀行" en "long-term credit bank"]
 def «第十七条の二第十五項第一号ロの会社» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
-  «長期信用銀行» w.«to子会社の範囲に関する事実» d
+  «長期信用銀行» w.«to第十六条の二の事実» d
 
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二第十五項第一号ロの会社» w d) := by
   unfold «第十七条の二第十五項第一号ロの会社»; infer_instance
 
 /-- 第十五項第一号ハ: 保険会社。 -/
-@[provision "17_2/15/1/3"]
+@[provision "17_2/15/1/3", term "保険会社" en "insurance company"]
 def «第十七条の二第十五項第一号ハの会社» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
-  «保険会社» w.«to子会社の範囲に関する事実» d
+  «保険会社» w.«to第十六条の二の事実» d
 
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二第十五項第一号ハの会社» w d) := by
   unfold «第十七条の二第十五項第一号ハの会社»; infer_instance
 
 /-- 第十五項第一号ニ: 少額短期保険業者。 -/
-@[provision "17_2/15/1/4"]
+@[provision "17_2/15/1/4", term "少額短期保険業者" en "small-amount and short-term insurer"]
 def «第十七条の二第十五項第一号ニの会社» (w : «第十七条の二の事実») (d : Ref «民法».«人») : Prop :=
-  «少額短期保険業者» w.«to子会社の範囲に関する事実» d
+  «少額短期保険業者» w.«to第十六条の二の事実» d
 
 instance (w : «第十七条の二の事実») (d : Ref «民法».«人») : Decidable («第十七条の二第十五項第一号ニの会社» w d) := by
   unfold «第十七条の二第十五項第一号ニの会社»; infer_instance
 
 /-- 第十五項第一号: 次に掲げる会社のいずれかを子会社とする持株会社 c。 -/
-@[provision "17_2/15/1"]
+@[provision "17_2/15/1", term "次に掲げる会社のいずれかを子会社とする持株会社" en "a holding company having any of the following as a subsidiary"]
 def «第十七条の二第十五項第一号の持株会社» (w : «第十七条の二の事実») (c : Ref «民法».«人») : Prop :=
   «持株会社» w.«to持株会社の事実» c ∧
     ∃ d ∈ «子会社の一覧» w.«to子会社の事実» c,
@@ -1780,10 +1741,15 @@ def «第十七条の二第十五項第一号の持株会社» (w : «第十七�
 instance (w : «第十七条の二の事実») (c : Ref «民法».«人») : Decidable («第十七条の二第十五項第一号の持株会社» w c) := by
   unfold «第十七条の二第十五項第一号の持株会社»; infer_instance
 
+/-- 第十六項: 法第二条第十一項の議決権についての準用。 -/
+@[provision "17_2/16", term "法第二条第十一項の規定は、第六項第九号、第七項、第九項（第十項及び第十一項において読み替えて準用する場合を含む。）、第十二項、第十三項及び前項第二号ロに規定する議決権について準用する" en "Article 2(11) of the Act applies mutatis mutandis to the voting rights in the listed provisions", entity]
+structure «第十七条の二第十六項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第十六項: 法第二条第十一項の規定は、第六項第九号、第七項、第九項（第十項及び第十一項において読み替えて準用する場合を
 含む。）、第十二項、第十三項及び前項第二号ロに規定する議決権について準用する。「保有者たち」が、会社 p の議決権（法第二条
 第十一項により保有する議決権に算入されるもの）を保有する。 -/
-@[provision "17_2/16", applies "356AC0000000059:2/11"]
+@[provision "17_2/16", term "前項第二号ロに規定する議決権" en "the voting rights provided in item 2 (b) of the preceding paragraph", applies "356AC0000000059:2/11"]
 def «第十七条の二第十六項_議決権を保有する» (w : «子会社の事実») («保有者たち» : List (Ref «民法».«人»))
     (p : Ref «民法».«人») : Prop :=
   «保有する議決権の数の合計» w «保有者たち» p > 0
@@ -1793,7 +1759,7 @@ instance (w : «子会社の事実») (hs : List (Ref «民法».«人»)) (p : 
   unfold «第十七条の二第十六項_議決権を保有する»; infer_instance
 
 /-- 第十五項第二号: 当該持株会社の子会社の経営管理を行う業務。 -/
-@[provision "17_2/15/2"]
+@[provision "17_2/15/2", term "当該持株会社の子会社の経営管理を行う業務" en "business of managing the subsidiaries of the holding company"]
 def «第十七条の二第十五項第二号_経営管理の業務» (w : «第十七条の二の事実») (u : Ref «業務») : Prop :=
   .«子会社の経営管理» ∈ w.«第十七条の二_業務が該当する本条の記述» u
 
@@ -1801,7 +1767,7 @@ instance (w : «第十七条の二の事実») (u : Ref «業務») : Decidable 
   unfold «第十七条の二第十五項第二号_経営管理の業務»; infer_instance
 
 /-- 第十五項第二号イ: 次条第一項各号に掲げる業務であつて、当該銀行等の営む業務のために営むもの。 -/
-@[provision "17_2/15/2/1"]
+@[provision "17_2/15/2/1", term "次条第一項各号に掲げる業務であつて、当該銀行等の営む業務のために営むもの" en "businesses listed in paragraph 1 of the following Article conducted for the business of the bank, etc."]
 def «第十七条の二第十五項第二号イの業務» (w : «第十七条の二の事実») («当該銀行» : Ref «民法».«人») (u : Ref «業務») :
     Prop :=
   «第十七条の三第一項の業務» w.«to第十七条の三の事実» u ∧ «第十七条の二_当該銀行等の営む業務のために営む» w «当該銀行» u
@@ -1812,12 +1778,12 @@ instance (w : «第十七条の二の事実») (b : Ref «民法».«人») (u :
 
 /-- 第十五項第二号ロ: 当該持株会社 c の議決権を保有する銀行（当該銀行の子会社が当該議決権を保有する場合を含む。）が信託兼営
 銀行である。 -/
-@[provision "17_2/15/2/2"]
+@[provision "17_2/15/2/2", term "当該持株会社の議決権を保有する銀行が信託兼営銀行である場合（当該銀行の子会社が当該議決権を保有する場合を含む。）" en "the bank holding voting rights in the holding company is a trust bank (including where its subsidiary holds them)"]
 def «第十七条の二第十五項第二号ロ_議決権を保有する銀行が信託兼営銀行である» (w : «第十七条の二の事実»)
     (c : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», «銀行» w.«to銀行の事実» q ∧
     «第十七条の二第十六項_議決権を保有する» w.«to子会社の事実» («当該銀行又はその子会社» w.«to子会社の事実» q) c ∧
-    «当該銀行が信託兼営銀行である» w.«to子会社の範囲に関する事実» q
+    «当該銀行が信託兼営銀行である» w.«to第十六条の二の事実» q
 
 instance (w : «第十七条の二の事実») (c : Ref «民法».«人») :
     Decidable («第十七条の二第十五項第二号ロ_議決権を保有する銀行が信託兼営銀行である» w c) := by
@@ -1827,21 +1793,25 @@ instance (w : «第十七条の二の事実») (c : Ref «民法».«人») :
 から第二十三号までに掲げる業務を、保険会社等を子会社としていない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、
 信託専門会社等を子会社としていない場合（当該持株会社の議決権を保有する銀行が信託兼営銀行である場合（当該銀行の子会社が当該
 議決権を保有する場合を含む。）を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ除く。）。 -/
-@[provision "17_2/15/2/2"]
+@[provision "17_2/15/2/2", term "次条第二項各号に掲げる業務（当該持株会社が証券専門会社等を子会社としていない場合にあつては同項第十九号から第二十三号までに掲げる業務を、当該持株会社が保険会社等を子会社としていない場合にあつては同項第二十四号から第三十四号までに掲げる業務を、当該持株会社が信託専門会社等を子会社としていない場合（当該持株会社の議決権を保有する銀行が信託兼営銀行である場合（当該銀行の子会社が当該議決権を保有する場合を含む。）を除く。）にあつては同項第三十五号から第三十七号までに掲げる業務を、それぞれ除く。）" en "businesses listed in paragraph 2 of the following Article, with the stated exclusions"]
 def «第十七条の二第十五項第二号ロの業務» (w : «第十七条の二の事実») (c : Ref «民法».«人») (u : Ref «業務») : Prop :=
-  «第十七条の二_子会社としていない場合の業務を除く» w c True
-    («第十七条の二第十五項第二号ロ_議決権を保有する銀行が信託兼営銀行である» w c) u
+  «第十七条の三第二項の業務» w.«to第十七条の三の事実» u ∧
+    ¬ «第十七条の二_証券専門会社等を子会社としていない場合に除かれる業務» w c u ∧
+    ¬ «第十七条の二_保険会社等を子会社としていない場合に除かれる業務» w c u ∧
+    ¬ («第十七条の三第五項第一号の業務» w.«to第十七条の三の事実» u ∧
+      unless' («第十七条の二_信託専門会社等を子会社としていない» w.«to第十六条の二の事実» c)
+        («第十七条の二第十五項第二号ロ_議決権を保有する銀行が信託兼営銀行である» w c))
 
 instance (w : «第十七条の二の事実») (c : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第十七条の二第十五項第二号ロの業務» w c u) := by
   unfold «第十七条の二第十五項第二号ロの業務»; infer_instance
 
 /-- 第十五項第二号: 当該持株会社の子会社の経営管理を行う業務及びこれに附帯する業務並びにイ・ロに掲げる業務。 -/
-@[provision "17_2/15/2"]
+@[provision "17_2/15/2", term "当該持株会社の子会社の経営管理を行う業務及びこれに附帯する業務並びに次に掲げる業務" en "business of managing subsidiaries and incidental business, and the businesses listed below"]
 def «第十七条の二第十五項第二号の業務» (w : «第十七条の二の事実») («当該銀行» c : Ref «民法».«人») (u : Ref «業務») :
     Prop :=
   «第十七条の二第十五項第二号_経営管理の業務» w u ∨
-    (∃ m ∈ «第十七条の二_附帯の対象となる業務» w u, «第十七条の二第十五項第二号_経営管理の業務» w m) ∨
+    (∃ m ∈ «第十七条の三_附帯の対象となる業務» w.«to第十七条の三の事実» u, «第十七条の二第十五項第二号_経営管理の業務» w m) ∨
     «第十七条の二第十五項第二号イの業務» w «当該銀行» u ∨ «第十七条の二第十五項第二号ロの業務» w c u
 
 instance (w : «第十七条の二の事実») (b c : Ref «民法».«人») (u : Ref «業務») :
@@ -1850,7 +1820,7 @@ instance (w : «第十七条の二の事実») (b c : Ref «民法».«人») (u
 
 /-- 第十五項第二号: 前号に掲げるもののほか、当該持株会社の子会社の経営管理を行う業務及びこれに附帯する業務並びにイ・ロに
 掲げる業務を専ら営む持株会社 c。 -/
-@[provision "17_2/15/2"]
+@[provision "17_2/15/2", term "前号に掲げるもののほか、当該持株会社の子会社の経営管理を行う業務及びこれに附帯する業務並びに次に掲げる業務を専ら営む持株会社" en "a holding company exclusively conducting those businesses"]
 def «第十七条の二第十五項第二号の持株会社» (w : «第十七条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   «持株会社» w.«to持株会社の事実» c ∧
     w.«第十七条の二_会社が営む業務» c ≠ [] ∧
@@ -1860,7 +1830,7 @@ instance (w : «第十七条の二の事実») (b c : Ref «民法».«人») : 
   unfold «第十七条の二第十五項第二号の持株会社»; infer_instance
 
 /-- 第十五項: 法第十六条の二第一項第十六号に規定する内閣府令で定めるものは、次に掲げるものとする。 -/
-@[provision "17_2/15", term "法第十六条の二第一項第十六号に規定する内閣府令で定めるもの" en "holding companies specified under Article 16-2(1)(xvi) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
+@[provision "17_2/15", term "法第十六条の二第一項第十六号に規定する内閣府令で定めるものは、次に掲げるものとする" en "the holding companies specified by Cabinet Office Order under Article 16-2(1)(xvi) of the Act", defines «銀行法».«第十六条の二第一項第十六号の持株会社の形態»]
 def «第十七条の二第十五項の持株会社» (w : «第十七条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   «第十七条の二第十五項第一号の持株会社» w c ∨ «第十七条の二第十五項第二号の持株会社» w «当該銀行» c
 

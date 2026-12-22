@@ -41,14 +41,14 @@ structure «第二十九条の予備審査の事実» extends «第二十八条�
   «第二十九条_予備審査のため提出した書面» : («外国銀行» : Ref «民法».«人») → List «第二十八条の添付書面»
   /-- 当該外国銀行が予備審査を求めるための書面を金融庁長官を経由して内閣総理大臣に提出したか。 -/
   «第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した» : («外国銀行» : Ref «民法».«人») → Bool
-attribute [provision "29/1", term "提出した書面" paraphrase "前条第一項に定めるところに準じた書面" en "documents submitted for the preliminary examination"] «銀行法施行規則».«第二十九条の予備審査の事実».«第二十九条_予備審査のため提出した書面»
-attribute [provision "29/1", term "書面を金融庁長官を経由して内閣総理大臣に提出した" paraphrase "書面を金融庁長官を経由して内閣総理大臣に提出して" en "has submitted the documents to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十九条の予備審査の事実».«第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した»
+attribute [provision "29/1", term "前条第一項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出" en "submits documents conforming to paragraph (1) of the preceding Article to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十九条の予備審査の事実».«第二十九条_予備審査のため提出した書面»
+attribute [provision "29/1", term "金融庁長官を経由して内閣総理大臣に提出" en "submits to the Prime Minister via the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十九条の予備審査の事実».«第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した»
 
 /-! ## 第二十九条 -/
 
 /-- 第二十九条: 法第四十七条第一項の規定に基づき法第四条第一項の規定による営業の免許を受けようとする外国銀行
 である。 -/
-@[provision "29/1"]
+@[provision "29/1", term "法第四十七条第一項の規定に基づき法第四条第一項の規定による営業の免許を受けようとする外国銀行" en "a foreign bank seeking a business licence under Article 4(1) of the Act pursuant to Article 47(1) of the Act"]
 def «第二十九条_営業の免許を受けようとする外国銀行» (w : «第二十九条の予備審査の事実») («外国銀行» : Ref «民法».«人») :
     Prop :=
   «第四十七条_外国銀行である» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -60,7 +60,7 @@ instance (w : «第二十九条の予備審査の事実») (f : Ref «民法».�
 
 /-- 第二十九条: 前条第一項に定めるところに準じた書面（同項各号の書面に相当するもの。第十号の書面は外国の
 行政機関の許可等を要する場合に限る。）。 -/
-@[provision "29/1"]
+@[provision "29/1", term "前条第一項に定めるところに準じた書面" en "documents conforming to what is prescribed in paragraph (1) of the preceding Article"]
 def «第二十九条_前条第一項に定めるところに準じた書面» (w : «第二十九条の予備審査の事実») («外国銀行» : Ref «民法».«人») :
     List «第二十八条の添付書面» :=
   «第二十八条第一項の添付書面» w.«to第二十八条の外国銀行の免許申請の事実» «外国銀行»
@@ -69,7 +69,7 @@ def «第二十九条_前条第一項に定めるところに準じた書面» (
 は、前条第一項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出して予備審査を求めることが
 できる。その外国銀行が、前条第一項に準じた書面をすべて金融庁長官を経由して内閣総理大臣に提出して予備審査を
 求めた。 -/
-@[provision "29/1", term "予備審査" context "外国銀行" en "preliminary examination for a foreign bank's business licence"]
+@[provision "29/1", term "法第四十七条第一項の規定に基づき法第四条第一項の規定による営業の免許を受けようとする外国銀行は、前条第一項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出して予備審査を求めることができる" en "a foreign bank seeking a business licence under Article 4(1) of the Act pursuant to Article 47(1) of the Act may request a preliminary examination by submitting documents conforming to paragraph (1) of the preceding Article to the Prime Minister via the Commissioner of the Financial Services Agency"]
 def «第二十九条_予備審査を求めた» (w : «第二十九条の予備審査の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第二十九条_営業の免許を受けようとする外国銀行» w «外国銀行» ∧
   w.«第二十九条_予備審査の書面を金融庁長官を経由して内閣総理大臣に提出した» «外国銀行» = true ∧

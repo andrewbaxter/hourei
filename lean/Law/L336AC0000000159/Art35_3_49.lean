@@ -41,6 +41,8 @@ structure «第三十五条の三の四十九の事実» extends «指定信用�
   /-- その者が名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いているか（判断を要する
   事項）。 -/
   «名称又は商号中に指定信用情報機関と誤認されるおそれのある文字を用いている» : Ref «民法».«人» → Bool
+attribute [provision "35_3_49/1", term "貸金業法第四十一条の十三第一項の規定による指定を受けた者" en "person designated under Article 41-13(1) of the Money Lending Business Act"] «割賦販売法».«第三十五条の三の四十九の事実».«貸金業法第四十一条の十三第一項の規定による指定を受けている»
+attribute [provision "35_3_49/1", term "その名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用い" en "uses in its name or trade name characters likely to be mistaken for a designated credit information agency"] «割賦販売法».«第三十五条の三の四十九の事実».«名称又は商号中に指定信用情報機関と誤認されるおそれのある文字を用いている»
 
 namespace «第三十五条の三の四十九»
 
@@ -59,8 +61,8 @@ instance (w : «第三十五条の三の四十九の事実») (p : Ref «民法�
   unfold «貸金業法第四十一条の十三第一項の規定による指定を受けた者»; infer_instance
 
 /-- 第一項: 名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いる（判断を要する事項）。 -/
-@[provision "35_3_49/1", term "指定信用情報機関と誤認されるおそれのある文字"
-    en "characters likely to be mistaken for a designated credit information agency" status "open"]
+@[provision "35_3_49/1", term "その名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用い"
+    en "uses in its name or trade name characters likely to be mistaken for a designated credit information agency" status "open"]
 def «誤認されるおそれのある文字を用いる» (w : «第三十五条の三の四十九の事実») (p : Ref «民法».«人») : Prop :=
   w.«名称又は商号中に指定信用情報機関と誤認されるおそれのある文字を用いている» p = true
 
@@ -70,7 +72,8 @@ instance (w : «第三十五条の三の四十九の事実») (p : Ref «民法�
 
 /-- 第一項: 指定信用情報機関でない者（貸金業法第四十一条の十三第一項の規定による指定を受けた者を除く。）は、その
 名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いてはならない（基準日は文字を用いている日）。 -/
-@[provision "35_3_49/1", term "その名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いた" paraphrase "指定信用情報機関と誤認されるおそれのある文字を用いてはならない" en "has used in its name or trade name characters likely to be mistaken for a designated credit information agency"]
+@[provision "35_3_49/1", term "指定信用情報機関でない者（貸金業法第四十一条の十三第一項の規定による指定を受けた者を除く。）は、その名称又は商号中に、指定信用情報機関と誤認されるおそれのある文字を用いてはならない"
+    en "a person that is not a designated credit information agency (excluding a person designated under Article 41-13(1) of the Money Lending Business Act) shall not use in its name or trade name characters likely to be mistaken for a designated credit information agency"]
 def «名称の使用制限に違反する» («基準日» : Date) (w : «第三十五条の三の四十九の事実»)
     («指定信用情報機関でない者» : Ref «民法».«人») : Prop :=
   ¬ «割賦販売法».«指定信用情報機関» «基準日» w.«to指定信用情報機関の事実» «指定信用情報機関でない者» ∧

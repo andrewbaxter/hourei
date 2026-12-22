@@ -53,11 +53,16 @@ structure «第三十四条の六十三の二十の事実» extends «取扱業�
   /-- 第五号: 業務の適正かつ確実な遂行を確保し、顧客の保護を図るため必要がある場合には、当該業務の委託に
   係る契約の変更又は解除をする等の必要な措置を講ずるための措置を講じているか。 -/
   «委託に係る契約の変更又は解除をする等の措置を講ずるための措置を講じている» : Ref «民法».«人» → Bool
+attribute [provision "34_63_20/1/1", term "当該業務を適正かつ確実に遂行することができる能力を有する者に委託するための措置" en "measures to entrust the business to a person capable of performing it properly and reliably"] «銀行法施行規則».«第三十四条の六十三の二十の事実».«能力を有する者に委託するための措置を講じている»
+attribute [provision "34_63_20/1/2", term "委託先における当該業務の実施状況を、定期的に又は必要に応じて確認すること等により、委託先が当該業務を適正かつ確実に遂行しているかを検証し、必要に応じ改善させる等、委託先に対する必要かつ適切な監督等を行うための措置" en "measures for necessary and appropriate supervision of the entrustee, such as verifying, by checking periodically or as needed how the entrustee performs the business, whether it performs the business properly and reliably, and having it improve as needed"] «銀行法施行規則».«第三十四条の六十三の二十の事実».«委託先に対する必要かつ適切な監督等を行うための措置を講じている»
+attribute [provision "34_63_20/1/3", term "委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle appropriately and promptly complaints from customers of the electronic payment handling services performed by the entrustee"] «銀行法施行規則».«第三十四条の六十三の二十の事実».«委託先が行う業務の顧客からの苦情を処理するために必要な措置を講じている»
+attribute [provision "34_63_20/1/4", term "委託先が当該業務を適切に行うことができない事態が生じた場合には、他の適切な第三者に当該業務を速やかに委託する等、電子決済等取扱業の顧客の保護に支障が生じること等を防止するための措置" en "measures to prevent impairment of the protection of customers of the electronic payment handling services, such as promptly entrusting the business to another appropriate third party where the entrustee becomes unable to perform it appropriately"] «銀行法施行規則».«第三十四条の六十三の二十の事実».«委託先が業務を行えない事態における顧客の保護のための措置を講じている»
+attribute [provision "34_63_20/1/5", term "電子決済等取扱業者の業務の適正かつ確実な遂行を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置" en "measures enabling necessary measures such as amending or terminating the outsourcing contract where necessary to ensure proper and reliable performance of the business and protect its customers"] «銀行法施行規則».«第三十四条の六十三の二十の事実».«委託に係る契約の変更又は解除をする等の措置を講ずるための措置を講じている»
 
 /-! ## 柱書 -/
 
 /-- 柱書: 電子決済等取扱業者が、その業務の一部を第三者に委託する場合。 -/
-@[provision "34_63_20/1"]
+@[provision "34_63_20/1", term "その業務の一部を第三者に委託する場合" en "where it entrusts part of its business to a third party"]
 def «取扱業者が業務の一部を第三者に委託する場合» (w : «第三十四条の六十三の二十の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -70,8 +75,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 /-! ## 各号 -/
 
 /-- 第一号: 当該業務を適正かつ確実に遂行することができる能力を有する者に委託するための措置（判断を要する）。 -/
-@[provision "34_63_20/1/1", term "能力を有する者に委託するための措置"
-    en "measures to entrust to a capable person" status "open"]
+@[provision "34_63_20/1/1", term "当該業務を適正かつ確実に遂行することができる能力を有する者に委託するための措置" en "measures to entrust the business to a person capable of performing it properly and reliably" status "open"]
 def «第三十四条の六十三の二十第一号の措置» (w : «第三十四条の六十三の二十の事実») (p : Ref «民法».«人») : Prop :=
   w.«能力を有する者に委託するための措置を講じている» p = true
 
@@ -80,8 +84,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
   unfold «第三十四条の六十三の二十第一号の措置»; infer_instance
 
 /-- 第二号: 委託先に対する必要かつ適切な監督等を行うための措置（判断を要する）。 -/
-@[provision "34_63_20/1/2", term "委託先に対する必要かつ適切な監督等を行うための措置"
-    en "measures for necessary and appropriate supervision of the entrustee" status "open"]
+@[provision "34_63_20/1/2", term "委託先における当該業務の実施状況を、定期的に又は必要に応じて確認すること等により、委託先が当該業務を適正かつ確実に遂行しているかを検証し、必要に応じ改善させる等、委託先に対する必要かつ適切な監督等を行うための措置" en "measures for necessary and appropriate supervision of the entrustee, such as verifying, by checking periodically or as needed how the entrustee performs the business, whether it performs the business properly and reliably, and having it improve as needed" status "open"]
 def «第三十四条の六十三の二十第二号の措置» (w : «第三十四条の六十三の二十の事実») (p : Ref «民法».«人») : Prop :=
   w.«委託先に対する必要かつ適切な監督等を行うための措置を講じている» p = true
 
@@ -91,7 +94,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 
 /-- 第三号: 委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置（判断を
 要する）。 -/
-@[provision "34_63_20/1/3", term "委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures to handle complaints about business performed by the entrustee" status "open"]
+@[provision "34_63_20/1/3", term "委託先が行う電子決済等取扱業の顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle appropriately and promptly complaints from customers of the electronic payment handling services performed by the entrustee" status "open"]
 def «第三十四条の六十三の二十第三号の措置» (w : «第三十四条の六十三の二十の事実») (p : Ref «民法».«人») : Prop :=
   w.«委託先が行う業務の顧客からの苦情を処理するために必要な措置を講じている» p = true
 
@@ -101,8 +104,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 
 /-- 第四号: 委託先が当該業務を適切に行うことができない事態が生じた場合に、電子決済等取扱業の顧客の保護に
 支障が生じること等を防止するための措置（判断を要する）。 -/
-@[provision "34_63_20/1/4", term "顧客の保護に支障が生じること等を防止するための措置"
-    en "measures to prevent impairment of customer protection" status "open"]
+@[provision "34_63_20/1/4", term "委託先が当該業務を適切に行うことができない事態が生じた場合には、他の適切な第三者に当該業務を速やかに委託する等、電子決済等取扱業の顧客の保護に支障が生じること等を防止するための措置" en "measures to prevent impairment of the protection of customers of the electronic payment handling services, such as promptly entrusting the business to another appropriate third party where the entrustee becomes unable to perform it appropriately" status "open"]
 def «第三十四条の六十三の二十第四号の措置» (w : «第三十四条の六十三の二十の事実») (p : Ref «民法».«人») : Prop :=
   w.«委託先が業務を行えない事態における顧客の保護のための措置を講じている» p = true
 
@@ -112,8 +114,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 
 /-- 第五号: 必要がある場合に、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための
 措置（判断を要する）。 -/
-@[provision "34_63_20/1/5", term "委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置"
-    en "measures enabling amendment or termination of the outsourcing contract" status "open"]
+@[provision "34_63_20/1/5", term "電子決済等取扱業者の業務の適正かつ確実な遂行を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置" en "measures enabling necessary measures such as amending or terminating the outsourcing contract where necessary to ensure proper and reliable performance of the business and protect its customers" status "open"]
 def «第三十四条の六十三の二十第五号の措置» (w : «第三十四条の六十三の二十の事実») (p : Ref «民法».«人») : Prop :=
   w.«委託に係る契約の変更又は解除をする等の措置を講ずるための措置を講じている» p = true
 
@@ -124,7 +125,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 /-! ## 措置を講ずる義務 -/
 
 /-- 柱書: 第一号から第五号までの措置をすべて講じている。 -/
-@[provision "34_63_20/1"]
+@[provision "34_63_20/1", term "次に掲げる措置" en "the following measures"]
 def «第三十四条の六十三の二十各号の措置を講じている» (w : «第三十四条の六十三の二十の事実»)
     (p : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十第一号の措置» w p ∧
@@ -140,7 +141,7 @@ instance (w : «第三十四条の六十三の二十の事実») (p : Ref «民�
 /-- 柱書: 電子決済等取扱業者は、その業務の一部を第三者に委託する場合には、委託する業務の内容に応じ、
 次に掲げる措置を講じなければならない。期限の定めのない継続的な義務で、取扱業者が負い、特定の者に対して
 負うものではない。 -/
-@[provision "34_63_20/1", term "委託業務の的確な遂行を確保するための措置" paraphrase "委託する業務の内容に応じ、次に掲げる措置" en "measures to ensure proper performance of outsourced business"]
+@[provision "34_63_20/1", term "電子決済等取扱業者は、その業務の一部を第三者に委託する場合には、委託する業務の内容に応じ、次に掲げる措置を講じなければならない" en "where an electronic payment handling service provider entrusts part of its business to a third party, it must take the following measures according to the content of the entrusted business"]
 def «取扱業者の委託業務の措置義務» (w : «第三十四条の六十三の二十の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «取扱業者が業務の一部を第三者に委託する場合» w «電子決済等取扱業者» then

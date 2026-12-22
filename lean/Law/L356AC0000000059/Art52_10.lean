@@ -45,14 +45,14 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣に対してされた前条第一項又は第二項ただし書の一の認可の申請。 -/
-@[provision "52_10/1", entity]
+@[provision "52_10/1", term "申請" en "application", entity]
 structure «第五十二条の十の認可の申請» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の十の判断に必要な、認可の申請、申請者等と銀行についての判断に関する事実（前条の取引等の事実を
 拡張する。）。 -/
 @[provision "52_10/1", situation]
-structure «第五十二条の十の事実» extends «銀行主要株主認可等の事実» where
+structure «第五十二条の十の事実» extends «第五十二条の九の事実» where
   /-- 当該認可の申請をした者（申請者）。 -/
   «第五十二条の十_申請者» : Ref «第五十二条の十の認可の申請» → Ref «民法».«人»
   /-- その申請に係る前条の取引若しくは行為又は事由（取引等）。 -/
@@ -90,15 +90,18 @@ structure «第五十二条の十の事実» extends «銀行主要株主認可�
   «第五十二条の十第二号ハ_十分な社会的信用を有する» : Ref «民法».«人» → Bool
   /-- 第一項: 内閣総理大臣がその申請について各号に掲げる基準に適合するかどうかを審査したか。 -/
   «第五十二条の十の基準に適合するかどうかを審査した» : Ref «第五十二条の十の認可の申請» → Bool
-attribute [provision "52_10/1/1", term "申請者" context "第五十二条の十" paraphrase "当該認可の申請をした者" en "applicant (Article 52-10)"] «銀行法».«第五十二条の十の事実».«第五十二条の十_申請者»
-attribute [provision "52_10/1", term "前条第一項又は第二項ただし書の認可の申請に係る取引等" paraphrase "前条第一項又は第二項ただし書の認可の申請" en "transaction etc. to which the application under Article 52-9 relates"] «銀行法».«第五十二条の十の事実».«第五十二条の十_申請に係る取引等»
-attribute [provision "52_10/1/1/3", term "人的構成等に照らして、銀行の業務の公共性に関し十分な理解を有する" paraphrase "その人的構成等に照らして、銀行の業務の公共性に関し十分な理解を有し" en "has, in light of its personnel composition etc., sufficient understanding of the public nature of banking business"] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号ハ_人的構成等に照らし公共性に関し十分な理解を有する»
-attribute [provision "52_10/1/1/3", term "十分な社会的信用を有する" en "has sufficient social credibility in light of its personnel composition etc."] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号ハ_人的構成等に照らし十分な社会的信用を有する»
-attribute [provision "52_10/1/2/2", term "財産の状況に照らして銀行の業務の健全かつ適切な運営を損なうおそれがない" paraphrase "当該申請者の財産の状況" en "poses no risk, in light of its financial condition, to the sound and appropriate operation of the bank"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ロ_財産の状況に照らし銀行の運営を損なうおそれがない»
-attribute [provision "52_10/1/2/2", term "収支の状況に照らして銀行の業務の健全かつ適切な運営を損なうおそれがない" paraphrase "収支の状況を含む。" en "poses no risk, in light of its income and expenditure, to the sound and appropriate operation of the bank"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ロ_収支の状況に照らし銀行の運営を損なうおそれがない»
-attribute [provision "52_10/1/2/3", term "銀行の業務の公共性に関し十分な理解を有する" paraphrase "銀行の業務の公共性に関し十分な理解を有し" en "has sufficient understanding of the public nature of banking business"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ハ_公共性に関し十分な理解を有する»
-attribute [provision "52_10/1/2/3", term "十分な社会的信用を有する" en "has sufficient social credibility"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ハ_十分な社会的信用を有する»
-attribute [provision "52_10/1", term "基準に適合するかどうかを審査した" actor "内閣総理大臣" paraphrase "次に掲げる基準に適合するかどうかを審査し" en "has examined whether the standards are met"] «銀行法».«第五十二条の十の事実».«第五十二条の十の基準に適合するかどうかを審査した»
+attribute [provision "52_10/1/1", term "当該認可の申請をした者（以下この条において「申請者」という" en "the person who filed the application for the authorization (\"applicant\")"] «銀行法».«第五十二条の十の事実».«第五十二条の十_申請者»
+attribute [provision "52_10/1", term "前条第一項又は第二項ただし書の認可" en "the authorization under Article 52-9(1) or the proviso to 52-9(2) (the transaction etc. it concerns)"] «銀行法».«第五十二条の十の事実».«第五十二条の十_申請に係る取引等»
+attribute [provision "52_10/1/1/1", term "取得資金に関する事項、保有の目的その他の当該申請者又は当該認可を受けて設立される会社その他の法人（以下この号において「法人申請者等」という。）による銀行の主要株主基準値以上の数の議決権の保有に関する事項に照らして、当該法人申請者等がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the source of acquisition funds, the purpose of holding and other matters concerning the holding of voting rights by the corporate applicant etc., there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号イ_保有に関する事項に照らし銀行の運営を損なうおそれがない»
+attribute [provision "52_10/1/1/2", term "法人申請者等及びその子会社（子会社となる会社を含む。）の財産及び収支の状況に照らして、当該法人申請者等がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the financial condition and income and expenditure of the corporate applicant etc. and its subsidiaries, there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号ロ_財産及び収支の状況に照らし銀行の運営を損なうおそれがない»
+attribute [provision "52_10/1/1/3", term "その人的構成等に照らして、銀行の業務の公共性に関し十分な理解を有し" en "has, in light of its personnel composition etc., sufficient understanding of the public nature of banking business" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号ハ_人的構成等に照らし公共性に関し十分な理解を有する»
+attribute [provision "52_10/1/1/3", term "十分な社会的信用を有する" en "has sufficient social credibility" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第一号ハ_人的構成等に照らし十分な社会的信用を有する»
+attribute [provision "52_10/1/2/1", term "取得資金に関する事項、保有の目的その他の当該申請者による銀行の主要株主基準値以上の数の議決権の保有に関する事項に照らして、当該申請者がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the source of acquisition funds, the purpose of holding and other matters concerning the holding of voting rights by the applicant, there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号イ_保有に関する事項に照らし銀行の運営を損なうおそれがない»
+attribute [provision "52_10/1/2/2", term "当該申請者の財産の状況" en "the applicant's financial condition (no risk to the bank's operation in light of it)" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ロ_財産の状況に照らし銀行の運営を損なうおそれがない»
+attribute [provision "52_10/1/2/2", term "収支の状況" en "income and expenditure (no risk to the bank's operation in light of it)" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ロ_収支の状況に照らし銀行の運営を損なうおそれがない»
+attribute [provision "52_10/1/2/3", term "銀行の業務の公共性に関し十分な理解を有し" en "has sufficient understanding of the public nature of banking business" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ハ_公共性に関し十分な理解を有する»
+attribute [provision "52_10/1/2/3", term "十分な社会的信用を有する" en "has sufficient social credibility" status "open"] «銀行法».«第五十二条の十の事実».«第五十二条の十第二号ハ_十分な社会的信用を有する»
+attribute [provision "52_10/1", term "審査し" actor "内閣総理大臣" en "examined"] «銀行法».«第五十二条の十の事実».«第五十二条の十の基準に適合するかどうかを審査した»
 
 /-! ## 第一項柱書 申請 -/
 
@@ -109,14 +112,14 @@ attribute [provision "52_10/1", term "基準に適合するかどうかを審査
     en "application for authorization under Article 52-9(1) or the proviso to 52-9(2)"]
 def «第五十二条の九第一項又は第二項ただし書の認可の申請» («取引等の前» w : «第五十二条の十の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
-  (( «第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» «取引等の前».«to銀行主要株主認可等の事実»
-        w.«to銀行主要株主認可等の事実» (w.«第五十二条の十_申請に係る取引等» «申請»)).isSome = true ∧
+  (( «第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» «取引等の前».«to第五十二条の九の事実»
+        w.«to第五十二条の九の事実» (w.«第五十二条の十_申請に係る取引等» «申請»)).isSome = true ∧
       w.«第五十二条の十_申請者» «申請» =
         w.«主要株主基準値以上の議決権の保有者となる者» (w.«第五十二条の十_申請に係る取引等» «申請»)) ∨
-  («第五十二条の九第一項_設立をしようとする者の認可を受ける義務» «取引等の前».«to銀行主要株主認可等の事実»
-      w.«to銀行主要株主認可等の事実» (w.«第五十二条の十_申請者» «申請»)
+  («第五十二条の九第一項_設立をしようとする者の認可を受ける義務» «取引等の前».«to第五十二条の九の事実»
+      w.«to第五十二条の九の事実» (w.«第五十二条の十_申請者» «申請»)
       (w.«第五十二条の十_申請に係る取引等» «申請»)).isSome = true ∨
-  («特定主要株主» «取引等の前».«to銀行主要株主認可等の事実» w.«to銀行主要株主認可等の事実»
+  («特定主要株主» «取引等の前».«to第五十二条の九の事実» w.«to第五十二条の九の事実»
       (w.«第五十二条の十_申請に係る取引等» «申請») ∧
     w.«第五十二条の十_申請者» «申請» =
       w.«主要株主基準値以上の議決権の保有者となる者» (w.«第五十二条の十_申請に係る取引等» «申請»))
@@ -125,12 +128,7 @@ instance («取引等の前» w : «第五十二条の十の事実») (a : Ref �
     Decidable («第五十二条の九第一項又は第二項ただし書の認可の申請» «取引等の前» w a) := by
   unfold «第五十二条の九第一項又は第二項ただし書の認可の申請»; infer_instance
 
-/-- 第一項: 申請者がその主要株主基準値以上の数の議決権の保有者であり、又は保有者となる銀行（申請に係る取引等の
-銀行）。 -/
-@[provision "52_10/1"]
-def «第五十二条の十の議決権の保有に係る銀行» (w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») :
-    Ref «民法».«人» :=
-  w.«主要株主基準値以上の議決権に係る銀行» (w.«第五十二条の十_申請に係る取引等» «申請»)
+
 
 /-! ## 第一号 -/
 
@@ -148,7 +146,7 @@ instance (w : «第五十二条の十の事実») (a : Ref «第五十二条の�
 
 /-- 第一号: 当該認可の申請をした者（申請者）が会社その他の法人である場合又は当該認可を受けて
 会社その他の法人が設立される場合。 -/
-@[provision "52_10/1/1", term "会社その他の法人である場合又は当該認可を受けて会社その他の法人が設立される場合" en "where the applicant is a company or other juridical person or one is to be incorporated"]
+@[provision "52_10/1/1", term "当該認可の申請をした者（以下この条において「申請者」という。）が会社その他の法人である場合又は当該認可を受けて会社その他の法人が設立される場合にあつては" en "where the person who filed the application (applicant) is a company or other juridical person or a company or other juridical person is to be incorporated upon the authorization"]
 def «第五十二条の十第一号の場合» (w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   «民法».«法人» (w.«人としての事実» (w.«第五十二条の十_申請者» «申請»)) ∨
     «第五十二条の十_当該認可を受けて会社その他の法人が設立される» w «申請»
@@ -159,8 +157,7 @@ instance (w : «第五十二条の十の事実») (a : Ref «第五十二条の�
 
 /-- 第一号: 当該申請者又は当該認可を受けて設立される会社その他の法人（「法人申請者等」）。設立される場合は前条の
 取引等により保有者となる者（設立される法人）、それ以外は申請者。 -/
-@[provision "52_10/1/1", term "法人申請者等" en "corporate applicant etc."
-    paraphrase "当該申請者又は当該認可を受けて設立される会社その他の法人"]
+@[provision "52_10/1/1/1", term "当該申請者又は当該認可を受けて設立される会社その他の法人（以下この号において「法人申請者等」という" en "the applicant or the company or other juridical person to be incorporated upon the authorization (\"corporate applicant etc.\")"]
 def «第五十二条の十の法人申請者等» (w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») :
     Ref «民法».«人» :=
   if «第五十二条の十_当該認可を受けて会社その他の法人が設立される» w «申請» then
@@ -171,7 +168,7 @@ def «第五十二条の十の法人申請者等» (w : «第五十二条の十�
 以上の数の議決権の保有に関する事項に照らして、当該法人申請者等がその主要株主基準値以上の数の
 議決権の保有者であり、又はその保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがない
 こと。 -/
-@[provision "52_10/1/1/1", term "保有に関する事項に照らして銀行の業務の健全かつ適切な運営を損なうおそれがないこと" context "法人申請者等" paraphrase "議決権の保有に関する事項に照らして" en "no risk to sound and appropriate bank operations in light of the holding (corporate applicant)" status "open"]
+@[provision "52_10/1/1/1", term "取得資金に関する事項、保有の目的その他の当該申請者又は当該認可を受けて設立される会社その他の法人（以下この号において「法人申請者等」という。）による銀行の主要株主基準値以上の数の議決権の保有に関する事項に照らして、当該法人申請者等がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the source of acquisition funds, the purpose of holding and other matters concerning the holding of voting rights by the corporate applicant etc., there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"]
 def «第五十二条の十第一号イの基準» (w : «第五十二条の十の事実») («法人申請者等» «銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第一号イ_保有に関する事項に照らし銀行の運営を損なうおそれがない» «法人申請者等» «銀行» = true
 
@@ -181,7 +178,7 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 /-- 第一号ロ: 法人申請者等及びその子会社（子会社となる会社を含む。）の財産及び収支の状況に
 照らして、当該法人申請者等がその主要株主基準値以上の数の議決権の保有者であり、又はその保有者
 となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと。 -/
-@[provision "52_10/1/1/2", term "財産及び収支の状況に照らして銀行の業務の健全かつ適切な運営を損なうおそれがないこと" context "法人申請者等" paraphrase "財産及び収支の状況に照らして" en "no risk to sound and appropriate bank operations in light of finances (corporate applicant)" status "open"]
+@[provision "52_10/1/1/2", term "法人申請者等及びその子会社（子会社となる会社を含む。）の財産及び収支の状況に照らして、当該法人申請者等がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the financial condition and income and expenditure of the corporate applicant etc. and its subsidiaries, there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"]
 def «第五十二条の十第一号ロの基準» (w : «第五十二条の十の事実») («法人申請者等» «銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第一号ロ_財産及び収支の状況に照らし銀行の運営を損なうおそれがない» «法人申請者等» «銀行» = true
 
@@ -190,7 +187,7 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 
 /-- 第一号ハ: 法人申請者等が、その人的構成等に照らして、銀行の業務の公共性に関し十分な理解を
 有し、かつ、十分な社会的信用を有する者であること。 -/
-@[provision "52_10/1/1/3", term "人的構成等に照らして、銀行の業務の公共性に関し十分な理解を有し、かつ、十分な社会的信用を有する者である" en "has, in light of its personnel composition etc., sufficient understanding of the public nature of banking business and sufficient social credibility" status "open"]
+@[provision "52_10/1/1/3", term "法人申請者等が、その人的構成等に照らして、銀行の業務の公共性に関し十分な理解を有し、かつ、十分な社会的信用を有する者であること" en "has, in light of its personnel composition etc., sufficient understanding of the public nature of banking business and sufficient social credibility" status "open"]
 def «第五十二条の十第一号ハの基準» (w : «第五十二条の十の事実») («法人申請者等» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第一号ハ_人的構成等に照らし公共性に関し十分な理解を有する» «法人申請者等» = true ∧
     w.«第五十二条の十第一号ハ_人的構成等に照らし十分な社会的信用を有する» «法人申請者等» = true
@@ -199,7 +196,7 @@ instance (w : «第五十二条の十の事実») (p : Ref «民法».«人») :
   unfold «第五十二条の十第一号ハの基準»; infer_instance
 
 /-- 第一号: 次に掲げる基準（イ〜ハ）に適合すること（法人申請者等とその銀行について）。 -/
-@[provision "52_10/1/1"]
+@[provision "52_10/1/1", term "次に掲げる基準に適合すること" en "meets the following standards"]
 def «第五十二条の十第一号の基準» (w : «第五十二条の十の事実») («法人申請者等» «銀行» : Ref «民法».«人») : Prop :=
   «第五十二条の十第一号イの基準» w «法人申請者等» «銀行» ∧ «第五十二条の十第一号ロの基準» w «法人申請者等» «銀行» ∧
     «第五十二条の十第一号ハの基準» w «法人申請者等»
@@ -211,7 +208,7 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 
 /-- 第二号: 前号に掲げる場合以外の場合（申請者が会社その他の法人でなく、かつ、当該認可を受けて
 会社その他の法人が設立されない場合）。 -/
-@[provision "52_10/1/2"]
+@[provision "52_10/1/2", term "前号に掲げる場合以外の場合にあつては" en "in cases other than those set forth in the preceding item"]
 def «第五十二条の十第二号の場合» (w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   ¬ «第五十二条の十第一号の場合» w «申請»
 
@@ -222,7 +219,7 @@ instance (w : «第五十二条の十の事実») (a : Ref «第五十二条の�
 /-- 第二号イ: 取得資金に関する事項、保有の目的その他の申請者による銀行の主要株主基準値以上の
 数の議決権の保有に関する事項に照らして、当該申請者がその主要株主基準値以上の数の議決権の保有者
 であり、又はその保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと。 -/
-@[provision "52_10/1/2/1", term "保有に関する事項に照らして銀行の業務の健全かつ適切な運営を損なうおそれがないこと" context "申請者" paraphrase "議決権の保有に関する事項に照らして" en "no risk to sound and appropriate bank operations in light of the holding (other applicant)" status "open"]
+@[provision "52_10/1/2/1", term "取得資金に関する事項、保有の目的その他の当該申請者による銀行の主要株主基準値以上の数の議決権の保有に関する事項に照らして、当該申請者がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the source of acquisition funds, the purpose of holding and other matters concerning the holding of voting rights by the applicant, there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"]
 def «第五十二条の十第二号イの基準» (w : «第五十二条の十の事実») («申請者» «銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第二号イ_保有に関する事項に照らし銀行の運営を損なうおそれがない» «申請者» «銀行» = true
 
@@ -233,7 +230,7 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 含む。）に照らして、当該申請者がその主要株主基準値以上の数の議決権の保有者であり、又はその保有者
 となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと。事業を行う者であるかは第五十二条の二の十一の
 `«事業を行つている»` による。 -/
-@[provision "52_10/1/2/2", term "財産の状況に照らして銀行の業務の健全かつ適切な運営を損なうおそれがないこと" context "申請者" paraphrase "当該申請者の財産の状況（当該申請者が事業を行う者である場合においては、収支の状況を含む。）に照らして" en "no risk to sound and appropriate bank operations in light of finances (other applicant)" status "open"]
+@[provision "52_10/1/2/2", term "当該申請者の財産の状況（当該申請者が事業を行う者である場合においては、収支の状況を含む。）に照らして、当該申請者がその主要株主基準値以上の数の議決権の保有者であり、又はその主要株主基準値以上の数の議決権の保有者となる銀行の業務の健全かつ適切な運営を損なうおそれがないこと" en "in light of the applicant's financial condition (including income and expenditure where the applicant conducts a business), there is no risk of impairing the sound and appropriate operation of the bank's business" status "open"]
 def «第五十二条の十第二号ロの基準» (w : «第五十二条の十の事実») («申請者» «銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第二号ロ_財産の状況に照らし銀行の運営を損なうおそれがない» «申請者» «銀行» = true ∧
     (w.«事業を行つている» «申請者» = true →
@@ -244,7 +241,7 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 
 /-- 第二号ハ: 当該申請者が、銀行の業務の公共性に関し十分な理解を有し、かつ、十分な社会的信用を
 有する者であること。 -/
-@[provision "52_10/1/2/3", term "銀行の業務の公共性に関し十分な理解を有し、かつ、十分な社会的信用を有する者である" context "申請者" en "has sufficient understanding of the public nature of banking business and sufficient social credibility" status "open"]
+@[provision "52_10/1/2/3", term "当該申請者が、銀行の業務の公共性に関し十分な理解を有し、かつ、十分な社会的信用を有する者であること" en "has sufficient understanding of the public nature of banking business and sufficient social credibility" status "open"]
 def «第五十二条の十第二号ハの基準» (w : «第五十二条の十の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の十第二号ハ_公共性に関し十分な理解を有する» «申請者» = true ∧
     w.«第五十二条の十第二号ハ_十分な社会的信用を有する» «申請者» = true
@@ -254,7 +251,7 @@ instance (w : «第五十二条の十の事実») (p : Ref «民法».«人») :
 
 /-- 第二号: 前号に掲げる場合以外の場合にあつては、次に掲げる基準（イ〜ハ）に適合すること（申請者とその銀行に
 ついて）。 -/
-@[provision "52_10/1/2"]
+@[provision "52_10/1/2", term "次に掲げる基準に適合すること" en "meets the following standards"]
 def «第五十二条の十第二号の基準» (w : «第五十二条の十の事実») («申請者» «銀行» : Ref «民法».«人») : Prop :=
   «第五十二条の十第二号イの基準» w «申請者» «銀行» ∧ «第五十二条の十第二号ロの基準» w «申請者» «銀行» ∧
     «第五十二条の十第二号ハの基準» w «申請者»
@@ -264,29 +261,17 @@ instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人»)
 
 /-! ## 第一項各号 -/
 
-/-- 第一項各号: その者が会社その他の法人であれば第一号の基準に、そうでなければ第二号の基準に、その者とその銀行に
-ついて適合する（会社その他の法人が設立される場合でないときの、申請によらない形。第五十二条の十三が既にある銀行
-主要株主に当てはめる。）。 -/
-@[provision "52_10/1"]
-def «第五十二条の十各号の基準に適合する» (w : «第五十二条の十の事実») («者» «銀行» : Ref «民法».«人») : Prop :=
-  («民法».«法人» (w.«人としての事実» «者») → «第五十二条の十第一号の基準» w «者» «銀行») ∧
-    (¬ «民法».«法人» (w.«人としての事実» «者») → «第五十二条の十第二号の基準» w «者» «銀行»)
-
-instance (w : «第五十二条の十の事実») (p b : Ref «民法».«人») :
-    Decidable («第五十二条の十各号の基準に適合する» w p b) := by
-  unfold «第五十二条の十各号の基準に適合する»; infer_instance
-
 /-- 第一項各号: その申請について、申請者が会社その他の法人である場合等は法人申請者等が第一号の基準に、それ以外の
 場合は申請者が第二号の基準に、申請に係る銀行について適合する。 -/
-@[provision "52_10/1", term "次に掲げる基準に適合する" context "第五十二条の十第一項" en "meets the standards of Article 52-10(1)"]
+@[provision "52_10/1", term "次に掲げる基準に適合する" en "meets the following standards"]
 def «第五十二条の十第一項の基準に適合する» (w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») :
     Prop :=
   («第五十二条の十第一号の場合» w «申請» →
       «第五十二条の十第一号の基準» w («第五十二条の十の法人申請者等» w «申請»)
-        («第五十二条の十の議決権の保有に係る銀行» w «申請»)) ∧
+        (w.«主要株主基準値以上の議決権に係る銀行» (w.«第五十二条の十_申請に係る取引等» «申請»))) ∧
     («第五十二条の十第二号の場合» w «申請» →
       «第五十二条の十第二号の基準» w (w.«第五十二条の十_申請者» «申請»)
-        («第五十二条の十の議決権の保有に係る銀行» w «申請»))
+        (w.«主要株主基準値以上の議決権に係る銀行» (w.«第五十二条の十_申請に係る取引等» «申請»)))
 
 instance (w : «第五十二条の十の事実») (a : Ref «第五十二条の十の認可の申請») :
     Decidable («第五十二条の十第一項の基準に適合する» w a) := by
@@ -296,19 +281,19 @@ instance (w : «第五十二条の十の事実») (a : Ref «第五十二条の�
 
 /-- 第一項: 認可の申請について基準に適合するかどうかを審査する権限（第五十九条により、権限を行う行政機関が
 審査する。）。 -/
-@[provision "52_10/1", term "審査する権限" context "第五十二条の十"
-    paraphrase "次に掲げる基準に適合するかどうかを審査しなければならない"
-    en "authority to examine an application for authorization (Article 52-10)"]
+@[provision "52_10/1", term "次に掲げる基準に適合するかどうかを審査しなければならない"
+    en "authority to examine whether the following standards are met (Article 52-10)"]
 def «第五十二条の十第一項の審査の権限» : Ref «権限» := named% "銀行法第五十二条の十第一項の審査"
 
 /-- 第一項: 内閣総理大臣は、前条第一項又は第二項ただし書の認可の申請があつたときは、次に掲げる
 基準に適合するかどうかを審査しなければならない。銀行の議決権の保有に係る申請について生じ、
 期限の定めはなく、特定の者に対して負うものではない。義務を負うのは第五十九条によりこの権限を行う行政機関である。 -/
-@[provision "52_10/1", term "基準に適合するかどうかの審査" context "第五十二条の十" paraphrase "次に掲げる基準に適合するかどうかを審査しなければならない" en "duty of the Prime Minister to examine under Article 52-10"]
+@[provision "52_10/1", term "内閣総理大臣は、前条第一項又は第二項ただし書の認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査しなければならない" en "when an application for authorization under Article 52-9(1) or the proviso to 52-9(2) has been filed, the Prime Minister shall examine whether the following standards are met"]
 def «第五十二条の十の審査義務» («取引等の前» w : «第五十二条の十の事実») («申請» : Ref «第五十二条の十の認可の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の九第一項又は第二項ただし書の認可の申請» «取引等の前» w «申請» ∧
-      «銀行» w.«to銀行の事実» («第五十二条の十の議決権の保有に係る銀行» w «申請») then
+      «銀行» w.«to銀行の事実»
+        (w.«主要株主基準値以上の議決権に係る銀行» (w.«第五十二条の十_申請に係る取引等» «申請»)) then
     some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の十第一項の審査の権限»
              (w.«第五十二条の十_申請者» «申請»))
            owedTo := .none, deadline := .continuing }

@@ -24,8 +24,9 @@ import Law.L356AC0000000059.Art59
   定義による（参照版は第四条の二の機関設計の記録を用いていた。第七条の二・第五十二条の十九と同じ。）。
 * 第一項の認可を受けたかは、その者と他の会社の間の事実とする（認可は会社ごとに受ける。）。第一項の禁止は
   「してはならない」であり、違反している状態を判定する定義とする。
-* 第二項の認可の申請は実体（`«第七条第一項の認可の申請»`）であり、申請をした者、申請に係る他の会社、内閣総理大臣が
-  業務の健全かつ適切な運営を妨げるおそれがないと認めるか（`status "open"`）はその申請の事実である。第二項は
+* 第二項の認可の申請は実体（`«第七条第一項の認可の申請»`）であり、申請に係る他の会社、内閣総理大臣が
+  業務の健全かつ適切な運営を妨げるおそれがないと認めるか（`status "open"`）はその申請の事実である。申請をした者は
+  本条の文言が名指さないので、第二項の規定の引数（`«申請をした者»`）とする。第二項は
   内閣総理大臣が認可をしてはならない場合を定め（義務ではなく禁止）、認可をしてはならない場合に認可をしたことを
   第二項に違反する認可として判定する。認可の権限は `«第七条第一項の認可の権限»` であり、これを行う行政機関は
   第五十九条による（権限に係る者は銀行とする。）。
@@ -40,7 +41,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 第一項の認可の一の申請。 -/
-@[provision "7/2", entity]
+@[provision "7/2", term "前項の認可の申請" en "application for the authorization under the preceding paragraph", entity]
 structure «第七条第一項の認可の申請» where
   deriving Repr, DecidableEq
 
@@ -51,20 +52,20 @@ structure «第七条の事実» extends «銀行の事実», «人及び法人�
   /-- 第一項: その者（第二引数）がその他の会社（第一引数）の常務に従事することについて、内閣総理大臣の認可を
   受けているか。 -/
   «第七条第一項の認可を受けた» : («他の会社» : Ref «民法».«人») → («者» : Ref «民法».«人») → Bool
-  /-- 第二項: その申請をした者（取締役又は執行役）。 -/
-  «第七条_申請をした者» : Ref «第七条第一項の認可の申請» → Ref «民法».«人»
   /-- 第二項: その申請に係る他の会社（その常務に従事することについての認可の申請である。）。 -/
   «第七条_申請に係る他の会社» : Ref «第七条第一項の認可の申請» → Ref «民法».«人»
   /-- 第二項: 内閣総理大臣が、当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと
   認めるか（判断を要する事項）。 -/
   «当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める» : Ref «第七条第一項の認可の申請» → Bool
-attribute [provision "7/2", term "認可の申請" paraphrase "前項の認可の申請" en "applicant for the authorization"] «銀行法».«第七条の事実».«第七条_申請をした者»
+attribute [provision "7/1", term "内閣総理大臣の認可を受けた" en "has obtained the authorization of the Prime Minister"] «銀行法».«第七条の事実».«第七条第一項の認可を受けた»
+attribute [provision "7/2", term "当該申請に係る事項" en "the matter to which the application relates (the other company)"] «銀行法».«第七条の事実».«第七条_申請に係る他の会社»
+attribute [provision "7/2", term "当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める" en "recognizes that the matter of the application poses no risk of hindering the sound and appropriate operation of the bank's business"] «銀行法».«第七条の事実».«当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める»
 
 /-! ## 第一項 兼職の制限 -/
 
 /-- 第一項: 銀行の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）。 -/
-@[provision "7/1", term "銀行の常務に従事する取締役"
-    en "director engaged in the ordinary business of a bank"]
+@[provision "7/1", term "銀行の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）"
+    en "director engaged in the ordinary business of a bank (in a company with nominating committee, etc., executive officer)"]
 def «第七条の銀行の常務に従事する取締役等» (w : «第七条の事実») («銀行» «取締役等» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -79,7 +80,7 @@ instance (w : «第七条の事実») (b r : Ref «民法».«人») :
   unfold «第七条の銀行の常務に従事する取締役等»; infer_instance
 
 /-- 第一項: 他の会社（当該銀行以外の会社）である。 -/
-@[provision "7/1", term "他の会社" context "銀行の取締役の兼職" en "another company (of a bank director)"]
+@[provision "7/1", term "他の会社" en "another company (of a bank director)"]
 def «第七条の他の会社» (w : «第七条の事実») («銀行» «他の会社» : Ref «民法».«人») : Prop :=
   «会社» w.«to人及び法人の事実» «他の会社» ∧ «他の会社» ≠ «銀行»
 
@@ -98,7 +99,8 @@ instance (w : «第七条の事実») (c r : Ref «民法».«人») :
 /-- 第一項: 銀行の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）は、内閣総理大臣の
 認可を受けた場合を除くほか、他の会社の常務に従事してはならない。これに違反している状態を判定する
 （他の会社はこの状況の人から探す。）。 -/
-@[provision "7/1", term "銀行の取締役の兼職の制限" paraphrase "他の会社の常務に従事してはならない" en "restriction on concurrent positions of bank directors"]
+@[provision "7/1", term "銀行の常務に従事する取締役（指名委員会等設置会社にあつては、執行役）は、内閣総理大臣の認可を受けた場合を除くほか、他の会社の常務に従事してはならない"
+    en "a director engaged in the ordinary business of a bank (in a company with nominating committee, etc., an executive officer) must not, except with the authorization of the Prime Minister, engage in the ordinary business of another company"]
 def «第七条第一項に違反して他の会社の常務に従事している» (w : «第七条の事実»)
     («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «第七条の銀行の常務に従事する取締役等» w «銀行» «取締役等» ∧
@@ -114,13 +116,13 @@ instance (w : «第七条の事実») (b r : Ref «民法».«人») :
 /-! ## 第二項 認可の審査 -/
 
 /-- 第一項・第二項: 前項の認可をする権限（第五十九条により、権限を行う行政機関が認可する。）。 -/
-@[provision "7/2", term "認可をする権限" context "第七条"
-    paraphrase "これを認可してはならない"
-    en "authority to grant the authorization (Article 7)"]
+@[provision "7/2", term "前項の認可"
+    en "the authorization under the preceding paragraph (the power to grant it)"]
 def «第七条第一項の認可の権限» : Ref «権限» := named% "銀行法第七条第一項の認可"
 
 /-- 第二項: 前項の認可をする行政機関（第五十九条によりこの権限を行う行政機関。権限に係る者は当該銀行）。 -/
-@[provision "7/2"]
+@[provision "7/2", term "内閣総理大臣"
+    en "the Prime Minister (the administrative organ exercising the power under Article 59)"]
 def «第七条第一項の認可をする行政機関» (w : «第七条の事実») («銀行» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第七条第一項の認可の権限» «銀行»
@@ -128,8 +130,8 @@ def «第七条第一項の認可をする行政機関» (w : «第七条の事�
 /-- 第二項: 当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める
 場合。おそれの有無は内閣総理大臣の判断とする。 -/
 @[provision "7/2",
-  term "銀行の業務の健全かつ適切な運営を妨げるおそれがない" context "第七条第二項" actor "内閣総理大臣"
-    en "no risk of hindering the sound and appropriate operation of the bank's business"
+  term "当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める" actor "内閣総理大臣"
+    en "recognizes that the matter of the application poses no risk of hindering the sound and appropriate operation of the bank's business"
     status "open"]
 def «第七条第二項の業務の運営を妨げるおそれがない» (w : «第七条の事実»)
     («申請» : Ref «第七条第一項の認可の申請») : Prop :=
@@ -142,26 +144,28 @@ instance (w : «第七条の事実») (a : Ref «第七条第一項の認可の�
 /-- 第二項: 内閣総理大臣は、前項の認可の申請があつたときは、当該申請に係る事項が当該銀行の業務の
 健全かつ適切な運営を妨げるおそれがないと認める場合でなければ、これを認可してはならない。
 認可をしてはならない場合（前項の認可の申請であつて、おそれがないと認めないもの）を判定する。 -/
-@[provision "7/2", term "第七条第二項の認可をしてはならない場合" paraphrase "これを認可してはならない" en "case in which authorization under Article 7(1) must not be granted"]
-def «第七条第二項により認可をしてはならない» (w : «第七条の事実») («銀行» : Ref «民法».«人»)
+@[provision "7/2", term "前項の認可の申請があつたときは、当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める場合でなければ"
+    en "when an application for the authorization under the preceding paragraph has been filed, unless it is recognized that the matter of the application poses no risk of hindering the sound and appropriate operation of the bank's business"]
+def «第七条第二項により認可をしてはならない» (w : «第七条の事実») («銀行» «申請をした者» : Ref «民法».«人»)
     («申請» : Ref «第七条第一項の認可の申請») : Prop :=
-  «第七条の銀行の常務に従事する取締役等» w «銀行» (w.«第七条_申請をした者» «申請») ∧
+  «第七条の銀行の常務に従事する取締役等» w «銀行» «申請をした者» ∧
   «第七条の他の会社» w «銀行» (w.«第七条_申請に係る他の会社» «申請») ∧
   ¬ «第七条第二項の業務の運営を妨げるおそれがない» w «申請»
 
-instance (w : «第七条の事実») (b : Ref «民法».«人») (a : Ref «第七条第一項の認可の申請») :
-    Decidable («第七条第二項により認可をしてはならない» w b a) := by
+instance (w : «第七条の事実») (b r : Ref «民法».«人») (a : Ref «第七条第一項の認可の申請») :
+    Decidable («第七条第二項により認可をしてはならない» w b r a) := by
   unfold «第七条第二項により認可をしてはならない»; infer_instance
 
 /-- 第二項: 認可をしてはならない場合に認可をした（第二項に違反する認可）。 -/
-@[provision "7/2", term "第七条第二項に違反する認可" paraphrase "これを認可してはならない" en "authorization granted in breach of Article 7(2)"]
-def «第七条第二項に違反して認可をした» (w : «第七条の事実») («銀行» : Ref «民法».«人»)
+@[provision "7/2", term "内閣総理大臣は、前項の認可の申請があつたときは、当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める場合でなければ、これを認可してはならない"
+    en "the Prime Minister must not grant the authorization under the preceding paragraph unless recognizing that the matter of the application poses no risk of hindering the sound and appropriate operation of the bank's business"]
+def «第七条第二項に違反して認可をした» (w : «第七条の事実») («銀行» «申請をした者» : Ref «民法».«人»)
     («申請» : Ref «第七条第一項の認可の申請») : Prop :=
-  «第七条第二項により認可をしてはならない» w «銀行» «申請» ∧
-  «第七条第一項の認可を受けている» w (w.«第七条_申請に係る他の会社» «申請») (w.«第七条_申請をした者» «申請»)
+  «第七条第二項により認可をしてはならない» w «銀行» «申請をした者» «申請» ∧
+  «第七条第一項の認可を受けている» w (w.«第七条_申請に係る他の会社» «申請») «申請をした者»
 
-instance (w : «第七条の事実») (b : Ref «民法».«人») (a : Ref «第七条第一項の認可の申請») :
-    Decidable («第七条第二項に違反して認可をした» w b a) := by
+instance (w : «第七条の事実») (b r : Ref «民法».«人») (a : Ref «第七条第一項の認可の申請») :
+    Decidable («第七条第二項に違反して認可をした» w b r a) := by
   unfold «第七条第二項に違反して認可をした»; infer_instance
 
 end «銀行法»

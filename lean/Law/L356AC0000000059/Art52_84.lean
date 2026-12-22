@@ -69,32 +69,37 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体・事実 -/
 
 /-- 第一項: 業務の停止の範囲。 -/
-@[provision "52_84/1"]
+@[provision "52_84/1", term "全部若しくは一部" en "whole or part"]
 inductive «停止の範囲» where
   /-- 業務の全部。 -/
   | «全部»
   /-- 業務の一部。 -/
   | «一部»
   deriving Repr, DecidableEq
+attribute [provision "52_84/1", term "全部" en "whole"] «銀行法».«停止の範囲».«全部»
+attribute [provision "52_84/1", term "一部" en "part"] «銀行法».«停止の範囲».«一部»
 
 /-- 第一項: 内閣総理大臣がする処分又は命令の内容。 -/
-@[provision "52_84/1"]
+@[provision "52_84/1", term "第五十二条の六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる"
+    en "revoke the designation under Article 52-62(1), or order suspension of the whole or part of its business for a fixed period of up to six months"]
 inductive «取消し等の処分» where
   /-- 第五十二条の六十二第一項の規定による指定の取消し。 -/
   | «指定の取消し»
   /-- 期間を定めて業務の全部又は一部の停止を命ずること（始期と終期を含む。）。 -/
   | «業務の停止の命令» («範囲» : «停止の範囲») («始期» : Date) («終期» : Date)
   deriving Repr, DecidableEq
+attribute [provision "52_84/3", term "第五十二条の六十二第一項の規定による指定の取消しの処分" en "disposition revoking the designation under Article 52-62(1)"] «銀行法».«取消し等の処分».«指定の取消し»
+attribute [provision "52_84/3", term "その業務の全部若しくは一部の停止の命令" en "order suspending the whole or part of its business"] «銀行法».«取消し等の処分».«業務の停止の命令»
 
 /-- 第一項: 内閣総理大臣が指定紛争解決機関に対してする（しようとする）一の指定の取消し又は業務の停止の命令。 -/
-@[provision "52_84/1", entity]
+@[provision "52_84/2", term "前項の規定による処分又は命令" en "disposition or order under the preceding paragraph", entity]
 structure «第五十二条の八十四の処分又は命令» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の八十四の判断に必要な、指定紛争解決機関、その指定、これに対する処分又は命令とその通知に関する
 事実。指定の要件・違反は第五十二条の八十二の状況、処分又は命令の日に実施されていた手続は第五十二条の八十三
 第三項の手続の事実による。 -/
-@[provision "52_84/1", situation]
+@[provision "52_84", situation]
 structure «第五十二条の八十四の事実» extends «第五十二条の八十二の事実»,
     «第五十二条の八十三第三項の手続の事実» where
   /-- 第一項・第三項: その処分又は命令を受けた者。 -/
@@ -118,70 +123,53 @@ structure «第五十二条の八十四の事実» extends «第五十二条の�
   «不正の手段により指定を受けた» : Ref «第五十二条の六十二第一項の指定の申請» → Bool
   /-- 第一項第三号: その者が法令又は法令に基づく処分に違反したか。 -/
   «法令又は法令に基づく処分に違反した» : Ref «民法».«人» → Bool
-attribute [provision "52_84/3", term "処分又は命令を受けた者" paraphrase "処分を受け、又はその業務の全部若しくは一部の停止の命令を受けた者" en "person receiving the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令を受けた者»
-attribute [provision "52_84/2", term "処分又は命令" en "disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の内容»
-attribute [provision "52_84/1", term "指定" paraphrase "第五十二条の六十二第一項の規定による指定" en "designation concerned"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令に係る指定»
-attribute [provision "52_84/3", term "処分又は命令の日" en "date of the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の日»
-attribute [provision "52_84/2", term "法務大臣に協議した日" actor "内閣総理大臣" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_法務大臣に協議した日»
-attribute [provision "52_84/3", term "通知をした日" paraphrase "当該処分又は命令を受けた旨を通知しなければならない" en "date of the notice"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_受けた旨を通知した日»
+attribute [provision "52_84/3", term "第一項の規定により第五十二条の六十二第一項の規定による指定の取消しの処分を受け、又はその業務の全部若しくは一部の停止の命令を受けた者" en "person who received a disposition revoking the designation or an order suspending its business under paragraph 1"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令を受けた者»
+attribute [provision "52_84/1", term "第五十二条の六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる" en "(what is ordered:) revocation of the designation, or suspension of the whole or part of the business for up to six months"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の内容»
+attribute [provision "52_84/1", term "第五十二条の六十二第一項の規定による指定" en "the designation under Article 52-62(1)"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令に係る指定»
+attribute [provision "52_84/3", term "当該処分又は命令の日" en "date of the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の日»
+attribute [provision "52_84/2", term "法務大臣に協議" actor "内閣総理大臣" en "(date of) consulting the Minister of Justice"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_法務大臣に協議した日»
+attribute [provision "52_84/3", term "当該処分又は命令を受けた旨を通知" en "(date of) notifying that it received the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_受けた旨を通知した日»
 attribute [provision "52_84/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «銀行法».«第五十二条の八十四の事実».«指定時に要件に該当していなかつたことが判明した»
+attribute [provision "52_84/1/2", term "不正の手段により第五十二条の六十二第一項の規定による指定を受けた" en "obtained the designation under Article 52-62(1) by wrongful means" status "open"] «銀行法».«第五十二条の八十四の事実».«不正の手段により指定を受けた»
 attribute [provision "52_84/1/3", term "法令又は法令に基づく処分に違反した" en "has violated laws and regulations or dispositions under them"] «銀行法».«第五十二条の八十四の事実».«法令又は法令に基づく処分に違反した»
 
 /-! ## 権限 -/
 
 /-- 第一項: 第五十二条の六十二第一項の規定による指定を取り消す権限。 -/
-@[provision "52_84/1", term "指定を取り消す権限" context "指定紛争解決機関"
-    paraphrase "第五十二条の六十二第一項の規定による指定を取り消し"
-    en "authority to revoke the designation of a designated dispute resolution organization"]
+@[provision "52_84/1", term "第五十二条の六十二第一項の規定による指定を取り消し"
+    en "revoke the designation under Article 52-62(1)"]
 def «第五十二条の八十四第一項の指定の取消しの権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十四第一項の指定の取消し"
 
 /-- 第一項: 業務の全部又は一部の停止を命ずる権限。 -/
-@[provision "52_84/1", term "業務の停止を命ずる権限" context "指定紛争解決機関"
-    paraphrase "その業務の全部若しくは一部の停止を命ずる"
-    en "authority to order suspension of the business of a designated dispute resolution organization"]
+@[provision "52_84/1", term "六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる"
+    en "order suspension of the whole or part of its business for a fixed period of up to six months"]
 def «第五十二条の八十四第一項の業務の停止の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十四第一項の業務の停止の命令"
 
-/-- 第一項: その処分又は命令をする権限。 -/
-@[provision "52_84/1"]
-def «第五十二条の八十四_処分又は命令の権限» (s : «取消し等の処分») : Ref «権限» :=
-  match s with
-  | .«指定の取消し» => «第五十二条の八十四第一項の指定の取消しの権限»
-  | .«業務の停止の命令» _ _ _ => «第五十二条の八十四第一項の業務の停止の命令の権限»
-
-/-- 第一項: 処分又は命令をする行政機関（第五十九条により、その権限を当該指定紛争解決機関について行う
-行政機関）。 -/
-@[provision "52_84/1"]
+/-- 第一項: 処分又は命令をする行政機関（第五十九条により、その処分又は命令の権限を当該指定紛争解決機関に
+ついて行う行政機関）。 -/
+@[provision "52_84/1", term "内閣総理大臣" en "the Prime Minister (organ making the disposition or order, under Article 59)"]
 def «第五十二条の八十四の処分又は命令をする行政機関» (w : «第五十二条の八十四の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実»
-    («第五十二条の八十四_処分又は命令の権限» (w.«第五十二条の八十四_処分又は命令の内容» «処分又は命令»))
+    (match w.«第五十二条の八十四_処分又は命令の内容» «処分又は命令» with
+      | .«指定の取消し» => «第五十二条の八十四第一項の指定の取消しの権限»
+      | .«業務の停止の命令» _ _ _ => «第五十二条の八十四第一項の業務の停止の命令の権限»)
     «指定紛争解決機関»
-
-/-! ## 判断の基準日 -/
-
-/-- 第一項: 各号に該当するかを判断する日（規則の引数）。 -/
-@[provision "52_84/1", term "判断の基準日" paraphrase "次の各号のいずれかに該当するとき" en "reference date for the determination"]
-def «判断の基準日» («基準日» : Date) : Date := «基準日»
-
-/-- 第一項第一号: その指定を受けた日（第五十二条の六十二の指定の日）。 -/
-@[provision "52_84/1/1", term "指定を受けた日" paraphrase "指定を受けた時点" en "date of designation"]
-def «指定を受けた日» (w : «第五十二条の六十二の事実») («指定» : Ref «第五十二条の六十二第一項の指定の申請») :
-    Option Date :=
-  w.«指定の日» «指定»
 
 /-! ## 第一項 -/
 
 /-- 第一項第一号前段: 第五十二条の六十二第一項第二号から第七号までに掲げる要件に該当しないことと
 なつた（判断の基準日における現在の状況について）。 -/
-@[provision "52_84/1/1"]
+@[provision "52_84/1/1", term "第五十二条の六十二第一項第二号から第七号までに掲げる要件に該当しないこととなつた"
+    en "has ceased to meet the requirements listed in items 2 to 7 of Article 52-62(1)"]
 def «第二号から第七号までの要件に該当しないこととなつた» («基準日» : Date) (w : «第五十二条の六十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
-  ¬ («第二号_取消しから五年を経過しない者でない» («判断の基準日» «基準日») w «指定紛争解決機関» ∧
-    «第三号_罰金の刑から五年を経過しない者でない» («判断の基準日» «基準日») w «指定紛争解決機関» ∧
-    «第四号_欠格役員がない» («判断の基準日» «基準日») w «指定紛争解決機関» ∧
+  ¬ («第二号_取消しから五年を経過しない者でない» «基準日» w «指定紛争解決機関» ∧
+    «第三号_罰金の刑から五年を経過しない者でない» «基準日» w «指定紛争解決機関» ∧
+    «第四号_欠格役員がない» «基準日» w «指定紛争解決機関» ∧
     «第五号_経理的及び技術的な基礎» w «指定紛争解決機関» ∧
     «第六号_構成が公正な実施に支障を及ぼすおそれがない» w «指定紛争解決機関» ∧
     «第七号_業務規程» w «指定紛争解決機関»)
@@ -191,13 +179,14 @@ instance (d : Date) (w : «第五十二条の六十二の事実») (p : Ref «�
   unfold «第二号から第七号までの要件に該当しないこととなつた»; infer_instance
 
 /-- 第一項第一号後段: 指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した（指定を
-受けた時点の状況に、指定を受けた日について同項各号の定義を適用する。）。 -/
-@[provision "52_84/1/1"]
+受けた時点の状況に、指定を受けた日（第五十二条の六十二の指定の日）について同項各号の定義を適用する。）。 -/
+@[provision "52_84/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した"
+    en "has been found not to have met any of the items of that paragraph at the time of designation"]
 def «指定時に各号のいずれかに該当していなかつたことが判明した» («第八号の政令で定める割合» : Rat)
     (w : «第五十二条の八十四の事実») («指定を受けた時点» : «第五十二条の六十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («指定» : Ref «第五十二条の六十二第一項の指定の申請») : Prop :=
   w.«指定時に要件に該当していなかつたことが判明した» «指定» = true ∧
-  ∃ d ∈ («指定を受けた日» w.«to第五十二条の六十二の事実» «指定»).toList,
+  ∃ d ∈ (w.«指定の日» «指定»).toList,
     ¬ «指定の要件を備える» d «第八号の政令で定める割合» «指定を受けた時点» «指定紛争解決機関» «指定»
 
 instance (r : Rat) (w : «第五十二条の八十四の事実») (w0 : «第五十二条の六十二の事実») (p : Ref «民法».«人»)
@@ -207,7 +196,8 @@ instance (r : Rat) (w : «第五十二条の八十四の事実») (w0 : «第五
 
 /-- 第一項第一号: 第五十二条の六十二第一項第二号から第七号までに掲げる要件に該当しないこととなつた
 とき、又は指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明したとき。 -/
-@[provision "52_84/1/1"]
+@[provision "52_84/1/1", term "第五十二条の六十二第一項第二号から第七号までに掲げる要件に該当しないこととなつたとき、又は指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明したとき"
+    en "when it has ceased to meet the requirements of items 2 to 7 of Article 52-62(1), or has been found not to have met any of them at the time of designation"]
 def «第一項第一号該当» («基準日» : Date) («第八号の政令で定める割合» : Rat) (w : «第五十二条の八十四の事実»)
     («指定を受けた時点» : «第五十二条の六十二の事実») («指定紛争解決機関» : Ref «民法».«人»)
     («指定» : Ref «第五十二条の六十二第一項の指定の申請») : Prop :=
@@ -222,7 +212,8 @@ instance (d : Date) (r : Rat) (w : «第五十二条の八十四の事実») (w0
   unfold «第一項第一号該当»; infer_instance
 
 /-- 第一項第二号: 不正の手段により第五十二条の六十二第一項の規定による指定を受けた（評価を要する。）。 -/
-@[provision "52_84/1/2", term "不正の手段" en "wrongful means" status "open"]
+@[provision "52_84/1/2", term "不正の手段により第五十二条の六十二第一項の規定による指定を受けたとき"
+    en "when it has obtained the designation under Article 52-62(1) by wrongful means"]
 def «第一項第二号該当» (w : «第五十二条の八十四の事実») («指定» : Ref «第五十二条の六十二第一項の指定の申請») :
     Prop :=
   w.«不正の手段により指定を受けた» «指定» = true
@@ -232,39 +223,26 @@ instance (w : «第五十二条の八十四の事実») (a : Ref «第五十二�
   unfold «第一項第二号該当»; infer_instance
 
 /-- 第一項第三号: 法令又は法令に基づく処分に違反した。 -/
-@[provision "52_84/1/3"]
+@[provision "52_84/1/3", term "法令又は法令に基づく処分に違反したとき"
+    en "when it has violated laws and regulations or dispositions under them"]
 def «第一項第三号該当» (w : «第五十二条の八十四の事実») («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   w.«法令又は法令に基づく処分に違反した» «指定紛争解決機関» = true
 
 instance (w : «第五十二条の八十四の事実») (p : Ref «民法».«人») : Decidable («第一項第三号該当» w p) := by
   unfold «第一項第三号該当»; infer_instance
 
-/-- 第一項: 業務の停止を命ずることができる期間の上限（六月）。 -/
-@[provision "52_84/1", term "六月以内の期間" en "period of up to six months"]
-def «停止期間の上限» : Period := .months 6
-
 /-- 第一項: 停止の期間が六月以内である（始期から起算して六月の末日までに終期がある。）。 -/
-@[provision "52_84/1"]
+@[provision "52_84/1", term "六月以内の期間" en "period of up to six months"]
 def «六月以内の期間» («始期» «終期» : Date) : Prop :=
-  «始期» ≤ «終期» ∧ «終期» ≤ Period.endFrom «始期» «停止期間の上限»
+  «始期» ≤ «終期» ∧ «終期» ≤ Period.endFrom «始期» (.months 6)
 
 instance («始期» «終期» : Date) : Decidable («六月以内の期間» «始期» «終期») := by
   unfold «六月以内の期間»; infer_instance
 
-/-- 第一項: 処分又は命令の内容が第一項の定めるもの（指定の取消し、又は六月以内の期間を定めた業務の
-全部若しくは一部の停止）である。 -/
-@[provision "52_84/1"]
-def «第一項の処分又は命令の内容» (s : «取消し等の処分») : Prop :=
-  match s with
-  | .«指定の取消し» => True
-  | .«業務の停止の命令» _ a b => «六月以内の期間» a b
-
-instance (s : «取消し等の処分») : Decidable («第一項の処分又は命令の内容» s) := by
-  unfold «第一項の処分又は命令の内容»; split <;> infer_instance
-
 /-- 第一項: 指定紛争解決機関がその指定について次の各号のいずれかに該当する（指定はその機関が受けたもの
 である。）。 -/
-@[provision "52_84/1"]
+@[provision "52_84/1", term "指定紛争解決機関が次の各号のいずれかに該当するとき"
+    en "when a designated dispute resolution organization falls under any of the following items"]
 def «第一項各号のいずれかに該当する» («基準日» : Date) («第八号の政令で定める割合» : Rat)
     (w : «第五十二条の八十四の事実») («指定を受けた時点» : «第五十二条の六十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («指定» : Ref «第五十二条の六十二第一項の指定の申請») : Prop :=
@@ -281,55 +259,35 @@ instance (d : Date) (r : Rat) (w : «第五十二条の八十四の事実») (w0
 /-- 第一項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当するときは、第五十二条の
 六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の
 停止を命ずることができる。この処分又は命令について（その相手方とその指定について各号に該当し、内容が
-本項の定めるものである。）。 -/
-@[provision "52_84/1", term "指定の取消し等" paraphrase "指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる" en "revocation of designation, etc."]
+指定の取消し又は六月以内の期間を定めた業務の停止である。）。 -/
+@[provision "52_84/1", term "内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当するときは、第五十二条の六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずることができる"
+    en "the Prime Minister may, when a designated dispute resolution organization falls under any of the following items, revoke its designation under Article 52-62(1) or order suspension of the whole or part of its business for a fixed period of up to six months"]
 def «取消し又は停止を命ずることができる» («基準日» : Date) («第八号の政令で定める割合» : Rat)
     (w : «第五十二条の八十四の事実») («指定を受けた時点» : «第五十二条の六十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») : Prop :=
   w.«第五十二条の八十四_処分又は命令を受けた者» «処分又は命令» = «指定紛争解決機関» ∧
   «第一項各号のいずれかに該当する» «基準日» «第八号の政令で定める割合» w «指定を受けた時点»
     «指定紛争解決機関» (w.«第五十二条の八十四_処分又は命令に係る指定» «処分又は命令») ∧
-  «第一項の処分又は命令の内容» (w.«第五十二条の八十四_処分又は命令の内容» «処分又は命令»)
+  (match w.«第五十二条の八十四_処分又は命令の内容» «処分又は命令» with
+    | .«指定の取消し» => True
+    | .«業務の停止の命令» _ a b => «六月以内の期間» a b)
 
 instance (d : Date) (r : Rat) (w : «第五十二条の八十四の事実») (w0 : «第五十二条の六十二の事実»)
     (p : Ref «民法».«人») (x : Ref «第五十二条の八十四の処分又は命令») :
     Decidable («取消し又は停止を命ずることができる» d r w w0 p x) := by
-  unfold «取消し又は停止を命ずることができる»; infer_instance
-
-/-- 第一項: した処分又は命令が第一項の要件を満たす（処分又は命令をした場合に限り問う。）。 -/
-@[provision "52_84/1"]
-def «処分又は命令が第一項に適合する» («基準日» : Date) («第八号の政令で定める割合» : Rat)
-    (w : «第五十二条の八十四の事実») («指定を受けた時点» : «第五十二条の六十二の事実»)
-    («指定紛争解決機関» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») : Prop :=
-  ∀ _d ∈ (w.«第五十二条の八十四_処分又は命令の日» «処分又は命令»).toList,
-    «取消し又は停止を命ずることができる» «基準日» «第八号の政令で定める割合» w «指定を受けた時点»
-      «指定紛争解決機関» «処分又は命令»
-
-instance (d : Date) (r : Rat) (w : «第五十二条の八十四の事実») (w0 : «第五十二条の六十二の事実»)
-    (p : Ref «民法».«人») (x : Ref «第五十二条の八十四の処分又は命令») :
-    Decidable («処分又は命令が第一項に適合する» d r w w0 p x) := by
-  unfold «処分又は命令が第一項に適合する»; infer_instance
+  unfold «取消し又は停止を命ずることができる»; split <;> infer_instance
 
 /-! ## 第二項 -/
 
-/-- 第二項第一号括弧書: 第五十二条の六十二第一項第五号から第七号までに掲げる要件への不適合が紛争解決手続の
-業務に係る部分についてのものである（その機関の事実。第五十二条の八十二第二項第一号と同じ事実）。 -/
-@[provision "52_84/2/1", term "不適合が紛争解決手続の業務に係る部分についてのものである" paraphrase "紛争解決手続の業務に係る部分に限り" en "the non-conformity concerns the part relating to dispute resolution procedures"]
-def «不適合が紛争解決手続の業務に係る部分についてのもの» (w : «第五十二条の八十二の事実»)
-    («指定紛争解決機関» : Ref «民法».«人») : Prop :=
-  w.«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る» «指定紛争解決機関» = true
-
-instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«人») :
-    Decidable («不適合が紛争解決手続の業務に係る部分についてのもの» w p) := by
-  unfold «不適合が紛争解決手続の業務に係る部分についてのもの»; infer_instance
-
 /-- 第二項第一号: 第五十二条の六十二第一項第五号から第七号までに掲げる要件（紛争解決手続の業務に係る部分に
 限り、第七号にあつては第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係るものに限る。）に該当し
-ない（その状況について）。 -/
-@[provision "52_84/2/1"]
+ないこととなつた（その状況について。紛争解決手続の業務に係る部分についての不適合であるかはその機関の事実
+（第五十二条の八十二第二項第一号と同じ事実）による。）。 -/
+@[provision "52_84/2/1", term "第五十二条の六十二第一項第五号から第七号までに掲げる要件（紛争解決手続の業務に係る部分に限り、同号に掲げる要件にあつては、第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係るものに限る。以下この号において同じ。）に該当しないこととなつた"
+    en "has ceased to meet the requirements of items 5 to 7 of Article 52-62(1) (limited to the part relating to dispute resolution procedure services and, for item 7, to those relating to the standards of Article 52-67(4) and (5))"]
 def «第五号から第七号までの要件に該当しない» (w : «第五十二条の八十二の事実») («指定紛争解決機関» : Ref «民法».«人») :
     Prop :=
-  «不適合が紛争解決手続の業務に係る部分についてのもの» w «指定紛争解決機関» ∧
+  w.«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る» «指定紛争解決機関» = true ∧
   ¬ («第五号_経理的及び技術的な基礎» w.«to第五十二条の六十二の事実» «指定紛争解決機関» ∧
     «第六号_構成が公正な実施に支障を及ぼすおそれがない» w.«to第五十二条の六十二の事実» «指定紛争解決機関» ∧
     «第五十二条の八十二_第七号の要件のうち基準に係るもの» w «指定紛争解決機関»)
@@ -341,7 +299,8 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 /-- 第二項第一号: 第五十二条の六十二第一項第五号から第七号までに掲げる要件（括弧書の限定によるもの）に該当
 しないこととなつた場合、又は同項の規定による指定を受けた時点において同項第五号から第七号までに掲げる要件に
 該当していなかつたことが判明した場合（指定を受けた時点の状況について）。 -/
-@[provision "52_84/2/1"]
+@[provision "52_84/2/1", term "第五十二条の六十二第一項第五号から第七号までに掲げる要件（紛争解決手続の業務に係る部分に限り、同号に掲げる要件にあつては、第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係るものに限る。以下この号において同じ。）に該当しないこととなつた場合又は第五十二条の六十二第一項の規定による指定を受けた時点において同項第五号から第七号までに掲げる要件に該当していなかつたことが判明した場合"
+    en "where it has ceased to meet the requirements of items 5 to 7 of Article 52-62(1) (as limited), or has been found not to have met them at the time of designation"]
 def «第二項第一号該当» (w : «第五十二条の八十四の事実») («指定を受けた時点» : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («指定» : Ref «第五十二条の六十二第一項の指定の申請») : Prop :=
   «第五号から第七号までの要件に該当しない» w.«to第五十二条の八十二の事実» «指定紛争解決機関» ∨
@@ -353,28 +312,14 @@ instance (w : «第五十二条の八十四の事実») (w0 : «第五十二条�
     Decidable («第二項第一号該当» w w0 p a) := by
   unfold «第二項第一号該当»; infer_instance
 
-/-- 第二項第二号括弧書: その違反行為が紛争解決手続の業務に係るものである（その機関の事実。第五十二条の
-八十二第二項第二号と同じ事実）。 -/
-@[provision "52_84/2/2", term "その違反行為が紛争解決手続の業務に係るものである" en "the violation relates to dispute resolution procedure services"]
-def «違反行為が紛争解決手続の業務に係る» (w : «第五十二条の八十二の事実») («指定紛争解決機関» : Ref «民法».«人») :
-    Prop :=
-  w.«第五十二条の八十二_違反行為が紛争解決手続の業務に係る» «指定紛争解決機関» = true
-
-instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«人») :
-    Decidable («違反行為が紛争解決手続の業務に係る» w p) := by
-  unfold «違反行為が紛争解決手続の業務に係る»; infer_instance
-
 /-- 第二項第二号: 第五十二条の六十五、第五十二条の六十六、第五十二条の六十九又は第五十二条の七十三の
 規定に違反した場合（その違反行為が紛争解決手続の業務に係るものである場合に限る。）。同じ文言の第五十二条の八十二
-第二項第二号の各条の違反の定義を用いる（第五十二条の七十三の違反は紛争解決手続の業務に係る。）。 -/
-@[provision "52_84/2/2"]
+第二項第二号の定義による（第五十二条の七十三の違反は紛争解決手続の業務に係る。）。 -/
+@[provision "52_84/2/2", term "第五十二条の六十五、第五十二条の六十六、第五十二条の六十九又は第五十二条の七十三の規定に違反した場合（その違反行為が紛争解決手続の業務に係るものである場合に限る。）"
+    en "where it has violated Article 52-65, 52-66, 52-69 or 52-73 (limited to violations relating to dispute resolution procedure services)"]
 def «第二項第二号該当» («判断の日» : Date) (w : «第五十二条の八十二の事実») («指定紛争解決機関» : Ref «民法».«人») :
     Prop :=
-  («違反行為が紛争解決手続の業務に係る» w «指定紛争解決機関» ∧
-    («第五十二条の八十二_第五十二条の六十五の規定に違反した» w «指定紛争解決機関» ∨
-      «第五十二条の八十二_第五十二条の六十六の規定に違反した» w «指定紛争解決機関» ∨
-      «第五十二条の八十二_第五十二条の六十九の規定に違反した» «判断の日» w «指定紛争解決機関»)) ∨
-  «第五十二条の八十二_第五十二条の七十三の規定に違反した» w «指定紛争解決機関»
+  «第五十二条の八十二第二項第二号該当» «判断の日» w «指定紛争解決機関»
 
 instance (d : Date) (w : «第五十二条の八十二の事実») (p : Ref «民法».«人») :
     Decidable («第二項第二号該当» d w p) := by
@@ -383,7 +328,8 @@ instance (d : Date) (w : «第五十二条の八十二の事実») (p : Ref «�
 /-- 第二項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定に
 よる処分又は命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない。その処分又は命令の権限を
 第五十九条により行う行政機関が法務大臣に対して負い、処分又は命令の日に先立つて行う。 -/
-@[provision "52_84/2", term "法務大臣への協議" context "第五十二条の八十四" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "consultation with the Minister of Justice"]
+@[provision "52_84/2", term "内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定による処分又は命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない"
+    en "the Prime Minister shall, when about to make a disposition or order under the preceding paragraph where a designated dispute resolution organization falls under any of the following items, consult the Minister of Justice in advance"]
 def «取消し等についての法務大臣への協議義務» («基準日» : Date) (w : «第五十二条の八十四の事実»)
     («指定を受けた時点» : «第五十二条の八十二の事実») («指定紛争解決機関» : Ref «民法».«人»)
     («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») :
@@ -392,7 +338,7 @@ def «取消し等についての法務大臣への協議義務» («基準日»
       w.«第五十二条の八十四_処分又は命令を受けた者» «処分又は命令» = «指定紛争解決機関» ∧
       («第二項第一号該当» w «指定を受けた時点» «指定紛争解決機関»
           (w.«第五十二条の八十四_処分又は命令に係る指定» «処分又は命令») ∨
-        «第二項第二号該当» («判断の基準日» «基準日») w.«to第五十二条の八十二の事実» «指定紛争解決機関») then
+        «第二項第二号該当» «基準日» w.«to第五十二条の八十二の事実» «指定紛争解決機関») then
     (w.«第五十二条の八十四_処分又は命令の日» «処分又は命令»).map fun d =>
       { obligor := .organ («第五十二条の八十四の処分又は命令をする行政機関» w «指定紛争解決機関» «処分又は命令»)
         owedTo := .organ «法務省設置法».«法務大臣»
@@ -416,12 +362,13 @@ instance (d : Date) (w : «第五十二条の八十四の事実») (w0 : «第�
 /-! ## 第三項 -/
 
 /-- 第三項: 通知の期間（二週間）。 -/
-@[provision "52_84/3"]
+@[provision "52_84/3", term "二週間" en "two weeks"]
 def «通知の期間» : Period := .weeks 2
 
 /-- 第三項: 当該処分又は命令の日に苦情処理手続又は紛争解決手続（前条第三項括弧書により委託紛争解決機関から
 委託を受けた手続を含む。）が実施されていた当事者である。 -/
-@[provision "52_84/3"]
+@[provision "52_84/3", term "当該処分又は命令の日に苦情処理手続又は紛争解決手続が実施されていた当事者"
+    en "parties for whom complaint processing or dispute resolution procedures were being conducted on the date of the disposition or order"]
 def «第五十二条の八十四_手続が実施されていた当事者» (w : «第五十二条の八十四の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の八十四の処分又は命令»)
     («当事者» : Ref «民法».«人») : Prop :=
@@ -437,7 +384,8 @@ instance (w : «第五十二条の八十四の事実») (a : Ref «民法».«�
 /-- 第三項: 通知の相手方である。当該処分又は命令の日に苦情処理手続又は紛争解決手続が実施されていた当事者、
 当該当事者以外の加入銀行業関係業者（当該機関と手続実施基本契約を締結した銀行業関係業者）及び他の指定紛争
 解決機関（当該機関以外の指定紛争解決機関）。 -/
-@[provision "52_84/3", term "通知の相手方" paraphrase "当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関" en "recipient of the notice"]
+@[provision "52_84/3", term "当該処分又は命令の日に苦情処理手続又は紛争解決手続が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関"
+    en "the parties for whom procedures were being conducted on that date, other member bank-related business operators, and other designated dispute resolution organizations"]
 def «通知の相手方» (w : «第五十二条の八十四の事実») («指定紛争解決機関» : Ref «民法».«人»)
     («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») («通知の相手方» : Ref «民法».«人») : Prop :=
   «第五十二条の八十四_手続が実施されていた当事者» w «指定紛争解決機関» «処分又は命令» «通知の相手方» ∨
@@ -455,7 +403,8 @@ instance (w : «第五十二条の八十四の事実») (a : Ref «民法».«�
 全部若しくは一部の停止の命令を受けた者は、当該処分又は命令の日から二週間以内に、当該処分又は命令の日に
 苦情処理手続又は紛争解決手続が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決
 機関に当該処分又は命令を受けた旨を通知しなければならない（相手方ごとに、その相手方に対して負う。）。 -/
-@[provision "52_84/3", term "処分等を受けた旨の通知" paraphrase "当該処分又は命令を受けた旨を通知しなければならない" en "notice of having received the disposition"]
+@[provision "52_84/3", term "第一項の規定により第五十二条の六十二第一項の規定による指定の取消しの処分を受け、又はその業務の全部若しくは一部の停止の命令を受けた者は、当該処分又は命令の日から二週間以内に、当該処分又は命令の日に苦情処理手続又は紛争解決手続が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関に当該処分又は命令を受けた旨を通知しなければならない"
+    en "a person who received a disposition revoking the designation or an order suspending its business under paragraph 1 shall, within two weeks of its date, notify the parties for whom procedures were being conducted on that date, other member bank-related business operators and other designated dispute resolution organizations that it received the disposition or order"]
 def «受けた旨の通知義務» (w : «第五十二条の八十四の事実») («指定紛争解決機関» : Ref «民法».«人»)
     («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») («通知の相手方» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

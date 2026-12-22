@@ -43,13 +43,15 @@ structure «第五十二条の六十一の二十二の事実» extends «第五�
   «第五十二条の六十一の二十二_利用者に提供できるようにしている» :
     («協会» : Ref «民法».«人») → («情報» : Ref «第五十二条の六十一の二十九の情報») → Bool
 attribute [provision "52_61_22/1", term "内閣総理大臣から提供を受けた" en "has been received from the Prime Minister"] «銀行法».«第五十二条の六十一の二十二の事実».«第五十二条の六十一の二十二_内閣総理大臣から提供を受けた»
-attribute [provision "52_61_22/1", term "電子決済等代行業の利用者に提供できるようにしている" paraphrase "電子決済等代行業の利用者に提供できるようにしなければならない" en "has been made available to users of electronic payment intermediary services"] «銀行法».«第五十二条の六十一の二十二の事実».«第五十二条の六十一の二十二_利用者に提供できるようにしている»
+attribute [provision "52_61_22/1", term "電子決済等代行業の利用者に提供できるようにし" en "has made the information available to users of electronic payment intermediary services"] «銀行法».«第五十二条の六十一の二十二の事実».«第五十二条の六十一の二十二_利用者に提供できるようにしている»
+attribute [provision "52_61_22/1", term "電子決済等代行業の利用者の保護に資する情報" en "information contributing to the protection of users of electronic payment intermediary services (whether the information is such)"] «銀行法».«第五十二条の六十一の二十二の事実».«第五十二条の六十一の二十二_利用者の保護に資する情報である»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 第五十二条の六十一の二十九の規定により内閣総理大臣から提供を受けた情報である（その協会の求めに係り同条の
 要件を満たす情報の提供を、その協会が受けた。）。 -/
-@[provision "52_61_22/1"]
+@[provision "52_61_22/1", term "第五十二条の六十一の二十九の規定により内閣総理大臣から提供を受けた情報"
+    en "information provided by the Prime Minister under Article 52-61-29"]
 def «第五十二条の六十一の二十二_第五十二条の六十一の二十九の規定により提供を受けた情報»
     (w : «第五十二条の六十一の二十二の事実») («認定電子決済等代行事業者協会» : Ref «民法».«人»)
     («情報» : Ref «第五十二条の六十一の二十九の情報») : Prop :=
@@ -77,7 +79,7 @@ instance (w : «第五十二条の六十一の二十二の事実») (i : Ref «�
 /-- 第一項: 認定電子決済等代行事業者協会は、第五十二条の六十一の二十九の規定により内閣総理大臣から提供を受けた
 情報のうち電子決済等代行業の利用者の保護に資する情報について、電子決済等代行業の利用者に提供できるようにしなければ
 ならない（期限の定めがない。利用者一般に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "52_61_22/1", term "利用者の保護に資する情報の提供" context "認定電子決済等代行事業者協会" paraphrase "電子決済等代行業の利用者に提供できるようにしなければならない" en "making information for user protection available (certified association of electronic payment intermediary service providers)"]
+@[provision "52_61_22/1", term "認定電子決済等代行事業者協会は、第五十二条の六十一の二十九の規定により内閣総理大臣から提供を受けた情報のうち電子決済等代行業の利用者の保護に資する情報について、電子決済等代行業の利用者に提供できるようにしなければならない" en "a certified association shall make, of the information provided by the Prime Minister under Article 52-61-29, the information contributing to the protection of users available to users of electronic payment intermediary services"]
 def «第五十二条の六十一の二十二_情報提供義務» (w : «第五十二条の六十一の二十二の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («情報» : Ref «第五十二条の六十一の二十九の情報») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

@@ -55,16 +55,29 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 休止又は廃止の別。 -/
-@[provision "52_83/1"]
+@[provision "52_83/3", term "休止若しくは廃止" en "suspension or abolition"]
 inductive «第五十二条の八十三_休廃止の別» where
   /-- 紛争解決等業務の全部又は一部の休止。 -/
   | «休止»
   /-- 紛争解決等業務の全部又は一部の廃止。 -/
   | «廃止»
   deriving Repr, DecidableEq
+attribute [provision "52_83/1", term "紛争解決等業務の全部若しくは一部の休止" en "suspension of all or part of the dispute resolution services"] «銀行法».«第五十二条の八十三_休廃止の別».«休止»
+attribute [provision "52_83/1", term "廃止" en "abolition"] «銀行法».«第五十二条の八十三_休廃止の別».«廃止»
+
+/-- 第二項: 届出の別。前段の休止をした旨の届出か、後段（同様とする）の再開する旨の届出か。 -/
+@[provision "52_83/2", term "届け出" en "notification (which of the two notifications)"]
+inductive «第五十二条の八十三_届出の別» where
+  /-- 前段: 休止をした旨の届出。 -/
+  | «休止をした旨»
+  /-- 後段: 当該休止をした業務を再開する旨の届出。 -/
+  | «再開する旨»
+  deriving Repr, DecidableEq
+attribute [provision "52_83/2", term "その旨" en "that fact (that it has suspended)"] «銀行法».«第五十二条の八十三_届出の別».«休止をした旨»
+attribute [provision "52_83/2", term "同様とする" en "the same applies (notification of resumption)"] «銀行法».«第五十二条の八十三_届出の別».«再開する旨»
 
 /-- 第一項: 指定紛争解決機関の紛争解決等業務の全部又は一部の一の休止又は廃止。 -/
-@[provision "52_83/1", entity]
+@[provision "52_83/3", term "休止又は廃止" en "suspension or abolition", entity]
 structure «第五十二条の八十三の休止又は廃止» where
   deriving Repr, DecidableEq
 
@@ -82,12 +95,12 @@ structure «第五十二条の八十三第三項の手続の事実» extends «�
   六十六の事実による。）。 -/
   «第五十二条の八十三_受けている業務の委託» :
     («指定紛争解決機関» : Ref «民法».«人») → List (Ref «第五十二条の六十六の業務の委託»)
-attribute [provision "52_83/3", term "実施されていた" paraphrase "当該休止又は廃止の日に苦情処理手続又は紛争解決手続" en "was being conducted on the date"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_その日に実施されていた»
-attribute [provision "52_83/3", term "手続の当事者" paraphrase "実施されていた当事者" en "parties to the procedure"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_手続の当事者»
-attribute [provision "52_83/3", term "業務の委託を受けている" paraphrase "業務の委託を受けている場合" en "entrustments of services received"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_受けている業務の委託»
+attribute [provision "52_83/3", term "実施されていた" en "was being conducted"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_その日に実施されていた»
+attribute [provision "52_83/3", term "当事者" en "parties"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_手続の当事者»
+attribute [provision "52_83/3", term "業務の委託を受けている" en "entrustments of services received"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_受けている業務の委託»
 
 /-- 第五十二条の八十三の判断に必要な、指定紛争解決機関の紛争解決等業務の休止又は廃止に関する事実。 -/
-@[provision "52_83/1", situation]
+@[provision "52_83", situation]
 structure «第五十二条の八十三の休廃止の事実» extends «第五十二条の八十三第三項の手続の事実»,
     «権限の委任の事実» where
   /-- 休止又は廃止をする者。 -/
@@ -100,20 +113,16 @@ structure «第五十二条の八十三の休廃止の事実» extends «第五�
   «紛争解決等業務の休止又は廃止の日» : Ref «第五十二条の八十三の休止又は廃止» → Date
   /-- 第一項: 休止又は廃止の内閣総理大臣の認可を受けた日。受けていなければ none。 -/
   «休止又は廃止の認可を受けた日» : Ref «第五十二条の八十三の休止又は廃止» → Option Date
-  /-- 第二項: 休止をした旨を内閣総理大臣に届け出た日。届け出ていなければ none。 -/
-  «休止をした旨を届け出た日» : Ref «第五十二条の八十三の休止又は廃止» → Option Date
-  /-- 第二項: 休止の届出に理由を付したか。 -/
-  «休止の届出に理由を付した» : Ref «第五十二条の八十三の休止又は廃止» → Bool
-  /-- 第二項: 休止の届出が直ちにされたか（「直ちに」は判断を要する。）。 -/
-  «休止の届出を直ちにした» : Ref «第五十二条の八十三の休止又は廃止» → Bool
+  /-- 第二項: 休止をした旨（届出の別が再開する旨のときは後段の再開する旨）を内閣総理大臣に届け出た日。
+  届け出ていなければ none。 -/
+  «その旨を届け出た日» :
+    Ref «第五十二条の八十三の休止又は廃止» → («届出の別» : «第五十二条の八十三_届出の別») → Option Date
+  /-- 第二項: その届出に理由を付したか（届出の別ごと。）。 -/
+  «届出に理由を付した» : Ref «第五十二条の八十三の休止又は廃止» → («届出の別» : «第五十二条の八十三_届出の別») → Bool
+  /-- 第二項: その届出が直ちにされたか（「直ちに」は判断を要する。届出の別ごと。）。 -/
+  «届出を直ちにした» : Ref «第五十二条の八十三の休止又は廃止» → («届出の別» : «第五十二条の八十三_届出の別») → Bool
   /-- 第二項・第三項: 休止をした業務を再開する日。再開しないときは none。休止である場合に限つて問う。 -/
   «休止をした紛争解決等業務を再開する日» : Ref «第五十二条の八十三の休止又は廃止» → Option Date
-  /-- 第二項後段: 再開する旨を内閣総理大臣に届け出た日。届け出ていなければ none。 -/
-  «再開する旨を届け出た日» : Ref «第五十二条の八十三の休止又は廃止» → Option Date
-  /-- 第二項後段: 再開の届出に理由を付したか。 -/
-  «再開の届出に理由を付した» : Ref «第五十二条の八十三の休止又は廃止» → Bool
-  /-- 第二項後段: 再開の届出が直ちにされたか（「直ちに」は判断を要する。）。 -/
-  «再開の届出を直ちにした» : Ref «第五十二条の八十三の休止又は廃止» → Bool
   /-- 第三項前段: その休止又は廃止をした旨をその相手方に通知した日。通知していなければ none。 -/
   «休止又は廃止をした旨を通知した日» :
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») → («通知の相手方» : Ref «民法».«人») →
@@ -122,41 +131,36 @@ structure «第五十二条の八十三の休廃止の事実» extends «第五�
   «再開する旨を通知した日» :
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») → («通知の相手方» : Ref «民法».«人») →
       Option Date
-attribute [provision "52_83/1", term "休止又は廃止をする指定紛争解決機関" paraphrase "指定紛争解決機関は、紛争解決等業務の全部若しくは一部の休止" en "organization suspending or abolishing the services"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休止又は廃止をする機関»
-attribute [provision "52_83/3", term "休止又は廃止の別" paraphrase "休止若しくは廃止" en "suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休廃止の別»
-attribute [provision "52_83/2", term "休止が天災その他のやむを得ない理由による" paraphrase "天災その他のやむを得ない理由により" en "the suspension is due to a natural disaster or other unavoidable reason"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止が天災その他のやむを得ない理由による»
+attribute [provision "52_83/1", term "指定紛争解決機関" en "designated dispute resolution organization"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休止又は廃止をする機関»
+attribute [provision "52_83/3", term "休止若しくは廃止" en "suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休廃止の別»
+attribute [provision "52_83/2", term "天災その他のやむを得ない理由" en "natural disaster or other unavoidable reason"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止が天災その他のやむを得ない理由による»
 attribute [provision "52_83/3", term "休止又は廃止の日" en "date of suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«紛争解決等業務の休止又は廃止の日»
-attribute [provision "52_83/1", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date of obtaining approval of the suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止の認可を受けた日»
-attribute [provision "52_83/2", term "休止をした旨を届け出た日" paraphrase "その旨を、理由を付して内閣総理大臣に届け出なければならない" en "date of notifying the suspension"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした旨を届け出た日»
-attribute [provision "52_83/2", term "休止の届出に理由を付した" paraphrase "理由を付して" en "attached the reasons to the notification of suspension"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止の届出に理由を付した»
-attribute [provision "52_83/2", term "休止の届出を直ちにした" paraphrase "直ちにその旨を" en "made the notification of suspension immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止の届出を直ちにした»
-attribute [provision "52_83/2", term "再開する日" paraphrase "全部又は一部を再開するとき" en "date of resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした紛争解決等業務を再開する日»
-attribute [provision "52_83/2", term "再開する旨を届け出た日" paraphrase "再開するときも、同様とする" en "date of notifying the resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開する旨を届け出た日»
-attribute [provision "52_83/2", term "再開の届出に理由を付した" paraphrase "再開するときも、同様とする" en "attached the reasons to the notification of resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開の届出に理由を付した»
-attribute [provision "52_83/2", term "再開の届出を直ちにした" paraphrase "再開するときも、同様とする" en "made the notification of resumption immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開の届出を直ちにした»
-attribute [provision "52_83/3", term "通知をした日" paraphrase "当該休止又は廃止をした旨を通知しなければならない" en "date of the notice"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止をした旨を通知した日»
-attribute [provision "52_83/3", term "再開する旨を通知した日" paraphrase "再開するときも、同様とする" en "date of the notice of resumption"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開する旨を通知した日»
+attribute [provision "52_83/1", term "内閣総理大臣の認可を受け" en "obtain the approval of the Prime Minister"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止の認可を受けた日»
+attribute [provision "52_83/2", term "内閣総理大臣に届け出" en "notify the Prime Minister"] «銀行法».«第五十二条の八十三の休廃止の事実».«その旨を届け出た日»
+attribute [provision "52_83/2", term "理由を付して" en "with the reasons attached"] «銀行法».«第五十二条の八十三の休廃止の事実».«届出に理由を付した»
+attribute [provision "52_83/2", term "直ちに" en "immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«届出を直ちにした»
+attribute [provision "52_83/2", term "当該紛争解決等業務の全部又は一部を再開する" en "resumes all or part of the dispute resolution services"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした紛争解決等業務を再開する日»
+attribute [provision "52_83/3", term "当該休止又は廃止をした旨を通知し" en "notify that it has suspended or abolished"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止をした旨を通知した日»
+attribute [provision "52_83/3", term "同様とする" en "the same applies (date of the notice of resumption)"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開する旨を通知した日»
 
 /-! ## 権限 -/
 
 /-- 第一項: 紛争解決等業務の休止又は廃止を認可する権限。 -/
-@[provision "52_83/1", term "認可" context "紛争解決等業務の休廃止"
-    paraphrase "内閣総理大臣の認可を受けなければならない"
+@[provision "52_83/1", term "内閣総理大臣の認可"
     en "authority to approve suspension or abolition of dispute resolution services"]
 def «第五十二条の八十三第一項の認可の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十三第一項の認可"
 
 /-- 第二項: 休止又は再開の届出を受ける権限。 -/
-@[provision "52_83/2", term "届出" context "紛争解決等業務の休止及び再開"
-    paraphrase "理由を付して内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of suspension or resumption of dispute resolution services"]
+@[provision "52_83/2", term "その旨を、理由を付して内閣総理大臣に届け出"
+    en "(notify the Prime Minister to that effect with the reasons attached:) authority to receive the notification of suspension or resumption of dispute resolution services"]
 def «第五十二条の八十三第二項の届出の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十三第二項の届出の受理"
 
 /-! ## 第二項の理由 -/
 
 /-- 第二項: 天災その他のやむを得ない理由による休止（評価を要する概念）。 -/
-@[provision "52_83/2", term "天災その他のやむを得ない理由" context "第五十二条の八十三第二項"
+@[provision "52_83/2", term "天災その他のやむを得ない理由"
     en "natural disaster or other unavoidable reason (Article 52-83(2))" status "open"]
 def «第五十二条の八十三_やむを得ない理由による休止» (w : «第五十二条の八十三の休廃止の事実»)
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
@@ -167,26 +171,15 @@ instance (w : «第五十二条の八十三の休廃止の事実») (x : Ref «�
     Decidable («第五十二条の八十三_やむを得ない理由による休止» w x) := by
   unfold «第五十二条の八十三_やむを得ない理由による休止»; infer_instance
 
-/-- 指定紛争解決機関が、その休止又は廃止をする者である。 -/
-@[provision "52_83/1"]
-def «第五十二条の八十三_指定紛争解決機関の休止又は廃止» (w : «第五十二条の八十三の休廃止の事実»)
-    («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
-  «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
-  w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止» = «指定紛争解決機関»
-
-instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
-    (x : Ref «第五十二条の八十三の休止又は廃止») :
-    Decidable («第五十二条の八十三_指定紛争解決機関の休止又は廃止» w a x) := by
-  unfold «第五十二条の八十三_指定紛争解決機関の休止又は廃止»; infer_instance
-
 /-! ## 第一項 -/
 
 /-- 第一項: 認可を要する休止又は廃止（休止にあつては、次項に規定する理由によるものを除く。）を
 指定紛争解決機関がしようとする。 -/
-@[provision "52_83/1"]
+@[provision "52_83/1", term "紛争解決等業務の全部若しくは一部の休止（次項に規定する理由によるものを除く。）をし、又は廃止をしようとするとき" en "when it intends to suspend (except for the reason in the next paragraph) or abolish all or part of the dispute resolution services"]
 def «第五十二条の八十三_認可を要する休止又は廃止» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
-  «第五十二条の八十三_指定紛争解決機関の休止又は廃止» w «指定紛争解決機関» «休止又は廃止» ∧
+  («銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
+    w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止» = «指定紛争解決機関») ∧
   (w.«第五十二条の八十三_休廃止の別» «休止又は廃止» = .«廃止» ∨
     (w.«第五十二条の八十三_休廃止の別» «休止又は廃止» = .«休止» ∧
       ¬ «第五十二条の八十三_やむを得ない理由による休止» w «休止又は廃止»))
@@ -199,7 +192,7 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 /-- 第一項: 指定紛争解決機関は、紛争解決等業務の全部若しくは一部の休止（次項に規定する理由によるものを
 除く。）をし、又は廃止をしようとするときは、内閣総理大臣の認可を受けなければならない。休止又は廃止の
 日までに受ける。認可をする権限を行う行政機関（第五十九条）に対して負う。 -/
-@[provision "52_83/1", term "紛争解決等業務の休廃止の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "approval for suspension or abolition of dispute resolution services"]
+@[provision "52_83/1", term "指定紛争解決機関は、紛争解決等業務の全部若しくは一部の休止（次項に規定する理由によるものを除く。）をし、又は廃止をしようとするときは、内閣総理大臣の認可を受けなければならない" en "a designated dispute resolution organization must obtain the approval of the Prime Minister when it intends to suspend (except for the reason in the next paragraph) or abolish all or part of its dispute resolution services"]
 def «第五十二条の八十三_休廃止の認可を受ける義務» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -227,11 +220,12 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 /-- 第二項前段: 指定紛争解決機関が、天災その他のやむを得ない理由により紛争解決等業務の全部又は一部の
 休止をした場合には、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない（届出を受ける権限を
 行う行政機関に対して負う。）。 -/
-@[provision "52_83/2", term "やむを得ない理由による休止の届出" paraphrase "直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない" en "notification of suspension for unavoidable reasons"]
+@[provision "52_83/2", term "指定紛争解決機関が、天災その他のやむを得ない理由により紛争解決等業務の全部又は一部の休止をした場合には、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない" en "where a designated dispute resolution organization has suspended all or part of its services for a natural disaster or other unavoidable reason, it must immediately notify the Prime Minister to that effect, with the reasons attached"]
 def «第五十二条の八十三_休止の届出義務» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の八十三_指定紛争解決機関の休止又は廃止» w «指定紛争解決機関» «休止又は廃止» ∧
+  if («銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
+    w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止» = «指定紛争解決機関») ∧
       «第五十二条の八十三_やむを得ない理由による休止» w «休止又は廃止» then
     some { obligor := .person «指定紛争解決機関»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
@@ -244,9 +238,9 @@ def «第五十二条の八十三_休止の届出義務» (w : «第五十二条
 def «第五十二条の八十三_休止の届出義務を満たす» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   ∀ d ∈ («第五十二条の八十三_休止の届出義務» w «指定紛争解決機関» «休止又は廃止»).toList,
-    ∃ f ∈ (w.«休止をした旨を届け出た日» «休止又は廃止»).toList,
-      w.«休止の届出に理由を付した» «休止又は廃止» = true ∧
-      d.deadline.metBy f (w.«休止の届出を直ちにした» «休止又は廃止») = true
+    ∃ f ∈ (w.«その旨を届け出た日» «休止又は廃止» .«休止をした旨»).toList,
+      w.«届出に理由を付した» «休止又は廃止» .«休止をした旨» = true ∧
+      d.deadline.metBy f (w.«届出を直ちにした» «休止又は廃止» .«休止をした旨») = true
 
 instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
     (x : Ref «第五十二条の八十三の休止又は廃止») :
@@ -255,11 +249,12 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 
 /-- 第二項後段: 指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、
 同様とする（直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない。）。 -/
-@[provision "52_83/2", term "やむを得ない理由による休止からの再開の届出" paraphrase "当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "notification of resumption after suspension for unavoidable reasons"]
+@[provision "52_83/2", term "指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "the same applies when the designated dispute resolution organization resumes all or part of the suspended services"]
 def «第五十二条の八十三_再開の届出義務» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の八十三_指定紛争解決機関の休止又は廃止» w «指定紛争解決機関» «休止又は廃止» ∧
+  if («銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
+    w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止» = «指定紛争解決機関») ∧
       «第五十二条の八十三_やむを得ない理由による休止» w «休止又は廃止» ∧
       (w.«休止をした紛争解決等業務を再開する日» «休止又は廃止»).isSome then
     some { obligor := .person «指定紛争解決機関»
@@ -273,9 +268,9 @@ def «第五十二条の八十三_再開の届出義務» (w : «第五十二条
 def «第五十二条の八十三_再開の届出義務を満たす» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   ∀ d ∈ («第五十二条の八十三_再開の届出義務» w «指定紛争解決機関» «休止又は廃止»).toList,
-    ∃ f ∈ (w.«再開する旨を届け出た日» «休止又は廃止»).toList,
-      w.«再開の届出に理由を付した» «休止又は廃止» = true ∧
-      d.deadline.metBy f (w.«再開の届出を直ちにした» «休止又は廃止») = true
+    ∃ f ∈ (w.«その旨を届け出た日» «休止又は廃止» .«再開する旨»).toList,
+      w.«届出に理由を付した» «休止又は廃止» .«再開する旨» = true ∧
+      d.deadline.metBy f (w.«届出を直ちにした» «休止又は廃止» .«再開する旨») = true
 
 instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
     (x : Ref «第五十二条の八十三の休止又は廃止») :
@@ -285,7 +280,7 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 /-! ## 第三項 -/
 
 /-- 第三項: 通知の期間（二週間）。 -/
-@[provision "52_83/3"]
+@[provision "52_83/3", term "二週間" en "two weeks"]
 def «第五十二条の八十三_通知の期間» : Period := .weeks 2
 
 /-- 第三項括弧書: 「委託紛争解決機関」とは、他の指定紛争解決機関又は他の法律の規定による指定であつて
@@ -293,7 +288,7 @@ def «第五十二条の八十三_通知の期間» : Period := .weeks 2
 機関から見て、委託をした者について判定する。）。第五十二条の六十六第一項の「受託紛争解決機関」と同じ文言の
 定義であるので、同項の定義（`«受託紛争解決機関»`。「他の」の基準となる機関と相手方の二人について判定する。）
 による。 -/
-@[provision "52_83/3", term "委託紛争解決機関" en "entrusting dispute resolution organization"]
+@[provision "52_83/3", term "他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という" en "a person who has received designation by another designated dispute resolution organization or under another law, specified by Cabinet Order (\"entrusting dispute resolution organization\")"]
 def «委託紛争解決機関» (w : «銀行法施行令».«第十六条の十四の事実»)
     («指定紛争解決機関» «委託をした者» : Ref «民法».«人») : Prop :=
   «受託紛争解決機関» w «指定紛争解決機関» «委託をした者»
@@ -305,8 +300,8 @@ instance (w : «銀行法施行令».«第十六条の十四の事実») (a c : 
 /-- 第三項括弧書: 委託紛争解決機関から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の
 苦情を処理する手続又は紛争の解決を図る手続（機関が受けている業務の委託のうちに、その手続に係るもので、
 委託をした者が委託紛争解決機関であるものがある。）。 -/
-@[provision "52_83/3", term "委託を受けた手続であるかどうかの別" paraphrase "業務の委託を受けている場合"
-    en "whether the procedure is its own or conducted under entrustment"]
+@[provision "52_83/3", term "他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という。）から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続"
+    en "procedure for handling complaints or resolving disputes of an entrusting dispute resolution organization, where services are entrusted by it, pertaining to that entrustment"]
 def «第五十二条の八十三_委託に係る委託紛争解決機関の手続» (w : «第五十二条の八十三第三項の手続の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («手続» : Ref «苦情処理等の手続») : Prop :=
   ∃ k ∈ w.«第五十二条の八十三_受けている業務の委託» «指定紛争解決機関»,
@@ -314,8 +309,8 @@ def «第五十二条の八十三_委託に係る委託紛争解決機関の手�
     w.«第五十二条の六十六_委託する業務に係る手続» k = «手続» ∧
     «委託紛争解決機関» w.«to第十六条の十四の事実» «指定紛争解決機関»
       (w.«第五十二条の六十六_業務を委託する者» k) ∧
-    (w.«手続において行うこと» «手続» = .«処理する» ∨
-      w.«手続において行うこと» «手続» = .«訴訟手続によらずに解決を図る»)
+    (w.«処理する手続である» «手続» = true ∨
+      w.«訴訟手続によらずに解決を図る手続である» «手続» = true)
 
 instance (w : «第五十二条の八十三第三項の手続の事実») (a : Ref «民法».«人») (t : Ref «苦情処理等の手続») :
     Decidable («第五十二条の八十三_委託に係る委託紛争解決機関の手続» w a t) := by
@@ -324,7 +319,7 @@ instance (w : «第五十二条の八十三第三項の手続の事実») (a : R
 /-- 第三項: 苦情処理手続又は紛争解決手続（委託紛争解決機関から業務の委託を受けている場合における
 当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続を含む。次条第三項に
 おいて同じ。）に当たる（手続を実施する指定紛争解決機関の手続について。次条第三項もこれを用いる。）。 -/
-@[provision "52_83/3"]
+@[provision "52_83/3", term "苦情処理手続又は紛争解決手続（他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という。）から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続を含む。次条第三項において同じ。）" en "complaint processing procedure or dispute resolution procedure (including entrusted ones)"]
 def «第五十二条の八十三第三項括弧書の苦情処理手続又は紛争解決手続» (w : «第五十二条の八十三第三項の手続の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («手続» : Ref «苦情処理等の手続») : Prop :=
   «苦情処理手続» w.«to紛争解決等業務の事実» «手続» ∨
@@ -337,9 +332,8 @@ instance (w : «第五十二条の八十三第三項の手続の事実») (a : R
 
 /-- 第三項: その日に機関の苦情処理手続又は紛争解決手続（括弧書を含む。）が実施されていた当事者である（機関が
 行つた手続のうち、その日に実施されていたものの当事者。次条第三項もこれを用いる。）。 -/
-@[provision "52_83/3", term "休止又は廃止の日に手続が実施されていた当事者"
-    paraphrase "当該休止又は廃止の日に苦情処理手続又は紛争解決手続"
-    en "party to a procedure being conducted on the date of suspension or abolition"]
+@[provision "52_83/3", term "苦情処理手続又は紛争解決手続（他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という。）から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続を含む。次条第三項において同じ。）が実施されていた当事者"
+    en "party to a complaint processing or dispute resolution procedure (including entrusted ones) being conducted on the date"]
 def «第五十二条の八十三第三項_手続が実施されていた当事者» (w : «第五十二条の八十三第三項の手続の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («日» : Date) («当事者» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«機関が行つた手続» «指定紛争解決機関»,
@@ -351,27 +345,15 @@ instance (w : «第五十二条の八十三第三項の手続の事実») (a : R
     Decidable («第五十二条の八十三第三項_手続が実施されていた当事者» w a d p) := by
   unfold «第五十二条の八十三第三項_手続が実施されていた当事者»; infer_instance
 
-/-- 第三項: 当該休止又は廃止の日に苦情処理手続又は紛争解決手続が実施されていた当事者である。 -/
-@[provision "52_83/3"]
-def «第五十二条の八十三_手続が実施されていた当事者» (w : «第五十二条の八十三の休廃止の事実»)
-    («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止»)
-    («当事者» : Ref «民法».«人») : Prop :=
-  «第五十二条の八十三第三項_手続が実施されていた当事者» w.«to第五十二条の八十三第三項の手続の事実»
-    «指定紛争解決機関» (w.«紛争解決等業務の休止又は廃止の日» «休止又は廃止») «当事者»
-
-instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
-    (x : Ref «第五十二条の八十三の休止又は廃止») (p : Ref «民法».«人») :
-    Decidable («第五十二条の八十三_手続が実施されていた当事者» w a x p) := by
-  unfold «第五十二条の八十三_手続が実施されていた当事者»; infer_instance
-
 /-- 第三項: 通知の相手方である。当該休止又は廃止の日に苦情処理手続又は紛争解決手続が実施されていた当事者、
 当該当事者以外の加入銀行業関係業者（当該機関と手続実施基本契約を締結した銀行業関係業者）及び他の指定紛争
 解決機関（当該機関以外の指定紛争解決機関）。 -/
-@[provision "52_83/3", term "通知の相手方" paraphrase "当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関" en "recipient of the notice"]
+@[provision "52_83/3", term "当該休止又は廃止の日に苦情処理手続又は紛争解決手続（他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という。）から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続を含む。次条第三項において同じ。）が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関" en "the parties to complaint processing or dispute resolution procedures being conducted on the date of the suspension or abolition, member bank-related business operators other than those parties, and other designated dispute resolution organizations"]
 def «第五十二条の八十三_通知の相手方» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止»)
     («通知の相手方» : Ref «民法».«人») : Prop :=
-  «第五十二条の八十三_手続が実施されていた当事者» w «指定紛争解決機関» «休止又は廃止» «通知の相手方» ∨
+  «第五十二条の八十三第三項_手続が実施されていた当事者» w.«to第五十二条の八十三第三項の手続の事実»
+    «指定紛争解決機関» (w.«紛争解決等業務の休止又は廃止の日» «休止又は廃止») «通知の相手方» ∨
   «第五十二条の六十五第二項の加入銀行業関係業者» w.«to指定紛争解決機関の業務の事実»
     «指定紛争解決機関» «通知の相手方» ∨
   («銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «通知の相手方» ∧
@@ -384,10 +366,11 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 
 /-- 第三項: 通知義務を負う機関。第一項の規定による休止若しくは廃止の認可を受け、又は前項の休止をした
 指定紛争解決機関。 -/
-@[provision "52_83/3"]
+@[provision "52_83/3", term "第一項の規定による休止若しくは廃止の認可を受け、又は前項の休止をした指定紛争解決機関" en "a designated dispute resolution organization that obtained the approval of suspension or abolition under paragraph (1) or suspended under the preceding paragraph"]
 def «第五十二条の八十三_通知義務を負う機関» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
-  «第五十二条の八十三_指定紛争解決機関の休止又は廃止» w «指定紛争解決機関» «休止又は廃止» ∧
+  («銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
+    w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止» = «指定紛争解決機関») ∧
   ((«第五十二条の八十三_認可を要する休止又は廃止» w «指定紛争解決機関» «休止又は廃止» ∧
       (w.«休止又は廃止の認可を受けた日» «休止又は廃止»).isSome) ∨
     «第五十二条の八十三_やむを得ない理由による休止» w «休止又は廃止»)
@@ -401,7 +384,7 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 当該休止又は廃止の日から二週間以内に、当該休止又は廃止の日に苦情処理手続又は紛争解決手続が実施されて
 いた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関に当該休止又は廃止をした旨を
 通知しなければならない（相手方ごとに、その相手方に対して負う。）。 -/
-@[provision "52_83/3", term "休止又は廃止をした旨の通知" paraphrase "当該休止又は廃止をした旨を通知しなければならない" en "notice of suspension or abolition of dispute resolution services"]
+@[provision "52_83/3", term "第一項の規定による休止若しくは廃止の認可を受け、又は前項の休止をした指定紛争解決機関は、当該休止又は廃止の日から二週間以内に、当該休止又は廃止の日に苦情処理手続又は紛争解決手続（他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（以下この項において「委託紛争解決機関」という。）から業務の委託を受けている場合における当該委託に係る当該委託紛争解決機関の苦情を処理する手続又は紛争の解決を図る手続を含む。次条第三項において同じ。）が実施されていた当事者、当該当事者以外の加入銀行業関係業者及び他の指定紛争解決機関に当該休止又は廃止をした旨を通知しなければならない" en "a designated dispute resolution organization that obtained the approval of suspension or abolition under paragraph (1) or suspended under the preceding paragraph must, within two weeks from the date of that suspension or abolition, notify the recipients that it has suspended or abolished"]
 def «第五十二条の八十三_休廃止の通知義務» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止»)
     («通知の相手方» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -429,7 +412,7 @@ instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «�
 
 /-- 第三項後段: 指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、
 同様とする（再開の日から二週間以内に、同じ相手方に再開する旨を通知しなければならない。）。 -/
-@[provision "52_83/3", term "休止をした業務を再開する旨の通知" paraphrase "当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "notice of resumption of suspended dispute resolution services"]
+@[provision "52_83/3", term "指定紛争解決機関が当該休止をした当該紛争解決等業務の全部又は一部を再開するときも、同様とする" en "the same applies when the designated dispute resolution organization resumes all or part of the suspended services"]
 def «第五十二条の八十三_再開の通知義務» (w : «第五十二条の八十三の休廃止の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止»)
     («通知の相手方» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

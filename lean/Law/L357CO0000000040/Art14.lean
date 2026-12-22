@@ -29,8 +29,8 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第十四条 -/
 
 /-- 第一項: その者が、外国銀行について第一条の二第一号から第五号までに掲げる者のいずれかに該当する。 -/
-@[provision "14/1", term "法第四十八条に規定する政令で定める特殊の関係のある者"
-    en "person having a special relationship specified by Cabinet Order under Article 48 of the Act"]
+@[provision "14/1", term "第一条の二第一号から第五号までに掲げる者"
+    en "the persons listed in items 1 through 5 of Article 1-2"]
 def «第十四条_外国銀行と特殊の関係のある者» (w : «特殊関係者の判定の事実»)
     («外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«外国銀行» w «外国銀行» ∧
@@ -46,7 +46,10 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 
 /-- 第一項: 法第四十八条の求めについて、その者が、外国銀行支店に係る外国銀行と政令で定める特殊の関係のある者
 （第一条の二第一号から第五号までに掲げる者）である。 -/
-@[provision "14/1", defines «銀行法».«第四十八条_外国銀行と政令で定める特殊の関係のある者»]
+@[provision "14/1",
+    term "法第四十八条に規定する政令で定める特殊の関係のある者は、第一条の二第一号から第五号までに掲げる者とする"
+    en "the persons having a special relationship specified by Cabinet Order under Article 48 of the Act are the persons listed in items 1 through 5 of Article 1-2",
+    defines «銀行法».«第四十八条_外国銀行と政令で定める特殊の関係のある者»]
 def «第十四条_法第四十八条に規定する特殊の関係のある者» (w : «第四十八条の事実»)
     («外国銀行» «特殊の関係のある者» : Ref «民法».«人») : Prop :=
   «第十四条_外国銀行と特殊の関係のある者»

@@ -49,7 +49,7 @@ attribute [provision "3/1/2", term "銀行が支店の設置又は銀行業を�
 /-! ## 第一号 -/
 
 /-- 第一号: 外国銀行（当該外国銀行）又は当該外国銀行に係る令第一条の二第一号から第六号までに掲げる者である。 -/
-@[provision "3/1/1"]
+@[provision "3/1/1", term "外国の法令に準拠して外国において銀行業を営む者（法第四条第五項に規定する銀行等を除く。第十条の二第一項を除き、以下「外国銀行」という。）又は当該外国銀行に係る令第一条の二第一号から第六号までに掲げる者" en "a person engaged in banking business in a foreign country under foreign laws and regulations (excluding banks, etc. under Article 4(5) of the Act; a foreign bank) or a person listed in Article 1-2(i) to (vi) of the Order in relation to the foreign bank"]
 def «第三条第一号_外国銀行又は令第一条の二第一号から第六号までに掲げる者»
     (w : «特殊関係者の判定の事実») («外国銀行» z : Ref «民法».«人») : Prop :=
   «銀行法施行令».«外国銀行» w «外国銀行» ∧
@@ -64,7 +64,7 @@ instance (w : «特殊関係者の判定の事実») (f z : Ref «民法».«人
 
 /-- 第一号: 銀行業の免許を申請した者の議決権の一部を保有している（その者が申請者について保有する議決権の数が
 正である。）。 -/
-@[provision "3/1/1"]
+@[provision "3/1/1", term "銀行業の免許を申請した者の議決権の一部を保有している" en "holds part of the voting rights of the applicant for a banking licence"]
 def «第三条第一号_免許を申請した者の議決権の一部を保有している» (w : «特殊関係者の判定の事実»)
     («銀行業の免許を申請した者» z : Ref «民法».«人») : Prop :=
   0 < «保有する議決権の数» w.«to子会社の事実» z «銀行業の免許を申請した者»
@@ -77,7 +77,7 @@ instance (w : «特殊関係者の判定の事実») (a z : Ref «民法».«人
 申請した者の議決権の一部を保有している場合における、`z` と主たる営業所の所在地を同一の国とする者（`z` 以外の
 者）で、当該銀行業の免許を申請した者の議決権の一部を保有しているもの。`z` は当該外国銀行とこの状況の人の
 うちから探す。 -/
-@[provision "3/1/1"]
+@[provision "3/1/1", term "外国の法令に準拠して外国において銀行業を営む者（法第四条第五項に規定する銀行等を除く。第十条の二第一項を除き、以下「外国銀行」という。）又は当該外国銀行に係る令第一条の二第一号から第六号までに掲げる者が銀行業の免許を申請した者の議決権の一部を保有している場合における当該外国銀行又は当該外国銀行に係る令第一条の二第一号から第六号までに掲げる者と主たる営業所の所在地を同一の国とする者で、当該銀行業の免許を申請した者の議決権の一部を保有しているもの" en "where a foreign bank or a person listed in Article 1-2(i) to (vi) of the Order in relation to it holds part of the voting rights of the applicant for a banking licence, a person whose principal business office is located in the same country as that foreign bank or person and who holds part of the voting rights of that applicant"]
 def «第三条第一号に掲げる者» (w : «特殊関係者の判定の事実»)
     («銀行業の免許を申請した者» «外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «第三条第一号_免許を申請した者の議決権の一部を保有している» w «銀行業の免許を申請した者» «該当する者» ∧
@@ -95,7 +95,7 @@ instance (w : «特殊関係者の判定の事実») (a f y : Ref «民法».«�
 
 /-- 第二号: 者 `z` が、銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国に主たる営業所を
 設けている。 -/
-@[provision "3/1/2"]
+@[provision "3/1/2", term "銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国に主たる営業所を設けている" en "has its principal business office in a country in which a bank may not establish a branch or incorporate a company to conduct banking business"]
 def «第三条第二号_支店の設置等ができない国に主たる営業所を設けている»
     (w : «第三条の外国銀行に係る特殊関係者の事実») (z : Ref «民法».«人») : Prop :=
   w.«銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国である»
@@ -106,7 +106,7 @@ instance (w : «第三条の外国銀行に係る特殊関係者の事実») (z 
   unfold «第三条第二号_支店の設置等ができない国に主たる営業所を設けている»; infer_instance
 
 /-- 第二号: 外国銀行の発行済株式等の百分の五を超える数又は額（`n`）である。 -/
-@[provision "3/1/2"]
+@[provision "3/1/2", term "百分の五を超える数又は額" en "a number or amount exceeding five percent"]
 def «第三条第二号_百分の五を超える» (w : «特殊関係者の判定の事実») («外国銀行» : Ref «民法».«人») (n : Nat) :
     Prop :=
   «発行済株式等» w «外国銀行» * 5 < n * 100
@@ -117,7 +117,7 @@ instance (w : «特殊関係者の判定の事実») (f : Ref «民法».«人»
 
 /-- 第二号括弧書: 外国銀行の株式等を保有している者のうち、支店の設置等ができない国に主たる営業所を設けている者で、
 外国銀行の発行済株式等の百分の五を超える数又は額の株式等を保有しているもの（その全体）。 -/
-@[provision "3/1/2"]
+@[provision "3/1/2", term "銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国に主たる営業所を設けている二以上の者（そのいずれの者も外国銀行の発行済株式の総数又は出資の総額（以下「発行済株式等」という。）の百分の五を超える数又は額の株式等を保有しているものに限る。）" en "two or more persons having their principal business office in a country in which a bank may not establish a branch or incorporate a company to conduct banking business (each holding shares, etc. exceeding five percent of the foreign bank's issued shares, etc.)"]
 def «第三条第二号_対象となる者» (w : «第三条の外国銀行に係る特殊関係者の事実») («外国銀行» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   (w.«株式等を保有している者» «外国銀行»).eraseDups.filter (fun z =>
@@ -128,7 +128,7 @@ def «第三条第二号_対象となる者» (w : «第三条の外国銀行に
 /-- 第二号: 支店の設置等ができない国に主たる営業所を設けている二以上の者（そのいずれの者も外国銀行の発行済
 株式等の百分の五を超える数又は額の株式等を保有しているものに限る。）により合計して外国銀行の発行済株式等の
 百分の五十を超える数又は額の株式等が保有されている場合における当該二以上の者のいずれかに該当する者。 -/
-@[provision "3/1/2"]
+@[provision "3/1/2", term "銀行が支店の設置又は銀行業を営むための会社の設立をすることができない国に主たる営業所を設けている二以上の者（そのいずれの者も外国銀行の発行済株式の総数又は出資の総額（以下「発行済株式等」という。）の百分の五を超える数又は額の株式等を保有しているものに限る。）により合計して外国銀行の発行済株式等の百分の五十を超える数又は額の株式等が保有されている場合における当該二以上の者のいずれかに該当する者" en "where shares, etc. exceeding fifty percent of the foreign bank's issued shares, etc. are held in total by two or more such persons, a person who is any of those persons"]
 def «第三条第二号に掲げる者» (w : «第三条の外国銀行に係る特殊関係者の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «銀行法施行令».«外国銀行» w.«to特殊関係者の判定の事実» «外国銀行» ∧
@@ -160,7 +160,7 @@ instance (w : «第三条の外国銀行に係る特殊関係者の事実») (a 
   unfold «第三条_令第一条の二第七号の内閣府令で定める者»; infer_instance
 
 /-- 第三条: 令第一条の二第七号の入力（外国銀行について内閣府令で定める者に該当するか）が本条の判断と一致する。 -/
-@[provision "3/1"]
+@[provision "3/1", term "令第一条の二第七号に規定する内閣府令で定める者は、次に掲げる者とする" en "the persons specified by Cabinet Office Ordinance under Article 1-2(vii) of the Order are the persons listed below (the Order's input conforms)"]
 def «第三条_令第一条の二第七号の入力が第三条に適合する» (w : «第三条の外国銀行に係る特殊関係者の事実»)
     («銀行業の免許を申請した者» «外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   («第一条の二第七号に掲げる者» w.«to特殊関係者の判定の事実» «外国銀行» «該当する者» →

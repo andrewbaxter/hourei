@@ -52,7 +52,9 @@ structure «第三十四条の六十三の四十一の期限日の公表の事�
 
 /-- 第一項: 公表の方法が、当該電子決済等取扱業者の営業所の公衆の見やすい場所への掲示その他の適切な方法である
 （第十四条の十一の十第一項と同じ定め。適切さは判断に委ねられる。）。 -/
-@[provision "34_63_41/1"]
+@[provision "34_63_41/1", term "当該電子決済等取扱業者の営業所の公衆の見やすい場所への掲示その他の適切な方法"
+    en "posting in a place easily visible to the public at the provider's business offices or another appropriate method"
+    status "open"]
 def «第三十四条の六十三の四十一_適切な方法により公表している» (w : «第三十四条の六十三の四十一の期限日の公表の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第十四条の十一の十_適切な方法による公表» w.«to第十四条の十一の十の期限日の公表の事実» «電子決済等取扱業者»
@@ -61,14 +63,12 @@ instance (w : «第三十四条の六十三の四十一の期限日の公表の�
     Decidable («第三十四条の六十三の四十一_適切な方法により公表している» w p) := by
   unfold «第三十四条の六十三の四十一_適切な方法により公表している»; infer_instance
 
-/-- 第一項第一号: 当該日（電子決済等取扱業者が定めた一定の日）を定め、これを公表している（第十四条の十一の十
+/-- 第一項第一号: 当該日（電子決済等取扱業者が定めた一定の日）を公表している（第十四条の十一の十
 第一項第一号と同じ定め）。 -/
-@[provision "34_63_41/1/1"]
+@[provision "34_63_41/1/1", term "当該日" en "the said date (published)"]
 def «第三十四条の六十三の四十一第一項第一号の事項を公表している»
     (w : «第三十四条の六十三の四十一の期限日の公表の事実») («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  w.«第十四条の十一の十_銀行が定めた一定の日» «電子決済等取扱業者» ≠ [] ∧
-  «第十四条の十一の十第一項第一号の事項を公表している» w.«to第十四条の十一の十の期限日の公表の事実»
-    «電子決済等取扱業者»
+  w.«第十四条の十一の十_当該日を公表している» «電子決済等取扱業者» = true
 
 instance (w : «第三十四条の六十三の四十一の期限日の公表の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の四十一第一項第一号の事項を公表している» w p) := by
@@ -76,11 +76,11 @@ instance (w : «第三十四条の六十三の四十一の期限日の公表の�
 
 /-- 第一項第二号: 次項に規定する日を期限日（準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法
 第三十四条の三第二項第二号に規定する期限日）とする旨を公表している（第十四条の十一の十第一項第二号と同じ定め）。 -/
-@[provision "34_63_41/1/2"]
+@[provision "34_63_41/1/2", term "次項に規定する日を期限日（準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第三十四条の六十三の四十三において同じ。）とする旨"
+    en "that the date provided in the following paragraph is the expiry date (published)"]
 def «第三十四条の六十三の四十一第一項第二号の事項を公表している»
     (w : «第三十四条の六十三の四十一の期限日の公表の事実») («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  «第十四条の十一の十第一項第二号の事項を公表している» w.«to第十四条の十一の十の期限日の公表の事実»
-    «電子決済等取扱業者»
+  w.«第十四条の十一の十_次項に規定する日を期限日とする旨を公表している» «電子決済等取扱業者» = true
 
 instance (w : «第三十四条の六十三の四十一の期限日の公表の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の四十一第一項第二号の事項を公表している» w p) := by
@@ -90,10 +90,12 @@ instance (w : «第三十四条の六十三の四十一の期限日の公表の�
 内閣府令で定める場合は、電子決済等取扱業者が一定の日を定め、次に掲げる事項を当該電子決済等取扱業者の営業所の
 公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする。 -/
 @[provision "34_63_41/1",
-  term "内閣府令で定める場合" context "第三十四条の六十三の四十一第一項" en "case in which the expiry date may precede the one-year date (individual, electronic payment handling service provider)"]
+  term "準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合は、電子決済等取扱業者が一定の日を定め、次に掲げる事項を当該電子決済等取扱業者の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする"
+    en "the case specified by Cabinet Office Order under Article 34-3, paragraph 2 of the FIEA as applied under Article 34-4, paragraph 6 of the applied FIEA is the case where the electronic payment handling service provider sets a certain date and publishes the following matters by posting in a place easily visible to the public at its business offices or another appropriate method"]
 def «第三十四条の六十三の四十一第一項の場合» (w : «第三十四条の六十三の四十一の期限日の公表の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
+  w.«第十四条の十一の十_銀行が定めた一定の日» «電子決済等取扱業者» ≠ [] ∧
   «第三十四条の六十三の四十一第一項第一号の事項を公表している» w «電子決済等取扱業者» ∧
   «第三十四条の六十三の四十一第一項第二号の事項を公表している» w «電子決済等取扱業者» ∧
   «第三十四条の六十三の四十一_適切な方法により公表している» w «電子決済等取扱業者»
@@ -106,7 +108,8 @@ instance (w : «第三十四条の六十三の四十一の期限日の公表の�
 
 /-- 第二項: 前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日（なければ none。
 第十四条の十一の十第二項と同じ定め）。 -/
-@[provision "34_63_41/2"]
+@[provision "34_63_41/2", term "電子決済等取扱業者が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日"
+    en "the latest of the dates the provider set under the preceding paragraph that fall within one year counting from the consent date"]
 def «第三十四条の六十三の四十一_一年以内の定めた日のうち最も遅い日»
     (w : «第三十四条の六十三の四十一の期限日の公表の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («承諾日» : Date) : Option Date :=
@@ -117,7 +120,8 @@ def «第三十四条の六十三の四十一_一年以内の定めた日のう�
 最も遅い日とする。前項の場合に当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。
 申出はその電子決済等取扱業者が受けたもの（承諾日は申出を承諾した日）。 -/
 @[provision "34_63_41/2",
-  term "内閣府令で定める日" context "第三十四条の六十三の四十一第二項" en "expiry date specified by Cabinet Office Ordinance (individual, electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第二項の内閣府令で定める期限日»]
+  term "準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める日は、電子決済等取扱業者が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日とする"
+    en "the date specified by Cabinet Office Order under Article 34-3, paragraph 2 of the FIEA as applied under Article 34-4, paragraph 6 of the applied FIEA is the latest of the dates the provider set under the preceding paragraph that fall within one year counting from the consent date", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の六十三の四十一第二項の内閣府令で定める日» (w : «第三十四条の六十三の四十一の期限日の公表の事実»)
     («電子決済等取扱業者» : Ref «民法».«人»)
     («申出» : Ref «銀行法».«第五十二条の六十の十七_特定投資家として取り扱う申出») : Option Date :=

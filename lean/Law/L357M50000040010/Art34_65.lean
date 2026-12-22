@@ -33,12 +33,13 @@ structure «第三十四条の六十五_役員の精神の機能に関する事�
   意思疎通を適切に行うことができないか。 -/
   «第三十四条の六十五_精神の機能の障害のため紛争解決等業務に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
+attribute [provision "34_65/1", term "精神の機能の障害のため紛争解決等業務に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない" en "due to a mental disorder, cannot appropriately perform the cognition, judgment and communication necessary to properly execute duties related to dispute resolution services"] «銀行法施行規則».«第三十四条の六十五_役員の精神の機能に関する事実».«第三十四条の六十五_精神の機能の障害のため紛争解決等業務に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
 
 /-- 第三十四条の六十五: 法第五十二条の六十二第一項第四号イに規定する内閣府令で定める者は、精神の機能の障害のため
 紛争解決等業務に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "34_65/1",
-  term "法第五十二条の六十二第一項第四号イに規定する内閣府令で定める者"
-    en "person specified by Cabinet Office Ordinance under Article 52-62(1)(iv)(a) of the Act"]
+  term "法第五十二条の六十二第一項第四号イに規定する内閣府令で定める者は、精神の機能の障害のため紛争解決等業務に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
+    en "the person specified by Cabinet Office Ordinance under Article 52-62(1)(iv)(a) of the Act is a person who, due to a mental disorder, cannot appropriately perform the cognition, judgment and communication necessary to properly execute duties related to dispute resolution services"]
 def «第三十四条の六十五_紛争解決等業務に係る職務を適正に執行することができない者»
     (w : «第三十四条の六十五_役員の精神の機能に関する事実») («役員» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十五_精神の機能の障害のため紛争解決等業務に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»

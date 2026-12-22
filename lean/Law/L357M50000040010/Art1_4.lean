@@ -35,7 +35,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 structure «第一条の四の団体の事実» extends «民法».«人の事実» where
   /-- その団体（法人でない社団又は財団）に代表者又は管理人の定めがあるか。 -/
   «第一条の四_代表者又は管理人の定めがある» : Ref «民法».«人» → Bool
-attribute [provision "1_4/1", term "代表者又は管理人の定めがある" paraphrase "代表者又は管理人の定めがある"
+attribute [provision "1_4/1", term "代表者又は管理人の定めがある"
   en "has provisions for a representative or administrator"] «銀行法施行規則».«第一条の四の団体の事実».«第一条の四_代表者又は管理人の定めがある»
 
 /-! ## 第一条の四 -/
@@ -43,8 +43,8 @@ attribute [provision "1_4/1", term "代表者又は管理人の定めがある" 
 /-- 第一条の四: 法第三条の二第一項第一号に規定する法人に準ずるものとして内閣府令で定めるものは、法人でない
 社団又は財団で代表者又は管理人の定めがあるものとする。 -/
 @[provision "1_4/1",
-  term "法第三条の二第一項第一号に規定する法人に準ずるものとして内閣府令で定めるもの"
-    en "entity specified by Cabinet Office Ordinance as equivalent to a juridical person under Article 3-2(1)(i) of the Act", defines «銀行法».«法人に準ずるものとして内閣府令で定める法人でない団体»]
+  term "法第三条の二第一項第一号に規定する法人に準ずるものとして内閣府令で定めるものは、法人でない社団又は財団で代表者又は管理人の定めがあるものとする"
+    en "what is specified by Cabinet Office Ordinance as equivalent to a juridical person under Article 3-2(1)(i) of the Act is an association or foundation without legal personality that has provisions for a representative or administrator", defines «銀行法».«法人に準ずるものとして内閣府令で定める法人でない団体»]
 def «第一条の四_法人に準ずるもの» (w : «第一条の四の団体の事実») («団体» : Ref «民法».«人») : Prop :=
   «民法».«法人でない社団又は財団» (w.«人としての事実» «団体») ∧
   w.«第一条の四_代表者又は管理人の定めがある» «団体» = true

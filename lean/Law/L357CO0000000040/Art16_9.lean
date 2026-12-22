@@ -33,27 +33,11 @@ def «中小企業等協同組合法» : Ref «刑法».«法令» := named% "�
 @[provision "16_9/1/2", term "長期信用銀行法" en "Long-Term Credit Bank Act"]
 def «長期信用銀行法» : Ref «刑法».«法令» := named% "長期信用銀行法"
 
-/-- 第一号: 違反した法律が中小企業等協同組合法である。 -/
-@[provision "16_9/1/1"]
-def «第十六条の九第一項第一号» («法律» : Ref «刑法».«法令») : Prop :=
-  «法律» = «中小企業等協同組合法»
-
-instance (l : Ref «刑法».«法令») : Decidable («第十六条の九第一項第一号» l) := by
-  unfold «第十六条の九第一項第一号»; infer_instance
-
-/-- 第二号: 違反した法律が長期信用銀行法である。 -/
-@[provision "16_9/1/2"]
-def «第十六条の九第一項第二号» («法律» : Ref «刑法».«法令») : Prop :=
-  «法律» = «長期信用銀行法»
-
-instance (l : Ref «刑法».«法令») : Decidable («第十六条の九第一項第二号» l) := by
-  unfold «第十六条の九第一項第二号»; infer_instance
-
 /-- 第一項: 法第五十二条の六十一の五第一項第一号ホに規定する政令で定める法律は、次のとおりとする（第一号又は
 第二号に掲げる法律である。）。 -/
-@[provision "16_9/1", term "政令で定める法律" context "法第五十二条の六十一の五第一項第一号ホ" en "Acts specified by Cabinet Order for the registration of electronic payment agency service providers", defines «銀行法».«第五十二条の六十一の五_その他政令で定める法律»]
+@[provision "16_9/1", term "法第五十二条の六十一の五第一項第一号ホに規定する政令で定める法律は、次のとおりとする" en "the Acts specified by Cabinet Order under Article 52-61-5(1)(i)(e) of the Act are as follows", defines «銀行法».«第五十二条の六十一の五_その他政令で定める法律»]
 def «第十六条の九第一項_政令で定める法律» («法律» : Ref «刑法».«法令») : Prop :=
-  «第十六条の九第一項第一号» «法律» ∨ «第十六条の九第一項第二号» «法律»
+  «法律» = «中小企業等協同組合法» ∨ «法律» = «長期信用銀行法»
 
 instance (l : Ref «刑法».«法令») : Decidable («第十六条の九第一項_政令で定める法律» l) := by
   unfold «第十六条の九第一項_政令で定める法律»; infer_instance

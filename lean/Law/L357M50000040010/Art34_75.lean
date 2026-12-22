@@ -38,7 +38,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項・第二項: 指定紛争解決機関が当事者である加入銀行業関係業者の顧客にする法第五十二条の七十三第八項の
 説明に関する事実（申立てごと）。 -/
-@[provision "34_75/1", situation]
+@[provision "34_75", situation]
 structure «第三十四条の七十五の事実» extends «銀行法».«第五十二条の七十三の紛争解決手続の事実» where
   /-- 第一項: その申立てに係る説明に当たり、当事者である加入銀行業関係業者の顧客から書面の交付を求められたか。 -/
   «説明に当たり顧客から書面の交付を求められた» : Ref «第五十二条の七十三第一項の申立て» → Bool
@@ -54,10 +54,10 @@ structure «第三十四条の七十五の事実» extends «銀行法».«第�
   当該書面の作成に係る概要を説明したか。 -/
   «和解が成立した場合に作成される書面の有無及び概要を説明した» : Ref «第五十二条の七十三第一項の申立て» → Bool
 attribute [provision "34_75/1", term "書面の交付を求められた" en "has been requested by the customer to deliver a document"] «銀行法施行規則».«第三十四条の七十五の事実».«説明に当たり顧客から書面の交付を求められた»
-attribute [provision "34_75/2/1", term "当事者及び第三者の秘密の取扱いの方法を説明した" paraphrase "当事者及び第三者の秘密の取扱いの方法" en "has explained how secrets of the parties and third parties are handled"] «銀行法施行規則».«第三十四条の七十五の事実».«当事者及び第三者の秘密の取扱いの方法を説明した»
-attribute [provision "34_75/2/2", term "当事者が紛争解決手続を終了させるための要件及び方式を説明した" paraphrase "紛争解決手続を終了させるための要件及び方式" en "has explained the requirements and method for a party to terminate the dispute resolution procedure"] «銀行法施行規則».«第三十四条の七十五の事実».«当事者が紛争解決手続を終了させるための要件及び方式を説明した»
-attribute [provision "34_75/2/3", term "和解が成立する見込みがないときは速やかに紛争解決手続を終了し当事者に通知することを説明した" paraphrase "速やかに当該紛争解決手続を終了し、その旨を当該銀行業務等関連紛争の当事者に通知する" en "has explained that the procedure will be promptly terminated and the parties notified if a settlement is judged unlikely"] «銀行法施行規則».«第三十四条の七十五の事実».«和解の見込みがないときは速やかに終了し通知することを説明した»
-attribute [provision "34_75/2/4", term "和解が成立した場合に作成される書面の有無及び概要を説明した" paraphrase "和解が成立した場合に作成される書面の有無" en "has explained whether a document will be prepared upon a settlement and its outline"] «銀行法施行規則».«第三十四条の七十五の事実».«和解が成立した場合に作成される書面の有無及び概要を説明した»
+attribute [provision "34_75/2/1", term "紛争解決手続において陳述される意見若しくは提出され、若しくは提示される資料に含まれ、又は法第五十二条の七十三第九項に規定する手続実施記録（次条第一項において「手続実施記録」という。）に記載されている銀行業務等関連紛争の当事者及び第三者の秘密の取扱いの方法" en "the method of handling secrets of the parties to the dispute and of third parties contained in opinions stated or materials submitted or presented in the dispute resolution procedure, or stated in the procedure record (has been explained)"] «銀行法施行規則».«第三十四条の七十五の事実».«当事者及び第三者の秘密の取扱いの方法を説明した»
+attribute [provision "34_75/2/2", term "銀行業務等関連紛争の当事者が紛争解決手続を終了させるための要件及び方式" en "the requirements and method for a party to the dispute to terminate the dispute resolution procedure (has been explained)"] «銀行法施行規則».«第三十四条の七十五の事実».«当事者が紛争解決手続を終了させるための要件及び方式を説明した»
+attribute [provision "34_75/2/3", term "紛争解決委員が紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがないと判断したときは、速やかに当該紛争解決手続を終了し、その旨を当該銀行業務等関連紛争の当事者に通知すること" en "that, when the dispute resolution commissioner judges that no settlement is likely, the procedure is promptly terminated and the parties are notified (has been explained)"] «銀行法施行規則».«第三十四条の七十五の事実».«和解の見込みがないときは速やかに終了し通知することを説明した»
+attribute [provision "34_75/2/4", term "銀行業務等関連紛争の当事者間に和解が成立した場合に作成される書面の有無及び書面が作成される場合には作成者、通数その他当該書面の作成に係る概要" en "whether a document is prepared when a settlement is reached between the parties and, if so, its preparer, number of copies and other outline of its preparation (has been explained)"] «銀行法施行規則».«第三十四条の七十五の事実».«和解が成立した場合に作成される書面の有無及び概要を説明した»
 
 /-! ## 第一項 書面の交付 -/
 
@@ -65,7 +65,7 @@ attribute [provision "34_75/2/4", term "和解が成立した場合に作成さ�
 銀行業関係業者の顧客から書面の交付を求められたときは、書面を交付して説明をしなければならない。同項の説明
 義務が生じ（手続実施基本契約を締結した指定紛争解決機関が加入銀行業関係業者に係る紛争解決手続を開始する
 場合）、書面の交付を求められたときに、同じ者が同じ顧客に対し、同じ期限（開始の日までに）で負う。 -/
-@[provision "34_75/1", term "顧客の求めによる書面の交付による説明" paraphrase "書面を交付して説明をしなければならない" en "explanation by delivering a document at the customer's request"]
+@[provision "34_75/1", term "指定紛争解決機関は、法第五十二条の七十三第八項に規定する説明をするに当たり銀行業務等関連紛争の当事者である加入銀行業関係業者の顧客から書面の交付を求められたときは、書面を交付して説明をしなければならない" en "when requested by a customer who is a party to the dispute to deliver a document in giving the explanation under Article 52-73(8) of the Act, the designated dispute resolution organization must give the explanation by delivering a document"]
 def «第三十四条の七十五第一項の書面交付義務» (w : «第三十四条の七十五の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «手続実施基本契約を締結した指定紛争解決機関» w.«to第五十二条の七十三の紛争解決手続の事実» «申立て» ∧
@@ -79,7 +79,7 @@ def «第三十四条の七十五第一項の書面交付義務» (w : «第三�
 def «第三十四条の七十五第一項の書面交付義務を満たす» (w : «第三十四条の七十五の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   ∀ d ∈ («第三十四条の七十五第一項の書面交付義務» w «申立て»).toList,
-    w.«第五十二条の七十三_説明の方法» «申立て» = .«書面の交付» ∧
+    w.«第五十二条の七十三_説明の方法» «申立て» = some .«書面の交付» ∧
     ∃ f ∈ (w.«第五十二条の七十三_説明の日» «申立て»).toList, d.deadline.metBy f false = true
 
 instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
@@ -88,61 +88,17 @@ instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二�
 
 /-! ## 第二項 法第五十二条の七十三第八項第三号の内閣府令で定める事項 -/
 
-/-- 第二項第一号: 紛争解決手続において陳述される意見若しくは提出され、若しくは提示される資料に含まれ、又は
-法第五十二条の七十三第九項に規定する手続実施記録に記載されている銀行業務等関連紛争の当事者及び第三者の秘密の
-取扱いの方法。 -/
-@[provision "34_75/2/1"]
-def «第三十四条の七十五第二項第一号_秘密の取扱いの方法» (w : «第三十四条の七十五の事実»)
-    («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
-  w.«当事者及び第三者の秘密の取扱いの方法を説明した» «申立て» = true
-
-instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
-    Decidable («第三十四条の七十五第二項第一号_秘密の取扱いの方法» w a) := by
-  unfold «第三十四条の七十五第二項第一号_秘密の取扱いの方法»; infer_instance
-
-/-- 第二項第二号: 銀行業務等関連紛争の当事者が紛争解決手続を終了させるための要件及び方式。 -/
-@[provision "34_75/2/2"]
-def «第三十四条の七十五第二項第二号_終了させるための要件及び方式» (w : «第三十四条の七十五の事実»)
-    («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
-  w.«当事者が紛争解決手続を終了させるための要件及び方式を説明した» «申立て» = true
-
-instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
-    Decidable («第三十四条の七十五第二項第二号_終了させるための要件及び方式» w a) := by
-  unfold «第三十四条の七十五第二項第二号_終了させるための要件及び方式»; infer_instance
-
-/-- 第二項第三号: 紛争解決委員が紛争解決手続によつては当事者間に和解が成立する見込みがないと判断したときは、
-速やかに当該紛争解決手続を終了し、その旨を当該当事者に通知すること。 -/
-@[provision "34_75/2/3"]
-def «第三十四条の七十五第二項第三号_見込みがないときの終了及び通知» (w : «第三十四条の七十五の事実»)
-    («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
-  w.«和解の見込みがないときは速やかに終了し通知することを説明した» «申立て» = true
-
-instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
-    Decidable («第三十四条の七十五第二項第三号_見込みがないときの終了及び通知» w a) := by
-  unfold «第三十四条の七十五第二項第三号_見込みがないときの終了及び通知»; infer_instance
-
-/-- 第二項第四号: 当事者間に和解が成立した場合に作成される書面の有無及び書面が作成される場合には作成者、
-通数その他当該書面の作成に係る概要。 -/
-@[provision "34_75/2/4"]
-def «第三十四条の七十五第二項第四号_和解の書面の有無及び概要» (w : «第三十四条の七十五の事実»)
-    («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
-  w.«和解が成立した場合に作成される書面の有無及び概要を説明した» «申立て» = true
-
-instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
-    Decidable («第三十四条の七十五第二項第四号_和解の書面の有無及び概要» w a) := by
-  unfold «第三十四条の七十五第二項第四号_和解の書面の有無及び概要»; infer_instance
-
 /-- 第二項: 法第五十二条の七十三第八項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。第一号から
 第四号までの事項のすべてを説明した。 -/
-@[provision "34_75/2", term "法第五十二条の七十三第八項第三号に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Ordinance under Article 52-73(8)(iii) of the Act",
+@[provision "34_75/2", term "法第五十二条の七十三第八項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Order under Article 52-73(8)(iii) of the Act are the following",
   defines «銀行法».«第八項第三号の事項を説明した»]
 def «第三十四条の七十五第二項の事項を説明した» (w : «第三十四条の七十五の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
-  «第三十四条の七十五第二項第一号_秘密の取扱いの方法» w «申立て» ∧
-  «第三十四条の七十五第二項第二号_終了させるための要件及び方式» w «申立て» ∧
-  «第三十四条の七十五第二項第三号_見込みがないときの終了及び通知» w «申立て» ∧
-  «第三十四条の七十五第二項第四号_和解の書面の有無及び概要» w «申立て»
+  w.«当事者及び第三者の秘密の取扱いの方法を説明した» «申立て» = true ∧
+  w.«当事者が紛争解決手続を終了させるための要件及び方式を説明した» «申立て» = true ∧
+  w.«和解の見込みがないときは速やかに終了し通知することを説明した» «申立て» = true ∧
+  w.«和解が成立した場合に作成される書面の有無及び概要を説明した» «申立て» = true
 
 instance (w : «第三十四条の七十五の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
     Decidable («第三十四条の七十五第二項の事項を説明した» w a) := by

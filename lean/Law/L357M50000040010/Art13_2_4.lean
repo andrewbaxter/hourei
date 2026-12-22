@@ -15,8 +15,6 @@ import Law.L356AC0000000059.Art10
   `«内閣府令で定める付随費用»`。法第十条の符号化はこの費用の額の入力（`«内閣府令で定める付随費用の額»`）に保険料を
   含めて問うが、法第十八号ロは保険料を自ら掲げ、本項はその他の付随費用（利子及び手数料）を定めるので、
   本項の定義は利子及び手数料の額の合計だけを返す（保険料の扱いは法第十条側の再配線で整理する。）。
-* 第一項については、法第十条の委任事項の入力を本項の定義で置き換えて第十八号イを判断する定義も置く。第十八号ロに
-  ついては、法第十条の入力が保険料を含むため、置き換える定義は置かない。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -46,13 +44,15 @@ structure «第十三条の二の四の事実» extends «銀行法».«第十�
   «第十三条の二の四_利子の額» : Ref «リース契約» → Nat
   /-- 第二項: その契約のリース物件を使用させるために必要となる手数料の額（円）。 -/
   «第十三条の二の四_手数料の額» : Ref «リース契約» → Nat
-attribute [provision "13_2_4/2", term "利子の額" paraphrase "利子及び手数料の額" en "amount of interest"] «銀行法施行規則».«第十三条の二の四の事実».«第十三条の二の四_利子の額»
+attribute [provision "13_2_4/1", term "相手方が、当該契約に係る使用期間の中途において当該契約に基づく義務に違反し、又は当該契約を解除する場合において、未経過期間に係る使用料のおおむね全部を支払うこととされている" en "required, where the other party breaches its obligations under the contract or cancels it during the usage period, to pay substantially all of the usage fees for the unexpired period"] «銀行法施行規則».«第十三条の二の四の事実».«第十三条の二の四_中途の違反又は解除の場合に未経過期間に係る使用料のおおむね全部を支払うこととされている»
+attribute [provision "13_2_4/2", term "利子" "の額" en "amount of interest"] «銀行法施行規則».«第十三条の二の四の事実».«第十三条の二の四_利子の額»
 attribute [provision "13_2_4/2", term "手数料の額" en "amount of fees"] «銀行法施行規則».«第十三条の二の四の事実».«第十三条の二の四_手数料の額»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 使用期間の中途において契約の解除をすることができない旨の定めがない。 -/
-@[provision "13_2_4/1"]
+@[provision "13_2_4/1", term "使用期間（同号イに規定する使用期間をいう。以下この項において同じ。）の中途において契約の解除をすることができない旨の定めがない"
+    en "there is no provision that the contract cannot be cancelled during the usage period"]
 def «第十三条の二の四第一項_解除をすることができない旨の定めがない» (w : «第十三条の二の四の事実»)
     («契約» : Ref «リース契約») : Prop :=
   w.«使用期間の中途において契約の解除をすることができない» «契約» = false
@@ -63,8 +63,8 @@ instance (w : «第十三条の二の四の事実») (c : Ref «リース契約�
 
 /-- 第一項: 相手方が、使用期間の中途において契約に基づく義務に違反し、又は契約を解除する場合において、未経過期間に
 係る使用料のおおむね全部を支払うこととされている（「おおむね全部」は評価を要する。）。 -/
-@[provision "13_2_4/1", term "未経過期間に係る使用料のおおむね全部を支払うこととされている"
-    en "required to pay substantially all of the usage fees for the unexpired period" status "open"]
+@[provision "13_2_4/1", term "相手方が、当該契約に係る使用期間の中途において当該契約に基づく義務に違反し、又は当該契約を解除する場合において、未経過期間に係る使用料のおおむね全部を支払うこととされている"
+    en "required, where the other party breaches its obligations under the contract or cancels it during the usage period, to pay substantially all of the usage fees for the unexpired period" status "open"]
 def «第十三条の二の四第一項_未経過期間に係る使用料のおおむね全部を支払う» (w : «第十三条の二の四の事実»)
     («契約» : Ref «リース契約») : Prop :=
   w.«第十三条の二の四_中途の違反又は解除の場合に未経過期間に係る使用料のおおむね全部を支払うこととされている»
@@ -78,8 +78,8 @@ instance (w : «第十三条の二の四の事実») (c : Ref «リース契約�
 使用期間の中途において契約の解除をすることができない旨の定めがないものであつて、相手方が、当該契約に係る使用期間の
 中途において当該契約に基づく義務に違反し、又は当該契約を解除する場合において、未経過期間に係る使用料のおおむね全部を
 支払うこととされているものとする。 -/
-@[provision "13_2_4/1", term "法第十条第二項第十八号イに規定する内閣府令で定めるもの"
-    en "contracts specified by Cabinet Office Ordinance under Article 10(2)(xviii)(a) of the Act", defines «銀行法».«解除不能に準ずる内閣府令で定めるもの»]
+@[provision "13_2_4/1", term "法第十条第二項第十八号イに規定する内閣府令で定めるものは、機械類その他の物件を使用させる契約のうち使用期間（同号イに規定する使用期間をいう。以下この項において同じ。）の中途において契約の解除をすることができない旨の定めがないものであつて、相手方が、当該契約に係る使用期間の中途において当該契約に基づく義務に違反し、又は当該契約を解除する場合において、未経過期間に係る使用料のおおむね全部を支払うこととされているものとする"
+    en "the contracts specified by Cabinet Office Ordinance under Article 10(2)(xviii)(a) of the Act are contracts for the use of machinery or other property with no provision barring cancellation during the usage period, under which the other party, on breaching or cancelling during the usage period, is to pay substantially all of the usage fees for the unexpired period", defines «銀行法».«解除不能に準ずる内閣府令で定めるもの»]
 def «第十三条の二の四第一項の内閣府令で定めるもの» (w : «第十三条の二の四の事実») («契約» : Ref «リース契約») : Prop :=
   «第十三条の二の四第一項_解除をすることができない旨の定めがない» w «契約» ∧
   «第十三条の二の四第一項_未経過期間に係る使用料のおおむね全部を支払う» w «契約»
@@ -88,26 +88,11 @@ instance (w : «第十三条の二の四の事実») (c : Ref «リース契約�
     Decidable («第十三条の二の四第一項の内閣府令で定めるもの» w c) := by
   unfold «第十三条の二の四第一項の内閣府令で定めるもの»; infer_instance
 
-/-- 法第十条第二項第十八号イ: 同号イの内閣府令で定めるものの入力を本項の定義で置き換えて、イの要件を満たすかを
-判断する。 -/
-@[provision "13_2_4/1"]
-def «第十三条の二の四第一項_法第十条第二項第十八号イ» (w : «第十三条の二の四の事実») («契約» : Ref «リース契約») :
-    Prop :=
-  «第十八号イ_中途解約不能»
-    { w.«to第十条の事実» with
-      «解除不能に準ずるものとして内閣府令で定めるものである» := fun c =>
-        decide («第十三条の二の四第一項の内閣府令で定めるもの» w c) }
-    «契約»
-
-instance (w : «第十三条の二の四の事実») (c : Ref «リース契約») :
-    Decidable («第十三条の二の四第一項_法第十条第二項第十八号イ» w c) := by
-  unfold «第十三条の二の四第一項_法第十条第二項第十八号イ»; infer_instance
-
 /-! ## 第二項 -/
 
 /-- 第二項: 法第十条第二項第十八号ロに規定する内閣府令で定める費用は、利子及び手数料の額とする。 -/
-@[provision "13_2_4/2", term "法第十条第二項第十八号ロに規定する内閣府令で定める費用"
-    en "expenses specified by Cabinet Office Ordinance under Article 10(2)(xviii)(b) of the Act", defines «銀行法».«内閣府令で定める付随費用»]
+@[provision "13_2_4/2", term "法第十条第二項第十八号ロに規定する内閣府令で定める費用は、利子及び手数料の額とする"
+    en "the expenses specified by Cabinet Office Ordinance under Article 10(2)(xviii)(b) of the Act are the amounts of interest and fees", defines «銀行法».«内閣府令で定める付随費用»]
 def «第十三条の二の四第二項の内閣府令で定める費用» (w : «第十三条の二の四の事実») («契約» : Ref «リース契約») : Nat :=
   w.«第十三条の二の四_利子の額» «契約» + w.«第十三条の二の四_手数料の額» «契約»
 

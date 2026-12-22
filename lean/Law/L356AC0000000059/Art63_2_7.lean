@@ -51,7 +51,7 @@ attribute [provision "63_2_7/1", term "当該違反行為をした者" en "perso
 
 /-- 第六十三条の二の七: 第五十二条の八十三第一項の認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止を
 した（指定紛争解決機関が、認可を要する休止又は廃止を、休止又は廃止の日までに認可を受けないでした。）。 -/
-@[provision "63_2_7/1", term "認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止をした" en "has suspended or discontinued all or part of the dispute resolution services without approval"]
+@[provision "63_2_7/1", term "第五十二条の八十三第一項の認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止をしたとき" en "when all or part of the dispute resolution services has been suspended or discontinued without the approval under Article 52-83(1)"]
 def «第六十三条の二の七_違反があつた» (w : «第六十三条の二の七の事実») («指定紛争解決機関» : Ref «民法».«人»)
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   w.«第六十三条の二の七_休止又は廃止をした» «休止又は廃止» = true ∧
@@ -66,7 +66,7 @@ instance (w : «第六十三条の二の七の事実») (a : Ref «民法».«�
 
 /-- 第六十三条の二の七: 当該違反行為をした者について罪が成立する（その休止又は廃止が、それをする指定紛争解決機関に
 ついて違反であり、その者がその休止又は廃止を行つた。）。 -/
-@[provision "63_2_7/1"]
+@[provision "63_2_7/1", term "第五十二条の八十三第一項の認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止をしたときは、当該違反行為をした者" en "when all or part of the dispute resolution services has been suspended or discontinued without the approval under Article 52-83(1), the person who committed the violation"]
 def «第六十三条の二の七の罪» (w : «第六十三条の二の七の事実») («違反行為をした者» : Ref «民法».«人»)
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   «第六十三条の二の七_違反があつた» w (w.«第五十二条の八十三_休止又は廃止をする機関» «休止又は廃止») «休止又は廃止» ∧
@@ -77,11 +77,12 @@ instance (w : «第六十三条の二の七の事実») (p : Ref «民法».«�
   unfold «第六十三条の二の七の罪»; infer_instance
 
 /-- 第六十三条の二の七の規定が定める刑（法定刑）。両罰規定（第六十四条）の「各本条の罰金刑」もこれによる。 -/
-@[provision "63_2_7/1"]
+@[provision "63_2_7/1", term "五十万円以下の罰金に処する" en "a fine of not more than 500,000 yen"]
 def «第六十三条の二の七の法定刑» : Sanction := .criminal none (some 500000) false
 
 /-- 第六十三条の二の七: 当該違反行為をした者は、五十万円以下の罰金に処する。その者について罪が成立しなければ none。 -/
-@[provision "63_2_7/1"]
+@[provision "63_2_7/1", term "第五十二条の八十三第一項の認可を受けないで紛争解決等業務の全部若しくは一部の休止又は廃止をしたときは、当該違反行為をした者は、五十万円以下の罰金に処する"
+    en "when all or part of the dispute resolution services has been suspended or discontinued without the approval under Article 52-83(1), the person who committed the violation is punished by a fine of not more than 500,000 yen"]
 def «第六十三条の二の七の刑» (w : «第六十三条の二の七の事実») («違反行為をした者» : Ref «民法».«人»)
     («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Option Sanction :=
   if «第六十三条の二の七の罪» w «違反行為をした者» «休止又は廃止» then some «第六十三条の二の七の法定刑» else none

@@ -12,17 +12,18 @@ import Law.L356AC0000000059.Art10
 * 証書をもつて表示される一の金銭債権は法第十条の実体 `«有価証券又は金銭債権»`（`Ref`）であり、
   `«第十二条_内閣府令で定める証書» w s` が、それが本条各号の証書をもつて表示されるものかを判定する（法第十条の
   委任事項 `«第五号に規定する証書をもつて表示される金銭債権»` に `defines` で答える。）。
-* 証書の種類は、その金銭債権の事実 `«第十二条_証書の種類»`（列挙型 `«第十二条の証書の種類»`）で問い、各号の
-  判断に必要な事実はその種類の場合に限つて問う。
+* 証書の種類は、その金銭債権の事実 `«第十二条_証書の種類である»`（列挙型 `«第十二条の証書の種類»`。いずれの種類でも
+  なければ、どの種類についても false）で問い、各号の判断に必要な事実はその種類の場合に限つて問う。
 * 第一号の「譲渡性預金」（払戻しについて期限の定めがある預金で、譲渡禁止の特約のないもの。第十三条の五第一項
   第一号において同じ。）は、受け入れる金銭（法第二条の実体 `«受け入れる金銭»`）の定義であり、預金であるかを
   法第二条の `«預金»` で判断し、払戻しの期限と譲渡禁止の特約をその金銭の事実として問う（状況
   `«第十二条_譲渡性預金の事実»`。第十三条の五はこれを拡張する。）。預金証書がどの預金を表示するかは
   金銭債権の事実 `«第十二条_預金証書に係る預金»` とする。
 * 第二号〜第四号（コマーシャル・ペーパー、住宅抵当証書、貸付債権信託の受益権証書）はこの府令が定義しない
-  証書の名称であり、種類の別として問う。
+  証書の名称であり、種類の別として問う（その種類であることを第一項の判断が直接読む。）。
 * 第四号の二（抵当証券法第一条第一項の抵当証券）と第五号（商品投資に係る事業の規制に関する法律第二条第六項の
-  商品投資受益権）は他の法律の未符号化の規定であり、それぞれ一つの入力を読む定義（PLACEHOLDER）とする。
+  商品投資受益権）は他の法律の未符号化の規定であり、それぞれ一つの入力を読む定義（PLACEHOLDER）とし、種類の別
+  としては問わない。
 * 第六号の「外国の法人の発行する」は、旧符号化では証券ごとの入力であつたが、発行者は法第十条の事実
   `«発行者»` が指す人であり、外国の法人であるかはその人の事実（`«民法».«外国法人»`）で判断する（同じ人の事実を
   二度問わない。）。
@@ -41,8 +42,9 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第一項各号: 金銭債権を表示する証書の種類（各号の判断に必要な事実は、その種類の場合に限つて問う。）。 -/
-@[provision "12/1"]
+/-- 第一項各号: 金銭債権を表示する証書の種類（各号の判断に必要な事実は、その種類の場合に限つて問う。第四号の二及び
+第五号は他の法律の規定によるものであり、種類の別としては問わない。）。 -/
+@[provision "12/1", term "次に掲げるもの" en "those listed below (which kind of certificate)"]
 inductive «第十二条の証書の種類» where
   /-- 第一号: 預金証書。 -/
   | «預金証書»
@@ -52,17 +54,17 @@ inductive «第十二条の証書の種類» where
   | «住宅抵当証書»
   /-- 第四号: 貸付債権信託の受益権証書。 -/
   | «貸付債権信託の受益権証書»
-  /-- 第四号の二: 抵当証券法の抵当証券に当たり得る証券。 -/
-  | «抵当証券»
-  /-- 第五号: 商品投資受益権の受益権証書に当たり得る証書。 -/
-  | «商品投資受益権の受益権証書»
   /-- 第六号: 外国の法人の発行する証券又は証書に当たり得るもの。 -/
   | «外国の法人の発行する証券又は証書»
   /-- 第七号: 取引に係る権利を表示する証券又は証書に当たり得るもの。 -/
   | «取引に係る権利を表示する証券又は証書»
-  /-- その他の証書。 -/
-  | «その他の証書»
   deriving Repr, DecidableEq
+attribute [provision "12/1/1", term "預金証書" en "deposit certificate"] «銀行法施行規則».«第十二条の証書の種類».«預金証書»
+attribute [provision "12/1/2", term "コマーシャル・ペーパー" en "commercial paper"] «銀行法施行規則».«第十二条の証書の種類».«コマーシャル・ペーパー»
+attribute [provision "12/1/3", term "住宅抵当証書" en "housing mortgage certificate"] «銀行法施行規則».«第十二条の証書の種類».«住宅抵当証書»
+attribute [provision "12/1/4", term "貸付債権信託の受益権証書" en "beneficial interest certificate of a loan claim trust"] «銀行法施行規則».«第十二条の証書の種類».«貸付債権信託の受益権証書»
+attribute [provision "12/1/6", term "証券又は証書" en "securities or certificates"] «銀行法施行規則».«第十二条の証書の種類».«外国の法人の発行する証券又は証書»
+attribute [provision "12/1/7", term "証券又は証書" en "securities or certificates"] «銀行法施行規則».«第十二条の証書の種類».«取引に係る権利を表示する証券又は証書»
 
 /-- 第一号括弧書の判断に必要な、受け入れる金銭（預金）に関する事実。 -/
 @[provision "12/1/1", situation]
@@ -72,14 +74,15 @@ structure «第十二条_譲渡性預金の事実» extends «金銭の受入れ
   /-- 譲渡禁止の特約があるか。 -/
   «第十二条_譲渡禁止の特約がある» : Ref «受け入れる金銭» → Bool
 attribute [provision "12/1/1", term "払戻しについて期限の定めがある" en "has a fixed term for repayment"] «銀行法施行規則».«第十二条_譲渡性預金の事実».«第十二条_払戻しについて期限の定めがある»
-attribute [provision "12/1/1", term "譲渡禁止の特約がある" paraphrase "譲渡禁止の特約のない" en "is subject to a special agreement prohibiting assignment"] «銀行法施行規則».«第十二条_譲渡性預金の事実».«第十二条_譲渡禁止の特約がある»
+attribute [provision "12/1/1", term "譲渡禁止の特約の" en "a special agreement prohibiting assignment (its existence)"] «銀行法施行規則».«第十二条_譲渡性預金の事実».«第十二条_譲渡禁止の特約がある»
 
 /-- 第十二条の判断に必要な、証書をもつて表示される金銭債権、それが表示する預金及び取引、並びにその発行者に
 関する事実。 -/
 @[provision "12/1", situation]
 structure «第十二条の事実» extends «第十条の事実», «第十二条_譲渡性預金の事実» where
-  /-- 第一項各号: その金銭債権を表示する証書の種類。 -/
-  «第十二条_証書の種類» : Ref «有価証券又は金銭債権» → «第十二条の証書の種類»
+  /-- 第一項各号: その金銭債権を表示する証書がその種類のものであるか（各号の種類のいずれでもなければ、どの種類に
+  ついても false。）。 -/
+  «第十二条_証書の種類である» : Ref «有価証券又は金銭債権» → «第十二条の証書の種類» → Bool
   /-- 第一号: 預金証書である場合に、その預金証書が表示する預金（その場合に限つて問う。）。 -/
   «第十二条_預金証書に係る預金» : Ref «有価証券又は金銭債権» → Ref «受け入れる金銭»
   /-- 第四号の二: 抵当証券法（昭和六年法律第十五号）第一条第一項に規定する抵当証券であるか。 -/
@@ -92,16 +95,18 @@ structure «第十二条の事実» extends «第十条の事実», «第十二�
   «第十二条_貸付債権を信託する信託の受益権又はこれに類する権利を表示する» : Ref «有価証券又は金銭債権» → Bool
   /-- 第七号: 取引に係る権利を表示する証券又は証書である場合に、その権利に係る取引（その場合に限つて問う。）。 -/
   «第十二条_表示する権利に係る取引» : Ref «有価証券又は金銭債権» → Ref «取引»
-attribute [provision "12/1", term "証書の種類" paraphrase "証書" en "kind of certificate"] «銀行法施行規則».«第十二条の事実».«第十二条_証書の種類»
-attribute [provision "12/1/1", term "預金証書" en "deposit certificate (the deposit it represents)"] «銀行法施行規則».«第十二条の事実».«第十二条_預金証書に係る預金»
+attribute [provision "12/1", term "次に掲げるもの" en "those listed below (which kind represents the claim)"] «銀行法施行規則».«第十二条の事実».«第十二条_証書の種類である»
+attribute [provision "12/1/4_2", term "抵当証券法（昭和六年法律第十五号）第一条第一項に規定する抵当証券" en "is mortgage securities under Article 1(1) of the Mortgage Securities Act"] «銀行法施行規則».«第十二条の事実».«第十二条_抵当証券法第一条第一項に規定する抵当証券である»
+attribute [provision "12/1/5", term "商品投資に係る事業の規制に関する法律（平成三年法律第六十六号）第二条第六項に規定する商品投資受益権の受益権証書" en "is a beneficial interest certificate of a commodity investment beneficial interest under Article 2(6) of the Commodity Investment Act"] «銀行法施行規則».«第十二条の事実».«第十二条_商品投資受益権の受益権証書である»
+attribute [provision "12/1/1", term "譲渡性預金（払戻しについて期限の定めがある預金で、譲渡禁止の特約のないものをいう。第十三条の五第一項第一号において同じ。）の預金証書" en "deposit certificates of negotiable deposits (the deposit a certificate represents)"] «銀行法施行規則».«第十二条の事実».«第十二条_預金証書に係る預金»
 attribute [provision "12/1/6", term "銀行業を営む者その他の金銭の貸付けを業として行う者の貸付債権を信託する信託の受益権又はこれに類する権利を表示する" en "represents a beneficial interest in a trust of loan claims of a bank or other person engaged in the business of lending money, or a similar right"] «銀行法施行規則».«第十二条の事実».«第十二条_貸付債権を信託する信託の受益権又はこれに類する権利を表示する»
-attribute [provision "12/1/7", term "取引に係る権利を表示する" en "transaction whose rights it represents"] «銀行法施行規則».«第十二条の事実».«第十二条_表示する権利に係る取引»
+attribute [provision "12/1/7", term "法第十条第二項第十二号又は第十四号に規定する取引に係る権利を表示する" en "represents rights pertaining to a transaction under Article 10(2)(xii) or (xiv) of the Act (that transaction)"] «銀行法施行規則».«第十二条の事実».«第十二条_表示する権利に係る取引»
 
 /-! ## 各号 -/
 
 /-- 第一号括弧書: 「譲渡性預金」とは、払戻しについて期限の定めがある預金で、譲渡禁止の特約のないものをいう
 （第十三条の五第一項第一号において同じ。）。 -/
-@[provision "12/1/1", term "譲渡性預金" en "negotiable certificate of deposit"]
+@[provision "12/1/1", term "譲渡性預金（払戻しについて期限の定めがある預金で、譲渡禁止の特約のないものをいう。第十三条の五第一項第一号において同じ。）" en "negotiable deposits (deposits with a fixed term for repayment and without a special agreement prohibiting assignment; the same applies in Article 13-5(1)(i))"]
 def «譲渡性預金» (w : «第十二条_譲渡性預金の事実») (d : Ref «受け入れる金銭») : Prop :=
   «預金» w.«to金銭の受入れの事実» d ∧ w.«第十二条_払戻しについて期限の定めがある» d = true ∧
     w.«第十二条_譲渡禁止の特約がある» d = false
@@ -110,46 +115,19 @@ instance (w : «第十二条_譲渡性預金の事実») (d : Ref «受け入れ
   unfold «譲渡性預金»; infer_instance
 
 /-- 第一号: 譲渡性預金の預金証書。 -/
-@[provision "12/1/1"]
+@[provision "12/1/1", term "譲渡性預金（払戻しについて期限の定めがある預金で、譲渡禁止の特約のないものをいう。第十三条の五第一項第一号において同じ。）の預金証書" en "deposit certificates of negotiable deposits"]
 def «第十二条第一号_譲渡性預金の預金証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«預金証書» ∧
+  w.«第十二条_証書の種類である» s .«預金証書» = true ∧
     «譲渡性預金» w.«to第十二条_譲渡性預金の事実» (w.«第十二条_預金証書に係る預金» s)
 
 instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
     Decidable («第十二条第一号_譲渡性預金の預金証書» w s) := by
   unfold «第十二条第一号_譲渡性預金の預金証書»; infer_instance
 
-/-- 第二号: コマーシャル・ペーパー。 -/
-@[provision "12/1/2"]
-def «第十二条第二号_コマーシャル・ペーパー» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«コマーシャル・ペーパー»
-
-instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
-    Decidable («第十二条第二号_コマーシャル・ペーパー» w s) := by
-  unfold «第十二条第二号_コマーシャル・ペーパー»; infer_instance
-
-/-- 第三号: 住宅抵当証書。 -/
-@[provision "12/1/3"]
-def «第十二条第三号_住宅抵当証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«住宅抵当証書»
-
-instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
-    Decidable («第十二条第三号_住宅抵当証書» w s) := by
-  unfold «第十二条第三号_住宅抵当証書»; infer_instance
-
-/-- 第四号: 貸付債権信託の受益権証書。 -/
-@[provision "12/1/4"]
-def «第十二条第四号_貸付債権信託の受益権証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«貸付債権信託の受益権証書»
-
-instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
-    Decidable («第十二条第四号_貸付債権信託の受益権証書» w s) := by
-  unfold «第十二条第四号_貸付債権信託の受益権証書»; infer_instance
-
 -- PLACEHOLDER 306AC0000000015:1/1 «抵当証券法第一条第一項に規定する抵当証券»
 /-- 第四号の二: 抵当証券法（昭和六年法律第十五号）第一条第一項に規定する抵当証券（同法が符号化されるまでは
 入力）。 -/
-@[provision "12/1/4_2", term "抵当証券" en "mortgage securities" status "external"]
+@[provision "12/1/4_2", term "抵当証券法（昭和六年法律第十五号）第一条第一項に規定する抵当証券" en "mortgage securities under Article 1(1) of the Mortgage Securities Act" status "external"]
 def «抵当証券法第一条第一項に規定する抵当証券» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
   w.«第十二条_抵当証券法第一条第一項に規定する抵当証券である» s = true
 
@@ -157,19 +135,10 @@ instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債�
     Decidable («抵当証券法第一条第一項に規定する抵当証券» w s) := by
   unfold «抵当証券法第一条第一項に規定する抵当証券»; infer_instance
 
-/-- 第四号の二: 抵当証券法第一条第一項に規定する抵当証券。 -/
-@[provision "12/1/4_2"]
-def «第十二条第四号の二_抵当証券» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«抵当証券» ∧ «抵当証券法第一条第一項に規定する抵当証券» w s
-
-instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
-    Decidable («第十二条第四号の二_抵当証券» w s) := by
-  unfold «第十二条第四号の二_抵当証券»; infer_instance
-
 -- PLACEHOLDER 403AC0000000066:2/6 «商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権»
 /-- 第五号: 商品投資に係る事業の規制に関する法律（平成三年法律第六十六号）第二条第六項に規定する商品投資受益権
 の受益権証書（同法が符号化されるまでは入力）。 -/
-@[provision "12/1/5", term "商品投資受益権" en "commodity investment beneficial interest" status "external"]
+@[provision "12/1/5", term "商品投資に係る事業の規制に関する法律（平成三年法律第六十六号）第二条第六項に規定する商品投資受益権の受益権証書" en "beneficial interest certificates of commodity investment beneficial interests under Article 2(6) of the Commodity Investment Act" status "external"]
 def «商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権»
     (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
   w.«第十二条_商品投資受益権の受益権証書である» s = true
@@ -177,16 +146,6 @@ def «商品投資に係る事業の規制に関する法律第二条第六項�
 instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
     Decidable («商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権» w s) := by
   unfold «商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権»; infer_instance
-
-/-- 第五号: 商品投資受益権の受益権証書。 -/
-@[provision "12/1/5"]
-def «第十二条第五号_商品投資受益権の受益権証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  w.«第十二条_証書の種類» s = .«商品投資受益権の受益権証書» ∧
-    «商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権» w s
-
-instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
-    Decidable («第十二条第五号_商品投資受益権の受益権証書» w s) := by
-  unfold «第十二条第五号_商品投資受益権の受益権証書»; infer_instance
 
 /-- 第六号: 外国の法人の発行する（発行者である人が外国法人である。）。 -/
 @[provision "12/1/6", term "外国の法人の発行する" en "is issued by a foreign corporation"]
@@ -199,10 +158,10 @@ instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債�
 
 /-- 第六号: 外国の法人の発行する証券又は証書で銀行業を営む者その他の金銭の貸付けを業として行う者の貸付債権を
 信託する信託の受益権又はこれに類する権利を表示するもの。 -/
-@[provision "12/1/6"]
+@[provision "12/1/6", term "外国の法人の発行する証券又は証書で銀行業を営む者その他の金銭の貸付けを業として行う者の貸付債権を信託する信託の受益権又はこれに類する権利を表示するもの" en "securities or certificates issued by a foreign corporation that represent beneficial interests in trusts of loan claims of banks or other money lenders, or similar rights"]
 def «第十二条第六号_外国の法人の発行する証券又は証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
     Prop :=
-  w.«第十二条_証書の種類» s = .«外国の法人の発行する証券又は証書» ∧
+  w.«第十二条_証書の種類である» s .«外国の法人の発行する証券又は証書» = true ∧
     «第十二条_外国の法人の発行する» w s ∧
     w.«第十二条_貸付債権を信託する信託の受益権又はこれに類する権利を表示する» s = true
 
@@ -214,7 +173,7 @@ instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債�
 を除く。）であつて内閣府令で定めるもの（第五号に掲げる業務に該当するものを除く。））又は同項第十四号に規定する
 取引（金融等デリバティブ取引のうち銀行の経営の健全性を損なうおそれがないと認められる取引として内閣府令で定める
 もの（第五号及び第十二号に掲げる業務に該当するものを除く。））である。 -/
-@[provision "12/1/7"]
+@[provision "12/1/7", term "法第十条第二項第十二号又は第十四号に規定する取引" en "transactions under Article 10(2)(xii) or (xiv) of the Act"]
 def «第十二条第七号_法第十条第二項第十二号又は第十四号に規定する取引» (w : «第十二条の事実») (t : Ref «取引») :
     Prop :=
   «第十二号の取引» w.«to第十条の事実» t ∨
@@ -226,10 +185,10 @@ instance (w : «第十二条の事実») (t : Ref «取引») :
   unfold «第十二条第七号_法第十条第二項第十二号又は第十四号に規定する取引»; infer_instance
 
 /-- 第七号: 法第十条第二項第十二号又は第十四号に規定する取引に係る権利を表示する証券又は証書。 -/
-@[provision "12/1/7"]
+@[provision "12/1/7", term "法第十条第二項第十二号又は第十四号に規定する取引に係る権利を表示する証券又は証書" en "securities or certificates representing rights pertaining to transactions under Article 10(2)(xii) or (xiv) of the Act"]
 def «第十二条第七号_取引に係る権利を表示する証券又は証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
     Prop :=
-  w.«第十二条_証書の種類» s = .«取引に係る権利を表示する証券又は証書» ∧
+  w.«第十二条_証書の種類である» s .«取引に係る権利を表示する証券又は証書» = true ∧
     «第十二条第七号_法第十条第二項第十二号又は第十四号に規定する取引» w (w.«第十二条_表示する権利に係る取引» s)
 
 instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») :
@@ -240,11 +199,13 @@ instance (w : «第十二条の事実») (s : Ref «有価証券又は金銭債�
 
 /-- 第一項: 法第十条第二項第五号に規定する内閣府令で定める証書をもつて表示されるものは、次に掲げるもの（第一号〜
 第七号）とする。 -/
-@[provision "12/1", term "法第十条第二項第五号に規定する内閣府令で定める証書" en "certificates specified under Article 10(2)(v) of the Act", defines «銀行法».«第五号に規定する証書をもつて表示される金銭債権»]
+@[provision "12/1", term "法第十条第二項第五号に規定する内閣府令で定める証書をもつて表示されるものは、次に掲げるものとする。" en "What is represented by certificates specified by Cabinet Office Order under Article 10(2)(v) of the Act is as listed below.", defines «銀行法».«第五号に規定する証書をもつて表示される金銭債権»]
 def «第十二条_内閣府令で定める証書» (w : «第十二条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
-  «第十二条第一号_譲渡性預金の預金証書» w s ∨ «第十二条第二号_コマーシャル・ペーパー» w s ∨
-  «第十二条第三号_住宅抵当証書» w s ∨ «第十二条第四号_貸付債権信託の受益権証書» w s ∨
-  «第十二条第四号の二_抵当証券» w s ∨ «第十二条第五号_商品投資受益権の受益権証書» w s ∨
+  «第十二条第一号_譲渡性預金の預金証書» w s ∨ w.«第十二条_証書の種類である» s .«コマーシャル・ペーパー» = true ∨
+  w.«第十二条_証書の種類である» s .«住宅抵当証書» = true ∨
+  w.«第十二条_証書の種類である» s .«貸付債権信託の受益権証書» = true ∨
+  «抵当証券法第一条第一項に規定する抵当証券» w s ∨
+  «商品投資に係る事業の規制に関する法律第二条第六項に規定する商品投資受益権» w s ∨
   «第十二条第六号_外国の法人の発行する証券又は証書» w s ∨
   «第十二条第七号_取引に係る権利を表示する証券又は証書» w s
 

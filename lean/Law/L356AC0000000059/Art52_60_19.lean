@@ -41,13 +41,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 一の電子決済等取扱業者の一の事業年度に係る電子決済等取扱業に関する報告書。 -/
-@[provision "52_60_19/1", entity]
+@[provision "52_60_19/1", term "電子決済等取扱業に関する報告書" en "report on electronic payment handling service", entity]
 structure «電子決済等取扱業に関する報告書» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項の判断に必要な、電子決済等取扱業に関する報告書の作成・提出と添付書類に関する事実。
 電子決済等取扱業者であるかは第二条の事実で判断し、提出を受ける行政機関は第五十九条の事実で定める。 -/
-@[provision "52_60_19/1", situation]
+@[provision "52_60_19", situation]
 structure «第五十二条の六十の十九の報告書の事実» extends «電子決済等取扱業の事実», «権限の委任の事実» where
   /-- その報告書を作成し提出すべき者（その者の事業年度に係る報告書である。）。 -/
   «第五十二条の六十の十九_報告書を作成する者» : Ref «電子決済等取扱業に関する報告書» → Ref «民法».«人»
@@ -70,29 +70,33 @@ structure «第五十二条の六十の十九の報告書の事実» extends «�
   «第五十二条の六十の十九_監査人としての事実» : Ref «民法».«人» → «公認会計士法».«監査人»
   /-- 第二項: その報告書にその他の内閣府令で定める書類を添付したか（委任事項）。 -/
   «第五十二条の六十の十九_内閣府令で定める書類を添付した» : Ref «電子決済等取扱業に関する報告書» → Bool
-attribute [provision "52_60_19/1", term "報告書を内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submitting the report to the Prime Minister"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_報告書を内閣総理大臣に提出した日»
-attribute [provision "52_60_19/2", term "財務に関する書類を添付した" paraphrase "財務に関する書類" en "has attached financial documents"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_財務に関する書類を添付した»
-attribute [provision "52_60_19/2", term "監査報告書を添付した" paraphrase "監査法人の監査報告書" en "has attached an audit report on those documents"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_監査報告書を添付した»
-attribute [provision "52_60_19/2", term "監査報告書を作成した者の資格" paraphrase "公認会計士" en "qualification of the person who prepared the audit report"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_監査人としての事実»
+attribute [provision "52_60_19/1", term "電子決済等取扱業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等取扱業に関する報告書を作成し" en "the provider who must prepare the report for its business year"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_報告書を作成する者»
+attribute [provision "52_60_19/1", term "内閣府令で定めるところにより" en "the due date specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_内閣府令で定める提出期日»
+attribute [provision "52_60_19/1", term "内閣府令で定めるところにより、電子決済等取扱業に関する報告書を作成し" en "prepared the report on electronic payment handling service as specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_内閣府令で定めるところにより作成されている»
+attribute [provision "52_60_19/1", term "内閣総理大臣に提出" en "date of submitting to the Prime Minister"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_報告書を内閣総理大臣に提出した日»
+attribute [provision "52_60_19/2", term "財務に関する書類" en "financial documents (attached)"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_財務に関する書類を添付した»
+attribute [provision "52_60_19/2", term "監査報告書" en "audit report (attached)"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_監査報告書を添付した»
+attribute [provision "52_60_19/2", term "公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項（外国で資格を有する者の特例）に規定する外国公認会計士を含む。）又は監査法人の監査報告書" en "the person who prepared the audit report of a certified public accountant (including a foreign certified public accountant) or audit firm"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_監査報告書を作成した者»
+attribute [provision "52_60_19/2", term "公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項（外国で資格を有する者の特例）に規定する外国公認会計士を含む。）又は監査法人" en "the person's qualification as a certified public accountant (including a foreign certified public accountant) or audit firm"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_監査人としての事実»
+attribute [provision "52_60_19/2", term "内閣府令で定める書類" en "documents specified by Cabinet Office Order (attached)"] «銀行法».«第五十二条の六十の十九の報告書の事実».«第五十二条の六十の十九_内閣府令で定める書類を添付した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等取扱業に関する報告書の提出を受ける権限（第五十九条により、その権限を行う行政機関が
 受ける。）。 -/
-@[provision "52_60_19/1", term "報告書の受理" context "電子決済等取扱業に関する報告書"
-    paraphrase "内閣総理大臣に提出しなければならない"
-    en "authority to receive the report on electronic payment handling service"]
+@[provision "52_60_19/1", term "内閣総理大臣に提出しなければならない"
+    en "shall submit to the Prime Minister (authority to receive the report)"]
 def «第五十二条の六十の十九の報告書の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十の十九第一項の報告書の受理"
 
 /-- 第一項: 報告書の提出期日（内閣府令で定める）。 -/
-@[provision "52_60_19/1", term "電子決済等取扱業に関する報告書の提出期日" paraphrase "内閣総理大臣に提出しなければならない" en "submission due date of the report on electronic payment handling service" status "delegated"]
+@[provision "52_60_19/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the submission due date)" status "delegated"]
 def «第五十二条の六十の十九第一項の提出期日» (w : «第五十二条の六十の十九の報告書の事実»)
     («報告書» : Ref «電子決済等取扱業に関する報告書») : Date :=
   w.«第五十二条の六十の十九_内閣府令で定める提出期日» «報告書»
 
 /-- 第一項: 報告書が内閣府令で定めるところにより作成されている（記載事項・様式は内閣府令で定める）。 -/
-@[provision "52_60_19/1", term "電子決済等取扱業に関する報告書の作成方法" paraphrase "内閣府令で定めるところにより" en "manner of preparing the report on electronic payment handling service" status "delegated"]
+@[provision "52_60_19/1", term "内閣府令で定めるところにより、電子決済等取扱業に関する報告書を作成し" en "prepare the report on electronic payment handling service as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十九第一項_内閣府令で定めるところにより作成» (w : «第五十二条の六十の十九の報告書の事実»)
     («報告書» : Ref «電子決済等取扱業に関する報告書») : Prop :=
   w.«第五十二条の六十の十九_内閣府令で定めるところにより作成されている» «報告書» = true
@@ -104,8 +108,8 @@ instance (w : «第五十二条の六十の十九の報告書の事実») (r : R
 /-- 第一項: 電子決済等取扱業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等取扱業に関する報告書を
 作成し、内閣総理大臣に提出しなければならない（その者の報告書について、提出を受ける権限を行う行政機関に対して
 負う。）。 -/
-@[provision "52_60_19/1", term "電子決済等取扱業に関する報告書"
-    en "report on electronic payment handling service"]
+@[provision "52_60_19/1", term "電子決済等取扱業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等取扱業に関する報告書を作成し、内閣総理大臣に提出しなければならない"
+    en "an electronic payment handling service provider shall, for each business year, prepare a report on its electronic payment handling service as specified by Cabinet Office Order and submit it to the Prime Minister"]
 def «第五十二条の六十の十九第一項の報告書の提出義務» (w : «第五十二条の六十の十九の報告書の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («報告書» : Ref «電子決済等取扱業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -167,7 +171,8 @@ instance (w : «第五十二条の六十の十九の報告書の事実») (p : R
 
 /-- 第二項: 当該書類（財務に関する書類）についての公認会計士（公認会計士法第十六条の二第五項に規定する外国公認
 会計士を含む。）又は監査法人の監査報告書を添付した（監査報告書を作成した者の資格は公認会計士法の定義で判断する。）。 -/
-@[provision "52_60_19/2"]
+@[provision "52_60_19/2", term "当該書類についての公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項（外国で資格を有する者の特例）に規定する外国公認会計士を含む。）又は監査法人の監査報告書"
+    en "an audit report on those documents by a certified public accountant (including a foreign certified public accountant) or audit firm"]
 def «第五十二条の六十の十九第二項_監査報告書» (w : «第五十二条の六十の十九の報告書の事実»)
     («報告書» : Ref «電子決済等取扱業に関する報告書») : Prop :=
   w.«第五十二条の六十の十九_監査報告書を添付した» «報告書» = true ∧
@@ -180,7 +185,7 @@ instance (w : «第五十二条の六十の十九の報告書の事実») (r : R
   unfold «第五十二条の六十の十九第二項_監査報告書»; infer_instance
 
 /-- 第二項: その他の内閣府令で定める書類（委任事項。府令が符号化されるまでは入力）。 -/
-@[provision "52_60_19/2", term "内閣府令で定める書類" context "電子決済等取扱業に関する報告書"
+@[provision "52_60_19/2", term "内閣府令で定める書類"
     en "documents specified by Cabinet Office Order (report on electronic payment handling service)"
     status "delegated"]
 def «第五十二条の六十の十九第二項_内閣府令で定める書類» (w : «第五十二条の六十の十九の報告書の事実»)
@@ -191,34 +196,24 @@ instance (w : «第五十二条の六十の十九の報告書の事実») (r : R
     Decidable («第五十二条の六十の十九第二項_内閣府令で定める書類» w r) := by
   unfold «第五十二条の六十の十九第二項_内閣府令で定める書類»; infer_instance
 
-/-- 第二項: 前項の報告書に、財務に関する書類、当該書類についての監査報告書その他の内閣府令で定める書類がすべて
-添付されている。 -/
-@[provision "52_60_19/2"]
-def «第五十二条の六十の十九第二項_添付書類を満たす» (w : «第五十二条の六十の十九の報告書の事実»)
-    («報告書» : Ref «電子決済等取扱業に関する報告書») : Prop :=
-  w.«第五十二条の六十の十九_財務に関する書類を添付した» «報告書» = true ∧
-  «第五十二条の六十の十九第二項_監査報告書» w «報告書» ∧
-  «第五十二条の六十の十九第二項_内閣府令で定める書類» w «報告書»
-
-instance (w : «第五十二条の六十の十九の報告書の事実») (r : Ref «電子決済等取扱業に関する報告書») :
-    Decidable («第五十二条の六十の十九第二項_添付書類を満たす» w r) := by
-  unfold «第五十二条の六十の十九第二項_添付書類を満たす»; infer_instance
-
 /-- 第二項: 前項の報告書には、財務に関する書類、当該書類についての公認会計士（外国公認会計士を含む。）又は監査
 法人の監査報告書その他の内閣府令で定める書類を添付しなければならない。報告書に伴うものであり、義務を負う者、
 負う相手及び期限は前項の報告書の提出義務と同じとする。 -/
-@[provision "52_60_19/2", term "電子決済等取扱業に関する報告書の添付書類" paraphrase "内閣府令で定める書類を添付しなければならない" en "documents attached to the report on electronic payment handling service"]
+@[provision "52_60_19/2", term "前項の報告書には、財務に関する書類、当該書類についての公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項（外国で資格を有する者の特例）に規定する外国公認会計士を含む。）又は監査法人の監査報告書その他の内閣府令で定める書類を添付しなければならない" en "the report under the preceding paragraph shall be accompanied by financial documents, an audit report on them by a certified public accountant (including a foreign certified public accountant) or audit firm, and other documents specified by Cabinet Office Order"]
 def «第五十二条の六十の十九第二項の添付義務» (w : «第五十二条の六十の十九の報告書の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («報告書» : Ref «電子決済等取扱業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第五十二条の六十の十九第一項の報告書の提出義務» w «電子決済等取扱業者» «報告書»
 
-/-- 第二項の義務を満たす: 義務が生じていれば、添付書類をすべて添付した報告書を期限までに提出した。 -/
+/-- 第二項の義務を満たす: 義務が生じていれば、財務に関する書類、当該書類についての監査報告書その他の内閣府令で
+定める書類をすべて添付した報告書を期限までに提出した。 -/
 @[provision "52_60_19/2"]
 def «第五十二条の六十の十九第二項の添付義務を満たす» (w : «第五十二条の六十の十九の報告書の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («報告書» : Ref «電子決済等取扱業に関する報告書») : Prop :=
   ∀ d ∈ («第五十二条の六十の十九第二項の添付義務» w «電子決済等取扱業者» «報告書»).toList,
-    «第五十二条の六十の十九第二項_添付書類を満たす» w «報告書» ∧
+    (w.«第五十二条の六十の十九_財務に関する書類を添付した» «報告書» = true ∧
+      «第五十二条の六十の十九第二項_監査報告書» w «報告書» ∧
+      «第五十二条の六十の十九第二項_内閣府令で定める書類» w «報告書») ∧
     ∃ f ∈ (w.«第五十二条の六十の十九_報告書を内閣総理大臣に提出した日» «報告書»).toList,
       d.deadline.metBy f false = true
 

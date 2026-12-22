@@ -479,6 +479,49 @@ type as far as it reduces to a function type). -/
 def typeArity (fn : Lean.Expr) : MetaM Nat := do
   forallTelescopeReducing (← inferType fn) fun xs _ => pure xs.size
 
+/-- `e` as a constructor application, if unfolding unannotated non-recursive helpers (typically the
+`to<Parent>` projections Lean generates for structure parents) and taking fields of such values gets
+there: the constructor's field arguments. Without this, `w.«toA».«toB».f` would inline the whole
+record for each field read of it, and nested parents multiply that into an exponential IR. -/
+private partial def ctorFields? (e : Lean.Expr) : MetaM (Option (Array Lean.Expr)) := do
+  let e := e.headBeta
+  let env ← getEnv
+  let fieldOf (target : Lean.Expr) (i : Nat) : MetaM (Option Lean.Expr) := do
+    let some fs ← ctorFields? target | return Option.none
+    return fs[i]?
+  match e with
+  | .proj _ i x => do
+    let some a ← fieldOf x i | return Option.none
+    ctorFields? a
+  | .mdata _ x => ctorFields? x
+  | _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    let .const c ls := fn | return Option.none
+    if let some pinfo := env.getProjectionFnInfo? c then
+      if args.size != pinfo.numParams + 1 then return Option.none
+      let some a ← fieldOf args[pinfo.numParams]! pinfo.i | return Option.none
+      return ← ctorFields? a
+    match env.find? c with
+    | some (.ctorInfo ci) =>
+      if args.size != ci.numParams + ci.numFields then return Option.none
+      return some (args.extract ci.numParams args.size)
+    | some (.defnInfo di) =>
+      if (provisionAttr.getParam? env c).isSome || builtins.contains c then return Option.none
+      if ← isRecursiveValue c di.value then return Option.none
+      if args.size != di.value.getNumHeadLambdas then return Option.none
+      ctorFields? ((di.value.instantiateLevelParams di.levelParams ls).beta args)
+    | _ => return Option.none
+
+/-- Field `i` of a structure value reachable through generated parent projections (see
+`ctorFields?`): the constructor argument itself, so that `w.«toParent».f` compiles to the one
+field instead of inlining the whole parent record and then projecting it. -/
+private def projOfUnfolded? (target : Lean.Expr) (i : Nat) : MetaM (Option Lean.Expr) := do
+  -- a plain variable or a field read of one is already as small as it gets
+  if target.getAppFn.isFVar then return Option.none
+  let some fs ← ctorFields? target | return Option.none
+  return fs[i]?
+
 mutual
 
 /-- The list of values a hypothesis bounds `x` to, if it does: `x ∈ xs`,
@@ -607,6 +650,7 @@ partial def compileExpr (e : Lean.Expr) : MetaM Expr := do
         for h in rest.reverse do inner := .implies (← compileExpr h) inner
         pure (.forall (rawName n) over inner)
   | .proj s i x =>
+    if let some a ← projOfUnfolded? x i then return ← compileExpr a
     let some info := getStructureInfo? (← getEnv) s | throwError "projection of non-structure {s}"
     pure (.proj (← compileExpr x) (fieldName info.fieldNames[i]!))
   | _ =>
@@ -825,6 +869,9 @@ partial def compileExpr (e : Lean.Expr) : MetaM Expr := do
           if args.size > pinfo.numParams then
             let target := args[pinfo.numParams]!
             let rest := args.extract (pinfo.numParams + 1) args.size
+            if let some a ← projOfUnfolded? target pinfo.i then
+              let rest ← rest.filterM fun a => return !(← isProof a)
+              return ← compileExpr (mkAppN a rest)
             let field := Expr.proj (← compileExpr target) (fieldName c)
             if rest.isEmpty then return field
             -- a field holding a function

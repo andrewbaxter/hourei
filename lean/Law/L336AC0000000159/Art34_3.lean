@@ -50,7 +50,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 経済産業大臣が包括信用購入あつせん業者登録簿につきした一の登録の消除。 -/
-@[provision "34_3/1", entity]
+@[provision "34_3/1", term "登録を消除" en "deletion of registration", entity]
 structure «第三十四条の三の規定による登録の消除» where
   deriving Repr, DecidableEq
 
@@ -59,31 +59,31 @@ namespace «第三十四条の三»
 /-- 第三十四条の三の判断に必要な、登録の取消し、営業の廃止とその届出・判明、少額包括信用購入あつせん業者登録簿への
 登録、登録の消除とその通知に関する事実（人ごと、消除ごと）。第三十四条の二・第三十五条・第三十五条の二の三の事実を
 拡張する。 -/
-@[provision "34_3/1", situation]
+@[provision "34_3", situation]
 structure «第三十四条の三の事実» extends «第三十四条の二».«第三十四条の二の事実», «第三十五条の事実»,
     «少額包括信用購入あつせんの登録に関する事実» where
   /-- 第一項第二号: その者が包括信用購入あつせんの営業を廃止したことが経済産業大臣に判明したか。 -/
   «第三十四条の三_営業を廃止したことが判明した» : Ref «民法».«人» → Bool
   /-- 第一項: 包括信用購入あつせん業者登録簿につき、その者に関する登録についてした消除（すべて）。 -/
   «第三十四条の三_受けた登録の消除» : Ref «民法».«人» → List (Ref «第三十四条の三の規定による登録の消除»)
-  /-- 第二項: 消除の旨を当該登録包括信用購入あつせん業者であつた者に通知した日（通知していなければ none）。 -/
+  /-- 第二項（前条第五項の準用）: 消除の旨を当該登録包括信用購入あつせん業者であつた者に通知した日（通知していなければ
+  none）。 -/
   «第三十四条の三_消除の旨を通知した日» : Ref «第三十四条の三の規定による登録の消除» → Option Date
-  /-- 第二項: 通知に理由を示したか。 -/
+  /-- 第二項（前条第五項の準用）: 通知に理由を示したか。 -/
   «第三十四条の三_消除の通知に理由を示した» : Ref «第三十四条の三の規定による登録の消除» → Bool
-  /-- 第二項: 通知が遅滞なく行われたか（判断を要する。）。 -/
+  /-- 第二項（前条第五項の準用）: 通知が遅滞なく行われたか（判断を要する。）。 -/
   «第三十四条の三_消除の通知が遅滞なく行われた» : Ref «第三十四条の三の規定による登録の消除» → Bool
 attribute [provision "34_3/1/2", term "包括信用購入あつせんの営業を廃止したことが判明した" en "has been found to have discontinued its comprehensive credit purchase intermediation business"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_営業を廃止したことが判明した»
 attribute [provision "34_3/2", term "登録を消除した" en "has had its registration deleted"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_受けた登録の消除»
-attribute [provision "34_2/5", term "通知した日" paraphrase "通知しなければならない" en "date of the notice"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の旨を通知した日»
-attribute [provision "34_2/5", term "理由を示した" paraphrase "その理由を示して" en "states the reasons"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の通知に理由を示した»
-attribute [provision "34_2/5", term "遅滞なく通知した" paraphrase "遅滞なく" en "was given without delay"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の通知が遅滞なく行われた»
+attribute [provision "34_3/2", applies "34_2/5", term "その旨を当該登録包括信用購入あつせん業者であつた者に通知し" actor "経済産業大臣" en "notified the former registered comprehensive credit purchase intermediary thereof (date)"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の旨を通知した日»
+attribute [provision "34_3/2", applies "34_2/5", term "その理由を示して" actor "経済産業大臣" en "stating the reasons"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の通知に理由を示した»
+attribute [provision "34_3/2", applies "34_2/5", term "遅滞なく" actor "経済産業大臣" en "without delay (the notice)" status "open"] «割賦販売法».«第三十四条の三».«第三十四条の三の事実».«第三十四条の三_消除の通知が遅滞なく行われた»
 
 /-! ## 権限 -/
 
 /-- 第一項: 包括信用購入あつせん業者登録簿につき登録を消除する経済産業大臣の権限。 -/
-@[provision "34_3/1", term "登録を消除する権限" context "登録包括信用購入あつせん業者"
-    paraphrase "登録を消除しなければならない"
-    en "authority to delete the registration (registered comprehensive credit purchase intermediary)"]
+@[provision "34_3/1", term "その登録包括信用購入あつせん業者に関する登録を消除"
+    en "delete the registration of the registered comprehensive credit purchase intermediary (authority)"]
 def «第三十四条の三第一項の登録の消除の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十四条の三第一項の登録の消除"
 
@@ -91,7 +91,8 @@ def «第三十四条の三第一項の登録の消除の権限» : Ref «第四
 
 /-- 第一項第一号: 前条第一項又は第二項の規定により登録を取り消したとき（その者が同条の規定による登録の取消しを
 受けた。）。 -/
-@[provision "34_3/1/1"]
+@[provision "34_3/1/1", term "前条第一項又は第二項の規定により登録を取り消したとき"
+    en "when the registration has been revoked under paragraph (1) or (2) of the preceding Article"]
 def «第一項第一号» (w : «第三十四条の三の事実») («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∃ c ∈ w.«第三十三条の二_受けた登録の取消し» «登録包括信用購入あつせん業者»,
     «第三十四条の二».«第五項_登録を取り消した» w.«to第三十四条の二の事実» «登録包括信用購入あつせん業者» c
@@ -100,11 +101,12 @@ instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») :
   unfold «第一項第一号»; infer_instance
 
 /-- 第一項第二号: 第三十五条の規定による届出があつた（営業を廃止し、その届出をした。）。 -/
-@[provision "34_3/1/2"]
+@[provision "34_3/1/2", term "第三十五条の規定による届出があつた"
+    en "a notification under Article 35 has been made"]
 def «第三十五条の規定による届出があつた» (w : «第三十四条の三の事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«包括信用購入あつせんの営業を廃止した» «登録包括信用購入あつせん業者» = true ∧
-    w.«包括信用購入あつせんの営業の廃止の届出» «登録包括信用購入あつせん業者» ≠ .«届出なし»
+    w.«その旨を経済産業大臣に届け出た» «登録包括信用購入あつせん業者» = true
 
 instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») :
     Decidable («第三十五条の規定による届出があつた» w p) := by
@@ -112,7 +114,9 @@ instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») :
 
 /-- 第一項第二号: 第三十五条の規定による届出があつたときその他包括信用購入あつせんの営業を廃止したことが判明
 したとき。 -/
-@[provision "34_3/1/2"]
+@[provision "34_3/1/2",
+  term "第三十五条の規定による届出があつたときその他包括信用購入あつせんの営業を廃止したことが判明したとき"
+  en "when a notification under Article 35 has been made or it has otherwise been found that the comprehensive credit purchase intermediation business has been discontinued"]
 def «第一項第二号» (w : «第三十四条の三の事実») («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第三十五条の規定による届出があつた» w «登録包括信用購入あつせん業者» ∨
     (w.«包括信用購入あつせんの営業を廃止した» «登録包括信用購入あつせん業者» = true ∧
@@ -121,28 +125,20 @@ def «第一項第二号» (w : «第三十四条の三の事実») («登録包
 instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») : Decidable («第一項第二号» w p) := by
   unfold «第一項第二号»; infer_instance
 
-/-- 第一項第三号: 第三十五条の二の三第一項の登録をした（当該業者が同項の登録を受けた法人（登録少額包括信用購入
+/-- 第一項第三号: 第三十五条の二の三第一項の登録をしたとき（当該業者が同項の登録を受けた法人（登録少額包括信用購入
 あつせん業者）である。）。 -/
-@[provision "34_3/1/3", term "第三十五条の二の三第一項の登録をした" en "has registered it under Article 35-2-3(1)"]
-def «第三十五条の二の三第一項の登録をした» (w : «第三十四条の三の事実»)
-    («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
+@[provision "34_3/1/3", term "第三十五条の二の三第一項の登録をしたとき"
+    en "when it has been registered under Article 35-2-3(1)"]
+def «第一項第三号» (w : «第三十四条の三の事実») («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«登録少額包括信用購入あつせん業者» w.«to少額包括信用購入あつせんの登録に関する事実»
     «登録包括信用購入あつせん業者»
-
-instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») :
-    Decidable («第三十五条の二の三第一項の登録をした» w p) := by
-  unfold «第三十五条の二の三第一項の登録をした»; infer_instance
-
-/-- 第一項第三号: 第三十五条の二の三第一項の登録をしたとき。 -/
-@[provision "34_3/1/3"]
-def «第一項第三号» (w : «第三十四条の三の事実») («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
-  «第三十五条の二の三第一項の登録をした» w «登録包括信用購入あつせん業者»
 
 instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») : Decidable («第一項第三号» w p) := by
   unfold «第一項第三号»; infer_instance
 
 /-- 第一項: 登録包括信用購入あつせん業者について、次の各号のいずれかに該当する。 -/
-@[provision "34_3/1"]
+@[provision "34_3/1", term "次の各号のいずれかに該当する"
+    en "falls under any of the following items"]
 def «第一項各号のいずれかに該当する» (w : «第三十四条の三の事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«登録包括信用購入あつせん業者» w.«to包括信用購入あつせんの登録に関する事実»
@@ -157,7 +153,9 @@ instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») :
 /-- 第一項: 経済産業大臣は、次の各号のいずれかに該当するときは、包括信用購入あつせん業者登録簿につき、その登録
 包括信用購入あつせん業者に関する登録を消除しなければならない（期限の定めはなく、特定の者に対して負うものではない。
 消除の権限を第四十八条により行使する行政機関が負う。）。 -/
-@[provision "34_3/1", term "登録の消除" context "包括信用購入あつせん業者" paraphrase "登録を消除しなければならない" en "deletion of registration (comprehensive credit purchase intermediary)"]
+@[provision "34_3/1",
+  term "経済産業大臣は、次の各号のいずれかに該当するときは、包括信用購入あつせん業者登録簿につき、その登録包括信用購入あつせん業者に関する登録を消除しなければならない"
+  en "when any of the following items applies, the Minister of Economy, Trade and Industry must delete the registration of the registered comprehensive credit purchase intermediary from the register of comprehensive credit purchase intermediaries"]
 def «第一項の義務» (w : «第三十四条の三の事実») («登録包括信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項各号のいずれかに該当する» w «登録包括信用購入あつせん業者» then
@@ -176,22 +174,11 @@ def «第一項の義務を満たす» (w : «第三十四条の三の事実») 
 instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») : Decidable («第一項の義務を満たす» w p) := by
   unfold «第一項の義務を満たす»; infer_instance
 
-/-- 第一項第二号の規定により登録を消除した（第三十四条の四、第三十五条の二が用いる。）。 -/
-@[provision "34_3/1/2"]
-def «第一項第二号の規定により登録を消除した» (w : «第三十四条の三の事実»)
-    («登録包括信用購入あつせん業者であつた者» : Ref «民法».«人»)
-    («消除» : Ref «第三十四条の三の規定による登録の消除») : Prop :=
-  «消除» ∈ w.«第三十四条の三_受けた登録の消除» «登録包括信用購入あつせん業者であつた者» ∧
-  «割賦販売法».«登録包括信用購入あつせん業者» w.«to包括信用購入あつせんの登録に関する事実»
-    «登録包括信用購入あつせん業者であつた者» ∧
-  «第一項第二号» w «登録包括信用購入あつせん業者であつた者»
+/-! ## 第二項 -/
 
-instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») (c : Ref «第三十四条の三の規定による登録の消除») :
-    Decidable («第一項第二号の規定により登録を消除した» w p c) := by
-  unfold «第一項第二号の規定により登録を消除した»; infer_instance
-
-/-- 第一項第二号又は第三号の規定により登録を消除した（第二項、第三十五条の二の二が用いる。）。 -/
-@[provision "34_3/2"]
+/-- 第二項: 前項第二号又は第三号の規定により登録を消除した（第三十五条の二の二も用いる。）。 -/
+@[provision "34_3/2", term "前項第二号又は第三号の規定により登録を消除した"
+    en "the registration has been deleted under item (ii) or (iii) of the preceding paragraph"]
 def «第一項第二号又は第三号の規定により登録を消除した» (w : «第三十四条の三の事実»)
     («登録包括信用購入あつせん業者であつた者» : Ref «民法».«人»)
     («消除» : Ref «第三十四条の三の規定による登録の消除») : Prop :=
@@ -204,13 +191,12 @@ instance (w : «第三十四条の三の事実») (p : Ref «民法».«人») (
     Decidable («第一項第二号又は第三号の規定により登録を消除した» w p c) := by
   unfold «第一項第二号又は第三号の規定により登録を消除した»; infer_instance
 
-/-! ## 第二項 -/
-
 /-- 第二項: 前条第五項の規定の準用。経済産業大臣は、前項第二号又は第三号の規定により登録を消除したときは、遅滞
 なく、その理由を示して、その旨を当該登録包括信用購入あつせん業者であつた者に通知しなければならない（消除の権限を
 第四十八条により行使する行政機関が、消除を受けた者に対して負う。）。 -/
 @[provision "34_3/2", applies "34_2/5",
-  term "登録の消除の通知" context "包括信用購入あつせん業者" paraphrase "その旨を当該登録包括信用購入あつせん業者であつた者に通知しなければならない" en "notice of deletion of registration (comprehensive credit purchase intermediary)"]
+  term "前条第五項の規定は、前項第二号又は第三号の規定により登録を消除した場合に準用する"
+  en "paragraph (5) of the preceding Article applies mutatis mutandis where the registration has been deleted under item (ii) or (iii) of the preceding paragraph (duty to give notice)"]
 def «第二項の通知義務» (w : «第三十四条の三の事実»)
     («登録包括信用購入あつせん業者であつた者» : Ref «民法».«人»)
     («消除» : Ref «第三十四条の三の規定による登録の消除») :

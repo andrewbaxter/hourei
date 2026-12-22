@@ -32,13 +32,11 @@ import Law.L336AC0000000159.Art30_2_3
   （`«第四条の二の電磁的方法による提供»`）を問い、第四条の二の `«電磁的方法»` で判断する。電磁的方法は、購入者
   等の保護に支障を生ずることがない場合として府令で定める場合（委任事項。受領契約の事実とする。）に限り、書面に
   代わる。
-* 特約は第五条の実体 `«第五条の特約»` とその内容の事実（`«第五条の特約の事実»`。賦払金とあるのは支払分又は
-  弁済金と読む。）を用い、どの受領契約の特約であるか、書面による催告を要しないときに電磁的方法による催告を
-  要するとしているかを本条の状況に置く。書面による催告を要しない特約でも、府令で定める場合に電磁的方法による
-  催告を要するものは反しないとする。
+* 特約は第五条の実体 `«第五条の特約»` を用い、どの受領契約の特約であるかと特約の内容（第一項の語句を引用する欄）を本条の
+  状況に置き、前項の規定に反するかは第五条第二項と同じく特約の内容を第一項の要件と比べて判断する（`«前項の規定に反する»`）。
 * 第三十五条の三の六十第一項（適用除外）: 第三章の規定は同項各号の包括信用購入あつせんに適用されないので、
   第一項の解除等（`«遅滞を理由とする解除等»`）と第二項の特約の無効を、受領契約について第三十条の二の三の
-  `«適用除外に当たる包括信用購入あつせん関係受領契約»` で限定する。第三十条の五の七（特例）・第三十五条の二の六は
+  第三十五条の三の六十の `«第一項の適用除外»`（受領契約に係る取引について） で限定する。第三十条の五の七（特例）・第三十五条の二の六は
   `«遅滞を理由とする解除等»` 又は本条の事実を用いる。
 * 罰則はない。
 * 参照符号化の `lint: allow duplicate-field 30_2_4/1`（第五条の解除等の事実と同名の欄）は、解除等の事実の名を
@@ -46,6 +44,7 @@ import Law.L336AC0000000159.Art30_2_3
 -/
 
 open Horei
+
 
 namespace «割賦販売法»
 
@@ -56,36 +55,26 @@ namespace «第三十条の二の四»
 
 /-! ## 事実 -/
 
-/-- 第一項: 包括信用購入あつせん業者がする行為。 -/
-@[provision "30_2_4/1"]
-inductive «解除等の行為» where
-  /-- 契約を解除する。 -/
-  | «契約の解除»
-  /-- 支払時期の到来していない支払分若しくは弁済金の支払を請求する。 -/
-  | «支払時期の到来していない支払分又は弁済金の支払の請求»
-  deriving Repr, DecidableEq
-
-/-- 第一項: 包括信用購入あつせん関係受領契約についてされる一の解除又は請求。 -/
-@[provision "30_2_4/1", entity]
+/-- 第一項: 包括信用購入あつせん関係受領契約についてされる一の解除又は請求（契約の解除と支払時期の到来して
+いない支払分若しくは弁済金の支払の請求は同じに扱われるので、その別は問わない。）。 -/
+@[provision "30_2_4/1", term "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求"
+    en "cancellation of the contract or claim for payment of installments or repayments not yet due", entity]
 structure «第三十条の二の四の解除等» where
   deriving Repr, DecidableEq
 
 end «第三十条の二の四»
 
 /-- 第一項・第二項の判断に必要な、包括信用購入あつせん関係受領契約、その解除又は請求、催告及び特約に関する事実。
-第三十条の二の三の受領契約の事実、第五条の催告と特約の事実、第四条の二の電磁的方法による提供の事実を拡張する。 -/
-@[provision "30_2_4/1", situation]
+第三十条の二の三の受領契約の事実、第五条の催告の事実、第四条の二の電磁的方法による提供の事実を拡張する。 -/
+@[provision "30_2_4", situation]
 structure «第三十条の二の四の事実» extends «包括信用購入あつせんに係る購入等の事実»,
-    «第五条».«第五条の書面による催告の事実», «第五条».«第五条の特約の事実»,
-    «第四条の二の電磁的方法による提供の事実» where
+    «第五条».«第五条の書面による催告の事実», «第四条の二の電磁的方法による提供の事実»,
+    «第五条».«第五条の特約の事実» where
   /-- その解除又は請求が係る包括信用購入あつせん関係受領契約。 -/
   «解除等に係る受領契約» :
     Ref «第三十条の二の四».«第三十条の二の四の解除等» → Ref «包括信用購入あつせん関係受領契約»
   /-- その解除又は請求をした者。 -/
   «受領契約の解除又は請求をした者» : Ref «第三十条の二の四».«第三十条の二の四の解除等» → Ref «民法».«人»
-  /-- 解除又は請求の別。 -/
-  «受領契約の解除又は請求の別» :
-    Ref «第三十条の二の四».«第三十条の二の四の解除等» → «第三十条の二の四».«解除等の行為»
   /-- 解除又は請求をした日。 -/
   «受領契約の解除又は請求をした日» : Ref «第三十条の二の四».«第三十条の二の四の解除等» → Date
   /-- 当該各号に定める支払分（第一号）又は弁済金（第二号）の支払の義務が履行されていないか（その解除又は請求に
@@ -106,14 +95,15 @@ structure «第三十条の二の四の事実» extends «包括信用購入あ�
     Ref «包括信用購入あつせん関係受領契約» → Bool
   /-- その特約が定められた包括信用購入あつせん関係受領契約。 -/
   «特約に係る受領契約» : Ref «第五条».«第五条の特約» → Ref «包括信用購入あつせん関係受領契約»
-  /-- 書面による催告を要しないときに、その解除等に電磁的方法による催告を要するとしているか。 -/
-  «電磁的方法による催告を要する» : Ref «第五条».«第五条の特約» → Bool
-attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の義務が履行されない" en "is a case where the obligation to pay the installment or repayment has not been performed"] «割賦販売法».«第三十条の二の四の事実».«支払分又は弁済金の支払の義務が履行されない»
-attribute [provision "30_2_4/1", term "解除又は請求の別" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求する" en "kind of act (cancellation of the contract or claim for payment)"] «割賦販売法».«第三十条の二の四の事実».«受領契約の解除又は請求の別»
-attribute [provision "30_2_4/1", term "解除又は請求をした日" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求する" en "date of the cancellation or claim"] «割賦販売法».«第三十条の二の四の事実».«受領契約の解除又は請求をした日»
-attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の遅滞を理由とする" paraphrase "支払分又は弁済金の支払の遅滞を理由として" en "is based on delay in paying the installment or repayment"] «割賦販売法».«第三十条の二の四の事実».«支払分又は弁済金の支払の遅滞を理由とする»
-attribute [provision "30_2_4/1", term "催告の方法" paraphrase "により催告し" en "method of the demand"] «割賦販売法».«第三十条の二の四の事実».«催告をした電磁的方法による提供»
-attribute [provision "30_2_4/1", term "電磁的方法による催告を要する" paraphrase "電磁的方法）により催告し" en "requires a demand by electronic or magnetic means"] «割賦販売法».«第三十条の二の四の事実».«電磁的方法による催告を要する»
+attribute [provision "30_2_4/1", term "購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "cases specified by ordinance as having no hindrance to the protection of the purchaser or service recipient (the contract is one)"] «割賦販売法».«第三十条の二の四の事実».«催告について購入者等の保護に支障を生ずることがない場合として府令で定める場合に該当する»
+attribute [provision "30_2_4/1", term "包括信用購入あつせん関係受領契約" en "the comprehensive credit purchase intermediation-related receipt contract (to which the cancellation or claim relates)"] «割賦販売法».«第三十条の二の四の事実».«解除等に係る受領契約»
+attribute [provision "30_2_4/1", term "包括信用購入あつせん業者" en "comprehensive credit purchase intermediary (who made the cancellation or claim)"] «割賦販売法».«第三十条の二の四の事実».«受領契約の解除又は請求をした者»
+attribute [provision "30_2_4/1", term "その期間内" en "within that period (date of the cancellation or claim, judged against the end of the period)"] «割賦販売法».«第三十条の二の四の事実».«受領契約の解除又は請求をした日»
+attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の義務が履行されない" en "the obligation to pay the installment or repayment is not performed"] «割賦販売法».«第三十条の二の四の事実».«支払分又は弁済金の支払の義務が履行されない»
+attribute [provision "30_2_4/1", term "支払分又は弁済金の支払の遅滞を理由として" en "on the grounds of delay in paying the installment or repayment"] «割賦販売法».«第三十条の二の四の事実».«支払分又は弁済金の支払の遅滞を理由とする»
+attribute [provision "30_2_4/1", term "その支払を書面（購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合にあつては、電磁的方法）により催告し" en "demanded the payment in writing (or by electronic or magnetic means in the cases specified by ordinance): the demands made under the contract"] «割賦販売法».«第三十条の二の四の事実».«受領契約についてした催告»
+attribute [provision "30_2_4/1", term "電磁的方法" en "electronic or magnetic means (the provision by which the demand was made)"] «割賦販売法».«第三十条の二の四の事実».«催告をした電磁的方法による提供»
+attribute [provision "30_2_4/2", term "特約" en "special agreement (the contract it belongs to)"] «割賦販売法».«第三十条の二の四の事実».«特約に係る受領契約»
 
 namespace «第三十条の二の四»
 
@@ -121,7 +111,7 @@ namespace «第三十条の二の四»
 
 /-- 第一項括弧書: 購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業
 省令・内閣府令で定める場合（府令が定める。）。 -/
-@[provision "30_2_4/1", term "購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の四第一項" en "case without hindrance to purchaser protection (Art. 30-2-4)" status "delegated"]
+@[provision "30_2_4/1", term "購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "cases specified by ordinance as having no hindrance to the protection of the purchaser or service recipient" status "delegated"]
 def «府令で定める場合» (w : «第三十条の二の四の事実») («受領契約» : Ref «包括信用購入あつせん関係受領契約») :
     Prop :=
   w.«催告について購入者等の保護に支障を生ずることがない場合として府令で定める場合に該当する» «受領契約» = true
@@ -132,7 +122,7 @@ instance (w : «第三十条の二の四の事実») (c : Ref «包括信用購�
 
 /-- 第一項第一号: 第二条第三項第一号に規定する包括信用購入あつせんに係る受領契約（前条第一項
 第二号の支払分の支払の義務について判断する。）。 -/
-@[provision "30_2_4/1/1"]
+@[provision "30_2_4/1/1", term "第二条第三項第一号に規定する包括信用購入あつせん" "前条第一項第二号の支払分" en "comprehensive credit purchase intermediation under Article 2(3)(i): installment under paragraph (1)(ii) of the preceding Article"]
 def «第一号» (w : «第三十条の二の四の事実») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «第二条第三項第一号に係る包括信用購入あつせん関係受領契約» w.«to包括信用購入あつせんに係る購入等の事実»
     «受領契約»
@@ -143,7 +133,7 @@ instance (w : «第三十条の二の四の事実») (c : Ref «包括信用購�
 
 /-- 第一項第二号: 第二条第三項第二号に規定する包括信用購入あつせんに係る受領契約（前条第三項
 第二号の弁済金の支払の義務について判断する。）。 -/
-@[provision "30_2_4/1/2"]
+@[provision "30_2_4/1/2", term "第二条第三項第二号に規定する包括信用購入あつせん" "前条第三項第二号の弁済金" en "comprehensive credit purchase intermediation under Article 2(3)(ii): repayment under paragraph (3)(ii) of the preceding Article"]
 def «第二号» (w : «第三十条の二の四の事実») («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «第二条第三項第二号に係る包括信用購入あつせん関係受領契約» w.«to包括信用購入あつせんに係る購入等の事実»
     «受領契約»
@@ -154,7 +144,7 @@ instance (w : «第三十条の二の四の事実») (c : Ref «包括信用購�
 
 /-- 第一項: 書面（購入者等の保護に支障を生ずることがない場合として府令で定める場合にあつては、
 電磁的方法）による催告である（受領契約 `c` についての催告 `m`）。 -/
-@[provision "30_2_4/1"]
+@[provision "30_2_4/1", term "書面（購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合にあつては、電磁的方法）により催告し" en "demand in writing (or, in the cases specified by ordinance, by electronic or magnetic means)"]
 def «書面等による催告» (w : «第三十条の二の四の事実») («受領契約» : Ref «包括信用購入あつせん関係受領契約»)
     («催告» : Ref «第五条».«第五条の書面による催告») : Prop :=
   match w.«催告をした電磁的方法による提供» «催告» with
@@ -168,7 +158,7 @@ instance (w : «第三十条の二の四の事実») (c : Ref «包括信用購�
 /-- 第一項: 二十日以上の相当な期間を定めてその支払を書面（又は電磁的方法）により催告し、その期間
 内にその義務が履行されない（その期間が経過した後に解除又は請求をする）とき。催告はその解除等が係る受領契約に
 ついてしたものに限る。 -/
-@[provision "30_2_4/1"]
+@[provision "30_2_4/1", term "二十日以上の相当な期間を定めてその支払を書面（購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合にあつては、電磁的方法）により催告し、その期間内にその義務が履行されないとき" en "where a demand was made in writing (or by electronic or magnetic means) setting a reasonable period of twenty days or more and the obligation was not performed within that period"]
 def «催告を経て期間内に履行されない» (w : «第三十条の二の四の事実»)
     («解除等» : Ref «第三十条の二の四の解除等») : Prop :=
   ∃ m ∈ w.«受領契約についてした催告» (w.«解除等に係る受領契約» «解除等»),
@@ -185,11 +175,11 @@ instance (w : «第三十条の二の四の事実») (a : Ref «第三十条の�
 あつせん関係受領契約（その者が受領する者であるもの）について当該各号に定める支払分又は弁済金の支払の義務が
 履行されない場合において、その支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない支払分若しくは
 弁済金の支払を請求する（第三十五条の三の六十第一項の適用除外に当たる受領契約を除く。）。 -/
-@[provision "30_2_4/1"]
+@[provision "30_2_4/1", term "包括信用購入あつせん業者は、包括信用購入あつせん関係受領契約であつて次の各号に掲げる包括信用購入あつせんに係るものについて当該各号に定める支払分又は弁済金の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面（購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合にあつては、電磁的方法）により催告し、その期間内にその義務が履行されないときでなければ、支払分又は弁済金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求" en "a comprehensive credit purchase intermediary cancels the contract or claims payments not yet due on the grounds of delay in payment, where the obligation under the contract is not performed"]
 def «遅滞を理由とする解除等» (w : «第三十条の二の四の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («解除等» : Ref «第三十条の二の四の解除等») : Prop :=
-  ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» w.«to包括信用購入あつせんに係る購入等の事実»
-      (w.«解除等に係る受領契約» «解除等») ∧
+  ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実»
+      (w.«受領契約に係る取引» (w.«解除等に係る受領契約» «解除等»)) ∧
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
   w.«受領契約の解除又は請求をした者» «解除等» = «包括信用購入あつせん業者» ∧
   «受領する者» w.«to包括信用購入あつせんに係る購入等の事実» (w.«解除等に係る受領契約» «解除等») =
@@ -208,7 +198,7 @@ instance (w : «第三十条の二の四の事実») (p : Ref «民法».«人»
 により催告し、その期間内にその義務が履行されないときでなければ、支払分又は弁済金の支払の遅滞を
 理由として、契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することが
 できない。その要件を欠く解除又は請求をする（禁止に当たる）。 -/
-@[provision "30_2_4/1", term "包括信用購入あつせん関係受領契約の解除等の制限" paraphrase "契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することができない" en "restriction on cancellation for default (comprehensive credit purchase intermediation)"]
+@[provision "30_2_4/1", term "包括信用購入あつせん業者は、包括信用購入あつせん関係受領契約であつて次の各号に掲げる包括信用購入あつせんに係るものについて当該各号に定める支払分又は弁済金の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面（購入者又は役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合にあつては、電磁的方法）により催告し、その期間内にその義務が履行されないときでなければ、支払分又は弁済金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない支払分若しくは弁済金の支払を請求することができない" en "a comprehensive credit purchase intermediary may not cancel the contract or claim payments not yet due on the grounds of delay unless it has demanded payment in writing setting a reasonable period of twenty days or more and the obligation was not performed within it"]
 def «第一項_することができない» (w : «第三十条の二の四の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («解除等» : Ref «第三十条の二の四の解除等») : Prop :=
   «遅滞を理由とする解除等» w «包括信用購入あつせん業者» «解除等» ∧ ¬ «催告を経て期間内に履行されない» w «解除等»
@@ -219,32 +209,24 @@ instance (w : «第三十条の二の四の事実») (p : Ref «民法».«人»
 
 /-! ## 第二項 -/
 
-/-- 第二項: 前項の規定に反する特約である。書面（府令で定める場合にあつては電磁的方法）による催告を
-要しないもの、催告の期間が二十日に満たないもの若しくは催告を要しないもの、又は期間内に履行された
-ときも解除等ができるもの。 -/
-@[provision "30_2_4/2"]
-def «前項の規定に反する特約» (w : «第三十条の二の四の事実») («特約» : Ref «第五条».«第五条の特約») : Prop :=
-  w.«遅滞を理由として解除等ができる旨の特約である» «特約» = true ∧
-  ((w.«書面による催告を要する» «特約» = false ∧
-      ¬ («府令で定める場合» w (w.«特約に係る受領契約» «特約») ∧
-        w.«電磁的方法による催告を要する» «特約» = true)) ∨
-    (match w.«催告の期間の日数» «特約» with
-      | none => True
-      | some n => n < 20) ∨
-    w.«期間内に履行されたときも解除等ができる» «特約» = true)
+/-- 第二項: 前項の規定に反する（特約が、遅滞を理由とする解除又は請求について、第一項の要件（書面（府令で定める場合に
+あつては電磁的方法）による催告、二十日以上の期間、期間内に履行されないこと）のいずれかを要しないとする。第五条第二項と
+同じ形。）。 -/
+@[provision "30_2_4/2", term "前項の規定に反する" en "contrary to the preceding paragraph"]
+def «前項の規定に反する» (w : «第三十条の二の四の事実») («特約» : Ref «第五条».«第五条の特約») : Prop :=
+  «第五条».«前項の規定に反する» w.«to第五条の特約の事実» «特約»
 
-instance (w : «第三十条の二の四の事実») (k : Ref «第五条».«第五条の特約») :
-    Decidable («前項の規定に反する特約» w k) := by
-  unfold «前項の規定に反する特約»; split <;> infer_instance
+instance (w : «第三十条の二の四の事実») (k : Ref «第五条».«第五条の特約») : Decidable («前項の規定に反する» w k) := by
+  unfold «前項の規定に反する»; infer_instance
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（各号に掲げる包括信用購入あつせんに係る包括信用
 購入あつせん関係受領契約の特約について）。第三十五条の三の六十第一項の適用除外に当たる受領契約を除く。 -/
-@[provision "30_2_4/2", term "第一項の規定に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to Art. 30-2-4(1)"]
+@[provision "30_2_4/2", term "前項の規定に反する特約は、無効とする" en "a special agreement contrary to the preceding paragraph is void"]
 def «第二項_無効» (w : «第三十条の二の四の事実») («特約» : Ref «第五条».«第五条の特約») : Prop :=
-  ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» w.«to包括信用購入あつせんに係る購入等の事実»
-      (w.«特約に係る受領契約» «特約») ∧
+  ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実»
+      (w.«受領契約に係る取引» (w.«特約に係る受領契約» «特約»)) ∧
   («第一号» w (w.«特約に係る受領契約» «特約») ∨ «第二号» w (w.«特約に係る受領契約» «特約»)) ∧
-  «前項の規定に反する特約» w «特約»
+  «前項の規定に反する» w «特約»
 
 instance (w : «第三十条の二の四の事実») (k : Ref «第五条».«第五条の特約») : Decidable («第二項_無効» w k) := by
   unfold «第二項_無効»; infer_instance

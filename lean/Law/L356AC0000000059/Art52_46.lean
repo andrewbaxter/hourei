@@ -19,7 +19,7 @@ import Law.L357M50000040010.Art34_55
   一覧の行為が業者の行為であるかを別に確かめていた。）。
 * 特定銀行代理業者が休日とする日はその者の事実（日の一覧）とする。「政令で定める日」（銀行法施行令第十六条の七
   第一項）は誰についての事実でもない値なので、第十五条と同じく規定の引数（政令で定める日の一覧
-  `«第五十二条の四十六第一項の政令で定める日の一覧»`）とし、一覧を読む委任事項の定義で問う。
+  `List Date`）とし、一覧を読む委任事項の定義で問う。
 * 第二項の内閣府令は銀行法施行規則第三十四条の五十五であり、その営業時間の規律を呼ぶ。同条は本条を import
   できないので、本条の定義の代わりに「特定銀行代理行為を行う」をその者の入力（`«特定銀行代理行為を行う»`）として
   プレースホルダー `«法第五十二条の四十六第一項の特定銀行代理業者»` を置いている。本条はその状況を拡張し、
@@ -45,17 +45,9 @@ structure «第五十二条の四十六の事実» extends «銀行法施行規�
   «第五十二条の四十六_内閣府令で定める預金である» : Ref «受け入れる金銭» → Bool
   /-- 第一項: その者が休日とする日（すべてを挙げる。）。 -/
   «第五十二条の四十六_休日とする日» : Ref «民法».«人» → List Date
-attribute [provision "52_46/1", term "契約の締結の代理である" paraphrase "預金の受入れを内容とする契約の締結の代理" en "is acting as agent for the conclusion of a contract"] «銀行法».«第五十二条の四十六の事実».«第五十二条の四十六_契約の締結の代理である»
-attribute [provision "52_46/1", term "休日とする日" paraphrase "の休日は" en "day designated as a holiday"] «銀行法».«第五十二条の四十六の事実».«第五十二条の四十六_休日とする日»
-
-/-- 第一項: 政令で定める日（銀行法施行令第十六条の七第一項: 同令第五条第一項各号に掲げる日）の一覧。委任事項で
-あり、誰についての事実でもない値として規定の引数とする。 -/
-@[provision "52_46/1"]
-structure «第五十二条の四十六第一項の政令で定める日の一覧» where
-  /-- 銀行法施行令第十六条の七第一項により特定銀行代理業者の休日として定められる日。 -/
-  «特定銀行代理業者の休日として政令で定める日» : List Date
-  deriving Repr, DecidableEq
-attribute [provision "52_46/1", term "政令で定める日" en "days specified by Cabinet Order"] «銀行法».«第五十二条の四十六第一項の政令で定める日の一覧».«特定銀行代理業者の休日として政令で定める日»
+attribute [provision "52_46/1", term "契約の締結の代理" en "agency for the conclusion of a contract"] «銀行法».«第五十二条の四十六の事実».«第五十二条の四十六_契約の締結の代理である»
+attribute [provision "52_46/1", term "内閣府令で定める預金" en "deposits specified by Cabinet Office Order"] «銀行法».«第五十二条の四十六の事実».«第五十二条の四十六_内閣府令で定める預金である»
+attribute [provision "52_46/1", term "休日" en "holidays"] «銀行法».«第五十二条の四十六の事実».«第五十二条の四十六_休日とする日»
 
 /-! ## 特定銀行代理行為・特定銀行代理業者 -/
 
@@ -70,7 +62,7 @@ instance (w : «第五十二条の四十六の事実») (m : Ref «受け入れ�
   unfold «第五十二条の四十六第一項_内閣府令で定める預金»; infer_instance
 
 /-- 第一項括弧書: 「特定銀行代理行為」とは、内閣府令で定める預金の受入れを内容とする契約の締結の代理をいう。 -/
-@[provision "52_46/1", term "特定銀行代理行為" en "specified bank agency act"]
+@[provision "52_46/1", term "特定銀行代理行為（内閣府令で定める預金の受入れを内容とする契約の締結の代理をいう。次条第一項において同じ。）" en "specified bank agency act (agency for the conclusion of a contract whose content is the acceptance of deposits specified by Cabinet Office Order; the same applies in paragraph (1) of the following Article)"]
 def «特定銀行代理行為» (w : «第五十二条の四十六の事実») (a : Ref «銀行代理行為») : Prop :=
   «預金等の受入れの代理又は媒介» w.«to銀行代理業の事実» a ∧
   «預金» w.«to金銭の受入れの事実» (w.«受入れの対象となる金銭» a) ∧
@@ -82,7 +74,7 @@ instance (w : «第五十二条の四十六の事実») (a : Ref «銀行代理�
 
 /-- 第一項括弧書: その者が特定銀行代理行為を行う（営業として行う銀行代理行為のうちに特定銀行代理行為に当たるもの
 がある。）。 -/
-@[provision "52_46/1"]
+@[provision "52_46/1", term "特定銀行代理行為（内閣府令で定める預金の受入れを内容とする契約の締結の代理をいう。次条第一項において同じ。）を行う" en "carries out specified bank agency acts"]
 def «第五十二条の四十六_特定銀行代理行為を行う» (w : «第五十二条の四十六の事実») (p : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«営業として行う代理又は媒介» p, «特定銀行代理行為» w a
 
@@ -91,7 +83,7 @@ instance (w : «第五十二条の四十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の四十六_特定銀行代理行為を行う»; infer_instance
 
 /-- 第一項括弧書: 「特定銀行代理業者」とは、特定銀行代理行為を行う銀行代理業者をいう。 -/
-@[provision "52_46/1", term "特定銀行代理業者" en "specified bank agent"]
+@[provision "52_46/1", term "特定銀行代理業者（特定銀行代理行為（内閣府令で定める預金の受入れを内容とする契約の締結の代理をいう。次条第一項において同じ。）を行う銀行代理業者をいう。次項及び同条において同じ。）" en "specified bank agent (a bank agent that carries out specified bank agency acts; the same applies in the following paragraph and that Article)"]
 def «特定銀行代理業者» (w : «第五十二条の四十六の事実») (p : Ref «民法».«人») : Prop :=
   «銀行代理業者» w.«to銀行代理業の事実» p ∧ «第五十二条の四十六_特定銀行代理行為を行う» w p
 
@@ -100,38 +92,39 @@ instance (w : «第五十二条の四十六の事実») (p : Ref «民法».«�
 
 /-! ## 第一項 休日 -/
 
-/-- 第一項: 日 d が政令で定める日（銀行法施行令第十六条の七第一項で定める。）である。一覧を入力とする。 -/
-@[provision "52_46/1", term "政令で定める日" context "特定銀行代理業者の休日"
+/-- 第一項: 日 d が政令で定める日（銀行法施行令第十六条の七第一項で定める。）である。政令で定める日の一覧 h は
+委任事項であり、誰についての事実でもない値として規定の引数とする。 -/
+@[provision "52_46/1", term "政令で定める日"
     en "days specified by Cabinet Order (holidays of a specified bank agent)" status "delegated"]
-def «第五十二条の四十六第一項_政令で定める日» (h : «第五十二条の四十六第一項の政令で定める日の一覧») (d : Date) :
+def «第五十二条の四十六第一項_政令で定める日» (h : List Date) (d : Date) :
     Prop :=
-  d ∈ h.«特定銀行代理業者の休日として政令で定める日»
+  d ∈ h
 
-instance (h : «第五十二条の四十六第一項の政令で定める日の一覧») (d : Date) :
+instance (h : List Date) (d : Date) :
     Decidable («第五十二条の四十六第一項_政令で定める日» h d) := by
   unfold «第五十二条の四十六第一項_政令で定める日»; infer_instance
 
 /-- 第一項: 日 d が日曜日その他政令で定める日である。 -/
-@[provision "52_46/1"]
-def «第五十二条の四十六第一項_日曜日その他政令で定める日» (h : «第五十二条の四十六第一項の政令で定める日の一覧»)
+@[provision "52_46/1", term "日曜日その他政令で定める日" en "Sundays and other days specified by Cabinet Order"]
+def «第五十二条の四十六第一項_日曜日その他政令で定める日» (h : List Date)
     (d : Date) : Prop :=
   d.weekday = 0 ∨ «第五十二条の四十六第一項_政令で定める日» h d
 
-instance (h : «第五十二条の四十六第一項の政令で定める日の一覧») (d : Date) :
+instance (h : List Date) (d : Date) :
     Decidable («第五十二条の四十六第一項_日曜日その他政令で定める日» h d) := by
   unfold «第五十二条の四十六第一項_日曜日その他政令で定める日»; infer_instance
 
 /-- 第一項: 特定銀行代理業者の休日は、日曜日その他政令で定める日に限る。特定銀行代理業者であるときは、その
 休日とする日がいずれも日曜日その他政令で定める日である。 -/
-@[provision "52_46/1", term "特定銀行代理業者の休日" paraphrase "の休日は、日曜日その他政令で定める日に限る" en "holidays of a specified bank agent"]
+@[provision "52_46/1", term "特定銀行代理業者（特定銀行代理行為（内閣府令で定める預金の受入れを内容とする契約の締結の代理をいう。次条第一項において同じ。）を行う銀行代理業者をいう。次項及び同条において同じ。）の休日は、日曜日その他政令で定める日に限る" en "the holidays of a specified bank agent are limited to Sundays and other days specified by Cabinet Order"]
 def «第五十二条の四十六第一項_休日が日曜日その他政令で定める日に限られている»
-    (h : «第五十二条の四十六第一項の政令で定める日の一覧») (w : «第五十二条の四十六の事実»)
+    (h : List Date) (w : «第五十二条の四十六の事実»)
     («特定銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«特定銀行代理業者» w «特定銀行代理業者» →
     ∀ d ∈ w.«第五十二条の四十六_休日とする日» «特定銀行代理業者»,
       «第五十二条の四十六第一項_日曜日その他政令で定める日» h d
 
-instance (h : «第五十二条の四十六第一項の政令で定める日の一覧») (w : «第五十二条の四十六の事実»)
+instance (h : List Date) (w : «第五十二条の四十六の事実»)
     (p : Ref «民法».«人») :
     Decidable («第五十二条の四十六第一項_休日が日曜日その他政令で定める日に限られている» h w p) := by
   unfold «第五十二条の四十六第一項_休日が日曜日その他政令で定める日に限られている»; infer_instance
@@ -141,7 +134,7 @@ instance (h : «第五十二条の四十六第一項の政令で定める日の�
 /-- 第二項: 特定銀行代理業者の営業時間は、金融取引の状況等を勘案して内閣府令（銀行法施行規則第三十四条の
 五十五）で定める。特定銀行代理業者であるときは、その営業所又は事務所の営業時間が同条の定めるところによる。
 同条の「特定銀行代理行為を行う」の入力は、本条の定義によるものに置き換える。 -/
-@[provision "52_46/2"]
+@[provision "52_46/2", term "特定銀行代理業者の営業時間は、金融取引の状況等を勘案して内閣府令で定める" en "the business hours of a specified bank agent are specified by Cabinet Office Order in consideration of the state of financial transactions, etc."]
 def «第五十二条の四十六第二項_営業時間が内閣府令で定めるところによる» (w : «第五十二条の四十六の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所又は事務所» : Ref «商法».«営業所») : Prop :=
   «銀行法».«特定銀行代理業者» w «特定銀行代理業者» →

@@ -40,7 +40,7 @@ import Law.L336AC0000000159.Art30_5_4
 * 第三十五条の三の六十第一項（適用除外）: 同項第二号〜第五号に当たるカード等の交付等（極度額の増額は、増額する
   カード等の交付等による。）には本条を適用しない（第三十条のヘッダ参照）。第一項〜第三項の義務の場合
   （`«認定業者が交付等又は増額をしようとする»`。第三十条の五の六も用いる。）を第三十条の
-  `«適用除外に当たる交付等又は増額»` で限定する。第四項の定期的な報告は個々の交付等に係らない。
+  第三十五条の三の六十の `«カード等の交付等に係る第一項の適用除外»`（増額は増額するカード等の交付等による。） で限定する。第四項の定期的な報告は個々の交付等に係らない。
 -/
 
 open Horei
@@ -54,13 +54,13 @@ namespace «第三十条の五の五»
 /-! ## 事実 -/
 
 /-- 第二項: 利用者支払可能見込額を算定するために必要な事項の一の調査。 -/
-@[provision "30_5_5/2", entity]
+@[provision "30_5_5/2", term "調査" en "investigation", entity]
 structure «算定のための調査» where
   deriving Repr, DecidableEq
 
 /-- 第三十条の五の五の判断に必要な、交付等又は増額のためにした算定・調査と報告に関する事実（前条の事実を拡張
 する。）。 -/
-@[provision "30_5_5/1", situation]
+@[provision "30_5_5", situation]
 structure «第三十条の五の五の事実» extends «第三十条の五の四の事実» where
   /-- 第一項・第三項: その交付等又は増額のためにした利用者支払可能見込額の算定（すべて）。 -/
   «第三十条の五の五_交付等又は増額のためにした算定» :
@@ -86,8 +86,16 @@ structure «第三十条の五の五の事実» extends «第三十条の五の�
   /-- 第四項: その業者が、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済
   産業省令で定める事項を経済産業大臣に報告しているか（時期・事項は委任事項）。 -/
   «第三十条の五の五_府令で定めるところにより定期的に報告している» : Ref «民法».«人» → Bool
-attribute [provision "30_5_5/2", term "調査をした日" paraphrase "利用者支払可能見込額を算定するために必要な事項の調査を行う" en "date of the investigation"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定のための調査をした日»
-attribute [provision "30_5_5/3", term "算定に関する記録を作成し、保存している" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "has prepared and keeps records of the calculation"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定に関する記録を作成し保存している»
+attribute [provision "30_5_5/1", term "算定" en "calculation (made for the issuance or increase)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_交付等又は増額のためにした算定»
+attribute [provision "30_5_5/2", term "利用者支払可能見込額を算定するために必要な事項の調査" en "investigation of matters necessary to calculate the user's estimated payable amount (made for the issuance or increase)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_交付等又は増額のためにした算定のための調査»
+attribute [provision "30_5_5/2", term "認定包括信用購入あつせん業者" en "certified comprehensive credit purchase intermediary (who conducts the investigation)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_調査をした者»
+attribute [provision "30_5_5/2", term "利用者" en "user (whom the investigation concerns)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_調査の対象»
+attribute [provision "30_5_5/2", term "行うとき" en "when conducting (date of the investigation)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定のための調査をした日»
+attribute [provision "30_5_5/2", term "使用" en "use (credit information used in the investigation)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定のための調査で使用した信用情報»
+attribute [provision "30_5_5/3", term "利用者支払可能見込額の算定に関する記録を作成し、これを保存" en "prepare records of the calculation of the user's estimated payable amount and keep them"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定に関する記録を作成し保存している»
+attribute [provision "30_5_5/1", term "当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "a case specified by ordinance as causing no hindrance to the protection of the user" status "delegated"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五第一項ただし書の場合に該当する»
+attribute [provision "30_5_5/3", term "経済産業省令・内閣府令で定めるところにより" en "as specified by ordinance (record keeping)" status "delegated"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定の記録の作成及び保存が府令で定めるところによる»
+attribute [provision "30_5_5/4", term "報告" en "report (made as specified by METI Order, periodically)" status "delegated"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_府令で定めるところにより定期的に報告している»
 
 /-! ## 第一項 -/
 
@@ -95,15 +103,17 @@ attribute [provision "30_5_5/3", term "算定に関する記録を作成し、�
 しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合
 （交付等又は増額の日に認定包括信用購入あつせん業者である。第三十五条の三の六十第一項の適用除外に当たるものを
 除く。）。 -/
-@[provision "30_5_5/1"]
+@[provision "30_5_5/1", term "包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合"
+    en "where it intends to issue or grant a card, etc. to a user for comprehensive credit purchase intermediation or to increase the credit limit of a card, etc. issued or granted to a user"]
 def «認定業者が交付等又は増額をしようとする» (w : «第三十条の五の五の事実»)
     («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Prop :=
-  ¬ «適用除外に当たる交付等又は増額» w.«to包括信用購入あつせんのカード等の交付等の事実» a ∧
+  ¬ «第三十五条の三の六十».«カード等の交付等に係る第一項の適用除外» w.«to第三章の適用除外に係る事実»
+    (w.«交付等又は増額に係るカード等の交付又は付与» a) ∧
   «割賦販売法».«認定包括信用購入あつせん業者»
-    («交付等又は増額の日» w.«to包括信用購入あつせんのカード等の交付等の事実» a) w.«to第三十条の五の四の事実»
+    («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a) w.«to第三十条の五の四の事実»
     «認定包括信用購入あつせん業者» ∧
-  «包括信用購入あつせんをするため交付等又は増額をしようとする» w.«to包括信用購入あつせんのカード等の交付等の事実»
+  «包括信用購入あつせんをするため交付等又は増額をしようとする» w.«toカード等の交付等又は極度額の増額の事実»
     «認定包括信用購入あつせん業者» «利用者» a
 
 instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
@@ -112,7 +122,7 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "30_5_5/1", term "当該利用者の保護に支障を生ずることがない場合" context "第三十条の五の五第一項" en "cases with no hindrance to user protection (Art. 30-5-5(1))" status "delegated"]
+@[provision "30_5_5/1", term "ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the user (Art. 30-5-5(1))" status "delegated"]
 def «第一項ただし書» (w : «第三十条の五の五の事実») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   w.«第三十条の五の五第一項ただし書の場合に該当する» a = true
 
@@ -121,7 +131,7 @@ instance (w : «第三十条の五の五の事実») (a : Ref «カード等の�
   unfold «第一項ただし書»; infer_instance
 
 /-- その交付等又は増額のために、業者がその利用者についてした算定。 -/
-@[provision "30_5_5/1"]
+@[provision "30_5_5/1", term "利用者支払可能見込額を算定" en "calculate the user's estimated payable amount"]
 def «業者が利用者についてした算定» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») («算定» : Ref «利用者支払可能見込額の算定») : Prop :=
   «算定» ∈ w.«第三十条の五の五_交付等又は増額のためにした算定» a ∧
@@ -136,13 +146,14 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 同項第一号の方法により利用者支払可能見込額を算定しなければならない。ただし、当該利用者の保護に支障を生ずることが
 ない場合として経済産業省令・内閣府令で定める場合は、この限りでない（業者が負い、特定の者に対して負うものでは
 ない。）。 -/
-@[provision "30_5_5/1", term "利用者支払可能見込額の算定" en "calculation of the user's estimated payable amount"]
+@[provision "30_5_5/1", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合には、その交付若しくは付与又はその増額に先立つて、前条第一項の認定に係る同項第一号の方法により利用者支払可能見込額を算定しなければならない"
+    en "a certified comprehensive credit purchase intermediary that intends to issue or grant a card, etc. or to increase a credit limit must, before doing so, calculate the user's estimated payable amount by the method under the certification"]
 def «第一項の算定義務» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «認定業者が交付等又は増額をしようとする» w «認定包括信用購入あつせん業者» «利用者» a ∧ ¬ «第一項ただし書» w a then
     some { obligor := .person «認定包括信用購入あつせん業者»
            owedTo := .none
-           deadline := .inAdvanceOf («交付等又は増額の日» w.«to包括信用購入あつせんのカード等の交付等の事実» a) }
+           deadline := .inAdvanceOf («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a) }
   else none
 
 /-- 第一項の義務を満たす: 交付等又は増額に先立つて、業者がその利用者について、認定に係る方法により算定した。 -/
@@ -162,7 +173,7 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 /-! ## 第二項 -/
 
 /-- その交付等又は増額のために、業者がその利用者についてした算定のための調査。 -/
-@[provision "30_5_5/2"]
+@[provision "30_5_5/2", term "利用者支払可能見込額を算定するために必要な事項の調査を行うときは" en "when it conducts an investigation of matters necessary to calculate the user's estimated payable amount"]
 def «業者が利用者についてした調査» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») («調査» : Ref «算定のための調査») : Prop :=
   «調査» ∈ w.«第三十条の五の五_交付等又は増額のためにした算定のための調査» a ∧
@@ -176,7 +187,8 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 /-- 第二項: 認定包括信用購入あつせん業者は、利用者支払可能見込額を算定するために必要な事項の調査を行うときは、
 指定信用情報機関が保有する特定信用情報を使用しなければならない（その交付等又は増額のためその利用者について調査を
 したとき。期限は交付等又は増額の日まで）。 -/
-@[provision "30_5_5/2", term "利用者支払可能見込額の調査における特定信用情報の使用" paraphrase "指定信用情報機関が保有する特定信用情報を使用しなければならない" en "use of specified credit information in investigating the user's estimated payable amount"]
+@[provision "30_5_5/2", term "認定包括信用購入あつせん業者は、利用者支払可能見込額を算定するために必要な事項の調査を行うときは、指定信用情報機関が保有する特定信用情報を使用しなければならない"
+    en "a certified comprehensive credit purchase intermediary investigating matters necessary to calculate the user's estimated payable amount must use specified credit information held by a designated credit information agency"]
 def «第二項の使用義務» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «認定業者が交付等又は増額をしようとする» w «認定包括信用購入あつせん業者» «利用者» a ∧
@@ -184,7 +196,7 @@ def «第二項の使用義務» (w : «第三十条の五の五の事実») («
         «業者が利用者についてした調査» w «認定包括信用購入あつせん業者» «利用者» a s then
     some { obligor := .person «認定包括信用購入あつせん業者»
            owedTo := .none
-           deadline := .inAdvanceOf («交付等又は増額の日» w.«to包括信用購入あつせんのカード等の交付等の事実» a) }
+           deadline := .inAdvanceOf («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a) }
   else none
 
 /-- 第二項の義務を満たす: 業者がその利用者についてしたそれぞれの調査において、調査をした日に指定信用情報機関である者
@@ -210,7 +222,8 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 /-- 第三項: 認定包括信用購入あつせん業者は、カード等を利用者に交付し若しくは付与した場合又は極度額を増額した場合
 には、経済産業省令・内閣府令で定めるところにより、利用者支払可能見込額の算定に関する記録を作成し、これを保存しな
 ければならない（期限の定めがない。）。 -/
-@[provision "30_5_5/3", term "利用者支払可能見込額の算定に関する記録の作成及び保存" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "keeping records of the calculation of the user's estimated payable amount"]
+@[provision "30_5_5/3", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合には、経済産業省令・内閣府令で定めるところにより、利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない"
+    en "a certified comprehensive credit purchase intermediary that has issued or granted a card, etc. or increased a credit limit must, as specified by ordinance, prepare and keep records of the calculation of the user's estimated payable amount"]
 def «第三項の記録義務» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «認定業者が交付等又は増額をしようとする» w «認定包括信用購入あつせん業者» «利用者» a ∧
@@ -219,7 +232,7 @@ def «第三項の記録義務» (w : «第三十条の五の五の事実») («
   else none
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（委任事項）。 -/
-@[provision "30_5_5/3", term "経済産業省令・内閣府令で定めるところにより" context "利用者支払可能見込額の算定に関する記録"
+@[provision "30_5_5/3", term "経済産業省令・内閣府令で定めるところにより"
     en "as specified by ordinance (records of calculation)" status "delegated"]
 def «府令で定めるところによる記録» (w : «第三十条の五の五の事実») («算定» : Ref «利用者支払可能見込額の算定») : Prop :=
   w.«第三十条の五の五_算定の記録の作成及び保存が府令で定めるところによる» «算定» = true
@@ -245,23 +258,15 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 /-! ## 第四項 -/
 
 /-- 第四項: 利用者支払可能見込額の算定の実績等の報告を受ける経済産業大臣の権限。 -/
-@[provision "30_5_5/4", term "算定の実績等の報告を受ける権限" paraphrase "経済産業大臣に報告しなければならない"
-    en "authority to receive reports on the calculation of the user's estimated payable amount"]
+@[provision "30_5_5/4", term "経済産業大臣に報告"
+    en "report to the Minister of Economy, Trade and Industry (authority to receive the report)"]
 def «第四項の報告の受理の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十条の五の五第四項の報告の受理"
-
-/-- 第四項: 経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める
-事項を報告する（時期・事項は委任事項）。 -/
-@[provision "30_5_5/4", term "利用者支払可能見込額の算定の実績その他経済産業省令で定める事項の定期的な報告" paraphrase "定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない" en "periodic report on calculation results and matters specified by METI Order" status "delegated"]
-def «府令で定める定期的な報告» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
-  w.«第三十条の五の五_府令で定めるところにより定期的に報告している» «認定包括信用購入あつせん業者» = true
-
-instance (w : «第三十条の五の五の事実») (p : Ref «民法».«人») : Decidable («府令で定める定期的な報告» w p) := by
-  unfold «府令で定める定期的な報告»; infer_instance
 
 /-- 第四項: 認定包括信用購入あつせん業者は、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の
 算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない（報告を受ける権限を行使する行政
 機関に対して。基準日に認定包括信用購入あつせん業者であるときの継続的な義務）。 -/
-@[provision "30_5_5/4", term "利用者支払可能見込額の算定の実績の報告" paraphrase "利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない" en "report on the calculation of the user's estimated payable amount"]
+@[provision "30_5_5/4", term "認定包括信用購入あつせん業者は、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない"
+    en "a certified comprehensive credit purchase intermediary must report periodically to the Minister, as specified by METI Order, the results of calculating the user's estimated payable amount and other matters specified by METI Order"]
 def «第四項の報告義務» («基準日» : Date) (w : «第三十条の五の五の事実»)
     («認定包括信用購入あつせん業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«認定包括信用購入あつせん業者» «基準日» w.«to第三十条の五の四の事実» «認定包括信用購入あつせん業者» then
@@ -271,12 +276,13 @@ def «第四項の報告義務» («基準日» : Date) (w : «第三十条の�
            deadline := .continuing }
   else none
 
-/-- 第四項の義務を満たす。 -/
+/-- 第四項の義務を満たす: 経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済
+産業省令で定める事項を経済産業大臣に報告している（時期・事項は委任事項）。 -/
 @[provision "30_5_5/4"]
 def «第四項の報告義務を満たす» («基準日» : Date) (w : «第三十条の五の五の事実»)
     («認定包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第四項の報告義務» «基準日» w «認定包括信用購入あつせん業者»).toList,
-    «府令で定める定期的な報告» w «認定包括信用購入あつせん業者»
+    w.«第三十条の五の五_府令で定めるところにより定期的に報告している» «認定包括信用購入あつせん業者» = true
 
 instance («基準日» : Date) (w : «第三十条の五の五の事実») (p : Ref «民法».«人») :
     Decidable («第四項の報告義務を満たす» «基準日» w p) := by

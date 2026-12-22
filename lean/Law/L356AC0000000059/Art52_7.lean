@@ -41,8 +41,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 権限 -/
 
 /-- 第一項: 提出書類を提出した銀行議決権大量保有者に対し、参考となるべき報告又は資料の提出を求める権限。 -/
-@[provision "52_7/1", term "報告又は資料の提出を求める" context "銀行議決権大量保有者"
-    paraphrase "報告又は資料の提出を求めることができる"
+@[provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料の提出を求めることができる"
     en "authority to request reports or materials from a large-volume holder of bank voting rights"]
 def «第五十二条の七の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の七の報告又は資料の提出の求め"
@@ -50,16 +49,18 @@ def «第五十二条の七の報告又は資料の提出の求めの権限» : 
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が求める報告又は資料の提出の別。 -/
-@[provision "52_7/1"]
+@[provision "52_7/1", term "報告又は資料" en "report or materials"]
 inductive «第五十二条の七_求めるものの別» where
   /-- 報告。 -/
   | «第五十二条の七_報告»
   /-- 資料の提出。 -/
   | «第五十二条の七_資料の提出»
   deriving Repr, DecidableEq
+attribute [provision "52_7/1", term "報告" en "report"] «銀行法».«第五十二条の七_求めるものの別».«第五十二条の七_報告»
+attribute [provision "52_7/1", term "資料" en "materials"] «銀行法».«第五十二条の七_求めるものの別».«第五十二条の七_資料の提出»
 
 /-- 第一項: 内閣総理大臣がする一の報告又は資料の提出の求め。 -/
-@[provision "52_7/1", entity]
+@[provision "52_7/1", term "提出を求め" en "a request for submission", entity]
 structure «第五十二条の七の報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
@@ -79,15 +80,16 @@ structure «第五十二条の七の事実» extends «第五十二条の六の�
   参考となるべきものであるか。 -/
   «第五十二条の七_記載すべき事項等に関し参考となるべきものである» :
     Ref «第五十二条の七の報告又は資料の提出の求め» → Bool
-attribute [provision "52_7/1", term "当該提出書類" paraphrase "当該提出書類を提出した" en "submitted document concerned"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めに係る提出書類»
-attribute [provision "52_7/1", term "求める報告又は資料の別" paraphrase "報告又は資料の提出を求める" en "type of item requested (report or materials)"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めるもの»
-attribute [provision "52_7/1", term "疑いがあると認めた" actor "内閣総理大臣" paraphrase "疑いがあると認める" en "has suspected a material false statement or omission"] «銀行法».«第五十二条の七の事実».«第五十二条の七_虚偽記載又は記載の欠落の疑いがあると認めた»
+attribute [provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料" en "reports or materials useful as reference on matters to be stated in the document or facts necessary to avoid misunderstanding" status "open"] «銀行法».«第五十二条の七の事実».«第五十二条の七_記載すべき事項等に関し参考となるべきものである»
+attribute [provision "52_7/1", term "当該提出書類" en "submitted document concerned"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めに係る提出書類»
+attribute [provision "52_7/1", term "報告又は資料" en "report or materials (which is requested)"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めるもの»
+attribute [provision "52_7/1", term "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認める" actor "内閣総理大臣" en "suspects a false statement on a material matter or an omission of a material matter or of a material fact necessary to avoid misunderstanding in a submitted document" status "open"] «銀行法».«第五十二条の七の事実».«第五十二条の七_虚偽記載又は記載の欠落の疑いがあると認めた»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは
 誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき（評価を要する概念）。 -/
-@[provision "52_7/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認める" context "報告徴求" paraphrase "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認める" en "suspects a material false statement or omission in a submitted document" status "open"]
+@[provision "52_7/1", term "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認める" en "suspects a false statement on a material matter or an omission of a material matter or of a material fact necessary to avoid misunderstanding in a submitted document" status "open"]
 def «第五十二条の七第一項_虚偽記載等の疑いがあると認める» (w : «第五十二条の七の事実»)
     («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
   w.«第五十二条の七_虚偽記載又は記載の欠落の疑いがあると認めた» «提出書類» = true
@@ -97,7 +99,7 @@ instance (w : «第五十二条の七の事実») (d : Ref «第五十二条の�
   unfold «第五十二条の七第一項_虚偽記載等の疑いがあると認める»; infer_instance
 
 /-- 第一項: その者が、この状況のいずれかの銀行又は銀行持株会社について銀行議決権大量保有者である。 -/
-@[provision "52_7/1"]
+@[provision "52_7/1", term "銀行議決権大量保有者" en "large-volume holder of bank voting rights"]
 def «第五十二条の七_銀行議決権大量保有者である» (w : «第五十二条の七の事実»)
     («銀行議決権大量保有者» : Ref «民法».«人») : Prop :=
   ∃ c ∈ w.«この状況の人»,
@@ -108,7 +110,7 @@ instance (w : «第五十二条の七の事実») (p : Ref «民法».«人») :
   unfold «第五十二条の七_銀行議決権大量保有者である»; infer_instance
 
 /-- 第一項: 求めを受ける者が、当該提出書類（提出された提出書類）を提出した銀行議決権大量保有者である。 -/
-@[provision "52_7/1"]
+@[provision "52_7/1", term "当該提出書類を提出した銀行議決権大量保有者" en "the large-volume holder of bank voting rights who submitted the document"]
 def «第五十二条の七第一項の相手方» (w : «第五十二条の七の事実»)
     («銀行議決権大量保有者» : Ref «民法».«人») («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
   «銀行法».«提出書類» w.«to第五十二条の六の事実» «提出書類» ∧
@@ -121,7 +123,7 @@ instance (w : «第五十二条の七の事実») (p : Ref «民法».«人») (
 
 /-- 第一項: 求める報告又は資料が、当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に
 関し参考となるべきものである（評価を要する概念）。 -/
-@[provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料" en "reports or materials useful as reference on matters to be stated" status "open"]
+@[provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料" en "reports or materials useful as reference on matters to be stated in the document or facts necessary to avoid misunderstanding" status "open"]
 def «第五十二条の七第一項_参考となるべき報告又は資料» (w : «第五十二条の七の事実»)
     («求め» : Ref «第五十二条の七の報告又は資料の提出の求め») : Prop :=
   w.«第五十二条の七_記載すべき事項等に関し参考となるべきものである» «求め» = true
@@ -134,7 +136,7 @@ instance (w : «第五十二条の七の事実») (r : Ref «第五十二条の�
 重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるときは、
 当該提出書類を提出した銀行議決権大量保有者に対し、当該提出書類に記載すべき事項又は誤解を生じさせない
 ために必要な事実に関し参考となるべき報告又は資料の提出を求めることができる。 -/
-@[provision "52_7/1", term "銀行議決権大量保有者に対する報告又は資料の提出の求め" paraphrase "報告又は資料の提出を求めることができる" en "request for reports or materials from large-volume holders of bank voting rights"]
+@[provision "52_7/1", term "内閣総理大臣は、提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるときは、当該提出書類を提出した銀行議決権大量保有者に対し、当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料の提出を求めることができる" en "when the Prime Minister suspects a material false statement or omission in a submitted document, the Prime Minister may request the large-volume holder who submitted it to submit reports or materials useful as reference"]
 def «第五十二条の七第一項_報告又は資料の提出を求めることができる» (w : «第五十二条の七の事実»)
     («銀行議決権大量保有者» : Ref «民法».«人») («求め» : Ref «第五十二条の七の報告又は資料の提出の求め») : Prop :=
   «第五十二条の七第一項_虚偽記載等の疑いがあると認める» w (w.«第五十二条の七_求めに係る提出書類» «求め») ∧
@@ -147,7 +149,7 @@ instance (w : «第五十二条の七の事実») (p : Ref «民法».«人») (
 
 /-- 第一項・第五十九条: 銀行議決権大量保有者に対する報告又は資料の提出の求めをする行政機関（内閣総理大臣の
 権限を、第五十九条の委任により行う行政機関）。 -/
-@[provision "52_7/1"]
+@[provision "52_7/1", term "内閣総理大臣" en "the Prime Minister (or the agency exercising the power under Article 59)"]
 def «第五十二条の七の求めをする行政機関» (w : «第五十二条の七の事実») («銀行議決権大量保有者» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の七の報告又は資料の提出の求めの権限»

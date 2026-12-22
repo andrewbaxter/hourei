@@ -46,7 +46,7 @@ import Law.L357M50000040010.Art34_24
 * 報告書を分けて作成した書類は列挙 `«第十八条_書類»`（中間業務報告書では「中間」を冠したもの）の一覧、別紙様式
   （e-Gov に本文データがない。）は作成した様式の列挙で、報告書の事実として問う。
 * 提出の期間（三月）は本条の定数とする。提出は行政機関への提出であるから、期間の末日が行政機関の休日（令第十五条の
-  二）に当たるときは翌開庁日まで延びる（行政機関の休日に関する法律第二条。期間内の行政機関の休日は第三十四条の二十四の `«第三十四条の二十四_行政機関の休日»`）。国民の祝日の一覧は誰についての事実でも
+  二）に当たるときは翌開庁日まで延びる（行政機関の休日に関する法律第二条。期間内の行政機関の休日は令第十五条の二の `«銀行法施行令».«第十五条の二_行政機関の休日»`）。国民の祝日の一覧は誰についての事実でも
   ないので規定の引数 `h` とする（旧符号化は本条の事実の欄であつた。）。
 * 報告書を受理する行政機関: 報告書の受理（法第十九条第一項及び第二項の規定による書類の受理）は令第十七条の二第一項
   第五号の長官権限（`«第十九条の報告書の受理の権限»`）であり、その一の行使は令第十七条の二の実体
@@ -79,8 +79,11 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
+/-! ## 事実 -/
+
 /-- 第一項〜第四項: 報告書を分けて作成する書類（中間業務報告書では「中間」を冠したもの）。 -/
-@[provision "18/1"]
+@[provision "18/2", term "事業概況書、貸借対照表、損益計算書、株主資本等変動計算書及びキャッシュ・フロー計算書"
+    en "business overview, balance sheet, profit and loss statement, statement of changes in net assets and cash flow statement"]
 inductive «第十八条_書類» where
   /-- （中間）事業概況書。 -/
   | «事業概況書»
@@ -95,9 +98,15 @@ inductive «第十八条_書類» where
   /-- （中間）連結財務諸表。 -/
   | «連結財務諸表»
   deriving Repr, DecidableEq
+attribute [provision "18/2", term "事業概況書" en "business overview"] «銀行法施行規則».«第十八条_書類».«事業概況書»
+attribute [provision "18/2", term "貸借対照表" en "balance sheet"] «銀行法施行規則».«第十八条_書類».«貸借対照表»
+attribute [provision "18/2", term "損益計算書" en "profit and loss statement"] «銀行法施行規則».«第十八条_書類».«損益計算書»
+attribute [provision "18/2", term "株主資本等変動計算書" en "statement of changes in shareholders' equity, etc."] «銀行法施行規則».«第十八条_書類».«株主資本等変動計算書»
+attribute [provision "18/2", term "キャッシュ・フロー計算書" en "cash flow statement"] «銀行法施行規則».«第十八条_書類».«キャッシュ・フロー計算書»
+attribute [provision "18/4", term "連結財務諸表" en "consolidated financial statements"] «銀行法施行規則».«第十八条_書類».«連結財務諸表»
 
-/-- 第一項〜第四項: 報告書を作成した様式。 -/
-@[provision "18/1"]
+/-- 第一項〜第四項: 報告書を作成する様式（別紙様式。e-Gov に本文データがない。）。 -/
+@[provision "18/1", term "別紙様式" en "annexed form"]
 inductive «第十八条_別紙様式» where
   /-- 別紙様式第一号。 -/
   | «別紙様式第一号»
@@ -119,15 +128,23 @@ inductive «第十八条_別紙様式» where
   | «別紙様式第五号»
   /-- 別紙様式第五号の二。 -/
   | «別紙様式第五号の二»
-  /-- その他の様式。 -/
-  | «その他の様式»
   deriving Repr, DecidableEq
+attribute [provision "18/1", term "別紙様式第一号" en "Annexed Form No. 1"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第一号»
+attribute [provision "18/1", term "別紙様式第一号の二" en "Annexed Form No. 1-2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第一号の二»
+attribute [provision "18/1", term "別紙様式第二号" en "Annexed Form No. 2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第二号»
+attribute [provision "18/1", term "別紙様式第二号の二" en "Annexed Form No. 2-2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第二号の二»
+attribute [provision "18/2", term "別紙様式第三号" en "Annexed Form No. 3"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第三号»
+attribute [provision "18/2", term "別紙様式第三号の二" en "Annexed Form No. 3-2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第三号の二»
+attribute [provision "18/2", term "別紙様式第四号" en "Annexed Form No. 4"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第四号»
+attribute [provision "18/2", term "別紙様式第四号の二" en "Annexed Form No. 4-2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第四号の二»
+attribute [provision "18/3", term "別紙様式第五号" en "Annexed Form No. 5"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第五号»
+attribute [provision "18/4", term "別紙様式第五号の二" en "Annexed Form No. 5-2"] «銀行法施行規則».«第十八条_別紙様式».«別紙様式第五号の二»
 
 /-- 第十八条: 銀行（外国銀行支店を含む。）の中間業務報告書・業務報告書（法第十九条の報告書）の作成・提出・提出の
 延期に関する事実（報告書ごと）。第十四条の事実（外国銀行支店・特定取引勘定）、令第十七条の二の事実（報告書の受理の
 委任）、令第九条の法第十九条の事実（報告書と外国銀行支店の事業年度）、延期の承認の事実と金融庁長官等の事実を
 拡張する。 -/
-@[provision "18/1", situation]
+@[provision "18", situation]
 structure «第十八条の事実» extends «第十四条の事実», «銀行法施行令».«第十七条の二の事実»,
     «銀行法施行令».«第九条の第十九条の事実», «第三十四条の二十四_延期の承認の事実», «金融庁長官等の事実» where
   /-- 第一項: その中間業務報告書が、事業年度開始の日から当該事業年度の九月三十日（外国銀行支店にあつては中間事業年度
@@ -138,8 +155,8 @@ structure «第十八条の事実» extends «第十四条の事実», «銀行�
   «第十八条_第三項の中間業務報告書が九月三十日までの間の状況についてのものである» : Ref «第十九条の報告書» → Bool
   /-- その報告書を分けて作成した書類の一覧。 -/
   «第十八条_分けて作成した書類» : Ref «第十九条の報告書» → List «第十八条_書類»
-  /-- その報告書を作成した様式。 -/
-  «第十八条_作成した様式» : Ref «第十九条の報告書» → «第十八条_別紙様式»
+  /-- その報告書をその別紙様式により作成したか。 -/
+  «第十八条_作成した様式» : Ref «第十九条の報告書» → «第十八条_別紙様式» → Bool
   /-- その報告書を提出した先の行政機関（提出した場合に限り問う。）。 -/
   «第十八条_報告書を提出した先» : Ref «第十九条の報告書» → Ref «国家行政組織法».«行政機関»
   /-- その報告書の受理（法第十九条第一項又は第二項の規定による書類の受理という長官権限の一の行使。令第十七条の二の
@@ -153,17 +170,21 @@ structure «第十八条の事実» extends «第十四条の事実», «銀行�
   «第十八条_延期の承認申請書» : Ref «第十九条の報告書» → List (Ref «第三十四条の二十四第四項の承認申請書»)
   /-- 第五項: その報告書の提出について受けた延期の承認（受けていなければ none）。 -/
   «第十八条_受けた延期の承認» : Ref «第十九条の報告書» → Option (Ref «第三十四条の二十四第三項の延期の承認»)
-attribute [provision "18/1", term "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について作成された" paraphrase "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について" en "has been prepared on the status of business and property from the start of the business year to September 30 of that year"] «銀行法施行規則».«第十八条の事実».«第十八条_第一項の中間業務報告書が九月三十日までの間の状況についてのものである»
-attribute [provision "18/3", term "事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその子会社等の業務及び財産の状況について作成された" paraphrase "事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその子会社等" en "has been prepared on the status of business and property of the bank and its subsidiaries, etc. from the start of the business year to September 30 of that year"] «銀行法施行規則».«第十八条の事実».«第十八条_第三項の中間業務報告書が九月三十日までの間の状況についてのものである»
-attribute [provision "18/1", term "分けて作成した書類" actor "銀行" paraphrase "中間事業概況書、中間貸借対照表、中間損益計算書、中間株主資本等変動計算書及び中間キャッシュ・フロー計算書" en "documents prepared separately"] «銀行法施行規則».«第十八条の事実».«第十八条_分けて作成した書類»
-attribute [provision "18/1", term "作成した様式" actor "銀行" paraphrase "別紙様式第一号" en "form in which the report was prepared"] «銀行法施行規則».«第十八条の事実».«第十八条_作成した様式»
-attribute [provision "18/1", term "報告書を提出した先" actor "銀行" paraphrase "金融庁長官等に提出" en "authority to which the report was submitted"] «銀行法施行規則».«第十八条の事実».«第十八条_報告書を提出した先»
+attribute [provision "18/1", term "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について" en "on the status of business and property from the start of the business year to September 30 of that year"] «銀行法施行規則».«第十八条の事実».«第十八条_第一項の中間業務報告書が九月三十日までの間の状況についてのものである»
+attribute [provision "18/3", term "事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。以下この章、次章及び第三十五条第一項において同じ。）の業務及び財産の状況について" en "on the status of business and property of the bank and its subsidiaries, etc. (subsidiaries, etc. as prescribed in Article 14-2(ii) of the Act; the same applies hereinafter in this Chapter, the next Chapter and Article 35(1)) from the start of the business year to September 30 of that year"] «銀行法施行規則».«第十八条の事実».«第十八条_第三項の中間業務報告書が九月三十日までの間の状況についてのものである»
+attribute [provision "18/1", term "中間事業概況書、中間貸借対照表、中間損益計算書、中間株主資本等変動計算書及び中間キャッシュ・フロー計算書（外国銀行支店にあつては中間事業概況書、中間貸借対照表及び中間損益計算書）に分けて" actor "銀行" en "divided into the interim business overview, interim balance sheet, interim profit and loss statement, interim statement of changes in shareholders' equity, etc. and interim cash flow statement (for a foreign bank branch, the interim business overview, interim balance sheet and interim profit and loss statement)"] «銀行法施行規則».«第十八条の事実».«第十八条_分けて作成した書類»
+attribute [provision "18/1", term "別紙様式第一号（特定取引勘定設置銀行にあつては別紙様式第一号の二、外国銀行支店にあつては別紙様式第二号（特定取引勘定届出外国銀行支店にあつては別紙様式第二号の二））により作成し" actor "銀行" en "prepared by Annexed Form No. 1 (No. 1-2 for a bank with a specified transaction account; No. 2 for a foreign bank branch (No. 2-2 for a foreign bank branch that has notified a specified transaction account))"] «銀行法施行規則».«第十八条の事実».«第十八条_作成した様式»
+attribute [provision "18/1", term "金融庁長官等に提出" actor "銀行" en "submit to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第十八条の事実».«第十八条_報告書を提出した先»
+attribute [provision "18/5", term "当該報告書を受理する" en "receives the said report"] «銀行法施行規則».«第十八条の事実».«第十八条_報告書の受理»
+attribute [provision "18/5", term "やむを得ない理由により前各項に規定する期間内に中間業務報告書又は業務報告書の提出をすることができない" actor "銀行" en "is unable, for an unavoidable reason, to submit the interim business report or business report within the period prescribed in the preceding paragraphs"] «銀行法施行規則».«第十八条の事実».«第十八条_やむを得ない理由により期間内に提出をすることができない»
 attribute [provision "18/6", term "前項の規定による承認を受けようとする" actor "銀行" en "seeks approval for postponement of submission"] «銀行法施行規則».«第十八条の事実».«第十八条_延期の承認を受けようとする»
+attribute [provision "18/6", term "承認申請書" actor "銀行" en "application for approval"] «銀行法施行規則».«第十八条の事実».«第十八条_延期の承認申請書»
+attribute [provision "18/5", term "承認を受け" actor "銀行" en "obtain the approval"] «銀行法施行規則».«第十八条の事実».«第十八条_受けた延期の承認»
 
 /-! ## 共通 -/
 
 /-- 第一項・第二項括弧書: 作成する者が外国銀行支店（法第四十七条第二項）である（第十四条の判断による。）。 -/
-@[provision "18/1", term "作成する者の区分" paraphrase "外国銀行支店にあつては" en "category of the preparer"]
+@[provision "18/1", term "外国銀行支店" en "foreign bank branch"]
 def «第十八条_外国銀行支店» (w : «第十八条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «第十四条_外国銀行支店である» w.«to第十四条の事実» «銀行»
 
@@ -171,8 +192,10 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») : Decidabl
   unfold «第十八条_外国銀行支店»; infer_instance
 
 /-- 第一項・第二項括弧書: 作成する者が特定取引勘定設置銀行（第十三条の六の三）又は特定取引勘定届出外国銀行支店
-（第十四条）である（第十四条の `«第十四条_特定取引勘定を設けた者»` による。）。 -/
-@[provision "18/1"]
+（第十四条）である（第十四条の `«第十四条_特定取引勘定を設けた者»` による。外国銀行支店であるかと合わせて二者を
+区別する。）。 -/
+@[provision "18/1", term "特定取引勘定設置銀行"
+    en "bank with a specified transaction account (with a foreign bank branch, one that has notified it)"]
 def «第十八条_特定取引勘定設置銀行等» (w : «第十八条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «第十四条_特定取引勘定を設けた者» w.«to第十四条の事実» «銀行»
 
@@ -180,35 +203,15 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») : Decidabl
   unfold «第十八条_特定取引勘定設置銀行等»; infer_instance
 
 /-- 第五項: 銀行（法第二条の銀行、又は法第四十七条第二項により一の銀行とみなされる外国銀行支店）である。 -/
-@[provision "18/5"]
+@[provision "18/5", term "銀行" en "bank"]
 def «第十八条_銀行» (w : «第十八条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∨ «第十八条_外国銀行支店» w «銀行»
 
 instance (w : «第十八条の事実») (p : Ref «民法».«人») : Decidable («第十八条_銀行» w p) := by
   unfold «第十八条_銀行»; infer_instance
 
-/-- 各項: その報告書について法第十九条の提出義務（第一項・第二項は同条第一項、第三項・第四項は同条第二項）。外国銀行
-支店にあつては、その外国銀行について令第九条により読み替えた法第十九条第一項により、同条第二項は適用されない
-（法第四十七条第二項ただし書）。 -/
-@[provision "18/1"]
-def «第十八条_法第十九条の提出義務» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
-    («報告書» : Ref «第十九条の報告書») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  match «外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «銀行», w.«第十九条_報告書の種類» «報告書» with
-  | f :: _, .«中間業務報告書» =>
-    «銀行法施行令».«第九条_第十九条_中間業務報告書の提出義務» w.«to第九条の第十九条の事実» f «報告書»
-  | f :: _, .«業務報告書» =>
-    «銀行法施行令».«第九条_第十九条_業務報告書の提出義務» w.«to第九条の第十九条の事実» f «報告書»
-  | _ :: _, .«連結した中間業務報告書» => none
-  | _ :: _, .«連結した業務報告書» => none
-  | [], .«中間業務報告書» => «第十九条第一項の中間業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
-  | [], .«業務報告書» => «第十九条第一項の業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
-  | [], .«連結した中間業務報告書» =>
-    «第十九条第二項の連結した中間業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
-  | [], .«連結した業務報告書» =>
-    «第十九条第二項の連結した業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
-
 /-- 第一項〜第四項: 提出の期間（当該期間又は事業年度の経過後三月以内）。 -/
-@[provision "18/1", term "経過後三月以内" context "銀行の業務報告書等"
+@[provision "18/1", term "経過後三月以内"
     en "within three months after the period (bank business reports)"]
 def «第十八条_提出期間» : Period := .months 3
 
@@ -220,10 +223,11 @@ def «第十八条_事業年度開始の日» (w : «第十八条の事実») (�
   if «第十八条_外国銀行支店» w «銀行» then w.«第九条_外国銀行支店の事業年度の開始の日» «報告書»
   else «銀行の事業年度の初日» (w.«当該事業年度の四月一日の属する年» «報告書»)
 
-/-- 第一項・第三項: 事業年度開始の日から当該事業年度の九月三十日までの間の末日（九月三十日。外国銀行支店にあつては
-令第九条により読み替えた法第十九条第一項の中間事業年度の末日、すなわち事業年度の開始の日から同日以後六月を経過した
-日の前日）。第二項・第四項: 事業年度の末日（銀行は法第十七条、外国銀行支店は令第九条の事実）。報告書の種類による。 -/
-@[provision "18/1"]
+/-- 第一項・第三項: 当該期間（事業年度開始の日から当該事業年度の九月三十日までの間）の末日（九月三十日。外国銀行支店
+にあつては令第九条により読み替えた法第十九条第一項の中間事業年度の末日、すなわち事業年度の開始の日から同日以後六月を
+経過した日の前日）。第二項・第四項: 事業年度の末日（銀行は法第十七条、外国銀行支店は令第九条の事実）。報告書の種類に
+よる。 -/
+@[provision "18/1", term "当該期間" en "the said period (its last day; for business reports, the business year)"]
 def «第十八条_期間の末日» (w : «第十八条の事実») («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Date :=
   if «第十八条_外国銀行支店» w «銀行» then
     match w.«第十九条_報告書の種類» «報告書» with
@@ -236,18 +240,18 @@ def «第十八条_期間の末日» (w : «第十八条の事実») («銀行»
       «第十九条の中間事業年度の末日» w.«to第十九条の業務報告書等の事実» «報告書»
     | .«業務報告書» | .«連結した業務報告書» => «銀行の事業年度の末日» (w.«当該事業年度の四月一日の属する年» «報告書»)
 
-/-- 第一項〜第四項: 延期がなければ提出の期限となる日（期間の経過後三月の末日。行政機関の休日に当たるときはその翌日
-以後の最初の休日でない日）。 -/
-@[provision "18/1"]
+/-- 第五項: 前各項に規定する期間の最終日（延期がなければ提出の期限となる日。期間の経過後三月の末日が行政機関の休日に
+当たるときはその翌日以後の最初の休日でない日）。 -/
+@[provision "18/5", term "前各項に規定する期間" en "the period prescribed in the preceding paragraphs (its last day)"]
 def «第十八条_期間内の最終日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Date :=
   let e := Period.lastDay («第十八条_期間の末日» w «銀行» «報告書») «第十八条_提出期間»
-  Date.rollForward e («第三十四条の二十四_行政機関の休日» h e) true
+  Date.rollForward e (((List.range 40).map e.addDays).filter («銀行法施行令».«第十五条の二_行政機関の休日» h ·)) true
 
 /-! ## 報告書を受理する行政機関（令第十七条の二） -/
 
 /-- 第五項（令第十七条の二第一項第五号）: その報告書の受理の行使が、当該銀行に係る法第十九条の書類の受理である。 -/
-@[provision "18/5"]
+@[provision "18/5", term "当該報告書を受理する" en "receives the said report"]
 def «第十八条_当該報告書の受理である» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Prop :=
   w.«第十七条の二_行使する長官権限» (w.«第十八条_報告書の受理» «報告書») = «第十九条の報告書の受理の権限» ∧
@@ -265,33 +269,24 @@ def «第十八条_本店の所在地を管轄する財務局長等» (w : «第
     Option (Ref «国家行政組織法».«行政機関») :=
   «銀行法施行令».«第十七条の二第一項_本店の所在地を管轄する財務局長等» w.«to第十七条の二の事実» «銀行»
 
-/-- 第五項（令第十七条の二第四項）: 当該銀行に係る報告書の受理が、金融庁長官の指定する長官権限である。 -/
-@[provision "18/5", term "当該報告書の受理が金融庁長官の指定するものである" paraphrase "当該報告書を受理する場合"
-    en "is a case where the receipt of the report is one designated by the Commissioner of the Financial Services Agency"]
-def «第十八条_受理が金融庁長官の指定するものである» (w : «第十八条の事実») («銀行» : Ref «民法».«人») : Prop :=
-  w.«第十七条の二_金融庁長官の指定するものである» «第十九条の報告書の受理の権限» «銀行» = true
-
-instance (w : «第十八条の事実») (p : Ref «民法».«人») :
-    Decidable («第十八条_受理が金融庁長官の指定するものである» w p) := by
-  unfold «第十八条_受理が金融庁長官の指定するものである»; infer_instance
-
-/-- 第五項: 令第十七条の二の規定により当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内に
-ある場合にあつては、福岡財務支局長）が当該報告書を受理する場合はその者、そうでなければ金融庁長官（報告書を受理する
-行政機関。第一項〜第四項・第六項の提出先、第五項の承認をする者、第七項の審査をする者）。 -/
-@[provision "18/5", term "財務局長又は福岡財務支局長が当該報告書を受理する"
-    paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する"
-    en "the report is received by the Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau"]
+/-- 第五項: 金融庁長官（令第十七条の二の規定により当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の
+管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）。
+報告書を受理する行政機関であり、第五項の承認をする者、第一項〜第四項・第六項の提出先（金融庁長官等）、第七項の審査を
+する者である。 -/
+@[provision "18/5", term "金融庁長官（令第十七条の二の規定により当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）"
+    en "the Commissioner of the Financial Services Agency (or, where under Article 17-2 of the Order the Director-General of the Local Finance Bureau having jurisdiction over the location of the bank's head office (the Director-General of the Fukuoka Local Finance Branch Bureau where that location is within its jurisdiction) receives the report, that Director-General)"]
 def «第十八条_報告書を受理する行政機関» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Ref «国家行政組織法».«行政機関» :=
   if «第十八条_当該報告書の受理である» w «銀行» «報告書» then
     match «銀行法施行令».«第十七条の二第一項_委任を受けた財務局長等» w.«to第十七条の二の事実»
-        w.«to子会社の範囲に関する事実» (w.«第十八条_報告書の受理» «報告書») with
+        w.«to第十六条の二の事実» (w.«第十八条_報告書の受理» «報告書») with
     | some o => o
     | none => «金融庁設置法».«金融庁長官»
   else «金融庁設置法».«金融庁長官»
 
-/-- 報告書を期限 d 内に金融庁長官等に提出した。 -/
-@[provision "18/1"]
+/-- 第一項〜第四項: 報告書を期限 d 内に金融庁長官等に提出した。 -/
+@[provision "18/1", term "当該期間経過後三月以内に金融庁長官等に提出" actor "銀行"
+    en "submitted to the Commissioner of the Financial Services Agency, etc. within three months after the said period"]
 def «第十八条_期限内に金融庁長官等に提出した» (w : «第十八条の事実») («報告書» : Ref «第十九条の報告書»)
     (d : Deadline) : Prop :=
   (∃ f ∈ (w.«第十九条の報告書を内閣総理大臣に提出した日» «報告書»).toList, d.metBy f false = true) ∧
@@ -304,7 +299,7 @@ instance (w : «第十八条の事実») (r : Ref «第十九条の報告書») 
 /-! ## 第五項 延期 -/
 
 /-- 第五項: やむを得ない理由により前各項に規定する期間内にその報告書の提出をすることができない（判断を要する。）。 -/
-@[provision "18/5", term "やむを得ない理由" context "銀行の業務報告書等の提出の延期"
+@[provision "18/5", term "やむを得ない理由"
     en "unavoidable reason (postponement of bank business reports)" status "open"]
 def «第十八条第五項_やむを得ない理由» (w : «第十八条の事実») («報告書» : Ref «第十九条の報告書») : Prop :=
   w.«第十八条_やむを得ない理由により期間内に提出をすることができない» «報告書» = true
@@ -312,24 +307,18 @@ def «第十八条第五項_やむを得ない理由» (w : «第十八条の事
 instance (w : «第十八条の事実») (r : Ref «第十九条の報告書») : Decidable («第十八条第五項_やむを得ない理由» w r) := by
   unfold «第十八条第五項_やむを得ない理由»; infer_instance
 
-/-- 第五項: 延期の承認をする者。金融庁長官（令第十七条の二の規定により当該銀行の本店の所在地を管轄する財務局長
-（福岡財務支局の管轄区域内にあつては福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務
-支局長）。 -/
-@[provision "18/5"]
-def «第十八条第五項_承認をする者» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
-    («報告書» : Ref «第十九条の報告書») : Ref «国家行政組織法».«行政機関» :=
-  «第十八条_報告書を受理する行政機関» w «銀行» «報告書»
-
 /-- 第五項: 銀行は、やむを得ない理由により前各項に規定する期間内に報告書の提出をすることができない場合には、あらかじめ
-承認をする者の承認を受けて、当該提出を延期することができる。延期することができるときは、承認された延期後の期日。 -/
-@[provision "18/5", term "業務報告書等の提出の延期" context "銀行" paraphrase "当該提出を延期することができる" en "postponement of submission of business reports"]
+報告書を受理する行政機関の承認を受けて、当該提出を延期することができる。延期することができるときは、承認された延期後の
+期日。 -/
+@[provision "18/5", term "銀行は、やむを得ない理由により前各項に規定する期間内に中間業務報告書又は業務報告書の提出をすることができない場合には、あらかじめ金融庁長官（令第十七条の二の規定により当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受けて、当該提出を延期することができる"
+    en "a bank that is unable, for an unavoidable reason, to submit the interim business report or business report within the period prescribed in the preceding paragraphs may, with the prior approval of the Commissioner of the Financial Services Agency (or the Director-General receiving the report), postpone the submission"]
 def «第十八条第五項_延期後の期日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Option Date :=
   if «第十八条_銀行» w «銀行» ∧ w.«業務報告書を作成する者» «報告書» = «銀行» ∧
       «第十八条第五項_やむを得ない理由» w «報告書» then
     match w.«第十八条_受けた延期の承認» «報告書» with
     | some a =>
-      if w.«第三十四条の二十四_延期の承認をした者» a = «第十八条第五項_承認をする者» w «銀行» «報告書» ∧
+      if w.«第三十四条の二十四_延期の承認をした者» a = «第十八条_報告書を受理する行政機関» w «銀行» «報告書» ∧
           w.«第三十四条の二十四_延期の承認を受けた日» a ≤ «第十八条_期間内の最終日» h w «銀行» «報告書» then
         some (w.«第三十四条の二十四_承認された延期後の期日» a)
       else none
@@ -338,63 +327,34 @@ def «第十八条第五項_延期後の期日» (h : «銀行法施行令».«�
 
 /-! ## 提出期日 -/
 
-/-- 第一項〜第四項（第五項の延期を含む。）: 報告書の提出の期限。延期の承認を受けたときは延期後の期日まで、そうでなければ
-期間の経過後三月以内（行政機関の休日による繰延べ後の日まで）。 -/
-@[provision "18/1"]
-def «第十八条_提出の期限» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
-    («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Deadline :=
-  match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
-  | some e => .onOrBefore e
-  | none => .between ((«第十八条_期間の末日» w «銀行» «報告書»).addDays 1) («第十八条_期間内の最終日» h w «銀行» «報告書»)
-
-/-- 第一項〜第四項: 提出期日（提出の期限の最終日）。 -/
-@[provision "18/1", term "提出期日" context "銀行の業務報告書等" paraphrase "三月以内に金融庁長官等に提出" en "submission deadline for the bank's business reports", defines part «銀行法».«第十九条の報告書の提出期日»]
+/-- 第一項〜第四項: 提出期日（当該期間又は事業年度の経過後三月以内の最終日。第五項の延期の承認を受けたときは延期後の
+期日）。 -/
+@[provision "18/1", term "当該期間経過後三月以内" en "within three months after the said period (submission deadline)", defines part «銀行法».«第十九条の報告書の提出期日»]
 def «第十八条_提出期日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Date :=
   match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
   | some e => e
   | none => «第十八条_期間内の最終日» h w «銀行» «報告書»
 
-/-- 第一項〜第四項: 報告書を提出する義務（銀行が、報告書を受理する行政機関に対して、提出の期限までに）。法第十九条の
-提出義務が生じるときに生じる。 -/
-@[provision "18/1"]
-def «第十八条_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
-    («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if («第十八条_法第十九条の提出義務» w «銀行» «報告書»).isSome = true then
-    some { obligor := .person «銀行»
-           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
-           deadline := «第十八条_提出の期限» h w «銀行» «報告書» }
-  else none
-
 /-! ## 第一項〜第四項 作成 -/
-
-/-- 分けて作成すべき書類をすべて分けて作成した。 -/
-@[provision "18/1"]
-def «第十八条_書類に分けて作成した» (w : «第十八条の事実») («報告書» : Ref «第十九条の報告書»)
-    («書類» : List «第十八条_書類») : Prop :=
-  ∀ s ∈ «書類», s ∈ w.«第十八条_分けて作成した書類» «報告書»
-
-instance (w : «第十八条の事実») (r : Ref «第十九条の報告書») (l : List «第十八条_書類») :
-    Decidable («第十八条_書類に分けて作成した» w r l) := by
-  unfold «第十八条_書類に分けて作成した»; infer_instance
 
 /-- 第一項: 分けて作成すべき書類（中間事業概況書、中間貸借対照表、中間損益計算書、中間株主資本等変動計算書及び中間
 キャッシュ・フロー計算書。外国銀行支店にあつては中間事業概況書、中間貸借対照表及び中間損益計算書）と様式（別紙様式
 第一号。特定取引勘定設置銀行は第一号の二、外国銀行支店は第二号、特定取引勘定届出外国銀行支店は第二号の二）。 -/
-@[provision "18/1", term "中間業務報告書の作成" context "銀行" paraphrase "法第十九条第一項の規定による中間業務報告書" en "preparation of the interim business report"]
+@[provision "18/1", term "事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について、中間事業概況書、中間貸借対照表、中間損益計算書、中間株主資本等変動計算書及び中間キャッシュ・フロー計算書（外国銀行支店にあつては中間事業概況書、中間貸借対照表及び中間損益計算書）に分けて、別紙様式第一号（特定取引勘定設置銀行にあつては別紙様式第一号の二、外国銀行支店にあつては別紙様式第二号（特定取引勘定届出外国銀行支店にあつては別紙様式第二号の二））により作成し" actor "銀行"
+    en "prepared on the status of business and property from the start of the business year to September 30, divided into the prescribed interim documents, by the prescribed annexed form", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
 def «第十八条第一項_作成の要件を満たす» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Prop :=
   w.«第十八条_第一項の中間業務報告書が九月三十日までの間の状況についてのものである» «報告書» = true ∧
   (if «第十八条_外国銀行支店» w «銀行» then
-    «第十八条_書類に分けて作成した» w «報告書» [.«事業概況書», .«貸借対照表», .«損益計算書»] ∧
-    w.«第十八条_作成した様式» «報告書» =
-      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第二号の二» else .«別紙様式第二号»)
+    (∀ s ∈ [.«事業概況書», .«貸借対照表», .«損益計算書»], s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+    w.«第十八条_作成した様式» «報告書»
+      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第二号の二» else .«別紙様式第二号») = true
   else
-    «第十八条_書類に分けて作成した» w «報告書»
-      [.«事業概況書», .«貸借対照表», .«損益計算書», .«株主資本等変動計算書», .«キャッシュ・フロー計算書»] ∧
-    w.«第十八条_作成した様式» «報告書» =
-      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第一号の二» else .«別紙様式第一号»))
+    (∀ s ∈ [.«事業概況書», .«貸借対照表», .«損益計算書», .«株主資本等変動計算書», .«キャッシュ・フロー計算書»],
+      s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+    w.«第十八条_作成した様式» «報告書»
+      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第一号の二» else .«別紙様式第一号»)) = true
 
 instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref «第十九条の報告書») :
     Decidable («第十八条第一項_作成の要件を満たす» w p r) := by
@@ -403,18 +363,19 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref �
 /-- 第二項: 分けて作成すべき書類（事業概況書、貸借対照表、損益計算書、株主資本等変動計算書及びキャッシュ・フロー計算書。
 外国銀行支店にあつては事業概況書、貸借対照表及び損益計算書）と様式（別紙様式第三号。特定取引勘定設置銀行は第三号の二、
 外国銀行支店は第四号、特定取引勘定届出外国銀行支店は第四号の二）。 -/
-@[provision "18/2", term "業務報告書の作成" context "銀行" paraphrase "法第十九条第一項の規定による業務報告書" en "preparation of the business report"]
+@[provision "18/2", term "事業概況書、貸借対照表、損益計算書、株主資本等変動計算書及びキャッシュ・フロー計算書（外国銀行支店にあつては事業概況書、貸借対照表及び損益計算書）に分けて、別紙様式第三号（特定取引勘定設置銀行にあつては別紙様式第三号の二、外国銀行支店にあつては別紙様式第四号（特定取引勘定届出外国銀行支店にあつては別紙様式第四号の二））により作成し" actor "銀行"
+    en "prepared divided into the prescribed documents by the prescribed annexed form", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
 def «第十八条第二項_作成の要件を満たす» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Prop :=
   if «第十八条_外国銀行支店» w «銀行» then
-    «第十八条_書類に分けて作成した» w «報告書» [.«事業概況書», .«貸借対照表», .«損益計算書»] ∧
-    w.«第十八条_作成した様式» «報告書» =
-      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第四号の二» else .«別紙様式第四号»)
+    (∀ s ∈ [.«事業概況書», .«貸借対照表», .«損益計算書»], s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+    w.«第十八条_作成した様式» «報告書»
+      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第四号の二» else .«別紙様式第四号») = true
   else
-    «第十八条_書類に分けて作成した» w «報告書»
-      [.«事業概況書», .«貸借対照表», .«損益計算書», .«株主資本等変動計算書», .«キャッシュ・フロー計算書»] ∧
-    w.«第十八条_作成した様式» «報告書» =
-      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第三号の二» else .«別紙様式第三号»)
+    (∀ s ∈ [.«事業概況書», .«貸借対照表», .«損益計算書», .«株主資本等変動計算書», .«キャッシュ・フロー計算書»],
+      s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+    w.«第十八条_作成した様式» «報告書»
+      (if «第十八条_特定取引勘定設置銀行等» w «銀行» then .«別紙様式第三号の二» else .«別紙様式第三号») = true
 
 instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref «第十九条の報告書») :
     Decidable («第十八条第二項_作成の要件を満たす» w p r) := by
@@ -423,85 +384,156 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref �
 /-- 第三項: 法第十九条第二項の中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその
 子会社等（法第十四条の二第二号）の業務及び財産の状況について、中間事業概況書及び中間連結財務諸表に分けて、別紙様式
 第五号により作成する。 -/
-@[provision "18/3", term "連結した中間業務報告書の作成" context "銀行" paraphrase "法第十九条第二項の規定による中間業務報告書" en "preparation of the consolidated interim business report"]
+@[provision "18/3", term "事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。以下この章、次章及び第三十五条第一項において同じ。）の業務及び財産の状況について、中間事業概況書及び中間連結財務諸表に分けて、別紙様式第五号により作成し" actor "銀行"
+    en "prepared on the status of business and property of the bank and its subsidiaries, etc. from the start of the business year to September 30, divided into an interim business overview and interim consolidated financial statements, by Annexed Form No. 5", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
 def «第十八条第三項_作成の要件を満たす» (w : «第十八条の事実») («報告書» : Ref «第十九条の報告書») : Prop :=
   w.«第十八条_第三項の中間業務報告書が九月三十日までの間の状況についてのものである» «報告書» = true ∧
-  «第十八条_書類に分けて作成した» w «報告書» [.«事業概況書», .«連結財務諸表»] ∧
-  w.«第十八条_作成した様式» «報告書» = .«別紙様式第五号»
+  (∀ s ∈ [.«事業概況書», .«連結財務諸表»], s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+  w.«第十八条_作成した様式» «報告書» .«別紙様式第五号» = true
 
 instance (w : «第十八条の事実») (r : Ref «第十九条の報告書») : Decidable («第十八条第三項_作成の要件を満たす» w r) := by
   unfold «第十八条第三項_作成の要件を満たす»; infer_instance
 
 /-- 第四項: 法第十九条第二項の業務報告書は、事業概況書及び連結財務諸表に分けて、別紙様式第五号の二により作成する。 -/
-@[provision "18/4", term "連結した業務報告書の作成" context "銀行" paraphrase "法第十九条第二項の規定による業務報告書" en "preparation of the consolidated business report"]
+@[provision "18/4", term "事業概況書及び連結財務諸表に分けて、別紙様式第五号の二により作成し" actor "銀行"
+    en "prepared divided into a business overview and consolidated financial statements, by Annexed Form No. 5-2", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
 def «第十八条第四項_作成の要件を満たす» (w : «第十八条の事実») («報告書» : Ref «第十九条の報告書») : Prop :=
-  «第十八条_書類に分けて作成した» w «報告書» [.«事業概況書», .«連結財務諸表»] ∧
-  w.«第十八条_作成した様式» «報告書» = .«別紙様式第五号の二»
+  (∀ s ∈ [.«事業概況書», .«連結財務諸表»], s ∈ w.«第十八条_分けて作成した書類» «報告書») ∧
+  w.«第十八条_作成した様式» «報告書» .«別紙様式第五号の二» = true
 
 instance (w : «第十八条の事実») (r : Ref «第十九条の報告書») : Decidable («第十八条第四項_作成の要件を満たす» w r) := by
   unfold «第十八条第四項_作成の要件を満たす»; infer_instance
 
-/-- 第一項〜第四項: 報告書の種類に応じた作成の要件を満たす（法第十九条第三項の記載事項）。 -/
-@[provision "18/1", defines part «銀行法».«第十九条の報告書の記載事項を記載している»]
-def «第十八条_作成の要件を満たす» (w : «第十八条の事実») («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
-    Prop :=
-  match w.«第十九条_報告書の種類» «報告書» with
-  | .«中間業務報告書» => «第十八条第一項_作成の要件を満たす» w «銀行» «報告書»
-  | .«業務報告書» => «第十八条第二項_作成の要件を満たす» w «銀行» «報告書»
-  | .«連結した中間業務報告書» => «第十八条第三項_作成の要件を満たす» w «報告書»
-  | .«連結した業務報告書» => «第十八条第四項_作成の要件を満たす» w «報告書»
+/-! ## 第一項〜第四項 提出義務
 
-instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref «第十九条の報告書») :
-    Decidable («第十八条_作成の要件を満たす» w p r) := by
-  unfold «第十八条_作成の要件を満たす»; split <;> infer_instance
-
-/-! ## 第一項〜第四項 提出義務 -/
+各項の義務は、法第十九条の対応する提出義務（第一項・第二項は同条第一項、第三項・第四項は同条第二項。外国銀行支店に
+あつては、その外国銀行について令第九条により読み替えた法第十九条第一項により、同条第二項は適用されない（法第四十七条
+第二項ただし書）。）が生じるときに、銀行が報告書を受理する行政機関に対して負う。期限は、延期の承認を受けたときは延期後の
+期日まで、そうでなければ期間の経過後三月以内（行政機関の休日による繰延べ後の日まで）。 -/
 
 /-- 第一項: 法第十九条第一項の中間業務報告書を作成し、当該期間経過後三月以内に金融庁長官等に提出しなければならない。 -/
-@[provision "18/1", term "中間業務報告書の提出" context "銀行" paraphrase "当該期間経過後三月以内に金融庁長官等に提出しなければならない" en "submission of the interim business report"]
+@[provision "18/1", term "法第十九条第一項の規定による中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について、中間事業概況書、中間貸借対照表、中間損益計算書、中間株主資本等変動計算書及び中間キャッシュ・フロー計算書（外国銀行支店にあつては中間事業概況書、中間貸借対照表及び中間損益計算書）に分けて、別紙様式第一号（特定取引勘定設置銀行にあつては別紙様式第一号の二、外国銀行支店にあつては別紙様式第二号（特定取引勘定届出外国銀行支店にあつては別紙様式第二号の二））により作成し、当該期間経過後三月以内に金融庁長官等に提出しなければならない" actor "銀行"
+    en "the interim business report under Article 19(1) of the Act must be prepared as prescribed and submitted to the Commissioner of the Financial Services Agency, etc. within three months after the said period"]
 def «第十八条第一項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十九条_報告書の種類» «報告書» = .«中間業務報告書» then «第十八条_提出義務» h w «銀行» «報告書» else none
+  let «法第十九条の義務» := match «外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «銀行» with
+    | f :: _ => «銀行法施行令».«第九条_第十九条_中間業務報告書の提出義務» w.«to第九条の第十九条の事実» f «報告書»
+    | [] => «第十九条第一項の中間業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
+  if w.«第十九条_報告書の種類» «報告書» = .«中間業務報告書» ∧ «法第十九条の義務».isSome = true then
+    some { obligor := .person «銀行»
+           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
+           deadline := match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
+             | some e => .onOrBefore e
+             | none => .between ((«第十八条_期間の末日» w «銀行» «報告書»).addDays 1)
+                 («第十八条_期間内の最終日» h w «銀行» «報告書») }
+  else none
 
 /-- 第二項: 法第十九条第一項の業務報告書を作成し、事業年度経過後三月以内に金融庁長官等に提出しなければならない。 -/
-@[provision "18/2", term "業務報告書の提出" context "銀行" en "submission of the business report (bank)"]
+@[provision "18/2", term "法第十九条第一項の規定による業務報告書は、事業概況書、貸借対照表、損益計算書、株主資本等変動計算書及びキャッシュ・フロー計算書（外国銀行支店にあつては事業概況書、貸借対照表及び損益計算書）に分けて、別紙様式第三号（特定取引勘定設置銀行にあつては別紙様式第三号の二、外国銀行支店にあつては別紙様式第四号（特定取引勘定届出外国銀行支店にあつては別紙様式第四号の二））により作成し、事業年度経過後三月以内に金融庁長官等に提出しなければならない" actor "銀行"
+    en "the business report under Article 19(1) of the Act must be prepared as prescribed and submitted to the Commissioner of the Financial Services Agency, etc. within three months after the end of the business year"]
 def «第十八条第二項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十九条_報告書の種類» «報告書» = .«業務報告書» then «第十八条_提出義務» h w «銀行» «報告書» else none
+  let «法第十九条の義務» := match «外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «銀行» with
+    | f :: _ => «銀行法施行令».«第九条_第十九条_業務報告書の提出義務» w.«to第九条の第十九条の事実» f «報告書»
+    | [] => «第十九条第一項の業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
+  if w.«第十九条_報告書の種類» «報告書» = .«業務報告書» ∧ «法第十九条の義務».isSome = true then
+    some { obligor := .person «銀行»
+           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
+           deadline := match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
+             | some e => .onOrBefore e
+             | none => .between ((«第十八条_期間の末日» w «銀行» «報告書»).addDays 1)
+                 («第十八条_期間内の最終日» h w «銀行» «報告書») }
+  else none
 
-/-- 第三項: 法第十九条第二項の中間業務報告書を作成し、当該期間経過後三月以内に金融庁長官等に提出しなければならない。 -/
-@[provision "18/3", term "連結した中間業務報告書の提出" context "銀行" paraphrase "当該期間経過後三月以内に金融庁長官等に提出しなければならない" en "submission of the consolidated interim business report"]
+/-- 第三項: 法第十九条第二項の中間業務報告書を作成し、当該期間経過後三月以内に金融庁長官等に提出しなければならない
+（外国銀行支店には法第十九条第二項が適用されない。）。 -/
+@[provision "18/3", term "法第十九条第二項の規定による中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。以下この章、次章及び第三十五条第一項において同じ。）の業務及び財産の状況について、中間事業概況書及び中間連結財務諸表に分けて、別紙様式第五号により作成し、当該期間経過後三月以内に金融庁長官等に提出しなければならない" actor "銀行"
+    en "the interim business report under Article 19(2) of the Act must be prepared as prescribed and submitted to the Commissioner of the Financial Services Agency, etc. within three months after the said period"]
 def «第十八条第三項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十九条_報告書の種類» «報告書» = .«連結した中間業務報告書» then «第十八条_提出義務» h w «銀行» «報告書»
+  let «法第十九条の義務» := match «外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «銀行» with
+    | _ :: _ => none
+    | [] => «第十九条第二項の連結した中間業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
+  if w.«第十九条_報告書の種類» «報告書» = .«連結した中間業務報告書» ∧ «法第十九条の義務».isSome = true then
+    some { obligor := .person «銀行»
+           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
+           deadline := match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
+             | some e => .onOrBefore e
+             | none => .between ((«第十八条_期間の末日» w «銀行» «報告書»).addDays 1)
+                 («第十八条_期間内の最終日» h w «銀行» «報告書») }
   else none
 
-/-- 第四項: 法第十九条第二項の業務報告書を作成し、事業年度経過後三月以内に金融庁長官等に提出しなければならない。 -/
-@[provision "18/4", term "連結した業務報告書の提出" context "銀行" paraphrase "事業年度経過後三月以内に金融庁長官等に提出しなければならない" en "submission of the consolidated business report"]
+/-- 第四項: 法第十九条第二項の業務報告書を作成し、事業年度経過後三月以内に金融庁長官等に提出しなければならない（外国
+銀行支店には法第十九条第二項が適用されない。）。 -/
+@[provision "18/4", term "法第十九条第二項の規定による業務報告書は、事業概況書及び連結財務諸表に分けて、別紙様式第五号の二により作成し、事業年度経過後三月以内に金融庁長官等に提出しなければならない" actor "銀行"
+    en "the business report under Article 19(2) of the Act must be prepared as prescribed and submitted to the Commissioner of the Financial Services Agency, etc. within three months after the end of the business year"]
 def «第十八条第四項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十九条_報告書の種類» «報告書» = .«連結した業務報告書» then «第十八条_提出義務» h w «銀行» «報告書»
+  let «法第十九条の義務» := match «外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «銀行» with
+    | _ :: _ => none
+    | [] => «第十九条第二項の連結した業務報告書の提出義務» w.«to第十九条の業務報告書等の事実» «銀行» «報告書»
+  if w.«第十九条_報告書の種類» «報告書» = .«連結した業務報告書» ∧ «法第十九条の義務».isSome = true then
+    some { obligor := .person «銀行»
+           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
+           deadline := match «第十八条第五項_延期後の期日» h w «銀行» «報告書» with
+             | some e => .onOrBefore e
+             | none => .between ((«第十八条_期間の末日» w «銀行» «報告書»).addDays 1)
+                 («第十八条_期間内の最終日» h w «銀行» «報告書») }
   else none
 
-/-- 第一項〜第四項の義務を果たした（義務が生じない場合を含む。）。 -/
+/-- 第一項の義務を果たした（義務が生じない場合を含む。）。 -/
 @[provision "18/1"]
-def «第十八条_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
+def «第十八条第一項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Prop :=
-  ∀ d ∈ («第十八条_提出義務» h w «銀行» «報告書»).toList,
-    «第十八条_作成の要件を満たす» w «銀行» «報告書» ∧ «第十八条_期限内に金融庁長官等に提出した» w «報告書» d.deadline
+  ∀ d ∈ («第十八条第一項_提出義務» h w «銀行» «報告書»).toList,
+    «第十八条第一項_作成の要件を満たす» w «銀行» «報告書» ∧ «第十八条_期限内に金融庁長官等に提出した» w «報告書» d.deadline
 
 instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実») (p : Ref «民法».«人»)
-    (r : Ref «第十九条の報告書») : Decidable («第十八条_提出義務を満たす» h w p r) := by
-  unfold «第十八条_提出義務を満たす»; infer_instance
+    (r : Ref «第十九条の報告書») : Decidable («第十八条第一項_提出義務を満たす» h w p r) := by
+  unfold «第十八条第一項_提出義務を満たす»; infer_instance
+
+/-- 第二項の義務を果たした（義務が生じない場合を含む。）。 -/
+@[provision "18/2"]
+def «第十八条第二項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
+    («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Prop :=
+  ∀ d ∈ («第十八条第二項_提出義務» h w «銀行» «報告書»).toList,
+    «第十八条第二項_作成の要件を満たす» w «銀行» «報告書» ∧ «第十八条_期限内に金融庁長官等に提出した» w «報告書» d.deadline
+
+instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実») (p : Ref «民法».«人»)
+    (r : Ref «第十九条の報告書») : Decidable («第十八条第二項_提出義務を満たす» h w p r) := by
+  unfold «第十八条第二項_提出義務を満たす»; infer_instance
+
+/-- 第三項の義務を果たした（義務が生じない場合を含む。）。 -/
+@[provision "18/3"]
+def «第十八条第三項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
+    («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Prop :=
+  ∀ d ∈ («第十八条第三項_提出義務» h w «銀行» «報告書»).toList,
+    «第十八条第三項_作成の要件を満たす» w «報告書» ∧ «第十八条_期限内に金融庁長官等に提出した» w «報告書» d.deadline
+
+instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実») (p : Ref «民法».«人»)
+    (r : Ref «第十九条の報告書») : Decidable («第十八条第三項_提出義務を満たす» h w p r) := by
+  unfold «第十八条第三項_提出義務を満たす»; infer_instance
+
+/-- 第四項の義務を果たした（義務が生じない場合を含む。）。 -/
+@[provision "18/4"]
+def «第十八条第四項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
+    («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») : Prop :=
+  ∀ d ∈ («第十八条第四項_提出義務» h w «銀行» «報告書»).toList,
+    «第十八条第四項_作成の要件を満たす» w «報告書» ∧ «第十八条_期限内に金融庁長官等に提出した» w «報告書» d.deadline
+
+instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実») (p : Ref «民法».«人»)
+    (r : Ref «第十九条の報告書») : Decidable («第十八条第四項_提出義務を満たす» h w p r) := by
+  unfold «第十八条第四項_提出義務を満たす»; infer_instance
 
 /-! ## 第六項 承認申請書 -/
 
 /-- 第六項: 銀行が、その報告書の提出について前項の規定による承認を受けようとする。 -/
-@[provision "18/6"]
+@[provision "18/6", term "銀行は、前項の規定による承認を受けようとするとき" actor "銀行"
+    en "where a bank seeks the approval under the preceding paragraph"]
 def «第十八条第六項_承認を受けようとする» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Prop :=
   «第十八条_銀行» w «銀行» ∧ w.«業務報告書を作成する者» «報告書» = «銀行» ∧
@@ -513,26 +545,16 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref �
 
 /-- 第六項: 銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければ
 ならない（前項の「あらかじめ」により、延期がなければ提出の期限となる日までに、承認をする者に対して）。 -/
-@[provision "18/6", term "提出の延期の承認申請書の提出" context "銀行" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement"]
+@[provision "18/6", term "銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない" actor "銀行"
+    en "a bank seeking the approval under the preceding paragraph must submit an application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第十八条第六項_承認申請義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十八条第六項_承認を受けようとする» w «銀行» «報告書» then
     some { obligor := .person «銀行»
-           owedTo := .organ («第十八条第五項_承認をする者» w «銀行» «報告書»)
+           owedTo := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
            deadline := .inAdvanceOf («第十八条_期間内の最終日» h w «銀行» «報告書») }
   else none
-
-/-- 第六項: その承認申請書が、理由書を添付して金融庁長官等に提出したものである。 -/
-@[provision "18/6"]
-def «第十八条第六項_理由書を添付して金融庁長官等に提出した» (w : «第十八条の事実»)
-    («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») : Prop :=
-  «金融庁長官等» w.«to金融庁長官等の事実» (w.«第三十四条の二十四_承認申請書を提出した先» «承認申請書») ∧
-    w.«第三十四条の二十四_承認申請書に理由書を添付した» «承認申請書» = true
-
-instance (w : «第十八条の事実») (a : Ref «第三十四条の二十四第四項の承認申請書») :
-    Decidable («第十八条第六項_理由書を添付して金融庁長官等に提出した» w a) := by
-  unfold «第十八条第六項_理由書を添付して金融庁長官等に提出した»; infer_instance
 
 /-- 第六項の義務を果たした: あらかじめ、理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を
 含む。）。 -/
@@ -542,7 +564,8 @@ def «第十八条第六項_承認申請義務を満たす» (h : «銀行法施
   ∀ d ∈ («第十八条第六項_承認申請義務» h w «銀行» «報告書»).toList,
     ∃ a ∈ w.«第十八条_延期の承認申請書» «報告書»,
       d.deadline.metBy (w.«第三十四条の二十四_承認申請書を提出した日» a) false = true ∧
-      «第十八条第六項_理由書を添付して金融庁長官等に提出した» w a
+      «金融庁長官等» w.«to金融庁長官等の事実» (w.«第三十四条の二十四_承認申請書を提出した先» a) ∧
+      w.«第三十四条の二十四_承認申請書に理由書を添付した» a = true
 
 instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第十八条の事実») (p : Ref «民法».«人»)
     (r : Ref «第十九条の報告書») : Decidable («第十八条第六項_承認申請義務を満たす» h w p r) := by
@@ -552,7 +575,8 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
 
 /-- 第七項: 前項の規定による承認の申請があつた（承認を受けようとする銀行が、その報告書について承認申請書を金融庁長官等
 に提出した。）。 -/
-@[provision "18/7"]
+@[provision "18/7", term "前項の規定による承認の申請があつた"
+    en "an application for the approval under the preceding paragraph has been filed"]
 def «第十八条第七項_承認の申請があつた» (w : «第十八条の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») : Prop :=
   «第十八条第六項_承認を受けようとする» w «銀行» «報告書» ∧
@@ -565,13 +589,14 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (r : Ref �
 
 /-- 第七項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が第五項の規定による提出の延期を
 することについてやむを得ないと認められる理由（`«第十八条第五項_やむを得ない理由»`）があるかどうかを審査するものとする
-（期限の定めがない。承認をする者が、申請をした銀行に対して負う。）。 -/
-@[provision "18/7", term "提出の延期の承認の審査" context "銀行" paraphrase "提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査する" en "examination of the application for approval of postponement of submission"]
+（期限の定めがない。報告書を受理する行政機関が、申請をした銀行に対して負う。）。 -/
+@[provision "18/7", term "金融庁長官等は前項の規定による承認の申請があつたときは、当該申請をした銀行が第五項の規定による提出の延期をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする" actor "金融庁長官等"
+    en "when an application for the approval under the preceding paragraph is filed, the Commissioner of the Financial Services Agency, etc. is to examine whether the applicant bank has an unavoidable reason for postponing the submission under paragraph (5)"]
 def «第十八条第七項_審査義務» (w : «第十八条の事実») («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書»)
     («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十八条第七項_承認の申請があつた» w «銀行» «報告書» «承認申請書» then
-    some { obligor := .organ («第十八条第五項_承認をする者» w «銀行» «報告書»)
+    some { obligor := .organ («第十八条_報告書を受理する行政機関» w «銀行» «報告書»)
            owedTo := .person «銀行»
            deadline := .continuing }
   else none

@@ -13,16 +13,15 @@ import Law.L357M50000040010.Art34_2_2
 * 委託契約の内容を記載した書面は実体（`«第三十四条の二の三の委託契約の内容を記載した書面»`）であり、各号の事項を
   記載しているかはその書面の事実（`«第三十四条の二の三の委託契約書面の事実»`）である（参照符号化は一の書面の
   記録の欄として問うていた。欄の名と用語はそのまま事実に移した。）。
-* 第三十四条の二の認可の申請（同条の実体 `«第三十四条の二の認可の申請»`）に委託契約の内容を記載した書面として
-  添付した書面は申請の事実（`«第三十四条の二の三_申請に添付した委託契約書面»`）、前条の届出書（同条の実体
-  `«施行規則第三十四条の二の二の届出書»`）に添付した書面は届出書の事実（`«第三十四条の二の三_届出書に添付した
-  委託契約書面»`）である。いずれも、その申請又は届出書に委託契約の内容を記載した書面を添付した場合に限つて問う。
+* 第三十四条の二の認可の申請（同条の実体 `«第三十四条の二の認可の申請»`）又は前条の届出書（同条の実体
+  `«施行規則第三十四条の二の二の届出書»`）に委託契約の内容を記載した書面として添付した書面は、一の事実
+  （`«第三十四条の二の三_添付した委託契約書面»`。申請と届出書の直和を受け取る。）である。いずれも、その申請又は届出書に委託契約の内容を記載した書面を添付した場合に限つて問う。
   状況は、申請については第三十四条の二の `«第三十四条の二の事実»` を、届出については前条の
   `«第三十四条の二の二の事実»` を、それぞれ書面の事実とともに拡張する。
 * 第三十四条の二第一項第七号、第二項第三号及び第五項第十号の書面であるかは、同条の認可の申請について、その項の
   提出義務があり、その号の書面を添付し、それがその項の添付すべき書面に含まれるかで判断する（参照符号化は申請の
   記録と添付した一の書面の種類の組を受け取つていた。添付した書面は同条の申請の事実（添付した書面の一覧）による。）。
-* 前条第二項第六号の書面は、前条の `«第三十四条の二の二第二項第六号の書面を添付した»` で判断する。
+* 前条第二項第六号の書面を添付したかは、前条の届出書の事実 `«第三十四条の二の二_届出書に添付した書面»` で判断する。
 * 第八号の「その他必要と認められる事項」は判断に委ねられる語であり、入力を読む `status "open"` の定義とする。
 * 第四号の「不当に」は書面に置くべき規定の文言であつて、本条が判断を求めるものではない。規定が置かれて
   いるかを問う。第四号括弧書の「外国銀行代理銀行」（法第五十二条の二の五）は規定の文言の一部である。
@@ -40,7 +39,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 外国銀行代理業務の委託契約の内容を記載した一の書面。 -/
-@[provision "34_2_3/1", entity]
+@[provision "34_2_3/1", term "委託契約の内容を記載した書面" en "document describing the entrustment contract", entity]
 structure «第三十四条の二の三の委託契約の内容を記載した書面» where
   deriving Repr, DecidableEq
 
@@ -75,39 +74,37 @@ structure «第三十四条の二の三の委託契約書面の事実» where
   /-- 第八号: その他必要と認められる事項の記載があるか（判断に委ねられる。）。 -/
   «その他必要と認められる事項の記載がある» :
     Ref «第三十四条の二の三の委託契約の内容を記載した書面» → Bool
-attribute [provision "34_2_3/1/1", term "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項の記載がある" paraphrase "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項" en "contains matters concerning the establishment, abolition or relocation of offices conducting foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«営業所の設置廃止又は位置の変更に関する事項の記載がある»
-attribute [provision "34_2_3/1/2", term "外国銀行代理業務の内容に関する事項の記載がある" paraphrase "外国銀行代理業務の内容（代理又は媒介の別を含む。以下同じ。）に関する事項" en "contains matters concerning the content of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«外国銀行代理業務の内容に関する事項の記載がある»
-attribute [provision "34_2_3/1/3", term "外国銀行代理業務の営業日及び営業時間に関する事項の記載がある" paraphrase "外国銀行代理業務の営業日及び営業時間に関する事項" en "contains matters concerning the business days and hours of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«外国銀行代理業務の営業日及び営業時間に関する事項の記載がある»
-attribute [provision "34_2_3/1/4", term "業務上の秘密又は取引先の信用に関する事項を漏らし、又は利用することを禁ずる規定がある" paraphrase "利用することを禁ずる規定" en "contains a provision prohibiting the affiliated foreign bank from improperly disclosing or using business secrets or information on customers' credit"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«業務上の秘密等の漏えい及び目的外利用を禁ずる規定がある»
-attribute [provision "34_2_3/1/5", term "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項の記載がある" paraphrase "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項" en "contains matters concerning standards for handling cash and securities and the affiliated foreign bank's related liability to customers"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«現金有価証券等の取扱基準及び顧客に対する責任に関する事項の記載がある»
-attribute [provision "34_2_3/1/6", term "契約の期間、更新及び解除に関する事項の記載がある" paraphrase "契約の期間、更新及び解除に関する事項" en "contains matters concerning the term, renewal and termination of the contract"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«契約の期間更新及び解除に関する事項の記載がある»
-attribute [provision "34_2_3/1/7", term "店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある" paraphrase "外国銀行代理業務の内容、営業日及び営業時間の店頭掲示及び公衆の閲覧に供する措置に関する事項" en "contains matters concerning posting at the office and making available for public inspection the content, business days and hours of the services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある»
+  /-- 第三十四条の二の認可の申請又は前条の届出書に委託契約の内容を記載した書面として添付した書面（その書面を添付
+  した場合に限つて問う。）。 -/
+  «第三十四条の二の三_添付した委託契約書面» :
+    Ref «第三十四条の二の認可の申請» ⊕ Ref «施行規則第三十四条の二の二の届出書» →
+      Ref «第三十四条の二の三の委託契約の内容を記載した書面»
+attribute [provision "34_2_3/1", term "委託契約の内容を記載した書面" en "document describing the entrustment contract (attached to the application or notification)"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«第三十四条の二の三_添付した委託契約書面»
+attribute [provision "34_2_3/1/1", term "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項" en "matters concerning the establishment, abolition or relocation of offices conducting foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«営業所の設置廃止又は位置の変更に関する事項の記載がある»
+attribute [provision "34_2_3/1/2", term "外国銀行代理業務の内容（代理又は媒介の別を含む。以下同じ。）に関する事項" en "matters concerning the content of the foreign bank agency services (including whether agency or intermediation; the same applies below)"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«外国銀行代理業務の内容に関する事項の記載がある»
+attribute [provision "34_2_3/1/3", term "外国銀行代理業務の営業日及び営業時間に関する事項" en "matters concerning the business days and hours of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«外国銀行代理業務の営業日及び営業時間に関する事項の記載がある»
+attribute [provision "34_2_3/1/4", term "所属外国銀行が、不当に外国銀行代理銀行（法第五十二条の二の五に規定する外国銀行代理銀行をいう。以下同じ。）の業務上の秘密又は取引先の信用に関する事項を当該外国銀行代理銀行及び当該取引先以外の者に漏らし、又は自己若しくは当該外国銀行代理銀行及び当該取引先以外の者のために利用することを禁ずる規定" en "a provision prohibiting the affiliated foreign bank from improperly disclosing to, or using for itself or, persons other than the foreign bank agency bank and its customers the business secrets of the foreign bank agency bank or information on its customers' credit"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«業務上の秘密等の漏えい及び目的外利用を禁ずる規定がある»
+attribute [provision "34_2_3/1/5", term "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項" en "matters concerning standards for handling cash, securities, etc. and the affiliated foreign bank's related liability to customers"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«現金有価証券等の取扱基準及び顧客に対する責任に関する事項の記載がある»
+attribute [provision "34_2_3/1/6", term "契約の期間、更新及び解除に関する事項" en "matters concerning the term, renewal and termination of the contract"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«契約の期間更新及び解除に関する事項の記載がある»
+attribute [provision "34_2_3/1/7", term "外国銀行代理業務の内容、営業日及び営業時間の店頭掲示及び公衆の閲覧に供する措置に関する事項" en "matters concerning measures for posting at the office and making available for public inspection the content, business days and hours of the foreign bank agency services"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある»
+attribute [provision "34_2_3/1/8", term "その他必要と認められる事項" en "other matters found necessary"] «銀行法施行規則».«第三十四条の二の三の委託契約書面の事実».«その他必要と認められる事項の記載がある»
 
 /-- 第三十四条の二の認可の申請に、委託契約の内容を記載した書面として添付した書面に関する事実（同条の事実を拡張
 する。）。 -/
 @[provision "34_2_3/1", situation]
 structure «第三十四条の二の三の認可の申請の事実» extends «第三十四条の二の事実»,
-    «第三十四条の二の三の委託契約書面の事実» where
-  /-- その申請の認可申請書に委託契約の内容を記載した書面として添付した書面（その書面を添付した場合に限つて
-  問う。）。 -/
-  «第三十四条の二の三_申請に添付した委託契約書面» :
-    Ref «第三十四条の二の認可の申請» → Ref «第三十四条の二の三の委託契約の内容を記載した書面»
-attribute [provision "34_2_3/1", term "添付した書面" paraphrase "委託契約の内容を記載した書面" en "document attached"] «銀行法施行規則».«第三十四条の二の三の認可の申請の事実».«第三十四条の二の三_申請に添付した委託契約書面»
+    «第三十四条の二の三の委託契約書面の事実»
 
 /-- 前条の届出書に、委託契約の内容を記載した書面として添付した書面に関する事実（前条の事実を拡張する。）。 -/
 @[provision "34_2_3/1", situation]
 structure «第三十四条の二の三の届出の事実» extends «第三十四条の二の二の事実»,
-    «第三十四条の二の三の委託契約書面の事実» where
-  /-- その届出書に委託契約の内容を記載した書面として添付した書面（その書面を添付した場合に限つて問う。）。 -/
-  «第三十四条の二の三_届出書に添付した委託契約書面» :
-    Ref «施行規則第三十四条の二の二の届出書» → Ref «第三十四条の二の三の委託契約の内容を記載した書面»
-attribute [provision "34_2_3/1", term "届出書に添付した書面" context "委託契約の内容を記載した書面" paraphrase "委託契約の内容を記載した書面" en "document attached to the notification"] «銀行法施行規則».«第三十四条の二の三の届出の事実».«第三十四条の二の三_届出書に添付した委託契約書面»
+    «第三十四条の二の三の委託契約書面の事実»
 
 /-! ## 書面の根拠 -/
 
 /-- 第三十四条の二第一項第七号に掲げる書面（当該銀行と所属外国銀行との間の当該申請に係る外国銀行代理業務の
 委託契約の内容を記載した書面）である: 同項の提出義務がある申請に、同号の書面として添付すべきものを添付した。 -/
-@[provision "34_2_3/1"]
+@[provision "34_2_3/1", term "第三十四条の二第一項第七号" en "Article 34-2, paragraph 1, item 7"]
 def «第三十四条の二第一項第七号の委託契約書面» (w : «第三十四条の二の事実»)
     («申請» : Ref «第三十四条の二の認可の申請») : Prop :=
   («第三十四条の二第一項_認可申請書の提出義務» w «申請»).isSome ∧
@@ -120,7 +117,7 @@ instance (w : «第三十四条の二の事実») (a : Ref «第三十四条の�
 
 /-- 第三十四条の二第二項第三号に掲げる書面（当該銀行と所属外国銀行との間の当該申請に係る外国銀行代理業務の
 委託契約の内容を記載した書面）である: 同項の提出義務がある申請に、同号の書面として添付すべきものを添付した。 -/
-@[provision "34_2_3/1"]
+@[provision "34_2_3/1", term "第二項第三号" en "paragraph 2, item 3"]
 def «第三十四条の二第二項第三号の委託契約書面» (w : «第三十四条の二の事実»)
     («申請» : Ref «第三十四条の二の認可の申請») : Prop :=
   («第三十四条の二第二項_認可申請書の提出義務» w «申請»).isSome ∧
@@ -134,7 +131,7 @@ instance (w : «第三十四条の二の事実») (a : Ref «第三十四条の�
 /-- 第三十四条の二第五項第十号に掲げる書面（当該銀行と所属外国銀行（括弧書の外国銀行を除く。）との間の当該
 申請に係る外国銀行代理業務の委託契約の内容を記載した書面）である: 同項の提出義務がある申請に、同号の書面として
 添付すべきものを添付した。 -/
-@[provision "34_2_3/1"]
+@[provision "34_2_3/1", term "第五項第十号" en "paragraph 5, item 10"]
 def «第三十四条の二第五項第十号の委託契約書面» (w : «第三十四条の二の事実»)
     («申請» : Ref «第三十四条の二の認可の申請») : Prop :=
   («第三十四条の二第五項_認可申請書の提出義務» w «申請»).isSome ∧
@@ -148,7 +145,7 @@ instance (w : «第三十四条の二の事実») (a : Ref «第三十四条の�
 /-! ## 第一項各号 -/
 
 /-- 第一号: 外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項。 -/
-@[provision "34_2_3/1/1"]
+@[provision "34_2_3/1/1", term "外国銀行代理業務を営む営業所の設置、廃止又は位置の変更に関する事項" en "matters concerning the establishment, abolition or relocation of offices conducting foreign bank agency services"]
 def «第三十四条の二の三第一項第一号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«営業所の設置廃止又は位置の変更に関する事項の記載がある» «書面» = true
@@ -158,7 +155,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
   unfold «第三十四条の二の三第一項第一号の事項»; infer_instance
 
 /-- 第二号: 外国銀行代理業務の内容（代理又は媒介の別を含む。）に関する事項。 -/
-@[provision "34_2_3/1/2"]
+@[provision "34_2_3/1/2", term "外国銀行代理業務の内容（代理又は媒介の別を含む。以下同じ。）に関する事項" en "matters concerning the content of the foreign bank agency services (including whether agency or intermediation; the same applies below)"]
 def «第三十四条の二の三第一項第二号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«外国銀行代理業務の内容に関する事項の記載がある» «書面» = true
@@ -168,7 +165,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
   unfold «第三十四条の二の三第一項第二号の事項»; infer_instance
 
 /-- 第三号: 外国銀行代理業務の営業日及び営業時間に関する事項。 -/
-@[provision "34_2_3/1/3"]
+@[provision "34_2_3/1/3", term "外国銀行代理業務の営業日及び営業時間に関する事項" en "matters concerning the business days and hours of the foreign bank agency services"]
 def «第三十四条の二の三第一項第三号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«外国銀行代理業務の営業日及び営業時間に関する事項の記載がある» «書面» = true
@@ -180,7 +177,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
 /-- 第四号: 所属外国銀行が、不当に外国銀行代理銀行（法第五十二条の二の五に規定する外国銀行代理銀行）の
 業務上の秘密又は取引先の信用に関する事項を当該外国銀行代理銀行及び当該取引先以外の者に漏らし、又は自己
 若しくは当該外国銀行代理銀行及び当該取引先以外の者のために利用することを禁ずる規定。 -/
-@[provision "34_2_3/1/4"]
+@[provision "34_2_3/1/4", term "所属外国銀行が、不当に外国銀行代理銀行（法第五十二条の二の五に規定する外国銀行代理銀行をいう。以下同じ。）の業務上の秘密又は取引先の信用に関する事項を当該外国銀行代理銀行及び当該取引先以外の者に漏らし、又は自己若しくは当該外国銀行代理銀行及び当該取引先以外の者のために利用することを禁ずる規定" en "a provision prohibiting the affiliated foreign bank from improperly disclosing to, or using for itself or, persons other than the foreign bank agency bank and its customers the business secrets of the foreign bank agency bank or information on its customers' credit"]
 def «第三十四条の二の三第一項第四号の規定» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«業務上の秘密等の漏えい及び目的外利用を禁ずる規定がある» «書面» = true
@@ -190,7 +187,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
   unfold «第三十四条の二の三第一項第四号の規定»; infer_instance
 
 /-- 第五号: 現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項。 -/
-@[provision "34_2_3/1/5"]
+@[provision "34_2_3/1/5", term "現金、有価証券等の取扱基準及びこれに関連する所属外国銀行の顧客に対する責任に関する事項" en "matters concerning standards for handling cash, securities, etc. and the affiliated foreign bank's related liability to customers"]
 def «第三十四条の二の三第一項第五号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«現金有価証券等の取扱基準及び顧客に対する責任に関する事項の記載がある» «書面» = true
@@ -200,7 +197,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
   unfold «第三十四条の二の三第一項第五号の事項»; infer_instance
 
 /-- 第六号: 契約の期間、更新及び解除に関する事項。 -/
-@[provision "34_2_3/1/6"]
+@[provision "34_2_3/1/6", term "契約の期間、更新及び解除に関する事項" en "matters concerning the term, renewal and termination of the contract"]
 def «第三十四条の二の三第一項第六号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«契約の期間更新及び解除に関する事項の記載がある» «書面» = true
@@ -210,7 +207,7 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
   unfold «第三十四条の二の三第一項第六号の事項»; infer_instance
 
 /-- 第七号: 外国銀行代理業務の内容、営業日及び営業時間の店頭掲示及び公衆の閲覧に供する措置に関する事項。 -/
-@[provision "34_2_3/1/7"]
+@[provision "34_2_3/1/7", term "外国銀行代理業務の内容、営業日及び営業時間の店頭掲示及び公衆の閲覧に供する措置に関する事項" en "matters concerning measures for posting at the office and making available for public inspection the content, business days and hours of the foreign bank agency services"]
 def «第三十四条の二の三第一項第七号の事項» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   w.«店頭掲示及び公衆の閲覧に供する措置に関する事項の記載がある» «書面» = true
@@ -233,8 +230,8 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
 /-! ## 第一項 -/
 
 /-- 第一項: 委託契約の内容を記載した書面に、次に掲げる事項（第一号〜第八号）をすべて記載している。 -/
-@[provision "34_2_3/1", term "委託契約の内容を記載した書面に記載すべき事項"
-    en "matters to be stated in the document describing the entrustment contract"]
+@[provision "34_2_3/1", term "第三十四条の二第一項第七号、第二項第三号及び第五項第十号並びに前条第二項第六号に掲げる委託契約の内容を記載した書面に記載すべき事項は、次に掲げる事項とする"
+    en "the matters to be stated in the document describing the entrustment contract listed in Article 34-2, paragraph 1, item 7, paragraph 2, item 3 and paragraph 5, item 10 and paragraph 2, item 6 of the preceding Article are the following"]
 def «第三十四条の二の三_記載すべき事項をすべて記載している» (w : «第三十四条の二の三の委託契約書面の事実»)
     («書面» : Ref «第三十四条の二の三の委託契約の内容を記載した書面») : Prop :=
   «第三十四条の二の三第一項第一号の事項» w «書面» ∧ «第三十四条の二の三第一項第二号の事項» w «書面» ∧
@@ -248,14 +245,14 @@ instance (w : «第三十四条の二の三の委託契約書面の事実») (s 
 
 /-- 第一項: 第三十四条の二第一項第七号、第二項第三号又は第五項第十号に掲げる委託契約の内容を記載した書面
 であるときは、申請に添付したその書面に次に掲げる事項をすべて記載している。 -/
-@[provision "34_2_3/1"]
+@[provision "34_2_3/1", term "第三十四条の二第一項第七号、第二項第三号及び第五項第十号" en "Article 34-2, paragraph 1, item 7, paragraph 2, item 3 and paragraph 5, item 10"]
 def «第三十四条の二の三_第三十四条の二の書面の記載事項を満たす» (w : «第三十四条の二の三の認可の申請の事実»)
     («申請» : Ref «第三十四条の二の認可の申請») : Prop :=
   («第三十四条の二第一項第七号の委託契約書面» w.«to第三十四条の二の事実» «申請» ∨
       «第三十四条の二第二項第三号の委託契約書面» w.«to第三十四条の二の事実» «申請» ∨
       «第三十四条の二第五項第十号の委託契約書面» w.«to第三十四条の二の事実» «申請») →
     «第三十四条の二の三_記載すべき事項をすべて記載している» w.«to第三十四条の二の三の委託契約書面の事実»
-      (w.«第三十四条の二の三_申請に添付した委託契約書面» «申請»)
+      (w.«第三十四条の二の三_添付した委託契約書面» (.inl «申請»))
 
 instance (w : «第三十四条の二の三の認可の申請の事実») (a : Ref «第三十四条の二の認可の申請») :
     Decidable («第三十四条の二の三_第三十四条の二の書面の記載事項を満たす» w a) := by
@@ -263,15 +260,16 @@ instance (w : «第三十四条の二の三の認可の申請の事実») (a : R
 
 /-- 第一項: 前条第二項第六号に掲げる委託契約の内容を記載した書面（法第五十二条の二第三項の届出書に添付する
 もの）を添付したときは、その書面に次に掲げる事項をすべて記載している。 -/
-@[provision "34_2_3/1"]
+@[provision "34_2_3/1", term "前条第二項第六号" en "paragraph 2, item 6 of the preceding Article"]
 def «第三十四条の二の三_前条第二項第六号の書面の記載事項を満たす» (w : «第三十四条の二の三の届出の事実»)
-    («外国銀行代理業務» : Ref «業務») («届出書» : Ref «施行規則第三十四条の二の二の届出書») : Prop :=
-  «第三十四条の二の二第二項第六号の書面を添付した» w.«to第三十四条の二の二の事実» «外国銀行代理業務» «届出書» →
+    («届出書» : Ref «施行規則第三十四条の二の二の届出書») : Prop :=
+  «第三十四条の二の二の添付書面».«外国銀行代理業務の委託契約の内容を記載した書面» ∈
+      w.«第三十四条の二の二_届出書に添付した書面» «届出書» →
     «第三十四条の二の三_記載すべき事項をすべて記載している» w.«to第三十四条の二の三の委託契約書面の事実»
-      (w.«第三十四条の二の三_届出書に添付した委託契約書面» «届出書»)
+      (w.«第三十四条の二の三_添付した委託契約書面» (.inr «届出書»))
 
-instance (w : «第三十四条の二の三の届出の事実») (u : Ref «業務») (a : Ref «施行規則第三十四条の二の二の届出書») :
-    Decidable («第三十四条の二の三_前条第二項第六号の書面の記載事項を満たす» w u a) := by
+instance (w : «第三十四条の二の三の届出の事実») (a : Ref «施行規則第三十四条の二の二の届出書») :
+    Decidable («第三十四条の二の三_前条第二項第六号の書面の記載事項を満たす» w a) := by
   unfold «第三十四条の二の三_前条第二項第六号の書面の記載事項を満たす»; infer_instance
 
 end «銀行法施行規則»

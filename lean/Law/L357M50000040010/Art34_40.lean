@@ -40,15 +40,15 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第二項・第三項: 銀行代理業者（法第五十二条の四十・第五十二条の五十八の事実）の閲覧に供する措置とその事業に
 関する事実。 -/
-@[provision "34_40/2", situation]
+@[provision "34_40", situation]
 structure «第三十四条の四十の事実» extends «第五十二条の四十の事実», «第五十二条の五十八の事実» where
   /-- 第二項: その者が法第五十二条の四十第二項の規定による閲覧に供する措置を当該銀行代理業者のウェブサイトに
   掲載する方法によりしているか。 -/
   «第三十四条の四十_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供している» : Ref «民法».«人» → Bool
   /-- 第三項第一号: その者の常時使用する従業員の数。 -/
   «第三十四条の四十_常時使用する従業員の数» : Ref «民法».«人» → Nat
-  /-- 第三項第二号: その者のウェブサイトがあるか。 -/
-  «第三十四条の四十_当該銀行代理業者のウェブサイトがある» : Ref «民法».«人» → Bool
+  /-- 第三項第二号: その者のウェブサイトがないか。 -/
+  «第三十四条の四十_そのウェブサイトがない» : Ref «民法».«人» → Bool
   /-- 第三項第三号: その者の営む銀行代理業が銀行代理業再委託者の再委託を受けて営むもののみであるか（所属銀行から
   直接委託を受けて営むものがないか）。 -/
   «第三十四条の四十_営む銀行代理業が再委託を受けて営むもののみである» : Ref «民法».«人» → Bool
@@ -56,14 +56,14 @@ structure «第三十四条の四十の事実» extends «第五十二条の四�
   再委託者のウェブサイトに掲載する方法により公衆の閲覧に供しているか。 -/
   «第三十四条の四十_再委託者がそのウェブサイトに掲載する方法により閲覧に供している» :
     («銀行代理業再委託者» : Ref «民法».«人») → («銀行代理業を営む者» : Ref «民法».«人») → Bool
-attribute [provision "34_40/2", term "閲覧に供する措置を当該銀行代理業者のウェブサイトに掲載する方法によりしている" paraphrase "当該銀行代理業者のウェブサイトに掲載する方法によりしなければならない" en "makes the information available for public inspection by posting it on its own website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供している»
+attribute [provision "34_40/2", term "当該銀行代理業者のウェブサイトに掲載する方法により" en "by the method of posting on the bank agent's website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_当該銀行代理業者のウェブサイトに掲載する方法により閲覧に供している»
 attribute [provision "34_40/3/1", term "常時使用する従業員の数" en "number of regular employees"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_常時使用する従業員の数»
-attribute [provision "34_40/3/2", term "ウェブサイトがある" paraphrase "そのウェブサイトがない" en "has a website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_当該銀行代理業者のウェブサイトがある»
+attribute [provision "34_40/3/2", term "そのウェブサイトがない" en "has no website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_そのウェブサイトがない»
 attribute [provision "34_40/3/3", term "その営む銀行代理業が一の銀行代理業再委託者の再委託を受けて営むもののみである" en "conducts bank agency business only on re-entrustment from a single re-entrusting bank agent"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_営む銀行代理業が再委託を受けて営むもののみである»
 attribute [provision "34_40/3/3", term "当該銀行代理業再委託者が、当該銀行代理業を営む者が公衆の閲覧に供すべき事項を当該銀行代理業再委託者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "the re-entrusting bank agent makes the matters available for public inspection by posting them on its own website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_再委託者がそのウェブサイトに掲載する方法により閲覧に供している»
 
 /-- その者が銀行代理業者である（法第二条第十五項）。 -/
-@[provision "34_40/2"]
+@[provision "34_40/2", term "銀行代理業者" en "bank agent"]
 def «第三十四条の四十_銀行代理業者である» (w : «第三十四条の四十の事実») (p : Ref «民法».«人») : Prop :=
   «第五十二条の四十_銀行代理業者である» w.«to第五十二条の四十の事実» p
 
@@ -76,7 +76,7 @@ instance (w : «第三十四条の四十の事実») (p : Ref «民法».«人»
 /-- 第一項: 法第五十二条の四十第一項に規定する内閣府令で定める様式は、別紙様式第十七号に定めるものとする。
 営業所又は事務所に掲示している標識が別紙様式第十七号（本文データなし）によるものであるかは、法第五十二条の四十の
 入力による。 -/
-@[provision "34_40/1", term "別紙様式第十七号に定めるもの" en "is in the form specified in Appended Form No. 17"]
+@[provision "34_40/1", term "法第五十二条の四十第一項に規定する内閣府令で定める様式は、別紙様式第十七号に定めるものとする" en "the form specified by Cabinet Office Ordinance under Article 52-40(1) of the Act is that set out in Appended Form No. 17"]
 def «第三十四条の四十第一項_別紙様式第十七号の標識» (w : «第五十二条の四十の事実»)
     (o : Ref «商法».«営業所») : Prop :=
   «第五十二条の四十第一項_内閣府令で定める様式の標識» w o
@@ -88,7 +88,7 @@ instance (w : «第五十二条の四十の事実») (o : Ref «商法».«営�
 /-! ## 第三項 ただし書の内閣府令で定める場合 -/
 
 /-- 第三項第一号: その常時使用する従業員の数が二十人以下である場合。 -/
-@[provision "34_40/3/1"]
+@[provision "34_40/3/1", term "その常時使用する従業員の数が二十人以下である場合" en "where the number of its regular employees is twenty or fewer"]
 def «第三十四条の四十第三項第一号» (w : «第三十四条の四十の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の四十_常時使用する従業員の数» «銀行代理業者» ≤ 20
 
@@ -96,16 +96,16 @@ instance (w : «第三十四条の四十の事実») (p : Ref «民法».«人»
   unfold «第三十四条の四十第三項第一号»; infer_instance
 
 /-- 第三項第二号: そのウェブサイトがない場合。 -/
-@[provision "34_40/3/2"]
+@[provision "34_40/3/2", term "そのウェブサイトがない場合" en "where it has no website"]
 def «第三十四条の四十第三項第二号» (w : «第三十四条の四十の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
-  w.«第三十四条の四十_当該銀行代理業者のウェブサイトがある» «銀行代理業者» = false
+  w.«第三十四条の四十_そのウェブサイトがない» «銀行代理業者» = true
 
 instance (w : «第三十四条の四十の事実») (p : Ref «民法».«人») : Decidable («第三十四条の四十第三項第二号» w p) := by
   unfold «第三十四条の四十第三項第二号»; infer_instance
 
 /-- 第三項第三号: 当該銀行代理業者に銀行代理業を再委託している銀行代理業再委託者（法第五十二条の五十八第二項）
 （重複を除く。）。当該銀行代理業者が当事者である再委託のうち、その者が再委託を受けたものから求める。 -/
-@[provision "34_40/3/3"]
+@[provision "34_40/3/3", term "銀行代理業再委託者の再委託" en "re-entrustment by a re-entrusting bank agent (the re-entrusting bank agents)"]
 def «第三十四条の四十_再委託をしている銀行代理業再委託者» (w : «第三十四条の四十の事実»)
     («銀行代理業者» : Ref «民法».«人») : List (Ref «民法».«人») :=
   (((w.«当事者である銀行代理業の再委託» «銀行代理業者»).filter (fun e =>
@@ -118,7 +118,7 @@ def «第三十四条の四十_再委託をしている銀行代理業再委託�
 /-- 第三項第三号: その営む銀行代理業が一の銀行代理業再委託者の再委託を受けて営むもののみである場合において、
 当該銀行代理業再委託者が、当該銀行代理業を営む者が公衆の閲覧に供すべき事項を当該銀行代理業再委託者のウェブ
 サイトに掲載する方法により公衆の閲覧に供するとき。 -/
-@[provision "34_40/3/3"]
+@[provision "34_40/3/3", term "その営む銀行代理業が一の銀行代理業再委託者の再委託を受けて営むもののみである場合において、当該銀行代理業再委託者が、当該銀行代理業を営む者が公衆の閲覧に供すべき事項を当該銀行代理業再委託者のウェブサイトに掲載する方法により公衆の閲覧に供するとき" en "where its bank agency business consists only of business conducted on re-entrustment from a single re-entrusting bank agent, and that re-entrusting bank agent makes the matters available for public inspection by posting them on its own website"]
 def «第三十四条の四十第三項第三号» (w : «第三十四条の四十の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の四十_営む銀行代理業が再委託を受けて営むもののみである» «銀行代理業者» = true ∧
   («第三十四条の四十_再委託をしている銀行代理業再委託者» w «銀行代理業者»).length = 1 ∧
@@ -129,8 +129,8 @@ instance (w : «第三十四条の四十の事実») (p : Ref «民法».«人»
   unfold «第三十四条の四十第三項第三号»; infer_instance
 
 /-- 第三項: 法第五十二条の四十第二項ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "34_40/3", term "法第五十二条の四十第二項ただし書に規定する内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order under the proviso to Article 52-40(2) of the Act"]
+@[provision "34_40/3", term "法第五十二条の四十第二項ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする"
+    en "the cases specified by Cabinet Office Order under the proviso to Article 52-40(2) of the Act are the following"]
 def «第三十四条の四十第三項_内閣府令で定める場合» (w : «第三十四条の四十の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の四十第三項第一号» w «銀行代理業者» ∨ «第三十四条の四十第三項第二号» w «銀行代理業者» ∨
@@ -145,7 +145,7 @@ instance (w : «第三十四条の四十の事実») (p : Ref «民法».«人»
 /-- 第二項: 銀行代理業者は、法第五十二条の四十第二項の規定による閲覧に供する措置をするときは、当該銀行代理業者
 のウェブサイトに掲載する方法によりしなければならない。措置をしている間の継続的な義務（特定の者に対して負う
 ものではない。）。 -/
-@[provision "34_40/2", term "ウェブサイトへの掲載による公衆の閲覧" paraphrase "当該銀行代理業者のウェブサイトに掲載する方法によりしなければならない" en "public disclosure on the bank agent's website"]
+@[provision "34_40/2", term "銀行代理業者は、法第五十二条の四十第二項の規定による閲覧に供する措置をするときは、当該銀行代理業者のウェブサイトに掲載する方法によりしなければならない" en "when a bank agent takes the measure of making documents available for inspection under Article 52-40(2) of the Act, it must do so by posting them on its website"]
 def «第三十四条の四十第二項_ウェブサイトに掲載する義務» (w : «第三十四条の四十の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十_銀行代理業者である» w «銀行代理業者» ∧

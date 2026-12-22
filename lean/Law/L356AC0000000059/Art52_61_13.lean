@@ -19,9 +19,6 @@ import Law.L356AC0000000059.Art59
   問う。義務の期限は内閣府令で定める提出期日に対する `Deadline.onOrBefore` とする。
 * 義務は電子決済等代行業者が負い、報告書の提出を受ける内閣総理大臣の権限（`«第五十二条の六十一の十三の
   報告書の受理の権限»`）を第五十九条により行う行政機関に対して負う。
-* 義務の期限は主体の地位を問わない定義 `«第五十二条の六十一の十三_報告書の提出期限»` に置き、義務はその者が
-  電子決済等代行業者であることを条件にこれを呼ぶ。第五十二条の六十の八第二項のように電子決済等代行業者と
-  みなして適用する規定が内容を呼べるようにするためである。
 * 罰則（第六十三条等）は罰則の条で定められ、この条では義務の発生とその履行だけを判断する。
 -/
 
@@ -34,7 +31,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 一の電子決済等代行業者の一の事業年度に係る電子決済等代行業に関する報告書。 -/
-@[provision "52_61_13/1", entity]
+@[provision "52_61_13/1", term "電子決済等代行業に関する報告書" en "report on electronic payment intermediary services", entity]
 structure «電子決済等代行業に関する報告書» where
   deriving Repr, DecidableEq
 
@@ -52,27 +49,28 @@ structure «第五十二条の六十一の十三の報告書の事実» extends 
   /-- その報告書を作成し内閣総理大臣に提出した日（提出していなければ none）。 -/
   «第五十二条の六十一の十三_報告書を内閣総理大臣に提出した日» :
     Ref «電子決済等代行業に関する報告書» → Option Date
-attribute [provision "52_61_13/1", term "電子決済等代行業に関する報告書を作成し" context "電子決済等代行業に関する報告書" paraphrase "電子決済等代行業者は、事業年度ごとに" en "person who is to prepare the report on electronic payment intermediary services"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_報告書を作成する者»
-attribute [provision "52_61_13/1", term "報告書を内閣総理大臣に提出した日" paraphrase "電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない" en "date of submitting the report to the Prime Minister"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_報告書を内閣総理大臣に提出した日»
+attribute [provision "52_61_13/1", term "電子決済等代行業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等代行業に関する報告書を作成し" en "the provider who must prepare the report for its business year"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_報告書を作成する者»
+attribute [provision "52_61_13/1", term "内閣府令で定めるところにより" en "the due date specified by Cabinet Office Order"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_内閣府令で定める提出期日»
+attribute [provision "52_61_13/1", term "内閣府令で定めるところにより、電子決済等代行業に関する報告書を作成し" en "prepared the report on electronic payment intermediary services as specified by Cabinet Office Order"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_内閣府令で定めるところにより作成されている»
+attribute [provision "52_61_13/1", term "内閣総理大臣に提出" en "date of submitting to the Prime Minister"] «銀行法».«第五十二条の六十一の十三の報告書の事実».«第五十二条の六十一の十三_報告書を内閣総理大臣に提出した日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等代行業に関する報告書の提出を受ける権限（第五十九条により、その権限を行う行政機関が
 受ける。）。 -/
-@[provision "52_61_13/1", term "報告書の受理" context "電子決済等代行業に関する報告書"
-    paraphrase "内閣総理大臣に提出しなければならない"
-    en "authority to receive the report on electronic payment intermediary services"]
+@[provision "52_61_13/1", term "内閣総理大臣に提出しなければならない"
+    en "shall submit to the Prime Minister (authority to receive the report)"]
 def «第五十二条の六十一の十三の報告書の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の十三の報告書の受理"
 
 /-- 報告書の提出期日（事業年度ごとに、内閣府令で定める）。 -/
-@[provision "52_61_13/1", term "電子決済等代行業に関する報告書の提出期日" paraphrase "電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない" en "submission due date of the report on electronic payment intermediary services" status "delegated"]
+@[provision "52_61_13/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the submission due date)" status "delegated"]
 def «第五十二条の六十一の十三_提出期日» (w : «第五十二条の六十一の十三の報告書の事実»)
     («報告書» : Ref «電子決済等代行業に関する報告書») : Date :=
   w.«第五十二条の六十一の十三_内閣府令で定める提出期日» «報告書»
 
 /-- 報告書が内閣府令で定めるところにより作成されている（記載事項・様式は内閣府令で定める）。 -/
-@[provision "52_61_13/1", term "内閣府令で定めるところ" en "manner of preparing the report on electronic payment intermediary services" status "delegated"]
+@[provision "52_61_13/1", term "内閣府令で定めるところにより、電子決済等代行業に関する報告書を作成し" en "prepare the report on electronic payment intermediary services as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十一の十三_内閣府令で定めるところにより作成»
     (w : «第五十二条の六十一の十三の報告書の事実») («報告書» : Ref «電子決済等代行業に関する報告書») : Prop :=
   w.«第五十二条の六十一の十三_内閣府令で定めるところにより作成されている» «報告書» = true
@@ -81,18 +79,11 @@ instance (w : «第五十二条の六十一の十三の報告書の事実») (r 
     Decidable («第五十二条の六十一の十三_内閣府令で定めるところにより作成» w r) := by
   unfold «第五十二条の六十一の十三_内閣府令で定めるところにより作成»; infer_instance
 
-/-- 義務の期限: 事業年度ごとに、内閣府令で定める提出期日までに、電子決済等代行業に関する報告書を作成し、
-内閣総理大臣に提出すること。提出する者の地位を問わない（みなし適用の規定から呼ぶ。）。 -/
-@[provision "52_61_13/1"]
-def «第五十二条の六十一の十三_報告書の提出期限» (w : «第五十二条の六十一の十三の報告書の事実»)
-    («報告書» : Ref «電子決済等代行業に関する報告書») : Deadline :=
-  .onOrBefore («第五十二条の六十一の十三_提出期日» w «報告書»)
-
 /-- 第一項: 電子決済等代行業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等代行業に関する
 報告書を作成し、内閣総理大臣に提出しなければならない（その者の報告書について、提出を受ける権限を行う
 行政機関に対して負う。）。 -/
-@[provision "52_61_13/1", term "電子決済等代行業に関する報告書"
-    en "report on electronic payment intermediary services"]
+@[provision "52_61_13/1", term "電子決済等代行業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない"
+    en "an electronic payment intermediary service provider shall, for each business year, prepare a report on its electronic payment intermediary services as specified by Cabinet Office Order and submit it to the Prime Minister"]
 def «第五十二条の六十一の十三第一項の報告書の提出義務» (w : «第五十二条の六十一の十三の報告書の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («報告書» : Ref «電子決済等代行業に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -101,7 +92,7 @@ def «第五十二条の六十一の十三第一項の報告書の提出義務»
     some { obligor := .person «電子決済等代行業者»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第五十二条の六十一の十三の報告書の受理の権限» «電子決済等代行業者»)
-           deadline := «第五十二条の六十一の十三_報告書の提出期限» w «報告書» }
+           deadline := .onOrBefore («第五十二条の六十一の十三_提出期日» w «報告書») }
   else none
 
 /-- 第一項の義務を満たす: 義務が生じていれば、内閣府令で定めるところにより作成した報告書を、提出期日までに

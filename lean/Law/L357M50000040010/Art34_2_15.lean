@@ -35,7 +35,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項: 公表の方法が、当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法である
 （第三十四条の二の十第一項と同じ定め。適切さは判断に委ねられる。）。 -/
-@[provision "34_2_15/1"]
+@[provision "34_2_15/1", term "当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している"
+  en "has made public by posting in a place easily seen by the public at its business offices or another appropriate method"]
 def «第三十四条の二の十五_適切な方法により公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第三十四条の二の十_適切な方法により公表している» w «外国銀行代理業務»
@@ -46,7 +47,7 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
 
 /-- 第一項第一号: 当該日（外国銀行代理銀行が定めた一定の日）を定め、これを公表している（第三十四条の二の十第一項
 第一号と同じ定め）。 -/
-@[provision "34_2_15/1/1"]
+@[provision "34_2_15/1/1", term "当該日" en "the said date"]
 def «第三十四条の二の十五第一項第一号の事項を公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第三十四条の二の十第一項第一号の事項を公表している» w «外国銀行代理業務»
@@ -58,7 +59,8 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
 /-- 第一項第二号: 次項に規定する日を期限日（法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項に
 おいて準用する同法第三十四条の三第二項第二号に規定する期限日）とする旨を公表している（第三十四条の二の十第一項
 第二号と同じ定め）。 -/
-@[provision "34_2_15/1/2"]
+@[provision "34_2_15/1/2", term "次項に規定する日を期限日（法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第三十四条の二の十六の二において同じ。）とする旨"
+  en "that the date specified in the following paragraph is the expiry date (meaning the expiry date under Article 34-3(2)(ii) of the FIEA as applied mutatis mutandis by Article 34-4(6) thereof as applied mutatis mutandis by Article 52-2-5 of the Act; the same applies in item (i) of paragraph (2) of the following Article and in Article 34-2-16-2)"]
 def «第三十四条の二の十五第一項第二号の事項を公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第三十四条の二の十第一項第二号の事項を公表している» w «外国銀行代理業務»
@@ -72,7 +74,8 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
 営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする（外国銀行代理銀行がその外国銀行
 代理業務について定め公表した日）。 -/
 @[provision "34_2_15/1",
-  term "内閣府令で定める場合" context "第三十四条の二の十五第一項" en "case in which the expiry date may precede the one-year date (individual, foreign bank agency bank)"]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項に規定する内閣府令で定める場合は、外国銀行代理銀行が一定の日を定め、次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする"
+  en "the case specified by Cabinet Office Ordinance referred to in Article 34-3(2) of the FIEA as applied mutatis mutandis by Article 34-4(6) thereof as applied mutatis mutandis by Article 52-2-5 of the Act is the case where the foreign bank agency bank has fixed a certain date and makes public the following matters by posting in a place easily seen by the public at its business offices or another appropriate method"]
 def «第三十四条の二の十五第一項の場合» (w : «第三十四条の二の十の期限日の定め») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» w.«to第五十二条の二の二の事実» «外国銀行代理銀行» «外国銀行代理業務» ∧
@@ -88,7 +91,8 @@ instance (w : «第三十四条の二の十の期限日の定め») (b : Ref «�
 
 /-- 第二項: 前項の規定により定めた日であつて承諾日 a から起算して一年以内の日のうち最も遅い日（なければ none。
 第三十四条の二の十第二項と同じ定め）。 -/
-@[provision "34_2_15/2"]
+@[provision "34_2_15/2", term "外国銀行代理銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日"
+  en "the latest of the dates fixed by the foreign bank agency bank under the preceding paragraph that falls within one year from the date of acceptance"]
 def «第三十四条の二の十五_一年以内の定めた日のうち最も遅い日» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») (a : Date) : Option Date :=
   «第三十四条の二の十_一年以内の定めた日のうち最も遅い日» w «外国銀行代理業務» a
@@ -98,7 +102,8 @@ def «第三十四条の二の十五_一年以内の定めた日のうち最も�
 の日のうち最も遅い日とする。外国銀行代理銀行がその外国銀行代理業務について受けた申出について求める。前項の場合に
 当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。 -/
 @[provision "34_2_15/2",
-  term "内閣府令で定める日" context "第三十四条の二の十五第二項" en "expiry date specified by Cabinet Office Ordinance (individual, foreign bank agency bank)", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項に規定する内閣府令で定める日は、外国銀行代理銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日とする"
+  en "the date specified by Cabinet Office Ordinance referred to in Article 34-3(2) of the FIEA as applied mutatis mutandis by Article 34-4(6) thereof as applied mutatis mutandis by Article 52-2-5 of the Act is the latest of the dates fixed by the foreign bank agency bank under the preceding paragraph that falls within one year from the date of acceptance", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の二の十五第二項の内閣府令で定める日» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Option Date :=

@@ -35,8 +35,6 @@ import Law.L356AC0000000059.Art52_73
   漏らしたか・自己の利益のために使用したかは者と情報の間の事実とする。
 * 第二項の「紛争解決等業務に従事する」は機関とその者の間の事実とする。 -/
 
--- lint: allow party 52_64/1 第五十二条の六十の三十一の同じ語は認定電子決済等取扱事業者協会の役員等であり、本項は指定紛争解決機関の紛争解決委員・役員・職員等を «第五十二条の六十四第一項の者» で判断する
-
 open Horei
 
 namespace «銀行法»
@@ -46,14 +44,15 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 紛争解決委員等が紛争解決等業務に関して知り得た一の秘密又は情報。 -/
-@[provision "52_64/1", entity]
+@[provision "52_64/1", term "紛争解決等業務に関して知り得た秘密"
+    en "secret learned in connection with dispute resolution services", entity]
 structure «第五十二条の六十四_情報» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十四の判断に必要な、指定紛争解決機関とその紛争解決委員・役員・職員（であつた者）、紛争解決等業務
 に関して知り得た情報とその漏えい・使用に関する事実（第五十二条の七十一の事実（申立てを受けた紛争解決手続）と人の事実を
 拡張する。）。 -/
-@[provision "52_64/1", situation]
+@[provision "52_64", situation]
 structure «第五十二条の六十四の事実» extends «第五十二条の七十一の事実», «民法».«人の事実» where
   /-- 第一項: その紛争解決委員（第二引数）が、その申立て（第一引数）についての紛争解決委員の職を退いたか。 -/
   «第五十二条の六十四_紛争解決委員の職を退いた» :
@@ -71,31 +70,19 @@ structure «第五十二条の六十四の事実» extends «第五十二条の�
   /-- 第二項: その者（第二引数）がその機関（第一引数）の紛争解決等業務に従事する者であるか。 -/
   «第五十二条の六十四第二項_紛争解決等業務に従事する» :
     («指定紛争解決機関» : Ref «民法».«人») → («者» : Ref «民法».«人») → Bool
-attribute [provision "52_64/1", term "これらの職にあつた者" context "紛争解決委員" paraphrase "これらの職にあつた者" en "has left the office of dispute resolution commissioner"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四_紛争解決委員の職を退いた»
+attribute [provision "52_64/1", term "これらの職にあつた者" en "has left the office of dispute resolution commissioner"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四_紛争解決委員の職を退いた»
 attribute [provision "52_64/1", term "紛争解決等業務に関して知り得た" en "was learned in connection with dispute resolution services"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_紛争解決等業務に関して知り得た»
-attribute [provision "52_64/1", term "秘密を漏らした" paraphrase "秘密を漏らし" en "has divulged the secret"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_漏らした»
-attribute [provision "52_64/1", term "自己の利益のために使用した" paraphrase "自己の利益のために使用し" en "has used the secret for their own benefit"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_自己の利益のために使用した»
+attribute [provision "52_64/1", term "秘密を漏らし" en "divulge the secret"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_漏らした»
+attribute [provision "52_64/1", term "自己の利益のために使用し" en "use it for their own benefit"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_自己の利益のために使用した»
+attribute [provision "52_64/1", term "秘密" en "secret"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第一項_秘密である»
 attribute [provision "52_64/2", term "紛争解決等業務に従事する" en "is engaged in dispute resolution services"] «銀行法».«第五十二条の六十四の事実».«第五十二条の六十四第二項_紛争解決等業務に従事する»
 
 /-! ## 紛争解決委員・役員・職員 -/
 
-/-- 第一項括弧書: その者が、その機関の紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員）
-として選任された者である（現にその職にあるかを問わない。）。その機関が受けた申立てのいずれかについて、申立先が
-その機関であり、その申立てについて選任された紛争解決委員である。 -/
-@[provision "52_64/1"]
-def «第五十二条の六十四_紛争解決委員として選任された» (w : «第五十二条の六十四の事実»)
-    («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
-  ∃ a ∈ w.«第五十二条の七十一_申立てを受けた紛争解決手続» «指定紛争解決機関»,
-    w.«第五十二条の七十三_申立先» a = «指定紛争解決機関» ∧
-    «紛争解決委員» w.«to第五十二条の七十三の紛争解決手続の事実» a «者»
-
-instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
-    Decidable («第五十二条の六十四_紛争解決委員として選任された» w a p) := by
-  unfold «第五十二条の六十四_紛争解決委員として選任された»; infer_instance
-
 /-- 第一項括弧書: その機関の紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員）である
 （現にその職にある。）。選任された申立てのいずれかについて、その職を退いていない。 -/
-@[provision "52_64/1", term "紛争解決委員" context "第五十二条の六十四" en "dispute resolution commissioner (Article 52-64)"]
+@[provision "52_64/1", term "紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員をいう。次項、次条第二項並びに第五十二条の六十七第二項及び第四項において同じ。）"
+    en "dispute resolution commissioner (meaning a dispute resolution commissioner appointed under Article 52-73(2))"]
 def «第五十二条の六十四_紛争解決委員» (w : «第五十二条の六十四の事実»)
     («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第五十二条の七十一_申立てを受けた紛争解決手続» «指定紛争解決機関»,
@@ -107,48 +94,21 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
     Decidable («第五十二条の六十四_紛争解決委員» w a p) := by
   unfold «第五十二条の六十四_紛争解決委員»; infer_instance
 
-/-- 第一項: その機関の紛争解決委員の職にあつた者（選任された申立てのいずれかについて、その職を退いた。）。 -/
-@[provision "52_64/1"]
-def «第五十二条の六十四_紛争解決委員の職にあつた» (w : «第五十二条の六十四の事実»)
-    («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
-  ∃ a ∈ w.«第五十二条の七十一_申立てを受けた紛争解決手続» «指定紛争解決機関»,
-    w.«第五十二条の七十三_申立先» a = «指定紛争解決機関» ∧
-    «紛争解決委員» w.«to第五十二条の七十三の紛争解決手続の事実» a «者» ∧
-    w.«第五十二条の六十四_紛争解決委員の職を退いた» a «者» = true
-
-instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
-    Decidable («第五十二条の六十四_紛争解決委員の職にあつた» w a p) := by
-  unfold «第五十二条の六十四_紛争解決委員の職にあつた»; infer_instance
-
-/-- 第一項・第二項: 指定紛争解決機関の役員に当たる地位（銀行法は定義しない。機関の設立の根拠法上の役員である
-業務を執行する社員、取締役、執行役、会計参与、監査役、理事、監事と、人格のない社団又は財団の代表者又は管理人）。 -/
-@[provision "52_64/1"]
-def «第五十二条の六十四_役員の地位» : List «民法».«法人における地位» :=
-  [.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事», .«代表者又は管理人»]
-
-/-- 第一項・第二項: その者がその機関の役員である（現にその地位に就いている。）。 -/
-@[provision "52_64/1", term "役員" context "指定紛争解決機関" en "officer (designated dispute resolution organization)"]
+/-- 第一項・第二項: その者がその機関の役員である（現にその地位に就いている。）。役員に当たる地位は、銀行法が定義
+しないので、機関の設立の根拠法上の役員（業務を執行する社員、取締役、執行役、会計参与、監査役、理事、監事）と人格の
+ない社団又は財団の代表者又は管理人とする。 -/
+@[provision "52_64/1", term "役員" en "officer (designated dispute resolution organization)"]
 def «第五十二条の六十四_役員である» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
     Prop :=
-  (w.«就いている地位» «指定紛争解決機関» «者»).any (fun k => decide (k ∈ «第五十二条の六十四_役員の地位»)) = true
+  (w.«就いている地位» «指定紛争解決機関» «者»).any (fun k => decide (k ∈ ([.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事»,
+    .«代表者又は管理人»] : List «民法».«法人における地位»))) = true
 
 instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
     Decidable («第五十二条の六十四_役員である» w a p) := by
   unfold «第五十二条の六十四_役員である»; infer_instance
 
-/-- 第一項: その機関の役員の職にあつた者（役員の地位のいずれかを退いた。）。 -/
-@[provision "52_64/1"]
-def «第五十二条の六十四_役員の職にあつた» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
-    Prop :=
-  «第五十二条の六十四_役員の地位».any
-    (fun k => (w.«地位を退いた日» «指定紛争解決機関» «者» k).isSome) = true
-
-instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
-    Decidable («第五十二条の六十四_役員の職にあつた» w a p) := by
-  unfold «第五十二条の六十四_役員の職にあつた»; infer_instance
-
 /-- 第一項・第二項: その者がその機関の職員である。 -/
-@[provision "52_64/1"]
+@[provision "52_64/1", term "職員" en "employee"]
 def «第五十二条の六十四_職員である» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
     Prop :=
   w.«法人の職員である» «指定紛争解決機関» «者» = true
@@ -157,31 +117,28 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
     Decidable («第五十二条の六十四_職員である» w a p) := by
   unfold «第五十二条の六十四_職員である»; infer_instance
 
-/-- 第一項: その機関の職員の職にあつた者。 -/
-@[provision "52_64/1"]
-def «第五十二条の六十四_職員の職にあつた» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
-    Prop :=
-  (w.«職員の職を退いた日» «指定紛争解決機関» «者»).isSome = true
-
-instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
-    Decidable («第五十二条の六十四_職員の職にあつた» w a p) := by
-  unfold «第五十二条の六十四_職員の職にあつた»; infer_instance
-
-/-- 第一項: その機関の紛争解決委員、役員又は職員の職にあつた者（「これらの職にあつた者」）である。 -/
+/-- 第一項: その機関の紛争解決委員、役員又は職員の職にあつた者（「これらの職にあつた者」）である。紛争解決委員の
+職にあつた者は、選任された申立てのいずれかについてその職を退いた者、役員の職にあつた者は役員の地位（`«第五十二条の
+六十四_役員である»` と同じ）のいずれかを退いた者、職員の職にあつた者は職員の職を退いた者である。 -/
 @[provision "52_64/1", term "これらの職にあつた者" en "former holder of such a position (designated dispute resolution organization)"]
 def «第五十二条の六十四_これらの職にあつた者» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
     Prop :=
-  «第五十二条の六十四_紛争解決委員の職にあつた» w «指定紛争解決機関» «者» ∨
-  «第五十二条の六十四_役員の職にあつた» w «指定紛争解決機関» «者» ∨
-  «第五十二条の六十四_職員の職にあつた» w «指定紛争解決機関» «者»
+  (∃ a ∈ w.«第五十二条の七十一_申立てを受けた紛争解決手続» «指定紛争解決機関»,
+    w.«第五十二条の七十三_申立先» a = «指定紛争解決機関» ∧
+    «紛争解決委員» w.«to第五十二条の七十三の紛争解決手続の事実» a «者» ∧
+    w.«第五十二条の六十四_紛争解決委員の職を退いた» a «者» = true) ∨
+  ([.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事», .«代表者又は管理人»] :
+      List «民法».«法人における地位»).any
+    (fun k => (w.«地位を退いた日» «指定紛争解決機関» «者» k).isSome) = true ∨
+  (w.«職員の職を退いた日» «指定紛争解決機関» «者»).isSome = true
 
 instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«人») :
     Decidable («第五十二条の六十四_これらの職にあつた者» w a p) := by
   unfold «第五十二条の六十四_これらの職にあつた者»; infer_instance
 
 /-- 第一項: 指定紛争解決機関の紛争解決委員若しくは役員若しくは職員又はこれらの職にあつた者である。 -/
-@[provision "52_64/1", term "紛争解決委員、役員若しくは職員又はこれらの職にあつた者の別"
-    paraphrase "若しくは役員若しくは職員又はこれらの職にあつた者" en "position held in the organization"]
+@[provision "52_64/1", term "指定紛争解決機関の紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員をいう。次項、次条第二項並びに第五十二条の六十七第二項及び第四項において同じ。）若しくは役員若しくは職員又はこれらの職にあつた者"
+    en "a dispute resolution commissioner, officer or employee of a designated dispute resolution organization, or a person who formerly held such a position"]
 def «第五十二条の六十四第一項の者» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
   («第五十二条の六十四_紛争解決委員» w «指定紛争解決機関» «者» ∨
@@ -196,7 +153,7 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
 /-! ## 第一項 秘密保持義務 -/
 
 /-- 第一項: 秘密（評価を要する概念）。 -/
-@[provision "52_64/1", term "秘密" context "第五十二条の六十四第一項" en "secret (Article 52-64(1))" status "open"]
+@[provision "52_64/1", term "秘密" en "secret (Article 52-64(1))" status "open"]
 def «第五十二条の六十四第一項_秘密» (w : «第五十二条の六十四の事実») («情報» : Ref «第五十二条の六十四_情報») : Prop :=
   w.«第五十二条の六十四第一項_秘密である» «情報» = true
 
@@ -206,7 +163,8 @@ instance (w : «第五十二条の六十四の事実») (x : Ref «第五十二�
 
 /-- 第一項（禁止の内容）: その者がその機関の紛争解決等業務に関して知り得た秘密を漏らし、又は自己の利益のために
 使用する。 -/
-@[provision "52_64/1"]
+@[provision "52_64/1", term "紛争解決等業務に関して知り得た秘密を漏らし、又は自己の利益のために使用し"
+    en "divulge a secret learned in connection with dispute resolution services, or use it for their own benefit"]
 def «第五十二条の六十四第一項_業務上知り得た秘密を漏らし又は自己の利益のために使用する»
     (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人»)
     («情報» : Ref «第五十二条の六十四_情報») : Prop :=
@@ -221,7 +179,8 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
 
 /-- 第一項: 指定紛争解決機関の紛争解決委員若しくは役員若しくは職員又はこれらの職にあつた者は、紛争解決等業務に
 関して知り得た秘密を漏らし、又は自己の利益のために使用してはならない。これらの者がこれをすれば本項に違反する。 -/
-@[provision "52_64/1", term "指定紛争解決機関の紛争解決委員等の秘密保持義務" paraphrase "紛争解決等業務に関して知り得た秘密を漏らし、又は自己の利益のために使用してはならない" en "duty of confidentiality of dispute resolution commissioners, officers and employees of a designated dispute resolution organization"]
+@[provision "52_64/1", term "指定紛争解決機関の紛争解決委員（第五十二条の七十三第二項の規定により選任された紛争解決委員をいう。次項、次条第二項並びに第五十二条の六十七第二項及び第四項において同じ。）若しくは役員若しくは職員又はこれらの職にあつた者は、紛争解決等業務に関して知り得た秘密を漏らし、又は自己の利益のために使用してはならない"
+    en "a dispute resolution commissioner, officer or employee of a designated dispute resolution organization, or a person who formerly held such a position, must not divulge a secret learned in connection with dispute resolution services or use it for their own benefit"]
 def «第五十二条の六十四第一項違反» (w : «第五十二条の六十四の事実») («指定紛争解決機関» «者» : Ref «民法».«人»)
     («情報» : Ref «第五十二条の六十四_情報») : Prop :=
   «第五十二条の六十四第一項の者» w «指定紛争解決機関» «者» ∧
@@ -235,7 +194,8 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
 
 /-- 第二項: 指定紛争解決機関の紛争解決委員又は役員若しくは職員（現にその職にある者。「これらの職にあつた者」を
 含まない。）である。 -/
-@[provision "52_64/2"]
+@[provision "52_64/2", term "指定紛争解決機関の紛争解決委員又は役員若しくは職員"
+    en "dispute resolution commissioner, officer or employee of a designated dispute resolution organization"]
 def «第五十二条の六十四第二項_紛争解決委員又は役員若しくは職員» (w : «第五十二条の六十四の事実»)
     («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
@@ -249,8 +209,8 @@ instance (w : «第五十二条の六十四の事実») (a p : Ref «民法».«
 
 /-- 第二項: 指定紛争解決機関の紛争解決委員又は役員若しくは職員で紛争解決等業務に従事する者は、刑法その他の罰則の
 適用については、法令により公務に従事する職員とみなす。 -/
-@[provision "52_64/2", term "法令により公務に従事する職員とみなす"
-    en "deemed to be an official engaged in public service under laws and regulations"]
+@[provision "52_64/2", term "指定紛争解決機関の紛争解決委員又は役員若しくは職員で紛争解決等業務に従事する者は、刑法（明治四十年法律第四十五号）その他の罰則の適用については、法令により公務に従事する職員とみなす"
+    en "a dispute resolution commissioner, officer or employee of a designated dispute resolution organization engaged in dispute resolution services is deemed to be an official engaged in public service under laws and regulations for the purpose of the Penal Code and other penal provisions"]
 def «第五十二条の六十四第二項_法令により公務に従事する職員とみなす» (w : «第五十二条の六十四の事実»)
     («指定紛争解決機関» «者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十四第二項_紛争解決委員又は役員若しくは職員» w «指定紛争解決機関» «者» ∧

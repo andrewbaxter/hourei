@@ -29,7 +29,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 内閣総理大臣の銀行代理業者に対する一の報告又は資料の提出の求め。 -/
-@[provision "52_53/1", entity]
+@[provision "52_53/1", term "報告又は資料の提出を求め" en "request for reports or materials", entity]
 structure «第五十二条の五十三の報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
@@ -49,12 +49,14 @@ structure «第五十二条の五十三の報告又は資料の提出の求め�
   /-- 内閣総理大臣が銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めたか。 -/
   «銀行代理業の健全かつ適切な運営を確保するため必要があると認めた» :
     Ref «第五十二条の五十三の報告又は資料の提出の求め» → Bool
-attribute [provision "52_53/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し" en "concerns the business or financial condition"] «銀行法».«第五十二条の五十三の報告又は資料の提出の求めの事実».«第五十二条の五十三_求めが業務又は財産の状況に関するものである»
+attribute [provision "52_53/1", term "当該銀行代理業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求め" en "request the bank agent for reports or materials on its business or financial condition"] «銀行法».«第五十二条の五十三の報告又は資料の提出の求めの事実».«第五十二条の五十三_報告又は資料の提出を求められる者»
+attribute [provision "52_53/1", term "銀行代理業者の銀行代理業の健全かつ適切な運営" en "sound and appropriate operation of the bank agency services of a bank agent"] «銀行法».«第五十二条の五十三の報告又は資料の提出の求めの事実».«第五十二条の五十三_運営の確保が問題となる銀行代理業者»
+attribute [provision "52_53/1", term "その業務又は財産の状況に関し" en "concerning its business or financial condition"] «銀行法».«第五十二条の五十三の報告又は資料の提出の求めの事実».«第五十二条の五十三_求めが業務又は財産の状況に関するものである»
+attribute [provision "52_53/1", term "銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認め" actor "内閣総理大臣" en "deem it necessary to ensure the sound and appropriate operation of the bank agency services of a bank agent"] «銀行法».«第五十二条の五十三の報告又は資料の提出の求めの事実».«銀行代理業の健全かつ適切な運営を確保するため必要があると認めた»
 
 /-- 第一項: 銀行代理業者に対し報告又は資料の提出を求める権限。 -/
-@[provision "52_53/1", term "報告又は資料の提出を求める権限" context "銀行代理業者に対する"
-    paraphrase "報告又は資料の提出を求めることができる"
-    en "authority to request reports or materials from a bank agent"]
+@[provision "52_53/1", term "当該銀行代理業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求めることができる"
+    en "may request the bank agent to report or submit materials on its business or financial condition"]
 def «第五十二条の五十三の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の五十三の報告又は資料の提出の求め"
 
@@ -63,8 +65,8 @@ def «第五十二条の五十三の報告又は資料の提出の求めの権�
 /-- 第一項: 銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき
 （評価を要する概念）。 -/
 @[provision "52_53/1",
-    term "銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣"
-    en "when deemed necessary to ensure the sound and appropriate operation of bank agency services"
+    term "銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるときは" actor "内閣総理大臣"
+    en "when it is deemed necessary for a bank agent to ensure the sound and appropriate operation of bank agency services"
     status "open"]
 def «第五十二条の五十三の必要があると認める»
     (w : «第五十二条の五十三の報告又は資料の提出の求めの事実»)
@@ -76,27 +78,17 @@ instance (w : «第五十二条の五十三の報告又は資料の提出の求�
     Decidable («第五十二条の五十三の必要があると認める» w k) := by
   unfold «第五十二条の五十三の必要があると認める»; infer_instance
 
-/-- 第一項: 求めの相手方が銀行代理業者であり、運営の確保が問題となる当該銀行代理業者自身である。 -/
-@[provision "52_53/1"]
-def «第五十二条の五十三の相手方» (w : «第五十二条の五十三の報告又は資料の提出の求めの事実»)
-    («銀行代理業者» : Ref «民法».«人») («求め» : Ref «第五十二条の五十三の報告又は資料の提出の求め») : Prop :=
-  «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
-  w.«第五十二条の五十三_運営の確保が問題となる銀行代理業者» «求め» = «銀行代理業者» ∧
-  w.«第五十二条の五十三_報告又は資料の提出を求められる者» «求め» = «銀行代理業者»
-
-instance (w : «第五十二条の五十三の報告又は資料の提出の求めの事実») (p : Ref «民法».«人»)
-    (k : Ref «第五十二条の五十三の報告又は資料の提出の求め») :
-    Decidable («第五十二条の五十三の相手方» w p k) := by
-  unfold «第五十二条の五十三の相手方»; infer_instance
-
 /-- 第一項: 内閣総理大臣は、銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると
 認めるときは、当該銀行代理業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求めることが
 できる。 -/
-@[provision "52_53/1", term "銀行代理業者に対する報告又は資料の提出の求め" paraphrase "報告又は資料の提出を求めることができる" en "request to a bank agent for reports or materials"]
+@[provision "52_53/1", term "内閣総理大臣は、銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるときは、当該銀行代理業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求めることができる"
+    en "the Prime Minister may, when deeming it necessary to ensure the sound and appropriate operation of a bank agent's bank agency services, request the bank agent to report or submit materials on its business or financial condition"]
 def «第五十二条の五十三_報告又は資料の提出を求めることができる»
     (w : «第五十二条の五十三の報告又は資料の提出の求めの事実») («銀行代理業者» : Ref «民法».«人»)
     («求め» : Ref «第五十二条の五十三の報告又は資料の提出の求め») : Prop :=
-  «第五十二条の五十三の相手方» w «銀行代理業者» «求め» ∧
+  «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
+  w.«第五十二条の五十三_運営の確保が問題となる銀行代理業者» «求め» = «銀行代理業者» ∧
+  w.«第五十二条の五十三_報告又は資料の提出を求められる者» «求め» = «銀行代理業者» ∧
   «第五十二条の五十三の必要があると認める» w «求め» ∧
   w.«第五十二条の五十三_求めが業務又は財産の状況に関するものである» «求め» = true
 
@@ -105,8 +97,8 @@ instance (w : «第五十二条の五十三の報告又は資料の提出の求�
     Decidable («第五十二条の五十三_報告又は資料の提出を求めることができる» w p k) := by
   unfold «第五十二条の五十三_報告又は資料の提出を求めることができる»; infer_instance
 
-/-- 第一項: 報告又は資料の提出を求める行政機関（第五十九条により、その権限を行う行政機関）。 -/
-@[provision "52_53/1"]
+/-- 第一項: 報告又は資料の提出を求める行政機関（内閣総理大臣。第五十九条により、その権限を行う行政機関）。 -/
+@[provision "52_53/1", term "内閣総理大臣" en "the Prime Minister"]
 def «第五十二条の五十三_報告又は資料の提出を求める行政機関»
     (w : «第五十二条の五十三の報告又は資料の提出の求めの事実») («銀行代理業者» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=

@@ -21,9 +21,10 @@ import Law.L357M50000040010.Table4
   状況 `«第三十四条の六十四の七の事実»` に置く。この状況は、法第五十二条の六十の八第二項（みなし）と法第五十二条の
   六十一の六の状況（`«第五十二条の六十の八第二項の第五十二条の六十一の六の事実»`）、別表第四、第五条の
   `«金融庁長官等の事実»`、第一条の三の三の状況を拡張する（旧符号化は変更と届出書ごとの記録を持たせていた。）。
-* 第一項: 変更の内容は変更の事実（`«第三十四条の六十四の七_変更の内容»`）で、所在地の変更に限つてその事情
+* 第一項: 各号の変更（所在地の変更をした、変更前の所在地に復した、第三十四条の六十四の二第一項第四号に掲げる事項を
+  変更した）は変更の事実（Bool）で、所在地の変更についてその事情
   （「増改築その他のやむを得ない理由」「変更前の所在地に復することが明らか」。いずれも判断を要する事項
-  `status "open"`）を問う。第二号の「前号に規定する所在地の変更」は、復する変更が指す先にした変更（実体）について
+  `status "open"`）を問う。第二号の「前号に規定する所在地の変更」は、復した変更が指す先にした変更（実体）について
   第一号を判断する（旧符号化は先にした変更の事情を復する変更の記録に写していた。）。本項は法第五十二条の六十一の六の
   `«銀行法».«届出不要の場合»` に答える（`defines`）。
 * 第二項括弧書の電子決済等代行業者（「以下同じ」）は、法第二条第二十二項の電子決済等代行業者、法第五十二条の六十の
@@ -50,23 +51,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第一項: 変更の内容（各号の判断に必要な別）。 -/
-@[provision "34_64_7/1"]
-inductive «第三十四条の六十四の七_変更の内容» where
-  /-- 第一号: 営業所又は事務所の所在地の変更（増改築その他のやむを得ない理由によるか、変更前の所在地に復することが
-  明らかかを伴う。いずれも判断を要する。）。 -/
-  | «営業所又は事務所の所在地の変更» («増改築その他のやむを得ない理由による» : Bool)
-      («変更前の所在地に復することが明らか» : Bool)
-  /-- 第二号: 先にした所在地の変更に係る営業所又は事務所を変更前の所在地に復する変更（先にした変更を指す。）。 -/
-  | «変更前の所在地に復する変更» («先にした所在地の変更» : Ref «第五十二条の六十一の六の変更»)
-  /-- 第三号: 第三十四条の六十四の二第一項第四号に掲げる事項（他に営む業務の種類）の変更。 -/
-  | «第三十四条の六十四の二第一項第四号に掲げる事項の変更»
-  /-- その他の変更（商号、名称又は氏名、役員の氏名、営業所又は事務所の名称など）。 -/
-  | «その他の変更»
-  deriving Repr, DecidableEq
-
 /-- 第三項: 法第五十二条の六十一の六第三項の規定による変更の届出の届出書（添付書類を含む。）。 -/
-@[provision "34_64_7/3", entity]
+@[provision "34_64_7/3", term "届出書" en "notification", entity]
 structure «第三十四条の六十四の七第三項の届出書» where
   deriving Repr, DecidableEq
 
@@ -78,14 +64,27 @@ structure «第三十四条の六十四の七第二項の電子決済等代行�
   代行業を行うか（同条第二項により電子決済等代行業者とみなされるか）。 -/
   «第三十四条の六十四の七_金融サービス仲介業者が同法第十八条第一項の規定により電子決済等代行業を行う» :
     Ref «民法».«人» → Bool
+attribute [provision "34_64_7/2", term "金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者" en "financial service intermediary deemed an electronic payment intermediary under Article 18(2) of the Act on Provision of Financial Services (input until that Act is encoded)"] «銀行法施行規則».«第三十四条の六十四の七第二項の電子決済等代行業者の事実».«第三十四条の六十四の七_金融サービス仲介業者が同法第十八条第一項の規定により電子決済等代行業を行う»
 
 /-- 本条の判断に必要な、変更とその届出書に関する事実（変更ごと、届出ごと）。 -/
 @[provision "34_64_7", situation]
 structure «第三十四条の六十四の七の事実» extends «第五十二条の六十の八第二項の第五十二条の六十一の六の事実»,
     «第三十四条の六十四の七第二項の電子決済等代行業者の事実», «別表第四の届出の事実», «金融庁長官等の事実»,
     «第一条の三の三の事実» where
-  /-- 第一項: 変更の内容。 -/
-  «第三十四条の六十四の七_変更の内容» : Ref «第五十二条の六十一の六の変更» → «第三十四条の六十四の七_変更の内容»
+  /-- 第一項第一号: その変更が、営業所又は事務所の所在地を他の所在地に変更したものであるか。 -/
+  «第三十四条の六十四の七_所在地の変更をした» : Ref «第五十二条の六十一の六の変更» → Bool
+  /-- 第一項第一号: 増改築その他のやむを得ない理由によりその所在地の変更をしたか（判断を要する。）。 -/
+  «第三十四条の六十四の七_増改築その他のやむを得ない理由による» : Ref «第五十二条の六十一の六の変更» → Bool
+  /-- 第一項第一号括弧書: その所在地の変更について、変更前の所在地に復することが明らかであるか（判断を要する。）。 -/
+  «第三十四条の六十四の七_変更前の所在地に復することが明らかである» : Ref «第五十二条の六十一の六の変更» → Bool
+  /-- 第一項第二号: その変更が、営業所又は事務所を変更前の所在地に復したものであるか。 -/
+  «第三十四条の六十四の七_変更前の所在地に復した» : Ref «第五十二条の六十一の六の変更» → Bool
+  /-- 第一項第二号: 変更前の所在地に復した変更について、先にした所在地の変更（復した変更である場合に限つて問う。）。 -/
+  «第三十四条の六十四の七_復する先にした変更» :
+    Ref «第五十二条の六十一の六の変更» → Ref «第五十二条の六十一の六の変更»
+  /-- 第一項第三号: その変更が、第三十四条の六十四の二第一項第四号に掲げる事項（他に営む業務の種類）の変更であるか。 -/
+  «第三十四条の六十四の七_第三十四条の六十四の二第一項第四号に掲げる事項を変更した» :
+    Ref «第五十二条の六十一の六の変更» → Bool
   /-- 第二項: その変更について法第五十二条の六十一の六第一項の届出として提出した別表第四の届出（提出していなければ
   none）。 -/
   «第三十四条の六十四の七_第二項の届出» : Ref «第五十二条の六十一の六の変更» → Option (Ref «別表第四の届出»)
@@ -108,61 +107,56 @@ structure «第三十四条の六十四の七の事実» extends «第五十二�
   /-- 第三項: 届出書を提出した先（行政機関）。 -/
   «第三十四条の六十四の七第三項_届出書を提出した先» :
     Ref «第三十四条の六十四の七第三項の届出書» → Ref «国家行政組織法».«行政機関»
-attribute [provision "34_64_7/1/3", term "変更をした登録事項" paraphrase "に掲げる事項を変更した場合" en "registered matter that was changed"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_変更の内容»
-attribute [provision "34_64_7/2", term "別表第四の届出書" paraphrase "同表中欄に定める事項を記載した届出書" en "notification under Appended Table 4"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第二項の届出»
-attribute [provision "34_64_7/2", term "金融庁長官等" en "authority to which the notification and attached documents were submitted"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第二項の届出書を提出した先»
-attribute [provision "34_64_7/3", term "届出書に当該変更の内容を記載した" paraphrase "当該変更の内容及び変更年月日を記載した届出書" en "has stated the content of the change in the notification"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書に変更の内容を記載した»
-attribute [provision "34_64_7/3", term "届出書に変更年月日を記載した" paraphrase "当該変更の内容及び変更年月日を記載した届出書" en "has stated the date of the change in the notification"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書に変更年月日を記載した»
-attribute [provision "34_64_7/3", term "届出書に理由書を添付した" paraphrase "届出書に理由書及び" en "has attached a statement of reasons to the notification"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_理由書を添付した»
-attribute [provision "34_64_7/3", term "第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面を添付した" paraphrase "第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面" en "has attached a document stating the type of other business it conducts"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_他に営む業務の種類を記載した書面を添付した»
-attribute [provision "34_64_7/3", term "金融庁長官等" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書を提出した先»
+attribute [provision "34_64_7/1/1", term "営業所又は事務所の所在地の変更をした" en "changed the location of a business office or other office"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_所在地の変更をした»
+attribute [provision "34_64_7/1/1", term "増改築その他のやむを得ない理由" en "extension, renovation or other unavoidable reason"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_増改築その他のやむを得ない理由による»
+attribute [provision "34_64_7/1/1", term "変更前の所在地に復することが明らか" en "evidently returning to the location before the change"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_変更前の所在地に復することが明らかである»
+attribute [provision "34_64_7/1/2", term "営業所又は事務所を変更前の所在地に復した" en "returned the business office or other office to its location before the change"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_変更前の所在地に復した»
+attribute [provision "34_64_7/1/2", term "前号に規定する所在地の変更" en "change of location under the preceding item"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_復する先にした変更»
+attribute [provision "34_64_7/1/3", term "第三十四条の六十四の二第一項第四号に掲げる事項を変更した" en "changed the matters listed in Article 34-64-2(1)(iv)"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第三十四条の六十四の二第一項第四号に掲げる事項を変更した»
+attribute [provision "34_64_7/2", term "同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類" en "notification stating the matters specified in the middle column of the Table and the attached documents specified in its right column"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第二項の届出»
+attribute [provision "34_64_7/2", term "金融庁長官等" en "Commissioner of the Financial Services Agency, etc. (to whom the notification and attached documents were submitted)"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第二項の届出書を提出した先»
+attribute [provision "34_64_7/3", term "届出書" en "notification submitted"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_第三項の届出»
+attribute [provision "34_64_7/3", term "行うこととなつた" en "acts it came to carry out"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七_変更により行うこととなつた行為»
+attribute [provision "34_64_7/3", term "当該変更の内容" "を記載" en "has stated the content of the change"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書に変更の内容を記載した»
+attribute [provision "34_64_7/3", term "変更年月日を記載" en "has stated the date of the change"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書に変更年月日を記載した»
+attribute [provision "34_64_7/3", term "理由書" en "has attached a statement of reasons"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_理由書を添付した»
+attribute [provision "34_64_7/3", term "第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面" en "has attached a document stating the matters listed in Article 34-64-2(1)(iv)"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_他に営む業務の種類を記載した書面を添付した»
+attribute [provision "34_64_7/3", term "金融庁長官等" en "Commissioner of the Financial Services Agency, etc. (to whom the notification was submitted)"] «銀行法施行規則».«第三十四条の六十四の七の事実».«第三十四条の六十四の七第三項_届出書を提出した先»
 
 /-! ## 第一項第一号 -/
 
 /-- 第一号: 増改築その他のやむを得ない理由により所在地の変更をした（判断を要する。）。 -/
-@[provision "34_64_7/1/1", term "増改築その他のやむを得ない理由" context "電子決済等代行業者の営業所又は事務所"
-    en "extension, renovation or other unavoidable reason (office of an electronic payment intermediary)"
+@[provision "34_64_7/1/1", term "増改築その他のやむを得ない理由"
+    en "extension, renovation or other unavoidable reason"
     status "open"]
 def «第三十四条の六十四の七のやむを得ない理由» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  match w.«第三十四条の六十四の七_変更の内容» «変更» with
-  | .«営業所又は事務所の所在地の変更» r _ => r = true
-  | _ => False
+  w.«第三十四条の六十四の七_増改築その他のやむを得ない理由による» «変更» = true
 
 instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第三十四条の六十四の七のやむを得ない理由» w c) := by
-  unfold «第三十四条の六十四の七のやむを得ない理由»; split <;> infer_instance
+  unfold «第三十四条の六十四の七のやむを得ない理由»; infer_instance
 
 /-- 第一号括弧書: 変更前の所在地に復することが明らかな場合（判断を要する。）。 -/
-@[provision "34_64_7/1/1", term "変更前の所在地に復することが明らかな場合" context "電子決済等代行業者"
-    en "evidently returning to the previous address (electronic payment intermediary)" status "open"]
+@[provision "34_64_7/1/1", term "変更前の所在地に復することが明らかな場合"
+    en "where it is evident that it will return to the location before the change" status "open"]
 def «第三十四条の六十四の七の復することが明らか» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  match w.«第三十四条の六十四の七_変更の内容» «変更» with
-  | .«営業所又は事務所の所在地の変更» _ b => b = true
-  | _ => False
+  w.«第三十四条の六十四の七_変更前の所在地に復することが明らかである» «変更» = true
 
 instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第三十四条の六十四の七の復することが明らか» w c) := by
-  unfold «第三十四条の六十四の七の復することが明らか»; split <;> infer_instance
-
-/-- 第一号: 増改築その他のやむを得ない理由により所在地の変更をした（変更前の所在地に復することが明らかな場合に
-限る。）事情である。 -/
-@[provision "34_64_7/1/1"]
-def «第三十四条の六十四の七第一項第一号の事情» (w : «第三十四条の六十四の七の事実»)
-    («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  «第三十四条の六十四の七のやむを得ない理由» w «変更» ∧ «第三十四条の六十四の七の復することが明らか» w «変更»
-
-instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
-    Decidable («第三十四条の六十四の七第一項第一号の事情» w c) := by
-  unfold «第三十四条の六十四の七第一項第一号の事情»; infer_instance
+  unfold «第三十四条の六十四の七の復することが明らか»; infer_instance
 
 /-- 第一号: 増改築その他のやむを得ない理由により営業所又は事務所の所在地の変更をした場合（変更前の所在地に
 復することが明らかな場合に限る。）。 -/
-@[provision "34_64_7/1/1"]
+@[provision "34_64_7/1/1", term "増改築その他のやむを得ない理由により営業所又は事務所の所在地の変更をした場合（変更前の所在地に復することが明らかな場合に限る。）"
+    en "where the location of a business office or other office has been changed due to extension, renovation or other unavoidable reason (limited to where it is evident that it will return to the location before the change)"]
 def «第三十四条の六十四の七第一項第一号の場合» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  «第三十四条の六十四の七第一項第一号の事情» w «変更»
+  «第三十四条の六十四の七のやむを得ない理由» w «変更» ∧
+  w.«第三十四条の六十四の七_所在地の変更をした» «変更» = true ∧
+  «第三十四条の六十四の七の復することが明らか» w «変更»
 
 instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第三十四条の六十四の七第一項第一号の場合» w c) := by
@@ -172,24 +166,25 @@ instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五�
 
 /-- 第二号: 前号に規定する所在地の変更に係る営業所又は事務所を変更前の所在地に復した場合（復する変更が指す先に
 した所在地の変更が前号の場合に当たる。）。 -/
-@[provision "34_64_7/1/2"]
+@[provision "34_64_7/1/2", term "前号に規定する所在地の変更に係る営業所又は事務所を変更前の所在地に復した場合"
+    en "where the business office or other office concerned by the change of location under the preceding item has been returned to its location before the change"]
 def «第三十四条の六十四の七第一項第二号の場合» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  match w.«第三十四条の六十四の七_変更の内容» «変更» with
-  | .«変更前の所在地に復する変更» e => «第三十四条の六十四の七第一項第一号の場合» w e
-  | _ => False
+  w.«第三十四条の六十四の七_変更前の所在地に復した» «変更» = true ∧
+  «第三十四条の六十四の七第一項第一号の場合» w (w.«第三十四条の六十四の七_復する先にした変更» «変更»)
 
 instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第三十四条の六十四の七第一項第二号の場合» w c) := by
-  unfold «第三十四条の六十四の七第一項第二号の場合»; split <;> infer_instance
+  unfold «第三十四条の六十四の七第一項第二号の場合»; infer_instance
 
 /-! ## 第一項第三号 -/
 
 /-- 第三号: 第三十四条の六十四の二第一項第四号に掲げる事項（他に営む業務の種類）を変更した場合。 -/
-@[provision "34_64_7/1/3"]
+@[provision "34_64_7/1/3", term "第三十四条の六十四の二第一項第四号に掲げる事項を変更した場合"
+    en "where the matters listed in Article 34-64-2(1)(iv) have been changed"]
 def «第三十四条の六十四の七第一項第三号の場合» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  w.«第三十四条の六十四の七_変更の内容» «変更» = .«第三十四条の六十四の二第一項第四号に掲げる事項の変更»
+  w.«第三十四条の六十四の七_第三十四条の六十四の二第一項第四号に掲げる事項を変更した» «変更» = true
 
 instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第三十四条の六十四の七第一項第三号の場合» w c) := by
@@ -199,8 +194,8 @@ instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五�
 
 /-- 第一項: 法第五十二条の六十一の六第一項に規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第三号）
 とする。 -/
-@[provision "34_64_7/1", term "法第五十二条の六十一の六第一項に規定する内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order under Article 52-61-6(1) of the Act", defines «銀行法».«届出不要の場合»]
+@[provision "34_64_7/1", term "法第五十二条の六十一の六第一項に規定する内閣府令で定める場合は、次に掲げる場合とする"
+    en "the cases specified by Cabinet Office Order under Article 52-61-6(1) of the Act are the following cases", defines «銀行法».«届出不要の場合»]
 def «第三十四条の六十四の七の内閣府令で定める場合» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   «第三十四条の六十四の七第一項第一号の場合» w «変更» ∨ «第三十四条の六十四の七第一項第二号の場合» w «変更» ∨
@@ -215,7 +210,7 @@ instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五�
 -- PLACEHOLDER 412AC0000000101:18/2 «第三十四条の六十四の七_金融サービス仲介業者が電子決済等代行業者とみなされる»
 /-- 第二項括弧書: 金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者
 とみなされる金融サービス仲介業者（同項が符号化されるまでは入力）。 -/
-@[provision "34_64_7/2", term "金融サービス提供法第十八条第二項により電子決済等代行業者とみなされる金融サービス仲介業者"
+@[provision "34_64_7/2", term "金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者"
     en "financial service intermediary deemed an electronic payment intermediary under Article 18(2) of the Act on Provision of Financial Services"
     status "external"]
 def «第三十四条の六十四の七_金融サービス仲介業者が電子決済等代行業者とみなされる»
@@ -229,7 +224,7 @@ instance (w : «第三十四条の六十四の七第二項の電子決済等代�
 /-- 第二項括弧書: 法第五十二条の六十の八第二項の規定により電子決済等代行業者とみなされる電子決済等取扱業者、又は
 金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる
 金融サービス仲介業者である。 -/
-@[provision "34_64_7/2", term "届出者の資格" paraphrase "電子決済等代行業者とみなされる" en "status of the notifier as a person deemed an electronic payment intermediary service provider"]
+@[provision "34_64_7/2", term "法第五十二条の六十の八第二項の規定により電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者" en "electronic payment handling service providers deemed electronic payment intermediaries under Article 52-60-8(2) of the Act and financial service intermediaries deemed such under Article 18(2) of the Act on Provision of Financial Services"]
 def «第三十四条の六十四の七第二項_電子決済等代行業者とみなされる» («基準日» : Date)
     (w : «第三十四条の六十四の七第二項の電子決済等代行業者の事実») («者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実» «者» ∨
@@ -242,8 +237,8 @@ instance («基準日» : Date) (w : «第三十四条の六十四の七第二�
 /-- 第二項: 電子決済等代行業者（法第二条第二十二項の電子決済等代行業者のほか、法第五十二条の六十の八第二項の
 規定により電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する
 法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者を含む。以下同じ。）。 -/
-@[provision "34_64_7/2", term "電子決済等代行業者" context "第三十四条の六十四の七第二項"
-    en "electronic payment intermediary service provider (Article 34-64-7(2))"]
+@[provision "34_64_7/2", term "電子決済等代行業者（法第五十二条の六十の八第二項の規定により電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者を含む。以下同じ。）"
+    en "electronic payment intermediary service provider (including those deemed such under Article 52-60-8(2) of the Act and Article 18(2) of the Act on Provision of Financial Services; the same applies hereinafter)"]
 def «第三十四条の六十四の七第二項_電子決済等代行業者» («基準日» : Date)
     (w : «第三十四条の六十四の七第二項の電子決済等代行業者の事実») («者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «者» ∨
@@ -253,15 +248,6 @@ instance («基準日» : Date) (w : «第三十四条の六十四の七第二�
     Decidable («第三十四条の六十四の七第二項_電子決済等代行業者» «基準日» w p) := by
   unfold «第三十四条の六十四の七第二項_電子決済等代行業者»; infer_instance
 
-/-- 第二項括弧書: 金融サービス提供法第十八条第二項により電子決済等代行業者とみなされる金融サービス仲介業者に
-法第五十二条の六十一の六を適用する状況（当該金融サービス仲介業者が登録を受けているとする。その他の事実はそのまま）。 -/
-@[provision "34_64_7/2"]
-def «第三十四条の六十四の七第二項_金融サービス仲介業者を電子決済等代行業者とみなした状況»
-    (w : «第三十四条の六十四の七の事実») («金融サービス仲介業者» : Ref «民法».«人») : «第五十二条の六十一の六の事実» :=
-  { w.«to第五十二条の六十一の六の事実» with
-    «第五十二条の六十一の二の登録を受けている» := fun q =>
-      if q = «金融サービス仲介業者» then true else w.«第五十二条の六十一の二の登録を受けている» q }
-
 /-! ## 第二項 -/
 
 /-- 第二項: 法第五十二条の六十一の六第一項の規定により届出を行う電子決済等代行業者は、別表第四上欄に掲げる区分に
@@ -269,7 +255,7 @@ def «第三十四条の六十四の七第二項_金融サービス仲介業者�
 期限は同項の届出義務（変更の日から三十日以内。末日が行政機関の休日に当たるときは翌開庁日まで）による。義務は同項の
 届出義務である（みなされる電子決済等取扱業者は法第五十二条の六十の八第二項による読替え後のもの、みなされる金融
 サービス仲介業者は登録を受けた者とみなした状況のもの。みなしは変更の日で判断する。）。 -/
-@[provision "34_64_7/2", term "法第五十二条の六十一の六第一項の規定による届出書の提出" paraphrase "法第五十二条の六十一の六第一項の規定により届出を行う" en "submission of the notification under Article 52-61-6, paragraph (1) of the Act"]
+@[provision "34_64_7/2", term "法第五十二条の六十一の六第一項の規定により届出を行う電子決済等代行業者（法第五十二条の六十の八第二項の規定により電子決済等代行業者とみなされる電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第二項の規定により電子決済等代行業者とみなされる金融サービス仲介業者を含む。以下同じ。）は、別表第四上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない" en "an electronic payment intermediary (including deemed ones) giving notification under Article 52-61-6(1) of the Act must submit to the Commissioner of the Financial Services Agency, etc. a notification stating the matters in the middle column of Appended Table 4 and the documents in its right column, by the categories in its left column"]
 def «第三十四条の六十四の七第二項の提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
     (w : «第三十四条の六十四の七の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -282,7 +268,10 @@ def «第三十四条の六十四の七第二項の提出義務» (h : «銀行�
   else if «第三十四条の六十四の七_金融サービス仲介業者が電子決済等代行業者とみなされる»
       w.«to第三十四条の六十四の七第二項の電子決済等代行業者の事実» «電子決済等代行業者» then
     «第五十二条の六十一の六第一項の届出義務» h
-      («第三十四条の六十四の七第二項_金融サービス仲介業者を電子決済等代行業者とみなした状況» w «電子決済等代行業者»)
+      ({ w.«to第五十二条の六十一の六の事実» with
+        «第五十二条の六十一の二の登録を受けている» := fun q =>
+          if q = «電子決済等代行業者» then true else w.«第五十二条の六十一の二の登録を受けている» q } :
+        «第五十二条の六十一の六の事実»)
       «電子決済等代行業者» «変更»
   else none
 
@@ -307,7 +296,7 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
 
 /-- 第三項括弧書: その変更により、法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を
 行うこととなつた場合。 -/
-@[provision "34_64_7/3"]
+@[provision "34_64_7/3", term "法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行うこととなつた場合" en "where it has come to carry out acts listed in Article 2(21)(i) of the Act (excluding acts specified in Article 1-3-3)"]
 def «第三十四条の六十四の七第三項_第一号に掲げる行為を行うこととなつた» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   ∃ x ∈ w.«第三十四条の六十四の七_変更により行うこととなつた行為» «変更»,
@@ -320,7 +309,7 @@ instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五�
 
 /-- 第三項: 届出書に当該変更の内容及び変更年月日を記載し、理由書及び（法第二条第二十一項第一号に掲げる行為を行う
 こととなつた場合に限り）第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面を添付した。 -/
-@[provision "34_64_7/3"]
+@[provision "34_64_7/3", term "当該変更の内容及び変更年月日を記載した届出書に理由書及び第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面（法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行うこととなつた場合に限る。）を添付" en "attaching to a notification stating the content and date of the change a statement of reasons and (where it came to carry out acts under Article 2(21)(i) of the Act) a document stating the matters in Article 34-64-2(1)(iv)"]
 def «第三十四条の六十四の七第三項_届出書の記載及び添付を満たす» (w : «第三十四条の六十四の七の事実»)
     («変更» : Ref «第五十二条の六十一の六の変更») («届出書» : Ref «第三十四条の六十四の七第三項の届出書») : Prop :=
   w.«第三十四条の六十四の七第三項_届出書に変更の内容を記載した» «届出書» = true ∧
@@ -337,7 +326,7 @@ instance (w : «第三十四条の六十四の七の事実») (c : Ref «第五�
 /-- 第三項: 電子決済等代行業者は、法第五十二条の六十一の六第三項の規定による変更の届出をしようとするときは、
 届出書に理由書等を添付して金融庁長官等に提出しなければならない。期限は同項の「遅滞なく」による。義務は同項の
 届出義務である（みなされる者については第二項と同じく、登録を受けた者とみなした状況で同項を適用する。）。 -/
-@[provision "34_64_7/3", term "法第五十二条の六十一の六第三項の規定による変更の届出" en "notification of a change under Article 52-61-6, paragraph (3) of the Act"]
+@[provision "34_64_7/3", term "電子決済等代行業者は、法第五十二条の六十一の六第三項の規定による変更の届出をしようとするときは、当該変更の内容及び変更年月日を記載した届出書に理由書及び第三十四条の六十四の二第一項第四号に掲げる事項を記載した書面（法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行うこととなつた場合に限る。）を添付して金融庁長官等に提出しなければならない" en "an electronic payment intermediary seeking to give notification of a change under Article 52-61-6(3) of the Act must submit a notification with the required documents attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の六十四の七第三項の提出義務» («基準日» : Date) (w : «第三十四条の六十四の七の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («変更» : Ref «第五十二条の六十一の六の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -346,13 +335,18 @@ def «第三十四条の六十四の七第三項の提出義務» («基準日»
   else if «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実»
       «電子決済等代行業者» then
     «第五十二条の六十一の六第三項の届出義務»
-      («第五十二条の六十の八第二項_第五十二条の六十一の六の状況» w.«to第五十二条の六十の八第二項の第五十二条の六十一の六の事実»
-        «電子決済等代行業者»)
+      ({ w.«to第五十二条の六十一の六の事実» with
+        «第五十二条の六十一の二の登録を受けている» :=
+          («第五十二条の六十の八第二項_電子決済等代行業者とみなした状況» «基準日» w.«to第五十二条の六十の八の事実»
+            «電子決済等代行業者»).«第五十二条の六十一の二の登録を受けている» } : «第五十二条の六十一の六の事実»)
       «電子決済等代行業者» «変更»
   else if «第三十四条の六十四の七_金融サービス仲介業者が電子決済等代行業者とみなされる»
       w.«to第三十四条の六十四の七第二項の電子決済等代行業者の事実» «電子決済等代行業者» then
     «第五十二条の六十一の六第三項の届出義務»
-      («第三十四条の六十四の七第二項_金融サービス仲介業者を電子決済等代行業者とみなした状況» w «電子決済等代行業者»)
+      ({ w.«to第五十二条の六十一の六の事実» with
+        «第五十二条の六十一の二の登録を受けている» := fun q =>
+          if q = «電子決済等代行業者» then true else w.«第五十二条の六十一の二の登録を受けている» q } :
+        «第五十二条の六十一の六の事実»)
       «電子決済等代行業者» «変更»
   else none
 

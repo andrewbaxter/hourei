@@ -11,8 +11,8 @@ import Law.L356AC0000000059.Art52_51
 
 * 「内閣府令で定めるところにより」（掲示及び閲覧の方法）と「その事業の規模が著しく小さい場合その他の内閣府令で
   定める場合」は委任事項（`status "delegated"`）の入力とする（銀行法施行規則）。
-* 「一月を下らない期間」は掲示と閲覧の双方にかかるものと読み、始めた日から一月（初日不算入）の末日まで以上続けた
-  ことを要件とする。
+* 「一月を下らない期間」は掲示と閲覧の双方にかかるものと読み、それぞれ一月を下らない期間掲示し又は閲覧に供したか
+  を事実とする（掲示・閲覧を始めた日はその行為の日として残す。）。
 * 掲示・閲覧には時期の定めがない（「通知を受けたときは」）ので `.continuing` とし、公衆に対するもので特定の者に
   対して負うものではない（`.none`）。
 
@@ -28,7 +28,7 @@ import Law.L356AC0000000059.Art52_51
   その事項についてその銀行代理業者に通知した（第三十八条の `«第三十八条_通知した日»` がある）ことである。
 * 「当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所」は、銀行代理業者の営業所（共有の事実
   `«商法».«置く営業所»`）のうち、第五十二条の五十一の `«第五十二条の五十一_当該所属銀行のために銀行代理業を営む»`
-  ものの全部であり、掲示の事実（始めた日、続けた最後の日、公衆の目につきやすい場所）は事項と営業所の間の事実とする
+  ものの全部であり、掲示の事実（始めた日、その日から一月を下らない期間（`«第五十二条の四十八第一項の期間»`）掲示したか、公衆の目につきやすい場所）は事項と営業所の間の事実とする
   （参照符号化は全ての営業所に掲示したかを一つの入力としていた。）。閲覧の事実と、掲示及び閲覧に供したものが通知を
   受けた内容を含むか・内閣府令で定めるところによるかは事項と銀行代理業者の間の事実、事業の規模が著しく小さい場合
   その他の内閣府令で定める場合に当たるかは銀行代理業者の事実とする。
@@ -49,9 +49,10 @@ structure «第五十二条の四十八の事実» extends «第五十二条の�
   /-- その事項について通知を受けた内容をその営業所又は事務所に掲示し始めた日。掲示していなければ none。 -/
   «第五十二条の四十八_掲示を始めた日» :
     («事項» : Ref «第三十七条の事項») → («営業所又は事務所» : Ref «商法».«営業所») → Option Date
-  /-- その営業所又は事務所に掲示を続けた最後の日。 -/
-  «第五十二条の四十八_掲示を続けた最後の日» :
-    («事項» : Ref «第三十七条の事項») → («営業所又は事務所» : Ref «商法».«営業所») → Date
+  /-- その営業所又は事務所に、掲示を始めた日から期間（第一項の「一月を下らない期間」）を通じて掲示したか。 -/
+  «第五十二条の四十八_期間掲示した» :
+    («事項» : Ref «第三十七条の事項») → («営業所又は事務所» : Ref «商法».«営業所») → («掲示を始めた日» : Date) →
+      («期間» : Period) → Bool
   /-- その営業所又は事務所の公衆の目につきやすい場所に掲示したか（判断を要する。）。 -/
   «第五十二条の四十八_公衆の目につきやすい場所に掲示した» :
     («事項» : Ref «第三十七条の事項») → («営業所又は事務所» : Ref «商法».«営業所») → Bool
@@ -67,22 +68,26 @@ structure «第五十二条の四十八の事実» extends «第五十二条の�
   /-- その銀行代理業者が通知を受けた内容を自動公衆送信により公衆の閲覧に供し始めた日。供していなければ none。 -/
   «第五十二条の四十八_自動公衆送信により閲覧に供し始めた日» :
     («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → Option Date
-  /-- 自動公衆送信により閲覧に供し続けた最後の日。 -/
-  «第五十二条の四十八_自動公衆送信により閲覧に供し続けた最後の日» :
-    («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → Date
-attribute [provision "52_48/1", term "掲示を始めた日" paraphrase "公衆の目につきやすい場所に掲示する" en "date on which posting began"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_掲示を始めた日»
-attribute [provision "52_48/1", term "掲示を続けた最後の日" paraphrase "一月を下らない期間" en "last day of posting"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_掲示を続けた最後の日»
-attribute [provision "52_48/1", term "公衆の目につきやすい場所に掲示した" paraphrase "公衆の目につきやすい場所に掲示する" en "has posted it in a conspicuous place at the office"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_公衆の目につきやすい場所に掲示した»
-attribute [provision "52_48/1", term "通知を受けた内容を含む" paraphrase "その通知を受けた内容" en "includes the content of the notice received"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_通知を受けた内容を含む»
-attribute [provision "52_48/1", term "自動公衆送信により公衆の閲覧に供し始めた日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "date on which public inspection by automatic public transmission began"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日»
-attribute [provision "52_48/1", term "自動公衆送信により公衆の閲覧に供し続けた最後の日" paraphrase "一月を下らない期間" en "last day of public inspection by automatic public transmission"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し続けた最後の日»
+  /-- 閲覧に供し始めた日から期間（第一項の「一月を下らない期間」）を通じて、自動公衆送信により閲覧に供したか。 -/
+  «第五十二条の四十八_期間閲覧に供した» :
+    («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → («閲覧に供し始めた日» : Date) →
+      («期間» : Period) → Bool
+attribute [provision "52_48/1", term "掲示する" en "post (date posting began)"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_掲示を始めた日»
+attribute [provision "52_48/1", term "一月を下らない期間、当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所の公衆の目につきやすい場所に掲示する" en "posted for the period at the office"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_期間掲示した»
+attribute [provision "52_48/1", term "公衆の目につきやすい場所" en "a place easily visible to the public"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_公衆の目につきやすい場所に掲示した»
+attribute [provision "52_48/1", term "その通知を受けた内容" en "the content of the notice received"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_通知を受けた内容を含む»
+attribute [provision "52_48/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_内閣府令で定めるところによる»
+attribute [provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "cases where the scale of business is extremely small or other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する»
+attribute [provision "52_48/1", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "make it available for public inspection by automatic public transmission (date it began)"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日»
+attribute [provision "52_48/1", term "一月を下らない期間、" "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public inspection by automatic public transmission for the period"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_期間閲覧に供した»
 
 /-! ## 第一項 要件 -/
 
 /-- 第一項: 銀行代理業者が、所属銀行から第三十八条第一項の通知を受けた（当該銀行が前条第一項の認可を受け（第三十八条
 第一項の場合）、銀行代理業者が当該銀行を所属銀行とする銀行代理業者であり、当該銀行がその事項についてその銀行代理業者
 に通知した。）。 -/
-@[provision "52_48/1"]
+@[provision "52_48/1", term "所属銀行から第三十八条第一項の通知を受けた"
+    en "has received the notice under Article 38(1) from its principal bank"]
 def «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた» (w : «第五十二条の四十八の事実»)
     («所属銀行» : Ref «民法».«人») («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -96,7 +101,7 @@ instance (w : «第五十二条の四十八の事実») (b : Ref «民法».«�
   unfold «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる掲示及び閲覧（委任事項。銀行法施行規則）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の掲示及び閲覧の方法" paraphrase "内閣府令で定めるところにより" en "manner of posting and public inspection of a principal bank's discontinuance" status "delegated"]
+@[provision "52_48/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (posting and public inspection)" status "delegated"]
 def «第五十二条の四十八第一項の内閣府令で定めるところによる» (w : «第五十二条の四十八の事実»)
     («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の四十八_内閣府令で定めるところによる» «事項» «銀行代理業者» = true
@@ -106,8 +111,8 @@ instance (w : «第五十二条の四十八の事実») (x : Ref «第三十七�
   unfold «第五十二条の四十八第一項の内閣府令で定めるところによる»; infer_instance
 
 /-- 第一項: その事業の規模が著しく小さい場合その他の内閣府令で定める場合（委任事項。銀行法施行規則）。 -/
-@[provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" context "所属銀行の廃業等"
-    en "cases specified by Cabinet Office Order such as a very small business (principal bank's discontinuance)"
+@[provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合"
+    en "cases where the scale of business is extremely small or other cases specified by Cabinet Office Order"
     status "delegated"]
 def «第五十二条の四十八第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»
     (w : «第五十二条の四十八の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
@@ -117,12 +122,9 @@ instance (w : «第五十二条の四十八の事実») (p : Ref «民法».«�
     Decidable («第五十二条の四十八第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合» w p) := by
   unfold «第五十二条の四十八第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»; infer_instance
 
-/-- 第一項: 掲示及び閲覧の期間は、一月を下らない期間とする。 -/
-@[provision "52_48/1"]
-def «第五十二条の四十八第一項の最短期間» : Period := .months 1
-
 /-- 第一項: 当該所属銀行に係る銀行代理業を営む（銀行代理業者の）営業所又は事務所。 -/
-@[provision "52_48/1"]
+@[provision "52_48/1", term "当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所"
+    en "all offices conducting bank agency services relating to the principal bank"]
 def «第五十二条の四十八第一項_当該所属銀行に係る銀行代理業を営む営業所又は事務所» (w : «第五十二条の四十八の事実»)
     («所属銀行» «銀行代理業者» : Ref «民法».«人») («営業所又は事務所» : Ref «商法».«営業所») : Prop :=
   «営業所又は事務所» ∈ w.«置く営業所» «銀行代理業者» ∧
@@ -132,32 +134,24 @@ instance (w : «第五十二条の四十八の事実») (b p : Ref «民法».«
     Decidable («第五十二条の四十八第一項_当該所属銀行に係る銀行代理業を営む営業所又は事務所» w b p o) := by
   unfold «第五十二条の四十八第一項_当該所属銀行に係る銀行代理業を営む営業所又は事務所»; infer_instance
 
+/-- 第一項: 掲示及び閲覧の期間（一月を下らない期間。一月以上であれば足りるので、一月を通じて掲示し、閲覧に供した
+かを問う。）。 -/
+@[provision "52_48/1", term "一月を下らない期間" en "a period of not less than one month"]
+def «第五十二条の四十八第一項の期間» : Period := .months 1
+
 /-! ## 第一項 掲示 -/
 
 /-- 第一項: 銀行代理業者は、所属銀行から第三十八条第一項の通知を受けたときは、その通知を受けた内容を、内閣府令で
 定めるところにより、一月を下らない期間、当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所の公衆の目に
 つきやすい場所に掲示しなければならない（時期の定めがない。公衆に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の掲示" paraphrase "公衆の目につきやすい場所に掲示する" en "posting of a principal bank's discontinuance"]
+@[provision "52_48/1", term "銀行代理業者は、所属銀行から第三十八条第一項の通知を受けたときは、その通知を受けた内容を、内閣府令で定めるところにより、一月を下らない期間、当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所の公衆の目につきやすい場所に掲示する" "なければならない"
+    en "a bank agent that has received the notice under Article 38(1) from its principal bank must post the content of the notice, as specified by Cabinet Office Order, for a period of not less than one month, in a place easily visible to the public at all offices conducting bank agency services relating to the principal bank"]
 def «第五十二条の四十八第一項の掲示義務» (w : «第五十二条の四十八の事実») («所属銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の四十八第一項_所属銀行から第三十八条第一項の通知を受けた» w «所属銀行» «事項» «銀行代理業者» then
     some { obligor := .person «銀行代理業者», owedTo := .none, deadline := .continuing }
   else none
-
-/-- 第一項: その営業所又は事務所への掲示が要件を満たす（公衆の目につきやすい場所に、掲示を始めた日から一月を下らない
-期間掲示した。）。 -/
-@[provision "52_48/1"]
-def «第五十二条の四十八第一項_営業所又は事務所に掲示した» (w : «第五十二条の四十八の事実»)
-    («事項» : Ref «第三十七条の事項») («営業所又は事務所» : Ref «商法».«営業所») : Prop :=
-  (∃ s ∈ (w.«第五十二条の四十八_掲示を始めた日» «事項» «営業所又は事務所»).toList,
-    Period.lastDay s «第五十二条の四十八第一項の最短期間» ≤
-      w.«第五十二条の四十八_掲示を続けた最後の日» «事項» «営業所又は事務所») ∧
-  w.«第五十二条の四十八_公衆の目につきやすい場所に掲示した» «事項» «営業所又は事務所» = true
-
-instance (w : «第五十二条の四十八の事実») (x : Ref «第三十七条の事項») (o : Ref «商法».«営業所») :
-    Decidable («第五十二条の四十八第一項_営業所又は事務所に掲示した» w x o) := by
-  unfold «第五十二条の四十八第一項_営業所又は事務所に掲示した»; infer_instance
 
 /-- 第一項: 掲示義務を満たす（内閣府令で定めるところにより、当該所属銀行に係る銀行代理業を営む全ての営業所又は事務所の
 公衆の目につきやすい場所に、通知を受けた内容を、一月を下らない期間掲示した。）。 -/
@@ -167,7 +161,9 @@ def «第五十二条の四十八第一項の掲示義務を満たす» (w : «�
   ∀ _d ∈ («第五十二条の四十八第一項の掲示義務» w «所属銀行» «事項» «銀行代理業者»).toList,
     (∀ o ∈ w.«置く営業所» «銀行代理業者»,
       «第五十二条の四十八第一項_当該所属銀行に係る銀行代理業を営む営業所又は事務所» w «所属銀行» «銀行代理業者» o →
-        «第五十二条の四十八第一項_営業所又は事務所に掲示した» w «事項» o) ∧
+        (∃ d ∈ (w.«第五十二条の四十八_掲示を始めた日» «事項» o).toList,
+          w.«第五十二条の四十八_期間掲示した» «事項» o d «第五十二条の四十八第一項の期間» = true) ∧
+        w.«第五十二条の四十八_公衆の目につきやすい場所に掲示した» «事項» o = true) ∧
     w.«第五十二条の四十八_通知を受けた内容を含む» «事項» «銀行代理業者» = true ∧
     «第五十二条の四十八第一項の内閣府令で定めるところによる» w «事項» «銀行代理業者»
 
@@ -181,7 +177,8 @@ instance (w : «第五十二条の四十八の事実») (b : Ref «民法».«�
 その他の内閣府令で定める場合を除き、内閣府令で定めるところにより、一月を下らない期間、その通知を受けた内容を
 電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない（時期の定めがない。公衆に対する
 もので、特定の者に対して負うものではない。）。 -/
-@[provision "52_48/1", term "所属銀行の廃業等の自動公衆送信による閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "public inspection by automatic public transmission of a principal bank's discontinuance"]
+@[provision "52_48/1", term "銀行代理業者は、所属銀行から第三十八条第一項の通知を受けたときは、その通知を受けた内容を、内閣府令で定めるところにより、" "その事業の規模が著しく小さい場合その他の内閣府令で定める場合を除き、電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない"
+    en "a bank agent that has received the notice must, except where the scale of its business is extremely small or in other cases specified by Cabinet Office Order, make the content of the notice available for public inspection by automatic public transmission, as specified by Cabinet Office Order, for a period of not less than one month"]
 def «第五十二条の四十八第一項の閲覧義務» (w : «第五十二条の四十八の事実») («所属銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -196,9 +193,8 @@ def «第五十二条の四十八第一項の閲覧義務» (w : «第五十二�
 def «第五十二条の四十八第一項の閲覧義務を満たす» (w : «第五十二条の四十八の事実») («所属銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の四十八第一項の閲覧義務» w «所属銀行» «事項» «銀行代理業者»).toList,
-    (∃ s ∈ (w.«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日» «事項» «銀行代理業者»).toList,
-      Period.lastDay s «第五十二条の四十八第一項の最短期間» ≤
-        w.«第五十二条の四十八_自動公衆送信により閲覧に供し続けた最後の日» «事項» «銀行代理業者») ∧
+    (∃ d ∈ (w.«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日» «事項» «銀行代理業者»).toList,
+      w.«第五十二条の四十八_期間閲覧に供した» «事項» «銀行代理業者» d «第五十二条の四十八第一項の期間» = true) ∧
     w.«第五十二条の四十八_通知を受けた内容を含む» «事項» «銀行代理業者» = true ∧
     «第五十二条の四十八第一項の内閣府令で定めるところによる» w «事項» «銀行代理業者»
 

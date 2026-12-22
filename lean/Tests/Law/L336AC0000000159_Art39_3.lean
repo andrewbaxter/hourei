@@ -7,10 +7,9 @@ namespace «割賦販売法第三十九条の三のテスト»
 /-! # 割賦販売法 第三十九条の三 のテスト
 
 一の小さな状況（法人A・D、取締役B、暴力団員C）を、どの登録を受けているか、誰が役員か、Cが事業活動を支配するか、
-暴力団員等を使用するおそれ・不正又は不誠実な行為をするおそれ（本条に掲げない号）があるか、警察庁長官の二つの判断で
-変えて試す。 -/
+暴力団員等を使用するおそれ・不正又は不誠実な行為をするおそれがあるか、警察庁長官の二つの判断で変えて試す。本文は
+該当する事由が現に存在することを求めないので、述べることができるかは登録の別と二つの判断だけで決まる。 -/
 
-def «日» : Date := ⟨2026, 12, 1⟩
 
 def «法人A» : Ref «民法».«人» := ⟨1⟩
 def «取締役B» : Ref «民法».«人» := ⟨2⟩
@@ -21,7 +20,8 @@ def «法人D» : Ref «民法».«人» := ⟨4⟩
 def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» : List (Ref «民法».«人»))
     («支配» «おそれ» «不正» : Bool) («理由» «認める» : Bool := true) :
     «第三十九条の三».«第三十九条の三の事実» where
-  «提示等により購入等ができる相手方» := fun _ => «割賦販売法».«提示等により購入等ができる相手方».«なし»
+  «提示等により購入等ができる» := fun _ => false
+  «提示等により特定の販売業者等から購入等ができる» := fun _ => false
   «交付し又は付与した物又は符号» := fun _ => ⟨0⟩
   «交付し又は付与した者» := fun _ => ⟨0⟩
   «交付又は付与を受けた者» := fun _ => ⟨0⟩
@@ -56,12 +56,15 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «日本の国籍を有する» := fun _ => false
   «申込みをした者が営業のために若しくは営業として締結する» := fun _ => false
   «購入者等が営業のために若しくは営業として締結する» := fun _ => false
-  «連鎖販売業に係る契約の別» := fun _ => «割賦販売法».«連鎖販売業に係る契約».«該当しない»
+  «連鎖販売業に係る契約である» := fun _ => false
+  «連鎖販売業に係る契約の別» := fun _ => .«連鎖販売取引についての契約»
   «店舗その他これに類似する設備によらないで行う者である» := fun _ _ => false
-  «業務提供誘引販売業に係る契約の別» := fun _ => «割賦販売法».«業務提供誘引販売業に係る契約».«該当しない»
+  «業務提供誘引販売取引についての契約である» := fun _ => false
   «事業所その他これに類似する施設によらないで行う者である» := fun _ _ => false
   «本邦外に在る» := fun _ => false
-  «国、地方公共団体又は団体の別» := fun _ => «割賦販売法».«行う者の別».«国»
+  «国又は地方公共団体である» := fun _ => true
+  «次の団体である» := fun _ => false
+  «団体の別» := fun _ => .«労働組合»
   «直接又は間接の構成員である» := fun _ _ => false
   «構成員以外の者にその事業又は施設を利用させることができる» := fun _ => false
   «従業者である» := fun _ _ => false
@@ -80,12 +83,12 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «資本金又は出資の額» := fun _ => 0
   «政令で定めるところにより計算した資産の合計額» := fun _ => 0
   «政令で定めるところにより計算した負債の合計額» := fun _ => 0
-  «業務を健全に遂行するに足りる財産的基礎を有する» := fun _ => false
+  «業務を健全に遂行するに足りる財産的基礎を有しない» := fun _ => true
   «その者の前払式割賦販売契約約款» := fun _ => ⟨0⟩
-  «内容が経済産業省令内閣府令で定める基準に適合する» := fun _ => false
+  «内容が経済産業省令内閣府令で定める基準に適合しない» := fun _ => true
   «受けた許可の取消し» := fun _ => []
   «取消しの日» := fun _ => ⟨2000, 1, 1⟩
-  «処分のあつた日前に役員であつた最後の日» := fun _ _ => none
+  «処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた» := fun _ _ => false
   «経済産業省令で定める支配力を有する者に該当する» := fun _ _ => false
   «人の知覚によつては認識することができない方式で作られ電子計算機による情報処理の用に供される» := fun _ => false
   «経済産業省令で定めるものである» := fun _ => false
@@ -99,7 +102,7 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «当該権利に係る施設又は役務の提供を行う事業を所管する大臣» := fun _ => []
   «当該役務の提供を行う事業を所管する大臣» := fun _ => []
   «権限を有する大臣» := fun _ => ⟨0⟩
-  «権限の付与» := fun _ => .«大臣を名指して付与»
+  «主務大臣の権限に係る事項» := fun _ => none
   «政令で定めるところにより地方支分部局の長に行わせることとされている» := fun _ _ => false
   «権限を行わせる地方支分部局の長» := fun _ _ => ⟨0⟩
   «政令で消費者庁長官への委任から除かれる権限に該当する» := fun _ => false
@@ -109,9 +112,9 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «本店その他の営業所の名称及び所在地を記載した» := fun _ => false
   «国内における主たる営業所の名称及び所在地を記載した» := fun _ => false
   «申請書に氏名を記載した» := fun _ _ => false
-  «申請書の添付書類» := fun _ => ⟨0⟩
-  «定款の添付» := fun _ => «割賦販売法».«第十二条».«定款の添付».«書面を添付した»
-  «定款の記録» := fun _ => ⟨0⟩
+  «第三十二条_申請書の添付書類» := fun _ => ⟨0⟩
+  «第三十二条_定款の添付» := fun _ => some «割賦販売法».«第十二条».«定款の添付».«書面を添付した»
+  «第三十二条_定款の記録» := fun _ => ⟨0⟩
   «添付した電磁的記録が経済産業省令で定めるものに該当する» := fun _ => false
   «第三十二条_登記事項証明書を添付した» := fun _ => false
   «登記事項証明書の添付を省略できる経済産業省令で定める場合に該当する» := fun _ => false
@@ -140,10 +143,13 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «為替取引を行う» := fun _ => false
   «営業として行う代理又は媒介» := fun _ => []
   «代理又は媒介の本人» := fun _ => ⟨0⟩
+  «第十四項各号に掲げる行為である» := fun _ => true
   «契約の内容» := fun _ => «銀行法».«代理又は媒介を行う契約の内容».«金銭の受入れ»
   «受入れの対象となる金銭» := fun _ => ⟨0⟩
   «第五十二条の三十六第一項の許可を受けている» := fun _ => false
-  «組織の形態» := fun _ => «銀行法».«法人の形態».«株式会社»
+  «会社である» := fun _ => true
+  «株式会社である» := fun _ => true
+  «一般社団法人である» := fun _ => false
   «総株主又は総出資者の議決権の数» := fun _ => 0
   «特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数» := fun _ => 0
   «営業として行う預金債権の額の増減に係る行為» := fun _ => []
@@ -159,19 +165,24 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «外国の法令に準拠して電子決済等取扱業に相当する業務を営む» := fun _ => false
   «第五十二条の六十の二十五の認定を受けている» := fun _ => false
   «業務を営む者» := fun _ => ⟨0⟩
-  «業務の別» := fun _ => «銀行法».«業務の区分».«第十条又は第十一条の規定により営む業務»
+  «第十条及び第十一条の規定により営む業務である» := fun _ => true
+  «担保付社債信託法その他の法律により営む業務である» := fun _ => false
+  «銀行代理業の業務である» := fun _ => false
+  «第十七項各号に掲げる行為に係る業務である» := fun _ => false
   «業務に係る銀行代理行為» := fun _ => ⟨0⟩
   «業務に係る電子決済等取扱行為» := fun _ => ⟨0⟩
   «第五十二条の六十二第一項の指定を受けている» := fun _ => false
-  «苦情か紛争か» := fun _ => «銀行法».«苦情又は紛争の別».«苦情»
+  «苦情である» := fun _ => true
+  «紛争である» := fun _ => false
   «苦情又は紛争に係る業務» := fun _ => ⟨0⟩
   «当事者が和解をすることができる» := fun _ => false
   «手続の対象» := fun _ => ⟨0⟩
-  «手続において行うこと» := fun _ => «銀行法».«手続の内容».«処理する»
+  «処理する手続である» := fun _ => true
+  «訴訟手続によらずに解決を図る手続である» := fun _ => false
   «契約の一方の当事者» := fun _ => ⟨0⟩
   «契約の他方の当事者» := fun _ => ⟨0⟩
   «紛争解決等業務の実施に関する» := fun _ => false
-  «暴力団員との関係» := fun p => if p = «暴力団員C» then .«暴力団員である» else .«暴力団員であつたことがない»
+  «暴力団員との関係» := fun p => if p = «暴力団員C» then some .«暴力団員である» else none
   «紛争解決等業務に従事させている者» := fun _ => []
   «紛争解決等業務の補助者として使用している者» := fun _ => []
   «置く営業所» := fun _ => []
@@ -223,7 +234,6 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
   «請求する者» := fun _ => ⟨0⟩
   «弁済金に係る受領契約» := fun _ => []
   «請求の日» := fun _ => ⟨2000, 1, 1⟩
-  «弁済金を支払うべき時期» := fun _ => ⟨2000, 1, 1⟩
   «弁済金の額» := fun _ => 0
   «立替払取次ぎを業として行う» := fun _ => false
   «自己の名をもつて交付をする取引» := fun _ => []
@@ -257,152 +267,87 @@ def «世界» («包括» «少額» «個別» «締結» : Bool) («役員» 
 
 /-! ## 登録包括信用購入あつせん業者（第三十三条の二） -/
 
-/-- 第三十三条の二第一項第七号ホ: 役員のうちに暴力団員がある。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
+/-- 疑うに足りる相当な理由があり、適当な措置をとることが必要であると認めれば述べることができる。 -/
+example : «第三十九条の三».«意見を述べることができる»
     («世界» true false false false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
-/-- 第八号: 暴力団員がその事業活動を支配する。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» true false false false [«取締役B»] true false false) «法人A» := by decide
-/-- 第九号: 暴力団員等を使用するおそれ。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» true false false false [«取締役B»] false true false) «法人A» := by decide
-/-- 該当する事由がなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+/-- 役員のうちに暴力団員がなく、支配もおそれもなくても（事由が現に存在しなくても）、疑いと判断があれば述べることが
+できる。 -/
+example : «第三十九条の三».«意見を述べることができる»
     («世界» true false false false [«取締役B»] false false false) «法人A» := by decide
-/-- 本条に掲げない号（第十号）の事由だけでは述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» true false false false [«取締役B»] false false true) «法人A» := by decide
 /-- 登録包括信用購入あつせん業者でなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+example : ¬ «第三十九条の三».«意見を述べることができる»
     («世界» false false false false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
 /-- 疑うに足りる相当な理由がなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+example : ¬ «第三十九条の三».«意見を述べることができる»
     («世界» true false false false [«取締役B», «暴力団員C»] false false false false true) «法人A» := by decide
 /-- 適当な措置をとることが必要であると認めなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+example : ¬ «第三十九条の三».«意見を述べることができる»
     («世界» true false false false [«取締役B», «暴力団員C»] false false false true false) «法人A» := by decide
 
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» true false false false [«取締役B», «暴力団員C»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» true false false false [«取締役B»] true false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» true false false false [«取締役B»] false true false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» true false false false [«取締役B»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» true false false false [«取締役B»] false false true) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» false false false false [«取締役B», «暴力団員C»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» true false false false [«取締役B», «暴力団員C»] false false false false true) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» true false false false [«取締役B», «暴力団員C»] false false false true false) «法人A»
 
 /-! ## 登録少額包括信用購入あつせん業者（第三十五条の二の十一） -/
 
-/-- 第三十五条の二の十一第一項第六号ホ: 役員のうちに暴力団員がある。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false true false false [«暴力団員C»] false false false) «法人A» := by decide
-/-- 第七号: 暴力団員がその事業活動を支配する。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false true false false [«取締役B»] true false false) «法人A» := by decide
-/-- 第八号: 暴力団員等を使用するおそれ。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false true false false [«取締役B»] false true false) «法人A» := by decide
-/-- 該当する事由がなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false true false false [«取締役B»] false false false) «法人A» := by decide
-/-- 本条に掲げない号（第九号。不正又は不誠実な行為をするおそれ）の事由だけでは述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false true false false [«取締役B»] false false true) «法人A» := by decide
+example : «第三十九条の三».«意見を述べることができる»
+    («世界» false true false false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
 /-- 登録少額包括信用購入あつせん業者でなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false false false [«暴力団員C»] false false false) «法人A» := by decide
+example : ¬ «第三十九条の三».«意見を述べることができる»
+    («世界» false false false false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
+example : ¬ «第三十九条の三».«意見を述べることができる»
+    («世界» false true false false [«取締役B», «暴力団員C»] false false false false true) «法人A» := by decide
 
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false true false false [«暴力団員C»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false true false false [«取締役B»] true false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false true false false [«取締役B»] false true false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false true false false [«取締役B»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false true false false [«取締役B»] false false true) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false false false [«暴力団員C»] false false false) «法人A»
+#vector «第三十九条の三».«意見を述べることができる»
+  («世界» false true false false [«取締役B», «暴力団員C»] false false false) «法人A»
+#vector «第三十九条の三».«意見を述べることができる»
+  («世界» false true false false [«取締役B», «暴力団員C»] false false false false true) «法人A»
 
 /-! ## 登録個別信用購入あつせん業者（第三十五条の三の二十六） -/
 
-/-- 第三十五条の三の二十六第一項第五号ホ: 役員のうちに暴力団員がある。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false true false [«暴力団員C»] false false false) «法人A» := by decide
-/-- 第六号: 暴力団員がその事業活動を支配する。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false true false [«取締役B»] true false false) «法人A» := by decide
-/-- 第七号: 暴力団員等を使用するおそれ。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false true false [«取締役B»] false true false) «法人A» := by decide
-/-- 該当する事由がなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false true false [«取締役B»] false false false) «法人A» := by decide
+example : «第三十九条の三».«意見を述べることができる»
+    («世界» false false true false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
+example : ¬ «第三十九条の三».«意見を述べることができる»
+    («世界» false false true false [«取締役B», «暴力団員C»] false false false true false) «法人A» := by decide
 
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false true false [«暴力団員C»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false true false [«取締役B»] true false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false true false [«取締役B»] false true false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false true false [«取締役B»] false false false) «法人A»
+#vector «第三十九条の三».«意見を述べることができる»
+  («世界» false false true false [«取締役B», «暴力団員C»] false false false) «法人A»
+#vector «第三十九条の三».«意見を述べることができる»
+  («世界» false false true false [«取締役B», «暴力団員C»] false false false true false) «法人A»
 
 /-! ## クレジットカード番号等取扱契約締結事業者（第三十五条の十七の五） -/
 
-/-- 第三十五条の十七の五第一項第五号ホ: 役員のうちに暴力団員がある。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
+example : «第三十九条の三».«意見を述べることができる»
     («世界» false false false true [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
-/-- 第六号: 暴力団員がその事業活動を支配する。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false false true [«取締役B»] true false false) «法人A» := by decide
-/-- 第七号: 暴力団員等を使用するおそれ。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false false true [«取締役B»] false true false) «法人A» := by decide
-/-- 該当する事由がなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
-    («世界» false false false true [«取締役B»] false false false) «法人A» := by decide
 /-- クレジットカード番号等取扱契約締結事業者でなければ述べることはできない。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+example : ¬ «第三十九条の三».«意見を述べることができる»
     («世界» false false false false [«取締役B», «暴力団員C»] false false false) «法人A» := by decide
 
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» false false false true [«取締役B», «暴力団員C»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false false true [«取締役B»] true false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false false true [«取締役B»] false true false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false false true [«取締役B»] false false false) «法人A»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» false false false false [«取締役B», «暴力団員C»] false false false) «法人A»
 
-/-! ## 人の関係（旧符号化では言えなかつたこと） -/
+/-! ## 人の関係 -/
 
-/-- 暴力団員CはAの役員であるが、同じく登録包括信用購入あつせん業者であるDの役員ではなく、Dの事業活動も支配しない。
-Dについては該当する事由がないので、Dについて述べることはできない（Aについては述べることができる）。 -/
-example : ¬ «第三十九条の三».«意見を述べることができる» «日»
+/-- 法人Dも登録包括信用購入あつせん業者であり、警察庁長官の判断はすべての者について同じなので、Dについても述べる
+ことができる。 -/
+example : «第三十九条の三».«意見を述べることができる»
     («世界» true false false false [«暴力団員C»] false false false) «法人D» := by decide
-/-- 暴力団員Cが法人Aの役員でなくても、Aの事業活動を支配すれば（同じ人が別の役割で）、第八号により述べることが
-できる。 -/
-example : «第三十九条の三».«意見を述べることができる» «日»
-    («世界» true false false false [] true false false) «法人A» := by decide
-/-- 個人（取締役B）は登録を受けた法人でないので、意見の対象となる者でない。 -/
+/-- 個人（取締役B）は登録を受けた法人でないので、意見の対象となる者でなく、述べることはできない。 -/
 example : ¬ «第三十九条の三».«意見の対象となる者»
     («世界» true true true false [«暴力団員C»] false false false) «取締役B» := by decide
+example : ¬ «第三十九条の三».«意見を述べることができる»
+    («世界» true true true false [«暴力団員C»] false false false) «取締役B» := by decide
 
-#vector «第三十九条の三».«意見を述べることができる» «日»
+#vector «第三十九条の三».«意見を述べることができる»
   («世界» true false false false [«暴力団員C»] false false false) «法人D»
-#vector «第三十九条の三».«意見を述べることができる» «日»
-  («世界» true false false false [] true false false) «法人A»
+#vector «第三十九条の三».«意見を述べることができる»
+  («世界» true true true false [«暴力団員C»] false false false) «取締役B»
 
 end «割賦販売法第三十九条の三のテスト»

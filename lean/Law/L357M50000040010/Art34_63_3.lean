@@ -20,7 +20,7 @@ import Law.L357M50000040010.Art4_2
   記載の対象（営業所、株主、協会、委託）についての事実として加える。参照符号化は申請書の記録に関係者の全体を含め、
   記載した株主・協会を関係者における番号の一覧で問うていた。
 * 本条第一項の判断 `«第三十四条の六十三の三第一項_内閣府令で定める事項を記載»` は、法第五十二条の六十の四第一項
-  第七号の委任事項（`«第五十二条の六十の四第一項第七号_内閣府令で定める事項»`）に答える（`defines`）。
+  第七号の委任事項（`«第五十二条の六十の四第一項各号に掲げる事項».«内閣府令で定める事項»`）に答える（`defines`）。
   第二号から第五号は登録申請者について問うので、登録申請者も受け取る。
 * 第一号の営業所は登録申請者の営業所（商法の `«置く営業所»`）のうち苦情又は相談に応ずるものであり、
   国内における営業所であるかはその所在地（`«営業所の所在地»` が外国でない。）から判断する（参照符号化は
@@ -36,7 +36,7 @@ import Law.L357M50000040010.Art4_2
   その者についての事実として挙げる。
 * 第二項の「銀行等」（銀行又は株式会社商工組合中央金庫。この章及び第三十五条第五項において同じ。）は、
   銀行を法第二条の `«銀行»` で、株式会社商工組合中央金庫を第四条の二の
-  `«第四条の二の株式会社商工組合中央金庫»`（株式会社商工組合中央金庫法の PLACEHOLDER）で人について判断する
+  `«第四条の二の金融機関の別».«株式会社商工組合中央金庫»`（株式会社商工組合中央金庫法の PLACEHOLDER）で人について判断する
   （`«第三十四条の六十三の三_銀行等»`。第三十四条の六十三の二十六が呼ぶ。）。参照符号化が金融機関の別に付けていた
   用語「金融機関の別」は、その事実が第四条の二の事実となつたので置かない。
 -/
@@ -50,7 +50,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項第四号: 電子決済等取扱業の業務の一部の第三者への一の委託。 -/
-@[provision "34_63_3/1/4", entity]
+@[provision "34_63_3/1/4", term "電子決済等取扱業の業務の一部を第三者に委託する" en "outsourcing of part of the electronic payment handling business to a third party", entity]
 structure «第三十四条の六十三の三の業務の委託» where
   deriving Repr, DecidableEq
 
@@ -82,20 +82,20 @@ structure «第三十四条の六十三の三の登録申請書の事実» exten
   «第三十四条の六十三の三_他に業務を営む» : Ref «民法».«人» → Bool
   /-- 第五号: 登録申請書にその業務の種類を記載したか（他に業務を営む場合に限つて問う。）。 -/
   «第三十四条の六十三の三_他に営む業務の種類を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
-attribute [provision "34_63_3/1/1", term "苦情又は相談に応ずる営業所" paraphrase "電子決済等取扱業に関する顧客からの苦情又は相談に応ずる営業所" en "business office responding to complaints or consultations from customers concerning electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_苦情又は相談に応ずる営業所である»
-attribute [provision "34_63_3/1/1", term "所在地及び連絡先を記載した" paraphrase "所在地及び連絡先" en "has had its location and contact details stated in the registration application"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_所在地及び連絡先を記載»
-attribute [provision "34_63_3/1/2", term "主要株主" en "major shareholder"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_株主の氏名商号又は名称を記載»
+attribute [provision "34_63_3/1/1", term "電子決済等取扱業に関する顧客からの苦情又は相談に応ずる営業所" en "business office responding to complaints or consultations from customers concerning electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_苦情又は相談に応ずる営業所である»
+attribute [provision "34_63_3/1/1", term "所在地及び連絡先" en "location and contact details (stated in the registration application)"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_所在地及び連絡先を記載»
+attribute [provision "34_63_3/1/2", term "氏名、商号又は名称" en "name or trade name (of the shareholder, stated in the registration application)"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_株主の氏名商号又は名称を記載»
 attribute [provision "34_63_3/1/3", term "加入する認定電子決済等取扱事業者協会" en "authorised electronic payment handling business association that the applicant joins"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_加入する»
-attribute [provision "34_63_3/1/3", term "協会の名称を記載した" paraphrase "認定電子決済等取扱事業者協会の名称" en "has stated the name of the association"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_協会の名称を記載»
-attribute [provision "34_63_3/1/4", term "業務の一部を第三者に委託する" paraphrase "電子決済等取扱業の業務の一部を第三者に委託する" en "outsources part of its electronic payment handling business to a third party"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_業務の一部の第三者への委託»
-attribute [provision "34_63_3/1/4", term "委託に係る業務の内容並びに委託先の商号、名称又は氏名及び住所を記載した" paraphrase "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "has stated the content of the outsourced business and the trade name, name and address of the contractor"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載»
+attribute [provision "34_63_3/1/3", term "名称" en "name (of the association, stated in the registration application)"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_協会の名称を記載»
+attribute [provision "34_63_3/1/4", term "業務の一部を第三者に委託する" en "outsources part of its electronic payment handling business to a third party"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_業務の一部の第三者への委託»
+attribute [provision "34_63_3/1/4", term "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "the content of the outsourced business and the trade name, name or full name and address of the contractor"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載»
 attribute [provision "34_63_3/1/5", term "他に業務を営む" en "carries on other business"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_他に業務を営む»
-attribute [provision "34_63_3/1/5", term "その業務の種類を記載した" paraphrase "その業務の種類" en "has stated the type of that other business"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_他に営む業務の種類を記載»
+attribute [provision "34_63_3/1/5", term "その業務の種類" en "the type of that business"] «銀行法施行規則».«第三十四条の六十三の三の登録申請書の事実».«第三十四条の六十三の三_他に営む業務の種類を記載»
 
 /-! ## 第一項 記載事項 -/
 
 /-- 第一号括弧書: 国内における営業所（所在地が外国でない営業所）である。 -/
-@[provision "34_63_3/1/1", term "国内における営業所である" paraphrase "国内における営業所" en "is a business office in Japan"]
+@[provision "34_63_3/1/1", term "国内における営業所" en "business office in Japan"]
 def «第三十四条の六十三の三_国内における営業所» (w : «商法».«営業所の事実») («営業所» : Ref «商法».«営業所») :
     Prop :=
   w.«営業所の所在地» «営業所» ≠ .«外国»
@@ -106,7 +106,7 @@ instance (w : «商法».«営業所の事実») (o : Ref «商法».«営業所
 
 /-- 第一号: 電子決済等取扱業に関する顧客からの苦情又は相談に応ずる営業所（外国電子決済等取扱業者にあつては、
 国内における営業所に限る。）の所在地及び連絡先（登録申請者のそのような営業所のすべてについて記載している。）。 -/
-@[provision "34_63_3/1/1"]
+@[provision "34_63_3/1/1", term "電子決済等取扱業に関する顧客からの苦情又は相談に応ずる営業所（外国電子決済等取扱業者にあつては、国内における営業所に限る。）の所在地及び連絡先" en "location and contact details of business offices responding to customer complaints or consultations (for a foreign provider, only offices in Japan)"]
 def «第三十四条の六十三の三第一項第一号» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ∀ o ∈ w.«置く営業所» «登録申請者»,
@@ -119,26 +119,23 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
     (a : Ref «第五十二条の六十の四の登録申請書») : Decidable («第三十四条の六十三の三第一項第一号» w p a) := by
   unfold «第三十四条の六十三の三第一項第一号»; infer_instance
 
-/-- 第二号括弧書: 株主が会社について保有している議決権の数の合計（保有の態様を問わない。）。 -/
-@[provision "34_63_3/1/2"]
-def «第三十四条の六十三の三_保有している議決権の数» (w : «子会社の事実») («株主» «当該会社» : Ref «民法».«人») : Nat :=
-  ((w.«保有する議決権» «株主»).filter (fun h => decide (w.«議決権の発行者» h = «当該会社»))).map w.«議決権の数» |>.sum
-
 /-- 第二号括弧書: 「主要株主」とは、総株主の議決権（株主総会において決議をすることができる事項の全部につき
 議決権を行使することができない株式についての議決権を除き、会社法第八百七十九条第三項の規定により議決権を
 有するものとみなされる株式についての議決権を含む。）の百分の十以上の議決権を保有している株主をいう。 -/
-@[provision "34_63_3/1/2", term "主要株主" context "電子決済等取扱業の登録申請書"
-    en "major shareholder (application for registration of electronic payment handling service)"]
+@[provision "34_63_3/1/2", term "主要株主（総株主の議決権（株主総会において決議をすることができる事項の全部につき議決権を行使することができない株式についての議決権を除き、会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権を含む。）の百分の十以上の議決権を保有している株主をいう。）"
+    en "major shareholder (a shareholder holding 10% or more of the voting rights of all shareholders)"]
 def «第三十四条の六十三の三_主要株主» (w : «子会社の事実») («株主» «当該会社» : Ref «民法».«人») : Prop :=
-  («会社» w.«to人及び法人の事実» «当該会社» ∧ w.«組織の形態» «当該会社» = .«株式会社») ∧
-  0 < «第三十四条の六十三の三_保有している議決権の数» w «株主» «当該会社» ∧
-  «総株主等の議決権» w.«to人及び法人の事実» «当該会社» ≤ 10 * «第三十四条の六十三の三_保有している議決権の数» w «株主» «当該会社»
+  («会社» w.«to人及び法人の事実» «当該会社» ∧ w.«株式会社である» «当該会社» = true) ∧
+  -- 保有している議決権の数の合計（保有の態様を問わない。）
+  let n := ((w.«保有する議決権» «株主»).filter (fun h => decide (w.«議決権の発行者» h = «当該会社»))).map
+    w.«議決権の数» |>.sum
+  0 < n ∧ «総株主等の議決権» w.«to人及び法人の事実» «当該会社» ≤ 10 * n
 
 instance (w : «子会社の事実») (h c : Ref «民法».«人») : Decidable («第三十四条の六十三の三_主要株主» w h c) := by
   unfold «第三十四条の六十三の三_主要株主»; infer_instance
 
 /-- 第二号: 主要株主の氏名、商号又は名称（登録申請者の主要株主のすべてについて記載している。）。 -/
-@[provision "34_63_3/1/2"]
+@[provision "34_63_3/1/2", term "主要株主（総株主の議決権（株主総会において決議をすることができる事項の全部につき議決権を行使することができない株式についての議決権を除き、会社法第八百七十九条第三項の規定により議決権を有するものとみなされる株式についての議決権を含む。）の百分の十以上の議決権を保有している株主をいう。）の氏名、商号又は名称" en "name or trade name of major shareholders"]
 def «第三十四条の六十三の三第一項第二号» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ∀ h ∈ w.«この状況の人»,
@@ -151,7 +148,7 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第三号: 加入する認定電子決済等取扱事業者協会（法第二条第二十項）の名称（加入する協会のすべてについて
 記載している。）。 -/
-@[provision "34_63_3/1/3"]
+@[provision "34_63_3/1/3", term "加入する認定電子決済等取扱事業者協会の名称" en "name of the authorised electronic payment handling business association that the applicant joins"]
 def «第三十四条の六十三の三第一項第三号» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ∀ c ∈ w.«この状況の人»,
@@ -165,7 +162,7 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第四号: 電子決済等取扱業の業務の一部を第三者に委託する場合には、当該委託に係る業務の内容並びにその委託先の
 商号、名称又は氏名及び住所（委託のそれぞれについて記載している。）。 -/
-@[provision "34_63_3/1/4"]
+@[provision "34_63_3/1/4", term "電子決済等取扱業の業務の一部を第三者に委託する場合には、当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "where part of the business is outsourced to a third party, the content of the outsourced business and the trade name, name or full name and address of the contractor"]
 def «第三十四条の六十三の三第一項第四号» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ∀ c ∈ w.«第三十四条の六十三の三_業務の一部の第三者への委託» «登録申請者»,
@@ -177,7 +174,7 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
   unfold «第三十四条の六十三の三第一項第四号»; infer_instance
 
 /-- 第五号: 他に業務を営むときは、その業務の種類。 -/
-@[provision "34_63_3/1/5"]
+@[provision "34_63_3/1/5", term "他に業務を営むときは、その業務の種類" en "where the applicant carries on other business, the type of that business"]
 def «第三十四条の六十三の三第一項第五号» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第三十四条の六十三の三_他に業務を営む» «登録申請者» = true →
@@ -191,9 +188,9 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第二項: 「銀行等」とは、銀行（法第二条）又は株式会社商工組合中央金庫（第四条の二第一号）をいう（この章及び
 第三十五条第五項において同じ。）。 -/
-@[provision "34_63_3/2", term "銀行等" context "第三十四条の六十三の三第二項" en "banks, etc. (Art. 34-63-3(2))"]
+@[provision "34_63_3/2", term "銀行等（銀行又は株式会社商工組合中央金庫をいう。以下この章及び第三十五条第五項において同じ。）" en "banks, etc. (banks or Shoko Chukin Bank Ltd.)"]
 def «第三十四条の六十三の三_銀行等» (w : «第三十四条の六十三の三の登録申請書の事実») (p : Ref «民法».«人») : Prop :=
-  «銀行» w.«to銀行の事実» p ∨ «第四条の二の株式会社商工組合中央金庫» w.«to第四条の二の金融機関の事実» p
+  «銀行» w.«to銀行の事実» p ∨ (w.«to第四条の二の金融機関の事実».«第四条の二_次に掲げるものである» p = true ∧ w.«to第四条の二の金融機関の事実».«第四条の二_金融機関の別» p = .«株式会社商工組合中央金庫»)
 
 instance (w : «第三十四条の六十三の三の登録申請書の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の三_銀行等» w p) := by
@@ -201,7 +198,7 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第二項: 銀行等が登録申請者（法第五十二条の六十の四第一項）である場合には、前項第一号及び第五号に掲げる事項は
 登録申請書に記載することを要しない。 -/
-@[provision "34_63_3/2"]
+@[provision "34_63_3/2", term "銀行等（銀行又は株式会社商工組合中央金庫をいう。以下この章及び第三十五条第五項において同じ。）が登録申請者（法第五十二条の六十の四第一項に規定する登録申請者をいう。次条第八号において同じ。）である場合には、登録申請書（法第五十二条の六十の四第一項の登録申請書をいう。次条第三号において同じ。）に記載することを要しない" en "where a bank, etc. is the registration applicant, need not be stated in the registration application"]
 def «第三十四条の六十三の三第二項_第一号及び第五号の記載を要しない» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の四_登録申請者» w.«to第五十二条の六十の四の登録申請の事実» «登録申請者» ∧
@@ -213,7 +210,7 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第二項: 前項第一号及び第五号に掲げる事項は、銀行等が登録申請者である場合には記載することを要せず、それ以外の
 場合には記載していなければならない。 -/
-@[provision "34_63_3/2"]
+@[provision "34_63_3/2", term "前項第一号及び第五号に掲げる事項は、銀行等（銀行又は株式会社商工組合中央金庫をいう。以下この章及び第三十五条第五項において同じ。）が登録申請者（法第五十二条の六十の四第一項に規定する登録申請者をいう。次条第八号において同じ。）である場合には、登録申請書（法第五十二条の六十の四第一項の登録申請書をいう。次条第三号において同じ。）に記載することを要しない" en "the matters in items 1 and 5 of the preceding paragraph need not be stated in the registration application where a bank, etc. is the registration applicant"]
 def «第三十四条の六十三の三第二項_第一号及び第五号の事項» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   ¬ «第三十四条の六十三の三第二項_第一号及び第五号の記載を要しない» w «登録申請者» →
@@ -229,9 +226,9 @@ instance (w : «第三十四条の六十三の三の登録申請書の事実») 
 
 /-- 第一項: 法第五十二条の六十の四第一項第七号に規定する内閣府令で定める事項は、次に掲げる事項とする（そのすべて
 を記載している。ただし、第二項により、銀行等が登録申請者である場合には第一号及び第五号の事項を要しない。）。 -/
-@[provision "34_63_3/1", term "法第五十二条の六十の四第一項第七号に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order under Article 52-60-4(1)(vii) of the Act",
-  defines «銀行法».«第五十二条の六十の四第一項第七号_内閣府令で定める事項»]
+@[provision "34_63_3/1", term "法第五十二条の六十の四第一項第七号に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Order under Article 52-60-4(1)(vii) of the Act are the following matters",
+  defines «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«内閣府令で定める事項»]
 def «第三十四条の六十三の三第一項_内閣府令で定める事項を記載» (w : «第三十四条の六十三の三の登録申請書の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第三十四条の六十三の三第二項_第一号及び第五号の事項» w «登録申請者» «登録申請書» ∧

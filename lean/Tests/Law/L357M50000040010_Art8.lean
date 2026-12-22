@@ -65,9 +65,10 @@ def «業務の状況» : «第十条の事実» :=
 def «S» : «第八条の営業所等の事実» where
   «to第十条の事実» := «業務の状況»
   «第八条_施設又は設備の種別» := fun x =>
-    if x = «ATM» ∨ x = «統括する設備» ∨ x = «支店相当の設備» then .«設備» false false
-    else if x = «携帯型ATM» then .«設備» true false
-    else if x = «他者管理ATM» then .«設備» false true
+    if x = «携帯型ATM» then .«携帯型の設備»
+    else if x = «他者管理ATM» then .«銀行以外の者が占有し又は管理する設備»
+    else if x = «ATM» ∨ x = «統括する設備» ∨ x = «支店相当の設備» then
+      .«設備»
     else .«施設»
   «第八条_施設又は設備で営む業務» := fun x =>
     if x = «ATM» ∨ x = «携帯型ATM» ∨ x = «他者管理ATM» then [«為替業務»]

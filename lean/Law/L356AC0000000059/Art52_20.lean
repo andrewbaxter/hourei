@@ -31,6 +31,13 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
+/-- 第一項: 第五十二条の十六の規定は、銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたものに
+ついて準用する。 -/
+@[provision "52_20/1", term "第五十二条の十六の規定は、銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたものについて準用する"
+    en "the provisions of Article 52-16 apply mutatis mutandis to holding companies with a bank subsidiary incorporated under foreign law", entity]
+structure «第五十二条の二十第一項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第一項: 状況 w において、会社が銀行を子会社とする持株会社であつて外国の法令に準拠して設立された
 ものである。 -/
 @[provision "52_20/1", term "銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたもの"
@@ -46,8 +53,9 @@ instance (w : «持株会社の事実») (p : Ref «民法».«人») :
 /-- 第一項（第五十二条の十六の準用）: 銀行を子会社とする持株会社であつて外国の法令に準拠して設立された
 ものに対しこの法律を適用する場合における特例及び技術的読替えその他当該持株会社に対するこの法律の規定の
 適用に関し必要な事項は、政令で定める。当該持株会社に、政令で定める事項が適用される。 -/
-@[provision "52_20/1", applies "52_16/1"
-    reading "外国銀行主要株主" "銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたもの"]
+@[provision "52_20/1", applies "52_16/1" reading "外国銀行主要株主" "銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたもの",
+    term "に対しこの法律を適用する場合における特例及び技術的読替えその他銀行を子会社とする持株会社であつて外国の法令に準拠して設立されたものに対するこの法律の規定の適用に関し必要な事項は、政令で定める"
+    en "(as applied) special provisions, technical replacements of terms and other matters necessary for applying this Act to them are prescribed by Cabinet Order"]
 def «第五十二条の二十_政令で定める事項が外国の持株会社に適用される»
     (w : «持株会社の事実») («持株会社» : Ref «民法».«人») (g : «第五十二条の十六_政令の定め») : Prop :=
   «第五十二条の二十_外国の法令に準拠して設立された銀行を子会社とする持株会社» w «持株会社» ∧

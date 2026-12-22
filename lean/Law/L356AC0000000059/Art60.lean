@@ -24,12 +24,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第六十条（経過措置） -/
 
 /-- 第六十条: 一の命令（制定され、又は改廃される法令としての命令）。 -/
-@[provision "60/1", entity]
+@[provision "60/1", term "命令" en "order", entity]
 structure «第六十条の命令» where
   deriving Repr, DecidableEq
 
 /-- 第六十条: 命令で定める一の経過措置（罰則に関する経過措置を含む。）。 -/
-@[provision "60/1", entity]
+@[provision "60/1", term "所要の経過措置（罰則に関する経過措置を含む。）" en "necessary transitional measures (including transitional measures concerning penal provisions)", entity]
 structure «経過措置» where
   deriving Repr, DecidableEq
 
@@ -44,13 +44,14 @@ structure «第六十条の経過措置の事実» where
   «経過措置を定めた命令» : Ref «経過措置» → Ref «第六十条の命令»
   /-- 経過措置がその制定又は改廃に伴い合理的に必要と判断される範囲内のものであるか（不確定概念）。 -/
   «合理的に必要と判断される範囲内» : Ref «経過措置» → Bool
+attribute [provision "60/1", term "合理的に必要と判断される範囲内" en "to the extent judged reasonably necessary"] «銀行法».«第六十条の経過措置の事実».«合理的に必要と判断される範囲内»
 attribute [provision "60/1", term "この法律の規定に基づき命令を制定し、又は改廃する" en "is enacted, amended or repealed under this Act"] «銀行法».«第六十条の経過措置の事実».«この法律の規定に基づく命令の制定又は改廃に係る»
-attribute [provision "60/1", term "その制定又は改廃" paraphrase "その制定又は改廃に伴い" en "order whose enactment, amendment or repeal the measure accompanies"] «銀行法».«第六十条の経過措置の事実».«制定又は改廃に係る命令»
-attribute [provision "60/1", term "その命令で" paraphrase "その命令で、" en "order in which the transitional measure is provided"] «銀行法».«第六十条の経過措置の事実».«経過措置を定めた命令»
+attribute [provision "60/1", term "その制定又は改廃に伴い" en "order whose enactment, amendment or repeal the measure accompanies"] «銀行法».«第六十条の経過措置の事実».«制定又は改廃に係る命令»
+attribute [provision "60/1", term "その命令で" en "order in which the transitional measure is provided"] «銀行法».«第六十条の経過措置の事実».«経過措置を定めた命令»
 
 /-- 第六十条: この法律の規定に基づき命令を制定し、又は改廃する場合に該当する（経過措置が伴う制定又は改廃が、
 この法律の規定に基づく命令の制定又は改廃である。）。 -/
-@[provision "60/1", term "この法律の規定に基づき命令を制定し、又は改廃する場合"
+@[provision "60/1", term "この法律の規定に基づき命令を制定し、又は改廃する場合においては"
     en "where an order is enacted, amended or repealed under this Act"]
 def «この法律に基づく命令の制定改廃» (w : «第六十条の経過措置の事実») («経過措置» : Ref «経過措置») : Prop :=
   w.«この法律の規定に基づく命令の制定又は改廃に係る» (w.«制定又は改廃に係る命令» «経過措置») = true
@@ -60,7 +61,7 @@ instance (w : «第六十条の経過措置の事実») (x : Ref «経過措置�
   unfold «この法律に基づく命令の制定改廃»; infer_instance
 
 /-- 第六十条: 経過措置が、制定され、又は改廃される命令自体（その命令）で定められている。 -/
-@[provision "60/1", term "その命令で定められている" paraphrase "その命令で" en "is provided for in that order itself"]
+@[provision "60/1", term "その命令で" en "in that order (the measure is provided for in the order itself)"]
 def «その命令で定められている» (w : «第六十条の経過措置の事実») («経過措置» : Ref «経過措置») : Prop :=
   w.«経過措置を定めた命令» «経過措置» = w.«制定又は改廃に係る命令» «経過措置»
 
@@ -80,7 +81,7 @@ instance (w : «第六十条の経過措置の事実») (x : Ref «経過措置�
 /-- 第六十条: この法律の規定に基づき命令を制定し、又は改廃する場合においては、その命令で、
 その制定又は改廃に伴い合理的に必要と判断される範囲内において、所要の経過措置（罰則に
 関する経過措置を含む。）を定めることができる。 -/
-@[provision "60/1", term "所要の経過措置" en "necessary transitional measures"]
+@[provision "60/1", term "この法律の規定に基づき命令を制定し、又は改廃する場合においては、その命令で、その制定又は改廃に伴い合理的に必要と判断される範囲内において、所要の経過措置（罰則に関する経過措置を含む。）を定めることができる" en "where an order is enacted, amended or repealed under this Act, that order may, to the extent judged reasonably necessary in connection with the enactment, amendment or repeal, provide for necessary transitional measures (including transitional measures concerning penal provisions)"]
 def «経過措置を定めることができる» (w : «第六十条の経過措置の事実») («経過措置» : Ref «経過措置») : Prop :=
   «この法律に基づく命令の制定改廃» w «経過措置» ∧ «その命令で定められている» w «経過措置» ∧
     «合理的に必要な範囲内» w «経過措置»

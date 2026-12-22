@@ -59,20 +59,22 @@ structure «第三十四条の二の十四の事実» extends «第十四条の�
   /-- 第三号: その契約が外国銀行代理業務に係るもの（外国銀行代理銀行が所属外国銀行のために締結の代理又は媒介を
   したもの）であるか。 -/
   «第三十四条の二の十四_外国銀行代理業務に係る契約である» : Ref «第十三条の四の契約» → Bool
-attribute [provision "34_2_14/1/3", term "外国銀行代理業務に係る" context "特定預金等契約" paraphrase "外国銀行代理業務に係る特定預金等契約" en "relating to foreign bank agency services"] «銀行法施行規則».«第三十四条の二の十四の事実».«第三十四条の二の十四_外国銀行代理業務に係る契約である»
+attribute [provision "34_2_14/1/2", term "承諾日における申出者の資産" en "the applicant's asset as at the date of consent (expected amount)"] «銀行法施行規則».«第三十四条の二の十四の事実».«第三十四条の二の十四_承諾日における資産の見込額»
+attribute [provision "34_2_14/1/1", term "負債の合計額" en "total liabilities (expected amount as at the date of consent)"] «銀行法施行規則».«第三十四条の二の十四の事実».«第三十四条の二の十四_承諾日における負債の合計額の見込額»
+attribute [provision "34_2_14/1/3", term "外国銀行代理業務に係る" en "relating to foreign bank agency services"] «銀行法施行規則».«第三十四条の二の十四の事実».«第三十四条の二の十四_外国銀行代理業務に係る契約である»
 
 /-! ## 見込額 -/
 
 /-- 第一号・第二号: 取引の状況その他の事情から合理的に判断して、承諾日における資産 a の額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "34_2_14/1/1", term "見込まれる資産の額" paraphrase "資産の合計額" en "amount of assets reasonably expected in light of the state of transactions and other circumstances" status "open"]
+@[provision "34_2_14/1/2", term "承諾日における申出者の資産" en "the applicant's asset as at the date of consent (amount reasonably expected)" status "open"]
 def «第三十四条の二の十四の合理的に判断して見込まれる資産の額» (w : «第三十四条の二の十四の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Nat :=
   w.«第三十四条の二の十四_承諾日における資産の見込額» a
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の負債の合計額として見込まれる
 額（判断を要する事項）。 -/
-@[provision "34_2_14/1/1", term "負債の合計額" en "total liabilities reasonably expected in light of the state of transactions and other circumstances" status "open"]
+@[provision "34_2_14/1/1", term "負債の合計額" en "total liabilities (amount reasonably expected as at the date of consent)" status "open"]
 def «第三十四条の二の十四の合理的に判断して見込まれる負債の合計額» (w : «第三十四条の二の十四の事実»)
     («申出者» : Ref «民法».«人») : Nat :=
   w.«第三十四条の二の十四_承諾日における負債の合計額の見込額» «申出者»
@@ -84,7 +86,7 @@ def «第三十四条の二の十四の三億円» : Nat := 300000000
 /-! ## 第一号 -/
 
 /-- 第一号: 承諾日における申出者の資産の合計額から負債の合計額を控除した額（見込み、円）。 -/
-@[provision "34_2_14/1/1"]
+@[provision "34_2_14/1/1", term "資産の合計額から負債の合計額を控除した額" en "the amount obtained by deducting total liabilities from total assets"]
 def «第三十四条の二の十四の資産の合計額から負債の合計額を控除した額» (w : «第三十四条の二の十四の事実»)
     («申出者» : Ref «民法».«人») : Int :=
   ((w.«第十四条の十一の十四_申出者の資産» «申出者»).map
@@ -93,7 +95,7 @@ def «第三十四条の二の十四の資産の合計額から負債の合計�
 
 /-- 第一号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産の合計額から負債の合計額
 を控除した額が三億円以上になると見込まれること。 -/
-@[provision "34_2_14/1/1"]
+@[provision "34_2_14/1/1", term "取引の状況その他の事情から合理的に判断して、承諾日（法第五十二条の二の五において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項第一号に規定する承諾日をいう。次号、次条第二項、第三十四条の二の十六第二項第三号及び第三十四条の二の十六の二において同じ。）における申出者（法第五十二条の二の五において準用する金融商品取引法第三十四条の四第二項に規定する申出者をいう。以下この条及び第三十四条の二の十六において同じ。）の資産の合計額から負債の合計額を控除した額が三億円以上になると見込まれること" en "it is reasonably expected, in light of the state of transactions and other circumstances, that the applicant's total assets less total liabilities as at the date of consent will be 300 million yen or more"]
 def «第三十四条の二の十四第一号の要件» (w : «第三十四条の二の十四の事実») («申出者» : Ref «民法».«人») : Prop :=
   («第三十四条の二の十四の三億円» : Int) ≤
     «第三十四条の二の十四の資産の合計額から負債の合計額を控除した額» w «申出者»
@@ -105,7 +107,7 @@ instance (w : «第三十四条の二の十四の事実») (p : Ref «民法».�
 /-! ## 第二号 -/
 
 /-- 第二号括弧書: 第十四条の十一の十四第二号イからチまでに掲げるもの（同条の定義を呼ぶ。）。 -/
-@[provision "34_2_14/1/2"]
+@[provision "34_2_14/1/2", term "第十四条の十一の十四第二号イからチまでに掲げるもの" en "those listed in Article 14-11-14, item 2 (a) to (h)"]
 def «第十四条の十一の十四第二号イからチまでに掲げる資産» (w : «第三十四条の二の十四の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Prop :=
   «第十四条の十一の十四第二号に掲げる資産» w.«to第十四条の十一の十四の事実» a
@@ -116,7 +118,7 @@ instance (w : «第三十四条の二の十四の事実») (a : Ref «第十四�
 
 /-- 第二号: 承諾日における申出者の資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の
 合計額（見込み、円）。 -/
-@[provision "34_2_14/1/2"]
+@[provision "34_2_14/1/2", term "承諾日における申出者の資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の合計額" en "the total of the applicant's assets as at the date of consent (limited to those listed in Article 14-11-14, item 2 (a) to (h))"]
 def «第三十四条の二の十四第二号の資産の合計額» (w : «第三十四条の二の十四の事実»)
     («申出者» : Ref «民法».«人») : Nat :=
   (((w.«第十四条の十一の十四_申出者の資産» «申出者»).filter
@@ -125,7 +127,7 @@ def «第三十四条の二の十四第二号の資産の合計額» (w : «第�
 
 /-- 第二号: 取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産（第十四条の十一の十四
 第二号イからチまでに掲げるものに限る。）の合計額が三億円以上になると見込まれること。 -/
-@[provision "34_2_14/1/2"]
+@[provision "34_2_14/1/2", term "取引の状況その他の事情から合理的に判断して、承諾日における申出者の資産（第十四条の十一の十四第二号イからチまでに掲げるものに限る。）の合計額が三億円以上になると見込まれること" en "it is reasonably expected, in light of the state of transactions and other circumstances, that the total of the applicant's assets (limited to those listed in Article 14-11-14, item 2 (a) to (h)) as at the date of consent will be 300 million yen or more"]
 def «第三十四条の二の十四第二号の要件» (w : «第三十四条の二の十四の事実») («申出者» : Ref «民法».«人») : Prop :=
   «第三十四条の二の十四の三億円» ≤ «第三十四条の二の十四第二号の資産の合計額» w «申出者»
 
@@ -136,12 +138,12 @@ instance (w : «第三十四条の二の十四の事実») (p : Ref «民法».�
 /-! ## 第三号 -/
 
 /-- 第三号: 一年。 -/
-@[provision "34_2_14/1/3", term "一年を経過している" en "one year has elapsed"]
+@[provision "34_2_14/1/3", term "一年" en "one year"]
 def «第三十四条の二の十四第三号の期間» : Period := .years 1
 
 /-- 第三号: 外国銀行代理業務に係る特定預金等契約（申出者を相手方とし、外国銀行代理業務に係る、法第十三条の四
 に規定する特定預金等契約）。 -/
-@[provision "34_2_14/1/3"]
+@[provision "34_2_14/1/3", term "外国銀行代理業務に係る特定預金等契約" en "specified deposit contract relating to foreign bank agency services"]
 def «第三十四条の二の十四_外国銀行代理業務に係る特定預金等契約» (w : «第三十四条の二の十四の事実»)
     («申出者» : Ref «民法».«人») (c : Ref «第十三条の四の契約») : Prop :=
   w.«取引の相手方たる顧客» c = «申出者» ∧
@@ -156,7 +158,7 @@ instance (w : «第三十四条の二の十四の事実») (p : Ref «民法».�
 /-- 第三号: 申出者が最初に外国銀行代理業務に係る特定預金等契約を締結した日から起算して一年を経過していること
 （申出をした日に、申出者が締結した外国銀行代理業務に係る特定預金等契約のいずれかについて、締結の日を初日に
 算入した一年の末日が申出をした日より前である。最初の契約について経過していることと同値。）。 -/
-@[provision "34_2_14/1/3"]
+@[provision "34_2_14/1/3", term "申出者が最初に外国銀行代理業務に係る特定預金等契約を締結した日から起算して一年を経過していること" en "one year has elapsed since the day on which the applicant first concluded a specified deposit contract relating to foreign bank agency services"]
 def «第三十四条の二の十四第三号の要件» (w : «第三十四条の二の十四の事実») («申出者» : Ref «民法».«人»)
     («申出をした日» : Date) : Prop :=
   ∃ c ∈ w.«第十四条の十一の十四_申出者が締結した契約» «申出者»,
@@ -173,7 +175,7 @@ instance (w : «第三十四条の二の十四の事実») (p : Ref «民法».�
 /-- 柱書: 法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で
 定める要件（その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、
 次に掲げる要件の全てに該当することとする。 -/
-@[provision "34_2_14/1", term "特定投資家に相当する者として内閣府令で定める要件" context "外国銀行代理業務" paraphrase "金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件" en "requirements specified by Cabinet Office Ordinance for an individual equivalent to a professional investor (foreign bank agency services)"]
+@[provision "34_2_14/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件は、次に掲げる要件の全てに該当することとする" en "the requirements specified by Cabinet Office Ordinance under FIEA Article 34-4(1)(ii) as applied by Article 52-2-5 of the Act are meeting all of the following requirements"]
 def «第三十四条の二の十四の特定投資家に相当する者の要件» (w : «第三十四条の二の十四の事実»)
     («申出者» : Ref «民法».«人») («申出をした日» : Date) : Prop :=
   «第三十四条の二の十四第一号の要件» w «申出者» ∧ «第三十四条の二の十四第二号の要件» w «申出者» ∧

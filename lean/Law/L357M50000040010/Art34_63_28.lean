@@ -34,8 +34,8 @@ import Law.L357M50000040010.Art13_8
   （`«第三十四条の六十三の二十八_第十三条の八の事実»`。なくなつた。）。
 * 参照符号化の手段は指定の状況の記録を持つていた（`«第十六条の十四_指定を受けている状況»`）。いまは手段を実施する者が
   受けている指定（施行令第十六条の十六の事実）による。
-* 判断の基準日は規則の引数である（参照符号化の項目名の用語は一入力の定義 `«第三十四条の六十三の二十八_基準日»` に、
-  手段の一覧の用語「苦情処理措置」「紛争解決措置」は業者の手段の一覧を読む定義に移した。）。
+* 判断の基準日は規則の引数である（手段の一覧の用語「苦情処理措置」「紛争解決措置」は業者の手段の一覧を読む定義に
+  移した。）。
 -/
 
 open Horei «銀行法»
@@ -48,11 +48,11 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項第一号イ: 「電子決済等取扱業務関連苦情」とは、電子決済等取扱業務に関する苦情をいう（この項及び第三項に
 おいて同じ。）。苦情 x が当該電子決済等取扱業者についてこれに当たる（その業務を営む者が当該業者である。）。 -/
-@[provision "34_63_28/1/1/1", term "電子決済等取扱業務関連苦情"
-    en "complaint related to electronic settlement handling services"]
+@[provision "34_63_28/1/1/1", term "電子決済等取扱業務関連苦情（電子決済等取扱業務に関する苦情をいう。以下この項及び第三項において同じ。）"
+    en "complaint related to electronic settlement handling services (a complaint concerning electronic settlement handling services)"]
 def «第三十四条の六十三の二十八_電子決済等取扱業務関連苦情» (w : «紛争解決等業務の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (x : Ref «苦情又は紛争») : Prop :=
-  w.«苦情か紛争か» x = .«苦情» ∧ «銀行法».«電子決済等取扱業務» w.«to銀行業務等の事実» (w.«苦情又は紛争に係る業務» x) ∧
+  w.«苦情である» x = true ∧ «銀行法».«電子決済等取扱業務» w.«to銀行業務等の事実» (w.«苦情又は紛争に係る業務» x) ∧
     w.«業務を営む者» (w.«苦情又は紛争に係る業務» x) = «電子決済等取扱業者»
 
 instance (w : «紛争解決等業務の事実») (p : Ref «民法».«人») (x : Ref «苦情又は紛争») :
@@ -61,22 +61,17 @@ instance (w : «紛争解決等業務の事実») (p : Ref «民法».«人») (
 
 /-- 第二項第一号: 「電子決済等取扱業務関連紛争」とは、電子決済等取扱業務に関する紛争で当事者が和解をすることが
 できるものをいう（この条において同じ。）。 -/
-@[provision "34_63_28/2/1", term "電子決済等取扱業務関連紛争"
-    en "dispute related to electronic settlement handling services"]
+@[provision "34_63_28/2/1", term "電子決済等取扱業務関連紛争（電子決済等取扱業務に関する紛争で当事者が和解をすることができるものをいう。以下この条において同じ。）"
+    en "dispute related to electronic settlement handling services (a dispute concerning those services that the parties can settle)"]
 def «第三十四条の六十三の二十八_電子決済等取扱業務関連紛争» (w : «紛争解決等業務の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (x : Ref «苦情又は紛争») : Prop :=
-  w.«苦情か紛争か» x = .«紛争» ∧ «銀行法».«電子決済等取扱業務» w.«to銀行業務等の事実» (w.«苦情又は紛争に係る業務» x) ∧
+  w.«紛争である» x = true ∧ «銀行法».«電子決済等取扱業務» w.«to銀行業務等の事実» (w.«苦情又は紛争に係る業務» x) ∧
     w.«業務を営む者» (w.«苦情又は紛争に係る業務» x) = «電子決済等取扱業者» ∧
     w.«当事者が和解をすることができる» x = true
 
 instance (w : «紛争解決等業務の事実») (p : Ref «民法».«人») (x : Ref «苦情又は紛争») :
     Decidable («第三十四条の六十三の二十八_電子決済等取扱業務関連紛争» w p x) := by
   unfold «第三十四条の六十三の二十八_電子決済等取扱業務関連紛争»; infer_instance
-
-/-- 第三項: 判断の基準日（第十三条の八第三項各号の五年の判断に用いる。規則の引数。）。 -/
-@[provision "34_63_28/3", term "判断の基準日" paraphrase "第十三条の八第三項各号のいずれかに該当する法人"
-    en "reference date of the determination"]
-def «第三十四条の六十三の二十八_基準日» («基準日» : Date) : Date := «基準日»
 
 /-- 第一項: 電子決済等取扱業者が電子決済等取扱業務関連苦情の処理を図る手段（すべてを挙げる。第十三条の八の事実。）。 -/
 @[provision "34_63_28/1", term "苦情処理措置" en "complaint handling measure"]
@@ -93,7 +88,7 @@ def «第三十四条の六十三の二十八_紛争の解決を図る手段» (
 /-! ## 第一項 苦情処理措置 -/
 
 /-- 第一項第一号: イからハまでに掲げる全ての措置を講じること（第十三条の八第一項第一号と同じ文言による。）。 -/
-@[provision "34_63_28/1/1"]
+@[provision "34_63_28/1/1", term "次に掲げる全ての措置を講じること" en "taking all of the following measures"]
 def «第三十四条の六十三の二十八第一項第一号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第一項第一号» w «電子決済等取扱業者»
@@ -103,7 +98,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
   unfold «第三十四条の六十三の二十八第一項第一号»; infer_instance
 
 /-- 第一項第一号イ: 業務運営体制を整備すること。 -/
-@[provision "34_63_28/1/1/1"]
+@[provision "34_63_28/1/1/1", term "電子決済等取扱業務関連苦情（電子決済等取扱業務に関する苦情をいう。以下この項及び第三項において同じ。）の処理に関する業務を公正かつ的確に遂行するに足りる業務運営体制を整備すること" en "establishing an operational system sufficient to carry out complaint handling fairly and accurately"]
 def «第三十四条の六十三の二十八第一項第一号イ» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第一項第一号イ» w «電子決済等取扱業者»
@@ -113,7 +108,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
   unfold «第三十四条の六十三の二十八第一項第一号イ»; infer_instance
 
 /-- 第一項第一号ロ: 社内規則（責任分担を明確化する規定を含むものに限る。）を整備すること。 -/
-@[provision "34_63_28/1/1/2"]
+@[provision "34_63_28/1/1/2", term "電子決済等取扱業務関連苦情の処理に関する業務を公正かつ的確に遂行するための社内規則（当該業務に関する社内における責任分担を明確化する規定を含むものに限る。）を整備すること" en "establishing internal rules for carrying out complaint handling fairly and accurately (including provisions clarifying internal responsibilities)"]
 def «第三十四条の六十三の二十八第一項第一号ロ» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第一項第一号ロ» w «電子決済等取扱業者»
@@ -123,7 +118,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
   unfold «第三十四条の六十三の二十八第一項第一号ロ»; infer_instance
 
 /-- 第一項第一号ハ: 申出先を顧客に周知し、並びにイの業務運営体制及びロの社内規則を公表すること。 -/
-@[provision "34_63_28/1/1/3"]
+@[provision "34_63_28/1/1/3", term "電子決済等取扱業務関連苦情の申出先を顧客に周知し、並びにイの業務運営体制及びロの社内規則を公表すること" en "informing customers of where to submit complaints and publishing the operational system under (a) and the internal rules under (b)"]
 def «第三十四条の六十三の二十八第一項第一号ハ» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第一項第一号ハ» w «電子決済等取扱業者»
@@ -134,7 +129,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
 
 /-- 第一項第二号: 消費者基本法第十九条第一項又は第二十五条に規定するあつせんにより電子決済等取扱業務関連苦情の処理を
 図ること（第十三条の八第一項第三号と同じ文言による。）。 -/
-@[provision "34_63_28/1/2"]
+@[provision "34_63_28/1/2", term "消費者基本法第十九条第一項又は第二十五条に規定するあつせんにより電子決済等取扱業務関連苦情の処理を図ること" en "seeking to handle complaints through mediation under Article 19(1) or 25 of the Consumer Basic Act"]
 def «第三十四条の六十三の二十八第一項第二号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第一項第三号» w «電子決済等取扱業者»
@@ -144,7 +139,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
   unfold «第三十四条の六十三の二十八第一項第二号»; infer_instance
 
 /-- 第一項第三号・第二項第三号: 手続を実施する者が令第十六条の十六第六号又は第七号に掲げる指定を受けた者である。 -/
-@[provision "34_63_28/1/3"]
+@[provision "34_63_28/1/3", term "令第十六条の十六第六号又は第七号に掲げる指定を受けた者" en "person that has received a designation listed in Article 16-16(vi) or (vii) of the Order"]
 def «第三十四条の六十三の二十八_令第十六条の十六第六号又は第七号の指定を受けた者»
     (w : «銀行法施行令».«第十六条の十六の事実») («指定を受けた者» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«第十六条の十六第六号_協同組合金融事業法第六条の五の十二第一項の規定による指定を受けた者»
@@ -157,7 +152,7 @@ instance (w : «銀行法施行令».«第十六条の十六の事実») (p : Re
   unfold «第三十四条の六十三の二十八_令第十六条の十六第六号又は第七号の指定を受けた者»; infer_instance
 
 /-- 第一項第三号: 手段 m が、令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する苦情を処理する手続である。 -/
-@[provision "34_63_28/1/3"]
+@[provision "34_63_28/1/3", term "令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する苦情を処理する手続" en "complaint handling procedure carried out by a person designated under Article 16-16(vi) or (vii) of the Order"]
 def «第三十四条の六十三の二十八第一項第三号の手段» (w : «第十三条の八の事実»)
     (m : Ref «第十三条の八の苦情の処理の手段») : Prop :=
   w.«第十三条の八_苦情の処理の手段の別» m = .«第十三条の八_指定を受けた者が実施する苦情を処理する手続» ∧
@@ -169,7 +164,7 @@ instance (w : «第十三条の八の事実») (m : Ref «第十三条の八の�
   unfold «第三十四条の六十三の二十八第一項第三号の手段»; infer_instance
 
 /-- 第一項第三号: 当該指定を受けた者が実施する苦情を処理する手続により電子決済等取扱業務関連苦情の処理を図ること。 -/
-@[provision "34_63_28/1/3"]
+@[provision "34_63_28/1/3", term "令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する苦情を処理する手続により電子決済等取扱業務関連苦情の処理を図ること" en "seeking to handle complaints through a complaint handling procedure carried out by such a designated person"]
 def «第三十四条の六十三の二十八第一項第三号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   ∃ m ∈ «第三十四条の六十三の二十八_苦情の処理を図る手段» w «電子決済等取扱業者»,
@@ -181,10 +176,10 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
 
 /-- 第一項第四号: 経理的基礎及び人的構成を有する法人が実施する苦情を処理する手続により電子決済等取扱業務関連苦情の
 処理を図ること（第十三条の八第一項第五号と同じ文言による。第三項により同条第三項各号の法人を除く。）。 -/
-@[provision "34_63_28/1/4"]
+@[provision "34_63_28/1/4", term "電子決済等取扱業務関連苦情の処理に関する業務を公正かつ的確に遂行するに足りる経理的基礎及び人的構成を有する法人が実施する苦情を処理する手続により電子決済等取扱業務関連苦情の処理を図ること" en "seeking to handle complaints through a complaint handling procedure carried out by a juridical person with a sufficient financial basis and personnel"]
 def «第三十四条の六十三の二十八第一項第四号» («基準日» : Date) (w : «第十三条の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  «第十三条の八第一項第五号» («第三十四条の六十三の二十八_基準日» «基準日») w «電子決済等取扱業者»
+  «第十三条の八第一項第五号» «基準日» w «電子決済等取扱業者»
 
 instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十八第一項第四号» d w p) := by
@@ -192,8 +187,8 @@ instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«
 
 /-- 第一項: 法第五十二条の六十の十五第一項第二号に規定する苦情処理措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
-@[provision "34_63_28/1", term "苦情処理措置として内閣府令で定める措置" context "電子決済等取扱業務"
-    en "complaint handling measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_苦情処理措置に準ずる措置»]
+@[provision "34_63_28/1", term "法第五十二条の六十の十五第一項第二号に規定する苦情処理措置として内閣府令で定める措置は、次の各号のいずれかとする"
+    en "the complaint handling measures specified by Cabinet Office Order under Article 52-60-15(1)(ii) of the Act are any of the following items", defines «銀行法».«第五十二条の六十の十五_苦情処理措置に準ずる措置»]
 def «第三十四条の六十三の二十八_苦情処理措置» («基準日» : Date) (w : «第十三条の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十八第一項第一号» w «電子決済等取扱業者» ∨
@@ -209,7 +204,7 @@ instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«
 
 /-- 第二項第一号: 弁護士法第三十三条第一項に規定する会則等に規定する機関におけるあつせん又は仲裁手続により電子決済等
 取扱業務関連紛争の解決を図ること（第十三条の八第二項第二号と同じ文言による。）。 -/
-@[provision "34_63_28/2/1"]
+@[provision "34_63_28/2/1", term "弁護士法第三十三条第一項に規定する会則若しくは当該会則の規定により定められた規則に規定する機関におけるあつせん又は当該機関における仲裁手続により電子決済等取扱業務関連紛争（電子決済等取扱業務に関する紛争で当事者が和解をすることができるものをいう。以下この条において同じ。）の解決を図ること" en "seeking to resolve disputes through mediation or arbitration at an organ prescribed in bar association rules under Article 33(1) of the Attorney Act"]
 def «第三十四条の六十三の二十八第二項第一号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第二項第二号» w «電子決済等取扱業者»
@@ -220,7 +215,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
 
 /-- 第二項第二号: 消費者基本法第十九条第一項若しくは第二十五条に規定するあつせん又は同条に規定する合意による解決に
 より電子決済等取扱業務関連紛争の解決を図ること（第十三条の八第二項第三号と同じ文言による。）。 -/
-@[provision "34_63_28/2/2"]
+@[provision "34_63_28/2/2", term "消費者基本法第十九条第一項若しくは第二十五条に規定するあつせん又は同条に規定する合意による解決により電子決済等取扱業務関連紛争の解決を図ること" en "seeking to resolve disputes through mediation or resolution by agreement under Article 19(1) or 25 of the Consumer Basic Act"]
 def «第三十四条の六十三の二十八第二項第二号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第十三条の八第二項第三号» w «電子決済等取扱業者»
@@ -231,7 +226,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
 
 /-- 第二項第三号: 手段 m が、令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する紛争の解決を図る手続
 である。 -/
-@[provision "34_63_28/2/3"]
+@[provision "34_63_28/2/3", term "令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する紛争の解決を図る手続" en "dispute resolution procedure carried out by a person designated under Article 16-16(vi) or (vii) of the Order"]
 def «第三十四条の六十三の二十八第二項第三号の手段» (w : «第十三条の八の事実»)
     (m : Ref «第十三条の八の紛争の解決の手段») : Prop :=
   w.«第十三条の八_紛争の解決の手段の別» m = .«第十三条の八_指定を受けた者が実施する紛争の解決を図る手続» ∧
@@ -243,7 +238,7 @@ instance (w : «第十三条の八の事実») (m : Ref «第十三条の八の�
   unfold «第三十四条の六十三の二十八第二項第三号の手段»; infer_instance
 
 /-- 第二項第三号: 当該指定を受けた者が実施する紛争の解決を図る手続により電子決済等取扱業務関連紛争の解決を図ること。 -/
-@[provision "34_63_28/2/3"]
+@[provision "34_63_28/2/3", term "令第十六条の十六第六号又は第七号に掲げる指定を受けた者が実施する紛争の解決を図る手続により電子決済等取扱業務関連紛争の解決を図ること" en "seeking to resolve disputes through a dispute resolution procedure carried out by such a designated person"]
 def «第三十四条の六十三の二十八第二項第三号» (w : «第十三条の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   ∃ m ∈ «第三十四条の六十三の二十八_紛争の解決を図る手段» w «電子決済等取扱業者»,
@@ -255,10 +250,10 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
 
 /-- 第二項第四号: 経理的基礎及び人的構成を有する法人が実施する紛争の解決を図る手続により電子決済等取扱業務関連紛争の
 解決を図ること（第十三条の八第二項第五号と同じ文言による。第三項により同条第三項各号の法人を除く。）。 -/
-@[provision "34_63_28/2/4"]
+@[provision "34_63_28/2/4", term "電子決済等取扱業務関連紛争の解決に関する業務を公正かつ的確に遂行するに足りる経理的基礎及び人的構成を有する法人が実施する紛争の解決を図る手続により電子決済等取扱業務関連紛争の解決を図ること" en "seeking to resolve disputes through a dispute resolution procedure carried out by a juridical person with a sufficient financial basis and personnel"]
 def «第三十四条の六十三の二十八第二項第四号» («基準日» : Date) (w : «第十三条の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  «第十三条の八第二項第五号» («第三十四条の六十三の二十八_基準日» «基準日») w «電子決済等取扱業者»
+  «第十三条の八第二項第五号» «基準日» w «電子決済等取扱業者»
 
 instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十八第二項第四号» d w p) := by
@@ -266,8 +261,8 @@ instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«
 
 /-- 第二項: 法第五十二条の六十の十五第一項第二号に規定する紛争解決措置として内閣府令で定める措置は、次の各号の
 いずれかとする。電子決済等取扱業者がそのいずれかを講じている。 -/
-@[provision "34_63_28/2", term "紛争解決措置として内閣府令で定める措置" context "電子決済等取扱業務"
-    en "dispute resolution measures for electronic settlement handling services specified by Cabinet Office Order", defines «銀行法».«第五十二条の六十の十五_紛争解決措置に準ずる措置»]
+@[provision "34_63_28/2", term "法第五十二条の六十の十五第一項第二号に規定する紛争解決措置として内閣府令で定める措置は、次の各号のいずれかとする"
+    en "the dispute resolution measures specified by Cabinet Office Order under Article 52-60-15(1)(ii) of the Act are any of the following items", defines «銀行法».«第五十二条の六十の十五_紛争解決措置に準ずる措置»]
 def «第三十四条の六十三の二十八_紛争解決措置» («基準日» : Date) (w : «第十三条の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十八第二項第一号» w «電子決済等取扱業者» ∨
@@ -284,14 +279,18 @@ instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«
 /-- 第三項: 前二項（第一項第四号及び第二項第四号に限る。）の規定にかかわらず、電子決済等取扱業者は、第十三条の八
 第三項各号のいずれかに該当する法人が実施する手続により電子決済等取扱業務関連苦情の処理又は電子決済等取扱業務関連
 紛争の解決を図つてはならない。電子決済等取扱業者がこれに違反している。 -/
-@[provision "34_63_28/3", term "第十三条の八第三項各号のいずれかに該当する法人が実施する手続により苦情の処理又は紛争の解決を図る" paraphrase "第十三条の八第三項各号のいずれかに該当する法人が実施する手続" en "resolves complaints or disputes through procedures conducted by a juridical person falling under any item of Article 13-8(3)"]
+@[provision "34_63_28/3", term "前二項（第一項第四号及び前項第四号に限る。）の規定にかかわらず、電子決済等取扱業者は、第十三条の八第三項各号のいずれかに該当する法人が実施する手続により電子決済等取扱業務関連苦情の処理又は電子決済等取扱業務関連紛争の解決を図つてはならない" en "notwithstanding the preceding two paragraphs (limited to items 4), an electronic settlement handling service provider must not seek to handle complaints or resolve disputes through procedures carried out by a juridical person falling under any item of Article 13-8(3)"]
 def «第三十四条の六十三の二十八第三項に違反する» («基準日» : Date) (w : «第十三条の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
   ((∃ m ∈ «第三十四条の六十三の二十八_苦情の処理を図る手段» w «電子決済等取扱業者»,
-      «第十三条の八第三項_該当法人が実施する苦情の手続» («第三十四条の六十三の二十八_基準日» «基準日») w m) ∨
+      w.«第十三条の八_苦情の処理の手段の別» m = .«第十三条の八_法人が実施する苦情を処理する手続» ∧
+        «第十三条の八第三項各号に該当する法人» «基準日» w
+          (w.«第十三条の八_苦情の処理の手段を実施する者» m)) ∨
     ∃ m ∈ «第三十四条の六十三の二十八_紛争の解決を図る手段» w «電子決済等取扱業者»,
-      «第十三条の八第三項_該当法人が実施する紛争の手続» («第三十四条の六十三の二十八_基準日» «基準日») w m)
+      w.«第十三条の八_紛争の解決の手段の別» m = .«第十三条の八_法人が実施する紛争の解決を図る手続» ∧
+        «第十三条の八第三項各号に該当する法人» «基準日» w
+          (w.«第十三条の八_紛争の解決の手段を実施する者» m))
 
 instance (d : Date) (w : «第十三条の八の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十八第三項に違反する» d w p) := by

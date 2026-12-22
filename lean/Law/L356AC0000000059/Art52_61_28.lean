@@ -20,8 +20,7 @@ import Law.L356AC0000000059.Art59
   （`«第五十二条の六十一の二十八の処分»`。停止の範囲は第五十二条の八十四の `«停止の範囲»`）はその処分又は命令の
   事実とする（第五十二条の六十一の十七と同じ形。参照符号化は相手方の記録 `«主体»` を事実の記録に持たせていた。）。
 * 「認定業務」は第五十二条の六十一の十九第一項により次条（第五十二条の六十一の二十第一項各号）に規定する業務をいう。
-  改善が必要とされる業務の別を第五十二条の六十一の二十五の列挙 `«代行事業者協会の業務»` で命令の事実として問い、
-  同条の `«代行事業者協会の認定業務»` を呼ぶ `«第五十二条の六十一の二十八_認定業務»` で判定する。
+  改善が必要とされる業務が認定業務であるかを命令の事実として問う。
 * 第一項の「改善が必要であると認める」「この法律の施行に必要な限度において」「その改善に必要な措置」は、
   `status "open"` の命令の事実とする（第五十二条の八十二と同じ形。参照符号化は一の事実の記録の欄としていた。）。
 * 第二項の「業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反した」はその協会の事実とする。
@@ -29,6 +28,8 @@ import Law.L356AC0000000059.Art59
 * 改善措置命令・認定の取消し・業務の停止の命令は内閣総理大臣の権限（定数）であり、命令又は処分をする行政機関は
   第五十九条の `«権限を行う行政機関»` による。状況 `«第五十二条の六十一の二十八の事実»` は第二条の
   `«電子決済等代行業の事実»` と第五十九条の `«権限の委任の事実»` を拡張する。
+* 旧符号化の補助定義（相手方が協会であること、認定業務であること、内容ごとの権限・要件）は本文に語がないので置かず、
+  それぞれを用いる規定の本体に入れる。
 -/
 
 open Horei
@@ -40,30 +41,28 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 権限 -/
 
 /-- 第一項: 認定業務の運営の改善に必要な措置をとるべきことを命ずる権限。 -/
-@[provision "52_61_28/1", term "改善に必要な措置をとるべきことを命ずる権限" context "認定電子決済等代行事業者協会"
-    paraphrase "その改善に必要な措置をとるべきことを命ずる"
-    en "authority to order improvement measures (certified association of electronic payment intermediary service providers)"]
+@[provision "52_61_28/1", term "認定電子決済等代行事業者協会に対し、その改善に必要な措置をとるべきことを命ずることができる"
+    en "may order the certified association to take measures necessary for the improvement"]
 def «第五十二条の六十一の二十八第一項の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の二十八第一項の命令"
 
 /-- 第二項: 認定を取り消す権限。 -/
-@[provision "52_61_28/2", term "認定を取り消す権限" context "認定電子決済等代行事業者協会"
-    paraphrase "その認定を取り消し"
-    en "authority to revoke the certification of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_28/2", term "その認定を取り消し"
+    en "revoke its certification"]
 def «第五十二条の六十一の二十八第二項の認定の取消しの権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の二十八第二項の認定の取消し"
 
 /-- 第二項: 六月以内の期間を定めて業務の全部又は一部の停止を命ずる権限。 -/
-@[provision "52_61_28/2", term "業務の停止を命ずる権限" context "認定電子決済等代行事業者協会"
-    paraphrase "その業務の全部若しくは一部の停止を命ずる"
-    en "authority to order suspension of the business of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_28/2", term "六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずる"
+    en "order suspension of all or part of its business for a fixed period of up to six months"]
 def «第五十二条の六十一の二十八第二項の業務の停止の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の二十八第二項の業務の停止の命令"
 
 /-! ## 事実 -/
 
 /-- 内閣総理大臣がする命令又は処分の内容。 -/
-@[provision "52_61_28/1"]
+@[provision "52_61_28/2", term "その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずる"
+    en "revoking the certification or ordering suspension of all or part of the business (content of the order or disposition)"]
 inductive «第五十二条の六十一の二十八の処分» where
   /-- 第一項: 認定業務の運営の改善に必要な措置をとるべきことを命ずること。 -/
   | «第五十二条の六十一の二十八_改善措置命令»
@@ -73,9 +72,13 @@ inductive «第五十二条の六十一の二十八の処分» where
   | «第五十二条の六十一の二十八_業務の停止の命令» («第五十二条の六十一の二十八_停止の範囲» : «停止の範囲»)
       («第五十二条の六十一の二十八_停止の始期» : Date) («第五十二条の六十一の二十八_停止の終期» : Date)
   deriving Repr, DecidableEq
+attribute [provision "52_61_28/1", term "その改善に必要な措置をとるべきことを命ず" en "ordering that measures necessary for the improvement be taken"] «銀行法».«第五十二条の六十一の二十八の処分».«第五十二条の六十一の二十八_改善措置命令»
+attribute [provision "52_61_28/2", term "認定を取り消し" en "revoking the certification"] «銀行法».«第五十二条の六十一の二十八の処分».«第五十二条の六十一の二十八_認定の取消し»
+attribute [provision "52_61_28/2", term "その業務の全部若しくは一部の停止" en "suspension of all or part of its business"] «銀行法».«第五十二条の六十一の二十八の処分».«第五十二条の六十一の二十八_業務の停止の命令»
 
 /-- 第一項・第二項: 内閣総理大臣が協会に対してし、又はしようとする一の命令又は処分。 -/
-@[provision "52_61_28/1", entity]
+@[provision "52_61_28/2", term "その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずることができる"
+    en "an order or disposition the Prime Minister may make against the association (revoking the certification or ordering suspension)", entity]
 structure «第五十二条の六十一の二十八の処分又は命令» where
   deriving Repr, DecidableEq
 
@@ -89,9 +92,10 @@ structure «第五十二条の六十一の二十八の事実» extends «電子�
   /-- 第一項・第二項: その命令又は処分の内容。 -/
   «第五十二条の六十一の二十八_処分又は命令の内容» :
     Ref «第五十二条の六十一の二十八の処分又は命令» → «第五十二条の六十一の二十八の処分»
-  /-- 第一項: その命令において運営に関し改善が必要であるとされる当該協会の業務の別。 -/
-  «第五十二条の六十一の二十八_改善が必要とされる業務» :
-    Ref «第五十二条の六十一の二十八の処分又は命令» → «代行事業者協会の業務»
+  /-- 第一項: その命令において運営に関し改善が必要であるとされる当該協会の業務が認定業務（第五十二条の六十一の
+  二十各号の業務）であるか。 -/
+  «第五十二条の六十一の二十八_改善が必要とされる業務が認定業務である» :
+    Ref «第五十二条の六十一の二十八の処分又は命令» → Bool
   /-- 第一項: 内閣総理大臣が、当該業務の運営に関し改善が必要であると認めるか（判断に委ねられる。）。 -/
   «第五十二条の六十一の二十八_運営に関し改善が必要であると認める» :
     Ref «第五十二条の六十一の二十八の処分又は命令» → Bool
@@ -103,55 +107,33 @@ structure «第五十二条の六十一の二十八の事実» extends «電子�
     Ref «第五十二条の六十一の二十八の処分又は命令» → Bool
   /-- 第二項: その協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反したか。 -/
   «第五十二条の六十一の二十八_業務の運営が法令又は処分に違反した» : Ref «民法».«人» → Bool
-attribute [provision "52_61_28/1", term "命令又は処分の相手方" paraphrase "認定電子決済等代行事業者協会に対し" en "addressee of the order or disposition"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八の相手方»
-attribute [provision "52_61_28/2", term "命令又は処分" paraphrase "その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずる" en "order or disposition"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_処分又は命令の内容»
-attribute [provision "52_61_28/1", term "改善が必要であるとされる業務" paraphrase "認定業務の運営に関し改善が必要である" en "business requiring improvement"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_改善が必要とされる業務»
+attribute [provision "52_61_28/1", term "認定電子決済等代行事業者協会に対し" en "against the certified association (addressee)"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八の相手方»
+attribute [provision "52_61_28/2", term "その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずる" en "revoking the certification or ordering suspension (content of the order or disposition)"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_処分又は命令の内容»
+attribute [provision "52_61_28/1", term "運営に関し改善が必要であると認める" actor "内閣総理大臣" en "deems improvement necessary in the operation" status "open"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_運営に関し改善が必要であると認める»
+attribute [provision "52_61_28/1", term "この法律の施行に必要な限度において" en "to the extent necessary for the enforcement of this Act" status "open"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_この法律の施行に必要な限度においてのものである»
+attribute [provision "52_61_28/1", term "改善に必要な措置" en "measures necessary for the improvement" status "open"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_命ずる措置が改善に必要な措置である»
+attribute [provision "52_61_28/1", term "認定業務" en "the business whose operation needs improvement is certified business"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_改善が必要とされる業務が認定業務である»
 attribute [provision "52_61_28/2", term "業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反した" en "its business operations have violated this Act, orders under this Act or dispositions under them"] «銀行法».«第五十二条の六十一の二十八の事実».«第五十二条の六十一の二十八_業務の運営が法令又は処分に違反した»
 
-/-- 第一項・第二項: その命令又は処分をする権限（内容による。）。 -/
-@[provision "52_61_28/1"]
-def «第五十二条の六十一の二十八_処分又は命令の権限» (s : «第五十二条の六十一の二十八の処分») : Ref «権限» :=
-  match s with
-  | .«第五十二条の六十一の二十八_改善措置命令» => «第五十二条の六十一の二十八第一項の命令の権限»
-  | .«第五十二条の六十一の二十八_認定の取消し» => «第五十二条の六十一の二十八第二項の認定の取消しの権限»
-  | .«第五十二条の六十一の二十八_業務の停止の命令» _ _ _ =>
-      «第五十二条の六十一の二十八第二項の業務の停止の命令の権限»
-
 /-- 第一項・第二項: 命令又は処分をする行政機関（第五十九条により、その権限を当該協会について行う行政機関）。 -/
-@[provision "52_61_28/1"]
+@[provision "52_61_28/1", term "内閣総理大臣" en "the Prime Minister (organ making the order or disposition, under Article 59)"]
 def «第五十二条の六十一の二十八の処分又は命令をする行政機関» (w : «第五十二条の六十一の二十八の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人»)
     («処分又は命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実»
-    («第五十二条の六十一の二十八_処分又は命令の権限» (w.«第五十二条の六十一の二十八_処分又は命令の内容» «処分又は命令»))
+    (match w.«第五十二条の六十一の二十八_処分又は命令の内容» «処分又は命令» with
+      | .«第五十二条の六十一の二十八_改善措置命令» => «第五十二条の六十一の二十八第一項の命令の権限»
+      | .«第五十二条の六十一の二十八_認定の取消し» => «第五十二条の六十一の二十八第二項の認定の取消しの権限»
+      | .«第五十二条の六十一の二十八_業務の停止の命令» _ _ _ =>
+          «第五十二条の六十一の二十八第二項の業務の停止の命令の権限»)
     «認定電子決済等代行事業者協会»
-
-/-- 相手方が認定電子決済等代行事業者協会である（第二条第二十三項）。 -/
-@[provision "52_61_28/1"]
-def «第五十二条の六十一の二十八_認定電子決済等代行事業者協会である» (w : «第五十二条の六十一の二十八の事実»)
-    («認定電子決済等代行事業者協会» : Ref «民法».«人») : Prop :=
-  «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «認定電子決済等代行事業者協会»
-
-instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «民法».«人») :
-    Decidable («第五十二条の六十一の二十八_認定電子決済等代行事業者協会である» w p) := by
-  unfold «第五十二条の六十一の二十八_認定電子決済等代行事業者協会である»; infer_instance
 
 /-! ## 第一項 -/
 
-/-- 第一項: 認定業務（第五十二条の六十一の十九第一項: 次条に規定する業務、すなわち第五十二条の六十一の二十
-第一項各号に掲げる業務）である。 -/
-@[provision "52_61_28/1"]
-def «第五十二条の六十一の二十八_認定業務» (u : «代行事業者協会の業務») : Prop :=
-  «代行事業者協会の認定業務» u
-
-instance (u : «代行事業者協会の業務») :
-    Decidable («第五十二条の六十一の二十八_認定業務» u) := by
-  unfold «第五十二条の六十一の二十八_認定業務»; infer_instance
-
 /-- 第一項: 認定業務の運営に関し改善が必要であると認める（判断に委ねられる。）。 -/
-@[provision "52_61_28/1", term "認定業務の運営に関し改善が必要であると認める" context "認定電子決済等代行事業者協会"
+@[provision "52_61_28/1", term "認定業務の運営に関し改善が必要であると認めるとき"
     actor "内閣総理大臣"
-    en "deems improvement necessary in the operation of certified business (certified association of electronic payment intermediary service providers)"
+    en "when deeming improvement necessary in the operation of certified business"
     status "open"]
 def «第五十二条の六十一の二十八第一項_改善が必要であると認める» (w : «第五十二条の六十一の二十八の事実»)
     («命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
@@ -163,8 +145,8 @@ instance (w : «第五十二条の六十一の二十八の事実») (o : Ref «�
 
 /-- 第一項: この法律の施行に必要な限度において（判断に委ねられる。）。 -/
 @[provision "52_61_28/1",
-    term "この法律の施行に必要な限度において" context "認定電子決済等代行事業者協会に対する監督命令"
-    en "to the extent necessary for the enforcement of this Act (supervisory order to certified associations of electronic payment intermediary service providers)"
+    term "この法律の施行に必要な限度において"
+    en "to the extent necessary for the enforcement of this Act"
     status "open"]
 def «第五十二条の六十一の二十八第一項_この法律の施行に必要な限度» (w : «第五十二条の六十一の二十八の事実»)
     («命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
@@ -175,7 +157,7 @@ instance (w : «第五十二条の六十一の二十八の事実») (o : Ref «�
   unfold «第五十二条の六十一の二十八第一項_この法律の施行に必要な限度»; infer_instance
 
 /-- 第一項: その改善に必要な措置（判断に委ねられる。）。 -/
-@[provision "52_61_28/1", term "改善に必要な措置" context "認定電子決済等代行事業者協会" en "measures necessary for improvement of certified business (certified association of electronic payment intermediary service providers)" status "open"]
+@[provision "52_61_28/1", term "改善に必要な措置" en "measures necessary for the improvement" status "open"]
 def «第五十二条の六十一の二十八第一項_改善に必要な措置» (w : «第五十二条の六十一の二十八の事実»)
     («命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
   w.«第五十二条の六十一の二十八_命ずる措置が改善に必要な措置である» «命令» = true
@@ -187,13 +169,14 @@ instance (w : «第五十二条の六十一の二十八の事実») (o : Ref «�
 /-- 第一項: 内閣総理大臣は、認定業務の運営に関し改善が必要であると認めるときは、この法律の施行に必要な限度に
 おいて、認定電子決済等代行事業者協会に対し、その改善に必要な措置をとるべきことを命ずることができる。この命令に
 ついて（相手方が当該協会であり、改善が必要とされる業務が認定業務である。）。 -/
-@[provision "52_61_28/1", term "改善措置命令" context "認定電子決済等代行事業者協会" paraphrase "その改善に必要な措置をとるべきことを命ずる" en "improvement order to a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_28/1", term "内閣総理大臣は、認定業務の運営に関し改善が必要であると認めるときは、この法律の施行に必要な限度において、認定電子決済等代行事業者協会に対し、その改善に必要な措置をとるべきことを命ずることができる"
+    en "the Prime Minister may, when deeming improvement necessary in the operation of certified business, order a certified association, to the extent necessary for the enforcement of this Act, to take measures necessary for the improvement"]
 def «第五十二条の六十一の二十八第一項の命令をすることができる» (w : «第五十二条の六十一の二十八の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人»)
     («命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
   w.«第五十二条の六十一の二十八の相手方» «命令» = «認定電子決済等代行事業者協会» ∧
-  «第五十二条の六十一の二十八_認定電子決済等代行事業者協会である» w «認定電子決済等代行事業者協会» ∧
-  «第五十二条の六十一の二十八_認定業務» (w.«第五十二条の六十一の二十八_改善が必要とされる業務» «命令») ∧
+  «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «認定電子決済等代行事業者協会» ∧
+  w.«第五十二条の六十一の二十八_改善が必要とされる業務が認定業務である» «命令» = true ∧
   «第五十二条の六十一の二十八第一項_改善が必要であると認める» w «命令» ∧
   «第五十二条の六十一の二十八第一項_この法律の施行に必要な限度» w «命令» ∧
   «第五十二条の六十一の二十八第一項_改善に必要な措置» w «命令»
@@ -207,10 +190,11 @@ instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «�
 
 /-- 第二項: 認定電子決済等代行事業者協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく
 処分に違反したとき。 -/
-@[provision "52_61_28/2"]
+@[provision "52_61_28/2", term "認定電子決済等代行事業者協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反したとき"
+    en "when the operation of the business of a certified association has violated this Act, orders under this Act or dispositions under them"]
 def «第五十二条の六十一の二十八第二項の事由» (w : «第五十二条の六十一の二十八の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») : Prop :=
-  «第五十二条の六十一の二十八_認定電子決済等代行事業者協会である» w «認定電子決済等代行事業者協会» ∧
+  «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «認定電子決済等代行事業者協会» ∧
   w.«第五十二条の六十一の二十八_業務の運営が法令又は処分に違反した» «認定電子決済等代行事業者協会» = true
 
 instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «民法».«人») :
@@ -219,13 +203,17 @@ instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «�
 
 /-! ## 命令又は処分をすることができる場合 -/
 
-/-- 第一項・第二項: 命令又は処分の内容ごとの要件。 -/
-@[provision "52_61_28/2"]
-def «第五十二条の六十一の二十八の内容ごとの事由» (w : «第五十二条の六十一の二十八の事実»)
+/-- 第一項: 改善に必要な措置をとるべきことを命ずることができる。第二項: 内閣総理大臣は、認定電子決済等代行事業者
+協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反したときは、その認定を取り消し、
+又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずることができる。この命令又は処分について（相手方が
+当該協会であり、内容に応じた要件を満たす。）。 -/
+@[provision "52_61_28/2", term "内閣総理大臣は、認定電子決済等代行事業者協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反したときは、その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずることができる"
+    en "the Prime Minister may, when the operation of the business of a certified association has violated this Act, orders under this Act or dispositions under them, revoke its certification or order suspension of all or part of its business for a fixed period of up to six months"]
+def «第五十二条の六十一の二十八の処分をすることができる» (w : «第五十二条の六十一の二十八の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人»)
-    («処分又は命令» : Ref «第五十二条の六十一の二十八の処分又は命令») (s : «第五十二条の六十一の二十八の処分») :
-    Prop :=
-  match s with
+    («処分又は命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
+  w.«第五十二条の六十一の二十八の相手方» «処分又は命令» = «認定電子決済等代行事業者協会» ∧
+  match w.«第五十二条の六十一の二十八_処分又は命令の内容» «処分又は命令» with
   | .«第五十二条の六十一の二十八_改善措置命令» =>
       «第五十二条の六十一の二十八第一項の命令をすることができる» w «認定電子決済等代行事業者協会» «処分又は命令»
   | .«第五十二条の六十一の二十八_認定の取消し» =>
@@ -234,25 +222,8 @@ def «第五十二条の六十一の二十八の内容ごとの事由» (w : «�
       «第五十二条の六十一の二十八第二項の事由» w «認定電子決済等代行事業者協会» ∧ «六月以内の期間» a b
 
 instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «民法».«人»)
-    (o : Ref «第五十二条の六十一の二十八の処分又は命令») (s : «第五十二条の六十一の二十八の処分») :
-    Decidable («第五十二条の六十一の二十八の内容ごとの事由» w p o s) := by
-  unfold «第五十二条の六十一の二十八の内容ごとの事由»; split <;> infer_instance
-
-/-- 第一項: 改善に必要な措置をとるべきことを命ずることができる。第二項: 内閣総理大臣は、認定電子決済等代行事業者
-協会の業務の運営がこの法律若しくはこの法律に基づく命令又はこれらに基づく処分に違反したときは、その認定を取り消し、
-又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずることができる。この命令又は処分について（相手方が
-当該協会であり、内容に応じた要件を満たす。）。 -/
-@[provision "52_61_28/2", term "認定の取消し等" context "認定電子決済等代行事業者協会" paraphrase "その認定を取り消し、又は六月以内の期間を定めてその業務の全部若しくは一部の停止を命ずる" en "revocation of certification etc. of a certified association of electronic payment intermediary service providers"]
-def «第五十二条の六十一の二十八の処分をすることができる» (w : «第五十二条の六十一の二十八の事実»)
-    («認定電子決済等代行事業者協会» : Ref «民法».«人»)
-    («処分又は命令» : Ref «第五十二条の六十一の二十八の処分又は命令») : Prop :=
-  w.«第五十二条の六十一の二十八の相手方» «処分又は命令» = «認定電子決済等代行事業者協会» ∧
-  «第五十二条の六十一の二十八の内容ごとの事由» w «認定電子決済等代行事業者協会» «処分又は命令»
-    (w.«第五十二条の六十一の二十八_処分又は命令の内容» «処分又は命令»)
-
-instance (w : «第五十二条の六十一の二十八の事実») (p : Ref «民法».«人»)
     (o : Ref «第五十二条の六十一の二十八の処分又は命令») :
     Decidable («第五十二条の六十一の二十八の処分をすることができる» w p o) := by
-  unfold «第五十二条の六十一の二十八の処分をすることができる»; infer_instance
+  unfold «第五十二条の六十一の二十八の処分をすることができる»; split <;> infer_instance
 
 end «銀行法»

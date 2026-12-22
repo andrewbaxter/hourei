@@ -36,7 +36,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第三十五条の十九: 社員名簿の縦覧と、名称又は商号中の文字の使用に関する、人についての事実。 -/
-@[provision "35_19/1", situation]
+@[provision "35_19", situation]
 structure «第三十五条の十九の事実» extends «認定割賦販売協会の事実» where
   /-- 第一項: その者（協会）が社員名簿を公衆の縦覧に供しているか。 -/
   «第三十五条の十九_社員名簿を公衆の縦覧に供している» : Ref «民法».«人» → Bool
@@ -48,7 +48,9 @@ structure «第三十五条の十九の事実» extends «認定割賦販売協�
   （評価を要する）。 -/
   «第三十五条の十九_名称又は商号中に認定割賦販売協会会員と誤認されるおそれのある文字を用いている» :
     Ref «民法».«人» → Bool
-attribute [provision "35_19/1", term "社員名簿を公衆の縦覧に供している" paraphrase "社員名簿を公衆の縦覧に供" en "makes its member list available for public inspection"] «割賦販売法».«第三十五条の十九の事実».«第三十五条の十九_社員名簿を公衆の縦覧に供している»
+attribute [provision "35_19/1", term "公衆の縦覧に供" en "makes (its member list) available for public inspection"] «割賦販売法».«第三十五条の十九の事実».«第三十五条の十九_社員名簿を公衆の縦覧に供している»
+attribute [provision "35_19/2", term "その名称又は商号中に、認定割賦販売協会と誤認されるおそれのある文字を用い" en "uses in its name or trade name characters likely to be mistaken for a certified installment sales association"] «割賦販売法».«第三十五条の十九の事実».«第三十五条の十九_名称又は商号中に認定割賦販売協会と誤認されるおそれのある文字を用いている»
+attribute [provision "35_19/3", term "その名称又は商号中に、認定割賦販売協会会員と誤認されるおそれのある文字を用い" en "uses in its name or trade name characters likely to be mistaken for a member of a certified installment sales association"] «割賦販売法».«第三十五条の十九の事実».«第三十五条の十九_名称又は商号中に認定割賦販売協会会員と誤認されるおそれのある文字を用いている»
 
 namespace «第三十五条の十九»
 
@@ -56,7 +58,8 @@ namespace «第三十五条の十九»
 
 /-- 第一項: 認定割賦販売協会は、社員名簿を公衆の縦覧に供しなければならない（期限の定めのない継続的な義務。特定の
 者に対して負うものではない。）。 -/
-@[provision "35_19/1"]
+@[provision "35_19/1", term "認定割賦販売協会は、社員名簿を公衆の縦覧に供しなければならない"
+    en "a certified installment sales association shall make its member list available for public inspection"]
 def «第一項の義務» (w : «第三十五条の十九の事実») («認定割賦販売協会» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«認定割賦販売協会» w.«to認定割賦販売協会の事実» «認定割賦販売協会» then
@@ -87,7 +90,8 @@ instance (w : «第三十五条の十九の事実») (p : Ref «民法».«人»
 
 /-- 第二項: 認定割賦販売協会でない者は、その名称又は商号中に、認定割賦販売協会と誤認されるおそれのある文字を
 用いてはならない。これに当たる者がそのような文字を用いていれば、本項に違反する。 -/
-@[provision "35_19/2"]
+@[provision "35_19/2", term "認定割賦販売協会でない者は、その名称又は商号中に、認定割賦販売協会と誤認されるおそれのある文字を用いてはならない"
+    en "a person that is not a certified installment sales association shall not use in its name or trade name characters likely to be mistaken for one"]
 def «第二項違反» (w : «第三十五条の十九の事実») («認定割賦販売協会でない者» : Ref «民法».«人») : Prop :=
   ¬ «割賦販売法».«認定割賦販売協会» w.«to認定割賦販売協会の事実» «認定割賦販売協会でない者» ∧
     «認定割賦販売協会と誤認されるおそれのある文字を用いる» w «認定割賦販売協会でない者»
@@ -97,14 +101,15 @@ instance (w : «第三十五条の十九の事実») (p : Ref «民法».«人»
 
 /-! ## 第三項 認定割賦販売協会会員の名称の使用制限 -/
 
-/-- 第三項: 認定割賦販売協会に加入している（状況の人のうちに、その者を会員とする認定割賦販売協会がある。）。 -/
-@[provision "35_19/3"]
-def «認定割賦販売協会に加入している» (w : «第三十五条の十九の事実») («者» : Ref «民法».«人») : Prop :=
-  ∃ a ∈ w.«この状況の人», «会員» w.«to認定割賦販売協会の事実» a «者»
+/-- 第三項: 認定割賦販売協会に加入していない（状況の人のうちに、その者を会員とする認定割賦販売協会がない。）。 -/
+@[provision "35_19/3", term "認定割賦販売協会に加入していない"
+    en "not having joined a certified installment sales association"]
+def «認定割賦販売協会に加入していない» (w : «第三十五条の十九の事実») («者» : Ref «民法».«人») : Prop :=
+  ¬ ∃ a ∈ w.«この状況の人», «会員» w.«to認定割賦販売協会の事実» a «者»
 
 instance (w : «第三十五条の十九の事実») (p : Ref «民法».«人») :
-    Decidable («認定割賦販売協会に加入している» w p) := by
-  unfold «認定割賦販売協会に加入している»; infer_instance
+    Decidable («認定割賦販売協会に加入していない» w p) := by
+  unfold «認定割賦販売協会に加入していない»; infer_instance
 
 /-- 第三項: 名称又は商号中に、認定割賦販売協会会員と誤認されるおそれのある文字を用いる（評価を要する概念）。 -/
 @[provision "35_19/3", term "認定割賦販売協会会員と誤認されるおそれのある文字"
@@ -120,9 +125,10 @@ instance (w : «第三十五条の十九の事実») (p : Ref «民法».«人»
 
 /-- 第三項: 認定割賦販売協会に加入していない者は、その名称又は商号中に、認定割賦販売協会会員と誤認される
 おそれのある文字を用いてはならない。これに当たる者がそのような文字を用いていれば、本項に違反する。 -/
-@[provision "35_19/3"]
+@[provision "35_19/3", term "認定割賦販売協会に加入していない者は、その名称又は商号中に、認定割賦販売協会会員と誤認されるおそれのある文字を用いてはならない"
+    en "a person that has not joined a certified installment sales association shall not use in its name or trade name characters likely to be mistaken for a member of one"]
 def «第三項違反» (w : «第三十五条の十九の事実») («者» : Ref «民法».«人») : Prop :=
-  ¬ «認定割賦販売協会に加入している» w «者» ∧
+  «認定割賦販売協会に加入していない» w «者» ∧
     «認定割賦販売協会会員と誤認されるおそれのある文字を用いる» w «者»
 
 instance (w : «第三十五条の十九の事実») (p : Ref «民法».«人») : Decidable («第三項違反» w p) := by

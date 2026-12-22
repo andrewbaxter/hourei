@@ -15,7 +15,7 @@ import Law.L356AC0000000059.Art59
 * 一の銀行の主要株主基準値以上の数の議決権の保有者になる原因となる取引若しくは行為又は事由は実体
   （`«主要株主となる取引等»`）であり、その類型、保有者となる者、当該銀行、日付、認可・届出の日はその取引等の
   事実として問う。規定は、取引等の前の状況（`«取引等の前»`）と後の状況（`w`）と取引等を受け取る。二つの状況は
-  同じ型（`«銀行主要株主認可等の事実»`）であり、人は二つの状況を通じて同じ `Ref` である（旧符号化では番号で
+  同じ型（`«第五十二条の九の事実»`）であり、人は二つの状況を通じて同じ `Ref` である（旧符号化では番号で
   対応させていた。）。
 * 保有者になるかは、第二条第十項の `«銀行の主要株主基準値以上の数の議決権の保有者»` を前後の状況で同じ
   保有者・銀行について判断する。
@@ -50,12 +50,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項・第二項: 一の者が一の銀行の主要株主基準値以上の数の議決権の保有者になる原因となる一の取引若しくは
 行為又は事由（設立を含む。）。 -/
-@[provision "52_9/1", entity]
+@[provision "52_9/1", term "取引若しくは行為" en "transaction or act (or event) by which a person becomes a holder of voting rights at or above the major shareholder threshold", entity]
 structure «主要株主となる取引等» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 取引若しくは行為又は事由の類型。 -/
-@[provision "52_9/1"]
+@[provision "52_9/2", term "前項各号に掲げる取引又は行為" en "type of transaction or act (which of those listed in the items of paragraph (1), if any)"]
 inductive «主要株主となる取引等の別» where
   /-- 第一項第一号: 当該議決権の保有者になろうとする者による銀行の議決権の取得。 -/
   | «保有者になろうとする者による銀行の議決権の取得»
@@ -69,11 +69,16 @@ inductive «主要株主となる取引等の別» where
   /-- 第二項: 前項各号に掲げる取引又は行為以外の事由（他の株主による株式の処分、自己株式の取得その他）。 -/
   | «主要株主となるその他の事由»
   deriving Repr, DecidableEq
+attribute [provision "52_9/1/1", term "銀行の議決権の取得" en "acquisition of voting rights in a bank"] «銀行法».«主要株主となる取引等の別».«保有者になろうとする者による銀行の議決権の取得»
+attribute [provision "52_9/1/2", term "第四条第一項の免許の取得" en "acquisition of the licence under Article 4(1)"] «銀行法».«主要株主となる取引等の別».«主要株主基準値以上の議決権を保有している会社による免許の取得»
+attribute [provision "52_9/1/3", term "政令で定める取引又は行為" en "transactions or acts specified by Cabinet Order"] «銀行法».«主要株主となる取引等の別».«主要株主に係る政令で定める取引又は行為»
+attribute [provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立" en "incorporation of a company or other juridical person holding voting rights in a bank at or above the major shareholder threshold"] «銀行法».«主要株主となる取引等の別».«主要株主基準値以上の議決権の保有者である法人の設立»
+attribute [provision "52_9/2", term "前項各号に掲げる取引又は行為以外の事由" en "event other than the transactions or acts listed in the items of the preceding paragraph"] «銀行法».«主要株主となる取引等の別».«主要株主となるその他の事由»
 
 /-- 第五十二条の九の判断に必要な、ある時点の状況（第二条の銀行主要株主・持株会社の事実、第五十二条の二の十一の
 国等の事実、第五十九条の権限の委任の事実）と、取引等・認可・届出に関する事実。 -/
-@[provision "52_9/1", situation]
-structure «銀行主要株主認可等の事実» extends «銀行議決権の保有者の事実», «銀行主要株主の事実»,
+@[provision "52_9", situation]
+structure «第五十二条の九の事実» extends «銀行議決権の保有者の事実», «銀行主要株主の事実»,
     «権限の委任の事実» where
   /-- 取引若しくは行為又は事由の類型。 -/
   «主要株主となる取引等の類型» : Ref «主要株主となる取引等» → «主要株主となる取引等の別»
@@ -100,66 +105,64 @@ structure «銀行主要株主認可等の事実» extends «銀行議決権の�
   «保有者でなくなつた旨を届け出た日» : Ref «主要株主となる取引等» → Option Date
   /-- 第三項: その届出が遅滞なくされたか（不確定概念）。 -/
   «保有者でなくなつた旨を遅滞なく届け出た» : Ref «主要株主となる取引等» → Bool
-attribute [provision "52_9/1/1", term "当該議決権の保有者になろうとする者" en "person who intends to become the holder of the voting rights"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権の保有者となる者»
-attribute [provision "52_9/1", term "一の銀行" en "bank concerned"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権に係る銀行»
-attribute [provision "52_9/1", term "取引若しくは行為又は事由の類型" paraphrase "次に掲げる取引若しくは行為" en "type of transaction, act or event"] «銀行法».«銀行主要株主認可等の事実».«主要株主となる取引等の類型»
-attribute [provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者" en "person intending to establish a company or other juridical person holding voting rights at or above the major shareholder threshold"] «銀行法».«銀行主要株主認可等の事実».«主要株主である法人の設立をしようとする者»
-attribute [provision "52_9/2", term "取引若しくは行為をし、又は事由の生じた日" paraphrase "当該事由の生じた日" en "date of the transaction, act or event"] «銀行法».«銀行主要株主認可等の事実».«主要株主となる取引等をし又は事由の生じた日»
-attribute [provision "52_9/1", term "認可を受けた日" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "date of authorization under paragraph 1"] «銀行法».«銀行主要株主認可等の事実».«主要株主に係る第一項の認可を受けた日»
-attribute [provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year that includes the date of the event"] «銀行法».«銀行主要株主認可等の事実».«事由の生じた日の属する当該銀行の事業年度の終了の日»
-attribute [provision "52_9/3", term "保有者でなくなつた日" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者でなくなつたとき" en "date of ceasing to hold voting rights at or above the major shareholder threshold"] «銀行法».«銀行主要株主認可等の事実».«主要株主基準値以上の議決権の保有者でなくなつた日»
-attribute [provision "52_9/3", term "その旨を内閣総理大臣に届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notifying the Prime Minister of ceasing to be a holder"] «銀行法».«銀行主要株主認可等の事実».«保有者でなくなつた旨を届け出た日»
-attribute [provision "52_9/3", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない" en "made the notification without delay"] «銀行法».«銀行主要株主認可等の事実».«保有者でなくなつた旨を遅滞なく届け出た»
+attribute [provision "52_9/1/1", term "当該議決権の保有者になろうとする者" en "person who intends to become the holder of the voting rights"] «銀行法».«第五十二条の九の事実».«主要株主基準値以上の議決権の保有者となる者»
+attribute [provision "52_9/1", term "一の銀行" en "bank concerned"] «銀行法».«第五十二条の九の事実».«主要株主基準値以上の議決権に係る銀行»
+attribute [provision "52_9/1/1", term "担保権の実行による株式の取得その他の内閣府令で定める事由による" en "is due to acquisition of shares by enforcement of a security interest or other grounds specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の九の事実».«主要株主に係る内閣府令で定める事由による»
+attribute [provision "52_9/2", term "前項各号に掲げる取引又は行為" en "type of the transaction or act (which of those listed in the items of the preceding paragraph, if any)"] «銀行法».«第五十二条の九の事実».«主要株主となる取引等の類型»
+attribute [provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者" en "person intending to incorporate"] «銀行法».«第五十二条の九の事実».«主要株主である法人の設立をしようとする者»
+attribute [provision "52_9/2", term "事由の生じた日" en "date on which the event occurred (for a transaction or act, the date on which it is done)"] «銀行法».«第五十二条の九の事実».«主要株主となる取引等をし又は事由の生じた日»
+attribute [provision "52_9/1", term "内閣総理大臣の認可を受け" en "obtained the authorization of the Prime Minister (date)"] «銀行法».«第五十二条の九の事実».«主要株主に係る第一項の認可を受けた日»
+attribute [provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year that includes the date of the event"] «銀行法».«第五十二条の九の事実».«事由の生じた日の属する当該銀行の事業年度の終了の日»
+attribute [provision "52_9/3", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "has ceased to be a holder of voting rights in a bank at or above the major shareholder threshold (date)"] «銀行法».«第五十二条の九の事実».«主要株主基準値以上の議決権の保有者でなくなつた日»
+attribute [provision "52_9/3", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister to that effect (date)"] «銀行法».«第五十二条の九の事実».«保有者でなくなつた旨を届け出た日»
+attribute [provision "52_9/3", term "遅滞なく" en "without delay (the notification was so made)"] «銀行法».«第五十二条の九の事実».«保有者でなくなつた旨を遅滞なく届け出た»
 
 /-! ## 権限 -/
 
 /-- 第一項: 一の銀行の主要株主基準値以上の数の議決権の保有者になろうとする者等に認可をする権限。 -/
-@[provision "52_9/1", term "認可" context "銀行の主要株主基準値以上の数の議決権の保有者"
-    paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない"
-    en "authority to authorize becoming a holder of voting rights at or above the major shareholder threshold"]
+@[provision "52_9/1", term "内閣総理大臣の認可"
+    en "authorization of the Prime Minister (to become a holder of voting rights at or above the major shareholder threshold, or to incorporate such a holder)"]
 def «第五十二条の九第一項の認可の権限» : Ref «権限» := named% "銀行法第五十二条の九第一項の認可"
 
 /-- 第二項ただし書: 猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であることについて
 認可をする権限。 -/
-@[provision "52_9/2", term "認可" context "猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であること"
-    paraphrase "猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であることについて内閣総理大臣の認可を受けた"
-    en "authority to authorize remaining a holder after the grace deadline"]
+@[provision "52_9/2", term "内閣総理大臣の認可"
+    en "authorization of the Prime Minister (to remain a holder after the grace deadline)"]
 def «第五十二条の九第二項ただし書の認可の権限» : Ref «権限» := named% "銀行法第五十二条の九第二項ただし書の認可"
 
 /-- 第三項: 保有者でなくなつた旨の届出を受ける権限。 -/
-@[provision "52_9/3", term "届出" context "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた旨"
-    paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of ceasing to be a holder"]
+@[provision "52_9/3", term "内閣総理大臣に届け出"
+    en "notify the Prime Minister (receiving the notification of ceasing to be a holder)"]
 def «第五十二条の九第三項の届出の受理の権限» : Ref «権限» := named% "銀行法第五十二条の九第三項の届出の受理"
 
 /-- 第四項: 銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう所要の措置を講ずることを命ずる権限。 -/
-@[provision "52_9/4", term "所要の措置を講ずることを命ずる" context "銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう"
-    paraphrase "所要の措置を講ずることを命ずることができる"
-    en "authority to order measures to cease being a holder of voting rights at or above the major shareholder threshold"]
+@[provision "52_9/4", term "所要の措置を講ずることを命ずることができる"
+    en "may order the necessary measures to be taken"]
 def «第五十二条の九第四項の命令の権限» : Ref «権限» := named% "銀行法第五十二条の九第四項の命令"
 
 /-! ## 国等・主要株主基準値以上の数の議決権の保有者になること -/
 
 /-- 国等（第五十二条の二の十一第一項: 国、地方公共団体その他これらに準ずるものとして政令で定める法人）。
 状況 w における当該者について同項の定義で判断する。 -/
-@[provision "52_9/1"]
-def «国等» (w : «銀行主要株主認可等の事実») («者» : Ref «民法».«人») : Prop :=
+@[provision "52_9/1", term "国等" en "the State, etc."]
+def «国等» (w : «第五十二条の九の事実») («者» : Ref «民法».«人») : Prop :=
   «第五十二条の二の十一の国等» w.«to銀行議決権の保有者の事実» «者»
 
-instance (w : «銀行主要株主認可等の事実») (p : Ref «民法».«人») : Decidable («国等» w p) := by
+instance (w : «第五十二条の九の事実») (p : Ref «民法».«人») : Decidable («国等» w p) := by
   unfold «国等»; infer_instance
 
 /-- 取引等により、当該者が当該銀行の主要株主基準値以上の数の議決権の保有者でなかつたもの（取引等の前の状況）
 から、保有者（取引等の後の状況）になる（第二条第十項）。 -/
-@[provision "52_9/1"]
-def «銀行の主要株主基準値以上の数の議決権の保有者になる» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/2", term "一の銀行の主要株主基準値以上の数の議決権の保有者になつた"
+    en "has become a holder of voting rights in a bank at or above the major shareholder threshold"]
+def «銀行の主要株主基準値以上の数の議決権の保有者になる» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   ¬ «銀行の主要株主基準値以上の数の議決権の保有者» «取引等の前».«to銀行主要株主の事実»
       (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») (w.«主要株主基準値以上の議決権に係る銀行» «取引等») ∧
   «銀行の主要株主基準値以上の数の議決権の保有者» w.«to銀行主要株主の事実»
     (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») (w.«主要株主基準値以上の議決権に係る銀行» «取引等»)
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («銀行の主要株主基準値以上の数の議決権の保有者になる» «取引等の前» w t) := by
   unfold «銀行の主要株主基準値以上の数の議決権の保有者になる»; infer_instance
 
@@ -167,8 +170,8 @@ instance («取引等の前» w : «銀行主要株主認可等の事実») (t :
 持株会社となる会社とし、取引等を同条の類型に対応させる。第一号の議決権を取得する者は当該保有者、取得される
 銀行・第二号の免許を取得する会社は当該銀行。同条の認可・届出・措置に関する事実は本条の判断に用いない。）。
 同条の取引等は、本条の取引等と同じ番号のものとする。 -/
-@[provision "52_9/1"]
-def «第五十二条の九の取引等に係る第五十二条の十七の事実» (w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "第五十二条の十七第一項に規定する" en "prescribed in Article 52-17(1) (its facts, built from the transaction under this Article)"]
+def «第五十二条の九の取引等に係る第五十二条の十七の事実» (w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : «第五十二条の十七の事実» :=
   { w.«to持株会社の事実», w.«to権限の委任の事実» with
     «取引等の類型» := fun _ =>
@@ -193,52 +196,48 @@ def «第五十二条の九の取引等に係る第五十二条の十七の事�
     «持株会社でなくなつた旨を届け出た日» := fun _ => none
     «持株会社でなくなつた旨を遅滞なく届け出た» := fun _ => false }
 
-/-- 第五十二条の十七の判断で、本条の取引等に当たる同条の取引等（同じ番号のもの）。 -/
-@[provision "52_9/1"]
-def «第五十二条の十七の取引等» («取引等» : Ref «主要株主となる取引等») : Ref «持株会社となる取引等» :=
-  ⟨«取引等».id⟩
-
 /-- 状況 w において、当該者が当該銀行を子会社とする銀行持株会社である（第一項括弧書「銀行を子会社としようと
 する銀行持株会社」、第二項括弧書「銀行持株会社」）。 -/
-@[provision "52_9/1"]
-def «当該銀行を子会社とする銀行持株会社である» (w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "銀行を子会社としようとする銀行持株会社" en "bank holding company that intends to make the bank its subsidiary"]
+def «当該銀行を子会社とする銀行持株会社である» (w : «第五十二条の九の事実»)
     («者» «当該銀行» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «者» ∧ «子会社» w.«to子会社の事実» «者» «当該銀行»
 
-instance (w : «銀行主要株主認可等の事実») (p b : Ref «民法».«人») :
+instance (w : «第五十二条の九の事実») (p b : Ref «民法».«人») :
     Decidable («当該銀行を子会社とする銀行持株会社である» w p b) := by
   unfold «当該銀行を子会社とする銀行持株会社である»; infer_instance
 
 /-! ## 第一項 認可 -/
 
 /-- 第一項第一号括弧書: 担保権の実行による株式の取得その他の内閣府令で定める事由（委任事項）。 -/
-@[provision "52_9/1/1", term "担保権の実行による株式の取得その他の内閣府令で定める事由" context "銀行主要株主"
-    en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares by enforcement of a security interest (bank major shareholder)"
+@[provision "52_9/1/1", term "担保権の実行による株式の取得その他の内閣府令で定める事由"
+    en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares by enforcement of a security interest"
     status "delegated"]
-def «五十二条の九_内閣府令で定める事由» (w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») :
+def «五十二条の九_内閣府令で定める事由» (w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») :
     Prop :=
   w.«主要株主に係る内閣府令で定める事由による» «取引等» = true
 
-instance (w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance (w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («五十二条の九_内閣府令で定める事由» w t) := by
   unfold «五十二条の九_内閣府令で定める事由»; infer_instance
 
 /-- 第一項第一号: 当該議決権の保有者になろうとする者による銀行（取引等の前の状況による。）の議決権の取得
 （担保権の実行による株式の取得その他の内閣府令で定める事由によるものを除く。）。 -/
-@[provision "52_9/1/1"]
-def «五十二条の九第一項第一号の取引» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1/1", term "当該議決権の保有者になろうとする者による銀行の議決権の取得（担保権の実行による株式の取得その他の内閣府令で定める事由によるものを除く。）"
+    en "acquisition of voting rights in a bank by the person intending to become the holder (excluding grounds specified by Cabinet Office Ordinance)"]
+def «五十二条の九第一項第一号の取引» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   w.«主要株主となる取引等の類型» «取引等» = .«保有者になろうとする者による銀行の議決権の取得» ∧
   «銀行» «取引等の前».«to銀行の事実» (w.«主要株主基準値以上の議決権に係る銀行» «取引等») ∧
   ¬ «五十二条の九_内閣府令で定める事由» w «取引等»
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («五十二条の九第一項第一号の取引» «取引等の前» w t) := by
   unfold «五十二条の九第一項第一号の取引»; infer_instance
 
 /-- 第一項第二号: 保有者が会社 c の主要株主基準値以上の数の議決権を保有している（第二条第九項の主要株主基準値。
 百倍して自然数で比べる。）。 -/
-@[provision "52_9/1/2"]
+@[provision "52_9/1/2", term "主要株主基準値以上の数の議決権を保有している" en "holds voting rights at or above the major shareholder threshold"]
 def «会社の主要株主基準値以上の数の議決権を保有している» (w : «銀行主要株主の事実»)
     («保有者» «会社» : Ref «民法».«人») : Prop :=
   «銀行法».«会社» w.«to人及び法人の事実» «会社» ∧
@@ -251,102 +250,108 @@ instance (w : «銀行主要株主の事実») (h c : Ref «民法».«人») :
 
 /-- 第一項第二号: 当該議決権の保有者になろうとする者がその主要株主基準値以上の数の議決権を保有している
 会社（取引等の前の状況による。）による第四条第一項の免許の取得（取得の後に当該会社が銀行であるものに限る。）。 -/
-@[provision "52_9/1/2"]
-def «五十二条の九第一項第二号の行為» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1/2", term "当該議決権の保有者になろうとする者がその主要株主基準値以上の数の議決権を保有している会社による第四条第一項の免許の取得"
+    en "acquisition of the licence under Article 4(1) by a company in which the person intending to become the holder holds voting rights at or above the threshold"]
+def «五十二条の九第一項第二号の行為» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   w.«主要株主となる取引等の類型» «取引等» = .«主要株主基準値以上の議決権を保有している会社による免許の取得» ∧
   «会社の主要株主基準値以上の数の議決権を保有している» «取引等の前».«to銀行主要株主の事実»
     (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») (w.«主要株主基準値以上の議決権に係る銀行» «取引等») ∧
   «銀行» w.«to銀行の事実» (w.«主要株主基準値以上の議決権に係る銀行» «取引等»)
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («五十二条の九第一項第二号の行為» «取引等の前» w t) := by
   unfold «五十二条の九第一項第二号の行為»; infer_instance
 
 /-- 第一項第三号: その他政令で定める取引又は行為（委任事項）。 -/
-@[provision "52_9/1/3", term "政令で定める取引又は行為" context "銀行主要株主"
-    en "transactions or acts specified by Cabinet Order (bank major shareholder)" status "delegated"]
-def «五十二条の九第一項第三号の取引又は行為» (w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1/3", term "その他政令で定める取引又は行為"
+    en "other transactions or acts specified by Cabinet Order" status "delegated"]
+def «五十二条の九第一項第三号の取引又は行為» (w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   w.«主要株主となる取引等の類型» «取引等» = .«主要株主に係る政令で定める取引又は行為»
 
-instance (w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance (w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («五十二条の九第一項第三号の取引又は行為» w t) := by
   unfold «五十二条の九第一項第三号の取引又は行為»; infer_instance
 
 /-- 第一項各号: 次に掲げる取引若しくは行為のいずれかである。 -/
-@[provision "52_9/1"]
-def «五十二条の九第一項各号の取引又は行為» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "次に掲げる取引若しくは行為" en "the transactions or acts listed below"]
+def «五十二条の九第一項各号の取引又は行為» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   «五十二条の九第一項第一号の取引» «取引等の前» w «取引等» ∨
   «五十二条の九第一項第二号の行為» «取引等の前» w «取引等» ∨
   «五十二条の九第一項第三号の取引又は行為» w «取引等»
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («五十二条の九第一項各号の取引又は行為» «取引等の前» w t) := by
   unfold «五十二条の九第一項各号の取引又は行為»; infer_instance
 
 /-- 第一項括弧書: 国等並びに第五十二条の十七第一項に規定する持株会社になろうとする会社、同項に規定する
 者（持株会社の設立をしようとする者）及び銀行を子会社としようとする銀行持株会社。「者」は認可を受けるべき者
 （保有者になろうとする者又は設立をしようとする者）である。 -/
-@[provision "52_9/1"]
-def «第一項の認可を要しない者» («取引等の前» w : «銀行主要株主認可等の事実») («者» : Ref «民法».«人»)
+@[provision "52_9/1", term "国等並びに第五十二条の十七第一項に規定する持株会社になろうとする会社、同項に規定する者及び銀行を子会社としようとする銀行持株会社"
+    en "the State, etc., a company intending to become a holding company prescribed in Article 52-17(1), a person prescribed therein, and a bank holding company intending to make the bank its subsidiary"]
+def «第一項の認可を要しない者» («取引等の前» w : «第五十二条の九の事実») («者» : Ref «民法».«人»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   «国等» w «者» ∨
   «各号の取引等により銀行を子会社とする持株会社になろうとする会社» «取引等の前».«to持株会社の事実»
-    («第五十二条の九の取引等に係る第五十二条の十七の事実» w «取引等») «者» («第五十二条の十七の取引等» «取引等») ∨
+    («第五十二条の九の取引等に係る第五十二条の十七の事実» w «取引等») «者» ⟨«取引等».id⟩ ∨
   «銀行を子会社とする持株会社の設立をしようとする者» («第五十二条の九の取引等に係る第五十二条の十七の事実» w «取引等»)
-    «者» (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») («第五十二条の十七の取引等» «取引等») ∨
+    «者» (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») ⟨«取引等».id⟩ ∨
   «当該銀行を子会社とする銀行持株会社である» w «者» (w.«主要株主基準値以上の議決権に係る銀行» «取引等»)
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (p : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (p : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
     Decidable («第一項の認可を要しない者» «取引等の前» w p t) := by
   unfold «第一項の認可を要しない者»; infer_instance
 
 /-- 第一項: 次に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうと
 する者（括弧書の者を除く。）。その取引等の当該保有者について判断する。 -/
-@[provision "52_9/1"]
+@[provision "52_9/1", term "次に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" "国等並びに第五十二条の十七第一項に規定する持株会社になろうとする会社、同項に規定する者及び銀行を子会社としようとする銀行持株会社を除く"
+    en "person intending to become a holder of voting rights in a bank at or above the major shareholder threshold through the transactions or acts listed below (excluding those persons)"]
 def «各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者»
-    («取引等の前» w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+    («取引等の前» w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   «五十二条の九第一項各号の取引又は行為» «取引等の前» w «取引等» ∧
   «銀行の主要株主基準値以上の数の議決権の保有者になる» «取引等の前» w «取引等» ∧
   ¬ «第一項の認可を要しない者» «取引等の前» w (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») «取引等»
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者» «取引等の前» w t) := by
   unfold «各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者»; infer_instance
 
 /-- 第一項: その取引等が銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立であり、
 設立される法人が設立後に当該銀行の主要株主基準値以上の数の議決権の保有者である。 -/
-@[provision "52_9/1"]
-def «主要株主基準値以上の議決権の保有者である法人の設立» (w : «銀行主要株主認可等の事実»)
+@[provision "52_9/4", term "銀行の主要株主基準値以上の数の議決権の保有者として設立された会社その他の法人"
+    en "company or other juridical person incorporated as a holder of voting rights in a bank at or above the major shareholder threshold"]
+def «主要株主基準値以上の議決権の保有者である法人の設立» (w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   w.«主要株主となる取引等の類型» «取引等» = .«主要株主基準値以上の議決権の保有者である法人の設立» ∧
   «銀行の主要株主基準値以上の数の議決権の保有者» w.«to銀行主要株主の事実»
     (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») (w.«主要株主基準値以上の議決権に係る銀行» «取引等»)
 
-instance (w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance (w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («主要株主基準値以上の議決権の保有者である法人の設立» w t) := by
   unfold «主要株主基準値以上の議決権の保有者である法人の設立»; infer_instance
 
 /-- 第一項: 銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者
 （括弧書の者を除く。）。 -/
-@[provision "52_9/1"]
+@[provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者（国等並びに第五十二条の十七第一項に規定する持株会社になろうとする会社、同項に規定する者及び銀行を子会社としようとする銀行持株会社を除く"
+    en "person intending to incorporate a company or other juridical person holding voting rights in a bank at or above the threshold (excluding those persons)"]
 def «主要株主基準値以上の議決権の保有者である法人の設立をしようとする者»
-    («取引等の前» w : «銀行主要株主認可等の事実») («設立をしようとする者» : Ref «民法».«人»)
+    («取引等の前» w : «第五十二条の九の事実») («設立をしようとする者» : Ref «民法».«人»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   «主要株主基準値以上の議決権の保有者である法人の設立» w «取引等» ∧
   «設立をしようとする者» ∈ w.«主要株主である法人の設立をしようとする者» «取引等» ∧
   ¬ «第一項の認可を要しない者» «取引等の前» w «設立をしようとする者» «取引等»
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (s : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (s : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
     Decidable («主要株主基準値以上の議決権の保有者である法人の設立をしようとする者» «取引等の前» w s t) := by
   unfold «主要株主基準値以上の議決権の保有者である法人の設立をしようとする者»; infer_instance
 
 /-- 第一項: 各号に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうと
 する者は、あらかじめ、内閣総理大臣の認可を受けなければならない（認可の権限を行う行政機関に対して負う。）。 -/
-@[provision "52_9/1", term "銀行主要株主に係る認可" paraphrase "あらかじめ、内閣総理大臣の認可を受けなければならない" en "authorization for a bank major shareholder"]
-def «第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "次に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" "は、あらかじめ、内閣総理大臣の認可を受けなければならない"
+    en "a person intending to become such a holder through the transactions or acts listed below must obtain the authorization of the Prime Minister in advance"]
+def «第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者» «取引等の前» w «取引等» then
     some { obligor := .person (w.«主要株主基準値以上の議決権の保有者となる者» «取引等»)
@@ -357,8 +362,9 @@ def «第五十二条の九第一項_保有者になろうとする者の認可�
 
 /-- 第一項: 銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者は、
 あらかじめ、内閣総理大臣の認可を受けなければならない（認可の権限を行う行政機関に対して負う。）。 -/
-@[provision "52_9/1"]
-def «第五十二条の九第一項_設立をしようとする者の認可を受ける義務» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者（国等並びに第五十二条の十七第一項に規定する持株会社になろうとする会社、同項に規定する者及び銀行を子会社としようとする銀行持株会社を除く。）は、あらかじめ、内閣総理大臣の認可を受けなければならない"
+    en "a person intending to incorporate such a juridical person must obtain the authorization of the Prime Minister in advance"]
+def «第五十二条の九第一項_設立をしようとする者の認可を受ける義務» («取引等の前» w : «第五十二条の九の事実»)
     («設立をしようとする者» : Ref «民法».«人») («取引等» : Ref «主要株主となる取引等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «主要株主基準値以上の議決権の保有者である法人の設立をしようとする者» «取引等の前» w «設立をしようとする者»
@@ -370,25 +376,27 @@ def «第五十二条の九第一項_設立をしようとする者の認可を�
   else none
 
 /-- 第一項: 保有者になろうとする者があらかじめ認可を受ける義務を果たした（義務が生じない場合を含む。）。 -/
-@[provision "52_9/1"]
-def «第五十二条の九第一項の認可をあらかじめ受けた» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "次に掲げる取引若しくは行為により一の銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" "は、あらかじめ、内閣総理大臣の認可を受け"
+    en "obtained the authorization of the Prime Minister in advance (the person intending to become the holder)"]
+def «第五十二条の九第一項の認可をあらかじめ受けた» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   ∀ d ∈ («第五十二条の九第一項_保有者になろうとする者の認可を受ける義務» «取引等の前» w «取引等»).toList,
     ∃ f ∈ (w.«主要株主に係る第一項の認可を受けた日» «取引等»).toList, d.deadline.metBy f false = true
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («第五十二条の九第一項の認可をあらかじめ受けた» «取引等の前» w t) := by
   unfold «第五十二条の九第一項の認可をあらかじめ受けた»; infer_instance
 
 /-- 第一項: 設立をしようとする者があらかじめ認可を受ける義務を果たした（義務が生じない場合を含む。）。 -/
-@[provision "52_9/1"]
-def «第五十二条の九第一項の設立の認可をあらかじめ受けた» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/1", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人の設立をしようとする者" "は、あらかじめ、内閣総理大臣の認可を受け"
+    en "obtained the authorization of the Prime Minister in advance (the person intending to incorporate)"]
+def «第五十二条の九第一項の設立の認可をあらかじめ受けた» («取引等の前» w : «第五十二条の九の事実»)
     («設立をしようとする者» : Ref «民法».«人») («取引等» : Ref «主要株主となる取引等») : Prop :=
   ∀ d ∈ («第五十二条の九第一項_設立をしようとする者の認可を受ける義務» «取引等の前» w «設立をしようとする者»
       «取引等»).toList,
     ∃ f ∈ (w.«主要株主に係る第一項の認可を受けた日» «取引等»).toList, d.deadline.metBy f false = true
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (s : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (s : Ref «民法».«人») (t : Ref «主要株主となる取引等») :
     Decidable («第五十二条の九第一項の設立の認可をあらかじめ受けた» «取引等の前» w s t) := by
   unfold «第五十二条の九第一項の設立の認可をあらかじめ受けた»; infer_instance
 
@@ -397,8 +405,9 @@ instance («取引等の前» w : «銀行主要株主認可等の事実») (s :
 /-- 第二項: 「特定主要株主」とは、前項各号に掲げる取引又は行為以外の事由により一の銀行の主要株主基準値
 以上の数の議決権の保有者になつた者（国等並びに銀行持株会社及び第五十二条の十七第二項に規定する特定
 持株会社を除く。）をいう。その取引等の当該保有者が特定主要株主である。 -/
-@[provision "52_9/2", term "特定主要株主" en "specified major shareholder"]
-def «特定主要株主» («取引等の前» w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+@[provision "52_9/2", term "前項各号に掲げる取引又は行為以外の事由により一の銀行の主要株主基準値以上の数の議決権の保有者になつた者（国等並びに銀行持株会社及び第五十二条の十七第二項に規定する特定持株会社を除く。以下この条及び第六十五条において「特定主要株主」という"
+    en "specified major shareholder: a person who has become a holder through an event other than the transactions or acts listed in the preceding paragraph (excluding the State, etc., bank holding companies and specified holding companies)"]
+def «特定主要株主» («取引等の前» w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   «銀行の主要株主基準値以上の数の議決権の保有者になる» «取引等の前» w «取引等» ∧
   w.«主要株主となる取引等の類型» «取引等» ≠ .«主要株主基準値以上の議決権の保有者である法人の設立» ∧
   ¬ «五十二条の九第一項各号の取引又は行為» «取引等の前» w «取引等» ∧
@@ -406,35 +415,38 @@ def «特定主要株主» («取引等の前» w : «銀行主要株主認可�
     «当該銀行を子会社とする銀行持株会社である» w (w.«主要株主基準値以上の議決権の保有者となる者» «取引等»)
       (w.«主要株主基準値以上の議決権に係る銀行» «取引等») ∨
     «特定持株会社» «取引等の前».«to持株会社の事実» («第五十二条の九の取引等に係る第五十二条の十七の事実» w «取引等»)
-      (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») («第五十二条の十七の取引等» «取引等»))
+      (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») ⟨«取引等».id⟩)
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («特定主要株主» «取引等の前» w t) := by
   unfold «特定主要株主»; infer_instance
 
 /-- 第二項: 「猶予期限日」とは、当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する
 日をいう。 -/
-@[provision "52_9/2", term "猶予期限日" context "特定主要株主" en "grace deadline (specified major shareholder)"]
-def «特定主要株主の猶予期限日» (w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Date :=
+@[provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する日（以下この項及び第四項において「猶予期限日」という"
+    en "grace deadline: the day on which one year elapses from the end of the bank's business year that includes the date of the event"]
+def «特定主要株主の猶予期限日» (w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Date :=
   Period.lastDay (w.«事由の生じた日の属する当該銀行の事業年度の終了の日» «取引等») (.years 1)
 
 /-- 第二項ただし書: 当該特定主要株主が、猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の
 保有者であることについて内閣総理大臣の認可を受けた（第二条第十項の「同条第二項ただし書の認可を受けて
 いる」を、取引等の後の状況における当該保有者・当該銀行について用いる。）。 -/
-@[provision "52_9/2"]
-def «第二項ただし書の認可を受けた» (w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+@[provision "52_9/2", term "当該特定主要株主が、猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であることについて内閣総理大臣の認可を受け"
+    en "the specified major shareholder obtained the authorization of the Prime Minister to remain a holder after the grace deadline"]
+def «第二項ただし書の認可を受けた» (w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   «第五十二条の九の認可を受けている» w.«to銀行主要株主の事実»
     (w.«主要株主基準値以上の議決権の保有者となる者» «取引等») (w.«主要株主基準値以上の議決権に係る銀行» «取引等»)
 
-instance (w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance (w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («第二項ただし書の認可を受けた» w t) := by
   unfold «第二項ただし書の認可を受けた»; infer_instance
 
 /-- 第二項: 特定主要株主は、猶予期限日までに銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、
 所要の措置を講じなければならない。ただし、猶予期限日後も引き続き保有者であることについて内閣総理大臣の
 認可を受けた場合は、この限りでない（特定の者に対して負う義務ではない。）。 -/
-@[provision "52_9/2", term "所要の措置" context "特定主要株主" en "necessary measures (specified major shareholder)"]
-def «猶予期限日までに保有者でなくなる措置を講ずる義務» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/2", term "前項各号に掲げる取引又は行為以外の事由により一の銀行の主要株主基準値以上の数の議決権の保有者になつた者（国等並びに銀行持株会社及び第五十二条の十七第二項に規定する特定持株会社を除く。以下この条及び第六十五条において「特定主要株主」という。）は、当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する日（以下この項及び第四項において「猶予期限日」という。）までに銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、所要の措置を講じなければならない。ただし、当該特定主要株主が、猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であることについて内閣総理大臣の認可を受けた場合は、この限りでない"
+    en "a specified major shareholder must take the necessary measures to cease to be a holder by the grace deadline, unless authorized to remain one"]
+def «猶予期限日までに保有者でなくなる措置を講ずる義務» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «特定主要株主» «取引等の前» w «取引等» ∧ ¬ «第二項ただし書の認可を受けた» w «取引等» then
     some { obligor := .person (w.«主要株主基準値以上の議決権の保有者となる者» «取引等»), owedTo := .none
@@ -443,13 +455,14 @@ def «猶予期限日までに保有者でなくなる措置を講ずる義務»
 
 /-- 第二項: 措置を講ずる義務が果たされた（猶予期限日までに保有者でなくなつた。義務が生じない場合を
 含む。）。 -/
-@[provision "52_9/2"]
-def «猶予期限日までに保有者でなくなつた» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/2", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、所要の措置を講じ"
+    en "took the necessary measures to cease to be a holder (by the grace deadline)"]
+def «猶予期限日までに保有者でなくなつた» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   ∀ d ∈ («猶予期限日までに保有者でなくなる措置を講ずる義務» «取引等の前» w «取引等»).toList,
     ∃ f ∈ (w.«主要株主基準値以上の議決権の保有者でなくなつた日» «取引等»).toList, d.deadline.metBy f false = true
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («猶予期限日までに保有者でなくなつた» «取引等の前» w t) := by
   unfold «猶予期限日までに保有者でなくなつた»; infer_instance
 
@@ -458,8 +471,9 @@ instance («取引等の前» w : «銀行主要株主認可等の事実») (t :
 /-- 第三項: 特定主要株主は、前項の規定による措置により銀行の主要株主基準値以上の数の議決権の保有者で
 なくなつたときは、遅滞なく、その旨を内閣総理大臣に届け出なければならない。当該措置によることなく保有者で
 なくなつたときも、同様とする（届出を受ける権限を行う行政機関に対して負う。）。 -/
-@[provision "52_9/3", term "保有者でなくなつた旨の届出" paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない" en "notification of ceasing to be a holder"]
-def «保有者でなくなつた旨の届出義務» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/3", term "特定主要株主は、前項の規定による措置により銀行の主要株主基準値以上の数の議決権の保有者でなくなつたときは、遅滞なく、その旨を内閣総理大臣に届け出なければならない。当該措置によることなく銀行の主要株主基準値以上の数の議決権の保有者でなくなつたときも、同様とする"
+    en "a specified major shareholder that has ceased to be a holder, by the measures or otherwise, must notify the Prime Minister without delay"]
+def «保有者でなくなつた旨の届出義務» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «特定主要株主» «取引等の前» w «取引等» ∧
       (w.«主要株主基準値以上の議決権の保有者でなくなつた日» «取引等»).isSome then
@@ -470,14 +484,15 @@ def «保有者でなくなつた旨の届出義務» («取引等の前» w : �
   else none
 
 /-- 第三項: 届出義務が遅滞なく果たされた（義務が生じない場合を含む。）。 -/
-@[provision "52_9/3"]
-def «保有者でなくなつた旨の届出義務を果たした» («取引等の前» w : «銀行主要株主認可等の事実»)
+@[provision "52_9/3", term "遅滞なく、その旨を内閣総理大臣に届け出"
+    en "notified the Prime Minister to that effect without delay"]
+def «保有者でなくなつた旨の届出義務を果たした» («取引等の前» w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Prop :=
   ∀ d ∈ («保有者でなくなつた旨の届出義務» «取引等の前» w «取引等»).toList,
     ∃ f ∈ (w.«保有者でなくなつた旨を届け出た日» «取引等»).toList,
       d.deadline.metBy f (w.«保有者でなくなつた旨を遅滞なく届け出た» «取引等») = true
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («保有者でなくなつた旨の届出義務を果たした» «取引等の前» w t) := by
   unfold «保有者でなくなつた旨の届出義務を果たした»; infer_instance
 
@@ -486,29 +501,31 @@ instance («取引等の前» w : «銀行主要株主認可等の事実») (t :
 /-- 第四項: 第一項の認可を受けずに同項各号に掲げる取引若しくは行為により銀行の主要株主基準値以上の数の
 議決権の保有者になつた者、又は銀行の主要株主基準値以上の数の議決権の保有者として（第一項の認可を受けずに）
 設立された会社その他の法人（設立をしようとする者のいずれかが認可を受けるべきであつたもの）。 -/
-@[provision "52_9/4"]
+@[provision "52_9/4", term "第一項の認可を受けずに同項各号に掲げる取引若しくは行為により銀行の主要株主基準値以上の数の議決権の保有者になつた者若しくは銀行の主要株主基準値以上の数の議決権の保有者として設立された会社その他の法人"
+    en "person who became a holder through the listed transactions or acts without the authorization under paragraph (1), or a juridical person incorporated as a holder"]
 def «認可を受けずに銀行の主要株主基準値以上の数の議決権の保有者になつた者»
-    («取引等の前» w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+    («取引等の前» w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   («各号の取引等により銀行の主要株主基準値以上の数の議決権の保有者になろうとする者» «取引等の前» w «取引等» ∨
     ∃ s ∈ w.«主要株主である法人の設立をしようとする者» «取引等»,
       «主要株主基準値以上の議決権の保有者である法人の設立をしようとする者» «取引等の前» w s «取引等») ∧
   ¬ ∃ f ∈ (w.«主要株主に係る第一項の認可を受けた日» «取引等»).toList,
     f ≤ w.«主要株主となる取引等をし又は事由の生じた日» «取引等»
 
-instance («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («認可を受けずに銀行の主要株主基準値以上の数の議決権の保有者になつた者» «取引等の前» w t) := by
   unfold «認可を受けずに銀行の主要株主基準値以上の数の議決権の保有者になつた者»; infer_instance
 
 /-- 第四項: 第二項ただし書の認可を受けることなく、猶予期限日後（基準日において）も銀行の主要株主
 基準値以上の数の議決権の保有者である者（特定主要株主）。 -/
-@[provision "52_9/4"]
+@[provision "52_9/4", term "第二項ただし書の認可を受けることなく猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者"
+    en "person who remains a holder after the grace deadline without the authorization under the proviso to paragraph (2)"]
 def «猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者» («基準日» : Date)
-    («取引等の前» w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+    («取引等の前» w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   «特定主要株主» «取引等の前» w «取引等» ∧ ¬ «第二項ただし書の認可を受けた» w «取引等» ∧
   «特定主要株主の猶予期限日» w «取引等» < «基準日» ∧
   ¬ ∃ d ∈ (w.«主要株主基準値以上の議決権の保有者でなくなつた日» «取引等»).toList, d ≤ «基準日»
 
-instance («基準日» : Date) («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («基準日» : Date) («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者» «基準日» «取引等の前» w t) := by
   unfold «猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者»; infer_instance
 
@@ -516,21 +533,23 @@ instance («基準日» : Date) («取引等の前» w : «銀行主要株主認
 基準値以上の数の議決権の保有者になつた者若しくは保有者として設立された会社その他の法人又は第二項
 ただし書の認可を受けることなく猶予期限日後も保有者である者に対し、当該銀行の主要株主基準値以上の数の
 議決権の保有者でなくなるよう、所要の措置を講ずることを命ずることができる（基準日において）。 -/
-@[provision "52_9/4", term "保有者でなくなるための措置命令" paraphrase "所要の措置を講ずることを命ずることができる" en "order to take measures to cease being a holder of voting rights at or above the major shareholder threshold"]
+@[provision "52_9/4", term "内閣総理大臣は、第一項の認可を受けずに同項各号に掲げる取引若しくは行為により銀行の主要株主基準値以上の数の議決権の保有者になつた者若しくは銀行の主要株主基準値以上の数の議決権の保有者として設立された会社その他の法人又は第二項ただし書の認可を受けることなく猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者に対し、当該銀行の主要株主基準値以上の数の議決権の保有者でなくなるよう、所要の措置を講ずることを命ずることができる"
+    en "the Prime Minister may order such a person to take the necessary measures to cease to be a holder of voting rights in the bank at or above the major shareholder threshold"]
 def «保有者でなくなるよう措置を講ずることを命ずることができる» («基準日» : Date)
-    («取引等の前» w : «銀行主要株主認可等の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
+    («取引等の前» w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Prop :=
   («認可を受けずに銀行の主要株主基準値以上の数の議決権の保有者になつた者» «取引等の前» w «取引等» ∧
     w.«主要株主となる取引等をし又は事由の生じた日» «取引等» ≤ «基準日») ∨
   «猶予期限日後も銀行の主要株主基準値以上の数の議決権の保有者である者» «基準日» «取引等の前» w «取引等»
 
-instance («基準日» : Date) («取引等の前» w : «銀行主要株主認可等の事実») (t : Ref «主要株主となる取引等») :
+instance («基準日» : Date) («取引等の前» w : «第五十二条の九の事実») (t : Ref «主要株主となる取引等») :
     Decidable («保有者でなくなるよう措置を講ずることを命ずることができる» «基準日» «取引等の前» w t) := by
   unfold «保有者でなくなるよう措置を講ずることを命ずることができる»; infer_instance
 
 /-- 第四項: 措置を命ずる行政機関（第五十九条により、命令の権限を行う行政機関）。命令の相手方は当該保有者で
 ある。 -/
-@[provision "52_9/4"]
-def «第五十二条の九第四項の措置を命ずる行政機関» (w : «銀行主要株主認可等の事実»)
+@[provision "52_9/4", term "内閣総理大臣"
+    en "the Prime Minister (the organ exercising the power under Article 59)"]
+def «第五十二条の九第四項の措置を命ずる行政機関» (w : «第五十二条の九の事実»)
     («取引等» : Ref «主要株主となる取引等») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の九第四項の命令の権限»
     (w.«主要株主基準値以上の議決権の保有者となる者» «取引等»)

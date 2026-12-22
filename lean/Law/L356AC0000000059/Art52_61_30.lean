@@ -40,6 +40,10 @@ structure «第五十二条の六十一の三十の事実» extends «電子決�
   従つているか（委任事項。政令が符号化されるまでは入力とする。）。 -/
   «第五十二条の六十一の三十_政令で定めるところに従つている» : Ref «民法».«人» → Bool
 
+attribute [provision "52_61_30/1", term "技術的読替えその他当該外国法人又は個人に対するこの法律の規定の適用に関し必要な事項"
+    en "technical replacement of terms and other matters necessary for applying the provisions of this Act to the foreign corporation or individual"]
+  «第五十二条の六十一の三十の事実».«第五十二条の六十一の三十_政令で定めるところに従つている»
+
 /-! ## 第一項 -/
 
 /-- 第一項: 外国に住所を有する個人である（個人である場合に限つて住所を問う。）。 -/
@@ -54,7 +58,8 @@ instance (w : «登録の申請に関する事実») (p : Ref «民法».«人»
   unfold «第五十二条の六十一の三十_外国に住所を有する個人である»; infer_instance
 
 /-- 第一項: 電子決済等代行業者が外国法人又は外国に住所を有する個人である場合。 -/
-@[provision "52_61_30/1"]
+@[provision "52_61_30/1", term "電子決済等代行業者が外国法人又は外国に住所を有する個人である場合"
+    en "where an electronic payment intermediary service provider is a foreign corporation or an individual domiciled in a foreign state"]
 def «第五十二条の六十一の三十_外国法人又は外国に住所を有する個人である電子決済等代行業者»
     (w : «第五十二条の六十一の三十の事実») («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
@@ -68,7 +73,8 @@ instance (w : «第五十二条の六十一の三十の事実») (p : Ref «民�
 /-- 第一項: 当該外国法人又は個人に対するこの法律の規定の適用に当たつての技術的読替えその他その適用に関し必要な
 事項は、政令で定める（委任事項。政令が符号化されるまでは入力とする。）。 -/
 @[provision "52_61_30/1",
-    term "この法律の規定の適用に関し必要な事項" context "電子決済等代行業者" en "matters specified by Cabinet Order on applying this Act to an electronic payment intermediary service provider that is a foreign corporation or an individual domiciled abroad" status "delegated"]
+    term "技術的読替えその他当該外国法人又は個人に対するこの法律の規定の適用に関し必要な事項"
+    en "technical replacement of terms and other matters necessary for applying the provisions of this Act to the foreign corporation or individual" status "delegated"]
 def «第五十二条の六十一の三十_政令で定める事項に従う» (w : «第五十二条の六十一の三十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十一の三十_政令で定めるところに従つている» «電子決済等代行業者» = true
@@ -79,7 +85,9 @@ instance (w : «第五十二条の六十一の三十の事実») (p : Ref «民�
 
 /-- 第一項: 電子決済等代行業者が外国法人又は外国に住所を有する個人である場合には、この法律の規定は政令で定める
 技術的読替えその他の事項に従つて適用される。それ以外の場合には本条は何も定めない。 -/
-@[provision "52_61_30/1"]
+@[provision "52_61_30/1",
+    term "電子決済等代行業者が外国法人又は外国に住所を有する個人である場合におけるこの法律の規定の適用に当たつての技術的読替えその他当該外国法人又は個人に対するこの法律の規定の適用に関し必要な事項は、政令で定める"
+    en "technical replacement of terms in applying the provisions of this Act where an electronic payment intermediary service provider is a foreign corporation or an individual domiciled in a foreign state, and other matters necessary for applying the provisions of this Act to that foreign corporation or individual, are specified by Cabinet Order"]
 def «第五十二条の六十一の三十_外国法人等に対する適用» (w : «第五十二条の六十一の三十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十一の三十_外国法人又は外国に住所を有する個人である電子決済等代行業者» w «電子決済等代行業者» →

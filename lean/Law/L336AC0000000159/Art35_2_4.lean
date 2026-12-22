@@ -45,7 +45,7 @@ import Law.L336AC0000000159.Art35_2_3
 * 第三十五条の三の六十第一項（適用除外）: 同項第二号〜第五号に当たるカード等の交付等（極度額の増額は、増額する
   カード等の交付等による。）には本条を適用しない（第三十条のヘッダ参照）。第一項〜第三項の義務の場合
   （`«登録少額業者が交付等又は増額をしようとする»`。第三十五条の二の五も用いる。）を第三十条の
-  `«適用除外に当たる交付等又は増額»` で限定する（条件を先に置く。）。
+  第三十五条の三の六十の `«カード等の交付等に係る第一項の適用除外»`（増額は増額するカード等の交付等による。） で限定する（条件を先に置く。）。
 -/
 
 
@@ -61,7 +61,7 @@ namespace «第三十五条の二の四»
 
 /-- 第三十五条の二の四の判断に必要な、交付等又は増額のためにした算定・調査とその記録に関する事実（第三十条の五の五の
 事実と第三十五条の二の三の登録の事実を拡張する。）。 -/
-@[provision "35_2_4/1", situation]
+@[provision "35_2_4", situation]
 structure «第三十五条の二の四の事実» extends «第三十条の五の五».«第三十条の五の五の事実»,
     «少額包括信用購入あつせんの登録に関する事実» where
   /-- 第一項: その算定が、前条第一項の登録に係る第三十五条の二の九第一項第四号の方法によるものであるか。 -/
@@ -73,23 +73,27 @@ structure «第三十五条の二の四の事実» extends «第三十条の五�
   «第三十五条の二の四_算定に関する記録を作成し保存している» : Ref «利用者支払可能見込額の算定» → Bool
   /-- 第三項: その記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «第三十五条の二の四_算定の記録の作成及び保存が府令で定めるところによる» : Ref «利用者支払可能見込額の算定» → Bool
-attribute [provision "35_2_4/1", term "前条第一項の登録に係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定した" paraphrase "前条第一項の登録に係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定し" en "has calculated the user's estimated payable amount by the method covered by the registration"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四_登録に係る方法により算定した»
-attribute [provision "35_2_4/3", term "利用者支払可能見込額の算定に関する記録を作成し、これを保存している" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "has prepared and keeps records of the calculation of the user's estimated payable amount"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四_算定に関する記録を作成し保存している»
+attribute [provision "35_2_4/1", term "前条第一項の登録に係る第三十五条の二の九第一項第四号の方法" en "the method in Article 35-2-9(1)(iv) under the registration under paragraph (1) of the preceding Article (calculation made by it)"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四_登録に係る方法により算定した»
+attribute [provision "35_2_4/1", term "当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "cases specified by METI Order and Cabinet Office Order as causing no hindrance to the protection of the user"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四第一項ただし書の場合に該当する»
+attribute [provision "35_2_4/3", term "利用者支払可能見込額の算定に関する記録を作成し、これを保存" en "prepare records of the calculation of the user's estimated payable amount and keep them"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四_算定に関する記録を作成し保存している»
+attribute [provision "35_2_4/3", term "経済産業省令・内閣府令で定めるところにより" en "as specified by METI Order and Cabinet Office Order (in making and keeping the records)"] «割賦販売法».«第三十五条の二の四».«第三十五条の二の四の事実».«第三十五条の二の四_算定の記録の作成及び保存が府令で定めるところによる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 登録少額包括信用購入あつせん業者が、包括信用購入あつせん（この款の包括信用購入あつせん）をするため
 カード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る
 極度額を増額しようとする場合（第三十五条の三の六十第一項の適用除外に当たるものを除く。）。 -/
-@[provision "35_2_4/1"]
+@[provision "35_2_4/1", term "包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合"
+    en "where it intends to issue or grant a card, etc. to a user for comprehensive credit purchase intermediation or to increase the credit limit of a card, etc. issued or granted to a user"]
 def «登録少額業者が交付等又は増額をしようとする» («極度額の上限として政令で定める金額» : Nat)
     (w : «第三十五条の二の四の事実») («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
-  ¬ «適用除外に当たる交付等又は増額» w.«to包括信用購入あつせんのカード等の交付等の事実» a ∧
+  ¬ «第三十五条の三の六十».«カード等の交付等に係る第一項の適用除外» w.«to第三章の適用除外に係る事実»
+    (w.«交付等又は増額に係るカード等の交付又は付与» a) ∧
   «割賦販売法».«登録少額包括信用購入あつせん業者» w.«to少額包括信用購入あつせんの登録に関する事実»
     «登録少額包括信用購入あつせん業者» ∧
   «第三十五条の二の三».«この款の包括信用購入あつせんをするため交付等又は増額をしようとする»
-    «極度額の上限として政令で定める金額» w.«to包括信用購入あつせんのカード等の交付等の事実»
+    «極度額の上限として政令で定める金額» w.«toカード等の交付等又は極度額の増額の事実»
     «登録少額包括信用購入あつせん業者» «利用者» a
 
 instance (g : Nat) (w : «第三十五条の二の四の事実») (p q : Ref «民法».«人»)
@@ -99,7 +103,8 @@ instance (g : Nat) (w : «第三十五条の二の四の事実») (p q : Ref «�
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "35_2_4/1", term "利用者の保護に支障を生ずることがない場合" context "第三十五条の二の四第一項" en "cases with no hindrance to user protection (Art. 35-2-4(1))" status "delegated"]
+@[provision "35_2_4/1", term "ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない"
+    en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the user (Art. 35-2-4(1))" status "delegated"]
 def «第一項ただし書» (w : «第三十五条の二の四の事実») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   w.«第三十五条の二の四第一項ただし書の場合に該当する» a = true
 
@@ -111,7 +116,8 @@ instance (w : «第三十五条の二の四の事実») (a : Ref «カード等�
 係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定しなければならない。ただし、当該利用者の
 保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない（業者が負い、特定の者に
 対して負うものではない。）。 -/
-@[provision "35_2_4/1", term "利用者支払可能見込額の算定" context "登録少額包括信用購入あつせん業者" en "calculation of the user's estimated payable amount by a registered small-amount intermediary"]
+@[provision "35_2_4/1", term "登録少額包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合には、その交付若しくは付与又はその増額に先立つて、前条第一項の登録に係る第三十五条の二の九第一項第四号の方法により利用者支払可能見込額を算定しなければならない"
+    en "a registered small-amount comprehensive credit purchase intermediary that intends to issue or grant a card, etc. or to increase a credit limit must, before doing so, calculate the user's estimated payable amount by the method in Article 35-2-9(1)(iv) under its registration"]
 def «第一項の算定義務» («極度額の上限として政令で定める金額» : Nat) (w : «第三十五条の二の四の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -119,7 +125,7 @@ def «第一項の算定義務» («極度額の上限として政令で定め�
       «登録少額包括信用購入あつせん業者» «利用者» a ∧ ¬ «第一項ただし書» w a then
     some { obligor := .person «登録少額包括信用購入あつせん業者»
            owedTo := .none
-           deadline := .inAdvanceOf («交付等又は増額の日» w.«to包括信用購入あつせんのカード等の交付等の事実» a) }
+           deadline := .inAdvanceOf («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a) }
   else none
 
 /-- 第一項の義務を満たす: 交付等又は増額に先立つて、業者がその利用者について、登録に係る方法により算定した。 -/
@@ -138,18 +144,13 @@ instance (g : Nat) (w : «第三十五条の二の四の事実») (p q : Ref «�
     (a : Ref «カード等の交付等又は極度額の増額») : Decidable («第一項の算定義務を満たす» g w p q a) := by
   unfold «第一項の算定義務を満たす»; infer_instance
 
-/-- 第一項: 算定した利用者支払可能見込額（第三十条の五の四第一項括弧書）。 -/
-@[provision "35_2_4/1"]
-def «算定した利用者支払可能見込額» (w : «第三十五条の二の四の事実») («算定» : Ref «利用者支払可能見込額の算定») :
-    Nat :=
-  «利用者支払可能見込額» w.«to第三十条の五の四の事実» «算定»
-
 /-! ## 第二項 -/
 
 /-- 第二項: 登録少額包括信用購入あつせん業者は、利用者支払可能見込額を算定するために必要な事項の調査を行うときは、
 指定信用情報機関が保有する特定信用情報を使用しなければならない（その交付等又は増額のためその利用者について調査を
 したとき。期限は交付等又は増額の日まで）。 -/
-@[provision "35_2_4/2", term "調査における特定信用情報の使用" context "登録少額包括信用購入あつせん業者" paraphrase "指定信用情報機関が保有する特定信用情報を使用しなければならない" en "use of specified credit information by a registered small-amount intermediary"]
+@[provision "35_2_4/2", term "登録少額包括信用購入あつせん業者は、利用者支払可能見込額を算定するために必要な事項の調査を行うときは、指定信用情報機関が保有する特定信用情報を使用しなければならない"
+    en "a registered small-amount comprehensive credit purchase intermediary, when investigating matters necessary to calculate the user's estimated payable amount, must use specified credit information held by a designated credit information agency"]
 def «第二項の使用義務» («極度額の上限として政令で定める金額» : Nat) (w : «第三十五条の二の四の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -160,7 +161,7 @@ def «第二項の使用義務» («極度額の上限として政令で定め�
           «登録少額包括信用購入あつせん業者» «利用者» a s then
     some { obligor := .person «登録少額包括信用購入あつせん業者»
            owedTo := .none
-           deadline := .inAdvanceOf («交付等又は増額の日» w.«to包括信用購入あつせんのカード等の交付等の事実» a) }
+           deadline := .inAdvanceOf («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a) }
   else none
 
 /-- 第二項の義務を満たす: 業者がその利用者についてしたそれぞれの調査において、調査をした日に指定信用情報機関である者
@@ -187,7 +188,8 @@ instance (g : Nat) (w : «第三十五条の二の四の事実») (p q : Ref «�
 
 /-- 第三項: 登録少額包括信用購入あつせん業者が、カード等を利用者に交付し若しくは付与した場合又は極度額を増額した
 場合（第三十条の二の事実による）。 -/
-@[provision "35_2_4/3", term "カード等を利用者に交付し若しくは付与し、又は極度額を増額した" paraphrase "カード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合" en "has issued or granted the card to the user or increased its credit limit"]
+@[provision "35_2_4/3", term "包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合"
+    en "where it has issued or granted a card, etc. to a user for comprehensive credit purchase intermediation or has increased the credit limit of a card, etc. issued or granted to a user"]
 def «第三項_交付等又は増額をした» (w : «第三十五条の二の四の事実») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   w.«第三十条の二_交付等又は増額をした» a = true
 
@@ -198,7 +200,8 @@ instance (w : «第三十五条の二の四の事実») (a : Ref «カード等�
 /-- 第三項: 登録少額包括信用購入あつせん業者は、カード等を利用者に交付し若しくは付与した場合又は極度額を増額した
 場合には、経済産業省令・内閣府令で定めるところにより、利用者支払可能見込額の算定に関する記録を作成し、これを保存
 しなければならない（期限の定めがない。）。 -/
-@[provision "35_2_4/3", term "算定に関する記録の作成及び保存" context "登録少額包括信用購入あつせん業者" paraphrase "利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない" en "keeping records of calculation by a registered small-amount intermediary"]
+@[provision "35_2_4/3", term "登録少額包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与した場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額した場合には、経済産業省令・内閣府令で定めるところにより、利用者支払可能見込額の算定に関する記録を作成し、これを保存しなければならない"
+    en "a registered small-amount comprehensive credit purchase intermediary that has issued or granted a card, etc. or increased a credit limit must, as specified by ordinance, prepare records of the calculation of the user's estimated payable amount and keep them"]
 def «第三項の記録義務» («極度額の上限として政令で定める金額» : Nat) (w : «第三十五条の二の四の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -208,7 +211,7 @@ def «第三項の記録義務» («極度額の上限として政令で定め�
   else none
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（委任事項）。 -/
-@[provision "35_2_4/3", term "経済産業省令・内閣府令で定めるところにより" context "登録少額包括信用購入あつせん業者の算定に関する記録"
+@[provision "35_2_4/3", term "経済産業省令・内閣府令で定めるところにより"
     en "as specified by ordinance (records of calculation, registered small-amount intermediary)" status "delegated"]
 def «府令で定めるところによる記録» (w : «第三十五条の二の四の事実») («算定» : Ref «利用者支払可能見込額の算定») : Prop :=
   w.«第三十五条の二の四_算定の記録の作成及び保存が府令で定めるところによる» «算定» = true

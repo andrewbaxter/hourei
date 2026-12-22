@@ -59,7 +59,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項各号: 特定持株会社の届出書に記載する事項の種類。 -/
-@[provision "34_12/1"]
+@[provision "34_12/1", term "内閣府令で定める事項" en "matters specified by Cabinet Office Order"]
 inductive «第三十四条の十二_届出事項» where
   /-- 第一号: 当該会社が銀行を子会社とする持株会社になつた旨。 -/
   | «銀行を子会社とする持株会社になつた旨»
@@ -70,9 +70,13 @@ inductive «第三十四条の十二_届出事項» where
   /-- 第四号: その他金融庁長官が必要と認める事項。 -/
   | «金融庁長官が必要と認める事項»
   deriving Repr, DecidableEq
+attribute [provision "34_12/1/1", term "当該会社が銀行を子会社とする持株会社になつた旨" en "that the company has become a holding company with a bank subsidiary"] «銀行法施行規則».«第三十四条の十二_届出事項».«銀行を子会社とする持株会社になつた旨»
+attribute [provision "34_12/1/2", term "当該会社が銀行を子会社とする持株会社になつた事由及びその時期" en "the cause and time of the company becoming a holding company with a bank subsidiary"] «銀行法施行規則».«第三十四条の十二_届出事項».«持株会社になつた事由及びその時期»
+attribute [provision "34_12/1/3", term "名称及び業務の内容" en "name and business"] «銀行法施行規則».«第三十四条の十二_届出事項».«名称及び業務の内容»
+attribute [provision "34_12/1/4", term "金融庁長官が必要と認める事項" en "matters the Commissioner of the Financial Services Agency deems necessary"] «銀行法施行規則».«第三十四条の十二_届出事項».«金融庁長官が必要と認める事項»
 
 /-- 第二項各号・第五項各号: 届出書に添付する書面の種類。 -/
-@[provision "34_12/2"]
+@[provision "34_12/2", term "書面" en "document"]
 inductive «第三十四条の十二_添付書面» where
   /-- 第二項第一号: 定款。 -/
   | «定款»
@@ -88,21 +92,27 @@ inductive «第三十四条の十二_添付書面» where
   持株会社でなくなつた事由を記載した書面。 -/
   | «持株会社でなくなるために講じた措置又は事由を記載した書面»
   deriving Repr, DecidableEq
+attribute [provision "34_12/2/1", term "定款" en "articles of incorporation"] «銀行法施行規則».«第三十四条の十二_添付書面».«定款»
+attribute [provision "34_12/2/2", term "会社の登記事項証明書" en "certificate of the company's registered matters"] «銀行法施行規則».«第三十四条の十二_添付書面».«会社の登記事項証明書»
+attribute [provision "34_12/2/3", term "最終の貸借対照表" en "latest balance sheet"] «銀行法施行規則».«第三十四条の十二_添付書面».«最終の貸借対照表»
+attribute [provision "34_12/5/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«第三十四条の十二_添付書面».«理由書»
+attribute [provision "34_12/5/2", term "当該特定持株会社が銀行を子会社とする持株会社でなくなつた時期を記載した書面" en "document stating when the specified holding company ceased to be a holding company with a bank subsidiary"] «銀行法施行規則».«第三十四条の十二_添付書面».«持株会社でなくなつた時期を記載した書面»
+attribute [provision "34_12/5/3", term "当該特定持株会社が銀行を子会社とする持株会社でなくなるために講じた措置又は銀行を子会社とする持株会社でなくなつた事由を記載した書面" en "document stating the measures taken by the specified holding company to cease to be a holding company with a bank subsidiary or the cause of its ceasing to be one"] «銀行法施行規則».«第三十四条の十二_添付書面».«持株会社でなくなるために講じた措置又は事由を記載した書面»
 
 /-- 第二項・第五項: 特定持株会社が法第五十二条の十七第二項（又は令第十六条の五）若しくは第四項の届出のために
 提出した一の届出書。 -/
-@[provision "34_12/2", entity]
+@[provision "34_12/2", entity, term "届出書" en "notification"]
 structure «第三十四条の十二の届出書» where
   deriving Repr, DecidableEq
 
 /-- 第三項: 外国の特定持株会社が令第十六条の五ただし書の期限の延長の承認を受けるために提出した一の承認申請書。 -/
-@[provision "34_12/3", entity]
+@[provision "34_12/3", entity, term "承認申請書" en "application for approval"]
 structure «第三十四条の十二の承認申請書» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の十二: 特定持株会社の届出と期限の延長の承認の申請に関する事実。令第十六条の五の事実（法第五十二条
 の十七の事実を含む。）と金融庁長官等の事実を拡張する。 -/
-@[provision "34_12/2", situation]
+@[provision "34_12", situation]
 structure «第三十四条の十二の事実» extends «銀行法施行令».«第十六条の五の事実», «金融庁長官等の事実» where
   /-- 第一項第四号: その取引等による届出について、金融庁長官が届出事項として必要と認める事項があるか（判断を
   要する。）。 -/
@@ -136,41 +146,39 @@ structure «第三十四条の十二の事実» extends «銀行法施行令».�
     Ref «第三十四条の十二の承認申請書» → Bool
   /-- 第四項: その申請について、申請を受けた行政機関がやむを得ないと認められる理由があるかどうかを審査したか。 -/
   «第三十四条の十二_金融庁長官等がやむを得ない理由の有無を審査した» : Ref «第三十四条の十二の承認申請書» → Bool
-attribute [provision "34_12/1", term "届出書に記載した事項" paraphrase "法第五十二条の十七第二項に規定する内閣府令で定める事項" en "matters stated in the notification"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書に記載した事項»
-attribute [provision "34_12/2", term "届出書に添付した書面" paraphrase "届出書に次に掲げる書面を添付して" en "documents attached to the notification"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書に添付した書面»
-attribute [provision "34_12/2", term "届出書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書を提出した先»
+attribute [provision "34_12/1/4", term "その他金融庁長官が必要と認める事項" en "other matters the Commissioner of the Financial Services Agency deems necessary"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_金融庁長官が必要と認める事項がある»
+attribute [provision "34_12/2", term "届出書" en "notification (under paragraph 2)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_第二項の届出書»
+attribute [provision "34_12/5", term "届出書" en "notification (under paragraph 5)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_第五項の届出書»
+attribute [provision "34_12/1", term "法第五十二条の十七第二項に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Order under Article 52-17(2) of the Act (stated in the notification)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書に記載した事項»
+attribute [provision "34_12/2", term "次に掲げる書面を添付" en "attach the following documents"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書に添付した書面»
+attribute [provision "34_12/2", term "金融庁長官等に提出" en "submit to the Commissioner of the Financial Services Agency, etc. (the authority submitted to)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_届出書を提出した先»
 attribute [provision "34_12/3", term "令第十六条の五ただし書の規定による届出の期限の延長の承認を受けようとする" en "seeks approval for extension of the notification deadline under the proviso to Article 16-5 of the Order"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_期限の延長の承認を受けようとする»
-attribute [provision "34_12/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "date of submission of the application for approval"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書を提出した日»
-attribute [provision "34_12/3", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書を提出した先»
-attribute [provision "34_12/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書に理由書を添付した»
-attribute [provision "34_12/4", term "やむを得ないと認められる理由があるかどうかを審査した" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has had the existence of unavoidable reasons examined by the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_金融庁長官等がやむを得ない理由の有無を審査した»
+attribute [provision "34_12/3", term "承認申請書" en "application for approval"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書»
+attribute [provision "34_12/3", term "承認申請書に理由書を添付して金融庁長官等に提出" en "submit the application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc. (date)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書を提出した日»
+attribute [provision "34_12/3", term "金融庁長官等に提出" en "submit to the Commissioner of the Financial Services Agency, etc. (the authority submitted to)"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書を提出した先»
+attribute [provision "34_12/3", term "理由書を添付" en "attach a statement of reasons"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_承認申請書に理由書を添付した»
+attribute [provision "34_12/4", term "当該申請をした外国の持株会社が令第十六条の五ただし書の規定による届出の期限の延長をすることについてやむを得ないと認められる理由がある" en "the foreign holding company that filed the application has a reason deemed unavoidable for extending the notification deadline under the proviso to Article 16-5 of the Order"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_期限の延長についてやむを得ないと認められる理由がある»
+attribute [provision "34_12/4", term "当該申請をした外国の持株会社が令第十六条の五ただし書の規定による届出の期限の延長をすることについてやむを得ないと認められる理由があるかどうかを審査" en "examine whether the foreign holding company that filed the application has a reason deemed unavoidable for extending the notification deadline"] «銀行法施行規則».«第三十四条の十二の事実».«第三十四条の十二_金融庁長官等がやむを得ない理由の有無を審査した»
 
 /-! ## 第一項 -/
 
 /-- 第一項第三号・第二項第三号: 取引等の後の状況における当該会社の子会社。 -/
-@[provision "34_12/1/3"]
+@[provision "34_12/1/3", term "その子会社" en "its subsidiaries"]
 def «第三十四条の十二_当該会社の子会社» (w : «第三十四条の十二の事実») («当該会社» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   («子会社の一覧» w.«to子会社の事実» «当該会社»).filter
     (fun s => decide («子会社» w.«to子会社の事実» «当該会社» s))
 
-/-- 第一項第一号: 当該会社が銀行を子会社とする持株会社になつた旨。 -/
-@[provision "34_12/1/1"]
-def «第三十四条の十二第一項第一号の事項» : List «第三十四条の十二_届出事項» := [.«銀行を子会社とする持株会社になつた旨»]
-
-/-- 第一項第二号: 当該会社が銀行を子会社とする持株会社になつた事由及びその時期。 -/
-@[provision "34_12/1/2"]
-def «第三十四条の十二第一項第二号の事項» : List «第三十四条の十二_届出事項» := [.«持株会社になつた事由及びその時期»]
-
 /-- 第一項第三号: 当該会社及びその子会社の名称及び業務の内容。 -/
-@[provision "34_12/1/3"]
+@[provision "34_12/1/3", term "当該会社及びその子会社の名称及び業務の内容"
+    en "the names and businesses of the company and its subsidiaries"]
 def «第三十四条の十二第一項第三号の事項» (w : «第三十四条の十二の事実») («当該会社» : Ref «民法».«人») :
     List «第三十四条の十二_届出事項» :=
   («当該会社» :: «第三十四条の十二_当該会社の子会社» w «当該会社»).map .«名称及び業務の内容»
 
 /-- 第一項第四号: その他金融庁長官が必要と認める事項（判断を要する。）がある。 -/
-@[provision "34_12/1/4", term "その他金融庁長官が必要と認める事項" context "特定持株会社の届出"
-    en "other matters the Commissioner deems necessary (notification by a specified holding company)"
+@[provision "34_12/1/4", term "その他金融庁長官が必要と認める事項"
+    en "other matters the Commissioner of the Financial Services Agency deems necessary"
     status "open"]
 def «第三十四条の十二第一項第四号_金融庁長官が必要と認める事項がある» (w : «第三十四条の十二の事実»)
     («取引等» : Ref «持株会社となる取引等») : Prop :=
@@ -180,24 +188,20 @@ instance (w : «第三十四条の十二の事実») (t : Ref «持株会社と�
     Decidable («第三十四条の十二第一項第四号_金融庁長官が必要と認める事項がある» w t) := by
   unfold «第三十四条の十二第一項第四号_金融庁長官が必要と認める事項がある»; infer_instance
 
-/-- 第一項第四号: その他金融庁長官が必要と認める事項（ある場合に限る。）。 -/
-@[provision "34_12/1/4"]
-def «第三十四条の十二第一項第四号の事項» (w : «第三十四条の十二の事実») («取引等» : Ref «持株会社となる取引等») :
-    List «第三十四条の十二_届出事項» :=
-  if «第三十四条の十二第一項第四号_金融庁長官が必要と認める事項がある» w «取引等» then
-    [.«金融庁長官が必要と認める事項»]
-  else []
-
-/-- 第一項: 法第五十二条の十七第二項に規定する内閣府令で定める事項は、次に掲げる事項とする。 -/
-@[provision "34_12/1", term "法第五十二条の十七第二項に規定する内閣府令で定める事項" en "matters specified under Article 52-17(2) of the Act"]
+/-- 第一項: 次に掲げる事項（第四号の事項は、金融庁長官が必要と認めるものがある場合に限る。）。 -/
+@[provision "34_12/1", term "次に掲げる事項" en "the following matters"]
 def «第三十四条の十二第一項_内閣府令で定める事項» (w : «第三十四条の十二の事実») («当該会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») : List «第三十四条の十二_届出事項» :=
-  «第三十四条の十二第一項第一号の事項» ++ «第三十四条の十二第一項第二号の事項» ++
+  [.«銀行を子会社とする持株会社になつた旨», .«持株会社になつた事由及びその時期»] ++
     «第三十四条の十二第一項第三号の事項» w «当該会社» ++
-    «第三十四条の十二第一項第四号の事項» w «取引等»
+    (if «第三十四条の十二第一項第四号_金融庁長官が必要と認める事項がある» w «取引等» then
+      [.«金融庁長官が必要と認める事項»]
+    else [])
 
-/-- 第一項: その届出書に内閣府令で定める事項をすべて記載した。 -/
-@[provision "34_12/1"]
+/-- 第一項: 法第五十二条の十七第二項に規定する内閣府令で定める事項は、次に掲げる事項とする。その届出書に
+これらの事項をすべて記載した。 -/
+@[provision "34_12/1", term "法第五十二条の十七第二項に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Order under Article 52-17(2) of the Act are the following matters (all stated in the notification)"]
 def «第三十四条の十二第一項の事項を記載した» (w : «第三十四条の十二の事実») («当該会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») («届出書» : Ref «第三十四条の十二の届出書») : Prop :=
   ∀ k ∈ «第三十四条の十二第一項_内閣府令で定める事項» w «当該会社» «取引等»,
@@ -209,29 +213,22 @@ instance (w : «第三十四条の十二の事実») (p : Ref «民法».«人»
 
 /-! ## 第二項 -/
 
-/-- 第二項第一号: 定款。 -/
-@[provision "34_12/2/1"]
-def «第三十四条の十二第二項第一号の書面» : List «第三十四条の十二_添付書面» := [.«定款»]
-
-/-- 第二項第二号: 会社の登記事項証明書。 -/
-@[provision "34_12/2/2"]
-def «第三十四条の十二第二項第二号の書面» : List «第三十四条の十二_添付書面» := [.«会社の登記事項証明書»]
-
 /-- 第二項第三号: 当該特定持株会社及びその子会社の最終の貸借対照表。 -/
-@[provision "34_12/2/3"]
+@[provision "34_12/2/3", term "当該特定持株会社及びその子会社の最終の貸借対照表"
+    en "the latest balance sheets of the specified holding company and its subsidiaries"]
 def «第三十四条の十二第二項第三号の書面» (w : «第三十四条の十二の事実») («特定持株会社» : Ref «民法».«人») :
     List «第三十四条の十二_添付書面» :=
   («特定持株会社» :: «第三十四条の十二_当該会社の子会社» w «特定持株会社»).map .«最終の貸借対照表»
 
 /-- 第二項各号: 届出書に添付すべき書面。 -/
-@[provision "34_12/2"]
+@[provision "34_12/2", term "次に掲げる書面" en "the following documents"]
 def «第三十四条の十二第二項の添付書面» (w : «第三十四条の十二の事実») («特定持株会社» : Ref «民法».«人») :
     List «第三十四条の十二_添付書面» :=
-  «第三十四条の十二第二項第一号の書面» ++ «第三十四条の十二第二項第二号の書面» ++
-    «第三十四条の十二第二項第三号の書面» w «特定持株会社»
+  [.«定款», .«会社の登記事項証明書»] ++ «第三十四条の十二第二項第三号の書面» w «特定持株会社»
 
 /-- 第二項: 特定持株会社（法第五十二条の十七第二項に規定する特定持株会社）である。 -/
-@[provision "34_12/2", term "特定持株会社" context "第三十四条の十二" en "specified holding company (Article 34-12)"]
+@[provision "34_12/2", term "特定持株会社（法第五十二条の十七第二項に規定する特定持株会社をいう。以下この条及び次条において同じ。）"
+    en "specified holding company (meaning a specified holding company prescribed in Article 52-17(2) of the Act; the same applies in this Article and the following Article)"]
 def «第三十四条の十二_特定持株会社» («取引等の前» : «持株会社の事実») (w : «第三十四条の十二の事実»)
     («会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   «銀行法».«特定持株会社» «取引等の前» w.«to第五十二条の十七の事実» «会社» «取引等»
@@ -242,7 +239,9 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 
 /-- 第二項括弧書: 特定持株会社が銀行を子会社とする外国の持株会社（令第十六条の四）である（令第十六条の五の届出を
 する場合）。 -/
-@[provision "34_12/2"]
+@[provision "34_12/2", term
+    "特定持株会社が銀行を子会社とする外国の持株会社（令第十六条の四に規定する銀行を子会社とする外国の持株会社をいう。以下同じ。）である場合"
+    en "where the specified holding company is a foreign holding company with a bank subsidiary (as prescribed in Article 16-4 of the Order)"]
 def «第三十四条の十二第二項_外国の持株会社である» («取引等の前» : «持株会社の事実») (w : «第三十四条の十二の事実»)
     («特定持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   «銀行法施行令».«第十六条の五_外国の特定持株会社» «取引等の前» w.«to第十六条の五の事実» «特定持株会社» «取引等»
@@ -256,7 +255,9 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 あつては、令第十六条の五の規定による届出）をしようとするときは、届出書に定款、会社の登記事項証明書及び当該特定
 持株会社及びその子会社の最終の貸借対照表を添付して金融庁長官等に提出しなければならない。義務者、相手方及び期限は
 その届出の義務（外国の持株会社であれば令第十六条の五、そうでなければ法第五十二条の十七第二項）による。 -/
-@[provision "34_12/2", term "特定持株会社の届出書の提出" paraphrase "届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "submission of the notification by a specified holding company"]
+@[provision "34_12/2", term
+    "特定持株会社（法第五十二条の十七第二項に規定する特定持株会社をいう。以下この条及び次条において同じ。）は、法第五十二条の十七第二項の規定による届出（特定持株会社が銀行を子会社とする外国の持株会社（令第十六条の四に規定する銀行を子会社とする外国の持株会社をいう。以下同じ。）である場合にあつては、令第十六条の五の規定による届出）をしようとするときは、届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない"
+    en "a specified holding company, when making the notification under Article 52-17(2) of the Act (or, for a foreign holding company with a bank subsidiary, under Article 16-5 of the Order), must submit a notification with the following documents attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の十二第二項の提出義務» («行政機関の休日» : List Date) («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十二の事実») («特定持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -266,7 +267,8 @@ def «第三十四条の十二第二項の提出義務» («行政機関の休�
   else none
 
 /-- 第二項: その届出書が、金融庁長官等に提出され、第一項の事項を記載し、各号の書面を添付したものである。 -/
-@[provision "34_12/2"]
+@[provision "34_12/2", term "届出書に次に掲げる書面を添付して金融庁長官等に提出"
+    en "submit a notification with the following documents attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の十二第二項の届出書の要件を満たす» (w : «第三十四条の十二の事実») («特定持株会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») («届出書» : Ref «第三十四条の十二の届出書») : Prop :=
   «金融庁長官等» w.«to金融庁長官等の事実» (w.«第三十四条の十二_届出書を提出した先» «届出書») ∧
@@ -297,7 +299,9 @@ instance (hs : List Date) («取引等の前» : «持株会社の事実») (w :
 
 /-- 第三項: 特定持株会社が銀行を子会社とする外国の持株会社である場合に、当該外国の持株会社が令第十六条の五ただし書の
 規定による届出の期限の延長の承認を受けようとする。 -/
-@[provision "34_12/3"]
+@[provision "34_12/3", term
+    "特定持株会社が銀行を子会社とする外国の持株会社である場合には、当該銀行を子会社とする外国の持株会社は、令第十六条の五ただし書の規定による届出の期限の延長の承認を受けようとするとき"
+    en "where the specified holding company is a foreign holding company with a bank subsidiary, that foreign holding company, when seeking approval for extension of the notification deadline under the proviso to Article 16-5 of the Order"]
 def «第三十四条の十二第三項_承認を受けようとする外国の持株会社» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十二の事実») («銀行を子会社とする外国の持株会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») : Prop :=
@@ -312,7 +316,7 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 
 /-- 第三項: 延長がなければ届出の期限となる日（令第十六条の五本文: 事由の生じた日の属する事業年度経過後六月の末日。
 行政機関の休日に当たるときは翌開庁日）。 -/
-@[provision "34_12/3"]
+@[provision "34_12/3", term "届出の期限" en "notification deadline"]
 def «第三十四条の十二第三項_延長前の届出の期限» («行政機関の休日» : List Date) (w : «第三十四条の十二の事実»)
     («取引等» : Ref «持株会社となる取引等») : Date :=
   Date.rollForward
@@ -322,7 +326,9 @@ def «第三十四条の十二第三項_延長前の届出の期限» («行政�
 /-- 第三項: 当該銀行を子会社とする外国の持株会社は、令第十六条の五ただし書の規定による届出の期限の延長の承認を受けよう
 とするときは、あらかじめ（延長がなければ届出の期限となる日までに）、承認申請書に理由書を添付して金融庁長官等に提出
 しなければならない。承認をする金融庁長官（令第十六条の五ただし書）に対して負う。 -/
-@[provision "34_12/3", term "届出の期限の延長の承認申請書の提出" context "外国の特定持株会社" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of extension of the notification deadline"]
+@[provision "34_12/3", term
+    "特定持株会社が銀行を子会社とする外国の持株会社である場合には、当該銀行を子会社とする外国の持株会社は、令第十六条の五ただし書の規定による届出の期限の延長の承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない"
+    en "where the specified holding company is a foreign holding company with a bank subsidiary, that foreign holding company, when seeking approval for extension of the notification deadline under the proviso to Article 16-5 of the Order, must submit an application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の十二第三項の提出義務» («行政機関の休日» : List Date) («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十二の事実») («銀行を子会社とする外国の持株会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -355,7 +361,8 @@ instance (hs : List Date) («取引等の前» : «持株会社の事実») (w :
 
 /-- 第四項: 前項の規定による承認の申請があつた（同項の外国の持株会社がその取引等について提出した承認申請書が
 金融庁長官等に提出された。）。 -/
-@[provision "34_12/4"]
+@[provision "34_12/4", term "前項の規定による承認の申請があつた"
+    en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の十二第四項_前項の承認の申請があつた» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十二の事実») («申請をした外国の持株会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») («承認申請書» : Ref «第三十四条の十二の承認申請書») : Prop :=
@@ -370,8 +377,10 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 
 /-- 第四項: 当該申請をした外国の持株会社が令第十六条の五ただし書の規定による届出の期限の延長をすることについて
 やむを得ないと認められる理由がある（判断を要する。）。 -/
-@[provision "34_12/4", term "届出の期限の延長をすることについてやむを得ないと認められる理由"
-    en "unavoidable reason for extending the notification deadline" status "open"]
+@[provision "34_12/4", term
+    "当該申請をした外国の持株会社が令第十六条の五ただし書の規定による届出の期限の延長をすることについてやむを得ないと認められる理由がある"
+    en "the foreign holding company that filed the application has a reason deemed unavoidable for extending the notification deadline under the proviso to Article 16-5 of the Order"
+    status "open"]
 def «第三十四条の十二第四項_やむを得ないと認められる理由がある» (w : «第三十四条の十二の事実»)
     («承認申請書» : Ref «第三十四条の十二の承認申請書») : Prop :=
   w.«第三十四条の十二_期限の延長についてやむを得ないと認められる理由がある» «承認申請書» = true
@@ -382,7 +391,9 @@ instance (w : «第三十四条の十二の事実») (a : Ref «第三十四条�
 
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、やむを得ないと認められる理由があるかどうかを
 審査するものとする（期限の定めがない。）。申請を受けた行政機関が、申請をした外国の持株会社に対して負う。 -/
-@[provision "34_12/4", term "届出の期限の延長の承認の審査" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "examination of the application for extension of the deadline"]
+@[provision "34_12/4", term
+    "金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした外国の持株会社が令第十六条の五ただし書の規定による届出の期限の延長をすることについてやむを得ないと認められる理由があるかどうかを審査するものとする"
+    en "when an application for approval under the preceding paragraph is filed, the Commissioner of the Financial Services Agency, etc. is to examine whether the foreign holding company that filed it has a reason deemed unavoidable for extending the notification deadline under the proviso to Article 16-5 of the Order"]
 def «第三十四条の十二第四項の審査義務» («取引等の前» : «持株会社の事実») (w : «第三十四条の十二の事実»)
     («申請をした外国の持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等»)
     («承認申請書» : Ref «第三十四条の十二の承認申請書») :
@@ -410,29 +421,16 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 
 /-! ## 第五項 -/
 
-/-- 第五項第一号: 理由書。 -/
-@[provision "34_12/5/1"]
-def «第三十四条の十二第五項第一号の書面» : List «第三十四条の十二_添付書面» := [.«理由書»]
-
-/-- 第五項第二号: 当該特定持株会社が銀行を子会社とする持株会社でなくなつた時期を記載した書面。 -/
-@[provision "34_12/5/2"]
-def «第三十四条の十二第五項第二号の書面» : List «第三十四条の十二_添付書面» :=
-  [.«持株会社でなくなつた時期を記載した書面»]
-
-/-- 第五項第三号: 当該特定持株会社が銀行を子会社とする持株会社でなくなるために講じた措置又は銀行を子会社とする持株会社
-でなくなつた事由を記載した書面。 -/
-@[provision "34_12/5/3"]
-def «第三十四条の十二第五項第三号の書面» : List «第三十四条の十二_添付書面» :=
-  [.«持株会社でなくなるために講じた措置又は事由を記載した書面»]
-
 /-- 第五項各号: 届出書に添付すべき書面。 -/
-@[provision "34_12/5"]
+@[provision "34_12/5", term "次に掲げる書面" en "the following documents"]
 def «第三十四条の十二第五項の添付書面» : List «第三十四条の十二_添付書面» :=
-  «第三十四条の十二第五項第一号の書面» ++ «第三十四条の十二第五項第二号の書面» ++ «第三十四条の十二第五項第三号の書面»
+  [.«理由書», .«持株会社でなくなつた時期を記載した書面», .«持株会社でなくなるために講じた措置又は事由を記載した書面»]
 
 /-- 第五項: 特定持株会社は、法第五十二条の十七第四項の規定による届出をしようとするときは、届出書に理由書等を添付して
 金融庁長官等に提出しなければならない。義務者、相手方及び期限（「遅滞なく」）は同項の届出の義務による。 -/
-@[provision "34_12/5", term "持株会社でなくなつた旨の届出書の提出" context "特定持株会社" paraphrase "法第五十二条の十七第四項の規定による届出" en "submission of the notification of ceasing to be a holding company"]
+@[provision "34_12/5", term
+    "特定持株会社は、法第五十二条の十七第四項の規定による届出をしようとするときは、届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない"
+    en "a specified holding company, when making the notification under Article 52-17(4) of the Act, must submit a notification with the following documents attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の十二第五項の提出義務» («取引等の前» : «持株会社の事実») (w : «第三十四条の十二の事実»)
     («特定持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

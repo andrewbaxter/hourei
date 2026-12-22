@@ -60,17 +60,17 @@ structure «第三十四条の五十三の四の対価の表示の事実»
   /-- ただし書: その広告等に、これらの表示をすることができない理由を表示したか。 -/
   «第三十四条の五十三の四_表示をすることができない理由を表示した» :
     Ref «第五十二条の四十五の二_第三十七条の広告» → Bool
-attribute [provision "34_53_4/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法の概要を表示した" context "銀行代理業者の広告" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has displayed an outline of the amount, its upper limit or the method of calculation for that type of fee (bank agent)"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_種類ごとの金額若しくは上限額又は計算方法の概要を表示した»
-attribute [provision "34_53_4/1", term "合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit, or the calculation method"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "34_53_4/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要" en "has displayed an outline of the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_種類ごとの金額若しくは上限額又は計算方法の概要を表示した»
+attribute [provision "34_53_4/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_合計額若しくはその上限額又は計算方法の概要を表示した»
 attribute [provision "34_53_4/1", term "これらの表示をすることができない" en "cannot make these displays"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_これらの表示をすることができない»
-attribute [provision "34_53_4/1", term "表示をすることができない旨を表示した" paraphrase "その旨" en "has displayed that these displays cannot be made"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_表示をすることができない旨を表示した»
-attribute [provision "34_53_4/1", term "表示をすることができない理由を表示した" paraphrase "その理由" en "has displayed the reason why these displays cannot be made"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_表示をすることができない理由を表示した»
+attribute [provision "34_53_4/1", term "その旨" en "has displayed that fact (that the display cannot be made)"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_表示をすることができない旨を表示した»
+attribute [provision "34_53_4/1", term "その理由" en "has displayed the reason (why the display cannot be made)"] «銀行法施行規則».«第三十四条の五十三の四の対価の表示の事実».«第三十四条の五十三の四_表示をすることができない理由を表示した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等
 （広告等に係る特定預金等契約についての種類のすべて）。 -/
-@[provision "34_53_4/1"]
+@[provision "34_53_4/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等" en "fees, etc. payable by the customer in connection with a specified deposit contract, whatever their name, such as fees, remuneration or expenses"]
 def «第三十四条の五十三の四_手数料等» (w : «第三十四条の五十三の四の対価の表示の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : List (Ref «第十四条の十一の二十五_手数料等の種類») :=
   w.«第十四条の十一の二十五_顧客が支払うべき対価の種類»
@@ -79,7 +79,8 @@ def «第三十四条の五十三の四_手数料等» (w : «第三十四条の
 /-- 第一項本文: 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に
 対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を
 表示した（第十四条の十一の十九と同じ。）。 -/
-@[provision "34_53_4/1"]
+@[provision "34_53_4/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要"
+    en "an outline of the amount or its upper limit, or the method of calculation, for each type of fees, etc., and an outline of the total amount or its upper limit, or the method of calculation"]
 def «第三十四条の五十三の四_種類ごとの金額等及び合計額等を表示した» (w : «第三十四条の五十三の四の対価の表示の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   (∀ k ∈ «第三十四条の五十三の四_手数料等» w «広告等»,
@@ -91,7 +92,7 @@ instance (w : «第三十四条の五十三の四の対価の表示の事実») 
   unfold «第三十四条の五十三の四_種類ごとの金額等及び合計額等を表示した»; infer_instance
 
 /-- 第一項ただし書: これらの表示をすることができない場合（判断を要する。第十四条の十一の十九と同じ。）。 -/
-@[provision "34_53_4/1"]
+@[provision "34_53_4/1", term "これらの表示をすることができない場合" en "case where these displays cannot be made" status "open"]
 def «第三十四条の五十三の四_表示をすることができない場合» (w : «第三十四条の五十三の四の対価の表示の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第三十四条の五十三の四_これらの表示をすることができない» «広告等» = true
@@ -101,7 +102,7 @@ instance (w : «第三十四条の五十三の四の対価の表示の事実») 
   unfold «第三十四条の五十三の四_表示をすることができない場合»; infer_instance
 
 /-- 第一項ただし書: その旨及びその理由を表示した（第十四条の十一の十九と同じ。）。 -/
-@[provision "34_53_4/1"]
+@[provision "34_53_4/1", term "その旨及びその理由" en "that fact and the reason"]
 def «第三十四条の五十三の四_その旨及びその理由を表示した» (w : «第三十四条の五十三の四の対価の表示の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第三十四条の五十三の四_表示をすることができない旨を表示した» «広告等» = true ∧
@@ -117,7 +118,7 @@ instance (w : «第三十四条の五十三の四の対価の表示の事実») 
 若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨
 及びその理由とする。銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容についてする広告等に
 おいて、それを表示した。 -/
-@[provision "34_53_4/1", term "内閣府令で定めるもの" context "顧客が支払うべき対価に関する事項・銀行代理業者の広告" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, bank agent)", defines «銀行法施行令».«第十六条の六の二第一項第一号の事項を表示した»]
+@[provision "34_53_4/1", term "令第十六条の六の二第一項第一号に規定する内閣府令で定めるものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及びその理由とする" en "the matters specified by Cabinet Office Order under Article 16-6-2(1)(i) of the Order are an outline of the amount or upper limit or calculation method for each type of fees, etc. and of the total; where these cannot be displayed, that fact and the reason", defines «銀行法施行令».«第十六条の六の二第一項第一号の事項を表示した»]
 def «第三十四条の五十三の四の対価に関する事項を表示した» (w : «第三十四条の五十三の四の対価の表示の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第十六条の六の二_銀行代理業者の広告等» w.«to第十六条の六の二の広告の事実» «広告等» ∧

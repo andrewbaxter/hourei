@@ -33,8 +33,6 @@ import Law.L357CO0000000040.Art4_2
 * ただし書（識別符号等を預金者から取得して行うもの）は第一号から第四号までに限つて除く。
 -/
 
--- lint: allow party 1_3_3/1 「銀行」はただし書の「識別符号等」の定義（銀行が役務の提供に際し用いる符号その他の情報）の中で情報の種類を述べるだけで、銀行である者を相手方等として名指さない。
--- lint: allow party 1_3_3/1 「預金者」は法第二条第二十一項第一号の預金者であり、行為の委託者が預金者であることは同項の «委託をした者の別» を «第一号行為»（«預金者の委託を受けている»）が判定している（第二条の lint: allow party 2/21/1 と同じ理由）。
 
 open Horei «銀行法»
 
@@ -44,27 +42,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第三号: 預金者による支払の相手方である者の別。 -/
-@[provision "1_3_3/1/3"]
-inductive «第一条の三の三_支払の相手方の別» where
-  /-- 国。 -/
-  | «国»
-  /-- 地方公共団体。 -/
-  | «地方公共団体»
-  /-- 独立行政法人通則法（平成十一年法律第百三号）第二条第一項に規定する独立行政法人。 -/
-  | «独立行政法人»
-  /-- 国立大学法人法（平成十五年法律第百十二号）第二条第一項に規定する国立大学法人。 -/
-  | «国立大学法人»
-  /-- 同条第三項に規定する大学共同利用機関法人。 -/
-  | «大学共同利用機関法人»
-  /-- 地方独立行政法人法（平成十五年法律第百十八号）第二条第一項に規定する地方独立行政法人。 -/
-  | «地方独立行政法人»
-  /-- その他の者。 -/
-  | «その他の者»
-  deriving Repr, DecidableEq
-
 /-- 第四号: 預金者が締結した商品の売買契約又は役務の提供に係る契約の一。 -/
-@[provision "1_3_3/1/4", entity]
+@[provision "1_3_3/1/4", term "商品の売買契約又は役務の提供に係る契約" en "contract for the sale of goods or the provision of services", entity]
 structure «第一条の三の三の売買契約等» where
   deriving Repr, DecidableEq
 
@@ -78,9 +57,10 @@ structure «第一条の三の三の事実» extends «銀行法施行令».«�
   /-- 第三号: その行為が預金者による支払を目的として行うものであれば、その支払の相手方。支払を目的としなければ
   none。 -/
   «第一条の三の三_支払の相手方» : Ref «行為» → Option (Ref «民法».«人»)
-  /-- 第三号: その者が国、地方公共団体、独立行政法人、国立大学法人、大学共同利用機関法人又は地方独立行政法人の
-  いずれであるか（支払の相手方である者についてのみ問う。）。 -/
-  «第一条の三の三_支払の相手方である者の別» : Ref «民法».«人» → «第一条の三の三_支払の相手方の別»
+  /-- 第三号: その者が国、地方公共団体、独立行政法人通則法第二条第一項に規定する独立行政法人、国立大学法人法
+  第二条第一項に規定する国立大学法人、同条第三項に規定する大学共同利用機関法人又は地方独立行政法人法第二条第一項に
+  規定する地方独立行政法人であるか（支払の相手方である者についてのみ問う。）。 -/
+  «第一条の三の三_国等である» : Ref «民法».«人» → Bool
   /-- 第四号: その行為が、預金者による商品の売買契約又は役務の提供に係る契約の相手方に対するこれらの契約に係る
   債務の履行のみを目的として行うものであれば、その契約。そうでなければ none。 -/
   «第一条の三の三_債務の履行のみを目的とする契約» :
@@ -108,30 +88,22 @@ structure «第一条の三の三の事実» extends «銀行法施行令».«�
   «第一条の三の三_預金者から識別符号等を取得して行う» : Ref «行為» → Bool
 attribute [provision "1_3_3/1/1", term "特定の者に対する定期的な支払を目的として行う" en "is performed for the purpose of periodic payments to a specific person"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_特定の者に対する定期的な支払を目的とする»
 attribute [provision "1_3_3/1/2", term "当該預金者に対する送金を目的として行う" en "is performed for the purpose of a remittance to the depositor themself"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_当該預金者に対する送金を目的とする»
-attribute [provision "1_3_3/1/3", term "支払の相手方" paraphrase "預金者による国、地方公共団体" en "payee of the payment"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_支払の相手方»
-attribute [provision "1_3_3/1/4", term "債務の履行のみを目的として" en "solely for the purpose of performing the obligations under the contract"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_債務の履行のみを目的とする契約»
+attribute [provision "1_3_3/1/3", term "国、地方公共団体、独立行政法人通則法（平成十一年法律第百三号）第二条第一項に規定する独立行政法人、国立大学法人法（平成十五年法律第百十二号）第二条第一項に規定する国立大学法人、同条第三項に規定する大学共同利用機関法人又は地方独立行政法人法（平成十五年法律第百十八号）第二条第一項に規定する地方独立行政法人に対する支払" en "payment to the State, a local government or the other bodies listed (its payee)"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_支払の相手方»
+attribute [provision "1_3_3/1/3", term "国、地方公共団体、独立行政法人通則法（平成十一年法律第百三号）第二条第一項に規定する独立行政法人、国立大学法人法（平成十五年法律第百十二号）第二条第一項に規定する国立大学法人、同条第三項に規定する大学共同利用機関法人又は地方独立行政法人法（平成十五年法律第百十八号）第二条第一項に規定する地方独立行政法人" en "is the State, a local government or one of the other listed bodies"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_国等である»
+attribute [provision "1_3_3/1/4", term "商品の売買契約又は役務の提供に係る契約の相手方に対するこれらの契約に係る債務の履行のみを目的として" en "solely for the purpose of performing the obligations under the contract"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_債務の履行のみを目的とする契約»
 attribute [provision "1_3_3/1/4", term "商品の売買契約又は役務の提供に係る契約の相手方" en "counterparty to the contract for the sale of goods or provision of services"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_契約の相手方»
-attribute [provision "1_3_3/1/4", term "当該契約の締結の媒介" paraphrase "当該契約の締結の媒介" en "carries on the business of intermediating the conclusion of the contract"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_契約の締結の媒介を業とする»
-attribute [provision "1_3_3/1/4", term "伝達により行う媒介" paraphrase "当該履行に係る為替取引を行うことの指図" en "intermediation performed by relaying instructions for exchange transactions"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_指図の伝達により行う媒介である»
+attribute [provision "1_3_3/1/4", term "当該契約の締結の媒介" en "carries on the business of intermediating the conclusion of the contract"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_契約の締結の媒介を業とする»
+attribute [provision "1_3_3/1/4", term "当該履行に係る為替取引を行うことの指図（当該指図の内容のみを含む。）の伝達により行う媒介" en "intermediation performed by relaying instructions (containing only their content) to carry out the funds transfer for the performance"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_指図の伝達により行う媒介である»
 attribute [provision "1_3_3/1/4", term "当該契約に基づく取引に付随して行う" en "is performed incidental to transactions based on the contract"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_契約に基づく取引に付随して行う»
 attribute [provision "1_3_3/1/4", term "当該行為に先立つて、同号の銀行と当該相手方等との間で当該履行に用いる方法に係る契約を締結している" en "has, prior to the act, a contract between the bank and the counterparty, etc. on the method used for the performance"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_先立つて銀行と相手方等との間で履行に用いる方法に係る契約を締結している»
-attribute [provision "1_3_3/1/5", term "預金者又は法第二条第二十一項第二号に規定する預金者等の委託" paraphrase "預金者又は法第二条第二十一項第二号に規定する預金者等の委託" en "persons who entrusted the act"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_委託をした者»
-attribute [provision "1_3_3/1/5", term "各段階において委託を受けた者" paraphrase "二以上の段階にわたる委託" en "person entrusted at each stage"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_各段階において委託を受けた者»
-attribute [provision "1_3_3/1", term "取得して行う" paraphrase "当該預金者に係る識別符号等" en "is performed by obtaining the depositor's identification codes, etc. from the depositor"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_預金者から識別符号等を取得して行う»
-
-/-- その行為を営業として行う者（法第二条第二十一項の «営む行為» にその行為が含まれる者）。 -/
-@[provision "1_3_3/1"]
-def «第一条の三の三_行為を行う» (w : «第一条の三の三の事実») («行う者» : Ref «民法».«人») (x : Ref «行為») : Prop :=
-  x ∈ w.«営む行為» «行う者»
-
-instance (w : «第一条の三の三の事実») (p : Ref «民法».«人») (x : Ref «行為») :
-    Decidable («第一条の三の三_行為を行う» w p x) := by
-  unfold «第一条の三の三_行為を行う»; infer_instance
+attribute [provision "1_3_3/1/5", term "預金者又は法第二条第二十一項第二号に規定する預金者等の委託" en "entrustment by a depositor or a depositor, etc. under Article 2(21)(ii) of the Act (who entrusted the act)"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_委託をした者»
+attribute [provision "1_3_3/1/5", term "二以上の段階にわたる委託（その各段階において当該法人等集団に属する法人等が受けるものに限る。）" en "entrustment over two or more stages (those entrusted at each stage)"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_各段階において委託を受けた者»
+attribute [provision "1_3_3/1", term "取得して行う" en "is performed by obtaining the depositor's identification codes, etc. from the depositor"] «銀行法施行規則».«第一条の三の三の事実».«第一条の三の三_預金者から識別符号等を取得して行う»
 
 /-! ## 第一号〜第四号 -/
 
 /-- 第一号: 預金者による特定の者に対する定期的な支払を目的として行う法第二条第二十一項第一号に掲げる行為。 -/
-@[provision "1_3_3/1/1"]
+@[provision "1_3_3/1/1", term "預金者による特定の者に対する定期的な支払を目的として行う法第二条第二十一項第一号に掲げる行為" en "an act under Article 2(21)(i) of the Act performed for the purpose of periodic payments by a depositor to a specific person"]
 def «第一条の三の三第一号» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   «第一号行為» w.«to電子決済等代行業の事実» x ∧
     w.«第一条の三の三_特定の者に対する定期的な支払を目的とする» x = true
@@ -140,7 +112,7 @@ instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidab
   unfold «第一条の三の三第一号»; infer_instance
 
 /-- 第二号: 預金者による当該預金者に対する送金を目的として行う法第二条第二十一項第一号に掲げる行為。 -/
-@[provision "1_3_3/1/2"]
+@[provision "1_3_3/1/2", term "預金者による当該預金者に対する送金を目的として行う法第二条第二十一項第一号に掲げる行為" en "an act under Article 2(21)(i) of the Act performed for the purpose of a remittance by a depositor to that depositor"]
 def «第一条の三の三第二号» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   «第一号行為» w.«to電子決済等代行業の事実» x ∧
     w.«第一条の三の三_当該預金者に対する送金を目的とする» x = true
@@ -148,29 +120,19 @@ def «第一条の三の三第二号» (w : «第一条の三の三の事実») 
 instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidable («第一条の三の三第二号» w x) := by
   unfold «第一条の三の三第二号»; infer_instance
 
-/-- 第三号: その者が、国、地方公共団体、独立行政法人、国立大学法人、大学共同利用機関法人又は地方独立行政法人
-である。 -/
-@[provision "1_3_3/1/3"]
-def «第一条の三の三第三号_国等» (w : «第一条の三の三の事実») («支払の相手方» : Ref «民法».«人») : Prop :=
-  w.«第一条の三の三_支払の相手方である者の別» «支払の相手方» ∈
-    [.«国», .«地方公共団体», .«独立行政法人», .«国立大学法人», .«大学共同利用機関法人», .«地方独立行政法人»]
-
-instance (w : «第一条の三の三の事実») (p : Ref «民法».«人») : Decidable («第一条の三の三第三号_国等» w p) := by
-  unfold «第一条の三の三第三号_国等»; infer_instance
-
 /-- 第三号: 預金者による国、地方公共団体、独立行政法人、国立大学法人、大学共同利用機関法人又は地方独立行政法人に
 対する支払を目的として行う法第二条第二十一項第一号に掲げる行為。 -/
-@[provision "1_3_3/1/3"]
+@[provision "1_3_3/1/3", term "預金者による国、地方公共団体、独立行政法人通則法（平成十一年法律第百三号）第二条第一項に規定する独立行政法人、国立大学法人法（平成十五年法律第百十二号）第二条第一項に規定する国立大学法人、同条第三項に規定する大学共同利用機関法人又は地方独立行政法人法（平成十五年法律第百十八号）第二条第一項に規定する地方独立行政法人に対する支払を目的として行う法第二条第二十一項第一号に掲げる行為" en "an act under Article 2(21)(i) of the Act performed for the purpose of a payment by a depositor to the State, a local government or the other listed bodies"]
 def «第一条の三の三第三号» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   «第一号行為» w.«to電子決済等代行業の事実» x ∧
-    ∃ q ∈ (w.«第一条の三の三_支払の相手方» x).toList, «第一条の三の三第三号_国等» w q
+    ∃ q ∈ (w.«第一条の三の三_支払の相手方» x).toList, w.«第一条の三の三_国等である» q = true
 
 instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidable («第一条の三の三第三号» w x) := by
   unfold «第一条の三の三第三号»; infer_instance
 
 /-- 第四号: その者が、当該相手方（その契約の相手方）又は当該契約の締結の媒介（当該履行に係る為替取引を行うことの
 指図（当該指図の内容のみを含む。）の伝達により行う媒介を除く。）を業とする者（「相手方等」）である。 -/
-@[provision "1_3_3/1/4", term "相手方等" context "第一条の三の三第四号" en "counterparty, etc. (Article 1-3-3(iv))"]
+@[provision "1_3_3/1/4", term "当該相手方又は当該契約の締結の媒介（当該履行に係る為替取引を行うことの指図（当該指図の内容のみを含む。）の伝達により行う媒介を除く。）を業とする者（以下この号において「相手方等」という" en "the counterparty or a person carrying on the business of intermediating the conclusion of the contract (excluding intermediation by relaying instructions) (\"counterparty, etc.\")"]
 def «第一条の三の三第四号_相手方等» (w : «第一条の三の三の事実») (c : Ref «第一条の三の三の売買契約等»)
     («相手方等» : Ref «民法».«人») : Prop :=
   w.«第一条の三の三_契約の相手方» c = «相手方等» ∨
@@ -184,11 +146,11 @@ instance (w : «第一条の三の三の事実») (c : Ref «第一条の三の�
 /-- 第四号: 預金者による商品の売買契約又は役務の提供に係る契約の相手方に対するこれらの契約に係る債務の履行のみを
 目的として、相手方等が当該契約に基づく取引に付随して行う法第二条第二十一項第一号に掲げる行為であつて、当該行為に
 先立つて、同号の銀行と当該相手方等との間で当該履行に用いる方法に係る契約を締結しているもの。 -/
-@[provision "1_3_3/1/4"]
+@[provision "1_3_3/1/4", term "預金者による商品の売買契約又は役務の提供に係る契約の相手方に対するこれらの契約に係る債務の履行のみを目的として、当該相手方又は当該契約の締結の媒介（当該履行に係る為替取引を行うことの指図（当該指図の内容のみを含む。）の伝達により行う媒介を除く。）を業とする者（以下この号において「相手方等」という。）が当該契約に基づく取引に付随して行う法第二条第二十一項第一号に掲げる行為であつて、当該行為に先立つて、同号の銀行と当該相手方等との間で当該履行に用いる方法に係る契約を締結しているもの" en "an act under Article 2(21)(i) of the Act performed by the counterparty, etc. incidental to transactions under a sale or service contract, solely to perform the depositor's obligations under it, where the bank and the counterparty, etc. had beforehand concluded a contract on the method used"]
 def «第一条の三の三第四号» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   «第一号行為» w.«to電子決済等代行業の事実» x ∧
     ∃ c ∈ (w.«第一条の三の三_債務の履行のみを目的とする契約» x).toList,
-      (∃ p ∈ w.«この状況の人», «第一条の三の三_行為を行う» w p x ∧ «第一条の三の三第四号_相手方等» w c p) ∧
+      (∃ p ∈ w.«この状況の人», x ∈ w.«営む行為» p ∧ «第一条の三の三第四号_相手方等» w c p) ∧
       w.«第一条の三の三_契約に基づく取引に付随して行う» x = true ∧
       w.«第一条の三の三_先立つて銀行と相手方等との間で履行に用いる方法に係る契約を締結している» x = true
 
@@ -198,7 +160,7 @@ instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidab
 /-! ## 第五号 -/
 
 /-- 第五号: 法人等（令第四条第一項第一号ロに規定する法人等をいう。以下この章及び次章において同じ。）。 -/
-@[provision "1_3_3/1/5"]
+@[provision "1_3_3/1/5", term "法人等（令第四条第一項第一号ロに規定する法人等をいう。以下この章及び次章において同じ。）" en "entity (as prescribed in Article 4(1)(i)(b) of the Order)"]
 def «第一条の三の三第五号_法人等» (w : «第一条の三の三の事実») («法人等» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«第四条の法人等» w.«to受信合算対象者の判断の事実» «法人等»
 
@@ -207,7 +169,7 @@ instance (w : «第一条の三の三の事実») (c : Ref «民法».«人») :
 
 /-- 第五号: 法人等集団（一の法人等並びに当該法人等の子法人等（令第四条の二第二項）及び関連法人等（同条第三項）
 の集団）に法人等が属する。 -/
-@[provision "1_3_3/1/5", term "法人等集団" en "entity group"]
+@[provision "1_3_3/1/5", term "法人等集団（一の法人等並びに当該法人等の子法人等（令第四条の二第二項に規定する子法人等をいう。）及び関連法人等（令第四条の二第三項に規定する関連法人等をいう。以下同じ。）の集団をいう。）" en "entity group (a group of one entity and its subsidiary entities and affiliated entities)"]
 def «第一条の三の三第五号_法人等集団に属する» (w : «第一条の三の三の事実») («一の法人等» «法人等» : Ref «民法».«人») :
     Prop :=
   «第一条の三の三第五号_法人等» w «一の法人等» ∧ «第一条の三の三第五号_法人等» w «法人等» ∧
@@ -221,7 +183,7 @@ instance (w : «第一条の三の三の事実») (g c : Ref «民法».«人»)
 
 /-- 第五号: その法人等が属する一の法人等の法人等集団に、委託をした他の法人等（いずれも）と、各段階において委託を
 受けた法人等（いずれも）が属する。 -/
-@[provision "1_3_3/1/5"]
+@[provision "1_3_3/1/5", term "その属する法人等集団（一の法人等並びに当該法人等の子法人等（令第四条の二第二項に規定する子法人等をいう。）及び関連法人等（令第四条の二第三項に規定する関連法人等をいう。以下同じ。）の集団をいう。）に属する他の法人等である預金者又は法第二条第二十一項第二号に規定する預金者等の委託（二以上の段階にわたる委託（その各段階において当該法人等集団に属する法人等が受けるものに限る。）を含む。）" en "entrustment by a depositor or depositor, etc. that is another entity in the entity group to which it belongs (including entrustment over several stages each received by an entity in that group)"]
 def «第一条の三の三第五号_同じ法人等集団の委託» (w : «第一条の三の三の事実») («一の法人等» «法人等» : Ref «民法».«人»)
     (x : Ref «行為») : Prop :=
   «第一条の三の三第五号_法人等集団に属する» w «一の法人等» «法人等» ∧
@@ -238,10 +200,10 @@ instance (w : «第一条の三の三の事実») (g c : Ref «民法».«人»)
 /-- 第五号: 法人等がその属する法人等集団に属する他の法人等である預金者又は法第二条第二十一項第二号に規定する
 預金者等の委託（二以上の段階にわたる委託（その各段階において当該法人等集団に属する法人等が受けるものに限る。）
 を含む。）を受けて行う同項各号に掲げる行為。 -/
-@[provision "1_3_3/1/5"]
+@[provision "1_3_3/1/5", term "法人等（令第四条第一項第一号ロに規定する法人等をいう。以下この章及び次章において同じ。）がその属する法人等集団（一の法人等並びに当該法人等の子法人等（令第四条の二第二項に規定する子法人等をいう。）及び関連法人等（令第四条の二第三項に規定する関連法人等をいう。以下同じ。）の集団をいう。）に属する他の法人等である預金者又は法第二条第二十一項第二号に規定する預金者等の委託（二以上の段階にわたる委託（その各段階において当該法人等集団に属する法人等が受けるものに限る。）を含む。）を受けて行う同項各号に掲げる行為" en "an act listed in the items of Article 2(21) of the Act performed by an entity on entrustment by another entity in its entity group that is a depositor or depositor, etc."]
 def «第一条の三の三第五号» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   («第一号行為» w.«to電子決済等代行業の事実» x ∨ «第二号行為» w.«to電子決済等代行業の事実» x) ∧
-  ∃ p ∈ w.«この状況の人», «第一条の三の三_行為を行う» w p x ∧
+  ∃ p ∈ w.«この状況の人», x ∈ w.«営む行為» p ∧
     ∃ g ∈ w.«この状況の人», «第一条の三の三第五号_同じ法人等集団の委託» w g p x
 
 instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidable («第一条の三の三第五号» w x) := by
@@ -252,7 +214,7 @@ instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidab
 /-- ただし書: 預金者（法第二条第二十一項第一号に規定する預金者）から当該預金者に係る識別符号等（銀行が、電子情報
 処理組織を利用して行う役務の提供に際し、その役務の提供を受ける者を他の者と区別して識別するために用いる符号その他
 の情報）を取得して行うもの。 -/
-@[provision "1_3_3/1", term "識別符号等" en "identification codes, etc."]
+@[provision "1_3_3/1", term "預金者（同項第一号に規定する預金者をいう。以下この条、次条、第三十四条の六十四の九第三項第一号及び第三十四条の六十四の十一において同じ。）から当該預金者に係る識別符号等（銀行が、電子情報処理組織を利用して行う役務の提供に際し、その役務の提供を受ける者を他の者と区別して識別するために用いる符号その他の情報をいう。以下同じ。）を取得して行うもの" en "acts performed by obtaining from the depositor the identification codes, etc. of that depositor"]
 def «第一条の三の三ただし書_識別符号等を取得して行う» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   w.«第一条の三の三_預金者から識別符号等を取得して行う» x = true
 
@@ -262,7 +224,7 @@ instance (w : «第一条の三の三の事実») (x : Ref «行為») :
 
 /-- 第一項: 法第二条第二十一項に規定する内閣府令で定める行為は、次に掲げる行為とする。ただし、第一号から第四号
 までに掲げる行為については、預金者から当該預金者に係る識別符号等を取得して行うものを除く。 -/
-@[provision "1_3_3/1", term "法第二条第二十一項に規定する内閣府令で定める行為" en "acts specified under Article 2(21) of the Act", defines «銀行法».«除外行為»]
+@[provision "1_3_3/1", term "法第二条第二十一項に規定する内閣府令で定める行為は、次に掲げる行為とする。ただし、第一号から第四号までに掲げる行為については、預金者（同項第一号に規定する預金者をいう。以下この条、次条、第三十四条の六十四の九第三項第一号及び第三十四条の六十四の十一において同じ。）から当該預金者に係る識別符号等（銀行が、電子情報処理組織を利用して行う役務の提供に際し、その役務の提供を受ける者を他の者と区別して識別するために用いる符号その他の情報をいう。以下同じ。）を取得して行うものを除く" en "the acts specified by Cabinet Office Order under Article 2(21) of the Act are the following, except, for items (i) to (iv), acts performed by obtaining the depositor's identification codes, etc. from the depositor", defines «銀行法».«除外行為»]
 def «第一条の三の三_内閣府令で定める行為» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   unless' («第一条の三の三第一号» w x ∨ «第一条の三の三第二号» w x ∨ «第一条の三の三第三号» w x ∨
       «第一条の三の三第四号» w x)

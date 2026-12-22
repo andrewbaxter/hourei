@@ -54,18 +54,18 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 包括信用購入あつせん関係受領契約に基づく支払分の支払の一の請求。 -/
-@[provision "30_4/1", entity]
+@[provision "30_4/1", term "第三十条の二の三第一項第二号の支払分の支払の請求" en "claim for payment of the installment under Article 30-2-3(1)(ii)", entity]
 structure «第三十条の四の支払分の支払の請求» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 包括信用購入あつせん関係受領契約における一の特約。 -/
-@[provision "30_4/2", entity]
+@[provision "30_4/2", term "特約" en "special agreement", entity]
 structure «第三十条の四の特約» where
   deriving Repr, DecidableEq
 
 /-- 第三十条の四の判断に必要な、支払分の支払の請求、販売業者等に対して生じている事由、特約と対抗に関する事実。
 第三十条の二の三の包括信用購入あつせんに係る購入等の事実を拡張する。 -/
-@[provision "30_4/1", situation]
+@[provision "30_4", situation]
 structure «第三十条の四の事実» extends «包括信用購入あつせんに係る購入等の事実» where
   /-- 第一項: その請求に係る包括信用購入あつせん関係受領契約。 -/
   «第三十条の四_請求に係る受領契約» :
@@ -91,25 +91,27 @@ structure «第三十条の四の事実» extends «包括信用購入あつせ�
   «第三十条の四_事由の内容を記載した書面の提出を求められた» : Ref «第三十条の四の支払分の支払の請求» → Bool
   /-- 第三項: その書面を提出するよう努めたか（努力義務の履行。判断を要する。）。 -/
   «第三十条の四_書面を提出するよう努めた» : Ref «第三十条の四の支払分の支払の請求» → Bool
-attribute [provision "30_4/1", term "支払分の支払の請求を受けた" en "has received a claim for payment of the installment"] «割賦販売法».«第三十条の四の事実».«第三十条の四_支払の請求を受けた者»
-attribute [provision "30_4/1", term "支払の請求をする" paraphrase "当該支払の請求をする包括信用購入あつせん業者" en "person making the claim for payment"] «割賦販売法».«第三十条の四の事実».«第三十条の四_支払の請求をした者»
-attribute [provision "30_4/1", term "販売業者又は役務提供事業者に対して生じている事由がある" paraphrase "包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用購入あつせん関係役務提供事業者に対して生じている事由" en "has a ground arising against the seller or the service provider"] «割賦販売法».«第三十条の四の事実».«第三十条の四_販売業者等に対して生じている事由がある»
-attribute [provision "30_4/2", term "第一項の規定に反する特約がある" paraphrase "前項の規定に反する特約" en "has a special agreement contrary to paragraph 1"] «割賦販売法».«第三十条の四の事実».«第三十条の四_第一項の規定に反する»
-attribute [provision "30_4/2", term "特約が購入者又は役務の提供を受ける者に不利なものである" paraphrase "購入者又は役務の提供を受ける者に不利なもの" en "has a special agreement that is disadvantageous to the purchaser or the service recipient"] «割賦販売法».«第三十条の四の事実».«第三十条の四_購入者等に不利である»
-attribute [provision "30_4/3", term "第一項の規定による対抗をした" paraphrase "第一項の規定による対抗をする" en "has asserted the defence under paragraph 1"] «割賦販売法».«第三十条の四の事実».«第三十条の四_対抗をした»
-attribute [provision "30_4/3", term "事由の内容を記載した書面の提出を求められた" actor "包括信用購入あつせん業者" en "has been requested to submit a document stating the grounds of the defence"] «割賦販売法».«第三十条の四の事実».«第三十条の四_事由の内容を記載した書面の提出を求められた»
-attribute [provision "30_4/3", term "その書面を提出するよう努めた" paraphrase "その書面を提出するよう努めなければならない" en "has endeavoured to submit the document"] «割賦販売法».«第三十条の四の事実».«第三十条の四_書面を提出するよう努めた»
+attribute [provision "30_4/1", term "第三十条の二の三第一項第二号の支払分" en "installment under Article 30-2-3(1)(ii) (the contract under which it is claimed)"] «割賦販売法».«第三十条の四の事実».«第三十条の四_請求に係る受領契約»
+attribute [provision "30_4/1", term "購入者又は役務の提供を受ける者" en "purchaser or service recipient (who received the claim)"] «割賦販売法».«第三十条の四の事実».«第三十条の四_支払の請求を受けた者»
+attribute [provision "30_4/1", term "支払の請求をする" en "who makes the claim for payment"] «割賦販売法».«第三十条の四の事実».«第三十条の四_支払の請求をした者»
+attribute [provision "30_4/1", term "当該商品若しくは当該指定権利の販売につきそれを販売した包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用購入あつせん関係役務提供事業者に対して生じている事由" en "grounds arising against the seller who sold the goods or rights, or against the service provider who provides the services"] «割賦販売法».«第三十条の四の事実».«第三十条の四_販売業者等に対して生じている事由がある»
+attribute [provision "30_4/2", term "特約" en "special agreement (those in the contract)"] «割賦販売法».«第三十条の四の事実».«第三十条の四_受領契約における特約»
+attribute [provision "30_4/2", term "前項の規定に反する" en "contrary to the preceding paragraph"] «割賦販売法».«第三十条の四の事実».«第三十条の四_第一項の規定に反する»
+attribute [provision "30_4/2", term "購入者又は役務の提供を受ける者に不利なもの" en "one disadvantageous to the purchaser or service recipient"] «割賦販売法».«第三十条の四の事実».«第三十条の四_購入者等に不利である»
+attribute [provision "30_4/3", term "第一項の規定による対抗をする" en "asserts the defence under paragraph (1)"] «割賦販売法».«第三十条の四の事実».«第三十条の四_対抗をした»
+attribute [provision "30_4/3", term "その対抗に係る同項の事由の内容を記載した書面の提出を求められた" actor "包括信用購入あつせん業者" en "has been asked to submit a document stating the grounds relating to that defence"] «割賦販売法».«第三十条の四の事実».«第三十条の四_事由の内容を記載した書面の提出を求められた»
+attribute [provision "30_4/3", term "提出するよう努め" en "endeavours to submit"] «割賦販売法».«第三十条の四の事実».«第三十条の四_書面を提出するよう努めた»
 
 /-! ## 第四項 -/
 
 /-- 第四項: 政令で定める金額（割賦販売法施行令が定める。誰についての事実でもないので規則の引数とする。）。 -/
-@[provision "30_4/4", term "政令で定める金額" context "第三十条の四第四項" en "amount specified by Cabinet Order (Art. 30-4(4))" status "delegated"]
+@[provision "30_4/4", term "政令で定める金額" en "amount specified by Cabinet Order (Art. 30-4(4))" status "delegated"]
 def «第三十条の四第四項の政令で定める金額» («政令で定める金額» : Nat) : Nat :=
   «政令で定める金額»
 
 /-- 第四項: 前三項の規定は、第一項の支払分の支払であつて政令で定める金額に満たない支払総額に
 係るものについては、適用しない（その受領契約の支払総額が政令で定める金額に満たない。）。 -/
-@[provision "30_4/4"]
+@[provision "30_4/4", term "前三項の規定は、第一項の支払分の支払であつて政令で定める金額に満たない支払総額に係るものについては、適用しない" en "paragraphs (1) to (3) do not apply to payments of installments whose total payment is below the amount specified by Cabinet Order"]
 def «第三十条の四第四項_適用しない» («政令で定める金額» : Nat) (w : «第三十条の四の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «支払総額» w.«to包括信用購入あつせんに係る購入等の事実» «受領契約» <
@@ -125,7 +127,7 @@ instance (n : Nat) (w : «第三十条の四の事実») (c : Ref «包括信用
 受領の方法により購入した商品若しくは指定権利又は受領する役務に係る受領契約であつて、その販売又は提供が
 包括信用購入あつせん関係販売業者又は包括信用購入あつせん関係役務提供事業者によるもの（第三十条の二の三第五項の
 契約）であり、その購入者等が購入者又は役務の提供を受ける者である。 -/
-@[provision "30_4/1"]
+@[provision "30_4/1", term "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法により購入した商品若しくは指定権利又は受領する役務" en "goods or designated rights purchased, or services received, by the method of purchase or receipt relating to comprehensive credit purchase intermediation under Article 2(3)(i) (the receipt contract)"]
 def «第三十条の四第一項の受領契約» (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
@@ -143,7 +145,7 @@ instance (w : «第三十条の四の事実») (p q : Ref «民法».«人») (c
 
 /-- 第一項: 購入者又は役務の提供を受ける者が、第一項の受領契約に係る第三十条の二の三第一項第二号の支払分の支払の
 請求を、包括信用購入あつせん業者から受けた。 -/
-@[provision "30_4/1"]
+@[provision "30_4/1", term "購入者又は役務の提供を受ける者は、第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法により購入した商品若しくは指定権利又は受領する役務に係る第三十条の二の三第一項第二号の支払分の支払の請求を受けた" en "the purchaser or service recipient received a claim for payment of the installment under Article 30-2-3(1)(ii) relating to such goods, rights or services"]
 def «第三十条の四第一項の請求» (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «第三十条の四の支払分の支払の請求») : Prop :=
@@ -156,30 +158,20 @@ instance (w : «第三十条の四の事実») (p q : Ref «民法».«人») (r
     Decidable («第三十条の四第一項の請求» w p q r) := by
   unfold «第三十条の四第一項の請求»; infer_instance
 
-/-- 第一項: 当該商品若しくは当該指定権利の販売又は当該役務の提供につき、それを販売し又は提供する販売業者等に
-対して生じている事由がある。 -/
-@[provision "30_4/1"]
-def «第三十条の四_販売業者等に対して生じている事由» (w : «第三十条の四の事実»)
-    («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
-  w.«第三十条の四_販売業者等に対して生じている事由がある» (w.«受領契約に係る取引» «受領契約») = true
-
-instance (w : «第三十条の四の事実») (c : Ref «包括信用購入あつせん関係受領契約») :
-    Decidable («第三十条の四_販売業者等に対して生じている事由» w c) := by
-  unfold «第三十条の四_販売業者等に対して生じている事由»; infer_instance
-
 /-- 第一項: 購入者又は役務の提供を受ける者は、第二条第三項第一号に規定する包括信用購入あつせん
 に係る購入又は受領の方法により購入した商品若しくは指定権利又は受領する役務に係る第三十条の二の
 三第一項第二号の支払分の支払の請求を受けたときは、当該商品若しくは当該指定権利の販売につき
 それを販売した包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用
 購入あつせん関係役務提供事業者に対して生じている事由をもつて、当該支払の請求をする包括信用購入
 あつせん業者に対抗することができる。 -/
-@[provision "30_4/1", term "包括信用購入あつせん業者に対する抗弁" paraphrase "当該支払の請求をする包括信用購入あつせん業者に対抗することができる" en "defence against a comprehensive credit purchase intermediary"]
+@[provision "30_4/1", term "購入者又は役務の提供を受ける者は、第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法により購入した商品若しくは指定権利又は受領する役務に係る第三十条の二の三第一項第二号の支払分の支払の請求を受けたときは、当該商品若しくは当該指定権利の販売につきそれを販売した包括信用購入あつせん関係販売業者又は当該役務の提供につきそれを提供する包括信用購入あつせん関係役務提供事業者に対して生じている事由をもつて、当該支払の請求をする包括信用購入あつせん業者に対抗することができる" en "the purchaser or service recipient may assert against the intermediary making the claim the grounds arising against the seller or service provider"]
 def «第三十条の四第一項_対抗することができる» («政令で定める金額» : Nat) (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «第三十条の四の支払分の支払の請求») : Prop :=
   ¬ «第三十条の四第四項_適用しない» «政令で定める金額» w (w.«第三十条の四_請求に係る受領契約» «請求») ∧
   «第三十条の四第一項の請求» w «購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» «請求» ∧
-  «第三十条の四_販売業者等に対して生じている事由» w (w.«第三十条の四_請求に係る受領契約» «請求»)
+  w.«第三十条の四_販売業者等に対して生じている事由がある»
+    (w.«受領契約に係る取引» (w.«第三十条の四_請求に係る受領契約» «請求»)) = true
 
 instance (n : Nat) (w : «第三十条の四の事実») (p q : Ref «民法».«人»)
     (r : Ref «第三十条の四の支払分の支払の請求») :
@@ -190,7 +182,7 @@ instance (n : Nat) (w : «第三十条の四の事実») (p q : Ref «民法».�
 
 /-- 第二項: 前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、
 無効とする（第一項の受領契約における特約に限る。第四項の場合を除く。）。 -/
-@[provision "30_4/2", term "包括信用購入あつせん業者に対する抗弁に反する特約の無効" paraphrase "前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする" en "nullity of agreements contrary to the defence"]
+@[provision "30_4/2", term "前項の規定に反する特約であつて購入者又は役務の提供を受ける者に不利なものは、無効とする" en "a special agreement contrary to the preceding paragraph and disadvantageous to the purchaser or service recipient is void"]
 def «第三十条の四第二項_特約は無効» («政令で定める金額» : Nat) (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») («特約» : Ref «第三十条の四の特約») : Prop :=
@@ -211,7 +203,7 @@ instance (n : Nat) (w : «第三十条の四の事実») (p q : Ref «民法».�
 包括信用購入あつせん業者からその対抗に係る同項の事由の内容を記載した書面の提出を求められた
 ときは、その書面を提出するよう努めなければならない（努力義務。期限の定めはない。購入者等が、対抗を受けた
 包括信用購入あつせん業者に対して負う。）。 -/
-@[provision "30_4/3", term "抗弁事由を記載した書面の提出の努力義務" paraphrase "その書面を提出するよう努めなければならない" en "duty to endeavour to submit a document stating the defence"]
+@[provision "30_4/3", term "第一項の規定による対抗をする購入者又は役務の提供を受ける者は、その対抗を受けた包括信用購入あつせん業者からその対抗に係る同項の事由の内容を記載した書面の提出を求められたときは、その書面を提出するよう努めなければならない" en "a purchaser or service recipient asserting the defence must endeavour to submit, when asked, a document stating the grounds"]
 def «第三十条の四第三項の義務» («政令で定める金額» : Nat) (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «第三十条の四の支払分の支払の請求») :
@@ -226,7 +218,7 @@ def «第三十条の四第三項の義務» («政令で定める金額» : Nat
   else none
 
 /-- 第三項の義務が生じたときは、書面を提出するよう努めた。 -/
-@[provision "30_4/3"]
+@[provision "30_4/3", term "その書面を提出するよう努め" en "endeavoured to submit the document (performing the duty)"]
 def «第三十条の四第三項の義務を守った» («政令で定める金額» : Nat) (w : «第三十条の四の事実»)
     («購入者又は役務の提供を受ける者» «包括信用購入あつせん業者» : Ref «民法».«人»)
     («請求» : Ref «第三十条の四の支払分の支払の請求») : Prop :=

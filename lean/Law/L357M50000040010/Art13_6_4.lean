@@ -14,17 +14,18 @@ import Law.L356AC0000000059.Art12_2
   措置」の一部を定める（`defines part`。第十三条の六の八がその全般を定める。）。
 * 委託を受けた者が銀行代理業者であるかは法第二条第十五項の `«銀行代理業者»` で判断する。銀行代理業に係る業務
   として委託するかは委託の事実とする。
-* 委託する事務に係る業務（預金・資金の貸付け・その他）、受入れか払出しか、事務の方法（現金自動支払機、現金自動預入
-  払出兼用機、端末装置でのカード等の利用、電子機器からの送信と識別符号の入力、その他）は、それぞれ排他的な列挙で
-  問う。資金の貸付けに限つて問う事実（預金残高超過額の極度額内の貸付けであるか、預金等又は国債を担保として行う契約で
-  あるか）はその構成子の引数とする。
+* 委託の事実は、本文の文言ごとの問い（柱書の「預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を
+  第三者に委託する」、第一号の「現金自動支払機又は現金自動預入払出兼用機を用いて」、第一号イ括弧書の担保付きでない
+  資金の貸付けの事務の委託、第二号の端末装置で利用する物又は符号・電子機器から入力する符号、第二号の預金又は超過額の
+  資金の貸付けの業務に係る金銭の払出し）とする。一の委託が預金と資金の貸付けの両方の事務に係ることがある。
 * 柱書の「次の各号のいずれかの措置」は、事務が当該号の場合に当たり、その号に掲げる全ての措置を講じていることとする。
   いずれの号の場合にも当たらない委託では義務を満たすことができない。
 * 第一号イの「金融庁長官が別に定める者」「金融庁長官が別に定める業務を主たる業務とする者」は `status "delegated"`
   （受託者である人の事実の入力一つを読む定義）とする。第一号ロ・第二号ロの「的確な」、第一号ハ・第二号ハの「適切な」、
   第二号イの「的確、公正かつ効率的に遂行することができる能力」は判断を要する（`status "open"`）。他の措置は講じて
   いるかを入力とする。
-* 第二号の「カード等」は本条で定義する（`«第十三条の六の四_カード等»`）。「受託者」（第二号ハ）も本条の定義とする。
+* 第二号の「カード等」は本条で定義する（`«第十三条の六の四_カード等»`）。第二号ハの「受託者」は委託を受ける者
+  （法第十二条の二）そのものであり、措置の問いの中で読む。
 * 不正アクセス行為の禁止等に関する法律第二条第二項の「識別符号」は未符号化であり、一つの入力を読む外部の定義と
   する（PLACEHOLDER `«不正アクセス行為の禁止等に関する法律第二条第二項の識別符号»`）。
 * 期限の定めがないので `.continuing` とし、特定の者に対して負うものではない（`owedTo := .none`）。
@@ -33,13 +34,12 @@ import Law.L356AC0000000059.Art12_2
 
 * 銀行と委託を受けた者は人（`Ref «民法».«人»`）である。銀行は第二条の `«銀行法».«銀行»` でその人について判断する。
 * 一の委託は法第十二条の二の実体 `«第十二条の二の業務の委託»` である。銀行の委託は同条の
-  `«第十二条の二_その業務の委託»` が挙げ、委託を受けた者は同条の `«第十二条の二_委託を受ける者»` である（旧符号化は
-  委託の記録に委託する者・受託者の記録と関係者の全体を持たせていた。）。本条の状況 `«第十三条の六の四の事実»` は
-  `«第十二条の二の事実»` と第二条の `«銀行代理業の事実»` を拡張する。
-* 委託する事務に係る業務・受入れ又は払出しの別・事務の方法・銀行代理業に係る業務として委託するかは委託の事実、
-  受託者が金融庁長官が別に定める者等に該当するかは受託者である人の事実（同じ人が他の委託を受けても同じ答え）、
-  各号の措置を講じているかは銀行と委託の間の事実である（同じ委託を二以上の会社が共同してすることがある。）。
-* 義務は `Option (Duty …)` を返し、銀行が負う（旧符号化は `Option Deadline` を返していた。）。
+  `«第十二条の二_その業務の委託»` が挙げ、委託を受けた者は同条の `«第十二条の二_委託を受ける者»` である。本条の状況
+  `«第十三条の六の四の事実»` は `«第十二条の二の事実»` と第二条の `«銀行代理業の事実»` を拡張する。
+* 委託の事実は委託ごと、受託者が金融庁長官が別に定める者等に該当するかは受託者である人の事実（同じ人が他の委託を
+  受けても同じ答え）、各号の措置を講じているかは銀行と委託の間の事実である（同じ委託を二以上の会社が共同してする
+  ことがある。）。
+* 義務は `Option (Duty …)` を返し、銀行が負う。
 -/
 
 open Horei «銀行法»
@@ -52,16 +52,17 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 不正アクセス行為の禁止等に関する法律第二条第二項の識別符号であるかを判断するための、入力された一の符号に関する
 事実。 -/
-@[provision "13_6_4/1/2"]
+@[provision "13_6_4/1/2", term "識別符号" en "identification code (the code input)"]
 structure «不正アクセス行為の禁止等に関する法律第二条第二項の符号の事実» where
   /-- 不正アクセス行為の禁止等に関する法律第二条第二項に規定する識別符号に該当するか（同法は未符号化）。 -/
   «不正アクセス行為の禁止等に関する法律第二条第二項に規定する識別符号に該当する» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_6_4/1/2", term "不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する" en "as prescribed in Article 2(2) of the Act on Prohibition of Unauthorized Computer Access (Act No. 128 of 1999)"] «銀行法施行規則».«不正アクセス行為の禁止等に関する法律第二条第二項の符号の事実».«不正アクセス行為の禁止等に関する法律第二条第二項に規定する識別符号に該当する»
 
 -- PLACEHOLDER 411AC0000000128:2/2 «不正アクセス行為の禁止等に関する法律第二条第二項の識別符号»
 /-- 不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する識別符号（同法は
 未符号化。一つの入力を読む。）。 -/
-@[provision "13_6_4/1/2", term "識別符号" en "identification code" status "external"]
+@[provision "13_6_4/1/2", term "不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する識別符号" en "identification code as prescribed in Article 2(2) of the Act on Prohibition of Unauthorized Computer Access (Act No. 128 of 1999)" status "external"]
 def «不正アクセス行為の禁止等に関する法律第二条第二項の識別符号»
     (s : «不正アクセス行為の禁止等に関する法律第二条第二項の符号の事実») : Prop :=
   s.«不正アクセス行為の禁止等に関する法律第二条第二項に規定する識別符号に該当する» = true
@@ -72,53 +73,15 @@ instance (s : «不正アクセス行為の禁止等に関する法律第二条�
 
 /-! ## 事実 -/
 
-/-- 第二号: 端末装置で顧客が利用する物又は符号に関する事実（カード等であるかの判断に用いる。）。 -/
-@[provision "13_6_4/1/2"]
+/-- 第二号: 端末装置で顧客が利用するカードその他の物又は番号、記号その他の符号に関する事実（カード等であるかの判断に
+用いる。）。 -/
+@[provision "13_6_4/1/2", term "カードその他の物又は番号、記号その他の符号" en "card or other object, or number, mark or other code"]
 structure «第十三条の六の四_利用する物又は符号» where
   /-- それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受ける
-  ことができるカードその他の物又は番号、記号その他の符号であるか。 -/
+  ことができるか。 -/
   «第十三条の六の四_提示し又は引換えに商品等を購入し又は役務の提供を受けることができる» : Bool
   deriving Repr, DecidableEq
-
-/-- 委託する事務に係る業務の別。 -/
-@[provision "13_6_4/1"]
-inductive «第十三条の六の四_業務の別» where
-  /-- 預金の業務。 -/
-  | «預金»
-  /-- 資金の貸付けの業務。引数は、第二号括弧書の、顧客による預金の払出しの請求額が当該預金の残高を超過する場合に当該
-  銀行が極度額の限度内において行う当該超過額に相当する金額の資金の貸付けであるかと、第一号イ括弧書の、当該銀行が
-  受け入れた顧客の預金等又は国債を担保として行う契約であるか。 -/
-  | «資金の貸付け» («第十三条の六の四_預金残高の超過額に相当する極度額内の貸付けである» : Bool)
-      («第十三条の六の四_預金等又は国債を担保として行う契約である» : Bool)
-  /-- その他の業務。 -/
-  | «その他の業務»
-  deriving Repr, DecidableEq
-
-/-- 金銭の受入れか払出しかの別。 -/
-@[provision "13_6_4/1"]
-inductive «第十三条の六の四_受入れ又は払出し» where
-  /-- 金銭の受入れ。 -/
-  | «受入れ»
-  /-- 金銭の払出し。 -/
-  | «払出し»
-  deriving Repr, DecidableEq
-
-/-- 事務を行う方法の別。 -/
-@[provision "13_6_4/1"]
-inductive «第十三条の六の四_事務の方法» where
-  /-- 第一号: 現金自動支払機を用いる。 -/
-  | «現金自動支払機を用いる»
-  /-- 第一号: 現金自動預入払出兼用機を用いる。 -/
-  | «現金自動預入払出兼用機を用いる»
-  /-- 第二号: 当該銀行の使用に係る電子計算機と電気通信回線で接続された端末装置に顧客が物又は符号を利用する。 -/
-  | «端末装置に顧客が利用する» («第十三条の六の四_端末装置に利用する物又は符号» : «第十三条の六の四_利用する物又は符号»)
-  /-- 第二号: 顧客の使用に係る電子機器から電気通信回線を通じて当該銀行の使用に係る電子計算機に情報を送信し、及び
-  符号を入力する。 -/
-  | «電子機器から送信し符号を入力する»
-      («第十三条の六の四_入力する符号» : «不正アクセス行為の禁止等に関する法律第二条第二項の符号の事実»)
-  /-- その他の方法。 -/
-  | «その他の方法»
-  deriving Repr, DecidableEq
+attribute [provision "13_6_4/1/2", term "それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができる" en "by presenting or notifying which, or in exchange for which, goods or rights can be purchased or services received for consideration"] «銀行法施行規則».«第十三条の六の四_利用する物又は符号».«第十三条の六の四_提示し又は引換えに商品等を購入し又は役務の提供を受けることができる»
 
 /-- 第十三条の六の四の判断に必要な、銀行の事務の委託、受託者及び講じている措置に関する事実。委託は法第十二条の二の
 実体、受託者が銀行代理業者であるかは法第二条第十五項による。 -/
@@ -126,12 +89,27 @@ inductive «第十三条の六の四_事務の方法» where
 structure «第十三条の六の四の事実» extends «銀行法».«第十二条の二の事実», «銀行法».«銀行代理業の事実» where
   /-- 柱書括弧書: その委託が銀行代理業に係る業務として委託するものであるか。 -/
   «第十三条の六の四_銀行代理業に係る業務として委託する» : Ref «第十二条の二の業務の委託» → Bool
-  /-- 柱書: その委託に係る事務に係る業務（預金、資金の貸付け又はその他）。 -/
-  «第十三条の六の四_事務に係る業務» : Ref «第十二条の二の業務の委託» → «第十三条の六の四_業務の別»
-  /-- 柱書: その委託に係る事務が金銭の受入れに関するものか払出しに関するものか。 -/
-  «第十三条の六の四_受入れ又は払出しの別» : Ref «第十二条の二の業務の委託» → «第十三条の六の四_受入れ又は払出し»
-  /-- 各号: その委託に係る事務を行う方法。 -/
-  «第十三条の六の四_事務を行う方法» : Ref «第十二条の二の業務の委託» → «第十三条の六の四_事務の方法»
+  /-- 柱書: その委託が、預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託するもの
+  であるか。 -/
+  «第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する» :
+    Ref «第十二条の二の業務の委託» → Bool
+  /-- 第一号: その委託に係る事務が、現金自動支払機又は現金自動預入払出兼用機を用いて行うものであるか。 -/
+  «第十三条の六の四_現金自動支払機又は現金自動預入払出兼用機を用いて行う» : Ref «第十二条の二の業務の委託» → Bool
+  /-- 第一号イ括弧書: その委託が、資金の貸付け（当該銀行が受け入れた顧客の預金等又は国債を担保として行う契約を
+  除く。）の業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託するものであるか。 -/
+  «第十三条の六の四_担保付きでない資金の貸付けの業務に係る事務を第三者に委託する» : Ref «第十二条の二の業務の委託» → Bool
+  /-- 第二号: その委託に係る事務で、当該銀行の使用に係る電子計算機と電気通信回線で接続された端末装置に顧客が
+  利用する物又は符号（その方法によらないときは `none`）。 -/
+  «第十三条の六の四_端末装置に顧客が利用する物又は符号» :
+    Ref «第十二条の二の業務の委託» → Option «第十三条の六の四_利用する物又は符号»
+  /-- 第二号: その委託に係る事務で、顧客の使用に係る電子機器から電気通信回線を通じて当該銀行の使用に係る電子計算機に
+  情報を送信し、及び入力する符号（その方法によらないときは `none`）。 -/
+  «第十三条の六の四_電子機器から情報を送信し入力する符号» :
+    Ref «第十二条の二の業務の委託» → Option «不正アクセス行為の禁止等に関する法律第二条第二項の符号の事実»
+  /-- 第二号: その委託に係る事務が、預金又は資金の貸付け（顧客による預金の払出しの請求額が当該預金の残高を超過する
+  場合に当該銀行が極度額の限度内において行う当該超過額に相当する金額の資金の貸付けに限る。）の業務に係る金銭の
+  払出しであるか。 -/
+  «第十三条の六の四_預金又は超過額の資金の貸付けの業務に係る金銭の払出し» : Ref «第十二条の二の業務の委託» → Bool
   /-- 第一号イ: その者が、現金自動支払機又は現金自動預入払出兼用機の管理業務に経験を有するものとして金融庁長官が
   別に定める者に該当するか（金融庁長官の定めによる。）。 -/
   «第十三条の六の四_管理業務に経験を有するものとして金融庁長官が別に定める者に該当する» : Ref «民法».«人» → Bool
@@ -176,34 +154,30 @@ structure «第十三条の六の四の事実» extends «銀行法».«第十�
   いるか。 -/
   «第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている» :
     («銀行» : Ref «民法».«人») → («委託» : Ref «第十二条の二の業務の委託») → Bool
-attribute [provision "13_6_4/1", term "銀行代理業に係る業務として委託する" en "entrusts the affairs to a bank agent as bank agency business"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_銀行代理業に係る業務として委託する»
-attribute [provision "13_6_4/1", term "事務に係る業務" paraphrase "預金又は資金の貸付けの業務" en "business to which the affairs pertain"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_事務に係る業務»
-attribute [provision "13_6_4/1", term "受入れ又は払出しの別" paraphrase "金銭の受入れ又は払出し" en "whether the affairs concern receipt or payment of money"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_受入れ又は払出しの別»
-attribute [provision "13_6_4/1/1", term "事務を行う方法" paraphrase "現金自動支払機又は現金自動預入払出兼用機を用いて" en "method of performing the affairs"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_事務を行う方法»
-attribute [provision "13_6_4/1/1/1", term "金融庁長官が別に定める者に委託するための措置を講じている" paraphrase "に委託するための措置" en "has taken measures to entrust the affairs to a person specified by the Commissioner"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第一号イ_委託するための措置を講じている»
-attribute [provision "13_6_4/1/2/4", term "役割の分担の明確化を図るための措置を講じている" paraphrase "それぞれの役割の分担の明確化を図るための措置" en "has taken measures to clarify the respective roles of the bank and the outsourcee"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ニ_役割の分担の明確化を図るための措置を講じている»
-attribute [provision "13_6_4/1/2/5", term "事務の正確性を確保するための措置を講じている" paraphrase "事務の正確性を確保するための措置" en "has taken measures to ensure the accuracy of the withdrawal affairs"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ホ_事務の正確性を確保するための措置を講じている»
-attribute [provision "13_6_4/1/2/6", term "損失の分担の明確化を図るための措置を講じている" paraphrase "当該損失の分担の明確化を図るための措置" en "has taken measures to clarify how losses from unauthorized operation are shared among the bank, the outsourcee and customers"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ヘ_損失の分担の明確化を図るための措置を講じている»
-attribute [provision "13_6_4/1/2/7", term "払出しの上限額の設定及び当該上限額を超えることを防止するための措置を講じている" paraphrase "払出しの上限額の設定及び当該上限額を超えることを防止するための措置" en "has set a withdrawal limit and taken measures to prevent it from being exceeded"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている»
+attribute [provision "13_6_4/1", term "銀行代理業に係る業務として委託する" en "entrusts the affairs as bank agency business"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_銀行代理業に係る業務として委託する»
+attribute [provision "13_6_4/1", term "預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する" en "entrusts to a third party affairs concerning the receipt or payment of money pertaining to the business of deposits or of loans of funds"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する»
+attribute [provision "13_6_4/1/1", term "現金自動支払機又は現金自動預入払出兼用機を用いて" en "using cash dispensers or automated teller machines"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_現金自動支払機又は現金自動預入払出兼用機を用いて行う»
+attribute [provision "13_6_4/1/1/1", term "資金の貸付け（当該銀行が受け入れた顧客の預金等又は国債を担保として行う契約を除く。）の業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する" en "entrusts to a third party affairs concerning the receipt or payment of money pertaining to the business of loans of funds (excluding contracts secured by customer deposits, etc. received by the bank or by government bonds)"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_担保付きでない資金の貸付けの業務に係る事務を第三者に委託する»
+attribute [provision "13_6_4/1/2", term "当該銀行の使用に係る電子計算機と電気通信回線で接続された端末装置に顧客がカード等（それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができるカードその他の物又は番号、記号その他の符号をいう。ヘにおいて同じ。）を利用し" en "the customer uses a card, etc. at a terminal connected by telecommunications line to the computer used by the bank"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_端末装置に顧客が利用する物又は符号»
+attribute [provision "13_6_4/1/2", term "顧客の使用に係る電子機器から電気通信回線を通じて当該銀行の使用に係る電子計算機に情報を送信し、及び不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する識別符号を入力する" en "transmits information from the customer's electronic device through a telecommunications line to the computer used by the bank and inputs an identification code"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_電子機器から情報を送信し入力する符号»
+attribute [provision "13_6_4/1/2", term "預金又は資金の貸付け（顧客による預金の払出しの請求額が当該預金の残高を超過する場合に当該銀行が極度額の限度内において行う当該超過額に相当する金額の資金の貸付けに限る。以下この号において同じ。）の業務に係る金銭の払出し" en "payment of money pertaining to the business of deposits or of loans of funds (limited to overdraft loans within a credit limit)"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_預金又は超過額の資金の貸付けの業務に係る金銭の払出し»
+attribute [provision "13_6_4/1/1/1", term "管理業務に経験を有するものとして金融庁長官が別に定める者" en "person specified by the Commissioner as experienced in managing ATMs"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_管理業務に経験を有するものとして金融庁長官が別に定める者に該当する»
+attribute [provision "13_6_4/1/1/1", term "金融庁長官が別に定める業務を主たる業務とする者" en "person whose main business is one specified by the Commissioner"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四_金融庁長官が別に定める業務を主たる業務とする者に該当する»
+attribute [provision "13_6_4/1/1/1", term "委託するための措置" en "has taken measures for entrusting the affairs to such a person"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第一号イ_委託するための措置を講じている»
+attribute [provision "13_6_4/1/1/2", term "顧客に関する情報が漏えいしないための的確な措置" en "has taken proper measures against leakage of customer information"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第一号ロ_情報が漏えいしないための的確な措置を講じている»
+attribute [provision "13_6_4/1/1/3", term "顧客が当該銀行と当該現金自動支払機等受払事務の委託を受けた者その他の者を誤認することを防止するための適切な措置" en "has taken appropriate measures to prevent customers from confusing the bank with the outsourcee of the ATM services or others"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第一号ハ_誤認を防止するための適切な措置を講じている»
+attribute [provision "13_6_4/1/2/1", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務に支障を及ぼすことがないよう的確、公正かつ効率的に遂行することができる能力を有する者に当該事務を委託するための措置" en "has taken measures to entrust the withdrawal affairs to a person able to perform them properly, fairly and efficiently so as not to hinder them"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号イ_能力を有する者に委託するための措置を講じている»
+attribute [provision "13_6_4/1/2/2", term "顧客に関する情報が漏えいしないための的確な措置" en "has taken proper measures against leakage of customer information"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ロ_情報が漏えいしないための的確な措置を講じている»
+attribute [provision "13_6_4/1/2/3", term "顧客が当該銀行と当該預金又は資金の貸付けの業務に係る金銭の払出しに関する事務の委託を受けた者（ニ及びヘにおいて「受託者」という。）その他の者を誤認することを防止するための適切な措置" en "has taken appropriate measures to prevent customers from confusing the bank with the outsourcee of the withdrawal affairs (the trustee) or others"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ハ_誤認を防止するための適切な措置を講じている»
+attribute [provision "13_6_4/1/2/4", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務を委託した場合の当該事務の実施に関し、受託者との間で、それぞれの役割の分担の明確化を図るための措置" en "has taken measures to clarify, with the trustee, the respective roles in performing the entrusted withdrawal affairs"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ニ_役割の分担の明確化を図るための措置を講じている»
+attribute [provision "13_6_4/1/2/5", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務の正確性を確保するための措置" en "has taken measures to ensure the accuracy of the withdrawal affairs"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ホ_事務の正確性を確保するための措置を講じている»
+attribute [provision "13_6_4/1/2/6", term "カード等の処理に係る電子計算機及び端末装置又は顧客が送信する情報の処理に係る電子計算機及び電子機器が正当な権限を有しない者によつて作動させられたことにより顧客に損失が発生した場合において、銀行、受託者及び顧客の間での当該損失の分担の明確化を図るための措置" en "has taken measures to clarify how losses to customers from operation of the systems by unauthorized persons are shared among the bank, the trustee and customers"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ヘ_損失の分担の明確化を図るための措置を講じている»
+attribute [provision "13_6_4/1/2/7", term "預金又は資金の貸付けの業務に係る金銭の払出しの上限額の設定及び当該上限額を超えることを防止するための措置" en "has set a withdrawal limit and taken measures to prevent it from being exceeded"] «銀行法施行規則».«第十三条の六の四の事実».«第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている»
 
 /-! ## 柱書 -/
 
-/-- 第一項: 委託する事務が、預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務である。 -/
-@[provision "13_6_4/1"]
-def «第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務»
-    (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») : Prop :=
-  match w.«第十三条の六の四_事務に係る業務» k with
-  | .«預金» => True
-  | .«資金の貸付け» _ _ => True
-  | .«その他の業務» => False
-
-instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
-    Decidable («第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務» w k) := by
-  unfold «第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務»
-  split <;> infer_instance
-
 /-- 第一項括弧書: 銀行代理業者に銀行代理業に係る業務として委託する場合（委託を受けた者が銀行代理業者である。）。 -/
-@[provision "13_6_4/1"]
+@[provision "13_6_4/1", term "銀行代理業者に銀行代理業に係る業務として委託する場合" en "where the affairs are entrusted to a bank agent as bank agency business"]
 def «第十三条の六の四_銀行代理業者に銀行代理業に係る業務として委託する場合» (w : «第十三条の六の四の事実»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» (w.«第十二条の二_委託を受ける者» k) ∧
@@ -215,10 +189,10 @@ instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の�
 
 /-- 第一項: 預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合（銀行代理業者に
 銀行代理業に係る業務として委託する場合を除く。）。 -/
-@[provision "13_6_4/1"]
+@[provision "13_6_4/1", term "預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合（銀行代理業者に銀行代理業に係る業務として委託する場合を除く。）" en "where affairs concerning the receipt or payment of money pertaining to the business of deposits or of loans of funds are entrusted to a third party (except where entrusted to a bank agent as bank agency business)"]
 def «第十三条の六の四_受払事務を第三者に委託する場合» (w : «第十三条の六の四の事実»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
-  «第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務» w k ∧
+  w.«第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する» k = true ∧
   ¬ «第十三条の六の四_銀行代理業者に銀行代理業に係る業務として委託する場合» w k
 
 instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
@@ -229,12 +203,12 @@ instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の�
 
 /-- 第一号: 「現金自動支払機等受払事務」とは、現金自動支払機又は現金自動預入払出兼用機を用いて預金又は資金の貸付けの
 業務に係る金銭の受入れ又は払出しに関する事務を行うものをいう。 -/
-@[provision "13_6_4/1/1", term "現金自動支払機等受払事務"
-    en "receipt and payment services using automated teller machines, etc."]
+@[provision "13_6_4/1/1", term "現金自動支払機又は現金自動預入払出兼用機を用いて預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務（以下この条において「現金自動支払機等受払事務」という。）"
+    en "affairs concerning the receipt or payment of money pertaining to the business of deposits or of loans of funds using cash dispensers or automated teller machines (receipt and payment services using automated teller machines, etc.)"]
 def «第十三条の六の四_現金自動支払機等受払事務» (w : «第十三条の六の四の事実»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
-  «第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務» w k ∧
-  w.«第十三条の六の四_事務を行う方法» k ∈ [.«現金自動支払機を用いる», .«現金自動預入払出兼用機を用いる»]
+  w.«第十三条の六の四_預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する» k = true ∧
+  w.«第十三条の六の四_現金自動支払機又は現金自動預入払出兼用機を用いて行う» k = true
 
 instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
     Decidable («第十三条の六の四_現金自動支払機等受払事務» w k) := by
@@ -262,27 +236,14 @@ instance (w : «第十三条の六の四の事実») (p : Ref «民法».«人»
     Decidable («第十三条の六の四第一項第一号イ_別に定める業務を主たる業務とする者» w p) := by
   unfold «第十三条の六の四第一項第一号イ_別に定める業務を主たる業務とする者»; infer_instance
 
-/-- 第一号イ括弧書: 資金の貸付け（当該銀行が受け入れた顧客の預金等又は国債を担保として行う契約を除く。）の業務に係る
-金銭の受入れ又は払出しに関する事務を第三者に委託する場合。 -/
-@[provision "13_6_4/1/1/1"]
-def «第十三条の六の四第一項第一号イ_担保付きでない資金の貸付けの事務の委託» (w : «第十三条の六の四の事実»)
-    (k : Ref «第十二条の二の業務の委託») : Prop :=
-  match w.«第十三条の六の四_事務に係る業務» k with
-  | .«資金の貸付け» _ c => c = false
-  | _ => False
-
-instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
-    Decidable («第十三条の六の四第一項第一号イ_担保付きでない資金の貸付けの事務の委託» w k) := by
-  unfold «第十三条の六の四第一項第一号イ_担保付きでない資金の貸付けの事務の委託»; split <;> infer_instance
-
 /-- 第一号イ: 現金自動支払機等受払事務に支障を及ぼすことがないよう、金融庁長官が別に定める者（担保付きでない資金の
 貸付けの事務を委託する場合には、金融庁長官が別に定める業務を主たる業務とする者を除く。）に委託するための措置。
 委託を受けた者がその者に当たり、銀行が委託するための措置を講じている。 -/
-@[provision "13_6_4/1/1/1"]
+@[provision "13_6_4/1/1/1", term "現金自動支払機等受払事務に支障を及ぼすことがないよう現金自動支払機又は現金自動預入払出兼用機の管理業務に経験を有するものとして金融庁長官が別に定める者（資金の貸付け（当該銀行が受け入れた顧客の預金等又は国債を担保として行う契約を除く。）の業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合には、金融庁長官が別に定める業務を主たる業務とする者を除く。）に委託するための措置" en "measures to entrust the ATM services, so as not to hinder them, to a person specified by the Commissioner as experienced in managing ATMs (excluding, for unsecured loan affairs, a person whose main business is one specified by the Commissioner)"]
 def «第十三条の六の四第一項第一号イの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の四第一項第一号イ_金融庁長官が別に定める者» w (w.«第十二条の二_委託を受ける者» k) ∧
-  («第十三条の六の四第一項第一号イ_担保付きでない資金の貸付けの事務の委託» w k →
+  (w.«第十三条の六の四_担保付きでない資金の貸付けの業務に係る事務を第三者に委託する» k = true →
     ¬ «第十三条の六の四第一項第一号イ_別に定める業務を主たる業務とする者» w (w.«第十二条の二_委託を受ける者» k)) ∧
   w.«第十三条の六の四第一項第一号イ_委託するための措置を講じている» «銀行» k = true
 
@@ -291,7 +252,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第一号イの措置»; infer_instance
 
 /-- 第一号ロ: 顧客に関する情報が漏えいしないための的確な措置（「的確な」は判断を要する。）。 -/
-@[provision "13_6_4/1/1/2", term "顧客に関する情報が漏えいしないための的確な措置" context "現金自動支払機等受払事務" en "proper measures against leakage of customer information (ATM services)" status "open"]
+@[provision "13_6_4/1/1/2", term "顧客に関する情報が漏えいしないための的確な措置" en "proper measures against leakage of customer information" status "open"]
 def «第十三条の六の四第一項第一号ロの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第一号ロ_情報が漏えいしないための的確な措置を講じている» «銀行» k = true
@@ -302,7 +263,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 
 /-- 第一号ハ: 顧客が当該銀行と当該現金自動支払機等受払事務の委託を受けた者その他の者を誤認することを防止するための
 適切な措置（「適切な」は判断を要する。）。 -/
-@[provision "13_6_4/1/1/3", term "誤認することを防止するための適切な措置" context "現金自動支払機等受払事務" en "appropriate measures against customer confusion (ATM services)" status "open"]
+@[provision "13_6_4/1/1/3", term "顧客が当該銀行と当該現金自動支払機等受払事務の委託を受けた者その他の者を誤認することを防止するための適切な措置" en "appropriate measures to prevent customers from confusing the bank with the outsourcee of the ATM services or others" status "open"]
 def «第十三条の六の四第一項第一号ハの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第一号ハ_誤認を防止するための適切な措置を講じている» «銀行» k = true
@@ -312,7 +273,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第一号ハの措置»; infer_instance
 
 /-- 第一号: 現金自動支払機等受払事務を行う場合における次に掲げる全ての措置（イ〜ハ）を講じている。 -/
-@[provision "13_6_4/1/1"]
+@[provision "13_6_4/1/1", term "現金自動支払機又は現金自動預入払出兼用機を用いて預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務（以下この条において「現金自動支払機等受払事務」という。）を行う場合における次に掲げる全ての措置" en "all the following measures where ATM services are performed"]
 def «第十三条の六の四第一項第一号の措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の四_現金自動支払機等受払事務» w k ∧
@@ -328,7 +289,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 
 /-- 第二号括弧書: 「カード等」とは、それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は
 有償で役務の提供を受けることができるカードその他の物又は番号、記号その他の符号をいう。 -/
-@[provision "13_6_4/1/2", term "カード等" en "card, etc."]
+@[provision "13_6_4/1/2", term "カード等（それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができるカードその他の物又は番号、記号その他の符号をいう。ヘにおいて同じ。）" en "card, etc. (a card or other object, or number, mark or other code, by presenting or notifying which, or in exchange for which, goods or rights can be purchased or services received for consideration)"]
 def «第十三条の六の四_カード等» (c : «第十三条の六の四_利用する物又は符号») : Prop :=
   c.«第十三条の六の四_提示し又は引換えに商品等を購入し又は役務の提供を受けることができる» = true
 
@@ -336,57 +297,24 @@ instance (c : «第十三条の六の四_利用する物又は符号») : Decida
   unfold «第十三条の六の四_カード等»; infer_instance
 
 /-- 第二号: 端末装置に顧客がカード等を利用し、又は顧客の使用に係る電子機器から情報を送信し、及び識別符号を入力する
-方法による。 -/
-@[provision "13_6_4/1/2"]
-def «第十三条の六の四第一項第二号_カード等又は識別符号による方法» (w : «第十三条の六の四の事実»)
-    (k : Ref «第十二条の二の業務の委託») : Prop :=
-  match w.«第十三条の六の四_事務を行う方法» k with
-  | .«端末装置に顧客が利用する» c => «第十三条の六の四_カード等» c
-  | .«電子機器から送信し符号を入力する» s => «不正アクセス行為の禁止等に関する法律第二条第二項の識別符号» s
-  | _ => False
-
-instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
-    Decidable («第十三条の六の四第一項第二号_カード等又は識別符号による方法» w k) := by
-  unfold «第十三条の六の四第一項第二号_カード等又は識別符号による方法»; split <;> infer_instance
-
-/-- 第二号: 預金又は資金の貸付け（顧客による預金の払出しの請求額が当該預金の残高を超過する場合に当該銀行が極度額の
-限度内において行う当該超過額に相当する金額の資金の貸付けに限る。）の業務である。 -/
-@[provision "13_6_4/1/2"]
-def «第十三条の六の四第一項第二号_預金又は超過額の資金の貸付けの業務» (w : «第十三条の六の四の事実»)
-    (k : Ref «第十二条の二の業務の委託») : Prop :=
-  match w.«第十三条の六の四_事務に係る業務» k with
-  | .«預金» => True
-  | .«資金の貸付け» o _ => o = true
-  | .«その他の業務» => False
-
-instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
-    Decidable («第十三条の六の四第一項第二号_預金又は超過額の資金の貸付けの業務» w k) := by
-  unfold «第十三条の六の四第一項第二号_預金又は超過額の資金の貸付けの業務»; split <;> infer_instance
-
-/-- 第二号: カード等の利用又は電子機器からの送信及び識別符号の入力により預金又は資金の貸付けの業務に係る金銭の払出し
-（現金自動支払機等受払事務に該当するものを除く。）を行う場合。 -/
-@[provision "13_6_4/1/2"]
+ことにより、預金又は資金の貸付け（超過額の貸付けに限る。）の業務に係る金銭の払出し（現金自動支払機等受払事務に該当
+するものを除く。）を行う場合。 -/
+@[provision "13_6_4/1/2", term "当該銀行の使用に係る電子計算機と電気通信回線で接続された端末装置に顧客がカード等（それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができるカードその他の物又は番号、記号その他の符号をいう。ヘにおいて同じ。）を利用し、又は顧客の使用に係る電子機器から電気通信回線を通じて当該銀行の使用に係る電子計算機に情報を送信し、及び不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する識別符号を入力することにより預金又は資金の貸付け（顧客による預金の払出しの請求額が当該預金の残高を超過する場合に当該銀行が極度額の限度内において行う当該超過額に相当する金額の資金の貸付けに限る。以下この号において同じ。）の業務に係る金銭の払出し（現金自動支払機等受払事務に該当するものを除く。）を行う場合" en "where payment of money pertaining to the business of deposits or overdraft loans (other than ATM services) is made by the customer using a card, etc. at a terminal, or by transmitting information from an electronic device and inputting an identification code"]
 def «第十三条の六の四第一項第二号の払出しを行う場合» (w : «第十三条の六の四の事実»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
-  w.«第十三条の六の四_受入れ又は払出しの別» k = .«払出し» ∧
-  «第十三条の六の四第一項第二号_預金又は超過額の資金の貸付けの業務» w k ∧
-  «第十三条の六の四第一項第二号_カード等又は識別符号による方法» w k ∧
+  ((∃ c ∈ (w.«第十三条の六の四_端末装置に顧客が利用する物又は符号» k).toList, «第十三条の六の四_カード等» c) ∨
+    (∃ s ∈ (w.«第十三条の六の四_電子機器から情報を送信し入力する符号» k).toList,
+      «不正アクセス行為の禁止等に関する法律第二条第二項の識別符号» s)) ∧
+  w.«第十三条の六の四_預金又は超過額の資金の貸付けの業務に係る金銭の払出し» k = true ∧
   ¬ «第十三条の六の四_現金自動支払機等受払事務» w k
 
 instance (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
     Decidable («第十三条の六の四第一項第二号の払出しを行う場合» w k) := by
   unfold «第十三条の六の四第一項第二号の払出しを行う場合»; infer_instance
 
-/-- 第二号ハ: 「受託者」とは、預金又は資金の貸付けの業務に係る金銭の払出しに関する事務の委託を受けた者をいう（ニ及び
-ヘにおいて同じ。）。 -/
-@[provision "13_6_4/1/2/3", term "受託者" en "outsourcee"]
-def «第十三条の六の四第一項第二号_受託者» (w : «第十三条の六の四の事実») (k : Ref «第十二条の二の業務の委託») :
-    Ref «民法».«人» :=
-  w.«第十二条の二_委託を受ける者» k
-
 /-- 第二号イ: 払出しに関する事務に支障を及ぼすことがないよう的確、公正かつ効率的に遂行することができる能力を有する者に
 当該事務を委託するための措置（能力の有無は判断を要する。）。 -/
-@[provision "13_6_4/1/2/1", term "的確、公正かつ効率的に遂行することができる能力を有する者に当該事務を委託するための措置" en "outsourcing to a person capable of performing withdrawal services properly" status "open"]
+@[provision "13_6_4/1/2/1", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務に支障を及ぼすことがないよう的確、公正かつ効率的に遂行することができる能力を有する者に当該事務を委託するための措置" en "measures to entrust the withdrawal affairs to a person able to perform them properly, fairly and efficiently so as not to hinder them" status "open"]
 def «第十三条の六の四第一項第二号イの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号イ_能力を有する者に委託するための措置を講じている» «銀行» k = true
@@ -396,7 +324,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第二号イの措置»; infer_instance
 
 /-- 第二号ロ: 顧客に関する情報が漏えいしないための的確な措置（「的確な」は判断を要する。）。 -/
-@[provision "13_6_4/1/2/2", term "顧客に関する情報が漏えいしないための的確な措置" context "金銭の払出し" en "proper measures against leakage of customer information (withdrawal services)" status "open"]
+@[provision "13_6_4/1/2/2", term "顧客に関する情報が漏えいしないための的確な措置" en "proper measures against leakage of customer information" status "open"]
 def «第十三条の六の四第一項第二号ロの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ロ_情報が漏えいしないための的確な措置を講じている» «銀行» k = true
@@ -405,8 +333,9 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
     Decidable («第十三条の六の四第一項第二号ロの措置» w b k) := by
   unfold «第十三条の六の四第一項第二号ロの措置»; infer_instance
 
-/-- 第二号ハ: 顧客が当該銀行と受託者その他の者を誤認することを防止するための適切な措置（「適切な」は判断を要する。）。 -/
-@[provision "13_6_4/1/2/3", term "誤認することを防止するための適切な措置" context "金銭の払出し" en "appropriate measures against customer confusion (withdrawal services)" status "open"]
+/-- 第二号ハ: 顧客が当該銀行と受託者その他の者を誤認することを防止するための適切な措置（「適切な」は判断を要する。
+「受託者」は払出しに関する事務の委託を受けた者（ニ及びヘにおいて同じ。）。）。 -/
+@[provision "13_6_4/1/2/3", term "顧客が当該銀行と当該預金又は資金の貸付けの業務に係る金銭の払出しに関する事務の委託を受けた者（ニ及びヘにおいて「受託者」という。）その他の者を誤認することを防止するための適切な措置" en "appropriate measures to prevent customers from confusing the bank with the outsourcee of the withdrawal affairs (the trustee) or others" status "open"]
 def «第十三条の六の四第一項第二号ハの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ハ_誤認を防止するための適切な措置を講じている» «銀行» k = true
@@ -417,7 +346,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 
 /-- 第二号ニ: 払出しに関する事務を委託した場合の当該事務の実施に関し、受託者との間で、それぞれの役割の分担の明確化を
 図るための措置。 -/
-@[provision "13_6_4/1/2/4"]
+@[provision "13_6_4/1/2/4", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務を委託した場合の当該事務の実施に関し、受託者との間で、それぞれの役割の分担の明確化を図るための措置" en "measures to clarify, with the trustee, the respective roles in performing the entrusted withdrawal affairs"]
 def «第十三条の六の四第一項第二号ニの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ニ_役割の分担の明確化を図るための措置を講じている» «銀行» k = true
@@ -427,7 +356,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第二号ニの措置»; infer_instance
 
 /-- 第二号ホ: 払出しに関する事務の正確性を確保するための措置。 -/
-@[provision "13_6_4/1/2/5"]
+@[provision "13_6_4/1/2/5", term "預金又は資金の貸付けの業務に係る金銭の払出しに関する事務の正確性を確保するための措置" en "measures to ensure the accuracy of the withdrawal affairs"]
 def «第十三条の六の四第一項第二号ホの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ホ_事務の正確性を確保するための措置を講じている» «銀行» k = true
@@ -439,7 +368,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 /-- 第二号ヘ: カード等の処理に係る電子計算機及び端末装置又は顧客が送信する情報の処理に係る電子計算機及び電子機器が
 正当な権限を有しない者によつて作動させられたことにより顧客に損失が発生した場合において、銀行、受託者及び顧客の間での
 当該損失の分担の明確化を図るための措置。 -/
-@[provision "13_6_4/1/2/6"]
+@[provision "13_6_4/1/2/6", term "カード等の処理に係る電子計算機及び端末装置又は顧客が送信する情報の処理に係る電子計算機及び電子機器が正当な権限を有しない者によつて作動させられたことにより顧客に損失が発生した場合において、銀行、受託者及び顧客の間での当該損失の分担の明確化を図るための措置" en "measures to clarify how losses to customers from operation of the systems by unauthorized persons are shared among the bank, the trustee and customers"]
 def «第十三条の六の四第一項第二号ヘの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ヘ_損失の分担の明確化を図るための措置を講じている» «銀行» k = true
@@ -449,7 +378,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第二号ヘの措置»; infer_instance
 
 /-- 第二号ト: 払出しの上限額の設定及び当該上限額を超えることを防止するための措置。 -/
-@[provision "13_6_4/1/2/7"]
+@[provision "13_6_4/1/2/7", term "預金又は資金の貸付けの業務に係る金銭の払出しの上限額の設定及び当該上限額を超えることを防止するための措置" en "setting of a withdrawal limit and measures to prevent it from being exceeded"]
 def «第十三条の六の四第一項第二号トの措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の四第一項第二号ト_上限額の設定及び超過防止の措置を講じている» «銀行» k = true
@@ -459,7 +388,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の四第一項第二号トの措置»; infer_instance
 
 /-- 第二号: 端末装置又は電子機器による払出しを行う場合における次に掲げる全ての措置（イ〜ト）を講じている。 -/
-@[provision "13_6_4/1/2"]
+@[provision "13_6_4/1/2", term "当該銀行の使用に係る電子計算機と電気通信回線で接続された端末装置に顧客がカード等（それを提示し若しくは通知して、又はそれと引換えに、商品若しくは権利を購入し、又は有償で役務の提供を受けることができるカードその他の物又は番号、記号その他の符号をいう。ヘにおいて同じ。）を利用し、又は顧客の使用に係る電子機器から電気通信回線を通じて当該銀行の使用に係る電子計算機に情報を送信し、及び不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第二項に規定する識別符号を入力することにより預金又は資金の貸付け（顧客による預金の払出しの請求額が当該預金の残高を超過する場合に当該銀行が極度額の限度内において行う当該超過額に相当する金額の資金の貸付けに限る。以下この号において同じ。）の業務に係る金銭の払出し（現金自動支払機等受払事務に該当するものを除く。）を行う場合における次に掲げる全ての措置" en "all the following measures where withdrawals are made by card at a terminal or by electronic device with an identification code"]
 def «第十三条の六の四第一項第二号の措置» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の四第一項第二号の払出しを行う場合» w k ∧
@@ -478,7 +407,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 /-! ## 義務 -/
 
 /-- 第一項: 次の各号のいずれかの措置を講じている（措置を講ずる者の地位を問わない内容）。 -/
-@[provision "13_6_4/1", defines part «銀行法».«第十二条の二第二項の委託業務の的確な遂行»]
+@[provision "13_6_4/1", term "次の各号のいずれかの措置" en "any of the measures in the following items", defines part «銀行法».«第十二条の二第二項の委託業務の的確な遂行»]
 def «第十三条の六の四第一項の措置を講じている» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の四第一項第一号の措置» w «銀行» k ∨ «第十三条の六の四第一項第二号の措置» w «銀行» k
@@ -490,7 +419,7 @@ instance (w : «第十三条の六の四の事実») (b : Ref «民法».«人»
 /-- 第一項: 銀行は、預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合（銀行
 代理業者に銀行代理業に係る業務として委託する場合を除く。）には、次の各号のいずれかの措置を講じなければならない（期限の
 定めのない継続的な義務。銀行がその委託について負い、特定の者に対して負うものではない。）。 -/
-@[provision "13_6_4/1", term "次の各号のいずれかの措置を講じなければならない" en "measures for outsourcing deposit receipt and payment services"]
+@[provision "13_6_4/1", term "銀行は、預金又は資金の貸付けの業務に係る金銭の受入れ又は払出しに関する事務を第三者に委託する場合（銀行代理業者に銀行代理業に係る業務として委託する場合を除く。）には、次の各号のいずれかの措置を講じなければならない" en "a bank entrusting to a third party affairs concerning the receipt or payment of money pertaining to the business of deposits or of loans of funds (except to a bank agent as bank agency business) must take any of the measures in the following items"]
 def «第十三条の六の四第一項の措置義務» (w : «第十三条の六の四の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ k ∈ w.«第十二条の二_その業務の委託» «銀行» ∧

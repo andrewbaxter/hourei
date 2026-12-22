@@ -47,7 +47,8 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 経済産業大臣が登録包括信用購入あつせん業者に対してする一の改善命令。 -/
-@[provision "34/1", entity]
+@[provision "34/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずる"
+    en "order to take measures necessary to improve the operation of the comprehensive credit purchase intermediation business", entity]
 structure «第三十四条の命令» where
   deriving Repr, DecidableEq
 
@@ -65,9 +66,10 @@ structure «第三十四条の事実» extends «第三十条の五の四の事�
   «第三十四条_業務の運営を改善するため必要な措置である» : Ref «第三十四条の命令» → Bool
   /-- 命令がその必要の限度においてされるものであるか（判断を要する。）。 -/
   «第三十四条_必要の限度におけるものである» : Ref «第三十四条の命令» → Bool
-attribute [provision "34/1", term "命令をする日" context "改善命令（登録包括信用購入あつせん業者）" paraphrase "必要な措置をとるべきことを命ずる" en "date of the order"] «割賦販売法».«第三十四条の事実».«第三十四条_命令をする日»
-attribute [provision "34/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置である" paraphrase "包括信用購入あつせんに係る業務の運営を改善するため必要な措置" en "is a measure necessary to improve the operation of the comprehensive credit purchase intermediation business"] «割賦販売法».«第三十四条の事実».«第三十四条_業務の運営を改善するため必要な措置である»
-attribute [provision "34/1", term "その必要の限度におけるものである" paraphrase "その必要の限度において" en "is within the limit of necessity"] «割賦販売法».«第三十四条の事実».«第三十四条_必要の限度におけるものである»
+attribute [provision "34/1", term "第三十条の二第一項本文に規定する調査に係る部分を除く" en "excluding the part relating to the investigation prescribed in the main clause of Article 30-2(1)" status "delegated"] «割賦販売法».«第三十四条の事実».«第三十四条_調査に係る部分を除いた体制が整備されていると認められる»
+attribute [provision "34/1", term "命ずる" en "order (recorded by the date it is given)"] «割賦販売法».«第三十四条の事実».«第三十四条_命令をする日»
+attribute [provision "34/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置" en "measures necessary to improve the operation of the comprehensive credit purchase intermediation business" status "open"] «割賦販売法».«第三十四条の事実».«第三十四条_業務の運営を改善するため必要な措置である»
+attribute [provision "34/1", term "その必要の限度において" en "to the extent necessary" status "open"] «割賦販売法».«第三十四条の事実».«第三十四条_必要の限度におけるものである»
 
 namespace «第三十四条»
 
@@ -75,14 +77,13 @@ namespace «第三十四条»
 
 /-- 第一項: 登録包括信用購入あつせん業者に業務の運営の改善のため必要な措置をとるべきことを命ずる経済産業大臣の
 権限。 -/
-@[provision "34/1", term "改善命令の権限" context "登録包括信用購入あつせん業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a registered comprehensive credit purchase intermediary to take improvement measures"]
+@[provision "34/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    en "may order the taking of measures necessary to improve the operation of the comprehensive credit purchase intermediation business"]
 def «第三十四条の命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十四条の命令"
 
 /-- 括弧書: 第三十三条の二第一項第十一号の体制のうち、第三十条の二第一項本文に規定する調査に係る部分を除いたもの
 が整備されていると認められる（経済産業省令で定める体制。委任事項。）。 -/
-@[provision "34/1", term "第三十条の二第一項本文に規定する調査に係る部分を除いた体制" context "認定包括信用購入あつせん業者" paraphrase "第三十条の二第一項本文に規定する調査に係る部分を除く" en "systems excluding the part relating to the investigation under Article 30-2(1) (certified intermediary)" status "delegated"]
+@[provision "34/1", term "第三十条の二第一項本文に規定する調査に係る部分を除く" en "excluding the part relating to the investigation prescribed in the main clause of Article 30-2(1)" status "delegated"]
 def «調査に係る部分を除いた体制が整備されている» (w : «第三十四条の事実») («法人» : Ref «民法».«人») : Prop :=
   w.«第三十四条_調査に係る部分を除いた体制が整備されていると認められる» «法人» = true
 
@@ -93,7 +94,8 @@ instance (w : «第三十四条の事実») (p : Ref «民法».«人») :
 /-- 第一項: 登録包括信用購入あつせん業者が第三十三条の二第一項第十一号（認定包括信用購入あつせん業者にあつては、
 第三十条の二第一項本文に規定する調査に係る部分を除く。）の規定に該当すること（基準日に認定包括信用購入
 あつせん業者であるときは、調査に係る部分を除いた体制について同号を読む。）。 -/
-@[provision "34/1"]
+@[provision "34/1", term "登録包括信用購入あつせん業者が第三十三条の二第一項第十一号（認定包括信用購入あつせん業者にあつては、第三十条の二第一項本文に規定する調査に係る部分を除く。）の規定に該当することとなつた"
+    en "a registered comprehensive credit purchase intermediary has come to fall under Article 33-2(1)(xi) (for a certified intermediary, excluding the part relating to the investigation prescribed in the main clause of Article 30-2(1))"]
 def «第三十三条の二第一項第十一号に該当する» («基準日» : Date) (w : «第三十四条の事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   if «認定包括信用購入あつせん業者» «基準日» w.«to第三十条の五の四の事実» «登録包括信用購入あつせん業者» then
@@ -106,33 +108,21 @@ instance («基準日» : Date) (w : «第三十四条の事実») (p : Ref «�
     Decidable («第三十三条の二第一項第十一号に該当する» «基準日» w p) := by
   unfold «第三十三条の二第一項第十一号に該当する»; infer_instance
 
-/-- 第一項: その必要の限度において、包括信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を
-要する。）。 -/
-@[provision "34/1", term "業務の運営を改善するため必要な措置" context "登録包括信用購入あつせん業者"
-    en "measures necessary to improve business operation (registered comprehensive credit purchase intermediary)"
-    status "open"]
-def «第三十四条_必要の限度において業務の運営を改善するため必要な措置»
-    (w : «第三十四条の事実») («命令» : Ref «第三十四条の命令») : Prop :=
-  w.«第三十四条_必要の限度におけるものである» «命令» = true ∧
-  w.«第三十四条_業務の運営を改善するため必要な措置である» «命令» = true
-
-instance (w : «第三十四条の事実») (o : Ref «第三十四条の命令») :
-    Decidable («第三十四条_必要の限度において業務の運営を改善するため必要な措置» w o) := by
-  unfold «第三十四条_必要の限度において業務の運営を改善するため必要な措置»; infer_instance
-
 /-- 第一項: 経済産業大臣は、登録包括信用購入あつせん業者が第三十三条の二第一項第十一号（認定包括信用購入
 あつせん業者にあつては、第三十条の二第一項本文に規定する調査に係る部分を除く。）の規定に該当することと
 なつたと認めるときは、その必要の限度において、当該登録包括信用購入あつせん業者に対し、包括信用購入あつせんに
 係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。その命令をすることができる（命令を
 するかは裁量。該当するかは命令をする日に判断する。）。 -/
-@[provision "34/1", term "改善命令" context "登録包括信用購入あつせん業者" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "business improvement order (registered comprehensive credit purchase intermediary)"]
+@[provision "34/1", term "経済産業大臣は、登録包括信用購入あつせん業者が第三十三条の二第一項第十一号（認定包括信用購入あつせん業者にあつては、第三十条の二第一項本文に規定する調査に係る部分を除く。）の規定に該当することとなつたと認めるときは、その必要の限度において、当該登録包括信用購入あつせん業者に対し、包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    en "where the Minister of Economy, Trade and Industry finds that a registered comprehensive credit purchase intermediary has come to fall under Article 33-2(1)(xi) (for a certified intermediary, excluding the part relating to the investigation prescribed in the main clause of Article 30-2(1)), the Minister may, to the extent necessary, order it to take measures necessary to improve the operation of its comprehensive credit purchase intermediation business"]
 def «改善命令をすることができる» (w : «第三十四条の事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十四条の命令») : Prop :=
   «割賦販売法».«登録包括信用購入あつせん業者» w.«to包括信用購入あつせんの登録に関する事実»
     «登録包括信用購入あつせん業者» ∧
   (∃ d ∈ (w.«第三十四条_命令をする日» «命令»).toList,
     «第三十三条の二第一項第十一号に該当する» d w «登録包括信用購入あつせん業者») ∧
-  «第三十四条_必要の限度において業務の運営を改善するため必要な措置» w «命令»
+  w.«第三十四条_必要の限度におけるものである» «命令» = true ∧
+  w.«第三十四条_業務の運営を改善するため必要な措置である» «命令» = true
 
 instance (w : «第三十四条の事実») (p : Ref «民法».«人») (o : Ref «第三十四条の命令») :
     Decidable («改善命令をすることができる» w p o) := by
@@ -140,7 +130,7 @@ instance (w : «第三十四条の事実») (p : Ref «民法».«人») (o : Re
 
 /-- 第一項: 命令をする行政機関（第四十八条により、この権限を当該登録包括信用購入あつせん業者について行う行政
 機関。経済産業大臣、又は政令で行わせることとされた地方支分部局の長）。 -/
-@[provision "34/1"]
+@[provision "34/1", term "経済産業大臣" en "Minister of Economy, Trade and Industry (the organ exercising the power under Article 48)"]
 def «第三十四条_命令をする行政機関» (w : «第三十四条の事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十四条の命令の権限» «登録包括信用購入あつせん業者»

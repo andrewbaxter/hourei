@@ -20,8 +20,9 @@ import Law.L356AC0000000059.Art25
 
 読み方（関係による符号化。`Horei.Relation`）:
 
-* 銀行について係属する一の手続は実体（`«第四十六条の手続»`）であり、手続の対象となる者（人）と手続の種類はその
-  手続の事実である。手続においてされる一の行為（裁判所の意見の求め・検査又は調査の依頼、内閣総理大臣の意見の
+* 銀行について係属する清算手続、破産手続、再生手続、更生手続又は承認援助手続の一は実体（`«第四十六条の手続»`）
+  であり、手続の対象となる者（人）はその手続の事実である。手続の種類（五つのいずれであるか）はどの規定の判断にも
+  用いないので事実としない。手続においてされる一の行為（裁判所の意見の求め・検査又は調査の依頼、内閣総理大臣の意見の
   陳述）も実体（`«第四十六条の手続における行為»`）であり、行為がされた手続、行為の別、内閣総理大臣が必要が
   あると認めたかはその行為の事実である（参照符号化は手続の対象となる者の記録と関係者の記録を行為の記録に
   持たせ、必要があると認めたかを行為の別の構成子の引数としていた。）。
@@ -35,9 +36,12 @@ import Law.L356AC0000000059.Art25
   職員のすべてがその行政機関の職員であることとする（第二十五条の `«第二十五条_当該職員による»`）。
 * 準用された第二十五条第三項の義務は立入検査をする職員（人）が負う。携帯義務は特定の者に対して負うものではなく、
   提示義務は請求した関係人に対して負う（参照符号化は義務を負う者を示さなかつた。）。
-* 第四十二条（免許が効力を失つた銀行であつた会社をなお銀行とみなす）は、第一項の手続の種類
-  （`«第四十六条_第一項の手続の種類である»`）と行為の別（`«第四十六条第一項の行為»`）を呼んで、銀行の判断だけを
-  置き換えることができる。
+* 第三項の準用は実体 `«第四十六条第三項の準用»` がその文全体を範囲とし、準用される規定の定義はその中に、準用
+  される第二十五条第一項、第三項及び第四項の文言を範囲として置く。準用された第二十五条第一項の
+  「銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき」は、準用の文言が名指す「第一項の規定により
+  内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合」と読む（準用が含意する読替え `reading`）。
+* 第四十二条（免許が効力を失つた銀行であつた会社をなお銀行とみなす）は、状況の銀行の事実を置き換えて第一項の判断を
+  呼ぶ。
 -/
 
 open Horei
@@ -48,25 +52,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 事実 -/
 
-/-- 第一項: 銀行について係属する手続の種類。 -/
-@[provision "46/1"]
-inductive «第四十六条の手続の種類» where
-  /-- 清算手続。 -/
-  | «清算手続»
-  /-- 破産手続。 -/
-  | «破産手続»
-  /-- 再生手続。 -/
-  | «再生手続»
-  /-- 更生手続。 -/
-  | «更生手続»
-  /-- 承認援助手続。 -/
-  | «承認援助手続»
-  /-- 以上のいずれでもない手続（本条の対象外）。 -/
-  | «その他の手続»
-  deriving Repr, DecidableEq
-
 /-- 第一項・第二項: 手続においてされる行為の別。 -/
-@[provision "46/1"]
+@[provision "46/1", term "意見を求め、又は検査若しくは調査を依頼" en "asking for an opinion, or requesting an inspection or investigation (which of these the act is)"]
 inductive «第四十六条の行為の別» where
   /-- 第一項: 裁判所が内閣総理大臣に対し意見を求めること。 -/
   | «裁判所が意見を求める»
@@ -77,25 +64,27 @@ inductive «第四十六条の行為の別» where
   /-- 第二項: 内閣総理大臣が裁判所に対し意見を述べること。 -/
   | «内閣総理大臣が意見を述べる»
   deriving Repr, DecidableEq
+attribute [provision "46/1", term "意見を求め" en "ask for an opinion"] «銀行法».«第四十六条の行為の別».«裁判所が意見を求める»
+attribute [provision "46/1", term "検査" en "(request an) inspection"] «銀行法».«第四十六条の行為の別».«裁判所が検査を依頼する»
+attribute [provision "46/1", term "調査" en "(request an) investigation"] «銀行法».«第四十六条の行為の別».«裁判所が調査を依頼する»
+attribute [provision "46/2", term "意見を述べる" en "state an opinion"] «銀行法».«第四十六条の行為の別».«内閣総理大臣が意見を述べる»
 
-/-- 第一項: ある者について係属する一の手続。 -/
-@[provision "46/1", entity]
+/-- 第一項: ある者について係属する清算手続、破産手続、再生手続、更生手続又は承認援助手続の一。 -/
+@[provision "46/1", term "清算手続、破産手続、再生手続、更生手続又は承認援助手続" en "liquidation, bankruptcy, rehabilitation, reorganization or recognition and assistance proceedings", entity]
 structure «第四十六条の手続» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 手続においてされる一の行為（意見の求め、検査若しくは調査の依頼又は意見の陳述）。 -/
-@[provision "46/1", entity]
+@[provision "46/1", term "内閣総理大臣に対し、意見を求め、又は検査若しくは調査を依頼" en "asking the Prime Minister for an opinion or requesting an inspection or investigation (an act in the proceedings)", entity]
 structure «第四十六条の手続における行為» where
   deriving Repr, DecidableEq
 
 /-- 第四十六条の判断に必要な、手続とそこでされる行為、及び依頼に基づく立入検査に関する事実（第二十五条の立入検査の
 事実を拡張する。）。 -/
-@[provision "46/1", situation]
+@[provision "46", situation]
 structure «第四十六条の事実» extends «第二十五条の立入検査の事実» where
   /-- 手続の対象となる者。 -/
   «第四十六条_手続の対象となる者» : Ref «第四十六条の手続» → Ref «民法».«人»
-  /-- 手続の種類。 -/
-  «第四十六条_手続の種類» : Ref «第四十六条の手続» → «第四十六条の手続の種類»
   /-- 行為がされた手続。 -/
   «第四十六条_行為がされた手続» : Ref «第四十六条の手続における行為» → Ref «第四十六条の手続»
   /-- 行為の別。 -/
@@ -106,50 +95,32 @@ structure «第四十六条の事実» extends «第二十五条の立入検査�
   /-- 第三項: その依頼に基づいて内閣総理大臣が当該職員にさせる立入り、質問又は検査（すべて）。 -/
   «第四十六条第三項_依頼に基づく立入検査» :
     Ref «第四十六条の手続における行為» → List (Ref «第二十五条の立入検査»)
-attribute [provision "46/1", term "銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続" en "type of proceedings (liquidation, bankruptcy, rehabilitation, reorganization or recognition and assistance)"] «銀行法».«第四十六条の事実».«第四十六条_手続の種類»
-attribute [provision "46/1", term "手続においてされる行為" paraphrase "意見を求め、又は検査若しくは調査を依頼する" en "act in the proceedings"] «銀行法».«第四十六条の事実».«第四十六条_行為»
-attribute [provision "46/3", term "検査又は調査の依頼を受けた場合" paraphrase "内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合" en "inspection carried out upon the court's request"] «銀行法».«第四十六条の事実».«第四十六条第三項_依頼に基づく立入検査»
+attribute [provision "46/1", term "銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続" en "the bank whose proceedings they are"] «銀行法».«第四十六条の事実».«第四十六条_手続の対象となる者»
+attribute [provision "46/1", term "銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続において" en "in the liquidation, etc. proceedings (in which the act is done)"] «銀行法».«第四十六条の事実».«第四十六条_行為がされた手続»
+attribute [provision "46/1", term "意見を求め、又は検査若しくは調査を依頼" en "asking for an opinion or requesting an inspection or investigation (which act)"] «銀行法».«第四十六条の事実».«第四十六条_行為»
+attribute [provision "46/2", term "必要があると認めるとき" actor "内閣総理大臣" en "when the Prime Minister deems it necessary" status "open"] «銀行法».«第四十六条の事実».«第四十六条_内閣総理大臣が意見を述べる必要があると認めた»
+attribute [provision "46/3", term "検査又は調査の依頼を受けた場合" en "inspection carried out upon the court's request"] «銀行法».«第四十六条の事実».«第四十六条第三項_依頼に基づく立入検査»
 
 /-! ## 第一項 -/
-
-/-- 第一項: 手続の種類が清算手続、破産手続、再生手続、更生手続又は承認援助手続である。 -/
-@[provision "46/1"]
-def «第四十六条_第一項の手続の種類である» (w : «第四十六条の事実») («手続» : Ref «第四十六条の手続») : Prop :=
-  w.«第四十六条_手続の種類» «手続» ∈
-    [.«清算手続», .«破産手続», .«再生手続», .«更生手続», .«承認援助手続»]
-
-instance (w : «第四十六条の事実») (k : Ref «第四十六条の手続») :
-    Decidable («第四十六条_第一項の手続の種類である» w k) := by
-  unfold «第四十六条_第一項の手続の種類である»; infer_instance
 
 /-- 第一項: 銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続（「前項に規定する手続」）である。 -/
 @[provision "46/1", term "銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続"
     en "liquidation, bankruptcy, rehabilitation, reorganization or recognition and assistance proceedings of a bank"]
 def «第四十六条第一項に規定する手続» (w : «第四十六条の事実») («手続» : Ref «第四十六条の手続») : Prop :=
-  «銀行» w.«to銀行の事実» (w.«第四十六条_手続の対象となる者» «手続») ∧
-  «第四十六条_第一項の手続の種類である» w «手続»
+  «銀行» w.«to銀行の事実» (w.«第四十六条_手続の対象となる者» «手続»)
 
 instance (w : «第四十六条の事実») (k : Ref «第四十六条の手続») :
     Decidable («第四十六条第一項に規定する手続» w k) := by
   unfold «第四十六条第一項に規定する手続»; infer_instance
 
-/-- 第一項: 行為が裁判所の意見の求め又は検査若しくは調査の依頼である。 -/
-@[provision "46/1"]
-def «第四十六条第一項の行為» (w : «第四十六条の事実») («行為» : Ref «第四十六条の手続における行為») : Prop :=
-  w.«第四十六条_行為» «行為» ∈
-    [.«裁判所が意見を求める», .«裁判所が検査を依頼する», .«裁判所が調査を依頼する»]
-
-instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続における行為») :
-    Decidable («第四十六条第一項の行為» w a) := by
-  unfold «第四十六条第一項の行為»; infer_instance
-
 /-- 第一項: 裁判所は、銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続において、内閣総理大臣に
 対し、意見を求め、又は検査若しくは調査を依頼することができる。 -/
-@[provision "46/1", term "意見を求め、又は検査若しくは調査を依頼することができる" en "the court may ask the Prime Minister for an opinion or request an inspection or investigation"]
+@[provision "46/1", term "裁判所は、銀行の清算手続、破産手続、再生手続、更生手続又は承認援助手続において、内閣総理大臣に対し、意見を求め、又は検査若しくは調査を依頼することができる" en "the court may, in liquidation, bankruptcy, rehabilitation, reorganization or recognition and assistance proceedings of a bank, ask the Prime Minister for an opinion or request an inspection or investigation"]
 def «第四十六条第一項_意見を求め又は検査若しくは調査を依頼することができる»
     (w : «第四十六条の事実») («行為» : Ref «第四十六条の手続における行為») : Prop :=
   «第四十六条第一項に規定する手続» w (w.«第四十六条_行為がされた手続» «行為») ∧
-  «第四十六条第一項の行為» w «行為»
+  w.«第四十六条_行為» «行為» ∈
+    [.«裁判所が意見を求める», .«裁判所が検査を依頼する», .«裁判所が調査を依頼する»]
 
 instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続における行為») :
     Decidable («第四十六条第一項_意見を求め又は検査若しくは調査を依頼することができる» w a) := by
@@ -159,7 +130,7 @@ instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続�
 
 /-- 第二項: 内閣総理大臣が、前項に規定する手続において意見を述べる必要があると認めるとき（評価を要する
 概念）。 -/
-@[provision "46/2", term "必要があると認めるとき" context "前項に規定する手続" actor "内閣総理大臣" en "when deemed necessary to state an opinion in liquidation proceedings, etc." status "open"]
+@[provision "46/2", term "必要があると認めるとき" actor "内閣総理大臣" en "when deemed necessary" status "open"]
 def «第四十六条第二項の必要があると認める» (w : «第四十六条の事実»)
     («行為» : Ref «第四十六条の手続における行為») : Prop :=
   w.«第四十六条_内閣総理大臣が意見を述べる必要があると認めた» «行為» = true
@@ -170,7 +141,7 @@ instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続�
 
 /-- 第二項: 内閣総理大臣は、前項に規定する手続において、必要があると認めるときは、裁判所に対し、意見を
 述べることができる。 -/
-@[provision "46/2", term "裁判所に対し、意見を述べることができる" en "may state an opinion to the court"]
+@[provision "46/2", term "内閣総理大臣は、前項に規定する手続において、必要があると認めるときは、裁判所に対し、意見を述べることができる" en "the Prime Minister may, in the proceedings prescribed in the preceding paragraph, state an opinion to the court when deeming it necessary"]
 def «第四十六条第二項_意見を述べることができる» (w : «第四十六条の事実»)
     («行為» : Ref «第四十六条の手続における行為») : Prop :=
   «第四十六条第一項に規定する手続» w (w.«第四十六条_行為がされた手続» «行為») ∧
@@ -183,8 +154,14 @@ instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続�
 
 /-! ## 第三項 第二十五条第一項、第三項及び第四項の準用 -/
 
+/-- 第三項: 第二十五条第一項、第三項及び第四項の規定は、第一項の規定により内閣総理大臣が裁判所から検査又は調査の
+依頼を受けた場合について準用する。 -/
+@[provision "46/3", term "第二十五条第一項、第三項及び第四項の規定は、第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合について準用する" en "Article 25(1), (3) and (4) apply mutatis mutandis where the Prime Minister has received a request for an inspection or investigation from the court under paragraph (1)", entity]
+structure «第四十六条第三項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第三項: 第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合である。 -/
-@[provision "46/3"]
+@[provision "46/3", term "第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合" en "where the Prime Minister has received a request for an inspection or investigation from the court under paragraph (1)"]
 def «第四十六条第三項_検査又は調査の依頼を受けた場合» (w : «第四十六条の事実»)
     («依頼» : Ref «第四十六条の手続における行為») : Prop :=
   «第四十六条第一項_意見を求め又は検査若しくは調査を依頼することができる» w «依頼» ∧
@@ -197,32 +174,26 @@ instance (w : «第四十六条の事実») (a : Ref «第四十六条の手続�
 
 /-- 第三項（第二十五条第一項の準用）: 裁判所から依頼を受けた場合に、当該職員に銀行の施設に立ち入らせ、質問させ、
 又は検査させる権限。 -/
-@[provision "46/3", term "立入検査" context "清算手続等における裁判所の依頼"
-    paraphrase "第二十五条第一項、第三項及び第四項の規定は、第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合について準用する"
-    en "authority for on-site inspection at the court's request"]
+@[provision "46/3", applies "25/1" reading "銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき" "第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合", term "当該職員に銀行（当該銀行を所属銀行とする銀行代理業者を含む。）の営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる"
+    en "authority to have officials enter, question or inspect (as applied at the court's request)"]
 def «第四十六条第三項の立入検査の権限» : Ref «権限» :=
   named% "銀行法第四十六条第三項において準用する同法第二十五条第一項の立入り、質問又は検査"
-
-/-- 第三項: 依頼がされた手続の対象となる銀行（準用される第二十五条第一項の「銀行」）。 -/
-@[provision "46/3"]
-def «第四十六条第三項_当該銀行» (w : «第四十六条の事実») («依頼» : Ref «第四十六条の手続における行為») :
-    Ref «民法».«人» :=
-  w.«第四十六条_手続の対象となる者» (w.«第四十六条_行為がされた手続» «依頼»)
 
 /-- 第三項（第二十五条第一項の準用）: 内閣総理大臣は、裁判所から検査又は調査の依頼を受けた場合には、当該職員に
 銀行（当該銀行を所属銀行とする銀行代理業者を含む。）の営業所その他の施設に立ち入らせ、その業務若しくは財産の
 状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。立入検査はその依頼に基づくものに限る。 -/
-@[provision "46/3", applies "25/1", term "清算手続等における依頼に基づく立入検査" paraphrase "営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる" en "on-site inspection at the court's request in liquidation proceedings, etc."]
+@[provision "46/3", applies "25/1" reading "銀行の業務の健全かつ適切な運営を確保するため必要があると認めるとき" "第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合",
+    term "内閣総理大臣は、第一項の規定により内閣総理大臣が裁判所から検査又は調査の依頼を受けた場合は、当該職員に銀行（当該銀行を所属銀行とする銀行代理業者を含む。）の営業所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる" en "the Prime Minister, where he has received a request for an inspection or investigation from the court under paragraph (1), may have the officials concerned enter the business offices or other facilities of the bank (including bank agents whose principal bank is that bank), ask questions on its business or assets, or inspect books, documents or other articles (as applied)"]
 def «第四十六条第三項_立入検査をさせることができる» (w : «第四十六条の事実»)
     («立入検査を受ける者» : Ref «民法».«人») («依頼» : Ref «第四十六条の手続における行為»)
     («立入検査» : Ref «第二十五条の立入検査») : Prop :=
   «第四十六条第三項_検査又は調査の依頼を受けた場合» w «依頼» ∧
   «立入検査» ∈ w.«第四十六条第三項_依頼に基づく立入検査» «依頼» ∧
-  «第二十五条第一項の相手方» w.«to第二十五条の立入検査の事実» («第四十六条第三項_当該銀行» w «依頼»)
+  «第二十五条第一項の相手方» w.«to第二十五条の立入検査の事実» (w.«第四十六条_手続の対象となる者» (w.«第四十六条_行為がされた手続» «依頼»))
     «立入検査を受ける者» ∧
   «第二十五条_質問の範囲内である» w.«to第二十五条の立入検査の事実» «立入検査» ∧
   «第二十五条_当該職員による» w.«to第二十五条の立入検査の事実» «第四十六条第三項の立入検査の権限»
-    («第四十六条第三項_当該銀行» w «依頼») «立入検査»
+    (w.«第四十六条_手続の対象となる者» (w.«第四十六条_行為がされた手続» «依頼»)) «立入検査»
 
 instance (w : «第四十六条の事実») (p : Ref «民法».«人») (a : Ref «第四十六条の手続における行為»)
     (x : Ref «第二十五条の立入検査») : Decidable («第四十六条第三項_立入検査をさせることができる» w p a x) := by
@@ -230,7 +201,7 @@ instance (w : «第四十六条の事実») (p : Ref «民法».«人») (a : Re
 
 /-- 第三項（第二十五条第三項の準用）: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければ
 ならない（期限の定めのない義務。その職員が負い、特定の者に対して負うものではない。）。 -/
-@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting at the court's request"]
+@[provision "46/3", applies "25/3", term "当該職員は、その身分を示す証明書を携帯し" en "the officials concerned shall carry a certificate showing their status (as applied)"]
 def «第四十六条第三項_証明書の携帯義務» (w : «第四十六条の事実»)
     («立入検査を受ける者» «当該職員» : Ref «民法».«人») («依頼» : Ref «第四十六条の手続における行為»)
     («立入検査» : Ref «第二十五条の立入検査») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -241,7 +212,7 @@ def «第四十六条第三項_証明書の携帯義務» (w : «第四十六条
 
 /-- 第三項（第二十五条第三項の準用）: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない
 （請求した関係人に対して負う。）。 -/
-@[provision "46/3", applies "25/3", term "依頼に基づく立入検査をする職員の身分を示す証明書の提示" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting at the court's request"]
+@[provision "46/3", applies "25/3", term "関係人の請求があつたときは、これを提示しなければならない" en "shall present it when requested by a person concerned (as applied)"]
 def «第四十六条第三項_証明書の提示義務» (w : «第四十六条の事実»)
     («立入検査を受ける者» «当該職員» «関係人» : Ref «民法».«人») («依頼» : Ref «第四十六条の手続における行為»)
     («立入検査» : Ref «第二十五条の立入検査») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -271,7 +242,7 @@ instance (w : «第四十六条の事実») (p : Ref «民法».«人») (a : Re
 /-- 第三項（第二十五条第四項の準用）: 依頼に基づく立入り、質問又は検査の権限は、犯罪捜査のために認められた
 ものと解してはならない。この定義は、当該措置がその権限の範囲内のもの（犯罪捜査のためのものでない。）で
 あることをいう。 -/
-@[provision "46/3", applies "25/4", term "依頼に基づく立入検査の権限" context "第四十六条第三項" paraphrase "犯罪捜査のために認められたものと解してはならない" en "authority for on-site inspection at the court's request"]
+@[provision "46/3", applies "25/4", term "第一項及び第二項の規定による権限は、犯罪捜査のために認められたものと解してはならない" en "the authority under paragraphs (1) and (2) shall not be construed as granted for a criminal investigation (as applied)"]
 def «第四十六条第三項_立入検査が権限の範囲内である» (w : «第四十六条の事実»)
     («立入検査を受ける者» : Ref «民法».«人») («依頼» : Ref «第四十六条の手続における行為»)
     («立入検査» : Ref «第二十五条の立入検査») : Prop :=

@@ -36,11 +36,13 @@ structure «第十四条の十一の二の事実» extends «第十三条の三�
   要する事項。取引を行うことを条件として信用を供与し、又は信用の供与を約した行為である場合に限つて問う。）。 -/
   «第十四条の十一の二_取引を行うことを条件とすることが不当である» : Ref «第十三条の三の行為» → Bool
 
+attribute [provision "14_11_2/1", term "不当に" en "unjustly"] «銀行法施行規則».«第十四条の十一の二の事実».«第十四条の十一の二_取引を行うことを条件とすることが不当である»
+
 /-! ## 第一項 -/
 
 /-- 第一項: 不当に（判断を要する事項）。 -/
-@[provision "14_11_2/1", term "不当に" context "銀行の取引を条件とする信用供与"
-    en "unjustly (credit conditioned on transactions by a bank)" status "open"]
+@[provision "14_11_2/1", term "不当に"
+    en "unjustly" status "open"]
 def «第十四条の十一の二_不当に» (w : «第十四条の十一の二の事実») (x : Ref «第十三条の三の行為») : Prop :=
   w.«第十四条の十一の二_取引を行うことを条件とすることが不当である» x = true
 
@@ -50,7 +52,8 @@ instance (w : «第十四条の十一の二の事実») (x : Ref «第十三条�
 
 /-- 第一項: 銀行が不当に取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為である（取引を行うことを
 条件としたかは、条件とした取引に係る業務を営む者があるか。）。 -/
-@[provision "14_11_2/1"]
+@[provision "14_11_2/1", term "銀行が不当に取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為"
+    en "an act by which a bank unjustly extends or promises to extend credit on condition of a transaction"]
 def «第十四条の十一の二_不当に取引を条件とする信用供与» (w : «第十四条の十一の二の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
   «第十三条の三_行為をした者が銀行である» w.«to第十三条の三の行為の事実» x ∧
@@ -64,7 +67,7 @@ instance (w : «第十四条の十一の二の事実») (x : Ref «第十三条�
 
 /-- 第一項: 法第十三条の三第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるものは、
 銀行が不当に取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為ではないものとする。 -/
-@[provision "14_11_2/1", term "顧客の保護に欠けるおそれがないもの" context "第十四条の十一の二" en "acts posing no risk to customer protection", defines «銀行法».«第十三条の三第三号の除外»]
+@[provision "14_11_2/1", term "法第十三条の三第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるものは、銀行が不当に取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為ではないものとする" en "what is specified by Cabinet Office Order as posing no risk to customer protection under Article 13-3(iii) of the Act is an act other than one by which a bank unjustly extends or promises to extend credit on condition of a transaction", defines «銀行法».«第十三条の三第三号の除外»]
 def «第十四条の十一の二_顧客の保護に欠けるおそれのないもの» (w : «第十四条の十一の二の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
   ¬ «第十四条の十一の二_不当に取引を条件とする信用供与» w x

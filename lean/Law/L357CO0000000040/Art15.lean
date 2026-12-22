@@ -29,8 +29,9 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-! ## 事実 -/
 
-/-- 第一項各号: その者が次に掲げる法人のいずれであるか（互いに排他的な列挙）。 -/
-@[provision "15/1"]
+/-- 第一項各号: その者が次に掲げる法人のいずれであるか（互いに排他的な列挙。いずれでもないときは
+`none`）。 -/
+@[provision "15/1", term "次に掲げる法人" en "the following corporations"]
 inductive «第十五条に掲げる法人の別» where
   /-- 第一号: 金融商品取引法第七十九条の二十一に規定する投資者保護基金。 -/
   | «投資者保護基金»
@@ -46,17 +47,23 @@ inductive «第十五条に掲げる法人の別» where
   | «銀行等保有株式取得機構»
   /-- 第七号: 外国政府。 -/
   | «外国政府»
-  /-- 各号に掲げる法人のいずれでもない。 -/
-  | «各号に掲げる法人以外の法人»
   deriving Repr, DecidableEq
+attribute [provision "15/1/1", term "投資者保護基金" en "investor protection fund"] «銀行法施行令».«第十五条に掲げる法人の別».«投資者保護基金»
+attribute [provision "15/1/2", term "預金保険機構" en "Deposit Insurance Corporation"] «銀行法施行令».«第十五条に掲げる法人の別».«預金保険機構»
+attribute [provision "15/1/3", term "農水産業協同組合貯金保険機構" en "Agricultural and Fishery Co-operative Savings Insurance Corporation"] «銀行法施行令».«第十五条に掲げる法人の別».«農水産業協同組合貯金保険機構»
+attribute [provision "15/1/4", term "保険契約者保護機構" en "policyholders protection corporation"] «銀行法施行令».«第十五条に掲げる法人の別».«保険契約者保護機構»
+attribute [provision "15/1/5", term "年金積立金管理運用独立行政法人" en "Government Pension Investment Fund"] «銀行法施行令».«第十五条に掲げる法人の別».«年金積立金管理運用独立行政法人»
+attribute [provision "15/1/6", term "銀行等保有株式取得機構" en "Banks' Shareholdings Purchase Corporation"] «銀行法施行令».«第十五条に掲げる法人の別».«銀行等保有株式取得機構»
+attribute [provision "15/1/7", term "外国政府" en "foreign government"] «銀行法施行令».«第十五条に掲げる法人の別».«外国政府»
 
 /-- 第一項: 法第五十二条の二の十一第一項の議決権の保有者が国及び地方公共団体に準ずる法人であるかの
 判断に必要な事実（人ごと）。保有者の事実は同項の事実による。 -/
 @[provision "15/1", situation]
 structure «第十五条の法人の事実» extends «銀行議決権の保有者の事実» where
-  /-- 法人である場合に限つて問う: その者が第一項各号に掲げる法人のいずれであるか。 -/
-  «第十五条の該当する法人の別» : Ref «民法».«人» → «第十五条に掲げる法人の別»
-attribute [provision "15/1", term "国及び地方公共団体に準ずるものとして政令で定める法人" en "corporation equivalent to the State or a local government"] «銀行法施行令».«第十五条の法人の事実».«第十五条の該当する法人の別»
+  /-- 法人である場合に限つて問う: その者が第一項各号に掲げる法人のいずれであるか（いずれでもなければ
+  `none`）。 -/
+  «第十五条の該当する法人の別» : Ref «民法».«人» → Option «第十五条に掲げる法人の別»
+attribute [provision "15/1", term "次に掲げる法人" en "the following corporations (which of them the person is)"] «銀行法施行令».«第十五条の法人の事実».«第十五条の該当する法人の別»
 
 /-! ## 第一項各号 -/
 
@@ -64,87 +71,44 @@ attribute [provision "15/1", term "国及び地方公共団体に準ずるもの
 /-- 第一号: 金融商品取引法第七十九条の二十一に規定する投資者保護基金（同条: 投資者保護基金
 （「基金」）は、一般顧客に対する支払その他の業務を行うことにより投資者の保護を図ることを目的とする。）。
 金融商品取引法が符号化されるまでは入力とする。 -/
-@[provision "15/1/1", term "投資者保護基金" en "investor protection fund" status "external"]
+@[provision "15/1/1", term "金融商品取引法第七十九条の二十一に規定する投資者保護基金" en "investor protection fund prescribed in Art. 79-21 of the Financial Instruments and Exchange Act" status "external"]
 def «金融商品取引法第七十九条の二十一に規定する投資者保護基金» (w : «第十五条の法人の事実»)
     (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«投資者保護基金»
+  w.«第十五条の該当する法人の別» p = some .«投資者保護基金»
 
 instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
     Decidable («金融商品取引法第七十九条の二十一に規定する投資者保護基金» w p) := by
   unfold «金融商品取引法第七十九条の二十一に規定する投資者保護基金»; infer_instance
 
-/-- 第二号: 預金保険機構。 -/
-@[provision "15/1/2"]
-def «第十五条第二号_預金保険機構» (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«預金保険機構»
-
-instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Decidable («第十五条第二号_預金保険機構» w p) := by
-  unfold «第十五条第二号_預金保険機構»; infer_instance
-
-/-- 第三号: 農水産業協同組合貯金保険機構。 -/
-@[provision "15/1/3"]
-def «第十五条第三号_農水産業協同組合貯金保険機構» (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«農水産業協同組合貯金保険機構»
-
-instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
-    Decidable («第十五条第三号_農水産業協同組合貯金保険機構» w p) := by
-  unfold «第十五条第三号_農水産業協同組合貯金保険機構»; infer_instance
-
 -- PLACEHOLDER 407AC0000000105:259 «保険業法第二百五十九条に規定する保険契約者保護機構»
 /-- 第四号: 保険業法第二百五十九条に規定する保険契約者保護機構（同条: 保険契約者保護機構（「機構」）は、
 破綻保険会社に係る保険契約の移転等における資金援助等を行うことにより保険契約者等の保護を図ることを
 目的とする。）。保険業法が符号化されるまでは入力とする。 -/
-@[provision "15/1/4", term "保険契約者保護機構" en "policyholders protection corporation"
+@[provision "15/1/4", term "保険業法第二百五十九条に規定する保険契約者保護機構" en "policyholders protection corporation prescribed in Art. 259 of the Insurance Business Act"
     status "external"]
 def «保険業法第二百五十九条に規定する保険契約者保護機構» (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
     Prop :=
-  w.«第十五条の該当する法人の別» p = .«保険契約者保護機構»
+  w.«第十五条の該当する法人の別» p = some .«保険契約者保護機構»
 
 instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
     Decidable («保険業法第二百五十九条に規定する保険契約者保護機構» w p) := by
   unfold «保険業法第二百五十九条に規定する保険契約者保護機構»; infer_instance
 
-/-- 第五号: 年金積立金管理運用独立行政法人。 -/
-@[provision "15/1/5"]
-def «第十五条第五号_年金積立金管理運用独立行政法人» (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«年金積立金管理運用独立行政法人»
-
-instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
-    Decidable («第十五条第五号_年金積立金管理運用独立行政法人» w p) := by
-  unfold «第十五条第五号_年金積立金管理運用独立行政法人»; infer_instance
-
-/-- 第六号: 銀行等保有株式取得機構。 -/
-@[provision "15/1/6"]
-def «第十五条第六号_銀行等保有株式取得機構» (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«銀行等保有株式取得機構»
-
-instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
-    Decidable («第十五条第六号_銀行等保有株式取得機構» w p) := by
-  unfold «第十五条第六号_銀行等保有株式取得機構»; infer_instance
-
-/-- 第七号: 外国政府。 -/
-@[provision "15/1/7"]
-def «第十五条第七号_外国政府» (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Prop :=
-  w.«第十五条の該当する法人の別» p = .«外国政府»
-
-instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») : Decidable («第十五条第七号_外国政府» w p) := by
-  unfold «第十五条第七号_外国政府»; infer_instance
-
 /-! ## 第一項 -/
 
 /-- 第一項: 法第五十二条の二の十一第一項に規定する国及び地方公共団体に準ずるものとして政令で定める法人は、
 次に掲げる法人（第一号から第七号まで）とする。保有者が法人であつて、各号のいずれかに該当する。 -/
-@[provision "15/1", term "国及び地方公共団体に準ずるものとして政令で定める法人" context "銀行法施行令第十五条"
-    en "juridical person equivalent to the State or a local government (Enforcement Order art. 15)", defines «銀行法».«国及び地方公共団体に準ずるものとして政令で定める法人»]
+@[provision "15/1", term "法第五十二条の二の十一第一項に規定する国及び地方公共団体に準ずるものとして政令で定める法人は、次に掲げる法人とする"
+    en "the corporations specified by Cabinet Order as equivalent to the State and local governments under Art. 52-2-11(1) of the Act are the following corporations", defines «銀行法».«国及び地方公共団体に準ずるものとして政令で定める法人»]
 def «第十五条の国及び地方公共団体に準ずる法人» (w : «第十五条の法人の事実») («保有者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «保有者») ∧
   («金融商品取引法第七十九条の二十一に規定する投資者保護基金» w «保有者» ∨
-   «第十五条第二号_預金保険機構» w «保有者» ∨
-   «第十五条第三号_農水産業協同組合貯金保険機構» w «保有者» ∨
+   w.«第十五条の該当する法人の別» «保有者» = some .«預金保険機構» ∨
+   w.«第十五条の該当する法人の別» «保有者» = some .«農水産業協同組合貯金保険機構» ∨
    «保険業法第二百五十九条に規定する保険契約者保護機構» w «保有者» ∨
-   «第十五条第五号_年金積立金管理運用独立行政法人» w «保有者» ∨
-   «第十五条第六号_銀行等保有株式取得機構» w «保有者» ∨
-   «第十五条第七号_外国政府» w «保有者»)
+   w.«第十五条の該当する法人の別» «保有者» = some .«年金積立金管理運用独立行政法人» ∨
+   w.«第十五条の該当する法人の別» «保有者» = some .«銀行等保有株式取得機構» ∨
+   w.«第十五条の該当する法人の別» «保有者» = some .«外国政府»)
 
 instance (w : «第十五条の法人の事実») (p : Ref «民法».«人») :
     Decidable («第十五条の国及び地方公共団体に準ずる法人» w p) := by

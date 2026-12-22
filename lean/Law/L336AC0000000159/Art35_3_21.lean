@@ -41,7 +41,7 @@ import Law.L336AC0000000159.Art48
 * 業者について違反を判断する行為等は、業者の事実 `«第三十五条の三の二十一_違反の有無を判断する行為等»`（すべて）が
   挙げる。その一つ一つ（`«違反に係る事実»`）は、違反を問う条と、その条の規定が受け取る人・実体を持つ（人は `Ref`
   として持つ。参照符号化は各条の事実の記録を値として持つていた。）。状況 `«第三十五条の三の二十一の事実»` は
-  各条の状況、第三十条の五の三の `«加入業者の義務に係る状況»` と第四十八条の権限の事実を拡張する。
+  各条の状況、第三十条の五の三の `«第三十条の五の三第一項の加入業者の事実»` と第四十八条の権限の事実を拡張する。
 * 参照符号化の `«違反に係る事実の業者»`（違反の記録から業者を取り出すもの。第四十条第四項が当該業者の違反に限る
   ために呼んだ。）はなくなつた。各条の定義が業者を引数として受け取り、当該業者の違反だけを判断する（第三十五条の
   三の五十七第一項・第三項、第三十五条の三の五十九第一項は、依頼・行為に係る業者が当該業者であることを要する。）
@@ -79,7 +79,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第一項: 経済産業大臣が個別信用購入あつせん業者に対してする、個別信用購入あつせんに係る業務の運営を改善する
 ため必要な措置をとるべきことの一の命令。 -/
-@[provision "35_3_21/1", entity]
+@[provision "35_3_21/2", term "前項の規定による命令" en "an order under the preceding paragraph", entity]
 structure «第三十五条の三の二十一の命令» where
   deriving Repr, DecidableEq
 
@@ -87,7 +87,8 @@ namespace «第三十五条の三の二十一»
 
 /-- 第一項: 個別信用購入あつせん業者についての、違反の有無を判断する一の行為等（違反を問う条と、その条の規定が
 受け取る人・実体）。 -/
-@[provision "35_3_21/1"]
+@[provision "35_3_21/1", term "第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文、第三十五条の三の十第四項、第三十五条の三の十一第六項、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定"
+    en "the provisions of Article 35-3-3(1) main clause, (3) or (4), Article 35-3-4 main clause, Article 35-3-5, Article 35-3-7 main clause, Article 35-3-10(4), Article 35-3-11(6), the preceding Article, Articles 35-3-56 to 35-3-58 or Article 35-3-59(1)"]
 inductive «違反に係る事実» where
   /-- 第三十五条の三の三第一項本文、第三項又は第四項: 購入者等と、一の個別信用購入あつせん関係受領契約。 -/
   | «第三十五条の三の三» («購入者等» : Ref «民法».«人») («受領契約» : Ref «個別信用購入あつせん関係受領契約»)
@@ -108,15 +109,23 @@ inductive «違反に係る事実» where
   /-- 第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項。 -/
   | «加入業者の義務» («事実» : «加入業者の義務に係る事実»)
   deriving Repr, DecidableEq
+attribute [provision "35_3_21/1", term "第三十五条の三の三第一項本文、第三項若しくは第四項" en "Article 35-3-3(1) main clause, (3) or (4)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の三»
+attribute [provision "35_3_21/1", term "第三十五条の三の四本文" en "Article 35-3-4 main clause"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の四»
+attribute [provision "35_3_21/1", term "第三十五条の三の五" en "Article 35-3-5"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の五»
+attribute [provision "35_3_21/1", term "第三十五条の三の七本文" en "Article 35-3-7 main clause"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の七»
+attribute [provision "35_3_21/1", term "第三十五条の三の十第四項" en "Article 35-3-10(4)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の十»
+attribute [provision "35_3_21/1", term "第三十五条の三の十一第六項" en "Article 35-3-11(6)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の十一»
+attribute [provision "35_3_21/1", term "前条" en "the preceding Article"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の二十»
+attribute [provision "35_3_21/1", term "第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項" en "Articles 35-3-56 to 35-3-58 or Article 35-3-59(1)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«加入業者の義務»
 
 /-- 第三十五条の三の二十一の判断に必要な、個別信用購入あつせん業者の違反とこれに対する命令に関する事実（第三十五条
-の三の四・七・十・十一・二十の状況、第三十条の五の三の加入業者の義務に係る状況、第四十八条の権限の事実を拡張
+の三の四・七・十・十一・二十の状況、第三十条の五の三の第三十条の五の三第一項の加入業者の事実、第四十八条の権限の事実を拡張
 する。）。 -/
-@[provision "35_3_21/1", situation]
+@[provision "35_3_21", situation]
 structure «第三十五条の三の二十一の事実» extends «第三十五条の三の十».«第三十五条の三の十の事実»,
     «第三十五条の三の十一».«第三十五条の三の十一の事実», «第三十五条の三の七の事実»,
     «第三十五条の三の四».«第三十五条の三の四の事実», «第三十五条の三の二十の事実»,
-    «加入業者の義務に係る状況», «第四十八条の権限の事実» where
+    «第三十条の五の三第一項の加入業者の事実», «第四十八条の権限の事実» where
   /-- 第一項: その業者について、第一項に掲げる規定に違反しているかを判断する行為等（すべて）。 -/
   «第三十五条の三の二十一_違反の有無を判断する行為等» : Ref «民法».«人» → List «違反に係る事実»
   /-- 第一項: その命令をする日（命令をしないときは none）。 -/
@@ -130,46 +139,56 @@ structure «第三十五条の三の二十一の事実» extends «第三十五�
   /-- 第三項: 内閣総理大臣が、その業者について、購入者又は役務の提供を受ける者の利益を保護するため必要があると
   認めるか（判断を要する。）。 -/
   «第三十五条の三の二十一_購入者等の利益を保護するため必要があると認める» : Ref «民法».«人» → Bool
-attribute [provision "35_3_21/1", term "違反している規定" paraphrase "第三十五条の三の五十九第一項の規定に違反している" en "provision violated"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_違反の有無を判断する行為等»
-attribute [provision "35_3_21/1", term "命令の日" paraphrase "必要な措置をとるべきことを命ずる" en "date of the order"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_命令をする日»
-attribute [provision "35_3_21/1", term "個別信用購入あつせんに係る業務の運営を改善するため必要な措置である" paraphrase "個別信用購入あつせんに係る業務の運営を改善するため必要な措置" en "is a measure necessary to improve the operation of individual credit purchase intermediation"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_業務の運営を改善するため必要な措置である»
-attribute [provision "35_3_21/1", term "その必要の限度におけるものである" paraphrase "その必要の限度において" en "is within the limit of necessity"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_必要の限度におけるものである»
-attribute [provision "35_3_21/2", term "内閣総理大臣に協議した日" actor "経済産業大臣" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "date of consultation with the Prime Minister"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_内閣総理大臣に協議した日»
+attribute [provision "35_3_21/1", term "認める" en "finds (the acts examined for a violation)"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_違反の有無を判断する行為等»
+attribute [provision "35_3_21/1", term "命ずる" en "orders (date of the order)"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_命令をする日»
+attribute [provision "35_3_21/1", term "業務の運営を改善するため必要な措置" en "(is a) measure necessary to improve business operation"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_業務の運営を改善するため必要な措置である»
+attribute [provision "35_3_21/1", term "必要の限度" en "(is within) the limit of necessity"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_必要の限度におけるものである»
+attribute [provision "35_3_21/2", term "内閣総理大臣に協議し" actor "経済産業大臣" en "consults the Prime Minister (date)"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_内閣総理大臣に協議した日»
+attribute [provision "35_3_21/3", term "利益を保護するため必要があると認める" actor "内閣総理大臣" en "finds it necessary to protect the interests"] «割賦販売法».«第三十五条の三の二十一».«第三十五条の三の二十一の事実».«第三十五条の三の二十一_購入者等の利益を保護するため必要があると認める»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 個別信用購入あつせん業者に業務の運営を改善するため必要な措置をとるべきことを命ずる経済産業大臣の
 権限。 -/
-@[provision "35_3_21/1", term "改善命令の権限" context "個別信用購入あつせん業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order an individual credit purchase intermediary to take improvement measures"]
+@[provision "35_3_21/1", term "当該個別信用購入あつせん業者に対し、個別信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    actor "経済産業大臣"
+    en "may order that individual credit purchase intermediary to take measures necessary to improve the operation of its individual credit purchase intermediation business"]
 def «第三十五条の三の二十一第一項の命令の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の二十一第一項の命令"
 
 /-- 第一項: 命令をする行政機関（第四十八条により、この権限を当該個別信用購入あつせん業者について行使する行政
 機関）。 -/
-@[provision "35_3_21/1"]
+@[provision "35_3_21/1", term "経済産業大臣" en "the Minister of Economy, Trade and Industry"]
 def «第三十五条の三の二十一_命令をする行政機関» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の三の二十一第一項の命令の権限»
     «個別信用購入あつせん業者»
 
-/-- 第一項: その必要の限度において、個別信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を要する
-事項）。 -/
-@[provision "35_3_21/1", term "業務の運営を改善するため必要な措置" context "個別信用購入あつせん業者"
-    en "measures necessary to improve business operation (individual credit purchase intermediary)" status "open"]
-def «必要の限度において業務の運営を改善するため必要な措置» (w : «第三十五条の三の二十一の事実»)
+/-- 第一項: 個別信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を要する事項）。 -/
+@[provision "35_3_21/1", term "個別信用購入あつせんに係る業務の運営を改善するため必要な措置"
+    en "measures necessary to improve the operation of individual credit purchase intermediation" status "open"]
+def «業務の運営を改善するため必要な措置» (w : «第三十五条の三の二十一の事実»)
     («命令» : Ref «第三十五条の三の二十一の命令») : Prop :=
-  w.«第三十五条の三の二十一_必要の限度におけるものである» «命令» = true ∧
   w.«第三十五条の三の二十一_業務の運営を改善するため必要な措置である» «命令» = true
 
 instance (w : «第三十五条の三の二十一の事実») (o : Ref «第三十五条の三の二十一の命令») :
-    Decidable («必要の限度において業務の運営を改善するため必要な措置» w o) := by
-  unfold «必要の限度において業務の運営を改善するため必要な措置»; infer_instance
+    Decidable («業務の運営を改善するため必要な措置» w o) := by
+  unfold «業務の運営を改善するため必要な措置»; infer_instance
+
+/-- 第一項: その必要の限度において（判断を要する事項）。 -/
+@[provision "35_3_21/1", term "その必要の限度において" en "to the extent necessary (improvement order)" status "open"]
+def «必要の限度においてする命令» (w : «第三十五条の三の二十一の事実»)
+    («命令» : Ref «第三十五条の三の二十一の命令») : Prop :=
+  w.«第三十五条の三の二十一_必要の限度におけるものである» «命令» = true
+
+instance (w : «第三十五条の三の二十一の事実») (o : Ref «第三十五条の三の二十一の命令») :
+    Decidable («必要の限度においてする命令» w o) := by
+  unfold «必要の限度においてする命令»; infer_instance
 
 /-- 第二項・第三項: 第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の
 五、第三十五条の三の七本文又は前条の規定に違反している（その行為等について、当該業者が。）。 -/
-@[provision "35_3_21/2"]
+@[provision "35_3_21/2", term "個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文又は前条の規定に違反している"
+    en "an individual credit purchase intermediary violates Article 35-3-3(1) main clause, (3) or (4), Article 35-3-4 main clause, Article 35-3-5, Article 35-3-7 main clause or the preceding Article"]
 def «第二項の規定に違反している» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») (v : «違反に係る事実») : Prop :=
   match v with
@@ -197,7 +216,8 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 
 /-- 第一項: 第三十五条の三の三第一項本文、…、第三十五条の三の十第四項、第三十五条の三の十一第六項、前条、
 第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反している。 -/
-@[provision "35_3_21/1"]
+@[provision "35_3_21/1", term "個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文、第三十五条の三の十第四項、第三十五条の三の十一第六項、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反している"
+    en "an individual credit purchase intermediary violates the provisions listed in paragraph 1"]
 def «第一項の規定に違反している» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») (v : «違反に係る事実») : Prop :=
   match v with
@@ -206,7 +226,7 @@ def «第一項の規定に違反している» (w : «第三十五条の三の�
   | .«第三十五条の三の十一» s d g g2 =>
     ¬ «第三十五条の三の十一».«第六項の義務を履行した» w.«to第三十五条の三の十一の事実»
       «個別信用購入あつせん業者» s d g g2
-  | .«加入業者の義務» x => «加入業者の義務に違反している» w.«to加入業者の義務に係る状況» «個別信用購入あつせん業者» x
+  | .«加入業者の義務» x => «加入業者の義務に違反している» w.«to第三十条の五の三第一項の加入業者の事実» «個別信用購入あつせん業者» x
   | _ => «第二項の規定に違反している» w «個別信用購入あつせん業者» v
 
 instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法».«人») (v : «違反に係る事実») :
@@ -216,20 +236,22 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 /-- 第一項: 経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は第三十五条の三の五十九
 第一項の規定に違反していると認めるときは、その必要の限度において、当該個別信用購入あつせん業者に対し、個別信用
 購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる（命令をするかは裁量）。 -/
-@[provision "35_3_21/1", term "個別信用購入あつせん業者に対する改善命令" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against an individual credit purchase intermediary"]
+@[provision "35_3_21/1", term "経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文、第三十五条の三の十第四項、第三十五条の三の十一第六項、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反していると認めるときは、その必要の限度において、当該個別信用購入あつせん業者に対し、個別信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    en "The Minister of Economy, Trade and Industry may, when finding that an individual credit purchase intermediary violates the listed provisions, order it, to the extent necessary, to take measures necessary to improve the operation of its individual credit purchase intermediation business"]
 def «改善命令をすることができる» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十五条の三の二十一の命令») : Prop :=
   «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «個別信用購入あつせん業者» ∧
   (∃ v ∈ w.«第三十五条の三の二十一_違反の有無を判断する行為等» «個別信用購入あつせん業者»,
     «第一項の規定に違反している» w «個別信用購入あつせん業者» v) ∧
-  «必要の限度において業務の運営を改善するため必要な措置» w «命令»
+  «業務の運営を改善するため必要な措置» w «命令» ∧ «必要の限度においてする命令» w «命令»
 
 instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法».«人») (o : Ref «第三十五条の三の二十一の命令») :
     Decidable («改善命令をすることができる» w p o) := by
   unfold «改善命令をすることができる»; infer_instance
 
 /-- 第一項: 命令をするときは、命令をすることができる場合である。 -/
-@[provision "35_3_21/1"]
+@[provision "35_3_21/1", term "当該個別信用購入あつせん業者に対し、個別信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずる"
+    en "orders that individual credit purchase intermediary to take measures necessary to improve the operation of its individual credit purchase intermediation business"]
 def «命令が第一項に適合する» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十五条の三の二十一の命令») : Prop :=
   ∀ _d ∈ (w.«第三十五条の三の二十一_命令をする日» «命令»).toList,
@@ -241,7 +263,7 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 
 /-- 第一項の規定による命令がされた（命令をし、それが第一項の命令をすることができる場合のものである。第三十五条の
 三の三十二第二項第一号が呼ぶ。）。 -/
-@[provision "35_3_21/1"]
+@[provision "35_3_21/3", term "第一項の規定による命令" en "an order under paragraph (1) (made where it may be made)"]
 def «第一項の規定による命令がある» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十五条の三の二十一の命令») : Prop :=
   (w.«第三十五条の三の二十一_命令をする日» «命令»).isSome = true ∧
@@ -255,7 +277,8 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 
 /-- 第二項: 個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、
 第三十五条の三の五、第三十五条の三の七本文又は前条の規定に違反している場合。 -/
-@[provision "35_3_21/2"]
+@[provision "35_3_21/2", term "個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文又は前条の規定に違反している場合"
+    en "where an individual credit purchase intermediary violates Article 35-3-3(1) main clause, (3) or (4), Article 35-3-4 main clause, Article 35-3-5, Article 35-3-7 main clause or the preceding Article"]
 def «第二項の場合» (w : «第三十五条の三の二十一の事実») («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «個別信用購入あつせん業者» ∧
   ∃ v ∈ w.«第三十五条の三の二十一_違反の有無を判断する行為等» «個別信用購入あつせん業者»,
@@ -267,7 +290,8 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 /-- 第二項: 経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は前条の規定に違反して
 いる場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない
 （命令をする行政機関が、内閣総理大臣に対して、命令の日に先立つて）。 -/
-@[provision "35_3_21/2", term "個別信用購入あつせん業者に対する改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order (individual credit purchase intermediary)"]
+@[provision "35_3_21/2", term "経済産業大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文又は前条の規定に違反している場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない"
+    en "Where an individual credit purchase intermediary violates the provisions listed in paragraph 2, the Minister of Economy, Trade and Industry must consult the Prime Minister in advance when about to issue an order under the preceding paragraph"]
 def «第二項の協議義務» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十五条の三の二十一の命令») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -292,7 +316,7 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 /-! ## 第三項 -/
 
 /-- 第三項: 購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき（判断を要する事項）。 -/
-@[provision "35_3_21/3", term "購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき" context "改善命令"
+@[provision "35_3_21/3", term "購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるとき"
     actor "内閣総理大臣"
     en "when necessary to protect the interests of purchasers or service recipients (improvement order)"
     status "open"]
@@ -307,7 +331,8 @@ instance (w : «第三十五条の三の二十一の事実») (p : Ref «民法�
 /-- 第三項: 内閣総理大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、…又は前条の規定に違反して
 いる場合において、購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるときは、経済産業大臣に
 対し、第一項の規定による命令に関し、必要な意見を述べることができる。 -/
-@[provision "35_3_21/3", term "個別信用購入あつせん業者に対する改善命令に関する内閣総理大臣の意見" paraphrase "第一項の規定による命令に関し、必要な意見を述べることができる" en "Prime Minister's opinion on an improvement order (individual credit purchase intermediary)"]
+@[provision "35_3_21/3", term "内閣総理大臣は、個別信用購入あつせん業者が第三十五条の三の三第一項本文、第三項若しくは第四項、第三十五条の三の四本文、第三十五条の三の五、第三十五条の三の七本文又は前条の規定に違反している場合において、購入者又は役務の提供を受ける者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、必要な意見を述べることができる" actor "内閣総理大臣"
+    en "Where an individual credit purchase intermediary violates the provisions listed in paragraph 2, the Prime Minister may, when finding it necessary to protect the interests of purchasers or service recipients, state necessary opinions to the Minister of Economy, Trade and Industry concerning an order under paragraph 1"]
 def «意見を述べることができる» (w : «第三十五条の三の二十一の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第二項の場合» w «個別信用購入あつせん業者» ∧ «利益を保護するため必要がある» w «個別信用購入あつせん業者»

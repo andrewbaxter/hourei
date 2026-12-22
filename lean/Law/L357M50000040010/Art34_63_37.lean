@@ -31,16 +31,9 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 第一項 -/
 
-/-- 第一項: 申出に係る期限日（法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第二項後段に
-より定めるべき日）。r は申出、a はその承諾日。 -/
-@[provision "34_63_37/1"]
-def «第三十四条の六十三の三十七_期限日» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Date :=
-  «第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a
-
 /-- 第一項第二号: 承諾日 s から期限日 e までの期間が一月を超えない場合（第十四条の十一の十二第一項第二号と同じ
 判定）。 -/
-@[provision "34_63_37/1/2"]
+@[provision "34_63_37/1/2", term "承諾日から期限日までの期間が一月を超えない場合" en "where the period from the consent date to the expiry date does not exceed one month"]
 def «第三十四条の六十三の三十七第一項第二号の場合» (s e : Date) : Prop :=
   «第十四条の十一の十二第一項第二号の場合» s e
 
@@ -49,7 +42,7 @@ instance (s e : Date) : Decidable («第三十四条の六十三の三十七第�
 
 /-- 第一項第一号: 承諾日 s から期限日 e までの期間が一年に満たない場合（次号に掲げる場合を除く。第十四条の十一の
 十二第一項第一号と同じ読み方で、期限日が承諾日から起算して一年を経過する日より前であること）。 -/
-@[provision "34_63_37/1/1"]
+@[provision "34_63_37/1/1", term "承諾日から期限日までの期間が一年に満たない場合（次号に掲げる場合を除く。）" en "where the period from the consent date to the expiry date is less than one year (excluding the case in the following item)"]
 def «第三十四条の六十三の三十七第一項第一号の場合» (s e : Date) : Prop :=
   unless' (e < Period.endFrom s (.years 1)) («第三十四条の六十三の三十七第一項第二号の場合» s e)
 
@@ -57,20 +50,20 @@ instance (s e : Date) : Decidable («第三十四条の六十三の三十七第�
   unfold «第三十四条の六十三の三十七第一項第一号の場合»; infer_instance
 
 /-- 第一項第一号: 当該期間（承諾日 s から期限日 e までの期間）から一月を控除した期間。 -/
-@[provision "34_63_37/1/1"]
+@[provision "34_63_37/1/1", term "当該期間から一月を控除した期間" en "that period less one month"]
 def «第三十四条の六十三の三十七第一項第一号の期間» (s e : Date) : Period :=
   «第十四条の十一の十二第一項第一号の期間» s e
 
 /-- 第一項第二号: 一日。 -/
-@[provision "34_63_37/1/2"]
+@[provision "34_63_37/1/2", term "一日" en "one day"]
 def «第三十四条の六十三の三十七第一項第二号の期間» : Period := «第十四条の十一の十二第一項第二号の期間»
 
 /-- 第一項本文: 十一月。 -/
-@[provision "34_63_37/1"]
+@[provision "34_63_37/1", term "十一月" en "eleven months"]
 def «第三十四条の六十三の三十七第一項の原則の期間» : Period := «第十四条の十一の十二第一項の原則の期間»
 
 /-- 第一項: 承諾日 s、期限日 e のときの期間。十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）。 -/
-@[provision "34_63_37/1"]
+@[provision "34_63_37/1", term "十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）" en "eleven months (or, in the cases listed in the following items, the period specified in each item)"]
 def «第三十四条の六十三の三十七第一項の期間» (s e : Date) : Period :=
   if «第三十四条の六十三の三十七第一項第二号の場合» s e then «第三十四条の六十三の三十七第一項第二号の期間»
   else if «第三十四条の六十三の三十七第一項第一号の場合» s e then
@@ -83,30 +76,24 @@ def «第三十四条の六十三の三十七第一項の期間» (s e : Date) :
 更新申出によるものである場合）における前項の規定の適用については、同項各号中「承諾日」とあるのは「前回の期限日の
 翌日」とする。r は申出、a はその承諾日。起算日は Art52_60_17 の `«第五十二条の六十の十七_第三十四条の三の起算日»`
 （前回の期限日の翌日）による。 -/
-@[provision "34_63_37/2"]
+@[provision "34_63_37/2", term "準用金融商品取引法第三十四条の三第八項に規定する場合における前項の規定の適用については、同項各号中「承諾日」とあるのは、「前回の期限日の翌日」とする" en "for the application of the preceding paragraph in the case under Article 34-3, paragraph 8 of the applied Financial Instruments and Exchange Act, \"consent date\" in its items reads as \"the day after the previous expiry date\""]
 def «第三十四条の六十三の三十七第二項_更新申出の場合の期間» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
   «第三十四条の六十三の三十七第一項の期間» («第五十二条の六十の十七_第三十四条の三の起算日» w r a)
-    («第三十四条の六十三の三十七_期限日» w r a)
+    («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a)
 
 /-! ## 法第五十二条の六十の十七（金融商品取引法第三十四条の三第七項）の期間 -/
 
 /-- 第一項・第二項: 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第七項に規定する内閣府令で
 定める期間。申出が更新申出によるもの（前回の期限日がある）であれば第二項の読替えにより、そうでなければ承諾日 a
-から起算して第一項による。 -/
-@[provision "34_63_37/1", term "内閣府令で定める期間" context "第三十四条の六十三の三十七" en "period required before a renewal request (corporation, electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第七項の内閣府令で定める期間»]
+から起算して第一項による。期限日は Art52_60_17 の `«第五十二条の六十の十七_第三十四条の三の期限日とすべき日»`。 -/
+@[provision "34_63_37/1", term "準用金融商品取引法第三十四条の三第七項に規定する内閣府令で定める期間は、十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）とする"
+    en "the period specified by Cabinet Office Order under Article 34-3, paragraph 7 of the applied Financial Instruments and Exchange Act is eleven months (or, in the cases listed in the following items, the period specified in each item)",
+  defines «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第七項の内閣府令で定める期間»]
 def «第三十四条の六十三の三十七_内閣府令で定める期間» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
   if (w.«更新申出に係る前回の期限日» r).isSome then
     «第三十四条の六十三の三十七第二項_更新申出の場合の期間» w r a
-  else «第三十四条の六十三の三十七第一項の期間» a («第三十四条の六十三の三十七_期限日» w r a)
-
-/-- 第一項（金融商品取引法第三十四条の三第七項・第八項）: 更新申出をすることができる最初の日（承諾日（更新申出
-によるものであれば前回の期限日の翌日）から起算して本条の期間を経過する日）。 -/
-@[provision "34_63_37/1"]
-def «第三十四条の六十三の三十七_更新申出ができる最初の日» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Date :=
-  Period.endFrom («第五十二条の六十の十七_第三十四条の三の起算日» w r a)
-    («第三十四条の六十三の三十七_内閣府令で定める期間» w r a)
+  else «第三十四条の六十三の三十七第一項の期間» a («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a)
 
 end «銀行法施行規則»

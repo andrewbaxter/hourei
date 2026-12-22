@@ -141,7 +141,7 @@ example : ¬ «第五十二条の八十二_第五十二条の七十三の規定�
 def «違反事案» : «第五十二条の八十二の事実» := «第六十五条違反事案»
 
 example : «第五十二条の八十二第二項の法務大臣への協議義務» «判断日» «違反事案» «機関G» «命令1» =
-    some { obligor := .organ «金融庁長官», owedTo := .organ «法務大臣», deadline := .inAdvanceOf ⟨2027, 2, 1⟩ } := by
+    some { obligor := .organ «金融庁長官», owedTo := .organ «法務省設置法».«法務大臣», deadline := .inAdvanceOf ⟨2027, 2, 1⟩ } := by
   decide
 example : «第五十二条の八十二第二項の法務大臣への協議義務» «判断日» «事案» «機関G» «命令1» = none := by decide
 /-- 命令をしようとしないときは協議を要しない。 -/

@@ -30,11 +30,16 @@ structure «第三十四条の六十三の七_役員の精神の機能に関す�
   «第三十四条の六十三の七_精神の機能の障害のため取扱業に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
 
+attribute [provision "34_63_7/1",
+  term "精神の機能の障害のため電子決済等取扱業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない"
+    en "due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute duties for electronic settlement handling business"]
+  «第三十四条の六十三の七_役員の精神の機能に関する事実».«第三十四条の六十三の七_精神の機能の障害のため取扱業に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
+
 /-- 法第五十二条の六十の六第一項第九号イに規定する内閣府令で定める者は、精神の機能の障害のため電子決済等取扱業に
 係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "34_63_7/1",
-  term "法第五十二条の六十の六第一項第九号イに規定する内閣府令で定める者"
-    en "person specified by Cabinet Office Ordinance under Article 52-60-6(1)(ix)(a) of the Act", defines «銀行法».«第五十二条の六十の六第一項第九号イ»]
+  term "法第五十二条の六十の六第一項第九号イに規定する内閣府令で定める者は、精神の機能の障害のため電子決済等取扱業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
+    en "the person specified by Cabinet Office Ordinance under Article 52-60-6(1)(ix)(a) of the Act is a person who, due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute duties for electronic settlement handling business", defines «銀行法».«第五十二条の六十の六第一項第九号イ»]
 def «第三十四条の六十三の七_職務を適正に執行することができない者»
     (w : «第三十四条の六十三の七_役員の精神の機能に関する事実») («役員» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の七_精神の機能の障害のため取扱業に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»

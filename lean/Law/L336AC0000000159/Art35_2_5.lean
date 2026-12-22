@@ -53,16 +53,19 @@ structure «第三十五条の二の五の事実» extends «第三十五条の�
   定める場合に該当するか（委任事項）。 -/
   «第三十五条の二の五ただし書の場合に該当する» : Ref «カード等の交付等又は極度額の増額» → Bool
 
+attribute [provision "35_2_5/1", term "当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "a case specified by ordinance of METI and the Cabinet Office as causing no hindrance to the protection of the user" status "delegated"] «割賦販売法».«第三十五条の二の五».«第三十五条の二の五の事実».«第三十五条の二の五ただし書の場合に該当する»
+
 /-- 第一項: 当該利用者に交付し若しくは付与しようとするカード等に係る極度額又は当該増額された後の極度額が、
 その交付等又は増額のために業者が当該利用者についてした算定による利用者支払可能見込額を超える。 -/
-@[provision "35_2_5/1"]
+@[provision "35_2_5/1", term "当該利用者に交付し若しくは付与しようとするカード等に係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超える"
+    en "the credit limit of the card, etc. to be issued or granted to the user, or the credit limit after the increase, exceeds the user's estimated payable amount"]
 def «極度額が利用者支払可能見込額を超える» (w : «第三十五条の二の五の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   ∃ s ∈ w.«第三十条の五の五_交付等又は増額のためにした算定» a,
     «第三十条の五の五».«業者が利用者についてした算定» w.«to第三十条の五の五の事実»
       «登録少額包括信用購入あつせん業者» «利用者» a s ∧
     «利用者支払可能見込額» w.«to第三十条の五の四の事実» s <
-      «第三十五条の二の三».«交付等又は増額後の極度額» w.«to包括信用購入あつせんのカード等の交付等の事実» a
+      «第三十五条の二の三».«交付等又は増額後の極度額» w.«toカード等の交付等又は極度額の増額の事実» a
 
 instance (w : «第三十五条の二の五の事実») (p q : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Decidable («極度額が利用者支払可能見込額を超える» w p q a) := by
@@ -70,7 +73,7 @@ instance (w : «第三十五条の二の五の事実») (p q : Ref «民法».«
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "35_2_5/1", term "利用者の保護に支障を生ずることがない場合" context "第三十五条の二の五" en "cases with no hindrance to user protection (Art. 35-2-5)" status "delegated"]
+@[provision "35_2_5/1", term "ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the user (Art. 35-2-5)"]
 def «ただし書の場合» (w : «第三十五条の二の五の事実») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   w.«第三十五条の二の五ただし書の場合に該当する» a = true
 
@@ -83,7 +86,8 @@ instance (w : «第三十五条の二の五の事実») (a : Ref «カード等�
 等に係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは
 付与し、又は極度額を増額してはならない。ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・
 内閣府令で定める場合は、この限りでない。 -/
-@[provision "35_2_5/1", term "利用者支払可能見込額を超える場合のカード等の交付等の禁止" context "登録少額包括信用購入あつせん業者" paraphrase "当該カード等を交付し若しくは付与し、又は極度額を増額してはならない" en "prohibition on issuing cards beyond the user's estimated payable amount"]
+@[provision "35_2_5/1", term "登録少額包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合において、当該利用者に交付し若しくは付与しようとするカード等に係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは付与し、又は極度額を増額してはならない"
+    en "a registered small-amount comprehensive credit purchase intermediary must not issue or grant a card, etc. or increase a credit limit where the credit limit would exceed the user's estimated payable amount"]
 def «交付等をしてはならない» («極度額の上限として政令で定める金額» : Nat) (w : «第三十五条の二の五の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   «第三十五条の二の四».«登録少額業者が交付等又は増額をしようとする» «極度額の上限として政令で定める金額»
@@ -96,7 +100,8 @@ instance (g : Nat) (w : «第三十五条の二の五の事実») (p q : Ref «�
   unfold «交付等をしてはならない»; infer_instance
 
 /-- 第一項本文の違反: 禁止される場合に交付等又は増額をした。 -/
-@[provision "35_2_5/1"]
+@[provision "35_2_5/1", term "当該カード等を交付し若しくは付与し、又は極度額を増額してはならない"
+    en "must not issue or grant the card, etc. or increase the credit limit (breached by doing so)"]
 def «第三十五条の二の五本文に違反する» («極度額の上限として政令で定める金額» : Nat) (w : «第三十五条の二の五の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   «交付等をしてはならない» «極度額の上限として政令で定める金額» w «登録少額包括信用購入あつせん業者» «利用者» a ∧

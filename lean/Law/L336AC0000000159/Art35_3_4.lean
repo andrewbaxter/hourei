@@ -19,7 +19,7 @@ import Law.L336AC0000000159.Art35_3_3
   受領契約を除く。業者が受領契約の取引の代金に相当する額の交付をする者であり、その人が取引の購入者等であること。）。
 * 「前条第一項本文の規定による調査により得られた事項を基礎として算定した個別支払可能見込額」は、その受領契約のために
   その業者がその購入者等についてした前条第一項本文の調査（前条の `«業者が購入者等についてした調査»`。前条の事実
-  `«個別信用購入あつせん関係受領契約のためにした調査»` が挙げる。）について、前条の `«調査に基づく個別支払可能見込額»`
+  `«個別信用購入あつせん関係受領契約のためにした調査»` が挙げる。）について、調査により得られた原資の見込額から得られた生活維持費を除いた額
   による。読み方の判断（第三十条の二の二と同じ。）: そのような調査が複数あるときは、そのいずれかにより得られた事項を
   基礎として算定した額を超えれば足りる。そのような調査がないとき（前条第一項ただし書の場合、又は前条違反の場合）は、
   本条の算定の基礎がなく、本条の禁止は生じない（前条の違反は前条の規定が扱う。）。参照符号化は調査を一つの記録として
@@ -54,10 +54,12 @@ structure «第三十五条の三の四の事実» extends «第三十五条の�
   経済産業省令・内閣府令で定める場合に該当するか（委任事項。府令が符号化されるまでは入力とする。）。 -/
   «第三十五条の三の四ただし書の府令で定める場合に該当する» : Ref «個別信用購入あつせん関係受領契約» → Bool
 attribute [provision "35_3_4/1", term "支払総額のうち一年間に支払うこととなる額" en "amount payable within one year out of the total payment amount"] «割賦販売法».«第三十五条の三の四».«第三十五条の三の四の事実».«支払総額のうち一年間に支払うこととなる額»
+attribute [provision "35_3_4/1", term "保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "falls under a case specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient" status "delegated"] «割賦販売法».«第三十五条の三の四».«第三十五条の三の四の事実».«第三十五条の三の四ただし書の府令で定める場合に該当する»
 
 /-- 購入者又は役務の提供を受ける者の支払総額のうち一年間に支払うこととなる額（受領契約の取引の支払総額を上限と
 する。）。 -/
-@[provision "35_3_4/1"]
+@[provision "35_3_4/1", term "購入者又は役務の提供を受ける者の支払総額のうち一年間に支払うこととなる額"
+    en "amount payable within one year out of the total payment amount of the purchaser or service recipient"]
 def «支払総額のうち一年間に支払うこととなる額» (w : «第三十五条の三の四の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Nat :=
   min (w.«支払総額のうち一年間に支払うこととなる額» c)
@@ -66,14 +68,16 @@ def «支払総額のうち一年間に支払うこととなる額» (w : «第�
 
 /-- 前条第一項本文の規定による調査（その受領契約のためにその業者がその購入者等についてしたもの）により得られた
 事項を基礎として算定した個別支払可能見込額。 -/
-@[provision "35_3_4/1"]
+@[provision "35_3_4/1", term "前条第一項本文の規定による調査により得られた事項を基礎として算定した個別支払可能見込額"
+    en "individual estimated payable amount calculated on the basis of the matters obtained by the investigation under the main clause of paragraph (1) of the preceding Article"]
 def «調査により得られた事項を基礎として算定した個別支払可能見込額» (w : «第三十五条の三の四の事実»)
     (s : Ref «個別支払可能見込額の調査») : Nat :=
-  «調査に基づく個別支払可能見込額» w.«to個別支払可能見込額の調査の事実» s
+  «個別支払可能見込額» w.«to第三十五条の三の三の事実».«to個別支払可能見込額の調査の事実» s
 
 /-- 支払総額のうち一年間に支払うこととなる額が、前条第一項本文の規定による調査（その受領契約のために業者が当該
 購入者等についてしたもの）により得られた事項を基礎として算定した個別支払可能見込額を超える。 -/
-@[provision "35_3_4/1"]
+@[provision "35_3_4/1", term "購入者又は役務の提供を受ける者の支払総額のうち一年間に支払うこととなる額が、前条第一項本文の規定による調査により得られた事項を基礎として算定した個別支払可能見込額を超える"
+    en "the amount payable within one year out of the total payment amount exceeds the individual estimated payable amount calculated from the investigation"]
 def «個別支払可能見込額を超える» (w : «第三十五条の三の四の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
@@ -89,7 +93,7 @@ instance (w : «第三十五条の三の四の事実») (p q : Ref «民法».«
 
 /-- ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業
 省令・内閣府令で定める場合（府令が定める）。 -/
-@[provision "35_3_4/1", term "保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" context "第三十五条の三の四" en "case specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient" status "delegated"]
+@[provision "35_3_4/1", term "ただし、当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient" status "delegated"]
 def «ただし書» (w : «第三十五条の三の四の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   w.«第三十五条の三の四ただし書の府令で定める場合に該当する» c = true
 
@@ -102,7 +106,8 @@ instance (w : «第三十五条の三の四の事実») (c : Ref «個別信用�
 規定による調査により得られた事項を基礎として算定した個別支払可能見込額を超えるときは、当該個別信用
 購入あつせん関係受領契約を締結してはならない。ただし、当該購入者又は当該役務の提供を受ける者の保護に
 支障を生ずることがない場合として府令で定める場合は、この限りでない。 -/
-@[provision "35_3_4/1", term "当該個別信用購入あつせん関係受領契約を締結してはならない" en "prohibition on receipt contracts beyond the individual estimated payable amount"]
+@[provision "35_3_4/1", term "個別信用購入あつせん業者は、個別信用購入あつせん関係受領契約を締結しようとする場合において、購入者又は役務の提供を受ける者の支払総額のうち一年間に支払うこととなる額が、前条第一項本文の規定による調査により得られた事項を基礎として算定した個別支払可能見込額を超えるときは、当該個別信用購入あつせん関係受領契約を締結してはならない"
+    en "an individual credit purchase intermediary must not conclude the receipt contract where the amount payable within one year exceeds the individual estimated payable amount"]
 def «締結してはならない» (w : «第三十五条の三の四の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
@@ -116,7 +121,8 @@ instance (w : «第三十五条の三の四の事実») (p q : Ref «民法».«
   unfold «締結してはならない»; infer_instance
 
 /-- 第一項の禁止に違反する: 締結してはならない場合に、当該個別信用購入あつせん関係受領契約を締結した。 -/
-@[provision "35_3_4/1"]
+@[provision "35_3_4/1", term "当該個別信用購入あつせん関係受領契約を締結してはならない"
+    en "must not conclude the receipt contract (breached by doing so)"]
 def «禁止に違反する» (w : «第三十五条の三の四の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=

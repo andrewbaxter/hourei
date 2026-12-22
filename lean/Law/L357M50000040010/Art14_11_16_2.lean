@@ -35,7 +35,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項第二号: 承諾日 s から期限日 e までの期間が一月を超えない場合（第十四条の十一の十二第一項第二号と
 同じ。）。 -/
-@[provision "14_11_16_2/1/2"]
+@[provision "14_11_16_2/1/2", term "承諾日から期限日までの期間が一月を超えない場合" en "where the period from the consent date to the expiry date does not exceed one month"]
 def «第十四条の十一の十六の二第一項第二号の場合» (s e : Date) : Prop :=
   «第十四条の十一の十二第一項第二号の場合» s e
 
@@ -44,7 +44,7 @@ instance (s e : Date) : Decidable («第十四条の十一の十六の二第一�
 
 /-- 第一項第一号: 承諾日 s から期限日 e までの期間が一年に満たない（期限日が承諾日から起算して一年を経過する日
 より前である）場合（次号に掲げる場合を除く。）。 -/
-@[provision "14_11_16_2/1/1"]
+@[provision "14_11_16_2/1/1", term "承諾日から期限日までの期間が一年に満たない場合（次号に掲げる場合を除く。）" en "where the period from the consent date to the expiry date is less than one year (excluding the case in the next item)"]
 def «第十四条の十一の十六の二第一項第一号の場合» (s e : Date) : Prop :=
   unless' (e < Period.endFrom s (.years 1)) («第十四条の十一の十六の二第一項第二号の場合» s e)
 
@@ -52,20 +52,20 @@ instance (s e : Date) : Decidable («第十四条の十一の十六の二第一�
   unfold «第十四条の十一の十六の二第一項第一号の場合»; infer_instance
 
 /-- 第一項第一号: 当該期間から一月を控除した期間（第十四条の十一の十二第一項第一号と同じ。）。 -/
-@[provision "14_11_16_2/1/1"]
+@[provision "14_11_16_2/1/1", term "当該期間から一月を控除した期間" en "that period less one month"]
 def «第十四条の十一の十六の二第一項第一号の期間» (s e : Date) : Period :=
   «第十四条の十一の十二第一項第一号の期間» s e
 
 /-- 第一項第二号: 一日。 -/
-@[provision "14_11_16_2/1/2"]
+@[provision "14_11_16_2/1/2", term "一日" en "one day"]
 def «第十四条の十一の十六の二第一項第二号の期間» : Period := «第十四条の十一の十二第一項第二号の期間»
 
 /-- 第一項本文: 十一月。 -/
-@[provision "14_11_16_2/1"]
+@[provision "14_11_16_2/1", term "十一月" en "eleven months"]
 def «第十四条の十一の十六の二第一項の原則の期間» : Period := «第十四条の十一の十二第一項の原則の期間»
 
 /-- 第一項: 承諾日 s、期限日 e のときの期間。十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）。 -/
-@[provision "14_11_16_2/1"]
+@[provision "14_11_16_2/1", term "十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）" en "eleven months (or, in the cases listed in the following items, the period specified in the relevant item)"]
 def «第十四条の十一の十六の二第一項の期間» (s e : Date) : Period :=
   if «第十四条の十一の十六の二第一項第二号の場合» s e then «第十四条の十一の十六の二第一項第二号の期間»
   else if «第十四条の十一の十六の二第一項第一号の場合» s e then «第十四条の十一の十六の二第一項第一号の期間» s e
@@ -76,7 +76,7 @@ def «第十四条の十一の十六の二第一項の期間» (s e : Date) : Pe
 /-- 第二項: 金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第八項に規定する場合（更新申出
 をする場合）における前項の規定の適用については、同項中「承諾日」とあるのは「前回の期限日の翌日」とする。r は
 申出、a はその承諾日。起算日は Art13_4 の `«第十三条の四_第三十四条の三の起算日»`（前回の期限日の翌日）。 -/
-@[provision "14_11_16_2/2"]
+@[provision "14_11_16_2/2", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第八項に規定する場合における前項の規定の適用については、同項中「承諾日」とあるのは、「前回の期限日の翌日」とする" en "for the application of the preceding paragraph in the case under Article 34-3(8) of the Financial Instruments and Exchange Act as applied mutatis mutandis, 'consent date' in that paragraph is deemed to be replaced with 'the day following the previous expiry date'"]
 def «第十四条の十一の十六の二第二項_更新申出の場合の期間» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Period :=
   «第十四条の十一の十六の二第一項の期間» («第十三条の四_第三十四条の三の起算日» w r a)
@@ -87,8 +87,7 @@ def «第十四条の十一の十六の二第二項_更新申出の場合の期�
 /-- 第一項・第二項: 法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条
 の三第七項に規定する内閣府令で定める期間（個人の申出者）。申出が更新申出によるもの（前回の期限日がある）で
 あれば第二項の読替えにより、そうでなければ承諾日 a から起算して第一項による。 -/
-@[provision "14_11_16_2/1", term "更新申出をするために必要な期間" context "個人"
-    paraphrase "第三十四条の三第七項に規定する内閣府令で定める期間" en "period required before a renewal request",
+@[provision "14_11_16_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第七項に規定する内閣府令で定める期間は、十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）とする" en "the period specified by Cabinet Office Ordinance under Article 34-3(7) of the Financial Instruments and Exchange Act as applied mutatis mutandis is eleven months (or the period specified in the following items)",
   defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第七項の内閣府令で定める期間»]
 def «第十四条の十一の十六の二_内閣府令で定める期間» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Period :=

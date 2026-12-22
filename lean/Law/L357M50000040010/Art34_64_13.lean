@@ -38,7 +38,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第三十四条の六十四の十三: 電子決済等代行業者が取り扱う一の電子決済等代行業の利用者に関する情報。 -/
-@[provision "34_64_13/1", entity]
+@[provision "34_64_13/1", term "電子決済等代行業の利用者に関する情報" en "information on users of electronic payment intermediary services", entity]
 structure «第三十四条の六十四の十三_取り扱う利用者に関する情報» where
   deriving Repr, DecidableEq
 
@@ -64,6 +64,11 @@ structure «第三十四条の六十四の十三の事実» extends «第三十�
   適切な措置を講じているか（判断を要する。）。 -/
   «個人利用者情報の取扱いの委託先の監督について必要かつ適切な措置を講じている» : Ref «民法».«人» → Bool
 attribute [provision "34_64_13/1", term "当該情報の取扱いを委託する" en "entrusts the handling of the information to another person"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«第三十四条の六十四の十三_情報の取扱いを委託する»
+attribute [provision "34_64_13/1", term "その取り扱う個人である電子決済等代行業の利用者に関する情報" en "information it handles"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«第三十四条の六十四の十三_取り扱う情報»
+attribute [provision "34_64_13/1", term "電子決済等代行業の利用者に関する情報" en "user to whom the information relates"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«第三十四条の六十四の十三_情報に係る利用者»
+attribute [provision "34_64_13/1", term "安全管理" en "security management (has taken necessary and appropriate measures for it)"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«個人利用者情報の安全管理について必要かつ適切な措置を講じている»
+attribute [provision "34_64_13/1", term "従業者の監督" en "supervision of employees (has taken necessary and appropriate measures for it)"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«個人利用者情報に係る従業者の監督について必要かつ適切な措置を講じている»
+attribute [provision "34_64_13/1", term "その委託先の監督" en "supervision of its outsourcees (has taken necessary and appropriate measures for it)"] «銀行法施行規則».«第三十四条の六十四の十三の事実».«個人利用者情報の取扱いの委託先の監督について必要かつ適切な措置を講じている»
 
 /-! ## 第三十四条の六十四の十三 -/
 
@@ -90,7 +95,7 @@ instance (w : «第三十四条の六十四の十三の事実») (i : Ref «第�
   unfold «第三十四条の六十四の十三_個人である利用者に関する情報»; infer_instance
 
 /-- 第三十四条の六十四の十三: その取り扱う個人である電子決済等代行業の利用者に関する情報がある。 -/
-@[provision "34_64_13/1"]
+@[provision "34_64_13/1", term "その取り扱う個人である電子決済等代行業の利用者に関する情報" en "information on individual users that it handles"]
 def «第三十四条の六十四の十三_個人である利用者に関する情報を取り扱う» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«第三十四条の六十四の十三_取り扱う情報» «電子決済等代行業者»,
@@ -101,7 +106,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
   unfold «第三十四条の六十四の十三_個人である利用者に関する情報を取り扱う»; infer_instance
 
 /-- 第三十四条の六十四の十三: 個人である利用者に関する情報の取扱いを委託する場合である。 -/
-@[provision "34_64_13/1"]
+@[provision "34_64_13/1", term "当該情報の取扱いを委託する場合" en "where the handling of the information is outsourced"]
 def «第三十四条の六十四の十三_当該情報の取扱いを委託する場合» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«第三十四条の六十四の十三_取り扱う情報» «電子決済等代行業者»,
@@ -114,7 +119,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
 
 /-- 第三十四条の六十四の十三: 当該情報の安全管理について、漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "必要かつ適切な措置" context "安全管理" en "necessary and appropriate measures for security management of individual user information" status "open"]
+@[provision "34_64_13/1", term "安全管理" en "security management of the information (necessary and appropriate measures for it)" status "open"]
 def «第三十四条の六十四の十三_安全管理の必要かつ適切な措置» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«個人利用者情報の安全管理について必要かつ適切な措置を講じている» «電子決済等代行業者» = true
@@ -125,7 +130,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
 
 /-- 第三十四条の六十四の十三: 従業者の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ
 適切な措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "必要かつ適切な措置" context "従業者の監督" en "necessary and appropriate measures for supervision of employees (individual user information)" status "open"]
+@[provision "34_64_13/1", term "従業者の監督" en "supervision of employees (necessary and appropriate measures for it)" status "open"]
 def «第三十四条の六十四の十三_従業者の監督の必要かつ適切な措置» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«個人利用者情報に係る従業者の監督について必要かつ適切な措置を講じている» «電子決済等代行業者» = true
@@ -136,7 +141,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
 
 /-- 第三十四条の六十四の十三: 委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ
 適切な措置（判断を要する。）。 -/
-@[provision "34_64_13/1", term "必要かつ適切な措置" context "委託先の監督" en "necessary and appropriate measures for supervision of outsourcees (individual user information)" status "open"]
+@[provision "34_64_13/1", term "その委託先の監督" en "supervision of its outsourcees (necessary and appropriate measures for it)" status "open"]
 def «第三十四条の六十四の十三_委託先の監督の必要かつ適切な措置» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«個人利用者情報の取扱いの委託先の監督について必要かつ適切な措置を講じている» «電子決済等代行業者» = true
@@ -147,7 +152,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
 
 /-- 第三十四条の六十四の十三: 個人である利用者に関する情報の安全管理、従業者の監督及び（取扱いを委託する場合には）
 委託先の監督について必要かつ適切な措置を講じている（措置を講ずる者の地位を問わない内容）。 -/
-@[provision "34_64_13/1"]
+@[provision "34_64_13/1", term "その取り扱う個人である電子決済等代行業の利用者に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置" en "necessary and appropriate measures, for security management of the information on individual users it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第三十四条の六十四の十三_必要かつ適切な措置を講じている» (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の十三_安全管理の必要かつ適切な措置» w «電子決済等代行業者» ∧
@@ -162,7 +167,7 @@ instance (w : «第三十四条の六十四の十三の事実») (p : Ref «民�
 /-- 第三十四条の六十四の十三: 電子決済等代行業者は、その取り扱う個人である電子決済等代行業の利用者に関する情報に
 ついて、必要かつ適切な措置を講じなければならない（期限の定めのない継続的な義務。電子決済等代行業者が負い、特定の
 者に対して負うものではない。）。 -/
-@[provision "34_64_13/1", term "当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置" en "necessary and appropriate measures to prevent leakage, loss or damage of individual user information"]
+@[provision "34_64_13/1", term "電子決済等代行業者は、その取り扱う個人である電子決済等代行業の利用者に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "an electronic payment intermediary service provider must take necessary and appropriate measures for security management of the information on individual users it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第三十四条の六十四の十三_措置義務» («基準日» : Date) (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の六十四の十三_電子決済等代行業者である» «基準日» w «電子決済等代行業者» ∧
@@ -171,7 +176,7 @@ def «第三十四条の六十四の十三_措置義務» («基準日» : Date)
   else none
 
 /-- 第三十四条の六十四の十三: 措置義務を果たしている（義務が生じないときも真）。 -/
-@[provision "34_64_13/1"]
+@[provision "34_64_13/1", term "その取り扱う個人である電子決済等代行業の利用者に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "has taken the necessary and appropriate measures as required"]
 def «第三十四条の六十四の十三_措置義務を果たしている» («基準日» : Date) (w : «第三十四条の六十四の十三の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の六十四の十三_措置義務» «基準日» w «電子決済等代行業者»).toList,

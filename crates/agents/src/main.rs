@@ -184,6 +184,7 @@ struct Args {
     corpus: Option<PathBuf>,
     /// Directory of e-Gov XML snapshots. [default: snapshots]
     snapshots: Option<PathBuf>,
+    ext_snapshots: Option<PathBuf>,
     /// The Lake project. [default: lean]
     lean: Option<PathBuf>,
     /// Where state, transcripts and the guide live. [default: agents]
@@ -320,6 +321,7 @@ struct CapabilityReport {
 struct Cli {
     corpus: PathBuf,
     snapshots: PathBuf,
+    ext_snapshots: PathBuf,
     lean: PathBuf,
     agents: PathBuf,
 }
@@ -593,6 +595,13 @@ fn main() -> Result<()> {
                 .unwrap_or_else(|| PathBuf::from("lean/nosync/build/corpus.json")),
         )?,
         snapshots: nonempty_path("--snapshots", args.snapshots.unwrap_or_else(|| PathBuf::from("snapshots")))?,
+        ext_snapshots: nonempty_path(
+            "--ext-snapshots",
+            args
+                .ext_snapshots
+                .or_else(|| std::env::var_os("HOREI_EXT_SNAPSHOTS").map(PathBuf::from))
+                .unwrap_or_else(|| PathBuf::from("/mnt/home-dev/r/finapi/tx/extorder/snapshots")),
+        )?,
         lean: nonempty_path("--lean", args.lean.unwrap_or_else(|| PathBuf::from("lean")))?,
         agents: nonempty_path("--agents", args.agents.unwrap_or_else(|| PathBuf::from("agents")))?,
     });
@@ -684,7 +693,8 @@ fn main() -> Result<()> {
                     ).with_context(|| format!("reading {}", cli.corpus.display()))?,
                 ).with_context(|| format!("reading {}", cli.corpus.display()))?;
             let (law, _, _) = horei_site::law_tree(&cli.snapshots, &export, law_id)?;
-            let index = horei_lint::LawIndex::new(&law, &export);
+            let others = other_laws(&cli, &export, law_id);
+            let index = horei_lint::LawIndex::new(&law, &export).with_others(&others);
             if let Some(root) = article {
                 for path in index.nodes.keys() {
                     if path == root || path.starts_with(&format!("{root}/")) ||
@@ -1047,6 +1057,43 @@ fn now() -> String {
     return std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs().to_string();
 }
 
+fn other_laws(cli: &Cli, export: &Export, law_id: &str) -> Vec<horei_site::generate::LawFile> {
+    let mut out: Vec<horei_site::generate::LawFile> = Vec::new();
+    for id in horei_site::law_ids(&cli.snapshots).unwrap_or_default() {
+        if id == law_id {
+            continue;
+        }
+        match horei_site::law_tree(&cli.snapshots, export, &id) {
+            Ok((f, _, _)) => out.push(f),
+            Err(e) => eprintln!("warning: snapshot of law {id} not loaded: {e:#}"),
+        }
+    }
+    let Ok(dirs) = std::fs::read_dir(&cli.ext_snapshots) else {
+        return out;
+    };
+    let mut files: Vec<PathBuf> = dirs.filter_map(|e| e.ok()).filter(|e| e.path().is_dir()).filter_map(|e| {
+        let name = e.file_name();
+        return Some(e.path().join(&name).with_extension("xml")).filter(|p| p.is_file());
+    }).collect();
+    files.sort();
+    for path in files {
+        let id = path.file_stem().map(|x| x.to_string_lossy().into_owned()).unwrap_or_default();
+        if id == law_id || out.iter().any(|f| f.law_id == id) {
+            continue;
+        }
+        let loaded =
+            std::fs::read_to_string(&path)
+                .with_context(|| format!("reading {}", path.display()))
+                .and_then(|xml| horei_site::law_file(&xml, export));
+        match loaded {
+            Ok((f, _, _)) if f.law_id == id => out.push(f),
+            Ok((f, _, _)) => eprintln!("warning: {} is a snapshot of law {}, not {id}", path.display(), f.law_id),
+            Err(e) => eprintln!("warning: snapshot {} not loaded: {e:#}", path.display()),
+        }
+    }
+    return out;
+}
+
 struct Placement {
     law_import: String,
     module_rel: PathBuf,
@@ -1154,9 +1201,9 @@ struct PlanRow {
     waits: Vec<Unit>,
 }
 
-fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint: bool) -> Result<String> {
-    let corpus =
-        std::fs::read_to_string(tree.join("nosync/build/corpus.json")).context("corpus.json after build")?;
+fn post_checks(tree: &Path, p: &Placement, cli: &Cli, law_id: &str, lint: bool) -> Result<String> {
+    let snapshots = &cli.snapshots;
+    let corpus = std::fs::read_to_string(tree.join("nosync/build/corpus.json")).context("corpus.json after build")?;
     let export = Export::from_json(&corpus)?;
     let module = p.module_rel.with_extension("").to_string_lossy().replace(['/', '\\'], ".");
     let mut problems = Vec::new();
@@ -1188,7 +1235,8 @@ fn post_checks(tree: &Path, p: &Placement, snapshots: &Path, law_id: &str, lint:
     }
     if lint && problems.is_empty() {
         let source = std::fs::read_to_string(tree.join(&p.module_rel)).unwrap_or_default();
-        let index = horei_lint::LawIndex::new(&law, &export);
+        let others = other_laws(cli, &export, law_id);
+        let index = horei_lint::LawIndex::new(&law, &export).with_others(&others);
         for f in horei_lint::check(&export, &index, &module, &source).findings {
             problems.push(
                 format!(
@@ -1328,7 +1376,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
             eprintln!("[{law} {article}] lake build in {}", ctx.tree.display());
             let diags = lake_build(&ctx.tree, &p)?;
             let problems = if diags.is_empty() {
-                post_checks(&ctx.tree, &p, &ctx.cli.snapshots, law, true)?
+                post_checks(&ctx.tree, &p, &ctx.cli, law, true)?
             } else {
                 diags
             };
@@ -1360,7 +1408,7 @@ async fn run(ctx: &RunCtx<'_>, c: &Corpus, article: &str) -> Result<RunStatus> {
         eprintln!("[{law} {article}] integrating into {}", main.display());
         let diags = lake_build(main, &p)?;
         let problems = if diags.is_empty() {
-            post_checks(main, &p, &ctx.cli.snapshots, law, true)?
+            post_checks(main, &p, &ctx.cli, law, true)?
         } else {
             diags
         };

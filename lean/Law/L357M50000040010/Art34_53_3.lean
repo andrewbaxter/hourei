@@ -48,8 +48,8 @@ import Law.L357M50000040010.Art34_53_6
   `«…_第三十七条の広告の事実»`、`«…_令第四条の五の広告の事実»`、`«…_前条の情報の提供»`）は廃した。損失が生ずるおそれの
   判断は、令第十六条の六の二の事実を令第四条の五の記録に読み替えていたのを、令第十六条の六の二の
   `«第十六条の六の二_損失が生ずるおそれがある場合»`（広告に係る契約の事実）に改めた。
-* 義務は `Option (Duty …)` を返し、義務者は広告等をした者（第三十四条の五十三の六の `«第三十四条の五十三の六_広告等を
-  した者»`）とする（参照符号化は期限だけを返していた。）。
+* 義務は `Option (Duty …)` を返し、義務者は広告等をした者（法第五十二条の四十五の二の `«第五十二条の四十五の二_代理業者»`。
+  広告に係る代理又は媒介をする者）とする（参照符号化は期限だけを返していた。）。
 -/
 
 open Horei «銀行法» «銀行法施行令»
@@ -63,7 +63,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容についてする広告等と、その表示に関する事実
 （広告等ごと）。広告等に係る代理又は媒介と表示した事項は令第十六条の六の二、方法は第三十四条の五十三の六、前条の行為の
 事実は前条の状況による。 -/
-@[provision "34_53_3/1", situation]
+@[provision "34_53_3", situation]
 structure «第三十四条の五十三の三の事実» extends «第三十四条の五十三の六の事実», «第三十四条の五十三の二の事実» where
   /-- 第一項括弧書: その広告等が広告であるか、前条（第三十四条の五十三の二）に規定する行為であるかの別。 -/
   «第三十四条の五十三の三_広告等の別» :
@@ -82,15 +82,19 @@ structure «第三十四条の五十三の三の事実» extends «第三十四�
   大きなものと著しく異ならない大きさで表示したか（判断）。 -/
   «第三十四条の五十三の三_令第十六条の六の二第二項第一号の事項を著しく異ならない大きさで表示した» :
     Ref «第五十二条の四十五の二_第三十七条の広告» → Bool
-attribute [provision "34_53_3/1", term "広告等の別" paraphrase "広告又は前条に規定する行為" en "whether it is an advertisement or an act under the preceding Article"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_広告等の別»
-attribute [provision "34_53_3/3", term "音声により放送をさせる方法による" paraphrase "音声により放送をさせる方法" en "uses a method of broadcasting by sound"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_音声により放送をさせる方法である»
+attribute [provision "34_53_3/1", term "広告又は前条に規定する行為" en "whether it is advertising or the conduct prescribed in the preceding Article"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_広告等の別»
+attribute [provision "34_53_3/3", term "音声により放送をさせる方法" en "is a method of having audio broadcast"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_音声により放送をさせる方法である»
+
+attribute [provision "34_53_3/1", term "明瞭かつ正確に表示" en "has displayed clearly and accurately"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_第三十七条第一項各号の事項を明瞭かつ正確に表示した»
+attribute [provision "34_53_3/2", term "最も大きなものと著しく異ならない大きさ" en "has displayed in a size not significantly different from the largest"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_令第十六条の六の二第一項第二号の事項を著しく異ならない大きさで表示した»
+attribute [provision "34_53_3/3", term "最も大きなものと著しく異ならない大きさ" en "has displayed in a size not significantly different from the largest"] «銀行法施行規則».«第三十四条の五十三の三の事実».«第三十四条の五十三の三_令第十六条の六の二第二項第一号の事項を著しく異ならない大きさで表示した»
 
 /-! ## 第一項 -/
 
 /-- 第一項括弧書: 「広告等」とは、広告又は前条に規定する行為をいう（次項において同じ）。前条に規定する行為であるかは
 前条の `«第三十四条の五十三の二_広告類似行為»` による。 -/
-@[provision "34_53_3/1", term "広告等" context "銀行代理業者の特定預金等契約の締結の代理又は媒介"
-    en "advertising, etc. (agency or intermediary for specified deposit contracts, bank agent)"]
+@[provision "34_53_3/1", term "広告又は前条に規定する行為（次項において「広告等」という"
+    en "advertising or the conduct prescribed in the preceding Article (\"advertising, etc.\")"]
 def «第三十四条の五十三の三_広告等» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   match w.«第三十四条の五十三の三_広告等の別» «広告等» with
@@ -103,7 +107,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第一項〜第三項: 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容についてする（法第五十二条の
 四十五の二の準用の対象となる代理又は媒介の業務についてのものである）。 -/
-@[provision "34_53_3/1"]
+@[provision "34_53_3/1", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について"
+    en "a bank agent, concerning the content of its business of agency or intermediation for concluding specified deposit contracts"]
 def «第三十四条の五十三の三_銀行代理業者がその行う代理又は媒介の業務の内容について» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第十六条の六の二_銀行代理業者の広告等» w.«to第十六条の六の二の広告の事実» «広告等»
@@ -113,7 +118,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
   unfold «第三十四条の五十三の三_銀行代理業者がその行う代理又は媒介の業務の内容について»; infer_instance
 
 /-- 第一項・第二項: 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告等をするとき。 -/
-@[provision "34_53_3/1"]
+@[provision "34_53_3/1", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告又は前条に規定する行為（次項において「広告等」という。）をするとき"
+    en "when a bank agent conducts advertising, etc. concerning the content of its business of agency or intermediation for concluding specified deposit contracts"]
 def «第三十四条の五十三の三_広告等をするとき» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第三十四条の五十三の三_銀行代理業者がその行う代理又は媒介の業務の内容について» w «広告等» ∧
@@ -125,7 +131,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第一項: 準用金融商品取引法第三十七条第一項第一号に掲げる事項（当該銀行代理業者の商号、名称又は氏名）及び第三号に
 掲げる事項（令第十六条の六の二の政令で定めるもの）を表示した（第二号は除かれる。）。 -/
-@[provision "34_53_3/1"]
+@[provision "34_53_3/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項"
+    en "the matters listed in the items of Article 37(1) (excluding item (ii)) of the Financial Instruments and Exchange Act as applied under Article 52-45-2 of the Act"]
 def «第三十四条の五十三の三第一項_第三十七条第一項各号の事項を表示した» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第五十二条の四十五の二_広告に銀行代理業者の商号を表示した» «広告等» = true ∧
@@ -136,8 +143,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
   unfold «第三十四条の五十三の三第一項_第三十七条第一項各号の事項を表示した»; infer_instance
 
 /-- 第一項: 明瞭かつ正確に表示した（判断）。 -/
-@[provision "34_53_3/1", term "明瞭かつ正確に表示" context "銀行代理業者の広告等"
-    en "clear and accurate display (advertising, bank agent)" status "open"]
+@[provision "34_53_3/1", term "明瞭かつ正確に表示" en "display clearly and accurately"
+    status "open"]
 def «第三十四条の五十三の三第一項_明瞭かつ正確に表示した» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第三十四条の五十三の三_第三十七条第一項各号の事項を明瞭かつ正確に表示した» «広告等» = true
@@ -148,7 +155,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第一項の内容: 準用金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ正確に表示した
 （主体の身分を問わない。）。 -/
-@[provision "34_53_3/1"]
+@[provision "34_53_3/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ正確に表示"
+    en "display clearly and accurately the matters listed in the items of Article 37(1) (excluding item (ii))"]
 def «第三十四条の五十三の三第一項の表示をした» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第三十四条の五十三の三第一項_第三十七条第一項各号の事項を表示した» w «広告等» ∧
@@ -162,16 +170,17 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 五十二条の四十五の二において準用する金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ
 正確に表示しなければならない。広告等をする銀行代理業者が負う、広告等をする間の常時の義務（特定の者に対して負うもの
 ではない。）。 -/
-@[provision "34_53_3/1", term "明瞭かつ正確に表示しなければならない" en "duty of clear and accurate display (bank agent)"]
+@[provision "34_53_3/1", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告又は前条に規定する行為（次項において「広告等」という。）をするときは、法第五十二条の四十五の二において準用する金融商品取引法第三十七条第一項各号（第二号を除く。）に掲げる事項について明瞭かつ正確に表示しなければならない" en "when a bank agent conducts advertising, etc. concerning its business of agency or intermediation for concluding specified deposit contracts, it must display clearly and accurately the matters listed in the items of Article 37(1) (excluding item (ii)) of the applied Financial Instruments and Exchange Act"]
 def «第三十四条の五十三の三第一項の表示義務» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の五十三の三_広告等をするとき» w «広告等» then
-    some { obligor := .person («第三十四条の五十三の六_広告等をした者» w.«to第三十四条の五十三の六の事実» «広告等»),
+    some { obligor := .person («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実»
+             (w.«第五十二条の四十五の二_広告に係る代理又は媒介» «広告等»)),
            owedTo := .none, deadline := .continuing }
   else none
 
 /-- 第一項の義務を満たす。 -/
-@[provision "34_53_3/1"]
+@[provision "34_53_3/1", defines part «銀行法».«第五十二条の四十五の二_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の五十三の三第一項の表示義務を満たす» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の五十三の三第一項の表示義務» w «広告等»).toList, «第三十四条の五十三の三第一項の表示をした» w «広告等»
@@ -183,10 +192,11 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 /-! ## 第三項（第二項の除外のため先に置く。） -/
 
 /-- 第三項括弧書: 音声により放送をさせる方法（放送設備により放送をさせる方法であつて、音声によるもの）。 -/
-@[provision "34_53_3/3"]
+@[provision "34_53_3/3", term "音声により放送をさせる方法"
+    en "a method of having audio broadcast"]
 def «第三十四条の五十三の三第三項_音声により放送をさせる方法» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
-  w.«第十六条の六の二_広告等の方法» «広告等» ≠ .«放送設備により放送をさせる方法以外の方法» ∧
+  w.«第十六条の六の二_広告等の方法» «広告等» ≠ none ∧
   w.«第三十四条の五十三の三_音声により放送をさせる方法である» «広告等» = true
 
 instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五十二条の四十五の二_第三十七条の広告») :
@@ -195,7 +205,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第三項: 基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の五十三の六第一項各号に掲げる方法（音声により
 放送をさせる方法を除く。）。 -/
-@[provision "34_53_3/3"]
+@[provision "34_53_3/3", term "基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の五十三の六第一項各号に掲げる方法（音声により放送をさせる方法を除く。）"
+    en "broadcasting through the broadcasting facilities of a basic broadcaster, or a method listed in Article 34-53-6(1) (excluding audio broadcasting)"]
 def «第三十四条の五十三の三第三項の方法» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   («第四条の五_基幹放送事業者の放送設備により放送をさせる方法» w.«to第四条の五_基幹放送事業者の事実»
@@ -209,7 +220,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第三項: 銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について第三項の方法により広告を
 するとき。 -/
-@[provision "34_53_3/3"]
+@[provision "34_53_3/3", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の五十三の六第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告をするとき"
+    en "when a bank agent advertises by such broadcasting or method concerning its business of agency or intermediation for concluding specified deposit contracts"]
 def «第三十四条の五十三の三第三項の広告をするとき» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第三十四条の五十三の三_銀行代理業者がその行う代理又は媒介の業務の内容について» w «広告等» ∧
@@ -222,8 +234,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第三項: 令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_53_3/3", term "最も大きなものと著しく異ならない大きさ" context "第三十四条の五十三の三第三項"
-    en "size not significantly different from the largest characters (Art. 34-53-3(3))" status "open"]
+@[provision "34_53_3/3", term "最も大きなものと著しく異ならない大きさ"
+    en "a size not significantly different from the largest" status "open"]
 def «第三十四条の五十三の三第三項_著しく異ならない大きさ» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第三十四条の五十三の三_令第十六条の六の二第二項第一号の事項を著しく異ならない大きさで表示した» «広告等» = true
@@ -235,7 +247,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 /-- 第三項の内容: 令第十六条の六の二第二項第一号に掲げる事項（損失が生ずることとなるおそれがある場合にあつては、当該
 おそれがある旨）を、その文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで
 表示した。おそれがない場合は表示すべき事項がない。 -/
-@[provision "34_53_3/3"]
+@[provision "34_53_3/3", term "令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示"
+    en "display the characters or numbers of the matters in Article 16-6-2(2)(i) of the Order in a size not significantly different from the largest of the other matters"]
 def «第三十四条の五十三の三第三項の表示をした» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第十六条の六の二第二項第一号の事項を表示した» w.«to第十六条の六の二の広告の事実» «広告等» ∧
@@ -251,16 +264,17 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 するときは、前項の規定にかかわらず、令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の
 文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする。広告をする銀行代理業者が負う、広告を
 する間の常時の義務。 -/
-@[provision "34_53_3/3", term "著しく異ならない大きさで表示するものとする" context "放送等による広告・銀行代理業者" en "duty on character size in broadcast and similar advertising (bank agent)"]
+@[provision "34_53_3/3", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の五十三の六第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告をするときは、前項の規定にかかわらず、令第十六条の六の二第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする" en "when a bank agent advertises by broadcasting or a method in Article 34-53-6(1), notwithstanding the preceding paragraph, the matters in Article 16-6-2(2)(i) of the Order are to be displayed in characters not significantly smaller than the largest"]
 def «第三十四条の五十三の三第三項の表示義務» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の五十三の三第三項の広告をするとき» w «広告等» then
-    some { obligor := .person («第三十四条の五十三の六_広告等をした者» w.«to第三十四条の五十三の六の事実» «広告等»),
+    some { obligor := .person («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実»
+             (w.«第五十二条の四十五の二_広告に係る代理又は媒介» «広告等»)),
            owedTo := .none, deadline := .continuing }
   else none
 
 /-- 第三項の義務を満たす。 -/
-@[provision "34_53_3/3"]
+@[provision "34_53_3/3", defines part «銀行法».«第五十二条の四十五の二_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の五十三の三第三項の表示義務を満たす» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の五十三の三第三項の表示義務» w «広告等»).toList, «第三十四条の五十三の三第三項の表示をした» w «広告等»
@@ -273,8 +287,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 
 /-- 第二項: 令第十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_53_3/2", term "最も大きなものと著しく異ならない大きさ" context "第三十四条の五十三の三第二項"
-    en "size not significantly different from the largest characters (Art. 34-53-3(2))" status "open"]
+@[provision "34_53_3/2", term "最も大きなものと著しく異ならない大きさ"
+    en "a size not significantly different from the largest" status "open"]
 def «第三十四条の五十三の三第二項_著しく異ならない大きさ» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   w.«第三十四条の五十三の三_令第十六条の六の二第一項第二号の事項を著しく異ならない大きさで表示した» «広告等» = true
@@ -286,7 +300,8 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 /-- 第二項の内容: 令第十六条の六の二第一項第二号に掲げる事項（損失が生ずることとなるおそれがある場合にあつては、イ 当該
 指標、ロ 損失が生ずるおそれがある旨及びその理由）を、その文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示した。おそれがない場合は表示すべき事項がない。 -/
-@[provision "34_53_3/2"]
+@[provision "34_53_3/2", term "令第十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示"
+    en "display the characters or numbers of the matters in Article 16-6-2(1)(ii) of the Order in a size not significantly different from the largest of the other matters"]
 def «第三十四条の五十三の三第二項の表示をした» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   «第十六条の六の二第一項第二号の事項を表示した» w.«to第十六条の六の二の広告の事実» «広告等» ∧
@@ -301,16 +316,17 @@ instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五�
 十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく
 異ならない大きさで表示するものとする。第三項の場合（前項の規定にかかわらず）を除く。広告等をする銀行代理業者が負う、
 広告等をする間の常時の義務。 -/
-@[provision "34_53_3/2", term "著しく異ならない大きさで表示するものとする" context "広告等・銀行代理業者" en "duty on character size in advertising (bank agent)"]
+@[provision "34_53_3/2", term "銀行代理業者がその行う特定預金等契約の締結の代理又は媒介の業務の内容について広告等をするときは、令第十六条の六の二第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする" en "when a bank agent conducts advertising, etc. concerning its business of agency or intermediation for concluding specified deposit contracts, the matters in Article 16-6-2(1)(ii) of the Order are to be displayed in characters not significantly smaller than the largest"]
 def «第三十四条の五十三の三第二項の表示義務» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の五十三の三_広告等をするとき» w «広告等» ∧ ¬ «第三十四条の五十三の三第三項の広告をするとき» w «広告等» then
-    some { obligor := .person («第三十四条の五十三の六_広告等をした者» w.«to第三十四条の五十三の六の事実» «広告等»),
+    some { obligor := .person («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実»
+             (w.«第五十二条の四十五の二_広告に係る代理又は媒介» «広告等»)),
            owedTo := .none, deadline := .continuing }
   else none
 
 /-- 第二項の義務を満たす。 -/
-@[provision "34_53_3/2"]
+@[provision "34_53_3/2", defines part «銀行法».«第五十二条の四十五の二_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の五十三の三第二項の表示義務を満たす» (w : «第三十四条の五十三の三の事実»)
     («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の五十三の三第二項の表示義務» w «広告等»).toList, «第三十四条の五十三の三第二項の表示をした» w «広告等»
@@ -318,20 +334,5 @@ def «第三十四条の五十三の三第二項の表示義務を満たす» (w
 instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五十二条の四十五の二_第三十七条の広告») :
     Decidable («第三十四条の五十三の三第二項の表示義務を満たす» w a) := by
   unfold «第三十四条の五十三の三第二項の表示義務を満たす»; infer_instance
-
-/-! ## 内閣府令で定めるところ -/
-
-/-- 第一項〜第三項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条第一項の「内閣府令で定めるところに
-より」表示した（本条の各項の義務を満たす）。 -/
-@[provision "34_53_3/1", defines part «銀行法».«第五十二条の四十五の二_第三十七条第一項の内閣府令で定める方法による»]
-def «第三十四条の五十三の三_内閣府令で定めるところにより表示した» (w : «第三十四条の五十三の三の事実»)
-    («広告等» : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=
-  «第三十四条の五十三の三第一項の表示義務を満たす» w «広告等» ∧
-  «第三十四条の五十三の三第二項の表示義務を満たす» w «広告等» ∧
-  «第三十四条の五十三の三第三項の表示義務を満たす» w «広告等»
-
-instance (w : «第三十四条の五十三の三の事実») (a : Ref «第五十二条の四十五の二_第三十七条の広告») :
-    Decidable («第三十四条の五十三の三_内閣府令で定めるところにより表示した» w a) := by
-  unfold «第三十四条の五十三の三_内閣府令で定めるところにより表示した»; infer_instance
 
 end «銀行法施行規則»

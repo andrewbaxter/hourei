@@ -45,12 +45,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が銀行に対してしようとする一の処分。 -/
-@[provision "57_5/1", entity]
+@[provision "57_5/1", term "処分" en "disposition", entity]
 structure «第五十七条の五の処分» where
   deriving Repr, DecidableEq
 
-/-- 第一項: 内閣総理大臣が銀行に対してする処分の内容（処分を定める条ごと）。 -/
-@[provision "57_5/1"]
+/-- 第一項: 内閣総理大臣が銀行に対してする処分の内容（処分を定める条ごと。各号の処分を定める条に限る。）。 -/
+@[provision "57_5/1", term "次に掲げる処分" en "the dispositions listed below (which of them)"]
 inductive «第五十七条の五の処分の内容» where
   /-- 第二十六条第一項の規定による命令（その命令を指す。）。 -/
   | «第二十六条第一項の命令» («第五十七条の五_第二十六条第一項の命令» : Ref «第二十六条の命令»)
@@ -63,9 +63,12 @@ inductive «第五十七条の五の処分の内容» where
   | «第五十二条の三十四第四項の業務の停止の命令» («第五十七条の五_停止の範囲» : «停止の範囲»)
   /-- 第二十八条の規定による第四条第一項の免許の取消し。 -/
   | «第二十八条の免許の取消し»
-  /-- その他の処分。 -/
-  | «その他の処分»
   deriving Repr, DecidableEq
+attribute [provision "57_5/1/1", term "第二十六条第一項" en "Article 26(1)"] «銀行法».«第五十七条の五の処分の内容».«第二十六条第一項の命令»
+attribute [provision "57_5/1/1", term "第二十七条" en "Article 27"] «銀行法».«第五十七条の五の処分の内容».«第二十七条の処分»
+attribute [provision "57_5/1/1", term "第五十二条の三十四第一項" en "Article 52-34(1)"] «銀行法».«第五十七条の五の処分の内容».«第五十二条の三十四第一項の処分»
+attribute [provision "57_5/1/1", term "第五十二条の三十四" "第四項" en "Article 52-34 ... paragraph (4)"] «銀行法».«第五十七条の五の処分の内容».«第五十二条の三十四第四項の業務の停止の命令»
+attribute [provision "57_5/1/2", term "第二十八条の規定による第四条第一項の免許の取消し" en "revocation of the license under Article 4(1) pursuant to Article 28"] «銀行法».«第五十七条の五の処分の内容».«第二十八条の免許の取消し»
 
 /-- 第五十七条の五の判断に必要な、内閣総理大臣がしようとする処分と財務大臣への協議に関する事実（処分ごと）。
 第二十六条の命令は同条の命令の事実、銀行であるかは第二条の状況、協議をする行政機関は第五十九条の権限の委任の事実
@@ -83,20 +86,22 @@ structure «第五十七条の五の事実» extends «第二十六条の命令�
   «信用秩序の維持に重大な影響を与えるおそれがあると認めた» : Ref «第五十七条の五の処分» → Bool
   /-- 信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日。協議していなければ none。 -/
   «信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日» : Ref «第五十七条の五の処分» → Option Date
-attribute [provision "57_5/1", term "処分" en "disposition"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分»
-attribute [provision "57_5/1", term "処分の日" paraphrase "次に掲げる処分をすること" en "date of the disposition"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分の日»
-attribute [provision "57_5/1", term "財務大臣に協議した日" actor "内閣総理大臣" paraphrase "信用秩序の維持を図るために必要な措置に関し、財務大臣に協議しなければならない" en "date of consultation with the Minister of Finance on measures necessary to maintain the credit order"] «銀行法».«第五十七条の五の事実».«信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日»
+attribute [provision "57_5/1", term "銀行に対し次に掲げる処分をする" en "make the listed disposition against the bank (the bank)"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分の相手方»
+attribute [provision "57_5/1", term "次に掲げる処分" en "the disposition listed below"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分»
+attribute [provision "57_5/1", term "次に掲げる処分をする" en "make the disposition listed below (date)"] «銀行法».«第五十七条の五の事実».«第五十七条の五_処分の日»
+attribute [provision "57_5/1", term "信用秩序の維持に重大な影響を与えるおそれがあると認める" actor "内閣総理大臣" en "deems it likely to have a serious impact on the maintenance of the credit system"] «銀行法».«第五十七条の五の事実».«信用秩序の維持に重大な影響を与えるおそれがあると認めた»
+attribute [provision "57_5/1", term "信用秩序の維持を図るために必要な措置に関し、財務大臣に協議し" actor "内閣総理大臣" en "consult the Minister of Finance on measures necessary to maintain the credit system (date)"] «銀行法».«第五十七条の五の事実».«信用秩序の維持を図るために必要な措置に関し財務大臣に協議した日»
 
 /-- 第一項: 財務大臣に協議する内閣総理大臣の権限（第五十九条により委任される。）。 -/
-@[provision "57_5/1", term "財務大臣に協議する権限" context "第五十七条の五"
-    paraphrase "財務大臣に協議しなければならない" en "authority to consult the Minister of Finance"]
+@[provision "57_5/1", term "財務大臣に協議" en "consult the Minister of Finance"]
 def «第五十七条の五の協議の権限» : Ref «権限» := named% "銀行法第五十七条の五の協議"
 
 /-! ## 各号 -/
 
 /-- 第一号: 第二十六条第一項、第二十七条又は第五十二条の三十四第一項若しくは第四項の規定による業務の
 全部又は一部の停止の命令（処分の相手方に対するもの）。 -/
-@[provision "57_5/1/1"]
+@[provision "57_5/1/1", term "第二十六条第一項、第二十七条又は第五十二条の三十四第一項若しくは第四項の規定による業務の全部又は一部の停止の命令"
+    en "order to suspend all or part of the business under Article 26(1), Article 27 or Article 52-34(1) or (4)"]
 def «第五十七条の五第一項第一号の処分» (w : «第五十七条の五の事実») («処分» : Ref «第五十七条の五の処分») : Prop :=
   match w.«第五十七条の五_処分» «処分» with
   | .«第二十六条第一項の命令» o =>
@@ -113,7 +118,8 @@ instance (w : «第五十七条の五の事実») (d : Ref «第五十七条の�
   unfold «第五十七条の五第一項第一号の処分»; split <;> infer_instance
 
 /-- 第二号: 第二十七条又は第二十八条の規定による第四条第一項の免許の取消し。 -/
-@[provision "57_5/1/2"]
+@[provision "57_5/1/2", term "第二十七条又は第二十八条の規定による第四条第一項の免許の取消し"
+    en "revocation of the license under Article 4(1) pursuant to Article 27 or Article 28"]
 def «第五十七条の五第一項第二号の処分» (w : «第五十七条の五の事実») («処分» : Ref «第五十七条の五の処分») : Prop :=
   match w.«第五十七条の五_処分» «処分» with
   | .«第二十七条の処分» .«免許の取消し» => True
@@ -140,7 +146,7 @@ instance (w : «第五十七条の五の事実») (d : Ref «第五十七条の�
   unfold «第五十七条の五_信用秩序の維持に重大な影響を与えるおそれ»; infer_instance
 
 /-- 第一項: 銀行に対し次に掲げる処分をする場合である（処分の相手方がその銀行である。）。 -/
-@[provision "57_5/1"]
+@[provision "57_5/1", term "銀行に対し次に掲げる処分をする" en "make a disposition listed below against a bank"]
 def «第五十七条の五_銀行に対し各号の処分をする» (w : «第五十七条の五の事実») («銀行» : Ref «民法».«人»)
     («処分» : Ref «第五十七条の五の処分») : Prop :=
   w.«第五十七条の五_処分の相手方» «処分» = «銀行» ∧
@@ -155,7 +161,8 @@ instance (w : «第五十七条の五の事実») (p : Ref «民法».«人») (
 おそれがあると認めるときは、あらかじめ、信用秩序の維持を図るために必要な措置に関し、財務大臣に協議
 しなければならない。処分の日までに行う。協議の権限をその銀行について行う行政機関（第五十九条）が財務大臣に
 対して負う。 -/
-@[provision "57_5/1", term "財務大臣への協議" paraphrase "財務大臣に協議しなければならない" en "consultation with the Minister of Finance"]
+@[provision "57_5/1", term "内閣総理大臣は、銀行に対し次に掲げる処分をすることが信用秩序の維持に重大な影響を与えるおそれがあると認めるときは、あらかじめ、信用秩序の維持を図るために必要な措置に関し、財務大臣に協議しなければならない"
+    en "when the Prime Minister deems that making a disposition listed below against a bank is likely to have a serious impact on the maintenance of the credit system, the Prime Minister must consult the Minister of Finance in advance on measures necessary to maintain the credit system"]
 def «第五十七条の五_財務大臣への協議義務» (w : «第五十七条の五の事実») («銀行» : Ref «民法».«人»)
     («処分» : Ref «第五十七条の五の処分») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十七条の五_銀行に対し各号の処分をする» w «銀行» «処分» ∧

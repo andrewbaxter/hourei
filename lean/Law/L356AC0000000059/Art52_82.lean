@@ -57,14 +57,15 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が指定紛争解決機関に対してする（しようとする）一の業務改善命令。 -/
-@[provision "52_82/1", entity]
+@[provision "52_82/1", term "その業務の運営の改善に必要な措置を命ずる"
+    en "ordering measures necessary to improve the operation of its business", entity]
 structure «第五十二条の八十二の業務改善命令» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の八十二の判断に必要な、指定紛争解決機関とこれに対する業務改善命令に関する事実（人ごと、命令
 ごと）。指定の要件は第五十二条の六十二、業務規程は第五十二条の六十七、業務の委託は第五十二条の六十六、人の使用は
 第五十二条の六十九、申立ては第五十二条の七十一・第五十二条の七十三の事実による。 -/
-@[provision "52_82/1", situation]
+@[provision "52_82", situation]
 structure «第五十二条の八十二の事実» extends «第五十二条の六十二の事実», «第五十二条の六十七の業務規程の事実»,
     «第五十二条の六十六の事実», «第五十二条の六十九の事実», «第五十二条の七十一の事実» where
   /-- 第一項: 内閣総理大臣が、紛争解決等業務の運営に関し、紛争解決等業務の公正かつ的確な遂行を確保するため
@@ -92,17 +93,21 @@ structure «第五十二条の八十二の事実» extends «第五十二条の�
   /-- 第二項第二号括弧書: その機関の第五十二条の六十五、第五十二条の六十六又は第五十二条の六十九の違反行為が
   紛争解決手続の業務に係るものであるか。 -/
   «第五十二条の八十二_違反行為が紛争解決手続の業務に係る» : Ref «民法».«人» → Bool
-attribute [provision "52_82/2", term "命令の日" paraphrase "前項の規定による命令をしようとするとき" en "date of the order"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_業務改善命令の日»
-attribute [provision "52_82/2/1", term "不適合が紛争解決手続の業務に係る部分についてのものである" paraphrase "紛争解決手続の業務に係る部分に限り" en "the non-conformity concerns the part relating to dispute resolution procedures"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る»
+attribute [provision "52_82/2", term "前項の規定による命令" en "(date of) the order under the preceding paragraph"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_業務改善命令の日»
+attribute [provision "52_82/2/1", term "紛争解決手続の業務に係る部分に限り" en "limited to the part relating to dispute resolution procedure services"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る»
 attribute [provision "52_82/2/2", term "その違反行為が紛争解決手続の業務に係るものである" en "the violation relates to dispute resolution procedure services"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_違反行為が紛争解決手続の業務に係る»
-attribute [provision "52_82/2", term "法務大臣に協議した日" actor "内閣総理大臣" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "date of consultation with the Minister of Justice"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_法務大臣に協議した日»
+attribute [provision "52_82/2", term "法務大臣に協議" actor "内閣総理大臣" en "(date of) consulting the Minister of Justice"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_法務大臣に協議した日»
+attribute [provision "52_82/1", term "紛争解決等業務の公正かつ的確な遂行を確保するため必要があると認める" actor "内閣総理大臣" en "deems it necessary to ensure fair and proper performance of dispute resolution services" status "open"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_公正かつ的確な遂行を確保するため必要があると認める»
+attribute [provision "52_82/1", term "業務の運営の改善に必要な措置" en "measures necessary to improve business operations" status "open"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_命じた措置が業務の運営の改善に必要な措置である»
+attribute [provision "52_82/1", term "その必要の限度において" en "to the extent necessary" status "open"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_命令が必要の限度においてのものである»
+attribute [provision "52_82/2/1", term "要件に該当しないこととなるおそれがあると認められる" en "is found likely to cease to meet the requirements" status "open"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_要件に該当しないこととなるおそれがあると認められる»
+attribute [provision "52_82/2/2", term "第五十二条の六十六" en "Article 52-66 (the entrustments of business made by the organization)"] «銀行法».«第五十二条の八十二の事実».«第五十二条の八十二_した業務の委託»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 業務の運営の改善に必要な措置を命ずる権限（第五十九条により、権限を行う行政機関が命ずる。）。 -/
-@[provision "52_82/1", term "命令" context "業務改善命令（指定紛争解決機関）"
-    paraphrase "その業務の運営の改善に必要な措置を命ずることができる"
-    en "authority to order business improvement (designated dispute resolution organization)"]
+@[provision "52_82/1", term "当該指定紛争解決機関に対して、その業務の運営の改善に必要な措置を命ずることができる"
+    en "may order the designated dispute resolution organization to take measures necessary to improve the operation of its business"]
 def «第五十二条の八十二第一項の命令の権限» : Ref «権限» := named% "銀行法第五十二条の八十二第一項の命令"
 
 /-- 第一項: 紛争解決等業務の公正かつ的確な遂行を確保するため必要があると認める（判断に委ねられる。）。 -/
@@ -142,31 +147,32 @@ instance (w : «第五十二条の八十二の事実») (o : Ref «第五十二�
 /-- 第一項: 内閣総理大臣は、指定紛争解決機関の紛争解決等業務の運営に関し、紛争解決等業務の公正かつ
 的確な遂行を確保するため必要があると認めるときは、その必要の限度において、当該指定紛争解決機関に対して、
 その業務の運営の改善に必要な措置を命ずることができる。 -/
-@[provision "52_82/1", term "その業務の運営の改善に必要な措置を命ずることができる" en "may order measures necessary to improve the operation of its business"]
+@[provision "52_82/1", term "内閣総理大臣は、指定紛争解決機関の紛争解決等業務の運営に関し、紛争解決等業務の公正かつ的確な遂行を確保するため必要があると認めるときは、その必要の限度において、当該指定紛争解決機関に対して、その業務の運営の改善に必要な措置を命ずることができる"
+    en "the Prime Minister may, when deeming it necessary concerning the operation of the dispute resolution services of a designated dispute resolution organization to ensure their fair and proper performance, order it, to the extent necessary, to take measures necessary to improve the operation of its business"]
 def «第五十二条の八十二第一項の命令をすることができる» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («命令» : Ref «第五十二条の八十二の業務改善命令») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
-  «第五十二条の八十二_必要があると認める» w «命令»
+  «第五十二条の八十二_必要があると認める» w «命令» ∧
+  «第五十二条の八十二_業務の運営の改善に必要な措置» w «命令» ∧ «第五十二条の八十二_必要の限度において» w «命令»
 
 instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«人») (o : Ref «第五十二条の八十二の業務改善命令») :
     Decidable («第五十二条の八十二第一項の命令をすることができる» w p o) := by
   unfold «第五十二条の八十二第一項の命令をすることができる»; infer_instance
 
-/-- 第一項: した命令が第一項に適合する（命令をした場合に限り問う。命令をすることができる場合に、
-その必要の限度において、業務の運営の改善に必要な措置を命じた。）。 -/
-@[provision "52_82/1"]
+/-- 第一項: した命令が第一項に適合する（命令をした場合に限り問う。命令をすることができる場合である。）。 -/
+@[provision "52_82/1", term "当該指定紛争解決機関に対して、その業務の運営の改善に必要な措置を命ずる"
+    en "orders the designated dispute resolution organization to take measures necessary to improve the operation of its business"]
 def «第五十二条の八十二_命令が第一項に適合する» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («命令» : Ref «第五十二条の八十二の業務改善命令») : Prop :=
   ∀ _d ∈ (w.«第五十二条の八十二_業務改善命令の日» «命令»).toList,
-    «第五十二条の八十二第一項の命令をすることができる» w «指定紛争解決機関» «命令» ∧
-    «第五十二条の八十二_業務の運営の改善に必要な措置» w «命令» ∧ «第五十二条の八十二_必要の限度において» w «命令»
+    «第五十二条の八十二第一項の命令をすることができる» w «指定紛争解決機関» «命令»
 
 instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«人») (o : Ref «第五十二条の八十二の業務改善命令») :
     Decidable («第五十二条の八十二_命令が第一項に適合する» w p o) := by
   unfold «第五十二条の八十二_命令が第一項に適合する»; infer_instance
 
 /-- 第一項: 命令をする行政機関（第五十九条により、この権限を当該指定紛争解決機関について行う行政機関）。 -/
-@[provision "52_82/1"]
+@[provision "52_82/1", term "内閣総理大臣" en "the Prime Minister (organ making the order, under Article 59)"]
 def «第五十二条の八十二の命令をする行政機関» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の八十二第一項の命令の権限» «指定紛争解決機関»
@@ -175,7 +181,7 @@ def «第五十二条の八十二の命令をする行政機関» (w : «第五�
 
 /-- 第二項第一号括弧書: 第五十二条の六十二第一項第七号に掲げる要件のうち、第五十二条の六十七第四項各号
 及び第五項各号に掲げる基準に係るもの（その機関が定めている業務規程がこれらの基準に適合すること）。 -/
-@[provision "52_82/2/1"]
+@[provision "52_82/2/1", term "第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係るもの" en "those relating to the standards listed in the items of Article 52-67(4) and (5)"]
 def «第五十二条の八十二_第七号の要件のうち基準に係るもの» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   ∃ k ∈ (w.«第五十二条の六十七_定めている業務規程» «指定紛争解決機関»).toList,
@@ -202,7 +208,8 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 部分に限り、同号に掲げる要件にあつては、第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係る
 ものに限る。）に該当しないこととなつた場合又はこれらの要件に該当しないこととなるおそれがあると
 認められる場合。 -/
-@[provision "52_82/2/1"]
+@[provision "52_82/2/1", term "第五十二条の六十二第一項第五号から第七号までに掲げる要件（紛争解決手続の業務に係る部分に限り、同号に掲げる要件にあつては、第五十二条の六十七第四項各号及び第五項各号に掲げる基準に係るものに限る。以下この号において同じ。）に該当しないこととなつた場合又は第五十二条の六十二第一項第五号から第七号までに掲げる要件に該当しないこととなるおそれがあると認められる場合"
+    en "where it has ceased to meet the requirements of Article 52-62(1)(v) to (vii) (limited as stated), or is found likely to cease to meet them"]
 def «第五十二条の八十二第二項第一号該当» (w : «第五十二条の八十二の事実») («指定紛争解決機関» : Ref «民法».«人») :
     Prop :=
   (w.«第五十二条の八十二_要件への不適合が紛争解決手続の業務に係る» «指定紛争解決機関» = true ∧
@@ -219,7 +226,7 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 
 /-- 第二項第二号: 第五十二条の六十五（指定紛争解決機関の業務）の規定に違反した: 同条第一項の義務を
 満たさない（同条第二項は報酬を受けることができる旨の規定であり、違反の対象とならない。）。 -/
-@[provision "52_82/2/2"]
+@[provision "52_82/2/2", term "第五十二条の六十五" "の規定に違反した" en "violated Article 52-65"]
 def «第五十二条の八十二_第五十二条の六十五の規定に違反した» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   ¬ «第五十二条の六十五第一項の義務を満たす» w.«to指定紛争解決機関の業務の事実» «指定紛争解決機関»
@@ -230,7 +237,7 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 
 /-- 第二項第二号: 第五十二条の六十六（苦情処理手続又は紛争解決手続の業務の委託）の規定に違反した:
 当該機関がした委託のいずれかが同条の制限に違反する。 -/
-@[provision "52_82/2/2"]
+@[provision "52_82/2/2", term "第五十二条の六十六" "の規定に違反した" en "violated Article 52-66"]
 def «第五十二条の八十二_第五十二条の六十六の規定に違反した» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   ∃ u ∈ w.«第五十二条の八十二_した業務の委託» «指定紛争解決機関»,
@@ -243,7 +250,7 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 
 /-- 第二項第二号: 第五十二条の六十九（暴力団員等の使用の禁止）の規定に違反した: 判断の日に、当該機関が
 暴力団員等を紛争解決等業務に従事させ、又は補助者として使用している。 -/
-@[provision "52_82/2/2"]
+@[provision "52_82/2/2", term "第五十二条の六十九" "の規定に違反した" en "violated Article 52-69"]
 def «第五十二条の八十二_第五十二条の六十九の規定に違反した» («判断の日» : Date) (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   «第五十二条の六十九に違反する» «判断の日» w.«to第五十二条の六十九の事実» «指定紛争解決機関»
@@ -255,7 +262,7 @@ instance (d : Date) (w : «第五十二条の八十二の事実») (p : Ref «�
 /-- 第二項第二号: 第五十二条の七十三の規定に違反した（当該機関が申立てを受けた紛争解決手続について、紛争解決
 委員の選任、不実施等の通知、非公開、開始前の説明又は手続実施記録の作成保存の定めを満たさない。）。
 同条の違反は紛争解決手続の業務に係るものである。 -/
-@[provision "52_82/2/2"]
+@[provision "52_82/2/2", term "第五十二条の七十三の規定に違反した" en "violated Article 52-73"]
 def «第五十二条の八十二_第五十二条の七十三の規定に違反した» (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第五十二条の七十一_申立てを受けた紛争解決手続» «指定紛争解決機関»,
@@ -271,7 +278,8 @@ instance (w : «第五十二条の八十二の事実») (p : Ref «民法».«�
 
 /-- 第二項第二号: 第五十二条の六十五、第五十二条の六十六、第五十二条の六十九又は第五十二条の七十三の
 規定に違反した場合（その違反行為が紛争解決手続の業務に係るものである場合に限る。）。 -/
-@[provision "52_82/2/2"]
+@[provision "52_82/2/2", term "第五十二条の六十五、第五十二条の六十六、第五十二条の六十九又は第五十二条の七十三の規定に違反した場合（その違反行為が紛争解決手続の業務に係るものである場合に限る。）"
+    en "where it has violated Article 52-65, 52-66, 52-69 or 52-73 (limited to violations relating to dispute resolution procedure services)"]
 def «第五十二条の八十二第二項第二号該当» («判断の日» : Date) (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   (w.«第五十二条の八十二_違反行為が紛争解決手続の業務に係る» «指定紛争解決機関» = true ∧
@@ -289,7 +297,8 @@ instance (d : Date) (w : «第五十二条の八十二の事実») (p : Ref «�
 /-- 第二項: 内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定に
 よる命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない。命令の権限を第五十九条により行う
 行政機関が法務大臣に対して負い、命令の日に先立つて行う。 -/
-@[provision "52_82/2", term "業務改善命令についての法務大臣への協議" paraphrase "あらかじめ、法務大臣に協議しなければならない" en "consultation with the Minister of Justice on a business improvement order"]
+@[provision "52_82/2", term "内閣総理大臣は、指定紛争解決機関が次の各号のいずれかに該当する場合において、前項の規定による命令をしようとするときは、あらかじめ、法務大臣に協議しなければならない"
+    en "the Prime Minister shall, when about to make an order under the preceding paragraph where a designated dispute resolution organization falls under any of the following items, consult the Minister of Justice in advance"]
 def «第五十二条の八十二第二項の法務大臣への協議義務» («判断の日» : Date) (w : «第五十二条の八十二の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («命令» : Ref «第五十二条の八十二の業務改善命令») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

@@ -56,7 +56,8 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第一号・第二号: 販売業者又は役務提供事業者に対して、利用者に付与されるクレジットカード番号等を取り扱うことを
 認める契約（当該販売業者又は当該役務提供事業者との間で締結するもの）の一つ。 -/
-@[provision "35_17_2/1", entity]
+@[provision "35_17_2/1/1", term "クレジットカード番号等を取り扱うことを認める契約"
+    en "contract permitting the handling of credit card numbers, etc.", entity]
 structure «クレジットカード番号等の取扱いを認める契約» where
   deriving Repr, DecidableEq
 
@@ -75,7 +76,10 @@ structure «第三十五条の十七の二の事実» extends «第三十五条�
   /-- その者が経済産業省に備えるクレジットカード番号等取扱契約締結事業者登録簿に第三十五条の十七の二の登録を
   受けているか。 -/
   «第三十五条の十七の二の登録を受けている» : Ref «民法».«人» → Bool
-attribute [provision "35_17_2/1/1", term "クレジットカード番号等を付与する者" paraphrase "自ら利用者に付与するクレジットカード番号等" en "person who issues the credit card numbers, etc."] «割賦販売法».«第三十五条の十七の二の事実».«クレジットカード番号等を付与する者»
+attribute [provision "35_17_2/1/1", term "締結することを業とする" en "concluding as a business"] «割賦販売法».«第三十五条の十七の二の事実».«業として締結する取扱いを認める契約»
+attribute [provision "35_17_2/1/1", term "当該販売業者又は当該役務提供事業者" en "the seller or the service provider (counterparty)"] «割賦販売法».«第三十五条の十七の二の事実».«取扱いを認める契約の相手方»
+attribute [provision "35_17_2/1/1", term "利用者に付与する" en "issues to users"] «割賦販売法».«第三十五条の十七の二の事実».«クレジットカード番号等を付与する者»
+attribute [provision "35_17_2/1", term "登録を受け" en "receives registration"] «割賦販売法».«第三十五条の十七の二の事実».«第三十五条の十七の二の登録を受けている»
 
 /-- 「クレジットカード番号等取扱契約締結事業者」とは、第三十五条の十七の二の登録を受けた者をいう（定義規定は
 第三十五条の十七の五第一項第五号ニ括弧書。その条は未符号化なので、登録を定める本条を引用する。）。 -/
@@ -93,70 +97,38 @@ namespace «第三十五条の十七の二»
 
 /-! ## 第一項 -/
 
-/-- 第一号・第二号: 契約の相手方が、クレジットカード等購入あつせんに係る販売又は提供の方法により商品若しくは権利を
-販売し、又は役務を提供しようとする販売業者又は役務提供事業者である（第三十五条の十六第一項第二号）。 -/
-@[provision "35_17_2/1"]
-def «相手方がクレジットカード等購入あつせんに係る販売業者等である» (w : «第三十五条の十七の二の事実»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
-  «第三十五条の十六».«第一項第二号» w.«to第三十五条の十六の事実» (w.«取扱いを認める契約の相手方» c)
-
-instance (w : «第三十五条の十七の二の事実») (c : Ref «クレジットカード番号等の取扱いを認める契約») :
-    Decidable («相手方がクレジットカード等購入あつせんに係る販売業者等である» w c) := by
-  unfold «相手方がクレジットカード等購入あつせんに係る販売業者等である»; infer_instance
-
-/-- 第一項第一号: クレジットカード等購入あつせんに係る販売又は提供の方法により販売等をしようとする販売業者又は
-役務提供事業者に対して、自ら（クレジットカード等購入あつせん業者として）利用者に付与するクレジットカード番号等を
-取り扱うことを認める契約（契約を締結する者 `p` について）。 -/
-@[provision "35_17_2/1/1"]
-def «第一号の契約» (w : «第三十五条の十七の二の事実») («契約を締結する者» : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
-  w.«クレジットカード番号等を付与する者» c = «契約を締結する者» ∧
-  «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» «契約を締結する者» ∧
-  «相手方がクレジットカード等購入あつせんに係る販売業者等である» w c
-
-instance (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Decidable («第一号の契約» w p c) := by
-  unfold «第一号の契約»; infer_instance
-
 /-- 第一項第一号: クレジットカード等購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売し、又は
 役務を提供しようとする販売業者又は役務提供事業者に対して、自ら利用者に付与するクレジットカード番号等を取り扱う
 ことを認める契約を当該販売業者又は当該役務提供事業者との間で締結することを業とするクレジットカード等購入あつせん
 業者。 -/
-@[provision "35_17_2/1/1"]
+@[provision "35_17_2/1/1", term "クレジットカード等購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売し、又は役務を提供しようとする販売業者又は役務提供事業者に対して、自ら利用者に付与するクレジットカード番号等を取り扱うことを認める契約を当該販売業者又は当該役務提供事業者との間で締結することを業とするクレジットカード等購入あつせん業者"
+    en "a credit card, etc. purchase intermediary that, as a business, concludes with sellers or service providers who intend to sell goods or rights or provide services by the method of sale or provision pertaining to credit card, etc. purchase intermediation, contracts permitting them to handle credit card numbers, etc. that it itself issues to users"]
 def «第一項第一号» (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») : Prop :=
-  ∃ c ∈ w.«業として締結する取扱いを認める契約» p, «第一号の契約» w p c
+  ∃ c ∈ w.«業として締結する取扱いを認める契約» p,
+    w.«クレジットカード番号等を付与する者» c = p ∧
+    «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» p ∧
+    «第三十五条の十六».«第一項第二号» w.«to第三十五条の十六の事実» (w.«取扱いを認める契約の相手方» c)
 
 instance (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») : Decidable («第一項第一号» w p) := by
   unfold «第一項第一号»; infer_instance
-
-/-- 第一項第二号: 特定のクレジットカード等購入あつせん業者（契約を締結する者とは別の、番号等を付与する者）の
-ために、販売業者又は役務提供事業者（クレジットカード等購入あつせんに係る販売又は提供の方法により販売等をしようと
-するもの）に対して、当該クレジットカード等購入あつせん業者が利用者に付与するクレジットカード番号等を取り扱うこと
-を認める契約（契約を締結する者 `p` について）。 -/
-@[provision "35_17_2/1/2"]
-def «第二号の契約» (w : «第三十五条の十七の二の事実») («契約を締結する者» : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
-  w.«クレジットカード番号等を付与する者» c ≠ «契約を締結する者» ∧
-  «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» (w.«クレジットカード番号等を付与する者» c) ∧
-  «相手方がクレジットカード等購入あつせんに係る販売業者等である» w c
-
-instance (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人»)
-    (c : Ref «クレジットカード番号等の取扱いを認める契約») : Decidable («第二号の契約» w p c) := by
-  unfold «第二号の契約»; infer_instance
 
 /-- 第一項第二号: 特定のクレジットカード等購入あつせん業者のために、クレジットカード等購入あつせんに係る販売又は
 提供の方法により商品若しくは権利を販売し、又は役務を提供しようとする販売業者又は役務提供事業者に対して、当該
 クレジットカード等購入あつせん業者が利用者に付与するクレジットカード番号等を取り扱うことを認める契約を当該販売業者
 又は当該役務提供事業者との間で締結することを業とする者。 -/
-@[provision "35_17_2/1/2"]
+@[provision "35_17_2/1/2", term "特定のクレジットカード等購入あつせん業者のために、クレジットカード等購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売し、又は役務を提供しようとする販売業者又は役務提供事業者に対して、当該クレジットカード等購入あつせん業者が利用者に付与するクレジットカード番号等を取り扱うことを認める契約を当該販売業者又は当該役務提供事業者との間で締結することを業とする者"
+    en "a person who, for a specific credit card, etc. purchase intermediary, as a business concludes with sellers or service providers who intend to sell goods or rights or provide services by the method of sale or provision pertaining to credit card, etc. purchase intermediation, contracts permitting them to handle credit card numbers, etc. that the intermediary issues to users"]
 def «第一項第二号» (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») : Prop :=
-  ∃ c ∈ w.«業として締結する取扱いを認める契約» p, «第二号の契約» w p c
+  ∃ c ∈ w.«業として締結する取扱いを認める契約» p,
+    w.«クレジットカード番号等を付与する者» c ≠ p ∧
+    «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» (w.«クレジットカード番号等を付与する者» c) ∧
+    «第三十五条の十六».«第一項第二号» w.«to第三十五条の十六の事実» (w.«取扱いを認める契約の相手方» c)
 
 instance (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») : Decidable («第一項第二号» w p) := by
   unfold «第一項第二号»; infer_instance
 
 /-- 第一項: 次の各号のいずれかに該当する者。 -/
-@[provision "35_17_2/1"]
+@[provision "35_17_2/1", term "次の各号のいずれかに該当する者" en "a person falling under any of the following items"]
 def «第一項各号のいずれかに該当する» (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») : Prop :=
   «第一項第一号» w p ∨ «第一項第二号» w p
 
@@ -167,7 +139,7 @@ instance (w : «第三十五条の十七の二の事実») (p : Ref «民法».�
 /-- 第一項: 次の各号のいずれかに該当する者は、経済産業省に備えるクレジットカード番号等取扱契約締結事業者登録簿に
 登録を受けなければならない。期限の定めはなく、各号に該当する間継続する。その者が、登録の権限を行使する行政機関
 （第四十八条）に対して負う。 -/
-@[provision "35_17_2/1", term "クレジットカード番号等取扱契約締結事業者の登録" paraphrase "クレジットカード番号等取扱契約締結事業者登録簿に登録を受けなければならない" en "registration of credit card number handling contract concluding business operators"]
+@[provision "35_17_2/1", term "次の各号のいずれかに該当する者は、経済産業省に備えるクレジットカード番号等取扱契約締結事業者登録簿に登録を受けなければならない" en "a person falling under any of the following items shall receive registration in the register of credit card number handling contract concluding business operators kept at the Ministry of Economy, Trade and Industry"]
 def «第一項の義務» (w : «第三十五条の十七の二の事実») (p : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項各号のいずれかに該当する» w p then
@@ -194,7 +166,7 @@ end «第三十五条の十七の二»
 def «クレジットカード番号等取扱契約» (w : «第三十五条の十七の二の事実»)
     (c : Ref «クレジットカード番号等の取扱いを認める契約») : Prop :=
   «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» (w.«クレジットカード番号等を付与する者» c) ∧
-  «第三十五条の十七の二».«相手方がクレジットカード等購入あつせんに係る販売業者等である» w c
+  «第三十五条の十六».«第一項第二号» w.«to第三十五条の十六の事実» (w.«取扱いを認める契約の相手方» c)
 
 instance (w : «第三十五条の十七の二の事実») (c : Ref «クレジットカード番号等の取扱いを認める契約») :
     Decidable («クレジットカード番号等取扱契約» w c) := by

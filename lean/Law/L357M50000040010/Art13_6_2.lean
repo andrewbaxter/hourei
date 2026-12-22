@@ -41,20 +41,12 @@ structure «第十三条の六の二の事実» extends «銀行法».«銀行�
   判断を要する。）。 -/
   «顧客が銀行と他の者を誤認することを防止するための適切な措置を講じている» : Ref «民法».«人» → Bool
 attribute [provision "13_6_2/1", term "電気通信回線に接続している電子計算機を利用してその業務を営む" en "conducts its business using computers connected to telecommunications lines"] «銀行法施行規則».«第十三条の六の二の事実».«電気通信回線に接続している電子計算機を利用して業務を営んでいる»
+attribute [provision "13_6_2/1", term "顧客が当該銀行と他の者を誤認することを防止するための適切な措置を講じ" en "takes appropriate measures to prevent customers from confusing the bank with another person"] «銀行法施行規則».«第十三条の六の二の事実».«顧客が銀行と他の者を誤認することを防止するための適切な措置を講じている»
 
 /-! ## 第一項 -/
 
-/-- 第一項: 業務を営む者が銀行（法第二条第一項）である。 -/
-@[provision "13_6_2/1"]
-def «第十三条の六の二_業務を営む者が銀行である» (w : «第十三条の六の二の事実») («銀行» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «銀行»
-
-instance (w : «第十三条の六の二の事実») (b : Ref «民法».«人») :
-    Decidable («第十三条の六の二_業務を営む者が銀行である» w b) := by
-  unfold «第十三条の六の二_業務を営む者が銀行である»; infer_instance
-
 /-- 第一項: 電気通信回線に接続している電子計算機を利用してその業務を営む場合。 -/
-@[provision "13_6_2/1"]
+@[provision "13_6_2/1", term "電気通信回線に接続している電子計算機を利用してその業務を営む場合" en "where it conducts its business using computers connected to telecommunications lines"]
 def «第十三条の六の二_電子計算機を利用して業務を営む場合» (w : «第十三条の六の二の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   w.«電気通信回線に接続している電子計算機を利用して業務を営んでいる» «銀行» = true
@@ -65,7 +57,7 @@ instance (w : «第十三条の六の二の事実») (b : Ref «民法».«人»
 
 /-- 第一項: 顧客が当該銀行と他の者を誤認することを防止するための適切な措置（「適切な」は判断を要する。）
 を講じている。 -/
-@[provision "13_6_2/1", term "顧客が当該銀行と他の者を誤認することを防止するための適切な措置" en "appropriate measures to prevent customers from confusing the bank with another person" status "open"]
+@[provision "13_6_2/1", term "顧客が当該銀行と他の者を誤認することを防止するための適切な措置を講じ" en "takes appropriate measures to prevent customers from confusing the bank with another person" status "open"]
 def «第十三条の六の二_誤認防止のための適切な措置を講じている» (w : «第十三条の六の二の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«顧客が銀行と他の者を誤認することを防止するための適切な措置を講じている» «銀行» = true
@@ -77,10 +69,10 @@ instance (w : «第十三条の六の二の事実») (b : Ref «民法».«人»
 /-- 第一項: 銀行は、電気通信回線に接続している電子計算機を利用してその業務を営む場合には、顧客が当該銀行と
 他の者を誤認することを防止するための適切な措置を講じなければならない（期限の定めがないので継続的な義務。銀行が
 負い、特定の者に対して負うものではない。）。 -/
-@[provision "13_6_2/1", term "適切な措置を講じなければならない" en "duty to take measures preventing confusion of the bank with another person"]
+@[provision "13_6_2/1", term "銀行は、電気通信回線に接続している電子計算機を利用してその業務を営む場合には、顧客が当該銀行と他の者を誤認することを防止するための適切な措置を講じなければならない" en "a bank, where it conducts its business using computers connected to telecommunications lines, must take appropriate measures to prevent customers from confusing the bank with another person"]
 def «第十三条の六の二第一項の誤認防止措置義務» (w : «第十三条の六の二の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第十三条の六の二_業務を営む者が銀行である» w «銀行» ∧
+  if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
       «第十三条の六の二_電子計算機を利用して業務を営む場合» w «銀行» then
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none

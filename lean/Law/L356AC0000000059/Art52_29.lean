@@ -45,21 +45,23 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項前段: 説明書類の種類。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類" en "explanatory documents for the interim business year of the business year and for the business year"]
 inductive «第五十二条の二十九_説明書類の種類» where
   /-- 当該事業年度の中間事業年度に係る説明書類。 -/
   | «中間事業年度に係る説明書類»
   /-- 当該事業年度に係る説明書類。 -/
   | «事業年度に係る説明書類»
   deriving Repr, DecidableEq
+attribute [provision "52_29/1", term "当該事業年度の中間事業年度に係る説明書類" en "explanatory documents for the interim business year of the business year"] «銀行法».«第五十二条の二十九_説明書類の種類».«中間事業年度に係る説明書類»
+attribute [provision "52_29/1", term "当該事業年度に係る説明書類" en "explanatory documents for the business year"] «銀行法».«第五十二条の二十九_説明書類の種類».«事業年度に係る説明書類»
 
 /-- 第一項前段: 一の銀行持株会社の一の事業年度に係る中間事業年度に係る説明書類又は事業年度に係る説明書類。 -/
-@[provision "52_29/1", entity]
+@[provision "52_29/1", term "説明書類" en "explanatory documents", entity]
 structure «第五十二条の二十九の説明書類» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の二十九の判断に必要な、説明書類の作成と、子会社である銀行の営業所における縦覧等に関する事実。 -/
-@[provision "52_29/1", situation]
+@[provision "52_29", situation]
 structure «第五十二条の二十九の事実» extends «第五十二条の二十八の事実», «商法».«営業所の事実» where
   /-- 第一項前段: その説明書類を作成すべき銀行持株会社。 -/
   «第五十二条の二十九_説明書類を作成すべき者» : Ref «第五十二条の二十九の説明書類» → Ref «民法».«人»
@@ -67,44 +69,44 @@ structure «第五十二条の二十九の事実» extends «第五十二条の�
   «第五十二条の二十九_説明書類の別» : Ref «第五十二条の二十九の説明書類» → «第五十二条の二十九_説明書類の種類»
   /-- 第一項前段: その説明書類に係る事業年度（その初日（四月一日）の属する年）。 -/
   «第五十二条の二十九_説明書類に係る事業年度» : Ref «第五十二条の二十九の説明書類» → Nat
-  /-- 第一項前段・第二項: 説明書類を作成した方法（書面又は電磁的記録。作成していなければ none）。 -/
+  /-- 第一項前段・第二項: 説明書類を作成したか、作成したときは電磁的記録をもつて作成したか（作成していなければ
+  none、電磁的記録をもつて作成したときは some true）。 -/
   «第五十二条の二十九_説明書類を作成した方法» :
-    Ref «第五十二条の二十九の説明書類» → Option «第五十二条の二十八_作成の方法»
+    Ref «第五十二条の二十九の説明書類» → Option Bool
   /-- 第一項前段: 当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを、
   当該銀行持株会社及び当該子会社等につき連結して記載したか（委任事項）。 -/
   «第五十二条の二十九_内閣府令で定める事項を連結して記載した» : Ref «第五十二条の二十九の説明書類» → Bool
   /-- 第一項括弧書: その営業所が内閣府令で定める営業所（縦覧を要しない営業所）に当たるか（委任事項）。 -/
   «第五十二条の二十九_内閣府令で定める営業所に当たる» : Ref «商法».«営業所» → Bool
-  /-- 第一項前段: その営業所にその説明書類を備え置き、公衆の縦覧に供したか。 -/
-  «第五十二条の二十九_説明書類を備え置き縦覧に供した» :
-    («営業所» : Ref «商法».«営業所») → («説明書類» : Ref «第五十二条の二十九の説明書類») → Bool
-  /-- 第一項後段: その営業所に前条第一項の規定により作成した書類を備え置き、公衆の縦覧に供したか。 -/
-  «第五十二条の二十九_前条の書類を備え置き縦覧に供した» :
-    («営業所» : Ref «商法».«営業所») → («書類» : Ref «第五十二条の二十八の書類») → Bool
-  /-- 第三項: その営業所において、その説明書類の電磁的記録に記録された情報を電磁的方法により不特定多数の者が
-  提供を受けることができる状態に置く措置をとつたか。 -/
-  «第五十二条の二十九_説明書類について電磁的方法による措置をとつた» :
-    («営業所» : Ref «商法».«営業所») → («説明書類» : Ref «第五十二条の二十九の説明書類») → Bool
-  /-- 第三項: その営業所において、前条第一項の書類の電磁的記録に記録された情報について同じ措置をとつたか。 -/
-  «第五十二条の二十九_前条の書類について電磁的方法による措置をとつた» :
-    («営業所» : Ref «商法».«営業所») → («書類» : Ref «第五十二条の二十八の書類») → Bool
+  /-- 第一項: その営業所にその書類（前段の説明書類（inl）又は後段の前条第一項の規定により作成した書類（inr））を
+  備え置き、公衆の縦覧に供したか。 -/
+  «第五十二条の二十九_書類を備え置き縦覧に供した» :
+    («営業所» : Ref «商法».«営業所») → («書類» : Ref «第五十二条の二十九の説明書類» ⊕ Ref «第五十二条の二十八の書類») → Bool
+  /-- 第三項: その営業所において、その書類（説明書類又は前条の書類）の電磁的記録に記録された情報を電磁的方法に
+  より不特定多数の者が提供を受けることができる状態に置く措置をとつたか。 -/
+  «第五十二条の二十九_書類について電磁的方法による措置をとつた» :
+    («営業所» : Ref «商法».«営業所») → («書類» : Ref «第五十二条の二十九の説明書類» ⊕ Ref «第五十二条の二十八の書類») → Bool
   /-- 第三項: その営業所でとつた措置が内閣府令で定めるものであるか（委任事項）。 -/
   «第五十二条の二十九_措置が内閣府令で定めるものである» : Ref «商法».«営業所» → Bool
-  /-- 第四項: その説明書類について、縦覧に供する期間その他の内閣府令で定める事項に従つたか（委任事項）。 -/
-  «第五十二条の二十九_説明書類について内閣府令で定める縦覧の期間等に従つた» :
-    Ref «第五十二条の二十九の説明書類» → Bool
-  /-- 第四項: 前条第一項の書類について、縦覧に供する期間その他の内閣府令で定める事項に従つたか（委任事項）。 -/
-  «第五十二条の二十九_前条の書類について内閣府令で定める縦覧の期間等に従つた» :
-    Ref «第五十二条の二十八の書類» → Bool
+  /-- 第四項: その書類（説明書類又は前条の書類）について、縦覧に供する期間その他の内閣府令で定める事項に従つたか
+  （委任事項）。 -/
+  «第五十二条の二十九_書類について内閣府令で定める縦覧の期間等に従つた» : Ref «第五十二条の二十九の説明書類» ⊕ Ref «第五十二条の二十八の書類» → Bool
   /-- 第五項: その銀行持株会社が参考となるべき事項の開示に努めているか（評価を要する。）。 -/
   «第五十二条の二十九_参考となるべき事項の開示に努めている» : Ref «民法».«人» → Bool
-attribute [provision "52_29/2", term "作成した方法" paraphrase "電磁的記録をもつて作成することができる" en "method of preparation"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類を作成した方法»
-attribute [provision "52_29/1", term "備え置き、公衆の縦覧に供した書類" paraphrase "備え置き、公衆の縦覧に供しなければならない" en "documents kept and made available for public inspection"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類を備え置き縦覧に供した»
-attribute [provision "52_29/3", term "措置をとつた書類" paraphrase "状態に置く措置として内閣府令で定めるものをとることができる" en "documents for which the electromagnetic measure was taken"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類について電磁的方法による措置をとつた»
-attribute [provision "52_29/5", term "参考となるべき事項の開示に努めている" paraphrase "参考となるべき事項の開示に努めなければならない" en "endeavours to disclose information that serves as reference"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_参考となるべき事項の開示に努めている»
+attribute [provision "52_29/1", term "当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類" en "the explanatory documents of the bank holding company concerned (the bank holding company that is to prepare them)"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類を作成すべき者»
+attribute [provision "52_29/1", term "当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類" en "explanatory documents for the interim business year of the business year and for the business year (which of them)"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類の別»
+attribute [provision "52_29/1", term "当該事業年度" en "the business year to which the explanatory documents relate"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類に係る事業年度»
+attribute [provision "52_29/2", term "電磁的記録をもつて作成" en "prepared in the form of an electronic or magnetic record (method of preparation)"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_説明書類を作成した方法»
+attribute [provision "52_29/1", term "当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した" en "stating, on a consolidated basis for the bank holding company and its subsidiaries, etc., the matters specified by Cabinet Office Order as matters concerning their business and assets"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_内閣府令で定める事項を連結して記載した»
+attribute [provision "52_29/1", term "内閣府令で定める営業所" en "office specified by Cabinet Office Order"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_内閣府令で定める営業所に当たる»
+attribute [provision "52_29/1", term "備え置き、公衆の縦覧に供し" en "kept and made available for public inspection"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_書類を備え置き縦覧に供した»
+attribute [provision "52_29/3", term "当該電磁的記録に記録された情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとる" en "took the measure making the recorded information available by electronic or magnetic means"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_書類について電磁的方法による措置をとつた»
+attribute [provision "52_29/3", term "措置として内閣府令で定めるもの" en "measure specified by Cabinet Office Order"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_措置が内閣府令で定めるものである»
+attribute [provision "52_29/4", term "公衆の縦覧に供する期間その他これらの規定の適用に関し必要な事項" en "period of public inspection and other necessary matters"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_書類について内閣府令で定める縦覧の期間等に従つた»
+attribute [provision "52_29/5", term "参考となるべき事項の開示に努め" en "endeavour to disclose matters that serve as a reference"] «銀行法».«第五十二条の二十九の事実».«第五十二条の二十九_参考となるべき事項の開示に努めている»
 
 /-- 書類を作成し縦覧に供すべき者が銀行持株会社である。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "銀行持株会社" en "bank holding company"]
 def «第五十二条の二十九_銀行持株会社である» (w : «第五十二条の二十九の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   «第五十二条の二十八_銀行持株会社である» w.«to第五十二条の二十八の事実» «銀行持株会社»
@@ -114,7 +116,8 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
   unfold «第五十二条の二十九_銀行持株会社である»; infer_instance
 
 /-- 説明書類が、その銀行持株会社の作成すべき説明書類である。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類"
+    en "the explanatory documents for the interim business year and for the business year stating, on a consolidated basis, the matters specified by Cabinet Office Order"]
 def «第五十二条の二十九_銀行持株会社の説明書類» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
   «第五十二条の二十九_銀行持株会社である» w «銀行持株会社» ∧
@@ -128,7 +131,8 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第一項前段: 当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを
 連結して記載している（委任事項）。 -/
-@[provision "52_29/1", term "業務及び財産の状況に関する事項として内閣府令で定めるもの" context "銀行持株会社" en "matters on the status of business and property specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_29/1", term "当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した"
+    en "stating, on a consolidated basis, the matters specified by Cabinet Office Order as matters concerning the business and assets" status "delegated"]
 def «第五十二条の二十九第一項_内閣府令で定める事項を記載した» (w : «第五十二条の二十九の事実»)
     («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
   w.«第五十二条の二十九_内閣府令で定める事項を連結して記載した» «説明書類» = true
@@ -139,18 +143,19 @@ instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二�
 
 /-- 第二項: 前項前段に規定する中間事業年度に係る説明書類及び事業年度に係る説明書類は、電磁的記録をもつて
 作成することができる。 -/
-@[provision "52_29/2"]
+@[provision "52_29/2", term "前項前段に規定する中間事業年度に係る説明書類及び事業年度に係る説明書類は、電磁的記録をもつて作成することができる"
+    en "the explanatory documents under the first sentence of the preceding paragraph may be prepared in the form of an electronic or magnetic record (prepared so)"]
 def «第五十二条の二十九第二項_電磁的記録をもつて作成した» (w : «第五十二条の二十九の事実»)
     («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
-  ∃ m ∈ (w.«第五十二条の二十九_説明書類を作成した方法» «説明書類»).toList,
-    «第五十二条の二十八第二項_電磁的記録をもつて作成した» m
+  w.«第五十二条の二十九_説明書類を作成した方法» «説明書類» = some true
 
 instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二条の二十九の説明書類») :
     Decidable («第五十二条の二十九第二項_電磁的記録をもつて作成した» w d) := by
   unfold «第五十二条の二十九第二項_電磁的記録をもつて作成した»; infer_instance
 
 /-- 第一項前段・第二項: 説明書類を書面又は電磁的記録をもつて作成し、内閣府令で定める事項を連結して記載した。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類を作成し"
+    en "prepare the explanatory documents stating the matters specified by Cabinet Office Order"]
 def «第五十二条の二十九_説明書類を作成した» (w : «第五十二条の二十九の事実»)
     («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
   (w.«第五十二条の二十九_説明書類を作成した方法» «説明書類»).isSome = true ∧
@@ -163,7 +168,8 @@ instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二�
 /-- 第一項前段: 銀行持株会社は、事業年度ごとに、当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る
 説明書類を作成しなければならない（作成すべき説明書類ごとに。期限の定めのない継続的な義務。特定の者に対して
 負うものでない。）。 -/
-@[provision "52_29/1", term "銀行持株会社の業務及び財産の状況に関する説明書類の作成" paraphrase "当該事業年度に係る説明書類を作成し" en "preparation of explanatory documents on the status of business and property of a bank holding company"]
+@[provision "52_29/1", term "銀行持株会社は、事業年度ごとに、当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類を作成し"
+    en "a bank holding company shall, for each business year, prepare the consolidated explanatory documents for the interim business year and for the business year"]
 def «第五十二条の二十九第一項_説明書類の作成義務» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («説明書類» : Ref «第五十二条の二十九の説明書類») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -186,7 +192,7 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第一項後段: 前条第一項の規定により作成した書類（前条第一項の作成義務が生じ、同条により作成された
 中間連結貸借対照表等又は連結貸借対照表等）。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "前条第一項の規定により作成した書類" en "documents prepared under paragraph 1 of the preceding Article"]
 def «第五十二条の二十九_前条第一項の規定により作成した» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («書類» : Ref «第五十二条の二十八の書類») : Prop :=
   ((«第五十二条の二十八第一項_中間連結貸借対照表等の作成義務» w.«to第五十二条の二十八の事実» «銀行持株会社»
@@ -199,11 +205,21 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
     Decidable («第五十二条の二十九_前条第一項の規定により作成した» w p d) := by
   unfold «第五十二条の二十九_前条第一項の規定により作成した»; infer_instance
 
-/-- 第一項括弧書: 無人の営業所その他の内閣府令で定める営業所（内閣府令で定める部分は委任事項）。 -/
-@[provision "52_29/1", term "無人の営業所その他の内閣府令で定める営業所" context "銀行持株会社" en "unmanned offices and other offices specified by Cabinet Office Ordinance" status "delegated"]
+/-- 第一項括弧書: 無人の営業所。 -/
+@[provision "52_29/1", term "無人の営業所" en "unmanned office"]
+def «第五十二条の二十九第一項_無人の営業所» (w : «第五十二条の二十九の事実») («営業所» : Ref «商法».«営業所») : Prop :=
+  w.«無人である» «営業所» = true
+
+instance (w : «第五十二条の二十九の事実») (o : Ref «商法».«営業所») :
+    Decidable («第五十二条の二十九第一項_無人の営業所» w o) := by
+  unfold «第五十二条の二十九第一項_無人の営業所»; infer_instance
+
+/-- 第一項括弧書: 無人の営業所その他の内閣府令で定める営業所（無人の営業所はその一例であり、その他は委任事項）。 -/
+@[provision "52_29/1", term "無人の営業所その他の内閣府令で定める営業所" en "unmanned offices and other offices specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の二十九第一項_内閣府令で定める営業所» (w : «第五十二条の二十九の事実»)
     («営業所» : Ref «商法».«営業所») : Prop :=
-  w.«第五十二条の二十九_内閣府令で定める営業所に当たる» «営業所» = true
+  «第五十二条の二十九第一項_無人の営業所» w «営業所» ∨
+    w.«第五十二条の二十九_内閣府令で定める営業所に当たる» «営業所» = true
 
 instance (w : «第五十二条の二十九の事実») (o : Ref «商法».«営業所») :
     Decidable («第五十二条の二十九第一項_内閣府令で定める営業所» w o) := by
@@ -221,12 +237,13 @@ instance (w : «持株会社の事実») (p b : Ref «民法».«人») :
   unfold «第五十二条の二十九_子会社である銀行»; infer_instance
 
 /-- 第一項: 当該銀行持株会社の子会社である銀行の営業所（無人の営業所その他の内閣府令で定める営業所を除く。）。 -/
-@[provision "52_29/1"]
+@[provision "52_29/1", term "当該銀行持株会社の子会社である銀行の営業所（無人の営業所その他の内閣府令で定める営業所を除く。第三項において同じ。）"
+    en "the offices of the subsidiary banks of the bank holding company (excluding unmanned offices and other offices specified by Cabinet Office Order)"]
 def «第五十二条の二十九_縦覧すべき営業所» (w : «第五十二条の二十九の事実») («銀行持株会社» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   (∃ b ∈ w.«この状況の人», «第五十二条の二十九_子会社である銀行» w.«to持株会社の事実» «銀行持株会社» b ∧
     «営業所» ∈ w.«置く営業所» b) ∧
-  ¬ (w.«無人である» «営業所» = true ∨ «第五十二条の二十九第一項_内閣府令で定める営業所» w «営業所»)
+  ¬ «第五十二条の二十九第一項_内閣府令で定める営業所» w «営業所»
 
 instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«人») (o : Ref «商法».«営業所») :
     Decidable («第五十二条の二十九_縦覧すべき営業所» w p o) := by
@@ -236,7 +253,7 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第三項: 電磁的記録に記録された情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置
 として内閣府令で定めるもの（委任事項）。 -/
-@[provision "52_29/3", term "状態に置く措置として内閣府令で定めるもの" context "銀行持株会社" en "measure specified by Cabinet Office Ordinance for making information available by electromagnetic means" status "delegated"]
+@[provision "52_29/3", term "措置として内閣府令で定めるもの" en "measure specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の二十九第三項_内閣府令で定める措置» (w : «第五十二条の二十九の事実»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   w.«第五十二条の二十九_措置が内閣府令で定めるものである» «営業所» = true
@@ -248,13 +265,14 @@ instance (w : «第五十二条の二十九の事実») (o : Ref «商法».«�
 /-- 第三項: 説明書類が電磁的記録をもつて作成されているときに、銀行持株会社の子会社である銀行の営業所において
 内閣府令で定める措置をとつた場合には、当該説明書類を第一項の規定により備え置き、公衆の縦覧に供したものと
 みなす。 -/
-@[provision "52_29/3"]
+@[provision "52_29/3", term "第一項前段に規定する中間事業年度に係る説明書類及び事業年度に係る説明書類" "が電磁的記録をもつて作成されているときは、銀行持株会社の子会社である銀行の営業所において、当該電磁的記録に記録された情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとることができる。この場合においては、同項前段に規定する中間事業年度に係る説明書類及び事業年度に係る説明書類" "を同項の規定により備え置き、公衆の縦覧に供したものとみなす"
+    en "where the explanatory documents are prepared as an electronic or magnetic record and the measure is taken at an office of a subsidiary bank, they are deemed to have been kept and made available for public inspection"]
 def «第五十二条の二十九第三項_縦覧に供したものとみなす» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («営業所» : Ref «商法».«営業所»)
     («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
   «第五十二条の二十九_縦覧すべき営業所» w «銀行持株会社» «営業所» ∧
   «第五十二条の二十九第二項_電磁的記録をもつて作成した» w «説明書類» ∧
-  w.«第五十二条の二十九_説明書類について電磁的方法による措置をとつた» «営業所» «説明書類» = true ∧
+  w.«第五十二条の二十九_書類について電磁的方法による措置をとつた» «営業所» (.inl «説明書類») = true ∧
   «第五十二条の二十九第三項_内閣府令で定める措置» w «営業所»
 
 instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«人») (o : Ref «商法».«営業所»)
@@ -264,14 +282,14 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第三項: 第一項後段に規定する書類（前条第一項の書類。前条第二項により電磁的記録をもつて作成されている
 とき）について、同じ措置をとつた場合には、備え置き、公衆の縦覧に供したものとみなす。 -/
-@[provision "52_29/3"]
+@[provision "52_29/3", term "同項後段に規定する書類" "が電磁的記録をもつて作成されているときは、銀行持株会社の子会社である銀行の営業所において、当該電磁的記録に記録された情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとることができる。この場合においては、" "同項後段に規定する書類" "を同項の規定により備え置き、公衆の縦覧に供したものとみなす"
+    en "where the documents under the second sentence of paragraph 1 are prepared as an electronic or magnetic record and the measure is taken, they are deemed to have been kept and made available for public inspection"]
 def «第五十二条の二十九第三項_前条の書類を縦覧に供したものとみなす» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («営業所» : Ref «商法».«営業所»)
     («書類» : Ref «第五十二条の二十八の書類») : Prop :=
   «第五十二条の二十九_縦覧すべき営業所» w «銀行持株会社» «営業所» ∧
-  (∃ m ∈ (w.«第五十二条の二十八_書類を作成した方法» «書類»).toList,
-    «第五十二条の二十八第二項_電磁的記録をもつて作成した» m) ∧
-  w.«第五十二条の二十九_前条の書類について電磁的方法による措置をとつた» «営業所» «書類» = true ∧
+  «第五十二条の二十八第二項_電磁的記録をもつて作成した» w.«to第五十二条の二十八の事実» «書類» ∧
+  w.«第五十二条の二十九_書類について電磁的方法による措置をとつた» «営業所» (.inr «書類») = true ∧
   «第五十二条の二十九第三項_内閣府令で定める措置» w «営業所»
 
 instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«人») (o : Ref «商法».«営業所»)
@@ -283,10 +301,11 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第四項: 縦覧に供する期間その他これらの規定の適用に関し必要な事項は、内閣府令で定める（委任事項。説明書類
 について）。 -/
-@[provision "52_29/4", term "公衆の縦覧に供する期間その他これらの規定の適用に関し必要な事項" context "銀行持株会社" en "period of public inspection and other necessary matters" status "delegated"]
+@[provision "52_29/4", term "前三項に定めるもののほか、第一項前段の当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類" "を公衆の縦覧に供する期間その他これらの規定の適用に関し必要な事項は、内閣府令で定める"
+    en "beyond the preceding three paragraphs, the period of public inspection of the explanatory documents and other necessary matters are specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の二十九第四項_内閣府令で定める事項に従つた» (w : «第五十二条の二十九の事実»)
     («説明書類» : Ref «第五十二条の二十九の説明書類») : Prop :=
-  w.«第五十二条の二十九_説明書類について内閣府令で定める縦覧の期間等に従つた» «説明書類» = true
+  w.«第五十二条の二十九_書類について内閣府令で定める縦覧の期間等に従つた» (.inl «説明書類») = true
 
 instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二条の二十九の説明書類») :
     Decidable («第五十二条の二十九第四項_内閣府令で定める事項に従つた» w d) := by
@@ -294,10 +313,10 @@ instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二�
 
 /-- 第四項: 縦覧に供する期間その他これらの規定の適用に関し必要な事項は、内閣府令で定める（委任事項。第一項後段の
 書類について）。 -/
-@[provision "52_29/4", term "公衆の縦覧に供する期間その他これらの規定の適用に関し必要な事項" context "銀行持株会社（前条第一項の書類）" en "period of public inspection and other necessary matters (documents under the preceding Article)" status "delegated"]
+@[provision "52_29/4", term "同項後段の書類" en "the documents under the second sentence of that paragraph (period of public inspection and other necessary matters)" status "delegated"]
 def «第五十二条の二十九第四項_前条の書類について内閣府令で定める事項に従つた» (w : «第五十二条の二十九の事実»)
     («書類» : Ref «第五十二条の二十八の書類») : Prop :=
-  w.«第五十二条の二十九_前条の書類について内閣府令で定める縦覧の期間等に従つた» «書類» = true
+  w.«第五十二条の二十九_書類について内閣府令で定める縦覧の期間等に従つた» (.inr «書類») = true
 
 instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二条の二十八の書類») :
     Decidable («第五十二条の二十九第四項_前条の書類について内閣府令で定める事項に従つた» w d) := by
@@ -305,7 +324,8 @@ instance (w : «第五十二条の二十九の事実») (d : Ref «第五十二�
 
 /-- 第一項前段: 銀行持株会社は、説明書類を、当該銀行持株会社の子会社である銀行の営業所に備え置き、公衆の縦覧に
 供しなければならない（縦覧の期間は第四項により内閣府令で定める。継続的な義務）。 -/
-@[provision "52_29/1", term "公衆の縦覧に供しなければならない" context "銀行持株会社" en "must make them available for public inspection"]
+@[provision "52_29/1", term "銀行持株会社は、事業年度ごとに、当該銀行持株会社及びその子会社等の業務及び財産の状況に関する事項として内閣府令で定めるものを当該銀行持株会社及び当該子会社等につき連結して記載した当該事業年度の中間事業年度に係る説明書類及び当該事業年度に係る説明書類を作成し、当該銀行持株会社の子会社である銀行の営業所（無人の営業所その他の内閣府令で定める営業所を除く。第三項において同じ。）に備え置き、公衆の縦覧に供しなければならない"
+    en "a bank holding company shall prepare the explanatory documents, keep them at the offices of its subsidiary banks and make them available for public inspection"]
 def «第五十二条の二十九第一項_縦覧義務» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («説明書類» : Ref «第五十二条の二十九の説明書類») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -321,7 +341,7 @@ def «第五十二条の二十九第一項_縦覧義務を満たす» (w : «第
   ∀ _d ∈ («第五十二条の二十九第一項_縦覧義務» w «銀行持株会社» «説明書類»).toList,
     (∀ b ∈ w.«この状況の人», ∀ o ∈ w.«置く営業所» b,
       «第五十二条の二十九_縦覧すべき営業所» w «銀行持株会社» o →
-        (w.«第五十二条の二十九_説明書類を備え置き縦覧に供した» o «説明書類» = true ∨
+        (w.«第五十二条の二十九_書類を備え置き縦覧に供した» o (.inl «説明書類») = true ∨
           «第五十二条の二十九第三項_縦覧に供したものとみなす» w «銀行持株会社» o «説明書類»)) ∧
     «第五十二条の二十九第四項_内閣府令で定める事項に従つた» w «説明書類»
 
@@ -331,7 +351,7 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 
 /-- 第一項後段: 前条第一項の規定により作成した書類についても、同様とする（備え置き、公衆の縦覧に供しなければ
 ならない。継続的な義務）。 -/
-@[provision "52_29/1", term "前条第一項の規定により作成した書類の縦覧" paraphrase "前条第一項の規定により作成した書類についても、同様とする" en "public inspection of documents prepared under the preceding Article"]
+@[provision "52_29/1", term "前条第一項の規定により作成した書類についても、同様とする" en "the same applies to documents prepared under paragraph 1 of the preceding Article"]
 def «第五十二条の二十九第一項後段_縦覧義務» (w : «第五十二条の二十九の事実»)
     («銀行持株会社» : Ref «民法».«人») («書類» : Ref «第五十二条の二十八の書類») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -347,7 +367,7 @@ def «第五十二条の二十九第一項後段_縦覧義務を満たす» (w :
   ∀ _d ∈ («第五十二条の二十九第一項後段_縦覧義務» w «銀行持株会社» «書類»).toList,
     (∀ b ∈ w.«この状況の人», ∀ o ∈ w.«置く営業所» b,
       «第五十二条の二十九_縦覧すべき営業所» w «銀行持株会社» o →
-        (w.«第五十二条の二十九_前条の書類を備え置き縦覧に供した» o «書類» = true ∨
+        (w.«第五十二条の二十九_書類を備え置き縦覧に供した» o (.inr «書類») = true ∨
           «第五十二条の二十九第三項_前条の書類を縦覧に供したものとみなす» w «銀行持株会社» o «書類»)) ∧
     «第五十二条の二十九第四項_前条の書類について内閣府令で定める事項に従つた» w «書類»
 
@@ -360,7 +380,8 @@ instance (w : «第五十二条の二十九の事実») (p : Ref «民法».«�
 /-- 第五項: 銀行持株会社は、前各項に規定する事項のほか、当該銀行持株会社の子会社である銀行の預金者その他の
 顧客が当該銀行持株会社及びその子会社等の業務及び財産の状況を知るために参考となるべき事項の開示に努めなければ
 ならない（努力義務。期限の定めのない継続的な義務）。 -/
-@[provision "52_29/5", term "参考となるべき事項の開示に努めなければならない" context "銀行持株会社" en "must endeavour to disclose information that serves as reference"]
+@[provision "52_29/5", term "銀行持株会社は、前各項に規定する事項のほか、当該銀行持株会社の子会社である銀行の預金者その他の顧客が当該銀行持株会社及びその子会社等の業務及び財産の状況を知るために参考となるべき事項の開示に努めなければならない"
+    en "a bank holding company shall endeavour to disclose matters that serve as a reference for depositors and other customers of its subsidiary banks"]
 def «第五十二条の二十九第五項_開示の努力義務» (w : «第五十二条の二十九の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二十九_銀行持株会社である» w «銀行持株会社» then

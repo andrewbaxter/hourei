@@ -47,7 +47,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第十三条の六の八: 銀行及び銀行持株会社が業務の委託について講ずる措置に関する事実（法第十二条の二の事実を
 拡張する。）。 -/
-@[provision "13_6_8/1", situation]
+@[provision "13_6_8", situation]
 structure «第十三条の六の八の事実» extends «第十二条の二の事実» where
   /-- 第一項第一号: その銀行がその委託について、当該業務を的確、公正かつ効率的に遂行することができる能力を
   有する者に委託するための措置を講じているか（判断を要する。）。 -/
@@ -106,8 +106,18 @@ structure «第十三条の六の八の事実» extends «第十二条の二の�
   いるか（判断を要する。）。 -/
   «第十三条の六の八第二項_方針の策定及びその実施を確保するための措置を講じている» :
     («銀行持株会社» : Ref «民法».«人») → («委託» : Ref «第十二条の二の業務の委託») → Bool
-attribute [provision "13_6_8/1", term "当該業務の内容に応じたものである" paraphrase "当該業務の内容に応じ" en "are suited to the nature of the business"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項_措置が当該業務の内容に応じたものである»
-attribute [provision "13_6_8/2", term "方針の策定及びその実施を確保するための措置を講じている" paraphrase "方針の策定及びその実施を確保するための措置" en "has formulated the policy and taken measures to secure its implementation"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項_方針の策定及びその実施を確保するための措置を講じている»
+attribute [provision "13_6_8/1/1", term "当該業務を的確、公正かつ効率的に遂行することができる能力を有する者に委託するための措置" en "has measures to entrust the business to a person capable of performing it properly, fairly and efficiently"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項第一号_能力を有する者に委託するための措置を講じている»
+attribute [provision "13_6_8/1/2", term "当該業務の委託を受けた者（以下この項において「受託者」という。）における当該業務の実施状況を、定期的に又は必要に応じて確認することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する必要かつ適切な監督を行うための措置" en "has measures for necessary and appropriate supervision of the outsourcee (checking its performance and having it improve)"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項第二号_受託者に対する監督を行うための措置を講じている»
+attribute [provision "13_6_8/1/3", term "受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "has measures necessary to handle customer complaints on the outsourced business appropriately and promptly"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項第三号_顧客からの苦情を処理するために必要な措置を講じている»
+attribute [provision "13_6_8/1/4", term "受託者が当該業務を適切に行うことができない事態が生じた場合には、他の適切な第三者に当該業務を速やかに委託することその他の当該業務に係る顧客の保護に支障が生じることを防止するための措置" en "has measures to prevent harm to customer protection where the outsourcee cannot perform the business properly"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項第四号_顧客の保護に支障が生じることを防止するための措置を講じている»
+attribute [provision "13_6_8/1/5", term "銀行の業務の健全かつ適切な運営を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置" en "has measures enabling necessary steps such as amending or terminating the outsourcing contract where needed"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項第五号_契約の変更又は解除をする等の措置を講ずるための措置を講じている»
+attribute [provision "13_6_8/2/1", term "当該銀行持株会社グループに属する会社であつて当該業務を的確、公正かつ効率的に遂行することができる能力を有する者に当該業務を委託すること" en "policy content: entrusting the business to a group company capable of performing it properly, fairly and efficiently"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項第一号_能力を有するグループに属する会社に委託することを方針としている»
+attribute [provision "13_6_8/2/2", term "当該業務の委託を受けた者（以下この項において「受託者」という。）における当該業務の実施状況を、定期的に又は必要に応じて確認することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する必要かつ適切な監督を行うこと" en "policy content: conducting necessary and appropriate supervision of the outsourcee"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項第二号_受託者に対する監督を行うことを方針としている»
+attribute [provision "13_6_8/2/3", term "受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理すること" en "policy content: handling customer complaints on the outsourced business appropriately and promptly"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項第三号_顧客からの苦情を処理することを方針としている»
+attribute [provision "13_6_8/2/4", term "受託者が当該業務を適切に行うことができない事態が生じた場合には、当該業務を委託した銀行持株会社グループに属する二以上の会社に対し、他の適切な第三者に当該業務を速やかに委託することその他の当該業務に係る顧客の保護に支障が生じることを防止するための措置を求めること" en "policy content: requiring the outsourcing group companies to take measures to prevent harm to customer protection"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項第四号_顧客の保護に支障が生じることを防止するための措置を求めることを方針としている»
+attribute [provision "13_6_8/2/5", term "当該業務を委託した銀行持株会社グループに属する二以上の会社の業務の健全かつ適切な運営を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該会社に対し、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を求めること" en "policy content: requiring the companies to take necessary steps such as amending or terminating the outsourcing contract"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項第五号_契約の変更又は解除をする等の措置を求めることを方針としている»
+attribute [provision "13_6_8/1", term "当該業務の内容に応じ" en "are suited to the nature of the business"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第一項_措置が当該業務の内容に応じたものである»
+attribute [provision "13_6_8/2", term "経営管理に係る方針の策定及びその実施を確保するための措置を講じ" en "formulates the management policy and takes measures to secure its implementation"] «銀行法施行規則».«第十三条の六の八の事実».«第十三条の六の八第二項_方針の策定及びその実施を確保するための措置を講じている»
 
 /-! ## 第二項 銀行持株会社が講ずる措置 -/
 
@@ -116,13 +126,15 @@ attribute [provision "13_6_8/2", term "方針の策定及びその実施を確�
 二以上の会社に共通する業務を委託するものであり、その者が当該グループに属し経営管理を行う銀行持株会社であつて、
 内閣府令で定めるところにより措置を講ずる。）。第一項括弧書の「次項の規定により…銀行持株会社が当該業務の的確な
 遂行を確保するための措置を講ずる場合」の銀行持株会社でもある。 -/
-@[provision "13_6_8/2"]
+@[provision "13_6_8/2", term "法第十二条の二第三項第一号の規定により当該業務の的確な遂行を確保するための措置を講ずる銀行持株会社" en "a bank holding company that takes measures to ensure proper performance of the business under Article 12-2(3)(i) of the Act"]
 def «第十三条の六の八第二項_措置を講ずる銀行持株会社» (w : «第十三条の六の八の事実»)
     («銀行持株会社» : Ref «民法».«人») («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   ∃ b ∈ «第十二条の二第三項の委託する会社» w.«to第十二条の二の事実» «委託», ∃ h ∈ w.«この状況の人»,
-    «第十二条の二第三項の共通する業務の共同の委託» w.«to第十二条の二の事実» b h «委託» ∧
+    «第十二条の二第三項の銀行を含む二以上の会社» w.«to第十二条の二の事実» b h «委託» ∧
+    w.«委託する業務が当該二以上の会社に共通する業務である» «委託» = true ∧
     w.«第十二条の二_委託を受ける者» «委託» ∉ «第十二条の二第三項の委託する会社» w.«to第十二条の二の事実» «委託» ∧
-    «第十二条の二第三項のグループに属する会社» w.«to持株会社の事実» h (w.«第十二条の二_委託を受ける者» «委託») ∧
+    «会社» w.«to人及び法人の事実» (w.«第十二条の二_委託を受ける者» «委託») ∧
+    «第十二条の二第三項の銀行持株会社グループに属する» w.«to持株会社の事実» h (w.«第十二条の二_委託を受ける者» «委託») ∧
     «第十二条の二第三項の経営管理を行う銀行持株会社» w.«to第十二条の二の事実» h «銀行持株会社» ∧
     «第十二条の二第三項第一号の銀行持株会社の措置» w.«to第十二条の二の事実» «銀行持株会社» «委託»
 
@@ -132,7 +144,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 
 /-- 第二項第一号: 当該銀行持株会社グループに属する会社であつて当該業務を的確、公正かつ効率的に遂行することが
 できる能力を有する者に当該業務を委託すること（判断を要する。）。 -/
-@[provision "13_6_8/2/1", term "能力を有する者に当該業務を委託すること" en "entrusting the business to a group company capable of performing it properly, fairly and efficiently" status "open"]
+@[provision "13_6_8/2/1", term "当該銀行持株会社グループに属する会社であつて当該業務を的確、公正かつ効率的に遂行することができる能力を有する者に当該業務を委託すること" en "entrusting the business to a group company capable of performing it properly, fairly and efficiently" status "open"]
 def «第十三条の六の八第二項第一号の方針» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第二項第一号_能力を有するグループに属する会社に委託することを方針としている»
@@ -145,7 +157,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 /-- 第二項第二号: 受託者（当該業務の委託を受けた者）における当該業務の実施状況を、定期的に又は必要に応じて確認
 することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する
 必要かつ適切な監督を行うこと（判断を要する。）。 -/
-@[provision "13_6_8/2/2", term "受託者に対する必要かつ適切な監督を行うこと" en "conducting necessary and appropriate supervision of the outsourcee" status "open"]
+@[provision "13_6_8/2/2", term "当該業務の委託を受けた者（以下この項において「受託者」という。）における当該業務の実施状況を、定期的に又は必要に応じて確認することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する必要かつ適切な監督を行うこと" en "conducting necessary and appropriate supervision of the outsourcee" status "open"]
 def «第十三条の六の八第二項第二号の方針» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第二項第二号_受託者に対する監督を行うことを方針としている» «銀行持株会社» «委託» = true
@@ -155,7 +167,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
   unfold «第十三条の六の八第二項第二号の方針»; infer_instance
 
 /-- 第二項第三号: 受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理すること（判断を要する。）。 -/
-@[provision "13_6_8/2/3", term "顧客からの苦情を適切かつ迅速に処理すること" en "handling customer complaints appropriately and promptly" status "open"]
+@[provision "13_6_8/2/3", term "受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理すること" en "handling customer complaints appropriately and promptly" status "open"]
 def «第十三条の六の八第二項第三号の方針» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第二項第三号_顧客からの苦情を処理することを方針としている» «銀行持株会社» «委託» = true
@@ -167,7 +179,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 /-- 第二項第四号: 受託者が当該業務を適切に行うことができない事態が生じた場合には、当該業務を委託した銀行持株会社
 グループに属する二以上の会社に対し、他の適切な第三者に当該業務を速やかに委託することその他の当該業務に係る顧客の
 保護に支障が生じることを防止するための措置を求めること（判断を要する。）。 -/
-@[provision "13_6_8/2/4", term "顧客の保護に支障が生じることを防止するための措置を求めること" en "requiring the companies to take measures to prevent harm to customer protection" status "open"]
+@[provision "13_6_8/2/4", term "受託者が当該業務を適切に行うことができない事態が生じた場合には、当該業務を委託した銀行持株会社グループに属する二以上の会社に対し、他の適切な第三者に当該業務を速やかに委託することその他の当該業務に係る顧客の保護に支障が生じることを防止するための措置を求めること" en "requiring the companies to take measures to prevent harm to customer protection" status "open"]
 def «第十三条の六の八第二項第四号の方針» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第二項第四号_顧客の保護に支障が生じることを防止するための措置を求めることを方針としている»
@@ -180,7 +192,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 /-- 第二項第五号: 当該業務を委託した銀行持株会社グループに属する二以上の会社の業務の健全かつ適切な運営を確保し、
 当該業務に係る顧客の保護を図るため必要がある場合には、当該会社に対し、当該業務の委託に係る契約の変更又は解除を
 する等の必要な措置を求めること（判断を要する。）。 -/
-@[provision "13_6_8/2/5", term "契約の変更又は解除をする等の必要な措置を求めること" en "requiring the companies to take necessary steps such as amending or terminating the outsourcing contract" status "open"]
+@[provision "13_6_8/2/5", term "当該業務を委託した銀行持株会社グループに属する二以上の会社の業務の健全かつ適切な運営を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該会社に対し、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を求めること" en "requiring the companies to take necessary steps such as amending or terminating the outsourcing contract" status "open"]
 def «第十三条の六の八第二項第五号の方針» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第二項第五号_契約の変更又は解除をする等の措置を求めることを方針としている»
@@ -192,7 +204,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 
 /-- 第二項: 次に掲げる内容（第一号から第五号まで）の当該銀行持株会社における経営管理に係る方針の策定及びその
 実施を確保するための措置（判断を要する。）を講じている。 -/
-@[provision "13_6_8/2", term "経営管理に係る方針の策定及びその実施を確保するための措置" en "measures to formulate the management policy and secure its implementation" status "open", defines «銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»]
+@[provision "13_6_8/2", term "次に掲げる内容の当該持株会社における経営管理に係る方針の策定及びその実施を確保するための措置を講じ" en "takes measures to formulate a management policy with the listed content and secure its implementation" status "open", defines «銀行法».«第十二条の二第三項第一号の銀行持株会社の措置»]
 def «第十三条の六の八第二項の措置を講じている» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の八第二項第一号の方針» w «銀行持株会社» «委託» ∧
@@ -209,7 +221,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 /-- 第二項: 法第十二条の二第三項第一号の規定により当該業務の的確な遂行を確保するための措置を講ずる銀行持株会社は、
 次に掲げる内容の当該持株会社における経営管理に係る方針の策定及びその実施を確保するための措置を講じなければ
 ならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "13_6_8/2", term "方針の策定及びその実施を確保するための措置を講じなければならない" en "duty of a bank holding company to take measures on the policy for outsourced business"]
+@[provision "13_6_8/2", term "法第十二条の二第三項第一号の規定により当該業務の的確な遂行を確保するための措置を講ずる銀行持株会社は、次に掲げる内容の当該持株会社における経営管理に係る方針の策定及びその実施を確保するための措置を講じなければならない" en "a bank holding company that takes measures under Article 12-2(3)(i) of the Act must take measures to formulate a management policy with the listed content and secure its implementation"]
 def «第十三条の六の八第二項の措置義務» (w : «第十三条の六の八の事実») («銀行持株会社» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の六の八第二項_措置を講ずる銀行持株会社» w «銀行持株会社» «委託» then
@@ -231,7 +243,7 @@ instance (w : «第十三条の六の八の事実») (h : Ref «民法».«人»
 
 /-- 第一項第一号: 当該業務を的確、公正かつ効率的に遂行することができる能力を有する者に委託するための措置
 （判断を要する。）。 -/
-@[provision "13_6_8/1/1", term "能力を有する者に委託するための措置" en "measures to entrust the business to a person capable of performing it properly, fairly and efficiently" status "open"]
+@[provision "13_6_8/1/1", term "当該業務を的確、公正かつ効率的に遂行することができる能力を有する者に委託するための措置" en "measures to entrust the business to a person capable of performing it properly, fairly and efficiently" status "open"]
 def «第十三条の六の八第一項第一号の措置» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第一項第一号_能力を有する者に委託するための措置を講じている» «銀行» «委託» = true
@@ -243,7 +255,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 /-- 第一項第二号: 受託者（当該業務の委託を受けた者）における当該業務の実施状況を、定期的に又は必要に応じて確認
 することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する
 必要かつ適切な監督を行うための措置（判断を要する。）。 -/
-@[provision "13_6_8/1/2", term "受託者に対する必要かつ適切な監督を行うための措置" en "measures for necessary and appropriate supervision of the outsourcee" status "open"]
+@[provision "13_6_8/1/2", term "当該業務の委託を受けた者（以下この項において「受託者」という。）における当該業務の実施状況を、定期的に又は必要に応じて確認することにより、受託者が当該業務を的確に遂行しているかを検証し、必要に応じ改善させることその他の受託者に対する必要かつ適切な監督を行うための措置" en "measures for necessary and appropriate supervision of the outsourcee" status "open"]
 def «第十三条の六の八第一項第二号の措置» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第一項第二号_受託者に対する監督を行うための措置を講じている» «銀行» «委託» = true
@@ -254,7 +266,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 
 /-- 第一項第三号: 受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理するために必要な措置（判断を
 要する。）。 -/
-@[provision "13_6_8/1/3", term "顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle customer complaints appropriately and promptly" status "open"]
+@[provision "13_6_8/1/3", term "受託者が行う当該業務に係る顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle customer complaints appropriately and promptly" status "open"]
 def «第十三条の六の八第一項第三号の措置» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第一項第三号_顧客からの苦情を処理するために必要な措置を講じている» «銀行» «委託» = true
@@ -265,7 +277,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 
 /-- 第一項第四号: 受託者が当該業務を適切に行うことができない事態が生じた場合には、他の適切な第三者に当該業務を
 速やかに委託することその他の当該業務に係る顧客の保護に支障が生じることを防止するための措置（判断を要する。）。 -/
-@[provision "13_6_8/1/4", term "顧客の保護に支障が生じることを防止するための措置" en "measures to prevent harm to customer protection when the outsourcee cannot perform the business properly" status "open"]
+@[provision "13_6_8/1/4", term "受託者が当該業務を適切に行うことができない事態が生じた場合には、他の適切な第三者に当該業務を速やかに委託することその他の当該業務に係る顧客の保護に支障が生じることを防止するための措置" en "measures to prevent harm to customer protection when the outsourcee cannot perform the business properly" status "open"]
 def «第十三条の六の八第一項第四号の措置» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第一項第四号_顧客の保護に支障が生じることを防止するための措置を講じている» «銀行» «委託» = true
@@ -276,7 +288,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 
 /-- 第一項第五号: 銀行の業務の健全かつ適切な運営を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、
 当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置（判断を要する。）。 -/
-@[provision "13_6_8/1/5", term "契約の変更又は解除をする等の必要な措置を講ずるための措置" en "measures enabling necessary steps such as amending or terminating the outsourcing contract" status "open"]
+@[provision "13_6_8/1/5", term "銀行の業務の健全かつ適切な運営を確保し、当該業務に係る顧客の保護を図るため必要がある場合には、当該業務の委託に係る契約の変更又は解除をする等の必要な措置を講ずるための措置" en "measures enabling necessary steps such as amending or terminating the outsourcing contract" status "open"]
 def «第十三条の六の八第一項第五号の措置» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   w.«第十三条の六の八第一項第五号_契約の変更又は解除をする等の措置を講ずるための措置を講じている» «銀行» «委託» =
@@ -287,7 +299,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の八第一項第五号の措置»; infer_instance
 
 /-- 第一項: 当該業務の内容に応じ（判断を要する。）、次に掲げる措置（第一号から第五号まで）を講じている。 -/
-@[provision "13_6_8/1", term "次に掲げる措置" en "measures listed in the items for ensuring proper performance of outsourced business" status "open", defines «銀行法».«第十二条の二第二項の委託業務の的確な遂行»]
+@[provision "13_6_8/1", term "当該業務の内容に応じ、次に掲げる措置を講じ" en "takes the listed measures according to the nature of the business" status "open", defines «銀行法».«第十二条の二第二項の委託業務の的確な遂行»]
 def «第十三条の六の八第一項の措置を講じている» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   «第十三条の六の八第一項第一号の措置» w «銀行» «委託» ∧
@@ -305,7 +317,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 銀行持株会社が当該業務の的確な遂行を確保するための措置を講ずる場合を除く。）。括弧書の銀行持株会社は、この状況の人の
 うち、その委託について第二項の措置を講ずる銀行持株会社である（その者は、その委託をする会社（当該銀行を含む。）の
 属する銀行持株会社グループに属する。）。 -/
-@[provision "13_6_8/1"]
+@[provision "13_6_8/1", term "その業務を第三者に委託する場合（次項の規定により当該銀行の属する銀行持株会社グループ（法第十二条の二第三項第一号に規定する銀行持株会社グループをいう。以下同じ。）に属する銀行持株会社が当該業務の的確な遂行を確保するための措置を講ずる場合を除く。）" en "where it entrusts its business to a third party (except where a bank holding company of its group takes measures under the next paragraph)"]
 def «第十三条の六の八第一項の委託する場合» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Prop :=
   «委託» ∈ w.«第十二条の二_その業務の委託» «銀行» ∧
@@ -317,7 +329,7 @@ instance (w : «第十三条の六の八の事実») (b : Ref «民法».«人»
 
 /-- 第一項: 銀行は、その業務を第三者に委託する場合（括弧書の場合を除く。）には、当該業務の内容に応じ、次に掲げる
 措置を講じなければならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "13_6_8/1", term "次に掲げる措置を講じなければならない" en "duty of a bank to take measures for proper performance of outsourced business"]
+@[provision "13_6_8/1", term "銀行は、その業務を第三者に委託する場合（次項の規定により当該銀行の属する銀行持株会社グループ（法第十二条の二第三項第一号に規定する銀行持株会社グループをいう。以下同じ。）に属する銀行持株会社が当該業務の的確な遂行を確保するための措置を講ずる場合を除く。）には、当該業務の内容に応じ、次に掲げる措置を講じなければならない" en "a bank, where it entrusts its business to a third party (except where a bank holding company of its group takes measures under the next paragraph), must take the listed measures according to the nature of the business"]
 def «第十三条の六の八第一項の措置義務» (w : «第十三条の六の八の事実») («銀行» : Ref «民法».«人»)
     («委託» : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «第十三条の六の八第一項の委託する場合» w «銀行» «委託» then

@@ -46,13 +46,15 @@ structure «第十三条の六の九の事実» extends «第十三条の六の�
   /-- その銀行が、支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置を講じているか
   （判断を含む。）。 -/
   «発行しないために必要な措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "13_6_9/1", term "顧客との間で電子決済手段の発行による為替取引を行う" paraphrase "の発行による為替取引を行う" en "conducts the exchange transactions with customers by issuing the instrument"] «銀行法施行規則».«第十三条の六の九の事実».«顧客との間で発行による為替取引を行う»
+attribute [provision "13_6_9/1", term "顧客との間で電子決済手段（資金決済に関する法律第二条第五項に規定する電子決済手段をいう。以下同じ。）の発行による為替取引を行う" en "conducts exchange transactions with customers by issuing the electronic payment instrument"] «銀行法施行規則».«第十三条の六の九の事実».«顧客との間で発行による為替取引を行う»
+attribute [provision "13_6_9/1", term "電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる" en "is deemed likely, in light of the characteristics of electronic payment instruments and the bank's own business structure, to impair customer protection or the proper and secure performance of its business"] «銀行法施行規則».«第十三条の六の九の事実».«支障を及ぼすおそれがあると認められる»
+attribute [provision "13_6_9/1", term "電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置を講じ" en "takes the measures necessary not to issue such electronic payment instruments"] «銀行法施行規則».«第十三条の六の九の事実».«発行しないために必要な措置を講じている»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 顧客との間で電子決済手段（資金決済に関する法律第二条第五項に規定する電子決済手段をいう。以下同じ。）の
 発行による為替取引を行う場合。 -/
-@[provision "13_6_9/1", term "電子決済手段の発行による為替取引を行う" paraphrase "の発行による為替取引を行う" en "conducts exchange transactions by issuing electronic payment instruments"]
+@[provision "13_6_9/1", term "顧客との間で電子決済手段（資金決済に関する法律第二条第五項に規定する電子決済手段をいう。以下同じ。）の発行による為替取引を行う場合" en "where it conducts exchange transactions with customers by issuing electronic payment instruments"]
 def «第十三条の六の九_電子決済手段の発行による為替取引を行う» (w : «第十三条の六の九の事実»)
     («銀行» : Ref «民法».«人») («電子決済手段» : Ref «第十三条の六の十の財産») : Prop :=
   w.«顧客との間で発行による為替取引を行う» «銀行» «電子決済手段» = true ∧
@@ -64,7 +66,7 @@ instance (w : «第十三条の六の九の事実») (b : Ref «民法».«人»
 
 /-- 第一項: 電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を
 及ぼすおそれがあると認められる電子決済手段（判断を含む。）。 -/
-@[provision "13_6_9/1", term "支障を及ぼすおそれがあると認められる電子決済手段" en "electronic payment instruments deemed likely to impair customer protection or sound operations" status "open"]
+@[provision "13_6_9/1", term "電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段" en "electronic payment instruments deemed likely to impair customer protection or the proper and secure performance of its business" status "open"]
 def «第十三条の六の九_支障を及ぼすおそれがあると認められる電子決済手段» (w : «第十三条の六の九の事実»)
     («銀行» : Ref «民法».«人») («電子決済手段» : Ref «第十三条の六の十の財産») : Prop :=
   w.«支障を及ぼすおそれがあると認められる» «銀行» «電子決済手段» = true
@@ -75,8 +77,8 @@ instance (w : «第十三条の六の九の事実») (b : Ref «民法».«人»
 
 /-- 第一項: 支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置（必要であるかは判断を
 含む。）を講じている。 -/
-@[provision "13_6_9/1", term "支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置"
-    en "measures necessary not to issue electronic payment instruments likely to cause impairment"
+@[provision "13_6_9/1", term "電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置を講じ"
+    en "takes the measures necessary not to issue electronic payment instruments likely to cause impairment"
     status "open"]
 def «第十三条の六の九_発行しないために必要な措置を講じている» (w : «第十三条の六の九の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
@@ -90,7 +92,7 @@ instance (w : «第十三条の六の九の事実») (b : Ref «民法».«人»
 体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段を発行
 しないために必要な措置を講じなければならない（期限の定めがないので継続的な義務。銀行が負い、特定の者に対して負う
 ものではない。）。 -/
-@[provision "13_6_9/1", term "発行しないために必要な措置を講じなければならない" en "duty to take measures concerning issuance of electronic payment instruments"]
+@[provision "13_6_9/1", term "銀行は、顧客との間で電子決済手段（資金決済に関する法律第二条第五項に規定する電子決済手段をいう。以下同じ。）の発行による為替取引を行う場合には、電子決済手段の特性及び自己の業務体制に照らして、顧客の保護又はその業務の適正かつ確実な遂行に支障を及ぼすおそれがあると認められる電子決済手段を発行しないために必要な措置を講じなければならない" en "a bank conducting exchange transactions with customers by issuing electronic payment instruments must take the measures necessary not to issue instruments likely to impair customer protection or its proper business"]
 def «第十三条の六の九第一項の措置義務» (w : «第十三条の六の九の事実») («銀行» : Ref «民法».«人»)
     («電子決済手段» : Ref «第十三条の六の十の財産») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧

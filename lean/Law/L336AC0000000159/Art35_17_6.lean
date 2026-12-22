@@ -24,12 +24,13 @@ import Law.L336AC0000000159.Art35_17_3
   事実である（参照符号化は一の事実の記録に変更があつたかを真偽値で持つていた。）。
 * 第一項の届出は経済産業大臣に対するものであり、届出を受ける権限（`«第三十五条の十七の六第一項の届出の受理の
   権限»`）を第四十八条により行使する行政機関（`«第四十八条_行使者»`）に対して負う。第三項の添付義務も同じ行政機関に
-  対して負う。第二項の登録は経済産業大臣の権限（`«第三十五条の十七の六第二項の登録の権限»`）であり、義務はそれを
-  行使する行政機関が負う（特定の者に対して負うものではなく、期限の定めもない（`.continuing`）。）。
+  対して負う。第二項の登録の義務は、届出を受理した同じ行政機関が負う（特定の者に対して負うものではなく、期限の
+  定めもない（`.continuing`）。）。第二項は登録の権限を別に定めないので、参照符号化の第二項の登録の権限の定数は
+  廃した（第三十三条の三と同じ形）。
 * 「遅滞なく」は不確定概念であり、満たしたかは入力とする（`.withoutDelay`）。届出をしなかつた場合は満たさない。
 * 第二項の「前項の規定による変更の届出を受理したとき」は、前項の届出義務が生じ、届出があつたこととする。
 * 第三項の準用は、第三十五条の十七の三第二項の「前項の申請書には」を「第一項の規定による変更の届出には」と読む
-  （本文に読替えの定めはない。）。届出に添付した書類は第三十二条の実体 `«登録申請書の添付書類»` とし、第三十五条の
+  （本文に読替えの定めはないので `reading` は付けない。）。届出に添付した書類は第三十二条の実体 `«登録申請書の添付書類»` とし、第三十五条の
   十七の三の添付書類についての述語（`«第二項の添付書類を満たす»`・`«第三項_電磁的記録を添付することができる»`）を
   そのまま呼ぶ。
 * 参照符号化の `lint: allow duplicate-field 35_17_6/1`（第三十五条の三の二十八の登録簿への登録とは別の登録簿・別の
@@ -45,7 +46,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 第三十五条の十七の三第一項各号に掲げる事項についての一の変更。 -/
-@[provision "35_17_6/1", entity]
+@[provision "35_17_6/1", term "変更" en "change", entity]
 structure «第三十五条の十七の六_変更» where
   deriving Repr, DecidableEq
 
@@ -66,61 +67,33 @@ structure «第三十五条の十七の六の事実» extends «第三十五条�
   /-- 第二項: 経済産業大臣が、届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録したか。 -/
   «第三十五条の十七の六_届出があつた事項を登録簿に登録した» : Ref «第三十五条の十七の六_変更» → Bool
 attribute [provision "35_17_6/1", term "第三十五条の十七の三第一項各号に掲げる事項について変更があつた" en "there has been a change in the matters listed in the items of Article 35-17-3, paragraph 1"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_あつた変更»
-attribute [provision "35_17_6/2", term "変更の届出" en "notification of change"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_届出の日»
-attribute [provision "35_17_6/2", term "届出があつた事項を登録簿に登録した" actor "経済産業大臣" paraphrase "その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録" en "the notified matters have been entered in the register"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_届出があつた事項を登録簿に登録した»
-
-/-! ## 権限 -/
-
-/-- 第一項: 変更の届出を受ける経済産業大臣の権限。 -/
-@[provision "35_17_6/1", term "届出を受理する権限" context "クレジットカード番号等取扱契約締結事業者の変更の届出"
-    paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of changes (credit card number handling contract concluding business operator)"]
-def «第三十五条の十七の六第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
-  named% "割賦販売法第三十五条の十七の六第一項の届出の受理"
-
-/-- 第二項: 届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録する経済産業大臣の権限。 -/
-@[provision "35_17_6/2", term "登録をする権限" context "変更の届出に係るクレジットカード番号等取扱契約締結事業者登録簿"
-    paraphrase "その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録しなければならない"
-    en "authority to enter notified changes in the register of credit card number handling contract concluding business operators"]
-def «第三十五条の十七の六第二項の登録の権限» : Ref «第四十八条の権限» :=
-  named% "割賦販売法第三十五条の十七の六第二項の登録"
+attribute [provision "35_17_6/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect (recorded by the date of notification)"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_届出の日»
+attribute [provision "35_17_6/1", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_遅滞なく届け出た»
+attribute [provision "35_17_6/3", term "第一項の規定による変更の届出" en "(documents attached to) the notification of changes under paragraph (1)"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_届出の添付書類»
+attribute [provision "35_17_6/2", term "クレジットカード番号等取扱契約締結事業者登録簿に登録し" actor "経済産業大臣" en "enter in the register of credit card number handling contract concluding business operators"] «割賦販売法».«第三十五条の十七の六の事実».«第三十五条の十七の六_届出があつた事項を登録簿に登録した»
 
 namespace «第三十五条の十七の六»
 
-/-! ## 第一項 -/
+/-! ## 権限 -/
 
-/-- 第一項: 届出を受ける行政機関（届出を受理する権限を第四十八条により行使する行政機関）。 -/
-@[provision "35_17_6/1"]
+/-- 第一項・第二項: 変更の届出を受理する経済産業大臣の権限（第二項の登録簿への登録も、届出を受理した行政機関が
+する。）。 -/
+@[provision "35_17_6/2", term "受理" en "receive (the notification of changes)"]
+def «第三十五条の十七の六第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
+  named% "割賦販売法第三十五条の十七の六第一項の届出の受理"
+
+/-- 届出を受ける行政機関: その者について第一項の届出を受理する権限を第四十八条により行使する行政機関。 -/
+@[provision "35_17_6/1", term "経済産業大臣" en "Minister of Economy, Trade and Industry (the organ exercising the power under Article 48)"]
 def «届出を受ける行政機関» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の十七の六第一項の届出の受理の権限»
     «クレジットカード番号等取扱契約締結事業者»
 
-/-- 第一項: その変更について届出があつた（届出の内容を問わない。）。 -/
-@[provision "35_17_6/1"]
-def «届出があつた» (w : «第三十五条の十七の六の事実») («変更» : Ref «第三十五条の十七の六_変更») : Prop :=
-  (w.«第三十五条の十七の六_届出の日» «変更»).isSome = true
-
-instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
-    Decidable («届出があつた» w c) := by
-  unfold «届出があつた»; infer_instance
-
-/-- 第一項: 「遅滞なく」届け出た（期限 `d` の届出義務を、その変更の届出によつて満たした）。不確定概念であり、
-満たしたかは入力とする。届出をしていなければ満たさない。 -/
-@[provision "35_17_6/1", term "遅滞なく" en "without delay" status "open"]
-def «遅滞なく届け出た» (d : Deadline) (w : «第三十五条の十七の六の事実»)
-    («変更» : Ref «第三十五条の十七の六_変更») : Prop :=
-  ∃ f ∈ (w.«第三十五条の十七の六_届出の日» «変更»).toList,
-    d.metBy f (w.«第三十五条の十七の六_遅滞なく届け出た» «変更») = true
-
-instance (d : Deadline) (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
-    Decidable («遅滞なく届け出た» d w c) := by
-  unfold «遅滞なく届け出た»; infer_instance
-
 /-- 第一項: クレジットカード番号等取扱契約締結事業者は、第三十五条の十七の三第一項各号に掲げる事項について変更が
 あつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない（変更ごと。届出を受ける権限を第四十八条に
 より行使する行政機関に対して負う。）。 -/
-@[provision "35_17_6/1", term "変更の届出" en "notification of change"]
+@[provision "35_17_6/1", term "クレジットカード番号等取扱契約締結事業者は、第三十五条の十七の三第一項各号に掲げる事項について変更があつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+    en "a credit card number handling contract concluding business operator shall, when a change has occurred in the matters listed in the items of Article 35-17-3(1), notify the Minister of Economy, Trade and Industry to that effect without delay"]
 def «第一項の義務» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -132,13 +105,15 @@ def «第一項の義務» (w : «第三十五条の十七の六の事実»)
            deadline := .withoutDelay }
   else none
 
-/-- 第一項の義務を満たす: 義務が生じているときは、遅滞なく届け出た。 -/
+/-- 第一項の義務を満たす: 義務が生じているときは、遅滞なく届け出た（「遅滞なく」は判断を要するので入力）。
+届出をしていなければ満たさない。 -/
 @[provision "35_17_6/1"]
 def «第一項の義務を満たす» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Prop :=
   ∀ d ∈ («第一項の義務» w «クレジットカード番号等取扱契約締結事業者» «変更»).toList,
-    «遅滞なく届け出た» d.deadline w «変更»
+    ∃ f ∈ (w.«第三十五条の十七の六_届出の日» «変更»).toList,
+      d.deadline.metBy f (w.«第三十五条の十七の六_遅滞なく届け出た» «変更») = true
 
 instance (w : «第三十五条の十七の六の事実») (p : Ref «民法».«人») (c : Ref «第三十五条の十七の六_変更») :
     Decidable («第一項の義務を満たす» w p c) := by
@@ -146,8 +121,17 @@ instance (w : «第三十五条の十七の六の事実») (p : Ref «民法».�
 
 /-! ## 第二項 -/
 
+/-- 第二項: その変更について変更の届出があつた（届出の内容を問わない。）。 -/
+@[provision "35_17_6/2", term "変更の届出" en "notification of the change"]
+def «届出があつた» (w : «第三十五条の十七の六の事実») («変更» : Ref «第三十五条の十七の六_変更») : Prop :=
+  (w.«第三十五条の十七の六_届出の日» «変更»).isSome = true
+
+instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
+    Decidable («届出があつた» w c) := by
+  unfold «届出があつた»; infer_instance
+
 /-- 第二項: 前項の規定による変更の届出を受理した（同項の義務が生じ、届出があつた。）。 -/
-@[provision "35_17_6/2"]
+@[provision "35_17_6/2", term "前項の規定による変更の届出を受理した" en "has received a notification of changes under the preceding paragraph"]
 def «前項の規定による変更の届出を受理した» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Prop :=
@@ -158,15 +142,15 @@ instance (w : «第三十五条の十七の六の事実») (p : Ref «民法».�
   unfold «前項の規定による変更の届出を受理した»; infer_instance
 
 /-- 第二項: 経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項をクレジットカード番号等
-取扱契約締結事業者登録簿に登録しなければならない（期限の定めはなく、特定の者に対して負うものではない。登録の権限を
-第四十八条により行使する行政機関が負う。）。 -/
-@[provision "35_17_6/2", term "変更の登録" paraphrase "その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録" en "registration of notified changes"]
+取扱契約締結事業者登録簿に登録しなければならない（期限の定めはなく、特定の者に対して負うものではない。届出を
+受理した行政機関が負う。）。 -/
+@[provision "35_17_6/2", term "経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項をクレジットカード番号等取扱契約締結事業者登録簿に登録しなければならない"
+    en "when the Minister of Economy, Trade and Industry has received a notification of changes under the preceding paragraph, the Minister shall enter the notified matters in the register of credit card number handling contract concluding business operators"]
 def «第二項の義務» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前項の規定による変更の届出を受理した» w «クレジットカード番号等取扱契約締結事業者» «変更» then
-    some { obligor := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
-             «第三十五条の十七の六第二項の登録の権限» «クレジットカード番号等取扱契約締結事業者»)
+    some { obligor := .organ («届出を受ける行政機関» w «クレジットカード番号等取扱契約締結事業者»)
            owedTo := .none
            deadline := .continuing }
   else none
@@ -187,10 +171,11 @@ instance (w : «第三十五条の十七の六の事実») (p : Ref «民法».�
 
 /-- 第三項: 第三十五条の十七の三第三項の準用。変更の届出に添付する定款が電磁的記録で作られているときは、書面に
 代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる。 -/
-@[provision "35_17_6/3", applies "35_17_3/3"]
+@[provision "35_17_6/3", applies "35_17_3/3", term "定款が電磁的記録で作られているときは"
+    en "where the articles of incorporation are made in an electronic or magnetic record (applied to the notification of changes)"]
 def «第三項_第三十五条の十七の三第三項の準用» (w : «第三十五条の十七の六の事実»)
     («変更» : Ref «第三十五条の十七の六_変更») : Prop :=
-  «第三十五条の十七の三».«第三項_電磁的記録を添付することができる» w.«to登録の申請の事実»
+  «第三十五条の十七の三».«第三項_電磁的記録を添付することができる» w.«to第三十二条の登録の申請の事実»
     (w.«第三十五条の十七の六_届出の添付書類» «変更»)
 
 instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
@@ -200,10 +185,11 @@ instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十�
 /-- 第三項: 第三十五条の十七の三第二項の準用。第一項の規定による変更の届出には、定款（第三十五条の十七の三第三項の
 準用により電磁的記録を含む。）、登記事項証明書（経済産業省令で定める場合は省略することができる。）その他経済産業
 省令で定める書類が添付されている。 -/
-@[provision "35_17_6/3", applies "35_17_3/2"]
+@[provision "35_17_6/3", applies "35_17_3/2", term "定款、登記事項証明書その他経済産業省令で定める書類を添付"
+    en "attaching the articles of incorporation, a certificate of registered matters and other documents specified by METI Order (applied to the notification of changes)"]
 def «第三項_第三十五条の十七の三第二項の準用» (w : «第三十五条の十七の六の事実»)
     («変更» : Ref «第三十五条の十七の六_変更») : Prop :=
-  «第三十五条の十七の三».«第二項の添付書類を満たす» w.«to登録の申請の事実»
+  «第三十五条の十七の三».«第二項の添付書類を満たす» w.«to第三十二条の登録の申請の事実»
     (w.«第三十五条の十七の六_届出の添付書類» «変更»)
 
 instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
@@ -212,7 +198,8 @@ instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十�
 
 /-- 第三項: 第一項の規定による変更の届出をする場合に、第三十五条の十七の三第二項の準用により添付書類を添付しなければ
 ならない（期限の定めはない。届出を受ける行政機関に対して負う。）。 -/
-@[provision "35_17_6/3", term "変更の届出の添付書類" paraphrase "第三十五条の十七の三第二項及び第三項の規定" en "documents attached to the notification of change"]
+@[provision "35_17_6/3", applies "35_17_3/2", term "第三十五条の十七の三第二項及び第三項の規定は、第一項の規定による変更の届出をする場合に準用する"
+    en "the provisions of Article 35-17-3(2) and (3) apply mutatis mutandis where a notification of changes under paragraph (1) is made"]
 def «第三項の義務» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -223,24 +210,14 @@ def «第三項の義務» (w : «第三十五条の十七の六の事実»)
            deadline := .continuing }
   else none
 
-/-- 第三項: 変更の届出に、第三十五条の十七の三第二項の準用により必要な書類を添付した。届出をしていなければ
-満たさない。 -/
-@[provision "35_17_6/3"]
-def «届出に必要な書類を添付した» (w : «第三十五条の十七の六の事実») («変更» : Ref «第三十五条の十七の六_変更») :
-    Prop :=
-  «届出があつた» w «変更» ∧ «第三項_第三十五条の十七の三第二項の準用» w «変更»
-
-instance (w : «第三十五条の十七の六の事実») (c : Ref «第三十五条の十七の六_変更») :
-    Decidable («届出に必要な書類を添付した» w c) := by
-  unfold «届出に必要な書類を添付した»; infer_instance
-
-/-- 第三項の義務を満たす: 届出に必要な書類を添付した。 -/
-@[provision "35_17_6/3"]
+/-- 第三項の義務を満たす: 義務が生じているときは、変更の届出に、第三十五条の十七の三第二項の準用により必要な
+書類を添付した（届出をしていなければ満たさない。）。 -/
+@[provision "35_17_6/3", applies "35_17_3/2"]
 def «第三項の義務を満たす» (w : «第三十五条の十七の六の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») («変更» : Ref «第三十五条の十七の六_変更») :
     Prop :=
   ∀ _d ∈ («第三項の義務» w «クレジットカード番号等取扱契約締結事業者» «変更»).toList,
-    «届出に必要な書類を添付した» w «変更»
+    «届出があつた» w «変更» ∧ «第三項_第三十五条の十七の三第二項の準用» w «変更»
 
 instance (w : «第三十五条の十七の六の事実») (p : Ref «民法».«人») (c : Ref «第三十五条の十七の六_変更») :
     Decidable («第三項の義務を満たす» w p c) := by

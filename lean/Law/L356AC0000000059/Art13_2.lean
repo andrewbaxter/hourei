@@ -32,7 +32,6 @@ import Law.L357CO0000000040.Art4_2
   取引又は行為の事実とする。
 -/
 
--- lint: allow reference 13_2/1/2 「前号に掲げるものに準ずる」は第二号の取引又は行為の性格を述べて内閣府令に委任するもので、どの取引がこれに当たるかは委任された府令が定める（«第十三条の二第二号の内閣府令で定める取引又は行為» の入力）。第一号の取引に該当するかによつて第二号の該当が左右されるわけではない。
 
 open Horei
 
@@ -43,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 銀行がする一の取引又は行為。 -/
-@[provision "13_2/1", entity]
+@[provision "13_2/1", term "取引又は行為" en "transaction or act", entity]
 structure «第十三条の二の取引又は行為» where
   deriving Repr, DecidableEq
 
@@ -72,14 +71,18 @@ structure «第十三条の二の取引又は行為の事実» extends «銀行�
   «第十三条の二の経営の健全性を損なうおそれがないことその他の要件を満たす» : Ref «第十三条の二の取引又は行為» → Bool
   /-- ただし書: 内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けたか。 -/
   «第十三条の二の要件を満たすものとしての承認を受けた» : Ref «第十三条の二の取引又は行為» → Bool
-attribute [provision "13_2/1", term "相手方" paraphrase "又はその特定関係者の顧客との間で" en "counterparty of the transaction or act"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_取引又は行為の相手方»
-attribute [provision "13_2/1", term "特定関係者の顧客" paraphrase "その特定関係者の顧客" en "customer of the specified related party"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_顧客である»
-attribute [provision "13_2/1", term "やむを得ない理由がある場合において、内閣総理大臣の承認を受けた" actor "内閣総理大臣" en "has obtained the Prime Minister's approval on the ground of unavoidable reasons"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二のやむを得ない理由による承認を受けた»
-attribute [provision "13_2/1", term "内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けた" actor "内閣総理大臣" en "has obtained the Prime Minister's approval as meeting the requirements specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の要件を満たすものとしての承認を受けた»
+attribute [provision "13_2/1", term "その特定関係者（当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の当該銀行と政令で定める特殊の関係のある者をいう。以下この条及び次条において同じ。）又はその特定関係者の顧客との間で、次に掲げる取引又は行為" en "the transaction or act is with a specified related party or its customer (the counterparty)"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_取引又は行為の相手方»
+attribute [provision "13_2/1", term "銀行は、その特定関係者（当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の当該銀行と政令で定める特殊の関係のある者をいう。以下この条及び次条において同じ。）又はその特定関係者の顧客との間で、次に掲げる取引又は行為をし" en "the bank conducts the transaction or act"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_取引又は行為をする者»
+attribute [provision "13_2/1/1", term "その条件が当該銀行の取引の通常の条件に照らして当該銀行に不利益を与えるものとして内閣府令で定める取引" en "is a transaction specified by Cabinet Office Ordinance as disadvantageous to the bank"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二第一号の内閣府令で定める取引に該当する»
+attribute [provision "13_2/1/2", term "前号に掲げるものに準ずる取引又は行為で、当該銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれのあるものとして内閣府令で定める取引又は行為" en "is a transaction or act specified by Cabinet Office Ordinance as likely to hinder sound and appropriate business"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二第二号の内閣府令で定める取引又は行為に該当する»
+attribute [provision "13_2/1", term "内閣府令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の内閣府令で定めるやむを得ない理由がある»
+attribute [provision "13_2/1", term "当該銀行の経営の健全性を損なうおそれがないことその他の内閣府令で定める要件を満たす" en "meets the requirements specified by Cabinet Office Ordinance, including no risk to the soundness of the bank's management"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の経営の健全性を損なうおそれがないことその他の要件を満たす»
+attribute [provision "13_2/1", term "特定関係者の顧客" en "customer of the specified related party"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_顧客である»
+attribute [provision "13_2/1", term "内閣総理大臣の承認を受けた" context "やむを得ない理由がある場合において、内閣総理大臣の承認を受けたとき" actor "内閣総理大臣" en "has obtained the Prime Minister's approval on the ground of unavoidable reasons"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二のやむを得ない理由による承認を受けた»
+attribute [provision "13_2/1", term "内閣総理大臣の承認を受けた" context "要件を満たすものとして内閣総理大臣の承認を受けたとき" actor "内閣総理大臣" en "has obtained the Prime Minister's approval as meeting the requirements specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の要件を満たすものとしての承認を受けた»
 
 /-- ただし書: 内閣総理大臣が取引又は行為をすることを承認する権限。 -/
-@[provision "13_2/1", term "承認" context "特定関係者との間の取引等"
-    paraphrase "内閣総理大臣の承認を受けたとき"
+@[provision "13_2/1", term "承認" context "内閣総理大臣の承認を受けたとき、又は"
     en "authority to approve transactions with specified related parties"]
 def «第十三条の二第一項ただし書の承認の権限» : Ref «権限» := named% "銀行法第十三条の二第一項ただし書の承認"
 
@@ -87,7 +90,8 @@ def «第十三条の二第一項ただし書の承認の権限» : Ref «権限
 
 /-- 第一項括弧書: 当該銀行を子会社とする銀行持株会社の子会社（当該銀行を除く。）。銀行持株会社はこの状況の人
 から探す。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "当該銀行持株会社の子会社（当該銀行を除く。）"
+    en "subsidiary of that bank holding company (excluding the bank)"]
 def «第十三条の二_銀行持株会社の子会社» (w : «持株会社の事実») («当該銀行» q : Ref «民法».«人») : Prop :=
   q ≠ «当該銀行» ∧
     ∃ h ∈ w.«この状況の人», «銀行持株会社» w h ∧ «子会社» w.«to子会社の事実» h «当該銀行» ∧
@@ -97,7 +101,7 @@ instance (w : «持株会社の事実») (b q : Ref «民法».«人») : Decida
   unfold «第十三条の二_銀行持株会社の子会社»; infer_instance
 
 /-- 第一項括弧書: 当該銀行と政令で定める特殊の関係のある者（銀行法施行令第四条の二）。 -/
-@[provision "13_2/1", term "政令で定める特殊の関係のある者" context "特定関係者"
+@[provision "13_2/1", term "当該銀行と政令で定める特殊の関係のある者"
     en "person in a special relationship specified by Cabinet Order"]
 def «第十三条の二の政令で定める特殊の関係のある者» (w : «銀行法施行令».«特定関係者の判断の事実»)
     («当該銀行» q : Ref «民法».«人») : Prop :=
@@ -110,7 +114,8 @@ instance (w : «銀行法施行令».«特定関係者の判断の事実») (b q
 /-- 第一項括弧書: 「特定関係者」とは、当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする
 銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の
 当該銀行と政令で定める特殊の関係のある者をいう。q は銀行「当該銀行」の特定関係者である。 -/
-@[provision "13_2/1", term "特定関係者" en "specified related party"]
+@[provision "13_2/1", term "特定関係者（当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の当該銀行と政令で定める特殊の関係のある者をいう。以下この条及び次条において同じ。）"
+    en "specified related party (subsidiaries, major shareholders, holding companies and their subsidiaries, bank agents and other persons in a special relationship specified by Cabinet Order)"]
 def «特定関係者» (w : «銀行法施行令».«特定関係者の判断の事実») («当該銀行» q : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧
   («子会社» w.«to子会社の事実» «当該銀行» q ∨ «銀行主要株主» w.«to銀行主要株主の事実» q «当該銀行» ∨
@@ -123,7 +128,7 @@ instance (w : «銀行法施行令».«特定関係者の判断の事実») (b q
   unfold «特定関係者»; infer_instance
 
 /-- 第一項: 取引又は行為の相手方が当該銀行の特定関係者である（相手方が特定関係者自身である。）。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1/1", term "当該特定関係者との間" en "with the specified related party"]
 def «第十三条の二の相手方が特定関係者である» (w : «第十三条の二の取引又は行為の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «特定関係者» w.«to特定関係者の判断の事実» «銀行» (w.«第十三条の二_取引又は行為の相手方» t)
@@ -133,7 +138,7 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
   unfold «第十三条の二の相手方が特定関係者である»; infer_instance
 
 /-- 第一項: 取引又は行為の相手方が当該銀行の特定関係者の顧客である（特定関係者はこの状況の人から探す。）。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "その特定関係者の顧客との間" en "with a customer of its specified related party"]
 def «第十三条の二の相手方が特定関係者の顧客である» (w : «第十三条の二の取引又は行為の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») : Prop :=
   ∃ q ∈ w.«この状況の人», «特定関係者» w.«to特定関係者の判断の事実» «銀行» q ∧
@@ -144,7 +149,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
   unfold «第十三条の二の相手方が特定関係者の顧客である»; infer_instance
 
 /-- 第一項: 取引又は行為の相手方が、当該銀行の特定関係者又はその特定関係者の顧客である。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "その特定関係者（当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の当該銀行と政令で定める特殊の関係のある者をいう。以下この条及び次条において同じ。）又はその特定関係者の顧客との間で"
+    en "with its specified related party or a customer of the specified related party"]
 def «第十三条の二の相手方に係る者が特定関係者である» (w : «第十三条の二の取引又は行為の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二の相手方が特定関係者である» w «銀行» t ∨ «第十三条の二の相手方が特定関係者の顧客である» w «銀行» t
@@ -157,7 +163,7 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
 
 /-- 第一号: その条件が当該銀行の取引の通常の条件に照らして当該銀行に不利益を与えるものとして内閣府令で
 定める取引（委任事項）。 -/
-@[provision "13_2/1/1", term "当該銀行に不利益を与えるものとして内閣府令で定める取引"
+@[provision "13_2/1/1", term "その条件が当該銀行の取引の通常の条件に照らして当該銀行に不利益を与えるものとして内閣府令で定める取引"
     en "transactions specified by Cabinet Office Ordinance as disadvantageous to the bank" status "delegated"]
 def «第十三条の二第一号の内閣府令で定める取引» (w : «第十三条の二の取引又は行為の事実»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
@@ -169,7 +175,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (t : Ref «�
 
 /-- 第一号: 当該特定関係者との間で行う取引で、その条件が当該銀行の取引の通常の条件に照らして当該銀行に
 不利益を与えるものとして内閣府令で定める取引。 -/
-@[provision "13_2/1/1"]
+@[provision "13_2/1/1", term "当該特定関係者との間で行う取引で、その条件が当該銀行の取引の通常の条件に照らして当該銀行に不利益を与えるものとして内閣府令で定める取引"
+    en "transactions with the specified related party specified by Cabinet Office Ordinance as disadvantageous to the bank in light of its ordinary terms"]
 def «第十三条の二第一項第一号» (w : «第十三条の二の取引又は行為の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二の相手方が特定関係者である» w «銀行» t ∧ «第十三条の二第一号の内閣府令で定める取引» w t
@@ -180,7 +187,7 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
 
 /-- 第二号: 前号に掲げるものに準ずる取引又は行為で、当該銀行の業務の健全かつ適切な遂行に支障を及ぼす
 おそれのあるものとして内閣府令で定める取引又は行為（委任事項）。 -/
-@[provision "13_2/1/2", term "業務の健全かつ適切な遂行に支障を及ぼすおそれのあるものとして内閣府令で定める取引又は行為"
+@[provision "13_2/1/2", term "前号に掲げるものに準ずる取引又は行為で、当該銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれのあるものとして内閣府令で定める取引又は行為"
     en "transactions or acts specified by Cabinet Office Ordinance as likely to hinder sound and appropriate business"
     status "delegated"]
 def «第十三条の二第二号の内閣府令で定める取引又は行為» (w : «第十三条の二の取引又は行為の事実»)
@@ -193,7 +200,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (t : Ref «�
 
 /-- 第二号: 当該特定関係者との間又は当該特定関係者の顧客との間で行う取引又は行為のうち前号に掲げるものに
 準ずる取引又は行為で、内閣府令で定めるもの。 -/
-@[provision "13_2/1/2"]
+@[provision "13_2/1/2", term "当該特定関係者との間又は当該特定関係者の顧客との間で行う取引又は行為のうち前号に掲げるものに準ずる取引又は行為で、当該銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれのあるものとして内閣府令で定める取引又は行為"
+    en "transactions or acts with the specified related party or its customers, equivalent to item 1, specified by Cabinet Office Ordinance as likely to hinder sound and appropriate business"]
 def «第十三条の二第一項第二号» (w : «第十三条の二の取引又は行為の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二の相手方に係る者が特定関係者である» w «銀行» t ∧
@@ -206,7 +214,7 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
 /-! ## ただし書 -/
 
 /-- ただし書: 当該取引又は行為をすることにつき内閣府令で定めるやむを得ない理由がある（委任事項）。 -/
-@[provision "13_2/1", term "内閣府令で定めるやむを得ない理由" context "特定関係者との取引"
+@[provision "13_2/1", term "内閣府令で定めるやむを得ない理由"
     en "unavoidable reason specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の二の内閣府令で定めるやむを得ない理由» (w : «第十三条の二の取引又は行為の事実»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
@@ -231,7 +239,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (t : Ref «�
 /-- ただし書: 当該銀行を子会社とする銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）の
 子会社（当該銀行以外の銀行に限る。）。q がこれに当たる（銀行持株会社と、それを子会社とする銀行又は銀行持株
 会社は、この状況の人から探す。）。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "当該銀行を子会社とする銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）の子会社（当該銀行以外の銀行に限る。）"
+    en "subsidiary bank (other than the bank) of a bank holding company that has the bank as its subsidiary and is not a subsidiary of another bank or bank holding company"]
 def «第十三条の二ただし書の銀行持株会社の子会社である銀行» (w : «持株会社の事実») («当該銀行» q : Ref «民法».«人») :
     Prop :=
   «銀行» w.«to銀行の事実» q ∧ q ≠ «当該銀行» ∧
@@ -246,7 +255,8 @@ instance (w : «持株会社の事実») (b q : Ref «民法».«人») :
 
 /-- ただし書前段: 当該取引若しくは行為をすることにつき内閣府令で定めるやむを得ない理由がある場合において、
 内閣総理大臣の承認を受けたとき。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "当該取引若しくは行為をすることにつき内閣府令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けたとき"
+    en "where there is an unavoidable reason specified by Cabinet Office Ordinance and the Prime Minister's approval has been obtained"]
 def «第十三条の二ただし書_やむを得ない理由による承認» (w : «第十三条の二の取引又は行為の事実»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二の内閣府令で定めるやむを得ない理由» w t ∧ w.«第十三条の二のやむを得ない理由による承認を受けた» t = true
@@ -258,7 +268,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (t : Ref «�
 /-- ただし書後段: 当該銀行を子会社とする銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）
 の子会社（当該銀行以外の銀行に限る。）との間で当該取引若しくは行為を行う場合において、内閣府令で定める
 要件を満たすものとして内閣総理大臣の承認を受けたとき。 -/
-@[provision "13_2/1"]
+@[provision "13_2/1", term "当該銀行を子会社とする銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）の子会社（当該銀行以外の銀行に限る。）との間で当該取引若しくは行為を行う場合において、当該銀行の経営の健全性を損なうおそれがないことその他の内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けたとき"
+    en "where the transaction is with a subsidiary bank of the holding company and the Prime Minister's approval has been obtained as meeting the requirements specified by Cabinet Office Ordinance"]
 def «第十三条の二ただし書_グループ内の銀行との取引の承認» (w : «第十三条の二の取引又は行為の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二ただし書の銀行持株会社の子会社である銀行» w.«to持株会社の事実» «銀行»
@@ -274,7 +285,8 @@ instance (w : «第十三条の二の取引又は行為の事実») (b : Ref «�
 /-- 第一項: 銀行は、その特定関係者又はその特定関係者の顧客との間で、次に掲げる取引又は行為をしては
 ならない。ただし、ただし書の承認を受けたときは、この限りでない。銀行が取引又は行為 t をすることが
 この禁止に違反する。 -/
-@[provision "13_2/1", term "次に掲げる取引又は行為をしてはならない" en "prohibition of transactions with specified related parties"]
+@[provision "13_2/1", term "銀行は、その特定関係者（当該銀行の子会社、当該銀行の銀行主要株主、当該銀行を子会社とする銀行持株会社、当該銀行持株会社の子会社（当該銀行を除く。）、当該銀行を所属銀行とする銀行代理業者その他の当該銀行と政令で定める特殊の関係のある者をいう。以下この条及び次条において同じ。）又はその特定関係者の顧客との間で、次に掲げる取引又は行為をしてはならない。ただし、当該取引若しくは行為をすることにつき内閣府令で定めるやむを得ない理由がある場合において、内閣総理大臣の承認を受けたとき、又は当該銀行を子会社とする銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）の子会社（当該銀行以外の銀行に限る。）との間で当該取引若しくは行為を行う場合において、当該銀行の経営の健全性を損なうおそれがないことその他の内閣府令で定める要件を満たすものとして内閣総理大臣の承認を受けたときは、この限りでない"
+    en "a bank must not conduct the following transactions or acts with its specified related parties or their customers, unless approved as provided"]
 def «第十三条の二第一項に違反する» (w : «第十三条の二の取引又は行為の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«第十三条の二_取引又は行為をする者» t = «銀行» ∧

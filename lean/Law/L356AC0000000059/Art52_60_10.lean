@@ -32,7 +32,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 自己の名義を他人に使用させて営業を営ませる一の場合。 -/
-@[provision "52_60_10/1", entity]
+@[provision "52_60_10/1", term "自己の名義をもつて" en "a case of letting another use one's own name", entity]
 structure «第五十二条の六十の十の名義の使用» where
   deriving Repr, DecidableEq
 
@@ -49,13 +49,15 @@ structure «第五十二条の六十の十の事実» extends «電子決済等�
   当たるかは第二条第十七項による。）。 -/
   «第五十二条の六十の十_名義をもつて営業として行う行為» :
     Ref «第五十二条の六十の十の名義の使用» → List (Ref «電子決済等取扱行為»)
+attribute [provision "52_60_10/1", term "自己の名義をもつて" en "cases of letting another use one's own name"] «銀行法».«第五十二条の六十の十の事実».«第五十二条の六十の十_自己の名義を使用させた場合»
+attribute [provision "52_60_10/1", term "電子決済等取扱業を営ませ" en "acts done in the business conducted under the name"] «銀行法».«第五十二条の六十の十の事実».«第五十二条の六十の十_名義をもつて営業として行う行為»
 attribute [provision "52_60_10/1", term "他人" en "other person allowed to conduct the business under the provider's name"] «銀行法».«第五十二条の六十の十の事実».«第五十二条の六十の十_名義を使用して営業を営む者»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 他人が当該名義をもつて営む営業が電子決済等取扱業（第二条第十七項）に当たる。その営業として行う
 行為のうちに、同項第一号の行為であり、かつ、電子決済等関連預金媒介業務であるものがある。 -/
-@[provision "52_60_10/1"]
+@[provision "52_60_10/1", term "電子決済等取扱業を営ませ" en "having electronic payment intermediary business conducted"]
 def «第五十二条の六十の十_名義をもつて営む営業が電子決済等取扱業に当たる» (w : «第五十二条の六十の十の事実»)
     (u : Ref «第五十二条の六十の十の名義の使用») : Prop :=
   ∃ a ∈ w.«第五十二条の六十の十_名義をもつて営業として行う行為» u,
@@ -68,7 +70,7 @@ instance (w : «第五十二条の六十の十の事実») (u : Ref «第五十�
 
 /-- 第一項: 自己の名義をもつて他人に電子決済等取扱業を営ませること。名義を使用する者がその者
 自身でなく（他人であり）、その者が当該名義をもつて営む営業が電子決済等取扱業に当たる。 -/
-@[provision "52_60_10/1", term "自己の名義をもつて他人に電子決済等取扱業を営ませること" paraphrase "自己の名義をもつて、他人に電子決済等取扱業を営ませて" en "letting another person conduct electronic payment intermediary business under one's own name"]
+@[provision "52_60_10/1", term "自己の名義をもつて、他人に電子決済等取扱業を営ませ" en "letting another person conduct electronic payment intermediary business under one's own name"]
 def «第五十二条の六十の十_自己の名義をもつて他人に電子決済等取扱業を営ませる»
     (w : «第五十二条の六十の十の事実») («名義人» : Ref «民法».«人») : Prop :=
   ∃ u ∈ w.«第五十二条の六十の十_自己の名義を使用させた場合» «名義人»,
@@ -81,7 +83,7 @@ instance (w : «第五十二条の六十の十の事実») (p : Ref «民法».�
 
 /-- 第一項: 電子決済等取扱業者は、自己の名義をもつて、他人に電子決済等取扱業を営ませてはならない。
 電子決済等取扱業者が自己の名義をもつて他人に電子決済等取扱業を営ませている（禁止に違反する）。 -/
-@[provision "52_60_10/1", term "電子決済等取扱業者の名義貸しの禁止" paraphrase "自己の名義をもつて、他人に電子決済等取扱業を営ませてはならない" en "prohibition on an electronic payment intermediary lending its name"]
+@[provision "52_60_10/1", term "電子決済等取扱業者は、自己の名義をもつて、他人に電子決済等取扱業を営ませてはならない" en "an electronic payment intermediary shall not let another person conduct electronic payment intermediary business under its own name"]
 def «第五十二条の六十の十第一項に違反する» (w : «第五十二条の六十の十の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧

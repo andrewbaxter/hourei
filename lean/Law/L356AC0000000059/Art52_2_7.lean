@@ -15,8 +15,8 @@ import Law.L356AC0000000059.Art52_2_5
   `«第五十二条の二の所属外国銀行»` による。
 * 措置の内容（「内閣府令で定めるところにより」。銀行法施行規則第三十四条の二の三十三）は委任事項とし、
   その他の措置を内閣府令で定めるところにより講じているかを一つの入力を読む定義とする。
-* 措置の内容は主体の地位を問わない定義（`«第五十二条の二の七_健全化措置を講じている»`）に置き、義務はその主体が
-  外国銀行代理銀行であることを要件とする。期限の定めはないので `.continuing` とする。
+* 措置を講じていることは義務を満たす定義（`«第五十二条の二の七_措置義務を満たす»`）に置き（補助の定義は本文に
+  名がないので畳み込んだ。）、義務はその主体が外国銀行代理銀行であることを要件とする。期限の定めはないので `.continuing` とする。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -54,11 +54,13 @@ structure «第五十二条の二の七の事実» extends «第五十二条の�
   確保するための措置を講じているか（委任事項。銀行法施行規則第三十四条の二の三十三）。 -/
   «第五十二条の二の七_内閣府令で定めるその他の健全化措置を講じている» :
     («外国銀行代理業務» : Ref «業務») → Bool
-attribute [provision "52_2_7/1", term "所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている" actor "外国銀行代理銀行" paraphrase "その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明" en "has taken measures to explain to customers matters concerning the business or financial condition of its principal foreign bank"] «銀行法».«第五十二条の二の七の事実».«第五十二条の二の七_所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている»
+attribute [provision "52_2_7/1", term "内閣府令で定めるところにより" actor "外国銀行代理銀行" en "as specified by Cabinet Office Order (whether the measures so specified are taken)" status "delegated"] «銀行法».«第五十二条の二の七の事実».«第五十二条の二の七_内閣府令で定めるその他の健全化措置を講じている»
+attribute [provision "52_2_7/1", term "その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明" actor "外国銀行代理銀行" en "has taken measures to explain to customers matters concerning the business or financial condition of its principal foreign bank"] «銀行法».«第五十二条の二の七の事実».«第五十二条の二の七_所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている»
 
 /-- 第五十二条の二の七: その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明の措置を講じている
 （その外国銀行代理業務に係る所属外国銀行について）。 -/
-@[provision "52_2_7/1"]
+@[provision "52_2_7/1", term "その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明"
+    en "explanation to customers of matters concerning the business or financial condition of its principal foreign bank"]
 def «第五十二条の二の七_所属外国銀行の状況の説明の措置» (w : «第五十二条の二の七の事実»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務»
@@ -72,7 +74,7 @@ instance (w : «第五十二条の二の七の事実») (u : Ref «業務») :
 
 /-- 第五十二条の二の七: 内閣府令で定めるところにより、その他の外国銀行代理業務の健全かつ適切な運営を確保するための
 措置を講じている（委任事項であり入力）。 -/
-@[provision "52_2_7/1", term "外国銀行代理業務の健全かつ適切な運営を確保するための内閣府令で定める措置" paraphrase "内閣府令で定めるところにより、その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の当該外国銀行代理銀行が営む外国銀行代理業務の健全かつ適切な運営を確保するための措置" en "measures specified by Cabinet Office Ordinance to ensure sound and appropriate foreign bank agency services" status "delegated"]
+@[provision "52_2_7/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (measures specified by Cabinet Office Ordinance to ensure sound and appropriate foreign bank agency services)" status "delegated"]
 def «第五十二条の二の七_内閣府令で定める健全化措置» (w : «第五十二条の二の七の事実»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   w.«第五十二条の二の七_内閣府令で定めるその他の健全化措置を講じている» «外国銀行代理業務» = true
@@ -81,34 +83,26 @@ instance (w : «第五十二条の二の七の事実») (u : Ref «業務») :
     Decidable («第五十二条の二の七_内閣府令で定める健全化措置» w u) := by
   unfold «第五十二条の二の七_内閣府令で定める健全化措置»; infer_instance
 
-/-- 第五十二条の二の七: 所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の外国銀行代理業務の健全かつ
-適切な運営を確保するための措置を講じている（措置を講ずる者の地位を問わない内容）。 -/
-@[provision "52_2_7/1", term "外国銀行代理業務の健全化措置" paraphrase "外国銀行代理業務の健全かつ適切な運営を確保するための措置" en "measures to ensure sound and appropriate operation of foreign bank agency services"]
-def «第五十二条の二の七_健全化措置を講じている» (w : «第五十二条の二の七の事実»)
-    («外国銀行代理業務» : Ref «業務») : Prop :=
-  «第五十二条の二の七_所属外国銀行の状況の説明の措置» w «外国銀行代理業務» ∧
-    «第五十二条の二の七_内閣府令で定める健全化措置» w «外国銀行代理業務»
-
-instance (w : «第五十二条の二の七の事実») (u : Ref «業務») :
-    Decidable («第五十二条の二の七_健全化措置を講じている» w u) := by
-  unfold «第五十二条の二の七_健全化措置を講じている»; infer_instance
-
 /-- 第五十二条の二の七: 外国銀行代理銀行は、内閣府令で定めるところにより、その所属外国銀行の業務又は財産の状況に
 関する事項の顧客への説明その他の当該外国銀行代理銀行が営む外国銀行代理業務の健全かつ適切な運営を確保するための措置を
 講じなければならない（外国銀行代理銀行が負う、期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "52_2_7/1"]
+@[provision "52_2_7/1", term "外国銀行代理銀行は、内閣府令で定めるところにより、その所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の当該外国銀行代理銀行が営む外国銀行代理業務の健全かつ適切な運営を確保するための措置を講じなければならない"
+    en "a foreign bank agency bank must, as specified by Cabinet Office Order, take measures to ensure the sound and appropriate operation of the foreign bank agency services it carries on, including explaining to customers matters concerning the business or financial condition of its principal foreign bank"]
 def «第五十二条の二の七_措置義務» (w : «第五十二条の二の七の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二の五_外国銀行代理銀行» w.«to第五十二条の二の二の事実» «外国銀行代理銀行» «外国銀行代理業務» then
     some { obligor := .person «外国銀行代理銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第五十二条の二の七: 措置義務が生じていれば、その外国銀行代理業務について健全化措置を講じている。 -/
+/-- 第五十二条の二の七: 措置義務が生じていれば、その外国銀行代理業務について、内閣府令で定めるところにより、
+所属外国銀行の業務又は財産の状況に関する事項の顧客への説明その他の外国銀行代理業務の健全かつ適切な運営を確保する
+ための措置を講じている。 -/
 @[provision "52_2_7/1"]
 def «第五十二条の二の七_措置義務を満たす» (w : «第五十二条の二の七の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   ∀ _d ∈ («第五十二条の二の七_措置義務» w «外国銀行代理銀行» «外国銀行代理業務»).toList,
-    «第五十二条の二の七_健全化措置を講じている» w «外国銀行代理業務»
+    «第五十二条の二の七_所属外国銀行の状況の説明の措置» w «外国銀行代理業務» ∧
+      «第五十二条の二の七_内閣府令で定める健全化措置» w «外国銀行代理業務»
 
 instance (w : «第五十二条の二の七の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第五十二条の二の七_措置義務を満たす» w b u) := by

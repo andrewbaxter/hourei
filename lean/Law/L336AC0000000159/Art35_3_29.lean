@@ -32,28 +32,28 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第三十五条の三の二十九の判断に必要な、個別信用購入あつせん業者登録簿の閲覧に関する事実。 -/
 @[provision "35_3_29/1", situation]
-structure «個別信用購入あつせん業者登録簿の閲覧» where
+structure «第三十五条の三の二十九の事実» where
   /-- その行政機関がその個別信用購入あつせん業者登録簿を一般の閲覧に供しているか。 -/
   «第三十五条の三の二十九_一般の閲覧に供している» :
     («行政機関» : Ref «国家行政組織法».«行政機関») →
       («登録簿» : Ref «個別信用購入あつせん業者登録簿の実体») → Bool
-attribute [provision "35_3_29/1", term "個別信用購入あつせん業者登録簿を一般の閲覧に供している" paraphrase "個別信用購入あつせん業者登録簿を一般の閲覧に供し" en "the Minister makes the register of individual credit purchase intermediaries available for public inspection"] «割賦販売法».«個別信用購入あつせん業者登録簿の閲覧».«第三十五条の三の二十九_一般の閲覧に供している»
+attribute [provision "35_3_29/1", term "一般の閲覧に供し" en "makes (the register) available for public inspection"] «割賦販売法».«第三十五条の三の二十九の事実».«第三十五条の三の二十九_一般の閲覧に供している»
 
 /-- 第一項: 経済産業大臣は、個別信用購入あつせん業者登録簿を一般の閲覧に供しなければならない（条件も期限も
 ない継続的な義務。経済産業大臣が負い、特定の者に対して負うものではない。）。 -/
-@[provision "35_3_29/1", term "個別信用購入あつせん業者登録簿の閲覧" paraphrase "個別信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "public inspection of the register of individual credit purchase intermediaries"]
-def «第三十五条の三の二十九の義務» (_w : «個別信用購入あつせん業者登録簿の閲覧») :
+@[provision "35_3_29/1", term "経済産業大臣は、個別信用購入あつせん業者登録簿を一般の閲覧に供しなければならない" en "the Minister of Economy, Trade and Industry shall make the register of individual credit purchase intermediaries available for public inspection"]
+def «第三十五条の三の二十九の義務» (_w : «第三十五条の三の二十九の事実») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   some { obligor := .organ «経済産業省設置法».«経済産業大臣», owedTo := .none, deadline := .continuing }
 
 /-- 義務を満たす: 経済産業大臣が個別信用購入あつせん業者登録簿を一般の閲覧に供している。 -/
 @[provision "35_3_29/1"]
-def «第三十五条の三の二十九の義務を満たす» (w : «個別信用購入あつせん業者登録簿の閲覧») : Prop :=
+def «第三十五条の三の二十九の義務を満たす» (w : «第三十五条の三の二十九の事実») : Prop :=
   ∀ _d ∈ («第三十五条の三の二十九の義務» w).toList,
     w.«第三十五条の三の二十九_一般の閲覧に供している» «経済産業省設置法».«経済産業大臣»
       «個別信用購入あつせん業者登録簿» = true
 
-instance (w : «個別信用購入あつせん業者登録簿の閲覧») :
+instance (w : «第三十五条の三の二十九の事実») :
     Decidable («第三十五条の三の二十九の義務を満たす» w) := by
   unfold «第三十五条の三の二十九の義務を満たす»; infer_instance
 

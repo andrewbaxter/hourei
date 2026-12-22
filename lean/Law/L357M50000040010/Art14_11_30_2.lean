@@ -27,8 +27,8 @@ import Law.L357M50000040010.Art14_11_3
   いずれか）を、同じ行為を法第十三条の三の行為（`«第十三条の三の行為»`。銀行がその業務に関してする行為）として見た
   ものについて呼ぶ。その対応は行為の事実 `«第十四条の十一の三十の二_第十三条の三の行為としての当該行為»` とする
   （第三十四条の五十三の十七の二と同じ形）。
-* 参照符号化の `«第十四条の十一の三十の二を反映した第三十八条の行為»`（行為の記録の置換え）は、状況の置換え
-  `«第十四条の十一の三十の二を反映した第三十八条の事実»` になつた。
+* 参照符号化の `«第十四条の十一の三十の二を反映した第三十八条の行為»`（行為の記録の置換え）は、柱書の文を範囲とする
+  `«第十四条の十一の三十の二を適用した第三十八条に違反する»` の中の状況の置換えになつた。
 -/
 
 open Horei «銀行法»
@@ -59,8 +59,13 @@ structure «第十四条の十一の三十の二の事実» extends «第十三�
   «第十四条の十一の三十の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» :
     Ref «第十三条の四_第三十八条の行為» → Bool
 
+attribute [provision "14_11_30_2/1/1", term "第十四条の十一の三各号に掲げる行為" en "the acts listed in the items of Article 14-11-3"] «銀行法施行規則».«第十四条の十一の三十の二の事実».«第十四条の十一の三十の二_第十三条の三の行為としての当該行為»
+attribute [provision "14_11_30_2/1/2", term "虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする" en "makes a false representation or a representation likely to cause misunderstanding on important matters"] «銀行法施行規則».«第十四条の十一の三十の二の事実».«第十四条の十一の三十の二_虚偽の表示をし又は重要な事項につき誤解を生ぜしめるべき表示をした»
+attribute [provision "14_11_30_2/1/3", term "顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）" en "the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)"] «銀行法施行規則».«第十四条の十一の三十の二の事実».«第十四条の十一の三十の二_特別の利益の提供を約し又は提供した»
+attribute [provision "14_11_30_2/1/4", term "迷惑を覚えさせるような時間に電話又は訪問により勧誘する" en "solicits by telephone or visit at a time that causes nuisance"] «銀行法施行規則».«第十四条の十一の三十の二の事実».«第十四条の十一の三十の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した»
+
 /-- 第二号〜第四号: 当該行為が係る契約が特定預金等契約である（法第十三条の四）。 -/
-@[provision "14_11_30_2/1/2"]
+@[provision "14_11_30_2/1/2", term "特定預金等契約" en "specified deposit contract"]
 def «第十四条の十一の三十の二_特定預金等契約に係る» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十三条の四の特定預金等契約» w.«to第十三条の四の特定預金等契約の事実» (w.«第十三条の四_第三十八条の行為に係る契約» x)
@@ -73,7 +78,7 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
 
 /-- 第一号: 第十四条の十一の三各号に掲げる行為（同じ行為を法第十三条の三の行為として見て、同条第一号〜第三号の
 いずれかに当たる。）。 -/
-@[provision "14_11_30_2/1/1"]
+@[provision "14_11_30_2/1/1", term "第十四条の十一の三各号に掲げる行為" en "the acts listed in the items of Article 14-11-3"]
 def «第十四条の十一の三十の二第一号_第十四条の十一の三各号に掲げる行為» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十四条の十一の三の内閣府令で定める行為» w.«to第十四条の十一の三の事実»
@@ -84,8 +89,8 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
   unfold «第十四条の十一の三十の二第一号_第十四条の十一の三各号に掲げる行為»; infer_instance
 
 /-- 第二号: 虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をした（判断を要する）。 -/
-@[provision "14_11_30_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示" context "特定預金等契約"
-    en "misleading representation on important matters (specified deposit contract)" status "open"]
+@[provision "14_11_30_2/1/2", term "虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする"
+    en "makes a false representation or a representation likely to cause misunderstanding on important matters" status "open"]
 def «第十四条の十一の三十の二第二号_虚偽表示等をした» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十四条の十一の三十の二_虚偽の表示をし又は重要な事項につき誤解を生ぜしめるべき表示をした» x = true
@@ -96,7 +101,7 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
 
 /-- 第二号: 特定預金等契約の締結又はその勧誘に関して、虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき
 表示をする行為。 -/
-@[provision "14_11_30_2/1/2"]
+@[provision "14_11_30_2/1/2", term "特定預金等契約の締結又はその勧誘に関して、虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする行為" en "the act of making a false or misleading representation in connection with concluding or soliciting a specified deposit contract"]
 def «第十四条の十一の三十の二第二号_虚偽表示等» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十四条の十一の三十の二_特定預金等契約に係る» w x ∧ «第十四条の十一の三十の二第二号_虚偽表示等をした» w x
@@ -106,8 +111,8 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
   unfold «第十四条の十一の三十の二第二号_虚偽表示等»; infer_instance
 
 /-- 第三号: 特別の利益の提供を約し、又は提供した（判断を要する）。 -/
-@[provision "14_11_30_2/1/3", term "特別の利益" context "特定預金等契約"
-    en "special benefit (specified deposit contract)" status "open"]
+@[provision "14_11_30_2/1/3", term "顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）"
+    en "the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)" status "open"]
 def «第十四条の十一の三十の二第三号_特別の利益の提供等をした» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十四条の十一の三十の二_特別の利益の提供を約し又は提供した» x = true
@@ -118,7 +123,7 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
 
 /-- 第三号: 特定預金等契約につき、顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは
 第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）。 -/
-@[provision "14_11_30_2/1/3"]
+@[provision "14_11_30_2/1/3", term "特定預金等契約につき、顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）" en "regarding a specified deposit contract, the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)"]
 def «第十四条の十一の三十の二第三号_特別の利益の提供» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十四条の十一の三十の二_特定預金等契約に係る» w x ∧ «第十四条の十一の三十の二第三号_特別の利益の提供等をした» w x
@@ -128,8 +133,8 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
   unfold «第十四条の十一の三十の二第三号_特別の利益の提供»; infer_instance
 
 /-- 第四号: 迷惑を覚えさせるような時間に電話又は訪問により勧誘した（判断を要する）。 -/
-@[provision "14_11_30_2/1/4", term "迷惑を覚えさせるような時間" context "特定預金等契約の勧誘"
-    en "time that causes nuisance (solicitation of specified deposit contract)" status "open"]
+@[provision "14_11_30_2/1/4", term "迷惑を覚えさせるような時間に電話又は訪問により勧誘する"
+    en "solicits by telephone or visit at a time that causes nuisance" status "open"]
 def «第十四条の十一の三十の二第四号_迷惑時間の勧誘をした» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十四条の十一の三十の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» x = true
@@ -140,7 +145,7 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
 
 /-- 第四号: 特定預金等契約の締結又は解約に関し、顧客（個人に限る。行為に係る契約の相手方である顧客が個人である。）に
 迷惑を覚えさせるような時間に電話又は訪問により勧誘する行為。 -/
-@[provision "14_11_30_2/1/4"]
+@[provision "14_11_30_2/1/4", term "特定預金等契約の締結又は解約に関し、顧客（個人に限る。）に迷惑を覚えさせるような時間に電話又は訪問により勧誘する行為" en "the act of soliciting a customer (individuals only) by telephone or visit at a time that causes nuisance, in connection with concluding or cancelling a specified deposit contract"]
 def «第十四条の十一の三十の二第四号_迷惑時間の勧誘» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «民法».«個人» (w.«人としての事実» (w.«取引の相手方たる顧客» (w.«第十三条の四_第三十八条の行為に係る契約» x))) ∧
@@ -168,21 +173,17 @@ instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第�
     Decidable («第十四条の十一の三十の二の内閣府令で定める行為» w x) := by
   unfold «第十四条の十一の三十の二の内閣府令で定める行為»; infer_instance
 
-/-- 法第十三条の四（金融商品取引法第三十八条）の事実のうち、行為が同条第九号の内閣府令で定める行為に当たるかを
-本条の判断で置き換えたもの。 -/
-@[provision "14_11_30_2/1"]
-def «第十四条の十一の三十の二を反映した第三十八条の事実» (w : «第十四条の十一の三十の二の事実») :
-    «第十三条の四_第三十八条の事実» :=
-  { w.«to第十三条の四_第三十八条の事実» with
-    «第十三条の四_第三十八条第九号の内閣府令で定める行為に当たる» := fun x =>
-      if «第十四条の十一の三十の二の内閣府令で定める行為» w x then true else false }
-
-/-- 第一項・法第十三条の四（金融商品取引法第三十八条）: 当該行為が、本条の各号を同条第九号に当てはめて、準用する
-同条に違反する。 -/
-@[provision "14_11_30_2/1"]
+/-- 第一項・法第十三条の四（金融商品取引法第三十八条）: 同条第九号に規定する内閣府令で定める行為は本条各号に
+掲げる行為とする（同条の事実のうち、第九号の内閣府令で定める行為に当たるかを本条の判断で置き換える。）。当該行為が、
+準用する同条に違反する。 -/
+@[provision "14_11_30_2/1", term "法第十三条の四において準用する金融商品取引法第三十八条第九号に規定する内閣府令で定める行為は、次に掲げる行為とする"
+    en "the acts specified by Cabinet Office Order under Article 38(ix) of the FIEA as applied by Article 13-4 of the Act are the following acts"]
 def «第十四条の十一の三十の二を適用した第三十八条に違反する» (w : «第十四条の十一の三十の二の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
-  «第十三条の四_第三十八条に違反する» («第十四条の十一の三十の二を反映した第三十八条の事実» w) x
+  «第十三条の四_第三十八条に違反する»
+    { w.«to第十三条の四_第三十八条の事実» with
+      «第十三条の四_第三十八条第九号の内閣府令で定める行為に当たる» := fun y =>
+        if «第十四条の十一の三十の二の内閣府令で定める行為» w y then true else false } x
 
 instance (w : «第十四条の十一の三十の二の事実») (x : Ref «第十三条の四_第三十八条の行為») :
     Decidable («第十四条の十一の三十の二を適用した第三十八条に違反する» w x) := by

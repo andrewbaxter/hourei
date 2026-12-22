@@ -12,8 +12,8 @@ import Law.L356AC0000000059.Art52_61_19
 
 読み方（関係による符号化。`Horei.Relation`）:
 
-* 申請は法第五十二条の六十一の十九の実体 `«代行事業者協会の認定の申請»` であり、申請をした者（申請者）は同条の
-  事実 `«代行事業者協会の認定の申請をした者»` による。申請をしたか、申請書の提出・記載・添付は申請の事実とし、
+* 申請は法第五十二条の六十一の十九の実体 `«代行事業者協会の認定の申請»` であり、申請をした者（申請者。本条は
+  名指さない。）は同条の事実 `«代行事業者協会の認定の申請をした者»` を直接読む。申請をしたか、申請書の提出・記載・添付は申請の事実とし、
   状況 `«第十六条の十の事実»` は同条の `«代行事業者協会の認定の事実»` を拡張する。旧符号化は同条の申請の記録と
   これらの事実を本条の申請書の記録に持たせていた。
 * 第四号の会員（法第五十二条の六十一の十九第二号: 社員）は、申請者の社員（第五十二条の六十の二十五の事実
@@ -21,7 +21,8 @@ import Law.L356AC0000000059.Art52_61_19
   申請と会員の間の事実として問う。旧符号化は会員を関係者の番号の一覧で問い、同条の定義を呼べなかつたので
   `lint: allow reference` を置いていたが、会員の定義を呼ぶようになつたので削つた。
 * 申請書の提出と添付は申請の方式を定めるもので期限の定めがないので `.continuing` の義務とし、申請者が金融庁長官に
-  対して負う（`Duty`）。その履行を `«第十六条の十の政令で定めるところによる申請»` にまとめ、これが同条の
+  対して負う（`Duty`）。その履行を、第一項の文全体を項とする `«第十六条の十の政令で定めるところによる申請»`
+  （第二項は「前項の申請書」に係るのでこれに含める。）にまとめ、これが同条の
   `«政令で定めるところによる申請»`（委任事項）に答える（defines。旧符号化は置き換えられるものとだけ記していた。）。
 * 第二項の「その他内閣府令で定める書類」は委任事項（`status "delegated"`）である。 -/
 
@@ -34,7 +35,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 法第五十二条の六十一の十九の規定による認定の申請とその申請書に関する事実。 -/
-@[provision "16_10/1", situation]
+@[provision "16_10", situation]
 structure «第十六条の十の事実» extends «代行事業者協会の認定の事実» where
   /-- 法第五十二条の六十一の十九の規定による認定の申請を内閣総理大臣に対してしたか。 -/
   «代行事業者協会の認定の申請をした» : Ref «代行事業者協会の認定の申請» → Bool
@@ -55,26 +56,21 @@ structure «第十六条の十の事実» extends «代行事業者協会の認�
   «代行事業者協会の認定申請書に登記事項証明書を添付した» : Ref «代行事業者協会の認定の申請» → Bool
   /-- 第二項: その他内閣府令で定める書類を添付したか（委任事項）。 -/
   «代行事業者協会の認定申請書に内閣府令で定める書類を添付した» : Ref «代行事業者協会の認定の申請» → Bool
-attribute [provision "16_10/1", term "認定の申請をした" paraphrase "法第五十二条の六十一の十九の規定による認定の申請" en "has applied for certification"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定の申請をした»
-attribute [provision "16_10/1", term "申請書を金融庁長官に提出した" paraphrase "申請書を金融庁長官に提出して" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書を金融庁長官に提出した»
-attribute [provision "16_10/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に名称を記載した»
-attribute [provision "16_10/1/2", term "事務所の所在地を記載した" paraphrase "事務所の所在地" en "has stated the location of the office"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に事務所の所在地を記載した»
-attribute [provision "16_10/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に役員の氏名を記載した»
-attribute [provision "16_10/1/4", term "氏名又は名称を記載した会員" paraphrase "会員の氏名又は名称" en "member whose name is stated"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に氏名又は名称を記載した»
-attribute [provision "16_10/2", term "定款を添付した" paraphrase "定款" en "has attached the articles of incorporation"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に定款を添付した»
-attribute [provision "16_10/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書" en "has attached a certificate of registered matters"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に登記事項証明書を添付した»
-
-/-- 申請をした者（申請者。法第五十二条の六十一の十九の事実による。）。 -/
-@[provision "16_10/1"]
-def «第十六条の十_申請者» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») :
-    Ref «民法».«人» :=
-  w.«代行事業者協会の認定の申請をした者» «申請»
+attribute [provision "16_10/1", term "法第五十二条の六十一の十九の規定による認定の申請" en "application for certification under Article 52-61-19 of the Act"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定の申請をした»
+attribute [provision "16_10/1", term "申請書を金融庁長官に提出" en "submitting the application to the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書を金融庁長官に提出した»
+attribute [provision "16_10/1/1", term "名称" en "name"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に名称を記載した»
+attribute [provision "16_10/1/2", term "事務所の所在地" en "location of the office"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に事務所の所在地を記載した»
+attribute [provision "16_10/1/3", term "役員の氏名" en "names of the officers"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に役員の氏名を記載した»
+attribute [provision "16_10/1/4", term "氏名又は名称" en "name"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に氏名又は名称を記載した»
+attribute [provision "16_10/2", term "定款" en "articles of incorporation"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に定款を添付した»
+attribute [provision "16_10/2", term "登記事項証明書" en "certificate of registered matters"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に登記事項証明書を添付した»
+attribute [provision "16_10/2", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Ordinance"] «銀行法施行令».«第十六条の十の事実».«代行事業者協会の認定申請書に内閣府令で定める書類を添付した»
 
 /-- 第一項第四号: 法第五十二条の六十一の十九第二号に規定する会員（申請者の社員）である。 -/
 @[provision "16_10/1/4", term "法第五十二条の六十一の十九第二号に規定する会員" en "member of the association"]
 def «第十六条の十_会員» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請»)
     («会員» : Ref «民法».«人») : Prop :=
-  «代行事業者協会の会員» w.«to代行事業者協会の認定の事実» («第十六条の十_申請者» w «申請») «会員»
+  «代行事業者協会の会員» w.«to代行事業者協会の認定の事実» (w.«代行事業者協会の認定の申請をした者» «申請») «会員»
 
 instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») (m : Ref «民法».«人») :
     Decidable («第十六条の十_会員» w a m) := by
@@ -82,38 +78,11 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
 
 /-! ## 第一項 申請書の記載事項と提出 -/
 
-/-- 第一項第一号: 名称を記載した。 -/
-@[provision "16_10/1/1"]
-def «第十六条の十第一項第一号の記載» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») : Prop :=
-  w.«代行事業者協会の認定申請書に名称を記載した» «申請» = true
-
-instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») :
-    Decidable («第十六条の十第一項第一号の記載» w a) := by
-  unfold «第十六条の十第一項第一号の記載»; infer_instance
-
-/-- 第一項第二号: 事務所の所在地を記載した。 -/
-@[provision "16_10/1/2"]
-def «第十六条の十第一項第二号の記載» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») : Prop :=
-  w.«代行事業者協会の認定申請書に事務所の所在地を記載した» «申請» = true
-
-instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») :
-    Decidable («第十六条の十第一項第二号の記載» w a) := by
-  unfold «第十六条の十第一項第二号の記載»; infer_instance
-
-/-- 第一項第三号: 役員の氏名を記載した。 -/
-@[provision "16_10/1/3"]
-def «第十六条の十第一項第三号の記載» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») : Prop :=
-  w.«代行事業者協会の認定申請書に役員の氏名を記載した» «申請» = true
-
-instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») :
-    Decidable («第十六条の十第一項第三号の記載» w a) := by
-  unfold «第十六条の十第一項第三号の記載»; infer_instance
-
 /-- 第一項第四号: 法第五十二条の六十一の十九第二号に規定する会員（申請者の社員）のすべてについて、その氏名又は
 名称を記載した。 -/
-@[provision "16_10/1/4"]
+@[provision "16_10/1/4", term "法第五十二条の六十一の十九第二号に規定する会員の氏名又は名称" en "names of the members provided for in Article 52-61-19(ii) of the Act"]
 def «第十六条の十第一項第四号の記載» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») : Prop :=
-  ∀ m ∈ w.«社員» («第十六条の十_申請者» w «申請»),
+  ∀ m ∈ w.«社員» (w.«代行事業者協会の認定の申請をした者» «申請»),
     «第十六条の十_会員» w «申請» m → w.«代行事業者協会の認定申請書に氏名又は名称を記載した» «申請» m = true
 
 instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») :
@@ -121,11 +90,12 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
   unfold «第十六条の十第一項第四号の記載»; infer_instance
 
 /-- 第一項: 申請書に次に掲げる事項（第一号から第四号まで）を記載した。 -/
-@[provision "16_10/1"]
+@[provision "16_10/1", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第十六条の十第一項各号の事項を記載した» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») :
     Prop :=
-  «第十六条の十第一項第一号の記載» w «申請» ∧ «第十六条の十第一項第二号の記載» w «申請» ∧
-  «第十六条の十第一項第三号の記載» w «申請» ∧ «第十六条の十第一項第四号の記載» w «申請»
+  w.«代行事業者協会の認定申請書に名称を記載した» «申請» = true ∧
+  w.«代行事業者協会の認定申請書に事務所の所在地を記載した» «申請» = true ∧
+  w.«代行事業者協会の認定申請書に役員の氏名を記載した» «申請» = true ∧ «第十六条の十第一項第四号の記載» w «申請»
 
 instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会の認定の申請») :
     Decidable («第十六条の十第一項各号の事項を記載した» w a) := by
@@ -134,11 +104,11 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
 /-- 第一項: 法第五十二条の六十一の十九の規定による認定の申請は、次に掲げる事項を記載した申請書を
 金融庁長官に提出してしなければならない（申請をする一般社団法人が金融庁長官に対して負う義務。期限の定めは
 ない。）。 -/
-@[provision "16_10/1", term "申請書を金融庁長官に提出" context "認定電子決済等代行事業者協会" en "submission of the application to the Commissioner of the Financial Services Agency"]
+@[provision "16_10/1", term "次に掲げる事項を記載した申請書を金融庁長官に提出してしなければならない" en "shall be made by submitting to the Commissioner of the Financial Services Agency an application stating the following matters"]
 def «第十六条の十第一項の申請書提出義務» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«代行事業者協会の認定の申請をした» «申請» = true then
-    some { obligor := .person («第十六条の十_申請者» w «申請»), owedTo := .organ «金融庁設置法».«金融庁長官»,
+    some { obligor := .person (w.«代行事業者協会の認定の申請をした者» «申請»), owedTo := .organ «金融庁設置法».«金融庁長官»,
            deadline := .continuing }
   else none
 
@@ -157,7 +127,7 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
 /-! ## 第二項 添付書類 -/
 
 /-- 第二項: その他内閣府令で定める書類を添付した（委任事項。内閣府令が符号化されるまでは入力）。 -/
-@[provision "16_10/2", term "その他内閣府令で定める書類" context "認定電子決済等代行事業者協会" en "other documents specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_10/2", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Ordinance" status "delegated"]
 def «第十六条の十第二項の内閣府令で定める書類を添付した» (w : «第十六条の十の事実»)
     («申請» : Ref «代行事業者協会の認定の申請») : Prop :=
   w.«代行事業者協会の認定申請書に内閣府令で定める書類を添付した» «申請» = true
@@ -168,11 +138,11 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他内閣府令で定める書類を添付しなければ
 ならない（申請者が金融庁長官に対して負う。）。 -/
-@[provision "16_10/2", term "定款、登記事項証明書その他内閣府令で定める書類" context "認定電子決済等代行事業者協会" en "articles of incorporation, certificate of registered matters and other documents specified by Cabinet Office Ordinance"]
+@[provision "16_10/2", term "前項の申請書には、定款、登記事項証明書その他内閣府令で定める書類を添付しなければならない" en "the application under the preceding paragraph shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by Cabinet Office Ordinance"]
 def «第十六条の十第二項の添付義務» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«代行事業者協会の認定の申請をした» «申請» = true then
-    some { obligor := .person («第十六条の十_申請者» w «申請»), owedTo := .organ «金融庁設置法».«金融庁長官»,
+    some { obligor := .person (w.«代行事業者協会の認定の申請をした者» «申請»), owedTo := .organ «金融庁設置法».«金融庁長官»,
            deadline := .continuing }
   else none
 
@@ -193,7 +163,7 @@ instance (w : «第十六条の十の事実») (a : Ref «代行事業者協会�
 
 /-- 第一項・第二項: 認定の申請が政令で定めるところによる（申請をし、第一項の申請書を提出し、第二項の
 書類を添付した）。法第五十二条の六十一の十九の «政令で定めるところによる申請» に答える。 -/
-@[provision "16_10/1", defines «銀行法».«政令で定めるところによる申請»]
+@[provision "16_10/1", term "法第五十二条の六十一の十九の規定による認定の申請は、次に掲げる事項を記載した申請書を金融庁長官に提出してしなければならない" en "an application for certification under Article 52-61-19 of the Act shall be made by submitting to the Commissioner of the Financial Services Agency an application stating the following matters", defines «銀行法».«政令で定めるところによる申請»]
 def «第十六条の十の政令で定めるところによる申請» (w : «第十六条の十の事実») («申請» : Ref «代行事業者協会の認定の申請») :
     Prop :=
   w.«代行事業者協会の認定の申請をした» «申請» = true ∧

@@ -20,17 +20,17 @@ import Law.L357M50000040010.Art5
   `«民法».«外国法人»` による。営もうとするか、設立をしようとする者であるかはその者の事実とする。参照符号化は
   判定の対象となる者とその関係者を一つの記録に持たせていた。第三十八条の二（銀行代理業を営む外国の法人に係る特例）
   と同じ構成をとる。
-* 第一項の提出書類は一の書類ごとに実体（`«第三十八条の三の提出書類»`）で、書類を提出する者、提出の根拠（法第七章の五、
-  法第五十三条第五項、この府令、その他）、提出した先（行政機関。金融庁長官等であるかは第五条の `«金融庁長官等»`）、
-  記載した言語、特別の事情は、その書類の事実である。「特別の事情」は判断を要する事項（open）とする。
-* 第二項・第三項の一の添付書類は実体（`«第三十八条の三の添付書類»`）で、提出することとされる者、種類、提出したもの
-  （添付書類そのもの、これに準ずるもの、提出しない）、提出した先、第三項の正当な事由は、その添付書類の事実である。
-  第三十八条の二の添付書類（`«第三十八条の二の添付書類»`）とは種類の別が異なる（同条の種類は法第五十二条の三十七
-  第二項第三号の書類を挙げ、法第五十二条の六十の四第二項の書類を含まない。）ので、同条の実体と事実を用いず本条で
-  置く（同条の種類の事実と並べると、互いに矛盾しうる二つの種類を一の書類について問うことになる。）。
-* 法第五十二条の六十の四第二項に規定する書類については、同項の `«第五十二条の六十の四第二項_添付書類を満たす»`
-  （登録申請書の事実）とあわせて判断する定義を置く。「本国の法令又は慣行その他の正当な事由」は判断を要する事項
-  （open）とする。
+* 第一項の提出書類は一の書類ごとに実体（`«第三十八条の三の提出書類»`）で、書類を提出する者、法（第七章の五及び
+  第五十三条第五項に限る。）又はこの府令の規定により提出するか（移行前は根拠の別を `Option` で問うていたが、本文は
+  いずれによるかを区別しないので一の Bool とした。）、提出する先（行政機関。金融庁長官等であるかは第五条の
+  `«金融庁長官等»`）、特別の事情は、その書類の事実である。「特別の事情」は判断を要する事項（open）とする。
+  参照符号化は記載した言語と「英語で記載した」の判断を置いていたが、本文は英語で記載することができるとするのみで
+  あるので除いた。
+* 第二項・第三項の一の添付書類は実体（`«第三十八条の三の添付書類»`）で、提出することとされる者と第三項の正当な事由は、
+  その添付書類の事実である。第二項は添付書類に代えてこれに準ずるものを提出することができるという許容として、第三項は
+  提出を要しない場合として符号化する。参照符号化は提出したもの、提出先、添付書類の種類を問い、本文にない
+  「添付書類の提出が満たされる」の判断（法第五十二条の六十の四第二項の書類の添付とあわせたものを含む。）を置いて
+  いたが、本文が定めていないので除いた。「本国の法令又は慣行その他の正当な事由」は判断を要する事項（open）とする。
 -/
 
 open Horei «銀行法»
@@ -41,62 +41,22 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第一項: 書類を提出する根拠となる規定。 -/
-@[provision "38_3/1"]
-inductive «第三十八条の三_提出の根拠» where
-  /-- 法第七章の五（電子決済等取扱業）の規定。 -/
-  | «法第七章の五»
-  /-- 法第五十三条第五項の規定。 -/
-  | «法第五十三条第五項»
-  /-- この府令の規定。 -/
-  | «この府令»
-  /-- その他の規定。 -/
-  | «その他の規定»
-  deriving Repr, DecidableEq
-
-/-- 第一項: 書類を記載した言語。 -/
-@[provision "38_3/1"]
-inductive «第三十八条の三_記載した言語» where
-  /-- 日本語。 -/
-  | «日本語»
-  /-- 英語。 -/
-  | «英語»
-  /-- その他の言語。 -/
-  | «その他の言語»
-  deriving Repr, DecidableEq
-
-/-- 第二項: 添付書類の種類。 -/
-@[provision "38_3/2"]
-inductive «第三十八条の三_添付書類の種類» where
-  /-- 法第五十二条の六十の四第二項に規定する書類。 -/
-  | «法第五十二条の六十の四第二項の書類»
-  /-- この府令の規定により申請書又は届出書に添付して金融庁長官等に提出することとされる書面。 -/
-  | «この府令により申請書又は届出書に添付して提出する書面»
-  deriving Repr, DecidableEq
-
-/-- 第二項・第三項: 添付書類について提出したもの。 -/
-@[provision "38_3/2"]
-inductive «第三十八条の三_提出したもの» where
-  /-- 添付書類そのもの。 -/
-  | «添付書類»
-  /-- 添付書類に代えて提出したこれに準ずるもの。 -/
-  | «添付書類に準ずるもの»
-  /-- いずれも提出していない。 -/
-  | «提出なし»
-  deriving Repr, DecidableEq
-
-/-- 第一項: 外国電子決済等取扱業者が金融庁長官等に提出する一の書類。 -/
-@[provision "38_3/1", entity]
+/-- 第一項: 外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に
+提出する一の書類。 -/
+@[provision "38_3/1", term "法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に提出する書類"
+    en "documents submitted to the Commissioner of the Financial Services Agency etc. under the Act (limited to Chapter VII-5 and Article 53(5)) or this Ordinance", entity]
 structure «第三十八条の三の提出書類» where
   deriving Repr, DecidableEq
 
-/-- 第二項: 外国電子決済等取扱業者が提出することとされる一の添付書類。 -/
-@[provision "38_3/2", term "添付書類" context "第三十八条の三" en "attached documents (Article 38-3)", entity]
+/-- 第二項: 外国電子決済等取扱業者が提出することとされる一の添付書類（法第五十二条の六十の四第二項に規定する書類又は
+この府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面）。 -/
+@[provision "38_3/2", term "法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面"
+    en "documents prescribed in Article 52-60-4(2) of the Act or documents to be attached to an application or notification and submitted to the Commissioner of the Financial Services Agency etc. under this Ordinance", entity]
 structure «第三十八条の三の添付書類» where
   deriving Repr, DecidableEq
 
 /-- 第三十八条の三の判断に必要な、外国電子決済等取扱業者、その提出書類と添付書類に関する事実。 -/
-@[provision "38_3/1", situation]
+@[provision "38_3", situation]
 structure «第三十八条の三の事実» extends «第五十二条の六十の四の登録申請の事実», «金融庁長官等の事実» where
   /-- 第一項括弧書: その者（外国の法人）が電子決済等取扱業を営もうとするか。 -/
   «第三十八条の三_電子決済等取扱業を営もうとする» : Ref «民法».«人» → Bool
@@ -104,44 +64,44 @@ structure «第三十八条の三の事実» extends «第五十二条の六十�
   «第三十八条の三_電子決済等取扱業を営む外国の法人の設立をしようとする» : Ref «民法».«人» → Bool
   /-- 第一項: その書類を提出する者。 -/
   «第三十八条の三_書類を提出する者» : Ref «第三十八条の三の提出書類» → Ref «民法».«人»
-  /-- 第一項: その書類の提出の根拠となる規定。 -/
-  «第三十八条の三_提出の根拠» : Ref «第三十八条の三の提出書類» → «第三十八条の三_提出の根拠»
-  /-- 第一項: その書類を提出した先（提出していなければ none）。 -/
+  /-- 第一項: その書類を法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により提出するか。 -/
+  «第三十八条の三_法又はこの府令の規定により提出する» : Ref «第三十八条の三の提出書類» → Bool
+  /-- 第一項: その書類を提出する先（提出しなければ none）。 -/
   «第三十八条の三_書類を提出した先» :
     Ref «第三十八条の三の提出書類» → Option (Ref «国家行政組織法».«行政機関»)
-  /-- 第一項: その書類を記載した言語。 -/
-  «第三十八条の三_書類を記載した言語» : Ref «第三十八条の三の提出書類» → «第三十八条の三_記載した言語»
   /-- 第一項: 特別の事情によりその書類を日本語をもつて記載することができないか（判断を要する事項）。 -/
   «第三十八条の三_特別の事情により日本語をもつて記載することができない» :
     Ref «第三十八条の三の提出書類» → Bool
   /-- 第二項: その添付書類を提出することとされる者。 -/
   «第三十八条の三_添付書類を提出することとされる者» : Ref «第三十八条の三の添付書類» → Ref «民法».«人»
-  /-- 第二項: 添付書類の種類。 -/
-  «第三十八条の三_添付書類の種類» : Ref «第三十八条の三の添付書類» → «第三十八条の三_添付書類の種類»
-  /-- 第二項・第三項: その添付書類について提出したもの。 -/
-  «第三十八条の三_添付書類について提出したもの» : Ref «第三十八条の三の添付書類» → «第三十八条の三_提出したもの»
-  /-- 第二項: 添付書類又はこれに準ずるものを提出した先（提出していなければ none）。 -/
-  «第三十八条の三_添付書類等を提出した先» :
-    Ref «第三十八条の三の添付書類» → Option (Ref «国家行政組織法».«行政機関»)
+  /-- 第二項・第三項: この状況の添付書類（すべてを挙げる。）。 -/
+  «第三十八条の三_この状況の添付書類» : List (Ref «第三十八条の三の添付書類») := []
+  /-- 第二項・第三項: その添付書類が登録申請書（そうでなければ none）。 -/
+  «第三十八条の三_添付書類が添付される登録申請書» : Ref «第三十八条の三の添付書類» → Option (Ref «第五十二条の六十の四の登録申請書») := fun _ => none
+  /-- 第二項・第三項: その添付書類に代えてこれに準ずるものを金融庁長官等に提出したか。 -/
+  «第三十八条の三_添付書類に代えてこれに準ずるものを提出した» : Ref «第三十八条の三の添付書類» → Bool := fun _ => false
   /-- 第三項: 本国の法令又は慣行その他の正当な事由により添付書類又はこれに準ずるもののいずれをも提出することが
   できないか（判断を要する事項）。 -/
   «第三十八条の三_正当な事由により添付書類等のいずれをも提出することができない» :
     Ref «第三十八条の三の添付書類» → Bool
 attribute [provision "38_3/1", term "電子決済等取扱業を営もうとする" en "intends to conduct electronic payment handling business"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_電子決済等取扱業を営もうとする»
 attribute [provision "38_3/1", term "電子決済等取扱業を営む外国の法人の設立をしようとする" en "intends to incorporate a foreign corporation conducting electronic payment handling business"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_電子決済等取扱業を営む外国の法人の設立をしようとする»
-attribute [provision "38_3/1", term "提出の根拠となる規定" paraphrase "法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定" en "provision under which the document is submitted"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_提出の根拠»
-attribute [provision "38_3/1", term "書類の提出先" paraphrase "金融庁長官等に提出する書類" en "authority to which the document was submitted"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_書類を提出した先»
-attribute [provision "38_3/1", term "書類を記載した言語" paraphrase "日本語をもつて記載する" en "language in which the document is written"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_書類を記載した言語»
-attribute [provision "38_3/2", term "添付書類の種類" paraphrase "法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面" en "type of attached document"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類の種類»
-attribute [provision "38_3/2", term "添付書類について提出したもの" paraphrase "当該添付書類に代えてこれに準ずるもの" en "what was submitted in respect of the attached documents"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類について提出したもの»
-attribute [provision "38_3/2", term "提出先" paraphrase "金融庁長官等に提出することができる" en "authority to which the documents were submitted"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類等を提出した先»
+attribute [provision "38_3/1", term "当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に提出する書類" en "the foreign electronic payment handling service provider submits the document"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_書類を提出する者»
+attribute [provision "38_3/1", term "法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定" en "is submitted under the Act (limited to Chapter VII-5 and Article 53(5)) or this Ordinance"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_法又はこの府令の規定により提出する»
+attribute [provision "38_3/1", term "金融庁長官等に提出する" en "submits to the Commissioner of the Financial Services Agency etc. (the authority submitted to)"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_書類を提出した先»
+attribute [provision "38_3/1", term "特別の事情により日本語をもつて記載することができない" en "cannot be prepared in Japanese owing to special circumstances"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_特別の事情により日本語をもつて記載することができない»
+attribute [provision "38_3/2", term "添付書類" en "attached documents (all in the situation)"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_この状況の添付書類»
+attribute [provision "38_3/2", term "法第五十二条の六十の四第二項に規定する書類" en "documents prescribed in 法第五十二条の六十の四第二項 of the Act (the application the document is attached to)"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類が添付される登録申請書»
+attribute [provision "38_3/2", term "これに準ずるものを金融庁長官等に提出" en "submitted their equivalents to the Commissioner of the Financial Services Agency etc."] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類に代えてこれに準ずるものを提出した»
+attribute [provision "38_3/2", term "外国電子決済等取扱業者は、法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面" en "the foreign electronic payment handling service provider is to submit the documents prescribed in Article 52-60-4(2) of the Act or the documents to be attached under this Ordinance"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_添付書類を提出することとされる者»
+attribute [provision "38_3/3", term "その本国の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずるもの（以下この項において「添付書類等」という。）のいずれをも金融庁長官等に提出することができない" en "cannot submit either the attached documents or their equivalents (the attached documents etc.) to the Commissioner of the Financial Services Agency etc. owing to the laws or practices of its home country or other justifiable grounds"] «銀行法施行規則».«第三十八条の三の事実».«第三十八条の三_正当な事由により添付書類等のいずれをも提出することができない»
 
 /-! ## 外国電子決済等取扱業者 -/
 
 /-- 第一項: 「外国電子決済等取扱業者」には、電子決済等取扱業を営もうとする外国の法人又は電子決済等取扱業を営む外国の
 法人の設立をしようとする者を含む（以下この条において同じ。）。 -/
-@[provision "38_3/1", term "外国電子決済等取扱業者" context "第三十八条の三"
-    en "foreign electronic payment handling service provider (Article 38-3)"]
+@[provision "38_3/1", term "外国電子決済等取扱業者（電子決済等取扱業を営もうとする外国の法人又は電子決済等取扱業を営む外国の法人の設立をしようとする者を含む。以下この条において同じ。）"
+    en "foreign electronic payment handling service provider (including a foreign corporation intending to conduct electronic payment handling business and a person intending to incorporate one; the same applies hereinafter in this Article)"]
 def «第三十八条の三の外国電子決済等取扱業者» (w : «第三十八条の三の事実») (p : Ref «民法».«人») : Prop :=
   «外国電子決済等取扱業者» w.«to電子決済等取扱業の事実» p ∨
   («民法».«外国法人» (w.«人としての事実» p) ∧
@@ -156,12 +116,12 @@ instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») :
 
 /-- 第一項: 当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁
 長官等に提出する書類である。 -/
-@[provision "38_3/1"]
+@[provision "38_3/1", term "当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に提出する書類"
+    en "documents the foreign electronic payment handling service provider submits to the Commissioner of the Financial Services Agency etc. under the Act (limited to Chapter VII-5 and Article 53(5)) or this Ordinance"]
 def «第三十八条の三第一項_法又はこの府令により金融庁長官等に提出する書類» (w : «第三十八条の三の事実»)
     («外国電子決済等取扱業者» : Ref «民法».«人») (d : Ref «第三十八条の三の提出書類») : Prop :=
   w.«第三十八条の三_書類を提出する者» d = «外国電子決済等取扱業者» ∧
-  (w.«第三十八条の三_提出の根拠» d = .«法第七章の五» ∨ w.«第三十八条の三_提出の根拠» d = .«法第五十三条第五項» ∨
-    w.«第三十八条の三_提出の根拠» d = .«この府令») ∧
+  w.«第三十八条の三_法又はこの府令の規定により提出する» d = true ∧
   ∃ o, w.«第三十八条の三_書類を提出した先» d = some o ∧ «金融庁長官等» w.«to金融庁長官等の事実» o
 
 instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (d : Ref «第三十八条の三の提出書類») :
@@ -169,9 +129,8 @@ instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (
   unfold «第三十八条の三第一項_法又はこの府令により金融庁長官等に提出する書類»; infer_instance
 
 /-- 第一項: 特別の事情により日本語をもつて記載することができない（判断を要する事項）。 -/
-@[provision "38_3/1", term "特別の事情" context "外国電子決済等取扱業者の提出書類"
-    en "special circumstances (documents submitted by a foreign electronic payment handling service provider)"
-    status "open"]
+@[provision "38_3/1", term "特別の事情により日本語をもつて記載することができない"
+    en "cannot be prepared in Japanese owing to special circumstances" status "open"]
 def «第三十八条の三第一項_特別の事情により日本語をもつて記載することができない» (w : «第三十八条の三の事実»)
     (d : Ref «第三十八条の三の提出書類») : Prop :=
   w.«第三十八条の三_特別の事情により日本語をもつて記載することができない» d = true
@@ -183,7 +142,8 @@ instance (w : «第三十八条の三の事実») (d : Ref «第三十八条の�
 /-- 第一項: 外国電子決済等取扱業者は、当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又は
 この府令の規定により金融庁長官等に提出する書類で、特別の事情により日本語をもつて記載することができないものがある
 ときは、英語で記載することができる。 -/
-@[provision "38_3/1", term "英語で記載することができる" en "may be prepared in English"]
+@[provision "38_3/1", term "外国電子決済等取扱業者（電子決済等取扱業を営もうとする外国の法人又は電子決済等取扱業を営む外国の法人の設立をしようとする者を含む。以下この条において同じ。）は、当該外国電子決済等取扱業者が法（第七章の五及び第五十三条第五項に限る。）又はこの府令の規定により金融庁長官等に提出する書類で、特別の事情により日本語をもつて記載することができないものがあるときは、英語で記載することができる"
+    en "a foreign electronic payment handling service provider may prepare in English documents it submits that cannot be prepared in Japanese owing to special circumstances"]
 def «第三十八条の三第一項_英語で記載することができる» (w : «第三十八条の三の事実»)
     («外国電子決済等取扱業者» : Ref «民法».«人») (d : Ref «第三十八条の三の提出書類») : Prop :=
   «第三十八条の三の外国電子決済等取扱業者» w «外国電子決済等取扱業者» ∧
@@ -194,31 +154,12 @@ instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (
     Decidable («第三十八条の三第一項_英語で記載することができる» w p d) := by
   unfold «第三十八条の三第一項_英語で記載することができる»; infer_instance
 
-/-- 第一項: 書類を英語で記載し、それが本項により認められる。 -/
-@[provision "38_3/1"]
-def «第三十八条の三第一項_英語で記載した» (w : «第三十八条の三の事実»)
-    («外国電子決済等取扱業者» : Ref «民法».«人») (d : Ref «第三十八条の三の提出書類») : Prop :=
-  w.«第三十八条の三_書類を記載した言語» d = .«英語» ∧
-  «第三十八条の三第一項_英語で記載することができる» w «外国電子決済等取扱業者» d
-
-instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (d : Ref «第三十八条の三の提出書類») :
-    Decidable («第三十八条の三第一項_英語で記載した» w p d) := by
-  unfold «第三十八条の三第一項_英語で記載した»; infer_instance
-
 /-! ## 第二項 添付書類に準ずるもの -/
 
-/-- 第二項: その添付書類（又はこれに準ずるもの）を金融庁長官等に提出した。 -/
-@[provision "38_3/2"]
-def «第三十八条の三_添付書類等を金融庁長官等に提出した» (w : «第三十八条の三の事実»)
-    (a : Ref «第三十八条の三の添付書類») : Prop :=
-  ∃ o, w.«第三十八条の三_添付書類等を提出した先» a = some o ∧ «金融庁長官等» w.«to金融庁長官等の事実» o
-
-instance (w : «第三十八条の三の事実») (a : Ref «第三十八条の三の添付書類») :
-    Decidable («第三十八条の三_添付書類等を金融庁長官等に提出した» w a) := by
-  unfold «第三十八条の三_添付書類等を金融庁長官等に提出した»; infer_instance
-
-/-- 第二項: 当該外国電子決済等取扱業者の添付書類である（その者が提出することとされる。）。 -/
-@[provision "38_3/2"]
+/-- 第二項: 当該外国電子決済等取扱業者が提出することとされる書類又は書面（以下この項及び次項において「添付書類」
+という。）である。 -/
+@[provision "38_3/2", term "法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面（以下この項及び次項において「添付書類」という。）"
+    en "documents the foreign electronic payment handling service provider is to submit (the attached documents)"]
 def «第三十八条の三_外国電子決済等取扱業者の添付書類» (w : «第三十八条の三の事実»)
     («外国電子決済等取扱業者» : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») : Prop :=
   «第三十八条の三の外国電子決済等取扱業者» w «外国電子決済等取扱業者» ∧
@@ -228,26 +169,24 @@ instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (
     Decidable («第三十八条の三_外国電子決済等取扱業者の添付書類» w p a) := by
   unfold «第三十八条の三_外国電子決済等取扱業者の添付書類»; infer_instance
 
-/-- 第二項: 外国電子決済等取扱業者は、法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは
-届出書に添付して金融庁長官等に提出することとされる書面（添付書類）については、当該添付書類に代えてこれに準ずるもの
-を金融庁長官等に提出することができる。これに準ずるものを提出したことにより添付書類の提出に代えた。 -/
-@[provision "38_3/2", term "添付書類に準ずるものの提出" context "外国電子決済等取扱業者" paraphrase "当該添付書類に代えてこれに準ずるもの" en "submission of equivalents of attached documents"]
-def «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した» (w : «第三十八条の三の事実»)
+/-- 第二項: 外国電子決済等取扱業者は、添付書類については、当該添付書類に代えてこれに準ずるものを金融庁長官等に提出
+することができる。 -/
+@[provision "38_3/2", term "外国電子決済等取扱業者は、法第五十二条の六十の四第二項に規定する書類又はこの府令の規定により申請書若しくは届出書に添付して金融庁長官等に提出することとされる書面（以下この項及び次項において「添付書類」という。）については、当該添付書類に代えてこれに準ずるものを金融庁長官等に提出することができる"
+    en "a foreign electronic payment handling service provider may submit, in place of the attached documents, their equivalents to the Commissioner of the Financial Services Agency etc."]
+def «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出することができる» (w : «第三十八条の三の事実»)
     («外国電子決済等取扱業者» : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») : Prop :=
-  «第三十八条の三_外国電子決済等取扱業者の添付書類» w «外国電子決済等取扱業者» a ∧
-  w.«第三十八条の三_添付書類について提出したもの» a = .«添付書類に準ずるもの» ∧
-  «第三十八条の三_添付書類等を金融庁長官等に提出した» w a
+  «第三十八条の三_外国電子決済等取扱業者の添付書類» w «外国電子決済等取扱業者» a
 
 instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») :
-    Decidable («第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した» w p a) := by
-  unfold «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した»; infer_instance
+    Decidable («第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出することができる» w p a) := by
+  unfold «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出することができる»; infer_instance
 
 /-! ## 第三項 提出を要しない場合 -/
 
 /-- 第三項: 本国の法令又は慣行その他の正当な事由により添付書類等（添付書類又は前項に規定するこれに準ずるもの）の
 いずれをも金融庁長官等に提出することができない（判断を要する事項）。 -/
-@[provision "38_3/3", term "本国の法令又は慣行その他の正当な事由" context "外国電子決済等取扱業者"
-    en "laws, regulations or practices of the home country or other justifiable grounds (foreign electronic payment handling service provider)"
+@[provision "38_3/3", term "その本国の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずるもの（以下この項において「添付書類等」という。）のいずれをも金融庁長官等に提出することができない"
+    en "cannot submit either the attached documents or their equivalents (the attached documents etc.) owing to the laws or practices of its home country or other justifiable grounds"
     status "open"]
 def «第三十八条の三第三項_正当な事由により添付書類等を提出することができない» (w : «第三十八条の三の事実»)
     (a : Ref «第三十八条の三の添付書類») : Prop :=
@@ -259,7 +198,8 @@ instance (w : «第三十八条の三の事実») (a : Ref «第三十八条の�
 
 /-- 第三項: 外国電子決済等取扱業者がその本国の法令又は慣行その他の正当な事由により添付書類等のいずれをも金融庁長官等
 に提出することができない場合には、当該添付書類等は、金融庁長官等に提出することを要しない。 -/
-@[provision "38_3/3", term "提出することを要しない" context "外国電子決済等取扱業者" en "attached documents etc. need not be submitted"]
+@[provision "38_3/3", term "外国電子決済等取扱業者がその本国の法令又は慣行その他の正当な事由により添付書類又は前項に規定するこれに準ずるもの（以下この項において「添付書類等」という。）のいずれをも金融庁長官等に提出することができない場合には、当該添付書類等は、金融庁長官等に提出することを要しない"
+    en "where a foreign electronic payment handling service provider cannot submit the attached documents etc. owing to the laws or practices of its home country or other justifiable grounds, the attached documents etc. need not be submitted"]
 def «第三十八条の三第三項_添付書類等の提出を要しない» (w : «第三十八条の三の事実»)
     («外国電子決済等取扱業者» : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») : Prop :=
   «第三十八条の三_外国電子決済等取扱業者の添付書類» w «外国電子決済等取扱業者» a ∧
@@ -269,36 +209,26 @@ instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (
     Decidable («第三十八条の三第三項_添付書類等の提出を要しない» w p a) := by
   unfold «第三十八条の三第三項_添付書類等の提出を要しない»; infer_instance
 
-/-! ## 添付書類の提出が満たされるか -/
+/-! ## 法第五十二条の六十の四第二項との関係 -/
 
-/-- 第二項・第三項: その者の添付書類の提出が満たされる（添付書類を金融庁長官等に提出したか、第二項によりこれに
-準ずるものを提出したか、第三項により提出を要しない。）。 -/
-@[provision "38_3/2"]
-def «第三十八条の三_添付書類の提出が満たされる» (w : «第三十八条の三の事実»)
-    («外国電子決済等取扱業者» : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») : Prop :=
-  (w.«第三十八条の三_添付書類について提出したもの» a = .«添付書類» ∧
-    «第三十八条の三_添付書類等を金融庁長官等に提出した» w a) ∨
-  «第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した» w «外国電子決済等取扱業者» a ∨
-  «第三十八条の三第三項_添付書類等の提出を要しない» w «外国電子決済等取扱業者» a
-
-instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (a : Ref «第三十八条の三の添付書類») :
-    Decidable («第三十八条の三_添付書類の提出が満たされる» w p a) := by
-  unfold «第三十八条の三_添付書類の提出が満たされる»; infer_instance
-
-/-- 第二項・第三項: 法第五十二条の六十の四第二項に規定する書類について、登録申請書に同項の書類をすべて添付したか、
-本条によりその提出が満たされる（これに準ずるものの提出又は提出を要しない場合）。 -/
-@[provision "38_3/2"]
+/-- 第二項・第三項: 外国電子決済等取扱業者の、法第五十二条の六十の四第二項の書類の添付が満たされる（同号の書類を添付したか、
+その、これに代えてこれに準ずるものを提出したか、提出を
+要しない。）。法の委任事項（同号の内閣府令で定める書類）のうち外国の法人の特例に当たる部分を定める。 -/
+@[provision "38_3/2", term "当該添付書類に代えてこれに準ずるものを金融庁長官等に提出することができる"
+    en "may submit their equivalents in place of the attached documents (satisfying the attachment required by the Act)",
+    defines part «銀行法».«第五十二条の六十の四第二項第三号_内閣府令で定める書類»]
 def «第三十八条の三_法第五十二条の六十の四第二項の書類の添付が満たされる» (w : «第三十八条の三の事実»)
-    («外国電子決済等取扱業者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書»)
-    (a : Ref «第三十八条の三の添付書類») : Prop :=
-  «第五十二条の六十の四第二項_添付書類を満たす» w.«to第五十二条の六十の四の登録申請の事実» «登録申請書» ∨
-  (w.«第三十八条の三_添付書類の種類» a = .«法第五十二条の六十の四第二項の書類» ∧
-    («第三十八条の三第二項_添付書類に代えてこれに準ずるものを提出した» w «外国電子決済等取扱業者» a ∨
-      «第三十八条の三第三項_添付書類等の提出を要しない» w «外国電子決済等取扱業者» a))
+    («外国電子決済等取扱業者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
+  «第五十二条の六十の四第二項第三号_内閣府令で定める書類» w.«to第五十二条の六十の四の登録申請の事実» «登録申請書» ∨
+  («第三十八条の三の外国電子決済等取扱業者» w «外国電子決済等取扱業者» ∧
+    «登録申請書» ∈ w.«第五十二条の六十の四_内閣総理大臣に提出した登録申請書» «外国電子決済等取扱業者» ∧
+    ∀ a ∈ w.«第三十八条の三_この状況の添付書類»,
+      w.«第三十八条の三_添付書類が添付される登録申請書» a = some «登録申請書» →
+        (w.«第三十八条の三_添付書類に代えてこれに準ずるものを提出した» a = true ∨
+          «第三十八条の三第三項_添付書類等の提出を要しない» w «外国電子決済等取扱業者» a))
 
-instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (r : Ref «第五十二条の六十の四の登録申請書»)
-    (a : Ref «第三十八条の三の添付書類») :
-    Decidable («第三十八条の三_法第五十二条の六十の四第二項の書類の添付が満たされる» w p r a) := by
+instance (w : «第三十八条の三の事実») (p : Ref «民法».«人») (x : Ref «第五十二条の六十の四の登録申請書») :
+    Decidable («第三十八条の三_法第五十二条の六十の四第二項の書類の添付が満たされる» w p x) := by
   unfold «第三十八条の三_法第五十二条の六十の四第二項の書類の添付が満たされる»; infer_instance
 
 end «銀行法施行規則»

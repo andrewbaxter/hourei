@@ -38,12 +38,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 銀行が事業年度ごとに作成し提出する一の報告書。 -/
-@[provision "19/1", entity]
+@[provision "19/3", term "これらの報告書" en "these reports (one report)", entity]
 structure «第十九条の報告書» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 報告書の種類。 -/
-@[provision "19/1"]
+@[provision "19/3", term "前二項の報告書" en "the kind of report under the preceding two paragraphs"]
 inductive «第十九条の報告書の種類» where
   /-- 第一項: 当該事業年度の中間事業年度に係る中間業務報告書。 -/
   | «中間業務報告書»
@@ -54,10 +54,14 @@ inductive «第十九条の報告書の種類» where
   /-- 第二項: 当該銀行及び子会社等の業務及び財産の状況を連結して記載した業務報告書。 -/
   | «連結した業務報告書»
   deriving Repr, DecidableEq
+attribute [provision "19/1", term "中間業務報告書" en "interim business report"] «銀行法».«第十九条の報告書の種類».«中間業務報告書»
+attribute [provision "19/1", term "業務報告書" en "business report"] «銀行法».«第十九条の報告書の種類».«業務報告書»
+attribute [provision "19/2", term "中間業務報告書" en "(consolidated) interim business report"] «銀行法».«第十九条の報告書の種類».«連結した中間業務報告書»
+attribute [provision "19/2", term "業務報告書" en "(consolidated) business report"] «銀行法».«第十九条の報告書の種類».«連結した業務報告書»
 
 /-- 第十九条: 銀行の業務報告書等の作成及び提出に関する事実（報告書ごと）。子会社等は第十四条の二の事実で、
 提出を受ける行政機関は第五十九条の事実で判断する。 -/
-@[provision "19/1", situation]
+@[provision "19", situation]
 structure «第十九条の業務報告書等の事実» extends «第十四条の二の銀行の事実», «権限の委任の事実» where
   /-- その報告書を作成し提出すべき者。 -/
   «業務報告書を作成する者» : Ref «第十九条の報告書» → Ref «民法».«人»
@@ -71,8 +75,12 @@ structure «第十九条の業務報告書等の事実» extends «第十四条�
   «第十九条の報告書を内閣総理大臣に提出した日» : Ref «第十九条の報告書» → Option Date
   /-- 第三項: その報告書が、内閣府令で定める記載事項（業務及び財産の状況）を記載しているか。 -/
   «第十九条の報告書が内閣府令で定める記載事項を記載している» : Ref «第十九条の報告書» → Bool
-attribute [provision "19/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission to the Prime Minister"] «銀行法».«第十九条の業務報告書等の事実».«第十九条の報告書を内閣総理大臣に提出した日»
-attribute [provision "19/1", term "当該事業年度の四月一日の属する年" paraphrase "当該事業年度の四月一日から九月三十日までの期間" en "year in which April 1 of the business year falls"] «銀行法».«第十九条の業務報告書等の事実».«当該事業年度の四月一日の属する年»
+attribute [provision "19/1", term "提出" en "(the date of) submission"] «銀行法».«第十九条の業務報告書等の事実».«第十九条の報告書を内閣総理大臣に提出した日»
+attribute [provision "19/1", term "当該事業年度の四月一日" en "(the year of) April 1 of the business year"] «銀行法».«第十九条の業務報告書等の事実».«当該事業年度の四月一日の属する年»
+attribute [provision "19/1", term "銀行は、事業年度ごとに、業務及び財産の状況を記載した当該事業年度の中間事業年度（当該事業年度の四月一日から九月三十日までの期間をいう。以下同じ。）に係る中間業務報告書及び当該事業年度に係る業務報告書を作成し" en "the bank, each business year, prepares the interim business report and business report (who prepares the report)"] «銀行法».«第十九条の業務報告書等の事実».«業務報告書を作成する者»
+attribute [provision "19/3", term "前二項の報告書" en "the kind of the report"] «銀行法».«第十九条の業務報告書等の事実».«第十九条_報告書の種類»
+attribute [provision "19/3", term "提出期日" en "submission due date" status "delegated"] «銀行法».«第十九条の業務報告書等の事実».«第十九条の報告書の内閣府令で定める提出期日»
+attribute [provision "19/1", term "業務及び財産の状況を記載した" en "stating the state of business and property"] «銀行法».«第十九条の業務報告書等の事実».«第十九条の報告書が内閣府令で定める記載事項を記載している»
 
 /-! ## 子会社等（第十四条の二第二号） -/
 
@@ -90,9 +98,8 @@ instance (w : «第十九条の業務報告書等の事実») (b c : Ref «民�
 /-! ## 第三項 -/
 
 /-- 報告書の提出を受ける内閣総理大臣の権限（第五十九条により、その権限を行う行政機関が受ける。）。 -/
-@[provision "19/1", term "報告書の受理" context "業務報告書等"
-    paraphrase "内閣総理大臣に提出しなければならない"
-    en "authority to receive business reports, etc."]
+@[provision "19/1", term "内閣総理大臣に提出"
+    en "(authority to receive) submission to the Prime Minister"]
 def «第十九条の報告書の受理の権限» : Ref «権限» := named% "銀行法第十九条の報告書の受理"
 
 /-- 第三項: 報告書の提出期日は、内閣府令で定める。 -/
@@ -102,7 +109,7 @@ def «第十九条の報告書の提出期日» (w : «第十九条の業務報�
 
 /-- 第三項: 報告書が内閣府令で定める記載事項を記載している（第一項・第二項の「業務及び財産の状況を
 記載した」の内容は内閣府令で定める。）。 -/
-@[provision "19/3", term "報告書の記載事項" en "matters to be stated in the report"
+@[provision "19/3", term "前二項の報告書の記載事項" en "matters to be stated in the report"
     status "delegated"]
 def «第十九条の報告書の記載事項を記載している» (w : «第十九条の業務報告書等の事実»)
     («報告書» : Ref «第十九条の報告書») : Prop :=
@@ -114,7 +121,8 @@ instance (w : «第十九条の業務報告書等の事実») (r : Ref «第十�
 
 /-- 第一項・第二項: 報告書の提出の義務が生じていれば、報告書を、記載事項を記載して、提出期日までに内閣総理大臣に
 提出した。 -/
-@[provision "19/3"]
+@[provision "19/3", term "前二項の報告書の記載事項、提出期日その他これらの報告書に関し必要な事項は、内閣府令で定める"
+    en "the report states the matters and is submitted by the due date specified by Cabinet Office Order"]
 def «第十九条の報告書を期日までに提出した» (w : «第十九条の業務報告書等の事実»)
     (d : Option (Duty «民法».«人» «国家行政組織法».«行政機関») ) («報告書» : Ref «第十九条の報告書») : Prop :=
   ∀ dl ∈ d.toList, «第十九条の報告書の記載事項を記載している» w «報告書» ∧
@@ -126,7 +134,7 @@ instance (w : «第十九条の業務報告書等の事実») (d : Option (Duty 
 
 /-- 報告書を提出する義務（銀行が、提出を受ける権限を行う行政機関に対して、内閣府令で定める提出期日までに）。
 報告書の種類ごとの義務がこれを呼ぶ。 -/
-@[provision "19/1"]
+@[provision "19/1", term "内閣総理大臣に提出しなければならない" en "must submit to the Prime Minister"]
 def «第十九条の報告書の提出義務» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Duty «民法».«人» «国家行政組織法».«行政機関» :=
   { obligor := .person «銀行»
@@ -137,7 +145,8 @@ def «第十九条の報告書の提出義務» (w : «第十九条の業務報�
 
 /-- 第一項括弧書: 中間事業年度とは、当該事業年度の四月一日から九月三十日までの期間をいう。日 d が
 その報告書に係る事業年度の中間事業年度に属する。 -/
-@[provision "19/1", term "中間事業年度" en "interim business year"]
+@[provision "19/1", term "中間事業年度（当該事業年度の四月一日から九月三十日までの期間をいう。以下同じ。）"
+    en "interim business year (the period from April 1 to September 30 of the business year)"]
 def «第十九条の中間事業年度に属する» (w : «第十九条の業務報告書等の事実») («報告書» : Ref «第十九条の報告書»)
     (d : Date) : Prop :=
   (⟨w.«当該事業年度の四月一日の属する年» «報告書», 4, 1⟩ : Date) ≤ d ∧
@@ -148,13 +157,14 @@ instance (w : «第十九条の業務報告書等の事実») (r : Ref «第十�
   unfold «第十九条の中間事業年度に属する»; infer_instance
 
 /-- 第一項: 中間事業年度の末日（当該事業年度の九月三十日）。 -/
-@[provision "19/1"]
+@[provision "19/1", term "九月三十日" en "September 30 (the last day of the interim business year)"]
 def «第十九条の中間事業年度の末日» (w : «第十九条の業務報告書等の事実») («報告書» : Ref «第十九条の報告書») : Date :=
   ⟨w.«当該事業年度の四月一日の属する年» «報告書», 9, 30⟩
 
 /-- 第一項: 銀行は、事業年度ごとに、業務及び財産の状況を記載した当該事業年度の中間事業年度に係る
 中間業務報告書を作成し、内閣府令で定める提出期日までに内閣総理大臣に提出しなければならない。 -/
-@[provision "19/1", term "中間業務報告書" en "interim business report"]
+@[provision "19/1", term "当該事業年度の中間事業年度（当該事業年度の四月一日から九月三十日までの期間をいう。以下同じ。）に係る中間業務報告書"
+    en "(the duty to prepare and submit) the interim business report for the interim business year"]
 def «第十九条第一項の中間業務報告書の提出義務» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«業務報告書を作成する者» «報告書» = «銀行» ∧
@@ -164,7 +174,7 @@ def «第十九条第一項の中間業務報告書の提出義務» (w : «第�
 
 /-- 第一項: 銀行は、事業年度ごとに、業務及び財産の状況を記載した当該事業年度に係る業務報告書を
 作成し、内閣府令で定める提出期日までに内閣総理大臣に提出しなければならない。 -/
-@[provision "19/1", term "業務報告書" en "business report"]
+@[provision "19/1", term "当該事業年度に係る業務報告書" en "(the duty to prepare and submit) the business report for the business year"]
 def «第十九条第一項の業務報告書の提出義務» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人»)
     («報告書» : Ref «第十九条の報告書») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«業務報告書を作成する者» «報告書» = «銀行» ∧
@@ -173,7 +183,8 @@ def «第十九条第一項の業務報告書の提出義務» (w : «第十九�
   else none
 
 /-- 第一項: 当該事業年度の中間業務報告書及び業務報告書の提出義務が履行された。 -/
-@[provision "19/1"]
+@[provision "19/1", term "銀行は、事業年度ごとに、業務及び財産の状況を記載した当該事業年度の中間事業年度（当該事業年度の四月一日から九月三十日までの期間をいう。以下同じ。）に係る中間業務報告書及び当該事業年度に係る業務報告書を作成し、内閣総理大臣に提出しなければならない"
+    en "the bank has prepared and submitted to the Prime Minister the interim business report and business report for each business year"]
 def «第十九条第一項の義務を履行した» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人»)
     («中間業務報告書» «業務報告書» : Ref «第十九条の報告書») : Prop :=
   «第十九条の報告書を期日までに提出した» w («第十九条第一項の中間業務報告書の提出義務» w «銀行» «中間業務報告書»)
@@ -188,7 +199,7 @@ instance (w : «第十九条の業務報告書等の事実») (b : Ref «民法�
 /-! ## 第二項 -/
 
 /-- 第二項: 銀行が子会社等を有する場合。 -/
-@[provision "19/2"]
+@[provision "19/2", term "銀行が子会社等を有する場合には" en "where a bank has subsidiaries, etc."]
 def «第十九条第二項の子会社等を有する銀行» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
     ∃ c ∈ «第十四条の二の子会社等の一覧» w.«to第十四条の二の銀行の事実» «銀行»,
@@ -202,7 +213,8 @@ instance (w : «第十九条の業務報告書等の事実») (b : Ref «民法�
 業務及び財産の状況を連結して記載した当該事業年度の中間事業年度に係る中間業務報告書を作成し、
 内閣府令で定める提出期日までに内閣総理大臣に提出しなければならない（前項の中間業務報告書の提出義務は
 別に生じる。）。 -/
-@[provision "19/2"]
+@[provision "19/2", term "当該事業年度の中間事業年度に係る中間業務報告書"
+    en "(the duty to prepare and submit) the consolidated interim business report for the interim business year"]
 def «第十九条第二項の連結した中間業務報告書の提出義務» (w : «第十九条の業務報告書等の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -214,7 +226,8 @@ def «第十九条第二項の連結した中間業務報告書の提出義務»
 /-- 第二項: 子会社等を有する銀行は、事業年度ごとに、前項の報告書のほか、当該銀行及び当該子会社等の
 業務及び財産の状況を連結して記載した当該事業年度に係る業務報告書を作成し、内閣府令で定める提出期日
 までに内閣総理大臣に提出しなければならない。 -/
-@[provision "19/2"]
+@[provision "19/2", term "当該事業年度に係る業務報告書"
+    en "(the duty to prepare and submit) the consolidated business report for the business year"]
 def «第十九条第二項の連結した業務報告書の提出義務» (w : «第十九条の業務報告書等の事実»)
     («銀行» : Ref «民法».«人») («報告書» : Ref «第十九条の報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -224,7 +237,8 @@ def «第十九条第二項の連結した業務報告書の提出義務» (w : 
   else none
 
 /-- 第二項: 連結した中間業務報告書及び業務報告書の提出義務が履行された（義務が生じないときは真）。 -/
-@[provision "19/2"]
+@[provision "19/2", term "銀行が子会社等を有する場合には、当該銀行は、事業年度ごとに、前項の報告書のほか、当該銀行及び当該子会社等の業務及び財産の状況を連結して記載した当該事業年度の中間事業年度に係る中間業務報告書及び当該事業年度に係る業務報告書を作成し、内閣総理大臣に提出しなければならない"
+    en "the bank with subsidiaries, etc. has prepared and submitted the consolidated interim business report and business report for each business year"]
 def «第十九条第二項の義務を履行した» (w : «第十九条の業務報告書等の事実») («銀行» : Ref «民法».«人»)
     («連結した中間業務報告書» «連結した業務報告書» : Ref «第十九条の報告書») : Prop :=
   «第十九条の報告書を期日までに提出した» w

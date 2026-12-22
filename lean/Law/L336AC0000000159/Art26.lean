@@ -39,19 +39,17 @@ namespace «第二十六条»
 /-! ## 権限と事実 -/
 
 /-- 第一項: 営業の廃止の届出を受ける経済産業大臣の権限。 -/
-@[provision "26/1", term "届出を受理する権限" context "前払式割賦販売の営業の廃止"
-    paraphrase "その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of discontinuance of the prepaid installment sale business"]
+@[provision "26/1", term "経済産業大臣"
+    en "Minister of Economy, Trade and Industry (authority to receive the notification of discontinuance)"]
 def «第二十六条第一項の届出の受理の権限» : Ref «第四十八条の権限» := named% "割賦販売法第二十六条第一項の届出の受理"
 
 /-- 第二項: 前項の規定による届出があつた場合に準用する第二十四条の公示の権限。 -/
-@[provision "26/2", term "廃止の届出を公示する権限" paraphrase "第二十四条の規定は、前項の規定による届出があつた場合に準用する"
-    en "authority to give public notice of the notified discontinuance"]
+@[provision "26/2", applies "24/1", term "公示し" en "give public notice (of the notified discontinuance)"]
 def «第二十六条第二項の公示の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第二十六条第二項において準用する第二十四条の公示"
 
 /-- 第二十六条の判断に必要な、許可割賦販売業者の営業の廃止とその届出・公示に関する事実（人ごと）。 -/
-@[provision "26/1", situation]
+@[provision "26", situation]
 structure «第二十六条の事実» extends «第二十五条».«第二十五条の事実», «第二十四条».«第二十四条の公示の事実»,
     «第四十八条の権限の事実» where
   /-- 第一項: 廃止の旨を経済産業大臣に届け出た日（届け出ていなければ none）。 -/
@@ -60,14 +58,15 @@ structure «第二十六条の事実» extends «第二十五条».«第二十�
   «第二十六条_廃止の届出が遅滞なくされた» : Ref «民法».«人» → Bool
   /-- 第二項: その者の届出についてした公示（すべて）。 -/
   «第二十六条_廃止の届出の公示» : Ref «民法».«人» → List (Ref «第二十四条».«第二十四条の公示»)
-attribute [provision "26/1", term "廃止の旨を届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of the notification of discontinuance"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出の日»
-attribute [provision "26/1", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出" en "has notified the discontinuance without delay"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出が遅滞なくされた»
-attribute [provision "26/2", term "廃止の届出についてした公示" actor "経済産業大臣" paraphrase "前項の規定による届出があつた場合" en "public notices given of the notification of discontinuance"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出の公示»
+attribute [provision "26/1", term "その旨を経済産業大臣に届け出" en "date of notifying the Minister of Economy, Trade and Industry of the discontinuance"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出の日»
+attribute [provision "26/1", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出が遅滞なくされた»
+attribute [provision "26/2", applies "24/1", term "その旨を公示し" actor "経済産業大臣" en "public notices given of the notified discontinuance"] «割賦販売法».«第二十六条».«第二十六条の事実».«第二十六条_廃止の届出の公示»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 許可割賦販売業者が、前払式割賦販売の営業を廃止した。 -/
-@[provision "26/1"]
+@[provision "26/1", term "許可割賦販売業者は、前払式割賦販売の営業を廃止したときは"
+    en "when a licensed installment seller has discontinued the prepaid installment sale business"]
 def «許可割賦販売業者が営業を廃止した» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   w.«前払式割賦販売の営業を廃止した» «許可割賦販売業者» = true
@@ -78,7 +77,8 @@ instance (w : «第二十六条の事実») (p : Ref «民法».«人») :
 
 /-- 第一項: 許可割賦販売業者は、前払式割賦販売の営業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければ
 ならない（届出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "26/1", term "廃止の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance"]
+@[provision "26/1", term "許可割賦販売業者は、前払式割賦販売の営業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+    en "when a licensed installment seller has discontinued the prepaid installment sale business, it must notify the Minister of Economy, Trade and Industry thereof without delay"]
 def «第一項の義務» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «許可割賦販売業者が営業を廃止した» w «許可割賦販売業者» then
@@ -89,7 +89,8 @@ def «第一項の義務» (w : «第二十六条の事実») («許可割賦販
   else none
 
 /-- 第一項の義務が生じたときは、遅滞なく届け出た。 -/
-@[provision "26/1"]
+@[provision "26/1", term "遅滞なく、その旨を経済産業大臣に届け出"
+    en "notified the Minister of Economy, Trade and Industry thereof without delay"]
 def «第一項の義務を履行した» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∀ d ∈ («第一項の義務» w «許可割賦販売業者»).toList,
     ∃ f ∈ (w.«第二十六条_廃止の届出の日» «許可割賦販売業者»).toList,
@@ -101,7 +102,7 @@ instance (w : «第二十六条の事実») (p : Ref «民法».«人») : Decid
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の規定による届出があつた。 -/
-@[provision "26/2"]
+@[provision "26/2", term "前項の規定による届出があつた" en "the notification under the preceding paragraph has been made"]
 def «前項の規定による届出があつた» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «許可割賦販売業者が営業を廃止した» w «許可割賦販売業者» ∧
   (w.«第二十六条_廃止の届出の日» «許可割賦販売業者»).isSome = true
@@ -112,7 +113,8 @@ instance (w : «第二十六条の事実») (p : Ref «民法».«人») : Decid
 /-- 第二項: 第二十四条の規定は、前項の規定による届出があつた場合に準用する。経済産業大臣は、届出があつたときは、
 経済産業省令で定めるところにより、その旨を公示しなければならない（公示の権限を第四十八条により行使する行政機関が
 負う。期限の定めはなく、特定の者に対して負うものではない。）。 -/
-@[provision "26/2", applies "24/1", term "廃止の届出の公示" paraphrase "その旨を公示しなければならない" en "public notice of notified discontinuance"]
+@[provision "26/2", applies "24/1", term "第二十四条の規定は、前項の規定による届出があつた場合に準用する"
+    en "Article 24 applies mutatis mutandis where the notification under the preceding paragraph has been made (duty of public notice)"]
 def «第二項_第二十四条の準用» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前項の規定による届出があつた» w «許可割賦販売業者» then
@@ -123,7 +125,8 @@ def «第二項_第二十四条の準用» (w : «第二十六条の事実») (�
   else none
 
 /-- 第二項の義務が生じたときは、経済産業省令で定めるところにより公示した。 -/
-@[provision "26/2"]
+@[provision "26/2", applies "24/1", term "経済産業省令で定めるところにより、その旨を公示し"
+    en "gave public notice thereof as prescribed by Order of the Ministry of Economy, Trade and Industry"]
 def «第二項の義務を履行した» (w : «第二十六条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第二項_第二十四条の準用» w «許可割賦販売業者»).toList,
     ∃ k ∈ w.«第二十六条_廃止の届出の公示» «許可割賦販売業者»,

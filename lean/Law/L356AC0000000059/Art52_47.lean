@@ -16,7 +16,7 @@ import Law.L356AC0000000059.Art59
 
 * 一の営業所又は事務所における一の休止又は再開は、銀行の臨時休業等（第十六条）と同じ実体
   `«第十六条の休止又は再開»` であり、休止し又は再開する営業所又は事務所、休止又は再開の別、業務の範囲、理由、
-  届出の日・直ちに届け出たか・理由を付したか、店頭に掲示した日・直ちに掲示したかは第十六条の事実
+  届出の日・理由を付したか、店頭に掲示した日、直ちにしたかは第十六条の事実
   （`«第十六条の臨時休業等の事実»`）を用いる（同じ出来事について同じ事実を問う。）。規定は、状況と特定銀行代理業者
   （`Ref «民法».«人»`）と休止又は再開を受け取る。参照符号化は一の休止又は再開を記録とし、第五十二条の四十六の事実を
   記録の中に持つていた。
@@ -45,7 +45,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の四十七: 特定銀行代理業者であるか（第五十二条の四十六）、その営業所又は事務所と、営業所又は事務所に
 おける臨時の休止又は再開（第十六条と同じ実体と事実）に関する事実。 -/
-@[provision "52_47/1", situation]
+@[provision "52_47", situation]
 structure «第五十二条の四十七の臨時休業等の事実» extends «第五十二条の四十六の事実», «第十六条の臨時休業等の事実» where
   /-- 第一項: その営業所又は事務所が、その特定銀行代理行為に係る業務を行う営業所又は事務所であるか。 -/
   «第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である» : Ref «商法».«営業所» → Bool
@@ -62,23 +62,26 @@ structure «第五十二条の四十七の臨時休業等の事実» extends «�
   «第五十二条の四十七_直ちに閲覧に供した» : Ref «第十六条の休止又は再開» → Bool
   /-- 第一項: 閲覧に供する措置が内閣府令で定めるところによるものか（委任事項）。 -/
   «第五十二条の四十七_閲覧が内閣府令で定めるところによる» : Ref «第十六条の休止又は再開» → Bool
-attribute [provision "52_47/1", term "特定銀行代理行為に係る業務を行う営業所又は事務所である" paraphrase "その特定銀行代理行為に係る業務を行う営業所又は事務所" en "is an office where business relating to specified bank agency acts is conducted"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である»
-attribute [provision "52_47/1", term "公衆の閲覧に供した日" paraphrase "公衆の閲覧に供しなければならない" en "date of making it available for public inspection"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_公衆の閲覧に供した日»
-attribute [provision "52_47/1", term "直ちに公衆の閲覧に供した" paraphrase "公衆の閲覧に供しなければならない" en "has made it available for public inspection immediately"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_直ちに閲覧に供した»
+attribute [provision "52_47/1", term "特定銀行代理行為に係る業務を行う営業所又は事務所" en "office where business relating to specified bank agency acts is conducted"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である»
+attribute [provision "52_47/1", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "make it available for public inspection by automatic public transmission (date)"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_公衆の閲覧に供した日»
+attribute [provision "52_47/1", term "直ちに" en "immediately (the public inspection)"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_直ちに閲覧に供した»
+attribute [provision "52_47/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七第一項_内閣府令で定める場合に当たる»
+attribute [provision "52_47/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "cases where the scale of business is extremely small or other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合に当たる»
+attribute [provision "52_47/2", term "その他の内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七第二項_その他の内閣府令で定める場合に当たる»
+attribute [provision "52_47/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public inspection)"] «銀行法».«第五十二条の四十七の臨時休業等の事実».«第五十二条の四十七_閲覧が内閣府令で定めるところによる»
 
 /-! ## 権限 -/
 
 /-- 第一項: 特定銀行代理業者の臨時休業等の届出を受ける権限。 -/
-@[provision "52_47/1", term "届出" context "特定銀行代理業者の臨時休業等"
-    paraphrase "理由を付して内閣総理大臣に届け出る"
-    en "authority to receive the notification of temporary closure etc. (specified bank agent)"]
+@[provision "52_47/1", term "内閣総理大臣に届け出る" actor "内閣総理大臣"
+    en "notify the Prime Minister (authority to receive the notification of temporary closure etc. of a specified bank agent)"]
 def «第五十二条の四十七第一項の届出の受理の権限» : Ref «権限» := named% "銀行法第五十二条の四十七第一項の届出の受理"
 
 /-! ## 第一項 -/
 
 /-- 第一項: 天災その他のやむを得ない理由（評価を要する概念。第十六条と同じ事実を問う。）。 -/
-@[provision "52_47/1", term "天災その他のやむを得ない理由" context "特定銀行代理業者の臨時休業"
-    en "natural disaster or other unavoidable reason (temporary closure of specified bank agent)" status "open"]
+@[provision "52_47/1", term "天災その他のやむを得ない理由"
+    en "natural disaster or other unavoidable reason" status "open"]
 def «第五十二条の四十七_天災その他のやむを得ない理由» (w : «第五十二条の四十七の臨時休業等の事実»)
     (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十六条_天災その他のやむを得ない理由» w.«to第十六条の臨時休業等の事実» t
@@ -88,7 +91,7 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (t : R
   unfold «第五十二条の四十七_天災その他のやむを得ない理由»; infer_instance
 
 /-- 第一項: 内閣府令で定める場合（委任事項）。 -/
-@[provision "52_47/1", term "内閣府令で定める場合" context "届出等を要しない" en "cases specified by Cabinet Office Order exempt from notification of temporary closure (specified bank agent)" status "delegated"]
+@[provision "52_47/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from notification of temporary closure (specified bank agent)" status "delegated"]
 def «第五十二条の四十七第一項の内閣府令で定める場合» (w : «第五十二条の四十七の臨時休業等の事実»)
     (t : Ref «第十六条の休止又は再開») : Prop :=
   w.«第五十二条の四十七第一項_内閣府令で定める場合に当たる» t = true
@@ -97,30 +100,50 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (t : R
     Decidable («第五十二条の四十七第一項の内閣府令で定める場合» w t) := by
   unfold «第五十二条の四十七第一項の内閣府令で定める場合»; infer_instance
 
-/-- 第一項: 特定銀行代理業者が、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理
+/-- 第一項前段: 特定銀行代理業者が、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理
 行為に係る業務を行う営業所又は事務所（当該特定銀行代理業者の営業所又は事務所）において臨時に当該業務の全部又は
-一部を休止するとき、又は臨時に休止した営業所又は事務所において当該業務の全部又は一部を再開するとき。 -/
-@[provision "52_47/1"]
-def «第五十二条の四十七第一項の場合» (w : «第五十二条の四十七の臨時休業等の事実»)
+一部を休止するとき。 -/
+@[provision "52_47/1", term "特定銀行代理業者は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理行為に係る業務を行う営業所又は事務所において臨時に当該業務の全部又は一部を休止するとき"
+    en "where a specified bank agent, except in cases specified by Cabinet Office Order, temporarily suspends all or part of the business at its office where business relating to specified bank agency acts is conducted due to a natural disaster or other unavoidable reason"]
+def «第五十二条の四十七第一項前段の場合» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «銀行法».«特定銀行代理業者» w.«to第五十二条の四十六の事実» «特定銀行代理業者» ∧
   w.«第十六条_休止又は再開をする営業所» t ∈ w.«置く営業所» «特定銀行代理業者» ∧
   unless'
     (w.«第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である»
         (w.«第十六条_休止又は再開をする営業所» t) = true ∧
-      (w.«第十六条_休止又は再開の別» t = .«臨時の休止» ∨
-        w.«第十六条_休止又は再開の別» t = .«臨時に休止した業務の再開») ∧
+      w.«第十六条_休止又は再開の別» t = .«臨時の休止» ∧
       «第五十二条の四十七_天災その他のやむを得ない理由» w t)
     («第五十二条の四十七第一項の内閣府令で定める場合» w t)
 
 instance (w : «第五十二条の四十七の臨時休業等の事実») (p : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
-    Decidable («第五十二条の四十七第一項の場合» w p t) := by
-  unfold «第五十二条の四十七第一項の場合»; infer_instance
+    Decidable («第五十二条の四十七第一項前段の場合» w p t) := by
+  unfold «第五十二条の四十七第一項前段の場合»; infer_instance
+
+/-- 第一項後段: 特定銀行代理業者が臨時に当該業務の全部又は一部を休止した営業所又は事務所（当該特定銀行代理業者の
+営業所又は事務所）において当該業務の全部又は一部を再開するときも、前段と同様とする（休止が天災その他のやむを得ない
+理由による臨時のものであり、内閣府令で定める場合でないとき。）。 -/
+@[provision "52_47/1", term "特定銀行代理業者が臨時に当該業務の全部又は一部を休止した営業所又は事務所において当該業務の全部又は一部を再開するときも、同様とする"
+    en "the same applies where a specified bank agent resumes all or part of the business at an office where it temporarily suspended all or part of the business"]
+def «第五十二条の四十七第一項後段の場合» (w : «第五十二条の四十七の臨時休業等の事実»)
+    («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
+  «銀行法».«特定銀行代理業者» w.«to第五十二条の四十六の事実» «特定銀行代理業者» ∧
+  w.«第十六条_休止又は再開をする営業所» t ∈ w.«置く営業所» «特定銀行代理業者» ∧
+  unless'
+    (w.«第五十二条の四十七_特定銀行代理行為に係る業務を行う営業所又は事務所である»
+        (w.«第十六条_休止又は再開をする営業所» t) = true ∧
+      w.«第十六条_休止又は再開の別» t = .«臨時に休止した業務の再開» ∧
+      «第五十二条の四十七_天災その他のやむを得ない理由» w t)
+    («第五十二条の四十七第一項の内閣府令で定める場合» w t)
+
+instance (w : «第五十二条の四十七の臨時休業等の事実») (p : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
+    Decidable («第五十二条の四十七第一項後段の場合» w p t) := by
+  unfold «第五十二条の四十七第一項後段の場合»; infer_instance
 
 /-! ## 第二項 免除 -/
 
 /-- 第二項: 無人の営業所又は事務所（共通の事実 `«無人である»` を問う。）。 -/
-@[provision "52_47/2", term "無人の営業所又は事務所である" paraphrase "無人の営業所又は事務所" en "is an unstaffed office"]
+@[provision "52_47/2", term "無人の営業所又は事務所" en "unstaffed office"]
 def «第五十二条の四十七_無人の営業所又は事務所» (w : «第五十二条の四十七の臨時休業等の事実»)
     (o : Ref «商法».«営業所») : Prop :=
   w.«無人である» o = true
@@ -130,7 +153,7 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (o : R
   unfold «第五十二条の四十七_無人の営業所又は事務所»; infer_instance
 
 /-- 第二項: その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "52_47/2", term "無人の営業所又は事務所において臨時にその業務の一部を休止する場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from posting and public inspection (specified bank agent)" status "delegated"]
+@[provision "52_47/2", term "その他の内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from posting and public inspection (specified bank agent)" status "delegated"]
 def «第五十二条の四十七第二項の内閣府令で定める場合» (w : «第五十二条の四十七の臨時休業等の事実»)
     (t : Ref «第十六条の休止又は再開») : Prop :=
   w.«第五十二条の四十七第二項_その他の内閣府令で定める場合に当たる» t = true
@@ -141,7 +164,8 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (t : R
 
 /-- 第二項: 特定銀行代理業者の無人の営業所又は事務所において臨時にその業務の一部を休止する場合その他の内閣府令
 で定める場合（前項の規定にかかわらず、同項の掲示及び閲覧に供する措置は、することを要しない。）。 -/
-@[provision "52_47/2"]
+@[provision "52_47/2", term "前項の規定にかかわらず、特定銀行代理業者の無人の営業所又は事務所において臨時にその業務の一部を休止する場合その他の内閣府令で定める場合については、同項の規定による掲示及び閲覧に供する措置は、することを要しない"
+    en "notwithstanding the preceding paragraph, in cases where a specified bank agent temporarily suspends part of its business at an unstaffed office or other cases specified by Cabinet Office Order, the posting and public inspection under that paragraph are not required"]
 def «第五十二条の四十七第二項_掲示及び閲覧を要しない» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   («銀行法».«特定銀行代理業者» w.«to第五十二条の四十六の事実» «特定銀行代理業者» ∧
@@ -158,11 +182,13 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (p : R
 
 /-- 第一項: 特定銀行代理業者は、直ちにその旨を、理由を付して内閣総理大臣に届け出なければならない（届出を受ける
 権限を第五十九条により行う行政機関に対して負う。）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の届出" paraphrase "理由を付して内閣総理大臣に届け出る" en "notification of temporary closure etc. by a specified bank agent"]
+@[provision "52_47/1", term "特定銀行代理業者は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理行為に係る業務を行う営業所又は事務所において臨時に当該業務の全部又は一部を休止するときは、直ちにその旨を、理由を付して内閣総理大臣に届け出る" "なければならない"
+    en "the specified bank agent must immediately notify the Prime Minister to that effect, stating the reasons"]
 def «第五十二条の四十七第一項の届出義務» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の四十七第一項の場合» w «特定銀行代理業者» t then
+  if («第五十二条の四十七第一項前段の場合» w «特定銀行代理業者» t ∨
+      «第五十二条の四十七第一項後段の場合» w «特定銀行代理業者» t) then
     some { obligor := .person «特定銀行代理業者»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第五十二条の四十七第一項の届出の受理の権限» «特定銀行代理業者»)
@@ -174,7 +200,7 @@ def «第五十二条の四十七第一項の届出義務» (w : «第五十二�
 def «第五十二条の四十七第一項の届出義務を満たす» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   ∀ d ∈ («第五十二条の四十七第一項の届出義務» w «特定銀行代理業者» t).toList,
-    (∃ f ∈ (w.«第十六条_届出の日» t).toList, d.deadline.metBy f (w.«第十六条_直ちに届け出た» t) = true) ∧
+    (∃ f ∈ (w.«第十六条_届出の日» t).toList, d.deadline.metBy f (w.«第十六条_直ちに» t f) = true) ∧
     w.«第十六条_届出に理由を付した» t = true
 
 instance (w : «第五十二条の四十七の臨時休業等の事実») (p : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
@@ -183,11 +209,13 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (p : R
 
 /-- 第一項・第二項: 特定銀行代理業者は、直ちにその旨を当該営業所又は事務所の店頭に掲示しなければならない
 （第二項の場合を除く。特定の者に対して負うものではない。）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の店頭掲示" paraphrase "当該営業所又は事務所の店頭に掲示し" en "posting of temporary closure etc. at the office of a specified bank agent"]
+@[provision "52_47/1", term "特定銀行代理業者は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理行為に係る業務を行う営業所又は事務所において臨時に当該業務の全部又は一部を休止するときは、直ちにその旨を、" "当該営業所又は事務所の店頭に掲示し"
+    en "the specified bank agent must immediately post that fact at the storefront of the office"]
 def «第五十二条の四十七第一項の掲示義務» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の四十七第一項の場合» w «特定銀行代理業者» t ∧
+  if («第五十二条の四十七第一項前段の場合» w «特定銀行代理業者» t ∨
+      «第五十二条の四十七第一項後段の場合» w «特定銀行代理業者» t) ∧
       ¬ «第五十二条の四十七第二項_掲示及び閲覧を要しない» w «特定銀行代理業者» t then
     some { obligor := .person «特定銀行代理業者», owedTo := .none, deadline := .immediately }
   else none
@@ -197,7 +225,7 @@ def «第五十二条の四十七第一項の掲示義務» (w : «第五十二�
 def «第五十二条の四十七第一項の掲示義務を満たす» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   ∀ d ∈ («第五十二条の四十七第一項の掲示義務» w «特定銀行代理業者» t).toList,
-    ∃ f ∈ (w.«第十六条_店頭に掲示した日» t).toList, d.deadline.metBy f (w.«第十六条_直ちに掲示した» t) = true
+    ∃ f ∈ (w.«第十六条_店頭に掲示した日» t).toList, d.deadline.metBy f (w.«第十六条_直ちに» t f) = true
 
 instance (w : «第五十二条の四十七の臨時休業等の事実») (p : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第五十二条の四十七第一項の掲示義務を満たす» w p t) := by
@@ -214,7 +242,7 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (t : R
   unfold «第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる閲覧に供する措置（委任事項）。 -/
-@[provision "52_47/1", term "自動公衆送信による閲覧の方法" paraphrase "内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信" en "manner of public inspection by automatic public transmission (specified bank agent)" status "delegated"]
+@[provision "52_47/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public inspection)" status "delegated"]
 def «第五十二条の四十七第一項の内閣府令で定めるところによる閲覧» (w : «第五十二条の四十七の臨時休業等の事実»)
     (t : Ref «第十六条の休止又は再開») : Prop :=
   w.«第五十二条の四十七_閲覧が内閣府令で定めるところによる» t = true
@@ -226,11 +254,13 @@ instance (w : «第五十二条の四十七の臨時休業等の事実») (t : R
 /-- 第一項・第二項: 特定銀行代理業者は、事業の規模が著しく小さい場合その他の内閣府令で定める場合を除き、直ちに、
 内閣府令で定めるところにより、その旨を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければ
 ならない（第二項の場合を除く。特定の者に対して負うものではない。）。 -/
-@[provision "52_47/1", term "特定銀行代理業者の臨時休業等の自動公衆送信による閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "public inspection by automatic public transmission of temporary closure (specified bank agent)"]
+@[provision "52_47/1", term "特定銀行代理業者は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその特定銀行代理行為に係る業務を行う営業所又は事務所において臨時に当該業務の全部又は一部を休止するときは、直ちにその旨を、" "かつ、その事業の規模が著しく小さい場合その他の内閣府令で定める場合を除き、内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない"
+    en "and, except where the scale of business is extremely small or in other cases specified by Cabinet Office Order, the specified bank agent must immediately make that fact available for public inspection by automatic public transmission, as specified by Cabinet Office Order"]
 def «第五十二条の四十七第一項の閲覧義務» (w : «第五十二条の四十七の臨時休業等の事実»)
     («特定銀行代理業者» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の四十七第一項の場合» w «特定銀行代理業者» t ∧
+  if («第五十二条の四十七第一項前段の場合» w «特定銀行代理業者» t ∨
+      «第五十二条の四十七第一項後段の場合» w «特定銀行代理業者» t) ∧
       ¬ «第五十二条の四十七第一項_事業の規模が著しく小さい場合その他の内閣府令で定める場合» w t ∧
       ¬ «第五十二条の四十七第二項_掲示及び閲覧を要しない» w «特定銀行代理業者» t then
     some { obligor := .person «特定銀行代理業者», owedTo := .none, deadline := .immediately }

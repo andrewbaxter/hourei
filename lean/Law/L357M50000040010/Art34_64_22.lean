@@ -30,12 +30,13 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 structure «第三十四条の六十四の二十二の事実» where
   /-- 法第五十二条の六十一の十七第二項の規定によるその者についての公告を官報によつてしたか。 -/
   «第三十四条の六十四の二十二_公告を官報によつてした» : Ref «民法».«人» → Bool
-attribute [provision "34_64_22/1", term "官報によるものとする" context "公告の方法"
+attribute [provision "34_64_22/1", term "官報による"
     en "the public notice was given in the Official Gazette"]
   «銀行法施行規則».«第三十四条の六十四の二十二の事実».«第三十四条の六十四の二十二_公告を官報によつてした»
 
 /-- 第一項: 法第五十二条の六十一の十七第二項の規定による公告は、官報によるものとする。 -/
-@[provision "34_64_22/1", term "官報による" en "is given in the Official Gazette",
+@[provision "34_64_22/1", term "法第五十二条の六十一の十七第二項の規定による公告は、官報によるものとする"
+    en "public notice under Article 52-61-17(2) of the Act is to be given in the Official Gazette",
     defines «銀行法».«第五十二条の六十一の十七第二項_内閣府令で定めるところによる公告»]
 def «第三十四条の六十四の二十二_官報による公告» (w : «第三十四条の六十四の二十二の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=

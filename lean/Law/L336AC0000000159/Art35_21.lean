@@ -44,7 +44,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 会員が認定割賦販売協会にした一の提供の請求。 -/
-@[provision "35_21/1", entity]
+@[provision "35_21/1", term "提供の請求" en "request for provision", entity]
 structure «第三十五条の二十一の提供の請求» where
   deriving Repr, DecidableEq
 
@@ -65,10 +65,12 @@ structure «第三十五条の二十一の事実» extends «第三十五条の�
   «第三十五条の二十一_正当な理由がある» : Ref «第三十五条の二十一の提供の請求» → Bool
   /-- その請求について、協会が当該情報を提供したか。 -/
   «第三十五条の二十一_情報を提供した» : Ref «第三十五条の二十一の提供の請求» → Bool
-attribute [provision "35_21/1", term "提供の請求をした者" paraphrase "提供の請求" en "person who requested the provision"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_請求をした者»
-attribute [provision "35_21/1", term "前条に規定する情報" en "information under the preceding Article"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_請求に係る情報»
-attribute [provision "35_21/1", term "その情報を保有している" paraphrase "その保有する前条に規定する情報" en "the association holds the information"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_協会が保有している»
-attribute [provision "35_21/1", term "当該情報を提供した" actor "認定割賦販売協会" paraphrase "当該情報を提供しなければならない" en "the association has provided the information"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_情報を提供した»
+attribute [provision "35_21/1", term "会員である包括信用購入あつせん業者、個別信用購入あつせん業者又はクレジットカード番号等取扱契約締結事業者から" en "from a member comprehensive credit purchase intermediary, individual credit purchase intermediary or credit card number handling contract concluding business operator (the person who made the request)"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_請求をした者»
+attribute [provision "35_21/1", term "認定割賦販売協会" en "certified installment sales association (to which the request was made)"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_請求を受けた協会»
+attribute [provision "35_21/1", term "当該情報" en "the information (requested)"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_請求に係る情報»
+attribute [provision "35_21/1", term "保有する" en "hold (whether the association holds the information)"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_協会が保有している»
+attribute [provision "35_21/1", term "正当な理由がある" en "there are justifiable grounds (for not providing it)" status "open"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_正当な理由がある»
+attribute [provision "35_21/1", term "提供し" actor "認定割賦販売協会" en "provide (whether the association has provided the information)"] «割賦販売法».«第三十五条の二十一の事実».«第三十五条の二十一_情報を提供した»
 
 namespace «第三十五条の二十一»
 
@@ -77,7 +79,8 @@ namespace «第三十五条の二十一»
 /-- 第一項: 前条に規定する情報である（前条第一項の関係販売業者等に係る経済産業省令で定める情報、又は前条第二項の
 その情報を取得した者がクレジットカード番号等取扱契約を締結した関係販売業者等に係る経済産業省令で定める情報）。
 第一項の関係販売業者等は、その協会の会員との契約で判断する。 -/
-@[provision "35_21/1"]
+@[provision "35_21/1", term "前条に規定する情報"
+    en "information prescribed in the preceding Article"]
 def «前条に規定する情報» (w : «第三十五条の二十一の事実») («認定割賦販売協会» : Ref «民法».«人»)
     («情報» : Ref «第三十五条の二十の情報») : Prop :=
   («第三十五条の二十».«情報に係る者が関係販売業者等である» w.«to第三十五条の二十の事実» «認定割賦販売協会» «情報» ∧
@@ -92,11 +95,12 @@ instance (w : «第三十五条の二十一の事実») (a : Ref «民法».«�
 
 /-- 第一項: その者が、その協会の会員である包括信用購入あつせん業者、個別信用購入あつせん業者又はクレジットカード
 番号等取扱契約締結事業者である。 -/
-@[provision "35_21/1"]
+@[provision "35_21/1", term "会員である包括信用購入あつせん業者、個別信用購入あつせん業者又はクレジットカード番号等取扱契約締結事業者"
+    en "comprehensive credit purchase intermediary, individual credit purchase intermediary or credit card number handling contract concluding business operator that is a member"]
 def «請求をすることができる会員» (w : «第三十五条の二十一の事実») («認定割賦販売協会» «会員» : Ref «民法».«人») :
     Prop :=
   «割賦販売法».«会員» w.«to認定割賦販売協会の事実» «認定割賦販売協会» «会員» ∧
-    («第三十五条の十八».«包括信用購入あつせん業者である» w.«to割賦販売業者等の事実» «会員» ∨
+    («割賦販売法».«包括信用購入あつせん業者» w.«to割賦販売業者等の事実».«to包括信用購入あつせん業者の事実» «会員» ∨
       «個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «会員» ∨
       «クレジットカード番号等取扱契約締結事業者» w.«to第三十五条の十七の二の事実» «会員»)
 
@@ -104,8 +108,8 @@ instance (w : «第三十五条の二十一の事実») (a m : Ref «民法».«
   unfold «請求をすることができる会員»; infer_instance
 
 /-- 第一項: 正当な理由がある場合（評価を要する概念）。 -/
-@[provision "35_21/1", term "正当な理由" context "認定割賦販売協会による情報提供"
-    en "justifiable grounds (provision of information by a certified installment sales association)"
+@[provision "35_21/1", term "正当な理由がある場合"
+    en "where there are justifiable grounds (for not providing the information)"
     status "open"]
 def «正当な理由» (w : «第三十五条の二十一の事実») («請求» : Ref «第三十五条の二十一の提供の請求») : Prop :=
   w.«第三十五条の二十一_正当な理由がある» «請求» = true
@@ -114,7 +118,8 @@ instance (w : «第三十五条の二十一の事実») (r : Ref «第三十五�
   unfold «正当な理由»; infer_instance
 
 /-- 第一項: その協会がその会員から、その保有する前条に規定する情報について提供の請求を受けた。 -/
-@[provision "35_21/1"]
+@[provision "35_21/1", term "その保有する前条に規定する情報について会員である包括信用購入あつせん業者、個別信用購入あつせん業者又はクレジットカード番号等取扱契約締結事業者から提供の請求があつた"
+    en "a member comprehensive credit purchase intermediary, individual credit purchase intermediary or credit card number handling contract concluding business operator has requested the provision of information prescribed in the preceding Article held by the association"]
 def «保有する前条に規定する情報について提供の請求があつた» (w : «第三十五条の二十一の事実»)
     («認定割賦販売協会» «会員» : Ref «民法».«人») («請求» : Ref «第三十五条の二十一の提供の請求») : Prop :=
   w.«第三十五条の二十一_請求を受けた協会» «請求» = «認定割賦販売協会» ∧
@@ -129,8 +134,8 @@ instance (w : «第三十五条の二十一の事実») (a m : Ref «民法».«
 /-- 第一項: 認定割賦販売協会は、その保有する前条に規定する情報について会員である包括信用購入あつせん業者、個別信用
 購入あつせん業者又はクレジットカード番号等取扱契約締結事業者から提供の請求があつたときは、正当な理由がある場合を
 除き、当該情報を提供しなければならない（期限の定めはない。協会が請求をした会員に対して負う。）。 -/
-@[provision "35_21/1", term "当該情報を提供しなければならない" context "認定割賦販売協会による情報提供"
-    en "duty of a certified installment sales association to provide information on request"]
+@[provision "35_21/1", term "認定割賦販売協会は、その保有する前条に規定する情報について会員である包括信用購入あつせん業者、個別信用購入あつせん業者又はクレジットカード番号等取扱契約締結事業者から提供の請求があつたときは、正当な理由がある場合を除き、当該情報を提供しなければならない"
+    en "when a member comprehensive credit purchase intermediary, individual credit purchase intermediary or credit card number handling contract concluding business operator requests the provision of information prescribed in the preceding Article held by a certified installment sales association, the association shall provide the information unless there are justifiable grounds"]
 def «提供の義務» (w : «第三十五条の二十一の事実») («認定割賦販売協会» «会員» : Ref «民法».«人»)
     («請求» : Ref «第三十五条の二十一の提供の請求») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«認定割賦販売協会» w.«to認定割賦販売協会の事実» «認定割賦販売協会» ∧

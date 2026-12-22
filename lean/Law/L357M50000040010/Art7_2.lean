@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L356AC0000000059.Art7_2
 
 /-! # 銀行法施行規則 第七条の二（心身の故障のため職務を適正に執行することができない者）
 
@@ -32,11 +33,16 @@ structure «第七条の二_取締役等の精神の機能に関する事実» w
   «第七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
 
+attribute [provision "7_2/1",
+  term "精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない"
+    en "unable, due to a mental disorder, to properly carry out the cognition, judgment and communication necessary to properly execute the duties"]
+  «第七条の二_取締役等の精神の機能に関する事実».«第七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
+
 /-- 第七条の二: 法第七条の二第二項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に執行
 するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "7_2/1",
-  term "法第七条の二第二項第一号に規定する内閣府令で定める者"
-    en "person specified by Cabinet Office Ordinance under Article 7-2(2)(i) of the Act",
+  term "法第七条の二第二項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
+    en "the person specified by Cabinet Office Ordinance under Article 7-2(2)(i) of the Act is a person who is unable, due to a mental disorder, to properly carry out the cognition, judgment and communication necessary to properly execute the duties",
     defines «銀行法».«第二項第一号_心身の故障のため職務を適正に執行できない者»]
 def «第七条の二_心身の故障のため職務を適正に執行することができない者»
     (w : «第七条の二_取締役等の精神の機能に関する事実») («取締役等» : Ref «民法».«人») : Prop :=

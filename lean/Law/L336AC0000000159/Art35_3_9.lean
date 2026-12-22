@@ -49,7 +49,7 @@ import Law.L336AC0000000159.Art35_3_11
 * 「申込みを受けたとき」「締結したとき」から遅滞なく（`.withoutDelay`）。義務は個別信用購入あつせん業者が申込みを
   した者（第一項）又は購入者等（第三項）に対して負う。
 * 第三十五条の三の六十: 同条第二項（第三章の規定）と第三項（本条を掲げる。）の適用除外に当たる受領契約には、
-  第一項・第三項の義務は生じない。両項に共通する場合 `«個別信用購入あつせん業者との受領契約»` を、第三十五条の
+  第一項・第三項の義務は生じない。両項の要件（`«第一項の申込みを受けたとき»`・`«第三項の締結したとき»`）を、第三十五条の
   三の五の `«第三十五条の三の六十第二項の適用除外に当たる»`・`«第三十五条の三の六十第三項の適用除外に当たる»`
   に当たらないことで限定する（条件を先に置く。）。
 -/
@@ -71,10 +71,10 @@ namespace «第三十五条の三の九»
 /-! ## 記載事項 -/
 
 /-- 第二項: 第一項の書面の記載事項（一の書面に記載した事項の記録。人を含まない。）。 -/
-@[provision "35_3_9/2"]
+@[provision "35_3_9/2", term "次の事項" en "the following matters (record of those stated in the document)"]
 structure «第二項の記載» where
   /-- 第一号: 前条第一号から第七号までの事項。 -/
-  «前条第一号から第七号までの事項» : «第三十五条の三の八第一号から第七号までの事項の記載»
+  «前条第一号から第七号までの事項» : «第三十五条の三の八の記載»
   /-- 第二号: 当該契約の申込みの撤回又は当該契約の解除に関する事項を記載したか。 -/
   «申込みの撤回又は契約の解除に関する事項» : Bool
   /-- 第二号括弧書: 第三十五条の三の十第一項から第三項まで、第五項から第七項まで及び第九項から第十四項までの
@@ -88,16 +88,18 @@ structure «第二項の記載» where
   /-- 第四号: 経済産業省令・内閣府令で定める事項を記載したか（委任事項）。 -/
   «第二項第四号の府令で定める事項» : Bool
   deriving Repr, DecidableEq
-attribute [provision "35_3_9/2/2", term "当該契約の申込みの撤回又は当該契約の解除に関する事項を記載した" paraphrase "当該契約の申込みの撤回又は当該契約の解除に関する事項" en "has stated matters concerning withdrawal of the application or cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«申込みの撤回又は契約の解除に関する事項»
-attribute [provision "35_3_9/2/2", term "第三十五条の三の十第一項から第三項まで、第五項から第七項まで及び第九項から第十四項までの規定に関する事項を記載した" paraphrase "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項" en "has stated matters concerning Article 35-3-10, paragraphs 1 to 3, 5 to 7 and 9 to 14"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十の規定に関する事項»
-attribute [provision "35_3_9/2/2", term "第三十五条の三の十一第一項から第五項まで、第七項から第九項まで及び第十一項から第十四項までの規定に関する事項を記載した" paraphrase "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項" en "has stated matters concerning Article 35-3-11, paragraphs 1 to 5, 7 to 9 and 11 to 14"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十一の規定に関する事項»
-attribute [provision "35_3_9/2/3", term "第三十五条の三の五第一項の規定による調査の対象となるべき事項を記載した" paraphrase "第三十五条の三の五第一項の規定による調査の対象となるべき事項" en "has stated the matters to be covered by the investigation under Article 35-3-5(1)"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«調査の対象となるべき事項»
+attribute [provision "35_3_9/2/1", term "前条第一号から第七号までの事項" en "the matters in items 1 to 7 of the preceding Article"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«前条第一号から第七号までの事項»
+attribute [provision "35_3_9/2/2", term "当該契約の申込みの撤回又は当該契約の解除に関する事項" en "matters concerning withdrawal of the application for the contract or cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«申込みの撤回又は契約の解除に関する事項»
+attribute [provision "35_3_9/2/2", term "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項" en "matters concerning the provisions of paragraphs 1 to 3, 5 to 7 and 9 to 14 of that Article (Art. 35-3-10)"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十の規定に関する事項»
+attribute [provision "35_3_9/2/2", term "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項" en "matters concerning the provisions of paragraphs 1 to 5, 7 to 9 and 11 to 14 of that Article (Art. 35-3-11)"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第三十五条の三の十一の規定に関する事項»
+attribute [provision "35_3_9/2/3", term "調査の対象となるべき事項" en "matters to be covered by the investigation"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«調査の対象となるべき事項»
+attribute [provision "35_3_9/2/4", term "前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding three items, matters specified by ordinance"] «割賦販売法».«第三十五条の三の九».«第二項の記載».«第二項第四号の府令で定める事項»
 
 /-- 第四項: 第三項の書面の記載事項（一の書面に記載した事項の記録。人を含まない。）。 -/
-@[provision "35_3_9/4"]
+@[provision "35_3_9/4", term "次の事項" en "the following matters (record of those stated in the document)"]
 structure «第四項の記載» where
   /-- 第一号: 前条第一号から第七号までの事項。 -/
-  «前条第一号から第七号までの事項» : «第三十五条の三の八第一号から第七号までの事項の記載»
+  «前条第一号から第七号までの事項» : «第三十五条の三の八の記載»
   /-- 第二号: 当該契約の解除に関する事項を記載したか。 -/
   «契約の解除に関する事項» : Bool
   /-- 第二号括弧書: 第三十五条の三の十第一項から第三項まで、第五項から第七項まで及び第九項から第十四項までの
@@ -111,17 +113,19 @@ structure «第四項の記載» where
   /-- 第四号: 経済産業省令・内閣府令で定める事項を記載したか（委任事項）。 -/
   «第四項第四号の府令で定める事項» : Bool
   deriving Repr, DecidableEq
-attribute [provision "35_3_9/4/2", term "当該契約の解除に関する事項を記載した" paraphrase "当該契約の解除に関する事項" en "has stated matters concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«契約の解除に関する事項»
-attribute [provision "35_3_9/4/2", term "第三十五条の三の十の規定に関する事項のうち契約の解除に関する事項を記載した" paraphrase "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "has stated the matters concerning cancellation among those under Article 35-3-10"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十の規定に関する事項のうち契約の解除に関する事項»
-attribute [provision "35_3_9/4/2", term "第三十五条の三の十一の規定に関する事項のうち契約の解除に関する事項を記載した" paraphrase "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "has stated the matters concerning cancellation among those under Article 35-3-11"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十一の規定に関する事項のうち契約の解除に関する事項»
-attribute [provision "35_3_9/4/3", term "第三十五条の三の五第一項の規定による調査の結果に関する事項を記載した" paraphrase "第三十五条の三の五第一項の規定による調査の結果に関する事項" en "has stated matters concerning the results of the investigation under Article 35-3-5(1)"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«調査の結果に関する事項»
+attribute [provision "35_3_9/4/1", term "前条第一号から第七号までの事項" en "the matters in items 1 to 7 of the preceding Article"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«前条第一号から第七号までの事項»
+attribute [provision "35_3_9/4/2", term "当該契約の解除に関する事項" en "matters concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«契約の解除に関する事項»
+attribute [provision "35_3_9/4/2", term "同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "among matters concerning paragraphs 1 to 3, 5 to 7 and 9 to 14 of that Article (Art. 35-3-10), those concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十の規定に関する事項のうち契約の解除に関する事項»
+attribute [provision "35_3_9/4/2", term "同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項のうち契約の解除に関する事項" en "among matters concerning paragraphs 1 to 5, 7 to 9 and 11 to 14 of that Article (Art. 35-3-11), those concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第三十五条の三の十一の規定に関する事項のうち契約の解除に関する事項»
+attribute [provision "35_3_9/4/3", term "調査の結果に関する事項" en "matters concerning the results of the investigation"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«調査の結果に関する事項»
+attribute [provision "35_3_9/4/4", term "前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding three items, matters specified by ordinance"] «割賦販売法».«第三十五条の三の九».«第四項の記載».«第四項第四号の府令で定める事項»
 
 end «第三十五条の三の九»
 
 /-! ## 状況 -/
 
 /-- 第三十五条の三の九の判断に必要な事実（第三十五条の三の八の事実を拡張する。）。 -/
-@[provision "35_3_9/1", situation]
+@[provision "35_3_9", situation]
 structure «第三十五条の三の九の事実» extends «第三十五条の三の八の事実» where
   /-- 第一項: 個別信用購入あつせん業者がその受領契約の申込みを受けた日（受けていなければ none）。 -/
   «第三十五条の三の九_受領契約の申込みを受けた日» : Ref «個別信用購入あつせん関係受領契約» → Option Date
@@ -135,37 +139,20 @@ structure «第三十五条の三の九の事実» extends «第三十五条の�
     Ref «個別信用購入あつせん関係受領契約» → List (Ref «第二十九条の二の書面»)
   /-- 第四項: その書面（第三項の書面）に記載した事項。 -/
   «第三十五条の三の九_第三項の書面に記載した事項» : Ref «第二十九条の二の書面» → «第三十五条の三の九».«第四項の記載»
-attribute [provision "35_3_9/1", term "受領契約の申込みを受けた日" paraphrase "個別信用購入あつせん関係受領契約の申込みを受けたとき" en "date on which the application for the receipt contract was received"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_受領契約の申込みを受けた日»
-attribute [provision "35_3_9/1", term "次項各号の事項を記載した書面" context "第三十五条の三の九第一項" paraphrase "書面を当該申込みをした者に交付しなければならない" en "document delivered under paragraph 1"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第一項の交付した書面»
-attribute [provision "35_3_9/3", term "次項各号の事項を記載した書面" context "第三十五条の三の九第三項" paraphrase "書面を購入者又は役務の提供を受ける者に交付しなければならない" en "document delivered under paragraph 3"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第三項の交付した書面»
+attribute [provision "35_3_9/1", term "個別信用購入あつせん関係受領契約の申込みを受け" en "received the application for the receipt contract (date)"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_受領契約の申込みを受けた日»
+attribute [provision "35_3_9/2", term "記載する" en "state (what the document states)"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第一項の書面に記載した事項»
+attribute [provision "35_3_9/4", term "記載する" en "state (what the document states)"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第三項の書面に記載した事項»
+attribute [provision "35_3_9/1", term "次項各号の事項を記載した書面" en "document delivered under paragraph 1"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第一項の交付した書面»
+attribute [provision "35_3_9/3", term "次項各号の事項を記載した書面" en "document delivered under paragraph 3"] «割賦販売法».«第三十五条の三の九の事実».«第三十五条の三の九_第三項の交付した書面»
 
 namespace «第三十五条の三の九»
-
-/-- 当該個別信用購入あつせん関係受領契約に係る販売契約等（取引）。 -/
-@[provision "35_3_9/1"]
-def «販売契約等» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Ref «取引» :=
-  «受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c
-
-/-- 個別信用購入あつせん業者との個別信用購入あつせん関係受領契約である（第一項・第三項。第三十五条の三の
-六十第二項・第三項の適用除外に当たるものを除く。）。業者は受領契約の個別信用購入あつせん業者である。 -/
-@[provision "35_3_9/1"]
-def «個別信用購入あつせん業者との受領契約» (w : «第三十五条の三の九の事実»)
-    («個別信用購入あつせん業者» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  ¬ «第三十五条の三の六十第二項の適用除外に当たる» w.«to特定契約の事実» («販売契約等» w c) ∧
-  ¬ «第三十五条の三の六十第三項の適用除外に当たる» w.«to特定契約の事実» («販売契約等» w c) ∧
-  «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
-  «個別信用購入あつせん関係受領契約である» w.«to個別信用購入あつせん関係受領契約の事実» c
-
-instance (w : «第三十五条の三の九の事実») (p : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («個別信用購入あつせん業者との受領契約» w p c) := by
-  unfold «個別信用購入あつせん業者との受領契約»; infer_instance
 
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等以外の
 場所においてその申込みを受けた個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約
 （第三十五条の三の十第一項第一号と同じ場合）。 -/
-@[provision "35_3_9/1/1"]
+@[provision "35_3_9/1/1", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が特定商取引に関する法律第二条第一項第一号に規定する営業所等（以下「営業所等」という。）以外の場所においてその申込みを受けた個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "sales or service contracts whose application the seller or service provider received at a place other than its business office etc."]
 def «第一項第一号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第三十五条の三の十».«第一号» w.«to申込みの撤回等の事実» c
 
@@ -175,7 +162,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第一項第二号: 営業所等において個別信用購入あつせん関係特定顧客からその申込みを受けた個別信用購入あつせん
 関係販売契約又は個別信用購入あつせん関係役務提供契約（第三十五条の三の十第一項第二号と同じ場合）。 -/
-@[provision "35_3_9/1/2"]
+@[provision "35_3_9/1/2", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等において、営業所等以外の場所において呼び止めて営業所等に同行させた者その他特定商取引に関する法律第二条第一項第二号に規定する政令で定める方法により誘引した者（以下「個別信用購入あつせん関係特定顧客」という。）からその申込みを受けた個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "sales or service contracts whose application the seller or service provider received at its business office etc. from a specified customer (one stopped elsewhere and taken there, or otherwise lured by a method specified by Cabinet Order)"]
 def «第一項第二号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第三十五条の三の十».«第二号» w.«to申込みの撤回等の事実» c
 
@@ -186,7 +173,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-- 第一項第三号: 電話勧誘により、個別信用購入あつせん関係電話勧誘顧客からその申込みを郵便等により受けた
 個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約（第三十五条の三の十第一項第三号と
 同じ場合）。 -/
-@[provision "35_3_9/1/3"]
+@[provision "35_3_9/1/3", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が、電話をかけ又は特定商取引に関する法律第二条第三項に規定する政令で定める方法により電話をかけさせ、その電話において行う個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約の締結についての勧誘により、その相手方（以下「個別信用購入あつせん関係電話勧誘顧客」という。）からその申込みを同条第二項に規定する郵便等（以下「郵便等」という。）により受けた当該個別信用購入あつせん関係販売契約又は当該個別信用購入あつせん関係役務提供契約" en "sales or service contracts whose application the seller or service provider received by mail etc. from a telephone-solicited customer"]
 def «第一項第三号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第三十五条の三の十».«第三号» w.«to申込みの撤回等の事実» c
 
@@ -196,17 +183,17 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第一項第四号・第三項第四号: 特定連鎖販売個人契約等であつて個別信用購入あつせん関係販売契約又は個別信用
 購入あつせん関係役務提供契約に該当するもの。 -/
-@[provision "35_3_9/1/4"]
+@[provision "35_3_9/1/4", term "特定連鎖販売個人契約、特定継続的役務提供等契約又は業務提供誘引販売個人契約（以下「特定連鎖販売個人契約等」という。）であつて個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に該当するもの" en "specified chain-sales individual contracts, specified continuous service contracts or business-opportunity sales individual contracts that are individual-credit sales or service contracts"]
 def «第一項第四号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «特定連鎖販売個人契約等» w.«to特定契約の事実» («販売契約等» w c) ∧
-  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («販売契約等» w c)
+  «特定連鎖販売個人契約等» w.«to特定契約の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Decidable («第一項第四号» w c) := by
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項: 次に掲げる（第一号〜第四号のいずれかの）販売契約等。 -/
-@[provision "35_3_9/1"]
+@[provision "35_3_9/1", term "次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "the individual-credit sales or service contracts listed below"]
 def «第一項各号に掲げる契約» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
   «第一項第一号» w c ∨ «第一項第二号» w c ∨ «第一項第三号» w c ∨ «第一項第四号» w c
@@ -218,11 +205,15 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-! ## 第二項 -/
 
 /-- 第二項第一号: 前条第一号から第七号までの事項。 -/
-@[provision "35_3_9/2/1"]
+@[provision "35_3_9/2/1", term "前条第一号から第七号までの事項" en "the matters in items 1 to 7 of the preceding Article"]
 def «第二項第一号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第二項の記載») : Prop :=
-  «第三十五条の三の八第一号から第七号までの事項» w.«to第三十五条の三の八の事実» («販売契約等» w c)
-    k.«前条第一号から第七号までの事項»
+  let w₈ := w.«to第三十五条の三の八の事実»
+  let t := «受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c
+  let k₁ := k.«前条第一号から第七号までの事項»
+  «第三十五条の三の八第一号» k₁ ∧ «第三十五条の三の八第二号» w₈ t k₁ ∧ «第三十五条の三の八第三号» w₈ t k₁ ∧
+  «第三十五条の三の八第四号» w₈ t k₁ ∧ «第三十五条の三の八第五号» w₈ t k₁ ∧ «第三十五条の三の八第六号» w₈ t k₁ ∧
+  «第三十五条の三の八第七号» w₈ t k₁
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») (k : «第二項の記載») :
     Decidable («第二項第一号» w c k) := by
@@ -231,7 +222,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-- 第二項第二号: 当該契約の申込みの撤回又は当該契約の解除に関する事項（購入者等が次条第一項第一号から第三号
 までに定める契約の申込みをした者である場合には同条の規定に関する事項を、第三十五条の三の十一第一項に規定する
 契約の申込みをした者である場合には同条の規定に関する事項を含む。）。 -/
-@[provision "35_3_9/2/2"]
+@[provision "35_3_9/2/2", term "当該契約の申込みの撤回又は当該契約の解除に関する事項（購入者又は役務の提供を受ける者が次条第一項第一号から第三号までに定める契約の申込みをした者である場合には同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項を含み、購入者又は役務の提供を受ける者が第三十五条の三の十一第一項に規定する契約の申込みをした者である場合には同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項を含む。）" en "matters concerning withdrawal of the application or cancellation of the contract (including, where the purchaser or service recipient applied for a contract under the next Article (1)(i)-(iii) or Art. 35-3-11(1), matters concerning the listed paragraphs of those Articles)"]
 def «第二項第二号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第二項の記載») : Prop :=
   k.«申込みの撤回又は契約の解除に関する事項» = true ∧
@@ -248,10 +239,10 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第二項第三号: 第三十五条の三の五第一項の規定による調査の対象となるべき事項（同項の調査が行われる特定契約
 に係る個別信用購入あつせん関係販売契約等であるとき）。 -/
-@[provision "35_3_9/2/3"]
+@[provision "35_3_9/2/3", term "第三十五条の三の五第一項の規定による調査の対象となるべき事項" en "matters to be covered by the investigation under Article 35-3-5(1)"]
 def «第二項第三号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第二項の記載») : Prop :=
-  «特定契約に係る個別信用購入あつせん関係販売契約等» w.«to特定契約の事実» («販売契約等» w c) →
+  «特定契約に係る個別信用購入あつせん関係販売契約等» w.«to特定契約の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) →
   k.«調査の対象となるべき事項» = true
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») (k : «第二項の記載») :
@@ -259,7 +250,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
   unfold «第二項第三号»; infer_instance
 
 /-- 第二項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "35_3_9/2/4", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の九第二項第四号" en "matters specified by ordinance (Art. 35-3-9(2)(iv))" status "delegated"]
+@[provision "35_3_9/2/4", term "前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding three items, matters specified by ordinance (Art. 35-3-9(2)(iv))" status "delegated"]
 def «第二項第四号» (k : «第二項の記載») : Prop :=
   k.«第二項第四号の府令で定める事項» = true
 
@@ -267,7 +258,7 @@ instance (k : «第二項の記載») : Decidable («第二項第四号» k) := 
   unfold «第二項第四号»; infer_instance
 
 /-- 第二項: 前項の書面に記載すべき次の事項（第一号から第四号まで）を記載した。 -/
-@[provision "35_3_9/2"]
+@[provision "35_3_9/2", term "前項の書面には、次の事項を記載するものとする" en "the document under the preceding paragraph shall state the following matters"]
 def «第二項各号の事項» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第二項の記載») : Prop :=
   «第二項第一号» w c k ∧ «第二項第二号» w c k ∧ «第二項第三号» w c k ∧ «第二項第四号» k
@@ -279,7 +270,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "35_3_9/1", term "経済産業省令・内閣府令で定めるところ" context "第三十五条の三の九第一項" en "manner specified by ordinance (Art. 35-3-9(1))" status "delegated"]
+@[provision "35_3_9/1", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Art. 35-3-9(1))" status "delegated"]
 def «第一項の府令で定めるところによる» (w : «第二十九条の二の書面の事実») (b : Ref «第二十九条の二の書面») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» b = true
 
@@ -289,12 +280,15 @@ instance (w : «第二十九条の二の書面の事実») (b : Ref «第二十�
 
 /-- 第一項: 個別信用購入あつせん業者が、次に掲げる販売契約等に係る個別信用購入あつせん関係受領契約の申込みを
 受けたとき（申込みをした者は販売契約等の購入者等である。）。 -/
-@[provision "35_3_9/1"]
+@[provision "35_3_9/1", term "個別信用購入あつせん業者は、次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の申込みを受けたとき" en "when an individual credit purchase intermediary has received an application for a receipt contract relating to a sales or service contract listed below"]
 def «第一項の申込みを受けたとき» (w : «第三十五条の三の九の事実»)
     («個別信用購入あつせん業者» «申込みをした者» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
-  «個別信用購入あつせん業者との受領契約» w «個別信用購入あつせん業者» c ∧
-  w.«購入者等» («販売契約等» w c) = «申込みをした者» ∧
+  ¬ «割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  ¬ «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
+  «個別信用購入あつせん関係受領契約である» w.«to個別信用購入あつせん関係受領契約の事実» c ∧
+  w.«購入者等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = «申込みをした者» ∧
   (w.«第三十五条の三の九_受領契約の申込みを受けた日» c).isSome ∧
   «第一項各号に掲げる契約» w c
 
@@ -306,7 +300,7 @@ instance (w : «第三十五条の三の九の事実») (p q : Ref «民法».«
 役務提供契約に係る個別信用購入あつせん関係受領契約の申込みを受けたときは、遅滞なく、経済産業省令・内閣府令で
 定めるところにより、当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付しなければならない
 （業者が申込みをした者に対して負う。）。 -/
-@[provision "35_3_9/1", term "個別信用購入あつせん業者による申込みの内容を記載した書面の交付" paraphrase "当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付しなければならない" en "delivery of a document upon application by an individual credit purchase intermediary"]
+@[provision "35_3_9/1", term "個別信用購入あつせん業者は、次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の申込みを受けたときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付しなければならない" en "an individual credit purchase intermediary that has received such an application must, without delay and as specified by ordinance, deliver to the applicant a document stating the matters in the items of the next paragraph concerning the contract"]
 def «第一項の義務» (w : «第三十五条の三の九の事実») («個別信用購入あつせん業者» «申込みをした者» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の申込みを受けたとき» w «個別信用購入あつせん業者» «申込みをした者» c then
@@ -315,7 +309,7 @@ def «第一項の義務» (w : «第三十五条の三の九の事実») («個
   else none
 
 /-- 第一項の義務が生じたときは、遅滞なく、府令で定めるところにより、次項各号の事項を記載した書面を交付した。 -/
-@[provision "35_3_9/1"]
+@[provision "35_3_9/1", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次項各号の事項を記載した書面を当該申込みをした者に交付し" en "delivered to the applicant, without delay and as specified by ordinance, a document stating the matters in the items of the next paragraph concerning the contract"]
 def «第一項の義務を履行した» (w : «第三十五条の三の九の事実») («個別信用購入あつせん業者» «申込みをした者» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∀ d ∈ («第一項の義務» w «個別信用購入あつせん業者» «申込みをした者» c).toList,
@@ -330,28 +324,19 @@ instance (w : «第三十五条の三の九の事実») (p q : Ref «民法».«
 
 /-! ## 第三項各号 -/
 
-/-- 販売契約等の申込みを受けた場所等が営業所等であること。 -/
-@[provision "35_3_9/3/1"]
-def «営業所等において申込みを受けた» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Prop :=
-  ∃ m, w.«販売業者等が申込みを受けた場所等» («販売契約等» w c) = some m ∧ «営業所等» m
-
-instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («営業所等において申込みを受けた» w c) := by
-  unfold «営業所等において申込みを受けた»; infer_instance
-
 /-- 第三項第一号: 個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者が営業所等以外の
 場所において締結した個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約（営業所等に
 おいて個別信用購入あつせん関係特定顧客以外の顧客から申込みを受けたものを除く。）又は営業所等以外の場所において
 その申込みを受け、営業所等において締結したもの。 -/
-@[provision "35_3_9/3/1"]
+@[provision "35_3_9/3/1", term "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者が営業所等以外の場所において締結した個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約（営業所等において個別信用購入あつせん関係特定顧客以外の顧客から申込みを受けた個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を除く。）又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者が営業所等以外の場所においてその申込みを受け、営業所等において締結した個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約" en "sales or service contracts concluded outside the business office etc. (except those applied for at the office by a non-specified customer), or applied for outside and concluded at the office"]
 def «第三項第一号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («販売契約等» w c) ∧
-  (((∃ m, w.«販売業者等が契約を締結した場所等» («販売契約等» w c) = some m ∧ «営業所等以外の場所» m) ∧
-      ¬ («営業所等において申込みを受けた» w c ∧
-        ¬ «個別信用購入あつせん関係特定顧客» (w.«販売業者等が顧客を誘引し又は勧誘した方法» («販売契約等» w c)))) ∨
-    ((∃ m, w.«販売業者等が申込みを受けた場所等» («販売契約等» w c) = some m ∧ «営業所等以外の場所» m) ∧
-      (∃ m, w.«販売業者等が契約を締結した場所等» («販売契約等» w c) = some m ∧ «営業所等» m)))
+  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  (((∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧ «営業所等以外の場所» m) ∧
+      ¬ ((∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧
+          «営業所等» m) ∧
+        ¬ «個別信用購入あつせん関係特定顧客» (w.«販売業者等が顧客を誘引し又は勧誘した方法» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)))) ∨
+    ((∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧ «営業所等以外の場所» m) ∧
+      (∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧ «営業所等» m)))
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Decidable («第三項第一号» w c) := by
@@ -359,7 +344,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第三項第二号: 営業所等において個別信用購入あつせん関係特定顧客と締結した個別信用購入あつせん関係販売契約
 又は個別信用購入あつせん関係役務提供契約（第三十五条の三の十第一項第五号と同じ場合）。 -/
-@[provision "35_3_9/3/2"]
+@[provision "35_3_9/3/2", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等において個別信用購入あつせん関係特定顧客と締結した個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "sales or service contracts concluded at the business office etc. with a specified customer"]
 def «第三項第二号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第三十五条の三の十».«第五号» w.«to申込みの撤回等の事実» c
 
@@ -369,13 +354,13 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第三項第三号: 個別信用購入あつせん関係電話勧誘顧客と郵便等により締結した販売契約等、又は同顧客から申込みを
 郵便等により受け、締結した販売契約等。 -/
-@[provision "35_3_9/3/3"]
+@[provision "35_3_9/3/3", term "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者が個別信用購入あつせん関係電話勧誘顧客と郵便等により締結した当該個別信用購入あつせん関係販売契約若しくは当該個別信用購入あつせん関係役務提供契約又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者が個別信用購入あつせん関係電話勧誘顧客から申込みを郵便等により受け、締結した当該個別信用購入あつせん関係販売契約若しくは当該個別信用購入あつせん関係役務提供契約" en "sales or service contracts concluded by mail etc. with a telephone-solicited customer, or concluded after receiving that customer's application by mail etc."]
 def «第三項第三号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («販売契約等» w c) ∧
-  «個別信用購入あつせん関係電話勧誘顧客» (w.«販売業者等が顧客を誘引し又は勧誘した方法» («販売契約等» w c)) ∧
-  ((∃ m, w.«販売業者等が契約を締結した場所等» («販売契約等» w c) = some m ∧ «郵便等» m) ∨
-    ((∃ m, w.«販売業者等が申込みを受けた場所等» («販売契約等» w c) = some m ∧ «郵便等» m) ∧
-      (w.«販売業者等が契約を締結した場所等» («販売契約等» w c)).isSome))
+  «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  «個別信用購入あつせん関係電話勧誘顧客» (w.«販売業者等が顧客を誘引し又は勧誘した方法» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)) ∧
+  ((∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧ «郵便等» m) ∨
+    ((∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = some m ∧ «郵便等» m) ∧
+      (w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)).isSome))
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Decidable («第三項第三号» w c) := by
@@ -383,7 +368,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第三項第四号: 特定連鎖販売個人契約等であつて個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係
 役務提供契約に該当するもの（第一項第四号と同じ契約）。 -/
-@[provision "35_3_9/3/4"]
+@[provision "35_3_9/3/4", term "特定連鎖販売個人契約等であつて個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に該当するもの" en "specified chain-sales individual contracts etc. that are individual-credit sales or service contracts"]
 def «第三項第四号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第一項第四号» w c
 
@@ -392,7 +377,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
   unfold «第三項第四号»; infer_instance
 
 /-- 第三項: 次に掲げる（第一号〜第四号のいずれかの）販売契約等。 -/
-@[provision "35_3_9/3"]
+@[provision "35_3_9/3", term "次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "the individual-credit sales or service contracts listed below"]
 def «第三項各号に掲げる契約» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
   «第三項第一号» w c ∨ «第三項第二号» w c ∨ «第三項第三号» w c ∨ «第三項第四号» w c
@@ -404,11 +389,15 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-! ## 第四項 -/
 
 /-- 第四項第一号: 前条第一号から第七号までの事項。 -/
-@[provision "35_3_9/4/1"]
+@[provision "35_3_9/4/1", term "前条第一号から第七号までの事項" en "the matters in items 1 to 7 of the preceding Article"]
 def «第四項第一号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第四項の記載») : Prop :=
-  «第三十五条の三の八第一号から第七号までの事項» w.«to第三十五条の三の八の事実» («販売契約等» w c)
-    k.«前条第一号から第七号までの事項»
+  let w₈ := w.«to第三十五条の三の八の事実»
+  let t := «受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c
+  let k₁ := k.«前条第一号から第七号までの事項»
+  «第三十五条の三の八第一号» k₁ ∧ «第三十五条の三の八第二号» w₈ t k₁ ∧ «第三十五条の三の八第三号» w₈ t k₁ ∧
+  «第三十五条の三の八第四号» w₈ t k₁ ∧ «第三十五条の三の八第五号» w₈ t k₁ ∧ «第三十五条の三の八第六号» w₈ t k₁ ∧
+  «第三十五条の三の八第七号» w₈ t k₁
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») (k : «第四項の記載») :
     Decidable («第四項第一号» w c k) := by
@@ -417,7 +406,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-- 第四項第二号: 当該契約の解除に関する事項（購入者等が次条第一項第四号から第六号までに定める契約の相手方で
 ある場合には同条の規定に関する事項のうち契約の解除に関する事項を、第三十五条の三の十一第一項に規定する契約の
 相手方である場合には同条の規定に関する事項のうち契約の解除に関する事項を含む。）。 -/
-@[provision "35_3_9/4/2"]
+@[provision "35_3_9/4/2", term "当該契約の解除に関する事項（購入者又は役務の提供を受ける者が次条第一項第四号から第六号までに定める契約の相手方である場合には同項から同条第三項まで、同条第五項から第七項まで及び同条第九項から第十四項までの規定に関する事項のうち契約の解除に関する事項を含み、購入者又は役務の提供を受ける者が第三十五条の三の十一第一項に規定する契約の相手方である場合には同項から同条第五項まで、同条第七項から第九項まで及び同条第十一項から第十四項までの規定に関する事項のうち契約の解除に関する事項を含む。）" en "matters concerning cancellation of the contract (including, where the purchaser or service recipient is party to a contract under the next Article (1)(iv)-(vi) or Art. 35-3-11(1), the cancellation matters among those concerning the listed paragraphs)"]
 def «第四項第二号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第四項の記載») : Prop :=
   k.«契約の解除に関する事項» = true ∧
@@ -434,10 +423,10 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 
 /-- 第四項第三号: 第三十五条の三の五第一項の規定による調査の結果に関する事項（同項の調査が行われる特定契約に
 係る個別信用購入あつせん関係販売契約等であるとき）。 -/
-@[provision "35_3_9/4/3"]
+@[provision "35_3_9/4/3", term "第三十五条の三の五第一項の規定による調査の結果に関する事項" en "matters concerning the results of the investigation under Article 35-3-5(1)"]
 def «第四項第三号» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第四項の記載») : Prop :=
-  «特定契約に係る個別信用購入あつせん関係販売契約等» w.«to特定契約の事実» («販売契約等» w c) →
+  «特定契約に係る個別信用購入あつせん関係販売契約等» w.«to特定契約の事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) →
   k.«調査の結果に関する事項» = true
 
 instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約») (k : «第四項の記載») :
@@ -445,7 +434,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
   unfold «第四項第三号»; infer_instance
 
 /-- 第四項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "35_3_9/4/4", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の九第四項第四号" en "matters specified by ordinance (Art. 35-3-9(4)(iv))" status "delegated"]
+@[provision "35_3_9/4/4", term "前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding three items, matters specified by ordinance (Art. 35-3-9(4)(iv))" status "delegated"]
 def «第四項第四号» (k : «第四項の記載») : Prop :=
   k.«第四項第四号の府令で定める事項» = true
 
@@ -453,7 +442,7 @@ instance (k : «第四項の記載») : Decidable («第四項第四号» k) := 
   unfold «第四項第四号»; infer_instance
 
 /-- 第四項: 前項の書面に記載すべき次の事項（第一号から第四号まで）を記載した。 -/
-@[provision "35_3_9/4"]
+@[provision "35_3_9/4", term "前項の書面には、次の事項を記載するものとする" en "the document under the preceding paragraph shall state the following matters"]
 def «第四項各号の事項» (w : «第三十五条の三の九の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第四項の記載») : Prop :=
   «第四項第一号» w c k ∧ «第四項第二号» w c k ∧ «第四項第三号» w c k ∧ «第四項第四号» k
@@ -465,7 +454,7 @@ instance (w : «第三十五条の三の九の事実») (c : Ref «個別信用�
 /-! ## 第三項 -/
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "35_3_9/3", term "経済産業省令・内閣府令で定めるところ" context "第三十五条の三の九第三項" en "manner specified by ordinance (Art. 35-3-9(3))" status "delegated"]
+@[provision "35_3_9/3", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Art. 35-3-9(3))" status "delegated"]
 def «第三項の府令で定めるところによる» (w : «第二十九条の二の書面の事実») (b : Ref «第二十九条の二の書面») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» b = true
 
@@ -475,11 +464,14 @@ instance (w : «第二十九条の二の書面の事実») (b : Ref «第二十�
 
 /-- 第三項: 個別信用購入あつせん業者が、次に掲げる販売契約等に係る個別信用購入あつせん関係受領契約を購入者又は
 役務の提供を受ける者（販売契約等の購入者等）と締結したとき。 -/
-@[provision "35_3_9/3"]
+@[provision "35_3_9/3", term "個別信用購入あつせん業者は、次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結したとき" en "when an individual credit purchase intermediary has concluded a receipt contract relating to a sales or service contract listed below"]
 def «第三項の締結したとき» (w : «第三十五条の三の九の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «個別信用購入あつせん業者との受領契約» w «個別信用購入あつせん業者» c ∧
-  w.«購入者等» («販売契約等» w c) = «購入者等» ∧
+  ¬ «割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  ¬ «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
+  «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
+  «個別信用購入あつせん関係受領契約である» w.«to個別信用購入あつせん関係受領契約の事実» c ∧
+  w.«購入者等» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) = «購入者等» ∧
   w.«個別信用購入あつせん関係受領契約を締結した» c = true ∧
   «第三項各号に掲げる契約» w c
 
@@ -491,7 +483,7 @@ instance (w : «第三十五条の三の九の事実») (p q : Ref «民法».«
 役務提供契約に係る個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、経済産業省令・内閣府令で定める
 ところにより、当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければ
 ならない（業者が購入者等に対して負う。）。 -/
-@[provision "35_3_9/3", term "個別信用購入あつせん業者による契約の内容を記載した書面の交付" paraphrase "当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければならない" en "delivery of a document upon conclusion by an individual credit purchase intermediary"]
+@[provision "35_3_9/3", term "個別信用購入あつせん業者は、次に掲げる個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければならない" en "an individual credit purchase intermediary that has concluded such a receipt contract must, without delay and as specified by ordinance, deliver to the purchaser or service recipient a document stating the matters in the items of the next paragraph concerning the contract"]
 def «第三項の義務» (w : «第三十五条の三の九の事実») («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三項の締結したとき» w «個別信用購入あつせん業者» «購入者等» c then
@@ -500,7 +492,7 @@ def «第三項の義務» (w : «第三十五条の三の九の事実») («個
   else none
 
 /-- 第三項の義務が生じたときは、遅滞なく、府令で定めるところにより、次項各号の事項を記載した書面を交付した。 -/
-@[provision "35_3_9/3"]
+@[provision "35_3_9/3", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次項各号の事項を記載した書面を購入者又は役務の提供を受ける者に交付し" en "delivered to the purchaser or service recipient, without delay and as specified by ordinance, a document stating the matters in the items of the next paragraph concerning the contract"]
 def «第三項の義務を履行した» (w : «第三十五条の三の九の事実») («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∀ d ∈ («第三項の義務» w «個別信用購入あつせん業者» «購入者等» c).toList,

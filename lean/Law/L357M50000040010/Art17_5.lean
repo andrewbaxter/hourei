@@ -19,7 +19,7 @@ import Law.L357M50000040010.Art17_5_2
 
 * 申請をする銀行と申請に係る会社は人（`Ref «民法».«人»`）、申請は実体（`«第十七条の五の申請»`）である。規定は
   状況、申請銀行（`«申請銀行»`）と申請を受け取る。その銀行がその申請をしようとすることは銀行と申請の間の事実、
-  申請の種類、申請に係る会社、子会社とする方法、申請書の提出、添付した各書面、審査をしたこと、第二項・第七項
+  申請の種類、申請に係る会社、株式交換により・株式交付により子会社とするか、申請書の提出、添付した各書面、審査をしたこと、第二項・第七項
   各号の判断は申請の事実とする。会社に関する書面（第一項第四号・第五号、第四項第二号、第五項第三号、第六項
   第四号・第五号）は申請と会社の間の事実（その会社に関する書面を添付したか）とする（旧符号化の
   `«第十七条の五の申請»` の記録は主体・関係者・法第十六条の二の事実を一の値に持たせ、書面は会社の番号を持つ
@@ -51,16 +51,12 @@ import Law.L357M50000040010.Art17_5_2
 * 第二号ハ・ニの（１）〜（３）は書面ごとの申請の事実とし、第二号ハ・ニの定義の中で求める。
 -/
 
--- lint: allow reference 17_5/1/6 第六号は審査の参考となるべき事項を記載した書面の添付を求めるだけで、第二項の基準の判断を用いない。
 -- lint: allow reference 17_5/6/6 第六項第六号は審査の参考となるべき事項を記載した書面の添付を求めるだけで、第七項の基準の判断を用いない。
 -- lint: allow reference 17_5/5 第五項は延長の申請書の添付書面を定める。延長の要件（法第十六条の二第十項各号のやむを得ない事情）は申請を受けた内閣総理大臣が判断する事項で、申請の場合はその前提である第六項各号の場合（«第十六条の二第六項各号の場合»）と子会社対象会社以外の外国の会社であることで判断する。
 -- lint: allow reference 17_5/7/7 第七号は法第十六条の二第九項第一号を子会社対象外国会社の定義の所在として引くだけで、その号の「引き続き子会社とすることが必要」の判断（«第十六条の二第九項第一号の場合»）とは別に、新たに子会社とすることの必要性を問う判断（status "open"）である。
--- lint: allow party 17_5/4/2 申請に係る会社が子会社対象会社以外の外国の会社であることは、提出義務を生じさせる «第十七条の五第四項の承認を受けようとする»（«子会社対象会社以外の外国の会社»）で判断している。
--- lint: allow party 17_5/2/4 第二項・第七項各号の基準は金融庁長官の判断に委ねられる見込みの評価であり、文中の子会社・会社・外国の会社等は評価の対象を述べるにとどまる。申請銀行が銀行であること、申請に係る会社の種類及び子会社とする関係は、審査義務を生じさせる «第十七条の五第一項の認可を受けようとする»・«第十七条の五第六項の認可を受けようとする» で判断している。
--- lint: allow party 17_5/7/2 第二項第四号と同じ理由による。
--- lint: allow party 17_5/7/4 第二項第四号と同じ理由による。
--- lint: allow party 17_5/7/6 第二項第四号と同じ理由による。
--- lint: allow party 17_5/7/7 第二項第四号と同じ理由による（現に子会社としている子会社対象外国会社・外国特定金融関連業務会社の競争力は判断の事情にとどまる。）。
+-- lint: allow party 17_5/7/2 第二項・第七項各号の基準は金融庁長官の判断に委ねられる見込みの評価であり、文中の子会社・会社・外国の会社等は評価の対象を述べるにとどまる。申請銀行が銀行であること、申請に係る会社の種類及び子会社とする関係は、審査義務を生じさせる «第十七条の五第一項の認可を受けようとする»・«第十七条の五第六項の認可を受けようとする» で判断している。
+-- lint: allow party 17_5/7/4 第七項第二号と同じ理由による。
+-- lint: allow party 17_5/7/6 第七項第二号と同じ理由による。
 
 open Horei «銀行法»
 
@@ -71,7 +67,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 申請に関する事実 -/
 
 /-- 申請する認可、承認又は延長の種類。 -/
-@[provision "17_5/1"]
+@[provision "17_5/1", term "認可" en "authorization (the kind of authorization, approval or extension applied for)"]
 inductive «第十七条の五の申請の種類» where
   /-- 第一項: 子会社対象銀行等を子会社とすることについての認可（法第十六条の二第四項）。 -/
   | «法第十六条の二第四項の認可»
@@ -92,15 +88,24 @@ inductive «第十七条の五の申請の種類» where
   /-- 第十項: 法第十六条の二第十四項の承認。 -/
   | «法第十六条の二第十四項の承認»
   deriving Repr, DecidableEq
+attribute [provision "17_5/1", term "子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。以下この条において同じ。）を子会社とすることについての認可" en "authorization to make an eligible bank, etc. a subsidiary"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第四項の認可»
+attribute [provision "17_5/3", term "法第十六条の二第五項ただし書の認可" en "authorization under the proviso to Article 16-2(5) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第五項ただし書の認可»
+attribute [provision "17_5/3", term "法第十六条の二第七項において準用する同条第四項の認可" en "authorization under Article 16-2(4) of the Act as applied mutatis mutandis under paragraph (7)"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第七項において準用する同条第四項の認可»
+attribute [provision "17_5/4", term "法第十六条の二第八項の承認" en "approval under Article 16-2(8) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第八項の承認»
+attribute [provision "17_5/5", term "法第十六条の二第十項の規定による延長" en "extension under Article 16-2(10) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第十項の規定による延長»
+attribute [provision "17_5/6", term "法第十六条の二第十一項の認可" en "authorization under Article 16-2(11) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第十一項の認可»
+attribute [provision "17_5/8", term "法第十六条の二第十二項ただし書の認可" en "authorization under the proviso to Article 16-2(12) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第十二項ただし書の認可»
+attribute [provision "17_5/9", term "法第十六条の二第十三項において準用する同条第四項の認可" en "authorization under Article 16-2(4) of the Act as applied mutatis mutandis under paragraph (13)"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第十三項において準用する同条第四項の認可»
+attribute [provision "17_5/10", term "法第十六条の二第十四項の承認" en "approval under Article 16-2(14) of the Act"] «銀行法施行規則».«第十七条の五の申請の種類».«法第十六条の二第十四項の承認»
 
 /-- 銀行がする、本条の認可、承認又は延長についての一の申請。 -/
-@[provision "17_5/1", entity, term "子会社対象銀行等を子会社とすることについての認可の申請等" paraphrase "を子会社とすることについての認可を受けようとする" en "application for authorization to make an eligible bank, etc. a subsidiary, etc."]
+@[provision "17_5/2", entity, term "認可の申請" en "application for authorization"]
 structure «第十七条の五の申請» where
   deriving Repr, DecidableEq
 
 /-- 第十七条の五の申請に関する事実（申請時の状況）。子会社・議決権・会社の類型の事実は
 `«第十七条の五の二の会社の事実»` から受け継ぐ。 -/
-@[provision "17_5/1", situation]
+@[provision "17_5", situation]
 structure «第十七条の五の事実» extends «第十七条の五の二の会社の事実» where
   /-- その銀行がその申請により本条の認可、承認又は延長を受けようとするか。 -/
   «第十七条の五_申請をしようとする» :
@@ -109,8 +114,10 @@ structure «第十七条の五の事実» extends «第十七条の五の二の�
   «第十七条の五_申請の種類» : Ref «第十七条の五の申請» → «第十七条の五の申請の種類»
   /-- その申請に係る会社（子会社対象銀行等、子会社対象会社以外の外国の会社等）。 -/
   «第十七条の五_申請に係る会社» : Ref «第十七条の五の申請» → Ref «民法».«人»
-  /-- 第一項第二号ハ・ニ: 子会社対象銀行等を子会社とする方法。 -/
-  «第十七条の五_子会社とする方法» : Ref «第十七条の五の申請» → «取得の方法»
+  /-- 第一項第二号ハ: 株式交換により子会社対象銀行等を子会社とするか。 -/
+  «第十七条の五_株式交換により» : Ref «第十七条の五の申請» → Bool
+  /-- 第一項第二号ニ: 株式交付により子会社対象銀行等を子会社とするか。 -/
+  «第十七条の五_株式交付により» : Ref «第十七条の五の申請» → Bool
   /-- 申請書（認可申請書、承認申請書又は延長申請書）を金融庁長官に提出したか。 -/
   «第十七条の五_申請書を金融庁長官に提出した» : Ref «第十七条の五の申請» → Bool
   /-- 第一項第一号・第四項第一号・第五項第一号・第六項第一号: 理由書を添付したか。 -/
@@ -191,37 +198,44 @@ structure «第十七条の五の事実» extends «第十七条の五の二の�
   その他の事情に照らして、申請銀行が子会社対象会社以外の外国の会社を子会社とすることが必要であると認められるか
   （判断を要する事項）。 -/
   «第十七条の五_子会社とすることが必要である» : Ref «第十七条の五の申請» → Bool
-attribute [provision "17_5/1", term "認可を受けようとする" paraphrase "認可を受けようとするとき" en "seeks the authorization, approval or extension"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請をしようとする»
-attribute [provision "17_5/1", term "申請する認可、承認又は延長の種類" paraphrase "を子会社とすることについての認可を受けようとする" en "type of authorization, approval or extension applied for"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請の種類»
-attribute [provision "17_5/1/4", term "当該認可に係る子会社対象銀行等" paraphrase "当該認可に係る子会社対象銀行等" en "eligible bank, etc. to which the authorization pertains"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請に係る会社»
-attribute [provision "17_5/1/2/3", term "子会社対象銀行等を子会社とする方法" paraphrase "株式交換により子会社対象銀行等を子会社とする" en "method of making the eligible bank, etc. a subsidiary"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_子会社とする方法»
-attribute [provision "17_5/1", term "申請書を金融庁長官に提出した" paraphrase "金融庁長官に提出しなければならない" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請書を金融庁長官に提出した»
-attribute [provision "17_5/1/1", term "理由書を添付した" paraphrase "理由書" en "has attached a statement of reasons"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_理由書»
-attribute [provision "17_5/1/2/1", term "当該銀行の最近における業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の状況を知ることができる書面" en "has attached documents showing the bank's recent business, assets and profit and loss"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_銀行の業務財産損益の状況を知ることができる書面»
-attribute [provision "17_5/1/2/2", term "当該認可後における収支の見込みを記載した書面を添付した" paraphrase "当該認可後における収支の見込みを記載した書面" en "has attached a document stating the bank's projected income and expenditure after the authorization"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_銀行の認可後の収支の見込みを記載した書面»
-attribute [provision "17_5/1/2/3/1", term "株式交換に係る株主総会の議事録その他必要な手続があつたことを証する書面を添付した" paraphrase "株主総会の議事録その他必要な手続があつたことを証する書面" en "has attached the minutes of the shareholders' meeting or other documents proving the procedures for the share exchange"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換に係る株主総会の議事録等»
-attribute [provision "17_5/1/2/3/2", term "株式交換契約の内容を記載した書面を添付した" paraphrase "株式交換契約の内容を記載した書面" en "has attached a document stating the contents of the share exchange agreement"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換契約の内容を記載した書面»
-attribute [provision "17_5/1/2/3/3", term "株式交換費用を記載した書面を添付した" paraphrase "株式交換費用を記載した書面" en "has attached a document stating the share exchange costs"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換費用を記載した書面»
-attribute [provision "17_5/1/2/4/1", term "株式交付に係る株主総会の議事録その他必要な手続があつたことを証する書面を添付した" paraphrase "株主総会の議事録その他必要な手続があつたことを証する書面" en "has attached the minutes of the shareholders' meeting or other documents proving the procedures for the share delivery"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付に係る株主総会の議事録等»
-attribute [provision "17_5/1/2/4/2", term "株式交付計画の内容を記載した書面を添付した" paraphrase "株式交付計画の内容を記載した書面" en "has attached a document stating the contents of the share delivery plan"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付計画の内容を記載した書面»
-attribute [provision "17_5/1/2/4/3", term "株式交付費用を記載した書面を添付した" paraphrase "株式交付費用を記載した書面" en "has attached a document stating the share delivery costs"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付費用を記載した書面»
-attribute [provision "17_5/1/3/1", term "連結して記載した業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "当該銀行及びその子会社等につき連結して記載した最終の貸借対照表" en "has attached consolidated documents showing the recent business, assets and profit and loss of the bank and its subsidiaries, etc."] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_連結した業務財産損益の状況を知ることができる書面»
-attribute [provision "17_5/1/3/2", term "当該認可後における収支及び連結自己資本比率の見込みを記載した書面を添付した" paraphrase "の収支及び連結自己資本比率の見込みを記載した書面" en "has attached a document stating the projected income and expenditure and consolidated capital adequacy ratio after the authorization"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_認可後の収支及び連結自己資本比率の見込みを記載した書面»
-attribute [provision "17_5/1/4/1", term "名称及び主たる営業所又は事務所の位置を記載した書面を添付した" paraphrase "名称及び主たる営業所又は事務所の位置を記載した書面" en "has attached a document stating the company's name and the location of its principal business office or office"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_名称及び主たる営業所又は事務所の位置を記載した書面»
-attribute [provision "17_5/1/4/2", term "業務の内容を記載した書面を添付した" paraphrase "業務の内容を記載した書面" en "has attached a document stating the company's business"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_業務の内容を記載した書面»
-attribute [provision "17_5/1/4/3", term "会社の最近における業務、財産及び損益の状況を知ることができる書面を添付した" paraphrase "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "has attached documents showing the company's recent business, assets and profit and loss"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_会社の業務財産損益の状況を知ることができる書面»
-attribute [provision "17_5/1/4/4", term "役員の役職名及び氏名又は名称を記載した書面を添付した" paraphrase "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "has attached a document stating the titles and names of the company's officers"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_役員の役職名及び氏名又は名称を記載した書面»
-attribute [provision "17_5/1/5", term "国内の会社の名称及び業務の内容を記載した書面を添付した" paraphrase "当該国内の会社の名称及び業務の内容を記載した書面" en "has attached a document stating the name and business of the domestic company"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_国内の会社の名称及び業務の内容を記載した書面»
-attribute [provision "17_5/5/2", term "議決権の保有に関する方針を記載した書面を添付した" paraphrase "議決権の保有に関する方針を記載した書面" en "has attached a document stating the policy on holding the voting rights"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_議決権の保有に関する方針を記載した書面»
-attribute [provision "17_5/1/6", term "審査をするため参考となるべき事項を記載した書面を添付した" paraphrase "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "has attached documents stating other matters useful for the examination"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_審査の参考となるべき事項を記載した書面»
-attribute [provision "17_5/2", term "基準に適合するかどうかを審査する" actor "金融庁長官" en "has been examined by the Commissioner for conformity with the criteria"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_金融庁長官が審査した»
-attribute [provision "17_5/2/4", term "申請の時において申請銀行及びその子会社等の収支が良好である" paraphrase "当該申請の時において申請銀行及びその子会社等の収支が良好であり" en "has sound income and expenditure of the applicant bank and its subsidiaries, etc. at the time of the application"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請時の収支が良好である»
-attribute [provision "17_5/2/4", term "子会社とした後も良好に推移することが見込まれる" en "is expected to remain sound after the company becomes a subsidiary"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_子会社とした後も収支が良好に推移すると見込まれる»
+attribute [provision "17_5/5", term "申請しようとする" en "intends to apply"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請をしようとする»
+attribute [provision "17_5/1", term "認可" en "the authorization, approval or extension applied for"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請の種類»
+attribute [provision "17_5/1/4", term "当該認可に係る子会社対象銀行等" en "eligible bank, etc. to which the authorization pertains"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請に係る会社»
+attribute [provision "17_5/1/2/3", term "株式交換により" en "by share exchange"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換により»
+attribute [provision "17_5/1/2/4", term "株式交付により" en "by share delivery"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付により»
+attribute [provision "17_5/1", term "金融庁長官に提出" en "submit to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請書を金融庁長官に提出した»
+attribute [provision "17_5/1/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_理由書»
+attribute [provision "17_5/1/2/1", term "最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement, statement of changes in shareholders' equity and other documents showing recent business, assets and profit and loss"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_銀行の業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5/1/2/2", term "当該認可後における収支の見込みを記載した書面" en "document stating projected income and expenditure after the authorization"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_銀行の認可後の収支の見込みを記載した書面»
+attribute [provision "17_5/1/2/3/1", term "株主総会の議事録その他必要な手続があつたことを証する書面" en "minutes of the shareholders' meeting and other documents proving that the necessary procedures have been taken (share exchange)"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換に係る株主総会の議事録等»
+attribute [provision "17_5/1/2/3/2", term "株式交換契約の内容を記載した書面" en "document stating the contents of the share exchange agreement"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換契約の内容を記載した書面»
+attribute [provision "17_5/1/2/3/3", term "株式交換費用を記載した書面" en "document stating the share exchange costs"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交換費用を記載した書面»
+attribute [provision "17_5/1/2/4/1", term "株主総会の議事録その他必要な手続があつたことを証する書面" en "minutes of the shareholders' meeting and other documents proving that the necessary procedures have been taken (share delivery)"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付に係る株主総会の議事録等»
+attribute [provision "17_5/1/2/4/2", term "株式交付計画の内容を記載した書面" en "document stating the contents of the share delivery plan"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付計画の内容を記載した書面»
+attribute [provision "17_5/1/2/4/3", term "株式交付費用を記載した書面" en "document stating the share delivery costs"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_株式交付費用を記載した書面»
+attribute [provision "17_5/1/3/1", term "当該銀行及びその子会社等につき連結して記載した最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他これらの会社の最近における業務、財産及び損益の状況を知ることができる書面" en "consolidated latest balance sheet etc. of the bank and its subsidiaries, etc. and other documents showing their recent business, assets and profit and loss"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_連結した業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5/1/3/2", term "当該認可後における当該銀行及びその子会社等（子会社となる会社を含む。）の収支及び連結自己資本比率（法第十四条の二第二号に規定する基準に係る算式により得られる比率（第十九条の三第三号チに規定する連結レバレッジ比率を除く。）をいう。以下この章から第五章まで及び第三十五条第一項第三十号において同じ。）の見込みを記載した書面" en "document stating projected income and expenditure and consolidated capital adequacy ratio of the bank and its subsidiaries, etc. after the authorization"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_認可後の収支及び連結自己資本比率の見込みを記載した書面»
+attribute [provision "17_5/1/4/1", term "名称及び主たる営業所又は事務所の位置を記載した書面" en "document stating the name and the location of the principal business office or office"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_名称及び主たる営業所又は事務所の位置を記載した書面»
+attribute [provision "17_5/1/4/2", term "業務の内容を記載した書面" en "document stating the business"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_業務の内容を記載した書面»
+attribute [provision "17_5/1/4/3", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement and statement of changes in shareholders' equity (including similar documents) and other documents showing recent business, assets and profit and loss"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_会社の業務財産損益の状況を知ることができる書面»
+attribute [provision "17_5/1/4/4", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "document stating the titles and names of the officers (including the person to perform duties where an officer is a juridical person)"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_役員の役職名及び氏名又は名称を記載した書面»
+attribute [provision "17_5/5/2", term "当該延長に係る子会社対象会社以外の外国の会社の議決権の保有に関する方針を記載した書面" en "document stating the policy on holding the voting rights of the foreign company other than an eligible subsidiary company to which the extension pertains"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_議決権の保有に関する方針を記載した書面»
+attribute [provision "17_5/1/6", term "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "document stating other matters useful for the examination under the next paragraph"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_審査の参考となるべき事項を記載した書面»
+attribute [provision "17_5/1/5", term "当該国内の会社の名称及び業務の内容を記載した書面" en "document stating the name and business of the domestic company"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_国内の会社の名称及び業務の内容を記載した書面»
+attribute [provision "17_5/2", term "審査する" actor "金融庁長官" en "examine"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_金融庁長官が審査した»
+attribute [provision "17_5/2/1", term "資本金の額が当該申請に係る子会社対象銀行等の議決権を取得し、又は保有するに足りる十分な額である" en "amount of stated capital is sufficient to acquire or hold the voting rights of the eligible bank, etc. to which the application pertains" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_資本金の額が十分である»
+attribute [provision "17_5/2/2", term "連結自己資本比率が適正な水準となることが見込まれる" en "consolidated capital adequacy ratio is expected to be at an appropriate level" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_連結自己資本比率が適正な水準となることが見込まれる»
+attribute [provision "17_5/2/3", term "申請銀行の最近における業務、財産及び損益の状況が良好である" en "applicant bank's recent business, assets and profit and loss are in good condition" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_最近の業務財産損益の状況が良好である»
+attribute [provision "17_5/2/4", term "当該申請の時において申請銀行及びその子会社等の収支が良好で" en "income and expenditure of the applicant bank and its subsidiaries, etc. are sound at the time of the application" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_申請時の収支が良好である»
+attribute [provision "17_5/2/4", term "当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれる" en "expected to remain sound after the eligible bank, etc. to which the authorization pertains becomes a subsidiary" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_子会社とした後も収支が良好に推移すると見込まれる»
+attribute [provision "17_5/2/5", term "申請銀行が子会社対象銀行等の業務の健全かつ適切な遂行を確保するための措置を講ずることができる" en "applicant bank can take measures to ensure sound and appropriate conduct of the business of the eligible bank, etc." status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_業務の健全かつ適切な遂行を確保するための措置を講ずることができる»
+attribute [provision "17_5/2/6", term "当該認可に係る子会社対象銀行等がその業務を的確かつ公正に遂行することができる" en "eligible bank, etc. to which the authorization pertains can conduct its business properly and fairly" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_会社が業務を的確かつ公正に遂行できる»
+attribute [provision "17_5/7/7", term "申請銀行が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を子会社とすることが必要であると認められる" en "it is found necessary for the applicant bank to make the foreign company other than an eligible subsidiary company (excluding a foreign specified finance-related business company) a subsidiary" status "open"] «銀行法施行規則».«第十七条の五の事実».«第十七条の五_子会社とすることが必要である»
 
 /-! ## 用語 -/
 
 /-- 第一項・第三項: 当該会社が第十七条の四の三に規定する会社である（同条の定義による。）。 -/
-@[provision "17_5/1"]
+@[provision "17_5/1", term "第十七条の四の三に規定する会社" en "company prescribed in Article 17-4-3"]
 def «第十七条の五_第十七条の四の三に規定する会社» (w : «第十七条の五の二の会社の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «第十七条の四の三_一定の銀行業高度化等会社» w.«to第十七条の四の三の事実» «当該銀行» «当該会社»
@@ -234,7 +248,7 @@ instance (w : «第十七条の五の二の会社の事実») (b c : Ref «民�
 場合を含む。）、第三項、第五項第二号並びに第六項第五号及び第七項第一号（第八項において準用する場合を
 含む。）に規定する議決権について準用する。銀行 b 又はその子会社が会社 d の議決権を合算してその基準
 議決権数を超えて保有する（議決権の数は法第二条第十一項により数える。）。 -/
-@[provision "17_5/11", applies "356AC0000000059:2/11"]
+@[provision "17_5/11", applies "356AC0000000059:2/11", term "議決権" en "voting rights (counted under Article 2(11) of the Act)"]
 def «第十七条の五の銀行等が合算して基準議決権数を超えて保有する» (w : «銀行法».«子会社の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «銀行法».«合算してその基準議決権数を超える» w («銀行法».«当該銀行又はその子会社» w «当該銀行») «当該会社»
@@ -245,12 +259,11 @@ instance (w : «銀行法».«子会社の事実») (b d : Ref «民法».«人�
 
 /-- 第一項: この条の子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項
 第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。）。 -/
-@[provision "17_5/1", term "子会社対象銀行等" context "第十七条の五"
-    en "eligible bank, etc. (Article 17-5)"]
+@[provision "17_5/1", term "子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。以下この条において同じ。）" en "eligible bank, etc. (an eligible bank, etc. prescribed in Article 16-2(4) of the Act, excluding companies listed in Article 16-2(1)(xv) other than those prescribed in Article 17-4-3)"]
 def «第十七条の五の子会社対象銀行等» (w : «第十七条の五の二の会社の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «銀行法».«子会社対象銀行等» w.«to子会社の範囲に関する事実» «当該銀行» «当該会社» ∧
-    ¬ («銀行法».«第十六条の二第一項第十五号に掲げる会社» w.«to子会社の範囲に関する事実» «当該銀行» «当該会社» ∧
+  «銀行法».«子会社対象銀行等» w.«to第十六条の二の事実» «当該銀行» «当該会社» ∧
+    ¬ («銀行法».«第十六条の二第一項第十五号に掲げる会社» w.«to第十六条の二の事実» «当該銀行» «当該会社» ∧
       ¬ «第十七条の五_第十七条の四の三に規定する会社» w «当該銀行» «当該会社»)
 
 instance (w : «第十七条の五の二の会社の事実») (b c : Ref «民法».«人») :
@@ -259,11 +272,10 @@ instance (w : «第十七条の五の二の会社の事実») (b c : Ref «民�
 
 /-- 第三項: 「他業銀行業高度化等会社」とは、法第十六条の二第一項第十五号に掲げる会社（第十七条の四の三に
 規定する会社及び外国の会社を除く。）をいう。 -/
-@[provision "17_5/3", term "他業銀行業高度化等会社"
-    en "other-business banking advancement company"]
+@[provision "17_5/3", term "同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社及び外国の会社を除く。第九項、次条、第五章及び第三十五条第一項において「他業銀行業高度化等会社」という" en "company listed in Article 16-2(1)(xv) of the Act (excluding companies prescribed in Article 17-4-3 and foreign companies), referred to as an other-business banking advancement company"]
 def «第十七条の五第三項の他業銀行業高度化等会社» (w : «第十七条の五の二の会社の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «銀行法».«第十六条の二第一項第十五号に掲げる会社» w.«to子会社の範囲に関する事実» «当該銀行» «当該会社» ∧
+  «銀行法».«第十六条の二第一項第十五号に掲げる会社» w.«to第十六条の二の事実» «当該銀行» «当該会社» ∧
     ¬ «第十七条の五_第十七条の四の三に規定する会社» w «当該銀行» «当該会社» ∧
     ¬ «銀行法».«外国の会社» w.«to人及び法人の事実» «当該会社»
 
@@ -271,28 +283,45 @@ instance (w : «第十七条の五の二の会社の事実») (b c : Ref «民�
     Decidable («第十七条の五第三項の他業銀行業高度化等会社» w b c) := by
   unfold «第十七条の五第三項の他業銀行業高度化等会社»; infer_instance
 
+/-! ## 準用 -/
+
+/-- 第三項の準用。 -/
+@[provision "17_5/3", term "前二項の規定は、法第十六条の二第五項ただし書の認可（銀行又はその子会社が合算してその基準議決権数を超えて取得し、又は保有することとなつた同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社及び外国の会社を除く。第九項、次条、第五章及び第三十五条第一項において「他業銀行業高度化等会社」という。）の議決権について引き続きその基準議決権数を超えて保有することについての認可を除く。）及び法第十六条の二第七項において準用する同条第四項の認可について準用する" en "application mutatis mutandis of the preceding two paragraphs to authorization under the proviso to Article 16-2(5) (with the exclusion) and under Article 16-2(4) as applied under paragraph (7)", entity]
+structure «第十七条の五第三項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第八項の準用。 -/
+@[provision "17_5/8", term "前二項の規定は、法第十六条の二第十二項ただし書の認可について準用する" en "application mutatis mutandis of the preceding two paragraphs to authorization under the proviso to Article 16-2(12) of the Act", entity]
+structure «第十七条の五第八項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第九項の準用。 -/
+@[provision "17_5/9", term "第一項及び第二項の規定は、法第十六条の二第十三項において準用する同条第四項の認可（他業銀行業高度化等会社に該当する子会社としようとすることについての認可を除く。）について準用する" en "application mutatis mutandis of paragraphs 1 and 2 to authorization under Article 16-2(4) as applied under paragraph (13) (with the exclusion)", entity]
+structure «第十七条の五第九項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第十項の準用。 -/
+@[provision "17_5/10", term "第四項の規定は、法第十六条の二第十四項の承認について準用する" en "application mutatis mutandis of paragraph 4 to approval under Article 16-2(14) of the Act", entity]
+structure «第十七条の五第十項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第十一項の準用。 -/
+@[provision "17_5/11", term "法第二条第十一項の規定は、第一項第五号及び第二項第一号（これらの規定を第三項及び第九項において準用する場合を含む。）、第三項、第五項第二号並びに第六項第五号及び第七項第一号（これらの規定を第八項において準用する場合を含む。）に規定する議決権について準用する" en "application mutatis mutandis of Article 2(11) of the Act to the voting rights prescribed in the listed provisions", entity]
+structure «第十七条の五第十一項の準用» where
+  deriving Repr, DecidableEq
+
 /-! ## 各項の申請の場合 -/
-
-/-- 申請銀行が銀行であり、その申請により種類 k の認可、承認又は延長を受けようとする。 -/
-@[provision "17_5/1"]
-def «第十七条の五の申請をしようとする» (w : «第十七条の五の事実») («申請銀行» : Ref «民法».«人»)
-    («申請» : Ref «第十七条の五の申請») (k : «第十七条の五の申請の種類») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
-  w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
-  w.«第十七条の五_申請の種類» «申請» = k
-
-instance (w : «第十七条の五の事実») (b : Ref «民法».«人») (a : Ref «第十七条の五の申請»)
-    (k : «第十七条の五の申請の種類») : Decidable («第十七条の五の申請をしようとする» w b a k) := by
-  unfold «第十七条の五の申請をしようとする»; infer_instance
 
 /-- 第一項: 銀行が、子会社対象銀行等を子会社とすることについての認可（法第十六条の二第四項）を受けようと
 するとき（認可後の状況で同項の認可を受ける義務が生ずる場合）。 -/
-@[provision "17_5/1"]
+@[provision "17_5/1", term "子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。以下この条において同じ。）を子会社とすることについての認可を受けようとする" en "intends to obtain authorization to make an eligible bank, etc. a subsidiary"]
 def «第十七条の五第一項の認可を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第四項の認可» ∧
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第四項の認可») ∧
   «第十七条の五の子会社対象銀行等» «認可後» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請») ∧
-  («銀行法».«第十六条の二第四項の認可を受ける義務» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«第十六条の二第四項の認可を受ける義務» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請»)).isSome
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -302,12 +331,14 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第三項: 法第十六条の二第五項ただし書の認可（銀行又はその子会社が合算してその基準議決権数を超えて取得し、
 又は保有することとなつた他業銀行業高度化等会社の議決権について引き続きその基準議決権数を超えて保有する
 ことについての認可を除く。）を受けようとするとき。 -/
-@[provision "17_5/3"]
+@[provision "17_5/3", term "法第十六条の二第五項ただし書の認可（銀行又はその子会社が合算してその基準議決権数を超えて取得し、又は保有することとなつた同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社及び外国の会社を除く。第九項、次条、第五章及び第三十五条第一項において「他業銀行業高度化等会社」という。）の議決権について引き続きその基準議決権数を超えて保有することについての認可を除く。）" en "authorization under the proviso to Article 16-2(5) of the Act (excluding authorization to continue holding voting rights of an other-business banking advancement company in excess of the base number)"]
 def «第十七条の五第三項の法第十六条の二第五項ただし書の認可を受けようとする» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第五項ただし書の認可» ∧
-  «銀行法».«第十六条の二第五項により第四項を適用しない» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第五項ただし書の認可») ∧
+  «銀行法».«第十六条の二第五項により第四項を適用しない» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
   ¬ («第十七条の五第三項の他業銀行業高度化等会社» «認可後» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請») ∧
     «第十七条の五の銀行等が合算して基準議決権数を超えて保有する» «認可後».«to子会社の事実» «申請銀行»
@@ -320,12 +351,14 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第三項: 法第十六条の二第七項において準用する同条第四項の認可（外国特定金融関連業務会社を子会社と
 することについての認可）を受けようとするとき（同項の認可を受ける義務が生ずる場合）。 -/
-@[provision "17_5/3"]
+@[provision "17_5/3", applies "17_5/1" reading "子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。以下この条において同じ。）を子会社とすることについての認可" "法第十六条の二第七項において準用する同条第四項の認可", term "法第十六条の二第七項において準用する同条第四項の認可を受けようとする" en "intends to obtain authorization under Article 16-2(4) of the Act as applied mutatis mutandis under paragraph (7) (paragraph 1 as applied)"]
 def «第十七条の五第三項の法第十六条の二第七項の認可を受けようとする» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第七項において準用する同条第四項の認可» ∧
-  («銀行法».«第十六条の二第七項において準用する第四項の認可を受ける義務» «認可後».«to子会社の範囲に関する事実»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第七項において準用する同条第四項の認可») ∧
+  («銀行法».«第十六条の二第七項において準用する第四項の認可を受ける義務» «認可後».«to第十六条の二の事実»
     «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»)).isSome
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -335,7 +368,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第三項: 前二項の規定を準用する認可（法第十六条の二第五項ただし書の認可（他業銀行業高度化等会社に係る
 ものを除く。）及び同条第七項において準用する同条第四項の認可）を受けようとするとき。 -/
-@[provision "17_5/3"]
+@[provision "17_5/3", term "法第十六条の二第五項ただし書の認可（銀行又はその子会社が合算してその基準議決権数を超えて取得し、又は保有することとなつた同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社及び外国の会社を除く。第九項、次条、第五章及び第三十五条第一項において「他業銀行業高度化等会社」という。）の議決権について引き続きその基準議決権数を超えて保有することについての認可を除く。）及び法第十六条の二第七項において準用する同条第四項の認可" en "authorization under the proviso to Article 16-2(5) of the Act (with the exclusion) and authorization under Article 16-2(4) as applied mutatis mutandis under paragraph (7)"]
 def «第十七条の五第三項の認可を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第三項の法第十六条の二第五項ただし書の認可を受けようとする» w «認可後» «申請銀行» «申請» ∨
@@ -347,13 +380,15 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第四項: 銀行が、法第十六条の二第八項の承認（第六項各号の場合に、子会社対象会社以外の外国の会社を
 引き続き子会社とすることの承認）を受けようとするとき。 -/
-@[provision "17_5/4"]
+@[provision "17_5/4", term "法第十六条の二第八項の承認を受けようとする" en "intends to obtain approval under Article 16-2(8) of the Act"]
 def «第十七条の五第四項の承認を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第八項の承認» ∧
-  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第八項の承認») ∧
+  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
-  «銀行法».«第十六条の二第六項各号の場合» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  «銀行法».«第十六条の二第六項各号の場合» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請»)
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -361,13 +396,15 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
   unfold «第十七条の五第四項の承認を受けようとする»; infer_instance
 
 /-- 第五項: 銀行が、法第十六条の二第十項の規定による延長（第六項の期間の延長）を申請しようとするとき。 -/
-@[provision "17_5/5"]
+@[provision "17_5/5", term "法第十六条の二第十項の規定による延長を申請しようとする" en "intends to apply for extension under Article 16-2(10) of the Act"]
 def «第十七条の五第五項の延長を申請しようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第十項の規定による延長» ∧
-  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第十項の規定による延長») ∧
+  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
-  «銀行法».«第十六条の二第六項各号の場合» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  «銀行法».«第十六条の二第六項各号の場合» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請»)
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -377,15 +414,17 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第六項: 銀行が、法第十六条の二第十一項の認可（現に子会社としている子会社対象外国会社又は外国特定金融
 関連業務会社が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を子会社としようとする
 場合の認可）を受けようとするとき。 -/
-@[provision "17_5/6"]
+@[provision "17_5/6", term "法第十六条の二第十一項の認可を受けようとする" en "intends to obtain authorization under Article 16-2(11) of the Act"]
 def «第十七条の五第六項の認可を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第十一項の認可» ∧
-  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第十一項の認可») ∧
+  «銀行法».«子会社対象会社以外の外国の会社» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
-  ¬ «銀行法».«外国特定金融関連業務会社» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  ¬ «銀行法».«外国特定金融関連業務会社» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
-  «銀行法».«子会社対象外国会社等を通じて子会社とする» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  «銀行法».«子会社対象外国会社等を通じて子会社とする» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請»)
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -395,16 +434,18 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第八項: 法第十六条の二第十二項ただし書の認可（その子会社となつた子会社対象会社以外の外国の会社（当該銀行の
 子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている外国特定金融関連業務会社を
 除く。）を引き続き子会社とすることについての認可）を受けようとするとき。 -/
-@[provision "17_5/8"]
+@[provision "17_5/8", applies "17_5/6" reading "法第十六条の二第十一項の認可" "法第十六条の二第十二項ただし書の認可", term "法第十六条の二第十二項ただし書の認可を受けようとする" en "intends to obtain authorization under the proviso to Article 16-2(12) of the Act (paragraph 6 as applied)"]
 def «第十七条の五第八項の認可を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第十二項ただし書の認可» ∧
-  «銀行法».«第十六条の二第十二項により適用しない» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第十二項ただし書の認可») ∧
+  «銀行法».«第十六条の二第十二項により適用しない» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請») ∧
-  ¬ («銀行法».«外国特定金融関連業務会社» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  ¬ («銀行法».«外国特定金融関連業務会社» «認可後».«to第十六条の二の事実» «申請銀行»
       (w.«第十七条の五_申請に係る会社» «申請») ∧
     «銀行法».«子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»
-      «認可後».«to子会社の範囲に関する事実» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»))
+      «認可後».«to第十六条の二の事実» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»))
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
     (a : Ref «第十七条の五の申請») : Decidable («第十七条の五第八項の認可を受けようとする» w v b a) := by
@@ -413,12 +454,14 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第九項: 法第十六条の二第十三項において準用する同条第四項の認可（他業銀行業高度化等会社に該当する
 子会社としようとすることについての認可を除く。）を受けようとするとき（申請時 `w` と変更後 `«認可後»` を比べて
 同項の認可を受ける義務が生ずる場合）。 -/
-@[provision "17_5/9"]
+@[provision "17_5/9", term "法第十六条の二第十三項において準用する同条第四項の認可（他業銀行業高度化等会社に該当する子会社としようとすることについての認可を除く。）" en "authorization under Article 16-2(4) of the Act as applied mutatis mutandis under paragraph (13) (excluding authorization to make a subsidiary that is an other-business banking advancement company)"]
 def «第十七条の五第九項の認可を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第十三項において準用する同条第四項の認可» ∧
-  («銀行法».«第十六条の二第十三項において準用する第四項の認可を受ける義務» w.«to子会社の範囲に関する事実»
-    «認可後».«to子会社の範囲に関する事実» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»)).isSome ∧
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第十三項において準用する同条第四項の認可») ∧
+  («銀行法».«第十六条の二第十三項において準用する第四項の認可を受ける義務» w.«to第十六条の二の事実»
+    «認可後».«to第十六条の二の事実» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»)).isSome ∧
   ¬ «第十七条の五第三項の他業銀行業高度化等会社» «認可後» «申請銀行» (w.«第十七条の五_申請に係る会社» «申請»)
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -427,11 +470,13 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第十項: 銀行が、法第十六条の二第十四項の承認（同項各号の場合に、子会社対象会社以外の外国の会社を
 引き続き子会社とすることの承認）を受けようとするとき。 -/
-@[provision "17_5/10"]
+@[provision "17_5/10", applies "17_5/4" reading "法第十六条の二第八項の承認" "法第十六条の二第十四項の承認", term "法第十六条の二第十四項の承認を受けようとする" en "intends to obtain approval under Article 16-2(14) of the Act (paragraph 4 as applied)"]
 def «第十七条の五第十項の承認を受けようとする» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
-  «第十七条の五の申請をしようとする» w «申請銀行» «申請» .«法第十六条の二第十四項の承認» ∧
-  «銀行法».«第十六条の二第十四項各号の場合» «認可後».«to子会社の範囲に関する事実» «申請銀行»
+  («銀行法».«銀行» w.«to銀行の事実» «申請銀行» ∧
+    w.«第十七条の五_申請をしようとする» «申請銀行» «申請» = true ∧
+    w.«第十七条の五_申請の種類» «申請» = .«法第十六条の二第十四項の承認») ∧
+  «銀行法».«第十六条の二第十四項各号の場合» «認可後».«to第十六条の二の事実» «申請銀行»
     (w.«第十七条の五_申請に係る会社» «申請»)
 
 instance (w : «第十七条の五の事実») (v : «第十七条の五の二の会社の事実») (b : Ref «民法».«人»)
@@ -441,7 +486,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-! ## 会社に関する書面（第一項第四号・第四項第二号・第五項第三号・第六項第四号のイからニまで） -/
 
 /-- 第一項第四号イ: その会社の名称及び主たる営業所又は事務所の位置を記載した書面。 -/
-@[provision "17_5/1/4/1"]
+@[provision "17_5/1/4/1", term "名称及び主たる営業所又は事務所の位置を記載した書面" en "document stating the name and the location of the principal business office or office"]
 def «第十七条の五第一項第四号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十七条の五_名称及び主たる営業所又は事務所の位置を記載した書面» «申請» «会社» = true
@@ -451,7 +496,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第一項第四号イの書面»; infer_instance
 
 /-- 第一項第四号ロ: その会社の業務の内容を記載した書面。 -/
-@[provision "17_5/1/4/2"]
+@[provision "17_5/1/4/2", term "業務の内容を記載した書面" en "document stating the business"]
 def «第十七条の五第一項第四号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十七条の五_業務の内容を記載した書面» «申請» «会社» = true
@@ -462,7 +507,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第四号ハ: その会社の最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を
 含む。）その他最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/1/4/3"]
+@[provision "17_5/1/4/3", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement and statement of changes in shareholders' equity (including similar documents) and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第一項第四号ハの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十七条の五_会社の業務財産損益の状況を知ることができる書面» «申請» «会社» = true
@@ -473,7 +518,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第四号ニ: その会社の役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名
 又は名称を記載した書面。 -/
-@[provision "17_5/1/4/4"]
+@[provision "17_5/1/4/4", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "document stating the titles and names of the officers (including the person to perform duties where an officer is a juridical person)"]
 def «第十七条の五第一項第四号ニの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十七条の五_役員の役職名及び氏名又は名称を記載した書面» «申請» «会社» = true
@@ -485,7 +530,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 /-! ## 第一項 添付書面 -/
 
 /-- 第一項第一号: 理由書。 -/
-@[provision "17_5/1/1"]
+@[provision "17_5/1/1", term "理由書" en "statement of reasons"]
 def «第十七条の五第一項第一号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_理由書» «申請» = true
 
@@ -495,7 +540,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第二号イ: 最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び
 損益の状況を知ることができる書面。 -/
-@[provision "17_5/1/2/1"]
+@[provision "17_5/1/2/1", term "最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement, statement of changes in shareholders' equity and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第一項第二号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_銀行の業務財産損益の状況を知ることができる書面» «申請» = true
 
@@ -504,7 +549,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第一項第二号イの書面»; infer_instance
 
 /-- 第一項第二号ロ: 当該認可後における収支の見込みを記載した書面。 -/
-@[provision "17_5/1/2/2"]
+@[provision "17_5/1/2/2", term "当該認可後における収支の見込みを記載した書面" en "document stating projected income and expenditure after the authorization"]
 def «第十七条の五第一項第二号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_銀行の認可後の収支の見込みを記載した書面» «申請» = true
 
@@ -515,9 +560,9 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 /-- 第一項第二号ハ: 株式交換により子会社対象銀行等を子会社とする場合には、（１）株主総会の議事録その他
 必要な手続があつたことを証する書面、（２）株式交換契約の内容を記載した書面、（３）株式交換費用を記載
 した書面。 -/
-@[provision "17_5/1/2/3"]
+@[provision "17_5/1/2/3", term "株式交換により子会社対象銀行等を子会社とする場合には、次に掲げる書面" en "where the eligible bank, etc. is made a subsidiary by share exchange, the following documents"]
 def «第十七条の五第一項第二号ハの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
-  w.«第十七条の五_子会社とする方法» «申請» = .«株式交換» →
+  w.«第十七条の五_株式交換により» «申請» = true →
     w.«第十七条の五_株式交換に係る株主総会の議事録等» «申請» = true ∧
     w.«第十七条の五_株式交換契約の内容を記載した書面» «申請» = true ∧
     w.«第十七条の五_株式交換費用を記載した書面» «申請» = true
@@ -529,9 +574,9 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 /-- 第一項第二号ニ: 株式交付により子会社対象銀行等を子会社とする場合には、（１）株主総会の議事録その他
 必要な手続があつたことを証する書面、（２）株式交付計画の内容を記載した書面、（３）株式交付費用を記載
 した書面。 -/
-@[provision "17_5/1/2/4"]
+@[provision "17_5/1/2/4", term "株式交付により子会社対象銀行等を子会社とする場合には、次に掲げる書面" en "where the eligible bank, etc. is made a subsidiary by share delivery, the following documents"]
 def «第十七条の五第一項第二号ニの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
-  w.«第十七条の五_子会社とする方法» «申請» = .«株式交付» →
+  w.«第十七条の五_株式交付により» «申請» = true →
     w.«第十七条の五_株式交付に係る株主総会の議事録等» «申請» = true ∧
     w.«第十七条の五_株式交付計画の内容を記載した書面» «申請» = true ∧
     w.«第十七条の五_株式交付費用を記載した書面» «申請» = true
@@ -541,7 +586,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第一項第二号ニの書面»; infer_instance
 
 /-- 第一項第二号: 当該銀行に関するイからニまでの書面。 -/
-@[provision "17_5/1/2"]
+@[provision "17_5/1/2", term "当該銀行に関する次に掲げる書面" en "the following documents concerning the bank"]
 def «第十七条の五第一項第二号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第二号イの書面» w «申請» ∧ «第十七条の五第一項第二号ロの書面» w «申請» ∧
   «第十七条の五第一項第二号ハの書面» w «申請» ∧ «第十七条の五第一項第二号ニの書面» w «申請»
@@ -552,7 +597,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第三号イ: 当該銀行及びその子会社等につき連結して記載した最終の貸借対照表等その他これらの会社の
 最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/1/3/1"]
+@[provision "17_5/1/3/1", term "当該銀行及びその子会社等につき連結して記載した最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他これらの会社の最近における業務、財産及び損益の状況を知ることができる書面" en "consolidated latest balance sheet etc. of the bank and its subsidiaries, etc. and other documents showing their recent business, assets and profit and loss"]
 def «第十七条の五第一項第三号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_連結した業務財産損益の状況を知ることができる書面» «申請» = true
 
@@ -562,7 +607,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第三号ロ: 当該認可後における当該銀行及びその子会社等（子会社となる会社を含む。）の収支及び
 連結自己資本比率の見込みを記載した書面。 -/
-@[provision "17_5/1/3/2"]
+@[provision "17_5/1/3/2", term "当該認可後における当該銀行及びその子会社等（子会社となる会社を含む。）の収支及び連結自己資本比率（法第十四条の二第二号に規定する基準に係る算式により得られる比率（第十九条の三第三号チに規定する連結レバレッジ比率を除く。）をいう。以下この章から第五章まで及び第三十五条第一項第三十号において同じ。）の見込みを記載した書面" en "document stating projected income and expenditure and consolidated capital adequacy ratio of the bank and its subsidiaries, etc. (including companies becoming subsidiaries) after the authorization"]
 def «第十七条の五第一項第三号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_認可後の収支及び連結自己資本比率の見込みを記載した書面» «申請» = true
 
@@ -571,7 +616,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第一項第三号ロの書面»; infer_instance
 
 /-- 第一項第三号: 当該銀行及びその子会社等に関するイ及びロの書面。 -/
-@[provision "17_5/1/3"]
+@[provision "17_5/1/3", term "当該銀行及びその子会社等（法第十四条の二第二号に規定する子会社等をいう。以下この条及び次条において同じ。）に関する次に掲げる書面" en "the following documents concerning the bank and its subsidiaries, etc. (as defined in Article 14-2(ii) of the Act)"]
 def «第十七条の五第一項第三号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第三号イの書面» w «申請» ∧ «第十七条の五第一項第三号ロの書面» w «申請»
 
@@ -581,12 +626,12 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第一項第四号: その者が、当該認可に係る子会社対象銀行等（当該子会社対象銀行等を子会社とする法第十六条の二
 第六項第一号に規定する特例持株会社を含む。）である（特例持株会社は認可後の状況で判断する。）。 -/
-@[provision "17_5/1/4"]
+@[provision "17_5/1/4", term "当該認可に係る子会社対象銀行等（当該子会社対象銀行等を子会社とする法第十六条の二第六項第一号に規定する特例持株会社を含む。）" en "eligible bank, etc. to which the authorization pertains (including a special holding company making it a subsidiary)"]
 def «第十七条の五第一項第四号の会社» («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» «当該会社» «会社» : Ref «民法».«人») : Prop :=
   «会社» = «当該会社» ∨
   («銀行法».«子会社» «認可後».«to子会社の事実» «会社» «当該会社» ∧
-    «銀行法».«特例持株会社» «認可後».«to子会社の範囲に関する事実» «申請銀行» «会社»)
+    «銀行法».«特例持株会社» «認可後».«to第十六条の二の事実» «申請銀行» «会社»)
 
 instance (v : «第十七条の五の二の会社の事実») (b c d : Ref «民法».«人») :
     Decidable («第十七条の五第一項第四号の会社» v b c d) := by
@@ -594,7 +639,7 @@ instance (v : «第十七条の五の二の会社の事実») (b c d : Ref «民
 
 /-- 第一項第四号: 当該認可に係る子会社対象銀行等（特例持株会社を含む。）のそれぞれに関するイからニまでの書面
 （特例持株会社は認可後の状況の人のうちに求める。）。 -/
-@[provision "17_5/1/4"]
+@[provision "17_5/1/4", term "当該認可に係る子会社対象銀行等（当該子会社対象銀行等を子会社とする法第十六条の二第六項第一号に規定する特例持株会社を含む。）に関する次に掲げる書面" en "the following documents concerning the eligible bank, etc. to which the authorization pertains (including a special holding company making it a subsidiary)"]
 def «第十七条の五第一項第四号の書面» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   ∀ d ∈ w.«第十七条の五_申請に係る会社» «申請» :: «認可後».«この状況の人»,
@@ -609,7 +654,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第一項第五号・第六項第五号: 当該認可に係る会社を子会社とすることにより、当該銀行又はその子会社が国内の
 会社（法第十六条の四第一項の国内の会社）の議決権を合算してその基準議決権数を超えて保有することとなる（申請時
 `w` には超えておらず、認可後に超える。）。当該認可に係る会社そのものは第四号の書面で足りるので除く。 -/
-@[provision "17_5/1/5"]
+@[provision "17_5/1/5", term "当該認可に係る子会社対象銀行等を子会社とすることにより、当該銀行又はその子会社が国内の会社の議決権を合算してその基準議決権数（法第十六条の四第一項に規定する基準議決権数をいう。以下この章及び第五章並びに第三十五条第一項において同じ。）を超えて保有することとなる" en "by making the eligible bank, etc. a subsidiary, the bank or its subsidiaries come to hold in aggregate voting rights of the domestic company exceeding the base number"]
 def «第十七条の五の基準議決権数を超えて保有することとなる国内の会社» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» «当該会社» «国内の会社» : Ref «民法».«人») : Prop :=
   «法第十六条の四第一項の国内の会社» «認可後» «申請銀行» «国内の会社» ∧ «国内の会社» ≠ «当該会社» ∧
@@ -623,7 +668,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-- 第一項第五号: 当該認可に係る子会社対象銀行等を子会社とすることにより、当該銀行又はその子会社が国内の会社の
 議決権を合算してその基準議決権数を超えて保有することとなる場合には、当該国内の会社（認可後の状況の人のうちに
 求める。）の名称及び業務の内容を記載した書面。 -/
-@[provision "17_5/1/5"]
+@[provision "17_5/1/5", term "当該認可に係る子会社対象銀行等を子会社とすることにより、当該銀行又はその子会社が国内の会社の議決権を合算してその基準議決権数（法第十六条の四第一項に規定する基準議決権数をいう。以下この章及び第五章並びに第三十五条第一項において同じ。）を超えて保有することとなる場合には、当該国内の会社の名称及び業務の内容を記載した書面" en "where the bank or its subsidiaries come to hold in aggregate voting rights of a domestic company exceeding the base number by making the eligible bank, etc. a subsidiary, a document stating the name and business of that domestic company"]
 def «第十七条の五第一項第五号の書面» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   ∀ d ∈ «認可後».«この状況の人»,
@@ -636,7 +681,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
   unfold «第十七条の五第一項第五号の書面»; infer_instance
 
 /-- 第一項第六号: その他次項の規定による審査をするため参考となるべき事項を記載した書面。 -/
-@[provision "17_5/1/6"]
+@[provision "17_5/1/6", term "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "document stating other matters useful for the examination under the next paragraph"]
 def «第十七条の五第一項第六号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_審査の参考となるべき事項を記載した書面» «申請» = true
 
@@ -645,7 +690,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第一項第六号の書面»; infer_instance
 
 /-- 第一項各号: 認可申請書に添付すべき書面がすべて添付されている。 -/
-@[provision "17_5/1"]
+@[provision "17_5/1", term "次に掲げる書面" en "the following documents"]
 def «第十七条の五第一項の添付書面» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第一号の書面» w «申請» ∧ «第十七条の五第一項第二号の書面» w «申請» ∧
@@ -656,42 +701,41 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
     (a : Ref «第十七条の五の申請») : Decidable («第十七条の五第一項の添付書面» w v b a) := by
   unfold «第十七条の五第一項の添付書面»; infer_instance
 
-/-- 申請書を金融庁長官に提出する義務（期限の定めがない。申請銀行が金融庁長官に対して負う。）。 -/
-@[provision "17_5/1"]
-def «第十七条の五の申請書の提出義務» («申請銀行» : Ref «民法».«人») («申請の場合» : Bool) :
+/-- 第一項: 銀行は、子会社対象銀行等を子会社とすることについての認可を受けようとするときは、認可申請書に
+各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
+@[provision "17_5/1", term "銀行は、子会社対象銀行等（法第十六条の二第四項に規定する子会社対象銀行等をいい、同条第一項第十五号に掲げる会社（第十七条の四の三に規定する会社を除く。）を除く。以下この条において同じ。）を子会社とすることについての認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank intending to obtain authorization to make an eligible bank, etc. a subsidiary must submit to the Commissioner of the Financial Services Agency an application for authorization with the following documents attached"]
+def «第十七条の五第一項の認可申請書の提出義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
+    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «申請の場合» then
+  if «第十七条の五第一項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
     some { obligor := .person «申請銀行»
            owedTo := .organ «金融庁設置法».«金融庁長官»
            deadline := .continuing }
   else none
 
-/-- 第一項: 銀行は、子会社対象銀行等を子会社とすることについての認可を受けようとするときは、認可申請書に
-各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/1", term "子会社対象銀行等を子会社とすることについての認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for authorization to make an eligible bank, etc. a subsidiary"]
-def «第十七条の五第一項の認可申請書の提出義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
-    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第一項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
-
 /-- 第三項（第一項の準用）: 法第十六条の二第五項ただし書の認可（他業銀行業高度化等会社に係るものを除く。）
 又は同条第七項において準用する同条第四項の認可を受けようとする銀行の認可申請書の提出義務。 -/
-@[provision "17_5/3", applies "17_5/1"]
+@[provision "17_5/3", applies "17_5/1", term "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "must submit to the Commissioner an application for authorization with the following documents attached (applied under paragraph 3)"]
 def «第十七条の五第三項において準用する第一項の提出義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第三項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第三項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第九項（第一項の準用）: 法第十六条の二第十三項において準用する同条第四項の認可（他業銀行業高度化等会社に
 該当する子会社としようとすることについての認可を除く。）を受けようとする銀行の認可申請書の提出義務。 -/
-@[provision "17_5/9", applies "17_5/1"]
+@[provision "17_5/9", applies "17_5/1", term "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "must submit to the Commissioner an application for authorization with the following documents attached (applied under paragraph 9)"]
 def «第十七条の五第九項において準用する第一項の提出義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第九項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第九項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第一項の義務を満たす: 義務が生じていれば、各号の書面を添付した認可申請書を金融庁長官に提出している。 -/
 @[provision "17_5/1"]
@@ -739,7 +783,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第二項第一号・第七項第一号: 申請銀行の資本金の額が当該申請に係る会社の議決権を取得し、又は保有するに
 足りる十分な額であること（議決権は第十一項により法第二条第十一項を準用して数える。）。 -/
-@[provision "17_5/2/1", term "議決権を取得し、又は保有するに足りる十分な額" context "第十七条の五" en "amount sufficient to acquire or hold the voting rights" status "open"]
+@[provision "17_5/2/1", term "当該申請をした銀行（以下この項において「申請銀行」という。）の資本金の額が当該申請に係る子会社対象銀行等の議決権を取得し、又は保有するに足りる十分な額であること" en "the amount of stated capital of the applicant bank is sufficient to acquire or hold the voting rights of the eligible bank, etc. to which the application pertains" status "open"]
 def «第十七条の五第二項第一号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_資本金の額が十分である» «申請» = true
 
@@ -749,8 +793,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第二項第二号: 申請銀行及びその子会社等（当該認可に係る子会社対象銀行等を含む。）の連結自己資本比率が
 適正な水準となることが見込まれること。 -/
-@[provision "17_5/2/2", term "連結自己資本比率が適正な水準となることが見込まれる"
-    en "consolidated capital adequacy ratio expected to be at an appropriate level" status "open"]
+@[provision "17_5/2/2", term "申請銀行及びその子会社等（当該認可に係る子会社対象銀行等を含む。）の連結自己資本比率が適正な水準となることが見込まれること" en "the consolidated capital adequacy ratio of the applicant bank and its subsidiaries, etc. (including the eligible bank, etc.) is expected to be at an appropriate level" status "open"]
 def «第十七条の五第二項第二号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_連結自己資本比率が適正な水準となることが見込まれる» «申請» = true
 
@@ -759,8 +802,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第二項第二号の基準»; infer_instance
 
 /-- 第二項第三号: 申請銀行の最近における業務、財産及び損益の状況が良好であること。 -/
-@[provision "17_5/2/3", term "申請銀行の最近における業務、財産及び損益の状況が良好"
-    en "applicant bank's recent business, assets and profit and loss in good condition" status "open"]
+@[provision "17_5/2/3", term "申請銀行の最近における業務、財産及び損益の状況が良好であること" en "the applicant bank's recent business, assets and profit and loss are in good condition" status "open"]
 def «第十七条の五第二項第三号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_最近の業務財産損益の状況が良好である» «申請» = true
 
@@ -770,7 +812,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第二項第四号: 当該申請の時において申請銀行及びその子会社等の収支が良好であり、当該認可に係る子会社
 対象銀行等を子会社とした後も良好に推移することが見込まれること。 -/
-@[provision "17_5/2/4", term "収支が良好であり、当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれる" en "has sound income and expenditure that are expected to remain sound after the eligible bank, etc. becomes a subsidiary" status "open"]
+@[provision "17_5/2/4", term "当該申請の時において申請銀行及びその子会社等の収支が良好であり、当該認可に係る子会社対象銀行等を子会社とした後も良好に推移することが見込まれること" en "income and expenditure of the applicant bank and its subsidiaries, etc. are sound at the time of the application and expected to remain sound after the eligible bank, etc. becomes a subsidiary" status "open"]
 def «第十七条の五第二項第四号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_申請時の収支が良好である» «申請» = true ∧
   w.«第十七条の五_子会社とした後も収支が良好に推移すると見込まれる» «申請» = true
@@ -781,8 +823,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第二項第五号: 申請銀行が子会社対象銀行等の業務の健全かつ適切な遂行を確保するための措置を講ずることが
 できること。 -/
-@[provision "17_5/2/5", term "業務の健全かつ適切な遂行を確保するための措置を講ずることができる"
-    en "able to take measures to ensure sound and appropriate conduct of business" status "open"]
+@[provision "17_5/2/5", term "申請銀行が子会社対象銀行等の業務の健全かつ適切な遂行を確保するための措置を講ずることができること" en "the applicant bank can take measures to ensure sound and appropriate conduct of the business of the eligible bank, etc." status "open"]
 def «第十七条の五第二項第五号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_業務の健全かつ適切な遂行を確保するための措置を講ずることができる» «申請» = true
 
@@ -791,8 +832,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第二項第五号の基準»; infer_instance
 
 /-- 第二項第六号: 当該認可に係る子会社対象銀行等がその業務を的確かつ公正に遂行することができること。 -/
-@[provision "17_5/2/6", term "業務を的確かつ公正に遂行することができる" context "第十七条の五"
-    en "able to conduct its business properly and fairly (Article 17-5)" status "open"]
+@[provision "17_5/2/6", term "当該認可に係る子会社対象銀行等がその業務を的確かつ公正に遂行することができること" en "the eligible bank, etc. to which the authorization pertains can conduct its business properly and fairly" status "open"]
 def «第十七条の五第二項第六号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_会社が業務を的確かつ公正に遂行できる» «申請» = true
 
@@ -801,7 +841,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第二項第六号の基準»; infer_instance
 
 /-- 第二項: 各号に掲げる基準のすべてに適合する。 -/
-@[provision "17_5/2"]
+@[provision "17_5/2", term "次に掲げる基準に適合する" en "meets the following criteria"]
 def «第十七条の五第二項の基準に適合する» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第一号の基準» w «申請» ∧ «第十七条の五第二項第二号の基準» w «申請» ∧
   «第十七条の五第二項第三号の基準» w «申請» ∧ «第十七条の五第二項第四号の基準» w «申請» ∧
@@ -811,43 +851,42 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
     Decidable («第十七条の五第二項の基準に適合する» w a) := by
   unfold «第十七条の五第二項の基準に適合する»; infer_instance
 
-/-- 第二項（第三項・第九項において準用する場合を含む。）: 「申請の場合」（第一項、又は準用する項の認可を受け
-ようとする場合）に当たる申請書が提出されたときは、金融庁長官は各号の基準に適合するかどうかを審査するものと
-する。期限の定めはない。金融庁長官が申請銀行に対して負う。 -/
-@[provision "17_5/2"]
-def «第十七条の五第二項の基準による審査義務» (w : «第十七条の五の事実») («申請銀行» : Ref «民法».«人»)
-    («申請» : Ref «第十七条の五の申請») («申請の場合» : Bool) :
+/-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
+ものとする。期限の定めはない。 -/
+@[provision "17_5/2", term "金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for authorization under the preceding paragraph has been filed, the Commissioner of the Financial Services Agency shall examine whether it meets the following criteria"]
+def «第十七条の五第二項の審査義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
+    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧ «申請の場合» = true then
+  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧
+      «第十七条の五第一項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
     some { obligor := .organ «金融庁設置法».«金融庁長官»
            owedTo := .person «申請銀行»
            deadline := .continuing }
   else none
 
-/-- 第二項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
-ものとする。期限の定めはない。 -/
-@[provision "17_5/2", term "子会社対象銀行等を子会社とすることについての認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for authorization to make an eligible bank, etc. a subsidiary"]
-def «第十七条の五第二項の審査義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
-    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五第二項の基準による審査義務» w «申請銀行» «申請»
-    (decide («第十七条の五第一項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
-
 /-- 第三項（第二項の準用）: 第三項の認可の申請についての審査義務。 -/
-@[provision "17_5/3", applies "17_5/2"]
+@[provision "17_5/3", applies "17_5/2", term "次に掲げる基準に適合するかどうかを審査するものとする" en "shall examine whether the following criteria are met (applied under paragraph 3)"]
 def «第十七条の五第三項において準用する第二項の審査義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五第二項の基準による審査義務» w «申請銀行» «申請»
-    (decide («第十七条の五第三項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧
+      «第十七条の五第三項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .organ «金融庁設置法».«金融庁長官»
+           owedTo := .person «申請銀行»
+           deadline := .continuing }
+  else none
 
 /-- 第九項（第二項の準用）: 第九項の認可の申請についての審査義務。 -/
-@[provision "17_5/9", applies "17_5/2"]
+@[provision "17_5/9", applies "17_5/2", term "次に掲げる基準に適合するかどうかを審査するものとする" en "shall examine whether the following criteria are met (applied under paragraph 9)"]
 def «第十七条の五第九項において準用する第二項の審査義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五第二項の基準による審査義務» w «申請銀行» «申請»
-    (decide («第十七条の五第九項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧
+      «第十七条の五第九項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .organ «金融庁設置法».«金融庁長官»
+           owedTo := .person «申請銀行»
+           deadline := .continuing }
+  else none
 
 /-- 第二項（第三項・第九項において準用する場合を含む。）の義務を満たす: 義務が生じていれば、金融庁長官が
 各号の基準に適合するかどうかを審査している。 -/
@@ -866,7 +905,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-! ## 第四項・第十項 承認の申請 -/
 
 /-- 第四項第一号: 理由書。 -/
-@[provision "17_5/4/1"]
+@[provision "17_5/4/1", term "理由書" en "statement of reasons"]
 def «第十七条の五第四項第一号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_理由書» «申請» = true
 
@@ -875,7 +914,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第四項第一号の書面»; infer_instance
 
 /-- 第四項第二号イ: 名称及び主たる営業所又は事務所の位置を記載した書面。 -/
-@[provision "17_5/4/2/1"]
+@[provision "17_5/4/2/1", term "名称及び主たる営業所又は事務所の位置を記載した書面" en "document stating the name and the location of the principal business office or office"]
 def «第十七条の五第四項第二号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号イの書面» w «申請» «会社»
@@ -885,7 +924,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第四項第二号イの書面»; infer_instance
 
 /-- 第四項第二号ロ: 業務の内容を記載した書面。 -/
-@[provision "17_5/4/2/2"]
+@[provision "17_5/4/2/2", term "業務の内容を記載した書面" en "document stating the business"]
 def «第十七条の五第四項第二号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ロの書面» w «申請» «会社»
@@ -896,7 +935,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第四項第二号ハ: 最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他
 最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/4/2/3"]
+@[provision "17_5/4/2/3", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement and statement of changes in shareholders' equity (including similar documents) and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第四項第二号ハの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ハの書面» w «申請» «会社»
@@ -907,7 +946,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第四項第二号ニ: 役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を
 記載した書面。 -/
-@[provision "17_5/4/2/4"]
+@[provision "17_5/4/2/4", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "document stating the titles and names of the officers (including the person to perform duties where an officer is a juridical person)"]
 def «第十七条の五第四項第二号ニの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ニの書面» w «申請» «会社»
@@ -918,7 +957,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第四項第二号: 当該承認に係る子会社対象会社（法第十六条の二第一項に規定する子会社対象会社）以外の外国の
 会社に関するイからニまでの書面。 -/
-@[provision "17_5/4/2"]
+@[provision "17_5/4/2", term "当該承認に係る子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいう。以下この条において同じ。）以外の外国の会社に関する次に掲げる書面" en "the following documents concerning the foreign company other than an eligible subsidiary company to which the approval pertains"]
 def «第十七条の五第四項第二号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第四項第二号イの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
   «第十七条の五第四項第二号ロの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
@@ -930,7 +969,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第四項第二号の書面»; infer_instance
 
 /-- 第四項第三号: その他法第十六条の二第八項の承認に係る審査をするため参考となるべき事項を記載した書面。 -/
-@[provision "17_5/4/3"]
+@[provision "17_5/4/3", term "その他法第十六条の二第八項の承認に係る審査をするため参考となるべき事項を記載した書面" en "document stating other matters useful for the examination for approval under Article 16-2(8) of the Act"]
 def «第十七条の五第四項第三号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_審査の参考となるべき事項を記載した書面» «申請» = true
 
@@ -939,7 +978,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第四項第三号の書面»; infer_instance
 
 /-- 第四項各号: 承認申請書に添付すべき書面がすべて添付されている。 -/
-@[provision "17_5/4"]
+@[provision "17_5/4", term "次に掲げる書面" en "the following documents"]
 def «第十七条の五第四項の添付書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第四項第一号の書面» w «申請» ∧ «第十七条の五第四項第二号の書面» w «申請» ∧
   «第十七条の五第四項第三号の書面» w «申請»
@@ -950,20 +989,26 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第四項: 銀行は、法第十六条の二第八項の承認を受けようとするときは、承認申請書に各号の書面を添付して
 金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/4", term "法第十六条の二第八項の承認申請書の提出" paraphrase "法第十六条の二第八項の承認を受けようとするときは、承認申請書" en "submission of an application for approval under Article 16-2(8) of the Act"]
+@[provision "17_5/4", term "銀行は、法第十六条の二第八項の承認を受けようとするときは、承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank intending to obtain approval under Article 16-2(8) of the Act must submit to the Commissioner an application for approval with the following documents attached"]
 def «第十七条の五第四項の承認申請書の提出義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第四項の承認を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第四項の承認を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第十項（第四項の準用）: 法第十六条の二第十四項の承認を受けようとする銀行の承認申請書の提出義務。 -/
-@[provision "17_5/10", applies "17_5/4"]
+@[provision "17_5/10", applies "17_5/4", term "承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "must submit to the Commissioner an application for approval with the following documents attached (applied under paragraph 10)"]
 def «第十七条の五第十項において準用する第四項の提出義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第十項の承認を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第十項の承認を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第四項の義務を満たす: 義務が生じていれば、各号の書面を添付した承認申請書を金融庁長官に提出している。 -/
 @[provision "17_5/4"]
@@ -993,7 +1038,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-! ## 第五項 延長の申請 -/
 
 /-- 第五項第一号: 理由書。 -/
-@[provision "17_5/5/1"]
+@[provision "17_5/5/1", term "理由書" en "statement of reasons"]
 def «第十七条の五第五項第一号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_理由書» «申請» = true
 
@@ -1003,7 +1048,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第五項第二号: 当該延長に係る子会社対象会社以外の外国の会社の議決権の保有に関する方針を記載した書面
 （議決権は第十一項により法第二条第十一項を準用して数える。）。 -/
-@[provision "17_5/5/2"]
+@[provision "17_5/5/2", term "当該延長に係る子会社対象会社以外の外国の会社の議決権の保有に関する方針を記載した書面" en "document stating the policy on holding the voting rights of the foreign company other than an eligible subsidiary company to which the extension pertains"]
 def «第十七条の五第五項第二号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_議決権の保有に関する方針を記載した書面» «申請» = true
 
@@ -1012,7 +1057,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第五項第二号の書面»; infer_instance
 
 /-- 第五項第三号イ: 名称及び主たる営業所又は事務所の位置を記載した書面。 -/
-@[provision "17_5/5/3/1"]
+@[provision "17_5/5/3/1", term "名称及び主たる営業所又は事務所の位置を記載した書面" en "document stating the name and the location of the principal business office or office"]
 def «第十七条の五第五項第三号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号イの書面» w «申請» «会社»
@@ -1022,7 +1067,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第五項第三号イの書面»; infer_instance
 
 /-- 第五項第三号ロ: 業務の内容を記載した書面。 -/
-@[provision "17_5/5/3/2"]
+@[provision "17_5/5/3/2", term "業務の内容を記載した書面" en "document stating the business"]
 def «第十七条の五第五項第三号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ロの書面» w «申請» «会社»
@@ -1033,7 +1078,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第五項第三号ハ: 最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他
 最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/5/3/3"]
+@[provision "17_5/5/3/3", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement and statement of changes in shareholders' equity (including similar documents) and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第五項第三号ハの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ハの書面» w «申請» «会社»
@@ -1044,7 +1089,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第五項第三号ニ: 役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を
 記載した書面。 -/
-@[provision "17_5/5/3/4"]
+@[provision "17_5/5/3/4", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "document stating the titles and names of the officers (including the person to perform duties where an officer is a juridical person)"]
 def «第十七条の五第五項第三号ニの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ニの書面» w «申請» «会社»
@@ -1054,7 +1099,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第五項第三号ニの書面»; infer_instance
 
 /-- 第五項第三号: 当該延長に係る子会社対象会社以外の外国の会社に関するイからニまでの書面。 -/
-@[provision "17_5/5/3"]
+@[provision "17_5/5/3", term "当該延長に係る子会社対象会社以外の外国の会社に関する次に掲げる書面" en "the following documents concerning the foreign company other than an eligible subsidiary company to which the extension pertains"]
 def «第十七条の五第五項第三号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第五項第三号イの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
   «第十七条の五第五項第三号ロの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
@@ -1067,7 +1112,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第五項第四号: その他法第十六条の二第十項の規定による延長に係る審査をするため参考となるべき事項を
 記載した書面。 -/
-@[provision "17_5/5/4"]
+@[provision "17_5/5/4", term "その他法第十六条の二第十項の規定による延長に係る審査をするため参考となるべき事項を記載した書面" en "document stating other matters useful for the examination for extension under Article 16-2(10) of the Act"]
 def «第十七条の五第五項第四号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_審査の参考となるべき事項を記載した書面» «申請» = true
 
@@ -1076,7 +1121,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第五項第四号の書面»; infer_instance
 
 /-- 第五項各号: 延長申請書に添付すべき書面がすべて添付されている。 -/
-@[provision "17_5/5"]
+@[provision "17_5/5", term "次に掲げる書面" en "the following documents"]
 def «第十七条の五第五項の添付書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第五項第一号の書面» w «申請» ∧ «第十七条の五第五項第二号の書面» w «申請» ∧
   «第十七条の五第五項第三号の書面» w «申請» ∧ «第十七条の五第五項第四号の書面» w «申請»
@@ -1087,12 +1132,15 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第五項: 銀行は、法第十六条の二第十項の規定による延長を申請しようとするときは、延長申請書に各号の書面を
 添付して金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/5", term "延長申請書の提出" paraphrase "延長申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for extension"]
+@[provision "17_5/5", term "銀行は、法第十六条の二第十項の規定による延長を申請しようとするときは、延長申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank intending to apply for extension under Article 16-2(10) of the Act must submit to the Commissioner an application for extension with the following documents attached"]
 def «第十七条の五第五項の延長申請書の提出義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第五項の延長を申請しようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第五項の延長を申請しようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第五項の義務を満たす: 義務が生じていれば、各号の書面を添付した延長申請書を金融庁長官に提出している。 -/
 @[provision "17_5/5"]
@@ -1108,7 +1156,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 /-! ## 第六項 法第十六条の二第十一項の認可の申請 -/
 
 /-- 第六項第一号: 理由書。 -/
-@[provision "17_5/6/1"]
+@[provision "17_5/6/1", term "理由書" en "statement of reasons"]
 def «第十七条の五第六項第一号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_理由書» «申請» = true
 
@@ -1118,7 +1166,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第六項第二号イ: 最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の
 状況を知ることができる書面。 -/
-@[provision "17_5/6/2/1"]
+@[provision "17_5/6/2/1", term "最終の貸借対照表、損益計算書、株主資本等変動計算書その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement, statement of changes in shareholders' equity and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第六項第二号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第二号イの書面» w «申請»
 
@@ -1127,7 +1175,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第二号イの書面»; infer_instance
 
 /-- 第六項第二号ロ: 当該認可後における収支の見込みを記載した書面。 -/
-@[provision "17_5/6/2/2"]
+@[provision "17_5/6/2/2", term "当該認可後における収支の見込みを記載した書面" en "document stating projected income and expenditure after the authorization"]
 def «第十七条の五第六項第二号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第二号ロの書面» w «申請»
 
@@ -1136,7 +1184,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第二号ロの書面»; infer_instance
 
 /-- 第六項第二号: 当該銀行に関するイ及びロの書面。 -/
-@[provision "17_5/6/2"]
+@[provision "17_5/6/2", term "当該銀行に関する次に掲げる書面" en "the following documents concerning the bank"]
 def «第十七条の五第六項第二号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第六項第二号イの書面» w «申請» ∧ «第十七条の五第六項第二号ロの書面» w «申請»
 
@@ -1146,7 +1194,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第六項第三号イ: 当該銀行及びその子会社等につき連結して記載した最終の貸借対照表等その他これらの会社の
 最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/6/3/1"]
+@[provision "17_5/6/3/1", term "当該銀行及びその子会社等につき連結して記載した最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他これらの会社の最近における業務、財産及び損益の状況を知ることができる書面" en "consolidated latest balance sheet etc. of the bank and its subsidiaries, etc. and other documents showing their recent business, assets and profit and loss"]
 def «第十七条の五第六項第三号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第三号イの書面» w «申請»
 
@@ -1156,7 +1204,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第六項第三号ロ: 当該認可後における当該銀行及びその子会社等（子会社となる会社を含む。）の収支及び連結
 自己資本比率の見込みを記載した書面。 -/
-@[provision "17_5/6/3/2"]
+@[provision "17_5/6/3/2", term "当該認可後における当該銀行及びその子会社等（子会社となる会社を含む。）の収支及び連結自己資本比率の見込みを記載した書面" en "document stating projected income and expenditure and consolidated capital adequacy ratio of the bank and its subsidiaries, etc. (including companies becoming subsidiaries) after the authorization"]
 def «第十七条の五第六項第三号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第一項第三号ロの書面» w «申請»
 
@@ -1165,7 +1213,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第三号ロの書面»; infer_instance
 
 /-- 第六項第三号: 当該銀行及びその子会社等に関するイ及びロの書面。 -/
-@[provision "17_5/6/3"]
+@[provision "17_5/6/3", term "当該銀行及びその子会社等に関する次に掲げる書面" en "the following documents concerning the bank and its subsidiaries, etc."]
 def «第十七条の五第六項第三号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第六項第三号イの書面» w «申請» ∧ «第十七条の五第六項第三号ロの書面» w «申請»
 
@@ -1174,7 +1222,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第三号の書面»; infer_instance
 
 /-- 第六項第四号イ: 名称及び主たる営業所又は事務所の位置を記載した書面。 -/
-@[provision "17_5/6/4/1"]
+@[provision "17_5/6/4/1", term "名称及び主たる営業所又は事務所の位置を記載した書面" en "document stating the name and the location of the principal business office or office"]
 def «第十七条の五第六項第四号イの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号イの書面» w «申請» «会社»
@@ -1184,7 +1232,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第四号イの書面»; infer_instance
 
 /-- 第六項第四号ロ: 業務の内容を記載した書面。 -/
-@[provision "17_5/6/4/2"]
+@[provision "17_5/6/4/2", term "業務の内容を記載した書面" en "document stating the business"]
 def «第十七条の五第六項第四号ロの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ロの書面» w «申請» «会社»
@@ -1195,7 +1243,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第六項第四号ハ: 最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他
 最近における業務、財産及び損益の状況を知ることができる書面。 -/
-@[provision "17_5/6/4/3"]
+@[provision "17_5/6/4/3", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書（これらに類する書面を含む。）その他最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement and statement of changes in shareholders' equity (including similar documents) and other documents showing recent business, assets and profit and loss"]
 def «第十七条の五第六項第四号ハの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ハの書面» w «申請» «会社»
@@ -1206,7 +1254,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第六項第四号ニ: 役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を
 記載した書面。 -/
-@[provision "17_5/6/4/4"]
+@[provision "17_5/6/4/4", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "document stating the titles and names of the officers (including the person to perform duties where an officer is a juridical person)"]
 def «第十七条の五第六項第四号ニの書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請»)
     («会社» : Ref «民法».«人») : Prop :=
   «第十七条の五第一項第四号ニの書面» w «申請» «会社»
@@ -1216,7 +1264,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第四号ニの書面»; infer_instance
 
 /-- 第六項第四号: 当該認可に係る子会社対象会社以外の外国の会社に関するイからニまでの書面。 -/
-@[provision "17_5/6/4"]
+@[provision "17_5/6/4", term "当該認可に係る子会社対象会社以外の外国の会社に関する次に掲げる書面" en "the following documents concerning the foreign company other than an eligible subsidiary company to which the authorization pertains"]
 def «第十七条の五第六項第四号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第六項第四号イの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
   «第十七条の五第六項第四号ロの書面» w «申請» (w.«第十七条の五_申請に係る会社» «申請») ∧
@@ -1230,7 +1278,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 /-- 第六項第五号: 当該認可に係る子会社対象会社以外の外国の会社を子会社とすることにより、当該銀行又はその
 子会社が国内の会社の議決権を合算してその基準議決権数を超えて保有することとなる場合には、当該国内の会社
 （認可後の状況の人のうちに求める。）の名称及び業務の内容を記載した書面。 -/
-@[provision "17_5/6/5"]
+@[provision "17_5/6/5", term "当該認可に係る子会社対象会社以外の外国の会社を子会社とすることにより、当該銀行又はその子会社が国内の会社の議決権を合算してその基準議決権数を超えて保有することとなる場合には、当該国内の会社の名称及び業務の内容を記載した書面" en "where the bank or its subsidiaries come to hold in aggregate voting rights of a domestic company exceeding the base number by making the foreign company a subsidiary, a document stating the name and business of that domestic company"]
 def «第十七条の五第六項第五号の書面» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   ∀ d ∈ «認可後».«この状況の人»,
@@ -1243,7 +1291,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
   unfold «第十七条の五第六項第五号の書面»; infer_instance
 
 /-- 第六項第六号: その他次項の規定による審査をするため参考となるべき事項を記載した書面。 -/
-@[provision "17_5/6/6"]
+@[provision "17_5/6/6", term "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "document stating other matters useful for the examination under the next paragraph"]
 def «第十七条の五第六項第六号の書面» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_審査の参考となるべき事項を記載した書面» «申請» = true
 
@@ -1252,7 +1300,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第六項第六号の書面»; infer_instance
 
 /-- 第六項各号: 認可申請書に添付すべき書面がすべて添付されている。 -/
-@[provision "17_5/6"]
+@[provision "17_5/6", term "次に掲げる書面" en "the following documents"]
 def «第十七条の五第六項の添付書面» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第六項第一号の書面» w «申請» ∧ «第十七条の五第六項第二号の書面» w «申請» ∧
@@ -1265,20 +1313,26 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第六項: 銀行は、法第十六条の二第十一項の認可を受けようとするときは、認可申請書に各号の書面を添付して
 金融庁長官に提出しなければならない。期限の定めはない。 -/
-@[provision "17_5/6", term "法第十六条の二第十一項の認可申請書の提出" paraphrase "法第十六条の二第十一項の認可を受けようとするときは、認可申請書" en "submission of an application for authorization under Article 16-2(11) of the Act"]
+@[provision "17_5/6", term "銀行は、法第十六条の二第十一項の認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank intending to obtain authorization under Article 16-2(11) of the Act must submit to the Commissioner an application for authorization with the following documents attached"]
 def «第十七条の五第六項の認可申請書の提出義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
     («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第六項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第六項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第八項（第六項の準用）: 法第十六条の二第十二項ただし書の認可を受けようとする銀行の認可申請書の提出義務。 -/
-@[provision "17_5/8", applies "17_5/6"]
+@[provision "17_5/8", applies "17_5/6", term "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "must submit to the Commissioner an application for authorization with the following documents attached (applied under paragraph 8)"]
 def «第十七条の五第八項において準用する第六項の提出義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五の申請書の提出義務» «申請銀行»
-    (decide («第十七条の五第八項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if «第十七条の五第八項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .person «申請銀行»
+           owedTo := .organ «金融庁設置法».«金融庁長官»
+           deadline := .continuing }
+  else none
 
 /-- 第六項の義務を満たす: 義務が生じていれば、各号の書面を添付した認可申請書を金融庁長官に提出している。 -/
 @[provision "17_5/6"]
@@ -1311,7 +1365,7 @@ instance (w : «第十七条の五の事実») (v : «第十七条の五の二�
 
 /-- 第七項第一号: 申請銀行の資本金の額が当該申請に係る子会社対象会社以外の外国の会社の議決権を取得し、又は
 保有するに足りる十分な額であること（第二項第一号と同じ判断）。 -/
-@[provision "17_5/7/1"]
+@[provision "17_5/7/1", term "当該申請をした銀行（以下この項において「申請銀行」という。）の資本金の額が当該申請に係る子会社対象会社以外の外国の会社の議決権を取得し、又は保有するに足りる十分な額であること" en "the amount of stated capital of the applicant bank is sufficient to acquire or hold the voting rights of the foreign company to which the application pertains"]
 def «第十七条の五第七項第一号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第一号の基準» w «申請»
 
@@ -1321,7 +1375,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第七項第二号: 申請銀行及びその子会社等（当該認可に係る子会社対象会社以外の外国の会社を含む。）の連結自己
 資本比率が適正な水準となることが見込まれること（第二項第二号と同じ判断）。 -/
-@[provision "17_5/7/2"]
+@[provision "17_5/7/2", term "申請銀行及びその子会社等（当該認可に係る子会社対象会社以外の外国の会社を含む。）の連結自己資本比率が適正な水準となることが見込まれること" en "the consolidated capital adequacy ratio of the applicant bank and its subsidiaries, etc. (including the foreign company) is expected to be at an appropriate level"]
 def «第十七条の五第七項第二号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第二号の基準» w «申請»
 
@@ -1330,7 +1384,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第七項第二号の基準»; infer_instance
 
 /-- 第七項第三号: 申請銀行の最近における業務、財産及び損益の状況が良好であること（第二項第三号と同じ判断）。 -/
-@[provision "17_5/7/3"]
+@[provision "17_5/7/3", term "申請銀行の最近における業務、財産及び損益の状況が良好であること" en "the applicant bank's recent business, assets and profit and loss are in good condition"]
 def «第十七条の五第七項第三号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第三号の基準» w «申請»
 
@@ -1340,7 +1394,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第七項第四号: 当該申請の時において申請銀行及びその子会社等の収支が良好であり、当該認可に係る子会社対象会社
 以外の外国の会社を子会社とした後も良好に推移することが見込まれること（第二項第四号と同じ判断）。 -/
-@[provision "17_5/7/4"]
+@[provision "17_5/7/4", term "当該申請の時において申請銀行及びその子会社等の収支が良好であり、当該認可に係る子会社対象会社以外の外国の会社を子会社とした後も良好に推移することが見込まれること" en "income and expenditure of the applicant bank and its subsidiaries, etc. are sound at the time of the application and expected to remain sound after the foreign company becomes a subsidiary"]
 def «第十七条の五第七項第四号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第四号の基準» w «申請»
 
@@ -1350,7 +1404,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第七項第五号: 申請銀行が子会社対象会社以外の外国の会社の業務の健全かつ適切な遂行を確保するための措置を
 講ずることができること（第二項第五号と同じ判断）。 -/
-@[provision "17_5/7/5"]
+@[provision "17_5/7/5", term "申請銀行が子会社対象会社以外の外国の会社の業務の健全かつ適切な遂行を確保するための措置を講ずることができること" en "the applicant bank can take measures to ensure sound and appropriate conduct of the business of the foreign company"]
 def «第十七条の五第七項第五号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第五号の基準» w «申請»
 
@@ -1360,7 +1414,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 
 /-- 第七項第六号: 当該認可に係る子会社対象会社以外の外国の会社がその業務を的確かつ公正に遂行することができる
 こと（第二項第六号と同じ判断）。 -/
-@[provision "17_5/7/6"]
+@[provision "17_5/7/6", term "当該認可に係る子会社対象会社以外の外国の会社がその業務を的確かつ公正に遂行することができること" en "the foreign company to which the authorization pertains can conduct its business properly and fairly"]
 def «第十七条の五第七項第六号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第二項第六号の基準» w «申請»
 
@@ -1372,7 +1426,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
 （外国特定金融関連業務会社にあつては、その営む金融関連業務における競争力に限る。）の確保その他の事情に
 照らして、申請銀行が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を子会社とすること
 が必要であると認められること。 -/
-@[provision "17_5/7/7", term "子会社とすることが必要であると認められる" en "is found necessary to make the foreign company a subsidiary in light of securing competitiveness and other circumstances" status "open"]
+@[provision "17_5/7/7", term "申請銀行が現に子会社としている子会社対象外国会社（法第十六条の二第九項第一号に規定する子会社対象外国会社をいう。）又は外国特定金融関連業務会社（同条第六項第一号に規定する外国特定金融関連業務会社をいう。以下この号において同じ。）の競争力（外国特定金融関連業務会社にあつては、当該外国特定金融関連業務会社の営む金融関連業務（同条第二項第二号に規定する金融関連業務をいう。第三十四条の十九第七項第五号において同じ。）における競争力に限る。）の確保その他の事情に照らして、申請銀行が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を子会社とすることが必要であると認められること" en "in light of securing the competitiveness of the eligible foreign subsidiary or foreign specified finance-related business company the applicant bank currently has as a subsidiary and other circumstances, it is found necessary for the applicant bank to make the foreign company a subsidiary" status "open"]
 def «第十七条の五第七項第七号の基準» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   w.«第十七条の五_子会社とすることが必要である» «申請» = true
 
@@ -1381,7 +1435,7 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
   unfold «第十七条の五第七項第七号の基準»; infer_instance
 
 /-- 第七項: 各号に掲げる基準のすべてに適合する。 -/
-@[provision "17_5/7"]
+@[provision "17_5/7", term "次に掲げる基準に適合する" en "meets the following criteria"]
 def «第十七条の五第七項の基準に適合する» (w : «第十七条の五の事実») («申請» : Ref «第十七条の五の申請») : Prop :=
   «第十七条の五第七項第一号の基準» w «申請» ∧ «第十七条の五第七項第二号の基準» w «申請» ∧
   «第十七条の五第七項第三号の基準» w «申請» ∧ «第十七条の五第七項第四号の基準» w «申請» ∧
@@ -1392,35 +1446,30 @@ instance (w : «第十七条の五の事実») (a : Ref «第十七条の五の�
     Decidable («第十七条の五第七項の基準に適合する» w a) := by
   unfold «第十七条の五第七項の基準に適合する»; infer_instance
 
-/-- 第七項（第八項において準用する場合を含む。）: 「申請の場合」（第六項、又は第八項の認可を受けようとする
-場合）に当たる申請書が提出されたときは、金融庁長官は各号の基準に適合するかどうかを審査するものとする。
-期限の定めはない。金融庁長官が申請銀行に対して負う。 -/
-@[provision "17_5/7"]
-def «第十七条の五第七項の基準による審査義務» (w : «第十七条の五の事実») («申請銀行» : Ref «民法».«人»)
-    («申請» : Ref «第十七条の五の申請») («申請の場合» : Bool) :
+/-- 第七項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
+ものとする。期限の定めはない。 -/
+@[provision "17_5/7", term "金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for authorization under the preceding paragraph has been filed, the Commissioner shall examine whether it meets the following criteria"]
+def «第十七条の五第七項の審査義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
+    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧ «申請の場合» = true then
+  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧
+      «第十七条の五第六項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
     some { obligor := .organ «金融庁設置法».«金融庁長官»
            owedTo := .person «申請銀行»
            deadline := .continuing }
   else none
 
-/-- 第七項: 金融庁長官は、前項の規定による認可の申請があつたときは、各号の基準に適合するかどうかを審査する
-ものとする。期限の定めはない。 -/
-@[provision "17_5/7", term "法第十六条の二第十一項の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査する" en "examination of an application for authorization under Article 16-2(11) of the Act"]
-def «第十七条の五第七項の審査義務» (w : «第十七条の五の事実») («認可後» : «第十七条の五の二の会社の事実»)
-    («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五第七項の基準による審査義務» w «申請銀行» «申請»
-    (decide («第十七条の五第六項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
-
 /-- 第八項（第七項の準用）: 法第十六条の二第十二項ただし書の認可の申請についての審査義務。 -/
-@[provision "17_5/8", applies "17_5/7"]
+@[provision "17_5/8", applies "17_5/7", term "次に掲げる基準に適合するかどうかを審査するものとする" en "shall examine whether the following criteria are met (applied under paragraph 8)"]
 def «第十七条の五第八項において準用する第七項の審査義務» (w : «第十七条の五の事実»)
     («認可後» : «第十七条の五の二の会社の事実») («申請銀行» : Ref «民法».«人») («申請» : Ref «第十七条の五の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第十七条の五第七項の基準による審査義務» w «申請銀行» «申請»
-    (decide («第十七条の五第八項の認可を受けようとする» w «認可後» «申請銀行» «申請»))
+  if w.«第十七条の五_申請書を金融庁長官に提出した» «申請» = true ∧
+      «第十七条の五第八項の認可を受けようとする» w «認可後» «申請銀行» «申請» then
+    some { obligor := .organ «金融庁設置法».«金融庁長官»
+           owedTo := .person «申請銀行»
+           deadline := .continuing }
+  else none
 
 /-- 第七項（第八項において準用する場合を含む。）の義務を満たす: 義務が生じていれば、金融庁長官が各号の基準に
 適合するかどうかを審査している。 -/

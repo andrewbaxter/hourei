@@ -48,7 +48,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第二項から第四項まで: 外国銀行代理銀行が所属外国銀行に生じた事由についてする、届出書の提出、公告及び掲示の
 内容、閲覧の方法に関する事実（法第五十二条の二の九の事実と金融庁長官等の事実を拡張する。）。 -/
-@[provision "34_2_34/2", situation]
+@[provision "34_2_34", situation]
 structure «第三十四条の二の三十四の事実» extends «第五十二条の二の九の事実», «金融庁長官等の事実» where
   /-- 第二項: その事由についての届出書に理由書その他参考となるべき事項を記載した書面を添付したか。 -/
   «第三十四条の二の三十四_届出書に理由書その他参考となるべき事項を記載した書面を添付した» :
@@ -71,20 +71,20 @@ structure «第三十四条の二の三十四の事実» extends «第五十二�
   /-- 第四項: 閲覧に供する措置を、当該外国銀行代理銀行のウェブサイトに掲載する方法によりしたか。 -/
   «第三十四条の二の三十四_ウェブサイトに掲載する方法により閲覧に供した» :
     («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Bool
-attribute [provision "34_2_34/2", term "届出書に理由書その他参考となるべき事項を記載した書面を添付した" paraphrase "届出書に理由書その他参考となるべき事項を記載した書面を添付して" en "has attached to the notification a statement of reasons and other documents stating matters for reference"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書に理由書その他参考となるべき事項を記載した書面を添付した»
-attribute [provision "34_2_34/2", term "届出書を提出した先" paraphrase "金融庁長官等に提出" en "authority to which the notification was submitted"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書を提出した先»
-attribute [provision "34_2_34/2", term "遅滞なく提出した" paraphrase "遅滞なく、金融庁長官等に提出" en "has submitted the notification without delay"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書を遅滞なく提出した»
-attribute [provision "34_2_34/2", term "半期ごとに一括して届出を行つた" paraphrase "半期ごとに一括して行うことができる" en "has made the notifications together for each half-year"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_半期ごとに一括して届出を行つた»
-attribute [provision "34_2_34/3", term "取引の処理の方針を示した" paraphrase "取引の処理の方針を示す" en "has shown the policy for handling transactions at the affiliated foreign bank in the public notice and posting"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_公告及び掲示に取引の処理の方針を示した»
-attribute [provision "34_2_34/4", term "ウェブサイトに掲載する方法により閲覧に供した" paraphrase "ウェブサイトに掲載する方法により" en "has made the information available for inspection by posting it on its website"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_ウェブサイトに掲載する方法により閲覧に供した»
+attribute [provision "34_2_34/2", term "届出書に理由書その他参考となるべき事項を記載した書面を添付し" en "has attached to the notification form a statement of reasons and other documents stating matters for reference"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書に理由書その他参考となるべき事項を記載した書面を添付した»
+attribute [provision "34_2_34/2", term "金融庁長官等に提出" en "submission to the Commissioner of the Financial Services Agency, etc. (the authority to which it was submitted)"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書を提出した先»
+attribute [provision "34_2_34/2", term "遅滞なく" en "without delay"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_届出書を遅滞なく提出した»
+attribute [provision "34_2_34/2", term "半期ごとに一括して行" en "made together for each half-year"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_半期ごとに一括して届出を行つた»
+attribute [provision "34_2_34/3", term "所属外国銀行における預金等その他その営む外国銀行代理業務に係る取引の処理の方針を示す" en "shows the policy for handling deposits, etc. and other transactions relating to the foreign bank agency services it conducts at the affiliated foreign bank"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_公告及び掲示に取引の処理の方針を示した»
+attribute [provision "34_2_34/4", term "当該外国銀行代理銀行のウェブサイトに掲載する方法により" en "by the method of posting on the foreign bank agency bank's website"] «銀行法施行規則».«第三十四条の二の三十四の事実».«第三十四条の二の三十四_ウェブサイトに掲載する方法により閲覧に供した»
 
 /-! ## 第一項 法第五十二条の二の九第一項第七号の場合 -/
 
 /-- 第一項: 法第五十二条の二の九第一項第七号に規定する内閣府令で定める場合は、（所属外国銀行の）発行済株式等の
 百分の五十を超える数又は額の株式又は持分を保有する者に変更があつた場合とする（変更の前の時点の状況 `«変更前»`
 と後の時点の状況 `w` を比べる。第三十三条第一項と同じ。）。 -/
-@[provision "34_2_34/1", term "法第五十二条の二の九第一項第七号に規定する内閣府令で定める場合"
-    en "cases specified by Cabinet Office Ordinance under Article 52-2-9(1)(vii) of the Act",
+@[provision "34_2_34/1", term "発行済株式等の百分の五十を超える数又は額の株式又は持分を保有する者に変更があつた場合"
+    en "where there has been a change in the person holding shares or equity exceeding fifty percent of the number or amount of the issued shares, etc.",
     defines «銀行法».«第五十二条の二の九第一項第七号該当»]
 def «第三十四条の二の三十四第一項の内閣府令で定める場合» («変更前» w : «銀行法施行令».«特殊関係者の判定の事実»)
     («所属外国銀行» : Ref «民法».«人») : Prop :=
@@ -97,21 +97,20 @@ instance («変更前» w : «銀行法施行令».«特殊関係者の判定の
 /-- 第一項: 外国銀行代理業務に係る所属外国銀行に生じた事由が法第五十二条の二の九第一項第七号のその他の事由である
 とき、その「内閣府令で定める場合に該当する」の入力が本項に適合している（その事由の前の時点の状況 `«変更前»` と
 後の時点の状況 `w` で、その所属外国銀行の株式等の保有者を比べる。）。その他の事由でなければ本項は問わない。 -/
-@[provision "34_2_34/1"]
+@[provision "34_2_34/1", term "法第五十二条の二の九第一項第七号に規定する内閣府令で定める場合は、発行済株式等の百分の五十を超える数又は額の株式又は持分を保有する者に変更があつた場合とする" en "the cases specified by Cabinet Office Ordinance under Article 52-2-9(1)(vii) of the Act are where there has been a change in the person holding shares or equity exceeding fifty percent of the number or amount of the issued shares, etc."]
 def «第五十二条の二の九第一項第七号の入力が第三十四条の二の三十四第一項に適合する»
     («変更前» : «銀行法施行令».«特殊関係者の判定の事実») (w : «第五十二条の二の九の事実»)
     («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
-  match w.«第五十二条の二の九_事由の種類» «事由» with
-  | .«その他の事由» b =>
-    (b = true ↔ «第三十四条の二の三十四第一項の内閣府令で定める場合» «変更前»
-      w.«to第五十二条の二の二の事実».«to第四十七条の外国銀行の事実».«to特殊関係者の判定の事実»
-      («第五十二条の二の九_所属外国銀行» w «外国銀行代理業務»))
-  | _ => True
+  w.«第五十二条の二の九_事由の種類» «事由» = .«その他の事由» →
+    (w.«第五十二条の二の九第一項第七号の内閣府令で定める場合に該当する» «事由» = true ↔
+      «第三十四条の二の三十四第一項の内閣府令で定める場合» «変更前»
+        w.«to第五十二条の二の二の事実».«to第四十七条の外国銀行の事実».«to特殊関係者の判定の事実»
+        («第五十二条の二の九_所属外国銀行» w «外国銀行代理業務»))
 
 instance («変更前» : «銀行法施行令».«特殊関係者の判定の事実») (w : «第五十二条の二の九の事実»)
     (u : Ref «業務») (e : Ref «第五十二条の二の九の事由») :
     Decidable («第五十二条の二の九第一項第七号の入力が第三十四条の二の三十四第一項に適合する» «変更前» w u e) := by
-  unfold «第五十二条の二の九第一項第七号の入力が第三十四条の二の三十四第一項に適合する»; split <;> infer_instance
+  unfold «第五十二条の二の九第一項第七号の入力が第三十四条の二の三十四第一項に適合する»; infer_instance
 
 /-! ## 第二項 届出書の提出 -/
 
@@ -119,7 +118,7 @@ instance («変更前» : «銀行法施行令».«特殊関係者の判定の�
 その他参考となるべき事項を記載した書面を添付して、遅滞なく、金融庁長官等に提出しなければならない。同項の届出
 義務が生ずる事由について生じ、外国銀行代理銀行が、同項の届出を受理する権限を行う行政機関（法第五十九条）に
 対して負う。 -/
-@[provision "34_2_34/2", term "所属外国銀行に関する届出書の提出" paraphrase "金融庁長官等に提出しなければならない" en "submission of the notification form concerning a principal foreign bank"]
+@[provision "34_2_34/2", term "外国銀行代理銀行は、法第五十二条の二の九第一項の規定による届出をしようとするときは、届出書に理由書その他参考となるべき事項を記載した書面を添付して、遅滞なく、金融庁長官等に提出しなければならない" en "when a foreign bank agency bank intends to make a notification under Article 52-2-9(1) of the Act, it must submit the notification form, with a statement of reasons and other documents stating matters for reference attached, to the Commissioner of the Financial Services Agency, etc. without delay"]
 def «第三十四条の二の三十四第二項の提出義務» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («事由» : Ref «第五十二条の二の九の事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -134,10 +133,10 @@ def «第三十四条の二の三十四第二項の提出義務» (w : «第三�
 
 /-- 第二項ただし書: 法第五十二条の二の九第一項第一号に係る届出は、半期ごとに一括して行うことができる（第一号に
 係る届出であり、半期ごとに一括して行つた。）。 -/
-@[provision "34_2_34/2"]
+@[provision "34_2_34/2", term "ただし、同項第一号に係る届出は、半期ごとに一括して行うことができる" en "however, notifications relating to item 1 of that paragraph may be made together for each half-year"]
 def «第三十四条の二の三十四第二項ただし書_半期ごとに一括して行つた» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
-  «第五十二条の二の九第一項第一号該当» (w.«第五十二条の二の九_事由の種類» «事由») ∧
+  w.«第五十二条の二の九_事由の種類» «事由» = .«資本金又は出資の額の変更» ∧
     w.«第三十四条の二の三十四_半期ごとに一括して届出を行つた» «外国銀行代理銀行» «事由» = true
 
 instance (w : «第三十四条の二の三十四の事実») (b : Ref «民法».«人») (e : Ref «第五十二条の二の九の事由») :
@@ -167,7 +166,7 @@ instance (w : «第三十四条の二の三十四の事実») (b : Ref «民法�
 
 /-- 第二項: 法第五十二条の二の九第一項の事由についての「内閣府令で定めるところにより届け出た」の入力が本項に適合
 している（届出義務が生ずる事由について、入力が本項の提出義務を満たすかと一致する。）。 -/
-@[provision "34_2_34/2"]
+@[provision "34_2_34/2", term "法第五十二条の二の九第一項の規定による届出" en "notification under Article 52-2-9(1) of the Act (made as this paragraph requires)"]
 def «第五十二条の二の九第一項の届出の入力が第三十四条の二の三十四第二項に適合する» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («事由» : Ref «第五十二条の二の九の事由») : Prop :=
@@ -183,27 +182,28 @@ instance (w : «第三十四条の二の三十四の事実») (b : Ref «民法�
 /-! ## 第三項 公告及び掲示の内容 -/
 
 /-- 第三項括弧書: 法第五十二条の二の九第一項第三号から第六号までに掲げる届出である。 -/
-@[provision "34_2_34/3"]
-def «第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
+@[provision "34_2_34/3", term "同条第一項第三号から第六号までに掲げる届出を行つた場合に限る" en "limited to cases where a notification listed in items 3 to 6 of paragraph 1 of that Article has been made"]
+def «第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
     Prop :=
-  «第五十二条の二の九第一項第三号該当» k ∨ «第五十二条の二の九第一項第四号該当» k ∨
-    «第五十二条の二の九第一項第五号該当» k ∨ «第五十二条の二の九第一項第六号該当» k
+  «第五十二条の二の九第一項第三号該当» w «事由» ∨ «第五十二条の二の九第一項第四号該当» w «事由» ∨
+    w.«第五十二条の二の九_事由の種類» «事由» = .«銀行業に係る免許の取消し» ∨
+    w.«第五十二条の二の九_事由の種類» «事由» = .«破産手続開始の決定»
 
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» k) := by
+instance (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
+    Decidable («第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» w «事由») := by
   unfold «第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出»; infer_instance
 
 /-- 第三項: 外国銀行代理銀行は、法第五十二条の二の九第二項による公告及び掲示をするとき（同条第一項第三号から
 第六号までに掲げる届出を行つた場合に限る。）は、所属外国銀行における預金等その他その営む外国銀行代理業務に係る
 取引の処理の方針を示すものとする（期限の定めがないので `.continuing`。特定の者に対して負うものではない。）。 -/
-@[provision "34_2_34/3", term "所属外国銀行における取引の処理の方針の表示" paraphrase "取引の処理の方針を示すものとする" en "statement of the policy for handling transactions at the principal foreign bank"]
+@[provision "34_2_34/3", term "外国銀行代理銀行は、法第五十二条の二の九第二項による公告及び掲示をするとき（同条第一項第三号から第六号までに掲げる届出を行つた場合に限る。）は、所属外国銀行における預金等その他その営む外国銀行代理業務に係る取引の処理の方針を示すものとする" en "when making the public notice and posting under Article 52-2-9(2) of the Act (limited to cases where a notification listed in items 3 to 6 of paragraph 1 of that Article has been made), a foreign bank agency bank is to show the policy for handling deposits, etc. and other transactions relating to the foreign bank agency services it conducts at the affiliated foreign bank"]
 def «第三十四条の二の三十四第三項の方針を示す義務» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («事由» : Ref «第五十二条の二の九の事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二の九_外国銀行代理銀行» w.«to第五十二条の二の九の事実» «外国銀行代理銀行» «外国銀行代理業務» ∧
       («第五十二条の二の九第二項の公告義務» w.«to第五十二条の二の九の事実» «外国銀行代理銀行» «外国銀行代理業務»
         «事由»).isSome = true ∧
-      «第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» (w.«第五十二条の二の九_事由の種類» «事由») then
+      «第三十四条の二の三十四第三項_第三号から第六号までに掲げる届出» w.«to第五十二条の二の九の事実» «事由» then
     some { obligor := .person «外国銀行代理銀行», owedTo := .none, deadline := .continuing }
   else none
 
@@ -225,7 +225,7 @@ instance (w : «第三十四条の二の三十四の事実») (b : Ref «民法�
 /-- 第四項: 法第五十二条の二の九第三項の外国銀行代理銀行は、同項の規定による閲覧に供する措置をするときは、
 当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない（期限の定めがないので
 `.continuing`。特定の者に対して負うものではない。）。 -/
-@[provision "34_2_34/4", term "ウェブサイトに掲載する方法による閲覧" paraphrase "当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない" en "making available for inspection by posting on the bank's website"]
+@[provision "34_2_34/4", term "法第五十二条の二の九第三項の外国銀行代理銀行は、同項の規定による閲覧に供する措置をするときは、当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない" en "when the foreign bank agency bank under Article 52-2-9(3) of the Act takes the measure of making information available for inspection under that paragraph, it must do so by posting it on its website"]
 def «第三十四条の二の三十四第四項のウェブサイトに掲載する義務» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («事由» : Ref «第五十二条の二の九の事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -251,7 +251,7 @@ instance (w : «第三十四条の二の三十四の事実») (b : Ref «民法�
 
 /-- 第四項: 法第五十二条の二の九第三項の事由についての「内閣府令で定めるところにより閲覧に供した」の入力が本項に
 適合している（本項の義務が生ずる事由について、ウェブサイトに掲載する方法によつたかと一致する。）。 -/
-@[provision "34_2_34/4"]
+@[provision "34_2_34/4", term "同項の規定による閲覧に供する措置" en "the measure of making information available for inspection under that paragraph (taken as this paragraph requires)"]
 def «第五十二条の二の九第三項の閲覧の入力が第三十四条の二の三十四第四項に適合する» (w : «第三十四条の二の三十四の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («事由» : Ref «第五十二条の二の九の事由») : Prop :=

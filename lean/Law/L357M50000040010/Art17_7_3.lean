@@ -59,7 +59,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 structure «第十七条の七の三の事実» extends «第十七条の二の事実», «銀行法施行令».«法人等の支配の事実» where
 
 /-- 第一項・第二項括弧書: 会社 p が当該銀行の子法人等に該当しない。 -/
-@[provision "17_7_3/1"]
+@[provision "17_7_3/1", term "銀行の子法人等に該当しない" en "not falling under a subsidiary corporation, etc. of the bank"]
 def «第十七条の七の三_銀行の子法人等に該当しない» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») :
     Prop :=
   ¬ «銀行法施行令».«子法人等» w.«to法人等の支配の事実» «当該銀行» p
@@ -72,7 +72,7 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-- 第一項第一号イ: 当該銀行又はその子会社が当該投資事業有限責任組合の組合員となつているもの（第十七条の二第八項第一号イと
 同文）。 -/
-@[provision "17_7_3/1/1/1"]
+@[provision "17_7_3/1/1/1", term "当該銀行又はその子会社が当該投資事業有限責任組合の組合員となつているもの" en "one in which the bank or its subsidiary is a partner of the investment limited partnership"]
 def «第十七条の七の三第一項第一号イの組合» (w : «第十七条の七の三の事実») («当該銀行» : Ref «民法».«人»)
     (g : Ref «第一条の三の投資事業有限責任組合等») : Prop :=
   «第十七条の二第八項第一号イの組合» w.«to第十七条の二の事実» «当該銀行» g
@@ -82,7 +82,7 @@ instance (w : «第十七条の七の三の事実») (b : Ref «民法».«人»
   unfold «第十七条の七の三第一項第一号イの組合»; infer_instance
 
 /-- 第一項第一号ロ: 当該株式会社に当該銀行又はその子会社が出資しているもの（第十七条の二第八項第一号ロと同文）。 -/
-@[provision "17_7_3/1/1/2"]
+@[provision "17_7_3/1/1/2", term "当該株式会社に当該銀行又はその子会社が出資しているもの" en "one whose stock company the bank or its subsidiary has invested in"]
 def «第十七条の七の三第一項第一号ロの組合» (w : «第十七条の七の三の事実») («当該銀行» : Ref «民法».«人»)
     (g : Ref «第一条の三の投資事業有限責任組合等») : Prop :=
   «第十七条の二第八項第一号ロの組合» w.«to第十七条の二の事実» «当該銀行» g
@@ -93,7 +93,8 @@ instance (w : «第十七条の七の三の事実») (b : Ref «民法».«人»
 
 /-- 第一項第一号: 株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任
 組合員となる投資事業有限責任組合であつて、イ又はロに該当するものから出資を受けている会社（その日について）。 -/
-@[provision "17_7_3/1/1"]
+@[provision "17_7_3/1/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる投資事業有限責任組合であつて、次のいずれかに該当するものから出資を受けている会社"
+  en "company receiving investment from an investment limited partnership whose general partner is a stock company established through the business under Article 22(1)(vi) of the REVIC Act and which falls under either of the following"]
 def «第十七条の七の三第一項第一号の会社» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») («日» : Date) :
     Prop :=
   ∃ g ∈ w.«第十七条の二_出資を受けている組合» p «日»,
@@ -108,7 +109,8 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 /-- 第一項第二号: 事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを
 目的とした会社であつて、第十七条の二第六項第九号イからトまでのいずれかに該当するものが関与して策定した事業計画を実施している
 会社（第十七条の二第八項第二号と同文であり、同号の定義による。）。 -/
-@[provision "17_7_3/1/2"]
+@[provision "17_7_3/1/2", term "事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを目的とした会社であつて、第十七条の二第六項第九号イからトまでのいずれかに該当するものが関与して策定した事業計画を実施している会社"
+  en "company implementing a business plan formulated with the involvement of a company, aimed at business activities contributing to regional revitalization, that falls under Article 17-2(6)(ix)(a) to (g)"]
 def «第十七条の七の三第一項第二号の会社» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») («日» : Date) :
     Prop :=
   «第十七条の二第八項第二号の会社» w.«to第十七条の二の事実» «当該銀行» p «日»
@@ -119,7 +121,8 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-- 第一項: 次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社
 （その日について。子法人等の限定を除く。）。 -/
-@[provision "17_7_3/1"]
+@[provision "17_7_3/1", term "次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社"
+  en "company falling under any of the following items or whose business revitalization plan was prepared with the involvement of REVIC"]
 def «第十七条の七の三第一項_各号又は機構の関与» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人»)
     («日» : Date) : Prop :=
   «第十七条の七の三第一項第一号の会社» w «当該銀行» p «日» ∨ «第十七条の七の三第一項第二号の会社» w «当該銀行» p «日» ∨
@@ -131,7 +134,8 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-- 第一項: 「特例事業再生会社」とは、次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援
 機構が関与している会社（銀行の子法人等に該当しないものに限る。）をいう（判断の日の状況による。）。 -/
-@[provision "17_7_3/1", term "特例事業再生会社" en "special business revitalization company"]
+@[provision "17_7_3/1", term "次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社（銀行の子法人等に該当しないものに限る。第三項及び第三十五条第一項第十七号において「特例事業再生会社」と総称する"
+  en "company falling under any of the following items or whose revitalization plan REVIC was involved in (limited to those not a subsidiary corporation, etc. of the bank), collectively called \"special business revitalization company\""]
 def «特例事業再生会社» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ «会社» w.«to人及び法人の事実» p ∧
     «第十七条の七の三_銀行の子法人等に該当しない» w «当該銀行» p ∧
@@ -145,7 +149,7 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-- 第二項: 第十七条の六第一項第一号（担保権の実行による株式等の取得）又は第二号（代物弁済の受領による株式等の取得）に
 掲げる事由による取得である。 -/
-@[provision "17_7_3/2"]
+@[provision "17_7_3/2", term "第十七条の六第一項第一号又は第二号に掲げる事由" en "grounds listed in Article 17-6(1)(i) or (ii)"]
 def «第十七条の七の三第二項_除かれる事由» (w : «第十七条の七の三の事実») («当該銀行» : Ref «民法».«人»)
     (e : Ref «子会社化の事由») : Prop :=
   «第十七条の六第一項第一号» w.«to第十七条の四の事実» «当該銀行» e ∨
@@ -157,7 +161,8 @@ instance (w : «第十七条の七の三の事実») (b : Ref «民法».«人»
 
 /-- 第二項: 会社 p の、銀行又はその子会社（子会社となる会社を含む。）による議決権の取得のうち、当該事由によらないもの
 （日付の順）。 -/
-@[provision "17_7_3/2"]
+@[provision "17_7_3/2", term "その議決権を銀行又はその子会社（子会社となる会社を含む。以下この項において同じ。）の第十七条の六第一項第一号又は第二号に掲げる事由によらずに取得され"
+  en "its voting rights are acquired by a bank or its subsidiary otherwise than on the grounds in Article 17-6(1)(i) or (ii)"]
 def «第十七条の七の三第二項_算入する取得» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») :
     List (Ref «第十七条の二の議決権の取得») :=
   (w.«第十七条の二_議決権の取得» p).filter
@@ -167,7 +172,8 @@ def «第十七条の七の三第二項_算入する取得» (w : «第十七条
 の第十七条の六第一項第一号又は第二号に掲げる事由によらずに取得されたとき（二回以上にわたり取得された場合にあつては、当該事由
 によらずに最後に取得されたとき）に前項に規定する会社に該当していたものも、その議決権が当該事由によらずに新たに取得されない
 限り、当該銀行に係る法第十六条の四第八項に規定する内閣府令で定める会社に該当するものとする。 -/
-@[provision "17_7_3/2"]
+@[provision "17_7_3/2", term "前項に規定する会社のほか、会社（銀行の子法人等に該当しないものに限る。）であつて、その議決権を銀行又はその子会社（子会社となる会社を含む。以下この項において同じ。）の第十七条の六第一項第一号又は第二号に掲げる事由によらずに取得されたとき（当該会社の議決権が当該銀行又はその子会社により二回以上にわたり取得された場合にあつては、当該事由によらずに最後に取得されたとき）に前項に規定する会社に該当していたものも、その議決権が当該事由によらずに新たに取得されない限り、当該銀行に係る法第十六条の四第八項に規定する内閣府令で定める会社に該当するものとする"
+  en "in addition to the companies in the preceding paragraph, a company (not a subsidiary corporation, etc. of the bank) that fell under the preceding paragraph when its voting rights were (last) acquired by the bank or its subsidiary otherwise than on those grounds is also a company specified under Article 16-4(8) of the Act for the bank, unless its voting rights are newly so acquired"]
 def «第十七条の七の三第二項の会社» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ «会社» w.«to人及び法人の事実» p ∧
     «第十七条の七の三_銀行の子法人等に該当しない» w «当該銀行» p ∧
@@ -182,23 +188,22 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-! ## 第三項 -/
 
-/-- 第三項: 処分基準日までの期間（取得の日から十年）。 -/
-@[provision "17_7_3/3"]
-def «第十七条の七の三第三項の期間» : Period := .years 10
-
 /-- 第三項: 処分基準日（その取得の日から十年を経過する日）。 -/
-@[provision "17_7_3/3"]
+@[provision "17_7_3/3", term "処分基準日（その取得の日から十年を経過する日をいう。以下この項において同じ。）"
+  en "disposal reference date (the day on which ten years elapse from the acquisition)"]
 def «第十七条の七の三第三項_処分基準日» (w : «第十七条の七の三の事実») (a : Ref «第十七条の二の議決権の取得») : Date :=
-  Period.lastDay (w.«第十七条の二_取得の日» a) «第十七条の七の三第三項の期間»
+  Period.lastDay (w.«第十七条の二_取得の日» a) (.years 10)
 
 /-- 第三項ただし書: 基礎議決権数（その総株主等の議決権に百分の五を乗じて得た議決権の数）の百分率。 -/
-@[provision "17_7_3/3"]
+@[provision "17_7_3/3", term "基礎議決権数（その総株主等の議決権に百分の五を乗じて得た議決権の数をいう。以下この項において同じ。）"
+  en "base number of voting rights (five percent of all shareholders' voting rights)"]
 def «第十七条の七の三第三項_基礎議決権数の百分率» : Nat := 5
 
 /-- 第三項: 特定子会社がその取得した特例事業再生会社の議決権を処分基準日までに処分しないとき（ただし書の場合を除く。）は、
 当該特例事業再生会社は、処分基準日の翌日からは当該銀行に係る法第十六条の四第八項に規定する内閣府令で定める会社に該当しない。
 特定子会社による取得であつて、取得の日に第一項各号又は機構の関与に当たり、判断の日が処分基準日の翌日以後であるものがある。 -/
-@[provision "17_7_3/3"]
+@[provision "17_7_3/3", term "第一項の規定にかかわらず、特定子会社がその取得した特例事業再生会社の議決権を処分基準日（その取得の日から十年を経過する日をいう。以下この項において同じ。）までに処分しないときは、当該特例事業再生会社は、処分基準日の翌日からは当該銀行に係る法第十六条の四第八項に規定する内閣府令で定める会社に該当しないものとする。ただし、当該処分を行えば当該銀行又はその子会社が保有する当該特例事業再生会社の議決権の数が当該処分基準日における基礎議決権数（その総株主等の議決権に百分の五を乗じて得た議決権の数をいう。以下この項において同じ。）を下回ることとなる場合において、当該特定子会社が当該取得の日から処分基準日までの間に当該銀行又はその子会社の保有する当該特例事業再生会社の議決権のうち当該処分基準日における基礎議決権数を超える部分の議決権を処分したときは、この限りでない"
+  en "notwithstanding paragraph (1), if a specified subsidiary does not dispose of the acquired voting rights of a special business revitalization company by the disposal reference date, that company ceases from the following day to be a company specified under Article 16-4(8) of the Act for the bank, unless the proviso applies"]
 def «第十七条の七の三第三項_該当しないものとされる» (w : «第十七条の七の三の事実») («当該銀行» p : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   ∃ a ∈ w.«第十七条の二_議決権の取得» p,
@@ -215,8 +220,8 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-- 第一項から第三項まで: 当該銀行に係る法第十六条の四第八項に規定する内閣府令で定める会社（特例事業再生会社又は第二項の会社
 であつて、第三項により該当しないものとされないもの）。 -/
-@[provision "17_7_3/1", term "法第十六条の四第八項に規定する内閣府令で定める会社"
-    en "company specified under Article 16-4(8) of the Act", defines «銀行法».«特例対象会社として内閣府令で定める会社»]
+@[provision "17_7_3/1", term "法第十六条の四第八項に規定する内閣府令で定める会社は、次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社（銀行の子法人等に該当しないものに限る。第三項及び第三十五条第一項第十七号において「特例事業再生会社」と総称する。）とする"
+    en "the companies specified by Cabinet Office Order under Article 16-4(8) of the Act are companies falling under any of the following items or whose revitalization plan REVIC was involved in (limited to those not a subsidiary corporation, etc. of the bank)", defines «銀行法».«特例対象会社として内閣府令で定める会社»]
 def «第十七条の七の三_法第十六条の四第八項の内閣府令で定める会社» (w : «第十七条の七の三の事実»)
     («当該銀行» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
   («特例事業再生会社» w «当該銀行» p «判断の日» ∨ «第十七条の七の三第二項の会社» w «当該銀行» p) ∧
@@ -228,9 +233,16 @@ instance (w : «第十七条の七の三の事実») (b p : Ref «民法».«人
 
 /-! ## 第五項 -/
 
+/-- 第五項: 法第二条第十一項の準用。 -/
+@[provision "17_7_3/5", term "法第二条第十一項の規定は、前三項に規定する議決権について準用する"
+  en "Article 2(11) of the Act applies mutatis mutandis to the voting rights prescribed in the preceding three paragraphs", entity]
+structure «第十七条の七の三第五項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第五項: 法第二条第十一項の規定は、前三項に規定する議決権について準用する。「保有者たち」が会社 c について保有する
 議決権の数（同項により算入するもの）。 -/
-@[provision "17_7_3/5", applies "356AC0000000059:2/11"]
+@[provision "17_7_3/5", applies "356AC0000000059:2/11", term "前三項に規定する議決権"
+  en "voting rights prescribed in the preceding three paragraphs"]
 def «第十七条の七の三第五項_議決権の数» (w : «子会社の事実») («保有者たち» : List (Ref «民法».«人»))
     (c : Ref «民法».«人») : Nat :=
   «保有する議決権の数の合計» w «保有者たち» c
@@ -239,7 +251,7 @@ def «第十七条の七の三第五項_議決権の数» (w : «子会社の事
 
 /-- 第四項: 会社 d が新規事業分野開拓会社等（第十七条の二第十二項: 新規事業分野開拓会社、事業再生会社及び地域活性化事業会社）
 又は事業再生会社（同項ただし書により同条第七項に定める要件に該当するものに限る。）である。 -/
-@[provision "17_7_3/4"]
+@[provision "17_7_3/4", term "新規事業分野開拓会社等又は事業再生会社" en "new business field pioneering company, etc. or business revitalization company"]
 def «第十七条の七の三第四項_新規事業分野開拓会社等又は事業再生会社» (w : «第十七条の七の三の事実»)
     («当該銀行» d : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «第十七条の二_新規事業分野開拓会社» w.«to第十七条の二の事実» «当該銀行» d «判断の日» ∨
@@ -253,7 +265,8 @@ instance (w : «第十七条の七の三の事実») (b d : Ref «民法».«人
 
 /-- 第四項: 「保有者たち」が、合算して会社 c の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有する
 （百倍して自然数で比べる。）。 -/
-@[provision "17_7_3/4"]
+@[provision "17_7_3/4", term "当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有する"
+  en "hold voting rights exceeding five percent of all shareholders' voting rights of the company"]
 def «第十七条の七の三第四項_百分の五を超えて保有する» (w : «子会社の事実») («保有者たち» : List (Ref «民法».«人»))
     (c : Ref «民法».«人») : Prop :=
   «第十七条の七の三第五項_議決権の数» w «保有者たち» c * 100 > «総株主等の議決権» w.«to人及び法人の事実» c * 5
@@ -263,7 +276,8 @@ instance (w : «子会社の事実») (hs : List (Ref «民法».«人»)) (c : 
   unfold «第十七条の七の三第四項_百分の五を超えて保有する»; infer_instance
 
 /-- 第四項括弧書: 当該銀行又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社。 -/
-@[provision "17_7_3/4"]
+@[provision "17_7_3/4", term "当該銀行又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社"
+  en "the bank or its subsidiaries other than new business field pioneering companies, etc. or business revitalization companies"]
 def «第十七条の七の三第四項_当該銀行又は新規事業分野開拓会社等以外の子会社» (w : «第十七条の七の三の事実»)
     («当該銀行» : Ref «民法».«人») («判断の日» : Date) : List (Ref «民法».«人») :=
   «当該銀行» :: («子会社の一覧» w.«to子会社の事実» «当該銀行»).filter
@@ -272,7 +286,8 @@ def «第十七条の七の三第四項_当該銀行又は新規事業分野開�
 /-- 第四項: 会社 c が、新規事業分野開拓会社等又は事業再生会社 d が当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を
 超える議決権を保有する会社（当該銀行又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して
 当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）である。 -/
-@[provision "17_7_3/4"]
+@[provision "17_7_3/4", term "新規事業分野開拓会社等又は事業再生会社が当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有する会社（当該銀行又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）"
+  en "company in which a new business field pioneering company, etc. or business revitalization company holds over five percent of the voting rights (limited to those in which the bank and its other subsidiaries do not together hold over five percent)"]
 def «第十七条の七の三第四項の会社» (w : «第十七条の七の三の事実») («当該銀行» d c : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ «会社» w.«to人及び法人の事実» c ∧
@@ -288,8 +303,8 @@ instance (w : «第十七条の七の三の事実») (b d c : Ref «民法».«�
 /-- 第四項: 法第十六条の四第八項に規定する内閣府令で定める特殊の関係のある会社は、新規事業分野開拓会社等又は事業再生会社が
 当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有する会社（括弧書の限定がある。）とする。会社 c
 が会社 d（新規事業分野開拓会社等又は事業再生会社）と特殊の関係にある。 -/
-@[provision "17_7_3/4", term "内閣府令で定める特殊の関係のある会社" context "法第十六条の四第八項"
-    en "company in a special relationship specified under Article 16-4(8) of the Act", defines «銀行法».«内閣府令で定める特殊の関係のある»]
+@[provision "17_7_3/4", term "法第十六条の四第八項に規定する内閣府令で定める特殊の関係のある会社は、新規事業分野開拓会社等又は事業再生会社が当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有する会社（当該銀行又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して当該会社の総株主等の議決権に百分の五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）とする"
+    en "the companies in a special relationship specified under Article 16-4(8) of the Act are the companies described above", defines «銀行法».«内閣府令で定める特殊の関係のある»]
 def «第十七条の七の三第四項_特殊の関係のある» (w : «第十七条の七の三の事実») («当該銀行» c d : Ref «民法».«人»)
     («判断の日» : Date) : Prop :=
   «第十七条の七の三第四項の会社» w «当該銀行» d c «判断の日»

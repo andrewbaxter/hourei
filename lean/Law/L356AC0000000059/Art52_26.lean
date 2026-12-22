@@ -18,16 +18,16 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の二十六: 銀行持株会社の事業年度は、四月一日から翌年三月三十一日までとする。y 年四月一日に
 始まる事業年度の初日。 -/
-@[provision "52_26/1", term "事業年度の初日" context "銀行持株会社" paraphrase "四月一日から" en "first day of the business year"]
+@[provision "52_26/1", term "四月一日" en "April 1"]
 def «銀行持株会社の事業年度の初日» (y : Nat) : Date := ⟨y, 4, 1⟩
 
 /-- 第五十二条の二十六: y 年四月一日に始まる銀行持株会社の事業年度の末日（翌年三月三十一日）。 -/
-@[provision "52_26/1", term "事業年度の末日" context "銀行持株会社" paraphrase "翌年三月三十一日まで" en "last day of the business year"]
+@[provision "52_26/1", term "翌年三月三十一日" en "March 31 of the following year"]
 def «銀行持株会社の事業年度の末日» (y : Nat) : Date := ⟨y + 1, 3, 31⟩
 
 /-- 第五十二条の二十六: 銀行持株会社 `«銀行持株会社»` について、日 d が y 年四月一日に始まる事業年度（四月一日
 から翌年三月三十一日まで）に属する（銀行持株会社であるかは第二条第十三項の事実による。）。 -/
-@[provision "52_26/1", term "銀行持株会社の事業年度" en "business year of a bank holding company"]
+@[provision "52_26/1", term "銀行持株会社の事業年度は、四月一日から翌年三月三十一日までとする" en "the business year of a bank holding company is from April 1 to March 31 of the following year"]
 def «銀行持株会社の事業年度に属する» (w : «持株会社の事実») («銀行持株会社» : Ref «民法».«人») (y : Nat)
     (d : Date) : Prop :=
   «銀行法».«銀行持株会社» w «銀行持株会社» ∧

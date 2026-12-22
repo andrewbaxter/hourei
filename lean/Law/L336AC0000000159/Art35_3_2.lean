@@ -23,7 +23,7 @@ import Law.L336AC0000000159.Art35_3_60
   この関係を当該業者について問う。
 * `«個別信用購入あつせんに係る販売等の事実»`（前者を拡張する。）— 取引（第二条の `Ref «取引»`）の現金販売価格
   又は現金提供価格、個別信用購入あつせんに係る販売又は提供の価格、手数料の額、省令で定める方法により算定した
-  手数料の料率。`«個別信用購入あつせんの支払総額»`・`«支払の回数»`・`«個別信用購入あつせんの手数料の料率»` は
+  手数料の料率。`«個別信用購入あつせんの支払総額»`・`«個別信用購入あつせんの手数料の料率»` は
   この上の定義である。後続の条文が取引について事実を加えるときは、この状況を拡張する。
 * `«第三十五条の三の二の事実»`（前者を拡張する。）— 取引の相手方に示した事項と日、及び広告（実体
   `«第三十五条の三の二の広告»`）をした者・広告に係る販売条件又は提供条件（取引）・表示した事項。
@@ -48,8 +48,9 @@ import Law.L336AC0000000159.Art35_3_60
   一の者がその両方に当たることがある。
 * 第三十五条の三の六十第二項の適用除外は、あつせんをする者を取引の代金に相当する額の交付をする者として取引に
   ついて判断する（同条の移行による。）。旧符号化の「相手方のうちに、その者のあつせんとしてはこの販売等が適用
-  除外に当たらない業者がある」との読み方は不要になり、`«適用除外に当たらない個別信用購入あつせん業者との契約に
-  係る販売等»` は取引が同項の適用除外に当たらないことを判断する。
+  除外に当たらない業者がある」との読み方は不要になり、第一項の要件（`«第三十五条の三の二第一項_販売又は提供を
+  しようとするとき»`）が取引が同項の適用除外に当たらないことを直接判断する（旧符号化のその判断だけの定義は、
+  本文に語のない補助であるので畳み込んだ。）。
 * 旧符号化の `lint: allow duplicate-field`（第三十条の二の三の現金販売価格との区別）は、第三十条の二の三が移行
   されていないので外した。価格の事実には個別信用購入あつせんに係るものであることを名に含めた。
 
@@ -62,9 +63,12 @@ import Law.L336AC0000000159.Art35_3_60
 * 「しようとするとき」に示す義務は、契約を締結するまでに示すこと（`.inAdvanceOf` 契約を締結した日）
   とする。第二項の広告に表示する義務は、広告をする間継続する義務（`.continuing`）で、特定の者に対して負う
   ものではない。
-* 第一項各号の事項を「示した」ことは、示した値が事実の値に一致することとする（第一号: 現金販売
-  価格又は現金提供価格、第二号: 支払総額、第三号: 支払の回数（第二条の受領の時期の数）と支払の期間
-  を示したこと、第四号: 経済産業省令・内閣府令で定める方法により算定した手数料の料率）。第五号の
+* 第一項各号の事項を「示した」ことは、第一号（現金販売価格又は現金提供価格）・第二号（支払総額）・第四号
+  （経済産業省令・内閣府令で定める方法により算定した手数料の料率）については示した値が事実の値に一致すること、
+  第三号については支払の期間及び回数を示したこと（入力）とする（各号の文言は示した事項の記録の各欄が持つ。
+  旧符号化の示した支払の回数・支払の期間を示したかの二つの欄と、受領の時期の数を数える `«支払の回数»` は、
+  第三号の文言一つに二つの欄を置くことになるので一つの欄にまとめた。各号ごとの定義は、その号の文言が示した
+  事項の欄のものであるので、`«第三十五条の三の二第一項各号の事項を示した»` に畳み込んだ。）。第五号の
   事項、示し方・表示の仕方（「経済産業省令・内閣府令で定めるところにより」）、手数料の料率の算定方法は
   経済産業省令・内閣府令（割賦販売法施行規則。未符号化）への委任事項であり、`status "delegated"`
   の入力とする。示した事項（`«第三十五条の三の二の表示»`）は人を含まない記録で、取引又は広告の事実の値とする。
@@ -95,15 +99,15 @@ structure «個別信用購入あつせん業者の事実» extends «第三十�
   契約を締結したか。 -/
   «個別信用購入あつせんに係る契約を締結した» :
     («販売業者等» : Ref «民法».«人») → («個別信用購入あつせんをする者» : Ref «民法».«人») → Bool
-attribute [provision "35_3_2/1", term "個別信用購入あつせんを業とする" paraphrase "個別信用購入あつせんを業とする者" en "transactions conducted as a business of individual credit purchase intermediation"] «割賦販売法».«個別信用購入あつせん業者の事実».«個別信用購入あつせんとして業として行う取引»
+attribute [provision "35_3_2/1", term "個別信用購入あつせんを業とする" en "transactions conducted as a business of individual credit purchase intermediation"] «割賦販売法».«個別信用購入あつせん業者の事実».«個別信用購入あつせんとして業として行う取引»
 attribute [provision "35_3_2/1", term "個別信用購入あつせんに係る契約を締結した" en "has concluded a contract pertaining to individual credit purchase intermediation"] «割賦販売法».«個別信用購入あつせん業者の事実».«個別信用購入あつせんに係る契約を締結した»
 
 /-- 第一項: 「個別信用購入あつせん業者」とは、個別信用購入あつせんを業とする者をいう。業として行う
 取引のうちに、その者が代金に相当する額の交付をする者であり、個別信用購入あつせんに当たり、第三十五条の
 三の六十第二項の適用除外に当たらないものがある（適用除外に当たる個別信用購入あつせんには第三章の規定が
 適用されない。）。 -/
-@[provision "35_3_2/1", term "個別信用購入あつせん業者"
-    en "individual credit purchase intermediary"]
+@[provision "35_3_2/1", term "個別信用購入あつせんを業とする者（以下「個別信用購入あつせん業者」という"
+    en "a person who conducts individual credit purchase intermediation as a business (hereinafter an \"individual credit purchase intermediary\")"]
 def «個別信用購入あつせん業者» (w : «個別信用購入あつせん業者の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«個別信用購入あつせんとして業として行う取引» «個別信用購入あつせん業者»,
@@ -117,7 +121,8 @@ instance (w : «個別信用購入あつせん業者の事実») (p : Ref «民�
 
 /-- 第一項: 個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した（契約の相手方のうちに、
 この状況の人のうち個別信用購入あつせん業者である者がある。）。 -/
-@[provision "35_3_2/1"]
+@[provision "35_3_2/1", term "個別信用購入あつせんを業とする者（以下「個別信用購入あつせん業者」という。）と個別信用購入あつせんに係る契約を締結した"
+    en "has concluded a contract pertaining to individual credit purchase intermediation with an individual credit purchase intermediary"]
 def «個別信用購入あつせん業者と契約を締結した» (w : «個別信用購入あつせん業者の事実»)
     («販売業者等» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人»,
@@ -131,8 +136,8 @@ instance (w : «個別信用購入あつせん業者の事実») (p : Ref «民�
 /-- 第一項: 「個別信用購入あつせん関係販売業者」とは、個別信用購入あつせん業者と個別信用購入
 あつせんに係る契約を締結した販売業者をいう。取引 `t` の販売業者等であつて、その目的物が商品又は権利である
 （商品又は権利を販売する者である。）。 -/
-@[provision "35_3_2/1", term "個別信用購入あつせん関係販売業者"
-    en "seller related to individual credit purchase intermediation"]
+@[provision "35_3_2/1", term "個別信用購入あつせんを業とする者（以下「個別信用購入あつせん業者」という。）と個別信用購入あつせんに係る契約を締結した販売業者（以下「個別信用購入あつせん関係販売業者」という"
+    en "a seller that has concluded a contract pertaining to individual credit purchase intermediation with an individual credit purchase intermediary (hereinafter a \"seller related to individual credit purchase intermediation\")"]
 def «個別信用購入あつせん関係販売業者» (w : «個別信用購入あつせん業者の事実»)
     («個別信用購入あつせん関係販売業者» : Ref «民法».«人») (t : Ref «取引») : Prop :=
   w.«販売業者等» t = «個別信用購入あつせん関係販売業者» ∧
@@ -147,8 +152,8 @@ instance (w : «個別信用購入あつせん業者の事実») (p : Ref «民�
 
 /-- 第一項: 「個別信用購入あつせん関係役務提供事業者」とは、個別信用購入あつせん業者と個別信用
 購入あつせんに係る契約を締結した役務提供事業者をいう。 -/
-@[provision "35_3_2/1", term "個別信用購入あつせん関係役務提供事業者"
-    en "service provider related to individual credit purchase intermediation"]
+@[provision "35_3_2/1", term "個別信用購入あつせんを業とする者（以下「個別信用購入あつせん業者」という。）と個別信用購入あつせんに係る契約を締結した販売業者（以下「個別信用購入あつせん関係販売業者」という。）又は役務提供事業者（以下「個別信用購入あつせん関係役務提供事業者」という"
+    en "a service provider that has concluded a contract pertaining to individual credit purchase intermediation with an individual credit purchase intermediary (hereinafter a \"service provider related to individual credit purchase intermediation\")"]
 def «個別信用購入あつせん関係役務提供事業者» (w : «個別信用購入あつせん業者の事実»)
     («個別信用購入あつせん関係役務提供事業者» : Ref «民法».«人») : Prop :=
   «役務提供事業者» w.«to取引の事実» «個別信用購入あつせん関係役務提供事業者» ∧
@@ -157,17 +162,6 @@ def «個別信用購入あつせん関係役務提供事業者» (w : «個別�
 instance (w : «個別信用購入あつせん業者の事実») (p : Ref «民法».«人») :
     Decidable («個別信用購入あつせん関係役務提供事業者» w p) := by
   unfold «個別信用購入あつせん関係役務提供事業者»; infer_instance
-
-/-- 第三十五条の三の六十第二項: 取引が同項の適用除外に当たらない（第一項・第二項の義務の要件。あつせんを
-する者は取引の代金に相当する額の交付をする者である。）。 -/
-@[provision "35_3_2/1"]
-def «適用除外に当たらない個別信用購入あつせん業者との契約に係る販売等»
-    (w : «個別信用購入あつせん業者の事実») (t : Ref «取引») : Prop :=
-  ¬ «第三十五条の三の六十».«第二項の適用除外» w.«to第三章の適用除外に係る事実» t
-
-instance (w : «個別信用購入あつせん業者の事実») (t : Ref «取引») :
-    Decidable («適用除外に当たらない個別信用購入あつせん業者との契約に係る販売等» w t) := by
-  unfold «適用除外に当たらない個別信用購入あつせん業者との契約に係る販売等»; infer_instance
 
 /-! ## 個別信用購入あつせんに係る販売等 -/
 
@@ -184,28 +178,17 @@ structure «個別信用購入あつせんに係る販売等の事実» extends 
   /-- 第一項第四号: 経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の
   料率（割賦販売法施行規則が符号化されるまでは入力。年率を百分率で、例えば 12 は年十二パーセント）。 -/
   «経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の料率» : Ref «取引» → Rat
-attribute [provision "35_3_2/1/1", term "商品若しくは権利の現金販売価格又は役務の現金提供価格" en "cash sale price of the goods or rights or cash price of the services"] «割賦販売法».«個別信用購入あつせんに係る販売等の事実».«個別信用購入あつせんに係る現金販売価格又は現金提供価格»
+attribute [provision "35_3_2/1/4", term "経済産業省令・内閣府令で定める方法により算定した" en "calculated by the method specified by METI/Cabinet Office ordinance (the fee rate so calculated)"] «割賦販売法».«個別信用購入あつせんに係る販売等の事実».«経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の料率»
+attribute [provision "35_3_2/1/1", term "現金販売価格" "現金提供価格" en "cash sale price or cash service price"] «割賦販売法».«個別信用購入あつせんに係る販売等の事実».«個別信用購入あつせんに係る現金販売価格又は現金提供価格»
 attribute [provision "35_3_2/1/2", term "個別信用購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売する場合の価格又は役務を提供する場合の価格" en "price of the goods, rights or services when sold or provided by individual credit purchase intermediation"] «割賦販売法».«個別信用購入あつせんに係る販売等の事実».«個別信用購入あつせんに係る販売又は提供の価格»
 attribute [provision "35_3_2/1/2", term "個別信用購入あつせんの手数料" en "fee for the individual credit purchase intermediation"] «割賦販売法».«個別信用購入あつせんに係る販売等の事実».«個別信用購入あつせんの手数料»
 
 /-- 第一項第二号括弧書: 「支払総額」とは、個別信用購入あつせんに係る販売又は提供の方法により商品
 若しくは権利を販売する場合の価格又は役務を提供する場合の価格及び個別信用購入あつせんの手数料の
 合計額をいう（第三章の二第一節において同じ。）。 -/
-@[provision "35_3_2/1/2", term "支払総額" en "total amount of payments"]
+@[provision "35_3_2/1/2", term "支払総額（個別信用購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売する場合の価格又は役務を提供する場合の価格及び個別信用購入あつせんの手数料の合計額をいう。以下この節において同じ" en "total amount of payments (the sum of the price of the sale or provision by individual credit purchase intermediation and the fee; likewise in this Section)"]
 def «個別信用購入あつせんの支払総額» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») : Nat :=
   w.«個別信用購入あつせんに係る販売又は提供の価格» t + w.«個別信用購入あつせんの手数料» t
-
-/-- 第一項第三号: 個別信用購入あつせんに係る代金又は対価の全部又は一部（手数料を含む。）の支払の
-回数（購入者等から受領するあらかじめ定められた時期の数）。個別信用購入あつせんに係る受領でない
-ときは none。 -/
-@[provision "35_3_2/1/3"]
-def «支払の回数» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») : Option Nat :=
-  match w.«代金の支払» t with
-  | .«販売業者等以外の者が交付する» a =>
-      match a.«受領の条件» with
-      | .«時期を定めて支払う» ds => some ds.length
-      | _ => none
-  | _ => none
 
 /-- 第一項第四号: 経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の
 料率（割賦販売法施行規則への委任事項）。 -/
@@ -217,103 +200,44 @@ def «個別信用購入あつせんの手数料の料率» (w : «個別信用�
 
 /-! ## 示し又は表示した事項 -/
 
-/-- 第一項各号の事項として相手方に示し、又は広告に表示した内容（人を含まない記録）。示さず又は表示
-しなかつた事項は none（又は false）。 -/
-@[provision "35_3_2/1"]
+/-- 第一項: 当該商品、当該指定権利又は当該役務に関する次の事項として相手方に示し、又は広告に表示した内容
+（人を含まない記録）。示さず又は表示しなかつた事項は none（又は false）。 -/
+@[provision "35_3_2/1", term "次の事項" en "the following matters (as shown)"]
 structure «第三十五条の三の二の表示» where
-  /-- 第一号: 示した現金販売価格又は現金提供価格（円）。 -/
+  /-- 第一号: 示した商品若しくは権利の現金販売価格又は役務の現金提供価格（円）。 -/
   «示した現金販売価格又は現金提供価格» : Option Nat
-  /-- 第二号: 示した支払総額（円）。 -/
+  /-- 第二号: 示した購入者又は役務の提供を受ける者の支払総額（円）。 -/
   «示した支払総額» : Option Nat
-  /-- 第三号: 示した支払の回数。 -/
-  «示した支払の回数» : Option Nat
-  /-- 第三号: 支払の期間を示したか。 -/
-  «支払の期間を示した» : Bool
-  /-- 第四号: 示した手数料の料率。 -/
+  /-- 第三号: 個別信用購入あつせんに係る商品若しくは権利の代金又は役務の対価の全部又は一部（手数料を含む。）の
+  支払の期間及び回数を示したか。 -/
+  «支払の期間及び回数を示した» : Bool
+  /-- 第四号: 示した経済産業省令・内閣府令で定める方法により算定した手数料の料率。 -/
   «示した手数料の料率» : Option Rat
   /-- 第五号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項を示したか（委任事項）。 -/
   «経済産業省令・内閣府令で定める事項を示した» : Bool
   /-- 経済産業省令・内閣府令で定めるところにより示し又は表示したか（示し方の委任事項）。 -/
   «経済産業省令・内閣府令で定めるところにより示した» : Bool
   deriving Repr, DecidableEq
-attribute [provision "35_3_2/1/1", term "示した現金販売価格又は現金提供価格" paraphrase "商品若しくは権利の現金販売価格又は役務の現金提供価格" en "cash sale price or cash service price shown"] «割賦販売法».«第三十五条の三の二の表示».«示した現金販売価格又は現金提供価格»
-attribute [provision "35_3_2/1/2", term "示した支払総額" paraphrase "購入者又は役務の提供を受ける者の支払総額" en "total payment amount shown"] «割賦販売法».«第三十五条の三の二の表示».«示した支払総額»
-attribute [provision "35_3_2/1/3", term "示した支払の回数" paraphrase "支払の期間及び回数" en "number of payments shown"] «割賦販売法».«第三十五条の三の二の表示».«示した支払の回数»
-attribute [provision "35_3_2/1/3", term "支払の期間を示した" paraphrase "支払の期間及び回数" en "has shown the payment period"] «割賦販売法».«第三十五条の三の二の表示».«支払の期間を示した»
-attribute [provision "35_3_2/1/4", term "示した手数料の料率" paraphrase "個別信用購入あつせんの手数料の料率" en "fee rate shown"] «割賦販売法».«第三十五条の三の二の表示».«示した手数料の料率»
+attribute [provision "35_3_2/1/1", term "商品若しくは権利の現金販売価格又は役務の現金提供価格" en "cash sale price of the goods or rights or cash price of the services (as shown)"] «割賦販売法».«第三十五条の三の二の表示».«示した現金販売価格又は現金提供価格»
+attribute [provision "35_3_2/1/2", term "購入者又は役務の提供を受ける者の支払総額（個別信用購入あつせんに係る販売又は提供の方法により商品若しくは権利を販売する場合の価格又は役務を提供する場合の価格及び個別信用購入あつせんの手数料の合計額をいう。以下この節において同じ。）" en "total amount of payments of the purchaser or service recipient (as shown)"] «割賦販売法».«第三十五条の三の二の表示».«示した支払総額»
+attribute [provision "35_3_2/1/3", term "個別信用購入あつせんに係る商品若しくは権利の代金又は役務の対価の全部又は一部（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。）の支払の期間及び回数" en "period and number of payments of all or part of the price or consideration, including the fee (shown)"] «割賦販売法».«第三十五条の三の二の表示».«支払の期間及び回数を示した»
+attribute [provision "35_3_2/1/4", term "経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の料率" en "rate of the individual credit purchase intermediation fee calculated by the method specified by ordinance (as shown)"] «割賦販売法».«第三十五条の三の二の表示».«示した手数料の料率»
+attribute [provision "35_3_2/1/5", term "前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding items, matters specified by METI/Cabinet Office ordinance (shown)" status "delegated"] «割賦販売法».«第三十五条の三の二の表示».«経済産業省令・内閣府令で定める事項を示した»
+attribute [provision "35_3_2/1", term "経済産業省令・内閣府令で定めるところにより" en "in the manner specified by METI/Cabinet Office ordinance (shown so)" status "delegated"] «割賦販売法».«第三十五条の三の二の表示».«経済産業省令・内閣府令で定めるところにより示した»
 
-/-- 第一項第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格を示した。 -/
-@[provision "35_3_2/1/1"]
-def «第三十五条の三の二第一項第一号» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引»)
-    (d : «第三十五条の三の二の表示») : Prop :=
-  d.«示した現金販売価格又は現金提供価格» = some (w.«個別信用購入あつせんに係る現金販売価格又は現金提供価格» t)
-
-instance (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») (d : «第三十五条の三の二の表示») :
-    Decidable («第三十五条の三の二第一項第一号» w t d) := by
-  unfold «第三十五条の三の二第一項第一号»; infer_instance
-
-/-- 第一項第二号: 購入者又は役務の提供を受ける者の支払総額を示した。 -/
-@[provision "35_3_2/1/2"]
-def «第三十五条の三の二第一項第二号» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引»)
-    (d : «第三十五条の三の二の表示») : Prop :=
-  d.«示した支払総額» = some («個別信用購入あつせんの支払総額» w t)
-
-instance (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») (d : «第三十五条の三の二の表示») :
-    Decidable («第三十五条の三の二第一項第二号» w t d) := by
-  unfold «第三十五条の三の二第一項第二号»; infer_instance
-
-/-- 第一項第三号: 個別信用購入あつせんに係る商品若しくは権利の代金又は役務の対価の全部又は一部
-（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。）の支払の期間及び
-回数を示した。 -/
-@[provision "35_3_2/1/3"]
-def «第三十五条の三の二第一項第三号» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引»)
-    (d : «第三十五条の三の二の表示») : Prop :=
-  d.«支払の期間を示した» = true ∧
-  («支払の回数» w t).isSome = true ∧ d.«示した支払の回数» = «支払の回数» w t
-
-instance (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») (d : «第三十五条の三の二の表示») :
-    Decidable («第三十五条の三の二第一項第三号» w t d) := by
-  unfold «第三十五条の三の二第一項第三号»; infer_instance
-
-/-- 第一項第四号: 経済産業省令・内閣府令で定める方法により算定した個別信用購入あつせんの手数料の
-料率を示した。 -/
-@[provision "35_3_2/1/4"]
-def «第三十五条の三の二第一項第四号» (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引»)
-    (d : «第三十五条の三の二の表示») : Prop :=
-  d.«示した手数料の料率» = some («個別信用購入あつせんの手数料の料率» w t)
-
-instance (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») (d : «第三十五条の三の二の表示») :
-    Decidable («第三十五条の三の二第一項第四号» w t d) := by
-  unfold «第三十五条の三の二第一項第四号»; infer_instance
-
-/-- 第一項第五号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項（割賦販売法施行規則
-への委任事項）を示した。 -/
-@[provision "35_3_2/1/5", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の二第一項第五号" en "other matters specified by ordinance to be shown for individual credit purchase intermediation" status "delegated"]
-def «第三十五条の三の二第一項第五号» (d : «第三十五条の三の二の表示») : Prop :=
-  d.«経済産業省令・内閣府令で定める事項を示した» = true
-
-instance (d : «第三十五条の三の二の表示») : Decidable («第三十五条の三の二第一項第五号» d) := by
-  unfold «第三十五条の三の二第一項第五号»; infer_instance
-
-/-- 第一項・第二項: 経済産業省令・内閣府令で定めるところにより示し又は表示した（示し方の委任事項）。 -/
-@[provision "35_3_2/1", term "個別信用購入あつせんの取引条件の表示の方法" paraphrase "経済産業省令・内閣府令で定めるところにより" en "manner of showing the terms of individual credit purchase intermediation" status "delegated"]
-def «第三十五条の三の二_経済産業省令・内閣府令で定めるところにより» (d : «第三十五条の三の二の表示») :
-    Prop :=
-  d.«経済産業省令・内閣府令で定めるところにより示した» = true
-
-instance (d : «第三十五条の三の二の表示») :
-    Decidable («第三十五条の三の二_経済産業省令・内閣府令で定めるところにより» d) := by
-  unfold «第三十五条の三の二_経済産業省令・内閣府令で定めるところにより»; infer_instance
-
-/-- 第一項: 経済産業省令・内閣府令で定めるところにより、次の事項（第一号から第五号まで）をすべて
-示した。 -/
-@[provision "35_3_2/1"]
+/-- 第一項: 経済産業省令・内閣府令で定めるところにより、当該商品、当該指定権利又は当該役務に関する次の事項
+（第一号から第五号まで）をすべて示した。第一号・第二号・第四号は示した値が事実の値に一致すること、第三号は
+支払の期間及び回数を示したこと、第五号と示し方は経済産業省令・内閣府令への委任事項（入力）とする。 -/
+@[provision "35_3_2/1", term "経済産業省令・内閣府令で定めるところにより、当該商品、当該指定権利又は当該役務に関する次の事項を示さ"
+    en "shows, in the manner specified by ordinance, the following matters concerning the goods, rights or services"]
 def «第三十五条の三の二第一項各号の事項を示した» (w : «個別信用購入あつせんに係る販売等の事実»)
     (t : Ref «取引») (d : «第三十五条の三の二の表示») : Prop :=
-  «第三十五条の三の二_経済産業省令・内閣府令で定めるところにより» d ∧
-  «第三十五条の三の二第一項第一号» w t d ∧ «第三十五条の三の二第一項第二号» w t d ∧
-  «第三十五条の三の二第一項第三号» w t d ∧ «第三十五条の三の二第一項第四号» w t d ∧
-  «第三十五条の三の二第一項第五号» d
+  d.«経済産業省令・内閣府令で定めるところにより示した» = true ∧
+  d.«示した現金販売価格又は現金提供価格» = some (w.«個別信用購入あつせんに係る現金販売価格又は現金提供価格» t) ∧
+  d.«示した支払総額» = some («個別信用購入あつせんの支払総額» w t) ∧
+  d.«支払の期間及び回数を示した» = true ∧
+  d.«示した手数料の料率» = some («個別信用購入あつせんの手数料の料率» w t) ∧
+  d.«経済産業省令・内閣府令で定める事項を示した» = true
 
 instance (w : «個別信用購入あつせんに係る販売等の事実») (t : Ref «取引») (d : «第三十五条の三の二の表示») :
     Decidable («第三十五条の三の二第一項各号の事項を示した» w t d) := by
@@ -322,12 +246,12 @@ instance (w : «個別信用購入あつせんに係る販売等の事実») (t 
 /-! ## 事実 -/
 
 /-- 第二項: 販売条件又は提供条件についての一の広告。 -/
-@[provision "35_3_2/2", entity]
+@[provision "35_3_2/2", term "広告" en "advertisement", entity]
 structure «第三十五条の三の二の広告» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の二の判断に必要な、取引の相手方に示した事項と広告に関する事実。 -/
-@[provision "35_3_2/1", situation]
+@[provision "35_3_2", situation]
 structure «第三十五条の三の二の事実» extends «個別信用購入あつせんに係る販売等の事実» where
   /-- 第一項: その取引の相手方に対して示した事項。 -/
   «第三十五条の三の二_相手方に示した事項» : Ref «取引» → «第三十五条の三の二の表示»
@@ -339,9 +263,11 @@ structure «第三十五条の三の二の事実» extends «個別信用購入�
   «第三十五条の三の二_広告に係る販売条件» : Ref «第三十五条の三の二の広告» → Ref «取引»
   /-- 第二項: その広告に表示した事項。 -/
   «第三十五条の三の二_広告に表示した事項» : Ref «第三十五条の三の二の広告» → «第三十五条の三の二の表示»
-attribute [provision "35_3_2/1", term "示した日" paraphrase "次の事項を示さなければならない" en "date on which the terms were shown"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_相手方に示した日»
-attribute [provision "35_3_2/2", term "広告をする" paraphrase "広告をするとき" en "advertiser"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_広告をした者»
-attribute [provision "35_3_2/2", term "販売条件又は提供条件について広告をする" paraphrase "販売条件又は役務を提供する場合の提供条件について広告をする" en "advertises the terms of sale or provision"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_広告に係る販売条件»
+attribute [provision "35_3_2/1", term "次の事項を示さ" en "shows the following matters (what was shown)"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_相手方に示した事項»
+attribute [provision "35_3_2/1", term "示さ" en "shows (date on which the matters were shown)"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_相手方に示した日»
+attribute [provision "35_3_2/2", term "広告をする" en "advertiser"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_広告をした者»
+attribute [provision "35_3_2/2", term "個別信用購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売する場合の販売条件又は役務を提供する場合の提供条件" en "terms of sale of goods or designated rights, or terms of provision of services, by individual credit purchase intermediation (the transaction advertised)"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_広告に係る販売条件»
+attribute [provision "35_3_2/2", term "当該広告に前項各号の事項を表示し" en "displays in the advertisement the matters of the items of the preceding paragraph (what was displayed)"] «割賦販売法».«第三十五条の三の二の事実».«第三十五条の三の二_広告に表示した事項»
 
 /-! ## 第一項 -/
 
@@ -349,12 +275,13 @@ attribute [provision "35_3_2/2", term "販売条件又は提供条件につい�
 若しくは指定権利を販売しようとするとき、又は個別信用購入あつせん関係役務提供事業者が個別信用
 購入あつせんに係る提供の方法により役務を提供しようとするとき（その者が取引の販売業者等であり、取引が
 個別信用購入あつせんに当たり、第三十五条の三の六十第二項の適用除外に当たらない。）。 -/
-@[provision "35_3_2/1"]
+@[provision "35_3_2/1", term "個別信用購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売しようとするとき又は役務を提供しようとするとき"
+    en "when intending to sell goods or designated rights, or to provide services, by individual credit purchase intermediation"]
 def «第三十五条の三の二第一項_販売又は提供をしようとするとき» (w : «個別信用購入あつせん業者の事実»)
     («個別信用購入あつせん関係販売業者等» : Ref «民法».«人») (t : Ref «取引») : Prop :=
   w.«販売業者等» t = «個別信用購入あつせん関係販売業者等» ∧
   «個別信用購入あつせん» w.«to取引の事実» t ∧
-  «適用除外に当たらない個別信用購入あつせん業者との契約に係る販売等» w t ∧
+  ¬ «第三十五条の三の六十».«第二項の適用除外» w.«to第三章の適用除外に係る事実» t ∧
   (match w.«取引の目的物» t with
     | .«役務» _ => «個別信用購入あつせん関係役務提供事業者» w «個別信用購入あつせん関係販売業者等»
     | _ => «個別信用購入あつせん関係販売業者» w «個別信用購入あつせん関係販売業者等» t)
@@ -368,7 +295,8 @@ instance (w : «個別信用購入あつせん業者の事実») (p : Ref «民�
 提供しようとするときは、その相手方に対して、経済産業省令・内閣府令で定めるところにより、当該商品、
 当該指定権利又は当該役務に関する次の事項を示さなければならない（契約を締結するまでに。相手方である購入者等に
 対して負う。）。 -/
-@[provision "35_3_2/1", term "個別信用購入あつせんの取引条件の表示" paraphrase "次の事項を示さなければならない" en "showing the terms of individual credit purchase intermediation"]
+@[provision "35_3_2/1", term "個別信用購入あつせんを業とする者（以下「個別信用購入あつせん業者」という。）と個別信用購入あつせんに係る契約を締結した販売業者（以下「個別信用購入あつせん関係販売業者」という。）又は役務提供事業者（以下「個別信用購入あつせん関係役務提供事業者」という。）は、個別信用購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売しようとするとき又は役務を提供しようとするときは、その相手方に対して、経済産業省令・内閣府令で定めるところにより、当該商品、当該指定権利又は当該役務に関する次の事項を示さなければならない"
+    en "a seller or service provider related to individual credit purchase intermediation, when intending to sell goods or designated rights or provide services by individual credit purchase intermediation, must show the counterparty, as specified by ordinance, the following matters concerning the goods, rights or services"]
 def «第三十五条の三の二第一項の義務» (w : «第三十五条の三の二の事実»)
     («個別信用購入あつせん関係販売業者等» «相手方» : Ref «民法».«人») (t : Ref «取引») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -379,7 +307,7 @@ def «第三十五条の三の二第一項の義務» (w : «第三十五条の�
            deadline := .inAdvanceOf (w.«契約を締結した日» t) }
   else none
 
-/-- 第一項の義務を満たす: 義務が生じていれば、契約を締結するまでに、各号の事項を示した。 -/
+/-- 第一項の義務を満たす: 義務が生じていれば、契約を締結するまでに、その相手方に対して各号の事項を示した。 -/
 @[provision "35_3_2/1"]
 def «第三十五条の三の二第一項の義務を満たす» (w : «第三十五条の三の二の事実»)
     («個別信用購入あつせん関係販売業者等» «相手方» : Ref «民法».«人») (t : Ref «取引») : Prop :=
@@ -398,7 +326,8 @@ instance (w : «第三十五条の三の二の事実») (p c : Ref «民法».«
 購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売する場合の販売条件又は役務を
 提供する場合の提供条件について広告をするとき（広告をした者がその販売条件の販売業者等であり、第三十五条の
 三の六十第二項の適用除外に当たる販売又は提供の条件を除く。）。 -/
-@[provision "35_3_2/2"]
+@[provision "35_3_2/2", term "個別信用購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売する場合の販売条件又は役務を提供する場合の提供条件について広告をするとき"
+    en "when advertising the terms of sale of goods or designated rights, or of provision of services, by individual credit purchase intermediation"]
 def «第三十五条の三の二第二項_広告をするとき» (w : «第三十五条の三の二の事実»)
     («個別信用購入あつせん関係販売業者等» : Ref «民法».«人») (a : Ref «第三十五条の三の二の広告») : Prop :=
   w.«第三十五条の三の二_広告をした者» a = «個別信用購入あつせん関係販売業者等» ∧
@@ -414,7 +343,8 @@ instance (w : «第三十五条の三の二の事実») (p : Ref «民法».«�
 役務を提供する場合の提供条件について広告をするときは、経済産業省令・内閣府令で定めるところにより、
 当該広告に前項各号の事項を表示しなければならない（広告をする間継続する義務で、特定の者に対して負うもの
 ではない。）。 -/
-@[provision "35_3_2/2", term "個別信用購入あつせんの広告における表示" paraphrase "当該広告に前項各号の事項を表示しなければならない" en "terms to be shown in advertising individual credit purchase intermediation"]
+@[provision "35_3_2/2", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、個別信用購入あつせんに係る販売又は提供の方法により商品若しくは指定権利を販売する場合の販売条件又は役務を提供する場合の提供条件について広告をするときは、経済産業省令・内閣府令で定めるところにより、当該広告に前項各号の事項を表示しなければならない"
+    en "a seller or service provider related to individual credit purchase intermediation, when advertising the terms of sale or provision by individual credit purchase intermediation, must display in the advertisement, as specified by ordinance, the matters of the items of the preceding paragraph"]
 def «第三十五条の三の二第二項の義務» (w : «第三十五条の三の二の事実»)
     («個別信用購入あつせん関係販売業者等» : Ref «民法».«人») (a : Ref «第三十五条の三の二の広告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -422,7 +352,8 @@ def «第三十五条の三の二第二項の義務» (w : «第三十五条の�
     some { obligor := .person «個別信用購入あつせん関係販売業者等», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項の義務を満たす: 義務が生じていれば、当該広告に前項各号の事項を表示した。 -/
+/-- 第二項の義務を満たす: 義務が生じていれば、経済産業省令・内閣府令で定めるところにより、当該広告に前項各号の
+事項を表示した。 -/
 @[provision "35_3_2/2"]
 def «第三十五条の三の二第二項の義務を満たす» (w : «第三十五条の三の二の事実»)
     («個別信用購入あつせん関係販売業者等» : Ref «民法».«人») (a : Ref «第三十五条の三の二の広告») : Prop :=

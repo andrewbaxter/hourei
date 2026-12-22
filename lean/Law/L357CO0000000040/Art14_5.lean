@@ -42,7 +42,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第一項・第二項: 外国銀行代理銀行がする広告等と、それに表示した事項に関する事実（広告ごと。第四条の五と同じ問いは
 同条の事実による。）。 -/
-@[provision "14_5/1", situation]
+@[provision "14_5", situation]
 structure «第十四条の五の広告の事実» extends «第五十二条の二の五_第三十七条の広告の事実», «第四条の五の広告の事実» where
   /-- 第二項柱書: 基幹放送事業者の放送設備により放送をさせる方法に準ずるものとして内閣府令で定める方法によるか
   （委任事項）。 -/
@@ -54,12 +54,17 @@ structure «第十四条の五の広告の事実» extends «第五十二条の�
   «第十四条の五_第一項第三号の内閣府令で定める事項を表示した» : Ref «第十三条の四_第三十七条の広告» → Bool
   /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項を表示したか（委任事項）。 -/
   «第十四条の五_第二項第二号の内閣府令で定める事項を表示した» : Ref «第十三条の四_第三十七条の広告» → Bool
+attribute [provision "14_5/2", term "これに準ずるものとして内閣府令で定める方法" en "other methods equivalent thereto specified by Cabinet Office Order (whether used)"] «銀行法施行令».«第十四条の五の広告の事実».«第十四条の五_放送に準ずるものとして内閣府令で定める方法による»
+attribute [provision "14_5/1/1", term "特定預金等契約に関して顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で定めるもの" en "matters concerning fees and other consideration specified by Cabinet Office Order (whether indicated)"] «銀行法施行令».«第十四条の五の広告の事実».«第十四条の五_内閣府令で定める対価に関する事項を表示した»
+attribute [provision "14_5/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項" en "matters equivalent to the preceding two items specified by Cabinet Office Order (whether indicated)"] «銀行法施行令».«第十四条の五の広告の事実».«第十四条の五_第一項第三号の内閣府令で定める事項を表示した»
+attribute [provision "14_5/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項" en "matters equivalent to the preceding item specified by Cabinet Office Order (whether indicated)"] «銀行法施行令».«第十四条の五の広告の事実».«第十四条の五_第二項第二号の内閣府令で定める事項を表示した»
 
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 特定預金等契約に関して顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で
 定めるもの（委任事項）を表示した。 -/
-@[provision "14_5/1/1", term "対価に関する事項であつて内閣府令で定めるもの" context "外国銀行代理銀行" en "matters on fees and other consideration payable by customers specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "14_5/1/1", term "特定預金等契約に関して顧客が支払うべき手数料、報酬その他の対価に関する事項であつて内閣府令で定めるもの"
+    en "matters concerning fees, remuneration and other consideration payable by the customer in relation to the specified deposit contract, specified by Cabinet Office Order" status "delegated"]
 def «第十四条の五第一項第一号の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第十四条の五_内閣府令で定める対価に関する事項を表示した» «広告等» = true
@@ -71,7 +76,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 /-- 第一項第二号・第二項第一号: 顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場
 その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合（広告に係る契約について。第四条の五の
 事実による。）。 -/
-@[provision "14_5/1/2", term "指標に係る変動を直接の原因として損失が生ずることとなるおそれがある" en "involves a risk of loss arising directly from fluctuations in interest rates, currency prices, market prices or other indicators"]
+@[provision "14_5/1/2", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合"
+    en "where the customer's conclusion of the specified deposit contract may cause a loss directly from fluctuations in interest rates, currency prices, market prices or other indicators"]
 def «第十四条の五_指標に係る変動を直接の原因として損失が生ずるおそれがある場合» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第四条の五_指標に係る変動を直接の原因として損失が生ずるおそれがある場合» w.«to第四条の五の広告の事実» «広告等»
@@ -81,7 +87,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五_指標に係る変動を直接の原因として損失が生ずるおそれがある場合»; infer_instance
 
 /-- 第一項第二号イ: 当該指標を表示した。 -/
-@[provision "14_5/1/2/1", term "当該指標を表示した" paraphrase "当該指標" en "has indicated the indicator"]
+@[provision "14_5/1/2/1", term "当該指標"
+    en "the indicator"]
 def «第十四条の五第一項第二号イの事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第四条の五_当該指標を表示した» «広告等» = true
@@ -91,7 +98,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五第一項第二号イの事項を表示した»; infer_instance
 
 /-- 第一項第二号ロ・第二項第一号: 当該指標に係る変動により損失が生ずるおそれがある旨を表示した。 -/
-@[provision "14_5/1/2/2", term "当該指標に係る変動により損失が生ずるおそれがある旨を表示した" paraphrase "当該指標に係る変動により損失が生ずるおそれがある旨" en "has indicated that fluctuations in the indicator may cause a loss"]
+@[provision "14_5/1/2/2", term "当該指標に係る変動により損失が生ずるおそれがある旨"
+    en "that fluctuations in the indicator may cause a loss"]
 def «第十四条の五_損失が生ずるおそれがある旨を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第四条の五_損失が生ずるおそれがある旨を表示した» «広告等» = true
@@ -101,7 +109,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五_損失が生ずるおそれがある旨を表示した»; infer_instance
 
 /-- 第一項第二号ロ: 当該指標に係る変動により損失が生ずるおそれがある理由を表示した。 -/
-@[provision "14_5/1/2/2", term "損失が生ずるおそれがある理由を表示した" paraphrase "損失が生ずるおそれがある旨及びその理由" en "has indicated the reasons why a loss may arise"]
+@[provision "14_5/1/2/2", term "その理由"
+    en "the reason therefor"]
 def «第十四条の五_損失が生ずるおそれがある理由を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第四条の五_損失が生ずるおそれがある理由を表示した» «広告等» = true
@@ -111,7 +120,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五_損失が生ずるおそれがある理由を表示した»; infer_instance
 
 /-- 第一項第二号ロ: 当該指標に係る変動により損失が生ずるおそれがある旨及びその理由を表示した。 -/
-@[provision "14_5/1/2/2"]
+@[provision "14_5/1/2/2", term "当該指標に係る変動により損失が生ずるおそれがある旨及びその理由"
+    en "that fluctuations in the indicator may cause a loss, and the reason therefor"]
 def «第十四条の五第一項第二号ロの事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の五_損失が生ずるおそれがある旨を表示した» w «広告等» ∧
@@ -123,7 +133,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第一項第二号: 指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合にあつては、イ及びロに
 掲げる事項を表示した（おそれがない場合は表示すべき事項はない。）。 -/
-@[provision "14_5/1/2"]
+@[provision "14_5/1/2", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合にあつては、次に掲げる事項"
+    en "where the customer's conclusion of the contract may cause a loss directly from fluctuations in an indicator, the following matters"]
 def «第十四条の五第一項第二号の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の五_指標に係る変動を直接の原因として損失が生ずるおそれがある場合» w «広告等» →
@@ -134,9 +145,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五第一項第二号の事項を表示した»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "14_5/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項" context "外国銀行代理銀行の広告"
-    en "matters equivalent to the preceding two items specified by Cabinet Office Ordinance (advertising, foreign bank agency bank)"
-    status "delegated"]
+@[provision "14_5/1/3", term "前二号に掲げる事項に準ずるものとして内閣府令で定める事項"
+    en "matters equivalent to those in the preceding two items specified by Cabinet Office Order" status "delegated"]
 def «第十四条の五第一項第三号の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第十四条の五_第一項第三号の内閣府令で定める事項を表示した» «広告等» = true
@@ -147,7 +157,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第一項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるもの（第一号から第三号まで）を全て表示
 した。 -/
-@[provision "14_5/1"]
+@[provision "14_5/1", term "準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるものは、次に掲げるものとする"
+    en "the matters specified by Cabinet Order under Art. 37(1)(iii) of the Financial Instruments and Exchange Act as applied are the following"]
 def «第十四条の五第一項の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の五第一項第一号の事項を表示した» w «広告等» ∧
@@ -162,18 +173,20 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第二項柱書: 基幹放送事業者（第四条の五第二項括弧書）の放送設備により放送をさせる方法（広告等の方法が、基幹放送
 事業者の放送設備により放送をさせるものである。）。 -/
-@[provision "14_5/2", term "広告等の方法" paraphrase "基幹放送事業者の放送設備により放送をさせる方法" en "method of advertising"]
+@[provision "14_5/2", term "基幹放送事業者の放送設備により放送をさせる方法"
+    en "the method of having it broadcast by the broadcasting facilities of a basic broadcaster"]
 def «第十四条の五_基幹放送事業者の放送設備により放送をさせる方法» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第四条の五_基幹放送事業者の放送設備により放送をさせる方法» w.«to第四条の五_基幹放送事業者の事実»
-    (w.«第四条の五_広告等の方法» «広告等»)
+    (w.«第四条の五_放送設備により放送をさせる事業者» «広告等»)
 
 instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条の四_第三十七条の広告») :
     Decidable («第十四条の五_基幹放送事業者の放送設備により放送をさせる方法» w a) := by
   unfold «第十四条の五_基幹放送事業者の放送設備により放送をさせる方法»; infer_instance
 
 /-- 第二項柱書: 基幹放送事業者の放送設備により放送をさせる方法に準ずるものとして内閣府令で定める方法（委任事項）。 -/
-@[provision "14_5/2", term "これに準ずるものとして内閣府令で定める方法" context "外国銀行代理銀行" en "methods equivalent to broadcasting by a core broadcaster specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "14_5/2", term "これに準ずるものとして内閣府令で定める方法"
+    en "other methods equivalent thereto specified by Cabinet Office Order" status "delegated"]
 def «第十四条の五第二項_これに準ずるものとして内閣府令で定める方法» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第十四条の五_放送に準ずるものとして内閣府令で定める方法による» «広告等» = true
@@ -184,7 +197,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第二項柱書: 準用金融商品取引法第三十七条第一項に規定する行為（広告等）を基幹放送事業者の放送設備により放送を
 させる方法その他これに準ずるものとして内閣府令で定める方法によりする場合。 -/
-@[provision "14_5/2"]
+@[provision "14_5/2", term "準用金融商品取引法第三十七条第一項に規定する行為を基幹放送事業者の放送設備により放送をさせる方法その他これに準ずるものとして内閣府令で定める方法によりする場合"
+    en "where the act under Art. 37(1) of the FIEA as applied is performed by having it broadcast by a basic broadcaster's facilities or by an equivalent method specified by Cabinet Office Order"]
 def «第十四条の五第二項_放送等の方法による場合» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十三条の四_第三十七条の広告等» w.«to第十三条の四_第三十七条の広告の事実» «広告等» ∧
@@ -197,7 +211,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第二項第一号: 指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合にあつては、当該おそれが
 ある旨を表示した。 -/
-@[provision "14_5/2/1"]
+@[provision "14_5/2/1", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合にあつては、当該おそれがある旨"
+    en "where the customer's conclusion of the contract may cause a loss directly from fluctuations in an indicator, the fact of that risk"]
 def «第十四条の五第二項第一号の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の五_指標に係る変動を直接の原因として損失が生ずるおそれがある場合» w «広告等» →
@@ -208,9 +223,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五第二項第一号の事項を表示した»; infer_instance
 
 /-- 第二項第二号: 前号に掲げる事項に準ずるものとして内閣府令で定める事項（委任事項）を表示した。 -/
-@[provision "14_5/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項" context "外国銀行代理銀行の放送等による広告"
-    en "matters equivalent to the preceding item specified by Cabinet Office Ordinance (broadcast advertising, foreign bank agency bank)"
-    status "delegated"]
+@[provision "14_5/2/2", term "前号に掲げる事項に準ずるものとして内閣府令で定める事項"
+    en "matters equivalent to those in the preceding item specified by Cabinet Office Order" status "delegated"]
 def «第十四条の五第二項第二号の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第十四条の五_第二項第二号の内閣府令で定める事項を表示した» «広告等» = true
@@ -220,7 +234,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
   unfold «第十四条の五第二項第二号の事項を表示した»; infer_instance
 
 /-- 第二項: 放送等の方法による場合に政令で定めるもの（第一号及び第二号）を全て表示した。 -/
-@[provision "14_5/2"]
+@[provision "14_5/2", term "準用金融商品取引法第三十七条第一項に規定する行為を基幹放送事業者の放送設備により放送をさせる方法その他これに準ずるものとして内閣府令で定める方法によりする場合における同項第三号に規定する政令で定めるものは、前項の規定にかかわらず、次に掲げるものとする"
+    en "in that case the matters specified by Cabinet Order under item (iii) of that paragraph are, notwithstanding the preceding paragraph, the following"]
 def «第十四条の五第二項の事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の五第二項第一号の事項を表示した» w «広告等» ∧ «第十四条の五第二項第二号の事項を表示した» w «広告等»
@@ -233,7 +248,8 @@ instance (w : «第十四条の五の広告の事実») (a : Ref «第十三条�
 
 /-- 第一項・第二項: 準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるもの（顧客の判断に影響を及ぼす
 こととなる重要なもの）を表示した。放送等の方法による場合は、第一項の規定にかかわらず、第二項の事項。 -/
-@[provision "14_5/1", term "政令で定めるもの" context "外国銀行代理銀行" en "important matters affecting customers' judgment specified by Cabinet Order", defines part «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»]
+@[provision "14_5/1", term "準用金融商品取引法第三十七条第一項第三号に規定する政令で定めるもの"
+    en "the matters specified by Cabinet Order under Art. 37(1)(iii) of the Financial Instruments and Exchange Act as applied", defines part «銀行法».«第十三条の四_第三十七条第一項第三号の事項を表示した»]
 def «第十四条の五_政令で定める事項を表示した» (w : «第十四条の五の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   if «第十四条の五第二項_放送等の方法による場合» w «広告等» then «第十四条の五第二項の事項を表示した» w «広告等»

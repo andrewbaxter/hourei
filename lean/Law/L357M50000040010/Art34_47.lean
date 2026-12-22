@@ -1,6 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L356AC0000000059.Art52_44
 import Law.L357M50000040010.Art13_6_5
 import Law.L357M50000040010.Art13_6_5_2
 import Law.L357M50000040010.Art13_6_6
@@ -43,6 +44,14 @@ namespace «銀行法施行規則»
 
 instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省令" "銀行法施行規則"
 
+/-! ## 準用 -/
+
+/-- 第三十四条の四十七: 第十三条の六の五から第十三条の六の七までの規定は、銀行代理業者について準用する。 -/
+@[provision "34_47/1", term "第十三条の六の五から第十三条の六の七までの規定は、銀行代理業者について準用する"
+    en "Articles 13-6-5 to 13-6-7 apply mutatis mutandis to bank agents", entity]
+structure «第三十四条の四十七の準用» where
+  deriving Repr, DecidableEq
+
 /-! ## 事実 -/
 
 /-- 第三十四条の四十七: 銀行代理業者が取り扱う個人顧客情報、漏えい等の事態、提供を受けた返済能力情報及び特別の
@@ -53,7 +62,7 @@ structure «第三十四条の四十七の事実» extends «第十三条の六�
   /-- 第十三条の六の六（準用）: その者が銀行代理業者に対する資金需要者の借入金返済能力に関する情報の提供を
   行うか。 -/
   «第三十四条の四十七_銀行代理業者に対する当該情報の提供を行う» : Ref «民法».«人» → Bool
-attribute [provision "34_47/1", term "銀行代理業者に対する当該情報の提供を行う" paraphrase "銀行代理業者について準用する" en "provides the information to bank agents"] «銀行法施行規則».«第三十四条の四十七の事実».«第三十四条の四十七_銀行代理業者に対する当該情報の提供を行う»
+attribute [provision "34_47/1", applies "13_6_6/1", term "銀行に対する当該情報の提供を行う" en "provides the information to the bank (here bank agents)"] «銀行法施行規則».«第三十四条の四十七の事実».«第三十四条の四十七_銀行代理業者に対する当該情報の提供を行う»
 
 /-! ## 第十三条の六の五（個人顧客情報の安全管理措置等）の準用 -/
 
@@ -61,7 +70,8 @@ attribute [provision "34_47/1", term "銀行代理業者に対する当該情報
 従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の
 防止を図るために必要かつ適切な措置を講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_5/1",
-  term "個人顧客情報の安全管理措置" context "銀行代理業者" paraphrase "当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "security management measures for individual customer information (bank agent)"]
+  term "銀行は、その取り扱う個人である顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない"
+    en "a bank (here the bank agent) must take necessary and appropriate measures for the security management of individual customer information it handles, supervision of employees and of contractors, to prevent leakage, loss or damage"]
 def «第三十四条の四十七_第十三条の六の五の措置義務» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -70,7 +80,9 @@ def «第三十四条の四十七_第十三条の六の五の措置義務» (w :
   else none
 
 /-- 第三十四条の四十七（第十三条の六の五の準用）: 措置義務を果たしている（義務が生じないときも真）。 -/
-@[provision "34_47/1", applies "13_6_5/1", defines part «銀行法».«第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»]
+@[provision "34_47/1", applies "13_6_5/1",
+  term "その取り扱う個人である顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない"
+    en "must take the necessary and appropriate measures (met)", defines part «銀行法».«第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»]
 def «第三十四条の四十七_第十三条の六の五の措置義務を果たしている» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の四十七_第十三条の六の五の措置義務» w «銀行代理業者»).toList,
@@ -87,7 +99,8 @@ instance (w : «第三十四条の四十七の事実») (p : Ref «民法».«�
 毀損が発生し、又は発生したおそれがある事態が生じたときは、当該事態が生じた旨を金融庁長官等に速やかに報告する
 ことその他の適切な措置を講じなければならない（速やかに）。 -/
 @[provision "34_47/1", applies "13_6_5_2/1",
-  term "個人顧客情報の漏えい等の報告" context "銀行代理業者" paraphrase "当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない" en "report of leakage, etc. of individual customer information (bank agent)"]
+  term "銀行は、その取り扱う個人である顧客に関する情報（個人情報の保護に関する法律（平成十五年法律第五十七号）第十六条第三項に規定する個人データに該当するものに限る。）の漏えい、滅失若しくは毀損が発生し、又は発生したおそれがある事態が生じたときは、当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない"
+    en "a bank (here the bank agent) must, when leakage, loss or damage of individual customer personal data has or may have occurred, promptly report it to the Commissioner, etc. and take other appropriate measures"]
 def «第三十四条の四十七_第十三条の六の五の二の報告等の措置義務» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») («事態» : Ref «第十三条の六の五の二_漏えい等の事態») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -99,12 +112,13 @@ def «第三十四条の四十七_第十三条の六の五の二の報告等の�
 
 /-- 第三十四条の四十七（第十三条の六の五の二の準用）: 金融庁長官等への報告その他の適切な措置の義務を果たしている
 （義務が生じないときも真）。 -/
-@[provision "34_47/1", applies "13_6_5_2/1", defines part «銀行法».«第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»]
+@[provision "34_47/1", applies "13_6_5_2/1",
+  term "当該事態が生じた旨を金融庁長官等に速やかに報告することその他の適切な措置を講じなければならない"
+    en "must promptly report and take other appropriate measures (met)", defines part «銀行法».«第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»]
 def «第三十四条の四十七_第十三条の六の五の二の報告等の措置義務を果たしている» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») («事態» : Ref «第十三条の六の五の二_漏えい等の事態») : Prop :=
   ∀ d ∈ («第三十四条の四十七_第十三条の六の五の二の報告等の措置義務» w «銀行代理業者» «事態»).toList,
-    «第十三条の六の五の二_金融庁長官等に報告した» w.«to第十三条の六の五の二の事実» «事態» d.deadline ∧
-    «第十三条の六の五の二_その他の適切な措置» w.«to第十三条の六の五の二の事実» «事態»
+    «第十三条の六の五の二_その他の適切な措置» w.«to第十三条の六の五の二の事実» «事態» d.deadline
 
 instance (w : «第三十四条の四十七の事実») (p : Ref «民法».«人») (e : Ref «第十三条の六の五の二_漏えい等の事態») :
     Decidable («第三十四条の四十七_第十三条の六の五の二の報告等の措置義務を果たしている» w p e) := by
@@ -116,7 +130,8 @@ instance (w : «第三十四条の四十七の事実») (p : Ref «民法».«�
 情報の収集及び銀行代理業者に対する当該情報の提供を行うものをいう（「銀行に対する」を「銀行代理業者に対する」と
 読む。）。 -/
 @[provision "34_47/1", applies "13_6_6/1",
-  term "信用情報に関する機関" context "銀行代理業者" paraphrase "銀行代理業者について準用する" en "credit information agency (bank agent)"]
+  term "信用情報に関する機関（資金需要者の借入金返済能力に関する情報の収集及び銀行に対する当該情報の提供を行うものをいう"
+    en "credit information agency (one that collects information on borrowers' repayment capacity and provides it to the bank, here the bank agent)"]
 def «第三十四条の四十七_信用情報に関する機関» (w : «第三十四条の四十七の事実») («機関» : Ref «民法».«人») : Prop :=
   w.«第十三条の六の六_借入金返済能力に関する情報の収集を行う» «機関» = true ∧
     w.«第三十四条の四十七_銀行代理業者に対する当該情報の提供を行う» «機関» = true
@@ -127,7 +142,9 @@ instance (w : «第三十四条の四十七の事実») (o : Ref «民法».«�
 
 /-- 第三十四条の四十七（第十三条の六の六の準用）: 信用情報に関する機関（読み替えたもの）から提供を受けた情報で
 あつて個人である資金需要者の借入金返済能力に関するもの。 -/
-@[provision "34_47/1", applies "13_6_6/1"]
+@[provision "34_47/1", applies "13_6_6/1",
+  term "信用情報に関する機関（資金需要者の借入金返済能力に関する情報の収集及び銀行に対する当該情報の提供を行うものをいう。）から提供を受けた情報であつて個人である資金需要者の借入金返済能力に関するもの"
+    en "information provided by a credit information agency on the repayment capacity of individual borrowers"]
 def «第三十四条の四十七_返済能力情報» (w : «第三十四条の四十七の事実»)
     («情報» : Ref «第十三条の六の六_提供を受けた情報») : Prop :=
   «第三十四条の四十七_信用情報に関する機関» w (w.«第十三条の六の六_情報を提供した者» «情報») ∧
@@ -143,7 +160,8 @@ instance (w : «第三十四条の四十七の事実») (i : Ref «第十三条�
 需要者の借入金返済能力に関するものを、資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための
 措置を講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_6/1",
-  term "返済能力情報の取扱いに係る措置" context "銀行代理業者" paraphrase "資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling repayment capacity information (bank agent)"]
+  term "銀行は、信用情報に関する機関（資金需要者の借入金返済能力に関する情報の収集及び銀行に対する当該情報の提供を行うものをいう。）から提供を受けた情報であつて個人である資金需要者の借入金返済能力に関するものを、資金需要者の返済能力の調査以外の目的のために利用しないことを確保するための措置を講じなければならない"
+    en "a bank (here the bank agent) must take measures to ensure that repayment capacity information from credit information agencies is not used except to examine repayment capacity"]
 def «第三十四条の四十七_第十三条の六の六の措置義務» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -169,11 +187,13 @@ instance (w : «第三十四条の四十七の事実») (p : Ref «民法».«�
 情報）を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を
 講じなければならない（期限の定めのない継続的な義務）。 -/
 @[provision "34_47/1", applies "13_6_7/1",
-  term "特別の非公開情報の取扱いに係る措置" context "銀行代理業者" paraphrase "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling special non-public information (bank agent)"]
+  term "銀行は、その取り扱う個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない"
+    en "a bank (here the bank agent) must take measures to ensure that special non-public information on individual customers is not used except for securing proper business operation or other necessary purposes"]
 def «第三十四条の四十七_第十三条の六の七の措置義務» (w : «第三十四条の四十七の事実»)
     («銀行代理業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
-      «第十三条の六の七_特別の非公開情報を取り扱う» w.«to第十三条の六の七の事実» «銀行代理業者» then
+      ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行代理業者»,
+        «第十三条の六の七_個人である顧客に関する特別の非公開情報» w.«to第十三条の六の七の事実» «銀行代理業者» i then
     some { obligor := .person «銀行代理業者», owedTo := .none, deadline := .continuing }
   else none
 

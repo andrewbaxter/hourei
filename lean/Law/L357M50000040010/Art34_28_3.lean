@@ -51,14 +51,19 @@ structure «第三十四条の二十八の三の事実» extends «第三十四�
   引き続き持株特定子会社とすることについての認可）を受けようとするか。 -/
   «第三十四条の二十八の三_引き続き持株特定子会社とすることについての認可を受けようとする» :
     («銀行持株会社» : Ref «民法».«人») → («申請» : Ref «第三十四条の十九の申請») → Bool
-attribute [provision "34_28_3/1", term "法第五十二条の三十四の二第二項の認可" context "認可を受けようとする" en "seeks the authorization under Article 52-34-2(2) of the Act"] «銀行法施行規則».«第三十四条の二十八の三の事実».«第三十四条の二十八の三_引き続き持株特定子会社とすることについての認可を受けようとする»
+attribute [provision "34_28_3/1", term "法第五十二条の三十四の二第二項の認可" en "seeks the authorization under Article 52-34-2(2) of the Act"] «銀行法施行規則».«第三十四条の二十八の三の事実».«第三十四条の二十八の三_引き続き持株特定子会社とすることについての認可を受けようとする»
 
 /-! ## 第一項 -/
+
+/-- 第一項の準用。 -/
+@[provision "34_28_3/1", term "第三十四条の十九第一項及び第二項の規定は、法第五十二条の三十四の二第二項の認可について準用する" en "application mutatis mutandis of Article 34-19(1) and (2) to authorization under Article 52-34-2(2) of the Act", entity]
+structure «第三十四条の二十八の三第一項の準用» where
+  deriving Repr, DecidableEq
 
 /-- 第一項: 法第五十二条の三十四の二第二項の認可を受けようとするとき。同条第一項により認定を取り消された銀行持株
 会社が、その申請により、その持株特定子会社としている特例銀行業高度化等業務を専ら営む会社（申請に係る会社）を
 引き続き持株特定子会社とすることについて認可を受けようとする。 -/
-@[provision "34_28_3/1"]
+@[provision "34_28_3/1", applies "34_19/1", term "認可を受けようとする" en "intends to obtain the authorization"]
 def «第三十四条の二十八の三_認可を受けようとする» (w : «第三十四条の二十八の三の事実»)
     («銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分»)
     («申請» : Ref «第三十四条の十九の申請») : Prop :=
@@ -76,7 +81,7 @@ instance (w : «第三十四条の二十八の三の事実») (h : Ref «民法�
 
 /-- 第一項において準用する第三十四条の十九第一項: 認可申請書に同項各号の書面（「子会社対象銀行等」は当該認可に係る
 会社と読む。）がすべて添付されている。 -/
-@[provision "34_28_3/1", applies "34_19/1"]
+@[provision "34_28_3/1", applies "34_19/1", term "次に掲げる書面" en "the documents listed below"]
 def «第三十四条の二十八の三_添付すべき書面» (w : «第三十四条の二十八の三の事実»)
     («認可後» : «第三十四条の十九の会社の事実») («銀行持株会社» : Ref «民法».«人»)
     («申請» : Ref «第三十四条の十九の申請») : Prop :=
@@ -89,8 +94,7 @@ instance (w : «第三十四条の二十八の三の事実») (v : «第三十�
 /-- 第一項において準用する第三十四条の十九第一項: 銀行持株会社は、法第五十二条の三十四の二第二項の認可を受けよう
 とするときは、認可申請書に同項各号の書面を添付して金融庁長官に提出しなければならない。期限の定めはない。銀行持株
 会社が金融庁長官に対して負う。 -/
-@[provision "34_28_3/1", applies "34_19/1",
-    term "引き続き持株特定子会社とすることについての認可申請書の提出" context "認定を取り消された銀行持株会社" paraphrase "法第五十二条の三十四の二第二項の認可について準用する" en "submission of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
+@[provision "34_28_3/1", applies "34_19/1", term "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "duty to submit the application with the listed documents attached to the Commissioner of the Financial Services Agency (applied mutatis mutandis)"]
 def «第三十四条の二十八の三_提出義務» (w : «第三十四条の二十八の三の事実»)
     («銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分»)
     («申請» : Ref «第三十四条の十九の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -117,7 +121,7 @@ instance (w : «第三十四条の二十八の三の事実») (v : «第三十�
 
 /-- 第一項において準用する第三十四条の十九第二項: 法第五十二条の三十四の二第二項の認可を受けようとする申請が、
 同項各号の基準のすべてに適合する。 -/
-@[provision "34_28_3/1", applies "34_19/2"]
+@[provision "34_28_3/1", applies "34_19/2", term "次に掲げる基準に適合する" en "meets the following criteria (applied mutatis mutandis)"]
 def «第三十四条の二十八の三_基準に適合する» (w : «第三十四条の二十八の三の事実»)
     («銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分»)
     («申請» : Ref «第三十四条の十九の申請») : Prop :=
@@ -132,8 +136,7 @@ instance (w : «第三十四条の二十八の三の事実») (h : Ref «民法�
 /-- 第一項において準用する第三十四条の十九第二項: 金融庁長官は、法第五十二条の三十四の二第二項の認可の申請があつた
 ときは、第三十四条の十九第二項各号の基準に適合するかどうかを審査するものとする。期限の定めはない。金融庁長官が
 銀行持株会社に対して負う。 -/
-@[provision "34_28_3/1", applies "34_19/2",
-    term "引き続き持株特定子会社とすることについての認可の審査" context "認定を取り消された銀行持株会社" paraphrase "法第五十二条の三十四の二第二項の認可について準用する" en "examination of an application to continue to hold a holding-company special subsidiary after revocation of certification"]
+@[provision "34_28_3/1", applies "34_19/2", term "金融庁長官は、前項の規定による認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for the authorization has been filed, the Commissioner of the Financial Services Agency shall examine whether it meets the following criteria (applied mutatis mutandis)"]
 def «第三十四条の二十八の三_審査義務» (w : «第三十四条の二十八の三の事実»)
     («銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分»)
     («申請» : Ref «第三十四条の十九の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -160,10 +163,15 @@ instance (w : «第三十四条の二十八の三の事実») (h : Ref «民法�
 
 /-! ## 第二項 -/
 
+/-- 第二項の準用。 -/
+@[provision "34_28_3/2", term "法第二条第十一項の規定は、前項において準用する第三十四条の十九第一項第五号に規定する議決権について準用する" en "application mutatis mutandis of Article 2(11) of the Act to the voting rights prescribed in Article 34-19(1)(v) as applied under the preceding paragraph", entity]
+structure «第三十四条の二十八の三第二項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第二項: 法第二条第十一項の規定は、前項において準用する第三十四条の十九第一項第五号に規定する議決権について準用
 する。当該銀行持株会社又はその子会社が当該会社の議決権を合算してその基準議決権数を超えて保有する（議決権の数は
 法第二条第十一項により数える。第三十四条の十九第十一項の定義による。）。 -/
-@[provision "34_28_3/2", applies "356AC0000000059:2/11"]
+@[provision "34_28_3/2", applies "356AC0000000059:2/11", term "前項において準用する第三十四条の十九第一項第五号に規定する議決権" en "the voting rights prescribed in Article 34-19(1)(v) as applied under the preceding paragraph (counted under Article 2(11) of the Act)"]
 def «第三十四条の二十八の三_銀行持株会社等が合算して基準議決権数を超えて保有する» (w : «子会社の事実»)
     («当該銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
   «第三十四条の十九の銀行持株会社等が合算して基準議決権数を超えて保有する» w «当該銀行持株会社» «当該会社»
@@ -175,7 +183,7 @@ instance (w : «子会社の事実») (b d : Ref «民法».«人») :
 /-- 第二項: 前項において準用する第三十四条の十九第一項第五号の書面を要する国内の会社（当該銀行持株会社又はその
 子会社が、申請時には合算して基準議決権数を超えて保有しておらず、認可後に超えて保有することとなる国内の会社。
 議決権は法第二条第十一項により数える。）。 -/
-@[provision "34_28_3/2"]
+@[provision "34_28_3/1", applies "34_19/1/5", term "当該認可に係る子会社対象銀行等を子会社とすることにより、当該銀行持株会社又はその子会社が国内の会社の議決権を合算してその基準議決権数を超えて保有することとなる" en "domestic company whose voting rights the bank holding company or its subsidiaries will come to hold in excess of the base number in aggregate by the authorization (applied mutatis mutandis)"]
 def «第三十四条の二十八の三_基準議決権数を超えて保有することとなる国内の会社» (w : «第三十四条の二十八の三の事実»)
     («認可後» : «第三十四条の十九の会社の事実») («銀行持株会社» : Ref «民法».«人»)
     («申請» : Ref «第三十四条の十九の申請») («国内の会社» : Ref «民法».«人») : Prop :=

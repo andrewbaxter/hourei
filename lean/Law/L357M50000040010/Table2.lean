@@ -1,6 +1,5 @@
 import Horei
 import Law.L129AC0000000089.Persons
-import Law.L356AC0000000059.Art2
 
 /-! # 銀行法施行規則 別表第二（第三十四条の三十九関係）
 
@@ -9,24 +8,24 @@ import Law.L356AC0000000059.Art2
 
 読み方（関係による符号化。`Horei.Relation`）:
 
-* 一の届出は実体（`«別表第二の届出»`）であり、届出をした者、届出事項、届出書に記載した事項、添付した書類、
-  第三行の就任する役員はその届出の事実（`«別表第二の届出の事実»`）とする。旧符号化の届出の記録が持つていた
-  届出者（`«銀行法».«主体»`）と関係者（`«銀行法».«関係者»`）は、届出をした者（人）と状況に代わる。
-* 規定は届出者（`Ref «民法».«人»`）と届出を受け取り、届出がその者のしたものであることを確かめる。
-* 届出者が銀行代理業者であるかは銀行法第二条第十五項の `«銀行代理業者»` で、法人であるかは `«民法».«法人»` で、
-  その者について判断する。
-* 行ごとに結果を左右する事実のうち、その行の届出に限つて問うものは届出事項の構成子が伴う。第二行は会社法
+* 一の届出は実体（`«別表第二の届出»`）であり、届出事項、届出書に記載した事項、添付した書類、
+  第三行の就任する役員はその届出の事実（`«別表第二の届出の事実»`）とする。
+* 表は届出をした者を名指さない。規定は届出者（`Ref «民法».«人»`）を引数に取り（第二行の「法人であるときは」は
+  その者について `«民法».«法人»` で判断する。）、届出者が銀行代理業者であることやその届出を提出したことは
+  この表を用いる第三十四条の三十九が問う。
+* 表の見出し（届出事項 ｜ 記載事項 ｜ 添付書類）は、届出事項に対応する行の記載事項がすべて記載され、添付書類が
+  すべて添付されていること（`«別表第二に適合する»`）であり、各行はその行の定義（行全体の文言）である。
+* 行ごとに結果を左右する事実のうち、その行の届出に限つて問うものは届出の事実とする。第二行は会社法
   第三百十九条第一項の規定により株主総会の決議があつたものとみなされるか、第四行は近隣に所属銀行があるか、
-  第八行は四つの場合のいずれか、第九行は業務を開始するか廃止するか。
+  第九行は業務を開始するか（でなければ廃止）。第八行の四つの場合のいずれかは届出事項の構成子が伴う。
 * 第三行の就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）は人であり、届出ごとにその届出が
   届け出る就任する役員を挙げる（届出という出来事の内容であり、法人の役員の一覧ではない。）。役員が法人か個人かは
   その者の `«人としての事実»` で、添付した書面・旧氏及び名の記載・ロの書面が旧氏及び名を証するかは届出と役員の
-  事実で判断する（旧符号化は役員ごとの記録に `«民法».«人»` の値を持たせていた。）。
-* 第三行の就任する役員に係る書面（三イ〜ニ）は役員ごとに判定する。ニの誓約の対象（第三十四条の
-  三十七第四号イからチまで。未符号化）への該当性は誓約書の内容であり、この表は書面の添付だけを
-  定める。
-* 第三十四条の三十九（この表を用いる規定）は未移行であり、この表の判定を呼ぶ定義は同条の
-  移行の際に置く。
+  事実で判断する。
+* 第三行の就任する役員に係る書面（三イ〜ニ）は役員ごとに判定する。ロの「又はこれに代わる書面」は住民票の抄本
+  （法人であるときは当該役員の登記事項証明書）に代えて添付できる書面であり、いずれかを添付すれば足りる。
+  ニの誓約の対象（第三十四条の三十七第四号イからチまで。未符号化）への該当性は誓約書の内容であり、この表は
+  書面の添付だけを定める。
 -/
 
 open Horei
@@ -38,7 +37,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 表の列 -/
 
 /-- 第八行: 所属銀行の変更の場合。 -/
-@[provision "別表第二/8"]
+@[provision "別表第二/8", term "場合" en "case"]
 inductive «別表第二の所属銀行の変更の場合» where
   /-- 一: 新たに所属銀行から委託を受けることとなつた場合。 -/
   | «新たに所属銀行から委託を受けることとなつた»
@@ -49,17 +48,20 @@ inductive «別表第二の所属銀行の変更の場合» where
   /-- 四: 銀行代理業再委託者からの再委託を受けなくなつた場合。 -/
   | «銀行代理業再委託者からの再委託を受けなくなつた»
   deriving Repr, DecidableEq
+attribute [provision "別表第二/8", term "新たに所属銀行から委託を受けることとなつた" en "newly comes to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに所属銀行から委託を受けることとなつた»
+attribute [provision "別表第二/8", term "新たに銀行代理業再委託者から再委託を受けることとなつた" en "newly comes to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに銀行代理業再委託者から再委託を受けることとなつた»
+attribute [provision "別表第二/8", term "所属銀行から委託を受けなくなつた" en "ceases to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«所属銀行から委託を受けなくなつた»
+attribute [provision "別表第二/8", term "銀行代理業再委託者からの再委託を受けなくなつた" en "ceases to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«銀行代理業再委託者からの再委託を受けなくなつた»
 
 /-- 届出事項（第一列）。 -/
-@[provision "別表第二/1"]
+@[provision "別表第二/1", term "届出事項" en "matters notified"]
 inductive «別表第二の届出事項» where
-  /-- 第二行: 商号、名称又は氏名（商号等）の変更。法人である場合に、会社法第三百十九条第一項の
-  規定により株主総会の決議があつたものとみなされるかを伴う。 -/
-  | «商号等の変更» («株主総会の決議があつたものとみなされる» : Bool)
+  /-- 第二行: 商号、名称又は氏名（商号等）の変更。 -/
+  | «商号等の変更»
   /-- 第三行: 役員（役員が法人であるときは、その職務を行うべき者を含む。）の変更。 -/
   | «役員の変更»
-  /-- 第四行: 銀行代理業を営む営業所又は事務所（営業所等）の設置。近隣に所属銀行があるかを伴う。 -/
-  | «営業所等の設置» («近隣に所属銀行がある» : Bool)
+  /-- 第四行: 銀行代理業を営む営業所又は事務所（営業所等）の設置。 -/
+  | «営業所等の設置»
   /-- 第五行: 営業所等の所在地の変更。 -/
   | «営業所等の所在地の変更»
   /-- 第六行: 営業所等の名称の変更。 -/
@@ -68,14 +70,23 @@ inductive «別表第二の届出事項» where
   | «営業所等の廃止»
   /-- 第八行: 所属銀行の変更。その場合を伴う。 -/
   | «所属銀行の変更» («場合» : «別表第二の所属銀行の変更の場合»)
-  /-- 第九行: 他に営む業務の種類の変更。業務を開始する場合であるか（でなければ廃止）を伴う。 -/
-  | «他に営む業務の種類の変更» («業務を開始する» : Bool)
+  /-- 第九行: 他に営む業務の種類の変更。 -/
+  | «他に営む業務の種類の変更»
   /-- 第十行: 銀行代理業の業務の内容及び方法の変更。 -/
   | «銀行代理業の業務の内容及び方法の変更»
   deriving Repr, DecidableEq
+attribute [provision "別表第二/2", term "商号、名称又は氏名（以下この表において「商号等」という。）の変更" en "change of trade name, name or full name (\"trade name, etc.\")"] «銀行法施行規則».«別表第二の届出事項».«商号等の変更»
+attribute [provision "別表第二/3", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の変更" en "change of officers (including, where an officer is a juridical person, the person to perform its duties)"] «銀行法施行規則».«別表第二の届出事項».«役員の変更»
+attribute [provision "別表第二/4", term "銀行代理業を営む営業所又は事務所（以下この表において「営業所等」という。）の設置" en "establishment of a business office or other office conducting bank agency business (\"business office, etc.\")"] «銀行法施行規則».«別表第二の届出事項».«営業所等の設置»
+attribute [provision "別表第二/5", term "営業所等の所在地の変更" en "change of the location of a business office, etc."] «銀行法施行規則».«別表第二の届出事項».«営業所等の所在地の変更»
+attribute [provision "別表第二/6", term "営業所等の名称の変更" en "change of the name of a business office, etc."] «銀行法施行規則».«別表第二の届出事項».«営業所等の名称の変更»
+attribute [provision "別表第二/7", term "営業所等の廃止" en "abolition of a business office, etc."] «銀行法施行規則».«別表第二の届出事項».«営業所等の廃止»
+attribute [provision "別表第二/8", term "所属銀行の変更" en "change of principal bank"] «銀行法施行規則».«別表第二の届出事項».«所属銀行の変更»
+attribute [provision "別表第二/9", term "他に営む業務の種類の変更" en "change of the kinds of other business conducted"] «銀行法施行規則».«別表第二の届出事項».«他に営む業務の種類の変更»
+attribute [provision "別表第二/10", term "銀行代理業の業務の内容及び方法の変更" en "change of the content and method of bank agency business"] «銀行法施行規則».«別表第二の届出事項».«銀行代理業の業務の内容及び方法の変更»
 
 /-- 記載事項（第二列）に掲げる事項。 -/
-@[provision "別表第二/1"]
+@[provision "別表第二/1", term "記載事項" en "matters to be stated"]
 inductive «別表第二の記載事項» where
   /-- 新商号等。 -/
   | «新商号等»
@@ -135,9 +146,37 @@ inductive «別表第二の記載事項» where
   /-- 第十行: 変更の内容。 -/
   | «変更の内容»
   deriving Repr, DecidableEq
+attribute [provision "別表第二/2", term "新商号等" en "new trade name, etc."] «銀行法施行規則».«別表第二の記載事項».«新商号等»
+attribute [provision "別表第二/2", term "旧商号等" en "former trade name, etc."] «銀行法施行規則».«別表第二の記載事項».«旧商号等»
+attribute [provision "別表第二/2", term "変更年月日" en "date of change"] «銀行法施行規則».«別表第二の記載事項».«変更年月日»
+attribute [provision "別表第二/3", term "変更があつた役員（役員が法人であるときは、その職務を行うべき者を含む。）の氏名又は名称及び役職名" en "full name or name and title of the officer changed (including, where an officer is a juridical person, the person to perform its duties)"] «銀行法施行規則».«別表第二の記載事項».«変更があつた役員の氏名又は名称及び役職名»
+attribute [provision "別表第二/3", term "就任又は退任年月日" en "date of assumption or retirement"] «銀行法施行規則».«別表第二の記載事項».«就任又は退任年月日»
+attribute [provision "別表第二/4", term "設置した営業所等の名称" en "name of the business office, etc. established"] «銀行法施行規則».«別表第二の記載事項».«設置した営業所等の名称»
+attribute [provision "別表第二/4", term "所在地" en "location"] «銀行法施行規則».«別表第二の記載事項».«設置した営業所等の所在地»
+attribute [provision "別表第二/4", term "設置した営業所等で営む銀行代理業の業務の内容（所属銀行の商号を含む。）" en "content of the bank agency business conducted at the business office, etc. established (including the trade name of the principal bank)"] «銀行法施行規則».«別表第二の記載事項».«設置した営業所等で営む銀行代理業の業務の内容»
+attribute [provision "別表第二/4", term "営業開始年月日" en "date of commencement of business"] «銀行法施行規則».«別表第二の記載事項».«営業開始年月日»
+attribute [provision "別表第二/4", term "営業時間及び休日" en "business hours and holidays"] «銀行法施行規則».«別表第二の記載事項».«営業時間及び休日»
+attribute [provision "別表第二/5", term "名称及び変更前の所在地" en "name and location before the change"] «銀行法施行規則».«別表第二の記載事項».«営業所等の名称及び変更前の所在地»
+attribute [provision "別表第二/5", term "変更後の所在地" en "location after the change"] «銀行法施行規則».«別表第二の記載事項».«変更後の営業所等の所在地»
+attribute [provision "別表第二/6", term "変更前の名称及び所在地" en "name and location before the change"] «銀行法施行規則».«別表第二の記載事項».«変更前の営業所等の名称及び所在地»
+attribute [provision "別表第二/6", term "変更後の名称" en "name after the change"] «銀行法施行規則».«別表第二の記載事項».«変更後の営業所等の名称»
+attribute [provision "別表第二/7", term "廃止した営業所等の名称及び所在地" en "name and location of the business office, etc. abolished"] «銀行法施行規則».«別表第二の記載事項».«廃止した営業所等の名称及び所在地»
+attribute [provision "別表第二/7", term "廃止年月日" en "date of abolition"] «銀行法施行規則».«別表第二の記載事項».«廃止年月日»
+attribute [provision "別表第二/8", term "所属銀行の商号" en "trade name of the principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行の商号»
+attribute [provision "別表第二/8", term "当該委託を受けて銀行代理業を営む営業所等の名称、所在地" en "name and location of the business office, etc. conducting bank agency business under that entrustment"] «銀行法施行規則».«別表第二の記載事項».«委託を受けて銀行代理業を営む営業所等の名称及び所在地»
+attribute [provision "別表第二/8", term "当該営業所等で営む銀行代理業の業務の内容" en "content of the bank agency business conducted at that business office, etc."] «銀行法施行規則».«別表第二の記載事項».«当該営業所等で営む銀行代理業の業務の内容»
+attribute [provision "別表第二/8", term "当該委託を受けた業務を開始する年月日" en "date of commencing the business entrusted"] «銀行法施行規則».«別表第二の記載事項».«委託を受けた業務を開始する年月日»
+attribute [provision "別表第二/8", term "当該銀行代理業再委託者の商号等" en "trade name, etc. of that bank agency re-entrustor"] «銀行法施行規則».«別表第二の記載事項».«銀行代理業再委託者の商号等»
+attribute [provision "別表第二/8", term "当該再委託を受けて銀行代理業を営む営業所等の名称、所在地" en "name and location of the business office, etc. conducting bank agency business under that re-entrustment"] «銀行法施行規則».«別表第二の記載事項».«再委託を受けて銀行代理業を営む営業所等の名称及び所在地»
+attribute [provision "別表第二/8", term "当該再委託を受けた業務を開始する年月日" en "date of commencing the business re-entrusted"] «銀行法施行規則».«別表第二の記載事項».«再委託を受けた業務を開始する年月日»
+attribute [provision "別表第二/8", term "当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地" en "name and location of the business office, etc. that conducted bank agency business for that principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行のために業務を行つていた営業所等の名称及び所在地»
+attribute [provision "別表第二/8", term "業務を廃止した年月日" en "date of discontinuing the business"] «銀行法施行規則».«別表第二の記載事項».«業務を廃止した年月日»
+attribute [provision "別表第二/9", term "開始又は廃止した業務の種類" en "kind of business commenced or discontinued"] «銀行法施行規則».«別表第二の記載事項».«開始又は廃止した業務の種類»
+attribute [provision "別表第二/9", term "開始又は廃止年月日" en "date of commencement or discontinuance"] «銀行法施行規則».«別表第二の記載事項».«開始又は廃止年月日»
+attribute [provision "別表第二/10", term "変更の内容" en "content of the change"] «銀行法施行規則».«別表第二の記載事項».«変更の内容»
 
 /-- 添付書類（第三列）に掲げる書類（第三行の就任する役員に係る書面を除く。）。 -/
-@[provision "別表第二/1"]
+@[provision "別表第二/1", term "添付書類" en "documents to be attached"]
 inductive «別表第二の添付書類» where
   /-- 理由書。 -/
   | «理由書»
@@ -179,42 +218,76 @@ inductive «別表第二の添付書類» where
   /-- 第十行三: 銀行代理業の業務の内容及び方法を記載した書面の変更箇所の新旧対照表。 -/
   | «業務の内容及び方法を記載した書面の変更箇所の新旧対照表»
   deriving Repr, DecidableEq
+attribute [provision "別表第二/2", term "理由書" en "statement of reasons"] «銀行法施行規則».«別表第二の添付書類».«理由書»
+attribute [provision "別表第二/2", term "変更後の定款（これに準ずるものを含む。）" en "articles of incorporation after the change (including their equivalent)"] «銀行法施行規則».«別表第二の添付書類».«変更後の定款»
+attribute [provision "別表第二/2", term "株主総会（これに準ずる機関を含む。）の議事録" en "minutes of the shareholders' meeting (including its equivalent organ)"] «銀行法施行規則».«別表第二の添付書類».«株主総会の議事録»
+attribute [provision "別表第二/2", term "当該場合に該当することを証する書面" en "document certifying that the case applies"] «銀行法施行規則».«別表第二の添付書類».«株主総会の決議があつたものとみなされる場合に該当することを証する書面»
+attribute [provision "別表第二/3", term "法人の登記事項証明書（これに準ずるものを含む。以下この表において同じ。）" en "certificate of registered matters of the juridical person (including its equivalent)"] «銀行法施行規則».«別表第二の添付書類».«法人の登記事項証明書»
+attribute [provision "別表第二/4", term "設置した営業所等の組織及び人員配置を記載した書面" en "document stating the organization and staffing of the business office, etc. established"] «銀行法施行規則».«別表第二の添付書類».«設置した営業所等の組織及び人員配置を記載した書面»
+attribute [provision "別表第二/4", term "設置した営業所等の付近見取図" en "map of the vicinity of the business office, etc. established"] «銀行法施行規則».«別表第二の添付書類».«設置した営業所等の付近見取図»
+attribute [provision "別表第二/4", term "その距離を記載したもの" en "one stating that distance"] «銀行法施行規則».«別表第二の添付書類».«所属銀行との距離を記載した付近見取図»
+attribute [provision "別表第二/4", term "設置した営業所等の間取図（防犯カメラ、警備状況等の整備状況の記載を含む。）" en "floor plan of the business office, etc. established (including the state of security cameras, guarding, etc.)"] «銀行法施行規則».«別表第二の添付書類».«設置した営業所等の間取図»
+attribute [provision "別表第二/4", term "顧客情報管理体制及び顧客の財産と銀行代理業者の財産との分別管理体制を記載した書面" en "document stating the customer information management system and the system for segregating customers' property from the bank agent's property"] «銀行法施行規則».«別表第二の添付書類».«顧客情報管理体制及び分別管理体制を記載した書面»
+attribute [provision "別表第二/7", term "廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the schedule until abolition (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«廃止までの日程を記載した書面»
+attribute [provision "別表第二/7", term "廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the measures after abolition (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«廃止後の措置を記載した書面»
+attribute [provision "別表第二/8", term "当該委託契約書の写し" en "copy of that entrustment contract"] «銀行法施行規則».«別表第二の添付書類».«委託契約書の写し»
+attribute [provision "別表第二/8", term "当該再委託に係る委託契約書の写し" en "copy of the entrustment contract for that re-entrustment"] «銀行法施行規則».«別表第二の添付書類».«再委託に係る委託契約書の写し»
+attribute [provision "別表第二/8", term "業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the schedule until discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止までの日程を記載した書面»
+attribute [provision "別表第二/8", term "業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the measures after discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止後の措置を記載した書面»
+attribute [provision "別表第二/9", term "当該業務の内容及び方法を記載した書面" en "document stating the content and method of that business"] «銀行法施行規則».«別表第二の添付書類».«開始する業務の内容及び方法を記載した書面»
+attribute [provision "別表第二/10", term "変更後の銀行代理業の業務の内容及び方法を記載した書面" en "document stating the content and method of bank agency business after the change"] «銀行法施行規則».«別表第二の添付書類».«変更後の銀行代理業の業務の内容及び方法を記載した書面»
+attribute [provision "別表第二/10", term "銀行代理業の業務の内容及び方法を記載した書面の変更箇所の新旧対照表" en "comparison table of the changed parts of the document stating the content and method of bank agency business"] «銀行法施行規則».«別表第二の添付書類».«業務の内容及び方法を記載した書面の変更箇所の新旧対照表»
 
 /-- 第三行添付書類三イ〜ニ: 就任する役員に係る書面。 -/
-@[provision "別表第二/3"]
+@[provision "別表第二/3", term "次に掲げる書面" en "the following documents"]
 inductive «別表第二の就任する役員に係る書面» where
   /-- イ: 履歴書。 -/
   | «履歴書»
   /-- イ括弧書: 就任する役員が法人であるときは、当該役員の沿革を記載した書面。 -/
   | «沿革を記載した書面»
-  /-- ロ: 住民票の抄本又はこれに代わる書面。 -/
-  | «住民票の抄本又はこれに代わる書面»
-  /-- ロ括弧書: 就任する役員が法人であるときは、当該役員の登記事項証明書又はこれに代わる書面。 -/
+  /-- ロ: 住民票の抄本。 -/
+  | «住民票の抄本»
+  /-- ロ括弧書: 就任する役員が法人であるときは、当該役員の登記事項証明書。 -/
   | «当該役員の登記事項証明書»
+  /-- ロ: 住民票の抄本（法人であるときは当該役員の登記事項証明書）に代わる書面。 -/
+  | «これに代わる書面»
   /-- ハ: 旧氏及び名を証する書面。 -/
   | «旧氏及び名を証する書面»
   /-- ニ: 第三十四条の三十七第四号イからチまでのいずれにも該当しない者であることを誓約する書面。 -/
   | «第三十四条の三十七第四号に該当しないことを誓約する書面»
   deriving Repr, DecidableEq
+attribute [provision "別表第二/3", term "履歴書" en "curriculum vitae"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«履歴書»
+attribute [provision "別表第二/3", term "当該役員の沿革を記載した書面" en "document stating the history of that officer"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«沿革を記載した書面»
+attribute [provision "別表第二/3", term "住民票の抄本" en "extract of the certificate of residence"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«住民票の抄本»
+attribute [provision "別表第二/3", term "当該役員の登記事項証明書" en "certificate of registered matters of that officer"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«当該役員の登記事項証明書»
+attribute [provision "別表第二/3", term "これに代わる書面" en "document in lieu thereof"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«これに代わる書面»
+attribute [provision "別表第二/3", term "当該旧氏及び名を証する書面" en "document certifying that former surname and given name"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«旧氏及び名を証する書面»
+attribute [provision "別表第二/3", term "第三十四条の三十七第四号イからチまでのいずれにも該当しない者であることを誓約する書面" en "document pledging that the person falls under none of Article 34-37, item (iv), (a) through (h)"] «銀行法施行規則».«別表第二の就任する役員に係る書面».«第三十四条の三十七第四号に該当しないことを誓約する書面»
 
 
 /-- 別表第二による一の届出（届出書とその添付書類）。 -/
-@[provision "別表第二", entity]
+@[provision "別表第二/1", term "届出" en "notification", entity]
 structure «別表第二の届出» where
   deriving Repr, DecidableEq
 
-/-- 別表第二の判断に必要な、届出、届出をした者及び就任する役員に関する事実。届出者が銀行代理業者であるかは
-銀行法第二条の事実で判断する。 -/
+/-- 別表第二の判断に必要な、届出及び就任する役員に関する事実。 -/
 @[provision "別表第二", situation]
-structure «別表第二の届出の事実» extends «銀行法».«銀行代理業の事実», «民法».«人の事実» where
-  /-- 届出をした者。 -/
-  «別表第二_届出をした者» : Ref «別表第二の届出» → Ref «民法».«人»
+structure «別表第二の届出の事実» extends «民法».«人の事実» where
   /-- 届出事項（表の第一列のいずれに当たる届出か）。 -/
   «別表第二_届出事項» : Ref «別表第二の届出» → «別表第二の届出事項»
   /-- 届出書に記載した事項（すべてを挙げる。）。 -/
   «別表第二_記載した事項» : Ref «別表第二の届出» → List «別表第二の記載事項»
   /-- 添付した書類（第三行の就任する役員に係る書面を除く。すべてを挙げる。）。 -/
   «別表第二_添付した書類» : Ref «別表第二の届出» → List «別表第二の添付書類»
+  /-- 第二行添付書類二括弧書: その届出（商号等の変更）について、会社法第三百十九条第一項の規定により株主総会の
+  決議があつたものとみなされるか（法人である届出者の商号等の変更の届出に限つて問う。）。 -/
+  «別表第二_株主総会の決議があつたものとみなされる» : Ref «別表第二の届出» → Bool
+  /-- 第四行添付書類三括弧書: その届出（営業所等の設置）について、近隣に所属銀行があるか（営業所等の設置の届出に
+  限つて問う。）。 -/
+  «別表第二_近隣に所属銀行がある» : Ref «別表第二の届出» → Bool
+  /-- 第九行添付書類二: その届出（他に営む業務の種類の変更）が業務を開始する場合であるか（でなければ廃止。他に営む
+  業務の種類の変更の届出に限つて問う。）。 -/
+  «別表第二_業務を開始する» : Ref «別表第二の届出» → Bool
   /-- 第三行: その届出（役員の変更）が届け出る就任する役員（役員が法人であるときは、その職務を行うべき者を
   含む。すべてを挙げる。役員の変更の届出に限つて問う。）。 -/
   «別表第二_就任する役員» : Ref «別表第二の届出» → List (Ref «民法».«人»)
@@ -228,22 +301,16 @@ structure «別表第二の届出の事実» extends «銀行法».«銀行代�
   あるか（旧氏及び名を記載した場合に限つて問う。）。 -/
   «別表第二_ロに掲げる書面が旧氏及び名を証するものである» : («届出» : Ref «別表第二の届出») →
     («就任する役員» : Ref «民法».«人») → Bool
-attribute [provision "別表第二", term "届出事項" en "matter notified"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_届出事項»
-attribute [provision "別表第二", term "記載事項" en "matters stated"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_記載した事項»
-attribute [provision "別表第二", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_添付した書類»
-attribute [provision "別表第二/3", term "就任する役員" paraphrase "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）" en "officers assuming office"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_就任する役員»
-attribute [provision "別表第二/3", term "就任する役員に係る書面" paraphrase "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面" en "attached documents concerning the officer assuming office"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_添付した役員に係る書面»
+attribute [provision "別表第二/1", term "届出事項" en "matter notified"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_届出事項»
+attribute [provision "別表第二/1", term "記載事項" en "matters stated"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_記載した事項»
+attribute [provision "別表第二/1", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_添付した書類»
+attribute [provision "別表第二/2", term "会社法第三百十九条第一項の規定により株主総会の決議があつたものとみなされる" en "a resolution of the shareholders' meeting is deemed to have been made under Article 319(1) of the Companies Act"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_株主総会の決議があつたものとみなされる»
+attribute [provision "別表第二/4", term "近隣に所属銀行がある" en "there is a principal bank in the vicinity"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_近隣に所属銀行がある»
+attribute [provision "別表第二/9", term "業務を開始する" en "commences the business"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_業務を開始する»
+attribute [provision "別表第二/3", term "就任する役員" en "officers assuming office"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_就任する役員»
+attribute [provision "別表第二/3", term "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面" en "the following documents concerning the officer assuming office (attached)"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_添付した役員に係る書面»
 attribute [provision "別表第二/3", term "旧氏及び名を、氏名に併せて第三十四条の三十九の届出書に記載した" en "has stated the former surname and given name together with the full name in the notification"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_旧氏及び名を届出書に記載した»
-attribute [provision "別表第二/3", term "ロに掲げる書面が当該旧氏及び名を証するものである" paraphrase "ロに掲げる書面が当該旧氏及び名を証するものでない" en "has a document listed in (b) that certifies the former surname and given name"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_ロに掲げる書面が旧氏及び名を証するものである»
-
-/-- 届出者が銀行代理業者（銀行法第二条第十五項）である。 -/
-@[provision "別表第二"]
-def «別表第二の届出者が銀行代理業者である» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «届出者»
-
-instance (w : «別表第二の届出の事実») (p : Ref «民法».«人») :
-    Decidable («別表第二の届出者が銀行代理業者である» w p) := by
-  unfold «別表第二の届出者が銀行代理業者である»; infer_instance
+attribute [provision "別表第二/3", term "ロに掲げる書面が当該旧氏及び名を証するもの" en "the document listed in (b) is one certifying that former surname and given name"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_ロに掲げる書面が旧氏及び名を証するものである»
 
 /-! ## 行ごとの内容 -/
 
@@ -251,81 +318,70 @@ instance (w : «別表第二の届出の事実») (p : Ref «民法».«人») :
 変更後の定款（これに準ずるものを含む。）及び株主総会（これに準ずる機関を含む。）の議事録（会社法
 第三百十九条第一項の規定により株主総会の決議があつたものとみなされる場合には、当該場合に該当する
 ことを証する書面）。 -/
-@[provision "別表第二/2"]
-def «別表第二第二行» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人») («みなし決議» : Bool) :
+@[provision "別表第二/2", term "商号、名称又は氏名（以下この表において「商号等」という。）の変更 ｜ 一　新商号等　二　旧商号等　三　変更年月日 ｜ 一　理由書　二　法人であるときは、変更後の定款（これに準ずるものを含む。）及び株主総会（これに準ずる機関を含む。）の議事録（会社法第三百十九条第一項の規定により株主総会の決議があつたものとみなされる場合には、当該場合に該当することを証する書面）" en "row 2: change of trade name, etc. | matters to be stated | documents to be attached"]
+def «別表第二第二行» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人») («届出» : Ref «別表第二の届出») :
     List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«新商号等», .«旧商号等», .«変更年月日»],
    [.«理由書»] ++
    (if «民法».«法人» (w.«人としての事実» «届出者») then
       [.«変更後の定款»,
-       if «みなし決議» then .«株主総会の決議があつたものとみなされる場合に該当することを証する書面»
+       if w.«別表第二_株主総会の決議があつたものとみなされる» «届出» then .«株主総会の決議があつたものとみなされる場合に該当することを証する書面»
        else .«株主総会の議事録»]
     else []))
 
 /-- 第三行: 役員の変更 ｜ 一 変更があつた役員の氏名又は名称及び役職名 二 就任又は退任年月日 ｜
-一 理由書 二 法人の登記事項証明書（三の就任する役員に係る書面は
-`«別表第二の就任する役員に係る書面を満たす»`）。 -/
-@[provision "別表第二/3"]
+一 理由書 二 法人の登記事項証明書 三 就任する役員に係る書面（役員ごとに
+`«別表第二の就任する役員に係る添付すべき書面»`）。 -/
+@[provision "別表第二/3", term "役員（役員が法人であるときは、その職務を行うべき者を含む。）の変更 ｜ 一　変更があつた役員（役員が法人であるときは、その職務を行うべき者を含む。）の氏名又は名称及び役職名　二　就任又は退任年月日 ｜ 一　理由書　二　法人の登記事項証明書（これに準ずるものを含む。以下この表において同じ。）　三　就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面　イ　履歴書（就任する役員が法人であるときは、当該役員の沿革を記載した書面）　ロ　住民票の抄本（就任する役員が法人であるときは、当該役員の登記事項証明書）又はこれに代わる書面　ハ　旧氏及び名を、氏名に併せて第三十四条の三十九の届出書に記載した場合において、ロに掲げる書面が当該旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面　ニ　第三十四条の三十七第四号イからチまでのいずれにも該当しない者であることを誓約する書面" en "row 3: change of officers | matters to be stated | documents to be attached"]
 def «別表第二第三行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«変更があつた役員の氏名又は名称及び役職名», .«就任又は退任年月日»],
    [.«理由書», .«法人の登記事項証明書»])
 
-/-- 第三行添付書類三: 就任する役員について添付すべき書面。イ 履歴書（法人であるときは沿革を記載した
-書面）、ロ 住民票の抄本（法人であるときは当該役員の登記事項証明書）又はこれに代わる書面、ハ 旧氏及び
-名を氏名に併せて第三十四条の三十九の届出書に記載した場合においてロの書面がこれを証するものでない
-ときは旧氏及び名を証する書面、ニ 第三十四条の三十七第四号イからチまでのいずれにも該当しない者で
-あることを誓約する書面。 -/
-@[provision "別表第二/3"]
+/-- 第三行添付書類三: 就任する役員について添付すべき書面（各要素はそのいずれかを添付すれば足りる書面の組）。
+イ 履歴書（法人であるときは沿革を記載した書面）、ロ 住民票の抄本（法人であるときは当該役員の登記事項証明書）
+又はこれに代わる書面、ハ 旧氏及び名を氏名に併せて第三十四条の三十九の届出書に記載した場合においてロの書面が
+これを証するものでないときは旧氏及び名を証する書面、ニ 第三十四条の三十七第四号イからチまでのいずれにも該当
+しない者であることを誓約する書面。 -/
+@[provision "別表第二/3", term "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面　イ　履歴書（就任する役員が法人であるときは、当該役員の沿革を記載した書面）　ロ　住民票の抄本（就任する役員が法人であるときは、当該役員の登記事項証明書）又はこれに代わる書面　ハ　旧氏及び名を、氏名に併せて第三十四条の三十九の届出書に記載した場合において、ロに掲げる書面が当該旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面　ニ　第三十四条の三十七第四号イからチまでのいずれにも該当しない者であることを誓約する書面" en "the following documents concerning the officer assuming office (including, where the officer is a juridical person, the person to perform its duties): (a) to (d)"]
 def «別表第二の就任する役員に係る添付すべき書面» (w : «別表第二の届出の事実») («届出» : Ref «別表第二の届出»)
-    («就任する役員» : Ref «民法».«人») : List «別表第二の就任する役員に係る書面» :=
+    («就任する役員» : Ref «民法».«人») : List (List «別表第二の就任する役員に係る書面») :=
   (if «民法».«法人» (w.«人としての事実» «就任する役員»)
-   then [.«沿革を記載した書面», .«当該役員の登記事項証明書»]
-   else [.«履歴書», .«住民票の抄本又はこれに代わる書面»]) ++
+   then [[.«沿革を記載した書面»], [.«当該役員の登記事項証明書», .«これに代わる書面»]]
+   else [[.«履歴書»], [.«住民票の抄本», .«これに代わる書面»]]) ++
   (if w.«別表第二_旧氏及び名を届出書に記載した» «届出» «就任する役員» = true ∧
       w.«別表第二_ロに掲げる書面が旧氏及び名を証するものである» «届出» «就任する役員» = false
-   then [.«旧氏及び名を証する書面»] else []) ++
-  [.«第三十四条の三十七第四号に該当しないことを誓約する書面»]
-
-/-- 第三行添付書類三: その就任する役員について添付すべき書面がすべて添付されている。 -/
-@[provision "別表第二/3"]
-def «別表第二の就任する役員に係る書面を満たす» (w : «別表第二の届出の事実») («届出» : Ref «別表第二の届出»)
-    («就任する役員» : Ref «民法».«人») : Prop :=
-  ∀ d ∈ «別表第二の就任する役員に係る添付すべき書面» w «届出» «就任する役員»,
-    d ∈ w.«別表第二_添付した役員に係る書面» «届出» «就任する役員»
-
-instance (w : «別表第二の届出の事実») (n : Ref «別表第二の届出») (r : Ref «民法».«人») :
-    Decidable («別表第二の就任する役員に係る書面を満たす» w n r) := by
-  unfold «別表第二の就任する役員に係る書面を満たす»; infer_instance
+   then [[.«旧氏及び名を証する書面»]] else []) ++
+  [[.«第三十四条の三十七第四号に該当しないことを誓約する書面»]]
 
 /-- 第四行: 営業所等の設置 ｜ 一 設置した営業所等の名称 二 所在地 三 設置した営業所等で営む銀行代理業
 の業務の内容（所属銀行の商号を含む。） 四 営業開始年月日 五 営業時間及び休日 ｜ 一 理由書 二 組織及び
 人員配置を記載した書面 三 付近見取図（近隣に所属銀行がある場合には、その距離を記載したもの。）
 四 間取図 五 顧客情報管理体制及び分別管理体制を記載した書面。 -/
-@[provision "別表第二/4"]
-def «別表第二第四行» («近隣に所属銀行がある» : Bool) :
+@[provision "別表第二/4", term "銀行代理業を営む営業所又は事務所（以下この表において「営業所等」という。）の設置 ｜ 一　設置した営業所等の名称　二　所在地　三　設置した営業所等で営む銀行代理業の業務の内容（所属銀行の商号を含む。）　四　営業開始年月日　五　営業時間及び休日 ｜ 一　理由書　二　設置した営業所等の組織及び人員配置を記載した書面　三　設置した営業所等の付近見取図（近隣に所属銀行がある場合には、その距離を記載したもの。）　四　設置した営業所等の間取図（防犯カメラ、警備状況等の整備状況の記載を含む。）　五　顧客情報管理体制及び顧客の財産と銀行代理業者の財産との分別管理体制を記載した書面" en "row 4: establishment of a business office, etc. | matters to be stated | documents to be attached"]
+def «別表第二第四行» (w : «別表第二の届出の事実») («届出» : Ref «別表第二の届出») :
     List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«設置した営業所等の名称», .«設置した営業所等の所在地»,
     .«設置した営業所等で営む銀行代理業の業務の内容», .«営業開始年月日», .«営業時間及び休日»],
    [.«理由書», .«設置した営業所等の組織及び人員配置を記載した書面»,
-    if «近隣に所属銀行がある» then .«所属銀行との距離を記載した付近見取図»
+    if w.«別表第二_近隣に所属銀行がある» «届出» then .«所属銀行との距離を記載した付近見取図»
     else .«設置した営業所等の付近見取図»,
     .«設置した営業所等の間取図», .«顧客情報管理体制及び分別管理体制を記載した書面»])
 
 /-- 第五行: 営業所等の所在地の変更 ｜ 一 名称及び変更前の所在地 二 変更後の所在地 三 変更年月日
 四 営業時間及び休日 ｜ 理由書。 -/
-@[provision "別表第二/5"]
+@[provision "別表第二/5", term "営業所等の所在地の変更 ｜ 一　名称及び変更前の所在地　二　変更後の所在地　三　変更年月日　四　営業時間及び休日 ｜ 理由書" en "row 5: change of the location of a business office, etc. | matters to be stated | documents to be attached"]
 def «別表第二第五行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«営業所等の名称及び変更前の所在地», .«変更後の営業所等の所在地», .«変更年月日»,
     .«営業時間及び休日»], [.«理由書»])
 
 /-- 第六行: 営業所等の名称の変更 ｜ 一 変更前の名称及び所在地 二 変更後の名称 三 変更年月日 ｜ 理由書。 -/
-@[provision "別表第二/6"]
+@[provision "別表第二/6", term "営業所等の名称の変更 ｜ 一　変更前の名称及び所在地　二　変更後の名称　三　変更年月日 ｜ 理由書" en "row 6: change of the name of a business office, etc. | matters to be stated | documents to be attached"]
 def «別表第二第六行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«変更前の営業所等の名称及び所在地», .«変更後の営業所等の名称», .«変更年月日»], [.«理由書»])
 
 /-- 第七行: 営業所等の廃止 ｜ 一 廃止した営業所等の名称及び所在地 二 廃止年月日 ｜ 一 理由書 二 廃止
 までの日程を記載した書面 三 廃止後の措置を記載した書面（いずれも顧客情報管理の取扱い等を含む。）。 -/
-@[provision "別表第二/7"]
+@[provision "別表第二/7", term "営業所等の廃止 ｜ 一　廃止した営業所等の名称及び所在地　二　廃止年月日 ｜ 一　理由書　二　廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）　三　廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "row 7: abolition of a business office, etc. | matters to be stated | documents to be attached"]
 def «別表第二第七行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«廃止した営業所等の名称及び所在地», .«廃止年月日»],
    [.«理由書», .«廃止までの日程を記載した書面», .«廃止後の措置を記載した書面»])
@@ -340,7 +396,7 @@ def «別表第二第七行» : List «別表第二の記載事項» × List «�
 こととなつた場合は委託契約書の写し、三 再委託を受けることとなつた場合は再委託に係る委託契約書の写し、
 四・五 委託又は再委託を受けなくなつた場合は業務廃止までの日程を記載した書面及び業務廃止後の措置を
 記載した書面。 -/
-@[provision "別表第二/8"]
+@[provision "別表第二/8", term "所属銀行の変更 ｜ 一　新たに所属銀行から委託を受けることとなつた場合　イ　当該所属銀行の商号　ロ　当該委託を受けて銀行代理業を営む営業所等の名称、所在地　ハ　当該営業所等で営む銀行代理業の業務の内容　ニ　当該委託を受けた業務を開始する年月日　二　新たに銀行代理業再委託者から再委託を受けることとなつた場合　イ　所属銀行の商号　ロ　当該銀行代理業再委託者の商号等　ハ　当該再委託を受けて銀行代理業を営む営業所等の名称、所在地　ニ　当該営業所等で営む銀行代理業の業務の内容　ホ　当該再委託を受けた業務を開始する年月日　三　所属銀行から委託を受けなくなつた場合　イ　当該所属銀行の商号　ロ　当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地　ハ　業務を廃止した年月日　四　銀行代理業再委託者からの再委託を受けなくなつた場合　イ　所属銀行の商号　ロ　当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地　ハ　当該銀行代理業再委託者の商号等　ニ　業務を廃止した年月日 ｜ 一　理由書　二　新たに所属銀行から委託を受けることとなつた場合には、当該委託契約書の写し　三　新たに銀行代理業再委託者から再委託を受けることとなつた場合には、当該再委託に係る委託契約書の写し　四　所属銀行から委託を受けなくなつた場合　イ　業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）　ロ　業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）　五　銀行代理業再委託者からの再委託を受けなくなつた場合　イ　業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）　ロ　業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "row 8: change of principal bank | matters to be stated | documents to be attached"]
 def «別表第二第八行» («場合» : «別表第二の所属銀行の変更の場合») :
     List «別表第二の記載事項» × List «別表第二の添付書類» :=
   match «場合» with
@@ -364,15 +420,15 @@ def «別表第二第八行» («場合» : «別表第二の所属銀行の変�
 
 /-- 第九行: 他に営む業務の種類の変更 ｜ 一 開始又は廃止した業務の種類 二 開始又は廃止年月日 ｜ 一 理由書
 二 業務を開始する場合にあつては、当該業務の内容及び方法を記載した書面。 -/
-@[provision "別表第二/9"]
-def «別表第二第九行» («業務を開始する» : Bool) :
+@[provision "別表第二/9", term "他に営む業務の種類の変更 ｜ 一　開始又は廃止した業務の種類　二　開始又は廃止年月日 ｜ 一　理由書　二　業務を開始する場合にあつては、当該業務の内容及び方法を記載した書面" en "row 9: change of the kinds of other business | matters to be stated | documents to be attached"]
+def «別表第二第九行» (w : «別表第二の届出の事実») («届出» : Ref «別表第二の届出») :
     List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«開始又は廃止した業務の種類», .«開始又は廃止年月日»],
-   [.«理由書»] ++ (if «業務を開始する» then [.«開始する業務の内容及び方法を記載した書面»] else []))
+   [.«理由書»] ++ (if w.«別表第二_業務を開始する» «届出» then [.«開始する業務の内容及び方法を記載した書面»] else []))
 
 /-- 第十行: 銀行代理業の業務の内容及び方法の変更 ｜ 一 変更の内容 二 変更年月日 ｜ 一 理由書 二 変更後の
 銀行代理業の業務の内容及び方法を記載した書面 三 当該書面の変更箇所の新旧対照表。 -/
-@[provision "別表第二/10"]
+@[provision "別表第二/10", term "銀行代理業の業務の内容及び方法の変更 ｜ 一　変更の内容　二　変更年月日 ｜ 一　理由書　二　変更後の銀行代理業の業務の内容及び方法を記載した書面　三　銀行代理業の業務の内容及び方法を記載した書面の変更箇所の新旧対照表" en "row 10: change of the content and method of bank agency business | matters to be stated | documents to be attached"]
 def «別表第二第十行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
   ([.«変更の内容», .«変更年月日»],
    [.«理由書», .«変更後の銀行代理業の業務の内容及び方法を記載した書面»,
@@ -380,52 +436,29 @@ def «別表第二第十行» : List «別表第二の記載事項» × List «�
 
 /-! ## 表の適用 -/
 
-/-- 届出事項に対応する行の記載事項及び添付書類。 -/
-@[provision "別表第二"]
-def «別表第二の行» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人») («届出» : Ref «別表第二の届出») :
-    List «別表第二の記載事項» × List «別表第二の添付書類» :=
-  match w.«別表第二_届出事項» «届出» with
-  | .«商号等の変更» b => «別表第二第二行» w «届出者» b
-  | .«役員の変更» => «別表第二第三行»
-  | .«営業所等の設置» b => «別表第二第四行» b
-  | .«営業所等の所在地の変更» => «別表第二第五行»
-  | .«営業所等の名称の変更» => «別表第二第六行»
-  | .«営業所等の廃止» => «別表第二第七行»
-  | .«所属銀行の変更» c => «別表第二第八行» c
-  | .«他に営む業務の種類の変更» b => «別表第二第九行» b
-  | .«銀行代理業の業務の内容及び方法の変更» => «別表第二第十行»
-
-/-- 届出書に、当該届出事項の記載事項がすべて記載されている。 -/
-@[provision "別表第二"]
-def «別表第二の記載事項がすべて記載されている» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人»)
-    («届出» : Ref «別表第二の届出») : Prop :=
-  ∀ i ∈ («別表第二の行» w «届出者» «届出»).1, i ∈ w.«別表第二_記載した事項» «届出»
-
-instance (w : «別表第二の届出の事実») (p : Ref «民法».«人») (n : Ref «別表第二の届出») :
-    Decidable («別表第二の記載事項がすべて記載されている» w p n) := by
-  unfold «別表第二の記載事項がすべて記載されている»; infer_instance
-
-/-- 当該届出事項の添付書類がすべて添付されている（役員の変更にあつては、就任する役員ごとのその役員に係る書面を
-含む。）。 -/
-@[provision "別表第二"]
-def «別表第二の添付書類がすべて添付されている» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人»)
-    («届出» : Ref «別表第二の届出») : Prop :=
-  (∀ d ∈ («別表第二の行» w «届出者» «届出»).2, d ∈ w.«別表第二_添付した書類» «届出») ∧
-  (w.«別表第二_届出事項» «届出» = .«役員の変更» →
-    ∀ r ∈ w.«別表第二_就任する役員» «届出», «別表第二の就任する役員に係る書面を満たす» w «届出» r)
-
-instance (w : «別表第二の届出の事実») (p : Ref «民法».«人») (n : Ref «別表第二の届出») :
-    Decidable («別表第二の添付書類がすべて添付されている» w p n) := by
-  unfold «別表第二の添付書類がすべて添付されている»; infer_instance
-
-/-- 別表第二: 届出者がした届出について、届出者が銀行代理業者であり、その記載事項が記載され、添付書類が添付
-されている。 -/
-@[provision "別表第二", term "記載事項及び添付書類" context "別表第二" paraphrase "記載事項" en "matters to be stated and documents to be attached"]
+/-- 別表第二（届出事項 ｜ 記載事項 ｜ 添付書類）: 届出者がした届出について、届出事項に対応する行の記載事項が
+すべて届出書に記載され、その行の添付書類がすべて添付されている（役員の変更にあつては、就任する役員ごとに、
+その役員に係る書面（いずれかを添付すれば足りる組についてはそのいずれか）が添付されている。）。 -/
+@[provision "別表第二/1", term "届出事項 ｜ 記載事項 ｜ 添付書類" en "matters notified | matters to be stated | documents to be attached"]
 def «別表第二に適合する» (w : «別表第二の届出の事実») («届出者» : Ref «民法».«人») («届出» : Ref «別表第二の届出») :
     Prop :=
-  w.«別表第二_届出をした者» «届出» = «届出者» ∧
-  «別表第二の届出者が銀行代理業者である» w «届出者» ∧ «別表第二の記載事項がすべて記載されている» w «届出者» «届出» ∧
-  «別表第二の添付書類がすべて添付されている» w «届出者» «届出»
+  let «行» : List «別表第二の記載事項» × List «別表第二の添付書類» :=
+    match w.«別表第二_届出事項» «届出» with
+    | .«商号等の変更» => «別表第二第二行» w «届出者» «届出»
+    | .«役員の変更» => «別表第二第三行»
+    | .«営業所等の設置» => «別表第二第四行» w «届出»
+    | .«営業所等の所在地の変更» => «別表第二第五行»
+    | .«営業所等の名称の変更» => «別表第二第六行»
+    | .«営業所等の廃止» => «別表第二第七行»
+    | .«所属銀行の変更» c => «別表第二第八行» c
+    | .«他に営む業務の種類の変更» => «別表第二第九行» w «届出»
+    | .«銀行代理業の業務の内容及び方法の変更» => «別表第二第十行»
+  (∀ i ∈ «行».1, i ∈ w.«別表第二_記載した事項» «届出») ∧
+  (∀ d ∈ «行».2, d ∈ w.«別表第二_添付した書類» «届出») ∧
+  (w.«別表第二_届出事項» «届出» = .«役員の変更» →
+    ∀ r ∈ w.«別表第二_就任する役員» «届出»,
+      ∀ ds ∈ «別表第二の就任する役員に係る添付すべき書面» w «届出» r,
+        ∃ d ∈ ds, d ∈ w.«別表第二_添付した役員に係る書面» «届出» r)
 
 instance (w : «別表第二の届出の事実») (p : Ref «民法».«人») (n : Ref «別表第二の届出») :
     Decidable («別表第二に適合する» w p n) := by

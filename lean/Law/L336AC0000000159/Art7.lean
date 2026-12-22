@@ -51,7 +51,8 @@ structure «第七条の事実» extends «適用除外に係る事実», «割�
   «耐久性を有するものとして政令で定めるものに該当する» : Ref «取引» → Bool
   /-- その取引の賦払金の全部の支払の義務が履行された日（履行されていなければ none）。 -/
   «賦払金の全部の支払の義務が履行された日» : Ref «取引» → Option Date
-attribute [provision "7/1", term "賦払金の全部の支払の義務が履行された日" paraphrase "賦払金の全部の支払の義務が履行される時" en "date on which all installment payments were made"] «割賦販売法».«第七条».«第七条の事実».«賦払金の全部の支払の義務が履行された日»
+attribute [provision "7/1", term "耐久性を有するものとして政令で定めるもの" en "durable goods specified by Cabinet Order"] «割賦販売法».«第七条».«第七条の事実».«耐久性を有するものとして政令で定めるものに該当する»
+attribute [provision "7/1", term "賦払金の全部の支払の義務が履行され" en "date on which the obligation to pay all installments was performed"] «割賦販売法».«第七条».«第七条の事実».«賦払金の全部の支払の義務が履行された日»
 
 /-- 耐久性を有するものとして政令で定めるもの（割賦販売法施行令が定める。）。 -/
 @[provision "7/1", term "耐久性を有するものとして政令で定めるもの" en "durable designated goods specified by Cabinet Order" status "delegated"]
@@ -64,7 +65,7 @@ instance (w : «第七条の事実») (t : Ref «取引») :
 
 /-- 第二条第一項第一号に規定する割賦販売の方法により割賦販売業者が販売した指定商品（耐久性を有する
 ものとして政令で定めるものに限る。）である（第八条の適用除外に当たる割賦販売を除く。）。 -/
-@[provision "7/1"]
+@[provision "7/1", term "第二条第一項第一号に規定する割賦販売の方法により販売された指定商品（耐久性を有するものとして政令で定めるものに限る。）" en "designated goods sold by the installment sale method of Article 2(1)(i) (limited to durable goods specified by Cabinet Order)"]
 def «第一号の割賦販売の方法により販売された指定商品» (w : «第七条の事実») («割賦販売業者» : Ref «民法».«人»)
     («取引» : Ref «取引») : Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» «取引» ∧
@@ -79,7 +80,7 @@ instance (w : «第七条の事実») (p : Ref «民法».«人») (t : Ref «�
   unfold «第一号の割賦販売の方法により販売された指定商品»; infer_instance
 
 /-- 日 `d` において、賦払金の全部の支払の義務が履行されていない。 -/
-@[provision "7/1"]
+@[provision "7/1", term "賦払金の全部の支払の義務が履行される時までは" en "until the obligation to pay all installments is performed"]
 def «賦払金の全部の支払の義務が履行される時まで» (w : «第七条の事実») («取引» : Ref «取引») (d : Date) : Prop :=
   ∀ f ∈ (w.«賦払金の全部の支払の義務が履行された日» «取引»).toList, d < f
 
@@ -91,7 +92,7 @@ instance (w : «第七条の事実») (t : Ref «取引») (d : Date) :
 ものとして政令で定めるものに限る。）の所有権は、賦払金の全部の支払の義務が履行される時までは、
 割賦販売業者に留保されたものと推定する。日 `d` において、その取引で販売された商品の所有権がこの
 割賦販売業者に留保されたものとの推定が及ぶ。 -/
-@[provision "7/1", term "割賦販売業者に留保されたものと推定する" en "has its title presumed to remain with the installment seller"]
+@[provision "7/1", term "第二条第一項第一号に規定する割賦販売の方法により販売された指定商品（耐久性を有するものとして政令で定めるものに限る。）の所有権は、賦払金の全部の支払の義務が履行される時までは、割賦販売業者に留保されたものと推定する" en "title to designated goods (limited to durable goods specified by Cabinet Order) sold by the installment sale method of Article 2(1)(i) is presumed to remain with the installment seller until the obligation to pay all installments is performed"]
 def «所有権が割賦販売業者に留保されたものと推定する» (w : «第七条の事実») («割賦販売業者» : Ref «民法».«人»)
     («取引» : Ref «取引») (d : Date) : Prop :=
   «第一号の割賦販売の方法により販売された指定商品» w «割賦販売業者» «取引» ∧

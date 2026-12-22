@@ -1,6 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L356AC0000000059.Art12_2
 import Law.L356AC0000000059.Art12_3
 import Law.L356AC0000000059.Art52_44
 import Law.L357M50000040010.Art13_7
@@ -48,38 +49,19 @@ structure «第三十四条の四十九の事実» extends «第十二条の三�
   /-- その規則が、書面の交付その他の適切な方法による、当該銀行代理業者の所属銀行が講ずる法第十二条の三第一項に定める
   措置の内容の説明に関するものであるか。 -/
   «第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定めがある» : Ref «第十三条の七の定めた規則» → Bool
-  /-- その規則が、その他の健全かつ適切な業務の運営を確保するための措置に関するものであるか（判断を含む。）。 -/
-  «第三十四条の四十九_その他の健全かつ適切な業務の運営を確保するための措置の定めがある» :
+  /-- その規則が、健全かつ適切な業務の運営を確保するための措置（重要な事項の顧客に対する説明はその一である。）に関する
+  ものであるか（判断を含む。）。 -/
+  «第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定めがある» :
     Ref «第十三条の七の定めた規則» → Bool
   /-- その者が、従業員に対する研修その他の当該社内規則等に基づいて銀行代理業が運営されるための十分な体制を整備して
   いるか（十分かは判断を要する。）。 -/
   «第三十四条の四十九_社内規則等に基づいて業務が運営されるための十分な体制を整備している» : Ref «民法».«人» → Bool
-attribute [provision "34_49/1", term "所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明の定めがある" paraphrase "所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明" en "the internal rules provide for explaining the measures taken by the principal bank under Article 12-3(1) of the Act"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定めがある»
-attribute [provision "34_49/1", term "健全かつ適切な業務の運営を確保するための措置の定めがある" paraphrase "その他の健全かつ適切な業務の運営を確保するための措置" en "the internal rules provide for other measures to ensure sound and appropriate business operation"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_その他の健全かつ適切な業務の運営を確保するための措置の定めがある»
+attribute [provision "34_49/1", term "その営む銀行代理業の内容及び方法に応じ" en "is according to the content and methods of the bank agency business it conducts"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_銀行代理業の内容及び方法に応じたものである»
+attribute [provision "34_49/1", term "当該銀行代理業者の所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明" en "concerns explaining the content of the measures the bank agent's principal bank takes under Article 12-3(1) of the Act"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定めがある»
+attribute [provision "34_49/1", term "健全かつ適切な業務の運営を確保するための措置" en "concerns measures to ensure sound and appropriate business operations"] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定めがある»
+attribute [provision "34_49/1", term "従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備し" en "has established an adequate framework, such as employee training, for operating business based on the internal rules, etc."] «銀行法施行規則».«第三十四条の四十九の事実».«第三十四条の四十九_社内規則等に基づいて業務が運営されるための十分な体制を整備している»
 
 /-! ## 社内規則等の定め -/
-
-/-- その銀行代理業者が社内規則等（第十三条の七第一項）を定めている。 -/
-@[provision "34_49/1", term "社内規則等を定めている" paraphrase "社内規則等を定める"
-    en "has established internal rules"]
-def «第三十四条の四十九_社内規則等がある» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») :
-    Prop :=
-  ∃ r ∈ w.«第十三条の七_定めた規則の一覧» «銀行代理業者», «社内規則等» w.«to第十三条の七の事実» r
-
-instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の四十九_社内規則等がある» w p) := by
-  unfold «第三十四条の四十九_社内規則等がある»; infer_instance
-
-/-- 社内規則等が、銀行代理業者の営む銀行代理業の内容及び方法に応じたものである（判断を要する。）。 -/
-@[provision "34_49/1", term "営む銀行代理業の内容及び方法に応じ"
-    en "according to the content and method of the bank agency business conducted" status "open"]
-def «第三十四条の四十九_銀行代理業の内容及び方法に応じたもの» (w : «第三十四条の四十九の事実»)
-    («銀行代理業者» : Ref «民法».«人») : Prop :=
-  w.«第三十四条の四十九_銀行代理業の内容及び方法に応じたものである» «銀行代理業者» = true
-
-instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の四十九_銀行代理業の内容及び方法に応じたもの» w p) := by
-  unfold «第三十四条の四十九_銀行代理業の内容及び方法に応じたもの»; infer_instance
 
 /-- 顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明に関する社内規則等を定めている
 （判断を要する。）。 -/
@@ -97,7 +79,7 @@ instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«�
 
 /-- 括弧書: 書面の交付その他の適切な方法による商品又は取引の内容及びリスクの説明に関する社内規則等を定めている（適切な
 方法かは判断を要する。）。 -/
-@[provision "34_49/1", term "書面の交付その他の適切な方法による商品又は取引の内容及びリスクの説明" paraphrase "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "explanation of the content and risks of products or transactions by delivery of documents or other appropriate means" status "open"]
+@[provision "34_49/1", term "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "explanation of the content and risks of products or transactions by delivery of documents or other appropriate means" status "open"]
 def «第三十四条の四十九_内容及びリスクの説明の定め» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   ∃ r ∈ w.«第十三条の七_定めた規則の一覧» «銀行代理業者», «社内規則等» w.«to第十三条の七の事実» r ∧
@@ -108,7 +90,7 @@ instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«�
   unfold «第三十四条の四十九_内容及びリスクの説明の定め»; infer_instance
 
 /-- 括弧書: 犯罪を防止するための措置に関する社内規則等を定めている。 -/
-@[provision "34_49/1", term "犯罪を防止するための措置の定めがある" paraphrase "犯罪を防止するための措置"
+@[provision "34_49/1", term "犯罪を防止するための措置"
     en "the internal rules provide for crime prevention measures"]
 def «第三十四条の四十九_犯罪を防止するための措置の定め» (w : «第三十四条の四十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
@@ -119,32 +101,25 @@ instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«�
     Decidable («第三十四条の四十九_犯罪を防止するための措置の定め» w p) := by
   unfold «第三十四条の四十九_犯罪を防止するための措置の定め»; infer_instance
 
-/-- その他の健全かつ適切な業務の運営を確保するための措置に関する社内規則等を定めている。 -/
-@[provision "34_49/1"]
-def «第三十四条の四十九_その他の措置の定め» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») :
+/-- 健全かつ適切な業務の運営を確保するための措置（「重要な事項の顧客に対する説明その他の」: 重要な事項の説明はその例示）に
+関する社内規則等を定めている。 -/
+@[provision "34_49/1", term "健全かつ適切な業務の運営を確保するための措置"
+    en "the internal rules provide for measures to ensure sound and appropriate business operations" status "open"]
+def «第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定め» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   ∃ r ∈ w.«第十三条の七_定めた規則の一覧» «銀行代理業者», «社内規則等» w.«to第十三条の七の事実» r ∧
-    w.«第三十四条の四十九_その他の健全かつ適切な業務の運営を確保するための措置の定めがある» r = true
+    w.«第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定めがある» r = true
 
 instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の四十九_その他の措置の定め» w p) := by
-  unfold «第三十四条の四十九_その他の措置の定め»; infer_instance
-
-/-- 従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制（判断を要する。）。 -/
-@[provision "34_49/1", term "社内規則等に基づいて業務が運営されるための十分な体制"
-    en "adequate framework for operating business based on internal rules" status "open"]
-def «第三十四条の四十九_十分な体制» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
-  w.«第三十四条の四十九_社内規則等に基づいて業務が運営されるための十分な体制を整備している» «銀行代理業者» = true
-
-instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の四十九_十分な体制» w p) := by
-  unfold «第三十四条の四十九_十分な体制»; infer_instance
+    Decidable («第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定め» w p) := by
+  unfold «第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定め»; infer_instance
 
 /-! ## 所属銀行が講ずる法第十二条の三第一項に定める措置 -/
 
 /-- 括弧書: 当該銀行代理業者の所属銀行に、法第十二条の三第一項に定める措置（同項第一号に掲げる場合は手続実施基本契約を
 締結する措置、第二号に掲げる場合は苦情処理措置及び紛争解決措置）が定まる。 -/
-@[provision "34_49/1"]
+@[provision "34_49/1", term "所属銀行が講ずる法第十二条の三第一項に定める措置"
+    en "the measures under Article 12-3(1) of the Act that the principal bank takes"]
 def «第三十四条の四十九_所属銀行が法第十二条の三第一項の措置を講ずる» (w : «第三十四条の四十九の事実»)
     («銀行代理業者» «所属銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«所属銀行»
@@ -159,7 +134,8 @@ instance (w : «第三十四条の四十九の事実») (p b : Ref «民法».«
 
 /-- 括弧書: 所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明に関する社内規則等を定めている（その銀行代理業者に
 その措置が定まる所属銀行がある場合に限り求められる。）。 -/
-@[provision "34_49/1"]
+@[provision "34_49/1", term "当該銀行代理業者の所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明"
+    en "the internal rules provide for explaining the content of the measures the principal bank takes under Article 12-3(1) of the Act"]
 def «第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定め» (w : «第三十四条の四十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   (∃ b ∈ w.«この状況の人», «第三十四条の四十九_所属銀行が法第十二条の三第一項の措置を講ずる» w «銀行代理業者» b) →
@@ -176,16 +152,15 @@ instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«�
 目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な
 方法による商品又は取引の内容及びリスク並びに所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止
 するための措置を含む。）に関する社内規則等を定めている。 -/
-@[provision "34_49/1", term "銀行代理業に係る社内規則等" paraphrase "措置を含む。）に関する社内規則等" en "internal rules concerning bank agency business", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_49/1", term "その営む銀行代理業の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な方法による商品又は取引の内容及びリスク並びに当該銀行代理業者の所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止するための措置を含む。）に関する社内規則等を定め" en "establishes internal rules, etc. on the measures to ensure sound and appropriate business operations according to the content and methods of the bank agency business it conducts", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十九_社内規則等を定めている» (w : «第三十四条の四十九の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
-  «第三十四条の四十九_社内規則等がある» w «銀行代理業者» ∧
-    «第三十四条の四十九_銀行代理業の内容及び方法に応じたもの» w «銀行代理業者» ∧
+  w.«第三十四条の四十九_銀行代理業の内容及び方法に応じたものである» «銀行代理業者» = true ∧
     «第三十四条の四十九_重要な事項の説明の定め» w «銀行代理業者» ∧
     «第三十四条の四十九_内容及びリスクの説明の定め» w «銀行代理業者» ∧
     «第三十四条の四十九_所属銀行が講ずる措置の内容の説明の定め» w «銀行代理業者» ∧
     «第三十四条の四十九_犯罪を防止するための措置の定め» w «銀行代理業者» ∧
-    «第三十四条の四十九_その他の措置の定め» w «銀行代理業者»
+    «第三十四条の四十九_健全かつ適切な業務の運営を確保するための措置の定め» w «銀行代理業者»
 
 instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の四十九_社内規則等を定めている» w p) := by
@@ -194,7 +169,7 @@ instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«�
 /-- 銀行代理業者は、社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための
 十分な体制を整備しなければならない（期限の定めのない継続的な義務。銀行代理業者が負い、特定の者に対して負うものでは
 ない。）。 -/
-@[provision "34_49/1", term "社内規則等の制定及び体制の整備" paraphrase "社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備しなければならない" en "establishment of internal rules and framework"]
+@[provision "34_49/1", term "銀行代理業者は、その営む銀行代理業の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な方法による商品又は取引の内容及びリスク並びに当該銀行代理業者の所属銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止するための措置を含む。）に関する社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備しなければならない" en "a bank agent must establish internal rules, etc. on measures to ensure sound and appropriate business operations and an adequate framework for operating business based on them"]
 def «第三十四条の四十九_社内規則等の制定及び体制整備義務» (w : «第三十四条の四十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者»
@@ -208,7 +183,8 @@ def «第三十四条の四十九_社内規則等の制定及び体制整備義�
 def «第三十四条の四十九_社内規則等の制定及び体制整備義務を満たす» (w : «第三十四条の四十九の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の四十九_社内規則等の制定及び体制整備義務» w «銀行代理業者»).toList,
-    «第三十四条の四十九_社内規則等を定めている» w «銀行代理業者» ∧ «第三十四条の四十九_十分な体制» w «銀行代理業者»
+    «第三十四条の四十九_社内規則等を定めている» w «銀行代理業者» ∧
+      w.«第三十四条の四十九_社内規則等に基づいて業務が運営されるための十分な体制を整備している» «銀行代理業者» = true
 
 instance (w : «第三十四条の四十九の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の四十九_社内規則等の制定及び体制整備義務を満たす» w p) := by

@@ -40,8 +40,8 @@ structure «第三十四条の六十三の十五の事実» extends «銀行法�
 
 /-- 第一項: その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置を
 講じている（十分であるかは判断を要する。）。措置を講ずる者の地位を問わない措置の内容。 -/
-@[provision "34_63_15/1", term "電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置"
-    en "measures for sufficient management of the electronic data processing system for electronic payment handling services"
+@[provision "34_63_15/1", term "その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置を講じ"
+    en "takes, according to the content and method of its business, measures for sufficient management of the electronic data processing system for electronic payment handling services"
     status "open"]
 def «第三十四条の六十三の十五_管理を十分に行うための措置を講じている» (w : «第三十四条の六十三の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
@@ -54,7 +54,7 @@ instance (w : «第三十四条の六十三の十五の事実») (p : Ref «民�
 /-- 第一項: 電子決済等取扱業者は、その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を
 十分に行うための措置を講じなければならない（期限の定めがないので継続的な義務。電子決済等取扱業者が負い、特定の
 者に対して負うものではない。）。 -/
-@[provision "34_63_15/1", term "電子情報処理組織の管理を十分に行うための措置" en "measures to adequately manage the electronic data processing system"]
+@[provision "34_63_15/1", term "電子決済等取扱業者は、その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置を講じなければならない" en "an electronic payment handling service provider must take, according to the content and method of its business, measures for sufficient management of the electronic data processing system for electronic payment handling services"]
 def «第三十四条の六十三の十五の措置義務» (w : «第三十四条の六十三の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» then
@@ -71,5 +71,7 @@ def «第三十四条の六十三の十五の措置義務を満たす» (w : «�
 instance (w : «第三十四条の六十三の十五の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の十五の措置義務を満たす» w p) := by
   unfold «第三十四条の六十三の十五の措置義務を満たす»; infer_instance
+
+attribute [provision "34_63_15/1", term "その業務の内容及び方法に応じ、電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置を講じ" en "takes, according to the content and method of its business, measures for sufficient management of the electronic data processing system"] «銀行法施行規則».«第三十四条の六十三の十五の事実».«電子決済等取扱業に係る電子情報処理組織の管理を十分に行うための措置を講じている»
 
 end «銀行法施行規則»

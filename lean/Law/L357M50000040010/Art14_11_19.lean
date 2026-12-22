@@ -55,23 +55,25 @@ structure «第十四条の十一の十九の対価の表示の事実»
   «第十四条の十一の十九_表示をすることができない旨を表示した» : Ref «第十三条の四_第三十七条の広告» → Bool
   /-- ただし書: その広告等に、これらの表示をすることができない理由を表示したか。 -/
   «第十四条の十一の十九_表示をすることができない理由を表示した» : Ref «第十三条の四_第三十七条の広告» → Bool
-attribute [provision "14_11_19/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has displayed an outline of the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_種類ごとの金額若しくは上限額又は計算方法の概要を表示した»
-attribute [provision "14_11_19/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_合計額若しくはその上限額又は計算方法の概要を表示した»
-attribute [provision "14_11_19/1", term "表示をすることができない旨を表示した" paraphrase "その旨及びその理由" en "has displayed that the display cannot be made"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_表示をすることができない旨を表示した»
-attribute [provision "14_11_19/1", term "表示をすることができない理由を表示した" paraphrase "その旨及びその理由" en "has displayed the reason why the display cannot be made"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_表示をすることができない理由を表示した»
+attribute [provision "14_11_19/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要" en "has displayed an outline of the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_種類ごとの金額若しくは上限額又は計算方法の概要を表示した»
+attribute [provision "14_11_19/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "has displayed an outline of the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_合計額若しくはその上限額又は計算方法の概要を表示した»
+attribute [provision "14_11_19/1", term "その旨" en "has displayed that fact (that the display cannot be made)"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_表示をすることができない旨を表示した»
+attribute [provision "14_11_19/1", term "その理由" en "has displayed the reason (why the display cannot be made)"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_表示をすることができない理由を表示した»
+attribute [provision "14_11_19/1", term "これらの表示をすることができない" en "these displays cannot be made"] «銀行法施行規則».«第十四条の十一の十九の対価の表示の事実».«第十四条の十一の十九_これらの表示をすることができない»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 「手数料等」とは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が
 支払うべき対価をいう（広告等に係る特定預金等契約についての種類のすべて）。 -/
-@[provision "14_11_19/1", term "手数料等" en "fees, etc."]
+@[provision "14_11_19/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき対価（以下「手数料等」という" en "consideration payable by the customer in connection with a specified deposit contract, whatever its name, such as fees, remuneration or expenses (\"fees, etc.\")"]
 def «第十四条の十一の十九_手数料等» (w : «第十四条の十一の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : List (Ref «第十四条の十一の二十五_手数料等の種類») :=
   w.«第十四条の十一の二十五_顧客が支払うべき対価の種類» (w.«第三十七条の広告に係る契約» «広告等»)
 
 /-- 第一項本文: 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に
 対する割合を含む。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した。 -/
-@[provision "14_11_19/1"]
+@[provision "14_11_19/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき対価（以下「手数料等」という。）の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要"
+    en "an outline of the amount or its upper limit, or the method of calculation, for each type of fees, etc., and an outline of the total amount or its upper limit, or the method of calculation"]
 def «第十四条の十一の十九_種類ごとの金額等及び合計額等を表示した» (w : «第十四条の十一の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   (∀ k ∈ «第十四条の十一の十九_手数料等» w «広告等»,
@@ -93,7 +95,7 @@ instance (w : «第十四条の十一の十九の対価の表示の事実») (a 
   unfold «第十四条の十一の十九_表示をすることができない場合»; infer_instance
 
 /-- 第一項ただし書: その旨及びその理由を表示した。 -/
-@[provision "14_11_19/1"]
+@[provision "14_11_19/1", term "その旨及びその理由" en "that fact and the reason"]
 def «第十四条の十一の十九_その旨及びその理由を表示した» (w : «第十四条の十一の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第十四条の十一の十九_表示をすることができない旨を表示した» «広告等» = true ∧
@@ -107,7 +109,7 @@ instance (w : «第十四条の十一の十九の対価の表示の事実») (a 
 関する事項）は、手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法の概要及び当該金額の合計額若しくは
 その上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及び
 その理由とする。特定預金等契約の広告等において、それを表示した。 -/
-@[provision "14_11_19/1", term "特定預金等契約に関して顧客が支払うべき対価に関する事項として内閣府令で定めるもの" paraphrase "令第四条の五第一項第一号に規定する内閣府令で定めるもの" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法施行令».«第四条の五第一項第一号の事項を表示した»]
+@[provision "14_11_19/1", term "令第四条の五第一項第一号に規定する内閣府令で定めるものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき対価（以下「手数料等」という。）の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及びその理由とする" en "the matters specified by Cabinet Office Order under Article 4-5(1)(i) of the Order are an outline of the amount or upper limit or calculation method for each type of fees, etc. and of the total; where these cannot be displayed, that fact and the reason", defines «銀行法施行令».«第四条の五第一項第一号の事項を表示した»]
 def «第十四条の十一の十九の対価に関する事項を表示した» (w : «第十四条の十一の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第四条の五_特定預金等契約の広告等» w.«to第四条の五の広告の事実» «広告等» ∧

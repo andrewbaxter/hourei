@@ -66,7 +66,7 @@ def «状況» : «認定割賦販売協会の事実» :=
   «割賦販売業者等を社員とする旨の定款の定めがある» := fun _ => true
   «認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» := fun _ => true
   «認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する» := fun _ => true
-  «協会の行う業務の別» := fun g => if g = «苦情処理業務» then .«苦情の処理» else .«その他の業務»
+  «次項に規定する業務である» := fun g => g == «苦情処理業務»
   «規則の制定を行つている» := fun _ => true
   «遵守の状況の調査を行つている» := fun _ => true
   «会員に対する指導勧告等を行つている» := fun _ => true
@@ -86,7 +86,7 @@ example : ¬ «割賦販売業者等» «業者» «他の者» := by decide
 example : «割賦販売業者等» «業者» «割賦業者» := by decide
 example : «割賦販売業者等» «業者» «ローン業者» := by decide
 example : «割賦販売業者等» «業者» «あつせん業者» := by decide
-example : «包括信用購入あつせん業者である» «業者» «あつせん業者» := by decide
+example : «包括信用購入あつせん業者» «業者».«to包括信用購入あつせん業者の事実» «あつせん業者» := by decide
 example : «割賦販売業者等» «業者» «省令該当者» := by decide
 example : «第三十五条の十六第一項第三号から第七号までに掲げる者» «業者» «省令該当者» := by decide
 example : «割賦販売業者等» «業者» «契約締結事業者» := by decide
@@ -151,9 +151,9 @@ example : «第二項の義務を満たす» «状況» «協会A» := by decide
 example : ¬ «第二項の義務を満たす» { «状況» with «苦情の処理を行つている» := fun _ => false } «協会A» := by decide
 example : «第二項の義務を満たす» { «状況» with «苦情の処理を行つている» := fun _ => false } «未認定の協会» := by
   decide
-example : «第二項第一号の義務» «状況» «協会A» =
+example : «第二項の業務を行う義務» «状況» «協会A» =
     some { obligor := .person «協会A», owedTo := .none, deadline := .continuing } := by decide
-example : «第二項第一号の義務» «状況» «未認定の協会» = none := by decide
+example : «第二項の業務を行う義務» «状況» «未認定の協会» = none := by decide
 
 #vector «割賦販売業者等» «業者» «他の者»
 #vector «割賦販売業者等» «業者» «割賦業者»
@@ -171,6 +171,6 @@ example : «第二項第一号の義務» «状況» «未認定の協会» = no
 #vector «認定することができる» «状況» «混合設立の協会» «申請B»
 #vector «第二項の義務を満たす» «状況» «協会A»
 #vector «第二項の義務を満たす» { «状況» with «苦情の処理を行つている» := fun _ => false } «協会A»
-#vector «第二項第五号の義務» «状況» «協会A»
+#vector «第二項の業務を行う義務» «状況» «協会A»
 
 end «割賦販売法第三十五条の十八のテスト»

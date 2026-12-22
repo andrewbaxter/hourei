@@ -46,7 +46,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の六十一の二十一の判断に必要な、協会の会員名簿の縦覧と、名称を使用する者に関する事実（人ごと）。
 協会であるか、会員であるかは第二条・第五十二条の六十一の二十四の事実で判断する。 -/
-@[provision "52_61_21/1", situation]
+@[provision "52_61_21", situation]
 structure «第五十二条の六十一の二十一の事実» extends «第五十二条の六十一の二十四の事実» where
   /-- 第一項: その者が会員名簿を公衆の縦覧に供しているか。 -/
   «第五十二条の六十一の二十一_会員名簿を公衆の縦覧に供している» : Ref «民法».«人» → Bool
@@ -69,13 +69,19 @@ structure «第五十二条の六十一の二十一の事実» extends «第五�
   （評価を要する）。 -/
   «第五十二条の六十一の二十一_名称中に協会の会員と誤認されるおそれのある文字を使用している» :
     Ref «民法».«人» → Bool
-attribute [provision "52_61_21/1", term "会員名簿を公衆の縦覧に供している" paraphrase "会員名簿を公衆の縦覧に供しなければならない" en "makes its member list available for public inspection"] «銀行法».«第五十二条の六十一の二十一の事実».«第五十二条の六十一の二十一_会員名簿を公衆の縦覧に供している»
+attribute [provision "52_61_21/2", term "信用金庫法第八十五条の九（認定信用金庫電子決済等代行事業者協会の認定）の規定による認定を受けた者" en "person certified under Article 85-9 (certification of certified associations of shinkin electronic payment intermediary service providers) of the Shinkin Bank Act"] «銀行法».«第五十二条の六十一の二十一の事実».«信用金庫法第八十五条の九の規定による認定を受けている»
+attribute [provision "52_61_21/2", term "これに類する者として政令で定めるもの" en "person similar to it as specified by Cabinet Order"] «銀行法».«第五十二条の六十一の二十一の事実».«認定電子決済等代行事業者協会に類する者として政令で定めるものに当たる»
+attribute [provision "52_61_21/3", term "信用金庫法第八十五条の十（認定信用金庫電子決済等代行事業者協会の業務）に規定する認定信用金庫電子決済等代行事業者協会の社員である者" en "member of a certified association of shinkin electronic payment intermediary service providers prescribed in Article 85-10 (services of such associations) of the Shinkin Bank Act"] «銀行法».«第五十二条の六十一の二十一の事実».«認定信用金庫電子決済等代行事業者協会の社員である»
+attribute [provision "52_61_21/3", term "これに類する者として政令で定めるもの" en "person similar to it as specified by Cabinet Order"] «銀行法».«第五十二条の六十一の二十一の事実».«認定信用金庫電子決済等代行事業者協会の社員に類する者として政令で定めるものに当たる»
+attribute [provision "52_61_21/2", term "その名称中に、認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用し" en "uses, in its name, characters likely to cause it to be mistaken for a certified association"] «銀行法».«第五十二条の六十一の二十一の事実».«第五十二条の六十一の二十一_名称中に協会と誤認されるおそれのある文字を使用している»
+attribute [provision "52_61_21/3", term "その名称中に、認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字を使用し" en "uses, in its name, characters likely to cause it to be mistaken for a member of a certified association"] «銀行法».«第五十二条の六十一の二十一の事実».«第五十二条の六十一の二十一_名称中に協会の会員と誤認されるおそれのある文字を使用している»
+attribute [provision "52_61_21/1", term "会員名簿を公衆の縦覧に供し" en "makes its member list available for public inspection"] «銀行法».«第五十二条の六十一の二十一の事実».«第五十二条の六十一の二十一_会員名簿を公衆の縦覧に供している»
 
 /-! ## 第一項 会員名簿の縦覧 -/
 
 /-- 第一項: 認定電子決済等代行事業者協会は、会員名簿を公衆の縦覧に供しなければならない（期限の定めのない
 継続的な義務。協会が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_61_21/1", term "会員名簿の縦覧" context "認定電子決済等代行事業者協会" paraphrase "会員名簿を公衆の縦覧に供しなければならない" en "public inspection of the member list of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_21/1", term "認定電子決済等代行事業者協会は、会員名簿を公衆の縦覧に供しなければならない" en "a certified association shall make its member list available for public inspection"]
 def «第五十二条の六十一の二十一第一項_会員名簿の縦覧義務» (w : «第五十二条の六十一の二十一の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -99,7 +105,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (a : Ref «�
 -- PLACEHOLDER 326AC1000000238:85_9 «信用金庫法第八十五条の九の規定による認定を受けた者»
 /-- 第二項括弧書: 信用金庫法第八十五条の九（認定信用金庫電子決済等代行事業者協会の認定）の規定による認定を
 受けた者（同法は未符号化であり入力とする。）。 -/
-@[provision "52_61_21/2", term "信用金庫法第八十五条の九の規定による認定を受けた者"
+@[provision "52_61_21/2", term "信用金庫法第八十五条の九（認定信用金庫電子決済等代行事業者協会の認定）の規定による認定を受けた者"
     en "person certified under Article 85-9 of the Shinkin Bank Act" status "external"]
 def «信用金庫法第八十五条の九の規定による認定を受けた者» (w : «第五十二条の六十一の二十一の事実»)
     (p : Ref «民法».«人») : Prop :=
@@ -112,7 +118,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
 -- （施行令第十六条の十一は同条が本モジュールを import するため、呼ぶと循環 import になる。プレースホルダーのまま残す。）
 -- PLACEHOLDER 357CO0000000040:16_11/1 «第五十二条の六十一の二十一第二項の政令で定めるもの»
 /-- 第二項括弧書: その他これに類する者として政令で定めるもの（銀行法施行令第十六条の十一第一項。入力とする。）。 -/
-@[provision "52_61_21/2", term "これに類する者として政令で定めるもの" context "認定電子決済等代行事業者協会" en "person similar to a certified association of electronic payment intermediary service providers as specified by Cabinet Order" status "delegated"]
+@[provision "52_61_21/2", term "これに類する者として政令で定めるもの" en "person similar to a certified association of electronic payment intermediary service providers as specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十一の二十一第二項の政令で定めるもの» (w : «第五十二条の六十一の二十一の事実»)
     (p : Ref «民法».«人») : Prop :=
   w.«認定電子決済等代行事業者協会に類する者として政令で定めるものに当たる» p = true
@@ -122,7 +128,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
   unfold «第五十二条の六十一の二十一第二項の政令で定めるもの»; infer_instance
 
 /-- 第二項: 認定電子決済等代行事業者協会と誤認されるおそれのある文字（評価を要する概念）。 -/
-@[provision "52_61_21/2", term "認定電子決済等代行事業者協会と誤認されるおそれのある文字"
+@[provision "52_61_21/2", term "その名称中に、認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用し"
     en "characters likely to be mistaken for a certified association of electronic payment intermediary service providers"
     status "open"]
 def «第五十二条の六十一の二十一第二項_協会と誤認されるおそれのある文字を使用する»
@@ -136,7 +142,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
 /-- 第二項: 認定電子決済等代行事業者協会でない者（信用金庫法第八十五条の九の規定による認定を受けた者その他
 これに類する者として政令で定めるものを除く。）は、その名称中に、認定電子決済等代行事業者協会と誤認される
 おそれのある文字を使用してはならない。これに当たる者がそのような文字を使用していれば、本項に違反する。 -/
-@[provision "52_61_21/2", term "認定電子決済等代行事業者協会の名称の使用制限" paraphrase "認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用してはならない" en "restriction on the use of the name of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_21/2", term "認定電子決済等代行事業者協会でない者（信用金庫法第八十五条の九（認定信用金庫電子決済等代行事業者協会の認定）の規定による認定を受けた者その他これに類する者として政令で定めるものを除く。）は、その名称中に、認定電子決済等代行事業者協会と誤認されるおそれのある文字を使用してはならない" en "a person that is not a certified association (excluding persons certified under Article 85-9 of the Shinkin Bank Act and others similar specified by Cabinet Order) shall not use in its name characters likely to cause it to be mistaken for a certified association"]
 def «第五十二条の六十一の二十一第二項違反» (w : «第五十二条の六十一の二十一の事実»)
     («名称を使用する者» : Ref «民法».«人») : Prop :=
   ¬ «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «名称を使用する者» ∧
@@ -153,7 +159,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
 /-- 第三項: その者が、認定電子決済等代行事業者協会の会員（第五十二条の六十一の十九第一項第二号: 電子決済等
 代行業者である社員）である。会員とする協会は、この状況の人のうち認定電子決済等代行事業者協会であるものから
 探し、会員であるかは第五十二条の六十一の二十四の `«第五十二条の六十一の二十四_代行協会の会員»` で判断する。 -/
-@[provision "52_61_21/3"]
+@[provision "52_61_21/3", term "認定電子決済等代行事業者協会の会員" en "member of a certified association"]
 def «第五十二条の六十一の二十一第三項_代行協会の会員である» (w : «第五十二条の六十一の二十一の事実»)
     («会員» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人»,
@@ -181,7 +187,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
 -- （施行令第十六条の十一は同条が本モジュールを import するため、呼ぶと循環 import になる。プレースホルダーのまま残す。）
 -- PLACEHOLDER 357CO0000000040:16_11/2 «第五十二条の六十一の二十一第三項の政令で定めるもの»
 /-- 第三項括弧書: その他これに類する者として政令で定めるもの（銀行法施行令第十六条の十一第二項。入力とする。）。 -/
-@[provision "52_61_21/3", term "これに類する者として政令で定めるもの" context "認定信用金庫電子決済等代行事業者協会の社員" en "person similar to a member of a certified shinkin association of electronic payment intermediary service providers as specified by Cabinet Order" status "delegated"]
+@[provision "52_61_21/3", term "これに類する者として政令で定めるもの" en "person similar to a member of a certified shinkin association of electronic payment intermediary service providers as specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十一の二十一第三項の政令で定めるもの» (w : «第五十二条の六十一の二十一の事実»)
     (p : Ref «民法».«人») : Prop :=
   w.«認定信用金庫電子決済等代行事業者協会の社員に類する者として政令で定めるものに当たる» p = true
@@ -191,7 +197,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
   unfold «第五十二条の六十一の二十一第三項の政令で定めるもの»; infer_instance
 
 /-- 第三項: 認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字（評価を要する概念）。 -/
-@[provision "52_61_21/3", term "認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字"
+@[provision "52_61_21/3", term "その名称中に、認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字を使用し"
     en "characters likely to be mistaken for a member of a certified association of electronic payment intermediary service providers"
     status "open"]
 def «第五十二条の六十一の二十一第三項_会員と誤認されるおそれのある文字を使用する»
@@ -206,7 +212,7 @@ instance (w : «第五十二条の六十一の二十一の事実») (p : Ref «�
 決済等代行事業者協会の社員である者その他これに類する者として政令で定めるものを除く。）は、その名称中に、
 認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字を使用してはならない。これに当たる者がそのような
 文字を使用していれば、本項に違反する。 -/
-@[provision "52_61_21/3", term "認定電子決済等代行事業者協会の会員の名称の使用制限" paraphrase "認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字を使用してはならない" en "restriction on the use of the name of a member of a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_21/3", term "認定電子決済等代行事業者協会の会員でない者（信用金庫法第八十五条の十（認定信用金庫電子決済等代行事業者協会の業務）に規定する認定信用金庫電子決済等代行事業者協会の社員である者その他これに類する者として政令で定めるものを除く。）は、その名称中に、認定電子決済等代行事業者協会の会員と誤認されるおそれのある文字を使用してはならない" en "a person that is not a member of a certified association (excluding members of a certified shinkin association under Article 85-10 of the Shinkin Bank Act and others similar specified by Cabinet Order) shall not use in its name characters likely to cause it to be mistaken for a member of a certified association"]
 def «第五十二条の六十一の二十一第三項違反» (w : «第五十二条の六十一の二十一の事実»)
     («名称を使用する者» : Ref «民法».«人») : Prop :=
   ¬ «第五十二条の六十一の二十一第三項_代行協会の会員である» w «名称を使用する者» ∧

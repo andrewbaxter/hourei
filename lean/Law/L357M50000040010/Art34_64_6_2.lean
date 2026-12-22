@@ -37,6 +37,8 @@ structure «第三十四条の六十四の六の二_精神の機能に関する�
   適切に行うことができないか。 -/
   «第三十四条の六十四の六の二_精神の機能の障害により代行業を適正に行うに必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
+attribute [provision "34_64_6_2/1", term "精神の機能の障害のため電子決済等代行業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない" en "is unable, due to a mental disorder, to appropriately perform the cognition, judgement and communication necessary for properly executing duties related to electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の六の二_精神の機能に関する事実».«第三十四条の六十四の六の二_精神の機能の障害のため代行業に係る職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
+attribute [provision "34_64_6_2/2", term "精神の機能の障害により電子決済等代行業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことができない" en "is unable, due to a mental disorder, to appropriately perform the cognition, judgement and communication necessary for properly conducting electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の六の二_精神の機能に関する事実».«第三十四条の六十四の六の二_精神の機能の障害により代行業を適正に行うに必要な認知判断及び意思疎通を適切に行うことができない»
 
 /-! ## 第一項 -/
 
@@ -44,7 +46,7 @@ structure «第三十四条の六十四の六の二_精神の機能に関する�
 電子決済等代行業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者と
 する。 -/
 @[provision "34_64_6_2/1",
-  term "法第五十二条の六十一の五第一項第二号ロ（１）に規定する内閣府令で定める者"
+  term "法第五十二条の六十一の五第一項第二号ロ（１）に規定する内閣府令で定める者は、精神の機能の障害のため電子決済等代行業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
     en "person specified by Cabinet Office Ordinance under Article 52-61-5(1)(ii)(b)(1) of the Act", defines «銀行法».«ロ１_職務を適正に執行できない»]
 def «第三十四条の六十四の六の二第一項_職務を適正に執行することができない者»
     (w : «第三十四条の六十四の六の二_精神の機能に関する事実») («役員» : Ref «民法».«人») : Prop :=
@@ -60,7 +62,7 @@ instance (w : «第三十四条の六十四の六の二_精神の機能に関す
 /-- 第二項: 法第五十二条の六十一の五第一項第三号ロに規定する内閣府令で定める者は、精神の機能の障害により電子決済等
 代行業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "34_64_6_2/2",
-  term "法第五十二条の六十一の五第一項第三号ロに規定する内閣府令で定める者"
+  term "法第五十二条の六十一の五第一項第三号ロに規定する内閣府令で定める者は、精神の機能の障害により電子決済等代行業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
     en "person specified by Cabinet Office Ordinance under Article 52-61-5(1)(iii)(b) of the Act", defines «銀行法».«第三号ロ_業を適正に行えない»]
 def «第三十四条の六十四の六の二第二項_業を適正に行うことができない者»
     (w : «第三十四条の六十四の六の二_精神の機能に関する事実») («登録申請者» : Ref «民法».«人») : Prop :=

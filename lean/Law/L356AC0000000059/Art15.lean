@@ -25,14 +25,9 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 第一項 -/
 
-/-- 第一項: 政令で定める日（銀行法施行令第五条）の一覧。委任事項であり、誰についての事実でもない値として
-規定の引数とする。 -/
-@[provision "15/1"]
-structure «第十五条第一項の政令で定める日の一覧» where
-  /-- 銀行法施行令第五条により銀行の休日として定められる日。 -/
-  «銀行の休日として政令で定める日» : List Date
-  deriving Repr, DecidableEq
-attribute [provision "15/1", term "政令で定める日" en "days specified by Cabinet Order"] «銀行法».«第十五条第一項の政令で定める日の一覧».«銀行の休日として政令で定める日»
+/-- 第一項: 政令で定める日（銀行法施行令第五条により銀行の休日として定められる日）の一覧。委任事項であり、
+誰についての事実でもない値なので規定の引数（日の並び）とする。 -/
+abbrev «第十五条第一項の政令で定める日の一覧» := List Date
 
 /-- 第一項の判断に必要な、銀行の休日に関する事実（人ごと）。 -/
 @[provision "15/1", situation]
@@ -44,17 +39,17 @@ attribute [provision "15/1", term "銀行の休日" en "bank holiday"] «銀行�
 -- Kept as a placeholder: import cycle (銀行法施行令 Art5 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:5 «第十五条第一項の政令で定める日»
 /-- 第一項: 日 d が政令で定める日（銀行法施行令第五条）である。同条が本条を参照するので一覧を入力とする。 -/
-@[provision "15/1", term "政令で定める日" context "銀行の休日" en "days specified by Cabinet Order (bank holidays)"
+@[provision "15/1", term "政令で定める日" en "days specified by Cabinet Order"
     status "delegated"]
 def «第十五条第一項の政令で定める日» (h : «第十五条第一項の政令で定める日の一覧») (d : Date) : Prop :=
-  d ∈ h.«銀行の休日として政令で定める日»
+  d ∈ h
 
 instance (h : «第十五条第一項の政令で定める日の一覧») (d : Date) :
     Decidable («第十五条第一項の政令で定める日» h d) := by
   unfold «第十五条第一項の政令で定める日»; infer_instance
 
 /-- 第一項: 日 d が日曜日その他政令で定める日である（銀行の休日とすることができる日）。 -/
-@[provision "15/1", term "銀行の休日" en "bank holiday"]
+@[provision "15/1", term "日曜日その他政令で定める日" en "Sundays and other days specified by Cabinet Order"]
 def «第十五条_銀行の休日とすることができる日» (h : «第十五条第一項の政令で定める日の一覧») (d : Date) : Prop :=
   d.weekday = 0 ∨ «第十五条第一項の政令で定める日» h d
 
@@ -64,7 +59,7 @@ instance (h : «第十五条第一項の政令で定める日の一覧») (d : D
 
 /-- 第一項: 銀行の休日は、日曜日その他政令で定める日に限る。銀行が休日とする日がすべてこれに
 当たる。 -/
-@[provision "15/1"]
+@[provision "15/1", term "銀行の休日は、日曜日その他政令で定める日に限る" en "bank holidays are limited to Sundays and other days specified by Cabinet Order"]
 def «第十五条第一項に適合する» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十五条の休日の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» →
@@ -78,7 +73,7 @@ instance (h : «第十五条第一項の政令で定める日の一覧») (w : �
 
 /-- 第二項: 銀行の営業時間は、金融取引の状況等を勘案して内閣府令で定める。銀行の当該営業所の営業時間が
 内閣府令（銀行法施行規則第十六条）の定めるところによる。 -/
-@[provision "15/2", term "銀行の営業時間" en "business hours of a bank"]
+@[provision "15/2", term "銀行の営業時間は、金融取引の状況等を勘案して内閣府令で定める" en "a bank's business hours are specified by Cabinet Office Order in consideration of the state of financial transactions, etc."]
 def «第十五条第二項_内閣府令で定める営業時間による» (w : «銀行法施行規則».«営業時間の事実»)
     («銀行» : Ref «民法».«人») («営業所» : Ref «商法».«営業所») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» →

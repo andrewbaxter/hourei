@@ -22,7 +22,6 @@ import Law.L336AC0000000159.Art30
   措置の目的であつて、措置は利用者等に対してするものではない。）。
 -/
 
--- lint: allow party 30_5_2/1 「利用者又は購入者若しくは役務の提供を受ける者」は措置の対象となる情報（業務に関して取得したそれらの者に関する情報）を述べる語で、義務は業者が負い特定の者に対して負うものではないので、個々の者の地位を判断しない。第三十八条の «利用者又は購入者等» は同条の一の取引の相手方についての定義である。
 
 open Horei
 
@@ -44,10 +43,13 @@ structure «第三十条の五の二の事実» extends «包括信用購入あ�
   定めるところにより必要な措置を講じているか。 -/
   «第三十条の五の二_苦情の適切かつ迅速な処理のための措置を講じている» : Ref «民法».«人» → Bool
 attribute [provision "30_5_2/1", term "業務を第三者に委託する" en "outsources its business to a third party"] «割賦販売法».«第三十条の五の二の事実».«第三十条の五の二_業務を第三者に委託している»
+attribute [provision "30_5_2/1", term "その包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する情報の適正な取扱い" en "proper handling of information on users, purchasers or service recipients (measures taken)"] «割賦販売法».«第三十条の五の二の事実».«第三十条の五の二_情報の適正な取扱いのための措置を講じている»
+attribute [provision "30_5_2/1", term "その包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "proper performance of outsourced business (measures taken)"] «割賦販売法».«第三十条の五の二の事実».«第三十条の五の二_委託業務の適確な遂行のための措置を講じている»
+attribute [provision "30_5_2/1", term "その利用者又は購入者若しくは役務の提供を受ける者からの苦情の適切かつ迅速な処理" en "appropriate and prompt handling of complaints (measures taken)"] «割賦販売法».«第三十条の五の二の事実».«第三十条の五の二_苦情の適切かつ迅速な処理のための措置を講じている»
 
 /-- 包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する
 情報の適正な取扱いのために必要な措置（府令が定める）を講じている。 -/
-@[provision "30_5_2/1", term "利用者等に関する情報の適正な取扱いのために必要な措置" paraphrase "その包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する情報の適正な取扱い" en "measures for proper handling of customer information" status "delegated"]
+@[provision "30_5_2/1", term "その包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する情報の適正な取扱い" en "proper handling of information on users, purchasers or service recipients acquired in its comprehensive credit purchase intermediation business" status "delegated"]
 def «情報の適正な取扱いのために必要な措置を講じている» (w : «第三十条の五の二の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十条の五の二_情報の適正な取扱いのための措置を講じている» «包括信用購入あつせん業者» = true
@@ -58,7 +60,7 @@ instance (w : «第三十条の五の二の事実») (p : Ref «民法».«人»
 
 /-- 包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行のために必要な
 措置（府令が定める）を講じている。委託している場合に限り問う（`«第三十条の五の二の義務を守っている»`）。 -/
-@[provision "30_5_2/1", term "委託業務の適確な遂行のために必要な措置" paraphrase "その包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "measures for proper performance of outsourced business" status "delegated"]
+@[provision "30_5_2/1", term "その包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "proper performance of its comprehensive credit purchase intermediation business where it is outsourced to a third party" status "delegated"]
 def «委託業務の適確な遂行のために必要な措置を講じている» (w : «第三十条の五の二の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十条の五の二_委託業務の適確な遂行のための措置を講じている» «包括信用購入あつせん業者» = true
@@ -69,8 +71,8 @@ instance (w : «第三十条の五の二の事実») (p : Ref «民法».«人»
 
 /-- 利用者又は購入者若しくは役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置
 （府令が定める）を講じている。 -/
-@[provision "30_5_2/1", term "苦情の適切かつ迅速な処理のために必要な措置"
-    en "measures for appropriate and prompt complaint handling" status "delegated"]
+@[provision "30_5_2/1", term "その利用者又は購入者若しくは役務の提供を受ける者からの苦情の適切かつ迅速な処理"
+    en "appropriate and prompt handling of complaints from its users, purchasers or service recipients" status "delegated"]
 def «苦情の適切かつ迅速な処理のために必要な措置を講じている» (w : «第三十条の五の二の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十条の五の二_苦情の適切かつ迅速な処理のための措置を講じている» «包括信用購入あつせん業者» = true
@@ -83,7 +85,7 @@ instance (w : «第三十条の五の二の事実») (p : Ref «民法».«人»
 保護を図るため、府令で定めるところにより、情報の適正な取扱い、業務を第三者に委託する場合における
 当該業務の適確な遂行及び苦情の適切かつ迅速な処理のために必要な措置を講じなければならない
 （期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "30_5_2/1", term "包括信用購入あつせん業者の業務の運営に関する措置" paraphrase "のために必要な措置を講じなければならない" en "business operation measures of comprehensive credit purchase intermediaries"]
+@[provision "30_5_2/1", term "包括信用購入あつせん業者は、利用者又は購入者若しくは役務の提供を受ける者の利益の保護を図るため、経済産業省令・内閣府令で定めるところにより、その包括信用購入あつせんの業務に関して取得した利用者又は購入者若しくは役務の提供を受ける者に関する情報の適正な取扱い、その包括信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行及びその利用者又は購入者若しくは役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置を講じなければならない" en "A comprehensive credit purchase intermediary must, to protect the interests of users, purchasers or service recipients and as provided by METI/Cabinet Office ordinance, take the measures necessary for the proper handling of information, the proper performance of outsourced business and the appropriate and prompt handling of complaints"]
 def «第三十条の五の二の義務» (w : «第三十条の五の二の事実») («包括信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» then
@@ -91,7 +93,7 @@ def «第三十条の五の二の義務» (w : «第三十条の五の二の事�
   else none
 
 /-- 第一項の義務が生じているときは、各措置を講じている。 -/
-@[provision "30_5_2/1"]
+@[provision "30_5_2/1", term "必要な措置を講じ" en "take the necessary measures"]
 def «第三十条の五の二の義務を守っている» (w : «第三十条の五の二の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十条の五の二の義務» w «包括信用購入あつせん業者»).toList,

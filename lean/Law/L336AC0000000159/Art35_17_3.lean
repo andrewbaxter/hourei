@@ -14,7 +14,7 @@ import Law.L336AC0000000159.Art48
 
 関係による符号化（`Horei.Relation`）。
 * 申請は第三十二条の実体 `«登録の申請»`（経済産業大臣に対する一の登録の申請）、添付書類は同条の実体
-  `«登録申請書の添付書類»` とし、第三十二条の状況 `«登録の申請の事実»` を拡張する。本条第一項各号・第二項・
+  `«登録申請書の添付書類»` とし、第三十二条の状況 `«第三十二条の登録の申請の事実»` を拡張する。本条第一項各号・第二項・
   第三項は第三十二条第一項第一号・第二号・第四号・第二項・第三項と同じ文言であり、ある者が提出した申請、
   申請書を提出した先、記載事項（名称、営業所、役員の氏名）、添付書類とその事実は、同条が申請・添付書類・
   記録の事実として既に問うので、それを用いる（申請が別であれば別の答えになる。）。参照符号化の
@@ -57,26 +57,26 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第三十五条の十七の二の登録（クレジットカード番号等取扱契約締結事業者の登録）の申請に関する事実（人ごと、
-申請ごと）。申請書の記載事項と添付書類は第三十二条の `«登録の申請の事実»` で問う。 -/
-@[provision "35_17_3", situation]
-structure «第三十五条の十七の三の事実» extends «登録の申請の事実» where
+申請ごと）。申請書の記載事項と添付書類は第三十二条の `«第三十二条の登録の申請の事実»` で問う。 -/
+@[provision "35_17_3/1", situation]
+structure «第三十五条の十七の三の事実» extends «第三十二条の登録の申請の事実» where
   /-- 第一項: その者が前条（第三十五条の十七の二）の登録を受けようとしているか。 -/
   «第三十五条の十七の二の登録を受けようとする» : Ref «民法».«人» → Bool
   /-- 第一項: その申請が前条（第三十五条の十七の二）の登録の申請であるか。 -/
   «第三十五条の十七の二の登録の申請である» : Ref «登録の申請» → Bool
 attribute [provision "35_17_3/1", term "前条の登録を受けようとする" en "seeks the registration under the preceding Article"] «割賦販売法».«第三十五条の十七の三の事実».«第三十五条の十七の二の登録を受けようとする»
-attribute [provision "35_17_3/1", term "前条の登録の申請である" paraphrase "前条の登録を受けようとする者は、次の事項を記載した申請書" en "is an application for the registration under the preceding Article"] «割賦販売法».«第三十五条の十七の三の事実».«第三十五条の十七の二の登録の申請である»
+attribute [provision "35_17_3/1", term "申請書" en "application (for the registration under the preceding Article)"] «割賦販売法».«第三十五条の十七の三の事実».«第三十五条の十七の二の登録の申請である»
 
 /-- 前条（第三十五条の十七の二）の登録（経済産業大臣の権限。同条が移行されていないので本条で置く。本条第一項の
 申請書はこの権限を行使する行政機関に提出する。）。 -/
-@[provision "35_17_3/1", term "前条の登録" context "クレジットカード番号等取扱契約締結事業者"
-    en "registration under Article 35-17-2 (card number contract concluding business operator)"]
+@[provision "35_17_3/1", term "前条の登録"
+    en "registration under the preceding Article"]
 def «第三十五条の十七の二の登録の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の十七の二の登録"
 
 namespace «第三十五条の十七の三»
 
 /-- 第一項: 前条の登録を受けようとする者である。 -/
-@[provision "35_17_3/1"]
+@[provision "35_17_3/1", term "前条の登録を受けようとする者" en "person seeking the registration under the preceding Article"]
 def «前条の登録を受けようとする者» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の十七の二の登録を受けようとする» «申請者» = true
 
@@ -85,7 +85,7 @@ instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».�
   unfold «前条の登録を受けようとする者»; infer_instance
 
 /-- 第一項: その者が提出した前条の登録の申請である。 -/
-@[provision "35_17_3/1"]
+@[provision "35_17_3/1", term "提出" en "submission"]
 def «提出した前条の登録の申請» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
   «登録の申請» ∈ w.«提出した登録の申請» «申請者» ∧
@@ -96,11 +96,11 @@ instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».�
   unfold «提出した前条の登録の申請»; infer_instance
 
 /-- 第一項: 申請書を経済産業大臣（前条の登録の権限を第四十八条により行使する行政機関）に提出した。 -/
-@[provision "35_17_3/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出"
+@[provision "35_17_3/1", term "申請書を経済産業大臣に提出"
     en "has submitted the application to the Minister of Economy, Trade and Industry"]
 def «申請書を経済産業大臣に提出した» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
-  «割賦販売法».«申請書を経済産業大臣に提出した» w.«to登録の申請の事実» «第三十五条の十七の二の登録の権限»
+  «割賦販売法».«申請書を経済産業大臣に提出した» w.«to第三十二条の登録の申請の事実» «第三十五条の十七の二の登録の権限»
     «申請者» «登録の申請»
 
 instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
@@ -110,67 +110,57 @@ instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».�
 /-! ## 第一項 申請書の記載事項 -/
 
 /-- 第一項第一号: 名称。 -/
-@[provision "35_17_3/1/1", term "名称を記載した" paraphrase "名称" en "states the name"]
-def «第一項第一号» (w : «登録の申請の事実») («登録の申請» : Ref «登録の申請») : Prop :=
+@[provision "35_17_3/1/1", term "名称" en "name"]
+def «第一項第一号» (w : «第三十二条の登録の申請の事実») («登録の申請» : Ref «登録の申請») : Prop :=
   w.«第三十二条_名称を記載した» «登録の申請» = true
 
-instance (w : «登録の申請の事実») (a : Ref «登録の申請») : Decidable («第一項第一号» w a) := by
+instance (w : «第三十二条の登録の申請の事実») (a : Ref «登録の申請») : Decidable («第一項第一号» w a) := by
   unfold «第一項第一号»; infer_instance
-
-/-- 第一項第二号括弧書: 外国法人にあつては、本店及び国内における主たる営業所その他の営業所の名称及び所在地
-（本店その他の営業所に加えて国内における主たる営業所を記載した。）。 -/
-@[provision "35_17_3/1/2", term "本店及び国内における主たる営業所その他の営業所の名称及び所在地を記載した"
-    paraphrase "外国法人にあつては、本店及び国内における主たる営業所その他の営業所"
-    en "states the names and locations of the head office and of the principal and other business offices in Japan"]
-def «第一項第二号括弧書» (w : «登録の申請の事実») («登録の申請» : Ref «登録の申請») : Prop :=
-  w.«国内における主たる営業所の名称及び所在地を記載した» «登録の申請» = true
-
-instance (w : «登録の申請の事実») (a : Ref «登録の申請») : Decidable («第一項第二号括弧書» w a) := by
-  unfold «第一項第二号括弧書»; infer_instance
 
 /-- 第一項第二号: 本店その他の営業所（外国法人にあつては、本店及び国内における主たる営業所その他の営業所）
 の名称及び所在地。 -/
-@[provision "35_17_3/1/2", term "本店その他の営業所の名称及び所在地を記載した"
-    paraphrase "本店その他の営業所（外国法人にあつては、本店及び国内における主たる営業所その他の営業所）の名称及び所在地"
-    en "states the names and locations of the head office and other business offices"]
-def «第一項第二号» (w : «登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
+@[provision "35_17_3/1/2", term "本店その他の営業所（外国法人にあつては、本店及び国内における主たる営業所その他の営業所）の名称及び所在地"
+    en "names and locations of the head office and other business offices (for a foreign juridical person, the head office, the principal business office in Japan and other business offices)"]
+-- lint: allow duplicate-definition 35_17_3/1/2 本条第一項第二号は第三十二条第一項第二号と同じ文言の並行規定（別の登録の申請書の記載事項）であり、本条の引用で定義する
+def «第一項第二号» (w : «第三十二条の登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Prop :=
   w.«本店その他の営業所の名称及び所在地を記載した» «登録の申請» = true ∧
-  («民法».«外国法人» (w.«人としての事実» «申請者») → «第一項第二号括弧書» w «登録の申請»)
+  («民法».«外国法人» (w.«人としての事実» «申請者») →
+    w.«国内における主たる営業所の名称及び所在地を記載した» «登録の申請» = true)
 
-instance (w : «登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
+instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項第二号» w p a) := by
   unfold «第一項第二号»; infer_instance
 
 /-- 第一項第三号: 役員の氏名（この状況の人のうち申請者の役員（第三十二条第一項第四号括弧書）である者すべての
 氏名）。役員は法人の役員であるから、申請者が法人であるときに問う。 -/
-@[provision "35_17_3/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "states the names of the officers"]
+@[provision "35_17_3/1/3", term "役員の氏名" en "names of the officers"]
 -- lint: allow duplicate-definition 35_17_3/1/3 本条第一項第三号は第三十二条第一項第四号と同じ文言の並行規定（別の登録の申請書の記載事項）であり、本条の引用で定義する
-def «第一項第三号» (w : «登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
+def «第一項第三号» (w : «第三十二条の登録の申請の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») →
     ∀ o ∈ w.«この状況の人», «役員» w.«to第三十二条の役員の事実» «申請者» o →
       w.«申請書に氏名を記載した» «登録の申請» o = true
 
-instance (w : «登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
+instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項第三号» w p a) := by
   unfold «第一項第三号»; infer_instance
 
 /-- 第一項: 申請書に次の事項（第一号から第三号まで）をすべて記載した。 -/
-@[provision "35_17_3/1"]
-def «第一項各号に掲げる事項を記載した» (w : «登録の申請の事実») («申請者» : Ref «民法».«人»)
+@[provision "35_17_3/1", term "次の事項を記載した" en "stating the following matters"]
+def «第一項各号に掲げる事項を記載した» (w : «第三十二条の登録の申請の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
   «第一項第一号» w «登録の申請» ∧ «第一項第二号» w «申請者» «登録の申請» ∧
     «第一項第三号» w «申請者» «登録の申請»
 
-instance (w : «登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
+instance (w : «第三十二条の登録の申請の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項各号に掲げる事項を記載した» w p a) := by
   unfold «第一項各号に掲げる事項を記載した»; infer_instance
 
 /-- 第一項: 前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない。
 期限の定めはなく、登録を受けようとする間継続する。その者が、前条の登録の権限を行使する行政機関（第四十八条）に
 対して負う。 -/
-@[provision "35_17_3/1", term "登録の申請" paraphrase "申請書を経済産業大臣に提出しなければならない" en "application for registration"]
+@[provision "35_17_3/1", term "前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "a person who seeks the registration under the preceding Article shall submit to the Minister of Economy, Trade and Industry an application stating the following matters"]
 def «第一項の義務» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前条の登録を受けようとする者» w «申請者» then
@@ -188,7 +178,7 @@ def «第一項の義務を満たす» (w : «第三十五条の十七の三の�
     ∃ a ∈ w.«提出した登録の申請» «申請者»,
       w.«第三十五条の十七の二の登録の申請である» a = true ∧
       «申請書を経済産業大臣に提出した» w «申請者» a ∧
-      «第一項各号に掲げる事項を記載した» w.«to登録の申請の事実» «申請者» a
+      «第一項各号に掲げる事項を記載した» w.«to第三十二条の登録の申請の事実» «申請者» a
 
 instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».«人») : Decidable («第一項の義務を満たす» w p) := by
   unfold «第一項の義務を満たす»; infer_instance
@@ -197,57 +187,57 @@ instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».�
 
 /-- 第三項: 前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録を添付すること
 ができる。 -/
-@[provision "35_17_3/3"]
-def «第三項_電磁的記録を添付することができる» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») :
+@[provision "35_17_3/3", term "定款が電磁的記録で作られているときは" en "where the articles of incorporation are made in an electronic or magnetic record"]
+def «第三項_電磁的記録を添付することができる» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») :
     Prop :=
-  «電磁的記録» w.«to記録の事実» (w.«定款の記録» «添付書類»)
+  «電磁的記録» w.«to記録の事実» (w.«第三十二条_定款の記録» «添付書類»)
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») :
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («第三項_電磁的記録を添付することができる» w t) := by
   unfold «第三項_電磁的記録を添付することができる»; infer_instance
 
 /-- 第三項: 電磁的記録（経済産業省令で定めるものに限る。）。省令が符号化されるまでは、書面に代えて添付した記録に
 ついての入力とする。 -/
-@[provision "35_17_3/3", term "経済産業省令で定める電磁的記録" paraphrase "電磁的記録（経済産業省令で定めるものに限る。）" en "electromagnetic record specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
+@[provision "35_17_3/3", term "経済産業省令で定めるもの" en "electromagnetic record specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 -- lint: allow duplicate-definition 35_17_3/3 本条第三項は第三十二条第三項と同じ文言の並行規定（別の登録の申請書の添付）であり、本条の引用で定義する
-def «経済産業省令で定める電磁的記録» (w : «登録の申請の事実») («記録» : Ref «第十二条».«記録») : Prop :=
+def «経済産業省令で定める電磁的記録» (w : «第三十二条の登録の申請の事実») («記録» : Ref «第十二条».«記録») : Prop :=
   w.«添付した電磁的記録が経済産業省令で定めるものに該当する» «記録» = true
 
-instance (w : «登録の申請の事実») (r : Ref «第十二条».«記録») :
+instance (w : «第三十二条の登録の申請の事実») (r : Ref «第十二条».«記録») :
     Decidable («経済産業省令で定める電磁的記録» w r) := by
   unfold «経済産業省令で定める電磁的記録»; infer_instance
 
 /-- 第二項・第三項: 定款を添付した（書面で、又は第三項により書面に代えて経済産業省令で定める電磁的記録で）。 -/
-@[provision "35_17_3/3", term "定款の添付の方法" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付" en "manner of attaching the articles of incorporation"]
-def «定款を添付した» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
-  match w.«定款の添付» «添付書類» with
-  | .«書面を添付した» => True
-  | .«電磁的記録を添付した» r =>
+@[provision "35_17_3/3", term "前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる" en "in the case of the preceding paragraph, where the articles of incorporation are made in an electronic or magnetic record, an electronic or magnetic record (limited to one specified by METI Order) may be attached in lieu of a paper document"]
+def «定款を添付した» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
+  match w.«第三十二条_定款の添付» «添付書類» with
+  | some .«書面を添付した» => True
+  | some (.«電磁的記録を添付した» r) =>
       «第三項_電磁的記録を添付することができる» w «添付書類» ∧ «経済産業省令で定める電磁的記録» w r
-  | .«添付しなかつた» => False
+  | none => False
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») : Decidable («定款を添付した» w t) := by
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») : Decidable («定款を添付した» w t) := by
   unfold «定款を添付した»; split <;> infer_instance
 
 /-! ## 第二項 -/
 
 /-- 第二項本文: 登記事項証明書を添付した。 -/
-@[provision "35_17_3/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書その他経済産業省令で定める書類を添付" en "has attached a certificate of registered matters"]
-def «登記事項証明書を添付した» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
+@[provision "35_17_3/2", term "登記事項証明書" en "certificate of registered matters"]
+def «登記事項証明書を添付した» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
   w.«第三十二条_登記事項証明書を添付した» «添付書類» = true
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») :
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («登記事項証明書を添付した» w t) := by
   unfold «登記事項証明書を添付した»; infer_instance
 
 /-- 第二項ただし書: 経済産業省令で定める場合（委任事項。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_17_3/2", term "経済産業省令で定める場合" context "登記事項証明書の添付の省略" en "cases where attaching a certificate of registered matters may be omitted" status "delegated"]
+@[provision "35_17_3/2", term "ただし、経済産業省令で定める場合は、登記事項証明書の添付を省略することができる" en "provided, however, that the certificate of registered matters may be omitted in the cases specified by METI Order" status "delegated"]
 -- lint: allow duplicate-definition 35_17_3/2 本条第二項ただし書は第三十二条第二項ただし書と同じ文言の並行規定であり、本条の委任として本条の引用で定義する
-def «第二項ただし書_経済産業省令で定める場合» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») :
+def «第二項ただし書_経済産業省令で定める場合» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») :
     Prop :=
   w.«登記事項証明書の添付を省略できる経済産業省令で定める場合に該当する» «添付書類» = true
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») :
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («第二項ただし書_経済産業省令で定める場合» w t) := by
   unfold «第二項ただし書_経済産業省令で定める場合»; infer_instance
 
@@ -255,29 +245,29 @@ instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付�
 @[provision "35_17_3/2", term "経済産業省令で定める書類"
     en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 -- lint: allow duplicate-definition 35_17_3/2 本条第二項の経済産業省令で定める書類は第三十二条第二項と同じ文言の並行規定であり、本条の委任として本条の引用で定義する
-def «経済産業省令で定める書類を添付した» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
+def «経済産業省令で定める書類を添付した» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
   w.«第三十二条_経済産業省令で定める書類を添付した» «添付書類» = true
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») :
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («経済産業省令で定める書類を添付した» w t) := by
   unfold «経済産業省令で定める書類を添付した»; infer_instance
 
 /-- 第二項: 定款、登記事項証明書（経済産業省令で定める場合は省略することができる。）その他経済産業省令で
 定める書類が添付されている。 -/
-@[provision "35_17_3/2"]
-def «第二項の添付書類を満たす» (w : «登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
+@[provision "35_17_3/2", term "定款、登記事項証明書その他経済産業省令で定める書類を添付" en "attaching the articles of incorporation, a certificate of registered matters and other documents specified by METI Order"]
+def «第二項の添付書類を満たす» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
   «定款を添付した» w «添付書類» ∧
   (¬ «第二項ただし書_経済産業省令で定める場合» w «添付書類» → «登記事項証明書を添付した» w «添付書類») ∧
   «経済産業省令で定める書類を添付した» w «添付書類»
 
-instance (w : «登録の申請の事実») (t : Ref «登録申請書の添付書類») :
+instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録申請書の添付書類») :
     Decidable («第二項の添付書類を満たす» w t) := by
   unfold «第二項の添付書類を満たす»; infer_instance
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない。
 前条の登録を受けようとする者が提出した前条の登録の申請ごとに、その者が登録の権限を行使する行政機関（第四十八条）
 に対して負う。期限の定めはなく、申請書の提出に伴い継続する。 -/
-@[provision "35_17_3/2", term "申請書の添付書類" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application"]
+@[provision "35_17_3/2", term "前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "the application under the preceding paragraph shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by METI Order"]
 def «第二項の義務» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前条の登録を受けようとする者» w «申請者» ∧ «提出した前条の登録の申請» w «申請者» «登録の申請» then
@@ -292,21 +282,11 @@ def «第二項の義務» (w : «第三十五条の十七の三の事実») («
 def «第二項の義務を満たす» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
   ∀ _d ∈ («第二項の義務» w «申請者» «登録の申請»).toList,
-    «第二項の添付書類を満たす» w.«to登録の申請の事実» (w.«申請書の添付書類» «登録の申請»)
+    «第二項の添付書類を満たす» w.«to第三十二条の登録の申請の事実» (w.«第三十二条_申請書の添付書類» «登録の申請»)
 
 instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第二項の義務を満たす» w p a) := by
   unfold «第二項の義務を満たす»; infer_instance
-
-/-- 第三十五条の十七の三: 申請書の提出の義務と、その者が提出した前条の登録の申請すべてについての添付の義務を
-満たす。 -/
-@[provision "35_17_3"]
-def «申請の義務を満たす» (w : «第三十五条の十七の三の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第一項の義務を満たす» w «申請者» ∧
-    ∀ a ∈ w.«提出した登録の申請» «申請者», «第二項の義務を満たす» w «申請者» a
-
-instance (w : «第三十五条の十七の三の事実») (p : Ref «民法».«人») : Decidable («申請の義務を満たす» w p) := by
-  unfold «申請の義務を満たす»; infer_instance
 
 end «第三十五条の十七の三»
 

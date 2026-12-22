@@ -51,7 +51,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項各号: 承認申請書に添付する書面の種類（第二号・第三号の書面は当該申請に係る国内の会社について
 のもの）。 -/
-@[provision "17_7/1"]
+@[provision "17_7/1", term "書面" en "document"]
 inductive «第十七条の七の書面» where
   /-- 第一号: 理由書。 -/
   | «理由書»
@@ -63,15 +63,19 @@ inductive «第十七条の七の書面» where
   /-- 第四号: その他第二項の規定による審査をするため参考となるべき事項を記載した書面。 -/
   | «審査の参考となるべき事項を記載した書面»
   deriving Repr, DecidableEq
+attribute [provision "17_7/1/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«第十七条の七の書面».«理由書»
+attribute [provision "17_7/1/2", term "当該承認に係る国内の会社の名称及び業務の内容を記載した書面" en "document stating the name and business of the domestic company to which the approval pertains"] «銀行法施行規則».«第十七条の七の書面».«国内の会社の名称及び業務の内容を記載した書面»
+attribute [provision "17_7/1/3", term "当該承認に係る国内の会社の議決権のうちその基準議決権数を超えて取得し、又は保有することとなつた部分の議決権の処分の方法に関する方針を記載した書面" en "document stating the policy on how to dispose of the voting rights of the domestic company to which the approval pertains acquired or held in excess of its base number of voting rights"] «銀行法施行規則».«第十七条の七の書面».«超える部分の議決権の処分の方法に関する方針を記載した書面»
+attribute [provision "17_7/1/4", term "その他次項の規定による審査をするため参考となるべき事項を記載した書面" en "any other document stating matters that serve as a reference for the examination under the following paragraph"] «銀行法施行規則».«第十七条の七の書面».«審査の参考となるべき事項を記載した書面»
 
 /-- 第一項: 銀行がする、法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することに
 ついての一の承認の申請。 -/
-@[provision "17_7/1", entity]
+@[provision "17_7/2", term "承認の申請" en "application for approval", entity]
 structure «第十七条の七の承認の申請» where
   deriving Repr, DecidableEq
 
 /-- 第十七条の七の判断に必要な、銀行がする承認の申請に関する事実。 -/
-@[provision "17_7/1", situation]
+@[provision "17_7", situation]
 structure «第十七条の七の事実» extends «銀行法».«第十六条の四の事実» where
   /-- 第一項: その者がする承認の申請（すべてを挙げる。）。 -/
   «第十七条の七_承認の申請» : Ref «民法».«人» → List (Ref «第十七条の七の承認の申請»)
@@ -91,17 +95,18 @@ structure «第十七条の七の事実» extends «銀行法».«第十六条�
   認められる理由があるか（判断を要する事項）。 -/
   «基準議決権数を超えて保有することについてやむを得ないと認められる理由がある» :
     Ref «第十七条の七の承認の申請» → Bool
-attribute [provision "17_7/1", term "基準議決権数を超えて議決権を保有することについての承認の申請" paraphrase "基準議決権数を超えて議決権を保有することについての承認を受けようとする" en "application for approval to hold voting rights exceeding the base number of voting rights"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七_承認の申請»
+attribute [provision "17_7/2", term "当該申請をした銀行" en "the bank that made the application"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七_承認の申請»
 attribute [provision "17_7/1/2", term "当該承認に係る国内の会社" en "domestic company to which the approval pertains"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七_承認に係る会社»
 attribute [provision "17_7/1", term "法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することについての承認を受けようとする" en "seeks approval under the proviso to Article 16-4, paragraph 2 of the Act to hold voting rights exceeding the base number of voting rights"] «銀行法施行規則».«第十七条の七の事実».«法第十六条の四第二項ただし書の承認を求める»
-attribute [provision "17_7/1", term "承認申請書を金融庁長官に提出した" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出" en "has submitted the written application for approval to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七の承認申請書を金融庁長官に提出した»
-attribute [provision "17_7/1", term "承認申請書に添付した書面" paraphrase "承認申請書に次に掲げる書面を添付して" en "documents attached to the written application for approval"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七の承認申請書に添付した書面»
-attribute [provision "17_7/2", term "金融庁長官がやむを得ないと認められる理由があるかどうかを審査した" actor "金融庁長官" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency as to whether there is an unavoidable reason to hold voting rights exceeding the base number of voting rights"] «銀行法施行規則».«第十七条の七の事実».«金融庁長官がやむを得ないと認められる理由があるかどうかを審査した»
+attribute [provision "17_7/1", term "金融庁長官に提出" en "submits to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七の承認申請書を金融庁長官に提出した»
+attribute [provision "17_7/1", term "承認申請書に次に掲げる書面を添付" en "attaches the following documents to the written application for approval"] «銀行法施行規則».«第十七条の七の事実».«第十七条の七の承認申請書に添付した書面»
+attribute [provision "17_7/2", term "当該申請をした銀行又はその子会社が基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由があるかどうかを審査する" actor "金融庁長官" en "examines whether there is an unavoidable reason for the bank that made the application or its subsidiaries to hold voting rights exceeding the base number of voting rights"] «銀行法施行規則».«第十七条の七の事実».«金融庁長官がやむを得ないと認められる理由があるかどうかを審査した»
+attribute [provision "17_7/2", term "当該申請をした銀行又はその子会社が基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由がある" en "there is an unavoidable reason for the bank that made the application or its subsidiaries to hold voting rights exceeding the base number of voting rights"] «銀行法施行規則».«第十七条の七の事実».«基準議決権数を超えて保有することについてやむを得ないと認められる理由がある»
 
 /-! ## 用語 -/
 
 /-- 第一項: 当該承認に係る国内の会社（法第十六条の四第一項の国内の会社）である。 -/
-@[provision "17_7/1/2"]
+@[provision "17_7/1/2", term "当該承認に係る国内の会社" en "domestic company to which the approval pertains"]
 def «第十七条の七の承認に係る国内の会社» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Prop :=
   «第十六条の四の国内の会社» w.«to第十六条の四の事実» «銀行» (w.«第十七条の七_承認に係る会社» k)
@@ -113,7 +118,7 @@ instance (w : «第十七条の七の事実») (b : Ref «民法».«人») (k :
 /-- 第一項: 銀行は、法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することに
 ついての承認を受けようとする（銀行が、その申請に係る国内の会社の議決権を同項の内閣府令で定める事由により
 基準議決権数を超えて取得し、又は保有することとなつた場合に、その承認を求める。）。 -/
-@[provision "17_7/1"]
+@[provision "17_7/1", term "法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することについての承認を受けようとする" en "seeks approval under the proviso to Article 16-4, paragraph 2 of the Act to hold voting rights exceeding the base number of voting rights"]
 def «第十七条の七の承認を受けようとする» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ k ∈ w.«第十七条の七_承認の申請» «銀行» ∧
@@ -127,9 +132,14 @@ instance (w : «第十七条の七の事実») (b : Ref «民法».«人») (k :
 
 /-! ## 第三項 議決権の数え方 -/
 
-/-- 第三項: 法第二条第十一項の規定は、第一項第三号に規定する議決権について準用する。「保有者たち」が会社 c
-について保有する議決権の数（法第二条第十一項により数える。）。 -/
-@[provision "17_7/3", applies "356AC0000000059:2/11"]
+/-- 第三項: 法第二条第十一項の規定は、第一項第三号に規定する議決権について準用する。 -/
+@[provision "17_7/3", term "法第二条第十一項の規定は、第一項第三号に規定する議決権について準用する" en "Article 2, paragraph 11 of the Act applies mutatis mutandis to the voting rights prescribed in paragraph 1, item 3", entity]
+structure «第十七条の七第三項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第三項: 第一項第三号に規定する議決権。「保有者たち」が会社 c について保有する議決権の数（法第二条第十一項に
+より数える。）。 -/
+@[provision "17_7/3", term "第一項第三号に規定する議決権" en "voting rights prescribed in paragraph 1, item 3", applies "356AC0000000059:2/11"]
 def «第十七条の七第一項第三号の議決権の数» (w : «子会社の事実») («保有者たち» : List (Ref «民法».«人»))
     (c : Ref «民法».«人») : Nat :=
   «保有する議決権の数の合計» w «保有者たち» c
@@ -137,45 +147,26 @@ def «第十七条の七第一項第三号の議決権の数» (w : «子会社�
 /-- 第一項第三号: 当該承認に係る国内の会社の議決権のうちその基準議決権数を超えて取得し、又は保有する
 こととなつた部分の議決権の数（銀行又はその子会社が合算して保有する議決権の数から基準議決権数を減じた
 数。超えていなければ零。）。 -/
-@[provision "17_7/1/3"]
+@[provision "17_7/1/3", term "当該承認に係る国内の会社の議決権のうちその基準議決権数を超えて取得し、又は保有することとなつた部分の議決権" en "voting rights of the domestic company to which the approval pertains acquired or held in excess of its base number of voting rights"]
 def «第十七条の七の基準議決権数を超える部分の議決権の数» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Rat :=
   let c := w.«第十七条の七_承認に係る会社» k
   let n := «第十七条の七第一項第三号の議決権の数» w.«to子会社の事実»
-    («合算する銀行又はその子会社» w.«to子会社の範囲に関する事実» «銀行» c) c
+    («合算する銀行又はその子会社» w.«to第十六条の二の事実» «銀行» c) c
   max 0 ((n : Rat) - «基準議決権数» w.«to人及び法人の事実» c)
 
 /-! ## 第一項 添付書面と承認申請書の提出 -/
 
-/-- 第一項第一号: 理由書。 -/
-@[provision "17_7/1/1"]
-def «第十七条の七第一項第一号の書面» : List «第十七条の七の書面» := [.«理由書»]
-
-/-- 第一項第二号: 当該承認に係る国内の会社の名称及び業務の内容を記載した書面。 -/
-@[provision "17_7/1/2"]
-def «第十七条の七第一項第二号の書面» : List «第十七条の七の書面» :=
-  [.«国内の会社の名称及び業務の内容を記載した書面»]
-
-/-- 第一項第三号: 当該承認に係る国内の会社の議決権のうちその基準議決権数を超えて取得し、又は保有する
-こととなつた部分の議決権の処分の方法に関する方針を記載した書面。 -/
-@[provision "17_7/1/3"]
-def «第十七条の七第一項第三号の書面» : List «第十七条の七の書面» :=
-  [.«超える部分の議決権の処分の方法に関する方針を記載した書面»]
-
-/-- 第一項第四号: その他次項の規定による審査をするため参考となるべき事項を記載した書面。 -/
-@[provision "17_7/1/4"]
-def «第十七条の七第一項第四号の書面» : List «第十七条の七の書面» := [.«審査の参考となるべき事項を記載した書面»]
-
 /-- 第一項各号: 承認申請書に添付すべき書面。 -/
-@[provision "17_7/1"]
+@[provision "17_7/1", term "次に掲げる書面" en "the following documents"]
 def «第十七条の七第一項の添付書面» : List «第十七条の七の書面» :=
-  «第十七条の七第一項第一号の書面» ++ «第十七条の七第一項第二号の書面» ++
-    «第十七条の七第一項第三号の書面» ++ «第十七条の七第一項第四号の書面»
+  [.«理由書», .«国内の会社の名称及び業務の内容を記載した書面»,
+    .«超える部分の議決権の処分の方法に関する方針を記載した書面», .«審査の参考となるべき事項を記載した書面»]
 
 /-- 第一項: 銀行は、法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することに
 ついての承認を受けようとするときは、承認申請書に各号の書面を添付して金融庁長官に提出しなければならない
 （銀行が金融庁長官に対して負う。期限の定めはない。）。 -/
-@[provision "17_7/1", term "基準議決権数を超えて議決権を保有することについての承認申請書の提出" paraphrase "承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of an application for approval to hold voting rights exceeding the base number"]
+@[provision "17_7/1", term "銀行は、法第十六条の四第二項ただし書の規定による基準議決権数を超えて議決権を保有することについての承認を受けようとするときは、承認申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "a bank seeking approval under the proviso to Article 16-4, paragraph 2 of the Act to hold voting rights exceeding the base number must submit a written application with the following documents attached to the Commissioner of the Financial Services Agency"]
 def «第十七条の七第一項の承認申請書の提出義務» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十七条の七の承認を受けようとする» w «銀行» k then
@@ -198,7 +189,7 @@ instance (w : «第十七条の七の事実») (b : Ref «民法».«人») (k :
 /-! ## 第二項 審査 -/
 
 /-- 第二項: 前項の規定による承認の申請があつた（承認を受けようとする銀行が承認申請書を提出した。）。 -/
-@[provision "17_7/2"]
+@[provision "17_7/2", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been made"]
 def «第十七条の七第一項の規定による承認の申請があつた» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Prop :=
   «第十七条の七の承認を受けようとする» w «銀行» k ∧
@@ -210,7 +201,7 @@ instance (w : «第十七条の七の事実») (b : Ref «民法».«人») (k :
 
 /-- 第二項: 当該申請をした銀行又はその子会社が基準議決権数を超えて議決権を保有することについてやむを得
 ないと認められる理由がある（金融庁長官の判断に委ねられる。）。 -/
-@[provision "17_7/2", term "やむを得ないと認められる理由" en "unavoidable reason" status "open"]
+@[provision "17_7/2", term "当該申請をした銀行又はその子会社が基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由がある" en "there is an unavoidable reason for the bank that made the application or its subsidiaries to hold voting rights exceeding the base number of voting rights" status "open"]
 def «第十七条の七のやむを得ないと認められる理由がある» (w : «第十七条の七の事実»)
     (k : Ref «第十七条の七の承認の申請») : Prop :=
   w.«基準議決権数を超えて保有することについてやむを得ないと認められる理由がある» k = true
@@ -222,7 +213,7 @@ instance (w : «第十七条の七の事実») (k : Ref «第十七条の七の�
 /-- 第二項: 金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした銀行又はその子会社が
 基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由があるかどうかを審査する
 ものとする（金融庁長官が申請をした銀行に対して負う。期限の定めはない。）。 -/
-@[provision "17_7/2", term "基準議決権数を超えて保有することについての承認の審査" paraphrase "やむを得ないと認められる理由があるかどうかを審査する" en "examination of an application for approval to hold voting rights exceeding the base number"]
+@[provision "17_7/2", term "金融庁長官は、前項の規定による承認の申請があつたときは、当該申請をした銀行又はその子会社が基準議決権数を超えて議決権を保有することについてやむを得ないと認められる理由があるかどうかを審査するものとする" actor "金融庁長官" en "when an application for approval under the preceding paragraph has been made, the Commissioner of the Financial Services Agency shall examine whether there is an unavoidable reason for the bank that made the application or its subsidiaries to hold voting rights exceeding the base number"]
 def «第十七条の七第二項の審査義務» (w : «第十七条の七の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十七条の七の承認の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十七条の七第一項の規定による承認の申請があつた» w «銀行» k then

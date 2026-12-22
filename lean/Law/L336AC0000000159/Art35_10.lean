@@ -68,35 +68,26 @@ structure «第三十五条の十の事実» extends «第二十条の三».«�
   «第三十五条の十_当該事業年度の事業費» : Ref «第三十五条の八の事業年度» → Nat
   /-- 責任準備金として計上した額（円）。 -/
   «第三十五条の十_計上した責任準備金の額» : Ref «第三十五条の八の事業年度» → Nat
-attribute [provision "35_10/1", term "受託した供託委託契約" paraphrase "供託委託契約" en "deposit entrustment contracts accepted as trustee"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_受託した供託委託契約»
-attribute [provision "35_10/1/1", term "契約期間の末日" paraphrase "当該供託委託契約の契約期間" en "last day of the contract period"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_契約期間の末日»
+attribute [provision "35_10/1", term "供託委託契約" en "deposit entrustment contracts (accepted as trustee)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_受託した供託委託契約»
+attribute [provision "35_10/1/1", term "契約期間" en "contract period (its last day)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_契約期間の末日»
 attribute [provision "35_10/1/1", term "まだ経過していない期間に対応する委託手数料の総額" en "total amount of commission fees corresponding to the unexpired period"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_未経過期間に対応する委託手数料の額»
-attribute [provision "35_10/1/2", term "当該事業年度において受領した委託手数料の総額" en "total amount of commission fees received in the business year"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_当該事業年度において受領した委託手数料の額»
+attribute [provision "35_10/1/2", term "受領した委託手数料" en "commission fees received (per contract, in the business year)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_当該事業年度において受領した委託手数料の額»
 attribute [provision "35_10/1/2", term "当該前受業務保証金の供託による委託者からの収入金" en "income from the consignor for the deposit of the advance-payment business security deposit"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_委託者からの収入金の額»
 attribute [provision "35_10/1/2", term "当該委託手数料に係る供託委託契約のために積み立てるべき供託備金" en "deposit reserve to be accumulated for the deposit entrustment contracts relating to the commission fees"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_積み立てるべき供託備金の額»
 attribute [provision "35_10/1/2", term "当該事業年度の事業費" en "business expenses for the business year"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_当該事業年度の事業費»
-attribute [provision "35_10/1", term "責任準備金として計上した額" paraphrase "責任準備金として計上" en "amount recorded as the liability reserve"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_計上した責任準備金の額»
+attribute [provision "35_10/1", term "責任準備金として計上" en "amount recorded as the liability reserve"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_計上した責任準備金の額»
 
 /-! ## 第三十五条の十 -/
 
-/-- 第三十五条の十: 指定受託機関が受託した契約が供託委託契約（第十八条の三第四項）であり、その受託者がその機関で
-ある。 -/
-@[provision "35_10/1"]
-def «受託した契約が供託委託契約である» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
-    («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Prop :=
-  w.«第十八条の三_受託者» «供託委託契約» = «指定受託機関» ∧
-  «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» «供託委託契約»
-
-instance (w : «第三十五条の十の事実») (p : Ref «民法».«人») (c : Ref «第十八条の三».«第十八条の三の供託委託契約») :
-    Decidable («受託した契約が供託委託契約である» w p c) := by
-  unfold «受託した契約が供託委託契約である»; infer_instance
-
-/-- 第三十五条の十: 事業年度末においてまだ経過していない供託委託契約である。 -/
-@[provision "35_10/1"]
+/-- 第三十五条の十: 事業年度末においてまだ経過していない供託委託契約である（指定受託機関が受託者として受託した有効な
+供託委託契約（第十八条の三第四項）で、契約期間の末日が事業年度の末日の後である。）。 -/
+@[provision "35_10/1", term "事業年度末においてまだ経過していない供託委託契約"
+    en "deposit entrustment contract not yet expired at the end of the business year"]
 def «事業年度末においてまだ経過していない供託委託契約» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») :
     Prop :=
-  «受託した契約が供託委託契約である» w «指定受託機関» «供託委託契約» ∧
+  w.«第十八条の三_受託者» «供託委託契約» = «指定受託機関» ∧
+  «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» «供託委託契約» ∧
   w.«第三十五条の八_事業年度の末日» «事業年度» < w.«第三十五条の十_契約期間の末日» «供託委託契約»
 
 instance (w : «第三十五条の十の事実») (p : Ref «民法».«人») (y : Ref «第三十五条の八の事業年度»)
@@ -105,7 +96,8 @@ instance (w : «第三十五条の十の事実») (p : Ref «民法».«人») (
   unfold «事業年度末においてまだ経過していない供託委託契約»; infer_instance
 
 /-- 第三十五条の十: 事業年度末においてまだ経過していない供託委託契約がある。 -/
-@[provision "35_10/1"]
+@[provision "35_10/1", term "事業年度末においてまだ経過していない供託委託契約がある"
+    en "there is a deposit entrustment contract not yet expired at the end of the business year"]
 def «未経過の供託委託契約がある» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Prop :=
   ∃ c ∈ w.«第三十五条の十_受託した供託委託契約» «指定受託機関»,
@@ -116,55 +108,60 @@ instance (w : «第三十五条の十の事実») (p : Ref «民法».«人») (
   unfold «未経過の供託委託契約がある»; infer_instance
 
 /-- 第一号: 当該供託委託契約の契約期間のうちまだ経過していない期間に対応する委託手数料の総額に相当する金額。 -/
-@[provision "35_10/1/1"]
+@[provision "35_10/1/1",
+  term "当該供託委託契約の契約期間のうちまだ経過していない期間に対応する委託手数料の総額に相当する金額"
+  en "amount equivalent to the total commission fees corresponding to the unexpired part of the contract period of the deposit entrustment contracts"]
 def «責任準備金第一号の金額» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Nat :=
   (((w.«第三十五条の十_受託した供託委託契約» «指定受託機関»).filter fun c =>
       decide («事業年度末においてまだ経過していない供託委託契約» w «指定受託機関» «事業年度» c)).map
     fun c => w.«第三十五条の十_未経過期間に対応する委託手数料の額» c «事業年度»).sum
 
-/-- 第二号: 当該事業年度において受領した委託手数料の総額（供託委託契約ごとに受領した額の合計）。 -/
-@[provision "35_10/1/2"]
+/-- 第二号: 当該事業年度において受領した委託手数料の総額（指定受託機関が受託者として受託した有効な供託委託契約ごとに
+受領した額の合計）。 -/
+@[provision "35_10/1/2", term "当該事業年度において受領した委託手数料の総額"
+    en "total amount of commission fees received in the business year"]
 def «当該事業年度において受領した委託手数料の総額» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Nat :=
   (((w.«第三十五条の十_受託した供託委託契約» «指定受託機関»).filter fun c =>
-      decide («受託した契約が供託委託契約である» w «指定受託機関» c)).map
+      decide (w.«第十八条の三_受託者» c = «指定受託機関» ∧
+        «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» c)).map
     fun c => w.«第三十五条の十_当該事業年度において受領した委託手数料の額» c «事業年度»).sum
 
-/-- 第二号: 当該委託手数料に係る供託委託契約である（当該事業年度にその委託手数料を受領した供託委託契約）。 -/
-@[provision "35_10/1/2"]
+/-- 第二号: 当該委託手数料に係る供託委託契約である（指定受託機関が受託者として受託した有効な供託委託契約で、当該
+事業年度にその委託手数料を受領したもの）。 -/
+@[provision "35_10/1/2", term "当該委託手数料に係る供託委託契約"
+    en "deposit entrustment contract relating to the commission fees"]
 def «当該委託手数料に係る供託委託契約» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») :
     Prop :=
-  «受託した契約が供託委託契約である» w «指定受託機関» «供託委託契約» ∧
+  w.«第十八条の三_受託者» «供託委託契約» = «指定受託機関» ∧
+  «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» «供託委託契約» ∧
   0 < w.«第三十五条の十_当該事業年度において受領した委託手数料の額» «供託委託契約» «事業年度»
 
 instance (w : «第三十五条の十の事実») (p : Ref «民法».«人») (y : Ref «第三十五条の八の事業年度»)
     (c : Ref «第十八条の三».«第十八条の三の供託委託契約») : Decidable («当該委託手数料に係る供託委託契約» w p y c) := by
   unfold «当該委託手数料に係る供託委託契約»; infer_instance
 
-/-- 第二号: 一の供託委託契約に基づいて当該事業年度に供託した前受業務保証金の額（受託者の供託ごとの第二十条の三の額の
-合計）。 -/
-@[provision "35_10/1/2"]
-def «当該事業年度に供託した前受業務保証金の額» (w : «第三十五条の十の事実») («事業年度» : Ref «第三十五条の八の事業年度»)
-    («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Nat :=
-  (((w.«第二十条の三_供託委託契約に基づく供託» «供託委託契約»).filter fun k =>
-      decide (w.«第三十五条の八_事業年度の初日» «事業年度» ≤ w.«第十六条_供託の日» k ∧
-        w.«第十六条_供託の日» k ≤ w.«第三十五条の八_事業年度の末日» «事業年度»)).map
-    fun k => «第二十条の三».«受託者が供託した額» w.«to第二十条の三の事実» k).sum
-
-/-- 第二号: 当該委託手数料に係る供託委託契約に基づいて供託した前受業務保証金の額。 -/
-@[provision "35_10/1/2"]
+/-- 第二号: 当該委託手数料に係る供託委託契約に基づいて供託した前受業務保証金の額（各契約に基づいて当該事業年度に
+受託者がした供託ごとの第二十条の三の額の合計）。 -/
+@[provision "35_10/1/2", term "当該委託手数料に係る供託委託契約に基づいて供託した前受業務保証金"
+    en "advance-payment business security deposit deposited under the deposit entrustment contracts relating to the commission fees"]
 def «当該委託手数料に係る供託委託契約に基づいて供託した前受業務保証金の額» (w : «第三十五条の十の事実»)
     («指定受託機関» : Ref «民法».«人») («事業年度» : Ref «第三十五条の八の事業年度») : Nat :=
   (((w.«第三十五条の十_受託した供託委託契約» «指定受託機関»).filter fun c =>
       decide («当該委託手数料に係る供託委託契約» w «指定受託機関» «事業年度» c)).map
-    fun c => «当該事業年度に供託した前受業務保証金の額» w «事業年度» c).sum
+    fun c => (((w.«第二十条の三_供託委託契約に基づく供託» c).filter fun k =>
+      decide (w.«第三十五条の八_事業年度の初日» «事業年度» ≤ w.«第十六条_供託の日» k ∧
+        w.«第十六条_供託の日» k ≤ w.«第三十五条の八_事業年度の末日» «事業年度»)).map
+      fun k => «第二十条の三».«受託者が供託した額» w.«to第二十条の三の事実» k).sum).sum
 
 /-- 第二号: 当該事業年度において受領した委託手数料の総額から当該委託手数料に係る供託委託契約に基づいて供託した前受業務
 保証金（当該前受業務保証金の供託による委託者からの収入金を除く。）、当該委託手数料に係る供託委託契約のために積み立てる
 べき供託備金及び当該事業年度の事業費の合計額を控除した残額に相当する金額（控除額が受領額以上のときは零）。 -/
-@[provision "35_10/1/2"]
+@[provision "35_10/1/2",
+  term "当該事業年度において受領した委託手数料の総額から当該委託手数料に係る供託委託契約に基づいて供託した前受業務保証金（当該前受業務保証金の供託による委託者からの収入金を除く。）、当該委託手数料に係る供託委託契約のために積み立てるべき供託備金及び当該事業年度の事業費の合計額を控除した残額に相当する金額"
+  en "amount equivalent to the remainder of the total commission fees received in the business year after deducting the total of the advance-payment business security deposit deposited (excluding income from the consignor), the deposit reserve to be accumulated and the business expenses for the business year"]
 def «責任準備金第二号の金額» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Nat :=
   «当該事業年度において受領した委託手数料の総額» w «指定受託機関» «事業年度» -
@@ -174,7 +171,8 @@ def «責任準備金第二号の金額» (w : «第三十五条の十の事実�
       w.«第三十五条の十_当該事業年度の事業費» «事業年度»)
 
 /-- 第三十五条の十: 次の各号に掲げる金額のうちいずれか多い金額（責任準備金として計上すべき金額）。 -/
-@[provision "35_10/1", term "責任準備金" en "liability reserve"]
+@[provision "35_10/1", term "次の各号に掲げる金額のうちいずれか多い金額"
+    en "whichever is the larger of the amounts listed in the following items"]
 def «責任準備金として計上すべき金額» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Nat :=
   max («責任準備金第一号の金額» w «指定受託機関» «事業年度») («責任準備金第二号の金額» w «指定受託機関» «事業年度»)
@@ -182,7 +180,9 @@ def «責任準備金として計上すべき金額» (w : «第三十五条の�
 /-- 第三十五条の十: 指定受託機関は、事業年度末においてまだ経過していない供託委託契約があるときは、次の各号に掲げる
 金額のうちいずれか多い金額を、事業年度ごとに責任準備金として計上しなければならない。その事業年度について継続する
 義務で、特定の者に対して負うものではない。 -/
-@[provision "35_10/1", term "責任準備金の計上" paraphrase "責任準備金として計上しなければならない" en "recording of the liability reserve"]
+@[provision "35_10/1",
+  term "指定受託機関は、事業年度末においてまだ経過していない供託委託契約があるときは、次の各号に掲げる金額のうちいずれか多い金額を、事業年度ごとに責任準備金として計上しなければならない"
+  en "where there is a deposit entrustment contract not yet expired at the end of the business year, a designated trust institution must record, for each business year, whichever is the larger of the amounts listed in the following items as a liability reserve"]
 def «責任準備金の計上義務» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定受託機関» w.«to第十八条の三の事実» «指定受託機関» ∧

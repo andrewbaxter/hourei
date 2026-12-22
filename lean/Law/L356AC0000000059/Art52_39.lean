@@ -19,10 +19,11 @@ import Law.L356AC0000000059.Art59
 * 変更は実体である（第一項の変更 `«第五十二条の三十九第一項の変更»`、第二項の変更
   `«第五十二条の三十九第二項の変更»`）。その人の変更をすべて挙げる事実（`«第五十二条の三十九第一項の変更の一覧»`
   ・`«第五十二条の三十九第二項の変更の一覧»`）があり、変更した事項、変更の日、届け出た日などは変更の事実である。
-* 第一項は変更一件ごとに、変更した事項（第五十二条の三十七第一項第一号〜第六号の別）と変更があつた日を
+* 第一項は変更一件ごとに、変更した事項（第五十二条の三十七第一項第一号〜第六号の別。同条の列挙
+  `«第五十二条の三十七第一項各号に掲げる事項»`）と変更があつた日を
   問う。第二号（役員の氏名）は法人である銀行代理業者に限り（`«民法».«法人»`）、第五号（他に営む業務の
   種類）は他に業務を営む場合の事項であるので、その種類の変更（業務の追加・廃止を含む。）として問う。
-* 第一項の期間は変更があつた日から三十日（初日不算入）で、行政機関の休日に当たる末日は繰り下げる
+* 第一項の期間（「三十日」）は変更があつた日から（初日不算入）で、行政機関の休日に当たる末日は繰り下げる
   （`Deadline.withinRolled`）。行政機関の休日は誰の事実でもないので、規定の引数とする（旧符号化では事実の
   記録の一項目であつた。）。
 * 第一項の「内閣府令で定める場合」「内閣府令で定めるところにより」、第二項の「内閣府令で定めるところに
@@ -44,43 +45,24 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 事実 -/
 
-/-- 第一項: 変更した事項（第五十二条の三十七第一項各号に掲げる事項）の別。 -/
-@[provision "52_39/1"]
-inductive «第五十二条の三十九_変更した事項» where
-  /-- 第一号: 商号、名称又は氏名。 -/
-  | «第一号_商号名称又は氏名»
-  /-- 第二号: 法人であるときは、その役員の氏名。 -/
-  | «第二号_役員の氏名»
-  /-- 第三号: 銀行代理業を営む営業所又は事務所の名称及び所在地。 -/
-  | «第三号_営業所又は事務所の名称及び所在地»
-  /-- 第四号: 所属銀行の商号。 -/
-  | «第四号_所属銀行の商号»
-  /-- 第五号: 他に業務を営むときは、その業務の種類（業務の追加又は廃止を含む。）。 -/
-  | «第五号_他に営む業務の種類»
-  /-- 第六号: その他内閣府令で定める事項。 -/
-  | «第六号_内閣府令で定める事項»
-  /-- 第五十二条の三十七第一項各号に掲げる事項以外の事項。 -/
-  | «その他の事項»
-  deriving Repr, DecidableEq
-
 /-- 第一項: 第五十二条の三十七第一項各号に掲げる事項の一の変更。 -/
-@[provision "52_39/1", entity]
+@[provision "52_39/1", term "変更" en "change", entity]
 structure «第五十二条の三十九第一項の変更» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 第五十二条の三十七第二項第二号に掲げる書類（銀行代理業の業務の内容及び方法として内閣府令で定める
 ものを記載した書類）に定めた事項の一の変更。 -/
-@[provision "52_39/2", entity]
+@[provision "52_39/2", term "変更" en "change", entity]
 structure «第五十二条の三十九第二項の変更» where
   deriving Repr, DecidableEq
 
 /-- 本条の判断に必要な、銀行代理業者の変更と届出に関する事実。 -/
-@[provision "52_39/1", situation]
+@[provision "52_39", situation]
 structure «第五十二条の三十九の事実» extends «銀行代理業の事実», «民法».«人の事実», «権限の委任の事実» where
   /-- 第一項: その者の第五十二条の三十七第一項各号に掲げる事項の変更（すべてを挙げる。）。 -/
   «第五十二条の三十九第一項の変更の一覧» : Ref «民法».«人» → List (Ref «第五十二条の三十九第一項の変更»)
   /-- 第一項: 変更した事項。 -/
-  «第五十二条の三十九_変更した事項の別» : Ref «第五十二条の三十九第一項の変更» → «第五十二条の三十九_変更した事項»
+  «第五十二条の三十九_変更した事項の別» : Ref «第五十二条の三十九第一項の変更» → «第五十二条の三十七第一項各号に掲げる事項»
   /-- 第一項: 変更があつた日。 -/
   «第五十二条の三十九_変更があつた日» : Ref «第五十二条の三十九第一項の変更» → Date
   /-- 第一項: 内閣府令で定める場合（届出を要しない場合）に当たるか（委任事項）。 -/
@@ -97,32 +79,28 @@ structure «第五十二条の三十九の事実» extends «銀行代理業の�
   «第五十二条の三十九第二項_届け出た日» : Ref «第五十二条の三十九第二項の変更» → Option Date
   /-- 第二項: 届出が内閣府令で定めるところによるものか（委任事項）。 -/
   «第五十二条の三十九第二項_届出が内閣府令で定めるところによる» : Ref «第五十二条の三十九第二項の変更» → Bool
-attribute [provision "52_39/1", term "第五十二条の三十七第一項各号に掲げる事項の変更" paraphrase "第五十二条の三十七第一項各号に掲げる事項に変更があつた" en "changes in the matters listed in Article 52-37(1)"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項の変更の一覧»
-attribute [provision "52_39/1", term "変更があつた事項" paraphrase "第五十二条の三十七第一項各号に掲げる事項に変更があつた" en "matter that was changed"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更した事項の別»
-attribute [provision "52_39/1", term "変更があつた日" paraphrase "事項に変更があつたとき" en "date of the change"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更があつた日»
-attribute [provision "52_39/1", term "届け出た日" context "第一項" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項_届け出た日»
-attribute [provision "52_39/2", term "第五十二条の三十七第二項第二号に掲げる書類に定めた事項の変更" paraphrase "第五十二条の三十七第二項第二号に掲げる書類に定めた事項を変更しようとする" en "changes in the matters set out in the document under Article 52-37(2)(ii)"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第二項の変更の一覧»
-attribute [provision "52_39/2", term "変更しようとする日" paraphrase "第五十二条の三十七第二項第二号に掲げる書類に定めた事項を変更しようとするとき" en "date on which the change is to be made"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更しようとする日»
-attribute [provision "52_39/2", term "届け出た日" context "第二項" paraphrase "あらかじめ、その旨を内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第二項_届け出た日»
-
-/-- 第一項: 届出先（内閣総理大臣）の行政機関の休日（行政機関の休日に関する法律第一条）。誰の事実でもないので
-規定の引数とする。土曜日及び日曜日はこれと別に休日として扱う。 -/
-@[provision "52_39/1", term "行政機関の休日" paraphrase "その日から三十日以内に" en "holidays of administrative organs"]
-def «第五十二条の三十九_行政機関の休日» («行政機関の休日» : List Date) : List Date := «行政機関の休日»
+attribute [provision "52_39/1", term "変更" en "changes (that occurred in the matters listed in the items of Article 52-37, paragraph 1)"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項の変更の一覧»
+attribute [provision "52_39/1", term "第五十二条の三十七第一項各号に掲げる事項" en "which of the matters listed in the items of Article 52-37, paragraph 1 was changed"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更した事項の別»
+attribute [provision "52_39/1", term "変更があつた" en "date on which the change occurred"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更があつた日»
+attribute [provision "52_39/1", term "内閣府令で定める場合" en "falls under the cases specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項_内閣府令で定める場合に当たる»
+attribute [provision "52_39/1", term "その旨を内閣総理大臣に届け出" en "date of notifying the Prime Minister thereof"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項_届け出た日»
+attribute [provision "52_39/1", term "内閣府令で定めるところにより" en "the notification was made as specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第一項_届出が内閣府令で定めるところによる»
+attribute [provision "52_39/2", term "第五十二条の三十七第二項第二号に掲げる書類に定めた事項を変更しようとする" en "changes it intends to make to the matters set out in the document listed in Article 52-37, paragraph 2, item 2"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第二項の変更の一覧»
+attribute [provision "52_39/2", term "変更しようとする" en "date on which the change is intended to be made"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九_変更しようとする日»
+attribute [provision "52_39/2", term "その旨を内閣総理大臣に届け出" en "date of notifying the Prime Minister thereof"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第二項_届け出た日»
+attribute [provision "52_39/2", term "内閣府令で定めるところにより" en "the notification was made as specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の三十九の事実».«第五十二条の三十九第二項_届出が内閣府令で定めるところによる»
 
 /-! ## 権限 -/
 
 /-- 第一項: 変更の届出を受ける権限。 -/
-@[provision "52_39/1", term "届出" context "銀行代理業者の変更の届出"
-    paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of change by a bank agent"]
+@[provision "52_39/1", term "内閣総理大臣に届け出"
+    en "notify the Prime Minister (authority to receive the notification of change by a bank agent)"]
 def «第五十二条の三十九第一項の届出の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十九第一項の届出の受理"
 
 /-- 第二項: 業務の内容及び方法の変更の届出を受ける権限。 -/
-@[provision "52_39/2", term "届出" context "銀行代理業者の業務の内容及び方法の変更の届出"
-    paraphrase "あらかじめ、その旨を内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of change in business content and methods by a bank agent"]
+@[provision "52_39/2", term "内閣総理大臣に届け出"
+    en "notify the Prime Minister (authority to receive the notification of change in business content and methods by a bank agent)"]
 def «第五十二条の三十九第二項の届出の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十九第二項の届出の受理"
 
@@ -130,12 +108,12 @@ def «第五十二条の三十九第二項の届出の受理の権限» : Ref «
 
 /-- 第一項: 第五十二条の三十七第一項各号に掲げる事項に変更があつた（第二号の役員の氏名は、銀行代理業者が法人
 であるときに限る。）。 -/
-@[provision "52_39/1"]
+@[provision "52_39/1", term "第五十二条の三十七第一項各号に掲げる事項に変更があつた"
+    en "a change has occurred in a matter listed in the items of Article 52-37, paragraph 1"]
 def «第五十二条の三十九第一項_各号に掲げる事項の変更» (w : «第五十二条の三十九の事実»)
     («銀行代理業者» : Ref «民法».«人») (c : Ref «第五十二条の三十九第一項の変更») : Prop :=
   match w.«第五十二条の三十九_変更した事項の別» c with
   | .«第二号_役員の氏名» => «民法».«法人» (w.«人としての事実» «銀行代理業者»)
-  | .«その他の事項» => False
   | _ => True
 
 instance (w : «第五十二条の三十九の事実») (p : Ref «民法».«人») (c : Ref «第五十二条の三十九第一項の変更») :
@@ -143,7 +121,7 @@ instance (w : «第五十二条の三十九の事実») (p : Ref «民法».«�
   unfold «第五十二条の三十九第一項_各号に掲げる事項の変更»; split <;> infer_instance
 
 /-- 第一項: 内閣府令で定める場合（届出を要しない場合。委任事項）。 -/
-@[provision "52_39/1", term "内閣府令で定める場合" context "変更の届出を要しない" en "cases specified by Cabinet Office Order exempt from notification of change" status "delegated"]
+@[provision "52_39/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from notification of change" status "delegated"]
 def «第五十二条の三十九第一項の内閣府令で定める場合» (w : «第五十二条の三十九の事実»)
     (c : Ref «第五十二条の三十九第一項の変更») : Prop :=
   w.«第五十二条の三十九第一項_内閣府令で定める場合に当たる» c = true
@@ -153,7 +131,7 @@ instance (w : «第五十二条の三十九の事実») (c : Ref «第五十二�
   unfold «第五十二条の三十九第一項の内閣府令で定める場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる届出（委任事項）。 -/
-@[provision "52_39/1", term "内閣府令で定めるところにより" context "第一項" en "manner specified by Cabinet Office Order for notification of change" status "delegated"]
+@[provision "52_39/1", term "内閣府令で定めるところにより" en "manner specified by Cabinet Office Order for notification of change" status "delegated"]
 def «第五十二条の三十九第一項の内閣府令で定めるところによる» (w : «第五十二条の三十九の事実»)
     (c : Ref «第五十二条の三十九第一項の変更») : Prop :=
   w.«第五十二条の三十九第一項_届出が内閣府令で定めるところによる» c = true
@@ -163,13 +141,15 @@ instance (w : «第五十二条の三十九の事実») (c : Ref «第五十二�
   unfold «第五十二条の三十九第一項の内閣府令で定めるところによる»; infer_instance
 
 /-- 第一項: 届出の期間（変更があつた日から三十日）。 -/
-@[provision "52_39/1"]
+@[provision "52_39/1", term "三十日" en "thirty days"]
 def «第五十二条の三十九第一項の期間» : Period := .days 30
 
 /-- 第一項: 銀行代理業者は、第五十二条の三十七第一項各号に掲げる事項に変更があつたときは、内閣府令で定める
 場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければ
 ならない（末日が行政機関の休日に当たるときは翌開庁日まで。届出を受ける権限を行う行政機関に対して負う。）。 -/
-@[provision "52_39/1", term "変更の届出" context "銀行代理業者" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of change by a bank agent"]
+@[provision "52_39/1",
+  term "銀行代理業者は、第五十二条の三十七第一項各号に掲げる事項に変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない"
+  en "when a change occurs in a matter listed in the items of Article 52-37, paragraph 1, a bank agent must, except in cases specified by Cabinet Office Order, notify the Prime Minister thereof within thirty days from the day of the change, as specified by Cabinet Office Order"]
 def «第五十二条の三十九第一項の届出義務» («行政機関の休日» : List Date) (w : «第五十二条の三十九の事実»)
     («銀行代理業者» : Ref «民法».«人») (c : Ref «第五十二条の三十九第一項の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -181,7 +161,7 @@ def «第五十二条の三十九第一項の届出義務» («行政機関の�
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第五十二条の三十九第一項の届出の受理の権限» «銀行代理業者»)
            deadline := Deadline.withinRolled (w.«第五十二条の三十九_変更があつた日» c)
-             «第五十二条の三十九第一項の期間» («第五十二条の三十九_行政機関の休日» «行政機関の休日») }
+             «第五十二条の三十九第一項の期間» «行政機関の休日» }
   else none
 
 /-- 第一項: 届出義務を満たす（その者の各変更について、内閣府令で定めるところにより、期間内に届け出た。）。 -/
@@ -200,7 +180,7 @@ instance («行政機関の休日» : List Date) (w : «第五十二条の三十
 /-! ## 第二項 -/
 
 /-- 第二項: 内閣府令で定めるところによる届出（委任事項）。 -/
-@[provision "52_39/2", term "内閣府令で定めるところにより" context "第二項" en "manner specified by Cabinet Office Order for notification of change in business content and methods" status "delegated"]
+@[provision "52_39/2", term "内閣府令で定めるところにより" en "manner specified by Cabinet Office Order for notification of change in business content and methods" status "delegated"]
 def «第五十二条の三十九第二項の内閣府令で定めるところによる» (w : «第五十二条の三十九の事実»)
     (c : Ref «第五十二条の三十九第二項の変更») : Prop :=
   w.«第五十二条の三十九第二項_届出が内閣府令で定めるところによる» c = true
@@ -212,7 +192,9 @@ instance (w : «第五十二条の三十九の事実») (c : Ref «第五十二�
 /-- 第二項: 銀行代理業者は、第五十二条の三十七第二項第二号に掲げる書類に定めた事項を変更しようとするときは、
 内閣府令で定めるところにより、あらかじめ、その旨を内閣総理大臣に届け出なければならない（届出を受ける権限を
 行う行政機関に対して負う。）。 -/
-@[provision "52_39/2", term "業務の内容及び方法の変更の届出" context "銀行代理業者" paraphrase "あらかじめ、その旨を内閣総理大臣に届け出なければならない" en "notification by a bank agent of change in business content and methods"]
+@[provision "52_39/2",
+  term "銀行代理業者は、第五十二条の三十七第二項第二号に掲げる書類に定めた事項を変更しようとするときは、内閣府令で定めるところにより、あらかじめ、その旨を内閣総理大臣に届け出なければならない"
+  en "when a bank agent intends to change a matter set out in the document listed in Article 52-37, paragraph 2, item 2, it must notify the Prime Minister thereof in advance, as specified by Cabinet Office Order"]
 def «第五十二条の三十九第二項の届出義務» (w : «第五十二条の三十九の事実») («銀行代理業者» : Ref «民法».«人»)
     (c : Ref «第五十二条の三十九第二項の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧

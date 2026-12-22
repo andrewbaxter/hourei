@@ -128,14 +128,17 @@ inductive TermStatus where
 /-- A term record attached to a symbol: the Japanese term as it appears in the
 source, translations keyed by locale, and the term's status. `context`
 tells apart two terms with the same wording (「会員」 of different
-associations) and is shown with it; `paraphrase` is the wording in the cited
-text that `source` restates, when the text has no span saying it directly. `actor`
+associations) and is shown with it. `source` is a span of the cited text;
+wording that is not contiguous is several `spans` in text order, and `source`
+joins them with 「…」 for display;
+`paraphrase` is retired and rejected by the lint. `actor`
 names the grammatical subject of the term in the statute when that is not the
 entity a question asks the term of: 「登録を拒否した」 is asked of the applicant,
 but the 内閣総理大臣 refuses (`actor "内閣総理大臣"`), so the form asks
 「Aについて、内閣総理大臣が登録を拒否したか。」, never "did A refuse". -/
 structure Term where
   source : String
+  spans : List String := []
   translations : List (String × String) := []
   status : TermStatus := .defined
   context : Option String := none

@@ -39,7 +39,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第一条の二 -/
 
 /-- 第六号: 主たる営業所の所在地の国。 -/
-@[provision "1_2/1/6", entity]
+@[provision "1_2/1/6", term "国" en "country", entity]
 structure «国» where
   deriving Repr, DecidableEq
 
@@ -65,17 +65,19 @@ structure «特殊関係者の判定の事実» extends «持株会社の事実�
   «前各号に準ずるものとして内閣府令で定める者に該当する» :
     («外国銀行» : Ref «民法».«人») → («該当する者» : Ref «民法».«人») → Bool
 attribute [provision "1_2/1/1", term "外国の法令に準拠して外国において銀行業を営む" en "engages in banking business in a foreign country under foreign laws and regulations"] «銀行法施行令».«特殊関係者の判定の事実».«外国の法令に準拠して外国において営業を営む»
-attribute [provision "1_2/1/1", term "法第四条第五項に規定する銀行等に該当する" paraphrase "法第四条第五項に規定する銀行等" en "falls under a bank, etc. as provided in Article 4, paragraph 5 of the Act"] «銀行法施行令».«特殊関係者の判定の事実».«法第四条第五項に規定する銀行等に該当する»
-attribute [provision "1_2/1/1", term "保有している株式の数又は出資の額" paraphrase "数又は額の株式又は持分" en "number of shares or amount of equity held"] «銀行法施行令».«特殊関係者の判定の事実».«保有している株式の数又は出資の額»
-attribute [provision "1_2/1/1", term "株式等を保有している者" paraphrase "保有している者" en "persons holding the shares, etc."] «銀行法施行令».«特殊関係者の判定の事実».«株式等を保有している者»
-attribute [provision "1_2/1/6", term "主たる営業所の所在地の国" paraphrase "主たる営業所の所在地を同一の国とする" en "country where the principal business office is located"] «銀行法施行令».«特殊関係者の判定の事実».«主たる営業所の所在地の国»
+attribute [provision "1_2/1/1", term "法第四条第五項に規定する銀行等" en "a bank, etc. as provided in Article 4, paragraph 5 of the Act"] «銀行法施行令».«特殊関係者の判定の事実».«法第四条第五項に規定する銀行等に該当する»
+attribute [provision "1_2/1/1", term "数又は額" en "number or amount"] «銀行法施行令».«特殊関係者の判定の事実».«保有している株式の数又は出資の額»
+attribute [provision "1_2/1/1", term "株式又は持分（以下この条、第十一条及び第十四条の七において「株式等」という。）を保有している者" en "persons holding shares or equity interests (\"shares, etc.\")"] «銀行法施行令».«特殊関係者の判定の事実».«株式等を保有している者»
+attribute [provision "1_2/1/6", term "主たる営業所の所在地" en "location of the principal business office"] «銀行法施行令».«特殊関係者の判定の事実».«主たる営業所の所在地の国»
+attribute [provision "1_2/1/1", term "発行済株式の総数又は出資の総額" en "total number of issued shares or total amount of capital contributions"] «銀行法施行令».«特殊関係者の判定の事実».«発行済株式の総数又は出資の総額»
+attribute [provision "1_2/1/7", term "前各号に掲げる者のいずれかに準ずるものとして内閣府令で定める者" en "person specified by Cabinet Office Ordinance as equivalent to any of the preceding items"] «銀行法施行令».«特殊関係者の判定の事実».«前各号に準ずるものとして内閣府令で定める者に該当する»
 
 -- PLACEHOLDER 356AC0000000059:4/5 «法第四条第五項に規定する銀行等»
 -- Kept: Law.L356AC0000000059.Art4 imports this module (法4/3 calls «外国銀行と特殊の関係のある者»),
 -- so calling «銀行法».«銀行等» here would be an import cycle.
 /-- 法第四条第五項に規定する銀行等。同条の符号化（`«銀行法».«銀行等»`）は本条を import するので
 （循環）、入力とする。 -/
-@[provision "1_2/1/1"]
+@[provision "1_2/1/1", term "法第四条第五項に規定する銀行等" en "a bank, etc. as provided in Article 4, paragraph 5 of the Act"]
 def «法第四条第五項に規定する銀行等» (w : «特殊関係者の判定の事実») (p : Ref «民法».«人») : Prop :=
   w.«法第四条第五項に規定する銀行等に該当する» p = true
 
@@ -84,7 +86,7 @@ instance (w : «特殊関係者の判定の事実») (p : Ref «民法».«人»
 
 /-- 第一号: 「外国銀行」とは、外国の法令に準拠して外国において銀行業を営む者（法第四条第五項に規定する
 銀行等を除く。）をいう。 -/
-@[provision "1_2/1/1", term "外国銀行" en "foreign bank"]
+@[provision "1_2/1/1", term "外国の法令に準拠して外国において銀行業を営む者（法第四条第五項に規定する銀行等を除く。以下「外国銀行」という" en "a person engaged in banking business in a foreign country under foreign laws and regulations (excluding banks, etc. as provided in Article 4, paragraph 5 of the Act; hereinafter referred to as a \"foreign bank\")"]
 def «外国銀行» (w : «特殊関係者の判定の事実») (p : Ref «民法».«人») : Prop :=
   «銀行業» w.«to銀行の事実» p ∧ w.«外国の法令に準拠して外国において営業を営む» p = true ∧
   ¬ «法第四条第五項に規定する銀行等» w p
@@ -93,20 +95,20 @@ instance (w : «特殊関係者の判定の事実») (p : Ref «民法».«人»
   unfold «外国銀行»; infer_instance
 
 /-- 第一号: 「発行済株式等」とは、発行済株式の総数又は出資の総額をいう。 -/
-@[provision "1_2/1/1", term "発行済株式等" en "issued shares, etc."]
+@[provision "1_2/1/1", term "発行済株式の総数又は出資の総額（以下この条、第十一条及び第十四条の七において「発行済株式等」という" en "the total number of issued shares or the total amount of capital contributions (referred to as \"issued shares, etc.\" in this Article, Article 11 and Article 14-7)"]
 def «発行済株式等» (w : «特殊関係者の判定の事実») («発行者» : Ref «民法».«人») : Nat :=
   w.«発行済株式の総数又は出資の総額» «発行者»
 
 /-- 第一号: 保有している者が発行者について保有している株式等（株式又は持分）の数又は額。 -/
-@[provision "1_2/1/1"]
+@[provision "1_2/1/1", term "株式又は持分（以下この条、第十一条及び第十四条の七において「株式等」という。）" en "shares or equity interests (\"shares, etc.\")"]
 def «保有している株式等の数又は額» (w : «特殊関係者の判定の事実») («保有している者» «発行者» : Ref «民法».«人») :
     Nat :=
   ((w.«保有する出資» «保有している者»).filter (fun e =>
-    decide (w.«出資の発行者» e = «発行者» ∧ «株式等» (w.«株式又は持分の別» e)))).map
+    decide (w.«出資の発行者» e = «発行者» ∧ «株式等» w.«to持株会社の事実» e))).map
     w.«保有している株式の数又は出資の額» |>.sum
 
 /-- 第一号〜第六号: 数又は額 n が発行者の発行済株式等の百分の五十を超える。 -/
-@[provision "1_2/1/1"]
+@[provision "1_2/1/1", term "百分の五十を超える" en "exceeding fifty percent"]
 def «百分の五十を超える» (w : «特殊関係者の判定の事実») («発行者» : Ref «民法».«人») (n : Nat) : Prop :=
   «発行済株式等» w «発行者» < 2 * n
 
@@ -114,7 +116,7 @@ instance (w : «特殊関係者の判定の事実») (i : Ref «民法».«人»
   unfold «百分の五十を超える»; infer_instance
 
 /-- 保有している者が発行者の発行済株式等の百分の五十を超える株式等を保有している。 -/
-@[provision "1_2/1/1"]
+@[provision "1_2/1/1", term "発行済株式の総数又は出資の総額（以下この条、第十一条及び第十四条の七において「発行済株式等」という。）の百分の五十を超える数又は額の株式又は持分（以下この条、第十一条及び第十四条の七において「株式等」という。）を保有している者" en "a person holding shares, etc. exceeding fifty percent of the issued shares, etc."]
 def «過半の株式等を保有している» (w : «特殊関係者の判定の事実») («保有している者» «発行者» : Ref «民法».«人») :
     Prop :=
   «百分の五十を超える» w «発行者» («保有している株式等の数又は額» w «保有している者» «発行者»)
@@ -123,7 +125,7 @@ instance (w : «特殊関係者の判定の事実») (h i : Ref «民法».«人
   unfold «過半の株式等を保有している»; infer_instance
 
 /-- 第一号: 外国銀行の発行済株式等の百分の五十を超える数又は額の株式等を保有している者。 -/
-@[provision "1_2/1/1"]
+@[provision "1_2/1/1", term "外国の法令に準拠して外国において銀行業を営む者（法第四条第五項に規定する銀行等を除く。以下「外国銀行」という。）の発行済株式の総数又は出資の総額（以下この条、第十一条及び第十四条の七において「発行済株式等」という。）の百分の五十を超える数又は額の株式又は持分（以下この条、第十一条及び第十四条の七において「株式等」という。）を保有している者" en "a person holding shares, etc. exceeding fifty percent of the issued shares, etc. of a foreign bank"]
 def «第一条の二第一号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «銀行法施行令».«外国銀行» w «外国銀行» ∧ «過半の株式等を保有している» w «該当する者» «外国銀行»
@@ -133,7 +135,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 
 /-- 第二号: 前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者（前号に掲げる者は、
 その者が出資を保有する発行者のうちにある。）。 -/
-@[provision "1_2/1/2"]
+@[provision "1_2/1/2", term "前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者" en "a person holding shares, etc. exceeding fifty percent of the issued shares, etc. of a person listed in the preceding item"]
 def «第一条の二第二号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   ∃ z ∈ (w.«保有する出資» «該当する者»).map w.«出資の発行者»,
@@ -144,7 +146,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 
 /-- 第三号: 第一号に掲げる者により発行済株式等の百分の五十を超える株式等を保有されている法人（第一号に
 掲げる者は、外国銀行の株式等を保有している者のうちにある。）。 -/
-@[provision "1_2/1/3"]
+@[provision "1_2/1/3", term "第一号に掲げる者により発行済株式等の百分の五十を超える株式等を保有されている法人" en "a corporation whose shares, etc. exceeding fifty percent of its issued shares, etc. are held by a person listed in item 1"]
 def «第一条の二第三号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧
@@ -155,7 +157,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
   unfold «第一条の二第三号に掲げる者»; infer_instance
 
 /-- 第四号: 外国銀行により発行済株式等の百分の五十を超える株式等を保有されている法人。 -/
-@[provision "1_2/1/4"]
+@[provision "1_2/1/4", term "外国銀行により発行済株式等の百分の五十を超える株式等を保有されている法人" en "a corporation whose shares, etc. exceeding fifty percent of its issued shares, etc. are held by a foreign bank"]
 def «第一条の二第四号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧ «銀行法施行令».«外国銀行» w «外国銀行» ∧
@@ -166,7 +168,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 
 /-- 第五号: 前号に掲げる法人により発行済株式等の百分の五十を超える株式等を保有されている法人（前号に
 掲げる法人は、外国銀行が出資を保有する発行者のうちにある。）。 -/
-@[provision "1_2/1/5"]
+@[provision "1_2/1/5", term "前号に掲げる法人により発行済株式等の百分の五十を超える株式等を保有されている法人" en "a corporation whose shares, etc. exceeding fifty percent of its issued shares, etc. are held by a corporation listed in the preceding item"]
 def «第一条の二第五号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧
@@ -177,7 +179,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
   unfold «第一条の二第五号に掲げる者»; infer_instance
 
 /-- 第六号: 外国銀行の株式等を保有している者のうち、主たる営業所の所在地の国が c である者。 -/
-@[provision "1_2/1/6"]
+@[provision "1_2/1/6", term "主たる営業所の所在地を同一の国とする二以上の者" en "two or more persons whose principal business offices are located in the same country"]
 def «主たる営業所の所在地を同一の国とする株主等» (w : «特殊関係者の判定の事実») («外国銀行» : Ref «民法».«人»)
     (c : Ref «国») : List (Ref «民法».«人») :=
   (w.«株式等を保有している者» «外国銀行»).eraseDups.filter (fun z =>
@@ -185,7 +187,7 @@ def «主たる営業所の所在地を同一の国とする株主等» (w : «�
 
 /-- 第六号: 主たる営業所の所在地を同一の国とする二以上の者により合計して外国銀行の発行済株式等の
 百分の五十を超える株式等が保有されている場合における当該二以上の者のいずれかに該当する者。 -/
-@[provision "1_2/1/6"]
+@[provision "1_2/1/6", term "主たる営業所の所在地を同一の国とする二以上の者により合計して外国銀行の発行済株式等の百分の五十を超える株式等が保有されている場合における当該二以上の者のいずれかに該当する者" en "where two or more persons whose principal business offices are located in the same country together hold shares, etc. exceeding fifty percent of the issued shares, etc. of a foreign bank, a person falling under any of those two or more persons"]
 def «第一条の二第六号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «銀行法施行令».«外国銀行» w «外国銀行» ∧
@@ -212,11 +214,11 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
   unfold «第一条の二第七号に掲げる者»; infer_instance
 
 /-- 第一項括弧書: 銀行業の免許を申請した者の株式の全部又は一部を保有している。 -/
-@[provision "1_2/1"]
+@[provision "1_2/1", term "銀行業の免許を申請した者の株式の全部又は一部を保有している" en "holds all or part of the shares of the person who applied for a banking license"]
 def «免許を申請した者の株式を保有している» (w : «特殊関係者の判定の事実»)
     («銀行業の免許を申請した者» «該当する者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«保有する出資» «該当する者», w.«出資の発行者» e = «銀行業の免許を申請した者» ∧
-    w.«株式又は持分の別» e = .«株式» ∧ 0 < w.«保有している株式の数又は出資の額» e
+    w.«株式等である» e = true ∧ w.«株式又は持分の別» e = .«株式» ∧ 0 < w.«保有している株式の数又は出資の額» e
 
 instance (w : «特殊関係者の判定の事実») (a y : Ref «民法».«人») :
     Decidable («免許を申請した者の株式を保有している» w a y) := by
@@ -225,7 +227,7 @@ instance (w : «特殊関係者の判定の事実») (a y : Ref «民法».«人
 /-- 第一項: 法第四条第三項本文に規定する政令で定める特殊の関係のある者（外国銀行と特殊の関係の
 ある者）は、次に掲げる者（第三号から第五号までに掲げる者については、銀行業の免許を申請した者の
 株式の全部又は一部を保有している者に限る。）とする。 -/
-@[provision "1_2/1", term "政令で定める特殊の関係のある者" context "法第四条第三項本文" en "person in a special relationship with a foreign bank specified by Cabinet Order"]
+@[provision "1_2/1", term "法第四条第三項本文に規定する政令で定める特殊の関係のある者は、次に掲げる者（第三号から第五号までに掲げる者については、銀行業の免許を申請した者の株式の全部又は一部を保有している者に限る。）とする" en "persons in a special relationship specified by Cabinet Order under the main clause of Article 4(3) of the Act are the following persons (for persons in items 3 to 5, limited to those holding all or part of the shares of the person who applied for a banking license)"]
 def «外国銀行と特殊の関係のある者» (w : «特殊関係者の判定の事実»)
     («銀行業の免許を申請した者» «外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«外国銀行» w «外国銀行» ∧

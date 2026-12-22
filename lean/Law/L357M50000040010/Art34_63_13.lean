@@ -19,8 +19,9 @@ import Law.L357M50000040010.Art34_63_26
   法第五十二条の六十の十五の記録を値として持つていた。）。
 * 第一項の判定・第二項の事項は、法第五十二条の六十の十一の二つの委任事項
   （`«取扱業者の説明を要しない内閣府令で定める場合»`・`«第六号_内閣府令で定める事項を明らかにした»`）に答える
-  （`defines`）。参照符号化と同じく、同条の事実の二つの入力を本条の判定で置き換えた状況を作り、同条の義務の定義を
-  そのまま呼ぶ規定も置く（`«第三十四条の六十三の十三_本条による法第五十二条の六十の十一の事実»`）。
+  （`defines`）。同条の義務に本条の判定を当てはめる状況の組立ては本条の文言にないので、テストに置く。
+* 第二項第一号〜第三号・第八号は、明らかにした事項の一覧に事項があるかだけであり、事項（列挙型の構成子）の文言と
+  同じになるので、第二項の定義に直接書く。
 * 第一項第二号・第二項第五号・第六号の委託銀行は、その機会に行う行為（法第二条第十七項の `«電子決済等取扱行為»`）の
   委託をした者が法第二条の `«委託銀行»` であるもの（参照符号化は関係者における番号であつた。）。委託銀行が事項を
   明らかにしたか、委託銀行についての事項（権限の付与がある旨、権利の内容及び行使の手続）を明らかにしたかは、機会と
@@ -47,7 +48,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第二項各号（第五号・第六号・第九号イ・第十号を除く。）: 顧客に対し明らかにする事項。第五号・第六号は委託銀行
 ごと、第九号イは機関ごとに問う。 -/
-@[provision "34_63_13/2"]
+@[provision "34_63_13/2", term "次に掲げる事項" en "the following matters"]
 inductive «第三十四条の六十三の十三_顧客に明らかにする事項» where
   /-- 第一号: 登録番号。 -/
   | «登録番号»
@@ -64,10 +65,17 @@ inductive «第三十四条の六十三の十三_顧客に明らかにする事�
   /-- 第九号ロ: 苦情処理措置及び紛争解決措置の内容。 -/
   | «苦情処理措置及び紛争解決措置の内容»
   deriving Repr, DecidableEq
+attribute [provision "34_63_13/2/1", term "登録番号" en "registration number"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«登録番号»
+attribute [provision "34_63_13/2/2", term "取引の内容" en "details of the transactions relating to the acts listed in the items of Article 2(17) of the Act"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«取引の内容»
+attribute [provision "34_63_13/2/3", term "顧客が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法" en "the amount or maximum amount of fees, remuneration or expenses payable by the customer, or the method of calculating them"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«手数料報酬又は費用の金額若しくは上限額又は計算方法»
+attribute [provision "34_63_13/2/4", term "契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）" en "the contract period and the treatment of mid-term cancellation (including the method of calculating fees, remuneration or expenses)"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«契約期間及び中途解約時の取扱い»
+attribute [provision "34_63_13/2/7", term "当該金銭を委託銀行に交付するために要する時間" en "the time required to deliver the money to the entrusting bank"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«金銭を委託銀行に交付するために要する時間»
+attribute [provision "34_63_13/2/8", term "電子決済等取扱業に関し顧客の意思に反して権限を有しない者の指図が行われたことにより発生した顧客の損失の補償その他の対応に関する方針" en "the policy on compensation and other responses for customer losses caused by instructions from an unauthorized person against the customer's will in electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«権限を有しない者の指図による損失の補償等に関する方針»
+attribute [provision "34_63_13/2/9/2", term "当該電子決済等取扱業者の法第五十二条の六十の十五第一項第二号に定める苦情処理措置及び紛争解決措置の内容" en "the content of the provider's complaint handling and dispute resolution measures under Article 52-60-15(1)(ii) of the Act"] «銀行法施行規則».«第三十四条の六十三の十三_顧客に明らかにする事項».«苦情処理措置及び紛争解決措置の内容»
 
 /-- 第三十四条の六十三の十三の判断に必要な、電子決済等取扱業者が顧客に対して行う行為の機会とその説明、顧客の財産の
 預託、指定電子決済等取扱業務紛争解決機関に関する事実。 -/
-@[provision "34_63_13/1", situation]
+@[provision "34_63_13", situation]
 structure «第三十四条の六十三の十三の事実» extends «第三十四条の六十三の二十六の預託の事実»,
     «取扱業者の顧客への説明の事実», «第五十二条の六十の十五の事実» where
   /-- 第一項第一号・第二項第四号: その機会の顧客との間で継続的に法第二条第十七項各号に掲げる行為を行うか。 -/
@@ -102,18 +110,19 @@ structure «第三十四条の六十三の十三の事実» extends «第三十�
   «その他電子決済等取扱業に関し参考となると認められる事項を明らかにした» : Ref «顧客に対する取扱行為» → Bool
 attribute [provision "34_63_13/1/1", term "顧客との間で継続的に法第二条第十七項各号に掲げる行為を行う" en "conducts the acts listed in the items of Article 2(17) of the Act with the customer on a continuing basis"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«顧客との間で継続的に第二条第十七項各号に掲げる行為を行う»
 attribute [provision "34_63_13/1/1", term "直前に当該顧客との間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がない" en "has had no change in the matters listed in the items of Article 52-60-11(1) of the Act since the act was last conducted with the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«直前に当該顧客との間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がない»
-attribute [provision "34_63_13/1/2", term "顧客に対し同項各号に掲げる事項を明らかにした委託銀行" paraphrase "委託銀行が顧客に対し法第五十二条の六十の十一第一項の規定に準じて同項各号に掲げる事項を明らかにした" en "entrusting bank that disclosed the matters to the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«委託銀行が第五十二条の六十の十一第一項に準じて事項を顧客に明らかにした»
-attribute [provision "34_63_13/2/5", term "顧客から金銭その他の財産の預託を受け、又は顧客の金銭その他の財産を預託させる" paraphrase "顧客から金銭その他の財産の預託を受け、又は顧客の金銭その他の財産を預託させる" en "receives deposits of money or other property from the customer or has the customer's property deposited"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第三十四条の六十三の十三_顧客の財産の預託»
-attribute [provision "34_63_13/2", term "顧客に明らかにした事項" paraphrase "内閣府令で定める事項は、次に掲げる事項とする" en "matters disclosed to the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第三十四条の六十三の十三_顧客に明らかにした事項»
-attribute [provision "34_63_13/2/5", term "預託についての委託銀行からの権限の付与がある旨を明らかにした" paraphrase "その預託についての委託銀行からの権限の付与がある旨" en "disclosed that the entrusting bank has granted authority for the deposit"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«預託についての委託銀行からの権限の付与がある旨を明らかにした»
-attribute [provision "34_63_13/2/6", term "顧客が委託銀行に対して有する権利の内容及びその行使に係る手続を明らかにした" paraphrase "顧客が委託銀行に対して有する権利の内容及びその行使に係る手続" en "disclosed the customer's rights against the entrusting bank and the procedure for exercising them"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«顧客が委託銀行に対して有する権利の内容及び行使の手続を明らかにした»
-attribute [provision "34_63_13/2/9/1", term "手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称を明らかにした" paraphrase "当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称" en "disclosed the trade name or name of the designated dispute resolution organization that is the counterparty to the basic contract"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«手続実施基本契約の相手方である機関の商号又は名称を明らかにした»
+attribute [provision "34_63_13/1/2", term "委託銀行が顧客に対し法第五十二条の六十の十一第一項の規定に準じて同項各号に掲げる事項を明らかにした" en "the entrusting bank disclosed to the customer the matters listed in the items of Article 52-60-11(1) of the Act in accordance with that paragraph"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«委託銀行が第五十二条の六十の十一第一項に準じて事項を顧客に明らかにした»
+attribute [provision "34_63_13/2/5", term "顧客から金銭その他の財産の預託を受け、又は顧客の金銭その他の財産を預託させる" en "receives deposits of money or other property from the customer or has the customer's property deposited"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第三十四条の六十三の十三_顧客の財産の預託»
+attribute [provision "34_63_13/2", term "次に掲げる事項" en "the following matters disclosed to the customer"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«第三十四条の六十三の十三_顧客に明らかにした事項»
+attribute [provision "34_63_13/2/5", term "その預託についての委託銀行からの権限の付与がある旨" en "disclosed that the entrusting bank has granted authority for the deposit"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«預託についての委託銀行からの権限の付与がある旨を明らかにした»
+attribute [provision "34_63_13/2/6", term "顧客が委託銀行に対して有する権利の内容及びその行使に係る手続" en "disclosed the customer's rights against the entrusting bank and the procedure for exercising them"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«顧客が委託銀行に対して有する権利の内容及び行使の手続を明らかにした»
+attribute [provision "34_63_13/2/9/1", term "当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称" en "disclosed the trade name or name of the designated dispute resolution organization that is the counterparty to the basic contract"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«手続実施基本契約の相手方である機関の商号又は名称を明らかにした»
+attribute [provision "34_63_13/2/10", term "その他当該電子決済等取扱業者の営む電子決済等取扱業に関し参考となると認められる事項" en "disclosed other matters deemed to serve as a reference concerning the electronic payment handling services conducted by the provider"] «銀行法施行規則».«第三十四条の六十三の十三の事実».«その他電子決済等取扱業に関し参考となると認められる事項を明らかにした»
 
 /-! ## 第一項 説明を要しない場合 -/
 
 /-- 第一項第一号: 顧客との間で継続的に法第二条第十七項各号に掲げる行為を行う場合において、直前に当該顧客との
 間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がないとき。 -/
-@[provision "34_63_13/1/1"]
+@[provision "34_63_13/1/1", term "顧客との間で継続的に法第二条第十七項各号に掲げる行為を行う場合において、直前に当該顧客との間で当該行為を行つた時以後に法第五十二条の六十の十一第一項各号に掲げる事項に変更がないとき" en "where acts listed in Article 2(17) of the Act are conducted with the customer on a continuing basis and the matters listed in Article 52-60-11(1) have not changed since the last such act"]
 def «第三十四条の六十三の十三第一項第一号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第二条第十七項各号に掲げる行為を行う» w.«to取扱業者の顧客への説明の事実» «機会» ∧
@@ -125,40 +134,24 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
     Decidable («第三十四条の六十三の十三第一項第一号» w x) := by
   unfold «第三十四条の六十三の十三第一項第一号»; infer_instance
 
-/-- その機会に行う行為の委託をした者（委託銀行であるかは `«委託銀行»` で判断する。）。 -/
-@[provision "34_63_13/1/2"]
-def «第三十四条の六十三の十三_行為の委託をした者» (w : «第三十四条の六十三の十三の事実»)
-    («機会» : Ref «顧客に対する取扱行為») : Ref «民法».«人» :=
-  w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)
-
-/-- その機会に行う行為の委託をした者が委託銀行である。 -/
-@[provision "34_63_13/1/2"]
-def «第三十四条の六十三の十三_委託銀行がある» (w : «第三十四条の六十三の十三の事実»)
-    («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  «委託銀行» w.«to電子決済等取扱業の事実» (w.«顧客に対して行う取扱行為» «機会»)
-    («第三十四条の六十三の十三_行為の委託をした者» w «機会»)
-
-instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
-    Decidable («第三十四条の六十三の十三_委託銀行がある» w x) := by
-  unfold «第三十四条の六十三の十三_委託銀行がある»; infer_instance
-
 /-- 第一項第二号: 法第二条第十七項各号に掲げる行為に係る取引について委託銀行が顧客に対し法第五十二条の六十の
 十一第一項の規定に準じて同項各号に掲げる事項を明らかにしたとき。 -/
-@[provision "34_63_13/1/2"]
+@[provision "34_63_13/1/2", term "法第二条第十七項各号に掲げる行為に係る取引について委託銀行が顧客に対し法第五十二条の六十の十一第一項の規定に準じて同項各号に掲げる事項を明らかにしたとき" en "where the entrusting bank has disclosed to the customer the matters listed in Article 52-60-11(1) of the Act, in accordance with that paragraph, for the transaction relating to the acts listed in Article 2(17)"]
 def «第三十四条の六十三の十三第一項第二号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第二条第十七項各号に掲げる行為を行う» w.«to取扱業者の顧客への説明の事実» «機会» ∧
-  «第三十四条の六十三の十三_委託銀行がある» w «機会» ∧
+  «委託銀行» w.«to電子決済等取扱業の事実» (w.«顧客に対して行う取扱行為» «機会»)
+      (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) ∧
   w.«委託銀行が第五十二条の六十の十一第一項に準じて事項を顧客に明らかにした» «機会»
-    («第三十四条の六十三の十三_行為の委託をした者» w «機会») = true
+    (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) = true
 
 instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
     Decidable («第三十四条の六十三の十三第一項第二号» w x) := by
   unfold «第三十四条の六十三の十三第一項第二号»; infer_instance
 
 /-- 第一項: 法第五十二条の六十の十一第一項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
-@[provision "34_63_13/1", term "法第五十二条の六十の十一第一項に規定する内閣府令で定める場合"
-    en "cases specified by Cabinet Office Order under Article 52-60-11(1) of the Act",
+@[provision "34_63_13/1", term "法第五十二条の六十の十一第一項に規定する内閣府令で定める場合は、次に掲げる場合とする"
+    en "the cases specified by Cabinet Office Order under Article 52-60-11(1) of the Act are the following",
   defines «銀行法».«取扱業者の説明を要しない内閣府令で定める場合»]
 def «第三十四条の六十三の十三第一項_内閣府令で定める場合» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
@@ -170,18 +163,9 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
 
 /-! ## 第二項 明らかにすべき事項 -/
 
-/-- 第二項第一号: 登録番号を明らかにした。 -/
-@[provision "34_63_13/2/1"]
-def «第三十四条の六十三の十三第二項第一号» (w : «第三十四条の六十三の十三の事実»)
-    («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  .«登録番号» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会»
-
-instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
-    Decidable («第三十四条の六十三の十三第二項第一号» w x) := by
-  unfold «第三十四条の六十三の十三第二項第一号»; infer_instance
-
-/-- 第二項第二号: 法第二条第十七項各号に掲げる行為に係る取引の内容を明らかにした。 -/
-@[provision "34_63_13/2/2"]
+/-- 第二項第二号: 法第二条第十七項各号に掲げる行為に係る取引の内容（その機会に行う行為が同項各号に掲げる行為である
+ときに、その取引の内容を明らかにした。）。 -/
+@[provision "34_63_13/2/2", term "法第二条第十七項各号に掲げる行為に係る取引の内容" en "the details of the transactions pertaining to the acts listed in the items of Article 2(17) of the Act"]
 def «第三十四条の六十三の十三第二項第二号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第二条第十七項各号に掲げる行為を行う» w.«to取扱業者の顧客への説明の事実» «機会» →
@@ -191,20 +175,9 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
     Decidable («第三十四条の六十三の十三第二項第二号» w x) := by
   unfold «第三十四条の六十三の十三第二項第二号»; infer_instance
 
-/-- 第二項第三号: 顧客が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法を
-明らかにした。 -/
-@[provision "34_63_13/2/3"]
-def «第三十四条の六十三の十三第二項第三号» (w : «第三十四条の六十三の十三の事実»)
-    («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  .«手数料報酬又は費用の金額若しくは上限額又は計算方法» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会»
-
-instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
-    Decidable («第三十四条の六十三の十三第二項第三号» w x) := by
-  unfold «第三十四条の六十三の十三第二項第三号»; infer_instance
-
 /-- 第二項第四号: 顧客との間で継続的に法第二条第十七項第一号に掲げる行為を行う場合には、契約期間及びその中途
 での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）を明らかにした。 -/
-@[provision "34_63_13/2/4"]
+@[provision "34_63_13/2/4", term "顧客との間で継続的に法第二条第十七項第一号に掲げる行為を行う場合には、契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）" en "where acts listed in Article 2(17)(i) of the Act are conducted with the customer on a continuing basis, the contract period and the treatment of mid-term cancellation (including the method of calculating fees, remuneration or expenses)"]
 def «第三十四条の六十三の十三第二項第四号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
   (w.«顧客との間で継続的に第二条第十七項各号に掲げる行為を行う» «機会» = true ∧
@@ -217,15 +190,16 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
 
 /-- 第二項第五号: 電子決済等取扱業者の営む電子決済等取扱業に関して顧客から金銭その他の財産の預託を受け、又は
 顧客の金銭その他の財産を預託させるときは、その預託についての委託銀行からの権限の付与がある旨を明らかにした。 -/
-@[provision "34_63_13/2/5"]
+@[provision "34_63_13/2/5", term "電子決済等取扱業者の営む電子決済等取扱業に関して顧客から金銭その他の財産の預託を受け、又は顧客の金銭その他の財産を預託させるときは、その預託についての委託銀行からの権限の付与がある旨" en "when, in connection with its electronic payment handling services, the provider receives deposits of money or other property from the customer or has the customer's property deposited, the fact that the entrusting bank has granted authority for the deposit"]
 def «第三十四条の六十三の十三第二項第五号» (w : «第三十四条の六十三の十三の事実»)
     («電子決済等取扱業者» «顧客» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
   (∃ d ∈ w.«第三十四条の六十三の十三_顧客の財産の預託» «電子決済等取扱業者» «顧客»,
       «第三十四条の六十三の二十六の電子決済等取扱業に関する預託» w.«to第三十四条の六十三の二十六の預託の事実»
         «電子決済等取扱業者» d) →
-    «第三十四条の六十三の十三_委託銀行がある» w «機会» →
+    «委託銀行» w.«to電子決済等取扱業の事実» (w.«顧客に対して行う取扱行為» «機会»)
+      (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) →
       w.«預託についての委託銀行からの権限の付与がある旨を明らかにした» «機会»
-        («第三十四条の六十三の十三_行為の委託をした者» w «機会») = true
+        (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) = true
 
 instance (w : «第三十四条の六十三の十三の事実») (p c : Ref «民法».«人») (x : Ref «顧客に対する取扱行為») :
     Decidable («第三十四条の六十三の十三第二項第五号» w p c x) := by
@@ -233,12 +207,13 @@ instance (w : «第三十四条の六十三の十三の事実») (p c : Ref «�
 
 /-- 第二項第六号: 顧客が委託銀行に対して有する権利の内容及びその行使に係る手続を明らかにした（当該行為に係る
 委託銀行について）。 -/
-@[provision "34_63_13/2/6"]
+@[provision "34_63_13/2/6", term "顧客が委託銀行に対して有する権利の内容及びその行使に係る手続" en "the content of the customer's rights against the entrusting bank and the procedure for exercising them"]
 def «第三十四条の六十三の十三第二項第六号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  «第三十四条の六十三の十三_委託銀行がある» w «機会» →
+  «委託銀行» w.«to電子決済等取扱業の事実» (w.«顧客に対して行う取扱行為» «機会»)
+      (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) →
     w.«顧客が委託銀行に対して有する権利の内容及び行使の手続を明らかにした» «機会»
-      («第三十四条の六十三の十三_行為の委託をした者» w «機会») = true
+      (w.«委託をした者» (w.«顧客に対して行う取扱行為» «機会»)) = true
 
 instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
     Decidable («第三十四条の六十三の十三第二項第六号» w x) := by
@@ -246,7 +221,7 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
 
 /-- 第二項第七号: 第三十四条の六十三の二十六第四号に掲げる場合に該当するものとして顧客から金銭を受け入れる
 場合にあつては、当該金銭を委託銀行に交付するために要する時間を明らかにした。 -/
-@[provision "34_63_13/2/7"]
+@[provision "34_63_13/2/7", term "第三十四条の六十三の二十六第四号に掲げる場合に該当するものとして顧客から金銭を受け入れる場合にあつては、当該金銭を委託銀行に交付するために要する時間" en "where money is accepted from the customer as falling under Article 34-63-26(iv), the time required to deliver the money to the entrusting bank"]
 def «第三十四条の六十三の十三第二項第七号» (w : «第三十四条の六十三の十三の事実»)
     («電子決済等取扱業者» «顧客» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
   (∃ d ∈ w.«第三十四条の六十三の十三_顧客の財産の預託» «電子決済等取扱業者» «顧客»,
@@ -257,21 +232,10 @@ instance (w : «第三十四条の六十三の十三の事実») (p c : Ref «�
     Decidable («第三十四条の六十三の十三第二項第七号» w p c x) := by
   unfold «第三十四条の六十三の十三第二項第七号»; infer_instance
 
-/-- 第二項第八号: 電子決済等取扱業に関し顧客の意思に反して権限を有しない者の指図が行われたことにより発生した
-顧客の損失の補償その他の対応に関する方針を明らかにした。 -/
-@[provision "34_63_13/2/8"]
-def «第三十四条の六十三の十三第二項第八号» (w : «第三十四条の六十三の十三の事実»)
-    («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  .«権限を有しない者の指図による損失の補償等に関する方針» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会»
-
-instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧客に対する取扱行為») :
-    Decidable («第三十四条の六十三の十三第二項第八号» w x) := by
-  unfold «第三十四条の六十三の十三第二項第八号»; infer_instance
-
 /-- 第二項第九号イ: 指定電子決済等取扱業務紛争解決機関が存在する場合、当該電子決済等取扱業者が法第五十二条の
 六十の十五第一項第一号に定める手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である
 指定電子決済等取扱業務紛争解決機関の商号又は名称。 -/
-@[provision "34_63_13/2/9/1"]
+@[provision "34_63_13/2/9/1", term "指定電子決済等取扱業務紛争解決機関が存在する場合当該電子決済等取扱業者が法第五十二条の六十の十五第一項第一号に定める手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称" en "where a designated dispute resolution organization exists, the trade name or name of the designated organization that is the counterparty to the basic contract for implementation of procedures concluded by the provider under Article 52-60-15(1)(i) of the Act"]
 def «第三十四条の六十三の十三第二項第九号イ» (w : «第三十四条の六十三の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第五十二条の六十の十五第一項第一号に掲げる場合» w.«to第五十二条の六十の十五の事実» ∧
@@ -285,7 +249,7 @@ instance (w : «第三十四条の六十三の十三の事実») (p : Ref «民�
 
 /-- 第二項第九号ロ: 指定電子決済等取扱業務紛争解決機関が存在しない場合、当該電子決済等取扱業者の法第五十二条の
 六十の十五第一項第二号に定める苦情処理措置及び紛争解決措置の内容。 -/
-@[provision "34_63_13/2/9/2"]
+@[provision "34_63_13/2/9/2", term "指定電子決済等取扱業務紛争解決機関が存在しない場合当該電子決済等取扱業者の法第五十二条の六十の十五第一項第二号に定める苦情処理措置及び紛争解決措置の内容" en "where no designated dispute resolution organization exists, the content of the provider's complaint handling and dispute resolution measures under Article 52-60-15(1)(ii) of the Act"]
 def «第三十四条の六十三の十三第二項第九号ロ» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第五十二条の六十の十五第一項第二号に掲げる場合» w.«to第五十二条の六十の十五の事実» ∧
@@ -296,7 +260,7 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
   unfold «第三十四条の六十三の十三第二項第九号ロ»; infer_instance
 
 /-- 第二項第九号: 次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項を明らかにした。 -/
-@[provision "34_63_13/2/9"]
+@[provision "34_63_13/2/9", term "次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項" en "the matters specified in (a) or (b) according to the case listed there"]
 def «第三十四条の六十三の十三第二項第九号» (w : «第三十四条の六十三の十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
   «第三十四条の六十三の十三第二項第九号イ» w «電子決済等取扱業者» «機会» ∨
@@ -308,8 +272,8 @@ instance (w : «第三十四条の六十三の十三の事実») (p : Ref «民�
 
 /-- 第二項第十号: その他当該電子決済等取扱業者の営む電子決済等取扱業に関し参考となると認められる事項（判断を
 要する。）を明らかにした。 -/
-@[provision "34_63_13/2/10", term "電子決済等取扱業に関し参考となると認められる事項"
-    en "other matters deemed to serve as a reference concerning electronic payment handling services"
+@[provision "34_63_13/2/10", term "その他当該電子決済等取扱業者の営む電子決済等取扱業に関し参考となると認められる事項"
+    en "other matters deemed to serve as a reference concerning the electronic payment handling services conducted by the provider"
     status "open"]
 def «第三十四条の六十三の十三第二項第十号» (w : «第三十四条の六十三の十三の事実»)
     («機会» : Ref «顧客に対する取扱行為») : Prop :=
@@ -321,58 +285,24 @@ instance (w : «第三十四条の六十三の十三の事実») (x : Ref «顧�
 
 /-- 第二項: 法第五十二条の六十の十一第一項第六号に規定する内閣府令で定める事項は、次に掲げる事項とする（その
 すべてを明らかにした。）。 -/
-@[provision "34_63_13/2", term "法第五十二条の六十の十一第一項第六号に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order under Article 52-60-11(1)(vi) of the Act",
+@[provision "34_63_13/2", term "法第五十二条の六十の十一第一項第六号に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Order under Article 52-60-11(1)(vi) of the Act are the following",
   defines «銀行法».«第六号_内閣府令で定める事項を明らかにした»]
 def «第三十四条の六十三の十三第二項_内閣府令で定める事項を明らかにした» (w : «第三十四条の六十三の十三の事実»)
     («電子決済等取扱業者» «顧客» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  «第三十四条の六十三の十三第二項第一号» w «機会» ∧ «第三十四条の六十三の十三第二項第二号» w «機会» ∧
-  «第三十四条の六十三の十三第二項第三号» w «機会» ∧ «第三十四条の六十三の十三第二項第四号» w «機会» ∧
+  .«登録番号» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会» ∧
+  «第三十四条の六十三の十三第二項第二号» w «機会» ∧
+  .«手数料報酬又は費用の金額若しくは上限額又は計算方法» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会» ∧
+  «第三十四条の六十三の十三第二項第四号» w «機会» ∧
   «第三十四条の六十三の十三第二項第五号» w «電子決済等取扱業者» «顧客» «機会» ∧
   «第三十四条の六十三の十三第二項第六号» w «機会» ∧
   «第三十四条の六十三の十三第二項第七号» w «電子決済等取扱業者» «顧客» «機会» ∧
-  «第三十四条の六十三の十三第二項第八号» w «機会» ∧
+  .«権限を有しない者の指図による損失の補償等に関する方針» ∈ w.«第三十四条の六十三の十三_顧客に明らかにした事項» «機会» ∧
   «第三十四条の六十三の十三第二項第九号» w «電子決済等取扱業者» «機会» ∧
   «第三十四条の六十三の十三第二項第十号» w «機会»
 
 instance (w : «第三十四条の六十三の十三の事実») (p c : Ref «民法».«人») (x : Ref «顧客に対する取扱行為») :
     Decidable («第三十四条の六十三の十三第二項_内閣府令で定める事項を明らかにした» w p c x) := by
   unfold «第三十四条の六十三の十三第二項_内閣府令で定める事項を明らかにした»; infer_instance
-
-/-! ## 法第五十二条の六十の十一第一項の義務（本条による） -/
-
-/-- 法第五十二条の六十の十一第一項の事実のうち、二つの委任事項の入力を本条の判定（第一項の場合、第二項の事項）
-に置き換えたもの（電子決済等取扱業者とその顧客について）。 -/
-@[provision "34_63_13/1"]
-def «第三十四条の六十三の十三_本条による法第五十二条の六十の十一の事実» (w : «第三十四条の六十三の十三の事実»)
-    («電子決済等取扱業者» «顧客» : Ref «民法».«人») : «取扱業者の顧客への説明の事実» :=
-  { w.«to取扱業者の顧客への説明の事実» with
-    «説明を要しない場合として内閣府令で定める場合に該当する» := fun y =>
-      decide («第三十四条の六十三の十三第一項_内閣府令で定める場合» w y)
-    «内閣府令で定める事項を顧客に明らかにした» := fun y =>
-      decide («第三十四条の六十三の十三第二項_内閣府令で定める事項を明らかにした» w «電子決済等取扱業者» «顧客» y) }
-
-/-- 第一項・第二項: 本条により法第五十二条の六十の十一第一項の説明義務が生じる（第一項の場合を除き、行為を行う
-日まで）。 -/
-@[provision "34_63_13/1"]
-def «第三十四条の六十三の十三_法第五十二条の六十の十一第一項の説明義務» (w : «第三十四条の六十三の十三の事実»)
-    («電子決済等取扱業者» «顧客» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «取扱業者の顧客に対する説明義務»
-    («第三十四条の六十三の十三_本条による法第五十二条の六十の十一の事実» w «電子決済等取扱業者» «顧客»)
-    «電子決済等取扱業者» «顧客» «機会»
-
-/-- 第二項: 本条により法第五十二条の六十の十一第一項の説明義務が果たされている（同項第一号〜第五号の事項と本条
-第二項の事項のすべてを行為を行う日までに明らかにした。）。 -/
-@[provision "34_63_13/2"]
-def «第三十四条の六十三の十三_法第五十二条の六十の十一第一項の説明義務を満たす» (w : «第三十四条の六十三の十三の事実»)
-    («電子決済等取扱業者» «顧客» : Ref «民法».«人») («機会» : Ref «顧客に対する取扱行為») : Prop :=
-  «取扱業者の顧客に対する説明義務を満たす»
-    («第三十四条の六十三の十三_本条による法第五十二条の六十の十一の事実» w «電子決済等取扱業者» «顧客»)
-    «電子決済等取扱業者» «顧客» «機会»
-
-instance (w : «第三十四条の六十三の十三の事実») (p c : Ref «民法».«人») (x : Ref «顧客に対する取扱行為») :
-    Decidable («第三十四条の六十三の十三_法第五十二条の六十の十一第一項の説明義務を満たす» w p c x) := by
-  unfold «第三十四条の六十三の十三_法第五十二条の六十の十一第一項の説明義務を満たす»; infer_instance
 
 end «銀行法施行規則»

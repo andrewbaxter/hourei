@@ -45,7 +45,7 @@ structure «第三十四条の六十三の十八の事実» extends «第十三�
 /-- 第一項: その取り扱う個人である電子決済等取扱業の顧客に関する特別の非公開情報（人種、信条、門地、本籍地、
 保健医療又は犯罪経歴についての情報その他の特別の情報で、その業務上知り得た公表されていないもの）を取り扱う。
 定義は第十三条の六の七と同文。 -/
-@[provision "34_63_18/1"]
+@[provision "34_63_18/1", term "その取り扱う個人である電子決済等取扱業の顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱う" en "handles special non-public information (race, creed, family origin, registered domicile, health care or criminal record, etc.) on individual customers of electronic payment handling services"]
 def «第三十四条の六十三の十八_特別の非公開情報を取り扱う» (w : «第三十四条の六十三の十八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «電子決済等取扱業者»,
@@ -57,7 +57,7 @@ instance (w : «第三十四条の六十三の十八の事実») (p : Ref «民�
 
 /-- 第一項: 特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを
 確保するための措置（必要と認められる目的か、確保するに足りるかは判断を要する。）を講じている。 -/
-@[provision "34_63_18/1", term "特別の非公開情報を目的外に利用しないことを確保するための措置" context "電子決済等取扱業者" paraphrase "必要と認められる目的以外の目的のために利用しないことを確保するための措置" en "measures ensuring special non-public information is not used for other purposes" status "open"]
+@[provision "34_63_18/1", term "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じ" en "takes measures to ensure the information is not used for purposes other than ensuring proper business operation and other purposes deemed necessary" status "open"]
 def «第三十四条の六十三の十八_目的外利用をしないことを確保するための措置を講じている»
     (w : «第三十四条の六十三の十八の事実») («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» «電子決済等取扱業者» = true
@@ -68,7 +68,7 @@ instance (w : «第三十四条の六十三の十八の事実») (p : Ref «民�
 
 /-- 第一項: 電子決済等取扱業者は、特別の非公開情報を取り扱うときは、目的外に利用しないことを確保するための措置を
 講じなければならない（期限の定めがないので継続的な義務。業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_63_18/1", term "特別の非公開情報の取扱いに係る措置義務" context "電子決済等取扱業者" paraphrase "特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱うときは" en "duty to take measures on handling special non-public information"]
+@[provision "34_63_18/1", term "電子決済等取扱業者は、その取り扱う個人である電子決済等取扱業の顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱うときは、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "an electronic payment handling service provider handling special non-public information on individual customers must take measures to ensure it is not used for purposes other than those deemed necessary"]
 def «第三十四条の六十三の十八の措置義務» (w : «第三十四条の六十三の十八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧

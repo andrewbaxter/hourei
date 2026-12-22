@@ -38,25 +38,18 @@ structure «第三十五条の二の七の事実» extends «少額包括信用�
   定める事項を経済産業大臣に報告しているか（時期・事項は委任事項）。 -/
   «第三十五条の二の七_府令で定めるところにより定期的に報告している» : Ref «民法».«人» → Bool
 
+attribute [provision "35_2_7/1", term "報告" en "report (made as specified by METI Order, periodically)" status "delegated"] «割賦販売法».«第三十五条の二の七».«第三十五条の二の七の事実».«第三十五条の二の七_府令で定めるところにより定期的に報告している»
+
 /-- 第一項: 利用者支払可能見込額の算定の実績等の定期的な報告を受ける経済産業大臣の権限。 -/
-@[provision "35_2_7/1", term "定期的な報告を受ける権限" context "登録少額包括信用購入あつせん業者" paraphrase "経済産業大臣に報告しなければならない"
-    en "authority to receive periodic reports from registered small-amount comprehensive credit purchase intermediaries"]
+@[provision "35_2_7/1", term "経済産業大臣に報告"
+    en "report to the Minister of Economy, Trade and Industry (authority to receive the report)"]
 def «第一項の報告の受理の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の二の七の報告の受理"
-
-/-- 第一項: 経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める
-事項を報告する（時期・事項は委任事項）。 -/
-@[provision "35_2_7/1", term "利用者支払可能見込額の算定の実績その他経済産業省令で定める事項の定期的な報告" context "登録少額包括信用購入あつせん業者" paraphrase "定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告し" en "periodic report on calculation results and other matters specified by METI Order" status "delegated"]
-def «府令で定める定期的な報告» (w : «第三十五条の二の七の事実»)
-    («登録少額包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
-  w.«第三十五条の二の七_府令で定めるところにより定期的に報告している» «登録少額包括信用購入あつせん業者» = true
-
-instance (w : «第三十五条の二の七の事実») (p : Ref «民法».«人») : Decidable («府令で定める定期的な報告» w p) := by
-  unfold «府令で定める定期的な報告»; infer_instance
 
 /-- 第一項: 登録少額包括信用購入あつせん業者は、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額
 の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない（報告を受ける権限を行使する
 行政機関に対して。登録少額包括信用購入あつせん業者である間の継続的な義務）。 -/
-@[provision "35_2_7/1", term "経済産業大臣への定期報告" context "登録少額包括信用購入あつせん業者" paraphrase "定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない" en "periodic report to the Minister"]
+@[provision "35_2_7/1", term "登録少額包括信用購入あつせん業者は、経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済産業省令で定める事項を経済産業大臣に報告しなければならない"
+    en "a registered small-amount comprehensive credit purchase intermediary must report periodically to the Minister, as specified by METI Order, the results of calculating the user's estimated payable amount and other matters specified by METI Order"]
 def «第一項の報告義務» (w : «第三十五条の二の七の事実»)
     («登録少額包括信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -68,12 +61,13 @@ def «第一項の報告義務» (w : «第三十五条の二の七の事実»)
            deadline := .continuing }
   else none
 
-/-- 第一項の義務を満たす。 -/
+/-- 第一項の義務を満たす: 経済産業省令で定めるところにより、定期的に、利用者支払可能見込額の算定の実績その他経済
+産業省令で定める事項を経済産業大臣に報告している（時期・事項は委任事項）。 -/
 @[provision "35_2_7/1"]
 def «第一項の報告義務を満たす» (w : «第三十五条の二の七の事実»)
     («登録少額包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第一項の報告義務» w «登録少額包括信用購入あつせん業者»).toList,
-    «府令で定める定期的な報告» w «登録少額包括信用購入あつせん業者»
+    w.«第三十五条の二の七_府令で定めるところにより定期的に報告している» «登録少額包括信用購入あつせん業者» = true
 
 instance (w : «第三十五条の二の七の事実») (p : Ref «民法».«人») :
     Decidable («第一項の報告義務を満たす» w p) := by

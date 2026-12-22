@@ -38,12 +38,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 銀行代理業者が他の銀行代理業者に銀行代理業を再委託した一件。 -/
-@[provision "52_58/2", entity]
+@[provision "52_58/2", term "銀行代理業を再委託" en "re-entrusting of bank agency services", entity]
 structure «銀行代理業の再委託» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の五十八の判断に必要な、銀行代理業の再委託と措置に関する事実。 -/
-@[provision "52_58/1", situation]
+@[provision "52_58", situation]
 structure «第五十二条の五十八の事実» extends «銀行代理業の事実» where
   /-- 第二項: その者が当事者である（再委託をし、又は再委託を受けた）銀行代理業の再委託（すべてを挙げる。）。 -/
   «当事者である銀行代理業の再委託» : Ref «民法».«人» → List (Ref «銀行代理業の再委託»)
@@ -56,8 +56,10 @@ structure «第五十二条の五十八の事実» extends «銀行代理業の�
   に委任）。 -/
   «内閣府令で定めるところにより銀行代理業の健全かつ適切な運営を確保するための措置を講じている» :
     («措置を講ずる者» : Ref «民法».«人») → («銀行代理業者» : Ref «民法».«人») → Bool
+attribute [provision "52_58/2", term "銀行代理業を再委託" en "re-entrusting of bank agency services (those to which the person is a party)"] «銀行法».«第五十二条の五十八の事実».«当事者である銀行代理業の再委託»
 attribute [provision "52_58/2", term "銀行代理業再委託者" en "bank agency re-entrustor"] «銀行法».«第五十二条の五十八の事実».«銀行代理業を再委託した銀行代理業者»
 attribute [provision "52_58/2", term "銀行代理業再受託者" en "bank agency re-entrustee"] «銀行法».«第五十二条の五十八の事実».«銀行代理業の再委託を受けた銀行代理業者»
+attribute [provision "52_58/1", term "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置" en "measures to ensure sound and appropriate operation, including guidance on bank agency services"] «銀行法».«第五十二条の五十八の事実».«内閣府令で定めるところにより銀行代理業の健全かつ適切な運営を確保するための措置を講じている»
 
 /-- 第一項・第二項: 内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な
 運営を確保するための措置を講じている（措置の内容は内閣府令で定める。）。 -/
@@ -79,7 +81,8 @@ instance (w : «第五十二条の五十八の事実») (r p : Ref «民法».«
 銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない。
 所属銀行がその銀行代理業者の所属銀行であるとき、期限のない継続的な義務が生ずる（特定の者に対して負う
 ものではない。）。 -/
-@[provision "52_58/1", term "所属銀行の銀行代理業者に対する指導等の義務" paraphrase "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "principal bank's duty to guide its bank agents"]
+@[provision "52_58/1", term "所属銀行は、銀行代理業者が営む銀行代理業に関し、内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない"
+    en "a principal bank must, in relation to the bank agency services carried on by a bank agent, take measures to ensure sound and appropriate operation, including guidance on bank agency services, as specified by Cabinet Office Order"]
 def «第五十二条の五十八第一項_所属銀行の措置義務» (w : «第五十二条の五十八の事実»)
     («所属銀行» «銀行代理業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«所属銀行» w.«to銀行代理業の事実» «銀行代理業者» «所属銀行» then
@@ -87,7 +90,8 @@ def «第五十二条の五十八第一項_所属銀行の措置義務» (w : «
   else none
 
 /-- 第一項: 所属銀行が、銀行代理業者の営む銀行代理業に関する措置義務を果たしている。 -/
-@[provision "52_58/1"]
+@[provision "52_58/1", term "内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じ"
+    en "takes, as specified by Cabinet Office Order, measures to ensure sound and appropriate operation, including guidance on bank agency services"]
 def «第五十二条の五十八第一項_所属銀行の措置義務を果たしている» (w : «第五十二条の五十八の事実»)
     («所属銀行» «銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の五十八第一項_所属銀行の措置義務» w «所属銀行» «銀行代理業者»).toList,
@@ -101,7 +105,8 @@ instance (w : «第五十二条の五十八の事実») (b p : Ref «民法».«
 
 /-- 第二項: 銀行代理業者（再委託をする者）が銀行代理業者（再委託を受ける者）に銀行代理業を再委託し、後者が
 その再委託を受けて銀行代理業を営んでいる。 -/
-@[provision "52_58/2"]
+@[provision "52_58/2", term "銀行代理業再委託者の再委託を受けて銀行代理業を営む"
+    en "carries on bank agency services upon re-entrustment by a bank agency re-entrustor"]
 def «第五十二条の五十八_銀行代理業を再委託している» (w : «第五十二条の五十八の事実»)
     («再委託をする者» «再委託を受ける者» : Ref «民法».«人») : Prop :=
   «銀行代理業者» w.«to銀行代理業の事実» «再委託をする者» ∧
@@ -116,7 +121,8 @@ instance (w : «第五十二条の五十八の事実») (r p : Ref «民法».«
   unfold «第五十二条の五十八_銀行代理業を再委託している»; infer_instance
 
 /-- 第二項: 「銀行代理業再委託者」とは、銀行代理業を再委託する銀行代理業者をいう。 -/
-@[provision "52_58/2", term "銀行代理業再委託者" en "bank agency re-entrustor"]
+@[provision "52_58/2", term "銀行代理業再委託者（銀行代理業を再委託する銀行代理業者をいう。以下同じ。）"
+    en "bank agency re-entrustor (meaning a bank agent that re-entrusts bank agency services; the same applies hereinafter)"]
 def «銀行代理業再委託者» (w : «第五十二条の五十八の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«当事者である銀行代理業の再委託» «銀行代理業者»,
     w.«銀行代理業を再委託した銀行代理業者» e = «銀行代理業者» ∧
@@ -127,7 +133,8 @@ instance (w : «第五十二条の五十八の事実») (r : Ref «民法».«�
 
 /-- 第二項: 「銀行代理業再受託者」とは、銀行代理業再委託者の再委託を受けて銀行代理業を営む銀行代理業者を
 いう。 -/
-@[provision "52_58/2", term "銀行代理業再受託者" en "bank agency re-entrustee"]
+@[provision "52_58/2", term "銀行代理業再受託者（銀行代理業再委託者の再委託を受けて銀行代理業を営む銀行代理業者をいう。以下同じ。）"
+    en "bank agency re-entrustee (meaning a bank agent that carries on bank agency services upon re-entrustment by a bank agency re-entrustor; the same applies hereinafter)"]
 def «銀行代理業再受託者» (w : «第五十二条の五十八の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«当事者である銀行代理業の再委託» «銀行代理業者»,
     w.«銀行代理業の再委託を受けた銀行代理業者» e = «銀行代理業者» ∧
@@ -140,7 +147,8 @@ instance (w : «第五十二条の五十八の事実») (p : Ref «民法».«�
 /-- 第二項: 銀行代理業再委託者は、その再委託を受けた銀行代理業再受託者が営む銀行代理業に関し、
 内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための
 措置を講じなければならない。期限のない継続的な義務である（特定の者に対して負うものではない。）。 -/
-@[provision "52_58/2", term "銀行代理業再委託者の銀行代理業再受託者に対する指導等の義務" paraphrase "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "re-entrustor's duty to guide its re-entrustees"]
+@[provision "52_58/2", term "銀行代理業再委託者（銀行代理業を再委託する銀行代理業者をいう。以下同じ。）は、銀行代理業再受託者（銀行代理業再委託者の再委託を受けて銀行代理業を営む銀行代理業者をいう。以下同じ。）が営む銀行代理業に関し、内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じなければならない"
+    en "a bank agency re-entrustor must, in relation to the bank agency services carried on by a bank agency re-entrustee, take measures to ensure sound and appropriate operation, including guidance on bank agency services, as specified by Cabinet Office Order"]
 def «第五十二条の五十八第二項_銀行代理業再委託者の措置義務» (w : «第五十二条の五十八の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -150,7 +158,8 @@ def «第五十二条の五十八第二項_銀行代理業再委託者の措置�
   else none
 
 /-- 第二項: 銀行代理業再委託者が、銀行代理業再受託者の営む銀行代理業に関する措置義務を果たしている。 -/
-@[provision "52_58/2"]
+@[provision "52_58/2", term "内閣府令で定めるところにより、銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置を講じ"
+    en "takes, as specified by Cabinet Office Order, measures to ensure sound and appropriate operation, including guidance on bank agency services"]
 def «第五十二条の五十八第二項_銀行代理業再委託者の措置義務を果たしている» (w : «第五十二条の五十八の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の五十八第二項_銀行代理業再委託者の措置義務» w «銀行代理業再委託者» «銀行代理業再受託者»).toList,

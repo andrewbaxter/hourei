@@ -61,15 +61,16 @@ structure «第十二条の二第一項の事実» extends «第十三条の四�
   情報の提供を行つているか（提供の方法・内容は委任事項）。 -/
   «内閣府令で定めるところにより預金等に係る契約の内容その他の情報の提供を行つている» :
     Ref «受け入れる金銭» → Bool
+attribute [provision "12_2/1", term "内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供" en "provision of information on deposit contracts as specified by Cabinet Office Ordinance"] «銀行法».«第十二条の二第一項の事実».«内閣府令で定めるところにより預金等に係る契約の内容その他の情報の提供を行つている»
 
 /-- 第二項・第三項: 銀行がその業務を第三者に委託する一の委託（二以上の会社が共同してするものを含む。）。 -/
-@[provision "12_2/2", entity]
+@[provision "12_2/2", term "委託" en "outsourcing", entity]
 structure «第十二条の二の業務の委託» where
   deriving Repr, DecidableEq
 
 /-- 第二項・第三項の判断に必要な、銀行の措置と業務の委託に関する事実。 -/
-@[provision "12_2/2", situation]
-structure «第十二条の二の事実» extends «第十二条の二第一項の事実», «銀行持株会社の業務の事実» where
+@[provision "12_2", situation]
+structure «第十二条の二の事実» extends «第十二条の二第一項の事実», «第五十二条の二十一の事実» where
   /-- 第二項: その者が、内閣府令で定めるところにより、その業務に係る重要な事項の顧客への説明のための措置を
   講じているか。 -/
   «銀行が業務に係る重要な事項の顧客への説明のための措置を講じている» : Ref «民法».«人» → Bool
@@ -94,14 +95,19 @@ structure «第十二条の二の事実» extends «第十二条の二第一項�
   確保するための措置を講ずるか（措置の内容は委任事項）。 -/
   «銀行持株会社が内閣府令で定めるところにより委託業務の的確な遂行を確保するための措置を講ずる» :
     («銀行持株会社» : Ref «民法».«人») → («委託» : Ref «第十二条の二の業務の委託») → Bool
-attribute [provision "12_2/2", term "その業務の第三者への委託" paraphrase "その業務を第三者に委託する場合" en "outsourcing of its business to a third party"] «銀行法».«第十二条の二の事実».«第十二条の二_その業務の委託»
-attribute [provision "12_2/3/1", term "委託を受ける会社" paraphrase "当該銀行持株会社グループに属する他の会社" en "company to which the business is outsourced"] «銀行法».«第十二条の二の事実».«第十二条の二_委託を受ける者»
+attribute [provision "12_2/2", term "その業務を第三者に委託する" en "outsources its business to a third party"] «銀行法».«第十二条の二の事実».«第十二条の二_その業務の委託»
+attribute [provision "12_2/2", term "第三者に委託する" en "outsourcing to a third party (the outsourcee)"] «銀行法».«第十二条の二の事実».«第十二条の二_委託を受ける者»
 attribute [provision "12_2/3/1", term "当該二以上の会社に共通する業務を委託する" en "outsources business common to the two or more companies"] «銀行法».«第十二条の二の事実».«委託する業務が当該二以上の会社に共通する業務である»
+attribute [provision "12_2/2", term "業務に係る重要な事項の顧客への説明" en "explanation of important matters concerning its business to customers"] «銀行法».«第十二条の二の事実».«銀行が業務に係る重要な事項の顧客への説明のための措置を講じている»
+attribute [provision "12_2/2", term "その業務に関して取得した顧客に関する情報の適正な取扱い" en "proper handling of customer information acquired in its business"] «銀行法».«第十二条の二の事実».«銀行が業務に関して取得した顧客に関する情報の適正な取扱いのための措置を講じている»
+attribute [provision "12_2/2", term "健全かつ適切な運営を確保するための措置" en "measures to ensure sound and appropriate operation"] «銀行法».«第十二条の二の事実».«銀行がその他の健全かつ適切な運営を確保するための措置を講じている»
+attribute [provision "12_2/2", term "その業務を第三者に委託する場合における当該業務の的確な遂行" en "proper performance of the business where it outsources its business to a third party"] «銀行法».«第十二条の二の事実».«銀行が委託業務の的確な遂行を確保するための措置を講じている»
+attribute [provision "12_2/3/1", term "内閣府令で定めるところにより、当該業務の的確な遂行を確保するための措置を講ずる" en "takes measures under Cabinet Office Ordinance to ensure proper performance of the outsourced business"] «銀行法».«第十二条の二の事実».«銀行持株会社が内閣府令で定めるところにより委託業務の的確な遂行を確保するための措置を講ずる»
 
 /-! ## 第一項 情報の提供 -/
 
 /-- 第一項: 「預金等」とは、預金又は定期積金等をいう。 -/
-@[provision "12_2/1", term "預金等" en "deposits, etc."]
+@[provision "12_2/1", term "預金又は定期積金等（以下この項において「預金等」という" en "deposits or installment savings, etc. (deposits, etc.)"]
 def «第十二条の二第一項の預金等» (w : «金銭の受入れの事実») (r : Ref «受け入れる金銭») : Prop :=
   «預金» w r ∨ «定期積金等» w r
 
@@ -110,7 +116,7 @@ instance (w : «金銭の受入れの事実») (r : Ref «受け入れる金銭�
 
 /-- 第一項: 預金等の受入れ（第十三条の四に規定する特定預金等の受入れを除く。）であり、その相手方は
 その金銭を預け入れた預金者等である。 -/
-@[provision "12_2/1"]
+@[provision "12_2/1", term "預金又は定期積金等（以下この項において「預金等」という。）の受入れ（第十三条の四に規定する特定預金等の受入れを除く。）" en "acceptance of deposits, etc. (excluding acceptance of specified deposits, etc.)"]
 def «第十二条の二第一項の対象となる受入れ» (w : «第十二条の二第一項の事実») («預金者等» : Ref «民法».«人»)
     (r : Ref «受け入れる金銭») : Prop :=
   «第十二条の二第一項の預金等» w.«to金銭の受入れの事実» r ∧
@@ -135,7 +141,7 @@ instance (w : «第十二条の二第一項の事実») (r : Ref «受け入れ�
 /-- 第一項: 銀行は、預金等の受入れ（特定預金等の受入れを除く。）に関し、預金者等の保護に資するため、
 内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を
 行わなければならない。銀行が営業として受け入れる一の金銭について、それを預け入れた預金者等に対して負う。 -/
-@[provision "12_2/1", term "預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行わなければならない" en "duty to provide information to depositors, etc."]
+@[provision "12_2/1", term "銀行は、預金又は定期積金等（以下この項において「預金等」という。）の受入れ（第十三条の四に規定する特定預金等の受入れを除く。）に関し、預金者等の保護に資するため、内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行わなければならない" en "a bank must, in relation to the acceptance of deposits, etc., provide information on deposit contracts and other information useful to depositors, etc. as specified by Cabinet Office Ordinance, for the protection of depositors, etc."]
 def «第十二条の二第一項の情報提供義務» (w : «第十二条の二第一項の事実») («銀行» «預金者等» : Ref «民法».«人»)
     (r : Ref «受け入れる金銭») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ r ∈ w.«営業として受け入れる金銭» «銀行» ∧
@@ -145,7 +151,7 @@ def «第十二条の二第一項の情報提供義務» (w : «第十二条の�
 
 /-- 第一項: 銀行が営業として受け入れるすべての金銭について、この状況の人のうちその金銭を預け入れた
 預金者等に対する情報提供義務を履行している。 -/
-@[provision "12_2/1"]
+@[provision "12_2/1", term "内閣府令で定めるところにより、預金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行" en "has provided the information as specified by Cabinet Office Ordinance"]
 def «第十二条の二第一項の情報提供義務を履行している» (w : «第十二条の二第一項の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   ∀ r ∈ w.«営業として受け入れる金銭» «銀行», ∀ q ∈ w.«この状況の人»,
@@ -160,7 +166,7 @@ instance (w : «第十二条の二第一項の事実») (b : Ref «民法».«�
 
 /-- 第二項: その業務に係る重要な事項の顧客への説明（「重要な」は判断を要する。内閣府令で定めるところに
 よる。）。 -/
-@[provision "12_2/2", term "業務に係る重要な事項の顧客への説明" en "explanation of important matters to customers"
+@[provision "12_2/2", term "業務に係る重要な事項の顧客への説明" en "explanation of important matters concerning its business to customers"
     status "open"]
 def «第十二条の二第二項の重要な事項の顧客への説明» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«銀行が業務に係る重要な事項の顧客への説明のための措置を講じている» «銀行» = true
@@ -170,8 +176,8 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») :
   unfold «第十二条の二第二項の重要な事項の顧客への説明»; infer_instance
 
 /-- 第二項: その業務に関して取得した顧客に関する情報の適正な取扱い（「適正な」は判断を要する。）。 -/
-@[provision "12_2/2", term "顧客に関する情報の適正な取扱い"
-    en "proper handling of customer information" status "open"]
+@[provision "12_2/2", term "その業務に関して取得した顧客に関する情報の適正な取扱い"
+    en "proper handling of customer information acquired in its business" status "open"]
 def «第十二条の二第二項の顧客に関する情報の適正な取扱い» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   w.«銀行が業務に関して取得した顧客に関する情報の適正な取扱いのための措置を講じている» «銀行» = true
@@ -192,7 +198,7 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») :
   unfold «第十二条の二第二項のその他の健全かつ適切な運営の確保»; infer_instance
 
 /-- 第二項: その業務を第三者に委託する場合における当該業務の的確な遂行（「的確な」は判断を要する。）。 -/
-@[provision "12_2/2", term "その業務を第三者に委託する場合における当該業務の的確な遂行" en "proper performance of outsourced business" status "open"]
+@[provision "12_2/2", term "その業務を第三者に委託する場合における当該業務の的確な遂行" en "proper performance of the business where it outsources its business to a third party" status "open"]
 def «第十二条の二第二項の委託業務の的確な遂行» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   w.«銀行が委託業務の的確な遂行を確保するための措置を講じている» «銀行» k = true
@@ -205,16 +211,17 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») (k :
 その業務に係る重要な事項の顧客への説明、その業務に関して取得した顧客に関する情報の適正な取扱い
 その他の健全かつ適切な運営を確保するための措置を講じなければならない（委託に係る部分を除く。銀行が負い、
 特定の者に対して負うものではない。）。 -/
-@[provision "12_2/2", term "健全かつ適切な運営を確保するための措置を講じなければならない" en "duty to take measures to ensure sound and appropriate operation"]
+@[provision "12_2/2", term "前項及び第十三条の四並びに他の法律に定めるもののほか、銀行は、内閣府令で定めるところにより、その業務に係る重要な事項の顧客への説明、その業務に関して取得した顧客に関する情報の適正な取扱い、その業務を第三者に委託する場合における当該業務の的確な遂行その他の健全かつ適切な運営を確保するための措置を講じなければならない" en "a bank must, as specified by Cabinet Office Ordinance, take measures to ensure explanation of important matters to customers, proper handling of customer information, proper performance of outsourced business and other sound and appropriate operation"]
 def «第十二条の二第二項の措置義務» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» then
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項: 銀行は、その業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置を
-講じなければならない。その銀行の一の委託についての義務（第三項による適用除外の前）。 -/
-@[provision "12_2/2", term "当該業務の的確な遂行を確保するための措置" en "duty to take measures for proper performance of outsourced business"]
+/-- 第二項（第三項の「前項の規定（銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保する
+ための措置に関する部分に限る。）」）: 銀行は、その業務を第三者に委託する場合における当該業務の的確な遂行を確保
+するための措置を講じなければならない。その銀行の一の委託についての義務（第三項による適用除外の前）。 -/
+@[provision "12_2/3", term "銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置に関する部分" en "the part of the preceding paragraph concerning measures to ensure proper performance of business a bank outsources to a third party"]
 def «第十二条の二第二項の委託業務の措置義務» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ k ∈ w.«第十二条の二_その業務の委託» «銀行» then
@@ -225,7 +232,7 @@ def «第十二条の二第二項の委託業務の措置義務» (w : «第十�
 
 /-- 第三項第一号: 「銀行持株会社グループ」とは、銀行持株会社及びその子会社の集団をいう。者 c が、銀行持株会社
 の属する銀行持株会社グループに属する。 -/
-@[provision "12_2/3/1", term "銀行持株会社グループ" en "bank holding company group"]
+@[provision "12_2/3/1", term "銀行持株会社グループ（銀行持株会社及びその子会社の集団をいう。以下この項、第五十二条の二十一及び第五十二条の二十一の二第一項において同じ。）に属する" en "belongs to a bank holding company group (a bank holding company and its subsidiaries)"]
 def «第十二条の二第三項の銀行持株会社グループに属する» (w : «持株会社の事実») («銀行持株会社» c : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行持株会社» w «銀行持株会社» ∧
@@ -235,49 +242,38 @@ instance (w : «持株会社の事実») (h c : Ref «民法».«人») :
     Decidable («第十二条の二第三項の銀行持株会社グループに属する» w h c) := by
   unfold «第十二条の二第三項の銀行持株会社グループに属する»; infer_instance
 
-/-- 第三項第一号: 者 c が、銀行持株会社の属する銀行持株会社グループに属する会社である。 -/
-@[provision "12_2/3/1"]
-def «第十二条の二第三項のグループに属する会社» (w : «持株会社の事実») («銀行持株会社» c : Ref «民法».«人») :
-    Prop :=
-  «会社» w.«to人及び法人の事実» c ∧ «第十二条の二第三項の銀行持株会社グループに属する» w «銀行持株会社» c
-
-instance (w : «持株会社の事実») (h c : Ref «民法».«人») :
-    Decidable («第十二条の二第三項のグループに属する会社» w h c) := by
-  unfold «第十二条の二第三項のグループに属する会社»; infer_instance
-
 /-- 第三項各号: その委託をする会社（この状況の人のうち、その業務の委託としてその委託を挙げる者）。 -/
-@[provision "12_2/3/1", term "業務を委託する二以上の会社" paraphrase "銀行持株会社グループに属する二以上の会社" en "companies outsourcing the common business"]
+@[provision "12_2/3/1", term "二以上の会社" en "the two or more companies (those making the outsourcing)"]
 def «第十二条の二第三項の委託する会社» (w : «第十二条の二の事実») (k : Ref «第十二条の二の業務の委託») :
     List (Ref «民法».«人») :=
   (w.«この状況の人».filter (fun q => (w.«第十二条の二_その業務の委託» q).contains k)).eraseDups
 
 /-- 第三項第一号括弧書・第二号: 当該銀行持株会社グループ（銀行持株会社 h のグループ）に属する銀行持株会社 m で
 あつて、当該銀行持株会社グループの経営管理（第五十二条の二十一第四項）を行うもの。 -/
-@[provision "12_2/3/1"]
+@[provision "12_2/3/1", term "当該銀行持株会社グループに属する銀行持株会社（当該銀行持株会社グループの経営管理（第五十二条の二十一第四項に規定する経営管理をいう。）を行うものに限る。次号において同じ。）" en "bank holding company belonging to the group that conducts its business management"]
 def «第十二条の二第三項の経営管理を行う銀行持株会社» (w : «第十二条の二の事実») (h m : Ref «民法».«人») : Prop :=
   «第十二条の二第三項の銀行持株会社グループに属する» w.«to持株会社の事実» h m ∧
   «銀行法».«銀行持株会社» w.«to持株会社の事実» m ∧
-  «経営管理を行つている» w.«to銀行持株会社の業務の事実» m
+  «経営管理を行つている» w.«to第五十二条の二十一の事実» m
 
 instance (w : «第十二条の二の事実») (h m : Ref «民法».«人») :
     Decidable («第十二条の二第三項の経営管理を行う銀行持株会社» w h m) := by
   unfold «第十二条の二第三項の経営管理を行う銀行持株会社»; infer_instance
 
-/-- 第三項第一号・第二号: 銀行持株会社 h の銀行持株会社グループに属する二以上の会社（銀行を含む場合に限る。）が、
-当該二以上の会社に共通する業務を委託するものであり、当該銀行はその一である。 -/
-@[provision "12_2/3/1"]
-def «第十二条の二第三項の共通する業務の共同の委託» (w : «第十二条の二の事実») («銀行» h : Ref «民法».«人»)
+/-- 第三項第一号・第二号: その委託をする会社が、銀行持株会社 h の銀行持株会社グループに属する二以上の会社
+（銀行を含む場合に限る。）であり、当該銀行はその一である。 -/
+@[provision "12_2/3/1", term "銀行持株会社グループ（銀行持株会社及びその子会社の集団をいう。以下この項、第五十二条の二十一及び第五十二条の二十一の二第一項において同じ。）に属する二以上の会社（銀行を含む場合に限る。）" en "two or more companies belonging to the bank holding company group (including a bank)"]
+def «第十二条の二第三項の銀行を含む二以上の会社» (w : «第十二条の二の事実») («銀行» h : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «銀行» ∈ «第十二条の二第三項の委託する会社» w k ∧
   («第十二条の二第三項の委託する会社» w k).length ≥ 2 ∧
   (∀ c ∈ «第十二条の二第三項の委託する会社» w k,
-    «第十二条の二第三項のグループに属する会社» w.«to持株会社の事実» h c) ∧
-  (∃ c ∈ «第十二条の二第三項の委託する会社» w k, «銀行法».«銀行» w.«to銀行の事実» c) ∧
-  w.«委託する業務が当該二以上の会社に共通する業務である» k = true
+    «会社» w.«to人及び法人の事実» c ∧ «第十二条の二第三項の銀行持株会社グループに属する» w.«to持株会社の事実» h c) ∧
+  (∃ c ∈ «第十二条の二第三項の委託する会社» w k, «銀行法».«銀行» w.«to銀行の事実» c)
 
 instance (w : «第十二条の二の事実») (b h : Ref «民法».«人») (k : Ref «第十二条の二の業務の委託») :
-    Decidable («第十二条の二第三項の共通する業務の共同の委託» w b h k) := by
-  unfold «第十二条の二第三項の共通する業務の共同の委託»; infer_instance
+    Decidable («第十二条の二第三項の銀行を含む二以上の会社» w b h k) := by
+  unfold «第十二条の二第三項の銀行を含む二以上の会社»; infer_instance
 
 /-- 第三項第一号括弧書: 銀行持株会社が、内閣府令で定めるところにより、当該業務の的確な遂行を確保するための
 措置を講ずる（委任事項）。 -/
@@ -295,13 +291,15 @@ instance (w : «第十二条の二の事実») (h : Ref «民法».«人») (k :
 グループに属する他の会社に当該二以上の会社に共通する業務を委託する場合（当該銀行持株会社グループに属する
 経営管理を行う銀行持株会社が、内閣府令で定めるところにより、当該業務の的確な遂行を確保するための措置を
 講ずる場合に限る。）。グループはこの状況の人のうちの銀行持株会社ごとに探す。 -/
-@[provision "12_2/3/1"]
+@[provision "12_2/3/1", term "銀行持株会社グループ（銀行持株会社及びその子会社の集団をいう。以下この項、第五十二条の二十一及び第五十二条の二十一の二第一項において同じ。）に属する二以上の会社（銀行を含む場合に限る。）が当該銀行持株会社グループに属する他の会社に当該二以上の会社に共通する業務を委託する場合（当該銀行持株会社グループに属する銀行持株会社（当該銀行持株会社グループの経営管理（第五十二条の二十一第四項に規定する経営管理をいう。）を行うものに限る。次号において同じ。）が、内閣府令で定めるところにより、当該業務の的確な遂行を確保するための措置を講ずる場合に限る。）" en "where two or more group companies including a bank outsource their common business to another group company, provided the managing bank holding company takes measures to ensure its proper performance"]
 def «第十二条の二第三項第一号» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   ∃ h ∈ w.«この状況の人»,
-    «第十二条の二第三項の共通する業務の共同の委託» w «銀行» h k ∧
+    «第十二条の二第三項の銀行を含む二以上の会社» w «銀行» h k ∧
     w.«第十二条の二_委託を受ける者» k ∉ «第十二条の二第三項の委託する会社» w k ∧
-    «第十二条の二第三項のグループに属する会社» w.«to持株会社の事実» h (w.«第十二条の二_委託を受ける者» k) ∧
+    w.«委託する業務が当該二以上の会社に共通する業務である» k = true ∧
+    «会社» w.«to人及び法人の事実» (w.«第十二条の二_委託を受ける者» k) ∧
+    «第十二条の二第三項の銀行持株会社グループに属する» w.«to持株会社の事実» h (w.«第十二条の二_委託を受ける者» k) ∧
     ∃ m ∈ w.«この状況の人», «第十二条の二第三項の経営管理を行う銀行持株会社» w h m ∧
       «第十二条の二第三項第一号の銀行持株会社の措置» w m k
 
@@ -312,11 +310,12 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») (k :
 /-- 第三項第二号: 銀行持株会社グループに属する二以上の会社（銀行を含む場合に限る。）が当該銀行持株会社
 グループに属する銀行持株会社（経営管理を行うものに限る。）に当該二以上の会社に共通する業務を委託する
 場合。 -/
-@[provision "12_2/3/2"]
+@[provision "12_2/3/2", term "銀行持株会社グループに属する二以上の会社（銀行を含む場合に限る。）が当該銀行持株会社グループに属する銀行持株会社に当該二以上の会社に共通する業務を委託する場合" en "where two or more group companies including a bank outsource their common business to the group's bank holding company"]
 def «第十二条の二第三項第二号» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   ∃ h ∈ w.«この状況の人»,
-    «第十二条の二第三項の共通する業務の共同の委託» w «銀行» h k ∧
+    «第十二条の二第三項の銀行を含む二以上の会社» w «銀行» h k ∧
+    w.«委託する業務が当該二以上の会社に共通する業務である» k = true ∧
     «第十二条の二第三項の経営管理を行う銀行持株会社» w h (w.«第十二条の二_委託を受ける者» k)
 
 instance (w : «第十二条の二の事実») (b : Ref «民法».«人») (k : Ref «第十二条の二の業務の委託») :
@@ -324,7 +323,7 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») (k :
   unfold «第十二条の二第三項第二号»; infer_instance
 
 /-- 第三項: 次に掲げる場合（第一号・第二号）のいずれかに当たる委託。 -/
-@[provision "12_2/3"]
+@[provision "12_2/3", term "次に掲げる場合" en "the following cases"]
 def «第十二条の二第三項の適用除外の場合» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Prop :=
   «第十二条の二第三項第一号» w «銀行» k ∨ «第十二条の二第三項第二号» w «銀行» k
@@ -335,7 +334,7 @@ instance (w : «第十二条の二の事実») (b : Ref «民法».«人») (k :
 
 /-- 第三項: 前項の規定（銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保するための
 措置に関する部分に限る。）は、次に掲げる場合には、適用しない。適用除外を考慮した一の委託についての義務。 -/
-@[provision "12_2/3"]
+@[provision "12_2/3", term "前項の規定（銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置に関する部分に限る。）は、次に掲げる場合には、適用しない" en "the outsourcing part of the preceding paragraph does not apply in the following cases"]
 def «第十二条の二第三項適用後の委託業務の措置義務» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十二条の二第三項の適用除外の場合» w «銀行» k then none
@@ -343,7 +342,7 @@ def «第十二条の二第三項適用後の委託業務の措置義務» (w : 
 
 /-- 第二項・第三項: 措置義務を履行している。説明・情報の取扱い・その他の措置を講じ、かつ、第三項に
 より適用されない委託を除くその業務のすべての委託について、的確な遂行を確保するための措置を講じている。 -/
-@[provision "12_2/2"]
+@[provision "12_2/2", term "内閣府令で定めるところにより、その業務に係る重要な事項の顧客への説明、その業務に関して取得した顧客に関する情報の適正な取扱い、その業務を第三者に委託する場合における当該業務の的確な遂行その他の健全かつ適切な運営を確保するための措置を講じ" en "has taken, as specified by Cabinet Office Ordinance, the measures to ensure sound and appropriate operation"]
 def «第十二条の二第二項の措置義務を履行している» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人») : Prop :=
   (∀ _d ∈ («第十二条の二第二項の措置義務» w «銀行»).toList,
     «第十二条の二第二項の重要な事項の顧客への説明» w «銀行» ∧

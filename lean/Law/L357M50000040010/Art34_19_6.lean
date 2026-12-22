@@ -44,9 +44,7 @@ import Law.L357M50000040010.Art34_18_2
 -- lint: allow reference 34_19_6/1/8 「前各号に掲げる業務」は同じ文言の第三十四条の十八の二第八号の定義が同条第一号から第七号までの定義で判断し、「子会社対象会社（法第五十二条の二十三第一項に規定する…、同項第十一号から第十四号までに掲げる会社を除く。）が営むことができる」は業務の種類についての判断であり、特定の会社の該当性（同項の定義）では判断できないので、同条の業務の事実として問う。
 -- lint: allow reference 34_19_6/1/9 「前各号に掲げる業務」は同じ文言の第三十四条の十八の二第九号の定義が同条第一号から第八号までの定義で判断する（本条の各号は同条の各号と同じ判断である。）。
 
--- lint: allow party 34_19_6/1/8 子会社対象会社は特定の相手方ではなく、業務の種類を「子会社対象会社（第十一号から第十四号までを除く。）が営むことができるもの」と限定するために挙げられているだけであり、特定の会社の該当性を問う規定ではない。
 
--- lint: allow party 34_19_6/1/3 「利用者」は第十三条の二の五第二号の「当該銀行の利用者である事業者等」（銀行の取引先）をいい、割賦販売法第二条のカード等の利用者ではない（第三十四条の十八の二第三号を通じて同号の業務の定義を呼ぶ。）。
 
 open Horei «銀行法»
 
@@ -59,7 +57,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第一号: 専ら情報通信技術を活用した当該銀行持株会社の子会社である銀行の営む銀行業の高度化若しくは当該銀行の利用者の
 利便の向上に資する業務又はこれに資すると見込まれる業務（次号に掲げる業務に該当するものを除く。）。第三十四条の十八の二
 第一号と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/1", term "専ら情報通信技術を活用した当該銀行持株会社の子会社である銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務" en "business exclusively using ICT that contributes to the advancement of the subsidiary bank's banking or user convenience"]
+@[provision "34_19_6/1/1", term "専ら情報通信技術を活用した当該銀行持株会社の子会社である銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務又はこれに資すると見込まれる業務（次号に掲げる業務に該当するものを除く。）"
+    en "business exclusively using ICT that contributes, or is expected to contribute, to the advancement of the subsidiary bank's banking or its users' convenience (excluding business in the next item)"]
 def «第三十四条の十九の六第一項第一号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第一号の業務» w «当該銀行持株会社» u
@@ -71,9 +70,8 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
 /-- 第二号: 特定の地域において生産され、若しくは提供される商品又は提供される役務の提供を行う業務であつて、当該銀行
 持株会社の子会社である銀行の業務の健全かつ適切な運営に支障を来す著しいおそれがないもの。第三十四条の十八の二第二号と
 同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/2", term "子会社である銀行の業務の健全かつ適切な運営に支障を来す著しいおそれがない"
-    context "特例銀行業高度化等業務"
-    en "no significant risk of hindering the sound and appropriate management of the subsidiary bank's business"]
+@[provision "34_19_6/1/2", term "特定の地域において生産され、若しくは提供される商品又は提供される役務の提供を行う業務であつて、当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営に支障を来す著しいおそれがないもの"
+    en "business providing goods produced or provided, or services provided, in a specific region, with no significant risk of hindering the sound and appropriate management of the subsidiary bank's business"]
 def «第三十四条の十九の六第一項第二号の業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第二号の業務» w u
 
@@ -85,7 +83,8 @@ instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法�
 寄与する人材に係る労働者派遣事業（経営相談等業務その他の当該銀行の営む業務に関連して行うものであつて、その事業の派遣
 労働者が常時雇用される労働者でないものに限る。）。第三十四条の十八の二第三号と同じ文言であり、同号の定義（第十三条の
 二の五第二号による。）による。 -/
-@[provision "34_19_6/1/3"]
+@[provision "34_19_6/1/3", term "高度の専門的な能力を有する人材その他の当該銀行持株会社の子会社である銀行の利用者である事業者等の経営の改善に寄与する人材に係る労働者派遣事業の適正な運営の確保及び派遣労働者の保護等に関する法律第二条第三号に規定する労働者派遣事業（経営相談等業務その他の当該銀行の営む業務に関連して行うものであつて、その事業の派遣労働者が常時雇用される労働者でないものに限る。）"
+    en "worker dispatching business concerning personnel who contribute to improving the management of business operators that use the subsidiary bank (limited as stated)"]
 def «第三十四条の十九の六第一項第三号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第三号の業務» w «当該銀行持株会社» u
@@ -97,7 +96,8 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
 /-- 第四号: 他の事業者等のために電子計算機を使用することにより機能するシステムの設計、開発若しくは保守又はプログラムの
 設計、作成、販売若しくは保守（それぞれ当該銀行持株会社若しくはその子会社が設計等したものに係るものに限る。）を行う業務
 （第一号に掲げる業務に該当するものを除く。）。第三十四条の十八の二第四号と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/4"]
+@[provision "34_19_6/1/4", term "他の事業者等のために電子計算機を使用することにより機能するシステムの設計、開発若しくは保守（当該銀行持株会社若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは開発したシステム又はこれに準ずるものに係るものに限る。）又はプログラムの設計、作成、販売（プログラムの販売に伴い必要となる附属機器の販売を含む。）若しくは保守（当該銀行持株会社若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは作成したプログラム又はこれに準ずるものに係るものに限る。）を行う業務（第一号に掲げる業務に該当するものを除く。）"
+    en "business of designing, developing or maintaining computer systems, or designing, creating, selling or maintaining programs, for other business operators (limited as stated; excluding item i)"]
 def «第三十四条の十九の六第一項第四号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第四号の業務» w «当該銀行持株会社» u
@@ -108,7 +108,8 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
 
 /-- 第五号: 他の事業者等の業務に関する広告、宣伝、調査、情報の分析又は情報の提供を行う業務。第三十四条の十八の二第五号
 （第十七条の四の三第一項第五号）と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/5"]
+@[provision "34_19_6/1/5", term "他の事業者等の業務に関する広告、宣伝、調査、情報の分析又は情報の提供を行う業務"
+    en "business of advertising, publicity, research, information analysis or information provision concerning other business operators' business"]
 def «第三十四条の十九の六第一項第五号の業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第五号の業務» w u
 
@@ -118,7 +119,8 @@ instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法�
 
 /-- 第六号: 他の事業者等の現金自動支払機等の保守、点検その他の管理を行う業務。第三十四条の十八の二第六号（第十七条の
 三第一項第七号）と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/6"]
+@[provision "34_19_6/1/6", term "他の事業者等の現金自動支払機等の保守、点検その他の管理を行う業務"
+    en "business of maintaining, inspecting or otherwise managing other business operators' ATMs etc."]
 def «第三十四条の十九の六第一項第六号の業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第六号の業務» w u
 
@@ -128,7 +130,8 @@ instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法�
 
 /-- 第七号: 成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務を行う業務。第三十四条の十八の
 二第七号と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/7"]
+@[provision "34_19_6/1/7", term "成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務を行う業務"
+    en "business of consultation on the adult guardianship system, support for guardians' affairs, or other guardians' affairs"]
 def «第三十四条の十九の六第一項第七号の業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第七号の業務» w u
 
@@ -139,8 +142,8 @@ instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法�
 /-- 第八号: 前各号に掲げる業務に関し必要となる業務であつて、子会社対象会社（法第五十二条の二十三第一項に規定する子会社
 対象会社をいい、同項第十一号から第十四号までに掲げる会社を除く。）が営むことができるもの。第三十四条の十八の二第八号と
 同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/8", term "子会社対象会社が営むことができる業務" context "特例銀行業高度化等業務"
-    paraphrase "が営むことができるもの" en "business that a company eligible to be a subsidiary of a bank holding company (excluding items xi to xiv) may conduct"]
+@[provision "34_19_6/1/8", term "前各号に掲げる業務に関し必要となる業務であつて、子会社対象会社（法第五十二条の二十三第一項に規定する子会社対象会社をいい、同項第十一号から第十四号までに掲げる会社を除く。）が営むことができるもの"
+    en "business necessary in connection with the preceding items that a company eligible to be a subsidiary (excluding items xi to xiv of Article 52-23(1) of the Act) may conduct"]
 def «第三十四条の十九の六第一項第八号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第八号の業務» w «当該銀行持株会社» u
@@ -150,7 +153,8 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
   unfold «第三十四条の十九の六第一項第八号の業務»; infer_instance
 
 /-- 第九号: 前各号に掲げる業務に附帯する業務。第三十四条の十八の二第九号と同じ文言であり、同号の定義による。 -/
-@[provision "34_19_6/1/9"]
+@[provision "34_19_6/1/9", term "前各号に掲げる業務に附帯する業務"
+    en "business incidental to the business in the preceding items"]
 def «第三十四条の十九の六第一項第九号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二第九号の業務» w «当該銀行持株会社» u
@@ -160,7 +164,7 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
   unfold «第三十四条の十九の六第一項第九号の業務»; infer_instance
 
 /-- 第一項各号: 業務 u が第一号から第九号までのいずれかに掲げる業務である。 -/
-@[provision "34_19_6/1"]
+@[provision "34_19_6/1", term "次に掲げる業務" en "the business listed below"]
 def «第三十四条の十九の六第一項各号の業務» (w : «第三十四条の十八の二の事実») («当該銀行持株会社» : Ref «民法».«人»)
     (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十九の六第一項第一号の業務» w «当該銀行持株会社» u ∨
@@ -182,7 +186,8 @@ instance (w : «第三十四条の十八の二の事実») (h : Ref «民法».�
 /-- 第一項: 会社が、障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、
 関係会社若しくは関係子会社（それぞれ同法の各項に規定する子会社、関係会社又は関係子会社）として行う事業（その会社の営む
 業務）である。 -/
-@[provision "34_19_6/1"]
+@[provision "34_19_6/1", term "障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社として行う事業"
+    en "business conducted as a subsidiary, affiliated company or affiliated subsidiary certified under Article 44(1), 45(1) or 45-2(1) of the Act on Employment Promotion of Persons with Disabilities"]
 def «第三十四条の十九の六_障害者雇用促進法の認定に係る子会社等として行う事業» (w : «第三十四条の十八の二の事実»)
     («当該会社» : Ref «民法».«人») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八の二_障害者雇用促進法の認定に係る会社» w «当該会社» ∧
@@ -195,8 +200,8 @@ instance (w : «第三十四条の十八の二の事実») (c : Ref «民法».�
 /-- 第一項: 法第五十二条の二十三の二第六項に規定する内閣府令で定めるもの（特例銀行業高度化等業務）は、次に掲げる業務
 又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは
 関係子会社として行う事業とする。当該銀行持株会社の子会社とする会社の営む業務 u がこれに当たる。 -/
-@[provision "34_19_6/1", term "法第五十二条の二十三の二第六項に規定する内閣府令で定めるもの"
-    en "business specified by Cabinet Office Order under Article 52-23-2(6) of the Act", defines «銀行法».«特例銀行業高度化等業務»]
+@[provision "34_19_6/1", term "法第五十二条の二十三の二第六項に規定する内閣府令で定めるものは、次に掲げる業務又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社として行う事業とする"
+    en "what is specified by Cabinet Office Order under Article 52-23-2(6) of the Act is the business listed below or business conducted as a certified subsidiary, affiliated company or affiliated subsidiary under the Act on Employment Promotion of Persons with Disabilities", defines «銀行法».«特例銀行業高度化等業務»]
 def «第三十四条の十九の六_特例銀行業高度化等業務» (w : «第三十四条の十八の二の事実»)
     («当該銀行持株会社» «当該会社» : Ref «民法».«人») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十九の六第一項各号の業務» w «当該銀行持株会社» u ∨

@@ -30,7 +30,7 @@ import Law.L357M50000040010.Art34_48
 * 非公開金融情報の定義は銀行代理業者についての第三十四条の四十八と似るが、列挙（預金等又は為替取引）と除外（前条に
   規定する特別の非公開情報のみ）が異なるので本条で定義する。情報が顧客のどのような事項に関するものであるか、
   役員又は使用人が職務上知り得たかは情報（と知り得た者の間）の事実で、第三十四条の四十八の事実
-  （`«第三十四条の四十八_情報の対象»`、`«第三十四条の四十八_職務上知り得た»`）と同条の定義
+  （`«第三十四条の四十八_顧客の金融取引又は資産に関する»`、`«第三十四条の四十八_職務上知り得た»`）と同条の定義
   `«第三十四条の四十八_役員又は使用人が職務上知り得た»`（知り得た者が電子決済等取扱業者の役員又は使用人（共通の事実
   `«法人の職員である»`）であるか）を用いる（同じ事実を二度問わない。資金の借入れはその他の金融取引に
   当たる。）。前条（第三十四条の六十三の十八）の特別の非公開情報は第十三条の六の七と同文の定義なので、前条と同じく
@@ -44,8 +44,6 @@ import Law.L357M50000040010.Art34_48
   は判断を要する（`status "open"`）。措置を講じているかは電子決済等取扱業者の事実である。
 -/
 
--- lint: allow reference 34_63_19/1 前条（34_63_18）は特別の非公開情報を自らの事実構造に対する措置義務の中でのみ扱い、情報単位の定義は前条自身が呼ぶ第十三条の六の七の定義なので、それを直接呼ぶ
--- lint: allow party 34_63_19/1 «第十六条の八の二_使用人»（施行令第十六条の八の二の密接な関係を有する者の判断の状況）・«使用人である»（第三十四条の七十二の子会社等の判断の状況）は他の条の状況についてのもので本条の状況からは呼べない。使用人であるかは両者と同じ共通の事実 `«法人の職員である»` により第三十四条の四十八の «第三十四条の四十八_役員又は使用人が職務上知り得た» で判断している。
 
 open Horei «銀行法»
 
@@ -56,7 +54,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項括弧書: 電子決済等取扱業者の業務の別（兼業業務の判断に用いる。）。 -/
-@[provision "34_63_19/1"]
+@[provision "34_63_19/1", term "電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務" en "electronic payment handling services, business incidental thereto, and other business"]
 inductive «第三十四条の六十三の十九_業務の別» where
   /-- 電子決済等取扱業。 -/
   | «電子決済等取扱業»
@@ -65,11 +63,14 @@ inductive «第三十四条の六十三の十九_業務の別» where
   /-- その他の業務。 -/
   | «その他の業務»
   deriving Repr, DecidableEq
+attribute [provision "34_63_19/1", term "電子決済等取扱業" en "electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の十九_業務の別».«電子決済等取扱業»
+attribute [provision "34_63_19/1", term "電子決済等取扱業に付随する業務" en "business incidental to electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の十九_業務の別».«電子決済等取扱業に付随する業務»
+attribute [provision "34_63_19/1", term "以外の業務" en "business other than these"] «銀行法施行規則».«第三十四条の六十三の十九_業務の別».«その他の業務»
 
 /-- 本条の判断に必要な、電子決済等取扱業者とその取り扱う顧客に関する情報及び措置に関する事実。情報は第十三条の六の七、
 情報の対象と職務上知り得たかは第三十四条の四十八、電子決済等取扱業者・委託銀行は法第二条第十七項・第十八項、
 銀行持株会社・子会社は同条第八項・第十三項の事実による。 -/
-@[provision "34_63_19/1", situation]
+@[provision "34_63_19", situation]
 structure «第三十四条の六十三の十九の事実» extends «第三十四条の四十八の事実», «電子決済等取扱業の事実» where
   /-- 第一項・第二項: その電子決済等取扱業者が当該情報を知り得た業務。 -/
   «第三十四条の六十三の十九_情報を知り得た業務» :
@@ -94,14 +95,17 @@ structure «第三十四条の六十三の十九の事実» extends «第三十�
   （判断を要する。）。 -/
   «第三十四条の六十三の十九_非公開情報が同意なく委託銀行に提供されないことを確保するための措置を講じている» :
     Ref «民法».«人» → Bool
-attribute [provision "34_63_19/2", term "情報を知り得た業務" paraphrase "その兼業業務上知り得た" en "business in the course of which the information was learned"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_情報を知り得た業務»
-attribute [provision "34_63_19/1", term "情報を取り扱う業務" paraphrase "電子決済等取扱業において取り扱う" en "business in which the information is handled"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_情報を取り扱う業務»
+attribute [provision "34_63_19/1", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）に利用されないことを確保するための措置を講じ" en "take measures ensuring that the information is not used for concurrent business without the customer's consent obtained in advance by an appropriate method"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている»
+attribute [provision "34_63_19/2", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置を講じ" en "take measures ensuring that the information is not used for electronic payment handling services without the customer's consent obtained in advance by an appropriate method"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置を講じている»
+attribute [provision "34_63_19/3", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく委託銀行に提供されないことを確保するための措置を講じ" en "take measures ensuring that the information is not provided to the entrusting bank without the customer's consent obtained in advance by an appropriate method"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_非公開情報が同意なく委託銀行に提供されないことを確保するための措置を講じている»
+attribute [provision "34_63_19/2", term "その兼業業務上知り得た" en "learned in the course of its concurrent business"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_情報を知り得た業務»
+attribute [provision "34_63_19/1", term "電子決済等取扱業において取り扱う" en "handled in electronic payment handling services"] «銀行法施行規則».«第三十四条の六十三の十九の事実».«第三十四条の六十三の十九_情報を取り扱う業務»
 
 /-! ## 第一項 定義 -/
 
 /-- 第一項括弧書: 「兼業業務」とは、電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう（以下この条
 において同じ。）。 -/
-@[provision "34_63_19/1", term "兼業業務" en "concurrent business"]
+@[provision "34_63_19/1", term "兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）" en "concurrent business (business other than electronic payment handling services and business incidental thereto; the same applies hereinafter in this Article)"]
 def «第三十四条の六十三の十九_兼業業務» (k : «第三十四条の六十三の十九_業務の別») : Prop :=
   k ≠ .«電子決済等取扱業» ∧ k ≠ .«電子決済等取扱業に付随する業務»
 
@@ -111,7 +115,7 @@ instance (k : «第三十四条の六十三の十九_業務の別») : Decidable
 /-- 第一項括弧書: 委託銀行又は委託銀行を子会社とする銀行持株会社の子会社である電子決済等取扱業者（本条の電子決済等
 取扱業者から除かれる。以下この条において同じ。）。委託銀行であるかは、この状況の人のいずれかの電子決済等取扱行為に
 ついて判断し、銀行持株会社はこの状況の人のうちから探す。 -/
-@[provision "34_63_19/1"]
+@[provision "34_63_19/1", term "委託銀行又は委託銀行を子会社とする銀行持株会社の子会社であるもの" en "one that is an entrusting bank or a subsidiary of a bank holding company having an entrusting bank as its subsidiary"]
 def «第三十四条の六十三の十九_除かれる電子決済等取扱業者» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   (∃ q ∈ w.«この状況の人», ∃ a ∈ w.«営業として行う預金債権の額の増減に係る行為» q,
@@ -127,7 +131,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
   unfold «第三十四条の六十三の十九_除かれる電子決済等取扱業者»; infer_instance
 
 /-- 第一項: 本条の電子決済等取扱業者（委託銀行又は委託銀行を子会社とする銀行持株会社の子会社であるものを除く。）。 -/
-@[provision "34_63_19/1", term "電子決済等取扱業者" en "electronic payment handling service provider"]
+@[provision "34_63_19/1", term "電子決済等取扱業者（委託銀行又は委託銀行を子会社とする銀行持株会社の子会社であるものを除く。以下この条において同じ。）" en "electronic payment handling service provider (excluding one that is an entrusting bank or a subsidiary of a bank holding company having an entrusting bank as its subsidiary; the same applies hereinafter in this Article)"]
 def «第三十四条の六十三の十九の電子決済等取扱業者» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -138,7 +142,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
   unfold «第三十四条の六十三の十九の電子決済等取扱業者»; infer_instance
 
 /-- 第一項・第二項: 公表されていない情報である。 -/
-@[provision "34_63_19/1"]
+@[provision "34_63_19/1", term "公表されていない" en "not made public"]
 def «第三十四条の六十三の十九_公表されていない» (w : «第三十四条の六十三の十九の事実»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   «第三十四条の四十八_公表されていない» w.«to第三十四条の四十八の事実» i
@@ -149,7 +153,7 @@ instance (w : «第三十四条の六十三の十九の事実») (i : Ref «第�
 
 /-- 第一項括弧書: 前条に規定する特別の非公開情報（非公開金融情報から除かれる。前条の定義は第十三条の六の七と
 同文であり、その電子決済等取扱業者について読む。）。 -/
-@[provision "34_63_19/1"]
+@[provision "34_63_19/1", term "前条に規定する特別の非公開情報" en "special non-public information prescribed in the preceding Article"]
 def «第三十四条の六十三の十九_前条に規定する特別の非公開情報» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   «第十三条の六の七_個人である顧客に関する特別の非公開情報» w.«to第十三条の六の七の事実» «電子決済等取扱業者» i
@@ -160,11 +164,11 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 
 /-- 第一項: 「非公開金融情報」とは、その役員又は使用人が職務上知り得た顧客の預金等又は為替取引に関する情報その他の
 顧客の金融取引又は資産に関する公表されていない情報（前条に規定する特別の非公開情報を除く。）をいう。 -/
-@[provision "34_63_19/1", term "非公開金融情報" en "non-public financial information"]
+@[provision "34_63_19/1", term "非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等又は為替取引に関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条に規定する特別の非公開情報を除く。）をいう" en "non-public financial information (information on customers' deposits or exchange transactions and other information on customers' financial transactions or assets, not made public, that its officers or employees learned in the course of their duties, excluding special non-public information prescribed in the preceding Article)"]
 def «第三十四条の六十三の十九_非公開金融情報» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   «第三十四条の四十八_役員又は使用人が職務上知り得た» w.«to第三十四条の四十八の事実» «電子決済等取扱業者» i ∧
-  w.«第三十四条の四十八_情報の対象» i ≠ .«金融取引又は資産に関しない» ∧
+  w.«第三十四条の四十八_顧客の金融取引又は資産に関する» i = true ∧
   «第三十四条の六十三の十九_公表されていない» w i ∧
   ¬ «第三十四条の六十三の十九_前条に規定する特別の非公開情報» w «電子決済等取扱業者» i
 
@@ -175,7 +179,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-! ## 第一項 措置義務 -/
 
 /-- 第一項: 電子決済等取扱業において取り扱う顧客に関する非公開金融情報がある。 -/
-@[provision "34_63_19/1"]
+@[provision "34_63_19/1", term "電子決済等取扱業において取り扱う顧客に関する非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等又は為替取引に関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条に規定する特別の非公開情報を除く。）をいう。）" en "non-public financial information on customers handled in electronic payment handling services"]
 def «第三十四条の六十三の十九第一項の情報を取り扱う» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «電子決済等取扱業者»,
@@ -189,7 +193,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第一項: 非公開金融情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置（判断を要する。）を講じて
 いる。 -/
-@[provision "34_63_19/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置" context "電子決済等取扱業者" paraphrase "兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）に利用されないことを確保するための措置" en "measures ensuring non-public financial information is not used in concurrent business without consent" status "open"]
+@[provision "34_63_19/1", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）に利用されないことを確保するための措置を講じ" en "take measures ensuring that the information is not used for concurrent business without the customer's consent obtained in advance by an appropriate method" status "open"]
 def «第三十四条の六十三の十九第一項の措置を講じている» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の十九_非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている»
@@ -202,7 +206,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業において取り扱う顧客に関する非公開金融情報が、事前に適切な方法に
 より当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置を講じなければならない（期限の定めが
 ないので継続的な義務。電子決済等取扱業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_63_19/1", term "非公開金融情報の兼業業務への利用に係る措置義務" context "電子決済等取扱業者" paraphrase "当該顧客の同意を得ることなく兼業業務" en "duty on use of non-public financial information in concurrent business"]
+@[provision "34_63_19/1", term "電子決済等取扱業者（委託銀行又は委託銀行を子会社とする銀行持株会社の子会社であるものを除く。以下この条において同じ。）は、電子決済等取扱業において取り扱う顧客に関する非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等又は為替取引に関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条に規定する特別の非公開情報を除く。）をいう。）が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく兼業業務（電子決済等取扱業及び電子決済等取扱業に付随する業務以外の業務をいう。以下この条において同じ。）に利用されないことを確保するための措置を講じなければならない" en "an electronic payment handling service provider must take measures ensuring that non-public financial information on customers handled in electronic payment handling services is not used for concurrent business without the customer's prior consent"]
 def «第三十四条の六十三の十九第一項の措置義務» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w «電子決済等取扱業者» ∧
@@ -224,7 +228,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-! ## 第二項 -/
 
 /-- 第二項: 「非公開情報」とは、その兼業業務上知り得た公表されていない情報をいう（次項において同じ。）。 -/
-@[provision "34_63_19/2", term "非公開情報" en "non-public information"]
+@[provision "34_63_19/2", term "非公開情報（その兼業業務上知り得た公表されていない情報をいう" en "non-public information (information not made public that it learned in the course of its concurrent business)"]
 def «第三十四条の六十三の十九_非公開情報» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   (∃ k ∈ w.«第三十四条の六十三の十九_情報を知り得た業務» i «電子決済等取扱業者», «第三十四条の六十三の十九_兼業業務» k) ∧
@@ -235,7 +239,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
   unfold «第三十四条の六十三の十九_非公開情報»; infer_instance
 
 /-- 第二項・第三項: 兼業業務において取り扱う顧客に関する非公開情報がある。 -/
-@[provision "34_63_19/2"]
+@[provision "34_63_19/2", term "兼業業務において取り扱う顧客に関する非公開情報（その兼業業務上知り得た公表されていない情報をいう。次項において同じ。）" en "non-public information on customers handled in concurrent business"]
 def «第三十四条の六十三の十九_兼業業務の非公開情報を取り扱う» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «電子決済等取扱業者»,
@@ -250,7 +254,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第二項: 非公開情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置（判断を要する。）を
 講じている。 -/
-@[provision "34_63_19/2", term "非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置" paraphrase "同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置" en "measures ensuring non-public information is not used in electronic payment handling services without consent" status "open"]
+@[provision "34_63_19/2", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置を講じ" en "take measures ensuring that the information is not used for electronic payment handling services without the customer's consent obtained in advance by an appropriate method" status "open"]
 def «第三十四条の六十三の十九第二項の措置を講じている» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の十九_非公開情報が同意なく電子決済等取扱業に利用されないことを確保するための措置を講じている»
@@ -263,7 +267,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第二項: 電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に適切な方法により当該顧客の
 同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置を講じなければならない（期限の定めがないので
 継続的な義務。電子決済等取扱業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_63_19/2", term "非公開情報の電子決済等取扱業への利用に係る措置義務" paraphrase "電子決済等取扱業に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public information in electronic payment handling services"]
+@[provision "34_63_19/2", term "電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報（その兼業業務上知り得た公表されていない情報をいう。次項において同じ。）が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく電子決済等取扱業に利用されないことを確保するための措置を講じなければならない" en "an electronic payment handling service provider must take measures ensuring that non-public information on customers handled in concurrent business is not used for electronic payment handling services without the customer's prior consent"]
 def «第三十四条の六十三の十九第二項の措置義務» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w «電子決済等取扱業者» ∧
@@ -286,7 +290,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 
 /-- 第三項: 電子決済等取扱業者に委託銀行（法第二条第十七項第一号）がある（その電子決済等取扱行為の委託をした者が
 委託銀行である。）。 -/
-@[provision "34_63_19/3"]
+@[provision "34_63_19/3", term "委託銀行" en "entrusting bank"]
 def «第三十四条の六十三の十九_委託銀行がある» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«営業として行う預金債権の額の増減に係る行為» «電子決済等取扱業者»,
@@ -299,7 +303,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第三項: 非公開情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の
 適切な方法により当該顧客の同意を得ることなく委託銀行に提供されないことを確保するための措置（判断を要する。）を講じて
 いる。 -/
-@[provision "34_63_19/3", term "非公開情報が同意なく委託銀行に提供されないことを確保するための措置" paraphrase "委託銀行に提供されないことを確保するための措置" en "measures ensuring non-public information is not provided to the entrusting bank without consent" status "open"]
+@[provision "34_63_19/3", term "事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく委託銀行に提供されないことを確保するための措置を講じ" en "take measures ensuring that the information is not provided to the entrusting bank without the customer's consent obtained in advance by an appropriate method" status "open"]
 def «第三十四条の六十三の十九第三項の措置を講じている» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の十九_非公開情報が同意なく委託銀行に提供されないことを確保するための措置を講じている»
@@ -312,7 +316,7 @@ instance (w : «第三十四条の六十三の十九の事実») (p : Ref «民�
 /-- 第三項: 電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に適切な方法により当該顧客の
 同意を得ることなく委託銀行に提供されないことを確保するための措置を講じなければならない（期限の定めがないので継続的な
 義務。電子決済等取扱業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_63_19/3", term "非公開情報の委託銀行への提供に係る措置義務" paraphrase "委託銀行に提供されないことを確保するための措置を講じなければならない" en "duty on provision of non-public information to the entrusting bank"]
+@[provision "34_63_19/3", term "電子決済等取扱業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前にインターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により当該顧客の同意を得ることなく委託銀行に提供されないことを確保するための措置を講じなければならない" en "an electronic payment handling service provider must take measures ensuring that non-public information on customers handled in concurrent business is not provided to the entrusting bank without the customer's prior consent"]
 def «第三十四条の六十三の十九第三項の措置義務» (w : «第三十四条の六十三の十九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の六十三の十九の電子決済等取扱業者» w «電子決済等取扱業者» ∧

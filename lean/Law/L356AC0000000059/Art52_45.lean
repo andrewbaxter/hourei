@@ -42,7 +42,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 銀行代理業者が銀行代理業に関してした一の行為（顧客への告知、契約の締結の代理又は媒介など）。 -/
-@[provision "52_45/1", entity]
+@[provision "52_45/1", term "行為"
+    en "act", entity]
 structure «第五十二条の四十五の行為» where
   deriving Repr, DecidableEq
 
@@ -86,19 +87,27 @@ structure «第五十二条の四十五の事実» extends «銀行代理業の�
   «第五十二条の四十五_銀行代理業に係る内閣府令で定める禁止行為に該当する» : Ref «第五十二条の四十五の行為» → Bool
 attribute [provision "52_45/1/1", term "顧客に対し、虚偽のことを告げる" en "tells a customer something false"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_顧客に対し虚偽のことを告げた»
 attribute [provision "52_45/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる" en "provides a customer with a conclusive judgment on uncertain matters or tells the customer something likely to mislead them into believing it certain"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_顧客に対し不確実な事項について断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
-attribute [provision "52_45/1/3", term "条件とした取引に係る業務を営む者" paraphrase "営む業務に係る取引を行うことを条件として" en "person whose business the conditioned transaction relates to"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_条件とした取引に係る業務を営む者»
-attribute [provision "52_45/1/3", term "当該銀行代理業者と内閣府令で定める密接な関係を有する者" en "person having a close relationship with the bank agent specified by Cabinet Office Order"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_内閣府令で定める密接な関係を有する»
-attribute [provision "52_45/1/4", term "所属銀行の取引の通常の条件よりも有利な条件である" paraphrase "その通常の条件よりも有利な条件で" en "is on terms more favorable than the principal bank's ordinary terms of transaction"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_所属銀行の取引の通常の条件よりも有利な条件である»
-attribute [provision "52_45/1/4", term "所属銀行に不利益を与えるものであることを知つていた" paraphrase "当該所属銀行に不利益を与えるものであることを知りながら" en "knew that the terms would be disadvantageous to the principal bank"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_所属銀行に不利益を与えるものであることを知つていた»
+attribute [provision "52_45/1", term "銀行代理業者は、銀行代理業に関し、次に掲げる行為（特定預金等契約の締結の代理又は媒介の業務に関しては、第五号に掲げる行為を除く。）をし" en "the person who did the act"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_行為をした者»
+attribute [provision "52_45/1", term "銀行代理業に関し" en "the agency or intermediation to which the act relates"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_行為が係る代理又は媒介»
+attribute [provision "52_45/1/4", term "契約の締結の代理又は媒介をする" en "the contract whose conclusion is brokered or concluded as agent"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_代理又は媒介する契約»
+attribute [provision "52_45/1/3", term "営む業務に係る取引を行うことを条件として" en "person whose business the transaction made a condition relates to"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_条件とした取引に係る業務を営む者»
+attribute [provision "52_45/1/3", term "当該銀行代理業者と内閣府令で定める密接な関係を有する者" en "person having a close relationship with the bank agent specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_内閣府令で定める密接な関係を有する»
+attribute [provision "52_45/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" en "falls within cases specified by Cabinet Office Ordinance as posing no risk to customer protection"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_顧客の保護に欠けるおそれがないものとして内閣府令で定めるものに該当する»
+attribute [provision "52_45/1/4", term "その通常の条件よりも有利な条件" en "is on terms more favorable than the ordinary terms"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_所属銀行の取引の通常の条件よりも有利な条件である»
+attribute [provision "52_45/1/4", term "取引の条件が所属銀行の取引の通常の条件に照らして当該所属銀行に不利益を与えるものであることを知り" en "knows that the terms are disadvantageous to the principal bank in light of its ordinary terms"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_所属銀行に不利益を与えるものであることを知つていた»
+attribute [provision "52_45/1/4", term "所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないものとして内閣府令で定めるもの" en "falls within cases specified by Cabinet Office Ordinance as posing no risk to the principal bank's sound operation"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_所属銀行の業務の遂行に支障を及ぼすおそれがないものとして内閣府令で定めるものに該当する»
+attribute [provision "52_45/1/5", term "顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為" en "falls within acts specified by Cabinet Office Ordinance as lacking customer protection or hindering the principal bank"] «銀行法».«第五十二条の四十五の事実».«第五十二条の四十五_銀行代理業に係る内閣府令で定める禁止行為に該当する»
 
 /-- 行為をした者（銀行代理業者であるかは第二条第十五項で判断する。）。 -/
-@[provision "52_45/1"]
+@[provision "52_45/1", term "銀行代理業者は、銀行代理業に関し、次に掲げる行為（特定預金等契約の締結の代理又は媒介の業務に関しては、第五号に掲げる行為を除く。）をし"
+    en "the bank agent who did the act"]
 def «第五十二条の四十五_行為をした銀行代理業者» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») :
     Ref «民法».«人» :=
   w.«第五十二条の四十五_行為をした者» x
 
 /-- 行為をした者が銀行代理業者である（第二条第十五項）。 -/
-@[provision "52_45/1"]
+@[provision "52_45/1", term "銀行代理業者"
+    en "the actor is a bank agent"]
 def «行為をした者が銀行代理業者である» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   «銀行代理業者» w.«to銀行代理業の事実» («第五十二条の四十五_行為をした銀行代理業者» w x)
 
@@ -108,7 +117,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 
 /-- 柱書: 銀行代理業に関する（行為が係る代理又は媒介が、当該銀行代理業者が営業として行うものであり、銀行のために
 行う第二条第十四項各号の行為である。）。 -/
-@[provision "52_45/1"]
+@[provision "52_45/1", term "銀行代理業に関し"
+    en "in relation to bank agency service"]
 def «銀行代理業に関する行為» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第五十二条の四十五_行為が係る代理又は媒介» x ∈
     w.«営業として行う代理又は媒介» («第五十二条の四十五_行為をした銀行代理業者» w x) ∧
@@ -128,14 +138,15 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
   unfold «特定預金等契約»; infer_instance
 
 /-- 第四号: 代理又は媒介をした契約の相手方（第十三条の四の契約の事実による。）。 -/
-@[provision "52_45/1/4", term "代理又は媒介をした契約の相手方" paraphrase "当該銀行代理業者の密接関係者に対し"
-    en "counterparty of the contract concluded as agent or intermediary"]
+@[provision "52_45/1/4", term "当該銀行代理業者の密接関係者に対し"
+    en "the counterparty of the contract (toward a closely related person of the bank agent)"]
 def «第五十二条の四十五_代理又は媒介をした契約の相手方» (w : «第五十二条の四十五の事実»)
     (x : Ref «第五十二条の四十五の行為») : Ref «民法».«人» :=
   w.«取引の相手方たる顧客» (w.«第五十二条の四十五_代理又は媒介する契約» x)
 
 /-- 第四号: 代理又は媒介する契約の当事者である銀行が、当該銀行代理業者の所属銀行である（第二条第十六項）。 -/
-@[provision "52_45/1/4"]
+@[provision "52_45/1/4", term "所属銀行"
+    en "the principal bank is the bank party to the contract"]
 def «行為が係る所属銀行がある» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   «所属銀行» w.«to銀行代理業の事実» («第五十二条の四十五_行為をした銀行代理業者» w x)
     (w.«取引の当事者たる銀行» (w.«第五十二条の四十五_代理又は媒介する契約» x))
@@ -160,7 +171,8 @@ instance (w : «第五十二条の四十五の事実») (p q : Ref «民法».«
 
 /-- 第三号: 「密接関係者」とは、当該銀行代理業者の子会社その他当該銀行代理業者と内閣府令で定める密接な
 関係を有する者をいう。「密接関係者」は「銀行代理業者」の密接関係者である。 -/
-@[provision "52_45/1/3", term "密接関係者" context "銀行代理業者" en "closely related person (bank agent)"]
+@[provision "52_45/1/3", term "当該銀行代理業者の子会社その他当該銀行代理業者と内閣府令で定める密接な関係を有する者（次号において「密接関係者」という"
+    en "a subsidiary of the bank agent or another person having a close relationship with it specified by Cabinet Office Ordinance (referred to as a \"closely related person\")"]
 def «銀行代理業者の密接関係者» (w : «第五十二条の四十五の事実») («銀行代理業者» «密接関係者» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -173,7 +185,8 @@ instance (w : «第五十二条の四十五の事実») (p q : Ref «民法».«
 /-! ## 各号 -/
 
 /-- 第一号: 顧客に対し、虚偽のことを告げる行為。 -/
-@[provision "52_45/1/1"]
+@[provision "52_45/1/1", term "顧客に対し、虚偽のことを告げる行為"
+    en "act of telling a customer something false"]
 def «第五十二条の四十五第一号_虚偽のことを告げる行為» (w : «第五十二条の四十五の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第五十二条の四十五_顧客に対し虚偽のことを告げた» x = true
@@ -184,7 +197,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 
 /-- 第二号: 顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのある
 ことを告げる行為。 -/
-@[provision "52_45/1/2"]
+@[provision "52_45/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる行為"
+    en "act of providing a customer with a conclusive judgment on uncertain matters or telling them something likely to mislead them into believing it certain"]
 def «第五十二条の四十五第二号_断定的判断の提供等» (w : «第五十二条の四十五の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第五十二条の四十五_顧客に対し不確実な事項について断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた» x =
@@ -195,7 +209,7 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
   unfold «第五十二条の四十五第二号_断定的判断の提供等»; infer_instance
 
 /-- 第三号括弧書: 顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "52_45/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" context "銀行代理業者の抱合せ"
+@[provision "52_45/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの"
     en "cases specified by Cabinet Office Ordinance as posing no risk to customer protection (tying by bank agent)"
     status "delegated"]
 def «第五十二条の四十五第三号の除外» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
@@ -208,7 +222,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 /-- 第三号: 顧客に対し、当該銀行代理業者又は密接関係者の営む業務に係る取引を行うことを条件として、資金の
 貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為（顧客の保護に欠けるおそれがないもの
 として内閣府令で定めるものを除く。）。 -/
-@[provision "52_45/1/3"]
+@[provision "52_45/1/3", term "顧客に対し、当該銀行代理業者又は当該銀行代理業者の子会社その他当該銀行代理業者と内閣府令で定める密接な関係を有する者（次号において「密接関係者」という。）の営む業務に係る取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為（顧客の保護に欠けるおそれがないものとして内閣府令で定めるものを除く。）"
+    en "act of acting as agent or intermediary for a loan or discount contract on condition that the customer transacts with the bank agent or its closely related person (excluding cases specified by Cabinet Office Ordinance)"]
 def «第五十二条の四十五第三号_密接関係者との取引を条件とする貸付け等の代理又は媒介»
     (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   unless'
@@ -238,7 +253,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 所属銀行に不利益を与えるものであることを知りながら、その通常の条件よりも有利な条件で資金の貸付け又は
 手形の割引を内容とする契約の締結の代理又は媒介をする行為（所属銀行の業務の健全かつ適切な遂行に支障を
 及ぼすおそれがないものとして内閣府令で定めるものを除く。）。 -/
-@[provision "52_45/1/4"]
+@[provision "52_45/1/4", term "当該銀行代理業者の密接関係者に対し、取引の条件が所属銀行の取引の通常の条件に照らして当該所属銀行に不利益を与えるものであることを知りながら、その通常の条件よりも有利な条件で資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為（所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないものとして内閣府令で定めるものを除く。）"
+    en "act of acting as agent or intermediary for a loan or discount contract with a closely related person on terms more favorable than ordinary, knowing it disadvantages the principal bank (excluding cases specified by Cabinet Office Ordinance)"]
 def «第五十二条の四十五第四号_密接関係者に対する有利な条件での貸付け等の代理又は媒介»
     (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   unless'
@@ -256,9 +272,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 
 /-- 第五号: 前各号に掲げるもののほか、顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を
 及ぼすおそれがあるものとして内閣府令で定める行為（委任事項）。 -/
-@[provision "52_45/1/5", term "顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為"
-    en "acts specified by Cabinet Office Ordinance as lacking customer protection or hindering the principal bank's operation"
-    status "delegated"]
+@[provision "52_45/1/5", term "前各号に掲げるもののほか、顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為"
+    en "in addition to the preceding items, acts specified by Cabinet Office Ordinance as lacking customer protection or likely to hinder the sound and appropriate operation of the principal bank" status "delegated"]
 def «第五十二条の四十五第五号_内閣府令で定める行為» (w : «第五十二条の四十五の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第五十二条の四十五_銀行代理業に係る内閣府令で定める禁止行為に該当する» x = true
@@ -271,7 +286,8 @@ instance (w : «第五十二条の四十五の事実») (x : Ref «第五十二�
 
 /-- 第一項: 銀行代理業者は、銀行代理業に関し、次に掲げる行為（特定預金等契約の締結の代理又は媒介の業務に
 関しては、第五号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
-@[provision "52_45/1", term "銀行代理業に係る禁止行為" paraphrase "銀行代理業に関し、次に掲げる行為" en "prohibited acts in bank agency services"]
+@[provision "52_45/1", term "銀行代理業者は、銀行代理業に関し、次に掲げる行為（特定預金等契約の締結の代理又は媒介の業務に関しては、第五号に掲げる行為を除く。）をしてはならない"
+    en "a bank agent must not, in relation to bank agency service, do the following acts (for specified deposit contracts, excluding the act in item 5)"]
 def «第五十二条の四十五の禁止行為に該当する» (w : «第五十二条の四十五の事実») (x : Ref «第五十二条の四十五の行為») :
     Prop :=
   «行為をした者が銀行代理業者である» w x ∧ «銀行代理業に関する行為» w x ∧

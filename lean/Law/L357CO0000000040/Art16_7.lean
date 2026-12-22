@@ -53,8 +53,8 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 第一項 -/
 
 /-- 第一項: 法第五十二条の四十六第一項に規定する政令で定める日は、第五条第一項各号に掲げる日とする。 -/
-@[provision "16_7/1", term "政令で定める日" context "特定銀行代理業者の休日"
-    en "days specified by Cabinet Order (holidays of specified bank agents)", defines «銀行法».«第五十二条の四十六第一項_政令で定める日»]
+@[provision "16_7/1", term "法第五十二条の四十六第一項に規定する政令で定める日は、第五条第一項各号に掲げる日とする"
+    en "the days specified by Cabinet Order under Article 52-46(1) of the Act are the days listed in the items of Article 5(1)", defines «銀行法».«第五十二条の四十六第一項_政令で定める日»]
 def «第十六条の七第一項_政令で定める日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
   «第五条第一項_政令で定める日» h d
 
@@ -67,7 +67,7 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date
 /-- 第二項・第三項の判断に必要な、特定銀行代理業者とその営業所又は事務所（営業所等）の休日に関する事実
 （営業所等ごと）。法第五十二条の四十六の事実（特定銀行代理業者であるかの判定に用いる。営業所等を置く者を含む。）を
 拡張する。 -/
-@[provision "16_7/2", situation]
+@[provision "16_7", situation]
 structure «第十六条の七の営業所等の休日の事実» extends «第五十二条の四十六の事実» where
   /-- 第二項第一号: 当該営業所等（営業所等の一部の施設について判断するときは、その施設）で行う銀行代理行為
   （すべてを挙げる。）。 -/
@@ -89,15 +89,19 @@ structure «第十六条の七の営業所等の休日の事実» extends «第�
   «第十六条の七_休日とする旨を自動公衆送信により公衆の閲覧に供している» : Ref «商法».«営業所» → Bool
   /-- 第三項: 自動公衆送信による閲覧が内閣府令で定めるところによるか（委任事項）。 -/
   «第十六条の七_自動公衆送信による閲覧が内閣府令で定めるところによる» : Ref «商法».«営業所» → Bool
-attribute [provision "16_7/2/2/1", term "金融庁長官が承認した日" actor "金融庁長官" en "day approved by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_金融庁長官が営業所等の休日として承認した日»
-attribute [provision "16_7/2/2/2", term "金融庁長官に届出をした日" actor "特定銀行代理業者" en "day notified to the Commissioner of the Financial Services Agency as a holiday"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_営業所等の休日として金融庁長官に届出をした日»
-attribute [provision "16_7/2", term "営業所等の休日とする日" actor "特定銀行代理業者" paraphrase "当該各号に定める日を当該営業所等の休日とする" en "day designated as a holiday of the office"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_営業所等の休日とする日»
-attribute [provision "16_7/3", term "当該営業所等の店頭に掲示する" actor "特定銀行代理業者" en "posts it at the office"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_休日とする旨を店頭に掲示している»
-attribute [provision "16_7/3", term "自動公衆送信により公衆の閲覧に供している" actor "特定銀行代理業者" paraphrase "自動公衆送信により公衆の閲覧に供し" en "makes it available for public inspection by automatic public transmission"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_休日とする旨を自動公衆送信により公衆の閲覧に供している»
+attribute [provision "16_7/2/1", term "特定銀行代理行為を行う営業所等" en "office where specified bank agency acts are conducted"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_営業所等で行う銀行代理行為»
+attribute [provision "16_7/2/2/1", term "主たる営業所等その他の内閣府令で定める営業所等" en "principal business office or other offices specified by Cabinet Office Order"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_主たる営業所等その他の内閣府令で定める営業所等である»
+attribute [provision "16_7/2/2/1", term "当該営業所等の休日としても当該特定銀行代理業者の業務の健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日" actor "金融庁長官" en "day approved by the Commissioner of the Financial Services Agency as not likely to hinder the sound and appropriate management of the specified bank agent's business even if made a holiday of the office"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_金融庁長官が営業所等の休日として承認した日»
+attribute [provision "16_7/2/2/2", term "休日として金融庁長官に届出をした日" actor "特定銀行代理業者" en "day notified to the Commissioner of the Financial Services Agency as a holiday"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_営業所等の休日として金融庁長官に届出をした日»
+attribute [provision "16_7/2", term "当該営業所等の休日とする" actor "特定銀行代理業者" en "make it a holiday of the office"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_営業所等の休日とする日»
+attribute [provision "16_7/3", term "その旨を当該営業所等の店頭に掲示" actor "特定銀行代理業者" en "post a notice to that effect at the office"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_休日とする旨を店頭に掲示している»
+attribute [provision "16_7/3", term "その事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Order such as where the scale of its business is remarkably small"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する»
+attribute [provision "16_7/3", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" actor "特定銀行代理業者" en "make it available for public inspection by automatic public transmission connected to a telecommunications line"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_休日とする旨を自動公衆送信により公衆の閲覧に供している»
+attribute [provision "16_7/3", term "内閣府令で定めるところにより" en "in the manner specified by Cabinet Office Order"] «銀行法施行令».«第十六条の七の営業所等の休日の事実».«第十六条の七_自動公衆送信による閲覧が内閣府令で定めるところによる»
 
 /-- 第二項: その者が特定銀行代理業者（法第五十二条の四十六第一項）であり、当該営業所等がその者の営業所又は事務所で
 ある。 -/
-@[provision "16_7/2"]
+@[provision "16_7/2", term "特定銀行代理業者（法第五十二条の四十六第一項に規定する特定銀行代理業者をいう。以下この条において同じ。）は、次の各号に掲げる営業所又は事務所（以下この条において「営業所等」という" en "an office or place of business (\"office\") of a specified bank agent (as defined in Article 52-46(1) of the Act)"]
 def «第十六条の七_特定銀行代理業者の営業所等» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») : Prop :=
   «銀行法».«特定銀行代理業者» w.«to第五十二条の四十六の事実» «特定銀行代理業者» ∧
@@ -111,7 +115,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
 
 /-- 第二項第一号: 特定銀行代理業者の特定銀行代理行為（法第五十二条の四十六第一項）を行わない営業所等（特定銀行
 代理行為を行う営業所等の当該特定銀行代理行為を行う施設以外の施設を含む。）。 -/
-@[provision "16_7/2/1"]
+@[provision "16_7/2/1", term "特定銀行代理業者の特定銀行代理行為（法第五十二条の四十六第一項に規定する特定銀行代理行為をいう。以下この号において同じ。）を行わない営業所等（特定銀行代理行為を行う営業所等の当該特定銀行代理行為を行う施設以外の施設を含む。）" en "an office of a specified bank agent where it does not conduct specified bank agency acts (including facilities of an office conducting them other than the facility where they are conducted)"]
 def «第十六条の七第二項第一号_特定銀行代理行為を行わない営業所等» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») : Prop :=
   «第十六条の七_特定銀行代理業者の営業所等» w «特定銀行代理業者» «営業所等» ∧
@@ -123,7 +127,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
   unfold «第十六条の七第二項第一号_特定銀行代理行為を行わない営業所等»; infer_instance
 
 /-- 第二項第一号: 前項に定める日以外の日。 -/
-@[provision "16_7/2/1"]
+@[provision "16_7/2/1", term "前項に定める日以外の日" en "days other than those specified in the preceding paragraph"]
 def «第十六条の七第二項第一号_定める日» (h : «国民の祝日に関する法律の休日の一覧»)
     (w : «第十六条の七の営業所等の休日の事実») («特定銀行代理業者» : Ref «民法».«人»)
     («営業所等» : Ref «商法».«営業所») (d : Date) : Prop :=
@@ -136,7 +140,7 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (w : «�
   unfold «第十六条の七第二項第一号_定める日»; infer_instance
 
 /-- 第二項第二号: 前号に掲げる営業所等以外の特定銀行代理業者の営業所等。 -/
-@[provision "16_7/2/2"]
+@[provision "16_7/2/2", term "前号に掲げる営業所等以外の特定銀行代理業者の営業所等" en "offices of a specified bank agent other than those in the preceding item"]
 def «第十六条の七第二項第二号_営業所等» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») : Prop :=
   «第十六条の七_特定銀行代理業者の営業所等» w «特定銀行代理業者» «営業所等» ∧
@@ -159,7 +163,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (o : Ref 
 
 /-- 第二項第二号イ: 当該営業所等（主たる営業所等その他の内閣府令で定める営業所等に限る。）につき、当該営業所等の
 休日としても当該特定銀行代理業者の業務の健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日。 -/
-@[provision "16_7/2/2/1"]
+@[provision "16_7/2/2/1", term "当該営業所等（主たる営業所等その他の内閣府令で定める営業所等に限る。イにおいて同じ。）につき、当該営業所等の休日としても当該特定銀行代理業者の業務の健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日" en "for the office (limited to its principal office or other offices specified by Cabinet Office Order), a day approved by the Commissioner of the Financial Services Agency as not likely to hinder the sound and appropriate management of the specified bank agent's business even if made a holiday of the office"]
 def «第十六条の七第二項第二号イ_承認した日» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») (d : Date) : Prop :=
   «第十六条の七第二項第二号_営業所等» w «特定銀行代理業者» «営業所等» ∧
@@ -172,7 +176,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
 
 /-- 第二項第二号ロ: 当該特定銀行代理業者が当該営業所等（イに規定する営業所等を除く。）の休日として金融庁長官に
 届出をした日。 -/
-@[provision "16_7/2/2/2"]
+@[provision "16_7/2/2/2", term "当該特定銀行代理業者が当該営業所等（イに規定する営業所等を除く。）の休日として金融庁長官に届出をした日" en "a day the specified bank agent notified to the Commissioner of the Financial Services Agency as a holiday of the office (excluding offices in (a))"]
 def «第十六条の七第二項第二号ロ_届出をした日» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») (d : Date) : Prop :=
   «第十六条の七第二項第二号_営業所等» w «特定銀行代理業者» «営業所等» ∧
@@ -184,7 +188,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
   unfold «第十六条の七第二項第二号ロ_届出をした日»; infer_instance
 
 /-- 第二項第二号: 次に掲げる日（イ又はロ）。 -/
-@[provision "16_7/2/2"]
+@[provision "16_7/2/2", term "次に掲げる日" en "the following days"]
 def «第十六条の七第二項第二号_定める日» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») (d : Date) : Prop :=
   «第十六条の七第二項第二号イ_承認した日» w «特定銀行代理業者» «営業所等» d ∨
@@ -196,7 +200,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
 
 /-- 第二項: 前項に定める日のほか、特定銀行代理業者は、営業所等の区分に応じ、当該各号に定める日を当該営業所等の
 休日とすることができる。 -/
-@[provision "16_7/2"]
+@[provision "16_7/2", term "当該各号に定める日" en "the days specified in the respective items"]
 def «第十六条の七第二項_営業所等の休日とすることができる日» (h : «国民の祝日に関する法律の休日の一覧»)
     (w : «第十六条の七の営業所等の休日の事実») («特定銀行代理業者» : Ref «民法».«人»)
     («営業所等» : Ref «商法».«営業所») (d : Date) : Prop :=
@@ -210,7 +214,7 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (w : «�
 
 /-- 法第五十二条の四十六第一項・第一項・第二項: 特定銀行代理業者の営業所等であるときは、その休日とする日が、
 いずれも日曜日、第一項に定める日又は第二項各号に定める日である。 -/
-@[provision "16_7/2"]
+@[provision "16_7/2", term "前項に定める日のほか、特定銀行代理業者（法第五十二条の四十六第一項に規定する特定銀行代理業者をいう。以下この条において同じ。）は、次の各号に掲げる営業所又は事務所（以下この条において「営業所等」という。）の区分に応じ、当該各号に定める日を当該営業所等の休日とすることができる" en "in addition to the days specified in the preceding paragraph, a specified bank agent may make the days specified in the respective items holidays of its offices, according to the category of office listed in the items"]
 def «第十六条の七_営業所等の休日が定める日に限られている» (h : «国民の祝日に関する法律の休日の一覧»)
     (w : «第十六条の七の営業所等の休日の事実») («特定銀行代理業者» : Ref «民法».«人»)
     («営業所等» : Ref «商法».«営業所») : Prop :=
@@ -227,7 +231,7 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (w : «�
 /-! ## 第三項 -/
 
 /-- 第三項: 特定銀行代理業者が前項第二号に定める日をその営業所等の休日とするとき。 -/
-@[provision "16_7/3"]
+@[provision "16_7/3", term "前項第二号に定める日をその営業所等の休日とするときは" en "when it makes a day specified in item (ii) of the preceding paragraph a holiday of its office"]
 def «第十六条の七第三項_第二項第二号の日を休日とする» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») : Prop :=
   ∃ d ∈ w.«第十六条の七_営業所等の休日とする日» «営業所等»,
@@ -239,7 +243,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
 
 /-- 第三項: 特定銀行代理業者は、前項第二号に定める日をその営業所等の休日とするときは、その旨を当該営業所等の
 店頭に掲示しなければならない（期限の定めがない。特定銀行代理業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "16_7/3", term "その旨を当該営業所等の店頭に掲示する" en "posting of holidays of a specified bank agent's office at the office"]
+@[provision "16_7/3", term "特定銀行代理業者は、前項第二号に定める日をその営業所等の休日とするときは、" "その旨を当該営業所等の店頭に掲示する" "なければならない" en "when a specified bank agent makes a day specified in item (ii) of the preceding paragraph a holiday of its office, it shall post a notice to that effect at the office"]
 def «第十六条の七第三項_店頭掲示義務» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -248,8 +252,8 @@ def «第十六条の七第三項_店頭掲示義務» (w : «第十六条の七
   else none
 
 /-- 第三項: その事業の規模が著しく小さい場合その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "16_7/3", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" context "特定銀行代理業者の休日"
-    en "cases specified by Cabinet Office Order such as a remarkably small business (holidays of specified bank agents)"
+@[provision "16_7/3", term "その事業の規模が著しく小さい場合その他の内閣府令で定める場合"
+    en "cases specified by Cabinet Office Order such as where the scale of its business is remarkably small (holidays of specified bank agents)"
     status "delegated"]
 def «第十六条の七第三項_内閣府令で定める場合» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») : Prop :=
@@ -263,7 +267,7 @@ instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref 
 場合その他の内閣府令で定める場合を除き、内閣府令で定めるところにより、その旨を電気通信回線に接続して行う自動公衆
 送信により公衆の閲覧に供しなければならない（期限の定めがない。特定銀行代理業者が負い、特定の者に対して負うもの
 ではない。）。 -/
-@[provision "16_7/3", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "duty to make it available for public inspection by automatic public transmission"]
+@[provision "16_7/3", term "特定銀行代理業者は、前項第二号に定める日をその営業所等の休日とするときは、" "その事業の規模が著しく小さい場合その他の内閣府令で定める場合を除き、内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "when a specified bank agent makes such a day a holiday of its office, it shall, except in cases specified by Cabinet Office Order such as where the scale of its business is remarkably small, make it available for public inspection by automatic public transmission in the manner specified by Cabinet Office Order"]
 def «第十六条の七第三項_公衆の閲覧に供する義務» (w : «第十六条の七の営業所等の休日の事実»)
     («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -273,7 +277,7 @@ def «第十六条の七第三項_公衆の閲覧に供する義務» (w : «第
   else none
 
 /-- 第三項: 自動公衆送信による公衆の閲覧が内閣府令で定めるところによる（委任事項）。 -/
-@[provision "16_7/3", term "内閣府令で定めるところにより公衆の閲覧に供した" paraphrase "内閣府令で定めるところにより" en "has made it available for public inspection in the manner specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_7/3", term "内閣府令で定めるところにより" en "in the manner specified by Cabinet Office Order" status "delegated"]
 def «第十六条の七第三項_内閣府令で定めるところによる閲覧» (w : «第十六条の七の営業所等の休日の事実»)
     («営業所等» : Ref «商法».«営業所») : Prop :=
   w.«第十六条の七_自動公衆送信による閲覧が内閣府令で定めるところによる» «営業所等» = true
@@ -281,19 +285,5 @@ def «第十六条の七第三項_内閣府令で定めるところによる閲�
 instance (w : «第十六条の七の営業所等の休日の事実») (o : Ref «商法».«営業所») :
     Decidable («第十六条の七第三項_内閣府令で定めるところによる閲覧» w o) := by
   unfold «第十六条の七第三項_内閣府令で定めるところによる閲覧»; infer_instance
-
-/-- 第三項: 店頭掲示と公衆の閲覧の義務がいずれも果たされている（義務が生じないときは真）。 -/
-@[provision "16_7/3"]
-def «第十六条の七第三項の義務を果たしている» (w : «第十六条の七の営業所等の休日の事実»)
-    («特定銀行代理業者» : Ref «民法».«人») («営業所等» : Ref «商法».«営業所») : Prop :=
-  (∀ _d ∈ («第十六条の七第三項_店頭掲示義務» w «特定銀行代理業者» «営業所等»).toList,
-    w.«第十六条の七_休日とする旨を店頭に掲示している» «営業所等» = true) ∧
-  (∀ _d ∈ («第十六条の七第三項_公衆の閲覧に供する義務» w «特定銀行代理業者» «営業所等»).toList,
-    w.«第十六条の七_休日とする旨を自動公衆送信により公衆の閲覧に供している» «営業所等» = true ∧
-      «第十六条の七第三項_内閣府令で定めるところによる閲覧» w «営業所等»)
-
-instance (w : «第十六条の七の営業所等の休日の事実») (p : Ref «民法».«人») (o : Ref «商法».«営業所») :
-    Decidable («第十六条の七第三項の義務を果たしている» w p o) := by
-  unfold «第十六条の七第三項の義務を果たしている»; infer_instance
 
 end «銀行法施行令»

@@ -70,30 +70,30 @@ structure «第十四条の十一の二十八の事実»
   «第十四条の十一の二十八_顧客の氏名又は名称を提供した» : Ref «第十三条の四_第三十七条の四の契機» → Bool
   /-- 第十一号: 顧客が当該銀行に連絡する方法を提供したか。 -/
   «第十四条の十一の二十八_顧客が当該銀行に連絡する方法を提供した» : Ref «第十三条の四_第三十七条の四の契機» → Bool
-attribute [provision "14_11_28/1/1", term "当該銀行の商号を提供した" paraphrase "当該銀行の商号" en "has provided the trade name of the bank"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_当該銀行の商号を提供した»
-attribute [provision "14_11_28/1/2", term "預入金額を提供した" paraphrase "預入金額" en "has provided the deposit amount"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預入金額を提供した»
-attribute [provision "14_11_28/1/2", term "外国通貨で表示される元本の額を提供した" paraphrase "当該外国通貨で表示される元本の額" en "has provided the principal amount denominated in the foreign currency"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_外国通貨で表示される元本の額を提供した»
-attribute [provision "14_11_28/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "has provided whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預金保険の保険金の支払の対象であるかどうかの別を提供した»
-attribute [provision "14_11_28/1/4", term "預入日及び満期日を提供した" paraphrase "預入日及び満期日（自動継続扱いの有無を含む。）" en "has provided the deposit date and maturity date"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預入日及び満期日を提供した»
-attribute [provision "14_11_28/1/5", term "払戻しの方法を提供した" paraphrase "払戻しの方法" en "has provided the method of withdrawal"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_払戻しの方法を提供した»
-attribute [provision "14_11_28/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した" paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has provided the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_利息に関する事項を提供した»
-attribute [provision "14_11_28/1/7", term "預入期間の中途での解約時の取扱いを提供した" paraphrase "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "has provided the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_中途解約時の取扱いを提供した»
-attribute [provision "14_11_28/1/8", term "特定預金等契約の成立の年月日を提供した" paraphrase "当該特定預金等契約の成立の年月日" en "has provided the date on which the specified deposit contract was concluded"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_契約の成立の年月日を提供した»
-attribute [provision "14_11_28/1/9", term "手数料等に関する事項を提供した" paraphrase "当該特定預金等契約に係る手数料等に関する事項" en "has provided the matters concerning fees, etc."] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_手数料等に関する事項を提供した»
-attribute [provision "14_11_28/1/10", term "顧客の氏名又は名称を提供した" paraphrase "顧客の氏名又は名称" en "has provided the name of the customer"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_顧客の氏名又は名称を提供した»
-attribute [provision "14_11_28/1/11", term "顧客が当該銀行に連絡する方法を提供した" paraphrase "顧客が当該銀行に連絡する方法" en "has provided the method by which the customer can contact the bank"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_顧客が当該銀行に連絡する方法を提供した»
+attribute [provision "14_11_28/1/1", term "当該銀行の商号" en "the trade name of the bank"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_当該銀行の商号を提供した»
+attribute [provision "14_11_28/1/2", term "預入金額" en "the deposit amount"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預入金額を提供した»
+attribute [provision "14_11_28/1/2", term "当該外国通貨で表示される元本の額" en "the principal amount denominated in the foreign currency"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_外国通貨で表示される元本の額を提供した»
+attribute [provision "14_11_28/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "whether it is covered by deposit insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預金保険の保険金の支払の対象であるかどうかの別を提供した»
+attribute [provision "14_11_28/1/4", term "預入日及び満期日（自動継続扱いの有無を含む。）" en "the deposit date and maturity date"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_預入日及び満期日を提供した»
+attribute [provision "14_11_28/1/5", term "払戻しの方法" en "the method of withdrawal"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_払戻しの方法を提供した»
+attribute [provision "14_11_28/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "the method of setting, paying and calculating interest and other matters concerning interest"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_利息に関する事項を提供した»
+attribute [provision "14_11_28/1/7", term "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "the treatment on cancellation before the end of the deposit period"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_中途解約時の取扱いを提供した»
+attribute [provision "14_11_28/1/8", term "当該特定預金等契約の成立の年月日" en "the date on which the specified deposit contract was concluded"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_契約の成立の年月日を提供した»
+attribute [provision "14_11_28/1/9", term "当該特定預金等契約に係る手数料等に関する事項" en "the matters concerning fees, etc."] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_手数料等に関する事項を提供した»
+attribute [provision "14_11_28/1/10", term "顧客の氏名又は名称" en "the name of the customer"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_顧客の氏名又は名称を提供した»
+attribute [provision "14_11_28/1/11", term "顧客が当該銀行に連絡する方法" en "the method by which the customer can contact the bank"] «銀行法施行規則».«第十四条の十一の二十八の事実».«第十四条の十一の二十八_顧客が当該銀行に連絡する方法を提供した»
 
 /-! ## 柱書 -/
 
 /-- 当該特定預金等契約（契機に係る契約）。 -/
-@[provision "14_11_28/1"]
+@[provision "14_11_28/1/8", term "当該特定預金等契約" en "the specified deposit contract"]
 def «第十四条の十一の二十八_当該特定預金等契約» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Ref «第十三条の四の契約» :=
   w.«第十三条の四_第三十七条の四の契機に係る契約» k
 
 /-- 第一項柱書: 特定預金等契約が成立したとき（銀行が行う特定預金等契約の締結であつて、法第十三条の四において準用する
 金融商品取引法第三十七条の四の内閣府令で定めるときに当たる事由ではなく、成立の日があるとき）。 -/
-@[provision "14_11_28/1"]
+@[provision "14_11_28/1", term "特定預金等契約が成立したとき" en "when a specified deposit contract has been concluded"]
 def «第十四条の十一の二十八_特定預金等契約が成立したとき» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実»
@@ -108,7 +108,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
 /-! ## 各号 -/
 
 /-- 第一号: 当該銀行の商号を提供した。 -/
-@[provision "14_11_28/1/1"]
+@[provision "14_11_28/1/1", term "当該銀行の商号" en "the trade name of the bank"]
 def «第十四条の十一の二十八第一号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_当該銀行の商号を提供した» k = true
@@ -130,7 +130,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八_元本の額が外国通貨で表示される»; infer_instance
 
 /-- 第二号: 預入金額（元本の額が外国通貨で表示される場合にあつては、当該外国通貨で表示される元本の額）を提供した。 -/
-@[provision "14_11_28/1/2"]
+@[provision "14_11_28/1/2", term "預入金額（元本の額が外国通貨で表示される場合にあつては、当該外国通貨で表示される元本の額）" en "the deposit amount (where the principal amount is denominated in a foreign currency, the principal amount denominated in that foreign currency)"]
 def «第十四条の十一の二十八第二号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   if «第十四条の十一の二十八_元本の額が外国通貨で表示される» w k then
@@ -142,7 +142,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第二号の事項を提供した»; infer_instance
 
 /-- 第三号: 預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した。 -/
-@[provision "14_11_28/1/3"]
+@[provision "14_11_28/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別" en "whether it is covered by insurance payments under Article 53 of the Deposit Insurance Act"]
 def «第十四条の十一の二十八第三号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_預金保険の保険金の支払の対象であるかどうかの別を提供した» k = true
@@ -152,7 +152,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第三号の事項を提供した»; infer_instance
 
 /-- 第四号: 預入日及び満期日（自動継続扱いの有無を含む。）を提供した。 -/
-@[provision "14_11_28/1/4"]
+@[provision "14_11_28/1/4", term "預入日及び満期日（自動継続扱いの有無を含む。）" en "the deposit date and maturity date (including whether automatically renewed)"]
 def «第十四条の十一の二十八第四号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_預入日及び満期日を提供した» k = true
@@ -162,7 +162,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第四号の事項を提供した»; infer_instance
 
 /-- 第五号: 払戻しの方法を提供した。 -/
-@[provision "14_11_28/1/5"]
+@[provision "14_11_28/1/5", term "払戻しの方法" en "the method of withdrawal"]
 def «第十四条の十一の二十八第五号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_払戻しの方法を提供した» k = true
@@ -172,7 +172,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第五号の事項を提供した»; infer_instance
 
 /-- 第六号: 利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した。 -/
-@[provision "14_11_28/1/6"]
+@[provision "14_11_28/1/6", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "the method of setting interest, the method of payment, the method of calculation and other matters concerning interest"]
 def «第十四条の十一の二十八第六号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_利息に関する事項を提供した» k = true
@@ -182,7 +182,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第六号の事項を提供した»; infer_instance
 
 /-- 第七号: 預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）を提供した。 -/
-@[provision "14_11_28/1/7"]
+@[provision "14_11_28/1/7", term "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）" en "the treatment on cancellation before the end of the deposit period (including the method of calculating interest and fees)"]
 def «第十四条の十一の二十八第七号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_中途解約時の取扱いを提供した» k = true
@@ -192,7 +192,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第七号の事項を提供した»; infer_instance
 
 /-- 第八号: 当該特定預金等契約の成立の年月日を提供した。 -/
-@[provision "14_11_28/1/8"]
+@[provision "14_11_28/1/8", term "当該特定預金等契約の成立の年月日" en "the date on which the specified deposit contract was concluded"]
 def «第十四条の十一の二十八第八号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_契約の成立の年月日を提供した» k = true
@@ -202,7 +202,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第八号の事項を提供した»; infer_instance
 
 /-- 第九号: 当該特定預金等契約に係る手数料等（第十四条の十一の十九に規定する手数料等）に関する事項を提供した。 -/
-@[provision "14_11_28/1/9"]
+@[provision "14_11_28/1/9", term "当該特定預金等契約に係る手数料等に関する事項" en "the matters concerning fees, etc. relating to the specified deposit contract"]
 def «第十四条の十一の二十八第九号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_手数料等に関する事項を提供した» k = true
@@ -212,7 +212,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第九号の事項を提供した»; infer_instance
 
 /-- 第十号: 顧客の氏名又は名称を提供した。 -/
-@[provision "14_11_28/1/10"]
+@[provision "14_11_28/1/10", term "顧客の氏名又は名称" en "the name of the customer"]
 def «第十四条の十一の二十八第十号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_顧客の氏名又は名称を提供した» k = true
@@ -222,7 +222,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十八第十号の事項を提供した»; infer_instance
 
 /-- 第十一号: 顧客が当該銀行に連絡する方法を提供した。 -/
-@[provision "14_11_28/1/11"]
+@[provision "14_11_28/1/11", term "顧客が当該銀行に連絡する方法" en "the method by which the customer contacts the bank"]
 def «第十四条の十一の二十八第十一号の事項を提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十八_顧客が当該銀行に連絡する方法を提供した» k = true
@@ -236,7 +236,7 @@ instance (w : «第十四条の十一の二十八の事実») (k : Ref «第十�
 /-- 第一項: 特定預金等契約が成立したときにおける法第十三条の四において準用する金融商品取引法第三十七条の四に規定
 する内閣府令で定める事項は、次に掲げる事項（第一号〜第十一号）とする。特定預金等契約が成立したときに、それらを
 すべて提供した。 -/
-@[provision "14_11_28/1", term "契約締結時交付書面の記載事項" context "銀行" paraphrase "第三十七条の四に規定する内閣府令で定める事項" en "matters to be provided on conclusion of a specified deposit contract (bank)"]
+@[provision "14_11_28/1", term "特定預金等契約が成立したときにおける法第十三条の四において準用する金融商品取引法第三十七条の四に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 37-4 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act when a specified deposit contract has been concluded are the following"]
 def «第十四条の十一の二十八の内閣府令で定める事項をすべて提供した» (w : «第十四条の十一の二十八の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十四条の十一の二十八_特定預金等契約が成立したとき» w k ∧

@@ -29,6 +29,15 @@ namespace «銀行法施行令»
 
 instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令" "銀行法施行令"
 
+/-! ## 第一項 -/
+
+/-- 第一項: 法第十三条の四の規定による技術的読替えは、次の表のとおりとする（表の読替えを適用する定義はこの文の
+中にある。）。 -/
+@[provision "4_6/1", term "法第十三条の四の規定による技術的読替えは、次の表のとおりとする"
+    en "The technical replacement of terms under Article 13-4 of the Act is as shown in the following table", entity]
+structure «第四条の六の技術的読替え» where
+  deriving Repr, DecidableEq
+
 /-! ## 第一行 金融商品取引法第三十四条 -/
 
 /-- 表第一行（金融商品取引法第三十四条、「同条第三十一項第四号」を「第二条第三十一項第四号」と読み替える。）: 銀行は、
@@ -36,8 +45,8 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 種類に属する特定預金等契約を過去に当該特定投資家との間で締結したことがない場合には、当該申込みに係る特定預金等契約
 を締結するまでに、当該特定投資家に対し、第三十四条の二第一項の規定による申出ができる旨を告知しなければならない。 -/
 @[provision "4_6/1", applies "323AC0000000025:34" reading "同条第三十一項第四号" "第二条第三十一項第四号",
-  term "特定投資家への告知義務（第二条第三十一項第四号に掲げる者）"
-    en "duty to notify professional investors (persons listed in Art. 2(31)(iv))", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
+  term "当該特定投資家に対し、当該特定投資家が次条第一項の規定による申出ができる旨を告知しなければならない"
+    en "must notify the professional investor that it may make a request under paragraph (1) of the following Article", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
 def «第四条の六_読替え後の第三十四条の告知義務» (w : «第十三条の四の顧客の事実») («契約» : Ref «第十三条の四の契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第十三条の四_第三十四条の告知義務» w «契約»
@@ -59,7 +68,7 @@ instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条�
 特定預金等契約の締結の業務の内容について広告等をするときに表示すべき事項は、当該銀行の商号とする。表示義務が生じて
 いれば、当該銀行の商号を表示した。 -/
 @[provision "4_6/1", applies "323AC0000000025:37/1/1" reading "商号、名称又は氏名" "商号",
-  term "広告に表示すべき商号" en "trade name to be displayed in advertising", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
+  term "当該金融商品取引業者等の商号" en "the trade name of the financial instruments business operator, etc.", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
 def «第四条の六_読替え後の第三十七条第一項第一号の商号を表示した» (w : «第十三条の四_第三十七条の広告の事実»)
     («広告» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第十三条の四_第三十七条第一項の表示義務» w «広告»).toList, w.«当該銀行の商号を表示した» «広告» = true
@@ -72,7 +81,7 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
 預金等契約を締結しようとするときにあらかじめ顧客に提供すべき第一号の事項は、当該銀行の商号及び住所とする。情報提供
 義務が生じていれば、当該銀行の商号及び住所を提供した。 -/
 @[provision "4_6/1", applies "323AC0000000025:37_3/1/1" reading "商号、名称又は氏名" "商号",
-  term "契約締結前に提供すべき商号及び住所" en "trade name and address to be provided before contract", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
+  term "当該金融商品取引業者等の商号及び住所" en "the trade name and address of the financial instruments business operator, etc.", defines part «銀行法».«第十三条の四_政令で定める技術的読替え»]
 def «第四条の六_読替え後の第三十七条の三第一項第一号の商号及び住所を提供した»
     (w : «第十三条の四_第三十七条の三の事実») («契約» : Ref «第十三条の四の契約») : Prop :=
   ∀ _d ∈ («第十三条の四_第三十七条の三第一項の情報提供義務» w «契約»).toList,

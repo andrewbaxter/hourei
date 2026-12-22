@@ -85,18 +85,20 @@ namespace «第三十五条の二の十一»
 
 /-- 第四号・第六号ニ: 第三十五条の二の十四第一項又は第二項の規定による一の登録（第三十五条の二の三第一項の
 登録）の取消し。 -/
-@[provision "35_2_11/1/4", entity]
+@[provision "35_2_11/1/4", term "取消し" en "revocation", entity]
 structure «第三十五条の二の十四の規定による登録の取消し» where
   deriving Repr, DecidableEq
 
 /-- 第四号・第六号ニ: 登録の取消しの根拠。 -/
-@[provision "35_2_11/1/4"]
+@[provision "35_2_11/1/4", term "第三十五条の二の十四第一項又は第二項" en "Article 35-2-14(1) or (2)"]
 inductive «登録の取消しの根拠» where
   /-- 第三十五条の二の十四第一項による取消し。 -/
   | «第三十五条の二の十四第一項»
   /-- 第三十五条の二の十四第二項による取消し。 -/
   | «第三十五条の二の十四第二項»
   deriving Repr, DecidableEq
+attribute [provision "35_2_11/1/4", term "第三十五条の二の十四第一項" en "Article 35-2-14(1)"] «割賦販売法».«第三十五条の二の十一».«登録の取消しの根拠».«第三十五条の二の十四第一項»
+attribute [provision "35_2_11/1/4", term "第二項" en "paragraph (2) (of Article 35-2-14)"] «割賦販売法».«第三十五条の二の十一».«登録の取消しの根拠».«第三十五条の二の十四第二項»
 
 /-- 第一項・第二項の判断に必要な、登録の申請をした者又は登録少額包括信用購入あつせん業者とその役員等に関する事実
 （人ごと、取消しごと、申請ごと）。第三十三条の二の事実（資産・負債・刑・破産・役員・営業所・暴力団員との関係・申請に
@@ -119,16 +121,17 @@ structure «第三十五条の二の十一の事実» extends «第三十三条�
   /-- 第十一号: その法人の利用者支払可能見込額の算定の方法及び体制（第三十条の五の四の記録）。 -/
   «第三十五条の二の十一_利用者支払可能見込額の算定の方法及び体制» :
     Ref «民法».«人» → «利用者支払可能見込額の算定の方法及び体制»
-attribute [provision "35_2_11/1/4", term "登録を取り消され" paraphrase "第三十五条の二の十四第一項又は第二項の規定により登録を取り消され" en "had the registration revoked"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_受けた登録の取消し»
-attribute [provision "35_2_11/1/4", term "取消しの根拠" paraphrase "第三十五条の二の十四第一項又は第二項の規定により登録を取り消され" en "legal basis of the rescission of registration"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_登録の取消しの根拠»
-attribute [provision "35_2_11/1/4", term "取消しの日" en "date of the rescission"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_取消しの日»
-attribute [provision "35_2_11/1/11", term "利用者支払可能見込額の算定" paraphrase "利用者支払可能見込額の算定について" en "calculation of the user's estimated payable amount"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_利用者支払可能見込額の算定の方法及び体制»
+attribute [provision "35_2_11/1/10", term "整備されていると認められ" actor "経済産業大臣" en "found to have been established"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«少額包括信用購入あつせんの登録について経済産業省令で定める体制が整備されていると認められる»
+attribute [provision "35_2_11/1/4", term "第三十五条の二の十四第一項又は第二項の規定により登録を取り消され" en "had the registration revoked under Article 35-2-14(1) or (2)"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_受けた登録の取消し»
+attribute [provision "35_2_11/1/4", term "第三十五条の二の十四第一項又は第二項の規定により" en "under Article 35-2-14(1) or (2)"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_登録の取消しの根拠»
+attribute [provision "35_2_11/1/4", term "取消しの日" en "date of the revocation"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_取消しの日»
+attribute [provision "35_2_11/1/11", term "利用者支払可能見込額の算定" en "calculation of the user's estimated payable amount"] «割賦販売法».«第三十五条の二の十一».«第三十五条の二の十一の事実».«第三十五条の二の十一_利用者支払可能見込額の算定の方法及び体制»
 
 /-! ## 委任事項 -/
 
 /-- 第三号: 資産の合計額から負債の合計額を控除した額 n が経済産業省令で定める要件を満たす（施行規則が定める。
 その額が省令の定める下限以上である。下限は誰についての事実でもないので規則の引数とする。）。 -/
-@[provision "35_2_11/1/3", term "経済産業省令で定める要件" context "資産の合計額から負債の合計額を控除した額" en "net asset requirement for registration of small-amount comprehensive credit purchase intermediaries specified by METI Order" status "delegated"]
+@[provision "35_2_11/1/3", term "経済産業省令で定める要件" en "net asset requirement for registration of small-amount comprehensive credit purchase intermediaries specified by METI Order" status "delegated"]
 def «経済産業省令で定める要件を満たす» («資産の合計額から負債の合計額を控除した額の下限» : Int) (n : Int) : Prop :=
   «資産の合計額から負債の合計額を控除した額の下限» ≤ n
 
@@ -136,12 +139,12 @@ instance (g n : Int) : Decidable («経済産業省令で定める要件を満�
   unfold «経済産業省令で定める要件を満たす»; infer_instance
 
 /-- 第二項（第十五条第二項の準用）: 資産の合計額は、政令で定めるところにより計算しなければならない。 -/
-@[provision "35_2_11/2", applies "15/2"]
+@[provision "35_2_11/2", applies "15/2", term "資産の合計額" en "total assets"]
 def «資産の合計額» (w : «第三十五条の二の十一の事実») («法人» : Ref «民法».«人») : Nat :=
   «第十五条».«資産の合計額» w.«to第十五条の事実» «法人»
 
 /-- 第二項（第十五条第二項の準用）: 負債の合計額は、政令で定めるところにより計算しなければならない。 -/
-@[provision "35_2_11/2", applies "15/2"]
+@[provision "35_2_11/2", applies "15/2", term "負債の合計額" en "total liabilities"]
 def «負債の合計額» (w : «第三十五条の二の十一の事実») («法人» : Ref «民法».«人») : Nat :=
   «第十五条».«負債の合計額» w.«to第十五条の事実» «法人»
 
@@ -149,8 +152,8 @@ def «負債の合計額» (w : «第三十五条の二の十一の事実») («
 必要な体制、利用者又は購入者若しくは役務の提供を受ける者の苦情を適切かつ迅速に処理するために必要な体制その他の
 包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されている
 と認められる（委任事項。施行規則が定める。）。 -/
-@[provision "35_2_11/1/10", term "包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制" context "登録少額包括信用購入あつせん業者"
-    en "systems specified by METI Order as necessary to ensure fair and proper comprehensive credit purchase intermediation (small-amount registration)"
+@[provision "35_2_11/1/10", term "包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されていると認められ"
+    en "the systems specified by METI Order as necessary to ensure fair and proper comprehensive credit purchase intermediation are found to have been established"
     status "delegated"]
 def «体制が整備されている» (w : «第三十五条の二の十一の事実») («法人» : Ref «民法».«人») : Prop :=
   w.«少額包括信用購入あつせんの登録について経済産業省令で定める体制が整備されていると認められる» «法人» = true
@@ -161,7 +164,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
 /-! ## 第一項各号 -/
 
 /-- 第一号: 法人でない者（第三十三条の二第一項第一号と同じ。）。 -/
-@[provision "35_2_11/1/1"]
+@[provision "35_2_11/1/1", term "法人でない者"
+    en "a person that is not a juridical person"]
 def «第一号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第一号» w.«to第三十三条の二の事実» «申請者»
 
@@ -169,7 +173,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
   unfold «第一号»; infer_instance
 
 /-- 第二号: 外国法人である場合には、国内に営業所を有しない者（第三十三条の二第一項第二号と同じ。）。 -/
-@[provision "35_2_11/1/2"]
+@[provision "35_2_11/1/2", term "外国法人である場合には、国内に営業所を有しない者"
+    en "in the case of a foreign juridical person, a person that has no business office in Japan"]
 def «第二号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第二号» w.«to第三十三条の二の事実» «申請者»
 
@@ -177,7 +182,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
   unfold «第二号»; infer_instance
 
 /-- 第三号: 資産の合計額から負債の合計額を控除した額が経済産業省令で定める要件を満たさない法人。 -/
-@[provision "35_2_11/1/3"]
+@[provision "35_2_11/1/3", term "資産の合計額から負債の合計額を控除した額が経済産業省令で定める要件を満たさない法人"
+    en "a juridical person whose total assets less total liabilities do not satisfy the requirements specified by METI Order"]
 def «第三号» («資産の合計額から負債の合計額を控除した額の下限» : Int) (w : «第三十五条の二の十一の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
@@ -189,7 +195,8 @@ instance (g : Int) (w : «第三十五条の二の十一の事実») (p : Ref «
 
 /-- 第四号: 第三十五条の二の十四第一項又は第二項の規定により登録を取り消され、その取消しの日から五年を経過しない
 法人。 -/
-@[provision "35_2_11/1/4"]
+@[provision "35_2_11/1/4", term "第三十五条の二の十四第一項又は第二項の規定により登録を取り消され、その取消しの日から五年を経過しない法人"
+    en "a juridical person whose registration was revoked under Article 35-2-14(1) or (2), where five years have not passed since the date of the revocation"]
 def «第四号» («基準日» : Date) (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ c ∈ w.«第三十五条の二の十一_受けた登録の取消し» «申請者»,
@@ -201,7 +208,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
 
 /-- 第五号: この法律又は貸金業法の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることが
 なくなつた日から五年を経過しない法人（第三十三条の二第一項第六号と同じ。）。 -/
-@[provision "35_2_11/1/5"]
+@[provision "35_2_11/1/5", term "この法律又は貸金業法の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない法人"
+    en "a juridical person sentenced to a fine under this Act or the Money Lending Business Act, where five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第五号» («基準日» : Date) (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第六号» «基準日» w.«to第三十三条の二の事実» «申請者»
 
@@ -210,7 +218,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
   unfold «第五号»; infer_instance
 
 /-- 第六号イ: 破産手続開始の決定を受けて復権を得ない者（第三十三条の二第一項第七号イと同じ。）。 -/
-@[provision "35_2_11/1/6/1"]
+@[provision "35_2_11/1/6/1", term "破産手続開始の決定を受けて復権を得ない者"
+    en "a person subject to an order commencing bankruptcy proceedings who has not had their rights restored"]
 def «第六号イ» («基準日» : Date) (w : «第三十五条の二の十一の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号イ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -220,7 +229,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
 
 /-- 第六号ロ: 拘禁刑以上の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を
 経過しない者（第三十三条の二第一項第七号ロと同じ。）。 -/
-@[provision "35_2_11/1/6/2"]
+@[provision "35_2_11/1/6/2", term "拘禁刑以上の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者"
+    en "a person sentenced to imprisonment or a heavier punishment, where five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第六号ロ» («基準日» : Date) (w : «第三十五条の二の十一の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号ロ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -232,7 +242,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
 三第七項及び第三十二条の十一第一項の規定を除く。）に違反し、又は刑法若しくは暴力行為等処罰に関する法律の罪を
 犯し、罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者
 （第三十三条の二第一項第七号ハと同じ。）。 -/
-@[provision "35_2_11/1/6/3"]
+@[provision "35_2_11/1/6/3", term "この法律、貸金業法若しくは暴力団員による不当な行為の防止等に関する法律の規定（同法第三十二条の三第七項及び第三十二条の十一第一項の規定を除く。）に違反し、又は刑法若しくは暴力行為等処罰に関する法律の罪を犯し、罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者"
+    en "a person sentenced to a fine for violating this Act, the Money Lending Business Act or the Act on Prevention of Unjust Acts by Organized Crime Group Members (excluding Articles 32-3(7) and 32-11(1) of that Act), or for a crime under the Penal Code or the Act on Punishment of Physical Violence and Others, where five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第六号ハ» («基準日» : Date) (w : «第三十五条の二の十一の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号ハ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -244,7 +255,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
 れた場合において、その処分のあつた日前三十日以内にその登録少額包括信用購入あつせん業者の役員であつた者で、その
 処分のあつた日から五年を経過しないもの。取り消された者は状況の人のうちから探す（取消しの後は登録少額包括信用購入
 あつせん業者でないので、そうであることは問わない。）。 -/
-@[provision "35_2_11/1/6/4"]
+@[provision "35_2_11/1/6/4", term "登録少額包括信用購入あつせん業者が第三十五条の二の十四第一項又は第二項の規定により登録を取り消された場合において、その処分のあつた日前三十日以内にその登録少額包括信用購入あつせん業者の役員であつた者で、その処分のあつた日から五年を経過しないもの"
+    en "where the registration of a registered small-amount comprehensive credit purchase intermediary was revoked under Article 35-2-14(1) or (2), a person who was its officer within 30 days before the date of the disposition and for whom five years have not passed since that date"]
 def «第六号ニ» («基準日» : Date) (w : «第三十五条の二の十一の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«第三十五条の二の十一_受けた登録の取消し» q,
     «第三十三条の二».«処分のあつた日前三十日以内に役員であつた» w.«to第三十三条の二の事実»
@@ -256,16 +268,18 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
   unfold «第六号ニ»; infer_instance
 
 /-- 第六号ホ: 暴力団員等（第三十三条の二第一項第七号ホと同じ。）。 -/
-@[provision "35_2_11/1/6/5"]
+@[provision "35_2_11/1/6/5", term "暴力団員等"
+    en "an organized crime group member, etc."]
 def «第六号ホ» («基準日» : Date) (w : «第三十五条の二の十一の事実») («役員» : Ref «民法».«人») : Prop :=
-  «第三十三条の二».«第七号ホ» «基準日» w.«to第三十三条の二の事実» «役員»
+  «割賦販売法».«暴力団員等» «基準日» w.«to第三十三条の二の事実».«to第五十二条の六十九の事実» «役員»
 
 instance («基準日» : Date) (w : «第三十五条の二の十一の事実») (p : Ref «民法».«人») :
     Decidable («第六号ホ» «基準日» w p) := by
   unfold «第六号ホ»; infer_instance
 
 /-- 第六号: その法人の役員（第三十二条第一項第四号括弧書）であつて、イからホまでのいずれかに該当する者。 -/
-@[provision "35_2_11/1/6"]
+@[provision "35_2_11/1/6", term "役員のうちに次のいずれかに該当する者"
+    en "an officer falling under any of the following"]
 def «欠格の役員» («基準日» : Date) (w : «第三十五条の二の十一の事実») («法人» «役員» : Ref «民法».«人») : Prop :=
   «割賦販売法».«役員» w.«to第三十二条の役員の事実» «法人» «役員» ∧
   («第六号イ» «基準日» w «役員» ∨ «第六号ロ» «基準日» w «役員» ∨ «第六号ハ» «基準日» w «役員» ∨
@@ -276,7 +290,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
   unfold «欠格の役員»; infer_instance
 
 /-- 第六号: 役員のうちに次のいずれかに該当する者のある法人。役員は状況の人のうちから探す。 -/
-@[provision "35_2_11/1/6"]
+@[provision "35_2_11/1/6", term "役員のうちに次のいずれかに該当する者のある法人"
+    en "a juridical person any of whose officers falls under any of the following"]
 def «第六号» («基準日» : Date) (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ o ∈ w.«この状況の人», «欠格の役員» «基準日» w «申請者» o
@@ -286,7 +301,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
   unfold «第六号»; infer_instance
 
 /-- 第七号: 暴力団員等がその事業活動を支配する法人（第三十三条の二第一項第八号と同じ。）。 -/
-@[provision "35_2_11/1/7"]
+@[provision "35_2_11/1/7", term "暴力団員等がその事業活動を支配する法人"
+    en "a juridical person whose business activities are controlled by organized crime group members, etc."]
 def «第七号» («基準日» : Date) (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第八号» «基準日» w.«to第三十三条の二の事実» «申請者»
 
@@ -296,7 +312,8 @@ instance («基準日» : Date) (w : «第三十五条の二の十一の事実»
 
 /-- 第八号: 暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれのある法人（第三十三条の二
 第一項第九号と同じ。）。 -/
-@[provision "35_2_11/1/8"]
+@[provision "35_2_11/1/8", term "暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれのある法人"
+    en "a juridical person likely to engage organized crime group members, etc. in its business or use them as assistants in its business"]
 def «第八号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第九号» w.«to第三十三条の二の事実» «申請者»
 
@@ -305,7 +322,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
 
 /-- 第九号: 包括信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の
 理由がある法人として経済産業省令で定めるもの（第三十三条の二第一項第十号と同じ。）。 -/
-@[provision "35_2_11/1/9"]
+@[provision "35_2_11/1/9", term "包括信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の理由がある法人として経済産業省令で定めるもの"
+    en "a juridical person specified by METI Order as one for which there are reasonable grounds to find it likely to commit wrongful or unfaithful acts in the business of comprehensive credit purchase intermediation"]
 def «第九号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第十号» w.«to第三十三条の二の事実» «申請者»
 
@@ -315,7 +333,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
 /-- 第十号: 第三十五条の十六第一項及び第三項に規定する措置その他この法律に定める措置の円滑な実施を確保するために
 必要な体制、苦情を適切かつ迅速に処理するために必要な体制その他の経済産業省令で定める体制が整備されていると認め
 られない法人。 -/
-@[provision "35_2_11/1/10"]
+@[provision "35_2_11/1/10", term "第三十五条の十六第一項及び第三項に規定する措置その他この法律に定める措置の円滑な実施を確保するために必要な体制、利用者又は購入者若しくは役務の提供を受ける者の苦情を適切かつ迅速に処理するために必要な体制その他の包括信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されていると認められない法人"
+    en "a juridical person not found to have established the systems specified by METI Order as necessary to ensure fair and proper comprehensive credit purchase intermediation, such as systems necessary to ensure smooth implementation of the measures under Article 35-16(1) and (3) and other measures under this Act, and systems necessary to handle complaints appropriately and promptly"]
 def «第十号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧ ¬ «体制が整備されている» w «申請者»
 
@@ -325,7 +344,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
 /-- 第十一号イ: 当該算定の方法が、利用者の支払能力に関する情報を高度な技術的手法を用いて分析することにより
 利用者支払可能見込額を適確に算定することを可能とするものとして経済産業省令で定める基準に適合しないもので
 あること（第三十条の五の四第一項第一号の基準）。 -/
-@[provision "35_2_11/1/11/1"]
+@[provision "35_2_11/1/11/1", term "当該算定の方法が、利用者の支払能力に関する情報を高度な技術的手法を用いて分析することにより利用者支払可能見込額を適確に算定することを可能とするものとして経済産業省令で定める基準に適合しないものであること"
+    en "the calculation method does not conform to the standard specified by METI Order as enabling accurate calculation of the user's estimated payable amount by analysing information on users' ability to pay with advanced technical methods"]
 def «第十一号イ» (m : «利用者支払可能見込額の算定の方法及び体制») : Prop :=
   ¬ «第三十条の五の四».«第一号の基準に適合する» m
 
@@ -334,7 +354,8 @@ instance (m : «利用者支払可能見込額の算定の方法及び体制») 
 
 /-- 第十一号ロ: 当該算定を行う体制が、経済産業省令で定める基準に適合しないものであること（第三十条の五の四
 第一項第二号の基準）。 -/
-@[provision "35_2_11/1/11/2"]
+@[provision "35_2_11/1/11/2", term "当該算定を行う体制が、経済産業省令で定める基準に適合しないものであること"
+    en "the system for performing the calculation does not conform to the standard specified by METI Order"]
 def «第十一号ロ» (m : «利用者支払可能見込額の算定の方法及び体制») : Prop :=
   ¬ «第三十条の五の四».«第二号の基準に適合する» m
 
@@ -343,7 +364,8 @@ instance (m : «利用者支払可能見込額の算定の方法及び体制») 
 
 /-- 第十一号: 利用者支払可能見込額の算定について、次のいずれかに該当する法人（算定の方法及び体制 m について。
 第三十五条の二の十二第二項が変更に係る方法及び体制について準用する。）。 -/
-@[provision "35_2_11/1/11"]
+@[provision "35_2_11/1/11", term "利用者支払可能見込額の算定について、次のいずれかに該当する法人"
+    en "a juridical person that, regarding the calculation of the user's estimated payable amount, falls under either of the following"]
 def «第十一号» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人»)
     (m : «利用者支払可能見込額の算定の方法及び体制») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧ («第十一号イ» m ∨ «第十一号ロ» m)
@@ -353,7 +375,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
   unfold «第十一号»; infer_instance
 
 /-- 第一項: 次の各号のいずれかに該当する（第十一号はその法人の算定の方法及び体制について）。 -/
-@[provision "35_2_11/1"]
+@[provision "35_2_11/1", term "次の各号のいずれかに該当する"
+    en "falls under any of the following items"]
 def «各号のいずれかに該当する» («基準日» : Date) («資産の合計額から負債の合計額を控除した額の下限» : Int)
     (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第一号» w «申請者» ∨ «第二号» w «申請者» ∨
@@ -370,12 +393,13 @@ instance («基準日» : Date) (g : Int) (w : «第三十五条の二の十一�
 
 /-- 第一項: 第三十五条の二の九第一項の申請書を提出した者（第三十五条の二の三第一項の登録を受けようとする者が、
 その申請の申請書を経済産業大臣（その登録の権限を第四十八条により行使する行政機関）に提出した。）。 -/
-@[provision "35_2_11/1"]
+@[provision "35_2_11/1", term "第三十五条の二の九第一項の申請書を提出した者"
+    en "a person who has submitted the written application under Article 35-2-9(1)"]
 def «第三十五条の二の九第一項の申請書を提出した者» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
   «第三十五条の二の三第一項の登録を受けようとする者» w.«to第三十五条の二の三第一項の登録の申請の事実» «申請者» ∧
   «登録の申請» ∈ w.«提出した登録の申請» «申請者» ∧
-  «申請書を経済産業大臣に提出した» w.«to登録の申請の事実» «第三十五条の二の三第一項の登録の権限» «申請者»
+  «申請書を経済産業大臣に提出した» w.«to第三十二条の登録の申請の事実» «第三十五条の二の三第一項の登録の権限» «申請者»
     «登録の申請»
 
 instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
@@ -384,7 +408,8 @@ instance (w : «第三十五条の二の十一の事実») (p : Ref «民法».�
 
 /-- 第一項: 申請書を提出した者が各号のいずれかに該当するとき、又は申請書等に虚偽の記載等があるとき（登録を
 拒否すべき場合）。 -/
-@[provision "35_2_11/1", term "登録の拒否" context "第三十五条の二の十一" paraphrase "その登録を拒否しなければならない" en "refusal of registration of small-amount comprehensive credit purchase intermediaries"]
+@[provision "35_2_11/1", term "第三十五条の二の九第一項の申請書を提出した者が次の各号のいずれかに該当するとき、又は当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けているとき"
+    en "where a person who has submitted the written application under Article 35-2-9(1) falls under any of the following items, or where the application or its attachments contain a false statement on an important matter or lack a statement of an important fact"]
 def «登録を拒否すべき場合» («基準日» : Date) («資産の合計額から負債の合計額を控除した額の下限» : Int)
     (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») : Prop :=
   «第三十五条の二の九第一項の申請書を提出した者» w «申請者» «登録の申請» ∧
@@ -397,7 +422,8 @@ instance («基準日» : Date) (g : Int) (w : «第三十五条の二の十一�
 
 /-- 第一項: 経済産業大臣は、…ときは、その登録を拒否しなければならない。第三十五条の二の三第一項の登録の権限を
 行使する行政機関（第四十八条）が申請者に対して負う。期限の定めはない。 -/
-@[provision "35_2_11/1"]
+@[provision "35_2_11/1", term "経済産業大臣は、第三十五条の二の九第一項の申請書を提出した者が次の各号のいずれかに該当するとき、又は当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けているときは、その登録を拒否しなければならない"
+    en "the Minister of Economy, Trade and Industry shall refuse the registration where a person who has submitted the written application under Article 35-2-9(1) falls under any of the following items, or where the application or its attachments contain a false statement on an important matter or lack a statement of an important fact"]
 def «登録を拒否する義務» («基準日» : Date) («資産の合計額から負債の合計額を控除した額の下限» : Int)
     (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -423,7 +449,9 @@ instance («基準日» : Date) (g : Int) (w : «第三十五条の二の十一�
 /-- 第二項（第十五条第三項の準用）: 経済産業大臣は、第三十五条の二の九第一項の規定による登録の申請があつた場合
 において、登録を拒否したときは、遅滞なく、その理由を示して、その旨を申請者に通知しなければならない。第三十五条の
 二の三第一項の登録の権限を行使する行政機関（第四十八条）が申請者に対して負う。 -/
-@[provision "35_2_11/2", applies "15/3"]
+@[provision "35_2_11/2", applies "15/3",
+    term "第十五条第二項及び第三項の規定は、第三十五条の二の九第一項の規定による登録の申請があつた場合に準用する"
+    en "Article 15(2) and (3) apply mutatis mutandis where an application for registration under Article 35-2-9(1) has been filed (the Minister shall notify a refused applicant without delay, stating the reasons)"]
 def «拒否の通知の義務» (w : «第三十五条の二の十一の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十五条の二の九第一項の申請書を提出した者» w «申請者» «登録の申請» ∧

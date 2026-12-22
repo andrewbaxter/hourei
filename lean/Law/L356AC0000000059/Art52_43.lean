@@ -36,7 +36,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）。預金又は定期積金等の
 受入れ、資金の貸付け又は手形の割引、為替取引を内容とする契約の締結の代理又は媒介のいずれか。 -/
-@[provision "52_43/1", term "銀行代理行為" en "bank agency act"]
+@[provision "52_43/1", term "第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という" en "the acts listed in the items of Article 2, paragraph 14 (referred to as \"bank agency acts\" in this Chapter)"]
 def «第五十二条の四十三_銀行代理行為» (w : «銀行代理業の事実») (a : Ref «銀行代理行為») : Prop :=
   «預金等の受入れの代理又は媒介» w a ∨ «貸付け等の代理又は媒介» w a ∨ «為替取引の代理又は媒介» w a
 
@@ -47,7 +47,7 @@ instance (w : «銀行代理業の事実») (a : Ref «銀行代理行為») :
 /-! ## 事実 -/
 
 /-- 第一項: 顧客からの金銭その他の財産の一の交付。 -/
-@[provision "52_43/1", entity]
+@[provision "52_43/1", term "金銭その他の財産の交付" en "delivery of money or other property", entity]
 structure «顧客からの財産の交付» where
   deriving Repr, DecidableEq
 
@@ -63,14 +63,15 @@ structure «分別管理の事実» extends «銀行代理業の事実» where
   /-- 内閣府令で定めるところにより、交付を受けた財産を自己の固有財産と分別して管理しているか（方法は内閣府令に
   委任）。 -/
   «内閣府令で定めるところにより固有財産と分別して管理している» : Ref «顧客からの財産の交付» → Bool
+attribute [provision "52_43/1", term "内閣府令で定めるところにより、自己の固有財産と分別して管理" en "manages it separately from its own property as specified by Cabinet Office Order"] «銀行法».«分別管理の事実».«内閣府令で定めるところにより固有財産と分別して管理している»
 attribute [provision "52_43/1", term "顧客から金銭その他の財産の交付を受けた" en "has received money or other property from a customer"] «銀行法».«分別管理の事実».«顧客から受けた財産の交付»
-attribute [provision "52_43/1", term "交付に係る行為" paraphrase "に関して顧客から金銭その他の財産の交付を受けた" en "act to which the delivery relates"] «銀行法».«分別管理の事実».«交付に係る行為»
+attribute [provision "52_43/1", term "第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）に関して顧客から金銭その他の財産の交付を受けた" en "act in relation to which the money or other property was delivered by the customer"] «銀行法».«分別管理の事実».«交付に係る行為»
 
 /-! ## 第一項 分別管理 -/
 
 /-- 第一項: 銀行代理行為に関して顧客から金銭その他の財産の交付を受けた（その交付がその顧客からの交付の一覧に
 あり、関係する行為が銀行代理行為である。）。 -/
-@[provision "52_43/1"]
+@[provision "52_43/1", term "第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）に関して顧客から金銭その他の財産の交付を受けた" en "has received money or other property from a customer in relation to a bank agency act"]
 def «第五十二条の四十三_銀行代理行為に関して財産の交付を受けた» (w : «分別管理の事実»)
     («交付を受けた者» «顧客» : Ref «民法».«人») (x : Ref «顧客からの財産の交付») : Prop :=
   x ∈ w.«顧客から受けた財産の交付» «交付を受けた者» «顧客» ∧
@@ -80,34 +81,16 @@ instance (w : «分別管理の事実») (p c : Ref «民法».«人») (x : Ref
     Decidable («第五十二条の四十三_銀行代理行為に関して財産の交付を受けた» w p c x) := by
   unfold «第五十二条の四十三_銀行代理行為に関して財産の交付を受けた»; infer_instance
 
-/-- 第一項（義務の内容の骨格）: 対象となる行為に関して顧客から金銭その他の財産の交付を受けた場合には、
-交付を受けた者は、その顧客に対し、自己の固有財産と分別して管理する（期限の定めのない継続的な義務）。対象と
-なる行為に関して交付を受けたことの判断（本条では銀行代理行為、第五十二条の二の十の準用では外国銀行代理業務に
-係る行為）を引数とする。 -/
-@[provision "52_43/1"]
-def «第五十二条の四十三_交付を受けた場合の分別管理» («交付を受けた者» «顧客» : Ref «民法».«人»)
-    (p : Prop) [Decidable p] : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if p then
-    some { obligor := .person «交付を受けた者», owedTo := .person «顧客», deadline := .continuing }
-  else none
-
-/-- 第一項（義務の内容）: 銀行代理行為に関して顧客から金銭その他の財産の交付を受けた場合には、内閣府令で定める
-ところにより、自己の固有財産と分別して管理する（期限の定めのない継続的な義務）。交付を受けた者の地位を問わない。 -/
-@[provision "52_43/1"]
-def «第五十二条の四十三_分別管理の内容» (w : «分別管理の事実»)
-    («交付を受けた者» «顧客» : Ref «民法».«人») (x : Ref «顧客からの財産の交付») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第五十二条の四十三_交付を受けた場合の分別管理» «交付を受けた者» «顧客»
-    («第五十二条の四十三_銀行代理行為に関して財産の交付を受けた» w «交付を受けた者» «顧客» x)
-
 /-- 第一項: 銀行代理業者は、銀行代理行為に関して顧客から金銭その他の財産の交付を受けた場合には、内閣府令で
 定めるところにより、自己の固有財産と分別して管理しなければならない。 -/
-@[provision "52_43/1", term "銀行代理業者の分別管理" paraphrase "自己の固有財産と分別して管理しなければならない" en "segregated management by bank agent"]
+@[provision "52_43/1", term "銀行代理業者は、第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）に関して顧客から金銭その他の財産の交付を受けた場合には、内閣府令で定めるところにより、自己の固有財産と分別して管理しなければならない"
+    en "a bank agent that has received money or other property from a customer in relation to a bank agency act must manage it separately from its own property as specified by Cabinet Office Order"]
 def «第五十二条の四十三第一項_分別管理義務» (w : «分別管理の事実»)
     («銀行代理業者» «顧客» : Ref «民法».«人») (x : Ref «顧客からの財産の交付») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» then
-    «第五十二条の四十三_分別管理の内容» w «銀行代理業者» «顧客» x
+  if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
+      «第五十二条の四十三_銀行代理行為に関して財産の交付を受けた» w «銀行代理業者» «顧客» x then
+    some { obligor := .person «銀行代理業者», owedTo := .person «顧客», deadline := .continuing }
   else none
 
 /-- 第一項: 内閣府令で定めるところにより自己の固有財産と分別して管理する（方法は内閣府令に委任）。 -/

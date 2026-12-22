@@ -11,8 +11,7 @@ import Law.L356AC0000000059.Art13_2
   者との間で、…同種及び同量の取引を同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行
   に不利な条件」は、比較の相手方と仮定の取引条件の認定を要するので、判断を要する事項（`status "open"`）とする。
 * 法第十三条の二の `«第十三条の二第一号の内閣府令で定める取引»`（入力）は本条の
-  `«第十四条の十の内閣府令で定める取引»` に置き換えられる（`defines` 属性）。その入力を本条の判断で置き換えた状況を
-  法の `«第十三条の二第一項第一号»`・`«第十三条の二第一項に違反する»` に渡す定義も置く。
+  `«第十四条の十の内閣府令で定める取引»` に置き換えられる（`defines` 属性）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -23,8 +22,6 @@ import Law.L356AC0000000059.Art13_2
   `«第十三条の二の相手方が特定関係者である»`）による。参照符号化は相手方の別（特定関係者自身かその顧客か）と
   特定関係者の番号を入力としていたが、関係による符号化では相手方その人が特定関係者であるかで判断する。特定関係者の
   顧客との取引は本条に当たらない（第十四条の十一の対象）。
-* 法の状況への適用では、法第十三条の二の取引の事実「第一号の内閣府令で定める取引に該当する」を、その取引をする
-  銀行についての本条の判断で置き換える（`«第十四条の十を適用した取引又は行為の事実»`）。
 -/
 
 open Horei «銀行法»
@@ -44,11 +41,13 @@ structure «第十四条の十の事実» extends «第十三条の二の取引�
   «第十四条の十_同様の者との取引の条件と比べて銀行に不利な条件で行われる» :
     Ref «第十三条の二の取引又は行為» → Bool
 
+attribute [provision "14_10/1", term "当該銀行が、その営む業務の種類、規模及び信用度等に照らして当該特定関係者と同様であると認められる当該特定関係者以外の者との間で、当該特定関係者との間で行う取引と同種及び同量の取引を同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる" en "the transaction is carried out on terms less favourable to the bank than those of a comparable transaction with a similar third party"] «第十四条の十の事実».«第十四条の十_同様の者との取引の条件と比べて銀行に不利な条件で行われる»
+
 /-! ## 判断を要する事項 -/
 
 /-- 第十四条の十: 当該特定関係者と同様であると認められる当該特定関係者以外の者との間で同種及び同量の取引を
 同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる。 -/
-@[provision "14_10/1", term "当該銀行に不利な条件で行われる" en "is carried out on terms less favourable to the bank than comparable transactions with a similar third party" status "open"]
+@[provision "14_10/1", term "当該銀行が、その営む業務の種類、規模及び信用度等に照らして当該特定関係者と同様であると認められる当該特定関係者以外の者との間で、当該特定関係者との間で行う取引と同種及び同量の取引を同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる" en "the bank carries it out on terms less favourable to the bank than the terms that would arise if the bank carried out a transaction of the same kind and amount, under similar circumstances, with a person other than the specified related party who is recognised as similar to that party in light of the type and scale of business it conducts, its creditworthiness and so on" status "open"]
 def «第十四条の十の銀行に不利な条件» (w : «第十四条の十の事実») («取引» : Ref «第十三条の二の取引又は行為») :
     Prop :=
   w.«第十四条の十_同様の者との取引の条件と比べて銀行に不利な条件で行われる» «取引» = true
@@ -63,7 +62,7 @@ instance (w : «第十四条の十の事実») (t : Ref «第十三条の二の�
 あると認められる当該特定関係者以外の者との間で、当該特定関係者との間で行う取引と同種及び同量の取引を同様の
 状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる取引をいう。
 銀行が特定関係者（相手方）との間で行う取引がこれに当たる。 -/
-@[provision "14_10/1", term "法第十三条の二第一号に規定する内閣府令で定める取引" en "transactions specified under Article 13-2, item 1 of the Act", defines «銀行法».«第十三条の二第一号の内閣府令で定める取引»]
+@[provision "14_10/1", term "法第十三条の二第一号に規定する内閣府令で定める取引は、当該銀行が、その営む業務の種類、規模及び信用度等に照らして当該特定関係者と同様であると認められる当該特定関係者以外の者との間で、当該特定関係者との間で行う取引と同種及び同量の取引を同様の状況の下で行つた場合に成立することとなる取引の条件と比べて、当該銀行に不利な条件で行われる取引をいう" en "the transactions specified by Cabinet Office Order under Article 13-2, item 1 of the Act are transactions the bank carries out with the specified related party on terms less favourable to the bank than those that would arise in a transaction of the same kind and amount, under similar circumstances, with a comparable person other than that party", defines «銀行法».«第十三条の二第一号の内閣府令で定める取引»]
 def «第十四条の十の内閣府令で定める取引» (w : «第十四条の十の事実») («銀行» : Ref «民法».«人»)
     («取引» : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二の相手方が特定関係者である» w.«to第十三条の二の取引又は行為の事実» «銀行» «取引» ∧
@@ -72,35 +71,5 @@ def «第十四条の十の内閣府令で定める取引» (w : «第十四条�
 instance (w : «第十四条の十の事実») (b : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») :
     Decidable («第十四条の十の内閣府令で定める取引» w b t) := by
   unfold «第十四条の十の内閣府令で定める取引»; infer_instance
-
-/-! ## 法第十三条の二への適用 -/
-
-/-- 第十四条の十: 法第十三条の二の事実のうち、第一号の内閣府令で定める取引に該当するかの入力（委任事項）を、
-その取引をする銀行についての本条の判断で置き換えたもの。 -/
-@[provision "14_10/1"]
-def «第十四条の十を適用した取引又は行為の事実» (w : «第十四条の十の事実») : «第十三条の二の取引又は行為の事実» :=
-  { w.«to第十三条の二の取引又は行為の事実» with
-    «第十三条の二第一号の内閣府令で定める取引に該当する» := fun t =>
-      decide («第十四条の十の内閣府令で定める取引» w (w.«第十三条の二_取引又は行為をする者» t) t) }
-
-/-- 第十四条の十: 本条を適用した法第十三条の二第一項第一号の取引に当たる。 -/
-@[provision "14_10/1"]
-def «第十四条の十を適用した法第十三条の二第一項第一号» (w : «第十四条の十の事実») («銀行» : Ref «民法».«人»)
-    («取引» : Ref «第十三条の二の取引又は行為») : Prop :=
-  «第十三条の二第一項第一号» («第十四条の十を適用した取引又は行為の事実» w) «銀行» «取引»
-
-instance (w : «第十四条の十の事実») (b : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») :
-    Decidable («第十四条の十を適用した法第十三条の二第一項第一号» w b t) := by
-  unfold «第十四条の十を適用した法第十三条の二第一項第一号»; infer_instance
-
-/-- 第十四条の十: 本条を適用した法第十三条の二第一項の禁止に違反する。 -/
-@[provision "14_10/1"]
-def «第十四条の十を適用した法第十三条の二第一項に違反する» (w : «第十四条の十の事実») («銀行» : Ref «民法».«人»)
-    («取引» : Ref «第十三条の二の取引又は行為») : Prop :=
-  «第十三条の二第一項に違反する» («第十四条の十を適用した取引又は行為の事実» w) «銀行» «取引»
-
-instance (w : «第十四条の十の事実») (b : Ref «民法».«人») (t : Ref «第十三条の二の取引又は行為») :
-    Decidable («第十四条の十を適用した法第十三条の二第一項に違反する» w b t) := by
-  unfold «第十四条の十を適用した法第十三条の二第一項に違反する»; infer_instance
 
 end «銀行法施行規則»

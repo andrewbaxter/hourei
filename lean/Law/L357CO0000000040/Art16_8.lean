@@ -45,7 +45,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第一項の判断に必要な、人についての事実（法人の種類は共有の人の事実、長期信用銀行は法第十六条の二による。）。 -/
 @[provision "16_8/1", situation]
-structure «第十六条の八第一項の事実» extends «子会社の範囲に関する事実», «民法».«人の事実» where
+structure «第十六条の八第一項の事実» extends «第十六条の二の事実», «民法».«人の事実» where
   /-- 第五号: その者が農業協同組合法第十条第一項第三号の事業（組合員の貯金又は定期積金の受入れ）を行うか（同法は
   未符号化）。 -/
   «第十六条の八_農業協同組合法第十条第一項第三号の事業を行う» : Ref «民法».«人» → Bool
@@ -58,6 +58,11 @@ structure «第十六条の八第一項の事実» extends «子会社の範囲�
   «第十六条の八_水産業協同組合法第九十三条第一項第二号の事業を行う» : Ref «民法».«人» → Bool
   /-- 第六号: その者が水産業協同組合法第九十七条第一項第二号の事業（所属員の貯金又は定期積金の受入れ）を行うか。 -/
   «第十六条の八_水産業協同組合法第九十七条第一項第二号の事業を行う» : Ref «民法».«人» → Bool
+attribute [provision "16_8/1/5", term "農業協同組合法第十条第一項第三号の事業を行う" en "conducts the business under Article 10(1)(iii) of the Agricultural Cooperatives Act"] «銀行法施行令».«第十六条の八第一項の事実».«第十六条の八_農業協同組合法第十条第一項第三号の事業を行う»
+attribute [provision "16_8/1/6", term "水産業協同組合法第十一条第一項第四号の事業を行う" en "conducts the business under Article 11(1)(iv) of the Fishery Cooperatives Act"] «銀行法施行令».«第十六条の八第一項の事実».«第十六条の八_水産業協同組合法第十一条第一項第四号の事業を行う»
+attribute [provision "16_8/1/6", term "同法第八十七条第一項第四号の事業を行う" en "conducts the business under Article 87(1)(iv) of the same Act"] «銀行法施行令».«第十六条の八第一項の事実».«第十六条の八_水産業協同組合法第八十七条第一項第四号の事業を行う»
+attribute [provision "16_8/1/6", term "同法第九十三条第一項第二号の事業を行う" en "conducts the business under Article 93(1)(ii) of the same Act"] «銀行法施行令».«第十六条の八第一項の事実».«第十六条の八_水産業協同組合法第九十三条第一項第二号の事業を行う»
+attribute [provision "16_8/1/6", term "同法第九十七条第一項第二号の事業を行う" en "conducts the business under Article 97(1)(ii) of the same Act"] «銀行法施行令».«第十六条の八第一項の事実».«第十六条の八_水産業協同組合法第九十七条第一項第二号の事業を行う»
 
 /-! ## 他の法律の規定する事業 -/
 
@@ -78,8 +83,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 -- PLACEHOLDER 322AC0000000132:10/1/3 «農業協同組合法第十条第一項第三号の事業を行う»
 /-- 農業協同組合法第十条第一項第三号の事業（組合員の貯金又は定期積金の受入れ）を行う（同法は未符号化であり
 入力とする。）。 -/
-@[provision "16_8/1/5", term "農業協同組合法第十条第一項第三号の事業"
-    en "business under Article 10(1)(iii) of the Agricultural Cooperatives Act" status "external"]
+@[provision "16_8/1/5", term "農業協同組合法第十条第一項第三号の事業を行う"
+    en "conducts the business under Article 10(1)(iii) of the Agricultural Cooperatives Act" status "external"]
 def «農業協同組合法第十条第一項第三号の事業を行う» (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») : Prop :=
   w.«第十六条の八_農業協同組合法第十条第一項第三号の事業を行う» p = true
 
@@ -90,8 +95,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 -- PLACEHOLDER 323AC0000000242:11/1/4 «水産業協同組合法第十一条第一項第四号の事業を行う»
 /-- 水産業協同組合法第十一条第一項第四号の事業（組合員の貯金又は定期積金の受入れ）を行う（同法は未符号化で
 あり入力とする。）。 -/
-@[provision "16_8/1/6", term "水産業協同組合法第十一条第一項第四号の事業"
-    en "business under Article 11(1)(iv) of the Fishery Cooperatives Act" status "external"]
+@[provision "16_8/1/6", term "水産業協同組合法第十一条第一項第四号の事業を行う"
+    en "conducts the business under Article 11(1)(iv) of the Fishery Cooperatives Act" status "external"]
 def «水産業協同組合法第十一条第一項第四号の事業を行う» (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«第十六条の八_水産業協同組合法第十一条第一項第四号の事業を行う» p = true
@@ -103,8 +108,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 -- PLACEHOLDER 323AC0000000242:87/1/4 «水産業協同組合法第八十七条第一項第四号の事業を行う»
 /-- 水産業協同組合法第八十七条第一項第四号の事業（所属員の貯金又は定期積金の受入れ）を行う（同法は未符号化で
 あり入力とする。）。 -/
-@[provision "16_8/1/6", term "水産業協同組合法第八十七条第一項第四号の事業"
-    en "business under Article 87(1)(iv) of the Fishery Cooperatives Act" status "external"]
+@[provision "16_8/1/6", term "同法第八十七条第一項第四号の事業を行う"
+    en "conducts the business under Article 87(1)(iv) of the same Act" status "external"]
 def «水産業協同組合法第八十七条第一項第四号の事業を行う» (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«第十六条の八_水産業協同組合法第八十七条第一項第四号の事業を行う» p = true
@@ -116,8 +121,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 -- PLACEHOLDER 323AC0000000242:93/1/2 «水産業協同組合法第九十三条第一項第二号の事業を行う»
 /-- 水産業協同組合法第九十三条第一項第二号の事業（組合員の貯金又は定期積金の受入れ）を行う（同法は未符号化で
 あり入力とする。）。 -/
-@[provision "16_8/1/6", term "水産業協同組合法第九十三条第一項第二号の事業"
-    en "business under Article 93(1)(ii) of the Fishery Cooperatives Act" status "external"]
+@[provision "16_8/1/6", term "同法第九十三条第一項第二号の事業を行う"
+    en "conducts the business under Article 93(1)(ii) of the same Act" status "external"]
 def «水産業協同組合法第九十三条第一項第二号の事業を行う» (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«第十六条の八_水産業協同組合法第九十三条第一項第二号の事業を行う» p = true
@@ -129,8 +134,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 -- PLACEHOLDER 323AC0000000242:97/1/2 «水産業協同組合法第九十七条第一項第二号の事業を行う»
 /-- 水産業協同組合法第九十七条第一項第二号の事業（所属員の貯金又は定期積金の受入れ）を行う（同法は未符号化で
 あり入力とする。）。 -/
-@[provision "16_8/1/6", term "水産業協同組合法第九十七条第一項第二号の事業"
-    en "business under Article 97(1)(ii) of the Fishery Cooperatives Act" status "external"]
+@[provision "16_8/1/6", term "同法第九十七条第一項第二号の事業を行う"
+    en "conducts the business under Article 97(1)(ii) of the same Act" status "external"]
 def «水産業協同組合法第九十七条第一項第二号の事業を行う» (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«第十六条の八_水産業協同組合法第九十七条第一項第二号の事業を行う» p = true
@@ -142,16 +147,16 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 /-! ## 第一項 -/
 
 /-- 第一号: 長期信用銀行（法第十六条の二の定義による。）。 -/
-@[provision "16_8/1/1"]
+@[provision "16_8/1/1", term "長期信用銀行" en "long-term credit banks"]
 def «第十六条の八第一項第一号_長期信用銀行» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») : Prop :=
-  «長期信用銀行» w.«to子会社の範囲に関する事実» «者»
+  «長期信用銀行» w.«to第十六条の二の事実» «者»
 
 instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«人») :
     Decidable («第十六条の八第一項第一号_長期信用銀行» w p) := by
   unfold «第十六条の八第一項第一号_長期信用銀行»; infer_instance
 
 /-- 第二号: 信用金庫及び信用金庫連合会。 -/
-@[provision "16_8/1/2"]
+@[provision "16_8/1/2", term "信用金庫及び信用金庫連合会" en "shinkin banks and federations of shinkin banks"]
 def «第十六条の八第一項第二号_信用金庫及び信用金庫連合会» (w : «第十六条の八第一項の事実»)
     («者» : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» «者» ∈ [.«信用金庫», .«信用金庫連合会»]
@@ -161,7 +166,7 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
   unfold «第十六条の八第一項第二号_信用金庫及び信用金庫連合会»; infer_instance
 
 /-- 第三号: 信用協同組合及び中小企業等協同組合法第九条の九第一項第一号の事業を行う協同組合連合会。 -/
-@[provision "16_8/1/3"]
+@[provision "16_8/1/3", term "信用協同組合及び中小企業等協同組合法第九条の九第一項第一号の事業を行う協同組合連合会" en "credit cooperatives and federations of cooperatives conducting the business under Article 9-9(1)(i) of the Small and Medium-Sized Enterprise Cooperatives Act"]
 def «第十六条の八第一項第三号_信用協同組合等» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» «者» = .«信用協同組合» ∨
     «中小企業等協同組合法第九条の九第一項第一号の事業を行う» w «者»
@@ -171,7 +176,7 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
   unfold «第十六条の八第一項第三号_信用協同組合等»; infer_instance
 
 /-- 第四号: 労働金庫及び労働金庫連合会。 -/
-@[provision "16_8/1/4"]
+@[provision "16_8/1/4", term "労働金庫及び労働金庫連合会" en "labour banks and federations of labour banks"]
 def «第十六条の八第一項第四号_労働金庫及び労働金庫連合会» (w : «第十六条の八第一項の事実»)
     («者» : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» «者» ∈ [.«労働金庫», .«労働金庫連合会»]
@@ -182,7 +187,7 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 
 /-- 第五号: 農業協同組合（農業協同組合法第十条第一項第三号の事業を行うものに限る。）及び農業協同組合連合会
 （同号の事業を行うものに限る。）。 -/
-@[provision "16_8/1/5"]
+@[provision "16_8/1/5", term "農業協同組合（農業協同組合法第十条第一項第三号の事業を行うものに限る。）及び農業協同組合連合会（同号の事業を行うものに限る。）" en "agricultural cooperatives (limited to those conducting the business under Article 10(1)(iii) of the Agricultural Cooperatives Act) and federations of agricultural cooperatives (limited to those conducting the same business)"]
 def «第十六条の八第一項第五号_農業協同組合等» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» «者» ∈ [.«農業協同組合», .«農業協同組合連合会»] ∧
     «農業協同組合法第十条第一項第三号の事業を行う» w «者»
@@ -194,7 +199,7 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 /-- 第六号: 漁業協同組合（水産業協同組合法第十一条第一項第四号の事業を行うものに限る。）、漁業協同組合連合会
 （同法第八十七条第一項第四号の事業を行うものに限る。）、水産加工業協同組合（同法第九十三条第一項第二号の事業を
 行うものに限る。）及び水産加工業協同組合連合会（同法第九十七条第一項第二号の事業を行うものに限る。）。 -/
-@[provision "16_8/1/6"]
+@[provision "16_8/1/6", term "漁業協同組合（水産業協同組合法第十一条第一項第四号の事業を行うものに限る。）、漁業協同組合連合会（同法第八十七条第一項第四号の事業を行うものに限る。）、水産加工業協同組合（同法第九十三条第一項第二号の事業を行うものに限る。）及び水産加工業協同組合連合会（同法第九十七条第一項第二号の事業を行うものに限る。）" en "fishery cooperatives, federations of fishery cooperatives, fishery processing cooperatives and federations of fishery processing cooperatives, each limited to those conducting the deposit business under the specified provision of the Fishery Cooperatives Act"]
 def «第十六条の八第一項第六号_漁業協同組合等» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») : Prop :=
   match w.«金融機関としての種類» «者» with
   | .«漁業協同組合» => «水産業協同組合法第十一条第一項第四号の事業を行う» w «者»
@@ -208,7 +213,7 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
   unfold «第十六条の八第一項第六号_漁業協同組合等»; split <;> infer_instance
 
 /-- 第七号: 農林中央金庫。 -/
-@[provision "16_8/1/7"]
+@[provision "16_8/1/7", term "農林中央金庫" en "the Norinchukin Bank"]
 def «第十六条の八第一項第七号_農林中央金庫» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» «者» = .«農林中央金庫»
 
@@ -217,8 +222,8 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
   unfold «第十六条の八第一項第七号_農林中央金庫»; infer_instance
 
 /-- 第一項: 法第五十二条の六十の二第一項に規定する政令で定める金融業を行う者は、次に掲げる者とする。 -/
-@[provision "16_8/1", term "政令で定める金融業を行う者" context "銀行代理業の許可を要しない銀行等"
-    en "person engaged in financial business specified by Cabinet Order (banks etc. exempt from bank agency permission)", defines «銀行法».«第五十二条の六十の二第一項の政令で定める金融業を行う者»]
+@[provision "16_8/1", term "法第五十二条の六十の二第一項に規定する政令で定める金融業を行う者は、次に掲げる者とする"
+    en "the persons engaged in financial business specified by Cabinet Order prescribed in Article 52-60-2(1) of the Act are the following persons", defines «銀行法».«第五十二条の六十の二第一項の政令で定める金融業を行う者»]
 def «第十六条の八第一項_政令で定める金融業を行う者» (w : «第十六条の八第一項の事実») («者» : Ref «民法».«人») :
     Prop :=
   «第十六条の八第一項第一号_長期信用銀行» w «者» ∨
@@ -235,60 +240,56 @@ instance (w : «第十六条の八第一項の事実») (p : Ref «民法».«�
 
 /-! ## 第二項 技術的読替え -/
 
+/-- 第二項: 法第五十二条の六十の二第二項の規定による技術的読替えは、次の表のとおりとする（表の読替えを適用する
+定義はこの文の中にある。）。 -/
+@[provision "16_8/2", term "法第五十二条の六十の二第二項の規定による技術的読替えは、次の表のとおりとする"
+    en "The technical replacement of terms under Article 52-60-2(2) of the Act is as shown in the following table",
+  entity]
+structure «第十六条の八の技術的読替え» where
+  deriving Repr, DecidableEq
+
 /-- 第二項: 法第五十二条の四十第二項を、銀行代理業者とみなされる銀行等に適用する場合の事実（法第五十二条の四十の
 事実と、法第五十二条の六十の二の銀行等の事実）。 -/
 @[provision "16_8/2", situation]
 structure «第十六条の八第二項の事実» extends «第五十二条の四十の事実», «第五十二条の六十の二の銀行等の事実»
 
-/-- 第二項: 当該銀行等が銀行代理業者とみなされる銀行等である（法第五十二条の六十の二第二項）。 -/
-@[provision "16_8/2"]
-def «第十六条の八第二項_銀行代理業者とみなされる銀行等» (w : «第十六条の八第二項の事実»)
-    («銀行等» : Ref «民法».«人») : Prop :=
-  «第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» w.«to第五十二条の六十の二の銀行等の事実» «銀行等»
-
-instance (w : «第十六条の八第二項の事実») (p : Ref «民法».«人») :
-    Decidable («第十六条の八第二項_銀行代理業者とみなされる銀行等» w p) := by
-  unfold «第十六条の八第二項_銀行代理業者とみなされる銀行等»; infer_instance
-
-/-- 第二項: 法第五十二条の四十の事実のうち、銀行代理業者とみなされる銀行等について第五十二条の三十六第一項の許可を
-受けているものとしたもの（銀行等を銀行代理業者とみなしたもの）。 -/
-@[provision "16_8/2"]
-def «第十六条の八第二項_みなして適用する第五十二条の四十の事実» (w : «第十六条の八第二項の事実») :
-    «第五十二条の四十の事実» :=
-  { w.«to第五十二条の四十の事実» with
-    «第五十二条の三十六第一項の許可を受けている» := fun p =>
-      w.«第五十二条の三十六第一項の許可を受けている» p ||
-        decide («第十六条の八第二項_銀行代理業者とみなされる銀行等» w p) }
-
-/-- 第二項（表、法第五十二条の四十第二項の読替え）: 銀行代理業者とみなされる銀行等は、内閣府令で定めるところに
-より、商号又は名称、所属銀行の商号その他内閣府令で定める事項を電気通信回線に接続して行う自動公衆送信により
-公衆の閲覧に供しなければならない。ただし、その事業の規模が著しく小さい場合その他の内閣府令で定める場合は、
-この限りでない（期限の定めのない継続的な義務。公衆に対するもので、特定の者に対して負うものではない。）。 -/
+/-- 第二項（表、法第五十二条の四十第二項の読替え）: 銀行代理業者とみなされる銀行等（法第五十二条の六十の二第二項）
+は、内閣府令で定めるところにより、商号又は名称、所属銀行の商号その他内閣府令で定める事項を電気通信回線に接続して
+行う自動公衆送信により公衆の閲覧に供しなければならない。ただし、その事業の規模が著しく小さい場合その他の内閣府令で
+定める場合は、この限りでない（期限の定めのない継続的な義務。公衆に対するもので、特定の者に対して負うものではない。
+法第五十二条の四十の事実は、当該銀行等について第五十二条の三十六第一項の許可を受けているものとして読む。）。 -/
 @[provision "16_8/2", applies "356AC0000000059:52_40/2"
     reading "商号若しくは名称又は氏名、許可番号" "商号又は名称",
-    term "銀行代理業者とみなされる銀行等の公衆の閲覧"
-    en "public disclosure by a bank etc. deemed to be a bank agent"]
+    term "銀行代理業者は、内閣府令で定めるところにより、商号又は名称、所属銀行の商号その他内閣府令で定める事項を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない。ただし、その事業の規模が著しく小さい場合その他の内閣府令で定める場合は、この限りでない"
+    en "a bank agent shall, as specified by Cabinet Office Order, make its trade name or name, the trade name of its principal bank and other matters specified by Cabinet Office Order available for public inspection by automatic public transmission over a telecommunications line; provided that this does not apply where the scale of its business is extremely small or in other cases specified by Cabinet Office Order"]
 def «第十六条の八第二項_読み替えた第五十二条の四十第二項の義務» (w : «第十六条の八第二項の事実»)
     («銀行等» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第十六条の八第二項_銀行代理業者とみなされる銀行等» w «銀行等» then
-    «第五十二条の四十第二項_公衆の閲覧に供する義務» («第十六条の八第二項_みなして適用する第五十二条の四十の事実» w)
+  if «第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» w.«to第五十二条の六十の二の銀行等の事実» «銀行等» then
+    «第五十二条の四十第二項_公衆の閲覧に供する義務»
+      { w.«to第五十二条の四十の事実» with
+        «第五十二条の三十六第一項の許可を受けている» := fun p =>
+          w.«第五十二条の三十六第一項の許可を受けている» p ||
+            decide («第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» w.«to第五十二条の六十の二の銀行等の事実» p) }
       «銀行等»
   else none
 
 /-- 第二項（表）: 読み替えた法第五十二条の四十第二項の義務が生じているときは、所定の方法により、商号又は名称、
 所属銀行の商号その他内閣府令で定める事項のすべてを公衆の閲覧に供している（許可番号は要しない。）。 -/
 @[provision "16_8/2", applies "356AC0000000059:52_40/2"
-    reading "商号若しくは名称又は氏名、許可番号" "商号又は名称", defines «銀行法».«第五十二条の六十の二第二項_政令で定める技術的読替え»]
+    reading "商号若しくは名称又は氏名、許可番号" "商号又は名称",
+    defines «銀行法».«第五十二条の六十の二第二項_政令で定める技術的読替え»]
 def «第十六条の八第二項_読み替えた第五十二条の四十第二項の義務を満たす» (w : «第十六条の八第二項の事実»)
     («銀行等» : Ref «民法».«人») : Prop :=
+  let v : «第五十二条の四十の事実» :=
+    { w.«to第五十二条の四十の事実» with
+      «第五十二条の三十六第一項の許可を受けている» := fun p =>
+        w.«第五十二条の三十六第一項の許可を受けている» p ||
+            decide («第五十二条の六十の二第二項_銀行代理業者とみなされる銀行等» w.«to第五十二条の六十の二の銀行等の事実» p) }
   ∀ _d ∈ («第十六条の八第二項_読み替えた第五十二条の四十第二項の義務» w «銀行等»).toList,
-    «第五十二条の四十第二項_内閣府令で定めるところにより自動公衆送信により閲覧に供している»
-      («第十六条の八第二項_みなして適用する第五十二条の四十の事実» w) «銀行等» ∧
+    «第五十二条の四十第二項_内閣府令で定めるところにより自動公衆送信により閲覧に供している» v «銀行等» ∧
     w.«第五十二条の四十_商号若しくは名称又は氏名を閲覧に供している» «銀行等» = true ∧
-    «第五十二条の四十第二項_所属銀行の商号を閲覧に供している»
-      («第十六条の八第二項_みなして適用する第五十二条の四十の事実» w) «銀行等» ∧
-    «第五十二条の四十第二項_内閣府令で定める事項を閲覧に供している»
-      («第十六条の八第二項_みなして適用する第五十二条の四十の事実» w) «銀行等»
+    «第五十二条の四十第二項_所属銀行の商号を閲覧に供している» v «銀行等» ∧
+    «第五十二条の四十第二項_内閣府令で定める事項を閲覧に供している» v «銀行等»
 
 instance (w : «第十六条の八第二項の事実») (p : Ref «民法».«人») :
     Decidable («第十六条の八第二項_読み替えた第五十二条の四十第二項の義務を満たす» w p) := by

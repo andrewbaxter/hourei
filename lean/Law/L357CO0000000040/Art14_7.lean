@@ -44,7 +44,8 @@ structure «第十四条の七の事実» extends «第十条の事実», «特�
 
 /-- 第一号括弧書: 所属外国銀行（法第五十二条の二第一項に規定する所属外国銀行）である（外国銀行代理業務 u に
 ついて。）。 -/
-@[provision "14_7/1/1"]
+@[provision "14_7/1/1", term "所属外国銀行（法第五十二条の二第一項に規定する所属外国銀行をいう。第四号において同じ。）"
+    en "principal foreign bank (meaning the principal foreign bank prescribed in Art. 52-2(1) of the Act; the same applies in item 4)"]
 def «第十四条の七_所属外国銀行である» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» : Ref «民法».«人») : Prop :=
   «第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務» «所属外国銀行»
@@ -54,7 +55,8 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f : Ref «�
   unfold «第十四条の七_所属外国銀行である»; infer_instance
 
 /-- 第一号: 所属外国銀行の発行済株式等の百分の五十を超える株式等を保有している者。 -/
-@[provision "14_7/1/1"]
+@[provision "14_7/1/1", term "所属外国銀行（法第五十二条の二第一項に規定する所属外国銀行をいう。第四号において同じ。）の発行済株式等の百分の五十を超える株式等を保有している者"
+    en "person holding more than 50% of the issued shares etc. of the principal foreign bank"]
 def «第十四条の七第一号に掲げる者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «第十四条の七_所属外国銀行である» w «外国銀行代理業務» «所属外国銀行» ∧
@@ -66,7 +68,8 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f p : Ref �
 
 /-- 第二号: 前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者（前号に掲げる者は、その者が
 出資を保有する発行者のうちにある。）。 -/
-@[provision "14_7/1/2"]
+@[provision "14_7/1/2", term "前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者"
+    en "person holding more than 50% of the issued shares etc. of a person listed in the preceding item"]
 def «第十四条の七第二号に掲げる者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   ∃ z ∈ (w.«保有する出資» «該当する者»).map w.«出資の発行者»,
@@ -79,7 +82,8 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f p : Ref �
 
 /-- 第三号: 第一号に掲げる者により発行済株式等の百分の五十を超える株式等を保有されている法人（第一号に掲げる者は、
 所属外国銀行の株式等を保有している者のうちにある。）。 -/
-@[provision "14_7/1/3"]
+@[provision "14_7/1/3", term "第一号に掲げる者により発行済株式等の百分の五十を超える株式等を保有されている法人"
+    en "corporation more than 50% of whose issued shares etc. are held by a person listed in item 1"]
 def «第十四条の七第三号に掲げる者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧
@@ -92,7 +96,8 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f p : Ref �
   unfold «第十四条の七第三号に掲げる者»; infer_instance
 
 /-- 第四号: 所属外国銀行により発行済株式等の百分の五十を超える株式等を保有されている法人。 -/
-@[provision "14_7/1/4"]
+@[provision "14_7/1/4", term "所属外国銀行により発行済株式等の百分の五十を超える株式等を保有されている法人"
+    en "corporation more than 50% of whose issued shares etc. are held by the principal foreign bank"]
 def «第十四条の七第四号に掲げる者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧
@@ -105,7 +110,8 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f p : Ref �
 
 /-- 第五号: 前号に掲げる法人により発行済株式等の百分の五十を超える株式等を保有されている法人（前号に掲げる法人は、
 所属外国銀行が出資を保有する発行者のうちにある。）。 -/
-@[provision "14_7/1/5"]
+@[provision "14_7/1/5", term "前号に掲げる法人により発行済株式等の百分の五十を超える株式等を保有されている法人"
+    en "corporation more than 50% of whose issued shares etc. are held by a corporation listed in the preceding item"]
 def «第十四条の七第五号に掲げる者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «該当する者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «該当する者») ∧
@@ -119,7 +125,7 @@ instance (w : «第十四条の七の事実») (u : Ref «業務») (f p : Ref �
 
 /-- 第一項: 法第五十二条の二の八に規定する政令で定める特殊の関係のある者（所属外国銀行と特殊の関係のある者）は、
 次に掲げる者とする。 -/
-@[provision "14_7/1", term "政令で定める特殊の関係のある者" context "所属外国銀行" en "person in a special relationship with the principal foreign bank specified by Cabinet Order", defines «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»]
+@[provision "14_7/1", term "法第五十二条の二の八に規定する政令で定める特殊の関係のある者は、次に掲げる者とする" en "the persons in a special relationship specified by Cabinet Order under Art. 52-2-8 of the Act are the following persons", defines «銀行法».«施行令第十四条の七_所属外国銀行と特殊の関係のある者»]
 def «所属外国銀行と特殊の関係のある者» (w : «第十四条の七の事実») («外国銀行代理業務» : Ref «業務»)
     («所属外国銀行» «特殊の関係のある者» : Ref «民法».«人») : Prop :=
   «第十四条の七第一号に掲げる者» w «外国銀行代理業務» «所属外国銀行» «特殊の関係のある者» ∨

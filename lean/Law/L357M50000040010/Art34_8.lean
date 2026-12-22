@@ -53,17 +53,18 @@ structure «第三十四条の八の事実» extends «第三十四条の六の�
   /-- 第一項第三号: その認可申請書に、その保有する当該銀行の議決権の数を記載した書面を添付したか。 -/
   «第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した» : Ref «第五十二条の十の認可の申請» → Bool
 attribute [provision "34_8/1", term "同項ただし書の規定による認可を受けようとする" en "seeks authorization under the proviso to Article 52-9(2) of the Act"] «銀行法施行規則».«第三十四条の八の事実».«第三十四条の八_法第五十二条の九第二項ただし書の認可を受けようとする»
-attribute [provision "34_8/1/3", term "その保有する当該銀行の議決権の数を記載した書面を添付した" paraphrase "その保有する当該銀行の議決権の数を記載した書面" en "has attached a document stating the number of voting rights of the bank it holds"] «銀行法施行規則».«第三十四条の八の事実».«第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した»
+attribute [provision "34_8/1/3", term "その保有する当該銀行の議決権の数を記載した書面" en "has attached a document stating the number of voting rights of the bank it holds"] «銀行法施行規則».«第三十四条の八の事実».«第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 特定主要株主（法第五十二条の九第二項に規定する特定主要株主）が、同項ただし書の規定による
 認可を受けようとする（申請者がその取引等により特定主要株主となつた者である。）。 -/
-@[provision "34_8/1"]
+@[provision "34_8/1", term "特定主要株主（法第五十二条の九第二項に規定する特定主要株主をいう。）は、同項ただし書の規定による認可を受けようとする"
+    en "a specified major shareholder (as prescribed in Article 52-9(2) of the Act) seeks authorization under the proviso to that paragraph"]
 def «第三十四条の八第一項の申請者» («取引等の前» : «第三十四条の六の事実») (w : «第三十四条の八の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   w.«第三十四条の八_法第五十二条の九第二項ただし書の認可を受けようとする» «申請» = true ∧
-  «特定主要株主» «取引等の前».«to銀行主要株主認可等の事実» w.«to銀行主要株主認可等の事実»
+  «特定主要株主» «取引等の前».«to第五十二条の九の事実» w.«to第五十二条の九の事実»
     («第三十四条の六_申請に係る取引等» w.«to第三十四条の六の事実» «申請») ∧
   «第三十四条の六_当該法人» w.«to第三十四条の六の事実» «申請» =
     w.«主要株主基準値以上の議決権の保有者となる者» («第三十四条の六_申請に係る取引等» w.«to第三十四条の六の事実» «申請»)
@@ -73,12 +74,13 @@ instance («取引等の前» : «第三十四条の六の事実») (w : «第�
   unfold «第三十四条の八第一項の申請者»; infer_instance
 
 /-- 第一項第一号: 理由書。 -/
-@[provision "34_8/1/1"]
+@[provision "34_8/1/1", term "理由書" en "statement of reasons"]
 def «第三十四条の八第一項第一号の書面» : List «第三十四条の六の添付書面» := [.«理由書»]
 
 /-- 第一項第二号: 第三十四条の六第一項第二号ハからホまで、トからヌまで及びヲ並びに同項第三号から第六号
 までに掲げる書面。ハ・ニは当該特定主要株主（申請者）について判断する。 -/
-@[provision "34_8/1/2"]
+@[provision "34_8/1/2", term "第三十四条の六第一項第二号ハからホまで、トからヌまで及びヲ並びに同項第三号から第六号までに掲げる書面"
+    en "documents listed in Article 34-6(1)(ii)(c) to (e), (g) to (j) and (l) and items (iii) to (vi) of that paragraph"]
 def «第三十四条の八第一項第二号の書面» (w : «第三十四条の八の事実») («申請» : Ref «第五十二条の十の認可の申請») :
     List «第三十四条の六の添付書面» :=
   «第三十四条の六第一項第二号ハの書面» w.«to第三十四条の六の事実» («第三十四条の六_当該法人» w.«to第三十四条の六の事実» «申請») ++
@@ -90,24 +92,14 @@ def «第三十四条の八第一項第二号の書面» (w : «第三十四条�
   «第三十四条の六第一項第三号の書面» ++ «第三十四条の六第一項第四号の書面» ++
   «第三十四条の六第一項第五号の書面» ++ «第三十四条の六第一項第六号の書面»
 
-/-- 第一項第三号: その保有する当該銀行の議決権の数を記載した書面を添付した。 -/
-@[provision "34_8/1/3"]
-def «第三十四条の八第一項第三号の書面を添付した» (w : «第三十四条の八の事実»)
-    («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
-  w.«第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した» «申請» = true
-
-instance (w : «第三十四条の八の事実») (a : Ref «第五十二条の十の認可の申請») :
-    Decidable («第三十四条の八第一項第三号の書面を添付した» w a) := by
-  unfold «第三十四条の八第一項第三号の書面を添付した»; infer_instance
-
 /-- 第一項: 認可申請書に次に掲げる書面（第一号〜第三号）のすべてを添付した（類する書面では足りない。）。 -/
-@[provision "34_8/1"]
+@[provision "34_8/1", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the written application for authorization"]
 def «第三十四条の八第一項の書面をすべて添付した» (w : «第三十四条の八の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   (∀ s ∈ «第三十四条の八第一項第一号の書面», «第三十四条の六_書面を添付した» w.«to第三十四条の六の事実» «申請» s) ∧
   (∀ s ∈ «第三十四条の八第一項第二号の書面» w «申請»,
     «第三十四条の六_書面を添付した» w.«to第三十四条の六の事実» «申請» s) ∧
-  «第三十四条の八第一項第三号の書面を添付した» w «申請»
+  w.«第三十四条の八_保有する当該銀行の議決権の数を記載した書面を添付した» «申請» = true
 
 instance (w : «第三十四条の八の事実») (a : Ref «第五十二条の十の認可の申請») :
     Decidable («第三十四条の八第一項の書面をすべて添付した» w a) := by
@@ -116,7 +108,8 @@ instance (w : «第三十四条の八の事実») (a : Ref «第五十二条の�
 /-- 第一項: 特定主要株主は、法第五十二条の九第二項ただし書の規定による認可を受けようとするときは、
 認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない。申請者が金融庁長官に対して負い、
 期限の定めはない。 -/
-@[provision "34_8/1", term "特定主要株主の認可申請書の提出" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない" en "submission of the application for authorization by a specified major shareholder"]
+@[provision "34_8/1", term "特定主要株主（法第五十二条の九第二項に規定する特定主要株主をいう。）は、同項ただし書の規定による認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官に提出しなければならない"
+    en "a specified major shareholder (as prescribed in Article 52-9(2) of the Act) seeking authorization under the proviso to that paragraph must submit a written application with the following documents attached to the Commissioner of the Financial Services Agency"]
 def «第三十四条の八第一項の提出義務» («取引等の前» : «第三十四条の六の事実») (w : «第三十四条の八の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の八第一項の申請者» «取引等の前» w «申請» then
@@ -140,9 +133,16 @@ instance («取引等の前» : «第三十四条の六の事実») (w : «第�
 
 /-! ## 第二項 第三十四条の六第四項の準用 -/
 
+/-- 第二項: 第三十四条の六第四項の規定は、前項の規定による認可の申請に係る法第五十二条の十の規定による審査に
+ついて準用する。 -/
+@[provision "34_8/2", term "第三十四条の六第四項の規定は、前項の規定による認可の申請に係る法第五十二条の十の規定による審査について準用する"
+    en "Article 34-6(4) applies mutatis mutandis to the examination under Article 52-10 of the Act pertaining to an application for authorization under the preceding paragraph", entity]
+structure «第三十四条の八第二項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第二項: 前項の規定による認可の申請があつた（特定主要株主が認可を受けようとして認可申請書を金融庁長官
 に提出した。）。 -/
-@[provision "34_8/2"]
+@[provision "34_8/2", term "前項の規定による認可の申請" en "application for authorization under the preceding paragraph"]
 def «第三十四条の八第一項の規定による認可の申請があつた» («取引等の前» : «第三十四条の六の事実»)
     (w : «第三十四条の八の事実») («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   «第三十四条の八第一項の申請者» «取引等の前» w «申請» ∧
@@ -154,7 +154,7 @@ instance («取引等の前» : «第三十四条の六の事実») (w : «第�
 
 /-- 第二項（第三十四条の六第四項の準用）: 配慮すべき第三十四条の六第四項各号に掲げる事項が満たされている
 （配慮の結果の判断。各号の事項は同項の定義による。）。 -/
-@[provision "34_8/2", applies "34_6/4"]
+@[provision "34_8/2", applies "34_6/4", term "次に掲げる事項" en "the listed matters (all met)"]
 def «第三十四条の八第二項_第三十四条の六第四項各号の事項を満たす» (w : «第三十四条の八の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Prop :=
   «第三十四条の六第四項各号の事項を満たす» w.«to第三十四条の六の事実» «申請»
@@ -166,7 +166,7 @@ instance (w : «第三十四条の八の事実») (a : Ref «第五十二条の�
 /-- 第二項（第三十四条の六第四項の準用）: 金融庁長官は、前項の規定による認可の申請に係る法第五十二条の十の
 規定による審査をするときは、第三十四条の六第四項各号に掲げる事項に配慮するものとする。申請が提出され、
 同条の審査の義務が生ずるときに金融庁長官が負い（特定の者に対して負うものではない。）、期限の定めはない。 -/
-@[provision "34_8/2", applies "34_6/4", term "認可の申請の審査における配慮" context "第三十四条の八第二項" paraphrase "第三十四条の六第四項の規定" en "duty of the Commissioner to take matters into account in the examination"]
+@[provision "34_8/2", applies "34_6/4", term "次に掲げる事項に配慮するものとする" actor "金融庁長官" en "the Commissioner is to take the listed matters into account"]
 def «第三十四条の八第二項の配慮義務» («取引等の前» : «第三十四条の六の事実») (w : «第三十四条の八の事実»)
     («申請» : Ref «第五十二条の十の認可の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の八第一項の規定による認可の申請があつた» «取引等の前» w «申請» ∧

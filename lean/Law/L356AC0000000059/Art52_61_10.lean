@@ -40,13 +40,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第五十二条の六十一の十 -/
 
 /-- 第一項: 電子決済等代行業者が銀行との間で締結する一の電子決済等代行業に係る契約。 -/
-@[provision "52_61_10/1", entity]
+@[provision "52_61_10/1", term "電子決済等代行業に係る契約" en "contract on electronic payment intermediary services", entity]
 structure «電子決済等代行業に係る契約» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十一の十の判断に必要な、電子決済等代行業者の行為、銀行との電子決済等代行業に係る契約
 とその公表に関する事実。 -/
-@[provision "52_61_10/1", situation]
+@[provision "52_61_10", situation]
 structure «第五十二条の六十一の十の事実» extends «電子決済等代行業の事実», «銀行の事実» where
   /-- 第一項: 行為について、当該各号の銀行（指図を伝達し、又は口座に係る情報を取得する銀行）。 -/
   «当該各号の銀行» : Ref «行為» → Ref «民法».«人»
@@ -83,21 +83,23 @@ structure «第五十二条の六十一の十の事実» extends «電子決済�
   行われたか（委任事項）。 -/
   «内閣府令で定めるところにより契約の内容を公表した» :
     («契約» : Ref «電子決済等代行業に係る契約») → («公表をする者» : Ref «民法».«人») → Bool
-attribute [provision "52_61_10/1", term "当該各号の銀行" paraphrase "それぞれ当該各号の銀行との間で" en "the bank referred to in the respective item"] «銀行法».«第五十二条の六十一の十の事実».«当該各号の銀行»
-attribute [provision "52_61_10/1", term "第二条第二十一項各号に掲げる行為を行う日" paraphrase "第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う前に" en "date of performing the act"] «銀行法».«第五十二条の六十一の十の事実».«当該銀行について行為を行う日»
-attribute [provision "52_61_10/1", term "電子決済等代行業に係る契約を締結し" en "has concluded a contract on electronic payment intermediary services with the bank"] «銀行法».«第五十二条の六十一の十の事実».«締結した電子決済等代行業に係る契約»
-attribute [provision "52_61_10/1", term "電子決済等代行業に係る契約を締結した日" paraphrase "電子決済等代行業に係る契約を締結し" en "date of concluding the contract on electronic payment intermediary services"] «銀行法».«第五十二条の六十一の十の事実».«電子決済等代行業に係る契約を締結した日»
-attribute [provision "52_61_10/1", term "契約に従つて当該銀行に係る電子決済等代行業を営んでいる" paraphrase "これに従つて当該銀行に係る電子決済等代行業を営まなければならない" en "conducts electronic payment intermediary services relating to the bank in accordance with the contract"] «銀行法».«第五十二条の六十一の十の事実».«契約に従つて当該銀行に係る電子決済等代行業を営んでいる»
-attribute [provision "52_61_10/2/1", term "賠償責任の分担に関する事項を定めている" paraphrase "当該銀行と当該電子決済等代行業者との賠償責任の分担に関する事項" en "has stipulated in the contract matters concerning the allocation of liability for damages between the bank and the intermediary"] «銀行法».«第五十二条の六十一の十の事実».«契約に賠償責任の分担に関する事項を定めている»
-attribute [provision "52_61_10/2/2", term "利用者に関する情報の適正な取扱い及び安全管理のために行う措置に関する事項を定めている" paraphrase "利用者に関する情報の適正な取扱い及び安全管理のために行う措置" en "has stipulated in the contract matters concerning measures for the proper handling and security management of information on users"] «銀行法».«第五十二条の六十一の十の事実».«契約に利用者に関する情報の適正な取扱い及び安全管理の措置に関する事項を定めている»
-attribute [provision "52_61_10/3", term "契約の内容を公表した日" paraphrase "当該契約の内容のうち前項各号に掲げる事項を" en "date on which the person published the contract terms"] «銀行法».«第五十二条の六十一の十の事実».«契約の内容のうち第二項各号の事項を公表した日»
-attribute [provision "52_61_10/3", term "遅滞なく契約の内容を公表した" paraphrase "遅滞なく、当該契約の内容のうち前項各号に掲げる事項を" en "has published the contract terms without delay"] «銀行法».«第五十二条の六十一の十の事実».«契約の内容を遅滞なく公表した»
+attribute [provision "52_61_10/1", term "当該各号の銀行" en "the bank referred to in the respective item"] «銀行法».«第五十二条の六十一の十の事実».«当該各号の銀行»
+attribute [provision "52_61_10/1", term "電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う前" en "before the provider performs the act (the date of performing it)"] «銀行法».«第五十二条の六十一の十の事実».«当該銀行について行為を行う日»
+attribute [provision "52_61_10/1", term "当該各号の銀行との間で、電子決済等代行業に係る契約を締結し" en "has concluded a contract on electronic payment intermediary services with the respective bank"] «銀行法».«第五十二条の六十一の十の事実».«締結した電子決済等代行業に係る契約»
+attribute [provision "52_61_10/1", term "電子決済等代行業に係る契約を締結し" en "date of concluding the contract on electronic payment intermediary services"] «銀行法».«第五十二条の六十一の十の事実».«電子決済等代行業に係る契約を締結した日»
+attribute [provision "52_61_10/1", term "これに従つて当該銀行に係る電子決済等代行業を営ま" en "conducts electronic payment intermediary services relating to the bank in accordance with the contract"] «銀行法».«第五十二条の六十一の十の事実».«契約に従つて当該銀行に係る電子決済等代行業を営んでいる»
+attribute [provision "52_61_10/2/1", term "電子決済等代行業の業務（当該銀行に係るものに限る。次号において同じ。）に関し、利用者に損害が生じた場合における当該損害についての当該銀行と当該電子決済等代行業者との賠償責任の分担に関する事項" en "has stipulated matters concerning the allocation between the bank and the intermediary of liability for damage suffered by users in connection with its electronic payment intermediary business relating to the bank"] «銀行法».«第五十二条の六十一の十の事実».«契約に賠償責任の分担に関する事項を定めている»
+attribute [provision "52_61_10/2/2", term "当該電子決済等代行業者が電子決済等代行業の業務に関して取得した利用者に関する情報の適正な取扱い及び安全管理のために行う措置並びに当該電子決済等代行業者が当該措置を行わない場合に当該銀行が行うことができる措置に関する事項" en "has stipulated matters concerning measures the intermediary takes for the proper handling and security management of information on users acquired in its business, and measures the bank may take if the intermediary does not take them"] «銀行法».«第五十二条の六十一の十の事実».«契約に利用者に関する情報の適正な取扱い及び安全管理の措置に関する事項を定めている»
+attribute [provision "52_61_10/2/3", term "その他電子決済等代行業の業務の適正を確保するために必要なものとして内閣府令で定める事項" en "has stipulated other matters specified by Cabinet Office Order as necessary for ensuring the proper conduct of electronic payment intermediary business"] «銀行法».«第五十二条の六十一の十の事実».«契約に第五十二条の六十一の十第二項第三号の内閣府令で定める事項を定めている»
+attribute [provision "52_61_10/3", term "当該契約の内容のうち前項各号に掲げる事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表" en "date on which the person published the matters listed in the items of the preceding paragraph among the contract terms"] «銀行法».«第五十二条の六十一の十の事実».«契約の内容のうち第二項各号の事項を公表した日»
+attribute [provision "52_61_10/3", term "遅滞なく、当該契約の内容のうち前項各号に掲げる事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表" en "published them without delay"] «銀行法».«第五十二条の六十一の十の事実».«契約の内容を遅滞なく公表した»
+attribute [provision "52_61_10/3", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order"] «銀行法».«第五十二条の六十一の十の事実».«内閣府令で定めるところにより契約の内容を公表した»
 
 /-! ### 第一項 -/
 
 /-- 第一項: 第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を
 当該各号の銀行について行う。 -/
-@[provision "52_61_10/1"]
+@[provision "52_61_10/1", term "第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う" en "perform an act listed in the items of Article 2(21) (excluding acts specified by Cabinet Office Order) for the bank"]
 def «第五十二条の六十一の十_第二条第二十一項各号の行為を銀行について行う»
     (w : «第五十二条の六十一の十の事実») (x : Ref «行為») : Prop :=
   «銀行» w.«to銀行の事実» (w.«当該各号の銀行» x) ∧
@@ -110,7 +112,7 @@ instance (w : «第五十二条の六十一の十の事実») (x : Ref «行為�
 
 /-- 第一項の義務が生ずる場合: 電子決済等代行業者がその営む第二条第二十一項各号に掲げる行為（除外行為を
 除く。）を当該各号の銀行について行う。 -/
-@[provision "52_61_10/1"]
+@[provision "52_61_10/1", term "電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う" en "an electronic payment intermediary service provider performs an act listed in the items of Article 2(21) (excluding acts specified by Cabinet Office Order)"]
 def «第五十二条の六十一の十第一項の義務が生ずる» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (x : Ref «行為») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
@@ -124,7 +126,7 @@ instance (w : «第五十二条の六十一の十の事実») (p : Ref «民法�
 /-- 第一項: 電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める
 行為を除く。）を行う前に、それぞれ当該各号の銀行との間で、電子決済等代行業に係る契約を締結しなければ
 ならない（特定の者に対して負う義務ではない。）。 -/
-@[provision "52_61_10/1", term "銀行との契約締結義務" paraphrase "電子決済等代行業に係る契約を締結し" en "duty of an electronic payment intermediary to conclude a contract with the bank"]
+@[provision "52_61_10/1", term "電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う前に、それぞれ当該各号の銀行との間で、電子決済等代行業に係る契約を締結し" en "an electronic payment intermediary service provider shall, before performing an act listed in the items of Article 2(21), conclude a contract on electronic payment intermediary services with the respective bank"]
 def «第五十二条の六十一の十第一項の契約締結義務» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (x : Ref «行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -147,7 +149,7 @@ instance (w : «第五十二条の六十一の十の事実») (p : Ref «民法�
 
 /-- 第一項: 電子決済等代行業者は、これ（当該契約）に従つて当該銀行に係る電子決済等代行業を営まなければ
 ならない（期限の定めのない継続的な義務。特定の者に対して負う義務ではない。）。 -/
-@[provision "52_61_10/1", term "契約に従つて電子決済等代行業を営む義務" paraphrase "これに従つて当該銀行に係る電子決済等代行業を営まなければならない" en "duty to conduct electronic payment intermediary services in accordance with the contract"]
+@[provision "52_61_10/1", term "電子決済等代行業者は、第二条第二十一項各号に掲げる行為（同項に規定する内閣府令で定める行為を除く。）を行う前に、それぞれ当該各号の銀行との間で、電子決済等代行業に係る契約を締結し、これに従つて当該銀行に係る電子決済等代行業を営まなければならない" en "an electronic payment intermediary service provider shall conclude the contract with the respective bank and conduct electronic payment intermediary services relating to that bank in accordance with it"]
 def «第五十二条の六十一の十第一項の契約に従つて営む義務» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (x : Ref «行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -171,7 +173,7 @@ instance (w : «第五十二条の六十一の十の事実») (p : Ref «民法�
 
 /-- 第一項の契約: 電子決済等代行業者（第一項の義務を負う者）が当該各号の銀行との間で締結した電子決済等代行業に
 係る契約（第二項・第三項の「第一項の契約」「前項の契約」）。 -/
-@[provision "52_61_10/1", term "第一項の契約" context "第五十二条の六十一の十" en "contract under Article 52-61-10(1)"]
+@[provision "52_61_10/3", term "第一項の契約を締結した" en "concluded the contract under paragraph 1"]
 def «第五十二条の六十一の十第一項の契約を締結した» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
   (∃ x ∈ w.«営む行為» «電子決済等代行業者»,
@@ -187,7 +189,7 @@ instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民�
 /-- 第二項第一号: 電子決済等代行業の業務（当該銀行に係るもの）に関し、利用者に損害が生じた場合に
 おける当該損害についての当該銀行と当該電子決済等代行業者との賠償責任の分担に関する事項（契約の当事者が
 銀行と電子決済等代行業者であることを確かめる。）。 -/
-@[provision "52_61_10/2/1"]
+@[provision "52_61_10/2/1", term "電子決済等代行業の業務（当該銀行に係るものに限る。次号において同じ。）に関し、利用者に損害が生じた場合における当該損害についての当該銀行と当該電子決済等代行業者との賠償責任の分担に関する事項" en "matters concerning the allocation between the bank and the intermediary of liability for damage suffered by users"]
 def «第五十二条の六十一の十第二項第一号の事項» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -201,7 +203,7 @@ instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民�
 /-- 第二項第二号: 当該電子決済等代行業者が電子決済等代行業の業務に関して取得した利用者に関する情報の
 適正な取扱い及び安全管理のために行う措置並びに当該電子決済等代行業者が当該措置を行わない場合に当該
 銀行が行うことができる措置に関する事項。 -/
-@[provision "52_61_10/2/2"]
+@[provision "52_61_10/2/2", term "当該電子決済等代行業者が電子決済等代行業の業務に関して取得した利用者に関する情報の適正な取扱い及び安全管理のために行う措置並びに当該電子決済等代行業者が当該措置を行わない場合に当該銀行が行うことができる措置に関する事項" en "matters concerning measures for the proper handling and security management of information on users, and measures the bank may take if they are not taken"]
 def «第五十二条の六十一の十第二項第二号の事項» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -214,7 +216,7 @@ instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民�
 
 /-- 第二項第三号: その他電子決済等代行業の業務の適正を確保するために必要なものとして内閣府令で定める
 事項（委任事項。銀行法施行規則が符号化されるまでは入力）。 -/
-@[provision "52_61_10/2/3", term "電子決済等代行業の業務の適正を確保するために必要なものとして内閣府令で定める事項" en "other matters to be stipulated in the contract specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "52_61_10/2/3", term "その他電子決済等代行業の業務の適正を確保するために必要なものとして内閣府令で定める事項" en "other matters to be stipulated in the contract specified by Cabinet Office Ordinance" status "delegated"]
 def «第五十二条の六十一の十第二項第三号の事項» (w : «第五十二条の六十一の十の事実»)
     (c : Ref «電子決済等代行業に係る契約») : Prop :=
   w.«契約に第五十二条の六十一の十第二項第三号の内閣府令で定める事項を定めている» c = true
@@ -224,7 +226,7 @@ instance (w : «第五十二条の六十一の十の事実») (c : Ref «電子�
   unfold «第五十二条の六十一の十第二項第三号の事項»; infer_instance
 
 /-- 第二項各号: 次に掲げる事項（第一号から第三号まで）のすべてを定めている。 -/
-@[provision "52_61_10/2"]
+@[provision "52_61_10/2", term "次に掲げる事項" en "the following matters"]
 def «第五十二条の六十一の十第二項各号の事項を定めている» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
   «第五十二条の六十一の十第二項第一号の事項» w «電子決済等代行業者» «銀行» c ∧
@@ -237,7 +239,7 @@ instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民�
 
 /-- 第二項: 前項の契約には、次に掲げる事項を定めなければならない（第一項の契約がある間継続する
 義務。第一項により契約を締結すべき電子決済等代行業者が負い、特定の者に対して負う義務ではない。）。 -/
-@[provision "52_61_10/2", term "電子決済等代行業に係る契約に定めるべき事項" paraphrase "前項の契約には、次に掲げる事項を定めなければならない" en "matters to be stipulated in the contract on electronic payment intermediary services"]
+@[provision "52_61_10/2", term "前項の契約には、次に掲げる事項を定めなければならない" en "the contract under the preceding paragraph shall stipulate the following matters"]
 def «第五十二条の六十一の十第二項の契約に定める義務» (w : «第五十二条の六十一の十の事実»)
     («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -258,81 +260,45 @@ instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民�
 
 /-! ### 第三項 -/
 
-/-- 第三項: 内閣府令で定めるところにより（銀行の公表の方法）。銀行法施行規則が符号化されるまでは
-入力。 -/
-@[provision "52_61_10/3", term "内閣府令で定めるところ" context "銀行" en "manner of publication of the contract specified by Cabinet Office Ordinance (bank)" status "delegated"]
-def «第五十二条の六十一の十第三項_銀行の公表が内閣府令で定めるところによる»
-    (w : «第五十二条の六十一の十の事実») («銀行» : Ref «民法».«人»)
+/-- 第三項: 内閣府令で定めるところにより（公表をする者（銀行又は電子決済等代行業者）の公表の方法）。
+銀行法施行規則が符号化されるまでは入力。 -/
+@[provision "52_61_10/3", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"]
+def «第五十二条の六十一の十第三項_公表が内閣府令で定めるところによる»
+    (w : «第五十二条の六十一の十の事実») («公表をする者» : Ref «民法».«人»)
     (c : Ref «電子決済等代行業に係る契約») : Prop :=
-  w.«内閣府令で定めるところにより契約の内容を公表した» c «銀行» = true
-
-instance (w : «第五十二条の六十一の十の事実») (b : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
-    Decidable («第五十二条の六十一の十第三項_銀行の公表が内閣府令で定めるところによる» w b c) := by
-  unfold «第五十二条の六十一の十第三項_銀行の公表が内閣府令で定めるところによる»; infer_instance
-
-/-- 第三項: 内閣府令で定めるところにより（電子決済等代行業者の公表の方法）。銀行法施行規則が符号化
-されるまでは入力。 -/
-@[provision "52_61_10/3", term "内閣府令で定めるところ" context "電子決済等代行業者" en "manner of publication of the contract specified by Cabinet Office Ordinance (intermediary)" status "delegated"]
-def «第五十二条の六十一の十第三項_代行業者の公表が内閣府令で定めるところによる»
-    (w : «第五十二条の六十一の十の事実») («電子決済等代行業者» : Ref «民法».«人»)
-    (c : Ref «電子決済等代行業に係る契約») : Prop :=
-  w.«内閣府令で定めるところにより契約の内容を公表した» c «電子決済等代行業者» = true
+  w.«内閣府令で定めるところにより契約の内容を公表した» c «公表をする者» = true
 
 instance (w : «第五十二条の六十一の十の事実») (p : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
-    Decidable («第五十二条の六十一の十第三項_代行業者の公表が内閣府令で定めるところによる» w p c) := by
-  unfold «第五十二条の六十一の十第三項_代行業者の公表が内閣府令で定めるところによる»; infer_instance
+    Decidable («第五十二条の六十一の十第三項_公表が内閣府令で定めるところによる» w p c) := by
+  unfold «第五十二条の六十一の十第三項_公表が内閣府令で定めるところによる»; infer_instance
 
-/-- 第三項: 銀行は、第一項の契約を締結したときは、遅滞なく、当該契約の内容のうち前項各号に掲げる
-事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければならない
-（特定の者に対して負う義務ではない。）。 -/
-@[provision "52_61_10/3", term "銀行による契約の内容の公表義務" paraphrase "インターネットの利用その他の方法により公表しなければならない" en "duty of the bank to publish the contract terms"]
-def «第五十二条の六十一の十第三項_銀行の公表義務» (w : «第五十二条の六十一の十の事実»)
-    («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
+/-- 第三項: 銀行及び電子決済等代行業者は、第一項の契約を締結したときは、遅滞なく、当該契約の内容のうち前項
+各号に掲げる事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければならない
+（銀行と電子決済等代行業者のそれぞれが負う一の義務。公表をする者を受ける。特定の者に対して負う義務ではない。）。 -/
+@[provision "52_61_10/3", term "銀行及び電子決済等代行業者は、第一項の契約を締結したときは、遅滞なく、当該契約の内容のうち前項各号に掲げる事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければならない" en "a bank and an electronic payment intermediary service provider shall, when they have concluded the contract under paragraph 1, publish without delay the matters listed in the items of the preceding paragraph among its terms through the internet or by other means as specified by Cabinet Office Order"]
+def «第五十二条の六十一の十第三項の公表義務» (w : «第五十二条の六十一の十の事実»)
+    («電子決済等代行業者» «銀行» «公表をする者» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
+  if ((«公表をする者» = «銀行» ∧ «銀行法».«銀行» w.«to銀行の事実» «銀行») ∨
+      («公表をする者» = «電子決済等代行業者» ∧
+        «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者»)) ∧
       «第五十二条の六十一の十第一項の契約を締結した» w «電子決済等代行業者» «銀行» c then
-    some { obligor := .person «銀行», owedTo := .none, deadline := .withoutDelay }
+    some { obligor := .person «公表をする者», owedTo := .none, deadline := .withoutDelay }
   else none
 
-/-- 第三項の銀行の公表義務を満たす: 契約に定めた前項各号の事項を、遅滞なく、内閣府令で定めるところにより
+/-- 第三項の公表義務を満たす: 契約に定めた前項各号の事項を、遅滞なく、内閣府令で定めるところにより
 公表した。 -/
 @[provision "52_61_10/3"]
-def «第五十二条の六十一の十第三項_銀行の公表義務を満たす» (w : «第五十二条の六十一の十の事実»)
-    («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
-  ∀ d ∈ («第五十二条の六十一の十第三項_銀行の公表義務» w «電子決済等代行業者» «銀行» c).toList,
-    (∃ f ∈ (w.«契約の内容のうち第二項各号の事項を公表した日» c «銀行»).toList,
-      d.deadline.metBy f (w.«契約の内容を遅滞なく公表した» c «銀行») = true) ∧
-    «第五十二条の六十一の十第三項_銀行の公表が内閣府令で定めるところによる» w «銀行» c ∧
+def «第五十二条の六十一の十第三項の公表義務を満たす» (w : «第五十二条の六十一の十の事実»)
+    («電子決済等代行業者» «銀行» «公表をする者» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
+  ∀ d ∈ («第五十二条の六十一の十第三項の公表義務» w «電子決済等代行業者» «銀行» «公表をする者» c).toList,
+    (∃ f ∈ (w.«契約の内容のうち第二項各号の事項を公表した日» c «公表をする者»).toList,
+      d.deadline.metBy f (w.«契約の内容を遅滞なく公表した» c «公表をする者») = true) ∧
+    «第五十二条の六十一の十第三項_公表が内閣府令で定めるところによる» w «公表をする者» c ∧
     «第五十二条の六十一の十第二項各号の事項を定めている» w «電子決済等代行業者» «銀行» c
 
-instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
-    Decidable («第五十二条の六十一の十第三項_銀行の公表義務を満たす» w p b c) := by
-  unfold «第五十二条の六十一の十第三項_銀行の公表義務を満たす»; infer_instance
-
-/-- 第三項: 電子決済等代行業者は、第一項の契約を締結したときは、遅滞なく、当該契約の内容のうち前項
-各号に掲げる事項を、内閣府令で定めるところにより、インターネットの利用その他の方法により公表しなければ
-ならない（特定の者に対して負う義務ではない。）。 -/
-@[provision "52_61_10/3", term "電子決済等代行業者による契約の内容の公表義務" paraphrase "インターネットの利用その他の方法により公表しなければならない" en "duty of the electronic payment intermediary to publish the contract terms"]
-def «第五十二条の六十一の十第三項_代行業者の公表義務» (w : «第五十二条の六十一の十の事実»)
-    («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
-      «第五十二条の六十一の十第一項の契約を締結した» w «電子決済等代行業者» «銀行» c then
-    some { obligor := .person «電子決済等代行業者», owedTo := .none, deadline := .withoutDelay }
-  else none
-
-/-- 第三項の電子決済等代行業者の公表義務を満たす。 -/
-@[provision "52_61_10/3"]
-def «第五十二条の六十一の十第三項_代行業者の公表義務を満たす» (w : «第五十二条の六十一の十の事実»)
-    («電子決済等代行業者» «銀行» : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») : Prop :=
-  ∀ d ∈ («第五十二条の六十一の十第三項_代行業者の公表義務» w «電子決済等代行業者» «銀行» c).toList,
-    (∃ f ∈ (w.«契約の内容のうち第二項各号の事項を公表した日» c «電子決済等代行業者»).toList,
-      d.deadline.metBy f (w.«契約の内容を遅滞なく公表した» c «電子決済等代行業者») = true) ∧
-    «第五十二条の六十一の十第三項_代行業者の公表が内閣府令で定めるところによる» w «電子決済等代行業者» c ∧
-    «第五十二条の六十一の十第二項各号の事項を定めている» w «電子決済等代行業者» «銀行» c
-
-instance (w : «第五十二条の六十一の十の事実») (p b : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
-    Decidable («第五十二条の六十一の十第三項_代行業者の公表義務を満たす» w p b c) := by
-  unfold «第五十二条の六十一の十第三項_代行業者の公表義務を満たす»; infer_instance
+instance (w : «第五十二条の六十一の十の事実») (p b z : Ref «民法».«人») (c : Ref «電子決済等代行業に係る契約») :
+    Decidable («第五十二条の六十一の十第三項の公表義務を満たす» w p b z c) := by
+  unfold «第五十二条の六十一の十第三項の公表義務を満たす»; infer_instance
 
 end «銀行法»

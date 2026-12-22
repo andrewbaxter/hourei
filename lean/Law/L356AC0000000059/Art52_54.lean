@@ -42,13 +42,14 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が当該職員にさせる一の立入り、質問又は検査。 -/
-@[provision "52_54/1", entity]
+@[provision "52_54/1", term "当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させ"
+    en "having officials enter the business offices, offices or other facilities of the bank agent, ask questions concerning the status of its business or assets, or inspect books, documents or other articles", entity]
 structure «第五十二条の五十四の立入検査» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の五十四の判断に必要な、銀行代理業の事実（第二条）、権限の委任の事実（第五十九条）、行政機関の職員と、
 内閣総理大臣が当該職員にさせる立入り、質問又は検査に関する事実。 -/
-@[provision "52_54/1", situation]
+@[provision "52_54", situation]
 structure «第五十二条の五十四の立入検査の事実» extends «銀行代理業の事実», «権限の委任の事実»,
     «国家行政組織法».«行政機関の職員の事実» where
   /-- 措置の別（立入り・質問・検査）。 -/
@@ -74,34 +75,33 @@ structure «第五十二条の五十四の立入検査の事実» extends «銀�
       («関係人» : Ref «民法».«人») → Bool
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の五十四_措置が犯罪捜査のために行われる» : Ref «第五十二条の五十四の立入検査» → Bool
-attribute [provision "52_54/1", term "措置の別" paraphrase "立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させる" en "type of measure"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置»
-attribute [provision "52_54/1", term "質問が業務若しくは財産の状況に関するものである" paraphrase "その業務若しくは財産の状況に関し質問させ" en "involves questions concerning the business or financial condition"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_質問が業務若しくは財産の状況に関するものである»
-attribute [provision "52_54/1", term "必要があると認めた" actor "内閣総理大臣" paraphrase "必要があると認める" en "deemed it necessary"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_銀行代理業の健全かつ適切な運営を確保するため必要があると認めた»
-attribute [provision "52_54/2", term "当該職員" context "第五十二条の五十四" en "official conducting the on-site inspection of a bank agent"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_立入検査をする職員»
-attribute [provision "52_54/2", term "当該職員が身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the inspecting official carries identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_職員が身分を示す証明書を携帯している»
-attribute [provision "52_54/2", term "関係人の請求があつた" en "a related person has requested presentation of the identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_証明書の提示を請求した関係人»
-attribute [provision "52_54/2", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_職員が証明書を提示した»
-attribute [provision "52_54/3", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置が犯罪捜査のために行われる»
+attribute [provision "52_54/1", term "立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させ" en "enter, ask questions or inspect (which of these the measure is)"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置»
+attribute [provision "52_54/1", term "その業務若しくは財産の状況に関し" en "concerning the status of its business or assets"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_質問が業務若しくは財産の状況に関するものである»
+attribute [provision "52_54/1", term "銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣" en "when deemed necessary to ensure the sound and appropriate operation of the bank agent's bank agency services" status "open"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_銀行代理業の健全かつ適切な運営を確保するため必要があると認めた»
+attribute [provision "52_54/2", term "当該職員" en "the officials concerned (conducting the inspection)"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_立入検査をする職員»
+attribute [provision "52_54/2", term "その身分を示す証明書を携帯" en "carry a certificate showing their status"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_職員が身分を示す証明書を携帯している»
+attribute [provision "52_54/2", term "関係人の請求があつた" en "a person concerned has requested"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_証明書の提示を請求した関係人»
+attribute [provision "52_54/2", term "これを提示" en "present it"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_職員が証明書を提示した»
+attribute [provision "52_54/3", term "犯罪捜査のため" en "for a criminal investigation"] «銀行法».«第五十二条の五十四の立入検査の事実».«第五十二条の五十四_措置が犯罪捜査のために行われる»
 
 /-! ## 権限 -/
 
 /-- 第一項: 当該職員に銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、質問させ、又は検査させる
 権限。 -/
-@[provision "52_54/1", term "立入検査" context "銀行代理業者"
-    paraphrase "営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる"
-    en "authority for on-site inspection of a bank agent"]
+@[provision "52_54/1", term "当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる"
+    en "may have officials enter the business offices, offices or other facilities of the bank agent, ask questions concerning the status of its business or assets, or inspect books, documents or other articles"]
 def «第五十二条の五十四の立入検査の権限» : Ref «権限» :=
   named% "銀行法第五十二条の五十四第一項の立入り、質問又は検査"
 
 /-- 第一項・第五十九条: 立入検査をさせる行政機関（内閣総理大臣の権限を、第五十九条の委任により当該銀行代理業者に
 ついて行う行政機関）。 -/
-@[provision "52_54/1"]
+@[provision "52_54/1", term "内閣総理大臣" en "the Prime Minister (organ having the inspection conducted, under Article 59)"]
 def «第五十二条の五十四の立入検査をさせる行政機関» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の五十四の立入検査の権限» «銀行代理業者»
 
 /-- 第一項: 「当該職員に…させる」: 立入検査をする職員のすべてが、その権限を行う行政機関の職員である。 -/
-@[provision "52_54/1"]
+@[provision "52_54/1", term "当該職員に" en "(have) the officials concerned"]
 def «第五十二条の五十四_当該職員による» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» : Ref «民法».«人») («立入検査» : Ref «第五十二条の五十四の立入検査») : Prop :=
   ∀ s ∈ w.«第五十二条の五十四_立入検査をする職員» «立入検査»,
@@ -115,10 +115,8 @@ instance (w : «第五十二条の五十四の立入検査の事実») (p : Ref 
 
 /-- 第一項: 銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき（評価を要する
 概念）。 -/
-@[provision "52_54/1", term "銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき" context "立入検査"
-    actor "内閣総理大臣"
-    en "when deemed necessary to ensure sound and appropriate bank agency services (on-site inspection)"
-    status "open"]
+@[provision "52_54/1", term "銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣"
+    en "when deemed necessary to ensure the sound and appropriate operation of the bank agent's bank agency services" status "open"]
 def «第五十二条の五十四第一項の必要があると認める» (w : «第五十二条の五十四の立入検査の事実»)
     («立入検査» : Ref «第五十二条の五十四の立入検査») : Prop :=
   w.«第五十二条の五十四_銀行代理業の健全かつ適切な運営を確保するため必要があると認めた» «立入検査» = true
@@ -129,7 +127,7 @@ instance (w : «第五十二条の五十四の立入検査の事実») (x : Ref 
 
 /-- 第一項: 措置が質問であるときは、質問が当該銀行代理業者の業務若しくは財産の状況に関するものである
 （立入り・検査については問わない。）。 -/
-@[provision "52_54/1"]
+@[provision "52_54/1", term "その業務若しくは財産の状況に関し質問させ" en "have them ask questions concerning the status of its business or assets"]
 def «第五十二条の五十四_質問の範囲内である» (w : «第五十二条の五十四の立入検査の事実»)
     («立入検査» : Ref «第五十二条の五十四の立入検査») : Prop :=
   w.«第五十二条の五十四_措置» «立入検査» = .«質問» →
@@ -142,7 +140,8 @@ instance (w : «第五十二条の五十四の立入検査の事実») (x : Ref 
 /-- 第一項: 内閣総理大臣は、銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認める
 ときは、当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の
 状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_54/1", term "銀行代理業者に対する立入検査" paraphrase "当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ" en "on-site inspection of bank agents"]
+@[provision "52_54/1", term "内閣総理大臣は、銀行代理業者の銀行代理業の健全かつ適切な運営を確保するため必要があると認めるときは、当該職員に当該銀行代理業者の営業所若しくは事務所その他の施設に立ち入らせ、その業務若しくは財産の状況に関し質問させ、又は帳簿書類その他の物件を検査させることができる"
+    en "the Prime Minister may, when deemed necessary to ensure the sound and appropriate operation of a bank agent's bank agency services, have officials enter the business offices, offices or other facilities of the bank agent, ask questions concerning the status of its business or assets, or inspect books, documents or other articles"]
 def «第五十二条の五十四第一項_立入検査をさせることができる» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» : Ref «民法».«人») («立入検査» : Ref «第五十二条の五十四の立入検査») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -158,7 +157,7 @@ instance (w : «第五十二条の五十四の立入検査の事実») (p : Ref 
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務。その職員が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の携帯" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting bank agents"]
+@[provision "52_54/2", term "前項の場合において、当該職員は、その身分を示す証明書を携帯し" en "the officials concerned shall carry a certificate showing their status"]
 def «第五十二条の五十四第二項_証明書の携帯義務» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» «当該職員» : Ref «民法».«人») («立入検査» : Ref «第五十二条の五十四の立入検査») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -169,7 +168,7 @@ def «第五十二条の五十四第二項_証明書の携帯義務» (w : «第
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない（請求した関係人に対して
 負う。）。 -/
-@[provision "52_54/2", term "銀行代理業者の立入検査をする職員の身分を示す証明書の提示" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting bank agents"]
+@[provision "52_54/2", term "関係人の請求があつたときは、これを提示しなければならない" en "shall present it when requested by a person concerned"]
 def «第五十二条の五十四第二項_証明書の提示義務» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» «当該職員» «関係人» : Ref «民法».«人») («立入検査» : Ref «第五十二条の五十四の立入検査») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -199,7 +198,8 @@ instance (w : «第五十二条の五十四の立入検査の事実») (p : Ref 
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_54/3", term "第一項の規定による権限" en "authority for on-site inspection of bank agents"]
+@[provision "52_54/3", term "第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない"
+    en "the authority under paragraph 1 shall not be construed as granted for criminal investigation"]
 def «第五十二条の五十四第三項_立入検査が権限の範囲内である» (w : «第五十二条の五十四の立入検査の事実»)
     («銀行代理業者» : Ref «民法».«人») («立入検査» : Ref «第五十二条の五十四の立入検査») : Prop :=
   «第五十二条の五十四第一項_立入検査をさせることができる» w «銀行代理業者» «立入検査» ∧

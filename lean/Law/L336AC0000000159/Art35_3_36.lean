@@ -74,7 +74,6 @@ import Law.L336AC0000000159.Art48
   第七号は判断を要する事項（`status "open"`）。
 * 第二項の公示には期限の定めがないので `.continuing` とする（銀行法第五十二条の六十二第五項と同じ。）。
 -/
--- lint: allow reference 35_3_36/1/4/5 第三十五条の三の五十四は本条を import する（同条第一項各号・処分の要件が本条の状況と役員の定義を用いる）ので本条からは呼べない（循環）。本号は受けた解任の命令を実体（根拠と処分を受けた日）として問い、同条の «処分による解任の命令の記録» がその実体と同条の処分を結び付ける。
 
 
 open Horei
@@ -86,29 +85,29 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体・事実 -/
 
 /-- 第一項: 第一項の規定による指定の一の申請。 -/
-@[provision "35_3_36/1", entity]
+@[provision "35_3_36/1", term "申請" en "application (for the designation)", entity]
 structure «第三十五条の三の三十六第一項の指定の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 信用情報の収集及び提供に係る一の業務。 -/
-@[provision "35_3_36/1", entity]
+@[provision "35_3_36/1", term "業務" context "提供を行う業務をいう" en "business (collecting and providing credit information)", entity]
 structure «第三十五条の三の三十六の信用情報に関する業務» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 一の信用情報の提供。 -/
-@[provision "35_3_36/1", entity]
+@[provision "35_3_36/1", term "提供" context "特定信用情報の提供を行う業務" en "provision (of credit information)", entity]
 structure «第三十五条の三の三十六の信用情報の提供» where
   deriving Repr, DecidableEq
 
 /-- 第四号ホ: 指定信用情報機関の役員が受けた一の解任の命令（第三十五条の三の五十四第一項又はこの法律に相当する
 外国の法令の規定によるもの）。 -/
-@[provision "35_3_36/1/4/5", entity]
+@[provision "35_3_36/1/4/5", term "解任" en "dismissal", entity]
 structure «指定信用情報機関の役員の解任の命令» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の三十六の判断に必要な、指定の申請、申請者とその役員、信用情報に関する業務、刑・破産・処分、
 指定の公示に関する事実。 -/
-@[provision "35_3_36/1", situation]
+@[provision "35_3_36", situation]
 structure «第三十五条の三の三十六の事実» extends «特定信用情報の事実», «包括信用購入あつせん業者の事実»,
     «個別信用購入あつせん業者の事実», «刑法».«刑の事実», «破産法».«破産の事実», «第四十八条の権限の事実» where
   /-- 第一項: その申請をした者。 -/
@@ -161,29 +160,36 @@ structure «第三十五条の三の三十六の事実» extends «特定信用�
   «第三十五条の三の三十六_公示が主たる営業所又は事務所の所在地を含む» : Ref «民法».«人» → Bool
   /-- 第二項: 公示が当該指定をした日を含むか。 -/
   «第三十五条の三の三十六_公示が指定をした日を含む» : Ref «民法».«人» → Bool
-attribute [provision "35_3_36/1", term "指定の申請をした者" paraphrase "その申請により" en "person who applied for the designation"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_指定の申請をした者»
-attribute [provision "35_3_36/1", term "提供の相手方" paraphrase "包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供" en "recipient of the provision"] «割賦販売法».«第三十五条の三の三十六の事実».«信用情報の提供の相手方»
-attribute [provision "35_3_36/1/1", term "外国の団体" paraphrase "その他の外国の団体" en "foreign organization"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_外国の団体である»
-attribute [provision "35_3_36/1/3", term "これらに相当する外国の法令" paraphrase "又はこれらに相当する外国の法令の規定に違反し" en "equivalent foreign laws and regulations"] «割賦販売法».«第三十五条の三の三十六の事実».«この法律又は個人情報の保護に関する法律に相当する外国の法令である»
-attribute [provision "35_3_36/1/4/5", term "第三十五条の三の五十四第一項の規定又はこの法律に相当する外国の法令の規定" en "provision under which the dismissal was ordered"] «割賦販売法».«第三十五条の三の三十六の事実».«指定信用情報機関の役員の解任の命令の根拠»
+attribute [provision "35_3_36/1", term "その申請" en "person who filed the application"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_指定の申請をした者»
+attribute [provision "35_3_36/1", term "を行う者として" en "business as whose conductor the applicant is to be designated (the business the application concerns)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_申請に係る業務»
+attribute [provision "35_3_36/1", term "特定信用情報の収集" en "collection of specified credit information (the information collected in the business)"] «割賦販売法».«第三十五条の三の三十六の事実».«業務において収集する信用情報»
+attribute [provision "35_3_36/1", term "提供を行う" en "conducting the provision (the provisions made in the business)"] «割賦販売法».«第三十五条の三の三十六の事実».«業務において行う信用情報の提供»
+attribute [provision "35_3_36/1", term "に対する" en "to (the recipient of the provision)"] «割賦販売法».«第三十五条の三の三十六の事実».«信用情報の提供の相手方»
+attribute [provision "35_3_36/1", term "特定信用情報" en "specified credit information (the information provided)"] «割賦販売法».«第三十五条の三の三十六の事実».«提供する信用情報»
+attribute [provision "35_3_36/1/1", term "外国の団体" en "foreign organization"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_外国の団体である»
+attribute [provision "35_3_36/1/3", term "これらに相当する外国の法令" en "equivalent foreign laws and regulations"] «割賦販売法».«第三十五条の三の三十六の事実».«この法律又は個人情報の保護に関する法律に相当する外国の法令である»
+attribute [provision "35_3_36/1/4/1", term "経済産業省令で定める者" en "person specified by Ordinance of METI (whether the person is one)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_心身の故障のため職務を適正に執行できない者として経済産業省令で定める者»
+attribute [provision "35_3_36/1/4/5", term "解任を命ぜられた" en "ordered to be dismissed"] «割賦販売法».«第三十五条の三の三十六の事実».«指定信用情報機関の役員として受けた解任の命令»
+attribute [provision "35_3_36/1/4/5", term "第三十五条の三の五十四第一項の規定又はこの法律に相当する外国の法令の規定" en "Article 35-3-54(1) or the provisions of foreign laws and regulations equivalent to this Act"] «割賦販売法».«第三十五条の三の三十六の事実».«指定信用情報機関の役員の解任の命令の根拠»
 attribute [provision "35_3_36/1/4/5", term "その処分を受けた日" en "date of the disposition"] «割賦販売法».«第三十五条の三の三十六の事実».«指定信用情報機関の役員の解任の命令を受けた日»
-attribute [provision "35_3_36/2", term "官報で公示した日" actor "経済産業大臣" paraphrase "官報で公示しなければならない" en "date of publication in the Official Gazette"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_官報で公示した日»
-attribute [provision "35_3_36/2", term "指定信用情報機関の商号又は名称を含む" paraphrase "指定信用情報機関の商号又は名称" en "includes the trade name or name of the designated credit information agency"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が商号又は名称を含む»
-attribute [provision "35_3_36/2", term "主たる営業所又は事務所の所在地を含む" paraphrase "主たる営業所又は事務所の所在地" en "includes the location of the principal business office or office"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が主たる営業所又は事務所の所在地を含む»
-attribute [provision "35_3_36/2", term "当該指定をした日を含む" paraphrase "当該指定をした日" en "includes the date of the designation"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が指定をした日を含む»
+attribute [provision "35_3_36/1/5", term "経済産業省令で定める基準に適合する" en "conforms to the standard specified by Ordinance of METI"] «割賦販売法».«第三十五条の三の三十六の事実».«取り扱う特定信用情報の規模が経済産業省令で定める基準に適合する»
+attribute [provision "35_3_36/1/6", term "特定信用情報提供等業務を遂行するために必要と認められる財産的基礎で経済産業省令で定めるものを有する" en "has the financial basis specified by Ordinance of METI as necessary for conducting the specified credit information provision business"] «割賦販売法».«第三十五条の三の三十六の事実».«特定信用情報提供等業務の遂行に必要な経済産業省令で定める財産的基礎を有する»
+attribute [provision "35_3_36/1/7", term "特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を有する" en "has the knowledge and experience to properly and reliably conduct the specified credit information provision business, and sufficient social credibility"] «割賦販売法».«第三十五条の三の三十六の事実».«人的構成に照らして知識及び経験並びに十分な社会的信用を有する»
+attribute [provision "35_3_36/2", term "官報で公示し" actor "経済産業大臣" en "gave public notice in the Official Gazette (date)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_官報で公示した日»
+attribute [provision "35_3_36/2", term "指定信用情報機関の商号又は名称" en "trade name or name of the designated credit information agency (whether the notice includes it)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が商号又は名称を含む»
+attribute [provision "35_3_36/2", term "主たる営業所又は事務所の所在地" en "location of the principal business office or office (whether the notice includes it)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が主たる営業所又は事務所の所在地を含む»
+attribute [provision "35_3_36/2", term "当該指定をした日" en "date of the designation (whether the notice includes it)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_公示が指定をした日を含む»
 
 /-! ## 権限・法令 -/
 
 /-- 第一項: 特定信用情報提供等業務を行う者として指定する権限（経済産業大臣の権限）。 -/
-@[provision "35_3_36/1", term "指定する権限" context "特定信用情報提供等業務を行う者"
-    paraphrase "を行う者として、指定することができる"
-    en "authority to designate a person conducting the specified credit information provision business"]
+@[provision "35_3_36/1", term "指定することができる" actor "経済産業大臣"
+    en "may designate"]
 def «第三十五条の三の三十六第一項の指定の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の三十六第一項の指定"
 
 /-- 第二項: 指定をしたときに官報で公示する権限。 -/
-@[provision "35_3_36/2", term "公示する権限" context "指定信用情報機関の指定"
-    paraphrase "官報で公示しなければならない" en "authority to give public notice of a designation"]
+@[provision "35_3_36/2", term "公示" actor "経済産業大臣" en "public notice (authority to give it)"]
 def «第三十五条の三の三十六第二項の公示の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の三十六第二項の公示"
 
@@ -200,7 +206,8 @@ def «第三十五条の三の三十六_個人情報の保護に関する法律�
 
 /-- 第一項: その者が包括信用購入あつせん業者（第三十条第一項）又は個別信用購入あつせん業者（第三十五条の三の二
 第一項）である。 -/
-@[provision "35_3_36/1"]
+@[provision "35_3_36/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者"
+    en "comprehensive credit purchase intermediaries or individual credit purchase intermediaries"]
 def «包括信用購入あつせん業者又は個別信用購入あつせん業者» (w : «第三十五条の三の三十六の事実»)
     («者» : Ref «民法».«人») : Prop :=
   «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «者» ∨
@@ -213,8 +220,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
 /-- 第一項括弧書: 特定信用情報提供等業務（特定信用情報の収集及び包括信用購入あつせん業者又は個別信用
 購入あつせん業者に対する特定信用情報の提供を行う業務をいう。以下同じ。）。その業務において特定信用情報を
 収集し、かつ、包括信用購入あつせん業者又は個別信用購入あつせん業者に特定信用情報を提供する。 -/
-@[provision "35_3_36/1", term "特定信用情報提供等業務"
-    en "specified credit information provision business"]
+@[provision "35_3_36/1", term "特定信用情報提供等業務（特定信用情報の収集及び包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供を行う業務をいう。以下同じ。）"
+    en "specified credit information provision business (business of collecting specified credit information and providing it to comprehensive or individual credit purchase intermediaries; the same applies hereinafter)"]
 def «特定信用情報提供等業務» (w : «第三十五条の三の三十六の事実»)
     («業務» : Ref «第三十五条の三の三十六の信用情報に関する業務») : Prop :=
   (∃ i ∈ w.«業務において収集する信用情報» «業務», «特定信用情報» w.«to特定信用情報の事実» i) ∧
@@ -229,7 +236,7 @@ instance (w : «第三十五条の三の三十六の事実») (b : Ref «第三�
 /-! ## 申請者・役員 -/
 
 /-- 第一項: その申請をした者（「その申請により」）。 -/
-@[provision "35_3_36/1"]
+@[provision "35_3_36/1", term "その申請により" en "upon the application"]
 def «第三十五条の三の三十六_指定の申請をした» (w : «第三十五条の三の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請» : Ref «第三十五条の三の三十六第一項の指定の申請») : Prop :=
   w.«第三十五条の三の三十六_指定の申請をした者» «申請» = «申請者»
@@ -241,7 +248,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
 
 /-- 第四号括弧書: 役員に当たる地位（業務を執行する社員、取締役、執行役、会計参与、監査役、代表者若しくは管理人
 又はこれらに準ずる者）。 -/
-@[provision "35_3_36/1/4"]
+@[provision "35_3_36/1/4", term "業務を執行する社員（業務を執行する社員が法人であるときは、その職務を行うべき者を含む。）、取締役、執行役、会計参与（会計参与が法人であるときは、その職務を行うべき社員を含む。）、監査役、代表者若しくは管理人又はこれらに準ずる者"
+    en "member executing business, director, executive officer, accounting advisor, company auditor, representative or administrator, or a person equivalent to them"]
 def «第三十五条の三の三十六_役員の地位» : List «民法».«法人における地位» :=
   [.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«代表者又は管理人», .«これらに準ずる者»]
 
@@ -250,8 +258,8 @@ def «第三十五条の三の三十六_役員の地位» : List «民法».«�
 監査役、代表者若しくは管理人又はこれらに準ずる者をいう。以下この款及び第三款において同じ。）。その者がその法人
 において役員の地位に就いているか、その法人の業務を執行する社員又は会計参与である法人（状況の人から探す。）の
 職務を行うべき者である。 -/
-@[provision "35_3_36/1/4", term "役員" context "第三章第三節第一款・第三款"
-    en "officer (designated credit information agencies)"]
+@[provision "35_3_36/1/4", term "役員（業務を執行する社員（業務を執行する社員が法人であるときは、その職務を行うべき者を含む。）、取締役、執行役、会計参与（会計参与が法人であるときは、その職務を行うべき社員を含む。）、監査役、代表者若しくは管理人又はこれらに準ずる者をいう。以下この款及び第三款において同じ。）"
+    en "officer (member executing business (including the person to perform the duties where it is a juridical person), director, executive officer, accounting advisor (likewise), company auditor, representative or administrator, or equivalent; the same applies in this Subsection and Subsection 3)"]
 def «第三十五条の三の三十六の役員» (w : «民法».«人の事実») («法人» «者» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «法人» «者»).any (fun k => decide (k ∈ «第三十五条の三の三十六_役員の地位»)) = true ∨
   ∃ s ∈ w.«この状況の人»,
@@ -265,8 +273,8 @@ instance (w : «民法».«人の事実») (c p : Ref «民法».«人») : Deci
 
 /-- 第一号: 法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の法令に準拠して
 設立された法人その他の外国の団体を除く。第四号ニにおいて同じ。）であること。 -/
-@[provision "35_3_36/1/1", term "法人" context "第三十五条の三の三十六第一項第一号"
-    en "juridical person (Art. 35-3-36(1)(i))"]
+@[provision "35_3_36/1/1", term "法人（人格のない社団又は財団で代表者又は管理人の定めのあるものを含み、外国の法令に準拠して設立された法人その他の外国の団体を除く。第四号ニにおいて同じ。）であること"
+    en "being a juridical person (including an association or foundation without legal personality that has a representative or administrator, and excluding a juridical person established under foreign law and other foreign organizations; the same applies in item (iv)(d))"]
 def «第三十五条の三の三十六第一項第一号» (w : «第三十五条の三の三十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   («民法».«法人» (w.«人としての事実» «申請者») ∧ ¬ «民法».«外国法人» (w.«人としての事実» «申請者»)) ∨
   («民法».«法人でない社団又は財団» (w.«人としての事実» «申請者») ∧
@@ -278,7 +286,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
 
 /-- 第二号: 第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消され、その取消しの日
 から五年を経過しない者でないこと。 -/
-@[provision "35_3_36/1/2"]
+@[provision "35_3_36/1/2", term "第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消され、その取消しの日から五年を経過しない者でないこと"
+    en "not being a person whose designation under this paragraph was revoked under Article 35-3-54(1), less than five years after the revocation"]
 def «第三十五条の三の三十六第一項第二号» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ¬ ∃ c ∈ w.«受けた指定の取消し» «申請者»,
@@ -291,7 +300,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第三号・第四号ハ・ヘ: その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない
 （執行を終わつていないときを含む。）。 -/
-@[provision "35_3_36/1/3"]
+@[provision "35_3_36/1/3", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない"
+    en "less than five years since the sentence was served or ceased to be enforceable"]
 def «第三十五条の三の三十六_執行を終わつた日から五年を経過しない» («基準日» : Date)
     (w : «第三十五条の三の三十六の事実») («刑» : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» «刑» with
@@ -304,7 +314,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第三号・第四号ヘ: この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に違反し、
 罰金の刑（これに相当する外国の法令による刑を含む。）に処せられた（その刑）。 -/
-@[provision "35_3_36/1/3"]
+@[provision "35_3_36/1/3", term "この法律若しくは個人情報の保護に関する法律（平成十五年法律第五十七号）又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ"
+    en "sentenced to a fine (including an equivalent foreign punishment) for violating this Act, the Act on the Protection of Personal Information, or equivalent foreign laws"]
 def «この法律又は個人情報の保護に関する法律の規定に違反した罰金の刑» (w : «第三十五条の三の三十六の事実»)
     («刑» : Ref «刑法».«刑») : Prop :=
   «刑法».«罰金の刑である» w.«to刑の事実» «刑» ∧
@@ -321,7 +332,8 @@ instance (w : «第三十五条の三の三十六の事実») (k : Ref «刑法�
 /-- 第三号・第四号ヘ: この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に
 違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその
 刑の執行を受けることがなくなつた日から五年を経過しない。 -/
-@[provision "35_3_36/1/3"]
+@[provision "35_3_36/1/3", term "この法律若しくは個人情報の保護に関する法律（平成十五年法律第五十七号）又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "person sentenced to such a fine, less than five years since the sentence was served or ceased to be enforceable"]
 def «指定信用情報機関の罰金の刑から五年を経過しない» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («者» : Ref «民法».«人») : Prop :=
   ∃ k ∈ w.«処せられた刑» «者»,
@@ -335,7 +347,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 /-- 第三号: この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に違反し、
 罰金の刑に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過
 しない者でないこと。 -/
-@[provision "35_3_36/1/3"]
+@[provision "35_3_36/1/3", term "この法律若しくは個人情報の保護に関する法律（平成十五年法律第五十七号）又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者でないこと"
+    en "not being a person sentenced to such a fine less than five years ago"]
 def «第三十五条の三の三十六第一項第三号» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ¬ «指定信用情報機関の罰金の刑から五年を経過しない» «基準日» w «申請者»
@@ -347,8 +360,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 /-- 第四号イ: 心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者（委任
 事項。施行規則が符号化されるまでは入力。）。 -/
 @[provision "35_3_36/1/4/1",
-  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者" context "指定信用情報機関の役員"
-    en "person specified by Ordinance of METI as unable to properly perform duties due to a mental or physical disorder (officer of a designated credit information agency)"
+  term "心身の故障のため職務を適正に執行することができない者として経済産業省令で定める者"
+    en "person specified by Ordinance of METI as unable to properly perform duties due to a mental or physical disorder"
     status "delegated"]
 def «第三十五条の三の三十六第一項第四号イ» (w : «第三十五条の三の三十六の事実») («役員» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の三十六_心身の故障のため職務を適正に執行できない者として経済産業省令で定める者» «役員» = true
@@ -358,7 +371,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
   unfold «第三十五条の三の三十六第一項第四号イ»; infer_instance
 
 /-- 第四号ロ: 破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者。 -/
-@[provision "35_3_36/1/4/2"]
+@[provision "35_3_36/1/4/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者"
+    en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights, or a person treated likewise under foreign law"]
 def «第三十五条の三の三十六第一項第四号ロ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   «破産法».«破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者»
@@ -370,7 +384,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第四号ハ: 拘禁刑以上の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、
 又は刑の執行を受けることがなくなつた日から五年を経過しない者。 -/
-@[provision "35_3_36/1/4/3"]
+@[provision "35_3_36/1/4/3", term "拘禁刑以上の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又は刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "person sentenced to imprisonment or a heavier punishment (including an equivalent foreign punishment), less than five years since it was served or ceased to be enforceable"]
 def «第三十五条の三の三十六第一項第四号ハ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   ∃ k ∈ w.«処せられた刑» «役員»,
@@ -384,7 +399,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 /-- 第四号ニ: 第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消された場合又はこの法律に
 相当する外国の法令の規定により当該外国において受けている当該指定に類する行政処分を取り消された場合（その
 取消し）。 -/
-@[provision "35_3_36/1/4/4"]
+@[provision "35_3_36/1/4/4", term "第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消された場合又はこの法律に相当する外国の法令の規定により当該外国において受けている当該指定に類する行政処分を取り消された場合"
+    en "where the designation under this paragraph was revoked under Article 35-3-54(1), or a similar administrative disposition received in a foreign state was revoked under foreign law equivalent to this Act"]
 def «第四号ニの取消し» (w : «第三十五条の三の三十六の事実») («取消し» : Ref «指定信用情報機関の指定の取消し») :
     Prop :=
   «第三十五条の三の五十四第一項の規定による指定の取消し» w.«to指定信用情報機関の事実» «取消し» ∨
@@ -396,8 +412,8 @@ instance (w : «第三十五条の三の三十六の事実») (c : Ref «指定�
 
 /-- 第四号ニ: その者がその取消しの日前三十日以内にその法人の役員（外国の法令上これと同様に取り扱われている者を
 含む。）であつた（現に役員であるか、役員の地位を退いた日が取消しの日の三十日前の日以後である。）。 -/
-@[provision "35_3_36/1/4/4", term "その取消しの日前三十日以内にその法人の役員"
-    en "was an officer of the corporation within thirty days before the date of revocation"]
+@[provision "35_3_36/1/4/4", term "その取消しの日前三十日以内にその法人の役員（外国の法令上これと同様に取り扱われている者を含む。ホにおいて同じ。）であつた"
+    en "was an officer of the corporation (including a person treated likewise under foreign law) within thirty days before the date of revocation"]
 def «取消しの日前三十日以内に指定信用情報機関の役員であつた» (w : «第三十五条の三の三十六の事実»)
     («法人» «者» : Ref «民法».«人») («取消し» : Ref «指定信用情報機関の指定の取消し») : Prop :=
   «第三十五条の三の三十六の役員» w.«to人の事実» «法人» «者» ∨
@@ -410,7 +426,8 @@ instance (w : «第三十五条の三の三十六の事実») (c p : Ref «民�
 
 /-- 第四号ニ: ニに掲げる取消しを受けた法人（状況の人から探す。）について、その取消しの日前三十日以内にその法人の
 役員であつた者でその取消しの日から五年を経過しない者。 -/
-@[provision "35_3_36/1/4/4"]
+@[provision "35_3_36/1/4/4", term "第三十五条の三の五十四第一項の規定によりこの項の規定による指定を取り消された場合又はこの法律に相当する外国の法令の規定により当該外国において受けている当該指定に類する行政処分を取り消された場合において、その取消しの日前三十日以内にその法人の役員（外国の法令上これと同様に取り扱われている者を含む。ホにおいて同じ。）であつた者でその取消しの日から五年を経過しない者"
+    en "where such a designation or disposition was revoked, a person who was an officer of the corporation within thirty days before the revocation, less than five years after it"]
 def «第三十五条の三の三十六第一項第四号ニ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«受けた指定の取消し» q,
@@ -423,7 +440,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第四号ホ: 第三十五条の三の五十四第一項の規定又はこの法律に相当する外国の法令の規定により解任を命ぜられ
 た役員でその処分を受けた日から五年を経過しない者（根拠はいずれも当たる。）。 -/
-@[provision "35_3_36/1/4/5"]
+@[provision "35_3_36/1/4/5", term "第三十五条の三の五十四第一項の規定又はこの法律に相当する外国の法令の規定により解任を命ぜられた役員でその処分を受けた日から五年を経過しない者"
+    en "officer ordered to be dismissed under Article 35-3-54(1) or equivalent foreign law, less than five years after the disposition"]
 def «第三十五条の三の三十六第一項第四号ホ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   ∃ m ∈ w.«指定信用情報機関の役員として受けた解任の命令» «役員»,
@@ -438,7 +456,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 /-- 第四号ヘ: この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に違反し、
 罰金の刑に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない
 者。 -/
-@[provision "35_3_36/1/4/6"]
+@[provision "35_3_36/1/4/6", term "この法律若しくは個人情報の保護に関する法律又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "person sentenced to a fine for violating this Act, the Act on the Protection of Personal Information or equivalent foreign laws, less than five years since it was served or ceased to be enforceable"]
 def «第三十五条の三の三十六第一項第四号ヘ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   «指定信用情報機関の罰金の刑から五年を経過しない» «基準日» w «役員»
@@ -448,7 +467,7 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
   unfold «第三十五条の三の三十六第一項第四号ヘ»; infer_instance
 
 /-- 第四号: その者がイからヘまでのいずれかに該当する。 -/
-@[provision "35_3_36/1/4"]
+@[provision "35_3_36/1/4", term "次のいずれかに該当する者" en "person falling under any of the following"]
 def «指定信用情報機関の欠格役員» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
   «第三十五条の三の三十六第一項第四号イ» w «役員» ∨ «第三十五条の三の三十六第一項第四号ロ» «基準日» w «役員» ∨
@@ -460,7 +479,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
   unfold «指定信用情報機関の欠格役員»; infer_instance
 
 /-- 第四号: 役員のうちに、次のいずれかに該当する者がないこと（役員は状況の人のうちから探す。）。 -/
-@[provision "35_3_36/1/4"]
+@[provision "35_3_36/1/4", term "役員（業務を執行する社員（業務を執行する社員が法人であるときは、その職務を行うべき者を含む。）、取締役、執行役、会計参与（会計参与が法人であるときは、その職務を行うべき社員を含む。）、監査役、代表者若しくは管理人又はこれらに準ずる者をいう。以下この款及び第三款において同じ。）のうちに、次のいずれかに該当する者がないこと"
+    en "no officer falls under any of the following"]
 def «第三十五条の三の三十六第一項第四号» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ¬ ∃ r ∈ w.«この状況の人»,
@@ -472,7 +492,9 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第五号: その取り扱う特定信用情報の規模として経済産業省令で定めるものが、特定信用情報提供等業務を適正
 かつ効率的に行うに足りるものとして経済産業省令で定める基準に適合するものであること（委任事項）。 -/
-@[provision "35_3_36/1/5", term "経済産業省令で定める基準に適合する" en "conforms to the standard specified by Ordinance of METI on the scale of specified credit information" status "delegated"]
+@[provision "35_3_36/1/5", term "その取り扱う特定信用情報の規模として経済産業省令で定めるものが、特定信用情報提供等業務を適正かつ効率的に行うに足りるものとして経済産業省令で定める基準に適合するものであること"
+    en "the scale of specified credit information it handles, as specified by Ordinance of METI, conforms to the standard specified by Ordinance of METI as sufficient to conduct the business properly and efficiently"
+    status "delegated"]
 def «第三十五条の三の三十六第一項第五号» (w : «第三十五条の三の三十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«取り扱う特定信用情報の規模が経済産業省令で定める基準に適合する» «申請者» = true
 
@@ -482,8 +504,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
 
 /-- 第六号: 特定信用情報提供等業務を遂行するために必要と認められる財産的基礎で経済産業省令で定めるものを
 有すると認められること（委任事項）。 -/
-@[provision "35_3_36/1/6", term "特定信用情報提供等業務を遂行するために必要と認められる財産的基礎で経済産業省令で定めるもの"
-    en "financial basis specified by Ordinance of METI as necessary for the specified credit information provision business"
+@[provision "35_3_36/1/6", term "特定信用情報提供等業務を遂行するために必要と認められる財産的基礎で経済産業省令で定めるものを有すると認められること"
+    en "found to have the financial basis specified by Ordinance of METI as necessary to conduct the specified credit information provision business"
     status "delegated"]
 def «第三十五条の三の三十六第一項第六号» (w : «第三十五条の三の三十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«特定信用情報提供等業務の遂行に必要な経済産業省令で定める財産的基礎を有する» «申請者» = true
@@ -494,7 +516,9 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
 
 /-- 第七号: その人的構成に照らして、特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び
 経験を有し、かつ、十分な社会的信用を有すると認められること（判断を要する事項）。 -/
-@[provision "35_3_36/1/7", term "特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を有する" en "has the knowledge and experience to properly and reliably conduct the specified credit information provision business and sufficient social credibility" status "open"]
+@[provision "35_3_36/1/7", term "その人的構成に照らして、特定信用情報提供等業務を適正かつ確実に遂行することができる知識及び経験を有し、かつ、十分な社会的信用を有すると認められること"
+    en "found, in light of its personnel composition, to have the knowledge and experience to properly and reliably conduct the business and sufficient social credibility"
+    status "open"]
 def «第三十五条の三の三十六第一項第七号» (w : «第三十五条の三の三十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«人的構成に照らして知識及び経験並びに十分な社会的信用を有する» «申請者» = true
 
@@ -503,7 +527,7 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
   unfold «第三十五条の三の三十六第一項第七号»; infer_instance
 
 /-- 第一項各号: 次に掲げる要件（第一号〜第七号）をすべて備える。 -/
-@[provision "35_3_36/1"]
+@[provision "35_3_36/1", term "次に掲げる要件を備える" en "meets the following requirements"]
 def «指定信用情報機関の指定の要件を備える» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の三十六第一項第一号» w «申請者» ∧
@@ -520,7 +544,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第一項: 経済産業大臣は、次に掲げる要件を備える者を、その申請により、この節の定めるところにより特定
 信用情報提供等業務を行う者として、指定することができる。基準日は指定をする日。 -/
-@[provision "35_3_36/1", term "特定信用情報提供等業務を行う者として指定することができる" actor "経済産業大臣" paraphrase "を行う者として、指定することができる" en "designation as a person conducting the specified credit information provision business"]
+@[provision "35_3_36/1", term "経済産業大臣は、次に掲げる要件を備える者を、その申請により、この節の定めるところにより特定信用情報提供等業務（特定信用情報の収集及び包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供を行う業務をいう。以下同じ。）を行う者として、指定することができる" actor "経済産業大臣"
+    en "the Minister of Economy, Trade and Industry may, upon application, designate a person meeting the following requirements as a person conducting the specified credit information provision business"]
 def «特定信用情報提供等業務を行う者として指定することができる» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «第三十五条の三の三十六第一項の指定の申請») : Prop :=
   «第三十五条の三の三十六_指定の申請をした» w «申請者» «申請» ∧
@@ -539,7 +564,8 @@ namespace «第三十五条の三の三十六»
 /-- 第二項: 経済産業大臣は、前項の規定による指定をしたときは、指定信用情報機関の商号又は名称及び主たる
 営業所又は事務所の所在地並びに当該指定をした日を官報で公示しなければならない。公示の権限を第四十八条により
 行使する行政機関が負い、特定の者に対して負うものではない。期限の定めはない。 -/
-@[provision "35_3_36/2", term "官報で公示しなければならない" en "public notice of designation of a designated credit information agency"]
+@[provision "35_3_36/2", term "経済産業大臣は、前項の規定による指定をしたときは、指定信用情報機関の商号又は名称及び主たる営業所又は事務所の所在地並びに当該指定をした日を官報で公示しなければならない"
+    en "when the Minister has made the designation, the Minister must give public notice in the Official Gazette of the agency's trade name or name, the location of its principal business office or office, and the date of designation"]
 def «公示義務» (w : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match w.«第三十五条の三の三十六第一項の指定を受けた日» «指定信用情報機関» with

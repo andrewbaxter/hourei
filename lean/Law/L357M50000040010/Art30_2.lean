@@ -60,13 +60,14 @@ structure «第三十条の二の事実» extends «第十三条の四の特定�
   «第三十条の二第三号の参考となると認められる事項を明示した» :
     («外国銀行支店» : Ref «民法».«人») → («預金者等» : Ref «民法».«人») →
     («受け入れる金銭» : Ref «受け入れる金銭») → Bool
-attribute [provision "30_2/1/1", term "預金保険法第五十三条に規定する保険金の支払の対象ではないことを明示した" paraphrase "預金保険法第五十三条に規定する保険金の支払の対象ではないこと" en "has made clear that the deposits are not covered by insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第三十条の二の事実».«第三十条の二第一号の保険金の支払の対象ではないことを明示した»
-attribute [provision "30_2/1/2", term "当該払出しが迅速に行われないことがあることを明示した" paraphrase "当該払出しが迅速に行われないことがあること" en "has made clear that withdrawals may not be made promptly if the foreign bank fails"] «銀行法施行規則».«第三十条の二の事実».«第三十条の二第二号の払出しが迅速に行われないことがあることを明示した»
+attribute [provision "30_2/1/1", term "取り扱う預金等は、預金保険法第五十三条に規定する保険金の支払の対象ではないこと" en "that the deposits, etc. handled are not covered by insurance payments under Article 53 of the Deposit Insurance Act"] «銀行法施行規則».«第三十条の二の事実».«第三十条の二第一号の保険金の支払の対象ではないことを明示した»
+attribute [provision "30_2/1/2", term "外国銀行支店に係る外国銀行が破綻した場合において、預金等の払出しがある場合であつても、当該払出しが迅速に行われないことがあること" en "that, if the foreign bank of the branch fails, withdrawals of deposits, etc., even where requested, may not be made promptly"] «銀行法施行規則».«第三十条の二の事実».«第三十条の二第二号の払出しが迅速に行われないことがあることを明示した»
+attribute [provision "30_2/1/3", term "その他預金等の預入れに関し参考となると認められる事項" en "other matters deemed useful for making deposits, etc."] «銀行法施行規則».«第三十条の二の事実».«第三十条の二第三号の参考となると認められる事項を明示した»
 
 /-! ## 預金等・特定預金等 -/
 
 /-- 法第十二条の二第一項: 「預金等」とは、預金又は定期積金等をいう。 -/
-@[provision "30_2/1", term "預金等" context "法第十二条の二第一項" en "deposits, etc. (Art. 12-2(1) of the Act)"]
+@[provision "30_2/1", term "預金等" context "預金等の受入れ（特定" en "deposits, etc. (Art. 12-2(1) of the Act)"]
 def «第三十条の二の預金等» (w : «金銭の受入れの事実») (r : Ref «受け入れる金銭») : Prop :=
   «預金» w r ∨ «定期積金等» w r
 
@@ -83,13 +84,14 @@ instance (w : «第三十条の二の事実») (r : Ref «受け入れる金銭�
   unfold «第三十条の二の特定預金等»; infer_instance
 
 /-- 第三十条の二: 外国銀行支店（外国銀行の外国銀行支店。一の銀行とみなされる者）。 -/
-@[provision "30_2/1"]
+@[provision "30_2/1", term "外国銀行支店" en "branch of a foreign bank"]
 def «第三十条の二の外国銀行支店» (w : «第三十条の二の事実») («外国銀行» : Ref «民法».«人») : Ref «民法».«人» :=
   «第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»
 
 /-- 第三十条の二: 外国銀行支店が、預金者等から、預金等の受入れ（特定預金等の受入れを除く。）をする（外国銀行支店が
 営業として受け入れる金銭であつて、預金者等が預け入れた金銭である。）。 -/
-@[provision "30_2/1"]
+@[provision "30_2/1", term "預金等の受入れ（特定預金等の受入れを除く。）"
+    en "acceptance of deposits, etc. (excluding acceptance of specified deposits, etc.)"]
 def «第三十条の二の明示を要する預金等の受入れ» (w : «第三十条の二の事実»)
     («外国銀行» «預金者等» : Ref «民法».«人») («受け入れる金銭» : Ref «受け入れる金銭») : Prop :=
   «銀行法».«外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -108,7 +110,8 @@ instance (w : «第三十条の二の事実») (f d : Ref «民法».«人») (r
 /-- 第三十条の二: 外国銀行支店は、預金等の受入れ（特定預金等の受入れを除く。）に関し、預金者等の保護に
 資するため、預金者等に対し、次に掲げる事項を明示しなければならない（時期の定めはない。外国銀行支店が預金者等に
 対して負う。）。 -/
-@[provision "30_2/1", term "外国銀行支店の預金者等に対する明示" paraphrase "預金者等に対し、次に掲げる事項を明示しなければならない" en "disclosure by a branch of a foreign bank to depositors, etc."]
+@[provision "30_2/1", term "外国銀行支店は、預金等の受入れ（特定預金等の受入れを除く。）に関し、預金者等の保護に資するため、預金者等に対し、次に掲げる事項を明示しなければならない"
+    en "a branch of a foreign bank must, in relation to the acceptance of deposits, etc. (excluding specified deposits, etc.), make clear the following matters to depositors, etc. for their protection"]
 def «第三十条の二の明示義務» (w : «第三十条の二の事実»)
     («外国銀行» «預金者等» : Ref «民法».«人») («受け入れる金銭» : Ref «受け入れる金銭») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -119,7 +122,8 @@ def «第三十条の二の明示義務» (w : «第三十条の二の事実»)
   else none
 
 /-- 第一号: 取り扱う預金等は、預金保険法第五十三条に規定する保険金の支払の対象ではないことを明示した。 -/
-@[provision "30_2/1/1"]
+@[provision "30_2/1/1", term "取り扱う預金等は、預金保険法第五十三条に規定する保険金の支払の対象ではないこと"
+    en "that the deposits, etc. handled are not covered by insurance payments under Article 53 of the Deposit Insurance Act"]
 def «第三十条の二第一号の事項を明示した» (w : «第三十条の二の事実»)
     («外国銀行» «預金者等» : Ref «民法».«人») («受け入れる金銭» : Ref «受け入れる金銭») : Prop :=
   w.«第三十条の二第一号の保険金の支払の対象ではないことを明示した» («第三十条の二の外国銀行支店» w «外国銀行»)
@@ -131,7 +135,8 @@ instance (w : «第三十条の二の事実») (f d : Ref «民法».«人») (r
 
 /-- 第二号: 外国銀行支店に係る外国銀行が破綻した場合において、預金等の払出しがある場合であつても、当該
 払出しが迅速に行われないことがあることを明示した。 -/
-@[provision "30_2/1/2"]
+@[provision "30_2/1/2", term "外国銀行支店に係る外国銀行が破綻した場合において、預金等の払出しがある場合であつても、当該払出しが迅速に行われないことがあること"
+    en "that, if the foreign bank of the branch fails, withdrawals of deposits, etc., even where requested, may not be made promptly"]
 def «第三十条の二第二号の事項を明示した» (w : «第三十条の二の事実»)
     («外国銀行» «預金者等» : Ref «民法».«人») («受け入れる金銭» : Ref «受け入れる金銭») : Prop :=
   w.«第三十条の二第二号の払出しが迅速に行われないことがあることを明示した»

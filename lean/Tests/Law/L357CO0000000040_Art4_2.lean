@@ -55,7 +55,7 @@ def «世界» : «特定関係者の判断の事実» := { «全関係» with
     if r = «AがEを» then «E» else if r = «AとEがFを» then «F» else if r = «MがAを» then «A»
     else if r = «MがNを» then «N» else if r = «UがDを» then «D» else if r = «DがVを» then «V»
     else if r = «AがGに影響» then «G» else «R»
-  «特定関係者の判断に関係する者» := fun _ => [«H», «P», «D», «M», «U»]
+  «この状況の人» := [«H», «P», «D», «M», «U»]
   «組合その他これらに準ずる事業体である» := fun _ => false }
 
 def «支配» : «法人等の支配の事実» := «世界».«to法人等の支配の事実»
@@ -103,7 +103,7 @@ example : ¬ «特殊の関係のある者» { «世界» with «第四条第一
 /-- 関係: 親法人等 M は、当該銀行について各号の判断に関係する者として挙げられて初めて経路となる。
 挙げなければ、M 自身は（直接の関係から）第六号に当たるが、M の子法人等 N は第七号に当たらない。 -/
 def «Mを挙げない» : «特定関係者の判断の事実» :=
-  { «世界» with «特定関係者の判断に関係する者» := fun _ => [«H», «P», «D», «U»] }
+  { «世界» with «この状況の人» := [«H», «P», «D», «U»] }
 example : «第六号に掲げる者» «Mを挙げない» «A» «M» := by decide
 example : ¬ «第七号に掲げる者» «Mを挙げない» «A» «N» := by decide
 
@@ -133,7 +133,9 @@ def «保有表» : List (Ref «民法».«人» × Ref «民法».«人» × Na
 def «個人の世界» (t : List (Ref «民法».«人» × Ref «民法».«人» × Nat)) : «特定関係者の判断の事実» :=
   { «世界» with
     «人としての事実» := fun p => if p = «S» ∨ p = «I» then «個人» else «内国法人»
-    «組織の形態» := fun p => if p = «K» ∨ p = «J» then .«その他の法人» else .«株式会社»
+    «会社である» := fun p => if p = «K» ∨ p = «J» then false else true
+    «株式会社である» := fun p => if p = «K» ∨ p = «J» then false else true
+    «一般社団法人である» := fun p => if p = «K» ∨ p = «J» then false else false
     «保有する議決権» := fun p => ((List.range t.length).filter (fun i => (t.getD i («S», «S», 0)).1 == p)).map Ref.mk
     «議決権の発行者» := fun h => (t.getD h.id («S», «S», 0)).2.1
     «議決権の数» := fun h => (t.getD h.id («S», «S», 0)).2.2
@@ -144,7 +146,7 @@ def «個人の世界» (t : List (Ref «民法».«人» × Ref «民法».«�
     «重要な影響の関係» := fun _ => []
     «支配等をする法人等» := fun _ => [«X»]
     «相手方の法人等» := fun _ => «Y»
-    «特定関係者の判断に関係する者» := fun _ => [«S», «I»]
+    «この状況の人» := [«S», «I»]
     «組合その他これらに準ずる事業体である» := fun p => p == «K» }
 
 def «個人世界» := «個人の世界» «保有表»
@@ -173,7 +175,7 @@ example : ¬ «第十三号に掲げる者» «個人世界» «A» «Z» := by 
 /-- 第十三号: 第十号に当たらない（S の Z の保有がない）なら第十三号に掲げる者。 -/
 example : «第十三号に掲げる者» («個人の世界» [(«S», «A», 600), («I», «Z», 600)]) «A» «Z» := by decide
 example : «第十三号ロ» («個人の世界» [(«I», «Z», 200)]) «A» «Z» := by decide
-example : ¬ «第十三号の要件» («個人の世界» [(«I», «Z», 199)]) «A» «Z» := by decide
+example : ¬ «第十三号に掲げる者» («個人の世界» [(«I», «Z», 199)]) «A» «Z» := by decide
 
 #vector «特殊の関係のある者» «世界» «A» «C»
 #vector «特殊の関係のある者» «世界» «A» «F»

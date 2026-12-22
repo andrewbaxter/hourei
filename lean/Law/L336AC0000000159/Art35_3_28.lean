@@ -52,21 +52,8 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-! ## 事実 -/
 
-/-- 第三十五条の三の二十四第一項各号に掲げる事項の別。 -/
-@[provision "35_3_28/1"]
-inductive «第三十五条の三の二十四第一項の事項» where
-  /-- 第一号: 名称。 -/
-  | «名称»
-  /-- 第二号: 本店その他の営業所の名称及び所在地。 -/
-  | «本店その他の営業所の名称及び所在地»
-  /-- 第三号: 資産の合計額から負債の合計額を控除した額。 -/
-  | «資産の合計額から負債の合計額を控除した額»
-  /-- 第四号: 役員の氏名。 -/
-  | «役員の氏名»
-  deriving Repr, DecidableEq
-
 /-- 第一項: 第三十五条の三の二十四第一項各号に掲げる事項についての一の変更。 -/
-@[provision "35_3_28/1", entity]
+@[provision "35_3_28/1", term "変更" en "change", entity]
 structure «第三十五条の三の二十八_変更» where
   deriving Repr, DecidableEq
 
@@ -90,25 +77,22 @@ structure «第三十五条の三の二十八の事実» extends «個別信用�
     Ref «第三十五条の三の二十八_変更» → Ref «第三十五条の三の二十四の添付書類»
   /-- 第二項: 経済産業大臣が届出があつた事項を個別信用購入あつせん業者登録簿に登録したか。 -/
   «第三十五条の三の二十八_届出があつた事項を登録簿に登録した» : Ref «第三十五条の三の二十八_変更» → Bool
-attribute [provision "35_3_28/1", term "変更" context "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項" paraphrase "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつた" en "changes in the matters listed in Article 35-3-24(1)"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_あつた変更»
-attribute [provision "35_3_28/1", term "変更があつた事項" paraphrase "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつた" en "matters that have changed"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_変更があつた事項»
-attribute [provision "35_3_28/2", term "変更の届出" en "notification of the change"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_届出の日»
-attribute [provision "35_3_28/1", term "遅滞なく届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the change without delay"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_遅滞なく届け出た»
-attribute [provision "35_3_28/2", term "その届出があつた事項を個別信用購入あつせん業者登録簿に登録した" actor "経済産業大臣" paraphrase "その届出があつた事項を個別信用購入あつせん業者登録簿に登録し" en "the Minister has entered the notified matters in the register of individual credit purchase intermediaries"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_届出があつた事項を登録簿に登録した»
+attribute [provision "35_3_28/1", term "変更があつた" en "a change has occurred (all changes in the matters of Article 35-3-24(1))"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_あつた変更»
+attribute [provision "35_3_28/1", term "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項" en "the matters listed in item (i), (ii) or (iv) of Article 35-3-24(1) (which item's matter the change concerns)"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_変更があつた事項»
+attribute [provision "35_3_28/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect (recorded by the date of notification)"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_届出の日»
+attribute [provision "35_3_28/1", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_遅滞なく届け出た»
+attribute [provision "35_3_28/3", term "第一項の規定による変更の届出" en "(documents attached to) the notification of changes under paragraph (1)"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_届出の添付書類»
+attribute [provision "35_3_28/2", term "個別信用購入あつせん業者登録簿に登録し" actor "経済産業大臣" en "enter in the register of individual credit purchase intermediaries"] «割賦販売法».«第三十五条の三の二十八の事実».«第三十五条の三の二十八_届出があつた事項を登録簿に登録した»
 
 /-! ## 権限 -/
 
-/-- 第一項: 変更の届出を受ける経済産業大臣の権限。 -/
-@[provision "35_3_28/1", term "届出を受理する権限" context "登録個別信用購入あつせん業者の変更の届出"
-    paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of changes (registered individual credit purchase intermediary)"]
+/-- 第一項・第二項: 変更の届出を受理する経済産業大臣の権限。 -/
+@[provision "35_3_28/2", term "受理" en "receive (the notification of changes)"]
 def «第三十五条の三の二十八第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の二十八第一項の届出の受理"
 
 /-- 第二項: 届出があつた事項を個別信用購入あつせん業者登録簿に登録する経済産業大臣の権限。 -/
-@[provision "35_3_28/2", term "登録をする権限" context "変更の届出に係る個別信用購入あつせん業者登録簿"
-    paraphrase "その届出があつた事項を個別信用購入あつせん業者登録簿に登録しなければならない"
-    en "authority to enter notified changes in the register of individual credit purchase intermediaries"]
+@[provision "35_3_28/2", term "登録し" en "enter (the notified matters in the register)"]
 def «第三十五条の三の二十八第二項の登録の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の二十八第二項の登録"
 
@@ -116,7 +100,8 @@ def «第三十五条の三の二十八第二項の登録の権限» : Ref «第
 
 /-- 第一項: 第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつた（その変更が
 これらの号の事項についてのものである。）。 -/
-@[provision "35_3_28/1"]
+@[provision "35_3_28/1", term "第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつた"
+    en "a change has occurred in the matters listed in item (i), (ii) or (iv) of Article 35-3-24(1)"]
 def «第三十五条の三の二十八第一項_変更があつた» (w : «第三十五条の三の二十八の事実»)
     («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   w.«第三十五条の三の二十八_変更があつた事項» «変更» ∈
@@ -127,7 +112,7 @@ instance (w : «第三十五条の三の二十八の事実») (c : Ref «第三�
   unfold «第三十五条の三の二十八第一項_変更があつた»; infer_instance
 
 /-- 第一項: 届出を受ける行政機関（届出を受理する権限を第四十八条により行使する行政機関）。 -/
-@[provision "35_3_28/1"]
+@[provision "35_3_28/1", term "経済産業大臣" en "Minister of Economy, Trade and Industry (the organ exercising the power under Article 48)"]
 def «第三十五条の三の二十八_届出を受ける行政機関» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の三の二十八第一項の届出の受理の権限»
@@ -136,8 +121,8 @@ def «第三十五条の三の二十八_届出を受ける行政機関» (w : «
 /-- 第一項: 登録個別信用購入あつせん業者は、第三十五条の三の二十四第一項第一号、第二号又は第四号に
 掲げる事項について変更があつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない（変更ごと。
 届出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "35_3_28/1", term "変更の届出" context "登録個別信用購入あつせん業者"
-    en "notification of changes (registered individual credit purchase intermediary)"]
+@[provision "35_3_28/1", term "登録個別信用購入あつせん業者は、第三十五条の三の二十四第一項第一号、第二号又は第四号に掲げる事項について変更があつたときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+    en "a registered individual credit purchase intermediary shall, when a change has occurred in the matters listed in item (i), (ii) or (iv) of Article 35-3-24(1), notify the Minister of Economy, Trade and Industry to that effect without delay"]
 def «第三十五条の三の二十八第一項の義務» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -150,8 +135,23 @@ def «第三十五条の三の二十八第一項の義務» (w : «第三十五�
            deadline := .withoutDelay }
   else none
 
-/-- 第一項: その変更について届出があつた（届出の内容を問わない。）。 -/
+/-- 第一項の義務を満たす: 義務が生じていれば、遅滞なく届け出た（「遅滞なく」は判断を要するので入力）。届出を
+していなければ満たさない。 -/
 @[provision "35_3_28/1"]
+def «第三十五条の三の二十八第一項の義務を満たす» (w : «第三十五条の三の二十八の事実»)
+    («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
+  ∀ d ∈ («第三十五条の三の二十八第一項の義務» w «登録個別信用購入あつせん業者» «変更»).toList,
+    ∃ f ∈ (w.«第三十五条の三の二十八_届出の日» «変更»).toList,
+      d.deadline.metBy f (w.«第三十五条の三の二十八_遅滞なく届け出た» «変更») = true
+
+instance (w : «第三十五条の三の二十八の事実») (p : Ref «民法».«人») (c : Ref «第三十五条の三の二十八_変更») :
+    Decidable («第三十五条の三の二十八第一項の義務を満たす» w p c) := by
+  unfold «第三十五条の三の二十八第一項の義務を満たす»; infer_instance
+
+/-! ## 第二項 -/
+
+/-- 第二項: その変更について変更の届出があつた（届出の内容を問わない。）。 -/
+@[provision "35_3_28/2", term "変更の届出" en "notification of the change"]
 def «第三十五条の三の二十八_届出があつた» (w : «第三十五条の三の二十八の事実»)
     («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   (w.«第三十五条の三の二十八_届出の日» «変更»).isSome = true
@@ -160,33 +160,8 @@ instance (w : «第三十五条の三の二十八の事実») (c : Ref «第三�
     Decidable («第三十五条の三の二十八_届出があつた» w c) := by
   unfold «第三十五条の三の二十八_届出があつた»; infer_instance
 
-/-- 第一項: 期限 `d` の届出義務を、その変更の届出によつて満たした（「遅滞なく」は判断を要するので入力）。届出を
-していなければ満たさない。 -/
-@[provision "35_3_28/1"]
-def «第三十五条の三の二十八_期限までに届け出た» (d : Deadline) (w : «第三十五条の三の二十八の事実»)
-    («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
-  ∃ f ∈ (w.«第三十五条の三の二十八_届出の日» «変更»).toList,
-    d.metBy f (w.«第三十五条の三の二十八_遅滞なく届け出た» «変更») = true
-
-instance (d : Deadline) (w : «第三十五条の三の二十八の事実») (c : Ref «第三十五条の三の二十八_変更») :
-    Decidable («第三十五条の三の二十八_期限までに届け出た» d w c) := by
-  unfold «第三十五条の三の二十八_期限までに届け出た»; infer_instance
-
-/-- 第一項の義務を満たす: 義務が生じていれば、遅滞なく届け出た。 -/
-@[provision "35_3_28/1"]
-def «第三十五条の三の二十八第一項の義務を満たす» (w : «第三十五条の三の二十八の事実»)
-    («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
-  ∀ d ∈ («第三十五条の三の二十八第一項の義務» w «登録個別信用購入あつせん業者» «変更»).toList,
-    «第三十五条の三の二十八_期限までに届け出た» d.deadline w «変更»
-
-instance (w : «第三十五条の三の二十八の事実») (p : Ref «民法».«人») (c : Ref «第三十五条の三の二十八_変更») :
-    Decidable («第三十五条の三の二十八第一項の義務を満たす» w p c) := by
-  unfold «第三十五条の三の二十八第一項の義務を満たす»; infer_instance
-
-/-! ## 第二項 -/
-
 /-- 第二項: 前項の規定による変更の届出を受理した（同項の届出義務が生じ、その届出があつた。）。 -/
-@[provision "35_3_28/2"]
+@[provision "35_3_28/2", term "前項の規定による変更の届出を受理した" en "has received a notification of changes under the preceding paragraph"]
 def «第三十五条の三の二十八第二項_前項の届出を受理した» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   («第三十五条の三の二十八第一項の義務» w «登録個別信用購入あつせん業者» «変更»).isSome = true ∧
@@ -199,7 +174,8 @@ instance (w : «第三十五条の三の二十八の事実») (p : Ref «民法�
 /-- 第二項: 経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項を個別信用
 購入あつせん業者登録簿に登録しなければならない（期限の定めはなく、特定の者に対して負うものではない。登録の権限を
 第四十八条により行使する行政機関が負う。）。 -/
-@[provision "35_3_28/2", term "変更の届出に係る個別信用購入あつせん業者登録簿への登録" paraphrase "その届出があつた事項を個別信用購入あつせん業者登録簿に登録しなければならない" en "entry of notified changes in the register of individual credit purchase intermediaries"]
+@[provision "35_3_28/2", term "経済産業大臣は、前項の規定による変更の届出を受理したときは、その届出があつた事項を個別信用購入あつせん業者登録簿に登録しなければならない"
+    en "when the Minister of Economy, Trade and Industry has received a notification of changes under the preceding paragraph, the Minister shall enter the notified matters in the register of individual credit purchase intermediaries"]
 def «第三十五条の三の二十八第二項の義務» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -223,10 +199,18 @@ instance (w : «第三十五条の三の二十八の事実») (p : Ref «民法�
 
 /-! ## 第三項 -/
 
+/-- 第三項: 第三十五条の三の二十四第二項及び第三項の規定は、第一項の規定による変更の届出をする場合に準用する
+（一の適用。読替えの定めはない。）。 -/
+@[provision "35_3_28/3", term "第三十五条の三の二十四第二項及び第三項の規定は、第一項の規定による変更の届出をする場合に準用する"
+    en "the provisions of Article 35-3-24(2) and (3) apply mutatis mutandis where a notification of changes under paragraph (1) is made", entity]
+structure «第三十五条の三の二十八第三項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第三項: 第三十五条の三の二十四第二項の規定は、第一項の規定による変更の届出をする場合に準用する
 （届出書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない。ただし、
 経済産業省令で定める場合は、登記事項証明書の添付を省略することができる。）。 -/
-@[provision "35_3_28/3", applies "35_3_24/2"]
+@[provision "35_3_28/3", applies "35_3_24/2", term "定款、登記事項証明書その他経済産業省令で定める書類を添付"
+    en "attaching the articles of incorporation, a certificate of registered matters and other documents specified by METI Order (applied to the notification of changes)"]
 def «第三十五条の三の二十八第三項_第三十五条の三の二十四第二項の準用» (w : «第三十五条の三の二十八の事実»)
     («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   «第三十五条の三の二十四第二項の書類を添付した» w.«to第三十五条の三の二十四の事実»
@@ -239,7 +223,8 @@ instance (w : «第三十五条の三の二十八の事実») (c : Ref «第三�
 /-- 第三項: 第三十五条の三の二十四第三項の規定は、第一項の規定による変更の届出をする場合に準用する
 （定款が電磁的記録で作られているときは、書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を
 添付することができる。）。 -/
-@[provision "35_3_28/3", applies "35_3_24/3"]
+@[provision "35_3_28/3", applies "35_3_24/3", term "定款が電磁的記録で作られているときは"
+    en "where the articles of incorporation are made in an electronic or magnetic record (applied to the notification of changes)"]
 def «第三十五条の三の二十八第三項_第三十五条の三の二十四第三項の準用» (w : «第三十五条の三の二十八の事実»)
     («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   «第三十五条の三の二十四第三項_電磁的記録を添付することができる» w.«to第三十五条の三の二十四の事実»
@@ -251,7 +236,8 @@ instance (w : «第三十五条の三の二十八の事実») (c : Ref «第三�
 
 /-- 第三項で準用する第三十五条の三の二十四第二項: 第一項の規定による変更の届出をする場合には、届出書に
 書類を添付しなければならない（期限の定めのない義務。届出を受ける行政機関に対して負う。）。 -/
-@[provision "35_3_28/3", applies "35_3_24/2", term "変更の届出書の添付書類" context "登録個別信用購入あつせん業者" paraphrase "第一項の規定による変更の届出をする場合に準用する" en "documents attached to a notification of changes"]
+@[provision "35_3_28/3", applies "35_3_24/2", term "前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない。ただし、経済産業省令で定める場合は、登記事項証明書の添付を省略することができる"
+    en "the application shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by METI Order; however, the certificate may be omitted in cases specified by METI Order (applied to the notification of changes)"]
 def «第三十五条の三の二十八第三項の添付義務» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -262,25 +248,14 @@ def «第三十五条の三の二十八第三項の添付義務» (w : «第三�
            deadline := .continuing }
   else none
 
-/-- 第三項: 変更の届出に、第三十五条の三の二十四第二項（同条第三項を含む。）の準用により必要な書類を添付
-した。届出をしていなければ満たさない。 -/
-@[provision "35_3_28/3", applies "35_3_24/2"]
-def «第三十五条の三の二十八_届出に必要な書類を添付した» (w : «第三十五条の三の二十八の事実»)
-    («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
-  «第三十五条の三の二十八_届出があつた» w «変更» ∧
-  «第三十五条の三の二十八第三項_第三十五条の三の二十四第二項の準用» w «変更»
-
-instance (w : «第三十五条の三の二十八の事実») (c : Ref «第三十五条の三の二十八_変更») :
-    Decidable («第三十五条の三の二十八_届出に必要な書類を添付した» w c) := by
-  unfold «第三十五条の三の二十八_届出に必要な書類を添付した»; infer_instance
-
-/-- 第三項の添付義務を満たす: 届出をする場合には、第三十五条の三の二十四第二項（同条第三項を含む。）に
-従つて書類を添付した。 -/
+/-- 第三項の添付義務を満たす: 義務が生じているときは、変更の届出に、第三十五条の三の二十四第二項（同条第三項を
+含む。）の準用により必要な書類を添付した（届出をしていなければ満たさない。）。 -/
 @[provision "35_3_28/3", applies "35_3_24/2"]
 def «第三十五条の三の二十八第三項の添付義務を満たす» (w : «第三十五条の三の二十八の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («変更» : Ref «第三十五条の三の二十八_変更») : Prop :=
   ∀ _d ∈ («第三十五条の三の二十八第三項の添付義務» w «登録個別信用購入あつせん業者» «変更»).toList,
-    «第三十五条の三の二十八_届出に必要な書類を添付した» w «変更»
+    «第三十五条の三の二十八_届出があつた» w «変更» ∧
+    «第三十五条の三の二十八第三項_第三十五条の三の二十四第二項の準用» w «変更»
 
 instance (w : «第三十五条の三の二十八の事実») (p : Ref «民法».«人») (c : Ref «第三十五条の三の二十八_変更») :
     Decidable («第三十五条の三の二十八第三項の添付義務を満たす» w p c) := by

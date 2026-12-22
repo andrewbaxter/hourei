@@ -41,13 +41,13 @@ namespace «第三十五条の三の五十一»
 /-! ## 事実 -/
 
 /-- 第一項: 指定信用情報機関の一の事業年度（当該事業年度に係る業務及び財産に関する報告書を作成し提出する単位）。 -/
-@[provision "35_3_51/1", entity]
+@[provision "35_3_51/1", term "事業年度" en "business year", entity]
 structure «第三十五条の三の五十一の事業年度» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の五十一の判断に必要な、指定信用情報機関の事業年度とその報告書の作成・提出に関する事実
 （事業年度ごと）。指定は第三十条の二の事実、提出を受ける行政機関は第四十八条の事実による。 -/
-@[provision "35_3_51/1", situation]
+@[provision "35_3_51", situation]
 structure «第三十五条の三の五十一の事実» extends «指定信用情報機関の事実», «第四十八条の権限の事実» where
   /-- 当該事業年度の末日。 -/
   «第三十五条の三の五十一_事業年度の末日» : Ref «第三十五条の三の五十一の事業年度» → Date
@@ -61,26 +61,28 @@ structure «第三十五条の三の五十一の事実» extends «指定信用�
     Ref «第三十五条の三の五十一の事業年度» → Bool
   /-- 当該事業年度に係る報告書を作成し経済産業大臣に提出した日（提出していなければ none）。 -/
   «第三十五条の三の五十一_提出した日» : Ref «第三十五条の三の五十一の事業年度» → Option Date
-attribute [provision "35_3_51/1", term "当該事業年度の末日" paraphrase "当該事業年度" en "last day of the business year"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_事業年度の末日»
-attribute [provision "35_3_51/1", term "経済産業大臣に提出した日" paraphrase "経済産業大臣に提出しなければならない" en "date of submission to the Minister"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_提出した日»
+attribute [provision "35_3_51/1", term "当該事業年度" en "the business year (by its last day)"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_事業年度の末日»
+attribute [provision "35_3_51/2", term "提出期日" en "due date for submission" status "delegated"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_経済産業省令で定める提出期日»
+attribute [provision "35_3_51/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report under the preceding paragraph" status "delegated"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_経済産業省令で定める記載事項を記載した»
+attribute [provision "35_3_51/2", term "その他必要な事項" en "other necessary matters" status "delegated"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_経済産業省令で定めるその他必要な事項に従つた»
+attribute [provision "35_3_51/1", term "経済産業大臣に提出" en "submit to the Minister of Economy, Trade and Industry (date submitted)"] «割賦販売法».«第三十五条の三の五十一».«第三十五条の三の五十一の事実».«第三十五条の三の五十一_提出した日»
 
 /-- 第一項: 業務及び財産に関する報告書の提出を受ける経済産業大臣の権限。 -/
-@[provision "35_3_51/1", term "報告書の提出を受ける権限" context "指定信用情報機関"
-    paraphrase "経済産業大臣に提出しなければならない"
-    en "authority to receive the business and financial report (designated credit information agency)"]
+@[provision "35_3_51/1", term "提出"
+    en "(the authority to receive what is) submitted"]
 def «第一項の報告書の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十一第一項の報告書の受理"
 
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の報告書の提出期日は、経済産業省令で定める（委任事項）。 -/
-@[provision "35_3_51/2", term "提出期日" context "指定信用情報機関" en "due date of the business and financial report (designated credit information agency)" status "delegated"]
+@[provision "35_3_51/2", term "提出期日" en "due date for submission" status "delegated"]
 def «提出期日» (w : «第三十五条の三の五十一の事実») («事業年度» : Ref «第三十五条の三の五十一の事業年度») :
     Date :=
   w.«第三十五条の三の五十一_経済産業省令で定める提出期日» «事業年度»
 
 /-- 第二項: 前項の報告書に関する記載事項は、経済産業省令で定める（委任事項）。報告書にその記載事項を記載した。 -/
-@[provision "35_3_51/2", term "前項の報告書に関する記載事項" context "指定信用情報機関" en "matters to be stated in the business and financial report (designated credit information agency)" status "delegated"]
+@[provision "35_3_51/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report under the preceding paragraph" status "delegated"]
 def «記載事項を記載した» (w : «第三十五条の三の五十一の事実»)
     («事業年度» : Ref «第三十五条の三の五十一の事業年度») : Prop :=
   w.«第三十五条の三の五十一_経済産業省令で定める記載事項を記載した» «事業年度» = true
@@ -90,7 +92,7 @@ instance (w : «第三十五条の三の五十一の事実») (y : Ref «第三�
   unfold «記載事項を記載した»; infer_instance
 
 /-- 第二項: 前項の報告書に関するその他必要な事項は、経済産業省令で定める（委任事項）。報告書がその事項に従う。 -/
-@[provision "35_3_51/2", term "その他必要な事項" context "指定信用情報機関" en "other necessary matters concerning the business and financial report (designated credit information agency)" status "delegated"]
+@[provision "35_3_51/2", term "その他必要な事項" en "other necessary matters" status "delegated"]
 def «その他必要な事項に従う» (w : «第三十五条の三の五十一の事実»)
     («事業年度» : Ref «第三十五条の三の五十一の事業年度») : Prop :=
   w.«第三十五条の三の五十一_経済産業省令で定めるその他必要な事項に従つた» «事業年度» = true
@@ -99,12 +101,23 @@ instance (w : «第三十五条の三の五十一の事実») (y : Ref «第三�
     Decidable («その他必要な事項に従う» w y) := by
   unfold «その他必要な事項に従う»; infer_instance
 
+/-- 第二項: 前項の報告書に関する記載事項、提出期日その他必要な事項は、経済産業省令で定める。報告書が記載事項を
+記載し、その他必要な事項に従う（提出期日は第一項の義務の期限。）。 -/
+@[provision "35_3_51/2", term "前項の報告書に関する記載事項、提出期日その他必要な事項は、経済産業省令で定める" en "matters to be stated in the report under the preceding paragraph, its due date and other necessary matters are specified by Order of the Ministry of Economy, Trade and Industry"]
+def «第二項の省令で定める事項に従う» (w : «第三十五条の三の五十一の事実»)
+    («事業年度» : Ref «第三十五条の三の五十一の事業年度») : Prop :=
+  «記載事項を記載した» w «事業年度» ∧ «その他必要な事項に従う» w «事業年度»
+
+instance (w : «第三十五条の三の五十一の事実») (y : Ref «第三十五条の三の五十一の事業年度») :
+    Decidable («第二項の省令で定める事項に従う» w y) := by
+  unfold «第二項の省令で定める事項に従う»; infer_instance
+
 /-! ## 第一項 -/
 
 /-- 第一項: 指定信用情報機関は、事業年度ごとに、当該事業年度に係る業務及び財産に関する報告書を作成し、経済産業
 大臣に提出しなければならない。期限は次項により経済産業省令で定める提出期日。提出を受ける権限を第四十八条により
 行使する行政機関に対して負う。 -/
-@[provision "35_3_51/1", term "業務及び財産に関する報告書を作成し、経済産業大臣に提出しなければならない" context "指定信用情報機関" en "business and financial report of a designated credit information agency"]
+@[provision "35_3_51/1", term "指定信用情報機関は、事業年度ごとに、当該事業年度に係る業務及び財産に関する報告書を作成し、経済産業大臣に提出しなければならない" en "a designated credit information agency shall, for each business year, prepare a report on its business and financial condition for that business year and submit it to the Minister of Economy, Trade and Industry"]
 def «第一項の提出義務» (w : «第三十五条の三の五十一の事実») («指定信用情報機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の三の五十一の事業年度») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -122,7 +135,7 @@ def «第一項の提出義務» (w : «第三十五条の三の五十一の事�
 def «第一項の提出義務を満たす» (w : «第三十五条の三の五十一の事実») («指定信用情報機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の三の五十一の事業年度») : Prop :=
   ∀ d ∈ («第一項の提出義務» w «指定信用情報機関» «事業年度»).toList,
-    «記載事項を記載した» w «事業年度» ∧ «その他必要な事項に従う» w «事業年度» ∧
+    «第二項の省令で定める事項に従う» w «事業年度» ∧
     ∃ f ∈ (w.«第三十五条の三の五十一_提出した日» «事業年度»).toList, d.deadline.metBy f false = true
 
 instance (w : «第三十五条の三の五十一の事実») (p : Ref «民法».«人»)

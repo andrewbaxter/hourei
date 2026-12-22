@@ -22,10 +22,10 @@ import Law.L356AC0000000059.Art57_2
   （`«第四十七条第二項_一の銀行とみなされる外国銀行支店»`）であり、義務を負う者、公告をする者、調査委託者はその者
   とする。外国銀行支店には定款がないので、第一項は「定款で」を含まず、定めた公告方法をその者の事実
   （`«第四十九条の二_定めた公告方法»`）として問う。公告方法の別と各号の方法の判断は第五十七条の
-  `«第五十七条_公告方法»`、`«第五十七条第一項第一号_日刊新聞紙に掲載する方法»`、`«第五十七条第一項第二号_電子公告»`
+  `«第五十七条_公告方法»`（構成子 `.«時事に関する事項を掲載する日刊新聞紙に掲載する方法»`・`.«電子公告»`）
   による。義務には期限の定めがないので `.continuing` とし、特定の者に対して負うものではない。
-* 電子公告による一の公告は第五十七条の二の実体（`«第五十七条の二の公告»`）であり、外国銀行支店がする公告、公告を
-  する方法、公告の根拠、開始した日、継続した最後の日、中断の事実は同条の事実（`«第五十七条の二の電子公告の事実»`）
+* 電子公告による一の公告は第五十七条の二の実体（`«第五十七条の二の公告»`）であり、外国銀行支店が電子公告によりする
+  公告、公告の根拠、開始した日、継続したか、中断の事実は同条の事実（`«第五十七条の二の電子公告の事実»`）
   をそのまま用いる（参照符号化は公告ごとの記録にそれらを写していた。同じ公告の同じ事実なので、ここで再び宣言
   しない。）。第二項後段の政令で定める技術的読替えは第五十七条の二第二項のものとは別の委任なので、この条の事実
   （`«第四十九条の二_政令で定める技術的読替えによる要件を満たす»`）とする。
@@ -45,7 +45,6 @@ import Law.L356AC0000000059.Art57_2
   （`«法務省設置法».«法務大臣»`）に対して負う。第九百五十三条の改善命令は法務大臣ができるかを判断する。
 * 「必要な技術的読替え」は政令に委任された事項の入力とする。 -/
 
--- lint: allow subject 49_2/1 外国銀行支店であることは、第四十七条第二項の定義そのもの（«第四十七条第二項_外国銀行支店»）で «第四十九条の二_外国銀行支店である» が判断している。«外国銀行支店»（第四十九条・施行規則第十三条の二）は他の条の事実の上の判断で、同項の定義を呼ぶ。
 
 open Horei
 
@@ -56,7 +55,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第四十九条の二の判断に必要な、外国銀行支店の公告方法、電子公告による公告及び電子公告調査に関する事実。 -/
-@[provision "49_2/1", situation]
+@[provision "49_2", situation]
 structure «第四十九条の二の事実» extends «第四十七条の外国銀行の事実», «第五十七条の二の電子公告の事実»,
     «第五十二条の六十の三十六の事実» where
   /-- 第一項: その者（一の銀行とみなされる外国銀行支店）が公告方法として定めている方法。 -/
@@ -92,20 +91,21 @@ structure «第四十九条の二の事実» extends «第四十七条の外国�
   «第四十九条の二_調査機関が調査記録簿等を備え記載し保存している» :
     («調査機関» : Ref «民法».«人») → («公告» : Ref «第五十七条の二の公告») → Bool
 attribute [provision "49_2/1", term "公告方法" en "method of public notice"] «銀行法».«第四十九条の二の事実».«第四十九条の二_定めた公告方法»
-attribute [provision "49_2/2", term "調査機関に対し、電子公告調査を行うことを求めた" context "外国銀行支店" paraphrase "第九百四十一条（電子公告調査）" en "investigation agencies requested to conduct an electronic public notice investigation (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_電子公告調査を求めた調査機関»
-attribute [provision "49_2/2", term "電子公告調査を行わない正当な理由がある" context "外国銀行支店" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has justifiable grounds for not conducting the investigation (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関に電子公告調査を行わない正当な理由がある»
-attribute [provision "49_2/2", term "調査機関が電子公告調査を行つた" context "外国銀行支店" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has conducted the electronic public notice investigation (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が電子公告調査を行つた»
-attribute [provision "49_2/2", term "調査機関が公正に、かつ、法務省令で定める方法により電子公告調査を行つた" context "外国銀行支店" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has conducted the investigation fairly and by the method specified by Ministry of Justice Order (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が公正にかつ法務省令で定める方法により電子公告調査を行つた»
-attribute [provision "49_2/2", term "調査機関が調査委託者の商号その他の法務省令で定める事項を法務大臣に報告した" context "外国銀行支店" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has reported the trade name of the client and other prescribed matters to the Minister of Justice (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が調査委託者の商号等を法務大臣に報告した»
-attribute [provision "49_2/2", term "調査機関が電子公告調査の後遅滞なく調査委託者に対して電子公告調査の結果を通知した" context "外国銀行支店" paraphrase "第九百四十六条（調査の義務等）" en "the investigation agency has notified the client of the investigation result without delay (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が電子公告調査の結果を遅滞なく通知した»
-attribute [provision "49_2/2", term "調査機関等が公告に関与した場合として法務省令で定める場合に該当する" context "外国銀行支店" paraphrase "第九百四十七条（電子公告調査を行うことができない場合）" en "falls under a case of involvement specified by Ministry of Justice Order (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関等が公告に関与した場合として法務省令で定める場合に該当する»
-attribute [provision "49_2/2", term "調査機関が調査記録簿等を備え、記載し、及び保存している" context "外国銀行支店" paraphrase "第九百五十五条（調査記録簿等の記載等）" en "the investigation agency keeps, fills in and preserves investigation record books, etc. (branch of a foreign bank)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が調査記録簿等を備え記載し保存している»
+attribute [provision "49_2/2", term "必要な技術的読替え" en "necessary technical replacement of terms (whether the notice meets it)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_政令で定める技術的読替えによる要件を満たす»
+attribute [provision "49_2/2", applies "417AC0000000086:941", term "法務大臣の登録を受けた者（以下この節において「調査機関」という。）に対し、調査を行うことを求め" en "request a person registered by the Minister of Justice (investigation agency) to conduct an investigation (the agencies requested)"] «銀行法».«第四十九条の二の事実».«第四十九条の二_電子公告調査を求めた調査機関»
+attribute [provision "49_2/2", applies "417AC0000000086:946/1", term "正当な理由" en "justifiable grounds"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関に電子公告調査を行わない正当な理由がある»
+attribute [provision "49_2/2", applies "417AC0000000086:946/1", term "電子公告調査を行わ" en "conduct the electronic public notice investigation"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が電子公告調査を行つた»
+attribute [provision "49_2/2", applies "417AC0000000086:946/2", term "公正に、かつ、法務省令で定める方法により電子公告調査を行わ" en "conduct the investigation fairly and by the method specified by Ministry of Justice Order"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が公正にかつ法務省令で定める方法により電子公告調査を行つた»
+attribute [provision "49_2/2", applies "417AC0000000086:946/3", term "電子公告調査を行うことを求めた者（以下この節において「調査委託者」という。）の商号その他の法務省令で定める事項を法務大臣に報告" en "report the trade name of the person who requested the investigation (client) and other matters specified by Ministry of Justice Order to the Minister of Justice"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が調査委託者の商号等を法務大臣に報告した»
+attribute [provision "49_2/2", applies "417AC0000000086:946/4", term "電子公告調査の後遅滞なく、調査委託者に対して、法務省令で定めるところにより、当該電子公告調査の結果を通知" en "notify the client of the result of the investigation without delay after it, as specified by Ministry of Justice Order"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が電子公告調査の結果を遅滞なく通知した»
+attribute [provision "49_2/2", applies "417AC0000000086:947/1", term "その者若しくはその理事等が電子公告による公告に関与した場合として法務省令で定める場合" en "a case specified by Ministry of Justice Order as one where that person or its directors, etc. were involved in the electronic public notice"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関等が公告に関与した場合として法務省令で定める場合に該当する»
+attribute [provision "49_2/2", applies "417AC0000000086:955/1", term "調査記録又はこれに準ずるものとして法務省令で定めるもの（以下この条において「調査記録簿等」という。）を備え、電子公告調査に関し法務省令で定めるものを記載し、又は記録し、及び当該調査記録簿等を保存" en "keep investigation records or equivalents specified by Ministry of Justice Order (investigation record books, etc.), enter or record in them what is specified concerning the investigation, and preserve them"] «銀行法».«第四十九条の二の事実».«第四十九条の二_調査機関が調査記録簿等を備え記載し保存している»
 
 /-! ## 第一項 公告方法 -/
 
 /-- 第一項: 外国銀行支店がある（第四十七条第二項の外国銀行支店。同条第一項の免許を受けた外国銀行の主たる
 外国銀行支店及び従たる外国銀行支店）。 -/
-@[provision "49_2/1"]
+@[provision "49_2/1", term "外国銀行支店" en "branch of a foreign bank (there is one)"]
 def «第四十九条の二_外国銀行支店である» (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第四十七条第二項_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ≠ []
 
@@ -114,9 +114,9 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») :
   unfold «第四十九条の二_外国銀行支店である»; infer_instance
 
 /-- 第一項第一号: 時事に関する事項を掲載する日刊新聞紙に掲載する方法（第五十七条第一項第一号と同じ方法）。 -/
-@[provision "49_2/1/1"]
+@[provision "49_2/1/1", term "時事に関する事項を掲載する日刊新聞紙に掲載する方法" en "publication in a daily newspaper that publishes matters on current affairs"]
 def «第四十九条の二第一項第一号_日刊新聞紙に掲載する方法» (m : «第五十七条_公告方法») : Prop :=
-  «第五十七条第一項第一号_日刊新聞紙に掲載する方法» m
+  m = .«時事に関する事項を掲載する日刊新聞紙に掲載する方法»
 
 instance (m : «第五十七条_公告方法») :
     Decidable («第四十九条の二第一項第一号_日刊新聞紙に掲載する方法» m) := by
@@ -124,15 +124,15 @@ instance (m : «第五十七条_公告方法») :
 
 /-- 第一項第二号: 電子公告（会社法第二条第三十四号に規定する電子公告をいう。以下同じ。第五十七条第一項第二号と
 同じ方法）。 -/
-@[provision "49_2/1/2"]
+@[provision "49_2/1/2", term "電子公告（会社法第二条第三十四号（定義）に規定する電子公告をいう。以下同じ。）" en "electronic public notice (as defined in Article 2(34) of the Companies Act)"]
 def «第四十九条の二第一項第二号_電子公告» (m : «第五十七条_公告方法») : Prop :=
-  «第五十七条第一項第二号_電子公告» m
+  m = .«電子公告»
 
 instance (m : «第五十七条_公告方法») : Decidable («第四十九条の二第一項第二号_電子公告» m) := by
   unfold «第四十九条の二第一項第二号_電子公告»; infer_instance
 
 /-- 第一項: 次に掲げる方法（第一号又は第二号）のいずれかである。 -/
-@[provision "49_2/1"]
+@[provision "49_2/1", term "次に掲げる方法のいずれか" en "any of the methods listed below"]
 def «第四十九条の二第一項各号に掲げる方法» (m : «第五十七条_公告方法») : Prop :=
   «第四十九条の二第一項第一号_日刊新聞紙に掲載する方法» m ∨ «第四十九条の二第一項第二号_電子公告» m
 
@@ -141,7 +141,7 @@ instance (m : «第五十七条_公告方法») : Decidable («第四十九条�
 
 /-- 第一項: 外国銀行支店は、公告方法として、次に掲げる方法のいずれかを定めなければならない（一の銀行とみなされる
 外国銀行支店が負い、特定の者に対して負うものではない。期限の定めのない継続的な義務）。 -/
-@[provision "49_2/1", term "外国銀行支店の公告方法の定め" paraphrase "公告方法として、次に掲げる方法のいずれかを定めなければならない" en "method of public notice of a branch of a foreign bank"]
+@[provision "49_2/1", term "外国銀行支店は、公告方法として、次に掲げる方法のいずれかを定めなければならない" en "a branch of a foreign bank must specify one of the methods listed below as its method of public notice"]
 def «第四十九条の二第一項_公告方法を定める義務» (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第四十九条の二_外国銀行支店である» w «外国銀行» then
@@ -164,23 +164,28 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») :
 
 /-! ## 第二項 会社法の準用 -/
 
+/-- 第二項: 会社法の規定の準用（読替えと政令で定める技術的読替えを含む。）。 -/
+@[provision "49_2/2", term "会社法第九百四十条第三項（電子公告の公告期間等）、第九百四十一条（電子公告調査）、第九百四十六条（調査の義務等）、第九百四十七条（電子公告調査を行うことができない場合）、第九百五十一条第二項（財務諸表等の備置き及び閲覧等）、第九百五十三条（改善命令）及び第九百五十五条（調査記録簿等の記載等）の規定は、外国銀行支店が電子公告によりこの法律又は他の法律の規定による公告（会社法の規定による公告を除く。）をする場合について準用する。この場合において、同法第九百四十条第三項中「前二項」とあるのは「銀行法第四十七条第二項の規定により外国銀行支店を一の銀行とみなして適用する同法第五十七条の二第一項」と読み替えるものとするほか、必要な技術的読替えは、政令で定める"
+    en "Articles 940(3), 941, 946, 947, 951(2), 953 and 955 of the Companies Act apply mutatis mutandis where a branch of a foreign bank gives public notice by electronic public notice under this Act or another Act (other than the Companies Act); \"the preceding two paragraphs\" in Article 940(3) is read as \"Article 57-2(1) of the Banking Act as applied by deeming the branch one bank under Article 47(2)\", and other necessary technical replacements are specified by Cabinet Order", entity]
+structure «第四十九条の二第二項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第二項: 外国銀行支店が電子公告によりこの法律又は他の法律の規定による公告（会社法の規定による公告を
 除く。）をする場合（当該公告は一の銀行とみなされる外国銀行支店がする公告である。）。 -/
-@[provision "49_2/2"]
+@[provision "49_2/2", term "外国銀行支店が電子公告によりこの法律又は他の法律の規定による公告（会社法の規定による公告を除く。）をする場合" en "where a branch of a foreign bank gives public notice under this Act or another Act (other than under the Companies Act) by electronic public notice"]
 def «第四十九条の二_外国銀行支店が電子公告により公告をする場合» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_外国銀行支店である» w «外国銀行» ∧
   «公告» ∈ w.«第五十七条の二_電子公告によりする公告»
     («第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») ∧
-  w.«第五十七条の二_公告の根拠» «公告» ≠ .«会社法の規定による公告» ∧
-  «第四十九条の二第一項第二号_電子公告» (w.«第五十七条の二_公告をする方法» «公告»)
+  w.«第五十七条の二_公告の根拠» «公告» ≠ .«会社法の規定による公告»
 
 instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (a : Ref «第五十七条の二の公告») :
     Decidable («第四十九条の二_外国銀行支店が電子公告により公告をする場合» w f a) := by
   unfold «第四十九条の二_外国銀行支店が電子公告により公告をする場合»; infer_instance
 
 /-- 第二項後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "49_2/2", term "必要な技術的読替え" context "第四十九条の二第二項" en "necessary technical replacement of terms under Article 49-2(2)" status "delegated"]
+@[provision "49_2/2", term "必要な技術的読替え" en "necessary technical replacement of terms" status "delegated"]
 def «第四十九条の二第二項の政令で定める技術的読替えによる» (w : «第四十九条の二の事実»)
     («公告» : Ref «第五十七条の二の公告») : Prop :=
   w.«第四十九条の二_政令で定める技術的読替えによる要件を満たす» «公告» = true
@@ -194,7 +199,7 @@ instance (w : «第四十九条の二の事実») (a : Ref «第五十七条の�
 外国銀行支店を公告をする者として同項の定める日とする。 -/
 @[provision "49_2/2", applies "417AC0000000086:940/3" reading "前二項"
     "銀行法第四十七条第二項の規定により外国銀行支店を一の銀行とみなして適用する同法第五十七条の二第一項",
-    term "外国銀行支店の電子公告の公告期間の末日" en "last day of the period of electronic public notice of a branch of a foreign bank"]
+    term "これらの規定により電子公告による公告をしなければならない期間（以下この章において「公告期間」という。）" en "the period during which public notice must be given by electronic public notice under these provisions (the public notice period; its last day)"]
 def «第四十九条の二_公告期間の末日» (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人»)
     («公告» : Ref «第五十七条の二の公告») : Date :=
   «第五十七条の二第一項_定める日» w.«to第五十七条の二の電子公告の事実»
@@ -202,7 +207,7 @@ def «第四十九条の二_公告期間の末日» (w : «第四十九条の二
 
 /-- 第二項（会社法第九百四十条第三項第二号の準用）: 公告の中断が生じた時間の合計が公告期間の十分の一を
 超えない。公告期間は電子公告を開始した日の午前零時から公告期間の末日の終わりまでとして分で数える。 -/
-@[provision "49_2/2", applies "417AC0000000086:940/3/2"]
+@[provision "49_2/2", applies "417AC0000000086:940/3/2", term "公告の中断が生じた時間の合計が公告期間の十分の一を超えない" en "the total time of interruption does not exceed one tenth of the public notice period"]
 def «第四十九条の二_中断が公告期間の十分の一を超えない» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   10 * w.«第五十七条の二_公告の中断が生じた時間の合計の分数» «公告» ≤
@@ -217,9 +222,10 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 つき善意でかつ重大な過失がないこと又は正当な事由があること、二 中断が生じた時間の合計が公告期間の十分の一を
 超えないこと、三 中断が生じたことを知つた後速やかにその旨、中断が生じた時間及び中断の内容を当該公告に付して
 公告したこと、のいずれにも該当するときは、その公告の中断は、当該公告の効力に影響を及ぼさない。 -/
-@[provision "49_2/2", applies "417AC0000000086:940/3",
-    term "公告の中断が公告の効力に影響を及ぼさない（第四十九条の二第二項）"
-    en "interruption not affecting the public notice (Article 49-2(2))"]
+@[provision "49_2/2", applies "417AC0000000086:940/3" reading "前二項"
+    "銀行法第四十七条第二項の規定により外国銀行支店を一の銀行とみなして適用する同法第五十七条の二第一項",
+    term "銀行法第四十七条第二項の規定により外国銀行支店を一の銀行とみなして適用する同法第五十七条の二第一項の規定にかかわらず、これらの規定により電子公告による公告をしなければならない期間（以下この章において「公告期間」という。）中公告の中断（不特定多数の者が提供を受けることができる状態に置かれた情報がその状態に置かれないこととなったこと又はその情報がその状態に置かれた後改変されたことをいう。以下この項において同じ。）が生じた場合において、次のいずれにも該当するときは、その公告の中断は、当該公告の効力に影響を及ぼさない"
+    en "notwithstanding Article 57-2(1) of the Banking Act as applied by deeming the branch one bank, where an interruption of the public notice occurs during the public notice period and all of the following apply, the interruption does not affect the validity of the notice"]
 def «第四十九条の二_中断が効力に影響を及ぼさない» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_外国銀行支店が電子公告により公告をする場合» w «外国銀行» «公告» ∧
@@ -237,7 +243,8 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 置かれているかどうかについて、調査機関に対し、調査を行うことを求めなければならない（公告期間中の継続的な
 義務。求める調査機関は定まつていないので、特定の者に対して負う義務ではない。）。 -/
 @[provision "49_2/2", applies "417AC0000000086:941",
-    term "外国銀行支店の電子公告調査の求め" en "request for investigation by a branch of a foreign bank"]
+    term "この法律又は他の法律の規定による公告（第四百四十条第一項の規定による公告を除く。以下この節において同じ。）を電子公告によりしようとする会社は、公告期間中、当該公告の内容である情報が不特定多数の者が提供を受けることができる状態に置かれているかどうかについて、法務省令で定めるところにより、法務大臣の登録を受けた者（以下この節において「調査機関」という。）に対し、調査を行うことを求めなければならない"
+    en "a company intending to give public notice by electronic public notice must, during the public notice period, request an investigation agency to investigate whether the information is available to many and unspecified persons"]
 def «第四十九条の二_電子公告調査を求める義務» (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人»)
     («公告» : Ref «第五十七条の二の公告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第四十九条の二_外国銀行支店が電子公告により公告をする場合» w «外国銀行» «公告» then
@@ -247,7 +254,9 @@ def «第四十九条の二_電子公告調査を求める義務» (w : «第四
   else none
 
 /-- 第二項（会社法第九百四十一条）: 義務が生ずるときは、いずれかの調査機関に電子公告調査を求めている。 -/
-@[provision "49_2/2", applies "417AC0000000086:941"]
+@[provision "49_2/2", applies "417AC0000000086:941",
+    term "公告期間中、当該公告の内容である情報が不特定多数の者が提供を受けることができる状態に置かれているかどうかについて、法務省令で定めるところにより、法務大臣の登録を受けた者（以下この節において「調査機関」という。）に対し、調査を行うことを求め"
+    en "request an investigation agency, during the public notice period, to investigate whether the information is available to many and unspecified persons"]
 def «第四十九条の二_電子公告調査を求める義務を履行している» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   ∀ _d ∈ («第四十九条の二_電子公告調査を求める義務» w «外国銀行» «公告»).toList,
@@ -258,7 +267,7 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
   unfold «第四十九条の二_電子公告調査を求める義務を履行している»; infer_instance
 
 /-- 外国銀行支店の電子公告について、その調査機関が電子公告調査を求められた。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/1"]
+@[provision "49_2/2", applies "417AC0000000086:946/1", term "電子公告調査を行うことを求められた" en "has been requested to conduct an electronic public notice investigation"]
 def «第四十九条の二_電子公告調査を求められた» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_外国銀行支店が電子公告により公告をする場合» w «外国銀行» «公告» ∧
@@ -269,8 +278,7 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
   unfold «第四十九条の二_電子公告調査を求められた»; infer_instance
 
 /-- 会社法第九百四十六条第一項「正当な理由」（外国銀行支店の電子公告について。判断を要する事項）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/1",
-    term "正当な理由" context "外国銀行支店の電子公告調査" en "justifiable grounds (branch of a foreign bank)" status "open"]
+@[provision "49_2/2", applies "417AC0000000086:946/1", term "正当な理由" en "justifiable grounds" status "open"]
 def «第四十九条の二_調査を行わない正当な理由がある» (w : «第四十九条の二の事実») («調査機関» : Ref «民法».«人»)
     («公告» : Ref «第五十七条の二の公告») : Prop :=
   w.«第四十九条の二_調査機関に電子公告調査を行わない正当な理由がある» «調査機関» «公告» = true
@@ -281,7 +289,7 @@ instance (w : «第四十九条の二の事実») (c : Ref «民法».«人») (
 
 /-- 求められた電子公告調査を調査機関が行つた（第九百四十六条第二項から第四項まで及び第九百五十五条第一項の
 義務が生ずる場合）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946"]
+@[provision "49_2/2", applies "417AC0000000086:946/3", term "電子公告調査を行う場合" en "where it conducts an electronic public notice investigation"]
 def «第四十九条の二_電子公告調査を行つた» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_電子公告調査を求められた» w «外国銀行» «調査機関» «公告» ∧
@@ -293,7 +301,7 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
 
 /-- 第二項（会社法第九百四十六条第一項の準用）: 調査機関は、電子公告調査を行うことを求められたときは、正当な
 理由がある場合を除き、電子公告調査を行わなければならない（調査委託者である外国銀行支店に対して負う。）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/1"]
+@[provision "49_2/2", applies "417AC0000000086:946/1", term "調査機関は、電子公告調査を行うことを求められたときは、正当な理由がある場合を除き、電子公告調査を行わなければならない" en "an investigation agency, when requested, must conduct the investigation unless it has justifiable grounds"]
 def «第四十九条の二_調査機関の電子公告調査を行う義務» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -307,7 +315,7 @@ def «第四十九条の二_調査機関の電子公告調査を行う義務» (
 
 /-- 第二項（会社法第九百四十六条第二項の準用）: 調査機関は、公正に、かつ、法務省令で定める方法により電子公告
 調査を行わなければならない（特定の者に対して負う義務ではない。）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/2"]
+@[provision "49_2/2", applies "417AC0000000086:946/2", term "調査機関は、公正に、かつ、法務省令で定める方法により電子公告調査を行わなければならない" en "an investigation agency must conduct the investigation fairly and by the method specified by Ministry of Justice Order"]
 def «第四十九条の二_調査機関の公正な方法による調査の義務» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -317,7 +325,7 @@ def «第四十九条の二_調査機関の公正な方法による調査の義�
 
 /-- 第二項（会社法第九百四十六条第三項の準用）: 調査機関は、電子公告調査を行う場合には、調査委託者の商号その他
 の法務省令で定める事項を法務大臣に報告しなければならない（法務大臣に対して負う。）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/3"]
+@[provision "49_2/2", applies "417AC0000000086:946/3", term "調査機関は、電子公告調査を行う場合には、法務省令で定めるところにより、電子公告調査を行うことを求めた者（以下この節において「調査委託者」という。）の商号その他の法務省令で定める事項を法務大臣に報告しなければならない" en "an investigation agency conducting an investigation must report the trade name of the client and other matters specified by Ministry of Justice Order to the Minister of Justice"]
 def «第四十九条の二_調査機関の法務大臣への報告義務» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -328,7 +336,7 @@ def «第四十九条の二_調査機関の法務大臣への報告義務» (w :
 
 /-- 第二項（会社法第九百四十六条第四項の準用）: 調査機関は、電子公告調査の後遅滞なく、調査委託者に対して、
 当該電子公告調査の結果を通知しなければならない（調査委託者である外国銀行支店に対して負う。）。 -/
-@[provision "49_2/2", applies "417AC0000000086:946/4"]
+@[provision "49_2/2", applies "417AC0000000086:946/4", term "調査機関は、電子公告調査の後遅滞なく、調査委託者に対して、法務省令で定めるところにより、当該電子公告調査の結果を通知しなければならない" en "an investigation agency must notify the client of the result without delay after the investigation"]
 def «第四十九条の二_調査機関の結果の通知義務» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -339,29 +347,30 @@ def «第四十九条の二_調査機関の結果の通知義務» (w : «第四
               deadline := .withoutDelay }
   else none
 
-/-- 第二項（会社法第九百四十六条の準用）: 調査機関が同条の義務をいずれも履行している。 -/
-@[provision "49_2/2", applies "417AC0000000086:946"]
-def «第四十九条の二_調査機関が第九百四十六条の義務を履行している» (w : «第四十九条の二の事実»)
+/-- 第二項（会社法第九百五十三条の準用）: 調査機関が第九百四十六条の規定に違反している（同条の義務のいずれかを
+履行していない。）。 -/
+@[provision "49_2/2", applies "417AC0000000086:953/1", term "調査機関が第九百四十六条の規定に違反している" en "the investigation agency violates Article 946"]
+def «第四十九条の二_調査機関が第九百四十六条の規定に違反している» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
-  (∀ _d ∈ («第四十九条の二_調査機関の電子公告調査を行う義務» w «外国銀行» «調査機関» «公告»).toList,
-    w.«第四十九条の二_調査機関が電子公告調査を行つた» «調査機関» «公告» = true) ∧
-  (∀ _d ∈ («第四十九条の二_調査機関の公正な方法による調査の義務» w «外国銀行» «調査機関» «公告»).toList,
-    w.«第四十九条の二_調査機関が公正にかつ法務省令で定める方法により電子公告調査を行つた» «調査機関» «公告» =
-      true) ∧
-  (∀ _d ∈ («第四十九条の二_調査機関の法務大臣への報告義務» w «外国銀行» «調査機関» «公告»).toList,
-    w.«第四十九条の二_調査機関が調査委託者の商号等を法務大臣に報告した» «調査機関» «公告» = true) ∧
-  (∀ _d ∈ («第四十九条の二_調査機関の結果の通知義務» w «外国銀行» «調査機関» «公告»).toList,
-    w.«第四十九条の二_調査機関が電子公告調査の結果を遅滞なく通知した» «調査機関» «公告» = true)
+  ¬ ((∀ _d ∈ («第四十九条の二_調査機関の電子公告調査を行う義務» w «外国銀行» «調査機関» «公告»).toList,
+      w.«第四十九条の二_調査機関が電子公告調査を行つた» «調査機関» «公告» = true) ∧
+    (∀ _d ∈ («第四十九条の二_調査機関の公正な方法による調査の義務» w «外国銀行» «調査機関» «公告»).toList,
+      w.«第四十九条の二_調査機関が公正にかつ法務省令で定める方法により電子公告調査を行つた» «調査機関» «公告» =
+        true) ∧
+    (∀ _d ∈ («第四十九条の二_調査機関の法務大臣への報告義務» w «外国銀行» «調査機関» «公告»).toList,
+      w.«第四十九条の二_調査機関が調査委託者の商号等を法務大臣に報告した» «調査機関» «公告» = true) ∧
+    (∀ _d ∈ («第四十九条の二_調査機関の結果の通知義務» w «外国銀行» «調査機関» «公告»).toList,
+      w.«第四十九条の二_調査機関が電子公告調査の結果を遅滞なく通知した» «調査機関» «公告» = true))
 
 instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人») (a : Ref «第五十七条の二の公告») :
-    Decidable («第四十九条の二_調査機関が第九百四十六条の義務を履行している» w f c a) := by
-  unfold «第四十九条の二_調査機関が第九百四十六条の義務を履行している»; infer_instance
+    Decidable («第四十九条の二_調査機関が第九百四十六条の規定に違反している» w f c a) := by
+  unfold «第四十九条の二_調査機関が第九百四十六条の規定に違反している»; infer_instance
 
 /-- 会社法第九百四十七条柱書: 調査機関等が外国銀行支店の公告に関与した場合として法務省令で定める場合
 （委任事項）。 -/
-@[provision "49_2/2", applies "417AC0000000086:947",
-    term "法務省令で定める関与の場合" context "外国銀行支店"
-    en "cases of involvement specified by Ordinance of the Ministry of Justice (branch of a foreign bank)"
+@[provision "49_2/2", applies "417AC0000000086:947/1",
+    term "その者若しくはその理事等が電子公告による公告に関与した場合として法務省令で定める場合"
+    en "a case specified by Ministry of Justice Order as one where that person or its directors, etc. were involved in the electronic public notice"
     status "delegated"]
 def «第四十九条の二_調査機関等が公告に関与した法務省令で定める場合» (w : «第四十九条の二の事実»)
     («調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
@@ -377,9 +386,9 @@ instance (w : «第四十九条の二の事実») (c : Ref «民法».«人») (
 法人の電子公告による公告、又はこれらの者が公告に関与した場合として法務省令で定める場合における当該公告に
 ついては、電子公告調査を行うことができない。公告をする法人は当該外国銀行とし、各号は第五十二条の六十の三十六の
 定義で判断する。 -/
-@[provision "49_2/2", applies "417AC0000000086:947",
-    term "電子公告調査を行うことができない場合" context "外国銀行支店"
-    en "cases where an investigation may not be conducted (branch of a foreign bank)"]
+@[provision "49_2/2", applies "417AC0000000086:947/1",
+    term "調査機関は、次に掲げる者の電子公告による公告又はその者若しくはその理事等が電子公告による公告に関与した場合として法務省令で定める場合における当該公告については、電子公告調査を行うことができない"
+    en "an investigation agency may not investigate the electronic public notice of the persons listed below, or a notice in a case specified by Ministry of Justice Order where they or their directors were involved"]
 def «第四十九条の二_電子公告調査を行うことができない» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_外国銀行支店が電子公告により公告をする場合» w «外国銀行» «公告» ∧
@@ -398,8 +407,8 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
 その業務時間内は、いつでも、各号の請求をすることができる。ただし、第二号又は第四号に掲げる請求をするには、
 当該調査機関の定めた費用を支払わなければならない。 -/
 @[provision "49_2/2", applies "417AC0000000086:951/2",
-    term "財務諸表等の閲覧等の請求（外国銀行支店の電子公告）"
-    en "request for inspection of financial statements (branch of a foreign bank)"]
+    term "調査委託者その他の利害関係人は、調査機関に対し、その業務時間内は、いつでも、次に掲げる請求をすることができる。ただし、第二号又は第四号に掲げる請求をするには、当該調査機関の定めた費用を支払わなければならない"
+    en "the client or other interested persons may at any time during business hours make the requests listed below to the investigation agency; for requests under item (ii) or (iv), the fee set by the agency must be paid"]
 def «第四十九条の二_調査機関の財務諸表等の請求をすることができる» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告»)
     (r : Ref «調査機関の財務諸表等の請求») : Prop :=
@@ -427,12 +436,13 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
 /-- 第二項（会社法第九百五十三条の準用）: 法務大臣は、調査機関が第九百四十六条の規定に違反していると認めるとき
 は、その調査機関に対し、電子公告調査を行うべきこと又は電子公告調査の方法その他の業務の方法の改善に関し必要な
 措置をとるべきことを命ずることができる。 -/
-@[provision "49_2/2", applies "417AC0000000086:953",
-    term "改善命令" context "外国銀行支店の電子公告" en "order for improvement (branch of a foreign bank)"]
+@[provision "49_2/2", applies "417AC0000000086:953/1",
+    term "法務大臣は、調査機関が第九百四十六条の規定に違反していると認めるときは、その調査機関に対し、電子公告調査を行うべきこと又は電子公告調査の方法その他の業務の方法の改善に関し必要な措置をとるべきことを命ずることができる"
+    actor "法務大臣" en "the Minister of Justice may order an investigation agency found to violate Article 946 to conduct the investigation or to take necessary measures to improve its methods of business"]
 def «第四十九条の二_調査機関に改善命令をすることができる» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_電子公告調査を求められた» w «外国銀行» «調査機関» «公告» ∧
-  ¬ «第四十九条の二_調査機関が第九百四十六条の義務を履行している» w «外国銀行» «調査機関» «公告»
+  «第四十九条の二_調査機関が第九百四十六条の規定に違反している» w «外国銀行» «調査機関» «公告»
 
 instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人») (a : Ref «第五十七条の二の公告») :
     Decidable («第四十九条の二_調査機関に改善命令をすることができる» w f c a) := by
@@ -441,7 +451,7 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
 /-- 第二項（会社法第九百五十五条第一項の準用）: 調査機関は、調査記録簿等を備え、電子公告調査に関し法務省令で
 定めるものを記載し、又は記録し、及び当該調査記録簿等を保存しなければならない（特定の者に対して負う義務では
 ない。）。 -/
-@[provision "49_2/2", applies "417AC0000000086:955/1"]
+@[provision "49_2/2", applies "417AC0000000086:955/1", term "調査機関は、法務省令で定めるところにより、調査記録又はこれに準ずるものとして法務省令で定めるもの（以下この条において「調査記録簿等」という。）を備え、電子公告調査に関し法務省令で定めるものを記載し、又は記録し、及び当該調査記録簿等を保存しなければならない" en "an investigation agency must keep investigation record books, etc., enter or record in them what is specified concerning the investigation, and preserve them"]
 def «第四十九条の二_調査機関の調査記録簿等の備置義務» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -450,7 +460,7 @@ def «第四十九条の二_調査機関の調査記録簿等の備置義務» (
   else none
 
 /-- 第二項（会社法第九百五十五条第一項）: 調査記録簿等の備置義務を履行している。 -/
-@[provision "49_2/2", applies "417AC0000000086:955/1"]
+@[provision "49_2/2", applies "417AC0000000086:955/1", term "法務省令で定めるところにより、調査記録又はこれに準ずるものとして法務省令で定めるもの（以下この条において「調査記録簿等」という。）を備え、電子公告調査に関し法務省令で定めるものを記載し、又は記録し、及び当該調査記録簿等を保存" en "keep, fill in and preserve investigation record books, etc. as specified by Ministry of Justice Order"]
 def «第四十九条の二_調査機関の調査記録簿等の備置義務を履行している» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   ∀ _d ∈ («第四十九条の二_調査機関の調査記録簿等の備置義務» w «外国銀行» «調査機関» «公告»).toList,
@@ -464,8 +474,8 @@ instance (w : «第四十九条の二の事実») (f c : Ref «民法».«人»)
 その業務時間内は、いつでも、調査機関が保存している調査記録簿等（利害関係がある部分に限る。）について、各号の
 請求をすることができる。ただし、当該請求をするには、当該調査機関の定めた費用を支払わなければならない。 -/
 @[provision "49_2/2", applies "417AC0000000086:955/2",
-    term "調査記録簿等の請求（外国銀行支店の電子公告）"
-    en "request concerning investigation records (branch of a foreign bank)"]
+    term "調査委託者その他の利害関係人は、調査機関に対し、その業務時間内は、いつでも、当該調査機関が前項又は次条第二項の規定により保存している調査記録簿等（利害関係がある部分に限る。）について、次に掲げる請求をすることができる。ただし、当該請求をするには、当該調査機関の定めた費用を支払わなければならない"
+    en "the client or other interested persons may at any time during business hours make the requests listed below concerning the investigation record books, etc. kept by the agency (limited to the parts in which they have an interest), paying the fee set by the agency"]
 def «第四十九条の二_調査記録簿等の請求をすることができる» (w : «第四十九条の二の事実»)
     («外国銀行» «調査機関» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告»)
     (r : Ref «調査記録簿等の請求») : Prop :=

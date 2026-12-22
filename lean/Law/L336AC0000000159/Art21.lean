@@ -41,12 +41,12 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 namespace «第二十一条»
 
 /-- 第一項: 前払式割賦販売の契約によつて生じたかを問う一の債権。 -/
-@[provision "21/1", entity]
+@[provision "21/1", term "その契約によつて生じた債権" en "claim arising from the contract", entity]
 structure «第二十一条の債権» where
   deriving Repr, DecidableEq
 
 /-- 権利の対象となる供託された保証金（供託した者と保証金の別、その供託又は供託委託契約）。 -/
-@[provision "21/1"]
+@[provision "21/1", term "営業保証金又は前受業務保証金" en "business security deposit or advance-payment business security deposit"]
 inductive «供託された保証金» where
   /-- 当該許可割賦販売業者が供託した営業保証金（その供託）。 -/
   | «許可割賦販売業者が供託した営業保証金» («供託» : Ref «第十六条».«営業保証金の供託»)
@@ -58,20 +58,24 @@ inductive «供託された保証金» where
   | «受託者が供託した前受業務保証金» («契約» : Ref «第十八条の三».«第十八条の三の供託委託契約»)
       («基準日» : Date)
   deriving Repr, DecidableEq
+attribute [provision "21/1", term "営業保証金" en "business security deposit (deposited by the operator)"] «割賦販売法».«第二十一条».«供託された保証金».«許可割賦販売業者が供託した営業保証金»
+attribute [provision "21/1", term "前受業務保証金" en "advance-payment business security deposit deposited by the operator"] «割賦販売法».«第二十一条».«供託された保証金».«許可割賦販売業者が供託した前受業務保証金»
+attribute [provision "21/1", term "当該許可割賦販売業者と供託委託契約を締結した受託者" en "advance-payment business security deposit deposited by the trustee that concluded a deposit entrustment contract with the operator"] «割賦販売法».«第二十一条».«供託された保証金».«受託者が供託した前受業務保証金»
 
 /-- 第二十一条の判断に必要な、前払式割賦販売の契約によつて生じた債権に関する事実（債権ごと、債権と契約の間）。 -/
-@[provision "21/1", situation]
+@[provision "21", situation]
 structure «第二十一条の事実» extends «第十八条の三».«第十八条の三の事実» where
   /-- 第一項: その債権がその前払式割賦販売の契約によつて生じたものであるか。 -/
   «第二十一条_その契約によつて生じた» :
     («債権» : Ref «第二十一条の債権») → («契約» : Ref «取引») → Bool
   /-- 第二項: その債権に係る権利を政令（割賦販売法施行令）で定めるところに従つて実行するか（委任事項）。 -/
   «第二十一条_政令で定めるところに従つて実行する» : Ref «第二十一条の債権» → Bool
+attribute [provision "21/2", term "前項の権利の実行に関し必要な事項" en "matters necessary for exercising the right (which the exercise follows)" status "delegated"] «割賦販売法».«第二十一条».«第二十一条の事実».«第二十一条_政令で定めるところに従つて実行する»
 attribute [provision "21/1", term "その契約によつて生じた" en "arose from the prepaid installment sale contract"] «割賦販売法».«第二十一条».«第二十一条の事実».«第二十一条_その契約によつて生じた»
 
 /-- 第一項: 当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した
 営業保証金又は前受業務保証金である。 -/
-@[provision "21/1", term "営業保証金又は前受業務保証金" en "business security deposit or advance-payment business security deposit from which payment is sought"]
+@[provision "21/1", term "当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した営業保証金又は前受業務保証金" en "business security deposit or advance-payment business security deposit deposited by the operator or by the trustee that concluded a deposit entrustment contract with it"]
 def «当該業者又は受託者が供託した保証金» (w : «第二十一条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     (g : «供託された保証金») : Prop :=
   match g with
@@ -105,7 +109,7 @@ instance (w : «第二十一条の事実») (a b : Ref «民法».«人») (t : 
 当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した営業保証金又は前受業務
 保証金について、その債権の弁済を受ける権利を有する（第八条の適用除外に当たる割賦販売の
 契約によつて生じた債権を除く。）。 -/
-@[provision "21/1", term "債権の弁済を受ける権利" en "right to receive payment of the claim from the security deposits"]
+@[provision "21/1", term "許可割賦販売業者と前払式割賦販売の契約を締結した者は、その契約によつて生じた債権に関し、当該許可割賦販売業者又は当該許可割賦販売業者と供託委託契約を締結した受託者が供託した営業保証金又は前受業務保証金について、その債権の弁済を受ける権利を有する" en "a person who concluded a prepaid installment sale contract with a permitted operator has, for a claim arising from that contract, the right to receive payment of the claim from the business security deposit or advance-payment business security deposit deposited by the operator or its trustee"]
 def «第一項_権利を有する» (w : «第二十一条の事実»)
     («前払式割賦販売の契約を締結した者» «許可割賦販売業者» : Ref «民法».«人») («契約» : Ref «取引»)
     («債権» : Ref «第二十一条の債権») («保証金» : «供託された保証金») : Prop :=
@@ -127,7 +131,7 @@ instance (w : «第二十一条の事実») (c : Ref «第二十一条の債権�
   unfold «第二項_政令で定めるところに従う»; infer_instance
 
 /-- 第一項・第二項: 前項の権利を有する者が、政令で定めるところに従つて、その権利を実行することができる。 -/
-@[provision "21/2"]
+@[provision "21/2", term "前項の権利の実行に関し必要な事項は、政令で定める" en "exercise of the right under the preceding paragraph, subject to the matters specified by Cabinet Order"]
 def «第二項_権利を実行することができる» (w : «第二十一条の事実»)
     («前払式割賦販売の契約を締結した者» «許可割賦販売業者» : Ref «民法».«人») («契約» : Ref «取引»)
     («債権» : Ref «第二十一条の債権») («保証金» : «供託された保証金») : Prop :=

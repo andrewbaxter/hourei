@@ -49,13 +49,14 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が当該職員にさせる一の立入り、質問又は検査。 -/
-@[provision "52_8/1", entity]
+@[provision "52_8/1", term "当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の帳簿書類その他の物件を検査させ"
+    en "have officials enter the offices or other facilities of the large-volume holder of bank voting rights who submitted the documents, ask questions, or inspect its books, documents and other articles (one such measure)", entity]
 structure «第五十二条の八の立入検査» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の八の判断に必要な、提出書類（第五十二条の六）、行政機関の職員と、内閣総理大臣が当該職員にさせる
 立入り、質問又は検査に関する事実。 -/
-@[provision "52_8/1", situation]
+@[provision "52_8", situation]
 structure «第五十二条の八の立入検査の事実» extends «第五十二条の六の事実»,
     «国家行政組織法».«行政機関の職員の事実» where
   /-- 第一項: 内閣総理大臣が、その提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項の
@@ -80,34 +81,33 @@ structure «第五十二条の八の立入検査の事実» extends «第五十�
       Bool
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の八_措置が犯罪捜査のために行われる» : Ref «第五十二条の八の立入検査» → Bool
-attribute [provision "52_8/1", term "疑いがあると認めた" actor "内閣総理大臣" paraphrase "疑いがあると認める" en "has found grounds to suspect a false statement or omission"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_虚偽記載又は記載の欠落の疑いがあると認めた»
-attribute [provision "52_8/1", term "立入り、質問又は検査の別" paraphrase "事務所その他の施設に立ち入らせ" en "kind of measure (entry, questioning or inspection)"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置»
-attribute [provision "52_8/1", term "質問が当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関するものである" paraphrase "当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ" en "the questions concern matters to be stated in the submitted documents or facts necessary to avoid misunderstanding"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_質問が記載すべき事項又は必要な事実に関するものである»
-attribute [provision "52_8/2", term "当該職員" context "第五十二条の八" en "official conducting the on-site inspection (large-volume holders)"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_立入検査をする職員»
-attribute [provision "52_8/2", term "当該職員がその身分を示す証明書を携帯している" paraphrase "当該職員は、その身分を示す証明書を携帯し" en "the official carries identification showing their status"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_8/1", term "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき" actor "内閣総理大臣" en "when suspecting that the submitted documents contain a false statement on a material matter, or omit a material matter to be stated or a material fact necessary to avoid misunderstanding" status "open"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_虚偽記載又は記載の欠落の疑いがあると認めた»
+attribute [provision "52_8/1", term "立ち入らせ、当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の帳簿書類その他の物件を検査させ" en "enter, ask questions or inspect (which of these the measure is)"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置»
+attribute [provision "52_8/1", term "当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し" en "concerning matters to be stated in the submitted documents or facts necessary to avoid misunderstanding"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_質問が記載すべき事項又は必要な事実に関するものである»
+attribute [provision "52_8/2", term "当該職員" en "the officials concerned (conducting the inspection)"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_立入検査をする職員»
+attribute [provision "52_8/2", term "その身分を示す証明書を携帯" en "carry a certificate showing their status"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が身分を示す証明書を携帯している»
 attribute [provision "52_8/2", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_関係人から証明書の提示の請求があつた»
-attribute [provision "52_8/2", term "当該職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が証明書を提示した»
-attribute [provision "52_8/3", term "措置が犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "the measure is carried out for a criminal investigation"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置が犯罪捜査のために行われる»
+attribute [provision "52_8/2", term "これを提示" en "present it"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_当該職員が証明書を提示した»
+attribute [provision "52_8/3", term "犯罪捜査のため" en "for a criminal investigation"] «銀行法».«第五十二条の八の立入検査の事実».«第五十二条の八_措置が犯罪捜査のために行われる»
 
 /-! ## 権限 -/
 
 /-- 第一項: 当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、質問させ、
 又は検査させる権限。 -/
-@[provision "52_8/1", term "立入検査" context "銀行議決権大量保有者"
-    paraphrase "当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ"
-    en "authority for on-site inspection of a large-volume holder of bank voting rights"]
+@[provision "52_8/1", term "当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の帳簿書類その他の物件を検査させることができる"
+    en "may have officials enter the offices or other facilities of the large-volume holder who submitted the documents, ask questions, or inspect its books and other articles (the authority)"]
 def «第五十二条の八の立入検査の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八第一項の立入り、質問又は検査"
 
 /-- 第一項・第五十九条: 立入検査をさせる行政機関（内閣総理大臣の権限を、第五十九条の委任により当該銀行議決権
 大量保有者について行う行政機関）。 -/
-@[provision "52_8/1"]
+@[provision "52_8/1", term "内閣総理大臣" en "the Prime Minister (organ having the inspection conducted, under Article 59)"]
 def «第五十二条の八の立入検査をさせる行政機関» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の八の立入検査の権限» «銀行議決権大量保有者»
 
 /-- 第一項: 「当該職員に…させる」: 立入検査をする職員のすべてが、その権限を行う行政機関の職員である。 -/
-@[provision "52_8/1"]
+@[provision "52_8/1", term "当該職員に" en "(have) the officials concerned"]
 def «第五十二条の八_当該職員による» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» : Ref «民法».«人») («立入検査» : Ref «第五十二条の八の立入検査») : Prop :=
   ∀ s ∈ w.«第五十二条の八_立入検査をする職員» «立入検査»,
@@ -121,7 +121,7 @@ instance (w : «第五十二条の八の立入検査の事実») (p : Ref «民�
 
 /-- 第一項: 提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは
 誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき（評価を要する概念）。 -/
-@[provision "52_8/1", term "提出書類に重要な事項の虚偽記載等の疑いがあると認めるとき" actor "内閣総理大臣" paraphrase "重要な事実の記載が欠けている疑いがあると認めるとき" en "when suspecting a material false statement or omission in a submitted document" status "open"]
+@[provision "52_8/1", term "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるとき" actor "内閣総理大臣" en "when suspecting that the submitted documents contain a false statement on a material matter, or omit a material matter to be stated or a material fact necessary to avoid misunderstanding" status "open"]
 def «第五十二条の八第一項_虚偽記載等の疑いがあると認める» (w : «第五十二条の八の立入検査の事実»)
     («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
   w.«第五十二条の八_虚偽記載又は記載の欠落の疑いがあると認めた» «提出書類» = true
@@ -142,7 +142,7 @@ instance (w : «第五十二条の八の立入検査の事実») (p : Ref «民�
 
 /-- 第一項: 立入検査を受ける者が、当該提出書類（第五十二条の三第三項の提出書類で提出されたもの）を提出した
 銀行議決権大量保有者（その銀行又は銀行持株会社についての）である。 -/
-@[provision "52_8/1"]
+@[provision "52_8/1", term "当該提出書類を提出した銀行議決権大量保有者" en "the large-volume holder of bank voting rights who submitted the documents"]
 def «第五十二条の八第一項の相手方» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人»)
     («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
@@ -156,7 +156,7 @@ instance (w : «第五十二条の八の立入検査の事実») (p c : Ref «�
 
 /-- 第一項: 措置が質問であるときは、質問が当該提出書類に記載すべき事項又は誤解を生じさせないために必要な
 事実に関するものである（立入り・検査については問わない。）。 -/
-@[provision "52_8/1"]
+@[provision "52_8/1", term "当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ" en "have them ask questions concerning matters to be stated in the submitted documents or facts necessary to avoid misunderstanding"]
 def «第五十二条の八_質問の範囲内である» (w : «第五十二条の八の立入検査の事実»)
     («立入検査» : Ref «第五十二条の八の立入検査») : Prop :=
   w.«第五十二条の八_措置» «立入検査» = .«質問» →
@@ -171,7 +171,8 @@ instance (w : «第五十二条の八の立入検査の事実») (x : Ref «第�
 当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、当該提出書類に
 記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の
 帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_8/1", term "銀行議決権大量保有者に対する立入検査" paraphrase "当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ" en "on-site inspection of large-volume holders of bank voting rights"]
+@[provision "52_8/1", term "内閣総理大臣は、提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認めるときは、当該職員に当該提出書類を提出した銀行議決権大量保有者の事務所その他の施設に立ち入らせ、当該提出書類に記載すべき事項若しくは誤解を生じさせないために必要な事実に関し質問させ、又は当該銀行議決権大量保有者の帳簿書類その他の物件を検査させることができる"
+    en "the Prime Minister may, when suspecting a material false statement or omission in the submitted documents, have officials enter the offices or other facilities of the large-volume holder who submitted them, ask questions concerning matters to be stated in them or facts necessary to avoid misunderstanding, or inspect its books and other articles"]
 def «第五十二条の八第一項_立入検査をさせることができる» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人»)
     («提出書類» : Ref «第五十二条の三の提出書類») («立入検査» : Ref «第五十二条の八の立入検査») : Prop :=
@@ -189,7 +190,7 @@ instance (w : «第五十二条の八の立入検査の事実») (p c : Ref «�
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めの
 ない、立入検査等の間を通じての義務。その職員が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_8/2", term "身分を示す証明書の携帯" context "第五十二条の八" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting large-volume holders"]
+@[provision "52_8/2", term "前項の場合において、当該職員は、その身分を示す証明書を携帯し" en "the officials concerned shall carry a certificate showing their status"]
 def «第五十二条の八第二項_証明書の携帯義務» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» «当該職員» : Ref «民法».«人»)
     («提出書類» : Ref «第五十二条の三の提出書類») («立入検査» : Ref «第五十二条の八の立入検査») :
@@ -202,7 +203,7 @@ def «第五十二条の八第二項_証明書の携帯義務» (w : «第五十
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない（請求した関係人に対して
 負う。）。 -/
-@[provision "52_8/2", term "身分を示す証明書の提示" context "第五十二条の八" paraphrase "これを提示しなければならない" en "presentation of identification by officials inspecting large-volume holders"]
+@[provision "52_8/2", term "関係人の請求があつたときは、これを提示しなければならない" en "shall present it when requested by a person concerned"]
 def «第五十二条の八第二項_証明書の提示義務» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» «当該職員» «関係人» : Ref «民法».«人»)
     («提出書類» : Ref «第五十二条の三の提出書類») («立入検査» : Ref «第五十二条の八の立入検査») :
@@ -237,7 +238,8 @@ instance (w : «第五十二条の八の立入検査の事実») (p c : Ref «�
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_8/3", term "第一項の規定による権限" context "第五十二条の八" en "authority under paragraph 1"]
+@[provision "52_8/3", term "第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない"
+    en "the authority under paragraph (1) shall not be construed as granted for criminal investigation"]
 def «第五十二条の八第三項_立入検査が権限の範囲内である» (w : «第五十二条の八の立入検査の事実»)
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人»)
     («提出書類» : Ref «第五十二条の三の提出書類») («立入検査» : Ref «第五十二条の八の立入検査») : Prop :=

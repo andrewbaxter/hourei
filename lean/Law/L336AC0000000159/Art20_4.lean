@@ -42,18 +42,18 @@ namespace «第二十条の四»
 /-! ## 実体・事実 -/
 
 /-- 受託者がしようとする一の前受業務保証金の取戻し。 -/
-@[provision "20_4/1", entity]
+@[provision "20_4/3", term "前受業務保証金の取戻し" en "recovery of the advance-payment business security deposit", entity]
 structure «第二十条の四の取戻し» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 取戻しについての一の経済産業大臣の承認。 -/
-@[provision "20_4/2", entity]
+@[provision "20_4/2", term "承認" en "approval", entity]
 structure «第二十条の四の承認» where
   deriving Repr, DecidableEq
 
 /-- 第二十条の四の判断に必要な、公示に係る債権の申出と受託者の取戻しに関する事実（第二十条の三・第十八条の二の
 事実を拡張する。）。 -/
-@[provision "20_4/1", situation]
+@[provision "20_4", situation]
 structure «第二十条の四の事実» extends «第二十条の三».«第二十条の三の事実», «第十八条の二».«第十八条の二の事実» where
   /-- 第一項・第二項: 第二十条の三第一項の公示に係る債権の申出（経済産業大臣にされたもの。すべてを挙げる。）。 -/
   «第二十条の四_公示に係る債権の申出» :
@@ -68,13 +68,17 @@ structure «第二十条の四の事実» extends «第二十条の三».«第�
   «第二十条の四_経済産業省令で定めるところにより受けた» : Ref «第二十条の四の承認» → Bool
   /-- 第三項: 取戻しが法務省令・経済産業省令で定めるところに従うか（委任事項）。 -/
   «第二十条の四_省令で定めるところに従う» : Ref «第二十条の四の取戻し» → Bool
-attribute [provision "20_4/1", term "公示に係る債権の申出" paraphrase "公示に係る債権の申出" en "claims filed in response to the public notice"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_公示に係る債権の申出»
-attribute [provision "20_4/2", term "承認を受けた日" paraphrase "経済産業大臣の承認を受けたとき" en "date on which the approval was received"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_承認を受けた日»
+attribute [provision "20_4/2", term "経済産業省令で定めるところにより" en "as specified by Order of the Ministry of Economy, Trade and Industry (the approval)" status "delegated"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_経済産業省令で定めるところにより受けた»
+attribute [provision "20_4/3", term "前受業務保証金の取戻しに関し必要な事項" en "matters necessary for the recovery (which the recovery follows)" status "delegated"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_省令で定めるところに従う»
+attribute [provision "20_4/1", term "公示に係る債権の申出" en "claims filed in response to the public notice"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_公示に係る債権の申出»
+attribute [provision "20_4/2", term "その供託した前受業務保証金" en "the advance-payment business security deposit so deposited (the deposit to be recovered)"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_取り戻す供託»
+attribute [provision "20_4/2", term "経済産業大臣の承認を受けた" en "received the approval of the Minister of Economy, Trade and Industry (the approval received for the recovery)"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_経済産業大臣の承認»
+attribute [provision "20_4/2", term "承認を受け" en "received the approval (date of receipt)"] «割賦販売法».«第二十条の四».«第二十条の四の事実».«第二十条の四_承認を受けた日»
 
 /-! ## 共通 -/
 
 /-- 受託者が当該許可割賦販売業者に係る供託委託契約の受託者である（一の基準日に係る前受金保全措置について）。 -/
-@[provision "20_4/1"]
+@[provision "20_4/1", term "供託委託契約の受託者" en "trustee under the deposit entrustment contract"]
 def «当該業者に係る受託者である» («基準日» : Date) (w : «第二十条の四の事実»)
     («許可割賦販売業者» «受託者» : Ref «民法».«人») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») :
     Prop :=
@@ -86,7 +90,7 @@ instance (d : Date) (w : «第二十条の四の事実») (p r : Ref «民法».
 
 /-- 供託が、供託委託契約の受託者が前条第二項本文の規定による指示を受けてした、その供託委託契約に基づく供託である
 （指示の日以後の供託）。 -/
-@[provision "20_4/1"]
+@[provision "20_4/1", term "前条第二項本文の規定による指示を受けて前受業務保証金を供託した" en "deposited the advance-payment business security deposit on an instruction under the main clause of Article 20-3(2)"]
 def «第二項本文の指示を受けて供託した» (w : «第二十条の四の事実»)
     («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») («供託» : Ref «第十六条».«営業保証金の供託») :
     Prop :=
@@ -101,7 +105,7 @@ instance (w : «第二十条の四の事実») (c : Ref «第十八条の三».�
 
 /-- 供託が、供託委託契約の受託者が前条第三項の規定による指示を受けてした、その供託委託契約に基づく供託である
 （指示の日以後の供託）。 -/
-@[provision "20_4/2"]
+@[provision "20_4/2", term "前条第三項の規定による指示を受けて前受業務保証金を供託した" en "deposited the advance-payment business security deposit on an instruction under Article 20-3(3)"]
 def «第三項の指示を受けて供託した» (w : «第二十条の四の事実»)
     («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») («供託» : Ref «第十六条».«営業保証金の供託») :
     Prop :=
@@ -115,28 +119,28 @@ instance (w : «第二十条の四の事実») (c : Ref «第十八条の三».�
   unfold «第三項の指示を受けて供託した»; infer_instance
 
 /-- 公示に係る債権の申出をすべき期間内に、（当該許可割賦販売業者について）第二十一条第一項の権利を有する者の
-申出があつた。 -/
-@[provision "20_4/1"]
-def «期間内に申出があつた» (w : «第二十条の四の事実») («許可割賦販売業者» : Ref «民法».«人»)
+その申出がなかつた。 -/
+@[provision "20_4/1", term "期間内にその申出がなかつた" en "no such claim was filed within the period"]
+def «期間内にその申出がなかつた» (w : «第二十条の四の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («公示» : Ref «第二十条の三».«第二十条の三の公示») : Prop :=
-  ∃ m ∈ w.«第二十条の四_公示に係る債権の申出» «公示»,
+  ¬ ∃ m ∈ w.«第二十条の四_公示に係る債権の申出» «公示»,
     «第二十一条».«第一項_権利を有する» w.«to第二十一条の事実» (w.«申出をした者» m) «許可割賦販売業者»
       (w.«申出に係る契約» m) (w.«申出に係る債権» m) (w.«申出に係る保証金» m) ∧
     w.«第二十条の三_公示の日» «公示» ≤ w.«申出の日» m ∧
     w.«申出の日» m ≤ w.«第二十条の三_債権の申出をすべき期間の末日» «公示»
 
 instance (w : «第二十条の四の事実») (p : Ref «民法».«人») (n : Ref «第二十条の三».«第二十条の三の公示») :
-    Decidable («期間内に申出があつた» w p n) := by
-  unfold «期間内に申出があつた»; infer_instance
+    Decidable («期間内にその申出がなかつた» w p n) := by
+  unfold «期間内にその申出がなかつた»; infer_instance
 
 /-- 同条第一項の規定による公示がされており（「日」までに）、当該公示に係る債権の申出をすべき期間内にその申出が
 なかつた（「日」にその期間が満了している。）。 -/
-@[provision "20_4/1"]
+@[provision "20_4/1", term "同条第一項の規定による公示に係る債権の申出をすべき期間内にその申出がなかつた" en "no claim was filed within the period for filing claims under the public notice under Article 20-3(1)"]
 def «公示に係る期間内に申出がなかつた» («日» : Date) (w : «第二十条の四の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ n ∈ («第二十条の三».«第一項の公示» w.«to第二十条の三の事実» «許可割賦販売業者»).toList,
     w.«第二十条の三_公示の日» n ≤ «日» ∧ w.«第二十条の三_債権の申出をすべき期間の末日» n < «日» ∧
-    ¬ «期間内に申出があつた» w «許可割賦販売業者» n
+    «期間内にその申出がなかつた» w «許可割賦販売業者» n
 
 instance («日» : Date) (w : «第二十条の四の事実») (p : Ref «民法».«人») :
     Decidable («公示に係る期間内に申出がなかつた» «日» w p) := by
@@ -147,7 +151,7 @@ instance («日» : Date) (w : «第二十条の四の事実») (p : Ref «民�
 /-- 第一項: 前条第二項本文の規定による指示を受けて前受業務保証金を供託した供託委託契約の受託者は、同条第一項の
 規定による公示に係る債権の申出をすべき期間内にその申出がなかつた場合には、その供託した前受業務保証金を取り戻す
 ことができる（「日」に）。 -/
-@[provision "20_4/1", term "前受業務保証金の取戻し" context "前条第二項本文の規定による指示を受けて供託" en "recovery by the trustee of a deposit made on a public-notice instruction"]
+@[provision "20_4/1", term "前条第二項本文の規定による指示を受けて前受業務保証金を供託した供託委託契約の受託者は、同条第一項の規定による公示に係る債権の申出をすべき期間内にその申出がなかつた場合には、その供託した前受業務保証金を取り戻すことができる" en "a trustee under a deposit entrustment contract that deposited the advance-payment business security deposit on an instruction under the main clause of Article 20-3(2) may recover it if no claim was filed within the period under the public notice"]
 def «第一項_取り戻すことができる» («日» : Date) («基準日» : Date) (w : «第二十条の四の事実»)
     («許可割賦販売業者» «受託者» : Ref «民法».«人») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約»)
     («供託» : Ref «第十六条».«営業保証金の供託») : Prop :=
@@ -163,7 +167,7 @@ instance («日» «基準日» : Date) (w : «第二十条の四の事実») (p
 /-! ## 第二項 -/
 
 /-- 第二項: 同条第一項の規定による公示がされている（「日」までに）。 -/
-@[provision "20_4/2"]
+@[provision "20_4/2", term "同条第一項の規定による公示がされている" en "the public notice under Article 20-3(1) has been given"]
 def «公示がされている» («日» : Date) (w : «第二十条の四の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ n ∈ («第二十条の三».«第一項の公示» w.«to第二十条の三の事実» «許可割賦販売業者»).toList,
     w.«第二十条の三_公示の日» n ≤ «日»
@@ -173,7 +177,7 @@ instance («日» : Date) (w : «第二十条の四の事実») (p : Ref «民�
   unfold «公示がされている»; infer_instance
 
 /-- 第二項: 経済産業省令で定めるところにより受けた承認である（委任事項）。 -/
-@[provision "20_4/2", term "経済産業省令で定めるところによる取戻しの承認" paraphrase "経済産業省令で定めるところにより経済産業大臣の承認を受けた" en "approval for recovery as specified by Ordinance of METI" status "delegated"]
+@[provision "20_4/2", term "経済産業省令で定めるところにより" en "as specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «経済産業省令で定めるところによる承認» (w : «第二十条の四の事実») («承認» : Ref «第二十条の四の承認») : Prop :=
   w.«第二十条の四_経済産業省令で定めるところにより受けた» «承認» = true
 
@@ -182,7 +186,7 @@ instance (w : «第二十条の四の事実») (a : Ref «第二十条の四の�
   unfold «経済産業省令で定めるところによる承認»; infer_instance
 
 /-- 第二項: 取戻しについて、経済産業省令で定めるところにより経済産業大臣の承認を受けた（「日」までに）。 -/
-@[provision "20_4/2"]
+@[provision "20_4/2", term "経済産業省令で定めるところにより経済産業大臣の承認を受けた" en "received the approval of the Minister of Economy, Trade and Industry as specified by Order of the Ministry"]
 def «承認を受けた» («日» : Date) (w : «第二十条の四の事実») («取戻し» : Ref «第二十条の四の取戻し») : Prop :=
   ∃ a ∈ (w.«第二十条の四_経済産業大臣の承認» «取戻し»).toList,
     w.«第二十条の四_承認を受けた日» a ≤ «日» ∧ «経済産業省令で定めるところによる承認» w a
@@ -195,7 +199,7 @@ instance («日» : Date) (w : «第二十条の四の事実») (t : Ref «第�
 よる公示がされている場合にあつては当該公示に係る債権の申出をすべき期間内にその申出がなかつたとき、当該公示が
 されていない場合にあつては経済産業省令で定めるところにより経済産業大臣の承認を受けたときは、その供託した
 前受業務保証金を取り戻すことができる（「日」に）。 -/
-@[provision "20_4/2", term "前受業務保証金の取戻し" context "前条第三項の規定による指示を受けて供託" en "recovery by the trustee of a deposit made on an instruction under Article 20-3(3)"]
+@[provision "20_4/2", term "前条第三項の規定による指示を受けて前受業務保証金を供託した供託委託契約の受託者は、同条第一項の規定による公示がされている場合にあつては当該公示に係る債権の申出をすべき期間内にその申出がなかつたとき、当該公示がされていない場合にあつては経済産業省令で定めるところにより経済産業大臣の承認を受けたときは、その供託した前受業務保証金を取り戻すことができる" en "a trustee that deposited on an instruction under Article 20-3(3) may recover the deposit: where the public notice has been given, if no claim was filed within its period; otherwise, if it received the approval of the Minister as specified by Order of the Ministry"]
 def «第二項_取り戻すことができる» («日» : Date) («基準日» : Date) (w : «第二十条の四の事実»)
     («許可割賦販売業者» «受託者» : Ref «民法».«人») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約»)
     («取戻し» : Ref «第二十条の四の取戻し») : Prop :=
@@ -222,7 +226,7 @@ instance (w : «第二十条の四の事実») (t : Ref «第二十条の四の�
   unfold «第三項_省令で定めるところに従う»; infer_instance
 
 /-- 第一項〜第三項: 「日」に、前二項の規定により、省令の定めに従い、受託者が取戻しをすることができる。 -/
-@[provision "20_4/3"]
+@[provision "20_4/3", term "前二項の規定による前受業務保証金の取戻しに関し必要な事項は、法務省令・経済産業省令で定める" en "recovery of the advance-payment business security deposit under the preceding two paragraphs, subject to the matters specified by Order of the Ministry of Justice and Order of the Ministry of Economy, Trade and Industry"]
 def «取戻しをすることができる» («日» : Date) («基準日» : Date) (w : «第二十条の四の事実»)
     («許可割賦販売業者» «受託者» : Ref «民法».«人») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約»)
     («取戻し» : Ref «第二十条の四の取戻し») : Prop :=

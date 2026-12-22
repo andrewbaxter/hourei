@@ -21,7 +21,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十八条: この法律の規定による処分に関する申請の手続、書類の提出の手続その他この法律を
 実施するため必要な事項についての一の手続。 -/
-@[provision "58/1", entity]
+@[provision "58/1", term "この法律の規定による免許、許可、認可、承認、登録、認定又は指定に関する申請の手続、書類の提出の手続その他この法律を実施するため必要な事項" en "procedures for applications for licences, permissions, authorizations, approvals, registrations, certifications or designations under this Act, procedures for submission of documents and other matters necessary for the implementation of this Act", entity]
 structure «この法律を実施するための手続» where
   deriving Repr, DecidableEq
 
@@ -31,13 +31,14 @@ structure «第五十八条の手続の事実» where
   /-- 当該手続が、内閣府令で定めるところ（申請の手続、書類の提出の手続その他この法律を
   実施するため必要な事項）に適合しているか（委任事項）。 -/
   «内閣府令で定めるところに適合する» : Ref «この法律を実施するための手続» → Bool
+attribute [provision "58/1", term "この法律に定めるもののほか、この法律の規定による免許、許可、認可、承認、登録、認定又は指定に関する申請の手続、書類の提出の手続その他この法律を実施するため必要な事項は、内閣府令で定める" en "conforms to what Cabinet Office Order prescribes for these matters"] «銀行法».«第五十八条の手続の事実».«内閣府令で定めるところに適合する»
 
 /-- 第五十八条: この法律に定めるもののほか、この法律の規定による免許、許可、認可、承認、
 登録、認定又は指定に関する申請の手続、書類の提出の手続その他この法律を実施するため
 必要な事項は、内閣府令で定める。内閣府令への委任事項であり、府令が符号化されるまでは
 入力とする。 -/
-@[provision "58/1", term "この法律を実施するため必要な事項" en
-    "matters necessary for the implementation of this Act" status "delegated"]
+@[provision "58/1", term "この法律に定めるもののほか、この法律の規定による免許、許可、認可、承認、登録、認定又は指定に関する申請の手続、書類の提出の手続その他この法律を実施するため必要な事項は、内閣府令で定める" en
+    "beyond what this Act provides, procedures for applications, procedures for submission of documents and other matters necessary for the implementation of this Act are prescribed by Cabinet Office Order" status "delegated"]
 def «内閣府令で定めるところに適合する» (w : «第五十八条の手続の事実»)
     («手続» : Ref «この法律を実施するための手続») : Prop :=
   w.«内閣府令で定めるところに適合する» «手続» = true

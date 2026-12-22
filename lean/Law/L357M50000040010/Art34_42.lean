@@ -20,10 +20,8 @@ import Law.L356AC0000000059.Art52_43
   内容を管理する者の地位を問わない定義 `«第三十四条の四十二_直ちに判別できる状態で管理している»` に置く。
   「管理場所を区別することその他の方法」は方法の例示であり、方法を問わず判別できる状態であるかで判断する。
 * 本条は法第五十二条の四十三の委任事項 `«銀行法».«第五十二条の四十三_内閣府令で定めるところにより分別して管理»`
-  （状況と交付を受け取る。）に答える（`defines`）。
+  （状況と交付を受け取る。）に `«第三十四条の四十二_直ちに判別できる状態で管理している»` で答える（`defines`）。
 -/
-
--- lint: allow party 34_42/1 「いずれの所属銀行に係るものであるか」は財産の管理の状態（判別できること）の内容を述べるだけで、ある者が所属銀行であるかを判断する規定ではない。判別できる状態で管理しているかを入力とする。
 
 open Horei «銀行法»
 
@@ -42,7 +40,7 @@ structure «第三十四条の四十二の分別管理の事実» extends «分�
   /-- 管理場所を区別することその他の方法により、交付を受けた財産がいずれの所属銀行に係るものであるかが直ちに
   判別できる状態で管理しているか。 -/
   «第三十四条の四十二_いずれの所属銀行に係るものであるかが直ちに判別できる» : Ref «顧客からの財産の交付» → Bool
-attribute [provision "34_42/1", term "自己の固有財産であるかが直ちに判別できる" paraphrase "自己の固有財産であるか" en "allows immediate identification of whether it is the agent's own property"] «銀行法施行規則».«第三十四条の四十二の分別管理の事実».«第三十四条の四十二_固有財産であるかが直ちに判別できる»
+attribute [provision "34_42/1", term "自己の固有財産であるか" "が直ちに判別できる" en "allows immediate identification of whether it is the agent's own property"] «銀行法施行規則».«第三十四条の四十二の分別管理の事実».«第三十四条の四十二_固有財産であるかが直ちに判別できる»
 attribute [provision "34_42/1", term "いずれの所属銀行に係るものであるかが直ちに判別できる" en "allows immediate identification of which principal bank it relates to"] «銀行法施行規則».«第三十四条の四十二の分別管理の事実».«第三十四条の四十二_いずれの所属銀行に係るものであるかが直ちに判別できる»
 
 /-! ## 第一項 -/
@@ -50,7 +48,8 @@ attribute [provision "34_42/1", term "いずれの所属銀行に係るもので
 /-- 第一項（管理の内容）: 管理場所を区別することその他の方法により、顧客から交付を受けた金銭その他の財産が
 自己の固有財産であるか、又はいずれの所属銀行に係るものであるかが直ちに判別できる状態で管理している。管理する者の
 地位は問わない。 -/
-@[provision "34_42/1", term "直ちに判別できる状態で管理している" paraphrase "直ちに判別できる状態で管理し" en "manages the property in a state allowing immediate identification"]
+@[provision "34_42/1",
+  term "管理場所を区別することその他の方法により銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属銀行に係るものであるかが直ちに判別できる状態で管理し" en "manages the money or other property received from customers in connection with bank agency acts, by separating the place of management or other methods, in a state allowing immediate identification of whether it is the agent's own property or which principal bank it relates to", defines «銀行法».«第五十二条の四十三_内閣府令で定めるところにより分別して管理»]
 def «第三十四条の四十二_直ちに判別できる状態で管理している» (w : «第三十四条の四十二の分別管理の事実»)
     («交付» : Ref «顧客からの財産の交付») : Prop :=
   w.«第三十四条の四十二_固有財産であるかが直ちに判別できる» «交付» = true ∧
@@ -60,23 +59,12 @@ instance (w : «第三十四条の四十二の分別管理の事実») (x : Ref 
     Decidable («第三十四条の四十二_直ちに判別できる状態で管理している» w x) := by
   unfold «第三十四条の四十二_直ちに判別できる状態で管理している»; infer_instance
 
-/-- 第一項: 法第五十二条の四十三の規定に基づき内閣府令で定めるところによる分別管理: 交付を受けた財産が自己の
-固有財産であるか、又はいずれの所属銀行に係るものであるかが直ちに判別できる状態で管理している。 -/
-@[provision "34_42/1", defines «銀行法».«第五十二条の四十三_内閣府令で定めるところにより分別して管理»]
-def «第三十四条の四十二_法第五十二条の四十三の内閣府令で定めるところによる分別管理»
-    (w : «第三十四条の四十二の分別管理の事実») («交付» : Ref «顧客からの財産の交付») : Prop :=
-  «第三十四条の四十二_直ちに判別できる状態で管理している» w «交付»
-
-instance (w : «第三十四条の四十二の分別管理の事実») (x : Ref «顧客からの財産の交付») :
-    Decidable («第三十四条の四十二_法第五十二条の四十三の内閣府令で定めるところによる分別管理» w x) := by
-  unfold «第三十四条の四十二_法第五十二条の四十三の内閣府令で定めるところによる分別管理»; infer_instance
-
 /-- 第一項: 銀行代理業者は、法第五十二条の四十三の規定に基づき、管理場所を区別することその他の方法により銀行
 代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属銀行に係るもの
 であるかが直ちに判別できる状態で管理しなければならない。義務が生じるとき（銀行代理業者が銀行代理行為に関して
 その顧客から交付を受けたとき）は法第五十二条の四十三による。銀行代理業者がその顧客に対して負う、期限の定めの
 ない継続的な義務。 -/
-@[provision "34_42/1", term "判別できる状態での管理" paraphrase "直ちに判別できる状態で管理しなければならない" en "bank agent's duty to manage received property in an identifiable state"]
+@[provision "34_42/1", term "銀行代理業者は、法第五十二条の四十三の規定に基づき、管理場所を区別することその他の方法により銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属銀行に係るものであるかが直ちに判別できる状態で管理しなければならない" en "a bank agent must, under Article 52-43 of the Act, manage money or other property received from customers in connection with bank agency acts in a state allowing immediate identification of whether it is its own property or which principal bank it relates to"]
 def «第三十四条の四十二の管理義務» (w : «第三十四条の四十二の分別管理の事実»)
     («銀行代理業者» «顧客» : Ref «民法».«人») («交付» : Ref «顧客からの財産の交付») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -89,7 +77,7 @@ def «第三十四条の四十二の管理義務» (w : «第三十四条の四�
 def «第三十四条の四十二の管理義務を満たす» (w : «第三十四条の四十二の分別管理の事実»)
     («銀行代理業者» «顧客» : Ref «民法».«人») («交付» : Ref «顧客からの財産の交付») : Prop :=
   ∀ _d ∈ («第三十四条の四十二の管理義務» w «銀行代理業者» «顧客» «交付»).toList,
-    «第三十四条の四十二_法第五十二条の四十三の内閣府令で定めるところによる分別管理» w «交付»
+    «第三十四条の四十二_直ちに判別できる状態で管理している» w «交付»
 
 instance (w : «第三十四条の四十二の分別管理の事実») (p c : Ref «民法».«人») (x : Ref «顧客からの財産の交付») :
     Decidable («第三十四条の四十二の管理義務を満たす» w p c x) := by

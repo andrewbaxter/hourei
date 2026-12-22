@@ -17,7 +17,7 @@ import Law.L357M50000040010.Art14_11_3_3
   とその定義（`«第五十二条の二十一の三の取引を行う者に当たる»`・`«第五十二条の二十一の三の業務を行う者に当たる»`）
   で判断する。参照符号化の `«主体»` の番号による対応は、人を直接指す事実となつた。
 * 取引は法第五十二条の二十一の三の実体 `«第五十二条の二十一の三の取引»`、顧客の利益が害されるおそれのある業務は
-  同条の実体 `«第五十二条の二十一の三の業務»` であり、ある者が行う取引、取引に伴う業務、業務を行う者と業務の種類は
+  同条の実体 `«第五十二条の二十一の三の業務»` であり、ある者が行う取引、取引に伴う業務、業務を行う者と業務の別（銀行業等）は
   同条の事実による（参照符号化の「取引の一覧」は、この状況の人のうち取引を行う者に当たる者が行う取引となる。）。
   対象取引は同条の `«第五十二条の二十一の三第一項の対象となる取引»` に「不当に」害されるおそれを加えたものである。
 * 「銀行関連業務」（第十四条の十一の三の二）: 法第五十二条の二十一の三は業務を同条の実体とその種類の列挙で表し、
@@ -69,15 +69,18 @@ structure «第三十四条の十四の七の事実» extends «第五十二条�
   すべてである。）。 -/
   «第三十四条の十四の七_保護の措置に係る記録» :
     Ref «第五十二条の二十一の三の取引» → List (Ref «第十四条の十一の三の三の記録»)
-attribute [provision "34_14_7/1/4/1", term "第一号の体制の下で対象取引として特定した" paraphrase "第一号の体制の下で実施した対象取引の特定" en "has been identified as a covered transaction under the system in item 1"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_第一号の体制の下で特定した»
-attribute [provision "34_14_7/1/2", term "顧客の保護を適正に確保するために講じた方法" paraphrase "次に掲げる方法その他の方法により当該顧客の保護を適正に確保する" en "method taken to properly ensure the protection of the customer"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_講じた保護の方法»
+attribute [provision "34_14_7/3", term "顧客の利益が不当に害されるおそれがある" en "customers' interests risk being unjustly harmed"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_顧客の利益が不当に害されるおそれがある»
+attribute [provision "34_14_7/1/4/1", term "第一号の体制の下で実施した対象取引の特定" en "identification of covered transactions carried out under the system in item 1"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_第一号の体制の下で特定した»
+attribute [provision "34_14_7/1/2", term "次に掲げる方法その他の方法" en "the following methods and other methods (taken for the transaction)"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_講じた保護の方法»
+attribute [provision "34_14_7/1/4/1", term "第一号の体制の下で実施した対象取引の特定に係る記録" en "records of the identification of covered transactions carried out under the system in item 1"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_特定に係る記録»
+attribute [provision "34_14_7/1/4/2", term "第二号の体制の下で実施した顧客の保護を適正に確保するための措置に係る記録" en "records of the measures to properly ensure the protection of customers carried out under the system in item 2"] «銀行法施行規則».«第三十四条の十四の七の事実».«第三十四条の十四の七_保護の措置に係る記録»
 
 /-! ## 第三項 対象取引 -/
 
 /-- 第三項: 当該取引に伴い、当該業務（銀行関連業務）に係る顧客の利益が不当に害されるおそれがある（判断を要する
 事項）。 -/
-@[provision "34_14_7/3", term "顧客の利益が不当に害されるおそれ" context "銀行持株会社"
-    en "risk that customers' interests are unjustly harmed (bank holding company)" status "open"]
+@[provision "34_14_7/3", term "顧客の利益が不当に害されるおそれがある"
+    en "customers' interests risk being unjustly harmed" status "open"]
 def «第三十四条の十四の七_顧客の利益が不当に害されるおそれ» (w : «第三十四条の十四の七の事実»)
     («取引» : Ref «第五十二条の二十一の三の取引») («業務» : Ref «第五十二条の二十一の三の業務») : Prop :=
   w.«第三十四条の十四の七_顧客の利益が不当に害されるおそれがある» «取引» «業務» = true
@@ -90,10 +93,10 @@ instance (w : «第三十四条の十四の七の事実») (t : Ref «第五十�
 /-- 第三項: 業務が銀行関連業務（第十四条の十一の三の二）である: 法第五十二条の二十一の三第一項の「銀行業、銀行
 代理業その他の内閣府令で定める業務」の種類に当たる（その内閣府令で定める業務は第三十四条の十四の六が銀行関連業務
 と定める。）。 -/
-@[provision "34_14_7/3"]
+@[provision "34_14_7/3", term "銀行関連業務" en "bank-related business"]
 def «第三十四条の十四の七_銀行関連業務» (w : «第三十四条の十四の七の事実»)
     («業務» : Ref «第五十二条の二十一の三の業務») : Prop :=
-  «第五十二条の二十一の三第一項の内閣府令で定める業務» (w.«第五十二条の二十一の三_業務の種類» «業務»)
+  «第五十二条の二十一の三第一項の内閣府令で定める業務» w.«to第五十二条の二十一の三の事実» «業務»
 
 instance (w : «第三十四条の十四の七の事実») (u : Ref «第五十二条の二十一の三の業務») :
     Decidable («第三十四条の十四の七_銀行関連業務» w u) := by
@@ -104,7 +107,7 @@ instance (w : «第三十四条の十四の七の事実») (u : Ref «第五十�
 会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の
 子金融機関等が行う銀行関連業務に係る顧客の利益が不当に害されるおそれがある場合における当該取引をいう。取引を
 行う者はこの状況の人のうちに、業務は当該取引に伴う業務のうちに求める。 -/
-@[provision "34_14_7/3", term "対象取引" context "銀行持株会社" en "covered transaction (bank holding company)"]
+@[provision "34_14_7/3", term "第一項の「対象取引」とは、銀行持株会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の親金融機関等若しくは子金融機関等が行う取引に伴い、当該銀行持株会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の子金融機関等が行う銀行関連業務に係る顧客の利益が不当に害されるおそれがある場合における当該取引をいう" en "a covered transaction in paragraph 1 means a transaction conducted by a bank that is a subsidiary of the bank holding company, a bank agent whose principal bank is such a bank, or a parent or subsidiary financial institution, etc. of the bank holding company, where the interests of customers of bank-related business conducted by such a bank, bank agent or subsidiary financial institution, etc. risk being unjustly harmed by it"]
 def «第三十四条の十四の七_対象取引» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人»)
     («取引» : Ref «第五十二条の二十一の三の取引») : Prop :=
   ∃ u ∈ w.«第五十二条の二十一の三_取引に伴い顧客の利益が害されるおそれのある業務» «取引»,
@@ -119,7 +122,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 
 /-- 第一項: 当該銀行持株会社の子会社である銀行、それを所属銀行とする銀行代理業者又は当該銀行持株会社の親金融機関
 等若しくは子金融機関等（この状況の人のうち取引を行う者に当たる者）が行う取引の一覧。 -/
-@[provision "34_14_7/1"]
+@[provision "34_14_7/1", term "当該銀行持株会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の親金融機関等（法第五十二条の二十一の三第二項に規定する親金融機関等をいう。以下この条において同じ。）若しくは子金融機関等（同条第三項に規定する子金融機関等をいう。以下この条において同じ。）が行う取引" en "transactions conducted by a bank that is a subsidiary of the bank holding company, a bank agent whose principal bank is such a bank, or a parent financial institution, etc. (as defined in Article 52-21-3(2) of the Act) or subsidiary financial institution, etc. (as defined in paragraph 3 of that Article) of the bank holding company"]
 def «第三十四条の十四の七_当該銀行持株会社に係る取引» (w : «第三十四条の十四の七の事実»)
     («銀行持株会社» : Ref «民法».«人») : List (Ref «第五十二条の二十一の三の取引») :=
   (w.«この状況の人».filter (fun p =>
@@ -129,7 +132,7 @@ def «第三十四条の十四の七_当該銀行持株会社に係る取引» (
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 対象取引を適切な方法により特定するための体制を整備している（判断を要する事項）。 -/
-@[provision "34_14_7/1/1", term "対象取引を適切な方法により特定するための体制" context "銀行持株会社"
+@[provision "34_14_7/1/1", term "対象取引を適切な方法により特定するための体制"
     en "system for identifying covered transactions by appropriate methods (bank holding company)" status "open"]
 def «第三十四条の十四の七第一項第一号_特定のための体制» (w : «第三十四条の十四の七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
@@ -141,7 +144,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 
 /-- 第一項第一号: 対象取引を適切な方法により特定するための体制の整備。体制を整備し、当該銀行持株会社に係る対象
 取引のそれぞれをその体制の下で特定している。 -/
-@[provision "34_14_7/1/1"]
+@[provision "34_14_7/1/1", term "対象取引を適切な方法により特定するための体制の整備" en "establishment of a system for identifying covered transactions by appropriate methods"]
 def «第三十四条の十四の七第一項第一号の措置» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   «第三十四条の十四の七第一項第一号_特定のための体制» w «銀行持株会社» ∧
@@ -154,28 +157,28 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
   unfold «第三十四条の十四の七第一項第一号の措置»; infer_instance
 
 /-- 第一項第二号イ: 対象取引を行う部門と当該顧客との取引を行う部門を分離する方法（第十四条の十一の三の三と同じ。）。 -/
-@[provision "34_14_7/1/2/1"]
+@[provision "34_14_7/1/2/1", term "対象取引を行う部門と当該顧客との取引を行う部門を分離する方法" en "method of separating the division conducting covered transactions from the division conducting transactions with the customer"]
 def «第三十四条の十四の七第一項第二号イ_部門を分離する方法» (m : «第十四条の十一の三の三の保護の方法») : Prop :=
-  «第十四条の十一の三の三第一項第二号イ_部門を分離する方法» m
+  m = .«部門を分離する方法»
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号イ_部門を分離する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号イ_部門を分離する方法»; infer_instance
 
 /-- 第一項第二号ロ: 対象取引又は当該顧客との取引の条件又は方法を変更する方法。 -/
-@[provision "34_14_7/1/2/2"]
+@[provision "34_14_7/1/2/2", term "対象取引又は当該顧客との取引の条件又は方法を変更する方法" en "method of changing the terms or manner of the covered transaction or of the transaction with the customer"]
 def «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» (m : «第十四条の十一の三の三の保護の方法») :
     Prop :=
-  «第十四条の十一の三の三第一項第二号ロ_条件又は方法を変更する方法» m
+  m = .«取引の条件又は方法を変更する方法»
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法»; infer_instance
 
 /-- 第一項第二号ハ: 対象取引又は当該顧客との取引を中止する方法。 -/
-@[provision "34_14_7/1/2/3"]
+@[provision "34_14_7/1/2/3", term "対象取引又は当該顧客との取引を中止する方法" en "method of discontinuing the covered transaction or the transaction with the customer"]
 def «第三十四条の十四の七第一項第二号ハ_取引を中止する方法» (m : «第十四条の十一の三の三の保護の方法») : Prop :=
-  «第十四条の十一の三の三第一項第二号ハ_取引を中止する方法» m
+  m = .«取引を中止する方法»
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ハ_取引を中止する方法» m) := by
@@ -183,30 +186,18 @@ instance (m : «第十四条の十一の三の三の保護の方法») :
 
 /-- 第一項第二号ニ: 対象取引に伴い、当該顧客の利益が不当に害されるおそれがあることについて、当該顧客に適切に開示
 する方法。 -/
-@[provision "34_14_7/1/2/4"]
+@[provision "34_14_7/1/2/4", term "対象取引に伴い、当該顧客の利益が不当に害されるおそれがあることについて、当該顧客に適切に開示する方法" en "method of appropriately disclosing to the customer that the customer's interests risk being unjustly harmed by the covered transaction"]
 def «第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» (m : «第十四条の十一の三の三の保護の方法») :
     Prop :=
-  «第十四条の十一の三の三第一項第二号ニ_顧客に適切に開示する方法» m
+  m = .«顧客に適切に開示する方法»
 
 instance (m : «第十四条の十一の三の三の保護の方法») :
     Decidable («第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» m) := by
   unfold «第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法»; infer_instance
 
-/-- 第一項第二号: 次に掲げる方法その他の方法（イからニまでに掲げる方法又はその他の方法）。 -/
-@[provision "34_14_7/1/2"]
-def «第三十四条の十四の七第一項第二号の方法» (m : «第十四条の十一の三の三の保護の方法») : Prop :=
-  «第三十四条の十四の七第一項第二号イ_部門を分離する方法» m ∨
-  «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» m ∨
-  «第三十四条の十四の七第一項第二号ハ_取引を中止する方法» m ∨
-  «第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» m ∨
-  m = .«その他の方法»
-
-instance (m : «第十四条の十一の三の三の保護の方法») : Decidable («第三十四条の十四の七第一項第二号の方法» m) := by
-  unfold «第三十四条の十四の七第一項第二号の方法»; infer_instance
-
 /-- 第一項第二号: 当該顧客の保護を適正に確保するための体制を整備している（判断を要する事項）。 -/
-@[provision "34_14_7/1/2", term "顧客の保護を適正に確保するための体制" context "銀行持株会社"
-    en "system for properly ensuring the protection of customers (bank holding company)" status "open"]
+@[provision "34_14_7/1/2", term "当該顧客の保護を適正に確保するための体制"
+    en "system for properly ensuring the protection of the customers" status "open"]
 def «第三十四条の十四の七第一項第二号_保護のための体制» (w : «第三十四条の十四の七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の三の三_顧客の保護を適正に確保するための体制を整備している» «銀行持株会社» = true
@@ -217,20 +208,25 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 
 /-- 第一項第二号: 次に掲げる方法その他の方法により当該顧客の保護を適正に確保するための体制の整備。体制を整備し、
 当該銀行持株会社に係る対象取引のそれぞれについていずれかの方法を講じている。 -/
-@[provision "34_14_7/1/2"]
+@[provision "34_14_7/1/2", term "次に掲げる方法その他の方法により当該顧客の保護を適正に確保するための体制の整備" en "establishment of a system for properly ensuring the protection of the customers by the following methods or other methods"]
 def «第三十四条の十四の七第一項第二号の措置» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   «第三十四条の十四の七第一項第二号_保護のための体制» w «銀行持株会社» ∧
   ∀ t ∈ «第三十四条の十四の七_当該銀行持株会社に係る取引» w «銀行持株会社»,
     «第三十四条の十四の七_対象取引» w «銀行持株会社» t →
-      ∃ m ∈ w.«第三十四条の十四の七_講じた保護の方法» t, «第三十四条の十四の七第一項第二号の方法» m
+      ∃ m ∈ w.«第三十四条の十四の七_講じた保護の方法» t,
+        «第三十四条の十四の七第一項第二号イ_部門を分離する方法» m ∨
+        «第三十四条の十四の七第一項第二号ロ_条件又は方法を変更する方法» m ∨
+        «第三十四条の十四の七第一項第二号ハ_取引を中止する方法» m ∨
+        «第三十四条の十四の七第一項第二号ニ_顧客に適切に開示する方法» m ∨
+        m = .«その他の方法»
 
 instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».«人») :
     Decidable («第三十四条の十四の七第一項第二号の措置» w h) := by
   unfold «第三十四条の十四の七第一項第二号の措置»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる措置の実施の方針を策定している。 -/
-@[provision "34_14_7/1/3", term "前二号に掲げる措置の実施の方針を策定している" paraphrase "前二号に掲げる措置の実施の方針の策定" en "has formulated a policy for implementing the measures in the preceding two items"]
+@[provision "34_14_7/1/3", term "前二号に掲げる措置の実施の方針の策定" en "formulation of a policy for implementing the measures in the preceding two items"]
 def «第三十四条の十四の七_措置の実施の方針を策定している» (w : «第三十四条の十四の七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の三の三_措置の実施の方針を策定している» «銀行持株会社» = true
@@ -240,7 +236,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
   unfold «第三十四条の十四の七_措置の実施の方針を策定している»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる措置の実施の方針の概要を適切な方法により公表している（判断を要する事項）。 -/
-@[provision "34_14_7/1/3", term "概要の適切な方法による公表" context "銀行持株会社" en "publication of an outline of the policy by appropriate methods" status "open"]
+@[provision "34_14_7/1/3", term "その概要の適切な方法による公表" en "publication of an outline of the policy by appropriate methods" status "open"]
 def «第三十四条の十四の七第一項第三号_概要の適切な方法による公表» (w : «第三十四条の十四の七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の三の三_方針の概要を適切な方法により公表している» «銀行持株会社» = true
@@ -250,7 +246,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
   unfold «第三十四条の十四の七第一項第三号_概要の適切な方法による公表»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げる措置の実施の方針の策定及びその概要の適切な方法による公表。 -/
-@[provision "34_14_7/1/3"]
+@[provision "34_14_7/1/3", term "前二号に掲げる措置の実施の方針の策定及びその概要の適切な方法による公表" en "formulation of a policy for implementing the measures in the preceding two items and publication of its outline by appropriate methods"]
 def «第三十四条の十四の七第一項第三号の措置» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   «第三十四条の十四の七_措置の実施の方針を策定している» w «銀行持株会社» ∧
@@ -263,53 +259,32 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 /-! ## 第一項第四号 記録の保存 -/
 
 /-- 第一項第四号イ: 取引について、第一号の体制の下で実施した対象取引の特定に係る記録（作成したもの）。 -/
-@[provision "34_14_7/1/4/1"]
+@[provision "34_14_7/1/4/1", term "第一号の体制の下で実施した対象取引の特定に係る記録" en "records of the identification of covered transactions carried out under the system in item 1"]
 def «第三十四条の十四の七第一項第四号イ_特定に係る記録» (w : «第三十四条の十四の七の事実»)
     («取引» : Ref «第五十二条の二十一の三の取引») : List (Ref «第十四条の十一の三の三の記録») :=
   w.«第三十四条の十四の七_特定に係る記録» «取引»
 
-/-- 第一項第四号イ: 第一号の体制の下で実施した対象取引の特定に係る記録を保存している（特定した取引について記録が
-あり、第二項の期間保存している。）。 -/
-@[provision "34_14_7/1/4/1"]
-def «第三十四条の十四の七第一項第四号イ_特定に係る記録の保存» (w : «第三十四条の十四の七の事実»)
-    («取引» : Ref «第五十二条の二十一の三の取引») : Prop :=
-  w.«第三十四条の十四の七_第一号の体制の下で特定した» «取引» = true →
-    («第三十四条の十四の七第一項第四号イ_特定に係る記録» w «取引»).isEmpty = false ∧
-    ∀ r ∈ «第三十四条の十四の七第一項第四号イ_特定に係る記録» w «取引»,
-      «第十四条の十一の三の三_記録を五年間保存した» w.«to第十四条の十一の三の三の事実» r
-
-instance (w : «第三十四条の十四の七の事実») (t : Ref «第五十二条の二十一の三の取引») :
-    Decidable («第三十四条の十四の七第一項第四号イ_特定に係る記録の保存» w t) := by
-  unfold «第三十四条の十四の七第一項第四号イ_特定に係る記録の保存»; infer_instance
-
 /-- 第一項第四号ロ: 取引について、第二号の体制の下で実施した顧客の保護を適正に確保するための措置に係る記録
 （作成したもの）。 -/
-@[provision "34_14_7/1/4/2"]
+@[provision "34_14_7/1/4/2", term "第二号の体制の下で実施した顧客の保護を適正に確保するための措置に係る記録" en "records of the measures to properly ensure the protection of customers carried out under the system in item 2"]
 def «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録» (w : «第三十四条の十四の七の事実»)
     («取引» : Ref «第五十二条の二十一の三の取引») : List (Ref «第十四条の十一の三の三の記録») :=
   w.«第三十四条の十四の七_保護の措置に係る記録» «取引»
 
-/-- 第一項第四号ロ: 第二号の体制の下で実施した顧客の保護を適正に確保するための措置に係る記録を保存している（いずれ
-かの方法を講じた取引について記録があり、第二項の期間保存している。）。 -/
-@[provision "34_14_7/1/4/2"]
-def «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録の保存» (w : «第三十四条の十四の七の事実»)
-    («取引» : Ref «第五十二条の二十一の三の取引») : Prop :=
-  (w.«第三十四条の十四の七_講じた保護の方法» «取引»).isEmpty = false →
-    («第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録» w «取引»).isEmpty = false ∧
-    ∀ r ∈ «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録» w «取引»,
-      «第十四条の十一の三の三_記録を五年間保存した» w.«to第十四条の十一の三の三の事実» r
-
-instance (w : «第三十四条の十四の七の事実») (t : Ref «第五十二条の二十一の三の取引») :
-    Decidable («第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録の保存» w t) := by
-  unfold «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録の保存»; infer_instance
-
-/-- 第一項第四号: 次に掲げる記録の保存。当該銀行持株会社に係る各取引についてイ及びロの記録を保存している。 -/
-@[provision "34_14_7/1/4"]
+/-- 第一項第四号: 次に掲げる記録の保存。当該銀行持株会社に係る各取引について、特定を実施したときはイの記録があり、
+いずれかの方法を講じたときはロの記録があり、それぞれ第二項の期間保存している。 -/
+@[provision "34_14_7/1/4", term "次に掲げる記録の保存" en "retention of the following records"]
 def «第三十四条の十四の七第一項第四号の措置» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   ∀ t ∈ «第三十四条の十四の七_当該銀行持株会社に係る取引» w «銀行持株会社»,
-    «第三十四条の十四の七第一項第四号イ_特定に係る記録の保存» w t ∧
-    «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録の保存» w t
+    (w.«第三十四条の十四の七_第一号の体制の下で特定した» t = true →
+      («第三十四条の十四の七第一項第四号イ_特定に係る記録» w t).isEmpty = false ∧
+      ∀ r ∈ «第三十四条の十四の七第一項第四号イ_特定に係る記録» w t,
+        «第十四条の十一の三の三_記録を五年間保存した» w.«to第十四条の十一の三の三の事実» r) ∧
+    ((w.«第三十四条の十四の七_講じた保護の方法» t).isEmpty = false →
+      («第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録» w t).isEmpty = false ∧
+      ∀ r ∈ «第三十四条の十四の七第一項第四号ロ_保護の措置に係る記録» w t,
+        «第十四条の十一の三の三_記録を五年間保存した» w.«to第十四条の十一の三の三の事実» r)
 
 instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».«人») :
     Decidable («第三十四条の十四の七第一項第四号の措置» w h) := by
@@ -318,7 +293,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 /-! ## 第一項 措置義務 -/
 
 /-- 第一項: 次に掲げる措置（第一号から第四号まで）を講じている。当該銀行持株会社に係る対象取引について判断する。 -/
-@[provision "34_14_7/1", term "顧客の利益が不当に害されることのないよう必要な措置" context "銀行持株会社" paraphrase "顧客の利益が不当に害されることのないよう、次に掲げる措置" en "measures necessary to prevent customers' interests from being unjustly harmed", defines part «銀行法».«第五十二条の二十一の三の体制の整備その他必要な措置を講じている»]
+@[provision "34_14_7/1", term "次に掲げる措置を講じ" en "takes the following measures", defines part «銀行法».«第五十二条の二十一の三の体制の整備その他必要な措置を講じている»]
 def «第三十四条の十四の七第一項の措置を講じている» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   «第三十四条の十四の七第一項第一号の措置» w «銀行持株会社» ∧ «第三十四条の十四の七第一項第二号の措置» w «銀行持株会社» ∧
@@ -333,7 +308,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の子金融機関等が
 行う銀行関連業務に係る顧客の利益が不当に害されることのないよう、次に掲げる措置を講じなければならない。当該銀行
 持株会社が負い、特定の者に対して負うものではない、期限の定めのない継続的な義務。 -/
-@[provision "34_14_7/1"]
+@[provision "34_14_7/1", term "銀行持株会社は、当該銀行持株会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の親金融機関等（法第五十二条の二十一の三第二項に規定する親金融機関等をいう。以下この条において同じ。）若しくは子金融機関等（同条第三項に規定する子金融機関等をいう。以下この条において同じ。）が行う取引に伴い、当該銀行持株会社の子会社である銀行、当該銀行持株会社の子会社である銀行を所属銀行とする銀行代理業者又は当該銀行持株会社の子金融機関等が行う銀行関連業務に係る顧客の利益が不当に害されることのないよう、次に掲げる措置を講じなければならない" en "a bank holding company must take the following measures so that the interests of customers of bank-related business conducted by its subsidiary bank, a bank agent whose principal bank is such a bank, or its subsidiary financial institution, etc. are not unjustly harmed by transactions conducted by its subsidiary bank, such a bank agent, or its parent or subsidiary financial institution, etc."]
 def «第三十四条の十四の七第一項の措置義務» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二十一の三の銀行持株会社である» w.«to第五十二条の二十一の三の事実» «銀行持株会社» then
@@ -354,7 +329,7 @@ instance (w : «第三十四条の十四の七の事実») (h : Ref «民法».�
 /-! ## 第二項 保存義務 -/
 
 /-- 第二項: 取引について作成した前項第四号に規定する記録（イ及びロの記録）。 -/
-@[provision "34_14_7/2"]
+@[provision "34_14_7/2", term "前項第四号に規定する記録" en "records prescribed in item 4 of the preceding paragraph"]
 def «第三十四条の十四の七_取引に係る第四号の記録» (w : «第三十四条の十四の七の事実»)
     («取引» : Ref «第五十二条の二十一の三の取引») : List (Ref «第十四条の十一の三の三の記録») :=
   «第三十四条の十四の七第一項第四号イ_特定に係る記録» w «取引» ++
@@ -363,7 +338,7 @@ def «第三十四条の十四の七_取引に係る第四号の記録» (w : «
 /-- 第二項: 前項第四号に規定する記録は、その作成の日から五年間保存しなければならない。銀行持株会社が前項第四号の
 記録を作成したときに生ずる、当該銀行持株会社が負う期限の定めのない保存の義務（特定の者に対して負うものでは
 ない。）。 -/
-@[provision "34_14_7/2", term "顧客の利益の保護に係る記録の保存" context "銀行持株会社" paraphrase "その作成の日から五年間保存しなければならない" en "retention of records on the protection of customers' interests"]
+@[provision "34_14_7/2", term "前項第四号に規定する記録は、その作成の日から五年間保存しなければならない" en "the records prescribed in item 4 of the preceding paragraph must be retained for five years from the date of their creation"]
 def «第三十四条の十四の七第二項の保存義務» (w : «第三十四条の十四の七の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二十一の三の銀行持株会社である» w.«to第五十二条の二十一の三の事実» «銀行持株会社» ∧

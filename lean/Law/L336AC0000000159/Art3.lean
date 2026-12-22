@@ -90,9 +90,10 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 structure «割賦販売業者の事実» where
   /-- その者が割賦販売を業とするか。 -/
   «割賦販売を業とする» : Ref «民法».«人» → Bool
+attribute [provision "3/1", term "割賦販売を業とする" en "engages in installment sales as a business"] «割賦販売法».«割賦販売業者の事実».«割賦販売を業とする»
 
 /-- 第一項: 割賦販売を業とする者（以下「割賦販売業者」という。）。 -/
-@[provision "3/1", term "割賦販売業者" en "installment seller"]
+@[provision "3/1", term "割賦販売を業とする者（以下「割賦販売業者」という" en "a person who engages in installment sales as a business (hereinafter \"installment seller\")"]
 def «割賦販売業者» (w : «割賦販売業者の事実») («割賦販売業者» : Ref «民法».«人») : Prop :=
   w.«割賦販売を業とする» «割賦販売業者» = true
 
@@ -101,7 +102,7 @@ instance (w : «割賦販売業者の事実») (p : Ref «民法».«人») : De
 
 /-- 第一項第一号・第二号: 割賦販売の契約（締結しようとするものを含む。第二条の取引）の価格に関する
 事実（取引ごと）。 -/
-@[provision "3/1/1", situation]
+@[provision "3/1", situation]
 structure «割賦販売の価格の事実» extends «取引の事実» where
   /-- 第一項第一号: 商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格（役務
   にあつては、役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格）（円）。 -/
@@ -109,11 +110,11 @@ structure «割賦販売の価格の事実» extends «取引の事実» where
   /-- 第一項第二号: 割賦販売の方法により商品若しくは権利を販売し、又は役務を提供する場合の価格
   （円）。 -/
   «割賦販売の方法により販売し又は提供する場合の価格» : Ref «取引» → Nat
-attribute [provision "3/1/1", term "商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格" en "price when the full price is received at the same time as delivery of the goods or transfer of the right"] «割賦販売法».«割賦販売の価格の事実».«代金の全額を同時に受領する場合の価格»
-attribute [provision "3/1/2", term "割賦販売の方法により商品若しくは権利を販売し、又は役務を提供する場合の価格" paraphrase "割賦販売の方法により商品又は権利を販売する場合の価格" en "price when selling goods or rights or providing services by the installment sale method"] «割賦販売法».«割賦販売の価格の事実».«割賦販売の方法により販売し又は提供する場合の価格»
+attribute [provision "3/1/1", term "商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格" "役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格" en "price when the full price is received at the same time as delivery of the goods or transfer of the right, or the full consideration at the same time as conclusion of the contract to provide the services"] «割賦販売法».«割賦販売の価格の事実».«代金の全額を同時に受領する場合の価格»
+attribute [provision "3/1/2", term "割賦販売の方法により商品又は権利を販売する場合の価格" "割賦販売の方法により役務を提供する場合の価格" en "price when selling goods or rights, or providing services, by the installment sale method"] «割賦販売法».«割賦販売の価格の事実».«割賦販売の方法により販売し又は提供する場合の価格»
 
-/-- 取引の目的物が役務である。 -/
-@[provision "3/1/1"]
+/-- 第一項第一号・第二号: 取引の目的物が（商品若しくは権利でなく）役務である。 -/
+@[provision "3/1/1", term "役務" en "services"]
 def «割賦販売の目的物が役務である» (w : «取引の事実») (t : Ref «取引») : Prop :=
   match w.«取引の目的物» t with
   | .«役務» _ => True
@@ -157,7 +158,7 @@ namespace «第三条»
 /-! ## 各号の事項の表示（他の人を含まない記録） -/
 
 /-- 第一項各号の事項を示した（第四項では広告に表示した）か。 -/
-@[provision "3/1"]
+@[provision "3/1", term "次の事項" en "the following matters (a record of which were shown)"]
 structure «第一項各号の事項の表示» where
   /-- 第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格を示したか。 -/
   «現金販売価格又は現金提供価格を示した» : Bool
@@ -171,13 +172,14 @@ structure «第一項各号の事項の表示» where
   /-- 第五号: 商品の引渡時期を示したか。 -/
   «商品の引渡時期を示した» : Bool
   deriving Repr, DecidableEq
-attribute [provision "3/1/1", term "商品若しくは権利の現金販売価格又は役務の現金提供価格を示した" paraphrase "商品若しくは権利の現金販売価格" en "has shown the cash sale price of the goods or rights or the cash provision price of the services"] «割賦販売法».«第三条».«第一項各号の事項の表示».«現金販売価格又は現金提供価格を示した»
-attribute [provision "3/1/2", term "商品若しくは権利の割賦販売価格又は役務の割賦提供価格を示した" paraphrase "商品若しくは権利の割賦販売価格" en "has shown the installment sale price of the goods or rights or the installment provision price of the services"] «割賦販売法».«第三条».«第一項各号の事項の表示».«割賦販売価格又は割賦提供価格を示した»
-attribute [provision "3/1/3", term "割賦販売に係る代金又は対価の支払の期間及び回数を示した" paraphrase "割賦販売に係る商品若しくは権利の代金又は役務の対価の支払（その支払に充てるための預金の預入れを含む。" en "has shown the period and number of payments of the price or consideration for the installment sale"] «割賦販売法».«第三条».«第一項各号の事項の表示».«割賦販売に係る支払の期間及び回数を示した»
-attribute [provision "3/1/5", term "商品の引渡時期を示した" paraphrase "商品の引渡時期" en "has shown the time of delivery of the goods"] «割賦販売法».«第三条».«第一項各号の事項の表示».«商品の引渡時期を示した»
+attribute [provision "3/1/1", term "商品若しくは権利の現金販売価格（商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格をいう。以下同じ。）又は役務の現金提供価格（役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格をいう。以下同じ。）" en "the cash sale price of goods or rights (the price when the full price is received at the same time as delivery of the goods or transfer of the right; the same applies hereinafter) or the cash provision price of services (the price when the full consideration is received at the same time as conclusion of the contract to provide the services; the same applies hereinafter)"] «割賦販売法».«第三条».«第一項各号の事項の表示».«現金販売価格又は現金提供価格を示した»
+attribute [provision "3/1/2", term "商品若しくは権利の割賦販売価格（割賦販売の方法により商品又は権利を販売する場合の価格をいう。以下同じ。）又は役務の割賦提供価格（割賦販売の方法により役務を提供する場合の価格をいう。以下同じ。）" en "the installment sale price of goods or rights (the price when selling goods or rights by the installment sale method; the same applies hereinafter) or the installment provision price of services (the price when providing services by the installment sale method; the same applies hereinafter)"] «割賦販売法».«第三条».«第一項各号の事項の表示».«割賦販売価格又は割賦提供価格を示した»
+attribute [provision "3/1/3", term "割賦販売に係る商品若しくは権利の代金又は役務の対価の支払（その支払に充てるための預金の預入れを含む。次項を除き、以下同じ。）の期間及び回数" en "the period and number of payments (including deposits made to fund the payments; the same applies hereinafter except in the next paragraph) of the price of goods or rights or the consideration for services under the installment sale"] «割賦販売法».«第三条».«第一項各号の事項の表示».«割賦販売に係る支払の期間及び回数を示した»
+attribute [provision "3/1/5", term "商品の引渡時期" en "the time of delivery of the goods"] «割賦販売法».«第三条».«第一項各号の事項の表示».«商品の引渡時期を示した»
+attribute [provision "3/1/4", term "経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率" en "rate of installment sale fees calculated by the method specified by ordinance"] «割賦販売法».«第三条».«第一項各号の事項の表示».«割賦販売の手数料の料率を示した»
 
 /-- 第二項各号の事項を記載（第四項では表示）したか。 -/
-@[provision "3/2"]
+@[provision "3/2", term "次の事項" en "the following matters (a record of which were stated)"]
 structure «第二項各号の事項の表示» where
   /-- 第一号: 割賦販売に係る代金又は対価の支払の期間及び回数を記載したか。 -/
   «割賦販売に係る支払の期間及び回数を記載した» : Bool
@@ -186,10 +188,12 @@ structure «第二項各号の事項の表示» where
   /-- 第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項を記載したか。 -/
   «第二項第三号の省令で定める事項を記載した» : Bool
   deriving Repr, DecidableEq
-attribute [provision "3/2/1", term "割賦販売に係る代金又は対価の支払の期間及び回数を記載した" paraphrase "割賦販売に係る商品若しくは権利の代金又は役務の対価の支払の期間及び回数" en "has stated the period and number of payments of the price or consideration for the installment sale"] «割賦販売法».«第三条».«第二項各号の事項の表示».«割賦販売に係る支払の期間及び回数を記載した»
+attribute [provision "3/2/1", term "割賦販売に係る商品若しくは権利の代金又は役務の対価の支払の期間及び回数" en "the period and number of payments of the price of goods or rights or the consideration for services under the installment sale"] «割賦販売法».«第三条».«第二項各号の事項の表示».«割賦販売に係る支払の期間及び回数を記載した»
+attribute [provision "3/2/2", term "経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率" en "rate of installment sale fees calculated by the method specified by ordinance (card)"] «割賦販売法».«第三条».«第二項各号の事項の表示».«割賦販売の手数料の料率を記載した»
+attribute [provision "3/2/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "matters specified by ordinance (Article 3(2)(iii))"] «割賦販売法».«第三条».«第二項各号の事項の表示».«第二項第三号の省令で定める事項を記載した»
 
 /-- 第三項各号の事項を記載（第四項では表示）したか。 -/
-@[provision "3/3"]
+@[provision "3/3", term "次の事項" en "the following matters (a record of which were stated)"]
 structure «第三項各号の事項の表示» where
   /-- 第一号: 利用者が弁済をすべき時期及び当該時期ごとの弁済金の額の算定方法を記載したか。 -/
   «弁済をすべき時期及び弁済金の額の算定方法を記載した» : Bool
@@ -198,7 +202,9 @@ structure «第三項各号の事項の表示» where
   /-- 第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項を記載したか。 -/
   «第三項第三号の省令で定める事項を記載した» : Bool
   deriving Repr, DecidableEq
-attribute [provision "3/3/1", term "弁済をすべき時期及び弁済金の額の算定方法を記載した" paraphrase "利用者が弁済をすべき時期及び当該時期ごとの弁済金の額の算定方法" en "has stated the times at which the user is to make payments and the method of calculating each payment"] «割賦販売法».«第三条».«第三項各号の事項の表示».«弁済をすべき時期及び弁済金の額の算定方法を記載した»
+attribute [provision "3/3/1", term "利用者が弁済をすべき時期及び当該時期ごとの弁済金の額の算定方法" en "the times at which the user is to make payments and the method of calculating the amount of each payment"] «割賦販売法».«第三条».«第三項各号の事項の表示».«弁済をすべき時期及び弁済金の額の算定方法を記載した»
+attribute [provision "3/3/2", term "経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率" en "rate of installment sale fees calculated by the method specified by ordinance (card)"] «割賦販売法».«第三条».«第三項各号の事項の表示».«割賦販売の手数料の料率を記載した»
+attribute [provision "3/3/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "matters specified by ordinance (Article 3(3)(iii))"] «割賦販売法».«第三条».«第三項各号の事項の表示».«第三項第三号の省令で定める事項を記載した»
 
 /-! ## 事実 -/
 
@@ -225,14 +231,22 @@ structure «第三条の事実» extends «割賦販売業者の事実», «前�
   «表示した第三条第三項各号の事項» : Ref «第二十九条の二の広告» → «第三項各号の事項の表示»
   /-- 第四項: その広告に経済産業省令・内閣府令で定めるところにより表示したか（委任事項）。 -/
   «第三条第四項の省令で定めるところにより表示した» : Ref «第二十九条の二の広告» → Bool
-attribute [provision "3/1", term "相手方に事項を示した日" paraphrase "次の事項を示さなければならない" en "date on which the matters were shown to the other party"] «割賦販売法».«第三条».«第三条の事実».«第三条第一項の事項を相手方に示した日»
+attribute [provision "3/1", term "次の事項を示さ" en "show the following matters (the matters shown to the other party)"] «割賦販売法».«第三条».«第三条の事実».«相手方に示した第三条第一項各号の事項»
+attribute [provision "3/1", term "示さ" en "show (the date on which the matters were shown)"] «割賦販売法».«第三条».«第三条の事実».«第三条第一項の事項を相手方に示した日»
+attribute [provision "3/2", term "次の事項を記載した" en "stating the following matters (the matters stated in the document)"] «割賦販売法».«第三条».«第三条の事実».«記載した第三条第二項各号の事項»
+attribute [provision "3/3", term "次の事項を記載した" en "stating the following matters (the matters stated in the document)"] «割賦販売法».«第三条».«第三条の事実».«記載した第三条第三項各号の事項»
+attribute [provision "3/4", term "第一項各号" en "the matters listed in the items of paragraph (1) (as displayed in the advertisement)"] «割賦販売法».«第三条».«第三条の事実».«表示した第三条第一項各号の事項»
+attribute [provision "3/4", term "第二項各号" en "the matters listed in the items of paragraph (2) (as displayed in the advertisement)"] «割賦販売法».«第三条».«第三条の事実».«表示した第三条第二項各号の事項»
+attribute [provision "3/4", term "前項各号" en "the matters listed in the items of the preceding paragraph (as displayed in the advertisement)"] «割賦販売法».«第三条».«第三条の事実».«表示した第三条第三項各号の事項»
+attribute [provision "3/1", term "経済産業省令・内閣府令で定めるところ" en "showed in the manner specified by ordinance"] «割賦販売法».«第三条».«第三条の事実».«第三条第一項の省令で定めるところにより相手方に示した»
+attribute [provision "3/4", term "経済産業省令・内閣府令で定めるところ" en "displayed in the manner specified by ordinance"] «割賦販売法».«第三条».«第三条の事実».«第三条第四項の省令で定めるところにより表示した»
 
 /-! ## 割賦販売の方法 -/
 
 /-- 第一項・第二項: カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、
 又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものである（取引において
 利用したカード等の交付又は付与を販売業者等がし、購入者等がその交付又は付与について利用者である。）。 -/
-@[provision "3/1"]
+@[provision "3/1", term "カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するもの" en "one in which a card or the like is issued or granted to a user and goods or rights are sold or services are provided to that user upon presentation or notification of the card, or in exchange for it"]
 def «カード等の提示等により利用者に販売するもの» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «第一項の利用者が主体の交付したカード等を利用する» w (w.«販売業者等» t) t
 
@@ -243,7 +257,7 @@ instance (w : «取引の事実») (t : Ref «取引») :
 /-- 第一項: 前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、その
 カード等の提示等により当該利用者に販売し又は役務を提供するものを除く。）の方法により、指定商品
 若しくは指定権利を販売し又は指定役務を提供する（指定商品等であることは同号が含む。）。 -/
-@[provision "3/1"]
+@[provision "3/1", term "前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものを除く。）の方法により" en "by the method of installment sale under Article 2(1)(i) (excluding one by card)"]
 def «第一項の方法による» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «割賦販売法».«第一項第一号» w t ∧ ¬ «カード等の提示等により利用者に販売するもの» w t
 
@@ -252,7 +266,7 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («第一項
 
 /-- 第二項: 前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、その
 カード等の提示等により当該利用者に販売し又は役務を提供するものに限る。）の方法による。 -/
-@[provision "3/2"]
+@[provision "3/2", term "前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものに限る。）の方法により" en "by the method of installment sale under Article 2(1)(i) (limited to one by card)"]
 def «第二項の方法による» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «割賦販売法».«第一項第一号» w t ∧ «カード等の提示等により利用者に販売するもの» w t
 
@@ -260,7 +274,7 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («第二項
   unfold «第二項の方法による»; infer_instance
 
 /-- 第三項: 前条第一項第二号に規定する割賦販売の方法による。 -/
-@[provision "3/3"]
+@[provision "3/3", term "前条第一項第二号に規定する割賦販売の方法により" en "by the method of installment sale under Article 2(1)(ii)"]
 def «第三項の方法による» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «割賦販売法».«第一項第二号» w t
 
@@ -268,31 +282,6 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («第三項
   unfold «第三項の方法による»; infer_instance
 
 /-! ## 第一項各号の事項 -/
-
-/-- 第一項第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格。 -/
-@[provision "3/1/1"]
-def «第一項第一号» (x : «第一項各号の事項の表示») : Prop :=
-  x.«現金販売価格又は現金提供価格を示した» = true
-
-instance (x : «第一項各号の事項の表示») : Decidable («第一項第一号» x) := by
-  unfold «第一項第一号»; infer_instance
-
-/-- 第一項第二号: 商品若しくは権利の割賦販売価格又は役務の割賦提供価格。 -/
-@[provision "3/1/2"]
-def «第一項第二号» (x : «第一項各号の事項の表示») : Prop :=
-  x.«割賦販売価格又は割賦提供価格を示した» = true
-
-instance (x : «第一項各号の事項の表示») : Decidable («第一項第二号» x) := by
-  unfold «第一項第二号»; infer_instance
-
-/-- 第一項第三号: 割賦販売に係る商品若しくは権利の代金又は役務の対価の支払（その支払に充てる
-ための預金の預入れを含む。）の期間及び回数。 -/
-@[provision "3/1/3"]
-def «第一項第三号» (x : «第一項各号の事項の表示») : Prop :=
-  x.«割賦販売に係る支払の期間及び回数を示した» = true
-
-instance (x : «第一項各号の事項の表示») : Decidable («第一項第三号» x) := by
-  unfold «第一項第三号»; infer_instance
 
 /-- 第一項第四号: 経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率を示した
 （算定の方法は割賦販売法施行規則が定める。）。 -/
@@ -307,7 +296,7 @@ instance (x : «第一項各号の事項の表示») : Decidable («第一項第
 
 /-- 第一項第四号: 第十一条に規定する前払式割賦販売以外の割賦販売の場合には、経済産業省令・内閣府令
 で定める方法により算定した割賦販売の手数料の料率。取引 `t` について。 -/
-@[provision "3/1/4"]
+@[provision "3/1/4", term "第十一条に規定する前払式割賦販売以外の割賦販売の場合には、経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率" en "in the case of an installment sale other than a prepaid installment sale under Article 11, the rate of installment sale fees calculated by the method specified by ordinance"]
 def «第一項第四号» (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «第一項各号の事項の表示») :
     Prop :=
   ¬ «前払式割賦販売» w t → «第一項第四号の料率を示した» x
@@ -317,7 +306,7 @@ instance (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «�
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項第五号: 第十一条に規定する前払式割賦販売の場合には、商品の引渡時期。取引 `t` について。 -/
-@[provision "3/1/5"]
+@[provision "3/1/5", term "第十一条に規定する前払式割賦販売の場合には、商品の引渡時期" en "in the case of a prepaid installment sale under Article 11, the time of delivery of the goods"]
 def «第一項第五号» (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «第一項各号の事項の表示») :
     Prop :=
   «前払式割賦販売» w t → x.«商品の引渡時期を示した» = true
@@ -328,10 +317,11 @@ instance (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «�
 
 /-- 第一項: 取引 `t` について、次の事項（第一号から第五号まで。第四号・第五号は該当する場合に
 限る。）をすべて示した（表示した）。 -/
-@[provision "3/1"]
+@[provision "3/1", term "当該指定商品、当該指定権利又は当該指定役務に関する次の事項を示さ" en "showing the following matters concerning the designated goods, designated rights or designated services"]
 def «第一項各号の事項» (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «第一項各号の事項の表示») :
     Prop :=
-  «第一項第一号» x ∧ «第一項第二号» x ∧ «第一項第三号» x ∧ «第一項第四号» w t x ∧
+  x.«現金販売価格又は現金提供価格を示した» = true ∧ x.«割賦販売価格又は割賦提供価格を示した» = true ∧
+  x.«割賦販売に係る支払の期間及び回数を示した» = true ∧ «第一項第四号» w t x ∧
   «第一項第五号» w t x
 
 instance (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «第一項各号の事項の表示») :
@@ -341,7 +331,7 @@ instance (w : «前払式割賦販売の事実») (t : Ref «取引») (x : «�
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（相手方に示す）。 -/
-@[provision "3/1", term "経済産業省令・内閣府令で定めるところ" context "第三条第一項" en "manner of showing installment sale terms" status "delegated"]
+@[provision "3/1", term "経済産業省令・内閣府令で定めるところ" en "manner of showing installment sale terms" status "delegated"]
 def «第一項の省令で定めるところによる» (w : «第三条の事実») (t : Ref «取引») : Prop :=
   w.«第三条第一項の省令で定めるところにより相手方に示した» t = true
 
@@ -352,7 +342,7 @@ instance (w : «第三条の事実») (t : Ref «取引») : Decidable («第一
 により、指定商品若しくは指定権利を販売しようとするとき又は指定役務を提供しようとするとき（取引 `t`
 の販売業者等が割賦販売業者であり、購入者等が相手方である。第八条の適用除外に当たる割賦販売を
 除く。）。 -/
-@[provision "3/1"]
+@[provision "3/1", term "割賦販売を業とする者（以下「割賦販売業者」という。）は、前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものを除く。）の方法により、指定商品若しくは指定権利を販売しようとするとき又は指定役務を提供しようとするときは" en "where an installment seller intends to sell designated goods or designated rights or to provide designated services by the method of installment sale under Article 2(1)(i) (excluding one by card)"]
 def «第一項の販売しようとするとき» (w : «第三条の事実») («割賦販売業者» «相手方» : Ref «民法».«人»)
     (t : Ref «取引») : Prop :=
   w.«販売業者等» t = «割賦販売業者» ∧ w.«購入者等» t = «相手方» ∧
@@ -369,7 +359,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (t : Ref «
 その相手方に対して、経済産業省令・内閣府令で定めるところにより、当該指定商品、当該指定権利又は
 当該指定役務に関する次の事項を示さなければならない。割賦販売業者が相手方に対して負い、契約を締結
 するまでに示す。 -/
-@[provision "3/1", term "割賦販売条件の表示" paraphrase "当該指定商品、当該指定権利又は当該指定役務に関する次の事項を示さなければならない" en "duty to show installment sale terms"]
+@[provision "3/1", term "割賦販売を業とする者（以下「割賦販売業者」という。）は、前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものを除く。）の方法により、指定商品若しくは指定権利を販売しようとするとき又は指定役務を提供しようとするときは、その相手方に対して、経済産業省令・内閣府令で定めるところにより、当該指定商品、当該指定権利又は当該指定役務に関する次の事項を示さなければならない" en "where an installment seller intends to sell designated goods or rights or provide designated services by installment sale (excluding by card), it shall show the other party the following matters in the manner specified by ordinance"]
 def «第一項の義務» (w : «第三条の事実») («割賦販売業者» «相手方» : Ref «民法».«人»)
     (t : Ref «取引») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の販売しようとするとき» w «割賦販売業者» «相手方» t then
@@ -395,7 +385,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (t : Ref «
 
 /-- 第二項・第三項: 割賦販売業者が、そのカード等を利用者に交付し又は付与する（交付又は付与をした者が
 割賦販売業者であり、利用者がその交付又は付与について第二条第一項の利用者である。）。 -/
-@[provision "3/2"]
+@[provision "3/2", term "カード等を利用者に交付し又は付与する" en "issuing or granting a card or the like to a user"]
 def «割賦販売業者がカード等を利用者に交付する» (w : «第三条の事実»)
     («割賦販売業者» «利用者» : Ref «民法».«人») (k : Ref «カード等の交付又は付与») : Prop :=
   w.«交付し又は付与した者» k = «割賦販売業者» ∧
@@ -411,7 +401,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «
 /-- 第二項: そのカード等の提示等によつて行う販売条件のいずれかが、第二条第一項第一号に規定する
 割賦販売（カード等によるものに限る。）の方法により販売し又は提供するものである（第八条の適用除外に
 当たる割賦販売を除く。）。 -/
-@[provision "3/2"]
+@[provision "3/2", term "前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものに限る。）の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため" en "by the method of installment sale under Article 2(1)(i) (limited to one by card), in order to sell designated goods or rights or to provide designated services"]
 def «第二項の方法によるもの» (w : «第三条の事実») (k : Ref «カード等の交付又は付与») : Prop :=
   ∃ t ∈ w.«カード等の提示等によつて行う販売条件» k,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第二項の方法による» w.«to取引の事実» t
@@ -419,15 +409,6 @@ def «第二項の方法によるもの» (w : «第三条の事実») (k : Ref 
 instance (w : «第三条の事実») (k : Ref «カード等の交付又は付与») :
     Decidable («第二項の方法によるもの» w k) := by
   unfold «第二項の方法によるもの»; infer_instance
-
-/-- 第二項第一号: 割賦販売に係る商品若しくは権利の代金又は役務の対価の支払の期間及び回数（預金の
-預入れを含まない。）。 -/
-@[provision "3/2/1"]
-def «第二項第一号» (x : «第二項各号の事項の表示») : Prop :=
-  x.«割賦販売に係る支払の期間及び回数を記載した» = true
-
-instance (x : «第二項各号の事項の表示») : Decidable («第二項第一号» x) := by
-  unfold «第二項第一号»; infer_instance
 
 /-- 第二項第二号: 経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率。 -/
 @[provision "3/2/2", term "経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率"
@@ -440,7 +421,7 @@ instance (x : «第二項各号の事項の表示») : Decidable («第二項第
   unfold «第二項第二号»; infer_instance
 
 /-- 第二項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "3/2/3", term "経済産業省令・内閣府令で定める事項" context "第三条第二項第三号" en "matters specified by ordinance (Article 3(2)(iii))" status "delegated"]
+@[provision "3/2/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "matters specified by ordinance (Article 3(2)(iii))" status "delegated"]
 def «第二項第三号» (x : «第二項各号の事項の表示») : Prop :=
   x.«第二項第三号の省令で定める事項を記載した» = true
 
@@ -448,15 +429,15 @@ instance (x : «第二項各号の事項の表示») : Decidable («第二項第
   unfold «第二項第三号»; infer_instance
 
 /-- 第二項: 次の事項（第一号から第三号まで）のすべてを記載（表示）した。 -/
-@[provision "3/2"]
+@[provision "3/2", term "当該割賦販売をする場合における商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した" en "stating the following matters concerning the conditions of sale of goods or rights or of provision of services under the installment sale"]
 def «第二項各号の事項» (x : «第二項各号の事項の表示») : Prop :=
-  «第二項第一号» x ∧ «第二項第二号» x ∧ «第二項第三号» x
+  x.«割賦販売に係る支払の期間及び回数を記載した» = true ∧ «第二項第二号» x ∧ «第二項第三号» x
 
 instance (x : «第二項各号の事項の表示») : Decidable («第二項各号の事項» x) := by
   unfold «第二項各号の事項»; infer_instance
 
 /-- 第二項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "3/2", term "経済産業省令・内閣府令で定めるところ" context "第三条第二項" en "manner specified by ordinance (Article 3(2))" status "delegated"]
+@[provision "3/2", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Article 3(2))" status "delegated"]
 def «第二項の省令で定めるところによる» (w : «第二十九条の二の書面の事実») (s : Ref «第二十九条の二の書面») :
     Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
@@ -468,7 +449,7 @@ instance (w : «第二十九条の二の書面の事実») (s : Ref «第二十�
 /-- 第二項: 割賦販売業者が、前条第一項第一号に規定する割賦販売（カード等によるものに限る。）の
 方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に
 交付し又は付与するとき。 -/
-@[provision "3/2"]
+@[provision "3/2", term "割賦販売業者は、前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものに限る。）の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するときは" en "where an installment seller issues or grants a card to a user in order to sell designated goods or rights or provide designated services by installment sale under Article 2(1)(i) by card"]
 def «第二項のカード等を交付するとき» (w : «第三条の事実»)
     («割賦販売業者» «利用者» : Ref «民法».«人») (k : Ref «カード等の交付又は付与») : Prop :=
   «割賦販売業者がカード等を利用者に交付する» w «割賦販売業者» «利用者» k ∧
@@ -483,7 +464,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «
 交付し又は付与するときは、経済産業省令・内閣府令で定めるところにより、当該割賦販売をする場合に
 おける商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した書面を当該利用者に
 交付しなければならない。割賦販売業者が利用者に対して負い、交付又は付与の日までに交付する。 -/
-@[provision "3/2", term "割賦販売条件の書面の交付義務" context "カード等の交付時" paraphrase "次の事項を記載した書面を当該利用者に交付しなければならない" en "duty to deliver document of installment sale terms on issuing a card"]
+@[provision "3/2", term "割賦販売業者は、前条第一項第一号に規定する割賦販売（カード等を利用者に交付し又は付与し、そのカード等の提示若しくは通知を受けて、又はそれと引換えに当該利用者に商品若しくは権利を販売し、又は役務を提供するものに限る。）の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するときは、経済産業省令・内閣府令で定めるところにより、当該割賦販売をする場合における商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した書面を当該利用者に交付しなければならない" en "where an installment seller issues or grants a card for installment sale under Article 2(1)(i), it shall deliver to the user a document stating the following matters in the manner specified by ordinance"]
 def «第二項の義務» (w : «第三条の事実») («割賦販売業者» «利用者» : Ref «民法».«人»)
     (k : Ref «カード等の交付又は付与») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第二項のカード等を交付するとき» w «割賦販売業者» «利用者» k then
@@ -491,25 +472,17 @@ def «第二項の義務» (w : «第三条の事実») («割賦販売業者» 
            deadline := .onOrBefore (w.«交付又は付与の日» k) }
   else none
 
-/-- 第二項の書面 `s` が、期限 `d` までに、省令で定めるところにより、各号の事項を記載して交付された。 -/
-@[provision "3/2"]
-def «第二項の書面を交付した» (w : «第三条の事実») (d : Deadline) (s : Ref «第二十九条の二の書面») :
-    Prop :=
-  d.metBy (w.«書面を交付した日» s) false = true ∧
-  «第二項各号の事項» (w.«記載した第三条第二項各号の事項» s) ∧
-  «第二項の省令で定めるところによる» w.«to第二十九条の二の書面の事実» s
-
-instance (w : «第三条の事実») (d : Deadline) (s : Ref «第二十九条の二の書面») :
-    Decidable («第二項の書面を交付した» w d s) := by
-  unfold «第二項の書面を交付した»; infer_instance
-
 /-- 第二項の義務が生じているときは、期限までに、省令で定めるところにより、各号の事項を記載した
-書面を利用者に交付した。 -/
+書面を利用者に交付した（交付又は付与に際して交付した書面のいずれかが、期限までに交付され、各号の事項を
+記載し、省令で定めるところにより交付したものである。）。 -/
 @[provision "3/2"]
 def «第二項の義務を満たす» (w : «第三条の事実») («割賦販売業者» «利用者» : Ref «民法».«人»)
     (k : Ref «カード等の交付又は付与») : Prop :=
   ∀ d ∈ («第二項の義務» w «割賦販売業者» «利用者» k).toList,
-    ∃ s ∈ w.«カード等の交付又は付与に際して交付した書面» k, «第二項の書面を交付した» w d.deadline s
+    ∃ s ∈ w.«カード等の交付又は付与に際して交付した書面» k,
+      d.deadline.metBy (w.«書面を交付した日» s) false = true ∧
+      «第二項各号の事項» (w.«記載した第三条第二項各号の事項» s) ∧
+      «第二項の省令で定めるところによる» w.«to第二十九条の二の書面の事実» s
 
 instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «カード等の交付又は付与») :
     Decidable («第二項の義務を満たす» w p q k) := by
@@ -518,8 +491,8 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «
 /-! ## 第三項 -/
 
 /-- 第三項: そのカード等の提示等によつて行う販売条件のいずれかが、前条第一項第二号に規定する割賦
-販売の方法により販売し又は提供するものである（第八条の適用除外に当たる割賦販売を除く。）。 -/
-@[provision "3/3"]
+販売の方法により販売し又は提供するものである（第八条の適用除外に販売の方法により販売し又は提供するものである（第八条の適用除外に当たる割賦販売を除く。）。 -/
+@[provision "3/3", term "前条第一項第二号に規定する割賦販売の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため" en "by the method of installment sale under Article 2(1)(ii), in order to sell designated goods or rights or to provide designated services"]
 def «第三項の方法によるもの» (w : «第三条の事実») (k : Ref «カード等の交付又は付与») : Prop :=
   ∃ t ∈ w.«カード等の提示等によつて行う販売条件» k,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第三項の方法による» w.«to取引の事実» t
@@ -527,14 +500,6 @@ def «第三項の方法によるもの» (w : «第三条の事実») (k : Ref 
 instance (w : «第三条の事実») (k : Ref «カード等の交付又は付与») :
     Decidable («第三項の方法によるもの» w k) := by
   unfold «第三項の方法によるもの»; infer_instance
-
-/-- 第三項第一号: 利用者が弁済をすべき時期及び当該時期ごとの弁済金の額の算定方法。 -/
-@[provision "3/3/1"]
-def «第三項第一号» (x : «第三項各号の事項の表示») : Prop :=
-  x.«弁済をすべき時期及び弁済金の額の算定方法を記載した» = true
-
-instance (x : «第三項各号の事項の表示») : Decidable («第三項第一号» x) := by
-  unfold «第三項第一号»; infer_instance
 
 /-- 第三項第二号: 経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率。 -/
 @[provision "3/3/2", term "経済産業省令・内閣府令で定める方法により算定した割賦販売の手数料の料率"
@@ -547,7 +512,7 @@ instance (x : «第三項各号の事項の表示») : Decidable («第三項第
   unfold «第三項第二号»; infer_instance
 
 /-- 第三項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "3/3/3", term "経済産業省令・内閣府令で定める事項" context "第三条第三項第三号" en "matters specified by ordinance (Article 3(3)(iii))" status "delegated"]
+@[provision "3/3/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "matters specified by ordinance (Article 3(3)(iii))" status "delegated"]
 def «第三項第三号» (x : «第三項各号の事項の表示») : Prop :=
   x.«第三項第三号の省令で定める事項を記載した» = true
 
@@ -555,15 +520,15 @@ instance (x : «第三項各号の事項の表示») : Decidable («第三項第
   unfold «第三項第三号»; infer_instance
 
 /-- 第三項: 次の事項（第一号から第三号まで）のすべてを記載（表示）した。 -/
-@[provision "3/3"]
+@[provision "3/3", term "当該割賦販売をする場合における商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した" en "stating the following matters concerning the conditions of sale of goods or rights or of provision of services under the installment sale"]
 def «第三項各号の事項» (x : «第三項各号の事項の表示») : Prop :=
-  «第三項第一号» x ∧ «第三項第二号» x ∧ «第三項第三号» x
+  x.«弁済をすべき時期及び弁済金の額の算定方法を記載した» = true ∧ «第三項第二号» x ∧ «第三項第三号» x
 
 instance (x : «第三項各号の事項の表示») : Decidable («第三項各号の事項» x) := by
   unfold «第三項各号の事項»; infer_instance
 
 /-- 第三項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "3/3", term "経済産業省令・内閣府令で定めるところ" context "第三条第三項" en "manner specified by ordinance (Article 3(3))" status "delegated"]
+@[provision "3/3", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Article 3(3))" status "delegated"]
 def «第三項の省令で定めるところによる» (w : «第二十九条の二の書面の事実») (s : Ref «第二十九条の二の書面») :
     Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
@@ -574,7 +539,7 @@ instance (w : «第二十九条の二の書面の事実») (s : Ref «第二十�
 
 /-- 第三項: 割賦販売業者が、前条第一項第二号に規定する割賦販売の方法により、指定商品若しくは指定
 権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するとき。 -/
-@[provision "3/3"]
+@[provision "3/3", term "割賦販売業者は、前条第一項第二号に規定する割賦販売の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するときは" en "where an installment seller issues or grants a card to a user in order to sell designated goods or rights or provide designated services by installment sale under Article 2(1)(ii)"]
 def «第三項のカード等を交付するとき» (w : «第三条の事実»)
     («割賦販売業者» «利用者» : Ref «民法».«人») (k : Ref «カード等の交付又は付与») : Prop :=
   «割賦販売業者がカード等を利用者に交付する» w «割賦販売業者» «利用者» k ∧
@@ -588,7 +553,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «
 権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するときは、経済
 産業省令・内閣府令で定めるところにより、次の事項を記載した書面を当該利用者に交付しなければなら
 ない。割賦販売業者が利用者に対して負い、交付又は付与の日までに交付する。 -/
-@[provision "3/3", term "割賦販売条件の書面の交付義務" context "第二条第一項第二号" paraphrase "次の事項を記載した書面を当該利用者に交付しなければならない" en "duty to deliver document of installment sale terms (revolving type)"]
+@[provision "3/3", term "割賦販売業者は、前条第一項第二号に規定する割賦販売の方法により、指定商品若しくは指定権利を販売するため又は指定役務を提供するため、カード等を利用者に交付し又は付与するときは、経済産業省令・内閣府令で定めるところにより、当該割賦販売をする場合における商品若しくは権利の販売条件又は役務の提供条件に関する次の事項を記載した書面を当該利用者に交付しなければならない" en "where an installment seller issues or grants a card for installment sale under Article 2(1)(ii), it shall deliver to the user a document stating the following matters in the manner specified by ordinance"]
 def «第三項の義務» (w : «第三条の事実») («割賦販売業者» «利用者» : Ref «民法».«人»)
     (k : Ref «カード等の交付又は付与») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三項のカード等を交付するとき» w «割賦販売業者» «利用者» k then
@@ -596,25 +561,17 @@ def «第三項の義務» (w : «第三条の事実») («割賦販売業者» 
            deadline := .onOrBefore (w.«交付又は付与の日» k) }
   else none
 
-/-- 第三項の書面 `s` が、期限 `d` までに、省令で定めるところにより、各号の事項を記載して交付された。 -/
-@[provision "3/3"]
-def «第三項の書面を交付した» (w : «第三条の事実») (d : Deadline) (s : Ref «第二十九条の二の書面») :
-    Prop :=
-  d.metBy (w.«書面を交付した日» s) false = true ∧
-  «第三項各号の事項» (w.«記載した第三条第三項各号の事項» s) ∧
-  «第三項の省令で定めるところによる» w.«to第二十九条の二の書面の事実» s
-
-instance (w : «第三条の事実») (d : Deadline) (s : Ref «第二十九条の二の書面») :
-    Decidable («第三項の書面を交付した» w d s) := by
-  unfold «第三項の書面を交付した»; infer_instance
-
 /-- 第三項の義務が生じているときは、期限までに、省令で定めるところにより、各号の事項を記載した
-書面を利用者に交付した。 -/
+書面を利用者に交付した（交付又は付与に際して交付した書面のいずれかが、期限までに交付され、各号の事項を
+記載し、省令で定めるところにより交付したものである。）。 -/
 @[provision "3/3"]
 def «第三項の義務を満たす» (w : «第三条の事実») («割賦販売業者» «利用者» : Ref «民法».«人»)
     (k : Ref «カード等の交付又は付与») : Prop :=
   ∀ d ∈ («第三項の義務» w «割賦販売業者» «利用者» k).toList,
-    ∃ s ∈ w.«カード等の交付又は付与に際して交付した書面» k, «第三項の書面を交付した» w d.deadline s
+    ∃ s ∈ w.«カード等の交付又は付与に際して交付した書面» k,
+      d.deadline.metBy (w.«書面を交付した日» s) false = true ∧
+      «第三項各号の事項» (w.«記載した第三条第三項各号の事項» s) ∧
+      «第三項の省令で定めるところによる» w.«to第二十九条の二の書面の事実» s
 
 instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «カード等の交付又は付与») :
     Decidable («第三項の義務を満たす» w p q k) := by
@@ -623,7 +580,7 @@ instance (w : «第三条の事実») (p q : Ref «民法».«人») (k : Ref «
 /-! ## 第四項 -/
 
 /-- 第四項: 経済産業省令・内閣府令で定めるところにより（広告に表示する）。 -/
-@[provision "3/4", term "経済産業省令・内閣府令で定めるところ" context "第三条第四項" en "manner specified by ordinance (Article 3(4))" status "delegated"]
+@[provision "3/4", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Article 3(4))" status "delegated"]
 def «第四項の省令で定めるところによる» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   w.«第三条第四項の省令で定めるところにより表示した» a = true
 
@@ -633,7 +590,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 
 /-- 第四項: 第一項の割賦販売の方法による販売条件又は提供条件についての広告である（広告に係る販売条件の
 いずれかが同項の方法による。第八条の適用除外に当たる販売条件を除く。）。 -/
-@[provision "3/4"]
+@[provision "3/4", term "第一項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (1)"]
 def «第一項の方法による販売条件の広告» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第一項の方法による» w.«to取引の事実» t
@@ -644,7 +601,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 
 /-- 第四項: 第二項の割賦販売の方法による販売条件又は提供条件についての広告である（第八条の適用除外に
 当たる販売条件を除く。）。 -/
-@[provision "3/4"]
+@[provision "3/4", term "第二項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (2)"]
 def «第二項の方法による販売条件の広告» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第二項の方法による» w.«to取引の事実» t
@@ -655,7 +612,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 
 /-- 第四項: 前項の割賦販売の方法による販売条件又は提供条件についての広告である（第八条の適用除外に
 当たる販売条件を除く。）。 -/
-@[provision "3/4"]
+@[provision "3/4", term "前項の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of the preceding paragraph"]
 def «第三項の方法による販売条件の広告» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第三項の方法による» w.«to取引の事実» t
@@ -667,7 +624,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 /-- 第四項: 割賦販売業者が、第一項、第二項又は前項の割賦販売の方法により指定商品若しくは指定権利
 を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告をするとき（広告をした者が
 割賦販売業者である。）。 -/
-@[provision "3/4"]
+@[provision "3/4", term "割賦販売業者は、第一項、第二項又は前項の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告をするときは" en "where an installment seller advertises conditions of sale or provision by the installment sale method of paragraph (1), (2) or (3)"]
 def «第四項の広告をするとき» (w : «第三条の事実») («割賦販売業者» : Ref «民法».«人»)
     (a : Ref «第二十九条の二の広告») : Prop :=
   w.«広告をした者» a = «割賦販売業者» ∧
@@ -683,35 +640,28 @@ instance (w : «第三条の事実») (p : Ref «民法».«人») (a : Ref «�
 を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告をするときは、経済産業
 省令・内閣府令で定めるところにより、当該広告に、それぞれ第一項各号、第二項各号又は前項各号の
 事項を表示しなければならない。広告をする間の常時の義務で、特定の者に対して負うものでない。 -/
-@[provision "3/4", term "割賦販売条件の広告の表示義務" paraphrase "当該広告に、それぞれ第一項各号、第二項各号又は前項各号の事項を表示しなければならない" en "duty to display installment sale terms in advertising"]
+@[provision "3/4", term "割賦販売業者は、第一項、第二項又は前項の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告をするときは、経済産業省令・内閣府令で定めるところにより、当該広告に、それぞれ第一項各号、第二項各号又は前項各号の事項を表示しなければならない" en "where an installment seller advertises conditions of sale or provision by the installment sale method of paragraph (1), (2) or (3), it shall display in the advertisement, in the manner specified by ordinance, the matters of the items of paragraph (1), (2) or (3) respectively"]
 def «第四項の義務» (w : «第三条の事実») («割賦販売業者» : Ref «民法».«人»)
     (a : Ref «第二十九条の二の広告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第四項の広告をするとき» w «割賦販売業者» a then
     some { obligor := .person «割賦販売業者», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第四項: 当該広告に、それぞれ第一項各号（第一項の方法による販売条件ごとに）、第二項各号又は
-前項各号の事項を、省令で定めるところにより表示した（第一項各号は、第八条の適用除外に当たらない
-販売条件ごとに）。 -/
-@[provision "3/4"]
-def «第四項の表示をした» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
-  (∀ t ∈ w.«広告に係る販売条件» a, ¬ «第八条の適用除外» w.«to適用除外に係る事実» t →
-    «第一項の方法による» w.«to取引の事実» t →
-    «第一項各号の事項» w.«to前払式割賦販売の事実» t (w.«表示した第三条第一項各号の事項» a)) ∧
-  («第二項の方法による販売条件の広告» w a →
-    «第二項各号の事項» (w.«表示した第三条第二項各号の事項» a)) ∧
-  («第三項の方法による販売条件の広告» w a →
-    «第三項各号の事項» (w.«表示した第三条第三項各号の事項» a)) ∧
-  «第四項の省令で定めるところによる» w a
-
-instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Decidable («第四項の表示をした» w a) := by
-  unfold «第四項の表示をした»; infer_instance
-
-/-- 第四項の義務が生じているときは、それを守つている。 -/
+/-- 第四項の義務が生じているときは、それを守つている: 当該広告に、それぞれ第一項各号（第一項の方法による
+販売条件ごとに。第八条の適用除外に当たる販売条件を除く。）、第二項各号又は前項各号の事項を、省令で定める
+ところにより表示した。 -/
 @[provision "3/4"]
 def «第四項の義務を満たす» (w : «第三条の事実») («割賦販売業者» : Ref «民法».«人»)
     (a : Ref «第二十九条の二の広告») : Prop :=
-  ∀ _d ∈ («第四項の義務» w «割賦販売業者» a).toList, «第四項の表示をした» w a
+  ∀ _d ∈ («第四項の義務» w «割賦販売業者» a).toList,
+    (∀ t ∈ w.«広告に係る販売条件» a, ¬ «第八条の適用除外» w.«to適用除外に係る事実» t →
+      «第一項の方法による» w.«to取引の事実» t →
+      «第一項各号の事項» w.«to前払式割賦販売の事実» t (w.«表示した第三条第一項各号の事項» a)) ∧
+    («第二項の方法による販売条件の広告» w a →
+      «第二項各号の事項» (w.«表示した第三条第二項各号の事項» a)) ∧
+    («第三項の方法による販売条件の広告» w a →
+      «第三項各号の事項» (w.«表示した第三条第三項各号の事項» a)) ∧
+    «第四項の省令で定めるところによる» w a
 
 instance (w : «第三条の事実») (p : Ref «民法».«人») (a : Ref «第二十九条の二の広告») :
     Decidable («第四項の義務を満たす» w p a) := by

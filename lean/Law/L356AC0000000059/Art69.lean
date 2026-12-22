@@ -41,12 +41,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 検察官（金融商品取引法第二百九条の五・第二百九条の六により、没収された債権等の処分、債務者への通知、登記等の
 抹消の嘱託をする。）。検察庁法が未符号化のため本条で宣言する。 -/
-@[provision "69/1", term "検察官" paraphrase "金融商品取引法第二百九条の五第一項（没収された債権等の処分等）" en "public prosecutor" status "external"]
+@[provision "69/1", term "検察官" en "public prosecutor" status "external"]
 def «検察官» : Ref «国家行政組織法».«行政機関» := named% "検察官"
 
 /-- 没収の対象となる財産の別（金融商品取引法第二百九条の四第一項の「債権等」の定義に
 用いる。）。 -/
-@[provision "69/1"]
+@[provision "69/1", term "財産" en "property (its kind)"]
 inductive «財産の種別» where
   /-- 不動産。 -/
   | «不動産»
@@ -56,6 +56,17 @@ inductive «財産の種別» where
   | «債権»
   /-- 不動産、動産及び債権以外の財産。 -/
   | «その他の財産»
+  deriving Repr, DecidableEq
+attribute [provision "68/1", term "不動産" en "real property"] «銀行法».«財産の種別».«不動産»
+attribute [provision "68/1", term "動産" en "movables"] «銀行法».«財産の種別».«動産»
+attribute [provision "69/1", term "債権" en "claim"] «銀行法».«財産の種別».«債権»
+attribute [provision "68/1", term "以外の財産" en "other property (other than real property, movables and claims)"] «銀行法».«財産の種別».«その他の財産»
+
+/-- 第六十九条: 金融商品取引法第二百九条の五第一項・第二項及び第二百九条の六の、第六十三条の二の二の罪に関する
+没収への準用。 -/
+@[provision "69/1", term "金融商品取引法第二百九条の五第一項（没収された債権等の処分等）の規定は第六十三条の二の二の罪に関し没収された債権等について、同法第二百九条の五第二項の規定は第六十三条の二の二の罪に関し没収すべき債権の没収の裁判が確定したときについて、同法第二百九条の六（没収の裁判に基づく登記等）の規定は権利の移転について登記又は登録を要する財産を第六十三条の二の二の罪に関し没収する裁判に基づき権利の移転の登記又は登録を関係機関に嘱託する場合について、それぞれ準用する"
+    en "Article 209-5(1) of the Financial Instruments and Exchange Act applies mutatis mutandis to claims, etc. forfeited in relation to the crime under Article 63-2-2, Article 209-5(2) of that Act to the case where a judgment of forfeiture of a claim to be forfeited in relation to that crime has become final, and Article 209-6 of that Act to the case where registration of the transfer of rights is requested of the relevant authorities based on a judgment forfeiting, in relation to that crime, property whose transfer of rights requires registration", entity]
+structure «第六十九条の準用» where
   deriving Repr, DecidableEq
 
 /-- 第六十九条の判断に必要な、没収の対象となった財産（第六十三条の二の三の財産上の利益）に関する事実（第六十三条の
@@ -87,17 +98,17 @@ structure «第六十九条の事実» extends «第六十三条の二の三の�
   «第六十九条_没収保全命令又は附帯保全命令に係る登記等がある» : Ref «第六十三条の二の三の財産上の利益» → Bool
   /-- 金融商品取引法第二百九条の六: これらの登記等の抹消を関係機関に嘱託した日。嘱託していなければ none。 -/
   «第六十九条_抹消を嘱託した日» : Ref «第六十三条の二の三の財産上の利益» → Option Date
-attribute [provision "69/1", term "財産の種別" paraphrase "没収された債権等" en "type of property"] «銀行法».«第六十九条の事実».«第六十九条_財産の種別»
-attribute [provision "69/1", term "没収の裁判が確定した日" paraphrase "没収の裁判が確定したとき" en "date on which the forfeiture judgment became final"] «銀行法».«第六十九条の事実».«第六十九条_没収の裁判が確定した日»
-attribute [provision "69/1", term "検察官が没収された債権等を処分した" paraphrase "金融商品取引法第二百九条の五第一項（没収された債権等の処分等）" en "the public prosecutor has disposed of the forfeited claims"] «銀行法».«第六十九条の事実».«第六十九条_検察官が処分した»
-attribute [provision "69/1", term "債権の債務者" paraphrase "同法第二百九条の五第二項" en "obligor of the forfeited claim"] «銀行法».«第六十九条の事実».«第六十九条_債権の債務者»
-attribute [provision "69/1", term "検察官が債務者に没収の裁判の裁判書の抄本を送付して没収の旨を通知した" paraphrase "同法第二百九条の五第二項" en "the public prosecutor has notified the debtor of the forfeiture by sending an extract of the judgment"] «銀行法».«第六十九条の事実».«第六十九条_検察官が債務者に抄本を送付して通知した»
+attribute [provision "69/1", term "財産" en "the property (its kind)"] «銀行法».«第六十九条の事実».«第六十九条_財産の種別»
+attribute [provision "69/1", term "没収の裁判が確定した" en "date on which the forfeiture judgment became final"] «銀行法».«第六十九条の事実».«第六十九条_没収の裁判が確定した日»
+attribute [provision "69/1", applies "323AC0000000025:209_5/1", term "検察官がこれを処分し" en "the public prosecutor has disposed of them"] «銀行法».«第六十九条の事実».«第六十九条_検察官が処分した»
+attribute [provision "69/1", applies "323AC0000000025:209_5/2", term "当該債権の債務者" en "obligor of the claim"] «銀行法».«第六十九条の事実».«第六十九条_債権の債務者»
+attribute [provision "69/1", applies "323AC0000000025:209_5/2", term "没収の裁判の裁判書の抄本を送付してその旨を通知する" en "notify that effect by sending an extract of the written judgment of forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_検察官が債務者に抄本を送付して通知した»
 attribute [provision "69/1", term "権利の移転について登記又は登録を要する" en "requires registration for the transfer of rights"] «銀行法».«第六十九条の事実».«第六十九条_権利の移転について登記又は登録を要する»
-attribute [provision "69/1", term "権利の移転の登記又は登録を関係機関に嘱託した日" paraphrase "権利の移転の登記又は登録を関係機関に嘱託する" en "date on which registration of the transfer of rights was requested of the relevant authorities"] «銀行法».«第六十九条の事実».«第六十九条_権利の移転の登記等を嘱託した日»
-attribute [provision "69/1", term "没収により効力を失つた処分の制限に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration of a restriction on disposition that lost effect by the forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_没収により効力を失った処分の制限に係る登記等がある»
-attribute [provision "69/1", term "没収により消滅した権利の取得に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration of acquisition of a right extinguished by the forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_没収により消滅した権利の取得に係る登記等がある»
-attribute [provision "69/1", term "没収保全命令又は附帯保全命令に係る登記等がある" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "there is a registration relating to a preservation order for forfeiture or an incidental preservation order"] «銀行法».«第六十九条の事実».«第六十九条_没収保全命令又は附帯保全命令に係る登記等がある»
-attribute [provision "69/1", term "登記等の抹消を嘱託した日" paraphrase "同法第二百九条の六（没収の裁判に基づく登記等）" en "date on which cancellation of the registrations was requested"] «銀行法».«第六十九条の事実».«第六十九条_抹消を嘱託した日»
+attribute [provision "69/1", term "権利の移転の登記又は登録を関係機関に嘱託" en "request registration of the transfer of rights of the relevant authorities (the date)"] «銀行法».«第六十九条の事実».«第六十九条_権利の移転の登記等を嘱託した日»
+attribute [provision "69/1", applies "323AC0000000025:209_6/1", term "没収により効力を失つた処分の制限に係る登記等" en "registration of a restriction on disposition that lost effect by the forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_没収により効力を失った処分の制限に係る登記等がある»
+attribute [provision "69/1", applies "323AC0000000025:209_6/1", term "没収により消滅した権利の取得に係る登記等" en "registration of acquisition of a right extinguished by the forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_没収により消滅した権利の取得に係る登記等がある»
+attribute [provision "69/1", applies "323AC0000000025:209_6/1", term "当該没収に関して組織的な犯罪の処罰及び犯罪収益の規制等に関する法律（平成十一年法律第百三十六号）第四章第一節の規定による没収保全命令若しくは附帯保全命令に係る登記等" en "registration relating to a preservation order for forfeiture or an incidental preservation order under Chapter IV, Section 1 of the Act on Punishment of Organized Crimes and Control of Crime Proceeds, in relation to the forfeiture"] «銀行法».«第六十九条の事実».«第六十九条_没収保全命令又は附帯保全命令に係る登記等がある»
+attribute [provision "69/1", applies "323AC0000000025:209_6/1", term "その抹消を嘱託" en "request their cancellation (the date)"] «銀行法».«第六十九条の事実».«第六十九条_抹消を嘱託した日»
 
 /-- 第六十三条の二の二の罪に関し没収された（没収すべき）財産である（第六十三条の二の三第一項により
 没収する財産上の利益である。）。 -/
@@ -120,7 +131,7 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
   unfold «債権等»; infer_instance
 
 /-- 没収の裁判が確定している（没収された）。 -/
-@[provision "69/1"]
+@[provision "69/1", term "没収の裁判が確定した" en "the forfeiture judgment has become final"]
 def «没収の裁判が確定した» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Prop :=
   (w.«第六十九条_没収の裁判が確定した日» «財産上の利益»).isSome
@@ -133,7 +144,8 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
 没収された債権等は、検察官がこれを処分しなければならない。検察官が負い、特定の者に対して負うものではない。
 期限の定めはない。 -/
 @[provision "69/1", applies "323AC0000000025:209_5/1",
-  term "没収された債権等の処分" en "disposal of forfeited claims, etc. by the public prosecutor"]
+  term "没収された債権等は、検察官がこれを処分しなければならない"
+    en "forfeited claims, etc. must be disposed of by the public prosecutor"]
 def «検察官の債権等処分義務» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第六十三条の二の二の罪に関する没収» w «財産上の利益» ∧ «債権等» w «財産上の利益» ∧
@@ -156,7 +168,8 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
 没収すべき債権の没収の裁判が確定したときは、検察官は、当該債権の債務者に対し没収の裁判の
 裁判書の抄本を送付してその旨を通知するものとする。検察官がその債務者に対して負う。期限の定めはない。 -/
 @[provision "69/1", applies "323AC0000000025:209_5/2",
-  term "債務者への没収の通知" en "notice of forfeiture to the obligor of a forfeited claim"]
+  term "没収すべき債権の没収の裁判が確定したときは、検察官は、当該債権の債務者に対し没収の裁判の裁判書の抄本を送付してその旨を通知するものとする"
+    en "when a judgment of forfeiture of a claim to be forfeited has become final, the public prosecutor is to notify the obligor of the claim to that effect by sending an extract of the written judgment"]
 def «検察官の債務者通知義務» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第六十三条の二の二の罪に関する没収» w «財産上の利益» ∧
@@ -179,7 +192,9 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
 
 /-- 金融商品取引法第二百九条の六: 没収により効力を失つた処分の制限に係る登記等、没収により
 消滅した権利の取得に係る登記等、又は没収保全命令若しくは附帯保全命令に係る登記等がある。 -/
-@[provision "69/1", applies "323AC0000000025:209_6"]
+@[provision "69/1", applies "323AC0000000025:209_6/1",
+  term "没収により効力を失つた処分の制限に係る登記等若しくは没収により消滅した権利の取得に係る登記等があり、又は当該没収に関して組織的な犯罪の処罰及び犯罪収益の規制等に関する法律（平成十一年法律第百三十六号）第四章第一節の規定による没収保全命令若しくは附帯保全命令に係る登記等がある"
+    en "there is a registration of a restriction on disposition that lost effect, or of acquisition of a right extinguished, by the forfeiture, or a registration relating to a preservation order for forfeiture or an incidental preservation order in relation to the forfeiture"]
 def «抹消すべき登記等がある» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Prop :=
   w.«第六十九条_没収により効力を失った処分の制限に係る登記等がある» «財産上の利益» = true ∨
@@ -194,9 +209,9 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
 第六十三条の二の二の罪に関し没収する裁判に基づき権利の移転の登記等を関係機関に嘱託する
 場合において、抹消すべき登記等があるときは、併せてその抹消を嘱託するものとする。検察官が負い、特定の者に対して
 負うものではない。「併せて」は権利の移転の登記等の嘱託と同じ日とする。 -/
-@[provision "69/1", applies "323AC0000000025:209_6",
-  term "没収の裁判に基づく登記等の抹消の嘱託" en
-    "request for cancellation of registrations upon forfeiture"]
+@[provision "69/1", applies "323AC0000000025:209_6/1",
+  term "権利の移転について登記又は登録（以下この条において「登記等」という。）を要する財産を第百九十七条第一項第五号若しくは第六号若しくは第二項、第百九十七条の二第一項第十三号又は第二百条第十四号の罪に関し没収する裁判に基づき権利の移転の登記等を関係機関に嘱託する場合において、没収により効力を失つた処分の制限に係る登記等若しくは没収により消滅した権利の取得に係る登記等があり、又は当該没収に関して組織的な犯罪の処罰及び犯罪収益の規制等に関する法律（平成十一年法律第百三十六号）第四章第一節の規定による没収保全命令若しくは附帯保全命令に係る登記等があるときは、併せてその抹消を嘱託するものとする"
+    en "where registration of the transfer of rights is requested of the relevant authorities based on a judgment forfeiting property whose transfer of rights requires registration, and there are such registrations, their cancellation is to be requested together"]
 def «抹消の嘱託義務» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第六十三条の二の二の罪に関する没収» w «財産上の利益» ∧
@@ -211,7 +226,7 @@ def «抹消の嘱託義務» (w : «第六十九条の事実») («財産上の
 
 /-- 第六十九条（金融商品取引法第二百九条の六の準用）: 抹消の嘱託義務が生じていれば、
 権利の移転の登記等の嘱託と併せて抹消を嘱託している。 -/
-@[provision "69/1", applies "323AC0000000025:209_6"]
+@[provision "69/1", applies "323AC0000000025:209_6/1"]
 def «抹消の嘱託義務を満たす» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
     Prop :=
   ∀ d ∈ («抹消の嘱託義務» w «財産上の利益»).toList,
@@ -220,16 +235,5 @@ def «抹消の嘱託義務を満たす» (w : «第六十九条の事実») («
 instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の三の財産上の利益») :
     Decidable («抹消の嘱託義務を満たす» w x) := by
   unfold «抹消の嘱託義務を満たす»; infer_instance
-
-/-- 第六十九条: 準用される三つの規定による義務をすべて満たす。 -/
-@[provision "69/1"]
-def «第六十九条の義務を満たす» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») :
-    Prop :=
-  «債権等処分義務を満たす» w «財産上の利益» ∧ «債務者通知義務を満たす» w «財産上の利益» ∧
-    «抹消の嘱託義務を満たす» w «財産上の利益»
-
-instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の三の財産上の利益») :
-    Decidable («第六十九条の義務を満たす» w x) := by
-  unfold «第六十九条の義務を満たす»; infer_instance
 
 end «銀行法»

@@ -34,9 +34,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第三十四条の十一 -/
 
 /-- 第三十四条の十一: 銀行を子会社とする持株会社になろうとする場合の認可の予備審査の一の求め。 -/
-@[provision "34_11/1", entity, term "銀行を子会社とする持株会社になろうとする場合の認可の予備審査"
-    paraphrase "予備審査を求める"
-    en "preliminary examination for authorization to become a holding company with a bank subsidiary"]
+@[provision "34_11/1", entity, term "予備審査"
+    en "preliminary examination"]
 structure «第三十四条の十一の予備審査の求め» where
   deriving Repr, DecidableEq
 
@@ -54,7 +53,8 @@ attribute [provision "34_11/1", term "前条第一項又は第二項に定める
 
 /-- 第三十四条の十一: 銀行を子会社とする持株会社になろうとする会社が、法第五十二条の十七第一項の規定による
 認可を受けようとする（予備審査の書面について前条第一項の認可を受けようとする。）。 -/
-@[provision "34_11/1"]
+@[provision "34_11/1", term "銀行を子会社とする持株会社になろうとする会社"
+    en "a company that intends to become a holding company with a bank subsidiary"]
 def «第三十四条の十一_会社が認可を受けようとする» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十一の事実») («会社» : Ref «民法».«人»)
     («予備審査の求め» : Ref «第三十四条の十一の予備審査の求め») : Prop :=
@@ -68,7 +68,8 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 
 /-- 第三十四条の十一: 銀行を子会社とする持株会社の設立をしようとする者が、法第五十二条の十七第一項の規定に
 よる認可を受けようとする（予備審査の書面について前条第二項の認可を受けようとする。）。 -/
-@[provision "34_11/1"]
+@[provision "34_11/1", term "銀行を子会社とする持株会社の設立をしようとする者"
+    en "a person who intends to incorporate a holding company with a bank subsidiary"]
 def «第三十四条の十一_設立をしようとする者が認可を受けようとする» (w : «第三十四条の十一の事実»)
     («設立をしようとする者» : Ref «民法».«人»)
     («予備審査の求め» : Ref «第三十四条の十一の予備審査の求め») : Prop :=
@@ -82,7 +83,9 @@ instance (w : «第三十四条の十一の事実») (p : Ref «民法».«人»
 
 /-- 第三十四条の十一: 予備審査を求めることができる者（銀行を子会社とする持株会社になろうとする会社又はその
 設立をしようとする者が法第五十二条の十七第一項の認可を受けようとする）。 -/
-@[provision "34_11/1"]
+@[provision "34_11/1", term
+    "銀行を子会社とする持株会社になろうとする会社又は銀行を子会社とする持株会社の設立をしようとする者は、法第五十二条の十七第一項の規定による認可を受けようとするとき"
+    en "a company that intends to become a holding company with a bank subsidiary, or a person who intends to incorporate one, when seeking the authorization under Article 52-17(1) of the Act"]
 def «第三十四条の十一_予備審査を求めることができる者» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十一の事実») («求める者» : Ref «民法».«人»)
     («予備審査の求め» : Ref «第三十四条の十一の予備審査の求め») : Prop :=
@@ -97,7 +100,9 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 /-- 第三十四条の十一: 前条第一項又は第二項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に
 提出した（求める者に当てはまる前条の項について、同項各号の書面をすべて添付した予備審査の書面を金融庁長官
 を経由して内閣総理大臣に提出した。）。 -/
-@[provision "34_11/1"]
+@[provision "34_11/1", term
+    "前条第一項又は第二項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出"
+    en "submits documents conforming to paragraph 1 or 2 of the preceding Article to the Prime Minister via the Commissioner of the Financial Services Agency"]
 def «第三十四条の十一_前条に準じた書面を提出した» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十一の事実») («求める者» : Ref «民法».«人»)
     («予備審査の求め» : Ref «第三十四条の十一の予備審査の求め») : Prop :=
@@ -117,7 +122,9 @@ instance («取引等の前» : «持株会社の事実») (w : «第三十四�
 しようとする者は、法第五十二条の十七第一項の規定による認可を受けようとするときは、前条第一項又は第二項に
 定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出して予備審査を求めることができる。
 その者が、準じた書面を提出して予備審査を求めた。 -/
-@[provision "34_11/1"]
+@[provision "34_11/1", term
+    "銀行を子会社とする持株会社になろうとする会社又は銀行を子会社とする持株会社の設立をしようとする者は、法第五十二条の十七第一項の規定による認可を受けようとするときは、前条第一項又は第二項に定めるところに準じた書面を金融庁長官を経由して内閣総理大臣に提出して予備審査を求めることができる"
+    en "a company that intends to become a holding company with a bank subsidiary, or a person who intends to incorporate one, may, when seeking the authorization under Article 52-17(1) of the Act, submit documents conforming to paragraph 1 or 2 of the preceding Article to the Prime Minister via the Commissioner of the Financial Services Agency and request a preliminary examination"]
 def «第三十四条の十一_予備審査を求めた» («取引等の前» : «持株会社の事実»)
     (w : «第三十四条の十一の事実») («求める者» : Ref «民法».«人»)
     («予備審査の求め» : Ref «第三十四条の十一の予備審査の求め») : Prop :=

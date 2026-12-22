@@ -58,6 +58,9 @@ structure «第十三条の六の五の事実» extends «第十三条の六の�
   かつ適切な措置を講じているか（判断を要する。）。 -/
   «個人顧客情報の取扱いの委託先の監督について必要かつ適切な措置を講じている» : Ref «民法».«人» → Bool
 attribute [provision "13_6_5/1", term "当該情報の取扱いを委託する" en "outsources the handling of the information"] «銀行法施行規則».«第十三条の六の五の事実».«第十三条の六の五_情報の取扱いを委託する»
+attribute [provision "13_6_5/1", term "その取り扱う個人である顧客に関する情報の安全管理" en "security management of the information on individual customers it handles (measures taken)"] «銀行法施行規則».«第十三条の六の五の事実».«個人顧客情報の安全管理について必要かつ適切な措置を講じている»
+attribute [provision "13_6_5/1", term "従業者の監督" en "supervision of employees (measures taken)"] «銀行法施行規則».«第十三条の六の五の事実».«個人顧客情報に係る従業者の監督について必要かつ適切な措置を講じている»
+attribute [provision "13_6_5/1", term "当該情報の取扱いを委託する場合にはその委託先の監督" en "where the handling of the information is outsourced, supervision of the outsourcee (measures taken)"] «銀行法施行規則».«第十三条の六の五の事実».«個人顧客情報の取扱いの委託先の監督について必要かつ適切な措置を講じている»
 
 /-! ## 第十三条の六の五 -/
 
@@ -72,7 +75,7 @@ instance (w : «第十三条の六の五の事実») (i : Ref «第十三条の�
   unfold «第十三条の六の五_個人である顧客に関する情報»; infer_instance
 
 /-- 第十三条の六の五: その取り扱う情報に個人である顧客に関する情報がある。 -/
-@[provision "13_6_5/1"]
+@[provision "13_6_5/1", term "その取り扱う個人である顧客に関する情報" en "information on individual customers that it handles"]
 def «第十三条の六の五_個人である顧客に関する情報を取り扱う» (w : «第十三条の六の五の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行», «第十三条の六の五_個人である顧客に関する情報» w i
@@ -82,7 +85,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
   unfold «第十三条の六の五_個人である顧客に関する情報を取り扱う»; infer_instance
 
 /-- 第十三条の六の五: 個人である顧客に関する情報の取扱いを委託する場合である。 -/
-@[provision "13_6_5/1"]
+@[provision "13_6_5/1", term "当該情報の取扱いを委託する場合" en "where the handling of the information is outsourced"]
 def «第十三条の六の五_当該情報の取扱いを委託する場合» (w : «第十三条の六の五の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行»,
@@ -95,7 +98,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
 
 /-- 第十三条の六の五: 当該情報の安全管理について、漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置
 （判断を要する。）。 -/
-@[provision "13_6_5/1", term "必要かつ適切な措置" context "安全管理" en "necessary and appropriate measures for security management of individual customer information" status "open"]
+@[provision "13_6_5/1", term "その取り扱う個人である顧客に関する情報の安全管理" en "security management of the information on individual customers it handles" status "open"]
 def «第十三条の六の五_安全管理の必要かつ適切な措置» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   w.«個人顧客情報の安全管理について必要かつ適切な措置を講じている» «銀行» = true
@@ -106,7 +109,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
 
 /-- 第十三条の六の五: 従業者の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "13_6_5/1", term "必要かつ適切な措置" context "従業者の監督" en "necessary and appropriate measures for supervision of employees" status "open"]
+@[provision "13_6_5/1", term "従業者の監督" en "supervision of employees" status "open"]
 def «第十三条の六の五_従業者の監督の必要かつ適切な措置» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   w.«個人顧客情報に係る従業者の監督について必要かつ適切な措置を講じている» «銀行» = true
@@ -117,7 +120,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
 
 /-- 第十三条の六の五: 委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な
 措置（判断を要する。）。 -/
-@[provision "13_6_5/1", term "必要かつ適切な措置" context "委託先の監督" en "necessary and appropriate measures for supervision of outsourcees" status "open"]
+@[provision "13_6_5/1", term "当該情報の取扱いを委託する場合にはその委託先の監督" en "where the handling of the information is outsourced, supervision of the outsourcee" status "open"]
 def «第十三条の六の五_委託先の監督の必要かつ適切な措置» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   w.«個人顧客情報の取扱いの委託先の監督について必要かつ適切な措置を講じている» «銀行» = true
@@ -128,7 +131,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
 
 /-- 第十三条の六の五: 個人である顧客に関する情報の安全管理、従業者の監督及び（取扱いを委託する場合には）
 委託先の監督について必要かつ適切な措置を講じている（措置を講ずる者の地位を問わない内容）。 -/
-@[provision "13_6_5/1"]
+@[provision "13_6_5/1", term "その取り扱う個人である顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置" en "necessary and appropriate measures, for security management of the information on individual customers it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第十三条の六の五_必要かつ適切な措置を講じている» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   «第十三条の六の五_安全管理の必要かつ適切な措置» w «銀行» ∧
@@ -142,7 +145,7 @@ instance (w : «第十三条の六の五の事実») (b : Ref «民法».«人»
 
 /-- 第十三条の六の五: 銀行は、その取り扱う個人である顧客に関する情報について、必要かつ適切な措置を講じなければ
 ならない（期限の定めのない継続的な義務。銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "13_6_5/1", term "必要かつ適切な措置を講じなければならない" en "duty to take necessary and appropriate measures for security management of individual customer information"]
+@[provision "13_6_5/1", term "銀行は、その取り扱う個人である顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "a bank must take necessary and appropriate measures for security management of the information on individual customers it handles, supervision of employees and, where handling is outsourced, supervision of outsourcees, to prevent leakage, loss or damage of the information"]
 def «第十三条の六の五_措置義務» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -151,7 +154,7 @@ def «第十三条の六の五_措置義務» (w : «第十三条の六の五の
   else none
 
 /-- 第十三条の六の五: 措置義務を果たしている（義務が生じないときも真）。 -/
-@[provision "13_6_5/1"]
+@[provision "13_6_5/1", term "その取り扱う個人である顧客に関する情報の安全管理、従業者の監督及び当該情報の取扱いを委託する場合にはその委託先の監督について、当該情報の漏えい、滅失又は毀損の防止を図るために必要かつ適切な措置を講じなければならない" en "has taken the necessary and appropriate measures as required"]
 def «第十三条の六の五_措置義務を果たしている» (w : «第十三条の六の五の事実») («銀行» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第十三条の六の五_措置義務» w «銀行»).toList, «第十三条の六の五_必要かつ適切な措置を講じている» w «銀行»
 

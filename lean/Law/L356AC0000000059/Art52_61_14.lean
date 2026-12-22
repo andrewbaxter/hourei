@@ -19,18 +19,18 @@ import Law.L356AC0000000059.Art59
 * 電子決済等代行業者、取引する者、委託を受けた者は人（`Ref «民法».«人»`）であり、電子決済等代行業者で
   あるかは第二条第二十二項（`«電子決済等代行業者»`）で判断する。取引と委託はその人の間の関係
   （`«電子決済等代行業の業務に関して取引する»`、`«電子決済等代行業の業務の委託をした»`）として問う
-  （`«電子決済等代行業者の取引及び委託の関係»`。次条も用いる。）。旧符号化は相手方を番号で表し、委託の
+  （`«電子決済等代行業者の取引及び委託の関係»`。次条も用いる。）。旧符号化は取引・委託の一件ごとの番号の組の
   一覧を置いていた。
 * 二以上の段階にわたる委託は、当該電子決済等代行業者から直接に委託を受けた者から、状況の人
   （`«この状況の人»`）のうち委託を受けた者を順にたどつて到達する者として計算する。たどる段階は状況の人の
   数を上限とする（それより長い連鎖は同じ人を二度通る。）。
-* 一の報告又は資料の提出の求めは実体（`«報告又は資料の提出の求め»`）であり、求めを受ける者、その業務又は
-  財産の状況が問題となる電子決済等代行業者、必要の認定などはその求めの事実として問う。規定は、
-  電子決済等代行業者と求めを受ける者を `Ref` として受け取り、求めの事実がそれらを指すことを確かめる。
+* 一の報告又は資料の提出の求めは実体（`«報告又は資料の提出の求め»`）であり、必要の認定などはその求めの
+  事実として問う。求めを受ける者とその業務又は財産の状況が問題となる電子決済等代行業者は、本文に
+  「当該電子決済等代行業者に対し」等として現れる規定の当事者であり、規定が `Ref` として受け取る。
 * 第二項の相手方は当該電子決済等代行業者以外の者である（旧符号化では相手方の別として構造上区別していた。
   委託の連鎖が当該電子決済等代行業者に戻る場合も、当該電子決済等代行業者は第二項の相手方とならない。）。
 * 求める権限は内閣総理大臣の権限（第一項・第二項それぞれの定数）であり、求める行政機関は第五十九条により
-  定める（`«報告又は資料の提出を求める行政機関»`）。
+  定める（`«第五十二条の六十一の十四第一項の求めをする行政機関»`、`«第五十二条の六十一の十四第二項の求めをする行政機関»`）。
 * 「必要があると認める」「特に必要があると認める」「その必要の限度において」「正当な理由」は評価を要する
   概念（`status "open"`）として入力とする。求めに応じない場合の罰則は第六十三条以下にあり、本条では
   符号化しない。 -/
@@ -53,20 +53,8 @@ structure «電子決済等代行業者の取引及び委託の関係» extends 
   その委託を受けた者が更にした委託を含む。）。 -/
   «電子決済等代行業の業務の委託をした» :
     («委託をした者» : Ref «民法».«人») → («委託を受けた者» : Ref «民法».«人») → Bool
-attribute [provision "52_61_14/2", term "電子決済等代行業の業務に関して取引する者" en "person transacting with the intermediary in connection with its electronic payment intermediary business"] «銀行法».«電子決済等代行業者の取引及び委託の関係».«電子決済等代行業の業務に関して取引する»
-attribute [provision "52_61_14/2", term "電子決済等代行業の業務の委託を受けた者" en "person entrusted with the electronic payment intermediary business"] «銀行法».«電子決済等代行業者の取引及び委託の関係».«電子決済等代行業の業務の委託をした»
-
-/-- 第二項括弧書: 委託をした者が委託を受けた者に電子決済等代行業の業務を委託した。 -/
-@[provision "52_61_14/2", term "電子決済等代行業の業務を委託した者"
-    paraphrase "電子決済等代行業の業務の委託を受けた者"
-    en "person who entrusted the electronic payment intermediary business"]
-def «電子決済等代行業の業務を委託した者» (w : «電子決済等代行業者の取引及び委託の関係»)
-    («委託をした者» «委託を受けた者» : Ref «民法».«人») : Prop :=
-  w.«電子決済等代行業の業務の委託をした» «委託をした者» «委託を受けた者» = true
-
-instance (w : «電子決済等代行業者の取引及び委託の関係») (a b : Ref «民法».«人») :
-    Decidable («電子決済等代行業の業務を委託した者» w a b) := by
-  unfold «電子決済等代行業の業務を委託した者»; infer_instance
+attribute [provision "52_61_14/2", term "電子決済等代行業の業務に関して取引する者" en "person transacting with the provider in connection with its electronic payment intermediary business"] «銀行法».«電子決済等代行業者の取引及び委託の関係».«電子決済等代行業の業務に関して取引する»
+attribute [provision "52_61_14/2", term "電子決済等代行業の業務の委託を受けた者" en "person entrusted with the business"] «銀行法».«電子決済等代行業者の取引及び委託の関係».«電子決済等代行業の業務の委託をした»
 
 /-- 第二項: 取引する者は、電子決済等代行業者と電子決済等代行業の業務に関して取引する者である。 -/
 @[provision "52_61_14/2", term "電子決済等代行業者と電子決済等代行業の業務に関して取引する者"
@@ -81,35 +69,30 @@ instance (w : «電子決済等代行業者の取引及び委託の関係») (b 
     Decidable («電子決済等代行業者と電子決済等代行業の業務に関して取引する者» w b p) := by
   unfold «電子決済等代行業者と電子決済等代行業の業務に関して取引する者»; infer_instance
 
-/-- 第二項括弧書: 状況の人のうち、一覧 s のいずれかの者から電子決済等代行業の業務の委託を受けた者
-（委託の一段階）。 -/
-@[provision "52_61_14/2"]
-def «第五十二条の六十一の十四_委託を受けた者» (w : «電子決済等代行業者の取引及び委託の関係»)
-    (s : List (Ref «民法».«人»)) : List (Ref «民法».«人») :=
-  w.«この状況の人».filter (fun q => s.any (fun x => w.«電子決済等代行業の業務の委託をした» x q))
-
-/-- 第二項括弧書: 一覧 s の者に、そこから委託の連鎖を n 段階までたどつて委託を受けた者を加えた一覧。 -/
-@[provision "52_61_14/2"]
+/-- 第二項括弧書: 一覧 s の者に、その者から委託（二以上の段階にわたる委託を含む。）を受けた状況の人を、委託の
+連鎖を n 段階までたどつて加えた一覧。 -/
+@[provision "52_61_14/2", term "その者から委託（二以上の段階にわたる委託を含む。）を受けた者"
+    en "persons entrusted by that person (including entrustment over two or more stages)"]
 def «第五十二条の六十一の十四_委託の連鎖» (w : «電子決済等代行業者の取引及び委託の関係») :
     Nat → List (Ref «民法».«人») → List (Ref «民法».«人»)
   | 0, s => s
   | n + 1, s =>
     «第五十二条の六十一の十四_委託の連鎖» w n
-      (s ++ «第五十二条の六十一の十四_委託を受けた者» w s).eraseDups
+      (s ++ w.«この状況の人».filter (fun q => s.any (fun x => w.«電子決済等代行業の業務の委託をした» x q))).eraseDups
 
 /-- 第二項括弧書: 電子決済等代行業者から電子決済等代行業の業務の委託を受けた者（その者から委託（二以上の
 段階にわたる委託を含む。）を受けた者を含む。）。直接に委託を受けた者か、当該電子決済等代行業者から委託の
 連鎖をたどつて到達する状況の人から委託を受けた者である。次項並びに次条第二項及び第五項において同じ。 -/
-@[provision "52_61_14/2", term "電子決済等代行業者から電子決済等代行業の業務の委託を受けた者"
-    en "person entrusted with electronic payment intermediary business by the service provider"]
+@[provision "52_61_14/2", term "電子決済等代行業者から電子決済等代行業の業務の委託を受けた者（その者から委託（二以上の段階にわたる委託を含む。）を受けた者を含む。次項並びに次条第二項及び第五項において同じ。）"
+    en "person entrusted with electronic payment intermediary business by the service provider (including persons entrusted by that person, including over two or more stages; the same applies in the next paragraph and Article 52-61-15(2) and (5))"]
 def «電子決済等代行業者から電子決済等代行業の業務の委託を受けた者»
     (w : «電子決済等代行業者の取引及び委託の関係») («電子決済等代行業者» «委託を受けた者» : Ref «民法».«人») :
     Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
-  («電子決済等代行業の業務を委託した者» w «電子決済等代行業者» «委託を受けた者» ∨
+  (w.«電子決済等代行業の業務の委託をした» «電子決済等代行業者» «委託を受けた者» = true ∨
    ∃ x ∈ «第五十二条の六十一の十四_委託の連鎖» w w.«この状況の人».length
-      («第五十二条の六十一の十四_委託を受けた者» w [«電子決済等代行業者»]),
-     «電子決済等代行業の業務を委託した者» w x «委託を受けた者»)
+      (w.«この状況の人».filter (fun q => w.«電子決済等代行業の業務の委託をした» «電子決済等代行業者» q)),
+     w.«電子決済等代行業の業務の委託をした» x «委託を受けた者» = true)
 
 instance (w : «電子決済等代行業者の取引及び委託の関係») (b p : Ref «民法».«人») :
     Decidable («電子決済等代行業者から電子決済等代行業の業務の委託を受けた者» w b p) := by
@@ -118,23 +101,20 @@ instance (w : «電子決済等代行業者の取引及び委託の関係») (b 
 /-! ## 事実 -/
 
 /-- 内閣総理大臣の一の報告又は資料の提出の求め。 -/
-@[provision "52_61_14/1", entity]
+@[provision "52_61_14/1", term "報告又は資料の提出を求める" en "requesting reports or materials", entity]
 structure «報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
-/-- 第五十二条の六十一の十四の判断に必要な、報告又は資料の提出の求めに関する事実。 -/
-@[provision "52_61_14/1", situation]
+/-- 第五十二条の六十一の十四の判断に必要な、報告又は資料の提出の求めに関する事実。求めを受ける者と、その業務又は
+財産の状況が問題となる電子決済等代行業者は、規定が受け取る。 -/
+@[provision "52_61_14", situation]
 structure «第五十二条の六十一の十四の報告又は資料の提出の求めの事実»
     extends «電子決済等代行業者の取引及び委託の関係», «権限の委任の事実» where
-  /-- 求めを受ける者。 -/
-  «第五十二条の六十一の十四_報告又は資料の提出を求められる者» :
-    Ref «報告又は資料の提出の求め» → Ref «民法».«人»
-  /-- 求めがその業務又は財産の状況に関するものである電子決済等代行業者（その電子決済等代行業の健全かつ
-  適切な運営の確保が問題となる者）。 -/
-  «第五十二条の六十一の十四_状況が問題となる電子決済等代行業者» :
-    Ref «報告又は資料の提出の求め» → Ref «民法».«人»
-  /-- 求めがその電子決済等代行業者の業務又は財産の状況に関するものであるか。 -/
-  «第五十二条の六十一の十四_求めが業務又は財産の状況に関するものである» :
+  /-- 第一項: 求めがその電子決済等代行業者の業務又は財産の状況に関するものであるか。 -/
+  «第五十二条の六十一の十四第一項_求めがその業務又は財産の状況に関するものである» :
+    Ref «報告又は資料の提出の求め» → Bool
+  /-- 第二項: 求めが当該電子決済等代行業者の業務又は財産の状況に関するものであるか。 -/
+  «第五十二条の六十一の十四第二項_求めが当該電子決済等代行業者の業務又は財産の状況に関するものである» :
     Ref «報告又は資料の提出の求め» → Bool
   /-- 第一項: 内閣総理大臣が電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要が
   あると認めたか。 -/
@@ -150,43 +130,32 @@ structure «第五十二条の六十一の十四の報告又は資料の提出�
   /-- 第三項: 求めを受けた者が報告又は資料の提出を拒むことについて正当な理由があるか。 -/
   «第五十二条の六十一の十四第三項_報告又は資料の提出を拒む正当な理由がある» :
     Ref «報告又は資料の提出の求め» → Bool
-attribute [provision "52_61_14/1", term "報告又は資料の提出を求められる者" paraphrase "報告又は資料の提出を求めることができる" en "person requested to submit reports or materials"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四_報告又は資料の提出を求められる者»
-attribute [provision "52_61_14/1", term "業務又は財産の状況に関するものである" paraphrase "その業務又は財産の状況に関し" en "concerns the status of the business or assets"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四_求めが業務又は財産の状況に関するものである»
+attribute [provision "52_61_14/1", term "その業務又は財産の状況に関し" en "concerning the status of its business or assets"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四第一項_求めがその業務又は財産の状況に関するものである»
+attribute [provision "52_61_14/2", term "当該電子決済等代行業者の業務又は財産の状況に関し" en "concerning the status of that provider's business or assets"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四第二項_求めが当該電子決済等代行業者の業務又は財産の状況に関するものである»
+attribute [provision "52_61_14/1", term "電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認める" actor "内閣総理大臣" en "deems it necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of the provider" status "open"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めた»
+attribute [provision "52_61_14/2", term "電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認める" actor "内閣総理大臣" en "deems it particularly necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of the provider" status "open"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認めた»
+attribute [provision "52_61_14/2", term "その必要の限度において" en "to the extent necessary" status "open"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四第二項の求めがその必要の限度においてのものである»
+attribute [provision "52_61_14/3", term "正当な理由" en "justifiable grounds" status "open"] «銀行法».«第五十二条の六十一の十四の報告又は資料の提出の求めの事実».«第五十二条の六十一の十四第三項_報告又は資料の提出を拒む正当な理由がある»
 
 /-- 第一項: 電子決済等代行業者に対し報告又は資料の提出を求める権限。 -/
-@[provision "52_61_14/1", term "報告又は資料の提出を求める権限" context "電子決済等代行業者に対する"
-    paraphrase "報告又は資料の提出を求めることができる"
-    en "authority to request reports or materials from an electronic payment intermediary service provider"]
+@[provision "52_61_14/1", term "報告又は資料の提出を求めることができる"
+    en "may request the submission of reports or materials"]
 def «第五十二条の六十一の十四第一項の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の十四第一項の報告又は資料の提出の求め"
 
 /-- 第二項: 電子決済等代行業者と取引する者等に対し報告又は資料の提出を求める権限。 -/
-@[provision "52_61_14/2", term "報告又は資料の提出を求める権限" context "電子決済等代行業者と取引する者等に対する"
-    paraphrase "報告又は資料の提出を求めることができる"
-    en "authority to request reports or materials from counterparties or contractors of an electronic payment intermediary service provider"]
+@[provision "52_61_14/2", term "報告又は資料の提出を求めることができる"
+    en "may request the submission of reports or materials"]
 def «第五十二条の六十一の十四第二項の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の十四第二項の報告又は資料の提出の求め"
-
-/-- 第一項: 求めが当該電子決済等代行業者の業務又は財産の状況に関するものである（求めの事実が当該電子決済等
-代行業者を指し、その業務又は財産の状況に関するものである。）。 -/
-@[provision "52_61_14/1"]
-def «第五十二条の六十一の十四_業務又は財産の状況に関する求め»
-    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人»)
-    («求め» : Ref «報告又は資料の提出の求め») : Prop :=
-  w.«第五十二条の六十一の十四_状況が問題となる電子決済等代行業者» «求め» = «電子決済等代行業者» ∧
-  w.«第五十二条の六十一の十四_求めが業務又は財産の状況に関するものである» «求め» = true
-
-instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b : Ref «民法».«人»)
-    (k : Ref «報告又は資料の提出の求め») : Decidable («第五十二条の六十一の十四_業務又は財産の状況に関する求め» w b k) := by
-  unfold «第五十二条の六十一の十四_業務又は財産の状況に関する求め»; infer_instance
 
 /-! ## 第一項 -/
 
 /-- 第一項: 電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき
 （評価を要する概念）。 -/
 @[provision "52_61_14/1",
-    term "電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣"
-    en "when deemed necessary to ensure the sound and appropriate operation of electronic payment intermediary services"
+    term "電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣"
+    en "when deeming it necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of an electronic payment intermediary service provider"
     status "open"]
 def «第五十二条の六十一の十四第一項の必要があると認める»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («求め» : Ref «報告又は資料の提出の求め») :
@@ -197,41 +166,50 @@ instance (w : «第五十二条の六十一の十四の報告又は資料の提�
     Decidable («第五十二条の六十一の十四第一項の必要があると認める» w k) := by
   unfold «第五十二条の六十一の十四第一項の必要があると認める»; infer_instance
 
-/-- 第一項: 相手方が当該電子決済等代行業者自身である。 -/
-@[provision "52_61_14/1"]
+/-- 第一項: 相手方が当該電子決済等代行業者自身である（求めを受けるのは、運営の確保が問題となる電子決済等代行業者
+である。）。 -/
+@[provision "52_61_14/1", term "当該電子決済等代行業者に対し" en "to that electronic payment intermediary service provider"]
 def «第五十二条の六十一の十四第一項の相手方»
-    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人»)
-    («求め» : Ref «報告又は資料の提出の求め») : Prop :=
-  «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
-  w.«第五十二条の六十一の十四_報告又は資料の提出を求められる者» «求め» = «電子決済等代行業者»
+    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人») : Prop :=
+  «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者»
 
-instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b : Ref «民法».«人»)
-    (k : Ref «報告又は資料の提出の求め») : Decidable («第五十二条の六十一の十四第一項の相手方» w b k) := by
+instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b : Ref «民法».«人») :
+    Decidable («第五十二条の六十一の十四第一項の相手方» w b) := by
   unfold «第五十二条の六十一の十四第一項の相手方»; infer_instance
 
 /-- 第一項: 内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要が
 あると認めるときは、当該電子決済等代行業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求める
 ことができる。 -/
-@[provision "52_61_14/1", term "電子決済等代行業者に対する報告又は資料の提出の求め" paraphrase "当該電子決済等代行業者に対し" en "request to an electronic payment intermediary service provider for reports or materials"]
+@[provision "52_61_14/1", term "内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため必要があると認めるときは、当該電子決済等代行業者に対し、その業務又は財産の状況に関し報告又は資料の提出を求めることができる"
+    en "the Prime Minister may, when deeming it necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of an electronic payment intermediary service provider, request that provider to report or submit materials on the status of its business or assets"]
 def «第五十二条の六十一の十四第一項_報告又は資料の提出を求めることができる»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人»)
     («求め» : Ref «報告又は資料の提出の求め») : Prop :=
-  «第五十二条の六十一の十四第一項の相手方» w «電子決済等代行業者» «求め» ∧
+  «第五十二条の六十一の十四第一項の相手方» w «電子決済等代行業者» ∧
   «第五十二条の六十一の十四第一項の必要があると認める» w «求め» ∧
-  «第五十二条の六十一の十四_業務又は財産の状況に関する求め» w «電子決済等代行業者» «求め»
+  w.«第五十二条の六十一の十四第一項_求めがその業務又は財産の状況に関するものである» «求め» = true
 
 instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b : Ref «民法».«人»)
     (k : Ref «報告又は資料の提出の求め») :
     Decidable («第五十二条の六十一の十四第一項_報告又は資料の提出を求めることができる» w b k) := by
   unfold «第五十二条の六十一の十四第一項_報告又は資料の提出を求めることができる»; infer_instance
 
+/-- 第一項: 報告又は資料の提出を求める行政機関（第五十九条により、第一項の権限を当該電子決済等代行業者について
+行う行政機関）。 -/
+@[provision "52_61_14/1", term "内閣総理大臣" en "the Prime Minister (organ making the request, under Article 59)"]
+def «第五十二条の六十一の十四第一項の求めをする行政機関»
+    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人») :
+    Ref «国家行政組織法».«行政機関» :=
+  «権限を行う行政機関» w.«to権限の委任の事実»
+    «第五十二条の六十一の十四第一項の報告又は資料の提出の求めの権限» «電子決済等代行業者»
+
 /-! ## 第二項 -/
 
 /-- 第二項: 電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認める
 とき（評価を要する概念）。 -/
 @[provision "52_61_14/2",
-    term "電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認めるとき" actor "内閣総理大臣"
-    en "when deemed particularly necessary to ensure the sound and appropriate operation of electronic payment intermediary services"
+    term "電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認めるとき" actor "内閣総理大臣"
+    en "when deeming it particularly necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of an electronic payment intermediary service provider"
     status "open"]
 def «第五十二条の六十一の十四第二項の特に必要があると認める»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («求め» : Ref «報告又は資料の提出の求め») :
@@ -243,8 +221,8 @@ instance (w : «第五十二条の六十一の十四の報告又は資料の提�
   unfold «第五十二条の六十一の十四第二項の特に必要があると認める»; infer_instance
 
 /-- 第二項: その必要の限度において（評価を要する概念）。 -/
-@[provision "52_61_14/2", term "その必要の限度において" context "第五十二条の六十一の十四第二項"
-    en "to the extent necessary (Article 52-61-14(2))" status "open"]
+@[provision "52_61_14/2", term "その必要の限度において"
+    en "to the extent necessary" status "open"]
 def «第五十二条の六十一の十四第二項の必要の限度において»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («求め» : Ref «報告又は資料の提出の求め») :
     Prop :=
@@ -255,61 +233,56 @@ instance (w : «第五十二条の六十一の十四の報告又は資料の提�
   unfold «第五十二条の六十一の十四第二項の必要の限度において»; infer_instance
 
 /-- 第二項: 相手方が当該電子決済等代行業者以外の者で、当該電子決済等代行業者と電子決済等代行業の業務に関して
-取引する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者であり、求めがその者に対する
-ものである。 -/
-@[provision "52_61_14/2"]
+取引する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者である。 -/
+@[provision "52_61_14/2", term "当該電子決済等代行業者と電子決済等代行業の業務に関して取引する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者（その者から委託（二以上の段階にわたる委託を含む。）を受けた者を含む。次項並びに次条第二項及び第五項において同じ。）に対し"
+    en "to a person transacting with that provider in connection with its electronic payment intermediary business or a person entrusted with that business by that provider"]
 def «第五十二条の六十一の十四第二項の相手方»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実»)
-    («電子決済等代行業者» «報告又は資料の提出を求められる者» : Ref «民法».«人»)
-    («求め» : Ref «報告又は資料の提出の求め») : Prop :=
-  w.«第五十二条の六十一の十四_報告又は資料の提出を求められる者» «求め» = «報告又は資料の提出を求められる者» ∧
+    («電子決済等代行業者» «報告又は資料の提出を求められる者» : Ref «民法».«人») : Prop :=
   «報告又は資料の提出を求められる者» ≠ «電子決済等代行業者» ∧
   («電子決済等代行業者と電子決済等代行業の業務に関して取引する者» w.«to電子決済等代行業者の取引及び委託の関係»
       «電子決済等代行業者» «報告又は資料の提出を求められる者» ∨
    «電子決済等代行業者から電子決済等代行業の業務の委託を受けた者» w.«to電子決済等代行業者の取引及び委託の関係»
       «電子決済等代行業者» «報告又は資料の提出を求められる者»)
 
-instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b p : Ref «民法».«人»)
-    (k : Ref «報告又は資料の提出の求め») : Decidable («第五十二条の六十一の十四第二項の相手方» w b p k) := by
+instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b p : Ref «民法».«人») :
+    Decidable («第五十二条の六十一の十四第二項の相手方» w b p) := by
   unfold «第五十二条の六十一の十四第二項の相手方»; infer_instance
 
 /-- 第二項: 内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため特に必要
 があると認めるときは、その必要の限度において、当該電子決済等代行業者と電子決済等代行業の業務に関して取引
 する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者に対し、当該電子決済等代行業者の
 業務又は財産の状況に関し報告又は資料の提出を求めることができる。 -/
-@[provision "52_61_14/2", term "電子決済等代行業者と取引する者等に対する報告又は資料の提出の求め" paraphrase "その必要の限度において、当該電子決済等代行業者と電子決済等代行業の業務に関して取引する者" en "request to counterparties or contractors of an electronic payment intermediary service provider for reports or materials"]
+@[provision "52_61_14/2", term "内閣総理大臣は、電子決済等代行業者の電子決済等代行業の健全かつ適切な運営を確保するため特に必要があると認めるときは、その必要の限度において、当該電子決済等代行業者と電子決済等代行業の業務に関して取引する者又は当該電子決済等代行業者から電子決済等代行業の業務の委託を受けた者（その者から委託（二以上の段階にわたる委託を含む。）を受けた者を含む。次項並びに次条第二項及び第五項において同じ。）に対し、当該電子決済等代行業者の業務又は財産の状況に関し報告又は資料の提出を求めることができる"
+    en "the Prime Minister may, when deeming it particularly necessary to ensure the sound and appropriate operation of the electronic payment intermediary services of an electronic payment intermediary service provider, request, to the extent necessary, a person transacting with that provider in its business or a person entrusted with that business by it to report or submit materials on the status of that provider's business or assets"]
 def «第五十二条の六十一の十四第二項_報告又は資料の提出を求めることができる»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実»)
     («電子決済等代行業者» «報告又は資料の提出を求められる者» : Ref «民法».«人»)
     («求め» : Ref «報告又は資料の提出の求め») : Prop :=
-  «第五十二条の六十一の十四第二項の相手方» w «電子決済等代行業者» «報告又は資料の提出を求められる者» «求め» ∧
+  «第五十二条の六十一の十四第二項の相手方» w «電子決済等代行業者» «報告又は資料の提出を求められる者» ∧
   «第五十二条の六十一の十四第二項の特に必要があると認める» w «求め» ∧
   «第五十二条の六十一の十四第二項の必要の限度において» w «求め» ∧
-  «第五十二条の六十一の十四_業務又は財産の状況に関する求め» w «電子決済等代行業者» «求め»
+  w.«第五十二条の六十一の十四第二項_求めが当該電子決済等代行業者の業務又は財産の状況に関するものである» «求め» = true
 
 instance (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») (b p : Ref «民法».«人»)
     (k : Ref «報告又は資料の提出の求め») :
     Decidable («第五十二条の六十一の十四第二項_報告又は資料の提出を求めることができる» w b p k) := by
   unfold «第五十二条の六十一の十四第二項_報告又は資料の提出を求めることができる»; infer_instance
 
-/-- 第一項・第二項: 報告又は資料の提出を求める行政機関（第五十九条により、その権限を行う行政機関。権限に係る
-者は、業務又は財産の状況が問題となる電子決済等代行業者である。）。 -/
-@[provision "52_61_14/1"]
-def «報告又は資料の提出を求める行政機関»
-    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人»)
-    («求め» : Ref «報告又は資料の提出の求め») : Ref «国家行政組織法».«行政機関» :=
-  if w.«第五十二条の六十一の十四_報告又は資料の提出を求められる者» «求め» = «電子決済等代行業者» then
-    «権限を行う行政機関» w.«to権限の委任の事実»
-      «第五十二条の六十一の十四第一項の報告又は資料の提出の求めの権限» «電子決済等代行業者»
-  else
-    «権限を行う行政機関» w.«to権限の委任の事実»
-      «第五十二条の六十一の十四第二項の報告又は資料の提出の求めの権限» «電子決済等代行業者»
+/-- 第二項: 報告又は資料の提出を求める行政機関（第五十九条により、第二項の権限を当該電子決済等代行業者について
+行う行政機関。権限に係る者は、業務又は財産の状況が問題となる電子決済等代行業者である。）。 -/
+@[provision "52_61_14/2", term "内閣総理大臣" en "the Prime Minister (organ making the request, under Article 59)"]
+def «第五十二条の六十一の十四第二項の求めをする行政機関»
+    (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («電子決済等代行業者» : Ref «民法».«人») :
+    Ref «国家行政組織法».«行政機関» :=
+  «権限を行う行政機関» w.«to権限の委任の事実»
+    «第五十二条の六十一の十四第二項の報告又は資料の提出の求めの権限» «電子決済等代行業者»
 
 /-! ## 第三項 -/
 
 /-- 第三項: 報告又は資料の提出を拒むことについての正当な理由（評価を要する概念）。 -/
-@[provision "52_61_14/3", term "正当な理由" context "第五十二条の六十一の十四第三項"
-    en "justifiable grounds (Article 52-61-14(3))" status "open"]
+@[provision "52_61_14/3", term "正当な理由"
+    en "justifiable grounds" status "open"]
 def «第五十二条の六十一の十四第三項の正当な理由»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実») («求め» : Ref «報告又は資料の提出の求め») :
     Prop :=
@@ -322,7 +295,8 @@ instance (w : «第五十二条の六十一の十四の報告又は資料の提�
 /-- 第三項: 電子決済等代行業者と電子決済等代行業の業務に関して取引する者又は電子決済等代行業者から電子決済
 等代行業の業務の委託を受けた者は、正当な理由があるときは、前項の規定による報告又は資料の提出を拒むことが
 できる。 -/
-@[provision "52_61_14/3", term "電子決済等代行業者と取引する者等による報告又は資料の提出の拒否" paraphrase "前項の規定による報告又は資料の提出を拒むことができる" en "refusal by counterparties or contractors of an intermediary to submit reports or materials"]
+@[provision "52_61_14/3", term "電子決済等代行業者と電子決済等代行業の業務に関して取引する者又は電子決済等代行業者から電子決済等代行業の業務の委託を受けた者は、正当な理由があるときは、前項の規定による報告又は資料の提出を拒むことができる"
+    en "a person transacting with an electronic payment intermediary service provider in its business or a person entrusted with that business by the provider may refuse a report or submission of materials under the preceding paragraph when it has justifiable grounds"]
 def «第五十二条の六十一の十四第三項_提出を拒むことができる»
     (w : «第五十二条の六十一の十四の報告又は資料の提出の求めの事実»)
     («電子決済等代行業者» «報告又は資料の提出を求められる者» : Ref «民法».«人»)

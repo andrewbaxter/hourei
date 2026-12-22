@@ -31,7 +31,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の三十: 会社法第四百三十五条第二項の規定により作成される一の事業年度に係る一の事業報告及び
 附属明細書。 -/
-@[provision "52_30/1", entity]
+@[provision "52_30/1", term "銀行持株会社の事業報告及び附属明細書" en "the bank holding company's business report and annexed detailed statements", entity]
 structure «第五十二条の三十の事業報告等» where
   deriving Repr, DecidableEq
 
@@ -46,12 +46,15 @@ structure «第五十二条の三十の事業報告等の事実» extends «持�
   /-- 附属明細書に、内閣府令で定める記載事項又は記録事項を記載し、又は記録したか（委任事項）。 -/
   «第五十二条の三十_附属明細書に内閣府令で定める事項を記載し又は記録した» :
     Ref «第五十二条の三十の事業報告等» → Bool
+attribute [provision "52_30/1", term "会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する" en "prepare under Article 435(2) of the Companies Act (who prepares them)"] «銀行法».«第五十二条の三十の事業報告等の事実».«第五十二条の三十_事業報告等を作成する者»
+attribute [provision "52_30/1", term "事業報告" "の記載事項又は記録事項" en "matters to be stated or recorded in the business report"] «銀行法».«第五十二条の三十の事業報告等の事実».«第五十二条の三十_事業報告に内閣府令で定める事項を記載し又は記録した»
+attribute [provision "52_30/1", term "附属明細書" "の記載事項又は記録事項" en "matters to be stated or recorded in the annexed detailed statements"] «銀行法».«第五十二条の三十の事業報告等の事実».«第五十二条の三十_附属明細書に内閣府令で定める事項を記載し又は記録した»
 
 /-! ## 第五十二条の三十 -/
 
 /-- 第五十二条の三十: 事業報告等が、その銀行持株会社が会社法第四百三十五条第二項の規定により作成する
 銀行持株会社の事業報告及び附属明細書である。 -/
-@[provision "52_30/1"]
+@[provision "52_30/1", term "銀行持株会社が会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する" en "a bank holding company prepares under Article 435(2) of the Companies Act"]
 def «第五十二条の三十_銀行持株会社が作成する事業報告等» (w : «第五十二条の三十の事業報告等の事実»)
     («銀行持株会社» : Ref «民法».«人») («事業報告等» : Ref «第五十二条の三十の事業報告等») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
@@ -64,7 +67,7 @@ instance (w : «第五十二条の三十の事業報告等の事実») (p : Ref 
 
 /-- 第五十二条の三十: 銀行持株会社が会社法第四百三十五条第二項の規定により作成する銀行持株会社の事業報告の
 記載事項又は記録事項は、内閣府令で定める（委任事項）。事業報告にその事項を記載し、又は記録した。 -/
-@[provision "52_30/1", term "銀行持株会社の事業報告の記載事項又は記録事項" paraphrase "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's business report" status "delegated"]
+@[provision "52_30/1", term "事業報告" "の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's business report" status "delegated"]
 def «第五十二条の三十の事業報告の記載事項又は記録事項を満たす» (w : «第五十二条の三十の事業報告等の事実»)
     («事業報告等» : Ref «第五十二条の三十の事業報告等») : Prop :=
   w.«第五十二条の三十_事業報告に内閣府令で定める事項を記載し又は記録した» «事業報告等» = true
@@ -75,7 +78,7 @@ instance (w : «第五十二条の三十の事業報告等の事実») (r : Ref 
 
 /-- 第五十二条の三十: 銀行持株会社が会社法第四百三十五条第二項の規定により作成する銀行持株会社の附属明細書の
 記載事項又は記録事項は、内閣府令で定める（委任事項）。附属明細書にその事項を記載し、又は記録した。 -/
-@[provision "52_30/1", term "銀行持株会社の附属明細書の記載事項又は記録事項" paraphrase "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's annexed detailed statements" status "delegated"]
+@[provision "52_30/1", term "附属明細書" "の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's annexed detailed statements" status "delegated"]
 def «第五十二条の三十の附属明細書の記載事項又は記録事項を満たす» (w : «第五十二条の三十の事業報告等の事実»)
     («事業報告等» : Ref «第五十二条の三十の事業報告等») : Prop :=
   w.«第五十二条の三十_附属明細書に内閣府令で定める事項を記載し又は記録した» «事業報告等» = true
@@ -86,7 +89,8 @@ instance (w : «第五十二条の三十の事業報告等の事実») (r : Ref 
 
 /-- 第五十二条の三十: 銀行持株会社が作成する事業報告及び附属明細書が、内閣府令で定める記載事項又は記録事項を
 満たす（その銀行持株会社が作成するものでなければ本条は適用されない。）。 -/
-@[provision "52_30/1", term "銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項" en "matters to be stated or recorded in a bank holding company's business report and annexed detailed statements"]
+@[provision "52_30/1", term "銀行持株会社が会社法第四百三十五条第二項（計算書類等の作成及び保存）の規定により作成する銀行持株会社の事業報告及び附属明細書の記載事項又は記録事項は、内閣府令で定める"
+    en "the matters to be stated or recorded in the business report and annexed detailed statements of a bank holding company, prepared by it under Article 435(2) of the Companies Act, are specified by Cabinet Office Order"]
 def «第五十二条の三十の事業報告等の記載事項等を満たす» (w : «第五十二条の三十の事業報告等の事実»)
     («銀行持株会社» : Ref «民法».«人») («事業報告等» : Ref «第五十二条の三十の事業報告等») : Prop :=
   «第五十二条の三十_銀行持株会社が作成する事業報告等» w «銀行持株会社» «事業報告等» →

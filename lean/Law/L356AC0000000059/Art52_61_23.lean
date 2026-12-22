@@ -46,7 +46,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 協会が会員に対して求める事項の別。 -/
-@[provision "52_61_23/2"]
+@[provision "52_61_23/2", term "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "explanation in writing or orally, or submission of materials (kind of request)"]
 inductive «代行協会が会員に求める事項» where
   /-- 文書による説明。 -/
   | «文書による説明»
@@ -55,20 +55,23 @@ inductive «代行協会が会員に求める事項» where
   /-- 資料の提出。 -/
   | «資料の提出»
   deriving Repr, DecidableEq
+attribute [provision "52_61_23/2", term "文書" en "explanation in writing"] «銀行法».«代行協会が会員に求める事項».«文書による説明»
+attribute [provision "52_61_23/2", term "口頭" en "oral explanation"] «銀行法».«代行協会が会員に求める事項».«口頭による説明»
+attribute [provision "52_61_23/2", term "資料の提出" en "submission of materials"] «銀行法».«代行協会が会員に求める事項».«資料の提出»
 
 /-- 第一項: 電子決済等代行業の利用者から協会への、会員の営む電子決済等代行業に関する一の苦情の解決の申出。 -/
-@[provision "52_61_23/1", entity]
+@[provision "52_61_23/1", term "解決の申出" en "request for resolution (of a complaint)", entity]
 structure «第五十二条の六十一の二十三_苦情の解決の申出» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 苦情の解決について協会が会員に対して行つた一の説明又は資料の提出の求め。 -/
-@[provision "52_61_23/2", entity]
+@[provision "52_61_23/2", term "当該会員に対し、文書若しくは口頭による説明を求め、又は資料の提出を求める" en "request to the member for explanation in writing or orally, or for submission of materials", entity]
 structure «第五十二条の六十一の二十三_説明等の求め» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十一の二十三の判断に必要な、苦情の解決の申出、その処理、説明等の求めに関する事実。協会と会員は
 第五十二条の六十一の二十四の事実（認定、社員、電子決済等代行業者）で判断する。 -/
-@[provision "52_61_23/1", situation]
+@[provision "52_61_23", situation]
 structure «第五十二条の六十一の二十三の事実» extends «第五十二条の六十一の二十四の事実» where
   /-- 申出をした者（申出人）。 -/
   «第五十二条の六十一の二十三_申出人» : Ref «第五十二条の六十一の二十三_苦情の解決の申出» → Ref «民法».«人»
@@ -106,46 +109,23 @@ structure «第五十二条の六十一の二十三の事実» extends «第五�
   /-- 第四項: 協会が申出、苦情に係る事情及びその解決の結果について会員に周知させているか。 -/
   «代行協会が申出と事情と解決の結果を会員に周知させている» :
     Ref «第五十二条の六十一の二十三_苦情の解決の申出» → Bool
-attribute [provision "52_61_23/1", term "申出人" en "complainant"] «銀行法».«第五十二条の六十一の二十三の事実».«第五十二条の六十一の二十三_申出人»
-attribute [provision "52_61_23/1", term "苦情の対象となつた者が会員である" paraphrase "会員の営む電子決済等代行業に関する苦情" en "the person complained about is a member of the association"] «銀行法».«第五十二条の六十一の二十三の事実».«第五十二条の六十一の二十三_苦情に係る会員»
+attribute [provision "52_61_23/1", term "申出人" en "the complainant"] «銀行法».«第五十二条の六十一の二十三の事実».«第五十二条の六十一の二十三_申出人»
+attribute [provision "52_61_23/1", term "認定電子決済等代行事業者協会は、電子決済等代行業の利用者から会員の営む電子決済等代行業に関する苦情について解決の申出があつた" en "the certified association to which the request for resolution was made"] «銀行法».«第五十二条の六十一の二十三の事実».«第五十二条の六十一の二十三_申出を受けた協会»
+attribute [provision "52_61_23/1", term "会員の営む電子決済等代行業に関する苦情" en "the member whose electronic payment intermediary services the complaint concerns"] «銀行法».«第五十二条の六十一の二十三の事実».«第五十二条の六十一の二十三_苦情に係る会員»
+attribute [provision "52_61_23/1", term "電子決済等代行業の利用者" en "user of electronic payment intermediary services (whether the person is one)"] «銀行法».«第五十二条の六十一の二十三の事実».«電子決済等代行業の利用者である»
 attribute [provision "52_61_23/1", term "会員の営む電子決済等代行業に関する" en "concerns electronic payment intermediary services conducted by a member"] «銀行法».«第五十二条の六十一の二十三の事実».«苦情が会員の営む電子決済等代行業に関する»
-attribute [provision "52_61_23/1", term "その相談に応じた" paraphrase "その相談に応じ" en "the association has responded to the consultation on the complaint"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が苦情の相談に応じた»
-attribute [provision "52_61_23/1", term "その苦情に係る事情を調査した" paraphrase "その苦情に係る事情を調査する" en "the association has investigated the circumstances of the complaint"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が苦情に係る事情を調査した»
-attribute [provision "52_61_23/1", term "当該会員に対しその苦情の内容を通知してその迅速な処理を求めた" paraphrase "当該会員に対しその苦情の内容を通知してその迅速な処理を求め" en "the association has notified the member of the content of the complaint and requested its prompt handling"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が会員に苦情の内容を通知して迅速な処理を求めた»
-attribute [provision "52_61_23/2", term "求めた事項" paraphrase "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "matter requested"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が求めた事項»
-attribute [provision "52_61_23/3", term "会員が求めを拒んだ" paraphrase "これを拒んではならない" en "the member has refused the request"] «銀行法».«第五十二条の六十一の二十三の事実».«会員が代行協会の求めを拒んだ»
-attribute [provision "52_61_23/4", term "申出、苦情に係る事情及びその解決の結果について会員に周知させている" paraphrase "第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させ" en "the association has informed members of the request, the circumstances of the complaint and the result of its resolution"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が申出と事情と解決の結果を会員に周知させている»
+attribute [provision "52_61_23/1", term "その相談に応じ" en "responds to the consultation"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が苦情の相談に応じた»
+attribute [provision "52_61_23/1", term "申出人に必要な助言をし" en "gives the complainant the necessary advice"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が申出人に必要な助言をした»
+attribute [provision "52_61_23/1", term "その苦情に係る事情を調査" en "investigates the circumstances of the complaint"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が苦情に係る事情を調査した»
+attribute [provision "52_61_23/1", term "当該会員に対しその苦情の内容を通知してその迅速な処理を求め" en "notifies the member of the content of the complaint and requests its prompt handling"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が会員に苦情の内容を通知して迅速な処理を求めた»
+attribute [provision "52_61_23/3", term "前項の規定による求め" en "request under the preceding paragraph"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会から会員への説明等の求め»
+attribute [provision "52_61_23/2", term "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "kind of the request"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が求めた事項»
+attribute [provision "52_61_23/2", term "苦情の解決について必要があると認める" en "deems it necessary for resolving the complaint"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が苦情の解決について必要があると認めた»
+attribute [provision "52_61_23/3", term "これを拒ん" en "refuses it"] «銀行法».«第五十二条の六十一の二十三の事実».«会員が代行協会の求めを拒んだ»
+attribute [provision "52_61_23/3", term "正当な理由" en "justifiable grounds (for refusing)"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会の求めを拒んだことに正当な理由がある»
+attribute [provision "52_61_23/4", term "第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させ" en "informs members of the request under paragraph (1), the circumstances of the complaint and the result of its resolution"] «銀行法».«第五十二条の六十一の二十三の事実».«代行協会が申出と事情と解決の結果を会員に周知させている»
 
 /-! ## 用語 -/
-
-/-- 申出を受けた者が認定電子決済等代行事業者協会である（第二条第二十三項）。 -/
-@[provision "52_61_23/1"]
-def «苦情の申出を受けた者が認定電子決済等代行事業者協会» (w : «第五十二条の六十一の二十三の事実»)
-    («認定電子決済等代行事業者協会» : Ref «民法».«人») (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») :
-    Prop :=
-  w.«第五十二条の六十一の二十三_申出を受けた協会» x = «認定電子決済等代行事業者協会» ∧
-  «第五十二条の六十一の二十四_認定電子決済等代行事業者協会である» w.«to第五十二条の六十一の二十四の事実»
-    «認定電子決済等代行事業者協会»
-
-instance (w : «第五十二条の六十一の二十三の事実») (a : Ref «民法».«人»)
-    (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») :
-    Decidable («苦情の申出を受けた者が認定電子決済等代行事業者協会» w a x) := by
-  unfold «苦情の申出を受けた者が認定電子決済等代行事業者協会»; infer_instance
-
-/-- 会員（第五十二条の六十一の十九第一項第二号）: 苦情の対象となつた者が電子決済等代行業者であつて、当該協会の
-社員である（第五十二条の六十一の二十四の `«第五十二条の六十一の二十四_代行協会の会員»` で判断する。）。 -/
-@[provision "52_61_23/1"]
-def «苦情の対象が代行協会の会員» (w : «第五十二条の六十一の二十三の事実»)
-    («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
-    (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») : Prop :=
-  w.«第五十二条の六十一の二十三_苦情に係る会員» x = «会員» ∧
-  «第五十二条の六十一の二十四_代行協会の会員» w.«to第五十二条の六十一の二十四の事実»
-    «認定電子決済等代行事業者協会» «会員»
-
-instance (w : «第五十二条の六十一の二十三の事実») (a m : Ref «民法».«人»)
-    (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») :
-    Decidable («苦情の対象が代行協会の会員» w a m x) := by
-  unfold «苦情の対象が代行協会の会員»; infer_instance
 
 /-- 電子決済等代行業の利用者。この法律は定義しないので入力とする。 -/
 @[provision "52_61_23/1", term "電子決済等代行業の利用者"
@@ -160,12 +140,16 @@ instance (w : «第五十二条の六十一の二十三の事実») (p : Ref «�
 
 /-- 第一項: 認定電子決済等代行事業者協会が、電子決済等代行業の利用者から会員の営む電子決済等
 代行業に関する苦情について解決の申出を受けた。 -/
-@[provision "52_61_23/1", term "苦情について解決の申出" context "認定電子決済等代行事業者協会" en "request for resolution of a complaint (certified association of electronic payment intermediary service providers)"]
+@[provision "52_61_23/1", term "電子決済等代行業の利用者から会員の営む電子決済等代行業に関する苦情について解決の申出があつた"
+    en "a user of electronic payment intermediary services has requested resolution of a complaint concerning services conducted by a member"]
 def «第五十二条の六十一の二十三第一項の申出» (w : «第五十二条の六十一の二十三の事実»)
     («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») : Prop :=
-  «苦情の申出を受けた者が認定電子決済等代行事業者協会» w «認定電子決済等代行事業者協会» x ∧
-  «苦情の対象が代行協会の会員» w «認定電子決済等代行事業者協会» «会員» x ∧
+  w.«第五十二条の六十一の二十三_申出を受けた協会» x = «認定電子決済等代行事業者協会» ∧
+  «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «認定電子決済等代行事業者協会» ∧
+  w.«第五十二条の六十一の二十三_苦情に係る会員» x = «会員» ∧
+  «第五十二条の六十一の二十四_代行協会の会員» w.«to第五十二条の六十一の二十四の事実»
+    «認定電子決済等代行事業者協会» «会員» ∧
   «申出人が電子決済等代行業の利用者» w (w.«第五十二条の六十一の二十三_申出人» x) ∧
   w.«苦情が会員の営む電子決済等代行業に関する» x = true
 
@@ -180,7 +164,7 @@ instance (w : «第五十二条の六十一の二十三の事実») (a m : Ref �
 代行業に関する苦情について解決の申出があつたときは、その相談に応じ、申出人に必要な助言をし、
 その苦情に係る事情を調査するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を
 求めなければならない。期限の定めがないので継続的な義務。協会が申出人に対して負う。申出がなければ none。 -/
-@[provision "52_61_23/1", term "苦情の相談、助言、調査及び通知" context "認定電子決済等代行事業者協会" paraphrase "その相談に応じ、申出人に必要な助言をし、その苦情に係る事情を調査するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を求めなければならない" en "consultation, advice, investigation and notification on a complaint"]
+@[provision "52_61_23/1", term "認定電子決済等代行事業者協会は、電子決済等代行業の利用者から会員の営む電子決済等代行業に関する苦情について解決の申出があつたときは、その相談に応じ、申出人に必要な助言をし、その苦情に係る事情を調査するとともに、当該会員に対しその苦情の内容を通知してその迅速な処理を求めなければならない" en "when a user requests resolution of a complaint concerning a member's services, the certified association shall respond to the consultation, advise the complainant, investigate the circumstances, and notify the member of the complaint and request its prompt handling"]
 def «第五十二条の六十一の二十三第一項の苦情対応義務» (w : «第五十二条の六十一の二十三の事実»)
     («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») :
@@ -221,8 +205,8 @@ instance (w : «第五十二条の六十一の二十三の事実») (a m : Ref �
 /-! ## 第二項 説明又は資料の提出の求め -/
 
 /-- 第二項: 前項の申出に係る苦情の解決について必要があると認めるとき（協会の判断）。 -/
-@[provision "52_61_23/2", term "苦情の解決について必要があると認めるとき" context "認定電子決済等代行事業者協会"
-    en "when deemed necessary for resolving the complaint" status "open"]
+@[provision "52_61_23/2", term "苦情の解決について必要があると認める" actor "認定電子決済等代行事業者協会"
+    en "deems it necessary for resolving the complaint" status "open"]
 def «第五十二条の六十一の二十三第二項の必要があると認める» (w : «第五十二条の六十一の二十三の事実»)
     (r : Ref «第五十二条の六十一の二十三_説明等の求め») : Prop :=
   w.«代行協会が苦情の解決について必要があると認めた» r = true
@@ -235,7 +219,7 @@ instance (w : «第五十二条の六十一の二十三の事実») (r : Ref «�
 認めるときは、当該会員に対し、文書若しくは口頭による説明を求め、又は資料の提出を求めることが
 できる。この求めがその規定によるものである（その申出について協会が当該会員に対して行つた求めであつて、
 必要があると認めたもの）。 -/
-@[provision "52_61_23/2", term "説明又は資料の提出の求め" context "認定電子決済等代行事業者協会" paraphrase "文書若しくは口頭による説明を求め、又は資料の提出を求める" en "request for explanation or submission of materials"]
+@[provision "52_61_23/2", term "認定電子決済等代行事業者協会は、前項の申出に係る苦情の解決について必要があると認めるときは、当該会員に対し、文書若しくは口頭による説明を求め、又は資料の提出を求めることができる" en "the certified association may, when it deems it necessary for resolving the complaint, request the member to explain in writing or orally, or to submit materials"]
 def «第五十二条の六十一の二十三第二項の求めをすることができる» (w : «第五十二条の六十一の二十三の事実»)
     («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») (r : Ref «第五十二条の六十一の二十三_説明等の求め») :
@@ -252,7 +236,7 @@ instance (w : «第五十二条の六十一の二十三の事実») (a m : Ref �
 /-! ## 第三項 会員の拒否の禁止 -/
 
 /-- 第三項: 正当な理由（判断を要する事項）。 -/
-@[provision "52_61_23/3", term "正当な理由" context "認定電子決済等代行事業者協会の求めの拒否"
+@[provision "52_61_23/3", term "正当な理由"
     en "justifiable grounds for refusing the association's request" status "open"]
 def «第五十二条の六十一の二十三第三項の正当な理由» (w : «第五十二条の六十一の二十三の事実»)
     (r : Ref «第五十二条の六十一の二十三_説明等の求め») : Prop :=
@@ -265,11 +249,10 @@ instance (w : «第五十二条の六十一の二十三の事実») (r : Ref «�
 /-- 第三項: 会員は、認定電子決済等代行事業者協会から前項の規定による求めがあつたときは、
 正当な理由がないのに、これを拒んではならない。会員がその申出について前項の規定による求めを正当な理由なく
 拒んだ（違反）。 -/
-@[provision "52_61_23/3", term "求めの拒否の禁止" context "認定電子決済等代行事業者協会の会員" paraphrase "正当な理由がないのに、これを拒んではならない" en "prohibition on members refusing the association's request"]
+@[provision "52_61_23/3", term "会員は、認定電子決済等代行事業者協会から前項の規定による求めがあつたときは、正当な理由がないのに、これを拒んではならない" en "a member shall not refuse a request under the preceding paragraph from the certified association without justifiable grounds"]
 def «第五十二条の六十一の二十三第三項違反» (w : «第五十二条の六十一の二十三の事実»)
     («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») : Prop :=
-  «苦情の対象が代行協会の会員» w «認定電子決済等代行事業者協会» «会員» x ∧
   ∃ r ∈ w.«代行協会から会員への説明等の求め» x,
     «第五十二条の六十一の二十三第二項の求めをすることができる» w «認定電子決済等代行事業者協会» «会員» x r ∧
     unless' (w.«会員が代行協会の求めを拒んだ» r = true) («第五十二条の六十一の二十三第三項の正当な理由» w r)
@@ -284,7 +267,7 @@ instance (w : «第五十二条の六十一の二十三の事実») (a m : Ref �
 /-- 第四項: 認定電子決済等代行事業者協会は、第一項の申出、苦情に係る事情及びその解決の結果に
 ついて会員に周知させなければならない。期限の定めがないので継続的な義務。協会が負い、特定の者に対して負うもの
 ではない。申出がなければ none。 -/
-@[provision "52_61_23/4", term "申出、苦情に係る事情及び解決の結果の会員への周知" context "認定電子決済等代行事業者協会" paraphrase "第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させなければならない" en "informing members of complaints, circumstances and resolutions"]
+@[provision "52_61_23/4", term "認定電子決済等代行事業者協会は、第一項の申出、苦情に係る事情及びその解決の結果について会員に周知させなければならない" en "the certified association shall inform members of the requests under paragraph (1), the circumstances of the complaints and the results of their resolution"]
 def «第五十二条の六十一の二十三第四項の周知義務» (w : «第五十二条の六十一の二十三の事実»)
     («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十三_苦情の解決の申出») :

@@ -21,9 +21,10 @@ import Law.L336AC0000000159.Art35_3_11
   一部（手数料を含む。以下同じ。）の支払分」の一回分（額と支払の時期。人を含まない記録）。取引に定められた支払分は
   取引の事実 `«第三十五条の三の八_各回ごとの支払分»`。第三十五条の三の十八第二項・第三十五条の三の十九の
   「第三十五条の三の八第三号の支払分」は `«第三十五条の三の八第三号の支払分» w t s`。
-* `«第三十五条の三の八第一号から第七号までの事項の記載»` と各号の定義 `«第三十五条の三の八第一号»` 〜
-  `«第三十五条の三の八第七号»`、`«第三十五条の三の八第一号から第七号までの事項»`（取引と記載の記録の上の定義）。
-  第三十五条の三の九が呼ぶ。
+* 記載の記録 `«第三十五条の三の八の記載»` と各号の定義 `«第三十五条の三の八第一号»` 〜
+  `«第三十五条の三の八第七号»`（取引と記載の記録の上の定義）。第三十五条の三の九が呼ぶ。第一号から第七号までを
+  合わせた定義・記録は置かない（本条には「第一号から第七号まで」の語がない。参照符号化の
+  `«第三十五条の三の八第一号から第七号までの事項の記載»`・`«第三十五条の三の八第一号から第七号までの事項»` は廃した。）。
 * 状況 `«第三十五条の三の八の事実»` — 第三十五条の三の十の `«申込みの撤回等の事実»`（受領契約・取引・特定契約・
   申込みの態様）と第三十条の `«第三十条の事実»`（第二十九条の二の書面の実体と事実、遅滞なく交付したか）を拡張する。
 
@@ -63,26 +64,26 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 -- lint: allow duplicate-definition 35_3_8/1 本条第一項の「経済産業省令・内閣府令で定めるところ」は第二十九条の二の委任とは別の委任事項で、同条の書面の事実（その書面を省令で定めるところにより交付したか）を再利用して読むので本体が同じになる
--- lint: allow duplicate-field 35_3_8/1 «記載した支払総額»・«商品の引渡時期若しくは権利の移転時期又は役務の提供時期»・«契約の解除に関する事項» は本条の書面（個別信用購入あつせん関係販売業者等が交付する書面）に記載したかの問いであり、第二十九条の三第一項・第二項の書面（ローン提携販売業者が交付する書面）の同名の欄とは別の書面についての別の問いである。同条の記載の記録は記載事項が異なる（分割返済金・借入金等）ので親にも引数にもできない。
+-- lint: allow duplicate-field 35_3_8/1 «契約の解除に関する事項» は本条の書面（個別信用購入あつせん関係販売業者等が交付する書面）に記載したかの問いであり、第三十五条の三の九第四項の書面（個別信用購入あつせん業者が交付する書面）の同名の欄とは別の書面についての別の問いである。
 
 /-! ## 支払分（第三号） -/
 
 /-- 第三号: 個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部
 （当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。）の支払分の一回分。 -/
-@[provision "35_3_8/1/3"]
+@[provision "35_3_8/1/3", term "支払分" en "installment payment"]
 structure «支払分» where
   /-- その回の支払分の額（円。手数料を含む。）。 -/
   «額» : Nat
   /-- その回の支払の時期。 -/
   «支払の時期» : Date
   deriving Repr, DecidableEq
-attribute [provision "35_3_8/1/3", term "支払分の額" en "amount of the installment payment"] «割賦販売法».«支払分».«額»
+attribute [provision "35_3_8/1/3", term "額" en "amount (of the installment payment)"] «割賦販売法».«支払分».«額»
 attribute [provision "35_3_8/1/3", term "支払の時期" en "time of payment"] «割賦販売法».«支払分».«支払の時期»
 
-/-- 第一項第一号から第七号までの事項の記載（第三十五条の三の九第二項第一号・第四項第一号も同じ）。
-一の書面に記載した事項の記録（人を含まない。）。 -/
-@[provision "35_3_8/1"]
-structure «第三十五条の三の八第一号から第七号までの事項の記載» where
+/-- 第一項の書面の記載事項（第一号から第九号まで）の記録（人を含まない。第三十五条の三の九第二項第一号・第四項
+第一号の「前条第一号から第七号までの事項」の記載もこの記録の第一号から第七号までの欄で読む。）。 -/
+@[provision "35_3_8/1", term "次の事項" en "the following matters (as stated in the document)"]
+structure «第三十五条の三の八の記載» where
   /-- 第一号: 商品若しくは権利又は役務の種類を記載したか。 -/
   «商品若しくは権利又は役務の種類» : Bool
   /-- 第二号: 記載した支払総額（円。記載しないときは none）。 -/
@@ -103,21 +104,6 @@ structure «第三十五条の三の八第一号から第七号までの事項�
   /-- 第七号: 商品若しくは権利若しくは提供される役務を利用する業務の提供又はあつせんについての条件に
   関する基本的な事項を記載したか。 -/
   «業務の提供又はあつせんについての条件に関する基本的な事項» : Bool
-  deriving Repr, DecidableEq
-attribute [provision "35_3_8/1/1", term "商品若しくは権利又は役務の種類を記載した" paraphrase "商品若しくは権利又は役務の種類" en "has stated the type of goods, rights or services"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«商品若しくは権利又は役務の種類»
-attribute [provision "35_3_8/1/2", term "支払総額" en "total amount of payment stated"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«記載した支払総額»
-attribute [provision "35_3_8/1/3", term "支払分の支払の方法を記載した" paraphrase "その支払の時期及び方法" en "has stated the method of paying the installments"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«支払分の支払の方法»
-attribute [provision "35_3_8/1/4", term "商品の引渡時期若しくは権利の移転時期又は役務の提供時期を記載した" paraphrase "商品の引渡時期若しくは権利の移転時期又は役務の提供時期" en "has stated the time of delivery of goods, transfer of rights or provision of services"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«商品の引渡時期若しくは権利の移転時期又は役務の提供時期»
-attribute [provision "35_3_8/1/4", term "役務の提供期間を記載した" paraphrase "役務の提供期間又は権利の行使により受けることができる役務の提供期間" en "has stated the period of service provision"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«役務の提供期間»
-attribute [provision "35_3_8/1/5", term "再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項を記載した" paraphrase "商品若しくは権利の再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項" en "has stated the basic terms for resale, consignment sale or provision of similar services"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項»
-attribute [provision "35_3_8/1/6", term "購入する必要のある商品の商品名を記載した" paraphrase "その商品名" en "has stated the name of the goods that must be purchased"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«購入する必要のある商品の商品名»
-attribute [provision "35_3_8/1/7", term "業務の提供又はあつせんについての条件に関する基本的な事項を記載した" paraphrase "商品若しくは権利若しくは提供される役務を利用する業務の提供又はあつせんについての条件に関する基本的な事項" en "has stated the basic terms for providing or arranging work using the goods, rights or services"] «割賦販売法».«第三十五条の三の八第一号から第七号までの事項の記載».«業務の提供又はあつせんについての条件に関する基本的な事項»
-
-/-- 第一項の書面の記載事項（第一号から第七号まで、第八号、第九号）の記録（人を含まない。）。 -/
-@[provision "35_3_8/1"]
-structure «第三十五条の三の八の記載» where
-  /-- 第一号から第七号までの事項。 -/
-  «第一号から第七号まで» : «第三十五条の三の八第一号から第七号までの事項の記載»
   /-- 第八号: 当該契約の解除に関する事項を記載したか。 -/
   «契約の解除に関する事項» : Bool
   /-- 第八号括弧書: 第三十五条の三の十第五項本文の規定により当該契約が解除されたものとみなされることに
@@ -129,9 +115,20 @@ structure «第三十五条の三の八の記載» where
   /-- 第九号: 経済産業省令・内閣府令で定める事項を記載したか（委任事項）。 -/
   «第九号の府令で定める事項» : Bool
   deriving Repr, DecidableEq
-attribute [provision "35_3_8/1/8", term "当該契約の解除に関する事項を記載した" paraphrase "当該契約の解除に関する事項" en "has stated matters concerning cancellation of the contract"] «割賦販売法».«第三十五条の三の八の記載».«契約の解除に関する事項»
-attribute [provision "35_3_8/1/8", term "第三十五条の三の十第五項本文の規定により当該契約が解除されたものとみなされることに関する事項を記載した" paraphrase "同条第五項本文の規定により当該契約が解除されたものとみなされることに関する事項" en "has stated matters concerning deemed cancellation of the contract under Article 35-3-10(5)"] «割賦販売法».«第三十五条の三の八の記載».«第三十五条の三の十第五項本文のみなし解除に関する事項»
-attribute [provision "35_3_8/1/8", term "第三十五条の三の十一第七項本文の規定により当該契約が解除されたものとみなされることに関する事項を記載した" paraphrase "同条第七項本文の規定により当該契約が解除されたものとみなされることに関する事項" en "has stated matters concerning deemed cancellation of the contract under Article 35-3-11(7)"] «割賦販売法».«第三十五条の三の八の記載».«第三十五条の三の十一第七項本文のみなし解除に関する事項»
+attribute [provision "35_3_8/1/1", term "商品若しくは権利又は役務の種類" en "type of goods, rights or services (stated)"] «割賦販売法».«第三十五条の三の八の記載».«商品若しくは権利又は役務の種類»
+attribute [provision "35_3_8/1/2", term "支払総額" en "total amount of payment stated"] «割賦販売法».«第三十五条の三の八の記載».«記載した支払総額»
+attribute [provision "35_3_8/1/3", term "個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。以下同じ。）の支払分の額並びにその支払の時期" en "amount of each installment and its time of payment (stated)"] «割賦販売法».«第三十五条の三の八の記載».«記載した各回ごとの支払分»
+attribute [provision "35_3_8/1/3", term "方法" en "method (of paying the installments, stated)"] «割賦販売法».«第三十五条の三の八の記載».«支払分の支払の方法»
+attribute [provision "35_3_8/1/4", term "商品の引渡時期若しくは権利の移転時期又は役務の提供時期" en "time of delivery of goods, transfer of rights or provision of services (stated)"] «割賦販売法».«第三十五条の三の八の記載».«商品の引渡時期若しくは権利の移転時期又は役務の提供時期»
+attribute [provision "35_3_8/1/4", term "役務の提供期間又は権利の行使により受けることができる役務の提供期間" en "period of provision of services, or period of services receivable by exercising the rights (stated)"] «割賦販売法».«第三十五条の三の八の記載».«役務の提供期間»
+attribute [provision "35_3_8/1/5", term "商品若しくは権利の再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項" en "basic matters concerning the terms of resale of goods or rights, consignment sale or provision of similar services (stated)"] «割賦販売法».«第三十五条の三の八の記載».«再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項»
+attribute [provision "35_3_8/1/6", term "その商品名" en "name of those goods (stated)"] «割賦販売法».«第三十五条の三の八の記載».«購入する必要のある商品の商品名»
+attribute [provision "35_3_8/1/7", term "商品若しくは権利若しくは提供される役務を利用する業務の提供又はあつせんについての条件に関する基本的な事項" en "basic matters concerning the terms of providing or arranging work using the goods, rights or services (stated)"] «割賦販売法».«第三十五条の三の八の記載».«業務の提供又はあつせんについての条件に関する基本的な事項»
+
+attribute [provision "35_3_8/1/8", term "当該契約の解除に関する事項" en "matters concerning cancellation of the contract (stated)"] «割賦販売法».«第三十五条の三の八の記載».«契約の解除に関する事項»
+attribute [provision "35_3_8/1/8", term "同条第五項本文の規定により当該契約が解除されたものとみなされることに関する事項" en "matters concerning the contract being deemed cancelled under the main clause of paragraph (5) of that Article (stated)"] «割賦販売法».«第三十五条の三の八の記載».«第三十五条の三の十第五項本文のみなし解除に関する事項»
+attribute [provision "35_3_8/1/8", term "同条第七項本文の規定により当該契約が解除されたものとみなされることに関する事項" en "matters concerning the contract being deemed cancelled under the main clause of paragraph (7) of that Article (stated)"] «割賦販売法».«第三十五条の三の八の記載».«第三十五条の三の十一第七項本文のみなし解除に関する事項»
+attribute [provision "35_3_8/1/9", term "経済産業省令・内閣府令で定める事項" en "matters specified by ordinance (stated)"] «割賦販売法».«第三十五条の三の八の記載».«第九号の府令で定める事項»
 
 /-! ## 状況 -/
 
@@ -148,13 +145,15 @@ structure «第三十五条の三の八の事実» extends «申込みの撤回�
   «第三十五条の三の八_交付した書面» : Ref «取引» → List (Ref «第二十九条の二の書面»)
   /-- 第一項各号: その書面に記載した事項。 -/
   «第三十五条の三の八_記載した事項» : Ref «第二十九条の二の書面» → «第三十五条の三の八の記載»
-attribute [provision "35_3_8/1/3", term "各回ごとの支払分" paraphrase "個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部" en "installment payments for each time"] «割賦販売法».«第三十五条の三の八の事実».«第三十五条の三の八_各回ごとの支払分»
+attribute [provision "35_3_8/1/3", term "個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。以下同じ。）の支払分" en "installments of all or part of the price or consideration for each time under individual credit purchase intermediation (including the fee)"] «割賦販売法».«第三十五条の三の八の事実».«第三十五条の三の八_各回ごとの支払分»
 attribute [provision "35_3_8/1/6", term "当該役務の提供に際し当該役務の提供を受ける者が購入する必要のある商品がある" en "involves goods that the service recipient must purchase in connection with the services"] «割賦販売法».«第三十五条の三の八の事実».«第三十五条の三の八_役務の提供に際し購入する必要のある商品がある»
+attribute [provision "35_3_8/1", term "書面を購入者又は役務の提供を受ける者に交付し" en "delivered the document to the purchaser or service recipient (the documents so delivered)"] «割賦販売法».«第三十五条の三の八の事実».«第三十五条の三の八_交付した書面»
+attribute [provision "35_3_8/1", term "記載した" en "stated (the matters stated in the document)"] «割賦販売法».«第三十五条の三の八の事実».«第三十五条の三の八_記載した事項»
 
 /-- 第三号: 個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部
 （手数料を含む。以下同じ。）の支払分（「第三十五条の三の八第三号の支払分」）。`s` が取引 t に定められた
 支払分の一つである。 -/
-@[provision "35_3_8/1/3", term "支払分" context "第三十五条の三の八第三号" en "installment payment (Art. 35-3-8(iii))"]
+@[provision "35_3_8/1/3", term "個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。以下同じ。）の支払分" en "installment of all or part of the price or consideration for each time under individual credit purchase intermediation (Art. 35-3-8(iii))"]
 def «第三十五条の三の八第三号の支払分» (w : «第三十五条の三の八の事実») (t : Ref «取引») (s : «支払分») : Prop :=
   s ∈ w.«第三十五条の三の八_各回ごとの支払分» t
 
@@ -165,96 +164,83 @@ instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (s 
 /-! ## 第一号から第七号まで -/
 
 /-- 第一号: 商品若しくは権利又は役務の種類。 -/
-@[provision "35_3_8/1/1"]
-def «第三十五条の三の八第一号» (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+@[provision "35_3_8/1/1", term "商品若しくは権利又は役務の種類" en "type of goods, rights or services"]
+def «第三十五条の三の八第一号» (k : «第三十五条の三の八の記載») : Prop :=
   k.«商品若しくは権利又は役務の種類» = true
 
-instance (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Decidable («第三十五条の三の八第一号» k) := by
+instance (k : «第三十五条の三の八の記載») : Decidable («第三十五条の三の八第一号» k) := by
   unfold «第三十五条の三の八第一号»; infer_instance
 
 /-- 第二号: 購入者又は役務の提供を受ける者の支払総額。 -/
-@[provision "35_3_8/1/2"]
+@[provision "35_3_8/1/2", term "購入者又は役務の提供を受ける者の支払総額" en "total amount of payment of the purchaser or service recipient"]
 def «第三十五条の三の八第二号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   k.«記載した支払総額» = some («個別信用購入あつせんの支払総額» w.«to個別信用購入あつせんに係る販売等の事実» t)
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第二号» w t k) := by
   unfold «第三十五条の三の八第二号»; infer_instance
 
 /-- 第三号: 個別信用購入あつせんに係る各回ごとの支払分の額並びにその支払の時期及び方法。 -/
-@[provision "35_3_8/1/3"]
+@[provision "35_3_8/1/3", term "個別信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価の全部又は一部（当該代金又は当該対価の全部又は一部に係る個別信用購入あつせんの手数料を含む。以下同じ。）の支払分の額並びにその支払の時期及び方法" en "amount of each installment of all or part of the price or consideration under individual credit purchase intermediation (including the fee), and the time and method of payment"]
 def «第三十五条の三の八第三号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   (∀ s ∈ k.«記載した各回ごとの支払分», «第三十五条の三の八第三号の支払分» w t s) ∧
   k.«記載した各回ごとの支払分» = w.«第三十五条の三の八_各回ごとの支払分» t ∧
   k.«支払分の支払の方法» = true
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第三号» w t k) := by
   unfold «第三十五条の三の八第三号»; infer_instance
 
 /-- 第四号: 商品の引渡時期若しくは権利の移転時期又は役務の提供時期（当該契約が特定継続的役務提供等契約で
 あるときは、役務の提供期間又は権利の行使により受けることができる役務の提供期間）。 -/
-@[provision "35_3_8/1/4"]
+@[provision "35_3_8/1/4", term "商品の引渡時期若しくは権利の移転時期又は役務の提供時期（当該契約が特定継続的役務提供等契約であるときは、役務の提供期間又は権利の行使により受けることができる役務の提供期間）" en "time of delivery, transfer or provision (for a specified continuous service contract etc., the service period)"]
 def «第三十五条の三の八第四号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   if «特定継続的役務提供等契約» w.«to特定契約の事実» t then k.«役務の提供期間» = true
   else k.«商品の引渡時期若しくは権利の移転時期又は役務の提供時期» = true
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第四号» w t k) := by
   unfold «第三十五条の三の八第四号»; infer_instance
 
 /-- 第五号: 当該契約が連鎖販売個人契約であるときは、商品若しくは権利の再販売、受託販売又は同種役務の
 提供についての条件に関する基本的な事項。 -/
-@[provision "35_3_8/1/5"]
+@[provision "35_3_8/1/5", term "当該契約が連鎖販売個人契約であるときは、商品若しくは権利の再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項" en "for a multilevel marketing individual contract, basic matters concerning the terms of resale, consignment sale or provision of similar services"]
 def «第三十五条の三の八第五号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   «連鎖販売個人契約» w.«to適用除外に係る事実» t →
   k.«再販売、受託販売又は同種役務の提供についての条件に関する基本的な事項» = true
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第五号» w t k) := by
   unfold «第三十五条の三の八第五号»; infer_instance
 
 /-- 第六号: 当該契約が特定継続的役務提供等契約であつて、当該役務の提供に際し当該役務の提供を受ける者が
 購入する必要のある商品があるときは、その商品名。 -/
-@[provision "35_3_8/1/6"]
+@[provision "35_3_8/1/6", term "当該契約が特定継続的役務提供等契約であつて、当該役務の提供に際し当該役務の提供を受ける者が購入する必要のある商品があるときは、その商品名" en "for a specified continuous service contract etc. where the recipient must buy goods for the services, the name of those goods"]
 def «第三十五条の三の八第六号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   «特定継続的役務提供等契約» w.«to特定契約の事実» t ∧
     w.«第三十五条の三の八_役務の提供に際し購入する必要のある商品がある» t = true →
   k.«購入する必要のある商品の商品名» = true
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第六号» w t k) := by
   unfold «第三十五条の三の八第六号»; infer_instance
 
 /-- 第七号: 当該契約が業務提供誘引販売個人契約であるときは、商品若しくは権利若しくは提供される役務を
 利用する業務の提供又はあつせんについての条件に関する基本的な事項。 -/
-@[provision "35_3_8/1/7"]
+@[provision "35_3_8/1/7", term "当該契約が業務提供誘引販売個人契約であるときは、商品若しくは権利若しくは提供される役務を利用する業務の提供又はあつせんについての条件に関する基本的な事項" en "for a business opportunity related sales individual contract, basic matters concerning the terms of providing or arranging work"]
 def «第三十五条の三の八第七号» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
+    (k : «第三十五条の三の八の記載») : Prop :=
   «業務提供誘引販売個人契約» w.«to適用除外に係る事実» t →
   k.«業務の提供又はあつせんについての条件に関する基本的な事項» = true
 
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
+instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八の記載») :
     Decidable («第三十五条の三の八第七号» w t k) := by
   unfold «第三十五条の三の八第七号»; infer_instance
-
-/-- 第一号から第七号までの事項（第三十五条の三の九第二項第一号・第四項第一号の「前条第一号から第七号まで
-の事項」）。 -/
-@[provision "35_3_8/1"]
-def «第三十五条の三の八第一号から第七号までの事項» (w : «第三十五条の三の八の事実») (t : Ref «取引»)
-    (k : «第三十五条の三の八第一号から第七号までの事項の記載») : Prop :=
-  «第三十五条の三の八第一号» k ∧ «第三十五条の三の八第二号» w t k ∧ «第三十五条の三の八第三号» w t k ∧
-  «第三十五条の三の八第四号» w t k ∧ «第三十五条の三の八第五号» w t k ∧ «第三十五条の三の八第六号» w t k ∧
-  «第三十五条の三の八第七号» w t k
-
-instance (w : «第三十五条の三の八の事実») (t : Ref «取引») (k : «第三十五条の三の八第一号から第七号までの事項の記載») :
-    Decidable («第三十五条の三の八第一号から第七号までの事項» w t k) := by
-  unfold «第三十五条の三の八第一号から第七号までの事項»; infer_instance
 
 namespace «第三十五条の三の八»
 
@@ -264,7 +250,7 @@ namespace «第三十五条の三の八»
 から第六号までに定める契約の相手方である場合には同条第五項本文の規定により当該契約が解除されたものと
 みなされることに関する事項を含み、第三十五条の三の十一第一項に規定する契約の相手方である場合には同条
 第七項本文の規定により当該契約が解除されたものとみなされることに関する事項を含む。）。 -/
-@[provision "35_3_8/1/8"]
+@[provision "35_3_8/1/8", term "当該契約の解除に関する事項（購入者又は役務の提供を受ける者が第三十五条の三の十第一項第四号から第六号までに定める契約の相手方である場合には同条第五項本文の規定により当該契約が解除されたものとみなされることに関する事項を含み、購入者又は役務の提供を受ける者が第三十五条の三の十一第一項に規定する契約の相手方である場合には同条第七項本文の規定により当該契約が解除されたものとみなされることに関する事項を含む。）" en "matters concerning cancellation of the contract (including the deemed cancellations under Art. 35-3-10(5) and Art. 35-3-11(7) where applicable)"]
 def «第八号» (w : «第三十五条の三の八の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第三十五条の三の八の記載») : Prop :=
   k.«契約の解除に関する事項» = true ∧
@@ -280,7 +266,7 @@ instance (w : «第三十五条の三の八の事実») (c : Ref «個別信用�
   unfold «第八号»; infer_instance
 
 /-- 第九号: 前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "35_3_8/1/9", term "経済産業省令・内閣府令で定める事項" context "第三十五条の三の八第九号" en "matters specified by ordinance (Art. 35-3-8(ix))" status "delegated"]
+@[provision "35_3_8/1/9", term "前各号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the preceding items, matters specified by ordinance (Art. 35-3-8(ix))" status "delegated"]
 def «第九号» (k : «第三十五条の三の八の記載») : Prop :=
   k.«第九号の府令で定める事項» = true
 
@@ -288,19 +274,20 @@ instance (k : «第三十五条の三の八の記載») : Decidable («第九号
   unfold «第九号»; infer_instance
 
 /-- 第一項: 当該契約に関する次の事項（第一号から第九号まで）を記載した書面である。 -/
-@[provision "35_3_8/1"]
+@[provision "35_3_8/1", term "当該契約に関する次の事項" en "the following matters concerning the contract"]
 def «第一項各号の事項» (w : «第三十五条の三の八の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第三十五条の三の八の記載») : Prop :=
-  «第三十五条の三の八第一号から第七号までの事項» w (w.«個別信用購入あつせん関係受領契約に係る取引» c)
-    k.«第一号から第七号まで» ∧
-  «第八号» w c k ∧ «第九号» k
+  let t := w.«個別信用購入あつせん関係受領契約に係る取引» c
+  «第三十五条の三の八第一号» k ∧ «第三十五条の三の八第二号» w t k ∧ «第三十五条の三の八第三号» w t k ∧
+  «第三十五条の三の八第四号» w t k ∧ «第三十五条の三の八第五号» w t k ∧ «第三十五条の三の八第六号» w t k ∧
+  «第三十五条の三の八第七号» w t k ∧ «第八号» w c k ∧ «第九号» k
 
 instance (w : «第三十五条の三の八の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (k : «第三十五条の三の八の記載») : Decidable («第一項各号の事項» w c k) := by
   unfold «第一項各号の事項»; infer_instance
 
 /-- 第一項: 経済産業省令・内閣府令で定めるところにより（書面を交付する）。 -/
-@[provision "35_3_8/1", term "経済産業省令・内閣府令で定めるところ" context "第三十五条の三の八第一項" en "manner specified by ordinance (Art. 35-3-8(1))" status "delegated"]
+@[provision "35_3_8/1", term "経済産業省令・内閣府令で定めるところ" en "manner specified by ordinance (Art. 35-3-8(1))" status "delegated"]
 def «府令で定めるところによる» (w : «第二十九条の二の書面の事実») (b : Ref «第二十九条の二の書面») : Prop :=
   w.«経済産業省令・内閣府令で定めるところにより交付した» b = true
 
@@ -313,11 +300,10 @@ instance (w : «第二十九条の二の書面の事実») (b : Ref «第二十�
 /-- 第一項: 個別信用購入あつせん関係販売業者が個別信用購入あつせん関係販売契約を、又は個別信用購入
 あつせん関係役務提供事業者が個別信用購入あつせん関係役務提供契約を、購入者又は役務の提供を受ける者と締結
 したとき（受領契約に係る取引。第三十五条の三の六十第二項の適用除外に当たるものを除く。）。 -/
-@[provision "35_3_8/1"]
+@[provision "35_3_8/1", term "個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を締結したとき" en "when a sales contract or service contract related to individual credit purchase intermediation has been concluded"]
 def «第一項の契約を締結したとき» (w : «第三十五条の三の八の事実»)
     («販売業者等» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  ¬ «第三十五条の三の六十第二項の適用除外に当たる» w.«to特定契約の事実»
-      (w.«個別信用購入あつせん関係受領契約に係る取引» c) ∧
+  ¬ «割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» (w.«個別信用購入あつせん関係受領契約に係る取引» c) ∧
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実»
     (w.«個別信用購入あつせん関係受領契約に係る取引» c) ∧
   w.«販売業者等» (w.«個別信用購入あつせん関係受領契約に係る取引» c) = «販売業者等» ∧
@@ -331,7 +317,7 @@ instance (w : «第三十五条の三の八の事実») (p q : Ref «民法».«
 あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を締結したときは、遅滞なく、経済産業省令・
 内閣府令で定めるところにより、当該契約に関する次の事項を記載した書面を購入者又は役務の提供を受ける者に
 交付しなければならない（販売業者等が購入者等に対して負う。）。 -/
-@[provision "35_3_8/1", term "個別信用購入あつせん関係販売業者等による書面の交付" paraphrase "当該契約に関する次の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければならない" en "delivery of a document by a seller etc. related to individual credit purchase intermediation"]
+@[provision "35_3_8/1", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を締結したときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項を記載した書面を購入者又は役務の提供を受ける者に交付しなければならない" en "a seller or service provider related to individual credit purchase intermediation that has concluded a sales or service contract must without delay, as specified by ordinance, deliver to the purchaser or service recipient a document stating the following matters concerning the contract"]
 def «第一項の義務» (w : «第三十五条の三の八の事実») («販売業者等» «購入者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の契約を締結したとき» w «販売業者等» «購入者等» c then
@@ -339,7 +325,7 @@ def «第一項の義務» (w : «第三十五条の三の八の事実») («販
   else none
 
 /-- 第一項の義務が生じたときは、遅滞なく、府令で定めるところにより、各号の事項を記載した書面を交付した。 -/
-@[provision "35_3_8/1"]
+@[provision "35_3_8/1", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項を記載した書面を購入者又は役務の提供を受ける者に交付し" en "delivered, without delay and as specified by ordinance, a document stating the following matters concerning the contract to the purchaser or service recipient"]
 def «第一項の義務を履行した» (w : «第三十五条の三の八の事実») («販売業者等» «購入者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∀ d ∈ («第一項の義務» w «販売業者等» «購入者等» c).toList,

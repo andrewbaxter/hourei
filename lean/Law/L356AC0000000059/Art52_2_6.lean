@@ -34,7 +34,7 @@ import Law.L356AC0000000059.Art52_29
   番号」「書面を作成した者の番号」の語は実体に置き換わつたので廃した。）。事業年度ごとに作成したか、業務及び財産の
   状況に関する事項を記載したか、第二十一条第一項・第二項又は第五十二条の二十九第一項の書類のいずれに相当するか
   （各条の書類の別 `«第二十一条_書類の別»`・`«第五十二条の二十九_説明書類の種類»`。「これに類するもの」は別の
-  構成子とし、判断を要する。）、記載の言語、作成の方式（第二十条の `«第二十条_作成の方式»`。電磁的記録は同条第三項の
+  構成子とし、判断を要する。該当するかは真偽の事実とし、類型はそれが成り立つときに限り読む。）、日本語又は英語により記載したか（言語はそれが成り立つときに限り読む。）、作成の方式（第二十条の `«第二十条_作成の方式»`。電磁的記録は同条第三項の
   定義による。）は書面の事実である。
 * 営業所は `«商法».«営業所»`、外国銀行代理銀行の営業所は `«置く営業所»`、国内であるかは `«営業所の所在地»`
   （外国でない。）、無人であるかは共通の事実 `«無人である»` による。当該所属外国銀行のために外国銀行代理業務を
@@ -57,7 +57,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項括弧書: 書面が、第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する書類のいずれに
-相当するか、又はこれに類するものであるか。 -/
+相当するか、又はこれに類するものであるか（いずれかであるかは事実の真偽で問う。）。 -/
 @[provision "52_2_6/1"]
 inductive «第五十二条の二の六_書面の類型» where
   /-- 第二十一条第一項又は第二項に規定する書類（銀行の説明書類等）に相当するもの。その書類の別を伴う。 -/
@@ -67,29 +67,30 @@ inductive «第五十二条の二の六_書面の類型» where
       («第五十二条の二の六_相当する第五十二条の二十九の書類» : «第五十二条の二十九_説明書類の種類»)
   /-- 事業年度に係る説明書類に類するもの（判断を要する。）。 -/
   | «説明書類に類するもの»
-  /-- その他の書面。 -/
-  | «その他の書面»
   deriving Repr, DecidableEq
+attribute [provision "52_2_6/1", term "第二十一条第一項及び第二項" "に規定する事業年度に係る説明書類" en "explanatory documents for a business year under Article 21(1) and (2)"] «銀行法».«第五十二条の二の六_書面の類型».«第二十一条の書類に相当するもの»
+attribute [provision "52_2_6/1", term "第五十二条の二十九第一項に規定する事業年度に係る説明書類" en "explanatory documents for a business year under Article 52-29(1)"] «銀行法».«第五十二条の二の六_書面の類型».«第五十二条の二十九の書類に相当するもの»
+attribute [provision "52_2_6/1", term "これに類するもの" en "documents similar to them"] «銀行法».«第五十二条の二の六_書面の類型».«説明書類に類するもの»
 
-/-- 第一項括弧書: 書面を記載した言語。 -/
-@[provision "52_2_6/1"]
+/-- 第一項括弧書: 書面を記載した言語（日本語又は英語。いずれかであるかは事実の真偽で問う。）。 -/
+@[provision "52_2_6/1", term "日本語又は英語" en "Japanese or English"]
 inductive «第五十二条の二の六_記載の言語» where
   /-- 日本語。 -/
   | «日本語»
   /-- 英語。 -/
   | «英語»
-  /-- その他の言語。 -/
-  | «その他の言語»
   deriving Repr, DecidableEq
+attribute [provision "52_2_6/1", term "日本語" en "Japanese"] «銀行法».«第五十二条の二の六_記載の言語».«日本語»
+attribute [provision "52_2_6/1", term "英語" en "English"] «銀行法».«第五十二条の二の六_記載の言語».«英語»
 
 /-- 第一項: 所属外国銀行又は外国銀行持株会社が作成した一の書面。 -/
-@[provision "52_2_6/1", entity]
+@[provision "52_2_6/1", term "書面" en "document", entity]
 structure «第五十二条の二の六の書面» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の二の六の判断に必要な、外国銀行代理業務、所属外国銀行及び外国銀行持株会社が作成した書面、
 外国銀行代理銀行の営業所における縦覧と措置に関する事実。 -/
-@[provision "52_2_6/1", situation]
+@[provision "52_2_6", situation]
 structure «第五十二条の二の六の事実» extends «第五十二条の二の二の事実», «商法».«営業所の事実» where
   /-- 第一項: その者（所属外国銀行又は外国銀行持株会社）が作成した書面（すべてを挙げる。）。 -/
   «第五十二条の二の六_作成した書面» : Ref «民法».«人» → List (Ref «第五十二条の二の六の書面»)
@@ -97,12 +98,22 @@ structure «第五十二条の二の六の事実» extends «第五十二条の�
   «第五十二条の二の六_事業年度ごとに作成した» : Ref «第五十二条の二の六の書面» → Bool
   /-- 第一項: その書面が作成した者の業務及び財産の状況に関する事項を記載したものであるか。 -/
   «第五十二条の二の六_業務及び財産の状況に関する事項を記載した» : Ref «第五十二条の二の六の書面» → Bool
-  /-- 第一項括弧書: 第二十一条第一項・第二項又は第五十二条の二十九第一項の書類との対応。 -/
+  /-- 第一項括弧書: 第二十一条第一項・第二項又は第五十二条の二十九第一項の書類との対応
+  （`«第五十二条の二の六_説明書類又はこれに類するものである»` が成り立つときに限り読む。）。 -/
   «第五十二条の二の六_書面が相当する書類» : Ref «第五十二条の二の六の書面» → «第五十二条の二の六_書面の類型»
-  /-- 第一項括弧書: その書面を記載した言語。 -/
-  «第五十二条の二の六_記載した言語» : Ref «第五十二条の二の六の書面» → «第五十二条の二の六_記載の言語»
+  /-- 第一項括弧書: その書面が第二十一条第一項・第二項又は第五十二条の二十九第一項の説明書類又はこれに類するもの
+  であるか。 -/
+  «第五十二条の二の六_説明書類又はこれに類するものである» : Ref «第五十二条の二の六の書面» → Bool
+  /-- 第一項括弧書: その書面を日本語又は英語により記載したか。 -/
+  «第五十二条の二の六_日本語又は英語により記載した» : Ref «第五十二条の二の六の書面» → Bool
+  /-- 第一項括弧書: その書面を記載した言語（`«第五十二条の二の六_日本語又は英語により記載した»` が成り立つときに
+  限り読む。）。 -/
+  «第五十二条の二の六_記載した言語» : Ref «第五十二条の二の六の書面» → Option «第五十二条の二の六_記載の言語»
   /-- 第二項: その書面を作成した方式（書面又は電磁的記録）。 -/
   «第五十二条の二の六_書面を作成した方式» : Ref «第五十二条の二の六の書面» → «第二十条_作成の方式»
+  /-- 第二項: その書面の記録が、電子計算機による情報処理の用に供されるものとして内閣府令で定めるもの（第二十条第三項の
+  電磁的記録の定義）であるか（委任事項。電子的方式等で作られる記録である場合に限つて問う。）。 -/
+  «第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» : Ref «第五十二条の二の六の書面» → Bool
   /-- 第一項: その営業所が、その所属外国銀行のために外国銀行代理業務を営む営業所であるか。 -/
   «第五十二条の二の六_所属外国銀行のために外国銀行代理業務を営む» :
     («営業所» : Ref «商法».«営業所») → («所属外国銀行» : Ref «民法».«人») → Bool
@@ -119,15 +130,19 @@ structure «第五十二条の二の六の事実» extends «第五十二条の�
   （委任事項）。 -/
   «第五十二条の二の六_内閣府令で定めるところにより縦覧に供した» :
     («外国銀行代理銀行» : Ref «民法».«人») → («書面» : Ref «第五十二条の二の六の書面») → Bool
-attribute [provision "52_2_6/1", term "作成した書面" paraphrase "その事業年度ごとに作成した書面" en "documents prepared"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_作成した書面»
-attribute [provision "52_2_6/1", term "事業年度ごとに作成した" en "has been prepared for each business year"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_事業年度ごとに作成した»
+attribute [provision "52_2_6/1", term "作成した書面" en "documents prepared"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_作成した書面»
+attribute [provision "52_2_6/1", term "その事業年度ごと" en "for each of its business years (whether the document was so prepared)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_事業年度ごとに作成した»
 attribute [provision "52_2_6/1", term "業務及び財産の状況に関する事項を記載した" en "states matters concerning the business and financial condition"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_業務及び財産の状況に関する事項を記載した»
-attribute [provision "52_2_6/1", term "書面の類型" paraphrase "事業年度に係る説明書類又はこれに類するもの" en "type of the document"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面が相当する書類»
-attribute [provision "52_2_6/1", term "記載した言語" paraphrase "日本語又は英語により記載したもの" en "language in which the document is written"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_記載した言語»
-attribute [provision "52_2_6/2", term "書面を作成した方式" paraphrase "電磁的記録をもつて作成されている" en "form in which the document was prepared"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面を作成した方式»
+attribute [provision "52_2_6/1", term "日本語又は英語" en "Japanese or English (the language in which it is written)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_記載した言語»
+attribute [provision "52_2_6/1", term "第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するもの" en "explanatory documents for a business year under Article 21(1) and (2) and Article 52-29(1), or similar documents (whether the document is one)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_説明書類又はこれに類するものである»
+attribute [provision "52_2_6/1", term "日本語又は英語により記載した" en "written in Japanese or English (whether it is)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_日本語又は英語により記載した»
+attribute [provision "52_2_6/2", term "電磁的記録をもつて作成されている" en "prepared in the form of an electronic or magnetic record (form of preparation)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面を作成した方式»attribute [provision "52_2_6/2", term "電磁的記録" en "electronic or magnetic record (whether the record is one specified by Cabinet Office Order under Article 20(3))" status "delegated"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである»
+
 attribute [provision "52_2_6/1", term "当該所属外国銀行のために外国銀行代理業務を営む" en "carries on foreign bank agency services for the principal foreign bank concerned"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_所属外国銀行のために外国銀行代理業務を営む»
-attribute [provision "52_2_6/1", term "備え置き、公衆の縦覧に供した" paraphrase "備え置き、公衆の縦覧に供しなければならない" en "kept the document and made it available for public inspection"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_備え置き縦覧に供した»
-attribute [provision "52_2_6/2", term "措置をとつた" paraphrase "措置として内閣府令で定めるものをとることができる" en "has taken electronic disclosure measures for the document"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_電磁的方法による措置をとつた»
+attribute [provision "52_2_6/1", term "備え置き、公衆の縦覧に供し" en "kept the document and made it available for public inspection"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_備え置き縦覧に供した»
+attribute [provision "52_2_6/2", term "当該書面の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く" en "put the information contained in the document in a state where many and unspecified persons may receive it by electronic or magnetic means (whether such a measure was taken)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_電磁的方法による措置をとつた»
+attribute [provision "52_2_6/2", term "措置として内閣府令で定めるもの" en "measure specified by Cabinet Office Order (whether the measure taken is one)" status "delegated"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_とつた措置が内閣府令で定めるものに当たる»
+attribute [provision "52_2_6/1", term "内閣府令で定めるところにより" actor "外国銀行代理銀行" en "as specified by Cabinet Office Order (whether the document was so made available)" status "delegated"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_内閣府令で定めるところにより縦覧に供した»
 
 /-! ## 外国銀行代理銀行・所属外国銀行・外国銀行持株会社 -/
 
@@ -143,22 +158,10 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
     Decidable («第五十二条の二の六_外国銀行代理銀行» w b u) := by
   unfold «第五十二条の二の六_外国銀行代理銀行»; infer_instance
 
-/-- 第一項: 書面がその外国銀行代理業務に係る所属外国銀行の作成したものである。 -/
-@[provision "52_2_6/1"]
-def «第五十二条の二の六_所属外国銀行が作成した» (w : «第五十二条の二の六の事実»)
-    («外国銀行代理業務» : Ref «業務») («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  «第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務»
-      («第五十二条の二の二_所属外国銀行» w.«to第五十二条の二の二の事実» «外国銀行代理業務») ∧
-    «書面» ∈ w.«第五十二条の二の六_作成した書面»
-      («第五十二条の二の二_所属外国銀行» w.«to第五十二条の二の二の事実» «外国銀行代理業務»)
-
-instance (w : «第五十二条の二の六の事実») (u : Ref «業務») (d : Ref «第五十二条の二の六の書面») :
-    Decidable («第五十二条の二の六_所属外国銀行が作成した» w u d) := by
-  unfold «第五十二条の二の六_所属外国銀行が作成した»; infer_instance
-
 /-- 第一項: 「外国銀行持株会社」とは、その所属外国銀行を子会社とする持株会社で外国の法令に準拠して設立された
 会社をいう。p がその外国銀行代理業務に係る外国銀行持株会社である。 -/
-@[provision "52_2_6/1", term "外国銀行持株会社" en "foreign bank holding company"]
+@[provision "52_2_6/1", term "その所属外国銀行を子会社とする持株会社で外国の法令に準拠して設立された会社（以下この項において「外国銀行持株会社」という"
+    en "a holding company that has the principal foreign bank as its subsidiary and is a company incorporated under foreign laws (\"foreign bank holding company\")"]
 def «第五十二条の二の六第一項_外国銀行持株会社» (w : «第五十二条の二の六の事実») («外国銀行代理業務» : Ref «業務»)
     («外国銀行持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務»
@@ -172,65 +175,50 @@ instance (w : «第五十二条の二の六の事実») (u : Ref «業務») (p 
     Decidable («第五十二条の二の六第一項_外国銀行持株会社» w u p) := by
   unfold «第五十二条の二の六第一項_外国銀行持株会社»; infer_instance
 
-/-- 第一項: 書面がその外国銀行代理業務に係る外国銀行持株会社（この状況の人のうちの者）の作成したものである。 -/
-@[provision "52_2_6/1"]
-def «第五十二条の二の六_外国銀行持株会社が作成した» (w : «第五十二条の二の六の事実»)
+/-- 第一項: その所属外国銀行及び外国銀行持株会社（この状況の人のうちの者）がその事業年度ごとに作成した書面である。 -/
+@[provision "52_2_6/1", term "その所属外国銀行及びその所属外国銀行を子会社とする持株会社で外国の法令に準拠して設立された会社（以下この項において「外国銀行持株会社」という。）がその事業年度ごとに作成した書面"
+    en "documents prepared for each business year by the principal foreign bank and the foreign bank holding company"]
+def «第五十二条の二の六第一項_事業年度ごとに作成した書面» (w : «第五十二条の二の六の事実»)
     («外国銀行代理業務» : Ref «業務») («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  ∃ p ∈ w.«この状況の人»,
-    «第五十二条の二の六第一項_外国銀行持株会社» w «外国銀行代理業務» p ∧
-    «書面» ∈ w.«第五十二条の二の六_作成した書面» p
+  ((«第五十二条の二の所属外国銀行» w.«to第十条の事実» «外国銀行代理業務»
+        («第五十二条の二の二_所属外国銀行» w.«to第五十二条の二の二の事実» «外国銀行代理業務») ∧
+      «書面» ∈ w.«第五十二条の二の六_作成した書面»
+        («第五十二条の二の二_所属外国銀行» w.«to第五十二条の二の二の事実» «外国銀行代理業務»)) ∨
+    ∃ p ∈ w.«この状況の人»,
+      «第五十二条の二の六第一項_外国銀行持株会社» w «外国銀行代理業務» p ∧
+      «書面» ∈ w.«第五十二条の二の六_作成した書面» p) ∧
+    w.«第五十二条の二の六_事業年度ごとに作成した» «書面» = true
 
 instance (w : «第五十二条の二の六の事実») (u : Ref «業務») (d : Ref «第五十二条の二の六の書面») :
-    Decidable («第五十二条の二の六_外国銀行持株会社が作成した» w u d) := by
-  unfold «第五十二条の二の六_外国銀行持株会社が作成した»; infer_instance
+    Decidable («第五十二条の二の六第一項_事業年度ごとに作成した書面» w u d) := by
+  unfold «第五十二条の二の六第一項_事業年度ごとに作成した書面»; infer_instance
 
 /-! ## 第一項 縦覧に供すべき書面と営業所 -/
-
-/-- 第一項括弧書: 第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類
-又はこれに類するもの。中間事業年度に係るもの及び貸借対照表等は含まない。 -/
-@[provision "52_2_6/1"]
-def «第五十二条の二の六_事業年度に係る説明書類又はこれに類するもの» (k : «第五十二条の二の六_書面の類型») :
-    Prop :=
-  match k with
-  | .«第二十一条の書類に相当するもの» b =>
-    b = .«事業年度に係る説明書類» ∨ b = .«連結して記載した事業年度に係る説明書類»
-  | .«第五十二条の二十九の書類に相当するもの» b => b = .«事業年度に係る説明書類»
-  | .«説明書類に類するもの» => True
-  | .«その他の書面» => False
-
-instance (k : «第五十二条の二の六_書面の類型») :
-    Decidable («第五十二条の二の六_事業年度に係る説明書類又はこれに類するもの» k) := by
-  unfold «第五十二条の二の六_事業年度に係る説明書類又はこれに類するもの»; split <;> infer_instance
-
-/-- 第一項括弧書: 日本語又は英語により記載したもの。 -/
-@[provision "52_2_6/1"]
-def «第五十二条の二の六_日本語又は英語により記載した» (l : «第五十二条の二の六_記載の言語») : Prop :=
-  l = .«日本語» ∨ l = .«英語»
-
-instance (l : «第五十二条の二の六_記載の言語») :
-    Decidable («第五十二条の二の六_日本語又は英語により記載した» l) := by
-  unfold «第五十二条の二の六_日本語又は英語により記載した»; infer_instance
 
 /-- 第一項: 縦覧に供すべき書面。その所属外国銀行及び外国銀行持株会社がその事業年度ごとに作成した書面であつて、
 当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（第二十一条第一項及び
 第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は
 英語により記載したものに限る。）。 -/
-@[provision "52_2_6/1"]
+@[provision "52_2_6/1", term "その所属外国銀行及びその所属外国銀行を子会社とする持株会社で外国の法令に準拠して設立された会社（以下この項において「外国銀行持株会社」という。）がその事業年度ごとに作成した書面であつて、当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は英語により記載したものに限る。）"
+    en "documents prepared for each business year by the principal foreign bank and the foreign bank holding company stating matters concerning their business and financial condition (limited to explanatory documents for a business year under Article 21(1) and (2) and Article 52-29(1) or similar documents, written in Japanese or English)"]
 def «第五十二条の二の六第一項_縦覧に供すべき書面» (w : «第五十二条の二の六の事実»)
     («外国銀行代理業務» : Ref «業務») («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  («第五十二条の二の六_所属外国銀行が作成した» w «外国銀行代理業務» «書面» ∨
-      «第五十二条の二の六_外国銀行持株会社が作成した» w «外国銀行代理業務» «書面») ∧
-    w.«第五十二条の二の六_事業年度ごとに作成した» «書面» = true ∧
+  «第五十二条の二の六第一項_事業年度ごとに作成した書面» w «外国銀行代理業務» «書面» ∧
     w.«第五十二条の二の六_業務及び財産の状況に関する事項を記載した» «書面» = true ∧
-    «第五十二条の二の六_事業年度に係る説明書類又はこれに類するもの» (w.«第五十二条の二の六_書面が相当する書類» «書面») ∧
-    «第五十二条の二の六_日本語又は英語により記載した» (w.«第五十二条の二の六_記載した言語» «書面»)
+    w.«第五十二条の二の六_説明書類又はこれに類するものである» «書面» = true ∧
+    (match w.«第五十二条の二の六_書面が相当する書類» «書面» with
+      | .«第二十一条の書類に相当するもの» b =>
+        b == .«事業年度に係る説明書類» || b == .«連結して記載した事業年度に係る説明書類»
+      | .«第五十二条の二十九の書類に相当するもの» b => b == .«事業年度に係る説明書類»
+      | .«説明書類に類するもの» => true) = true ∧
+    w.«第五十二条の二の六_日本語又は英語により記載した» «書面» = true
 
 instance (w : «第五十二条の二の六の事実») (u : Ref «業務») (d : Ref «第五十二条の二の六の書面») :
     Decidable («第五十二条の二の六第一項_縦覧に供すべき書面» w u d) := by
   unfold «第五十二条の二の六第一項_縦覧に供すべき書面»; infer_instance
 
 /-- 第一項: 国内の営業所である（所在地が外国でない。）。 -/
-@[provision "52_2_6/1", term "国内の営業所である" paraphrase "国内のすべての営業所" en "is a business office in Japan"]
+@[provision "52_2_6/1", term "国内" en "in Japan (the business office is located there)"]
 def «第五十二条の二の六_国内の営業所» (w : «第五十二条の二の六の事実») («営業所» : Ref «商法».«営業所») : Prop :=
   w.«営業所の所在地» «営業所» ≠ .«外国»
 
@@ -239,7 +227,7 @@ instance (w : «第五十二条の二の六の事実») (o : Ref «商法».«�
   unfold «第五十二条の二の六_国内の営業所»; infer_instance
 
 /-- 第一項括弧書: 無人の営業所である。 -/
-@[provision "52_2_6/1", term "無人の営業所である" paraphrase "無人の営業所" en "is an unstaffed business office"]
+@[provision "52_2_6/1", term "無人の営業所" en "unstaffed business office"]
 def «第五十二条の二の六_無人の営業所» (w : «第五十二条の二の六の事実») («営業所» : Ref «商法».«営業所») : Prop :=
   w.«無人である» «営業所» = true
 
@@ -249,7 +237,8 @@ instance (w : «第五十二条の二の六の事実») (o : Ref «商法».«�
 
 /-- 第一項・第二項: 外国銀行代理銀行の営業所のうち、当該所属外国銀行のために外国銀行代理業務を営む国内の営業所
 （無人の営業所を除く。）。 -/
-@[provision "52_2_6/1"]
+@[provision "52_2_6/1", term "当該所属外国銀行のために外国銀行代理業務を営む国内のすべての営業所（無人の営業所を除く。次項において同じ。）"
+    en "all business offices in Japan carrying on foreign bank agency services for the principal foreign bank (excluding unstaffed offices)"]
 def «第五十二条の二の六_縦覧すべき営業所» (w : «第五十二条の二の六の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («営業所» : Ref «商法».«営業所») : Prop :=
   «営業所» ∈ w.«置く営業所» «外国銀行代理銀行» ∧
@@ -263,7 +252,7 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
   unfold «第五十二条の二の六_縦覧すべき営業所»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところにより備え置き、公衆の縦覧に供した（委任事項）。 -/
-@[provision "52_2_6/1", term "内閣府令で定めるところによる所属外国銀行に係る書面の縦覧" paraphrase "内閣府令で定めるところにより" en "public inspection of principal foreign bank documents as specified by Cabinet Office Order" status "delegated"]
+@[provision "52_2_6/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (public inspection of the documents)" status "delegated"]
 def «第五十二条の二の六第一項_内閣府令で定めるところにより縦覧に供した» (w : «第五十二条の二の六の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («書面» : Ref «第五十二条の二の六の書面») : Prop :=
   w.«第五十二条の二の六_内閣府令で定めるところにより縦覧に供した» «外国銀行代理銀行» «書面» = true
@@ -275,10 +264,12 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
 /-! ## 第二項 電磁的方法による措置 -/
 
 /-- 第二項: 前項に規定する書面が電磁的記録（第二十条第三項）をもつて作成されている。 -/
-@[provision "52_2_6/2"]
+@[provision "52_2_6/2", term "前項に規定する書面が電磁的記録をもつて作成されている"
+    en "the document under the preceding paragraph is prepared in the form of an electronic or magnetic record"]
 def «第五十二条の二の六第二項_電磁的記録をもつて作成されている» (w : «第五十二条の二の六の事実»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  «第二十条第三項_電磁的記録» (w.«第五十二条の二の六_書面を作成した方式» «書面»)
+  w.«第五十二条の二の六_書面を作成した方式» «書面» = .«電子的方式等で作られる記録» ∧
+    w.«第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» «書面» = true
 
 instance (w : «第五十二条の二の六の事実») (d : Ref «第五十二条の二の六の書面») :
     Decidable («第五十二条の二の六第二項_電磁的記録をもつて作成されている» w d) := by
@@ -286,7 +277,7 @@ instance (w : «第五十二条の二の六の事実») (d : Ref «第五十二�
 
 /-- 第二項: 書面の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として
 内閣府令で定めるもの（委任事項）。 -/
-@[provision "52_2_6/2", term "所属外国銀行に係る書面の内容である情報を提供する措置として内閣府令で定めるもの" paraphrase "当該書面の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるもの" en "measures specified by Cabinet Office Order for providing information in principal foreign bank documents" status "delegated"]
+@[provision "52_2_6/2", term "措置として内閣府令で定めるもの" en "measures specified by Cabinet Office Order (for making the information in the documents available)" status "delegated"]
 def «第五十二条の二の六第二項_内閣府令で定める措置» (w : «第五十二条の二の六の事実»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   w.«第五十二条の二の六_とつた措置が内閣府令で定めるものに当たる» «営業所» = true
@@ -295,14 +286,14 @@ instance (w : «第五十二条の二の六の事実») (o : Ref «商法».«�
     Decidable («第五十二条の二の六第二項_内閣府令で定める措置» w o) := by
   unfold «第五十二条の二の六第二項_内閣府令で定める措置»; infer_instance
 
-/-- 第二項前段: 書面が電磁的記録をもつて作成されているときに、外国銀行代理業務を営むすべての営業所（無人の
-営業所を除く。）において、内閣府令で定める措置をとつた。 -/
-@[provision "52_2_6/2"]
+/-- 第二項前段: 外国銀行代理業務を営むすべての営業所（無人の営業所を除く。）において、書面の内容である情報を
+電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとつた。 -/
+@[provision "52_2_6/2", term "外国銀行代理業務を営むすべての営業所において、当該書面の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとる"
+    en "take, at all business offices carrying on foreign bank agency services, the measures specified by Cabinet Office Order to make the information in the document available by electronic or magnetic means"]
 def «第五十二条の二の六第二項_すべての営業所において措置をとつた» (w : «第五十二条の二の六の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  «第五十二条の二の六第二項_電磁的記録をもつて作成されている» w «書面» ∧
-    ∀ o ∈ w.«置く営業所» «外国銀行代理銀行»,
+  ∀ o ∈ w.«置く営業所» «外国銀行代理銀行»,
       «第五十二条の二の六_縦覧すべき営業所» w «外国銀行代理銀行» «外国銀行代理業務» o →
         (w.«第五十二条の二の六_電磁的方法による措置をとつた» o «書面» = true ∧
           «第五十二条の二の六第二項_内閣府令で定める措置» w o)
@@ -314,11 +305,13 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
 
 /-- 第二項後段: この場合においては、前項に規定する書面を、同項の規定により備え置き、公衆の縦覧に供したものと
 みなす。 -/
-@[provision "52_2_6/2"]
+@[provision "52_2_6/2", term "前項に規定する書面が電磁的記録をもつて作成されているときは、外国銀行代理業務を営むすべての営業所において、当該書面の内容である情報を電磁的方法により不特定多数の者が提供を受けることができる状態に置く措置として内閣府令で定めるものをとることができる。この場合においては、同項に規定する書面を、同項の規定により備え置き、公衆の縦覧に供したものとみなす"
+    en "where the document under the preceding paragraph is an electronic or magnetic record, the measures may be taken at all offices; in that case the document is deemed kept and made available for public inspection under that paragraph"]
 def «第五十二条の二の六第二項_縦覧に供したものとみなす» (w : «第五十二条の二の六の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=
   «第五十二条の二の六第一項_縦覧に供すべき書面» w «外国銀行代理業務» «書面» ∧
+    «第五十二条の二の六第二項_電磁的記録をもつて作成されている» w «書面» ∧
     «第五十二条の二の六第二項_すべての営業所において措置をとつた» w «外国銀行代理銀行» «外国銀行代理業務» «書面»
 
 instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«人») (u : Ref «業務»)
@@ -331,7 +324,8 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
 /-- 第一項: 外国銀行代理銀行は、内閣府令で定めるところにより、所属外国銀行及び外国銀行持株会社の書面を、当該
 所属外国銀行のために外国銀行代理業務を営む国内のすべての営業所（無人の営業所を除く。）に備え置き、公衆の縦覧に
 供しなければならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "52_2_6/1", term "所属外国銀行に係る説明書類等の縦覧" paraphrase "備え置き、公衆の縦覧に供しなければならない" en "public inspection of explanatory documents of the principal foreign bank"]
+@[provision "52_2_6/1", term "外国銀行代理銀行は、内閣府令で定めるところにより、その所属外国銀行及びその所属外国銀行を子会社とする持株会社で外国の法令に準拠して設立された会社（以下この項において「外国銀行持株会社」という。）がその事業年度ごとに作成した書面であつて、当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は英語により記載したものに限る。）を、当該所属外国銀行のために外国銀行代理業務を営む国内のすべての営業所（無人の営業所を除く。次項において同じ。）に備え置き、公衆の縦覧に供しなければならない"
+    en "a foreign bank agency bank must keep the explanatory documents of its principal foreign bank and foreign bank holding company at all its offices in Japan carrying on foreign bank agency services for the principal foreign bank and make them available for public inspection"]
 def «第五十二条の二の六第一項_縦覧義務» (w : «第五十二条の二の六の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の二の六_外国銀行代理銀行» w «外国銀行代理銀行» «外国銀行代理業務» then
@@ -341,7 +335,8 @@ def «第五十二条の二の六第一項_縦覧義務» (w : «第五十二条
   else none
 
 /-- 第一項: 書面を縦覧すべき営業所のすべてに備え置き、公衆の縦覧に供した。 -/
-@[provision "52_2_6/1"]
+@[provision "52_2_6/1", term "当該所属外国銀行のために外国銀行代理業務を営む国内のすべての営業所（無人の営業所を除く。次項において同じ。）に備え置き、公衆の縦覧に供し"
+    en "kept at all business offices in Japan carrying on foreign bank agency services for the principal foreign bank and made available for public inspection"]
 def «第五十二条の二の六第一項_すべての営業所に備え置いた» (w : «第五十二条の二の六の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=

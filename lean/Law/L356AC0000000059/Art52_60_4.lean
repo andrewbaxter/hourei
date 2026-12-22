@@ -17,6 +17,9 @@ import Law.L356AC0000000059.Art52_60_6
 * 登録申請書は実体（`«第五十二条の六十の四の登録申請書»`）であり、記載事項・添付書類はその申請書についての事実として
   問う。登録申請者が内閣総理大臣に提出した登録申請書は、登録申請者についての事実（すべてを挙げる。）である。参照符号化
   では関係者の全体と申請者の記録（`«主体»`）と申請書を一つの記録にし、申請書の提出を一つの真偽値で問うていた。
+* 第一項各号の事項は列挙（`«第五十二条の六十の四第一項各号に掲げる事項»`。各構成子がその号の文言を持つ。）であり、
+  申請書がどの事項を記載したかを一つの事実（`«第五十二条の六十の四_記載した事項»`）で問う。第五十二条の六十の七が
+  変更する事項としてこの列挙を使う。第七号の構成子は委任事項で、施行規則第三十四条の六十三の三が答える。
 * 第一項第五号は、登録申請者が営業として行う電子決済等取扱業の行為（第二条の `«電子決済等取扱行為»`）のそれぞれの
   委託銀行（委託をした者が第二条の委託銀行であるもの）の商号を、申請書が記載していることを求める。申請書が商号を記載した
   委託銀行は申請書の事実（人の一覧）である（参照符号化は関係者における番号の一覧であつた。）。第一項第四号括弧書の
@@ -42,41 +45,62 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow party 52_60_4/1/4 「日本における代表者」は外国電子決済等取扱業者の地位（«法人における地位».«日本における代表者»）であり、本号はその氏名を登録申請書に記載したかを問うだけで、ある者がその地位にあるかを判定しない。指摘の «代表者»（施行規則第三十四条の七十二）は別の概念。
-
 /-! ## 事実 -/
 
 /-- 第一項: 電子決済等取扱業の一の登録申請書。 -/
-@[provision "52_60_4/1", entity]
+@[provision "52_60_4/1", term "登録申請書" en "application for registration", entity]
 structure «第五十二条の六十の四の登録申請書» where
   deriving Repr, DecidableEq
 
+/-- 第一項各号: 登録申請書に記載する事項（次に掲げる事項）の別。第五十二条の六十の七の変更の届出が、変更する事項
+として問う。 -/
+@[provision "52_60_4/1", term "次に掲げる事項" en "the following matters (which item)"]
+inductive «第五十二条の六十の四第一項各号に掲げる事項» where
+  /-- 第一号: 商号及び住所。 -/
+  | «商号及び住所»
+  /-- 第二号: 資本金の額。 -/
+  | «資本金の額»
+  /-- 第三号: 電子決済等取扱業を営む営業所の名称及び所在地。 -/
+  | «営業所の名称及び所在地»
+  /-- 第四号: 役員の氏名。 -/
+  | «役員の氏名»
+  /-- 第五号: 委託銀行の商号（委託銀行ごと。その委託銀行の商号）。 -/
+  | «委託銀行の商号» (b : Ref «民法».«人»)
+  /-- 第六号: 電子決済等取扱業の業務の内容及び方法。 -/
+  | «業務の内容及び方法»
+  /-- 第七号: その他内閣府令で定める事項（委任事項）。 -/
+  | «内閣府令で定める事項»
+  deriving Repr, DecidableEq
+attribute [provision "52_60_4/1/1", term "商号及び住所" en "trade name and address"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«商号及び住所»
+attribute [provision "52_60_4/1/2", term "資本金の額" en "amount of stated capital"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«資本金の額»
+attribute [provision "52_60_4/1/3", term "電子決済等取扱業を営む営業所の名称及び所在地" en "name and location of the business offices where it conducts electronic payment handling services"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«営業所の名称及び所在地»
+attribute [provision "52_60_4/1/4", term "役員" "の氏名" en "names of officers"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«役員の氏名»
+attribute [provision "52_60_4/1/5", term "委託銀行の商号" en "trade names of the entrusting banks"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«委託銀行の商号»
+attribute [provision "52_60_4/1/6", term "電子決済等取扱業の業務の内容及び方法" en "content and method of the electronic payment handling business"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«業務の内容及び方法»
+attribute [provision "52_60_4/1/7", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Order" status "delegated"]
+  «銀行法».«第五十二条の六十の四第一項各号に掲げる事項».«内閣府令で定める事項»
+
 /-- 電子決済等取扱業の登録の申請（登録申請者の意思、提出した登録申請書、その記載及び添付書類）に関する事実。 -/
-@[provision "52_60_4/1", situation]
+@[provision "52_60_4", situation]
 structure «第五十二条の六十の四の登録申請の事実» extends «電子決済等取扱業の事実», «権限の委任の事実» where
   /-- 第一項: その者が第五十二条の六十の三の登録を受けようとするか（その者の意思であり入力。同条は登録を受けた者を
   定めるが、受けようとすることは定めない。）。 -/
   «第五十二条の六十の三の登録を受けようとする» : Ref «民法».«人» → Bool
   /-- 第一項: その者が内閣総理大臣に提出した登録申請書（すべてを挙げる。）。 -/
   «第五十二条の六十の四_内閣総理大臣に提出した登録申請書» : Ref «民法».«人» → List (Ref «第五十二条の六十の四の登録申請書»)
-  /-- 第一項第一号: 商号及び住所を記載したか。 -/
-  «第五十二条の六十の四_商号及び住所を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
-  /-- 第一項第二号: 資本金の額を記載したか。 -/
-  «第五十二条の六十の四_資本金の額を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
-  /-- 第一項第三号: 電子決済等取扱業を営む営業所の名称及び所在地を記載したか。 -/
-  «第五十二条の六十の四_営業所の名称及び所在地を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
-  /-- 第一項第四号: 役員の氏名を記載したか。 -/
-  «第五十二条の六十の四_役員の氏名を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
+  /-- 第一項各号: その登録申請書にその事項を記載したか（第五号は委託銀行ごとに、その委託銀行の商号を記載したかを
+  問う。第七号は委任事項。）。 -/
+  «第五十二条の六十の四_記載した事項» : Ref «第五十二条の六十の四の登録申請書» → «第五十二条の六十の四第一項各号に掲げる事項» → Bool
   /-- 第一項第四号括弧書: 外国の法令上役員と同様に取り扱われている者及び日本における代表者の氏名を記載
   したか（外国電子決済等取扱業者である場合に限つて問う。）。 -/
   «第五十二条の六十の四_外国の法令上同様に取り扱われている者及び日本における代表者の氏名を記載» :
     Ref «第五十二条の六十の四の登録申請書» → Bool
-  /-- 第一項第五号: 申請書が商号を記載した委託銀行（すべてを挙げる。）。 -/
-  «第五十二条の六十の四_商号を記載した委託銀行» : Ref «第五十二条の六十の四の登録申請書» → List (Ref «民法».«人»)
-  /-- 第一項第六号: 電子決済等取扱業の業務の内容及び方法を記載したか。 -/
-  «第五十二条の六十の四_業務の内容及び方法を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
-  /-- 第一項第七号: その他内閣府令で定める事項を記載したか（委任事項）。 -/
-  «第五十二条の六十の四_内閣府令で定める事項を記載» : Ref «第五十二条の六十の四の登録申請書» → Bool
   /-- 第二項第一号: 第五十二条の六十の六第一項各号（第四号を除く。）のいずれにも該当しないことを誓約する
   書面を添付したか。 -/
   «第五十二条の六十の四_誓約する書面を添付» : Ref «第五十二条の六十の四の登録申請書» → Bool
@@ -84,21 +108,24 @@ structure «第五十二条の六十の四の登録申請の事実» extends «�
   «第五十二条の六十の四_定款及び登記事項証明書を添付» : Ref «第五十二条の六十の四の登録申請書» → Bool
   /-- 第二項第三号: その他内閣府令で定める書類を添付したか（委任事項）。 -/
   «第五十二条の六十の四_内閣府令で定める書類を添付» : Ref «第五十二条の六十の四の登録申請書» → Bool
-attribute [provision "52_60_4/1", term "登録申請書を内閣総理大臣に提出した" paraphrase "登録申請書を内閣総理大臣に提出しなければならない" en "has submitted the application for registration to the Prime Minister"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_内閣総理大臣に提出した登録申請書»
-attribute [provision "52_60_4/1/1", term "商号及び住所を記載した" paraphrase "商号及び住所" en "has stated the trade name and address"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_商号及び住所を記載»
-attribute [provision "52_60_4/1/2", term "資本金の額を記載した" paraphrase "資本金の額" en "has stated the amount of stated capital"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_資本金の額を記載»
-attribute [provision "52_60_4/1/3", term "電子決済等取扱業を営む営業所の名称及び所在地を記載した" paraphrase "電子決済等取扱業を営む営業所の名称及び所在地" en "has stated the name and location of the business offices where it conducts electronic payment handling services"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_営業所の名称及び所在地を記載»
-attribute [provision "52_60_4/1/4", term "役員の氏名を記載した" paraphrase "役員（外国電子決済等取扱業者にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。第五十二条の六十の六第一項第九号、第五十二条の六十の八第三項及び第五十二条の六十の二十三第三項において同じ。）の氏名" en "has stated the names of its officers"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_役員の氏名を記載»
-attribute [provision "52_60_4/1/4", term "外国の法令上役員と同様に取り扱われている者及び日本における代表者の氏名を記載した" paraphrase "外国の法令上これと同様に取り扱われている者及び日本における代表者" en "has stated the names of the persons treated as equivalent to officers under foreign laws and regulations and of its representative in Japan"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_外国の法令上同様に取り扱われている者及び日本における代表者の氏名を記載»
-attribute [provision "52_60_4/1/5", term "商号を記載した委託銀行" paraphrase "委託銀行の商号" en "entrusting bank whose trade name has been stated"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_商号を記載した委託銀行»
-attribute [provision "52_60_4/1/6", term "電子決済等取扱業の業務の内容及び方法を記載した" paraphrase "電子決済等取扱業の業務の内容及び方法" en "has stated the content and method of its electronic payment handling business"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_業務の内容及び方法を記載»
-attribute [provision "52_60_4/2/1", term "該当しないことを誓約する書面を添付した" paraphrase "いずれにも該当しないことを誓約する書面" en "has attached a written pledge that it does not fall under any of the items of Article 52-60-6(1) (excluding item 4)"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_誓約する書面を添付»
-attribute [provision "52_60_4/2/2", term "定款及び登記事項証明書を添付した" paraphrase "定款及び登記事項証明書" en "has attached its articles of incorporation and a certificate of registered matters"] «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_定款及び登記事項証明書を添付»
+attribute [provision "52_60_4/1", term "前条の登録を受けようとする" en "seeking the registration under the preceding Article"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の三の登録を受けようとする»
+attribute [provision "52_60_4/1", term "登録申請書を内閣総理大臣に提出" en "submit the application for registration to the Prime Minister"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_内閣総理大臣に提出した登録申請書»
+attribute [provision "52_60_4/1", term "次に掲げる事項を記載した" en "stated the following matters (whether the application states the matter)"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_記載した事項»
+attribute [provision "52_60_4/1/4", term "外国電子決済等取扱業者にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む" en "for a foreign electronic payment handling service provider, including persons treated as equivalent to officers under foreign laws and regulations and its representative in Japan"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_外国の法令上同様に取り扱われている者及び日本における代表者の氏名を記載»
+attribute [provision "52_60_4/2/1", term "第五十二条の六十の六第一項各号（第四号を除く。）のいずれにも該当しないことを誓約する書面" en "written pledge that it does not fall under any of the items of Article 52-60-6(1) (excluding item 4)"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_誓約する書面を添付»
+attribute [provision "52_60_4/2/2", term "定款及び登記事項証明書（これらに準ずるものを含む。）" en "articles of incorporation and certificate of registered matters (including documents equivalent to them)"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_定款及び登記事項証明書を添付»
+attribute [provision "52_60_4/2/3", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Order"]
+  «銀行法».«第五十二条の六十の四の登録申請の事実».«第五十二条の六十の四_内閣府令で定める書類を添付»
 
 /-- 第一項: 登録申請書の提出を受ける権限（第五十二条の六十の三の登録の権限。第五十九条により、その権限を行う
 行政機関が申請を受ける。）。 -/
-@[provision "52_60_4/1", term "前条の登録" context "電子決済等取扱業"
-    paraphrase "前条の登録を受けようとする者"
+@[provision "52_60_4/1", term "前条の登録"
     en "authority to register electronic payment handling service providers (receiving the application)"]
 def «第五十二条の六十の四_登録の申請を受ける権限» : Ref «権限» := named% "銀行法第五十二条の六十の三の登録"
 
@@ -114,8 +141,8 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (p : R
   unfold «第五十二条の六十の三の登録を受けようとする者»; infer_instance
 
 /-- 第一項: 前条の登録を受けようとする者（「登録申請者」。次条第二項及び第五十二条の六十の六において同じ。）。 -/
-@[provision "52_60_4/1", term "登録申請者" context "電子決済等取扱業"
-    en "applicant for registration (electronic payment handling service)"]
+@[provision "52_60_4/1", term "前条の登録を受けようとする者（次条第二項及び第五十二条の六十の六において「登録申請者」という"
+    en "a person seeking the registration under the preceding Article (referred to as an \"applicant for registration\")"]
 def «第五十二条の六十の四_登録申請者» (w : «第五十二条の六十の四の登録申請の事実») (p : Ref «民法».«人») : Prop :=
   «第五十二条の六十の三の登録を受けようとする者» w p
 
@@ -125,42 +152,13 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (p : R
 
 /-! ## 第一項 登録申請書の記載事項 -/
 
-/-- 第一項第一号: 商号及び住所。 -/
-@[provision "52_60_4/1/1"]
-def «第五十二条の六十の四第一項第一号_商号及び住所» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_商号及び住所を記載» «登録申請書» = true
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第一号_商号及び住所» w a) := by
-  unfold «第五十二条の六十の四第一項第一号_商号及び住所»; infer_instance
-
-/-- 第一項第二号: 資本金の額。 -/
-@[provision "52_60_4/1/2"]
-def «第五十二条の六十の四第一項第二号_資本金の額» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_資本金の額を記載» «登録申請書» = true
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第二号_資本金の額» w a) := by
-  unfold «第五十二条の六十の四第一項第二号_資本金の額»; infer_instance
-
-/-- 第一項第三号: 電子決済等取扱業を営む営業所の名称及び所在地。 -/
-@[provision "52_60_4/1/3"]
-def «第五十二条の六十の四第一項第三号_営業所の名称及び所在地» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_営業所の名称及び所在地を記載» «登録申請書» = true
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第三号_営業所の名称及び所在地» w a) := by
-  unfold «第五十二条の六十の四第一項第三号_営業所の名称及び所在地»; infer_instance
-
 /-- 第一項第四号: 役員（外国電子決済等取扱業者にあつては、外国の法令上これと同様に取り扱われている者及び
 日本における代表者を含む。）の氏名。 -/
-@[provision "52_60_4/1/4"]
+@[provision "52_60_4/1/4", term "役員（外国電子決済等取扱業者にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。第五十二条の六十の六第一項第九号、第五十二条の六十の八第三項及び第五十二条の六十の二十三第三項において同じ。）の氏名"
+    en "names of officers (for a foreign provider, including persons treated equivalently under foreign laws and its representative in Japan)"]
 def «第五十二条の六十の四第一項第四号_役員の氏名» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_役員の氏名を記載» «登録申請書» = true ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«役員の氏名» = true ∧
   («外国電子決済等取扱業者» w.«to電子決済等取扱業の事実» «登録申請者» →
     w.«第五十二条の六十の四_外国の法令上同様に取り扱われている者及び日本における代表者の氏名を記載» «登録申請書» =
       true)
@@ -170,74 +168,36 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (p : R
     Decidable («第五十二条の六十の四第一項第四号_役員の氏名» w p a) := by
   unfold «第五十二条の六十の四第一項第四号_役員の氏名»; infer_instance
 
-/-- 第一項第五号: 委託銀行の商号（登録申請者が営業として行う電子決済等取扱業の行為のそれぞれについて、その委託銀行の
-商号を記載した。）。 -/
-@[provision "52_60_4/1/5"]
-def «第五十二条の六十の四第一項第五号_委託銀行の商号» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  ∀ a ∈ w.«営業として行う預金債権の額の増減に係る行為» «登録申請者»,
-    «委託銀行» w.«to電子決済等取扱業の事実» a (w.«委託をした者» a) →
-      w.«委託をした者» a ∈ w.«第五十二条の六十の四_商号を記載した委託銀行» «登録申請書»
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (p : Ref «民法».«人»)
-    (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第五号_委託銀行の商号» w p a) := by
-  unfold «第五十二条の六十の四第一項第五号_委託銀行の商号»; infer_instance
-
-/-- 第一項第六号: 電子決済等取扱業の業務の内容及び方法。 -/
-@[provision "52_60_4/1/6"]
-def «第五十二条の六十の四第一項第六号_業務の内容及び方法» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_業務の内容及び方法を記載» «登録申請書» = true
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第六号_業務の内容及び方法» w a) := by
-  unfold «第五十二条の六十の四第一項第六号_業務の内容及び方法»; infer_instance
-
-/-- 第一項第七号: その他内閣府令で定める事項（委任事項。府令が符号化されるまでは入力）。 -/
-@[provision "52_60_4/1/7", term "内閣府令で定める事項" context "電子決済等取扱業の登録申請書"
-    en "matters specified by Cabinet Office Order (application for registration of electronic payment handling service)"
-    status "delegated"]
-def «第五十二条の六十の四第一項第七号_内閣府令で定める事項» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  w.«第五十二条の六十の四_内閣府令で定める事項を記載» «登録申請書» = true
-
-instance (w : «第五十二条の六十の四の登録申請の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第五十二条の六十の四第一項第七号_内閣府令で定める事項» w a) := by
-  unfold «第五十二条の六十の四第一項第七号_内閣府令で定める事項»; infer_instance
-
-/-- 第一項各号: 登録申請書に次に掲げる事項がすべて記載されている。 -/
-@[provision "52_60_4/1"]
+/-- 第一項各号: 登録申請書に次に掲げる事項がすべて記載されている（第五号は、登録申請者が営業として行う電子決済等
+取扱業の行為のそれぞれについて、その委託銀行の商号を記載した。）。 -/
+@[provision "52_60_4/1", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第五十二条の六十の四第一項_記載事項を満たす» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  «第五十二条の六十の四第一項第一号_商号及び住所» w «登録申請書» ∧
-  «第五十二条の六十の四第一項第二号_資本金の額» w «登録申請書» ∧
-  «第五十二条の六十の四第一項第三号_営業所の名称及び所在地» w «登録申請書» ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«商号及び住所» = true ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«資本金の額» = true ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«営業所の名称及び所在地» = true ∧
   «第五十二条の六十の四第一項第四号_役員の氏名» w «登録申請者» «登録申請書» ∧
-  «第五十二条の六十の四第一項第五号_委託銀行の商号» w «登録申請者» «登録申請書» ∧
-  «第五十二条の六十の四第一項第六号_業務の内容及び方法» w «登録申請書» ∧
-  «第五十二条の六十の四第一項第七号_内閣府令で定める事項» w «登録申請書»
+  (∀ a ∈ w.«営業として行う預金債権の額の増減に係る行為» «登録申請者»,
+    «委託銀行» w.«to電子決済等取扱業の事実» a (w.«委託をした者» a) →
+      w.«第五十二条の六十の四_記載した事項» «登録申請書» (.«委託銀行の商号» (w.«委託をした者» a)) = true) ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«業務の内容及び方法» = true ∧
+  w.«第五十二条の六十の四_記載した事項» «登録申請書» .«内閣府令で定める事項» = true
 
 instance (w : «第五十二条の六十の四の登録申請の事実») (p : Ref «民法».«人»)
     (a : Ref «第五十二条の六十の四の登録申請書») :
     Decidable («第五十二条の六十の四第一項_記載事項を満たす» w p a) := by
   unfold «第五十二条の六十の四第一項_記載事項を満たす»; infer_instance
 
-/-- 第一項・第二項の義務: 登録申請者が、申請を受ける行政機関（第五十九条により登録の権限を行う行政機関）に対して負う、
-期限の定めのない義務。 -/
-@[provision "52_60_4/1"]
-def «第五十二条の六十の四_登録申請者が負う義務» (w : «第五十二条の六十の四の登録申請の事実»)
-    («登録申請者» : Ref «民法».«人») : Duty «民法».«人» «国家行政組織法».«行政機関» :=
-  { obligor := .person «登録申請者»
-    owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の六十の四_登録の申請を受ける権限» «登録申請者»)
-    deadline := .continuing }
-
 /-- 第一項: 登録申請者は、次に掲げる事項を記載した登録申請書を内閣総理大臣に提出しなければならない。期限の
 定めはなく、登録を受けようとする間継続する（申請を受ける行政機関に対して負う。）。 -/
-@[provision "52_60_4/1", term "電子決済等取扱業の登録申請書の提出" paraphrase "登録申請書を内閣総理大臣に提出しなければならない" en "submission of the application for registration of electronic payment handling service"]
+@[provision "52_60_4/1", term "前条の登録を受けようとする者（次条第二項及び第五十二条の六十の六において「登録申請者」という。）は、次に掲げる事項を記載した登録申請書を内閣総理大臣に提出しなければならない"
+    en "a person seeking the registration (an applicant for registration) must submit to the Prime Minister an application for registration stating the following matters"]
 def «第五十二条の六十の四第一項_登録申請書提出義務» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の六十の四_登録申請者» w «登録申請者» then some («第五十二条の六十の四_登録申請者が負う義務» w «登録申請者»)
+  if «第五十二条の六十の四_登録申請者» w «登録申請者» then
+    some { obligor := .person «登録申請者»
+           owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の六十の四_登録の申請を受ける権限» «登録申請者»)
+           deadline := .continuing }
   else none
 
 /-- 第一項の義務を満たす: 記載事項をすべて記載した登録申請書を内閣総理大臣に提出した。 -/
@@ -255,7 +215,8 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (p : R
 /-! ## 第二項 添付書類 -/
 
 /-- 第二項第一号: 第五十二条の六十の六第一項各号（第四号を除く。）のいずれにも該当しないことを誓約する書面。 -/
-@[provision "52_60_4/2/1"]
+@[provision "52_60_4/2/1", term "第五十二条の六十の六第一項各号（第四号を除く。）のいずれにも該当しないことを誓約する書面"
+    en "written pledge that it does not fall under any of the items of Article 52-60-6(1) (excluding item 4)"]
 def «第五十二条の六十の四第二項第一号_誓約書面» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第五十二条の六十の四_誓約する書面を添付» «登録申請書» = true
@@ -266,7 +227,8 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (a : R
 
 /-- 第二項第一号: 誓約の対象。登録申請者が第五十二条の六十の六第一項各号（第四号を除く。）のいずれかに該当する
 （該当すれば、該当しないことを誓約する書面の内容は事実に反する。）。 -/
-@[provision "52_60_4/2/1"]
+@[provision "52_60_4/2/1", term "第五十二条の六十の六第一項各号（第四号を除く。）のいずれにも該当し"
+    en "falls under any of the items of Article 52-60-6(1) (excluding item 4)"]
 def «第五十二条の六十の四第二項第一号_誓約の対象に該当する» («判断の日» : Date)
     (w : «第五十二条の六十の六の登録申請者の事実») («登録申請者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の六第一項第一号» w «登録申請者» ∨ «第五十二条の六十の六第一項第二号» w «登録申請者» ∨
@@ -280,7 +242,8 @@ instance («判断の日» : Date) (w : «第五十二条の六十の六の登�
   unfold «第五十二条の六十の四第二項第一号_誓約の対象に該当する»; infer_instance
 
 /-- 第二項第二号: 定款及び登記事項証明書（これらに準ずるものを含む。）。 -/
-@[provision "52_60_4/2/2"]
+@[provision "52_60_4/2/2", term "定款及び登記事項証明書（これらに準ずるものを含む。）"
+    en "articles of incorporation and certificate of registered matters (including documents equivalent to them)"]
 def «第五十二条の六十の四第二項第二号_定款及び登記事項証明書» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   w.«第五十二条の六十の四_定款及び登記事項証明書を添付» «登録申請書» = true
@@ -290,7 +253,7 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (a : R
   unfold «第五十二条の六十の四第二項第二号_定款及び登記事項証明書»; infer_instance
 
 /-- 第二項第三号: その他内閣府令で定める書類（委任事項。府令が符号化されるまでは入力）。 -/
-@[provision "52_60_4/2/3", term "内閣府令で定める書類" context "電子決済等取扱業の登録申請書"
+@[provision "52_60_4/2/3", term "その他内閣府令で定める書類"
     en "documents specified by Cabinet Office Order (application for registration of electronic payment handling service)"
     status "delegated"]
 def «第五十二条の六十の四第二項第三号_内閣府令で定める書類» (w : «第五十二条の六十の四の登録申請の事実»)
@@ -302,7 +265,7 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (a : R
   unfold «第五十二条の六十の四第二項第三号_内閣府令で定める書類»; infer_instance
 
 /-- 第二項各号: 登録申請書に次に掲げる書類がすべて添付されている。 -/
-@[provision "52_60_4/2"]
+@[provision "52_60_4/2", term "次に掲げる書類" en "the following documents"]
 def «第五十二条の六十の四第二項_添付書類を満たす» (w : «第五十二条の六十の四の登録申請の事実»)
     («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
   «第五十二条の六十の四第二項第一号_誓約書面» w «登録申請書» ∧
@@ -315,10 +278,14 @@ instance (w : «第五十二条の六十の四の登録申請の事実») (a : R
 
 /-- 第二項: 前項の登録申請書には、次に掲げる書類を添付しなければならない。期限の定めはなく、登録申請書の
 提出に伴い継続する（申請を受ける行政機関に対して負う。）。 -/
-@[provision "52_60_4/2", term "電子決済等取扱業の登録申請書の添付書類" paraphrase "次に掲げる書類を添付しなければならない" en "documents attached to the application for registration of electronic payment handling service"]
+@[provision "52_60_4/2", term "前項の登録申請書には、次に掲げる書類を添付しなければならない"
+    en "the following documents must be attached to the application for registration under the preceding paragraph"]
 def «第五十二条の六十の四第二項_添付義務» (w : «第五十二条の六十の四の登録申請の事実») («登録申請者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の六十の四_登録申請者» w «登録申請者» then some («第五十二条の六十の四_登録申請者が負う義務» w «登録申請者»)
+  if «第五十二条の六十の四_登録申請者» w «登録申請者» then
+    some { obligor := .person «登録申請者»
+           owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の六十の四_登録の申請を受ける権限» «登録申請者»)
+           deadline := .continuing }
   else none
 
 /-- 第二項の義務を満たす: 必要な添付書類をすべて添付した登録申請書を提出した。 -/

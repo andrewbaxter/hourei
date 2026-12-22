@@ -69,7 +69,7 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 /-- 第一項〜第三項: 加入業者が指定信用情報機関にした一の情報の提供。 -/
-@[provision "35_3_56", entity]
+@[provision "35_3_56/3", term "基礎特定信用情報の提供" en "provision of (basic specified credit) information", entity]
 structure «第三十五条の三の五十六の提供» where
   deriving Repr, DecidableEq
 
@@ -96,12 +96,16 @@ structure «第三十五条の三の五十六の事実» extends «第三十五�
   /-- 第三項: 提供したその情報に変更があつた日（なければ none）。 -/
   «第三十五条の三の五十六_提供した情報に変更があつた日» : Ref «信用情報» → Option Date
 attribute [provision "35_3_56/1", term "当該特定信用情報提供契約を締結した時点において支払時期の到来していない支払分又は弁済金（支払時期が到来しており、かつ、支払の義務が履行されていないものを含む。）がある" en "had, when the specified credit information provision contract was concluded, installment payments or repayments not yet due (including those due but unpaid)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_未払の支払分又は弁済金がある»
-attribute [provision "35_3_56/3", term "変更があつた日" paraphrase "当該提供をした基礎特定信用情報に変更があつたとき" en "date on which the information changed"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_提供した情報に変更があつた日»
-attribute [provision "35_3_56/2", term "遅滞なく提供した" paraphrase "遅滞なく" en "provided without delay" status "open"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_遅滞なく提供した»
+attribute [provision "35_3_56/1", term "当該指定信用情報機関に提供し" en "provided to the designated credit information agency (the provisions made by a business operator to an agency)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_した提供»
+attribute [provision "35_3_56/1", term "提供し" en "provided (date of the provision)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_提供した日»
+attribute [provision "35_3_56/2", term "基礎特定信用情報を加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）に提供し" en "provided the basic specified credit information to the member designated credit information agency (the information provided)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_提供した信用情報»
+attribute [provision "35_3_56/3", term "その変更内容を加入指定信用情報機関に提供し" en "provided the details of the change to the member designated credit information agency (the information whose change was provided)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_変更内容を提供した信用情報»
+attribute [provision "35_3_56/3", term "当該提供をした基礎特定信用情報に変更があつた" en "the basic specified credit information so provided has changed (date)"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_提供した情報に変更があつた日»
+attribute [provision "35_3_56/2", term "遅滞なく" en "without delay (whether the provision was made without delay)" status "open"] «割賦販売法».«第三十五条の三の五十六の事実».«第三十五条の三の五十六_遅滞なく提供した»
 
 /-- 第二項括弧書: 加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）。
 基準日に、その機関が指定信用情報機関であり、その業者との特定信用情報提供契約が存続している。 -/
-@[provision "35_3_56/2", term "加入指定信用情報機関" en "member designated credit information agency"]
+@[provision "35_3_56/2", term "加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）" en "member designated credit information agency"]
 def «加入指定信用情報機関» («基準日» : Date) (w : «第三十五条の三の四十三の事実»)
     («加入指定信用情報機関» «加入業者» : Ref «民法».«人») : Prop :=
   «指定信用情報機関と特定信用情報提供契約を締結している» «基準日» w «加入指定信用情報機関» «加入業者»
@@ -114,8 +118,8 @@ namespace «第三十五条の三の五十六»
 
 /-! ## 受領契約 -/
 
-/-- 受領契約の締結の日（締結していない個別信用購入あつせん関係受領契約とその他の契約は none）。 -/
-@[provision "35_3_56/1"]
+/-- 受領契約の締結の日（締結していない個別信用購入あつせん関係受領契約は none）。 -/
+@[provision "35_3_56/2", term "包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結した" en "concluded a comprehensive or individual credit purchase intermediation-related receipt contract (date)"]
 def «受領契約の締結の日» (w : «基礎特定信用情報の事実») (k : «信用情報に係る契約») : Option Date :=
   match k with
   | .«包括信用購入あつせんに係る受領契約» c => some (w.«受領契約を締結した日» c)
@@ -123,12 +127,11 @@ def «受領契約の締結の日» (w : «基礎特定信用情報の事実») 
     if w.«個別信用購入あつせん関係受領契約を締結した» c = true then
       some (w.«個別信用購入あつせん関係受領契約の締結の日» c)
     else none
-  | .«その他» => none
 
 /-- その業者が購入者又は役務の提供を受ける者（個人に限る。）を相手方として締結した包括信用購入あつせん関係受領契約
 又は個別信用購入あつせん関係受領契約（包括信用購入あつせん関係受領契約は第三十五条の三の六十第一項の、個別信用
 購入あつせん関係受領契約は同条第二項の適用除外に当たるものを除く。）。 -/
-@[provision "35_3_56/1"]
+@[provision "35_3_56/1", term "購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "comprehensive or individual credit purchase intermediation-related receipt contract with a purchaser or service recipient as the counterparty"]
 def «購入者等を相手方とする受領契約» (w : «基礎特定信用情報の事実») («業者» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Prop :=
   «包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約» w k ∧
@@ -143,7 +146,6 @@ def «購入者等を相手方とする受領契約» (w : «基礎特定信用�
   | .«個別信用購入あつせんに係る受領契約» c =>
     «個人である購入者等との個別信用購入あつせん関係受領契約» w.«to個別信用購入あつせん関係受領契約の事実» «業者»
       (w.«購入者等» (w.«個別信用購入あつせん関係受領契約に係る取引» c)) c
-  | .«その他» => False
 
 instance (w : «基礎特定信用情報の事実») (p : Ref «民法».«人») (k : «信用情報に係る契約») :
     Decidable («購入者等を相手方とする受領契約» w p k) := by
@@ -151,41 +153,18 @@ instance (w : «基礎特定信用情報の事実») (p : Ref «民法».«人»
 
 /-! ## 第一項 -/
 
-/-- 第一項第一号: 当該購入者又は当該役務の提供を受ける者の氏名及び住所その他の当該購入者又は当該役務の提供を
-受ける者を識別することができる事項として経済産業省令で定めるもの。 -/
-@[provision "35_3_56/1/1"]
-def «第一号の事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop :=
-  «第三十五条の三の五十六第一項第一号の事項» k
-
-instance (k : «第三十五条の三の五十六第一項各号の事項») : Decidable («第一号の事項» k) := by
-  unfold «第一号の事項»; infer_instance
-
-/-- 第一項第二号: 契約年月日。 -/
-@[provision "35_3_56/1/2"]
-def «第二号の事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop := k = .«契約年月日»
-
-instance (k : «第三十五条の三の五十六第一項各号の事項») : Decidable («第二号の事項» k) := by
-  unfold «第二号の事項»; infer_instance
-
 /-- 第一項第三号: 支払時期の到来していない又は支払の義務が履行されていない包括信用購入あつせん又は個別信用
 購入あつせんに係る債務の額。 -/
-@[provision "35_3_56/1/3"]
+@[provision "35_3_56/1/3", term "支払時期の到来していない又は支払の義務が履行されていない包括信用購入あつせん又は個別信用購入あつせんに係る債務の額" en "amount of debts for comprehensive or individual credit purchase intermediation not yet due or not yet performed"]
 def «第三号の事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop := k = .«債務の額»
 
 instance (k : «第三十五条の三の五十六第一項各号の事項») : Decidable («第三号の事項» k) := by
   unfold «第三号の事項»; infer_instance
 
-/-- 第一項第四号: 前三号に掲げるもののほか、経済産業省令で定める事項（委任事項。第三十五条の三の四十三）。 -/
-@[provision "35_3_56/1/4"]
-def «第四号の事項» (k : «第三十五条の三の五十六第一項各号の事項») : Prop :=
-  «第三十五条の三の五十六第一項第四号の事項» k
-
-instance (k : «第三十五条の三の五十六第一項各号の事項») : Decidable («第四号の事項» k) := by
-  unfold «第四号の事項»; infer_instance
-
 /-- 第一項: 当該特定信用情報提供契約の締結前にその業者が締結した購入者又は役務の提供を受ける者を相手方とする受領契約で、
 提供契約を締結した時点において支払時期の到来していない支払分又は弁済金があるもの。 -/
-@[provision "35_3_56/1"]
+@[provision "35_3_56/1", term "当該特定信用情報提供契約の締結前に締結した購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約で当該特定信用情報提供契約を締結した時点において支払時期の到来していない支払分又は弁済金（支払時期が到来しており、かつ、支払の義務が履行されていないものを含む。）があるもの"
+    en "receipt contracts with a purchaser or service recipient concluded before the specified credit information provision contract, under which, when that contract was concluded, installment payments or repayments not yet due (including those due but unpaid) remained"]
 def «第一項の受領契約» (w : «第三十五条の三の五十六の事実») («業者» : Ref «民法».«人»)
     («特定信用情報提供契約» : Ref «第三十五条の三の四十三の契約») (k : «信用情報に係る契約») : Prop :=
   «購入者等を相手方とする受領契約» w.«to基礎特定信用情報の事実» «業者» k ∧
@@ -199,7 +178,7 @@ instance (w : «第三十五条の三の五十六の事実») (p : Ref «民法�
 
 /-- 第一項: その業者が指定信用情報機関とその特定信用情報提供契約を締結した（契約が機関とその業者の間のもので、
 締結した日にその業者が機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者である。）。 -/
-@[provision "35_3_56/1"]
+@[provision "35_3_56/1", term "指定信用情報機関と特定信用情報提供契約を締結した" en "concluded a specified credit information provision contract with a designated credit information agency"]
 def «特定信用情報提供契約を締結した» (w : «第三十五条の三の五十六の事実») («加入業者» «指定信用情報機関» : Ref «民法».«人»)
     («特定信用情報提供契約» : Ref «第三十五条の三の四十三の契約») : Prop :=
   «特定信用情報提供契約» ∈ w.«第三十五条の三の四十三_締結した契約» «指定信用情報機関» «加入業者» ∧
@@ -214,7 +193,8 @@ instance (w : «第三十五条の三の五十六の事実») (p o : Ref «民�
 /-- 第一項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、指定信用情報機関と特定信用情報
 提供契約を締結したときは、…受領契約…に係る次に掲げる事項を、当該指定信用情報機関に提供しなければならない
 （当該指定信用情報機関に対して負う。期限の定めはない。）。 -/
-@[provision "35_3_56/1", term "既存の受領契約に係る事項の提供" paraphrase "次に掲げる事項を、当該指定信用情報機関に提供しなければならない" en "provision of particulars of existing receipt contracts"]
+@[provision "35_3_56/1", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、指定信用情報機関と特定信用情報提供契約を締結したときは、当該特定信用情報提供契約の締結前に締結した購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約で当該特定信用情報提供契約を締結した時点において支払時期の到来していない支払分又は弁済金（支払時期が到来しており、かつ、支払の義務が履行されていないものを含む。）があるものに係る次に掲げる事項を、当該指定信用情報機関に提供しなければならない"
+    en "a member business operator that has concluded a specified credit information provision contract with a designated credit information agency shall provide that agency with the following matters on its existing receipt contracts with outstanding payments"]
 def «第一項の提供義務» (w : «第三十五条の三の五十六の事実»)
     («加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» «指定信用情報機関» : Ref «民法».«人»)
     («特定信用情報提供契約» : Ref «第三十五条の三の四十三の契約») (k : «信用情報に係る契約») :
@@ -229,22 +209,22 @@ def «第一項の提供義務» (w : «第三十五条の三の五十六の事�
 
 /-- 第一項: その提供で、受領契約に係る情報として各号に掲げる事項のみを提供し、第一号〜第三号の事項（氏名、住所、
 契約年月日、債務の額）をすべて含む。 -/
-@[provision "35_3_56/1"]
+@[provision "35_3_56/1", term "次に掲げる事項" en "the following matters"]
 def «各号に掲げる事項を提供した» (w : «第三十五条の三の五十六の事実») (p : Ref «第三十五条の三の五十六の提供»)
     (k : «信用情報に係る契約») : Prop :=
-  (∀ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = k →
-    «第一号の事項» (w.«信用情報が係る事項» i) ∨ «第二号の事項» (w.«信用情報が係る事項» i) ∨
-    «第三号の事項» (w.«信用情報が係る事項» i) ∨ «第四号の事項» (w.«信用情報が係る事項» i)) ∧
+  (∀ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = some k →
+    «第三十五条の三の五十六第一項第一号の事項» w.«to基礎特定信用情報の事実» i ∨ w.«信用情報が係る事項» i = .«契約年月日» ∨
+    «第三号の事項» (w.«信用情報が係る事項» i) ∨ «第三十五条の三の五十六第一項第四号の事項» w.«to基礎特定信用情報の事実» i) ∧
   ∀ e ∈ ([.«氏名», .«住所», .«契約年月日», .«債務の額»] : List «第三十五条の三の五十六第一項各号の事項»),
     ∃ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p,
-      w.«信用情報が係る受領契約» i = k ∧ w.«信用情報が係る事項» i = e
+      w.«信用情報が係る受領契約» i = some k ∧ w.«信用情報が係る事項» i = e
 
 instance (w : «第三十五条の三の五十六の事実») (p : Ref «第三十五条の三の五十六の提供») (k : «信用情報に係る契約») :
     Decidable («各号に掲げる事項を提供した» w p k) := by
   unfold «各号に掲げる事項を提供した»; infer_instance
 
 /-- 第一項: その提供が、提供契約の締結の日以後に、受領契約に係る各号に掲げる事項を提供したものである。 -/
-@[provision "35_3_56/1"]
+@[provision "35_3_56/1", term "次に掲げる事項を、当該指定信用情報機関に提供し" en "provided the following matters to the designated credit information agency"]
 def «第一項の提供» (w : «第三十五条の三の五十六の事実»)
     («特定信用情報提供契約» : Ref «第三十五条の三の四十三の契約») (k : «信用情報に係る契約»)
     (p : Ref «第三十五条の三の五十六の提供») : Prop :=
@@ -277,7 +257,8 @@ instance (w : «第三十五条の三の五十六の事実») (p o : Ref «民�
 相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、
 当該契約に係る基礎特定信用情報を加入指定信用情報機関に提供しなければならない（加入指定信用情報機関に対して
 負う。）。受領契約の締結の日に加入業者であり、機関がその加入指定信用情報機関であるとき。 -/
-@[provision "35_3_56/2", term "受領契約に係る基礎特定信用情報の提供" paraphrase "当該契約に係る基礎特定信用情報を加入指定信用情報機関" en "provision of basic specified credit information on a new receipt contract"]
+@[provision "35_3_56/2", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、当該契約に係る基礎特定信用情報を加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）に提供しなければならない"
+    en "a member business operator that has concluded a receipt contract with a purchaser or service recipient shall, without delay, provide the basic specified credit information on that contract to the member designated credit information agency"]
 def «第二項の提供義務» (w : «第三十五条の三の五十六の事実»)
     («加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» «加入指定信用情報機関» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -295,14 +276,14 @@ def «第二項の提供義務» (w : «第三十五条の三の五十六の事�
 
 /-- 第二項: その提供が、受領契約の締結の日以後に、遅滞なく、当該契約に係る基礎特定信用情報を提供したもの
 である（当該契約に係る情報を含み、当該契約に係る情報はすべて基礎特定信用情報である。）。 -/
-@[provision "35_3_56/2"]
+@[provision "35_3_56/2", term "遅滞なく、当該契約に係る基礎特定信用情報を加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）に提供し" en "provided, without delay, the basic specified credit information on that contract to the member designated credit information agency"]
 def «第二項の提供» (w : «第三十五条の三の五十六の事実») (k : «信用情報に係る契約»)
     (p : Ref «第三十五条の三の五十六の提供») : Prop :=
   (∃ d ∈ («受領契約の締結の日» w.«to基礎特定信用情報の事実» k).toList,
     d ≤ w.«第三十五条の三の五十六_提供した日» p) ∧
   w.«第三十五条の三の五十六_遅滞なく提供した» p = true ∧
-  (∃ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = k) ∧
-  ∀ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = k →
+  (∃ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = some k) ∧
+  ∀ i ∈ w.«第三十五条の三の五十六_提供した信用情報» p, w.«信用情報が係る受領契約» i = some k →
     «基礎特定信用情報» w.«to基礎特定信用情報の事実» i
 
 instance (w : «第三十五条の三の五十六の事実») (k : «信用情報に係る契約») (p : Ref «第三十五条の三の五十六の提供») :
@@ -328,16 +309,17 @@ instance (w : «第三十五条の三の五十六の事実») (p o : Ref «民�
 
 /-- 第三項: その業者がその機関に、前二項の規定による基礎特定信用情報の提供としてその情報を提供した（第一項又は
 第二項の義務が生じ、その義務を履行する提供にその情報が含まれる。）。 -/
-@[provision "35_3_56/3", term "前二項の規定による基礎特定信用情報の提供をした" paraphrase "前二項の規定による基礎特定信用情報の提供をした" en "has provided basic specified credit information under the preceding two paragraphs"]
+@[provision "35_3_56/3", term "前二項の規定による基礎特定信用情報の提供をした" en "has provided basic specified credit information under the preceding two paragraphs"]
 def «前二項の規定による提供をした» (w : «第三十五条の三の五十六の事実»)
     («加入業者» «加入指定信用情報機関» : Ref «民法».«人») (i : Ref «信用情報») : Prop :=
   ∃ p ∈ w.«第三十五条の三の五十六_した提供» «加入業者» «加入指定信用情報機関»,
     i ∈ w.«第三十五条の三の五十六_提供した信用情報» p ∧
-    ((∃ c ∈ w.«第三十五条の三の四十三_締結した契約» «加入指定信用情報機関» «加入業者»,
-        («第一項の提供義務» w «加入業者» «加入指定信用情報機関» c (w.«信用情報が係る受領契約» i)).isSome ∧
-        «第一項の提供» w c (w.«信用情報が係る受領契約» i) p) ∨
-      ((«第二項の提供義務» w «加入業者» «加入指定信用情報機関» (w.«信用情報が係る受領契約» i)).isSome ∧
-        «第二項の提供» w (w.«信用情報が係る受領契約» i) p))
+    ∃ k ∈ (w.«信用情報が係る受領契約» i).toList,
+      ((∃ c ∈ w.«第三十五条の三の四十三_締結した契約» «加入指定信用情報機関» «加入業者»,
+          («第一項の提供義務» w «加入業者» «加入指定信用情報機関» c k).isSome ∧
+          «第一項の提供» w c k p) ∨
+        ((«第二項の提供義務» w «加入業者» «加入指定信用情報機関» k).isSome ∧
+          «第二項の提供» w k p))
 
 instance (w : «第三十五条の三の五十六の事実») (p o : Ref «民法».«人») (i : Ref «信用情報») :
     Decidable («前二項の規定による提供をした» w p o i) := by
@@ -347,7 +329,8 @@ instance (w : «第三十五条の三の五十六の事実») (p o : Ref «民�
 あつせん業者は、当該提供をした基礎特定信用情報に変更があつたときは、遅滞なく、その変更内容を加入指定信用情報
 機関に提供しなければならない（加入指定信用情報機関に対して負う。）。変更があつた日に加入業者であり、機関がその
 加入指定信用情報機関であるとき。 -/
-@[provision "35_3_56/3", term "基礎特定信用情報の変更内容の提供" paraphrase "その変更内容を加入指定信用情報機関に提供しなければならない" en "provision of changes to basic specified credit information"]
+@[provision "35_3_56/3", term "前二項の規定による基礎特定信用情報の提供をした加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、当該提供をした基礎特定信用情報に変更があつたときは、遅滞なく、その変更内容を加入指定信用情報機関に提供しなければならない"
+    en "a member business operator that has provided basic specified credit information under the preceding two paragraphs shall, when it changes, provide the details of the change to the member designated credit information agency without delay"]
 def «第三項の提供義務» (w : «第三十五条の三の五十六の事実»)
     («加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» «加入指定信用情報機関» : Ref «民法».«人»)
     (i : Ref «信用情報») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

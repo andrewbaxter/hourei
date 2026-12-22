@@ -53,7 +53,6 @@ import Law.L356AC0000000059.Art59
   十七第五項と同じ方法）。
 -/
 
--- lint: allow party 52_34/1 「当該銀行持株会社の子会社である銀行」は第二条の «子会社»・«銀行» で `«第五十二条の三十四_子会社である銀行»` が判定する（第五十二条の二十九の同名の定義と同じ判定。同条の状況（営業所の縦覧）は本条の状況に含まれないので、同条の定義は呼べない。）。
 
 open Horei
 
@@ -64,7 +63,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 解任を命ずる役員等の別。 -/
-@[provision "52_34/1"]
+@[provision "52_34/1", term "取締役、執行役、会計参与、監査役若しくは会計監査人"
+    en "director, executive officer, accounting advisor, company auditor or financial auditor"]
 inductive «第五十二条の三十四の解任の対象» where
   /-- 取締役。 -/
   | «取締役»
@@ -77,18 +77,15 @@ inductive «第五十二条の三十四の解任の対象» where
   /-- 会計監査人。 -/
   | «会計監査人»
   deriving Repr, DecidableEq
-
-/-- 第一項: 解任を命ずる役員等の別に当たる法人における地位。 -/
-@[provision "52_34/1"]
-def «第五十二条の三十四の解任の対象の地位» : «第五十二条の三十四の解任の対象» → «民法».«法人における地位»
-  | .«取締役» => .«取締役»
-  | .«執行役» => .«執行役»
-  | .«会計参与» => .«会計参与»
-  | .«監査役» => .«監査役»
-  | .«会計監査人» => .«会計監査人»
+attribute [provision "52_34/1", term "取締役" en "director"] «銀行法».«第五十二条の三十四の解任の対象».«取締役»
+attribute [provision "52_34/1", term "執行役" en "executive officer"] «銀行法».«第五十二条の三十四の解任の対象».«執行役»
+attribute [provision "52_34/1", term "会計参与" en "accounting advisor"] «銀行法».«第五十二条の三十四の解任の対象».«会計参与»
+attribute [provision "52_34/1", term "監査役" en "company auditor"] «銀行法».«第五十二条の三十四の解任の対象».«監査役»
+attribute [provision "52_34/1", term "会計監査人" en "financial auditor"] «銀行法».«第五十二条の三十四の解任の対象».«会計監査人»
 
 /-- 第一項: 内閣総理大臣がする処分又は命令。 -/
-@[provision "52_34/1"]
+@[provision "52_34/1", term "当該銀行持株会社に対しその取締役、執行役、会計参与、監査役若しくは会計監査人の解任その他監督上必要な措置を命じ、若しくは当該銀行持株会社の第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し、又は当該銀行持株会社の子会社である銀行に対しその業務の全部若しくは一部の停止を命ずる"
+    en "order the bank holding company to dismiss its directors etc. or take other measures necessary for supervision, revoke its authorization under Article 52-17(1) or the proviso to (3), or order its subsidiary bank to suspend all or part of its business"]
 inductive «第五十二条の三十四第一項の処分» where
   /-- 当該銀行持株会社に対し、その取締役、執行役、会計参与、監査役又は会計監査人である者の解任を命ずること。 -/
   | «役員等の解任の命令» («解任を命ずる者» : Ref «民法».«人») («解任を命ずる役員等の別» : «第五十二条の三十四の解任の対象»)
@@ -100,6 +97,10 @@ inductive «第五十二条の三十四第一項の処分» where
   | «子会社である銀行の業務の停止の命令» («業務の停止を命ずる銀行» : Ref «民法».«人»)
       («業務の停止の範囲» : «停止の範囲»)
   deriving Repr, DecidableEq
+attribute [provision "52_34/1", term "その取締役、執行役、会計参与、監査役若しくは会計監査人の解任" en "dismissal of its director, executive officer, accounting advisor, company auditor or financial auditor"] «銀行法».«第五十二条の三十四第一項の処分».«役員等の解任の命令»
+attribute [provision "52_34/1", term "その他監督上必要な措置を命じ" en "ordering other measures necessary for supervision"] «銀行法».«第五十二条の三十四第一項の処分».«その他監督上必要な措置の命令»
+attribute [provision "52_34/1", term "第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し" en "revoking the authorization under Article 52-17(1) or the proviso to (3)"] «銀行法».«第五十二条の三十四第一項の処分».«認可の取消し»
+attribute [provision "52_34/1", term "その業務の全部若しくは一部の停止" en "suspension of all or part of its business"] «銀行法».«第五十二条の三十四第一項の処分».«子会社である銀行の業務の停止の命令»
 
 /-- 第五十二条の三十四の判断に必要な、内閣総理大臣が処分をする時（認可を取り消した場合は、取消しの直前）の状況と、
 銀行持株会社に対する処分及び措置に関する事実。 -/
@@ -133,49 +134,48 @@ structure «第五十二条の三十四の事実» extends «第五十二条の�
   none。 -/
   «第五十二条の三十四第三項の保有者でなくなつた日» :
     («措置を講じた会社» : Ref «民法».«人») → («当該銀行» : Ref «民法».«人») → Option Date
-attribute [provision "52_34/1", term "法令に違反した" paraphrase "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反した" en "has violated laws and regulations"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に違反した»
-attribute [provision "52_34/1", term "定款に違反した" paraphrase "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反した" en "has violated its articles of incorporation"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_定款に違反した»
-attribute [provision "52_34/1", term "法令に基づく内閣総理大臣の処分に違反した" en "has violated a disposition of the Prime Minister based on laws and regulations"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に基づく内閣総理大臣の処分に違反した»
-attribute [provision "52_34/2", term "認可を取り消された日" actor "内閣総理大臣" paraphrase "前項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された" en "date on which the authorization was revoked"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第一項により認可を取り消された日»
-attribute [provision "52_34/2", term "内閣総理大臣が指定する期間の末日" actor "内閣総理大臣" paraphrase "内閣総理大臣が指定する期間" en "last day of the period designated by the Prime Minister"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第二項の内閣総理大臣が指定する期間の末日»
+attribute [provision "52_34/1", term "法令" en "laws and regulations (has violated them)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に違反した»
+attribute [provision "52_34/1", term "定款" en "the articles of incorporation (has violated them)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_定款に違反した»
+attribute [provision "52_34/1", term "法令に基づく内閣総理大臣の処分" en "a disposition of the Prime Minister based on laws and regulations (has violated it)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に基づく内閣総理大臣の処分に違反した»
+attribute [provision "52_34/1", term "公益を害する行為をした" en "has committed an act harmful to the public interest"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_公益を害する行為をした»
+attribute [provision "52_34/1", term "監督上必要な措置" en "measures necessary for supervision (whether the ordered measures are)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_命ずる措置が監督上必要である»
+attribute [provision "52_34/4", term "必要があると認める" en "finds it necessary"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第四項_業務の停止を命ずる必要があると認める»
+attribute [provision "52_34/2", term "前項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された" actor "内閣総理大臣" en "had the authorization under Article 52-17(1) or the proviso to (3) revoked under the preceding paragraph (date)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第一項により認可を取り消された日»
+attribute [provision "52_34/2", term "内閣総理大臣が指定する期間" actor "内閣総理大臣" en "the period designated by the Prime Minister (its last day)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第二項の内閣総理大臣が指定する期間の末日»
 attribute [provision "52_34/3", term "当該措置を講じた日" en "date on which the measures were taken"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第二項の措置を講じた日»
-attribute [provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year in which the cause arose"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第三項_措置を講じた日の属する当該銀行の事業年度の終了の日»
-attribute [provision "52_9/3", term "保有者でなくなつた日" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "date on which it ceased to hold voting rights at or above the major shareholder threshold of the bank"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第三項の保有者でなくなつた日»
+attribute [provision "52_34/3", applies "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year in which the cause arose (the measures were taken)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第三項_措置を講じた日の属する当該銀行の事業年度の終了の日»
+attribute [provision "52_34/3", applies "52_9/2", term "銀行の主要株主基準値以上の数の議決権の保有者でなくな" en "ceased to hold voting rights at or above the major shareholder threshold of the bank (date)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四第三項の保有者でなくなつた日»
 
 /-! ## 権限 -/
 
 /-- 第一項: 銀行持株会社に対し役員等の解任その他監督上必要な措置を命ずる内閣総理大臣の権限。 -/
-@[provision "52_34/1", term "監督上必要な措置を命ずる権限" context "銀行持株会社"
-    paraphrase "解任その他監督上必要な措置を命じ"
-    en "authority to order a bank holding company to dismiss officers or take measures necessary for supervision"]
+@[provision "52_34/1", term "当該銀行持株会社に対しその取締役、執行役、会計参与、監査役若しくは会計監査人の解任その他監督上必要な措置を命じ"
+    en "order a bank holding company to dismiss officers or take measures necessary for supervision"]
 def «第五十二条の三十四第一項の命令の権限» : Ref «権限» := named% "銀行法第五十二条の三十四第一項の命令"
 
 /-- 第一項: 銀行持株会社の第五十二条の十七第一項又は第三項ただし書の認可を取り消す内閣総理大臣の権限。 -/
-@[provision "52_34/1", term "認可を取り消す権限" context "銀行持株会社"
-    paraphrase "第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し"
-    en "authority to revoke the authorization of a bank holding company"]
+@[provision "52_34/1", term "当該銀行持株会社の第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し"
+    en "revoke the authorization of a bank holding company"]
 def «第五十二条の三十四第一項の認可の取消しの権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十四第一項の認可の取消し"
 
 /-- 第一項: 銀行持株会社の子会社である銀行に対し業務の停止を命ずる内閣総理大臣の権限。 -/
-@[provision "52_34/1", term "業務の停止を命ずる権限" context "銀行持株会社の子会社である銀行"
-    paraphrase "その業務の全部若しくは一部の停止を命ずる"
-    en "authority to order a bank that is a subsidiary of a bank holding company to suspend its business"]
+@[provision "52_34/1", term "当該銀行持株会社の子会社である銀行に対しその業務の全部若しくは一部の停止を命ずる"
+    en "order a bank that is a subsidiary of a bank holding company to suspend its business"]
 def «第五十二条の三十四第一項の業務の停止の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十四第一項の業務の停止の命令"
 
 /-- 第四項: 持株会社の子会社である銀行に対し業務の停止を命ずる内閣総理大臣の権限。 -/
-@[provision "52_34/4", term "業務の停止を命ずる権限" context "銀行を子会社とする持株会社の子会社である銀行"
-    paraphrase "その業務の全部又は一部の停止を命ずる"
-    en "authority to order a bank that is a subsidiary of a holding company to suspend its business"]
+@[provision "52_34/4", term "当該持株会社の子会社である銀行に対し、その業務の全部又は一部の停止を命ずる"
+    en "order a bank that is a subsidiary of a holding company to suspend its business"]
 def «第五十二条の三十四第四項の業務の停止の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十四第四項の業務の停止の命令"
 
 /-! ## 第一項 -/
 
 /-- 第一項: 公益を害する行為をした。 -/
-@[provision "52_34/1", term "公益を害する行為" context "銀行持株会社"
-    en "act harmful to the public interest (bank holding company)" status "open"]
+@[provision "52_34/1", term "公益を害する行為"
+    en "act harmful to the public interest" status "open"]
 def «第五十二条の三十四_公益を害する行為» (w : «第五十二条の三十四の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   w.«第五十二条の三十四_公益を害する行為をした» «銀行持株会社» = true
@@ -185,8 +185,8 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
   unfold «第五十二条の三十四_公益を害する行為»; infer_instance
 
 /-- 第一項: 監督上必要な措置。 -/
-@[provision "52_34/1", term "監督上必要な措置" context "銀行持株会社"
-    en "measures necessary for supervision (bank holding company)" status "open"]
+@[provision "52_34/1", term "監督上必要な措置"
+    en "measures necessary for supervision" status "open"]
 def «第五十二条の三十四_監督上必要な措置» (w : «第五十二条の三十四の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   w.«第五十二条の三十四_命ずる措置が監督上必要である» «銀行持株会社» = true
@@ -197,7 +197,7 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
 
 /-- 第一項: 銀行持株会社が法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を
 害する行為をしたとき。 -/
-@[provision "52_34/1", term "銀行持株会社の法令違反等" paraphrase "法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をした" en "violation of laws etc. by a bank holding company"]
+@[provision "52_34/1", term "銀行持株会社が法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をしたとき" en "the bank holding company has violated laws and regulations, its articles of incorporation or a disposition of the Prime Minister based on laws and regulations, or has committed an act harmful to the public interest"]
 def «第五十二条の三十四第一項の事由» (w : «第五十二条の三十四の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
   (w.«第五十二条の三十四_法令に違反した» «銀行持株会社» = true ∨
@@ -211,7 +211,8 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
 /-- 第一項後段: 第五十二条の十七第一項の認可のうち設立に係るものは、当該認可を受けて設立された銀行
 持株会社に対して与えられているものとみなす。したがつて取り消すことができる認可は、当該銀行持株会社が
 同項の認可を受けて設立され、又は同項若しくは同条第三項ただし書の認可を受けていることである。 -/
-@[provision "52_34/1", term "第五十二条の十七第一項若しくは第三項ただし書の認可" en "authorization under Article 52-17 that may be revoked"]
+@[provision "52_34/1", term "この場合において、同条第一項の認可のうち設立に係るものは、当該認可を受けて設立された銀行持株会社に対して与えられているものとみなす"
+    en "In this case, the authorization under paragraph (1) of that Article relating to incorporation is deemed to have been granted to the bank holding company incorporated with it"]
 def «第五十二条の三十四_取り消すことができる認可を受けている» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の十七の認可を受けている» w.«to持株会社の事実» «銀行持株会社»
@@ -221,7 +222,7 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
   unfold «第五十二条の三十四_取り消すことができる認可を受けている»; infer_instance
 
 /-- 第一項・第四項: その銀行が当該持株会社の子会社である銀行である。 -/
-@[provision "52_34/1"]
+@[provision "52_34/1", term "当該銀行持株会社の子会社である銀行" en "a bank that is a subsidiary of the bank holding company"]
 def «第五十二条の三十四_子会社である銀行» (w : «第五十二条の三十四の事実»)
     («持株会社» «子会社である銀行» : Ref «民法».«人») : Prop :=
   «子会社» w.«to子会社の事実» «持株会社» «子会社である銀行» ∧ «銀行» w.«to銀行の事実» «子会社である銀行»
@@ -232,10 +233,16 @@ instance (w : «第五十二条の三十四の事実») (p b : Ref «民法».«
 
 /-- 第一項: その者が当該銀行持株会社の取締役、執行役、会計参与、監査役又は会計監査人（その別の地位に就いている
 者）である。 -/
-@[provision "52_34/1"]
+@[provision "52_34/1", term "その取締役、執行役、会計参与、監査役若しくは会計監査人"
+    en "its director, executive officer, accounting advisor, company auditor or financial auditor"]
 def «第五十二条の三十四_解任を命ずることができる役員等» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» «解任を命ずる者» : Ref «民法».«人») (k : «第五十二条の三十四の解任の対象») : Prop :=
-  «第五十二条の三十四の解任の対象の地位» k ∈ w.«就いている地位» «銀行持株会社» «解任を命ずる者»
+  (match k with
+    | .«取締役» => («民法».«法人における地位».«取締役»)
+    | .«執行役» => .«執行役»
+    | .«会計参与» => .«会計参与»
+    | .«監査役» => .«監査役»
+    | .«会計監査人» => .«会計監査人» : «民法».«法人における地位») ∈ w.«就いている地位» «銀行持株会社» «解任を命ずる者»
 
 instance (w : «第五十二条の三十四の事実») (p r : Ref «民法».«人») (k : «第五十二条の三十四の解任の対象») :
     Decidable («第五十二条の三十四_解任を命ずることができる役員等» w p r k) := by
@@ -246,7 +253,8 @@ instance (w : «第五十二条の三十四の事実») (p r : Ref «民法».«
 は会計監査人の解任その他監督上必要な措置を命じ、若しくは当該銀行持株会社の第五十二条の十七第一項若しく
 は第三項ただし書の認可を取り消し、又は当該銀行持株会社の子会社である銀行に対しその業務の全部若しくは
 一部の停止を命ずることができる。 -/
-@[provision "52_34/1", term "銀行持株会社に係る認可の取消し等" paraphrase "当該銀行持株会社の第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し" en "revocation of authorization etc. for a bank holding company"]
+@[provision "52_34/1", term "内閣総理大臣は、銀行持株会社が法令、定款若しくは法令に基づく内閣総理大臣の処分に違反したとき又は公益を害する行為をしたときは、当該銀行持株会社に対しその取締役、執行役、会計参与、監査役若しくは会計監査人の解任その他監督上必要な措置を命じ、若しくは当該銀行持株会社の第五十二条の十七第一項若しくは第三項ただし書の認可を取り消し、又は当該銀行持株会社の子会社である銀行に対しその業務の全部若しくは一部の停止を命ずることができる"
+    en "When a bank holding company has violated laws and regulations, its articles of incorporation or a disposition of the Prime Minister based on laws and regulations, or has committed an act harmful to the public interest, the Prime Minister may order it to dismiss its directors etc. or take other measures necessary for supervision, revoke its authorization under Article 52-17(1) or the proviso to (3), or order its subsidiary bank to suspend all or part of its business"]
 def «第五十二条の三十四第一項の処分をすることができる» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») (d : «第五十二条の三十四第一項の処分») : Prop :=
   «第五十二条の三十四第一項の事由» w «銀行持株会社» ∧
@@ -260,34 +268,27 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
     Decidable («第五十二条の三十四第一項の処分をすることができる» w p d) := by
   unfold «第五十二条の三十四第一項の処分をすることができる»; split <;> infer_instance
 
-/-- 第一項: 処分の権限（命令、取消し又は業務の停止の命令）。 -/
-@[provision "52_34/1"]
-def «第五十二条の三十四第一項の処分の権限» : «第五十二条の三十四第一項の処分» → Ref «権限»
-  | .«役員等の解任の命令» _ _ => «第五十二条の三十四第一項の命令の権限»
-  | .«その他監督上必要な措置の命令» => «第五十二条の三十四第一項の命令の権限»
-  | .«認可の取消し» => «第五十二条の三十四第一項の認可の取消しの権限»
-  | .«子会社である銀行の業務の停止の命令» _ _ => «第五十二条の三十四第一項の業務の停止の命令の権限»
-
-/-- 第一項: 処分の相手方（業務の停止の命令は子会社である銀行、その他は当該銀行持株会社）。 -/
-@[provision "52_34/1"]
-def «第五十二条の三十四第一項の処分の相手方» («銀行持株会社» : Ref «民法».«人»)
-    (d : «第五十二条の三十四第一項の処分») : Ref «民法».«人» :=
-  match d with
-  | .«子会社である銀行の業務の停止の命令» b _ => b
-  | _ => «銀行持株会社»
-
-/-- 第一項: 処分をする行政機関（第五十九条により、その権限を処分の相手方について行う行政機関）。 -/
-@[provision "52_34/1"]
+/-- 第一項: 処分をする行政機関（第五十九条により、その権限を処分の相手方（業務の停止の命令は子会社である銀行、
+その他は当該銀行持株会社）について行う行政機関）。 -/
+@[provision "52_34/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の三十四第一項の処分をする行政機関» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») (d : «第五十二条の三十四第一項の処分») : Ref «国家行政組織法».«行政機関» :=
-  «権限を行う行政機関» w.«to権限の委任の事実» («第五十二条の三十四第一項の処分の権限» d)
-    («第五十二条の三十四第一項の処分の相手方» «銀行持株会社» d)
+  match d with
+  | .«役員等の解任の命令» _ _ =>
+    «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第一項の命令の権限» «銀行持株会社»
+  | .«その他監督上必要な措置の命令» =>
+    «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第一項の命令の権限» «銀行持株会社»
+  | .«認可の取消し» =>
+    «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第一項の認可の取消しの権限» «銀行持株会社»
+  | .«子会社である銀行の業務の停止の命令» b _ =>
+    «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第一項の業務の停止の命令の権限» b
 
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された（第一項の
 取消しの要件を満たして取り消された。）。 -/
-@[provision "52_34/2"]
+@[provision "52_34/2", term "前項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された"
+    en "had the authorization under Article 52-17(1) or the proviso to (3) revoked under the preceding paragraph"]
 def «第五十二条の三十四第一項の規定により認可を取り消された» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   (w.«第五十二条の三十四第一項により認可を取り消された日» «銀行持株会社»).isSome ∧
@@ -299,7 +300,7 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
 
 /-- 第二項: 措置により銀行を子会社とする持株会社でなくなつた（前項の規定により認可を取り消された会社が
 講じた措置であつて、措置を講じた後の状況において銀行を子会社とする持株会社でないもの）。 -/
-@[provision "52_34/2", term "前項に規定する措置が講じられた" en "the measures under paragraph 2 have been taken"]
+@[provision "52_34/3", term "前項に規定する措置が講じられた" en "the measures under paragraph 2 have been taken"]
 def «第五十二条の三十四第二項の措置が講じられた» (w : «第五十二条の三十四の事実»)
     («措置を講じた後» : «持株会社の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の三十四第一項の規定により認可を取り消された» w «銀行持株会社» ∧
@@ -313,7 +314,8 @@ instance (w : «第五十二条の三十四の事実») (v : «持株会社の�
 ときは、内閣総理大臣が指定する期間内に銀行を子会社とする持株会社でなくなるよう、所要の措置を講じなければ
 ならない。期間は取消しの日から指定された末日までとする。銀行持株会社が負い、特定の者に対して負うものでは
 ない。 -/
-@[provision "52_34/2", term "認可を取り消された銀行持株会社の措置義務" paraphrase "内閣総理大臣が指定する期間内に銀行を子会社とする持株会社でなくなるよう、所要の措置を講じなければならない" en "duty of a bank holding company whose authorization was revoked to take measures"]
+@[provision "52_34/2", term "銀行持株会社は、前項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消されたときは、内閣総理大臣が指定する期間内に銀行を子会社とする持株会社でなくなるよう、所要の措置を講じなければならない"
+    en "A bank holding company whose authorization under Article 52-17(1) or the proviso to (3) has been revoked under the preceding paragraph must take the necessary measures to cease to be a holding company having a bank as its subsidiary within the period designated by the Prime Minister"]
 def «第五十二条の三十四第二項の措置を講ずる義務» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の三十四第一項の規定により認可を取り消された» w «銀行持株会社» then
@@ -322,8 +324,8 @@ def «第五十二条の三十四第二項の措置を講ずる義務» (w : «�
         deadline := .between t (w.«第五十二条の三十四第二項の内閣総理大臣が指定する期間の末日» «銀行持株会社») }
   else none
 
-/-- 第二項の措置を講ずる義務が果たされた（義務が生じない場合を含む。）。 -/
-@[provision "52_34/2"]
+/-- 第二項の措置を講ずる義務が果たされた（所要の措置を講じた。義務が生じない場合を含む。）。 -/
+@[provision "52_34/2", term "所要の措置を講じ" en "took the necessary measures"]
 def «第五十二条の三十四第二項の措置を講ずる義務を果たした» (w : «第五十二条の三十四の事実»)
     («措置を講じた後» : «持株会社の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   ∀ d ∈ («第五十二条の三十四第二項の措置を講ずる義務» w «銀行持株会社»).toList,
@@ -339,7 +341,8 @@ instance (w : «第五十二条の三十四の事実») (v : «持株会社の�
 
 /-- 第三項: 前項に規定する措置が講じられた場合において、当該措置を講じた会社がなお当該銀行の主要株主
 基準値以上の数の議決権の保有者である（措置を講じた後の状況において）。 -/
-@[provision "52_34/3"]
+@[provision "52_34/3", term "前項に規定する措置が講じられた場合において、当該措置を講じた会社がなお銀行の主要株主基準値以上の数の議決権の保有者であるとき"
+    en "where the measures under the preceding paragraph have been taken and the company that took them still holds voting rights at or above the major shareholder threshold of a bank"]
 def «第五十二条の三十四第三項_なお主要株主基準値以上の数の議決権の保有者である»
     (w «措置を講じた後» : «第五十二条の三十四の事実») («措置を講じた会社» «当該銀行» : Ref «民法».«人») : Prop :=
   (w.«第五十二条の三十四第二項の措置を講じた日» «措置を講じた会社»).isSome ∧
@@ -353,7 +356,7 @@ instance (w v : «第五十二条の三十四の事実») (p b : Ref «民法».
 
 /-- 第三項: 第五十二条の九第二項に規定する事由とみなされる措置（同条の取引等。組み立てた同条の状況では、すべての
 取引等の事実がこの措置についてのものである。）。 -/
-@[provision "52_34/3", applies "52_9/2"]
+@[provision "52_34/3", applies "52_9/2", term "第五十二条の九第二項に規定する事由" en "the cause under Article 52-9(2)"]
 def «第五十二条の三十四第三項の事由» : Ref «主要株主となる取引等» :=
   named% "銀行法第五十二条の三十四第三項の措置"
 
@@ -361,9 +364,10 @@ def «第五十二条の三十四第三項の事由» : Ref «主要株主とな
 ため、措置を講じた後の状況から同条の状況を組み立てる（当該会社を保有者、当該銀行を一の銀行、措置を講じた日
 （`m`）を事由の生じた日、類型を前項各号に掲げる取引又は行為以外の事由とする。同条の認可・届出に関する事実は
 本項の判断に用いない。）。 -/
-@[provision "52_34/3", applies "52_9/2"]
+@[provision "52_34/3", applies "52_9/2", term "当該措置を講じた日を第五十二条の九第二項に規定する事由の生じた日とみなして"
+    en "deeming the day on which the measures were taken to be the day on which the cause under Article 52-9(2) arose"]
 def «第五十二条の三十四第三項の第五十二条の九の事実» (w «措置を講じた後» : «第五十二条の三十四の事実»)
-    («措置を講じた会社» «当該銀行» : Ref «民法».«人») (m : Date) : «銀行主要株主認可等の事実» :=
+    («措置を講じた会社» «当該銀行» : Ref «民法».«人») (m : Date) : «第五十二条の九の事実» :=
   { «措置を講じた後».«to銀行議決権の保有者の事実», «措置を講じた後».«to銀行主要株主の事実»,
     «措置を講じた後».«to権限の委任の事実» with
     «主要株主となる取引等の類型» := fun _ => .«主要株主となるその他の事由»
@@ -382,8 +386,8 @@ def «第五十二条の三十四第三項の第五十二条の九の事実» (w
 
 /-- 第三項により適用する第五十二条の九第二項: 猶予期限日（措置を講じた日を事由の生じた日とみなし、
 その日の属する当該銀行の事業年度の終了の日から一年を経過する日）。措置を講じていなければ none。 -/
-@[provision "52_34/3", applies "52_9/2", term "猶予期限日" context "第五十二条の三十四第三項"
-    en "grace deadline (Article 52-34(3))"]
+@[provision "52_34/3", applies "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する日（以下この項及び第四項において「猶予期限日」という"
+    en "the day on which one year elapses from the last day of the bank's business year in which the cause arose (the grace deadline)"]
 def «第五十二条の三十四第三項の猶予期限日» (w «措置を講じた後» : «第五十二条の三十四の事実»)
     («措置を講じた会社» «当該銀行» : Ref «民法».«人») : Option Date :=
   (w.«第五十二条の三十四第二項の措置を講じた日» «措置を講じた会社»).map fun m =>
@@ -393,7 +397,8 @@ def «第五十二条の三十四第三項の猶予期限日» (w «措置を講
 
 /-- 第三項により適用する第五十二条の九第二項ただし書: 猶予期限日後も引き続き当該銀行の主要株主基準値
 以上の数の議決権の保有者であることについて内閣総理大臣の認可を受けた。 -/
-@[provision "52_34/3", applies "52_9/2"]
+@[provision "52_34/3", applies "52_9/2", term "猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の保有者であることについて内閣総理大臣の認可を受け"
+    en "obtained the authorization of the Prime Minister to continue holding voting rights at or above the major shareholder threshold of a bank after the grace deadline"]
 def «第五十二条の三十四第三項_第五十二条の九第二項ただし書の認可を受けた»
     (w «措置を講じた後» : «第五十二条の三十四の事実») («措置を講じた会社» «当該銀行» : Ref «民法».«人») : Prop :=
   ∃ m ∈ (w.«第五十二条の三十四第二項の措置を講じた日» «措置を講じた会社»).toList,
@@ -411,7 +416,8 @@ instance (w v : «第五十二条の三十四の事実») (p b : Ref «民法».
 保有者でなくなるよう、所要の措置を講じなければならない。ただし、同項ただし書の認可を受けた場合は、この
 限りでない（措置を講じた会社が負い、特定の者に対して負うものではない。同条の「特定主要株主」は保有者に
 「なる」ことを要件とするので、同条の義務の定義は呼ばず、適用される規律をここで置く。）。 -/
-@[provision "52_34/3", applies "52_9/2", term "所要の措置を講ずる義務" context "第五十二条の三十四第三項" paraphrase "当該措置を講じた日を第五十二条の九第二項に規定する事由の生じた日とみなして、同項の規定を適用する" en "duty to take measures applied by Article 52-34(3)"]
+@[provision "52_34/3", applies "52_9/2", term "前項に規定する措置が講じられた場合において、当該措置を講じた会社がなお銀行の主要株主基準値以上の数の議決権の保有者であるときは、当該措置を講じた日を第五十二条の九第二項に規定する事由の生じた日とみなして、同項の規定を適用する"
+    en "Where the measures under the preceding paragraph have been taken and the company that took them still holds voting rights at or above the major shareholder threshold of a bank, Article 52-9(2) applies, deeming the day on which the measures were taken to be the day on which the cause arose"]
 def «第五十二条の三十四第三項の措置を講ずる義務» (w «措置を講じた後» : «第五十二条の三十四の事実»)
     («措置を講じた会社» «当該銀行» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の三十四第三項_なお主要株主基準値以上の数の議決権の保有者である» w «措置を講じた後»
@@ -424,7 +430,7 @@ def «第五十二条の三十四第三項の措置を講ずる義務» (w «措
 
 /-- 第三項の措置を講ずる義務が果たされた（猶予期限日までに保有者でなくなつた。義務が生じない場合を
 含む。）。 -/
-@[provision "52_34/3", applies "52_9/2"]
+@[provision "52_34/3", applies "52_9/2", term "所要の措置を講じ" en "took the necessary measures"]
 def «第五十二条の三十四第三項の措置を講ずる義務を果たした» (w «措置を講じた後» : «第五十二条の三十四の事実»)
     («措置を講じた会社» «当該銀行» : Ref «民法».«人») : Prop :=
   ∀ d ∈ («第五十二条の三十四第三項の措置を講ずる義務» w «措置を講じた後» «措置を講じた会社» «当該銀行»).toList,
@@ -439,7 +445,8 @@ instance (w v : «第五十二条の三十四の事実») (p b : Ref «民法».
 
 /-- 第四項第一号: 第五十二条の十七第一項の認可を受けずに同項各号に掲げる取引又は行為（取引等）により銀行を
 子会社とする持株会社になつたもの。 -/
-@[provision "52_34/4/1"]
+@[provision "52_34/4/1", term "第五十二条の十七第一項の認可を受けずに同項各号に掲げる取引又は行為により銀行を子会社とする持株会社になつたもの"
+    en "one that became a holding company having a bank as its subsidiary through a transaction or act listed in the items of Article 52-17(1) without its authorization"]
 def «第五十二条の三十四第四項第一号の持株会社» («取引等の前» : «持株会社の事実») (w : «第五十二条の三十四の事実»)
     («持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   «各号の取引等により銀行を子会社とする持株会社になろうとする会社» «取引等の前» w.«to第五十二条の十七の事実»
@@ -452,7 +459,8 @@ instance (v : «持株会社の事実») (w : «第五十二条の三十四の�
 
 /-- 第四項第二号: 第五十二条の十七第一項の認可を受けずに銀行を子会社とする持株会社として設立されたもの（設立を
 しようとする者のいずれかが認可を受けるべきであつたのに受けなかつたもの）。 -/
-@[provision "52_34/4/2"]
+@[provision "52_34/4/2", term "第五十二条の十七第一項の認可を受けずに銀行を子会社とする持株会社として設立されたもの"
+    en "one incorporated as a holding company having a bank as its subsidiary without the authorization under Article 52-17(1)"]
 def «第五十二条の三十四第四項第二号の持株会社» (w : «第五十二条の三十四の事実»)
     («持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   ∃ s ∈ w.«設立をしようとする者» «取引等»,
@@ -465,7 +473,8 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
 
 /-- 第四項第三号: 第五十二条の十七第三項ただし書の認可を受けることなく同項の猶予期限日後も（基準日に
 おいて）銀行を子会社とする持株会社であるもの。 -/
-@[provision "52_34/4/3"]
+@[provision "52_34/4/3", term "第五十二条の十七第三項ただし書の認可を受けることなく同項の猶予期限日後も銀行を子会社とする持株会社であるもの"
+    en "one that remains a holding company having a bank as its subsidiary after the grace deadline under Article 52-17(3) without the authorization under its proviso"]
 def «第五十二条の三十四第四項第三号の持株会社» («基準日» : Date) («取引等の前» : «持株会社の事実»)
     (w : «第五十二条の三十四の事実») («持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   «猶予期限日後も銀行を子会社とする持株会社である会社» «基準日» «取引等の前» w.«to第五十二条の十七の事実»
@@ -478,7 +487,8 @@ instance (d : Date) (v : «持株会社の事実») (w : «第五十二条の三
 /-- 第四項第四号: 第一項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された持株会社
 であつて、第二項の規定による措置を講ずることなく同項の内閣総理大臣が指定する期間後も（基準日において）
 銀行を子会社とする持株会社であるもの。 -/
-@[provision "52_34/4/4"]
+@[provision "52_34/4/4", term "第一項の規定により第五十二条の十七第一項又は第三項ただし書の認可を取り消された持株会社であつて、第二項の規定による措置を講ずることなく同項の内閣総理大臣が指定する期間後も銀行を子会社とする持株会社であるもの"
+    en "a holding company whose authorization was revoked under paragraph (1) that remains a holding company having a bank as its subsidiary after the period designated under paragraph (2) without taking the measures under that paragraph"]
 def «第五十二条の三十四第四項第四号の持株会社» («基準日» : Date) (w : «第五十二条の三十四の事実»)
     («措置を講じた後» : «持株会社の事実») («持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の三十四第一項の規定により認可を取り消された» w «持株会社» ∧
@@ -491,8 +501,8 @@ instance (d : Date) (w : «第五十二条の三十四の事実») (v : «持株
   unfold «第五十二条の三十四第四項第四号の持株会社»; infer_instance
 
 /-- 第四項: 必要があると認めるとき。 -/
-@[provision "52_34/4", term "必要があると認めるとき" context "第五十二条の三十四第四項"
-    en "when found necessary (Article 52-34(4))" status "open"]
+@[provision "52_34/4", term "必要があると認めるとき"
+    en "when found necessary" status "open"]
 def «第五十二条の三十四第四項_必要があると認める» (w : «第五十二条の三十四の事実»)
     («持株会社» «子会社である銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の三十四第四項_業務の停止を命ずる必要があると認める» «持株会社» «子会社である銀行» = true
@@ -503,7 +513,7 @@ instance (w : «第五十二条の三十四の事実») (p b : Ref «民法».«
 
 /-- 第四項各号のいずれかに該当する（第一号〜第三号は、当該持株会社が銀行を子会社とする持株会社になつた
 取引等とその前の状況による。）。 -/
-@[provision "52_34/4"]
+@[provision "52_34/4", term "次の各号のいずれかに該当する" en "falls under any of the following items"]
 def «第五十二条の三十四第四項各号のいずれかに該当する» («基準日» : Date) («取引等の前» : «持株会社の事実»)
     (w : «第五十二条の三十四の事実») («措置を講じた後» : «持株会社の事実») («持株会社» : Ref «民法».«人»)
     («取引等» : Ref «持株会社となる取引等») : Prop :=
@@ -520,7 +530,8 @@ instance (d : Date) (v : «持株会社の事実») (w : «第五十二条の三
 /-- 第四項: 内閣総理大臣は、銀行を子会社とする持株会社が次の各号のいずれかに該当する場合において必要が
 あると認めるときは、当該持株会社の子会社である銀行に対し、その業務の全部又は一部の停止を命ずることが
 できる（基準日において）。 -/
-@[provision "52_34/4", term "持株会社の子会社である銀行に対する業務の停止命令" paraphrase "当該持株会社の子会社である銀行に対し、その業務の全部又は一部の停止を命ずることができる" en "order to suspend business of a bank that is a subsidiary of a holding company"]
+@[provision "52_34/4", term "内閣総理大臣は、銀行を子会社とする持株会社が次の各号のいずれかに該当する場合において必要があると認めるときは、当該持株会社の子会社である銀行に対し、その業務の全部又は一部の停止を命ずることができる"
+    en "When a holding company having a bank as its subsidiary falls under any of the following items and the Prime Minister finds it necessary, the Prime Minister may order the bank that is its subsidiary to suspend all or part of its business"]
 def «第五十二条の三十四第四項により業務の停止を命ずることができる» («基準日» : Date)
     («取引等の前» : «持株会社の事実») (w : «第五十二条の三十四の事実») («措置を講じた後» : «持株会社の事実»)
     («持株会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») («子会社である銀行» : Ref «民法».«人») :
@@ -536,7 +547,7 @@ instance (d : Date) (v : «持株会社の事実») (w : «第五十二条の三
   unfold «第五十二条の三十四第四項により業務の停止を命ずることができる»; infer_instance
 
 /-- 第四項: 業務の停止を命ずる行政機関（第五十九条により、命令の権限を当該銀行について行う行政機関）。 -/
-@[provision "52_34/4"]
+@[provision "52_34/4", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の三十四第四項の業務の停止を命ずる行政機関» (w : «第五十二条の三十四の事実»)
     («子会社である銀行» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第四項の業務の停止の命令の権限» «子会社である銀行»

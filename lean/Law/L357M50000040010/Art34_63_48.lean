@@ -59,18 +59,17 @@ structure «第三十四条の六十三の四十八の広告の事実» extends 
   加入している場合に限つて問う。 -/
   «第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した» :
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») → («協会» : Ref «民法».«人») → Bool
-attribute [provision "34_63_48/1/1", term "金利が市場金利を下回ることにより顧客に不利となるおそれがある旨を表示した" paraphrase "金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that the customer may be disadvantaged if the interest rate falls below market rates when the right is exercised"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
-attribute [provision "34_63_48/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed facts disadvantageous to the customer"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_顧客の不利益となる事実を表示した»
-attribute [provision "34_63_48/1/3", term "認定電子決済等取扱事業者協会に加入している旨及びその名称を表示した" paraphrase "その旨及び当該認定電子決済等取扱事業者協会の名称" en "has displayed that the provider is a member of an authorised association and the name of that association"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した»
+attribute [provision "34_63_48/1/1", term "当該権利が行使された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that, if the right is exercised, the customer may be disadvantaged by the interest rate falling below market rates"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_金利が市場金利を下回り顧客に不利となるおそれがある旨を表示した»
+attribute [provision "34_63_48/1/2", term "その他当該特定預金等契約に関する重要な事項について顧客の不利益となる事実" en "has displayed other facts disadvantageous to the customer"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_顧客の不利益となる事実を表示した»
+attribute [provision "34_63_48/1/3", term "その旨及び当該認定電子決済等取扱事業者協会の名称" en "has displayed that fact and the name of that authorised association"] «銀行法施行規則».«第三十四条の六十三の四十八の広告の事実».«第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した»
 
 /-! ## 第一号 -/
 
 /-- 第一号: 当該特定預金等契約に係る委託銀行（法第二条第十七項第二号）が預入期間を延長する権利を有する特定預金等
 である（特定預金等契約の広告等であり、広告に係る契約の当事者たる銀行が広告に係る電子決済等取扱行為の委託銀行で
 あつて、その銀行が当該権利を有する。）。 -/
-@[provision "34_63_48/1/1", term "委託銀行が預入期間を延長する権利を有する"
-    paraphrase "委託銀行が預入期間を延長する権利を有する特定預金等"
-    en "is one for which the entrusting bank has the right to extend the deposit period"]
+@[provision "34_63_48/1/1", term "当該特定預金等契約に係る委託銀行が預入期間を延長する権利を有する特定預金等"
+    en "a specified deposit whose deposit period the entrusting bank for the specified deposit contract has the right to extend"]
 def «第三十四条の六十三の四十八_委託銀行が預入期間を延長する権利を有する特定預金等»
     (w : «第三十四条の六十三の四十八の広告の事実») («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第十六条の八の五_特定預金等契約の広告等» w.«to第十六条の八の五の広告の事実» «広告等» ∧
@@ -85,7 +84,8 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第一号: 当該特定預金等契約に係る委託銀行が預入期間を延長する権利を有する特定預金等にあつては、当該権利が行使
 された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨を表示した。 -/
-@[provision "34_63_48/1/1"]
+@[provision "34_63_48/1/1", term "当該特定預金等契約に係る委託銀行が預入期間を延長する権利を有する特定預金等にあつては、当該権利が行使された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨"
+    en "for a specified deposit whose deposit period the entrusting bank has the right to extend, that the customer may be disadvantaged by the interest rate falling below market rates if the right is exercised"]
 def «第三十四条の六十三の四十八第一号の事項を表示した» (w : «第三十四条の六十三の四十八の広告の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十八_委託銀行が預入期間を延長する権利を有する特定預金等» w «広告等» →
@@ -99,7 +99,7 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第二号: 当該特定預金等契約（広告に係る契約）に関する重要な事項について顧客の不利益となる事実がある（判断に
 委ねられる語。契約についての事実は第十四条の十一の二十のもの。）。 -/
-@[provision "34_63_48/1/2", term "特定預金等契約に関する重要な事項について顧客の不利益となる事実" context "電子決済等取扱業者の広告"
+@[provision "34_63_48/1/2", term "当該特定預金等契約に関する重要な事項について顧客の不利益となる事実"
     en "facts disadvantageous to customers on important matters of the specified deposit contract" status "open"]
 def «第三十四条の六十三の四十八_重要な事項について顧客の不利益となる事実»
     (w : «第三十四条の六十三の四十八の広告の事実») («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
@@ -111,7 +111,7 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第二号: その他当該特定預金等契約に関する重要な事項について顧客の不利益となる事実を表示した（そのような事実が
 あるときに限る。）。 -/
-@[provision "34_63_48/1/2"]
+@[provision "34_63_48/1/2", term "その他当該特定預金等契約に関する重要な事項について顧客の不利益となる事実" en "other facts disadvantageous to the customer on important matters of the specified deposit contract"]
 def «第三十四条の六十三の四十八第二号の事項を表示した» (w : «第三十四条の六十三の四十八の広告の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十八_重要な事項について顧客の不利益となる事実» w «広告等» →
@@ -125,7 +125,7 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第三号: その協会が、当該電子決済等取扱業者（広告をした者。法第二条第十八項）が加入している認定電子決済等取扱
 事業者協会（同条第二十項）である（その者を社員とする。）。 -/
-@[provision "34_63_48/1/3"]
+@[provision "34_63_48/1/3", term "当該認定電子決済等取扱事業者協会" en "the authorised electronic payment handling business association (that the provider has joined)"]
 def «第三十四条の六十三の四十八_加入している認定電子決済等取扱事業者協会» (w : «第三十四条の六十三の四十八の広告の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») («協会» : Ref «民法».«人») : Prop :=
   «電子決済等取扱業者» w.«to電子決済等取扱業の事実» (w.«広告をした媒介業者» «広告等») ∧
@@ -139,7 +139,7 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第三号: 当該電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している（この状況の人のうちに、その者が
 加入している認定電子決済等取扱事業者協会がある。）。 -/
-@[provision "34_63_48/1/3"]
+@[provision "34_63_48/1/3", term "当該電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している" en "the electronic payment handling service provider is a member of an authorised electronic payment handling business association"]
 def «第三十四条の六十三の四十八_電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している»
     (w : «第三十四条の六十三の四十八の広告の事実») («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   ∃ c ∈ w.«この状況の人», «第三十四条の六十三の四十八_加入している認定電子決済等取扱事業者協会» w «広告等» c
@@ -150,9 +150,10 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 
 /-- 第三号: 当該電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している場合にあつては、その旨及び当該認定
 電子決済等取扱事業者協会の名称を表示した（加入している協会のすべてについて。）。 -/
-@[provision "34_63_48/1/3"]
+@[provision "34_63_48/1/3", term "当該電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している場合にあつては、その旨及び当該認定電子決済等取扱事業者協会の名称" en "where the provider is a member of an authorised association, that fact and the name of that association"]
 def «第三十四条の六十三の四十八第三号の事項を表示した» (w : «第三十四条の六十三の四十八の広告の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
+  «第三十四条の六十三の四十八_電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している» w «広告等» →
   ∀ c ∈ w.«この状況の人»,
     «第三十四条の六十三の四十八_加入している認定電子決済等取扱事業者協会» w «広告等» c →
       w.«第三十四条の六十三の四十八_協会に加入している旨及び協会の名称を表示した» «広告等» c = true
@@ -166,7 +167,7 @@ instance (w : «第三十四条の六十三の四十八の広告の事実») (a 
 /-- 柱書: 令第十六条の八の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号から
 第三号までの事項（各号の場合に当たるもの）をすべて表示した。 -/
 @[provision "34_63_48/1",
-  term "内閣府令で定める事項" context "第三十四条の六十三の四十八" en "matters specified by Cabinet Office Ordinance under Article 16-8-5(1)(iii) of the Order", defines «銀行法施行令».«第十六条の八の五第一項第三号の事項を表示した»]
+  term "令第十六条の八の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 16-8-5(1)(iii) of the Order are the following", defines «銀行法施行令».«第十六条の八の五第一項第三号の事項を表示した»]
 def «第三十四条の六十三の四十八の事項を表示した» (w : «第三十四条の六十三の四十八の広告の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十八第一号の事項を表示した» w «広告等» ∧

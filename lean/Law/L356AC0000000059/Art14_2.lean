@@ -19,8 +19,9 @@ import Law.L356AC0000000059.Art59
   会社（施行規則第十四条の十二: 子法人等・関連法人等）とからなる。後者は委任事項として、銀行についての
   事実（その会社のすべてを挙げる。）を読む `status "delegated"` の定義に置く。
 * 第一項柱書は権限（「定めることができる」）であり、義務ではない。定める基準は実体（`«第十四条の二の基準»`）
-  であり、その種類と、「銀行の業務の健全な運営に資するため」のものであるか（判断を要する事項。
-  `status "open"`）はその基準についての事実とする。権限は定数（`«第十四条の二第一項の基準を定める権限»`）
+  であり、それが銀行がその経営の健全性を判断するための基準（第一号、第二号その他の基準）であるかと、
+  「銀行の業務の健全な運営に資するため」のものであるか（判断を要する事項。`status "open"`）はその基準についての
+  事実とする。権限は定数（`«第十四条の二第一項の基準を定める権限»`）
   として名指す。
 -/
 
@@ -49,12 +50,15 @@ structure «第十四条の二の銀行の事実» extends «銀行の事実», 
   （基準の内容は内閣総理大臣が定める。）。 -/
   «第十四条の二第一項のその他の基準に適合する» : Ref «民法».«人» → Bool
 attribute [provision "14_2/1/2", term "当該銀行と内閣府令で定める特殊の関係のある会社" en "company having a special relationship with the bank as specified by Cabinet Office Order"] «銀行法».«第十四条の二の銀行の事実».«第十四条の二第二号の内閣府令で定める特殊の関係のある会社»
+attribute [provision "14_2/1/1", term "銀行の保有する資産等に照らし当該銀行の自己資本の充実の状況が適当であるかどうかの基準" en "standard on whether the adequacy of the bank's capital is appropriate in light of its assets"] «銀行法».«第十四条の二の銀行の事実».«第十四条の二第一号の基準に照らし銀行の自己資本の充実の状況が適当である»
+attribute [provision "14_2/1/2", term "銀行及びその子会社その他の当該銀行と内閣府令で定める特殊の関係のある会社（以下この号、第三章及び第四章において「子会社等」という。）の保有する資産等に照らし当該銀行及びその子会社等の自己資本の充実の状況が適当であるかどうかの基準" en "standard on whether the adequacy of the capital of the bank and its subsidiary companies, etc. is appropriate in light of their assets"] «銀行法».«第十四条の二の銀行の事実».«第十四条の二第二号の基準に照らし銀行及び子会社等の自己資本の充実の状況が適当である»
+attribute [provision "14_2/1", term "その他の基準" en "other standards"] «銀行法».«第十四条の二の銀行の事実».«第十四条の二第一項のその他の基準に適合する»
 
 /-! ### 第二号 子会社等 -/
 
 /-- 第二号: 会社が、銀行と内閣府令で定める特殊の関係のある会社である（施行規則第十四条の十二に
 委任。法から同規則は参照しないので入力とし、同条が答える。）。 -/
-@[provision "14_2/1/2", term "銀行と内閣府令で定める特殊の関係のある会社"
+@[provision "14_2/1/2", term "当該銀行と内閣府令で定める特殊の関係のある会社"
     en "company having a special relationship with the bank specified by Cabinet Office Order"
     status "delegated"]
 def «第十四条の二第二号_内閣府令で定める特殊の関係のある会社» (w : «第十四条の二の銀行の事実»)
@@ -68,8 +72,8 @@ instance (w : «第十四条の二の銀行の事実») (b c : Ref «民法».«
 
 /-- 第二号: 「子会社等」とは、銀行の子会社その他の当該銀行と内閣府令で定める特殊の関係のある会社を
 いう（この号、第三章及び第四章において同じ。）。会社は銀行の子会社等である。 -/
-@[provision "14_2/1/2", term "子会社等" context "第十四条の二第二号"
-    en "subsidiary companies, etc. (Article 14-2(ii))"]
+@[provision "14_2/1/2", term "銀行及びその子会社その他の当該銀行と内閣府令で定める特殊の関係のある会社（以下この号、第三章及び第四章において「子会社等」という"
+    en "the bank's subsidiaries and other companies having a special relationship with the bank specified by Cabinet Office Order (\"subsidiary companies, etc.\")"]
 def «第十四条の二の子会社等» (w : «第十四条の二の銀行の事実») («銀行» «会社» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
   («子会社» w.«to子会社の事実» «銀行» «会社» ∨
@@ -81,7 +85,7 @@ instance (w : «第十四条の二の銀行の事実») (b c : Ref «民法».«
 
 /-- 第二号: 銀行の子会社等の一覧（子会社の一覧と、内閣府令で定める特殊の関係のある会社のうち子会社等に
 当たるもの）。 -/
-@[provision "14_2/1/2"]
+@[provision "14_2/1/2", term "その子会社等" en "its subsidiary companies, etc."]
 def «第十四条の二の子会社等の一覧» (w : «第十四条の二の銀行の事実») («銀行» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   ((«子会社の一覧» w.«to子会社の事実» «銀行») ++
@@ -103,7 +107,7 @@ instance (w : «第十四条の二の銀行の事実») (b : Ref «民法».«�
 /-- 第二号: 銀行及びその子会社等の保有する資産等に照らし当該銀行及びその子会社等の自己資本の充実の
 状況が適当であるかどうかの基準に照らし、適当である（基準の内容は内閣総理大臣が定める。）。
 判断の対象となる子会社等は `«第十四条の二の子会社等の一覧»` の者である。 -/
-@[provision "14_2/1/2", term "銀行及びその子会社等の自己資本の充実の状況が適当であるかどうかの基準"
+@[provision "14_2/1/2", term "銀行及びその子会社その他の当該銀行と内閣府令で定める特殊の関係のある会社（以下この号、第三章及び第四章において「子会社等」という。）の保有する資産等に照らし当該銀行及びその子会社等の自己資本の充実の状況が適当であるかどうかの基準"
     en "standard on the adequacy of the capital of the bank and its subsidiary companies, etc."
     status "delegated"]
 def «第十四条の二第二号の基準に適合する» (w : «第十四条の二の銀行の事実») («銀行» : Ref «民法».«人») : Prop :=
@@ -139,38 +143,24 @@ instance (w : «第十四条の二の銀行の事実») (b : Ref «民法».«�
 /-! ### 第一項柱書 基準を定める権限 -/
 
 /-- 第一項柱書: 銀行がその経営の健全性を判断するための基準を定める権限。 -/
-@[provision "14_2/1", term "基準を定める" context "銀行がその経営の健全性を判断するための基準"
-    paraphrase "次に掲げる基準その他の基準を定めることができる"
-    en "authority to set standards for judging the soundness of bank management"]
+@[provision "14_2/1", term "銀行がその経営の健全性を判断するための基準として次に掲げる基準その他の基準を定めることができる"
+    en "may set the standards listed below and other standards as standards by which banks judge the soundness of their management"]
 def «第十四条の二第一項の基準を定める権限» : Ref «権限» := named% "銀行法第十四条の二第一項の基準の制定"
 
 /-- 第一項柱書: 内閣総理大臣が定め、又は定めようとする一の基準。 -/
-@[provision "14_2/1", entity]
+@[provision "14_2/1", term "基準" en "standard", entity]
 structure «第十四条の二の基準» where
-  deriving Repr, DecidableEq
-
-/-- 第一項柱書: 内閣総理大臣が定めようとする基準の種類。 -/
-@[provision "14_2/1"]
-inductive «第十四条の二の基準の種類» where
-  /-- 第一号: 銀行の保有する資産等に照らし当該銀行の自己資本の充実の状況が適当であるかどうかの基準。 -/
-  | «第一号の基準»
-  /-- 第二号: 銀行及びその子会社等の保有する資産等に照らし自己資本の充実の状況が適当であるかどうかの
-  基準。 -/
-  | «第二号の基準»
-  /-- その他の、銀行がその経営の健全性を判断するための基準。 -/
-  | «その他の経営の健全性を判断するための基準»
-  /-- 銀行がその経営の健全性を判断するための基準ではないもの。 -/
-  | «経営の健全性を判断するための基準ではない»
   deriving Repr, DecidableEq
 
 /-- 第一項柱書: 内閣総理大臣が基準を定めることに関する事実（基準ごと）。 -/
 @[provision "14_2/1", situation]
 structure «第十四条の二の基準の制定の事実» where
-  /-- その基準の種類。 -/
-  «第十四条の二で定めようとする基準の種類» : Ref «第十四条の二の基準» → «第十四条の二の基準の種類»
+  /-- その基準が、銀行がその経営の健全性を判断するための基準（第一号、第二号その他の基準）であるか。 -/
+  «第十四条の二の基準が経営の健全性を判断するための基準である» : Ref «第十四条の二の基準» → Bool
   /-- その基準を定めることが銀行の業務の健全な運営に資するためであるか（判断を要する事項）。 -/
   «第十四条の二の基準が銀行の業務の健全な運営に資するためのものである» : Ref «第十四条の二の基準» → Bool
-attribute [provision "14_2/1", term "定めようとする基準の種類" paraphrase "次に掲げる基準その他の基準" en "kind of standard to be set"] «銀行法».«第十四条の二の基準の制定の事実».«第十四条の二で定めようとする基準の種類»
+attribute [provision "14_2/1", term "銀行がその経営の健全性を判断するための基準" en "is a standard by which banks judge the soundness of their management"] «銀行法».«第十四条の二の基準の制定の事実».«第十四条の二の基準が経営の健全性を判断するための基準である»
+attribute [provision "14_2/1", term "銀行の業務の健全な運営に資するため" en "is in order to contribute to the sound management of banking business"] «銀行法».«第十四条の二の基準の制定の事実».«第十四条の二の基準が銀行の業務の健全な運営に資するためのものである»
 
 /-- 第一項柱書: 銀行の業務の健全な運営に資するため（判断を要する事項）。 -/
 @[provision "14_2/1", term "銀行の業務の健全な運営に資するため"
@@ -185,13 +175,11 @@ instance (w : «第十四条の二の基準の制定の事実») (k : Ref «第�
 
 /-- 第一項柱書: 内閣総理大臣は、銀行の業務の健全な運営に資するため、銀行がその経営の健全性を判断する
 ための基準として次に掲げる基準その他の基準を定めることができる。 -/
-@[provision "14_2/1", term "経営の健全性を判断するための基準を定める権限" paraphrase "経営の健全性を判断するための基準として次に掲げる基準その他の基準を定めることができる" en "power to set standards for judging soundness of management"]
+@[provision "14_2/1", term "内閣総理大臣は、銀行の業務の健全な運営に資するため、銀行がその経営の健全性を判断するための基準として次に掲げる基準その他の基準を定めることができる" en "the Prime Minister may, in order to contribute to the sound management of banking business, set the standards listed below and other standards as standards by which banks judge the soundness of their management"]
 def «第十四条の二_内閣総理大臣が基準を定めることができる» (w : «第十四条の二の基準の制定の事実»)
     («基準» : Ref «第十四条の二の基準») : Prop :=
   «第十四条の二_銀行の業務の健全な運営に資する» w «基準» ∧
-  (w.«第十四条の二で定めようとする基準の種類» «基準» = .«第一号の基準» ∨
-    w.«第十四条の二で定めようとする基準の種類» «基準» = .«第二号の基準» ∨
-    w.«第十四条の二で定めようとする基準の種類» «基準» = .«その他の経営の健全性を判断するための基準»)
+  w.«第十四条の二の基準が経営の健全性を判断するための基準である» «基準» = true
 
 instance (w : «第十四条の二の基準の制定の事実») (k : Ref «第十四条の二の基準») :
     Decidable («第十四条の二_内閣総理大臣が基準を定めることができる» w k) := by

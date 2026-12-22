@@ -45,8 +45,6 @@ import Law.L336AC0000000159.Art48
   二十三（登録を要する者）を通じて及ぶ。
 -/
 
--- lint: allow field-is-defined 35_3_24/1 本条の記載・添付の事実は本条の登録の申請と添付書類の実体についてのもので、同名の第十二条の事実（前払式割賦販売業の許可の申請と添付書類）は別の申請・別の添付書類についての問いであり、それに答えるものではない。
-
 open Horei
 
 namespace «割賦販売法»
@@ -57,24 +55,41 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 前条（第三十五条の三の二十三）の登録（経済産業大臣の権限。第三十五条の三の二十五が登録を、第三十五条の三の
 二十六が登録の拒否を定める。）。前条の移行がこの定数を置いていないので本条で置く。 -/
-@[provision "35_3_24/1", term "前条の登録" context "個別信用購入あつせん業者"
+@[provision "35_3_24/1", term "前条の登録"
     en "registration under the preceding Article (individual credit purchase intermediary)"]
 def «第三十五条の三の二十三の登録の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の二十三の登録"
 
 /-- 第一項: 個別信用購入あつせん業者の登録の申請（申請書による一の申請）。 -/
-@[provision "35_3_24/1", entity]
+@[provision "35_3_24/1", term "申請書" en "application", entity]
 structure «第三十五条の三の二十四の登録の申請» where
   deriving Repr, DecidableEq
 
+/-- 第三十五条の三の二十四第一項各号に掲げる事項の別。 -/
+@[provision "35_3_24/1", term "次の事項" en "the following matters (listed in the items of Article 35-3-24(1))"]
+inductive «第三十五条の三の二十四第一項の事項» where
+  /-- 第一号: 名称。 -/
+  | «名称»
+  /-- 第二号: 本店その他の営業所の名称及び所在地。 -/
+  | «本店その他の営業所の名称及び所在地»
+  /-- 第三号: 資産の合計額から負債の合計額を控除した額。 -/
+  | «資産の合計額から負債の合計額を控除した額»
+  /-- 第四号: 役員の氏名。 -/
+  | «役員の氏名»
+  deriving Repr, DecidableEq
+attribute [provision "35_3_24/1/1", term "名称" en "name"] «割賦販売法».«第三十五条の三の二十四第一項の事項».«名称»
+attribute [provision "35_3_24/1/2", term "本店その他の営業所の名称及び所在地" en "names and locations of the head office and other business offices"] «割賦販売法».«第三十五条の三の二十四第一項の事項».«本店その他の営業所の名称及び所在地»
+attribute [provision "35_3_24/1/3", term "資産の合計額から負債の合計額を控除した額" en "amount of total assets minus total liabilities"] «割賦販売法».«第三十五条の三の二十四第一項の事項».«資産の合計額から負債の合計額を控除した額»
+attribute [provision "35_3_24/1/4", term "役員の氏名" en "names of the officers"] «割賦販売法».«第三十五条の三の二十四第一項の事項».«役員の氏名»
+
 /-- 第二項・第三項: 申請書（又は第三十五条の三の二十八第三項で準用する場合の届出書）に添付する一組の書類。 -/
-@[provision "35_3_24/2", entity]
+@[provision "35_3_24/2", term "書類" en "documents", entity]
 structure «第三十五条の三の二十四の添付書類» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の二十四の判断に必要な、登録を受けようとする者、その申請と添付書類に関する事実（人ごと、
 申請ごと、添付書類ごと）。権限を行使する行政機関は第四十八条の事実、記録の方式は第十二条の記録の事実による。 -/
-@[provision "35_3_24/1", situation]
+@[provision "35_3_24", situation]
 structure «第三十五条の三の二十四の事実» extends «第四十八条の権限の事実», «第十二条».«記録の事実» where
   /-- その者が前条（第三十五条の三の二十三）の登録を受けようとするか。 -/
   «前条の登録を受けようとする» : Ref «民法».«人» → Bool
@@ -82,92 +97,52 @@ structure «第三十五条の三の二十四の事実» extends «第四十八�
   «第三十五条の三の二十四_提出した登録の申請» : Ref «民法».«人» → List (Ref «第三十五条の三の二十四の登録の申請»)
   /-- その申請書を提出した先の行政機関。 -/
   «第三十五条の三の二十四_申請書を提出した先» : Ref «第三十五条の三の二十四の登録の申請» → Ref «国家行政組織法».«行政機関»
-  /-- 第一号: 申請書に名称を記載したか。 -/
-  «名称を記載した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
-  /-- 第二号: 申請書に本店その他の営業所の名称及び所在地を記載したか。 -/
-  «第三十五条の三の二十四_本店その他の営業所の名称及び所在地を記載した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
-  /-- 第三号: 申請書に資産の合計額から負債の合計額を控除した額を記載したか。 -/
-  «資産の合計額から負債の合計額を控除した額を記載した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
-  /-- 第四号: 申請書に役員の氏名を記載したか。 -/
-  «役員の氏名を記載した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
+  /-- 第一項: 申請書に第一項各号の事項（その号）を記載したか。 -/
+  «第三十五条の三の二十四_記載した» :
+    Ref «第三十五条の三の二十四の登録の申請» → «第三十五条の三の二十四第一項の事項» → Bool
   /-- 第二項: その申請書に添付した書類。 -/
   «第三十五条の三の二十四_申請書の添付書類» : Ref «第三十五条の三の二十四の登録の申請» → Ref «第三十五条の三の二十四の添付書類»
   /-- 第三項: 定款が作られている記録（電磁的記録であるかは第十二条第三項の «電磁的記録» で判断する。）。 -/
   «第三十五条の三の二十四_定款の記録» : Ref «第三十五条の三の二十四の添付書類» → Ref «第十二条».«記録»
   /-- 第二項・第三項: 定款の添付の方法（書面、書面に代えて電磁的記録（添付した記録）、添付しなかつた）。 -/
-  «第三十五条の三の二十四_定款の添付» : Ref «第三十五条の三の二十四の添付書類» → «第十二条».«定款の添付»
+  «第三十五条の三の二十四_定款の添付» : Ref «第三十五条の三の二十四の添付書類» → Option «第十二条».«定款の添付»
   /-- 第二項: 登記事項証明書を添付したか。 -/
-  «登記事項証明書を添付した» : Ref «第三十五条の三の二十四の添付書類» → Bool
+  «第三十五条の三の二十四_登記事項証明書を添付した» : Ref «第三十五条の三の二十四の添付書類» → Bool
   /-- 第二項ただし書: 経済産業省令（割賦販売法施行規則）で定める登記事項証明書の添付を省略することが
   できる場合に当たるか（委任事項）。 -/
   «経済産業省令で定める登記事項証明書の添付を省略できる場合に当たる» :
     Ref «第三十五条の三の二十四の添付書類» → Bool
   /-- 第二項: その他経済産業省令（割賦販売法施行規則）で定める書類をすべて添付したか（委任事項）。 -/
-  «経済産業省令で定める書類を添付した» : Ref «第三十五条の三の二十四の添付書類» → Bool
+  «第三十五条の三の二十四_経済産業省令で定める書類を添付した» : Ref «第三十五条の三の二十四の添付書類» → Bool
 attribute [provision "35_3_24/1", term "前条の登録を受けようとする" en "seeks the registration under the preceding Article"] «割賦販売法».«第三十五条の三の二十四の事実».«前条の登録を受けようとする»
-attribute [provision "35_3_24/1", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出し" en "has submitted the application to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_申請書を提出した先»
-attribute [provision "35_3_24/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «割賦販売法».«第三十五条の三の二十四の事実».«名称を記載した»
-attribute [provision "35_3_24/1/2", term "本店その他の営業所の名称及び所在地を記載した" paraphrase "本店その他の営業所の名称及び所在地" en "has stated the names and locations of the head office and other business offices"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_本店その他の営業所の名称及び所在地を記載した»
-attribute [provision "35_3_24/1/3", term "資産の合計額から負債の合計額を控除した額を記載した" paraphrase "資産の合計額から負債の合計額を控除した額" en "has stated the amount of total assets minus total liabilities"] «割賦販売法».«第三十五条の三の二十四の事実».«資産の合計額から負債の合計額を控除した額を記載した»
-attribute [provision "35_3_24/1/4", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «割賦販売法».«第三十五条の三の二十四の事実».«役員の氏名を記載した»
-attribute [provision "35_3_24/3", term "定款の添付の方法" paraphrase "書面に代えて電磁的記録" en "form in which the articles of incorporation are attached"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_定款の添付»
-attribute [provision "35_3_24/2", term "登記事項証明書を添付した" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "has attached a certificate of registered matters"] «割賦販売法».«第三十五条の三の二十四の事実».«登記事項証明書を添付した»
+attribute [provision "35_3_24/1", term "提出" en "submission"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_提出した登録の申請»
+attribute [provision "35_3_24/1", term "記載" en "stating"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_記載した»
+attribute [provision "35_3_24/1", term "経済産業大臣に提出" en "submission to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_申請書を提出した先»
+attribute [provision "35_3_24/2", term "前項の申請書には" en "to the application under the preceding paragraph"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_申請書の添付書類»
+attribute [provision "35_3_24/2", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_定款の添付»
+attribute [provision "35_3_24/3", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_定款の記録»
+attribute [provision "35_3_24/2", term "登記事項証明書" en "certificate of registered matters"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_登記事項証明書を添付した»
+attribute [provision "35_3_24/2", term "経済産業省令で定める書類" en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_経済産業省令で定める書類を添付した»
+attribute [provision "35_3_24/2", term "経済産業省令で定める場合" en "cases specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の二十四の事実».«経済産業省令で定める登記事項証明書の添付を省略できる場合に当たる»
 
 /-! ## 第一項 -/
 
-/-- 第一項第一号: 名称。 -/
-@[provision "35_3_24/1/1"]
-def «第三十五条の三の二十四第一項第一号» (w : «第三十五条の三の二十四の事実»)
-    («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  w.«名称を記載した» «登録の申請» = true
-
-instance (w : «第三十五条の三の二十四の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十四第一項第一号» w a) := by
-  unfold «第三十五条の三の二十四第一項第一号»; infer_instance
-
-/-- 第一項第二号: 本店その他の営業所の名称及び所在地。 -/
-@[provision "35_3_24/1/2"]
-def «第三十五条の三の二十四第一項第二号» (w : «第三十五条の三の二十四の事実»)
-    («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  w.«第三十五条の三の二十四_本店その他の営業所の名称及び所在地を記載した» «登録の申請» = true
-
-instance (w : «第三十五条の三の二十四の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十四第一項第二号» w a) := by
-  unfold «第三十五条の三の二十四第一項第二号»; infer_instance
-
-/-- 第一項第三号: 資産の合計額から負債の合計額を控除した額。 -/
-@[provision "35_3_24/1/3"]
-def «第三十五条の三の二十四第一項第三号» (w : «第三十五条の三の二十四の事実»)
-    («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  w.«資産の合計額から負債の合計額を控除した額を記載した» «登録の申請» = true
-
-instance (w : «第三十五条の三の二十四の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十四第一項第三号» w a) := by
-  unfold «第三十五条の三の二十四第一項第三号»; infer_instance
-
-/-- 第一項第四号: 役員の氏名。 -/
-@[provision "35_3_24/1/4"]
-def «第三十五条の三の二十四第一項第四号» (w : «第三十五条の三の二十四の事実»)
-    («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  w.«役員の氏名を記載した» «登録の申請» = true
-
-instance (w : «第三十五条の三の二十四の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十四第一項第四号» w a) := by
-  unfold «第三十五条の三の二十四第一項第四号»; infer_instance
-
-/-- 第一項: 申請書に次の事項（第一号から第四号まで）をすべて記載した。 -/
-@[provision "35_3_24/1"]
+/-- 第一項: 申請書に次の事項（第一号 名称、第二号 本店その他の営業所の名称及び所在地、第三号 資産の合計額から
+負債の合計額を控除した額、第四号 役員の氏名）をすべて記載した。 -/
+@[provision "35_3_24/1", term "次の事項を記載した" en "stating the following matters"]
 def «第三十五条の三の二十四第一項各号の事項を記載した» (w : «第三十五条の三の二十四の事実»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  «第三十五条の三の二十四第一項第一号» w «登録の申請» ∧ «第三十五条の三の二十四第一項第二号» w «登録の申請» ∧
-  «第三十五条の三の二十四第一項第三号» w «登録の申請» ∧ «第三十五条の三の二十四第一項第四号» w «登録の申請»
+  w.«第三十五条の三の二十四_記載した» «登録の申請» .«名称» = true ∧
+  w.«第三十五条の三の二十四_記載した» «登録の申請» .«本店その他の営業所の名称及び所在地» = true ∧
+  w.«第三十五条の三の二十四_記載した» «登録の申請» .«資産の合計額から負債の合計額を控除した額» = true ∧
+  w.«第三十五条の三の二十四_記載した» «登録の申請» .«役員の氏名» = true
 
 instance (w : «第三十五条の三の二十四の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
     Decidable («第三十五条の三の二十四第一項各号の事項を記載した» w a) := by
   unfold «第三十五条の三の二十四第一項各号の事項を記載した»; infer_instance
 
 /-- 第一項: 前条の登録を受けようとする者である。 -/
-@[provision "35_3_24/1"]
+@[provision "35_3_24/1", term "前条の登録を受けようとする者" en "person seeking registration under Article 35-3-23"]
 def «前条の登録を受けようとする者» (w : «第三十五条の三の二十四の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«前条の登録を受けようとする» «申請者» = true
 
@@ -176,7 +151,7 @@ instance (w : «第三十五条の三の二十四の事実») (p : Ref «民法�
   unfold «前条の登録を受けようとする者»; infer_instance
 
 /-- 第一項: 申請書の提出を受ける行政機関（前条の登録の権限を行使する行政機関。第四十八条）。 -/
-@[provision "35_3_24/1"]
+@[provision "35_3_24/1", term "経済産業大臣" en "Minister of Economy, Trade and Industry (as the recipient of the application)"]
 def «第三十五条の三の二十四_申請書の提出を受ける行政機関» (w : «第三十五条の三の二十四の事実»)
     («申請者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の三の二十三の登録の権限» «申請者»
@@ -184,7 +159,7 @@ def «第三十五条の三の二十四_申請書の提出を受ける行政機�
 /-- 第一項: 前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない（期限の定めはなく、登録を受けようとする間継続する。前条の登録の権限を行使する行政機関に対して
 負う。）。 -/
-@[provision "35_3_24/1", term "個別信用購入あつせん業者の登録の申請" paraphrase "次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "application for registration as an individual credit purchase intermediary"]
+@[provision "35_3_24/1", term "前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "a person who seeks the registration under the preceding Article shall submit to the Minister of Economy, Trade and Industry an application stating the following matters"]
 def «第三十五条の三の二十四第一項の義務» (w : «第三十五条の三の二十四の事実») («申請者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前条の登録を受けようとする者» w «申請者» then
@@ -211,7 +186,7 @@ instance (w : «第三十五条の三の二十四の事実») (p : Ref «民法�
 
 /-- 第二項ただし書: 経済産業省令で定める場合（登記事項証明書の添付を省略することができる場合。
 割賦販売法施行規則への委任事項）。 -/
-@[provision "35_3_24/2", term "登記事項証明書の添付を省略することができる場合" context "個別信用購入あつせん業者" paraphrase "登記事項証明書の添付を省略することができる" en "cases where the certificate of registered matters may be omitted (individual credit purchase intermediary)" status "delegated"]
+@[provision "35_3_24/2", term "ただし、経済産業省令で定める場合は、登記事項証明書の添付を省略することができる" en "provided, however, that the certificate of registered matters may be omitted in the cases specified by METI Order" status "delegated"]
 def «第三十五条の三の二十四第二項ただし書» (w : «第三十五条の三の二十四の事実»)
     («添付書類» : Ref «第三十五条の三の二十四の添付書類») : Prop :=
   w.«経済産業省令で定める登記事項証明書の添付を省略できる場合に当たる» «添付書類» = true
@@ -220,19 +195,9 @@ instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三�
     Decidable («第三十五条の三の二十四第二項ただし書» w b) := by
   unfold «第三十五条の三の二十四第二項ただし書»; infer_instance
 
-/-- 第二項: 経済産業省令で定める書類（割賦販売法施行規則への委任事項）を添付した。 -/
-@[provision "35_3_24/2", term "経済産業省令で定める書類" context "個別信用購入あつせん業者の登録申請書" en "documents specified by ordinance to be attached (individual credit purchase intermediary)" status "delegated"]
-def «第三十五条の三の二十四第二項_経済産業省令で定める書類を添付した» (w : «第三十五条の三の二十四の事実»)
-    («添付書類» : Ref «第三十五条の三の二十四の添付書類») : Prop :=
-  w.«経済産業省令で定める書類を添付した» «添付書類» = true
-
-instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三十五条の三の二十四の添付書類») :
-    Decidable («第三十五条の三の二十四第二項_経済産業省令で定める書類を添付した» w b) := by
-  unfold «第三十五条の三の二十四第二項_経済産業省令で定める書類を添付した»; infer_instance
-
 /-- 第三項: 前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録
 （経済産業省令で定めるものに限る。）を添付することができる。 -/
-@[provision "35_3_24/3"]
+@[provision "35_3_24/3", term "定款が電磁的記録で作られているときは" en "where the articles of incorporation are made in an electronic or magnetic record"]
 def «第三十五条の三の二十四第三項_電磁的記録を添付することができる» (w : «第三十五条の三の二十四の事実»)
     («添付書類» : Ref «第三十五条の三の二十四の添付書類») : Prop :=
   «電磁的記録» w.«to記録の事実» (w.«第三十五条の三の二十四_定款の記録» «添付書類»)
@@ -242,7 +207,7 @@ instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三�
   unfold «第三十五条の三の二十四第三項_電磁的記録を添付することができる»; infer_instance
 
 /-- 第三項: 添付する電磁的記録が経済産業省令で定めるもの（割賦販売法施行規則への委任事項）である。 -/
-@[provision "35_3_24/3", term "定款に代えて添付する電磁的記録" context "個別信用購入あつせん業者" paraphrase "書面に代えて電磁的記録" en "electromagnetic records attached in lieu of articles of incorporation (individual credit purchase intermediary)" status "delegated"]
+@[provision "35_3_24/3", term "経済産業省令で定めるもの" en "electromagnetic records specified by METI Order (articles of incorporation)" status "delegated"]
 def «第三十五条の三の二十四第三項_経済産業省令で定める電磁的記録» (w : «第十二条».«記録の事実»)
     («記録» : Ref «第十二条».«記録») : Prop :=
   w.«経済産業省令で定めるものである» «記録» = true
@@ -253,28 +218,29 @@ instance (w : «第十二条».«記録の事実») (r : Ref «第十二条».«
 
 /-- 第二項・第三項: 定款を添付した（書面の定款、又は定款が電磁的記録で作られているときは書面に代えて
 経済産業省令で定める電磁的記録）。 -/
-@[provision "35_3_24/3"]
+@[provision "35_3_24/3", term "前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる"
+    en "in the case of the preceding paragraph, where the articles of incorporation are made in an electronic or magnetic record, an electronic or magnetic record (limited to one specified by METI Order) may be attached in lieu of a paper document"]
 def «第三十五条の三の二十四_定款を添付した» (w : «第三十五条の三の二十四の事実»)
     («添付書類» : Ref «第三十五条の三の二十四の添付書類») : Prop :=
   match w.«第三十五条の三の二十四_定款の添付» «添付書類» with
-  | .«書面を添付した» => True
-  | .«電磁的記録を添付した» r =>
+  | some .«書面を添付した» => True
+  | some (.«電磁的記録を添付した» r) =>
       «第三十五条の三の二十四第三項_電磁的記録を添付することができる» w «添付書類» ∧
       «第三十五条の三の二十四第三項_経済産業省令で定める電磁的記録» w.«to記録の事実» r
-  | .«添付しなかつた» => False
+  | none => False
 
 instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三十五条の三の二十四の添付書類») :
     Decidable («第三十五条の三の二十四_定款を添付した» w b) := by
   unfold «第三十五条の三の二十四_定款を添付した»; split <;> infer_instance
 
 /-- 第二項: 定款、登記事項証明書（ただし書の場合を除く。）その他経済産業省令で定める書類を添付した。 -/
-@[provision "35_3_24/2"]
+@[provision "35_3_24/2", term "定款、登記事項証明書その他経済産業省令で定める書類を添付" en "attaching the articles of incorporation, a certificate of registered matters and other documents specified by METI Order"]
 def «第三十五条の三の二十四第二項の書類を添付した» (w : «第三十五条の三の二十四の事実»)
     («添付書類» : Ref «第三十五条の三の二十四の添付書類») : Prop :=
   «第三十五条の三の二十四_定款を添付した» w «添付書類» ∧
   (¬ «第三十五条の三の二十四第二項ただし書» w «添付書類» →
-    w.«登記事項証明書を添付した» «添付書類» = true) ∧
-  «第三十五条の三の二十四第二項_経済産業省令で定める書類を添付した» w «添付書類»
+    w.«第三十五条の三の二十四_登記事項証明書を添付した» «添付書類» = true) ∧
+  w.«第三十五条の三の二十四_経済産業省令で定める書類を添付した» «添付書類» = true
 
 instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三十五条の三の二十四の添付書類») :
     Decidable («第三十五条の三の二十四第二項の書類を添付した» w b) := by
@@ -283,7 +249,7 @@ instance (w : «第三十五条の三の二十四の事実») (b : Ref «第三�
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければ
 ならない（前条の登録を受けようとする者が提出した申請書について、申請者が前条の登録の権限を行使する行政機関に
 対して負う、期限の定めのない義務）。 -/
-@[provision "35_3_24/2", term "個別信用購入あつせん業者の登録申請書の添付書類" paraphrase "定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application for registration (individual credit purchase intermediary)"]
+@[provision "35_3_24/2", term "前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない" en "the application under the preceding paragraph shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by METI Order"]
 def «第三十五条の三の二十四第二項の義務» (w : «第三十五条の三の二十四の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

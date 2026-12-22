@@ -31,7 +31,8 @@ structure «第二十五条の事実» extends «前払式割賦販売の事実�
 attribute [provision "25/1", term "前払式割賦販売の営業を廃止した" en "has discontinued the prepaid installment sale business"] «割賦販売法».«第二十五条».«第二十五条の事実».«前払式割賦販売の営業を廃止した»
 
 /-- 第二十五条: 許可割賦販売業者が前払式割賦販売の営業を廃止したときは、許可は、その効力を失う。 -/
-@[provision "25/1", term "許可の失効" paraphrase "許可は、その効力を失う" en "lapse of permission"]
+@[provision "25/1", term "許可割賦販売業者が前払式割賦販売の営業を廃止したときは、許可は、その効力を失う"
+    en "when a licensed installment seller has discontinued the prepaid installment sale business, its permission ceases to be effective"]
 def «許可が効力を失う» (w : «第二十五条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   w.«前払式割賦販売の営業を廃止した» «許可割賦販売業者» = true

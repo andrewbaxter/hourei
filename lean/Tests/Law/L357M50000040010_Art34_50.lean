@@ -34,8 +34,7 @@ def «世界» : «銀行法施行令».«特定関係者の判断の事実» :=
     else if h = «D保有D2» then «代理業者D2» else «会社C»
   «議決権の数» := fun h =>
     if h = «H保有A» ∨ h = «H保有B» then 510 else if h = «P保有A» then 200 else if h = «H保有C» then 300
-    else if h = «D保有D2» then 600 else 250
-  «特定関係者の判断に関係する者» := fun _ => [«持株会社H», «個人株主P», «代理業者D», «代理業者D2»] }
+    else if h = «D保有D2» then 600 else 250 }
 
 /-- 会社C は銀行A（D の所属銀行）の特定関係者で D の子会社でない: 密接な関係を有する者。 -/
 example : «第三十四条の五十_銀行代理業者と密接な関係を有する者» «世界» «代理業者D» «会社C» := by decide

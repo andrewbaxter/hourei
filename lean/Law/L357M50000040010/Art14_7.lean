@@ -70,19 +70,20 @@ structure «第十四条の七の連結財務諸表の作成の事実» where
   «連結財務諸表規則の特例により連結財務諸表を作成する» : Ref «民法».«人» → Bool
 attribute [provision "14_7/3", term "連結財務諸表規則の定めるところにより連結財務諸表を作成する者" en "person preparing consolidated financial statements under the Regulation on Consolidated Financial Statements"] «銀行法施行規則».«第十四条の七の連結財務諸表の作成の事実».«連結財務諸表規則の特例により連結財務諸表を作成する»
 
-/-- 第五項: 他の法人等が特別目的会社であるかの別。 -/
-@[provision "14_7/5"]
+/-- 第五項: 特別目的会社の別（特定目的会社又は事業内容の変更が制限されているこれと同様の事業を営む事業体）。 -/
+@[provision "14_7/5", term "資産の流動化に関する法律（平成十年法律第百五号）第二条第三項に規定する特定目的会社又は事業内容の変更が制限されているこれと同様の事業を営む事業体"
+    en "specific purpose company under Article 2(3) of the Act on Securitization of Assets (Act No. 105 of 1998) or an entity running a similar business whose business is restricted from change"]
 inductive «第十四条の七の特別目的会社の別» where
   /-- 資産の流動化に関する法律第二条第三項に規定する特定目的会社。 -/
   | «特定目的会社»
   /-- 事業内容の変更が制限されている特定目的会社と同様の事業を営む事業体。 -/
   | «事業内容の変更が制限されている同様の事業体»
-  /-- 特別目的会社以外の法人等。 -/
-  | «その他の法人等»
   deriving Repr, DecidableEq
+attribute [provision "14_7/5", term "特定目的会社" en "specific purpose company"] «銀行法施行規則».«第十四条の七の特別目的会社の別».«特定目的会社»
+attribute [provision "14_7/5", term "事業内容の変更が制限されているこれと同様の事業を営む事業体" en "entity running a similar business whose business is restricted from change"] «銀行法施行規則».«第十四条の七の特別目的会社の別».«事業内容の変更が制限されている同様の事業体»
 
 /-- 第一項〜第五項の判断に必要な、法人等と他の法人等についての事実（第三十四条の六十三の二十四の事実に加えて問うもの）。 -/
-@[provision "14_7/1", situation]
+@[provision "14_7", situation]
 structure «第十四条の七の事実» extends «第三十四条の六十三の二十四の事実», «第十四条の七の連結財務諸表の作成の事実» where
   /-- 第三項: 当該法人等が採用する企業会計の基準において、当該他の法人等が第一項各号に掲げる法人等と同様に取り扱われて
   いるか（当該法人等が特例企業会計基準等適用法人等である場合に限つて問う。）。 -/
@@ -91,11 +92,11 @@ structure «第十四条の七の事実» extends «第三十四条の六十三�
   いるか（当該法人等が特例企業会計基準等適用法人等である場合に限つて問う。）。 -/
   «第十四条の七_第二項各号と同様に取り扱われている» : («法人等» «他の法人等» : Ref «民法».«人») → Bool
   /-- 第五項: その法人等が特別目的会社（特定目的会社又は事業内容の変更が制限されているこれと同様の事業を営む事業体）
-  であるかの別。 -/
-  «第十四条の七_特別目的会社の別» : Ref «民法».«人» → «第十四条の七の特別目的会社の別»
+  であるときはその別（特別目的会社でなければ `none`）。 -/
+  «第十四条の七_特別目的会社の別» : Ref «民法».«人» → Option «第十四条の七の特別目的会社の別»
 attribute [provision "14_7/3", term "第一項各号に掲げる法人等と同様に取り扱われている" en "is treated in the same way as the entities listed in the items of paragraph 1"] «銀行法施行規則».«第十四条の七の事実».«第十四条の七_第一項各号と同様に取り扱われている»
 attribute [provision "14_7/4", term "第二項各号に掲げるものと同様に取り扱われている" en "is treated in the same way as those listed in the items of paragraph 2"] «銀行法施行規則».«第十四条の七の事実».«第十四条の七_第二項各号と同様に取り扱われている»
-attribute [provision "14_7/5", term "特別目的会社であるかの別" paraphrase "特別目的会社" en "whether the other entity is a special purpose company"] «銀行法施行規則».«第十四条の七の事実».«第十四条の七_特別目的会社の別»
+attribute [provision "14_7/5", term "特別目的会社" en "special purpose company (which kind, if any)"] «銀行法施行規則».«第十四条の七の事実».«第十四条の七_特別目的会社の別»
 
 /-! ## 法人等・特例企業会計基準等適用法人等・特別目的会社 -/
 
@@ -111,8 +112,8 @@ instance (w : «第十四条の七の事実») (c : Ref «民法».«人») : De
 -- PLACEHOLDER 351M50000040028:1/1 «連結財務諸表規則第一条第一項の基準によらずに連結財務諸表を作成する»
 /-- 第三項: 連結財務諸表規則第一条第一項に規定する一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表
 規則の定めるところにより連結財務諸表を作成する者である（連結財務諸表規則は未符号化）。 -/
-@[provision "14_7/3", term "一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表を作成する者"
-    en "person preparing consolidated financial statements not under generally accepted accounting standards"
+@[provision "14_7/3", term "連結財務諸表規則第一条第一項に規定する一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表規則の定めるところにより連結財務諸表を作成する者"
+    en "person preparing consolidated financial statements under the Regulation on Consolidated Financial Statements not in accordance with the generally accepted accounting standards prescribed in its Article 1(1)"
     status "external"]
 def «連結財務諸表規則第一条第一項の基準によらずに連結財務諸表を作成する»
     (w : «第十四条の七の連結財務諸表の作成の事実») (p : Ref «民法».«人») : Prop :=
@@ -124,8 +125,8 @@ instance (w : «第十四条の七の連結財務諸表の作成の事実») (p 
 
 /-- 第三項: 連結財務諸表規則第一条第一項に規定する一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表
 規則の定めるところにより連結財務諸表を作成する者（以下「特例企業会計基準等適用法人等」という。）。 -/
-@[provision "14_7/3", term "特例企業会計基準等適用法人等"
-    en "entity applying special accounting standards"]
+@[provision "14_7/3", term "連結財務諸表規則第一条第一項に規定する一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表規則の定めるところにより連結財務諸表を作成する者（以下「特例企業会計基準等適用法人等」という"
+    en "person preparing consolidated financial statements under the Regulation on Consolidated Financial Statements not in accordance with the generally accepted accounting standards prescribed in its Article 1(1) (\"entity applying special accounting standards\")"]
 def «第十四条の七_特例企業会計基準等適用法人等» (w : «第十四条の七の連結財務諸表の作成の事実»)
     («特例企業会計基準等適用法人等» : Ref «民法».«人») : Prop :=
   «連結財務諸表規則第一条第一項の基準によらずに連結財務諸表を作成する» w «特例企業会計基準等適用法人等»
@@ -137,31 +138,22 @@ instance (w : «第十四条の七の連結財務諸表の作成の事実») (p 
 -- PLACEHOLDER 410AC0000000105:2/3 «資産の流動化に関する法律第二条第三項の特定目的会社»
 /-- 第五項: 資産の流動化に関する法律（平成十年法律第百五号）第二条第三項に規定する特定目的会社である（同法は
 未符号化）。 -/
-@[provision "14_7/5", term "特定目的会社（資産の流動化に関する法律第二条第三項）"
-    en "specific purpose company (Act on Securitization of Assets, Article 2(3))" status "external"]
+@[provision "14_7/5", term "資産の流動化に関する法律（平成十年法律第百五号）第二条第三項に規定する特定目的会社"
+    en "specific purpose company prescribed in Article 2(3) of the Act on Securitization of Assets (Act No. 105 of 1998)" status "external"]
 def «資産の流動化に関する法律第二条第三項の特定目的会社» (w : «第十四条の七の事実») (c : Ref «民法».«人») : Prop :=
-  w.«第十四条の七_特別目的会社の別» c = .«特定目的会社»
+  w.«第十四条の七_特別目的会社の別» c = some .«特定目的会社»
 
 instance (w : «第十四条の七の事実») (c : Ref «民法».«人») :
     Decidable («資産の流動化に関する法律第二条第三項の特定目的会社» w c) := by
   unfold «資産の流動化に関する法律第二条第三項の特定目的会社»; infer_instance
 
-/-- 第五項: 事業内容の変更が制限されている特定目的会社と同様の事業を営む事業体である。 -/
-@[provision "14_7/5"]
-def «第十四条の七_事業内容の変更が制限されている同様の事業体» (w : «第十四条の七の事実») (c : Ref «民法».«人») :
-    Prop :=
-  w.«第十四条の七_特別目的会社の別» c = .«事業内容の変更が制限されている同様の事業体»
-
-instance (w : «第十四条の七の事実») (c : Ref «民法».«人») :
-    Decidable («第十四条の七_事業内容の変更が制限されている同様の事業体» w c) := by
-  unfold «第十四条の七_事業内容の変更が制限されている同様の事業体»; infer_instance
-
 /-- 第五項: 「特別目的会社」とは、資産の流動化に関する法律第二条第三項に規定する特定目的会社又は事業内容の変更が
 制限されているこれと同様の事業を営む事業体をいう。 -/
-@[provision "14_7/5", term "特別目的会社" en "special purpose company"]
+@[provision "14_7/5", term "特別目的会社（資産の流動化に関する法律（平成十年法律第百五号）第二条第三項に規定する特定目的会社又は事業内容の変更が制限されているこれと同様の事業を営む事業体をいう。第三十四条の六十三の二十四第三項において同じ。）"
+    en "special purpose company (a specific purpose company under Article 2(3) of the Act on Securitization of Assets (Act No. 105 of 1998) or an entity running a similar business whose business is restricted from change; the same applies in Article 34-63-24(3))"]
 def «第十四条の七_特別目的会社» (w : «第十四条の七の事実») («特別目的会社» : Ref «民法».«人») : Prop :=
   «資産の流動化に関する法律第二条第三項の特定目的会社» w «特別目的会社» ∨
-  «第十四条の七_事業内容の変更が制限されている同様の事業体» w «特別目的会社»
+  w.«第十四条の七_特別目的会社の別» «特別目的会社» = some .«事業内容の変更が制限されている同様の事業体»
 
 instance (w : «第十四条の七の事実») (c : Ref «民法».«人») : Decidable («第十四条の七_特別目的会社» w c) := by
   unfold «第十四条の七_特別目的会社»; infer_instance
@@ -169,9 +161,8 @@ instance (w : «第十四条の七の事実») (c : Ref «民法».«人») : De
 /-- 第五項: 当該特別目的会社が、適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者
 （資産の流動化に関する法律第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立
 されている。 -/
-@[provision "14_7/5", term "収益を証券の所有者に享受させることを目的として設立されている"
-    paraphrase "享受させることを目的として設立されており"
-    en "was established to let holders of its securities enjoy the income from assets acquired at a fair price"]
+@[provision "14_7/5", term "適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者（同法第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立されて"
+    en "was established for the purpose of letting the holders of securities it issues (including creditors of specified borrowings under Article 2(12) of that Act) enjoy the income from assets acquired at a fair price"]
 def «第十四条の七_収益を証券の所有者に享受させる目的で設立» (w : «第十四条の七の事実»)
     («特別目的会社» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立» «特別目的会社» = true
@@ -181,8 +172,8 @@ instance (w : «第十四条の七の事実») (c : Ref «民法».«人») :
   unfold «第十四条の七_収益を証券の所有者に享受させる目的で設立»; infer_instance
 
 /-- 第五項: 当該特別目的会社の事業がその目的に従つて適切に遂行されている（判断を要する）。 -/
-@[provision "14_7/5", term "事業がその目的に従つて適切に遂行されている"
-    en "conducts its business properly in accordance with its purpose"]
+@[provision "14_7/5", term "当該特別目的会社の事業がその目的に従つて適切に遂行されている"
+    en "the business of the special purpose company is properly conducted in accordance with that purpose"]
 def «第十四条の七_事業が目的に従つて適切に遂行されている» (w : «第十四条の七の事実»)
     («特別目的会社» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている» «特別目的会社» = true
@@ -192,35 +183,28 @@ instance (w : «第十四条の七の事実») (c : Ref «民法».«人») :
   unfold «第十四条の七_事業が目的に従つて適切に遂行されている»; infer_instance
 
 /-- 第五項: 当該特別目的会社に資産を譲渡した法人等（以下この項において「譲渡法人等」という。）である。 -/
-@[provision "14_7/5", term "譲渡法人等" en "transferor entity"]
+@[provision "14_7/5", term "当該特別目的会社に資産を譲渡した法人等（以下この項において「譲渡法人等」という"
+    en "entity that transferred assets to the special purpose company (\"transferor entity\")"]
 def «第十四条の七_譲渡法人等» (w : «第十四条の七の事実») («譲渡法人等» «特別目的会社» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_資産を譲渡した» «譲渡法人等» «特別目的会社» = true
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七_譲渡法人等» w p c) := by
   unfold «第十四条の七_譲渡法人等»; infer_instance
 
-/-- 第五項: 譲渡法人等から独立しているとの推定が反証により覆された。 -/
-@[provision "14_7/5", term "譲渡法人等から独立しているとの推定が覆された"
-    paraphrase "譲渡法人等の子法人等に該当しないものと推定する"
-    en "the presumption of independence from the transferor has been rebutted"]
-def «第十四条の七_推定が覆された» (w : «第十四条の七の事実») («譲渡法人等» «特別目的会社» : Ref «民法».«人») : Prop :=
-  w.«第三十四条の六十三の二十四_推定が覆された» «譲渡法人等» «特別目的会社» = true
-
-instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七_推定が覆された» w p c) := by
-  unfold «第十四条の七_推定が覆された»; infer_instance
-
 /-- 第五項: 特別目的会社については、適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の
 所有者に享受させることを目的として設立されており、当該特別目的会社の事業がその目的に従つて適切に遂行されている
 ときは、当該特別目的会社に資産を譲渡した法人等（譲渡法人等）から独立しているものと認め、第一項の規定にかかわらず、
-譲渡法人等の子法人等に該当しないものと推定する（推定が覆されていない限り。）。 -/
-@[provision "14_7/5"]
+譲渡法人等の子法人等に該当しないものと推定する（推定であるから、反証により覆されていない限り。覆されたかは
+第三十四条の六十三の二十四の事実による。）。 -/
+@[provision "14_7/5", term "特別目的会社（資産の流動化に関する法律（平成十年法律第百五号）第二条第三項に規定する特定目的会社又は事業内容の変更が制限されているこれと同様の事業を営む事業体をいう。第三十四条の六十三の二十四第三項において同じ。）については、適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者（同法第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立されており、当該特別目的会社の事業がその目的に従つて適切に遂行されているときは、当該特別目的会社に資産を譲渡した法人等（以下この項において「譲渡法人等」という。）から独立しているものと認め、第一項の規定にかかわらず、譲渡法人等の子法人等に該当しないものと推定する"
+    en "a special purpose company established to let holders of its securities enjoy the income from assets acquired at a fair price, whose business is properly conducted for that purpose, is deemed independent of its transferor entity and, notwithstanding paragraph 1, presumed not to be a subsidiary entity of the transferor"]
 def «第十四条の七第五項_子法人等に該当しないと推定する» (w : «第十四条の七の事実»)
     («譲渡法人等» «特別目的会社» : Ref «民法».«人») : Prop :=
   «第十四条の七_特別目的会社» w «特別目的会社» ∧
   «第十四条の七_収益を証券の所有者に享受させる目的で設立» w «特別目的会社» ∧
   «第十四条の七_事業が目的に従つて適切に遂行されている» w «特別目的会社» ∧
   «第十四条の七_譲渡法人等» w «譲渡法人等» «特別目的会社» ∧
-  ¬ «第十四条の七_推定が覆された» w «譲渡法人等» «特別目的会社»
+  w.«第三十四条の六十三の二十四_推定が覆された» «譲渡法人等» «特別目的会社» = false
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七第五項_子法人等に該当しないと推定する» w p c) := by
@@ -228,15 +212,11 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-! ## 議決権の数・緊密な者・役員等 -/
 
-/-- 他の法人等の総株主等の議決権（銀行法第二条）。 -/
-@[provision "14_7/1/1"]
-def «第十四条の七_他の法人等の議決権» (w : «第十四条の七の事実») («他の法人等» : Ref «民法».«人») : Nat :=
-  «総株主等の議決権» w.«to人及び法人の事実» «他の法人等»
-
 /-- 第一項第二号イ・第三号、第二項第三号: その者が、当該法人等と出資、人事、資金、技術、取引等において緊密な関係がある
 ことにより当該法人等の意思と同一の内容の議決権を行使すると認められる者又は当該法人等の意思と同一の内容の議決権を行使
 することに同意している者である（第三十四条の六十三の二十四の事実による。）。 -/
-@[provision "14_7/1/2/1", term "緊密な関係がある者及び同意している者" paraphrase "緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者" en "persons closely related to the entity and persons who have agreed to vote in line with it"]
+@[provision "14_7/1/2/1", term "当該法人等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者"
+    en "persons who, through close relations with the entity in investment, personnel, funds, technology, transactions, etc., are recognised as exercising voting rights in line with its intention, and persons who have agreed to exercise voting rights in line with its intention"]
 def «第十四条の七_緊密な者及び同意している者» (w : «第十四条の七の事実») («法人等» «者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_緊密な者及び同意している者» w.«to第三十四条の六十三の二十四の事実» «法人等» «者»
 
@@ -246,7 +226,8 @@ instance (w : «第十四条の七の事実») (p q : Ref «民法».«人») :
 
 /-- 第一項第二号イ・第三号、第二項第三号: 当該法人等の緊密な者及び同意している者（この状況の人から探す。）が他の法人等に
 ついて所有している議決権の数。 -/
-@[provision "14_7/1/2/1"]
+@[provision "14_7/1/2/1", term "当該法人等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者が所有している議決権"
+    en "voting rights held by persons closely related to the entity and by persons who have agreed to vote in line with it"]
 def «第十四条の七_緊密な者及び同意している者が所有している議決権の数» (w : «第十四条の七の事実»)
     («法人等» «他の法人等» : Ref «民法».«人») : Nat :=
   «保有する議決権の数の合計» w.«to子会社の事実»
@@ -255,7 +236,8 @@ def «第十四条の七_緊密な者及び同意している者が所有して�
 
 /-- 第一項第二号ロ・第二項第二号イ: 当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者
 （本条に役員の定義はなく、通常の意味の役員（業務を執行する社員を含む。）による。）。 -/
-@[provision "14_7/1/2/2"]
+@[provision "14_7/1/2/2", term "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者"
+    en "current or former officers, executive members or employees of the entity"]
 def «第十四条の七_役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者» (w : «第十四条の七の事実»)
     («法人等» «者» : Ref «民法».«人») : Prop :=
   «民法».«通常の意味の役員又は役員であつた者» w.«to人の事実» «法人等» «者» ∨
@@ -268,7 +250,8 @@ instance (w : «第十四条の七の事実») (p q : Ref «民法».«人») :
 /-- 第一項第二号ロ・第二項第二号イ: 当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者で
 あつて、当該法人等が当該他の法人等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの（影響を与える
 ことができるかは第三十四条の六十三の二十四の事実による。）。 -/
-@[provision "14_7/1/2/2"]
+@[provision "14_7/1/2/2", term "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて当該法人等が当該他の法人等の財務及び営業又は事業の方針の決定に関して影響を与えることができるもの"
+    en "current or former officers, executive members or employees of the entity through whom the entity can influence the financial and business policy decisions of the other entity"]
 def «第十四条の七_影響を与えることができる役員等» (w : «第十四条の七の事実»)
     («法人等» «他の法人等» «者» : Ref «民法».«人») : Prop :=
   «第十四条の七_役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者» w «法人等» «者» ∧
@@ -280,14 +263,16 @@ instance (w : «第十四条の七の事実») (p c q : Ref «民法».«人») 
 
 /-- 第一項第二号ロ: 当該他の法人等の取締役会その他これに準ずる機関の構成員の数（この状況の人のうち、取締役、理事又は
 これらに準ずる者の地位に就いている者を数える。）。 -/
-@[provision "14_7/1/2/2", term "取締役会その他これに準ずる機関の構成員の数" paraphrase "取締役会その他これに準ずる機関の構成員の過半数" en "number of members of the board of directors or equivalent body"]
+@[provision "14_7/1/2/2", term "当該他の法人等の取締役会その他これに準ずる機関の構成員"
+    en "(number of) members of the board of directors or equivalent body of the other entity"]
 def «第十四条の七_取締役会等の構成員の数» (w : «第十四条の七の事実») («他の法人等» : Ref «民法».«人») : Nat :=
   (w.«この状況の人».filter (fun q => decide («第三十四条の六十三の二十四_取締役会その他これに準ずる機関の構成員»
     w.«to第三十四条の六十三の二十四の事実» «他の法人等» q))).length
 
 /-- 第一項第二号ロ: そのうち、当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて
 当該法人等が影響を与えることができるものの数。 -/
-@[provision "14_7/1/2/2", term "構成員のうち当該法人等の役員等の数" paraphrase "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者" en "number of those members who are current or former officers, executive members or employees of the entity"]
+@[provision "14_7/1/2/2", term "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて当該法人等が当該他の法人等の財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、当該他の法人等の取締役会その他これに準ずる機関の構成員"
+    en "(number of) such current or former officers, executive members or employees of the entity who are members of the board of directors or equivalent body of the other entity"]
 def «第十四条の七_取締役会等の構成員のうち役員等の数» (w : «第十四条の七の事実»)
     («法人等» «他の法人等» : Ref «民法».«人») : Nat :=
   (w.«この状況の人».filter (fun q =>
@@ -299,7 +284,8 @@ def «第十四条の七_取締役会等の構成員のうち役員等の数» (
 
 /-- 第一項第一号括弧書（「以下この項において同じ」）: 他の法人等から、破産手続開始の決定等を受けた法人等であつて
 有効な支配従属関係が存在しないと認められるものを除く。 -/
-@[provision "14_7/1/1", term "有効な支配従属関係が存在しないと認められる" en "is recognised as having no effective relationship of control" status "open"]
+@[provision "14_7/1/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた他の法人等その他これらに準ずる他の法人等であつて、有効な支配従属関係が存在しないと認められるもの"
+    en "other entity subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, recognised as having no effective relationship of control" status "open"]
 def «第十四条の七_有効な支配従属関係が存在しない» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   w.«第三十四条の六十三の二十四_有効な支配従属関係が存在しないと認められる» «法人等» «他の法人等» = true
@@ -308,17 +294,12 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七_有効な支配従属関係が存在しない» w p c) := by
   unfold «第十四条の七_有効な支配従属関係が存在しない»; infer_instance
 
-/-- 第一項: 当該法人等が他の法人等の議決権を自己の計算において所有している数。 -/
-@[provision "14_7/1/1"]
-def «第十四条の七第一項_自己の計算において所有している議決権の数» (w : «第十四条の七の事実»)
-    («法人等» «他の法人等» : Ref «民法».«人») : Nat :=
-  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«法人等»] «他の法人等»
-
 /-- 第一項第一号: 他の法人等の議決権の過半数を自己の計算において所有している法人等。 -/
-@[provision "14_7/1/1"]
+@[provision "14_7/1/1", term "他の法人等（破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた他の法人等その他これらに準ずる他の法人等であつて、有効な支配従属関係が存在しないと認められるものを除く。以下この項において同じ。）の議決権の過半数を自己の計算において所有している法人等"
+    en "entity holding for its own account a majority of the voting rights of another entity (excluding bankrupt and similar entities without effective control)"]
 def «第十四条の七第一項第一号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十四条の七第一項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 >
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 50
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«法人等»] «他の法人等» * 100 >
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 50
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第一項第一号» w p c) := by
   unfold «第十四条の七第一項第一号»; infer_instance
@@ -326,18 +307,20 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 /-- 第一項第二号イ・第三号: 当該法人等が自己の計算において所有している議決権と、緊密な関係があることにより当該
 法人等の意思と同一の内容の議決権を行使すると認められる者及び同意している者が所有している議決権とを合わせて、
 当該他の法人等の議決権の過半数を占めている。 -/
-@[provision "14_7/1/2/1"]
+@[provision "14_7/1/2/1", term "当該法人等が自己の計算において所有している議決権と当該法人等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者が所有している議決権とを合わせて、当該他の法人等の議決権の過半数を占めていること"
+    en "its own voting rights together with those of closely related persons and persons who agreed to vote in line with it make up a majority of the voting rights of the other entity"]
 def «第十四条の七第一項第二号イ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  («第十四条の七第一項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» +
+  («第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«法人等»] «他の法人等» +
     «第十四条の七_緊密な者及び同意している者が所有している議決権の数» w «法人等» «他の法人等») * 100 >
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 50
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 50
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第一項第二号イ» w p c) := by
   unfold «第十四条の七第一項第二号イ»; infer_instance
 
 /-- 第一項第二号ロ: 当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて影響を
 与えることができるものが、当該他の法人等の取締役会その他これに準ずる機関の構成員の過半数を占めている。 -/
-@[provision "14_7/1/2/2"]
+@[provision "14_7/1/2/2", term "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて当該法人等が当該他の法人等の財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、当該他の法人等の取締役会その他これに準ずる機関の構成員の過半数を占めていること"
+    en "current or former officers, executive members or employees through whom it can influence the other entity make up a majority of the other entity's board of directors or equivalent body"]
 def «第十四条の七第一項第二号ロ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十四条の七_取締役会等の構成員のうち役員等の数» w «法人等» «他の法人等» * 2 >
     «第十四条の七_取締役会等の構成員の数» w «他の法人等»
@@ -347,8 +330,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 
 /-- 第一項第二号ハ: 当該法人等と当該他の法人等との間に当該他の法人等の重要な財務及び営業又は事業の方針の決定を
 支配する契約等が存在する。 -/
-@[provision "14_7/1/2/3", term "重要な財務及び営業又は事業の方針の決定を支配する契約等"
-    en "contract, etc. controlling important financial and business policy decisions" status "open"]
+@[provision "14_7/1/2/3", term "当該法人等と当該他の法人等との間に当該他の法人等の重要な財務及び営業又は事業の方針の決定を支配する契約等が存在すること"
+    en "a contract, etc. exists between the entity and the other entity controlling the other entity's important financial and business policy decisions" status "open"]
 def «第十四条の七第一項第二号ハ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_方針の決定を支配する契約等が存在する» «法人等» «他の法人等» = true
 
@@ -356,19 +339,21 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第一項第二号ハ»; infer_instance
 
 /-- 第一項第二号ニ: 当該他の法人等の資金調達額（貸借対照表の負債の部に計上されているものに限る。）の総額。 -/
-@[provision "14_7/1/2/4", term "資金調達額の総額" en "total amount of funds raised"]
+@[provision "14_7/1/2/4", term "当該他の法人等の資金調達額（貸借対照表の負債の部に計上されているものに限る。）の総額"
+    en "total amount of funds raised by the other entity (limited to those recorded in the liabilities section of the balance sheet)"]
 def «第十四条の七_資金調達額の総額» (w : «第十四条の七の事実») («他の法人等» : Ref «民法».«人») : Nat :=
   w.«第三十四条の六十三の二十四_資金調達額の総額» «他の法人等»
 
 /-- 第一項第二号ニ: 当該法人等が当該他の法人等に対して行う融資（債務の保証及び担保の提供を含む。）の額。 -/
-@[provision "14_7/1/2/4", term "当該法人等が行う融資の額" paraphrase "当該法人等が融資" en "amount of financing provided by the entity"]
+@[provision "14_7/1/2/4", term "当該法人等が融資（債務の保証及び担保の提供を含む。以下この条において同じ。）を行つている"
+    en "(amount of) financing (including guarantees and collateral) the entity provides"]
 def «第十四条の七_当該法人等が行う融資の額» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Nat :=
   w.«第三十四条の六十三の二十四_融資の額» «法人等» «他の法人等»
 
 /-- 第一項第二号ニ括弧書: 当該法人等と出資、人事、資金、技術、取引等において緊密な関係のある者（この状況の人から
 探す。）が当該他の法人等に対して行う融資の額の合計。 -/
-@[provision "14_7/1/2/4", term "緊密な関係のある者が行う融資の額" en "amount of financing provided by persons closely related to the entity"]
+@[provision "14_7/1/2/4", term "当該法人等と出資、人事、資金、技術、取引等において緊密な関係のある者が行う融資の額" en "amount of financing provided by persons closely related to the entity"]
 def «第十四条の七_緊密な関係のある者が行う融資の額» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Nat :=
   ((w.«この状況の人».filter (fun q =>
@@ -378,7 +363,8 @@ def «第十四条の七_緊密な関係のある者が行う融資の額» (w :
 /-- 第一項第二号ニ: 当該他の法人等の資金調達額（貸借対照表の負債の部に計上されているものに限る。）の総額の過半に
 ついて当該法人等が融資（債務の保証及び担保の提供を含む。以下この条において同じ。）を行つている（当該法人等と緊密な
 関係のある者が行う融資の額を合わせて資金調達額の総額の過半となる場合を含む。）。 -/
-@[provision "14_7/1/2/4"]
+@[provision "14_7/1/2/4", term "当該他の法人等の資金調達額（貸借対照表の負債の部に計上されているものに限る。）の総額の過半について当該法人等が融資（債務の保証及び担保の提供を含む。以下この条において同じ。）を行つていること（当該法人等と出資、人事、資金、技術、取引等において緊密な関係のある者が行う融資の額を合わせて資金調達額の総額の過半となる場合を含む。）"
+    en "it provides financing (including guarantees and collateral) for more than half of the total funds raised by the other entity (including where, together with financing by closely related persons, it exceeds half)"]
 def «第十四条の七第一項第二号ニ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   («第十四条の七_当該法人等が行う融資の額» w «法人等» «他の法人等» +
       «第十四条の七_緊密な関係のある者が行う融資の額» w «法人等» «他の法人等») * 2 >
@@ -388,16 +374,17 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第一項第二号ニ»; infer_instance
 
 /-- 第一項第二号ホ: その他当該法人等が当該他の法人等の意思決定機関を支配していることが推測される事実が存在する。 -/
-@[provision "14_7/1/2/5", term "意思決定機関を支配していることが推測される事実"
-    en "facts suggesting control of the decision-making body" status "open"]
+@[provision "14_7/1/2/5", term "その他当該法人等が当該他の法人等の意思決定機関を支配していることが推測される事実が存在すること"
+    en "there are other facts from which it can be inferred that the entity controls the other entity's decision-making body" status "open"]
 def «第十四条の七第一項第二号ホ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_支配が推測される事実が存在する» «法人等» «他の法人等» = true
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第一項第二号ホ» w p c) := by
   unfold «第十四条の七第一項第二号ホ»; infer_instance
 
-/-- 第一項第二号ロからホまでに掲げるいずれかの要件に該当する（第三号が引く。）。 -/
-@[provision "14_7/1/2"]
+/-- 第一項第三号: 前号ロからホまでに掲げるいずれかの要件に該当する（第二号もイと並べて用いる。）。 -/
+@[provision "14_7/1/3", term "前号ロからホまでに掲げるいずれかの要件に該当する"
+    en "meets any of the requirements in (b) to (e) of the preceding item"]
 def «第十四条の七第一項第二号ロからホまで» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   «第十四条の七第一項第二号ロ» w «法人等» «他の法人等» ∨ «第十四条の七第一項第二号ハ» w «法人等» «他の法人等» ∨
@@ -409,13 +396,14 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-- 第一項第二号: 他の法人等の議決権の百分の四十以上、百分の五十以下を自己の計算において所有している法人等であつて、
 イからホまでに掲げるいずれかの要件に該当するもの。 -/
-@[provision "14_7/1/2"]
+@[provision "14_7/1/2", term "他の法人等の議決権の百分の四十以上、百分の五十以下を自己の計算において所有している法人等であつて、次に掲げるいずれかの要件に該当するもの"
+    en "entity holding for its own account 40% to 50% of the voting rights of another entity that meets any of the following requirements"]
 def «第十四条の七第一項第二号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十四条の七_他の法人等の議決権» w «他の法人等» > 0 ∧
-  «第十四条の七第一項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 ≥
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 40 ∧
-  «第十四条の七第一項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 ≤
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 50 ∧
+  «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» > 0 ∧
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«法人等»] «他の法人等» * 100 ≥
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 40 ∧
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実» [«法人等»] «他の法人等» * 100 ≤
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 50 ∧
   («第十四条の七第一項第二号イ» w «法人等» «他の法人等» ∨
     «第十四条の七第一項第二号ロからホまで» w «法人等» «他の法人等»)
 
@@ -425,7 +413,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 /-- 第一項第三号: 法人等が自己の計算において所有している議決権と緊密な関係がある者及び同意している者が所有して
 いる議決権とを合わせて他の法人等の議決権の過半数を占めている場合（当該法人等が自己の計算において議決権を所有して
 いない場合を含む。）における当該法人等であつて、前号ロからホまでに掲げるいずれかの要件に該当するもの。 -/
-@[provision "14_7/1/3"]
+@[provision "14_7/1/3", term "法人等が自己の計算において所有している議決権と当該法人等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者が所有している議決権とを合わせて、他の法人等の議決権の過半数を占めている場合（当該法人等が自己の計算において議決権を所有していない場合を含む。）における当該法人等であつて、前号ロからホまでに掲げるいずれかの要件に該当するもの"
+    en "entity whose own voting rights together with those of closely related and agreeing persons make up a majority of another entity's voting rights (including where it holds none itself) and that meets any requirement in (b) to (e) of the preceding item"]
 def «第十四条の七第一項第三号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十四条の七第一項第二号イ» w «法人等» «他の法人等» ∧
   «第十四条の七第一項第二号ロからホまで» w «法人等» «他の法人等»
@@ -435,7 +424,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 
 /-- 第一項ただし書: 財務上又は営業上若しくは事業上の関係からみて他の法人等の意思決定機関（令第四条第二項第一号に
 規定する意思決定機関）を支配していないことが明らかであると認められるとき。 -/
-@[provision "14_7/1", term "意思決定機関を支配していないことが明らかである" paraphrase "を支配していないことが明らかであると認められる" en "is clearly not controlling the decision-making body" status "open"]
+@[provision "14_7/1", term "財務上又は営業上若しくは事業上の関係からみて他の法人等の意思決定機関（令第四条第二項第一号に規定する意思決定機関をいう。以下この項において同じ。）を支配していないことが明らかであると認められる"
+    en "is found, in light of financial, sales or business relations, clearly not to control the decision-making body of the other entity" status "open"]
 def «第十四条の七第一項ただし書» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_支配していないことが明らか» «法人等» «他の法人等» = true
 
@@ -443,14 +433,13 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第一項ただし書»; infer_instance
 
 /-- 第一項: 他の法人等（有効な支配従属関係が存在しないと認められるものを除く。）について、当該法人等が第一項各号の
-いずれかに該当する（ただし書の場合を除く。）。 -/
-@[provision "14_7/1"]
+いずれかに該当する（ただし書は `«第十四条の七_意思決定機関を支配している法人等»` で除く。）。 -/
+@[provision "14_7/1", term "次に掲げる法人等" en "the following entities"]
 def «第十四条の七第一項各号に掲げる法人等» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   ¬ «第十四条の七_有効な支配従属関係が存在しない» w «法人等» «他の法人等» ∧
   («第十四条の七第一項第一号» w «法人等» «他の法人等» ∨ «第十四条の七第一項第二号» w «法人等» «他の法人等» ∨
-    «第十四条の七第一項第三号» w «法人等» «他の法人等») ∧
-  ¬ «第十四条の七第一項ただし書» w «法人等» «他の法人等»
+    «第十四条の七第一項第三号» w «法人等» «他の法人等»)
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七第一項各号に掲げる法人等» w p c) := by
@@ -458,7 +447,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-- 第三項: 第一項の規定にかかわらず、特例企業会計基準等適用法人等に係る令第四条の二第二項に規定する内閣府令で定める
 ものは、その採用する企業会計の基準において第一項各号に掲げる法人等と同様に取り扱われている法人等とする。 -/
-@[provision "14_7/3"]
+@[provision "14_7/3", term "第一項の規定にかかわらず、連結財務諸表規則第一条第一項に規定する一般に公正妥当と認められる企業会計の基準によらずに連結財務諸表規則の定めるところにより連結財務諸表を作成する者（以下「特例企業会計基準等適用法人等」という。）に係る令第四条の二第二項に規定する内閣府令で定めるものは、その採用する企業会計の基準において第一項各号に掲げる法人等と同様に取り扱われている法人等とする"
+    en "notwithstanding paragraph 1, for an entity applying special accounting standards (one preparing consolidated financial statements under the Regulation on Consolidated Financial Statements not under the generally accepted standards of its Article 1(1)), what is specified under Article 4-2(2) of the Order is the entities treated, under the accounting standards it adopts, in the same way as those listed in the items of paragraph 1"]
 def «第十四条の七第三項_第一項各号と同様に取り扱われている法人等» (w : «第十四条の七の事実»)
     («特例企業会計基準等適用法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十四条の七_特例企業会計基準等適用法人等» w.«to第十四条の七の連結財務諸表の作成の事実» «特例企業会計基準等適用法人等» ∧
@@ -471,13 +461,15 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 /-- 第一項・第三項・第五項: 法人等が他の法人等について、令第四条の二第二項に規定する内閣府令で定めるもの（他の法人等の
 意思決定機関を支配している法人等）に当たる。特例企業会計基準等適用法人等については第三項により、それ以外の法人等に
 ついては第一項（第五項の推定が働く場合を除く。）による。 -/
-@[provision "14_7/1"]
+@[provision "14_7/1", term "次に掲げる法人等とする。ただし、財務上又は営業上若しくは事業上の関係からみて他の法人等の意思決定機関（令第四条第二項第一号に規定する意思決定機関をいう。以下この項において同じ。）を支配していないことが明らかであると認められるときは、この限りでない"
+    en "what is specified under Article 4-2(2) of the Order is the following entities, unless the entity is clearly found not to control the other entity's decision-making body"]
 def «第十四条の七_意思決定機関を支配している法人等» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   «他の法人等» ≠ «法人等» ∧ «第十四条の七_法人等» w «法人等» ∧ «第十四条の七_法人等» w «他の法人等» ∧
   («第十四条の七第三項_第一項各号と同様に取り扱われている法人等» w «法人等» «他の法人等» ∨
     (¬ «第十四条の七_特例企業会計基準等適用法人等» w.«to第十四条の七の連結財務諸表の作成の事実» «法人等» ∧
       «第十四条の七第一項各号に掲げる法人等» w «法人等» «他の法人等» ∧
+      ¬ «第十四条の七第一項ただし書» w «法人等» «他の法人等» ∧
       ¬ «第十四条の七第五項_子法人等に該当しないと推定する» w «法人等» «他の法人等»))
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
@@ -497,7 +489,9 @@ def «第十四条の七_関係の法人等» (w : «第十四条の七の事実
 
 /-- 第一項・第三項・第五項: 一の関係が、令第四条の二第二項の内閣府令で定める意思決定機関の支配の関係（法人等が単独で
 支配する者であり、相手方の他の法人等について意思決定機関を支配している法人等に当たる。）である。 -/
-@[provision "14_7/1", defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
+@[provision "14_7/1", term "令第四条の二第二項に規定する内閣府令で定めるもの"
+    en "what is specified by Cabinet Office Order under Article 4-2(2) of the Order",
+    defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
 def «第十四条の七_意思決定機関の支配の関係» (w : «第十四条の七の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
     Prop :=
   ∃ f ∈ «第十四条の七_関係の法人等» w r, «第十四条の七_関係の法人等» w r = [f] ∧
@@ -509,7 +503,8 @@ instance (w : «第十四条の七の事実») (r : Ref «銀行法施行令».�
 
 /-- 第一項: この状況の人のうち、法人等が他の法人等の意思決定機関を支配している法人等に当たる組はすべて、令の入力（その
 法人等の `«意思決定機関の支配の関係»`）に、その法人等が単独で支配する関係として挙げられている。 -/
-@[provision "14_7/1"]
+@[provision "14_7/1", term "令第四条の二第二項に規定する内閣府令で定めるものは、次に掲げる法人等とする。ただし、財務上又は営業上若しくは事業上の関係からみて他の法人等の意思決定機関（令第四条第二項第一号に規定する意思決定機関をいう。以下この項において同じ。）を支配していないことが明らかであると認められるときは、この限りでない"
+    en "what is specified by Cabinet Office Order under Article 4-2(2) of the Order is the following entities, unless clearly not controlling (the Order's input conforms)"]
 def «第十四条の七第一項_支配の関係の入力が本条に適合する» (w : «第十四条の七の事実») : Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
     «第十四条の七_意思決定機関を支配している法人等» w f c →
@@ -521,7 +516,8 @@ instance (w : «第十四条の七の事実») : Decidable («第十四条の七
 /-! ## 第二項（重要な影響を与えることができる他の法人等） -/
 
 /-- 第二項各号: 法人等及びその子法人等（令第四条の二第二項に規定する子法人等）。 -/
-@[provision "14_7/2"]
+@[provision "14_7/2", term "法人等（当該法人等の子法人等（同条第二項に規定する子法人等をいう。第三十四条の十五第七項を除き、以下同じ。）を含む。）"
+    en "entity (including its subsidiary entities as prescribed in paragraph 2 of that Article)"]
 def «第十四条の七_法人等及びその子法人等» (w : «第十四条の七の事実») («法人等» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   «法人等» :: «子法人等の一覧» w.«to法人等の支配の事実» «法人等»
@@ -539,7 +535,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-- 第二項第一号括弧書（「以下この項において同じ」）: 子法人等以外の他の法人等から、破産手続開始の決定等を受けた
 法人等であつて当該法人等が重要な影響を与えることができないと認められるものを除く。 -/
-@[provision "14_7/2/1", term "重要な影響を与えることができないと認められる" en "is recognised as an entity over which no significant influence can be exercised" status "open"]
+@[provision "14_7/2/1", term "破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた子法人等以外の他の法人等その他これらに準ずる子法人等以外の他の法人等であつて、当該法人等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないと認められるもの"
+    en "other entity, not a subsidiary entity, subject to a decision to commence bankruptcy, rehabilitation or reorganisation proceedings, or similar, over whose policy decisions the entity is recognised as unable to exert significant influence" status "open"]
 def «第十四条の七_重要な影響を与えることができない破産法人等» (w : «第十四条の七の事実»)
     («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な影響を与えることができないと認められる破産会社等» «法人等» «他の法人等» = true
@@ -548,21 +545,15 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七_重要な影響を与えることができない破産法人等» w p c) := by
   unfold «第十四条の七_重要な影響を与えることができない破産法人等»; infer_instance
 
-/-- 第二項各号: 法人等（当該法人等の子法人等を含む。）が子法人等以外の他の法人等の議決権を自己の計算において所有して
-いる数。 -/
-@[provision "14_7/2/1"]
-def «第十四条の七第二項_自己の計算において所有している議決権の数» (w : «第十四条の七の事実»)
-    («法人等» «他の法人等» : Ref «民法».«人») : Nat :=
-  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
-    («第十四条の七_法人等及びその子法人等» w «法人等») «他の法人等»
-
 /-- 第二項第一号: 法人等（当該法人等の子法人等を含む。）が子法人等以外の他の法人等の議決権の百分の二十以上を自己の
 計算において所有している場合における当該子法人等以外の他の法人等。 -/
-@[provision "14_7/2/1"]
+@[provision "14_7/2/1", term "法人等（当該法人等の子法人等を含む。）が子法人等以外の他の法人等（破産手続開始の決定、再生手続開始の決定又は更生手続開始の決定を受けた子法人等以外の他の法人等その他これらに準ずる子法人等以外の他の法人等であつて、当該法人等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないと認められるものを除く。以下この項において同じ。）の議決権の百分の二十以上を自己の計算において所有している場合における当該子法人等以外の他の法人等"
+    en "other entity, not a subsidiary entity, 20% or more of whose voting rights an entity (with its subsidiary entities) holds for its own account (excluding bankrupt and similar entities over which it cannot exert significant influence)"]
 def «第十四条の七第二項第一号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十四条の七_他の法人等の議決権» w «他の法人等» > 0 ∧
-  «第十四条の七第二項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 ≥
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 20
+  «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» > 0 ∧
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
+      («第十四条の七_法人等及びその子法人等» w «法人等») «他の法人等» * 100 ≥
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 20
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第二項第一号» w p c) := by
   unfold «第十四条の七第二項第一号»; infer_instance
@@ -571,7 +562,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 法人等がその財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、その代表取締役、取締役又は
 これらに準ずる役職に就任している（この状況の人から探す。代表取締役は取締役の地位に、これらに準ずる役職は理事又は
 これらに準ずる者の地位による。）。 -/
-@[provision "14_7/2/2/1", term "その代表取締役、取締役又はこれらに準ずる役職に就任している" en "has a current or former officer or employee of the entity serving as its representative director, director or an equivalent position"]
+@[provision "14_7/2/2/1", term "当該法人等の役員、業務を執行する社員若しくは使用人である者、又はこれらであつた者であつて当該法人等がその財務及び営業又は事業の方針の決定に関して影響を与えることができるものが、その代表取締役、取締役又はこれらに準ずる役職に就任していること"
+    en "a current or former officer, executive member or employee through whom the entity can influence its policy decisions holds the position of its representative director, director or equivalent"]
 def «第十四条の七第二項第二号イ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», «第十四条の七_影響を与えることができる役員等» w «法人等» «他の法人等» q ∧
     ∃ k ∈ w.«就いている地位» «他の法人等» q, k ∈ [.«取締役», .«理事», .«これらに準ずる者»]
@@ -580,8 +572,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第二項第二号イ»; infer_instance
 
 /-- 第二項第二号ロ: 当該法人等から重要な融資（債務の保証及び担保の提供を含む。）を受けている。 -/
-@[provision "14_7/2/2/2", term "重要な融資" context "第十四条の七" en "significant financing (Article 14-7)"
-    status "open"]
+@[provision "14_7/2/2/2", term "当該法人等から重要な融資を受けていること"
+    en "it receives significant financing from the entity" status "open"]
 def «第十四条の七第二項第二号ロ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な融資を受けている» «法人等» «他の法人等» = true
 
@@ -589,8 +581,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第二項第二号ロ»; infer_instance
 
 /-- 第二項第二号ハ: 当該法人等から重要な技術の提供を受けている。 -/
-@[provision "14_7/2/2/3", term "重要な技術の提供" context "第十四条の七"
-    en "provision of significant technology (Article 14-7)" status "open"]
+@[provision "14_7/2/2/3", term "当該法人等から重要な技術の提供を受けていること"
+    en "it receives significant technology from the entity" status "open"]
 def «第十四条の七第二項第二号ハ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な技術の提供を受けている» «法人等» «他の法人等» = true
 
@@ -598,8 +590,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第二項第二号ハ»; infer_instance
 
 /-- 第二項第二号ニ: 当該法人等との間に重要な販売、仕入れその他の営業上又は事業上の取引がある。 -/
-@[provision "14_7/2/2/4", term "重要な販売、仕入れその他の営業上又は事業上の取引"
-    en "significant sales, purchases or other business transactions" status "open"]
+@[provision "14_7/2/2/4", term "当該法人等との間に重要な販売、仕入れその他の営業上又は事業上の取引があること"
+    en "it has significant sales, purchases or other business transactions with the entity" status "open"]
 def «第十四条の七第二項第二号ニ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な取引がある» «法人等» «他の法人等» = true
 
@@ -608,16 +600,17 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 
 /-- 第二項第二号ホ: その他当該法人等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができる
 ことが推測される事実が存在する。 -/
-@[provision "14_7/2/2/5", term "重要な影響を与えることができることが推測される事実"
-    en "facts suggesting ability to exert significant influence" status "open"]
+@[provision "14_7/2/2/5", term "その他当該法人等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができることが推測される事実が存在すること"
+    en "there are other facts from which it can be inferred that the entity can exert significant influence on its financial and business policy decisions" status "open"]
 def «第十四条の七第二項第二号ホ» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_影響が推測される事実が存在する» «法人等» «他の法人等» = true
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第二項第二号ホ» w p c) := by
   unfold «第十四条の七第二項第二号ホ»; infer_instance
 
-/-- 第二項第二号イからホまでに掲げるいずれかの要件に該当する（第三号が引く。）。 -/
-@[provision "14_7/2/2"]
+/-- 第二項第三号: 前号イからホまでに掲げるいずれかの要件に該当する（第二号も用いる。）。 -/
+@[provision "14_7/2/3", term "前号イからホまでに掲げるいずれかの要件に該当する"
+    en "meets any of the requirements in (a) to (e) of the preceding item"]
 def «第十四条の七第二項第二号イからホまで» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   «第十四条の七第二項第二号イ» w «法人等» «他の法人等» ∨ «第十四条の七第二項第二号ロ» w «法人等» «他の法人等» ∨
@@ -631,13 +624,16 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 /-- 第二項第二号: 法人等（当該法人等の子法人等を含む。）が子法人等以外の他の法人等の議決権の百分の十五以上、
 百分の二十未満を自己の計算において所有している場合における当該他の法人等であつて、イからホまでに掲げるいずれかの
 要件に該当するもの。 -/
-@[provision "14_7/2/2"]
+@[provision "14_7/2/2", term "法人等（当該法人等の子法人等を含む。）が子法人等以外の他の法人等の議決権の百分の十五以上、百分の二十未満を自己の計算において所有している場合における当該子法人等以外の他の法人等であつて、次に掲げるいずれかの要件に該当するもの"
+    en "other entity, not a subsidiary entity, 15% to under 20% of whose voting rights an entity (with its subsidiary entities) holds for its own account, that meets any of the following requirements"]
 def «第十四条の七第二項第二号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十四条の七_他の法人等の議決権» w «他の法人等» > 0 ∧
-  «第十四条の七第二項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 ≥
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 15 ∧
-  «第十四条の七第二項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» * 100 <
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 20 ∧
+  «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» > 0 ∧
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
+      («第十四条の七_法人等及びその子法人等» w «法人等») «他の法人等» * 100 ≥
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 15 ∧
+  «第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
+      («第十四条の七_法人等及びその子法人等» w «法人等») «他の法人等» * 100 <
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 20 ∧
   «第十四条の七第二項第二号イからホまで» w «法人等» «他の法人等»
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第二項第二号» w p c) := by
@@ -647,12 +643,14 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 及び同意している者が所有している議決権とを合わせて子法人等以外の他の法人等の議決権の百分の二十以上を占めている場合
 （当該法人等が自己の計算において議決権を所有していない場合を含む。）における当該他の法人等であつて、前号イから
 ホまでに掲げるいずれかの要件に該当するもの。 -/
-@[provision "14_7/2/3"]
+@[provision "14_7/2/3", term "法人等（当該法人等の子法人等を含む。）が自己の計算において所有している議決権と当該法人等と出資、人事、資金、技術、取引等において緊密な関係があることにより当該法人等の意思と同一の内容の議決権を行使すると認められる者及び当該法人等の意思と同一の内容の議決権を行使することに同意している者が所有している議決権とを合わせて、子法人等以外の他の法人等の議決権の百分の二十以上を占めている場合（当該法人等が自己の計算において議決権を所有していない場合を含む。）における当該子法人等以外の他の法人等であつて、前号イからホまでに掲げるいずれかの要件に該当するもの"
+    en "other entity, not a subsidiary entity, 20% or more of whose voting rights are held by an entity (with its subsidiary entities) together with closely related and agreeing persons (including where it holds none itself), that meets any requirement in (a) to (e) of the preceding item"]
 def «第十四条の七第二項第三号» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十四条の七_他の法人等の議決権» w «他の法人等» > 0 ∧
-  («第十四条の七第二項_自己の計算において所有している議決権の数» w «法人等» «他の法人等» +
+  «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» > 0 ∧
+  («第三十四条の六十三の二十四_自己の計算において保有している議決権の数» w.«to子会社の事実»
+      («第十四条の七_法人等及びその子法人等» w «法人等») «他の法人等» +
       «第十四条の七_緊密な者及び同意している者が所有している議決権の数» w «法人等» «他の法人等») * 100 ≥
-    «第十四条の七_他の法人等の議決権» w «他の法人等» * 20 ∧
+    «総株主等の議決権» w.«to人及び法人の事実» «他の法人等» * 20 ∧
   «第十四条の七第二項第二号イからホまで» w «法人等» «他の法人等»
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : Decidable («第十四条の七第二項第三号» w p c) := by
@@ -661,8 +659,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
 /-- 第二項ただし書: 財務上又は営業上若しくは事業上の関係からみて法人等（その子法人等を含む。）が子法人等以外の
 他の法人等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認め
 られるとき。 -/
-@[provision "14_7/2", term "重要な影響を与えることができないことが明らか"
-    en "clearly unable to exert significant influence" status "open"]
+@[provision "14_7/2", term "財務上又は営業上若しくは事業上の関係からみて法人等（当該法人等の子法人等（同条第二項に規定する子法人等をいう。第三十四条の十五第七項を除き、以下同じ。）を含む。）が子法人等以外の他の法人等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められる"
+    en "is found, in light of financial, sales or business relations, clearly unable to exert significant influence on the other entity's policy decisions" status "open"]
 def «第十四条の七第二項ただし書» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十四_重要な影響を与えることができないことが明らか» «法人等» «他の法人等» = true
 
@@ -670,13 +668,13 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») : 
   unfold «第十四条の七第二項ただし書»; infer_instance
 
 /-- 第二項: 子法人等以外の他の法人等（重要な影響を与えることができないと認められる破産法人等を除く。）が、法人等
-（その子法人等を含む。）について第二項各号のいずれかに該当する（ただし書の場合を除く。）。 -/
-@[provision "14_7/2"]
+（その子法人等を含む。）について第二項各号のいずれかに該当する（ただし書は
+`«第十四条の七_重要な影響を与えることができる他の法人等»` で除く。）。 -/
+@[provision "14_7/2", term "次に掲げるもの" en "the following"]
 def «第十四条の七第二項各号に掲げるもの» (w : «第十四条の七の事実») («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   ¬ «第十四条の七_重要な影響を与えることができない破産法人等» w «法人等» «他の法人等» ∧
   («第十四条の七第二項第一号» w «法人等» «他の法人等» ∨ «第十四条の七第二項第二号» w «法人等» «他の法人等» ∨
-    «第十四条の七第二項第三号» w «法人等» «他の法人等») ∧
-  ¬ «第十四条の七第二項ただし書» w «法人等» «他の法人等»
+    «第十四条の七第二項第三号» w «法人等» «他の法人等»)
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七第二項各号に掲げるもの» w p c) := by
@@ -684,7 +682,8 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-- 第四項: 第二項の規定にかかわらず、特例企業会計基準等適用法人等に係る令第四条の二第三項に規定する内閣府令で定める
 ものは、その採用する企業会計の基準において第二項各号に掲げるものと同様に取り扱われている法人等とする。 -/
-@[provision "14_7/4"]
+@[provision "14_7/4", term "第二項の規定にかかわらず、特例企業会計基準等適用法人等に係る令第四条の二第三項に規定する内閣府令で定めるものは、その採用する企業会計の基準において第二項各号に掲げるものと同様に取り扱われている法人等とする"
+    en "notwithstanding paragraph 2, for an entity applying special accounting standards, what is specified under Article 4-2(3) of the Order is the entities treated, under the accounting standards it adopts, in the same way as those listed in the items of paragraph 2"]
 def «第十四条の七第四項_第二項各号と同様に取り扱われている法人等» (w : «第十四条の七の事実»)
     («特例企業会計基準等適用法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十四条の七_特例企業会計基準等適用法人等» w.«to第十四条の七の連結財務諸表の作成の事実» «特例企業会計基準等適用法人等» ∧
@@ -697,14 +696,16 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 /-- 第二項・第四項: 子法人等以外の他の法人等が、法人等（その子法人等を含む。）について令第四条の二第三項に規定する
 内閣府令で定めるもの（重要な影響を与えることができる他の法人等）に当たる。特例企業会計基準等適用法人等については
 第四項により、それ以外の法人等については第二項による。 -/
-@[provision "14_7/2"]
+@[provision "14_7/2", term "次に掲げるものとする。ただし、財務上又は営業上若しくは事業上の関係からみて法人等（当該法人等の子法人等（同条第二項に規定する子法人等をいう。第三十四条の十五第七項を除き、以下同じ。）を含む。）が子法人等以外の他の法人等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
+    en "what is specified under Article 4-2(3) of the Order is the following, unless the entity is clearly found unable to exert significant influence"]
 def «第十四条の七_重要な影響を与えることができる他の法人等» (w : «第十四条の七の事実»)
     («法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十四条の七_法人等» w «法人等» ∧ «第十四条の七_法人等» w «他の法人等» ∧
   «第十四条の七_子法人等以外の他の法人等» w «法人等» «他の法人等» ∧
   («第十四条の七第四項_第二項各号と同様に取り扱われている法人等» w «法人等» «他の法人等» ∨
     (¬ «第十四条の七_特例企業会計基準等適用法人等» w.«to第十四条の七の連結財務諸表の作成の事実» «法人等» ∧
-      «第十四条の七第二項各号に掲げるもの» w «法人等» «他の法人等»))
+      «第十四条の七第二項各号に掲げるもの» w «法人等» «他の法人等» ∧
+      ¬ «第十四条の七第二項ただし書» w «法人等» «他の法人等»))
 
 instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
     Decidable («第十四条の七_重要な影響を与えることができる他の法人等» w p c) := by
@@ -712,7 +713,9 @@ instance (w : «第十四条の七の事実») (p c : Ref «民法».«人») :
 
 /-- 第二項・第四項: 一の関係が、令第四条の二第三項の内閣府令で定める重要な影響の関係（法人等が単独で影響を与える者で
 あり、相手方の他の法人等が重要な影響を与えることができる他の法人等に当たる。）である。 -/
-@[provision "14_7/2", defines part «銀行法施行令».«内閣府令で定める重要な影響»]
+@[provision "14_7/2", term "令第四条の二第三項に規定する内閣府令で定めるもの"
+    en "what is specified by Cabinet Office Order under Article 4-2(3) of the Order",
+    defines part «銀行法施行令».«内閣府令で定める重要な影響»]
 def «第十四条の七_重要な影響の関係» (w : «第十四条の七の事実») (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
   ∃ f ∈ «第十四条の七_関係の法人等» w r, «第十四条の七_関係の法人等» w r = [f] ∧
     «第十四条の七_重要な影響を与えることができる他の法人等» w f («第十四条の七_他の法人等» w r)
@@ -723,7 +726,8 @@ instance (w : «第十四条の七の事実») (r : Ref «銀行法施行令».�
 
 /-- 第二項: この状況の人のうち、他の法人等が法人等について重要な影響を与えることができる他の法人等に当たる組はすべて、
 令の入力（その法人等の `«重要な影響の関係»`）に、その法人等が単独で影響を与える関係として挙げられている。 -/
-@[provision "14_7/2"]
+@[provision "14_7/2", term "令第四条の二第三項に規定する内閣府令で定めるものは、次に掲げるものとする。ただし、財務上又は営業上若しくは事業上の関係からみて法人等（当該法人等の子法人等（同条第二項に規定する子法人等をいう。第三十四条の十五第七項を除き、以下同じ。）を含む。）が子法人等以外の他の法人等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
+    en "what is specified by Cabinet Office Order under Article 4-2(3) of the Order is the following, unless clearly unable to exert significant influence (the Order's input conforms)"]
 def «第十四条の七第二項_重要な影響の関係の入力が本条に適合する» (w : «第十四条の七の事実») : Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
     «第十四条の七_重要な影響を与えることができる他の法人等» w f c →

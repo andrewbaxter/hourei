@@ -38,12 +38,12 @@ structure «第三十四条の五十一の事実» extends «第五十二条の�
   /-- その行為において、取引を行うことを条件として資金の貸付け又は手形の割引を内容とする契約の締結の代理又は
   媒介をすることが不当であるか（判断を要する事項）。 -/
   «第三十四条の五十一_取引を行うことを条件とすることが不当である» : Ref «第五十二条の四十五の行為» → Bool
+attribute [provision "34_51/1", term "不当に" en "unjustly"] «銀行法施行規則».«第三十四条の五十一の事実».«第三十四条の五十一_取引を行うことを条件とすることが不当である»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 不当に（判断を要する事項）。 -/
-@[provision "34_51/1", term "不当に" context "銀行代理業者の取引を条件とする貸付け等の代理又は媒介"
-    en "unjustly (agency for loans conditioned on transactions by a bank agent)" status "open"]
+@[provision "34_51/1", term "不当に" en "unjustly" status "open"]
 def «第三十四条の五十一_不当に» (w : «第三十四条の五十一の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第三十四条の五十一_取引を行うことを条件とすることが不当である» x = true
 
@@ -53,7 +53,8 @@ instance (w : «第三十四条の五十一の事実») (x : Ref «第五十二�
 
 /-- 第一項: 銀行代理業者が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の
 代理又は媒介をする行為である。 -/
-@[provision "34_51/1"]
+@[provision "34_51/1", term "銀行代理業者が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為"
+    en "an act by which a bank agent, unjustly conditioning it on a transaction, acts as agent or intermediary for concluding a contract for a loan of funds or discounting of bills"]
 def «第三十四条の五十一_不当に取引を条件とする貸付け等の代理又は媒介» (w : «第三十四条の五十一の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «行為をした者が銀行代理業者である» w.«to第五十二条の四十五の事実» x ∧
@@ -68,7 +69,8 @@ instance (w : «第三十四条の五十一の事実») (x : Ref «第五十二�
 /-- 第一項: 法第五十二条の四十五第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの
 は、銀行代理業者が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理
 又は媒介をする行為ではないものとする。 -/
-@[provision "34_51/1", term "顧客の保護に欠けるおそれがないもの" context "第三十四条の五十一" en "acts posing no risk to customer protection (Article 34-51)", defines «銀行法».«第五十二条の四十五第三号の除外»]
+@[provision "34_51/1", term "法第五十二条の四十五第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるものは、銀行代理業者が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為ではないものとする"
+    en "acts specified under Article 52-45(iii) of the Act as posing no risk to customer protection are those that are not acts by which a bank agent, unjustly conditioning it on a transaction, acts as agent or intermediary for a loan or bill discounting contract", defines «銀行法».«第五十二条の四十五第三号の除外»]
 def «第三十四条の五十一_顧客の保護に欠けるおそれのないもの» (w : «第三十四条の五十一の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   ¬ «第三十四条の五十一_不当に取引を条件とする貸付け等の代理又は媒介» w x

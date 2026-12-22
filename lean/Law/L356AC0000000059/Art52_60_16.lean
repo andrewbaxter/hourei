@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 電子決済等取扱業者が電子決済等取扱業に関してした一の行為（顧客への告知、契約の締結の媒介など）。 -/
-@[provision "52_60_16/1", entity]
+@[provision "52_60_16/1", term "行為" en "act", entity]
 structure «第五十二条の六十の十六の行為» where
   deriving Repr, DecidableEq
 
@@ -65,12 +65,16 @@ structure «第五十二条の六十の十六の事実» extends «電子決済�
   内閣府令で定める行為に該当するか（委任事項）。 -/
   «第五十二条の六十の十六_電子決済等取扱業に係る内閣府令で定める禁止行為に該当する» :
     Ref «第五十二条の六十の十六の行為» → Bool
-attribute [provision "52_60_16/1", term "電子決済等関連預金媒介業務に関してされた" paraphrase "電子決済等関連預金媒介業務に関しては" en "was done in connection with electronic payment-related deposit intermediary services"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_預金の受入れを内容とする契約の締結の媒介に関してされた»
+attribute [provision "52_60_16/1", term "電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をし" en "the person who did the act"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_行為をした者»
+attribute [provision "52_60_16/1", term "電子決済等取扱業に関し" en "the electronic payment handling act to which the act relates"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_行為が係る電子決済等取扱行為»
+attribute [provision "52_60_16/1", term "特定預金等契約に係る電子決済等関連預金媒介業務" en "the contract to which the electronic payment-related deposit intermediary service relates"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_電子決済等関連預金媒介業務に係る契約»
+attribute [provision "52_60_16/1/3", term "顧客の保護に欠け、又は委託銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為" en "falls within acts specified by Cabinet Office Ordinance as lacking customer protection or likely to hinder the sound and appropriate operation of the entrusting bank"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_電子決済等取扱業に係る内閣府令で定める禁止行為に該当する»
+attribute [provision "52_60_16/1", term "電子決済等関連預金媒介業務" en "was done in connection with electronic payment-related deposit intermediary services"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_預金の受入れを内容とする契約の締結の媒介に関してされた»
 attribute [provision "52_60_16/1/1", term "顧客に対し、虚偽のことを告げる" en "tells the customer something false"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_顧客に対し虚偽のことを告げた»
 attribute [provision "52_60_16/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる" en "provides the customer with a conclusive judgment on an uncertain matter or tells the customer something likely to make them believe it is certain"] «銀行法».«第五十二条の六十の十六の事実».«第五十二条の六十の十六_顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
 
 /-- 柱書: 行為をした者が電子決済等取扱業者である（第二条第十八項）。 -/
-@[provision "52_60_16/1"]
+@[provision "52_60_16/1", term "電子決済等取扱業者" en "the actor is an electronic payment handling service provider"]
 def «行為をした者が電子決済等取扱業者である» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   «電子決済等取扱業者» w.«to電子決済等取扱業の事実» (w.«第五十二条の六十の十六_行為をした者» x)
@@ -81,7 +85,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 
 /-- 柱書: 電子決済等取扱業に関する（行為が係る第二条第十七項の行為が、行為をした者が営業として行うものであり、
 同項第一号の行為又は電子決済等関連預金媒介業務である。）。 -/
-@[provision "52_60_16/1"]
+@[provision "52_60_16/1", term "電子決済等取扱業に関し" en "in relation to electronic payment handling services"]
 def «電子決済等取扱業に関する行為» (w : «第五十二条の六十の十六の事実») (x : Ref «第五十二条の六十の十六の行為») :
     Prop :=
   w.«第五十二条の六十の十六_行為が係る電子決済等取扱行為» x ∈
@@ -96,7 +100,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 
 /-- 柱書括弧書: 媒介する契約が特定預金等契約（第十三条の四に規定する、特定預金等の受入れを内容とする契約）
 である。 -/
-@[provision "52_60_16/1"]
+@[provision "52_60_16/1", term "特定預金等契約" en "specified deposit contract"]
 def «第五十二条の六十の十六の特定預金等契約» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   «第十三条の四の特定預金等契約» w.«to第十三条の四の特定預金等契約の事実»
@@ -107,7 +111,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
   unfold «第五十二条の六十の十六の特定預金等契約»; infer_instance
 
 /-- 柱書括弧書: 特定預金等契約に係る電子決済等関連預金媒介業務に関する行為である。 -/
-@[provision "52_60_16/1"]
+@[provision "52_60_16/1", term "特定預金等契約に係る電子決済等関連預金媒介業務に関し" en "in relation to electronic payment-related deposit intermediary services pertaining to specified deposit contracts"]
 def «特定預金等契約に係る電子決済等関連預金媒介業務に関する行為» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   «電子決済等関連預金媒介業務» w.«to電子決済等取扱業の事実» (w.«第五十二条の六十の十六_行為が係る電子決済等取扱行為» x) ∧
@@ -121,7 +125,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 /-! ## 各号 -/
 
 /-- 第一号: 顧客に対し、虚偽のことを告げる行為。 -/
-@[provision "52_60_16/1/1"]
+@[provision "52_60_16/1/1", term "顧客に対し、虚偽のことを告げる行為" en "act of telling the customer something false"]
 def «第五十二条の六十の十六第一号_虚偽のことを告げる行為» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   w.«第五十二条の六十の十六_顧客に対し虚偽のことを告げた» x = true
@@ -132,7 +136,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 
 /-- 第二号: 顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのある
 ことを告げる行為。 -/
-@[provision "52_60_16/1/2"]
+@[provision "52_60_16/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる行為" en "act of providing the customer with a conclusive judgment on an uncertain matter or telling the customer something likely to make them believe it is certain"]
 def «第五十二条の六十の十六第二号_断定的判断の提供等» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   w.«第五十二条の六十の十六_顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた» x =
@@ -144,8 +148,8 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 
 /-- 第三号: 前二号に掲げるもののほか、顧客の保護に欠け、又は委託銀行の業務の健全かつ適切な遂行に支障を
 及ぼすおそれがあるものとして内閣府令で定める行為（委任事項）。 -/
-@[provision "52_60_16/1/3", term "顧客の保護に欠け、又は委託銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為"
-    en "acts specified by Cabinet Office Ordinance as lacking customer protection or hindering the entrusting bank's operation"
+@[provision "52_60_16/1/3", term "前二号に掲げるもののほか、顧客の保護に欠け、又は委託銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがあるものとして内閣府令で定める行為"
+    en "in addition to the preceding two items, acts specified by Cabinet Office Ordinance as lacking customer protection or hindering the entrusting bank's operation"
     status "delegated"]
 def «第五十二条の六十の十六第三号_内閣府令で定める行為» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
@@ -159,7 +163,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等
 関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
-@[provision "52_60_16/1", term "電子決済等取扱業に係る禁止行為" paraphrase "次に掲げる行為" en "prohibited acts in electronic payment handling services"]
+@[provision "52_60_16/1", term "電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をしてはならない" en "an electronic payment handling service provider must not, in relation to electronic payment handling services, do the following acts (for electronic payment-related deposit intermediary services pertaining to specified deposit contracts, excluding the act in item 3)"]
 def «第五十二条の六十の十六の禁止行為に該当する» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   «行為をした者が電子決済等取扱業者である» w x ∧ «電子決済等取扱業に関する行為» w x ∧

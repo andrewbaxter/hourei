@@ -47,16 +47,17 @@ structure «第五十二条の七十一の事実» extends «第五十二条の�
   /-- その者が申立てを受けた紛争解決手続の申立て（すべてを挙げる。）。 -/
   «第五十二条の七十一_申立てを受けた紛争解決手続» :
     Ref «民法».«人» → List (Ref «第五十二条の七十三第一項の申立て»)
-attribute [provision "52_71/1", term "紛争解決等業務に関する記録を作成した" paraphrase "紛争解決等業務に関する記録を作成し" en "has been prepared as a record of dispute resolution services"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_紛争解決等業務に関する記録を作成した»
-attribute [provision "52_71/1", term "記録を保存している" paraphrase "これを保存しなければならない" en "is being kept"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_紛争解決等業務に関する記録を保存している»
-attribute [provision "52_71/1", term "第五十二条の七十三第九項の規定による" paraphrase "第五十二条の七十三第九項の規定によるもののほか" en "dispute resolution procedures for which a record is kept under Article 52-73(9)"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_申立てを受けた紛争解決手続»
+attribute [provision "52_71/1", term "紛争解決等業務に関する記録を作成し" en "prepares records on dispute resolution services"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_紛争解決等業務に関する記録を作成した»
+attribute [provision "52_71/1", term "これを保存し" en "keeps them"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_紛争解決等業務に関する記録を保存している»
+attribute [provision "52_71/1", term "第五十二条の七十三第九項の規定による" en "dispute resolution procedures for which a record is kept under Article 52-73(9)"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_申立てを受けた紛争解決手続»
+attribute [provision "52_71/1", term "内閣府令で定めるところ" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の七十一の事実».«第五十二条の七十一_記録が内閣府令で定めるところによるものである»
 
 /-! ## 第一項 -/
 
 /-- 第五十二条の七十一: その者の記録の作成及び保存が内閣府令で定めるところによるものである（内閣府令（銀行法
 施行規則）に委任）。 -/
 @[provision "52_71/1",
-    term "内閣府令で定めるところ" context "第五十二条の七十一" en "preparation and preservation of records on dispute resolution services as specified by Cabinet Office Order" status "delegated"]
+    term "内閣府令で定めるところ" en "as specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の七十一_内閣府令で定めるところによる» (w : «第五十二条の七十一の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«第五十二条の七十一_記録が内閣府令で定めるところによるものである» p = true
@@ -65,23 +66,10 @@ instance (w : «第五十二条の七十一の事実») (p : Ref «民法».«�
     Decidable («第五十二条の七十一_内閣府令で定めるところによる» w p) := by
   unfold «第五十二条の七十一_内閣府令で定めるところによる»; infer_instance
 
-/-- 第五十二条の七十一: 義務の内容（その者の地位を問わない）。内閣府令で定めるところにより、紛争解決等業務に
-関する記録を作成し、これを保存している。 -/
-@[provision "52_71/1"]
-def «第五十二条の七十一_記録を作成し保存している» (w : «第五十二条の七十一の事実») (p : Ref «民法».«人») :
-    Prop :=
-  «第五十二条の七十一_内閣府令で定めるところによる» w p ∧
-  w.«第五十二条の七十一_紛争解決等業務に関する記録を作成した» p = true ∧
-  w.«第五十二条の七十一_紛争解決等業務に関する記録を保存している» p = true
-
-instance (w : «第五十二条の七十一の事実») (p : Ref «民法».«人») :
-    Decidable («第五十二条の七十一_記録を作成し保存している» w p) := by
-  unfold «第五十二条の七十一_記録を作成し保存している»; infer_instance
-
 /-- 第五十二条の七十一: 指定紛争解決機関は、第五十二条の七十三第九項の規定によるもののほか、内閣府令で定める
 ところにより、紛争解決等業務に関する記録を作成し、これを保存しなければならない。期限の定めがないので、指定
 紛争解決機関である間、継続して負う義務とする（特定の者に対して負うものではない。）。 -/
-@[provision "52_71/1", term "紛争解決等業務に関する記録の作成及び保存" paraphrase "紛争解決等業務に関する記録を作成し、これを保存しなければならない" en "preparation and preservation of records on dispute resolution services"]
+@[provision "52_71/1", term "指定紛争解決機関は、第五十二条の七十三第九項の規定によるもののほか、内閣府令で定めるところにより、紛争解決等業務に関する記録を作成し、これを保存しなければならない" en "a designated dispute resolution organization must, in addition to what Article 52-73(9) provides, prepare and keep records on dispute resolution services as specified by Cabinet Office Order"]
 def «第五十二条の七十一_記録の作成及び保存義務» (w : «第五十二条の七十一の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» then
@@ -94,7 +82,9 @@ def «第五十二条の七十一_記録の作成及び保存義務» (w : «第
 def «第五十二条の七十一_記録の作成及び保存義務を満たす» (w : «第五十二条の七十一の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の七十一_記録の作成及び保存義務» w «指定紛争解決機関»).toList,
-    «第五十二条の七十一_記録を作成し保存している» w «指定紛争解決機関»
+    «第五十二条の七十一_内閣府令で定めるところによる» w «指定紛争解決機関» ∧
+    w.«第五十二条の七十一_紛争解決等業務に関する記録を作成した» «指定紛争解決機関» = true ∧
+    w.«第五十二条の七十一_紛争解決等業務に関する記録を保存している» «指定紛争解決機関» = true
 
 instance (w : «第五十二条の七十一の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の七十一_記録の作成及び保存義務を満たす» w p) := by

@@ -15,11 +15,9 @@ import Law.L356AC0000000059.Art2
 * 法第二条の `«内閣府令で定める方法による»`（入力）は本条の `«第一条の三の四_内閣府令で定める方法»` が答える
   （defines）。
 * 「預金者」及び「同号の銀行」は法第二条第二十一項第一号の預金者・銀行であり、法第二条の `«行為»` は委託をした
-  者の別（`«委託者»`）を持つが、預金者・銀行を人として指さない（下の lint: allow を参照）。
+  者の別（`«委託者»`）を持つが、預金者・銀行を人として指さない。
 -/
 
--- lint: allow party 1_3_4/1 「同号の銀行」は法第二条第二十一項第一号の口座を開設している銀行であり、同項の «行為» は銀行を人として指さない（法第二条の lint: allow party 2/21/1 と同じ理由）。口座が銀行に開設されていることは «委託をした者の別» の入力に含めて問う。
--- lint: allow party 1_3_4/1 「預金者」は法第二条第二十一項第一号の委託をした預金者であり、«預金者の委託を受けている» が «委託をした者の別» で判定する。第二条第五項の «預金者等» は受け入れる金銭について問う別の定義で、同項の «行為» は預金者を人として指さない（施行規則第一条の三の三と同じ理由）。
 
 open Horei «銀行法»
 
@@ -35,14 +33,14 @@ structure «第一条の三の四の伝達の事実» extends «銀行法».«�
   «第一条の三の四_指図を行うための画像を表示させることを目的とする» : Ref «銀行法».«行為» → Bool
   /-- 当該為替取引の相手方及び金額に係る情報を当該銀行に対して伝達するか。 -/
   «第一条の三の四_為替取引の相手方及び金額に係る情報を銀行に伝達する» : Ref «銀行法».«行為» → Bool
-attribute [provision "1_3_4/1", term "指図を行うための画像を表示させることを目的とする" paraphrase "指図を行うための画像を表示させることを目的として" en "aims to display an image for giving an instruction to the bank"] «銀行法施行規則».«第一条の三の四の伝達の事実».«第一条の三の四_指図を行うための画像を表示させることを目的とする»
+attribute [provision "1_3_4/1", term "預金者の使用に係る電子機器の映像面に当該預金者が同号の銀行に開設している口座に係る資金を移動させる為替取引を行うことについて当該銀行に対する指図を行うための画像を表示させることを目的として" en "for the purpose of displaying, on the screen of an electronic device used by the depositor, an image for giving the bank an instruction to carry out a funds transfer moving funds in the depositor's account at the bank"] «銀行法施行規則».«第一条の三の四の伝達の事実».«第一条の三の四_指図を行うための画像を表示させることを目的とする»
 attribute [provision "1_3_4/1", term "当該為替取引の相手方及び金額に係る情報を当該銀行に対して伝達する" en "relays information on the counterparty and amount of the funds transfer to the bank"] «銀行法施行規則».«第一条の三の四の伝達の事実».«第一条の三の四_為替取引の相手方及び金額に係る情報を銀行に伝達する»
 
 /-- 第一条の三の四: 法第二条第二十一項第一号に規定する内閣府令で定める方法は、預金者の使用に係る電子機器の
 映像面に当該預金者が同号の銀行に開設している口座に係る資金を移動させる為替取引を行うことについて当該銀行に
 対する指図を行うための画像を表示させることを目的として、当該為替取引の相手方及び金額に係る情報を当該銀行に
 対して伝達する方法とする。 -/
-@[provision "1_3_4/1", term "法第二条第二十一項第一号に規定する内閣府令で定める方法" en "method specified by Cabinet Office Order for relaying only the content of payment instructions", defines «銀行法».«内閣府令で定める方法による»]
+@[provision "1_3_4/1", term "法第二条第二十一項第一号に規定する内閣府令で定める方法は、預金者の使用に係る電子機器の映像面に当該預金者が同号の銀行に開設している口座に係る資金を移動させる為替取引を行うことについて当該銀行に対する指図を行うための画像を表示させることを目的として、当該為替取引の相手方及び金額に係る情報を当該銀行に対して伝達する方法とする" en "the method specified by Cabinet Office Order under Article 2(21)(i) of the Act is relaying to the bank information on the counterparty and amount of the funds transfer, for the purpose of displaying on the depositor's device an image for instructing the bank", defines «銀行法».«内閣府令で定める方法による»]
 def «第一条の三の四_内閣府令で定める方法» (w : «第一条の三の四の伝達の事実») (x : Ref «銀行法».«行為») : Prop :=
   «預金者の委託を受けている» w.«to電子決済等代行業の事実» x ∧
   w.«第一条の三の四_指図を行うための画像を表示させることを目的とする» x = true ∧

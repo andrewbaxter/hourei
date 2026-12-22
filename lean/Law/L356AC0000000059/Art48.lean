@@ -40,7 +40,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣の外国銀行支店等に対する一の報告又は資料の提出の求め。 -/
-@[provision "48/1", entity]
+@[provision "48/1", term "報告又は資料の提出" en "report or submission of materials (a request for it)", entity]
 structure «第四十八条の報告又は資料の提出の求め» where
   deriving Repr, DecidableEq
 
@@ -59,15 +59,14 @@ structure «第四十八条の事実» extends «第四十七条の外国銀行�
   «外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めた» :
     Ref «第四十八条の報告又は資料の提出の求め» → Bool
 attribute [provision "48/1", term "当該外国銀行と政令で定める特殊の関係のある者" en "person having a special relationship with the foreign bank specified by Cabinet Order"] «銀行法».«第四十八条の事実».«第四十八条_外国銀行と政令で定める特殊の関係のある者である»
-attribute [provision "48/1", term "業務又は財産の状況に関する" en "concerns the state of business or assets"] «銀行法».«第四十八条の事実».«第四十八条_求めが業務又は財産の状況に関するものである»
-attribute [provision "48/1", term "必要があると認めた" actor "内閣総理大臣" paraphrase "必要があると認める" en "deemed it necessary"] «銀行法».«第四十八条の事実».«外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めた»
+attribute [provision "48/1", term "業務又は財産の状況に関する報告又は資料の提出" en "report or submission of materials concerning the state of business or assets"] «銀行法».«第四十八条の事実».«第四十八条_求めが業務又は財産の状況に関するものである»
+attribute [provision "48/1", term "外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めるとき" actor "内閣総理大臣" en "when deemed necessary to ensure the sound and appropriate management of a foreign bank branch's business" status "open"] «銀行法».«第四十八条の事実».«外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めた»
 
 /-! ## 権限 -/
 
 /-- 第一項: 外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し、報告又は資料の提出を
 求める権限。 -/
-@[provision "48/1", term "報告又は資料の提出を求める" context "外国銀行支店"
-    paraphrase "報告又は資料の提出を求めることができる"
+@[provision "48/1", term "業務又は財産の状況に関する報告又は資料の提出を求めることができる"
     en "authority to request reports or materials from a branch of a foreign bank"]
 def «第四十八条の報告又は資料の提出の求めの権限» : Ref «権限» :=
   named% "銀行法第四十八条の報告又は資料の提出の求め"
@@ -78,7 +77,7 @@ def «第四十八条の報告又は資料の提出の求めの権限» : Ref «
 -- PLACEHOLDER 357CO0000000040:14 «第四十八条_外国銀行と政令で定める特殊の関係のある者»
 /-- 第一項括弧書: その者が、外国銀行と政令（銀行法施行令第十四条: 同令第一条の二第一号から第五号までに掲げる者）
 で定める特殊の関係のある者である。同令が本条を参照するので委任事項の事実とする。 -/
-@[provision "48/1", term "外国銀行と政令で定める特殊の関係のある者" context "第四十八条"
+@[provision "48/1", term "外国銀行と政令で定める特殊の関係のある者"
     en "person having a special relationship with the foreign bank specified by Cabinet Order (Article 48)"
     status "delegated"]
 def «第四十八条_外国銀行と政令で定める特殊の関係のある者» (w : «第四十八条の事実»)
@@ -103,7 +102,7 @@ instance (w : «第四十八条の事実») (r : Ref «第四十八条の報告�
 
 /-- 第一項: 外国銀行に第四十七条第二項の外国銀行支店がある（外国銀行が同条第一項の免許を受け、日本に支店その他の
 営業所を有する。）。 -/
-@[provision "48/1"]
+@[provision "48/1", term "外国銀行支店" en "foreign bank branch"]
 def «第四十八条_外国銀行支店がある» (w : «第四十八条の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第四十七条第二項_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ≠ []
 
@@ -112,7 +111,7 @@ instance (w : «第四十八条の事実») (f : Ref «民法».«人») : Decid
 
 /-- 第一項: 求めを受ける者が、外国銀行支店（一の銀行とみなされる者）又は当該外国銀行支店を所属銀行とする銀行代理
 業者である。 -/
-@[provision "48/1"]
+@[provision "48/1", term "外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し" en "to the foreign bank branch (including a bank agent whose principal bank is that branch)"]
 def «第四十八条の相手方» (w : «第四十八条の事実») («外国銀行» «求めを受ける者» : Ref «民法».«人») : Prop :=
   «第四十八条_外国銀行支店がある» w «外国銀行» ∧
   («求めを受ける者» =
@@ -125,7 +124,7 @@ instance (w : «第四十八条の事実») (f p : Ref «民法».«人») : Dec
 
 /-- 第一項: 業務又は財産の状況が問われる者が、外国銀行支店に係る外国銀行又は当該外国銀行と政令で定める特殊の
 関係のある者である。 -/
-@[provision "48/1"]
+@[provision "48/1", term "外国銀行支店に係る外国銀行（当該外国銀行と政令で定める特殊の関係のある者を含む。）" en "the foreign bank to which the branch belongs (including persons having a special relationship with it specified by Cabinet Order)"]
 def «第四十八条の状況が問われる者» (w : «第四十八条の事実»)
     («外国銀行» «業務又は財産の状況が問われる者» : Ref «民法».«人») : Prop :=
   «第四十七条_外国銀行である» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -139,7 +138,7 @@ instance (w : «第四十八条の事実») (f q : Ref «民法».«人») : Dec
 外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し、外国銀行支店に係る外国銀行
 （当該外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出を
 求めることができる。 -/
-@[provision "48/1", term "報告又は資料の提出を求めることができる" context "第四十八条" en "may request reports or submission of materials"]
+@[provision "48/1", term "内閣総理大臣は、外国銀行支店の業務の健全かつ適切な運営を確保するため必要があると認めるときは、外国銀行支店（当該外国銀行支店を所属銀行とする銀行代理業者を含む。）に対し、外国銀行支店に係る外国銀行（当該外国銀行と政令で定める特殊の関係のある者を含む。）の業務又は財産の状況に関する報告又は資料の提出を求めることができる" en "the Prime Minister may, when deemed necessary to ensure the sound and appropriate management of a foreign bank branch's business, request the branch (including its bank agents) to report or submit materials on the business or assets of its foreign bank (including persons having a special relationship with it)"]
 def «第四十八条_報告又は資料の提出を求めることができる» (w : «第四十八条の事実»)
     («外国銀行» «求めを受ける者» «業務又は財産の状況が問われる者» : Ref «民法».«人»)
     («求め» : Ref «第四十八条の報告又は資料の提出の求め») : Prop :=
@@ -154,7 +153,7 @@ instance (w : «第四十八条の事実») (f p q : Ref «民法».«人») (r 
 
 /-- 第一項・第五十九条: 求めをする行政機関（内閣総理大臣の権限を、第五十九条の委任により外国銀行支店（一の銀行と
 みなされる者）について行う行政機関）。 -/
-@[provision "48/1"]
+@[provision "48/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第四十八条の求めをする行政機関» (w : «第四十八条の事実») («外国銀行» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第四十八条の報告又は資料の提出の求めの権限»

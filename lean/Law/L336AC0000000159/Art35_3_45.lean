@@ -32,7 +32,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 記録の作成及び保存の対象となる業務（本条の業務と、本条を準用する第三十五条の三の四十七第四項の業務）。 -/
-@[provision "35_3_45/1"]
+@[provision "35_3_45/1", term "業務" context "特定信用情報提供等業務" en "business"]
 inductive «第三十五条の三の四十五の記録の対象となる業務» where
   /-- 特定信用情報提供等業務（本条）。 -/
   | «特定信用情報提供等業務»
@@ -48,6 +48,9 @@ structure «第三十五条の三の四十五の事実» extends «指定信用�
   保存期間等は経済産業省令への委任事項）。 -/
   «第三十五条の三の四十五_経済産業省令で定めるところにより記録を作成し保存している» :
     («機関» : Ref «民法».«人») → («業務» : «第三十五条の三の四十五の記録の対象となる業務») → Bool
+attribute [provision "35_3_45/1", term "特定信用情報提供等業務" en "specified credit information provision business"] «割賦販売法».«第三十五条の三の四十五の記録の対象となる業務».«特定信用情報提供等業務»
+attribute [provision "35_3_47/4", term "第一項の規定による基礎特定信用情報の提供に係る業務" en "business relating to the provision of basic specified credit information under paragraph (1)"] «割賦販売法».«第三十五条の三の四十五の記録の対象となる業務».«基礎特定信用情報の提供に係る業務»
+attribute [provision "35_3_45/1", term "特定信用情報提供等業務に関する記録を作成し、これを保存" en "prepares records of the specified credit information provision business and keeps them"] «割賦販売法».«第三十五条の三の四十五の事実».«第三十五条の三の四十五_経済産業省令で定めるところにより記録を作成し保存している»
 
 namespace «第三十五条の三の四十五»
 
@@ -55,8 +58,8 @@ namespace «第三十五条の三の四十五»
 
 /-- 第一項: 経済産業省令で定めるところにより（記録の作成及び保存）。その者がその業務に関する記録を、経済産業省令
 で定めるところにより作成し保存している（委任事項。省令が符号化されるまでは入力とする。）。 -/
-@[provision "35_3_45/1", term "経済産業省令で定めるところにより" context "指定信用情報機関の記録の作成及び保存"
-    en "as provided by ordinance (records of a designated credit information agency)" status "delegated"]
+@[provision "35_3_45/1", term "特定信用情報提供等業務に関する記録を作成し、これを保存"
+    en "prepares records of the specified credit information provision business and keeps them (as provided by ordinance)" status "delegated"]
 def «経済産業省令で定めるところにより作成し保存している» (w : «第三十五条の三の四十五の事実»)
     (p : Ref «民法».«人») («業務» : «第三十五条の三の四十五の記録の対象となる業務») : Prop :=
   w.«第三十五条の三の四十五_経済産業省令で定めるところにより記録を作成し保存している» p «業務» = true
@@ -69,7 +72,7 @@ instance (w : «第三十五条の三の四十五の事実») (p : Ref «民法�
 /-- 第一項: 指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務に関する記録を作成し、
 これを保存しなければならない。期限の定めのない継続的な義務で、指定信用情報機関が負い、特定の者に対して負う
 ものではない。 -/
-@[provision "35_3_45/1", term "特定信用情報提供等業務に関する記録を作成し、これを保存しなければならない" en "preparation and retention of records by a designated credit information agency"]
+@[provision "35_3_45/1", term "指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務に関する記録を作成し、これを保存しなければならない" en "a designated credit information agency shall, as provided by METI ordinance, prepare records of the specified credit information provision business and keep them"]
 def «記録の保存義務» («基準日» : Date) (w : «第三十五条の三の四十五の事実»)
     («指定信用情報機関» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定信用情報機関» «基準日» w.«to指定信用情報機関の事実» «指定信用情報機関» then

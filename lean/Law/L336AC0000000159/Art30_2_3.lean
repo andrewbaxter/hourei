@@ -67,11 +67,18 @@ import Law.L336AC0000000159.Art35_3_60
 * 第三項の「あらかじめ」は請求の日まで（`.inAdvanceOf`）とする。
 * 第三十五条の三の六十第一項（適用除外）: 本条の各項は特定の購入等について義務を課すので、取引について同条の
   `«第一項の適用除外»` で限定する（あつせんをする者は取引の代金に相当する額の交付をする者。同条の移行による。）。
-  受領契約については係る取引（`«適用除外に当たる包括信用購入あつせん関係受領契約»`。第一項・第二項の義務、第三項の
+  受領契約については係る取引（`«受領契約に係る取引»`。第一項・第二項の義務、第三項の
   `«第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の請求»`（適用除外に当たらない受領契約に係る
-  弁済金に限る。））、第五項の販売又は提供の契約についてはその取引（`«適用除外に当たらない包括信用購入あつせんに
-  係る契約を締結した»`）。第四項は第一項から第三項までの義務が生ずることを要件とするので、それを通じて限定
-  される。第三十条の二の四以下の規定も、`«適用除外に当たる包括信用購入あつせん関係受領契約»` で判断する。
+  弁済金に限る。））、第五項の販売又は提供の契約についてはその取引（`«第三十条の二の三第五項の契約を締結した»`）。
+  第四項は第一項から第三項までの義務が生ずることを要件とするので、それを通じて限定される。第三十条の二の四以下の
+  規定も、受領契約に係る取引について同条の `«第一項の適用除外»` で判断する（本文に語のない包み定義は置かない。）。
+* 用語の範囲: 第五項の「包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した」は販売業者・役務提供
+  事業者に共通の語であり `«包括信用購入あつせんに係る契約を締結した»` とする。立替払取次業者と契約を締結した者を含む
+  旨は、販売業者・役務提供事業者それぞれの括弧書（`«包括信用購入あつせん関係販売業者»`・
+  `«包括信用購入あつせん関係役務提供事業者»`）で問う。第二項第一号・第二号、第三項各号は一の事項だけを挙げるので、
+  号の定義を置かず事項（`«第三十条の二の三の事項»` の構成子）がその号の語を持つ。第四項は一の文が契約を締結する
+  場合と支払を請求する場合を並べるので、義務・その履行・ただし書をそれぞれ一の定義とし、場合を
+  `Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求»` の引数で分ける。
 * 包括信用購入あつせん関係立替払取次ぎ（第五項括弧書）も第三章の規定（の定義）であり、第三十条の包括信用購入
   あつせん業者と同じく、適用除外に当たらない包括信用購入あつせんに係る交付だけを数える。
 * 参照符号化の `lint: allow duplicate-field 30_2_3/1`（第三十五条の三の二の現金販売価格との区別）は、両条の
@@ -89,12 +96,12 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 包括信用購入あつせんに係る購入等の取引について、代金又は対価に相当する額の受領に係る一の契約
 （包括信用購入あつせん関係受領契約に当たるかは `«包括信用購入あつせん関係受領契約である»` が判断する。）。 -/
-@[provision "30_2_3/1", entity]
+@[provision "30_2_3/1", term "包括信用購入あつせん関係受領契約" en "receipt contract related to comprehensive credit purchase intermediation", entity]
 structure «包括信用購入あつせん関係受領契約» where
   deriving Repr, DecidableEq
 
 /-- 第三項: 弁済金の一の支払の請求。 -/
-@[provision "30_2_3/3", entity]
+@[provision "30_2_3/3", term "弁済金の支払" en "payment of a repayment (the claim for it)", entity]
 structure «弁済金の支払の請求» where
   deriving Repr, DecidableEq
 
@@ -121,8 +128,6 @@ structure «包括信用購入あつせんに係る購入等の事実» extends 
   «弁済金に係る受領契約» : Ref «弁済金の支払の請求» → List (Ref «包括信用購入あつせん関係受領契約»)
   /-- 第三項: 請求をする日。 -/
   «請求の日» : Ref «弁済金の支払の請求» → Date
-  /-- 第三項第一号: 弁済金を支払うべき時期。 -/
-  «弁済金を支払うべき時期» : Ref «弁済金の支払の請求» → Date
   /-- 第三項第二号: 当該時期に支払われるべき弁済金の額（円）。 -/
   «弁済金の額» : Ref «弁済金の支払の請求» → Nat
   /-- 第五項括弧書: その者が立替払取次ぎ（自己の名をもつて販売業者等に代金又は対価に相当する額の交付をすること）を
@@ -140,16 +145,20 @@ structure «包括信用購入あつせんに係る購入等の事実» extends 
   取次ぎに係る契約を締結したか。 -/
   «包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である» :
     («販売業者等» : Ref «民法».«人») → («立替払取次ぎをする者» : Ref «民法».«人») → Bool
-attribute [provision "30_2_3/2/1", term "当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格" en "cash sale price of the goods or right, or cash provision price of the service"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせんに係る現金販売価格又は現金提供価格»
+attribute [provision "30_2_3/1/1", term "当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格" en "cash sale price of the goods or right, or cash provision price of the service"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせんに係る現金販売価格又は現金提供価格»
 attribute [provision "30_2_3/5/2", term "契約の締結時において商品の引渡し若しくは権利の移転又は役務の提供をしない" en "does not deliver the goods, transfer the right or provide the service at the time of conclusion of the contract"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«契約の締結時において引渡し等をしない»
 attribute [provision "30_2_3/5/3", term "契約の解除に関する定めがある" en "has a provision on cancellation of the contract"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«契約の解除に関する定めがある»
-attribute [provision "30_2_3/1", term "締結した日" paraphrase "包括信用購入あつせんに係るものを締結したときは" en "date of conclusion of the contract"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«受領契約を締結した日»
+attribute [provision "30_2_3/1", term "包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利の代金又は受領される役務の対価" en "the price of the goods or designated right purchased, or the consideration for the service received, by the method of purchase or receipt relating to comprehensive credit purchase intermediation (the transaction the contract relates to)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«受領契約に係る取引»
+attribute [provision "30_2_3/1", term "締結した" en "concluded (date of conclusion of the contract)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«受領契約を締結した日»
 attribute [provision "30_2_3/1/1", term "包括信用購入あつせんの手数料" en "fee for comprehensive credit purchase intermediation"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせんの手数料»
-attribute [provision "30_2_3/3", term "請求をする日" paraphrase "弁済金の支払を請求するときは" en "date of the claim"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«請求の日»
-attribute [provision "30_2_3/3/1", term "弁済金を支払うべき時期" en "time when the repayment is to be paid"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«弁済金を支払うべき時期»
-attribute [provision "30_2_3/3/2", term "支払われるべき弁済金の額" en "amount of the repayment to be paid at that time"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«弁済金の額»
-attribute [provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎを業として行う" paraphrase "包括信用購入あつせん関係立替払取次業者" en "carries on intermediary advance payment for comprehensive credit purchase intermediation as a business"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«立替払取次ぎを業として行う»
+attribute [provision "30_2_3/3", term "包括信用購入あつせん業者" en "comprehensive credit purchase intermediary (the one claiming payment)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«請求する者»
+attribute [provision "30_2_3/3", term "第二条第三項第二号に規定する包括信用購入あつせんに係る" en "relating to comprehensive credit purchase intermediation prescribed in Article 2(3)(ii) (the receipt contracts the repayment relates to)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«弁済金に係る受領契約»
+attribute [provision "30_2_3/3", term "請求する" en "claims (date of the claim)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«請求の日»
+attribute [provision "30_2_3/3/2", term "前号の時期に支払われるべき弁済金の額" en "amount of the repayment to be paid at the time under the preceding item"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«弁済金の額»
+attribute [provision "30_2_3/5", term "業とする" en "carries on as a business"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«立替払取次ぎを業として行う»
+attribute [provision "30_2_3/5", term "利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をする" en "when a user purchases goods or rights from a seller or receives services from a service provider by presenting or notifying a card etc. or in exchange for it, delivers in its own name to the seller or service provider an amount equivalent to the price or consideration (including delivery through another person)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«自己の名をもつて交付をする取引»
 attribute [provision "30_2_3/5", term "包括信用購入あつせんに係る契約" en "contract relating to comprehensive credit purchase intermediation concluded by the seller or service provider"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせんに係る契約を締結した相手方である»
+attribute [provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎに係る契約" en "contract relating to intermediary payment agency for comprehensive credit purchase intermediation"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である»
 
 /-! ## 第五項の定義（包括信用購入あつせん関係販売業者等） -/
 
@@ -161,8 +170,8 @@ attribute [provision "30_2_3/5", term "包括信用購入あつせんに係る�
 取次ぎ」）。自己の名をもつて交付をする取引のうちに、包括信用購入あつせんであつて、その代金に相当する額の交付を
 する者（そのために交付をする者）が包括信用購入あつせん業者であり、第三十五条の三の六十第一項の適用除外に
 当たらないものがある。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎ"
-    en "intermediary payment agency related to comprehensive credit purchase intermediation"]
+@[provision "30_2_3/5", term "特定の包括信用購入あつせん業者のために、利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をすること（以下「包括信用購入あつせん関係立替払取次ぎ」という"
+    en "for a specific comprehensive credit purchase intermediary, delivering in one's own name to the seller or service provider an amount equivalent to the price or consideration when a user purchases or receives services by presenting a card etc. (\"intermediary payment agency related to comprehensive credit purchase intermediation\")"]
 def «包括信用購入あつせん関係立替払取次ぎ» (w : «包括信用購入あつせんに係る購入等の事実»)
     («立替払取次ぎをする者» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«自己の名をもつて交付をする取引» «立替払取次ぎをする者»,
@@ -176,8 +185,8 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (q 
 
 /-- 第五項括弧書: 包括信用購入あつせん関係立替払取次ぎを業とする者（「包括信用購入あつせん
 関係立替払取次業者」）。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次業者"
-    en "intermediary payment agent related to comprehensive credit purchase intermediation"]
+@[provision "30_2_3/5", term "特定の包括信用購入あつせん業者のために、利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をすること（以下「包括信用購入あつせん関係立替払取次ぎ」という。）を業とする者（以下「包括信用購入あつせん関係立替払取次業者」という"
+    en "a person who carries on intermediary payment agency related to comprehensive credit purchase intermediation as a business (\"intermediary payment agent related to comprehensive credit purchase intermediation\")"]
 def «包括信用購入あつせん関係立替払取次業者» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん関係立替払取次業者» : Ref «民法».«人») : Prop :=
   w.«立替払取次ぎを業として行う» «包括信用購入あつせん関係立替払取次業者» = true ∧
@@ -187,17 +196,17 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (q 
     Decidable («包括信用購入あつせん関係立替払取次業者» w q) := by
   unfold «包括信用購入あつせん関係立替払取次業者»; infer_instance
 
-/-- 第五項: 販売業者等が、包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結し、又は包括信用購入
-あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した（契約の相手方のうちに、
-この状況の人のうちそれに当たる者がある。）。 -/
-@[provision "30_2_3/5"]
+/-- 第五項: 販売業者等が、包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した（契約の相手方の
+うちに、この状況の人のうち包括信用購入あつせん業者である者がある。）。包括信用購入あつせん関係立替払取次業者と
+締結した場合は、販売業者・役務提供事業者のそれぞれの括弧書（`«包括信用購入あつせん関係販売業者»`・
+`«包括信用購入あつせん関係役務提供事業者»`）で問う。 -/
+@[provision "30_2_3/5", term "包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した"
+    en "has concluded a contract relating to comprehensive credit purchase intermediation with a comprehensive credit purchase intermediary"]
 def «包括信用購入あつせんに係る契約を締結した» (w : «包括信用購入あつせんに係る購入等の事実»)
     («販売業者等» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人»,
-    (w.«包括信用購入あつせんに係る契約を締結した相手方である» «販売業者等» a = true ∧
-      «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» a) ∨
-    (w.«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である» «販売業者等» a = true ∧
-      «包括信用購入あつせん関係立替払取次業者» w a)
+    w.«包括信用購入あつせんに係る契約を締結した相手方である» «販売業者等» a = true ∧
+      «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» a
 
 instance (w : «包括信用購入あつせんに係る購入等の事実») (p : Ref «民法».«人») :
     Decidable («包括信用購入あつせんに係る契約を締結した» w p) := by
@@ -207,15 +216,19 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 （包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を
 締結した販売業者を含む。以下「包括信用購入あつせん関係販売業者」という。）。取引 `t` の販売業者等であつて、
 その目的物が商品又は権利である（商品又は権利を販売する者である。）。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係販売業者"
-    en "seller related to comprehensive credit purchase intermediation"]
+@[provision "30_2_3/5", term "販売業者（特定の包括信用購入あつせん業者のために、利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をすること（以下「包括信用購入あつせん関係立替払取次ぎ」という。）を業とする者（以下「包括信用購入あつせん関係立替払取次業者」という。）と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した販売業者を含む。以下「包括信用購入あつせん関係販売業者」という"
+    en "seller (including a seller that has concluded a contract on intermediary payment agency with an intermediary payment agent; \"seller related to comprehensive credit purchase intermediation\")"]
 def «包括信用購入あつせん関係販売業者» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん関係販売業者» : Ref «民法».«人») (t : Ref «取引») : Prop :=
   w.«販売業者等» t = «包括信用購入あつせん関係販売業者» ∧
   (match w.«取引の目的物» t with
     | .«役務» _ => False
     | _ => True) ∧
-  «包括信用購入あつせんに係る契約を締結した» w «包括信用購入あつせん関係販売業者»
+  («包括信用購入あつせんに係る契約を締結した» w «包括信用購入あつせん関係販売業者» ∨
+    ∃ a ∈ w.«この状況の人»,
+      w.«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である»
+        «包括信用購入あつせん関係販売業者» a = true ∧
+      «包括信用購入あつせん関係立替払取次業者» w a)
 
 instance (w : «包括信用購入あつせんに係る購入等の事実») (p : Ref «民法».«人») (t : Ref «取引») :
     Decidable («包括信用購入あつせん関係販売業者» w p t) := by
@@ -224,35 +237,28 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 /-- 第五項: 包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した役務提供事業者
 （包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を
 締結した役務提供事業者を含む。以下「包括信用購入あつせん関係役務提供事業者」という。）。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係役務提供事業者"
-    en "service provider related to comprehensive credit purchase intermediation"]
+@[provision "30_2_3/5", term "役務提供事業者（包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した役務提供事業者を含む。以下「包括信用購入あつせん関係役務提供事業者」という"
+    en "service provider (including one that has concluded a contract on intermediary payment agency with an intermediary payment agent; \"service provider related to comprehensive credit purchase intermediation\")"]
 def «包括信用購入あつせん関係役務提供事業者» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん関係役務提供事業者» : Ref «民法».«人») : Prop :=
   «役務提供事業者» w.«to取引の事実» «包括信用購入あつせん関係役務提供事業者» ∧
-  «包括信用購入あつせんに係る契約を締結した» w «包括信用購入あつせん関係役務提供事業者»
+  («包括信用購入あつせんに係る契約を締結した» w «包括信用購入あつせん関係役務提供事業者» ∨
+    ∃ a ∈ w.«この状況の人»,
+      w.«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である»
+        «包括信用購入あつせん関係役務提供事業者» a = true ∧
+      «包括信用購入あつせん関係立替払取次業者» w a)
 
 instance (w : «包括信用購入あつせんに係る購入等の事実») (p : Ref «民法».«人») :
     Decidable («包括信用購入あつせん関係役務提供事業者» w p) := by
   unfold «包括信用購入あつせん関係役務提供事業者»; infer_instance
-
-/-- 第三十五条の三の六十第一項: 取引 `t` が同項の適用除外に当たらない（第五項の契約の要件。あつせんをする者は
-取引の代金に相当する額の交付をする者である。）。 -/
-@[provision "30_2_3/5"]
-def «適用除外に当たらない包括信用購入あつせんに係る契約を締結した» (w : «包括信用購入あつせんに係る購入等の事実»)
-    (t : Ref «取引») : Prop :=
-  ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実» t
-
-instance (w : «包括信用購入あつせんに係る購入等の事実») (t : Ref «取引») :
-    Decidable («適用除外に当たらない包括信用購入あつせんに係る契約を締結した» w t) := by
-  unfold «適用除外に当たらない包括信用購入あつせんに係る契約を締結した»; infer_instance
 
 /-! ## 包括信用購入あつせん関係受領契約 -/
 
 /-- 第一項: 包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利
 の代金又は受領される役務の対価に相当する額の受領に係る契約（以下「包括信用購入あつせん関係
 受領契約」という。）。 -/
-@[provision "30_2_3/1", term "包括信用購入あつせん関係受領契約"
-    en "receipt contract related to comprehensive credit purchase intermediation"]
+@[provision "30_2_3/1", term "包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利の代金又は受領される役務の対価に相当する額の受領に係る契約（以下「包括信用購入あつせん関係受領契約」という"
+    en "contract relating to the receipt of an amount equivalent to the price of goods or designated rights purchased, or the consideration for services received, by the method of purchase or receipt relating to comprehensive credit purchase intermediation (\"receipt contract related to comprehensive credit purchase intermediation\")"]
 def «包括信用購入あつせん関係受領契約である» (w : «包括信用購入あつせんに係る購入等の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «包括信用購入あつせん» w.«to取引の事実» (w.«受領契約に係る取引» «受領契約») ∧
@@ -264,24 +270,14 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (c 
 
 /-- 第一項: 受領契約により代金又は対価に相当する額を受領する者（包括信用購入あつせんをする者。取引の代金に相当
 する額の交付をし、購入者等から受領する者（第二条第三項）である。）。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "包括信用購入あつせん業者" en "comprehensive credit purchase intermediary (the one receiving under the contract)"]
 def «受領する者» (w : «包括信用購入あつせんに係る購入等の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Ref «民法».«人» :=
   w.«代金に相当する額の交付をする者» (w.«受領契約に係る取引» «受領契約»)
 
-/-- 第三十五条の三の六十第一項: 受領契約に係る取引が同項の適用除外に当たる（第三章の規定を適用しない。）。 -/
-@[provision "30_2_3/1"]
-def «適用除外に当たる包括信用購入あつせん関係受領契約» (w : «包括信用購入あつせんに係る購入等の事実»)
-    («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
-  «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実» (w.«受領契約に係る取引» «受領契約»)
-
-instance (w : «包括信用購入あつせんに係る購入等の事実») (c : Ref «包括信用購入あつせん関係受領契約») :
-    Decidable («適用除外に当たる包括信用購入あつせん関係受領契約» w c) := by
-  unfold «適用除外に当たる包括信用購入あつせん関係受領契約»; infer_instance
-
 /-- 包括信用購入あつせん関係受領契約であつて第二条第三項第一号に規定する包括信用購入あつせんに
 係るもの。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "であつて第二条第三項第一号に規定する包括信用購入あつせんに係るもの" en "that relates to comprehensive credit purchase intermediation prescribed in Article 2(3)(i)"]
 def «第二条第三項第一号に係る包括信用購入あつせん関係受領契約» (w : «包括信用購入あつせんに係る購入等の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «包括信用購入あつせん関係受領契約である» w «受領契約» ∧
@@ -293,7 +289,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (c 
 
 /-- 包括信用購入あつせん関係受領契約であつて第二条第三項第二号に規定する包括信用購入あつせんに
 係るもの。 -/
-@[provision "30_2_3/2"]
+@[provision "30_2_3/2", term "包括信用購入あつせん関係受領契約であつて第二条第三項第二号に規定する包括信用購入あつせんに係るもの" en "a receipt contract related to comprehensive credit purchase intermediation that relates to comprehensive credit purchase intermediation prescribed in Article 2(3)(ii)"]
 def «第二条第三項第二号に係る包括信用購入あつせん関係受領契約» (w : «包括信用購入あつせんに係る購入等の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
   «包括信用購入あつせん関係受領契約である» w «受領契約» ∧
@@ -306,7 +302,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (c 
 /-- 第一項第一号括弧書: 支払総額（当該商品若しくは当該権利の現金販売価格又は当該役務の現金
 提供価格及び包括信用購入あつせんの手数料の合計額。第三十条の三及び第三十条の四において同じ。）。
 第二条第三項第一号に係る受領契約について用いる。 -/
-@[provision "30_2_3/1/1", term "支払総額" en "total payment amount"]
+@[provision "30_2_3/1/1", term "支払総額（当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格及び包括信用購入あつせんの手数料の合計額をいう" en "total payment amount (the sum of the cash sale or provision price and the fee for comprehensive credit purchase intermediation)"]
 def «支払総額» (w : «包括信用購入あつせんに係る購入等の事実»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Nat :=
   w.«包括信用購入あつせんに係る現金販売価格又は現金提供価格» (w.«受領契約に係る取引» «受領契約») +
@@ -315,11 +311,11 @@ def «支払総額» (w : «包括信用購入あつせんに係る購入等の�
 /-- 第三項: 商品、指定権利又は役務に係る第二条第三項第二号に規定する包括信用購入あつせんに
 係る弁済金の支払の請求である（第三十五条の三の六十第一項の適用除外に当たらない受領契約に係るものに
 限る。）。 -/
-@[provision "30_2_3/3"]
+@[provision "30_2_3/3", term "商品、指定権利又は役務に係る第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払を請求する" en "claims payment of a repayment relating to comprehensive credit purchase intermediation prescribed in Article 2(3)(ii) relating to goods, designated rights or services"]
 def «第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の請求»
     (w : «包括信用購入あつせんに係る購入等の事実») («請求» : Ref «弁済金の支払の請求») : Prop :=
   ∃ c ∈ w.«弁済金に係る受領契約» «請求»,
-    ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» w c ∧
+    ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実» (w.«受領契約に係る取引» c) ∧
     «第二条第三項第二号に係る包括信用購入あつせん関係受領契約» w c
 
 instance (w : «包括信用購入あつせんに係る購入等の事実») (r : Ref «弁済金の支払の請求») :
@@ -329,7 +325,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (r 
 /-! ## 各項の事項 -/
 
 /-- 第一項から第三項まで及び第五項の各号の事項。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "事項" en "matters"]
 inductive «第三十条の二の三の事項» where
   /-- 第一項第一号: 支払総額。 -/
   | «支払総額»
@@ -354,6 +350,17 @@ inductive «第三十条の二の三の事項» where
   /-- 第五項第四号: 第五項の府令で定める事項。 -/
   | «第五項の府令で定める事項»
   deriving Repr, DecidableEq
+attribute [provision "30_2_3/1/1", term "支払総額" en "total payment amount"] «割賦販売法».«第三十条の二の三の事項».«支払総額»
+attribute [provision "30_2_3/1/2", term "各回ごとの商品若しくは権利の代金又は役務の対価（包括信用購入あつせんの手数料を含む。）の支払分の額並びにその支払の時期及び方法" en "amount of each instalment of the price or consideration (including the fee) and its time and method of payment"] «割賦販売法».«第三十条の二の三の事項».«各回ごとの支払分の額並びに支払の時期及び方法»
+attribute [provision "30_2_3/1/3", term "経済産業省令・内閣府令で定める事項" en "matters specified by ordinance"] «割賦販売法».«第三十条の二の三の事項».«第一項の府令で定める事項»
+attribute [provision "30_2_3/2/1", term "当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格" en "cash sale price of the goods or right, or cash provision price of the service"] «割賦販売法».«第三十条の二の三の事項».«現金販売価格又は現金提供価格»
+attribute [provision "30_2_3/2/2", term "弁済金の支払の方法" en "method of payment of repayments"] «割賦販売法».«第三十条の二の三の事項».«弁済金の支払の方法»
+attribute [provision "30_2_3/2/3", term "経済産業省令・内閣府令で定める事項" en "matters specified by ordinance"] «割賦販売法».«第三十条の二の三の事項».«第二項の府令で定める事項»
+attribute [provision "30_2_3/3/1", term "弁済金を支払うべき時期" en "time when the repayment is to be paid (as a matter to inform)"] «割賦販売法».«第三十条の二の三の事項».«弁済金を支払うべき時期»
+attribute [provision "30_2_3/3/2", term "前号の時期に支払われるべき弁済金の額及びその算定根拠" en "amount of the repayment to be paid at that time and the basis of its calculation"] «割賦販売法».«第三十条の二の三の事項».«弁済金の額及びその算定根拠»
+attribute [provision "30_2_3/5/2", term "当該商品の引渡時期若しくは当該権利の移転時期又は当該役務の提供時期" en "time of delivery of the goods, transfer of the right or provision of the service"] «割賦販売法».«第三十条の二の三の事項».«引渡時期又は移転時期又は提供時期»
+attribute [provision "30_2_3/5/3", term "その内容" en "its content (of the provision on cancellation)"] «割賦販売法».«第三十条の二の三の事項».«契約の解除に関する定めの内容»
+attribute [provision "30_2_3/5/4", term "経済産業省令・内閣府令で定める事項" en "matters specified by ordinance"] «割賦販売法».«第三十条の二の三の事項».«第五項の府令で定める事項»
 
 /-- 本条の情報の提供・書面の交付に関する事実。第三十条の情報の提供・書面の事実を用いる。 -/
 @[provision "30_2_3", situation]
@@ -371,39 +378,40 @@ structure «第三十条の二の三の事実» extends «包括信用購入あ�
   «提供した第三十条の二の三の事項» : Ref «第三十条の情報の提供» → List «第三十条の二の三の事項»
   /-- 第一項・第二項・第五項: その情報を遅滞なく提供したか（判断を要する事項）。 -/
   «情報を遅滞なく提供した» : Ref «第三十条の情報の提供» → Bool
-  /-- 第四項: その受領契約を締結する場合において、購入者等から第一項各号又は第二項各号の事項を記載した書面の
-  交付を求められたか。 -/
-  «受領契約の締結に際して書面の交付を求められた» : Ref «包括信用購入あつせん関係受領契約» → Bool
-  /-- 第四項: その支払を請求する場合において、購入者等から第三項各号の事項を記載した書面の交付を求められたか。 -/
-  «弁済金の支払の請求に際して書面の交付を求められた» : Ref «弁済金の支払の請求» → Bool
+  /-- 第四項: その受領契約を締結する場合（`.inl`）又はその支払を請求する場合（`.inr`）において、購入者等から
+  第一項各号若しくは第二項各号又は第三項各号の事項を記載した書面の交付を求められたか。 -/
+  «受領契約の締結又は支払の請求に際して書面の交付を求められた» : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求» → Bool
   /-- 第六項: その取引の契約の締結時において、購入者等から第五項各号の事項を記載した書面の交付を求められたか。 -/
   «販売契約の締結時に書面の交付を求められた» : Ref «取引» → Bool
-  /-- 第四項: その受領契約について交付した書面（挙げたものがすべて）。 -/
-  «受領契約について交付した書面» : Ref «包括信用購入あつせん関係受領契約» → List (Ref «第二十九条の二の書面»)
-  /-- 第四項: その支払の請求について交付した書面（挙げたものがすべて）。 -/
-  «弁済金の支払の請求について交付した書面» : Ref «弁済金の支払の請求» → List (Ref «第二十九条の二の書面»)
+  /-- 第四項: その受領契約又は支払の請求について交付した書面（挙げたものがすべて）。 -/
+  «受領契約又は支払の請求について交付した書面» : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求» → List (Ref «第二十九条の二の書面»)
   /-- 第六項: その取引の契約について交付した書面（挙げたものがすべて）。 -/
   «販売契約について交付した書面» : Ref «取引» → List (Ref «第二十九条の二の書面»)
   /-- 第四項・第六項: その書面に記載した本条の各号の事項。 -/
   «記載した第三十条の二の三の事項» : Ref «第二十九条の二の書面» → List «第三十条の二の三の事項»
-  /-- 第四項ただし書: その受領契約の締結の場合が、当該購入者又は当該役務の提供を受ける者の保護に支障を生ずる
-  ことがない場合として経済産業省令・内閣府令で定める場合に該当するか（委任事項）。 -/
-  «受領契約について保護に支障を生ずることがない場合として府令で定める場合に該当する» :
-    Ref «包括信用購入あつせん関係受領契約» → Bool
-  /-- 第四項ただし書: その支払の請求の場合が、府令で定める場合に該当するか（委任事項）。 -/
-  «弁済金の支払の請求について保護に支障を生ずることがない場合として府令で定める場合に該当する» :
-    Ref «弁済金の支払の請求» → Bool
+  /-- 第四項ただし書: その受領契約の締結の場合又は支払の請求の場合が、当該購入者又は当該役務の提供を受ける者の
+  保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合に該当するか（委任事項）。 -/
+  «受領契約又は支払の請求について保護に支障を生ずることがない場合として府令で定める場合に該当する» :
+    Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求» → Bool
   /-- 第六項ただし書: その取引の契約の締結の場合が、府令で定める場合に該当するか（委任事項）。 -/
   «販売契約について保護に支障を生ずることがない場合として府令で定める場合に該当する» : Ref «取引» → Bool
-attribute [provision "30_2_3/1", term "遅滞なく提供した" paraphrase "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供" en "has provided the information without delay"] «割賦販売法».«第三十条の二の三の事実».«情報を遅滞なく提供した»
-attribute [provision "30_2_3/4", term "書面の交付を求められた" paraphrase "書面の交付を求められたとき" en "has been asked to deliver a document"] «割賦販売法».«第三十条の二の三の事実».«受領契約の締結に際して書面の交付を求められた»
-attribute [provision "30_2_3/4", term "書面の交付を求められた" context "支払の請求" paraphrase "書面の交付を求められたとき" en "has been asked to deliver a document (claim for payment)"] «割賦販売法».«第三十条の二の三の事実».«弁済金の支払の請求に際して書面の交付を求められた»
-attribute [provision "30_2_3/6", term "書面の交付を求められた" paraphrase "書面の交付を求められたとき" en "has been asked to deliver a document (sales contract)"] «割賦販売法».«第三十条の二の三の事実».«販売契約の締結時に書面の交付を求められた»
+attribute [provision "30_2_3/1", term "遅滞なく" en "without delay (the information was provided without delay)"] «割賦販売法».«第三十条の二の三の事実».«情報を遅滞なく提供した»
+attribute [provision "30_2_3/1", term "当該契約に関する次の事項に係る情報" en "information on the following matters concerning the contract"] «割賦販売法».«第三十条の二の三の事実».«受領契約の締結に際して提供した情報»
+attribute [provision "30_2_3/3", term "次の事項に係る情報" en "information on the following matters (claim for payment)"] «割賦販売法».«第三十条の二の三の事実».«弁済金の支払の請求に際して提供した情報»
+attribute [provision "30_2_3/5", term "当該契約に関する次の事項に係る情報" en "information on the following matters concerning the sales contract"] «割賦販売法».«第三十条の二の三の事実».«販売契約の締結に際して提供した情報»
+attribute [provision "30_2_3/1", term "次の事項に係る" en "on the following matters (the matters the information covers)"] «割賦販売法».«第三十条の二の三の事実».«提供した第三十条の二の三の事項»
+attribute [provision "30_2_3/4", term "当該書面" en "the document (delivered on the contract or the claim)"] «割賦販売法».«第三十条の二の三の事実».«受領契約又は支払の請求について交付した書面»
+attribute [provision "30_2_3/6", term "当該書面" en "the document (sales contract)"] «割賦販売法».«第三十条の二の三の事実».«販売契約について交付した書面»
+attribute [provision "30_2_3/4", term "事項を記載した" en "stating the matters"] «割賦販売法».«第三十条の二の三の事実».«記載した第三十条の二の三の事項»
+attribute [provision "30_2_3/4", term "書面の交付を求められた" en "has been asked to deliver a document (on the contract or the claim)"] «割賦販売法».«第三十条の二の三の事実».«受領契約の締結又は支払の請求に際して書面の交付を求められた»
+attribute [provision "30_2_3/6", term "書面の交付を求められた" en "has been asked to deliver a document (sales contract)"] «割賦販売法».«第三十条の二の三の事実».«販売契約の締結時に書面の交付を求められた»
+attribute [provision "30_2_3/4", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "a case specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient (on the contract or the claim)"] «割賦販売法».«第三十条の二の三の事実».«受領契約又は支払の請求について保護に支障を生ずることがない場合として府令で定める場合に該当する»
+attribute [provision "30_2_3/6", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "a case specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient (sales contract)"] «割賦販売法».«第三十条の二の三の事実».«販売契約について保護に支障を生ずることがない場合として府令で定める場合に該当する»
 
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 購入者又は役務の提供を受ける者の支払総額。 -/
-@[provision "30_2_3/1/1"]
+@[provision "30_2_3/1/1", term "購入者又は役務の提供を受ける者の支払総額（当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格及び包括信用購入あつせんの手数料の合計額をいう。第三十条の三及び第三十条の四において同じ。）" en "the total payment amount of the purchaser or service recipient"]
 def «第三十条の二の三第一項第一号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«支払総額» ∈ ks
 
@@ -412,7 +420,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
 
 /-- 第一項第二号: 包括信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価
 （包括信用購入あつせんの手数料を含む。）の支払分の額並びにその支払の時期及び方法。 -/
-@[provision "30_2_3/1/2"]
+@[provision "30_2_3/1/2", term "包括信用購入あつせんに係る各回ごとの商品若しくは権利の代金又は役務の対価（包括信用購入あつせんの手数料を含む。）の支払分の額並びにその支払の時期及び方法" en "the amount of each instalment of the price or consideration relating to comprehensive credit purchase intermediation (including the fee) and its time and method of payment"]
 def «第三十条の二の三第一項第二号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«各回ごとの支払分の額並びに支払の時期及び方法» ∈ ks
 
@@ -420,7 +428,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第一項第二号»; infer_instance
 
 /-- 第一項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/1/3", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第一項第三号" en "matters specified by ordinance (Art. 30-2-3(1)(iii))" status "delegated"]
+@[provision "30_2_3/1/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the matters in the preceding two items, matters specified by ordinance (Art. 30-2-3(1)(iii))" status "delegated"]
 def «第三十条の二の三第一項第三号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第一項の府令で定める事項» ∈ ks
 
@@ -428,7 +436,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第一項第三号»; infer_instance
 
 /-- 第一項各号の事項のすべてを含む。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "次の事項" en "the following matters"]
 def «第三十条の二の三第一項各号の事項» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三第一項第一号» ks ∧ «第三十条の二の三第一項第二号» ks ∧
     «第三十条の二の三第一項第三号» ks
@@ -439,11 +447,12 @@ instance (ks : List «第三十条の二の三の事項») :
 
 /-- 第一項・第二項: 包括信用購入あつせん業者が、購入者又は役務の提供を受ける者との間で受領契約を締結した（受領契約に
 係る取引が第三十五条の三の六十第一項の適用除外に当たらず、受領する者がその業者で、取引の購入者等がその者である。）。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "包括信用購入あつせん業者は、包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利の代金又は受領される役務の対価に相当する額の受領に係る契約（以下「包括信用購入あつせん関係受領契約」という。）であつて第二条第三項第一号に規定する包括信用購入あつせんに係るものを締結したときは" en "where a comprehensive credit purchase intermediary has concluded a receipt contract relating to comprehensive credit purchase intermediation prescribed in Article 2(3)(i)"]
 def «包括信用購入あつせん業者が受領契約を締結した» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
-  ¬ «適用除外に当たる包括信用購入あつせん関係受領契約» w «受領契約» ∧
+  ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実»
+    (w.«受領契約に係る取引» «受領契約») ∧
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
   «受領する者» w «受領契約» = «包括信用購入あつせん業者» ∧
   w.«購入者等» (w.«受領契約に係る取引» «受領契約») = «購入者又は役務の提供を受ける者»
@@ -457,7 +466,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 第一号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第一項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない（購入者又は役務の提供を受ける者に対して負う。）。 -/
-@[provision "30_2_3/1", term "包括信用購入あつせん関係受領契約に関する情報の提供" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a receipt contract (comprehensive credit purchase intermediation)"]
+@[provision "30_2_3/1", term "包括信用購入あつせん業者は、包括信用購入あつせんに係る購入又は受領の方法により購入される商品若しくは指定権利の代金又は受領される役務の対価に相当する額の受領に係る契約（以下「包括信用購入あつせん関係受領契約」という。）であつて第二条第三項第一号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "where a comprehensive credit purchase intermediary has concluded a receipt contract relating to Article 2(3)(i), it shall without delay provide the purchaser or service recipient with information on the following matters concerning the contract, as specified by ordinance"]
 def «第三十条の二の三第一項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») :
@@ -472,7 +481,7 @@ def «第三十条の二の三第一項の義務» (w : «第三十条の二の�
 
 /-- 第一項の義務が生じたときは、遅滞なく、府令で定めるところにより、第一項各号の事項に係る
 情報を提供した（その受領契約の締結に際して提供した情報のいずれかによる。）。 -/
-@[provision "30_2_3/1"]
+@[provision "30_2_3/1", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供" en "provided, without delay and as specified by ordinance, information on the following matters concerning the contract to the purchaser or service recipient"]
 def «第三十条の二の三第一項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
@@ -489,24 +498,8 @@ instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人
 
 /-! ## 第二項 -/
 
-/-- 第二項第一号: 当該商品若しくは当該権利の現金販売価格又は当該役務の現金提供価格。 -/
-@[provision "30_2_3/2/1"]
-def «第三十条の二の三第二項第一号» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三の事項».«現金販売価格又は現金提供価格» ∈ ks
-
-instance (ks : List «第三十条の二の三の事項») : Decidable («第三十条の二の三第二項第一号» ks) := by
-  unfold «第三十条の二の三第二項第一号»; infer_instance
-
-/-- 第二項第二号: 弁済金の支払の方法。 -/
-@[provision "30_2_3/2/2"]
-def «第三十条の二の三第二項第二号» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三の事項».«弁済金の支払の方法» ∈ ks
-
-instance (ks : List «第三十条の二の三の事項») : Decidable («第三十条の二の三第二項第二号» ks) := by
-  unfold «第三十条の二の三第二項第二号»; infer_instance
-
 /-- 第二項第三号: 前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/2/3", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第二項第三号" en "matters specified by ordinance (Art. 30-2-3(2)(iii))" status "delegated"]
+@[provision "30_2_3/2/3", term "前二号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the matters in the preceding two items, matters specified by ordinance (Art. 30-2-3(2)(iii))" status "delegated"]
 def «第三十条の二の三第二項第三号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第二項の府令で定める事項» ∈ ks
 
@@ -514,9 +507,9 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第二項第三号»; infer_instance
 
 /-- 第二項各号の事項のすべてを含む。 -/
-@[provision "30_2_3/2"]
+@[provision "30_2_3/2", term "次の事項" en "the following matters"]
 def «第三十条の二の三第二項各号の事項» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三第二項第一号» ks ∧ «第三十条の二の三第二項第二号» ks ∧
+  «第三十条の二の三の事項».«現金販売価格又は現金提供価格» ∈ ks ∧ «第三十条の二の三の事項».«弁済金の支払の方法» ∈ ks ∧
     «第三十条の二の三第二項第三号» ks
 
 instance (ks : List «第三十条の二の三の事項») :
@@ -527,7 +520,7 @@ instance (ks : List «第三十条の二の三の事項») :
 第二号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第二項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない（購入者又は役務の提供を受ける者に対して負う。）。 -/
-@[provision "30_2_3/2", term "包括信用購入あつせん関係受領契約に関する情報の提供" context "リボルビング方式" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a revolving receipt contract"]
+@[provision "30_2_3/2", term "包括信用購入あつせん業者は、包括信用購入あつせん関係受領契約であつて第二条第三項第二号に規定する包括信用購入あつせんに係るものを締結したときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "where a comprehensive credit purchase intermediary has concluded a receipt contract relating to Article 2(3)(ii), it shall without delay provide the purchaser or service recipient with information on the following matters concerning the contract, as specified by ordinance"]
 def «第三十条の二の三第二項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») :
@@ -542,7 +535,7 @@ def «第三十条の二の三第二項の義務» (w : «第三十条の二の�
 
 /-- 第二項の義務が生じたときは、遅滞なく、府令で定めるところにより、第二項各号の事項に係る
 情報を提供した。 -/
-@[provision "30_2_3/2"]
+@[provision "30_2_3/2", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供" en "provided, without delay and as specified by ordinance, information on the following matters concerning the contract to the purchaser or service recipient"]
 def «第三十条の二の三第二項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
@@ -559,26 +552,10 @@ instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人
 
 /-! ## 第三項 -/
 
-/-- 第三項第一号: 弁済金を支払うべき時期。 -/
-@[provision "30_2_3/3/1"]
-def «第三十条の二の三第三項第一号» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三の事項».«弁済金を支払うべき時期» ∈ ks
-
-instance (ks : List «第三十条の二の三の事項») : Decidable («第三十条の二の三第三項第一号» ks) := by
-  unfold «第三十条の二の三第三項第一号»; infer_instance
-
-/-- 第三項第二号: 前号の時期に支払われるべき弁済金の額及びその算定根拠。 -/
-@[provision "30_2_3/3/2"]
-def «第三十条の二の三第三項第二号» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三の事項».«弁済金の額及びその算定根拠» ∈ ks
-
-instance (ks : List «第三十条の二の三の事項») : Decidable («第三十条の二の三第三項第二号» ks) := by
-  unfold «第三十条の二の三第三項第二号»; infer_instance
-
 /-- 第三項各号の事項のすべてを含む。 -/
-@[provision "30_2_3/3"]
+@[provision "30_2_3/3", term "次の事項" en "the following matters"]
 def «第三十条の二の三第三項各号の事項» (ks : List «第三十条の二の三の事項») : Prop :=
-  «第三十条の二の三第三項第一号» ks ∧ «第三十条の二の三第三項第二号» ks
+  «第三十条の二の三の事項».«弁済金を支払うべき時期» ∈ ks ∧ «第三十条の二の三の事項».«弁済金の額及びその算定根拠» ∈ ks
 
 instance (ks : List «第三十条の二の三の事項») :
     Decidable («第三十条の二の三第三項各号の事項» ks) := by
@@ -587,7 +564,7 @@ instance (ks : List «第三十条の二の三の事項») :
 /-- 第三項: 包括信用購入あつせん業者が、購入者又は役務の提供を受ける者に対し、商品、指定権利又は役務に係る第二条
 第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払を請求する（請求する者がその業者で、当該弁済金に係る
 受領契約のうちに、取引の購入者等がその者であるものがある。）。 -/
-@[provision "30_2_3/3"]
+@[provision "30_2_3/3", term "包括信用購入あつせん業者は、商品、指定権利又は役務に係る第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払を請求するときは" en "where a comprehensive credit purchase intermediary claims payment of a repayment relating to comprehensive credit purchase intermediation prescribed in Article 2(3)(ii)"]
 def «包括信用購入あつせん業者が弁済金の支払を請求する» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») : Prop :=
@@ -605,7 +582,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 する包括信用購入あつせんに係る弁済金の支払を請求するときは、あらかじめ、府令で定めるところに
 より、第三項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない（請求の日まで。
 購入者又は役務の提供を受ける者に対して負う。）。 -/
-@[provision "30_2_3/3", term "弁済金の支払の請求に関する情報の提供" paraphrase "弁済金の支払を請求するときは、あらかじめ" en "provision of information before claiming a revolving repayment"]
+@[provision "30_2_3/3", term "包括信用購入あつせん業者は、商品、指定権利又は役務に係る第二条第三項第二号に規定する包括信用購入あつせんに係る弁済金の支払を請求するときは、あらかじめ、経済産業省令・内閣府令で定めるところにより、次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "when claiming payment of a repayment relating to Article 2(3)(ii), a comprehensive credit purchase intermediary shall in advance provide the purchaser or service recipient with information on the following matters, as specified by ordinance"]
 def «第三十条の二の三第三項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -617,7 +594,7 @@ def «第三十条の二の三第三項の義務» (w : «第三十条の二の�
 
 /-- 第三項の義務が生じたときは、あらかじめ、府令で定めるところにより、第三項各号の事項に係る
 情報を提供した。 -/
-@[provision "30_2_3/3"]
+@[provision "30_2_3/3", term "あらかじめ、経済産業省令・内閣府令で定めるところにより、次の事項に係る情報を購入者又は役務の提供を受ける者に提供" en "provided in advance, as specified by ordinance, information on the following matters to the purchaser or service recipient"]
 def «第三十条の二の三第三項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     («請求» : Ref «弁済金の支払の請求») : Prop :=
@@ -635,108 +612,85 @@ instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人
 /-! ## 第四項 -/
 
 /-- 第四項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合
-として経済産業省令・内閣府令で定める場合（受領契約を締結する場合について。府令が定める）。 -/
-@[provision "30_2_3/4", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の三第四項" en "cases with no hindrance to purchaser protection (Art. 30-2-3(4))" status "delegated"]
+として経済産業省令・内閣府令で定める場合（受領契約を締結する場合・支払を請求する場合のそれぞれについて。府令が定める）。 -/
+@[provision "30_2_3/4", term "ただし、当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient" status "delegated"]
 def «第三十条の二の三第四項ただし書» (w : «第三十条の二の三の事実»)
-    («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
-  w.«受領契約について保護に支障を生ずることがない場合として府令で定める場合に該当する» «受領契約» = true
+    (c : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求») : Prop :=
+  w.«受領契約又は支払の請求について保護に支障を生ずることがない場合として府令で定める場合に該当する» c = true
 
-instance (w : «第三十条の二の三の事実») (c : Ref «包括信用購入あつせん関係受領契約») :
+instance (w : «第三十条の二の三の事実») (c : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求») :
     Decidable («第三十条の二の三第四項ただし書» w c) := by
   unfold «第三十条の二の三第四項ただし書»; infer_instance
 
-/-- 第四項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合
-として経済産業省令・内閣府令で定める場合（支払を請求する場合について。府令が定める）。 -/
-@[provision "30_2_3/4", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の三第四項（支払の請求）" en "cases with no hindrance to purchaser protection (Art. 30-2-3(4), claim for payment)" status "delegated"]
-def «第三十条の二の三第四項ただし書_請求の場合» (w : «第三十条の二の三の事実»)
-    («請求» : Ref «弁済金の支払の請求») : Prop :=
-  w.«弁済金の支払の請求について保護に支障を生ずることがない場合として府令で定める場合に該当する» «請求» = true
-
-instance (w : «第三十条の二の三の事実») (r : Ref «弁済金の支払の請求») :
-    Decidable («第三十条の二の三第四項ただし書_請求の場合» w r) := by
-  unfold «第三十条の二の三第四項ただし書_請求の場合»; infer_instance
-
-/-- 第四項: 包括信用購入あつせん業者は、第一項若しくは第二項に規定する契約を締結する場合に
-おいて、購入者又は役務の提供を受ける者から第一項各号若しくは第二項各号の事項を記載した書面の
-交付を求められたときは、遅滞なく、府令で定めるところにより、当該書面を交付しなければならない。
-ただし、府令で定める場合は、この限りでない（購入者又は役務の提供を受ける者に対して負う。）。 -/
-@[provision "30_2_3/4", term "包括信用購入あつせん関係受領契約に関する書面の交付" paraphrase "当該書面を交付しなければならない" en "delivery of a document on a receipt contract"]
-def «第三十条の二の三第四項の契約の締結の場合の義務» (w : «第三十条の二の三の事実»)
+/-- 第四項: 包括信用購入あつせん業者は、第一項若しくは第二項に規定する契約を締結する場合又は前項に規定する
+支払を請求する場合において、購入者又は役務の提供を受ける者から第一項各号若しくは第二項各号又は前項各号の事項を
+記載した書面の交付を求められたときは、遅滞なく、府令で定めるところにより、当該書面を交付しなければならない。
+ただし、府令で定める場合は、この限りでない（購入者又は役務の提供を受ける者に対して負う。`.inl` は受領契約を
+締結する場合、`.inr` は弁済金の支払を請求する場合）。 -/
+@[provision "30_2_3/4", term "包括信用購入あつせん業者は、第一項若しくは第二項に規定する契約を締結する場合又は前項に規定する支払を請求する場合において、購入者又は役務の提供を受ける者から第一項各号若しくは第二項各号又は前項各号の事項を記載した書面の交付を求められたときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該書面を交付しなければならない" en "where, on concluding a contract under paragraph (1) or (2) or on claiming payment under the preceding paragraph, the intermediary is asked by the purchaser or service recipient for a document stating the matters in each item of paragraph (1) or (2) or of the preceding paragraph, it must deliver the document without delay as specified by ordinance"]
+def «第三十条の二の三第四項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
-    («受領契約» : Ref «包括信用購入あつせん関係受領契約») :
+    (c : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
-      ((«第三十条の二の三第一項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
-          «受領契約»).isSome ∨
-        («第三十条の二の三第二項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
-          «受領契約»).isSome) ∧
-      w.«受領契約の締結に際して書面の交付を求められた» «受領契約» = true ∧
-      ¬ «第三十条の二の三第四項ただし書» w «受領契約» then
-    some { obligor := .person «包括信用購入あつせん業者», owedTo := .person «購入者又は役務の提供を受ける者»,
-           deadline := .withoutDelay }
-  else none
+  match c with
+  | .inl «受領契約» =>
+      if «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
+          ((«第三十条の二の三第一項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
+              «受領契約»).isSome ∨
+            («第三十条の二の三第二項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
+              «受領契約»).isSome) ∧
+          w.«受領契約の締結又は支払の請求に際して書面の交付を求められた» (.inl «受領契約») = true ∧
+          ¬ «第三十条の二の三第四項ただし書» w (.inl «受領契約») then
+        some { obligor := .person «包括信用購入あつせん業者», owedTo := .person «購入者又は役務の提供を受ける者»,
+               deadline := .withoutDelay }
+      else none
+  | .inr «請求» =>
+      if «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
+          («第三十条の二の三第三項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
+            «請求»).isSome ∧
+          w.«受領契約の締結又は支払の請求に際して書面の交付を求められた» (.inr «請求») = true ∧
+          ¬ «第三十条の二の三第四項ただし書» w (.inr «請求») then
+        some { obligor := .person «包括信用購入あつせん業者», owedTo := .person «購入者又は役務の提供を受ける者»,
+               deadline := .withoutDelay }
+      else none
 
-/-- 第四項の義務（契約の締結の場合）が生じたときは、遅滞なく、府令で定めるところにより、第一項
-各号（第一項の契約）又は第二項各号（第二項の契約）の事項を記載した書面を交付した（その受領契約について交付した
-書面のいずれかによる。）。 -/
-@[provision "30_2_3/4"]
-def «第三十条の二の三第四項の契約の締結の場合の義務を履行した» (w : «第三十条の二の三の事実»)
+/-- 第四項の義務が生じたときは、遅滞なく、府令で定めるところにより、第一項各号（第一項の契約）若しくは第二項各号
+（第二項の契約）又は第三項各号（支払の請求）の事項を記載した書面を交付した（その受領契約又は支払の請求について
+交付した書面のいずれかによる。）。 -/
+@[provision "30_2_3/4", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該書面を交付" en "delivered the document without delay as specified by ordinance"]
+def «第三十条の二の三第四項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
-    («受領契約» : Ref «包括信用購入あつせん関係受領契約») : Prop :=
-  ∀ d ∈ («第三十条の二の三第四項の契約の締結の場合の義務» w «包括信用購入あつせん業者»
-      «購入者又は役務の提供を受ける者» «受領契約»).toList,
-    ∃ s ∈ w.«受領契約について交付した書面» «受領契約»,
-      d.deadline.metBy (w.«書面を交付した日» s) (w.«書面を遅滞なく交付した» s) = true ∧
-      (∀ _e ∈ («第三十条の二の三第一項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
-          «受領契約»).toList,
-        «第三十条の二の三第一項各号の事項» (w.«記載した第三十条の二の三の事項» s)) ∧
-      (∀ _e ∈ («第三十条の二の三第二項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
-          «受領契約»).toList,
-        «第三十条の二の三第二項各号の事項» (w.«記載した第三十条の二の三の事項» s)) ∧
-      w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
+    (c : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求») : Prop :=
+  match c with
+  | .inl «受領契約» =>
+      ∀ d ∈ («第三十条の二の三第四項の義務» w «包括信用購入あつせん業者»
+          «購入者又は役務の提供を受ける者» (.inl «受領契約»)).toList,
+        ∃ s ∈ w.«受領契約又は支払の請求について交付した書面» (.inl «受領契約»),
+          d.deadline.metBy (w.«書面を交付した日» s) (w.«書面を遅滞なく交付した» s) = true ∧
+          (∀ _e ∈ («第三十条の二の三第一項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
+              «受領契約»).toList,
+            «第三十条の二の三第一項各号の事項» (w.«記載した第三十条の二の三の事項» s)) ∧
+          (∀ _e ∈ («第三十条の二の三第二項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
+              «受領契約»).toList,
+            «第三十条の二の三第二項各号の事項» (w.«記載した第三十条の二の三の事項» s)) ∧
+          w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
+  | .inr «請求» =>
+      ∀ d ∈ («第三十条の二の三第四項の義務» w «包括信用購入あつせん業者»
+          «購入者又は役務の提供を受ける者» (.inr «請求»)).toList,
+        ∃ s ∈ w.«受領契約又は支払の請求について交付した書面» (.inr «請求»),
+          d.deadline.metBy (w.«書面を交付した日» s) (w.«書面を遅滞なく交付した» s) = true ∧
+          «第三十条の二の三第三項各号の事項» (w.«記載した第三十条の二の三の事項» s) ∧
+          w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
 
-instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人») (c : Ref «包括信用購入あつせん関係受領契約») :
-    Decidable («第三十条の二の三第四項の契約の締結の場合の義務を履行した» w p q c) := by
-  unfold «第三十条の二の三第四項の契約の締結の場合の義務を履行した»; infer_instance
-
-/-- 第四項: 包括信用購入あつせん業者は、前項に規定する支払を請求する場合において、購入者又は
-役務の提供を受ける者から前項各号の事項を記載した書面の交付を求められたときは、遅滞なく、
-府令で定めるところにより、当該書面を交付しなければならない。ただし、府令で定める場合は、
-この限りでない（購入者又は役務の提供を受ける者に対して負う。）。 -/
-@[provision "30_2_3/4", term "弁済金の支払の請求に関する書面の交付" paraphrase "前項に規定する支払を請求する場合" en "delivery of a document on a revolving repayment claim"]
-def «第三十条の二の三第四項の請求の場合の義務» (w : «第三十条の二の三の事実»)
-    («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
-    («請求» : Ref «弁済金の支払の請求») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
-      («第三十条の二の三第三項の義務» w «包括信用購入あつせん業者» «購入者又は役務の提供を受ける者»
-        «請求»).isSome ∧
-      w.«弁済金の支払の請求に際して書面の交付を求められた» «請求» = true ∧
-      ¬ «第三十条の二の三第四項ただし書_請求の場合» w «請求» then
-    some { obligor := .person «包括信用購入あつせん業者», owedTo := .person «購入者又は役務の提供を受ける者»,
-           deadline := .withoutDelay }
-  else none
-
-/-- 第四項の義務（請求の場合）が生じたときは、遅滞なく、府令で定めるところにより、第三項各号の
-事項を記載した書面を交付した。 -/
-@[provision "30_2_3/4"]
-def «第三十条の二の三第四項の請求の場合の義務を履行した» (w : «第三十条の二の三の事実»)
-    («包括信用購入あつせん業者» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
-    («請求» : Ref «弁済金の支払の請求») : Prop :=
-  ∀ d ∈ («第三十条の二の三第四項の請求の場合の義務» w «包括信用購入あつせん業者»
-      «購入者又は役務の提供を受ける者» «請求»).toList,
-    ∃ s ∈ w.«弁済金の支払の請求について交付した書面» «請求»,
-      d.deadline.metBy (w.«書面を交付した日» s) (w.«書面を遅滞なく交付した» s) = true ∧
-      «第三十条の二の三第三項各号の事項» (w.«記載した第三十条の二の三の事項» s) ∧
-      w.«経済産業省令・内閣府令で定めるところにより交付した» s = true
-
-instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人») (r : Ref «弁済金の支払の請求») :
-    Decidable («第三十条の二の三第四項の請求の場合の義務を履行した» w p q r) := by
-  unfold «第三十条の二の三第四項の請求の場合の義務を履行した»; infer_instance
+instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人»)
+    (c : Ref «包括信用購入あつせん関係受領契約» ⊕ Ref «弁済金の支払の請求») :
+    Decidable («第三十条の二の三第四項の義務を履行した» w p q c) := by
+  unfold «第三十条の二の三第四項の義務を履行した»; split <;> infer_instance
 
 /-! ## 第五項 -/
 
 /-- 第五項第一号: 商品若しくは権利の現金販売価格又は役務の現金提供価格。 -/
-@[provision "30_2_3/5/1"]
+@[provision "30_2_3/5/1", term "商品若しくは権利の現金販売価格又は役務の現金提供価格" en "cash sale price of goods or rights, or cash provision price of services"]
 def «第三十条の二の三第五項第一号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«現金販売価格又は現金提供価格» ∈ ks
 
@@ -745,7 +699,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
 
 /-- 第五項第二号: 契約の締結時において商品の引渡し若しくは権利の移転又は役務の提供をしない
 ときは、当該商品の引渡時期若しくは当該権利の移転時期又は当該役務の提供時期。 -/
-@[provision "30_2_3/5/2"]
+@[provision "30_2_3/5/2", term "契約の締結時において商品の引渡し若しくは権利の移転又は役務の提供をしないときは、当該商品の引渡時期若しくは当該権利の移転時期又は当該役務の提供時期" en "where the goods are not delivered, the right not transferred or the service not provided at the time of conclusion of the contract, the time of delivery, transfer or provision"]
 def «第三十条の二の三第五項第二号» (w : «包括信用購入あつせんに係る購入等の事実») (t : Ref «取引»)
     (ks : List «第三十条の二の三の事項») : Prop :=
   w.«契約の締結時において引渡し等をしない» t = true →
@@ -756,7 +710,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (t 
   unfold «第三十条の二の三第五項第二号»; infer_instance
 
 /-- 第五項第三号: 契約の解除に関する定めがあるときは、その内容。 -/
-@[provision "30_2_3/5/3"]
+@[provision "30_2_3/5/3", term "契約の解除に関する定めがあるときは、その内容" en "where there is a provision on cancellation of the contract, its content"]
 def «第三十条の二の三第五項第三号» (w : «包括信用購入あつせんに係る購入等の事実») (t : Ref «取引»)
     (ks : List «第三十条の二の三の事項») : Prop :=
   w.«契約の解除に関する定めがある» t = true →
@@ -767,7 +721,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (t 
   unfold «第三十条の二の三第五項第三号»; infer_instance
 
 /-- 第五項第四号: 前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項。 -/
-@[provision "30_2_3/5/4", term "経済産業省令・内閣府令で定める事項" context "第三十条の二の三第五項第四号" en "matters specified by ordinance (Art. 30-2-3(5)(iv))" status "delegated"]
+@[provision "30_2_3/5/4", term "前三号に掲げるもののほか、経済産業省令・内閣府令で定める事項" en "besides the matters in the preceding three items, matters specified by ordinance (Art. 30-2-3(5)(iv))" status "delegated"]
 def «第三十条の二の三第五項第四号» (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三の事項».«第五項の府令で定める事項» ∈ ks
 
@@ -775,7 +729,7 @@ instance (ks : List «第三十条の二の三の事項») : Decidable («第三
   unfold «第三十条の二の三第五項第四号»; infer_instance
 
 /-- 第五項各号の事項のすべてを含む（取引 `t` について）。 -/
-@[provision "30_2_3/5"]
+@[provision "30_2_3/5", term "次の事項" en "the following matters"]
 def «第三十条の二の三第五項各号の事項» (w : «包括信用購入あつせんに係る購入等の事実») (t : Ref «取引»)
     (ks : List «第三十条の二の三の事項») : Prop :=
   «第三十条の二の三第五項第一号» ks ∧ «第三十条の二の三第五項第二号» w t ks ∧
@@ -789,10 +743,10 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (t 
 若しくは指定権利を販売する契約を締結し、又は包括信用購入あつせん関係役務提供事業者が包括信用
 購入あつせんに係る提供の方法により役務を提供する契約を締結した（取引 `t` が包括信用購入あつせんであり、第三十五条
 の三の六十第一項の適用除外に当たらず、その販売業者等が `«包括信用購入あつせん関係販売業者等»` である。）。 -/
-@[provision "30_2_3/5"]
+@[provision "30_2_3/5", term "包括信用購入あつせんに係る販売の方法により商品若しくは指定権利を販売する契約又は包括信用購入あつせんに係る提供の方法により役務を提供する契約を締結したときは" en "where a contract for selling goods or designated rights by the selling method, or for providing services by the providing method, relating to comprehensive credit purchase intermediation has been concluded"]
 def «第三十条の二の三第五項の契約を締結した» (w : «包括信用購入あつせんに係る購入等の事実»)
     («包括信用購入あつせん関係販売業者等» : Ref «民法».«人») (t : Ref «取引») : Prop :=
-  «適用除外に当たらない包括信用購入あつせんに係る契約を締結した» w t ∧
+  ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実» t ∧
   «包括信用購入あつせん» w.«to取引の事実» t ∧
   w.«販売業者等» t = «包括信用購入あつせん関係販売業者等» ∧
   match w.«取引の目的物» t with
@@ -809,7 +763,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 あつせんに係る提供の方法により役務を提供する契約を締結したときは、遅滞なく、府令で定めるところ
 により、当該契約に関する第五項各号の事項に係る情報を購入者又は役務の提供を受ける者に提供
 しなければならない（取引の購入者等に対して負う。）。 -/
-@[provision "30_2_3/5", term "包括信用購入あつせん関係販売業者等による販売契約に関する情報の提供" paraphrase "当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "provision of information on a sales contract by a related seller"]
+@[provision "30_2_3/5", term "包括信用購入あつせん業者と包括信用購入あつせんに係る契約を締結した販売業者（特定の包括信用購入あつせん業者のために、利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をすること（以下「包括信用購入あつせん関係立替払取次ぎ」という。）を業とする者（以下「包括信用購入あつせん関係立替払取次業者」という。）と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した販売業者を含む。以下「包括信用購入あつせん関係販売業者」という。）又は役務提供事業者（包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した役務提供事業者を含む。以下「包括信用購入あつせん関係役務提供事業者」という。）は、包括信用購入あつせんに係る販売の方法により商品若しくは指定権利を販売する契約又は包括信用購入あつせんに係る提供の方法により役務を提供する契約を締結したときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供しなければならない" en "where a related seller or related service provider has concluded a contract for selling or providing by the method relating to comprehensive credit purchase intermediation, it shall without delay provide the purchaser or service recipient with information on the following matters concerning the contract, as specified by ordinance"]
 def «第三十条の二の三第五項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん関係販売業者等» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     (t : Ref «取引») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -822,7 +776,7 @@ def «第三十条の二の三第五項の義務» (w : «第三十条の二の�
 
 /-- 第五項の義務が生じたときは、遅滞なく、府令で定めるところにより、第五項各号の事項に係る
 情報を提供した。 -/
-@[provision "30_2_3/5"]
+@[provision "30_2_3/5", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該契約に関する次の事項に係る情報を購入者又は役務の提供を受ける者に提供" en "provided, without delay and as specified by ordinance, information on the following matters concerning the contract to the purchaser or service recipient"]
 def «第三十条の二の三第五項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん関係販売業者等» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     (t : Ref «取引») : Prop :=
@@ -842,7 +796,7 @@ instance (w : «第三十条の二の三の事実») (p q : Ref «民法».«人
 
 /-- 第六項ただし書: 当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合
 として経済産業省令・内閣府令で定める場合（府令が定める）。 -/
-@[provision "30_2_3/6", term "当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合" context "第三十条の二の三第六項" en "cases with no hindrance to purchaser protection (Art. 30-2-3(6))" status "delegated"]
+@[provision "30_2_3/6", term "ただし、当該購入者又は当該役務の提供を受ける者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the purchaser or service recipient (Art. 30-2-3(6))" status "delegated"]
 def «第三十条の二の三第六項ただし書» (w : «第三十条の二の三の事実») (t : Ref «取引») : Prop :=
   w.«販売契約について保護に支障を生ずることがない場合として府令で定める場合に該当する» t = true
 
@@ -853,7 +807,7 @@ instance (w : «第三十条の二の三の事実») (t : Ref «取引») : Deci
 に規定する契約の締結時において購入者又は役務の提供を受ける者から同項各号の事項を記載した書面の
 交付を求められたときは、遅滞なく、府令で定めるところにより、当該書面を交付しなければならない。
 ただし、府令で定める場合は、この限りでない（取引の購入者等に対して負う。）。 -/
-@[provision "30_2_3/6", term "包括信用購入あつせん関係販売業者等による書面の交付" paraphrase "当該書面を交付しなければならない" en "delivery of a document by a related seller"]
+@[provision "30_2_3/6", term "包括信用購入あつせん関係販売業者又は包括信用購入あつせん関係役務提供事業者は、前項に規定する契約の締結時において購入者又は役務の提供を受ける者から同項各号の事項を記載した書面の交付を求められたときは、遅滞なく、経済産業省令・内閣府令で定めるところにより、当該書面を交付しなければならない" en "where a related seller or related service provider is asked at the conclusion of the contract by the purchaser or service recipient for a document stating the matters, it shall deliver the document without delay as specified by ordinance"]
 def «第三十条の二の三第六項の義務» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん関係販売業者等» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     (t : Ref «取引») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -868,7 +822,7 @@ def «第三十条の二の三第六項の義務» (w : «第三十条の二の�
 
 /-- 第六項の義務が生じたときは、遅滞なく、府令で定めるところにより、第五項各号の事項を記載した
 書面を交付した。 -/
-@[provision "30_2_3/6"]
+@[provision "30_2_3/6", term "遅滞なく、経済産業省令・内閣府令で定めるところにより、当該書面を交付" en "delivered the document without delay as specified by ordinance (sales contract)"]
 def «第三十条の二の三第六項の義務を履行した» (w : «第三十条の二の三の事実»)
     («包括信用購入あつせん関係販売業者等» «購入者又は役務の提供を受ける者» : Ref «民法».«人»)
     (t : Ref «取引») : Prop :=

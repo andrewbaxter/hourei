@@ -37,7 +37,6 @@ import Law.L356AC0000000059.Art52_17
   する持株会社でなくなつた」は第五十二条の十七の取引等の事実の持株会社でなくなつた日で判断する。
 -/
 
--- lint: allow party 55/2 「当該主要株主認可に係る銀行」は主要株主認可の取引等が第五十二条の九の事実で指す銀行であり、その銀行であることは同条の認可の要件で確かめられている。失効はその取引等の保有者でなくなつた日又は子会社とすることについての認可の日だけで決まる。
 -- lint: allow party 55/3 「当該認可に係る銀行持株会社」は第五十二条の十七の認可の取引等で特定され、「銀行を子会社とする持株会社でなくなつた」ときはもはや銀行持株会社ではない。失効は同条の取引等の持株会社でなくなつた日（同条が銀行・持株会社の定義で判断する事由）で決まる。
 
 open Horei
@@ -49,28 +48,28 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第五十五条: この法律の規定による一の認可。 -/
-@[provision "55/1", entity]
+@[provision "55/1", term "この法律の規定による認可" en "authorization under this Act", entity]
 structure «第五十五条の認可» where
   deriving Repr, DecidableEq
 
-/-- 第五十五条: 認可の根拠となつた規定。 -/
-@[provision "55/1"]
+/-- 第五十五条: 認可の根拠となつた規定（この法律の規定のうち、第二項・第三項が掲げるもの）。 -/
+@[provision "55/1", term "この法律の規定による" en "under the provisions of this Act"]
 inductive «第五十五条_認可の根拠» where
   /-- 第二項: 第五十二条の九第一項又は第二項ただし書の認可（主要株主認可）。同条の取引等を伴う。 -/
   | «主要株主認可» («主要株主認可に係る取引等» : Ref «主要株主となる取引等»)
   /-- 第三項: 第五十二条の十七第一項又は第三項ただし書の認可。同条の取引等を伴う。 -/
   | «第五十二条の十七の認可» («第五十二条の十七の認可に係る取引等» : Ref «持株会社となる取引等»)
-  /-- その他のこの法律の規定による認可。 -/
-  | «その他のこの法律の規定による認可»
   deriving Repr, DecidableEq
+attribute [provision "55/2", term "第五十二条の九第一項又は第二項ただし書の認可（以下この項において「主要株主認可」という" en "authorization under Article 52-9(1) or the proviso to (2) (\"major shareholder authorization\")"] «銀行法».«第五十五条_認可の根拠».«主要株主認可»
+attribute [provision "55/3", term "第五十二条の十七第一項又は第三項ただし書の認可" en "authorization under Article 52-17(1) or the proviso to (3)"] «銀行法».«第五十五条_認可の根拠».«第五十二条の十七の認可»
 
 /-- 第五十五条の判断に必要な、認可に関する事実（第五十二条の九・第五十二条の十七の状況を拡張する。）。 -/
-@[provision "55/1", situation]
-structure «第五十五条の事実» extends «銀行主要株主認可等の事実», «第五十二条の十七の事実» where
+@[provision "55", situation]
+structure «第五十五条の事実» extends «第五十二条の九の事実», «第五十二条の十七の事実» where
   /-- 認可を受けた者。 -/
   «第五十五条_認可を受けた者» : Ref «第五十五条の認可» → Ref «民法».«人»
-  /-- 認可の根拠となつた規定。 -/
-  «第五十五条_認可の根拠となつた規定» : Ref «第五十五条の認可» → «第五十五条_認可の根拠»
+  /-- 認可の根拠となつた規定（第二項・第三項が掲げる規定のいずれでもなければ none）。 -/
+  «第五十五条_認可の根拠となつた規定» : Ref «第五十五条の認可» → Option «第五十五条_認可の根拠»
   /-- 第一項: 当該認可を受けた日。 -/
   «第五十五条_認可を受けた日» : Ref «第五十五条の認可» → Date
   /-- 第一項: 当該認可を受けた事項を実行した日（実行していなければ none）。 -/
@@ -84,23 +83,24 @@ structure «第五十五条の事実» extends «銀行主要株主認可等の�
   主要株主認可である場合に限つて問う。 -/
   «第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日» :
     Ref «第五十五条の認可» → Option Date
-attribute [provision "55/1", term "認可を受けた者" paraphrase "この法律の規定による認可を受けた" en "person who received the authorization"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた者»
-attribute [provision "55/1", term "認可の根拠となつた規定" paraphrase "この法律の規定による認可" en "provision under which the authorization was granted"] «銀行法».«第五十五条の事実».«第五十五条_認可の根拠となつた規定»
-attribute [provision "55/1", term "認可を受けた日" en "date of the authorization"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた日»
-attribute [provision "55/1", term "当該認可を受けた事項を実行した日" paraphrase "当該認可を受けた事項を実行しなかつた" en "date of implementing the authorized matter"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた事項を実行した日»
-attribute [provision "55/1", term "内閣総理大臣の承認を受けた日" paraphrase "あらかじめ内閣総理大臣の承認を受けた" en "date of obtaining the Prime Minister's approval"] «銀行法».«第五十五条の事実».«第五十五条第一項ただし書の承認を受けた日»
-attribute [provision "55/2", term "銀行を子会社とすることについての認可を受けた日" paraphrase "当該主要株主認可に係る銀行を子会社とすることについて" en "date of authorization to make the bank a subsidiary"] «銀行法».«第五十五条の事実».«第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日»
+attribute [provision "55/1", term "この法律の規定による認可を受け" en "receive an authorization under this Act (the person who received it)"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた者»
+attribute [provision "55/1", term "この法律の規定による" en "under the provisions of this Act (the provision under which it was granted)"] «銀行法».«第五十五条の事実».«第五十五条_認可の根拠となつた規定»
+attribute [provision "55/1", term "この法律の規定による認可を受けた日" en "date of receiving the authorization under this Act"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた日»
+attribute [provision "55/1", term "当該認可を受けた事項を実行し" en "implement the authorized matter (date)"] «銀行法».«第五十五条の事実».«第五十五条_認可を受けた事項を実行した日»
+attribute [provision "55/1", term "やむを得ない理由" en "unavoidable reason"] «銀行法».«第五十五条の事実».«第五十五条_実行しないことについてやむを得ない理由がある»
+attribute [provision "55/1", term "内閣総理大臣の承認を受け" actor "内閣総理大臣" en "obtain the approval of the Prime Minister (date)"] «銀行法».«第五十五条の事実».«第五十五条第一項ただし書の承認を受けた日»
+attribute [provision "55/2", term "当該主要株主認可に係る銀行を子会社とすることについて第五十二条の十七第一項若しくは第三項ただし書若しくは第五十二条の二十三第三項若しくは第四項ただし書の認可を受け" en "receive an authorization under Article 52-17(1) or the proviso to (3) or Article 52-23(3) or the proviso to (4) for making the bank concerned a subsidiary (date)"] «銀行法».«第五十五条の事実».«第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日»
 
 /-! ## 第一項 六月以内に実行しなかつたときの失効 -/
 
 /-- 第一項括弧書: 第五十二条の九第一項の認可のうち設立に係るものを受けた者（銀行の主要株主基準値以上の数の
 議決権の保有者である会社その他の法人の設立をしようとする者として同項の認可を受けた。）。 -/
-@[provision "55/1"]
+@[provision "55/1", term "第五十二条の九第一項の認可のうち設立に係るものを受けた者" en "a person who received an authorization under Article 52-9(1) relating to an incorporation"]
 def «第五十五条_第五十二条の九第一項の認可のうち設立に係るものを受けた者» (w : «第五十五条の事実»)
     («認可» : Ref «第五十五条の認可») : Prop :=
   match w.«第五十五条_認可の根拠となつた規定» «認可» with
-  | .«主要株主認可» t =>
-    «主要株主基準値以上の議決権の保有者である法人の設立» w.«to銀行主要株主認可等の事実» t ∧
+  | some (.«主要株主認可» t) =>
+    «主要株主基準値以上の議決権の保有者である法人の設立» w.«to第五十二条の九の事実» t ∧
     w.«第五十五条_認可を受けた者» «認可» ∈ w.«主要株主である法人の設立をしようとする者» t ∧
     (w.«主要株主に係る第一項の認可を受けた日» t).isSome = true
   | _ => False
@@ -111,11 +111,11 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
   split <;> infer_instance
 
 /-- 第一項括弧書: 第五十二条の十七第一項の認可を受けた者。 -/
-@[provision "55/1"]
+@[provision "55/1", term "第五十二条の十七第一項の認可を受けた者" en "a person who received an authorization under Article 52-17(1)"]
 def «第五十五条_第五十二条の十七第一項の認可を受けた者» (w : «第五十五条の事実»)
     («認可» : Ref «第五十五条の認可») : Prop :=
   match w.«第五十五条_認可の根拠となつた規定» «認可» with
-  | .«第五十二条の十七の認可» t => (w.«第一項の認可を受けた日» t).isSome = true
+  | some (.«第五十二条の十七の認可» t) => (w.«第一項の認可を受けた日» t).isSome = true
   | _ => False
 
 instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可») :
@@ -125,7 +125,7 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 
 /-- 第一項: 銀行、銀行主要株主（第五十二条の九第一項の認可のうち設立に係るものを受けた者を含む。）又は
 銀行持株会社（第五十二条の十七第一項の認可を受けた者を含む。）である（認可を受けた者について判断する。）。 -/
-@[provision "55/1"]
+@[provision "55/1", term "銀行、銀行主要株主（第五十二条の九第一項の認可のうち設立に係るものを受けた者を含む。）又は銀行持株会社（第五十二条の十七第一項の認可を受けた者を含む。）" en "a bank, a bank's major shareholder (including a person who received an authorization under Article 52-9(1) relating to an incorporation) or a bank holding company (including a person who received an authorization under Article 52-17(1))"]
 def «第五十五条_銀行銀行主要株主又は銀行持株会社» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») :
     Prop :=
   «銀行» w.«to銀行の事実» (w.«第五十五条_認可を受けた者» «認可») ∨
@@ -139,30 +139,25 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
   unfold «第五十五条_銀行銀行主要株主又は銀行持株会社»; infer_instance
 
 /-- 第一項: 認可を受けた日から六月。 -/
-@[provision "55/1"]
+@[provision "55/1", term "この法律の規定による認可を受けた日から六月" en "six months from the day of receiving the authorization under this Act"]
 def «第五十五条_認可を受けた事項を実行すべき期間» : Period := .months 6
-
-/-- 第一項: 認可を受けた日から六月以内の期間の末日。 -/
-@[provision "55/1"]
-def «第五十五条_実行すべき期間の末日» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») : Date :=
-  Period.lastDay (w.«第五十五条_認可を受けた日» «認可») «第五十五条_認可を受けた事項を実行すべき期間»
 
 /-- 第一項: 認可を受けた日から六月以内に当該認可を受けた事項を実行しなかつた（判断の日 asOf において
 六月の期間が経過しており、その期間内に実行していない。）。 -/
-@[provision "55/1"]
+@[provision "55/1", term "この法律の規定による認可を受けた日から六月以内に当該認可を受けた事項を実行しなかつた" en "did not implement the authorized matter within six months from the day of receiving the authorization"]
 def «第五十五条_六月以内に認可を受けた事項を実行しなかつた» (w : «第五十五条の事実»)
     («認可» : Ref «第五十五条の認可») (asOf : Date) : Prop :=
-  «第五十五条_実行すべき期間の末日» w «認可» < asOf ∧
+  let «末日» := Period.lastDay (w.«第五十五条_認可を受けた日» «認可») «第五十五条_認可を受けた事項を実行すべき期間»
+  «末日» < asOf ∧
   ¬ (∃ e ∈ (w.«第五十五条_認可を受けた事項を実行した日» «認可»).toList,
-      w.«第五十五条_認可を受けた日» «認可» ≤ e ∧ e ≤ «第五十五条_実行すべき期間の末日» w «認可»)
+      w.«第五十五条_認可を受けた日» «認可» ≤ e ∧ e ≤ «末日»)
 
 instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可») (asOf : Date) :
     Decidable («第五十五条_六月以内に認可を受けた事項を実行しなかつた» w x asOf) := by
   unfold «第五十五条_六月以内に認可を受けた事項を実行しなかつた»; infer_instance
 
 /-- 第一項ただし書: やむを得ない理由（判断を要する事項）。 -/
-@[provision "55/1", term "やむを得ない理由" context "認可の失効" en "unavoidable reason (lapse of authorization)"
-    status "open"]
+@[provision "55/1", term "やむを得ない理由がある" en "there is an unavoidable reason" status "open"]
 def «第五十五条_やむを得ない理由がある» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») : Prop :=
   w.«第五十五条_実行しないことについてやむを得ない理由がある» «認可» = true
 
@@ -172,11 +167,11 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 
 /-- 第一項ただし書: やむを得ない理由がある場合において、あらかじめ（実行すべき期間の末日までに）内閣総理
 大臣の承認を受けた。 -/
-@[provision "55/1", term "あらかじめ内閣総理大臣の承認を受けた" en "has obtained the Prime Minister's approval in advance"]
+@[provision "55/1", term "やむを得ない理由がある場合において、あらかじめ内閣総理大臣の承認を受けた" en "where there is an unavoidable reason, has obtained the Prime Minister's approval in advance"]
 def «第五十五条第一項ただし書の承認を受けた» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») : Prop :=
   «第五十五条_やむを得ない理由がある» w «認可» ∧
   ∃ a ∈ (w.«第五十五条第一項ただし書の承認を受けた日» «認可»).toList,
-    (Deadline.inAdvanceOf («第五十五条_実行すべき期間の末日» w «認可»)).metBy a false = true
+    (Deadline.inAdvanceOf (Period.lastDay (w.«第五十五条_認可を受けた日» «認可») «第五十五条_認可を受けた事項を実行すべき期間»)).metBy a false = true
 
 instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可») :
     Decidable («第五十五条第一項ただし書の承認を受けた» w x) := by
@@ -185,7 +180,7 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 /-- 第一項: 銀行、銀行主要株主又は銀行持株会社がこの法律の規定による認可を受けた日から六月以内に当該認可を
 受けた事項を実行しなかつたときは、当該認可は、効力を失う。ただし、やむを得ない理由がある場合において、
 あらかじめ内閣総理大臣の承認を受けたときは、この限りでない。 -/
-@[provision "55/1", term "当該認可は、効力を失う" context "第五十五条第一項" en "the authorization lapses for failure to implement it"]
+@[provision "55/1", term "銀行、銀行主要株主（第五十二条の九第一項の認可のうち設立に係るものを受けた者を含む。）又は銀行持株会社（第五十二条の十七第一項の認可を受けた者を含む。）がこの法律の規定による認可を受けた日から六月以内に当該認可を受けた事項を実行しなかつたときは、当該認可は、効力を失う。ただし、やむを得ない理由がある場合において、あらかじめ内閣総理大臣の承認を受けたときは、この限りでない" en "where a bank, a bank's major shareholder or a bank holding company has not implemented the authorized matter within six months from the day of receiving an authorization under this Act, the authorization lapses; this does not apply where there is an unavoidable reason and the Prime Minister's approval has been obtained in advance"]
 def «第五十五条第一項_認可が効力を失う» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») (asOf : Date) :
     Prop :=
   unless'
@@ -201,7 +196,7 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 
 /-- 第二項: 当該主要株主認可に係る銀行主要株主が、判断の日 asOf までに銀行の主要株主基準値以上の数の議決権の
 保有者でなくなつた（第五十二条の九の取引等の事実）。 -/
-@[provision "55/2"]
+@[provision "55/2", term "当該主要株主認可に係る銀行主要株主が銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "the bank's major shareholder concerned has ceased to hold voting rights at or above the major shareholder threshold"]
 def «第五十五条第二項_保有者でなくなつた» (w : «第五十五条の事実») («取引等» : Ref «主要株主となる取引等»)
     (asOf : Date) : Prop :=
   ∃ d ∈ (w.«主要株主基準値以上の議決権の保有者でなくなつた日» «取引等»).toList, d ≤ asOf
@@ -212,7 +207,7 @@ instance (w : «第五十五条の事実») (t : Ref «主要株主となる取�
 
 /-- 第二項: 当該主要株主認可に係る銀行を子会社とすることについて、判断の日 asOf までに第五十二条の十七第一項
 若しくは第三項ただし書又は第五十二条の二十三第三項若しくは第四項ただし書の認可を受けた。 -/
-@[provision "55/2"]
+@[provision "55/2", term "当該主要株主認可に係る銀行を子会社とすることについて第五十二条の十七第一項若しくは第三項ただし書若しくは第五十二条の二十三第三項若しくは第四項ただし書の認可を受けた" en "has received an authorization under Article 52-17(1) or the proviso to (3) or Article 52-23(3) or the proviso to (4) for making the bank concerned a subsidiary"]
 def «第五十五条第二項_銀行を子会社とすることについて認可を受けた» (w : «第五十五条の事実»)
     («認可» : Ref «第五十五条の認可») (asOf : Date) : Prop :=
   ∃ d ∈ (w.«第五十五条_主要株主認可に係る銀行を子会社とすることについての認可を受けた日» «認可»).toList,
@@ -226,11 +221,11 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 銀行主要株主が銀行の主要株主基準値以上の数の議決権の保有者でなくなつたとき又は当該主要株主認可に係る銀行を
 子会社とすることについて第五十二条の十七第一項若しくは第三項ただし書若しくは第五十二条の二十三第三項若しくは
 第四項ただし書の認可を受けたときは、当該主要株主認可は、効力を失う。 -/
-@[provision "55/2", term "主要株主認可" en "major shareholder authorization"]
+@[provision "55/2", term "前項に規定するもののほか、第五十二条の九第一項又は第二項ただし書の認可（以下この項において「主要株主認可」という。）については、当該主要株主認可に係る銀行主要株主が銀行の主要株主基準値以上の数の議決権の保有者でなくなつたとき又は当該主要株主認可に係る銀行を子会社とすることについて第五十二条の十七第一項若しくは第三項ただし書若しくは第五十二条の二十三第三項若しくは第四項ただし書の認可を受けたときは、当該主要株主認可は、効力を失う" en "in addition to the preceding paragraph, a major shareholder authorization lapses when the bank's major shareholder ceases to hold voting rights at or above the threshold or an authorization is received for making the bank a subsidiary"]
 def «第五十五条第二項_主要株主認可が効力を失う» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可»)
     (asOf : Date) : Prop :=
   match w.«第五十五条_認可の根拠となつた規定» «認可» with
-  | .«主要株主認可» t =>
+  | some (.«主要株主認可» t) =>
     «第五十五条第二項_保有者でなくなつた» w t asOf ∨
     «第五十五条第二項_銀行を子会社とすることについて認可を受けた» w «認可» asOf
   | _ => False
@@ -244,11 +239,11 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 
 /-- 第三項: 第五十二条の十七第一項又は第三項ただし書の認可については、当該認可に係る銀行持株会社が判断の日
 asOf までに銀行を子会社とする持株会社でなくなつたとき（同条の取引等の事実）は、当該認可は、効力を失う。 -/
-@[provision "55/3", term "当該認可は、効力を失う" context "第五十五条第三項" en "the bank holding company authorization lapses"]
+@[provision "55/3", term "第一項に規定するもののほか、第五十二条の十七第一項又は第三項ただし書の認可については、当該認可に係る銀行持株会社が銀行を子会社とする持株会社でなくなつたときは、当該認可は、効力を失う" en "in addition to paragraph (1), an authorization under Article 52-17(1) or the proviso to (3) lapses when the bank holding company concerned ceases to be a holding company having a bank as its subsidiary"]
 def «第五十五条第三項_認可が効力を失う» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») (asOf : Date) :
     Prop :=
   match w.«第五十五条_認可の根拠となつた規定» «認可» with
-  | .«第五十二条の十七の認可» t =>
+  | some (.«第五十二条の十七の認可» t) =>
     ∃ d ∈ (w.«銀行を子会社とする持株会社でなくなつた日» t).toList, d ≤ asOf
   | _ => False
 
@@ -260,7 +255,7 @@ instance (w : «第五十五条の事実») (x : Ref «第五十五条の認可�
 /-! ## 認可の失効 -/
 
 /-- 第一項〜第三項: 判断の日 asOf において、当該認可が効力を失つている。 -/
-@[provision "55/1", term "当該認可は、効力を失う" context "第五十五条" en "the authorization has lapsed"]
+@[provision "55/1", term "当該認可は、効力を失う" en "the authorization lapses"]
 def «第五十五条_認可が効力を失つている» (w : «第五十五条の事実») («認可» : Ref «第五十五条の認可») (asOf : Date) :
     Prop :=
   «第五十五条第一項_認可が効力を失う» w «認可» asOf ∨

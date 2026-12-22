@@ -32,7 +32,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第三十四条の六十三の三十三 -/
 
 /-- 第一号: 準用金融商品取引法第三十四条の二第十一項の規定による承諾をする日（第四号及び第五号において「承諾日」という。）。 -/
-@[provision "34_63_33/1/1", term "承諾日" context "電子決済等取扱業者による復帰申出の承諾" en "date of acceptance (electronic payment handling service provider)"]
+@[provision "34_63_33/1/1", term "準用金融商品取引法第三十四条の二第十一項の規定による承諾をする日（第四号及び第五号において「承諾日」という。）" en "the date of acceptance under Article 34-2(11) of the FIEA as applied (hereinafter \"date of acceptance\" in items 4 and 5)"]
 def «第三十四条の六十三の三十三第一項第一号の事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第一号の事項» w «書面»
@@ -43,7 +43,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
   unfold «第三十四条の六十三の三十三第一項第一号の事項»; infer_instance
 
 /-- 第二号: 対象契約が特定預金等契約である旨。 -/
-@[provision "34_63_33/1/2"]
+@[provision "34_63_33/1/2", term "対象契約が特定預金等契約である旨" en "that the covered contract is a specified deposit, etc. contract"]
 def «第三十四条の六十三の三十三第一項第二号の事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第二号の事項» w «書面»
@@ -55,7 +55,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
 
 /-- 第三号イ: 準用金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約に関して復帰申出者が当該各号に定める者である
 場合（同条ただし書に規定する場合を除く。）には適用されない旨。 -/
-@[provision "34_63_33/1/3/1"]
+@[provision "34_63_33/1/3/1", term "準用金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約に関して復帰申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には適用されない旨" en "that the provisions of the items of Article 45 (excluding items 3 and 4) of the FIEA as applied do not apply where the requester is a person specified in those items with regard to the covered contract (excluding cases under the proviso)"]
 def «第三十四条の六十三の三十三第一項第三号イの事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第三号イの事項» w «書面»
@@ -67,7 +67,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
 
 /-- 第三号ロ: 対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当ではない者が
 特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨。 -/
-@[provision "34_63_33/1/3/2"]
+@[provision "34_63_33/1/3/2", term "対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当ではない者が特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨" en "that where a person for whom treatment as a professional investor is not appropriate in light of knowledge, experience and financial situation is so treated, that person's protection may be lacking"]
 def «第三十四条の六十三の三十三第一項第三号ロの事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の二の九の二第一項第三号ロの事項» w «書面»
@@ -78,7 +78,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
   unfold «第三十四条の六十三の三十三第一項第三号ロの事項»; infer_instance
 
 /-- 第三号: 復帰申出者（準用金融商品取引法第三十四条の二第十一項に規定する復帰申出者）が次に掲げる事項（イ及びロ）を理解している旨。 -/
-@[provision "34_63_33/1/3"]
+@[provision "34_63_33/1/3", term "復帰申出者（準用金融商品取引法第三十四条の二第十一項に規定する復帰申出者をいう。以下この条において同じ。）が次に掲げる事項を理解している旨" en "that the requester (as defined in Article 34-2(11) of the FIEA as applied) understands the following matters"]
 def «第三十四条の六十三の三十三第一項第三号の事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の六十三の三十三第一項第三号イの事項» w «書面» ∧ «第三十四条の六十三の三十三第一項第三号ロの事項» w «書面»
@@ -89,7 +89,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
   unfold «第三十四条の六十三の三十三第一項第三号の事項»; infer_instance
 
 /-- 第四号: 承諾日以後に対象契約の締結の勧誘又は締結をする場合において、復帰申出者を再び特定投資家として取り扱う旨。 -/
-@[provision "34_63_33/1/4"]
+@[provision "34_63_33/1/4", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、復帰申出者を再び特定投資家として取り扱う旨" en "that the requester will again be treated as a professional investor when soliciting or concluding covered contracts on or after the date of acceptance"]
 def «第三十四条の六十三の三十三第一項第四号の事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の六十三の三十三第一項第一号の事項» w «書面» ∧ «第三十四条の二の九の二第一項第四号の事項» w «書面»
@@ -100,7 +100,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
   unfold «第三十四条の六十三の三十三第一項第四号の事項»; infer_instance
 
 /-- 第五号: 復帰申出者は、承諾日以後いつでも、準用金融商品取引法第三十四条の二第一項の規定による申出ができる旨。 -/
-@[provision "34_63_33/1/5"]
+@[provision "34_63_33/1/5", term "復帰申出者は、承諾日以後いつでも、準用金融商品取引法第三十四条の二第一項の規定による申出ができる旨" en "that the requester may at any time on or after the date of acceptance make the request under Article 34-2(1) of the FIEA as applied"]
 def «第三十四条の六十三の三十三第一項第五号の事項» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の六十三の三十三第一項第一号の事項» w «書面» ∧ «第三十四条の二の九の二第一項第五号の事項» w «書面»
@@ -112,8 +112,7 @@ instance (w : «第三十四条の二の九の二_書面の記載の事実»)
 
 /-- 第一項: 準用金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項は、次に掲げる事項（第一号〜
 第五号）とする。書面にその全部の記載がある。 -/
-@[provision "34_63_33/1",
-  term "内閣府令で定める事項" context "第三十四条の六十三の三十三" en "matters to be stated in the document for consent of a person requesting to revert (electronic payment handling service provider)", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»]
+@[provision "34_63_33/1", term "準用金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 34-2(11) of the FIEA as applied are the following", defines «銀行法».«第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»]
 def «第三十四条の六十三の三十三_内閣府令で定める事項を記載している» (w : «第三十四条の二の九の二_書面の記載の事実»)
     («書面» : Ref «第三十四条の二の九の二_復帰申出者が同意を行う書面») : Prop :=
   «第三十四条の六十三の三十三第一項第一号の事項» w «書面» ∧ «第三十四条の六十三の三十三第一項第二号の事項» w «書面» ∧

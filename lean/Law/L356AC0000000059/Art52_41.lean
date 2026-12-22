@@ -32,7 +32,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: ある者がその名義を他人に使用させて営業を営ませる一の場合。 -/
-@[provision "52_41/1", entity]
+@[provision "52_41/1", term "自己の名義をもつて" en "a case of letting another use one's name", entity]
 structure «第五十二条の四十一の名義の使用» where
   deriving Repr, DecidableEq
 
@@ -47,13 +47,15 @@ structure «第五十二条の四十一の事実» extends «銀行代理業の�
   （すべてを挙げる。銀行代理業に当たるかは第二条第十四項による。）。 -/
   «第五十二条の四十一_名義をもつて営業として行う代理又は媒介» :
     Ref «第五十二条の四十一の名義の使用» → List (Ref «銀行代理行為»)
+attribute [provision "52_41/1", term "自己の名義をもつて" en "cases of letting another use one's own name"] «銀行法».«第五十二条の四十一の事実».«第五十二条の四十一_名義の使用»
 attribute [provision "52_41/1", term "他人" en "other person"] «銀行法».«第五十二条の四十一の事実».«第五十二条の四十一_名義を使用して営業を営む者»
+attribute [provision "52_41/1", term "銀行代理業を営ませ" en "acts done in the business conducted under the name"] «銀行法».«第五十二条の四十一の事実».«第五十二条の四十一_名義をもつて営業として行う代理又は媒介»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 当該名義をもつて営む営業が銀行代理業（第二条第十四項: 銀行のために同項各号に掲げる行為のいずれかを
 行う営業）に当たる。 -/
-@[provision "52_41/1"]
+@[provision "52_41/1", term "銀行代理業を営ませ" en "having bank agency services conducted"]
 def «第五十二条の四十一_名義をもつて営む営業が銀行代理業» (w : «第五十二条の四十一の事実»)
     (u : Ref «第五十二条の四十一の名義の使用») : Prop :=
   ∃ a ∈ w.«第五十二条の四十一_名義をもつて営業として行う代理又は媒介» u,
@@ -65,7 +67,7 @@ instance (w : «第五十二条の四十一の事実») (u : Ref «第五十二�
 
 /-- 第一項: 自己の名義をもつて他人に銀行代理業を営ませること。名義を使用する者がその者自身でなく
 （他人であり）、その者が当該名義をもつて営む営業が銀行代理業に当たる。 -/
-@[provision "52_41/1", term "自己の名義をもつて他人に銀行代理業を営ませること" paraphrase "自己の名義をもつて、他人に銀行代理業を営ませてはならない" en "letting another person conduct bank agency services under one's own name"]
+@[provision "52_41/1", term "自己の名義をもつて、他人に銀行代理業を営ませ" en "letting another person conduct bank agency services under one's own name"]
 def «第五十二条の四十一_自己の名義をもつて他人に銀行代理業を営ませる» (w : «第五十二条の四十一の事実»)
     («名義を使用させる者» : Ref «民法».«人») : Prop :=
   ∃ u ∈ w.«第五十二条の四十一_名義の使用» «名義を使用させる者»,
@@ -78,7 +80,7 @@ instance (w : «第五十二条の四十一の事実») (p : Ref «民法».«�
 
 /-- 第一項: 銀行代理業者は、自己の名義をもつて、他人に銀行代理業を営ませてはならない。
 銀行代理業者が自己の名義をもつて他人に銀行代理業を営ませている（禁止に違反する）。 -/
-@[provision "52_41/1", term "銀行代理業者の名義貸しの禁止" paraphrase "銀行代理業者は、自己の名義をもつて、他人に銀行代理業を営ませてはならない" en "prohibition on a bank agent lending its name"]
+@[provision "52_41/1", term "銀行代理業者は、自己の名義をもつて、他人に銀行代理業を営ませてはならない" en "a bank agent shall not let another person conduct bank agency services under its own name"]
 def «第五十二条の四十一第一項に違反する» (w : «第五十二条の四十一の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧

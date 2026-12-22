@@ -56,16 +56,15 @@ structure «第三十三条の事実» extends «第三十三条の二».«第�
   «第三十三条_登録をした旨を通知した日» : Ref «登録の申請» → Option Date
   /-- 第二項: 通知が遅滞なくされたか（判断を要する事項）。 -/
   «第三十三条_登録をした旨を遅滞なく通知した» : Ref «登録の申請» → Bool
-attribute [provision "33/1", term "前条第一項各号に掲げる事項を包括信用購入あつせん業者登録簿に登録した" actor "経済産業大臣" paraphrase "前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録しなければならない" en "has entered the matters listed in the items of paragraph 1 of the preceding Article in the register"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_前条第一項各号に掲げる事項を登録簿に登録した»
-attribute [provision "33/1", term "登録年月日を包括信用購入あつせん業者登録簿に登録した" actor "経済産業大臣" paraphrase "登録年月日を包括信用購入あつせん業者登録簿に登録しなければならない" en "has entered the date of registration in the register"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録年月日を登録簿に登録した»
-attribute [provision "33/2", term "登録をした旨を通知した日" actor "経済産業大臣" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "date of notifying the applicant of the registration"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録をした旨を通知した日»
-attribute [provision "33/2", term "遅滞なく、その旨を当該登録の申請をした者に通知した" actor "経済産業大臣" paraphrase "遅滞なく、その旨を当該登録の申請をした者に通知しなければならない" en "has notified the applicant of the registration without delay"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録をした旨を遅滞なく通知した»
+attribute [provision "33/1", term "前条第一項各号に掲げる事項" actor "経済産業大臣" en "the matters listed in the items of paragraph 1 of the preceding Article"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_前条第一項各号に掲げる事項を登録簿に登録した»
+attribute [provision "33/1", term "登録年月日" actor "経済産業大臣" en "date of registration"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録年月日を登録簿に登録した»
+attribute [provision "33/2", term "その旨を当該登録の申請をした者に通知" actor "経済産業大臣" en "notifying the applicant for the registration to that effect"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録をした旨を通知した日»
+attribute [provision "33/2", term "遅滞なく" actor "経済産業大臣" en "without delay"] «割賦販売法».«第三十三条».«第三十三条の事実».«第三十三条_登録をした旨を遅滞なく通知した»
 
 /-! ## 権限 -/
 
 /-- 第二項: 登録をした旨を当該登録の申請をした者に通知する経済産業大臣の権限。 -/
-@[provision "33/2", term "通知をする権限" context "包括信用購入あつせん業者の登録"
-    paraphrase "その旨を当該登録の申請をした者に通知しなければならない"
+@[provision "33/2", term "通知"
     en "authority to give notice of registration (comprehensive credit purchase intermediary)"]
 def «第三十三条第二項の通知の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十三条第二項の通知"
 
@@ -73,7 +72,8 @@ def «第三十三条第二項の通知の権限» : Ref «第四十八条の権
 
 /-- 第一項: 前条第一項の規定による登録の申請があつた（第三十一条の登録を受けようとする者が、前条第一項各号の
 事項を記載した申請書を経済産業大臣に提出した。）。 -/
-@[provision "33/1"]
+@[provision "33/1", term "前条第一項の規定による登録の申請があつた"
+    en "there has been an application for registration under paragraph 1 of the preceding Article"]
 def «前条第一項の規定による登録の申請があつた» (w : «第三十三条の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «登録の申請») : Prop :=
   «第三十三条の二».«第三十二条第一項の申請書を提出した者» w.«to第三十三条の二の事実» «申請者» «登録の申請» ∧
@@ -87,7 +87,8 @@ instance (w : «第三十三条の事実») (p : Ref «民法».«人») (a : Re
 拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録
 しなければならない（判断の日について）。期限の定めはなく、特定の者に対して負うものではない。第三十一条の登録の権限を
 第四十八条により行使する行政機関が負う。 -/
-@[provision "33/1", term "包括信用購入あつせん業者登録簿への登録" paraphrase "包括信用購入あつせん業者登録簿に登録しなければならない" en "entry in the register of comprehensive credit purchase intermediaries"]
+@[provision "33/1", term "経済産業大臣は、前条第一項の規定による登録の申請があつたときは、次条第一項の規定により登録を拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録しなければならない"
+    en "where an application for registration under paragraph 1 of the preceding Article has been filed, the Minister of Economy, Trade and Industry shall, except where refusing registration under paragraph 1 of the following Article, enter the matters listed in the items of paragraph 1 of the preceding Article and the date of registration in the register of comprehensive credit purchase intermediaries"]
 def «第一項の義務» («基準日» : Date)
     («包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額» : Nat)
     (w : «第三十三条の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
@@ -101,26 +102,18 @@ def «第一項の義務» («基準日» : Date)
            deadline := .continuing }
   else none
 
-/-- 第一項: 登録をした（その申請に対する処分があり、それが登録であつて、前条第一項各号に掲げる事項及び登録年月日を
-登録簿に登録した。）。 -/
-@[provision "33/1"]
-def «登録簿に登録した» (w : «第三十三条の事実») («登録の申請» : Ref «登録の申請») : Prop :=
-  (w.«第三十三条の二_処分があつた日» «登録の申請»).isSome = true ∧
-  w.«第三十三条の二_処分の別» «登録の申請» = .«登録» ∧
-  w.«第三十三条_前条第一項各号に掲げる事項を登録簿に登録した» «登録の申請» = true ∧
-  w.«第三十三条_登録年月日を登録簿に登録した» «登録の申請» = true
-
-instance (w : «第三十三条の事実») (a : Ref «登録の申請») : Decidable («登録簿に登録した» w a) := by
-  unfold «登録簿に登録した»; infer_instance
-
-/-- 第一項の義務を満たす: 義務が生じていれば、登録簿に登録した。 -/
+/-- 第一項の義務を満たす: 義務が生じていれば、登録をした（その申請に対する処分があり、それが登録であつて、
+前条第一項各号に掲げる事項及び登録年月日を包括信用購入あつせん業者登録簿に登録した。）。 -/
 @[provision "33/1"]
 def «第一項の義務を満たす» («基準日» : Date)
     («包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額» : Nat)
     (w : «第三十三条の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») : Prop :=
   ∀ _d ∈ («第一項の義務» «基準日» «包括信用購入あつせん業者の登録の基準として政令で定める資本金又は出資の額»
       w «申請者» «登録の申請»).toList,
-    «登録簿に登録した» w «登録の申請»
+    ((w.«第三十三条の二_処分があつた日» «登録の申請»).isSome = true ∧
+      w.«第三十三条の二_処分の別» «登録の申請» = .«登録» ∧
+      w.«第三十三条_前条第一項各号に掲げる事項を登録簿に登録した» «登録の申請» = true ∧
+      w.«第三十三条_登録年月日を登録簿に登録した» «登録の申請» = true)
 
 instance («基準日» : Date) (n : Nat) (w : «第三十三条の事実») (p : Ref «民法».«人») (a : Ref «登録の申請») :
     Decidable («第一項の義務を満たす» «基準日» n w p a) := by
@@ -129,7 +122,7 @@ instance («基準日» : Date) (n : Nat) (w : «第三十三条の事実») (p 
 /-! ## 第二項 -/
 
 /-- 第二項: 第三十一条の登録をした日（その申請に対する処分が登録であるときの、処分があつた日。第一項の登録年月日）。 -/
-@[provision "33/2"]
+@[provision "33/2", term "第三十一条の登録をした" en "made the registration under Article 31"]
 def «第三十一条の登録をした日» (w : «第三十三条の事実») («登録の申請» : Ref «登録の申請») : Option Date :=
   match w.«第三十三条の二_処分の別» «登録の申請» with
   | .«登録» => w.«第三十三条の二_処分があつた日» «登録の申請»
@@ -137,7 +130,8 @@ def «第三十一条の登録をした日» (w : «第三十三条の事実») 
 
 /-- 第二項: 経済産業大臣は、第三十一条の登録をしたときは、遅滞なく、その旨を当該登録の申請をした者に通知
 しなければならない（登録の申請をした者に対して負う。通知の権限を第四十八条により行使する行政機関が負う。）。 -/
-@[provision "33/2", term "包括信用購入あつせん業者の登録の通知" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "notice of registration of comprehensive credit purchase intermediary"]
+@[provision "33/2", term "経済産業大臣は、第三十一条の登録をしたときは、遅滞なく、その旨を当該登録の申請をした者に通知しなければならない"
+    en "where the Minister of Economy, Trade and Industry has made the registration under Article 31, the Minister shall notify the applicant for the registration to that effect without delay"]
 def «第二項の義務» (w : «第三十三条の事実») («申請者» : Ref «民法».«人») («登録の申請» : Ref «登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十三条の二».«第三十二条第一項の申請書を提出した者» w.«to第三十三条の二の事実» «申請者» «登録の申請» ∧

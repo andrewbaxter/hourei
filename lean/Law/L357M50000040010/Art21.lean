@@ -29,7 +29,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第二十一条: 法第二十四条第二項に規定する内閣府令で定めるもの（銀行がその経営を支配している法人）は、
 当該銀行の子法人等（令第四条の二第二項に規定する子法人等。当該銀行の子会社を除く。）とする。
 「法人」は「当該銀行」がその経営を支配している法人として内閣府令で定めるものである。 -/
-@[provision "21/1", term "銀行がその経営を支配している法人" paraphrase "法第二十四条第二項に規定する内閣府令で定めるもの" en "corporation whose management is controlled by the bank"]
+@[provision "21/1", term "法第二十四条第二項に規定する内閣府令で定めるものは、当該銀行の子法人等（当該銀行の子会社を除く。）とする" en "what is specified by Cabinet Office Order under Article 24(2) of the Act is a subsidiary corporation, etc. of the bank (excluding its subsidiaries)"]
 def «第二十一条_銀行がその経営を支配している法人» (w : «銀行法施行令».«特定関係者の判断の事実»)
     («当該銀行» «法人» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧

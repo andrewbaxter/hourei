@@ -40,12 +40,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 所属銀行が銀行代理業者に銀行代理業を委託した一件。 -/
-@[provision "52_36/2", entity]
+@[provision "52_36/2", term "所属銀行の委託" en "entrustment by the principal bank", entity]
 structure «第五十二条の三十六の所属銀行の委託» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の三十六の判断に必要な、銀行代理業の委託・再委託と許諾に関する事実。 -/
-@[provision "52_36/2", situation]
+@[provision "52_36", situation]
 structure «第五十二条の三十六の事実» extends «第五十二条の五十八の事実» where
   /-- 第二項: その者が当事者である（委託をし、又は委託を受けた）銀行代理業の委託（すべてを挙げる。）。 -/
   «当事者である所属銀行の委託» : Ref «民法».«人» → List (Ref «第五十二条の三十六の所属銀行の委託»)
@@ -59,16 +59,17 @@ structure «第五十二条の三十六の事実» extends «第五十二条の�
   «銀行代理業の再委託をした日» : Ref «銀行代理業の再委託» → Date
   /-- 第三項: 当該再委託について所属銀行の許諾を得た日。得ていなければ none。 -/
   «再委託について所属銀行の許諾を得た日» : Ref «銀行代理業の再委託» → Option Date
+attribute [provision "52_36/2", term "所属銀行の委託を受け" en "is entrusted by the principal bank (the entrustments the person is party to)"] «銀行法».«第五十二条の三十六の事実».«当事者である所属銀行の委託»
 attribute [provision "52_36/2", term "所属銀行" en "principal bank that entrusted the bank agency services"] «銀行法».«第五十二条の三十六の事実».«銀行代理業を委託した銀行»
 attribute [provision "52_36/2", term "所属銀行の委託を受けた銀行代理業者" en "bank agent entrusted by the principal bank"] «銀行法».«第五十二条の三十六の事実».«銀行代理業の委託を受けた者»
 attribute [provision "52_36/3", term "所属銀行" en "principal bank"] «銀行法».«第五十二条の三十六の事実».«再委託に係る所属銀行»
-attribute [provision "52_36/3", term "銀行代理業の再委託をした日" paraphrase "銀行代理業の再委託" en "date of the re-entrustment of bank agency services"] «銀行法».«第五十二条の三十六の事実».«銀行代理業の再委託をした日»
-attribute [provision "52_36/3", term "所属銀行の許諾を得た日" paraphrase "所属銀行の許諾を得た" en "date on which the principal bank's consent was obtained"] «銀行法».«第五十二条の三十六の事実».«再委託について所属銀行の許諾を得た日»
+attribute [provision "52_36/3", term "銀行代理業の再委託をし" en "re-entrusts bank agency services (date)"] «銀行法».«第五十二条の三十六の事実».«銀行代理業の再委託をした日»
+attribute [provision "52_36/3", term "所属銀行の許諾を得" en "obtains the principal bank's consent (date)"] «銀行法».«第五十二条の三十六の事実».«再委託について所属銀行の許諾を得た日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行代理業の許可をする内閣総理大臣の権限。 -/
-@[provision "52_36/1", term "許可" context "銀行代理業" paraphrase "内閣総理大臣の許可"
+@[provision "52_36/1", term "許可"
     en "authority to grant permission for bank agency services"]
 def «第五十二条の三十六第一項の許可の権限» : Ref «権限» := named% "銀行法第五十二条の三十六第一項の許可"
 
@@ -83,7 +84,8 @@ instance (w : «銀行代理業の事実») (p : Ref «民法».«人») :
 
 /-- 第一項: 銀行代理業は、内閣総理大臣の許可を受けた者でなければ、営むことができない。その者は許可を
 受けずに銀行代理業を営む（第一項に違反する）。 -/
-@[provision "52_36/1", term "許可を受けずに銀行代理業を営む" paraphrase "内閣総理大臣の許可を受けた者でなければ、営むことができない" en "conducting bank agency services without permission"]
+@[provision "52_36/1", term "銀行代理業は、内閣総理大臣の許可を受けた者でなければ、営むことができない"
+    en "bank agency services may not be conducted except by a person who has obtained the permission of the Prime Minister"]
 def «第五十二条の三十六第一項_許可を受けずに銀行代理業を営む» (w : «銀行代理業の事実»)
     («営む者» : Ref «民法».«人») : Prop :=
   «銀行代理業» w «営む者» ∧ ¬ «第五十二条の三十六第一項の許可を受けた者» w «営む者»
@@ -95,7 +97,7 @@ instance (w : «銀行代理業の事実») (p : Ref «民法».«人») :
 /-! ## 第二項 -/
 
 /-- 第二項: 受託者が、所属銀行の委託を受けている。 -/
-@[provision "52_36/2"]
+@[provision "52_36/2", term "所属銀行の委託を受け" en "is entrusted by the principal bank"]
 def «第五十二条の三十六第二項_所属銀行の委託を受けている» (w : «第五十二条の三十六の事実»)
     («所属銀行» «受託者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«当事者である所属銀行の委託» «受託者»,
@@ -107,7 +109,8 @@ instance (w : «第五十二条の三十六の事実») (b p : Ref «民法».«
 
 /-- 第二項: 銀行代理業者が、所属銀行の委託を受けた銀行代理業者の再委託（その所属銀行のために行う銀行代理業の
 再委託）を受けている。 -/
-@[provision "52_36/2"]
+@[provision "52_36/2", term "所属銀行の委託を受けた銀行代理業者の再委託を受ける"
+    en "is re-entrusted by a bank agent entrusted by the principal bank"]
 def «第五十二条の三十六第二項_所属銀行の委託を受けた銀行代理業者の再委託を受けている»
     (w : «第五十二条の三十六の事実») («所属銀行» «銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ s ∈ w.«当事者である銀行代理業の再委託» «銀行代理業者»,
@@ -125,7 +128,8 @@ instance (w : «第五十二条の三十六の事実») (b p : Ref «民法».«
 受ける場合でなければ、銀行代理業を営んではならない。銀行代理業者が、その所属銀行のいずれか（その者が営業として
 行う代理又は媒介の本人である所属銀行）について、その委託も、その委託を受けた銀行代理業者の再委託も受けずに
 銀行代理業を営む（第二項に違反する）。 -/
-@[provision "52_36/2", term "委託又は再委託によらない銀行代理業" paraphrase "所属銀行の委託を受け、又は所属銀行の委託を受けた銀行代理業者の再委託を受ける場合でなければ、銀行代理業を営んではならない" en "bank agency services without entrustment or re-entrustment"]
+@[provision "52_36/2", term "銀行代理業者は、所属銀行の委託を受け、又は所属銀行の委託を受けた銀行代理業者の再委託を受ける場合でなければ、銀行代理業を営んではならない"
+    en "a bank agent must not conduct bank agency services except where entrusted by the principal bank or re-entrusted by a bank agent entrusted by the principal bank"]
 def «第五十二条の三十六第二項_委託又は再委託によらずに銀行代理業を営む»
     (w : «第五十二条の三十六の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -155,7 +159,8 @@ instance (w : «第五十二条の三十六の事実») (s : Ref «銀行代理�
 /-- 第三項: 銀行代理業者は、あらかじめ、所属銀行の許諾を得た場合でなければ、銀行代理業の再委託をしては
 ならない。銀行代理業者が、その所属銀行のために行う銀行代理業を、あらかじめその所属銀行の許諾を得ずに
 再委託した（第三項に違反する）。 -/
-@[provision "52_36/3", term "許諾を得ない銀行代理業の再委託" paraphrase "あらかじめ、所属銀行の許諾を得た場合でなければ、銀行代理業の再委託をしてはならない" en "re-entrustment of bank agency services without consent"]
+@[provision "52_36/3", term "銀行代理業者は、あらかじめ、所属銀行の許諾を得た場合でなければ、銀行代理業の再委託をしてはならない"
+    en "a bank agent must not re-entrust bank agency services unless it has obtained the principal bank's consent in advance"]
 def «第五十二条の三十六第三項_許諾を得ずに銀行代理業の再委託をする»
     (w : «第五十二条の三十六の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧

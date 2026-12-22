@@ -14,15 +14,15 @@ import Law.L336AC0000000159.Art48
 
 * 委託をする者・委託を受ける者は人（`Ref «民法».«人»`）である。第一項の委託は実体
   （`«第三十五条の三の四十二の委託»`）、第二項の更なる委託は実体（`«第三十五条の三の四十二の再委託»`）であり、
-  委託をした者・委託を受けた者・委託をする日・範囲・承認を受けた日、再委託の元の委託・再委託をした者・
-  再委託を受けた者・日・範囲・同意を得た日はその委託・再委託の事実とする（状況
+  委託をした者・委託を受けた者・委託をする日・一部であるか・承認を受けたか、再委託の元の委託・再委託をした者・
+  再委託を受けた者・日・一部であるか・同意を得たかはその委託・再委託の事実とする（状況
   `«第三十五条の三の四十二の事実»`。第三十条の二の `«指定信用情報機関の事実»` を拡張する。）。参照符号化の
   `«委託»`（機関の記録 `«信用情報機関»` を持つ）・`«再委託»`（元の委託の記録を持つ）の記録はなくなつた。
 * 指定信用情報機関であるかは、委託をした者について第三十条の二第三項の `«指定信用情報機関»`（委託をする日に
   判断）。
 * 第一項の承認は経済産業大臣の権限（`«第三十五条の三の四十二第一項の承認の権限»`、
   `named% "割賦販売法第三十五条の三の四十二第一項の承認"`）。
-* 委託する業務が特定信用情報提供等業務の一部であるかは、委託する範囲（`«委託の範囲»`: 全部か一部か）で問う。
+* 委託する業務が特定信用情報提供等業務の一部であるか（全部でないか）は、真偽値の事実で問う。
 
 読み方:
 * 「経済産業省令で定めるところにより」は委託（承認の申請を含む。）の方法の委任（`status "delegated"`）。
@@ -30,7 +30,7 @@ import Law.L336AC0000000159.Art48
 * 「他の者に委託」: 委託を受けた者は委託をした者と別の者であること（参照符号化は人の同一性を問えなかつた。）。
 * 第二項の「前項の規定による委託を受けた者は」: 再委託をした者が、元の委託（第一項の規定によるもの、すなわち
   承認を受けた適法な委託）を受けた者であること（参照符号化は再委託をする者を問わなかつたが、人の同一性により
-  判断する。）。「当該委託をした指定信用情報機関の同意」は元の委託をした者の同意であり、同意を得た日は再委託の
+  判断する。）。「当該委託をした指定信用情報機関の同意」は元の委託をした者の同意であり、同意を得たかは再委託の
   事実とする。
 * 第二項の「当該委託を受けた特定信用情報提供等業務の一部」: 再委託する範囲が受託した業務の一部であること。
 -/
@@ -43,39 +43,29 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-! ## 事実 -/
 
-/-- 委託する業務の範囲。 -/
-@[provision "35_3_42/1"]
-inductive «第三十五条の三の四十二».«委託の範囲» where
-  /-- 委託の対象となる業務の全部。 -/
-  | «全部»
-  /-- 委託の対象となる業務の一部。 -/
-  | «一部»
-  deriving Repr, DecidableEq
-
 /-- 第一項: 指定信用情報機関による特定信用情報提供等業務の他の者への委託（一の委託）。 -/
-@[provision "35_3_42/1", entity]
+@[provision "35_3_42/1", term "他の者に委託する" en "entrust to another person", entity]
 structure «第三十五条の三の四十二の委託» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 第一項の規定による委託を受けた者による更なる委託（一の再委託）。 -/
-@[provision "35_3_42/2", entity]
+@[provision "35_3_42/2", term "更に他の者に委託する" en "further entrust to another person", entity]
 structure «第三十五条の三の四十二の再委託» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の四十二の判断に必要な、特定信用情報提供等業務の委託・再委託に関する事実。 -/
-@[provision "35_3_42/1", situation]
+@[provision "35_3_42", situation]
 structure «第三十五条の三の四十二の事実» extends «指定信用情報機関の事実» where
-  /-- 第一項: 委託をした者。 -/
+  /-- 第一項: 委託をした者（指定信用情報機関であるかを問う者）。 -/
   «第三十五条の三の四十二_委託をした者» : Ref «第三十五条の三の四十二の委託» → Ref «民法».«人»
-  /-- 第一項: 委託を受けた者。 -/
+  /-- 第一項: 委託を受けた者（「他の者」）。 -/
   «第三十五条の三の四十二_委託を受けた者» : Ref «第三十五条の三の四十二の委託» → Ref «民法».«人»
   /-- 第一項: 委託をする日。 -/
   «第三十五条の三の四十二_委託をする日» : Ref «第三十五条の三の四十二の委託» → Date
-  /-- 第一項: 特定信用情報提供等業務のうち委託する範囲。 -/
-  «第三十五条の三の四十二_委託する範囲» : Ref «第三十五条の三の四十二の委託» →
-    «第三十五条の三の四十二».«委託の範囲»
-  /-- 第一項: 委託について経済産業大臣の承認を受けた日（受けていなければ none）。 -/
-  «第三十五条の三の四十二_委託の承認を受けた日» : Ref «第三十五条の三の四十二の委託» → Option Date
+  /-- 第一項: 委託するのが特定信用情報提供等業務の一部であるか（全部でないか）。 -/
+  «第三十五条の三の四十二_特定信用情報提供等業務の一部を委託する» : Ref «第三十五条の三の四十二の委託» → Bool
+  /-- 第一項: 委託について、委託をする日以前に経済産業大臣の承認を受けたか。 -/
+  «第三十五条の三の四十二_経済産業大臣の承認を受けた» : Ref «第三十五条の三の四十二の委託» → Bool
   /-- 第一項: 経済産業省令で定めるところにより委託をするか（委任事項）。 -/
   «第三十五条の三の四十二_経済産業省令で定めるところによる委託である» :
     Ref «第三十五条の三の四十二の委託» → Bool
@@ -83,30 +73,29 @@ structure «第三十五条の三の四十二の事実» extends «指定信用�
   «第三十五条の三の四十二_元の委託» : Ref «第三十五条の三の四十二の再委託» → Ref «第三十五条の三の四十二の委託»
   /-- 第二項: 更に委託をした者。 -/
   «第三十五条の三の四十二_再委託をした者» : Ref «第三十五条の三の四十二の再委託» → Ref «民法».«人»
-  /-- 第二項: 更に委託を受けた者。 -/
+  /-- 第二項: 更に委託を受けた者（「他の者」）。 -/
   «第三十五条の三の四十二_再委託を受けた者» : Ref «第三十五条の三の四十二の再委託» → Ref «民法».«人»
   /-- 第二項: 再委託をする日。 -/
   «第三十五条の三の四十二_再委託をする日» : Ref «第三十五条の三の四十二の再委託» → Date
-  /-- 第二項: 委託を受けた特定信用情報提供等業務のうち更に委託する範囲。 -/
-  «第三十五条の三の四十二_再委託する範囲» : Ref «第三十五条の三の四十二の再委託» →
-    «第三十五条の三の四十二».«委託の範囲»
-  /-- 第二項: 委託をした指定信用情報機関の同意を得た日（得ていなければ none）。 -/
-  «第三十五条の三の四十二_同意を得た日» : Ref «第三十五条の三の四十二の再委託» → Option Date
-attribute [provision "35_3_42/1", term "委託をした者" context "特定信用情報提供等業務の一部の委託" paraphrase "指定信用情報機関は" en "entrusting person"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託をした者»
-attribute [provision "35_3_42/1", term "委託を受けた者" context "特定信用情報提供等業務の一部の委託" paraphrase "他の者に委託する" en "person entrusted"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託を受けた者»
-attribute [provision "35_3_42/1", term "委託をする日" paraphrase "他の者に委託することができる" en "date of the entrustment"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託をする日»
-attribute [provision "35_3_42/1", term "特定信用情報提供等業務の一部" en "part of the business that is entrusted"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託する範囲»
-attribute [provision "35_3_42/1", term "経済産業大臣の承認を受けた日" actor "経済産業大臣" paraphrase "経済産業大臣の承認を受けて" en "date of the approval of the entrustment"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託の承認を受けた日»
-attribute [provision "35_3_42/2", term "前項の規定による委託" paraphrase "前項の規定による委託を受けた者" en "original entrustment under the preceding paragraph"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_元の委託»
-attribute [provision "35_3_42/2", term "更に委託をした者" paraphrase "前項の規定による委託を受けた者は" en "person re-entrusting"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託をした者»
-attribute [provision "35_3_42/2", term "更に委託を受けた者" paraphrase "更に他の者に委託する" en "person re-entrusted"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託を受けた者»
-attribute [provision "35_3_42/2", term "再委託をする日" paraphrase "更に他の者に委託する" en "date of the re-entrustment"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託をする日»
-attribute [provision "35_3_42/2", term "委託を受けた特定信用情報提供等業務の一部" en "part of the entrusted business that is re-entrusted"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託する範囲»
-attribute [provision "35_3_42/2", term "同意を得た日" actor "指定信用情報機関" paraphrase "当該委託をした指定信用情報機関の同意を得て" en "date the consent of the entrusting agency was obtained"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_同意を得た日»
+  /-- 第二項: 更に委託するのが委託を受けた特定信用情報提供等業務の一部であるか（全部でないか）。 -/
+  «第三十五条の三の四十二_受けた業務の一部を更に委託する» : Ref «第三十五条の三の四十二の再委託» → Bool
+  /-- 第二項: 再委託をする日以前に、当該委託をした指定信用情報機関の同意を得たか。 -/
+  «第三十五条の三の四十二_委託をした指定信用情報機関の同意を得た» : Ref «第三十五条の三の四十二の再委託» → Bool
+attribute [provision "35_3_42/1", term "指定信用情報機関" en "designated credit information agency (the entrusting person)"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託をした者»
+attribute [provision "35_3_42/1", term "他の者" en "another person (the person entrusted)"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託を受けた者»
+attribute [provision "35_3_42/1", term "委託する" en "entrust (date of the entrustment)"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託をする日»
+attribute [provision "35_3_42/1", term "特定信用情報提供等業務の一部" en "part of the specified credit information provision business"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_特定信用情報提供等業務の一部を委託する»
+attribute [provision "35_3_42/1", term "経済産業大臣の承認を受け" actor "経済産業大臣" en "receive the approval of the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_経済産業大臣の承認を受けた»
+attribute [provision "35_3_42/1", term "経済産業省令で定めるところにより" en "as provided by order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_経済産業省令で定めるところによる委託である»
+attribute [provision "35_3_42/2", term "前項の規定による委託" en "entrustment under the preceding paragraph"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_元の委託»
+attribute [provision "35_3_42/2", term "前項の規定による委託を受けた者" en "person entrusted under the preceding paragraph"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託をした者»
+attribute [provision "35_3_42/2", term "他の者" en "another person (the person further entrusted)"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託を受けた者»
+attribute [provision "35_3_42/2", term "委託する" en "entrust (date of the further entrustment)"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_再委託をする日»
+attribute [provision "35_3_42/2", term "当該委託を受けた特定信用情報提供等業務の一部" en "part of the specified credit information provision business so entrusted"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_受けた業務の一部を更に委託する»
+attribute [provision "35_3_42/2", term "当該委託をした指定信用情報機関の同意を得" actor "指定信用情報機関" en "obtain the consent of the designated credit information agency that made the entrustment"] «割賦販売法».«第三十五条の三の四十二の事実».«第三十五条の三の四十二_委託をした指定信用情報機関の同意を得た»
 
 /-- 第一項: 特定信用情報提供等業務の一部の委託を承認する権限（経済産業大臣の権限）。 -/
-@[provision "35_3_42/1", term "委託を承認する権限" context "特定信用情報提供等業務の一部の委託"
-    paraphrase "経済産業大臣の承認" en "authority to approve the entrustment of part of the specified credit information business"]
+@[provision "35_3_42/1", term "承認" actor "経済産業大臣" en "approval (of the entrustment)"]
 def «第三十五条の三の四十二第一項の承認の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の四十二第一項の承認"
 
@@ -114,39 +103,17 @@ namespace «第三十五条の三の四十二»
 
 /-! ## 第一項 -/
 
-/-- 第一項: 経済産業省令で定めるところにより（委託）。 -/
-@[provision "35_3_42/1", term "経済産業省令で定めるところにより" context "特定信用情報提供等業務の一部の委託"
-    en "as provided by ordinance (entrustment of part of the business)" status "delegated"]
-def «経済産業省令で定めるところによる委託» (w : «第三十五条の三の四十二の事実»)
-    («委託» : Ref «第三十五条の三の四十二の委託») : Prop :=
-  w.«第三十五条の三の四十二_経済産業省令で定めるところによる委託である» «委託» = true
-
-instance (w : «第三十五条の三の四十二の事実») (c : Ref «第三十五条の三の四十二の委託») :
-    Decidable («経済産業省令で定めるところによる委託» w c) := by
-  unfold «経済産業省令で定めるところによる委託»; infer_instance
-
-/-- 第一項: 委託をする日以前に経済産業大臣の承認を受けている。 -/
-@[provision "35_3_42/1"]
-def «経済産業大臣の承認を受けた» (w : «第三十五条の三の四十二の事実»)
-    («委託» : Ref «第三十五条の三の四十二の委託») : Prop :=
-  ∃ d ∈ (w.«第三十五条の三の四十二_委託の承認を受けた日» «委託»).toList,
-    d ≤ w.«第三十五条の三の四十二_委託をする日» «委託»
-
-instance (w : «第三十五条の三の四十二の事実») (c : Ref «第三十五条の三の四十二の委託») :
-    Decidable («経済産業大臣の承認を受けた» w c) := by
-  unfold «経済産業大臣の承認を受けた»; infer_instance
-
 /-- 第一項: 指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務の一部を、経済産業
 大臣の承認を受けて、他の者に委託することができる。 -/
-@[provision "35_3_42/1", term "経済産業大臣の承認を受けて、他の者に委託することができる" en "may entrust part of the business to another person with the approval of the Minister of Economy, Trade and Industry"]
+@[provision "35_3_42/1", term "指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務の一部を、経済産業大臣の承認を受けて、他の者に委託することができる" en "a designated credit information agency may, as provided by order of the Ministry of Economy, Trade and Industry, entrust part of the specified credit information provision business to another person with the approval of the Minister of Economy, Trade and Industry"]
 def «第一項の委託をすることができる» (w : «第三十五条の三の四十二の事実»)
     («委託» : Ref «第三十五条の三の四十二の委託») : Prop :=
   «指定信用情報機関» (w.«第三十五条の三の四十二_委託をする日» «委託») w.«to指定信用情報機関の事実»
     (w.«第三十五条の三の四十二_委託をした者» «委託») ∧
   w.«第三十五条の三の四十二_委託を受けた者» «委託» ≠ w.«第三十五条の三の四十二_委託をした者» «委託» ∧
-  w.«第三十五条の三の四十二_委託する範囲» «委託» = .«一部» ∧
-  «経済産業大臣の承認を受けた» w «委託» ∧
-  «経済産業省令で定めるところによる委託» w «委託»
+  w.«第三十五条の三の四十二_特定信用情報提供等業務の一部を委託する» «委託» = true ∧
+  w.«第三十五条の三の四十二_経済産業大臣の承認を受けた» «委託» = true ∧
+  w.«第三十五条の三の四十二_経済産業省令で定めるところによる委託である» «委託» = true
 
 instance (w : «第三十五条の三の四十二の事実») (c : Ref «第三十五条の三の四十二の委託») :
     Decidable («第一項の委託をすることができる» w c) := by
@@ -154,28 +121,17 @@ instance (w : «第三十五条の三の四十二の事実») (c : Ref «第三�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 再委託について、当該委託をした指定信用情報機関の同意を、再委託をする日以前に得ている。 -/
-@[provision "35_3_42/2"]
-def «委託をした指定信用情報機関の同意を得た» (w : «第三十五条の三の四十二の事実»)
-    («再委託» : Ref «第三十五条の三の四十二の再委託») : Prop :=
-  ∃ d ∈ (w.«第三十五条の三の四十二_同意を得た日» «再委託»).toList,
-    d ≤ w.«第三十五条の三の四十二_再委託をする日» «再委託»
-
-instance (w : «第三十五条の三の四十二の事実») (r : Ref «第三十五条の三の四十二の再委託») :
-    Decidable («委託をした指定信用情報機関の同意を得た» w r) := by
-  unfold «委託をした指定信用情報機関の同意を得た»; infer_instance
-
 /-- 第二項: 前項の規定による委託を受けた者は、当該委託を受けた特定信用情報提供等業務の一部を、当該委託をした
 指定信用情報機関の同意を得て、更に他の者に委託することができる。 -/
-@[provision "35_3_42/2", term "更に他の者に委託することができる" en "may further entrust part of the entrusted business to another person"]
+@[provision "35_3_42/2", term "前項の規定による委託を受けた者は、当該委託を受けた特定信用情報提供等業務の一部を、当該委託をした指定信用情報機関の同意を得て、更に他の者に委託することができる" en "a person entrusted under the preceding paragraph may, with the consent of the designated credit information agency that made the entrustment, further entrust part of the specified credit information provision business so entrusted to another person"]
 def «第二項の再委託をすることができる» (w : «第三十五条の三の四十二の事実»)
     («再委託» : Ref «第三十五条の三の四十二の再委託») : Prop :=
   «第一項の委託をすることができる» w (w.«第三十五条の三の四十二_元の委託» «再委託») ∧
   w.«第三十五条の三の四十二_再委託をした者» «再委託» =
     w.«第三十五条の三の四十二_委託を受けた者» (w.«第三十五条の三の四十二_元の委託» «再委託») ∧
   w.«第三十五条の三の四十二_再委託を受けた者» «再委託» ≠ w.«第三十五条の三の四十二_再委託をした者» «再委託» ∧
-  w.«第三十五条の三の四十二_再委託する範囲» «再委託» = .«一部» ∧
-  «委託をした指定信用情報機関の同意を得た» w «再委託»
+  w.«第三十五条の三の四十二_受けた業務の一部を更に委託する» «再委託» = true ∧
+  w.«第三十五条の三の四十二_委託をした指定信用情報機関の同意を得た» «再委託» = true
 
 instance (w : «第三十五条の三の四十二の事実») (r : Ref «第三十五条の三の四十二の再委託») :
     Decidable («第二項の再委託をすることができる» w r) := by

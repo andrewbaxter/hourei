@@ -48,7 +48,7 @@ namespace «第五十三条の三»
 /-- 第一項: 第三十五条の十九第三項の規定に違反して、その名称又は商号中に認定割賦販売協会会員であると誤認される
 おそれのある文字を用いた場合（当該違反行為をした者について罪が成立する。その名称又は商号の主が同項に違反し、
 その者がその文字を用いる行為をした。）。 -/
-@[provision "53_3/1", term "第五十三条の三の罪" paraphrase "三十万円以下の罰金に処する" en "offence under Article 53-3"]
+@[provision "53_3/1", term "第三十五条の十九第三項の規定に違反して、その名称又は商号中に認定割賦販売協会会員であると誤認されるおそれのある文字を用いた場合には、当該違反行為をした者" en "the person who committed the violation, where a name or trade name contains characters likely to be mistaken for a member of a certified installment sales association in violation of Article 35-19(3)"]
 def «第一項の罪» (w : «第五十三条の三の事実») («違反行為をした者» «名称又は商号を用いる者» : Ref «民法».«人») :
     Prop :=
   «第三十五条の十九».«第三項違反» w.«to第三十五条の十九の事実» «名称又は商号を用いる者» ∧
@@ -58,11 +58,11 @@ instance (w : «第五十三条の三の事実») (p q : Ref «民法».«人»)
   unfold «第一項の罪»; infer_instance
 
 /-- 第一項の法定刑: 三十万円以下の罰金に処する。両罰規定（第五十四条）もこれによる。 -/
-@[provision "53_3/1"]
+@[provision "53_3/1", term "三十万円以下の罰金" en "a fine of not more than 300,000 yen"]
 def «法定刑» : Sanction := .criminal none (some 300000) false
 
 /-- 第一項: 当該違反行為をした者は、三十万円以下の罰金に処する。その者について罪が成立しなければ none。 -/
-@[provision "53_3/1"]
+@[provision "53_3/1", term "第三十五条の十九第三項の規定に違反して、その名称又は商号中に認定割賦販売協会会員であると誤認されるおそれのある文字を用いた場合には、当該違反行為をした者は、三十万円以下の罰金に処する" en "where a name or trade name contains characters likely to be mistaken for a member of a certified installment sales association in violation of Article 35-19(3), the person who committed the violation shall be punished by a fine of not more than 300,000 yen"]
 def «第一項の刑» (w : «第五十三条の三の事実») («違反行為をした者» «名称又は商号を用いる者» : Ref «民法».«人») :
     Option Sanction :=
   if «第一項の罪» w «違反行為をした者» «名称又は商号を用いる者» then some «法定刑» else none

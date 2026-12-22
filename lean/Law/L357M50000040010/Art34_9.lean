@@ -42,7 +42,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 当該銀行主要株主 -/
 
 /-- 第一項: その者が当該銀行の銀行主要株主（法第二条第十項）である。 -/
-@[provision "34_9/1"]
+@[provision "34_9/1/1", term "当該銀行主要株主" en "the bank major shareholder concerned"]
 def «第三十四条の九_当該銀行主要株主» (w : «第一条の五の事実») («銀行主要株主» «当該銀行» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行主要株主» w.«to銀行主要株主の事実» «銀行主要株主» «当該銀行»
@@ -55,7 +55,8 @@ instance (w : «第一条の五の事実») (h b : Ref «民法».«人») :
 
 /-- 第一号: 当該銀行主要株主（連結基準対象会社（法第三条の二第一項第二号に規定する連結基準対象会社）である者に
 限る。）の子会社（第一条の五第二項第一号に規定する子会社）である会社。 -/
-@[provision "34_9/1/1"]
+@[provision "34_9/1/1", term "当該銀行主要株主（連結基準対象会社（法第三条の二第一項第二号に規定する連結基準対象会社をいう。第三号において同じ。）である者に限る。次号において同じ。）の子会社（第一条の五第二項第一号に規定する子会社をいう。）"
+    en "a subsidiary company (as prescribed in Article 1-5(2)(i)) of the bank major shareholder concerned (limited to one that is a consolidation standard target company as prescribed in Article 3-2(1)(ii) of the Act)"]
 def «第三十四条の九第一項第一号_子会社» (w : «第一条の五の事実») («銀行主要株主» «会社» : Ref «民法».«人») : Prop :=
   «第一条の五第一項_連結基準対象会社» w «銀行主要株主» ∧
     «第一条の五第二項第一号に掲げる会社等» w «銀行主要株主» «会社»
@@ -66,7 +67,8 @@ instance (w : «第一条の五の事実») (h c : Ref «民法».«人») :
 
 /-- 第二号: 当該銀行主要株主（連結基準対象会社である者に限る。）の関連会社（第一条の五第二項第三号に規定する関連
 会社）である会社。 -/
-@[provision "34_9/1/2"]
+@[provision "34_9/1/2", term "当該銀行主要株主の関連会社（第一条の五第二項第三号に規定する関連会社をいう。）"
+    en "an affiliated company (as prescribed in Article 1-5(2)(iii)) of the bank major shareholder concerned"]
 def «第三十四条の九第一項第二号_関連会社» (w : «第一条の五の事実») («銀行主要株主» «会社» : Ref «民法».«人») : Prop :=
   «第一条の五第一項_連結基準対象会社» w «銀行主要株主» ∧
     «第一条の五_財務諸表等規則第八条第五項の関連会社» w «銀行主要株主» «会社»
@@ -76,16 +78,23 @@ instance (w : «第一条の五の事実») (h c : Ref «民法».«人») :
   unfold «第三十四条の九第一項第二号_関連会社»; infer_instance
 
 /-- 第二項: 第一条の六第三項の規定は、前項第三号の場合において同号の銀行主要株主が保有する議決権について準用
-する。銀行主要株主が会社その他の法人について保有する議決権の数（振替法の規定により発行者に対抗することができない
-株式又は出資に係る議決権を含む。）。 -/
-@[provision "34_9/2", applies "1_6/3"]
+する。 -/
+@[provision "34_9/2", term "第一条の六第三項の規定は、前項第三号の場合において同号の銀行主要株主が保有する議決権について準用する"
+    en "Article 1-6(3) applies mutatis mutandis to the voting rights held by the bank major shareholder under item 3 of the preceding paragraph in the case of that item", entity]
+structure «第三十四条の九第二項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第二項（第一条の六第三項の準用）: 同号の銀行主要株主が会社その他の法人について保有する議決権の数（振替法の
+規定により発行者に対抗することができない株式又は出資に係る議決権を含む。）。 -/
+@[provision "34_9/2", term "同号の銀行主要株主が保有する議決権" en "voting rights held by the bank major shareholder under that item", applies "1_6/3"]
 def «第三十四条の九第二項_銀行主要株主が保有する議決権の数» (w : «第一条の五の事実»)
     («銀行主要株主» «会社» : Ref «民法».«人») : Nat :=
   «第一条の六_保有する議決権の数の合計» w.«to子会社の事実» [«銀行主要株主»] «会社»
 
 /-- 第三号: 当該銀行主要株主（連結基準対象会社以外の者に限る。）がその総株主等の議決権の百分の五十を超える議決権を
 保有する会社その他の法人。 -/
-@[provision "34_9/1/3"]
+@[provision "34_9/1/3", term "当該銀行主要株主（連結基準対象会社以外の者に限る。）がその総株主等の議決権の百分の五十を超える議決権を保有する会社その他の法人"
+    en "a company or other juridical person in which the bank major shareholder concerned (limited to one other than a consolidation standard target company) holds voting rights exceeding fifty percent of the voting rights of all shareholders, etc."]
 def «第三十四条の九第一項第三号_百分の五十を超える議決権を保有する法人» (w : «第一条の五の事実»)
     («銀行主要株主» «会社» : Ref «民法».«人») : Prop :=
   ¬ «第一条の五第一項_連結基準対象会社» w «銀行主要株主» ∧
@@ -101,7 +110,7 @@ instance (w : «第一条の五の事実») (h c : Ref «民法».«人») :
 
 /-- 第一項: 法第五十二条の十四第一項に規定する内閣府令で定める特殊の関係のある会社は、当該銀行の銀行主要株主に
 ついて、次に掲げる者とする（第一号〜第三号）。 -/
-@[provision "34_9/1", term "特殊の関係のある会社" en "company having a special relationship with a bank major shareholder", defines «銀行法».«第五十二条の十四_内閣府令で定める特殊の関係のある会社»]
+@[provision "34_9/1", term "法第五十二条の十四第一項に規定する内閣府令で定める特殊の関係のある会社は、次に掲げる者とする" en "the companies having a special relationship specified by Cabinet Office Ordinance under Article 52-14(1) of the Act are the following", defines «銀行法».«第五十二条の十四_内閣府令で定める特殊の関係のある会社»]
 def «第三十四条の九第一項_特殊の関係のある会社» (w : «第一条の五の事実»)
     («銀行主要株主» «当該銀行» «会社» : Ref «民法».«人») : Prop :=
   «第三十四条の九_当該銀行主要株主» w «銀行主要株主» «当該銀行» ∧

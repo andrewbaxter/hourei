@@ -38,7 +38,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第一項 不履行の事実の公表及び報告 -/
 
 /-- 第一項: 手続実施基本契約により一の加入銀行業関係業者が負担する一の義務。 -/
-@[provision "52_68/1", entity]
+@[provision "52_68/1", term "義務" en "an obligation", entity]
 structure «第五十二条の六十八の手続実施基本契約による義務» where
   deriving Repr, DecidableEq
 
@@ -52,10 +52,8 @@ structure «第五十二条の六十八第一項の事実» extends «指定紛�
     Ref «第五十二条の六十八の手続実施基本契約による義務» → Ref «締結される契約»
   /-- その義務の不履行が生じたか。 -/
   «手続実施基本契約により負担する義務の不履行が生じた» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Bool
-  /-- 機関が、当該不履行につき正当な理由がないと認めたか（判断）。 -/
-  «不履行につき正当な理由がないと認めた» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Bool
-  /-- 機関が正当な理由がないと認めた日。認めた場合に限つて問う。 -/
-  «不履行につき正当な理由がないと認めた日» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Date
+  /-- 機関が当該不履行につき正当な理由がないと認めた日（判断。認めていなければ none）。 -/
+  «不履行につき正当な理由がないと認めた日» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Option Date
   /-- 機関が当該業者の意見を聴いた日（聴いていなければ none）。 -/
   «不履行について業者の意見を聴いた日» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Option Date
   /-- 当該業者の商号及び当該不履行の事実を公表した日（公表していなければ none）。 -/
@@ -66,26 +64,25 @@ structure «第五十二条の六十八第一項の事実» extends «指定紛�
   «不履行について内閣総理大臣に報告した日» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Option Date
   /-- 報告が遅滞なく行われたか（判断）。 -/
   «不履行について遅滞なく内閣総理大臣に報告した» : Ref «第五十二条の六十八の手続実施基本契約による義務» → Bool
-attribute [provision "52_68/1", term "加入銀行業関係業者が負担する義務" paraphrase "手続実施基本契約により加入銀行業関係業者が負担する義務" en "person bearing the obligation"] «銀行法».«第五十二条の六十八第一項の事実».«第五十二条の六十八_義務を負担する者»
-attribute [provision "52_68/1", term "手続実施基本契約" paraphrase "手続実施基本契約により" en "basic procedure implementation contract under which the obligation is borne"] «銀行法».«第五十二条の六十八第一項の事実».«第五十二条の六十八_義務の根拠となる契約»
+attribute [provision "52_68/1", term "加入銀行業関係業者が負担する義務" en "person bearing the obligation"] «銀行法».«第五十二条の六十八第一項の事実».«第五十二条の六十八_義務を負担する者»
+attribute [provision "52_68/1", term "手続実施基本契約" en "basic procedure implementation contract under which the obligation is borne"] «銀行法».«第五十二条の六十八第一項の事実».«第五十二条の六十八_義務の根拠となる契約»
 attribute [provision "52_68/1", term "手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた" en "has failed to perform an obligation borne under the basic procedure implementation contract"] «銀行法».«第五十二条の六十八第一項の事実».«手続実施基本契約により負担する義務の不履行が生じた»
-attribute [provision "52_68/1", term "当該不履行につき正当な理由がないと認めた日" actor "指定紛争解決機関" paraphrase "当該不履行につき正当な理由がないと認める" en "date on which the organization found no justifiable grounds for the non-performance"] «銀行法».«第五十二条の六十八第一項の事実».«不履行につき正当な理由がないと認めた日»
-attribute [provision "52_68/1", term "当該加入銀行業関係業者の意見を聴いた日" actor "指定紛争解決機関" paraphrase "当該加入銀行業関係業者の意見を聴き" en "date on which the member operator's opinion was heard"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について業者の意見を聴いた日»
-attribute [provision "52_68/1", term "商号及び当該不履行の事実を公表した日" actor "指定紛争解決機関" paraphrase "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "date of publication of the trade name and the fact of non-performance"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を公表した日»
-attribute [provision "52_68/1", term "遅滞なく商号及び当該不履行の事実を公表した" actor "指定紛争解決機関" paraphrase "遅滞なく、当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "has published the trade name and the fact of non-performance without delay"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を遅滞なく公表した»
-attribute [provision "52_68/1", term "内閣総理大臣に報告した日" actor "指定紛争解決機関" paraphrase "内閣総理大臣に報告しなければならない" en "date of the report to the Prime Minister"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について内閣総理大臣に報告した日»
-attribute [provision "52_68/1", term "遅滞なく内閣総理大臣に報告した" actor "指定紛争解決機関" paraphrase "遅滞なく、当該加入銀行業関係業者の商号及び当該不履行の事実を公表するとともに、内閣総理大臣に報告" en "has reported to the Prime Minister without delay"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について遅滞なく内閣総理大臣に報告した»
+attribute [provision "52_68/1", term "当該不履行につき正当な理由がないと認める" actor "指定紛争解決機関" en "date on which the organization found no justifiable reason for the non-performance" status "open"] «銀行法».«第五十二条の六十八第一項の事実».«不履行につき正当な理由がないと認めた日»
+attribute [provision "52_68/1", term "当該加入銀行業関係業者の意見を聴き" actor "指定紛争解決機関" en "date on which the member operator's opinion was heard"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について業者の意見を聴いた日»
+attribute [provision "52_68/1", term "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" actor "指定紛争解決機関" en "date of publication of the trade name and the fact of non-performance"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を公表した日»
+attribute [provision "52_68/1", term "遅滞なく、" "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" actor "指定紛争解決機関" en "(the publication was made) without delay" status "open"] «銀行法».«第五十二条の六十八第一項の事実».«商号及び不履行の事実を遅滞なく公表した»
+attribute [provision "52_68/1", term "内閣総理大臣に報告し" actor "指定紛争解決機関" en "date of the report to the Prime Minister"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について内閣総理大臣に報告した日»
+attribute [provision "52_68/1", term "遅滞なく、" "内閣総理大臣に報告し" actor "指定紛争解決機関" en "(the report was made) without delay" status "open"] «銀行法».«第五十二条の六十八第一項の事実».«不履行について遅滞なく内閣総理大臣に報告した»
 
 /-- 第一項: 指定紛争解決機関から不履行の報告を受ける権限（第五十九条により、権限を行う行政機関が受ける。）。 -/
-@[provision "52_68/1", term "報告" context "手続実施基本契約の不履行"
-    paraphrase "内閣総理大臣に報告しなければならない"
+@[provision "52_68/1", term "内閣総理大臣に報告しなければならない"
     en "authority to receive the report of non-performance of the basic procedure implementation contract"]
 def «第五十二条の六十八第一項の報告の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十八第一項の報告の受理"
 
 /-- 第一項: 当該業者が、当該機関の加入銀行業関係業者（第五十二条の六十五第二項）であり、その義務が、当該機関を
 一方の当事者、当該業者を他方の当事者とする手続実施基本契約により当該業者が負担するものである。 -/
-@[provision "52_68/1"]
+@[provision "52_68/1", term "手続実施基本契約により加入銀行業関係業者が負担する義務" en "an obligation borne by a member operator under a basic procedure implementation contract"]
 def «第五十二条の六十八第一項_加入銀行業関係業者» (w : «第五十二条の六十八第一項の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») : Prop :=
@@ -102,7 +99,7 @@ instance (w : «第五十二条の六十八第一項の事実») (a n : Ref «�
   unfold «第五十二条の六十八第一項_加入銀行業関係業者»; infer_instance
 
 /-- 第一項: 指定紛争解決機関について、手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた場合。 -/
-@[provision "52_68/1"]
+@[provision "52_68/1", term "手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた場合において" en "where non-performance of an obligation borne by a member operator under a basic procedure implementation contract has arisen"]
 def «第五十二条の六十八第一項_不履行が生じた場合» (w : «第五十二条の六十八第一項の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») : Prop :=
@@ -116,41 +113,30 @@ instance (w : «第五十二条の六十八第一項の事実») (a n : Ref «�
   unfold «第五十二条の六十八第一項_不履行が生じた場合»; infer_instance
 
 /-- 第一項: 当該不履行につき正当な理由がないと認める（判断）。 -/
-@[provision "52_68/1", term "不履行につき正当な理由がない" actor "指定紛争解決機関"
-    en "no justifiable reason for the non-performance" status "open"]
+@[provision "52_68/1", term "当該不履行につき正当な理由がないと認める" actor "指定紛争解決機関"
+    en "finds no justifiable reason for the non-performance" status "open"]
 def «第五十二条の六十八第一項_正当な理由がないと認める» (w : «第五十二条の六十八第一項の事実»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») : Prop :=
-  w.«不履行につき正当な理由がないと認めた» «義務» = true
+  (w.«不履行につき正当な理由がないと認めた日» «義務»).isSome = true
 
 instance (w : «第五十二条の六十八第一項の事実») (d : Ref «第五十二条の六十八の手続実施基本契約による義務») :
     Decidable («第五十二条の六十八第一項_正当な理由がないと認める» w d) := by
   unfold «第五十二条の六十八第一項_正当な理由がないと認める»; infer_instance
 
-/-- 第一項: 不履行が生じた場合において、当該加入銀行業関係業者の意見を聴いた上で正当な理由がないと認めるとき
-（公表及び報告の義務が生ずる場合）。 -/
-@[provision "52_68/1"]
-def «第五十二条の六十八第一項_公表及び報告を要する場合» (w : «第五十二条の六十八第一項の事実»)
-    («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
-    («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») : Prop :=
-  «第五十二条の六十八第一項_不履行が生じた場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» ∧
-  «第五十二条の六十八第一項_正当な理由がないと認める» w «義務»
-
-instance (w : «第五十二条の六十八第一項の事実») (a n : Ref «民法».«人»)
-    (d : Ref «第五十二条の六十八の手続実施基本契約による義務») :
-    Decidable («第五十二条の六十八第一項_公表及び報告を要する場合» w a n d) := by
-  unfold «第五十二条の六十八第一項_公表及び報告を要する場合»; infer_instance
-
 /-- 第一項: 指定紛争解決機関は、不履行につき正当な理由がないと認めるに当たり、当該加入銀行業関係業者の意見を
 聴かなければならない（認める日までに。当該業者に対して負う。）。 -/
-@[provision "52_68/1", term "加入銀行業関係業者の意見の聴取" paraphrase "当該加入銀行業関係業者の意見を聴き" en "hearing the member operator's opinion"]
+@[provision "52_68/1", term "指定紛争解決機関は、手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた場合において、当該加入銀行業関係業者の意見を聴き" en "where non-performance has arisen, the designated dispute resolution organization hears the opinion of the member operator concerned"]
 def «第五十二条の六十八第一項の意見聴取義務» (w : «第五十二条の六十八第一項の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の六十八第一項_公表及び報告を要する場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» then
-    some { obligor := .person «指定紛争解決機関», owedTo := .person «加入銀行業関係業者»
-           deadline := .inAdvanceOf (w.«不履行につき正当な理由がないと認めた日» «義務») }
-  else none
+  match w.«不履行につき正当な理由がないと認めた日» «義務» with
+  | some d =>
+    if «第五十二条の六十八第一項_不履行が生じた場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» then
+      some { obligor := .person «指定紛争解決機関», owedTo := .person «加入銀行業関係業者»
+             deadline := .inAdvanceOf d }
+    else none
+  | none => none
 
 /-- 第一項の意見聴取義務を満たす: 認めた日までに当該業者の意見を聴いた。 -/
 @[provision "52_68/1"]
@@ -167,12 +153,13 @@ instance (w : «第五十二条の六十八第一項の事実») (a n : Ref «�
 
 /-- 第一項: 指定紛争解決機関は、…正当な理由がないと認めるときは、遅滞なく、当該加入銀行業関係業者の商号及び当該
 不履行の事実を公表しなければならない（特定の者に対して負うものではない。）。 -/
-@[provision "52_68/1", term "不履行の事実の公表" paraphrase "当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" en "publication of the fact of non-performance"]
+@[provision "52_68/1", term "指定紛争解決機関は、手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた場合において、当該加入銀行業関係業者の意見を聴き、当該不履行につき正当な理由がないと認めるときは、遅滞なく、当該加入銀行業関係業者の商号及び当該不履行の事実を公表する" "なければならない" en "the designated dispute resolution organization must, having heard the operator and found no justifiable reason, publish without delay the operator's trade name and the fact of non-performance"]
 def «第五十二条の六十八第一項の公表義務» (w : «第五十二条の六十八第一項の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の六十八第一項_公表及び報告を要する場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» then
+  if «第五十二条の六十八第一項_不履行が生じた場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» ∧
+      «第五十二条の六十八第一項_正当な理由がないと認める» w «義務» then
     some { obligor := .person «指定紛争解決機関», owedTo := .none, deadline := .withoutDelay }
   else none
 
@@ -192,12 +179,13 @@ instance (w : «第五十二条の六十八第一項の事実») (a n : Ref «�
 
 /-- 第一項: 指定紛争解決機関は、…正当な理由がないと認めるときは、遅滞なく、内閣総理大臣に報告しなければならない
 （報告を受ける権限を第五十九条により行う行政機関に対して負う。）。 -/
-@[provision "52_68/1", term "不履行の事実の内閣総理大臣への報告" paraphrase "内閣総理大臣に報告しなければならない" en "report of the non-performance to the Prime Minister"]
+@[provision "52_68/1", term "指定紛争解決機関は、手続実施基本契約により加入銀行業関係業者が負担する義務の不履行が生じた場合において、当該加入銀行業関係業者の意見を聴き、当該不履行につき正当な理由がないと認めるときは、遅滞なく、" "内閣総理大臣に報告しなければならない" en "the designated dispute resolution organization must, having heard the operator and found no justifiable reason, report without delay to the Prime Minister"]
 def «第五十二条の六十八第一項の報告義務» (w : «第五十二条の六十八第一項の事実»)
     («指定紛争解決機関» «加入銀行業関係業者» : Ref «民法».«人»)
     («義務» : Ref «第五十二条の六十八の手続実施基本契約による義務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の六十八第一項_公表及び報告を要する場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» then
+  if «第五十二条の六十八第一項_不履行が生じた場合» w «指定紛争解決機関» «加入銀行業関係業者» «義務» ∧
+      «第五十二条の六十八第一項_正当な理由がないと認める» w «義務» then
     some { obligor := .person «指定紛争解決機関»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第五十二条の六十八第一項の報告の受理の権限» «指定紛争解決機関»)
@@ -226,12 +214,12 @@ structure «第五十二条の六十八第二項の事実» extends «紛争解�
   /-- 銀行業務等関連苦情及び銀行業務等関連紛争を未然に防止し、並びに銀行業務等関連苦情の処理及び銀行業務等関連紛争の
   解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を行うよう努めているか（判断）。 -/
   «苦情及び紛争の防止等のため情報の提供相談その他の援助を行うよう努めている» : Ref «民法».«人» → Bool
-attribute [provision "52_68/2", term "情報の提供、相談その他の援助を行うよう努めている" paraphrase "情報の提供、相談その他の援助を行うよう努めなければならない" en "endeavours to provide information, consultation and other assistance to prevent complaints and disputes and promote their resolution"] «銀行法».«第五十二条の六十八第二項の事実».«苦情及び紛争の防止等のため情報の提供相談その他の援助を行うよう努めている»
+attribute [provision "52_68/2", term "銀行業務等関連苦情及び銀行業務等関連紛争を未然に防止し、並びに銀行業務等関連苦情の処理及び銀行業務等関連紛争の解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を行うよう努め" status "open" en "endeavours to provide information, consultation and other assistance to prevent complaints and disputes and promote their resolution"] «銀行法».«第五十二条の六十八第二項の事実».«苦情及び紛争の防止等のため情報の提供相談その他の援助を行うよう努めている»
 
 /-- 第二項: 指定紛争解決機関は、銀行業務等関連苦情及び銀行業務等関連紛争を未然に防止し、並びに銀行業務等関連苦情の
 処理及び銀行業務等関連紛争の解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を
 行うよう努めなければならない（努力義務。期限の定めがないので継続的な義務とし、特定の者に対して負うものではない。）。 -/
-@[provision "52_68/2", term "苦情及び紛争の防止等のための援助の努力義務" paraphrase "情報の提供、相談その他の援助を行うよう努めなければならない" en "duty to endeavour to provide assistance to prevent complaints and disputes"]
+@[provision "52_68/2", term "指定紛争解決機関は、銀行業務等関連苦情及び銀行業務等関連紛争を未然に防止し、並びに銀行業務等関連苦情の処理及び銀行業務等関連紛争の解決を促進するため、加入銀行業関係業者その他の者に対し、情報の提供、相談その他の援助を行うよう努めなければならない" en "a designated dispute resolution organization must endeavour to provide information, consultation and other assistance to member operators and others to prevent complaints and disputes and promote their handling and resolution"]
 def «第五十二条の六十八第二項の援助の努力義務» (w : «第五十二条の六十八第二項の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» then

@@ -57,13 +57,17 @@ structure «第三十五条の三の二十の事実» extends «個別信用購�
   /-- その者が、購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために、府令で定めるところにより
   必要な措置を講じているか。 -/
   «第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "35_3_20/1", term "個別信用購入あつせんの業務を第三者に委託している" paraphrase "その個別信用購入あつせんの業務を第三者に委託する場合" en "has outsourced its individual credit purchase intermediation business to a third party"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの業務を第三者に委託している»
+attribute [provision "35_3_20/1", term "情報の適正な取扱い" en "(has taken the measures for) proper handling of the information"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等に関する情報の適正な取扱いのための措置を講じている»
+attribute [provision "35_3_20/1", term "当該業務の適確な遂行" en "(has taken the measures for) proper performance of the outsourced business"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの委託業務の適確な遂行のための措置を講じている»
+attribute [provision "35_3_20/1", term "適切な業務の実施" en "(has taken the measures for) appropriate conduct of business"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_知識経験財産の状況及び契約締結の目的に照らして適切な業務の実施のための措置を講じている»
+attribute [provision "35_3_20/1", term "苦情の適切かつ迅速な処理" en "(has taken the measures for) appropriate and prompt handling of complaints"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている»
+attribute [provision "35_3_20/1", term "その個別信用購入あつせんの業務を第三者に委託する" en "outsources its individual credit purchase intermediation business to a third party"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの業務を第三者に委託している»
 
 namespace «第三十五条の三の二十»
 
 /-- その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な
 取扱いのために必要な措置（府令が定める）を講じている。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせんの購入者等に関する情報の適正な取扱いのために必要な措置" paraphrase "購入者又は役務の提供を受ける者に関する情報の適正な取扱い" en "measures for proper handling of purchaser information (individual credit purchase intermediation)" status "delegated"]
+@[provision "35_3_20/1", term "その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な取扱い" en "proper handling of information on purchasers or service recipients acquired in its individual credit purchase intermediation business" status "delegated"]
 def «情報の適正な取扱いのために必要な措置を講じている» (w : «第三十五条の三の二十の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の二十_購入者等に関する情報の適正な取扱いのための措置を講じている»
@@ -75,7 +79,7 @@ instance (w : «第三十五条の三の二十の事実») (p : Ref «民法».�
 
 /-- その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行のために必要な
 措置（府令が定める）を講じている。委託している場合に限り問う（`«義務を守っている»`）。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせんの委託業務の適確な遂行のために必要な措置" paraphrase "第三者に委託する場合における当該業務の適確な遂行" en "measures for proper performance of outsourced individual credit purchase intermediation business" status "delegated"]
+@[provision "35_3_20/1", term "その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "proper performance of its individual credit purchase intermediation business where it is outsourced to a third party" status "delegated"]
 def «委託業務の適確な遂行のために必要な措置を講じている» (w : «第三十五条の三の二十の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の二十_個別信用購入あつせんの委託業務の適確な遂行のための措置を講じている»
@@ -88,7 +92,7 @@ instance (w : «第三十五条の三の二十の事実») (p : Ref «民法».�
 /-- その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を
 締結する目的に照らして適切な業務の実施のために必要な措置（府令が定める）を講じている。 -/
 @[provision "35_3_20/1",
-    term "購入者等の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施のために必要な措置" paraphrase "財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施" en "measures for business conduct suited to the purchaser's knowledge, experience, assets and purpose" status "delegated"]
+    term "その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施" en "conduct of business appropriate in light of the knowledge, experience and financial situation of its purchasers or service recipients and the purpose of concluding the related receipt contract" status "delegated"]
 def «適切な業務の実施のために必要な措置を講じている» (w : «第三十五条の三の二十の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の二十_知識経験財産の状況及び契約締結の目的に照らして適切な業務の実施のための措置を講じている»
@@ -100,7 +104,7 @@ instance (w : «第三十五条の三の二十の事実») (p : Ref «民法».�
 
 /-- その購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置（府令が定める）
 を講じている。 -/
-@[provision "35_3_20/1", term "購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置" context "個別信用購入あつせん" en "measures for appropriate and prompt handling of purchaser complaints (individual credit purchase intermediation)" status "delegated"]
+@[provision "35_3_20/1", term "その購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理" en "appropriate and prompt handling of complaints from its purchasers or service recipients" status "delegated"]
 def «苦情の適切かつ迅速な処理のために必要な措置を講じている» (w : «第三十五条の三の二十の事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている»
@@ -117,15 +121,15 @@ instance (w : «第三十五条の三の二十の事実») (p : Ref «民法».�
 締結する目的に照らして適切な業務の実施並びにその購入者又は役務の提供を受ける者からの苦情の適切かつ
 迅速な処理のために必要な措置を講じなければならない（期限の定めのない継続的な義務。特定の者に対して負う
 ものではない。）。 -/
-@[provision "35_3_20/1", term "個別信用購入あつせん業者の業務の運営に関する措置" paraphrase "必要な措置を講じなければならない" en "business operation measures of individual credit purchase intermediaries"]
+@[provision "35_3_20/1", term "個別信用購入あつせん業者は、購入者又は役務の提供を受ける者の利益の保護を図るため、経済産業省令・内閣府令で定めるところにより、その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な取扱い、その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行、その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施並びにその購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置を講じなければならない" en "An individual credit purchase intermediary must, to protect the interests of purchasers or service recipients and as specified by METI/Cabinet Office ordinance, take the measures necessary for the proper handling of information, the proper performance of outsourced business, conduct of business appropriate to the purchaser and the appropriate and prompt handling of complaints"]
 def «義務» (w : «第三十五条の三の二十の事実») («個別信用購入あつせん業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «個別信用購入あつせん業者» then
     some { obligor := .person «個別信用購入あつせん業者», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第一項の義務が生じているときは、各措置を講じている。 -/
-@[provision "35_3_20/1"]
+/-- 第一項の義務が生じているときは、経済産業省令・内閣府令で定めるところにより、各措置を講じている。 -/
+@[provision "35_3_20/1", term "経済産業省令・内閣府令で定めるところにより、その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な取扱い、その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行、その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施並びにその購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために必要な措置を講じ" en "takes, as specified by ordinance, the measures necessary for the listed purposes"]
 def «義務を守っている» (w : «第三十五条の三の二十の事実») («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («義務» w «個別信用購入あつせん業者»).toList,
     «情報の適正な取扱いのために必要な措置を講じている» w «個別信用購入あつせん業者» ∧

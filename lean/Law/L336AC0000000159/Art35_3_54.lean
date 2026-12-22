@@ -60,12 +60,14 @@ namespace «第三十五条の三の五十四»
 /-! ## 実体・事実 -/
 
 /-- 第一項: 経済産業大臣がする一の処分又は命令。 -/
-@[provision "35_3_54/1", entity]
+@[provision "35_3_54/1", term "取り消し" "命じ" "命ずる"
+    en "revoke, or order (a disposition or order by the Minister)", entity]
 structure «第三十五条の三の五十四の処分» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 処分又は命令の内容。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/1", term "取り消し" "停止を命じ" "解任を命ずる"
+    en "revoke, order suspension, or order dismissal (the content of the disposition)"]
 inductive «第三十五条の三の五十四の処分の内容» where
   /-- 第三十五条の三の三十六第一項の規定による指定の取消し。 -/
   | «指定の取消し»
@@ -76,10 +78,15 @@ inductive «第三十五条の三の五十四の処分の内容» where
   /-- 役員の解任の命令（解任を命ずる者）。 -/
   | «役員の解任の命令» («解任を命ずる者» : Ref «民法».«人»)
   deriving Repr, DecidableEq
+attribute [provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定" "を取り消し" en "revoke the designation under Article 35-3-36(1)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«指定の取消し»
+-- lint: allow span-overlap 35_3_54/1 LINT BUG: 第三十五条の三の四十一の «第三十五条の三の四十一_承認の取消しの日» はこの構成子が表す承認の取消しという行為の日（brief: 行為の日のフィールドは行為と同じ span を持つことができる）。lint はフィールドと宣言が deps で結ばれているときだけ同じ span を許すが、第三十五条の三の四十一は本条を import できない（本条が同条を import する）ので、フィールドの型からこの構成子を参照して結ぶことができない。
+attribute [provision "35_3_54/1", term "第三十五条の三の四十一第一項ただし書の承認を取り消し" en "revoke the approval under the proviso to Article 35-3-41(1)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«承認の取消し»
+attribute [provision "35_3_54/1", term "特定信用情報提供等業務の全部若しくは一部の停止を命じ" en "order suspension of all or part of the specified credit information provision business"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«業務の停止の命令»
+attribute [provision "35_3_54/1", term "役員の解任" en "dismissal of its officer"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«役員の解任の命令»
 
 /-- 第三十五条の三の五十四の判断に必要な、指定信用情報機関とその業務・役員、処分とその公示に関する事実（第三十五条の
 三の四十一の事実（第三十五条の三の三十六の事実を含む。）を拡張する。）。 -/
-@[provision "35_3_54/1", situation]
+@[provision "35_3_54", situation]
 structure «第三十五条の三の五十四の事実» extends «第三十五条の三の四十一».«第三十五条の三の四十一の事実» where
   /-- 第一項: その処分又は命令を受けた者。 -/
   «第三十五条の三の五十四_処分を受けた者» : Ref «第三十五条の三の五十四の処分» → Ref «民法».«人»
@@ -97,70 +104,52 @@ structure «第三十五条の三の五十四の事実» extends «第三十五�
   «第三十五条の三の五十四_不正の手段により指定を受けた» : Ref «民法».«人» → Bool
   /-- 第一項第三号: その者が法令又は法令に基づく処分に違反したか。 -/
   «第三十五条の三の五十四_法令又は法令に基づく処分に違反した» : Ref «民法».«人» → Bool
-attribute [provision "35_3_54/1", term "処分又は命令を受けた者" paraphrase "指定信用情報機関が次の各号のいずれかに該当するとき" en "person subject to the disposition or order"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分を受けた者»
-attribute [provision "35_3_54/2", term "経済産業大臣がした処分" paraphrase "指定を取り消したとき" en "disposition made by the Minister"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の内容»
-attribute [provision "35_3_54/2", term "処分の日" paraphrase "指定を取り消したとき" en "date of the disposition"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の日»
-attribute [provision "35_3_54/2", term "官報で公示した日" actor "経済産業大臣" paraphrase "その旨を官報で公示しなければならない" en "date of publication in the Official Gazette"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_官報で公示した日»
+attribute [provision "35_3_54/1", term "指定信用情報機関" en "the designated credit information agency (the one subject to the disposition or order)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分を受けた者»
+attribute [provision "35_3_54/1", term "取り消し" "停止を命じ" "解任を命ずる" en "revoke, order suspension, or order dismissal (the content of the disposition)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の内容»
+attribute [provision "35_3_54/1", term "取り消し" "命じ" "命ずる" en "revoke or order (the date of the disposition)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の日»
+attribute [provision "35_3_54/2", term "官報で公示し" actor "経済産業大臣" en "gave public notice in the Official Gazette (date)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_官報で公示した日»
 attribute [provision "35_3_54/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_指定時に要件に該当していなかつたことが判明した»
+attribute [provision "35_3_54/1/2", term "不正の手段により第三十五条の三の三十六第一項の規定による指定を受けた" en "obtained the designation under Article 35-3-36(1) by wrongful means"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_不正の手段により指定を受けた»
 attribute [provision "35_3_54/1/3", term "法令又は法令に基づく処分に違反した" en "has violated laws and regulations or dispositions under them"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_法令又は法令に基づく処分に違反した»
 
 /-! ## 権限 -/
 
 /-- 第一項: 指定を取り消す経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "指定を取り消す権限" context "指定信用情報機関"
-    paraphrase "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し"
-    en "authority to revoke the designation of a designated credit information agency"]
+@[provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定" "を取り消し" "ことができる" actor "経済産業大臣"
+    en "may revoke the designation under Article 35-3-36(1)"]
 def «第三十五条の三の五十四第一項の指定の取消しの権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第一項の指定の取消し"
 
 /-- 第一項: 第三十五条の三の四十一第一項ただし書の承認を取り消す経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "承認を取り消す権限" context "指定信用情報機関の兼業"
-    paraphrase "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し"
-    en "authority to revoke the approval of other business of a designated credit information agency"]
+@[provision "35_3_54/1", term "第三十五条の三の四十一第一項ただし書の承認を取り消し" "ことができる" actor "経済産業大臣"
+    en "may revoke the approval under the proviso to Article 35-3-41(1)"]
 def «第三十五条の三の五十四第一項の承認の取消しの権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第一項の承認の取消し"
 
 /-- 第一項: 特定信用情報提供等業務の停止を命ずる経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "業務の停止を命ずる権限" context "指定信用情報機関"
-    paraphrase "特定信用情報提供等業務の全部若しくは一部の停止を命じ"
-    en "authority to order suspension of the specified credit information provision business"]
+@[provision "35_3_54/1", term "六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ" "ことができる" actor "経済産業大臣"
+    en "may order suspension of all or part of the specified credit information provision business for a fixed period of up to six months"]
 def «第三十五条の三の五十四第一項の業務の停止の命令の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第一項の業務の停止の命令"
 
 /-- 第一項: 役員の解任を命ずる経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "役員の解任を命ずる権限" context "指定信用情報機関"
-    paraphrase "その役員の解任を命ずる"
-    en "authority to order dismissal of an officer of a designated credit information agency"]
+@[provision "35_3_54/1", term "その役員の解任を命ずることができる" actor "経済産業大臣"
+    en "may order the dismissal of its officer"]
 def «第三十五条の三の五十四第一項の役員の解任の命令の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第一項の役員の解任の命令"
 
 /-- 第二項: 指定の取消しを官報で公示する経済産業大臣の権限。 -/
-@[provision "35_3_54/2", term "公示する権限" context "指定信用情報機関の指定の取消し"
-    paraphrase "その旨を官報で公示しなければならない"
-    en "authority to give public notice of the revocation of a designation"]
+@[provision "35_3_54/2", term "公示" actor "経済産業大臣"
+    en "public notice (authority to give public notice of the revocation of a designation)"]
 def «第三十五条の三の五十四第二項の公示の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第二項の公示"
-
-/-- 第一項: 処分又は命令の内容に応じた権限。 -/
-@[provision "35_3_54/1"]
-def «処分の権限» : «第三十五条の三の五十四の処分の内容» → Ref «第四十八条の権限»
-  | .«指定の取消し» => «第三十五条の三の五十四第一項の指定の取消しの権限»
-  | .«承認の取消し» _ => «第三十五条の三の五十四第一項の承認の取消しの権限»
-  | .«業務の停止の命令» _ _ _ => «第三十五条の三の五十四第一項の業務の停止の命令の権限»
-  | .«役員の解任の命令» _ => «第三十五条の三の五十四第一項の役員の解任の命令の権限»
-
-/-- 第一項: 処分又は命令をする行政機関（第四十八条により、その権限をその者について行使する行政機関）。 -/
-@[provision "35_3_54/1"]
-def «処分をする行政機関» (w : «第三十五条の三の五十四の事実») («処分» : Ref «第三十五条の三の五十四の処分») :
-    Ref «国家行政組織法».«行政機関» :=
-  «第四十八条_行使者» w.«to第四十八条の権限の事実» («処分の権限» (w.«第三十五条の三の五十四_処分の内容» «処分»))
-    (w.«第三十五条の三の五十四_処分を受けた者» «処分»)
 
 /-! ## 第一項各号 -/
 
 /-- 第一号前段: 第三十五条の三の三十六第一項第三号から第七号までに掲げる要件に該当しないこととなつた（判断の基準日に
 おける現在の状況について）。 -/
-@[provision "35_3_54/1/1"]
+@[provision "35_3_54/1/1", term "第三十五条の三の三十六第一項第三号から第七号までに掲げる要件に該当しないこととなつた"
+    en "no longer meets the requirements of Article 35-3-36(1)(iii) to (vii)"]
 def «第三号から第七号までの要件に該当しないこととなつた» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («指定信用情報機関» : Ref «民法».«人») : Prop :=
   ¬ («第三十五条の三の三十六第一項第三号» «基準日» w «指定信用情報機関» ∧
@@ -175,7 +164,8 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
 
 /-- 第一号後段: 指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した（指定を受けた時点の
 状況に、指定を受けた日を基準日として同項各号の定義を適用する。）。 -/
-@[provision "35_3_54/1/1"]
+@[provision "35_3_54/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した"
+    en "has been found not to have met any of the requirements at the time of designation"]
 def «指定時に各号のいずれかに該当していなかつたことが判明した» (w : «第三十五条の三の五十四の事実»)
     («指定を受けた時点» : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の五十四_指定時に要件に該当していなかつたことが判明した» «指定信用情報機関» = true ∧
@@ -188,7 +178,8 @@ instance (w : «第三十五条の三の五十四の事実») (w0 : «第三十�
 
 /-- 第一号: 第三十五条の三の三十六第一項第三号から第七号までに掲げる要件に該当しないこととなつたとき、
 又は指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明したとき。 -/
-@[provision "35_3_54/1/1"]
+@[provision "35_3_54/1/1", term "第三十五条の三の三十六第一項第三号から第七号までに掲げる要件に該当しないこととなつたとき、又は指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明したとき"
+    en "item (i): no longer meets requirements (iii) to (vii), or found not to have met any requirement at designation"]
 def «第一号» («基準日» : Date) (w : «第三十五条の三の五十四の事実»)
     («指定を受けた時点» : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   «第三号から第七号までの要件に該当しないこととなつた» «基準日» w.«to第三十五条の三の三十六の事実»
@@ -200,8 +191,8 @@ instance («基準日» : Date) (w : «第三十五条の三の五十四の事�
   unfold «第一号»; infer_instance
 
 /-- 第二号: 不正の手段により第三十五条の三の三十六第一項の規定による指定を受けたとき（判断を要する事項）。 -/
-@[provision "35_3_54/1/2", term "不正の手段" context "指定信用情報機関の指定"
-    en "wrongful means (designation of a credit information agency)" status "open"]
+@[provision "35_3_54/1/2", term "不正の手段により第三十五条の三の三十六第一項の規定による指定を受けたとき"
+    en "item (ii): obtained the designation under Article 35-3-36(1) by wrongful means" status "open"]
 def «第二号» (w : «第三十五条の三の五十四の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の五十四_不正の手段により指定を受けた» «指定信用情報機関» = true
 
@@ -209,7 +200,8 @@ instance (w : «第三十五条の三の五十四の事実») (p : Ref «民法�
   unfold «第二号»; infer_instance
 
 /-- 第三号: 法令又は法令に基づく処分に違反したとき。 -/
-@[provision "35_3_54/1/3"]
+@[provision "35_3_54/1/3", term "法令又は法令に基づく処分に違反したとき"
+    en "item (iii): has violated laws and regulations or dispositions under them"]
 def «第三号» (w : «第三十五条の三の五十四の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の五十四_法令又は法令に基づく処分に違反した» «指定信用情報機関» = true
 
@@ -217,7 +209,8 @@ instance (w : «第三十五条の三の五十四の事実») (p : Ref «民法�
   unfold «第三号»; infer_instance
 
 /-- 第一項: 指定信用情報機関が次の各号のいずれかに該当する（基準日は判断の日）。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/1", term "指定信用情報機関が次の各号のいずれかに該当するとき"
+    en "when the designated credit information agency falls under any of the following items"]
 def «各号のいずれかに該当する» («基準日» : Date) (w : «第三十五条の三の五十四の事実»)
     («指定を受けた時点» : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   «割賦販売法».«指定信用情報機関» «基準日» w.«to指定信用情報機関の事実» «指定信用情報機関» ∧
@@ -231,13 +224,14 @@ instance («基準日» : Date) (w : «第三十五条の三の五十四の事�
 /-! ## 第一項 処分 -/
 
 /-- 第一項: 特定信用情報提供等業務の停止を命ずることができる期間の上限（六月以内の期間）。 -/
-@[provision "35_3_54/1", term "六月以内の期間" context "特定信用情報提供等業務の停止"
-    en "period not exceeding six months (suspension of the specified credit information provision business)"]
+@[provision "35_3_54/1", term "六月以内の期間"
+    en "period not exceeding six months"]
 def «停止の期間の上限» : Period := .months 6
 
 /-- 第一項: 定めた停止の期間が六月以内である（停止の初日から起算する六月の期間の末日以前に停止の末日が
 ある。）。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/1", term "六月以内の期間を定めて"
+    en "fixing a period of up to six months"]
 def «六月以内の期間を定めた» («初日» «末日» : Date) : Prop :=
   «初日» ≤ «末日» ∧ «末日» ≤ Period.endFrom «初日» «停止の期間の上限»
 
@@ -246,7 +240,8 @@ instance («初日» «末日» : Date) : Decidable («六月以内の期間を�
 
 /-- 第一項: 処分の内容が本項の定めるもの（指定の取消し、承認を受けている業務の承認の取消し、六月以内の期間を定めた
 業務の全部若しくは一部の停止、その役員の解任）である。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずることができる"
+    en "may revoke the designation or the approval, order suspension of the business for up to six months, or order dismissal of its officer (the content is one of these)"]
 def «処分の内容が第一項に定めるもの» («基準日» : Date) (w : «第三十五条の三の五十四の事実»)
     («指定信用情報機関» : Ref «民法».«人») («処分» : Ref «第三十五条の三の五十四の処分») : Prop :=
   match w.«第三十五条の三の五十四_処分の内容» «処分» with
@@ -266,7 +261,8 @@ instance («基準日» : Date) (w : «第三十五条の三の五十四の事�
 三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の
 期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずることが
 できる。この処分又は命令について（その相手方が各号に該当し、内容が本項の定めるものである。）。基準日は判断の日。 -/
-@[provision "35_3_54/1", term "指定信用情報機関の指定の取消し等" paraphrase "指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し" en "revocation of designation of a designated credit information agency, etc."]
+@[provision "35_3_54/1", term "経済産業大臣は、指定信用情報機関が次の各号のいずれかに該当するときは、第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずることができる"
+    en "The Minister may, when the agency falls under any of the items, revoke the designation or the approval, order suspension of the business for up to six months, or order dismissal of its officer"]
 def «処分をすることができる» («基準日» : Date) (w : «第三十五条の三の五十四の事実»)
     («指定を受けた時点» : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人»)
     («処分» : Ref «第三十五条の三の五十四の処分») : Prop :=
@@ -282,7 +278,8 @@ instance («基準日» : Date) (w : «第三十五条の三の五十四の事�
 /-- 第一項: 本項の規定による指定の取消しが、第三十条の二の指定の取消しの実体（取り消された者及びその役員であつた者の
 欠格（第三十五条の三の三十六第一項第二号・第四号ニ）が問うもの）に当たる: その者が受けた取消しであり、根拠が本項、
 日が処分の日である。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/2", term "前項の規定により第三十五条の三の三十六第一項の規定による指定を取り消した"
+    en "revoked the designation under Article 35-3-36(1) pursuant to the preceding paragraph"]
 def «処分による指定の取消しの記録» (w : «第三十五条の三の五十四の事実») («処分» : Ref «第三十五条の三の五十四の処分»)
     («取消し» : Ref «指定信用情報機関の指定の取消し») : Prop :=
   w.«第三十五条の三の五十四_処分の内容» «処分» = .«指定の取消し» ∧
@@ -296,7 +293,8 @@ instance (w : «第三十五条の三の五十四の事実») (s : Ref «第三�
 
 /-- 第一項: 本項の規定による役員の解任の命令が、第三十五条の三の三十六の解任の命令の実体（解任を命ぜられた役員の欠格
 （同条第一項第四号ホ）が問うもの）に当たる: 解任を命ぜられた者が受けた命令であり、根拠が本項、日が処分の日である。 -/
-@[provision "35_3_54/1"]
+@[provision "35_3_54/1", term "その役員の解任を命ずる"
+    en "order the dismissal of its officer"]
 def «処分による解任の命令の記録» (w : «第三十五条の三の五十四の事実») («処分» : Ref «第三十五条の三の五十四の処分»)
     («解任の命令» : Ref «指定信用情報機関の役員の解任の命令») : Prop :=
   match w.«第三十五条の三の五十四_処分の内容» «処分» with
@@ -315,7 +313,8 @@ instance (w : «第三十五条の三の五十四の事実») (s : Ref «第三�
 /-- 第二項: 経済産業大臣は、前項の規定により第三十五条の三の三十六第一項の規定による指定を取り消したときは、その旨を
 官報で公示しなければならない。指定信用情報機関（処分の日の前日に指定を受けていた者）の指定を取り消したときに生ずる。
 公示の権限を第四十八条により行使する行政機関が負い、特定の者に対して負うものではない。期限の定めはない。 -/
-@[provision "35_3_54/2", term "その旨を官報で公示しなければならない" context "指定信用情報機関の指定の取消し" en "public notice of revocation of designation of a designated credit information agency"]
+@[provision "35_3_54/2", term "経済産業大臣は、前項の規定により第三十五条の三の三十六第一項の規定による指定を取り消したときは、その旨を官報で公示しなければならない"
+    en "The Minister must, on revoking the designation under the preceding paragraph, give public notice to that effect in the Official Gazette"]
 def «公示義務» (w : «第三十五条の三の五十四の事実») («処分» : Ref «第三十五条の三の五十四の処分») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match w.«第三十五条の三の五十四_処分の内容» «処分» with

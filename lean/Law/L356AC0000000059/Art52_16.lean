@@ -26,7 +26,6 @@ import Law.L357M50000040010.Art34_4
   定めるものに当たるかは、人を含まない記録 `«第五十二条の十六_政令の定め»` の入力（規則の値の引数）とする。
 -/
 
--- lint: allow party 52_16/1 「外国人又は外国法人」は本条が直接用いる借用概念で、施行規則第三十四条の四の外国人（国籍法を呼ぶ。）と民法の外国法人で判断している。lint が挙げる施行令第十七条の二の二第六項の定義は、長官権限の委任（法第五十九条第二項）で管轄を定めるため銀行議決権大量保有者について同条の状況（長官権限の行使の実体を含む。）の上で置いたものであり、本条の状況（第二条の銀行主要株主の事実）では呼べない。
 
 open Horei
 
@@ -37,17 +36,18 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 政令の定め -/
 
 /-- 第一項: 政令で定める事項に関する入力（人を含まない。）。 -/
-@[provision "52_16/1"]
+@[provision "52_16/1", term "政令で定める" en "what the Cabinet Order specifies"]
 structure «第五十二条の十六_政令の定め» where
   /-- 外国銀行主要株主に対しこの法律を適用する場合における特例及び技術的読替えその他外国銀行主要株主に
   対するこの法律の規定の適用に関し必要な事項として政令で定めるものに当たるか（委任事項）。 -/
   «第五十二条の十六_政令で定める事項に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "52_16/1", term "この法律を適用する場合における特例及び技術的読替えその他外国銀行主要株主に対するこの法律の規定の適用に関し必要な事項" en "special provisions, technical replacement of terms and other matters necessary for applying this Act to foreign major shareholders of a bank (is one of them)"] «銀行法».«第五十二条の十六_政令の定め».«第五十二条の十六_政令で定める事項に当たる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 議決権の保有者が外国人又は外国法人である。 -/
-@[provision "52_16/1"]
+@[provision "52_16/1", term "外国人又は外国法人である" en "is a foreign national or a foreign juridical person"]
 def «第五十二条の十六_外国人又は外国法人である» (w : «銀行主要株主の事実»)
     («議決権の保有者» : Ref «民法».«人») : Prop :=
   «銀行法施行規則».«第三十四条の四の外国人» w.«to子会社の事実».«to人及び法人の事実».«to人の事実»
@@ -60,7 +60,8 @@ instance (w : «銀行主要株主の事実») (h : Ref «民法».«人») :
 
 /-- 第一項: 「外国銀行主要株主」とは、銀行の主要株主基準値以上の数の議決権の保有者であつて外国人又は外国
 法人であるものをいう（この条において）。議決権の保有者は当該銀行の外国銀行主要株主である。 -/
-@[provision "52_16/1", term "外国銀行主要株主" en "foreign major shareholder of a bank"]
+@[provision "52_16/1", term "銀行の主要株主基準値以上の数の議決権の保有者であつて外国人又は外国法人であるもの（以下この条において「外国銀行主要株主」という"
+    en "a holder of voting rights at or above the major shareholder threshold of a bank who is a foreign national or a foreign juridical person (\"foreign major shareholder of a bank\" in this Article)"]
 def «外国銀行主要株主» (w : «銀行主要株主の事実») («議決権の保有者» «当該銀行» : Ref «民法».«人») : Prop :=
   «銀行の主要株主基準値以上の数の議決権の保有者» w «議決権の保有者» «当該銀行» ∧
     «第五十二条の十六_外国人又は外国法人である» w «議決権の保有者»
@@ -70,7 +71,7 @@ instance (w : «銀行主要株主の事実») (h b : Ref «民法».«人») : 
 
 /-- 第一項: 外国銀行主要株主に対しこの法律を適用する場合における特例及び技術的読替えその他外国銀行主要
 株主に対するこの法律の規定の適用に関し必要な事項は、政令で定める。 -/
-@[provision "52_16/1", term "外国銀行主要株主に対するこの法律の規定の適用に関し必要な事項" en "matters specified by Cabinet Order on applying this Act to foreign major shareholders of a bank" status "delegated"]
+@[provision "52_16/1", term "この法律を適用する場合における特例及び技術的読替えその他外国銀行主要株主に対するこの法律の規定の適用に関し必要な事項" en "special provisions, technical replacement of terms and other matters necessary for applying this Act to foreign major shareholders of a bank" status "delegated"]
 def «第五十二条の十六_政令で定める事項» (g : «第五十二条の十六_政令の定め») : Prop :=
   g.«第五十二条の十六_政令で定める事項に当たる» = true
 
@@ -79,7 +80,8 @@ instance (g : «第五十二条の十六_政令の定め») : Decidable («第�
 
 /-- 第一項: 外国銀行主要株主に対しこの法律を適用する場合において、政令で定める特例・技術的読替えその他の
 事項が適用される（保有者が当該銀行の外国銀行主要株主であり、当該事項が政令で定めるものに当たる。）。 -/
-@[provision "52_16/1"]
+@[provision "52_16/1", term "銀行の主要株主基準値以上の数の議決権の保有者であつて外国人又は外国法人であるもの（以下この条において「外国銀行主要株主」という。）に対しこの法律を適用する場合における特例及び技術的読替えその他外国銀行主要株主に対するこの法律の規定の適用に関し必要な事項は、政令で定める"
+    en "Special provisions, technical replacement of terms and other matters necessary for applying this Act to holders of voting rights at or above the major shareholder threshold of a bank who are foreign nationals or foreign juridical persons are specified by Cabinet Order"]
 def «第五十二条の十六_政令で定める事項が外国銀行主要株主に適用される» (w : «銀行主要株主の事実»)
     («外国銀行主要株主» «当該銀行» : Ref «民法».«人») (g : «第五十二条の十六_政令の定め») : Prop :=
   «銀行法».«外国銀行主要株主» w «外国銀行主要株主» «当該銀行» ∧ «第五十二条の十六_政令で定める事項» g

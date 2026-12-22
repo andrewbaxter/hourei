@@ -16,8 +16,9 @@ import Law.L336AC0000000159.Art11
   （有理数）と期間（月数）はその指定商品についての事実（`«第九条の事実»`）とする（参照版の `«標準条件の告示»`
   の記録は、指定商品の実体とその事実になつた。）。取引の目的である指定商品がどれであるかは第十一条の
   `«取引の指定商品»` による（第十条が両方の状況を拡張して用いる。）。
-* 「その健全な発達を図るため必要があるとき」は主務大臣の判断（`status "open"`）で、誰についての事実でも
-  ないので規則の引数とし、それを読む一入力の定義に語を置く。
+* 「その健全な発達を図るため必要があるとき」は主務大臣の判断（`status "open"`）で、第九条の事実の欄
+  （`«健全な発達を図るため必要がある»`。義務は指定商品ごとに生ずるので、指定商品ごとに問う。）として問い、
+  義務がそれを読む。
 * 「定め、これを告示するものとする」は主務大臣の義務（期限の定めがないので `.continuing`、特定の者に対して
   負うものではない。）で、指定商品ごとに、割合と期間を定めて告示したかで満たすかを判断する。義務を負う
   主務大臣は規則の引数（`«主務大臣»`）として受け取る。誰が主務大臣であるかは第四十六条（第一項第一号、
@@ -37,7 +38,7 @@ namespace «第九条»
 
 /-- 第二条第一項第一号に規定する割賦販売（第十一条に規定する前払式割賦販売を除く。以下次条に
 おいて同じ。）である（第八条の適用除外に当たる割賦販売を除く。）。取引 `t` について。 -/
-@[provision "9/1"]
+@[provision "9/1", term "第二条第一項第一号に規定する割賦販売（第十一条に規定する前払式割賦販売を除く。以下次条において同じ。）" en "installment sales under Article 2(1)(i) (excluding prepaid installment sales under Article 11; the same applies in the following Article)"]
 def «標準条件の対象となる割賦販売» (w : «前払式割賦販売の事実») (t : Ref «取引») : Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧
   «割賦販売法».«第一項第一号» w.«to取引の事実» t ∧ ¬ «前払式割賦販売» w t
@@ -56,40 +57,34 @@ structure «第九条の事実» extends «前払式割賦販売の事実» wher
   /-- その指定商品について、第二条第一項第一号に規定する割賦販売に係る代金の支払の標準となるべき期間
   （月数）として告示したもの（告示していなければ none）。 -/
   «告示した支払の期間の月数» : Ref «第十一条».«指定商品の種類» → Option Nat
+  /-- その指定商品について、第二条第一項第一号に規定する割賦販売（前払式割賦販売を除く。）の健全な発達を図るため
+  必要があると主務大臣が判断するか（主務大臣の判断）。 -/
+  «健全な発達を図るため必要がある» : Ref «第十一条».«指定商品の種類» → Bool
 attribute [provision "9/1", term "割賦販売価格に対する第一回の賦払金の額の標準となるべき割合" actor "主務大臣" en "standard ratio of the first installment to the installment sale price, as publicly notified"] «割賦販売法».«第九条».«第九条の事実».«告示した第一回の賦払金の割合»
 attribute [provision "9/1", term "代金の支払の標準となるべき期間" actor "主務大臣" en "standard payment period in months, as publicly notified"] «割賦販売法».«第九条».«第九条の事実».«告示した支払の期間の月数»
-
-/-- その（割賦販売の）健全な発達を図るため必要があるとき（主務大臣の判断。誰についての事実でもないので
-規則の引数を読む。）。 -/
-@[provision "9/1", term "その健全な発達を図るため必要があるとき" actor "主務大臣" en "when necessary for the sound development of installment sales" status "open"]
-def «健全な発達を図るため必要があるとき» («健全な発達を図るため必要がある» : Bool) : Prop :=
-  «健全な発達を図るため必要がある» = true
-
-instance (b : Bool) : Decidable («健全な発達を図るため必要があるとき» b) := by
-  unfold «健全な発達を図るため必要があるとき»; infer_instance
+attribute [provision "9/1", term "その健全な発達を図るため必要があるとき" actor "主務大臣" en "when necessary for the sound development of installment sales (the competent minister's judgement)" status "open"] «割賦販売法».«第九条».«第九条の事実».«健全な発達を図るため必要がある»
 
 /-- 第九条: 主務大臣は、第二条第一項第一号に規定する割賦販売（前払式割賦販売を除く。）について、
 その健全な発達を図るため必要があるときは、指定商品ごとに、割賦販売価格に対する第一回の賦払金の額
 の標準となるべき割合及び代金の支払の標準となるべき期間を定め、これを告示するものとする。期限の定めは
-なく、特定の者に対して負う義務ではない。 -/
-@[provision "9/1", term "これを告示するものとする" en "public notice of standard terms"]
-def «主務大臣の告示の義務» («健全な発達を図るため必要がある» : Bool)
-    («主務大臣» : Ref «国家行政組織法».«行政機関») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «健全な発達を図るため必要があるとき» «健全な発達を図るため必要がある» then
+なく、特定の者に対して負う義務ではない。指定商品ごとに判断する。 -/
+@[provision "9/1", term "主務大臣は、第二条第一項第一号に規定する割賦販売（第十一条に規定する前払式割賦販売を除く。以下次条において同じ。）について、その健全な発達を図るため必要があるときは、指定商品ごとに、割賦販売価格に対する第一回の賦払金の額の標準となるべき割合及び第二条第一項第一号に規定する割賦販売に係る代金の支払の標準となるべき期間を定め、これを告示するものとする" actor "主務大臣" en "the competent minister shall, when necessary for the sound development of such installment sales, set for each designated commodity the standard ratio of the first installment and the standard payment period, and publicly notify them"]
+def «主務大臣の告示の義務» (w : «第九条の事実») («主務大臣» : Ref «国家行政組織法».«行政機関»)
+    («指定商品» : Ref «第十一条».«指定商品の種類») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
+  if w.«健全な発達を図るため必要がある» «指定商品» = true then
     some { obligor := .organ «主務大臣», owedTo := .none, deadline := .continuing }
   else none
 
 /-- 義務が生じているときは、当該指定商品について割合と期間を定めて告示した。 -/
 @[provision "9/1"]
-def «主務大臣の告示の義務を満たす» (w : «第九条の事実») («健全な発達を図るため必要がある» : Bool)
+def «主務大臣の告示の義務を満たす» (w : «第九条の事実»)
     («主務大臣» : Ref «国家行政組織法».«行政機関») («指定商品» : Ref «第十一条».«指定商品の種類») : Prop :=
-  ∀ _d ∈ («主務大臣の告示の義務» «健全な発達を図るため必要がある» «主務大臣»).toList,
+  ∀ _d ∈ («主務大臣の告示の義務» w «主務大臣» «指定商品»).toList,
     (w.«告示した第一回の賦払金の割合» «指定商品»).isSome = true ∧
     (w.«告示した支払の期間の月数» «指定商品»).isSome = true
 
-instance (w : «第九条の事実») (b : Bool) (m : Ref «国家行政組織法».«行政機関»)
-    (g : Ref «第十一条».«指定商品の種類») : Decidable («主務大臣の告示の義務を満たす» w b m g) := by
+instance (w : «第九条の事実») (m : Ref «国家行政組織法».«行政機関»)
+    (g : Ref «第十一条».«指定商品の種類») : Decidable («主務大臣の告示の義務を満たす» w m g) := by
   unfold «主務大臣の告示の義務を満たす»; infer_instance
 
 end «第九条»

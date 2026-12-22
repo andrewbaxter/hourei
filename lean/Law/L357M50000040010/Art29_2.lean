@@ -35,10 +35,11 @@ structure «第二十九条の二の事実» extends «銀行法».«第四十�
   当該外国銀行外国営業所の代理又は媒介に該当すると認められるか（評価）。 -/
   «第二十九条の二_別の法人とみなした場合に外国銀行外国営業所の代理又は媒介に該当すると認められる» :
     Ref «銀行法».«第四十七条第三項_取引の仲介» → Bool
+attribute [provision "29_2/1", term "外国銀行支店と当該外国銀行支店に係る外国銀行の外国銀行外国営業所を別の法人とみなした場合に、当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為" en "an act recognised as agency or intermediation for the foreign bank's foreign office if the foreign bank branch and that foreign office were deemed separate legal persons" status "open"] «銀行法施行規則».«第二十九条の二の事実».«第二十九条の二_別の法人とみなした場合に外国銀行外国営業所の代理又は媒介に該当すると認められる»
 
 /-- 第二十九条の二: 外国銀行支店と外国銀行外国営業所を別の法人とみなした場合に、当該外国銀行外国営業所の代理
 又は媒介に該当すると認められる行為である（評価にわたる。）。 -/
-@[provision "29_2/1", term "別の法人とみなした場合に、当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為" en "act recognised as agency or intermediation for the foreign office if treated as a separate legal person" status "open"]
+@[provision "29_2/1", term "外国銀行支店と当該外国銀行支店に係る外国銀行の外国銀行外国営業所を別の法人とみなした場合に、当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為" en "an act recognised as agency or intermediation for the foreign bank's foreign office if the foreign bank branch and that foreign office were deemed separate legal persons" status "open"]
 def «第二十九条の二_別の法人とみなした場合に代理又は媒介に該当すると認められる»
     (w : «第二十九条の二の事実») (t : Ref «銀行法».«第四十七条第三項_取引の仲介») : Prop :=
   w.«第二十九条の二_別の法人とみなした場合に外国銀行外国営業所の代理又は媒介に該当すると認められる» t = true
@@ -50,8 +51,8 @@ instance (w : «第二十九条の二の事実») (t : Ref «銀行法».«第�
 /-- 第二十九条の二: 法第四十七条第三項に規定する内閣府令で定めるもの（外国銀行の業務の代理又は媒介に相当する
 取引の仲介）は、外国銀行支店と当該外国銀行支店に係る外国銀行の外国銀行外国営業所を別の法人とみなした場合に、
 当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為とする。 -/
-@[provision "29_2/1", term "法第四十七条第三項に規定する内閣府令で定めるもの"
-    en "intermediation specified under Article 47(3) of the Act", defines «銀行法».«第四十七条第三項_内閣府令で定める取引の仲介»]
+@[provision "29_2/1", term "法第四十七条第三項に規定する内閣府令で定めるものは、外国銀行支店と当該外国銀行支店に係る外国銀行の外国銀行外国営業所を別の法人とみなした場合に、当該外国銀行の外国銀行外国営業所の代理又は媒介に該当すると認められる行為とする"
+    en "what is specified by Cabinet Office Order under Article 47(3) of the Act is an act recognised as agency or intermediation for the foreign bank's foreign office if the foreign bank branch and that foreign office were deemed separate legal persons", defines «銀行法».«第四十七条第三項_内閣府令で定める取引の仲介»]
 def «第二十九条の二_外国銀行の業務の代理又は媒介に相当する取引の仲介»
     (w : «第二十九条の二の事実») («外国銀行» : Ref «民法».«人»)
     (t : Ref «銀行法».«第四十七条第三項_取引の仲介») : Prop :=

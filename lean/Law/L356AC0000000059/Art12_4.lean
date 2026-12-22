@@ -29,7 +29,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第十二条の四: その者がいずれかの持分会社（この状況の人から探す。）の無限責任社員又は業務を執行する社員となつて
 いる（主体の地位を問わない内容）。 -/
-@[provision "12_4/1"]
+@[provision "12_4/1", term "持分会社の無限責任社員又は業務を執行する社員となる" en "become an unlimited partner or managing partner of a membership company"]
 def «第十二条の四_持分会社の無限責任社員又は業務を執行する社員となつている»
     (w : «第五十二条の十九の事実») («社員» : Ref «民法».«人») : Prop :=
   ∃ m ∈ w.«この状況の人», «持分会社の無限責任社員又は業務を執行する社員» w m «社員»
@@ -40,7 +40,7 @@ instance (w : «第五十二条の十九の事実») (p : Ref «民法».«人»
 
 /-- 第十二条の四: 銀行は、持分会社の無限責任社員又は業務を執行する社員となることができない。
 銀行がこれに反していずれかの持分会社の無限責任社員又は業務を執行する社員となつているかを判定する。 -/
-@[provision "12_4/1", term "持分会社の無限責任社員又は業務を執行する社員となる" en "has become an unlimited partner or managing partner of a membership company"]
+@[provision "12_4/1", term "銀行は、持分会社の無限責任社員又は業務を執行する社員となることができない" en "a bank may not become an unlimited partner or managing partner of a membership company"]
 def «第十二条の四に反して持分会社の無限責任社員等となつている» (w : «第五十二条の十九の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧

@@ -68,37 +68,18 @@ structure «第三十五条の十一の事実» extends «第二十条の三».�
     («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») → («決算期» : Date) → Nat
   /-- その決算期の決算において供託備金として積み立てた額（円）。 -/
   «第三十五条の十一_積み立てた供託備金の額» : («指定受託機関» : Ref «民法».«人») → («決算期» : Date) → Nat
-attribute [provision "35_11/1", term "受託した供託委託契約" paraphrase "供託委託契約" en "deposit entrustment contracts accepted in trust"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_受託した供託委託契約»
+attribute [provision "35_11/1/1", term "供託委託契約" en "deposit entrustment contracts"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_受託した供託委託契約»
 attribute [provision "35_11/1/2", term "その供託すべきものと認められる金額" en "amount found to be required to be deposited"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_供託すべきものと認められる金額»
-attribute [provision "35_11/1/3", term "訴訟が係属しているために供託していない前受業務保証金の額" paraphrase "現に前受業務保証金の額について訴訟が係属しているために供託していないもの" en "amount of advance-payment business security deposit not deposited because a lawsuit is pending"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_訴訟が係属しているために供託していない前受業務保証金の額»
-attribute [provision "35_11/1", term "供託備金として積み立てた額" paraphrase "供託備金として当該各号に掲げる金額を積み立て" en "amount accumulated as the deposit reserve"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_積み立てた供託備金の額»
+attribute [provision "35_11/1/3", term "現に前受業務保証金の額について訴訟が係属しているために供託していないもの" en "amount of the advance-payment business security deposit currently not deposited because a lawsuit is pending"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_訴訟が係属しているために供託していない前受業務保証金の額»
+attribute [provision "35_11/1", term "積み立て" en "accumulate (the amount accumulated)"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_積み立てた供託備金の額»
 
 /-- 第三十五条の十一: 決算期（規則の引数。指定受託機関の決算期。）。 -/
 @[provision "35_11/1", term "決算期" en "account closing period"]
 def «第三十五条の十一_決算期» («決算期» : Date) : Date := «決算期»
 
-/-- 第三十五条の十一: その契約が、その指定受託機関が受託した供託委託契約（第十八条の三第四項）である。 -/
-@[provision "35_11/1"]
-def «供託備金_供託委託契約である» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
-    («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Prop :=
-  «供託委託契約» ∈ w.«第三十五条の十一_受託した供託委託契約» «指定受託機関» ∧
-  w.«第十八条の三_受託者» «供託委託契約» = «指定受託機関» ∧
-  «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» «供託委託契約»
-
-instance (w : «第三十五条の十一の事実») (p : Ref «民法».«人»)
-    (c : Ref «第十八条の三».«第十八条の三の供託委託契約») : Decidable («供託備金_供託委託契約である» w p c) := by
-  unfold «供託備金_供託委託契約である»; infer_instance
-
-/-- 第三十五条の十一: その指定受託機関が受託した供託委託契約（受託者がその機関であり、供託委託契約であるもの）。 -/
-@[provision "35_11/1"]
-def «供託備金_受託した供託委託契約» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人») :
-    List (Ref «第十八条の三».«第十八条の三の供託委託契約») :=
-  (w.«第三十五条の十一_受託した供託委託契約» «指定受託機関»).filter
-    (fun c => decide («供託備金_供託委託契約である» w «指定受託機関» c))
-
 /-- 第一号: 決算期までに供託の指示（第二十条の三第二項本文又は第三項）を受け、その供託委託契約に
 基づいて前受業務保証金を供託すべきものとなつた。 -/
-@[provision "35_11/1/1"]
+@[provision "35_11/1/1", term "供託すべき" en "required to be deposited"]
 def «決算期までに供託すべきものとなつた» (w : «第三十五条の十一の事実») («決算期» : Date)
     («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Prop :=
   ∃ i ∈ w.«第二十条の三_受託者が受けた指示» «供託委託契約»,
@@ -108,50 +89,57 @@ instance (w : «第三十五条の十一の事実») (d : Date) (c : Ref «第�
     Decidable («決算期までに供託すべきものとなつた» w d c) := by
   unfold «決算期までに供託すべきものとなつた»; infer_instance
 
-/-- 第一号: 決算期までにその供託委託契約に基づいて供託した前受業務保証金の額。 -/
-@[provision "35_11/1/1"]
-def «決算期までに供託した額» (w : «第三十五条の十一の事実») («決算期» : Date)
-    («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Nat :=
-  (((w.«第二十条の三_供託委託契約に基づく供託» «供託委託契約»).filter
-      (fun k => decide (w.«第十六条_供託の日» k ≤ «第三十五条の十一_決算期» «決算期»))).map
-    («第二十条の三».«受託者が供託した額» w.«to第二十条の三の事実»)).sum
-
 /-- 第一号: 一の供託委託契約について、供託すべき前受業務保証金の額（委託額に相当する額）のうち決算期
-までにその供託が終わらないもの（第三号に数える額を除く。）。 -/
-@[provision "35_11/1/1"]
+までにその供託が終わらないもの（第三号に数える額を除く。）。決算期までに供託した額は、その契約に基づく供託のうち供託の日が
+決算期以前のものの額の合計。 -/
+@[provision "35_11/1/1", term "前受業務保証金の額のうちに決算期までにその供託が終わらないもの"
+    en "the portion of the advance-payment business security deposit whose deposit has not been completed by the account closing date"]
 def «決算期までに供託が終わらない額» (w : «第三十五条の十一の事実») («決算期» : Date)
     («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») : Nat :=
-  w.«第十八条の三_委託額» «供託委託契約» - «決算期までに供託した額» w «決算期» «供託委託契約» -
+  w.«第十八条の三_委託額» «供託委託契約» -
+    (((w.«第二十条の三_供託委託契約に基づく供託» «供託委託契約»).filter
+      (fun k => decide (w.«第十六条_供託の日» k ≤ «第三十五条の十一_決算期» «決算期»))).map
+      («第二十条の三».«受託者が供託した額» w.«to第二十条の三の事実»)).sum -
     w.«第三十五条の十一_訴訟が係属しているために供託していない前受業務保証金の額» «供託委託契約» «決算期»
 
 /-- 第一号: 供託委託契約に基づいて供託すべき前受業務保証金の額のうちに決算期までにその供託が
 終わらないものがある場合においては、その金額。 -/
-@[provision "35_11/1/1"]
+@[provision "35_11/1/1", term "供託委託契約に基づいて供託すべき前受業務保証金の額のうちに決算期までにその供託が終わらないものがある場合においては、その金額"
+    en "where any portion of the advance-payment business security deposit to be deposited under deposit entrustment contracts has not been deposited by the account closing date, that amount"]
 def «供託備金第一号の金額» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
     («決算期» : Date) : Nat :=
-  (((«供託備金_受託した供託委託契約» w «指定受託機関»).filter
+  ((((w.«第三十五条の十一_受託した供託委託契約» «指定受託機関»).filter
+      (fun c => decide (w.«第十八条の三_受託者» c = «指定受託機関» ∧
+        «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» c))).filter
       (fun c => decide («決算期までに供託すべきものとなつた» w «決算期» c))).map
     («決算期までに供託が終わらない額» w «決算期»)).sum
 
 /-- 第二号: 供託委託契約に基づいて供託する義務が生じたと認められる前受業務保証金の額がある場合に
 おいては、その供託すべきものと認められる金額（決算期までに指示を受けていない供託委託契約について）。 -/
-@[provision "35_11/1/2"]
+@[provision "35_11/1/2", term "供託委託契約に基づいて供託する義務が生じたと認められる前受業務保証金の額がある場合においては、その供託すべきものと認められる金額"
+    en "where there is an advance-payment business security deposit for which an obligation to deposit under a deposit entrustment contract is found to have arisen, the amount found to be required to be deposited"]
 def «供託備金第二号の金額» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
     («決算期» : Date) : Nat :=
-  (((«供託備金_受託した供託委託契約» w «指定受託機関»).filter
+  ((((w.«第三十五条の十一_受託した供託委託契約» «指定受託機関»).filter
+      (fun c => decide (w.«第十八条の三_受託者» c = «指定受託機関» ∧
+        «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» c))).filter
       (fun c => decide (¬ «決算期までに供託すべきものとなつた» w «決算期» c))).map
     (fun c => w.«第三十五条の十一_供託すべきものと認められる金額» c «決算期»)).sum
 
 /-- 第三号: 現に前受業務保証金の額について訴訟が係属しているために供託していないものがある場合に
 おいては、その金額。 -/
-@[provision "35_11/1/3"]
+@[provision "35_11/1/3", term "現に前受業務保証金の額について訴訟が係属しているために供託していないものがある場合においては、その金額"
+    en "where any advance-payment business security deposit is currently not deposited because a lawsuit is pending, that amount"]
 def «供託備金第三号の金額» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
     («決算期» : Date) : Nat :=
-  ((«供託備金_受託した供託委託契約» w «指定受託機関»).map
+  (((w.«第三十五条の十一_受託した供託委託契約» «指定受託機関»).filter
+      (fun c => decide (w.«第十八条の三_受託者» c = «指定受託機関» ∧
+        «第十八条の三».«有効な供託委託契約» w.«to第十八条の三の事実» c))).map
     (fun c => w.«第三十五条の十一_訴訟が係属しているために供託していない前受業務保証金の額» c «決算期»)).sum
 
 /-- 第三十五条の十一: 次の各号の一に掲げる金額がある（いずれかの号の金額が零でない。）。 -/
-@[provision "35_11/1"]
+@[provision "35_11/1", term "次の各号の一に掲げる金額がある場合においては"
+    en "where there is an amount listed in any of the following items"]
 def «供託備金の各号の一に掲げる金額がある» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
     («決算期» : Date) : Prop :=
   0 < «供託備金第一号の金額» w «指定受託機関» «決算期» ∨
@@ -163,7 +151,7 @@ instance (w : «第三十五条の十一の事実») (p : Ref «民法».«人»
   unfold «供託備金の各号の一に掲げる金額がある»; infer_instance
 
 /-- 第三十五条の十一: 供託備金として積み立てるべき金額（金額のある各号に掲げる金額の合計額）。 -/
-@[provision "35_11/1", term "供託備金" en "deposit reserve"]
+@[provision "35_11/1", term "供託備金として当該各号に掲げる金額" en "the amounts listed in those items, as the deposit reserve"]
 def «供託備金として積み立てるべき金額» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人»)
     («決算期» : Date) : Nat :=
   «供託備金第一号の金額» w «指定受託機関» «決算期» + «供託備金第二号の金額» w «指定受託機関» «決算期» +
@@ -172,7 +160,8 @@ def «供託備金として積み立てるべき金額» (w : «第三十五条�
 /-- 第三十五条の十一: 指定受託機関は、決算期ごとに、次の各号の一に掲げる金額がある場合においては、
 供託備金として当該各号に掲げる金額を積み立てなければならない。指定受託機関が負い、特定の者に対して負うもの
 でない、その決算期について継続する義務。 -/
-@[provision "35_11/1", term "供託備金の積立て" paraphrase "供託備金として当該各号に掲げる金額を積み立てなければならない" en "accumulation of the deposit reserve"]
+@[provision "35_11/1", term "指定受託機関は、決算期ごとに、次の各号の一に掲げる金額がある場合においては、供託備金として当該各号に掲げる金額を積み立てなければならない"
+    en "a designated trust institution must, for each account closing period, where there is an amount listed in any of the following items, accumulate that amount as the deposit reserve"]
 def «供託備金の積立義務» (w : «第三十五条の十一の事実») («指定受託機関» : Ref «民法».«人») («決算期» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定受託機関» w.«to第十八条の三の事実» «指定受託機関» ∧

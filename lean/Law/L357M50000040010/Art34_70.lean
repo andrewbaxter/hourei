@@ -11,9 +11,8 @@ import Law.L356AC0000000059.Art52_67
   することができる（勧告）こととすることである。手続実施基本契約がこれを内容とするかは、契約の文言について
   の入力（調査と勧告の二つ）とする。
 * 法第五十二条の六十七の `«第二項第十一号の内容»` は入力（委任事項）のままであり、それを置き換えるときは本条の
-  `«第三十四条の七十の事項を内容とする»` を呼ぶ（`defines` 属性）。本条の
-  `«手続実施基本契約が法第五十二条の六十七第二項に適合する_本条による»` は、同項第一号〜第十号に本条の事項を
-  併せた判断である。
+  `«第三十四条の七十の事項を内容とする»` を呼ぶ（`defines` 属性）。同項第一号〜第十号に
+  本条の事項を併せた判断は、本文に文言のない補助であるため置かない。
 * 「加入銀行業関係業者（法第五十二条の六十五第二項に規定する加入銀行業関係業者をいう。以下同じ。）」は同項の
   加入銀行業関係業者を指す定義規定である。本条では契約の文言の中で用いられるだけで、ある者が加入銀行業関係業者
   であるかは判断しない（手続実施基本契約の相手方がそれである。）。
@@ -52,14 +51,14 @@ structure «第三十四条の七十の事実» extends «第五十二条の六�
   /-- 指定紛争解決機関は、その場合に、当該加入銀行業関係業者に対して、その義務の履行を勧告することが
   できることを、その業務規程の手続実施基本契約が内容とするか。 -/
   «第三十四条の七十_義務の履行を勧告することができること» : Ref «第五十二条の六十七の業務規程» → Bool
-attribute [provision "34_70/1", term "和解で定められた義務の履行状況を調査することができることを内容とする" paraphrase "和解で定められた義務の履行状況を調査し" en "provides that the organization may investigate the status of performance of obligations set in a settlement"] «銀行法施行規則».«第三十四条の七十の事実».«第三十四条の七十_和解で定められた義務の履行状況を調査することができること»
-attribute [provision "34_70/1", term "その義務の履行を勧告することができることを内容とする" paraphrase "その義務の履行を勧告することができること" en "provides that the organization may recommend that the member perform the obligations"] «銀行法施行規則».«第三十四条の七十の事実».«第三十四条の七十_義務の履行を勧告することができること»
+attribute [provision "34_70/1", term "紛争解決手続における和解で定められた義務の履行状況を調査し" en "investigate the status of performance of obligations set in a settlement in dispute resolution procedures"] «銀行法施行規則».«第三十四条の七十の事実».«第三十四条の七十_和解で定められた義務の履行状況を調査することができること»
+attribute [provision "34_70/1", term "当該加入銀行業関係業者に対して、その義務の履行を勧告することができる" en "may recommend to the member bank-business-related operator that it perform the obligations"] «銀行法施行規則».«第三十四条の七十の事実».«第三十四条の七十_義務の履行を勧告することができること»
 
 /-- 第一項: 法第五十二条の六十七第二項第十一号に規定する内閣府令で定める事項は、指定紛争解決機関は、当事者で
 ある加入銀行業関係業者の顧客の申出があるときは、紛争解決手続における和解で定められた義務の履行状況を調査し、
 当該加入銀行業関係業者に対して、その義務の履行を勧告することができることとする。業務規程が定める手続実施
 基本契約がこれを内容とする。 -/
-@[provision "34_70/1", term "和解で定められた義務の履行状況の調査及び履行の勧告" paraphrase "義務の履行状況を調査し、当該加入銀行業関係業者に対して、その義務の履行を勧告する" en "investigation of performance of settlement obligations and recommendation to perform", defines «銀行法».«第二項第十一号の内容»]
+@[provision "34_70/1", term "法第五十二条の六十七第二項第十一号に規定する内閣府令で定める事項は、指定紛争解決機関は、当事者である加入銀行業関係業者（法第五十二条の六十五第二項に規定する加入銀行業関係業者をいう。以下同じ。）の顧客の申出があるときは、紛争解決手続における和解で定められた義務の履行状況を調査し、当該加入銀行業関係業者に対して、その義務の履行を勧告することができることとする" en "the matters specified by Cabinet Office Order under Article 52-67, paragraph 2, item 11 of the Act are that, upon request by a customer of a member bank-business-related operator (meaning a member bank-business-related operator as prescribed in Article 52-65, paragraph 2 of the Act; the same applies hereinafter) that is a party, the designated dispute resolution organization may investigate the status of performance of obligations set in a settlement in dispute resolution procedures and recommend to that operator that it perform the obligations", defines «銀行法».«第二項第十一号の内容»]
 def «第三十四条の七十の事項を内容とする» (w : «第三十四条の七十の事実»)
     («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
   w.«第三十四条の七十_和解で定められた義務の履行状況を調査することができること» «業務規程» = true ∧
@@ -68,26 +67,5 @@ def «第三十四条の七十の事項を内容とする» (w : «第三十四�
 instance (w : «第三十四条の七十の事実») (k : Ref «第五十二条の六十七の業務規程») :
     Decidable («第三十四条の七十の事項を内容とする» w k) := by
   unfold «第三十四条の七十の事項を内容とする»; infer_instance
-
-/-- 第一項: 業務規程が定める手続実施基本契約が法第五十二条の六十七第二項各号の事項を内容とする（第十一号の
-内閣府令で定める事項を本条の事項として判断する。）。 -/
-@[provision "34_70/1"]
-def «手続実施基本契約が法第五十二条の六十七第二項に適合する_本条による» (w : «第三十四条の七十の事実»)
-    («業務規程» : Ref «第五十二条の六十七の業務規程») : Prop :=
-  «第二項第一号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第二号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第三号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第四号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第五号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第六号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第七号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第八号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第九号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第二項第十号の内容» w.«to第五十二条の六十七の業務規程の事実» «業務規程» ∧
-  «第三十四条の七十の事項を内容とする» w «業務規程»
-
-instance (w : «第三十四条の七十の事実») (k : Ref «第五十二条の六十七の業務規程») :
-    Decidable («手続実施基本契約が法第五十二条の六十七第二項に適合する_本条による» w k) := by
-  unfold «手続実施基本契約が法第五十二条の六十七第二項に適合する_本条による»; infer_instance
 
 end «銀行法施行規則»

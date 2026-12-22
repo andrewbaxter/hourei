@@ -44,8 +44,7 @@ structure «第三十四条の六十四の二十四の事実» extends «銀行�
 
 /-- 第三十四条の六十四の二十四: その者が会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置いている
 （第三十四条の六十三の六十六の事実で問う。）。 -/
-@[provision "34_64_24/1", term "会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置いている"
-    paraphrase "その会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置き"
+@[provision "34_64_24/1", term "その会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置き"
     en "keeps its member list at the office of the certified association"]
 def «第三十四条の六十四の二十四_会員名簿を代行事業者協会の事務所に備え置いている»
     (w : «第三十四条の六十四の二十四の事実») (p : Ref «民法».«人») : Prop :=
@@ -57,7 +56,8 @@ instance (w : «第三十四条の六十四の二十四の事実») (p : Ref «�
 
 /-- 第三十四条の六十四の二十四: その者が会員名簿を事務所に備え置き、公衆の縦覧に供している（備え置く者の地位を
 問わない内容。第三十四条の六十三の六十六と同文）。 -/
-@[provision "34_64_24/1"]
+@[provision "34_64_24/1", term "その会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置き、公衆の縦覧に供する"
+    en "keeps its member list at the office of the association and makes it available for public inspection"]
 def «第三十四条の六十四の二十四_会員名簿を事務所に備え置き縦覧に供している»
     (w : «第三十四条の六十四の二十四の事実») (p : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の二十四_会員名簿を代行事業者協会の事務所に備え置いている» w p ∧
@@ -69,7 +69,8 @@ instance (w : «第三十四条の六十四の二十四の事実») (p : Ref «�
 
 /-- 第三十四条の六十四の二十四: 認定電子決済等代行事業者協会は、会員名簿を事務所に備え置き、公衆の縦覧に
 供するものとする（期限の定めのない継続的な義務。協会が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_64_24/1", term "会員名簿の備置き及び縦覧" paraphrase "事務所に備え置き、公衆の縦覧に供するものとする" en "keeping the member list at the office for public inspection (certified association of electronic payment intermediary service providers)"]
+@[provision "34_64_24/1", term "認定電子決済等代行事業者協会は、その会員名簿を当該認定電子決済等代行事業者協会の事務所に備え置き、公衆の縦覧に供するものとする"
+    en "keeping the member list at the office for public inspection (certified association of electronic payment intermediary service providers)"]
 def «第三十四条の六十四の二十四_会員名簿の備置き及び縦覧義務» (w : «第三十四条の六十四の二十四の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

@@ -44,17 +44,17 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 銀行が支店その他の営業所についてしようとする一の行為。 -/
-@[provision "8/1", entity]
+@[provision "8/1", term "支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止" en "establishment, change of location (including change of location of the head office), change of type or abolition of a branch or other business office", entity]
 structure «第八条の営業所についての行為» where
   deriving Repr, DecidableEq
 
 /-- 第三項・第四項: 銀行が締結し、又は終了しようとする、業務を委託する旨の一の契約。 -/
-@[provision "8/3", entity]
+@[provision "8/3", term "契約" en "contract", entity]
 structure «第八条第三項の委託契約» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 支店その他の営業所についてしようとする行為の種類。 -/
-@[provision "8/1"]
+@[provision "8/1", term "設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止" en "establishment, change of location (including change of location of the head office), change of type or abolition"]
 inductive «第八条_営業所についての行為の種類» where
   /-- 設置。 -/
   | «設置»
@@ -65,6 +65,10 @@ inductive «第八条_営業所についての行為の種類» where
   /-- 廃止。 -/
   | «廃止»
   deriving Repr, DecidableEq
+attribute [provision "8/1", term "設置" en "establishment"] «銀行法».«第八条_営業所についての行為の種類».«設置»
+attribute [provision "8/1", term "位置の変更（本店の位置の変更を含む。）" en "change of location (including change of location of the head office)"] «銀行法».«第八条_営業所についての行為の種類».«位置の変更»
+attribute [provision "8/1", term "種類の変更" en "change of type"] «銀行法».«第八条_営業所についての行為の種類».«種類の変更»
+attribute [provision "8/1", term "廃止" en "abolition"] «銀行法».«第八条_営業所についての行為の種類».«廃止»
 
 /-- 第八条の判断に必要な、銀行が営業所についてしようとする行為と、外国において業務を委託する旨の契約に関する
 事実（行為ごと、契約ごと）。銀行・子会社・銀行代理行為は第二条、外国において銀行業を営む者は施行令第一条の二の
@@ -111,45 +115,52 @@ structure «第八条の事実» extends «銀行代理業の事実», «銀行�
   «第八条第四項_委託契約を届け出た日» : Ref «第八条第三項の委託契約» → Option Date
   /-- 第四項: 内閣府令で定めるところにより届け出たか。 -/
   «第八条第四項_内閣府令で定めるところにより届け出た» : Ref «第八条第三項の委託契約» → Bool
-attribute [provision "8/1", term "営業所についてしようとする行為" paraphrase "支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止" en "act to be taken regarding the business office"] «銀行法».«第八条の事実».«第八条_営業所についてしようとする行為の種類»
-attribute [provision "8/1", term "行為をしようとする日" paraphrase "変更又は廃止をしようとするとき" en "date on which the act is to be taken"] «銀行法».«第八条の事実».«第八条_営業所について行為をしようとする日»
-attribute [provision "8/1", term "届け出た日" paraphrase "内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第八条の事実».«第八条第一項_営業所の設置等を届け出た日»
-attribute [provision "8/1", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、内閣総理大臣に届け出なければならない" en "has made the notification in the manner specified by Cabinet Office Order"] «銀行法».«第八条の事実».«第八条第一項_内閣府令で定めるところにより届け出た»
-attribute [provision "8/2", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization was obtained"] «銀行法».«第八条の事実».«第八条第二項_外国の営業所の設置等の認可を受けた日»
-attribute [provision "8/2", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "has obtained the authorization in the manner specified by Cabinet Office Order"] «銀行法».«第八条の事実».«第八条第二項_内閣府令で定めるところにより認可を受けた»
+attribute [provision "8/1", term "銀行は、日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止をしようとする" en "the bank intends to establish, change the location (including of the head office), change the type of or abolish a business office in Japan"] «銀行法».«第八条の事実».«第八条_営業所について行為をしようとする者»
+attribute [provision "8/1", term "支店その他の営業所" en "branch or other business office"] «銀行法».«第八条の事実».«第八条_行為の対象の営業所»
+attribute [provision "8/1", term "設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止" en "establishment, change of location (including change of location of the head office), change of type or abolition"] «銀行法».«第八条の事実».«第八条_営業所についてしようとする行為の種類»
+attribute [provision "8/1", term "支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止をしようとする" en "intends to establish, change the location of, change the type of or abolish a branch or other business office"] «銀行法».«第八条の事実».«第八条_営業所について行為をしようとする日»
+attribute [provision "8/1", term "内閣府令で定める場合" en "falls under the cases specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第一項_内閣府令で定める場合に該当する»
+attribute [provision "8/2", term "内閣府令で定める場合" en "falls under the cases specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第二項_内閣府令で定める場合に該当する»
+attribute [provision "8/1", term "内閣総理大臣に届け出" en "notify the Prime Minister"] «銀行法».«第八条の事実».«第八条第一項_営業所の設置等を届け出た日»
+attribute [provision "8/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第一項_内閣府令で定めるところにより届け出た»
+attribute [provision "8/2", term "内閣総理大臣の認可を受け" en "receive the authorization of the Prime Minister"] «銀行法».«第八条の事実».«第八条第二項_外国の営業所の設置等の認可を受けた日»
+attribute [provision "8/2", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第二項_内閣府令で定めるところにより認可を受けた»
+attribute [provision "8/3", term "第二条第十四項各号に掲げる行為" en "acts listed in the items of Article 2, paragraph 14"] «銀行法».«第八条の事実».«第八条第三項_委託する行為»
 attribute [provision "8/3", term "外国において委託する" en "entrusts the acts abroad"] «銀行法».«第八条の事実».«第八条第三項_外国において委託する»
-attribute [provision "8/3", term "契約を締結し、又は終了しようとする日" paraphrase "契約を締結しようとするとき、又は当該契約を終了しようとするとき" en "date on which the contract is to be concluded or terminated"] «銀行法».«第八条の事実».«第八条第三項_契約を締結し又は終了しようとする日»
-attribute [provision "8/3", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受けなければならない" en "date on which authorization was obtained"] «銀行法».«第八条の事実».«第八条第三項_委託契約の認可を受けた日»
-attribute [provision "8/3", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "has obtained the authorization in the manner specified by Cabinet Office Order"] «銀行法».«第八条の事実».«第八条第三項_内閣府令で定めるところにより認可を受けた»
-attribute [provision "8/4", term "届け出た日" paraphrase "あらかじめ、内閣総理大臣に届け出なければならない" en "date of notification to the Prime Minister"] «銀行法».«第八条の事実».«第八条第四項_委託契約を届け出た日»
-attribute [provision "8/4", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、あらかじめ、内閣総理大臣に届け出なければならない" en "has made the notification in the manner specified by Cabinet Office Order"] «銀行法».«第八条の事実».«第八条第四項_内閣府令で定めるところにより届け出た»
+attribute [provision "8/4", term "当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める者との間で同項の契約" en "contract under that paragraph with a foreign bank that is a subsidiary of the bank or another person specified by Cabinet Office Order"] «銀行法».«第八条の事実».«第八条第三項_契約の相手方»
+attribute [provision "8/4", term "その他の内閣府令で定める者" en "is another person specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第四項_相手方がその他の内閣府令で定める者に該当する»
+attribute [provision "8/3", term "締結しようとするとき、又は当該契約を終了しようとする" en "intends to conclude or terminate the contract"] «銀行法».«第八条の事実».«第八条第三項_契約を締結し又は終了しようとする日»
+attribute [provision "8/3", term "内閣総理大臣の認可を受け" en "receive the authorization of the Prime Minister"] «銀行法».«第八条の事実».«第八条第三項_委託契約の認可を受けた日»
+attribute [provision "8/3", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第三項_内閣府令で定めるところにより認可を受けた»
+attribute [provision "8/4", term "内閣総理大臣に届け出" en "notify the Prime Minister"] «銀行法».«第八条の事実».«第八条第四項_委託契約を届け出た日»
+attribute [provision "8/4", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第八条の事実».«第八条第四項_内閣府令で定めるところにより届け出た»
 
 /-! ## 権限 -/
 
 /-- 第一項: 営業所の設置等の届出を受ける権限。 -/
-@[provision "8/1", term "届出" context "営業所の設置等" paraphrase "内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of establishment etc. of business offices"]
+@[provision "8/1", term "内閣総理大臣に届け出なければならない"
+    en "must notify the Prime Minister (authority to receive the notification of establishment etc. of business offices)"]
 def «第八条第一項の届出の受理の権限» : Ref «権限» := named% "銀行法第八条第一項の届出の受理"
 
 /-- 第二項: 外国の営業所の設置等の認可の権限。 -/
-@[provision "8/2", term "認可" context "外国の営業所の設置等" paraphrase "内閣総理大臣の認可"
+@[provision "8/2", term "認可"
     en "authority to authorize establishment etc. of business offices abroad"]
 def «第八条第二項の認可の権限» : Ref «権限» := named% "銀行法第八条第二項の認可"
 
 /-- 第三項: 外国における業務の委託契約の締結又は終了の認可の権限。 -/
-@[provision "8/3", term "認可" context "外国における業務の委託契約" paraphrase "内閣総理大臣の認可"
+@[provision "8/3", term "認可"
     en "authority to authorize contracts entrusting banking agency acts abroad"]
 def «第八条第三項の認可の権限» : Ref «権限» := named% "銀行法第八条第三項の認可"
 
 /-- 第四項: 子会社等との外国における業務の委託契約の届出を受ける権限。 -/
-@[provision "8/4", term "届出" context "子会社等との外国における業務の委託契約" paraphrase "内閣総理大臣に届け出なければならない"
-    en "authority to receive the notification of contracts entrusting banking agency acts abroad"]
+@[provision "8/4", term "内閣総理大臣に届け出なければならない"
+    en "must notify the Prime Minister (authority to receive the notification of contracts entrusting banking agency acts abroad)"]
 def «第八条第四項の届出の受理の権限» : Ref «権限» := named% "銀行法第八条第四項の届出の受理"
 
 /-! ## 第一項・第二項 営業所の設置等 -/
 
 /-- 第一項・第二項: 当該行為が当該銀行のする行為であり、その営業所が日本にある（外国にない）。 -/
-@[provision "8/1"]
+@[provision "8/1", term "日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止をしようとする" en "intends to establish, change the location of (including of the head office), change the type of or abolish a branch or other business office in Japan"]
 def «第八条_日本における営業所についての行為» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Prop :=
   w.«第八条_営業所について行為をしようとする者» x = «銀行» ∧
@@ -160,7 +171,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
   unfold «第八条_日本における営業所についての行為»; infer_instance
 
 /-- 第二項: 当該行為が当該銀行のする行為であり、その営業所が外国にある。 -/
-@[provision "8/2"]
+@[provision "8/2", term "外国において支店その他の営業所の設置、種類の変更又は廃止をしようとする" en "intends to establish, change the type of or abolish a branch or other business office abroad"]
 def «第八条_外国における営業所についての行為» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Prop :=
   w.«第八条_営業所について行為をしようとする者» x = «銀行» ∧
@@ -171,7 +182,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
   unfold «第八条_外国における営業所についての行為»; infer_instance
 
 /-- 第一項: 届出を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "8/1", term "内閣府令で定める場合" context "第八条第一項" en "cases specified by Cabinet Office Order exempt from notification of establishment etc. of offices" status "delegated"]
+@[provision "8/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from notification of establishment etc. of offices" status "delegated"]
 def «第八条第一項の内閣府令で定める場合» (w : «第八条の事実») (x : Ref «第八条の営業所についての行為») : Prop :=
   w.«第八条第一項_内閣府令で定める場合に該当する» x = true
 
@@ -181,7 +192,7 @@ instance (w : «第八条の事実») (x : Ref «第八条の営業所につい�
 
 /-- 第一項: 銀行が日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更
 又は廃止をしようとするとき（内閣府令で定める場合を除く。）。 -/
-@[provision "8/1"]
+@[provision "8/1", term "銀行は、日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き" en "when a bank intends to establish, change the location of, change the type of or abolish a business office in Japan, except in cases specified by Cabinet Office Order"]
 def «第八条第一項の届出を要する行為» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -196,7 +207,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 変更又は廃止をしようとするときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣に
 届け出なければならない。「しようとするとき」の届出であり、当該行為をする日までに（あらかじめ）届け出る。
 届出を受ける権限を行う行政機関に対して負う。 -/
-@[provision "8/1", term "営業所の設置等の届出" paraphrase "内閣総理大臣に届け出なければならない" en "notification of establishment etc. of business offices"]
+@[provision "8/1", term "銀行は、日本において支店その他の営業所の設置、位置の変更（本店の位置の変更を含む。）、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣に届け出なければならない" en "when a bank intends to establish, change the location of (including of the head office), change the type of or abolish a branch or other business office in Japan, it must, except in cases specified by Cabinet Office Order, notify the Prime Minister as specified by Cabinet Office Order"]
 def «第八条第一項の届出義務» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第八条第一項の届出を要する行為» w «銀行» x then
@@ -218,7 +229,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
   unfold «第八条第一項の届出義務を満たす»; infer_instance
 
 /-- 第二項: 認可を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "8/2", term "内閣府令で定める場合" context "第八条第二項" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of offices abroad" status "delegated"]
+@[provision "8/2", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of offices abroad" status "delegated"]
 def «第八条第二項の内閣府令で定める場合» (w : «第八条の事実») (x : Ref «第八条の営業所についての行為») : Prop :=
   w.«第八条第二項_内閣府令で定める場合に該当する» x = true
 
@@ -228,7 +239,7 @@ instance (w : «第八条の事実») (x : Ref «第八条の営業所につい�
 
 /-- 第二項: 銀行が外国において支店その他の営業所の設置、種類の変更又は廃止をしようとするとき（内閣府令で
 定める場合を除く。）。外国における位置の変更は含まない。 -/
-@[provision "8/2"]
+@[provision "8/2", term "銀行は、外国において支店その他の営業所の設置、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き" en "when a bank intends to establish, change the type of or abolish a business office abroad, except in cases specified by Cabinet Office Order"]
 def «第八条第二項の認可を要する行為» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -244,7 +255,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない。
 「しようとするとき」の認可であり、当該行為をする日までに（あらかじめ）受ける。認可の権限を行う行政機関に
 対して負う。 -/
-@[provision "8/2", term "外国の営業所の設置等の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of establishment etc. of business offices abroad"]
+@[provision "8/2", term "銀行は、外国において支店その他の営業所の設置、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "when a bank intends to establish, change the type of or abolish a branch or other business office abroad, it must, except in cases specified by Cabinet Office Order, obtain the authorization of the Prime Minister as specified by Cabinet Office Order"]
 def «第八条第二項の認可を受ける義務» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条の営業所についての行為») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第八条第二項の認可を要する行為» w «銀行» x then
@@ -269,7 +280,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 
 /-- 第三項: 銀行が、第二条第十四項各号に掲げる行為（その銀行を本人とするもの）を外国において委託する旨の
 契約である。 -/
-@[provision "8/3"]
+@[provision "8/3", term "第二条第十四項各号に掲げる行為を外国において委託する旨の契約" en "contract to entrust the acts listed in the items of Article 2, paragraph 14 abroad"]
 def «第八条第三項の契約» (w : «第八条の事実») («銀行» : Ref «民法».«人») (x : Ref «第八条第三項の委託契約») :
     Prop :=
   w.«第八条第三項_外国において委託する» x = true ∧
@@ -285,7 +296,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 /-- 第四項: 当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める
 者（委任事項。例示の者は子会社であること及び外国において銀行業を営むことで判定し、その他の者は入力と
 する。）。 -/
-@[provision "8/4", term "当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める者" en "a foreign bank that is a subsidiary of the bank and other persons specified by Cabinet Office Order" status "delegated"]
+@[provision "8/4", term "その他の内閣府令で定める者" en "other persons specified by Cabinet Office Order" status "delegated"]
 def «第八条第四項_その他の内閣府令で定める者» (w : «第八条の事実») (x : Ref «第八条第三項の委託契約») : Prop :=
   w.«第八条第四項_相手方がその他の内閣府令で定める者に該当する» x = true
 
@@ -295,7 +306,7 @@ instance (w : «第八条の事実») (x : Ref «第八条第三項の委託契�
 
 /-- 第四項: 契約の相手方が、当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者、又はその他の
 内閣府令で定める者である。 -/
-@[provision "8/4"]
+@[provision "8/4", term "当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める者" en "a person that, under the laws of a foreign state, carries on banking business abroad and is a subsidiary of the bank, or another person specified by Cabinet Office Order"]
 def «第八条第四項の内閣府令で定める者» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条第三項の委託契約») : Prop :=
   («子会社» w.«to子会社の事実» «銀行» (w.«第八条第三項_契約の相手方» x) ∧
@@ -309,7 +320,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 /-- 第四項前段: 前項の規定は、銀行が当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者
 その他の内閣府令で定める者との間で同項の契約を締結しようとするとき、又は当該契約を終了しようとするときは、
 適用しない。 -/
-@[provision "8/4"]
+@[provision "8/4", term "前項の規定は、銀行が当該銀行の子会社である外国の法令に準拠して外国において銀行業を営む者その他の内閣府令で定める者との間で同項の契約を締結しようとするとき、又は当該契約を終了しようとするときは、適用しない" en "the preceding paragraph does not apply when a bank intends to conclude or terminate such a contract with a foreign bank that is its subsidiary or another person specified by Cabinet Office Order"]
 def «第八条第四項により第三項を適用しない» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条第三項の委託契約») : Prop :=
   «第八条第三項の契約» w «銀行» x ∧ «第八条第四項の内閣府令で定める者» w «銀行» x
@@ -322,7 +333,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 又は当該契約を終了しようとするときは、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければ
 ならない（第四項前段の場合を除く。）。「しようとするとき」の認可であり、締結又は終了の日までに受ける。認可の
 権限を行う行政機関に対して負う。 -/
-@[provision "8/3", term "外国における業務の委託契約の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of contracts entrusting banking agency acts abroad"]
+@[provision "8/3", term "銀行は、第二条第十四項各号に掲げる行為を外国において委託する旨の契約を締結しようとするとき、又は当該契約を終了しようとするときは、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "when a bank intends to conclude a contract to entrust the acts listed in the items of Article 2, paragraph 14 abroad, or to terminate that contract, it must obtain the authorization of the Prime Minister as specified by Cabinet Office Order"]
 def «第八条第三項の認可を受ける義務» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条第三項の委託契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «第八条第三項の契約» w «銀行» x ∧
@@ -346,7 +357,7 @@ instance (w : «第八条の事実») (b : Ref «民法».«人») (x : Ref «�
 
 /-- 第四項後段: この場合において、当該銀行は、内閣府令で定めるところにより、あらかじめ、内閣総理大臣に
 届け出なければならない。届出を受ける権限を行う行政機関に対して負う。 -/
-@[provision "8/4", term "子会社等との外国における業務の委託契約の届出" paraphrase "あらかじめ、内閣総理大臣に届け出なければならない" en "notification of contracts entrusting banking agency acts abroad to subsidiaries etc."]
+@[provision "8/4", term "この場合において、当該銀行は、内閣府令で定めるところにより、あらかじめ、内閣総理大臣に届け出なければならない" en "in this case, the bank must notify the Prime Minister in advance as specified by Cabinet Office Order"]
 def «第八条第四項の届出義務» (w : «第八条の事実») («銀行» : Ref «民法».«人»)
     (x : Ref «第八条第三項の委託契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «第八条第四項により第三項を適用しない» w «銀行» x then

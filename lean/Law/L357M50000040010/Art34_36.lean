@@ -37,7 +37,6 @@ import Law.L357M50000040010.Art34_34
 -/
 
 -- lint: allow reference 34_36/2 法第五十二条の三十八の «第五十二条の三十八第一項第一号の基準» は、この条が定める財産的基礎を入力として読むプレースホルダーであり、この条はそれを呼ぶのではなくその内容（第一項の基準と第二項のみなし）を «第三十四条の三十六_財産的基礎を有する» として定める。呼べば循環する。
--- lint: allow party 34_36/2/1 申請の時点では申請者は未だ銀行代理業者でなく、再委託は許可後に受けようとするもので、法第五十二条の五十八の «銀行代理業再委託者»（現に再委託している銀行代理業者）では判断できない。第三十四条の三十四の «第三十四条の三十四_銀行代理業再委託者の再委託を受ける»（受けようとする再委託をする者が銀行代理業者であるか）で判断する（同条第十号と同じ扱い）。
 
 open Horei «銀行法»
 
@@ -48,16 +47,19 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第二項第一号: 保証を徴した者の別。 -/
-@[provision "34_36/2/1"]
+@[provision "34_36/2/1", term "所属銀行（当該個人が銀行代理業再委託者の再委託を受けて銀行代理業を営む場合は、当該銀行代理業再委託者を含む。）"
+    en "the principal bank (including the bank agency re-entrustor where the individual conducts bank agency business on re-entrustment from it)"]
 inductive «第三十四条の三十六_保証を徴した者» where
   /-- 所属銀行。 -/
   | «所属銀行»
   /-- 銀行代理業再委託者（当該個人が銀行代理業再委託者の再委託を受けて銀行代理業を営む場合に限る。）。 -/
   | «銀行代理業再委託者»
   deriving Repr, DecidableEq
+attribute [provision "34_36/2/1", term "所属銀行" en "principal bank"] «銀行法施行規則».«第三十四条の三十六_保証を徴した者».«所属銀行»
+attribute [provision "34_36/2/1", term "当該銀行代理業再委託者" en "the bank agency re-entrustor"] «銀行法施行規則».«第三十四条の三十六_保証を徴した者».«銀行代理業再委託者»
 
 /-- 銀行代理業の許可の申請者と保証人の財産的基礎に関する事実。 -/
-@[provision "34_36/1", situation]
+@[provision "34_36", situation]
 structure «第三十四条の三十六の事実» extends «第三十四条の三十四の添付書類の事実» where
   /-- 第一項: その申請書に添付した、その者の財産に関する調書（第三十四条の三十四第一項第六号）又は貸借対照表
   若しくはこれに代わる書面（同項第七号）に計上された資産の合計額（円）。 -/
@@ -75,36 +77,38 @@ structure «第三十四条の三十六の事実» extends «第三十四条の�
   «第三十四条の三十六_同等以上の財産的基礎を有していると認められる» : Ref «民法».«人» → Bool
 attribute [provision "34_36/1", term "資産の合計額" en "total amount of assets"] «銀行法施行規則».«第三十四条の三十六の事実».«第三十四条の三十六_書面に計上された資産の合計額»
 attribute [provision "34_36/1", term "負債の合計額" en "total amount of liabilities"] «銀行法施行規則».«第三十四条の三十六の事実».«第三十四条の三十六_書面に計上された負債の合計額»
-attribute [provision "34_36/2/1", term "保証を徴した者" paraphrase "保証を徴している" en "party that has taken the guarantee"] «銀行法施行規則».«第三十四条の三十六の事実».«第三十四条の三十六_保証を徴した者の別»
+attribute [provision "34_36/2/1", term "同項に規定する基準と同等以上の財産的基礎を有していると認められる" en "is recognised as having a financial basis equivalent to or above the standards"] «銀行法施行規則».«第三十四条の三十六の事実».«第三十四条の三十六_同等以上の財産的基礎を有していると認められる»
+attribute [provision "34_36/2/1", term "保証を徴している" en "has taken the guarantee"] «銀行法施行規則».«第三十四条の三十六の事実».«第三十四条の三十六_保証を徴した者の別»
 
 /-! ## 第一項 純資産額の基準 -/
 
 /-- 第一項: 純資産額。その申請書に添付したその者の第三十四条の三十四第一項第六号に規定する財産に関する調書又は
 同項第七号に規定する貸借対照表若しくはこれに代わる書面に計上された資産の合計額から負債の合計額を控除した額
 （円）。 -/
-@[provision "34_36/1", term "純資産額" context "銀行代理業の財産的基礎" en "net assets (financial basis of bank agent)"]
+@[provision "34_36/1", term "第三十四条の三十四第一項第六号に規定する財産に関する調書又は同項第七号に規定する貸借対照表若しくはこれに代わる書面に計上された資産の合計額から負債の合計額を控除した額（次項第一号において「純資産額」という"
+    en "the amount obtained by deducting total liabilities from total assets recorded in the statement of assets or balance sheet (\"net assets\")"]
 def «第三十四条の三十六_純資産額» (w : «第三十四条の三十六の事実») («申請書» : Ref «銀行代理業の許可申請書»)
     («者» : Ref «民法».«人») : Int :=
   (w.«第三十四条の三十六_書面に計上された資産の合計額» «申請書» «者» : Int) -
     (w.«第三十四条の三十六_書面に計上された負債の合計額» «申請書» «者» : Int)
 
 /-- 第一項第一号: 個人の区分に定める額、三百万円。 -/
-@[provision "34_36/1/1"]
+@[provision "34_36/1/1", term "三百万円" en "three million yen"]
 def «第三十四条の三十六第一項第一号の額» : Nat := 3000000
 
 /-- 第一項第二号: 法人の区分に定める額、五百万円。 -/
-@[provision "34_36/1/2"]
+@[provision "34_36/1/2", term "五百万円" en "five million yen"]
 def «第三十四条の三十六第一項第二号の額» : Nat := 5000000
 
 /-- 第一項各号: その者が個人か法人かの区分に応じ、当該各号に定める額（個人は第一号、法人は第二号）。 -/
-@[provision "34_36/1"]
+@[provision "34_36/1", term "次の各号に掲げる区分に応じ、当該各号に定める額" en "the amount specified in each item according to the categories listed"]
 def «第三十四条の三十六第一項各号に定める額» (w : «第三十四条の三十六の事実») («者» : Ref «民法».«人») : Nat :=
   if «民法».«個人» (w.«人としての事実» «者») then «第三十四条の三十六第一項第一号の額»
   else «第三十四条の三十六第一項第二号の額»
 
 /-- 第一項第一号: 申請者が個人であり、添付した第三十四条の三十四第一項第六号の財産に関する調書に計上された
 純資産額が三百万円以上である。 -/
-@[provision "34_36/1/1"]
+@[provision "34_36/1/1", term "個人" "三百万円" en "individual: three million yen"]
 def «第三十四条の三十六第一項第一号の基準» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十四_申請者が個人である» w.«to第三十四条の三十四の添付書類の事実» «申請者» ∧
@@ -117,7 +121,7 @@ instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«�
 
 /-- 第一項第二号: 申請者が法人であり、添付した第三十四条の三十四第一項第七号の貸借対照表又はこれに代わる書面に
 計上された純資産額が五百万円以上である。 -/
-@[provision "34_36/1/2"]
+@[provision "34_36/1/2", term "法人" "五百万円" en "corporation: five million yen"]
 def «第三十四条の三十六第一項第二号の基準» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十四_申請者が法人である» w.«to第三十四条の三十四の添付書類の事実» «申請者» ∧
@@ -130,8 +134,8 @@ instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«�
 
 /-- 第一項: 法第五十二条の三十八第一項第一号に規定する内閣府令で定める基準は、純資産額が、個人又は法人の
 区分に応じ、第一号（三百万円）又は第二号（五百万円）に定める額以上であることとする。 -/
-@[provision "34_36/1", term "法第五十二条の三十八第一項第一号に規定する内閣府令で定める基準"
-    en "standards specified by Cabinet Office Ordinance under Article 52-38(1)(i) of the Act"]
+@[provision "34_36/1", term "法第五十二条の三十八第一項第一号に規定する内閣府令で定める基準は、第三十四条の三十四第一項第六号に規定する財産に関する調書又は同項第七号に規定する貸借対照表若しくはこれに代わる書面に計上された資産の合計額から負債の合計額を控除した額（次項第一号において「純資産額」という。）が、次の各号に掲げる区分に応じ、当該各号に定める額以上であることとする"
+    en "the standards specified by Cabinet Office Ordinance under Article 52-38(1)(i) of the Act are that net assets are at least the amount specified in each item according to the categories listed"]
 def «第三十四条の三十六第一項の基準» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十六第一項第一号の基準» w «申請者» «申請書» ∨ «第三十四条の三十六第一項第二号の基準» w «申請者» «申請書»
@@ -145,7 +149,8 @@ instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«�
 /-- 第二項第一号: 所属銀行（当該個人が銀行代理業再委託者の再委託を受けて銀行代理業を営む場合は、当該銀行代理業
 再委託者を含む。）が申請者について徴している銀行代理業に係る損害についての保証の保証人で、純資産額が前項各号に
 規定する額（保証人が個人であれば三百万円、法人であれば五百万円）以上であるもの。 -/
-@[provision "34_36/2/1"]
+@[provision "34_36/2/1", term "所属銀行（当該個人が銀行代理業再委託者の再委託を受けて銀行代理業を営む場合は、当該銀行代理業再委託者を含む。）が銀行代理業に係る損害についての保証人（純資産額が前項各号に規定する額以上である者に限る。）の保証を徴している"
+    en "the principal bank (including the re-entrustor) has taken a guarantee for damage relating to bank agency business from a guarantor whose net assets are at least the amount in the items of the preceding paragraph"]
 def «第三十四条の三十六第二項第一号の保証人» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») («保証人» : Ref «民法».«人») : Prop :=
   (w.«第三十四条の三十六_保証を徴した者の別» «申請者» «保証人» = .«所属銀行» ∨
@@ -169,7 +174,8 @@ instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«�
 /-- 第二項第一号: 個人（純資産額が負の値でない者に限る。）であつて、所属銀行（又は銀行代理業再委託者）が
 銀行代理業に係る損害についての保証人（純資産額が前項各号に規定する額以上である者に限る。）の保証を徴して
 いる者その他の同項に規定する基準と同等以上の財産的基礎を有していると認められる者。 -/
-@[provision "34_36/2/1"]
+@[provision "34_36/2/1", term "個人（純資産額が負の値でない者に限る。）であつて所属銀行（当該個人が銀行代理業再委託者の再委託を受けて銀行代理業を営む場合は、当該銀行代理業再委託者を含む。）が銀行代理業に係る損害についての保証人（純資産額が前項各号に規定する額以上である者に限る。）の保証を徴している者その他の同項に規定する基準と同等以上の財産的基礎を有していると認められる者"
+    en "an individual (with non-negative net assets) for whom the principal bank (including the re-entrustor) has taken a guarantee from a guarantor with sufficient net assets, or another person recognised as having an equivalent or greater financial basis"]
 def «第三十四条の三十六第二項第一号に掲げる者» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十四_申請者が個人である» w.«to第三十四条の三十四の添付書類の事実» «申請者» ∧
@@ -191,22 +197,14 @@ instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«�
     Decidable («第三十四条の三十六_地方公共団体» w p) := by
   unfold «第三十四条の三十六_地方公共団体»; infer_instance
 
-/-- 第二項第二号: 地方公共団体。 -/
-@[provision "34_36/2/2"]
-def «第三十四条の三十六第二項第二号に掲げる者» (w : «第三十四条の三十六の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第三十四条の三十六_地方公共団体» w «申請者»
-
-instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の三十六第二項第二号に掲げる者» w p) := by
-  unfold «第三十四条の三十六第二項第二号に掲げる者»; infer_instance
-
 /-- 第二項: 次に掲げる者（第一号・第二号）は、法第五十二条の三十八第一項第一号に規定する財産的基礎を有する
 ものとみなす。 -/
-@[provision "34_36/2"]
+@[provision "34_36/2", term "次に掲げる者は、法第五十二条の三十八第一項第一号に規定する財産的基礎を有するものとみなす"
+    en "the following persons are deemed to have the financial basis under Article 52-38(1)(i) of the Act"]
 def «第三十四条の三十六第二項_財産的基礎を有するものとみなす» (w : «第三十四条の三十六の事実»)
     («申請者» : Ref «民法».«人») («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十六第二項第一号に掲げる者» w «申請者» «申請書» ∨
-    «第三十四条の三十六第二項第二号に掲げる者» w «申請者»
+    «第三十四条の三十六_地方公共団体» w «申請者»
 
 instance (w : «第三十四条の三十六の事実») (p : Ref «民法».«人») (a : Ref «銀行代理業の許可申請書») :
     Decidable («第三十四条の三十六第二項_財産的基礎を有するものとみなす» w p a) := by

@@ -48,7 +48,8 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 国民の祝日に関する法律に規定する休日の一覧（同法が符号化されるまでの入力。誰についての事実でもない値
 なので、規定の引数とする。）。 -/
-@[provision "5/1/1"]
+@[provision "5/1/1", term "国民の祝日に関する法律（昭和二十三年法律第百七十八号）"
+    en "Act on National Holidays (the holidays it provides, as input)"]
 structure «国民の祝日に関する法律の休日の一覧» where
   /-- 国民の祝日に関する法律第三条により休日とされる日（国民の祝日、振替休日及び国民の休日）。 -/
   «国民の祝日に関する法律により休日とされる日» : List Date
@@ -58,7 +59,7 @@ attribute [provision "5/1/1", term "国民の祝日に関する法律（昭和�
 -- PLACEHOLDER 323AC1000000178:3 «国民の祝日に関する法律に規定する休日»
 /-- 国民の祝日に関する法律（昭和二十三年法律第百七十八号）第三条に規定する休日（同法が符号化されるまでは
 一覧を入力とする。）。 -/
-@[provision "5/1/1", term "国民の祝日に関する法律に規定する休日"
+@[provision "5/1/1", term "国民の祝日に関する法律（昭和二十三年法律第百七十八号）に規定する休日"
     en "holiday under the Act on National Holidays" status "external"]
 def «国民の祝日に関する法律に規定する休日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
   d ∈ h.«国民の祝日に関する法律により休日とされる日»
@@ -69,36 +70,29 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date
 
 /-! ## 第一項 -/
 
-/-- 第一項第一号: 国民の祝日に関する法律（昭和二十三年法律第百七十八号）に規定する休日。 -/
-@[provision "5/1/1"]
-def «第五条第一項第一号_祝日法の休日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
-  «国民の祝日に関する法律に規定する休日» h d
-
-instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date) :
-    Decidable («第五条第一項第一号_祝日法の休日» h d) := by
-  unfold «第五条第一項第一号_祝日法の休日»; infer_instance
-
 /-- 第一項第二号: 十二月三十一日から翌年の一月三日までの日（前号に掲げる日を除く。）。 -/
-@[provision "5/1/2"]
+@[provision "5/1/2", term "十二月三十一日から翌年の一月三日までの日（前号に掲げる日を除く。）"
+    en "days from December 31 to January 3 of the following year (excluding the days in the preceding item)"]
 def «第五条第一項第二号_年末年始の日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
   ((d.month = 12 ∧ d.day = 31) ∨ (d.month = 1 ∧ d.day ≤ 3)) ∧
-    ¬ «第五条第一項第一号_祝日法の休日» h d
+    ¬ «国民の祝日に関する法律に規定する休日» h d
 
 instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date) :
     Decidable («第五条第一項第二号_年末年始の日» h d) := by
   unfold «第五条第一項第二号_年末年始の日»; infer_instance
 
 /-- 第一項第三号: 土曜日（`Date.weekday` が 6）。 -/
-@[provision "5/1/3"]
+@[provision "5/1/3", term "土曜日" en "Saturday"]
 def «第五条第一項第三号_土曜日» (d : Date) : Prop := d.weekday = 6
 
 instance (d : Date) : Decidable («第五条第一項第三号_土曜日» d) := by
   unfold «第五条第一項第三号_土曜日»; infer_instance
 
 /-- 第一項: 法第十五条第一項に規定する政令で定める日は、次に掲げる日（第一号から第三号まで）とする。 -/
-@[provision "5/1", term "政令で定める日" context "銀行の休日" en "days specified by Cabinet Order (bank holidays)", defines «銀行法».«第十五条第一項の政令で定める日»]
+@[provision "5/1", term "法第十五条第一項に規定する政令で定める日は、次に掲げる日とする"
+    en "the days specified by Cabinet Order under Article 15(1) of the Act are the following days", defines «銀行法».«第十五条第一項の政令で定める日»]
 def «第五条第一項_政令で定める日» (h : «国民の祝日に関する法律の休日の一覧») (d : Date) : Prop :=
-  «第五条第一項第一号_祝日法の休日» h d ∨ «第五条第一項第二号_年末年始の日» h d ∨
+  «国民の祝日に関する法律に規定する休日» h d ∨ «第五条第一項第二号_年末年始の日» h d ∨
     «第五条第一項第三号_土曜日» d
 
 instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date) :
@@ -108,7 +102,7 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (d : Date
 /-! ## 第二項・第三項 事実 -/
 
 /-- 第二項・第三項の判断に必要な、銀行とその営業所の休日に関する事実（営業所ごと）。 -/
-@[provision "5/2", situation]
+@[provision "5", situation]
 structure «第五条の営業所の休日の事実» extends «銀行の事実», «商法».«営業所の事実» where
   /-- 第二項第二号: 当該営業所が銀行の本店その他の内閣府令で定める営業所であるか（委任事項）。 -/
   «第五条_本店その他の内閣府令で定める営業所である» : Ref «商法».«営業所» → Bool
@@ -133,12 +127,14 @@ attribute [provision "5/2/1", term "営業所の所在地における一般の�
 attribute [provision "5/2/1", term "営業所の休日として金融庁長官が告示した日" actor "金融庁長官" en "day publicly notified by the Commissioner as a holiday of the business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_金融庁長官が営業所の休日として告示した日»
 attribute [provision "5/2/2", term "当該営業所の休日としても当該銀行の業務の健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日" actor "金融庁長官" en "day approved by the Commissioner as not likely to hinder the sound and appropriate management of the bank's business even if made a holiday of the business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_金融庁長官が営業所の休日として承認した日»
 attribute [provision "5/2/3", term "休日として金融庁長官に届出をした日" actor "銀行" en "day notified to the Commissioner as a holiday"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_営業所の休日として金融庁長官に届出をした日»
-attribute [provision "5/2", term "営業所の休日とする日" actor "銀行" paraphrase "営業所の休日とする" en "day made a holiday of the business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_営業所の休日とする日»
-attribute [provision "5/3", term "その旨を当該営業所の店頭に掲示する" actor "銀行" en "posts a notice to that effect at the business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_休日とする旨を店頭に掲示している»
-attribute [provision "5/3", term "自動公衆送信により公衆の閲覧に供している" actor "銀行" paraphrase "により公衆の閲覧に供しなければならない" en "makes it available for public inspection by automatic public transmission"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_休日とする旨を自動公衆送信により公衆の閲覧に供している»
+attribute [provision "5/3", term "その営業所の休日とする" actor "銀行" en "makes (the day) a holiday of its business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_営業所の休日とする日»
+attribute [provision "5/3", term "当該営業所の店頭に掲示する" actor "銀行" en "posts a notice to that effect at the business office"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_休日とする旨を店頭に掲示している»
+attribute [provision "5/3", term "電気通信回線に接続して行う自動公衆送信（法第十六条第二項に規定する自動公衆送信をいう。第十六条の七第三項において同じ。）により公衆の閲覧に供し" actor "銀行" en "makes it available for public inspection by automatic public transmission performed by connecting to a telecommunications line (as defined in Article 16(2) of the Act)"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_休日とする旨を自動公衆送信により公衆の閲覧に供している»
+attribute [provision "5/3", term "内閣府令で定めるところにより" actor "銀行" en "in the manner specified by Cabinet Office Order (whether followed)"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_自動公衆送信による閲覧が内閣府令で定めるところによる»
+attribute [provision "5/2/2", term "本店その他の内閣府令で定める営業所" en "head office or other business office specified by Cabinet Office Order (whether it is one)"] «銀行法施行令».«第五条の営業所の休日の事実».«第五条_本店その他の内閣府令で定める営業所である»
 
 /-- 第二項: 銀行の営業所（その者が銀行であり、当該営業所がその者の置く営業所である。）。 -/
-@[provision "5/2"]
+@[provision "5/2", term "銀行の営業所" en "business office of a bank"]
 def «第五条_銀行の営業所» (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «営業所» ∈ w.«置く営業所» «銀行»
@@ -162,7 +158,8 @@ instance (w : «第五条の営業所の休日の事実») (o : Ref «商法».�
 
 /-- 第二項第一号: 銀行の営業所の所在地における一般の休日に当たる日で当該営業所の休日として金融庁長官が
 告示した日。 -/
-@[provision "5/2/1"]
+@[provision "5/2/1", term "銀行の営業所の所在地における一般の休日に当たる日で当該営業所の休日として金融庁長官が告示した日"
+    en "a day that is a general holiday at the location of the bank's business office and that the Commissioner has publicly notified as a holiday of that office"]
 def «第五条第二項第一号_告示した日» (w : «第五条の営業所の休日の事実») («営業所» : Ref «商法».«営業所»)
     (d : Date) : Prop :=
   d ∈ w.«第五条_営業所の所在地における一般の休日» «営業所» ∧
@@ -174,7 +171,8 @@ instance (w : «第五条の営業所の休日の事実») (o : Ref «商法».�
 
 /-- 第二項第二号: 銀行の本店その他の内閣府令で定める営業所につき、当該営業所の休日としても当該銀行の業務の
 健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日。 -/
-@[provision "5/2/2"]
+@[provision "5/2/2", term "銀行の本店その他の内閣府令で定める営業所につき、当該営業所の休日としても当該銀行の業務の健全かつ適切な運営を妨げるおそれがないものとして金融庁長官が承認した日"
+    en "for the bank's head office or other business office specified by Cabinet Office Order, a day the Commissioner has approved as not likely to hinder the sound and appropriate management of the bank's business even if made a holiday of that office"]
 def «第五条第二項第二号_承認した日» (w : «第五条の営業所の休日の事実») («営業所» : Ref «商法».«営業所»)
     (d : Date) : Prop :=
   «第五条第二項第二号_内閣府令で定める営業所» w «営業所» ∧
@@ -185,7 +183,8 @@ instance (w : «第五条の営業所の休日の事実») (o : Ref «商法».�
   unfold «第五条第二項第二号_承認した日»; infer_instance
 
 /-- 第二項第三号: 銀行がその営業所（前号に規定する営業所を除く。）の休日として金融庁長官に届出をした日。 -/
-@[provision "5/2/3"]
+@[provision "5/2/3", term "銀行がその営業所（前号に規定する営業所を除く。）の休日として金融庁長官に届出をした日"
+    en "a day the bank has notified to the Commissioner as a holiday of its business office (excluding offices in the preceding item)"]
 def «第五条第二項第三号_届出をした日» (w : «第五条の営業所の休日の事実») («営業所» : Ref «商法».«営業所»)
     (d : Date) : Prop :=
   ¬ «第五条第二項第二号_内閣府令で定める営業所» w «営業所» ∧
@@ -197,7 +196,8 @@ instance (w : «第五条の営業所の休日の事実») (o : Ref «商法».�
 
 /-- 第二項: 前項各号に掲げる日のほか、次に掲げる日（第一号から第三号まで）は、銀行の営業所の休日とする
 ことができる。 -/
-@[provision "5/2"]
+@[provision "5/2", term "次に掲げる日は、銀行の営業所の休日とすることができる"
+    en "the following days may be made holidays of a bank's business office"]
 def «第五条第二項_営業所の休日とすることができる日» (w : «第五条の営業所の休日の事実»)
     («銀行» : Ref «民法».«人») («営業所» : Ref «商法».«営業所») (d : Date) : Prop :=
   «第五条_銀行の営業所» w «銀行» «営業所» ∧
@@ -210,7 +210,8 @@ instance (w : «第五条の営業所の休日の事実») (b : Ref «民法».�
 
 /-- 第一項・第二項: 日 d は、当該銀行の営業所について、前項各号に掲げる日又は第二項各号に掲げる日である
 （日曜日のほかに当該営業所の休日とすることができる日）。 -/
-@[provision "5/2"]
+@[provision "5/2", term "前項各号に掲げる日のほか、次に掲げる日は、銀行の営業所の休日とすることができる"
+    en "in addition to the days in the items of the preceding paragraph, the following days may be made holidays of a bank's business office"]
 def «第五条_営業所の休日とすることができる日» (h : «国民の祝日に関する法律の休日の一覧»)
     (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人») («営業所» : Ref «商法».«営業所»)
     (d : Date) : Prop :=
@@ -225,7 +226,8 @@ instance (h : «国民の祝日に関する法律の休日の一覧») (w : «�
 /-! ## 第三項 -/
 
 /-- 第三項: 銀行が前項第二号又は第三号に掲げる日をその営業所の休日とするとき。 -/
-@[provision "5/3"]
+@[provision "5/3", term "前項第二号又は第三号に掲げる日をその営業所の休日とするときは"
+    en "when it makes a day in item 2 or 3 of the preceding paragraph a holiday of its business office"]
 def «第五条第三項_第二号又は第三号の日を休日とする» (w : «第五条の営業所の休日の事実»)
     («銀行» : Ref «民法».«人») («営業所» : Ref «商法».«営業所») : Prop :=
   «第五条_銀行の営業所» w «銀行» «営業所» ∧
@@ -238,7 +240,8 @@ instance (w : «第五条の営業所の休日の事実») (b : Ref «民法».�
 
 /-- 第三項: 銀行は、前項第二号又は第三号に掲げる日をその営業所の休日とするときは、その旨を当該営業所の
 店頭に掲示しなければならない（期限の定めがない。銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "5/3", term "営業所の休日の店頭掲示" paraphrase "その旨を当該営業所の店頭に掲示する" en "posting of business office holidays at the office"]
+@[provision "5/3", term "銀行は、前項第二号又は第三号に掲げる日をその営業所の休日とするときは、その旨を当該営業所の店頭に掲示する" "なければならない"
+    en "when a bank makes a day in item 2 or 3 of the preceding paragraph a holiday of its business office, it must post a notice to that effect at the office"]
 def «第五条第三項_店頭掲示義務» (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五条第三項_第二号又は第三号の日を休日とする» w «銀行» «営業所» then
@@ -248,7 +251,8 @@ def «第五条第三項_店頭掲示義務» (w : «第五条の営業所の休
 /-- 第三項: 銀行は、前項第二号又は第三号に掲げる日をその営業所の休日とするときは、内閣府令で定めるところに
 より、その旨を電気通信回線に接続して行う自動公衆送信（法第十六条第二項に規定する自動公衆送信）により公衆の
 閲覧に供しなければならない（期限の定めがない。銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "5/3", term "営業所の休日の自動公衆送信による閲覧" paraphrase "により公衆の閲覧に供しなければならない" en "making business office holidays available to the public by automatic public transmission"]
+@[provision "5/3", term "銀行は、前項第二号又は第三号に掲げる日をその営業所の休日とするときは、その旨を" "内閣府令で定めるところにより、電気通信回線に接続して行う自動公衆送信（法第十六条第二項に規定する自動公衆送信をいう。第十六条の七第三項において同じ。）により公衆の閲覧に供しなければならない"
+    en "when a bank makes such a day a holiday of its business office, it must make that fact available for public inspection, in the manner specified by Cabinet Office Order, by automatic public transmission"]
 def «第五条第三項_公衆の閲覧に供する義務» (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五条第三項_第二号又は第三号の日を休日とする» w «銀行» «営業所» then
@@ -256,7 +260,7 @@ def «第五条第三項_公衆の閲覧に供する義務» (w : «第五条の
   else none
 
 /-- 第三項: 自動公衆送信による公衆の閲覧が内閣府令で定めるところによる（委任事項）。 -/
-@[provision "5/3", term "内閣府令で定めるところによる閲覧" context "営業所の休日" paraphrase "内閣府令で定めるところにより" en "public inspection in the manner specified by Cabinet Office Order (business office holidays)" status "delegated"]
+@[provision "5/3", term "内閣府令で定めるところにより" en "in the manner specified by Cabinet Office Order" status "delegated"]
 def «第五条第三項_内閣府令で定めるところによる閲覧» (w : «第五条の営業所の休日の事実»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   w.«第五条_自動公衆送信による閲覧が内閣府令で定めるところによる» «営業所» = true
@@ -265,9 +269,9 @@ instance (w : «第五条の営業所の休日の事実») (o : Ref «商法».�
     Decidable («第五条第三項_内閣府令で定めるところによる閲覧» w o) := by
   unfold «第五条第三項_内閣府令で定めるところによる閲覧»; infer_instance
 
-/-- 第三項: 店頭掲示と公衆の閲覧の義務がいずれも果たされている（義務が生じないときは真）。 -/
+/-- 第三項: 店頭掲示と公衆の閲覧の義務がいずれも満たされている（義務が生じないときは真。義務の文言は各義務の定義が持つ。）。 -/
 @[provision "5/3"]
-def «第五条第三項の義務を果たしている» (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人»)
+def «第五条第三項の義務を満たす» (w : «第五条の営業所の休日の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   (∀ _d ∈ («第五条第三項_店頭掲示義務» w «銀行» «営業所»).toList,
     w.«第五条_休日とする旨を店頭に掲示している» «営業所» = true) ∧
@@ -276,7 +280,7 @@ def «第五条第三項の義務を果たしている» (w : «第五条の営�
       «第五条第三項_内閣府令で定めるところによる閲覧» w «営業所»)
 
 instance (w : «第五条の営業所の休日の事実») (b : Ref «民法».«人») (o : Ref «商法».«営業所») :
-    Decidable («第五条第三項の義務を果たしている» w b o) := by
-  unfold «第五条第三項の義務を果たしている»; infer_instance
+    Decidable («第五条第三項の義務を満たす» w b o) := by
+  unfold «第五条第三項の義務を満たす»; infer_instance
 
 end «銀行法施行令»

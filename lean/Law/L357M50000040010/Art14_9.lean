@@ -14,9 +14,9 @@ import Law.L357M50000040010.Art14_8
 * 第一項の申請者は、法第十三条の二各号に掲げる取引又は行為（同条の `«第十三条の二第一項第一号»`・
   `«第十三条の二第一項第二号»`）をしようとする銀行（法第二条の `«銀行»`）であつて、同条ただし書の承認を受けよう
   とするものとする。承認を受けようとするかは入力とする。
-* 承認申請書の提出は「承認を受けようとするときは」であり、期限の定めがないので、承認を要する行為（当該取引又は
-  行為をすること）に先立つて（`Deadline.inAdvanceOf`）提出するものとする。提出先が金融庁長官等であるかは
-  第五条の `«金融庁長官等»` による。
+* 承認申請書の提出は「承認を受けようとするときは」であり、受けようとするのは申請するその承認であるから、本文は
+  期限を定めない（`.continuing`。「承認を受けようとする日」は本文が述べないので置かない。）。提出先が金融庁長官等で
+  あるかは第五条の `«金融庁長官等»` による。
 * 添付する書面は、理由書と、金融庁長官が必要と認める事項がある場合はその事項を記載した書面とする（第九条の二と
   同じ読み方）。金融庁長官が必要と認める事項があるかは判断を要する事項（`status "open"`）とする。
 * 第二項の審査は期限の定めがないので `.continuing` とし、審査したかは入力とする。審査の対象である「前条第一項に
@@ -27,8 +27,8 @@ import Law.L357M50000040010.Art14_8
 
 * 銀行は人（`Ref «民法».«人»`）であり、承認に係る取引又は行為は法第十三条の二の実体 `«第十三条の二の取引又は行為»`
   である（その取引をする者・相手方は同条の事実）。提出した承認申請書は本条の実体 `«第十四条の九の承認申請書»`
-  であり、その取引又は行為について提出したものをすべて挙げ、提出した日・提出先の行政機関・添付した書面はその
-  申請書の事実とする。承認を受けようとするか、取引又は行為をしようとする日、金融庁長官が必要と認める事項がある
+  であり、その取引又は行為について提出したものをすべて挙げ、提出先の行政機関・添付した書面はその
+  申請書の事実とする。承認を受けようとするか、金融庁長官が必要と認める事項がある
   か、審査したかは取引又は行為の事実とする。状況 `«第十四条の九の事実»` は第十四条の八の状況（法第十三条の二、
   施行令第四条の二、法第五十九条の事実を含む。）と第五条の金融庁長官等の事実を拡張する。
 * 規定は状況、銀行（役割の語で名付けた人）と取引又は行為を受け取る。参照符号化は銀行・取引・提出を一の記録に
@@ -48,34 +48,32 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 第一項: 承認申請書に添付した書面の別。 -/
-@[provision "14_9/1"]
+@[provision "14_9/1", term "理由書その他金融庁長官が必要と認める事項を記載した書面" en "a statement of reasons and other documents stating matters the Commissioner finds necessary"]
 inductive «第十四条の九_添付書面» where
   /-- 理由書。 -/
   | «理由書»
   /-- その他金融庁長官が必要と認める事項を記載した書面。 -/
   | «その他金融庁長官が必要と認める事項を記載した書面»
   deriving Repr, DecidableEq
+attribute [provision "14_9/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«第十四条の九_添付書面».«理由書»
+attribute [provision "14_9/1", term "その他金融庁長官が必要と認める事項を記載した書面" en "other documents stating matters the Commissioner of the Financial Services Agency finds necessary"] «銀行法施行規則».«第十四条の九_添付書面».«その他金融庁長官が必要と認める事項を記載した書面»
 
 /-- 第一項: 法第十三条の二ただし書のやむを得ない理由があることについての承認を受けるために提出した一の承認
 申請書。 -/
-@[provision "14_9/1", entity]
+@[provision "14_9/1", term "承認申請書" en "application for approval", entity]
 structure «第十四条の九の承認申請書» where
   deriving Repr, DecidableEq
 
 /-- 第十四条の九: 銀行が特定関係者との間の取引等について法第十三条の二ただし書のやむを得ない理由があることに
 ついての承認を申請することに関する事実（第十四条の八の事実と金融庁長官等の事実を拡張する。）。 -/
-@[provision "14_9/1", situation]
+@[provision "14_9", situation]
 structure «第十四条の九の事実» extends «第十四条の八の事実», «金融庁長官等の事実» where
   /-- 第一項: その取引又は行為をする銀行が、それについて法第十三条の二ただし書の規定によるやむを得ない理由が
   あることについての承認を受けようとするか。 -/
   «第十四条の九_やむを得ない理由があることについての承認を受けようとする» :
     Ref «第十三条の二の取引又は行為» → Bool
-  /-- 第一項: その取引又は行為をしようとする日（承認を要する行為の日）。 -/
-  «第十四条の九_取引又は行為をしようとする日» : Ref «第十三条の二の取引又は行為» → Date
   /-- 第一項: その取引又は行為についての承認を受けるために提出した承認申請書（すべてを挙げる。）。 -/
   «第十四条の九_承認申請書» : Ref «第十三条の二の取引又は行為» → List (Ref «第十四条の九の承認申請書»)
-  /-- 第一項: その承認申請書を提出した日。 -/
-  «第十四条の九_承認申請書を提出した日» : Ref «第十四条の九の承認申請書» → Date
   /-- 第一項: その承認申請書を提出した先の行政機関。 -/
   «第十四条の九_承認申請書を提出した先» : Ref «第十四条の九の承認申請書» → Ref «国家行政組織法».«行政機関»
   /-- 第一項: その承認申請書に添付した書面。 -/
@@ -87,18 +85,17 @@ structure «第十四条の九の事実» extends «第十四条の八の事実�
   したか（期限の定めのない義務の履行）。 -/
   «第十四条の九_やむを得ない理由があるかどうかを審査した» : Ref «第十三条の二の取引又は行為» → Bool
 attribute [provision "14_9/1", term "やむを得ない理由があることについての承認を受けようとする" en "seeks approval that there is an unavoidable reason"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_やむを得ない理由があることについての承認を受けようとする»
-attribute [provision "14_9/1", term "取引又は行為をしようとする日" paraphrase "承認を受けようとするとき" en "date on which the transaction or act is to be carried out"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_取引又は行為をしようとする日»
-attribute [provision "14_9/1", term "承認申請書" paraphrase "承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付して" en "application for approval submitted"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書»
-attribute [provision "14_9/1", term "承認申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date the application for approval was submitted"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書を提出した日»
-attribute [provision "14_9/1", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書を提出した先»
-attribute [provision "14_9/1", term "承認申請書に添付した書面" paraphrase "理由書その他金融庁長官が必要と認める事項を記載した書面" en "documents attached to the application for approval"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書に添付した書面»
-attribute [provision "14_9/2", term "やむを得ない理由があるかどうかを審査した" actor "金融庁長官等" paraphrase "やむを得ない理由があるかどうかを審査する" en "has examined whether there is an unavoidable reason"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_やむを得ない理由があるかどうかを審査した»
+attribute [provision "14_9/1", term "承認申請書" en "application for approval submitted"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書»
+attribute [provision "14_9/1", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc. (recipient)"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書を提出した先»
+attribute [provision "14_9/1", term "承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付" en "attaches a statement of reasons and other documents to the application for approval"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_承認申請書に添付した書面»
+attribute [provision "14_9/1", term "金融庁長官が必要と認める事項" en "matters the Commissioner of the Financial Services Agency finds necessary" status "open"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_金融庁長官が必要と認める事項がある»
+attribute [provision "14_9/2", term "当該申請をした銀行が法第十三条の二各号に掲げる取引又は行為をすることについて前条第一項に掲げるやむを得ない理由があるかどうかを審査する" actor "金融庁長官等" en "has examined whether there is an unavoidable reason listed in paragraph 1 of the preceding Article"] «銀行法施行規則».«第十四条の九の事実».«第十四条の九_やむを得ない理由があるかどうかを審査した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 承認に係る取引又は行為が、当該銀行が法第十三条の二各号に掲げる取引又は行為（その特定関係者又は
 その特定関係者の顧客との間で行う第一号・第二号の取引又は行為）である。 -/
-@[provision "14_9/1"]
+@[provision "14_9/2", term "法第十三条の二各号に掲げる取引又は行為" en "transactions or acts listed in the items of Article 13-2 of the Act"]
 def «第十四条の九_第十三条の二各号に掲げる取引又は行為» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十三条の二第一項第一号» w.«to第十三条の二の取引又は行為の事実» «銀行» t ∨
@@ -110,7 +107,7 @@ instance (w : «第十四条の九の事実») (b : Ref «民法».«人») (t :
 
 /-- 第一項: 銀行が、その取引又は行為をする者として、法第十三条の二各号に掲げる取引又は行為について、同条ただし書の
 規定によるやむを得ない理由があることについての承認を受けようとする。 -/
-@[provision "14_9/1"]
+@[provision "14_9/1", term "銀行は、法第十三条の二ただし書の規定によるやむを得ない理由があることについての承認を受けようとする" en "a bank seeks approval under the proviso of Article 13-2 of the Act that there is an unavoidable reason"]
 def «第十四条の九第一項_承認を受けようとする» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -123,7 +120,7 @@ instance (w : «第十四条の九の事実») (b : Ref «民法».«人») (t :
   unfold «第十四条の九第一項_承認を受けようとする»; infer_instance
 
 /-- 第一項: 金融庁長官が必要と認める事項（判断を要する事項）がある。 -/
-@[provision "14_9/1", term "金融庁長官が必要と認める事項" context "特定関係者との間の取引等の承認申請"
+@[provision "14_9/1", term "金融庁長官が必要と認める事項"
     en "matters the Commissioner deems necessary (application for approval of transactions with specified related parties)"
     status "open"]
 def «第十四条の九第一項_金融庁長官が必要と認める事項がある» (w : «第十四条の九の事実»)
@@ -136,7 +133,7 @@ instance (w : «第十四条の九の事実») (t : Ref «第十三条の二の�
 
 /-- 第一項: 承認申請書に、理由書その他金融庁長官が必要と認める事項を記載した書面（必要と認める事項がある場合に
 限る。）を添付した。 -/
-@[provision "14_9/1"]
+@[provision "14_9/1", term "承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付" en "attaches a statement of reasons and other documents to the application for approval"]
 def «第十四条の九第一項の書面を添付した» (w : «第十四条の九の事実») (t : Ref «第十三条の二の取引又は行為»)
     («承認申請書» : Ref «第十四条の九の承認申請書») : Prop :=
   .«理由書» ∈ w.«第十四条の九_承認申請書に添付した書面» «承認申請書» ∧
@@ -149,26 +146,24 @@ instance (w : «第十四条の九の事実») (t : Ref «第十三条の二の�
 
 /-- 第一項: 銀行は、法第十三条の二ただし書の規定によるやむを得ない理由があることについての承認を受けようとする
 ときは、承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付して金融庁長官等に提出しなければ
-ならない。期限の定めがないので、当該取引又は行為をしようとする日に先立つて提出する。銀行が、その承認の権限を行う
+ならない。受けようとするのは申請するその承認であり、期限の定めはない。銀行が、その承認の権限を行う
 行政機関（法第五十九条）に対して負う。 -/
-@[provision "14_9/1", term "承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for approval of transactions with specified related parties"]
+@[provision "14_9/1", term "銀行は、法第十三条の二ただし書の規定によるやむを得ない理由があることについての承認を受けようとするときは、承認申請書に理由書その他金融庁長官が必要と認める事項を記載した書面を添付して金融庁長官等に提出しなければならない" en "a bank seeking approval that there is an unavoidable reason must submit an application for approval, with a statement of reasons and other documents attached, to the Commissioner of the Financial Services Agency, etc."]
 def «第十四条の九第一項の提出義務» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十四条の九第一項_承認を受けようとする» w «銀行» t then
     some { obligor := .person «銀行»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第十三条の二第一項ただし書の承認の権限» «銀行»)
-           deadline := .inAdvanceOf (w.«第十四条の九_取引又は行為をしようとする日» t) }
+           deadline := .continuing }
   else none
 
-/-- 第一項の義務を満たす: 義務が生じていれば、所定の書面を添付した承認申請書を、当該取引又は行為をしようとする日
-までに金融庁長官等に提出した。 -/
+/-- 第一項の義務を満たす: 義務が生じていれば、所定の書面を添付した承認申請書を金融庁長官等に提出した。 -/
 @[provision "14_9/1"]
 def «第十四条の九第一項の提出義務を満たす» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
-  ∀ d ∈ («第十四条の九第一項の提出義務» w «銀行» t).toList,
+  ∀ _d ∈ («第十四条の九第一項の提出義務» w «銀行» t).toList,
     ∃ a ∈ w.«第十四条の九_承認申請書» t,
-      d.deadline.metBy (w.«第十四条の九_承認申請書を提出した日» a) false = true ∧
       «金融庁長官等» w.«to金融庁長官等の事実» (w.«第十四条の九_承認申請書を提出した先» a) ∧
       «第十四条の九第一項の書面を添付した» w t a
 
@@ -179,7 +174,7 @@ instance (w : «第十四条の九の事実») (b : Ref «民法».«人») (t :
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の規定による承認の申請があつた（同項の銀行が承認申請書を金融庁長官等に提出した。）。 -/
-@[provision "14_9/2"]
+@[provision "14_9/2", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第十四条の九第二項_承認の申請があつた» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十四条の九第一項_承認を受けようとする» w «銀行» t ∧
@@ -192,7 +187,7 @@ instance (w : «第十四条の九の事実») (b : Ref «民法».«人») (t :
 
 /-- 第二項: 審査の対象。当該申請をした銀行が法第十三条の二各号に掲げる取引又は行為をすることについて前条第一項に
 掲げるやむを得ない理由がある（第十四条の八による。）。 -/
-@[provision "14_9/2"]
+@[provision "14_9/2", term "当該申請をした銀行が法第十三条の二各号に掲げる取引又は行為をすることについて前条第一項に掲げるやむを得ない理由がある" en "there is an unavoidable reason listed in paragraph 1 of the preceding Article for the applicant bank to carry out transactions or acts listed in the items of Article 13-2 of the Act"]
 def «第十四条の九第二項_やむを得ない理由がある» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Prop :=
   «第十四条の九_第十三条の二各号に掲げる取引又は行為» w «銀行» t ∧
@@ -205,7 +200,7 @@ instance (w : «第十四条の九の事実») (b : Ref «民法».«人») (t :
 /-- 第二項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が法第十三条の二各号に
 掲げる取引又は行為をすることについて前条第一項に掲げるやむを得ない理由があるかどうかを審査するものとする。期限の
 定めがないので継続的な義務とする。承認の権限を行う行政機関（法第五十九条）が、申請をした銀行に対して負う。 -/
-@[provision "14_9/2", term "やむを得ない理由があるかどうかを審査する" en "duty to examine an application for approval of transactions with specified related parties"]
+@[provision "14_9/2", term "金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行が法第十三条の二各号に掲げる取引又は行為をすることについて前条第一項に掲げるやむを得ない理由があるかどうかを審査するものとする" en "when an application for approval has been filed, the Commissioner of the Financial Services Agency, etc. is to examine whether the applicant bank has an unavoidable reason listed in paragraph 1 of the preceding Article"]
 def «第十四条の九第二項の審査義務» (w : «第十四条の九の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の二の取引又は行為») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十四条の九第二項_承認の申請があつた» w «銀行» t then

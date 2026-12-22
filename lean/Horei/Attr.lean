@@ -16,13 +16,15 @@ import Horei.Source
   読み替え stated by the applying provision. Used together with `provision`,
   which cites the applying provision.
 * `@[term "電子決済等代行業" en "electronic payment intermediary services"]` —
-  the source term and translations for a symbol. Reserved key `status` with
+  the source term and translations for a symbol. The term is a span of the
+  cited text; wording that is not contiguous is several spans in text order
+  (`term "合併" "の認可"`, shown 「合併…の認可」). Reserved key `status` with
   value `"open"` marks an open-textured term, `"delegated"` a delegated one and
   `"external"` a placeholder for a term another, not yet encoded, instrument
   governs. Reserved key `context` names what tells the term apart from another
   with the same wording (`term "会員" context "認定割賦販売協会"`),
-  `paraphrase` gives the wording of the cited text that the term restates, when
-  no span of the text says it directly, and `actor` names the term's
+  `paraphrase` is retired (a term is a span of the cited text; the lint
+  rejects it), and `actor` names the term's
   grammatical subject in the statute when it is not the entity the term is
   asked of (`term "登録を拒否した" actor "内閣総理大臣"`: the applicant is refused).
 * `@[party]` on a structure — the person kind (`«民法».«人»`): a `Ref` to it is
@@ -122,7 +124,7 @@ initialize provisionAttr : ParametricAttribute Provision ←
       | _ => throwError "unexpected provision attribute syntax"
   }
 
-syntax (name := term) "term " str (ident str)* : attr
+syntax (name := term) "term " str+ (ident str)* : attr
 
 initialize termAttr : ParametricAttribute Term ←
   registerParametricAttribute {
@@ -130,8 +132,9 @@ initialize termAttr : ParametricAttribute Term ←
     descr := "source term, translations by locale, and term status (status \"open\" | \"delegated\" | \"external\" | \"defined\")"
     getParam := fun _ stx => do
       match stx with
-      | `(attr| term $src:str $[$keys:ident $vals:str]*) =>
-        let mut t : Term := { source := src.getString }
+      | `(attr| term $[$srcs:str]* $[$keys:ident $vals:str]*) =>
+        let parts := srcs.toList.map (·.getString)
+        let mut t : Term := { source := "…".intercalate parts, spans := if parts.length > 1 then parts else [] }
         for k in keys, v in vals do
           if k.getId == `context then
             t := { t with context := some v.getString }

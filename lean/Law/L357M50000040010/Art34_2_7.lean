@@ -37,7 +37,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第一項: 申出者は、承諾を行つた外国銀行代理銀行のみから対象契約に関して特定投資家以外の顧客として取り扱われる
 ことになる旨を、その申出について交付する書面に記載した（第十四条の十一の七第一項の「銀行」を、外国銀行代理銀行に
 対する申出について承諾を行つた外国銀行代理銀行と読んだ記載）。 -/
-@[provision "34_2_7/1", term "特定投資家以外の顧客として取り扱われることになる旨を記載した" paraphrase "特定投資家以外の顧客として取り扱われることになる旨" en "has stated that the applicant will be treated as a customer other than a professional investor only by the foreign bank agency bank that gave consent"]
+@[provision "34_2_7/1", term "申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた外国銀行代理銀行のみから対象契約（同項に規定する対象契約をいう。第三十四条の二の九の二において同じ。）に関して特定投資家以外の顧客として取り扱われることになる旨" en "that the requester will be treated as a customer other than a professional investor in relation to target contracts only by the foreign bank agency bank that gave consent under paragraph 2 of that Article"]
 def «第三十四条の二の七_承諾を行つた外国銀行代理銀行のみから特定投資家以外の顧客として取り扱われる旨を記載した»
     (w : «第十四条の十一の七の書面の記載の事実») («申出» : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   «第十四条の十一の七第一項の事項を記載した» w «申出»
@@ -52,7 +52,7 @@ instance (w : «第十四条の十一の七の書面の記載の事実») (r : R
 事項は、申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた外国銀行代理銀行のみから対象
 契約（同項に規定する対象契約をいう。）に関して特定投資家以外の顧客として取り扱われることになる旨とする。申出の書面に
 その旨を記載した（第十四条の十一の七と同じ。）。 -/
-@[provision "34_2_7/1", term "特定投資家以外の顧客として取り扱われることになる旨" context "外国銀行代理銀行" en "statement that the applicant will be treated as a customer other than a professional investor", defines «銀行法».«第十三条の四_第三十四条の二第三項第四号の事項を記載した»]
+@[provision "34_2_7/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の二第三項第四号に規定する内閣府令で定める事項は、申出者（同項に規定する申出者をいう。）は、同条第二項の規定による承諾を行つた外国銀行代理銀行のみから対象契約（同項に規定する対象契約をいう。第三十四条の二の九の二において同じ。）に関して特定投資家以外の顧客として取り扱われることになる旨とする" en "the matters specified by Cabinet Office Ordinance under Article 34-2(3)(iv) of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 52-2-5 of the Act are that the requester will be treated as a customer other than a professional investor in relation to target contracts only by the foreign bank agency bank that gave consent", defines «銀行法».«第十三条の四_第三十四条の二第三項第四号の事項を記載した»]
 def «第三十四条の二の七第一項の事項を記載した» (w : «第十四条の十一の七の書面の記載の事実»)
     («申出» : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   «第三十四条の二の七_承諾を行つた外国銀行代理銀行のみから特定投資家以外の顧客として取り扱われる旨を記載した» w «申出»

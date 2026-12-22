@@ -36,7 +36,7 @@ import Law.L357M50000040010.Art34_63_49
   広告等をする間の常時の義務（`.continuing`。特定の者に対して負うものではない。）とする。第三項は「前項の規定に
   かかわらず」とあるので、第三項の場合には第二項は適用しない。
 * 本条は法第五十二条の六十の十七の委任事項 `«銀行法».«第五十二条の六十の十七_第三十七条第一項の内閣府令で定める方法
-  による»` の一部に答える（`defines part`）。
+  による»` の一部に答える（第一項〜第三項の義務を満たすことがそれぞれ `defines part`）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -66,7 +66,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容についてする広告等と、その表示に
 関する事実（広告等ごと）。広告をした者・広告等の方法は令第十六条の八の五、放送以外の方法は第三十四条の六十三の四十九、
 前条の行為の事実は前条の状況による。 -/
-@[provision "34_63_46/1", situation]
+@[provision "34_63_46", situation]
 structure «第三十四条の六十三の四十六の事実» extends «第三十四条の六十三の四十九の事実», «第三十四条の六十三の四十五の事実» where
   /-- 第一項括弧書: その広告等が広告であるか、前条（第三十四条の六十三の四十五）に規定する行為であるかの別
   （第十四条の十一の十八の区分）。 -/
@@ -84,15 +84,18 @@ structure «第三十四条の六十三の四十六の事実» extends «第三�
   大きなものと著しく異ならない大きさで表示したか（判断）。 -/
   «第三十四条の六十三の四十六_令第十六条の八の五第二項第一号の事項を著しく異ならない大きさで表示した» :
     Ref «第五十二条の六十の十七_第三十七条の広告» → Bool
-attribute [provision "34_63_46/1", term "広告等の別" paraphrase "広告又は前条に規定する行為" en "type of advertising, etc."] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_広告等の別»
-attribute [provision "34_63_46/3", term "音声により放送をさせる方法である" paraphrase "音声により放送をさせる方法" en "is a method of broadcasting by sound"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_音声により放送をさせる方法である»
+attribute [provision "34_63_46/1", term "広告又は前条に規定する行為" en "whether it is advertising or the conduct prescribed in the preceding Article"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_広告等の別»
+attribute [provision "34_63_46/3", term "音声により放送をさせる方法" en "is a method of having audio broadcast"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_音声により放送をさせる方法である»
+attribute [provision "34_63_46/1", term "明瞭かつ正確に表示" en "has displayed clearly and accurately"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_第三十七条第一項各号の事項を明瞭かつ正確に表示した»
+attribute [provision "34_63_46/2", term "最も大きなものと著しく異ならない大きさ" en "has displayed in a size not significantly different from the largest"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_令第十六条の八の五第一項第二号の事項を著しく異ならない大きさで表示した»
+attribute [provision "34_63_46/3", term "最も大きなものと著しく異ならない大きさ" en "has displayed in a size not significantly different from the largest"] «銀行法施行規則».«第三十四条の六十三の四十六の事実».«第三十四条の六十三の四十六_令第十六条の八の五第二項第一号の事項を著しく異ならない大きさで表示した»
 
 /-! ## 第一項 -/
 
 /-- 第一項括弧書: 「広告等」とは、広告又は前条に規定する行為をいう（次項及び第三十四条の六十三の四十九第一項第二号に
 おいて同じ）。前条に規定する行為であるかは前条の `«第三十四条の六十三の四十五_広告類似行為»` による。 -/
-@[provision "34_63_46/1", term "広告等" context "電子決済等取扱業者の特定預金等契約"
-    en "advertising, etc. (specified deposit contracts, electronic payment handling service provider)"]
+@[provision "34_63_46/1", term "広告又は前条に規定する行為（次項及び第三十四条の六十三の四十九第一項第二号において「広告等」という"
+    en "advertising or the conduct prescribed in the preceding Article (\"advertising, etc.\")"]
 def «第三十四条の六十三の四十六_広告等» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   match w.«第三十四条の六十三の四十六_広告等の別» «広告等» with
@@ -106,7 +109,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-- 第一項〜第三項: 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容についてする
 （広告等をした者が、広告に係る電子決済等取扱行為について電子決済等関連預金媒介業務を行う電子決済等取扱業者であり、
 対象の契約が特定預金等契約である）。 -/
-@[provision "34_63_46/1"]
+@[provision "34_63_46/1", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について"
+    en "an electronic payment handling service provider, concerning the content of its electronic payment-related deposit intermediation business relating to specified deposit contracts"]
 def «第三十四条の六十三の四十六_電子決済等取扱業者がその行う電子決済等関連預金媒介業務の内容について»
     (w : «第三十四条の六十三の四十六の事実») («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第五十二条の六十の十七の準用を受ける電子決済等取扱業者» w.«to第五十二条の六十の十七の取引の事実»
@@ -119,7 +123,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第一項・第二項: 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告等を
 するとき。 -/
-@[provision "34_63_46/1"]
+@[provision "34_63_46/1", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告又は前条に規定する行為（次項及び第三十四条の六十三の四十九第一項第二号において「広告等」という。）をするとき"
+    en "when an electronic payment handling service provider conducts advertising, etc. concerning that business"]
 def «第三十四条の六十三の四十六_広告等をするとき» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十六_電子決済等取扱業者がその行う電子決済等関連預金媒介業務の内容について» w «広告等» ∧
@@ -132,7 +137,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-- 第一項: 準用金融商品取引法第三十七条第一項第一号に掲げる事項（当該電子決済等取扱業者の商号）、第二号に掲げる事項
 （電子決済等取扱業者である旨及び当該電子決済等取扱業者の登録番号）及び第三号に掲げる事項（令第十六条の八の五の政令で
 定めるもの）を表示した。 -/
-@[provision "34_63_46/1"]
+@[provision "34_63_46/1", term "準用金融商品取引法第三十七条第一項各号に掲げる事項"
+    en "the matters listed in the items of the applied Article 37(1)"]
 def «第三十四条の六十三の四十六第一項_第三十七条第一項各号の事項を表示した» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«商号を表示した» «広告等» = true ∧
@@ -144,8 +150,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
   unfold «第三十四条の六十三の四十六第一項_第三十七条第一項各号の事項を表示した»; infer_instance
 
 /-- 第一項: 明瞭かつ正確に表示した（判断）。 -/
-@[provision "34_63_46/1", term "明瞭かつ正確に表示" context "電子決済等取扱業者の広告等"
-    en "clear and accurate display (advertising, electronic payment handling service provider)" status "open"]
+@[provision "34_63_46/1", term "明瞭かつ正確に表示"
+    en "display clearly and accurately" status "open"]
 def «第三十四条の六十三の四十六第一項_明瞭かつ正確に表示した» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«第三十四条の六十三の四十六_第三十七条第一項各号の事項を明瞭かつ正確に表示した» «広告等» = true
@@ -156,7 +162,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第一項の内容: 準用金融商品取引法第三十七条第一項各号に掲げる事項について明瞭かつ正確に表示した（主体の身分を
 問わない。）。 -/
-@[provision "34_63_46/1"]
+@[provision "34_63_46/1", term "準用金融商品取引法第三十七条第一項各号に掲げる事項について明瞭かつ正確に表示"
+    en "display clearly and accurately the matters listed in the items of the applied Article 37(1)"]
 def «第三十四条の六十三の四十六第一項の表示をした» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十六第一項_第三十七条第一項各号の事項を表示した» w «広告等» ∧
@@ -169,7 +176,7 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-- 第一項: 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告等をする
 ときは、準用金融商品取引法第三十七条第一項各号に掲げる事項について明瞭かつ正確に表示しなければならない。広告等を
 する電子決済等取扱業者が負う、広告等をする間の常時の義務（特定の者に対して負うものではない。）。 -/
-@[provision "34_63_46/1", term "明瞭かつ正確に表示しなければならない" context "電子決済等取扱業者" en "duty of clear and accurate display (electronic payment handling service provider)"]
+@[provision "34_63_46/1", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告又は前条に規定する行為（次項及び第三十四条の六十三の四十九第一項第二号において「広告等」という。）をするときは、準用金融商品取引法第三十七条第一項各号に掲げる事項について明瞭かつ正確に表示しなければならない" en "when an electronic payment handling service provider conducts advertising, etc. concerning the content of its electronic payment-related deposit intermediation business relating to specified deposit contracts, it must display clearly and accurately the matters listed in the items of the applied Article 37(1)"]
 def «第三十四条の六十三の四十六第一項の表示義務» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -178,7 +185,7 @@ def «第三十四条の六十三の四十六第一項の表示義務» (w : «�
   else none
 
 /-- 第一項の義務を満たす。 -/
-@[provision "34_63_46/1"]
+@[provision "34_63_46/1", defines part «銀行法».«第五十二条の六十の十七_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の六十三の四十六第一項の表示義務を満たす» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の四十六第一項の表示義務» w «広告等»).toList,
@@ -191,10 +198,11 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-! ## 第三項（第二項の除外のため先に置く。） -/
 
 /-- 第三項括弧書: 音声により放送をさせる方法（放送設備により放送をさせる方法であつて、音声によるもの）。 -/
-@[provision "34_63_46/3"]
+@[provision "34_63_46/3", term "音声により放送をさせる方法"
+    en "a method of having audio broadcast"]
 def «第三十四条の六十三の四十六第三項_音声により放送をさせる方法» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
-  w.«第十六条の八の五_広告等の方法» «広告等» ≠ .«放送設備により放送をさせる方法以外の方法» ∧
+  w.«第十六条の八の五_広告等の方法» «広告等» ≠ none ∧
   w.«第三十四条の六十三の四十六_音声により放送をさせる方法である» «広告等» = true
 
 instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告») :
@@ -203,7 +211,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第三項: 基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の六十三の四十九第一項各号に掲げる方法（音声
 により放送をさせる方法を除く。）。 -/
-@[provision "34_63_46/3"]
+@[provision "34_63_46/3", term "基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の六十三の四十九第一項各号に掲げる方法（音声により放送をさせる方法を除く。）"
+    en "broadcasting through the broadcasting facilities of a basic broadcaster, or a method listed in Article 34-63-49(1) (excluding audio broadcasting)"]
 def «第三十四条の六十三の四十六第三項の方法» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   («第四条の五_基幹放送事業者の放送設備により放送をさせる方法» w.«to第四条の五_基幹放送事業者の事実»
@@ -217,7 +226,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第三項: 電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について第三項の方法に
 より広告をするとき。 -/
-@[provision "34_63_46/3"]
+@[provision "34_63_46/3", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の六十三の四十九第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告をするとき"
+    en "when an electronic payment handling service provider advertises by such broadcasting or method concerning that business"]
 def «第三十四条の六十三の四十六第三項の広告をするとき» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第三十四条の六十三の四十六_電子決済等取扱業者がその行う電子決済等関連預金媒介業務の内容について» w «広告等» ∧
@@ -230,9 +240,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第三項: 令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も
 大きなものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_63_46/3", term "最も大きなものと著しく異ならない大きさ" context "電子決済等取扱業者の広告・第三項"
-    en "size not significantly different from the largest characters (electronic payment handling, para. 3)"
-    status "open"]
+@[provision "34_63_46/3", term "最も大きなものと著しく異ならない大きさ"
+    en "a size not significantly different from the largest" status "open"]
 def «第三十四条の六十三の四十六第三項_著しく異ならない大きさ» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«第三十四条の六十三の四十六_令第十六条の八の五第二項第一号の事項を著しく異ならない大きさで表示した» «広告等» = true
@@ -244,7 +253,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-- 第三項の内容: 令第十六条の八の五第二項第一号に掲げる事項（損失が生ずることとなるおそれがある場合にあつては、
 当該おそれがある旨）を、その文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない
 大きさで表示した。おそれがない場合は表示すべき事項がない。 -/
-@[provision "34_63_46/3"]
+@[provision "34_63_46/3", term "令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示"
+    en "display the characters or numbers of the matters in Article 16-8-5(2)(i) of the Order in a size not significantly different from the largest of the other matters"]
 def «第三十四条の六十三の四十六第三項の表示をした» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第十六条の八の五第二項第一号の事項を表示した» w.«to第十六条の八の五の広告の事実» «広告等» ∧
@@ -260,7 +270,7 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 除く。）により広告をするときは、前項の規定にかかわらず、令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を
 当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする。広告をする電子決済
 等取扱業者が負う、広告をする間の常時の義務。 -/
-@[provision "34_63_46/3", term "著しく異ならない大きさで表示する" context "第三十四条の六十三の四十六第三項" en "duty on character size in broadcast and similar advertising (electronic payment handling service provider)"]
+@[provision "34_63_46/3", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について基幹放送事業者の放送設備により放送をさせる方法又は第三十四条の六十三の四十九第一項各号に掲げる方法（音声により放送をさせる方法を除く。）により広告をするときは、前項の規定にかかわらず、令第十六条の八の五第二項第一号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする" en "when an electronic payment handling service provider advertises by such broadcasting or a method in Article 34-63-49(1) concerning that business, notwithstanding the preceding paragraph, the matters in Article 16-8-5(2)(i) of the Order are to be displayed in characters not significantly smaller than the largest"]
 def «第三十四条の六十三の四十六第三項の表示義務» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -269,7 +279,7 @@ def «第三十四条の六十三の四十六第三項の表示義務» (w : «�
   else none
 
 /-- 第三項の義務を満たす。 -/
-@[provision "34_63_46/3"]
+@[provision "34_63_46/3", defines part «銀行法».«第五十二条の六十の十七_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の六十三の四十六第三項の表示義務を満たす» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の四十六第三項の表示義務» w «広告等»).toList,
@@ -283,9 +293,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 
 /-- 第二項: 令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も
 大きなものと著しく異ならない大きさで表示した（判断）。 -/
-@[provision "34_63_46/2", term "最も大きなものと著しく異ならない大きさ" context "電子決済等取扱業者の広告・第二項"
-    en "size not significantly different from the largest characters (electronic payment handling, para. 2)"
-    status "open"]
+@[provision "34_63_46/2", term "最も大きなものと著しく異ならない大きさ"
+    en "a size not significantly different from the largest" status "open"]
 def «第三十四条の六十三の四十六第二項_著しく異ならない大きさ» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   w.«第三十四条の六十三の四十六_令第十六条の八の五第一項第二号の事項を著しく異ならない大きさで表示した» «広告等» = true
@@ -297,7 +306,8 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 /-- 第二項の内容: 令第十六条の八の五第一項第二号に掲げる事項（損失が生ずることとなるおそれがある場合にあつては、
 イ 当該指標、ロ 損失が生ずるおそれがある旨及びその理由）を、その文字又は数字が当該事項以外の事項の文字又は数字の
 うち最も大きなものと著しく異ならない大きさで表示した。おそれがない場合は表示すべき事項がない。 -/
-@[provision "34_63_46/2"]
+@[provision "34_63_46/2", term "令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示"
+    en "display the characters or numbers of the matters in Article 16-8-5(1)(ii) of the Order in a size not significantly different from the largest of the other matters"]
 def «第三十四条の六十三の四十六第二項の表示をした» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   «第十六条の八の五第一項第二号の事項を表示した» w.«to第十六条の八の五の広告の事実» «広告等» ∧
@@ -312,7 +322,7 @@ instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «�
 ときは、令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示するものとする。第三項の場合（前項の規定にかかわらず）を除く。広告等をする電子決済
 等取扱業者が負う、広告等をする間の常時の義務。 -/
-@[provision "34_63_46/2", term "著しく異ならない大きさで表示する" context "第三十四条の六十三の四十六第二項" en "duty on character size in advertising (electronic payment handling service provider)"]
+@[provision "34_63_46/2", term "電子決済等取扱業者がその行う特定預金等契約に係る電子決済等関連預金媒介業務の内容について広告等をするときは、令第十六条の八の五第一項第二号に掲げる事項の文字又は数字を当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示するものとする" en "when an electronic payment handling service provider conducts advertising, etc. concerning that business, the matters in Article 16-8-5(1)(ii) of the Order are to be displayed in characters not significantly smaller than the largest"]
 def «第三十四条の六十三の四十六第二項の表示義務» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -322,7 +332,7 @@ def «第三十四条の六十三の四十六第二項の表示義務» (w : «�
   else none
 
 /-- 第二項の義務を満たす。 -/
-@[provision "34_63_46/2"]
+@[provision "34_63_46/2", defines part «銀行法».«第五十二条の六十の十七_第三十七条第一項の内閣府令で定める方法による»]
 def «第三十四条の六十三の四十六第二項の表示義務を満たす» (w : «第三十四条の六十三の四十六の事実»)
     («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の四十六第二項の表示義務» w «広告等»).toList,
@@ -331,20 +341,5 @@ def «第三十四条の六十三の四十六第二項の表示義務を満た�
 instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告») :
     Decidable («第三十四条の六十三の四十六第二項の表示義務を満たす» w a) := by
   unfold «第三十四条の六十三の四十六第二項の表示義務を満たす»; infer_instance
-
-/-! ## 内閣府令で定めるところ -/
-
-/-- 第一項〜第三項: 法第五十二条の六十の十七において準用する金融商品取引法第三十七条第一項の「内閣府令で定めるところ
-により」表示した（本条の各項の義務を満たす）。 -/
-@[provision "34_63_46/1", defines part «銀行法».«第五十二条の六十の十七_第三十七条第一項の内閣府令で定める方法による»]
-def «第三十四条の六十三の四十六_内閣府令で定めるところにより表示した» (w : «第三十四条の六十三の四十六の事実»)
-    («広告等» : Ref «第五十二条の六十の十七_第三十七条の広告») : Prop :=
-  «第三十四条の六十三の四十六第一項の表示義務を満たす» w «広告等» ∧
-  «第三十四条の六十三の四十六第二項の表示義務を満たす» w «広告等» ∧
-  «第三十四条の六十三の四十六第三項の表示義務を満たす» w «広告等»
-
-instance (w : «第三十四条の六十三の四十六の事実») (a : Ref «第五十二条の六十の十七_第三十七条の広告») :
-    Decidable («第三十四条の六十三の四十六_内閣府令で定めるところにより表示した» w a) := by
-  unfold «第三十四条の六十三の四十六_内閣府令で定めるところにより表示した»; infer_instance
 
 end «銀行法施行規則»

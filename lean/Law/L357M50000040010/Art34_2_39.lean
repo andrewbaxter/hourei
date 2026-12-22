@@ -51,7 +51,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 第三十四条の二の三十九: 外国銀行代理銀行が顧客に対して行う一の外国銀行代理行為。 -/
-@[provision "34_2_39/1", entity]
+@[provision "34_2_39/1", term "外国銀行代理行為" en "foreign bank agency act", entity]
 structure «第三十四条の二の三十九の外国銀行代理行為» where
   deriving Repr, DecidableEq
 
@@ -72,16 +72,17 @@ structure «第三十四条の二の三十九の事実» extends «第五十二�
   説明したか（判断を要する事項）。 -/
   «外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項を顧客に説明した» :
     Ref «第三十四条の二の三十九の外国銀行代理行為» → Bool
-attribute [provision "34_2_39/1/1", term "行為が係る外国銀行代理業務" paraphrase "当該外国銀行代理業務" en "business to which the act relates"] «銀行法施行規則».«第三十四条の二の三十九の事実».«第三十四条の二の三十九_行為が係る業務»
-attribute [provision "34_2_39/1", term "顧客" context "外国銀行代理行為" en "customer"] «銀行法施行規則».«第三十四条の二の三十九の事実».«第三十四条の二の三十九_行為の顧客»
-attribute [provision "34_2_39/1/1", term "契約の主体が所属外国銀行であることを説明した" paraphrase "契約の主体が、当該外国銀行代理銀行ではなく、当該外国銀行代理業務に係る所属外国銀行であること" en "has explained to the customer that the party to the contract is the affiliated foreign bank, not the foreign bank agency bank"] «銀行法施行規則».«第三十四条の二の三十九の事実».«契約の主体が外国銀行代理銀行ではなく所属外国銀行であることを顧客に説明した»
+attribute [provision "34_2_39/1/1", term "当該外国銀行代理業務" en "the foreign bank agency business concerned"] «銀行法施行規則».«第三十四条の二の三十九の事実».«第三十四条の二の三十九_行為が係る業務»
+attribute [provision "34_2_39/1", term "顧客" en "customer"] «銀行法施行規則».«第三十四条の二の三十九の事実».«第三十四条の二の三十九_行為の顧客»
+attribute [provision "34_2_39/1/1", term "契約の主体が、当該外国銀行代理銀行ではなく、当該外国銀行代理業務に係る所属外国銀行であること" en "that the party to the contract is not the foreign bank agency bank but the affiliated foreign bank of the foreign bank agency business concerned"] «銀行法施行規則».«第三十四条の二の三十九の事実».«契約の主体が外国銀行代理銀行ではなく所属外国銀行であることを顧客に説明した»
+attribute [provision "34_2_39/1/2", term "その他外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項" en "other matters deemed useful for preventing misidentification with contracts concluded by the foreign bank agency bank"] «銀行法施行規則».«第三十四条の二の三十九の事実».«外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項を顧客に説明した»
 
 /-! ## 外国銀行代理銀行・外国銀行代理行為 -/
 
 /-- 法第五十二条の二の五括弧書: 「外国銀行代理銀行」とは、第五十二条の二第一項若しくは第二項の認可を受け、
 又は同条第三項の規定による届出をして外国銀行代理業務を営んでいる銀行をいう（同条の定義を呼ぶ。b が外国銀行代理業務
 u を営み、それが認可又は届出によるものである。）。 -/
-@[provision "34_2_39/1"]
+@[provision "34_2_39/1", term "外国銀行代理銀行" en "foreign bank agency bank"]
 def «法第五十二条の二の五の外国銀行代理銀行» (w : «第五十二条の二の二の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» w «外国銀行代理銀行» «外国銀行代理業務»
@@ -90,27 +91,16 @@ instance (w : «第五十二条の二の二の事実») (b : Ref «民法».«�
     Decidable («法第五十二条の二の五の外国銀行代理銀行» w b u) := by
   unfold «法第五十二条の二の五の外国銀行代理銀行»; infer_instance
 
-/-- 第三十四条の二の四第三項第一号括弧書: 「外国銀行代理行為」とは、外国銀行代理業務（法第五十二条の二
-第一項）に係る行為をいう（同号の定義を、行為が係る業務について呼ぶ。）。 -/
-@[provision "34_2_39/1"]
-def «第三十四条の二の四の外国銀行代理行為» (w : «第三十四条の二の三十九の事実»)
-    (x : Ref «第三十四条の二の三十九の外国銀行代理行為») : Prop :=
-  «第三十四条の二の四第三項第一号の外国銀行代理行為» w.«to第十条の事実» (w.«第三十四条の二の三十九_行為が係る業務» x)
-
-instance (w : «第三十四条の二の三十九の事実») (x : Ref «第三十四条の二の三十九の外国銀行代理行為») :
-    Decidable («第三十四条の二の四の外国銀行代理行為» w x) := by
-  unfold «第三十四条の二の四の外国銀行代理行為»; infer_instance
-
 /-! ## 第一項 -/
 
 /-- 第一項: 外国銀行代理銀行が、外国銀行代理行為を行うとき（その者が行為の係る外国銀行代理業務について外国銀行代理
-銀行であり、行為が外国銀行代理行為である。）。 -/
-@[provision "34_2_39/1"]
+銀行であり、行為が外国銀行代理行為（第三十四条の二の四第三項第一号括弧書: 外国銀行代理業務に係る行為）である。）。 -/
+@[provision "34_2_39/1", term "外国銀行代理銀行は、外国銀行代理行為を行うときは" en "when a foreign bank agency bank performs a foreign bank agency act"]
 def «第三十四条の二の三十九_外国銀行代理銀行が外国銀行代理行為を行う» (w : «第三十四条の二の三十九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») (x : Ref «第三十四条の二の三十九の外国銀行代理行為») : Prop :=
   «法第五十二条の二の五の外国銀行代理銀行» w.«to第五十二条の二の二の事実» «外国銀行代理銀行»
       (w.«第三十四条の二の三十九_行為が係る業務» x) ∧
-    «第三十四条の二の四の外国銀行代理行為» w x
+    «第三十四条の二の四第三項第一号の外国銀行代理行為» w.«to第十条の事実» (w.«第三十四条の二の三十九_行為が係る業務» x)
 
 instance (w : «第三十四条の二の三十九の事実») (b : Ref «民法».«人»)
     (x : Ref «第三十四条の二の三十九の外国銀行代理行為») :
@@ -120,7 +110,7 @@ instance (w : «第三十四条の二の三十九の事実») (b : Ref «民法�
 /-- 第一項: 外国銀行代理銀行は、外国銀行代理行為を行うときは、顧客に対し、次に掲げる事項を説明するものと
 する。期限の定めがないので、外国銀行代理行為を行う間、継続して負う義務とする（外国銀行代理銀行が行為の顧客に
 対して負う。）。 -/
-@[provision "34_2_39/1", term "外国銀行代理銀行が締結する契約との誤認防止のための説明" paraphrase "外国銀行代理銀行が締結する契約との誤認防止" en "explanation to prevent misidentification with contracts concluded by a foreign bank agency bank"]
+@[provision "34_2_39/1", term "外国銀行代理銀行は、外国銀行代理行為を行うときは、顧客に対し、次に掲げる事項を説明するものとする" en "a foreign bank agency bank, when performing a foreign bank agency act, is to explain the following matters to the customer"]
 def «第三十四条の二の三十九の説明義務» (w : «第三十四条の二の三十九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     (x : Ref «第三十四条の二の三十九の外国銀行代理行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -132,7 +122,7 @@ def «第三十四条の二の三十九の説明義務» (w : «第三十四条�
 
 /-- 第一項第一号: 契約の主体が、当該外国銀行代理銀行ではなく、当該外国銀行代理業務に係る所属外国銀行で
 あることを説明した。 -/
-@[provision "34_2_39/1/1"]
+@[provision "34_2_39/1/1", term "契約の主体が、当該外国銀行代理銀行ではなく、当該外国銀行代理業務に係る所属外国銀行であること" en "that the party to the contract is the affiliated foreign bank (explained)"]
 def «第三十四条の二の三十九第一号の事項を説明した» (w : «第三十四条の二の三十九の事実»)
     (x : Ref «第三十四条の二の三十九の外国銀行代理行為») : Prop :=
   w.«契約の主体が外国銀行代理銀行ではなく所属外国銀行であることを顧客に説明した» x = true
@@ -143,7 +133,7 @@ instance (w : «第三十四条の二の三十九の事実») (x : Ref «第三�
 
 /-- 第一項第二号: その他外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項を説明
 した（何が参考となると認められるかは判断を要する。）。 -/
-@[provision "34_2_39/1/2", term "外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項"
+@[provision "34_2_39/1/2", term "その他外国銀行代理銀行が締結する契約との誤認防止に関し参考となると認められる事項"
     en "other matters deemed useful for preventing misidentification with contracts of the agency bank"
     status "open"]
 def «第三十四条の二の三十九第二号の事項を説明した» (w : «第三十四条の二の三十九の事実»)
@@ -155,7 +145,8 @@ instance (w : «第三十四条の二の三十九の事実») (x : Ref «第三�
   unfold «第三十四条の二の三十九第二号の事項を説明した»; infer_instance
 
 /-- 第一項: 説明義務を履行した（義務が生じるときは、第一号及び第二号の事項をいずれも説明した。）。 -/
-@[provision "34_2_39/1", defines «銀行法».«第五十二条の二の十_第五十二条の四十四第三項の重要な事項の説明の措置»]
+@[provision "34_2_39/1", term "次に掲げる事項を説明するものとする" en "is to explain the following matters (fulfilled)",
+  defines «銀行法».«第五十二条の二の十_第五十二条の四十四第三項の重要な事項の説明の措置»]
 def «第三十四条の二の三十九の説明義務を履行した» (w : «第三十四条の二の三十九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») (x : Ref «第三十四条の二の三十九の外国銀行代理行為») : Prop :=
   ∀ _d ∈ («第三十四条の二の三十九の説明義務» w «外国銀行代理銀行» x).toList,

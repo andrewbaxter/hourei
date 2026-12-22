@@ -57,7 +57,7 @@ import Law.L336AC0000000159.Art35_18
 * 参照符号化の `lint: allow party-duplicate`（立替払取次ぎをする者の記録の欄の区別）は、記録がなくなつたので外した。
 -/
 
--- lint: allow party 35_20/1 第三十五条の三の四十三の «特定信用情報提供契約の相手方となる者» は特定信用情報提供契約の相手方についての同条の語（同条の状況による）。本項の報告をする者は第三十五条の十八の «包括信用購入あつせん業者である»・第三十五条の三の二の «個別信用購入あつせん業者» と «会員» で判断する（«第一項の報告をする者»）。
+-- lint: allow party 35_20/1 第三十五条の三の四十三の «特定信用情報提供契約の相手方となる者» は特定信用情報提供契約の相手方についての同条の語（同条の状況による）。本項の報告をする者は第三十条の «包括信用購入あつせん業者»・第三十五条の三の二の «個別信用購入あつせん業者» と «会員» で判断する（«第一項の報告をする者»）。
 
 open Horei
 
@@ -68,13 +68,13 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 会員が取得した、販売業者又は役務提供事業者に係る一の情報。 -/
-@[provision "35_20/1", entity]
+@[provision "35_20/1", term "情報" en "information", entity]
 structure «第三十五条の二十の情報» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の二十の判断に必要な、会員が取得した情報についての事実。第三十五条の十八の認定割賦販売協会の事実を
 拡張する。 -/
-@[provision "35_20/1", situation]
+@[provision "35_20", situation]
 structure «第三十五条の二十の事実» extends «認定割賦販売協会の事実» where
   /-- その情報を取得した者。 -/
   «第三十五条の二十_情報を取得した者» : Ref «第三十五条の二十の情報» → Ref «民法».«人»
@@ -89,18 +89,22 @@ structure «第三十五条の二十の事実» extends «認定割賦販売協�
   /-- その情報をその認定割賦販売協会に報告したか。 -/
   «第三十五条の二十_認定割賦販売協会に報告した» :
     («情報» : Ref «第三十五条の二十の情報») → («認定割賦販売協会» : Ref «民法».«人») → Bool
-attribute [provision "35_20/1", term "情報に係る販売業者又は役務提供事業者" paraphrase "包括信用購入あつせん関係販売業者等又は個別信用購入あつせん関係販売業者等に係る情報" en "seller or service provider to whom the information relates"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_情報に係る販売業者等»
-attribute [provision "35_20/1", term "認定割賦販売協会に報告した" paraphrase "これを認定割賦販売協会に報告しなければならない" en "has reported it to the certified installment sales association"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_認定割賦販売協会に報告した»
+attribute [provision "35_20/1", term "取得し" en "obtain (the person who obtained the information)"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_情報を取得した者»
+attribute [provision "35_20/1", term "係る" en "relate to (the seller or service provider to which the information relates)"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_情報に係る販売業者等»
+attribute [provision "35_20/1", term "報告し" en "report (whether the information was reported to the association)"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_認定割賦販売協会に報告した»
+attribute [provision "35_20/1", term "経済産業省令で定めるもの" en "what is specified by order of the Ministry of Economy, Trade and Industry (whether the information falls under it)" status "delegated"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_第一項の経済産業省令で定める情報に当たる»
+attribute [provision "35_20/2", term "経済産業省令で定めるもの" en "what is specified by order of the Ministry of Economy, Trade and Industry (whether the information falls under it)" status "delegated"] «割賦販売法».«第三十五条の二十の事実».«第三十五条の二十_第二項の経済産業省令で定める情報に当たる»
 
 namespace «第三十五条の二十»
 
 /-! ## 第一項 -/
 
 /-- 第一項: その者が、その認定割賦販売協会の会員である包括信用購入あつせん業者である。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である包括信用購入あつせん業者"
+    en "comprehensive credit purchase intermediary that is a member"]
 def «会員である包括信用購入あつせん業者» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
-  «第三十五条の十八».«包括信用購入あつせん業者である» w.«to割賦販売業者等の事実» «包括信用購入あつせん業者» ∧
+  «割賦販売法».«包括信用購入あつせん業者» w.«to割賦販売業者等の事実».«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
     «割賦販売法».«会員» w.«to認定割賦販売協会の事実» «認定割賦販売協会» «包括信用購入あつせん業者»
 
 instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人») :
@@ -108,7 +112,8 @@ instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人
   unfold «会員である包括信用購入あつせん業者»; infer_instance
 
 /-- 第一項: その者が、その認定割賦販売協会の会員である個別信用購入あつせん業者である。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である個別信用購入あつせん業者"
+    en "individual credit purchase intermediary that is a member"]
 def «会員である個別信用購入あつせん業者» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «個別信用購入あつせん業者» ∧
@@ -121,14 +126,15 @@ instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人
 /-- 第一項括弧書: その者が、会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う
 包括信用購入あつせん関係立替払取次業者である（自己の名をもつて交付をする取引のうちに、包括信用購入あつせんであつて
 適用除外に当たらず、その代金に相当する額の交付をする者が会員である包括信用購入あつせん業者であるものがある。）。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者"
+    en "comprehensive credit purchase intermediation-related payment intermediary that performs comprehensive credit purchase intermediation-related payment intermediation for a comprehensive credit purchase intermediary that is a member"]
 def «会員のために立替払取次ぎを行う立替払取次業者» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «包括信用購入あつせん関係立替払取次業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん関係立替払取次業者» w.«to包括信用購入あつせんに係る購入等の事実»
       «包括信用購入あつせん関係立替払取次業者» ∧
     ∃ t ∈ w.«自己の名をもつて交付をする取引» «包括信用購入あつせん関係立替払取次業者»,
       «包括信用購入あつせん» w.«to取引の事実» t ∧
-      «適用除外に当たらない包括信用購入あつせんに係る契約を締結した» w.«to包括信用購入あつせんに係る購入等の事実» t ∧
+      ¬ «第三十五条の三の六十».«第一項の適用除外» w.«to第三章の適用除外に係る事実» t ∧
       «会員である包括信用購入あつせん業者» w «認定割賦販売協会» (w.«代金に相当する額の交付をする者» t)
 
 instance (w : «第三十五条の二十の事実») (a q : Ref «民法».«人») :
@@ -139,7 +145,8 @@ instance (w : «第三十五条の二十の事実») (a q : Ref «民法».«人
 会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係
 立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した（契約の相手方のうちに、この状況の人の
 うちそれに当たる者がある。）。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である包括信用購入あつせん業者又は会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん又は包括信用購入あつせん関係立替払取次ぎに係る契約を締結した"
+    en "has concluded a contract for comprehensive credit purchase intermediation or comprehensive credit purchase intermediation-related payment intermediation with a member comprehensive credit purchase intermediary or with a payment intermediary performing such intermediation for it"]
 def «会員に係る包括信用購入あつせんの契約を締結した» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «販売業者等» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人»,
@@ -157,8 +164,8 @@ instance (w : «第三十五条の二十の事実») (a s : Ref «民法».«人
 包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん又は包括信用購入あつせん関係立替払取次ぎに係る
 契約を締結した者に限る。以下この条において「包括信用購入あつせん関係販売業者等」という。）。包括信用購入
 あつせん関係販売業者であるかは、その者が販売業者等として販売する取引について判断する。 -/
-@[provision "35_20/1", term "包括信用購入あつせん関係販売業者等" context "第三十五条の二十"
-    en "sellers etc. related to comprehensive credit purchase intermediation (Art. 35-20)"]
+@[provision "35_20/1", term "包括信用購入あつせん関係販売業者若しくは包括信用購入あつせん関係役務提供事業者（会員である包括信用購入あつせん業者又は会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん又は包括信用購入あつせん関係立替払取次ぎに係る契約を締結した者に限る。以下この条において「包括信用購入あつせん関係販売業者等」という"
+    en "comprehensive credit purchase intermediation-related sellers or service providers (limited to those that have concluded a contract with a member comprehensive credit purchase intermediary or its payment intermediary; \"comprehensive credit purchase intermediation-related sellers etc.\" in this Article)"]
 def «包括信用購入あつせん関係販売業者等» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «包括信用購入あつせん関係販売業者等» : Ref «民法».«人») : Prop :=
   ((∃ t ∈ w.«販売業者等として販売し又は提供する取引» «包括信用購入あつせん関係販売業者等»,
@@ -174,7 +181,8 @@ instance (w : «第三十五条の二十の事実») (a s : Ref «民法».«人
 
 /-- 第一項括弧書: 販売業者等が、会員である個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した
 （契約の相手方のうちに、この状況の人のうちそれに当たる者がある。）。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した"
+    en "has concluded a contract for individual credit purchase intermediation with an individual credit purchase intermediary that is a member"]
 def «会員である個別信用購入あつせん業者と契約を締結した» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «販売業者等» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人»,
@@ -189,8 +197,8 @@ instance (w : «第三十五条の二十の事実») (a s : Ref «民法».«人
 購入あつせん業者と個別信用購入あつせんに係る契約を締結した者に限る。以下この条において「個別信用購入あつせん
 関係販売業者等」という。）。個別信用購入あつせん関係販売業者であるかは、その者が販売業者等として販売する取引に
 ついて判断する。 -/
-@[provision "35_20/1", term "個別信用購入あつせん関係販売業者等" context "第三十五条の二十"
-    en "sellers etc. related to individual credit purchase intermediation (Art. 35-20)"]
+@[provision "35_20/1", term "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者（会員である個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した者に限る。以下この条において「個別信用購入あつせん関係販売業者等」という"
+    en "individual credit purchase intermediation-related sellers or service providers (limited to those that have concluded a contract with a member individual credit purchase intermediary; \"individual credit purchase intermediation-related sellers etc.\" in this Article)"]
 def «個別信用購入あつせん関係販売業者等» (w : «第三十五条の二十の事実»)
     («認定割賦販売協会» «個別信用購入あつせん関係販売業者等» : Ref «民法».«人») : Prop :=
   ((∃ t ∈ w.«販売業者等として販売し又は提供する取引» «個別信用購入あつせん関係販売業者等»,
@@ -205,7 +213,8 @@ instance (w : «第三十五条の二十の事実») (a s : Ref «民法».«人
   unfold «個別信用購入あつせん関係販売業者等»; infer_instance
 
 /-- 第一項: 情報が係る者が、包括信用購入あつせん関係販売業者等又は個別信用購入あつせん関係販売業者等である。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "包括信用購入あつせん関係販売業者等又は個別信用購入あつせん関係販売業者等に係る情報"
+    en "information relating to comprehensive credit purchase intermediation-related sellers etc. or individual credit purchase intermediation-related sellers etc."]
 def «情報に係る者が関係販売業者等である» (w : «第三十五条の二十の事実») («認定割賦販売協会» : Ref «民法».«人»)
     (x : Ref «第三十五条の二十の情報») : Prop :=
   «包括信用購入あつせん関係販売業者等» w «認定割賦販売協会» (w.«第三十五条の二十_情報に係る販売業者等» x) ∨
@@ -228,7 +237,8 @@ instance (w : «第三十五条の二十の事実») (x : Ref «第三十五条�
 
 /-- 第一項: その者が、その認定割賦販売協会の会員である包括信用購入あつせん業者又は個別信用購入あつせん業者で
 ある。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である包括信用購入あつせん業者又は個別信用購入あつせん業者"
+    en "comprehensive credit purchase intermediary or individual credit purchase intermediary that is a member"]
 def «第一項の報告をする者» (w : «第三十五条の二十の事実») («認定割賦販売協会» «会員» : Ref «民法».«人») : Prop :=
   «会員である包括信用購入あつせん業者» w «認定割賦販売協会» «会員» ∨
     «会員である個別信用購入あつせん業者» w «認定割賦販売協会» «会員»
@@ -239,7 +249,8 @@ instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人
 /-- 第一項: 会員である包括信用購入あつせん業者又は個別信用購入あつせん業者は、包括信用購入あつせん関係販売業者等
 又は個別信用購入あつせん関係販売業者等に係る経済産業省令で定める情報を取得したときは、これを認定割賦販売協会に
 報告しなければならない（期限の定めはない。会員が認定割賦販売協会に対して負う。）。 -/
-@[provision "35_20/1"]
+@[provision "35_20/1", term "会員である包括信用購入あつせん業者又は個別信用購入あつせん業者は、包括信用購入あつせん関係販売業者若しくは包括信用購入あつせん関係役務提供事業者（会員である包括信用購入あつせん業者又は会員である包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん又は包括信用購入あつせん関係立替払取次ぎに係る契約を締結した者に限る。以下この条において「包括信用購入あつせん関係販売業者等」という。）又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者（会員である個別信用購入あつせん業者と個別信用購入あつせんに係る契約を締結した者に限る。以下この条において「個別信用購入あつせん関係販売業者等」という。）が行つた利用者等の保護に欠ける行為に関する情報その他利用者等の利益を保護するために必要な包括信用購入あつせん関係販売業者等又は個別信用購入あつせん関係販売業者等に係る情報として経済産業省令で定めるものを取得したときは、これを認定割賦販売協会に報告しなければならない"
+    en "a comprehensive or individual credit purchase intermediary that is a member shall, when it has obtained information on acts of related sellers etc. that are detrimental to the protection of users etc. or other information on related sellers etc. necessary to protect the interests of users etc. specified by order of the Ministry of Economy, Trade and Industry, report it to the certified installment sales association"]
 def «第一項の義務» (w : «第三十五条の二十の事実») («認定割賦販売協会» «会員» : Ref «民法».«人»)
     (x : Ref «第三十五条の二十の情報») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«第三十五条の二十_情報を取得した者» x = «会員» ∧ «第一項の報告をする者» w «認定割賦販売協会» «会員» ∧
@@ -261,7 +272,8 @@ instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人
 /-! ## 第二項 -/
 
 /-- 第二項: その者が、その認定割賦販売協会の会員であるクレジットカード番号等取扱契約締結事業者である。 -/
-@[provision "35_20/2"]
+@[provision "35_20/2", term "会員であるクレジットカード番号等取扱契約締結事業者"
+    en "credit card number handling contract concluding business operator that is a member"]
 def «第二項の報告をする者» (w : «第三十五条の二十の事実») («認定割賦販売協会» «会員» : Ref «民法».«人») : Prop :=
   «割賦販売法».«会員» w.«to認定割賦販売協会の事実» «認定割賦販売協会» «会員» ∧
     «クレジットカード番号等取扱契約締結事業者» w.«to第三十五条の十七の二の事実» «会員»
@@ -272,7 +284,8 @@ instance (w : «第三十五条の二十の事実») (a p : Ref «民法».«人
 /-- 第二項: 情報が係る者が、報告をする者がそのクレジットカード番号等取扱契約を締結したクレジットカード等購入
 あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者である（報告をする者が業として締結する
 取扱いを認める契約のうちに、その者を相手方とするクレジットカード番号等取扱契約がある。）。 -/
-@[provision "35_20/2"]
+@[provision "35_20/2", term "そのクレジットカード番号等取扱契約を締結したクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者"
+    en "credit card purchase intermediation-related seller or service provider with which it has concluded the credit card number handling contract"]
 def «その契約を締結した関係販売業者等» (w : «第三十五条の二十の事実») («会員» : Ref «民法».«人»)
     (x : Ref «第三十五条の二十の情報») : Prop :=
   ∃ c ∈ w.«業として締結する取扱いを認める契約» «会員»,
@@ -302,7 +315,8 @@ instance (w : «第三十五条の二十の事実») (x : Ref «第三十五条�
 /-- 第二項: 会員であるクレジットカード番号等取扱契約締結事業者は、そのクレジットカード番号等取扱契約を締結した
 関係販売業者等に係る経済産業省令で定める情報を取得したときは、これを認定割賦販売協会に報告しなければならない
 （期限の定めはない。会員が認定割賦販売協会に対して負う。）。 -/
-@[provision "35_20/2"]
+@[provision "35_20/2", term "会員であるクレジットカード番号等取扱契約締結事業者は、そのクレジットカード番号等取扱契約を締結したクレジットカード等購入あつせん関係販売業者又はクレジットカード等購入あつせん関係役務提供事業者が行つたクレジットカード番号等の適切な管理等に支障を及ぼす行為に関する情報その他クレジットカード番号等の適切な管理等のために必要な情報として経済産業省令で定めるものを取得したときは、これを認定割賦販売協会に報告しなければならない"
+    en "a credit card number handling contract concluding business operator that is a member shall, when it has obtained information on acts of the related sellers etc. with which it has concluded the contract that hinder the proper management etc. of credit card numbers or other information necessary for such management specified by order of the Ministry of Economy, Trade and Industry, report it to the certified installment sales association"]
 def «第二項の義務» (w : «第三十五条の二十の事実») («認定割賦販売協会» «会員» : Ref «民法».«人»)
     (x : Ref «第三十五条の二十の情報») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«第三十五条の二十_情報を取得した者» x = «会員» ∧ «第二項の報告をする者» w «認定割賦販売協会» «会員» ∧

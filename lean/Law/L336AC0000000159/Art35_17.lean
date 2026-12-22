@@ -13,9 +13,10 @@ import Law.L336AC0000000159.Art48
   同条の `«第一項の義務を満たす»`・`«第三項の義務を満たす»` のいずれかを満たさないこととする（第三項の措置は
   クレジットカード番号等取扱受託業者がいて同項の義務が生ずる場合に限り問題となる。）。
 * 「認めるとき」は経済産業大臣の認定であり、その対象の事実（基準への不適合）が認められることとして判断する。
-* 命令は裁量（「できる」）なので、命ずることができる場合を `«命ずることができる»` で判定し、命令がこの条の要件を
-  満たすか（命ずることができる場合に、その必要の限度において、当該措置に係る業務の方法の変更その他必要な措置を
-  命じたか）を `«命令が本条の要件を満たす»` で判定する。「その必要の限度において」「必要な措置」は判断を要する
+* 命令は裁量（「できる」）である。権限の要件（基準に適合していないと認めるとき）を
+  `«措置が基準に適合していないと認めるとき»` で判定し、一の命令をすることができるか（その場合に、その必要の限度に
+  おいて、当該措置に係る業務の方法の変更その他必要な措置を命ずるものであるか）を `«命ずることができる»`（本条の
+  権限の文全体を語とする。）で判定する。「その必要の限度において」「必要な措置」は判断を要する
   事項（`status "open"`）の入力とする。
 
 関係による符号化（`Horei.Relation`）:
@@ -41,7 +42,7 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 /-- 経済産業大臣がクレジットカード番号等取扱業者に対してする一の命令（第三十五条の十七）。 -/
-@[provision "35_17/1", entity]
+@[provision "35_17/1", term "当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる" en "an order to take a change in the method of business relating to the measures or another necessary measure", entity]
 structure «第三十五条の十七の命令» where
   deriving Repr, DecidableEq
 
@@ -55,20 +56,19 @@ structure «第三十五条の十七の事実» extends «第三十五条の十�
   «当該措置に係る業務の方法の変更その他必要な措置である» : Ref «第三十五条の十七の命令» → Bool
   /-- 命令がその必要の限度においてされるものであるか（判断を要する。）。 -/
   «その必要の限度において命ずるものである» : Ref «第三十五条の十七の命令» → Bool
-attribute [provision "35_17/1", term "当該措置に係る業務の方法の変更その他必要な措置である" paraphrase "当該措置に係る業務の方法の変更その他必要な措置" en "is a change in the method of business relating to the measures or another necessary measure"] «割賦販売法».«第三十五条の十七の事実».«当該措置に係る業務の方法の変更その他必要な措置である»
-attribute [provision "35_17/1", term "その必要の限度において命ずるものである" paraphrase "その必要の限度において" en "is made to the extent necessary"] «割賦販売法».«第三十五条の十七の事実».«その必要の限度において命ずるものである»
+attribute [provision "35_17/1", term "当該クレジットカード番号等取扱業者に対し" en "to that credit card number handler (orders received)"] «割賦販売法».«第三十五条の十七の事実».«第三十五条の十七_受けた命令»
+attribute [provision "35_17/1", term "当該措置に係る業務の方法の変更その他必要な措置" en "a change in the method of business relating to the measures or another necessary measure"] «割賦販売法».«第三十五条の十七の事実».«当該措置に係る業務の方法の変更その他必要な措置である»
+attribute [provision "35_17/1", term "その必要の限度において" en "to the extent necessary"] «割賦販売法».«第三十五条の十七の事実».«その必要の限度において命ずるものである»
 
 namespace «第三十五条の十七»
 
 /-- 第一項: 当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる経済産業大臣の権限。 -/
-@[provision "35_17/1", term "改善命令の権限" context "クレジットカード番号等取扱業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a credit card number handler to take improvement measures"]
+@[provision "35_17/1", term "命ずる" en "order"]
 def «改善命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の十七の命令"
 
 /-- 第一項括弧書: クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。以下この条において
 同じ。）。 -/
-@[provision "35_17/1"]
+@[provision "35_17/1", term "クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。以下この条において同じ。）" en "credit card number handler (excluding one falling under paragraph (1)(ii) of the preceding Article; the same applies in this Article)"]
 def «この条のクレジットカード番号等取扱業者» (w : «第三十五条の十六の事実»)
     («クレジットカード番号等取扱業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«クレジットカード番号等取扱業者» w «クレジットカード番号等取扱業者» ∧
@@ -80,7 +80,7 @@ instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人»
 
 /-- 第一項: 講ずる前条第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合して
 いない。 -/
-@[provision "35_17/1"]
+@[provision "35_17/1", term "講ずる前条第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していない" en "the measures it takes under paragraph (1) or (3) of the preceding Article do not conform to the standards prescribed in paragraph (1) or (3) of that Article, respectively"]
 def «措置が基準に適合していない» (w : «第三十五条の十六の事実»)
     («クレジットカード番号等取扱業者» : Ref «民法».«人») : Prop :=
   ¬ «第三十五条の十六».«第一項の義務を満たす» w «クレジットカード番号等取扱業者» ∨
@@ -89,47 +89,65 @@ def «措置が基準に適合していない» (w : «第三十五条の十六�
 instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Decidable («措置が基準に適合していない» w p) := by
   unfold «措置が基準に適合していない»; infer_instance
 
-/-- 第一項: 経済産業大臣は、クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。）が講ずる前条
-第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していないと認めるときは、当該
-クレジットカード番号等取扱業者に対し、改善命令をすることができる（命令をするかは裁量）。 -/
-@[provision "35_17/1", term "改善命令" context "クレジットカード番号等取扱業者" paraphrase "当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる" en "business improvement order (credit card number handler)"]
-def «命ずることができる» (w : «第三十五条の十六の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
-    Prop :=
+/-- 第一項: クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。）が講ずる前条第一項又は第三項に
+規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していないと認めるとき（権限の要件）。 -/
+@[provision "35_17/1", term "クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。以下この条において同じ。）が講ずる前条第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していないと認めるとき" en "when finding that the measures a credit card number handler (excluding one under paragraph (1)(ii) of the preceding Article) takes do not conform to the standards"]
+def «措置が基準に適合していないと認めるとき» (w : «第三十五条の十六の事実»)
+    («クレジットカード番号等取扱業者» : Ref «民法».«人») : Prop :=
   «この条のクレジットカード番号等取扱業者» w «クレジットカード番号等取扱業者» ∧
   «措置が基準に適合していない» w «クレジットカード番号等取扱業者»
 
-instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») : Decidable («命ずることができる» w p) := by
-  unfold «命ずることができる»; infer_instance
+instance (w : «第三十五条の十六の事実») (p : Ref «民法».«人») :
+    Decidable («措置が基準に適合していないと認めるとき» w p) := by
+  unfold «措置が基準に適合していないと認めるとき»; infer_instance
 
 /-- 第一項: その必要の限度において、当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずるもの
 である（判断を要する。）。 -/
-@[provision "35_17/1", term "業務の方法の変更その他必要な措置" context "クレジットカード番号等取扱業者"
-    en "change of business methods and other necessary measures (credit card number handler)"
-    status "open"]
+@[provision "35_17/1", term "その必要の限度において" en "to the extent necessary" status "open"]
+def «必要の限度においてする命令» (w : «第三十五条の十七の事実») («命令» : Ref «第三十五条の十七の命令») : Prop :=
+  w.«その必要の限度において命ずるものである» «命令» = true
+
+instance (w : «第三十五条の十七の事実») (o : Ref «第三十五条の十七の命令») :
+    Decidable («必要の限度においてする命令» w o) := by
+  unfold «必要の限度においてする命令»; infer_instance
+
+/-- 第一項: 当該措置に係る業務の方法の変更その他必要な措置（判断を要する。）。 -/
+@[provision "35_17/1", term "当該措置に係る業務の方法の変更その他必要な措置"
+    en "a change in the method of business relating to the measures or another necessary measure" status "open"]
+def «業務の方法の変更その他必要な措置» (w : «第三十五条の十七の事実») («命令» : Ref «第三十五条の十七の命令») : Prop :=
+  w.«当該措置に係る業務の方法の変更その他必要な措置である» «命令» = true
+
+instance (w : «第三十五条の十七の事実») (o : Ref «第三十五条の十七の命令») :
+    Decidable («業務の方法の変更その他必要な措置» w o) := by
+  unfold «業務の方法の変更その他必要な措置»; infer_instance
+
+/-- 第一項: その必要の限度において、当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる。 -/
+@[provision "35_17/1", term "その必要の限度において、当該クレジットカード番号等取扱業者に対し、当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずる"
+    en "orders that credit card number handler, to the extent necessary, to take a change in the method of business relating to the measures or another necessary measure"]
 def «必要の限度において必要な措置を命ずる» (w : «第三十五条の十七の事実»)
     («命令» : Ref «第三十五条の十七の命令») : Prop :=
-  w.«その必要の限度において命ずるものである» «命令» = true ∧
-    w.«当該措置に係る業務の方法の変更その他必要な措置である» «命令» = true
+  «必要の限度においてする命令» w «命令» ∧ «業務の方法の変更その他必要な措置» w «命令»
 
 instance (w : «第三十五条の十七の事実») (o : Ref «第三十五条の十七の命令») :
     Decidable («必要の限度において必要な措置を命ずる» w o) := by
   unfold «必要の限度において必要な措置を命ずる»; infer_instance
 
-/-- 命令がこの条の要件を満たす: 取扱業者が受けた命令のそれぞれについて、命ずることができる場合であり、その必要の
-限度において必要な措置を命じた（命令を受けていなければ満たす。）。 -/
-@[provision "35_17/1"]
-def «命令が本条の要件を満たす» (w : «第三十五条の十七の事実»)
-    («クレジットカード番号等取扱業者» : Ref «民法».«人») : Prop :=
-  ∀ o ∈ w.«第三十五条の十七_受けた命令» «クレジットカード番号等取扱業者»,
-    «命ずることができる» w.«to第三十五条の十六の事実» «クレジットカード番号等取扱業者» ∧
-    «必要の限度において必要な措置を命ずる» w o
+/-- 第一項: 経済産業大臣は、その取扱業者について措置が基準に適合していないと認めるときは、その必要の限度において、
+当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずることができる（当該取扱業者に対する一の命令に
+ついて、することができるものであるか。命令をするかは裁量。）。 -/
+@[provision "35_17/1", term "経済産業大臣は、クレジットカード番号等取扱業者（前条第一項第二号に該当するものを除く。以下この条において同じ。）が講ずる前条第一項又は第三項に規定する措置がそれぞれ同条第一項又は第三項に規定する基準に適合していないと認めるときは、その必要の限度において、当該クレジットカード番号等取扱業者に対し、当該措置に係る業務の方法の変更その他必要な措置をとるべきことを命ずることができる" en "The Minister of Economy, Trade and Industry may, when finding that the measures a credit card number handler takes do not conform to the standards, order that handler, to the extent necessary, to take a change in the method of business relating to the measures or another necessary measure"]
+def «命ずることができる» (w : «第三十五条の十七の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人»)
+    («命令» : Ref «第三十五条の十七の命令») : Prop :=
+  «措置が基準に適合していないと認めるとき» w.«to第三十五条の十六の事実» «クレジットカード番号等取扱業者» ∧
+  «必要の限度において必要な措置を命ずる» w «命令»
 
-instance (w : «第三十五条の十七の事実») (p : Ref «民法».«人») : Decidable («命令が本条の要件を満たす» w p) := by
-  unfold «命令が本条の要件を満たす»; infer_instance
+instance (w : «第三十五条の十七の事実») (p : Ref «民法».«人») (o : Ref «第三十五条の十七の命令») :
+    Decidable («命ずることができる» w p o) := by
+  unfold «命ずることができる»; infer_instance
 
 /-- 第一項: 命令をする行政機関（第四十八条により、この権限を当該クレジットカード番号等取扱業者について行う
 行政機関。経済産業大臣、又は政令で行わせることとされた地方支分部局の長）。 -/
-@[provision "35_17/1"]
+@[provision "35_17/1", term "経済産業大臣" en "the Minister of Economy, Trade and Industry"]
 def «命令をする行政機関» (w : «第三十五条の十七の事実») («クレジットカード番号等取扱業者» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «改善命令の権限» «クレジットカード番号等取扱業者»

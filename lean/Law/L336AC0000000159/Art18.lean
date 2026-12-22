@@ -32,7 +32,9 @@ import Law.L336AC0000000159.Art16
   第四十八条により行使する行政機関（`«第四十八条_行使者»`）に対して負う。
 * 第二十三条第二項第一号（第十八条第二項において準用する第十六条第三項の違反）は
   `«第二項_第十六条第三項の準用に違反する»` を用いることができる。
+* 第二項の準用の定義と準用に係る事実は、準用される第十六条・第十七条第二項の文言を項とする（`applies`）。
 -/
+
 
 open Horei
 
@@ -46,7 +48,7 @@ namespace «第十八条»
 
 /-- 第十八条の判断に必要な、営業の開始後新たに設置した営業所又は代理店と、それにつき供託した営業保証金に関する
 事実（営業所又は代理店ごと）。 -/
-@[provision "18/1", situation]
+@[provision "18", situation]
 structure «第十八条の事実» extends «第十六条».«第十六条の事実» where
   /-- 第一項: その営業所又は代理店を設置した日。 -/
   «第十八条_設置した日» : Ref «商法».«営業所» → Date
@@ -61,11 +63,11 @@ structure «第十八条の事実» extends «第十六条».«第十六条の�
   /-- 第二項（第十六条第三項の準用）: 当該営業所又は代理店で前払式割賦販売の営業を開始した日（開始していなければ
   none）。 -/
   «第十八条_当該営業所又は代理店で営業を開始した日» : Ref «商法».«営業所» → Option Date
-attribute [provision "18/1", term "設置した日" paraphrase "営業所又は代理店を設置した" en "date of establishment"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_設置した日»
-attribute [provision "18/1", term "当該営業所又は代理店についての供託" paraphrase "当該営業所又は代理店につき前条第一項に規定する割合による金額の営業保証金を供託しなければならない" en "deposits made for the business office or agency"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_当該営業所又は代理店についての供託»
-attribute [provision "16/2", term "供託の届出の日" context "新たな営業所又は代理店" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notifying the deposit for the new business office or agency"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_供託の届出の日»
-attribute [provision "16/2", term "供託書の写しを添附した" context "新たな営業所又は代理店" paraphrase "供託物受入れの記載のある供託書の写しを添附して" en "has attached a copy of the deposit certificate to the notification for the new business office or agency"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_届出に供託書の写しを添附した»
-attribute [provision "16/3", term "営業を開始した日" context "新たな営業所又は代理店" paraphrase "前払式割賦販売の営業を開始して" en "date of commencing business at the new business office or agency"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_当該営業所又は代理店で営業を開始した日»
+attribute [provision "18/1", term "設置した" en "established (date of establishment)"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_設置した日»
+attribute [provision "18/1", term "当該営業所又は代理店につき前条第一項に規定する割合による金額の営業保証金を供託" en "deposits made for the business office or agency"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_当該営業所又は代理店についての供託»
+attribute [provision "18/2", applies "16/2", term "その旨を経済産業大臣に届け出" en "notified the Minister of Economy, Trade and Industry to that effect (date, for the new business office or agency)"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_供託の届出の日»
+attribute [provision "18/2", applies "16/2", term "供託物受入れの記載のある供託書の写しを添附し" en "attached a copy of the deposit certificate stating the receipt of the deposited property (for the new business office or agency)"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_届出に供託書の写しを添附した»
+attribute [provision "18/2", applies "16/3", term "前払式割賦販売の営業を開始し" en "commenced the business of prepaid instalment sale (date, at the new business office or agency)"] «割賦販売法».«第十八条».«第十八条の事実».«第十八条_当該営業所又は代理店で営業を開始した日»
 
 /-! ## 第一項 -/
 
@@ -83,7 +85,7 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (o : Ref �
 
 /-- 第一項: 当該営業所又は代理店につき前条第一項に規定する割合による金額（主たる営業所につき十万円、その他の
 営業所又は代理店につき五万円）。 -/
-@[provision "18/1"]
+@[provision "18/1", term "前条第一項に規定する割合による金額" en "amount at the rate prescribed in paragraph (1) of the preceding Article"]
 def «供託すべき金額» (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Nat :=
   if w.«主たる営業所» «許可割賦販売業者» = some «営業所又は代理店» then 100000 else 50000
@@ -106,7 +108,7 @@ instance (w : «第十八条の事実») (p : Ref «民法».«人») (o : Ref �
 /-- 第一項: 許可割賦販売業者は、営業の開始後新たに営業所又は代理店を設置したときは、当該営業所又は代理店に
 つき前条第一項に規定する割合による金額の営業保証金を供託しなければならない（期限の定めはない。特定の者に対して
 負うものではない。）。 -/
-@[provision "18/1", term "新たな営業所又は代理店についての営業保証金の供託" paraphrase "当該営業所又は代理店につき前条第一項に規定する割合による金額の営業保証金を供託しなければならない" en "deposit of business security for newly established offices or agencies"]
+@[provision "18/1", term "許可割賦販売業者は、営業の開始後新たに営業所又は代理店を設置したときは、当該営業所又は代理店につき前条第一項に規定する割合による金額の営業保証金を供託しなければならない" en "a licensed instalment seller that newly establishes a business office or agency after commencing business shall deposit for it a business security deposit at the rate prescribed in paragraph (1) of the preceding Article"]
 def «第一項の義務» (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «営業の開始後新たに設置した» w «許可割賦販売業者» «営業所又は代理店» then
@@ -117,14 +119,14 @@ def «第一項の義務» (w : «第十八条の事実») («許可割賦販売
 
 /-- 第二項: 前条第二項の規定は、前項の規定により供託する場合に準用する。一の供託の供託物により営業保証金に
 充てた額（有価証券は経済産業省令で定めるものに限り、省令で定めるところによる額）。 -/
-@[provision "18/2", applies "17/2"]
+@[provision "18/2", applies "17/2", term "これに充てる" en "amount applied to the business security deposit (for the new business office or agency)"]
 def «第二項_第十七条第二項の準用» (w : «第十八条の事実») («供託» : Ref «第十六条».«営業保証金の供託») : Nat :=
   «第十七条».«供託物により充てた額» w.«to第十七条の事実» (w.«第十六条_供託物» «供託»)
 
 /-- 第二項: 第十六条第一項の規定は、前項の規定により供託する場合に準用する。当該営業所又は代理店につき、設置した日
 以後「日」までに主たる営業所のもよりの供託所（`«第十六条».«第一項_もよりの供託所への供託»`）にした供託により
 充てた額の合計。 -/
-@[provision "18/2", applies "16/1"]
+@[provision "18/2", applies "16/1", term "主たる営業所のもよりの供託所に供託" en "amount deposited at the deposit office nearest to the principal business office (for the new business office or agency)"]
 def «第二項_第十六条第一項の準用_供託した額» («日» : Date) (w : «第十八条の事実»)
     («営業所又は代理店» : Ref «商法».«営業所») : Nat :=
   (((w.«第十八条_当該営業所又は代理店についての供託» «営業所又は代理店»).filter
@@ -135,7 +137,7 @@ def «第二項_第十六条第一項の準用_供託した額» («日» : Date
 
 /-- 第一項・第二項: 「日」までに、当該営業所又は代理店につき前項の金額の営業保証金を主たる営業所のもよりの供託所
 に供託した。 -/
-@[provision "18/2", applies "16/1"]
+@[provision "18/2", applies "16/1", term "営業保証金を主たる営業所のもよりの供託所に供託" en "has deposited the business security deposit at the deposit office nearest to the principal business office (for the new business office or agency)"]
 def «第二項_営業保証金を供託した» («日» : Date) (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Prop :=
   «営業の開始後新たに設置した» w «許可割賦販売業者» «営業所又は代理店» ∧
@@ -147,7 +149,7 @@ instance («日» : Date) (w : «第十八条の事実») (p : Ref «民法».«
   unfold «第二項_営業保証金を供託した»; infer_instance
 
 /-- 第一項の義務が生じたときは、「日」までに供託した。 -/
-@[provision "18/1"]
+@[provision "18/1", term "営業保証金を供託" en "has deposited the business security deposit (performing the duty)"]
 def «第一項の義務を履行した» («日» : Date) (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Prop :=
   ∀ _d ∈ («第一項の義務» w «許可割賦販売業者» «営業所又は代理店»).toList,
@@ -160,7 +162,7 @@ instance («日» : Date) (w : «第十八条の事実») (p : Ref «民法».«
 /-- 第二項: 第十六条第二項の規定の準用。許可割賦販売業者は、前項の規定により営業保証金を供託したときは、供託書の
 写しを添附して、その旨を経済産業大臣に届け出なければならない（期限の定めはない。届出を受ける権限を第四十八条に
 より行使する行政機関に対して負う。）。 -/
-@[provision "18/2", applies "16/2", term "新たな営業所等についての供託の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of deposit for new offices or agencies"]
+@[provision "18/2", applies "16/2", term "許可割賦販売業者は、営業保証金を供託したときは、供託物受入れの記載のある供託書の写しを添附して、その旨を経済産業大臣に届け出なければならない" en "a licensed instalment seller that has deposited the business security deposit shall notify the Minister of Economy, Trade and Industry, attaching a copy of the deposit certificate (applied to the new business office or agency)"]
 def «第二項_第十六条第二項の準用» («日» : Date) (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第二項_営業保証金を供託した» «日» w «許可割賦販売業者» «営業所又は代理店» then
@@ -171,7 +173,7 @@ def «第二項_第十六条第二項の準用» («日» : Date) (w : «第十�
   else none
 
 /-- 第二項（第十六条第二項の準用）: 「日」までに、供託した後、供託書の写しを添附して届出をした。 -/
-@[provision "18/2", applies "16/2"]
+@[provision "18/2", applies "16/2", term "供託書の写しを添附して、その旨を経済産業大臣に届け出" en "has notified, attaching a copy of the deposit certificate (for the new business office or agency)"]
 def «第二項_届出をした» («日» : Date) (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Prop :=
   ∃ f ∈ (w.«第十八条_供託の届出の日» «営業所又は代理店»).toList,
@@ -183,7 +185,7 @@ instance («日» : Date) (w : «第十八条の事実») (p : Ref «民法».«
   unfold «第二項_届出をした»; infer_instance
 
 /-- 第二項（第十六条第二項の準用）の義務が生じたときは、「日」までに届出をした。 -/
-@[provision "18/2", applies "16/2"]
+@[provision "18/2", applies "16/2", term "経済産業大臣に届け出" en "has notified the Minister (performing the duty, for the new business office or agency)"]
 def «第二項_第十六条第二項の準用の義務を履行した» («日» : Date) (w : «第十八条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («営業所又は代理店» : Ref «商法».«営業所») : Prop :=
   ∀ _d ∈ («第二項_第十六条第二項の準用» «日» w «許可割賦販売業者» «営業所又は代理店»).toList,
@@ -195,7 +197,7 @@ instance («日» : Date) (w : «第十八条の事実») (p : Ref «民法».«
 
 /-- 第二項: 第十六条第三項の規定の準用。許可割賦販売業者は、前項の届出をした後でなければ、当該営業所又は代理店で
 前払式割賦販売の営業を開始してはならない。営業を開始した日に届出をした後でなかつた。 -/
-@[provision "18/2", applies "16/3", term "新たな営業所等についての届出前の営業開始の禁止" paraphrase "前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "prohibition of commencing business at new offices before notification"]
+@[provision "18/2", applies "16/3", term "許可割賦販売業者は、前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "a licensed instalment seller shall not commence business (at the new business office or agency) before making the notification under the preceding paragraph"]
 def «第二項_第十六条第三項の準用に違反する» (w : «第十八条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («営業所又は代理店» : Ref «商法».«営業所») : Prop :=
   «営業の開始後新たに設置した» w «許可割賦販売業者» «営業所又は代理店» ∧

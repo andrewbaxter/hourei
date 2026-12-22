@@ -50,7 +50,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 内閣総理大臣がとる措置の別。 -/
-@[provision "52_81/1"]
+@[provision "52_81/1", term "報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させ"
+    en "ordering a report or submission of materials, or having officials enter, question or inspect"]
 inductive «第五十二条の八十一の措置» where
   /-- 報告又は資料の提出を命ずること。 -/
   | «報告又は資料の提出の命令»
@@ -58,15 +59,18 @@ inductive «第五十二条の八十一の措置» where
   書類その他の物件を検査させること（立入検査）。 -/
   | «立入検査»
   deriving Repr, DecidableEq
+attribute [provision "52_81/1", term "報告若しくは資料の提出を命じ" en "order a report or submission of materials"] «銀行法».«第五十二条の八十一の措置».«報告又は資料の提出の命令»
+attribute [provision "52_81/1", term "当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させ" en "have officials enter the business offices, other offices or other facilities, ask questions on the status of the business, or inspect books, documents or other articles"] «銀行法».«第五十二条の八十一の措置».«立入検査»
 
 /-- 第一項・第二項: 内閣総理大臣がとる一の報告若しくは資料の提出の命令又は立入検査。 -/
-@[provision "52_81/1", entity]
+@[provision "52_81/1", term "指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させ"
+    en "ordering a designated dispute resolution organization to report or submit materials concerning its business, or having officials enter, question or inspect", entity]
 structure «第五十二条の八十一の報告徴収等» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の八十一の判断に必要な、指定紛争解決機関とその契約（第二条・第五十二条の六十五）、権限の委任
 （第五十九条）、行政機関の職員と、内閣総理大臣がとる報告徴収又は立入検査に関する事実。 -/
-@[provision "52_81/1", situation]
+@[provision "52_81", situation]
 structure «第五十二条の八十一の報告徴収等の事実» extends «指定紛争解決機関の業務の事実», «権限の委任の事実»,
     «国家行政組織法».«行政機関の職員の事実» where
   /-- 第二項: その者が、その指定紛争解決機関から業務の委託（第五十二条の六十六）を受けた者であるか。 -/
@@ -102,35 +106,38 @@ structure «第五十二条の八十一の報告徴収等の事実» extends «�
   /-- 第四項: 立入検査が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の八十一_立入検査が犯罪捜査のために行われる» : Ref «第五十二条の八十一の報告徴収等» → Bool
 attribute [provision "52_81/2", term "当該指定紛争解決機関から業務の委託を受けた者" en "person entrusted with business by the designated dispute resolution organization"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_指定紛争解決機関から業務の委託を受けた»
-attribute [provision "52_81/1", term "報告徴収等の措置の別" paraphrase "報告若しくは資料の提出を命じ" en "kind of measure (order to report, entry, questioning or inspection)"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_措置»
-attribute [provision "52_81/1", term "当該指定紛争解決機関の業務に関するものである" paraphrase "その業務に関し報告若しくは資料の提出を命じ" en "concerns the business of the designated dispute resolution organization"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_当該機関の業務に関するものである»
-attribute [provision "52_81/3", term "立入検査をする職員" en "official conducting the on-site inspection"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_立入検査をする職員»
-attribute [provision "52_81/3", term "立入検査をする職員がその身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the inspecting official carries identification showing their status"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_職員が身分を示す証明書を携帯している»
+attribute [provision "52_81/1", term "報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させ" en "kind of measure (order to report or submit materials, or entry, questioning or inspection)"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_措置»
+attribute [provision "52_81/1", term "その業務に関し" en "concerning its business"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_当該機関の業務に関するものである»
+attribute [provision "52_81/1", term "当該職員" en "the officials concerned"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_立入検査をする職員»
+attribute [provision "52_81/3", term "その身分を示す証明書を携帯" en "carry a certificate showing their status"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_職員が身分を示す証明書を携帯している»
 attribute [provision "52_81/3", term "関係者の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_証明書の提示を請求した関係者»
-attribute [provision "52_81/3", term "立入検査をする職員が証明書を提示した" paraphrase "これを提示しなければならない" en "the inspecting official has presented the identification"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_職員が証明書を提示した»
-attribute [provision "52_81/4", term "立入検査が犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたものと解してはならない" en "the on-site inspection is carried out for a criminal investigation"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_立入検査が犯罪捜査のために行われる»
+attribute [provision "52_81/3", term "これを提示" en "present it"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_職員が証明書を提示した»
+attribute [provision "52_81/4", term "犯罪捜査のため" en "for a criminal investigation"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_立入検査が犯罪捜査のために行われる»
+attribute [provision "52_81/2", term "当該指定紛争解決機関の業務に関し" en "concerning the business of that designated dispute resolution organization"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_措置に係る指定紛争解決機関»
+attribute [provision "52_81/1", term "指定紛争解決機関に対し" en "to the designated dispute resolution organization (addressee of the measure)"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_措置の相手方»
+attribute [provision "52_81/1", term "紛争解決等業務の公正かつ的確な遂行のため必要があると認める" actor "内閣総理大臣" en "deems it necessary for the fair and proper conduct of dispute resolution services" status "open"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_必要があると認めた»
+attribute [provision "52_81/2", term "紛争解決等業務の公正かつ的確な遂行のため特に必要があると認める" actor "内閣総理大臣" en "deems it particularly necessary for the fair and proper conduct of dispute resolution services" status "open"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_特に必要があると認めた»
+attribute [provision "52_81/2", term "その必要の限度において" en "to the extent necessary" status "open"] «銀行法».«第五十二条の八十一の報告徴収等の事実».«第五十二条の八十一_措置がその必要の限度においてのものである»
 
 /-! ## 権限 -/
 
 /-- 第一項: 指定紛争解決機関に対し報告若しくは資料の提出を命じ、又は当該職員に立入り、質問若しくは検査を
 させる権限。 -/
-@[provision "52_81/1", term "指定紛争解決機関に対する報告徴収及び立入検査の権限"
-    paraphrase "指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ"
-    en "authority to collect reports from and inspect designated dispute resolution organizations"]
+@[provision "52_81/1", term "指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させることができる"
+    en "may order a designated dispute resolution organization to report or submit materials concerning its business, or have officials enter, question or inspect"]
 def «第五十二条の八十一第一項の報告徴収等の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十一第一項の報告若しくは資料の提出の命令又は立入り、質問若しくは検査"
 
 /-- 第二項: 加入銀行業関係業者又は委託を受けた者に対し報告若しくは資料の提出を命じ、又は当該職員に立入り、
 質問若しくは検査をさせる権限。 -/
-@[provision "52_81/2", term "加入銀行業関係業者等に対する報告徴収及び立入検査の権限"
-    paraphrase "指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し"
-    en "authority to collect reports from and inspect member operators and contractors"]
+@[provision "52_81/2", term "指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し、当該指定紛争解決機関の業務に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に、これらの者の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくはこれらの者の帳簿書類その他の物件を検査させることができる"
+    en "may order member operators of, or persons entrusted with business by, a designated dispute resolution organization to report or submit materials useful concerning its business, or have officials enter, question or inspect them"]
 def «第五十二条の八十一第二項の報告徴収等の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十一第二項の報告若しくは資料の提出の命令又は立入り、質問若しくは検査"
 
 /-- 第一項・第二項・第五十九条: 措置をする行政機関（内閣総理大臣の権限を、第五十九条の委任により行う
 行政機関。権限は措置の相手方に係るものとして定める。）。 -/
-@[provision "52_81/1"]
+@[provision "52_81/1", term "内閣総理大臣" en "the Prime Minister (organ taking the measure, under Article 59)"]
 def «第五十二条の八十一_報告徴収等をする行政機関» (w : «第五十二条の八十一の報告徴収等の事実»)
     («権限» : Ref «権限») («報告徴収等» : Ref «第五十二条の八十一の報告徴収等») :
     Ref «国家行政組織法».«行政機関» :=
@@ -138,7 +145,7 @@ def «第五十二条の八十一_報告徴収等をする行政機関» (w : «
 
 /-- 第一項・第二項: 「当該職員に…させる」: 措置が立入検査であるときは、立入検査をする職員のすべてが、その権限を
 行う行政機関の職員である（報告又は資料の提出の命令については問わない。）。 -/
-@[provision "52_81/1"]
+@[provision "52_81/1", term "当該職員に" en "(have) the officials concerned"]
 def «第五十二条の八十一_当該職員による» (w : «第五十二条の八十一の報告徴収等の事実»)
     («権限» : Ref «権限») («報告徴収等» : Ref «第五十二条の八十一の報告徴収等») : Prop :=
   w.«第五十二条の八十一_措置» «報告徴収等» = .«立入検査» →
@@ -168,7 +175,8 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (x : R
 解決機関に対し、その業務に関し報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは
 事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の
 物件を検査させることができる。措置は当該機関自身に対するものである。 -/
-@[provision "52_81/1", term "指定紛争解決機関に対する報告徴収及び立入検査" paraphrase "指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ" en "collection of reports from and on-site inspection of designated dispute resolution organizations"]
+@[provision "52_81/1", term "内閣総理大臣は、紛争解決等業務の公正かつ的確な遂行のため必要があると認めるときは、指定紛争解決機関に対し、その業務に関し報告若しくは資料の提出を命じ、又は当該職員に、指定紛争解決機関の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは帳簿書類その他の物件を検査させることができる"
+    en "the Prime Minister may, when deeming it necessary for the fair and proper conduct of dispute resolution services, order a designated dispute resolution organization to report or submit materials concerning its business, or have officials enter, question or inspect it"]
 def «第五十二条の八十一第一項_報告徴収等をすることができる» (w : «第五十二条の八十一の報告徴収等の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告徴収等» : Ref «第五十二条の八十一の報告徴収等») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧
@@ -208,7 +216,7 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (x : R
   unfold «第五十二条の八十一第二項の必要の限度において»; infer_instance
 
 /-- 第二項: その者が当該指定紛争解決機関から業務の委託を受けた者である（第五十二条の六十六の委託）。 -/
-@[provision "52_81/2"]
+@[provision "52_81/2", term "当該指定紛争解決機関から業務の委託を受けた者" en "person entrusted with business by the designated dispute resolution organization"]
 def «第五十二条の八十一_当該指定紛争解決機関から業務の委託を受けた者» (w : «第五十二条の八十一の報告徴収等の事実»)
     («指定紛争解決機関» «委託を受けた者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の八十一_指定紛争解決機関から業務の委託を受けた» «委託を受けた者» «指定紛争解決機関» = true
@@ -219,7 +227,7 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (a p :
 
 /-- 第二項: 相手方が当該指定紛争解決機関の加入銀行業関係業者（第五十二条の六十五第二項）又は当該指定紛争解決
 機関から業務の委託を受けた者である。 -/
-@[provision "52_81/2"]
+@[provision "52_81/2", term "指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し" en "to a member operator of the designated dispute resolution organization or a person entrusted with business by it"]
 def «第五十二条の八十一第二項の相手方» (w : «第五十二条の八十一の報告徴収等の事実»)
     («指定紛争解決機関» «相手方» : Ref «民法».«人») : Prop :=
   «第五十二条の六十五第二項の加入銀行業関係業者» w.«to指定紛争解決機関の業務の事実» «指定紛争解決機関» «相手方» ∨
@@ -234,7 +242,8 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (a p :
 対し、当該指定紛争解決機関の業務に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に、これらの者
 の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくは
 これらの者の帳簿書類その他の物件を検査させることができる。 -/
-@[provision "52_81/2", term "加入銀行業関係業者等に対する報告徴収及び立入検査" paraphrase "指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し" en "collection of reports from and on-site inspection of member operators and contractors"]
+@[provision "52_81/2", term "内閣総理大臣は、紛争解決等業務の公正かつ的確な遂行のため特に必要があると認めるときは、その必要の限度において、指定紛争解決機関の加入銀行業関係業者若しくは当該指定紛争解決機関から業務の委託を受けた者に対し、当該指定紛争解決機関の業務に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に、これらの者の営業所若しくは事務所その他の施設に立ち入らせ、当該指定紛争解決機関の業務の状況に関し質問させ、若しくはこれらの者の帳簿書類その他の物件を検査させることができる"
+    en "the Prime Minister may, when deeming it particularly necessary for the fair and proper conduct of dispute resolution services, to the extent necessary, order member operators of, or persons entrusted with business by, a designated dispute resolution organization to report or submit materials useful concerning its business, or have officials enter, question or inspect them"]
 def «第五十二条の八十一第二項_報告徴収等をすることができる» (w : «第五十二条の八十一の報告徴収等の事実»)
     («指定紛争解決機関» «相手方» : Ref «民法».«人») («報告徴収等» : Ref «第五十二条の八十一の報告徴収等») :
     Prop :=
@@ -256,7 +265,7 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (a p :
 
 /-- 第一項又は第二項の規定による報告徴収等である: 措置の事実が指す機関と相手方について、いずれかの項により
 措置をすることができる。 -/
-@[provision "52_81/3"]
+@[provision "52_81/3", term "前二項の規定により" en "under the preceding two paragraphs"]
 def «第五十二条の八十一_前二項の規定による報告徴収等» (w : «第五十二条の八十一の報告徴収等の事実»)
     («報告徴収等» : Ref «第五十二条の八十一の報告徴収等») : Prop :=
   «第五十二条の八十一第一項_報告徴収等をすることができる» w
@@ -270,7 +279,7 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (x : R
   unfold «第五十二条の八十一_前二項の規定による報告徴収等»; infer_instance
 
 /-- 第三項: 前二項（第一項又は第二項）の規定により立入検査をする場合である。 -/
-@[provision "52_81/3"]
+@[provision "52_81/3", term "前二項の規定により立入検査をする" en "conducting an on-site inspection under the preceding two paragraphs"]
 def «第五十二条の八十一第三項_前二項の規定による立入検査» (w : «第五十二条の八十一の報告徴収等の事実»)
     («立入検査» : Ref «第五十二条の八十一の報告徴収等») : Prop :=
   w.«第五十二条の八十一_措置» «立入検査» = .«立入検査» ∧
@@ -282,7 +291,7 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (x : R
 
 /-- 第三項: 前二項の規定により立入検査をする職員は、その身分を示す証明書を携帯しなければならない（期限の
 定めのない、立入検査の間を通じての義務。その職員が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_81/3", term "身分を示す証明書の携帯" context "第五十二条の八十一" paraphrase "その身分を示す証明書を携帯し" en "carrying identification"]
+@[provision "52_81/3", term "前二項の規定により立入検査をする職員は、その身分を示す証明書を携帯し" en "an official conducting an on-site inspection under the preceding two paragraphs shall carry a certificate showing their status"]
 def «第五十二条の八十一第三項_証明書の携帯義務» (w : «第五十二条の八十一の報告徴収等の事実»)
     («立入検査をする職員» : Ref «民法».«人») («立入検査» : Ref «第五十二条の八十一の報告徴収等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -293,7 +302,7 @@ def «第五十二条の八十一第三項_証明書の携帯義務» (w : «第
 
 /-- 第三項: 関係者の請求があつたときは、立入検査をする職員は、証明書を提示しなければならない（請求した関係者に
 対して負う。）。 -/
-@[provision "52_81/3", term "身分を示す証明書の提示" context "第五十二条の八十一" paraphrase "これを提示しなければならない" en "presentation of identification"]
+@[provision "52_81/3", term "関係者の請求があつたときは、これを提示しなければならない" en "shall present it when requested by a person concerned"]
 def «第五十二条の八十一第三項_証明書の提示義務» (w : «第五十二条の八十一の報告徴収等の事実»)
     («立入検査をする職員» «関係者» : Ref «民法».«人») («立入検査» : Ref «第五十二条の八十一の報告徴収等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -323,7 +332,8 @@ instance (w : «第五十二条の八十一の報告徴収等の事実») (x : R
 
 /-- 第四項: 第一項及び第二項の規定による立入検査の権限は、犯罪捜査のために認められたものと解してはならない。
 この定義は、当該立入検査がこれらの規定の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_81/4", term "立入検査の権限" en "authority for on-site inspection"]
+@[provision "52_81/4", term "第一項及び第二項の規定による立入検査の権限は、犯罪捜査のために認められたものと解してはならない"
+    en "the authority for on-site inspection under paragraphs 1 and 2 shall not be construed as granted for criminal investigation"]
 def «第五十二条の八十一第四項_立入検査が権限の範囲内である» (w : «第五十二条の八十一の報告徴収等の事実»)
     («立入検査» : Ref «第五十二条の八十一の報告徴収等») : Prop :=
   «第五十二条の八十一第三項_前二項の規定による立入検査» w «立入検査» ∧

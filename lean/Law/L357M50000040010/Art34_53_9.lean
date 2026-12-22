@@ -35,8 +35,9 @@ import Law.L357M50000040010.Art34_53_12
   記録を値として持つていた。）。
 * 第四号イ: 閲覧に供する方法は、その代理又は媒介の情報の提供に用いた記載事項の提供（第三十四条の五十三の十の実体
   `«記載事項の提供»`）とし、電子情報処理組織を使用して閲覧に供する方法（第三十四条の五十三の十第一項第一号ロ・ハ・ニ）と
-  次条第二項第一号の基準は同条の定義を呼ぶ。五年間（苦情の申出があつたときは解決の日まで）の期間は同条の
-  `«五年間の末日»` と苦情の申出の事実による。映像面の表示と措置の終期は記載事項の提供の事実とする（第三十四条の二の
+  次条第二項第一号の基準は同条の定義を呼ぶ。五年間（苦情の申出があつたときは解決の日まで）にわたつて閲覧することが
+  できる状態に置く措置がとられているかは判断とする（参照符号化は措置の終期を値として持つていたが、本文は終期を述べない。）。
+  映像面の表示と措置は記載事項の提供の事実とする（第三十四条の二の
   二十四の同名の事実は同条の前条（第三十四条の二の二十三）の方法に準ずる表示についてのものであり、本条は前条の方法に
   準ずる表示を問う。）。
 * 第四号ロの説明すべき事項（第三号・第四号・第七号の事項から第三十四条の五十三の十二第十一号の事項を除く。）は、説明を
@@ -51,8 +52,8 @@ import Law.L357M50000040010.Art34_53_12
   状況と代理又は媒介を受け取る。参照符号化は代理又は媒介の記録、事績の一覧、変更・所属銀行の提供・簡潔な重要情報提供等・
   閲覧・説明の記録を持つ一の記録を受け取つていた。
 * 本条の状況 `«第三十四条の五十三の九の事実»` は前条と第十四条の十一の二十六の二の状況を拡張し、同一の内容の代理又は
-  媒介、請求、簡潔な重要情報提供等、閲覧に供する提供、第四号ロの説明を代理又は媒介の事実として、映像面の表示と措置の
-  終期を記載事項の提供の事実として問う。 -/
+  媒介、請求、簡潔な重要情報提供等、閲覧に供する提供、第四号ロの説明を代理又は媒介の事実として、映像面の表示と措置を
+  記載事項の提供の事実として問う。 -/
 
 -- lint: allow reference 34_53_9/1/4/1/1 「前条第三項から第五項までに規定する方法に準じて」は書面の記載の規定を映像面の表示に類推して当てはめる判断であり、同項の定義（書面の記載の要件）をそのまま呼ぶことはできない（判断の入力とする）。
 -- lint: allow reference 34_53_9/1/4/2 「前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る」は説明すべき事項の範囲を限るだけであり、説明をしたか（判断の入力）の問い方に読み込む。
@@ -67,7 +68,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 本条の判断に必要な、銀行代理業者による特定預金等契約の締結の代理又は媒介についての事実（前条と第十四条の十一の
 二十六の二の事実を拡張する。）。 -/
-@[provision "34_53_9/1", situation]
+@[provision "34_53_9", situation]
 structure «第三十四条の五十三の九の事実» extends «第三十四条の五十三の八の事実», «第十四条の十一の二十六の二の事実» where
   /-- 第一号・第二項: 当該特定預金等契約と同一の内容の特定預金等契約の締結の代理又は媒介（他の代理又は媒介。すべてを
   挙げる。顧客と銀行代理業者が同じであるかは代理又は媒介の事実で判断する。）。 -/
@@ -110,9 +111,12 @@ structure «第三十四条の五十三の九の事実» extends «第三十四�
   /-- 第四号イ（１）: その記載事項の提供で、事項を顧客の使用に係る電子計算機の映像面において、顧客にとつて見やすい
   箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしているか（判断）。 -/
   «第三十四条の五十三の九_前条第三項から第五項までに準じて見やすい箇所に表示される» : Ref «記載事項の提供» → Bool
-  /-- 第四号イ（２）: その記載事項の提供で、当該顧客が常に容易に当該事項を閲覧することができる状態に置く措置を維持
-  する最後の日（期限を定めず維持するときはない。）。 -/
-  «第三十四条の五十三の九_閲覧できる状態に置く措置の終期» : Ref «記載事項の提供» → Option Date
+  /-- 第四号イ（２）: その記載事項の提供で、その日（当該事項に掲げられた取引を最後に行つた日以後五年間（当該期間が
+  終了する日までの間に当該事項に係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか
+  遅い日までの間）が終了する日。規定が計算して渡す。）までの間、当該顧客が常に容易に当該事項を閲覧することができる
+  状態に置く措置がとられているか（判断）。 -/
+  «第三十四条の五十三の九_閲覧することができる状態に置く措置がとられている» :
+    Ref «記載事項の提供» → («期間が終了する日» : Date) → Bool
   /-- 第四号ロ: 第三号、第四号及び第七号に掲げる事項（第三十四条の五十三の十二第十一号に掲げる事項を除き、前条第一項
   第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。）について顧客属性に照らして当該顧客に理解される
   ために必要な方法及び程度による説明をしたか（判断）。 -/
@@ -126,25 +130,27 @@ structure «第三十四条の五十三の九の事実» extends «第三十四�
   ついて説明を要しない旨の当該顧客の意思の表明があつたか。 -/
   «第三十四条の五十三の九_第四号ロの事項の説明を要しない旨の意思の表明があつた» :
     Ref «第五十二条の四十五の二の代理又は媒介» → Bool
-attribute [provision "34_53_9/1/1", term "同一の内容の特定預金等契約に係る事績" paraphrase "当該特定預金等契約と同一の内容の特定預金等契約" en "record concerning specified deposit contracts with the same content"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_同一の内容の契約に係る事績»
-attribute [provision "34_53_9/1/4", term "前条第一項に規定する方法による同項に規定する情報の提供の請求があつた" actor "顧客" en "has received a request from the customer for provision of the information by the method in paragraph 1 of the preceding Article"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_前条第一項の方法による提供の請求があつた»
-attribute [provision "34_53_9/3/1", term "主なものの概要及びこれに関する質問例を簡潔に記載した" paraphrase "主なものの概要及びこれに関する質問例" en "has concisely stated an outline of the main matters and example questions about them"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_主なものの概要及び質問例を簡潔に記載した»
-attribute [provision "34_53_9/3/2", term "提供を受けるために必要な情報及び当該提供を受ける事項の内容を十分に確認すべき旨を簡潔に記載した" paraphrase "提供を受けるために必要な情報及び当該提供を受ける事項の内容を十分に確認すべき旨" en "has concisely stated the information needed to receive the matters and that their contents should be fully checked"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_提供を受けるために必要な情報及び確認すべき旨を記載した»
-attribute [provision "34_53_9/3/3", term "請求があるときは情報の提供を行う旨を記載した" paraphrase "顧客から請求があるときは前条第一項に規定する方法による同項に規定する情報の提供を行う旨" en "has stated that the information will be provided if the customer so requests"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_請求があるときは提供を行う旨を記載した»
-attribute [provision "34_53_9/3", term "簡潔に記載した書面の交付をした" paraphrase "次に掲げる事項を簡潔に記載した書面の交付" en "has delivered the concise document"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面を交付した»
-attribute [provision "34_53_9/3", term "当該書面の交付又は電磁的方法による提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the matters solely through the document or the electromagnetic provision"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面のみで理解したことを確認した»
-attribute [provision "34_53_9/3", term "説明を要しない旨の当該顧客の意思の表明があつた" context "第三項" actor "顧客" en "has received the customer's statement that no explanation of these matters is required"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面の事項の説明を要しない旨の意思の表明があつた»
-attribute [provision "34_53_9/3", term "これらの事項について説明をした" paraphrase "これらの事項について説明をすること" en "has explained these matters"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面の事項について説明をした»
-attribute [provision "34_53_9/1/4/1/1", term "見やすい箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしている" en "has arranged for the matters to be displayed in an easy-to-see place following the methods of paragraphs 3 to 5 of the preceding article"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_前条第三項から第五項までに準じて見やすい箇所に表示される»
-attribute [provision "34_53_9/1/4/1/2", term "閲覧することができる状態に置く措置を維持する最後の日" paraphrase "当該顧客が常に容易に当該事項を閲覧することができる状態に置く措置" en "last day of keeping the matters available for viewing"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_閲覧できる状態に置く措置の終期»
-attribute [provision "34_53_9/1/4/2", term "当該顧客に理解されるために必要な方法及び程度による説明をしている" en "has explained by the method and to the extent necessary for the customer to understand, in light of the customer's attributes"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_顧客属性に照らして必要な方法及び程度による説明をした»
-attribute [provision "34_53_9/1/4/2/1", term "情報の提供のみで当該顧客が事項の内容を理解したことを適切な方法により確認した" paraphrase "簡潔な重要情報提供等及びイに規定する方法による情報の提供のみで当該顧客が" en "has confirmed by an appropriate method that the customer understood the matters solely through the concise provision of key information and the provision under (a)"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_提供のみで第二項に規定する事項を理解したことを確認した»
-attribute [provision "34_53_9/1/4/2/2", term "説明を要しない旨の当該顧客の意思の表明があつた" context "第一項第四号ロ" actor "顧客" en "has received the customer's statement that no explanation is required"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_第四号ロの事項の説明を要しない旨の意思の表明があつた»
+attribute [provision "34_53_9/1/1", term "同一の内容の特定預金等契約" en "specified deposit contracts with the same content"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_同一の内容の契約に係る事績»
+attribute [provision "34_53_9/1/4", term "当該顧客から前条第一項に規定する方法による同項に規定する情報の提供の請求があつた" actor "顧客" en "has received a request from the customer for the information to be provided by the method in paragraph 1 of the preceding article"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_前条第一項の方法による提供の請求があつた»
+attribute [provision "34_53_9/3/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項のうち特定預金等契約の締結についての顧客の判断に資する主なものの概要及びこれに関する質問例" en "an outline of the main matters among those listed in the items of Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (excluding items 2 and 6) that inform the customer's decision to conclude a specified deposit contract, and example questions about them"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_主なものの概要及び質問例を簡潔に記載した»
+attribute [provision "34_53_9/3/2", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項の提供を受けるために必要な情報及び当該提供を受ける事項の内容を十分に確認すべき旨" en "the information needed to receive the matters listed in the items of Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (excluding items 2 and 6), and a statement that the content of the matters received should be checked thoroughly"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_提供を受けるために必要な情報及び確認すべき旨を記載した»
+attribute [provision "34_53_9/3/3", term "顧客から請求があるときは前条第一項に規定する方法による同項に規定する情報の提供を行う旨" en "a statement that the information under paragraph 1 of the preceding article will be provided by the method in that paragraph if the customer requests it"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_請求があるときは提供を行う旨を記載した»
+attribute [provision "34_53_9/3", term "次に掲げる事項を簡潔に記載した書面の交付" en "delivery of a document concisely stating the following matters"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面を交付した»
+attribute [provision "34_53_9/3", term "当該書面に記載すべき事項の電磁的方法による提供" en "provision by electromagnetic means of the matters to be stated in that document"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面の事項の電磁的方法による提供»
+attribute [provision "34_53_9/3", term "当該書面の交付又は電磁的方法による提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method that the customer understood the content of these matters from the delivery of the document or the electromagnetic provision alone"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面のみで理解したことを確認した»
+attribute [provision "34_53_9/3", term "これらの事項について説明を要しない旨の当該顧客の意思の表明があつた" actor "顧客" en "the customer has expressed the intention that no explanation of these matters is required"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面の事項の説明を要しない旨の意思の表明があつた»
+attribute [provision "34_53_9/3", term "これらの事項について説明をすること（第一号の質問例に基づく顧客の質問に対して回答をすることを含む。）" en "explaining these matters (including answering the customer's questions based on the example questions in item 1)"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_簡潔な書面の事項について説明をした»
+attribute [provision "34_53_9/1/4/1", term "当該顧客に対し、当該特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項（前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。以下この号及び第三項において同じ。）を、電子情報処理組織を使用して顧客の閲覧に供する方法により提供して" en "providing that customer with the matters listed in the items of Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (excluding items 2 and 6) for the specified deposit contract by making them available for the customer's inspection using an electronic data processing system"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_閲覧に供する提供»
+attribute [provision "34_53_9/1/4/1/1", term "当該顧客にとつて見やすい箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしている" en "displays the matters in a place easy for the customer to see, in a manner following paragraphs 3 to 5 of the preceding article"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_前条第三項から第五項までに準じて見やすい箇所に表示される»
+attribute [provision "34_53_9/1/4/1/2", term "当該顧客が常に容易に当該事項を閲覧することができる状態に置く措置がとられている" en "measures are taken (throughout that period) so that the customer can always easily inspect the matters"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_閲覧することができる状態に置く措置がとられている»
+attribute [provision "34_53_9/1/4/2", term "顧客の知識、経験、財産の状況及び当該特定預金等契約を締結しようとする目的（（１）及び第三十四条の五十三の十三第二項第一号において「顧客属性」という。）に照らして当該顧客に理解されるために必要な方法及び程度による説明をしている" en "has given an explanation by the method and to the extent necessary for the customer to understand, in light of the customer's knowledge, experience, financial situation and purpose in concluding the specified deposit contract (referred to as 'customer attributes' in (1) and Article 34-53-13(2)(i))"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_顧客属性に照らして必要な方法及び程度による説明をした»
+attribute [provision "34_53_9/1/4/2/1", term "顧客属性に照らして、簡潔な重要情報提供等及びイに規定する方法による情報の提供のみで当該顧客が法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第二項に規定する事項の内容を理解したことを適切な方法により確認した" en "has confirmed by an appropriate method, in light of the customer attributes, that the customer understood the content of the matters in Article 37-3(2) of the FIEA as applied under Article 52-45-2 of the Act from the concise provision of key information, etc. and the information provided by the method in (a) alone"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_提供のみで第二項に規定する事項を理解したことを確認した»
+attribute [provision "34_53_9/1/4/2/2", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第三号、第四号及び第七号に掲げる事項（第三十四条の五十三の十二第十一号に掲げる事項を除く。）について説明を要しない旨の当該顧客の意思の表明があつた" actor "顧客" en "the customer has expressed the intention that no explanation is required of the matters in items 3, 4 and 7 of Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (excluding the matters in Article 34-53-12(xi))"] «銀行法施行規則».«第三十四条の五十三の九の事実».«第三十四条の五十三の九_第四号ロの事項の説明を要しない旨の意思の表明があつた»
 
 /-! ## 第一号・第二項 -/
 
 /-- 前条第一項に規定する方法（同項第一号の書面の交付又は同項第二号の電磁的方法による提供）による提供である。 -/
-@[provision "34_53_9/1/1"]
+@[provision "34_53_9/1/1", term "前条第一項に規定する方法による" en "by the method in paragraph 1 of the preceding article"]
 def «第三十四条の五十三の九_前条第一項に規定する方法による» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の八第一項第一号の方法» w.«to第三十四条の五十三の八の事実» «代理又は媒介» ∨
@@ -155,12 +161,12 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
   unfold «第三十四条の五十三の九_前条第一項に規定する方法による»; infer_instance
 
 /-- 一年（第一号・第二項）。 -/
-@[provision "34_53_9/1/1"]
+@[provision "34_53_9/1/1", term "一年" en "one year"]
 def «第三十四条の五十三の九_一年» : Period := .years 1
 
 /-- 第一号・第二項: 当該顧客に対する同一の内容の特定預金等契約の締結の代理又は媒介。同一の内容の特定預金等契約の
 代理又は媒介のうち、契約の相手方たる顧客と代理又は媒介をする銀行代理業者が当該代理又は媒介と同じであるもの。 -/
-@[provision "34_53_9/1/1"]
+@[provision "34_53_9/1/1", term "当該特定預金等契約と同一の内容の特定預金等契約" en "specified deposit contracts with the same content as that specified deposit contract"]
 def «第三十四条の五十三の九_当該顧客に対する同一の内容の代理又は媒介» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») :
     List (Ref «第五十二条の四十五の二の代理又は媒介») :=
@@ -172,7 +178,7 @@ def «第三十四条の五十三の九_当該顧客に対する同一の内容�
 
 /-- 第一号: 同一の内容の特定預金等契約の代理又は媒介 a について、準用金融商品取引法第三十七条の三第一項の規定により
 前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（行つていなければない。）。 -/
-@[provision "34_53_9/1/1"]
+@[provision "34_53_9/2", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項の規定により前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日" en "the date on which information on the matters to be stated in the pre-contract document was provided by the method in paragraph 1 of the preceding article under Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act"]
 def «第三十四条の五十三の九_第三十七条の三第一項の規定による提供の日» (w : «第三十四条の五十三の九の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : List Date :=
   if «第三十四条の五十三の八_第三十七条の三第一項の規定による情報の提供» w.«to第三十四条の五十三の八の事実» a ∧
@@ -182,43 +188,35 @@ def «第三十四条の五十三の九_第三十七条の三第一項の規定�
 
 /-- 第二項: 同一の内容の特定預金等契約の代理又は媒介 a について、みなしの対象となる日: その契約の締結の日（締結の
 代理又は媒介を行う日）と、その契約が外貨預金等に係るものであるときの前条第一項に規定する方法による情報の提供の日。 -/
-@[provision "34_53_9/2"]
+@[provision "34_53_9/2", term "当該締結の日又は当該提供の日" en "the date of that conclusion or that provision"]
 def «第三十四条の五十三の九第二項_締結又は外貨預金等に係る提供の日» (w : «第三十四条の五十三の九の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : List Date :=
   [w.«第五十二条の四十五の二_第三十七条の三の代理又は媒介を行う日» a] ++
     (if «第十四条の十一の二十六の二_外貨預金等に係る» w.«to第十四条の十一の二十六の二の事実»
-          («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» a) ∧
+          (w.«第五十二条の四十五の二_代理又は媒介に係る契約» a) ∧
         «第三十四条の五十三の九_前条第一項に規定する方法による» w a then
       (w.«第五十二条の四十五の二_第三十七条の三第一項の情報を提供した日» a).toList
     else [])
 
-/-- 第二項: 情報の提供を行つた日の一覧 ds（みなされた日を含む。）に、当該顧客に対する同一の内容の特定預金等契約の
-締結又は外貨預金等に係る提供であつて、ds のいずれかの日から一年以内にあるものの日を加える（現実の提供の日はそのまま
-含める。）。 -/
-@[provision "34_53_9/2"]
-def «第三十四条の五十三の九第二項_提供の日を加える» (w : «第三十四条の五十三の九の事実»)
-    («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») (ds : List Date) : List Date :=
-  ((«第三十四条の五十三の九_当該顧客に対する同一の内容の代理又は媒介» w «代理又は媒介»).flatMap
-      («第三十四条の五十三の九_第三十七条の三第一項の規定による提供の日» w)) ++
-    (((«第三十四条の五十三の九_当該顧客に対する同一の内容の代理又は媒介» w «代理又は媒介»).flatMap
-      («第三十四条の五十三の九第二項_締結又は外貨預金等に係る提供の日» w)).filter (fun d =>
-        ds.any (fun g => decide (withinPeriod g «第三十四条の五十三の九_一年» d))))
-
 /-- 第二項: 情報の提供を行つた日（この項の規定により当該情報の提供を行つたものとみなされた日を含む。）の一覧。現実の
-提供の日から始めて、みなしの対象となる日の数だけ加えることを繰り返す（みなされた日からさらに一年以内の締結等も
-みなされる。）。 -/
-@[provision "34_53_9/2"]
+提供の日から始めて、当該顧客に対する同一の内容の代理又は媒介の締結又は外貨預金等に係る提供であつて、既にある日の
+いずれかから一年以内にあるものの日を加えることを、みなしの対象となる日の数だけ繰り返す（みなされた日からさらに一年
+以内の締結等もみなされる。）。 -/
+@[provision "34_53_9/2", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項の規定により前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（この項の規定により当該情報の提供を行つたものとみなされた日を含む。）から一年以内に当該情報の提供に係る特定預金等契約と同一の内容の特定預金等契約の締結を行つた場合又は当該情報の提供に係る特定預金等契約と同一の内容の特定預金等契約（外貨預金等に係る特定預金等契約に係るものに限る。）に係る前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた場合には、当該締結の日又は当該提供の日において法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項の規定により当該同一の内容の特定預金等契約に係る前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つたものとみなして、前項第一号の規定を適用する" en "Where, within one year from the date on which information on the matters to be stated in the pre-contract document was provided by the method in paragraph 1 of the preceding article under Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (including a date on which it is deemed provided under this paragraph), a specified deposit contract with the same content is concluded, or such information is provided for a specified deposit contract with the same content relating to foreign currency deposits, etc., the information is deemed provided for that same-content contract on the date of that conclusion or provision, and item 1 of the preceding paragraph applies"]
 def «第三十四条の五十三の九第二項_情報の提供を行つた日» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : List Date :=
-  (List.range ((«第三十四条の五十三の九_当該顧客に対する同一の内容の代理又は媒介» w «代理又は媒介»).flatMap
-      («第三十四条の五十三の九第二項_締結又は外貨預金等に係る提供の日» w)).length).foldl
-    (fun ds _ => «第三十四条の五十三の九第二項_提供の日を加える» w «代理又は媒介» ds)
-    («第三十四条の五十三の九第二項_提供の日を加える» w «代理又は媒介» [])
+  let cs := «第三十四条の五十三の九_当該顧客に対する同一の内容の代理又は媒介» w «代理又は媒介»
+  let actual := cs.flatMap («第三十四条の五十三の九_第三十七条の三第一項の規定による提供の日» w)
+  let candidates := cs.flatMap («第三十四条の五十三の九第二項_締結又は外貨預金等に係る提供の日» w)
+  let step := fun (ds : List Date) =>
+    actual ++ candidates.filter (fun d =>
+      ds.any (fun g => decide (withinPeriod g «第三十四条の五十三の九_一年» d)))
+  (List.range candidates.length).foldl (fun ds _ => step ds) (step [])
 
 /-- 第一項第一号: 特定預金等契約の締結（締結の代理又は媒介を行う日）前一年以内に当該顧客に対し準用金融商品取引法
 第三十七条の三第一項の規定により当該特定預金等契約と同一の内容の特定預金等契約に係る前条第一項に規定する方法による
 契約締結前交付書面に記載すべき事項に係る情報の提供を行つている（第二項によりみなされる提供を含む。）場合。 -/
-@[provision "34_53_9/1/1"]
+@[provision "34_53_9/1/1", term "特定預金等契約の締結前一年以内に当該顧客に対し法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項の規定により当該特定預金等契約と同一の内容の特定預金等契約に係る前条第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つている場合" en "case where, within one year before the conclusion of the specified deposit contract, information on the matters to be stated in the pre-contract document for a specified deposit contract with the same content has been provided to that customer by the method in paragraph 1 of the preceding article under Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act"]
 def «第三十四条の五十三の九第一項第一号の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   ∃ g ∈ «第三十四条の五十三の九第二項_情報の提供を行つた日» w «代理又は媒介»,
@@ -234,13 +232,13 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 /-- 第一項第二号: 既に成立している特定預金等契約の一部の変更をすることを内容とする特定預金等契約の締結の代理又は
 媒介を行う場合において、当該変更に伴い既に成立している特定預金等契約に係る準用金融商品取引法第三十七条の三第一項各号
 （第二号及び第六号を除く。）に掲げる事項に変更すべきものがないとき。 -/
-@[provision "34_53_9/1/2"]
+@[provision "34_53_9/1/2", term "既に成立している特定預金等契約の一部の変更をすることを内容とする特定預金等契約の締結の代理又は媒介を行う場合において、当該変更に伴い既に成立している特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項に変更すべきものがないとき" en "case of acting as agent or intermediary for a specified deposit contract that partially changes an existing one, where the change entails no change to the matters in the items of Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act (excluding items 2 and 6)"]
 def «第三十四条の五十三の九第一項第二号の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第十四条の十一の二十三_既に成立している特定預金等契約の一部の変更をすることを内容とする»
-      («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» «代理又は媒介») = true ∧
+      (w.«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介») = true ∧
   w.«第十四条の十一の二十三_変更に伴い変更すべき事項がある»
-      («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» «代理又は媒介») = false
+      (w.«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介») = false
 
 instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
     Decidable («第三十四条の五十三の九第一項第二号の場合» w a) := by
@@ -253,17 +251,17 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 同項に規定する情報の提供を行つている場合（その契約の当事者たる銀行が当該銀行代理業者の所属銀行であり、契約が法第
 十三条の四の準用の対象であり、銀行が情報を提供した日があり、その提供が同項の方法による。顧客はその契約の相手方で
 ある。）。 -/
-@[provision "34_53_9/1/3"]
+@[provision "34_53_9/1/3", term "一の特定預金等契約の締結について、当該銀行代理業者の所属銀行が法第十三条の四において準用する金融商品取引法第三十七条の三第一項本文の規定により当該顧客に対し第十四条の十一の二十三第一項に規定する方法による同項に規定する情報の提供を行つている場合" en "case where, for the conclusion of a specified deposit contract, the bank agent's principal bank has provided that customer with the information under Article 14-11-23(1) by the method in that paragraph under Article 37-3(1) main clause of the FIEA as applied under Article 13-4 of the Act"]
 def «第三十四条の五十三の九第一項第三号の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «所属銀行» w.«to銀行代理業の事実» («第三十四条の五十三の八_代理業者» w.«to第三十四条の五十三の八の事実» «代理又は媒介»)
-    («第五十二条の四十五の二_契約の当事者となる銀行» w.«to第五十二条の四十五の二の事実» «代理又は媒介») ∧
+    (w.«to第五十二条の四十五の二の事実».«取引の当事者たる銀行» (w.«to第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介»)) ∧
   «第十四条の十一の二十三_第三十七条の三第一項の規定による情報の提供» w.«to第十四条の十一の二十三の事実»
-    («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» «代理又は媒介») ∧
+    (w.«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介») ∧
   (w.«第十三条の四_第三十七条の三第一項の情報を提供した日»
-    («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» «代理又は媒介»)).isSome ∧
+    (w.«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介»)).isSome ∧
   «第十四条の十一の二十三第一項の方法により行う» w.«to第十四条の十一の二十三の事実»
-    («第三十四条の五十三の八_取引» w.«to第三十四条の五十三の八の事実» «代理又は媒介»)
+    (w.«第五十二条の四十五の二_代理又は媒介に係る契約» «代理又は媒介»)
 
 instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
     Decidable («第三十四条の五十三の九第一項第三号の場合» w a) := by
@@ -273,7 +271,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 
 /-- 第三項: 第一号から第三号までに掲げる事項を簡潔に記載した書面の交付又は当該書面に記載すべき事項の電磁的方法
 （前条第一項第二号。第三十四条の五十三の十第一項に規定する方法）による提供をした。 -/
-@[provision "34_53_9/3"]
+@[provision "34_53_9/3", term "次に掲げる事項を簡潔に記載した書面の交付又は当該書面に記載すべき事項の電磁的方法による提供をし" en "delivering a document concisely stating the following matters or providing the matters to be stated in it by electromagnetic means"]
 def «第三十四条の五十三の九第三項_簡潔な書面の交付又は電磁的方法による提供» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第三十四条の五十三の九_主なものの概要及び質問例を簡潔に記載した» «代理又は媒介» = true ∧
@@ -291,8 +289,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 交付又は電磁的方法による提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合又は
 これらの事項について説明を要しない旨の当該顧客の意思の表明があつた場合を除き、これらの事項について説明をすること
 （第一号の質問例に基づく顧客の質問に対して回答をすることを含む。）をいう。 -/
-@[provision "34_53_9/3", term "簡潔な重要情報提供等" context "銀行代理業者"
-    en "concise provision of key information, etc. (bank agent)"]
+@[provision "34_53_9/3", term "第一項第四号の「簡潔な重要情報提供等」とは、次に掲げる事項を簡潔に記載した書面の交付又は当該書面に記載すべき事項の電磁的方法による提供をし、当該書面の交付又は電磁的方法による提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合又はこれらの事項について説明を要しない旨の当該顧客の意思の表明があつた場合を除き、これらの事項について説明をすること（第一号の質問例に基づく顧客の質問に対して回答をすることを含む。）をいう" en "'Concise provision of key information, etc.' in paragraph 1, item 4 means delivering a document concisely stating the following matters or providing them by electromagnetic means, and explaining these matters (including answering the customer's questions based on the example questions in item 1), except where it is confirmed by an appropriate method that the customer understood them from the document or electromagnetic provision alone or the customer has expressed the intention that no explanation is required"]
 def «第三十四条の五十三の九_簡潔な重要情報提供等» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の九第三項_簡潔な書面の交付又は電磁的方法による提供» w «代理又は媒介» ∧
@@ -308,13 +305,13 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 
 /-- 第四号イ: 電子情報処理組織を使用して顧客の閲覧に供する方法（第三十四条の五十三の十第一項第一号ロ・ハ・ニ）
 である。 -/
-@[provision "34_53_9/1/4/1"]
+@[provision "34_53_9/1/4/1", term "電子情報処理組織を使用して顧客の閲覧に供する方法" en "method of making available for the customer's inspection using an electronic data processing system"]
 def «第三十四条の五十三の九第一項第四号イ_電子情報処理組織を使用して閲覧に供する方法»
     (w : «記載事項の提供の事実») («提供» : Ref «記載事項の提供») : Prop :=
   «第三十四条の五十三の十第三項_電子情報処理組織を使用する» w «提供» ∧
-  («第三十四条の五十三の十第一項第一号ロの方法» (w.«方法» «提供») ∨
-    «第三十四条の五十三の十第一項第一号ハの方法» (w.«方法» «提供») ∨
-    «第三十四条の五十三の十第一項第一号ニの方法» (w.«方法» «提供»))
+  (w.«方法» «提供» = .«第一号ロ» ∨
+    w.«方法» «提供» = .«第一号ハ» ∨
+    w.«方法» «提供» = .«第一号ニ»)
 
 instance (w : «記載事項の提供の事実») (p : Ref «記載事項の提供») :
     Decidable («第三十四条の五十三の九第一項第四号イ_電子情報処理組織を使用して閲覧に供する方法» w p) := by
@@ -323,7 +320,7 @@ instance (w : «記載事項の提供の事実») (p : Ref «記載事項の提�
 /-- 第四号イ（１）: 各号（第二号及び第六号を除く。）に掲げる事項を、顧客の使用に係る電子計算機の映像面において、
 顧客にとつて見やすい箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしていること（当該閲覧に
 供する方法が次条第二項第一号に掲げる基準に適合するものである場合を除く。）。 -/
-@[provision "34_53_9/1/4/1/1"]
+@[provision "34_53_9/1/4/1/1", term "当該特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項を、当該顧客の使用に係る電子計算機の映像面において、当該顧客にとつて見やすい箇所に前条第三項から第五項までに規定する方法に準じて表示されるようにしていること（当該閲覧に供する方法が次条第二項第一号に掲げる基準に適合するものである場合を除く。）" en "the matters are displayed on the screen of the customer's computer in a place easy for the customer to see, in a manner following paragraphs 3 to 5 of the preceding article (except where the inspection method meets the standard in paragraph 2, item 1 of the following article)"]
 def «第三十四条の五十三の九第一項第四号イ（１）の要件» (w : «第三十四条の五十三の九の事実»)
     («提供» : Ref «記載事項の提供») : Prop :=
   «第三十四条の五十三の十第二項第一号の基準» w.«to記載事項の提供の事実» «提供» ∨
@@ -333,18 +330,24 @@ instance (w : «第三十四条の五十三の九の事実») (p : Ref «記載�
     Decidable («第三十四条の五十三の九第一項第四号イ（１）の要件» w p) := by
   unfold «第三十四条の五十三の九第一項第四号イ（１）の要件»; infer_instance
 
+/-- 第四号イ（２）の期間: 当該事項に掲げられた取引を最後に行つた日以後五年間（当該期間が終了する日までの間に当該事項に
+係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日までの間）が終了する日。
+取引を最後に行つた日と苦情の申出は次条の記載事項の提供の事実によるので、次条第二項第三号の期間の終了する日（同じ
+五年間と延長）を呼ぶ。 -/
+@[provision "34_53_9/1/4/1/2", term "取引を最後に行つた日以後五年間（当該期間が終了する日までの間に当該事項に係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日までの間）" en "five years from the day of the last transaction listed (or, if a complaint about the matters is filed before that period ends, until the later of the end of the period or the resolution of the complaint)"]
+def «第三十四条の五十三の九第一項第四号イ（２）の期間が終了する日» (w : «第三十四条の五十三の九の事実»)
+    («提供» : Ref «記載事項の提供») : Date :=
+  «第三十四条の五十三の十第二項第三号の期間が終了する日» w.«to記載事項の提供の事実» «提供»
+
 /-- 第四号イ（２）: 当該事項に掲げられた取引を最後に行つた日以後五年間（当該期間が終了する日までの間に当該事項に
 係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日までの間）、当該顧客が
-常に容易に当該事項を閲覧することができる状態に置く措置がとられていること（措置の終期がその期間の末日以後である。
-解決していない苦情があるときは期限を定めず維持する。）。 -/
-@[provision "34_53_9/1/4/1/2"]
+常に容易に当該事項を閲覧することができる状態に置く措置がとられていること（その期間が終了する日までの間措置がとられて
+いるかを判断とする。）。 -/
+@[provision "34_53_9/1/4/1/2", term "当該特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項に掲げられた取引を最後に行つた日以後五年間（当該期間が終了する日までの間に当該事項に係る苦情の申出があつたときは、当該期間が終了する日又は当該苦情が解決した日のいずれか遅い日までの間）、当該顧客が常に容易に当該事項を閲覧することができる状態に置く措置がとられていること" en "measures are taken so that the customer can always easily inspect the matters for five years from the last transaction listed in them (or, if a complaint about them is filed before that period ends, until the later of the end of the period or the resolution of the complaint)"]
 def «第三十四条の五十三の九第一項第四号イ（２）の要件» (w : «第三十四条の五十三の九の事実»)
     («提供» : Ref «記載事項の提供») : Prop :=
-  ∀ e ∈ (w.«第三十四条の五十三の九_閲覧できる状態に置く措置の終期» «提供»).toList,
-    «五年間の末日» w.«to記載事項の提供の事実» «提供» ≤ e ∧
-    ∀ k ∈ w.«当該記載事項に係る苦情の申出» «提供»,
-      w.«苦情の申出があつた日» k ≤ «五年間の末日» w.«to記載事項の提供の事実» «提供» →
-        ∃ r ∈ (w.«当該苦情が解決した日» k).toList, r ≤ e
+  w.«第三十四条の五十三の九_閲覧することができる状態に置く措置がとられている» «提供»
+    («第三十四条の五十三の九第一項第四号イ（２）の期間が終了する日» w «提供») = true
 
 instance (w : «第三十四条の五十三の九の事実») (p : Ref «記載事項の提供») :
     Decidable («第三十四条の五十三の九第一項第四号イ（２）の要件» w p) := by
@@ -353,7 +356,7 @@ instance (w : «第三十四条の五十三の九の事実») (p : Ref «記載�
 /-- 第四号イ: 当該顧客に対し、当該特定預金等契約に係る準用金融商品取引法第三十七条の三第一項各号（第二号及び第六号を
 除く。）に掲げる事項（前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。）を、電子情報処理
 組織を使用して顧客の閲覧に供する方法により提供していること（（１）・（２）の要件の全てを満たす場合に限る。）。 -/
-@[provision "34_53_9/1/4/1"]
+@[provision "34_53_9/1/4/1", term "当該顧客に対し、当該特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項各号（第二号及び第六号を除く。）に掲げる事項（前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。以下この号及び第三項において同じ。）を、電子情報処理組織を使用して顧客の閲覧に供する方法により提供していること（次に掲げる要件の全てを満たす場合に限る。）" en "the matters are provided to that customer by making them available for inspection using an electronic data processing system (limited to where all the following requirements are met)"]
 def «第三十四条の五十三の九第一項第四号イの要件» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   ∃ p ∈ (w.«第三十四条の五十三の九_閲覧に供する提供» «代理又は媒介»).toList,
@@ -370,7 +373,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 /-- 第四号ロ（１）: 顧客属性（顧客の知識、経験、財産の状況及び当該特定預金等契約を締結しようとする目的）に照らして、
 簡潔な重要情報提供等及びイに規定する方法による情報の提供のみで当該顧客が準用金融商品取引法第三十七条の三第二項に
 規定する事項の内容を理解したことを適切な方法により確認した場合。 -/
-@[provision "34_53_9/1/4/2/1", term "顧客属性" context "銀行代理業者" en "customer attributes (bank agent)"]
+@[provision "34_53_9/1/4/2/1", term "顧客属性に照らして、簡潔な重要情報提供等及びイに規定する方法による情報の提供のみで当該顧客が法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第二項に規定する事項の内容を理解したことを適切な方法により確認した場合" en "case where it is confirmed by an appropriate method, in light of the customer attributes, that the customer understood the content of the matters in Article 37-3(2) from the concise provision of key information, etc. and the information provided by the method in (a) alone"]
 def «第三十四条の五十三の九第一項第四号ロ（１）の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の九_簡潔な重要情報提供等» w «代理又は媒介» ∧
@@ -383,7 +386,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 
 /-- 第四号ロ（２）: 準用金融商品取引法第三十七条の三第一項第三号、第四号及び第七号に掲げる事項（第三十四条の五十三の
 十二第十一号に掲げる事項を除く。）について説明を要しない旨の当該顧客の意思の表明があつた場合。 -/
-@[provision "34_53_9/1/4/2/2"]
+@[provision "34_53_9/1/4/2/2", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第三号、第四号及び第七号に掲げる事項（第三十四条の五十三の十二第十一号に掲げる事項を除く。）について説明を要しない旨の当該顧客の意思の表明があつた場合" en "case where the customer has expressed the intention that no explanation of the matters in items 3, 4 and 7 (excluding the matters in Article 34-53-12(xi)) is required"]
 def «第三十四条の五十三の九第一項第四号ロ（２）の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第三十四条の五十三の九_第四号ロの事項の説明を要しない旨の意思の表明があつた» «代理又は媒介» = true
@@ -396,7 +399,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 五十三の十二第十一号に掲げる事項を除き、前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。）に
 ついて顧客属性に照らして当該顧客に理解されるために必要な方法及び程度による説明をしていること（（１）又は（２）に該当
 する場合を除く。）。 -/
-@[provision "34_53_9/1/4/2"]
+@[provision "34_53_9/1/4/2", term "当該顧客に対し、当該特定預金等契約に係る法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第三号、第四号及び第七号に掲げる事項（第三十四条の五十三の十二第十一号に掲げる事項を除き、前条第一項第一号ロに規定する場合にあつては、同号ロの変更に係るものに限る。）について顧客の知識、経験、財産の状況及び当該特定預金等契約を締結しようとする目的（（１）及び第三十四条の五十三の十三第二項第一号において「顧客属性」という。）に照らして当該顧客に理解されるために必要な方法及び程度による説明をしていること（次のいずれかに該当する場合を除く。）" en "an explanation of the matters is given to that customer by the method and to the extent necessary for the customer to understand in light of the customer attributes (except in either of the following cases)"]
 def «第三十四条の五十三の九第一項第四号ロの要件» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の九第一項第四号ロ（１）の場合» w «代理又は媒介» ∨
@@ -409,7 +412,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 
 /-- 第一項第四号: 当該顧客に対し、簡潔な重要情報提供等を行い、かつ、イ及びロの要件の全てを満たす場合（当該顧客から
 前条第一項に規定する方法による同項に規定する情報の提供の請求があつた場合を除く。）。 -/
-@[provision "34_53_9/1/4"]
+@[provision "34_53_9/1/4", term "当該顧客に対し、簡潔な重要情報提供等を行い、かつ、次に掲げる要件の全てを満たす場合（当該顧客から前条第一項に規定する方法による同項に規定する情報の提供の請求があつた場合を除く。）" en "case where the concise provision of key information, etc. is made to that customer and all the following requirements are met (except where that customer requested the information by the method in paragraph 1 of the preceding article)"]
 def «第三十四条の五十三の九第一項第四号の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第三十四条の五十三の九_前条第一項の方法による提供の請求があつた» «代理又は媒介» = false ∧
@@ -425,7 +428,7 @@ instance (w : «第三十四条の五十三の九の事実») (a : Ref «第五�
 
 /-- 第一項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項ただし書に規定する内閣府令で定める
 場合は、次に掲げる場合（第一号から第四号まで）とする。 -/
-@[provision "34_53_9/1", term "内閣府令で定める場合" context "契約締結前の情報の提供を要しない場合・銀行代理業者" en "cases where pre-contract information is not required (bank agent)", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第一項ただし書の場合»]
+@[provision "34_53_9/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする" en "The cases specified by Cabinet Office Order under the proviso to Article 37-3(1) of the FIEA as applied under Article 52-45-2 of the Act are the following cases", defines «銀行法».«第五十二条の四十五の二_第三十七条の三第一項ただし書の場合»]
 def «第三十四条の五十三の九_第三十七条の三第一項ただし書の場合» (w : «第三十四条の五十三の九の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の九第一項第一号の場合» w «代理又は媒介» ∨

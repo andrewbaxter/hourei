@@ -40,11 +40,11 @@ structure «第三十四条の三十八の事実» extends «銀行代理業の�
   «第三十四条の三十八_予備審査を求めて提出した書面» : Ref «民法».«人» → List (Ref «銀行代理業の許可申請書»)
   /-- その予備審査の書面を提出した先の行政機関。 -/
   «第三十四条の三十八_予備審査の書面の提出先» : Ref «銀行代理業の許可申請書» → Ref «国家行政組織法».«行政機関»
-attribute [provision "34_38/1", term "予備審査を求める" context "銀行代理業の許可" paraphrase "書面を金融庁長官等に提出して予備審査を求める" en "requests a preliminary examination for bank agency permission"] «銀行法施行規則».«第三十四条の三十八の事実».«第三十四条の三十八_予備審査を求めて提出した書面»
-attribute [provision "34_38/1", term "書面の提出先" paraphrase "金融庁長官等に提出して" en "recipient of the document"] «銀行法施行規則».«第三十四条の三十八の事実».«第三十四条の三十八_予備審査の書面の提出先»
+attribute [provision "34_38/1", term "予備審査を求める" en "requests a preliminary examination for bank agency permission"] «銀行法施行規則».«第三十四条の三十八の事実».«第三十四条の三十八_予備審査を求めて提出した書面»
+attribute [provision "34_38/1", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc. (recipient of the document)"] «銀行法施行規則».«第三十四条の三十八の事実».«第三十四条の三十八_予備審査の書面の提出先»
 
 /-- 第三十四条の三十八: 法第五十二条の三十六第一項の規定により銀行代理業の許可を受けようとする者である。 -/
-@[provision "34_38/1"]
+@[provision "34_38/1", term "法第五十二条の三十六第一項の規定により銀行代理業の許可を受けようとする者" en "a person who intends to obtain bank agency permission under Article 52-36(1) of the Act"]
 def «第三十四条の三十八_許可を受けようとする者» (w : «第三十四条の三十八の事実»)
     («許可を受けようとする者» : Ref «民法».«人») : Prop :=
   «第五十二条の三十六第一項の許可を受けようとする者» w.«to銀行代理業の許可申請の事実» «許可を受けようとする者»
@@ -55,7 +55,7 @@ instance (w : «第三十四条の三十八の事実») (p : Ref «民法».«�
 
 /-- 第三十四条の三十八: 法第五十二条の三十七に定めるところに準じた書面である（その者について、同条第一項各号の
 事項を記載し、同条第二項各号の書類を添付している。）。 -/
-@[provision "34_38/1"]
+@[provision "34_38/1", term "法第五十二条の三十七に定めるところに準じた書面" en "a document conforming to what Article 52-37 of the Act provides"]
 def «第三十四条の三十八_法第五十二条の三十七に準じた書面» (w : «第三十四条の三十八の事実»)
     («許可を受けようとする者» : Ref «民法».«人») («書面» : Ref «銀行代理業の許可申請書») : Prop :=
   «許可申請書の記載事項を満たす» w.«to銀行代理業の許可申請の事実» «許可を受けようとする者» «書面» ∧
@@ -68,7 +68,7 @@ instance (w : «第三十四条の三十八の事実») (p : Ref «民法».«�
 /-- 第三十四条の三十八: 法第五十二条の三十六第一項の規定により銀行代理業の許可を受けようとする者は、
 法第五十二条の三十七に定めるところに準じた書面を金融庁長官等に提出して予備審査を求めることができる。
 その者が、その書面（同条に準じたもの）を金融庁長官等に提出して予備審査を求めた。 -/
-@[provision "34_38/1", term "予備審査" context "銀行代理業の許可" en "preliminary examination for bank agency permission"]
+@[provision "34_38/1", term "法第五十二条の三十六第一項の規定により銀行代理業の許可を受けようとする者は、法第五十二条の三十七に定めるところに準じた書面を金融庁長官等に提出して予備審査を求めることができる" en "a person who intends to obtain bank agency permission under Article 52-36(1) of the Act may submit a document conforming to Article 52-37 of the Act to the Commissioner of the Financial Services Agency, etc. and request a preliminary examination"]
 def «第三十四条の三十八_予備審査を求めた» (w : «第三十四条の三十八の事実»)
     («許可を受けようとする者» : Ref «民法».«人») («書面» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十八_許可を受けようとする者» w «許可を受けようとする者» ∧

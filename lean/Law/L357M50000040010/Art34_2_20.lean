@@ -37,19 +37,19 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第三十四条の二の二十: 外国銀行代理銀行がする広告等と、その広告に係る契約についての、本条各号の事項に関する事実
 （令第十四条の五の広告の事実と第十四条の十一の二十の広告の事実を拡張する。）。 -/
-@[provision "34_2_20/1", situation]
+@[provision "34_2_20/1/1", situation]
 structure «第三十四条の二の二十の広告の事実» extends «第十四条の五の広告の事実», «第十四条の十一の二十の広告の事実» where
   /-- 第一号: その契約に係る特定預金等が、当該外国銀行代理銀行の所属外国銀行が預入期間を延長する権利を有するもので
   あるか。 -/
   «第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等である» : Ref «第十三条の四の契約» → Bool
-attribute [provision "34_2_20/1/1", term "所属外国銀行が預入期間を延長する権利を有する特定預金等である" paraphrase "所属外国銀行が預入期間を延長する権利を有する特定預金等" en "is a specified deposit for which the affiliated foreign bank has the right to extend the deposit period"] «銀行法施行規則».«第三十四条の二の二十の広告の事実».«第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等である»
+attribute [provision "34_2_20/1/1", term "所属外国銀行が預入期間を延長する権利を有する特定預金等" en "is a specified deposit for which the affiliated foreign bank has the right to extend the deposit period"] «銀行法施行規則».«第三十四条の二の二十の広告の事実».«第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等である»
 
 /-! ## 第一号 -/
 
 /-- 第一号: 当該外国銀行代理銀行の所属外国銀行が預入期間を延長する権利を有する特定預金等である（外国銀行代理銀行が
 外国銀行代理業務として行う特定預金等契約の締結の代理又は媒介の業務についての広告等であり、広告に係る契約の当事者で
 ある所属外国銀行が権利を有する。）。 -/
-@[provision "34_2_20/1/1"]
+@[provision "34_2_20/1/1", term "当該外国銀行代理銀行の所属外国銀行が預入期間を延長する権利を有する特定預金等" en "a specified deposit for which the affiliated foreign bank of the foreign bank agency bank has the right to extend the deposit period"]
 def «第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等»
     (w : «第三十四条の二の二十の広告の事実») («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第五十二条の二の五_代理又は媒介の業務についての広告» w.«to第五十二条の二の五_第三十七条の広告の事実» «広告等» ∧
@@ -62,7 +62,7 @@ instance (w : «第三十四条の二の二十の広告の事実») (a : Ref «�
 
 /-- 第一号: 当該外国銀行代理銀行の所属外国銀行が預入期間を延長する権利を有する特定預金等にあつては、当該権利が行使
 された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨を表示した。 -/
-@[provision "34_2_20/1/1", term "顧客に不利となるおそれがある旨を表示した" paraphrase "当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "has displayed that the interest rate may fall below market rates to the customer's disadvantage"]
+@[provision "34_2_20/1/1", term "当該外国銀行代理銀行の所属外国銀行が預入期間を延長する権利を有する特定預金等にあつては、当該権利が行使された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨" en "for a specified deposit whose deposit period the affiliated foreign bank of the foreign bank agency bank has the right to extend, that, if the right is exercised, the customer may be disadvantaged by the interest rate falling below market rates"]
 def «第三十四条の二の二十第一号の事項を表示した» (w : «第三十四条の二の二十の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第三十四条の二の二十_所属外国銀行が預入期間を延長する権利を有する特定預金等» w «広告等» →
@@ -77,7 +77,7 @@ instance (w : «第三十四条の二の二十の広告の事実») (a : Ref «�
 /-- 第二号: 当該特定預金等契約（広告に係る契約）に関する重要な事項について顧客の不利益となる事実がある（判断に
 委ねられる語）。 -/
 @[provision "34_2_20/1/2",
-  term "特定預金等契約に関する重要な事項について顧客の不利益となる事実" context "外国銀行代理銀行の広告"
+  term "当該特定預金等契約に関する重要な事項について顧客の不利益となる事実"
     en "facts disadvantageous to customers on important matters of the specified deposit contract (foreign bank agency bank advertising)"
     status "open"]
 def «第三十四条の二の二十_重要な事項について顧客の不利益となる事実» (w : «第三十四条の二の二十の広告の事実»)
@@ -90,7 +90,7 @@ instance (w : «第三十四条の二の二十の広告の事実») (a : Ref «�
 
 /-- 第二号: その他当該特定預金等契約に関する重要な事項について顧客の不利益となる事実を表示した（そのような事実が
 あるときに限る。）。 -/
-@[provision "34_2_20/1/2", term "顧客の不利益となる事実を表示した" paraphrase "顧客の不利益となる事実" en "has displayed facts disadvantageous to the customer"]
+@[provision "34_2_20/1/2", term "その他当該特定預金等契約に関する重要な事項について顧客の不利益となる事実" en "other facts disadvantageous to the customer on important matters of the specified deposit contract"]
 def «第三十四条の二の二十第二号の事項を表示した» (w : «第三十四条の二の二十の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第三十四条の二の二十_重要な事項について顧客の不利益となる事実» w «広告等» →
@@ -105,7 +105,7 @@ instance (w : «第三十四条の二の二十の広告の事実») (a : Ref «�
 /-- 柱書: 令第十四条の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする。広告等に第一号及び
 第二号の事項（各号の場合に当たるもの）を表示した。 -/
 @[provision "34_2_20/1",
-  term "内閣府令で定める事項" context "第三十四条の二の二十" en "matters specified by Cabinet Office Ordinance under Article 14-5(1)(iii) of the Order", defines «銀行法施行令».«第十四条の五第一項第三号の事項を表示した»]
+  term "令第十四条の五第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Ordinance under Article 14-5(1)(iii) of the Order are the following matters", defines «銀行法施行令».«第十四条の五第一項第三号の事項を表示した»]
 def «第三十四条の二の二十の事項を表示した» (w : «第三十四条の二の二十の広告の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第三十四条の二の二十第一号の事項を表示した» w «広告等» ∧ «第三十四条の二の二十第二号の事項を表示した» w «広告等»

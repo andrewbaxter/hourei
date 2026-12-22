@@ -16,7 +16,7 @@ import Law.L336AC0000000159.Art48
   実体 `«第十八条の三».«第十八条の三の供託委託契約»`）はその事業の事実、ある者が営もうとする事業はその者の事実
   とする（`«第三十五条の四の受託事業の事実»`。第十八条の三の `«第十八条の三の事実»` を拡張する。）。
   `«受託事業»`（第一項の定義「前受金保全措置としての供託委託契約に係る受託の事業」）は事業についての述語である。
-* 指定の申請は実体（`«第三十五条の四の指定の申請»`）であり、ある者が提出した申請、提出した日・先、申請書に記載した
+* 指定の申請は実体（`«第三十五条の四の指定の申請»`）であり、ある者が提出した申請、提出先、申請書に記載した
   事項（第二項各号）と添付書類はその者・その申請の事実とする（`«第三十五条の四の指定の申請の事実»`）。
   参照符号化の記録 `«受託事業の内容»`・`«受託事業の指定の申請»`・`«受託機関»`（申請者を `«民法».«人»` として持つ
   `party` の記録）は廃し、申請者（`Ref «民法».«人»`）とその人・事業・申請の事実になつた。両者を合わせた状況が
@@ -26,7 +26,7 @@ import Law.L336AC0000000159.Art48
 * 「経済産業大臣」: 指定は経済産業大臣の権限であり（第十八条の三第四項）、第四十八条第一項により政令で地方支分部局の
   長に行わせることがある。申請書の提出・添付の義務は、その権限（`«第三十五条の四の指定の権限»`。第十八条の三が
   移行済みで置いていないので本条で置く。）を行使する行政機関（第四十八条の `«第四十八条_行使者»`）に対して負い、
-  その行政機関に提出したことで満たされる（参照符号化は申請書を提出した日だけを問い、提出先を問うていなかつた。）。
+  その行政機関に提出したことで満たされる（参照符号化は申請書を提出した日だけを問い、提出先を問うていなかつた。提出した日はどの規定も用いないので問わない。）。
 
 第十八条の三との関係:
 * 第一項の「前受金保全措置としての供託委託契約」は、第十八条の三第三項が「前受金保全措置として
@@ -65,17 +65,17 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 一の事業（受託事業であるかは `«受託事業»` で判断する。）。 -/
-@[provision "35_4/1", entity]
+@[provision "35_4/1", term "事業" en "business", entity]
 structure «第三十五条の四の事業» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 指定を受けようとする者が経済産業大臣に提出する一の申請（申請書）。 -/
-@[provision "35_4/2", entity]
+@[provision "35_4/2", term "申請書" en "application", entity]
 structure «第三十五条の四の指定の申請» where
   deriving Repr, DecidableEq
 
 /-- 第二項各号: 申請書に記載すべき事項。 -/
-@[provision "35_4/2"]
+@[provision "35_4/2", term "次の事項" en "the following matters"]
 inductive «第三十五条の四第二項の記載事項» where
   /-- 第一号: 商号。 -/
   | «商号»
@@ -84,10 +84,13 @@ inductive «第三十五条の四第二項の記載事項» where
   /-- 第三号: 資本金の額及び役員の氏名。 -/
   | «資本金の額及び役員の氏名»
   deriving Repr, DecidableEq
+attribute [provision "35_4/2/1", term "商号" en "trade name"] «割賦販売法».«第三十五条の四第二項の記載事項».«商号»
+attribute [provision "35_4/2/2", term "本店その他の営業所の名称及び所在地" en "names and locations of the head office and other business offices"] «割賦販売法».«第三十五条の四第二項の記載事項».«本店その他の営業所の名称及び所在地»
+attribute [provision "35_4/2/3", term "資本金の額及び役員の氏名" en "amount of stated capital and names of the officers"] «割賦販売法».«第三十五条の四第二項の記載事項».«資本金の額及び役員の氏名»
 
 /-- 第三項: 申請書に添付すべき書類のうち、本条が名を挙げるもの（定款は第四項により電磁的記録に代えることが
 できるので、定款の添付の方法として別に問う。）。 -/
-@[provision "35_4/3"]
+@[provision "35_4/3", term "業務方法書、事業計画書、前受業務保証金供託委託契約約款" en "a statement of business methods, a business plan and the advance-receipt business security deposit entrustment contract terms"]
 inductive «第三十五条の四第三項の添付書類» where
   /-- 業務方法書。 -/
   | «業務方法書»
@@ -96,6 +99,9 @@ inductive «第三十五条の四第三項の添付書類» where
   /-- 前受業務保証金供託委託契約約款。 -/
   | «前受業務保証金供託委託契約約款»
   deriving Repr, DecidableEq
+attribute [provision "35_4/3", term "業務方法書" en "statement of business methods"] «割賦販売法».«第三十五条の四第三項の添付書類».«業務方法書»
+attribute [provision "35_4/3", term "事業計画書" en "business plan"] «割賦販売法».«第三十五条の四第三項の添付書類».«事業計画書»
+attribute [provision "35_4/3", term "前受業務保証金供託委託契約約款" en "advance-receipt business security deposit entrustment contract terms"] «割賦販売法».«第三十五条の四第三項の添付書類».«前受業務保証金供託委託契約約款»
 
 /-- 第一項の判断に必要な、事業とその事業において受託する契約、ある者が営もうとする事業に関する事実（事業ごと、
 人ごと）。受託する契約が前受業務保証金供託委託契約であるかは第十八条の三の事実で判断する。 -/
@@ -106,19 +112,17 @@ structure «第三十五条の四の受託事業の事実» extends «第十八�
     Ref «第三十五条の四の事業» → List (Ref «第十八条の三».«第十八条の三の供託委託契約»)
   /-- 第一項: その者が営もうとする事業（すべて）。 -/
   «第三十五条の四_営もうとする事業» : Ref «民法».«人» → List (Ref «第三十五条の四の事業»)
-attribute [provision "35_4/1", term "受託の事業において受託する契約" paraphrase "供託委託契約に係る受託の事業" en "contracts accepted in trust in the business"] «割賦販売法».«第三十五条の四の受託事業の事実».«第三十五条の四_事業において受託する契約»
-attribute [provision "35_4/1", term "営もうとする事業" paraphrase "受託事業」という。）を営もうとする者" en "businesses the person intends to conduct"] «割賦販売法».«第三十五条の四の受託事業の事実».«第三十五条の四_営もうとする事業»
+attribute [provision "35_4/1", term "供託委託契約に係る受託の事業" en "the business of accepting deposit entrustment contracts in trust"] «割賦販売法».«第三十五条の四の受託事業の事実».«第三十五条の四_事業において受託する契約»
+attribute [provision "35_4/1", term "営もうとする" en "intends to conduct"] «割賦販売法».«第三十五条の四の受託事業の事実».«第三十五条の四_営もうとする事業»
 
 /-- 第二項から第四項までの判断に必要な、指定を受けようとする者とその申請（申請書と添付書類）に関する事実（人ごと、
 申請ごと）。定款の記録の方式は第十二条の記録の事実、提出先の行政機関は第四十八条の権限の事実で判断する。 -/
-@[provision "35_4/2", situation]
+@[provision "35_4", situation]
 structure «第三十五条の四の指定の申請の事実» extends «第十二条».«記録の事実», «第四十八条の権限の事実» where
   /-- 第二項: その者が指定を受けようとするか（申請者の意思であり入力。）。 -/
   «第三十五条の四_指定を受けようとする» : Ref «民法».«人» → Bool
   /-- 第一項・第二項: その者が提出した指定の申請（すべて）。 -/
   «第三十五条の四_提出した指定の申請» : Ref «民法».«人» → List (Ref «第三十五条の四の指定の申請»)
-  /-- 第一項・第二項: その申請書を提出した日（指定の申請をした日）。 -/
-  «第三十五条の四_申請書を提出した日» : Ref «第三十五条の四の指定の申請» → Date
   /-- 第二項: その申請書を提出した先の行政機関。 -/
   «第三十五条の四_申請書を提出した先» : Ref «第三十五条の四の指定の申請» → Ref «国家行政組織法».«行政機関»
   /-- 第二項各号: その申請書に記載した事項。 -/
@@ -131,15 +135,15 @@ structure «第三十五条の四の指定の申請の事実» extends «第十�
   する。）。 -/
   «第三十五条の四_定款の記録» : Ref «第三十五条の四の指定の申請» → Ref «第十二条».«記録»
   /-- 第三項・第四項: その申請書への定款の添付の方法（書面、書面に代えて添付した電磁的記録、添付しなかつた）。 -/
-  «第三十五条の四_定款の添付» : Ref «第三十五条の四の指定の申請» → «第十二条».«定款の添付»
+  «第三十五条の四_定款の添付» : Ref «第三十五条の四の指定の申請» → Option «第十二条».«定款の添付»
 attribute [provision "35_4/2", term "指定を受けようとする" en "seeks designation"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_指定を受けようとする»
-attribute [provision "35_4/2", term "提出した指定の申請" paraphrase "申請書を経済産業大臣に提出しなければならない" en "applications for designation submitted"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_提出した指定の申請»
-attribute [provision "35_4/2", term "申請書を提出した日" paraphrase "申請書を経済産業大臣に提出しなければならない" en "date on which the application was submitted"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書を提出した日»
-attribute [provision "35_4/2", term "申請書を提出した先" paraphrase "申請書を経済産業大臣に提出" en "authority to which the application was submitted"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書を提出した先»
-attribute [provision "35_4/2", term "申請書に記載した事項" paraphrase "次の事項を記載した申請書" en "matters stated in the application"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書に記載した事項»
-attribute [provision "35_4/3", term "申請書に添付した書類" paraphrase "その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書に添付した書類»
-attribute [provision "35_4/4", term "定款が作られている記録" paraphrase "定款が電磁的記録で作られているとき" en "record in which the articles of incorporation are made"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_定款の記録»
-attribute [provision "35_4/4", term "書面に代えて電磁的記録を添付した" paraphrase "書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる" en "has attached an electromagnetic record of the articles of incorporation in place of a paper document"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_定款の添付»
+attribute [provision "35_4/2", term "提出" en "submission"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_提出した指定の申請»
+attribute [provision "35_4/2", term "経済産業大臣に提出" en "submission to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書を提出した先»
+attribute [provision "35_4/2", term "次の事項を記載した" en "stating the following matters"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書に記載した事項»
+attribute [provision "35_4/3", term "前項の申請書には" en "to the application under the preceding paragraph"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_申請書に添付した書類»
+attribute [provision "35_4/4", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_定款の記録»
+attribute [provision "35_4/3", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_定款の添付»
+attribute [provision "35_4/3", term "経済産業省令で定める書類" en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の四の指定の申請の事実».«第三十五条の四_経済産業省令で定める書類を添付した»
 
 /-- 第三十五条の四の判断に必要な事実（受託事業と指定の申請）。第三章の三の後続の条はこれを拡張する。 -/
 @[provision "35_4", situation]
@@ -147,8 +151,7 @@ structure «第三十五条の四の事実» extends «第三十五条の四の�
 
 /-- 第一項: 第十八条の三第四項（前条において準用する場合を含む。）の指定（経済産業大臣の権限。第十八条の三が置いて
 いないので本条で置く。本条第二項の申請書はこの権限を行使する行政機関に提出する。）。 -/
-@[provision "35_4/1", term "指定" context "指定をする権限"
-    en "authority to designate (trustee of deposit entrustment contracts)"]
+@[provision "35_4/1", term "第十八条の三第四項（前条において準用する場合を含む。）の指定（以下この章において「指定」という" en "the designation under Article 18-3, paragraph (4) (including as applied mutatis mutandis under the preceding Article) (hereinafter referred to as \"designation\" in this Chapter)"]
 def «第三十五条の四の指定の権限» : Ref «第四十八条の権限» := named% "割賦販売法第十八条の三第四項の指定"
 
 /-! ## 第三十五条の四第一項 -/
@@ -156,7 +159,7 @@ def «第三十五条の四の指定の権限» : Ref «第四十八条の権限
 /-- 第一項: 「受託事業」とは、前受金保全措置としての供託委託契約に係る受託の事業をいう。受託
 する契約があり、そのいずれもが前受金保全措置として締結する前受業務保証金供託委託契約（第十八条の
 三第三項）であるもの。 -/
-@[provision "35_4/1", term "受託事業" en "trust business (deposit entrustment contracts)"]
+@[provision "35_4/1", term "前受金保全措置としての供託委託契約に係る受託の事業（以下「受託事業」という" en "the business of accepting in trust deposit entrustment contracts as advance-receipt preservation measures (hereinafter referred to as \"trust business\")"]
 def «受託事業» (w : «第三十五条の四の受託事業の事実») («事業» : Ref «第三十五条の四の事業») : Prop :=
   w.«第三十五条の四_事業において受託する契約» «事業» ≠ [] ∧
     ∀ k ∈ w.«第三十五条の四_事業において受託する契約» «事業»,
@@ -167,7 +170,7 @@ instance (w : «第三十五条の四の受託事業の事実») (e : Ref «第�
   unfold «受託事業»; infer_instance
 
 /-- 第一項: 受託事業を営もうとする者である。 -/
-@[provision "35_4/1"]
+@[provision "35_4/1", term "前受金保全措置としての供託委託契約に係る受託の事業（以下「受託事業」という。）を営もうとする者" en "a person who intends to conduct the trust business"]
 def «受託事業を営もうとする者» (w : «第三十五条の四の受託事業の事実») («申請者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«第三十五条の四_営もうとする事業» «申請者», «受託事業» w e
 
@@ -176,8 +179,7 @@ instance (w : «第三十五条の四の受託事業の事実») (p : Ref «民�
   unfold «受託事業を営もうとする者»; infer_instance
 
 /-- 第二項: 申請書を経済産業大臣（指定の権限を第四十八条により行使する行政機関）に提出した。 -/
-@[provision "35_4/2", term "申請書を経済産業大臣に提出した" paraphrase "申請書を経済産業大臣に提出"
-    en "has submitted the application to the Minister of Economy, Trade and Industry"]
+@[provision "35_4/2", term "申請書を経済産業大臣に提出" en "submitting the application to the Minister of Economy, Trade and Industry"]
 def «指定の申請書を経済産業大臣に提出した» (w : «第三十五条の四の指定の申請の事実») («申請者» : Ref «民法».«人»)
     («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
   w.«第三十五条の四_申請書を提出した先» «指定の申請» =
@@ -188,7 +190,7 @@ instance (w : «第三十五条の四の指定の申請の事実») (p : Ref «�
   unfold «指定の申請書を経済産業大臣に提出した»; infer_instance
 
 /-- 第一項・第二項: 指定の申請をした（その者の申請のいずれかの申請書を経済産業大臣に提出した。）。 -/
-@[provision "35_4/1"]
+@[provision "35_4/1", term "申請" en "application"]
 def «指定を申請した» (w : «第三十五条の四の指定の申請の事実») («申請者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第三十五条の四_提出した指定の申請» «申請者», «指定の申請書を経済産業大臣に提出した» w «申請者» a
 
@@ -198,7 +200,7 @@ instance (w : «第三十五条の四の指定の申請の事実») (p : Ref «�
 /-- 第一項: 第十八条の三第四項（前条において準用する場合を含む。）の指定（「指定」）は、
 受託事業を営もうとする者の申請により行う。指定をすることができるのは、受託事業を営もうと
 する者が申請をした場合に限る。 -/
-@[provision "35_4/1", term "指定" en "designation (as trustee of deposit entrustment contracts)"]
+@[provision "35_4/1", term "第十八条の三第四項（前条において準用する場合を含む。）の指定（以下この章において「指定」という。）は、前受金保全措置としての供託委託契約に係る受託の事業（以下「受託事業」という。）を営もうとする者の申請により行う" en "designation under Article 18-3, paragraph (4) (including as applied mutatis mutandis under the preceding Article) (hereinafter referred to as \"designation\" in this Chapter) is made upon application by a person who intends to conduct the business of accepting in trust deposit entrustment contracts as advance-receipt preservation measures (hereinafter referred to as \"trust business\")"]
 def «申請による指定» (w : «第三十五条の四の事実») («申請者» : Ref «民法».«人») : Prop :=
   «指定を申請した» w.«to第三十五条の四の指定の申請の事実» «申請者» ∧
     «受託事業を営もうとする者» w.«to第三十五条の四の受託事業の事実» «申請者»
@@ -209,7 +211,7 @@ instance (w : «第三十五条の四の事実») (p : Ref «民法».«人») :
 /-! ## 第三十五条の四第二項 -/
 
 /-- 第二項: 指定を受けようとする者である（受けようとすることは申請者の意思であり入力。）。 -/
-@[provision "35_4/2"]
+@[provision "35_4/2", term "指定を受けようとする者" en "person who seeks designation"]
 def «指定を受けようとする者» (w : «第三十五条の四の指定の申請の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十五条の四_指定を受けようとする» «申請者» = true
 
@@ -217,42 +219,13 @@ instance (w : «第三十五条の四の指定の申請の事実») (p : Ref «�
     Decidable («指定を受けようとする者» w p) := by
   unfold «指定を受けようとする者»; infer_instance
 
-/-- 第二項第一号: 商号。 -/
-@[provision "35_4/2/1"]
-def «指定申請書第一号_商号» (w : «第三十五条の四の指定の申請の事実»)
-    («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
-  .«商号» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請»
-
-instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «第三十五条の四の指定の申請») :
-    Decidable («指定申請書第一号_商号» w a) := by
-  unfold «指定申請書第一号_商号»; infer_instance
-
-/-- 第二項第二号: 本店その他の営業所の名称及び所在地。 -/
-@[provision "35_4/2/2"]
-def «指定申請書第二号_営業所の名称及び所在地» (w : «第三十五条の四の指定の申請の事実»)
-    («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
-  .«本店その他の営業所の名称及び所在地» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請»
-
-instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «第三十五条の四の指定の申請») :
-    Decidable («指定申請書第二号_営業所の名称及び所在地» w a) := by
-  unfold «指定申請書第二号_営業所の名称及び所在地»; infer_instance
-
-/-- 第二項第三号: 資本金の額及び役員の氏名。 -/
-@[provision "35_4/2/3"]
-def «指定申請書第三号_資本金の額及び役員の氏名» (w : «第三十五条の四の指定の申請の事実»)
-    («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
-  .«資本金の額及び役員の氏名» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請»
-
-instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «第三十五条の四の指定の申請») :
-    Decidable («指定申請書第三号_資本金の額及び役員の氏名» w a) := by
-  unfold «指定申請書第三号_資本金の額及び役員の氏名»; infer_instance
-
 /-- 第二項各号: 申請書に次の事項がすべて記載されている。 -/
-@[provision "35_4/2"]
+@[provision "35_4/2", term "次の事項を記載した" en "stating the following matters"]
 def «指定申請書の記載事項を満たす» (w : «第三十五条の四の指定の申請の事実»)
     («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
-  «指定申請書第一号_商号» w «指定の申請» ∧ «指定申請書第二号_営業所の名称及び所在地» w «指定の申請» ∧
-    «指定申請書第三号_資本金の額及び役員の氏名» w «指定の申請»
+  .«商号» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請» ∧
+    .«本店その他の営業所の名称及び所在地» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請» ∧
+    .«資本金の額及び役員の氏名» ∈ w.«第三十五条の四_申請書に記載した事項» «指定の申請»
 
 instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «第三十五条の四の指定の申請») :
     Decidable («指定申請書の記載事項を満たす» w a) := by
@@ -261,7 +234,7 @@ instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «�
 /-- 第二項: 指定を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければ
 ならない。期限の定めはなく、指定を受けようとする間継続する。その者が、指定の権限を行使する行政機関（第四十八条）
 に対して負う。 -/
-@[provision "35_4/2", term "指定の申請書の提出" context "受託事業" paraphrase "申請書を経済産業大臣に提出しなければならない" en "submission of the application for designation (trust business)"]
+@[provision "35_4/2", term "指定を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない" en "a person who seeks designation shall submit to the Minister of Economy, Trade and Industry an application stating the following matters"]
 def «指定申請書提出義務» (w : «第三十五条の四の指定の申請の事実») («申請者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «指定を受けようとする者» w «申請者» then
@@ -285,7 +258,7 @@ instance (w : «第三十五条の四の指定の申請の事実») (p : Ref «�
 /-! ## 第三十五条の四第三項・第四項 -/
 
 /-- 第三項: その他経済産業省令で定める書類（委任事項。施行規則が符号化されるまでは入力。）。 -/
-@[provision "35_4/3", term "経済産業省令で定める書類" context "受託事業の指定の申請書"
+@[provision "35_4/3", term "経済産業省令で定める書類"
     en "documents specified by Ordinance of METI (application for designation, trust business)"
     status "delegated"]
 def «指定申請書添付_経済産業省令で定める書類» (w : «第三十五条の四の指定の申請の事実»)
@@ -310,11 +283,11 @@ instance (w : «第十二条».«記録の事実») (r : Ref «第十二条».«
 /-- 第四項: 前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録
 （経済産業省令で定めるものに限る。）を添付することができる。その電磁的記録を添付したことで
 定款の添付に当たる。 -/
-@[provision "35_4/4"]
+@[provision "35_4/4", term "前項の場合において、定款が電磁的記録で作られているときは、書面に代えて電磁的記録（経済産業省令で定めるものに限る。）を添付することができる" en "in the case of the preceding paragraph, where the articles of incorporation are made in an electronic or magnetic record, an electronic or magnetic record (limited to one specified by Order of the Ministry of Economy, Trade and Industry) may be attached in lieu of a paper document"]
 def «定款に代えて電磁的記録を添付した» (w : «第三十五条の四の指定の申請の事実»)
     («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
   match w.«第三十五条の四_定款の添付» «指定の申請» with
-  | .«電磁的記録を添付した» r =>
+  | some (.«電磁的記録を添付した» r) =>
       «電磁的記録» w.«to記録の事実» (w.«第三十五条の四_定款の記録» «指定の申請») ∧
       «指定申請書添付_経済産業省令で定める電磁的記録» w.«to記録の事実» r
   | _ => False
@@ -325,10 +298,10 @@ instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «�
 
 /-- 第三項: 前項の申請書に、定款（書面。第四項により電磁的記録に代えることができる。）、業務方法書、
 事業計画書、前受業務保証金供託委託契約約款その他経済産業省令で定める書類が添付されている。 -/
-@[provision "35_4/3"]
+@[provision "35_4/3", term "定款、業務方法書、事業計画書、前受業務保証金供託委託契約約款その他経済産業省令で定める書類を添付" en "attaching the articles of incorporation, a statement of business methods, a business plan, the advance-receipt business security deposit entrustment contract terms and other documents specified by Order of the Ministry of Economy, Trade and Industry"]
 def «指定申請書の添付書類を満たす» (w : «第三十五条の四の指定の申請の事実»)
     («指定の申請» : Ref «第三十五条の四の指定の申請») : Prop :=
-  (w.«第三十五条の四_定款の添付» «指定の申請» = .«書面を添付した» ∨
+  (w.«第三十五条の四_定款の添付» «指定の申請» = some .«書面を添付した» ∨
       «定款に代えて電磁的記録を添付した» w «指定の申請») ∧
     .«業務方法書» ∈ w.«第三十五条の四_申請書に添付した書類» «指定の申請» ∧
     .«事業計画書» ∈ w.«第三十五条の四_申請書に添付した書類» «指定の申請» ∧
@@ -342,7 +315,7 @@ instance (w : «第三十五条の四の指定の申請の事実») (a : Ref «�
 /-- 第三項: 前項の申請書には、定款、業務方法書、事業計画書、前受業務保証金供託委託契約約款
 その他経済産業省令で定める書類を添付しなければならない。指定を受けようとする者が提出した申請ごとに、その者が
 指定の権限を行使する行政機関（第四十八条）に対して負う。期限の定めはなく、申請書の提出に伴い継続する。 -/
-@[provision "35_4/3", term "指定の申請書の添付書類" context "受託事業" paraphrase "その他経済産業省令で定める書類を添付しなければならない" en "documents attached to the application for designation (trust business)"]
+@[provision "35_4/3", term "前項の申請書には、定款、業務方法書、事業計画書、前受業務保証金供託委託契約約款その他経済産業省令で定める書類を添付しなければならない" en "the application under the preceding paragraph shall be accompanied by the articles of incorporation, a statement of business methods, a business plan, the advance-receipt business security deposit entrustment contract terms and other documents specified by Order of the Ministry of Economy, Trade and Industry"]
 def «指定申請書添付義務» (w : «第三十五条の四の指定の申請の事実») («申請者» : Ref «民法».«人»)
     («指定の申請» : Ref «第三十五条の四の指定の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «指定を受けようとする者» w «申請者» ∧ «指定の申請» ∈ w.«第三十五条の四_提出した指定の申請» «申請者» then

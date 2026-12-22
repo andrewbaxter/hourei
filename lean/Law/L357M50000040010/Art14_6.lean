@@ -28,10 +28,12 @@ import Law.L357M50000040010.Art14_3
   読み替えた文言で問うていた。
 * 第三号は読替えがなく、第十四条の三の `«第十四条の三第二項第三号の理由»`（当該銀行と債務者等の間の事実）を
   そのまま呼ぶ。
-* 令第十六条の二の三第五項において読み替えて準用する場合（銀行持株会社に係る信用供与等限度額）は、「当該銀行」を
-  当該銀行持株会社と読み、子会社等は法第五十二条の二十二第一項の `«銀行持株会社の子会社等の一覧»` による。
-  純合計額の減少の事実は銀行の場合と同じ事実を当該銀行持株会社について問い、速やかに解消されるかは
-  銀行持株会社に係る信用供与等限度額についての当該銀行持株会社の事実とする。
+* 令第十六条の二の三第五項において読み替えて準用する場合（銀行持株会社）は、本項の読替え（「当該銀行又はその
+  子会社等」「合算信用供与等限度額」）のまま、同じ定義を当該銀行持株会社について問う。令第十六条の二の三第五項は令第四条
+  第十二項を読み替えるが、本条第一項が準用する第十四条の三第二項の「当該銀行」等を読み替える規定はないので、
+  読替えを補わない。子会社等は、銀行でない者（銀行持株会社）については法第五十二条の二十二第一項の
+  `«銀行持株会社の子会社等の一覧»` による。
+  純合計額の減少と速やかに解消されるかは、銀行の場合と同じ事実を当該銀行持株会社について問う。
 * 令第四条の `«第十二項第五号の理由»`、令第十六条の二の三の `«第十六条の二の三第五項_第五号の理由»` は委任事項を
   入力で受け取つている。本条第一項の `«第十四条の六第一項_令第四条第十二項第五号の理由»`・
   `«第十四条の六第一項_令第十六条の二の三第五項の第五号の理由»` がその判断である（`defines` 属性）。
@@ -69,18 +71,34 @@ structure «第十四条の六の事実» extends «第十四条の三の事実�
   /-- 第一項（第十四条の三第二項第二号括弧書の読替え）: その者（当該銀行）について、増資等により合算信用供与等
   限度額を超えることとなる状態が速やかに解消されるか（判断を要する事項）。 -/
   «増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される» : Ref «民法».«人» → Bool
-  /-- 第一項（令第十六条の二の三第五項において読み替えて準用する場合の第十四条の三第二項第二号括弧書の読替え）:
-  その者（当該銀行持株会社）について、増資等により銀行持株会社に係る信用供与等限度額を超えることとなる状態が
-  速やかに解消されるか（判断を要する事項）。 -/
-  «増資等により銀行持株会社に係る信用供与等限度額を超えることとなる状態が速やかに解消される» :
-    Ref «民法».«人» → Bool
+attribute [provision "14_6/1", applies "14_3/2/2"
+    reading "当該銀行" "当該銀行又はその子会社等"
+    reading "自己資本の額" "自己資本の純合計額"
+    reading "信用供与等限度額" "合算信用供与等限度額",
+  term "資本金の減少により一時的に自己資本の純合計額が減少する"
+    en "the net total amount of equity capital is temporarily reduced by a reduction of stated capital"] «銀行法施行規則».«第十四条の六の事実».«資本金の減少により一時的に自己資本の純合計額が減少する»
+attribute [provision "14_6/1", applies "14_3/2/2"
+    reading "当該銀行" "当該銀行又はその子会社等"
+    reading "自己資本の額" "自己資本の純合計額"
+    reading "信用供与等限度額" "合算信用供与等限度額",
+  term "増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される"
+    en "the state of exceeding the aggregate credit limit is promptly resolved by a capital increase, etc." status "open"] «銀行法施行規則».«第十四条の六の事実».«増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される»
+
+/-- 第一項: 第十四条の三第二項の規定を、令第四条第十二項第五号（令第十六条の二の三第五項において読み替えて準用する
+場合を含む。）に規定する内閣府令で定める理由について、読み替えて準用する。 -/
+@[provision "14_6/1", term "第十四条の三第二項の規定は、令第四条第十二項第五号（令第十六条の二の三第五項において読み替えて準用する場合を含む。）に規定する内閣府令で定める理由について準用する。この場合において、第十四条の三第二項第一号及び第二号中「当該銀行」とあるのは「当該銀行又はその子会社等」と、同項第二号中「自己資本の額」とあるのは「自己資本の純合計額」と、「信用供与等限度額」とあるのは「合算信用供与等限度額」と読み替えるものとする"
+    en "Article 14-3(2) applies mutatis mutandis to the reasons specified by Cabinet Office Order under Article 4(12)(v) of the Order (including as applied mutatis mutandis with replacement of terms under Article 16-2-3(5) of the Order), with \"the bank\" in items 1 and 2 read as \"the bank or its subsidiary companies, etc.\", \"the amount of equity capital\" in item 2 as \"the net total amount of equity capital\", and \"credit limit\" as \"aggregate credit limit\"", entity]
+structure «第十四条の六第一項の準用» where
+  deriving Repr, DecidableEq
 
 /-! ## 第一項 令第四条第十二項第五号の理由 -/
 
 /-- 第一項（第十四条の三第二項第一号の読替え）: その者が預金保険法第六十一条第一項若しくは第百二十六条の二十九
 第一項の認定又は同法第六十二条第一項若しくは第百二十六条の三十のあつせんを受け、同法第五十九条第二項に規定する
 合併等又は同法第百二十六条の二十八第二項に規定する特定合併等を行う（第十四条の三の外部の定義による。）。 -/
-@[provision "14_6/1", applies "14_3/2/1" reading "当該銀行" "当該銀行又はその子会社等"]
+@[provision "14_6/1", applies "14_3/2/1" reading "当該銀行" "当該銀行又はその子会社等",
+  term "預金保険法第六十一条第一項若しくは第百二十六条の二十九第一項の認定又は同法第六十二条第一項若しくは第百二十六条の三十のあつせんを受け、同法第五十九条第二項に規定する合併等又は同法第百二十六条の二十八第二項に規定する特定合併等を行う"
+    en "receives a certification under Article 61(1) or 126-29(1) of the Deposit Insurance Act or a mediation under Article 62(1) or 126-30 of that Act and carries out a merger, etc. or a specified merger, etc."]
 def «第十四条の六_認定等を受け合併等を行う» (w : «第十四条の三の事実») («者» : Ref «民法».«人») : Prop :=
   («預金保険法第六十一条第一項の認定を受けている» w «者» ∨
     «預金保険法第百二十六条の二十九第一項の認定を受けている» w «者» ∨
@@ -93,18 +111,25 @@ instance (w : «第十四条の三の事実») (p : Ref «民法».«人») :
     Decidable («第十四条の六_認定等を受け合併等を行う» w p) := by
   unfold «第十四条の六_認定等を受け合併等を行う»; infer_instance
 
-/-- 第一項: 当該銀行又はその子会社等（法第十三条第二項。当該銀行自身とその子会社等の一覧）。 -/
-@[provision "14_6/1"]
+/-- 第一項: 当該銀行又はその子会社等（当該銀行自身とその子会社等の一覧。銀行については法第十三条第二項の子会社等、
+令第十六条の二の三第五項において読み替えて準用する場合の銀行持株会社については法第五十二条の二十二第一項の
+子会社等。同じ文言なので一の定義とする。）。 -/
+@[provision "14_6/1", term "当該銀行又はその子会社等" en "the bank (or bank holding company) or its subsidiary companies, etc."]
 def «第十四条の六_当該銀行又はその子会社等» (w : «第十四条の六の事実») («当該銀行» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
-  «当該銀行» :: «銀行法».«第十三条の子会社等の一覧» w.«to第十三条の事実» «当該銀行»
+  «当該銀行» ::
+    (if «銀行法».«銀行» w.«to銀行の事実» «当該銀行» then
+      «銀行法».«第十三条の子会社等の一覧» w.«to第十三条の事実» «当該銀行»
+    else «銀行法».«銀行持株会社の子会社等の一覧» w.«to第五十二条の二十二の事実» «当該銀行»)
 
 /-- 第一項（第十四条の三第二項第一号の読替え）: 当該銀行又はその子会社等が預金保険法第六十一条第一項若しくは
 第百二十六条の二十九第一項の認定又は同法第六十二条第一項若しくは第百二十六条の三十のあつせんを受け、同法第五十九条
 第二項に規定する合併等又は同法第百二十六条の二十八第二項に規定する特定合併等を行うこと。 -/
-@[provision "14_6/1", applies "14_3/2/1" reading "当該銀行" "当該銀行又はその子会社等"]
+@[provision "14_6/1", applies "14_3/2/1" reading "当該銀行" "当該銀行又はその子会社等",
+  term "当該銀行又はその子会社等が預金保険法第六十一条第一項若しくは第百二十六条の二十九第一項の認定又は同法第六十二条第一項若しくは第百二十六条の三十のあつせんを受け、同法第五十九条第二項に規定する合併等又は同法第百二十六条の二十八第二項に規定する特定合併等を行うこと"
+    en "the bank or its subsidiary company, etc. receives a certification or mediation under the Deposit Insurance Act and carries out a merger, etc. or a specified merger, etc."]
 def «第十四条の六第一項_第一号の理由» (w : «第十四条の六の事実») («当該銀行» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧
+  («銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∨ «銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行») ∧
   ∃ e ∈ «第十四条の六_当該銀行又はその子会社等» w «当該銀行»,
     «第十四条の六_認定等を受け合併等を行う» w.«to第十四条の三の事実» e
 
@@ -117,8 +142,8 @@ instance (w : «第十四条の六の事実») (b : Ref «民法».«人») : De
     reading "当該銀行" "当該銀行又はその子会社等"
     reading "自己資本の額" "自己資本の純合計額"
     reading "信用供与等限度額" "合算信用供与等限度額",
-  term "資本金の減少により一時的に自己資本の純合計額が減少する" context "合算信用供与等限度額"
-    en "the net total of equity capital is temporarily reduced by a reduction of stated capital"]
+  term "当該銀行又はその子会社等の資本金の減少により一時的に自己資本の純合計額が減少する"
+    en "the net total amount of equity capital is temporarily reduced by a reduction of the stated capital of the bank or its subsidiary company, etc."]
 def «第十四条の六_資本金の減少により一時的に自己資本の純合計額が減少する» (w : «第十四条の六の事実»)
     («当該銀行» : Ref «民法».«人») : Prop :=
   ∃ e ∈ «第十四条の六_当該銀行又はその子会社等» w «当該銀行»,
@@ -135,7 +160,7 @@ instance (w : «第十四条の六の事実») (b : Ref «民法».«人») :
     reading "自己資本の額" "自己資本の純合計額"
     reading "信用供与等限度額" "合算信用供与等限度額",
   term "増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される"
-    en "the excess over the aggregate credit limit is promptly resolved by a capital increase, etc." status "open"]
+    en "the state of exceeding the aggregate credit limit is promptly resolved by a capital increase, etc." status "open"]
 def «第十四条の六_合算信用供与等限度額を超える状態が速やかに解消される» (w : «第十四条の六の事実»)
     («当該銀行» : Ref «民法».«人») : Prop :=
   w.«増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される» «当該銀行» = true
@@ -150,9 +175,11 @@ instance (w : «第十四条の六の事実») (b : Ref «民法».«人») :
 @[provision "14_6/1", applies "14_3/2/2"
     reading "当該銀行" "当該銀行又はその子会社等"
     reading "自己資本の額" "自己資本の純合計額"
-    reading "信用供与等限度額" "合算信用供与等限度額"]
+    reading "信用供与等限度額" "合算信用供与等限度額",
+  term "当該銀行又はその子会社等の資本金の減少により一時的に自己資本の純合計額が減少すること（増資等により合算信用供与等限度額を超えることとなる状態が速やかに解消される場合に限る"
+    en "the net total amount of equity capital is temporarily reduced by a reduction of the stated capital of the bank or its subsidiary company, etc. (limited to cases where the state of exceeding the aggregate credit limit is promptly resolved by a capital increase, etc.)"]
 def «第十四条の六第一項_第二号の理由» (w : «第十四条の六の事実») («当該銀行» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧
+  («銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∨ «銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行») ∧
   «第十四条の六_資本金の減少により一時的に自己資本の純合計額が減少する» w «当該銀行» ∧
   «第十四条の六_合算信用供与等限度額を超える状態が速やかに解消される» w «当該銀行»
 
@@ -161,7 +188,8 @@ instance (w : «第十四条の六の事実») (b : Ref «民法».«人») : De
 
 /-- 第一項（第十四条の三第二項第三号の準用）: その他金融庁長官が適当と認めるやむを得ない理由があること（当該銀行の
 その債務者等に対する信用の供与等について）。 -/
-@[provision "14_6/1", applies "14_3/2/3"]
+@[provision "14_6/1", applies "14_3/2/3", term "その他金融庁長官が適当と認めるやむを得ない理由があること" actor "金融庁長官"
+    en "there is another unavoidable reason the Commissioner of the Financial Services Agency finds appropriate"]
 def «第十四条の六第一項_第三号の理由» (w : «第十四条の六の事実») («当該銀行» «債務者等» : Ref «民法».«人») :
     Prop :=
   «第十四条の三第二項第三号の理由» w.«to第十四条の三の事実» «当該銀行» «債務者等»
@@ -173,12 +201,13 @@ instance (w : «第十四条の六の事実») (b d : Ref «民法».«人») :
 /-- 第一項: 第十四条の三第二項の規定は、令第四条第十二項第五号に規定する内閣府令で定める理由について準用する。
 当該銀行の債務者等に対する信用の供与等について、読み替えた第十四条の三第二項各号のいずれかの理由がある。 -/
 @[provision "14_6/1", applies "14_3/2",
-  term "内閣府令で定める理由" context "令第四条第十二項第五号"
-    en "reason specified under Article 4(12)(v) of the Order",
+  term "令第四条第十二項第五号（令第十六条の二の三第五項において読み替えて準用する場合を含む。）に規定する内閣府令で定める理由"
+    en "the reasons specified by Cabinet Office Order under Article 4(12)(v) of the Order (including as applied under Article 16-2-3(5) of the Order)",
   defines «銀行法施行令».«第十二項第五号の理由»]
 def «第十四条の六第一項_令第四条第十二項第五号の理由» (w : «第十四条の六の事実»)
     («当該銀行» «債務者等» : Ref «民法».«人») : Prop :=
-  «第十四条の六第一項_第一号の理由» w «当該銀行» ∨ «第十四条の六第一項_第二号の理由» w «当該銀行» ∨
+  («銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧
+    («第十四条の六第一項_第一号の理由» w «当該銀行» ∨ «第十四条の六第一項_第二号の理由» w «当該銀行»)) ∨
   «第十四条の六第一項_第三号の理由» w «当該銀行» «債務者等»
 
 instance (w : «第十四条の六の事実») (b d : Ref «民法».«人») :
@@ -187,75 +216,18 @@ instance (w : «第十四条の六の事実») (b d : Ref «民法».«人») :
 
 /-! ### 令第十六条の二の三第五項において読み替えて準用する場合（銀行持株会社） -/
 
-/-- 第一項（令第十六条の二の三第五項）: 当該銀行持株会社又はその子会社等（法第五十二条の二十二第一項。当該銀行
-持株会社自身とその子会社等の一覧）。 -/
-@[provision "14_6/1"]
-def «第十四条の六_当該銀行持株会社又はその子会社等» (w : «第十四条の六の事実»)
-    («当該銀行持株会社» : Ref «民法».«人») : List (Ref «民法».«人») :=
-  «当該銀行持株会社» ::
-    «銀行法».«銀行持株会社の子会社等の一覧» w.«to第五十二条の二十二の事実» «当該銀行持株会社»
-
-/-- 第一項（令第十六条の二の三第五項において読み替えて準用する令第四条第十二項第五号について、第十四条の三第二項
-第一号の読替え）: 当該銀行持株会社又はその子会社等が預金保険法の認定若しくはあつせんを受け、合併等又は特定合併等を
-行うこと。 -/
-@[provision "14_6/1", applies "14_3/2/1" reading "当該銀行" "当該銀行持株会社又はその子会社等"]
-def «第十四条の六第一項_銀行持株会社の第一号の理由» (w : «第十四条の六の事実»)
-    («当該銀行持株会社» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
-  ∃ e ∈ «第十四条の六_当該銀行持株会社又はその子会社等» w «当該銀行持株会社»,
-    «第十四条の六_認定等を受け合併等を行う» w.«to第十四条の三の事実» e
-
-instance (w : «第十四条の六の事実») (h : Ref «民法».«人») :
-    Decidable («第十四条の六第一項_銀行持株会社の第一号の理由» w h) := by
-  unfold «第十四条の六第一項_銀行持株会社の第一号の理由»; infer_instance
-
-/-- 第一項（同上、第十四条の三第二項第二号括弧書の読替え）: 増資等により銀行持株会社に係る信用供与等限度額を
-超えることとなる状態が速やかに解消される（判断を要する事項）。 -/
-@[provision "14_6/1", applies "14_3/2/2"
-    reading "当該銀行" "当該銀行持株会社又はその子会社等"
-    reading "自己資本の額" "自己資本の純合計額"
-    reading "信用供与等限度額" "銀行持株会社に係る信用供与等限度額",
-  term "増資等により銀行持株会社に係る信用供与等限度額を超えることとなる状態が速やかに解消される"
-    en "the excess over the bank holding company's credit limit is promptly resolved by a capital increase, etc."
-    status "open"]
-def «第十四条の六_銀行持株会社に係る限度額を超える状態が速やかに解消される» (w : «第十四条の六の事実»)
-    («当該銀行持株会社» : Ref «民法».«人») : Prop :=
-  w.«増資等により銀行持株会社に係る信用供与等限度額を超えることとなる状態が速やかに解消される»
-    «当該銀行持株会社» = true
-
-instance (w : «第十四条の六の事実») (h : Ref «民法».«人») :
-    Decidable («第十四条の六_銀行持株会社に係る限度額を超える状態が速やかに解消される» w h) := by
-  unfold «第十四条の六_銀行持株会社に係る限度額を超える状態が速やかに解消される»; infer_instance
-
-/-- 第一項（同上、第十四条の三第二項第二号の読替え）: 当該銀行持株会社又はその子会社等の資本金の減少により一時的に
-自己資本の純合計額が減少すること（増資等により銀行持株会社に係る信用供与等限度額を超えることとなる状態が速やかに
-解消される場合に限る。）。 -/
-@[provision "14_6/1", applies "14_3/2/2"
-    reading "当該銀行" "当該銀行持株会社又はその子会社等"
-    reading "自己資本の額" "自己資本の純合計額"
-    reading "信用供与等限度額" "銀行持株会社に係る信用供与等限度額"]
-def «第十四条の六第一項_銀行持株会社の第二号の理由» (w : «第十四条の六の事実»)
-    («当該銀行持株会社» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
-  (∃ e ∈ «第十四条の六_当該銀行持株会社又はその子会社等» w «当該銀行持株会社»,
-    w.«資本金の減少により一時的に自己資本の純合計額が減少する» «当該銀行持株会社» e = true) ∧
-  «第十四条の六_銀行持株会社に係る限度額を超える状態が速やかに解消される» w «当該銀行持株会社»
-
-instance (w : «第十四条の六の事実») (h : Ref «民法».«人») :
-    Decidable («第十四条の六第一項_銀行持株会社の第二号の理由» w h) := by
-  unfold «第十四条の六第一項_銀行持株会社の第二号の理由»; infer_instance
-
 /-- 第一項: 令第十六条の二の三第五項において読み替えて準用する令第四条第十二項第五号に規定する内閣府令で定める
-理由（読み替えた第十四条の三第二項各号のいずれか。当該銀行持株会社の債務者等に対する信用の供与等について。第三号は
-読替えがなく、第十四条の三の定義を当該銀行持株会社について呼ぶ。）。 -/
+理由（読み替えた第十四条の三第二項各号のいずれか。当該銀行持株会社の債務者等に対する信用の供与等について。第一号・
+第二号は銀行の場合と同じ定義を当該銀行持株会社について呼び、第三号は読替えがなく、第十四条の三の定義を呼ぶ。）。 -/
 @[provision "14_6/1", applies "14_3/2",
-  term "内閣府令で定める理由" context "令第十六条の二の三第五項"
-    en "reason specified under Article 4(12)(v) of the Order as applied by Article 16-2-3(5)",
+  term "令第十六条の二の三第五項において読み替えて準用する場合"
+    en "the case where it is applied mutatis mutandis with replacement of terms under Article 16-2-3(5) of the Order",
   defines «銀行法施行令».«第十六条の二の三第五項_第五号の理由»]
 def «第十四条の六第一項_令第十六条の二の三第五項の第五号の理由» (w : «第十四条の六の事実»)
     («当該銀行持株会社» «債務者等» : Ref «民法».«人») : Prop :=
-  «第十四条の六第一項_銀行持株会社の第一号の理由» w «当該銀行持株会社» ∨
-  «第十四条の六第一項_銀行持株会社の第二号の理由» w «当該銀行持株会社» ∨
+  («銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
+    («第十四条の六第一項_第一号の理由» w «当該銀行持株会社» ∨
+      «第十四条の六第一項_第二号の理由» w «当該銀行持株会社»)) ∨
   «第十四条の三第二項第三号の理由» w.«to第十四条の三の事実» «当該銀行持株会社» «債務者等»
 
 instance (w : «第十四条の六の事実») (h d : Ref «民法».«人») :
@@ -267,9 +239,8 @@ instance (w : «第十四条の六の事実») (h d : Ref «民法».«人») :
 /-- 第二項: 内閣総理大臣が、銀行及び子会社等の同一人に対する信用の供与等の合計額が合算信用供与等限度額を超える
 ことを承認する権限（法第十三条第二項後段において準用する同条第一項ただし書。第五十九条により、権限を行う行政機関
 が承認する。）。 -/
-@[provision "14_6/2", term "承認" context "合算信用供与等限度額を超えること"
-    paraphrase "法第十三条第二項後段において準用する同条第一項ただし書の規定による"
-    en "authority to approve the aggregate credit exceeding the aggregate credit limit"]
+@[provision "14_6/2", term "合算信用供与等限度額を超えることの承認"
+    en "approval of exceeding the aggregate credit limit"]
 def «第十三条第二項後段において準用する同条第一項ただし書の承認の権限» : Ref «銀行法».«権限» :=
   named% "銀行法第十三条第二項後段において準用する同条第一項ただし書の承認"
 
@@ -290,12 +261,13 @@ structure «第十四条の六第二項の事実» extends «第十四条の三�
   «合算信用供与等限度額超過の承認申請について金融庁長官が必要と認める事項がある» :
     («銀行» : Ref «民法».«人») → («同一人» : Ref «民法».«人») → Bool
 attribute [provision "14_6/2", term "合算信用供与等限度額を超えることの承認を受けようとする" en "seeks approval for the total credit extension to exceed the aggregate credit limit"] «銀行法施行規則».«第十四条の六第二項の事実».«合算信用供与等限度額を超えることの承認を受けようとする»
-attribute [provision "14_6/2", term "承認申請書" context "合算信用供与等限度額" paraphrase "承認申請書に第十四条の三第三項各号に掲げる書面を添付して" en "application for approval (aggregate credit limit) submitted"] «銀行法施行規則».«第十四条の六第二項の事実».«合算信用供与等限度額超過の承認申請書»
+attribute [provision "14_6/2", term "承認申請書" en "application for approval (aggregate credit limit) submitted"] «銀行法施行規則».«第十四条の六第二項の事実».«合算信用供与等限度額超過の承認申請書»
+attribute [provision "14_6/2", applies "14_3/3/3", term "金融庁長官が必要と認める事項" actor "金融庁長官" en "matters the Commissioner of the Financial Services Agency finds necessary (aggregate credit limit)" status "open"] «銀行法施行規則».«第十四条の六第二項の事実».«合算信用供与等限度額超過の承認申請について金融庁長官が必要と認める事項がある»
 
 /-- 第二項: 銀行が、法第十三条第二項後段において準用する同条第一項ただし書の規定による当該銀行及び当該子会社等又は
 当該子会社等の同一人に対する信用の供与等の合計額が同条第二項前段に規定する合算信用供与等限度額を超えることの承認を
 受けようとする。 -/
-@[provision "14_6/2"]
+@[provision "14_6/2", term "銀行は、法第十三条第二項後段において準用する同条第一項ただし書の規定による当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の合計額が同条第二項前段に規定する合算信用供与等限度額を超えることの承認を受けようとする" en "a bank seeks approval under the proviso to Article 13(1) as applied by the second sentence of Article 13(2) of the Act for the total credit extension, etc. by the bank and its subsidiary companies, etc. or by its subsidiary companies, etc. to the same person to exceed the aggregate credit limit"]
 def «第十四条の六第二項の申請者» (w : «第十四条の六第二項の事実») («銀行» «同一人» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
   w.«合算信用供与等限度額を超えることの承認を受けようとする» «銀行» «同一人» = true
@@ -306,8 +278,8 @@ instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«
 
 /-- 第二項（第十四条の三第三項第三号）: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
 @[provision "14_6/2", applies "14_3/3/3",
-  term "金融庁長官が必要と認める事項" context "合算信用供与等限度額" actor "金融庁長官"
-    en "matters the Commissioner finds necessary (aggregate credit limit)" status "open"]
+  term "金融庁長官が必要と認める事項" actor "金融庁長官"
+    en "matters the Commissioner of the Financial Services Agency finds necessary (aggregate credit limit)" status "open"]
 def «第十四条の六第二項_金融庁長官が必要と認める事項がある» (w : «第十四条の六第二項の事実»)
     («銀行» «同一人» : Ref «民法».«人») : Prop :=
   w.«合算信用供与等限度額超過の承認申請について金融庁長官が必要と認める事項がある» «銀行» «同一人» = true
@@ -318,11 +290,13 @@ instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«
 
 /-- 第二項: 承認申請書に第十四条の三第三項各号に掲げる書面（理由書、資金計画を記載した書面、金融庁長官が必要と
 認める事項があるときはそれを記載した書面）をすべて添付した。 -/
-@[provision "14_6/2", applies "14_3/3"]
+@[provision "14_6/2", applies "14_3/3", term "承認申請書に第十四条の三第三項各号に掲げる書面を添付" en "attaches the documents listed in the items of Article 14-3(3) to the application for approval"]
 def «第十四条の六第二項の書面をすべて添付した» (w : «第十四条の六第二項の事実») («銀行» «同一人» : Ref «民法».«人»)
     («承認申請書» : Ref «第十四条の三第三項の承認申請書») : Prop :=
-  «第十四条の三第三項各号の書面が含まれる» (w.«信用供与等限度額超過の承認申請書に添付した書面» «承認申請書»)
-    (decide («第十四条の六第二項_金融庁長官が必要と認める事項がある» w «銀行» «同一人»))
+  .«理由書» ∈ w.«信用供与等限度額超過の承認申請書に添付した書面» «承認申請書» ∧
+  .«信用の供与等を受ける者の資金計画を記載した書面» ∈ w.«信用供与等限度額超過の承認申請書に添付した書面» «承認申請書» ∧
+  («第十四条の六第二項_金融庁長官が必要と認める事項がある» w «銀行» «同一人» →
+    .«金融庁長官が必要と認める事項を記載した書面» ∈ w.«信用供与等限度額超過の承認申請書に添付した書面» «承認申請書»)
 
 instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«人») (a : Ref «第十四条の三第三項の承認申請書») :
     Decidable («第十四条の六第二項の書面をすべて添付した» w b s a) := by
@@ -331,7 +305,7 @@ instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«
 /-- 第二項: 銀行は、合算信用供与等限度額を超えることの承認を受けようとするときは、承認申請書に第十四条の三第三項
 各号に掲げる書面を添付して金融庁長官等に提出しなければならない。期限の定めはない。銀行が、その承認の権限を行う
 行政機関（法第五十九条）に対して負う。 -/
-@[provision "14_6/2", term "承認申請書に第十四条の三第三項各号に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for approval to exceed the aggregate credit limit"]
+@[provision "14_6/2", term "銀行は、法第十三条第二項後段において準用する同条第一項ただし書の規定による当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の合計額が同条第二項前段に規定する合算信用供与等限度額を超えることの承認を受けようとするときは、承認申請書に第十四条の三第三項各号に掲げる書面を添付して金融庁長官等に提出しなければならない" en "a bank seeking approval for the total credit extension, etc. to the same person to exceed the aggregate credit limit must submit an application for approval with the documents listed in the items of Article 14-3(3) attached to the Commissioner of the Financial Services Agency, etc."]
 def «第十四条の六第二項の提出義務» (w : «第十四条の六第二項の事実») («銀行» «同一人» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十四条の六第二項の申請者» w «銀行» «同一人» then
@@ -354,18 +328,5 @@ def «第十四条の六第二項の提出義務を満たす» (w : «第十四�
 instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«人») :
     Decidable («第十四条の六第二項の提出義務を満たす» w b s) := by
   unfold «第十四条の六第二項の提出義務を満たす»; infer_instance
-
-/-- 第二項: 承認の申請に係る法第十三条第二項後段において準用する同条第一項ただし書（その銀行とその同一人の、準用
-する第一項ただし書の事情について判断する。）。 -/
-@[provision "14_6/2"]
-def «第十四条の六第二項の申請に係る準用する第一項ただし書» (w : «第十四条の六第二項の事実»)
-    («銀行» «同一人» : Ref «民法».«人») : Prop :=
-  «第十四条の六第二項の申請者» w «銀行» «同一人» ∧
-  «銀行法».«第十三条第二項において準用する第一項ただし書»
-    (w.«第二項後段において準用する第一項ただし書の事情» «銀行» «同一人»)
-
-instance (w : «第十四条の六第二項の事実») (b s : Ref «民法».«人») :
-    Decidable («第十四条の六第二項の申請に係る準用する第一項ただし書» w b s) := by
-  unfold «第十四条の六第二項の申請に係る準用する第一項ただし書»; infer_instance
 
 end «銀行法施行規則»

@@ -44,8 +44,7 @@ structure «第三十四条の二の四十三の事実» extends «第五十二�
 /-! ## 第一項 -/
 
 /-- 第一項: 不当に（判断を要する事項）。 -/
-@[provision "34_2_43/1", term "不当に" context "外国銀行代理銀行の取引を条件とする貸付け等の代理又は媒介"
-    en "unjustly (agency for loans conditioned on transactions by a foreign bank agency bank)" status "open"]
+@[provision "34_2_43/1", term "不当に" en "unjustly" status "open"]
 def «第三十四条の二の四十三_不当に» (w : «第三十四条の二の四十三の事実») (x : Ref «第五十二条の四十五の行為») : Prop :=
   w.«第三十四条の五十一_取引を行うことを条件とすることが不当である» x = true
 
@@ -54,7 +53,7 @@ instance (w : «第三十四条の二の四十三の事実») (x : Ref «第五�
   unfold «第三十四条の二の四十三_不当に»; infer_instance
 
 /-- 第一項: 行為をした者が、その行為が係る代理又は媒介が行われる外国銀行代理業務について外国銀行代理銀行である。 -/
-@[provision "34_2_43/1"]
+@[provision "34_2_43/1", term "外国銀行代理銀行" en "the foreign bank agency bank (as the person doing the act)"]
 def «第三十四条の二の四十三_行為をした者が外国銀行代理銀行である» (w : «第三十四条の二の四十三の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   ∃ u ∈ (w.«第五十二条の二の十_行為に係る外国銀行代理業務» (w.«第五十二条の四十五_行為が係る代理又は媒介» x)).toList,
@@ -66,7 +65,8 @@ instance (w : «第三十四条の二の四十三の事実») (x : Ref «第五�
 
 /-- 第一項: 外国銀行代理銀行が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結
 の代理又は媒介をする行為である。 -/
-@[provision "34_2_43/1"]
+@[provision "34_2_43/1", term "外国銀行代理銀行が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為"
+    en "an act by a foreign bank agency bank of acting as agent or intermediary for a contract of loan of funds or discounting of bills on the condition, unjustly imposed, that a transaction be carried out"]
 def «第三十四条の二の四十三_不当に取引を条件とする貸付け等の代理又は媒介» (w : «第三十四条の二の四十三の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   «第三十四条の二の四十三_行為をした者が外国銀行代理銀行である» w x ∧
@@ -81,7 +81,8 @@ instance (w : «第三十四条の二の四十三の事実») (x : Ref «第五�
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の四十五第三号に規定する顧客の保護に欠けるおそれが
 ないものとして内閣府令で定めるものは、外国銀行代理銀行が不当に取引を行うことを条件として、資金の貸付け又は手形
 の割引を内容とする契約の締結の代理又は媒介をする行為ではないものとする。 -/
-@[provision "34_2_43/1", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" context "第三十四条の二の四十三" en "acts posing no risk of insufficient customer protection", defines «銀行法».«第五十二条の二の十_第五十二条の四十五第三号の除外»]
+@[provision "34_2_43/1", term "法第五十二条の二の十において準用する法第五十二条の四十五第三号に規定する顧客の保護に欠けるおそれがないものとして内閣府令で定めるものは、外国銀行代理銀行が不当に取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為ではないものとする"
+    en "the acts specified by Cabinet Office Order as posing no risk of insufficient customer protection under Article 52-45(iii) of the Act as applied under Article 52-2-10 are those that are not acts by a foreign bank agency bank of acting as agent or intermediary for a loan or bill-discounting contract on the unjust condition of a transaction", defines «銀行法».«第五十二条の二の十_第五十二条の四十五第三号の除外»]
 def «第三十四条の二の四十三_顧客の保護に欠けるおそれのないもの» (w : «第三十四条の二の四十三の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   ¬ «第三十四条の二の四十三_不当に取引を条件とする貸付け等の代理又は媒介» w x

@@ -52,6 +52,7 @@ import Law.L336AC0000000159.Art21
 
 open Horei
 
+
 namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
@@ -61,14 +62,14 @@ namespace «第二十二条»
 /-! ## 事実 -/
 
 /-- 第二十一条第一項の権利の一の実行。 -/
-@[provision "22/1", entity]
+@[provision "22/1", term "その権利を実行" en "exercise of the right", entity]
 structure «第二十二条の権利の実行» where
   deriving Repr, DecidableEq
 
 /-- 第二十二条の判断に必要な、権利の実行とその後の供託・前受金保全措置・届出に関する事実（実行ごと、実行と
 供託又は契約の間）。第二十一条（権利、契約、供託）と第十八条の五（基準日において講じている措置。第十八条の三の
 事実を含む。）の事実を拡張する。 -/
-@[provision "22/1", situation]
+@[provision "22", situation]
 structure «第二十二条の事実» extends «第二十一条».«第二十一条の事実», «第十八条の五».«第十八条の五の事実» where
   /-- その権利を実行した者。 -/
   «第二十二条_権利を実行した者» : Ref «第二十二条の権利の実行» → Ref «民法».«人»
@@ -112,29 +113,34 @@ structure «第二十二条の事実» extends «第二十一条».«第二十�
   «第二十二条_新たな措置の届出に契約書の写しを添附した» :
     («権利の実行» : Ref «第二十二条の権利の実行») →
       («契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») → Bool
+attribute [provision "22/1", term "前条第一項の権利を有する者" en "person who has the right under paragraph (1) of the preceding Article (who exercised it)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_権利を実行した者»
+attribute [provision "22/1", term "前条第一項の権利" en "the right under paragraph (1) of the preceding Article (the contract from which its claim arose)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行した債権に係る契約»
+attribute [provision "22/1", term "その権利" en "that right (the claim exercised)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行した債権»
+attribute [provision "22/2", term "その権利" en "that right (the security deposit from which payment was received)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行した保証金»
 attribute [provision "22/2", term "権利を実行した日" en "date on which the right was exercised"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_権利を実行した日»
-attribute [provision "22/1", term "事実を知つた日" actor "許可割賦販売業者" en "date on which the operator learned of the shortfall"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足の事実を知つた日»
-attribute [provision "22/1", term "権利の実行後の営業保証金の供託物" paraphrase "営業保証金が第十七条第一項に規定する額に不足することとなつた" en "property remaining in the business security deposit after the exercise of the right"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行後の営業保証金の供託物»
-attribute [provision "22/1", term "遅滞なく不足額を供託した" actor "許可割賦販売業者" paraphrase "遅滞なく、その不足額を供託" en "has deposited the shortfall without delay"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託が遅滞なくされた»
-attribute [provision "16/2", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date on which the deposit of the shortfall was notified to the Minister"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託の届出の日»
-attribute [provision "16/2", term "供託物受入れの記載のある供託書の写しを添附した" paraphrase "供託物受入れの記載のある供託書の写しを添附して" en "has attached to the notification a copy of the deposit certificate stating receipt of the deposit"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託の届出に供託書の写しを添附した»
+attribute [provision "22/1", term "その事実を知つた日" actor "許可割賦販売業者" en "date on which the operator learned of the shortfall"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足の事実を知つた日»
+attribute [provision "22/1", term "営業保証金" en "business security deposit (property remaining after the exercise of the right)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行後の営業保証金の供託物»
+attribute [provision "22/1", term "供託" en "deposit (of the shortfall)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託»
+attribute [provision "22/1", term "遅滞なく" actor "許可割賦販売業者" en "without delay (the shortfall was deposited without delay)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託が遅滞なくされた»
+attribute [provision "22/3", applies "16/2", term "その旨を経済産業大臣に届け出" en "notified the Minister of Economy, Trade and Industry to that effect (date, deposit of the shortfall)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託の届出の日»
+attribute [provision "22/3", applies "16/2", term "供託物受入れの記載のある供託書の写しを添附し" en "attached a copy of the deposit certificate stating the receipt of the deposited property (deposit of the shortfall)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_不足額の供託の届出に供託書の写しを添附した»
 attribute [provision "22/2", term "当該前受金保全措置により前払式割賦販売の契約によつて生じた債務の弁済に充てることができる額" en "amount available under the advance payment security measures to pay debts arising from prepaid installment sale contracts after the exercise of the right"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_実行後に措置により充てることができる額»
-attribute [provision "22/2", term "新たに講じた前受金保全措置" paraphrase "新たに前受金保全措置を講じ" en "advance payment security measure newly taken for the shortfall"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たに講じた前受金保全措置»
-attribute [provision "22/2", term "その旨を届け出た日" paraphrase "その旨を経済産業大臣に届け出" en "date on which the new measure was notified to the Minister"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出の日»
-attribute [provision "22/2", term "書面で届け出た" paraphrase "書面で、その旨を経済産業大臣に届け出" en "has made the notification in writing"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出を書面でした»
-attribute [provision "22/2", term "遅滞なく新たに前受金保全措置を講じて届け出た" paraphrase "遅滞なく、その不足額について新たに前受金保全措置を講じ" en "has taken the new measure and notified it without delay"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出が遅滞なくされた»
+attribute [provision "22/2", term "新たに前受金保全措置を講じ" en "newly took a measure to secure advance payments (the measures taken)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たに講じた前受金保全措置»
+attribute [provision "22/2", term "その旨を経済産業大臣に届け出" en "notified the Minister of Economy, Trade and Industry to that effect (date, new measure)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出の日»
+attribute [provision "22/2", term "書面で" en "in writing (the notification was made in writing)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出を書面でした»
+attribute [provision "22/2", term "遅滞なく" actor "許可割賦販売業者" en "without delay (the new measure was taken and notified without delay)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出が遅滞なくされた»
+attribute [provision "22/3", applies "18_4/2", term "供託物受入れの記載のある供託書の写しを" en "has attached a copy of the deposit certificate stating the receipt of the deposited property (new measure)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出に供託書の写しを添附した»
+attribute [provision "22/3", applies "18_4/2", term "当該契約書の写しを" en "has attached a copy of the contract (new measure)"] «割賦販売法».«第二十二条».«第二十二条の事実».«第二十二条_新たな措置の届出に契約書の写しを添附した»
 
 /-- 第二項: 新たな前受金保全措置の届出を受ける経済産業大臣の権限。 -/
-@[provision "22/2", term "届出を受理する権限" context "前受金保全措置の不足額についての新たな措置"
-    paraphrase "書面で、その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of new measures for the shortfall of advance payment security"]
+@[provision "22/2", term "経済産業大臣"
+    en "the Minister of Economy, Trade and Industry (authority to receive the notification of new measures for the shortfall of advance payment security"]
 def «第二十二条第二項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第二十二条第二項の届出の受理"
 
 /-- 第三項（第十六条第二項の準用）: 不足額の供託の届出を受ける経済産業大臣の権限。 -/
-@[provision "22/3", term "届出を受理する権限" context "営業保証金の不足額の供託"
-    paraphrase "第十六条第二項及び第十七条第二項の規定は第一項の規定により供託する場合に"
-    en "authority to receive the notification of the deposit of the shortfall of the business security deposit"]
+@[provision "22/3", applies "16/2", term "経済産業大臣"
+    en "the Minister of Economy, Trade and Industry (authority to receive the notification of the deposit of the shortfall of the business security deposit"]
 def «第二十二条第三項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第二十二条第三項において準用する第十六条第二項の届出の受理"
 
@@ -142,7 +148,7 @@ def «第二十二条第三項の届出の受理の権限» : Ref «第四十八
 
 /-- 第一項・第二項: 前条第一項の権利を有する者がその権利を実行した（実行した者、契約、債権、保証金について、
 許可割賦販売業者に対する同項の権利を有する。）。 -/
-@[provision "22/1"]
+@[provision "22/1", term "前条第一項の権利を有する者がその権利を実行した" en "a person having the right under paragraph (1) of the preceding Article exercised it"]
 def «権利を有する者が実行した» (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   «第二十一条».«第一項_権利を有する» w.«to第二十一条の事実» (w.«第二十二条_権利を実行した者» «権利の実行»)
@@ -153,31 +159,10 @@ instance (w : «第二十二条の事実») (p : Ref «民法».«人») (r : Re
     Decidable («権利を有する者が実行した» w p r) := by
   unfold «権利を有する者が実行した»; infer_instance
 
-/-- 権利の実行が営業保証金についてのものである。 -/
-@[provision "22/1"]
-def «営業保証金についての実行» (w : «第二十二条の事実») («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
-  match w.«第二十二条_実行した保証金» «権利の実行» with
-  | .«許可割賦販売業者が供託した営業保証金» _ => True
-  | _ => False
-
-instance (w : «第二十二条の事実») (r : Ref «第二十二条の権利の実行») :
-    Decidable («営業保証金についての実行» w r) := by
-  unfold «営業保証金についての実行»; split <;> infer_instance
-
-/-- 第二項: 権利の実行が前受業務保証金（許可割賦販売業者又は受託者が供託したもの）についてのものである。 -/
-@[provision "22/2"]
-def «前受業務保証金についての実行» (w : «第二十二条の事実») («権利の実行» : Ref «第二十二条の権利の実行») :
-    Prop :=
-  ¬ «営業保証金についての実行» w «権利の実行»
-
-instance (w : «第二十二条の事実») (r : Ref «第二十二条の権利の実行») :
-    Decidable («前受業務保証金についての実行» w r) := by
-  unfold «前受業務保証金についての実行»; infer_instance
-
 /-! ## 第一項・第三項（第十六条第二項・第十七条第二項の準用） -/
 
 /-- 第一項: その不足額（第十七条第一項に規定する額から、実行後の営業保証金の供託物により充てた額を差し引いた額）。 -/
-@[provision "22/1"]
+@[provision "22/1", term "その不足額" en "the shortfall"]
 def «営業保証金の不足額» (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Nat :=
   «第十七条».«営業保証金の額» w.«to第十七条の事実» «許可割賦販売業者» -
@@ -185,12 +170,14 @@ def «営業保証金の不足額» (w : «第二十二条の事実») («許可
 
 /-- 第一項: 許可割賦販売業者は、前条第一項の権利を有する者がその権利を実行したため、営業保証金が第十七条第一項に規定する
 額に不足することとなつた。 -/
-@[provision "22/1"]
+@[provision "22/1", term "前条第一項の権利を有する者がその権利を実行したため、営業保証金が第十七条第一項に規定する額に不足することとなつたとき" en "where, because a person having the right under paragraph (1) of the preceding Article exercised it, the business security deposit has fallen short of the amount prescribed in Article 17(1)"]
 def «第一項の要件» (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
-  «営業保証金についての実行» w «権利の実行» ∧
   «権利を有する者が実行した» w «許可割賦販売業者» «権利の実行» ∧
+  (match w.«第二十二条_実行した保証金» «権利の実行» with
+    | .«許可割賦販売業者が供託した営業保証金» _ => true
+    | _ => false) = true ∧
   0 < «営業保証金の不足額» w «許可割賦販売業者» «権利の実行»
 
 instance (w : «第二十二条の事実») (p : Ref «民法».«人») (r : Ref «第二十二条の権利の実行») :
@@ -198,7 +185,7 @@ instance (w : «第二十二条の事実») (p : Ref «民法».«人») (r : Re
   unfold «第一項の要件»; infer_instance
 
 /-- 第一項: …その事実を知つた日以後遅滞なく、その不足額を供託しなければならない（特定の者に対して負うものでない。）。 -/
-@[provision "22/1", term "営業保証金の不足額の供託" paraphrase "不足額を供託しなければならない" en "deposit of the shortfall of the business security deposit"]
+@[provision "22/1", term "許可割賦販売業者は、前条第一項の権利を有する者がその権利を実行したため、営業保証金が第十七条第一項に規定する額に不足することとなつたときは、その事実を知つた日以後遅滞なく、その不足額を供託しなければならない" en "where the business security deposit falls short because of the exercise of the right, the operator shall deposit the shortfall without delay after learning of it"]
 def «第一項の義務» (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の要件» w «許可割賦販売業者» «権利の実行» then
@@ -206,31 +193,26 @@ def «第一項の義務» (w : «第二十二条の事実») («許可割賦販
   else none
 
 /-- 第三項: 第十七条第二項の規定は第一項の規定により供託する場合に準用する。一の供託の供託物により充てた額。 -/
-@[provision "22/3", applies "17/2"]
+@[provision "22/3", applies "17/2", term "これに充てる" en "amount applied to the business security deposit (deposit of the shortfall)"]
 def «第三項_第十七条第二項の準用» (w : «第二十二条の事実») («供託» : Ref «第十六条».«営業保証金の供託») : Nat :=
   «第十七条».«供託物により充てた額» w.«to第十七条の事実» (w.«第十六条_供託物» «供託»)
 
-/-- 第一項: 知つた日以後「日」までにした供託により充てた額の合計。 -/
-@[provision "22/1"]
-def «知つた日以後に供託した額» («日» : Date) (w : «第二十二条の事実»)
-    («権利の実行» : Ref «第二十二条の権利の実行») : Nat :=
-  (((w.«第二十二条_不足額の供託» «権利の実行»).filter (fun k =>
-      decide (w.«第二十二条_不足の事実を知つた日» «権利の実行» ≤ w.«第十六条_供託の日» k ∧
-        w.«第十六条_供託の日» k ≤ «日»))).map
-    («第三項_第十七条第二項の準用» w)).sum
-
 /-- 第一項: 「日」までに、知つた日以後、不足額を供託した。 -/
-@[provision "22/1"]
+@[provision "22/1", term "その不足額を供託" en "deposited the shortfall"]
 def «不足額を供託した» («日» : Date) (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
-  «営業保証金の不足額» w «許可割賦販売業者» «権利の実行» ≤ «知つた日以後に供託した額» «日» w «権利の実行»
+  «営業保証金の不足額» w «許可割賦販売業者» «権利の実行» ≤
+    (((w.«第二十二条_不足額の供託» «権利の実行»).filter (fun k =>
+        decide (w.«第二十二条_不足の事実を知つた日» «権利の実行» ≤ w.«第十六条_供託の日» k ∧
+          w.«第十六条_供託の日» k ≤ «日»))).map
+      («第三項_第十七条第二項の準用» w)).sum
 
 instance («日» : Date) (w : «第二十二条の事実») (p : Ref «民法».«人») (r : Ref «第二十二条の権利の実行») :
     Decidable («不足額を供託した» «日» w p r) := by
   unfold «不足額を供託した»; infer_instance
 
 /-- 第一項の義務が生じたときは、「日」までに、知つた日以後遅滞なく不足額を供託した。 -/
-@[provision "22/1"]
+@[provision "22/1", term "その事実を知つた日以後遅滞なく、その不足額を供託" en "deposited the shortfall without delay after learning of it (performing the duty)"]
 def «第一項の義務を履行した» («日» : Date) (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   ∀ _d ∈ («第一項の義務» w «許可割賦販売業者» «権利の実行»).toList,
@@ -244,7 +226,7 @@ instance («日» : Date) (w : «第二十二条の事実») (p : Ref «民法»
 /-- 第三項: 第十六条第二項の規定は第一項の規定により供託する場合に準用する。許可割賦販売業者は、不足額を供託したとき
 は、供託書の写しを添附して、その旨を経済産業大臣に届け出なければならない（期限の定めはない。届出を受ける権限を
 第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "22/3", applies "16/2", term "不足額の供託の届出" paraphrase "その旨を経済産業大臣に届け出なければならない" en "notification of the deposit of the shortfall"]
+@[provision "22/3", applies "16/2", term "許可割賦販売業者は、営業保証金を供託したときは、供託物受入れの記載のある供託書の写しを添附して、その旨を経済産業大臣に届け出なければならない" en "a licensed instalment seller that has deposited the business security deposit (the shortfall) shall notify the Minister of Economy, Trade and Industry, attaching a copy of the deposit certificate"]
 def «第三項_第十六条第二項の準用» («日» : Date) (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の要件» w «許可割賦販売業者» «権利の実行» ∧
@@ -256,7 +238,7 @@ def «第三項_第十六条第二項の準用» («日» : Date) (w : «第二�
   else none
 
 /-- 第三項（第十六条第二項の準用）の義務が生じたときは、「日」までに、不足額を供託した後、供託書の写しを添附して届け出た。 -/
-@[provision "22/3", applies "16/2"]
+@[provision "22/3", applies "16/2", term "供託物受入れの記載のある供託書の写しを添附して、その旨を経済産業大臣に届け出" en "has notified, attaching a copy of the deposit certificate (performing the duty, deposit of the shortfall)"]
 def «第三項_第十六条第二項の準用の義務を履行した» («日» : Date) (w : «第二十二条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   ∀ _d ∈ («第三項_第十六条第二項の準用» «日» w «許可割賦販売業者» «権利の実行»).toList,
@@ -281,14 +263,16 @@ def «直前の基準日» («権利を実行した日» : Date) : Date :=
 /-- 第二項: 前受金保全措置を講じている許可割賦販売業者は、前条第一項の権利を有する者がその権利を実行したため、当該措置に
 より…充てることができる額がその権利を実行した日の直前の基準日における基準額に不足することとなつた（二倍して比較）。
 「直前の基準日における状況」は、その基準日の世界の営業所・代理店（営業保証金の額を定める。）。 -/
-@[provision "22/2"]
+@[provision "22/2", term "前受金保全措置を講じている許可割賦販売業者は、前条第一項の権利を有する者がその権利を実行したため、当該前受金保全措置により前払式割賦販売の契約によつて生じた債務の弁済に充てることができる額がその権利を実行した日の直前の基準日における基準額に不足することとなつたとき" en "where, for an operator that has taken measures to secure advance payments, the amount available under the measures has fallen short of the reference amount on the reference date immediately preceding the exercise of the right because of that exercise"]
 def «第二項の要件» («直前の基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十二条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   «第十八条の五».«前受金保全措置を講じている» («直前の基準日» (w.«第二十二条_権利を実行した日» «権利の実行»))
     w.«to第十八条の五の事実» «許可割賦販売業者» ∧
-  «前受業務保証金についての実行» w «権利の実行» ∧
   «権利を有する者が実行した» w «許可割賦販売業者» «権利の実行» ∧
+  (match w.«第二十二条_実行した保証金» «権利の実行» with
+    | .«許可割賦販売業者が供託した営業保証金» _ => true
+    | _ => false) = false ∧
   2 * w.«第二十二条_実行後に措置により充てることができる額» «権利の実行» <
     «第十八条の五».«二倍の基準額» («直前の基準日» (w.«第二十二条_権利を実行した日» «権利の実行»))
       «直前の基準日における状況» w.«to第十八条の五の事実» «許可割賦販売業者»
@@ -298,7 +282,7 @@ instance (s : «第十七条».«第十七条の事実») (w : «第二十二条
   unfold «第二項の要件»; infer_instance
 
 /-- 第二項: その不足額（基準額から充てることができる額を差し引いた額）。要件を満たさないときは none。 -/
-@[provision "22/2"]
+@[provision "22/2", term "その不足額" en "the shortfall"]
 def «第二項_不足額» («直前の基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十二条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («権利の実行» : Ref «第二十二条の権利の実行») : Option Rat :=
   if «第二項の要件» «直前の基準日における状況» w «許可割賦販売業者» «権利の実行» then
@@ -309,7 +293,7 @@ def «第二項_不足額» («直前の基準日における状況» : «第十
 
 /-- 第二項: …その事実を知つた日以後遅滞なく、その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に
 届け出なければならない（届出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "22/2", term "前受金保全措置の不足額についての新たな措置と届出" paraphrase "その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に届け出なければならない" en "new measures for the shortfall of advance payment security and notification"]
+@[provision "22/2", term "前受金保全措置を講じている許可割賦販売業者は、前条第一項の権利を有する者がその権利を実行したため、当該前受金保全措置により前払式割賦販売の契約によつて生じた債務の弁済に充てることができる額がその権利を実行した日の直前の基準日における基準額に不足することとなつたときは、その事実を知つた日以後遅滞なく、その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に届け出なければならない" en "where the amount available under the measures falls short because of the exercise of the right, the operator shall without delay take new measures for the shortfall and notify the Minister in writing"]
 def «第二項の義務» («直前の基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十二条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («権利の実行» : Ref «第二十二条の権利の実行») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -320,42 +304,31 @@ def «第二項の義務» («直前の基準日における状況» : «第十�
            deadline := .withoutDelay }
   else none
 
-/-- 第二項: 新たな前受金保全措置を講じた日（供託の日、又は供託委託契約を締結した日）。 -/
-@[provision "22/2"]
-def «措置を講じた日» (w : «第二十二条の事実») (m : «第十八条の四».«第十八条の四の前受金保全措置») : Date :=
-  match m with
-  | .«前受業務保証金の供託» k => w.«第十六条_供託の日» k
-  | .«供託委託契約の締結» c => w.«第十八条の三_供託委託契約を締結した日» c
-
-/-- 第二項: 新たな前受金保全措置により債務の弁済に充てることができる額（第十八条の三による。）。 -/
-@[provision "22/2"]
-def «新たな措置により充てることができる額» (w : «第二十二条の事実»)
-    (m : «第十八条の四».«第十八条の四の前受金保全措置») : Nat :=
-  match m with
-  | .«前受業務保証金の供託» k =>
-      «第十八条の三».«前受業務保証金の供託により充てることができる額» w.«to第十八条の三の事実» k
-  | .«供託委託契約の締結» c =>
-      «第十八条の三».«供託委託契約により充てることができる額» w.«to第十八条の三の事実» c
-
 /-- 第二項: 知つた日以後「日」までに新たに講じた措置により、不足額を充てることができる（二倍して比較）。 -/
-@[provision "22/2"]
+@[provision "22/2", term "その不足額について新たに前受金保全措置を講じ" en "newly took measures to secure advance payments for the shortfall"]
 def «不足額について新たに講じた» («日» : Date) («直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
   «第十八条の五».«二倍の基準額» («直前の基準日» (w.«第二十二条_権利を実行した日» «権利の実行»))
       «直前の基準日における状況» w.«to第十八条の五の事実» «許可割賦販売業者» ≤
     2 * (w.«第二十二条_実行後に措置により充てることができる額» «権利の実行» +
-      (((w.«第二十二条_新たに講じた前受金保全措置» «権利の実行»).filter (fun m => decide
-          (w.«第二十二条_不足の事実を知つた日» «権利の実行» ≤ «措置を講じた日» w m ∧
-            «措置を講じた日» w m ≤ «日»))).map
-        («新たな措置により充てることができる額» w)).sum)
+      (((w.«第二十二条_新たに講じた前受金保全措置» «権利の実行»).filter (fun m =>
+          let d := match m with
+            | .«前受業務保証金の供託» k => w.«第十六条_供託の日» k
+            | .«供託委託契約の締結» c => w.«第十八条の三_供託委託契約を締結した日» c
+          decide (w.«第二十二条_不足の事実を知つた日» «権利の実行» ≤ d ∧ d ≤ «日»))).map
+        (fun m => match m with
+          | .«前受業務保証金の供託» k =>
+              «第十八条の三».«前受業務保証金の供託により充てることができる額» w.«to第十八条の三の事実» k
+          | .«供託委託契約の締結» c =>
+              «第十八条の三».«供託委託契約により充てることができる額» w.«to第十八条の三の事実» c)).sum)
 
 instance («日» : Date) (s : «第十七条».«第十七条の事実») (w : «第二十二条の事実») (p : Ref «民法».«人»)
     (r : Ref «第二十二条の権利の実行») : Decidable («不足額について新たに講じた» «日» s w p r) := by
   unfold «不足額について新たに講じた»; infer_instance
 
 /-- 第二項の義務が生じたときは、「日」までに、不足額について新たに措置を講じ、その後遅滞なく書面で届け出た。 -/
-@[provision "22/2"]
+@[provision "22/2", term "その事実を知つた日以後遅滞なく、その不足額について新たに前受金保全措置を講じ、書面で、その旨を経済産業大臣に届け出" en "took new measures for the shortfall and notified the Minister in writing without delay after learning of it (performing the duty)"]
 def «第二項の義務を履行した» («日» : Date) («直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») : Prop :=
@@ -370,7 +343,7 @@ instance («日» : Date) (s : «第十七条».«第十七条の事実») (w : 
   unfold «第二項の義務を履行した»; infer_instance
 
 /-- 第三項（第十八条の四第二項の準用）: 届出の書面に、措置 m についてその書類を添附した。 -/
-@[provision "22/3", applies "18_4/2"]
+@[provision "22/3", applies "18_4/2", term "同項の書面に添附" en "attached to the written notification (new measure for the shortfall)"]
 def «第三項_書類を添附した» (w : «第二十二条の事実») («権利の実行» : Ref «第二十二条の権利の実行»)
     (m : «第十八条の四».«第十八条の四の前受金保全措置») (s : «第十八条の四».«書類») : Prop :=
   match m, s with
@@ -388,7 +361,7 @@ instance (w : «第二十二条の事実») (r : Ref «第二十二条の権利�
 /-- 第三項: 第十八条の四第二項の規定は、前項の規定による届出に準用する。新たな前受金保全措置 m について、前受業務保証金の
 供託であるときは供託書の写しを、供託委託契約の締結であるときは契約書の写しを、届出の書面に添附しなければならない
 （届出とともに、届出を受ける行政機関に対して負う。）。 -/
-@[provision "22/3", applies "18_4/2", term "不足額についての措置の届出の添附書類" paraphrase "書面に添附しなければならない" en "documents attached to the notification of new measures for the shortfall"]
+@[provision "22/3", applies "18_4/2", term "許可割賦販売業者が新たな前受金保全措置を講じて前項の規定による届出をする場合においては、当該前受金保全措置が、前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、供託委託契約の締結であるときは当該契約書の写しをそれぞれ同項の書面に添附しなければならない" en "where the operator takes a new measure and makes the notification, it shall attach a copy of the deposit certificate or of the contract to the written notification"]
 def «第三項_第十八条の四第二項の準用» («直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») (m : «第十八条の四».«第十八条の四の前受金保全措置») :
@@ -403,7 +376,7 @@ def «第三項_第十八条の四第二項の準用» («直前の基準日に�
   else none
 
 /-- 第三項（第十八条の四第二項の準用）の義務が生じたときは、届出の書面に措置 m の書類の写しを添附した。 -/
-@[provision "22/3", applies "18_4/2"]
+@[provision "22/3", applies "18_4/2", term "それぞれ同項の書面に添附" en "attached each to the written notification (performing the duty, new measure for the shortfall)"]
 def «第三項_第十八条の四第二項の準用の義務を履行した» («直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十二条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («権利の実行» : Ref «第二十二条の権利の実行») (m : «第十八条の四».«第十八条の四の前受金保全措置») : Prop :=

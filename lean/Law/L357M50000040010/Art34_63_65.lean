@@ -40,13 +40,16 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第三号: 財産目録その他の財産的基礎を有することを明らかにする書類が、いつの時点のものか。 -/
-@[provision "34_63_65/1/3"]
+@[provision "34_63_65/1/3", term "最近の事業年度（申請の日を含む事業年度に設立された法人にあつては、当該法人の設立の時）"
+    en "the latest business year (or, for a juridical person established in the business year that includes the application date, the time of its establishment)"]
 inductive «第三十四条の六十三の六十五の財産的基礎の書類の時点» where
   /-- 最近の事業年度における書類。 -/
   | «最近の事業年度»
   /-- 法人の設立の時における書類。 -/
   | «法人の設立の時»
   deriving Repr, DecidableEq
+attribute [provision "34_63_65/1/3", term "最近の事業年度" en "latest business year"] «銀行法施行規則».«第三十四条の六十三の六十五の財産的基礎の書類の時点».«最近の事業年度»
+attribute [provision "34_63_65/1/3", term "当該法人の設立の時" en "time of establishment of the juridical person"] «銀行法施行規則».«第三十四条の六十三の六十五の財産的基礎の書類の時点».«法人の設立の時»
 
 /-- 令第十六条の八の七第二項の内閣府令で定める書類（本条各号の書類）の添付に関する事実（申請ごと、申請と役員の
 間、申請者について）。 -/
@@ -87,24 +90,25 @@ structure «第三十四条の六十三の六十五の添付書類の事実»
     («申請» : Ref «取扱事業者協会の認定の申請») → («役員» : Ref «民法».«人») → Bool
   /-- 第六号: その申請の申請書に、その他参考となるべき事項を記載した書類を添付したか。 -/
   «認定申請の参考となるべき事項を記載した書類を添付した» : Ref «取扱事業者協会の認定の申請» → Bool
-attribute [provision "34_63_65/1/1", term "認定業務の実施の方法を記載した書類を添付した" paraphrase "の実施の方法を記載した書類" en "has attached a document describing how the certified business will be conducted"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定業務の実施の方法を記載した書類を添付した»
-attribute [provision "34_63_65/1/2", term "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した" paraphrase "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類" en "has attached a document showing that it has the knowledge and ability to conduct the certified business properly and reliably"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した»
+attribute [provision "34_63_65/1/1", term "認定業務（法第五十二条の六十の二十五に規定する認定業務をいう。次号及び第三十四条の六十三の六十八第六号において同じ。）の実施の方法を記載した書類" en "document describing how the certified business (as defined in Art. 52-60-25 of the Act) will be conducted"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定業務の実施の方法を記載した書類を添付した»
+attribute [provision "34_63_65/1/2", term "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類" en "document showing that it has the knowledge and ability to conduct the certified business properly and reliably"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した»
 attribute [provision "34_63_65/1/3", term "申請の日" en "date of the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定の申請の日»
-attribute [provision "34_63_65/1/3", term "申請の日を含む事業年度の開始の日" paraphrase "申請の日を含む事業年度" en "first day of the business year that includes the date of the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定の申請の日を含む事業年度の開始の日»
-attribute [provision "34_63_65/1/3", term "法人の設立の日" paraphrase "当該法人の設立の時" en "date of incorporation"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定を申請した法人の設立の日»
-attribute [provision "34_63_65/1/3", term "財産的基礎を有することを明らかにする書類の時点" paraphrase "における財産目録その他の財産的基礎を有することを明らかにする書類" en "point in time of the document showing the financial basis"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«添付した財産的基礎を明らかにする書類の時点»
-attribute [provision "34_63_65/1/4", term "役員の履歴書を添付した" paraphrase "役員の履歴書" en "has attached the resumes of the officers"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の履歴書を添付した»
-attribute [provision "34_63_65/1/4", term "役員の住民票の抄本又はこれに代わる書面を添付した" paraphrase "住民票の抄本又はこれに代わる書面" en "has attached extracts of the officers' resident records or documents in lieu of them"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の住民票の抄本又はこれに代わる書面を添付した»
-attribute [provision "34_63_65/1/5", term "役員の旧氏及び名を当該役員の氏名に併せて令第十六条の八の七第一項の申請書に記載した" en "has stated an officer's former surname and given name together with the officer's name in the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請書に役員の旧氏及び名を氏名に併せて記載した»
-attribute [provision "34_63_65/1/5", term "当該旧氏及び名を証するものである" paraphrase "前号に掲げる書類が当該旧氏及び名を証するものでない" en "proves the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の住民票の抄本等が旧氏及び名を証する»
-attribute [provision "34_63_65/1/5", term "当該旧氏及び名を証する書面を添付した" paraphrase "当該旧氏及び名を証する書面" en "has attached a document proving the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の旧氏及び名を証する書面を添付した»
-attribute [provision "34_63_65/1/6", term "その他参考となるべき事項を記載した書類を添付した" paraphrase "その他参考となるべき事項を記載した書類" en "has attached a document stating other matters for reference"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の参考となるべき事項を記載した書類を添付した»
+attribute [provision "34_63_65/1/3", term "申請の日を含む事業年度" en "business year that includes the date of the application"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定の申請の日を含む事業年度の開始の日»
+attribute [provision "34_63_65/1/3", term "設立され" en "established (date)"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定を申請した法人の設立の日»
+attribute [provision "34_63_65/1/3", term "財産目録その他の財産的基礎を有することを明らかにする書類" en "inventory of property or other document showing that it has a financial basis"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«添付した財産的基礎を明らかにする書類の時点»
+attribute [provision "34_63_65/1/4", term "役員の履歴書" en "resumes of the officers"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の履歴書を添付した»
+attribute [provision "34_63_65/1/4", term "住民票の抄本又はこれに代わる書面" en "extracts of the resident records or documents in lieu of them"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の住民票の抄本又はこれに代わる書面を添付した»
+attribute [provision "34_63_65/1/5", term "役員の旧氏及び名を当該役員の氏名に併せて令第十六条の八の七第一項の申請書に記載した" en "has stated an officer's former surname and given name together with the officer's name in the application under Enforcement Order art. 16-8-7(1)"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請書に役員の旧氏及び名を氏名に併せて記載した»
+attribute [provision "34_63_65/1/5", term "前号に掲げる書類が当該旧氏及び名を証するもの" en "the documents listed in the preceding item prove the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の住民票の抄本等が旧氏及び名を証する»
+attribute [provision "34_63_65/1/5", term "当該旧氏及び名を証する書面" en "document proving the former surname and given name"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の役員の旧氏及び名を証する書面を添付した»
+attribute [provision "34_63_65/1/6", term "その他参考となるべき事項を記載した書類" en "document stating other matters for reference"] «銀行法施行規則».«第三十四条の六十三の六十五の添付書類の事実».«認定申請の参考となるべき事項を記載した書類を添付した»
 
 /-! ## 役員 -/
 
 /-- 第四号: 申請者（一般社団法人）の役員である（理事又は監事の地位に就いている。一般社団法人及び一般財団法人に
 関する法律第六十三条第一項）。 -/
-@[provision "34_63_65/1/4"]
+@[provision "34_63_65/1/4", term "役員"
+    en "officer"]
 def «第三十四条の六十三の六十五_役員である» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請者» «役員» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «申請者» «役員»).any (fun k => k ∈ [«民法».«法人における地位».«理事», .«監事»]) = true
@@ -116,7 +120,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
 /-! ## 第三十四条の六十三の六十五 -/
 
 /-- 第一号: 認定業務（法第五十二条の六十の二十五に規定する認定業務）の実施の方法を記載した書類。 -/
-@[provision "34_63_65/1/1"]
+@[provision "34_63_65/1/1", term "認定業務（法第五十二条の六十の二十五に規定する認定業務をいう。次号及び第三十四条の六十三の六十八第六号において同じ。）の実施の方法を記載した書類"
+    en "document describing how the certified business will be conducted"]
 def «第三十四条の六十三の六十五第一号_認定業務の実施の方法» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«認定業務の実施の方法を記載した書類を添付した» «申請» = true
@@ -126,7 +131,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
   unfold «第三十四条の六十三の六十五第一号_認定業務の実施の方法»; infer_instance
 
 /-- 第二号: 認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類。 -/
-@[provision "34_63_65/1/2"]
+@[provision "34_63_65/1/2", term "認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類"
+    en "document showing knowledge and ability to conduct the certified business properly and reliably"]
 def «第三十四条の六十三の六十五第二号_知識及び能力» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«認定業務を適正かつ確実に行うに足りる知識及び能力を有することを明らかにする書類を添付した» «申請» = true
@@ -137,7 +143,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
 
 /-- 第三号括弧書: 申請の日を含む事業年度に設立された法人である（設立の日が当該事業年度の開始の日から
 申請の日までの間にある。）。 -/
-@[provision "34_63_65/1/3"]
+@[provision "34_63_65/1/3", term "申請の日を含む事業年度に設立された法人"
+    en "juridical person established in the business year that includes the application date"]
 def «第三十四条の六十三の六十五第三号_申請の日を含む事業年度に設立された法人»
     (w : «第三十四条の六十三の六十五の添付書類の事実») («申請者» : Ref «民法».«人»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
@@ -149,22 +156,15 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
     Decidable («第三十四条の六十三の六十五第三号_申請の日を含む事業年度に設立された法人» w p a) := by
   unfold «第三十四条の六十三の六十五第三号_申請の日を含む事業年度に設立された法人»; infer_instance
 
-/-- 第三号: 要する財産的基礎の書類の時点（申請の日を含む事業年度に設立された法人にあつては設立の時、
-それ以外は最近の事業年度）。 -/
-@[provision "34_63_65/1/3"]
-def «第三十四条の六十三の六十五第三号_要する書類の時点» (w : «第三十四条の六十三の六十五の添付書類の事実»)
-    («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») :
-    «第三十四条の六十三の六十五の財産的基礎の書類の時点» :=
-  if «第三十四条の六十三の六十五第三号_申請の日を含む事業年度に設立された法人» w «申請者» «申請»
-  then .«法人の設立の時» else .«最近の事業年度»
-
 /-- 第三号: 最近の事業年度（申請の日を含む事業年度に設立された法人にあつては、当該法人の設立の時）に
 おける財産目録その他の財産的基礎を有することを明らかにする書類。 -/
-@[provision "34_63_65/1/3"]
+@[provision "34_63_65/1/3", term "最近の事業年度（申請の日を含む事業年度に設立された法人にあつては、当該法人の設立の時）における財産目録その他の財産的基礎を有することを明らかにする書類"
+    en "inventory of property or other document showing a financial basis, as of the latest business year (or the time of establishment)"]
 def «第三十四条の六十三の六十五第三号_財産的基礎» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«添付した財産的基礎を明らかにする書類の時点» «申請» =
-    some («第三十四条の六十三の六十五第三号_要する書類の時点» w «申請者» «申請»)
+    some (if «第三十四条の六十三の六十五第三号_申請の日を含む事業年度に設立された法人» w «申請者» «申請»
+      then .«法人の設立の時» else .«最近の事業年度»)
 
 instance (w : «第三十四条の六十三の六十五の添付書類の事実») (p : Ref «民法».«人»)
     (a : Ref «取扱事業者協会の認定の申請») :
@@ -172,7 +172,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
   unfold «第三十四条の六十三の六十五第三号_財産的基礎»; infer_instance
 
 /-- 第四号: 役員の履歴書及び住民票の抄本又はこれに代わる書面（一人の役員について）。 -/
-@[provision "34_63_65/1/4"]
+@[provision "34_63_65/1/4", term "役員の履歴書及び住民票の抄本又はこれに代わる書面"
+    en "resumes of the officers and extracts of their resident records or documents in lieu of them"]
 def «第三十四条の六十三の六十五第四号_履歴書及び住民票の抄本» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請» : Ref «取扱事業者協会の認定の申請») («役員» : Ref «民法».«人») : Prop :=
   w.«認定申請の役員の履歴書を添付した» «申請» «役員» = true ∧
@@ -186,7 +187,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
 /-- 第五号: 役員の旧氏及び名を当該役員の氏名に併せて令第十六条の八の七第一項の申請書に記載した場合に
 おいて、前号に掲げる書類が当該旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面（一人の役員に
 ついて。申請者の役員である者について問う。）。 -/
-@[provision "34_63_65/1/5"]
+@[provision "34_63_65/1/5", term "役員の旧氏及び名を当該役員の氏名に併せて令第十六条の八の七第一項の申請書に記載した場合において、前号に掲げる書類が当該旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面"
+    en "where an officer's former surname and given name were stated in the application and the documents in the preceding item do not prove them, a document proving them"]
 def «第三十四条の六十三の六十五第五号_旧氏及び名を証する書面» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») («役員» : Ref «民法».«人») :
     Prop :=
@@ -200,21 +202,9 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
     Decidable («第三十四条の六十三の六十五第五号_旧氏及び名を証する書面» w p a r) := by
   unfold «第三十四条の六十三の六十五第五号_旧氏及び名を証する書面»; infer_instance
 
-/-- 第四号・第五号: 申請者の役員のすべてについて第四号及び第五号の書類が添付されている。 -/
-@[provision "34_63_65/1/4"]
-def «第三十四条の六十三の六十五第四号及び第五号_役員の書類» (w : «第三十四条の六十三の六十五の添付書類の事実»)
-    («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  ∀ r ∈ w.«この状況の人», «第三十四条の六十三の六十五_役員である» w «申請者» r →
-    «第三十四条の六十三の六十五第四号_履歴書及び住民票の抄本» w «申請» r ∧
-    «第三十四条の六十三の六十五第五号_旧氏及び名を証する書面» w «申請者» «申請» r
-
-instance (w : «第三十四条の六十三の六十五の添付書類の事実») (p : Ref «民法».«人»)
-    (a : Ref «取扱事業者協会の認定の申請») :
-    Decidable («第三十四条の六十三の六十五第四号及び第五号_役員の書類» w p a) := by
-  unfold «第三十四条の六十三の六十五第四号及び第五号_役員の書類»; infer_instance
-
 /-- 第六号: その他参考となるべき事項を記載した書類。 -/
-@[provision "34_63_65/1/6"]
+@[provision "34_63_65/1/6", term "その他参考となるべき事項を記載した書類"
+    en "document stating other matters for reference"]
 def «第三十四条の六十三の六十五第六号_参考となるべき事項» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«認定申請の参考となるべき事項を記載した書類を添付した» «申請» = true
@@ -225,8 +215,8 @@ instance (w : «第三十四条の六十三の六十五の添付書類の事実�
 
 /-- 柱書: 令第十六条の八の七第二項に規定する内閣府令で定める書類は、次に掲げる書類とする。申請者がした認定の
 申請（令第十六条の八の七の申請書による申請）について、第一号から第六号までの書類のすべてが添付されている。 -/
-@[provision "34_63_65/1", term "令第十六条の八の七第二項に規定する内閣府令で定める書類"
-    en "documents specified by Cabinet Office Ordinance under Enforcement Order art. 16-8-7(2)",
+@[provision "34_63_65/1", term "令第十六条の八の七第二項に規定する内閣府令で定める書類は、次に掲げる書類とする"
+    en "the documents specified by Cabinet Office Ordinance under Enforcement Order art. 16-8-7(2) are the documents listed below",
   defines «銀行法施行令».«第十六条の八の七第二項の内閣府令で定める書類を添付した»]
 def «第三十四条の六十三の六十五の書類が添付されている» (w : «第三十四条の六十三の六十五の添付書類の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
@@ -234,7 +224,9 @@ def «第三十四条の六十三の六十五の書類が添付されている»
   «第三十四条の六十三の六十五第一号_認定業務の実施の方法» w «申請» ∧
   «第三十四条の六十三の六十五第二号_知識及び能力» w «申請» ∧
   «第三十四条の六十三の六十五第三号_財産的基礎» w «申請者» «申請» ∧
-  «第三十四条の六十三の六十五第四号及び第五号_役員の書類» w «申請者» «申請» ∧
+  (∀ r ∈ w.«この状況の人», «第三十四条の六十三の六十五_役員である» w «申請者» r →
+    «第三十四条の六十三の六十五第四号_履歴書及び住民票の抄本» w «申請» r ∧
+    «第三十四条の六十三の六十五第五号_旧氏及び名を証する書面» w «申請者» «申請» r) ∧
   «第三十四条の六十三の六十五第六号_参考となるべき事項» w «申請»
 
 instance (w : «第三十四条の六十三の六十五の添付書類の事実») (p : Ref «民法».«人»)

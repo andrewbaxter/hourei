@@ -41,7 +41,7 @@ import Law.L336AC0000000159.Art35_3_24
 * 申請（第三十五条の三の二十四の `«第三十五条の三の二十四の登録の申請»`）についての事実（処分、虚偽の記載・
   記載の欠落、拒否の通知）は状況 `«第三十五条の三の二十六の申請の事実»` に置き、これは第三十五条の三の二十四の
   `«第三十五条の三の二十四の事実»` を拡張する。申請についての規則は二つの状況（各号の事実と申請の事実）を受け
-  取る: 第三十五条の三の二十四の状況と第三十二条の `«登録の申請の事実»`（第三十三条の二の状況が拡張する。）とは
+  取る: 第三十五条の三の二十四の状況と第三十二条の `«第三十二条の登録の申請の事実»`（第三十三条の二の状況が拡張する。）とは
   同名で型の異なる事実（`«提出した登録の申請»`・`«申請書を提出した先»`・`«申請書の添付書類»`・`«定款の添付»`・
   `«定款の記録»`・`«本店その他の営業所の名称及び所在地を記載した»`）を持ち、一の状況で両方を拡張できない
   （どちらかの事実の名を条ごとに改めれば一の状況にまとめられる。）。
@@ -74,11 +74,12 @@ import Law.L336AC0000000159.Art35_3_24
   `«個別信用購入あつせん業者»`（業として行う取引のうち適用除外に当たらないものだけを数える。）と第三十五条の三の
   二十三（登録を要する者）を通じて及ぶ。
 * 参照符号化の `lint: allow duplicate-field`（第五号ニの役員を退いた日、第三号の取消しの日・根拠）は、退いた日が
-  共通の事実になり、取消しの事実の名を本条のものとしたので置かない。第九号の reference は下で allow する
-  （第三十五条の三の三・第三十五条の三の五の調査は、体制が何のために必要かを示すにとどまる。）。
+  共通の事実になり、取消しの事実の名を本条のものとしたので置かない。第九号の第三十五条の三の三・第三十五条の
+  三の五の調査は、体制が何のために必要かを示すにとどまる。
+* 申請に対する処分は、処分をしたときのその処分（`Option «申請に対する処分»`。処分をしていなければ none）。
+  処分・不許可の処分の文言は第十五条第三項（準用）による。同項は「不許可の処分」を読み替えないので、
+  登録の拒否の処分には同項の文言「不許可」をそのまま充てる。
 -/
-
--- lint: allow reference 35_3_26/1/9 第三十五条の三の三・第三十五条の三の五第一項の調査は、経済産業省令で定める体制（委任事項）が何のために必要かを示すにとどまり、調査の義務の履行を判断する規定ではない。
 
 open Horei
 
@@ -92,18 +93,20 @@ namespace «第三十五条の三の二十六»
 
 /-- 第三号・第五号ニ: 第三十五条の三の三十二第一項又は第二項の規定による一の登録（第三十五条の三の二十三の
 登録）の取消し。 -/
-@[provision "35_3_26/1/3", entity]
+@[provision "35_3_26/1/3", term "取消し" en "revocation", entity]
 structure «第三十五条の三の三十二の規定による登録の取消し» where
   deriving Repr, DecidableEq
 
 /-- 第三号・第五号ニ: 登録の取消しの根拠。 -/
-@[provision "35_3_26/1/3"]
+@[provision "35_3_26/1/3", term "第三十五条の三の三十二第一項又は第二項" en "Article 35-3-32(1) or (2)"]
 inductive «登録の取消しの根拠» where
   /-- 第三十五条の三の三十二第一項による取消し。 -/
   | «第三十五条の三の三十二第一項»
   /-- 第三十五条の三の三十二第二項による取消し。 -/
   | «第三十五条の三の三十二第二項»
   deriving Repr, DecidableEq
+attribute [provision "35_3_26/1/3", term "第三十五条の三の三十二第一項" en "Article 35-3-32(1)"] «割賦販売法».«第三十五条の三の二十六».«登録の取消しの根拠».«第三十五条の三の三十二第一項»
+attribute [provision "35_3_26/1/3", term "第二項" en "paragraph (2) (of Article 35-3-32)"] «割賦販売法».«第三十五条の三の二十六».«登録の取消しの根拠».«第三十五条の三の三十二第二項»
 
 /-- 第一項各号の判断に必要な、申請者又は登録個別信用購入あつせん業者とその役員等に関する事実（人ごと、取消し
 ごと）。資産・負債・刑・破産・役員の地位・暴力団員との関係・事業活動の支配・おそれは第三十三条の二の状況による。 -/
@@ -124,28 +127,31 @@ structure «第三十五条の三の二十六の事実» extends «第三十三�
   /-- 第九号: その法人について、個別信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済
   産業省令で定める体制が整備されていると認められるか（委任事項。判断を要する。）。 -/
   «個別信用購入あつせんについて経済産業省令で定める体制が整備されていると認められる» : Ref «民法».«人» → Bool
-attribute [provision "35_3_26/1/3", term "登録を取り消され" context "個別信用購入あつせん業者" en "had the registration revoked"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«第三十五条の三の二十六_受けた登録の取消し»
-attribute [provision "35_3_26/1/3", term "取消しの根拠" paraphrase "第三十五条の三の三十二第一項又は第二項の規定により登録を取り消され" en "legal basis of the revocation"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«第三十五条の三の二十六_登録の取消しの根拠»
+attribute [provision "35_3_26/1/3", term "第三十五条の三の三十二第一項又は第二項の規定により登録を取り消され" en "had the registration revoked under Article 35-3-32(1) or (2)"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«第三十五条の三の二十六_受けた登録の取消し»
+attribute [provision "35_3_26/1/3", term "第三十五条の三の三十二第一項又は第二項の規定により" en "under Article 35-3-32(1) or (2)"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«第三十五条の三の二十六_登録の取消しの根拠»
 attribute [provision "35_3_26/1/3", term "取消しの日" en "date of the revocation"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«第三十五条の三の二十六_取消しの日»
+attribute [provision "35_3_26/1/8", term "経済産業省令で定めるもの" en "one specified by METI Order"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«個別信用購入あつせんに関し不正又は不誠実な行為をするおそれがある法人として経済産業省令で定めるものに該当する»
+attribute [provision "35_3_26/1/9", term "整備されていると認められ" en "found to have been established"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の事実».«個別信用購入あつせんについて経済産業省令で定める体制が整備されていると認められる»
 
-/-- 第三十五条の三の二十四第一項の規定による登録の申請に対する経済産業大臣の処分。 -/
-@[provision "35_3_26/1"]
+/-- 第三十五条の三の二十四第一項の規定による登録の申請に対する経済産業大臣の処分（第二項において準用する
+第十五条第三項の「処分」）。 -/
+@[provision "35_3_26/2", applies "15/3", term "処分" en "disposition"]
 inductive «申請に対する処分» where
   /-- 登録をした（その日）。 -/
   | «登録» («日» : Date)
   /-- 登録を拒否した（その日）。 -/
   | «登録の拒否» («日» : Date)
-  /-- まだ処分をしていない。 -/
-  | «処分をしていない»
   deriving Repr, DecidableEq
+attribute [provision "35_3_26/1", term "その登録" en "the registration"] «割賦販売法».«第三十五条の三の二十六».«申請に対する処分».«登録»
+attribute [provision "35_3_26/2", applies "15/3", term "不許可" en "refusal (of the registration)"] «割賦販売法».«第三十五条の三の二十六».«申請に対する処分».«登録の拒否»
 
 /-- 第一項・第二項の判断に必要な、第三十五条の三の二十四第一項の規定による登録の申請（申請ごと）とその審査に
 関する事実。登録を受けようとすること、提出した申請と提出した先、権限を行使する行政機関は第三十五条の三の二十四の
 事実による。 -/
-@[provision "35_3_26/1", situation]
+@[provision "35_3_26", situation]
 structure «第三十五条の三の二十六の申請の事実» extends «第三十五条の三の二十四の事実» where
-  /-- 第一項: その申請に対する経済産業大臣の処分。 -/
-  «第三十五条の三の二十六_処分» : Ref «第三十五条の三の二十四の登録の申請» → «申請に対する処分»
+  /-- 第二項（第十五条第三項の準用）: その申請に対して経済産業大臣がした処分（処分をしていなければ none）。 -/
+  «第三十五条の三の二十六_処分» : Ref «第三十五条の三の二十四の登録の申請» → Option «申請に対する処分»
   /-- 第一項: その申請書又はその添付書類のうちに重要な事項について虚偽の記載があるか。 -/
   «当該申請書又はその添付書類に重要な事項について虚偽の記載がある» :
     Ref «第三十五条の三の二十四の登録の申請» → Bool
@@ -157,35 +163,40 @@ structure «第三十五条の三の二十六の申請の事実» extends «第�
   «登録の拒否を遅滞なく通知した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
   /-- 第二項（第十五条第三項の準用）: 通知に拒否の理由を示したか。 -/
   «登録の拒否の理由を示した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
-attribute [provision "35_3_26/1", term "重要な事項について虚偽の記載がある" paraphrase "重要な事項について虚偽の記載があり" en "the application or its attachments contain a false statement on an important matter"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«当該申請書又はその添付書類に重要な事項について虚偽の記載がある»
+attribute [provision "35_3_26/1", term "重要な事項について虚偽の記載があり" en "the application or its attachments contain a false statement on an important matter"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«当該申請書又はその添付書類に重要な事項について虚偽の記載がある»
 attribute [provision "35_3_26/1", term "重要な事実の記載が欠けている" en "the application or its attachments lack a statement of an important fact"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«当該申請書又はその添付書類に重要な事実の記載が欠けている»
-attribute [provision "35_3_26/1", term "経済産業大臣の処分" paraphrase "その登録を拒否しなければならない" actor "経済産業大臣" en "disposition by the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«第三十五条の三の二十六_処分»
-attribute [provision "35_3_26/2", term "登録の拒否を通知した日" paraphrase "第十五条第二項及び第三項の規定" en "date of notice of the refusal of registration"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否を通知した日»
-attribute [provision "35_3_26/2", term "遅滞なく、登録を拒否した旨を申請者に通知した" paraphrase "第十五条第二項及び第三項の規定" en "the refusal has been notified to the applicant without delay"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否を遅滞なく通知した»
-attribute [provision "35_3_26/2", term "登録の拒否の理由を示した" paraphrase "第十五条第二項及び第三項の規定" en "the reasons for the refusal have been stated in the notice"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否の理由を示した»
+attribute [provision "35_3_26/2", applies "15/3", term "処分をした" actor "経済産業大臣" en "made a disposition"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«第三十五条の三の二十六_処分»
+attribute [provision "35_3_26/2", applies "15/3", term "その旨を申請者に通知し" actor "経済産業大臣" en "notified the applicant thereof"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否を通知した日»
+attribute [provision "35_3_26/2", applies "15/3", term "遅滞なく" actor "経済産業大臣" en "without delay" status "open"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否を遅滞なく通知した»
+attribute [provision "35_3_26/2", applies "15/3", term "その理由を示し" actor "経済産業大臣" en "stated the reasons"] «割賦販売法».«第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実».«登録の拒否の理由を示した»
+
+/-- 第一項の拒否の判断に必要な事実: 申請書を提出した者の事実（`«第三十五条の三の二十六の事実»`）と申請の事実
+（`«第三十五条の三の二十六の申請の事実»`）を合わせた状況（一の規定は一の状況を読む。）。 -/
+@[provision "35_3_26", situation]
+structure «第三十五条の三の二十六の登録の拒否の事実» extends «第三十五条の三の二十六の事実», «第三十五条の三の二十六の申請の事実»
 
 /-! ## 委任事項 -/
 
 /-- 第二号: 個別信用購入あつせんに係る業務を適正に実施し、かつ、購入者又は役務の提供を受ける者を保護するため
 必要かつ適当であると認められる金額で政令で定めるもの（割賦販売法施行令が定める。誰についての事実でもないので
 規則の引数とする。）。 -/
-@[provision "35_3_26/1/2", term "個別信用購入あつせん業者の登録の基準として政令で定める金額" paraphrase "必要かつ適当であると認められる金額で政令で定めるもの" en "minimum net assets for registration of individual credit purchase intermediaries specified by Cabinet Order" status "delegated"]
+@[provision "35_3_26/1/2", term "個別信用購入あつせんに係る業務を適正に実施し、かつ、購入者又は役務の提供を受ける者を保護するため必要かつ適当であると認められる金額で政令で定めるもの" en "amount specified by Cabinet Order as necessary and appropriate for properly conducting individual credit purchase intermediation business and protecting purchasers or service recipients" status "delegated"]
 def «政令で定める金額» («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat) : Nat :=
   «個別信用購入あつせん業者の登録の基準として政令で定める金額»
 
 /-- 第二項（第十五条第二項の準用）: 資産の合計額は、政令で定めるところにより計算しなければならない。 -/
-@[provision "35_3_26/2", applies "15/2"]
+@[provision "35_3_26/2", applies "15/2", term "資産の合計額" en "total assets"]
 def «資産の合計額» (w : «第三十五条の三の二十六の事実») («法人» : Ref «民法».«人») : Nat :=
   «第十五条».«資産の合計額» w.«to第十五条の事実» «法人»
 
 /-- 第二項（第十五条第二項の準用）: 負債の合計額は、政令で定めるところにより計算しなければならない。 -/
-@[provision "35_3_26/2", applies "15/2"]
+@[provision "35_3_26/2", applies "15/2", term "負債の合計額" en "total liabilities"]
 def «負債の合計額» (w : «第三十五条の三の二十六の事実») («法人» : Ref «民法».«人») : Nat :=
   «第十五条».«負債の合計額» w.«to第十五条の事実» «法人»
 
 /-- 第八号: 個別信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の
 理由がある法人として経済産業省令で定めるもの（割賦販売法施行規則が定める。）。 -/
-@[provision "35_3_26/1/8", term "個別信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の理由がある法人として経済産業省令で定めるもの" en "juridical person specified by METI Order as likely to commit wrongful or unfaithful acts (individual credit purchase intermediation)" status "delegated"]
+@[provision "35_3_26/1/8", term "不正又は不誠実な行為をするおそれがあると認めるに足りる相当の理由がある法人として経済産業省令で定めるもの" en "juridical person specified by METI Order as likely to commit wrongful or unfaithful acts (individual credit purchase intermediation)" status "delegated"]
 def «不正又は不誠実な行為をするおそれがある法人» (w : «第三十五条の三の二十六の事実») («法人» : Ref «民法».«人») :
     Prop :=
   w.«個別信用購入あつせんに関し不正又は不誠実な行為をするおそれがある法人として経済産業省令で定めるものに該当する»
@@ -199,8 +210,8 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
 に定める措置の円滑な実施を確保するために必要な体制、購入者又は役務の提供を受ける者の苦情を適切かつ迅速に処理
 するために必要な体制その他の個別信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業
 省令で定める体制が整備されていると認められる（委任事項。施行規則が定める。）。 -/
-@[provision "35_3_26/1/9", term "個別信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制"
-    en "systems specified by METI Order as necessary to ensure fair and proper individual credit purchase intermediation"
+@[provision "35_3_26/1/9", term "第三十五条の三の三第一項本文に規定する調査及び第三十五条の三の五第一項に規定する調査その他この法律に定める措置の円滑な実施を確保するために必要な体制、購入者又は役務の提供を受ける者の苦情を適切かつ迅速に処理するために必要な体制その他の個別信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されていると認められ"
+    en "found to have established the systems specified by METI Order as necessary to ensure fair and proper individual credit purchase intermediation"
     status "delegated"]
 def «体制が整備されている» (w : «第三十五条の三の二十六の事実») («法人» : Ref «民法».«人») : Prop :=
   w.«個別信用購入あつせんについて経済産業省令で定める体制が整備されていると認められる» «法人» = true
@@ -212,7 +223,7 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
 
 /-- 第五号: 役員（その法人において業務を執行する社員、取締役若しくは執行役又はこれらに準ずる者の地位に就いて
 いる者。第三十二条第一項第四号括弧書の定義は第三章の三に及ばないので、その経済産業省令で定める者を含めない。）。 -/
-@[provision "35_3_26/1/5"]
+@[provision "35_3_26/1/5", term "役員" en "officer"]
 def «役員» (w : «第三十五条の三の二十六の事実») («法人» «役員» : Ref «民法».«人») : Prop :=
   «業務を執行する社員、取締役若しくは執行役又はこれらに準ずる者» w.«to第三十二条の役員の事実» «法人» «役員»
 
@@ -221,7 +232,8 @@ instance (w : «第三十五条の三の二十六の事実») (c p : Ref «民�
 
 /-- 第五号ニ: その処分のあつた日前三十日以内にその法人の役員であつた（役員の地位（業務を執行する社員、取締役、
 執行役又はこれらに準ずる者）を退いた日が処分の日の三十日前の日以後であり、又はなお役員である。）。 -/
-@[provision "35_3_26/1/5/4", term "役員を退いた日" paraphrase "その処分のあつた日前三十日以内にその登録個別信用購入あつせん業者の役員であつた者" en "date of leaving office as an officer"]
+@[provision "35_3_26/1/5/4", term "その処分のあつた日前三十日以内にその登録個別信用購入あつせん業者の役員であつた"
+  en "was an officer of that registered individual credit purchase intermediary within thirty days before the date of the disposition"]
 def «処分のあつた日前三十日以内に役員であつた» (w : «第三十五条の三の二十六の事実») («処分の日» : Date)
     («法人» «役員» : Ref «民法».«人») : Prop :=
   «第三十五条の三の二十六».«役員» w «法人» «役員» ∨
@@ -236,7 +248,8 @@ instance (w : «第三十五条の三の二十六の事実») (d : Date) (c p : 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 法人でない者（第三十三条の二第一項第一号と同じ。）。 -/
-@[provision "35_3_26/1/1"]
+@[provision "35_3_26/1/1", term "法人でない者"
+  en "person that is not a corporation"]
 def «第一号» (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第一号» w.«to第三十三条の二の事実» «申請者»
 
@@ -245,7 +258,8 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
 
 /-- 第二号: 資産の合計額から負債の合計額を控除した額が個別信用購入あつせんに係る業務を適正に実施し、かつ、購入者
 又は役務の提供を受ける者を保護するため必要かつ適当であると認められる金額で政令で定めるものに満たない法人。 -/
-@[provision "35_3_26/1/2"]
+@[provision "35_3_26/1/2", term "資産の合計額から負債の合計額を控除した額が個別信用購入あつせんに係る業務を適正に実施し、かつ、購入者又は役務の提供を受ける者を保護するため必要かつ適当であると認められる金額で政令で定めるものに満たない法人"
+  en "corporation whose total assets less total liabilities fall short of the amount specified by Cabinet Order"]
 def «第二号» («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
     (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
@@ -257,7 +271,8 @@ instance (a : Nat) (w : «第三十五条の三の二十六の事実») (p : Ref
 
 /-- 第三号: 第三十五条の三の三十二第一項又は第二項の規定により登録を取り消され、その取消しの日から五年を
 経過しない法人。 -/
-@[provision "35_3_26/1/3"]
+@[provision "35_3_26/1/3", term "第三十五条の三の三十二第一項又は第二項の規定により登録を取り消され、その取消しの日から五年を経過しない法人"
+  en "corporation whose registration was revoked under Article 35-3-32(1) or (2) and for which five years have not passed since the revocation"]
 def «第三号» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ c ∈ w.«第三十五条の三の二十六_受けた登録の取消し» «申請者»,
@@ -269,7 +284,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
 
 /-- 第四号: この法律又は貸金業法の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることが
 なくなつた日から五年を経過しない法人（第三十三条の二第一項第六号と同じ。）。 -/
-@[provision "35_3_26/1/4"]
+@[provision "35_3_26/1/4", term "この法律又は貸金業法の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない法人"
+  en "corporation sentenced to a fine under this Act or the Money Lending Business Act, for which five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第四号» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第六号» «基準日» w.«to第三十三条の二の事実» «申請者»
 
@@ -278,7 +294,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
   unfold «第四号»; infer_instance
 
 /-- 第五号イ: 破産手続開始の決定を受けて復権を得ない者（第三十三条の二第一項第七号イと同じ。）。 -/
-@[provision "35_3_26/1/5/1"]
+@[provision "35_3_26/1/5/1", term "破産手続開始の決定を受けて復権を得ない者"
+  en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights"]
 def «第五号イ» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号イ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -288,7 +305,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
 
 /-- 第五号ロ: 拘禁刑以上の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を
 経過しない者（第三十三条の二第一項第七号ロと同じ。）。 -/
-@[provision "35_3_26/1/5/2"]
+@[provision "35_3_26/1/5/2", term "拘禁刑以上の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者"
+  en "person sentenced to imprisonment or a heavier punishment, for whom five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第五号ロ» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号ロ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -300,7 +318,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
 三第七項及び第三十二条の十一第一項の規定を除く。）に違反し、又は刑法若しくは暴力行為等処罰に関する法律の罪を
 犯し、罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者
 （第三十三条の二第一項第七号ハと同じ。）。 -/
-@[provision "35_3_26/1/5/3"]
+@[provision "35_3_26/1/5/3", term "この法律、貸金業法若しくは暴力団員による不当な行為の防止等に関する法律の規定（同法第三十二条の三第七項及び第三十二条の十一第一項の規定を除く。）に違反し、又は刑法若しくは暴力行為等処罰に関する法律の罪を犯し、罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から五年を経過しない者"
+  en "person fined for violating this Act, the Money Lending Business Act or the Anti-Organized Crime Act, or for a crime under the Penal Code or the Act on Punishment of Physical Violence, for whom five years have not passed since the sentence was served or ceased to be enforceable"]
 def «第五号ハ» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («役員» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第七号ハ» «基準日» w.«to第三十三条の二の事実» «役員»
 
@@ -311,7 +330,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
 /-- 第五号ニ: 登録個別信用購入あつせん業者が第三十五条の三の三十二第一項又は第二項の規定により登録を取り消
 された場合において、その処分のあつた日前三十日以内にその登録個別信用購入あつせん業者の役員であつた者で、
 その処分のあつた日から五年を経過しないもの。取り消された者は状況の人のうちから探す。 -/
-@[provision "35_3_26/1/5/4"]
+@[provision "35_3_26/1/5/4", term "登録個別信用購入あつせん業者が第三十五条の三の三十二第一項又は第二項の規定により登録を取り消された場合において、その処分のあつた日前三十日以内にその登録個別信用購入あつせん業者の役員であつた者で、その処分のあつた日から五年を経過しないもの"
+  en "where a registered individual credit purchase intermediary's registration was revoked under Article 35-3-32(1) or (2), a person who was its officer within thirty days before the disposition and for whom five years have not passed since it"]
 def «第五号ニ» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«第三十五条の三の二十六_受けた登録の取消し» q,
     «処分のあつた日前三十日以内に役員であつた» w (w.«第三十五条の三の二十六_取消しの日» c) q «役員» ∧
@@ -322,16 +342,18 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
   unfold «第五号ニ»; infer_instance
 
 /-- 第五号ホ: 暴力団員等（第三十三条の二第一項第七号ホと同じ。）。 -/
-@[provision "35_3_26/1/5/5"]
+@[provision "35_3_26/1/5/5", term "暴力団員等"
+  en "organized crime group member, etc."]
 def «第五号ホ» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («役員» : Ref «民法».«人») : Prop :=
-  «第三十三条の二».«第七号ホ» «基準日» w.«to第三十三条の二の事実» «役員»
+  «割賦販売法».«暴力団員等» «基準日» w.«to第三十三条の二の事実».«to第五十二条の六十九の事実» «役員»
 
 instance («基準日» : Date) (w : «第三十五条の三の二十六の事実») (p : Ref «民法».«人») :
     Decidable («第五号ホ» «基準日» w p) := by
   unfold «第五号ホ»; infer_instance
 
 /-- 第五号: その法人の役員であつて、イからホまでのいずれかに該当する者。 -/
-@[provision "35_3_26/1/5"]
+@[provision "35_3_26/1/5", term "役員のうちに次のいずれかに該当する者"
+  en "officer falling under any of the following"]
 def «欠格の役員» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («法人» «役員» : Ref «民法».«人») :
     Prop :=
   «第三十五条の三の二十六».«役員» w «法人» «役員» ∧
@@ -343,7 +365,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
   unfold «欠格の役員»; infer_instance
 
 /-- 第五号: 役員のうちに次のいずれかに該当する者のある法人。役員は状況の人のうちから探す。 -/
-@[provision "35_3_26/1/5"]
+@[provision "35_3_26/1/5", term "役員のうちに次のいずれかに該当する者のある法人"
+  en "corporation with an officer falling under any of the following"]
 def «第五号» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ o ∈ w.«この状況の人», «欠格の役員» «基準日» w «申請者» o
@@ -353,7 +376,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
   unfold «第五号»; infer_instance
 
 /-- 第六号: 暴力団員等がその事業活動を支配する法人（第三十三条の二第一項第八号と同じ。）。 -/
-@[provision "35_3_26/1/6"]
+@[provision "35_3_26/1/6", term "暴力団員等がその事業活動を支配する法人"
+  en "corporation whose business activities are controlled by an organized crime group member, etc."]
 def «第六号» («基準日» : Date) (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第八号» «基準日» w.«to第三十三条の二の事実» «申請者»
 
@@ -363,7 +387,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十六の事�
 
 /-- 第七号: 暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれのある法人（第三十三条の二
 第一項第九号と同じ。）。 -/
-@[provision "35_3_26/1/7"]
+@[provision "35_3_26/1/7", term "暴力団員等をその業務に従事させ、又はその業務の補助者として使用するおそれのある法人"
+  en "corporation likely to engage organized crime group members, etc. in its business or use them as assistants"]
 def «第七号» (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十三条の二».«第九号» w.«to第三十三条の二の事実» «申請者»
 
@@ -372,7 +397,8 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
 
 /-- 第八号: 個別信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の
 理由がある法人として経済産業省令で定めるもの。 -/
-@[provision "35_3_26/1/8"]
+@[provision "35_3_26/1/8", term "個別信用購入あつせんに係る業務に関し不正又は不誠実な行為をするおそれがあると認めるに足りる相当の理由がある法人として経済産業省令で定めるもの"
+  en "corporation specified by METI Order as having reasonable grounds to suspect wrongful or unfaithful acts in individual credit purchase intermediation business"]
 def «第八号» (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧ «不正又は不誠実な行為をするおそれがある法人» w «申請者»
 
@@ -382,7 +408,8 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
 /-- 第九号: 第三十五条の三の三第一項本文に規定する調査及び第三十五条の三の五第一項に規定する調査その他この法律
 に定める措置の円滑な実施を確保するために必要な体制、苦情を適切かつ迅速に処理するために必要な体制その他の経済
 産業省令で定める体制が整備されていると認められない法人。 -/
-@[provision "35_3_26/1/9"]
+@[provision "35_3_26/1/9", term "第三十五条の三の三第一項本文に規定する調査及び第三十五条の三の五第一項に規定する調査その他この法律に定める措置の円滑な実施を確保するために必要な体制、購入者又は役務の提供を受ける者の苦情を適切かつ迅速に処理するために必要な体制その他の個別信用購入あつせんの公正かつ適確な実施を確保するために必要なものとして経済産業省令で定める体制が整備されていると認められない法人"
+  en "corporation not found to have established the systems specified by METI Order"]
 def «第九号» (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧ ¬ «体制が整備されている» w «申請者»
 
@@ -390,7 +417,8 @@ instance (w : «第三十五条の三の二十六の事実») (p : Ref «民法�
   unfold «第九号»; infer_instance
 
 /-- 第一項: 次の各号のいずれかに該当する。 -/
-@[provision "35_3_26/1"]
+@[provision "35_3_26/1", term "次の各号のいずれかに該当する"
+  en "falls under any of the following items"]
 def «各号のいずれかに該当する» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
     (w : «第三十五条の三の二十六の事実») («申請者» : Ref «民法».«人») : Prop :=
@@ -407,7 +435,8 @@ instance («基準日» : Date) (a : Nat) (w : «第三十五条の三の二十�
 
 /-- 第一項: 第三十五条の三の二十四第一項の申請書を提出した者（第三十五条の三の二十三の登録を受けようとする者が、
 その申請の申請書を経済産業大臣（その登録の権限を第四十八条により行使する行政機関）に提出した。）。 -/
-@[provision "35_3_26/1"]
+@[provision "35_3_26/1", term "第三十五条の三の二十四第一項の申請書を提出した者"
+  en "person who has submitted the written application under Article 35-3-24(1)"]
 def «第三十五条の三の二十四第一項の申請書を提出した者» (s : «第三十五条の三の二十六の申請の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «前条の登録を受けようとする者» s.«to第三十五条の三の二十四の事実» «申請者» ∧
@@ -422,7 +451,8 @@ instance (s : «第三十五条の三の二十六の申請の事実») (p : Ref 
 
 /-- 第一項: 当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の
 記載が欠けている。 -/
-@[provision "35_3_26/1"]
+@[provision "35_3_26/1", term "当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けている"
+  en "the application or its attached documents contain a false statement on an important matter or lack a statement of an important fact"]
 def «申請書等の虚偽記載等» (s : «第三十五条の三の二十六の申請の事実»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   s.«当該申請書又はその添付書類に重要な事項について虚偽の記載がある» «登録の申請» = true ∨
@@ -434,41 +464,46 @@ instance (s : «第三十五条の三の二十六の申請の事実») (a : Ref 
 
 /-- 第一項: 申請書を提出した者が各号のいずれかに該当するとき、又は申請書等に虚偽の記載等があるとき（登録を
 拒否すべき場合）。 -/
-@[provision "35_3_26/1", term "個別信用購入あつせん業者の登録の拒否" paraphrase "その登録を拒否しなければならない" en "refusal of registration of individual credit purchase intermediaries"]
+@[provision "35_3_26/1", term "第三十五条の三の二十四第一項の申請書を提出した者が次の各号のいずれかに該当するとき、又は当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けているとき"
+  en "when the person who submitted the written application under Article 35-3-24(1) falls under any of the following items, or the application or its attached documents contain a false statement on an important matter or lack a statement of an important fact"]
 def «登録を拒否すべき場合» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (w : «第三十五条の三の二十六の事実») (s : «第三十五条の三の二十六の申請の事実»)
+    (w : «第三十五条の三の二十六の登録の拒否の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  «第三十五条の三の二十四第一項の申請書を提出した者» s «申請者» «登録の申請» ∧
-  («各号のいずれかに該当する» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w «申請者» ∨
-    «申請書等の虚偽記載等» s «登録の申請»)
+  «第三十五条の三の二十四第一項の申請書を提出した者» w.«to第三十五条の三の二十六の申請の事実» «申請者» «登録の申請» ∧
+  («各号のいずれかに該当する» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額»
+      w.«to第三十五条の三の二十六の事実» «申請者» ∨
+    «申請書等の虚偽記載等» w.«to第三十五条の三の二十六の申請の事実» «登録の申請»)
 
-instance («基準日» : Date) (a : Nat) (w : «第三十五条の三の二十六の事実») (s : «第三十五条の三の二十六の申請の事実»)
+instance («基準日» : Date) (a : Nat) (w : «第三十五条の三の二十六の登録の拒否の事実»)
     (p : Ref «民法».«人») (x : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («登録を拒否すべき場合» «基準日» a w s p x) := by
+    Decidable («登録を拒否すべき場合» «基準日» a w p x) := by
   unfold «登録を拒否すべき場合»; infer_instance
 
 /-- 第一項: 経済産業大臣は、…ときは、その登録を拒否しなければならない。第三十五条の三の二十三の登録の権限を
 行使する行政機関（第四十八条）が申請者に対して負う。期限の定めはない。 -/
-@[provision "35_3_26/1"]
+@[provision "35_3_26/1", term "経済産業大臣は、第三十五条の三の二十四第一項の申請書を提出した者が次の各号のいずれかに該当するとき、又は当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けているときは、その登録を拒否しなければならない"
+  actor "経済産業大臣"
+  en "the Minister of Economy, Trade and Industry shall refuse the registration when the applicant falls under any of the items or the application contains a false statement or lacks an important fact"]
 def «登録を拒否する義務» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (w : «第三十五条の三の二十六の事実») (s : «第三十五条の三の二十六の申請の事実»)
+    (w : «第三十五条の三の二十六の登録の拒否の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «登録を拒否すべき場合» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w s «申請者»
+  if «登録を拒否すべき場合» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w «申請者»
       «登録の申請» then
-    some { obligor := .organ («第三十五条の三の二十四_申請書の提出を受ける行政機関» s.«to第三十五条の三の二十四の事実»
+    some { obligor := .organ («第三十五条の三の二十四_申請書の提出を受ける行政機関» w.«to第三十五条の三の二十四の事実»
              «申請者»),
            owedTo := .person «申請者», deadline := .continuing }
   else none
 
-/-- 第一項: その申請に対する処分が登録の拒否である。 -/
-@[provision "35_3_26/1"]
+/-- 第二項（第十五条第三項の準用）: その申請に対して処分をし、それが登録の拒否である。 -/
+@[provision "35_3_26/2", applies "15/3", term "不許可の処分をした" actor "経済産業大臣"
+  en "made the disposition of refusal"]
 def «登録を拒否した» (s : «第三十五条の三の二十六の申請の事実»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   match s.«第三十五条の三の二十六_処分» «登録の申請» with
-  | .«登録の拒否» _ => True
+  | some (.«登録の拒否» _) => True
   | _ => False
 
 instance (s : «第三十五条の三の二十六の申請の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
@@ -479,21 +514,30 @@ instance (s : «第三十五条の三の二十六の申請の事実») (a : Ref 
 @[provision "35_3_26/1"]
 def «登録を拒否する義務を満たす» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (w : «第三十五条の三の二十六の事実») (s : «第三十五条の三の二十六の申請の事実»)
+    (w : «第三十五条の三の二十六の登録の拒否の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  ∀ _d ∈ («登録を拒否する義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w s «申請者»
+  ∀ _d ∈ («登録を拒否する義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w «申請者»
       «登録の申請»).toList,
-    «登録を拒否した» s «登録の申請»
+    «登録を拒否した» w.«to第三十五条の三の二十六の申請の事実» «登録の申請»
 
-instance («基準日» : Date) (a : Nat) (w : «第三十五条の三の二十六の事実») (s : «第三十五条の三の二十六の申請の事実»)
+instance («基準日» : Date) (a : Nat) (w : «第三十五条の三の二十六の登録の拒否の事実»)
     (p : Ref «民法».«人») (x : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («登録を拒否する義務を満たす» «基準日» a w s p x) := by
+    Decidable («登録を拒否する義務を満たす» «基準日» a w p x) := by
   unfold «登録を拒否する義務を満たす»; infer_instance
+
+/-- 第二項: 第十五条第二項及び第三項の規定の準用。 -/
+@[provision "35_3_26/2", term "第十五条第二項及び第三項の規定は、第三十五条の三の二十四第一項の規定による登録の申請があつた場合に準用する"
+  en "Article 15(2) and (3) apply mutatis mutandis where an application for registration under Article 35-3-24(1) has been filed", entity]
+structure «第三十五条の三の二十六第二項の準用» where
+  deriving Repr, DecidableEq
 
 /-- 第二項（第十五条第三項の準用）: 経済産業大臣は、第三十五条の三の二十四第一項の規定による登録の申請があつた
 場合において、登録を拒否したときは、遅滞なく、その理由を示して、その旨を申請者に通知しなければならない。第三十五条
 の三の二十三の登録の権限を行使する行政機関（第四十八条）が申請者に対して負う。 -/
-@[provision "35_3_26/2", applies "15/3"]
+@[provision "35_3_26/2", applies "15/3",
+  term "経済産業大臣は、第十一条の許可の申請があつた場合において、不許可の処分をしたときは、遅滞なく、その理由を示して、その旨を申請者に通知しなければならない"
+  actor "経済産業大臣"
+  en "the Minister shall, where an application has been filed and a disposition of refusal has been made, notify the applicant thereof without delay, stating the reasons"]
 def «拒否の通知の義務» (s : «第三十五条の三の二十六の申請の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

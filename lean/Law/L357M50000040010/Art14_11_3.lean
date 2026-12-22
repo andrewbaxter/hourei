@@ -23,8 +23,8 @@ import Law.L356AC0000000059.Art13_3
   そのような行為をしたかを号ごとの行為の事実とし、一つの入力を読む定義とする。
 * `«第十四条の十一の三の内閣府令で定める行為»` は法第十三条の三の委任事項 `«第十三条の三第四号_内閣府令で定める
   行為»` に答える（defines）。`«第十四条の十一の三を適用した第十三条の三の禁止行為に該当する»` は、同条の内閣府令で
-  定める行為の事実を本条の判断で置き換えた状況（`«第十四条の十一の三を反映した第十三条の三の行為の事実»`。参照
-  符号化の `«第十四条の十一の三を反映した第十三条の三の行為»`）で同条を適用する。
+  定める行為の事実を本条の判断で置き換えた状況で同条を適用する（柱書の文の全体を範囲とする。置き換えた状況は
+  独立の定義としない。）。
 -/
 
 open Horei «銀行法»
@@ -53,13 +53,16 @@ structure «第十四条の十一の三の事実» extends «第十三条の三�
   «第十四条の十一の三_銀行としての取引上の優越的地位を不当に利用して顧客に不利益を与えた» :
     Ref «第十三条の三の行為» → Bool
 attribute [provision "14_11_3/1/2", term "自己の指定する事業者" en "business operator designated by the bank"] «銀行法施行規則».«第十四条の十一の三の事実».«第十四条の十一の三_銀行の指定する事業者である»
+attribute [provision "14_11_3/1/1", term "顧客に対し、その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項について告げず、又は誤解させるおそれのあることを告げる行為" en "the act of failing to inform the customer of important matters, in light of the customer's knowledge, experience, assets and purpose of the transaction and according to the content and manner of the business, or of informing them of something likely to mislead"] «銀行法施行規則».«第十四条の十一の三の事実».«第十四条の十一の三_顧客の知識経験財産の状況及び取引の目的を踏まえた重要な事項を告げず又は誤解させるおそれのあることを告げた»
+attribute [provision "14_11_3/1/2", term "不当に" en "unjustly"] «銀行法施行規則».«第十四条の十一の三の事実».«第十四条の十一の三_取引を行うことを条件として信用を供与することが不当である»
+attribute [provision "14_11_3/1/3", term "銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える" en "gives a disadvantage in the terms or performance of a transaction by unjustly using its superior bargaining position as a bank"] «銀行法施行規則».«第十四条の十一の三の事実».«第十四条の十一の三_銀行としての取引上の優越的地位を不当に利用して顧客に不利益を与えた»
 
 /-! ## 各号 -/
 
 /-- 第一号: 顧客に対し、その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を
 踏まえた重要な事項について告げず、又は誤解させるおそれのあることを告げる行為。 -/
-@[provision "14_11_3/1/1", term "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項" context "銀行"
-    en "important matters in light of the customer's knowledge, experience, assets and purpose (bank)"
+@[provision "14_11_3/1/1", term "顧客に対し、その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項について告げず、又は誤解させるおそれのあることを告げる行為"
+    en "the act of failing to inform the customer of important matters, in light of the customer's knowledge, experience, assets and purpose of the transaction and according to the content and manner of the business, or of informing them of something likely to mislead"
     status "open"]
 def «第十四条の十一の三第一号_重要な事項の不告知等» (w : «第十四条の十一の三の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
@@ -71,8 +74,8 @@ instance (w : «第十四条の十一の三の事実») (x : Ref «第十三条�
   unfold «第十四条の十一の三第一号_重要な事項の不告知等»; infer_instance
 
 /-- 第二号: 取引を行うことを条件とすることが不当である（判断を要する）。 -/
-@[provision "14_11_3/1/2", term "不当に" context "指定する事業者との取引を条件とする信用供与"
-    en "unjustly (credit conditioned on transactions with a designated business operator)" status "open"]
+@[provision "14_11_3/1/2", term "不当に"
+    en "unjustly" status "open"]
 def «第十四条の十一の三第二号_不当に» (w : «第十四条の十一の三の事実») (x : Ref «第十三条の三の行為») : Prop :=
   w.«第十四条の十一の三_取引を行うことを条件として信用を供与することが不当である» x = true
 
@@ -82,7 +85,8 @@ instance (w : «第十四条の十一の三の事実») (x : Ref «第十三条�
 
 /-- 第二号: 顧客に対し、不当に、自己の指定する事業者と取引を行うことを条件として、信用を供与し、又は信用の供与
 を約する行為（法第十三条の三第三号に掲げる行為を除く。）。「自己」は行為をした者である。 -/
-@[provision "14_11_3/1/2"]
+@[provision "14_11_3/1/2", term "顧客に対し、不当に、自己の指定する事業者と取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為（法第十三条の三第三号に掲げる行為を除く。）"
+    en "the act of extending or promising credit to a customer on the condition, unjustly, of transactions with a business operator it designates (excluding acts in Article 13-3(iii) of the Act)"]
 def «第十四条の十一の三第二号_指定する事業者との取引を条件とする信用供与» (w : «第十四条の十一の三の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
   unless'
@@ -109,7 +113,8 @@ instance (w : «第十四条の十一の三の事実») (x : Ref «第十三条�
 
 /-- 第三号: 顧客に対し、銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を
 与える行為（行為をした者が銀行であることを要する。）。 -/
-@[provision "14_11_3/1/3"]
+@[provision "14_11_3/1/3", term "顧客に対し、銀行としての取引上の優越的地位を不当に利用して、取引の条件又は実施について不利益を与える行為"
+    en "the act of giving a customer a disadvantage in the terms or performance of a transaction by unjustly using its superior bargaining position as a bank"]
 def «第十四条の十一の三第三号_銀行としての優越的地位の不当利用» (w : «第十四条の十一の三の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
   «第十三条の三_行為をした者が銀行である» w.«to第十三条の三の行為の事実» x ∧
@@ -134,20 +139,17 @@ instance (w : «第十四条の十一の三の事実») (x : Ref «第十三条�
     Decidable («第十四条の十一の三の内閣府令で定める行為» w x) := by
   unfold «第十四条の十一の三の内閣府令で定める行為»; infer_instance
 
-/-- 法第十三条の三の事実のうち、同条第四号の内閣府令で定める行為に該当するかを本条の判断で置き換えたもの。 -/
-@[provision "14_11_3/1"]
-def «第十四条の十一の三を反映した第十三条の三の行為の事実» (w : «第十四条の十一の三の事実») :
-    «第十三条の三の行為の事実» :=
-  { w.«to第十三条の三の行為の事実» with
-    «第十三条の三_顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当する» := fun x =>
-      if «第十四条の十一の三の内閣府令で定める行為» w x then true else false }
-
-/-- 第一項・法第十三条の三: 銀行がその業務に関してした当該行為が、本条の各号を同条第四号に当てはめて、同条の
-禁止行為に該当する（特定預金等契約の締結の業務に関しては第四号は除かれる。）。 -/
-@[provision "14_11_3/1"]
+/-- 第一項・法第十三条の三: 法第十三条の三第四号に規定する内閣府令で定める行為は本条各号に掲げる行為とする
+（同条の事実のうち、第四号の内閣府令で定める行為に該当するかを本条の判断で置き換える。）。銀行がその業務に関して
+した当該行為が、同条の禁止行為に該当する（特定預金等契約の締結の業務に関しては第四号は除かれる。）。 -/
+@[provision "14_11_3/1", term "法第十三条の三第四号に規定する内閣府令で定める行為は、次に掲げる行為とする"
+    en "the acts specified by Cabinet Office Order under Article 13-3(iv) of the Act are the following acts"]
 def «第十四条の十一の三を適用した第十三条の三の禁止行為に該当する» (w : «第十四条の十一の三の事実»)
     (x : Ref «第十三条の三の行為») : Prop :=
-  «第十三条の三の禁止行為に該当する» («第十四条の十一の三を反映した第十三条の三の行為の事実» w) x
+  «第十三条の三の禁止行為に該当する»
+    { w.«to第十三条の三の行為の事実» with
+      «第十三条の三_顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当する» := fun y =>
+        if «第十四条の十一の三の内閣府令で定める行為» w y then true else false } x
 
 instance (w : «第十四条の十一の三の事実») (x : Ref «第十三条の三の行為») :
     Decidable («第十四条の十一の三を適用した第十三条の三の禁止行為に該当する» w x) := by

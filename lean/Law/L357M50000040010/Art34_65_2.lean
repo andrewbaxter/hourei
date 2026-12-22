@@ -24,8 +24,7 @@ import Law.L357M50000040010.Art34_66
   する。
 * 分母は、業務規程等を交付し、又は送付した日（銀行業関係業者にした交付又は送付のうち次条の `«業務規程等»` に当たる
   ものの日で、二以上の日にわたるときは最も遅い日）に金融庁長官により公表されている銀行業関係業者（「全ての銀行業関係
-  業者」）の数とする。公表は銀行業関係業者についての事実（公表された日と公表を終えた日）とする（参照符号化は公表の
-  記録の一覧であつた。同じ者が公表を終えた後に再び公表される場合は表さない。）。
+  業者」）の数とする。公表は銀行業関係業者と日についての事実（その日に公表されているか）とする。
 * 本条は法第五十二条の六十二の `«異議を述べた銀行業関係業者の割合»` の算定方法を定める（defines）。分母が零のときは零
   とする（`Rat` の除算）。
 * 第三十四条の六十七の参照符号化は「交付し、又は送付した日」を最初の日としているが、本条括弧書（「第三十四条の六十七に
@@ -33,8 +32,6 @@ import Law.L357M50000040010.Art34_66
 * 次条は本条を import されるので、本条の銀行業関係業者の定義（種別の限定）を呼ばず法第二条の `«銀行業関係業者»` による。
 -/
 
--- lint: allow reference 34_65_2/1 除かれる「同条第四項各号…に掲げる基準に適合するために必要な事項」は異議の対象となつた事項の分類であり、業務規程がその基準に適合するかではない。異議がそれらの事項のみに係るかは法第五十二条の六十二の «算入される異議»（«第五十二条の六十七に掲げる事項のみに係る異議»）で判断する。
--- lint: allow reference 34_65_2/1 「第五項第一号に掲げる基準に適合するために必要な事項」も同じく異議の対象の分類であり、基準の充足ではない。«算入される異議» で判断する。
 
 open Horei «銀行法»
 
@@ -47,19 +44,16 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第三十四条の六十五の二: 割合の算定に必要な事実（次条の意見聴取の事実を拡張する。）。 -/
 @[provision "34_65_2/1", situation]
 structure «第三十四条の六十五の二の事実» extends «第三十四条の六十六の事実» where
-  /-- 金融庁長官がその銀行業関係業者を公表した日（公表されていなければ none）。 -/
-  «第三十四条の六十五の二_公表された日» : Ref «民法».«人» → Option Date
-  /-- その銀行業関係業者の公表を終えた日（公表が続いていれば none。公表された場合に限つて問う。）。 -/
-  «第三十四条の六十五の二_公表を終えた日» : Ref «民法».«人» → Option Date
-attribute [provision "34_65_2/1", term "金融庁長官により公表された日" actor "金融庁長官" paraphrase "金融庁長官により公表されている" en "date of publication by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の六十五の二の事実».«第三十四条の六十五の二_公表された日»
-attribute [provision "34_65_2/1", term "公表を終えた日" actor "金融庁長官" paraphrase "金融庁長官により公表されている" en "date on which the publication ended"] «銀行法施行規則».«第三十四条の六十五の二の事実».«第三十四条の六十五の二_公表を終えた日»
+  /-- その日に、その者が金融庁長官により公表されているか。 -/
+  «第三十四条の六十五の二_金融庁長官により公表されている» : Ref «民法».«人» → Date → Bool
+attribute [provision "34_65_2/1", term "金融庁長官により公表されている" actor "金融庁長官" en "published by the Commissioner of the Financial Services Agency (on the given date)"] «銀行法施行規則».«第三十四条の六十五の二の事実».«第三十四条の六十五の二_金融庁長官により公表されている»
 
 /-! ## 用語 -/
 
 /-- 業務規程（法第五十二条の六十二第一項第七号に規定する業務規程。以下この条、次条第一項及び第三十四条の七十七第二項に
 おいて同じ。）: 申請をしようとする者が業務規程等として交付し、又は送付したものが業務規程を含む（次条第一項第二号）。 -/
-@[provision "34_65_2/1", term "業務規程" context "施行規則第三十四条の六十五の二"
-    en "operational rules (Ordinance Article 34-65-2)"]
+@[provision "34_65_2/1", term "業務規程（同項第七号に規定する業務規程をいう。以下この条、次条第一項及び第三十四条の七十七第二項において同じ。）"
+    en "operational rules (meaning the operational rules prescribed in item (vii) of that paragraph; the same applies hereinafter in this Article, paragraph (1) of the following Article and Article 34-77(2))"]
 def «第三十四条の六十五の二_業務規程を交付し又は送付した» (w : «第三十四条の六十五の二の事実»)
     («交付» : Ref «第三十四条の六十六の業務規程等の交付») : Prop :=
   w.«第三十四条の六十六_業務規程を含む» «交付» = true
@@ -69,15 +63,16 @@ instance (w : «第三十四条の六十五の二の事実») (t : Ref «第三�
   unfold «第三十四条の六十五の二_業務規程を交付し又は送付した»; infer_instance
 
 /-- 申請に係る紛争解決等業務の種別（法第五十二条の六十二第四項）。 -/
-@[provision "34_65_2/1"]
+@[provision "34_65_2/1", term "当該申請により法第五十二条の六十二第一項の規定による指定を受けようとする紛争解決等業務の種別"
+    en "type of dispute resolution services for which designation under Article 52-62(1) of the Act is sought by that application"]
 def «第三十四条の六十五の二_申請に係る種別» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : «紛争解決等業務の種別» :=
   w.«申請に係る種別» «申請»
 
 /-- 銀行業関係業者（法第二条第三十二項に規定する銀行業関係業者をいい、当該申請により法第五十二条の六十二第一項の規定に
 よる指定を受けようとする紛争解決等業務の種別に係るものに限る。以下この章において同じ。）。 -/
-@[provision "34_65_2/1", term "銀行業関係業者" context "施行規則第三十四条の六十五の二"
-    en "banking-related business operator (Ordinance Article 34-65-2)"]
+@[provision "34_65_2/1", term "銀行業関係業者（法第二条第三十二項に規定する銀行業関係業者をいい、当該申請により法第五十二条の六十二第一項の規定による指定を受けようとする紛争解決等業務の種別に係るものに限る。以下この章において同じ。）"
+    en "banking-related business operator (meaning a banking-related business operator prescribed in Article 2(32) of the Act, limited to those relating to the type of dispute resolution services for which designation under Article 52-62(1) of the Act is sought by that application; the same applies hereinafter in this Chapter)"]
 def «第三十四条の六十五の二_銀行業関係業者» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») («銀行業関係業者» : Ref «民法».«人») : Prop :=
   «種別に係る銀行業関係業者» w.«to第五十二条の六十二の事実» («第三十四条の六十五の二_申請に係る種別» w «申請»)
@@ -89,7 +84,8 @@ instance (w : «第三十四条の六十五の二の事実») (a : Ref «第五�
 
 /-- 意見書（申請をしようとする者に対して業務規程の内容についての異議の有無並びに異議がある場合にはその内容及び理由を記載
 した書面。次条において同じ。）: 申請について、その銀行業関係業者が意見書を提出した（次条の提出を受けた意見書がある。）。 -/
-@[provision "34_65_2/1", term "意見書" en "written opinion"]
+@[provision "34_65_2/1", term "同項の申請をしようとする者に対して業務規程（同項第七号に規定する業務規程をいう。以下この条、次条第一項及び第三十四条の七十七第二項において同じ。）の内容についての異議の有無並びに異議がある場合にはその内容及び理由を記載した書面（次条において「意見書」という。）を提出して"
+    en "submitting, to the person intending to file the application under that paragraph, a document stating whether there are objections to the content of the operational rules and, if any, their content and reasons (referred to as a \"written opinion\" in the following Article)"]
 def «第三十四条の六十五の二_意見書を提出した» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») («銀行業関係業者» : Ref «民法».«人») : Prop :=
   (w.«第三十四条の六十六_提出を受けた意見書» «申請» «銀行業関係業者»).isEmpty = false
@@ -101,7 +97,8 @@ instance (w : «第三十四条の六十五の二の事実») (a : Ref «第五�
 /-- その銀行業関係業者が、意見書を提出して、手続実施基本契約の内容（法第五十二条の六十七第二項各号に掲げる事項を除く。）
 その他の業務規程の内容（同条第三項の事項並びに同条第四項各号及び第五項第一号の基準に適合するために必要な事項を除く。）
 について異議（合理的な理由が付されたものに限る。）を述べた（法第五十二条の六十二の `«算入される異議»`）。 -/
-@[provision "34_65_2/1"]
+@[provision "34_65_2/1", term "同項の申請をしようとする者に対して業務規程（同項第七号に規定する業務規程をいう。以下この条、次条第一項及び第三十四条の七十七第二項において同じ。）の内容についての異議の有無並びに異議がある場合にはその内容及び理由を記載した書面（次条において「意見書」という。）を提出して手続実施基本契約の解除に関する事項その他の手続実施基本契約の内容（法第五十二条の六十七第二項各号に掲げる事項を除く。）その他の業務規程の内容（法第五十二条の六十七第三項の規定によりその内容とするものでなければならないこととされる事項並びに同条第四項各号及び第五項第一号に掲げる基準に適合するために必要な事項を除く。）について異議（合理的な理由が付されたものに限る。）を述べた"
+    en "submitted a written opinion to the applicant and stated objections (limited to those with reasonable grounds) to matters concerning the cancellation of the basic contract for implementation of procedures and other content of that contract (excluding matters listed in the items of Article 52-67(2) of the Act) and other content of the operational rules (excluding matters required by Article 52-67(3) of the Act and matters necessary to conform to the standards in items of paragraph (4) and item (i) of paragraph (5) of that Article)"]
 def «第三十四条の六十五の二_異議を述べた» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») («銀行業関係業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十五の二_意見書を提出した» w «申請» «銀行業関係業者» ∧
@@ -114,7 +111,8 @@ instance (w : «第三十四条の六十五の二の事実») (a : Ref «第五�
 /-- 業務規程等を交付し、又は送付した日（二以上の日にわたつて交付し、又は送付した場合には、最も遅い日。第三十四条の
 六十七において同じ。）。申請について銀行業関係業者にした交付又は送付のうち、次条第一項第二号の業務規程等（業務規程を
 含む。）に当たるものの日のうち最も遅い日（なければ none）。 -/
-@[provision "34_65_2/1", term "業務規程等を交付し、又は送付した日" en "date of delivery of the operational rules etc."]
+@[provision "34_65_2/1", term "当該申請をしようとする者が次条第一項第二号に規定する業務規程等を交付し、又は送付した日（二以上の日にわたつて交付し、又は送付した場合には、最も遅い日。第三十四条の六十七において同じ。）"
+    en "the day on which the applicant delivered or sent the operational rules etc. prescribed in paragraph (1)(ii) of the following Article (if delivered or sent over two or more days, the latest day; the same applies in Article 34-67)"]
 def «第三十四条の六十五の二_業務規程等を交付し又は送付した日» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : Option Date :=
   ((((w.«この状況の人».filter fun p => decide («第三十四条の六十五の二_銀行業関係業者» w «申請» p)).flatMap
@@ -123,25 +121,15 @@ def «第三十四条の六十五の二_業務規程等を交付し又は送付�
           «第三十四条の六十五の二_業務規程を交付し又は送付した» w t)).map
     fun t => (w.«第三十四条の六十六_交付日» t).ordinal).max?.map Date.ofOrdinal
 
-/-- 日 d にその者が金融庁長官により公表されている（公表された日以後で、公表を終えた日の前）。 -/
-@[provision "34_65_2/1"]
-def «第三十四条の六十五の二_日に公表されている» (w : «第三十四条の六十五の二の事実») (d : Date)
-    («銀行業関係業者» : Ref «民法».«人») : Prop :=
-  ∃ s, w.«第三十四条の六十五の二_公表された日» «銀行業関係業者» = some s ∧ s ≤ d ∧
-    ∀ e ∈ (w.«第三十四条の六十五の二_公表を終えた日» «銀行業関係業者»).toList, d < e
-
-instance (w : «第三十四条の六十五の二の事実») (d : Date) (p : Ref «民法».«人») :
-    Decidable («第三十四条の六十五の二_日に公表されている» w d p) := by
-  unfold «第三十四条の六十五の二_日に公表されている»; infer_instance
-
 /-- 全ての銀行業関係業者（次条及び第三十四条の六十八第二項において同じ。）: 業務規程等を交付し、又は送付した日に金融庁
 長官により公表されている銀行業関係業者。その者はその一である。 -/
-@[provision "34_65_2/1", term "全ての銀行業関係業者" en "all banking-related business operators"]
+@[provision "34_65_2/1", term "当該申請をしようとする者が次条第一項第二号に規定する業務規程等を交付し、又は送付した日（二以上の日にわたつて交付し、又は送付した場合には、最も遅い日。第三十四条の六十七において同じ。）に金融庁長官により公表されている銀行業関係業者（次条及び第三十四条の六十八第二項において「全ての銀行業関係業者」という。）"
+    en "banking-related business operators published by the Commissioner of the Financial Services Agency on the day on which the applicant delivered or sent the operational rules etc. (referred to as \"all banking-related business operators\" in the following Article and Article 34-68(2))"]
 def «第三十四条の六十五の二_全ての銀行業関係業者» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») («銀行業関係業者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十五の二_銀行業関係業者» w «申請» «銀行業関係業者» ∧
     ∃ d ∈ («第三十四条の六十五の二_業務規程等を交付し又は送付した日» w «申請»).toList,
-      «第三十四条の六十五の二_日に公表されている» w d «銀行業関係業者»
+      w.«第三十四条の六十五の二_金融庁長官により公表されている» «銀行業関係業者» d = true
 
 instance (w : «第三十四条の六十五の二の事実») (a : Ref «第五十二条の六十二第一項の指定の申請»)
     (p : Ref «民法».«人») : Decidable («第三十四条の六十五の二_全ての銀行業関係業者» w a p) := by
@@ -150,7 +138,8 @@ instance (w : «第三十四条の六十五の二の事実») (a : Ref «第五�
 /-! ## 割合の算定 -/
 
 /-- 分子: 意見書を提出して異議（合理的な理由が付されたものに限る。）を述べた銀行業関係業者の数（状況の人のうち）。 -/
-@[provision "34_65_2/1"]
+@[provision "34_65_2/1", term "同項の申請をしようとする者に対して業務規程（同項第七号に規定する業務規程をいう。以下この条、次条第一項及び第三十四条の七十七第二項において同じ。）の内容についての異議の有無並びに異議がある場合にはその内容及び理由を記載した書面（次条において「意見書」という。）を提出して手続実施基本契約の解除に関する事項その他の手続実施基本契約の内容（法第五十二条の六十七第二項各号に掲げる事項を除く。）その他の業務規程の内容（法第五十二条の六十七第三項の規定によりその内容とするものでなければならないこととされる事項並びに同条第四項各号及び第五項第一号に掲げる基準に適合するために必要な事項を除く。）について異議（合理的な理由が付されたものに限る。）を述べた銀行業関係業者（法第二条第三十二項に規定する銀行業関係業者をいい、当該申請により法第五十二条の六十二第一項の規定による指定を受けようとする紛争解決等業務の種別に係るものに限る。以下この章において同じ。）の数"
+    en "number of banking-related business operators that submitted a written opinion and stated objections"]
 def «第三十四条の六十五の二_異議を述べた銀行業関係業者の数» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : Nat :=
   w.«この状況の人».countP (fun p =>
@@ -158,15 +147,16 @@ def «第三十四条の六十五の二_異議を述べた銀行業関係業者�
 
 /-- 分母: 業務規程等を交付し、又は送付した日に金融庁長官により公表されている銀行業関係業者（全ての銀行業関係業者）の数
 （状況の人のうち）。 -/
-@[provision "34_65_2/1"]
+@[provision "34_65_2/1", term "当該申請をしようとする者が次条第一項第二号に規定する業務規程等を交付し、又は送付した日（二以上の日にわたつて交付し、又は送付した場合には、最も遅い日。第三十四条の六十七において同じ。）に金融庁長官により公表されている銀行業関係業者（次条及び第三十四条の六十八第二項において「全ての銀行業関係業者」という。）の数"
+    en "number of all banking-related business operators"]
 def «第三十四条の六十五の二_全ての銀行業関係業者の数» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : Nat :=
   w.«この状況の人».countP (fun p => decide («第三十四条の六十五の二_全ての銀行業関係業者» w «申請» p))
 
 /-- 法第五十二条の六十二第一項第八号の割合の算定は、異議を述べた銀行業関係業者の数を全ての銀行業関係業者の数で除して
 行うものとする（全ての銀行業関係業者の数が零のときは零）。 -/
-@[provision "34_65_2/1", term "法第五十二条の六十二第一項第八号の割合の算定"
-    en "calculation of the ratio under Article 52-62(1)(viii) of the Act", defines «銀行法».«異議を述べた銀行業関係業者の割合»]
+@[provision "34_65_2/1", term "法第五十二条の六十二第一項第八号の割合の算定は、同項の申請をしようとする者に対して業務規程（同項第七号に規定する業務規程をいう。以下この条、次条第一項及び第三十四条の七十七第二項において同じ。）の内容についての異議の有無並びに異議がある場合にはその内容及び理由を記載した書面（次条において「意見書」という。）を提出して手続実施基本契約の解除に関する事項その他の手続実施基本契約の内容（法第五十二条の六十七第二項各号に掲げる事項を除く。）その他の業務規程の内容（法第五十二条の六十七第三項の規定によりその内容とするものでなければならないこととされる事項並びに同条第四項各号及び第五項第一号に掲げる基準に適合するために必要な事項を除く。）について異議（合理的な理由が付されたものに限る。）を述べた銀行業関係業者（法第二条第三十二項に規定する銀行業関係業者をいい、当該申請により法第五十二条の六十二第一項の規定による指定を受けようとする紛争解決等業務の種別に係るものに限る。以下この章において同じ。）の数を当該申請をしようとする者が次条第一項第二号に規定する業務規程等を交付し、又は送付した日（二以上の日にわたつて交付し、又は送付した場合には、最も遅い日。第三十四条の六十七において同じ。）に金融庁長官により公表されている銀行業関係業者（次条及び第三十四条の六十八第二項において「全ての銀行業関係業者」という。）の数で除して行うものとする"
+    en "the ratio under Article 52-62(1)(viii) of the Act is calculated by dividing the number of banking-related business operators that stated objections by the number of all banking-related business operators", defines «銀行法».«異議を述べた銀行業関係業者の割合»]
 def «第三十四条の六十五の二_割合» (w : «第三十四条の六十五の二の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : Rat :=
   («第三十四条の六十五の二_異議を述べた銀行業関係業者の数» w «申請» : Rat) /

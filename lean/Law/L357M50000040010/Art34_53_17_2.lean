@@ -61,18 +61,17 @@ structure «第三十四条の五十三の十七の二の事実» extends «第�
   «第三十四条の五十三の十七の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» :
     Ref «第五十二条の四十五の二_第三十八条の行為» → Bool
 
-/-- 当該行為に係る代理又は媒介。 -/
-@[provision "34_53_17_2/1"]
-def «第三十四条の五十三の十七の二_代理又は媒介» (w : «第三十四条の五十三の十七の二の事実»)
-    (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Ref «第五十二条の四十五の二の代理又は媒介» :=
-  w.«第五十二条の四十五の二_第三十八条の行為に係る代理又は媒介» x
+attribute [provision "34_53_17_2/1/1", term "第三十四条の五十三各号に掲げる行為" en "the acts listed in the items of Article 34-53"] «銀行法施行規則».«第三十四条の五十三の十七の二の事実».«第三十四条の五十三の十七の二_第五十二条の四十五の行為としての当該行為»
+attribute [provision "34_53_17_2/1/2", term "虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする" en "makes a false representation or a representation likely to cause misunderstanding on important matters"] «銀行法施行規則».«第三十四条の五十三の十七の二の事実».«第三十四条の五十三の十七の二_勧誘に関し虚偽の表示又は重要な事項につき誤解を生ぜしめるべき表示をした»
+attribute [provision "34_53_17_2/1/3", term "顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）" en "the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)"] «銀行法施行規則».«第三十四条の五十三の十七の二の事実».«第三十四条の五十三の十七の二_特別の利益の提供を約し又は提供した»
+attribute [provision "34_53_17_2/1/4", term "迷惑を覚えさせるような時間に電話又は訪問により勧誘する" en "solicits by telephone or visit at a time that causes nuisance"] «銀行法施行規則».«第三十四条の五十三の十七の二の事実».«第三十四条の五十三の十七の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した»
 
 /-- 第二号〜第四号: 当該行為が係る契約（代理又は媒介に係る契約）が特定預金等契約である（法第十三条の四）。 -/
-@[provision "34_53_17_2/1"]
+@[provision "34_53_17_2/1/2", term "特定預金等契約" en "specified deposit contract"]
 def «第三十四条の五十三の十七の二_特定預金等契約に係る» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   «第十三条の四の特定預金等契約» w.«to第十三条の四の特定預金等契約の事実»
-    (w.«第五十二条の四十五の二_代理又は媒介に係る契約» («第三十四条の五十三の十七の二_代理又は媒介» w x))
+    (w.«第五十二条の四十五の二_代理又は媒介に係る契約» (w.«第五十二条の四十五の二_準用する規定の行為等に係る代理又は媒介» (Sum.inr (Sum.inl x))))
 
 instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref «第五十二条の四十五の二_第三十八条の行為») :
     Decidable («第三十四条の五十三の十七の二_特定預金等契約に係る» w x) := by
@@ -81,7 +80,7 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
 /-! ## 各号 -/
 
 /-- 第一号: 第三十四条の五十三各号に掲げる行為。 -/
-@[provision "34_53_17_2/1/1"]
+@[provision "34_53_17_2/1/1", term "第三十四条の五十三各号に掲げる行為" en "the acts listed in the items of Article 34-53"]
 def «第三十四条の五十三の十七の二第一号_第三十四条の五十三各号に掲げる行為» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   «第三十四条の五十三の内閣府令で定める行為» w.«to第三十四条の五十三の事実»
@@ -92,8 +91,8 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
   unfold «第三十四条の五十三の十七の二第一号_第三十四条の五十三各号に掲げる行為»; infer_instance
 
 /-- 第二号: 虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をした（判断を要する）。 -/
-@[provision "34_53_17_2/1/2", term "重要な事項につき誤解を生ぜしめるべき表示" context "銀行代理業者の勧誘"
-    en "misleading representation on important matters (solicitation by bank agent)" status "open"]
+@[provision "34_53_17_2/1/2", term "虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする"
+    en "makes a false representation or a representation likely to cause misunderstanding on important matters" status "open"]
 def «第三十四条の五十三の十七の二第二号_虚偽表示等をした» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   w.«第三十四条の五十三の十七の二_勧誘に関し虚偽の表示又は重要な事項につき誤解を生ぜしめるべき表示をした» x = true
@@ -104,7 +103,7 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
 
 /-- 第二号: 特定預金等契約の締結の勧誘に関して、虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする
 行為。 -/
-@[provision "34_53_17_2/1/2"]
+@[provision "34_53_17_2/1/2", term "特定預金等契約の締結の勧誘に関して、虚偽の表示をし、又は重要な事項につき誤解を生ぜしめるべき表示をする行為" en "the act of making a false or misleading representation in connection with soliciting the conclusion of a specified deposit contract"]
 def «第三十四条の五十三の十七の二第二号_虚偽表示等» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   «第三十四条の五十三の十七の二_特定預金等契約に係る» w x ∧ «第三十四条の五十三の十七の二第二号_虚偽表示等をした» w x
@@ -114,8 +113,8 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
   unfold «第三十四条の五十三の十七の二第二号_虚偽表示等»; infer_instance
 
 /-- 第三号: 特別の利益の提供を約し、又は提供した（判断を要する）。 -/
-@[provision "34_53_17_2/1/3", term "特別の利益" context "銀行代理業者・特定預金等契約"
-    en "special benefit (bank agent, specified deposit contract)" status "open"]
+@[provision "34_53_17_2/1/3", term "顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）"
+    en "the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)" status "open"]
 def «第三十四条の五十三の十七の二第三号_特別の利益の提供等をした» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   w.«第三十四条の五十三の十七の二_特別の利益の提供を約し又は提供した» x = true
@@ -126,7 +125,7 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
 
 /-- 第三号: 特定預金等契約につき、顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に
 対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）。 -/
-@[provision "34_53_17_2/1/3"]
+@[provision "34_53_17_2/1/3", term "特定預金等契約につき、顧客若しくはその指定した者に対し、特別の利益の提供を約し、又は顧客若しくは第三者に対し特別の利益を提供する行為（第三者をして特別の利益の提供を約させ、又はこれを提供させる行為を含む。）" en "regarding a specified deposit contract, the act of promising or providing a special benefit to the customer, a person the customer designates or a third party (including having a third party promise or provide it)"]
 def «第三十四条の五十三の十七の二第三号_特別の利益の提供» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   «第三十四条の五十三の十七の二_特定預金等契約に係る» w x ∧
@@ -137,8 +136,8 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
   unfold «第三十四条の五十三の十七の二第三号_特別の利益の提供»; infer_instance
 
 /-- 第四号: 迷惑を覚えさせるような時間に電話又は訪問により勧誘した（判断を要する）。 -/
-@[provision "34_53_17_2/1/4", term "迷惑を覚えさせるような時間" context "銀行代理業者の勧誘"
-    en "time that causes nuisance (solicitation by bank agent)" status "open"]
+@[provision "34_53_17_2/1/4", term "迷惑を覚えさせるような時間に電話又は訪問により勧誘する"
+    en "solicits by telephone or visit at a time that causes nuisance" status "open"]
 def «第三十四条の五十三の十七の二第四号_迷惑時間の勧誘をした» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
   w.«第三十四条の五十三の十七の二_迷惑を覚えさせるような時間に電話又は訪問により勧誘した» x = true
@@ -147,23 +146,14 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
     Decidable («第三十四条の五十三の十七の二第四号_迷惑時間の勧誘をした» w x) := by
   unfold «第三十四条の五十三の十七の二第四号_迷惑時間の勧誘をした»; infer_instance
 
-/-- 第四号: 勧誘の相手方である顧客（行為に係る代理又は媒介の契約の相手方）が個人である（民法）。 -/
-@[provision "34_53_17_2/1/4"]
-def «第三十四条の五十三の十七の二第四号_顧客が個人である» (w : «第三十四条の五十三の十七の二の事実»)
-    (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
-  «民法».«個人» (w.«人としての事実»
-    («第五十二条の四十五の二_顧客» w.«to第五十二条の四十五の二の事実» («第三十四条の五十三の十七の二_代理又は媒介» w x)))
-
-instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref «第五十二条の四十五の二_第三十八条の行為») :
-    Decidable («第三十四条の五十三の十七の二第四号_顧客が個人である» w x) := by
-  unfold «第三十四条の五十三の十七の二第四号_顧客が個人である»; infer_instance
-
-/-- 第四号: 特定預金等契約の締結又は解約に関し、顧客（個人に限る。）に迷惑を覚えさせるような時間に電話又は訪問により
-勧誘する行為。 -/
-@[provision "34_53_17_2/1/4"]
+/-- 第四号: 特定預金等契約の締結又は解約に関し、顧客（個人に限る。行為に係る代理又は媒介の
+契約の相手方である顧客が個人である（民法）。）に迷惑を覚えさせるような時間に電話又は訪問により勧誘する行為。 -/
+@[provision "34_53_17_2/1/4", term "特定預金等契約の締結又は解約に関し、顧客（個人に限る。）に迷惑を覚えさせるような時間に電話又は訪問により勧誘する行為" en "the act of soliciting a customer (individuals only) by telephone or visit at a time that causes nuisance, in connection with concluding or cancelling a specified deposit contract"]
 def «第三十四条の五十三の十七の二第四号_迷惑時間の勧誘» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
-  «第三十四条の五十三の十七の二第四号_顧客が個人である» w x ∧
+  «民法».«個人» (w.«人としての事実»
+      («第五十二条の四十五の二_顧客» w.«to第五十二条の四十五の二の事実»
+        (w.«第五十二条の四十五の二_準用する規定の行為等に係る代理又は媒介» (Sum.inr (Sum.inl x))))) ∧
     «第三十四条の五十三の十七の二_特定預金等契約に係る» w x ∧
     «第三十四条の五十三の十七の二第四号_迷惑時間の勧誘をした» w x
 
@@ -189,21 +179,17 @@ instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref 
     Decidable («第三十四条の五十三の十七の二の内閣府令で定める行為» w x) := by
   unfold «第三十四条の五十三の十七の二の内閣府令で定める行為»; infer_instance
 
-/-- 法第五十二条の四十五の二（金融商品取引法第三十八条）の事実のうち、行為が同条第九号の内閣府令で定める行為に当たる
-かを本条の判断で置き換えたもの。 -/
-@[provision "34_53_17_2/1"]
-def «第三十四条の五十三の十七の二を反映した第五十二条の四十五の二の事実» (w : «第三十四条の五十三の十七の二の事実») :
-    «第五十二条の四十五の二の事実» :=
-  { w.«to第五十二条の四十五の二の事実» with
-    «第五十二条の四十五の二_第三十八条第九号の内閣府令で定める行為に当たる» := fun x =>
-      if «第三十四条の五十三の十七の二の内閣府令で定める行為» w x then true else false }
-
-/-- 第一項・法第五十二条の四十五の二（金融商品取引法第三十八条）: 当該行為が、本条の各号を同条第九号に当てはめて、
+/-- 第一項・法第五十二条の四十五の二（金融商品取引法第三十八条）: 同条第九号に規定する内閣府令で定める行為は本条各号
+に掲げる行為とする（同条の事実のうち、第九号の内閣府令で定める行為に当たるかを本条の判断で置き換える。）。当該行為が、
 準用する同条に違反する。 -/
-@[provision "34_53_17_2/1"]
+@[provision "34_53_17_2/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十八条第九号に規定する内閣府令で定める行為は、次に掲げる行為とする"
+    en "the acts specified by Cabinet Office Order under Article 38(ix) of the FIEA as applied by Article 52-45-2 of the Act are the following acts"]
 def «第三十四条の五十三の十七の二を適用した第三十八条に違反する» (w : «第三十四条の五十三の十七の二の事実»)
     (x : Ref «第五十二条の四十五の二_第三十八条の行為») : Prop :=
-  «第五十二条の四十五の二_第三十八条に違反する» («第三十四条の五十三の十七の二を反映した第五十二条の四十五の二の事実» w) x
+  «第五十二条の四十五の二_第三十八条に違反する»
+    { w.«to第五十二条の四十五の二の事実» with
+      «第五十二条の四十五の二_第三十八条第九号の内閣府令で定める行為に当たる» := fun y =>
+        if «第三十四条の五十三の十七の二の内閣府令で定める行為» w y then true else false } x
 
 instance (w : «第三十四条の五十三の十七の二の事実») (x : Ref «第五十二条の四十五の二_第三十八条の行為») :
     Decidable («第三十四条の五十三の十七の二を適用した第三十八条に違反する» w x) := by

@@ -44,7 +44,9 @@ def «世界» (p k s : Nat) (rels : List (Ref «法人等の間の関係»)) : 
   { «全関係» with
     «この状況の人» := [«P», «C», «K», «S», «甲», «乙», «丙»]
     «人としての事実» := fun q => if q = «甲» ∨ q = «乙» ∨ q = «丙» then «個人» else «内国法人»
-    «組織の形態» := fun _ => .«株式会社»
+    «会社である» := fun _ => true
+    «株式会社である» := fun _ => true
+    «一般社団法人である» := fun _ => false
     «総株主又は総出資者の議決権の数» := fun _ => 1000
     «特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数» := fun _ => 0
     «保有する議決権» := fun q =>
@@ -62,7 +64,6 @@ def «世界» (p k s : Nat) (rels : List (Ref «法人等の間の関係»)) : 
     «重要な影響の関係» := fun q => if q = «P» then [«PがCに影響», «PがSに影響»] else []
     «支配等をする法人等» := fun _ => [«P»]
     «相手方の法人等» := fun r => if r = «PがSを» ∨ r = «PがSに影響» then «S» else «C»
-    «特定関係者の判断に関係する者» := fun _ => []
     «組合その他これらに準ずる事業体である» := fun _ => false
     «第五十二条の六十の二_政令で定める金融業を行う者に該当する» := fun _ => false
     «金融サービス提供法第十二条の登録で預金等媒介業務の種別に係るものを受けている» := fun _ => false
@@ -95,7 +96,7 @@ def «世界» (p k s : Nat) (rels : List (Ref «法人等の間の関係»)) : 
     «連結財務諸表規則の特例により連結財務諸表を作成する» := fun _ => false
     «第十四条の七_第一項各号と同様に取り扱われている» := fun _ _ => false
     «第十四条の七_第二項各号と同様に取り扱われている» := fun _ _ => false
-    «第十四条の七_特別目的会社の別» := fun _ => .«その他の法人等» }
+    «第十四条の七_特別目的会社の別» := fun _ => none }
 
 /-- P が C の意思決定機関を支配している法人等に当たる。 -/
 def «支» (w : «第十四条の七の事実») : Prop := «第十四条の七_意思決定機関を支配している法人等» w «P» «C»
@@ -175,7 +176,9 @@ example : ¬ «支» { «世界» 600 0 0 [] with
     «人としての事実» := fun q => if q = «C» ∨ q = «甲» ∨ q = «乙» ∨ q = «丙» then «個人» else «内国法人» } := by decide
 -- 組合その他これらに準ずる事業体は法人等である（会社でなくても。）。
 example : «支» { «世界» 600 0 0 [] with
-    «組織の形態» := fun q => if q = «C» then .«その他の法人» else .«株式会社»
+    «会社である» := fun q => if q = «C» then false else true
+    «株式会社である» := fun q => if q = «C» then false else true
+    «一般社団法人である» := fun q => if q = «C» then false else false
     «組合その他これらに準ずる事業体である» := fun q => q == «C» } := by decide
 -- 第三項: 特例企業会計基準等適用法人等は第一項によらず、同様に取り扱われているかによる。
 example : ¬ «支» { «世界» 600 0 0 [] with
@@ -187,23 +190,23 @@ example : ¬ «支» { «世界» 0 0 0 [] with
     «第十四条の七_第一項各号と同様に取り扱われている» := fun _ _ => true } := by decide
 -- 第五項: C が P から資産を譲り受けた特別目的会社であれば、P の子法人等に該当しないと推定する。推定が覆されれば第一項
 -- による。
-def «SPC» (k : «第十四条の七の特別目的会社の別») («遂行» «覆された» : Bool) («譲渡» : Ref «民法».«人») :
+def «SPC» (k : Option «第十四条の七の特別目的会社の別») («遂行» «覆された» : Bool) («譲渡» : Ref «民法».«人») :
     «第十四条の七の事実» :=
   { «世界» 600 0 0 [] with
-    «第十四条の七_特別目的会社の別» := fun q => if q = «C» then k else .«その他の法人等»
+    «第十四条の七_特別目的会社の別» := fun q => if q = «C» then k else none
     «第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立» := fun _ => true
     «第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている» := fun _ => «遂行»
     «第三十四条の六十三の二十四_資産を譲渡した» := fun p c => p == «譲渡» && c == «C»
     «第三十四条の六十三の二十四_推定が覆された» := fun _ _ => «覆された» }
-example : ¬ «支» («SPC» .«特定目的会社» true false «P») := by decide
-example : «支» («SPC» .«特定目的会社» true true «P») := by decide
+example : ¬ «支» («SPC» (some .«特定目的会社») true false «P») := by decide
+example : «支» («SPC» (some .«特定目的会社») true true «P») := by decide
 -- 同様の事業体も特別目的会社。目的に従つて適切に遂行されていなければ推定しない。
-example : ¬ «支» («SPC» .«事業内容の変更が制限されている同様の事業体» true false «P») := by decide
-example : «支» («SPC» .«特定目的会社» false false «P») := by decide
+example : ¬ «支» («SPC» (some .«事業内容の変更が制限されている同様の事業体») true false «P») := by decide
+example : «支» («SPC» (some .«特定目的会社») false false «P») := by decide
 -- 特別目的会社でなければ推定しない。
-example : «支» («SPC» .«その他の法人等» true false «P») := by decide
+example : «支» («SPC» none true false «P») := by decide
 -- 譲渡法人等でない法人等には推定は働かない。
-example : «支» («SPC» .«特定目的会社» true false «Q») := by decide
+example : «支» («SPC» (some .«特定目的会社») true false «Q») := by decide
 -- 関係: P が単独で C を支配する関係は本条の関係であり、P が S を支配する関係（P は S の 30% しか所有しない。）は当たらない。
 example : «第十四条の七_意思決定機関の支配の関係» («世界» 510 0 0 []) «PがCを» := by decide
 example : ¬ «第十四条の七_意思決定機関の支配の関係» («世界» 510 0 0 []) «PがSを» := by decide

@@ -45,7 +45,6 @@ import Law.L336AC0000000159.Art35_3_59
 -/
 
 -- lint: allow reference 35_3_57/2/3 第三号は同意の内容（第三十五条の三の四十七第一項の規定による依頼に応じて提供する旨）を定めるにとどまり、同項の依頼の要件を判断しない。同意がその内容のものであるかを入力として問い、依頼の要件は同条の «第一項の依頼を受けた» による。
--- lint: allow party 35_3_57/1 「当該利用者又は購入者若しくは役務の提供を受ける者」は依頼した特定信用情報の本人（«依頼に係る本人»）であり、その者が利用者又は購入者等であることは第三十条の二第三項の特定信用情報の定義（«特定信用情報»。第三十五条の三の五十九の依頼の定義が呼ぶ）が含む。«利用者又は購入者等» は第三十八条の取引・第三十九条の調査についての定義であり、本項の依頼はそれらに係らない。
 
 open Horei
 
@@ -58,12 +57,12 @@ namespace «第三十五条の三の五十七»
 /-! ## 事実 -/
 
 /-- 本人から得た一の同意。 -/
-@[provision "35_3_57/1", entity]
+@[provision "35_3_57/1", term "同意" en "consent", entity]
 structure «第三十五条の三の五十七の同意» where
   deriving Repr, DecidableEq
 
 /-- 同意した事項。 -/
-@[provision "35_3_57/1"]
+@[provision "35_3_57/2", term "次に掲げる同意" en "the consents listed (what a consent is to)"]
 inductive «第三十五条の三の五十七_同意の事項» where
   /-- 第一項: 加入指定信用情報機関への特定信用情報の提供の依頼。 -/
   | «提供の依頼»
@@ -77,7 +76,7 @@ inductive «第三十五条の三の五十七_同意の事項» where
 
 /-- 第一項〜第三項の判断に必要な、依頼・受領契約と本人の同意、同意に関する記録の事実（第三十五条の三の五十九の事実を
 拡張する。）。 -/
-@[provision "35_3_57/1", situation]
+@[provision "35_3_57", situation]
 structure «第三十五条の三の五十七の事実» extends «第三十五条の三の五十九».«第三十五条の三の五十九の事実» where
   /-- 第一項: その依頼が、同意を要しない場合として経済産業省令で定める場合に該当するか（委任事項）。 -/
   «第三十五条の三の五十七_経済産業省令で定める場合に該当する» :
@@ -100,16 +99,25 @@ structure «第三十五条の三の五十七の事実» extends «第三十五�
   /-- 第三項: その同意に関する記録を経済産業省令で定めるところにより作成し、保存しているか（委任事項）。 -/
   «第三十五条の三の五十七_記録を経済産業省令で定めるところにより作成し保存している» :
     Ref «第三十五条の三の五十七の同意» → Bool
-attribute [provision "35_3_57/1", term "依頼について得た同意" paraphrase "書面又は電磁的方法による同意を得なければならない" en "consents obtained for the request"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_依頼について得た同意»
-attribute [provision "35_3_57/2", term "受領契約について得た同意" paraphrase "次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得なければならない" en "consents obtained for the receipt contract"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_受領契約について得た同意»
-attribute [provision "35_3_57/1", term "同意を得た日" paraphrase "同意を得なければならない" en "date on which consent was obtained"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_同意を得た日»
-attribute [provision "35_3_57/1", term "書面又は電磁的方法による同意である" paraphrase "書面又は電磁的方法による同意" en "was given in writing or by electromagnetic means"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_書面又は電磁的方法による»
+
+attribute [provision "35_3_57/1", term "経済産業省令で定める場合" en "cases specified by ordinance of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_経済産業省令で定める場合に該当する»
+attribute [provision "35_3_57/1", term "当該利用者又は購入者若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得" en "obtains consent from that user, purchaser or service recipient in writing or by electromagnetic means (for the request)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_依頼について得た同意»
+attribute [provision "35_3_57/2", term "次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得" en "obtains the listed consents from the purchaser or service recipient in writing or by electromagnetic means (for the receipt contract)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_受領契約について得た同意»
+attribute [provision "35_3_57/1", term "当該利用者又は購入者若しくは役務の提供を受ける者から書面又は電磁的方法による同意" en "consent from that user, purchaser or service recipient (who gave it)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_同意をした者»
+attribute [provision "35_3_57/1", term "あらかじめ、当該利用者又は購入者若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得" en "obtains consent in advance (when)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_同意を得た日»
+attribute [provision "35_3_57/1", term "書面又は電磁的方法による" en "in writing or by electromagnetic means"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_書面又は電磁的方法による»
+attribute [provision "35_3_57/2", term "次に掲げる同意" en "the listed consents (what was consented to)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_同意した事項»
+attribute [provision "35_3_57/3", term "経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存し" en "makes and keeps records of the consent in the manner specified by ordinance" status "delegated"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_記録を経済産業省令で定めるところにより作成し保存している»
+attribute [provision "35_3_57/1", term "特定信用情報の提供の依頼" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«提供の依頼»
+attribute [provision "35_3_57/2/1", term "当該購入者又は当該役務の提供を受ける者に関する基礎特定信用情報を加入指定信用情報機関に提供する旨" en "that basic specified credit information on the purchaser or service recipient is provided to the member designated credit information agency"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第一号»
+attribute [provision "35_3_57/2/2", term "前号の基礎特定信用情報を加入指定信用情報機関が当該加入指定信用情報機関の他の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨" en "that the agency provides that information to its other member intermediaries"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第二号»
+attribute [provision "35_3_57/2/3", term "第一号の基礎特定信用情報を第三十五条の三の四十七第一項の規定による依頼に応じ、他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨" en "that that information is provided, upon requests under Article 35-3-47(1), to member intermediaries of other designated credit information agencies"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第三号»
 
 /-! ## 同意 -/
 
 /-- 第一項・第二項: 期限 `d` までに（あらかじめ）、本人から、その事項について書面又は電磁的方法による同意を得た
 （得た同意 `gs` のいずれか）。 -/
-@[provision "35_3_57/1"]
+@[provision "35_3_57/1", term "あらかじめ、当該利用者又は購入者若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得" en "obtains consent from the person in advance, in writing or by electromagnetic means"]
 def «あらかじめ書面又は電磁的方法による同意を得た» (w : «第三十五条の三の五十七の事実») (d : Deadline)
     («本人» : Ref «民法».«人») (gs : List (Ref «第三十五条の三の五十七の同意»))
     («事項» : «第三十五条の三の五十七_同意の事項») : Prop :=
@@ -126,8 +134,8 @@ instance (w : «第三十五条の三の五十七の事実») (d : Deadline) (p 
 /-! ## 第一項 -/
 
 /-- 第一項: 経済産業省令で定める場合（委任事項）。 -/
-@[provision "35_3_57/1", term "経済産業省令で定める場合" context "特定信用情報の提供の依頼に係る同意"
-    en "cases specified by ordinance (consent for requests for specified credit information)"
+@[provision "35_3_57/1", term "経済産業省令で定める場合"
+    en "cases specified by ordinance of the Ministry of Economy, Trade and Industry"
     status "delegated"]
 def «経済産業省令で定める場合» (w : «第三十五条の三の五十七の事実»)
     («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») : Prop :=
@@ -139,7 +147,7 @@ instance (w : «第三十五条の三の五十七の事実») (a : Ref «第三�
 
 /-- 第一項: 特定信用情報の提供の依頼（他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）に係る
 利用者又は購入者若しくは役務の提供を受ける者（依頼した情報の本人。依頼でない行為は none）。 -/
-@[provision "35_3_57/1"]
+@[provision "35_3_57/1", term "利用者又は購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）" en "the user, purchaser or service recipient whom the requested specified credit information concerns"]
 def «依頼に係る本人» (w : «第三十五条の三の五十七の事実»)
     («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») : Option (Ref «民法».«人») :=
   match w.«第三十五条の三の五十九_行為の内容» «依頼» with
@@ -149,7 +157,7 @@ def «依頼に係る本人» (w : «第三十五条の三の五十七の事実�
 
 /-- 第一項: 依頼をした日に、依頼をした業者がその機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者で
 あり、その機関がその業者の加入指定信用情報機関である。 -/
-@[provision "35_3_57/1"]
+@[provision "35_3_57/1", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、加入指定信用情報機関に利用者又は購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をする場合" en "where a member intermediary requests its member designated credit information agency to provide specified credit information"]
 def «加入業者が加入指定信用情報機関にした依頼» (w : «第三十五条の三の五十七の事実»)
     («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») : Prop :=
   «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» (w.«第三十五条の三の五十九_行為をした日» «依頼»)
@@ -166,7 +174,7 @@ instance (w : «第三十五条の三の五十七の事実») (a : Ref «第三�
 購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（他の指定信用情報機関が保有する基礎特定信用
 情報の提供の依頼を含む。）をする場合には、経済産業省令で定める場合を除き、あらかじめ、当該利用者又は購入者
 若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得なければならない（業者が本人に対して負う。）。 -/
-@[provision "35_3_57/1", term "特定信用情報の提供の依頼に係る同意の取得" paraphrase "書面又は電磁的方法による同意を得なければならない" en "obtaining consent before requesting specified credit information"]
+@[provision "35_3_57/1", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、加入指定信用情報機関に利用者又は購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をする場合には、経済産業省令で定める場合を除き、あらかじめ、当該利用者又は購入者若しくは役務の提供を受ける者から書面又は電磁的方法による同意を得なければならない" en "a member intermediary requesting its member agency to provide specified credit information shall, except in cases specified by ordinance, obtain the person's consent in advance in writing or by electromagnetic means"]
 def «第一項の同意取得義務» (w : «第三十五条の三の五十七の事実»)
     («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -193,20 +201,19 @@ instance (w : «第三十五条の三の五十七の事実») (a : Ref «第三�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 受領契約の相手方である購入者又は役務の提供を受ける者（その他の契約は none）。 -/
-@[provision "35_3_57/2"]
+/-- 第二項: 受領契約の相手方である購入者又は役務の提供を受ける者。 -/
+@[provision "35_3_57/2", term "購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約" en "receipt contract with a purchaser or service recipient as counterparty (the counterparty)"]
 def «受領契約の相手方» (w : «第三十五条の三の五十七の事実») (k : «信用情報に係る契約») : Option (Ref «民法».«人») :=
   match k with
   | .«包括信用購入あつせんに係る受領契約» c => some (w.«購入者等» (w.«受領契約に係る取引» c))
   | .«個別信用購入あつせんに係る受領契約» c =>
     some (w.«購入者等» (w.«個別信用購入あつせん関係受領契約に係る取引» c))
-  | .«その他» => none
 
 /-- 第二項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、購入者又は役務の提供を受ける者を
 相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結しようとする場合には、
 あらかじめ、次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得なければ
 ならない（締結の日に加入指定信用情報機関の加入業者である業者が、相手方に対して負う。）。 -/
-@[provision "35_3_57/2", term "受領契約の締結に係る同意の取得" paraphrase "書面又は電磁的方法により得なければならない" en "obtaining consent before concluding a receipt contract"]
+@[provision "35_3_57/2", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結しようとする場合には、あらかじめ、次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得なければならない" en "a member intermediary about to conclude a receipt contract with a purchaser or service recipient shall obtain the listed consents from that person in advance in writing or by electromagnetic means"]
 def «第二項の同意取得義務» (w : «第三十五条の三の五十七の事実»)
     («加入指定信用情報機関» «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -224,7 +231,7 @@ def «第二項の同意取得義務» (w : «第三十五条の三の五十七�
 
 /-- 第二項第一号: 当該購入者又は当該役務の提供を受ける者に関する基礎特定信用情報を加入指定信用情報機関に提供
 する旨の同意を得た。 -/
-@[provision "35_3_57/2/1"]
+@[provision "35_3_57/2/1", term "当該購入者又は当該役務の提供を受ける者に関する基礎特定信用情報を加入指定信用情報機関に提供する旨の同意" en "consent to providing basic specified credit information to the member agency (obtained)"]
 def «第一号の同意を得た» (w : «第三十五条の三の五十七の事実») (d : Deadline) («本人» «加入業者» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Prop :=
   «あらかじめ書面又は電磁的方法による同意を得た» w d «本人»
@@ -236,7 +243,7 @@ instance (w : «第三十五条の三の五十七の事実») (d : Deadline) (p 
 
 /-- 第二項第二号: 前号の基礎特定信用情報を加入指定信用情報機関が当該加入指定信用情報機関の他の加入包括信用
 購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨の同意を得た（前号の同意とともに得る。）。 -/
-@[provision "35_3_57/2/2"]
+@[provision "35_3_57/2/2", term "前号の基礎特定信用情報を加入指定信用情報機関が当該加入指定信用情報機関の他の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨の同意" en "consent to the agency providing that information to its other members (obtained)"]
 def «第二号の同意を得た» (w : «第三十五条の三の五十七の事実») (d : Deadline) («本人» «加入業者» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Prop :=
   «第一号の同意を得た» w d «本人» «加入業者» k ∧
@@ -250,7 +257,7 @@ instance (w : «第三十五条の三の五十七の事実») (d : Deadline) (p 
 /-- 第二項第三号: 第一号の基礎特定信用情報を第三十五条の三の四十七第一項の規定による依頼に応じ、他の指定信用
 情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨の同意を得た（第一号の同意
 とともに得る。）。 -/
-@[provision "35_3_57/2/3"]
+@[provision "35_3_57/2/3", term "第一号の基礎特定信用情報を第三十五条の三の四十七第一項の規定による依頼に応じ、他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨の同意" en "consent to providing that information to members of other agencies upon request (obtained)"]
 def «第三号の同意を得た» (w : «第三十五条の三の五十七の事実») (d : Deadline) («本人» «加入業者» : Ref «民法».«人»)
     (k : «信用情報に係る契約») : Prop :=
   «第一号の同意を得た» w d «本人» «加入業者» k ∧
@@ -280,7 +287,7 @@ instance (w : «第三十五条の三の五十七の事実») (o b : Ref «民�
 /-! ## 第三項 -/
 
 /-- 第三項: 経済産業省令で定めるところにより作成し保存している（委任事項）。 -/
-@[provision "35_3_57/3", term "同意に関する記録の作成及び保存" context "経済産業省令で定めるところ" paraphrase "経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない" en "has made and kept records of consent in the manner specified by ordinance" status "delegated"]
+@[provision "35_3_57/3", term "経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存し" en "makes and keeps records of the consent in the manner specified by ordinance" status "delegated"]
 def «経済産業省令で定めるところにより作成し保存している» (w : «第三十五条の三の五十七の事実»)
     («同意» : Ref «第三十五条の三の五十七の同意») : Prop :=
   w.«第三十五条の三の五十七_記録を経済産業省令で定めるところにより作成し保存している» «同意» = true
@@ -289,89 +296,64 @@ instance (w : «第三十五条の三の五十七の事実») (g : Ref «第三�
     Decidable («経済産業省令で定めるところにより作成し保存している» w g) := by
   unfold «経済産業省令で定めるところにより作成し保存している»; infer_instance
 
-/-- 第三項: 第一項の同意を得た（その依頼について同意を得る義務が生じ、その同意が期限までの書面又は電磁的方法による
-本人の同意である。）。 -/
-@[provision "35_3_57/3"]
-def «第一項の同意を得た» (w : «第三十五条の三の五十七の事実»)
-    («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») («同意» : Ref «第三十五条の三の五十七の同意») :
-    Prop :=
-  ∃ d ∈ («第一項の同意取得義務» w «依頼»).toList, ∃ p ∈ («依頼に係る本人» w «依頼»).toList,
-    «同意» ∈ w.«第三十五条の三の五十七_依頼について得た同意» «依頼» ∧
-    «あらかじめ書面又は電磁的方法による同意を得た» w d.deadline p [«同意»] .«提供の依頼»
+/-- 第三項: 前二項の同意を得た。`x` はその同意がどちらの項の同意か: `.inl 依頼` は第一項の同意（その依頼について
+同意を得る義務が生じ、その同意が期限までの書面又は電磁的方法による本人の同意である。）、`.inr (機関, 業者, 受領契約)` は
+第二項の同意（その受領契約について同意を得る義務が生じ、その同意が期限までの書面又は電磁的方法による相手方の同意で、
+第一号から第三号までのいずれかの事項に係る。）。 -/
+@[provision "35_3_57/3", term "前二項の同意を得た" en "has obtained the consent under the preceding two paragraphs"]
+def «前二項の同意を得た» (w : «第三十五条の三の五十七の事実»)
+    (x : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕
+      (Ref «民法».«人» × Ref «民法».«人» × «信用情報に係る契約»))
+    («同意» : Ref «第三十五条の三の五十七の同意») : Prop :=
+  match x with
+  | .inl «依頼» =>
+    ∃ d ∈ («第一項の同意取得義務» w «依頼»).toList, ∃ p ∈ («依頼に係る本人» w «依頼»).toList,
+      «同意» ∈ w.«第三十五条の三の五十七_依頼について得た同意» «依頼» ∧
+      «あらかじめ書面又は電磁的方法による同意を得た» w d.deadline p [«同意»] .«提供の依頼»
+  | .inr («加入指定信用情報機関», «加入業者», k) =>
+    ∃ d ∈ («第二項の同意取得義務» w «加入指定信用情報機関» «加入業者» k).toList,
+      ∃ p ∈ («受領契約の相手方» w k).toList,
+        «同意» ∈ w.«第三十五条の三の五十七_受領契約について得た同意» «加入業者» k ∧
+        ∃ e ∈ [«第三十五条の三の五十七_同意の事項».«第二項第一号», .«第二項第二号», .«第二項第三号»],
+          «あらかじめ書面又は電磁的方法による同意を得た» w d.deadline p [«同意»] e
 
-instance (w : «第三十五条の三の五十七の事実») (a : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為»)
-    (g : Ref «第三十五条の三の五十七の同意») : Decidable («第一項の同意を得た» w a g) := by
-  unfold «第一項の同意を得た»; infer_instance
-
-/-- 第三項: 第二項の同意を得た（その受領契約について同意を得る義務が生じ、その同意が期限までの書面又は電磁的方法に
-よる相手方の同意で、第一号から第三号までのいずれかの事項に係る。）。 -/
-@[provision "35_3_57/3"]
-def «第二項の同意を得た» (w : «第三十五条の三の五十七の事実»)
-    («加入指定信用情報機関» «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» : Ref «民法».«人»)
-    (k : «信用情報に係る契約») («同意» : Ref «第三十五条の三の五十七の同意») : Prop :=
-  ∃ d ∈ («第二項の同意取得義務» w «加入指定信用情報機関»
-      «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k).toList,
-    ∃ p ∈ («受領契約の相手方» w k).toList,
-      «同意» ∈ w.«第三十五条の三の五十七_受領契約について得た同意»
-        «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k ∧
-      ∃ e ∈ [«第三十五条の三の五十七_同意の事項».«第二項第一号», .«第二項第二号», .«第二項第三号»],
-        «あらかじめ書面又は電磁的方法による同意を得た» w d.deadline p [«同意»] e
-
-instance (w : «第三十五条の三の五十七の事実») (o b : Ref «民法».«人») (k : «信用情報に係る契約»)
-    (g : Ref «第三十五条の三の五十七の同意») : Decidable («第二項の同意を得た» w o b k g) := by
-  unfold «第二項の同意を得た»; infer_instance
+instance (w : «第三十五条の三の五十七の事実»)
+    (x : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕
+      (Ref «民法».«人» × Ref «民法».«人» × «信用情報に係る契約»))
+    (g : Ref «第三十五条の三の五十七の同意») : Decidable («前二項の同意を得た» w x g) := by
+  unfold «前二項の同意を得た»; split <;> infer_instance
 
 /-- 第三項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、前二項の同意を得た場合には、経済
-産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない。第一項の同意について（期限の
-定めはなく、特定の者に対して負うものではない。）。 -/
-@[provision "35_3_57/3", term "同意に関する記録の作成及び保存" paraphrase "当該同意に関する記録を作成し、保存しなければならない" en "duty to make and keep records of consent"]
+産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない（期限の定めはなく、特定の者に
+対して負うものではない。義務者は、第一項の同意ではその依頼をした業者、第二項の同意ではその受領契約の業者。）。 -/
+@[provision "35_3_57/3", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、前二項の同意を得た場合には、経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない" en "a member intermediary that has obtained the consent under the preceding two paragraphs shall make and keep records of it in the manner specified by ordinance"]
 def «記録の作成保存義務» (w : «第三十五条の三の五十七の事実»)
-    («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») («同意» : Ref «第三十五条の三の五十七の同意») :
+    (x : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕
+      (Ref «民法».«人» × Ref «民法».«人» × «信用情報に係る契約»))
+    («同意» : Ref «第三十五条の三の五十七の同意») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第一項の同意を得た» w «依頼» «同意» then
-    some { obligor := .person (w.«第三十五条の三の五十九_行為に係る業者» «依頼»)
+  if «前二項の同意を得た» w x «同意» then
+    some { obligor := .person (match x with
+             | .inl «依頼» => w.«第三十五条の三の五十九_行為に係る業者» «依頼»
+             | .inr (_, «加入業者», _) => «加入業者»)
            owedTo := .none
            deadline := .continuing }
   else none
 
-/-- 第三項の義務を満たす（第一項の同意について）。 -/
+/-- 第三項の義務を満たす。 -/
 @[provision "35_3_57/3"]
 def «記録の作成保存義務を満たす» (w : «第三十五条の三の五十七の事実»)
-    («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為») («同意» : Ref «第三十五条の三の五十七の同意») :
-    Prop :=
-  ∀ _d ∈ («記録の作成保存義務» w «依頼» «同意»).toList,
+    (x : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕
+      (Ref «民法».«人» × Ref «民法».«人» × «信用情報に係る契約»))
+    («同意» : Ref «第三十五条の三の五十七の同意») : Prop :=
+  ∀ _d ∈ («記録の作成保存義務» w x «同意»).toList,
     «経済産業省令で定めるところにより作成し保存している» w «同意»
 
-instance (w : «第三十五条の三の五十七の事実») (a : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為»)
-    (g : Ref «第三十五条の三の五十七の同意») : Decidable («記録の作成保存義務を満たす» w a g) := by
+instance (w : «第三十五条の三の五十七の事実»)
+    (x : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕
+      (Ref «民法».«人» × Ref «民法».«人» × «信用情報に係る契約»))
+    (g : Ref «第三十五条の三の五十七の同意») : Decidable («記録の作成保存義務を満たす» w x g) := by
   unfold «記録の作成保存義務を満たす»; infer_instance
-
-/-- 第三項: 前二項の同意を得た場合の記録の作成・保存の義務。第二項の同意について。 -/
-@[provision "35_3_57/3"]
-def «第二項の同意の記録の作成保存義務» (w : «第三十五条の三の五十七の事実»)
-    («加入指定信用情報機関» «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» : Ref «民法».«人»)
-    (k : «信用情報に係る契約») («同意» : Ref «第三十五条の三の五十七の同意») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第二項の同意を得た» w «加入指定信用情報機関» «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k
-      «同意» then
-    some { obligor := .person «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者»
-           owedTo := .none
-           deadline := .continuing }
-  else none
-
-/-- 第三項の義務を満たす（第二項の同意について）。 -/
-@[provision "35_3_57/3"]
-def «第二項の同意の記録の作成保存義務を満たす» (w : «第三十五条の三の五十七の事実»)
-    («加入指定信用情報機関» «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» : Ref «民法».«人»)
-    (k : «信用情報に係る契約») («同意» : Ref «第三十五条の三の五十七の同意») : Prop :=
-  ∀ _d ∈ («第二項の同意の記録の作成保存義務» w «加入指定信用情報機関»
-      «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k «同意»).toList,
-    «経済産業省令で定めるところにより作成し保存している» w «同意»
-
-instance (w : «第三十五条の三の五十七の事実») (o b : Ref «民法».«人») (k : «信用情報に係る契約»)
-    (g : Ref «第三十五条の三の五十七の同意») :
-    Decidable («第二項の同意の記録の作成保存義務を満たす» w o b k g) := by
-  unfold «第二項の同意の記録の作成保存義務を満たす»; infer_instance
 
 end «第三十五条の三の五十七»
 

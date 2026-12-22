@@ -25,8 +25,8 @@ import Law.L336AC0000000159.Art48
   問う。
 * 第三項「毎事業年度経過後三月以内に」: 事業年度の末日の翌日から起算して三月の期間の末日まで
   （民法第百四十条・第百四十三条）。経済産業大臣への提出であり、末日が行政機関の休日に当たるときはその翌日に
-  延びる（行政機関の休日に関する法律第二条）。行政機関の休日はだれの事実でもないので規定の引数とし、参照符号化の
-  用語はその引数を返す定義 `«事業報告書の提出期限に係る行政機関の休日»` に置く。
+  延びる（行政機関の休日に関する法律第二条）。行政機関の休日はだれの事実でもないので規定の引数とする（本条の文言ではないので
+  用語を置かない。）。
 * 事業年度の末日は指定受託機関の事業年度についてのもので、第三十五条の三の五十一の指定信用情報機関の事業年度の
   末日とは別の問いである（参照符号化の `lint: allow duplicate-field` の理由。移行木では事実の名が異なり報告されない。）。
 -/
@@ -40,12 +40,12 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第三十五条の八: 指定受託機関の一の事業年度（事業計画書・事業報告書を作成し提出する単位）。 -/
-@[provision "35_8", entity]
+@[provision "35_8/1", term "毎事業年度" en "each business year", entity]
 structure «第三十五条の八の事業年度» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 事業計画書に記載した事項の一の変更。 -/
-@[provision "35_8/2", entity]
+@[provision "35_8/2", term "変更" en "change", entity]
 structure «第三十五条の八の事業計画書の記載事項の変更» where
   deriving Repr, DecidableEq
 
@@ -71,34 +71,32 @@ structure «第三十五条の八の事実» extends «第十八条の三».«�
   «第三十五条の八_変更を遅滞なく届け出た» : Ref «第三十五条の八の事業計画書の記載事項の変更» → Bool
   /-- 第三項: その事業年度の事業報告書を作成し、経済産業大臣に提出した日。提出していなければ none。 -/
   «第三十五条の八_事業報告書を提出した日» : Ref «第三十五条の八の事業年度» → Option Date
-attribute [provision "35_8/1", term "事業年度の初日" paraphrase "毎事業年度開始前" en "first day of the business year"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業年度の初日»
-attribute [provision "35_8/3", term "事業年度の末日" paraphrase "毎事業年度経過後三月以内" en "last day of the business year"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業年度の末日»
-attribute [provision "35_8/1", term "事業計画書を提出した日" paraphrase "その事業年度の事業計画書を作成し、経済産業大臣に提出しなければならない" en "date on which the business plan was submitted"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業計画書を提出した日»
-attribute [provision "35_8/2", term "変更した日" paraphrase "事業計画書に記載した事項を変更したとき" en "date of the change"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更した日»
-attribute [provision "35_8/2", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notification to the Minister"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更を届け出た日»
-attribute [provision "35_8/2", term "遅滞なく、その旨を経済産業大臣に届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the Minister without delay"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更を遅滞なく届け出た»
-attribute [provision "35_8/3", term "事業報告書を提出した日" paraphrase "その事業年度の事業報告書を作成し、経済産業大臣に提出しなければならない" en "date on which the business report was submitted"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業報告書を提出した日»
+attribute [provision "35_8/1", term "毎事業年度開始" en "start of each business year"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業年度の初日»
+attribute [provision "35_8/3", term "毎事業年度経過" en "end of each business year"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業年度の末日»
+attribute [provision "35_8/1", term "その事業年度の事業計画書を作成し、経済産業大臣に提出し" en "prepare the business plan for that business year and submit it to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業計画書を提出した日»
+attribute [provision "35_8/2", term "事業計画書に記載した事項" en "the matters stated in the business plan"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業計画書の変更»
+attribute [provision "35_8/2", term "変更したとき" en "when it has changed"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更した日»
+attribute [provision "35_8/2", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更を届け出た日»
+attribute [provision "35_8/2", term "遅滞なく、その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect without delay" status "open"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_変更を遅滞なく届け出た»
+attribute [provision "35_8/3", term "その事業年度の事業報告書を作成し、経済産業大臣に提出し" en "prepare the business report for that business year and submit it to the Minister of Economy, Trade and Industry"] «割賦販売法».«第三十五条の八の事実».«第三十五条の八_事業報告書を提出した日»
 
 /-! ## 権限 -/
 
 /-- 第一項: 指定受託機関の事業計画書の提出を受ける経済産業大臣の権限。 -/
-@[provision "35_8/1", term "事業計画書の提出を受ける権限" context "指定受託機関"
-    paraphrase "経済産業大臣に提出しなければならない"
-    en "authority to receive the business plan (designated trust institution)"]
+@[provision "35_8/1", term "経済産業大臣に提出し"
+    en "submit to the Minister of Economy, Trade and Industry (the Minister's authority to receive the business plan)"]
 def «第三十五条の八第一項の事業計画書の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の八第一項の事業計画書の受理"
 
 /-- 第二項: 指定受託機関の事業計画書の記載事項の変更の届出を受ける経済産業大臣の権限。 -/
-@[provision "35_8/2", term "変更の届出を受ける権限" context "指定受託機関の事業計画書"
-    paraphrase "その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of changes to the business plan (designated trust institution)"]
+@[provision "35_8/2", term "経済産業大臣に届け出"
+    en "notify the Minister of Economy, Trade and Industry (the Minister's authority to receive it)"]
 def «第三十五条の八第二項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の八第二項の届出の受理"
 
 /-- 第三項: 指定受託機関の事業報告書の提出を受ける経済産業大臣の権限。 -/
-@[provision "35_8/3", term "事業報告書の提出を受ける権限" context "指定受託機関"
-    paraphrase "経済産業大臣に提出しなければならない"
-    en "authority to receive the business report (designated trust institution)"]
+@[provision "35_8/3", term "経済産業大臣に提出し"
+    en "submit to the Minister of Economy, Trade and Industry (the Minister's authority to receive the business report)"]
 def «第三十五条の八第三項の事業報告書の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の八第三項の事業報告書の受理"
 
@@ -106,7 +104,8 @@ def «第三十五条の八第三項の事業報告書の受理の権限» : Ref
 
 /-- 第一項: 指定受託機関は、毎事業年度開始前に、その事業年度の事業計画書を作成し、経済産業大臣に
 提出しなければならない（提出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "35_8/1", term "事業計画書の提出" context "指定受託機関" paraphrase "その事業年度の事業計画書を作成し、経済産業大臣に提出しなければならない" en "submission of the business plan (designated trust institution)"]
+@[provision "35_8/1", term "指定受託機関は、毎事業年度開始前に、その事業年度の事業計画書を作成し、経済産業大臣に提出しなければならない"
+    en "a designated trust institution must, before the start of each business year, prepare the business plan for that business year and submit it to the Minister of Economy, Trade and Industry"]
 def «受託機関の事業計画書提出義務» (w : «第三十五条の八の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定受託機関» w.«to第十八条の三の事実» «指定受託機関» then
@@ -131,7 +130,8 @@ instance (w : «第三十五条の八の事実») (p : Ref «民法».«人») (
 
 /-- 第二項: 指定受託機関は、事業計画書に記載した事項を変更したときは、遅滞なく、その旨を経済産業
 大臣に届け出なければならない（変更ごとの義務。届出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "35_8/2", term "事業計画書の変更の届出" context "指定受託機関" paraphrase "事業計画書に記載した事項を変更したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notification of changes to the business plan (designated trust institution)"]
+@[provision "35_8/2", term "指定受託機関は、事業計画書に記載した事項を変更したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+    en "a designated trust institution must, when it has changed the matters stated in the business plan, notify the Minister of Economy, Trade and Industry to that effect without delay"]
 def «受託機関の事業計画書変更届出義務» (w : «第三十五条の八の事実») («指定受託機関» : Ref «民法».«人»)
     (_ : Ref «第三十五条の八の事業計画書の記載事項の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -159,18 +159,14 @@ instance (w : «第三十五条の八の事実») (p : Ref «民法».«人») (
 /-! ## 第三項 -/
 
 /-- 第三項: 毎事業年度経過後三月以内（事業報告書の提出の期間）。 -/
-@[provision "35_8/3"]
+@[provision "35_8/3", term "毎事業年度経過後三月以内" en "within three months after the end of each business year"]
 def «事業報告書の提出期間» : Period := .months 3
-
-/-- 第三項: 事業報告書の提出期限の末日の前後の行政機関の休日（行政機関の休日に関する法律第一条。土曜日・日曜日を
-除く。）。だれの事実でもないので規定の引数とし、この定義はそれを返す。 -/
-@[provision "35_8/3", term "行政機関の休日" paraphrase "毎事業年度経過後三月以内" en "holidays of administrative organs (for the business report deadline)"]
-def «事業報告書の提出期限に係る行政機関の休日» («行政機関の休日» : List Date) : List Date := «行政機関の休日»
 
 /-- 第三項: 指定受託機関は、毎事業年度経過後三月以内に、その事業年度の事業報告書を作成し、経済産業
 大臣に提出しなければならない（提出を受ける権限を第四十八条により行使する行政機関に対して負う。期間の末日が
 行政機関の休日に当たるときは翌開庁日に延びる。）。 -/
-@[provision "35_8/3", term "事業報告書の提出" context "指定受託機関" paraphrase "その事業年度の事業報告書を作成し、経済産業大臣に提出しなければならない" en "submission of the business report (designated trust institution)"]
+@[provision "35_8/3", term "指定受託機関は、毎事業年度経過後三月以内に、その事業年度の事業報告書を作成し、経済産業大臣に提出しなければならない"
+    en "a designated trust institution must, within three months after the end of each business year, prepare the business report for that business year and submit it to the Minister of Economy, Trade and Industry"]
 def «受託機関の事業報告書提出義務» («行政機関の休日» : List Date) (w : «第三十五条の八の事実»)
     («指定受託機関» : Ref «民法».«人») («事業年度» : Ref «第三十五条の八の事業年度») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -179,7 +175,7 @@ def «受託機関の事業報告書提出義務» («行政機関の休日» : 
            owedTo := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
              «第三十五条の八第三項の事業報告書の受理の権限» «指定受託機関»)
            deadline := Deadline.withinRolled (w.«第三十五条の八_事業年度の末日» «事業年度»)
-             «事業報告書の提出期間» («事業報告書の提出期限に係る行政機関の休日» «行政機関の休日») }
+             «事業報告書の提出期間» «行政機関の休日» }
   else none
 
 /-- 第三項の義務を満たす。 -/

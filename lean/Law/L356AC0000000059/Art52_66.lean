@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 指定紛争解決機関がする苦情処理手続又は紛争解決手続の業務の一の委託。 -/
-@[provision "52_66/1", entity]
+@[provision "52_66/1", term "委託" en "entrustment", entity]
 structure «第五十二条の六十六の業務の委託» where
   deriving Repr, DecidableEq
 
@@ -50,12 +50,16 @@ structure «第五十二条の六十六の事実» extends «銀行法施行令�
   /-- その委託により委託する業務に係る手続（苦情処理手続、紛争解決手続その他の手続）。 -/
   «第五十二条の六十六_委託する業務に係る手続» :
     Ref «第五十二条の六十六の業務の委託» → Ref «苦情処理等の手続»
+attribute [provision "52_66/1", term "指定紛争解決機関" en "designated dispute resolution organization (that entrusts)"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_業務を委託する者»
+attribute [provision "52_66/1", term "以外の者に対して、苦情処理手続又は紛争解決手続の業務を委託" en "entrust complaint handling or dispute resolution procedure services to a person other than"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_業務の委託を受ける者»
+attribute [provision "52_66/1", term "苦情処理手続又は紛争解決手続の業務" en "services of complaint handling or dispute resolution procedures"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_委託する業務に係る手続»
 
 /-! ## 政令で定める他の法律の規定による指定 -/
 
 /-- 第一項: その者が、他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で
 定めるもの（銀行法施行令第十六条の十四）を受けた者である。 -/
-@[provision "52_66/1"]
+@[provision "52_66/1", term "他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者"
+    en "a person that has received a designation under another Act specified by Cabinet Order as relating to services equivalent to dispute resolution services"]
 def «第五十二条の六十六_政令で定める指定を受けた者» (w : «銀行法施行令».«第十六条の十四の事実»)
     («指定を受けた者» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«第十六条の十四_政令で定める指定を受けた者» w «指定を受けた者»
@@ -69,7 +73,8 @@ instance (w : «銀行法施行令».«第十六条の十四の事実») (p : Re
 /-- 第一項: 「受託紛争解決機関」とは、他の指定紛争解決機関又は他の法律の規定による指定であつて
 紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者をいう。業務を委託する者
 以外の指定紛争解決機関が「他の指定紛争解決機関」である。 -/
-@[provision "52_66/1", term "受託紛争解決機関" en "entrusted dispute resolution organization"]
+@[provision "52_66/1", term "他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（第五十二条の七十三第四項及び第五項において「受託紛争解決機関」という"
+    en "another designated dispute resolution organization or a person that has received a designation specified by Cabinet Order (referred to as an \"entrusted dispute resolution organization\" in Article 52-73(4) and (5))"]
 def «受託紛争解決機関» (w : «銀行法施行令».«第十六条の十四の事実»)
     («業務を委託する者» «委託を受ける者» : Ref «民法».«人») : Prop :=
   («指定紛争解決機関» w.«to紛争解決等業務の事実» «委託を受ける者» ∧ «委託を受ける者» ≠ «業務を委託する者») ∨
@@ -82,7 +87,7 @@ instance (w : «銀行法施行令».«第十六条の十四の事実») (p q : 
 /-! ## 委託の制限 -/
 
 /-- 第一項: 委託する業務が苦情処理手続又は紛争解決手続の業務である。 -/
-@[provision "52_66/1"]
+@[provision "52_66/1", term "苦情処理手続又は紛争解決手続の業務" en "services of complaint handling or dispute resolution procedures"]
 def «第五十二条の六十六_苦情処理手続又は紛争解決手続の業務の委託» (w : «第五十二条の六十六の事実»)
     («委託» : Ref «第五十二条の六十六の業務の委託») : Prop :=
   «苦情処理手続» w.«to紛争解決等業務の事実» (w.«第五十二条の六十六_委託する業務に係る手続» «委託») ∨
@@ -94,7 +99,8 @@ instance (w : «第五十二条の六十六の事実») (k : Ref «第五十二�
 
 /-- 第一項: 指定紛争解決機関は、受託紛争解決機関以外の者に対して、苦情処理手続又は紛争解決手続の
 業務を委託してはならない。この委託がその禁止に違反する。 -/
-@[provision "52_66/1", term "受託紛争解決機関以外の者への業務の委託の禁止" paraphrase "以外の者に対して、苦情処理手続又は紛争解決手続の業務を委託してはならない" en "prohibition on entrusting procedures to others than entrusted organizations"]
+@[provision "52_66/1", term "指定紛争解決機関は、他の指定紛争解決機関又は他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるものを受けた者（第五十二条の七十三第四項及び第五項において「受託紛争解決機関」という。）以外の者に対して、苦情処理手続又は紛争解決手続の業務を委託してはならない"
+    en "a designated dispute resolution organization must not entrust services of complaint handling or dispute resolution procedures to a person other than an entrusted dispute resolution organization"]
 def «第五十二条の六十六_委託の制限に違反する» (w : «第五十二条の六十六の事実»)
     («委託» : Ref «第五十二条の六十六の業務の委託») : Prop :=
   «指定紛争解決機関» w.«to紛争解決等業務の事実» (w.«第五十二条の六十六_業務を委託する者» «委託») ∧

@@ -43,35 +43,24 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 事実 -/
 
-/-- 第四項各号: 経営管理の種類。 -/
-@[provision "52_21/4"]
-inductive «経営管理の種類» where
-  /-- 第一号: 経営の基本方針その他これに準ずる方針として内閣府令で定めるものの策定及びその適正な
-  実施の確保。 -/
-  | «基本方針等の策定及び適正な実施の確保»
-  /-- 第二号: 銀行持株会社グループに属する会社相互の利益が相反する場合における必要な調整。 -/
-  | «会社相互の利益相反の調整»
-  /-- 第三号: 業務の執行が法令に適合することを確保するために必要なものとして内閣府令で定める体制の
-  整備。 -/
-  | «法令適合確保の体制の整備»
-  /-- 第四号: 業務の健全かつ適切な運営の確保に資するものとして内閣府令で定めるもの。 -/
-  | «健全かつ適切な運営の確保に資するもの»
-  deriving Repr, DecidableEq
-
 /-- 第二項: 銀行持株会社が営む一の業務の区分。 -/
-@[provision "52_21/2"]
+@[provision "52_21/2", term "当該銀行持株会社の属する銀行持株会社グループの経営管理（当該銀行持株会社及びその子会社に係るものに限る。次条第一項において同じ。）及びこれに附帯する業務のほか、他の業務"
+    en "the business management of the group, business incidental to it, and other business"]
 inductive «銀行持株会社の営む業務の区分» where
-  /-- 経営管理（第四項各号の種類）。対象とする会社は業務の事実 `«経営管理の対象とする会社»` で問う。 -/
-  | «経営管理» («種類» : «経営管理の種類»)
+  /-- 経営管理（第四項各号のいずれか）。対象とする会社は業務の事実 `«経営管理の対象とする会社»` で問う。 -/
+  | «経営管理»
   /-- 経営管理に附帯する業務（附帯するかは判断を要する。）。 -/
   | «経営管理に附帯する業務»
-  /-- その他の業務。 -/
-  | «その他の業務»
+  /-- 他の業務。 -/
+  | «他の業務»
   deriving Repr, DecidableEq
+attribute [provision "52_21/2", term "経営管理" en "business management"] «銀行法».«銀行持株会社の営む業務の区分».«経営管理»
+attribute [provision "52_21/2", term "これに附帯する業務" en "business incidental to it"] «銀行法».«銀行持株会社の営む業務の区分».«経営管理に附帯する業務»
+attribute [provision "52_21/2", term "他の業務" en "other business"] «銀行法».«銀行持株会社の営む業務の区分».«他の業務»
 
 /-- 第五十二条の二十一の判断に必要な、銀行持株会社の業務と経営管理の状況に関する事実。 -/
-@[provision "52_21/1", situation]
-structure «銀行持株会社の業務の事実» extends «持株会社の事実» where
+@[provision "52_21", situation]
+structure «第五十二条の二十一の事実» extends «持株会社の事実» where
   /-- 第四項第一号: その者が、その属する銀行持株会社グループの経営の基本方針その他これに準ずる方針として
   内閣府令で定めるものの策定及びその適正な実施の確保を行つているか（委任事項）。 -/
   «グループの経営の基本方針等の策定及び適正な実施の確保を行つている» : Ref «民法».«人» → Bool
@@ -85,18 +74,23 @@ structure «銀行持株会社の業務の事実» extends «持株会社の事�
   /-- 第四項第四号: その者が、その属する銀行持株会社グループの業務の健全かつ適切な運営の確保に資する
   ものとして内閣府令で定めるものを行つているか（委任事項）。 -/
   «グループの健全かつ適切な運営の確保に資する内閣府令で定めるものを行つている» : Ref «民法».«人» → Bool
-  /-- 第二項: その者が営む業務（すべてを挙げる。）。 -/
+  /-- 第三項（第二項の判断に用いる。）: その者が営む業務（すべてを挙げる。）。 -/
   «銀行持株会社が営む業務» : Ref «民法».«人» → List (Ref «業務»)
-  /-- 第二項: その業務の区分（経営管理（第四項各号の種類）、これに附帯する業務、その他の業務）。 -/
+  /-- 第二項: その業務の区分（経営管理、これに附帯する業務、その他の業務）。 -/
   «銀行持株会社の業務の別» : Ref «業務» → «銀行持株会社の営む業務の区分»
   /-- 第二項: 経営管理である業務の対象とする会社（経営管理である場合に限つて問う。）。 -/
   «経営管理の対象とする会社» : Ref «業務» → Ref «民法».«人»
   /-- 第三項: その者が、その子会社である銀行の業務の健全かつ適切な運営の確保に努めているか
   （努力の内容は判断を要する。）。 -/
   «子会社である銀行の業務の健全かつ適切な運営の確保に努めている» : Ref «民法».«人» → Bool
-attribute [provision "52_21/2", term "営む業務" paraphrase "業務を営むことができない" en "business conducted"] «銀行法».«銀行持株会社の業務の事実».«銀行持株会社が営む業務»
-attribute [provision "52_21/2", term "当該銀行持株会社及びその子会社に係るもの" paraphrase "当該銀行持株会社及びその子会社に係るものに限る" en "company to which the business management relates"] «銀行法».«銀行持株会社の業務の事実».«経営管理の対象とする会社»
-attribute [provision "52_21/3", term "子会社である銀行の業務の健全かつ適切な運営の確保に努めている" paraphrase "健全かつ適切な運営の確保に努めなければならない" en "endeavours to ensure the sound and appropriate operation of the business of its subsidiary banks"] «銀行法».«銀行持株会社の業務の事実».«子会社である銀行の業務の健全かつ適切な運営の確保に努めている»
+attribute [provision "52_21/4/1", term "銀行持株会社グループの経営の基本方針その他これに準ずる方針として内閣府令で定めるものの策定及びその適正な実施の確保" en "formulation of the basic management policy of the bank holding company group and other policies specified by Cabinet Office Ordinance, and ensuring their proper implementation"] «銀行法».«第五十二条の二十一の事実».«グループの経営の基本方針等の策定及び適正な実施の確保を行つている»
+attribute [provision "52_21/4/2", term "銀行持株会社グループに属する会社相互の利益が相反する場合における必要な調整" en "necessary coordination in case of conflicts of interest among companies belonging to the bank holding company group"] «銀行法».«第五十二条の二十一の事実».«グループに属する会社相互の利益相反の必要な調整を行つている»
+attribute [provision "52_21/4/3", term "銀行持株会社グループの業務の執行が法令に適合することを確保するために必要なものとして内閣府令で定める体制の整備" en "establishment of the system specified by Cabinet Office Ordinance as necessary to ensure that the business of the bank holding company group complies with laws and regulations"] «銀行法».«第五十二条の二十一の事実».«グループの業務の執行の法令適合を確保する内閣府令で定める体制の整備を行つている»
+attribute [provision "52_21/4/4", term "前三号に掲げるもののほか、銀行持株会社グループの業務の健全かつ適切な運営の確保に資するものとして内閣府令で定めるもの" en "beyond the preceding three items, matters specified by Cabinet Office Ordinance as conducive to ensuring sound and appropriate operation of the business of the bank holding company group"] «銀行法».«第五十二条の二十一の事実».«グループの健全かつ適切な運営の確保に資する内閣府令で定めるものを行つている»
+attribute [provision "52_21/3", term "その業務を営む" en "conducts its business"] «銀行法».«第五十二条の二十一の事実».«銀行持株会社が営む業務»
+attribute [provision "52_21/2", term "当該銀行持株会社の属する銀行持株会社グループの経営管理（当該銀行持株会社及びその子会社に係るものに限る。次条第一項において同じ。）及びこれに附帯する業務のほか、他の業務" en "the business management of the group, business incidental to it, and other business"] «銀行法».«第五十二条の二十一の事実».«銀行持株会社の業務の別»
+attribute [provision "52_21/2", term "当該銀行持株会社及びその子会社に係るもの" en "company to which the business management relates"] «銀行法».«第五十二条の二十一の事実».«経営管理の対象とする会社»
+attribute [provision "52_21/3", term "その子会社である銀行の業務の健全かつ適切な運営の確保に努め" en "endeavours to ensure the sound and appropriate operation of the business of its subsidiary banks"] «銀行法».«第五十二条の二十一の事実».«子会社である銀行の業務の健全かつ適切な運営の確保に努めている»
 
 -- Kept as a placeholder: import cycle (Art12_2 imports this module), so the definition there cannot be called from here.
 -- PLACEHOLDER 356AC0000000059:12_2/3/1 «銀行持株会社グループに属する»
@@ -113,61 +107,62 @@ instance (w : «子会社の事実») (p c : Ref «民法».«人») : Decidable
 
 /-- 第四項第一号: 銀行持株会社グループの経営の基本方針その他これに準ずる方針として内閣府令で定める
 ものの策定及びその適正な実施の確保。 -/
-@[provision "52_21/4/1", term "経営の基本方針その他これに準ずる方針として内閣府令で定めるもの"
+@[provision "52_21/4/1", term "銀行持株会社グループの経営の基本方針その他これに準ずる方針として内閣府令で定めるものの策定及びその適正な実施の確保"
     en "basic management policy and other policies specified by Cabinet Office Ordinance"
     status "delegated"]
-def «第四項第一号_基本方針等の策定及び適正な実施の確保» (w : «銀行持株会社の業務の事実»)
+def «第四項第一号_基本方針等の策定及び適正な実施の確保» (w : «第五十二条の二十一の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«グループの経営の基本方針等の策定及び適正な実施の確保を行つている» «銀行持株会社» = true
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第四項第一号_基本方針等の策定及び適正な実施の確保» w p) := by
   unfold «第四項第一号_基本方針等の策定及び適正な実施の確保»; infer_instance
 
 /-- 第四項第二号: 銀行持株会社グループに属する会社相互の利益が相反する場合における必要な調整。 -/
-@[provision "52_21/4/2", term "利益が相反する場合における必要な調整"
+@[provision "52_21/4/2", term "銀行持株会社グループに属する会社相互の利益が相反する場合における必要な調整"
     en "necessary coordination in case of conflicts of interest" status "open"]
-def «第四項第二号_利益相反の必要な調整» (w : «銀行持株会社の業務の事実»)
+def «第四項第二号_利益相反の必要な調整» (w : «第五十二条の二十一の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«グループに属する会社相互の利益相反の必要な調整を行つている» «銀行持株会社» = true
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第四項第二号_利益相反の必要な調整» w p) := by
   unfold «第四項第二号_利益相反の必要な調整»; infer_instance
 
 /-- 第四項第三号: 銀行持株会社グループの業務の執行が法令に適合することを確保するために必要なものと
 して内閣府令で定める体制の整備。 -/
-@[provision "52_21/4/3", term "法令に適合することを確保するために必要なものとして内閣府令で定める体制" en "system for ensuring legal compliance specified by Cabinet Office Ordinance" status "delegated"]
-def «第四項第三号_法令適合確保の体制の整備» (w : «銀行持株会社の業務の事実»)
+@[provision "52_21/4/3", term "銀行持株会社グループの業務の執行が法令に適合することを確保するために必要なものとして内閣府令で定める体制の整備" en "system for ensuring legal compliance specified by Cabinet Office Ordinance" status "delegated"]
+def «第四項第三号_法令適合確保の体制の整備» (w : «第五十二条の二十一の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«グループの業務の執行の法令適合を確保する内閣府令で定める体制の整備を行つている» «銀行持株会社» = true
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第四項第三号_法令適合確保の体制の整備» w p) := by
   unfold «第四項第三号_法令適合確保の体制の整備»; infer_instance
 
 /-- 第四項第四号: 前三号に掲げるもののほか、銀行持株会社グループの業務の健全かつ適切な運営の確保に
 資するものとして内閣府令で定めるもの。 -/
-@[provision "52_21/4/4", term "健全かつ適切な運営の確保に資するものとして内閣府令で定めるもの"
+@[provision "52_21/4/4", term "前三号に掲げるもののほか、銀行持株会社グループの業務の健全かつ適切な運営の確保に資するものとして内閣府令で定めるもの"
     en "matters conducive to sound and appropriate operation specified by Cabinet Office Ordinance"
     status "delegated"]
-def «第四項第四号_健全かつ適切な運営の確保に資するもの» (w : «銀行持株会社の業務の事実»)
+def «第四項第四号_健全かつ適切な運営の確保に資するもの» (w : «第五十二条の二十一の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«グループの健全かつ適切な運営の確保に資する内閣府令で定めるものを行つている» «銀行持株会社» = true
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第四項第四号_健全かつ適切な運営の確保に資するもの» w p) := by
   unfold «第四項第四号_健全かつ適切な運営の確保に資するもの»; infer_instance
 
 /-- 第四項: 第一項及び第二項の「経営管理」とは、次に掲げるものをいう。その全部を行つている。 -/
-@[provision "52_21/4", term "経営管理" en "business management"]
-def «経営管理を行つている» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
+@[provision "52_21/4", term "第一項及び第二項の「経営管理」とは、次に掲げるものをいう"
+    en "\"business management\" in paragraphs (1) and (2) means the following"]
+def «経営管理を行つている» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   «第四項第一号_基本方針等の策定及び適正な実施の確保» w «銀行持株会社» ∧
   «第四項第二号_利益相反の必要な調整» w «銀行持株会社» ∧
   «第四項第三号_法令適合確保の体制の整備» w «銀行持株会社» ∧
   «第四項第四号_健全かつ適切な運営の確保に資するもの» w «銀行持株会社»
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») : Decidable («経営管理を行つている» w p) := by
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») : Decidable («経営管理を行つている» w p) := by
   unfold «経営管理を行つている»; infer_instance
 
 /-! ## 第一項 経営管理の義務 -/
@@ -175,21 +170,23 @@ instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«�
 /-- 第一項: 銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）は、当該銀行持株会社の
 属する銀行持株会社グループの経営管理を行わなければならない（期限の定めはなく、特定の者に対して負う
 義務ではない。）。 -/
-@[provision "52_21/1", term "経営管理を行わなければならない" en "must carry out business management"]
-def «第一項の経営管理の義務» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人») :
+@[provision "52_21/1", term "銀行持株会社（他の銀行又は銀行持株会社の子会社でないものに限る。）は、当該銀行持株会社の属する銀行持株会社グループの経営管理を行わなければならない"
+    en "a bank holding company (limited to one that is not a subsidiary of another bank or bank holding company) must carry out business management of the bank holding company group to which it belongs"]
+def «第一項の経営管理の義務» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
       «第十六条の三_他の銀行又は銀行持株会社の子会社でない» w.«to持株会社の事実» «銀行持株会社» then
     some { obligor := .person «銀行持株会社», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第一項: 経営管理の義務を履行している。 -/
-@[provision "52_21/1"]
-def «第一項の経営管理の義務を履行している» (w : «銀行持株会社の業務の事実»)
+/-- 第一項: 経営管理の義務を履行している（義務が生じない場合を含む。）。 -/
+@[provision "52_21/1", term "当該銀行持株会社の属する銀行持株会社グループの経営管理を行わ"
+    en "carries out business management of the bank holding company group to which it belongs"]
+def «第一項の経営管理の義務を履行している» (w : «第五十二条の二十一の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第一項の経営管理の義務» w «銀行持株会社»).toList, «経営管理を行つている» w «銀行持株会社»
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第一項の経営管理の義務を履行している» w p) := by
   unfold «第一項の経営管理の義務を履行している»; infer_instance
 
@@ -197,34 +194,36 @@ instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«�
 
 /-- 第二項: 一の業務が、当該銀行持株会社の属する銀行持株会社グループの経営管理（当該銀行持株会社及び
 その子会社に係るものに限る。）又はこれに附帯する業務である。 -/
-@[provision "52_21/2"]
-def «第二項の営むことができる業務» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人»)
+@[provision "52_21/2", term "当該銀行持株会社の属する銀行持株会社グループの経営管理（当該銀行持株会社及びその子会社に係るものに限る。次条第一項において同じ。）及びこれに附帯する業務"
+    en "business management of the bank holding company group to which the bank holding company belongs (limited to that relating to the bank holding company and its subsidiaries) and business incidental to it"]
+def «第二項の営むことができる業務» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人»)
     (u : Ref «業務») : Prop :=
   match w.«銀行持株会社の業務の別» u with
-  | .«経営管理» _ =>
+  | .«経営管理» =>
     «銀行持株会社グループに属する» w.«to子会社の事実» «銀行持株会社» (w.«経営管理の対象とする会社» u)
   | .«経営管理に附帯する業務» => True
-  | .«その他の業務» => False
+  | .«他の業務» => False
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») (u : Ref «業務») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第二項の営むことができる業務» w p u) := by
   unfold «第二項の営むことができる業務»; split <;> infer_instance
 
 /-- 第二項: 銀行持株会社は、経営管理及びこれに附帯する業務のほか、他の業務を営むことができない。
 銀行持株会社であるときは、営む業務がすべてこれらに当たる。 -/
-@[provision "52_21/2", term "銀行持株会社の業務範囲" paraphrase "及びこれに附帯する業務のほか、他の業務を営むことができない" en "scope of business of a bank holding company"]
-def «第二項の業務範囲に適合する» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
+@[provision "52_21/2", term "銀行持株会社は、当該銀行持株会社の属する銀行持株会社グループの経営管理（当該銀行持株会社及びその子会社に係るものに限る。次条第一項において同じ。）及びこれに附帯する業務のほか、他の業務を営むことができない"
+    en "a bank holding company may not conduct any business other than the business management of the bank holding company group to which it belongs and business incidental to it"]
+def «第二項の業務範囲に適合する» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» →
     ∀ u ∈ w.«銀行持株会社が営む業務» «銀行持株会社», «第二項の営むことができる業務» w «銀行持株会社» u
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第二項の業務範囲に適合する» w p) := by
   unfold «第二項の業務範囲に適合する»; infer_instance
 
 /-! ## 第三項 子会社である銀行の健全かつ適切な運営の確保 -/
 
 /-- 第三項: その子会社である銀行がある。 -/
-@[provision "52_21/3"]
+@[provision "52_21/3", term "その子会社である銀行" en "its subsidiary bank"]
 def «子会社である銀行がある» (w : «持株会社の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   ∃ b ∈ «子会社の一覧» w.«to子会社の事実» «銀行持株会社», «銀行» w.«to銀行の事実» b
 
@@ -233,8 +232,9 @@ instance (w : «持株会社の事実») (p : Ref «民法».«人») : Decidabl
 
 /-- 第三項: 銀行持株会社は、その業務を営むに当たつては、その子会社である銀行の業務の健全かつ適切な
 運営の確保に努めなければならない（努力義務。期限の定めはなく、特定の者に対して負う義務ではない。）。 -/
-@[provision "52_21/3", term "健全かつ適切な運営の確保に努めなければならない" en "must endeavour to ensure sound and appropriate operation"]
-def «第三項の努力義務» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人») :
+@[provision "52_21/3", term "銀行持株会社は、その業務を営むに当たつては、その子会社である銀行の業務の健全かつ適切な運営の確保に努めなければならない"
+    en "a bank holding company, in conducting its business, must endeavour to ensure the sound and appropriate operation of the business of its subsidiary banks"]
+def «第三項の努力義務» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社» ∧
       «子会社である銀行がある» w.«to持株会社の事実» «銀行持株会社» then
@@ -242,13 +242,14 @@ def «第三項の努力義務» (w : «銀行持株会社の業務の事実») 
   else none
 
 /-- 第三項: 努力義務を履行している（努めているかは判断を要する。）。 -/
-@[provision "52_21/3"]
-def «第三項の努力義務を履行している» (w : «銀行持株会社の業務の事実») («銀行持株会社» : Ref «民法».«人») :
+@[provision "52_21/3", term "その子会社である銀行の業務の健全かつ適切な運営の確保に努め"
+    en "endeavours to ensure the sound and appropriate operation of the business of its subsidiary banks"]
+def «第三項の努力義務を履行している» (w : «第五十二条の二十一の事実») («銀行持株会社» : Ref «民法».«人») :
     Prop :=
   ∀ _d ∈ («第三項の努力義務» w «銀行持株会社»).toList,
     w.«子会社である銀行の業務の健全かつ適切な運営の確保に努めている» «銀行持株会社» = true
 
-instance (w : «銀行持株会社の業務の事実») (p : Ref «民法».«人») :
+instance (w : «第五十二条の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第三項の努力義務を履行している» w p) := by
   unfold «第三項の努力義務を履行している»; infer_instance
 

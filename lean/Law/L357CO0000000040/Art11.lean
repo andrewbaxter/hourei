@@ -40,16 +40,17 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第十一条の判断に必要な事実: 第一条の二の事実（外国銀行であるか、株式等の保有、主たる営業所の所在地の国）
 と、本条第四号の内閣府令で定める者に該当するか。 -/
-@[provision "11/1", situation]
+@[provision "11/1/4", situation]
 structure «第十一条の事実» extends «特殊関係者の判定の事実» where
   /-- 第四号: その者が、その外国銀行について前三号に掲げる者のいずれかに準ずるものとして内閣府令で定める者に
   該当するか（委任事項）。 -/
   «第十一条第四号_前三号に準ずるものとして内閣府令で定める者に該当する» :
     («外国銀行» : Ref «民法».«人») → («該当する者» : Ref «民法».«人») → Bool
+attribute [provision "11/1/4", term "前三号に掲げる者のいずれかに準ずるものとして内閣府令で定める者" en "person specified by Cabinet Office Ordinance as equivalent to any of the preceding three items"] «銀行法施行令».«第十一条の事実».«第十一条第四号_前三号に準ずるものとして内閣府令で定める者に該当する»
 
 /-- 第一号: 外国銀行の発行済株式等の百分の五十を超える株式等を保有している者
 （第一条の二第一号と同じ文言）。 -/
-@[provision "11/1/1"]
+@[provision "11/1/1", term "外国銀行の発行済株式等の百分の五十を超える株式等を保有している者" en "person holding more than fifty percent of the issued shares, etc. of a foreign bank"]
 def «第十一条第一号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «第一条の二第一号に掲げる者» w «外国銀行» «該当する者»
@@ -60,7 +61,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 
 /-- 第二号: 前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者（前号に掲げる者は、
 その者が出資を保有する発行者のうちにある。）。 -/
-@[provision "11/1/2"]
+@[provision "11/1/2", term "前号に掲げる者の発行済株式等の百分の五十を超える株式等を保有している者" en "person holding more than fifty percent of the issued shares, etc. of a person listed in the preceding item"]
 def «第十一条第二号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   ∃ z ∈ (w.«保有する出資» «該当する者»).map w.«出資の発行者»,
@@ -73,7 +74,7 @@ instance (w : «特殊関係者の判定の事実») (f y : Ref «民法».«人
 /-- 第三号: 主たる営業所の所在地を同一の国とする二以上の者により合計して外国銀行の発行済株式等の百分の
 五十を超える株式等が保有されている場合における当該二以上の者のいずれかに該当する者
 （第一条の二第六号と同じ文言）。 -/
-@[provision "11/1/3"]
+@[provision "11/1/3", term "主たる営業所の所在地を同一の国とする二以上の者により合計して外国銀行の発行済株式等の百分の五十を超える株式等が保有されている場合における当該二以上の者のいずれかに該当する者" en "where two or more persons whose principal business offices are located in the same country together hold more than fifty percent of the issued shares, etc. of a foreign bank, a person who is any of those two or more persons"]
 def «第十一条第三号に掲げる者» (w : «特殊関係者の判定の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «第一条の二第六号に掲げる者» w «外国銀行» «該当する者»
@@ -97,8 +98,7 @@ instance (w : «第十一条の事実») (f y : Ref «民法».«人») : Decida
 /-- 第一項: 第九条第一項の規定により読み替えられた法第四条第三項本文に規定する政令で定める特殊の関係の
 ある者（外国銀行と特殊の関係のある者）は、第一条の二の規定にかかわらず、次に掲げる者
 （第一号〜第四号）とする。 -/
-@[provision "11/1", term "読み替えられた法第四条第三項本文に規定する政令で定める特殊の関係のある者"
-    en "person in a special relationship with a foreign bank applying for a licence under Article 47"]
+@[provision "11/1", term "次に掲げる者" en "the persons listed below"]
 def «第十一条_外国銀行と特殊の関係のある者» (w : «第十一条の事実») («外国銀行» «該当する者» : Ref «民法».«人») :
     Prop :=
   «銀行法施行令».«外国銀行» w.«to特殊関係者の判定の事実» «外国銀行» ∧
@@ -119,7 +119,8 @@ structure «第十一条の申請の事実» extends «第九条の第四条の�
 /-- 第一項: 第九条第一項の規定により読み替えられた法第四条第三項本文の場合（法第十条第二項第八号に規定する
 外国銀行により銀行業の免許の申請があつたとき）に、その者が当該外国銀行と政令で定める特殊の関係のある者
 （本条第一号〜第四号）である。 -/
-@[provision "11/1"]
+@[provision "11/1", term "第九条第一項の規定により読み替えられた法第四条第三項本文に規定する政令で定める特殊の関係のある者は、第一条の二の規定にかかわらず、次に掲げる者とする"
+    en "notwithstanding Article 1-2, the persons having a special relationship specified by Cabinet Order prescribed in the main clause of Article 4(3) of the Act as read pursuant to Article 9(1) are the persons listed below"]
 def «第十一条_免許を申請した外国銀行と特殊の関係のある者» (w : «第十一条の申請の事実»)
     («外国銀行» : Ref «民法».«人») («申請» : Ref «銀行業の免許の申請») («該当する者» : Ref «民法».«人») : Prop :=
   «第九条_外国銀行による免許の申請» w.«to第九条の第四条の事実» «外国銀行» «申請» ∧

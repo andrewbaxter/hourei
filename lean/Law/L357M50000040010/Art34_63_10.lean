@@ -35,11 +35,9 @@ import Law.L357M50000040010.Art34_63_3
 * 第一項の判断 `«第三十四条の六十三の十第一項_内閣府令で定める事項を記載»` は、法第五十二条の六十の八第三項の
   委任事項 `«第五十二条の六十の八第三項の内閣府令で定める事項»` に答える（`defines`）。
 * 第一号の「利用者」は営業所の性質を述べる語で、特定の者が利用者であるかを判断しない（銀行法には電子決済等代行業の
-  利用者を判定する定義がない。）。«第一項の利用者»・«第三項の利用者» は割賦販売法第二条のカード等の利用者の定義で
-  あり、ここでいう利用者ではないので、`party` の指摘を許す。
+  利用者を判定する定義がない。）。
 -/
 
--- lint: allow party 34_63_10/1/1 「電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所」の「利用者」は営業所の性質を述べる語で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない。
 
 
 open Horei «銀行法»
@@ -51,7 +49,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項第三号: 電子決済等代行業の業務の一部の一の委託。 -/
-@[provision "34_63_10/1/3", entity]
+@[provision "34_63_10/1/3", term "電子決済等代行業の業務の一部の委託" en "entrustment of part of electronic payment intermediary services", entity]
 structure «第三十四条の六十三の十の業務の委託» where
   deriving Repr, DecidableEq
 
@@ -74,18 +72,18 @@ structure «第三十四条の六十三の十の届出の事実» extends «第�
   /-- 第三号: 届出書類に当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所を記載したか。 -/
   «第三十四条の六十三の十_代行業の委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載» :
     («届出者» : Ref «民法».«人») → («委託» : Ref «第三十四条の六十三の十の業務の委託») → Bool
-attribute [provision "34_63_10/1/1", term "電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所" paraphrase "電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所" en "business office responding to complaints or consultations from users concerning electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の苦情又は相談に応ずる営業所である»
-attribute [provision "34_63_10/1/1", term "所在地及び連絡先を記載した" paraphrase "所在地及び連絡先" en "has stated its location and contact information"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の苦情相談営業所の所在地及び連絡先を記載»
-attribute [provision "34_63_10/1/2", term "加入する認定電子決済等代行事業者協会" en "authorized electronic payment agency business association joined"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行事業者協会の名称を記載»
-attribute [provision "34_63_10/1/3", term "電子決済等代行業の業務の一部の委託をする" paraphrase "電子決済等代行業の業務の一部の委託をする" en "entrusts part of its electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の業務の一部の委託»
-attribute [provision "34_63_10/1/3", term "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所を記載した" paraphrase "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "has stated the content of the entrusted business and the trade name, name, and address of the entrustee"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載»
+attribute [provision "34_63_10/1/1", term "電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所" en "business office responding to complaints or consultations from users concerning electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の苦情又は相談に応ずる営業所である»
+attribute [provision "34_63_10/1/1", term "所在地及び連絡先" en "location and contact information"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の苦情相談営業所の所在地及び連絡先を記載»
+attribute [provision "34_63_10/1/2", term "加入する認定電子決済等代行事業者協会の名称" en "name of the authorized electronic payment agency business association joined"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行事業者協会の名称を記載»
+attribute [provision "34_63_10/1/3", term "電子決済等代行業の業務の一部の委託をする" en "entrusts part of its electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の業務の一部の委託»
+attribute [provision "34_63_10/1/3", term "当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "content of the entrusted business and the trade name, name, and address of the entrustee"] «銀行法施行規則».«第三十四条の六十三の十の届出の事実».«第三十四条の六十三の十_代行業の委託に係る業務の内容並びに委託先の商号名称又は氏名及び住所を記載»
 
 /-! ## 届出者 -/
 
 /-- 第一項第一号括弧書: 「届出者」とは、法第五十二条の六十の八第三項の規定により届出を行う電子決済等取扱業者を
 いう（次項及び次条において同じ。）。 -/
-@[provision "34_63_10/1/1", term "届出者" context "第三十四条の六十三の十"
-    en "notifying person (Art. 34-63-10)"]
+@[provision "34_63_10/1/1", term "法第五十二条の六十の八第三項の規定により届出を行う電子決済等取扱業者（次項及び次条において「届出者」という"
+    en "an electronic payment handling service provider giving notification under Article 52-60-8(3) of the Act (referred to in the next paragraph and the next Article as a \"notifying person\")"]
 def «第三十四条の六十三の十_届出者» (w : «第五十二条の六十の八の事実») («電子決済等取扱業者» : Ref «民法».«人») :
     Prop :=
   «第五十二条の六十の八_電子決済等取扱業者である» w «電子決済等取扱業者» ∧
@@ -97,7 +95,7 @@ instance (w : «第五十二条の六十の八の事実») (p : Ref «民法».�
 /-! ## 第一項 記載事項 -/
 
 /-- 第一号括弧書: 届出者が外国法人である。 -/
-@[provision "34_63_10/1/1"]
+@[provision "34_63_10/1/1", term "法第五十二条の六十の八第三項の規定により届出を行う電子決済等取扱業者（次項及び次条において「届出者」という。）が外国法人である" en "the notifying person is a foreign juridical person"]
 def «第三十四条の六十三の十_届出者が外国法人である» (w : «第三十四条の六十三の十の届出の事実»)
     («届出者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の十_届出者» w.«to第五十二条の六十の八の事実» «届出者» ∧
@@ -109,7 +107,7 @@ instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref 
 
 /-- 第一号: 電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所（届出者が外国法人である場合にあつては、
 国内における営業所に限る。）の所在地及び連絡先（届出者のそのような営業所のすべてについて記載している。）。 -/
-@[provision "34_63_10/1/1"]
+@[provision "34_63_10/1/1", term "電子決済等代行業に関する利用者からの苦情又は相談に応ずる営業所（法第五十二条の六十の八第三項の規定により届出を行う電子決済等取扱業者（次項及び次条において「届出者」という。）が外国法人である場合にあつては、国内における営業所に限る。）の所在地及び連絡先" en "location and contact information of business offices responding to complaints or consultations from users concerning electronic payment intermediary services (limited to business offices in Japan where the notifying person is a foreign juridical person)"]
 def «第三十四条の六十三の十第一項第一号» (w : «第三十四条の六十三の十の届出の事実») («届出者» : Ref «民法».«人») :
     Prop :=
   ∀ o ∈ w.«置く営業所» «届出者»,
@@ -123,7 +121,7 @@ instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref 
   unfold «第三十四条の六十三の十第一項第一号»; infer_instance
 
 /-- 第二号: 加入する認定電子決済等代行事業者協会（法第二条）の名称（加入する協会のすべてについて記載している。）。 -/
-@[provision "34_63_10/1/2"]
+@[provision "34_63_10/1/2", term "加入する認定電子決済等代行事業者協会の名称" en "name of the authorized electronic payment agency business association joined"]
 def «第三十四条の六十三の十第一項第二号» (w : «第三十四条の六十三の十の届出の事実») («届出者» : Ref «民法».«人») :
     Prop :=
   ∀ c ∈ w.«この状況の人»,
@@ -137,7 +135,7 @@ instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref 
 
 /-- 第三号: 電子決済等代行業の業務の一部の委託をする場合には、当該委託に係る業務の内容並びにその委託先の商号、
 名称又は氏名及び住所（委託のそれぞれについて記載している。）。 -/
-@[provision "34_63_10/1/3"]
+@[provision "34_63_10/1/3", term "電子決済等代行業の業務の一部の委託をする場合には、当該委託に係る業務の内容並びにその委託先の商号、名称又は氏名及び住所" en "where part of the electronic payment intermediary services is entrusted, the content of the entrusted business and the trade name, name, or full name and address of the entrustee"]
 def «第三十四条の六十三の十第一項第三号» (w : «第三十四条の六十三の十の届出の事実») («届出者» : Ref «民法».«人») :
     Prop :=
   ∀ c ∈ w.«第三十四条の六十三の十_代行業の業務の一部の委託» «届出者»,
@@ -151,23 +149,23 @@ instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref 
 /-! ## 第二項 銀行等が届出者である場合 -/
 
 /-- 第二項: 銀行等（第三十四条の六十三の三第二項）が届出者である場合には、前項第一号に掲げる事項は記載することを
-要しない。 -/
-@[provision "34_63_10/2"]
-def «第三十四条の六十三の十第二項_第一号の記載を要しない» (w : «第三十四条の六十三の十の届出の事実»)
+要しない。ここでは、銀行等が届出者であること。 -/
+@[provision "34_63_10/2", term "銀行等が届出者である" en "a bank, etc. is the notifying person"]
+def «第三十四条の六十三の十第二項_銀行等が届出者である» (w : «第三十四条の六十三の十の届出の事実»)
     («届出者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の十_届出者» w.«to第五十二条の六十の八の事実» «届出者» ∧
   «第三十四条の六十三の三_銀行等» w.«to第三十四条の六十三の三の登録申請書の事実» «届出者»
 
 instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の十第二項_第一号の記載を要しない» w p) := by
-  unfold «第三十四条の六十三の十第二項_第一号の記載を要しない»; infer_instance
+    Decidable («第三十四条の六十三の十第二項_銀行等が届出者である» w p) := by
+  unfold «第三十四条の六十三の十第二項_銀行等が届出者である»; infer_instance
 
 /-- 第二項: 前項第一号に掲げる事項は、銀行等が届出者である場合には記載することを要せず、それ以外の場合には
 記載していなければならない。 -/
-@[provision "34_63_10/2"]
+@[provision "34_63_10/2", term "前項第一号に掲げる事項は、銀行等が届出者である場合には、記載することを要しない" en "the matters listed in item 1 of the preceding paragraph need not be stated where a bank, etc. is the notifying person"]
 def «第三十四条の六十三の十第二項_第一号の事項» (w : «第三十四条の六十三の十の届出の事実») («届出者» : Ref «民法».«人») :
     Prop :=
-  ¬ «第三十四条の六十三の十第二項_第一号の記載を要しない» w «届出者» → «第三十四条の六十三の十第一項第一号» w «届出者»
+  ¬ «第三十四条の六十三の十第二項_銀行等が届出者である» w «届出者» → «第三十四条の六十三の十第一項第一号» w «届出者»
 
 instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の十第二項_第一号の事項» w p) := by
@@ -177,8 +175,8 @@ instance (w : «第三十四条の六十三の十の届出の事実») (p : Ref 
 
 /-- 第一項: 法第五十二条の六十の八第三項に規定する内閣府令で定める事項は、次に掲げる事項とする（そのすべてを
 記載している。ただし、第二項により、銀行等が届出者である場合には第一号の事項を要しない。）。 -/
-@[provision "34_63_10/1", term "法第五十二条の六十の八第三項に規定する内閣府令で定める事項"
-    en "matters specified by Cabinet Office Order under Article 52-60-8(3) of the Act",
+@[provision "34_63_10/1", term "法第五十二条の六十の八第三項に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "the matters specified by Cabinet Office Order under Article 52-60-8(3) of the Act are the following",
   defines «銀行法».«第五十二条の六十の八第三項の内閣府令で定める事項»]
 def «第三十四条の六十三の十第一項_内閣府令で定める事項を記載» (w : «第三十四条の六十三の十の届出の事実»)
     («届出者» : Ref «民法».«人») : Prop :=

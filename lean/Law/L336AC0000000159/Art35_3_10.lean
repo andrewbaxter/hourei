@@ -74,7 +74,10 @@ import Law.L336AC0000000159.Art35_3_60
   ない。）。「損害賠償又は違約金」「既に交付をしたときにおいても」「既に…使用され…たときにおいても」は
   請求の禁止が及ぶ範囲を示し、別に問わない。
 * 第八項の返還義務は期限の定めがないので継続する義務（`.continuing`）とし、第九項・第十三項は
-  「速やかに」（`.promptly`）、第四項は「直ちに」（`.immediately`）とする。返還する額は値の定義とする。
+  「速やかに」（`.promptly`）、第四項は「直ちに」（`.immediately`）とする。返還する額は事実の欄である。
+* 販売業者等が顧客を誘引し又は勧誘した方法は、第三十五条の三の九第一項第二号・第三号に掲げる方法のうち、
+  販売業者等がその取引について用いたもの（一覧）とする。いずれも用いていなければ空の一覧である（本文に語のない
+  「その他」の構成子も、「いずれにもよらない」ことを表す none も置かない。）。
 * 第十項「その引取り又は返還に要する費用は、個別信用購入あつせん関係販売業者の負担とする」は、その場合に
   当たることの述語とする。
 * 第十五項の無効は、特約が各項の規定に反し、申込者等に不利であることの述語とする。
@@ -82,10 +85,9 @@ import Law.L336AC0000000159.Art35_3_60
 第三十五条の三の六十（適用除外）: 同条第二項（第三章の規定）、第三項（本条を掲げる。）、第四項（本条だけを
 掲げる。）の適用除外に当たる受領契約には本条は適用されない。本条の各項は、第一項の申込みの撤回等の権利
 （`«申込みの撤回等を行うことができる»`。第二項〜第十四項はこれによる撤回等があつたことを要件とする。）か
-第十五項（`«第十五項_特約は無効»`）を経るので、この二つを `«第三十五条の三の六十の適用除外に当たる»`
-（三項のいずれかに当たる。）に当たらないことで限定する（条件を先に置く。）。第三十五条の三の六十第四項の
-定義は訪問販売・電話勧誘販売に当たるかを `Bool` で受け取るので、第三十五条の三の五の定義で判断した値を渡す
-`«第三十五条の三の六十第四項の適用除外に当たる»` を本条に置く。第一項各号の定義（`«第一項各号に掲げる
+第十五項（`«第十五項_特約は無効»`）を経るので、この二つを三項のいずれの適用除外にも当たらないことで限定する
+（条件を先に置く。本文に語のない補助の定義は置かず、規則の本体に書く。）。第三十五条の三の六十第四項の定義は
+訪問販売・電話勧誘販売に当たるかを `Bool` で受け取るので、第三十五条の三の五の定義で判断した値を渡す。第一項各号の定義（`«第一項各号に掲げる
 場合»`・`«申込者等»` を含む。）は、第三十五条の三の八・九・十二が申込者等の定義として引くので限定しない
 （第三十五条の三の十二は第四項の適用除外の外にある。）。
 -/
@@ -96,10 +98,12 @@ namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
+
 /-! ## 第三十五条の三の九第一項各号の語（共有） -/
 
-/-- 販売業者等が申込みを受け、又は契約を締結した場所又は方法。 -/
-@[provision "35_3_9/1/1"]
+/-- 販売業者等が申込みを受け、又は契約を締結した場所又は方法（第一項第一号〜第三号の態様）。 -/
+@[provision "35_3_10/1", term "営業所等以外の場所において" "営業所等において" "郵便等により"
+    en "at a place other than a business office, at a business office, or by mail (place or method)"]
 inductive «申込み又は締結の場所等» where
   /-- 特定商取引に関する法律第二条第一項第一号に規定する営業所等において。 -/
   | «営業所等において»
@@ -108,6 +112,9 @@ inductive «申込み又は締結の場所等» where
   /-- 特定商取引に関する法律第二条第二項に規定する郵便等により。 -/
   | «郵便等により»
   deriving Repr, DecidableEq
+attribute [provision "35_3_10/1/1", term "営業所等以外の場所において" en "at a place other than a business office, etc."] «割賦販売法».«申込み又は締結の場所等».«営業所等以外の場所において»
+attribute [provision "35_3_10/1/2", term "営業所等において" en "at a business office, etc."] «割賦販売法».«申込み又は締結の場所等».«営業所等において»
+attribute [provision "35_3_10/1/3", term "郵便等により" en "by mail, etc."] «割賦販売法».«申込み又は締結の場所等».«郵便等により»
 
 -- PLACEHOLDER 351AC0000000057:2/1/1 «営業所等»
 /-- 第三十五条の三の九第一項第一号: 特定商取引に関する法律第二条第一項第一号に規定する営業所等（以下
@@ -128,15 +135,18 @@ instance (m : «申込み又は締結の場所等») : Decidable («郵便等» 
   unfold «郵便等»; infer_instance
 
 /-- 第三十五条の三の九第一項第一号: 営業所等以外の場所において（郵便等によるものを除く。）。 -/
-@[provision "35_3_9/1/1"]
+@[provision "35_3_9/1/1", term "特定商取引に関する法律第二条第一項第一号に規定する営業所等（以下「営業所等」という。）以外の場所"
+    en "a place other than a business office, etc. under Art. 2(1)(i) of the Act on Specified Commercial Transactions"]
 def «営業所等以外の場所» (m : «申込み又は締結の場所等») : Prop :=
   ¬ «営業所等» m ∧ ¬ «郵便等» m
 
 instance (m : «申込み又は締結の場所等») : Decidable («営業所等以外の場所» m) := by
   unfold «営業所等以外の場所»; infer_instance
 
-/-- 販売業者等が購入者又は役務の提供を受ける者を誘引し、又は勧誘した方法。 -/
-@[provision "35_3_9/1/2"]
+/-- 販売業者等が購入者又は役務の提供を受ける者を誘引し、又は勧誘した方法（第一項第二号・第三号に掲げる
+方法。事実の欄は、販売業者等が用いたこれらの方法の一覧である。）。 -/
+@[provision "35_3_9/1", term "営業所等以外の場所において呼び止めて営業所等に同行させた者その他特定商取引に関する法律第二条第一項第二号に規定する政令で定める方法により誘引した" "電話をかけ又は特定商取引に関する法律第二条第三項に規定する政令で定める方法により電話をかけさせ"
+    en "stopping a person elsewhere and taking them to the office or another inducement method specified by Cabinet Order; calling, or making the customer call by a method specified by Cabinet Order"]
 inductive «顧客の誘引又は勧誘の方法» where
   /-- 営業所等以外の場所において呼び止めて営業所等に同行させた。 -/
   | «呼び止めて営業所等に同行させた»
@@ -147,9 +157,11 @@ inductive «顧客の誘引又は勧誘の方法» where
   /-- 特定商取引に関する法律第二条第三項に規定する政令で定める方法により電話をかけさせ、その電話に
   おいて契約の締結について勧誘した。 -/
   | «特定商取引に関する法律第二条第三項の政令で定める方法により電話をかけさせて勧誘した»
-  /-- その他（店舗に来訪した顧客等）。 -/
-  | «その他»
   deriving Repr, DecidableEq
+attribute [provision "35_3_9/1/2", term "営業所等以外の場所において呼び止めて営業所等に同行させた" en "stopped elsewhere and taken to the business office"] «割賦販売法».«顧客の誘引又は勧誘の方法».«呼び止めて営業所等に同行させた»
+attribute [provision "35_3_9/1/2", term "特定商取引に関する法律第二条第一項第二号に規定する政令で定める方法により誘引した" en "induced by a method specified by Cabinet Order under Art. 2(1)(ii) of the Act on Specified Commercial Transactions"] «割賦販売法».«顧客の誘引又は勧誘の方法».«特定商取引に関する法律第二条第一項第二号の政令で定める方法により誘引した»
+attribute [provision "35_3_9/1/3", term "電話をかけ" en "made a telephone call"] «割賦販売法».«顧客の誘引又は勧誘の方法».«電話をかけて勧誘した»
+attribute [provision "35_3_9/1/3", term "特定商取引に関する法律第二条第三項に規定する政令で定める方法により電話をかけさせ" en "made the customer call by a method specified by Cabinet Order under Art. 2(3) of the Act on Specified Commercial Transactions"] «割賦販売法».«顧客の誘引又は勧誘の方法».«特定商取引に関する法律第二条第三項の政令で定める方法により電話をかけさせて勧誘した»
 
 -- PLACEHOLDER 351AC0000000057:2/1/2 «特定商取引に関する法律第二条第一項第二号の政令で定める方法»
 /-- 第三十五条の三の九第一項第二号: 特定商取引に関する法律第二条第一項第二号に規定する政令で定める
@@ -170,11 +182,11 @@ instance (k : «顧客の誘引又は勧誘の方法») :
 あつせん関係特定顧客」という。）。 -/
 @[provision "35_3_9/1/2", term "個別信用購入あつせん関係特定顧客"
     en "specified customer related to individual credit purchase intermediation"]
-def «個別信用購入あつせん関係特定顧客» (k : «顧客の誘引又は勧誘の方法») : Prop :=
-  k = .«呼び止めて営業所等に同行させた» ∨
-  «特定商取引に関する法律第二条第一項第二号の政令で定める方法» k
+def «個別信用購入あつせん関係特定顧客» (k : List «顧客の誘引又は勧誘の方法») : Prop :=
+  ∃ m ∈ k, m = .«呼び止めて営業所等に同行させた» ∨
+    «特定商取引に関する法律第二条第一項第二号の政令で定める方法» m
 
-instance (k : «顧客の誘引又は勧誘の方法») : Decidable («個別信用購入あつせん関係特定顧客» k) := by
+instance (k : List «顧客の誘引又は勧誘の方法») : Decidable («個別信用購入あつせん関係特定顧客» k) := by
   unfold «個別信用購入あつせん関係特定顧客»; infer_instance
 
 -- PLACEHOLDER 351AC0000000057:2/3 «特定商取引に関する法律第二条第三項の政令で定める方法»
@@ -195,10 +207,10 @@ instance (k : «顧客の誘引又は勧誘の方法») :
 「個別信用購入あつせん関係電話勧誘顧客」という。）。 -/
 @[provision "35_3_9/1/3", term "個別信用購入あつせん関係電話勧誘顧客"
     en "telemarketing customer related to individual credit purchase intermediation"]
-def «個別信用購入あつせん関係電話勧誘顧客» (k : «顧客の誘引又は勧誘の方法») : Prop :=
-  k = .«電話をかけて勧誘した» ∨ «特定商取引に関する法律第二条第三項の政令で定める方法» k
+def «個別信用購入あつせん関係電話勧誘顧客» (k : List «顧客の誘引又は勧誘の方法») : Prop :=
+  ∃ m ∈ k, m = .«電話をかけて勧誘した» ∨ «特定商取引に関する法律第二条第三項の政令で定める方法» m
 
-instance (k : «顧客の誘引又は勧誘の方法») : Decidable («個別信用購入あつせん関係電話勧誘顧客» k) := by
+instance (k : List «顧客の誘引又は勧誘の方法») : Decidable («個別信用購入あつせん関係電話勧誘顧客» k) := by
   unfold «個別信用購入あつせん関係電話勧誘顧客»; infer_instance
 
 /-- 第三十五条の三の九第一項第四号: 特定連鎖販売個人契約、特定継続的役務提供等契約又は業務提供誘引販売
@@ -214,23 +226,23 @@ instance (w : «特定契約の事実») (t : Ref «取引») : Decidable («特
 /-! ## 申込みの撤回等に関する事実（共有） -/
 
 /-- 申込者等が発した一の申込みの撤回等の書面（第三十五条の三の十第一項本文・第三十五条の三の十一の書面）。 -/
-@[provision "35_3_10/1", entity]
+@[provision "35_3_10/1", term "書面" en "document (by which the withdrawal or cancellation is made)", entity]
 structure «申込みの撤回等の書面» where
   deriving Repr, DecidableEq
 
 /-- 申込みの撤回等を妨げる一の行為（不実のことを告げる行為又は威迫。第三十五条の三の十第一項ただし書
 括弧書・第三十五条の三の十一第一項各号ただし書）。 -/
-@[provision "35_3_10/1", entity]
+@[provision "35_3_10/1", term "不実のことを告げる行為" "威迫" en "act of making a false statement, or intimidation", entity]
 structure «申込みの撤回等の妨害» where
   deriving Repr, DecidableEq
 
 /-- 申込みの撤回等を行うことができる旨を記載して交付された一の書面（第一項ただし書括弧書）。 -/
-@[provision "35_3_10/1", entity]
+@[provision "35_3_10/1", term "申込みの撤回等を行うことができる旨を記載して交付した書面" en "document stating that the withdrawal or cancellation can be made", entity]
 structure «申込みの撤回等を行うことができる旨を記載した書面» where
   deriving Repr, DecidableEq
 
 /-- 申込みの撤回等の妨害の態様。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし" "威迫したことにより困惑し" en "misled by a false statement, or perplexed by intimidation"]
 inductive «申込みの撤回等の妨害の態様» where
   /-- 契約の締結について勧誘をするに際し、又は申込みの撤回等を妨げるため、申込みの撤回等に関する事項に
   つき不実のことを告げる行為をしたことにより、申込者等が当該告げられた内容が事実であるとの誤認をした。 -/
@@ -238,18 +250,25 @@ inductive «申込みの撤回等の妨害の態様» where
   /-- 契約を締結させ、又は申込みの撤回等を妨げるため、威迫したことにより申込者等が困惑した。 -/
   | «威迫による困惑»
   deriving Repr, DecidableEq
+attribute [provision "35_3_10/1", term "申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし" en "misled, by a false statement on matters concerning the withdrawal, into believing it true"] «割賦販売法».«申込みの撤回等の妨害の態様».«不実のことを告げる行為による誤認»
+attribute [provision "35_3_10/1", term "威迫したことにより困惑し" en "perplexed by intimidation"] «割賦販売法».«申込みの撤回等の妨害の態様».«威迫による困惑»
 
-/-- 申込みの撤回等（第三十五条の三の十・第三十五条の三の十一）と第三十五条の三の九の書面の交付に関する
-事実: 販売契約等（取引）の申込み及び締結の態様、受領契約について第三十五条の三の九の書面を受領した日、
-申込みの撤回等の書面とそれに伴う事実、妨害、撤回等を行うことができる旨の書面。 -/
-@[provision "35_3_9/1", situation]
-structure «申込みの撤回等の事実» extends «特定契約の事実», «個別信用購入あつせん関係受領契約の事実» where
-  /-- 販売業者等が購入者又は役務の提供を受ける者を誘引し、又は勧誘した方法（取引ごと）。 -/
-  «販売業者等が顧客を誘引し又は勧誘した方法» : Ref «取引» → «顧客の誘引又は勧誘の方法»
+/-- 第三十五条の三の九の判断に必要な、販売契約等（取引）の申込み及び締結の態様に関する事実（その文言は同条にある。）。 -/
+@[provision "35_3_9", situation]
+structure «第三十五条の三の九の申込み及び締結の態様の事実» where
+  /-- 販売業者等が購入者又は役務の提供を受ける者を誘引し、又は勧誘した方法（取引ごと。第三十五条の三の九第一項
+  第二号・第三号に掲げる方法のうち用いたもの（すべて）。）。 -/
+  «販売業者等が顧客を誘引し又は勧誘した方法» : Ref «取引» → List «顧客の誘引又は勧誘の方法»
   /-- 販売業者等が契約の申込みを受けた場所又は方法（販売業者等が申込みを受けていなければ none）。 -/
   «販売業者等が申込みを受けた場所等» : Ref «取引» → Option «申込み又は締結の場所等»
   /-- 販売業者等が契約を締結した場所又は方法（締結していなければ none）。 -/
   «販売業者等が契約を締結した場所等» : Ref «取引» → Option «申込み又は締結の場所等»
+
+/-- 申込みの撤回等（第三十五条の三の十・第三十五条の三の十一）と第三十五条の三の九の書面の交付に関する事実:
+受領契約について第三十五条の三の九の書面を受領した日、申込みの撤回等の書面とそれに伴う事実、妨害、撤回等を行うことが
+できる旨の書面。第三十五条の三の九の事実（販売契約等の申込み及び締結の態様）を拡張する。 -/
+@[provision "35_3_10", situation]
+structure «申込みの撤回等の事実» extends «特定契約の事実», «個別信用購入あつせん関係受領契約の事実», «第三十五条の三の九の申込み及び締結の態様の事実» where
   /-- 申込みをした者が第三十五条の三の九第一項の書面（申込みを受けたときに個別信用購入あつせん業者が
   交付する書面）を受領した日（受領していなければ none）。 -/
   «第三十五条の三の九第一項の書面を受領した日» : Ref «個別信用購入あつせん関係受領契約» → Option Date
@@ -313,40 +332,40 @@ structure «申込みの撤回等の事実» extends «特定契約の事実», 
   /-- その書面が経済産業省令・内閣府令で定めるところにより記載して交付されたものであるか。 -/
   «府令で定めるところにより記載して交付された» :
     Ref «申込みの撤回等を行うことができる旨を記載した書面» → Bool
-attribute [provision "35_3_9/1/2", term "誘引又は勧誘の方法" paraphrase "政令で定める方法により誘引した者" en "method of attracting or soliciting the customer"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が顧客を誘引し又は勧誘した方法»
-attribute [provision "35_3_9/1/1", term "申込みを受けた場所又は方法" paraphrase "以外の場所においてその申込みを受けた" en "place or method of receiving the application"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が申込みを受けた場所等»
-attribute [provision "35_3_9/3/1", term "締結した場所又は方法" paraphrase "営業所等以外の場所において締結した" en "place or method of concluding the contract"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が契約を締結した場所等»
-attribute [provision "35_3_10/1", term "前条第一項の書面を受領した日" paraphrase "その日前に同条第一項の書面を受領した場合にあつては、当該書面を受領した日" en "date of receiving the document under Article 35-3-9(1)"] «割賦販売法».«申込みの撤回等の事実».«第三十五条の三の九第一項の書面を受領した日»
+attribute [provision "35_3_9/1", term "営業所等以外の場所において呼び止めて営業所等に同行させた者その他特定商取引に関する法律第二条第一項第二号に規定する政令で定める方法により誘引した" "電話をかけ又は特定商取引に関する法律第二条第三項に規定する政令で定める方法により電話をかけさせ" en "method by which the seller induced or solicited the customer"] «割賦販売法».«第三十五条の三の九の申込み及び締結の態様の事実».«販売業者等が顧客を誘引し又は勧誘した方法»
+attribute [provision "35_3_9/1/1", term "その申込みを受けた" en "place or method where the seller received the application"] «割賦販売法».«第三十五条の三の九の申込み及び締結の態様の事実».«販売業者等が申込みを受けた場所等»
+attribute [provision "35_3_9/3/1", term "締結した" en "place or method where the seller concluded the contract"] «割賦販売法».«第三十五条の三の九の申込み及び締結の態様の事実».«販売業者等が契約を締結した場所等»
+attribute [provision "35_3_10/1", term "同条第一項の書面を受領した" en "received the document under paragraph 1 of that Article (date)"] «割賦販売法».«申込みの撤回等の事実».«第三十五条の三の九第一項の書面を受領した日»
 attribute [provision "35_3_10/1", term "前条第三項の書面を受領した日" en "date of receiving the document under Article 35-3-9(3)"] «割賦販売法».«申込みの撤回等の事実».«第三十五条の三の九第三項の書面を受領した日»
-attribute [provision "35_3_10/1", term "申込みの撤回等に係る個別信用購入あつせん関係受領契約" paraphrase "個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の申込みの撤回" en "receipt contract withdrawn or cancelled by the document"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面に係る受領契約»
-attribute [provision "35_3_10/1", term "書面を発した者" paraphrase "書面により、申込みの撤回等" en "person who sent the document"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面を発した者»
-attribute [provision "35_3_10/2", term "書面を発した日" paraphrase "前項本文の書面を発した時" en "date of sending the document"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面を発した日»
+attribute [provision "35_3_10/1", term "次の各号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の申込みの撤回又は次の各号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の解除" en "the receipt contract whose application is withdrawn or which is cancelled"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面に係る受領契約»
+attribute [provision "35_3_10/5", term "当該申込者等" en "the applicant who sent the document"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面を発した者»
+attribute [provision "35_3_10/2", term "前項本文の書面を発した時" en "time of sending the document under the main clause of the preceding paragraph"] «割賦販売法».«申込みの撤回等の事実».«申込みの撤回等の書面を発した日»
 attribute [provision "35_3_10/5", term "反対の意思を表示している" en "expresses an intention to the contrary"] «割賦販売法».«申込みの撤回等の事実».«販売契約等について反対の意思を表示している»
 attribute [provision "35_3_10/5", term "書面を発する時において現に効力を有する" en "the application or the sales or service contract is in effect when the document is sent"] «割賦販売法».«申込みの撤回等の事実».«書面を発する時に販売契約等が現に効力を有する»
 attribute [provision "35_3_10/4", term "第一項本文の書面を受領した" actor "個別信用購入あつせん業者" en "the intermediary has received the document"] «割賦販売法».«申込みの撤回等の事実».«個別信用購入あつせん業者が撤回等の書面を受領した»
-attribute [provision "35_3_10/4", term "直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知した" paraphrase "直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知し" actor "個別信用購入あつせん業者" en "the intermediary has immediately notified the seller or service provider of the receipt"] «割賦販売法».«申込みの撤回等の事実».«直ちに販売業者等に撤回等の書面の受領を通知した»
+attribute [provision "35_3_10/4", term "直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知し" actor "個別信用購入あつせん業者" en "immediately notified the seller or service provider to that effect"] «割賦販売法».«申込みの撤回等の事実».«直ちに販売業者等に撤回等の書面の受領を通知した»
 attribute [provision "35_3_10/8", term "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額" actor "個別信用購入あつせん関係販売業者" en "amount corresponding to all or part of the price or consideration received from the intermediary"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が個別信用購入あつせん業者から交付を受けた金額»
-attribute [provision "35_3_10/8", term "交付を受けた金額を返還した" paraphrase "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還し" actor "個別信用購入あつせん関係販売業者" en "the seller or service provider has returned the amount received to the intermediary"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が交付を受けた金額を返還した»
-attribute [provision "35_3_10/9", term "申込者等から当該個別信用購入あつせん関係受領契約に関連して受領している金銭の額" paraphrase "申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領している" actor "個別信用購入あつせん業者" en "amount of money the intermediary has received from the applicant in connection with the receipt contract"] «割賦販売法».«申込みの撤回等の事実».«個別信用購入あつせん業者が申込者等から受領している金銭の額»
-attribute [provision "35_3_10/9", term "速やかに、これを返還した" paraphrase "当該申込者等に対し、速やかに、これを返還し" actor "個別信用購入あつせん業者" en "the intermediary has promptly returned the money"] «割賦販売法».«申込みの撤回等の事実».«個別信用購入あつせん業者が速やかに返還した»
+attribute [provision "35_3_10/8", term "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還し" actor "個別信用購入あつせん関係販売業者" en "returned the amount corresponding to all or part of the price or consideration received"] «割賦販売法».«申込みの撤回等の事実».«販売業者等が交付を受けた金額を返還した»
+attribute [provision "35_3_10/9", term "申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領している" actor "個別信用購入あつせん業者" en "has received money from the applicant in connection with the receipt contract (its amount)"] «割賦販売法».«申込みの撤回等の事実».«個別信用購入あつせん業者が申込者等から受領している金銭の額»
+attribute [provision "35_3_10/9", term "速やかに、これを返還し" actor "個別信用購入あつせん業者" en "promptly returned it"] «割賦販売法».«申込みの撤回等の事実».«個別信用購入あつせん業者が速やかに返還した»
 attribute [provision "35_3_10/10", term "商品の引渡し又は権利の移転が既にされている" en "the goods have already been delivered or the right already transferred"] «割賦販売法».«申込みの撤回等の事実».«商品の引渡し又は権利の移転が既にされている»
-attribute [provision "35_3_10/13", term "当該個別信用購入あつせん関係役務提供契約に関連して受領している金銭の額" paraphrase "当該個別信用購入あつせん関係役務提供契約に関連して金銭（個別信用購入あつせん業者から交付されたものを除く。）を受領している" actor "個別信用購入あつせん関係役務提供事業者" en "amount of money the service provider has received in connection with the service contract"] «割賦販売法».«申込みの撤回等の事実».«役務提供事業者が役務提供契約に関連して受領している金銭の額»
-attribute [provision "35_3_10/13", term "速やかに、これを返還した" paraphrase "申込者等に対し、速やかに、これを返還し" actor "個別信用購入あつせん関係役務提供事業者" en "the service provider has promptly returned the money"] «割賦販売法».«申込みの撤回等の事実».«役務提供事業者が速やかに返還した»
+attribute [provision "35_3_10/13", term "当該個別信用購入あつせん関係役務提供契約に関連して金銭（個別信用購入あつせん業者から交付されたものを除く。）を受領している" actor "個別信用購入あつせん関係役務提供事業者" en "has received money (other than from the intermediary) in connection with the service contract (its amount)"] «割賦販売法».«申込みの撤回等の事実».«役務提供事業者が役務提供契約に関連して受領している金銭の額»
+attribute [provision "35_3_10/13", term "速やかに、これを返還し" actor "個別信用購入あつせん関係役務提供事業者" en "promptly returned it"] «割賦販売法».«申込みの撤回等の事実».«役務提供事業者が速やかに返還した»
 attribute [provision "35_3_10/14", term "役務の提供に伴い申込者等の土地又は建物その他の工作物の現状が変更された" en "the present state of the applicant's land, building or other structure has been changed in the course of providing the services"] «割賦販売法».«申込みの撤回等の事実».«役務の提供に伴い土地又は建物その他の工作物の現状が変更された»
-attribute [provision "35_3_10/1", term "申込みの撤回等の妨害" paraphrase "申込みの撤回等を妨げるため" en "obstruction of the withdrawal or cancellation"] «割賦販売法».«申込みの撤回等の事実».«受領契約についての申込みの撤回等の妨害»
-attribute [provision "35_3_10/1", term "不実のことを告げる行為又は威迫" paraphrase "不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし" en "kind of obstruction (false statement or intimidation)"] «割賦販売法».«申込みの撤回等の事実».«妨害の態様»
-attribute [provision "35_3_10/1", term "不実のことを告げる行為をし、又は威迫した者" paraphrase "申込みの撤回等に関する事項につき不実のことを告げる行為をした" en "person who made the false statement or intimidated"] «割賦販売法».«申込みの撤回等の事実».«妨害の行為をした者»
-attribute [provision "35_3_10/1", term "誤認をし、又は困惑した者" paraphrase "当該告げられた内容が事実であるとの誤認をし" en "person misled or perplexed"] «割賦販売法».«申込みの撤回等の事実».«誤認又は困惑をした者»
-attribute [provision "35_3_10/1", term "当該期間を経過するまでに申込みの撤回等を行わなかつた" paraphrase "これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつた" en "failed, because of it, to withdraw or cancel within the period"] «割賦販売法».«申込みの撤回等の事実».«妨害によつて期間を経過するまでに申込みの撤回等を行わなかつた»
-attribute [provision "35_3_10/1", term "申込みの撤回等を行うことができる旨を記載して交付した書面" paraphrase "申込みの撤回等を行うことができる旨を記載して交付した書面" en "document stating that the withdrawal can be made"] «割賦販売法».«申込みの撤回等の事実».«受領契約について交付された撤回等を行うことができる旨の書面»
-attribute [provision "35_3_10/1", term "書面を交付した者" paraphrase "申込みの撤回等を行うことができる旨を記載して交付した" en "person who delivered the document"] «割賦販売法».«申込みの撤回等の事実».«撤回等を行うことができる旨の書面を交付した者»
-attribute [provision "35_3_10/1", term "書面を受領した日" paraphrase "交付した書面を受領した日" en "date of receiving the document stating the right of withdrawal"] «割賦販売法».«申込みの撤回等の事実».«撤回等を行うことができる旨の書面を受領した日»
-attribute [provision "35_3_10/1", term "経済産業省令・内閣府令で定めるところにより記載して交付された" paraphrase "経済産業省令・内閣府令で定めるところにより申込みの撤回等を行うことができる旨を記載して交付した" en "stated and delivered as specified by ordinance"] «割賦販売法».«申込みの撤回等の事実».«府令で定めるところにより記載して交付された»
+attribute [provision "35_3_10/1", term "個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の締結について勧誘をするに際し、若しくは申込みの撤回等を妨げるため" "個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結させ、若しくは申込みの撤回等を妨げるため" en "acts done in soliciting the receipt contract or to obstruct its withdrawal, or to make the person conclude it or to obstruct its withdrawal"] «割賦販売法».«申込みの撤回等の事実».«受領契約についての申込みの撤回等の妨害»
+attribute [provision "35_3_10/1", term "申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし" "威迫したことにより困惑し" en "kind: misled by a false statement, or perplexed by intimidation"] «割賦販売法».«申込みの撤回等の事実».«妨害の態様»
+attribute [provision "35_3_10/1", term "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者" "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者" en "the seller, service provider or intermediary who did the act"] «割賦販売法».«申込みの撤回等の事実».«妨害の行為をした者»
+attribute [provision "35_3_10/1", term "申込者等" en "the applicant who was misled or perplexed"] «割賦販売法».«申込みの撤回等の事実».«誤認又は困惑をした者»
+attribute [provision "35_3_10/1", term "これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつた" en "because of these, did not withdraw or cancel before the period elapsed"] «割賦販売法».«申込みの撤回等の事実».«妨害によつて期間を経過するまでに申込みの撤回等を行わなかつた»
+attribute [provision "35_3_10/1", term "申込みの撤回等を行うことができる旨を記載して交付した書面" en "documents stating that the withdrawal can be made (delivered for the receipt contract)"] «割賦販売法».«申込みの撤回等の事実».«受領契約について交付された撤回等を行うことができる旨の書面»
+attribute [provision "35_3_10/1", term "当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん業者" en "the seller, service provider or intermediary who delivered the document"] «割賦販売法».«申込みの撤回等の事実».«撤回等を行うことができる旨の書面を交付した者»
+attribute [provision "35_3_10/1", term "書面を受領した日" en "date of receiving the document stating the right of withdrawal"] «割賦販売法».«申込みの撤回等の事実».«撤回等を行うことができる旨の書面を受領した日»
+attribute [provision "35_3_10/1", term "経済産業省令・内閣府令で定めるところにより" en "(stated and delivered) as specified by ordinance of the Ministry of Economy, Trade and Industry and Cabinet Office"] «割賦販売法».«申込みの撤回等の事実».«府令で定めるところにより記載して交付された»
 
 /-! ## 受領契約の当事者と書面の受領（共有） -/
 
 /-- 受領契約に係る販売契約等（取引）。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る" en "pertaining to the sales contract or service contract (the transaction of the receipt contract)"]
 def «受領契約に係る販売契約等» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Ref «取引» :=
   w.«個別信用購入あつせん関係受領契約に係る取引» c
@@ -354,7 +373,7 @@ def «受領契約に係る販売契約等» (w : «申込みの撤回等の事�
 /-- 個別信用購入あつせん関係販売業者が商品若しくは指定権利を販売する個別信用購入あつせん関係販売契約、
 又は個別信用購入あつせん関係役務提供事業者が役務を提供する個別信用購入あつせん関係役務提供契約（販売又は
 提供をする者は取引の販売業者等）。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1/1", term "個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約" en "sales contract or service contract related to individual credit purchase intermediation"]
 def «個別信用購入あつせん関係販売契約等» (w : «個別信用購入あつせん業者の事実») (t : Ref «取引») : Prop :=
   match w.«取引の目的物» t with
   | .«役務» _ =>
@@ -370,7 +389,7 @@ instance (w : «個別信用購入あつせん業者の事実») (t : Ref «取�
 
 /-- 受領契約の個別信用購入あつせん業者: その取引の代金に相当する額の交付をする者（受領する者）であり、
 個別信用購入あつせん業者である。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/3", term "個別信用購入あつせん業者" en "the individual credit purchase intermediary (of the receipt contract)"]
 def «受領契約の個別信用購入あつせん業者» (w : «申込みの撤回等の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   w.«代金に相当する額の交付をする者» («受領契約に係る販売契約等» w c) = «個別信用購入あつせん業者» ∧
@@ -382,7 +401,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 受領契約の販売業者等: その取引の販売業者等であり、個別信用購入あつせん関係販売業者又は個別信用購入
 あつせん関係役務提供事業者である。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/6", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者" en "the seller or service provider (of the receipt contract's transaction)"]
 def «受領契約の販売業者等» (w : «申込みの撤回等の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») («販売業者等» : Ref «民法».«人») : Prop :=
   w.«販売業者等» («受領契約に係る販売契約等» w c) = «販売業者等» ∧
@@ -394,25 +413,14 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
     Decidable («受領契約の販売業者等» w c p) := by
   unfold «受領契約の販売業者等»; infer_instance
 
-/-- 第三十五条の三の九第一項の書面（同項の規定により交付された書面）を受領した日。 -/
-@[provision "35_3_9/1"]
-def «第三十五条の三の九第一項の書面の受領»
-    (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Option Date :=
-  w.«第三十五条の三の九第一項の書面を受領した日» c
-
-/-- 第三十五条の三の九第三項の書面（同項の規定により交付された書面）を受領した日。 -/
-@[provision "35_3_9/3"]
-def «第三十五条の三の九第三項の書面の受領»
-    (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Option Date :=
-  w.«第三十五条の三の九第三項の書面を受領した日» c
-
 /-- 第三十五条の三の十第一項ただし書（第三十五条の三の十一第一項各号も同じ。）: 前条第三項の書面を受領
 した日（その日前に同条第一項の書面を受領した場合にあつては、当該書面を受領した日）。いずれも受領して
 いなければ none（期間は進行しない。）。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "前条第三項の書面を受領した日（その日前に同条第一項の書面を受領した場合にあつては、当該書面を受領した日）"
+    en "the day of receiving the document under paragraph 3 of the preceding Article (or, if the document under paragraph 1 was received before that day, the day of receiving it)"]
 def «申込みの撤回等の期間の起算日»
     (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Option Date :=
-  match «第三十五条の三の九第三項の書面の受領» w c, «第三十五条の三の九第一項の書面の受領» w c with
+  match w.«第三十五条の三の九第三項の書面を受領した日» c, w.«第三十五条の三の九第一項の書面を受領した日» c with
   | some d, some a => some (if a < d then a else d)
   | some d, none => some d
   | none, some a => some a
@@ -430,59 +438,14 @@ instance (w : «申込みの撤回等の事実») (b : Ref «申込みの撤回�
     Decidable («府令で定めるところにより撤回等を行うことができる旨を記載して交付した書面» w b) := by
   unfold «府令で定めるところにより撤回等を行うことができる旨を記載して交付した書面»; infer_instance
 
-/-- 起算日 `d` から起算して `n` 日を経過した（`d` を第一日として `n` 日目の末日を過ぎた）か、`asOf` の日に
-おいて。 -/
-@[provision "35_3_10/1"]
-def «起算して日数を経過した» (d : Date) (n : Nat) (asOf : Date) : Prop :=
-  Period.endFrom d (.days n) < asOf
-
-instance (d : Date) (n : Nat) (asOf : Date) : Decidable («起算して日数を経過した» d n asOf) := by
-  unfold «起算して日数を経過した»; infer_instance
-
-/-- 第三十五条の三の六十第四項: 取引が同項各号の個別信用購入あつせんに係るもの（第三十五条の三の十を適用
-しない。）。訪問販売・電話勧誘販売に当たるかは、第三十五条の三の五の `«訪問販売»`・`«電話勧誘販売»` で
-判断して同項の定義に渡す。 -/
-@[provision "35_3_10/1"]
-def «第三十五条の三の六十第四項の適用除外に当たる» (w : «特定契約の事実») (t : Ref «取引») : Prop :=
-  «第三十五条の三の六十».«第四項の適用除外» w.«to第三章の適用除外に係る事実» t
-    (decide («訪問販売» w t)) (decide («電話勧誘販売» w t))
-
-instance (w : «特定契約の事実») (t : Ref «取引») :
-    Decidable («第三十五条の三の六十第四項の適用除外に当たる» w t) := by
-  unfold «第三十五条の三の六十第四項の適用除外に当たる»; infer_instance
-
-/-- 第三十五条の三の六十第二項・第三項: 受領契約が、同条第二項又は第三項の適用除外の個別信用購入あつせんに
-係るもの。第三十五条の三の十二・十三（同条第四項の外にある。）もこれを引く。 -/
-@[provision "35_3_10/1"]
-def «第三十五条の三の六十第二項又は第三項の適用除外に当たる» (w : «申込みの撤回等の事実»)
-    (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «第三十五条の三の六十第二項の適用除外に当たる» w.«to特定契約の事実» («受領契約に係る販売契約等» w c) ∨
-  «第三十五条の三の六十第三項の適用除外に当たる» w.«to特定契約の事実» («受領契約に係る販売契約等» w c)
-
-instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («第三十五条の三の六十第二項又は第三項の適用除外に当たる» w c) := by
-  unfold «第三十五条の三の六十第二項又は第三項の適用除外に当たる»; infer_instance
-
 namespace «第三十五条の三の十»
-
-/-- 第三十五条の三の六十第二項・第三項・第四項: 受領契約が、本条を適用しない個別信用購入あつせんに係るもの
-（三項のいずれかの適用除外に当たる。）。 -/
-@[provision "35_3_10/1"]
-def «第三十五条の三の六十の適用除外に当たる» (w : «申込みの撤回等の事実»)
-    (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «第三十五条の三の六十第二項又は第三項の適用除外に当たる» w c ∨
-  «第三十五条の三の六十第四項の適用除外に当たる» w.«to特定契約の事実» («受領契約に係る販売契約等» w c)
-
-instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («第三十五条の三の六十の適用除外に当たる» w c) := by
-  unfold «第三十五条の三の六十の適用除外に当たる»; infer_instance
 
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等
 以外の場所において個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約の申込みを
 受けた場合（当該申込みをした者）。 -/
-@[provision "35_3_10/1/1"]
+@[provision "35_3_10/1/1", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等以外の場所において個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約の申込みを受けた場合当該申込みをした者" en "case of item 1 (application received elsewhere than at a business office) and the person who applied"]
 def «第一号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -494,7 +457,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項第二号: 営業所等において個別信用購入あつせん関係特定顧客から申込みを受けた場合（当該申込みを
 した者）。 -/
-@[provision "35_3_10/1/2"]
+@[provision "35_3_10/1/2", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等において個別信用購入あつせん関係特定顧客から個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約の申込みを受けた場合当該申込みをした者" en "case of item 2 (application received at a business office from a specified customer) and the person who applied"]
 def «第二号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -508,7 +471,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項第三号: 個別信用購入あつせん関係電話勧誘顧客から申込みを郵便等により受けた場合（当該申込みを
 した者）。 -/
-@[provision "35_3_10/1/3"]
+@[provision "35_3_10/1/3", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が個別信用購入あつせん関係電話勧誘顧客から当該個別信用購入あつせん関係販売契約又は当該個別信用購入あつせん関係役務提供契約の申込みを郵便等により受けた場合当該申込みをした者" en "case of item 3 (application received by mail from a telemarketing customer) and the person who applied"]
 def «第三号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が申込みを受けた場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -522,7 +485,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項第四号: 営業所等以外の場所において契約を締結した場合（営業所等において当該契約の申込みを受け
 た場合を除く。）（当該契約の相手方）。 -/
-@[provision "35_3_10/1/4"]
+@[provision "35_3_10/1/4", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等以外の場所において個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を締結した場合（個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者の営業所等において当該契約の申込みを受けた場合を除く。）当該契約の相手方" en "case of item 4 (contract concluded elsewhere than at a business office) and the counterparty"]
 def «第四号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -536,7 +499,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項第五号: 営業所等において個別信用購入あつせん関係特定顧客と契約を締結した場合（当該契約の
 相手方）。 -/
-@[provision "35_3_10/1/5"]
+@[provision "35_3_10/1/5", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が営業所等において個別信用購入あつせん関係特定顧客と個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約を締結した場合当該契約の相手方" en "case of item 5 (contract concluded at a business office with a specified customer) and the counterparty"]
 def «第五号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -550,7 +513,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項第六号: 個別信用購入あつせん関係電話勧誘顧客と契約を郵便等により締結した場合（当該契約の
 相手方）。 -/
-@[provision "35_3_10/1/6"]
+@[provision "35_3_10/1/6", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が個別信用購入あつせん関係電話勧誘顧客と当該個別信用購入あつせん関係販売契約又は当該個別信用購入あつせん関係役務提供契約を郵便等により締結した場合当該契約の相手方" en "case of item 6 (contract concluded by mail with a telemarketing customer) and the counterparty"]
 def «第六号» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «個別信用購入あつせん関係販売契約等» w.«to個別信用購入あつせん業者の事実» («受領契約に係る販売契約等» w c) ∧
   (∃ m, w.«販売業者等が契約を締結した場所等» («受領契約に係る販売契約等» w c) = some m ∧
@@ -564,7 +527,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項: 次の各号に掲げる場合であつて、個別信用購入あつせん業者との個別信用購入あつせん関係受領契約に
 係るもの（受領契約の取引の代金に相当する額の交付をする者が個別信用購入あつせん業者である。）。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "次の各号に掲げる場合" en "the cases listed in the following items"]
 def «第一項各号に掲げる場合» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
   «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実»
@@ -578,7 +541,7 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 
 /-- 第一項: 当該各号に定める者（以下この条において「申込者等」という。）。第一号〜第三号の「当該申込みを
 した者」、第四号〜第六号の「当該契約の相手方」は、いずれも販売契約等（受領契約の取引）の購入者等である。 -/
-@[provision "35_3_10/1", term "申込者等" context "第三十五条の三の十" en "applicant, etc."]
+@[provision "35_3_10/1", term "当該各号に定める者（以下この条において「申込者等」という" en "the person specified in each item (hereinafter in this Article the applicant, etc.)"]
 def «申込者等» (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     («申込者等» : Ref «民法».«人») : Prop :=
   «第一項各号に掲げる場合» w c ∧ w.«購入者等» («受領契約に係る販売契約等» w c) = «申込者等»
@@ -590,12 +553,12 @@ instance (w : «申込みの撤回等の事実») (c : Ref «個別信用購入�
 /-! ## 状況 -/
 
 /-- 第十五項: 受領契約又は販売契約等に係る一の特約。 -/
-@[provision "35_3_10/15", entity]
+@[provision "35_3_10/15", term "特約" en "special agreement", entity]
 structure «第三十五条の三の十の特約» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の十の判断に必要な事実: 申込みの撤回等に関する事実と、第十五項の特約。 -/
-@[provision "35_3_10/1", situation]
+@[provision "35_3_10/15", situation]
 structure «第三十五条の三の十の事実» extends «申込みの撤回等の事実» where
   /-- その特約が係る受領契約。 -/
   «特約に係る受領契約» : Ref «第三十五条の三の十の特約» → Ref «個別信用購入あつせん関係受領契約»
@@ -604,16 +567,16 @@ structure «第三十五条の三の十の事実» extends «申込みの撤回�
   «第三十五条の三の十第十五項に掲げる規定に反する特約である» : Ref «第三十五条の三の十の特約» → Bool
   /-- 第十五項: その特約が申込者等に不利なものであるか。 -/
   «第三十五条の三の十第十五項の特約が申込者等に不利である» : Ref «第三十五条の三の十の特約» → Bool
-attribute [provision "35_3_10/15", term "特約に係る受領契約" paraphrase "規定に反する特約" en "receipt contract the special agreement belongs to"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«特約に係る受領契約»
-attribute [provision "35_3_10/15", term "第一項から第三項まで、第五項から第七項まで及び第九項から前項までの規定に反する特約である" paraphrase "第一項から第三項まで、第五項から第七項まで及び第九項から前項までの規定に反する特約" en "is a special agreement contrary to the provisions listed in paragraph 15"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«第三十五条の三の十第十五項に掲げる規定に反する特約である»
-attribute [provision "35_3_10/15", term "申込者等に不利なものである" paraphrase "申込者等に不利なもの" en "the special agreement is disadvantageous to the applicant"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«第三十五条の三の十第十五項の特約が申込者等に不利である»
+attribute [provision "35_3_10/15", term "申込者等" en "the applicant (whose receipt contract the special agreement concerns)"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«特約に係る受領契約»
+attribute [provision "35_3_10/15", term "第一項から第三項まで、第五項から第七項まで及び第九項から前項までの規定に反する" en "contrary to the provisions of paragraphs 1 to 3, 5 to 7 and 9 to the preceding paragraph"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«第三十五条の三の十第十五項に掲げる規定に反する特約である»
+attribute [provision "35_3_10/15", term "申込者等に不利な" en "disadvantageous to the applicant"] «割賦販売法».«第三十五条の三の十».«第三十五条の三の十の事実».«第三十五条の三の十第十五項の特約が申込者等に不利である»
 
 /-! ## 第一項 -/
 
 /-- 第一項ただし書括弧書の妨害: 受領契約についての妨害であつて、その取引の個別信用購入あつせん関係販売業者
 若しくは個別信用購入あつせん関係役務提供事業者又はその受領契約の個別信用購入あつせん業者が行為をし、申込者等が
 誤認をし又は困惑し、これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつたもの。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "申込者等が、個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の締結について勧誘をするに際し、若しくは申込みの撤回等を妨げるため、申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし、又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結させ、若しくは申込みの撤回等を妨げるため、威迫したことにより困惑し、これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつた場合" en "where the applicant, misled by a false statement or perplexed by intimidation by the seller, service provider or intermediary, did not withdraw before the period elapsed"]
 def «ただし書括弧書の妨害» (w : «申込みの撤回等の事実») («申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∃ g ∈ w.«受領契約についての申込みの撤回等の妨害» c,
@@ -629,14 +592,14 @@ instance (w : «申込みの撤回等の事実») (p : Ref «民法».«人») (
 /-- 第一項ただし書括弧書: 当該販売業者等又は当該個別信用購入あつせん業者が府令で定めるところにより申込みの
 撤回等を行うことができる旨を記載して交付した書面を受領した日から起算して八日を経過した（`asOf` の日に
 おいて。そのような書面を受領していなければ経過しない。）。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "当該申込者等が、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん業者が経済産業省令・内閣府令で定めるところにより申込みの撤回等を行うことができる旨を記載して交付した書面を受領した日から起算して八日を経過したとき" en "eight days have elapsed from the day the applicant received the document, delivered as specified by ordinance, stating that the withdrawal can be made"]
 def «旨の書面の受領から八日を経過した» (asOf : Date) (w : «申込みの撤回等の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∃ b ∈ w.«受領契約について交付された撤回等を行うことができる旨の書面» c,
     («受領契約の販売業者等» w c (w.«撤回等を行うことができる旨の書面を交付した者» b) ∨
       «受領契約の個別信用購入あつせん業者» w c (w.«撤回等を行うことができる旨の書面を交付した者» b)) ∧
     «府令で定めるところにより撤回等を行うことができる旨を記載して交付した書面» w b ∧
-    ∃ d, w.«撤回等を行うことができる旨の書面を受領した日» b = some d ∧ «起算して日数を経過した» d 8 asOf
+    ∃ d, w.«撤回等を行うことができる旨の書面を受領した日» b = some d ∧ Period.endFrom d (.days 8) < asOf
 
 instance (asOf : Date) (w : «申込みの撤回等の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Decidable («旨の書面の受領から八日を経過した» asOf w c) := by
@@ -646,14 +609,14 @@ instance (asOf : Date) (w : «申込みの撤回等の事実») (c : Ref «個�
 当該書面を受領した日）から起算して八日を経過したとき（妨害があつた場合には、販売業者等又は個別信用購入
 あつせん業者が府令で定めるところにより申込みの撤回等を行うことができる旨を記載して交付した書面を受領
 した日から起算して八日を経過したとき）。`asOf` の日において。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/1", term "ただし、前条第三項の書面を受領した日（その日前に同条第一項の書面を受領した場合にあつては、当該書面を受領した日）から起算して八日を経過したとき（申込者等が、個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の締結について勧誘をするに際し、若しくは申込みの撤回等を妨げるため、申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし、又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結させ、若しくは申込みの撤回等を妨げるため、威迫したことにより困惑し、これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつた場合には、当該申込者等が、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん業者が経済産業省令・内閣府令で定めるところにより申込みの撤回等を行うことができる旨を記載して交付した書面を受領した日から起算して八日を経過したとき）は、この限りでない" en "proviso: this does not apply when eight days have elapsed"]
 def «ただし書» (asOf : Date) (w : «申込みの撤回等の事実») («申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   if «ただし書括弧書の妨害» w «申込者等» c then
     «旨の書面の受領から八日を経過した» asOf w c
   else
     match «申込みの撤回等の期間の起算日» w c with
-    | some d => «起算して日数を経過した» d 8 asOf
+    | some d => Period.endFrom d (.days 8) < asOf
     | none => False
 
 instance (asOf : Date) (w : «申込みの撤回等の事実») (p : Ref «民法».«人»)
@@ -663,10 +626,13 @@ instance (asOf : Date) (w : «申込みの撤回等の事実») (p : Ref «民�
 /-- 第一項: 次の各号に掲げる場合において、当該各号に定める者（申込者等）は、書面により、申込みの撤回等
 （各号の販売契約等に係る個別信用購入あつせん関係受領契約の申込みの撤回又は解除）を行うことができる。
 ただし、八日を経過したときは、この限りでない。`asOf` の日（書面を発する日）において。 -/
-@[provision "35_3_10/1", term "申込みの撤回等" context "第三十五条の三の十" en "withdrawal of the application for, or cancellation of, a receipt contract"]
+@[provision "35_3_10/1", term "次の各号に掲げる場合において、当該各号に定める者（以下この条において「申込者等」という。）は、書面により、申込みの撤回等（次の各号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の申込みの撤回又は次の各号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の解除をいう。以下この条において同じ。）を行うことができる。ただし、前条第三項の書面を受領した日（その日前に同条第一項の書面を受領した場合にあつては、当該書面を受領した日）から起算して八日を経過したとき（申込者等が、個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約の締結について勧誘をするに際し、若しくは申込みの撤回等を妨げるため、申込みの撤回等に関する事項につき不実のことを告げる行為をしたことにより当該告げられた内容が事実であるとの誤認をし、又は個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者若しくは個別信用購入あつせん業者が個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約に係る個別信用購入あつせん関係受領契約を締結させ、若しくは申込みの撤回等を妨げるため、威迫したことにより困惑し、これらによつて当該期間を経過するまでに申込みの撤回等を行わなかつた場合には、当該申込者等が、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん業者が経済産業省令・内閣府令で定めるところにより申込みの撤回等を行うことができる旨を記載して交付した書面を受領した日から起算して八日を経過したとき）は、この限りでない" en "the applicant may, in writing, withdraw the application or cancel the receipt contract, except after eight days"]
 def «申込みの撤回等を行うことができる» (asOf : Date) (w : «申込みの撤回等の事実»)
     («申込者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  ¬ «第三十五条の三の六十の適用除外に当たる» w c ∧
+  ¬ («割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w c) ∨
+    «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w c) ∨
+    «第三十五条の三の六十».«第四項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実»
+      («受領契約に係る販売契約等» w c)) ∧
   «第三十五条の三の十».«申込者等» w c «申込者等» ∧ ¬ «ただし書» asOf w «申込者等» c
 
 instance (asOf : Date) (w : «申込みの撤回等の事実») (p : Ref «民法».«人»)
@@ -675,7 +641,7 @@ instance (asOf : Date) (w : «申込みの撤回等の事実») (p : Ref «民�
 
 /-- 申込みの撤回等があつた: 申込者等がその書面を発し、その日において、その書面に係る受領契約について
 申込みの撤回等を行うことができた。 -/
-@[provision "35_3_10/1"]
+@[provision "35_3_10/3", term "申込みの撤回等があつた" en "there has been a withdrawal or cancellation"]
 def «申込みの撤回等があつた» (w : «申込みの撤回等の事実») («申込者等» : Ref «民法».«人»)
     (s : Ref «申込みの撤回等の書面») : Prop :=
   w.«申込みの撤回等の書面を発した者» s = «申込者等» ∧
@@ -690,14 +656,14 @@ instance (w : «申込みの撤回等の事実») (p : Ref «民法».«人») (
 
 /-- 第二項: 申込みの撤回等は、前項本文の書面を発した時に、その効力を生ずる（効力を生ずる日。申込みの
 撤回等がなければ none）。 -/
-@[provision "35_3_10/2"]
+@[provision "35_3_10/2", term "申込みの撤回等は、前項本文の書面を発した時に、その効力を生ずる" en "the withdrawal or cancellation takes effect when the document is sent"]
 def «第二項_効力を生ずる日» (w : «申込みの撤回等の事実») («申込者等» : Ref «民法».«人»)
     (s : Ref «申込みの撤回等の書面») : Option Date :=
   if «申込みの撤回等があつた» w «申込者等» s then some (w.«申込みの撤回等の書面を発した日» s) else none
 
 /-- 第三項: 申込みの撤回等があつた場合においては、個別信用購入あつせん業者は、当該申込みの撤回等に
 伴う損害賠償又は違約金の支払を請求することができない（その受領契約の個別信用購入あつせん業者について）。 -/
-@[provision "35_3_10/3"]
+@[provision "35_3_10/3", term "申込みの撤回等があつた場合においては、個別信用購入あつせん業者は、当該申込みの撤回等に伴う損害賠償又は違約金の支払を請求することができない" en "the intermediary may not claim damages or a penalty"]
 def «第三項_損害賠償又は違約金の支払を請求することができない» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «申込みの撤回等があつた» w «申込者等» s ∧
@@ -710,7 +676,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 /-- 第四項: 個別信用購入あつせん業者は、第一項本文の書面を受領した時には、直ちに、個別信用購入あつせん
 関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知しなければならない（受領契約の個別信用
 購入あつせん業者が、その取引の販売業者等に対して負う。）。 -/
-@[provision "35_3_10/4", term "申込みの撤回等の書面の受領の通知" paraphrase "直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知しなければならない" en "notice of receipt of the withdrawal document"]
+@[provision "35_3_10/4", term "個別信用購入あつせん業者は、第一項本文の書面を受領した時には、直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知しなければならない" en "the intermediary must immediately notify the seller or service provider on receiving the document"]
 def «第四項の義務» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «販売業者等» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -724,7 +690,7 @@ def «第四項の義務» (w : «申込みの撤回等の事実»)
   else none
 
 /-- 第四項の義務が生じたときは、直ちに通知した。 -/
-@[provision "35_3_10/4"]
+@[provision "35_3_10/4", term "直ちに、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者にその旨を通知し" en "immediately notified the seller or service provider to that effect"]
 def «第四項の義務を履行した» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «販売業者等» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Prop :=
@@ -740,7 +706,7 @@ instance (w : «申込みの撤回等の事実») (p q r : Ref «民法».«人�
 /-- 第五項: 申込者等が申込みの撤回等を行つた場合には、書面を発する時において現に効力を有する販売契約等の
 申込み又は販売契約等は、書面を発した時に、撤回されたものとみなし、又は解除されたものとみなす。ただし、
 申込者等が当該書面において反対の意思を表示しているときは、この限りでない。 -/
-@[provision "35_3_10/5", term "販売契約等の撤回又は解除のみなし" paraphrase "撤回されたものとみなし、又は解除されたものとみなす" en "deemed withdrawal or cancellation of the sales contract"]
+@[provision "35_3_10/5", term "申込者等が申込みの撤回等を行つた場合には、当該申込みの撤回等に係る第一項本文の書面を発する時において現に効力を有する個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込み又は個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約は、当該申込者等が当該書面を発した時に、撤回されたものとみなし、又は解除されたものとみなす。ただし、当該申込者等が当該書面において反対の意思を表示しているときは、この限りでない" en "the sales or service contract or its application is deemed withdrawn or cancelled, unless the applicant states otherwise"]
 def «第五項_撤回され又は解除されたものとみなされる» (w : «申込みの撤回等の事実»)
     («申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «申込みの撤回等があつた» w «申込者等» s ∧
@@ -754,7 +720,7 @@ instance (w : «申込みの撤回等の事実») (p : Ref «民法».«人») (
 /-- 第六項: 前項本文の規定により販売契約等の申込みが撤回され、又は販売契約等が解除されたものとみなされた
 場合においては、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、損害賠償
 又は違約金の支払を請求することができない（その取引の販売業者等について）。 -/
-@[provision "35_3_10/6"]
+@[provision "35_3_10/6", term "前項本文の規定により個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合においては、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、当該契約の申込みの撤回又は当該契約の解除に伴う損害賠償又は違約金の支払を請求することができない" en "the seller or service provider may not claim damages or a penalty"]
 def «第六項_販売業者等は損害賠償又は違約金の支払を請求することができない» (w : «申込みの撤回等の事実»)
     («販売業者等» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s ∧
@@ -768,7 +734,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 場合には、個別信用購入あつせん業者は、既に販売業者等に代金又は対価に相当する金額の交付をしたときに
 おいても、申込者等に対し、その金額その他当該個別信用購入あつせんにより得られた利益に相当する金銭の
 支払を請求することができない。 -/
-@[provision "35_3_10/7"]
+@[provision "35_3_10/7", term "個別信用購入あつせん業者は、申込みの撤回等があり、かつ、第五項本文の規定により個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合には、既に商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額の個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者への交付をしたときにおいても、申込者等に対し、当該個別信用購入あつせん関係販売業者又は当該個別信用購入あつせん関係役務提供業者に対して交付をした当該商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額その他当該個別信用購入あつせんにより得られた利益に相当する金銭の支払を請求することができない" en "the intermediary may not claim from the applicant the amount delivered to the seller or other benefits"]
 def «第七項_交付をした金額等の支払を請求することができない» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «申込みの撤回等があつた» w «申込者等» s ∧
@@ -779,20 +745,11 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
     Decidable («第七項_交付をした金額等の支払を請求することができない» w p q s) := by
   unfold «第七項_交付をした金額等の支払を請求することができない»; infer_instance
 
-/-- 第八項: 販売業者等が個別信用購入あつせん業者に返還しなければならない金額（第五項本文のみなしが
-あつた場合に、既に交付を受けた代金又は対価の全部又は一部に相当する金額。その他の場合は零）。 -/
-@[provision "35_3_10/8"]
-def «第八項_返還すべき金額» (w : «申込みの撤回等の事実») («申込者等» : Ref «民法».«人»)
-    (s : Ref «申込みの撤回等の書面») : Nat :=
-  if «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s then
-    w.«販売業者等が個別信用購入あつせん業者から交付を受けた金額» s
-  else 0
-
 /-- 第八項: 個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、第五項本文の
 規定により撤回され又は解除されたものとみなされた場合において、個別信用購入あつせん業者から既に代金又は
 対価の全部又は一部に相当する金額の交付を受けたときは、当該個別信用購入あつせん業者に対し、これを返還
 しなければならない（期限の定めがない。）。 -/
-@[provision "35_3_10/8", term "交付を受けた金額の返還" context "販売業者等" paraphrase "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還しなければならない" en "refund by the seller to the intermediary"]
+@[provision "35_3_10/8", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、第五項本文の規定により個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合において、個別信用購入あつせん業者から既に商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額の交付を受けたときは、当該個別信用購入あつせん業者に対し、当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還しなければならない" en "the seller or service provider must return to the intermediary the amount received"]
 def «第八項の義務» (w : «申込みの撤回等の事実»)
     («販売業者等» «個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -800,13 +757,13 @@ def «第八項の義務» (w : «申込みの撤回等の事実»)
       «受領契約の販売業者等» w (w.«申込みの撤回等の書面に係る受領契約» s) «販売業者等» ∧
       «受領契約の個別信用購入あつせん業者» w (w.«申込みの撤回等の書面に係る受領契約» s)
         «個別信用購入あつせん業者» ∧
-      0 < «第八項_返還すべき金額» w «申込者等» s then
+      0 < w.«販売業者等が個別信用購入あつせん業者から交付を受けた金額» s then
     some { obligor := .person «販売業者等», owedTo := .person «個別信用購入あつせん業者»,
            deadline := .continuing }
   else none
 
 /-- 第八項の義務が生じたときは、返還した。 -/
-@[provision "35_3_10/8"]
+@[provision "35_3_10/8", term "当該個別信用購入あつせん業者に対し、当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還し" en "returned the amount received to the intermediary"]
 def «第八項の義務を履行した» (w : «申込みの撤回等の事実»)
     («販売業者等» «個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Prop :=
@@ -820,7 +777,7 @@ instance (w : «申込みの撤回等の事実») (p q r : Ref «民法».«人�
 /-- 第九項: 個別信用購入あつせん業者は、申込みの撤回等があり、かつ、第五項本文のみなしがあつた場合に
 おいて、申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領しているときは、当該申込者
 等に対し、速やかに、これを返還しなければならない。 -/
-@[provision "35_3_10/9", term "受領した金銭の返還" context "個別信用購入あつせん業者" paraphrase "申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領しているときは、当該申込者等に対し、速やかに、これを返還しなければならない" en "refund by the intermediary to the applicant"]
+@[provision "35_3_10/9", term "個別信用購入あつせん業者は、申込みの撤回等があり、かつ、第五項本文の規定により個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合において、申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領しているときは、当該申込者等に対し、速やかに、これを返還しなければならない" en "the intermediary must promptly return to the applicant money received"]
 def «第九項の義務» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -834,7 +791,7 @@ def «第九項の義務» (w : «申込みの撤回等の事実»)
   else none
 
 /-- 第九項の義務が生じたときは、速やかに返還した。 -/
-@[provision "35_3_10/9"]
+@[provision "35_3_10/9", term "当該申込者等に対し、速やかに、これを返還し" en "promptly returned it to the applicant"]
 def «第九項の義務を履行した» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   ∀ _d ∈ («第九項の義務» w «個別信用購入あつせん業者» «申込者等» s).toList,
@@ -845,7 +802,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
   unfold «第九項の義務を履行した»; infer_instance
 
 /-- 販売契約等の目的物が商品又は権利である（個別信用購入あつせん関係販売契約である。）。 -/
-@[provision "35_3_10/10"]
+@[provision "35_3_10/10", term "個別信用購入あつせん関係販売契約" en "sales contract related to individual credit purchase intermediation"]
 def «販売契約である» (w : «申込みの撤回等の事実») (s : Ref «申込みの撤回等の書面») : Prop :=
   «個別信用購入あつせん関係販売契約» w.«to取引の事実»
     («受領契約に係る販売契約等» w (w.«申込みの撤回等の書面に係る受領契約» s))
@@ -856,7 +813,7 @@ instance (w : «申込みの撤回等の事実») (s : Ref «申込みの撤回�
 /-- 第十項: 第五項本文の規定により個別信用購入あつせん関係販売契約の申込みが撤回され、又は解除された
 ものとみなされた場合において、その商品の引渡し又は権利の移転が既にされているときは、その引取り又は
 返還に要する費用は、個別信用購入あつせん関係販売業者の負担とする。 -/
-@[provision "35_3_10/10", term "引取り又は返還に要する費用の負担" paraphrase "その引取り又は返還に要する費用は、個別信用購入あつせん関係販売業者の負担とする" en "seller bears the cost of taking back or returning goods"]
+@[provision "35_3_10/10", term "第五項本文の規定により個別信用購入あつせん関係販売契約の申込みが撤回され、又は個別信用購入あつせん関係販売契約が解除されたものとみなされた場合において、その個別信用購入あつせん関係販売契約に係る商品の引渡し又は権利の移転が既にされているときは、その引取り又は返還に要する費用は、個別信用購入あつせん関係販売業者の負担とする" en "the seller bears the cost of taking back or returning the goods or rights"]
 def «第十項_引取り又は返還の費用は販売業者の負担» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん関係販売業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s ∧ «販売契約である» w s ∧
@@ -872,7 +829,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 行使により施設が利用され若しくは役務が提供され又は役務が提供されたときにおいても、同項第一号、第二号、
 第四号又は第五号に定める者に対し、使用・権利の行使により得られた利益に相当する金銭又は役務の対価その他の
 金銭の支払を請求することができない。 -/
-@[provision "35_3_10/11"]
+@[provision "35_3_10/11", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、第五項本文の規定により第一項第一号若しくは第二号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は同項第四号若しくは第五号の個別信用購入あつせん関係販売契約若しくは個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合には、既に当該個別信用購入あつせん関係販売契約に基づき引き渡された商品が使用され若しくは指定権利の行使により施設が利用され若しくは役務が提供され又は当該個別信用購入あつせん関係役務提供契約に基づき役務が提供されたときにおいても、同項第一号、第二号、第四号又は第五号に定める者に対し、その商品の使用により得られた利益若しくは当該権利の行使により得られた利益に相当する金銭又は当該個別信用購入あつせん関係役務提供契約に係る役務の対価その他の金銭の支払を請求することができない" en "the seller or service provider may not claim the benefit of use or the consideration for services (items 1, 2, 4, 5)"]
 def «第十一項_使用利益等の支払を請求することができない» (w : «申込みの撤回等の事実»)
     («販売業者等» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s ∧
@@ -887,7 +844,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
   unfold «第十一項_使用利益等の支払を請求することができない»; infer_instance
 
 /-- 役務提供契約又は指定権利を販売する販売契約（第十二項・第十四項）。 -/
-@[provision "35_3_10/12"]
+@[provision "35_3_10/12", term "個別信用購入あつせん関係役務提供契約若しくは個別信用購入あつせん関係販売契約であつて指定権利を販売するもの" en "service contract, or sales contract selling designated rights"]
 def «役務提供契約又は指定権利の販売契約» (w : «申込みの撤回等の事実») (s : Ref «申込みの撤回等の書面») :
     Prop :=
   match w.«取引の目的物» («受領契約に係る販売契約等» w (w.«申込みの撤回等の書面に係る受領契約» s)) with
@@ -908,7 +865,7 @@ instance (w : «申込みの撤回等の事実») (s : Ref «申込みの撤回�
 又は権利の行使により施設が利用され若しくは役務が提供されたときにおいても、同項第三号又は第六号に定める
 者に対し、役務の対価その他の金銭又は権利の行使により得られた利益に相当する金銭の支払を請求することが
 できない。 -/
-@[provision "35_3_10/12"]
+@[provision "35_3_10/12", term "個別信用購入あつせん関係役務提供事業者又は個別信用購入あつせん関係販売業者は、第五項本文の規定により第一項第三号の個別信用購入あつせん関係役務提供契約若しくは個別信用購入あつせん関係販売契約であつて指定権利を販売するものの申込みが撤回され、又は同項第六号の個別信用購入あつせん関係役務提供契約若しくは個別信用購入あつせん関係販売契約であつて指定権利を販売するものが解除されたものとみなされた場合には、既に当該個別信用購入あつせん関係役務提供契約に基づき役務が提供され又は当該権利の行使により施設が利用され若しくは役務が提供されたときにおいても、同項第三号又は第六号に定める者に対し、当該個別信用購入あつせん関係役務提供契約に係る役務の対価その他の金銭又は当該権利の行使により得られた利益に相当する金銭の支払を請求することができない" en "the service provider or seller may not claim the consideration for services or the benefit of exercising the right (items 3, 6)"]
 def «第十二項_役務の対価等の支払を請求することができない» (w : «申込みの撤回等の事実»)
     («販売業者等» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s ∧
@@ -925,7 +882,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 撤回され、又は解除されたものとみなされた場合において、当該役務提供契約に関連して金銭（個別信用購入
 あつせん業者から交付されたものを除く。）を受領しているときは、申込者等に対し、速やかに、これを返還
 しなければならない。 -/
-@[provision "35_3_10/13", term "受領した金銭の返還" context "役務提供事業者" paraphrase "当該個別信用購入あつせん関係役務提供契約に関連して金銭（個別信用購入あつせん業者から交付されたものを除く。）を受領しているときは、申込者等に対し、速やかに、これを返還しなければならない" en "refund by the service provider to the applicant"]
+@[provision "35_3_10/13", term "個別信用購入あつせん関係役務提供事業者は、第五項本文の規定により個別信用購入あつせん関係役務提供契約の申込みが撤回され、又は個別信用購入あつせん関係役務提供契約が解除されたものとみなされた場合において、当該個別信用購入あつせん関係役務提供契約に関連して金銭（個別信用購入あつせん業者から交付されたものを除く。）を受領しているときは、申込者等に対し、速やかに、これを返還しなければならない" en "the service provider must promptly return to the applicant money received"]
 def «第十三項の義務» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん関係役務提供事業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -942,7 +899,7 @@ def «第十三項の義務» (w : «申込みの撤回等の事実»)
   else none
 
 /-- 第十三項の義務が生じたときは、速やかに返還した。 -/
-@[provision "35_3_10/13"]
+@[provision "35_3_10/13", term "申込者等に対し、速やかに、これを返還し" en "promptly returned it to the applicant"]
 def «第十三項の義務を履行した» (w : «申込みの撤回等の事実»)
     («個別信用購入あつせん関係役務提供事業者» «申込者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») :
     Prop :=
@@ -957,7 +914,7 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 又は解除されたものとみなされた場合において、役務の提供に伴い申込者等の土地又は建物その他の工作物の現状が
 変更されたときは、当該役務提供事業者又は当該販売業者に対し、その原状回復に必要な措置を無償で講ずることを
 請求することができる。 -/
-@[provision "35_3_10/14", term "原状回復の請求" paraphrase "その原状回復に必要な措置を無償で講ずることを請求することができる" en "claim for restoration to the original state"]
+@[provision "35_3_10/14", term "個別信用購入あつせん関係役務提供契約又は個別信用購入あつせんに係る販売の方法により指定権利を販売する契約における申込者等は、その個別信用購入あつせん関係役務提供契約又は個別信用購入あつせんに係る販売の方法により指定権利を販売する契約につき第五項本文の規定により契約の申込みが撤回され、又は契約が解除されたものとみなされた場合において、当該個別信用購入あつせん関係役務提供契約又は当該個別信用購入あつせんに係る販売の方法により指定権利を販売する契約に係る役務の提供に伴い申込者等の土地又は建物その他の工作物の現状が変更されたときは、当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん関係販売業者に対し、その原状回復に必要な措置を無償で講ずることを請求することができる" en "the applicant may claim restoration to the original state free of charge"]
 def «第十四項_原状回復の措置を無償で講ずることを請求することができる» (w : «申込みの撤回等の事実»)
     («申込者等» «販売業者等» : Ref «民法».«人») (s : Ref «申込みの撤回等の書面») : Prop :=
   «第五項_撤回され又は解除されたものとみなされる» w «申込者等» s ∧
@@ -973,10 +930,13 @@ instance (w : «申込みの撤回等の事実») (p q : Ref «民法».«人»)
 
 /-- 第十五項: 第一項から第三項まで、第五項から第七項まで及び第九項から前項までの規定に反する特約であつて
 申込者等に不利なものは、無効とする（その特約が係る受領契約の申込者等について）。 -/
-@[provision "35_3_10/15", term "特約の無効" context "第三十五条の三の十" paraphrase "規定に反する特約であつて申込者等に不利なものは、無効とする" en "nullity of agreements contrary to the cooling-off provisions"]
+@[provision "35_3_10/15", term "第一項から第三項まで、第五項から第七項まで及び第九項から前項までの規定に反する特約であつて申込者等に不利なものは、無効とする" en "special agreements contrary to these provisions and disadvantageous to the applicant are void"]
 def «第十五項_特約は無効» (w : «第三十五条の三の十の事実») («申込者等» : Ref «民法».«人»)
     (k : Ref «第三十五条の三の十の特約») : Prop :=
-  ¬ «第三十五条の三の六十の適用除外に当たる» w.«to申込みの撤回等の事実» (w.«特約に係る受領契約» k) ∧
+  ¬ («割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» (w.«特約に係る受領契約» k)) ∨
+    «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» (w.«特約に係る受領契約» k)) ∨
+    «第三十五条の三の六十».«第四項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実»
+      («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» (w.«特約に係る受領契約» k))) ∧
   «第三十五条の三の十».«申込者等» w.«to申込みの撤回等の事実» (w.«特約に係る受領契約» k) «申込者等» ∧
   w.«第三十五条の三の十第十五項に掲げる規定に反する特約である» k = true ∧
   w.«第三十五条の三の十第十五項の特約が申込者等に不利である» k = true

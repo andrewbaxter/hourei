@@ -39,6 +39,8 @@ import Law.L357M50000040010.Art14_4
 -/
 
 
+-- lint: allow reference 14_5/2 「前項に規定する」は合算信用供与等総額の語が前項で用いられる箇所を指すだけであり、前項の額は本項の総額から計算される（本項から前項を呼ぶと循環する。）。
+-- lint: allow reference 14_5/3 「第一項に規定する」は調整対象額の語が第一項で用いられる箇所を指すだけであり、第一項の額は本項の調整対象額から計算される（本項から第一項を呼ぶと循環する。）。
 -- lint: allow reference 14_5/4 法第十四条の二第二号の基準は告示に委ねられ、同条の符号化には基準に従い算出される自己資本の額の定義がない。その額を入力とする。
 
 open Horei «銀行法»
@@ -51,8 +53,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項〜第三項: 当該銀行及び子会社等の一の同一人に対する信用の供与等の額の計算に必要な事実（第十四条の二の事実と
 第十四条の四の事実を含む。）。 -/
-@[provision "14_5/1", situation]
-structure «第十四条の五の事実» extends «施行規則第十四条の二の事実», «第十四条の四の事実» where
+@[provision "14_5/3", situation]
+structure «第十四条の五の事実» extends «第十四条の二の事実», «第十四条の四の事実» where
   /-- 第三項: その取引（法第十三条の取引）が資金の貸付けであるか。 -/
   «第十四条の五_資金の貸付けである» : Ref «第十三条の取引» → Bool
   /-- 第三項: その資金の貸付けの額（円。資金の貸付けである場合に限つて問う。）。 -/
@@ -64,71 +66,57 @@ structure «第十四条の五の事実» extends «施行規則第十四条の�
   «第十四条の五_調整対象額として金融庁長官が定める額» :
     («銀行» : Ref «民法».«人») → («同一人» : Ref «民法».«人») → Nat
 attribute [provision "14_5/3", term "資金の貸付け" en "loan of funds"] «銀行法施行規則».«第十四条の五の事実».«第十四条の五_資金の貸付けである»
-attribute [provision "14_5/3", term "資金の貸付けの額" en "amount of the loan"] «銀行法施行規則».«第十四条の五の事実».«第十四条の五_資金の貸付けの額»
+attribute [provision "14_5/3", term "当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ。）のする資金の貸付けの額" en "amount of the loan of funds made by the subsidiary company, etc."] «銀行法施行規則».«第十四条の五の事実».«第十四条の五_資金の貸付けの額»
 attribute [provision "14_5/3", term "保証している額" en "amount guaranteed"] «銀行法施行規則».«第十四条の五の事実».«第十四条の五_保証している額»
+attribute [provision "14_5/3", term "金融庁長官が定める額" en "amount specified by the Commissioner of the Financial Services Agency" status "delegated"] «銀行法施行規則».«第十四条の五の事実».«第十四条の五_調整対象額として金融庁長官が定める額»
 
 /-! ## 第二項 合算信用供与等総額 -/
 
 /-- 第二項第一号: 当該銀行について第十四条の二第一項及び第二項の規定により計算した単体信用供与等総額。 -/
-@[provision "14_5/2/1"]
+@[provision "14_5/2/1", term "当該銀行について第十四条の二第一項及び第二項の規定により計算した単体信用供与等総額" en "the total amount of non-consolidated credit extension, etc. calculated for the bank under Article 14-2(1) and (2)"]
 def «第十四条の五第二項第一号の額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
-  «施行規則第十四条の二_単体信用供与等総額» w.«to施行規則第十四条の二の事実» «銀行» «同一人»
+  «施行規則第十四条の二_単体信用供与等総額» w.«to第十四条の二の事実» «銀行» «同一人»
 
-/-- 第二項第二号: その者が当該銀行の子法人等（第十四条の四括弧書）である。 -/
-@[provision "14_5/2/2"]
-def «第十四条の五第二項第二号_子法人等である» (w : «第十四条の五の事実») («銀行» «子法人等» : Ref «民法».«人») :
-    Prop :=
-  «第十四条の四_子法人等» w.«to第十四条の四の事実» «銀行» «子法人等»
-
-instance (w : «第十四条の五の事実») (b c : Ref «民法».«人») :
-    Decidable («第十四条の五第二項第二号_子法人等である» w b c) := by
-  unfold «第十四条の五第二項第二号_子法人等である»; infer_instance
-
-/-- 第二項第二号: 当該銀行の子法人等の一覧（この状況の人から探す。）。 -/
-@[provision "14_5/2/2"]
-def «第十四条の五第二項第二号_子法人等の一覧» (w : «第十四条の五の事実») («銀行» : Ref «民法».«人») :
-    List (Ref «民法».«人») :=
-  w.«この状況の人».eraseDups.filter (fun c => decide («第十四条の五第二項第二号_子法人等である» w «銀行» c))
-
-/-- 第二項第二号: 当該銀行の子法人等について第十四条の二第一項及び第二項の規定の例により計算した信用の供与等の総額（子法人等
+/-- 第二項第二号: 当該銀行の子法人等（第十四条の四括弧書。この状況の人から探す。）について第十四条の二第一項及び第二項の規定の例により計算した信用の供与等の総額（子法人等
 を信用の供与等を行う者として、当該同一人について同条の計算をする。）。 -/
-@[provision "14_5/2/2"]
+@[provision "14_5/2/2", term "当該銀行の子法人等について第十四条の二第一項及び第二項の規定の例により計算した信用の供与等の総額" en "the total amount of credit extension, etc. calculated for the subsidiary entities of the bank in accordance with Article 14-2(1) and (2)"]
 def «第十四条の五第二項第二号の額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
-  ((«第十四条の五第二項第二号_子法人等の一覧» w «銀行»).map
-    (fun c => «施行規則第十四条の二_単体信用供与等総額» w.«to施行規則第十四条の二の事実» c «同一人»)).sum
+  ((w.«この状況の人».eraseDups.filter
+      (fun c => decide («第十四条の四_子法人等» w.«to第十四条の四の事実» «銀行» c))).map
+    (fun c => «施行規則第十四条の二_単体信用供与等総額» w.«to第十四条の二の事実» c «同一人»)).sum
 
 /-- 第二項: 「合算信用供与等総額」とは、次の各号に掲げる額の合計額をいう。 -/
-@[provision "14_5/2", term "合算信用供与等総額" en "aggregate total amount of credit extension, etc."]
+@[provision "14_5/2", term "前項に規定する「合算信用供与等総額」とは、次の各号に掲げる額の合計額をいう" en "\"aggregate total amount of credit extension, etc.\" prescribed in the preceding paragraph means the sum of the amounts listed in the following items"]
 def «第十四条の五_合算信用供与等総額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
   «第十四条の五第二項第一号の額» w «銀行» «同一人» + «第十四条の五第二項第二号の額» w «銀行» «同一人»
 
 /-! ## 第三項 調整対象額 -/
 
 /-- 第三項括弧書: 当該子会社等（法第十三条第二項前段に規定する子会社等をいう。）の一覧。 -/
-@[provision "14_5/3"]
+@[provision "14_5/3", term "当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ" en "the subsidiary companies, etc. (meaning subsidiary companies, etc. prescribed in the first sentence of Article 13(2) of the Act; the same applies hereinafter in this Article)"]
 def «第十四条の五_子会社等の一覧» (w : «第十四条の五の事実») («銀行» : Ref «民法».«人») : List (Ref «民法».«人») :=
-  «第十三条の子会社等の一覧» w.«to施行規則第十四条の二の事実».«to第十四条の事実».«to第十三条の事実» «銀行»
+  «第十三条の子会社等の一覧» w.«to第十四条の二の事実».«to第十四条の事実».«to第十三条の事実» «銀行»
 
 /-- 第三項: 取引が、その子会社等のする当該同一人に対する資金の貸付けである（相手方は法第十三条第五項により規定を適用する
 相手方。当該同一人と政令で定める特殊の関係のある者を含む。）。 -/
-@[provision "14_5/3", term "資金の貸付けをする者" paraphrase "のする資金の貸付け" en "lender"]
+@[provision "14_5/3", term "当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ。）のする資金の貸付け" en "loan of funds made by the subsidiary company, etc."]
 def «第十四条の五第三項_子会社等の同一人に対する貸付け» (w : «第十四条の五の事実») («同一人» : Ref «民法».«人»)
     («資金の貸付け» : Ref «第十三条の取引») : Prop :=
   w.«第十四条の五_資金の貸付けである» «資金の貸付け» = true ∧
-  «施行規則第十四条の二_同一人に係る» w.«to施行規則第十四条の二の事実» «同一人» «資金の貸付け»
+  «施行規則第十四条の二_同一人に係る» w.«to第十四条の二の事実» «同一人» «資金の貸付け»
 
 instance (w : «第十四条の五の事実») (s : Ref «民法».«人») (t : Ref «第十三条の取引») :
     Decidable («第十四条の五第三項_子会社等の同一人に対する貸付け» w s t) := by
   unfold «第十四条の五第三項_子会社等の同一人に対する貸付け»; infer_instance
 
 /-- 第三項: 子会社等 c のする資金の貸付けを保証している者のうち、当該銀行又は他の子会社等（c 以外の子会社等）。 -/
-@[provision "14_5/3", term "保証している者" paraphrase "当該銀行又は他の子会社等が保証している" en "person providing the guarantee"]
+@[provision "14_5/3", term "当該銀行又は他の子会社等" en "the bank or another subsidiary company, etc."]
 def «第十四条の五第三項_当該銀行又は他の子会社等» (w : «第十四条の五の事実») («銀行» «子会社等» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   «銀行» :: («第十四条の五_子会社等の一覧» w «銀行»).filter (fun g => g != «子会社等»)
 
 /-- 第三項: 子会社等のする一の資金の貸付けの額のうち当該銀行又は他の子会社等が保証している額（貸付けの額を上限とする。）。 -/
-@[provision "14_5/3"]
+@[provision "14_5/3", term "当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ。）のする資金の貸付けの額のうち当該銀行又は他の子会社等が保証している額" en "the portion of the amount of a loan of funds made by the subsidiary company, etc. that the bank or another subsidiary company, etc. guarantees"]
 def «第十四条の五第三項_保証している額» (w : «第十四条の五の事実») («銀行» «子会社等» : Ref «民法».«人»)
     («資金の貸付け» : Ref «第十三条の取引») : Nat :=
   min (w.«第十四条の五_資金の貸付けの額» «資金の貸付け»)
@@ -136,13 +124,13 @@ def «第十四条の五第三項_保証している額» (w : «第十四条の
       (fun g => w.«第十四条の五_保証している額» «資金の貸付け» g)).sum
 
 /-- 第三項: 金融庁長官が定める額（告示への委任）。 -/
-@[provision "14_5/3", term "金融庁長官が定める額" context "調整対象額" en "other amount specified by the Commissioner as part of the adjustment amount" status "delegated"]
+@[provision "14_5/3", term "金融庁長官が定める額" en "amount specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十四条の五第三項_金融庁長官が定める額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
   w.«第十四条の五_調整対象額として金融庁長官が定める額» «銀行» «同一人»
 
 /-- 第三項: 「調整対象額」とは、当該子会社等のする資金の貸付けの額のうち当該銀行又は他の子会社等が保証している額その他
 金融庁長官が定める額をいう（当該同一人に係るもの）。 -/
-@[provision "14_5/3", term "調整対象額" en "adjustment amount"]
+@[provision "14_5/3", term "第一項に規定する「調整対象額」とは、当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ。）のする資金の貸付けの額のうち当該銀行又は他の子会社等が保証している額その他金融庁長官が定める額をいう" en "\"adjustment amount\" prescribed in paragraph 1 means the portion of the amount of loans of funds made by the subsidiary companies, etc. that the bank or other subsidiary companies, etc. guarantee, and other amounts specified by the Commissioner of the Financial Services Agency"]
 def «第十四条の五_調整対象額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
   ((«第十四条の五_子会社等の一覧» w «銀行»).map (fun c =>
     (((w.«行つた信用の供与等» c).eraseDups.filter
@@ -154,7 +142,7 @@ def «第十四条の五_調整対象額» (w : «第十四条の五の事実»)
 
 /-- 第一項: 法第十三条第二項前段に規定する当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額は、
 合算信用供与等総額から当該同一人に係る調整対象額を控除して計算するものとする（負となるときは零）。 -/
-@[provision "14_5/1", term "当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額" en "amount of credit extension by the bank and its subsidiaries to the same person", defines part «銀行法».«第十三条の信用の供与等の額»]
+@[provision "14_5/1", term "法第十三条第二項前段に規定する当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額は、合算信用供与等総額から当該同一人に係る調整対象額を控除して計算するものとする" en "the amount of credit extension, etc. by the bank and its subsidiary companies, etc. or by its subsidiary companies, etc. to the same person prescribed in the first sentence of Article 13(2) of the Act is calculated by deducting the adjustment amount for that same person from the aggregate total amount of credit extension, etc.", defines part «銀行法».«第十三条の信用の供与等の額»]
 def «第十四条の五_銀行及び子会社等の同一人に対する信用の供与等の額» (w : «第十四条の五の事実»)
     («銀行» «同一人» : Ref «民法».«人») : Nat :=
   «第十四条の五_合算信用供与等総額» w «銀行» «同一人» - «第十四条の五_調整対象額» w «銀行» «同一人»
@@ -169,16 +157,17 @@ structure «第十四条の五第四項の事実» where
   /-- その銀行について、金融庁長官が定めるところにより加える必要な調整の額（円。減ずる調整は負。告示への委任）。 -/
   «第十四条の五_金融庁長官が定めるところにより加える調整の額» : Ref «民法».«人» → Int
 attribute [provision "14_5/4", term "法第十四条の二第二号に掲げる基準に従い算出される自己資本の額" en "amount of equity capital calculated under the standard in Article 14-2(ii) of the Act"] «銀行法施行規則».«第十四条の五第四項の事実».«第十四条の五_法第十四条の二第二号の基準に従い算出される自己資本の額»
+attribute [provision "14_5/4", term "金融庁長官が定めるところにより必要な調整" en "necessary adjustments as specified by the Commissioner of the Financial Services Agency" status "delegated"] «銀行法施行規則».«第十四条の五第四項の事実».«第十四条の五_金融庁長官が定めるところにより加える調整の額»
 
 /-- 第四項: 金融庁長官が定めるところにより必要な調整（告示への委任）。 -/
-@[provision "14_5/4", term "金融庁長官が定めるところにより必要な調整" context "自己資本の純合計額" en "necessary adjustments specified by the Commissioner to the net total equity capital" status "delegated"]
+@[provision "14_5/4", term "金融庁長官が定めるところにより必要な調整" en "necessary adjustments as specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十四条の五第四項_必要な調整» (w : «第十四条の五第四項の事実») («銀行» : Ref «民法».«人») : Int :=
   w.«第十四条の五_金融庁長官が定めるところにより加える調整の額» «銀行»
 
 /-- 第四項: 法第十三条第二項前段に規定する自己資本の純合計額は、法第十四条の二第二号に掲げる基準に従い算出される自己資本
 の額について金融庁長官が定めるところにより必要な調整を加えた額とする（負となるときは零）。 -/
-@[provision "14_5/4", term "自己資本の純合計額" context "施行規則第十四条の五第四項"
-    en "net total amount of equity capital (Ordinance Article 14-5(4))", defines «銀行法».«第十三条の自己資本の純合計額»]
+@[provision "14_5/4", term "法第十三条第二項前段に規定する自己資本の純合計額は、法第十四条の二第二号に掲げる基準に従い算出される自己資本の額について金融庁長官が定めるところにより必要な調整を加えた額とする"
+    en "the net total amount of equity capital prescribed in the first sentence of Article 13(2) of the Act is the amount of equity capital calculated under the standard listed in Article 14-2(ii) of the Act with the necessary adjustments specified by the Commissioner of the Financial Services Agency added", defines «銀行法».«第十三条の自己資本の純合計額»]
 def «第十四条の五第四項_自己資本の純合計額» (w : «第十四条の五第四項の事実») («銀行» : Ref «民法».«人») : Nat :=
   ((w.«第十四条の五_法第十四条の二第二号の基準に従い算出される自己資本の額» «銀行» : Int) +
     «第十四条の五第四項_必要な調整» w «銀行»).toNat

@@ -24,8 +24,8 @@ import Law.L357M50000040010.Art34_26
   `Deadline.inAdvanceOf` とする。第四項の審査には期限の定めがないので `Deadline.continuing` とする。
 * 第一項の「翌中間事業年度及び翌事業年度に係る縦覧書類の縦覧を開始するまでの間」縦覧に供し続ける義務は
   `Deadline.continuing` とし、供し続けたかは入力とする。
-* 第五項は第十九条の四第五項（法第二十一条第四項の措置）と同じ文言なので、同項の `«法第二十一条第四項の内閣府令で定める措置»`
-  を呼び、法第五十二条の二十九の `«銀行法».«第五十二条の二十九第三項_内閣府令で定める措置»` に答える（defines）。
+* 第五項は第十九条の四第五項（法第二十一条第四項の措置）と同じ文言。営業所においてとつた措置がその方法によるかは法第五十二条の
+  二十九の状況の事実で読み、`«銀行法».«第五十二条の二十九第三項_内閣府令で定める措置»` に答える（defines）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -64,41 +64,46 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 縦覧に係る期（中間事業年度又は事業年度）の別。 -/
-@[provision "34_27/1"]
+@[provision "34_27/1", term "中間事業年度及び事業年度" en "interim business year and business year"]
 inductive «第三十四条の二十七_期の別» where
   /-- 中間事業年度。 -/
   | «中間事業年度»
   /-- 事業年度。 -/
   | «事業年度»
   deriving Repr, DecidableEq
+attribute [provision "34_27/1", term "中間事業年度" en "interim business year"] «銀行法施行規則».«第三十四条の二十七_期の別».«中間事業年度»
+attribute [provision "34_27/1", term "事業年度" en "business year"] «銀行法施行規則».«第三十四条の二十七_期の別».«事業年度»
 
 /-- 第一項: 銀行持株会社の一の中間事業年度又は事業年度（その期に係る縦覧書類の縦覧を判断する。）。 -/
-@[provision "34_27/1", entity]
+@[provision "34_27/1", term "当該中間事業年度及び事業年度" en "the interim business year and business year concerned", entity]
 structure «第三十四条の二十七の中間事業年度又は事業年度» where
   deriving Repr, DecidableEq
 
 /-- 第一項括弧書: 縦覧書類となりうる書類（法第五十二条の二十九第一項の説明書類又は法第五十二条の二十八第一項の書類）。 -/
-@[provision "34_27/1"]
+@[provision "34_27/1", term "法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面"
+    en "documents prepared under Article 52-28(1) and Article 52-29(1) of the Act"]
 inductive «第三十四条の二十七の縦覧書類» where
   /-- 法第五十二条の二十九第一項の規定により作成した説明書類（同条第二項の電磁的記録を含む。）。 -/
   | «説明書類» (d : Ref «第五十二条の二十九の説明書類»)
   /-- 法第五十二条の二十八第一項の規定により作成した書類（同条第二項の電磁的記録を含む。）。 -/
   | «前条の書類» (d : Ref «第五十二条の二十八の書類»)
   deriving Repr, DecidableEq
+attribute [provision "34_27/1", term "第五十二条の二十九第一項" en "Article 52-29(1) (of the Act)"] «銀行法施行規則».«第三十四条の二十七の縦覧書類».«説明書類»
+attribute [provision "34_27/1", term "法第五十二条の二十八第一項" en "Article 52-28(1) of the Act"] «銀行法施行規則».«第三十四条の二十七の縦覧書類».«前条の書類»
 
 /-- 第二項: 縦覧の開始の延期についての一の承認。 -/
-@[provision "34_27/2", entity]
+@[provision "34_27/2", term "承認" en "approval", entity]
 structure «第三十四条の二十七の延期の承認» where
   deriving Repr, DecidableEq
 
 /-- 第三項: 縦覧の開始の延期の承認を受けるために提出した一の承認申請書。 -/
-@[provision "34_27/3", entity]
+@[provision "34_27/3", term "承認申請書" en "written application for approval", entity]
 structure «第三十四条の二十七の承認申請書» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の二十七の判断に必要な、銀行持株会社（外国所在銀行持株会社を含む。）、その子会社である銀行の営業所、
 金融庁長官等及び縦覧に関する事実。 -/
-@[provision "34_27/1", situation]
+@[provision "34_27", situation]
 structure «第三十四条の二十七の事実» extends «第三十四条の二十六第二項の事実», «金融庁長官等の事実» where
   /-- 第一項: その期が中間事業年度か事業年度か。 -/
   «第三十四条の二十七_期の別» :
@@ -144,22 +149,28 @@ structure «第三十四条の二十七の事実» extends «第三十四条の�
   あるかどうかを審査したか。 -/
   «第三十四条の二十七_延期についてやむを得ない理由があるかどうかを審査した» :
     Ref «第三十四条の二十七の承認申請書» → Bool
-attribute [provision "34_27/1", term "縦覧書類の縦覧を開始した日" paraphrase "以内）に開始し" en "date on which public inspection of the documents started"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_縦覧書類の縦覧を開始した日»
-attribute [provision "34_27/1", term "翌期の縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供し" en "has kept the documents available for public inspection until public inspection of the documents for the following period started"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_翌期の縦覧書類の縦覧を開始するまでの間縦覧に供した»
-attribute [provision "34_27/2", term "金融庁長官の指定する銀行持株会社である" actor "金融庁長官" paraphrase "金融庁長官の指定する銀行持株会社" en "is a bank holding company designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_金融庁長官の指定する銀行持株会社である»
-attribute [provision "34_27/3", term "承認を受けようとする" paraphrase "前項の規定による承認を受けようとするとき" en "intends to obtain the approval of postponement"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期の承認を受けようとする»
-attribute [provision "34_27/2", term "承認をした者" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "person who granted the approval"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期を承認した行政機関»
-attribute [provision "34_27/2", term "承認を受けた日" paraphrase "承認を受けて" en "date on which the approval was obtained"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期の承認を受けた日»
-attribute [provision "34_27/2", term "延期された縦覧の開始の期限" paraphrase "当該縦覧の開始を延期することができる" en "approved postponed deadline for starting public inspection"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認により延期された縦覧の開始の期限»
-attribute [provision "34_27/3", term "承認申請書を提出した先" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書を提出した先»
-attribute [provision "34_27/3", term "承認申請書を提出した日" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出" en "date on which the application for approval was submitted"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書を提出した日»
-attribute [provision "34_27/3", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書に理由書を添付した»
-attribute [provision "34_27/4", term "やむを得ない理由があるかどうかを審査した" actor "金融庁長官等" paraphrase "やむを得ない理由があるかどうかを審査する" en "has been examined by the Commissioner of the Financial Services Agency, etc. as to whether there is an unavoidable reason for the postponement"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期についてやむを得ない理由があるかどうかを審査した»
+attribute [provision "34_27/1", term "中間事業年度及び事業年度" en "interim business year and business year"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_期の別»
+attribute [provision "34_27/1", term "当該銀行持株会社の中間事業年度及び事業年度" en "the bank holding company's interim business year and business year"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_期に係る事業年度»
+attribute [provision "34_27/1", term "法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面" en "documents prepared under Article 52-28(1) and Article 52-29(1) of the Act"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_縦覧書類として作成した書類»
+attribute [provision "34_27/1", term "開始し" en "start (public inspection)"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_縦覧書類の縦覧を開始した日»
+attribute [provision "34_27/1", term "翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供し" en "keep available for public inspection until public inspection of the respective documents for the next interim business year and next business year starts"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_翌期の縦覧書類の縦覧を開始するまでの間縦覧に供した»
+attribute [provision "34_27/2", term "金融庁長官の指定する銀行持株会社" actor "金融庁長官" en "bank holding company designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_金融庁長官の指定する銀行持株会社である»
+attribute [provision "34_27/2", term "やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない" en "cannot start public inspection of the documents by the period prescribed in the preceding paragraph for an unavoidable reason"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_やむを得ない理由により縦覧を開始できない»
+attribute [provision "34_27/3", term "承認を受けようとする" en "intends to obtain the approval"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期の承認を受けようとする»
+attribute [provision "34_27/2", term "承認" actor "金融庁長官" en "approvals obtained"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_縦覧の開始の延期の承認»
+attribute [provision "34_27/2", term "金融庁長官（金融庁長官の指定する銀行持株会社以外の銀行持株会社にあつては、当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認" en "approval of the Commissioner of the Financial Services Agency (or the competent Director-General of the Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau)"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期を承認した行政機関»
+attribute [provision "34_27/2", term "金融庁長官（金融庁長官の指定する銀行持株会社以外の銀行持株会社にあつては、当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受け" en "obtain the approval of the Commissioner of the Financial Services Agency (or the competent Director-General)"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期の承認を受けた日»
+attribute [provision "34_27/2", term "当該縦覧の開始を延期" en "postpone the start of the public inspection"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認により延期された縦覧の開始の期限»
+attribute [provision "34_27/3", term "承認申請書" en "written application for approval"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書»
+attribute [provision "34_27/3", term "金融庁長官等に提出" en "submit to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書を提出した先»
+attribute [provision "34_27/3", term "提出" en "submit"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書を提出した日»
+attribute [provision "34_27/3", term "承認申請書に理由書を添付し" en "attach a statement of reasons to the written application for approval"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_承認申請書に理由書を添付した»
+attribute [provision "34_27/4", term "当該申請をした銀行持株会社が第一項の規定による縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査" actor "金融庁長官等" en "examine whether the bank holding company that filed the application has an unavoidable reason for postponing the start of public inspection under paragraph (1)"] «銀行法施行規則».«第三十四条の二十七の事実».«第三十四条の二十七_延期についてやむを得ない理由があるかどうかを審査した»
 
 /-! ## 第一項 銀行持株会社と縦覧書類 -/
 
 /-- 第一項: 縦覧をする者が銀行持株会社である（法第五十二条の二十九）。 -/
-@[provision "34_27/1"]
+@[provision "34_27/1", term "銀行持株会社" en "bank holding company"]
 def «第三十四条の二十七の銀行持株会社» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
   «第五十二条の二十九_銀行持株会社である» w.«to第五十二条の二十九の事実» «銀行持株会社»
 
@@ -167,7 +178,7 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
   unfold «第三十四条の二十七の銀行持株会社»; infer_instance
 
 /-- 第一項括弧書: 縦覧をする銀行持株会社が外国所在銀行持株会社（前条第二項）である。 -/
-@[provision "34_27/1"]
+@[provision "34_27/1", term "外国所在銀行持株会社" en "foreign-located bank holding company"]
 def «第三十四条の二十七_外国所在銀行持株会社である» (w : «第三十四条の二十七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の二十六_外国所在銀行持株会社である» w.«to持株会社の事実» «銀行持株会社»
@@ -176,71 +187,43 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
     Decidable («第三十四条の二十七_外国所在銀行持株会社である» w p) := by
   unfold «第三十四条の二十七_外国所在銀行持株会社である»; infer_instance
 
-/-- 第一項: 書類が、当該銀行持株会社が作成すべき、当該期の事業年度と種類（中間事業年度にあつては中間事業年度に係る
-説明書類又は中間連結貸借対照表等、事業年度にあつては事業年度に係る説明書類又は連結貸借対照表等）のものである。 -/
-@[provision "34_27/1"]
-def «第三十四条の二十七_当該期に係る書類» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
+/-- 第一項括弧書: 「縦覧書類」とは、法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面
+（法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。）をいう。当該期に
+係るもの、すなわち当該銀行持株会社が作成すべき、当該期の事業年度と種類（中間事業年度にあつては中間事業年度に係る説明
+書類又は中間連結貸借対照表等、事業年度にあつては事業年度に係る説明書類又は連結貸借対照表等）のものに限る。外国所在
+銀行持株会社にあつては前条第二項及び第三項に規定する書面であり、その縦覧は前条の義務による
+（`«第三十四条の二十七_縦覧書類を縦覧に供している»`）。 -/
+@[provision "34_27/1", term "法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面（外国所在銀行持株会社にあつては、前条第二項及び第三項に規定する書面）（法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。以下この項及び次項において「縦覧書類」という"
+    en "documents prepared under Article 52-28(1) and Article 52-29(1) of the Act (for a foreign-located bank holding company, the documents under paragraphs (2) and (3) of the preceding Article), including electromagnetic records, referred to as the documents for public inspection"]
+def «第三十四条の二十七_縦覧書類» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») (k : «第三十四条の二十七の縦覧書類») : Prop :=
+  ¬ «第三十四条の二十七_外国所在銀行持株会社である» w «銀行持株会社» ∧
   match k with
   | .«説明書類» d =>
     w.«第五十二条の二十九_説明書類を作成すべき者» d = «銀行持株会社» ∧
     w.«第五十二条の二十九_説明書類に係る事業年度» d = w.«第三十四条の二十七_期に係る事業年度» «期» ∧
     (match w.«第三十四条の二十七_期の別» «期» with
      | .«中間事業年度» => w.«第五十二条の二十九_説明書類の別» d = .«中間事業年度に係る説明書類»
-     | .«事業年度» => w.«第五十二条の二十九_説明書類の別» d = .«事業年度に係る説明書類»)
+     | .«事業年度» => w.«第五十二条の二十九_説明書類の別» d = .«事業年度に係る説明書類») ∧
+    «第五十二条の二十九_説明書類を作成した» w.«to第五十二条の二十九の事実» d
   | .«前条の書類» d =>
     w.«第五十二条の二十八_書類を作成すべき者» d = «銀行持株会社» ∧
     w.«第五十二条の二十八_書類に係る事業年度» d = w.«第三十四条の二十七_期に係る事業年度» «期» ∧
     (match w.«第三十四条の二十七_期の別» «期» with
      | .«中間事業年度» => w.«第五十二条の二十八_書類の別» d = .«中間連結貸借対照表等»
-     | .«事業年度» => w.«第五十二条の二十八_書類の別» d = .«連結貸借対照表等»)
-
-instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«人»)
-    (q : Ref «第三十四条の二十七の中間事業年度又は事業年度») (k : «第三十四条の二十七の縦覧書類») :
-    Decidable («第三十四条の二十七_当該期に係る書類» w p q k) := by
-  unfold «第三十四条の二十七_当該期に係る書類»; split <;> (try split) <;> infer_instance
-
-/-- 第一項括弧書: 「縦覧書類」とは、法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面
-（法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。）をいう（当該期に
-係るもの。外国所在銀行持株会社にあつては前条第二項及び第三項に規定する書面であり、ここには当たらない。）。 -/
-@[provision "34_27/1", term "縦覧書類" context "銀行持株会社" en "documents for public inspection (bank holding company)"]
-def «第三十四条の二十七_縦覧書類» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
-    («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») (k : «第三十四条の二十七の縦覧書類») : Prop :=
-  ¬ «第三十四条の二十七_外国所在銀行持株会社である» w «銀行持株会社» ∧
-  «第三十四条の二十七_当該期に係る書類» w «銀行持株会社» «期» k ∧
-  match k with
-  | .«説明書類» d => «第五十二条の二十九_説明書類を作成した» w.«to第五十二条の二十九の事実» d
-  | .«前条の書類» d =>
+     | .«事業年度» => w.«第五十二条の二十八_書類の別» d = .«連結貸借対照表等») ∧
     «第五十二条の二十九_前条第一項の規定により作成した» w.«to第五十二条の二十九の事実» «銀行持株会社» d
 
 instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«人»)
     (q : Ref «第三十四条の二十七の中間事業年度又は事業年度») (k : «第三十四条の二十七の縦覧書類») :
     Decidable («第三十四条の二十七_縦覧書類» w p q k) := by
-  unfold «第三十四条の二十七_縦覧書類»; split <;> infer_instance
-
-/-- 第一項: 縦覧書類を、縦覧すべき営業所に備え置き公衆の縦覧に供し、又は法第五十二条の二十九第三項によりそうした
-ものとみなされる。 -/
-@[provision "34_27/1"]
-def «第三十四条の二十七_営業所で縦覧に供した» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
-    («営業所» : Ref «商法».«営業所») (k : «第三十四条の二十七の縦覧書類») : Prop :=
-  match k with
-  | .«説明書類» d =>
-    w.«第五十二条の二十九_説明書類を備え置き縦覧に供した» «営業所» d = true ∨
-      «第五十二条の二十九第三項_縦覧に供したものとみなす» w.«to第五十二条の二十九の事実» «銀行持株会社» «営業所» d
-  | .«前条の書類» d =>
-    w.«第五十二条の二十九_前条の書類を備え置き縦覧に供した» «営業所» d = true ∨
-      «第五十二条の二十九第三項_前条の書類を縦覧に供したものとみなす» w.«to第五十二条の二十九の事実»
-        «銀行持株会社» «営業所» d
-
-instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«人») (o : Ref «商法».«営業所»)
-    (k : «第三十四条の二十七の縦覧書類») : Decidable («第三十四条の二十七_営業所で縦覧に供した» w p o k) := by
-  unfold «第三十四条の二十七_営業所で縦覧に供した»; split <;> infer_instance
+  unfold «第三十四条の二十七_縦覧書類»; split <;> (try split) <;> infer_instance
 
 /-- 第一項: 当該期の縦覧書類（外国所在銀行持株会社にあつては前条第二項・第三項の書面）を公衆の縦覧に供している。
 外国所在銀行持株会社でなければ、縦覧すべき営業所（法第五十二条の二十九。この状況の人のうち子会社である銀行の営業所）の
 それぞれに当該期の縦覧書類を備え置き縦覧に供し、又は同条第三項によりそうしたものとみなされる。外国所在銀行持株会社に
 あつては、同じ営業所のそれぞれについて前条第二項・第三項の縦覧の義務を満たしている。 -/
-@[provision "34_27/1"]
+@[provision "34_27/1", term "公衆の縦覧に供し" en "make available for public inspection"]
 def «第三十四条の二十七_縦覧書類を縦覧に供している» (w : «第三十四条の二十七の事実»)
     («銀行持株会社» : Ref «民法».«人») («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Prop :=
   if «第三十四条の二十七_外国所在銀行持株会社である» w «銀行持株会社» then
@@ -253,7 +236,15 @@ def «第三十四条の二十七_縦覧書類を縦覧に供している» (w :
       «第五十二条の二十九_縦覧すべき営業所» w.«to第五十二条の二十九の事実» «銀行持株会社» o →
         ∀ k ∈ w.«第三十四条の二十七_縦覧書類として作成した書類» «期»,
           «第三十四条の二十七_縦覧書類» w «銀行持株会社» «期» k →
-            «第三十四条の二十七_営業所で縦覧に供した» w «銀行持株会社» o k
+            (match k with
+             | .«説明書類» d =>
+               w.«第五十二条の二十九_書類を備え置き縦覧に供した» o (.inl d) ||
+                 decide («第五十二条の二十九第三項_縦覧に供したものとみなす» w.«to第五十二条の二十九の事実»
+                   «銀行持株会社» o d)
+             | .«前条の書類» d =>
+               w.«第五十二条の二十九_書類を備え置き縦覧に供した» o (.inr d) ||
+                 decide («第五十二条の二十九第三項_前条の書類を縦覧に供したものとみなす» w.«to第五十二条の二十九の事実»
+                   «銀行持株会社» o d)) = true
 
 instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«人»)
     (q : Ref «第三十四条の二十七の中間事業年度又は事業年度») :
@@ -263,22 +254,23 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-! ## 第一項 期間 -/
 
 /-- 第一項: 縦覧の開始の期間（中間事業年度及び事業年度経過後四月以内。外国所在銀行持株会社にあつては六月以内）。 -/
-@[provision "34_27/1", term "中間事業年度及び事業年度経過後四月以内" context "銀行持株会社"
-    en "within four months after the end of the interim business year and business year (bank holding company)"]
+@[provision "34_27/1", term "当該銀行持株会社の中間事業年度及び事業年度経過後四月以内（外国所在銀行持株会社にあつては、中間事業年度及び事業年度経過後六月以内）"
+    en "within four months after the end of the bank holding company's interim business year and business year (six months for a foreign-located bank holding company)"]
 def «第三十四条の二十七第一項_縦覧開始期間» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人») :
     Period :=
   if «第三十四条の二十七_外国所在銀行持株会社である» w «銀行持株会社» then .months 6 else .months 4
 
-/-- 第一項: 当該期の末日（中間事業年度の末日（法第五十二条の二十八）又は事業年度の末日（法第五十二条の二十六））。 -/
-@[provision "34_27/1"]
+/-- 第一項: 当該期の経過する日、すなわち当該期の末日（中間事業年度の末日（法第五十二条の二十八）又は事業年度の末日
+（法第五十二条の二十六））。 -/
+@[provision "34_27/1", term "中間事業年度及び事業年度経過" en "the end of the interim business year and business year"]
 def «第三十四条の二十七_当該期の末日» (w : «第三十四条の二十七の事実»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Date :=
   match w.«第三十四条の二十七_期の別» «期» with
   | .«中間事業年度» => «第五十二条の二十八_中間事業年度の末日» (w.«第三十四条の二十七_期に係る事業年度» «期»)
   | .«事業年度» => «銀行持株会社の事業年度の末日» (w.«第三十四条の二十七_期に係る事業年度» «期»)
 
-/-- 第一項: 第一項に規定する期間の末日（当該期の経過後四月（六月）の末日）。 -/
-@[provision "34_27/1"]
+/-- 第二項: 前項に規定する期間（当該期の経過後四月（六月）。その末日）。 -/
+@[provision "34_27/2", term "前項に規定する期間" en "the period prescribed in the preceding paragraph"]
 def «第三十四条の二十七第一項_期間の末日» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Date :=
   Period.lastDay («第三十四条の二十七_当該期の末日» w «期») («第三十四条の二十七第一項_縦覧開始期間» w «銀行持株会社»)
@@ -286,7 +278,8 @@ def «第三十四条の二十七第一項_期間の末日» (w : «第三十四
 /-! ## 第二項 -/
 
 /-- 第二項括弧書: 金融庁長官の指定する銀行持株会社（金融庁長官が指定する。）。 -/
-@[provision "34_27/2"]
+@[provision "34_27/2", term "金融庁長官の指定する銀行持株会社" actor "金融庁長官"
+    en "bank holding company designated by the Commissioner of the Financial Services Agency"]
 def «第三十四条の二十七_金融庁長官の指定する銀行持株会社» (w : «第三十四条の二十七の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«第三十四条の二十七_金融庁長官の指定する銀行持株会社である» «銀行持株会社» = true
@@ -298,7 +291,8 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-- 第二項括弧書: 承認をする者。金融庁長官の指定する銀行持株会社は金融庁長官、それ以外の銀行持株会社は主たる事務所の
 所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長）。主たる事務所がないか外国に
 あるときはない。 -/
-@[provision "34_27/2"]
+@[provision "34_27/2", term "金融庁長官（金融庁長官の指定する銀行持株会社以外の銀行持株会社にあつては、当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））"
+    en "the Commissioner of the Financial Services Agency (for a bank holding company other than one the Commissioner designates, the Director-General of the Local Finance Bureau having jurisdiction over the location of its principal office; within the Fukuoka Local Finance Branch Bureau's district, its Director-General)"]
 def «第三十四条の二十七第二項_承認をする者» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人») :
     Option (Ref «国家行政組織法».«行政機関») :=
   if «第三十四条の二十七_金融庁長官の指定する銀行持株会社» w «銀行持株会社» then some «金融庁設置法».«金融庁長官»
@@ -307,7 +301,7 @@ def «第三十四条の二十七第二項_承認をする者» (w : «第三十
     else «所在地を管轄する財務局長» (w.«営業所の所在地» o))
 
 /-- 第二項: やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない（判断を要する。）。 -/
-@[provision "34_27/2", term "やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない" en "is unable, for an unavoidable reason, to start public inspection of the documents within the period" status "open"]
+@[provision "34_27/2", term "やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない" en "is unable, for an unavoidable reason, to start public inspection of the documents by the period prescribed in the preceding paragraph" status "open"]
 def «第三十四条の二十七第二項_やむを得ない理由» (w : «第三十四条の二十七の事実»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Prop :=
   w.«第三十四条の二十七_やむを得ない理由により縦覧を開始できない» «期» = true
@@ -317,7 +311,8 @@ instance (w : «第三十四条の二十七の事実») (q : Ref «第三十四�
   unfold «第三十四条の二十七第二項_やむを得ない理由»; infer_instance
 
 /-- 第二項: その承認が、承認をする者があらかじめ（第一項の期間の末日までに）した延期の承認である。 -/
-@[provision "34_27/2"]
+@[provision "34_27/2", term "あらかじめ金融庁長官（金融庁長官の指定する銀行持株会社以外の銀行持株会社にあつては、当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受け"
+    en "obtain in advance the approval of the Commissioner of the Financial Services Agency (or the competent Director-General)"]
 def «第三十四条の二十七第二項_承認» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») («承認» : Ref «第三十四条の二十七の延期の承認») :
     Prop :=
@@ -333,8 +328,8 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-- 第二項: 銀行持株会社は、やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない場合には、
 あらかじめ（同項の期間の末日までに）承認をする者の承認を受けて、当該縦覧の開始を延期することができる。延期が
 認められる。 -/
-@[provision "34_27/2", term "縦覧の開始の延期" context "銀行持株会社"
-    en "postponement of the start of public inspection (bank holding company)"]
+@[provision "34_27/2", term "銀行持株会社は、やむを得ない理由により前項に規定する期間までに縦覧書類の縦覧を開始できない場合には、あらかじめ金融庁長官（金融庁長官の指定する銀行持株会社以外の銀行持株会社にあつては、当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受けて、当該縦覧の開始を延期することができる"
+    en "a bank holding company that cannot start public inspection by the period for an unavoidable reason may, with prior approval of the Commissioner (or the competent Director-General), postpone the start"]
 def «第三十四条の二十七第二項_延期が認められる» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Prop :=
   «第三十四条の二十七の銀行持株会社» w «銀行持株会社» ∧
@@ -348,7 +343,7 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 
 /-- 第一項・第二項: 縦覧の開始の期限。延期が認められるときは承認により延期された期限（最初の承認による。）、そうで
 なければ第一項の期間の末日。 -/
-@[provision "34_27/2"]
+@[provision "34_27/2", term "当該縦覧の開始を延期することができる" en "may postpone the start of the public inspection"]
 def «第三十四条の二十七_縦覧開始の期限» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») : Date :=
   if «第三十四条の二十七第二項_延期が認められる» w «銀行持株会社» «期» then
@@ -363,7 +358,8 @@ def «第三十四条の二十七_縦覧開始の期限» (w : «第三十四条
 /-- 第一項: 銀行持株会社は、縦覧書類の縦覧を、当該銀行持株会社の中間事業年度及び事業年度経過後四月以内（外国所在銀行
 持株会社にあつては、六月以内）に開始しなければならない（前項の延期が認められるときは、延期された期限まで）。公衆に
 対するもので、特定の者に対して負うものではない。 -/
-@[provision "34_27/1", term "縦覧書類の縦覧の開始" context "銀行持株会社" paraphrase "中間事業年度及び事業年度経過後四月以内" en "start of public inspection of documents"]
+@[provision "34_27/1", term "銀行持株会社は、法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面（外国所在銀行持株会社にあつては、前条第二項及び第三項に規定する書面）（法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。以下この項及び次項において「縦覧書類」という。）の縦覧を、当該銀行持株会社の中間事業年度及び事業年度経過後四月以内（外国所在銀行持株会社にあつては、中間事業年度及び事業年度経過後六月以内）に開始し"
+    en "a bank holding company must start public inspection of the documents within four months (six months for a foreign-located bank holding company) after the end of the interim business year and business year"]
 def «第三十四条の二十七第一項_縦覧開始義務» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -391,7 +387,8 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-- 第一項: 銀行持株会社は、縦覧を開始したときは、当該中間事業年度及び事業年度の翌中間事業年度及び翌事業年度に係る
 それぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない（期限のない継続的な義務。特定の者に
 対して負うものではない。）。 -/
-@[provision "34_27/1", term "縦覧書類の縦覧の継続" context "銀行持株会社" paraphrase "公衆の縦覧に供しなければならない" en "continued public inspection of documents"]
+@[provision "34_27/1", term "銀行持株会社は、法第五十二条の二十八第一項及び第五十二条の二十九第一項の規定により作成した書面（外国所在銀行持株会社にあつては、前条第二項及び第三項に規定する書面）（法第五十二条の二十八第二項及び法第五十二条の二十九第二項の規定により作成された電磁的記録を含む。以下この項及び次項において「縦覧書類」という。）の縦覧を、当該銀行持株会社の中間事業年度及び事業年度経過後四月以内（外国所在銀行持株会社にあつては、中間事業年度及び事業年度経過後六月以内）に開始し、当該中間事業年度及び事業年度の翌中間事業年度及び翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない"
+    en "a bank holding company must start public inspection of the documents within the period and keep them available for public inspection until inspection for the next interim business year and business year starts"]
 def «第三十四条の二十七第一項_縦覧継続義務» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -418,7 +415,8 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-- 第三項: 銀行持株会社は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して、金融庁長官等に
 提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。銀行持株会社が、前項の承認を
 する者に対して負う。 -/
-@[provision "34_27/3", term "縦覧の開始の延期の承認申請書の提出" context "銀行持株会社" paraphrase "承認申請書に理由書を添付して、金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement of public inspection"]
+@[provision "34_27/3", term "銀行持株会社は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して、金融庁長官等に提出しなければならない"
+    en "a bank holding company intending to obtain the approval under the preceding paragraph must submit a written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の二十七第三項_承認申請書提出義務» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -432,7 +430,8 @@ def «第三十四条の二十七第三項_承認申請書提出義務» (w : «
   else none
 
 /-- 第三項: その承認申請書を、理由書を添付して金融庁長官等に提出した。 -/
-@[provision "34_27/3"]
+@[provision "34_27/3", term "承認申請書に理由書を添付して、金融庁長官等に提出"
+    en "submit the written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の二十七_理由書を添付して金融庁長官等に提出した» (w : «第三十四条の二十七の事実»)
     («承認申請書» : Ref «第三十四条の二十七の承認申請書») : Prop :=
   «金融庁長官等» w.«to金融庁長官等の事実» (w.«第三十四条の二十七_承認申請書を提出した先» «承認申請書») ∧
@@ -461,7 +460,7 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 
 /-- 第四項: 前項の規定による承認の申請があつた（銀行持株会社が、承認を受けようとして、その承認申請書を金融庁長官等に
 提出した。）。 -/
-@[provision "34_27/4"]
+@[provision "34_27/4", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の二十七第四項_承認の申請があつた» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») («承認申請書» : Ref «第三十四条の二十七の承認申請書») :
     Prop :=
@@ -477,7 +476,8 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 /-- 第四項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が第一項の規定による
 縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査するものとする。期限の定めはない。申請書の
 提出を受けた金融庁長官等が、申請をした銀行持株会社に対して負う。 -/
-@[provision "34_27/4", term "縦覧の開始の延期の承認の審査" context "銀行持株会社" paraphrase "縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査する" en "examination of an application for approval of postponement of public inspection"]
+@[provision "34_27/4", term "金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が第一項の規定による縦覧の開始の延期をすることについてやむを得ない理由があるかどうかを審査するものとする"
+    en "when an application for approval is filed, the Commissioner of the Financial Services Agency, etc. is to examine whether the bank holding company has an unavoidable reason for postponing the start of public inspection"]
 def «第三十四条の二十七第四項_審査義務» (w : «第三十四条の二十七の事実») («銀行持株会社» : Ref «民法».«人»)
     («期» : Ref «第三十四条の二十七の中間事業年度又は事業年度») («承認申請書» : Ref «第三十四条の二十七の承認申請書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -504,14 +504,15 @@ instance (w : «第三十四条の二十七の事実») (p : Ref «民法».«�
 
 /-- 第五項: 法第五十二条の二十九第三項に規定する内閣府令で定める措置は、電磁的記録に記録された事項又は当該電磁的記録に
 記録された事項を掲載したウェブサイトのアドレス（二次元コードその他のこれに代わるものを含む。）を紙面又は映像面に表示
-する方法とする（第十九条の四第五項と同じ文言であり、同項の定義による。営業所においてとつた措置の方法は法第五十二条の
-二十九第三項の符号化が問う。）。 -/
-@[provision "34_27/5", term "法第五十二条の二十九第三項に規定する内閣府令で定める措置"
-    en "measures specified by Cabinet Office Ordinance under Article 52-29(3) of the Act", defines «銀行法».«第五十二条の二十九第三項_内閣府令で定める措置»]
-def «第三十四条の二十七第五項_内閣府令で定める措置» («措置の方法» : «第十九条の四第五項の措置の方法») : Prop :=
-  «法第二十一条第四項の内閣府令で定める措置» «措置の方法»
+する方法とする（第十九条の四第五項と同じ文言。営業所においてとつた措置がその方法によるかは法第五十二条の二十九の状況の
+事実（`«第五十二条の二十九_措置が内閣府令で定めるものである»`）で読む。）。 -/
+@[provision "34_27/5", term "法第五十二条の二十九第三項に規定する内閣府令で定める措置は、電磁的記録に記録された事項又は当該電磁的記録に記録された事項を掲載したウェブサイトのアドレス（二次元コードその他のこれに代わるものを含む。）を紙面又は映像面に表示する方法とする"
+    en "the measures specified by Cabinet Office Order under Article 52-29(3) of the Act are the method of displaying on paper or a screen the matters recorded in the electromagnetic record or the address of the website carrying them (including a two-dimensional code or other substitute)", defines «銀行法».«第五十二条の二十九第三項_内閣府令で定める措置»]
+def «第三十四条の二十七第五項_内閣府令で定める措置» (w : «第五十二条の二十九の事実») («営業所» : Ref «商法».«営業所») : Prop :=
+  w.«第五十二条の二十九_措置が内閣府令で定めるものである» «営業所» = true
 
-instance (m : «第十九条の四第五項の措置の方法») : Decidable («第三十四条の二十七第五項_内閣府令で定める措置» m) := by
+instance (w : «第五十二条の二十九の事実») (o : Ref «商法».«営業所») :
+    Decidable («第三十四条の二十七第五項_内閣府令で定める措置» w o) := by
   unfold «第三十四条の二十七第五項_内閣府令で定める措置»; infer_instance
 
 end «銀行法施行規則»

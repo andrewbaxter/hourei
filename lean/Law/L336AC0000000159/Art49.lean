@@ -28,7 +28,8 @@ import Law.L336AC0000000159.Art35_17_2
 * 号ごとに、その号が呼ぶ条の状況を拡張する小さな状況（`«第四十九条第N号の事実»`）を置き、罪の規定は号ごとに置く
   （条ごとに状況が異なるため、一の罪の規定にはまとめない。第五十条と同じ形）。参照符号化の違反行為の列挙型
   `«第四十九条の違反行為»`（各条の事実の記録を値として持つ。）と、それを受け取る `«第一項の罪»` は廃した。
-* 刑は、罪が成立するときに法定刑を返す（第五十条と同じ形。罪の成立は号ごとの規定による。）。
+* 第一項の罪 `«第一項の罪»` は、各号の事実をすべて併せた状況 `«第四十九条の事実»` について、号ごとの規定の選言とする
+  （呼出し側が罪の成否を渡すことはしない。）。刑 `«第一項の刑»` は、その罪が成立するときに法定刑を返す。
 * 第一号・第五号の判断の日（違反行為の日）と、第十一条第一項第一号・第三十五条の三の六十一第一項第一号の政令で定める
   金額は、各条と同じく規則の引数とする。
 -/
@@ -46,21 +47,21 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 structure «第四十九条第一号の事実» extends «第十一条».«第十一条の事実» where
   /-- その者（違反行為をした者）が、その業者の前払式割賦販売の営業について当該違反行為をした者であるか。 -/
   «第四十九条第一号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/1", term "当該違反行為をした者" context "第四十九条第一号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第一号の事実».«第四十九条第一号_違反行為をした»
+attribute [provision "49/1/1", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第一号の事実».«第四十九条第一号_違反行為をした»
 
 /-- 第二号: 第三十一条の登録に関する事実と、違反行為をした者に関する事実。 -/
 @[provision "49/1/2", situation]
 structure «第四十九条第二号の事実» extends «包括信用購入あつせんの登録に関する事実» where
   /-- その者（違反行為をした者）が、その業者の包括信用購入あつせんの営業について当該違反行為をした者であるか。 -/
   «第四十九条第二号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/2", term "当該違反行為をした者" context "第四十九条第二号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第二号の事実».«第四十九条第二号_違反行為をした»
+attribute [provision "49/1/2", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第二号の事実».«第四十九条第二号_違反行為をした»
 
 /-- 第三号: 第三十五条の三の二十三の登録に関する事実と、違反行為をした者に関する事実。 -/
 @[provision "49/1/3", situation]
 structure «第四十九条第三号の事実» extends «個別信用購入あつせんの登録に関する事実» where
   /-- その者（違反行為をした者）が、その業者の個別信用購入あつせんの営業について当該違反行為をした者であるか。 -/
   «第四十九条第三号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/3", term "当該違反行為をした者" context "第四十九条第三号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第三号の事実».«第四十九条第三号_違反行為をした»
+attribute [provision "49/1/3", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第三号の事実».«第四十九条第三号_違反行為をした»
 
 /-- 第四号: 第三十五条の三の三十の事実と、違反行為をした者に関する事実。 -/
 @[provision "49/1/4", situation]
@@ -68,14 +69,14 @@ structure «第四十九条第四号の事実» extends «第三十五条の三�
   /-- その者（違反行為をした者）が、その登録個別信用購入あつせん業者の名義を他人に使用させて営業を営ませたことに
   ついて当該違反行為をした者であるか。 -/
   «第四十九条第四号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/4", term "当該違反行為をした者" context "第四十九条第四号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第四号の事実».«第四十九条第四号_違反行為をした»
+attribute [provision "49/1/4", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第四号の事実».«第四十九条第四号_違反行為をした»
 
 /-- 第五号: 第三十五条の三の六十一の事実と、違反行為をした者に関する事実。 -/
 @[provision "49/1/5", situation]
 structure «第四十九条第五号の事実» extends «第三十五条の三の六十一の事実» where
   /-- その者（違反行為をした者）が、その業者の前払式特定取引の営業について当該違反行為をした者であるか。 -/
   «第四十九条第五号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/5", term "当該違反行為をした者" context "第四十九条第五号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第五号の事実».«第四十九条第五号_違反行為をした»
+attribute [provision "49/1/5", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第五号の事実».«第四十九条第五号_違反行為をした»
 
 /-- 第六号: 第三十五条の十七の二の事実と、違反行為をした者に関する事実。 -/
 @[provision "49/1/6", situation]
@@ -83,7 +84,12 @@ structure «第四十九条第六号の事実» extends «第三十五条の十�
   /-- その者（違反行為をした者）が、その者（業者）のクレジットカード番号等取扱契約の締結について当該違反行為を
   した者であるか。 -/
   «第四十九条第六号_違反行為をした» : («違反行為をした者» : Ref «民法».«人») → («業者» : Ref «民法».«人») → Bool
-attribute [provision "49/1/6", term "当該違反行為をした者" context "第四十九条第六号" paraphrase "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第六号の事実».«第四十九条第六号_違反行為をした»
+attribute [provision "49/1/6", term "当該違反行為をした者" en "person who committed the violation"] «割賦販売法».«第四十九条第六号の事実».«第四十九条第六号_違反行為をした»
+
+/-- 第一項: 各号の事実をすべて併せた状況（第一項の罪の判断に用いる。）。 -/
+@[provision "49/1", situation]
+structure «第四十九条の事実» extends «第四十九条第一号の事実», «第四十九条第二号の事実», «第四十九条第三号の事実»,
+    «第四十九条第四号の事実», «第四十九条第五号の事実», «第四十九条第六号の事実»
 
 namespace «第四十九条»
 
@@ -91,7 +97,7 @@ namespace «第四十九条»
 
 /-- 第一号: 第十一条の規定に違反して前払式割賦販売を業として営んだとき（違反行為をした者がその業者の違反について
 行為をした。）。 -/
-@[provision "49/1/1"]
+@[provision "49/1/1", term "第十一条の規定に違反して前払式割賦販売を業として営んだとき" en "when a person has engaged in the business of advance-payment installment sales in violation of Article 11"]
 def «第一項第一号» («日» : Date) («年間の販売額について政令で定める金額» : Nat) (w : «第四十九条第一号の事実»)
     («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   «第十一条».«第一項の禁止に違反する» «日» «年間の販売額について政令で定める金額» w.«to第十一条の事実» «業者» ∧
@@ -102,7 +108,7 @@ instance («日» : Date) (a : Nat) (w : «第四十九条第一号の事実») 
   unfold «第一項第一号»; infer_instance
 
 /-- 第二号: 第三十一条の規定に違反して包括信用購入あつせんを業として営んだとき。 -/
-@[provision "49/1/2"]
+@[provision "49/1/2", term "第三十一条の規定に違反して包括信用購入あつせんを業として営んだとき" en "when a person has engaged in the business of comprehensive credit purchase intermediation in violation of Article 31"]
 def «第一項第二号» (w : «第四十九条第二号の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   «第三十一条».«禁止に違反する» w.«to包括信用購入あつせんの登録に関する事実» «業者» ∧
   w.«第四十九条第二号_違反行為をした» «違反行為をした者» «業者» = true
@@ -111,7 +117,7 @@ instance (w : «第四十九条第二号の事実») (p q : Ref «民法».«人
   unfold «第一項第二号»; infer_instance
 
 /-- 第三号: 第三十五条の三の二十三の規定に違反して個別信用購入あつせんを業として営んだとき。 -/
-@[provision "49/1/3"]
+@[provision "49/1/3", term "第三十五条の三の二十三の規定に違反して個別信用購入あつせんを業として営んだとき" en "when a person has engaged in the business of individual credit purchase intermediation in violation of Article 35-3-23"]
 def «第一項第三号» (w : «第四十九条第三号の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の二十三の禁止に違反する» w.«to個別信用購入あつせんの登録に関する事実» «業者» ∧
   w.«第四十九条第三号_違反行為をした» «違反行為をした者» «業者» = true
@@ -120,7 +126,7 @@ instance (w : «第四十九条第三号の事実») (p q : Ref «民法».«人
   unfold «第一項第三号»; infer_instance
 
 /-- 第四号: 第三十五条の三の三十の規定に違反したとき（名義貸し）。 -/
-@[provision "49/1/4"]
+@[provision "49/1/4", term "第三十五条の三の三十の規定に違反したとき" en "when a person has violated Article 35-3-30"]
 def «第一項第四号» (w : «第四十九条第四号の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の三十の禁止に違反する» w.«to第三十五条の三の三十の事実» «業者» ∧
   w.«第四十九条第四号_違反行為をした» «違反行為をした者» «業者» = true
@@ -129,7 +135,7 @@ instance (w : «第四十九条第四号の事実») (p q : Ref «民法».«人
   unfold «第一項第四号»; infer_instance
 
 /-- 第五号: 第三十五条の三の六十一の規定に違反して前払式特定取引を業として営んだとき。 -/
-@[provision "49/1/5"]
+@[provision "49/1/5", term "第三十五条の三の六十一の規定に違反して前払式特定取引を業として営んだとき" en "when a person has engaged in the business of advance-payment specified transactions in violation of Article 35-3-61"]
 def «第一項第五号» («日» : Date) («前払式特定取引の年間の取引額について政令で定める金額» : Nat)
     (w : «第四十九条第五号の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   «許可を受けずに前払式特定取引を業として営む» «日» «前払式特定取引の年間の取引額について政令で定める金額»
@@ -142,7 +148,7 @@ instance («日» : Date) (a : Nat) (w : «第四十九条第五号の事実») 
 
 /-- 第六号: 第三十五条の十七の二の規定に違反してクレジットカード番号等取扱契約の締結を業として行つたとき
 （同条各号に該当し、登録を受けていない。）。 -/
-@[provision "49/1/6"]
+@[provision "49/1/6", term "第三十五条の十七の二の規定に違反してクレジットカード番号等取扱契約の締結を業として行つたとき" en "when a person has concluded credit card number handling contracts as a business in violation of Article 35-17-2"]
 def «第一項第六号» (w : «第四十九条第六号の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
   ¬ «第三十五条の十七の二».«第一項の義務を満たす» w.«to第三十五条の十七の二の事実» «業者» ∧
   w.«第四十九条第六号_違反行為をした» «違反行為をした者» «業者» = true
@@ -154,15 +160,35 @@ instance (w : «第四十九条第六号の事実») (p q : Ref «民法».«人
 
 /-- 第一項の法定刑: 三年以下の拘禁刑又は三百万円以下の罰金に処し、又はこれを併科する。両罰規定（第五十四条）も
 これによる。 -/
-@[provision "49/1", term "第四十九条の罪" paraphrase "三年以下の拘禁刑又は三百万円以下の罰金に処し、又はこれを併科する" en "offence under Article 49"]
+@[provision "49/1", term "三年以下の拘禁刑又は三百万円以下の罰金に処し、又はこれを併科する" en "imprisonment for not more than three years or a fine of not more than three million yen, or both"]
 def «法定刑» : Sanction := .criminal (some 36) (some 3000000) true
 
+/-- 第一項の罪: 次の各号のいずれかに該当する場合の当該違反行為をした者（号ごとの規定 `«第一項第一号»`〜`«第一項第六号»`
+の選言。第一号・第五号の判断の日と政令で定める金額を伴う。）。 -/
+@[provision "49/1", term "次の各号のいずれかに該当する場合には、当該違反行為をした者"
+    en "where any of the following items applies, the person who committed the violation"]
+def «第一項の罪» («日» : Date) («年間の販売額について政令で定める金額» «前払式特定取引の年間の取引額について政令で定める金額» : Nat)
+    (w : «第四十九条の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Prop :=
+  «第一項第一号» «日» «年間の販売額について政令で定める金額» w.«to第四十九条第一号の事実» «違反行為をした者» «業者» ∨
+  «第一項第二号» w.«to第四十九条第二号の事実» «違反行為をした者» «業者» ∨
+  «第一項第三号» w.«to第四十九条第三号の事実» «違反行為をした者» «業者» ∨
+  «第一項第四号» w.«to第四十九条第四号の事実» «違反行為をした者» «業者» ∨
+  «第一項第五号» «日» «前払式特定取引の年間の取引額について政令で定める金額» w.«to第四十九条第五号の事実» «違反行為をした者»
+    «業者» ∨
+  «第一項第六号» w.«to第四十九条第六号の事実» «違反行為をした者» «業者»
+
+instance («日» : Date) (a b : Nat) (w : «第四十九条の事実») (p q : Ref «民法».«人») :
+    Decidable («第一項の罪» «日» a b w p q) := by
+  unfold «第一項の罪»; infer_instance
+
 /-- 第一項: 次の各号のいずれかに該当する場合には、当該違反行為をした者は、三年以下の拘禁刑又は三百万円以下の
-罰金に処し、又はこれを併科する。罪が成立しなければ none。罪の成立は号ごとの規定（`«第一項第一号»`〜
-`«第一項第六号»`）による。 -/
-@[provision "49/1"]
-def «第一項の刑» («罪が成立する» : Bool) : Option Sanction :=
-  if «罪が成立する» then some «法定刑» else none
+罰金に処し、又はこれを併科する。罪（`«第一項の罪»`）が成立しなければ none。 -/
+@[provision "49/1", term "次の各号のいずれかに該当する場合には、当該違反行為をした者は、三年以下の拘禁刑又は三百万円以下の罰金に処し、又はこれを併科する"
+    en "where any of the following items applies, the person who committed the violation is punished by imprisonment for not more than three years or a fine of not more than three million yen, or both"]
+def «第一項の刑» («日» : Date) («年間の販売額について政令で定める金額» «前払式特定取引の年間の取引額について政令で定める金額» : Nat)
+    (w : «第四十九条の事実») («違反行為をした者» «業者» : Ref «民法».«人») : Option Sanction :=
+  if «第一項の罪» «日» «年間の販売額について政令で定める金額» «前払式特定取引の年間の取引額について政令で定める金額» w
+      «違反行為をした者» «業者» then some «法定刑» else none
 
 end «第四十九条»
 

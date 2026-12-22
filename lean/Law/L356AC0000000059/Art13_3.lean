@@ -38,7 +38,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 銀行がその業務に関してした一の行為（顧客への告知、信用の供与など）。 -/
-@[provision "13_3/1", entity]
+@[provision "13_3/1", term "行為" en "act", entity]
 structure «第十三条の三の行為» where
   deriving Repr, DecidableEq
 
@@ -73,17 +73,21 @@ structure «第十三条の三の行為の事実» extends «銀行法施行令�
   /-- 第四号: 顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当するか（委任事項）。 -/
   «第十三条の三_顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当する» :
     Ref «第十三条の三の行為» → Bool
-attribute [provision "13_3/1", term "業務に関する行為である" paraphrase "その業務に関し" en "is done in connection with the bank's business"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_業務に関する行為である»
-attribute [provision "13_3/1/1", term "顧客に対し、虚偽のことを告げた" paraphrase "顧客に対し、虚偽のことを告げる行為" en "has told the customer something false"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し虚偽のことを告げた»
-attribute [provision "13_3/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げた" paraphrase "確実であると誤認させるおそれのあることを告げる行為" en "has given the customer a conclusive judgment on uncertain matters or told it something likely to make it believe they are certain"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
-attribute [provision "13_3/1/3", term "顧客に対し、信用を供与し、又は信用の供与を約した" paraphrase "信用を供与し、又は信用の供与を約する行為" en "has extended or promised credit to the customer"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し信用を供与し又は信用の供与を約した»
-attribute [provision "13_3/1/3", term "信用の供与の条件とした取引に係る業務を営む者" paraphrase "の営む業務に係る取引を行うことを条件として" en "person conducting the business whose transactions were made a condition of the credit"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_信用の供与の条件とした取引に係る業務を営む者»
+attribute [provision "13_3/1", term "銀行は" en "the bank (the person doing the act)"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_行為をした者»
+attribute [provision "13_3/1", term "その業務に関し" en "in connection with its business"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_業務に関する行為である»
+attribute [provision "13_3/1", term "特定預金等契約の締結" en "conclusion of a specified deposit contract"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_行為が係る契約»
+attribute [provision "13_3/1/1", term "顧客に対し、虚偽のことを告げる" en "tell a customer something false"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し虚偽のことを告げた»
+attribute [provision "13_3/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる" en "give a customer a conclusive judgment on uncertain matters or tell it something likely to make it believe they are certain"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた»
+attribute [provision "13_3/1/3", term "信用を供与し、又は信用の供与を約する" en "extend credit or promise to extend credit"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客に対し信用を供与し又は信用の供与を約した»
+attribute [provision "13_3/1/3", term "営む業務に係る取引を行うことを条件として" en "on condition that the customer enters into transactions relating to the business conducted by"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_信用の供与の条件とした取引に係る業務を営む者»
 attribute [provision "13_3/1/3", term "当該銀行と内閣府令で定める密接な関係を有する者" en "person having a close relationship with the bank as specified by Cabinet Office Ordinance"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_内閣府令で定める密接な関係を有する»
+attribute [provision "13_3/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" en "cases specified by Cabinet Office Ordinance as posing no risk to customer protection"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客の保護に欠けるおそれがないものとして内閣府令で定めるものに該当する»
+attribute [provision "13_3/1/4", term "顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為" en "acts specified by Cabinet Office Ordinance as posing a risk to customer protection"] «銀行法».«第十三条の三の行為の事実».«第十三条の三_顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当する»
 
 /-! ## 柱書 -/
 
 /-- 柱書: 行為をした者が銀行である（第二条第一項）。 -/
-@[provision "13_3/1"]
+@[provision "13_3/1", term "銀行は" en "the bank"]
 def «第十三条の三_行為をした者が銀行である» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   «銀行» w.«to銀行の事実» (w.«第十三条の三_行為をした者» x)
 
@@ -92,7 +96,7 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
   unfold «第十三条の三_行為をした者が銀行である»; infer_instance
 
 /-- 柱書: その業務に関する行為である。 -/
-@[provision "13_3/1"]
+@[provision "13_3/1", term "その業務に関し" en "in connection with its business"]
 def «第十三条の三_業務に関する行為» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   w.«第十三条の三_業務に関する行為である» x = true
 
@@ -102,7 +106,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 柱書括弧書: 第十三条の四に規定する特定預金等契約の締結の業務に関する行為である（行為が係る契約について
 同条の定義で判断する。）。 -/
-@[provision "13_3/1"]
+@[provision "13_3/1", term "第十三条の四に規定する特定預金等契約の締結の業務に関しては"
+    en "as regards the business of concluding specified deposit contracts prescribed in Article 13-4"]
 def «第十三条の三_特定預金等契約の締結の業務に関する» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») :
     Prop :=
   ∃ c, w.«第十三条の三_行為が係る契約» x = some c ∧
@@ -115,7 +120,7 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 /-! ## 各号 -/
 
 /-- 第一号: 顧客に対し、虚偽のことを告げる行為。 -/
-@[provision "13_3/1/1"]
+@[provision "13_3/1/1", term "顧客に対し、虚偽のことを告げる行為" en "act of telling a customer something false"]
 def «第十三条の三第一号_虚偽のことを告げる行為» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») :
     Prop :=
   w.«第十三条の三_顧客に対し虚偽のことを告げた» x = true
@@ -126,7 +131,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 第二号: 顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあること
 を告げる行為。 -/
-@[provision "13_3/1/2"]
+@[provision "13_3/1/2", term "顧客に対し、不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げる行為"
+    en "act of giving a customer a conclusive judgment on uncertain matters or telling it something likely to make it believe they are certain"]
 def «第十三条の三第二号_断定的判断の提供等» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   w.«第十三条の三_顧客に対し断定的判断を提供し又は確実であると誤認させるおそれのあることを告げた» x = true
 
@@ -136,7 +142,7 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 第三号: 当該銀行と内閣府令で定める密接な関係を有する者（委任事項）。「関係を有する者」が「当該銀行」と
 その関係を有する。 -/
-@[provision "13_3/1/3", term "当該銀行と内閣府令で定める密接な関係を有する者" context "第十三条の三"
+@[provision "13_3/1/3", term "当該銀行と内閣府令で定める密接な関係を有する者"
     en "person in a close relationship with the bank specified by Cabinet Office Ordinance (Article 13-3)"
     status "delegated"]
 def «第十三条の三第三号_内閣府令で定める密接な関係を有する者» (w : «第十三条の三の行為の事実»)
@@ -148,7 +154,7 @@ instance (w : «第十三条の三の行為の事実») (b q : Ref «民法».«
   unfold «第十三条の三第三号_内閣府令で定める密接な関係を有する者»; infer_instance
 
 /-- 第三号: q が、当該銀行の特定関係者（第十三条の二）である。 -/
-@[provision "13_3/1/3"]
+@[provision "13_3/1/3", term "当該銀行の特定関係者" en "specified related party of the bank"]
 def «第十三条の三第三号_特定関係者である» (w : «第十三条の三の行為の事実») («当該銀行» q : Ref «民法».«人») : Prop :=
   «特定関係者» w.«to特定関係者の判断の事実» «当該銀行» q
 
@@ -158,7 +164,8 @@ instance (w : «第十三条の三の行為の事実») (b q : Ref «民法».«
 
 /-- 第三号: q が、当該銀行又は当該銀行の特定関係者その他当該銀行と内閣府令で定める密接な関係を有する者で
 ある。 -/
-@[provision "13_3/1/3"]
+@[provision "13_3/1/3", term "当該銀行又は当該銀行の特定関係者その他当該銀行と内閣府令で定める密接な関係を有する者"
+    en "the bank, a specified related party of the bank or another person having a close relationship with the bank as specified by Cabinet Office Ordinance"]
 def «第十三条の三第三号_当該銀行又は密接な関係を有する者» (w : «第十三条の三の行為の事実»)
     («当該銀行» q : Ref «民法».«人») : Prop :=
   q = «当該銀行» ∨ «第十三条の三第三号_特定関係者である» w «当該銀行» q ∨
@@ -169,7 +176,7 @@ instance (w : «第十三条の三の行為の事実») (b q : Ref «民法».«
   unfold «第十三条の三第三号_当該銀行又は密接な関係を有する者»; infer_instance
 
 /-- 第三号括弧書: 顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "13_3/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの" context "銀行の抱合せ"
+@[provision "13_3/1/3", term "顧客の保護に欠けるおそれがないものとして内閣府令で定めるもの"
     en "cases specified by Cabinet Office Ordinance as posing no risk to customer protection (tying by bank)"
     status "delegated"]
 def «第十三条の三第三号の除外» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
@@ -182,7 +189,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 /-- 第三号: 顧客に対し、当該銀行又は当該銀行の特定関係者その他当該銀行と内閣府令で定める密接な関係を有する者
 の営む業務に係る取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為（顧客の保護に欠ける
 おそれがないものとして内閣府令で定めるものを除く。）。当該銀行は行為をした者である。 -/
-@[provision "13_3/1/3"]
+@[provision "13_3/1/3", term "顧客に対し、当該銀行又は当該銀行の特定関係者その他当該銀行と内閣府令で定める密接な関係を有する者の営む業務に係る取引を行うことを条件として、信用を供与し、又は信用の供与を約する行為（顧客の保護に欠けるおそれがないものとして内閣府令で定めるものを除く。）"
+    en "act of extending or promising credit to a customer on condition that it enters into transactions relating to the business of the bank, its specified related party or another closely related person (excluding cases specified by Cabinet Office Ordinance as posing no risk to customer protection)"]
 def «第十三条の三第三号_取引を条件とする信用供与» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») :
     Prop :=
   unless'
@@ -197,8 +205,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 第四号: 前三号に掲げるもののほか、顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為
 （委任事項）。 -/
-@[provision "13_3/1/4", term "顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為" context "銀行"
-    en "acts specified by Cabinet Office Ordinance as posing a risk to customer protection (bank)"
+@[provision "13_3/1/4", term "前三号に掲げるもののほか、顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為"
+    en "besides the acts in the preceding three items, acts specified by Cabinet Office Ordinance as posing a risk to customer protection (bank)"
     status "delegated"]
 def «第十三条の三第四号_内閣府令で定める行為» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   w.«第十三条の三_顧客の保護に欠けるおそれがあるものとして内閣府令で定める行為に該当する» x = true
@@ -209,7 +217,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 第一項各号: 次に掲げる行為（特定預金等契約の締結の業務に関しては、第四号に掲げる行為を除く。）のいずれか
 に当たる（銀行であることを問わない内容）。 -/
-@[provision "13_3/1"]
+@[provision "13_3/1", term "次に掲げる行為（第十三条の四に規定する特定預金等契約の締結の業務に関しては、第四号に掲げる行為を除く。）"
+    en "the acts listed below (excluding the act in item 4 as regards the business of concluding specified deposit contracts prescribed in Article 13-4)"]
 def «第十三条の三_各号に掲げる行為» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   «第十三条の三第一号_虚偽のことを告げる行為» w x ∨
   «第十三条の三第二号_断定的判断の提供等» w x ∨
@@ -222,7 +231,8 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 
 /-- 第一項: 銀行は、その業務に関し、次に掲げる行為（第十三条の四に規定する特定預金等契約の締結の業務に関して
 は、第四号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
-@[provision "13_3/1", term "次に掲げる行為" context "第十三条の三" en "prohibited acts in bank business"]
+@[provision "13_3/1", term "銀行は、その業務に関し、次に掲げる行為（第十三条の四に規定する特定預金等契約の締結の業務に関しては、第四号に掲げる行為を除く。）をしてはならない"
+    en "a bank must not, in connection with its business, commit the acts listed below (excluding the act in item 4 as regards the business of concluding specified deposit contracts prescribed in Article 13-4)"]
 def «第十三条の三の禁止行為に該当する» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   «第十三条の三_行為をした者が銀行である» w x ∧ «第十三条の三_業務に関する行為» w x ∧
     «第十三条の三_各号に掲げる行為» w x

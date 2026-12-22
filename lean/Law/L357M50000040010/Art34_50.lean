@@ -33,8 +33,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 代理業者の所属銀行の特定関係者（法第十三条の二に規定する特定関係者をいい、当該銀行代理業者の子会社を除く。）と
 する。「関係を有する者」は、この状況の人のうちに「銀行代理業者」を銀行代理業者とする所属銀行があり、その特定関係者
 であつて、当該銀行代理業者の子会社でない者である。 -/
-@[provision "34_50/1", term "銀行代理業者と密接な関係を有する者" context "第三十四条の五十"
-    en "person in a close relationship with a bank agent (Article 34-50)",
+@[provision "34_50/1", term "法第五十二条の四十五第三号に規定する内閣府令で定める銀行代理業者と密接な関係を有する者は、当該銀行代理業者の所属銀行の特定関係者（法第十三条の二に規定する特定関係者をいい、当該銀行代理業者の子会社を除く。）とする"
+    en "persons in a close relationship with a bank agent specified under Article 52-45(iii) of the Act are the specified related parties of the agent's principal bank (as defined in Article 13-2 of the Act, excluding the agent's subsidiaries)",
   defines «銀行法».«銀行代理業者と内閣府令で定める密接な関係を有する者»]
 def «第三十四条の五十_銀行代理業者と密接な関係を有する者» (w : «銀行法施行令».«特定関係者の判断の事実»)
     («銀行代理業者» «関係を有する者» : Ref «民法».«人») : Prop :=

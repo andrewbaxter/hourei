@@ -58,13 +58,13 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 他の指定信用情報機関からの一の基礎特定信用情報の提供の依頼。 -/
-@[provision "35_3_47/1", entity]
+@[provision "35_3_47/1", term "基礎特定信用情報の提供の依頼" en "request for provision of basic specified credit information", entity]
 structure «第三十五条の三の四十七の提供の依頼» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の四十七の判断に必要な、提供の依頼と提供、手数料に関する事実（第三十五条の三の四十三の状況、
 基礎特定信用情報の状況、第三十条の状況（情報の提供）を拡張する。）。 -/
-@[provision "35_3_47/1", situation]
+@[provision "35_3_47", situation]
 structure «第三十五条の三の四十七の事実» extends «第三十五条の三の四十三の事実», «基礎特定信用情報の事実»,
     «第三十条の事実» where
   /-- その依頼を受けた機関。 -/
@@ -87,7 +87,15 @@ structure «第三十五条の三の四十七の事実» extends «第三十五�
   /-- 第三項: その機関が定めた手数料が、能率的な業務運営の下における適正な原価に照らし公正妥当であるか（判断を
   要する事項）。 -/
   «第三十五条の三の四十七_定めた手数料が適正な原価に照らし公正妥当である» : Ref «民法».«人» → Bool
-attribute [provision "35_3_47/1", term "依頼を受けた日" paraphrase "基礎特定信用情報の提供の依頼を受けたとき" en "date the request was received"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼を受けた日»
+attribute [provision "35_3_47/1", term "受けたとき" en "when it received (the date)"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼を受けた日»
+attribute [provision "35_3_47/1", term "当該他の指定信用情報機関から基礎特定信用情報の提供の依頼を受けたとき" en "when it received a request for provision of basic specified credit information from that other agency"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼を受けた機関»
+attribute [provision "35_3_47/1", term "当該他の指定信用情報機関から基礎特定信用情報の提供の依頼" en "request for provision of basic specified credit information from that other agency"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼をした機関»
+attribute [provision "35_3_47/1", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者の依頼に基づき" en "based on a request of a member comprehensive or individual credit purchase intermediary"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼の基となつた業者»
+attribute [provision "35_3_47/1", term "正当な理由がある場合" en "where there is a justifiable reason"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_提供しない正当な理由がある»
+attribute [provision "35_3_47/1", term "経済産業省令で定める場合" en "cases specified by METI ordinance"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_経済産業省令で定める場合に該当する»
+attribute [provision "35_3_47/1", term "当該依頼に応じ" en "in response to that request"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_依頼に応じた情報の提供»
+attribute [provision "35_3_47/1", term "基礎特定信用情報を提供" en "provides basic specified credit information"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_提供した信用情報»
+attribute [provision "35_3_47/3", term "第一項の規定による基礎特定信用情報の提供に関する能率的な業務運営の下における適正な原価に照らし公正妥当な手数料" en "fair and reasonable fee in light of proper cost under efficient business operation for the provision under paragraph (1)"] «割賦販売法».«第三十五条の三の四十七の事実».«第三十五条の三の四十七_定めた手数料が適正な原価に照らし公正妥当である»
 
 namespace «第三十五条の三の四十七»
 
@@ -96,7 +104,8 @@ namespace «第三十五条の三の四十七»
 /-- 第一項: 他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者の依頼に基づき当該
 他の指定信用情報機関から基礎特定信用情報の提供の依頼を受けた（依頼を受けた日に、依頼を受けた機関が指定信用情報
 機関であり、依頼をした機関はそれと別の者で、依頼の基となつた業者がその加入業者である。）。 -/
-@[provision "35_3_47/1"]
+@[provision "35_3_47/1", term "他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者の依頼に基づき当該他の指定信用情報機関から基礎特定信用情報の提供の依頼を受けたとき"
+    en "when it has received, from another designated credit information agency, a request for provision of basic specified credit information based on a request of that agency's member intermediary"]
 def «第一項の依頼を受けた» (w : «第三十五条の三の四十七の事実») (r : Ref «第三十五条の三の四十七の提供の依頼») : Prop :=
   «指定信用情報機関» (w.«第三十五条の三の四十七_依頼を受けた日» r) w.«to指定信用情報機関の事実»
     (w.«第三十五条の三の四十七_依頼を受けた機関» r) ∧
@@ -110,8 +119,8 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
   unfold «第一項の依頼を受けた»; infer_instance
 
 /-- 第一項: 正当な理由がある場合（判断を要する事項）。 -/
-@[provision "35_3_47/1", term "正当な理由" context "基礎特定信用情報の提供の拒否"
-    en "justifiable reason (refusal to provide basic specified credit information)" status "open"]
+@[provision "35_3_47/1", term "正当な理由がある場合"
+    en "where there is a justifiable reason (refusal to provide basic specified credit information)" status "open"]
 def «正当な理由がある場合» (w : «第三十五条の三の四十七の事実») (r : Ref «第三十五条の三の四十七の提供の依頼») : Prop :=
   w.«第三十五条の三の四十七_提供しない正当な理由がある» r = true
 
@@ -120,7 +129,7 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
   unfold «正当な理由がある場合»; infer_instance
 
 /-- 第一項: その他経済産業省令で定める場合（委任事項）。 -/
-@[provision "35_3_47/1", term "経済産業省令で定める場合" context "基礎特定信用情報の提供の拒否"
+@[provision "35_3_47/1", term "経済産業省令で定める場合"
     en "cases specified by ordinance (refusal to provide basic specified credit information)"
     status "delegated"]
 def «経済産業省令で定める場合» (w : «第三十五条の三の四十七の事実») (r : Ref «第三十五条の三の四十七の提供の依頼») :
@@ -134,7 +143,8 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
 /-- 第一項: 指定信用情報機関は、…依頼を受けたときは、正当な理由がある場合その他経済産業省令で定める場合を除き、
 当該依頼に応じ、基礎特定信用情報を提供しなければならない。依頼を受けた機関が依頼をした機関に対して負う、期限の
 定めのない義務。 -/
-@[provision "35_3_47/1", term "当該依頼に応じ、基礎特定信用情報を提供しなければならない" en "provision of basic specified credit information between designated credit information agencies"]
+@[provision "35_3_47/1", term "指定信用情報機関は、他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者の依頼に基づき当該他の指定信用情報機関から基礎特定信用情報の提供の依頼を受けたときは、正当な理由がある場合その他経済産業省令で定める場合を除き、当該依頼に応じ、基礎特定信用情報を提供しなければならない"
+    en "a designated credit information agency that has received such a request shall, except where there is a justifiable reason or in other cases specified by METI ordinance, provide basic specified credit information in response to it"]
 def «第一項の提供義務» (w : «第三十五条の三の四十七の事実») («指定信用情報機関» : Ref «民法».«人»)
     (r : Ref «第三十五条の三の四十七の提供の依頼») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«第三十五条の三の四十七_依頼を受けた機関» r = «指定信用情報機関» ∧ «第一項の依頼を受けた» w r ∧
@@ -145,7 +155,8 @@ def «第一項の提供義務» (w : «第三十五条の三の四十七の事�
 
 /-- 第一項: 依頼に応じ、依頼を受けた日以後に基礎特定信用情報を提供した（依頼に応じた提供のいずれかが依頼を受けた
 日以後にされ、その提供した情報はすべて基礎特定信用情報である。）。 -/
-@[provision "35_3_47/1"]
+@[provision "35_3_47/1", term "当該依頼に応じ、基礎特定信用情報を提供"
+    en "provides basic specified credit information in response to that request"]
 def «依頼に応じ基礎特定信用情報を提供した» (w : «第三十五条の三の四十七の事実»)
     (r : Ref «第三十五条の三の四十七の提供の依頼») : Prop :=
   ∃ f ∈ w.«第三十五条の三の四十七_依頼に応じた情報の提供» r,
@@ -168,7 +179,8 @@ instance (w : «第三十五条の三の四十七の事実») (p : Ref «民法�
 
 /-- 第一項の規定による基礎特定信用情報の提供（第二項・第三項が引く。）: 第一項の依頼を受け、これに応じて
 提供した。 -/
-@[provision "35_3_47/1"]
+@[provision "35_3_47/2", term "前項の規定による基礎特定信用情報の提供"
+    en "provision of basic specified credit information under the preceding paragraph"]
 def «第一項の規定による提供» (w : «第三十五条の三の四十七の事実») (r : Ref «第三十五条の三の四十七の提供の依頼») : Prop :=
   «第一項の依頼を受けた» w r ∧ «依頼に応じ基礎特定信用情報を提供した» w r
 
@@ -179,7 +191,8 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
 /-! ## 第二項・第三項 -/
 
 /-- 第二項: 指定信用情報機関は、前項の規定による基礎特定信用情報の提供に関し、手数料を徴収することができる。 -/
-@[provision "35_3_47/2", term "手数料を徴収することができる" en "may collect a fee for providing basic specified credit information"]
+@[provision "35_3_47/2", term "指定信用情報機関は、前項の規定による基礎特定信用情報の提供に関し、手数料を徴収することができる"
+    en "a designated credit information agency may collect a fee for the provision of basic specified credit information under the preceding paragraph"]
 def «手数料を徴収することができる» (w : «第三十五条の三の四十七の事実») (r : Ref «第三十五条の三の四十七の提供の依頼») :
     Prop :=
   «第一項の規定による提供» w r
@@ -190,7 +203,8 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
 
 /-- 第三項: 前項の規定により手数料を徴収する場合（第一項の規定による提供に関し、依頼を受けた機関が手数料を徴収
 する。）。 -/
-@[provision "35_3_47/3"]
+@[provision "35_3_47/3", term "前項の規定により手数料を徴収する場合"
+    en "where it collects a fee under the preceding paragraph"]
 def «前項の規定により手数料を徴収する場合» (w : «第三十五条の三の四十七の事実»)
     (r : Ref «第三十五条の三の四十七の提供の依頼») : Prop :=
   «手数料を徴収することができる» w r ∧
@@ -202,8 +216,8 @@ instance (w : «第三十五条の三の四十七の事実») (r : Ref «第三�
 
 /-- 第三項: 能率的な業務運営の下における適正な原価に照らし公正妥当な手数料（判断を要する事項）。その機関の定めた
 手数料が公正妥当である。 -/
-@[provision "35_3_47/3", term "適正な原価に照らし公正妥当な手数料"
-    en "fair and reasonable fee in light of proper cost" status "open"]
+@[provision "35_3_47/3", term "第一項の規定による基礎特定信用情報の提供に関する能率的な業務運営の下における適正な原価に照らし公正妥当な手数料"
+    en "fair and reasonable fee in light of proper cost under efficient business operation for the provision under paragraph (1)" status "open"]
 def «公正妥当な手数料» (w : «第三十五条の三の四十七の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の四十七_定めた手数料が適正な原価に照らし公正妥当である» «指定信用情報機関» = true
 
@@ -213,7 +227,8 @@ instance (w : «第三十五条の三の四十七の事実») (p : Ref «民法�
 /-- 第三項: 指定信用情報機関は、前項の規定により手数料を徴収する場合には、第一項の規定による基礎特定信用情報の
 提供に関する能率的な業務運営の下における適正な原価に照らし公正妥当な手数料を定めなければならない（特定の者に
 対して負うものではない、期限の定めのない義務）。 -/
-@[provision "35_3_47/3", term "公正妥当な手数料を定めなければならない" en "duty to set a fair and reasonable fee"]
+@[provision "35_3_47/3", term "指定信用情報機関は、前項の規定により手数料を徴収する場合には、第一項の規定による基礎特定信用情報の提供に関する能率的な業務運営の下における適正な原価に照らし公正妥当な手数料を定めなければならない"
+    en "a designated credit information agency collecting a fee shall set a fair and reasonable fee in light of proper cost under efficient business operation"]
 def «第三項の義務» (w : «第三十五条の三の四十七の事実») («指定信用情報機関» : Ref «民法».«人»)
     (r : Ref «第三十五条の三の四十七の提供の依頼») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if w.«第三十五条の三の四十七_依頼を受けた機関» r = «指定信用情報機関» ∧
@@ -233,32 +248,41 @@ instance (w : «第三十五条の三の四十七の事実») (p : Ref «民法�
 
 /-! ## 第四項 準用 -/
 
+/-- 第四項: 第三十五条の三の三十九及び第三十五条の三の四十五の規定の、第一項の規定による基礎特定信用情報の提供に
+係る業務についての準用。 -/
+@[provision "35_3_47/4", term "第三十五条の三の三十九及び第三十五条の三の四十五の規定は、第一項の規定による基礎特定信用情報の提供に係る業務について準用する"
+    en "Articles 35-3-39 and 35-3-45 apply mutatis mutandis to the business relating to the provision of basic specified credit information under paragraph (1)", entity]
+structure «第三十五条の三の四十七第四項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第四項: 第三十五条の三の三十九の規定は、第一項の規定による基礎特定信用情報の提供に係る業務について準用する。
 指定信用情報機関の役員若しくは職員又はこれらの職にあつた者は、基礎特定信用情報の提供に係る業務に関して知り得た
-秘密を漏らし、又は盗用してはならない。行為者がその行為をした者であり、状況の人のうちのいずれかの指定信用情報機関の
-役員若しくは職員又はこれらの職にあつた者で、その機関の基礎特定信用情報の提供に係る業務に関して知り得た秘密を
+秘密を漏らし、又は盗用してはならない。状況の人のうちのいずれかの指定信用情報機関の
+役員若しくは職員又はこれらの職にあつた者が、その機関の基礎特定信用情報の提供に係る業務に関して知り得た秘密を
 漏らし、又は盗用すれば違反する。 -/
-@[provision "35_3_47/4", applies "35_3_39/1"]
+@[provision "35_3_47/4", applies "35_3_39/1", term "指定信用情報機関の役員若しくは職員又はこれらの職にあつた者は、特定信用情報提供等業務に関して知り得た秘密を漏らし、又は盗用してはならない"
+    en "an officer or employee of a designated credit information agency, or a former one, shall not divulge or misappropriate a secret learned in connection with the business"]
 def «第三十五条の三の三十九の準用に違反する» (w : «第三十五条の三の三十九».«第三十五条の三の三十九の事実»)
     («指定信用情報機関の役員若しくは職員又はこれらの職にあつた者» : Ref «民法».«人»)
-    («行為» : Ref «第三十五条の三の三十九».«第三十五条の三の三十九の行為») : Prop :=
-  w.«第三十五条の三の三十九_行為をした者» «行為» = «指定信用情報機関の役員若しくは職員又はこれらの職にあつた者» ∧
+    («秘密» : Ref «第三十五条の三の三十九».«第三十五条の三の三十九の秘密») : Prop :=
   (∃ c ∈ w.«この状況の人»,
     «第三十五条の三の三十九».«役員若しくは職員又はこれらの職にあつた者» w c
-      «指定信用情報機関の役員若しくは職員又はこれらの職にあつた者» (w.«第三十五条の三の三十九_対象の秘密» «行為») ∧
+      «指定信用情報機関の役員若しくは職員又はこれらの職にあつた者» «秘密» ∧
     w.«第三十五条の三の三十九_秘密を知り得た業務» «指定信用情報機関の役員若しくは職員又はこれらの職にあつた者» c
-      (w.«第三十五条の三の三十九_対象の秘密» «行為») = .«基礎特定信用情報の提供に係る業務») ∧
-  «第三十五条の三の三十九».«秘密を漏らし又は盗用した» w «行為»
+      «秘密» = some .«基礎特定信用情報の提供に係る業務») ∧
+  «第三十五条の三の三十九».«秘密を漏らし又は盗用した» w «指定信用情報機関の役員若しくは職員又はこれらの職にあつた者»
+    «秘密»
 
 instance (w : «第三十五条の三の三十九».«第三十五条の三の三十九の事実») (p : Ref «民法».«人»)
-    (a : Ref «第三十五条の三の三十九».«第三十五条の三の三十九の行為») :
-    Decidable («第三十五条の三の三十九の準用に違反する» w p a) := by
+    (s : Ref «第三十五条の三の三十九».«第三十五条の三の三十九の秘密») :
+    Decidable («第三十五条の三の三十九の準用に違反する» w p s) := by
   unfold «第三十五条の三の三十九の準用に違反する»; infer_instance
 
 /-- 第四項: 第三十五条の三の四十五の規定は、第一項の規定による基礎特定信用情報の提供に係る業務について準用する。
 指定信用情報機関は、経済産業省令で定めるところにより、基礎特定信用情報の提供に係る業務に関する記録を作成し、これを
 保存しなければならない。 -/
-@[provision "35_3_47/4", applies "35_3_45/1"]
+@[provision "35_3_47/4", applies "35_3_45/1", term "指定信用情報機関は、経済産業省令で定めるところにより、特定信用情報提供等業務に関する記録を作成し、これを保存しなければならない"
+    en "a designated credit information agency shall, as provided by METI ordinance, prepare records of the business and keep them"]
 def «第三十五条の三の四十五の準用による記録の保存義務» («基準日» : Date) (w : «第三十五条の三の四十五の事実»)
     («指定信用情報機関» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第三十五条の三の四十五».«記録の保存義務» «基準日» w «指定信用情報機関»

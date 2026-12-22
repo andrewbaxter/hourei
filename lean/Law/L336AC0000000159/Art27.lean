@@ -27,8 +27,10 @@ import Law.L336AC0000000159.Art25
 * 解除することができる者は、当該許可割賦販売業者を販売業者とし、その者を購入者とする前払式割賦販売の契約（第二条の
   `«販売業者等»`・`«購入者等»`）の相手方で、その契約に係る商品の引渡しを受けていないもの（契約の事実。第十一条の
   `«商品を引き渡す日»` は引き渡した日又は引き渡すこととされている日で、引渡しの有無を定めないので別に問う。）。
-* 第二項の特約は実体（`«第二十七条第二項の特約»`）であり、契約の特約（すべて）は契約の事実、前項の規定に反するかは
-  特約の事実である。第二項により、第一項に反する特約があつても解除権は妨げられない（特約の有無を問わない。）。
+* 第二項の特約は実体（`«第二十七条第二項の特約»`）であり、契約の特約（すべて）は契約の事実である。前項の規定に反するかは、
+  第五条第二項と同じく特約の内容（第一項の場合にその契約を解除することができるとするか、できないとするか、何も
+  定めないか。第一項の語句を引用する欄）を第一項と比べて判断する（`«前項の規定に反する»`: 解除することができないと
+  するもの）。第二項により、第一項に反する特約があつても解除権は妨げられない（特約の有無を問わない。）。
 * 第八条（適用除外）: 第一項の解除権と第二項の特約の無効は特定の前払式割賦販売の契約についてのものなので、
   `¬ «第八条の適用除外»` で限定する。
 -/
@@ -44,13 +46,13 @@ namespace «第二十七条»
 /-! ## 実体と事実 -/
 
 /-- 第二項: 前払式割賦販売の契約の一の特約。 -/
-@[provision "27/2", entity]
+@[provision "27/2", term "特約" en "special agreement", entity]
 structure «第二十七条第二項の特約» where
   deriving Repr, DecidableEq
 
 /-- 第二十七条の判断に必要な、許可割賦販売業者の倒産手続の申立て・支払の停止、前払式割賦販売の契約に係る商品の
 引渡しと特約に関する事実（第二十三条・第二十五条の事実を拡張する。）。 -/
-@[provision "27/1", situation]
+@[provision "27", situation]
 structure «第二十七条の事実» extends «第二十三条».«第二十三条の事実», «第二十五条».«第二十五条の事実» where
   /-- 第五号: その者について破産手続開始、再生手続開始又は更生手続開始の申立てがあつたか。 -/
   «第二十七条_破産手続開始再生手続開始又は更生手続開始の申立てがあつた» : Ref «民法».«人» → Bool
@@ -60,18 +62,21 @@ structure «第二十七条の事実» extends «第二十三条».«第二十�
   «第二十七条_商品の引渡しを受けていない» : Ref «取引» → Bool
   /-- 第二項: その契約の特約（すべて）。 -/
   «第二十七条_契約の特約» : Ref «取引» → List (Ref «第二十七条第二項の特約»)
-  /-- 第二項: その特約が前項の規定に反する（購入者の解除権を排除し、又は制限する）ものであるか。 -/
-  «第二十七条_前項の規定に反する» : Ref «第二十七条第二項の特約» → Bool
+  /-- 第二項: その特約が、第一項の場合に契約を締結している者がその契約を解除することについて定めるところ（定めない
+  ときは none、解除することができるとするときは some true、排除し又は制限するときは some false）。 -/
+  «第二十七条_特約が定める解除の可否» : Ref «第二十七条第二項の特約» → Option Bool
 attribute [provision "27/1/5", term "破産手続開始、再生手続開始又は更生手続開始の申立てがあつた" en "has had a petition filed for commencement of bankruptcy, rehabilitation or reorganization proceedings"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_破産手続開始再生手続開始又は更生手続開始の申立てがあつた»
 attribute [provision "27/1/6", term "支払を停止した" en "has suspended payments"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_支払を停止した»
 attribute [provision "27/1", term "その契約に係る商品の引渡しを受けていない" en "has not received delivery of the goods under the contract"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_商品の引渡しを受けていない»
-attribute [provision "27/2", term "前項の規定に反する" en "is contrary to paragraph 1"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_前項の規定に反する»
+attribute [provision "27/2", term "特約" en "special agreements of the contract"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_契約の特約»
+attribute [provision "27/1", term "その契約を解除することができる" en "what the special agreement provides about the purchaser being able to cancel the contract"] «割賦販売法».«第二十七条».«第二十七条の事実».«第二十七条_特約が定める解除の可否»
 
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 基準日の翌日から起算して五十日を経過する日までの間に当該基準日に係る基準額について
 前受金保全措置を講じなかつたとき（その日が「日」より前に経過した。）。 -/
-@[provision "27/1/1"]
+@[provision "27/1/1", term "基準日の翌日から起算して五十日を経過する日までの間に当該基準日に係る基準額について前受金保全措置を講じなかつたとき"
+    en "when it has not taken advance-payment protection measures for the base amount for a base date by the day on which fifty days have elapsed counting from the day following that base date"]
 def «第一項第一号» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十八条の三».«基準日» «基準日» ∧
@@ -84,7 +89,8 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
   unfold «第一項第一号»; infer_instance
 
 /-- 第一項第二号: 第二十条第一項の規定による命令を受けたとき（命令の日が「日」以前。）。 -/
-@[provision "27/1/2"]
+@[provision "27/1/2", term "第二十条第一項の規定による命令を受けたとき"
+    en "when it has received an order under Article 20(1)"]
 def «第一項第二号» («日» : Date) (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«第二十三条_受けた第二十条第一項の命令» «許可割賦販売業者»,
     w.«第二十三条_第二十条第一項の命令の日» o ≤ «日»
@@ -93,7 +99,8 @@ instance («日» : Date) (w : «第二十七条の事実») (p : Ref «民法»
   unfold «第一項第二号»; infer_instance
 
 /-- 第一項第三号: 第二十三条第一項又は第二項の規定により許可を取り消されたとき（取消しの日が「日」以前。）。 -/
-@[provision "27/1/3"]
+@[provision "27/1/3", term "第二十三条第一項又は第二項の規定により許可を取り消されたとき"
+    en "when its permission has been revoked under Article 23(1) or (2)"]
 def «第一項第三号» («日» : Date) (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«受けた許可の取消し» «許可割賦販売業者», w.«取消しの日» r ≤ «日»
 
@@ -101,7 +108,8 @@ instance («日» : Date) (w : «第二十七条の事実») (p : Ref «民法»
   unfold «第一項第三号»; infer_instance
 
 /-- 第一項第四号: 第二十五条の規定により許可が効力を失つたとき。 -/
-@[provision "27/1/4"]
+@[provision "27/1/4", term "第二十五条の規定により許可が効力を失つたとき"
+    en "when its permission has ceased to be effective under Article 25"]
 def «第一項第四号» (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第二十五条».«許可が効力を失う» w.«to第二十五条の事実» «許可割賦販売業者»
 
@@ -109,7 +117,8 @@ instance (w : «第二十七条の事実») (p : Ref «民法».«人») : Decid
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項第五号: 破産手続開始、再生手続開始又は更生手続開始の申立てがあつたとき。 -/
-@[provision "27/1/5"]
+@[provision "27/1/5", term "破産手続開始、再生手続開始又は更生手続開始の申立てがあつたとき"
+    en "when a petition for commencement of bankruptcy, rehabilitation or reorganization proceedings has been filed"]
 def «第一項第五号» (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   w.«第二十七条_破産手続開始再生手続開始又は更生手続開始の申立てがあつた» «許可割賦販売業者» = true
 
@@ -117,7 +126,8 @@ instance (w : «第二十七条の事実») (p : Ref «民法».«人») : Decid
   unfold «第一項第五号»; infer_instance
 
 /-- 第一項第六号: 支払を停止したとき。 -/
-@[provision "27/1/6"]
+@[provision "27/1/6", term "支払を停止したとき"
+    en "when it has suspended payments"]
 def «第一項第六号» (w : «第二十七条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   w.«第二十七条_支払を停止した» «許可割賦販売業者» = true
 
@@ -125,7 +135,8 @@ instance (w : «第二十七条の事実») (p : Ref «民法».«人») : Decid
   unfold «第一項第六号»; infer_instance
 
 /-- 第一項: 許可割賦販売業者が次の各号のいずれかに該当するとき（第一号は一の基準日とその基準日の状況について）。 -/
-@[provision "27/1"]
+@[provision "27/1", term "許可割賦販売業者が次の各号のいずれかに該当するときは"
+    en "when a licensed installment seller falls under any of the following items"]
 def «第一項各号のいずれかに該当する» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十七条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
@@ -143,7 +154,8 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 
 /-- 第一項: 当該許可割賦販売業者と前払式割賦販売の契約を締結している者でその契約に係る商品の引渡しを受けていない
 もの（第八条の適用除外に当たる割賦販売の契約を除く。）。 -/
-@[provision "27/1"]
+@[provision "27/1", term "当該許可割賦販売業者と前払式割賦販売の契約を締結している者でその契約に係る商品の引渡しを受けていないもの"
+    en "a person who has concluded a prepaid installment sale contract with the licensed installment seller and has not received delivery of the goods under the contract"]
 def «契約を締結している者で引渡しを受けていないもの» (w : «第二十七条の事実»)
     («許可割賦販売業者» «契約を締結している者» : Ref «民法».«人») («契約» : Ref «取引») : Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» «契約» ∧
@@ -159,7 +171,8 @@ instance (w : «第二十七条の事実») (p q : Ref «民法».«人») (c : 
 /-- 第一項: 許可割賦販売業者が次の各号のいずれかに該当するときは、当該許可割賦販売業者と前払式割賦販売の
 契約を締結している者でその契約に係る商品の引渡しを受けていないものは、その契約を解除することができる
 （第八条の適用除外に当たる割賦販売の契約を除く。）。 -/
-@[provision "27/1", term "前払式割賦販売の契約の解除" paraphrase "その契約を解除することができる" en "cancellation of a prepaid installment sale contract"]
+@[provision "27/1", term "許可割賦販売業者が次の各号のいずれかに該当するときは、当該許可割賦販売業者と前払式割賦販売の契約を締結している者でその契約に係る商品の引渡しを受けていないものは、その契約を解除することができる"
+    en "when a licensed installment seller falls under any of the following items, a person who has concluded a prepaid installment sale contract with it and has not received delivery of the goods under the contract may cancel the contract"]
 def «第一項_解除することができる» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十七条の事実»)
     («許可割賦販売業者» «契約を締結している者» : Ref «民法».«人») («契約» : Ref «取引») : Prop :=
@@ -173,32 +186,27 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 
 /-! ## 第二項 -/
 
+/-- 第二項: 前項の規定に反する（特約が、その契約を解除することができないとする（解除権を排除し、又は制限する）。
+第五条第二項と同じ形。）。 -/
+@[provision "27/2", term "前項の規定に反する" en "contrary to the preceding paragraph"]
+def «前項の規定に反する» (w : «第二十七条の事実») («特約» : Ref «第二十七条第二項の特約») : Prop :=
+  w.«第二十七条_特約が定める解除の可否» «特約» = some false
+
+instance (w : «第二十七条の事実») (s : Ref «第二十七条第二項の特約») : Decidable («前項の規定に反する» w s) := by
+  unfold «前項の規定に反する»; infer_instance
+
 /-- 第二項: 前項の規定に反する特約は、無効とする（その契約の特約で前項の規定に反するもの。契約が第八条の適用除外に
 当たる割賦販売の契約であるときを除く。）。 -/
-@[provision "27/2", term "解除権に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to the right of cancellation"]
+@[provision "27/2", term "前項の規定に反する特約は、無効とする" en "a special agreement contrary to the preceding paragraph is void"]
 def «第二項_無効である» (w : «第二十七条の事実») («契約» : Ref «取引») («特約» : Ref «第二十七条第二項の特約») :
     Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» «契約» ∧
   «特約» ∈ w.«第二十七条_契約の特約» «契約» ∧
-  w.«第二十七条_前項の規定に反する» «特約» = true
+  «前項の規定に反する» w «特約»
 
 instance (w : «第二十七条の事実») (c : Ref «取引») (s : Ref «第二十七条第二項の特約») :
     Decidable («第二項_無効である» w c s) := by
   unfold «第二項_無効である»; infer_instance
-
-/-- 第二項: 前項の規定に反する特約は無効であるから、その契約の特約（`«第二十七条_契約の特約»`）にかかわらず、前項の
-場合には解除することができる。 -/
-@[provision "27/2"]
-def «第二項_特約にかかわらず解除することができる» («日» : Date) («基準日» : Date)
-    («基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十七条の事実»)
-    («許可割賦販売業者» «契約を締結している者» : Ref «民法».«人») («契約» : Ref «取引») : Prop :=
-  «第一項_解除することができる» «日» «基準日» «基準日における状況» w «許可割賦販売業者» «契約を締結している者»
-    «契約»
-
-instance («日» «基準日» : Date) (s : «第十七条».«第十七条の事実») (w : «第二十七条の事実»)
-    (p q : Ref «民法».«人») (c : Ref «取引») :
-    Decidable («第二項_特約にかかわらず解除することができる» «日» «基準日» s w p q c) := by
-  unfold «第二項_特約にかかわらず解除することができる»; infer_instance
 
 end «第二十七条»
 

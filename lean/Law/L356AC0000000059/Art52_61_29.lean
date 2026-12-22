@@ -17,8 +17,8 @@ import Law.L356AC0000000059.Art52_61_25
   `«第五十二条の六十一の二十九の情報»`）である。ある者がした求めの一覧、求めに係る情報、求めの情報を用いて行う
   協会の業務の別はその求めの事実、情報が関する者と内閣府令で定める情報に当たるかはその情報の事実とする。
   旧符号化の「求めがあつた」は、協会がした求めの一覧にその情報に係る求めがあることに代わる。
-* 「認定業務」（第五十二条の六十一の十九第一項: 次条（第五十二条の六十一の二十）に規定する業務）は第五十二条の
-  六十一の二十五の `«代行事業者協会の認定業務»` で判定する（情報を用いて行う協会の業務の別を入力とする。）。
+* 「認定業務」（第五十二条の六十一の十九第一項: 次条（第五十二条の六十一の二十）に規定する業務）については、
+  その情報を用いて行う協会の業務が認定業務であるかを求めの事実として問う。
 * 「認定業務を適正に行うために必要な限度において」は求めとその情報についての不確定概念（`status "open"`）、
   「認定業務に資するものとして内閣府令で定める情報」は内閣府令（銀行法施行規則、未符号化）に委任された概念
   （`status "delegated"`）として、それぞれ一の入力で判断する。
@@ -35,12 +35,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第五十二条の六十一の二十九: 認定電子決済等代行事業者協会が内閣総理大臣に対してした一の情報の提供の求め。 -/
-@[provision "52_61_29/1", entity]
+@[provision "52_61_29/1", term "認定電子決済等代行事業者協会の求め" en "a request by the certified association", entity]
 structure «第五十二条の六十一の二十九の求め» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十一の二十九: 内閣総理大臣が提供しようとする一の情報。 -/
-@[provision "52_61_29/1", entity]
+@[provision "52_61_29/1", term "電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報"
+    en "information on electronic payment intermediary service providers specified by Cabinet Office Order as contributing to certified business", entity]
 structure «第五十二条の六十一の二十九の情報» where
   deriving Repr, DecidableEq
 
@@ -55,8 +56,8 @@ structure «第五十二条の六十一の二十九の情報提供の事実» ex
   «第五十二条の六十一の二十九_求められた情報» :
     Ref «第五十二条の六十一の二十九の求め» → List (Ref «第五十二条の六十一の二十九の情報»)
   /-- その求めの情報を用いて協会が行う業務の別（認定業務であるかを判断する。）。 -/
-  «第五十二条の六十一の二十九_情報を用いて行う協会の業務» :
-    Ref «第五十二条の六十一の二十九の求め» → «代行事業者協会の業務»
+  «第五十二条の六十一の二十九_情報を用いて行う協会の業務が認定業務である» :
+    Ref «第五十二条の六十一の二十九の求め» → Bool
   /-- その求めに応じたその情報の提供が、協会が認定業務を適正に行うために必要な限度においてのものであるか（判断に
   委ねられる。）。 -/
   «第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度においてのものである» :
@@ -66,21 +67,24 @@ structure «第五十二条の六十一の二十九の情報提供の事実» ex
   /-- その情報が、認定業務に資するものとして内閣府令で定める情報に当たるか（内閣府令に委任）。 -/
   «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報に当たる» :
     Ref «第五十二条の六十一の二十九の情報» → Bool
-attribute [provision "52_61_29/1", term "情報の提供の求めがあつた" paraphrase "認定電子決済等代行事業者協会の求め" en "the association has requested the information"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_した情報の提供の求め»
-attribute [provision "52_61_29/1", term "情報を用いて行う業務" paraphrase "認定電子決済等代行事業者協会が認定業務を適正に行う" en "business for which the information is used"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報を用いて行う協会の業務»
+attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会の求め" en "request made by the certified association"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_した情報の提供の求め»
+attribute [provision "52_61_29/1", term "認定業務" en "the business the association conducts with the information is certified business"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報を用いて行う協会の業務が認定業務である»
+attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会の求めに応じ、認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において、電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報を提供することができる" en "information requested by the association that may be provided in response to the request"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_求められた情報»
+attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において" en "to the extent necessary for the certified association to properly conduct certified business" status "open"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度においてのものである»
+attribute [provision "52_61_29/1", term "電子決済等代行業者に関する情報" en "information on an electronic payment intermediary service provider (whom the information concerns)"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報が関する者»
+attribute [provision "52_61_29/1", term "認定業務に資するものとして内閣府令で定める情報" en "information specified by Cabinet Office Order as contributing to certified business" status "delegated"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報に当たる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 内閣総理大臣が認定電子決済等代行事業者協会に情報を提供する権限。 -/
-@[provision "52_61_29/1", term "情報を提供する権限" context "認定電子決済等代行事業者協会への情報提供"
-    paraphrase "内閣府令で定める情報を提供することができる"
-    en "authority to provide information to a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_29/1", term "電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報を提供することができる"
+    en "may provide information on electronic payment intermediary service providers specified by Cabinet Office Order as contributing to certified business"]
 def «第五十二条の六十一の二十九第一項の情報の提供の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の二十九第一項の情報の提供"
 
 /-- 第一項: 認定電子決済等代行事業者協会の求めがあつた（求めた者が第二条第二十三項の認定電子決済等代行事業者協会で
 あり、その者がした求めである。）。 -/
-@[provision "52_61_29/1"]
+@[provision "52_61_29/1", term "認定電子決済等代行事業者協会の求めに応じ" en "in response to a request by the certified association"]
 def «第五十二条の六十一の二十九_認定電子決済等代行事業者協会の求め»
     (w : «第五十二条の六十一の二十九の情報提供の事実») («認定電子決済等代行事業者協会» : Ref «民法».«人»)
     («求め» : Ref «第五十二条の六十一の二十九の求め») : Prop :=
@@ -94,8 +98,8 @@ instance (w : «第五十二条の六十一の二十九の情報提供の事実�
 
 /-- 第一項: 認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において（判断に委ねられる。）。 -/
 @[provision "52_61_29/1",
-    term "認定業務を適正に行うために必要な限度" context "認定電子決済等代行事業者協会への情報提供"
-    en "extent necessary for the proper conduct of certified business (information to a certified association of electronic payment intermediary service providers)"
+    term "認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において"
+    en "to the extent necessary for the certified association to properly conduct certified business"
     status "open"]
 def «第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度»
     (w : «第五十二条の六十一の二十九の情報提供の事実») («求め» : Ref «第五十二条の六十一の二十九の求め»)
@@ -110,7 +114,7 @@ instance (w : «第五十二条の六十一の二十九の情報提供の事実�
 /-- 第一項: 電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報（内閣府令に
 委任）。 -/
 @[provision "52_61_29/1",
-    term "認定業務に資するものとして内閣府令で定める情報" context "電子決済等代行業者に関する情報"
+    term "認定業務に資するものとして内閣府令で定める情報"
     en "information on electronic payment intermediary service providers specified by Cabinet Office Order as contributing to certified business"
     status "delegated"]
 def «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報»
@@ -125,14 +129,15 @@ instance (w : «第五十二条の六十一の二十九の情報提供の事実�
 適正に行うために必要な限度において、電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で
 定める情報を提供することができる。「認定電子決済等代行事業者協会」にその情報を提供することができる（その協会が
 した求めのうちに、その情報に係り、認定業務のためのものであり、必要な限度においてのものがある。）。 -/
-@[provision "52_61_29/1", term "認定電子決済等代行事業者協会への情報提供" paraphrase "内閣府令で定める情報を提供することができる" en "provision of information to a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_29/1", term "内閣総理大臣は、認定電子決済等代行事業者協会の求めに応じ、認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において、電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報を提供することができる"
+    en "the Prime Minister may, at the request of a certified association and to the extent necessary for it to properly conduct certified business, provide information on electronic payment intermediary service providers specified by Cabinet Office Order as contributing to certified business"]
 def «第五十二条の六十一の二十九第一項_情報を提供することができる»
     (w : «第五十二条の六十一の二十九の情報提供の事実») («認定電子決済等代行事業者協会» : Ref «民法».«人»)
     («情報» : Ref «第五十二条の六十一の二十九の情報») : Prop :=
   ∃ r ∈ w.«第五十二条の六十一の二十九_した情報の提供の求め» «認定電子決済等代行事業者協会»,
     «第五十二条の六十一の二十九_認定電子決済等代行事業者協会の求め» w «認定電子決済等代行事業者協会» r ∧
     «情報» ∈ w.«第五十二条の六十一の二十九_求められた情報» r ∧
-    «代行事業者協会の認定業務» (w.«第五十二条の六十一の二十九_情報を用いて行う協会の業務» r) ∧
+    w.«第五十二条の六十一の二十九_情報を用いて行う協会の業務が認定業務である» r = true ∧
     «第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度» w r «情報» ∧
     «電子決済等代行業者» w.«to電子決済等代行業の事実» (w.«第五十二条の六十一の二十九_情報が関する者» «情報») ∧
     «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報» w «情報»

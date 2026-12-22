@@ -60,15 +60,21 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 実体と事実 -/
 
+/-- 第一項: 銀行代理業者が金融商品の販売等を行う場合には、第十三条の五第一項、第二項及び第四項の規定を準用する。 -/
+@[provision "34_45/1", term "銀行代理業者（法第五十二条の六十の二第一項に規定する銀行等を除く。）が、金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売をいい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行う場合には、第十三条の五第一項、第二項及び第四項の規定を準用する"
+    en "where a bank agent (other than a bank, etc. under Article 52-60-2(1) of the Act) sells financial instruments (excluding acts in items 1 and 2) or acts as agent or intermediary therefor, Article 13-5(1), (2) and (4) apply mutatis mutandis", entity]
+structure «第三十四条の四十五第一項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第二項〜第四項: 銀行代理業者の営業所又は事務所の一の窓口。 -/
-@[provision "34_45/2", entity]
+@[provision "34_45/2", term "窓口" en "window", entity]
 structure «第三十四条の四十五の窓口» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の四十五の判断に必要な、銀行代理業者の金融商品の販売等、営業所又は事務所の窓口、掲示と措置、
 ウェブサイトへの掲載に関する事実（人ごと、営業所ごと、窓口ごと）。取扱い・信託契約の締結等の事実は第十三条の五、
 銀行代理業者であるか等は第三十四条の四十、銀行等であるかは法第五十二条の六十の二の事実による。 -/
-@[provision "34_45/1", situation]
+@[provision "34_45", situation]
 structure «第三十四条の四十五の事実» extends «第十三条の五の事実», «第三十四条の四十の事実»,
     «第五十二条の六十の二の銀行等の事実» where
   /-- 第一項: その者が金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する
@@ -98,10 +104,17 @@ structure «第三十四条の四十五の事実» extends «第十三条の五�
   /-- 第五項: 掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供しているか。 -/
   «第三十四条の四十五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している» : Ref «民法».«人» → Bool
 attribute [provision "34_45/2", term "銀行代理行為を行う" en "handles bank agency acts"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口で銀行代理行為を行う»
-attribute [provision "34_45/5", term "掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供している" paraphrase "掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供し" en "makes the posted content available for public inspection by posting it on its own website"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している»
+attribute [provision "34_45/1", term "金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売をいい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行" en "sells financial instruments or acts as agent or intermediary therefor"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_金融商品の販売又はその代理若しくは媒介を行つている»
+attribute [provision "34_45/2", term "営業所又は事務所の窓口" en "windows of the business office or office"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_営業所又は事務所の窓口»
+attribute [provision "34_45/2", term "顧客の目につきやすいように掲示" en "has posted in a manner easily visible to customers"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_銀行代理行為を行う旨を顧客の目につきやすいように掲示している»
+attribute [provision "34_45/1", applies "13_5/1", term "次に掲げる商品を取り扱う" en "handles the following products (at the window)"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口における商品の取扱い»
+attribute [provision "34_45/1", applies "13_5/4", term "信託契約の締結又はその代理若しくは媒介" en "conclusion of trust contracts or agency or intermediation therefor (at the window)"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口において行う信託契約の締結等»
+attribute [provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示" en "has appropriately posted, at a place easily visible to customers, that no contract for compensation of principal has been made"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_元本の補塡の契約をしていないことを窓口において適切に掲示している»
+attribute [provision "34_45/4", term "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じ" en "has taken measures to prevent mistaking windows that do not handle bank agency acts for windows that do"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_行わない窓口を行う窓口と誤認させないための措置を講じている»
+attribute [provision "34_45/5", term "これらの規定による掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供し" en "makes the posted content available for public inspection by posting it on its own website"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している»
 
 /-- その者が銀行代理業者（法第二条第十五項）である。 -/
-@[provision "34_45/1"]
+@[provision "34_45/1", term "銀行代理業者" en "bank agent"]
 def «第三十四条の四十五_銀行代理業者である» (w : «第三十四条の四十五の事実») (p : Ref «民法».«人») : Prop :=
   «第三十四条の四十_銀行代理業者である» w.«to第三十四条の四十の事実» p
 
@@ -110,7 +123,7 @@ instance (w : «第三十四条の四十五の事実») (p : Ref «民法».«�
   unfold «第三十四条の四十五_銀行代理業者である»; infer_instance
 
 /-- 窓口が、その銀行代理業者の営業所又は事務所の窓口である。 -/
-@[provision "34_45/2"]
+@[provision "34_45/2", term "営業所又は事務所の窓口" en "window of the bank agent's business office or office"]
 def «第三十四条の四十五_銀行代理業者の窓口» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Prop :=
   ∃ o ∈ w.«置く営業所» «銀行代理業者», «窓口» ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o
@@ -125,7 +138,7 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 /-- 第一項: 金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売を
 いい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行う（同法は未符号化であり、その者の事実を
 読む。）。 -/
-@[provision "34_45/1", term "金融商品の販売（第三十四条の四十五）" en "sale of financial instruments (Article 34-45)"
+@[provision "34_45/1", term "金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売をいい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行" en "sells financial instruments (excluding acts in items 1 and 2) or acts as agent or intermediary therefor"
     status "external"]
 def «第三十四条の四十五_金融商品の販売又はその代理若しくは媒介を行う» (w : «第三十四条の四十五の事実»)
     («者» : Ref «民法».«人») : Prop :=
@@ -137,7 +150,8 @@ instance (w : «第三十四条の四十五の事実») (p : Ref «民法».«�
 
 /-- 第一項: 銀行代理業者（法第五十二条の六十の二第一項に規定する銀行等を除く。）が、金融商品の販売又はその代理若しくは
 媒介を行う場合（第十三条の五第一項、第二項及び第四項の規定を準用する場合）。 -/
-@[provision "34_45/1"]
+@[provision "34_45/1", term "銀行代理業者（法第五十二条の六十の二第一項に規定する銀行等を除く。）が、金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売をいい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行う場合"
+    en "where a bank agent (other than a bank, etc.) sells financial instruments or acts as agent or intermediary therefor"]
 def «第三十四条の四十五第一項_準用する場合» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の四十五_銀行代理業者である» w «銀行代理業者» ∧
@@ -150,24 +164,25 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 
 /-! ## 第三項 銀行代理行為を行わない窓口 -/
 
-/-- 第三項: 第一項の規定は、銀行代理行為を行わない窓口については、適用しない（銀行代理行為を行う窓口に限つて適用
-する。）。 -/
-@[provision "34_45/3"]
-def «第三十四条の四十五第三項_第一項を適用する窓口» (w : «第三十四条の四十五の事実»)
+/-- 第三項: 第一項の規定は、銀行代理行為を行わない窓口については、適用しない。 -/
+@[provision "34_45/3", term "第一項の規定は、銀行代理行為を行わない窓口については、適用しない"
+    en "paragraph 1 does not apply to windows that do not handle bank agency acts"]
+def «第三十四条の四十五第三項_第一項を適用しない窓口» (w : «第三十四条の四十五の事実»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Prop :=
-  w.«第三十四条の四十五_窓口で銀行代理行為を行う» «窓口» = true
+  w.«第三十四条の四十五_窓口で銀行代理行為を行う» «窓口» = false
 
 instance (w : «第三十四条の四十五の事実») (k : Ref «第三十四条の四十五の窓口») :
-    Decidable («第三十四条の四十五第三項_第一項を適用する窓口» w k) := by
-  unfold «第三十四条の四十五第三項_第一項を適用する窓口»; infer_instance
+    Decidable («第三十四条の四十五第三項_第一項を適用しない窓口» w k) := by
+  unfold «第三十四条の四十五第三項_第一項を適用しない窓口»; infer_instance
 
-/-- 第一項・第三項: その銀行代理業者の窓口について、第一項により準用する規定を適用する。 -/
-@[provision "34_45/3"]
+/-- 第一項・第三項: その銀行代理業者の窓口について、第一項により準用する規定を適用する（第三項の窓口を除く。）。 -/
+@[provision "34_45/1", term "第十三条の五第一項、第二項及び第四項の規定を準用する"
+    en "Article 13-5(1), (2) and (4) apply mutatis mutandis (at the window)"]
 def «第三十四条の四十五_窓口に準用規定を適用する» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Prop :=
   «第三十四条の四十五第一項_準用する場合» w «銀行代理業者» ∧
     «第三十四条の四十五_銀行代理業者の窓口» w «銀行代理業者» «窓口» ∧
-    «第三十四条の四十五第三項_第一項を適用する窓口» w «窓口»
+    ¬ «第三十四条の四十五第三項_第一項を適用しない窓口» w «窓口»
 
 instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«人») (k : Ref «第三十四条の四十五の窓口») :
     Decidable («第三十四条の四十五_窓口に準用規定を適用する» w a k) := by
@@ -180,7 +195,8 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 誤認を防止するための説明を行わなければならない（一の窓口における一の取扱いについて、その顧客に対して負う継続的な
 義務）。 -/
 @[provision "34_45/1", applies "13_5/1",
-  term "預金等との誤認を防止するための説明" context "銀行代理業者" en "duty to explain to prevent confusion with deposits (bank agent)"]
+  term "銀行は、次に掲げる商品を取り扱う場合には、業務の方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえ、顧客に対し、書面の交付その他の適切な方法により、預金等との誤認を防止するための説明を行わなければならない"
+    en "a bank (here the bank agent) handling the following products must explain, by delivering documents or other appropriate means, so as to prevent confusion with deposits"]
 def «第三十四条の四十五_第十三条の五第一項の説明義務» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») («窓口» : Ref «第三十四条の四十五の窓口»)
     (t : Ref «第十三条の五_商品の取扱い») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -193,7 +209,8 @@ def «第三十四条の四十五_第十三条の五第一項の説明義務» (
 
 /-- 第一項（第十三条の五第二項括弧書の準用）: 当該銀行代理業者が発行する社債（法第十条第三項第一号に掲げる短期社債を
 除く。）である商品。「当該銀行が発行する社債」を、準用により当該銀行代理業者が発行する社債と読む。 -/
-@[provision "34_45/1", applies "13_5/2"]
+@[provision "34_45/1", applies "13_5/2", term "当該銀行が発行する社債（法第十条第三項第一号に掲げる短期社債を除く。）"
+    en "bonds issued by the bank (here the bank agent) (excluding short-term bonds)"]
 def «第三十四条の四十五_当該銀行代理業者が発行する社債（短期社債を除く。）» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») (p : «第十三条の五_商品») : Prop :=
   match p with
@@ -206,22 +223,23 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
   unfold «第三十四条の四十五_当該銀行代理業者が発行する社債（短期社債を除く。）»; split <;> infer_instance
 
 /-- 第一項（第十三条の五第二項の準用）: 商品について説明する事項（同項第一号〜第四号。当該銀行代理業者が発行する社債
-（短期社債を除く。）にあつては、第三号及び第四号に掲げるものを除く。第五号は別に判断する。）。 -/
-@[provision "34_45/1", applies "13_5/2"]
+（短期社債を除く。）にあつては、第三号及び第四号に掲げるものを除く。）。 -/
+@[provision "34_45/1", applies "13_5/2", term "次に掲げる事項（当該銀行が発行する社債（法第十条第三項第一号に掲げる短期社債を除く。）にあつては、第三号及び第四号に掲げるものを除く。）"
+    en "the following matters (excluding items 3 and 4 for the issuer's own bonds)"]
 def «第三十四条の四十五_第十三条の五第二項の説明する事項» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») (p : «第十三条の五_商品») : List «第十三条の五_説明事項» :=
   if «第三十四条の四十五_当該銀行代理業者が発行する社債（短期社債を除く。）» w «銀行代理業者» p then
-    [«第十三条の五第二項第一号», «第十三条の五第二項第二号»]
+    [.«預金等ではないこと», .«保険金の支払の対象とはならないこと», .«その他預金等との誤認防止に関し参考となると認められる事項»]
   else «第十三条の五第二項各号の事項»
 
 /-- 第一項（第十三条の五第二項の準用）: 銀行代理業者は、前項に規定する説明を行う場合には、次に掲げる事項（第一号〜
 第五号）を説明するものとする。一の取扱いについて説明すべき事項をすべて説明した。 -/
-@[provision "34_45/1", applies "13_5/2"]
+@[provision "34_45/1", applies "13_5/2", term "銀行は、前項に規定する説明を行う場合には、次に掲げる事項（当該銀行が発行する社債（法第十条第三項第一号に掲げる短期社債を除く。）にあつては、第三号及び第四号に掲げるものを除く。）を説明するものとする"
+    en "a bank (here the bank agent) giving the explanation is to explain the following matters"]
 def «第三十四条の四十五_第十三条の五第二項の事項を説明した» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») (t : Ref «第十三条の五_商品の取扱い») : Prop :=
   (∀ e ∈ «第三十四条の四十五_第十三条の五第二項の説明する事項» w «銀行代理業者» (w.«第十三条の五_取り扱う商品» t),
-    e ∈ w.«第十三条の五_商品について説明した事項» t) ∧
-  «第十三条の五第二項第五号» (w.«第十三条の五_商品についてその他参考となると認められる事項を説明した» t)
+    e ∈ w.«第十三条の五_商品について説明した事項» t)
 
 instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«人») (t : Ref «第十三条の五_商品の取扱い») :
     Decidable («第三十四条の四十五_第十三条の五第二項の事項を説明した» w a t) := by
@@ -229,7 +247,8 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 
 /-- 第一項（第十三条の五第一項・第二項の準用）: すべての営業所又は事務所の窓口におけるすべての取扱いについて、説明
 義務を履行している（適切な方法により説明し、第二項の事項を説明した。）。 -/
-@[provision "34_45/1", applies "13_5/1", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置»]
+@[provision "34_45/1", applies "13_5/1", term "業務の方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえ、顧客に対し、書面の交付その他の適切な方法により、預金等との誤認を防止するための説明を行"
+    en "explains, according to the business method and the customer's knowledge, experience, assets and purpose, by appropriate means so as to prevent confusion with deposits (duty met)", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置»]
 def «第三十四条の四十五_第十三条の五第一項の説明義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行代理業者», ∀ k ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o,
@@ -249,7 +268,8 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 営業所内（窓口）において顧客の目につきやすい場所に適切に掲示しなければならない（窓口ごと。特定の者に対して負う
 ものではない継続的な義務）。 -/
 @[provision "34_45/1", applies "13_5/4",
-  term "元本の補塡の契約をしていないことの掲示" context "銀行代理業者" paraphrase "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" en "duty to post that no principal compensation contract is made (bank agent)"]
+  term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "なければならない"
+    en "a bank (here the bank agent) concluding trust contracts without principal compensation must post that fact appropriately"]
 def «第三十四条の四十五_第十三条の五第四項の掲示義務» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») («窓口» : Ref «第三十四条の四十五の窓口») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -261,7 +281,7 @@ def «第三十四条の四十五_第十三条の五第四項の掲示義務» (
 
 /-- 第一項（第十三条の五第四項前段の準用）: 元本の補塡の契約をしていないことを当該窓口において顧客の目につきやすい
 場所に適切に掲示している（「適切に」は判断を要する。）。 -/
-@[provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを顧客の目につきやすい場所に適切に掲示している" context "銀行代理業者" paraphrase "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" en "has appropriately posted, at a place easily visible to customers, that no contract for compensation of principal has been made (bank agent)" status "open"]
+@[provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示" en "has appropriately posted, at a place easily visible to customers, that no contract for compensation of principal has been made (bank agent)" status "open"]
 def «第三十四条の四十五_元本の補塡の契約をしていないことの適切な掲示» (w : «第三十四条の四十五の事実»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Prop :=
   w.«第三十四条の四十五_元本の補塡の契約をしていないことを窓口において適切に掲示している» «窓口» = true
@@ -272,9 +292,10 @@ instance (w : «第三十四条の四十五の事実») (k : Ref «第三十四�
 
 /-- 第一項（第十三条の五第四項後段の準用）: 元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは
 媒介を行う場合（信託業法施行規則第七十八条各号に掲げる場合を除く。）には、第十三条の五第二項各号に掲げる事項を説明しな
-ければならない（窓口において行う一の信託契約の締結等について、その顧客に対して負う継続的な義務）。 -/
+ければならない（窓口において行う一の信託契約の締結等についての継続的な義務。説明の相手方は本文に名がない。）。 -/
 @[provision "34_45/1", applies "13_5/4",
-  term "元本の補塡の契約をしていない金銭信託に係る説明" context "銀行代理業者" paraphrase "第二項各号に掲げる事項を説明しなければならない" en "duty to explain for money trusts without principal compensation (bank agent)"]
+  term "銀行は" "元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない"
+    en "a bank (here the bank agent) concluding money trust contracts without principal compensation must explain the matters in paragraph 2"]
 def «第三十四条の四十五_第十三条の五第四項の説明義務» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») («窓口» : Ref «第三十四条の四十五の窓口»)
     (c : Ref «第十三条の五_信託契約の締結等») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -283,13 +304,13 @@ def «第三十四条の四十五_第十三条の五第四項の説明義務» (
       «第十三条の五_元本の補塡の契約をしていない信託契約の締結等» w.«to第十三条の五の事実» c ∧
       w.«第十三条の五_金銭信託に係る» c = true ∧
       ¬ «第十三条の五_信託業法施行規則第七十八条各号に掲げる場合» w.«to第十三条の五の事実» c then
-    some { obligor := .person «銀行代理業者», owedTo := .person (w.«第十三条の五_信託契約の締結等の顧客» c),
-           deadline := .continuing }
+    some { obligor := .person «銀行代理業者», owedTo := .none, deadline := .continuing }
   else none
 
 /-- 第一項（第十三条の五第四項の準用）: すべての窓口について、掲示義務と、すべての信託契約の締結等について説明義務
 （第二項各号に掲げる事項）を履行している。 -/
-@[provision "34_45/1", applies "13_5/4", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "第二項各号に掲げる事項を説明し"
+    en "posts and explains as required (duties met)", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十五_第十三条の五第四項の義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行代理業者», ∀ k ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o,
@@ -297,8 +318,7 @@ def «第三十四条の四十五_第十三条の五第四項の義務を履行�
       «第三十四条の四十五_元本の補塡の契約をしていないことの適切な掲示» w k) ∧
     ∀ c ∈ w.«第三十四条の四十五_窓口において行う信託契約の締結等» k,
       ∀ _d ∈ («第三十四条の四十五_第十三条の五第四項の説明義務» w «銀行代理業者» k c).toList,
-        (∀ e ∈ «第十三条の五第二項各号の事項», e ∈ w.«第十三条の五_信託契約について説明した事項» c) ∧
-        «第十三条の五第二項第五号» (w.«第十三条の五_信託契約についてその他参考となると認められる事項を説明した» c)
+        ∀ e ∈ «第十三条の五第二項各号の事項», e ∈ w.«第十三条の五_信託契約について説明した事項» c
 
 instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«人») :
     Decidable («第三十四条の四十五_第十三条の五第四項の義務を履行している» w a) := by
@@ -307,7 +327,7 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 /-! ## 第二項 銀行代理行為を行う旨の掲示 -/
 
 /-- 第二項: 窓口に、銀行代理行為を行う旨を顧客の目につきやすいように掲示している（目につきやすいかは判断）。 -/
-@[provision "34_45/2", term "銀行代理行為を行う旨を顧客の目につきやすいように掲示している" paraphrase "銀行代理行為を行う旨を顧客の目につきやすいように掲示し" en "has posted, in a manner easily visible to customers, that bank agency acts are conducted there" status "open"]
+@[provision "34_45/2", term "顧客の目につきやすいように掲示" en "has posted, in a manner easily visible to customers, that bank agency acts are conducted there" status "open"]
 def «第三十四条の四十五第二項_銀行代理行為を行う旨を掲示している» (w : «第三十四条の四十五の事実»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Prop :=
   w.«第三十四条の四十五_銀行代理行為を行う旨を顧客の目につきやすいように掲示している» «窓口» = true
@@ -318,7 +338,8 @@ instance (w : «第三十四条の四十五の事実») (k : Ref «第三十四�
 
 /-- 第二項: 銀行代理業者は、銀行代理行為を行う営業所又は事務所の窓口には、銀行代理行為を行う旨を顧客の目につきやすい
 ように掲示しなければならない（一の窓口についての、特定の者に対して負うものではない継続的な義務）。 -/
-@[provision "34_45/2", term "銀行代理行為を行う旨の掲示" paraphrase "銀行代理行為を行う旨を顧客の目につきやすいように掲示しなければならない" en "duty to post at bank agency windows"]
+@[provision "34_45/2", term "銀行代理業者は、銀行代理行為を行う営業所又は事務所の窓口には、銀行代理行為を行う旨を顧客の目につきやすいように掲示しなければならない"
+    en "a bank agent must post, at windows of business offices handling bank agency acts, that it handles them, easily visible to customers"]
 def «第三十四条の四十五第二項の掲示義務» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人»)
     («窓口» : Ref «第三十四条の四十五の窓口») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十五_銀行代理業者である» w «銀行代理業者» ∧
@@ -328,7 +349,7 @@ def «第三十四条の四十五第二項の掲示義務» (w : «第三十四�
   else none
 
 /-- 第二項: すべての営業所又は事務所の銀行代理行為を行う窓口に掲示している。 -/
-@[provision "34_45/2", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_45/2", term "銀行代理行為を行う旨を顧客の目につきやすいように掲示" en "posts that bank agency acts are handled (duty met)", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十五第二項の掲示義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行代理業者», ∀ k ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o,
@@ -343,7 +364,7 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 
 /-- 第四項: 顧客に対し、その営業所又は事務所の銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための
 措置を講じている（措置が足りるかは判断）。 -/
-@[provision "34_45/4", term "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じている" paraphrase "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じ" en "has taken measures to prevent customers from mistaking windows that do not handle bank agency acts for windows that do" status "open"]
+@[provision "34_45/4", term "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じ" en "has taken measures to prevent customers from mistaking windows that do not handle bank agency acts for windows that do" status "open"]
 def «第三十四条の四十五第四項_誤認させないための措置» (w : «第三十四条の四十五の事実») («営業所» : Ref «商法».«営業所») :
     Prop :=
   w.«第三十四条の四十五_行わない窓口を行う窓口と誤認させないための措置を講じている» «営業所» = true
@@ -355,7 +376,8 @@ instance (w : «第三十四条の四十五の事実») (o : Ref «商法».«�
 /-- 第四項: 銀行代理業者は、顧客に対し、その営業所又は事務所の銀行代理行為を行わない窓口を銀行代理行為を行う窓口と
 誤認させないための措置を講じなければならない（銀行代理行為を行わない窓口がある営業所又は事務所についての、特定の者に
 対して負うものではない継続的な義務）。 -/
-@[provision "34_45/4", term "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置" en "duty to prevent confusion of non-agency windows"]
+@[provision "34_45/4", term "銀行代理業者は、顧客に対し、その営業所又は事務所の銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じなければならない"
+    en "a bank agent must take measures so that customers do not mistake its windows not handling bank agency acts for windows that do"]
 def «第三十四条の四十五第四項の措置義務» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十五_銀行代理業者である» w «銀行代理業者» ∧ «営業所» ∈ w.«置く営業所» «銀行代理業者» ∧
@@ -365,7 +387,8 @@ def «第三十四条の四十五第四項の措置義務» (w : «第三十四�
   else none
 
 /-- 第四項: すべての営業所又は事務所について措置義務を履行している。 -/
-@[provision "34_45/4", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_45/4", term "その営業所又は事務所の銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じ"
+    en "has taken the measures at its business offices (duty met)", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十五第四項の措置義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行代理業者», ∀ _d ∈ («第三十四条の四十五第四項の措置義務» w «銀行代理業者» o).toList,
@@ -379,7 +402,8 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 
 /-- 第五項: 第一項において準用する第十三条の五第四項又は第二項の場合（その銀行代理業者のいずれかの窓口について準用
 する第十三条の五第四項の掲示義務又は本条第二項の掲示義務が生じている場合）。 -/
-@[provision "34_45/5"]
+@[provision "34_45/5", term "第一項において準用する第十三条の五第四項又は第二項の場合"
+    en "the cases of Article 13-5(4) as applied under paragraph 1 or of paragraph 2"]
 def «第三十四条の四十五第五項_掲示の場合» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«置く営業所» «銀行代理業者», ∃ k ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o,
     («第三十四条の四十五_第十三条の五第四項の掲示義務» w «銀行代理業者» k).isSome ∨
@@ -392,7 +416,8 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 /-- 第五項: 前項の場合において、銀行代理業者は、これらの規定による掲示の内容を当該銀行代理業者のウェブサイトに掲載する
 方法により公衆の閲覧に供しなければならない。ただし、第三十四条の四十第三項各号に掲げる場合は、この限りでない（特定の
 者に対して負うものではない継続的な義務）。 -/
-@[provision "34_45/5", term "掲示の内容のウェブサイトへの掲載" paraphrase "掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供しなければならない" en "duty to publish posted content on the bank agent's website"]
+@[provision "34_45/5", term "第一項において準用する第十三条の五第四項又は第二項の場合において、銀行代理業者は、これらの規定による掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供しなければならない。ただし、第三十四条の四十第三項各号に掲げる場合は、この限りでない"
+    en "in those cases a bank agent must make the posted content available for public inspection on its website, except in the cases in Article 34-40(3)"]
 def «第三十四条の四十五第五項の公衆の閲覧義務» (w : «第三十四条の四十五の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十五_銀行代理業者である» w «銀行代理業者» ∧ «第三十四条の四十五第五項_掲示の場合» w «銀行代理業者» ∧
@@ -401,7 +426,8 @@ def «第三十四条の四十五第五項の公衆の閲覧義務» (w : «第�
   else none
 
 /-- 第五項: 義務が生じていれば、掲示の内容をウェブサイトに掲載して公衆の閲覧に供している。 -/
-@[provision "34_45/5", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_45/5", term "これらの規定による掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供し"
+    en "makes the posted content available on its website (duty met)", defines part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十五第五項の公衆の閲覧義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の四十五第五項の公衆の閲覧義務» w «銀行代理業者»).toList,

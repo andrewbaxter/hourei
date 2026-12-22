@@ -41,16 +41,14 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一号: 「承諾日」とは、法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十項の規定により
 承諾をする日をいう（第三号において同じ。）。申出について承諾をしていなければ none。 -/
-@[provision "34_2_12_2/1/1", term "承諾日" context "特定投資家以外の顧客への復帰申出・外国銀行代理銀行"
-    en "date of acceptance (request to return to non-professional treatment, foreign bank agency bank)"]
+@[provision "34_2_12_2/1/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十項の規定により承諾をする日（第三号において「承諾日」という" en "the date of consent under Article 34-3, paragraph 10 of the Financial Instruments and Exchange Act as applied under Article 52-2-5 of the Act (referred to as the \"consent date\" in item 3)"]
 def «第三十四条の二の十二の二の承諾日» (w : «第十四条の十一の十二の二の書面の記載の事実»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Option Date :=
   «第十四条の十一の十二の二の承諾日» w «申出»
 
 /-- 第一号: 承諾日を記載した（承諾をする日があり、書面に承諾日として記載した日がその日である。第十四条の十一の
 十二の二第一号と同じ。）。 -/
-@[provision "34_2_12_2/1/1", term "承諾日として記載した日"
-    paraphrase "承諾をする日（第三号において「承諾日」という。）" en "date stated as the consent date"]
+@[provision "34_2_12_2/1/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十項の規定により承諾をする日" en "the date of consent under Article 34-3, paragraph 10 of the Financial Instruments and Exchange Act as applied under Article 52-2-5 of the Act (stated in the document)"]
 def «第三十四条の二の十二の二第一号の事項を記載した» (w : «第十四条の十一の十二の二の書面の記載の事実»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   «第十四条の十一の十二の二第一号の事項を記載した» w «申出»
@@ -62,9 +60,7 @@ instance (w : «第十四条の十一の十二の二の書面の記載の事実�
 /-! ## 第二号・第三号 -/
 
 /-- 第二号: 対象契約が特定預金等契約である旨を記載した（第十四条の十一の十二の二第二号と同じ。）。 -/
-@[provision "34_2_12_2/1/2", term "対象契約が特定預金等契約である旨を記載した"
-    paraphrase "対象契約が特定預金等契約である旨"
-    en "has stated that the covered contract is a specified deposit contract"]
+@[provision "34_2_12_2/1/2", term "対象契約が特定預金等契約である旨" en "that the target contract is a specified deposit contract (stated in the document)"]
 def «第三十四条の二の十二の二第二号の事項を記載した» (w : «第十四条の十一の十二の二の書面の記載の事実»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   «第十四条の十一の十二の二第二号の事項を記載した» w «申出»
@@ -76,9 +72,7 @@ instance (w : «第十四条の十一の十二の二の書面の記載の事実�
 /-- 第三号: 承諾日以後に対象契約の締結の勧誘又は締結をする場合において、法第五十二条の二の五において準用する
 金融商品取引法第三十四条の三第九項の規定による申出をした法人を再び特定投資家以外の顧客として取り扱う旨を記載した
 （第十四条の十一の十二の二第三号と同じ。）。 -/
-@[provision "34_2_12_2/1/3", term "申出をした法人を再び特定投資家以外の顧客として取り扱う旨を記載した"
-    paraphrase "申出をした法人を再び特定投資家以外の顧客として取り扱う旨"
-    en "has stated that the corporation that made the request will again be treated as a customer other than a professional investor"]
+@[provision "34_2_12_2/1/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、法第五十二条の二の五において準用する金融商品取引法第三十四条の三第九項の規定による申出をした法人を再び特定投資家以外の顧客として取り扱う旨" en "that, when soliciting or concluding a target contract on or after the consent date, the foreign bank agency bank will again treat the corporation that made the request under Article 34-3, paragraph 9 of that Act as a customer other than a professional investor (stated in the document)"]
 def «第三十四条の二の十二の二第三号の事項を記載した» (w : «第十四条の十一の十二の二の書面の記載の事実»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   «第十四条の十一の十二の二第三号の事項を記載した» w «申出»
@@ -91,7 +85,7 @@ instance (w : «第十四条の十一の十二の二の書面の記載の事実�
 
 /-- 第一項: 法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十一項に規定する内閣府令で定める
 事項は、次に掲げる事項とする。申出について交付する書面に第一号から第三号までの事項をすべて記載した。 -/
-@[provision "34_2_12_2/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十一項に規定する内閣府令で定める事項" en "matters to be stated in the document delivered to a corporation requesting to return to non-professional treatment (foreign bank agency bank)", defines «銀行法».«第十三条の四_第三十四条の三第十一項の事項を記載した»]
+@[provision "34_2_12_2/1", term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 34-3, paragraph 11 of the Financial Instruments and Exchange Act as applied under Article 52-2-5 of the Act are the following", defines «銀行法».«第十三条の四_第三十四条の三第十一項の事項を記載した»]
 def «第三十四条の二の十二の二の内閣府令で定める事項をすべて記載した»
     (w : «第十四条の十一の十二の二の書面の記載の事実»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=

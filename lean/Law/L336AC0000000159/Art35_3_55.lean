@@ -54,13 +54,14 @@ namespace «第三十五条の三の五十五»
 /-! ## 実体・事実 -/
 
 /-- 第一項: 経済産業大臣がする一の特定信用情報提供等業務移転命令。 -/
-@[provision "35_3_55/1", entity]
+@[provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に行わせることを命ずる"
+    en "order to have another designated credit information agency carry out all or part of the specified credit information provision business", entity]
 structure «第三十五条の三の五十五の移転命令» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の三の五十五の判断に必要な、指定信用情報機関と移転命令に関する事実（前条の状況と第三十五条の三の
 五十三の休廃止の状況を拡張する。）。 -/
-@[provision "35_3_55/1", situation]
+@[provision "35_3_55", situation]
 structure «第三十五条の三の五十五の事実» extends «第三十五条の三の五十四».«第三十五条の三の五十四の事実»,
     «第三十五条の三の五十三の休廃止の事実» where
   /-- 第一項: その命令を受けた指定信用情報機関。 -/
@@ -85,30 +86,32 @@ structure «第三十五条の三の五十五の事実» extends «第三十五�
     Ref «民法».«人» → Bool
   /-- 第一項第四号: その者が天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつたか。 -/
   «第三十五条の三の五十五_天災その他の事由により業務を実施することが困難となつた» : Ref «民法».«人» → Bool
-attribute [provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部" context "特定信用情報提供等業務移転命令" en "scope (all or part) of the specified credit information provision business to be transferred"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_範囲»
-attribute [provision "35_3_55/1/1", term "前条第一項の規定による指定の取消し又は業務の停止の命令" paraphrase "前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずる" en "disposition under paragraph 1 of the preceding Article (revocation of designation or order to suspend business)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_同時にする前条第一項の処分»
+attribute [provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部" en "scope (all or part) of the specified credit information provision business to be transferred"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_範囲»
+attribute [provision "35_3_55/1/1", term "前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずる" en "revokes the designation under Article 35-3-36(1), or orders suspension of all or part of the business, under paragraph (1) of the preceding Article (the disposition made at the same time)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_同時にする前条第一項の処分»
+attribute [provision "35_3_55/1", term "当該指定信用情報機関に対し" en "to the designated credit information agency concerned (the addressee of the order)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_命令を受けた者»
+attribute [provision "35_3_55/1", term "他の指定信用情報機関" en "another designated credit information agency (to carry out the business)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_業務を行わせる指定信用情報機関»
+attribute [provision "35_3_55/1/2", term "第三十五条の三の五十三第一項の認可" en "authorization under Article 35-3-53(1) (given at the same time)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_同時にする第三十五条の三の五十三第一項の認可»
+attribute [provision "35_3_55/1/3", term "弁済期にある債務の弁済が特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産手続開始の原因となる事実が生ずるおそれがある" en "there is a risk that repayment of debts due would seriously hinder continuation of the business, or that facts constituting grounds for commencing bankruptcy proceedings would arise" status "open"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_債務の弁済が業務の継続に著しい支障を来す事態又は破産手続開始の原因となる事実が生ずるおそれがある»
 attribute [provision "35_3_55/1/4", term "天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつた" en "has become unable to carry out all or part of the specified credit information provision business due to a natural disaster or other cause"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_天災その他の事由により業務を実施することが困難となつた»
-attribute [provision "35_3_55/2", term "命令をした日" paraphrase "前項の規定による命令をしたとき" en "date of the order"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_命令をした日»
-attribute [provision "35_3_55/2", term "官報で公示した日" actor "経済産業大臣" paraphrase "その旨を官報で公示しなければならない" en "date of public notice in the Official Gazette"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_官報で公示した日»
+attribute [provision "35_3_55/2", term "前項の規定による命令をした" en "made an order under the preceding paragraph (date)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_命令をした日»
+attribute [provision "35_3_55/2", term "官報で公示し" actor "経済産業大臣" en "gave public notice in the Official Gazette (date)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_官報で公示した日»
 
 /-! ## 権限 -/
 
 /-- 第一項: 特定信用情報提供等業務を他の指定信用情報機関に行わせることを命ずる経済産業大臣の権限。 -/
-@[provision "35_3_55/1", term "移転を命ずる権限" context "特定信用情報提供等業務"
-    paraphrase "他の指定信用情報機関に行わせることを命ずることができる"
-    en "authority to order the transfer of the specified credit information provision business"]
+@[provision "35_3_55/1", term "当該指定信用情報機関に対し、特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に行わせることを命ずることができる"
+    en "may order the designated credit information agency concerned to have another designated credit information agency carry out all or part of the business"]
 def «第三十五条の三の五十五第一項の命令の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十五第一項の命令"
 
 /-- 第二項: 移転命令を官報で公示する経済産業大臣の権限。 -/
-@[provision "35_3_55/2", term "公示する権限" context "特定信用情報提供等業務移転命令"
-    paraphrase "その旨を官報で公示しなければならない"
-    en "authority to give public notice of an order to transfer the business"]
+@[provision "35_3_55/2", term "その旨を官報で公示しなければならない"
+    en "shall give public notice to that effect in the Official Gazette"]
 def «第三十五条の三の五十五第二項の公示の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十五第二項の公示"
 
 /-- 第一項: 命令をする行政機関（第四十八条により、命令の権限を命令を受けた者について行使する行政機関）。 -/
-@[provision "35_3_55/1"]
+@[provision "35_3_55/1", term "経済産業大臣" en "the Minister of Economy, Trade and Industry"]
 def «命令をする行政機関» (w : «第三十五条の三の五十五の事実») («命令» : Ref «第三十五条の三の五十五の移転命令») :
     Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の三の五十五第一項の命令の権限»
@@ -117,7 +120,8 @@ def «命令をする行政機関» (w : «第三十五条の三の五十五の�
 /-! ## 第一項各号 -/
 
 /-- 第一号: 前条第一項の処分のうち、指定の取消し又は特定信用情報提供等業務の全部若しくは一部の停止の命令。 -/
-@[provision "35_3_55/1/1"]
+@[provision "35_3_55/1/1", term "第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずる"
+    en "revoke the designation under Article 35-3-36(1), or order suspension of all or part of the business"]
 def «指定の取消し又は業務の停止の命令» (s : «第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容») : Prop :=
   match s with
   | .«指定の取消し» => True
@@ -131,7 +135,8 @@ instance (s : «第三十五条の三の五十四».«第三十五条の三の�
 /-- 第一号: 前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用
 情報提供等業務の全部若しくは一部の停止を命ずるとき（命令と同時にする処分が指定の取消し又は業務の停止の命令であり、
 命令の日に同項によりその処分をその機関にすることができる。）。 -/
-@[provision "35_3_55/1/1"]
+@[provision "35_3_55/1/1", term "前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずるとき"
+    en "when the Minister revokes the designation, or orders suspension of all or part of the business, under paragraph (1) of the preceding Article"]
 def «第一号» (w : «第三十五条の三の五十五の事実») («指定を受けた時点» : «第三十五条の三の三十六の事実»)
     («指定信用情報機関» : Ref «民法».«人») («命令» : Ref «第三十五条の三の五十五の移転命令») : Prop :=
   ∃ s ∈ (w.«第三十五条の三の五十五_同時にする前条第一項の処分» «命令»).toList,
@@ -145,7 +150,7 @@ instance (w : «第三十五条の三の五十五の事実») (w0 : «第三十�
 
 /-- 第二号: 第三十五条の三の五十三第一項の認可をするとき（命令と同時に、その機関がする同項の認可を要する休止又は
 廃止について認可をする。）。 -/
-@[provision "35_3_55/1/2"]
+@[provision "35_3_55/1/2", term "第三十五条の三の五十三第一項の認可をするとき" en "when the Minister gives the authorization under Article 35-3-53(1)"]
 def «第二号» (w : «第三十五条の三の五十五の事実») («指定信用情報機関» : Ref «民法».«人»)
     («命令» : Ref «第三十五条の三の五十五の移転命令») : Prop :=
   ∃ x ∈ (w.«第三十五条の三の五十五_同時にする第三十五条の三の五十三第一項の認可» «命令»).toList,
@@ -158,7 +163,7 @@ instance (w : «第三十五条の三の五十五の事実») (p : Ref «民法�
 
 /-- 第三号: 弁済期にある債務の弁済が特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産
 手続開始の原因となる事実が生ずるおそれがあると認められるとき（判断を要する事項）。 -/
-@[provision "35_3_55/1/3", term "特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産手続開始の原因となる事実が生ずるおそれがある" en "is at risk of a situation in which repayment of debts due would seriously hinder the continuation of the business, or of facts constituting grounds for commencing bankruptcy proceedings" status "open"]
+@[provision "35_3_55/1/3", term "弁済期にある債務の弁済が特定信用情報提供等業務の継続に著しい支障を来すこととなる事態又は破産手続開始の原因となる事実が生ずるおそれがあると認められるとき" en "when it is found that there is a risk that repayment of debts due would seriously hinder continuation of the business, or that facts constituting grounds for commencing bankruptcy proceedings would arise" status "open"]
 def «第三号» (w : «第三十五条の三の五十五の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の五十五_債務の弁済が業務の継続に著しい支障を来す事態又は破産手続開始の原因となる事実が生ずるおそれがある»
     «指定信用情報機関» = true
@@ -168,7 +173,7 @@ instance (w : «第三十五条の三の五十五の事実») (p : Ref «民法�
 
 /-- 第四号: 指定信用情報機関が天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが
 困難となつたとき。 -/
-@[provision "35_3_55/1/4"]
+@[provision "35_3_55/1/4", term "指定信用情報機関が天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつたとき" en "when the designated credit information agency has become unable to carry out all or part of the business due to a natural disaster or other cause"]
 def «第四号» (w : «第三十五条の三の五十五の事実») («指定信用情報機関» : Ref «民法».«人») : Prop :=
   w.«第三十五条の三の五十五_天災その他の事由により業務を実施することが困難となつた» «指定信用情報機関» = true
 
@@ -176,7 +181,7 @@ instance (w : «第三十五条の三の五十五の事実») (p : Ref «民法�
   unfold «第四号»; infer_instance
 
 /-- 第一項: 指定信用情報機関が次の各号のいずれかに該当する（基準日は命令の日）。 -/
-@[provision "35_3_55/1"]
+@[provision "35_3_55/1", term "指定信用情報機関が次の各号のいずれかに該当する" en "the designated credit information agency falls under any of the following items"]
 def «各号のいずれかに該当する» (w : «第三十五条の三の五十五の事実») («指定を受けた時点» : «第三十五条の三の三十六の事実»)
     («指定信用情報機関» : Ref «民法».«人») («命令» : Ref «第三十五条の三の五十五の移転命令») : Prop :=
   «割賦販売法».«指定信用情報機関» (w.«第三十五条の三の五十五_命令をした日» «命令») w.«to指定信用情報機関の事実»
@@ -190,7 +195,7 @@ instance (w : «第三十五条の三の五十五の事実») (w0 : «第三十�
 
 /-- 第一項: 業務を行わせる者が他の指定信用情報機関である（命令の日に指定信用情報機関であり、命令を受けた機関と別の
 者である。）。 -/
-@[provision "35_3_55/1"]
+@[provision "35_3_55/1", term "他の指定信用情報機関に行わせる" en "have another designated credit information agency carry it out"]
 def «他の指定信用情報機関に行わせる» (w : «第三十五条の三の五十五の事実») («指定信用情報機関» : Ref «民法».«人»)
     («命令» : Ref «第三十五条の三の五十五の移転命令») : Prop :=
   w.«第三十五条の三の五十五_業務を行わせる指定信用情報機関» «命令» ≠ «指定信用情報機関» ∧
@@ -204,7 +209,7 @@ instance (w : «第三十五条の三の五十五の事実») (p : Ref «民法�
 /-- 第一項: 経済産業大臣は、指定信用情報機関が次の各号のいずれかに該当するときは、当該指定信用情報機関に
 対し、特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に行わせることを命ずることができる。
 この命令について（その相手方が各号に該当し、行わせる相手が他の指定信用情報機関である。）。基準日は命令の日。 -/
-@[provision "35_3_55/1", term "特定信用情報提供等業務移転命令" paraphrase "他の指定信用情報機関に行わせることを命ずることができる" en "order to transfer the specified credit information provision business"]
+@[provision "35_3_55/1", term "経済産業大臣は、指定信用情報機関が次の各号のいずれかに該当するときは、当該指定信用情報機関に対し、特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に行わせることを命ずることができる" en "the Minister may, when a designated credit information agency falls under any of the following items, order it to have another designated credit information agency carry out all or part of the business"]
 def «移転命令をすることができる» (w : «第三十五条の三の五十五の事実»)
     («指定を受けた時点» : «第三十五条の三の三十六の事実») («指定信用情報機関» : Ref «民法».«人»)
     («命令» : Ref «第三十五条の三の五十五の移転命令») : Prop :=
@@ -221,7 +226,7 @@ instance (w : «第三十五条の三の五十五の事実») (w0 : «第三十�
 /-- 第二項: 経済産業大臣は、前項の規定による命令をしたときは、その旨を官報で公示しなければならない。
 命令の日又はその前日に指定信用情報機関であつた者に対して命令をしたときに生ずる。公示の権限を第四十八条により
 行使する行政機関が負い、特定の者に対して負うものではない。期限の定めはない。 -/
-@[provision "35_3_55/2", term "特定信用情報提供等業務移転命令の公示" paraphrase "その旨を官報で公示しなければならない" en "public notice of an order to transfer the specified credit information provision business"]
+@[provision "35_3_55/2", term "経済産業大臣は、前項の規定による命令をしたときは、その旨を官報で公示しなければならない" en "the Minister, having made an order under the preceding paragraph, shall give public notice to that effect in the Official Gazette"]
 def «公示義務» (w : «第三十五条の三の五十五の事実») («命令» : Ref «第三十五条の三の五十五の移転命令») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定信用情報機関» ((w.«第三十五条の三の五十五_命令をした日» «命令»).subDays 1)

@@ -12,7 +12,7 @@ import Law.L357M50000040010.Art14_11_26
 
 * 一の代理又は媒介は法第五十二条の四十五の二の実体 `«銀行法».«第五十二条の四十五の二の代理又は媒介»` であり、規定は
   状況と代理又は媒介を受け取る。代理又は媒介に係る契約は法第十三条の四の実体 `«第十三条の四の契約»` で、当該銀行
-  代理業者の所属銀行は、その契約の当事者たる銀行（`«第五十二条の四十五の二_契約の当事者となる銀行»`）が代理又は媒介を
+  代理業者の所属銀行は、その契約の当事者たる銀行（第十三条の四の `«取引の当事者たる銀行»`）が代理又は媒介を
   する者の所属銀行（法第二条第十六項 `«所属銀行»`）であることで判断する。
 * 本条の各号は、銀行について同じ事項を定める第十四条の十一の二十六と、「当該銀行」を「当該銀行代理業者の所属銀行」と
   するほかは同じ文言である（同条第十七号の括弧書も「第三十四条の五十三の十二第十七号…において同じ」とする。）。
@@ -47,34 +47,11 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 @[provision "34_53_12/1", situation]
 structure «第三十四条の五十三の十二の事実» extends «第十四条の十一の二十六の事実», «第五十二条の四十五の二の事実»
 
-/-- 当該銀行代理業者の所属銀行の取引: 代理又は媒介をする者が銀行代理業者であり、契約の当事者となる銀行がその所属銀行
-である、銀行代理業に係る特定預金等契約の締結の代理又は媒介である（法第五十二条の四十五の二の準用の対象となる。）。 -/
-@[provision "34_53_12/1"]
-def «第三十四条の五十三の十二_当該銀行代理業者の所属銀行の取引» (w : «第三十四条の五十三の十二の事実»)
-    (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
-  «第五十二条の四十五の二の準用の対象となる代理又は媒介» w.«to第五十二条の四十五の二の事実» a
-
-instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
-    Decidable («第三十四条の五十三の十二_当該銀行代理業者の所属銀行の取引» w a) := by
-  unfold «第三十四条の五十三の十二_当該銀行代理業者の所属銀行の取引»; infer_instance
-
-/-- 当該銀行代理業者の所属銀行である: 代理又は媒介に係る契約の当事者となる銀行が、代理又は媒介をする者の所属銀行
-である（法第二条第十六項）。 -/
-@[provision "34_53_12/1"]
-def «第三十四条の五十三の十二_当該銀行代理業者の所属銀行である» (w : «第三十四条の五十三の十二の事実»)
-    (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
-  «所属銀行» w.«to銀行代理業の事実» («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実» a)
-    («第五十二条の四十五の二_契約の当事者となる銀行» w.«to第五十二条の四十五の二の事実» a)
-
-instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
-    Decidable («第三十四条の五十三の十二_当該銀行代理業者の所属銀行である» w a) := by
-  unfold «第三十四条の五十三の十二_当該銀行代理業者の所属銀行である»; infer_instance
-
 /-! ## 第一号〜第十号 -/
 
 /-- 第一号: 当該契約締結前交付書面に記載すべき事項として提供される情報を十分に確認すべき旨を提供した。 -/
-@[provision "34_53_12/1/1", term "提供される情報を十分に確認すべき旨を提供した" paraphrase "提供される情報を十分に確認すべき旨"
-    en "has provided a statement that the information provided should be checked thoroughly"]
+@[provision "34_53_12/1/1", term "当該契約締結前交付書面に記載すべき事項として提供される情報を十分に確認すべき旨"
+    en "a statement that the information provided as matters to be stated in the document delivered before conclusion of the contract should be checked thoroughly"]
 def «第三十四条の五十三の十二第一号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第一号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -85,8 +62,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第一号の事項を提供した»; infer_instance
 
 /-- 第二号: 商品の名称（通称を含む。）を提供した。 -/
-@[provision "34_53_12/1/2", term "商品の名称を提供した" paraphrase "商品の名称（通称を含む。）"
-    en "has provided the name of the product"]
+@[provision "34_53_12/1/2", term "商品の名称（通称を含む。）"
+    en "the name of the product (including its common name)"]
 def «第三十四条の五十三の十二第二号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第二号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -97,9 +74,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第二号の事項を提供した»; infer_instance
 
 /-- 第三号: 預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別を提供した。 -/
-@[provision "34_53_12/1/3", term "保険金の支払の対象であるかどうかの別を提供した"
-    paraphrase "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別"
-    en "has provided whether the deposit is covered by deposit insurance payments"]
+@[provision "34_53_12/1/3", term "預金保険法第五十三条に規定する保険金の支払の対象であるかどうかの別"
+    en "whether the deposit is subject to insurance payments under Article 53 of the Deposit Insurance Act"]
 def «第三十四条の五十三の十二第三号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第三号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -110,8 +86,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第三号の事項を提供した»; infer_instance
 
 /-- 第四号: 受入れの対象となる者の範囲を提供した。 -/
-@[provision "34_53_12/1/4", term "受入れの対象となる者の範囲を提供した" paraphrase "受入れの対象となる者の範囲"
-    en "has provided the range of persons eligible to make the deposit"]
+@[provision "34_53_12/1/4", term "受入れの対象となる者の範囲"
+    en "the range of persons eligible to make the deposit"]
 def «第三十四条の五十三の十二第四号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第四号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -122,8 +98,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第四号の事項を提供した»; infer_instance
 
 /-- 第五号: 預入期間（自動継続扱いの有無を含む。）を提供した。 -/
-@[provision "34_53_12/1/5", term "預入期間を提供した" paraphrase "預入期間（自動継続扱いの有無を含む。）"
-    en "has provided the deposit period"]
+@[provision "34_53_12/1/5", term "預入期間（自動継続扱いの有無を含む。）"
+    en "the deposit period (including whether it is automatically renewed)"]
 def «第三十四条の五十三の十二第五号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第五号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -134,8 +110,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第五号の事項を提供した»; infer_instance
 
 /-- 第六号: 最低預入金額、預入単位その他の預入れに関する事項を提供した。 -/
-@[provision "34_53_12/1/6", term "預入れに関する事項を提供した"
-    paraphrase "最低預入金額、預入単位その他の預入れに関する事項" en "has provided the matters concerning deposits"]
+@[provision "34_53_12/1/6", term "最低預入金額、預入単位その他の預入れに関する事項"
+    en "the minimum deposit amount, the deposit unit and other matters concerning deposits"]
 def «第三十四条の五十三の十二第六号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第六号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -146,8 +122,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第六号の事項を提供した»; infer_instance
 
 /-- 第七号: 払戻しの方法を提供した。 -/
-@[provision "34_53_12/1/7", term "払戻しの方法を提供した" paraphrase "払戻しの方法"
-    en "has provided the method of withdrawal"]
+@[provision "34_53_12/1/7", term "払戻しの方法"
+    en "the method of withdrawal"]
 def «第三十四条の五十三の十二第七号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第七号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -158,8 +134,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第七号の事項を提供した»; infer_instance
 
 /-- 第八号: 利息の設定方法、支払方法、計算方法その他の利息に関する事項を提供した。 -/
-@[provision "34_53_12/1/8", term "利息に関する事項を提供した"
-    paraphrase "利息の設定方法、支払方法、計算方法その他の利息に関する事項" en "has provided the matters concerning interest"]
+@[provision "34_53_12/1/8", term "利息の設定方法、支払方法、計算方法その他の利息に関する事項"
+    en "the method of setting, paying and calculating interest and other matters concerning interest"]
 def «第三十四条の五十三の十二第八号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第八号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -170,9 +146,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第八号の事項を提供した»; infer_instance
 
 /-- 第九号: 付加することのできる特約に関する事項を提供した。 -/
-@[provision "34_53_12/1/9", term "付加することのできる特約に関する事項を提供した"
-    paraphrase "付加することのできる特約に関する事項"
-    en "has provided the matters concerning special provisions that may be added"]
+@[provision "34_53_12/1/9", term "付加することのできる特約に関する事項"
+    en "matters concerning special provisions that may be added"]
 def «第三十四条の五十三の十二第九号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第九号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -183,8 +158,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第九号の事項を提供した»; infer_instance
 
 /-- 第十号: 預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）を提供した。 -/
-@[provision "34_53_12/1/10", term "中途での解約時の取扱いを提供した" paraphrase "預入期間の中途での解約時の取扱い"
-    en "has provided the treatment on cancellation before the end of the deposit period"]
+@[provision "34_53_12/1/10", term "預入期間の中途での解約時の取扱い（利息及び手数料の計算方法を含む。）"
+    en "the treatment on cancellation before the end of the deposit period (including the calculation of interest and fees)"]
 def «第三十四条の五十三の十二第十号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -199,8 +174,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 /-- 第十一号: 顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る
 変動を直接の原因として損失が生ずることとなるおそれがある場合（代理又は媒介に係る契約について、第十四条の十一の
 二十六第十一号と同じ事実による。）。 -/
-@[provision "34_53_12/1/11", term "指標に係る変動を直接の原因として損失が生ずることとなるおそれがある"
-    en "involves a risk of loss directly caused by fluctuations in interest rates, currency prices, market prices or other indicators"]
+@[provision "34_53_12/1/11", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある"
+    en "there is a risk that the customer's conclusion of the contract will incur a loss directly caused by fluctuations in interest rates, currency prices, market prices on a financial instruments market or other indicators"]
 def «第三十四条の五十三の十二第十一号の場合» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十一号の場合» w.«to第十四条の十一の二十六の事実»
@@ -211,7 +186,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第十一号の場合»; infer_instance
 
 /-- 第十一号イ: 当該指標を提供した。 -/
-@[provision "34_53_12/1/11/1", term "当該指標を提供した" paraphrase "当該指標" en "has provided the indicator"]
+@[provision "34_53_12/1/11/1", term "当該指標"
+    en "the indicator"]
 def «第三十四条の五十三の十二第十一号イの事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十一号イの事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -222,9 +198,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第十一号イの事項を提供した»; infer_instance
 
 /-- 第十一号ロ: 当該指標に係る変動により損失が生ずるおそれがある理由を提供した。 -/
-@[provision "34_53_12/1/11/2", term "損失が生ずるおそれがある理由を提供した"
-    paraphrase "当該指標に係る変動により損失が生ずるおそれがある理由"
-    en "has provided the reason why a loss may arise from fluctuations in the indicator"]
+@[provision "34_53_12/1/11/2", term "当該指標に係る変動により損失が生ずるおそれがある理由"
+    en "the reason why a loss may arise from fluctuations in the indicator"]
 def «第三十四条の五十三の十二第十一号ロの事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十一号ロの事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -236,7 +211,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十一号: そのおそれがある場合にあつては、次に掲げる事項（イ 当該指標、ロ 損失が生ずるおそれがある理由）を
 提供した。おそれがなければ提供を要しない。 -/
-@[provision "34_53_12/1/11"]
+@[provision "34_53_12/1/11", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動を直接の原因として損失が生ずることとなるおそれがある場合にあつては、次に掲げる事項"
+    en "where there is a risk of loss directly caused by fluctuations in indicators, the following matters"]
 def «第三十四条の五十三の十二第十一号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第十一号の場合» w a →
@@ -249,11 +225,12 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十二号: 当該銀行代理業者の所属銀行が預入期間を延長する権利を有する特定預金等である（契約の当事者となる銀行が
 所属銀行であり、契約の特定預金等についてその権利を有する（第十四条の十一の二十の契約についての事実）。）。 -/
-@[provision "34_53_12/1/12", term "所属銀行が預入期間を延長する権利を有する"
-    en "is a deposit for which the principal bank has the right to extend the deposit period"]
+@[provision "34_53_12/1/12", term "当該銀行代理業者の所属銀行が預入期間を延長する権利を有する特定預金等"
+    en "a specified deposit for which the principal bank of the bank agent has the right to extend the deposit period"]
 def «第三十四条の五十三の十二第十二号の特定預金等» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
-  «第三十四条の五十三の十二_当該銀行代理業者の所属銀行である» w a ∧
+  «所属銀行» w.«to銀行代理業の事実» («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実» a)
+    (w.«to第五十二条の四十五の二の事実».«取引の当事者たる銀行» (w.«to第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約» a)) ∧
     w.«第十四条の十一の二十_当該銀行が預入期間を延長する権利を有する特定預金等である»
       (w.«第五十二条の四十五の二_代理又は媒介に係る契約» a) = true
 
@@ -263,9 +240,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十二号: そのような特定預金等にあつては、当該権利が行使された場合に当該特定預金等の金利が市場金利を下回る
 ことにより顧客に不利となるおそれがある旨を提供した。 -/
-@[provision "34_53_12/1/12", term "顧客に不利となるおそれがある旨を提供した"
-    paraphrase "市場金利を下回ることにより顧客に不利となるおそれがある旨"
-    en "has provided a statement that the extension may disadvantage the customer"]
+@[provision "34_53_12/1/12", term "当該銀行代理業者の所属銀行が預入期間を延長する権利を有する特定預金等にあつては、当該権利が行使された場合に当該特定預金等の金利が市場金利を下回ることにより顧客に不利となるおそれがある旨"
+    en "for a specified deposit whose deposit period the principal bank may extend, a statement that if the right is exercised the deposit's interest rate may fall below market rates to the customer's disadvantage"]
 def «第三十四条の五十三の十二第十二号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第十二号の特定預金等» w a →
@@ -280,7 +256,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十三号イ: 市場デリバティブ取引又は外国市場デリバティブ取引（有価証券関連デリバティブ取引に該当するものを
 除く。）（第十四条の十一の二十六第十三号イと同じ。）。 -/
-@[provision "34_53_12/1/13/1"]
+@[provision "34_53_12/1/13/1", term "市場デリバティブ取引又は外国市場デリバティブ取引（有価証券関連デリバティブ取引に該当するものを除く。）"
+    en "market derivative transactions or foreign market derivative transactions (excluding securities-related derivative transactions)"]
 def «第三十四条の五十三の十二第十三号イの取引» (w : «第三十四条の二の二十六の組み合わされる取引の事実»)
     (t : Ref «取引») : Prop :=
   «第十四条の十一の二十六第十三号イの取引» w t
@@ -290,7 +267,8 @@ instance (w : «第三十四条の二の二十六の組み合わされる取引�
   unfold «第三十四条の五十三の十二第十三号イの取引»; infer_instance
 
 /-- 第十三号ロ: 法第十条第二項第十四号に規定する金融等デリバティブ取引（第十四条の十一の二十六第十三号ロと同じ。）。 -/
-@[provision "34_53_12/1/13/2"]
+@[provision "34_53_12/1/13/2", term "法第十条第二項第十四号に規定する金融等デリバティブ取引"
+    en "financial derivative transactions under Article 10(2)(xiv) of the Act"]
 def «第三十四条の五十三の十二第十三号ロの取引» (w : «第三十四条の二の二十六の組み合わされる取引の事実»)
     (t : Ref «取引») : Prop :=
   «第十四条の十一の二十六第十三号ロの取引» w t
@@ -300,7 +278,8 @@ instance (w : «第三十四条の二の二十六の組み合わされる取引�
   unfold «第三十四条の五十三の十二第十三号ロの取引»; infer_instance
 
 /-- 第十三号ハ: 先物外国為替取引（第十四条の十一の二十六第十三号ハと同じ。）。 -/
-@[provision "34_53_12/1/13/3"]
+@[provision "34_53_12/1/13/3", term "先物外国為替取引"
+    en "forward foreign exchange transactions"]
 def «第三十四条の五十三の十二第十三号ハの取引» (w : «第三十四条の二の二十六の組み合わされる取引の事実»)
     (t : Ref «取引») : Prop :=
   «第十四条の十一の二十六第十三号ハの取引» w t
@@ -311,7 +290,8 @@ instance (w : «第三十四条の二の二十六の組み合わされる取引�
 
 /-- 第十三号ニ: 有価証券関連デリバティブ取引（金融商品取引法第二条第二十一項第一号に掲げる取引及び外国金融商品市場
 における同号に掲げる取引と類似の取引を除く。）（第十四条の十一の二十六第十三号ニと同じ。）。 -/
-@[provision "34_53_12/1/13/4"]
+@[provision "34_53_12/1/13/4", term "有価証券関連デリバティブ取引（金融商品取引法第二条第二十一項第一号に掲げる取引及び外国金融商品市場における同号に掲げる取引と類似の取引を除く。）"
+    en "securities-related derivative transactions (excluding transactions under Article 2(21)(i) of the Financial Instruments and Exchange Act and similar transactions on a foreign financial instruments market)"]
 def «第三十四条の五十三の十二第十三号ニの取引» (w : «第三十四条の二の二十六の組み合わされる取引の事実»)
     (t : Ref «取引») : Prop :=
   «第十四条の十一の二十六第十三号ニの取引» w t
@@ -323,7 +303,8 @@ instance (w : «第三十四条の二の二十六の組み合わされる取引�
 /-- 第十三号ホ: 金融商品取引法第二条第二十一項第一号に掲げる取引又は外国金融商品市場における同号に掲げる取引と類似の
 取引（国債証券等及び同条第一項第十七号に掲げる有価証券のうち同項第一号の性質を有するものに係るものに限る。）
 （第十四条の十一の二十六第十三号ホと同じ。）。 -/
-@[provision "34_53_12/1/13/5"]
+@[provision "34_53_12/1/13/5", term "金融商品取引法第二条第二十一項第一号に掲げる取引又は外国金融商品市場における同号に掲げる取引と類似の取引（国債証券等及び同条第一項第十七号に掲げる有価証券のうち同項第一号の性質を有するものに係るものに限る。）"
+    en "transactions under Article 2(21)(i) of the Financial Instruments and Exchange Act or similar transactions on a foreign financial instruments market (limited to those concerning national government bonds etc. and securities under paragraph (1)(xvii) having the nature of item (i))"]
 def «第三十四条の五十三の十二第十三号ホの取引» (w : «第三十四条の二の二十六の組み合わされる取引の事実»)
     (t : Ref «取引») : Prop :=
   «第十四条の十一の二十六第十三号ホの取引» w t
@@ -335,8 +316,8 @@ instance (w : «第三十四条の二の二十六の組み合わされる取引�
 /-- 第十三号: 次に掲げるもの（イ〜ホ）と特定預金等との組合せによる預入れ時の払込金が満期時に全額返還される保証の
 ない商品を取り扱う場合（代理又は媒介に係る契約の特定預金等と組み合わされた取引のいずれかがイ〜ホに当たり、全額
 返還の保証がない。）。 -/
-@[provision "34_53_12/1/13", term "預入れ時の払込金が満期時に全額返還される保証のない商品を取り扱う"
-    en "handles a product with no guarantee that the amount paid in at deposit will be fully returned at maturity"]
+@[provision "34_53_12/1/13", term "次に掲げるものと特定預金等との組合せによる預入れ時の払込金が満期時に全額返還される保証のない商品を取り扱う"
+    en "handles a product combining the following with a specified deposit for which there is no guarantee that the amount paid in at deposit will be fully returned at maturity"]
 def «第三十四条の五十三の十二第十三号の場合» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   (∃ t ∈ w.«第三十四条の二の二十六_特定預金等と組み合わされた取引»
@@ -355,9 +336,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十三号: その場合には、預入れ時の払込金が満期時に全額返還される保証のないことその他当該商品に関する詳細を
 提供した。 -/
-@[provision "34_53_12/1/13", term "全額返還される保証のないことその他当該商品に関する詳細を提供した"
-    paraphrase "満期時に全額返還される保証のないことその他当該商品に関する詳細"
-    en "has provided that full return is not guaranteed and other details of the product"]
+@[provision "34_53_12/1/13", term "次に掲げるものと特定預金等との組合せによる預入れ時の払込金が満期時に全額返還される保証のない商品を取り扱う場合には、預入れ時の払込金が満期時に全額返還される保証のないことその他当該商品に関する詳細"
+    en "where such a product is handled, that full return at maturity is not guaranteed and other details of the product"]
 def «第三十四条の五十三の十二第十三号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第十三号の場合» w a →
@@ -373,7 +353,7 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 /-- 第十四号: 変動金利預金の金利の設定の基準となる指標及び金利の設定の方法が定められている場合（代理又は媒介に係る
 契約について、第十四条の十一の二十六第十四号と同じ事実による。）。 -/
 @[provision "34_53_12/1/14", term "変動金利預金の金利の設定の基準となる指標及び金利の設定の方法が定められている"
-    en "has a set index as the basis for the floating interest rate and a set method for setting it"]
+    en "the index on which the floating interest rate is based and the method of setting it are specified"]
 def «第三十四条の五十三の十二第十四号の場合» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十四号の場合» w.«to第十四条の十一の二十六の事実»
@@ -384,9 +364,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第十四号の場合»; infer_instance
 
 /-- 第十四号: その場合にあつては、当該基準及び方法並びに金利に関する事項を提供した。 -/
-@[provision "34_53_12/1/14", term "当該基準及び方法並びに金利に関する事項を提供した"
-    paraphrase "当該基準及び方法並びに金利に関する事項"
-    en "has provided the basis and method for setting the interest rate and matters concerning interest"]
+@[provision "34_53_12/1/14", term "変動金利預金の金利の設定の基準となる指標及び金利の設定の方法が定められている場合にあつては、当該基準及び方法並びに金利に関する事項"
+    en "where the index and method of setting the floating rate are specified, that basis and method and matters concerning the interest rate"]
 def «第三十四条の五十三の十二第十四号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第十四号の場合» w a →
@@ -398,8 +377,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第十四号の事項を提供した»; infer_instance
 
 /-- 第十五号: 当該特定預金等契約に関する租税の概要を提供した。 -/
-@[provision "34_53_12/1/15", term "租税の概要を提供した" paraphrase "当該特定預金等契約に関する租税の概要"
-    en "has provided an outline of taxes on the contract"]
+@[provision "34_53_12/1/15", term "当該特定預金等契約に関する租税の概要"
+    en "an outline of taxes on the specified deposit contract"]
 def «第三十四条の五十三の十二第十五号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十五号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -411,8 +390,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十六号: 顧客が当該銀行代理業者の所属銀行（契約の当事者となる銀行）に連絡する方法を提供した（第十四条の十一の
 二十六第十六号の契約についての事実による。）。 -/
-@[provision "34_53_12/1/16", term "所属銀行に連絡する方法を提供した" paraphrase "顧客が当該銀行代理業者の所属銀行に連絡する方法"
-    en "has provided how the customer may contact the principal bank"]
+@[provision "34_53_12/1/16", term "顧客が当該銀行代理業者の所属銀行に連絡する方法"
+    en "how the customer may contact the principal bank of the bank agent"]
 def «第三十四条の五十三の十二第十六号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十六号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -426,13 +405,15 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十七号: 当該銀行代理業者の所属銀行が対象事業者となつている認定投資者保護団体（当該特定預金等契約が認定業務の
 対象となるものに限る。第十四条の十一の二十六第十七号括弧書の「同じ」による。）がある（状況の人のうちから探す。）。 -/
-@[provision "34_53_12/1/17"]
+@[provision "34_53_12/1/17", term "対象事業者となつている場合"
+    en "case where the principal bank is a member of such an organization"]
 def «第三十四条の五十三の十二_対象事業者となつている» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
-  «第三十四条の五十三の十二_当該銀行代理業者の所属銀行である» w a ∧
+  «所属銀行» w.«to銀行代理業の事実» («第五十二条の四十五の二_代理業者» w.«to第五十二条の四十五の二の事実» a)
+    (w.«to第五十二条の四十五の二の事実».«取引の当事者たる銀行» (w.«to第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約» a)) ∧
   ∃ g ∈ w.«この状況の人»,
     «第十四条の十一の二十六第十七号の認定投資者保護団体» w.«to第十四条の十一の二十六の事実» g
-      («第五十二条の四十五の二_契約の当事者となる銀行» w.«to第五十二条の四十五の二の事実» a)
+      (w.«to第五十二条の四十五の二の事実».«取引の当事者たる銀行» (w.«to第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約» a))
       (w.«第五十二条の四十五の二_代理又は媒介に係る契約» a)
 
 instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
@@ -441,9 +422,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十七号: 対象事業者となつている認定投資者保護団体の有無を提供した（契約についての第十四条の十一の二十六の
 事実による。）。 -/
-@[provision "34_53_12/1/17", term "認定投資者保護団体の有無を提供した"
-    paraphrase "対象事業者となつている認定投資者保護団体の有無"
-    en "has provided whether there is a certified investor protection organization of which the principal bank is a member"]
+@[provision "34_53_12/1/17", term "当該銀行代理業者の所属銀行が対象事業者となつている認定投資者保護団体の有無"
+    en "whether there is a certified investor protection organization of which the principal bank of the bank agent is a member"]
 def «第三十四条の五十三の十二_認定投資者保護団体の有無を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第十四条の十一の二十六_認定投資者保護団体の有無を提供した»
@@ -455,8 +435,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十七号括弧書: 対象事業者となつている場合に、その認定投資者保護団体の名称を提供した（契約についての第十四条の
 十一の二十六の事実による。）。 -/
-@[provision "34_53_12/1/17", term "認定投資者保護団体の名称を提供した" paraphrase "その名称"
-    en "has provided the name of the certified investor protection organization"]
+@[provision "34_53_12/1/17", term "その名称"
+    en "its name"]
 def «第三十四条の五十三の十二_認定投資者保護団体の名称を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   w.«第十四条の十一の二十六_認定投資者保護団体の名称を提供した»
@@ -468,7 +448,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十七号: 当該銀行代理業者の所属銀行が対象事業者となつている認定投資者保護団体の有無を提供し、対象事業者と
 なつている場合にあつては、その名称を提供した。 -/
-@[provision "34_53_12/1/17"]
+@[provision "34_53_12/1/17", term "当該銀行代理業者の所属銀行が対象事業者となつている認定投資者保護団体の有無（対象事業者となつている場合にあつては、その名称）"
+    en "whether there is a certified investor protection organization of which the principal bank is a member (and, if so, its name)"]
 def «第三十四条の五十三の十二第十七号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二_認定投資者保護団体の有無を提供した» w a ∧
@@ -484,9 +465,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 /-- 第十八号イ: 指定銀行業務紛争解決機関が存在する場合（法第十二条の三第一項第一号に掲げる場合）には、当該銀行代理業者
 の所属銀行が同号に定める手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である指定銀行業務紛争
 解決機関の商号又は名称を提供した（第十四条の十一の二十六第十八号イの契約についての事実による。）。 -/
-@[provision "34_53_12/1/18/1", term "指定銀行業務紛争解決機関の商号又は名称を提供した"
-    paraphrase "指定銀行業務紛争解決機関の商号又は名称"
-    en "has provided the trade name or name of the designated dispute resolution organization"]
+@[provision "34_53_12/1/18/1", term "指定銀行業務紛争解決機関が存在する場合当該銀行代理業者の所属銀行が法第十二条の三第一項第一号に定める手続実施基本契約を締結する措置を講ずる当該手続実施基本契約の相手方である指定銀行業務紛争解決機関の商号又は名称"
+    en "where a designated dispute resolution organization exists, the trade name or name of the organization that is the counterparty to the basic agreement on dispute resolution procedures concluded by the principal bank"]
 def «第三十四条の五十三の十二第十八号イの事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十八号イの事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -498,9 +478,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十八号ロ: 指定銀行業務紛争解決機関が存在しない場合（法第十二条の三第一項第二号に掲げる場合）には、当該銀行代理
 業者の所属銀行の同号に定める苦情処理措置及び紛争解決措置の内容を提供した。 -/
-@[provision "34_53_12/1/18/2", term "苦情処理措置及び紛争解決措置の内容を提供した"
-    paraphrase "苦情処理措置及び紛争解決措置の内容"
-    en "has provided the details of the complaint processing and dispute resolution measures"]
+@[provision "34_53_12/1/18/2", term "指定銀行業務紛争解決機関が存在しない場合当該銀行代理業者の所属銀行の法第十二条の三第一項第二号に定める苦情処理措置及び紛争解決措置の内容"
+    en "where no designated dispute resolution organization exists, the details of the principal bank's complaint processing and dispute resolution measures under Article 12-3(1)(ii) of the Act"]
 def «第三十四条の五十三の十二第十八号ロの事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十八号ロの事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -511,7 +490,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
   unfold «第三十四条の五十三の十二第十八号ロの事項を提供した»; infer_instance
 
 /-- 第十八号: 次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項を提供した。 -/
-@[provision "34_53_12/1/18"]
+@[provision "34_53_12/1/18", term "次のイ又はロに掲げる場合の区分に応じ、当該イ又はロに定める事項"
+    en "the matters specified in (a) or (b) according to the case"]
 def «第三十四条の五十三の十二第十八号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第十八号イの事項を提供した» w a ∧
@@ -525,9 +505,8 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 
 /-- 第十九号: その他特定預金等の預入れに関し参考となると認められる事項を提供した（何が参考となると認められるかは
 判断に委ねられる。第十四条の十一の二十六第十九号と同文で、同じ事実による。）。 -/
-@[provision "34_53_12/1/19", term "参考となると認められる事項を提供した"
-    paraphrase "その他特定預金等の預入れに関し参考となると認められる事項"
-    en "has provided other matters considered useful for the deposit"]
+@[provision "34_53_12/1/19", term "その他特定預金等の預入れに関し参考となると認められる事項"
+    en "other matters considered useful for making a specified deposit"]
 def «第三十四条の五十三の十二第十九号の事項を提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第十四条の十一の二十六第十九号の事項を提供した» w.«to第十四条の十一の二十六の事実»
@@ -542,12 +521,12 @@ instance (w : «第三十四条の五十三の十二の事実») (a : Ref «第�
 /-- 第一項: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で
 定める事項は、次に掲げる事項（第一号〜第十九号）とする。当該銀行代理業者の所属銀行の取引（代理又は媒介）について、
 それらをすべて提供した（条件付きの号は、その条件に当たる場合に限る。）。 -/
-@[provision "34_53_12/1", term "契約締結前交付書面に記載すべき事項" context "銀行代理業者"
-    en "matters to be provided before conclusion of a specified deposit contract (bank agent)",
+@[provision "34_53_12/1", term "法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、次に掲げる事項とする"
+    en "The matters specified by Cabinet Office Ordinance under Article 37-3(1)(vii) of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 52-45-2 of the Act are the following",
   defines part «銀行法».«第五十二条の四十五の二_第三十七条の三第一項第七号の事項を提供した»]
 def «第三十四条の五十三の十二の内閣府令で定める事項をすべて提供した» (w : «第三十四条の五十三の十二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
-  «第三十四条の五十三の十二_当該銀行代理業者の所属銀行の取引» w a ∧
+  «第五十二条の四十五の二の準用の対象となる代理又は媒介» w.«to第五十二条の四十五の二の事実» a ∧
   «第三十四条の五十三の十二第一号の事項を提供した» w a ∧
   «第三十四条の五十三の十二第二号の事項を提供した» w a ∧
   «第三十四条の五十三の十二第三号の事項を提供した» w a ∧

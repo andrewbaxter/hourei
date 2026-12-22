@@ -18,9 +18,11 @@ import Law.L356AC0000000059.Art37
 * 第一項・第二項の「内閣府令で定めるところにより」（銀行法施行規則第二十六条）は委任事項
   （`status "delegated"`）の入力とする。
 * 第一項の公告・通知・掲示はいずれも「直ちに」（`.immediately`）とし、直ちにしたかは入力とする。掲示は
-  掲示を始めた日から一月の期間の末日（民法の期間計算、初日不算入）まで以上続けることを要する。
+  営業所ごとに、一月を下らない期間掲示したか（本文の「一月を下らない期間」）を入力とする（旧符号化は本文にない
+  「掲示を続けた最後の日」から期間を計算していた。）。
 * 第二項の閲覧に供する義務は「同項の期間」すなわち一月を下らない期間であり、時期の定めはないので
-  `.continuing` とし、閲覧に供した期間が一月を下らないことを履行の要件とする。
+  `.continuing` とし、閲覧に供したか、同項の期間閲覧に供したかを入力とする（旧符号化は本文にない開始日と
+  最後の日から期間を計算していた。）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -46,56 +48,45 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第三十八条: 前条第一項の認可を受けた銀行の公告、通知、掲示及び閲覧に関する事実（第三十七条・第五十七条の事実、
 銀行代理業の事実と営業所の事実を拡張する。）。 -/
-@[provision "38/1", situation]
+@[provision "38", situation]
 structure «第三十八条の事実» extends «第三十七条の事実», «第五十七条の事実», «銀行代理業の事実»,
     «商法».«営業所の事実» where
   /-- 第一項: その事項について公告した日。公告していなければ none。 -/
   «第三十八条_公告した日» : («事項» : Ref «第三十七条の事項») → Option Date
-  /-- 第一項: 直ちに公告したか（評価を要する。）。 -/
-  «第三十八条_直ちに公告した» : («事項» : Ref «第三十七条の事項») → Bool
-  /-- 第一項: 公告にその旨及び当該認可を受けた事項の内容を含むか。 -/
-  «第三十八条_公告にその旨及び認可を受けた事項の内容を含む» : («事項» : Ref «第三十七条の事項») → Bool
+  /-- 第一項: 公告、通知及び掲示にその旨及び当該認可を受けた事項の内容を含むか（三者に共通の目的語。）。 -/
+  «第三十八条_その旨及び認可を受けた事項の内容を含む» : («事項» : Ref «第三十七条の事項») → Bool
+  /-- 第一項: その事項について、その日にした公告、通知又は掲示が直ちにしたものであるか（評価を要する。三者に共通の
+  「直ちに」。）。 -/
+  «第三十八条_直ちに» : («事項» : Ref «第三十七条の事項») → Date → Bool
   /-- 第一項: その事項についてその銀行代理業者に通知した日。通知していなければ none。 -/
   «第三十八条_通知した日» :
     («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → Option Date
-  /-- 第一項: その銀行代理業者に直ちに通知したか（評価を要する。）。 -/
-  «第三十八条_直ちに通知した» :
-    («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → Bool
-  /-- 第一項: その銀行代理業者への通知にその旨及び当該認可を受けた事項の内容を含むか。 -/
-  «第三十八条_通知にその旨及び認可を受けた事項の内容を含む» :
-    («事項» : Ref «第三十七条の事項») → («銀行代理業者» : Ref «民法».«人») → Bool
-  /-- 第一項: その営業所に掲示を始めた日。掲示していなければ none。 -/
+  /-- 第一項: その営業所に掲示した日（掲示を始めた日）。掲示していなければ none。 -/
   «第三十八条_掲示を始めた日» : («事項» : Ref «第三十七条の事項») → («営業所» : Ref «商法».«営業所») → Option Date
-  /-- 第一項: その営業所に直ちに掲示したか（評価を要する。）。 -/
-  «第三十八条_直ちに掲示した» : («事項» : Ref «第三十七条の事項») → («営業所» : Ref «商法».«営業所») → Bool
-  /-- 第一項: その営業所に掲示を続けた最後の日。 -/
-  «第三十八条_掲示を続けた最後の日» : («事項» : Ref «第三十七条の事項») → («営業所» : Ref «商法».«営業所») → Date
+  /-- 第一項: その営業所に一月を下らない期間掲示したか。 -/
+  «第三十八条_一月を下らない期間掲示した» : («事項» : Ref «第三十七条の事項») → («営業所» : Ref «商法».«営業所») → Bool
   /-- 第一項: その営業所の公衆の目につきやすい場所に掲示したか。 -/
   «第三十八条_公衆の目につきやすい場所に掲示した» :
     («事項» : Ref «第三十七条の事項») → («営業所» : Ref «商法».«営業所») → Bool
-  /-- 第一項: 掲示にその旨及び当該認可を受けた事項の内容を含むか。 -/
-  «第三十八条_掲示にその旨及び認可を受けた事項の内容を含む» : («事項» : Ref «第三十七条の事項») → Bool
   /-- 第一項: 公告、通知及び掲示が内閣府令で定めるところによるものか（委任事項）。 -/
   «第三十八条第一項_内閣府令で定めるところによる» : («事項» : Ref «第三十七条の事項») → Bool
-  /-- 第二項: 掲示の内容を自動公衆送信により公衆の閲覧に供し始めた日。供していなければ none。 -/
-  «第三十八条_自動公衆送信により閲覧に供し始めた日» : («事項» : Ref «第三十七条の事項») → Option Date
-  /-- 第二項: 自動公衆送信により閲覧に供し続けた最後の日。 -/
-  «第三十八条_自動公衆送信により閲覧に供し続けた最後の日» : («事項» : Ref «第三十七条の事項») → Date
+  /-- 第二項: 掲示の内容を自動公衆送信により公衆の閲覧に供したか。 -/
+  «第三十八条_自動公衆送信により閲覧に供した» : («事項» : Ref «第三十七条の事項») → Bool
+  /-- 第二項: 同項の期間（一月を下らない期間）閲覧に供したか。 -/
+  «第三十八条_同項の期間閲覧に供した» : («事項» : Ref «第三十七条の事項») → Bool
   /-- 第二項: 閲覧に供する措置が内閣府令で定めるところによるものか（委任事項）。 -/
   «第三十八条第二項_内閣府令で定めるところによる» : («事項» : Ref «第三十七条の事項») → Bool
-attribute [provision "38/1", term "公告した日" paraphrase "その旨及び当該認可を受けた事項の内容を公告する" en "date of the public notice"] «銀行法».«第三十八条の事実».«第三十八条_公告した日»
-attribute [provision "38/1", term "直ちに公告した" paraphrase "直ちに、その旨及び当該認可を受けた事項の内容を公告する" en "gave the public notice immediately"] «銀行法».«第三十八条の事実».«第三十八条_直ちに公告した»
-attribute [provision "38/1", term "その旨及び当該認可を受けた事項の内容を公告した" paraphrase "その旨及び当該認可を受けた事項の内容を公告する" en "gave public notice of that fact and the content of the authorized matter"] «銀行法».«第三十八条の事実».«第三十八条_公告にその旨及び認可を受けた事項の内容を含む»
-attribute [provision "38/1", term "通知した日" paraphrase "銀行代理業者に通知し" en "date of the notice"] «銀行法».«第三十八条の事実».«第三十八条_通知した日»
-attribute [provision "38/1", term "直ちに通知した" paraphrase "直ちに、その旨及び当該認可を受けた事項の内容を公告するとともに、当該銀行を所属銀行とする銀行代理業者に通知し" en "gave the notice immediately"] «銀行法».«第三十八条の事実».«第三十八条_直ちに通知した»
-attribute [provision "38/1", term "その旨及び当該認可を受けた事項の内容を通知した" paraphrase "その旨及び当該認可を受けた事項の内容を公告するとともに、当該銀行を所属銀行とする銀行代理業者に通知し" en "notified that fact and the content of the authorized matter"] «銀行法».«第三十八条の事実».«第三十八条_通知にその旨及び認可を受けた事項の内容を含む»
-attribute [provision "38/1", term "掲示を始めた日" paraphrase "全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "date on which posting began"] «銀行法».«第三十八条の事実».«第三十八条_掲示を始めた日»
-attribute [provision "38/1", term "直ちに掲示した" paraphrase "直ちに、その旨及び当該認可を受けた事項の内容を公告するとともに、当該銀行を所属銀行とする銀行代理業者に通知し、かつ、一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "posted immediately"] «銀行法».«第三十八条の事実».«第三十八条_直ちに掲示した»
-attribute [provision "38/1", term "掲示を続けた最後の日" paraphrase "一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "last day of posting"] «銀行法».«第三十八条の事実».«第三十八条_掲示を続けた最後の日»
-attribute [provision "38/1", term "公衆の目につきやすい場所に掲示した" paraphrase "全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "posted at a place easily visible to the public at the business office"] «銀行法».«第三十八条の事実».«第三十八条_公衆の目につきやすい場所に掲示した»
-attribute [provision "38/1", term "その旨及び当該認可を受けた事項の内容を掲示した" paraphrase "その旨及び当該認可を受けた事項の内容を公告するとともに、当該銀行を所属銀行とする銀行代理業者に通知し、かつ、一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "posted that fact and the content of the authorized matter"] «銀行法».«第三十八条の事実».«第三十八条_掲示にその旨及び認可を受けた事項の内容を含む»
-attribute [provision "38/2", term "閲覧に供し始めた日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "date on which the posted content was first made available to the public by automatic public transmission"] «銀行法».«第三十八条の事実».«第三十八条_自動公衆送信により閲覧に供し始めた日»
-attribute [provision "38/2", term "閲覧に供し続けた最後の日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "last day on which the posted content was made available by automatic public transmission"] «銀行法».«第三十八条の事実».«第三十八条_自動公衆送信により閲覧に供し続けた最後の日»
+attribute [provision "38/1", term "公告する" en "give public notice (date)"] «銀行法».«第三十八条の事実».«第三十八条_公告した日»
+attribute [provision "38/1", term "直ちに" en "immediately (the public notice, notice and posting)"] «銀行法».«第三十八条の事実».«第三十八条_直ちに»
+attribute [provision "38/1", term "その旨及び当該認可を受けた事項の内容" en "that fact and the content of the authorized matter (in the public notice, notice and posting)"] «銀行法».«第三十八条の事実».«第三十八条_その旨及び認可を受けた事項の内容を含む»
+attribute [provision "38/1", term "当該銀行を所属銀行とする銀行代理業者に通知し" en "notify the bank agents whose principal bank is the bank (date)"] «銀行法».«第三十八条の事実».«第三十八条_通知した日»
+attribute [provision "38/1", term "掲示し" en "post (date posting began)"] «銀行法».«第三十八条の事実».«第三十八条_掲示を始めた日»
+attribute [provision "38/1", term "一月を下らない期間" en "for a period of not less than one month (the posting)"] «銀行法».«第三十八条の事実».«第三十八条_一月を下らない期間掲示した»
+attribute [provision "38/1", term "公衆の目につきやすい場所" en "a place easily visible to the public"] «銀行法».«第三十八条の事実».«第三十八条_公衆の目につきやすい場所に掲示した»
+attribute [provision "38/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (notice and posting)"] «銀行法».«第三十八条の事実».«第三十八条第一項_内閣府令で定めるところによる»
+attribute [provision "38/2", term "同項の規定による掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "make the content of the posting under that paragraph available for public inspection by automatic public transmission"] «銀行法».«第三十八条の事実».«第三十八条_自動公衆送信により閲覧に供した»
+attribute [provision "38/2", term "同項の期間" en "for the period under that paragraph"] «銀行法».«第三十八条の事実».«第三十八条_同項の期間閲覧に供した»
+attribute [provision "38/2", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public inspection)"] «銀行法».«第三十八条の事実».«第三十八条第二項_内閣府令で定めるところによる»
 
 /-! ## 第一項 -/
 
@@ -108,7 +99,8 @@ instance (w : «第三十七条の事実») (x : Ref «第三十七条の事項�
   unfold «第三十七条第一項の認可を受けた»; infer_instance
 
 /-- 第一項: 銀行が前条第一項の認可を受けたとき（その銀行に係る事項について認可を受けた。）。 -/
-@[provision "38/1"]
+@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは"
+    en "where a bank has received the authorization under Article 37(1)"]
 def «第三十八条第一項の場合» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -120,7 +112,7 @@ instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Re
   unfold «第三十八条第一項の場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところによる公告、通知及び掲示（委任事項。銀行法施行規則第二十六条）。 -/
-@[provision "38/1", term "廃業等の公告及び掲示の方法" paraphrase "内閣府令で定めるところにより" en "manner of public notice and posting of discontinuance" status "delegated"]
+@[provision "38/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (notice and posting)" status "delegated"]
 def «第三十八条第一項の内閣府令で定めるところによる» (w : «第三十八条の事実») («事項» : Ref «第三十七条の事項») :
     Prop :=
   w.«第三十八条第一項_内閣府令で定めるところによる» «事項» = true
@@ -131,7 +123,8 @@ instance (w : «第三十八条の事実») (x : Ref «第三十七条の事項�
 
 /-- 第一項: 銀行は、直ちに、その旨及び当該認可を受けた事項の内容を公告しなければならない（公衆に対するもので、
 特定の者に対して負うものではない。）。 -/
-@[provision "38/1", term "廃業等の公告" paraphrase "その旨及び当該認可を受けた事項の内容を公告する" en "public notice of discontinuance etc."]
+@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは、内閣府令で定めるところにより、直ちに、その旨及び当該認可を受けた事項の内容を公告する" "なければならない"
+    en "the bank must, as specified by Cabinet Office Order, immediately give public notice of that fact and the content of the authorized matter"]
 def «第三十八条第一項の公告義務» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十八条第一項の場合» w «銀行» «事項» then
@@ -145,8 +138,8 @@ def «第三十八条第一項の公告義務を満たす» (w : «第三十八�
     («事項» : Ref «第三十七条の事項») : Prop :=
   ∀ d ∈ («第三十八条第一項の公告義務» w «銀行» «事項»).toList,
     (∃ f ∈ (w.«第三十八条_公告した日» «事項»).toList,
-      d.deadline.metBy f (w.«第三十八条_直ちに公告した» «事項») = true) ∧
-    w.«第三十八条_公告にその旨及び認可を受けた事項の内容を含む» «事項» = true ∧
+      d.deadline.metBy f (w.«第三十八条_直ちに» «事項» f) = true) ∧
+    w.«第三十八条_その旨及び認可を受けた事項の内容を含む» «事項» = true ∧
     «第三十八条第一項の内閣府令で定めるところによる» w «事項»
 
 instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
@@ -155,7 +148,8 @@ instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Re
 
 /-- 第一項: 銀行は、直ちに、その旨及び当該認可を受けた事項の内容を、当該銀行を所属銀行とする銀行代理業者に
 通知しなければならない（その銀行代理業者に対して負う。）。 -/
-@[provision "38/1", term "廃業等の銀行代理業者への通知" paraphrase "当該銀行を所属銀行とする銀行代理業者に通知し" en "notice of discontinuance etc. to bank agents"]
+@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは、内閣府令で定めるところにより、直ちに、その旨及び当該認可を受けた事項の内容を" "当該銀行を所属銀行とする銀行代理業者に通知し" "なければならない"
+    en "the bank must, as specified by Cabinet Office Order, immediately notify that fact and the content of the authorized matter to the bank agents whose principal bank is the bank"]
 def «第三十八条第一項の通知義務» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -164,73 +158,43 @@ def «第三十八条第一項の通知義務» (w : «第三十八条の事実�
     some { obligor := .person «銀行», owedTo := .person «銀行代理業者», deadline := .immediately }
   else none
 
-/-- 第一項: その銀行代理業者への通知義務を満たす（直ちに、内閣府令で定めるところにより、その旨及び認可を受けた
-事項の内容を通知した。）。 -/
-@[provision "38/1"]
-def «第三十八条第一項の銀行代理業者への通知義務を満たす» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
-    («事項» : Ref «第三十七条の事項») («銀行代理業者» : Ref «民法».«人») : Prop :=
-  ∀ d ∈ («第三十八条第一項の通知義務» w «銀行» «事項» «銀行代理業者»).toList,
-    (∃ f ∈ (w.«第三十八条_通知した日» «事項» «銀行代理業者»).toList,
-      d.deadline.metBy f (w.«第三十八条_直ちに通知した» «事項» «銀行代理業者») = true) ∧
-    w.«第三十八条_通知にその旨及び認可を受けた事項の内容を含む» «事項» «銀行代理業者» = true ∧
-    «第三十八条第一項の内閣府令で定めるところによる» w «事項»
-
-instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») (p : Ref «民法».«人») :
-    Decidable («第三十八条第一項の銀行代理業者への通知義務を満たす» w b x p) := by
-  unfold «第三十八条第一項の銀行代理業者への通知義務を満たす»; infer_instance
-
-/-- 第一項: 通知義務を満たす（この状況の人のうち、当該銀行を所属銀行とする全ての銀行代理業者に通知した。）。 -/
+/-- 第一項: 通知義務を満たす（この状況の人のうち、当該銀行を所属銀行とする全ての銀行代理業者に、直ちに、内閣府令で
+定めるところにより、その旨及び認可を受けた事項の内容を通知した。）。 -/
 @[provision "38/1"]
 def «第三十八条第一項の通知義務を満たす» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
-  ∀ p ∈ w.«この状況の人», «第三十八条第一項の銀行代理業者への通知義務を満たす» w «銀行» «事項» p
+  ∀ p ∈ w.«この状況の人», ∀ d ∈ («第三十八条第一項の通知義務» w «銀行» «事項» p).toList,
+    (∃ f ∈ (w.«第三十八条_通知した日» «事項» p).toList,
+      d.deadline.metBy f (w.«第三十八条_直ちに» «事項» f) = true) ∧
+    w.«第三十八条_その旨及び認可を受けた事項の内容を含む» «事項» = true ∧
+    «第三十八条第一項の内閣府令で定めるところによる» w «事項»
 
 instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
     Decidable («第三十八条第一項の通知義務を満たす» w b x) := by
   unfold «第三十八条第一項の通知義務を満たす»; infer_instance
 
-/-- 第一項: 掲示の期間は、一月を下らない期間とする。 -/
-@[provision "38/1"]
-def «第三十八条第一項の掲示の最短期間» : Period := .months 1
-
-/-- 第一項: 始めた日 s から最後の日 e までの期間が一月を下らない（s から一月の期間の末日以後まで続く。）。 -/
-@[provision "38/1", term "一月を下らない期間" context "廃業等の掲示" en "period of not less than one month (posting)"]
-def «第三十八条_一月を下らない期間» (s e : Date) : Prop :=
-  Period.lastDay s «第三十八条第一項の掲示の最短期間» ≤ e
-
-instance (s e : Date) : Decidable («第三十八条_一月を下らない期間» s e) := by
-  unfold «第三十八条_一月を下らない期間»; infer_instance
-
 /-- 第一項: 銀行は、直ちに、その旨及び当該認可を受けた事項の内容を、一月を下らない期間、全ての営業所の公衆の
 目につきやすい場所に掲示しなければならない（公衆に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "38/1", term "廃業等の掲示" paraphrase "全ての営業所の公衆の目につきやすい場所に掲示しなければならない" en "posting of discontinuance etc. at offices"]
+@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは、内閣府令で定めるところにより、直ちに、その旨及び当該認可を受けた事項の内容を" "かつ、一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない"
+    en "the bank must, as specified by Cabinet Office Order, immediately post that fact and the content of the authorized matter for not less than one month at a place easily visible to the public in all of its business offices"]
 def «第三十八条第一項の掲示義務» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十八条第一項の場合» w «銀行» «事項» then
     some { obligor := .person «銀行», owedTo := .none, deadline := .immediately }
   else none
 
-/-- 第一項: その営業所への掲示が要件を満たす（直ちに、公衆の目につきやすい場所に、一月を下らない期間掲示した。）。 -/
-@[provision "38/1"]
-def «第三十八条第一項_営業所に掲示した» (w : «第三十八条の事実») («期限» : Deadline)
-    («事項» : Ref «第三十七条の事項») («営業所» : Ref «商法».«営業所») : Prop :=
-  (∃ s ∈ (w.«第三十八条_掲示を始めた日» «事項» «営業所»).toList,
-    «期限».metBy s (w.«第三十八条_直ちに掲示した» «事項» «営業所») = true ∧
-    «第三十八条_一月を下らない期間» s (w.«第三十八条_掲示を続けた最後の日» «事項» «営業所»)) ∧
-  w.«第三十八条_公衆の目につきやすい場所に掲示した» «事項» «営業所» = true
-
-instance (w : «第三十八条の事実») (d : Deadline) (x : Ref «第三十七条の事項»)
-    (o : Ref «商法».«営業所») : Decidable («第三十八条第一項_営業所に掲示した» w d x o) := by
-  unfold «第三十八条第一項_営業所に掲示した»; infer_instance
-
-/-- 第一項: 掲示義務を満たす（直ちに、内閣府令で定めるところにより、当該銀行の全ての営業所の公衆の目につきやすい
-場所に、その旨及び認可を受けた事項の内容を一月を下らない期間掲示した。）。 -/
+/-- 第一項: 掲示義務を満たす（当該銀行の全ての営業所の公衆の目につきやすい場所に、直ちに、内閣府令で定めるところに
+より、その旨及び認可を受けた事項の内容を一月を下らない期間掲示した。）。 -/
 @[provision "38/1"]
 def «第三十八条第一項の掲示義務を満たす» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   ∀ d ∈ («第三十八条第一項の掲示義務» w «銀行» «事項»).toList,
-    (∀ o ∈ w.«置く営業所» «銀行», «第三十八条第一項_営業所に掲示した» w d.deadline «事項» o) ∧
-    w.«第三十八条_掲示にその旨及び認可を受けた事項の内容を含む» «事項» = true ∧
+    (∀ o ∈ w.«置く営業所» «銀行»,
+      (∃ s ∈ (w.«第三十八条_掲示を始めた日» «事項» o).toList,
+        d.deadline.metBy s (w.«第三十八条_直ちに» «事項» s) = true) ∧
+      w.«第三十八条_一月を下らない期間掲示した» «事項» o = true ∧
+      w.«第三十八条_公衆の目につきやすい場所に掲示した» «事項» o = true) ∧
+    w.«第三十八条_その旨及び認可を受けた事項の内容を含む» «事項» = true ∧
     «第三十八条第一項の内閣府令で定めるところによる» w «事項»
 
 instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
@@ -241,17 +205,18 @@ instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Re
 
 /-- 第二項: 第五十七条の規定により公告方法として同条第一号に掲げる方法（時事に関する事項を掲載する日刊新聞紙
 に掲載する方法）を定めている。 -/
-@[provision "38/2"]
+@[provision "38/2", term "第五十七条の規定により公告方法として同条第一号に掲げる方法を定めている"
+    en "has specified the method listed in item (i) of Article 57 as its method of public notice"]
 def «第三十八条第二項_第五十七条第一号の公告方法を定めている» (w : «第三十八条の事実») («銀行» : Ref «民法».«人») :
     Prop :=
-  ∃ m ∈ w.«定款で定めた公告方法» «銀行», «第五十七条第一項第一号_日刊新聞紙に掲載する方法» m
+  ∃ m ∈ w.«定款で定めた公告方法» «銀行», m = .«時事に関する事項を掲載する日刊新聞紙に掲載する方法»
 
 instance (w : «第三十八条の事実») (b : Ref «民法».«人») :
     Decidable («第三十八条第二項_第五十七条第一号の公告方法を定めている» w b) := by
   unfold «第三十八条第二項_第五十七条第一号の公告方法を定めている»; infer_instance
 
 /-- 第二項: 内閣府令で定めるところによる閲覧に供する措置（委任事項。銀行法施行規則第二十六条第二項）。 -/
-@[provision "38/2", term "廃業等の掲示内容の自動公衆送信の方法" paraphrase "内閣府令で定めるところにより" en "manner of making the posted content of discontinuance available by automatic public transmission" status "delegated"]
+@[provision "38/2", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public inspection)" status "delegated"]
 def «第三十八条第二項の内閣府令で定めるところによる閲覧» (w : «第三十八条の事実») («事項» : Ref «第三十七条の事項») :
     Prop :=
   w.«第三十八条第二項_内閣府令で定めるところによる» «事項» = true
@@ -264,7 +229,8 @@ instance (w : «第三十八条の事実») (x : Ref «第三十七条の事項�
 同項の規定によるもののほか、内閣府令で定めるところにより、同項の期間、同項の規定による掲示の内容を電気通信
 回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない（時期の定めがない。公衆に対するもので、
 特定の者に対して負うものではない。）。 -/
-@[provision "38/2", term "廃業等の掲示内容の自動公衆送信による閲覧" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "making the posted content of discontinuance available by automatic public transmission"]
+@[provision "38/2", term "前項の場合において、第五十七条の規定により公告方法として同条第一号に掲げる方法を定めている銀行は、同項の規定によるもののほか、内閣府令で定めるところにより、同項の期間、同項の規定による掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない"
+    en "in the case of the preceding paragraph, a bank that has specified the method in item (i) of Article 57 as its method of public notice must, in addition, make the content of the posting available for public inspection by automatic public transmission for the period under that paragraph, as specified by Cabinet Office Order"]
 def «第三十八条第二項の閲覧義務» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十八条第一項の場合» w «銀行» «事項» ∧
@@ -272,14 +238,14 @@ def «第三十八条第二項の閲覧義務» (w : «第三十八条の事実�
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項: 閲覧義務を満たす（内閣府令で定めるところにより、掲示の内容を自動公衆送信により、前項の期間
-（一月を下らない期間）、公衆の閲覧に供した。）。 -/
+/-- 第二項: 閲覧義務を満たす（内閣府令で定めるところにより、前項の期間（一月を下らない期間）、掲示の内容を
+自動公衆送信により公衆の閲覧に供した。）。 -/
 @[provision "38/2"]
 def «第三十八条第二項の閲覧義務を満たす» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   ∀ _d ∈ («第三十八条第二項の閲覧義務» w «銀行» «事項»).toList,
-    (∃ s ∈ (w.«第三十八条_自動公衆送信により閲覧に供し始めた日» «事項»).toList,
-      «第三十八条_一月を下らない期間» s (w.«第三十八条_自動公衆送信により閲覧に供し続けた最後の日» «事項»)) ∧
+    w.«第三十八条_自動公衆送信により閲覧に供した» «事項» = true ∧
+    w.«第三十八条_同項の期間閲覧に供した» «事項» = true ∧
     «第三十八条第二項の内閣府令で定めるところによる閲覧» w «事項»
 
 instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :

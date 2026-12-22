@@ -36,18 +36,18 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第三項: ある者が掲示している標識の別。 -/
-@[provision "52_60_9/3"]
+@[provision "52_60_9/3", term "第一項の標識又はこれに類似する標識" en "the sign under paragraph (1) or a sign similar to it"]
 inductive «第五十二条の六十の九_掲示している標識の別» where
   /-- 第一項の標識。 -/
   | «第一項の標識»
   /-- 第一項の標識に類似する標識（類似するかは評価を要する）。 -/
   | «第一項の標識に類似する標識»
-  /-- 第一項の標識及びこれに類似する標識のいずれも掲示していない。 -/
-  | «いずれも掲示していない»
   deriving Repr, DecidableEq
+attribute [provision "52_60_9/3", term "第一項の標識" en "the sign under paragraph (1)"] «銀行法».«第五十二条の六十の九_掲示している標識の別».«第一項の標識»
+attribute [provision "52_60_9/3", term "これに類似する標識" en "a sign similar to it" status "open"] «銀行法».«第五十二条の六十の九_掲示している標識の別».«第一項の標識に類似する標識»
 
 /-- 第五十二条の六十の九の判断に必要な、ある者とその営業所に関する事実。 -/
-@[provision "52_60_9/1", situation]
+@[provision "52_60_9", situation]
 structure «第五十二条の六十の九の事実» extends «電子決済等取扱業の事実», «商法».«営業所の事実» where
   /-- 第一項: 当該営業所において電子決済等取扱業を営むか。 -/
   «第五十二条の六十の九_当該営業所で電子決済等取扱業を営む» : Ref «商法».«営業所» → Bool
@@ -61,15 +61,18 @@ structure «第五十二条の六十の九の事実» extends «電子決済等�
   «第五十二条の六十の九_内閣府令で定める事項を公表している» : Ref «民法».«人» → Bool
   /-- 第二項: その者がインターネットを利用する方法その他の内閣府令で定める方法により公表しているか（委任事項）。 -/
   «第五十二条の六十の九_内閣府令で定める方法により公表している» : Ref «民法».«人» → Bool
-  /-- 第三項: その者が掲示している標識の別。 -/
-  «第五十二条の六十の九_掲示している標識» : Ref «民法».«人» → «第五十二条の六十の九_掲示している標識の別»
+  /-- 第三項: その者が掲示している標識の別（いずれも掲示していなければ `none`）。 -/
+  «第五十二条の六十の九_掲示している標識» : Ref «民法».«人» → Option «第五十二条の六十の九_掲示している標識の別»
 attribute [provision "52_60_9/1", term "電子決済等取扱業を営む" en "is where electronic payment handling services are conducted"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_当該営業所で電子決済等取扱業を営む»
-attribute [provision "52_60_9/1", term "公衆の見やすい場所に標識を掲示している" paraphrase "公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない" en "has the sign displayed in a place easily visible to the public"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_公衆の見やすい場所に標識を掲示している»
-attribute [provision "52_60_9/2", term "商号を公表している" paraphrase "商号その他内閣府令で定める事項を公表しなければならない" en "publishes its trade name"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_商号を公表している»
-attribute [provision "52_60_9/3", term "掲示している標識" paraphrase "第一項の標識又はこれに類似する標識" en "sign displayed"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_掲示している標識»
+attribute [provision "52_60_9/1", term "公衆の見やすい場所に、内閣府令で定める様式の標識を掲示" en "displays the sign in a place easily visible to the public"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_公衆の見やすい場所に標識を掲示している»
+attribute [provision "52_60_9/1", term "内閣府令で定める様式の標識" en "whether the sign is in the form specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_掲示している標識が内閣府令で定める様式によるものである»
+attribute [provision "52_60_9/2", term "商号" en "publishes its trade name"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_商号を公表している»
+attribute [provision "52_60_9/2", term "その他内閣府令で定める事項" en "publishes other matters specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_内閣府令で定める事項を公表している»
+attribute [provision "52_60_9/2", term "インターネットを利用する方法その他の内閣府令で定める方法" en "publishes by the internet or another method specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_内閣府令で定める方法により公表している»
+attribute [provision "52_60_9/3", term "第一項の標識又はこれに類似する標識" en "kind of sign displayed"] «銀行法».«第五十二条の六十の九の事実».«第五十二条の六十の九_掲示している標識»
 
 /-- その者が電子決済等取扱業者（第二条第十八項）である。 -/
-@[provision "52_60_9/1"]
+@[provision "52_60_9/1", term "電子決済等取扱業者" en "electronic payment handling service provider"]
 def «第五十二条の六十の九_電子決済等取扱業者である» (w : «第五十二条の六十の九の事実») (p : Ref «民法».«人») :
     Prop :=
   «電子決済等取扱業者» w.«to電子決済等取扱業の事実» p
@@ -81,7 +84,7 @@ instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».�
 /-! ## 第一項 標識の掲示 -/
 
 /-- 第一項: 内閣府令で定める様式の標識（委任事項。内閣府令が符号化されるまでは入力とする。）。 -/
-@[provision "52_60_9/1", term "内閣府令で定める様式の標識" context "電子決済等取扱業者"
+@[provision "52_60_9/1", term "内閣府令で定める様式の標識"
     en "sign in the form specified by Cabinet Office Order (electronic payment handling service provider)"
     status "delegated"]
 def «第五十二条の六十の九第一項_内閣府令で定める様式の標識» (w : «第五十二条の六十の九の事実»)
@@ -94,7 +97,7 @@ instance (w : «第五十二条の六十の九の事実») (o : Ref «商法».�
 
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業を営む営業所ごとに、公衆の見やすい場所に、内閣府令で
 定める様式の標識を掲示しなければならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "52_60_9/1", term "電子決済等取扱業者の標識の掲示" paraphrase "内閣府令で定める様式の標識を掲示しなければならない" en "display of sign by electronic payment handling service provider"]
+@[provision "52_60_9/1", term "電子決済等取扱業者は、電子決済等取扱業を営む営業所ごとに、公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない" en "an electronic payment handling service provider shall display, at each business office where it conducts electronic payment handling services, a sign in the form specified by Cabinet Office Order in a place easily visible to the public"]
 def «第五十二条の六十の九第一項_標識の掲示義務» (w : «第五十二条の六十の九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (o : Ref «商法».«営業所») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -121,7 +124,7 @@ instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».�
 /-! ## 第二項 公表 -/
 
 /-- 第二項: インターネットを利用する方法その他の内閣府令で定める方法（委任事項）により公表している。 -/
-@[provision "52_60_9/2", term "インターネットを利用する方法その他の内閣府令で定める方法" context "電子決済等取扱業者の公表"
+@[provision "52_60_9/2", term "インターネットを利用する方法その他の内閣府令で定める方法"
     en "internet or other method specified by Cabinet Office Order (disclosure by electronic payment handling service provider)"
     status "delegated"]
 def «第五十二条の六十の九第二項_内閣府令で定める方法により公表している» (w : «第五十二条の六十の九の事実»)
@@ -133,7 +136,7 @@ instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».�
   unfold «第五十二条の六十の九第二項_内閣府令で定める方法により公表している»; infer_instance
 
 /-- 第二項: その他内閣府令で定める事項（委任事項）を公表している。 -/
-@[provision "52_60_9/2", term "その他内閣府令で定める事項" context "電子決済等取扱業者の公表"
+@[provision "52_60_9/2", term "その他内閣府令で定める事項"
     en "other matters specified by Cabinet Office Order (disclosure by electronic payment handling service provider)"
     status "delegated"]
 def «第五十二条の六十の九第二項_内閣府令で定める事項を公表している» (w : «第五十二条の六十の九の事実»)
@@ -147,7 +150,7 @@ instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».�
 /-- 第二項: 電子決済等取扱業者は、インターネットを利用する方法その他の内閣府令で定める方法により、商号
 その他内閣府令で定める事項を公表しなければならない（期限の定めのない継続的な義務。特定の者に対して負う
 ものではない。）。 -/
-@[provision "52_60_9/2", term "電子決済等取扱業者の商号等の公表" paraphrase "商号その他内閣府令で定める事項を公表しなければならない" en "disclosure of trade name, etc. by electronic payment handling service provider"]
+@[provision "52_60_9/2", term "電子決済等取扱業者は、インターネットを利用する方法その他の内閣府令で定める方法により、商号その他内閣府令で定める事項を公表しなければならない" en "an electronic payment handling service provider shall publish its trade name and other matters specified by Cabinet Office Order by the internet or another method specified by Cabinet Office Order"]
 def «第五十二条の六十の九第二項_公表義務» (w : «第五十二条の六十の九の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の六十の九_電子決済等取扱業者である» w «電子決済等取扱業者» then
@@ -169,24 +172,14 @@ instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».�
 
 /-! ## 第三項 類似標識の掲示の禁止 -/
 
-/-- 第三項: 第一項の標識に類似する標識（評価を要する概念）。 -/
-@[provision "52_60_9/3", term "第一項の標識に類似する標識" paraphrase "第一項の標識又はこれに類似する標識" en "sign similar to the electronic payment handling service provider's sign" status "open"]
-def «第五十二条の六十の九第三項_類似する標識を掲示している» (w : «第五十二条の六十の九の事実»)
-    (p : Ref «民法».«人») : Prop :=
-  w.«第五十二条の六十の九_掲示している標識» p = .«第一項の標識に類似する標識»
-
-instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».«人») :
-    Decidable («第五十二条の六十の九第三項_類似する標識を掲示している» w p) := by
-  unfold «第五十二条の六十の九第三項_類似する標識を掲示している»; infer_instance
-
 /-- 第三項: 電子決済等取扱業者以外の者は、第一項の標識又はこれに類似する標識を掲示してはならない。電子決済等
 取扱業者でない者がこれを掲示していれば、本項に違反する。 -/
-@[provision "52_60_9/3", term "電子決済等取扱業者以外の者の標識の掲示の禁止" paraphrase "第一項の標識又はこれに類似する標識を掲示してはならない" en "prohibition of displaying the sign by persons other than electronic payment handling service providers"]
+@[provision "52_60_9/3", term "電子決済等取扱業者以外の者は、第一項の標識又はこれに類似する標識を掲示してはならない" en "a person other than an electronic payment handling service provider shall not display the sign under paragraph (1) or a sign similar to it"]
 def «第五十二条の六十の九第三項違反» (w : «第五十二条の六十の九の事実»)
     («電子決済等取扱業者以外の者» : Ref «民法».«人») : Prop :=
   ¬ «第五十二条の六十の九_電子決済等取扱業者である» w «電子決済等取扱業者以外の者» ∧
-  (w.«第五十二条の六十の九_掲示している標識» «電子決済等取扱業者以外の者» = .«第一項の標識» ∨
-    «第五十二条の六十の九第三項_類似する標識を掲示している» w «電子決済等取扱業者以外の者»)
+  (w.«第五十二条の六十の九_掲示している標識» «電子決済等取扱業者以外の者» = some .«第一項の標識» ∨
+    w.«第五十二条の六十の九_掲示している標識» «電子決済等取扱業者以外の者» = some .«第一項の標識に類似する標識»)
 
 instance (w : «第五十二条の六十の九の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の九第三項違反» w p) := by

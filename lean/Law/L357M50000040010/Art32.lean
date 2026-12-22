@@ -33,16 +33,16 @@ import Law.L357M50000040010.Art33
 * 第一項の「出張所」は、対象の営業所が外国銀行支店のうち支店でないもの（第三十三条の
   `«第三十三条_外国銀行支店の出張所»`）であることで判断する。設置にあつては、設置しようとする営業所をその外国銀行の
   営業所（`«置く営業所»`）に含めて問う（旧符号化と同じ読み方）。出張所の形態は第三十三条の営業所の事実
-  `«第三十三条_出張所としての形態»`、無人の設備は商法の営業所の事実 `«無人である»` による。
+  `«第三十三条_臨時若しくは巡回型の施設である»`、無人の設備は商法の営業所の事実 `«無人である»` による。
 * 認可申請書は実体（`«施行規則第三十二条の認可申請書»`）であり、その行為について提出した認可申請書をすべて挙げる。
-  提出先（行政機関）、提出した日、添付した書面、金融庁長官が必要と認める事項があるか、審査をしたかはその申請書に
+  提出先（行政機関）、添付した書面、金融庁長官が必要と認める事項があるか、審査をしたかはその申請書に
   ついての事実である。設置が外国の行政機関の許可等を要するか、経営の健全性確保に資すると認められるか、銀行の業務を
   的確、公正かつ効率的に遂行することができるか、顧客に著しい影響を及ぼさないかはその行為についての事実、必要な
   犯罪防止措置と顧客の情報の管理は「当該従たる外国銀行支店において」行われるものとしてその営業所についての事実とする。
   「金融庁長官等」は第五条の `«金融庁長官等»` で判断する。
 * 第二項の義務は一の銀行とみなされる外国銀行支店（法第四十七条第二項）が、法第四十七条の三の認可の権限
   （`«第四十七条の三の認可の権限»`）を第五十九条により行う行政機関に対して負う。「認可を受けようとするとき」の申請で
-  あり、行為をしようとする日までに（`.inAdvanceOf`）提出する。
+  あり、本文は提出の期限を定めない（`.continuing`）。
 * 第三項・第四項の審査の義務は、申請書の提出を受けた金融庁長官等が負い（旧符号化は審査をする者を申請と別の記録に
   持たせていた。）、特定の者に対して負うものではない。
 * 第三項第一号の自己資本の充実の状況の区分は、第十条の `«自己資本の充実の状況の区分の事実»`（人についての事実）を
@@ -58,7 +58,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第二項各号: 認可申請書に添付する書面の種類。 -/
-@[provision "32/2"]
+@[provision "32/2", term "次に掲げる書面" en "the following documents"]
 inductive «施行規則第三十二条_認可申請の添付書面» where
   /-- 第一号: 理由書。 -/
   | «理由書»
@@ -67,16 +67,19 @@ inductive «施行規則第三十二条_認可申請の添付書面» where
   /-- 第三号: その他金融庁長官が必要と認める事項を記載した書面。 -/
   | «その他金融庁長官が必要と認める事項を記載した書面»
   deriving Repr, DecidableEq
+attribute [provision "32/2/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«施行規則第三十二条_認可申請の添付書面».«理由書»
+attribute [provision "32/2/2", term "当該許可等があつたことを証明する書面" en "a document certifying that the permission, etc. has been given"] «銀行法施行規則».«施行規則第三十二条_認可申請の添付書面».«外国の行政機関の許可等があつたことを証明する書面»
+attribute [provision "32/2/3", term "その他金融庁長官が必要と認める事項を記載した書面" en "a document stating other matters the Commissioner of the Financial Services Agency finds necessary"] «銀行法施行規則».«施行規則第三十二条_認可申請の添付書面».«その他金融庁長官が必要と認める事項を記載した書面»
 
 /-- 第二項: 従たる外国銀行支店の設置、種類の変更又は廃止の認可を受けるために提出した一の認可申請書。 -/
-@[provision "32/2", entity]
+@[provision "32/2", term "認可申請書" en "application for authorization", entity]
 structure «施行規則第三十二条の認可申請書» where
   deriving Repr, DecidableEq
 
 /-- 施行規則第三十二条: 従たる外国銀行支店の設置等の認可の申請とその審査に関する事実。法第四十七条の三の事実、
 第三十三条の事実（出張所の形態）、金融庁長官等の事実と自己資本の充実の状況の区分の事実を拡張する。 -/
-@[provision "32/2", situation]
-structure «施行規則第三十二条の事実» extends «第四十七条の三の事実», «第三十三条の事実», «金融庁長官等の事実»,
+@[provision "32", situation]
+structure «第三十二条の事実» extends «第四十七条の三の事実», «第三十三条の事実», «金融庁長官等の事実»,
     «自己資本の充実の状況の区分の事実» where
   /-- 第二項: その行為の認可を受けるために提出した認可申請書（すべてを挙げる。）。 -/
   «施行規則第三十二条_認可申請書» :
@@ -84,8 +87,6 @@ structure «施行規則第三十二条の事実» extends «第四十七条の�
   /-- 第二項: その認可申請書を提出した先の行政機関。 -/
   «施行規則第三十二条_認可申請書を提出した先» :
     Ref «施行規則第三十二条の認可申請書» → Ref «国家行政組織法».«行政機関»
-  /-- 第二項: その認可申請書を提出した日。 -/
-  «施行規則第三十二条_認可申請書を提出した日» : Ref «施行規則第三十二条の認可申請書» → Date
   /-- 第二項: その認可申請書に添付した書面。 -/
   «施行規則第三十二条_認可申請書に添付した書面» :
     Ref «施行規則第三十二条の認可申請書» → List «施行規則第三十二条_認可申請の添付書面»
@@ -116,67 +117,66 @@ structure «施行規則第三十二条の事実» extends «第四十七条の�
   /-- 第四項: その認可申請書について、顧客に著しい影響を及ぼさないものであるかどうかを審査したか。 -/
   «施行規則第三十二条第四項_顧客に著しい影響を及ぼさないかどうかを審査した» :
     Ref «施行規則第三十二条の認可申請書» → Bool
-attribute [provision "32/2", term "認可申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application was submitted"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条_認可申請書を提出した先»
-attribute [provision "32/2", term "認可申請書を提出した日" paraphrase "金融庁長官等に提出しなければならない" en "date on which the application was submitted"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条_認可申請書を提出した日»
-attribute [provision "32/2", term "認可申請書に添付した書面" paraphrase "認可申請書に次に掲げる書面を添付して" en "documents attached to the application"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条_認可申請書に添付した書面»
-attribute [provision "32/2/2", term "設置が外国の行政機関の許可等を要するものである" en "its establishment requires a permission, etc. of a foreign administrative agency"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条_設置が外国の行政機関の許可等を要する»
-attribute [provision "32/3", term "次に掲げる基準に適合するかどうかを審査した" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "has been examined for whether it meets the listed criteria"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条第三項の基準に適合するかどうかを審査した»
-attribute [provision "32/4", term "顧客に著しい影響を及ぼさないものであるかどうかを審査した" paraphrase "顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする" en "has been examined for whether it would not significantly affect customers"] «銀行法施行規則».«施行規則第三十二条の事実».«施行規則第三十二条第四項_顧客に著しい影響を及ぼさないかどうかを審査した»
-
-/-- 第一項第一号: 設置しようとする営業所（出張所）の形態（臨時若しくは巡回型の施設その他。無人の設備であるかは
-商法の営業所の事実による。）。 -/
-@[provision "32/1/1", term "出張所の形態" paraphrase "臨時若しくは巡回型の施設又は無人の設備" en "form of the sub-branch"]
-def «施行規則第三十二条_設置する出張所の形態» (w : «施行規則第三十二条の事実») («営業所» : Ref «商法».«営業所») :
-    «第三十三条_出張所の形態» :=
-  w.«第三十三条_出張所としての形態» «営業所»
+attribute [provision "32/2", term "認可申請書" en "application for authorization submitted"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_認可申請書»
+attribute [provision "32/2", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc. (recipient)"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_認可申請書を提出した先»
+attribute [provision "32/2", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the application for authorization"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_認可申請書に添付した書面»
+attribute [provision "32/2/2", term "設置が外国の行政機関の許可等を要するものである" en "its establishment requires a permission, etc. of a foreign administrative agency"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_設置が外国の行政機関の許可等を要する»
+attribute [provision "32/2/3", term "金融庁長官が必要と認める事項" en "matters the Commissioner of the Financial Services Agency finds necessary" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_金融庁長官が必要と認める事項がある»
+attribute [provision "32/3/1", term "経営の健全性確保に資すると認められるものである" en "is found to contribute to ensuring sound management" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_経営の健全性確保に資すると認められる»
+attribute [provision "32/3/2", term "当該申請をした外国銀行支店の経営管理に係る体制等に照らし、銀行の業務を的確、公正かつ効率的に遂行することができること" en "in light of the management control system, etc. of the applicant branch of a foreign bank, it can conduct banking business properly, fairly and efficiently" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_銀行の業務を的確公正かつ効率的に遂行することができる»
+attribute [provision "32/3/3", term "必要な犯罪防止措置が講じられ" en "necessary crime prevention measures are taken" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_必要な犯罪防止措置が講じられる»
+attribute [provision "32/3/3", term "顧客の情報の管理が適切に行われる" en "customer information is managed appropriately" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_顧客の情報の管理が適切に行われる»
+attribute [provision "32/3", term "次に掲げる基準に適合するかどうかを審査する" actor "金融庁長官等" en "examines whether the following criteria are met"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条第三項の基準に適合するかどうかを審査した»
+attribute [provision "32/4", term "当該営業所の顧客に係る取引が当該申請をした外国銀行支店の他の営業所又は他の金融機関へ支障なく引き継がれるなど当該従たる外国銀行支店の顧客に著しい影響を及ぼさない" en "no significant impact on customers of the secondary branch, such as transactions with customers of the office being taken over without hindrance by another office of the applicant branch of a foreign bank or by another financial institution" status "open"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条_従たる外国銀行支店の顧客に著しい影響を及ぼさない»
+attribute [provision "32/4", term "当該営業所の顧客に係る取引が当該申請をした外国銀行支店の他の営業所又は他の金融機関へ支障なく引き継がれるなど当該従たる外国銀行支店の顧客に著しい影響を及ぼさないものであるかどうかを審査する" actor "金融庁長官等" en "examines whether there is no significant impact on customers of the secondary branch"] «銀行法施行規則».«第三十二条の事実».«施行規則第三十二条第四項_顧客に著しい影響を及ぼさないかどうかを審査した»
 
 /-- 第三項: 審査をする者（申請書の提出を受けた金融庁長官等）。 -/
 @[provision "32/3", term "金融庁長官等" en "authority conducting the examination"]
-def «施行規則第三十二条_審査をする者» (w : «施行規則第三十二条の事実»)
+def «施行規則第三十二条_審査をする者» (w : «第三十二条の事実»)
     («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Ref «国家行政組織法».«行政機関» :=
   w.«施行規則第三十二条_認可申請書を提出した先» «認可申請書»
 
 /-! ## 第一項 認可を要しない場合 -/
 
-/-- 第一項: 対象の営業所がその外国銀行の出張所（外国銀行支店のうち支店でないもの）である。 -/
-@[provision "32/1"]
-def «施行規則第三十二条_対象の営業所が出張所である» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+/-- 第一項第二号: 対象の営業所がその外国銀行の出張所（外国銀行支店のうち支店でないもの）である。 -/
+@[provision "32/1/2", term "出張所" en "sub-branch"]
+def «施行規則第三十二条_対象の営業所が出張所である» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   «第三十三条_外国銀行支店の出張所» w.«to第三十三条の事実» «外国銀行» (w.«第四十七条の三_対象の営業所» «設置等»)
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条_対象の営業所が出張所である» w f a) := by
   unfold «施行規則第三十二条_対象の営業所が出張所である»; infer_instance
 
 /-- 第一項第一号: 出張所（臨時若しくは巡回型の施設又は無人の設備に限る。）の設置。 -/
-@[provision "32/1/1"]
-def «施行規則第三十二条第一項第一号» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/1/1", term "出張所（臨時若しくは巡回型の施設又は無人の設備に限る。）の設置" en "establishment of a sub-branch (limited to a temporary or mobile facility or an unmanned facility)"]
+def «施行規則第三十二条第一項第一号» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_しようとする行為の種類» «設置等» = .«設置» ∧
   «第三十三条第二項第一号の出張所» w.«to第三十三条の事実» «外国銀行» (w.«第四十七条の三_対象の営業所» «設置等»)
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第一項第一号» w f a) := by
   unfold «施行規則第三十二条第一項第一号»; infer_instance
 
 /-- 第一項第二号: 出張所の廃止。 -/
-@[provision "32/1/2"]
-def «施行規則第三十二条第一項第二号» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/1/2", term "出張所の廃止" en "closure of a sub-branch"]
+def «施行規則第三十二条第一項第二号» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_しようとする行為の種類» «設置等» = .«廃止» ∧
   «施行規則第三十二条_対象の営業所が出張所である» w «外国銀行» «設置等»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第一項第二号» w f a) := by
   unfold «施行規則第三十二条第一項第二号»; infer_instance
 
 /-- 第一項: 法第四十七条の三に規定する内閣府令で定める場合は、次に掲げる場合（第一号・第二号）とする。 -/
-@[provision "32/1", term "従たる外国銀行支店の設置等の認可を要しない場合" paraphrase "法第四十七条の三に規定する内閣府令で定める場合" en "cases exempt from authorization of establishment etc. of secondary branches of a foreign bank", defines «銀行法».«第四十七条の三_内閣府令で定める場合»]
-def «施行規則第三十二条第一項の内閣府令で定める場合» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/1", term "法第四十七条の三に規定する内閣府令で定める場合は、次に掲げる場合とする" en "the cases specified by Cabinet Office Order under Article 47-3 of the Act are the following cases", defines «銀行法».«第四十七条の三_内閣府令で定める場合»]
+def «施行規則第三十二条第一項の内閣府令で定める場合» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   «施行規則第三十二条第一項第一号» w «外国銀行» «設置等» ∨ «施行規則第三十二条第一項第二号» w «外国銀行» «設置等»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第一項の内閣府令で定める場合» w f a) := by
   unfold «施行規則第三十二条第一項の内閣府令で定める場合»; infer_instance
 
@@ -184,95 +184,67 @@ instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«�
 
 /-- 第二項: 外国銀行支店が、法第四十七条の三の規定による従たる外国銀行支店の設置、種類の変更又は廃止の認可を
 受けようとする（その外国銀行の外国銀行支店がその行為をしようとし、前項の場合を除く。）。 -/
-@[provision "32/2"]
-def «施行規則第三十二条第二項の申請者» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/2", term "外国銀行支店は、法第四十七条の三の規定による従たる外国銀行支店（法第四十七条第二項に規定する従たる外国銀行支店をいう。以下この条及び次条において同じ。）の設置、種類の変更又は廃止の認可を受けようとするとき" en "a branch of a foreign bank seeks authorization under Article 47-3 of the Act for the establishment, change of type or closure of a secondary branch of a foreign bank (a secondary branch of a foreign bank as prescribed in Article 47(2) of the Act; the same applies hereinafter in this Article and the following Article)"]
+def «施行規則第三十二条第二項の申請者» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_行為をしようとする外国銀行» «設置等» = «外国銀行» ∧
   «第四十七条の三_外国銀行支店である» w.«to第四十七条の三の事実» «外国銀行» ∧
   unless' («第四十七条の三_従たる外国銀行支店の設置等» w.«to第四十七条の三の事実» «外国銀行» «設置等»)
     («施行規則第三十二条第一項の内閣府令で定める場合» w «外国銀行» «設置等»)
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (a : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第二項の申請者» w f a) := by
   unfold «施行規則第三十二条第二項の申請者»; infer_instance
 
-/-- 添付した書面に s が含まれる。 -/
-@[provision "32/2"]
-def «施行規則第三十二条_認可申請書に添付した» (w : «施行規則第三十二条の事実»)
-    («認可申請書» : Ref «施行規則第三十二条の認可申請書») (s : «施行規則第三十二条_認可申請の添付書面») : Prop :=
-  s ∈ w.«施行規則第三十二条_認可申請書に添付した書面» «認可申請書»
-
-instance (w : «施行規則第三十二条の事実») (a : Ref «施行規則第三十二条の認可申請書»)
-    (s : «施行規則第三十二条_認可申請の添付書面») : Decidable («施行規則第三十二条_認可申請書に添付した» w a s) := by
-  unfold «施行規則第三十二条_認可申請書に添付した»; infer_instance
-
-/-- 第二項第一号: 理由書を添付した。 -/
-@[provision "32/2/1"]
-def «施行規則第三十二条第二項第一号の書面を添付した» (w : «施行規則第三十二条の事実»)
-    («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
-  «施行規則第三十二条_認可申請書に添付した» w «認可申請書» .«理由書»
-
-instance (w : «施行規則第三十二条の事実») (a : Ref «施行規則第三十二条の認可申請書») :
-    Decidable («施行規則第三十二条第二項第一号の書面を添付した» w a) := by
-  unfold «施行規則第三十二条第二項第一号の書面を添付した»; infer_instance
 
 /-- 第二項第二号: 当該従たる外国銀行支店の設置が外国の行政機関の許可等を要するものである場合には、当該許可等が
 あつたことを証明する書面を添付した（その場合でなければ求めない。）。 -/
-@[provision "32/2/2"]
-def «施行規則第三十二条第二項第二号の書面を添付した» (w : «施行規則第三十二条の事実»)
+@[provision "32/2/2", term "当該従たる外国銀行支店の設置が外国の行政機関の許可等を要するものである場合には、当該許可等があつたことを証明する書面" en "where the establishment of the secondary branch requires a permission, etc. of a foreign administrative agency, a document certifying that the permission, etc. has been given"]
+def «施行規則第三十二条第二項第二号の書面を添付した» (w : «第三十二条の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   (w.«第四十七条の三_しようとする行為の種類» «設置等» = .«設置» ∧
       w.«施行規則第三十二条_設置が外国の行政機関の許可等を要する» «設置等» = true) →
-    «施行規則第三十二条_認可申請書に添付した» w «認可申請書» .«外国の行政機関の許可等があつたことを証明する書面»
+    .«外国の行政機関の許可等があつたことを証明する書面» ∈ w.«施行規則第三十二条_認可申請書に添付した書面» «認可申請書»
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第二項第二号の書面を添付した» w k a) := by
   unfold «施行規則第三十二条第二項第二号の書面を添付した»; infer_instance
 
 /-- 第二項第三号: 金融庁長官が必要と認める事項（判断を要する事項）。 -/
-@[provision "32/2/3", term "金融庁長官が必要と認める事項" context "従たる外国銀行支店の設置等の認可申請"
+@[provision "32/2/3", term "金融庁長官が必要と認める事項"
     en "matters the Commissioner deems necessary (application concerning secondary branches of a foreign bank)"
     status "open"]
-def «施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある» (w : «施行規則第三十二条の事実»)
+def «施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある» (w : «第三十二条の事実»)
     («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   w.«施行規則第三十二条_金融庁長官が必要と認める事項がある» «認可申請書» = true
 
-instance (w : «施行規則第三十二条の事実») (a : Ref «施行規則第三十二条の認可申請書») :
+instance (w : «第三十二条の事実») (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある» w a) := by
   unfold «施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある»; infer_instance
 
-/-- 第二項第三号: その他金融庁長官が必要と認める事項を記載した書面を添付した（そのような事項があるときに限り
-求める。）。 -/
-@[provision "32/2/3"]
-def «施行規則第三十二条第二項第三号の書面を添付した» (w : «施行規則第三十二条の事実»)
-    («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
-  «施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある» w «認可申請書» →
-    «施行規則第三十二条_認可申請書に添付した» w «認可申請書» .«その他金融庁長官が必要と認める事項を記載した書面»
-
-instance (w : «施行規則第三十二条の事実») (a : Ref «施行規則第三十二条の認可申請書») :
-    Decidable («施行規則第三十二条第二項第三号の書面を添付した» w a) := by
-  unfold «施行規則第三十二条第二項第三号の書面を添付した»; infer_instance
-
-/-- 第二項各号: 次に掲げる書面（第一号〜第三号）をすべて添付した。 -/
-@[provision "32/2"]
-def «施行規則第三十二条第二項の書面をすべて添付した» (w : «施行規則第三十二条の事実»)
+/-- 第二項各号: 認可申請書に次に掲げる書面（第一号〜第三号）を添付した。第三号のその他金融庁長官が必要と認める
+事項を記載した書面は、そのような事項があるときに限り求める。 -/
+@[provision "32/2", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the application for authorization"]
+def «施行規則第三十二条第二項の書面をすべて添付した» (w : «第三十二条の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
-  «施行規則第三十二条第二項第一号の書面を添付した» w «認可申請書» ∧
+  .«理由書» ∈ w.«施行規則第三十二条_認可申請書に添付した書面» «認可申請書» ∧
   «施行規則第三十二条第二項第二号の書面を添付した» w «設置等» «認可申請書» ∧
-  «施行規則第三十二条第二項第三号の書面を添付した» w «認可申請書»
+  («施行規則第三十二条第二項第三号_金融庁長官が必要と認める事項がある» w «認可申請書» →
+    .«その他金融庁長官が必要と認める事項を記載した書面» ∈
+      w.«施行規則第三十二条_認可申請書に添付した書面» «認可申請書»)
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第二項の書面をすべて添付した» w k a) := by
   unfold «施行規則第三十二条第二項の書面をすべて添付した»; infer_instance
 
 /-- 第二項: 外国銀行支店は、法第四十七条の三の規定による従たる外国銀行支店の設置、種類の変更又は廃止の認可を
 受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。認可を受けよう
-とするときの申請であり、当該行為をしようとする日までに（あらかじめ）提出する。一の銀行とみなされる外国銀行支店が、
+とするときの申請であり、提出の期限の定めはない。一の銀行とみなされる外国銀行支店が、
 法第四十七条の三の認可の権限を第五十九条により行う行政機関に対して負う。 -/
-@[provision "32/2", term "従たる外国銀行支店の設置等の認可申請書の提出義務" paraphrase "認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "duty to file the application for authorization concerning secondary branches of a foreign bank"]
-def «施行規則第三十二条第二項の提出義務» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/2", term "外国銀行支店は、法第四十七条の三の規定による従たる外国銀行支店（法第四十七条第二項に規定する従たる外国銀行支店をいう。以下この条及び次条において同じ。）の設置、種類の変更又は廃止の認可を受けようとするときは、認可申請書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "a branch of a foreign bank seeking authorization under Article 47-3 of the Act for the establishment, change of type or closure of a secondary branch of a foreign bank must submit an application for authorization with the following documents attached to the Commissioner of the Financial Services Agency, etc."]
+def «施行規則第三十二条第二項の提出義務» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «施行規則第三十二条第二項の申請者» w «外国銀行» «設置等» then
@@ -280,60 +252,50 @@ def «施行規則第三十二条第二項の提出義務» (w : «施行規則�
              («第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第四十七条の三の認可の権限»
              («第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»))
-           deadline := .inAdvanceOf (w.«第四十七条の三_行為をしようとする日» «設置等») }
+           deadline := .continuing }
   else none
 
 /-- 第二項: その認可申請書をその行為について金融庁長官等に提出した。 -/
-@[provision "32/2"]
-def «施行規則第三十二条第二項の認可申請書を提出した» (w : «施行規則第三十二条の事実»)
+@[provision "32/2", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc."]
+def «施行規則第三十二条第二項の認可申請書を提出した» (w : «第三十二条の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   «認可申請書» ∈ w.«施行規則第三十二条_認可申請書» «設置等» ∧
   «金融庁長官等» w.«to金融庁長官等の事実» (w.«施行規則第三十二条_認可申請書を提出した先» «認可申請書»)
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第二項の認可申請書を提出した» w k a) := by
   unfold «施行規則第三十二条第二項の認可申請書を提出した»; infer_instance
 
-/-- 第二項の義務を満たす: 当該行為をしようとする日までに、各号の書面を添付した認可申請書を金融庁長官等に提出
+/-- 第二項の義務を満たす: 各号の書面を添付した認可申請書を金融庁長官等に提出
 した（義務が生じない場合を含む。）。 -/
 @[provision "32/2", defines «銀行法».«第四十七条の三_内閣府令で定めるところによる»]
-def «施行規則第三十二条第二項の提出義務を満たす» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+def «施行規則第三十二条第二項の提出義務を満たす» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
-  ∀ d ∈ («施行規則第三十二条第二項の提出義務» w «外国銀行» «設置等»).toList,
+  ∀ _d ∈ («施行規則第三十二条第二項の提出義務» w «外国銀行» «設置等»).toList,
     ∃ a ∈ w.«施行規則第三十二条_認可申請書» «設置等»,
       «金融庁長官等» w.«to金融庁長官等の事実» (w.«施行規則第三十二条_認可申請書を提出した先» a) ∧
-      d.deadline.metBy (w.«施行規則第三十二条_認可申請書を提出した日» a) false = true ∧
       «施行規則第三十二条第二項の書面をすべて添付した» w «設置等» a
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第二項の提出義務を満たす» w f k) := by
   unfold «施行規則第三十二条第二項の提出義務を満たす»; infer_instance
 
-/-- 第二項の規定による申請があつた: 第二項の申請者が、その行為について認可申請書を金融庁長官等に提出した。 -/
-@[provision "32/2"]
-def «施行規則第三十二条第二項の規定による申請があつた» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
-    («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
-  «施行規則第三十二条第二項の申請者» w «外国銀行» «設置等» ∧
-  «施行規則第三十二条第二項の認可申請書を提出した» w «設置等» «認可申請書»
-
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
-    (a : Ref «施行規則第三十二条の認可申請書») :
-    Decidable («施行規則第三十二条第二項の規定による申請があつた» w f k a) := by
-  unfold «施行規則第三十二条第二項の規定による申請があつた»; infer_instance
 
 /-! ## 第三項 設置又は種類の変更の審査 -/
 
-/-- 第三項: 金融庁長官等に、前項の規定による従たる外国銀行支店の設置又は種類の変更の認可の申請があつた。 -/
-@[provision "32/3"]
-def «施行規則第三十二条第三項_設置又は種類の変更の認可の申請があつた» (w : «施行規則第三十二条の事実»)
+/-- 第三項: 金融庁長官等に、前項の規定による従たる外国銀行支店の設置又は種類の変更の認可の申請があつた（第二項の
+申請者が、その行為について認可申請書を金融庁長官等に提出した。）。 -/
+@[provision "32/3", term "前項の規定による従たる外国銀行支店の設置又は種類の変更の認可の申請があつた" en "an application for authorization of the establishment or change of type of a secondary branch of a foreign bank has been filed under the preceding paragraph"]
+def «施行規則第三十二条第三項_設置又は種類の変更の認可の申請があつた» (w : «第三十二条の事実»)
     («外国銀行» : Ref «民法».«人») («設置等» : Ref «第四十七条の三_設置等の行為»)
     («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   (w.«第四十七条の三_しようとする行為の種類» «設置等» = .«設置» ∨
     w.«第四十七条の三_しようとする行為の種類» «設置等» = .«種類の変更») ∧
-  «施行規則第三十二条第二項の規定による申請があつた» w «外国銀行» «設置等» «認可申請書»
+  «施行規則第三十二条第二項の申請者» w «外国銀行» «設置等» ∧
+  «施行規則第三十二条第二項の認可申請書を提出した» w «設置等» «認可申請書»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第三項_設置又は種類の変更の認可の申請があつた» w f k a) := by
   unfold «施行規則第三十二条第三項_設置又は種類の変更の認可の申請があつた»; infer_instance
@@ -341,11 +303,11 @@ instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«�
 /-- 第三項第一号: 当該申請が当該申請をした外国銀行支店の経営の健全性確保に資すると認められるものである
 （判断を要する事項）。 -/
 @[provision "32/3/1", term "経営の健全性確保に資すると認められるものである" en "is found to contribute to ensuring sound management" status "open"]
-def «施行規則第三十二条第三項第一号_経営の健全性確保に資すると認められる» (w : «施行規則第三十二条の事実»)
+def «施行規則第三十二条第三項第一号_経営の健全性確保に資すると認められる» (w : «第三十二条の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«施行規則第三十二条_経営の健全性確保に資すると認められる» «設置等» = true
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第三項第一号_経営の健全性確保に資すると認められる» w k) := by
   unfold «施行規則第三十二条第三項第一号_経営の健全性確保に資すると認められる»; infer_instance
 
@@ -353,7 +315,7 @@ instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七�
 掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ非対象区分に相当する区分に該当し、かつ、当該外国銀行及び
 その子会社等の自己資本の充実の状況が同条第二項第一号に掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ
 非対象区分に相当する区分に該当する（外国銀行についての区分の各入力は「相当する区分」と読んで問う。）。 -/
-@[provision "32/3/1"]
+@[provision "32/3/1", term "当該申請をした外国銀行支店に係る外国銀行の自己資本の充実の状況が銀行法第二十六条第二項に規定する区分等を定める命令第一条第一項第一号に掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ非対象区分に相当する区分に該当し、かつ、当該申請をした外国銀行及びその子会社等の自己資本の充実の状況が同条第二項第一号に掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ非対象区分に相当する区分に該当する" en "the capital adequacy of the foreign bank of the applicant branch falls under categories equivalent to the non-target category and the leverage non-target category, and that of the foreign bank and its subsidiaries, etc. falls under categories equivalent to the non-target category and the leverage non-target category on a consolidated basis"]
 def «施行規則第三十二条第三項第一号_自己資本の充実の状況が非対象区分等に相当する区分に該当する»
     (w : «自己資本の充実の状況の区分の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «区分等を定める命令第一条第一項第一号の非対象区分» (w.«単体の自己資本の充実の状況の区分» «外国銀行») ∧
@@ -367,76 +329,76 @@ instance (w : «自己資本の充実の状況の区分の事実») (f : Ref «�
 
 /-- 第三項第一号: 経営の健全性確保に資すると認められるものである場合を除き、自己資本の充実の状況が非対象区分等に
 相当する区分に該当するものであること。 -/
-@[provision "32/3/1"]
-def «施行規則第三十二条第三項第一号の基準» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/3/1", term "当該申請をした外国銀行支店の経営の健全性確保に資すると認められるものである場合を除き、当該申請をした外国銀行支店に係る外国銀行の自己資本の充実の状況が銀行法第二十六条第二項に規定する区分等を定める命令第一条第一項第一号に掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ非対象区分に相当する区分に該当し、かつ、当該申請をした外国銀行及びその子会社等の自己資本の充実の状況が同条第二項第一号に掲げる表の非対象区分及び同項第三号に掲げる表のレバレッジ非対象区分に相当する区分に該当するものであること" en "except where it is found to contribute to ensuring the sound management of the applicant branch of a foreign bank, the capital adequacy conditions are met"]
+def «施行規則第三十二条第三項第一号の基準» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   «施行規則第三十二条第三項第一号_経営の健全性確保に資すると認められる» w «設置等» ∨
   «施行規則第三十二条第三項第一号_自己資本の充実の状況が非対象区分等に相当する区分に該当する»
     w.«to自己資本の充実の状況の区分の事実» «外国銀行»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第三項第一号の基準» w f k) := by
   unfold «施行規則第三十二条第三項第一号の基準»; infer_instance
 
 /-- 第三項第二号: 当該申請をした外国銀行支店の経営管理に係る体制等に照らし、銀行の業務を的確、公正かつ効率的に
 遂行することができること（判断を要する事項）。 -/
-@[provision "32/3/2", term "銀行の業務を的確、公正かつ効率的に遂行することができる" en "branch of a foreign bank can conduct banking business properly, fairly and efficiently" status "open"]
-def «施行規則第三十二条第三項第二号の基準» (w : «施行規則第三十二条の事実») («設置等» : Ref «第四十七条の三_設置等の行為») :
+@[provision "32/3/2", term "当該申請をした外国銀行支店の経営管理に係る体制等に照らし、銀行の業務を的確、公正かつ効率的に遂行することができること" en "in light of the management control system, etc. of the applicant branch of a foreign bank, it can conduct banking business properly, fairly and efficiently" status "open"]
+def «施行規則第三十二条第三項第二号の基準» (w : «第三十二条の事実») («設置等» : Ref «第四十七条の三_設置等の行為») :
     Prop :=
   w.«施行規則第三十二条_銀行の業務を的確公正かつ効率的に遂行することができる» «設置等» = true
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第三項第二号の基準» w k) := by
   unfold «施行規則第三十二条第三項第二号の基準»; infer_instance
 
 /-- 第三項第三号: 当該従たる外国銀行支店において必要な犯罪防止措置が講じられる（判断を要する事項）。 -/
-@[provision "32/3/3", term "必要な犯罪防止措置が講じられる" paraphrase "必要な犯罪防止措置が講じられ" en "necessary crime prevention measures are taken at the secondary branch" status "open"]
-def «施行規則第三十二条第三項第三号_必要な犯罪防止措置が講じられる» (w : «施行規則第三十二条の事実»)
+@[provision "32/3/3", term "必要な犯罪防止措置が講じられ" en "necessary crime prevention measures are taken" status "open"]
+def «施行規則第三十二条第三項第三号_必要な犯罪防止措置が講じられる» (w : «第三十二条の事実»)
     («従たる外国銀行支店» : Ref «商法».«営業所») : Prop :=
   w.«施行規則第三十二条_必要な犯罪防止措置が講じられる» «従たる外国銀行支店» = true
 
-instance (w : «施行規則第三十二条の事実») (o : Ref «商法».«営業所») :
+instance (w : «第三十二条の事実») (o : Ref «商法».«営業所») :
     Decidable («施行規則第三十二条第三項第三号_必要な犯罪防止措置が講じられる» w o) := by
   unfold «施行規則第三十二条第三項第三号_必要な犯罪防止措置が講じられる»; infer_instance
 
 /-- 第三項第三号: 当該従たる外国銀行支店において顧客の情報の管理が適切に行われる（判断を要する事項）。 -/
 @[provision "32/3/3", term "顧客の情報の管理が適切に行われる" en "customer information is managed appropriately at the secondary branch" status "open"]
-def «施行規則第三十二条第三項第三号_顧客の情報の管理が適切に行われる» (w : «施行規則第三十二条の事実»)
+def «施行規則第三十二条第三項第三号_顧客の情報の管理が適切に行われる» (w : «第三十二条の事実»)
     («従たる外国銀行支店» : Ref «商法».«営業所») : Prop :=
   w.«施行規則第三十二条_顧客の情報の管理が適切に行われる» «従たる外国銀行支店» = true
 
-instance (w : «施行規則第三十二条の事実») (o : Ref «商法».«営業所») :
+instance (w : «第三十二条の事実») (o : Ref «商法».«営業所») :
     Decidable («施行規則第三十二条第三項第三号_顧客の情報の管理が適切に行われる» w o) := by
   unfold «施行規則第三十二条第三項第三号_顧客の情報の管理が適切に行われる»; infer_instance
 
 /-- 第三項第三号: 当該従たる外国銀行支店（その行為の対象の営業所）において必要な犯罪防止措置が講じられ、かつ、
 顧客の情報の管理が適切に行われること。 -/
-@[provision "32/3/3"]
-def «施行規則第三十二条第三項第三号の基準» (w : «施行規則第三十二条の事実») («設置等» : Ref «第四十七条の三_設置等の行為») :
+@[provision "32/3/3", term "当該従たる外国銀行支店において必要な犯罪防止措置が講じられ、かつ、顧客の情報の管理が適切に行われること" en "at the secondary branch, necessary crime prevention measures are taken and customer information is managed appropriately"]
+def «施行規則第三十二条第三項第三号の基準» (w : «第三十二条の事実») («設置等» : Ref «第四十七条の三_設置等の行為») :
     Prop :=
   «施行規則第三十二条第三項第三号_必要な犯罪防止措置が講じられる» w (w.«第四十七条の三_対象の営業所» «設置等») ∧
   «施行規則第三十二条第三項第三号_顧客の情報の管理が適切に行われる» w (w.«第四十七条の三_対象の営業所» «設置等»)
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第三項第三号の基準» w k) := by
   unfold «施行規則第三十二条第三項第三号の基準»; infer_instance
 
 /-- 第三項各号: 次に掲げる基準（第一号〜第三号）のすべてに適合する。 -/
-@[provision "32/3"]
-def «施行規則第三十二条第三項の基準に適合する» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/3", term "次に掲げる基準に適合する" en "meets the following criteria"]
+def «施行規則第三十二条第三項の基準に適合する» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   «施行規則第三十二条第三項第一号の基準» w «外国銀行» «設置等» ∧ «施行規則第三十二条第三項第二号の基準» w «設置等» ∧
   «施行規則第三十二条第三項第三号の基準» w «設置等»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第三項の基準に適合する» w f k) := by
   unfold «施行規則第三十二条第三項の基準に適合する»; infer_instance
 
 /-- 第三項: 金融庁長官等は、前項の規定による従たる外国銀行支店の設置又は種類の変更の認可の申請があつたときは、
 次に掲げる基準に適合するかどうかを審査するものとする。期限の定めはない。申請書の提出を受けた金融庁長官等が負い、
 特定の者に対して負うものではない。 -/
-@[provision "32/3", term "従たる外国銀行支店の設置又は種類の変更の認可の審査" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "examination of authorization of establishment or change of type of a secondary branch of a foreign bank"]
-def «施行規則第三十二条第三項の審査義務» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/3", term "金融庁長官等は、前項の規定による従たる外国銀行支店の設置又は種類の変更の認可の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for authorization of the establishment or change of type of a secondary branch of a foreign bank has been filed under the preceding paragraph, the Commissioner of the Financial Services Agency, etc. is to examine whether the following criteria are met"]
+def «施行規則第三十二条第三項の審査義務» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «施行規則第三十二条第三項_設置又は種類の変更の認可の申請があつた» w «外国銀行» «設置等» «認可申請書» then
@@ -446,47 +408,49 @@ def «施行規則第三十二条第三項の審査義務» (w : «施行規則�
 
 /-- 第三項の義務を満たす: 各号の基準に適合するかどうかを審査した（義務が生じない場合を含む。）。 -/
 @[provision "32/3"]
-def «施行規則第三十二条第三項の審査義務を満たす» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+def «施行規則第三十二条第三項の審査義務を満たす» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   ∀ _d ∈ («施行規則第三十二条第三項の審査義務» w «外国銀行» «設置等» «認可申請書»).toList,
     w.«施行規則第三十二条第三項の基準に適合するかどうかを審査した» «認可申請書» = true
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第三項の審査義務を満たす» w f k a) := by
   unfold «施行規則第三十二条第三項の審査義務を満たす»; infer_instance
 
 /-! ## 第四項 廃止の審査 -/
 
-/-- 第四項: 金融庁長官等に、第二項の規定による従たる外国銀行支店の廃止の認可の申請があつた。 -/
-@[provision "32/4"]
-def «施行規則第三十二条第四項_廃止の認可の申請があつた» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+/-- 第四項: 金融庁長官等に、第二項の規定による従たる外国銀行支店の廃止の認可の申請があつた（第二項の申請者が、
+その行為について認可申請書を金融庁長官等に提出した。）。 -/
+@[provision "32/4", term "第二項の規定による従たる外国銀行支店の廃止の認可の申請があつた" en "an application for authorization of the closure of a secondary branch of a foreign bank has been filed under paragraph 2"]
+def «施行規則第三十二条第四項_廃止の認可の申請があつた» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   w.«第四十七条の三_しようとする行為の種類» «設置等» = .«廃止» ∧
-  «施行規則第三十二条第二項の規定による申請があつた» w «外国銀行» «設置等» «認可申請書»
+  «施行規則第三十二条第二項の申請者» w «外国銀行» «設置等» ∧
+  «施行規則第三十二条第二項の認可申請書を提出した» w «設置等» «認可申請書»
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第四項_廃止の認可の申請があつた» w f k a) := by
   unfold «施行規則第三十二条第四項_廃止の認可の申請があつた»; infer_instance
 
 /-- 第四項: 当該営業所の顧客に係る取引が当該申請をした外国銀行支店の他の営業所又は他の金融機関へ支障なく
 引き継がれるなど当該従たる外国銀行支店の顧客に著しい影響を及ぼさないものである（判断を要する事項）。 -/
-@[provision "32/4", term "従たる外国銀行支店の顧客に著しい影響を及ぼさない"
-    en "no significant impact on customers of the secondary branch of a foreign bank" status "open"]
-def «施行規則第三十二条第四項_顧客に著しい影響を及ぼさない» (w : «施行規則第三十二条の事実»)
+@[provision "32/4", term "当該営業所の顧客に係る取引が当該申請をした外国銀行支店の他の営業所又は他の金融機関へ支障なく引き継がれるなど当該従たる外国銀行支店の顧客に著しい影響を及ぼさない"
+    en "no significant impact on customers of the secondary branch, such as transactions with customers of the office being taken over without hindrance by another office of the applicant branch of a foreign bank or by another financial institution" status "open"]
+def «施行規則第三十二条第四項_顧客に著しい影響を及ぼさない» (w : «第三十二条の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«施行規則第三十二条_従たる外国銀行支店の顧客に著しい影響を及ぼさない» «設置等» = true
 
-instance (w : «施行規則第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
+instance (w : «第三十二条の事実») (k : Ref «第四十七条の三_設置等の行為») :
     Decidable («施行規則第三十二条第四項_顧客に著しい影響を及ぼさない» w k) := by
   unfold «施行規則第三十二条第四項_顧客に著しい影響を及ぼさない»; infer_instance
 
 /-- 第四項: 金融庁長官等は、第二項の規定による従たる外国銀行支店の廃止の認可の申請があつたときは、当該従たる外国
 銀行支店の顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする。期限の定めはない。申請書の提出を
 受けた金融庁長官等が負う。 -/
-@[provision "32/4", term "従たる外国銀行支店の廃止の認可の審査" paraphrase "顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする" en "examination of authorization of closure of a secondary branch of a foreign bank"]
-def «施行規則第三十二条第四項の審査義務» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+@[provision "32/4", term "金融庁長官等は、第二項の規定による従たる外国銀行支店の廃止の認可の申請があつたときは、当該営業所の顧客に係る取引が当該申請をした外国銀行支店の他の営業所又は他の金融機関へ支障なく引き継がれるなど当該従たる外国銀行支店の顧客に著しい影響を及ぼさないものであるかどうかを審査するものとする" en "when an application for authorization of the closure of a secondary branch of a foreign bank has been filed under paragraph 2, the Commissioner of the Financial Services Agency, etc. is to examine whether, for example by transactions with customers of the office being taken over without hindrance, there is no significant impact on customers of the secondary branch"]
+def «施行規則第三十二条第四項の審査義務» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «施行規則第三十二条第四項_廃止の認可の申請があつた» w «外国銀行» «設置等» «認可申請書» then
@@ -496,12 +460,12 @@ def «施行規則第三十二条第四項の審査義務» (w : «施行規則�
 
 /-- 第四項の義務を満たす: 顧客に著しい影響を及ぼさないものであるかどうかを審査した（義務が生じない場合を含む。）。 -/
 @[provision "32/4"]
-def «施行規則第三十二条第四項の審査義務を満たす» (w : «施行規則第三十二条の事実») («外国銀行» : Ref «民法».«人»)
+def «施行規則第三十二条第四項の審査義務を満たす» (w : «第三十二条の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») («認可申請書» : Ref «施行規則第三十二条の認可申請書») : Prop :=
   ∀ _d ∈ («施行規則第三十二条第四項の審査義務» w «外国銀行» «設置等» «認可申請書»).toList,
     w.«施行規則第三十二条第四項_顧客に著しい影響を及ぼさないかどうかを審査した» «認可申請書» = true
 
-instance (w : «施行規則第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
+instance (w : «第三十二条の事実») (f : Ref «民法».«人») (k : Ref «第四十七条の三_設置等の行為»)
     (a : Ref «施行規則第三十二条の認可申請書») :
     Decidable («施行規則第三十二条第四項の審査義務を満たす» w f k a) := by
   unfold «施行規則第三十二条第四項の審査義務を満たす»; infer_instance

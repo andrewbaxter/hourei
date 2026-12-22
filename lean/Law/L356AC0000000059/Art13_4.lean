@@ -42,8 +42,9 @@ import Law.L356AC0000000059.Art2
   none）とした。参照符号化は第三十四条、第三十七条の三、第三十七条の六で別々に問うていた。第三十七条の三の
   義務は締結する日（その日に締結される契約）について判断する。第三十四条の申込みを受けた日は、受けていなければ
   none とし、受けた場合に限り告知義務を生じさせる（参照符号化は申込みを受けた日を問うだけで読んでいなかつた。）。
-* 第四十五条ただし書の内閣府令で定める場合は、適用除外が問題となる行為（広告、契約、契機、行為、銀行の業務）
-  ごとの事実（`«第十三条の四_第四十五条の場合»` の記録）とする。
+* 第四十五条ただし書の内閣府令で定める場合は、各号に掲げる規定（`«第十三条の四_第四十五条の各号に掲げる規定»`。
+  適用除外が問題となる広告、契約、契機、行為又は銀行を伴う。）ごとの一つの事実（`«第十三条の四_第四十五条の事実»`）
+  とし、第一号の相手方がすべて特定投資家であるかも同じく規定ごとの事実（`«第十三条の四_第四十五条第一号の事実»`）とする。
 * 義務は `Option (Duty …)` で、義務を負うのは銀行（`Party.person`）、負う相手は顧客（第三十四条の告知、申出の
   承諾・書面・同意、第三十七条の三・第三十七条の四の情報提供、第三十七条の六第四項の返還）又は特定の者でない
   （第三十七条第一項の表示、第四十条の業務運営）。
@@ -61,11 +62,8 @@ import Law.L356AC0000000059.Art2
 * 「遅滞なく」は open-textured であり、期限内であつたかを入力とする。「違法又は不当な行為」「不適当と
   認められる勧誘」などの判断は `status "open"` の入力とする。
 * 罰則は本条にはない（第六十三条の三等）。
-* 「指定紛争解決機関」は準用から除かれる金融商品取引法第三十七条の七の見出し（括弧書）に現れるだけで、準用される
-  規定の当事者ではない（`party` の lint: allow の理由。）。
 -/
 
--- lint: allow party 13_4/1 「指定紛争解決機関」は準用から除かれる金融商品取引法第三十七条の七の見出し（括弧書）に現れるだけで、準用される規定の当事者ではない。
 
 open Horei
 
@@ -73,10 +71,17 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
+/-- 本条: 金融商品取引法第三章第一節第五款、同章第二節第一款及び第四十五条の規定（除かれるものを除く。）を、銀行が
+行う特定預金等契約の締結について準用する（読替えは本条後段による。）。準用される規定は、以下の `applies` を付した
+宣言による。 -/
+@[provision "13_4/1", term "金融商品取引法第三章第一節第五款（第三十四条の二第六項から第八項まで（特定投資家が特定投資家以外の顧客とみなされる場合）並びに第三十四条の三第五項及び第六項（特定投資家以外の顧客である法人が特定投資家とみなされる場合）を除く。）（特定投資家）、同章第二節第一款（第三十五条から第三十六条の四まで（第一種金融商品取引業又は投資運用業を行う者の業務の範囲、第二種金融商品取引業又は投資助言・代理業のみを行う者の兼業の範囲、業務管理体制の整備、顧客の利益の保護のための体制整備、標識の掲示等、名義貸しの禁止、社債の管理の禁止等）、第三十七条第一項第二号（広告等の規制）、第三十七条の二（取引態様の事前明示義務）、第三十七条の三第一項第二号及び第六号並びに第三項（契約締結前の情報の提供等）、第三十七条の五（保証金の受領に係る書面の交付）、第三十七条の七（指定紛争解決機関との契約締結義務等）、第三十八条第一号、第二号、第七号及び第八号並びに第三十八条の二（禁止行為）、第三十九条第三項ただし書、第四項、第六項及び第七項（損失補塡等の禁止）並びに第四十条の二から第四十条の七まで（最良執行方針等、分別管理が確保されていない場合の売買等の禁止、金銭の流用が行われている場合の募集等の禁止、出資対象事業の状況に係る情報の提供が確保されていない場合の売買等の禁止、出資対象事業の状況に係る情報が提供されていない場合の募集等の禁止、特定投資家向け有価証券の売買等の制限、特定投資家向け有価証券に関する告知義務、のみ行為の禁止、店頭デリバティブ取引に関する電子情報処理組織の使用義務等）を除く。）（通則）及び第四十五条（第三号及び第四号を除く。）（雑則）の規定は、銀行が行う特定預金等契約（特定預金等（金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるものをいう。）の受入れを内容とする契約をいう。以下同じ。）の締結について準用する。この場合において、これらの規定中「金融商品取引契約」とあるのは「特定預金等契約」と、「金融商品取引業」とあるのは「特定預金等契約の締結の業務」と、これらの規定（同法第三十四条の規定を除く。）中「金融商品取引行為」とあるのは「特定預金等契約の締結」と、同法第三十四条中「顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約」とあるのは「銀行法第十三条の四に規定する特定預金等契約」と、同法第三十七条の三第一項中「掲げる事項」とあるのは「掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）」と、同条第二項中「除く。）」とあるのは「除く。）及び参考事項等」と、同項ただし書中「当該事項」とあるのは「これらの事項」と、同法第三十九条第一項第一号中「有価証券の売買その他の取引（買戻価格があらかじめ定められている買戻条件付売買その他の政令で定める取引を除く。）又はデリバティブ取引（以下この条において「有価証券売買取引等」という。）」とあるのは「特定預金等契約の締結」と、「有価証券又はデリバティブ取引（以下この条において「有価証券等」という。）」とあるのは「特定預金等契約」と、「顧客（信託会社等（信託会社又は金融機関の信託業務の兼営等に関する法律第一条第一項の認可を受けた金融機関をいう。以下同じ。）が、信託契約に基づいて信託をする者の計算において、有価証券の売買又はデリバティブ取引を行う場合にあつては、当該信託をする者を含む。以下この条において同じ。）」とあるのは「顧客」と、「補足するため」とあるのは「補足するため、当該特定預金等契約によらないで」と、同項第二号中「有価証券売買取引等」とあるのは「特定預金等契約の締結」と、「有価証券等」とあるのは「特定預金等契約」と、「追加するため」とあるのは「追加するため、当該特定預金等契約によらないで」と、同項第三号中「有価証券売買取引等」とあるのは「特定預金等契約の締結」と、「有価証券等」とあるのは「特定預金等契約」と、「追加するため、」とあるのは「追加するため、当該特定預金等契約によらないで」と、同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」と、同条第三項中「原因となるものとして内閣府令で定めるもの」とあるのは「原因となるもの」と、同法第四十五条第二号中「第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四」とあるのは「第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六」と読み替えるものとするほか、必要な技術的読替えは、政令で定める。" en "application of Chapter III, Section 1, Subsection 5, etc. of the Financial Instruments and Exchange Act to specified deposit contracts concluded by banks", entity]
+structure «第十三条の四の準用» where
+  deriving Repr, DecidableEq
+
 /-! ## 特定預金等・特定預金等契約 -/
 
 /-- 銀行が締結する（又は締結しようとする）一の契約。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", term "受入れを内容とする契約" en "contract", entity]
 structure «第十三条の四の契約» where
   deriving Repr, DecidableEq
 
@@ -95,13 +100,15 @@ structure «第十三条の四の特定預金等契約の事実» extends «銀�
   «取引の相手方たる顧客» : Ref «第十三条の四の契約» → Ref «民法».«人»
   /-- 特定預金等契約を締結した日（締結しようとする契約では締結する日。締結しなければ none）。 -/
   «第十三条の四_特定預金等契約を締結した日» : Ref «第十三条の四の契約» → Option Date
-attribute [provision "13_4/1", term "特定預金等契約を締結した日" paraphrase "同章第二節第一款" en "date of conclusion of the specified deposit contract"] «銀行法».«第十三条の四の特定預金等契約の事実».«第十三条の四_特定預金等契約を締結した日»
+attribute [provision "13_4/1", term "金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるもの" en "deposits or installment savings with a risk of loss of principal specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四の特定預金等契約の事実».«元本について損失が生ずるおそれがあるものとして内閣府令で定めるものに該当する»
+attribute [provision "13_4/1", term "受入れを内容とする" en "has as its content the acceptance of"] «銀行法».«第十三条の四の特定預金等契約の事実».«契約により受け入れる金銭»
+attribute [provision "13_4/1", term "銀行が行う" en "conducted by a bank"] «銀行法».«第十三条の四の特定預金等契約の事実».«取引の当事者たる銀行»
+attribute [provision "13_4/1", term "顧客を相手方とし" en "with a customer as the counterparty"] «銀行法».«第十三条の四の特定預金等契約の事実».«取引の相手方たる顧客»
+attribute [provision "13_4/1", term "特定預金等契約の締結" en "conclusion of the specified deposit contract"] «銀行法».«第十三条の四の特定預金等契約の事実».«第十三条の四_特定預金等契約を締結した日»
 
 /-- 括弧書: 金利、通貨の価格、金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずる
 おそれがあるものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "13_4/1", term "元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるもの"
-    en "deposits, etc. with a risk of loss of principal specified by Cabinet Office Ordinance"
-    status "delegated"]
+@[provision "13_4/1", term "金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるもの" en "deposits or installment savings with a risk of loss of principal specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四の内閣府令で定める元本割れのおそれがあるもの» (w : «第十三条の四の特定預金等契約の事実»)
     (r : Ref «受け入れる金銭») : Prop :=
   w.«元本について損失が生ずるおそれがあるものとして内閣府令で定めるものに該当する» r = true
@@ -113,7 +120,7 @@ instance (w : «第十三条の四の特定預金等契約の事実») (r : Ref 
 /-- 括弧書: 「特定預金等」とは、金利、通貨の価格、金融商品取引法第二条第十四項に規定する金融商品市場における
 相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で
 定めるものをいう。 -/
-@[provision "13_4/1", term "特定預金等" en "specified deposits, etc."]
+@[provision "13_4/1", term "特定預金等（金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるものをいう" en "specified deposits, etc."]
 def «第十三条の四の特定預金等» (w : «第十三条の四の特定預金等契約の事実») (r : Ref «受け入れる金銭») : Prop :=
   («預金» w.«to銀行の事実».«to金銭の受入れの事実» r ∨
     «定期積金等» w.«to銀行の事実».«to金銭の受入れの事実» r) ∧
@@ -124,7 +131,7 @@ instance (w : «第十三条の四の特定預金等契約の事実») (r : Ref 
   unfold «第十三条の四の特定預金等»; infer_instance
 
 /-- 括弧書: 「特定預金等契約」とは、特定預金等の受入れを内容とする契約をいう。 -/
-@[provision "13_4/1", term "特定預金等契約" en "specified deposit, etc. contract"]
+@[provision "13_4/1", term "特定預金等契約（特定預金等（金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるものをいう。）の受入れを内容とする契約をいう" en "specified deposit, etc. contract"]
 def «第十三条の四の特定預金等契約» (w : «第十三条の四の特定預金等契約の事実») (c : Ref «第十三条の四の契約») :
     Prop :=
   ∃ r, w.«契約により受け入れる金銭» c = some r ∧ «第十三条の四の特定預金等» w r
@@ -134,7 +141,7 @@ instance (w : «第十三条の四の特定預金等契約の事実») (c : Ref 
   unfold «第十三条の四の特定預金等契約»; infer_instance
 
 /-- 本文: 契約が、銀行が行う特定預金等契約の締結に関するものである（準用の対象となる）。 -/
-@[provision "13_4/1"]
+@[provision "13_4/1", term "銀行が行う特定預金等契約（特定預金等（金利、通貨の価格、同法第二条第十四項に規定する金融商品市場における相場その他の指標に係る変動によりその元本について損失が生ずるおそれがある預金又は定期積金等として内閣府令で定めるものをいう。）の受入れを内容とする契約をいう。以下同じ。）の締結" en "conclusion of a specified deposit contract conducted by a bank"]
 def «第十三条の四の準用の対象となる取引» (w : «第十三条の四の特定預金等契約の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «銀行» w.«to銀行の事実» (w.«取引の当事者たる銀行» c) ∧ «第十三条の四の特定預金等契約» w c
@@ -143,17 +150,13 @@ instance (w : «第十三条の四の特定預金等契約の事実») (c : Ref 
     Decidable («第十三条の四の準用の対象となる取引» w c) := by
   unfold «第十三条の四の準用の対象となる取引»; infer_instance
 
-/-- 準用される規定により、契約の銀行がその顧客に対して負う義務（期限 `d`）。 -/
-@[provision "13_4/1"]
-def «第十三条の四_銀行が顧客に負う義務» (w : «第十三条の四の特定預金等契約の事実»)
-    (c : Ref «第十三条の四の契約») (d : Deadline) : Duty «民法».«人» «国家行政組織法».«行政機関» :=
-  { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c),
-    deadline := d }
-
 /-! ## 顧客 -/
 
-/-- 金融商品取引法第二条第三十一項・第三項による顧客の区分。 -/
-@[provision "13_4/1"]
+-- PLACEHOLDER 323AC0000000025:2/31 «第十三条の四_金融商品取引法上の顧客の区分»
+-- PLACEHOLDER 323AC0000000025:2/3 «第十三条の四_金融商品取引法上の顧客の区分».«適格機関投資家»
+/-- 金融商品取引法第二条第三十一項・第三項による顧客の区分（特定投資家であるのは `«特定投資家以外»` 以外の区分）。
+同法が符号化されるまでは区分の入力による。 -/
+@[provision "13_4/1", term "特定投資家" en "professional investor (classification of customers under the Financial Instruments and Exchange Act)" status "external"]
 inductive «第十三条の四_金融商品取引法上の顧客の区分» where
   /-- 適格機関投資家（金融商品取引法第二条第三項第一号、同条第三十一項第一号）。 -/
   | «適格機関投資家»
@@ -164,17 +167,10 @@ inductive «第十三条の四_金融商品取引法上の顧客の区分» wher
   /-- 特定投資家以外の者。 -/
   | «特定投資家以外»
   deriving Repr, DecidableEq
-
--- PLACEHOLDER 323AC0000000025:2/31 «第十三条の四_金融商品取引法の特定投資家»
-/-- 特定投資家（金融商品取引法第二条第三十一項）。同法が符号化されるまでは区分の入力による。 -/
-@[provision "13_4/1", term "特定投資家" en "professional investor" status "external"]
-def «第十三条の四_金融商品取引法の特定投資家»
-    (k : «第十三条の四_金融商品取引法上の顧客の区分») : Prop :=
-  k ≠ .«特定投資家以外»
-
-instance (k : «第十三条の四_金融商品取引法上の顧客の区分») :
-    Decidable («第十三条の四_金融商品取引法の特定投資家» k) := by
-  unfold «第十三条の四_金融商品取引法の特定投資家»; infer_instance
+attribute [provision "13_4/1", term "適格機関投資家" en "qualified institutional investor" status "external"] «銀行法».«第十三条の四_金融商品取引法上の顧客の区分».«適格機関投資家»
+attribute [provision "13_4/1", term "国" "日本銀行" en "the State or the Bank of Japan" status "external"] «銀行法».«第十三条の四_金融商品取引法上の顧客の区分».«国又は日本銀行»
+attribute [provision "13_4/1", term "前三号に掲げるもののほか、第七十九条の二十一に規定する投資者保護基金その他の内閣府令で定める法人" en "person listed in Article 2(31)(iv)" status "external"] «銀行法».«第十三条の四_金融商品取引法上の顧客の区分».«第四号に掲げる者»
+attribute [provision "13_4/1", term "特定投資家以外の顧客" en "customer other than a professional investor" status "external"] «銀行法».«第十三条の四_金融商品取引法上の顧客の区分».«特定投資家以外»
 
 -- PLACEHOLDER 323AC0000000025:2/31/4 «第十三条の四_金融商品取引法第二条第三十一項第四号に掲げる者»
 /-- 金融商品取引法第二条第三十一項第四号に掲げる者（投資者保護基金その他の内閣府令で定める法人）。 -/
@@ -188,18 +184,6 @@ instance (k : «第十三条の四_金融商品取引法上の顧客の区分»)
     Decidable («第十三条の四_金融商品取引法第二条第三十一項第四号に掲げる者» k) := by
   unfold «第十三条の四_金融商品取引法第二条第三十一項第四号に掲げる者»; infer_instance
 
--- PLACEHOLDER 323AC0000000025:2/3 «第十三条の四_金融商品取引法の適格機関投資家»
-/-- 適格機関投資家（金融商品取引法第二条第三項第一号）。 -/
-@[provision "13_4/1", term "適格機関投資家" en "qualified institutional investor"
-    status "external"]
-def «第十三条の四_金融商品取引法の適格機関投資家»
-    (k : «第十三条の四_金融商品取引法上の顧客の区分») : Prop :=
-  k = .«適格機関投資家»
-
-instance (k : «第十三条の四_金融商品取引法上の顧客の区分») :
-    Decidable («第十三条の四_金融商品取引法の適格機関投資家» k) := by
-  unfold «第十三条の四_金融商品取引法の適格機関投資家»; infer_instance
-
 /-- 準用される規定の顧客と、第三十四条の申込みに関する事実。 -/
 @[provision "13_4/1", situation]
 structure «第十三条の四の顧客の事実» extends «第十三条の四の特定預金等契約の事実», «民法».«人の事実» where
@@ -212,19 +196,16 @@ structure «第十三条の四の顧客の事実» extends «第十三条の四�
   «同じ契約の種類に属する特定預金等契約を過去に当該特定投資家との間で締結した» : Ref «第十三条の四の契約» → Bool
   /-- 第三十四条: 第三十四条の二第一項の規定による申出ができる旨を告知した日（告知していなければ none）。 -/
   «第十三条の四の第三十四条の告知をした日» : Ref «第十三条の四の契約» → Option Date
-attribute [provision "13_4/1", term "顧客の区分" paraphrase "金融商品取引法第三章第一節第五款" en "classification of the customer under the Financial Instruments and Exchange Act"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の金融商品取引法上の区分»
-attribute [provision "13_4/1", term "申込みを受けた日" paraphrase "同法第三十四条" en "date of receipt of the application"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の申込みを受けた日»
-attribute [provision "13_4/1", term "申出ができる旨を告知した日" paraphrase "同法第三十四条" en "date of notice that a request may be made"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の第三十四条の告知をした日»
+attribute [provision "13_4/1", term "特定投資家" en "classification of the customer under the Financial Instruments and Exchange Act" status "external"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の金融商品取引法上の区分»
+attribute [provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "申込みを特定投資家（同条第三十一項第四号に掲げる者に限る。）から受け" en "received the application from the professional investor"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の申込みを受けた日»
+attribute [provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "当該申込みに係る特定預金等契約と同じ特定預金等契約の種類として内閣府令で定めるもの（以下この款において「契約の種類」という。）に属する特定預金等契約を過去に当該特定投資家との間で締結した" en "has previously concluded with the professional investor a specified deposit contract of the same contract type" status "delegated"] «銀行法».«第十三条の四の顧客の事実».«同じ契約の種類に属する特定預金等契約を過去に当該特定投資家との間で締結した»
+attribute [provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "申出ができる旨を告知し" en "notified that a request may be made"] «銀行法».«第十三条の四の顧客の事実».«第十三条の四の第三十四条の告知をした日»
 
 /-! ## 金融商品取引法第三十四条（特定投資家への告知義務） -/
 
 /-- 第三十四条: 当該申込みに係る特定預金等契約と同じ特定預金等契約の種類として内閣府令で定めるもの（契約の
 種類）に属する特定預金等契約を過去に当該特定投資家との間で締結したことがある（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34"
-    reading "金融商品取引契約" "特定預金等契約"
-    reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約"
-      "銀行法第十三条の四に規定する特定預金等契約",
-  term "同じ契約の種類に属する特定預金等契約を過去に当該特定投資家との間で締結したことがある" paraphrase "同法第三十四条" en "has previously concluded a specified deposit contract of the same contract type with the professional investor" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "当該申込みに係る特定預金等契約と同じ特定預金等契約の種類として内閣府令で定めるもの（以下この款において「契約の種類」という。）に属する特定預金等契約を過去に当該特定投資家との間で締結した" en "has previously concluded with the professional investor a specified deposit contract of the same contract type" status "delegated"]
 def «第十三条の四_同じ契約の種類の契約を過去に締結した»
     (w : «第十三条の四の顧客の事実») (c : Ref «第十三条の四の契約») : Prop :=
   w.«同じ契約の種類に属する特定預金等契約を過去に当該特定投資家との間で締結した» c = true
@@ -234,8 +215,7 @@ instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条�
   unfold «第十三条の四_同じ契約の種類の契約を過去に締結した»; infer_instance
 
 /-- 第三十四条: 当該申込みに係る特定預金等契約を締結した日。 -/
-@[provision "13_4/1", applies "323AC0000000025:34",
-  term "当該申込みに係る特定預金等契約を締結した日" paraphrase "同法第三十四条" en "date of conclusion of the specified deposit contract applied for"]
+@[provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "当該申込みに係る特定預金等契約を締結する" en "concludes the specified deposit contract applied for"]
 def «第十三条の四の申込みに係る特定預金等契約を締結した日» (w : «第十三条の四の顧客の事実»)
     (c : Ref «第十三条の四の契約») : Option Date :=
   if (w.«第十三条の四の申込みを受けた日» c).isSome then w.«第十三条の四_特定預金等契約を締結した日» c else none
@@ -245,9 +225,7 @@ def «第十三条の四の申込みに係る特定預金等契約を締結し�
 特定投資家との間で締結したことがない場合には、当該申込みに係る特定預金等契約を締結するまでに、当該特定投資家に
 対し、第三十四条の二第一項の規定による申出ができる旨を告知しなければならない。期限は締結の日（締結しなければ
 義務の履行は問われない。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34"
-    reading "金融商品取引契約" "特定預金等契約",
-  term "申出ができる旨を告知しなければならない" paraphrase "同法第三十四条" en "duty to notify professional investors"]
+@[provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等（金融商品取引業者又は登録金融機関をいう。以下同じ。）は、銀行法第十三条の四に規定する特定預金等契約（以下「特定預金等契約」という。）の申込みを特定投資家（同条第三十一項第四号に掲げる者に限る。）から受けた場合であつて、当該申込みに係る特定預金等契約と同じ特定預金等契約の種類として内閣府令で定めるもの（以下この款において「契約の種類」という。）に属する特定預金等契約を過去に当該特定投資家との間で締結したことがない場合には、当該申込みに係る特定預金等契約を締結するまでに、当該特定投資家に対し、当該特定投資家が次条第一項の規定による申出ができる旨を告知しなければならない" en "shall notify the professional investor that it may make a request"]
 def «第十三条の四_第三十四条の告知義務» (w : «第十三条の四の顧客の事実») (c : Ref «第十三条の四の契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
@@ -255,11 +233,11 @@ def «第十三条の四_第三十四条の告知義務» (w : «第十三条の
         (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) ∧
       ¬ «第十三条の四_同じ契約の種類の契約を過去に締結した» w c then
     («第十三条の四の申込みに係る特定預金等契約を締結した日» w c).map fun e =>
-      «第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.onOrBefore e)
+      { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.onOrBefore e) }
   else none
 
 /-- 第三十四条: 告知義務が生じていれば、締結までに告知している。 -/
-@[provision "13_4/1", applies "323AC0000000025:34"]
+@[provision "13_4/1", applies "323AC0000000025:34/1" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約" "銀行法第十三条の四に規定する特定預金等契約" reading "金融商品取引契約" "特定預金等契約"]
 def «第十三条の四_第三十四条の告知義務を満たす» (w : «第十三条の四の顧客の事実») (c : Ref «第十三条の四の契約») :
     Prop :=
   ∀ d ∈ («第十三条の四_第三十四条の告知義務» w c).toList,
@@ -272,8 +250,7 @@ instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条�
 /-- 第三十四条の二第一項: 特定投資家（第二条第三十一項第四号に掲げる者に限る。）は、銀行に
 対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家以外の顧客として取り扱う
 よう申し出ることができる。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/1"
-    reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/1" reading "金融商品取引契約" "特定預金等契約", term "特定投資家（第二条第三十一項第四号に掲げる者に限る。）は、金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家以外の顧客として取り扱うよう申し出ることができる" en "may request to be treated as a customer other than a professional investor"]
 def «第十三条の四_第三十四条の二第一項の申出ができる» (w : «第十三条の四の顧客の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
@@ -286,13 +263,12 @@ instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条�
 
 /-- 第三十四条の三第一項: 法人（特定投資家を除く。）は、銀行に対し、契約の種類ごとに、当該契約
 の種類に属する特定預金等契約に関して自己を特定投資家として取り扱うよう申し出ることができる。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/1" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/1" reading "金融商品取引契約" "特定預金等契約", term "法人（特定投資家を除く。）は、金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家として取り扱うよう申し出ることができる" en "a juridical person may request to be treated as a professional investor"]
 def «第十三条の四_第三十四条の三第一項の申出ができる» (w : «第十三条の四の顧客の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
   «民法».«法人» (w.«人としての事実» (w.«取引の相手方たる顧客» c)) ∧
-  ¬ «第十三条の四_金融商品取引法の特定投資家»
-    (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c))
+  (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) = .«特定投資家以外»
 
 instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条の四の契約») :
     Decidable («第十三条の四_第三十四条の三第一項の申出ができる» w c) := by
@@ -302,7 +278,7 @@ instance (w : «第十三条の四の顧客の事実») (c : Ref «第十三条�
 
 /-- 金融商品取引法第三十四条の二の一の申出（特定預金等契約の契約の種類について自己を特定投資家以外の顧客と
 して取り扱うよう申し出ること）。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", applies "323AC0000000025:34_2/2", term "前項の規定による申出" en "request", entity]
 structure «第十三条の四_第三十四条の二の申出» where
   deriving Repr, DecidableEq
 
@@ -360,35 +336,38 @@ structure «第十三条の四_第三十四条の二の申出の事実» extends
   （委任事項）。 -/
   «第十三条の四_第三十四条の二第十二項の内閣府令で定める方法により同意を得た» :
     Ref «第十三条の四_第三十四条の二の申出» → Bool
-attribute [provision "13_4/1", term "申出をした日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the request"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出をした日»
-attribute [provision "13_4/1", term "申出を受けた後最初に対象契約の締結の勧誘又は締結のいずれかを行つた日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the first solicitation or conclusion of a covered contract after receiving the request"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第三十四条の二の申出後最初に勧誘又は締結を行つた日»
-attribute [provision "13_4/1", term "承諾日" paraphrase "金融商品取引法第三章第一節第五款" en "date of acceptance of the request"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出を承諾した日»
-attribute [provision "13_4/1", term "書面を交付した日" paraphrase "金融商品取引法第三章第一節第五款" en "date of delivery of the document"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面を交付した日»
-attribute [provision "13_4/1", term "情報通信の技術を利用する方法により記載事項を提供した日" paraphrase "金融商品取引法第三章第一節第五款" en "date on which the stated matters were provided by electronic means"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の事項を電磁的方法により提供した日»
-attribute [provision "13_4/1", term "書面に承諾日を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated the acceptance date in the document"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に承諾日を記載した»
-attribute [provision "13_4/1", term "書面に対象契約の属する契約の種類を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document the contract type to which the covered contracts belong"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に契約の種類を記載した»
-attribute [provision "13_4/1", term "承諾日以後に対象契約の締結の勧誘又は締結を行う場合において申出者を特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document that the applicant will be treated as a non-professional customer from the acceptance date"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に特定投資家以外の顧客として取り扱う旨を記載した»
-attribute [provision "13_4/1", term "申出者が新たに適格機関投資家となつた日" paraphrase "金融商品取引法第三章第一節第五款" en "date on which the applicant newly became a qualified institutional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出者が新たに適格機関投資家となつた日»
-attribute [provision "13_4/1", term "特定投資家として取り扱うよう申し出た日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the request to be treated again as a professional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十項の申出をした日»
-attribute [provision "13_4/1", term "申出を承諾した日" paraphrase "金融商品取引法第三章第一節第五款" en "date of acceptance of the request to be treated again as a professional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十項の申出を承諾した日»
-attribute [provision "13_4/1", term "書面により復帰申出者の同意を得た日" paraphrase "金融商品取引法第三章第一節第五款" en "date on which the returning applicant's written consent was obtained"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十一項の書面による同意を得た日»
-attribute [provision "13_4/1", term "情報通信の技術を利用する方法により同意を得た日" paraphrase "金融商品取引法第三章第一節第五款" en "date on which consent was obtained by electronic means"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十一項の同意を電磁的方法により得た日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家以外の顧客として取り扱うよう申し出る" en "requested the financial instruments business operator, etc. to be treated as a customer other than a professional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四の特定投資家以外の顧客として取り扱う申出»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/1", term "自己を特定投資家以外の顧客として取り扱うよう申し出る" en "requested to be treated as a customer other than a professional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出をした日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/2" reading "金融商品取引契約" "特定預金等契約", term "前項の規定による申出を受けた後最初に当該申出に係る契約の種類に属する特定預金等契約（以下この条において「対象契約」という。）の締結の勧誘又は締結のいずれかを行う" en "first solicits or concludes a covered contract after receiving the request"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第三十四条の二の申出後最初に勧誘又は締結を行つた日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/2", term "当該申出を承諾し" en "accepted the request"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出を承諾した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/3", term "書面を交付し" en "delivered the document"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面を交付した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/3/1", term "前項の規定により承諾する日（以下この条において「承諾日」という。）" en "the date of acceptance (acceptance date)"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に承諾日を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/3/2", term "対象契約の属する契約の種類" en "the contract type to which the covered contracts belong"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に契約の種類を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/3/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、当該申出者を特定投資家以外の顧客として取り扱う旨" en "that the applicant will be treated as a customer other than a professional investor when covered contracts are solicited or concluded on or after the acceptance date"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に特定投資家以外の顧客として取り扱う旨を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/3/4", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の書面に内閣府令で定める事項を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/4", term "前項の規定による書面の交付に代えて、政令で定めるところにより、申出者の承諾を得て、当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより提供する" en "provided the matters by electronic or other information and communications technology in lieu of delivering the document"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第三項の事項を電磁的方法により提供した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/4", term "政令で定めるところにより、申出者の承諾を得て、当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "with the applicant's consent, by a method using information and communications technology specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第四項の内閣府令で定める方法により申出者の承諾を得て提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/9", term "承諾日以後に申出者が新たに適格機関投資家となつた" en "the applicant newly became a qualified institutional investor on or after the acceptance date"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二の申出者が新たに適格機関投資家となつた日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/10", term "自己を再び特定投資家として取り扱うよう申し出る" en "requested to be treated again as a professional investor"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十項の申出をした日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/11", term "前項の規定による申出を承諾する" en "accepts the request under the preceding paragraph"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十項の申出を承諾した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/11", term "書面により、当該申出をした者（次項において「復帰申出者」という。）の同意を得" en "obtained by a document the consent of the returning applicant"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十一項の書面による同意を得た日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項を記載した" en "stating the date of acceptance under this paragraph and other matters specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十一項の書面に内閣府令で定める事項を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/12", term "前項の規定による書面による同意に代えて、政令で定めるところにより、復帰申出者の承諾を得て、当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより得る" en "obtained consent by information and communications technology in lieu of consent by document"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十一項の同意を電磁的方法により得た日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_2/12", term "政令で定めるところにより、復帰申出者の承諾を得て、当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "with the returning applicant's consent, by a method specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の二の申出の事実».«第十三条の四_第三十四条の二第十二項の内閣府令で定める方法により同意を得た»
 
 /-- 第三十四条の二第二項（読替え後）: 銀行は、前項の規定による申出を受けた後最初に対象契約の
 締結の勧誘又は締結のいずれかを行うまでに、当該申出を承諾しなければならない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/2"
-    reading "金融商品取引契約" "特定預金等契約",
-  term "当該申出を承諾しなければならない" context "第三十四条の二第二項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to accept a request to be treated as a non-professional investor"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/2" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等は、前項の規定による申出を受けた後最初に当該申出に係る契約の種類に属する特定預金等契約（以下この条において「対象契約」という。）の締結の勧誘又は締結のいずれかを行うまでに、当該申出を承諾しなければならない" en "shall accept the request"]
 def «第十三条の四_第三十四条の二第二項の承諾義務» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_第三十四条の二の申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四_第三十四条の二第一項の申出ができる» w.«to第十三条の四の顧客の事実» c then
     (w.«第三十四条の二の申出後最初に勧誘又は締結を行つた日» r).map fun e =>
-      «第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.onOrBefore e)
+      { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.onOrBefore e) }
   else none
 
 /-- 第三十四条の二第二項: 承諾義務が生じていれば、最初の勧誘又は締結までに承諾している。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/2"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/2" reading "金融商品取引契約" "特定預金等契約"]
 def «第十三条の四_第三十四条の二第二項の承諾義務を満たす» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   ∀ d ∈ («第十三条の四_第三十四条の二第二項の承諾義務» w c r).toList,
@@ -400,8 +379,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (c
   unfold «第十三条の四_第三十四条の二第二項の承諾義務を満たす»; infer_instance
 
 /-- 第三十四条の二第三項第四号: その他内閣府令で定める事項を記載した（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/3/4",
-  term "内閣府令で定める事項" context "第三十四条の二第三項第四号" paraphrase "金融商品取引法第三章第一節第五款" en "matters specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/3/4", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の二第三項第四号の事項を記載した» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   w.«第十三条の四_第三十四条の二第三項の書面に内閣府令で定める事項を記載した» r = true
@@ -413,7 +391,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
 /-- 第三十四条の二第三項各号（読替え後）: 書面に、承諾日、対象契約の属する契約の種類、承諾日以後に対象契約の
 締結の勧誘又は締結を行う場合において申出者を特定投資家以外の顧客として取り扱う旨、その他内閣府令で定める
 事項を記載した。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/3"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/3", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第十三条の四_第三十四条の二第三項の事項を記載した» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   w.«第十三条の四_第三十四条の二第三項の書面に承諾日を記載した» r = true ∧
@@ -427,8 +405,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
 
 /-- 第三十四条の二第四項: 書面の交付に代えて、政令で定めるところにより申出者の承諾を得て、内閣府令で定める
 方法により記載事項を提供した（委任事項）。この場合、書面を交付したものとみなす。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/4",
-  term "内閣府令で定める方法" context "第三十四条の二第四項" paraphrase "金融商品取引法第三章第一節第五款" en "electronic method specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/4", term "政令で定めるところにより、申出者の承諾を得て、当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "with the applicant's consent, by a method using information and communications technology specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の二第四項の方法による提供» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   w.«第十三条の四_第三十四条の二第四項の内閣府令で定める方法により申出者の承諾を得て提供した» r = true
@@ -438,7 +415,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
   unfold «第十三条の四_第三十四条の二第四項の方法による提供»; infer_instance
 
 /-- 第三十四条の二第三項・第四項: 書面を交付した日（第四項の方法による提供の日を含む。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/4"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/4", term "当該書面を交付したものとみなす" en "deemed to have delivered the document"]
 def «第十三条の四_第三十四条の二の書面を交付した日» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : List Date :=
   (w.«第十三条の四_第三十四条の二第三項の書面を交付した日» r).toList ++
@@ -448,14 +425,13 @@ def «第十三条の四_第三十四条の二の書面を交付した日» (w :
 
 /-- 第三十四条の二第三項（読替え後）: 銀行は、前項の規定により承諾する場合には、申出者に対し、
 あらかじめ、同項各号に掲げる事項を記載した書面を交付しなければならない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/3",
-  term "書面を交付しなければならない" context "第三十四条の二第三項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to deliver a document on treating a professional investor as a non-professional"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/3", term "金融商品取引業者等は、前項の規定により承諾する場合には、第一項の規定による申出をした特定投資家（以下この条において「申出者」という。）に対し、あらかじめ、次に掲げる事項を記載した書面を交付しなければならない" en "shall deliver a document to the applicant in advance"]
 def «第十三条の四_第三十四条の二第三項の書面交付義務» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_第三十四条の二の申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四_第三十四条の二第一項の申出ができる» w.«to第十三条の四の顧客の事実» c then
     (w.«第十三条の四_第三十四条の二の申出を承諾した日» r).map fun e =>
-      «第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.inAdvanceOf e)
+      { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.inAdvanceOf e) }
   else none
 
 /-- 第三十四条の二第三項: 書面交付義務が生じていれば、あらかじめ、各号の事項を記載した書面を交付している。 -/
@@ -473,7 +449,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (c
 
 /-- 第三十四条の二第十項（読替え後）: 申出者は、承諾日以後いつでも、銀行に対し、対象契約に
 関して自己を再び特定投資家として取り扱うよう申し出ることができる。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/10"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/10", term "申出者は、承諾日以後いつでも、金融商品取引業者等に対し、対象契約に関して自己を再び特定投資家として取り扱うよう申し出ることができる" en "may request to be treated again as a professional investor"]
 def «第十三条の四_第三十四条の二第十項の申出ができる» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_第三十四条の二の申出») (d : Date) : Prop :=
   «第十三条の四_第三十四条の二第一項の申出ができる» w.«to第十三条の四の顧客の事実» c ∧
@@ -485,8 +461,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (c
   unfold «第十三条の四_第三十四条の二第十項の申出ができる»; infer_instance
 
 /-- 第三十四条の二第十一項: 書面に承諾をする日その他の内閣府令で定める事項を記載した（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/11",
-  term "承諾をする日その他の内閣府令で定める事項" context "第三十四条の二第十一項" paraphrase "金融商品取引法第三章第一節第五款" en "matters specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項を記載した" en "stating the date of acceptance under this paragraph and other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の二第十一項の事項を記載した» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   w.«第十三条の四_第三十四条の二第十一項の書面に内閣府令で定める事項を記載した» r = true
@@ -497,8 +472,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
 
 /-- 第三十四条の二第十二項: 書面による同意に代えて、政令で定めるところにより復帰申出者の承諾を得て、内閣府令で
 定める方法により同意を得た（委任事項）。この場合、書面による同意を得たものとみなす。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/12",
-  term "内閣府令で定める方法" context "第三十四条の二第十二項" paraphrase "金融商品取引法第三章第一節第五款" en "electronic method of consent specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/12", term "政令で定めるところにより、復帰申出者の承諾を得て、当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "with the returning applicant's consent, by a method specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の二第十二項の方法による同意» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : Prop :=
   w.«第十三条の四_第三十四条の二第十二項の内閣府令で定める方法により同意を得た» r = true
@@ -508,7 +482,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
   unfold «第十三条の四_第三十四条の二第十二項の方法による同意»; infer_instance
 
 /-- 第三十四条の二第十一項・第十二項: 書面による同意を得た日（第十二項の方法による同意の日を含む。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/12"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/12", term "当該書面による同意を得たものとみなす" en "deemed to have obtained consent by document"]
 def «第十三条の四_第三十四条の二第十一項の同意を得た日» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») : List Date :=
   (w.«第十三条の四_第三十四条の二第十一項の書面による同意を得た日» r).toList ++
@@ -518,15 +492,14 @@ def «第十三条の四_第三十四条の二第十一項の同意を得た日�
 
 /-- 第三十四条の二第十一項: 銀行は、前項の規定による申出を承諾する場合には、あらかじめ、承諾を
 する日その他の内閣府令で定める事項を記載した書面により、復帰申出者の同意を得なければならない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/11",
-  term "復帰申出者の同意を得なければならない" paraphrase "金融商品取引法第三章第一節第五款" en "duty to obtain consent before treating a person again as a professional investor"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/11", term "金融商品取引業者等は、前項の規定による申出を承諾する場合には、あらかじめ、この項の規定による承諾をする日その他の内閣府令で定める事項を記載した書面により、当該申出をした者（次項において「復帰申出者」という。）の同意を得なければならない" en "shall obtain the consent of the returning applicant in advance"]
 def «第十三条の四_第三十四条の二第十一項の同意取得義務» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_第三十四条の二の申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match w.«第十三条の四_第三十四条の二第十項の申出をした日» r, w.«第十三条の四_第三十四条の二第十項の申出を承諾した日» r with
   | some s, some b =>
     if «第十三条の四_第三十四条の二第十項の申出ができる» w c r s then
-      some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.inAdvanceOf b))
+      some ({ obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.inAdvanceOf b) })
     else none
   | _, _ => none
 
@@ -545,7 +518,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (c
 
 /-- 第三十四条の二第九項: 承諾日以後に申出者が新たに適格機関投資家となつた場合には、その日以後は、第五項の
 規定は適用しない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/9"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/9", term "承諾日以後に申出者が新たに適格機関投資家となつた場合には、当該申出者が適格機関投資家となつた日以後は、第五項から前項までの規定は、適用しない" en "paragraphs 5 to 8 do not apply after the applicant becomes a qualified institutional investor"]
 def «第十三条の四_第三十四条の二第九項_適格機関投資家となつた後» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») (d : Date) : Prop :=
   ∃ q, w.«第十三条の四_第三十四条の二の申出者が新たに適格機関投資家となつた日» r = some q ∧ q ≤ d
@@ -556,7 +529,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
 
 /-- 第三十四条の二第十三項: 第十一項の規定による承諾をした場合には、その承諾をした日以後（新たに第二項の
 規定により承諾する日の前日まで）は、第五項の規定は適用しない（新たな承諾は新たな申出で表す。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/13"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/13", term "金融商品取引業者等が第十一項の規定による承諾をした場合には、同項の規定による承諾をした日以後新たに第二項の規定により承諾する日の前日までの間は、第五項、第六項及び第八項の規定は、適用しない" en "paragraphs 5, 6 and 8 do not apply after acceptance under paragraph 11"]
 def «第十三条の四_第三十四条の二第十三項_復帰の承諾後» (w : «第十三条の四_第三十四条の二の申出の事実»)
     (r : Ref «第十三条の四_第三十四条の二の申出») (d : Date) : Prop :=
   ∃ b, w.«第十三条の四_第三十四条の二第十項の申出を承諾した日» r = some b ∧ b ≤ d
@@ -569,7 +542,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (r
 交付をした場合であつて、申出者が、承諾日以後に行う対象契約の締結の勧誘の相手方（第一号）又は承諾日以後に締結
 する対象契約の相手方（第二号）である場合には、当該申出者は、特定投資家以外の顧客とみなす。d は勧誘
 又は締結を行う日。第九項・第十三項の場合を除く。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/5"]
+@[provision "13_4/1", applies "323AC0000000025:34_2/5", term "金融商品取引業者等が第二項の規定による承諾及び第三項の規定による書面の交付をした場合であつて、申出者が次に掲げる者である場合におけるこの法律（第二十九条の五第三項及びこの款を除く。）の規定の適用については、当該申出者は、特定投資家以外の顧客とみなす" en "the applicant is deemed a customer other than a professional investor"]
 def «第十三条の四_第三十四条の二第五項_特定投資家以外の顧客とみなされる»
     (w : «第十三条の四_第三十四条の二の申出の事実») (c : Ref «第十三条の四の契約»)
     (r : Ref «第十三条の四_第三十四条の二の申出») (d : Date) : Prop :=
@@ -589,7 +562,7 @@ instance (w : «第十三条の四_第三十四条の二の申出の事実») (c
 
 /-- 金融商品取引法第三十四条の三第一項（法人）又は第三十四条の四第一項（個人）の一の申出（特定預金等契約の
 契約の種類について自己を特定投資家として取り扱うよう申し出ること）。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2", term "前項の規定による申出" en "request", entity]
 structure «第十三条の四_特定投資家として取り扱う申出» where
   deriving Repr, DecidableEq
 
@@ -673,28 +646,34 @@ structure «第十三条の四_第三十四条の三の申出の事実» extends
     Ref «第十三条の四_特定投資家として取り扱う申出» → Option Date
   /-- 第三十四条の四第二項: 個人の申出者が第一項各号のいずれかに該当することを確認したか。 -/
   «第十三条の四_第三十四条の四第二項の確認をした» : Ref «第十三条の四_特定投資家として取り扱う申出» → Bool
-attribute [provision "13_4/1", term "申出をした日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_特定投資家として取り扱う申出をした日»
-attribute [provision "13_4/1", term "更新申出に係る前回の期限日" paraphrase "金融商品取引法第三章第一節第五款" en "previous expiry date, for a renewal request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_更新申出に係る前回の期限日»
-attribute [provision "13_4/1", term "承諾日" paraphrase "金融商品取引法第三章第一節第五款" en "date of acceptance of the request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_特定投資家として取り扱う申出を承諾した日»
-attribute [provision "13_4/1", term "書面により申出者の同意を得た日" paraphrase "金融商品取引法第三章第一節第五款" en "date on which the applicant's written consent was obtained"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面による同意を得た日»
-attribute [provision "13_4/1", term "書面に承諾日を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated the acceptance date in the document"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に承諾日を記載した»
-attribute [provision "13_4/1", term "書面に記載した期限日" paraphrase "金融商品取引法第三章第一節第五款" en "expiry date stated in the document"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に記載した期限日»
-attribute [provision "13_4/1", term "書面に対象契約の属する契約の種類を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document the contract type to which the covered contracts belong"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に契約の種類を記載した»
-attribute [provision "13_4/1", term "保護に欠けることとなるおそれがある旨を申出者が理解している旨を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document that the applicant understands that a person unsuited to professional investor treatment may lack protection"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に第四号ロの事項を理解している旨を記載した»
-attribute [provision "13_4/1", term "期限日以前に対象契約の締結の勧誘又は締結を行う場合において申出者を特定投資家として取り扱う旨を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document that the applicant will be treated as a professional investor until the expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に期限日以前は特定投資家として取り扱う旨を記載した»
-attribute [provision "13_4/1", term "期限日後に対象契約の締結の勧誘又は締結を行う場合において申出者を特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "金融商品取引法第三章第一節第五款" en "has stated in the document that the applicant will be treated as a non-professional customer after the expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に期限日後は特定投資家以外の顧客として取り扱う旨を記載した»
-attribute [provision "13_4/1", term "期限日として内閣府令で定める日" paraphrase "金融商品取引法第三章第一節第五款" en "date specified by Cabinet Office Ordinance as the expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»
-attribute [provision "13_4/1", term "更新申出をすることができるまでの内閣府令で定める期間" paraphrase "金融商品取引法第三章第一節第五款" en "period specified by Cabinet Office Ordinance before which a renewal request may be made"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第七項の内閣府令で定める期間»
-attribute [provision "13_4/1", term "特定投資家以外の顧客として取り扱うよう申し出た日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the request to be treated again as a non-professional customer"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第九項の申出をした日»
-attribute [provision "13_4/1", term "申出を受けた後最初に対象契約の締結の勧誘又は締結のいずれかを行つた日" paraphrase "金融商品取引法第三章第一節第五款" en "date of the first solicitation or conclusion of a covered contract after receiving the request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第三十四条の三第九項の申出後最初に勧誘又は締結を行つた日»
-attribute [provision "13_4/1", term "書面を交付した日" paraphrase "金融商品取引法第三章第一節第五款" en "date of delivery of the document"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第十一項の書面を交付した日»
-attribute [provision "13_4/1", term "書面を交付した日" paraphrase "金融商品取引法第三章第一節第五款" en "date of delivery of the document"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第二項の書面を交付した日»
-attribute [provision "13_4/1", term "申出者が前項各号のいずれかに該当することを確認した" paraphrase "金融商品取引法第三章第一節第五款" en "has confirmed that the applicant falls under any item of paragraph 1"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第二項の確認をした»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家として取り扱うよう申し出る" en "requested the financial instruments business operator, etc. to be treated as a professional investor"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四の特定投資家として取り扱う申出»
+attribute [provision "13_4/1", applies "323AC0000000025:34_4/1/1", term "商法第五百三十五条に規定する匿名組合契約を締結した営業者である個人（内閣府令で定めるものを除く。）その他これに類するものとして内閣府令で定める個人" en "individual who is an operator under an anonymous partnership agreement or a similar individual specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第一項第一号の内閣府令で定める個人に該当する»
+attribute [provision "13_4/1", applies "323AC0000000025:34_4/1/2", term "前号に掲げるもののほか、その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件に該当する個人" en "individual meeting the requirements specified by Cabinet Office Ordinance as equivalent to a professional investor" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第一項第二号の内閣府令で定める要件に該当する»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/1", term "自己を特定投資家として取り扱うよう申し出る" en "requested to be treated as a professional investor"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_特定投資家として取り扱う申出をした日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/8", term "前回の期限日" en "previous expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_更新申出に係る前回の期限日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2", term "前項の規定による申出を承諾する" en "accepts the request under the preceding paragraph"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_特定投資家として取り扱う申出を承諾した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2" reading "金融商品取引契約" "特定預金等契約", term "書面により、当該申出をした法人（以下この条において「申出者」という。）の同意を得" en "obtained by a document the consent of the applicant"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面による同意を得た日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/1", term "この項の規定による承諾をする日（以下この条において「承諾日」という。）" en "the date of acceptance (acceptance date)"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に承諾日を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/2", term "当該申出に係る契約の種類に属する金融商品取引契約（以下この条において「対象契約」という。）の締結の勧誘又は締結をする場合において、申出者を特定投資家として取り扱う期間の末日（以下この条において「期限日」という。）" en "the last day of the period of treatment as a professional investor (expiry date)"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に記載した期限日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/3", term "対象契約の属する契約の種類" en "the contract type to which the covered contracts belong"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に契約の種類を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/4/1", term "特定投資家が金融商品取引業者等から対象契約の締結の勧誘を受け、又は当該金融商品取引業者等に対象契約の申込みをし、若しくは当該金融商品取引業者等と対象契約を締結する場合におけるこの法律の規定の適用の特例の内容として内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance as the special application of this Act" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に第四号イの事項を理解している旨を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/4/2", term "対象契約に関して特定投資家として取り扱われることがその知識、経験及び財産の状況に照らして適当ではない者が特定投資家として取り扱われる場合には、当該者の保護に欠けることとなるおそれがある旨" en "that a person unsuited to be treated as a professional investor may lack protection"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に第四号ロの事項を理解している旨を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/5", term "期限日以前に対象契約の締結の勧誘又は締結をする場合において、当該申出者を特定投資家として取り扱う旨" en "that the applicant will be treated as a professional investor on or before the expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に期限日以前は特定投資家として取り扱う旨を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/6", term "期限日後に対象契約の締結の勧誘又は締結をする場合において、当該申出者を特定投資家以外の顧客として取り扱う旨" en "that the applicant will be treated as a customer other than a professional investor after the expiry date"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に期限日後は特定投資家以外の顧客として取り扱う旨を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2/7", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の書面に内閣府令で定める事項を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/2", term "当該経過する日前で内閣府令で定める日" en "a date before that day specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/7", term "内閣府令で定める期間" en "period specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第七項の内閣府令で定める期間»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/9", term "自己を再び特定投資家以外の顧客として取り扱うよう申し出る" en "requested to be treated again as a customer other than a professional investor"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第九項の申出をした日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/10", term "前項の規定による申出を受けた後最初に対象契約の締結の勧誘又は締結のいずれかを行う" en "first solicits or concludes a covered contract after receiving the request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第三十四条の三第九項の申出後最初に勧誘又は締結を行つた日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/10", term "当該申出を承諾し" en "accepted the request"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第九項の申出を承諾した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/11", term "書面を交付し" en "delivered the document"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第十一項の書面を交付した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_3/11", term "前項の規定による承諾をする日その他の内閣府令で定める事項を記載した" en "stating the date of acceptance and other matters specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第十一項の書面に内閣府令で定める事項を記載した»
+attribute [provision "13_4/1", applies "323AC0000000025:34_4/2", term "前条第二項第四号イ及びロに掲げる事項を記載した書面を交付する" en "delivers a document stating the matters in Article 34-3(2)(iv)(a) and (b)"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第二項の書面を交付した日»
+attribute [provision "13_4/1", applies "323AC0000000025:34_4/2", term "申出者が前項各号に掲げる者のいずれかに該当することを確認し" en "confirmed that the applicant falls under any item of the preceding paragraph"] «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の四第二項の確認をした»
 
 /-- 第三十四条の四第一項第一号: 匿名組合契約を締結した営業者である個人（内閣府令で定めるものを除く。）その他
 これに類するものとして内閣府令で定める個人（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_4/1/1",
-  term "匿名組合契約を締結した営業者である個人その他これに類するものとして内閣府令で定める個人" paraphrase "金融商品取引法第三章第一節第五款" en "individual operator of an anonymous partnership or similar individual" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_4/1/1", term "商法第五百三十五条に規定する匿名組合契約を締結した営業者である個人（内閣府令で定めるものを除く。）その他これに類するものとして内閣府令で定める個人" en "individual who is an operator under an anonymous partnership agreement or a similar individual specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の四第一項第一号の個人» (w : «第十三条の四_第三十四条の三の申出の事実»)
     («申出者» : Ref «民法».«人») : Prop :=
   w.«第十三条の四_第三十四条の四第一項第一号の内閣府令で定める個人に該当する» «申出者» = true
@@ -705,8 +684,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (p
 
 /-- 第三十四条の四第一項第二号: その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で
 定める要件に該当する個人（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_4/1/2",
-  term "特定投資家に相当する者として内閣府令で定める要件に該当する個人" paraphrase "金融商品取引法第三章第一節第五款" en "individual meeting requirements equivalent to a professional investor" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_4/1/2", term "前号に掲げるもののほか、その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件に該当する個人" en "individual meeting the requirements specified by Cabinet Office Ordinance as equivalent to a professional investor" status "delegated"]
 def «第十三条の四_第三十四条の四第一項第二号の個人» (w : «第十三条の四_第三十四条の三の申出の事実»)
     («申出者» : Ref «民法».«人») : Prop :=
   w.«第十三条の四_第三十四条の四第一項第二号の内閣府令で定める要件に該当する» «申出者» = true
@@ -717,13 +695,12 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (p
 
 /-- 第三十四条の四第一項: 次に掲げる個人（適格機関投資家を除く。）は、銀行に対し、契約の種類ご
 とに、特定預金等契約に関して自己を特定投資家として取り扱うよう申し出ることができる。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_4/1" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:34_4/1" reading "金融商品取引契約" "特定預金等契約", term "次に掲げる個人（適格機関投資家を除く。）は、金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家として取り扱うよう申し出ることができる" en "an individual listed may request to be treated as a professional investor"]
 def «第十三条の四_第三十四条の四第一項の申出ができる» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
   «民法».«個人» (w.«人としての事実» (w.«取引の相手方たる顧客» c)) ∧
-  ¬ «第十三条の四_金融商品取引法の適格機関投資家»
-    (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) ∧
+  (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) ≠ .«適格機関投資家» ∧
   («第十三条の四_第三十四条の四第一項第一号の個人» w (w.«取引の相手方たる顧客» c) ∨
     «第十三条の四_第三十四条の四第一項第二号の個人» w (w.«取引の相手方たる顧客» c))
 
@@ -735,14 +712,13 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 の三第二項第四号イ及びロに掲げる事項を記載した書面を交付する（第三項において準用する第三十四条の二第四項の
 電磁的方法を含む。）とともに、申出者が前項各号のいずれかに該当することを確認しなければならない。期限の定めが
 なく、第三十四条の三第二項の承諾の前提である（第六項による読替え）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_4/2",
-  term "確認しなければならない" context "第三十四条の四第二項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to deliver a document to and verify an individual applicant"]
+@[provision "13_4/1", applies "323AC0000000025:34_4/2", term "金融商品取引業者等は、前項の規定による申出を受けた場合には、当該申出をした個人（以下この条において「申出者」という。）に対し、前条第二項第四号イ及びロに掲げる事項を記載した書面を交付するとともに、申出者が前項各号に掲げる者のいずれかに該当することを確認しなければならない" en "shall deliver a document to the applicant and confirm that the applicant falls under an item"]
 def «第十三条の四_第三十四条の四第二項の書面交付及び確認義務» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (_r : Ref «第十三条の四_特定投資家として取り扱う申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
       «民法».«個人» (w.«人としての事実» (w.«取引の相手方たる顧客» c)) then
-    some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c .continuing)
+    some ({ obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := .continuing })
   else none
 
 /-- 第三十四条の四第二項: 義務が生じていれば、書面を交付し、確認している。 -/
@@ -760,7 +736,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 
 /-- 第三十四条の三第一項・第三十四条の四第一項: 顧客が法人であれば第三十四条の三第一項の、個人であれば第三十四条
 の四第一項の申出ができる者である。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/1"]
+@[provision "13_4/1", applies "323AC0000000025:34_5", term "特定投資家以外の顧客が特定投資家とみなされる場合" en "cases where a customer other than a professional investor is deemed a professional investor"]
 def «第十三条の四_特定投資家として取り扱う申出ができる» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四_第三十四条の三第一項の申出ができる» w.«to第十三条の四の顧客の事実» c ∨
@@ -771,8 +747,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
   unfold «第十三条の四_特定投資家として取り扱う申出ができる»; infer_instance
 
 /-- 第三十四条の三第二項後段・第八項: 期限日の起算日。更新申出の場合は前回の期限日の翌日、それ以外は承諾日 a。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/8"
-    reading "第一号に規定する承諾日" "前回の期限日の翌日"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/8", term "第二項中「第一号に規定する承諾日」とあるのは「前回の期限日の翌日」" en "in paragraph 2, \"the acceptance date prescribed in item 1\" is read as \"the day following the previous expiry date\""]
 def «第十三条の四_第三十四条の三の起算日» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Date :=
   match w.«第十三条の四_更新申出に係る前回の期限日» r with
@@ -781,8 +756,7 @@ def «第十三条の四_第三十四条の三の起算日» (w : «第十三条
 
 /-- 第三十四条の三第二項後段: 期限日は、起算日から起算して一年を経過する日（内閣府令で定める場合にあつては、
 当該経過する日前で内閣府令で定める日）としなければならない。a は承諾日。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2",
-  term "期限日" paraphrase "金融商品取引法第三章第一節第五款" en "expiry date of professional investor treatment"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2" reading "金融商品取引契約" "特定預金等契約", term "第二号に規定する期限日は、第一号に規定する承諾日から起算して一年を経過する日（内閣府令で定める場合にあつては、当該経過する日前で内閣府令で定める日）としなければならない" en "the expiry date shall be the day on which one year elapses from the acceptance date"]
 def «第十三条の四_第三十四条の三の期限日とすべき日» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Date :=
   match w.«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日» r with
@@ -790,8 +764,7 @@ def «第十三条の四_第三十四条の三の期限日とすべき日» (w :
   | none => Period.endFrom («第十三条の四_第三十四条の三の起算日» w r a) (.years 1)
 
 /-- 第三十四条の三第二項第四号イ: 特定投資家が対象契約の締結の勧誘を受け、又は申込みをし、若しくは対象契約を締結する場合におけるこの法律の規定の適用の特例の内容として内閣府令で定める事項（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2/4/1",
-  term "適用の特例の内容として内閣府令で定める事項" paraphrase "金融商品取引法第三章第一節第五款" en "matters of special application specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2/4/1", term "特定投資家が金融商品取引業者等から対象契約の締結の勧誘を受け、又は当該金融商品取引業者等に対象契約の申込みをし、若しくは当該金融商品取引業者等と対象契約を締結する場合におけるこの法律の規定の適用の特例の内容として内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance as the special application of this Act" status "delegated"]
 def «第十三条の四_第三十四条の三第二項第四号イの事項を記載した» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十三条の四_第三十四条の三第二項の書面に第四号イの事項を理解している旨を記載した» r = true
@@ -801,8 +774,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
   unfold «第十三条の四_第三十四条の三第二項第四号イの事項を記載した»; infer_instance
 
 /-- 第三十四条の三第二項第七号: その他内閣府令で定める事項（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2/7",
-  term "内閣府令で定める事項" context "第三十四条の三第二項第七号" paraphrase "金融商品取引法第三章第一節第五款" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2/7", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の三第二項第七号の事項を記載した» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十三条の四_第三十四条の三第二項の書面に内閣府令で定める事項を記載した» r = true
@@ -814,7 +786,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 /-- 第三十四条の三第二項各号（読替え後）: 書面に承諾日、期限日（後段により定めるべき日）、契約の種類、第四号イ
 及びロを申出者が理解している旨、期限日以前は特定投資家として、期限日後は特定投資家以外の顧客として取り扱う旨
 その他内閣府令で定める事項を記載した。a は承諾日。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第十三条の四_第三十四条の三第二項の事項を記載した» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Prop :=
   w.«第十三条の四_第三十四条の三第二項の書面に承諾日を記載した» r = true ∧
@@ -834,18 +806,17 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 /-- 第三十四条の三第二項（第三十四条の四第六項による準用を含む。）: 銀行は、申出を承諾する場合には、
 あらかじめ、各号に掲げる事項を記載した書面により（第三項において準用する第三十四条の二第十二項の電磁的方法に
 よる同意を含む。）、申出者の同意を得なければならない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2",
-  term "申出者の同意を得なければならない" context "第三十四条の三第二項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to obtain consent before treating a customer as a professional investor"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等は、前項の規定による申出を承諾する場合には、あらかじめ、次に掲げる事項を記載した書面により、当該申出をした法人（以下この条において「申出者」という。）の同意を得なければならない" en "shall obtain the consent of the applicant in advance"]
 def «第十三条の四_第三十四条の三第二項の同意取得義務» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四_特定投資家として取り扱う申出ができる» w c then
     (w.«第十三条の四_特定投資家として取り扱う申出を承諾した日» r).map fun e =>
-      «第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.inAdvanceOf e)
+      { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.inAdvanceOf e) }
   else none
 
 /-- 第三十四条の三第二項: 同意取得義務が生じていれば、あらかじめ、事項を記載した書面により同意を得ている。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/2"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/2" reading "金融商品取引契約" "特定預金等契約"]
 def «第十三条の四_第三十四条の三第二項の同意取得義務を満たす» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   ∀ d ∈ («第十三条の四_第三十四条の三第二項の同意取得義務» w c r).toList,
@@ -860,7 +831,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 
 /-- 第三十四条の三第三項: 第三十四条の二第十二項の規定（電磁的方法による同意）は、第二項の書面による同意に
 ついて準用する。同意を得た日は電磁的方法によるものを含めて入力する。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/3"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/3", term "前条第十二項の規定は、前項の規定による書面による同意について準用する" en "Article 34-2(12) applies mutatis mutandis to consent by document"]
 def «第十三条の四_第三十四条の三第三項_同意を得た» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   «第十三条の四_特定投資家として取り扱う申出ができる» w c ∧
@@ -874,7 +845,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 /-- 第三十四条の三第七項・第八項: 申出者は、期限日以前に更新申出をする場合には、承諾日（前回が更新申出による
 ものであつたときは前回の期限日の翌日）から起算して内閣府令で定める期間を経過する日以後にしなければならない。
 r は前回の申出、a は前回の承諾日、s は更新申出の日。更新申出がこの時期に適合する。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/7"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/7", term "申出者は、期限日以前に対象契約の属する契約の種類に係る第一項の規定による申出（次項において「更新申出」という。）をする場合には、承諾日から起算して内閣府令で定める期間を経過する日以後にしなければならない" en "a renewal request shall be made on or after the day on which the period specified by Cabinet Office Ordinance elapses"]
 def «第十三条の四_第三十四条の三第七項_更新申出の時期に適合する» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a s : Date) : Prop :=
   Period.endFrom («第十三条の四_第三十四条の三の起算日» w r a)
@@ -886,7 +857,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 
 /-- 第三十四条の三第九項: 申出者は、承諾日以後いつでも、対象契約に関して自己を再び特定投資家以外の顧客として
 取り扱うよう申し出ることができる。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/9"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/9", term "申出者は、承諾日以後いつでも、金融商品取引業者等に対し、対象契約に関して自己を再び特定投資家以外の顧客として取り扱うよう申し出ることができる" en "may request to be treated again as a customer other than a professional investor"]
 def «第十三条の四_第三十四条の三第九項の申出ができる» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») (d : Date) : Prop :=
   «第十三条の四_特定投資家として取り扱う申出ができる» w c ∧
@@ -899,8 +870,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 
 /-- 第三十四条の三第十項（第三十四条の四第五項を含む。読替え後）: 銀行は、第九項の申出を受けた後
 最初に対象契約の締結の勧誘又は締結のいずれかを行うまでに、当該申出を承諾しなければならない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/10",
-  term "当該申出を承諾しなければならない" context "第三十四条の三第十項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to accept a request to return to non-professional treatment"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/10", term "金融商品取引業者等は、前項の規定による申出を受けた後最初に対象契約の締結の勧誘又は締結のいずれかを行うまでに、当該申出を承諾しなければならない" en "shall accept the request"]
 def «第十三条の四_第三十四条の三第十項の承諾義務» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -908,7 +878,7 @@ def «第十三条の四_第三十四条の三第十項の承諾義務» (w : «
   | some s =>
     if «第十三条の四_第三十四条の三第九項の申出ができる» w c r s then
       (w.«第三十四条の三第九項の申出後最初に勧誘又は締結を行つた日» r).map fun e =>
-        «第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.onOrBefore e)
+        { obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.onOrBefore e) }
     else none
   | none => none
 
@@ -925,8 +895,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
   unfold «第十三条の四_第三十四条の三第十項の承諾義務を満たす»; infer_instance
 
 /-- 第三十四条の三第十一項: 承諾をする日その他の内閣府令で定める事項を記載した（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/11",
-  term "承諾をする日その他の内閣府令で定める事項" context "第三十四条の三第十一項" paraphrase "金融商品取引法第三章第一節第五款" en "matters specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/11", term "前項の規定による承諾をする日その他の内閣府令で定める事項を記載した" en "stating the date of acceptance and other matters specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十四条の三第十一項の事項を記載した» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十三条の四_第三十四条の三第十一項の書面に内閣府令で定める事項を記載した» r = true
@@ -938,15 +907,14 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 /-- 第三十四条の三第十一項・第十二項（第三十四条の四第六項による準用を含む。）: 銀行は、前項の
 規定により承諾する場合には、申出をした者に対し、あらかじめ、承諾をする日その他の内閣府令で定める事項を記載した
 書面を交付しなければならない（第三十四条の二第四項の電磁的方法による提供を含む。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/11",
-  term "書面を交付しなければならない" context "第三十四条の三第十一項" paraphrase "金融商品取引法第三章第一節第五款" en "duty to deliver a document on returning to non-professional treatment"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/11", term "金融商品取引業者等は、前項の規定により承諾する場合には、第九項の規定による申出をした法人に対し、あらかじめ、前項の規定による承諾をする日その他の内閣府令で定める事項を記載した書面を交付しなければならない" en "shall deliver a document in advance"]
 def «第十三条の四_第三十四条の三第十一項の書面交付義務» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match w.«第十三条の四_第三十四条の三第九項の申出をした日» r, w.«第十三条の四_第三十四条の三第九項の申出を承諾した日» r with
   | some s, some b =>
     if «第十三条の四_第三十四条の三第九項の申出ができる» w c r s then
-      some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.inAdvanceOf b))
+      some ({ obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.inAdvanceOf b) })
     else none
   | _, _ => none
 
@@ -965,7 +933,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 
 /-- 第三十四条の三第十二項: 第三十四条の二第四項の規定（電磁的方法による提供）は、第十一項の書面の交付について
 準用する。交付した日は電磁的方法によるものを含めて入力する。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/12"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/12", term "前条第四項の規定は、前項の規定による書面の交付について準用する" en "Article 34-2(4) applies mutatis mutandis to delivery of the document"]
 def «第十三条の四_第三十四条の三第十二項_書面を交付した» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   (w.«第十三条の四_第三十四条の三第十一項の書面を交付した日» r).isSome = true
@@ -976,7 +944,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 
 /-- 第三十四条の三第十三項（第三十四条の四第六項による読替え後を含む。）: 第十項の規定による承諾をした場合には、
 その日以後（新たに第二項の承諾をする日の前日まで）は、第四項の規定は適用しない。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/13"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/13", term "金融商品取引業者等が第十項の規定による承諾をした場合には、同項の規定による承諾をした日以後新たに第二項の規定による承諾をする日の前日までの間は、第四項から第九項までの規定は、適用しない" en "paragraphs 4 to 9 do not apply after acceptance under paragraph 10"]
 def «第十三条の四_第三十四条の三第十三項_復帰の承諾後» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») (d : Date) : Prop :=
   ∃ b, w.«第十三条の四_第三十四条の三第九項の申出を承諾した日» r = some b ∧ b ≤ d
@@ -990,7 +958,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (r
 同意をした場合であつて、申出者が承諾日から期限日までに行う対象契約の締結の勧誘の相手方（第一号）又は承諾日から
 期限日までに締結する対象契約の相手方（第二号）である場合には、当該申出者は特定投資家とみなす。d は
 勧誘又は締結を行う日。第十三項の場合を除く。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_3/4"]
+@[provision "13_4/1", applies "323AC0000000025:34_3/4", term "金融商品取引業者等が第二項の規定による承諾をし、かつ、申出者が同項の規定による書面による同意をした場合であつて、当該申出者が次に掲げる者である場合におけるこの法律（第二十九条の五第三項及びこの款を除く。）の規定の適用については、当該申出者は、特定投資家とみなす" en "the applicant is deemed a professional investor"]
 def «第十三条の四_第三十四条の三第四項_特定投資家とみなされる» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») (r : Ref «第十三条の四_特定投資家として取り扱う申出») (d : Date) : Prop :=
   «第十三条の四_特定投資家として取り扱う申出ができる» w c ∧
@@ -1012,14 +980,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
 その後最初の勧誘又は締結までに承諾しなければならず（第五項）、第三十四条の三第二項から第八項まで及び第十一項
 から第十三項までを準用する（第六項）。個人の申出者についても、これらは第三十四条の三の定義（`«特定投資家として
 取り扱う申出ができる»` が個人の場合を含む。）で判断する。ここでは個人の申出者に適用されることを示す。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_4/6"
-    reading "当該申出をした法人" "次条第二項に規定する申出者"
-    reading "第二項の規定による承諾" "次条第二項の規定による書面の交付及び確認並びに第二項の規定による承諾"
-    reading "第一項" "次条第一項"
-    reading "前項" "次条第五項"
-    reading "第九項の規定による申出をした法人" "同条第四項の規定による申出をした個人"
-    reading "第十項" "次条第五項"
-    reading "第九項まで" "第八項まで及び次条第四項"]
+@[provision "13_4/1", applies "323AC0000000025:34_4/6", term "前条第二項から第八項までの規定は第一項の規定による申出を承諾する場合について、同条第十一項から第十三項までの規定は第四項の規定による申出を承諾する場合について、それぞれ準用する" en "Article 34-3(2) to (8) and (11) to (13) apply mutatis mutandis to requests by individuals"]
 def «第十三条の四_第三十四条の四第六項_個人の申出者に準用される» (w : «第十三条の四_第三十四条の三の申出の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四_第三十四条の四第一項の申出ができる» w c
@@ -1029,7 +990,7 @@ instance (w : «第十三条の四_第三十四条の三の申出の事実») (c
   unfold «第十三条の四_第三十四条の四第六項_個人の申出者に準用される»; infer_instance
 
 /-- 第三十四条の五及び本条後段の政令への委任に関する事実（人や契約についてではない、手続と読替えの値）。 -/
-@[provision "13_4/1"]
+@[provision "13_4/1", term "政令で定める" context "必要な技術的読替えは、政令で定める" en "specified by Cabinet Order"]
 structure «第十三条の四_政令への委任» where
   /-- 第三十四条の五: 特定投資家の取扱いの手続その他この款の規定の適用に関し政令で定める事項に従つているか
   （委任事項）。 -/
@@ -1037,12 +998,13 @@ structure «第十三条の四_政令への委任» where
   /-- 本条後段: 政令で定める必要な技術的読替えにより読み替えられる文言に当たるか（委任事項）。 -/
   «第十三条の四_政令で定める技術的読替えの対象である» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_4/1", applies "323AC0000000025:34_5", term "特定投資家が特定投資家以外の顧客とみなされる場合又は特定投資家以外の顧客が特定投資家とみなされる場合の手続その他この款の規定の適用に関し必要な事項" en "procedures for professional investor treatment and other necessary matters specified by Cabinet Order" status "delegated"] «銀行法».«第十三条の四_政令への委任».«第十三条の四_第三十四条の五の政令で定める手続に従つている»
+attribute [provision "13_4/1", term "必要な技術的読替え" en "necessary technical rereadings" status "delegated"] «銀行法».«第十三条の四_政令への委任».«第十三条の四_政令で定める技術的読替えの対象である»
 
 /-- 第三十四条の五: この款に定めるもののほか、特定投資家が特定投資家以外の顧客とみなされる場合又は特定投資家
 以外の顧客が特定投資家とみなされる場合の手続その他この款の規定の適用に関し必要な事項は、政令で定める
 （委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_5",
-  term "特定投資家が特定投資家以外の顧客とみなされる場合又は特定投資家以外の顧客が特定投資家とみなされる場合の手続" paraphrase "特定投資家が特定投資家以外の顧客とみなされる場合" en "procedures for professional investor treatment specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:34_5", term "特定投資家が特定投資家以外の顧客とみなされる場合又は特定投資家以外の顧客が特定投資家とみなされる場合の手続その他この款の規定の適用に関し必要な事項" en "procedures for professional investor treatment and other necessary matters specified by Cabinet Order" status "delegated"]
 def «第十三条の四_第三十四条の五_政令で定める手続に従う»
     (x : «第十三条の四_政令への委任») : Prop :=
   x.«第十三条の四_第三十四条の五の政令で定める手続に従つている» = true
@@ -1062,11 +1024,10 @@ structure «第十三条の四の特定投資家の取扱いの事実»
 特定投資家として取り扱われる。もともと特定投資家である者は、その銀行への第三十四条の二の申出により特定投資家
 以外の顧客とみなされない限り、特定投資家以外の者は、その銀行への第三十四条の三又は第三十四条の四の申出により
 特定投資家とみなされる場合に限る。 -/
-@[provision "13_4/1", applies "323AC0000000025:34_2/5"]
+@[provision "13_4/1", applies "323AC0000000025:34_5", term "特定投資家が特定投資家以外の顧客とみなされる場合又は特定投資家以外の顧客が特定投資家とみなされる場合" en "cases where a professional investor is deemed a non-professional customer or a non-professional customer is deemed a professional investor"]
 def «第十三条の四_特定投資家として取り扱われる» (w : «第十三条の四の特定投資家の取扱いの事実»)
     (c : Ref «第十三条の四の契約») (d : Date) : Prop :=
-  if «第十三条の四_金融商品取引法の特定投資家»
-      (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) then
+  if (w.«第十三条の四の金融商品取引法上の区分» (w.«取引の相手方たる顧客» c)) ≠ .«特定投資家以外» then
     ¬ (∃ r, w.«第十三条の四の特定投資家以外の顧客として取り扱う申出» (w.«取引の相手方たる顧客» c)
         (w.«取引の当事者たる銀行» c) = some r ∧
       «第十三条の四_第三十四条の二第五項_特定投資家以外の顧客とみなされる»
@@ -1085,17 +1046,17 @@ instance (w : «第十三条の四の特定投資家の取扱いの事実») (c 
 
 /-- 第四十五条ただし書: 公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合
 に当たるかに関する事実（適用除外が問題となる広告、契約、行為などごとに問う。）。 -/
-@[provision "13_4/1"]
+@[provision "13_4/1", applies "323AC0000000025:45/1", term "ただし、公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合は、この限りでない" en "proviso to Article 45: cases specified by Cabinet Office Ordinance"]
 structure «第十三条の四_第四十五条の場合» where
   /-- ただし書: 公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合に当たるか
   （委任事項）。 -/
   «第十三条の四_第四十五条ただし書の内閣府令で定める場合に当たる» : Bool
   deriving Repr, DecidableEq
+attribute [provision "13_4/1", applies "323AC0000000025:45/1", term "公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance as likely to harm the public interest or the protection of professional investors" status "delegated"] «銀行法».«第十三条の四_第四十五条の場合».«第十三条の四_第四十五条ただし書の内閣府令で定める場合に当たる»
 
 /-- 第四十五条ただし書: 公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合
 （委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:45/1",
-  term "公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合" paraphrase "第四十五条（第三号及び第四号を除く。）（雑則）" en "cases specified by Cabinet Office Ordinance as likely to harm the public interest or professional investors" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:45/1", term "公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance as likely to harm the public interest or the protection of professional investors" status "delegated"]
 def «第十三条の四_第四十五条ただし書の場合» (x : «第十三条の四_第四十五条の場合») : Prop :=
   x.«第十三条の四_第四十五条ただし書の内閣府令で定める場合に当たる» = true
 
@@ -1105,7 +1066,7 @@ instance (x : «第十三条の四_第四十五条の場合») : Decidable («�
 /-- 第四十五条第一号: 第三十七条、第三十八条第四号から第六号まで及び第四十条第一号の規定は、銀行が
 行う特定預金等契約の締結の勧誘の相手方が特定投資家である場合には、適用しない。ただし、内閣府令で定める場合は、
 この限りでない。d は勧誘の日、x はその勧誘について第四十五条ただし書の場合に当たるか。 -/
-@[provision "13_4/1", applies "323AC0000000025:45/1/1" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:45/1/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等が行う特定預金等契約の締結の勧誘の相手方" en "counterparty to solicitation for a specified deposit contract by the financial instruments business operator, etc."]
 def «第十三条の四_第四十五条第一号により適用しない» (w : «第十三条の四の特定投資家の取扱いの事実»)
     (c : Ref «第十三条の四の契約») (d : Date) (x : «第十三条の四_第四十五条の場合») : Prop :=
   unless' («第十三条の四_特定投資家として取り扱われる» w c d) («第十三条の四_第四十五条ただし書の場合» x)
@@ -1119,9 +1080,7 @@ instance (w : «第十三条の四の特定投資家の取扱いの事実») (c 
 第三項を除く。）、第三十七条の四及び第三十七条の六の規定は、銀行が
 申込みを受け、又は締結した特定預金等契約の相手方が特定投資家である場合には、適用しない。ただし、内閣府令
 で定める場合は、この限りでない。d は申込み又は締結の日。 -/
-@[provision "13_4/1", applies "323AC0000000025:45/1/2"
-    reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四"
-      "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六"]
+@[provision "13_4/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等が申込みを受け、又は締結した特定預金等契約の相手方" en "counterparty to a specified deposit contract applied for or concluded with the financial instruments business operator, etc."]
 def «第十三条の四_第四十五条第二号により適用しない» (w : «第十三条の四の特定投資家の取扱いの事実»)
     (c : Ref «第十三条の四の契約») (d : Date) (x : «第十三条の四_第四十五条の場合») : Prop :=
   unless' («第十三条の四_特定投資家として取り扱われる» w c d) («第十三条の四_第四十五条ただし書の場合» x)
@@ -1134,23 +1093,68 @@ instance (w : «第十三条の四の特定投資家の取扱いの事実») (c 
 /-! ## 金融商品取引法第三十七条（広告等の規制。第一項第二号を除く。） -/
 
 /-- 第三十七条: 銀行がその行う特定預金等契約の締結の業務の内容についてする一の広告その他これに類似する行為。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", applies "323AC0000000025:37/1", term "広告" en "advertisement", entity]
 structure «第十三条の四_第三十七条の広告» where
   deriving Repr, DecidableEq
 
+/-- 第三十七条の四: 特定預金等契約の成立その他の内閣府令で定める、情報の提供の一の契機。 -/
+@[provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約が成立したときその他内閣府令で定めるとき" en "occasion on which a specified deposit contract is formed or other occasion specified by Cabinet Office Ordinance", entity]
+structure «第十三条の四_第三十七条の四の契機» where
+  deriving Repr, DecidableEq
+
+/-- 第三十八条: 銀行又はその役員若しくは使用人の一の行為（勧誘など）。 -/
+@[provision "13_4/1", applies "323AC0000000025:38/1", term "次に掲げる行為" en "act", entity]
+structure «第十三条の四_第三十八条の行為» where
+  deriving Repr, DecidableEq
+
+/-- 第四十五条各号に掲げる規定のうち準用されるものと、その適用が問題となる広告、契約、契機、行為又は銀行。 -/
+@[provision "13_4/1", applies "323AC0000000025:45/1", term "次の各号に掲げる規定" en "the provisions listed in the following items"]
+inductive «第十三条の四_第四十五条の各号に掲げる規定» where
+  /-- 第一号: 第三十七条（広告）。 -/
+  | «第三十七条» («広告» : Ref «第十三条の四_第三十七条の広告»)
+  /-- 第二号（読替え後）: 第三十七条の三（契約の締結前の情報の提供）。 -/
+  | «第三十七条の三» («契約» : Ref «第十三条の四の契約»)
+  /-- 第二号: 第三十七条の四（契約の締結時等の情報の提供の契機）。 -/
+  | «第三十七条の四» («契機» : Ref «第十三条の四_第三十七条の四の契機»)
+  /-- 第二号: 第三十七条の六（契約の解除）。 -/
+  | «第三十七条の六» («契約» : Ref «第十三条の四の契約»)
+  /-- 第一号: 第三十八条第四号から第六号まで（行為）。 -/
+  | «第三十八条第四号から第六号まで» («行為» : Ref «第十三条の四_第三十八条の行為»)
+  /-- 第一号: 第四十条第一号（銀行の勧誘）。 -/
+  | «第四十条第一号» («銀行» : Ref «民法».«人»)
+  deriving Repr, DecidableEq
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/1", term "第三十七条" en "Article 37"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第三十七条»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六", term "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）" en "Article 37-3 (limited to the parts concerning paragraph (1), items (i), (iii) to (v) and (vii), excluding paragraph (3))"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第三十七条の三»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六", term "第三十七条の四" en "Article 37-4"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第三十七条の四»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号、第三号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四及び第三十七条の六", term "第三十七条の六" en "Article 37-6"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第三十七条の六»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/1", term "第三十八条第四号から第六号まで" en "Article 38, items (iv) to (vi)"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第三十八条第四号から第六号まで»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1/1", term "第四十条第一号" en "Article 40, item (i)"] «銀行法».«第十三条の四_第四十五条の各号に掲げる規定».«第四十条第一号»
+
+/-- 第四十五条ただし書の判断に必要な、各号に掲げる規定の適用ごとの事実。 -/
+@[provision "13_4/1", situation]
+structure «第十三条の四_第四十五条の事実» where
+  /-- ただし書: 各号に掲げる規定の、その広告、契約、契機、行為又は銀行についての適用が、公益又は特定投資家の
+  保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合に当たるか。 -/
+  «第十三条の四_各号に掲げる規定に係る第四十五条の場合» : «第十三条の四_第四十五条の各号に掲げる規定» → «第十三条の四_第四十五条の場合»
+attribute [provision "13_4/1", applies "323AC0000000025:45/1", term "ただし、公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合は、この限りでない" en "proviso to Article 45"] «銀行法».«第十三条の四_第四十五条の事実».«第十三条の四_各号に掲げる規定に係る第四十五条の場合»
+
+/-- 第四十五条第一号の判断に必要な事実（広告の相手方及び銀行の勧誘の相手方）。 -/
+@[provision "13_4/1", situation]
+structure «第十三条の四_第四十五条第一号の事実» extends «第十三条の四_第四十五条の事実» where
+  /-- 各号に定める者（勧誘の相手方）がすべて特定投資家であるか。 -/
+  «第十三条の四_当該各号に定める者が特定投資家である» : «第十三条の四_第四十五条の各号に掲げる規定» → Bool
+attribute [provision "13_4/1", applies "323AC0000000025:45/1", term "当該各号に定める者が特定投資家である" en "the persons specified in the respective items are professional investors"] «銀行法».«第十三条の四_第四十五条第一号の事実».«第十三条の四_当該各号に定める者が特定投資家である»
+
 /-- 第三十七条の判断に必要な、広告に関する事実。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第三十七条の広告の事実» extends «第十三条の四の特定預金等契約の事実» where
+structure «第十三条の四_第三十七条の広告の事実» extends «第十三条の四の特定預金等契約の事実»,
+    «第十三条の四_第四十五条第一号の事実» where
   /-- 広告をした者。 -/
   «広告をした銀行» : Ref «第十三条の四_第三十七条の広告» → Ref «民法».«人»
   /-- 広告の対象となる契約（特定預金等契約であるかを問う。）。 -/
   «第三十七条の広告に係る契約» : Ref «第十三条の四_第三十七条の広告» → Ref «第十三条の四の契約»
   /-- 広告又はこれに類似するものとして内閣府令で定める行為に当たるか（委任事項）。 -/
   «第三十七条の広告その他これに類似するものとして内閣府令で定める行為に当たる» : Ref «第十三条の四_第三十七条の広告» → Bool
-  /-- 第四十五条第一号: 広告の相手方（勧誘の相手方）がすべて特定投資家であるか。 -/
-  «第三十七条の広告の相手方がすべて特定投資家である» : Ref «第十三条の四_第三十七条の広告» → Bool
-  /-- 第四十五条ただし書の場合。 -/
-  «第十三条の四_第三十七条の広告に係る第四十五条の場合» : Ref «第十三条の四_第三十七条の広告» → «第十三条の四_第四十五条の場合»
   /-- 第一項第一号: 当該銀行の商号、名称又は氏名を表示したか。 -/
   «当該銀行の商号を表示した» : Ref «第十三条の四_第三十七条の広告» → Bool
   /-- 第一項第三号: 特定預金等契約の締結の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる
@@ -1162,13 +1166,16 @@ structure «第十三条の四_第三十七条の広告の事実» extends «第
   相違する表示をし、又は著しく人を誤認させるような表示をしたか。 -/
   «特定預金等契約の利益の見込み等について著しく事実に相違し又は著しく人を誤認させる表示をした» :
     Ref «第十三条の四_第三十七条の広告» → Bool
-attribute [provision "13_4/1", term "相手方がすべて特定投資家である" paraphrase "第四十五条（第三号及び第四号を除く。）（雑則）" en "is addressed only to professional investors"] «銀行法».«第十三条の四_第三十七条の広告の事実».«第三十七条の広告の相手方がすべて特定投資家である»
-attribute [provision "13_4/1", term "商号、名称又は氏名を表示した" paraphrase "同章第二節第一款" en "has displayed its trade name"] «銀行法».«第十三条の四_第三十七条の広告の事実».«当該銀行の商号を表示した»
-attribute [provision "13_4/1", term "著しく事実に相違する表示をし、又は著しく人を誤認させるような表示をした" paraphrase "同章第二節第一款" en "has made a display about expected profits or other matters that is materially contrary to the facts or materially misleading"] «銀行法».«第十三条の四_第三十七条の広告の事実».«特定預金等契約の利益の見込み等について著しく事実に相違し又は著しく人を誤認させる表示をした»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "金融商品取引業者等は、その行う特定預金等契約の締結の業務の内容について広告その他これに類似するものとして内閣府令で定める行為をする" en "the financial instruments business operator, etc. conducts advertising or a similar act"] «銀行法».«第十三条の四_第三十七条の広告の事実».«広告をした銀行»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "特定預金等契約の締結の業務の内容について" en "concerning the content of the business of concluding specified deposit contracts"] «銀行法».«第十三条の四_第三十七条の広告の事実».«第三十七条の広告に係る契約»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1", term "広告その他これに類似するものとして内閣府令で定める行為" en "advertising or similar acts specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の広告の事実».«第三十七条の広告その他これに類似するものとして内閣府令で定める行為に当たる»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1/1", term "当該金融商品取引業者等の商号、名称又は氏名" en "trade name or name of the financial instruments business operator, etc."] «銀行法».«第十三条の四_第三十七条の広告の事実».«当該銀行の商号を表示した»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1/3" reading "金融商品取引業" "特定預金等契約の締結の業務", term "当該金融商品取引業者等の行う特定預金等契約の締結の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの" en "important matters concerning the business affecting customers' judgment specified by Cabinet Order" status "delegated"] «銀行法».«第十三条の四_第三十七条の広告の事実».«第三十七条第一項第三号の政令で定める事項を広告に表示した»
+attribute [provision "13_4/1", applies "323AC0000000025:37/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の広告の事実».«第三十七条第一項の内閣府令で定めるところにより表示した»
+attribute [provision "13_4/1", applies "323AC0000000025:37/2" reading "金融商品取引行為" "特定預金等契約の締結", term "特定預金等契約の締結を行うことによる利益の見込みその他内閣府令で定める事項について、著しく事実に相違する表示をし" en "made a display about expected profits or other matters that is materially contrary to the facts or materially misleading"] «銀行法».«第十三条の四_第三十七条の広告の事実».«特定預金等契約の利益の見込み等について著しく事実に相違し又は著しく人を誤認させる表示をした»
 
 /-- 第三十七条第一項柱書: 広告その他これに類似するものとして内閣府令で定める行為（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/1",
-  term "広告その他これに類似するものとして内閣府令で定める行為" paraphrase "同章第二節第一款" en "advertising or similar acts specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37/1", term "広告その他これに類似するものとして内閣府令で定める行為" en "advertising or similar acts specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の広告等» (w : «第十三条の四_第三十七条の広告の事実») (a : Ref «第十三条の四_第三十七条の広告») :
     Prop :=
   w.«第三十七条の広告その他これに類似するものとして内閣府令で定める行為に当たる» a = true
@@ -1179,14 +1186,14 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
 
 /-- 第三十七条: 銀行がする特定預金等契約の締結の業務についての広告等で、第四十五条第一号により適用が除外され
 ないもの。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/1"]
+@[provision "13_4/1", applies "323AC0000000025:37/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "金融商品取引業者等は、その行う特定預金等契約の締結の業務の内容について広告その他これに類似するものとして内閣府令で定める行為をするときは" en "when the financial instruments business operator, etc. conducts advertising or a similar act"]
 def «第十三条の四_第三十七条が適用される広告» (w : «第十三条の四_第三十七条の広告の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «銀行» w.«to銀行の事実» (w.«広告をした銀行» a) ∧
   «第十三条の四の特定預金等契約» w.«to第十三条の四の特定預金等契約の事実» (w.«第三十七条の広告に係る契約» a) ∧
   «第十三条の四_第三十七条の広告等» w a ∧
-  ¬ unless' (w.«第三十七条の広告の相手方がすべて特定投資家である» a = true)
-    («第十三条の四_第四十五条ただし書の場合» (w.«第十三条の四_第三十七条の広告に係る第四十五条の場合» a))
+  ¬ unless' (w.«第十三条の四_当該各号に定める者が特定投資家である» (.«第三十七条» a) = true)
+    («第十三条の四_第四十五条ただし書の場合» (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第三十七条» a)))
 
 instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref «第十三条の四_第三十七条の広告») :
     Decidable («第十三条の四_第三十七条が適用される広告» w a) := by
@@ -1196,9 +1203,7 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
 その他これに類似するものとして内閣府令で定める行為をするときは、内閣府令で定めるところにより、当該銀行の商号、
 名称又は氏名（第一号）及び政令で定める重要な事項（第三号）を表示しなければならない。広告をする間の常時の
 義務で、特定の者に対して負うものではない。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/1"
-    reading "金融商品取引業" "特定預金等契約の締結の業務",
-  term "表示しなければならない" context "第三十七条第一項" paraphrase "同章第二節第一款" en "duty to display matters in advertising"]
+@[provision "13_4/1", applies "323AC0000000025:37/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "金融商品取引業者等は、その行う特定預金等契約の締結の業務の内容について広告その他これに類似するものとして内閣府令で定める行為をするときは、内閣府令で定めるところにより、次に掲げる事項を表示しなければならない" en "shall display the following matters"]
 def «第十三条の四_第三十七条第一項の表示義務» (w : «第十三条の四_第三十七条の広告の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四_第三十七条が適用される広告» w a then
@@ -1206,8 +1211,7 @@ def «第十三条の四_第三十七条第一項の表示義務» (w : «第十
   else none
 
 /-- 第三十七条第一項第三号: 顧客の判断に影響を及ぼすこととなる重要なものとして政令で定める事項（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/1/3",
-  term "顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの" paraphrase "同章第二節第一款" en "important matters affecting customers' judgment specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37/1/3" reading "金融商品取引業" "特定預金等契約の締結の業務", term "当該金融商品取引業者等の行う特定預金等契約の締結の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる重要なものとして政令で定めるもの" en "important matters concerning the business affecting customers' judgment specified by Cabinet Order" status "delegated"]
 def «第十三条の四_第三十七条第一項第三号の事項を表示した» (w : «第十三条の四_第三十七条の広告の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第三十七条第一項第三号の政令で定める事項を広告に表示した» a = true
@@ -1217,8 +1221,7 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
   unfold «第十三条の四_第三十七条第一項第三号の事項を表示した»; infer_instance
 
 /-- 第三十七条第一項柱書: 内閣府令で定めるところにより表示した（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/1",
-  term "内閣府令で定めるところにより" context "第三十七条第一項" paraphrase "同章第二節第一款" en "manner of display specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条第一項の内閣府令で定める方法による» (w : «第十三条の四_第三十七条の広告の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Prop :=
   w.«第三十七条第一項の内閣府令で定めるところにより表示した» a = true
@@ -1244,10 +1247,7 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
 /-- 第三十七条第二項（読替え後）: 銀行は、その行う特定預金等契約の締結の業務に関して広告等をするときは、特定
 預金等契約の締結を行うことによる利益の見込みその他内閣府令で定める事項について、著しく事実に相違する表示を
 し、又は著しく人を誤認させるような表示をしてはならない。広告がこれに違反する。 -/
-@[provision "13_4/1", applies "323AC0000000025:37/2"
-    reading "金融商品取引業" "特定預金等契約の締結の業務"
-    reading "金融商品取引行為" "特定預金等契約の締結",
-  term "著しく事実に相違する表示をし、又は著しく人を誤認させるような表示をしてはならない" paraphrase "同章第二節第一款" en "prohibition of misleading advertising"]
+@[provision "13_4/1", applies "323AC0000000025:37/2" reading "金融商品取引業" "特定預金等契約の締結の業務" reading "金融商品取引行為" "特定預金等契約の締結", term "金融商品取引業者等は、その行う特定預金等契約の締結の業務に関して広告その他これに類似するものとして内閣府令で定める行為をするときは、特定預金等契約の締結を行うことによる利益の見込みその他内閣府令で定める事項について、著しく事実に相違する表示をし、又は著しく人を誤認させるような表示をしてはならない" en "shall not make a display that is materially contrary to the facts or materially misleading"]
 def «第十三条の四_第三十七条第二項に違反する» (w : «第十三条の四_第三十七条の広告の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十三条の四_第三十七条が適用される広告» w a ∧
@@ -1262,10 +1262,8 @@ instance (w : «第十三条の四_第三十七条の広告の事実») (a : Ref
 /-- 第三十七条の三の判断に必要な、契約の締結の前の情報の提供及び説明に関する事実（一の契約について一度の
 ことなので契約の事実とする。）。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第三十七条の三の事実» extends «第十三条の四の特定投資家の取扱いの事実» where
-  /-- 第四十五条ただし書の場合（この契約の締結前の情報提供について）。 -/
-  «第十三条の四_第三十七条の三に係る第四十五条の場合» :
-    Ref «第十三条の四の契約» → «第十三条の四_第四十五条の場合»
+structure «第十三条の四_第三十七条の三の事実» extends «第十三条の四の特定投資家の取扱いの事実»,
+    «第十三条の四_第四十五条の事実» where
   /-- 第一項ただし書: 投資者の保護に支障を生ずることがない場合として内閣府令で定める場合に当たるか（委任事項）。 -/
   «第十三条の四_第三十七条の三第一項ただし書の内閣府令で定める場合に当たる» : Ref «第十三条の四の契約» → Bool
   /-- 第一項: 情報を提供した日（提供していなければ none）。 -/
@@ -1297,24 +1295,27 @@ structure «第十三条の四_第三十七条の三の事実» extends «第十
   /-- 第二項ただし書: 顧客属性に照らして情報の提供のみで顧客がこれらの事項の内容を理解したことを適切な方法により
   確認した場合その他の内閣府令で定める場合に当たるか（委任事項）。 -/
   «第十三条の四_第三十七条の三第二項ただし書の内閣府令で定める場合に当たる» : Ref «第十三条の四の契約» → Bool
-attribute [provision "13_4/1", term "情報を提供した日" paraphrase "同法第三十七条の三第一項" en "date on which the information was provided"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項の情報を提供した日»
-attribute [provision "13_4/1", term "商号、名称又は氏名及び住所を提供した" paraphrase "同法第三十七条の三第一項" en "has provided its trade name and address"] «銀行法».«第十三条の四_第三十七条の三の事実».«当該銀行の商号及び住所を提供した»
-attribute [provision "13_4/1", term "当該特定預金等契約の概要を提供した" paraphrase "同法第三十七条の三第一項" en "has provided an outline of the specified deposit contract"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_特定預金等契約の概要を提供した»
-attribute [provision "13_4/1", term "金利、通貨の価格、金融商品市場における相場その他の指標に係る変動により損失が生ずることとなるおそれがある" paraphrase "同法第三十七条の三第一項" en "may incur a loss due to fluctuations in interest rates, currency values, market prices or other indicators"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_指標に係る変動により損失が生ずることとなるおそれがある»
-attribute [provision "13_4/1", term "損失が生ずることとなるおそれがある旨を提供した" paraphrase "同法第三十七条の三第一項" en "has provided notice that a loss may arise"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_損失が生ずるおそれがある旨を提供した»
-attribute [provision "13_4/1", term "参考事項等を提供した" paraphrase "当該特定預金等契約の内容その他預金者等に参考となるべき事項" en "has provided the reference matters"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_参考事項等を提供した»
-attribute [provision "13_4/1", term "顧客属性に照らして、当該顧客に理解されるために必要な方法及び程度により、説明をした" paraphrase "同条第二項中「除く。）」とあるのは「除く。）及び参考事項等」" en "has explained in the manner and to the degree necessary for the customer to understand, in light of the customer's attributes"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_顧客属性に照らして必要な方法及び程度により説明をした»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1", term "投資者の保護に支障を生ずることがない場合として内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance as not impairing investor protection" status "delegated"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項ただし書の内閣府令で定める場合に当たる»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1", term "情報を提供し" en "provided the information"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項の情報を提供した日»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項の内閣府令で定めるところにより提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/1", term "当該金融商品取引業者等の商号、名称又は氏名及び住所" en "trade name or name and address of the financial instruments business operator, etc."] «銀行法».«第十三条の四_第三十七条の三の事実».«当該銀行の商号及び住所を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/3" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の概要" en "outline of the specified deposit contract"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_特定預金等契約の概要を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/4" reading "金融商品取引契約" "特定預金等契約", term "手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" en "matters concerning consideration payable by the customer specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/5" reading "金融商品取引行為" "特定預金等契約の締結", term "顧客が行う特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動により損失が生ずることとなるおそれがある" en "the customer's conclusion of the specified deposit contract may incur a loss due to fluctuations in interest rates, currency values, market prices or other indicators"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_指標に係る変動により損失が生ずることとなるおそれがある»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/5", term "その旨" en "that fact"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_損失が生ずるおそれがある旨を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1/7" reading "金融商品取引業" "特定預金等契約の締結の業務", term "前各号に掲げるもののほか、特定預金等契約の締結の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる重要なものとして内閣府令で定める事項" en "important matters concerning the business affecting customers' judgment specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第一項第七号の内閣府令で定める事項を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）", term "預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）" en "matters for reference to depositors, etc. (reference matters)"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_参考事項等を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/2", term "当該顧客に理解されるために必要な方法及び程度により、説明をし" en "explained in the manner and to the degree necessary for the customer to understand" status "open"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_顧客属性に照らして必要な方法及び程度により説明をした»
+attribute [provision "13_4/1", applies "323AC0000000025:37_3/2" reading "除く。）" "除く。）及び参考事項等" reading "当該事項" "これらの事項", term "顧客属性に照らして、当該情報の提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance, such as where it has been confirmed that the customer understood these matters from the information alone" status "delegated"] «銀行法».«第十三条の四_第三十七条の三の事実».«第十三条の四_第三十七条の三第二項ただし書の内閣府令で定める場合に当たる»
 
 /-- 第三十七条の三第一項: 特定預金等契約を締結する日（締結される契約の締結の日。締結しなければ none）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1",
-  term "特定預金等契約を締結する日" paraphrase "同法第三十七条の三第一項" en "date of conclusion of the specified deposit contract"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約を締結しようとするとき" en "when about to conclude a specified deposit contract"]
 def «第三十七条の三の特定預金等契約を締結する日» (w : «第十三条の四の特定預金等契約の事実»)
     (c : Ref «第十三条の四の契約») : Option Date :=
   w.«第十三条の四_特定預金等契約を締結した日» c
 
 /-- 第三十七条の三第一項ただし書: 投資者の保護に支障を生ずることがない場合として内閣府令で定める場合（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1",
-  term "投資者の保護に支障を生ずることがない場合として内閣府令で定める場合" paraphrase "同法第三十七条の三第一項" en "cases specified by Cabinet Office Ordinance as not impairing investor protection" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1", term "投資者の保護に支障を生ずることがない場合として内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance as not impairing investor protection" status "delegated"]
 def «第十三条の四_第三十七条の三第一項ただし書の場合» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第十三条の四_第三十七条の三第一項ただし書の内閣府令で定める場合に当たる» c = true
@@ -1327,27 +1328,22 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 定めるところにより、あらかじめ、顧客に対し、各号に掲げる事項及び参考事項等に係る情報を提供しなければならない。
 ただし、内閣府令で定める場合は、この限りでない。第四十五条第二号により相手方が特定投資家である場合は適用しない。
 銀行が顧客に負う。期限は締結する日（締結しなければ義務の履行は問われない。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1"
-    reading "金融商品取引契約" "特定預金等契約"
-    reading "掲げる事項"
-      "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）",
-  term "情報を提供しなければならない" context "第三十七条の三第一項" paraphrase "同法第三十七条の三第一項" en "duty of pre-contract information"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）", term "金融商品取引業者等は、特定預金等契約を締結しようとするときは、内閣府令で定めるところにより、あらかじめ、顧客に対し、次に掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）に係る情報を提供しなければならない。ただし、投資者の保護に支障を生ずることがない場合として内閣府令で定める場合は、この限りでない" en "shall provide information in advance"]
 def «第十三条の四_第三十七条の三第一項の情報提供義務» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match «第三十七条の三の特定預金等契約を締結する日» w.«to第十三条の四の特定預金等契約の事実» c with
   | some e =>
     if «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
         ¬ «第十三条の四_第四十五条第二号により適用しない» w.«to第十三条の四の特定投資家の取扱いの事実» c e
-          (w.«第十三条の四_第三十七条の三に係る第四十五条の場合» c) ∧
+          (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第三十七条の三» c)) ∧
         ¬ «第十三条の四_第三十七条の三第一項ただし書の場合» w c then
-      some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c (.inAdvanceOf e))
+      some ({ obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := (.inAdvanceOf e) })
     else none
   | none => none
 
 /-- 第三十七条の三第一項第四号: 手数料、報酬その他の顧客が支払うべき対価に関する事項であつて内閣府令で定める
 もの（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1/4",
-  term "対価に関する事項であつて内閣府令で定めるもの" paraphrase "同法第三十七条の三第一項" en "matters concerning consideration specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1/4" reading "金融商品取引契約" "特定預金等契約", term "手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" en "matters concerning consideration payable by the customer specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の三第一項第四号の事項を提供した» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第十三条の四_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した» c = true
@@ -1358,8 +1354,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 
 /-- 第三十七条の三第一項第七号: 顧客の判断に影響を及ぼすこととなる重要なものとして内閣府令で定める事項
 （委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1/7",
-  term "顧客の判断に影響を及ぼすこととなる重要なものとして内閣府令で定める事項" paraphrase "同法第三十七条の三第一項" en "important matters affecting customers' judgment specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1/7" reading "金融商品取引業" "特定預金等契約の締結の業務", term "前各号に掲げるもののほか、特定預金等契約の締結の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる重要なものとして内閣府令で定める事項" en "important matters concerning the business affecting customers' judgment specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の三第一項第七号の事項を提供した» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第十三条の四_第三十七条の三第一項第七号の内閣府令で定める事項を提供した» c = true
@@ -1369,8 +1364,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の三第一項第七号の事項を提供した»; infer_instance
 
 /-- 第三十七条の三第一項柱書: 内閣府令で定めるところにより提供した（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1",
-  term "内閣府令で定めるところにより" context "第三十七条の三第一項" paraphrase "同法第三十七条の三第一項" en "manner of providing information specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の三第一項の内閣府令で定める方法による» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第十三条の四_第三十七条の三第一項の内閣府令で定めるところにより提供した» c = true
@@ -1382,8 +1376,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 /-- 第三十七条の三第一項各号（第二号及び第六号を除く。読替え後）及び参考事項等: 提供すべき事項をすべて提供した。
 第一号は「当該銀行の商号、名称又は氏名及び住所」、第五号は「顧客が行う特定預金等契約の締結について…損失が
 生ずることとなるおそれがあるときは、その旨」。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1"
-    reading "金融商品取引行為" "特定預金等契約の締結"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）", term "次に掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）に係る情報" en "information on the following matters and the reference matters"]
 def «第十三条の四_第三十七条の三第一項の事項を提供した» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«当該銀行の商号及び住所を提供した» c = true ∧
@@ -1400,7 +1393,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の三第一項の事項を提供した»; infer_instance
 
 /-- 第三十七条の三第一項: 情報提供義務が生じていれば、あらかじめ、すべての事項を提供している。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/1"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）"]
 def «第十三条の四_第三十七条の三第一項の情報提供義務を満たす» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   ∀ d ∈ («第十三条の四_第三十七条の三第一項の情報提供義務» w c).toList,
@@ -1413,9 +1406,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 
 /-- 第三十七条の三第二項ただし書: 情報の提供のみで顧客がこれらの事項の内容を理解したことを適切な方法により確認
 した場合その他の内閣府令で定める場合（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/2"
-    reading "当該事項" "これらの事項",
-  term "内閣府令で定める場合" context "第三十七条の三第二項ただし書" paraphrase "同条第二項中「除く。）」とあるのは「除く。）及び参考事項等」" en "cases specified by Cabinet Office Ordinance where explanation is not required" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/2" reading "除く。）" "除く。）及び参考事項等" reading "当該事項" "これらの事項", term "顧客属性に照らして、当該情報の提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance where explanation is not required" status "delegated"]
 def «第十三条の四_第三十七条の三第二項ただし書の場合» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第十三条の四_第三十七条の三第二項ただし書の内閣府令で定める場合に当たる» c = true
@@ -1428,9 +1419,7 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 同項各号に掲げる事項（第五号に掲げる事項その他内閣府令で定める事項を除く。）及び参考事項等について、顧客属性に
 照らして、当該顧客に理解されるために必要な方法及び程度により、説明をしなければならない。ただし、内閣府令で定める
 場合は、この限りでない。義務の当事者と期限は情報の提供と同じ（締結の前）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/2"
-    reading "除く。）" "除く。）及び参考事項等",
-  term "説明をしなければならない" context "第三十七条の三第二項" paraphrase "同条第二項中「除く。）」とあるのは「除く。）及び参考事項等」" en "duty of pre-contract explanation"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/2" reading "除く。）" "除く。）及び参考事項等" reading "当該事項" "これらの事項", term "金融商品取引業者等は、前項の規定による情報の提供を行うときは、顧客に対し、同項各号に掲げる事項（同項第五号及び第六号に掲げる事項その他内閣府令で定める事項を除く。）及び参考事項等について、顧客の知識、経験、財産の状況及び当該金融商品取引契約を締結しようとする目的（以下この項において「顧客属性」という。）に照らして、当該顧客に理解されるために必要な方法及び程度により、説明をしなければならない。ただし、顧客属性に照らして、当該情報の提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合その他の内閣府令で定める場合は、この限りでない" en "shall explain to the customer"]
 def «第十三条の四_第三十七条の三第二項の説明義務» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match «第十三条の四_第三十七条の三第一項の情報提供義務» w c with
@@ -1439,8 +1428,7 @@ def «第十三条の四_第三十七条の三第二項の説明義務» (w : «
   | none => none
 
 /-- 第三十七条の三第二項: 説明義務が生じていれば、顧客属性に照らして必要な方法及び程度により説明している（判断）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_3/2",
-  term "顧客属性に照らして、当該顧客に理解されるために必要な方法及び程度により、説明をした" paraphrase "同条第二項中「除く。）」とあるのは「除く。）及び参考事項等」" en "has explained in the manner and to the degree necessary for the customer to understand, in light of the customer's attributes" status "open"]
+@[provision "13_4/1", applies "323AC0000000025:37_3/2" reading "除く。）" "除く。）及び参考事項等" reading "当該事項" "これらの事項"]
 def «第十三条の四_第三十七条の三第二項の説明義務を満たす» (w : «第十三条の四_第三十七条の三の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   ∀ _d ∈ («第十三条の四_第三十七条の三第二項の説明義務» w c).toList,
@@ -1452,14 +1440,11 @@ instance (w : «第十三条の四_第三十七条の三の事実») (c : Ref «
 
 /-! ## 金融商品取引法第三十七条の四（契約締結時等の情報の提供） -/
 
-/-- 第三十七条の四: 特定預金等契約の成立その他の内閣府令で定める、情報の提供の一の契機。 -/
-@[provision "13_4/1", entity]
-structure «第十三条の四_第三十七条の四の契機» where
-  deriving Repr, DecidableEq
 
 /-- 第三十七条の四の判断に必要な、情報の提供の契機に関する事実。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第三十七条の四の事実» extends «第十三条の四の特定投資家の取扱いの事実» where
+structure «第十三条の四_第三十七条の四の事実» extends «第十三条の四の特定投資家の取扱いの事実»,
+    «第十三条の四_第四十五条の事実» where
   /-- 契機に係る契約。 -/
   «第十三条の四_第三十七条の四の契機に係る契約» : Ref «第十三条の四_第三十七条の四の契機» → Ref «第十三条の四の契約»
   /-- 特定預金等契約が成立した日、又はその他内閣府令で定めるときに当たる事由が生じた日（いずれもなければ none）。 -/
@@ -1467,9 +1452,6 @@ structure «第十三条の四_第三十七条の四の事実» extends «第十
     Ref «第十三条の四_第三十七条の四の契機» → Option Date
   /-- 特定預金等契約の成立ではなく、内閣府令で定めるときに当たる事由であるか（委任事項）。 -/
   «第十三条の四_内閣府令で定めるときに当たる事由である» : Ref «第十三条の四_第三十七条の四の契機» → Bool
-  /-- 第四十五条ただし書の場合。 -/
-  «第十三条の四_第三十七条の四に係る第四十五条の場合» :
-    Ref «第十三条の四_第三十七条の四の契機» → «第十三条の四_第四十五条の場合»
   /-- ただし書: 情報を顧客に提供しなくても公益又は投資者保護のため支障を生ずることがないと認められるものとして
   内閣府令で定める場合に当たるか（委任事項）。 -/
   «第十三条の四_第三十七条の四ただし書の内閣府令で定める場合に当たる» : Ref «第十三条の四_第三十七条の四の契機» → Bool
@@ -1477,13 +1459,15 @@ structure «第十三条の四_第三十七条の四の事実» extends «第十
   «第十三条の四_第三十七条の四の情報を提供した日» : Ref «第十三条の四_第三十七条の四の契機» → Option Date
   /-- 遅滞なく提供したか（判断）。 -/
   «第十三条の四_第三十七条の四の情報を遅滞なく提供した» : Ref «第十三条の四_第三十七条の四の契機» → Bool
-attribute [provision "13_4/1", term "特定預金等契約が成立した日" paraphrase "同章第二節第一款" en "date on which the specified deposit contract was concluded or another occasion specified by Cabinet Office Ordinance arose"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_特定預金等契約が成立し又は内閣府令で定めるときに当たる事由が生じた日»
-attribute [provision "13_4/1", term "情報を提供した日" paraphrase "同章第二節第一款" en "date on which the information was provided"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四の情報を提供した日»
-attribute [provision "13_4/1", term "遅滞なく提供した" paraphrase "同章第二節第一款" en "has provided the information without delay"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四の情報を遅滞なく提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約" en "the specified deposit contract"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四の契機に係る契約»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1", term "成立したときその他内閣府令で定めるとき" en "when formed or on other occasions specified by Cabinet Office Ordinance"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_特定預金等契約が成立し又は内閣府令で定めるときに当たる事由が生じた日»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1", term "その他内閣府令で定めるとき" en "other occasions specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_内閣府令で定めるときに当たる事由である»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約", term "その特定預金等契約の内容その他の事情を勘案し、当該情報を顧客に提供しなくても公益又は投資者保護のため支障を生ずることがないと認められるものとして内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance where not providing the information causes no hindrance to the public interest or investor protection" status "delegated"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四ただし書の内閣府令で定める場合に当たる»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1", term "情報を提供し" en "provided the information"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四の情報を提供した日»
+attribute [provision "13_4/1", applies "323AC0000000025:37_4/1", term "遅滞なく" en "without delay" status "open"] «銀行法».«第十三条の四_第三十七条の四の事実».«第十三条の四_第三十七条の四の情報を遅滞なく提供した»
 
 /-- 第三十七条の四本文: 特定預金等契約が成立したときその他内閣府令で定めるとき（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_4/1",
-  term "特定預金等契約が成立したときその他内閣府令で定めるとき" paraphrase "同章第二節第一款" en "when a specified deposit contract is concluded or on other occasions specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_4/1", term "その他内閣府令で定めるとき" en "other occasions specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の四の内閣府令で定めるとき» (w : «第十三条の四_第三十七条の四の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十三条の四_内閣府令で定めるときに当たる事由である» k = true
@@ -1493,8 +1477,7 @@ instance (w : «第十三条の四_第三十七条の四の事実») (k : Ref «
   unfold «第十三条の四_第三十七条の四の内閣府令で定めるとき»; infer_instance
 
 /-- 第三十七条の四ただし書: 内閣府令で定める場合（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_4/1",
-  term "内閣府令で定める場合" context "第三十七条の四ただし書" paraphrase "同章第二節第一款" en "cases where post-contract information is not required" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約", term "その特定預金等契約の内容その他の事情を勘案し、当該情報を顧客に提供しなくても公益又は投資者保護のため支障を生ずることがないと認められるものとして内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance where post-contract information is not required" status "delegated"]
 def «第十三条の四_第三十七条の四ただし書の場合» (w : «第十三条の四_第三十七条の四の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十三条の四_第三十七条の四ただし書の内閣府令で定める場合に当たる» k = true
@@ -1507,8 +1490,7 @@ instance (w : «第十三条の四_第三十七条の四の事実») (k : Ref «
 内閣府令で定めるところにより、遅滞なく、顧客に対し、当該特定預金等契約に関する事項その他の内閣府令で定める事項に
 係る情報を提供しなければならない。ただし、内閣府令で定める場合は、この限りでない。第四十五条第二号により相手方が
 特定投資家である場合は適用しない。契機に係る契約の銀行がその顧客に負う。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約",
-  term "情報を提供しなければならない" context "第三十七条の四" paraphrase "同章第二節第一款" en "duty of post-contract information"]
+@[provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等は、特定預金等契約が成立したときその他内閣府令で定めるときは、内閣府令で定めるところにより、遅滞なく、顧客に対し、当該特定預金等契約に関する事項その他の内閣府令で定める事項に係る情報を提供しなければならない。ただし、その特定預金等契約の内容その他の事情を勘案し、当該情報を顧客に提供しなくても公益又は投資者保護のため支障を生ずることがないと認められるものとして内閣府令で定める場合は、この限りでない" en "shall provide information without delay"]
 def «第十三条の四_第三十七条の四の情報提供義務» (w : «第十三条の四_第三十七条の四の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   match w.«第十三条の四_特定預金等契約が成立し又は内閣府令で定めるときに当たる事由が生じた日» k with
@@ -1517,15 +1499,14 @@ def «第十三条の四_第三十七条の四の情報提供義務» (w : «第
           (w.«第十三条の四_第三十七条の四の契機に係る契約» k) ∧
         ¬ «第十三条の四_第四十五条第二号により適用しない» w.«to第十三条の四の特定投資家の取扱いの事実»
           (w.«第十三条の四_第三十七条の四の契機に係る契約» k) e
-          (w.«第十三条の四_第三十七条の四に係る第四十五条の場合» k) ∧
+          (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第三十七条の四» k)) ∧
         ¬ «第十三条の四_第三十七条の四ただし書の場合» w k then
-      some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実»
-        (w.«第十三条の四_第三十七条の四の契機に係る契約» k) .withoutDelay)
+      some ({ obligor := .person (w.«取引の当事者たる銀行» (w.«第十三条の四_第三十七条の四の契機に係る契約» k)), owedTo := .person (w.«取引の相手方たる顧客» (w.«第十三条の四_第三十七条の四の契機に係る契約» k)), deadline := .withoutDelay })
     else none
   | none => none
 
 /-- 第三十七条の四: 情報提供義務が生じていれば、遅滞なく提供している。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_4/1"]
+@[provision "13_4/1", applies "323AC0000000025:37_4/1" reading "金融商品取引契約" "特定預金等契約"]
 def «第十三条の四_第三十七条の四の情報提供義務を満たす» (w : «第十三条の四_第三十七条の四の事実»)
     (k : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   ∀ d ∈ («第十三条の四_第三十七条の四の情報提供義務» w k).toList,
@@ -1539,30 +1520,26 @@ instance (w : «第十三条の四_第三十七条の四の事実») (k : Ref «
 /-! ## 金融商品取引法第三十七条の六（書面等による解除） -/
 
 /-- 第三十七条の六第一項・第二項: 解除の方法。 -/
-@[provision "13_4/1"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1", term "書面又は電磁的記録" en "writing or electronic record"]
 inductive «第十三条の四_第三十七条の六の解除の方法» where
   /-- 書面（第二項第一号: 当該書面を発した時に効力を生ずる。）。 -/
   | «書面»
-  /-- 記録媒体に記録された電磁的記録（第二項第二号: 当該記録媒体を発送した時に効力を生ずる。）。 -/
-  | «記録媒体に記録された電磁的記録»
-  /-- その他の電磁的記録（第二項に定めがない。）。 -/
-  | «その他の電磁的記録»
-  /-- 書面又は電磁的記録以外の方法（第一項の解除に当たらない。）。 -/
-  | «書面又は電磁的記録以外の方法»
+  /-- 電磁的記録（第二項第二号: 記録媒体に記録されたものは、当該記録媒体を発送した時に効力を生ずる。）。 -/
+  | «電磁的記録»
   deriving Repr, DecidableEq
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/2/1", term "書面" en "writing"] «銀行法».«第十三条の四_第三十七条の六の解除の方法».«書面»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1", term "電磁的記録" en "electronic record"] «銀行法».«第十三条の四_第三十七条の六の解除の方法».«電磁的記録»
 
 /-- 第三十七条の六第五項: 特定預金等契約についてされた一の特約。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", applies "323AC0000000025:37_6/5", term "特約" en "special agreement", entity]
 structure «第十三条の四_第三十七条の六の特約» where
   deriving Repr, DecidableEq
 
 /-- 第三十七条の六の判断に必要な、顧客による契約の解除と特約に関する事実（解除は一の契約について一度のこと
 なので契約の事実とする。）。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第三十七条の六の事実» extends «第十三条の四の特定投資家の取扱いの事実» where
-  /-- 第四十五条ただし書の場合（この契約の解除について）。 -/
-  «第十三条の四_第三十七条の六に係る第四十五条の場合» :
-    Ref «第十三条の四の契約» → «第十三条の四_第四十五条の場合»
+structure «第十三条の四_第三十七条の六の事実» extends «第十三条の四の特定投資家の取扱いの事実»,
+    «第十三条の四_第四十五条の事実» where
   /-- 第一項: 当該特定預金等契約の内容その他の事情を勘案して政令で定めるものであるか（委任事項）。 -/
   «第三十七条の六第一項の政令で定める特定預金等契約である» : Ref «第十三条の四の契約» → Bool
   /-- 第一項: 解除ができない場合として内閣府令で定める場合に当たるか（委任事項）。 -/
@@ -1574,7 +1551,11 @@ structure «第十三条の四_第三十七条の六の事実» extends «第十
   «第三十七条の六第一項の政令で定める日数» : Ref «第十三条の四の契約» → Nat
   /-- 解除の方法。 -/
   «第三十七条の六の解除の方法» : Ref «第十三条の四の契約» → «第十三条の四_第三十七条の六の解除の方法»
-  /-- 顧客が解除の書面若しくは電磁的記録を発し、又は記録媒体を発送した日（解除をしていなければ none）。 -/
+  /-- 第二項第二号: 電磁的記録による解除が、記録媒体に記録された電磁的記録によるものか（電磁的記録による場合に限つて
+  問う。）。 -/
+  «第三十七条の六_記録媒体に記録された電磁的記録による» : Ref «第十三条の四の契約» → Bool
+  /-- 顧客が書面又は電磁的記録により解除を行つた（書面を発し、又は記録媒体を発送した）日（書面又は電磁的記録により
+  解除をしていなければ none。口頭など他の方法による申出は解除に当たらない。）。 -/
   «第三十七条の六の解除を発した日» : Ref «第十三条の四の契約» → Option Date
   /-- 第三項: 対価の額として内閣府令で定める金額（解除までの期間に相当する手数料、報酬その他の顧客が支払う
   べき対価の額。委任事項。円）。 -/
@@ -1591,17 +1572,23 @@ structure «第十三条の四_第三十七条の六の事実» extends «第十
   «第三十七条の六の前各項の規定に反する特約である» : Ref «第十三条の四_第三十七条の六の特約» → Bool
   /-- 第五項: 特約が顧客に不利なものであるか。 -/
   «第三十七条の六の特約が顧客に不利なものである» : Ref «第十三条の四_第三十七条の六の特約» → Bool
-attribute [provision "13_4/1", term "解除の方法" paraphrase "同章第二節第一款" en "method of cancellation"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除の方法»
-attribute [provision "13_4/1", term "解除の書面若しくは電磁的記録を発した日" paraphrase "同章第二節第一款" en "date on which the cancellation notice was sent"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除を発した日»
-attribute [provision "13_4/1", term "解除に伴う損害賠償又は違約金として請求した額" paraphrase "同章第二節第一款" en "amount of damages or penalty claimed for the cancellation"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除に伴い請求した損害賠償又は違約金の額»
-attribute [provision "13_4/1", term "対価の前払を受けた額" paraphrase "同章第二節第一款" en "amount of consideration received in advance"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の対価の前払を受けた額»
-attribute [provision "13_4/1", term "前払を受けた対価のうち顧客に返還した額" paraphrase "同章第二節第一款" en "amount of prepaid consideration refunded to the customer"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の前払を受けた対価を返還した額»
-attribute [provision "13_4/1", term "前各項の規定に反する特約である" paraphrase "同章第二節第一款" en "is contrary to paragraphs 1 to 4"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の前各項の規定に反する特約である»
-attribute [provision "13_4/1", term "顧客に不利なものである" paraphrase "同章第二節第一款" en "is unfavourable to the customer"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の特約が顧客に不利なものである»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案して政令で定めるもの" en "specified deposit contracts specified by Cabinet Order in light of their content and other circumstances" status "delegated"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六第一項の政令で定める特定預金等契約である»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六第一項の内閣府令で定める場合に当たる»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の成立に係る第三十七条の四の規定による情報の提供を受けた日として政令で定める日" en "the day specified by Cabinet Order as the day of receipt of information under Article 37-4" status "delegated"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六第一項の情報の提供を受けた日として政令で定める日»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1", term "政令で定める日数" en "number of days specified by Cabinet Order" status "delegated"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六第一項の政令で定める日数»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/2", term "次の各号に掲げるものにより行う" en "made by the means listed in the following items"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除の方法»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/2/2", term "記録媒体に記録された電磁的記録" en "electronic record recorded on a recording medium"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六_記録媒体に記録された電磁的記録による»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "書面又は電磁的記録により当該特定預金等契約の解除を行う" en "cancels the specified deposit contract in writing or by electronic record"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除を発した日»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の解除までの期間に相当する手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額" en "amount specified by Cabinet Office Ordinance as the consideration for the period until cancellation" status "delegated"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六第三項の内閣府令で定める金額»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の解除に伴う損害賠償又は違約金の支払を請求する" en "claims payment of damages or a penalty for the cancellation"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の解除に伴い請求した損害賠償又は違約金の額»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約に係る対価の前払を受けている" en "has received advance payment of the consideration"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の対価の前払を受けた額»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/4", term "これを顧客に返還し" en "returned it to the customer"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の前払を受けた対価を返還した額»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/5", term "前各項の規定に反する特約" en "special agreement contrary to the preceding paragraphs"] «銀行法».«第十三条の四_第三十七条の六の事実».«特約がされた契約»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/5", term "前各項の規定に反する" en "contrary to the preceding paragraphs"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の前各項の規定に反する特約である»
+attribute [provision "13_4/1", applies "323AC0000000025:37_6/5", term "顧客に不利なもの" en "unfavourable to the customer"] «銀行法».«第十三条の四_第三十七条の六の事実».«第三十七条の六の特約が顧客に不利なものである»
 
 /-- 第三十七条の六第一項: 当該特定預金等契約の内容その他の事情を勘案して政令で定めるもの（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1",
-  term "当該特定預金等契約の内容その他の事情を勘案して政令で定めるもの" paraphrase "同章第二節第一款" en "specified deposit contracts subject to cooling-off specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案して政令で定めるもの" en "specified deposit contracts specified by Cabinet Order in light of their content and other circumstances" status "delegated"]
 def «第十三条の四_第三十七条の六第一項の政令で定める契約» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第三十七条の六第一項の政令で定める特定預金等契約である» c = true
@@ -1611,8 +1598,7 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の六第一項の政令で定める契約»; infer_instance
 
 /-- 第三十七条の六第一項: 解除ができない場合として内閣府令で定める場合（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1",
-  term "内閣府令で定める場合" context "第三十七条の六第一項" paraphrase "同章第二節第一款" en "cases excluded from cooling-off by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第三十七条の六第一項の内閣府令で定める場合» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   w.«第三十七条の六第一項の内閣府令で定める場合に当たる» c = true
@@ -1622,22 +1608,20 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の六第一項の内閣府令で定める場合»; infer_instance
 
 /-- 第三十七条の六第一項: 情報の提供を受けた日として政令で定める日（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1",
-  term "情報の提供を受けた日として政令で定める日" paraphrase "同章第二節第一款" en "date of receipt of post-contract information specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の成立に係る第三十七条の四の規定による情報の提供を受けた日として政令で定める日" en "the day specified by Cabinet Order as the day of receipt of information under Article 37-4" status "delegated"]
 def «第十三条の四_第三十七条の六第一項の起算日» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Option Date :=
   w.«第三十七条の六第一項の情報の提供を受けた日として政令で定める日» c
 
 /-- 第三十七条の六第一項: 政令で定める日数（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1",
-  term "政令で定める日数" context "第三十七条の六第一項" paraphrase "同章第二節第一款" en "number of days for cooling-off specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1", term "政令で定める日数" en "number of days specified by Cabinet Order" status "delegated"]
 def «第十三条の四_第三十七条の六第一項の日数» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Nat :=
   w.«第三十七条の六第一項の政令で定める日数» c
 
 /-- 第三十七条の六第一項: 起算日から起算して政令で定める日数を経過するまでの間の末日（起算日を含む。起算日が
 到来していなければ none）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の成立に係る第三十七条の四の規定による情報の提供を受けた日として政令で定める日から起算して政令で定める日数を経過するまでの間" en "until the number of days specified by Cabinet Order elapses from the day specified by Cabinet Order"]
 def «第十三条の四_第三十七条の六第一項の解除期間の末日» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Option Date :=
   («第十三条の四_第三十七条の六第一項の起算日» w c).map
@@ -1645,14 +1629,14 @@ def «第十三条の四_第三十七条の六第一項の解除期間の末日�
 
 /-- 第三十七条の六: 準用の対象となる取引に係る政令で定める特定預金等契約で、締結されたものであつて、第四十五条
 第二号により適用が除外されない（締結の日に相手方が特定投資家として取り扱われない）もの。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等と特定預金等契約（当該特定預金等契約の内容その他の事情を勘案して政令で定めるものに限る。）を締結した顧客" en "customer who concluded a specified deposit contract (limited to those specified by Cabinet Order) with the financial instruments business operator, etc."]
 def «第十三条の四_第三十七条の六が適用される契約» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c ∧
   «第十三条の四_第三十七条の六第一項の政令で定める契約» w c ∧
   ∃ e, w.«第十三条の四_特定預金等契約を締結した日» c = some e ∧
     ¬ «第十三条の四_第四十五条第二号により適用しない» w.«to第十三条の四の特定投資家の取扱いの事実» c e
-      (w.«第十三条の四_第三十七条の六に係る第四十五条の場合» c)
+      (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第三十七条の六» c))
 
 instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «第十三条の四の契約») :
     Decidable («第十三条の四_第三十七条の六が適用される契約» w c) := by
@@ -1662,14 +1646,11 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
 で定める場合を除き、当該特定預金等契約の成立に係る第三十七条の四の規定による情報の提供を受けた日として政令で
 定める日から起算して政令で定める日数を経過するまでの間、書面又は電磁的記録により当該特定預金等契約の解除を行う
 ことができる。顧客がした解除がこれに当たる。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/1"
-    reading "金融商品取引業者等" "銀行" reading "金融商品取引契約" "特定預金等契約",
-  term "当該特定預金等契約の解除" context "第三十七条の六第一項" paraphrase "同章第二節第一款" en "cancellation in writing (cooling-off)"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等と特定預金等契約（当該特定預金等契約の内容その他の事情を勘案して政令で定めるものに限る。）を締結した顧客は、内閣府令で定める場合を除き、当該特定預金等契約の成立に係る第三十七条の四の規定による情報の提供を受けた日として政令で定める日から起算して政令で定める日数を経過するまでの間、書面又は電磁的記録により当該特定預金等契約の解除を行うことができる" en "may cancel the specified deposit contract in writing or by electronic record"]
 def «第十三条の四_第三十七条の六第一項の解除» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四_第三十七条の六が適用される契約» w c ∧
   ¬ «第十三条の四_第三十七条の六第一項の内閣府令で定める場合» w c ∧
-  w.«第三十七条の六の解除の方法» c ≠ .«書面又は電磁的記録以外の方法» ∧
   ∃ s, w.«第三十七条の六の解除を発した日» c = some s ∧
     ∃ e, «第十三条の四_第三十七条の六第一項の解除期間の末日» w c = some e ∧ s ≤ e
 
@@ -1680,20 +1661,19 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
 /-- 第三十七条の六第二項: 第一項の解除は、書面によるものは当該書面を発した時（第一号）に、記録媒体に記録された
 電磁的記録によるものは当該記録媒体を発送した時（第二号）に、その効力を生ずる。その日を返す（第一項の解除で
 ないとき、又は各号に掲げるもの以外によるときは none）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/2"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/2" reading "金融商品取引契約" "特定預金等契約", term "次の各号に掲げるものにより行う前項の規定による特定預金等契約の解除は、当該各号に定める時に、その効力を生ずる" en "the cancellation takes effect at the time specified in each item"]
 def «第十三条の四_第三十七条の六第二項の効力を生ずる日» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Option Date :=
   if «第十三条の四_第三十七条の六第一項の解除» w c then
     match w.«第三十七条の六の解除の方法» c with
     | .«書面» => w.«第三十七条の六の解除を発した日» c
-    | .«記録媒体に記録された電磁的記録» => w.«第三十七条の六の解除を発した日» c
-    | _ => none
+    | .«電磁的記録» =>
+      if w.«第三十七条の六_記録媒体に記録された電磁的記録による» c then w.«第三十七条の六の解除を発した日» c else none
   else none
 
 /-- 第三十七条の六第三項: 解除までの期間に相当する手数料、報酬その他の当該特定預金等契約に関して顧客が支払う
 べき対価の額として内閣府令で定める金額（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/3",
-  term "対価の額として内閣府令で定める金額" paraphrase "同章第二節第一款" en "amount of consideration specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の解除までの期間に相当する手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額" en "amount specified by Cabinet Office Ordinance as the consideration for the period until cancellation" status "delegated"]
 def «第十三条の四_第三十七条の六第三項の金額» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Nat :=
   w.«第三十七条の六第三項の内閣府令で定める金額» c
@@ -1701,9 +1681,7 @@ def «第十三条の四_第三十七条の六第三項の金額» (w : «第十
 /-- 第三十七条の六第三項（読替え後）: 銀行は、第一項の規定による特定預金等契約の解除があつた場合には、内閣府令
 で定める金額を超えて当該特定預金等契約の解除に伴う損害賠償又は違約金の支払を請求することができない。請求が
 これに違反する。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/3"
-    reading "金融商品取引業者等" "銀行" reading "金融商品取引契約" "特定預金等契約",
-  term "内閣府令で定める金額を超えて当該特定預金等契約の解除に伴う損害賠償又は違約金の支払を請求する" paraphrase "同章第二節第一款" en "claims damages or a penalty for the cancellation exceeding the amount specified by Cabinet Office Ordinance"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等は、第一項の規定による特定預金等契約の解除があつた場合には、当該特定預金等契約の解除までの期間に相当する手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該特定預金等契約の解除に伴う損害賠償又は違約金の支払を請求することができない" en "may not claim damages or a penalty exceeding the amount specified by Cabinet Office Ordinance"]
 def «第十三条の四_第三十七条の六第三項に違反する» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四_第三十七条の六第一項の解除» w c ∧
@@ -1714,7 +1692,7 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の六第三項に違反する»; infer_instance
 
 /-- 第三十七条の六第四項ただし書: 前払を受けた対価のうち返還すべき額（前項の内閣府令で定める金額を除く。円）。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/4"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/4", term "ただし、前項の内閣府令で定める金額については、この限りでない" en "except for the amount specified by Cabinet Office Ordinance under the preceding paragraph"]
 def «第十三条の四_第三十七条の六第四項の返還すべき額» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Nat :=
   w.«第三十七条の六の対価の前払を受けた額» c - «第十三条の四_第三十七条の六第三項の金額» w c
@@ -1722,18 +1700,16 @@ def «第十三条の四_第三十七条の六第四項の返還すべき額» (
 /-- 第三十七条の六第四項（読替え後）: 銀行は、第一項の規定による特定預金等契約の解除があつた場合において、
 当該特定預金等契約に係る対価の前払を受けているときは、これを顧客に返還しなければならない。ただし、前項の内閣府令
 で定める金額については、この限りでない。期限の定めはない（解除の時から常時の義務）。銀行が顧客に負う。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/4"
-    reading "金融商品取引業者等" "銀行" reading "金融商品取引契約" "特定預金等契約",
-  term "これを顧客に返還しなければならない" paraphrase "同章第二節第一款" en "duty to refund prepaid consideration"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等は、第一項の規定による特定預金等契約の解除があつた場合において、当該特定預金等契約に係る対価の前払を受けているときは、これを顧客に返還しなければならない。ただし、前項の内閣府令で定める金額については、この限りでない" en "shall return the advance payment to the customer"]
 def «第十三条の四_第三十七条の六第四項の返還義務» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四_第三十七条の六第一項の解除» w c ∧
       «第十三条の四_第三十七条の六第四項の返還すべき額» w c > 0 then
-    some («第十三条の四_銀行が顧客に負う義務» w.«to第十三条の四の特定預金等契約の事実» c .continuing)
+    some ({ obligor := .person (w.«取引の当事者たる銀行» c), owedTo := .person (w.«取引の相手方たる顧客» c), deadline := .continuing })
   else none
 
 /-- 第三十七条の六第四項: 返還義務が生じていれば、返還すべき額を返還している。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/4"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "特定預金等契約"]
 def «第十三条の四_第三十七条の六第四項の返還義務を満たす» (w : «第十三条の四_第三十七条の六の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   ∀ _d ∈ («第十三条の四_第三十七条の六第四項の返還義務» w c).toList,
@@ -1744,8 +1720,7 @@ instance (w : «第十三条の四_第三十七条の六の事実») (c : Ref «
   unfold «第十三条の四_第三十七条の六第四項の返還義務を満たす»; infer_instance
 
 /-- 第三十七条の六第五項: 前各項の規定に反する特約で顧客に不利なものは、無効とする。 -/
-@[provision "13_4/1", applies "323AC0000000025:37_6/5",
-  term "前各項の規定に反する特約で顧客に不利なものは、無効とする" paraphrase "同章第二節第一款" en "nullity of special agreements unfavourable to customers"]
+@[provision "13_4/1", applies "323AC0000000025:37_6/5", term "前各項の規定に反する特約で顧客に不利なものは、無効とする" en "special agreements contrary to the preceding paragraphs and unfavourable to customers are void"]
 def «第十三条の四_第三十七条の六第五項により無効» (w : «第十三条の四_第三十七条の六の事実»)
     (y : Ref «第十三条の四_第三十七条の六の特約») : Prop :=
   «第十三条の四_第三十七条の六が適用される契約» w (w.«特約がされた契約» y) ∧
@@ -1759,7 +1734,7 @@ instance (w : «第十三条の四_第三十七条の六の事実») (y : Ref «
 /-! ## 金融商品取引法第三十八条（禁止行為。第一号、第二号、第七号及び第八号を除く。） -/
 
 /-- 第三十八条柱書: 行為をした者の別。 -/
-@[provision "13_4/1"]
+@[provision "13_4/1", applies "323AC0000000025:38/1", term "金融商品取引業者等又はその役員若しくは使用人" en "financial instruments business operator, etc. or its officer or employee"]
 inductive «第十三条の四_第三十八条の行為者» where
   /-- 銀行。 -/
   | «銀行自身»
@@ -1768,15 +1743,15 @@ inductive «第十三条の四_第三十八条の行為者» where
   /-- その使用人。 -/
   | «使用人»
   deriving Repr, DecidableEq
+attribute [provision "13_4/1", applies "323AC0000000025:38/1", term "金融商品取引業者等" context "金融商品取引業者等又はその役員若しくは使用人" en "financial instruments business operator, etc."] «銀行法».«第十三条の四_第三十八条の行為者».«銀行自身»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1", term "役員" en "officer"] «銀行法».«第十三条の四_第三十八条の行為者».«役員»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1", term "使用人" en "employee"] «銀行法».«第十三条の四_第三十八条の行為者».«使用人»
 
-/-- 第三十八条: 銀行又はその役員若しくは使用人の一の行為（勧誘など）。 -/
-@[provision "13_4/1", entity]
-structure «第十三条の四_第三十八条の行為» where
-  deriving Repr, DecidableEq
 
 /-- 第三十八条の判断に必要な、行為に関する事実。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第三十八条の事実» extends «第十三条の四の特定投資家の取扱いの事実» where
+structure «第十三条の四_第三十八条の事実» extends «第十三条の四の特定投資家の取扱いの事実»,
+    «第十三条の四_第四十五条の事実» where
   /-- 行為に係る契約（その銀行と顧客は契約の事実による。）。 -/
   «第十三条の四_第三十八条の行為に係る契約» : Ref «第十三条の四_第三十八条の行為» → Ref «第十三条の四の契約»
   /-- 行為をした者の別（契約の銀行、その役員又は使用人）。 -/
@@ -1784,9 +1759,6 @@ structure «第十三条の四_第三十八条の事実» extends «第十三条
     Ref «第十三条の四_第三十八条の行為» → «第十三条の四_第三十八条の行為者»
   /-- 勧誘の日。 -/
   «第十三条の四_第三十八条の勧誘の日» : Ref «第十三条の四_第三十八条の行為» → Date
-  /-- 第四十五条ただし書の場合。 -/
-  «第十三条の四_第三十八条に係る第四十五条の場合» :
-    Ref «第十三条の四_第三十八条の行為» → «第十三条の四_第四十五条の場合»
   /-- 第三号: 信用格付業者以外の信用格付業を行う者の付与した信用格付（内閣府令で定めるものを除く。）について、
   登録を受けていない者である旨及び当該登録の意義その他の内閣府令で定める事項を告げることなく提供して、特定預金等
   契約の締結の勧誘をしたか（除かれる信用格付・告げる事項は委任事項）。 -/
@@ -1812,16 +1784,21 @@ structure «第十三条の四_第三十八条の事実» extends «第十三条
   /-- 第九号: 投資者の保護に欠け、若しくは取引の公正を害し、又は業務の信用を失墜させるものとして内閣府令で定める
   行為に当たるか（委任事項）。 -/
   «第十三条の四_第三十八条第九号の内閣府令で定める行為に当たる» : Ref «第十三条の四_第三十八条の行為» → Bool
-attribute [provision "13_4/1", term "行為をした者の別" paraphrase "同章第二節第一款" en "type of person who performed the act"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条の行為をした者の別»
-attribute [provision "13_4/1", term "勧誘の日" paraphrase "同章第二節第一款" en "date of the solicitation"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条の勧誘の日»
-attribute [provision "13_4/1", term "信用格付業者以外の信用格付業を行う者の付与した信用格付について、登録を受けていない者である旨を告げることなく提供して勧誘した" paraphrase "同章第二節第一款" en "has solicited by providing a credit rating from an unregistered credit rating business without stating that it is unregistered"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_無登録業者の信用格付を所定の事項を告げることなく提供して勧誘した»
-attribute [provision "13_4/1", term "勧誘の要請をしていない顧客に対し、訪問し又は電話をかけて、勧誘した" paraphrase "同章第二節第一款" en "has solicited a customer who had not requested it by visiting or telephoning"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_勧誘の要請をしていない顧客に訪問し又は電話をかけて勧誘した»
-attribute [provision "13_4/1", term "勧誘を受ける意思の有無を確認することをしないで勧誘した" paraphrase "同章第二節第一款" en "has solicited without first confirming whether the customer wishes to be solicited"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_勧誘を受ける意思の有無を確認しないで勧誘した»
-attribute [provision "13_4/1", term "締結しない旨の意思を表示したにもかかわらず、勧誘を継続した" paraphrase "同章第二節第一款" en "has continued soliciting although the customer indicated an intention not to conclude the contract"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_締結しない旨の意思の表示にかかわらず勧誘を継続した»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるものに限る。）の締結につき" en "concerning the conclusion of a specified deposit contract"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条の行為に係る契約»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1", term "金融商品取引業者等又はその役員若しくは使用人は、次に掲げる行為をしてはならない" en "the financial instruments business operator, etc. or its officer or employee shall not commit the following acts"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条の行為をした者の別»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/4", term "勧誘をする" en "solicits"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条の勧誘の日»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/3" reading "金融商品取引契約" "特定預金等契約", term "顧客に対し、信用格付業者以外の信用格付業を行う者の付与した信用格付（投資者の保護に欠けるおそれが少ないと認められるものとして内閣府令で定めるものを除く。）について、当該信用格付を付与した者が第六十六条の二十七の登録を受けていない者である旨及び当該登録の意義その他の事項として内閣府令で定める事項を告げることなく提供して、特定預金等契約の締結の勧誘をする" en "solicits by providing a credit rating from an unregistered credit rating business without stating the prescribed matters"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_無登録業者の信用格付を所定の事項を告げることなく提供して勧誘した»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが特に必要なものとして政令で定めるもの" en "contracts specified by Cabinet Order as particularly necessary for investor protection" status "delegated"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条第四号の政令で定める契約である»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "勧誘の要請をしていない顧客に対し、訪問し又は電話をかけて、特定預金等契約の締結の勧誘をする" en "solicits a customer who has not requested solicitation by visiting or telephoning"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_勧誘の要請をしていない顧客に訪問し又は電話をかけて勧誘した»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるもの" en "contracts specified by Cabinet Order as necessary for investor protection" status "delegated"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条第五号及び第六号の政令で定める契約である»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "その勧誘に先立つて、顧客に対し、その勧誘を受ける意思の有無を確認することをしないで勧誘をする" en "solicits without first confirming whether the customer wishes to be solicited"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_勧誘を受ける意思の有無を確認しないで勧誘した»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/6" reading "金融商品取引契約" "特定預金等契約", term "勧誘を受けた顧客が当該特定預金等契約を締結しない旨の意思（当該勧誘を引き続き受けることを希望しない旨の意思を含む。）を表示したにもかかわらず、当該勧誘を継続する" en "continues soliciting although the customer indicated an intention not to conclude the contract"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_締結しない旨の意思の表示にかかわらず勧誘を継続した»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "投資者の保護に欠け、取引の公正を害し、又は特定預金等契約の締結の業務の信用を失墜させるおそれのないものとして内閣府令で定めるもの" en "acts specified by Cabinet Office Ordinance as not likely to impair investor protection, harm fair trading or discredit the business" status "delegated"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条ただし書の内閣府令で定めるものに当たる»
+attribute [provision "13_4/1", applies "323AC0000000025:38/1/9" reading "金融商品取引業" "特定預金等契約の締結の業務", term "前各号に掲げるもののほか、投資者の保護に欠け、若しくは取引の公正を害し、又は特定預金等契約の締結の業務の信用を失墜させるものとして内閣府令で定める行為" en "acts specified by Cabinet Office Ordinance as impairing investor protection, harming fair trading or discrediting the business" status "delegated"] «銀行法».«第十三条の四_第三十八条の事実».«第十三条の四_第三十八条第九号の内閣府令で定める行為に当たる»
 
 /-- 第三十八条第三号（読替え後）: 顧客に対し、無登録の信用格付業を行う者の付与した信用格付について、所定の事項を
 告げることなく提供して、特定預金等契約の締結の勧誘をする行為（除かれる信用格付と告げる事項は内閣府令による。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/3" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/3" reading "金融商品取引契約" "特定預金等契約", term "顧客に対し、信用格付業者以外の信用格付業を行う者の付与した信用格付（投資者の保護に欠けるおそれが少ないと認められるものとして内閣府令で定めるものを除く。）について、当該信用格付を付与した者が第六十六条の二十七の登録を受けていない者である旨及び当該登録の意義その他の事項として内閣府令で定める事項を告げることなく提供して、特定預金等契約の締結の勧誘をする行為" en "act listed in Article 38, item 3"]
 def «第十三条の四_第三十八条第三号の行為» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十三条の四_無登録業者の信用格付を所定の事項を告げることなく提供して勧誘した» x = true
@@ -1831,8 +1808,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
   unfold «第十三条の四_第三十八条第三号の行為»; infer_instance
 
 /-- 第三十八条第四号: 投資者の保護を図ることが特に必要なものとして政令で定める特定預金等契約（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/4",
-  term "政令で定めるもの" context "第三十八条第四号" paraphrase "同章第二節第一款" en "contracts specified by Cabinet Order under Article 38(iv)" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが特に必要なものとして政令で定めるもの" en "contracts specified by Cabinet Order as particularly necessary for investor protection" status "delegated"]
 def «第十三条の四_第三十八条第四号の契約» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十三条の四_第三十八条第四号の政令で定める契約である» x = true
@@ -1842,8 +1818,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
   unfold «第十三条の四_第三十八条第四号の契約»; infer_instance
 
 /-- 第三十八条第五号・第六号: 投資者の保護を図ることが必要なものとして政令で定める特定預金等契約（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/5",
-  term "政令で定めるもの" context "第三十八条第五号及び第六号" paraphrase "同章第二節第一款" en "contracts specified by Cabinet Order under Article 38(v)-(vi)" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるもの" en "contracts specified by Cabinet Order as necessary for investor protection" status "delegated"]
 def «第十三条の四_第三十八条第五号及び第六号の契約» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十三条の四_第三十八条第五号及び第六号の政令で定める契約である» x = true
@@ -1854,7 +1829,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 
 /-- 第三十八条第四号: 政令で定める特定預金等契約の締結の勧誘の要請をしていない顧客に対し、訪問し又は電話をかけて、
 特定預金等契約の締結の勧誘をする行為（不招請勧誘）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが特に必要なものとして政令で定めるものに限る。）の締結の勧誘の要請をしていない顧客に対し、訪問し又は電話をかけて、特定預金等契約の締結の勧誘をする行為" en "act listed in Article 38, item 4"]
 def «第十三条の四_第三十八条第四号の行為» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十三条の四_第三十八条第四号の契約» w x ∧
@@ -1866,7 +1841,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 
 /-- 第三十八条第五号: 政令で定める特定預金等契約の締結につき、その勧誘に先立つて、顧客に対し、その勧誘を受ける
 意思の有無を確認することをしないで勧誘をする行為。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるものに限る。）の締結につき、その勧誘に先立つて、顧客に対し、その勧誘を受ける意思の有無を確認することをしないで勧誘をする行為" en "act listed in Article 38, item 5"]
 def «第十三条の四_第三十八条第五号の行為» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十三条の四_第三十八条第五号及び第六号の契約» w x ∧
@@ -1878,7 +1853,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 
 /-- 第三十八条第六号: 政令で定める特定預金等契約の締結の勧誘を受けた顧客が当該特定預金等契約を締結しない旨の意思
 （勧誘を引き続き受けることを希望しない旨の意思を含む。）を表示したにもかかわらず、当該勧誘を継続する行為。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/6" reading "金融商品取引契約" "特定預金等契約"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/6" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるものに限る。）の締結の勧誘を受けた顧客が当該特定預金等契約を締結しない旨の意思（当該勧誘を引き続き受けることを希望しない旨の意思を含む。）を表示したにもかかわらず、当該勧誘を継続する行為" en "act listed in Article 38, item 6"]
 def «第十三条の四_第三十八条第六号の行為» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十三条の四_第三十八条第五号及び第六号の契約» w x ∧
@@ -1890,8 +1865,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 
 /-- 第三十八条第九号: 投資者の保護に欠け、若しくは取引の公正を害し、又は業務の信用を失墜させるものとして内閣府令
 で定める行為（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1/9",
-  term "内閣府令で定める行為" context "第三十八条第九号" paraphrase "同章第二節第一款" en "acts specified by Cabinet Office Ordinance under Article 38(ix)" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:38/1/9" reading "金融商品取引業" "特定預金等契約の締結の業務", term "前各号に掲げるもののほか、投資者の保護に欠け、若しくは取引の公正を害し、又は特定預金等契約の締結の業務の信用を失墜させるものとして内閣府令で定める行為" en "acts specified by Cabinet Office Ordinance as impairing investor protection, harming fair trading or discrediting the business" status "delegated"]
 def «第十三条の四_第三十八条第九号の行為» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十三条の四_第三十八条第九号の内閣府令で定める行為に当たる» x = true
@@ -1901,8 +1875,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
   unfold «第十三条の四_第三十八条第九号の行為»; infer_instance
 
 /-- 第三十八条柱書ただし書: 第四号から第六号までの行為のうち、内閣府令で定めるもの（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1",
-  term "内閣府令で定めるもの" context "第三十八条ただし書" paraphrase "同章第二節第一款" en "acts excluded by Cabinet Office Ordinance under the proviso to Article 38" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:38/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "投資者の保護に欠け、取引の公正を害し、又は特定預金等契約の締結の業務の信用を失墜させるおそれのないものとして内閣府令で定めるもの" en "acts excluded by Cabinet Office Ordinance under the proviso" status "delegated"]
 def «第十三条の四_第三十八条ただし書の除外» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   w.«第十三条の四_第三十八条ただし書の内閣府令で定めるものに当たる» x = true
@@ -1915,8 +1888,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 第三号から第六号まで及び第九号に掲げる行為をしてはならない。ただし、第四号から第六号までに掲げる行為にあつては、
 内閣府令で定めるものを除く。第四十五条第一号により、第四号から第六号までは勧誘の相手方が特定投資家である場合には
 適用しない。行為がこれに違反する。 -/
-@[provision "13_4/1", applies "323AC0000000025:38/1",
-  term "禁止行為" en "prohibited acts"]
+@[provision "13_4/1", applies "323AC0000000025:38/1" reading "金融商品取引業" "特定預金等契約の締結の業務", term "金融商品取引業者等又はその役員若しくは使用人は、次に掲げる行為をしてはならない。ただし、第四号から第六号までに掲げる行為にあつては、投資者の保護に欠け、取引の公正を害し、又は特定預金等契約の締結の業務の信用を失墜させるおそれのないものとして内閣府令で定めるものを除く" en "prohibited acts"]
 def «第十三条の四_第三十八条に違反する» (w : «第十三条の四_第三十八条の事実»)
     (x : Ref «第十三条の四_第三十八条の行為») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実»
@@ -1927,7 +1899,7 @@ def «第十三条の四_第三十八条に違反する» (w : «第十三条の
       («第十三条の四_第三十八条ただし書の除外» w x ∨
         «第十三条の四_第四十五条第一号により適用しない» w.«to第十三条の四の特定投資家の取扱いの事実»
           (w.«第十三条の四_第三十八条の行為に係る契約» x)
-          (w.«第十三条の四_第三十八条の勧誘の日» x) (w.«第十三条の四_第三十八条に係る第四十五条の場合» x)) ∨
+          (w.«第十三条の四_第三十八条の勧誘の日» x) (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第三十八条第四号から第六号まで» x))) ∨
     «第十三条の四_第三十八条第九号の行為» w x)
 
 instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十三条の四_第三十八条の行為») :
@@ -1937,7 +1909,7 @@ instance (w : «第十三条の四_第三十八条の事実») (x : Ref «第十
 /-! ## 金融商品取引法第三十九条（損失補塡等の禁止） -/
 
 /-- 第三十九条: 特定預金等契約の締結につきされた一の申込み、約束又は財産上の利益の提供。 -/
-@[provision "13_4/1", entity]
+@[provision "13_4/1", applies "323AC0000000025:39/3", term "同項各号の申込み、約束又は提供" en "offer, promise or provision", entity]
 structure «第十三条の四_第三十九条の行為» where
   deriving Repr, DecidableEq
 
@@ -1979,22 +1951,21 @@ structure «第十三条の四_第三十九条の事実» extends «第十三条
   ものであるか。 -/
   «第十三条の四_当該行為が業者と顧客との間において争いの原因となるものである» :
     Ref «第十三条の四_第三十九条の行為» → Bool
-attribute [provision "13_4/1", term "損失の全部又は一部を補塡し、又は補足するため、当該特定預金等契約によらないで財産上の利益を提供する旨を申し込み、又は約束した" paraphrase "補足するため、当該特定預金等契約によらないで" en "has offered or promised in advance to compensate losses or supplement profits outside the specified deposit contract"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_損失が生じた場合に補塡し又は利益を補足する旨を申し込み又は約束した»
-attribute [provision "13_4/1", term "生じた顧客の損失の全部若しくは一部を補塡し、又は生じた顧客の利益に追加するため財産上の利益を提供する旨を申し込み、又は約束した" paraphrase "追加するため、当該特定預金等契約によらないで" en "has offered or promised to compensate losses incurred or add to profits earned, outside the specified deposit contract"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_生じた損失を補塡し又は利益に追加する旨を申し込み又は約束した»
-attribute [provision "13_4/1", term "生じた顧客の損失の全部若しくは一部を補塡し、又は生じた顧客の利益に追加するため財産上の利益を提供した" paraphrase "追加するため、当該特定預金等契約によらないで" en "has provided property benefits to compensate losses incurred or add to profits earned"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_生じた損失を補塡し又は利益に追加するため財産上の利益を提供した»
-attribute [provision "13_4/1", term "顧客が第一項第一号又は第二号の約束をした" paraphrase "同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」" en "involves the customer making a promise described in paragraph 1, item 1 or 2"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_顧客が第一項第一号又は第二号の約束をした»
-attribute [provision "13_4/1", term "約束が顧客の要求によるものである" paraphrase "同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」" en "involves a promise made at the customer's request"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_約束が顧客の要求による»
-attribute [provision "13_4/1", term "顧客が第一項第三号の財産上の利益を受けた" paraphrase "同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」" en "involves the customer receiving a property benefit described in paragraph 1, item 3"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_顧客が第一項第三号の財産上の利益を受けた»
-attribute [provision "13_4/1", term "財産上の利益の提供が顧客の要求によるものである" paraphrase "同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」" en "involves a property benefit provided at the customer's request"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_財産上の利益の提供が顧客の要求による»
-attribute [provision "13_4/1", term "事故による損失の全部又は一部を補塡するために行うものである" paraphrase "原因となるもの" en "is made to compensate for losses caused by an accident"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_違法又は不当な行為による損失を補塡するためのものである»
-attribute [provision "13_4/1", term "当該銀行とその顧客との間において争いの原因となるものである" paraphrase "原因となるもの" en "is a cause of dispute between the bank and its customer"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_当該行為が業者と顧客との間において争いの原因となるものである»
+attribute [provision "13_4/1", applies "323AC0000000025:39/1/1" reading "有価証券の売買その他の取引（買戻価格があらかじめ定められている買戻条件付売買その他の政令で定める取引を除く。）又はデリバティブ取引（以下この条において「有価証券売買取引等」という。）" "特定預金等契約の締結" reading "有価証券又はデリバティブ取引（以下この条において「有価証券等」という。）" "特定預金等契約" reading "顧客（信託会社等（信託会社又は金融機関の信託業務の兼営等に関する法律第一条第一項の認可を受けた金融機関をいう。以下同じ。）が、信託契約に基づいて信託をする者の計算において、有価証券の売買又はデリバティブ取引を行う場合にあつては、当該信託をする者を含む。以下この条において同じ。）" "顧客" reading "補足するため" "補足するため、当該特定預金等契約によらないで", term "特定預金等契約の締結につき" en "with respect to conclusion of a specified deposit contract"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_第三十九条の行為に係る契約»
+attribute [provision "13_4/1", applies "323AC0000000025:39/1/1" reading "有価証券の売買その他の取引（買戻価格があらかじめ定められている買戻条件付売買その他の政令で定める取引を除く。）又はデリバティブ取引（以下この条において「有価証券売買取引等」という。）" "特定預金等契約の締結" reading "有価証券又はデリバティブ取引（以下この条において「有価証券等」という。）" "特定預金等契約" reading "顧客（信託会社等（信託会社又は金融機関の信託業務の兼営等に関する法律第一条第一項の認可を受けた金融機関をいう。以下同じ。）が、信託契約に基づいて信託をする者の計算において、有価証券の売買又はデリバティブ取引を行う場合にあつては、当該信託をする者を含む。以下この条において同じ。）" "顧客" reading "補足するため" "補足するため、当該特定預金等契約によらないで", term "当該特定預金等契約について顧客に損失が生ずることとなり、又はあらかじめ定めた額の利益が生じないこととなつた場合には自己又は第三者がその全部又は一部を補塡し、又は補足するため、当該特定預金等契約によらないで当該顧客又は第三者に財産上の利益を提供する旨を、当該顧客又はその指定した者に対し、申し込み、若しくは約束し、又は第三者に申し込ませ、若しくは約束させる" en "offers or promises to compensate losses or supplement profits in advance"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_損失が生じた場合に補塡し又は利益を補足する旨を申し込み又は約束した»
+attribute [provision "13_4/1", applies "323AC0000000025:39/1/2" reading "有価証券売買取引等" "特定預金等契約の締結" reading "有価証券等" "特定預金等契約" reading "追加するため" "追加するため、当該特定預金等契約によらないで", term "自己又は第三者が当該特定預金等契約について生じた顧客の損失の全部若しくは一部を補塡し、又はこれらについて生じた顧客の利益に追加するため、当該特定預金等契約によらないで当該顧客又は第三者に財産上の利益を提供する旨を、当該顧客又はその指定した者に対し、申し込み、若しくは約束し、又は第三者に申し込ませ、若しくは約束させる" en "offers or promises to compensate losses incurred or add to profits"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_生じた損失を補塡し又は利益に追加する旨を申し込み又は約束した»
+attribute [provision "13_4/1", applies "323AC0000000025:39/1/3" reading "有価証券売買取引等" "特定預金等契約の締結" reading "有価証券等" "特定預金等契約" reading "追加するため、" "追加するため、当該特定預金等契約によらないで", term "当該特定預金等契約について生じた顧客の損失の全部若しくは一部を補塡し、又はこれらについて生じた顧客の利益に追加するため、当該特定預金等契約によらないで当該顧客又は第三者に対し、財産上の利益を提供し、又は第三者に提供させる" en "provides property benefits to compensate losses incurred or add to profits"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_生じた損失を補塡し又は利益に追加するため財産上の利益を提供した»
+attribute [provision "13_4/1", applies "323AC0000000025:39/5", term "同項第一号又は第二号の約束" en "promise under item 1 or 2 of that paragraph"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_顧客が第一項第一号又は第二号の約束をした»
+attribute [provision "13_4/1", applies "323AC0000000025:39/2/1", term "当該約束が自己がし、又は第三者にさせた要求による" en "the promise is made at the request made by the customer or a third party"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_約束が顧客の要求による»
+attribute [provision "13_4/1", applies "323AC0000000025:39/2/3", term "金融商品取引業者等又は第三者から、前項第三号の提供に係る財産上の利益を受け、又は第三者に当該財産上の利益を受けさせる" en "receives the property benefit provided under item 3 of the preceding paragraph"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_顧客が第一項第三号の財産上の利益を受けた»
+attribute [provision "13_4/1", applies "323AC0000000025:39/2/3", term "前二号の約束による場合であつて当該約束が自己がし、又は第三者にさせた要求によるとき及び当該財産上の利益の提供が自己がし、又は第三者にさせた要求による場合" en "in cases based on a promise made at the customer's request or a provision made at the customer's request"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_財産上の利益の提供が顧客の要求による»
+attribute [provision "13_4/1", applies "323AC0000000025:39/3", term "金融商品取引業者等又はその役員若しくは使用人の違法又は不当な行為" en "illegal or improper act of the financial instruments business operator, etc. or its officer or employee" status "open"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_違法又は不当な行為による損失を補塡するためのものである»
+attribute [provision "13_4/1", applies "323AC0000000025:39/3" reading "原因となるものとして内閣府令で定めるもの" "原因となるもの", term "当該金融商品取引業者等とその顧客との間において争いの原因となるもの" en "causes a dispute between the financial instruments business operator, etc. and its customer"] «銀行法».«第十三条の四_第三十九条の事実».«第十三条の四_当該行為が業者と顧客との間において争いの原因となるものである»
 
 /-- 第三十九条第三項（読替え後）: 事故（銀行又はその役員若しくは使用人の違法又は不当な行為であつて
 当該銀行とその顧客との間において争いの原因となるもの）による損失の全部又は一部を補塡するために行う
 ものである。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/3"
-    reading "原因となるものとして内閣府令で定めるもの" "原因となるもの",
-  term "事故" paraphrase "原因となるもの" en "accident (wrongful act causing a dispute)" status "open"]
+@[provision "13_4/1", applies "323AC0000000025:39/3" reading "原因となるものとして内閣府令で定めるもの" "原因となるもの", term "同項各号の申込み、約束又は提供が事故（金融商品取引業者等又はその役員若しくは使用人の違法又は不当な行為であつて当該金融商品取引業者等とその顧客との間において争いの原因となるものをいう。以下この節及び次節において同じ。）による損失の全部又は一部を補塡するために行うものである" en "the offer, promise or provision is made to compensate for losses caused by an accident"]
 def «第十三条の四_第三十九条の事故による損失の補塡» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   w.«第十三条の四_違法又は不当な行為による損失を補塡するためのものである» x = true ∧
@@ -2006,17 +1977,7 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 
 /-- 第三十九条第一項各号（読替え後）: 第一号（事前の損失保証・利回り保証の申込み・約束）、第二号（事後の損失補塡等
 の申込み・約束）又は第三号（損失補塡等の財産上の利益の提供）の行為。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/1"
-    reading "有価証券の売買その他の取引（買戻価格があらかじめ定められている買戻条件付売買その他の政令で定める取引を除く。）又はデリバティブ取引（以下この条において「有価証券売買取引等」という。）"
-      "特定預金等契約の締結"
-    reading "有価証券又はデリバティブ取引（以下この条において「有価証券等」という。）" "特定預金等契約"
-    reading "顧客（信託会社等（信託会社又は金融機関の信託業務の兼営等に関する法律第一条第一項の認可を受けた金融機関をいう。以下同じ。）が、信託契約に基づいて信託をする者の計算において、有価証券の売買又はデリバティブ取引を行う場合にあつては、当該信託をする者を含む。以下この条において同じ。）"
-      "顧客"
-    reading "補足するため" "補足するため、当該特定預金等契約によらないで"
-    reading "有価証券売買取引等" "特定預金等契約の締結"
-    reading "有価証券等" "特定預金等契約"
-    reading "追加するため" "追加するため、当該特定預金等契約によらないで"
-    reading "追加するため、" "追加するため、当該特定預金等契約によらないで"]
+@[provision "13_4/1", applies "323AC0000000025:39/1", term "次に掲げる行為" en "the following acts"]
 def «第十三条の四_第三十九条第一項各号の行為» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   w.«第十三条の四_損失が生じた場合に補塡し又は利益を補足する旨を申し込み又は約束した» x = true ∨
@@ -2030,8 +1991,7 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 /-- 第三十九条第一項・第三項本文（同項ただし書は準用されない。）: 銀行は、第一項各号に掲げる行為を
 してはならない。ただし、申込み、約束又は提供が事故による損失の全部又は一部を補塡するために行うものである場合には、
 適用しない。行為がこれに違反する。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/1",
-  term "損失補塡等の禁止" en "prohibition of loss compensation"]
+@[provision "13_4/1", applies "323AC0000000025:39/1", term "金融商品取引業者等は、次に掲げる行為をしてはならない" en "prohibition of loss compensation"]
 def «第十三条の四_第三十九条第一項に違反する» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実»
@@ -2046,8 +2006,7 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 /-- 第三十九条第二項各号（読替え後）: 特定預金等契約の締結につき、顧客が、第一項第一号若しくは第二号の約束を自己の
 要求によりし（第一号・第二号）、又は第一項第三号の財産上の利益を自己の要求による約束若しくは提供により受ける
 （第三号）行為。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/2"
-    reading "有価証券売買取引等" "特定預金等契約の締結"]
+@[provision "13_4/1", applies "323AC0000000025:39/2", term "次に掲げる行為" en "the following acts"]
 def «第十三条の四_第三十九条第二項各号の行為» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   (w.«第十三条の四_顧客が第一項第一号又は第二号の約束をした» x = true ∧
@@ -2062,7 +2021,7 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 /-- 第三十九条第五項: 第二項の規定は、同項第一号又は第二号の約束が事故による損失の全部又は一部を補塡する旨のもので
 ある場合及び同項第三号の財産上の利益が事故による損失の全部又は一部を補塡するため提供されたものである場合には、
 適用しない。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/5"]
+@[provision "13_4/1", applies "323AC0000000025:39/5", term "第二項の規定は、同項第一号又は第二号の約束が事故による損失の全部又は一部を補塡する旨のものである場合及び同項第三号の財産上の利益が事故による損失の全部又は一部を補塡するため提供されたものである場合には、適用しない" en "paragraph 2 does not apply where the promise or benefit is to compensate losses caused by an accident"]
 def «第十三条の四_第三十九条第五項_事故による場合» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   «第十三条の四_第三十九条の事故による損失の補塡» w x
@@ -2074,8 +2033,7 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 /-- 第三十九条第二項・第五項: 銀行の顧客は、第二項各号に掲げる行為をしてはならない。ただし、約束が
 事故による損失の全部又は一部を補塡する旨のものである場合及び財産上の利益が事故による損失の全部又は一部を補塡する
 ため提供されたものである場合には、適用しない。顧客の行為がこれに違反する。 -/
-@[provision "13_4/1", applies "323AC0000000025:39/2",
-  term "次に掲げる行為をしてはならない" context "第三十九条第二項" paraphrase "同条第二項中「有価証券売買取引等」とあるのは「特定預金等契約の締結」" en "prohibition on customers demanding loss compensation"]
+@[provision "13_4/1", applies "323AC0000000025:39/2", term "金融商品取引業者等の顧客は、次に掲げる行為をしてはならない" en "customers shall not commit the following acts"]
 def «第十三条の四_第三十九条第二項に違反する» (w : «第十三条の四_第三十九条の事実»)
     (x : Ref «第十三条の四_第三十九条の行為») : Prop :=
   «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実»
@@ -2091,40 +2049,34 @@ instance (w : «第十三条の四_第三十九条の事実») (x : Ref «第十
 
 /-- 第四十条の判断に必要な、銀行の業務の運営の状況に関する事実（銀行の事実）。 -/
 @[provision "13_4/1", situation]
-structure «第十三条の四_第四十条の事実» extends «第十三条の四の特定預金等契約の事実» where
+structure «第十三条の四_第四十条の事実» extends «第十三条の四の特定預金等契約の事実»,
+    «第十三条の四_第四十五条第一号の事実» where
   /-- 第一号: 銀行が、特定預金等契約の締結について、顧客の知識、経験、財産の状況及び特定預金等契約を締結する目的に
   照らして不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれがあるか
   （判断）。 -/
   «第十三条の四_不適当と認められる勧誘を行つて投資者の保護に欠ける» : Ref «民法».«人» → Bool
-  /-- 第一号・第四十五条第一号: 当該勧誘の相手方がすべて特定投資家であるか。 -/
-  «第十三条の四_不適当な勧誘の相手方がすべて特定投資家である» : Ref «民法».«人» → Bool
-  /-- 第四十五条ただし書の場合（銀行の当該勧誘について）。 -/
-  «第十三条の四_第四十条に係る第四十五条の場合» : Ref «民法».«人» → «第十三条の四_第四十五条の場合»
   /-- 第二号: 業務に関して取得した顧客に関する情報の適正な取扱いを確保するための措置を講じていないと認められる状況、
   その他業務の運営の状況が公益に反し、又は投資者の保護に支障を生ずるおそれがあるものとして内閣府令で定める状況に
   あるか（委任事項）。 -/
   «第十三条の四_第四十条第二号の内閣府令で定める状況にある» : Ref «民法».«人» → Bool
-attribute [provision "13_4/1", term "不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれがある" paraphrase "同章第二節第一款" en "has solicited in a way found unsuitable, so that investor protection is or may be impaired"] «銀行法».«第十三条の四_第四十条の事実».«第十三条の四_不適当と認められる勧誘を行つて投資者の保護に欠ける»
-attribute [provision "13_4/1", term "相手方がすべて特定投資家である" paraphrase "第四十五条（第三号及び第四号を除く。）（雑則）" en "is directed only at professional investors"] «銀行法».«第十三条の四_第四十条の事実».«第十三条の四_不適当な勧誘の相手方がすべて特定投資家である»
+attribute [provision "13_4/1", applies "323AC0000000025:40/1/1", term "不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれがある" en "has solicited in a way found unsuitable, so that investor protection is or may be impaired" status "open"] «銀行法».«第十三条の四_第四十条の事実».«第十三条の四_不適当と認められる勧誘を行つて投資者の保護に欠ける»
+attribute [provision "13_4/1", applies "323AC0000000025:40/1/2", term "前号に掲げるもののほか、業務に関して取得した顧客に関する情報の適正な取扱いを確保するための措置を講じていないと認められる状況、その他業務の運営の状況が公益に反し、又は投資者の保護に支障を生ずるおそれがあるものとして内閣府令で定める状況" en "conditions specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第十三条の四_第四十条の事実».«第十三条の四_第四十条第二号の内閣府令で定める状況にある»
 
 /-- 第四十条第一号（読替え後）: 特定預金等契約の締結について、顧客の知識、経験、財産の状況及び特定預金等契約を締結
 する目的に照らして不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれ
 があること（第四十五条第一号により、相手方が特定投資家である場合を除く。）。 -/
-@[provision "13_4/1", applies "323AC0000000025:40/1/1"
-    reading "金融商品取引行為" "特定預金等契約の締結",
-  term "不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれがある" paraphrase "同章第二節第一款" en "has solicited in a way found unsuitable, so that investor protection is or may be impaired" status "open"]
+@[provision "13_4/1", applies "323AC0000000025:40/1/1" reading "金融商品取引行為" "特定預金等契約の締結" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約の締結について、顧客の知識、経験、財産の状況及び特定預金等契約を締結する目的に照らして不適当と認められる勧誘を行つて投資者の保護に欠けることとなつており、又は欠けることとなるおそれがあること" en "having solicited in a way found unsuitable in light of the customer's knowledge, experience, assets and purpose"]
 def «第十三条の四_第四十条第一号の状況» (w : «第十三条の四_第四十条の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«第十三条の四_不適当と認められる勧誘を行つて投資者の保護に欠ける» «銀行» = true ∧
-  ¬ unless' (w.«第十三条の四_不適当な勧誘の相手方がすべて特定投資家である» «銀行» = true)
-    («第十三条の四_第四十五条ただし書の場合» (w.«第十三条の四_第四十条に係る第四十五条の場合» «銀行»))
+  ¬ unless' (w.«第十三条の四_当該各号に定める者が特定投資家である» (.«第四十条第一号» «銀行») = true)
+    («第十三条の四_第四十五条ただし書の場合» (w.«第十三条の四_各号に掲げる規定に係る第四十五条の場合» (.«第四十条第一号» «銀行»)))
 
 instance (w : «第十三条の四_第四十条の事実») (p : Ref «民法».«人») :
     Decidable («第十三条の四_第四十条第一号の状況» w p) := by
   unfold «第十三条の四_第四十条第一号の状況»; infer_instance
 
 /-- 第四十条第二号: 内閣府令で定める状況（委任事項）。 -/
-@[provision "13_4/1", applies "323AC0000000025:40/1/2",
-  term "業務の運営の状況が公益に反し又は投資者の保護に支障を生ずるおそれがあるものとして内閣府令で定める状況" paraphrase "同章第二節第一款" en "business conditions specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "13_4/1", applies "323AC0000000025:40/1/2", term "前号に掲げるもののほか、業務に関して取得した顧客に関する情報の適正な取扱いを確保するための措置を講じていないと認められる状況、その他業務の運営の状況が公益に反し、又は投資者の保護に支障を生ずるおそれがあるものとして内閣府令で定める状況" en "conditions specified by Cabinet Office Ordinance" status "delegated"]
 def «第十三条の四_第四十条第二号の状況» (w : «第十三条の四_第四十条の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«第十三条の四_第四十条第二号の内閣府令で定める状況にある» «銀行» = true
 
@@ -2135,8 +2087,7 @@ instance (w : «第十三条の四_第四十条の事実») (p : Ref «民法».
 /-- 第四十条柱書: 銀行は、業務の運営の状況が各号のいずれかに該当することのないように、その業務を
 行わなければならない。契約 c の銀行が特定預金等契約の締結の業務を行うときの、期限の定めのない常時の義務で、
 特定の者に対して負うものではない。 -/
-@[provision "13_4/1", applies "323AC0000000025:40/1",
-  term "その業務を行わなければならない" context "第四十条" paraphrase "同章第二節第一款" en "suitability rule, etc."]
+@[provision "13_4/1", applies "323AC0000000025:40/1", term "金融商品取引業者等は、業務の運営の状況が次の各号のいずれかに該当することのないように、その業務を行わなければならない" en "shall conduct its business so that its business operations do not fall under any item"]
 def «第十三条の四_第四十条の業務運営義務» (w : «第十三条の四_第四十条の事実») (c : Ref «第十三条の四の契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第十三条の四の準用の対象となる取引» w.«to第十三条の四の特定預金等契約の事実» c then
@@ -2156,7 +2107,7 @@ instance (w : «第十三条の四_第四十条の事実») (c : Ref «第十三
   unfold «第十三条の四_第四十条の業務運営義務を満たす»; infer_instance
 
 /-- 本条後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "13_4/1", term "必要な技術的読替え" en "technical rereadings specified by Cabinet Order" status "delegated"]
+@[provision "13_4/1", term "必要な技術的読替え" en "necessary technical rereadings specified by Cabinet Order" status "delegated"]
 def «第十三条の四_政令で定める技術的読替え» (x : «第十三条の四_政令への委任») : Prop :=
   x.«第十三条の四_政令で定める技術的読替えの対象である» = true
 

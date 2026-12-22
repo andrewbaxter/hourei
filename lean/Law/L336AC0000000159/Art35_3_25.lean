@@ -61,7 +61,7 @@ namespace «第三十五条の三の二十五»
 /-- 第三十五条の三の二十五の判断に要する、登録の申請、その処分、登録簿への登録と登録の通知に関する事実（申請ごと）。
 申請と処分は第三十五条の三の二十六（第三十五条の三の二十四）の事実による。 -/
 @[provision "35_3_25", situation]
-structure «第三十五条の三の二十五の事実» extends «第三十五条の三の二十六».«第三十五条の三の二十六の申請の事実» where
+structure «第三十五条の三の二十五の事実» extends «第三十五条の三の二十六».«第三十五条の三の二十六の登録の拒否の事実» where
   /-- 第一項: その申請について、前条第一項各号に掲げる事項を個別信用購入あつせん業者登録簿に登録したか。 -/
   «第三十五条の三の二十五_前条第一項各号に掲げる事項を登録簿に登録した» :
     Ref «第三十五条の三の二十四の登録の申請» → Bool
@@ -71,16 +71,15 @@ structure «第三十五条の三の二十五の事実» extends «第三十五�
   «第三十五条の三の二十五_登録をした旨を通知した日» : Ref «第三十五条の三の二十四の登録の申請» → Option Date
   /-- 第二項: 通知が遅滞なくされたか（判断を要する事項）。 -/
   «第三十五条の三の二十五_登録をした旨を遅滞なく通知した» : Ref «第三十五条の三の二十四の登録の申請» → Bool
-attribute [provision "35_3_25/1", term "前条第一項各号に掲げる事項を個別信用購入あつせん業者登録簿に登録した" actor "経済産業大臣" paraphrase "前条第一項各号に掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録し" en "has entered the matters listed in the items of paragraph 1 of the preceding Article in the register of individual credit purchase intermediaries"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_前条第一項各号に掲げる事項を登録簿に登録した»
-attribute [provision "35_3_25/1", term "登録年月日を個別信用購入あつせん業者登録簿に登録した" actor "経済産業大臣" paraphrase "前条第一項各号に掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録し" en "has entered the date of registration in the register of individual credit purchase intermediaries"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録年月日を登録簿に登録した»
-attribute [provision "35_3_25/2", term "登録をした旨を通知した日" actor "経済産業大臣" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "date of notice of the registration"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録をした旨を通知した日»
-attribute [provision "35_3_25/2", term "遅滞なく、その旨を当該登録の申請をした者に通知した" actor "経済産業大臣" paraphrase "遅滞なく、その旨を当該登録の申請をした者に通知しなければならない" en "has given notice of the registration to the applicant without delay"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録をした旨を遅滞なく通知した»
+attribute [provision "35_3_25/1", term "前条第一項各号に掲げる事項" actor "経済産業大臣" en "the matters listed in the items of paragraph 1 of the preceding Article"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_前条第一項各号に掲げる事項を登録簿に登録した»
+attribute [provision "35_3_25/1", term "登録年月日" actor "経済産業大臣" en "date of registration"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録年月日を登録簿に登録した»
+attribute [provision "35_3_25/2", term "その旨を当該登録の申請をした者に通知" actor "経済産業大臣" en "notifying the applicant for the registration to that effect"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録をした旨を通知した日»
+attribute [provision "35_3_25/2", term "遅滞なく" actor "経済産業大臣" en "without delay"] «割賦販売法».«第三十五条の三の二十五».«第三十五条の三の二十五の事実».«第三十五条の三の二十五_登録をした旨を遅滞なく通知した»
 
 /-! ## 権限 -/
 
 /-- 第二項: 登録をした旨を当該登録の申請をした者に通知する経済産業大臣の権限。 -/
-@[provision "35_3_25/2", term "通知をする権限" context "個別信用購入あつせん業者の登録"
-    paraphrase "その旨を当該登録の申請をした者に通知しなければならない"
+@[provision "35_3_25/2", term "通知"
     en "authority to give notice of registration (individual credit purchase intermediary)"]
 def «第三十五条の三の二十五第二項の通知の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の二十五第二項の通知"
@@ -89,7 +88,8 @@ def «第三十五条の三の二十五第二項の通知の権限» : Ref «第
 
 /-- 第一項: 前条第一項の規定による登録の申請があつた（前条の登録を受けようとする者が、前条第一項各号の事項を
 記載した申請書を経済産業大臣に提出した。）。 -/
-@[provision "35_3_25/1"]
+@[provision "35_3_25/1", term "前条第一項の規定による登録の申請があつた"
+    en "there has been an application for registration under paragraph 1 of the preceding Article"]
 def «前条第一項の規定による登録の申請があつた» (s : «第三十五条の三の二十五の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «第三十五条の三の二十六».«第三十五条の三の二十四第一項の申請書を提出した者»
@@ -104,67 +104,59 @@ instance (s : «第三十五条の三の二十五の事実») (p : Ref «民法�
 拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録
 しなければならない（判断の日について）。期限の定めはなく、特定の者に対して負うものではない。第三十五条の三の
 二十三の登録の権限を第四十八条により行使する行政機関が負う。 -/
-@[provision "35_3_25/1", term "個別信用購入あつせん業者登録簿への登録" paraphrase "個別信用購入あつせん業者登録簿に登録しなければならない" en "entry in the register of individual credit purchase intermediaries"]
+@[provision "35_3_25/1", term "経済産業大臣は、前条第一項の規定による登録の申請があつたときは、次条第一項の規定により登録を拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録しなければならない"
+    en "where an application for registration under paragraph 1 of the preceding Article has been filed, the Minister of Economy, Trade and Industry shall, except where refusing registration under paragraph 1 of the following Article, enter the matters listed in the items of paragraph 1 of the preceding Article and the date of registration in the register of individual credit purchase intermediaries"]
 def «第一項の義務» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (w : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (s : «第三十五条の三の二十五の事実»)
+    (s : «第三十五条の三の二十五の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前条第一項の規定による登録の申請があつた» s «申請者» «登録の申請» ∧
       ¬ «第三十五条の三の二十六».«登録を拒否すべき場合» «基準日»
         «個別信用購入あつせん業者の登録の基準として政令で定める金額»
-        w s.«to第三十五条の三の二十六の申請の事実» «申請者» «登録の申請» then
+        s.«to第三十五条の三の二十六の登録の拒否の事実» «申請者» «登録の申請» then
     some { obligor := .organ («第四十八条_行使者» s.«to第四十八条の権限の事実» «第三十五条の三の二十三の登録の権限»
              «申請者»)
            owedTo := .none
            deadline := .continuing }
   else none
 
-/-- 第一項: 登録をした（その申請に対する処分が登録であり、前条第一項各号に掲げる事項及び登録年月日を登録簿に
-登録した。）。 -/
-@[provision "35_3_25/1"]
-def «登録簿に登録した» (s : «第三十五条の三の二十五の事実») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
-    Prop :=
-  match s.«第三十五条の三の二十六_処分» «登録の申請» with
-  | .«登録» _ =>
-    s.«第三十五条の三の二十五_前条第一項各号に掲げる事項を登録簿に登録した» «登録の申請» = true ∧
-    s.«第三十五条の三の二十五_登録年月日を登録簿に登録した» «登録の申請» = true
-  | _ => False
-
-instance (s : «第三十五条の三の二十五の事実») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («登録簿に登録した» s a) := by
-  unfold «登録簿に登録した»; split <;> infer_instance
-
-/-- 第一項の義務を満たす: 義務が生じていれば、登録簿に登録した。 -/
+/-- 第一項の義務を満たす: 義務が生じていれば、登録をした（その申請に対する処分が登録であり、前条第一項各号に
+掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録した。）。 -/
 @[provision "35_3_25/1"]
 def «第一項の義務を満たす» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (w : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (s : «第三十五条の三の二十五の事実»)
+    (s : «第三十五条の三の二十五の事実»)
     («申請者» : Ref «民法».«人») («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
-  ∀ _d ∈ («第一項の義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» w s «申請者»
+  ∀ _d ∈ («第一項の義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額» s «申請者»
       «登録の申請»).toList,
-    «登録簿に登録した» s «登録の申請»
+    ((match s.«第三十五条の三の二十六_処分» «登録の申請» with
+      | some (.«登録» _) => true
+      | _ => false) = true ∧
+      s.«第三十五条の三の二十五_前条第一項各号に掲げる事項を登録簿に登録した» «登録の申請» = true ∧
+      s.«第三十五条の三の二十五_登録年月日を登録簿に登録した» «登録の申請» = true)
 
-instance («基準日» : Date) (n : Nat) (w : «第三十五条の三の二十六».«第三十五条の三の二十六の事実»)
-    (s : «第三十五条の三の二十五の事実») (p : Ref «民法».«人») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第一項の義務を満たす» «基準日» n w s p a) := by
+instance («基準日» : Date) (n : Nat) (s : «第三十五条の三の二十五の事実») (p : Ref «民法».«人»)
+    (a : Ref «第三十五条の三の二十四の登録の申請») :
+    Decidable («第一項の義務を満たす» «基準日» n s p a) := by
   unfold «第一項の義務を満たす»; infer_instance
 
 /-! ## 第二項 -/
 
 /-- 第二項: 第三十五条の三の二十三の登録をした日（その申請に対する処分が登録であるときのその日。第一項の
 登録年月日）。 -/
-@[provision "35_3_25/2"]
+@[provision "35_3_25/2", term "第三十五条の三の二十三の登録をした" en "made the registration under Article 35-3-23"]
 def «第三十五条の三の二十三の登録をした日» (s : «第三十五条の三の二十五の事実»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») : Option Date :=
   match s.«第三十五条の三の二十六_処分» «登録の申請» with
-  | .«登録» d => some d
+  | some (.«登録» d) => some d
   | _ => none
 
 /-- 第二項: 経済産業大臣は、第三十五条の三の二十三の登録をしたときは、遅滞なく、その旨を当該登録の申請をした
 者に通知しなければならない（登録の申請をした者に対して負う。通知の権限を第四十八条により行使する行政機関が
 負う。）。 -/
-@[provision "35_3_25/2", term "個別信用購入あつせん業者の登録の通知" paraphrase "その旨を当該登録の申請をした者に通知しなければならない" en "notice of registration of individual credit purchase intermediary"]
+@[provision "35_3_25/2", term "経済産業大臣は、第三十五条の三の二十三の登録をしたときは、遅滞なく、その旨を当該登録の申請をした者に通知しなければならない"
+    en "where the Minister of Economy, Trade and Industry has made the registration under Article 35-3-23, the Minister shall notify the applicant for the registration to that effect without delay"]
 def «第二項の義務» (s : «第三十五条の三の二十五の事実») («申請者» : Ref «民法».«人»)
     («登録の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

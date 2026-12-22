@@ -54,28 +54,16 @@ structure «第三十四条の六十三の六十二の事実» extends «第三�
   «顧客勘定元帳に預金債権の額の増減の年月日を記載した» : Ref «第三十四条の六十三の六十一の帳簿書類» → Bool
   /-- 第二号: 当該預金債権の差引残高を記載したか。 -/
   «顧客勘定元帳に預金債権の差引残高を記載した» : Ref «第三十四条の六十三の六十一の帳簿書類» → Bool
-attribute [provision "34_63_62/1", term "電子決済等取扱業の顧客ごとに作成した" paraphrase "電子決済等取扱業の顧客ごとに作成し" en "has been prepared for each customer of the electronic payment handling service"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳を電子決済等取扱業の顧客ごとに作成した»
-attribute [provision "34_63_62/1/1", term "顧客の氏名又は名称を記載した" paraphrase "顧客の氏名又は名称" en "states the name of the customer"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に顧客の氏名又は名称を記載した»
-attribute [provision "34_63_62/1/2", term "顧客の有する預金債権の額の増減を記載した" paraphrase "顧客の有する預金債権（法第二条第十七項第一号に規定する預金債権をいう。）の額の増減" en "states the increases and decreases in the amount of the customer's deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に顧客の有する預金債権の額の増減を記載した»
-attribute [provision "34_63_62/1/2", term "預金債権の額の増減の年月日を記載した" paraphrase "額の増減及びその年月日" en "states the dates of the increases and decreases in the amount of the deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に預金債権の額の増減の年月日を記載した»
-attribute [provision "34_63_62/1/2", term "預金債権の差引残高を記載した" paraphrase "当該預金債権の差引残高" en "states the balance of the deposit claims"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に預金債権の差引残高を記載した»
+attribute [provision "34_63_62/1", term "電子決済等取扱業の顧客ごとに作成し" en "has been prepared for each customer of the electronic payment handling service"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳を電子決済等取扱業の顧客ごとに作成した»
+attribute [provision "34_63_62/1/1", term "顧客の氏名又は名称" en "the name of the customer (stated)"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に顧客の氏名又は名称を記載した»
+attribute [provision "34_63_62/1/2", term "顧客の有する預金債権（法第二条第十七項第一号に規定する預金債権をいう。）の額の増減" en "increases and decreases in the amount of the customer's deposit claims (deposit claims as defined in Article 2(17)(i) of the Act) (stated)"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に顧客の有する預金債権の額の増減を記載した»
+attribute [provision "34_63_62/1/2", term "その年月日" en "their dates (stated)"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に預金債権の額の増減の年月日を記載した»
+attribute [provision "34_63_62/1/2", term "当該預金債権の差引残高" en "the balance of the deposit claims (stated)"] «銀行法施行規則».«第三十四条の六十三の六十二の事実».«顧客勘定元帳に預金債権の差引残高を記載した»
 
-/-! ## 前条第一項第四号 -/
-
-/-- 前条第一項第四号: 電子決済等取扱業の顧客との間で電子決済等取扱業に係る取引を継続的に又は反復して
-行うことを内容とする契約を締結する場合（顧客勘定元帳を作成する場合）。前条の定義を呼ぶ。 -/
-@[provision "34_63_62/1"]
-def «第三十四条の六十三の六十一第一項第四号の顧客勘定元帳を作成する場合» (w : «第三十四条の六十三の六十二の事実»)
-    («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») : Prop :=
-  «第三十四条の六十三の六十一第一項第四号_顧客勘定元帳を作成する場合» w.«to第三十四条の六十三の六十一の事実»
-    «電子決済等取扱業者» «委託銀行»
-
-instance (w : «第三十四条の六十三の六十二の事実») (p b : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の六十一第一項第四号の顧客勘定元帳を作成する場合» w p b) := by
-  unfold «第三十四条の六十三の六十一第一項第四号の顧客勘定元帳を作成する場合»; infer_instance
+/-! ## 前条第一項第四号の顧客勘定元帳 -/
 
 /-- 前条第一項第四号の顧客勘定元帳: 電子決済等取扱業者が当該委託銀行について作成した顧客勘定元帳である。 -/
-@[provision "34_63_62/1"]
+@[provision "34_63_62/1", term "前条第一項第四号の顧客勘定元帳" en "customer account ledger under item 4 of paragraph 1 of the preceding Article"]
 def «第三十四条の六十三の六十二_委託銀行について作成した顧客勘定元帳» (w : «第三十四条の六十三の六十二の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») («顧客勘定元帳» : Ref «第三十四条の六十三の六十一の帳簿書類») :
     Prop :=
@@ -88,31 +76,24 @@ instance (w : «第三十四条の六十三の六十二の事実») (p b : Ref �
 
 /-! ## 第一項 -/
 
-/-- 第一項: 電子決済等取扱業者が、当該委託銀行について、前条第一項第四号の顧客勘定元帳を作成する場合に当たる。 -/
-@[provision "34_63_62/1"]
-def «第三十四条の六十三の六十二_顧客勘定元帳を作成する電子決済等取扱業者» (w : «第三十四条の六十三の六十二の事実»)
-    («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») : Prop :=
-  «第三十四条の六十三の六十一_帳簿書類を作成する電子決済等取扱業者» w.«to第三十四条の六十三の六十一の事実»
-    «電子決済等取扱業者» ∧
-  «第三十四条の六十三の六十一_委託銀行である» w.«to第三十四条の六十三の六十一の事実» «電子決済等取扱業者» «委託銀行» ∧
-  «第三十四条の六十三の六十一第一項第四号の顧客勘定元帳を作成する場合» w «電子決済等取扱業者» «委託銀行»
-
-instance (w : «第三十四条の六十三の六十二の事実») (p b : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の六十二_顧客勘定元帳を作成する電子決済等取扱業者» w p b) := by
-  unfold «第三十四条の六十三の六十二_顧客勘定元帳を作成する電子決済等取扱業者»; infer_instance
-
 /-- 第一項: 前条第一項第四号の顧客勘定元帳は、電子決済等取扱業の顧客ごとに作成し、次に掲げる事項を記載
 しなければならない。電子決済等取扱業者が負い、特定の者に対して負うものではない。期限の定めがないので、顧客
 勘定元帳を作成する間、継続して負う義務とする。 -/
-@[provision "34_63_62/1", term "顧客勘定元帳の作成及び記載" paraphrase "顧客ごとに作成し、次に掲げる事項を記載しなければならない" en "preparation and entries of the customer account ledger"]
+@[provision "34_63_62/1", term "前条第一項第四号の顧客勘定元帳は、電子決済等取扱業の顧客ごとに作成し、次に掲げる事項を記載しなければならない"
+    en "the customer account ledger under item 4 of paragraph 1 of the preceding Article must be prepared for each customer of the electronic payment handling service and state the following matters"]
 def «第三十四条の六十三の六十二の顧客勘定元帳の記載義務» (w : «第三十四条の六十三の六十二の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三十四条の六十三の六十二_顧客勘定元帳を作成する電子決済等取扱業者» w «電子決済等取扱業者» «委託銀行» then
+  if «第三十四条の六十三の六十一_帳簿書類を作成する電子決済等取扱業者» w.«to第三十四条の六十三の六十一の事実»
+        «電子決済等取扱業者» ∧
+      «第三十四条の六十三の六十一_委託銀行である» w.«to第三十四条の六十三の六十一の事実» «電子決済等取扱業者»
+        «委託銀行» ∧
+      «第三十四条の六十三の六十一第一項第四号_顧客勘定元帳を作成する場合» w.«to第三十四条の六十三の六十一の事実»
+        «電子決済等取扱業者» «委託銀行» then
     some { obligor := .person «電子決済等取扱業者», owedTo := .none, deadline := .continuing }
   else none
 
 /-- 第一項第一号: 顧客の氏名又は名称を記載した。 -/
-@[provision "34_63_62/1/1"]
+@[provision "34_63_62/1/1", term "顧客の氏名又は名称" en "the name of the customer"]
 def «第三十四条の六十三の六十二第一号の事項を記載した» (w : «第三十四条の六十三の六十二の事実»)
     («顧客勘定元帳» : Ref «第三十四条の六十三の六十一の帳簿書類») : Prop :=
   w.«顧客勘定元帳に顧客の氏名又は名称を記載した» «顧客勘定元帳» = true
@@ -123,7 +104,8 @@ instance (w : «第三十四条の六十三の六十二の事実») (bk : Ref «
 
 /-- 第一項第二号: 顧客の有する預金債権（法第二条第十七項第一号に規定する預金債権）の額の増減及びその
 年月日並びに当該預金債権の差引残高を記載した。 -/
-@[provision "34_63_62/1/2"]
+@[provision "34_63_62/1/2", term "顧客の有する預金債権（法第二条第十七項第一号に規定する預金債権をいう。）の額の増減及びその年月日並びに当該預金債権の差引残高"
+    en "increases and decreases in the amount of the customer's deposit claims, their dates, and the balance"]
 def «第三十四条の六十三の六十二第二号の事項を記載した» (w : «第三十四条の六十三の六十二の事実»)
     («顧客勘定元帳» : Ref «第三十四条の六十三の六十一の帳簿書類») : Prop :=
   w.«顧客勘定元帳に顧客の有する預金債権の額の増減を記載した» «顧客勘定元帳» = true ∧
@@ -135,7 +117,8 @@ instance (w : «第三十四条の六十三の六十二の事実») (bk : Ref «
   unfold «第三十四条の六十三の六十二第二号の事項を記載した»; infer_instance
 
 /-- 第一項: 一の顧客勘定元帳について、顧客ごとに作成し、第一号及び第二号の事項をいずれも記載した。 -/
-@[provision "34_63_62/1"]
+@[provision "34_63_62/1", term "電子決済等取扱業の顧客ごとに作成し、次に掲げる事項を記載"
+    en "prepared for each customer and stating the following matters"]
 def «第三十四条の六十三の六十二_顧客ごとに作成し各号の事項を記載した» (w : «第三十四条の六十三の六十二の事実»)
     («顧客勘定元帳» : Ref «第三十四条の六十三の六十一の帳簿書類») : Prop :=
   w.«顧客勘定元帳を電子決済等取扱業の顧客ごとに作成した» «顧客勘定元帳» = true ∧

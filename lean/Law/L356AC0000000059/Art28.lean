@@ -14,7 +14,8 @@ import Law.L356AC0000000059.Art27
 読み方（関係による符号化。`Horei.Relation`）:
 
 * 停止を命じられた銀行は人（`Ref «民法».«人»`）であり、規定はその銀行（`«銀行»`）と、前二条の規定による命令を
-  受け取る。前二条の命令は、それぞれの条の命令の実体を持つ列挙（`«第二十八条_前二条の規定による命令»`）とする。
+  受け取る。前二条の命令は、第二十六条の命令又は第二十七条の規定によりした処分の実体（`Ref … ⊕ Ref …`）とする
+  （本文は「前二条」としか言わないので、条ごとの構成子を持つ列挙は置かない。）。
 * 第二十六条の命令は同条の実体 `«第二十六条の命令»` であり、業務の停止の命令であるかは同条の
   `«第二十六条第一項の業務の停止の命令である»`、相手方は同条の事実（`«第二十六条の命令の相手方»`）による。
 * 第二十七条は処分の権限を定めるだけで、した処分を実体として置いていない。本条は内閣総理大臣が同条の規定により
@@ -36,7 +37,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二十八条: 内閣総理大臣が第二十七条の規定によりした一の処分。 -/
-@[provision "28/1", entity]
+@[provision "28/1", term "命じた"
+    en "ordered (a disposition made under Article 27)", entity]
 structure «第二十八条_第二十七条の規定によりした処分» where
   deriving Repr, DecidableEq
 
@@ -50,45 +52,25 @@ structure «第二十八条の事実» extends «第二十六条の命令の事�
   «第二十八条_第二十七条によりした処分» : Ref «第二十八条_第二十七条の規定によりした処分» → «第二十七条の処分»
   /-- 内閣総理大臣が、その銀行の整理の状況に照らして、免許の取消しの必要があると認めるか（不確定概念）。 -/
   «第二十八条_整理の状況に照らして必要があると認める» : Ref «民法».«人» → Bool
-attribute [provision "28/1", term "第二十七条の規定によりした処分" paraphrase "前二条の規定により" en "disposition made under Article 27"] «銀行法».«第二十八条の事実».«第二十八条_第二十七条によりした処分»
-
-/-- 第二十八条: 前二条の規定による命令（第二十六条の命令又は第二十七条の規定によりした処分）。 -/
-@[provision "28/1"]
-inductive «第二十八条_前二条の規定による命令» where
-  /-- 第二十六条の規定による命令。 -/
-  | «第二十六条の命令» («命令» : Ref «第二十六条の命令»)
-  /-- 第二十七条の規定によりした処分。 -/
-  | «第二十七条の処分» («処分» : Ref «第二十八条_第二十七条の規定によりした処分»)
-  deriving Repr, DecidableEq
+attribute [provision "28/1", term "銀行に対し" en "against the bank (addressee of the Article 27 disposition)"] «銀行法».«第二十八条の事実».«第二十八条_第二十七条の処分の相手方»
+attribute [provision "28/1", term "その整理の状況に照らして必要があると認める" actor "内閣総理大臣" en "deems it necessary in light of the status of its winding-up"] «銀行法».«第二十八条の事実».«第二十八条_整理の状況に照らして必要があると認める»
+attribute [provision "28/1", term "命じた" en "ordered (what the Article 27 disposition ordered)"] «銀行法».«第二十八条の事実».«第二十八条_第二十七条によりした処分»
 
 /-! ## 第二十八条 -/
 
 /-- 第二十八条: 銀行の第四条第一項の免許を取り消す内閣総理大臣の権限。 -/
-@[provision "28/1", term "業務停止後に免許を取り消す権限" context "銀行"
-    paraphrase "第四条第一項の免許を取り消す"
-    en "authority to revoke the licence of a bank after suspension of business"]
+@[provision "28/1", term "第四条第一項の免許を取り消すことができる"
+    en "may revoke the licence under Article 4(1)"]
 def «第二十八条の免許の取消しの権限» : Ref «権限» := named% "銀行法第二十八条の免許の取消し"
 
 /-- 第二十八条: 免許の取消しをする行政機関（第五十九条により、その権限を当該銀行について行う行政機関）。 -/
-@[provision "28/1"]
+@[provision "28/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第二十八条の免許の取消しをする行政機関» (w : «第二十八条の事実») («銀行» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第二十八条の免許の取消しの権限» «銀行»
 
-/-- 第二十八条: 内閣総理大臣が第二十六条（第一項）の規定により、その銀行に対し業務の全部又は一部の
-停止を命じた（同条の命令が業務の停止の命令であり、その相手方がその銀行である。）。 -/
-@[provision "28/1", term "第二十六条の規定による業務の全部又は一部の停止の命令" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた" en "order to suspend all or part of business under Article 26"]
-def «第二十六条の規定による業務停止命令» (w : «第二十八条の事実») («銀行» : Ref «民法».«人»)
-    («命令» : Ref «第二十六条の命令») : Prop :=
-  «第二十六条第一項の業務の停止の命令である» w.«to第二十六条の命令の事実» «命令» ∧
-    w.«第二十六条の命令の相手方» «命令» = «銀行»
-
-instance (w : «第二十八条の事実») (b : Ref «民法».«人») (o : Ref «第二十六条の命令») :
-    Decidable («第二十六条の規定による業務停止命令» w b o) := by
-  unfold «第二十六条の規定による業務停止命令»; infer_instance
-
 /-- 第二十七条の処分が業務の全部又は一部の停止の命令である。 -/
-@[provision "28/1"]
+@[provision "28/1", term "その業務の全部又は一部の停止" en "suspension of all or part of its business (the Article 27 disposition is one)"]
 def «第二十八条_第二十七条の業務の停止の命令である» (d : «第二十七条の処分») : Prop :=
   match d with
   | .«業務の停止の命令» _ => True
@@ -97,30 +79,23 @@ def «第二十八条_第二十七条の業務の停止の命令である» (d :
 instance (d : «第二十七条の処分») : Decidable («第二十八条_第二十七条の業務の停止の命令である» d) := by
   unfold «第二十八条_第二十七条の業務の停止の命令である»; split <;> infer_instance
 
-/-- 第二十八条: 内閣総理大臣が第二十七条の規定により、その銀行に対し業務の全部又は一部の停止を命じた
-（同条の処分が業務の停止の命令であり、その相手方がその銀行である。）。 -/
-@[provision "28/1", term "第二十七条の規定による業務の全部又は一部の停止の命令" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた" en "order to suspend all or part of business under Article 27"]
-def «第二十七条の規定による業務停止命令» (w : «第二十八条の事実») («銀行» : Ref «民法».«人»)
-    («処分» : Ref «第二十八条_第二十七条の規定によりした処分») : Prop :=
-  «第二十八条_第二十七条の業務の停止の命令である» (w.«第二十八条_第二十七条によりした処分» «処分») ∧
-    w.«第二十八条_第二十七条の処分の相手方» «処分» = «銀行»
-
-instance (w : «第二十八条の事実») (b : Ref «民法».«人») (d : Ref «第二十八条_第二十七条の規定によりした処分») :
-    Decidable («第二十七条の規定による業務停止命令» w b d) := by
-  unfold «第二十七条の規定による業務停止命令»; infer_instance
-
 /-- 第二十八条: 前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合である。 -/
-@[provision "28/1", term "前二条の規定により業務の全部又は一部の停止を命じた場合" paraphrase "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合" en "where suspension of all or part of business has been ordered under the preceding two Articles"]
+@[provision "28/1", term "前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合において" en "where suspension of all or part of business has been ordered under the preceding two Articles"]
 def «前二条の規定により業務の停止を命じた場合» (w : «第二十八条の事実») («銀行» : Ref «民法».«人»)
-    («命令» : «第二十八条_前二条の規定による命令») : Prop :=
+    («命令» : Ref «第二十六条の命令» ⊕ Ref «第二十八条_第二十七条の規定によりした処分») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
   match «命令» with
-  | .«第二十六条の命令» o => «第二十六条の規定による業務停止命令» w «銀行» o
-  | .«第二十七条の処分» d => «第二十七条の規定による業務停止命令» w «銀行» d
+  | .inl o =>
+    «第二十六条第一項の業務の停止の命令である» w.«to第二十六条の命令の事実» o ∧
+      w.«第二十六条の命令の相手方» o = «銀行»
+  | .inr d =>
+    «第二十八条_第二十七条の業務の停止の命令である» (w.«第二十八条_第二十七条によりした処分» d) ∧
+      w.«第二十八条_第二十七条の処分の相手方» d = «銀行»
 
-instance (w : «第二十八条の事実») (b : Ref «民法».«人») (m : «第二十八条_前二条の規定による命令») :
+instance (w : «第二十八条の事実») (b : Ref «民法».«人»)
+    (m : Ref «第二十六条の命令» ⊕ Ref «第二十八条_第二十七条の規定によりした処分») :
     Decidable («前二条の規定により業務の停止を命じた場合» w b m) := by
-  unfold «前二条の規定により業務の停止を命じた場合»; split <;> infer_instance
+  unfold «前二条の規定により業務の停止を命じた場合»; cases m <;> infer_instance
 
 /-- 第二十八条: その整理の状況に照らして必要があると認める（不確定概念）。 -/
 @[provision "28/1", term "整理の状況に照らして必要があると認める" actor "内閣総理大臣"
@@ -134,12 +109,14 @@ instance (w : «第二十八条の事実») (b : Ref «民法».«人») : Decid
 /-- 第二十八条: 内閣総理大臣は、前二条の規定により、銀行に対し、その業務の全部又は一部の停止を
 命じた場合において、その整理の状況に照らして必要があると認めるときは、第四条第一項の免許を
 取り消すことができる。 -/
-@[provision "28/1", term "業務停止後の免許の取消し" paraphrase "第四条第一項の免許を取り消すことができる" en "revocation of licence after suspension of business"]
+@[provision "28/1", term "内閣総理大臣は、前二条の規定により、銀行に対し、その業務の全部又は一部の停止を命じた場合において、その整理の状況に照らして必要があると認めるときは、第四条第一項の免許を取り消すことができる"
+    en "Where the Prime Minister has ordered a bank to suspend all or part of its business under the preceding two Articles, the Prime Minister may revoke its licence under Article 4(1) when deeming it necessary in light of the status of its winding-up"]
 def «第四条第一項の免許を取り消すことができる» (w : «第二十八条の事実») («銀行» : Ref «民法».«人»)
-    («命令» : «第二十八条_前二条の規定による命令») : Prop :=
+    («命令» : Ref «第二十六条の命令» ⊕ Ref «第二十八条_第二十七条の規定によりした処分») : Prop :=
   «前二条の規定により業務の停止を命じた場合» w «銀行» «命令» ∧ «整理の状況に照らして必要» w «銀行»
 
-instance (w : «第二十八条の事実») (b : Ref «民法».«人») (m : «第二十八条_前二条の規定による命令») :
+instance (w : «第二十八条の事実») (b : Ref «民法».«人»)
+    (m : Ref «第二十六条の命令» ⊕ Ref «第二十八条_第二十七条の規定によりした処分») :
     Decidable («第四条第一項の免許を取り消すことができる» w b m) := by
   unfold «第四条第一項の免許を取り消すことができる»; infer_instance
 

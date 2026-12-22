@@ -34,7 +34,9 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第十六条の八の十: 法第五十二条の六十の三十六第六項及び第七項の規定において電子決済等取扱業者が電子公告により
 同条第三項の規定による公告をする場合について会社法第九百四十条第三項の規定を準用する場合。 -/
-@[provision "16_8_10/1"]
+@[provision "16_8_10/1",
+    term "法第五十二条の六十の三十六第六項及び第七項の規定において電子決済等取扱業者が電子公告により同条第三項の規定による公告をする場合について会社法第九百四十条第三項の規定を準用する場合"
+    en "where Article 940(3) of the Companies Act applies mutatis mutandis under Article 52-60-36(6) and (7) of the Act when an electronic payment service provider gives the public notice under paragraph (3) of that Article by electronic public notice"]
 def «第十六条の八の十_会社法第九百四十条第三項を準用する場合» (w : «第五十二条の六十の三十六の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») (a : Ref «廃止等の行為») : Prop :=
   «取扱業者による電子公告» w «電子決済等取扱業者» a
@@ -48,7 +50,9 @@ instance (w : «第五十二条の六十の三十六の事実») (p : Ref «民�
 /-- 表第一行（会社法第九百四十条第三項、「前二項」を「第一項」と読み替える。）: 第一項の規定にかかわらず、公告期間中
 公告の中断が生じた場合において、次のいずれにも該当するとき（善意無重過失又は正当な事由、中断の時間の合計が公告期間の
 十分の一以下、中断を知つた後速やかにその旨等を付して公告）は、その公告の中断は、当該公告の効力に影響を及ぼさない。 -/
-@[provision "16_8_10/1", applies "417AC0000000086:940/3" reading "前二項" "第一項"]
+@[provision "16_8_10/1", applies "417AC0000000086:940/3" reading "前二項" "第一項" reading "これらの" "同項の",
+  term "第一項の規定にかかわらず、同項の規定により電子公告による公告をしなければならない期間（以下この章において「公告期間」という。）中公告の中断（不特定多数の者が提供を受けることができる状態に置かれた情報がその状態に置かれないこととなったこと又はその情報がその状態に置かれた後改変されたことをいう。以下この項において同じ。）が生じた場合において、次のいずれにも該当するときは、その公告の中断は、当該公告の効力に影響を及ぼさない"
+    en "notwithstanding paragraph (1), where an interruption of the public notice occurs during the period in which public notice must be given by electronic public notice under that paragraph (the public notice period), and all of the following apply, the interruption does not affect the validity of the public notice"]
 def «第十六条の八の十_読替え第一行_第一項の規定にかかわらず中断が効力に影響を及ぼさない»
     (w : «第五十二条の六十の三十六の事実») («電子決済等取扱業者» : Ref «民法».«人») (a : Ref «廃止等の行為») :
     Prop :=
@@ -62,7 +66,9 @@ instance (w : «第五十二条の六十の三十六の事実») (p : Ref «民�
 /-- 表第二行（会社法第九百四十条第三項、「これらの」を「同項の」と読み替える。）: 同項（第一項）の規定により電子公告に
 よる公告をしなければならない期間（公告期間。公告の開始の日から第三項の「その日」まで）について、中断が生じた時間の
 合計がその十分の一を超えない。 -/
-@[provision "16_8_10/1", applies "417AC0000000086:940/3" reading "これらの" "同項の"]
+@[provision "16_8_10/1", applies "417AC0000000086:940/3/2",
+  term "公告の中断が生じた時間の合計が公告期間の十分の一を超えない"
+    en "the total time of interruption of the public notice does not exceed one tenth of the public notice period"]
 def «第十六条の八の十_読替え第二行_同項の公告期間の十分の一を超えない»
     (w : «第五十二条の六十の三十六の事実») («電子決済等取扱業者» : Ref «民法».«人») (a : Ref «廃止等の行為») :
     Prop :=
@@ -76,8 +82,10 @@ instance (w : «第五十二条の六十の三十六の事実») (p : Ref «民�
 /-- 第十六条の八の十: 技術的読替えによる要件を満たす。準用する場合において、公告の中断がないか、又は読み替えた会社法
 第九百四十条第三項により中断が効力に影響を及ぼさない（第一項の公告期間で数える。）。準用する場合でなければ要件は
 ない。 -/
-@[provision "16_8_10/1", applies "417AC0000000086:940/3"
-    reading "前二項" "第一項" reading "これらの" "同項の", defines «銀行法».«第六項第七項の政令で定める技術的読替えによる»]
+@[provision "16_8_10/1",
+  term "法第五十二条の六十の三十六第六項及び第七項の規定において電子決済等取扱業者が電子公告により同条第三項の規定による公告をする場合について会社法第九百四十条第三項の規定を準用する場合における当該規定に係る技術的読替えは、次の表のとおりとする"
+    en "the technical replacement of terms concerning Article 940(3) of the Companies Act, where it applies mutatis mutandis under Article 52-60-36(6) and (7) of the Act when an electronic payment service provider gives the public notice under paragraph (3) of that Article by electronic public notice, is as in the following table",
+  defines «銀行法».«第六項第七項の政令で定める技術的読替えによる»]
 def «第十六条の八の十_技術的読替えによる要件を満たす»
     (w : «第五十二条の六十の三十六の事実») («電子決済等取扱業者» : Ref «民法».«人») (a : Ref «廃止等の行為») :
     Prop :=

@@ -32,14 +32,19 @@ namespace «銀行法施行令»
 
 instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令" "銀行法施行令"
 
+/-- 本条: 法第五十二条の四十五の二の規定による技術的読替えは、次の表のとおりとする（各行は下の `applies` の定義。）。 -/
+@[provision "16_6_3/1", term "法第五十二条の四十五の二の規定による技術的読替えは、次の表のとおりとする" en "the technical replacement of terms under Article 52-45-2 of the Act is as set out in the following table", entity]
+structure «第十六条の六の三の技術的読替え» where
+  deriving Repr, DecidableEq
+
 /-! ## 第一行 金融商品取引法第三十七条の三第一項第一号 -/
 
 /-- 表第一行（金融商品取引法第三十七条の三第一項第一号、「商号、名称又は氏名」を「商号」と読み替える。）: 銀行代理業者が
 特定預金等契約の締結の代理又は媒介を行うときにあらかじめ顧客に提供すべき第一号の事項は、当該銀行代理業者の所属銀行の
 商号及び住所とする。情報提供義務が生じていれば、所属銀行の商号及び住所を提供した（入力は読み替えた文言で問う。）。 -/
 @[provision "16_6_3/1", applies "323AC0000000025:37_3/1/1" reading "商号、名称又は氏名" "商号",
-  term "代理又は媒介の前に提供すべき所属銀行の商号及び住所"
-    en "trade name and address of the principal bank to be provided before agency or intermediation", defines part «銀行法».«第五十二条の四十五の二_政令で定める技術的読替え»]
+  term "商号及び住所"
+    en "trade name and address", defines part «銀行法».«第五十二条の四十五の二_政令で定める技術的読替え»]
 def «第十六条の六の三_読替え後の第三十七条の三第一項第一号の商号及び住所を提供した»
     (w : «第五十二条の四十五の二の事実») («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   ∀ _d ∈ («第五十二条の四十五の二_第三十七条の三第一項の情報提供義務» w «代理又は媒介»).toList,
@@ -58,25 +63,11 @@ instance (w : «第五十二条の四十五の二の事実») (a : Ref «第五�
 いるかの入力は、この読み替えた「対価」について問う。 -/
 @[provision "16_6_3/1", applies "323AC0000000025:37_6/4"
     reading "対価" "対価（手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価をいう。）",
-  term "対価（銀行代理業者が代理又は媒介をした特定預金等契約の解除に係る前払）"
-    en "consideration (prepaid, upon cancellation of a specified deposit contract via a bank agent)", defines part «銀行法».«第五十二条の四十五の二_政令で定める技術的読替え»]
+  term "対価（手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価をいう。）の前払を受けているときは、これを顧客に返還しなければならない"
+    en "where it has received advance payment of the consideration (meaning fees, remuneration and other consideration payable by the customer in connection with the specified deposit contract), it shall return it to the customer", defines part «銀行法».«第五十二条の四十五の二_政令で定める技術的読替え»]
 def «第十六条の六の三_読替え後の第三十七条の六第四項の返還義務» (w : «第五十二条の四十五の二_第三十七条の六の事実»)
     («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第五十二条の四十五の二_第三十七条の六第四項の返還義務» w «代理又は媒介»
-
-/-- 表第二行（読替え後の第三十七条の六第四項）: 返還義務が生じていれば、前払を受けた対価（手数料、報酬その他の当該
-特定預金等契約に関して顧客が支払うべき対価）を顧客に返還している。 -/
-@[provision "16_6_3/1", applies "323AC0000000025:37_6/4"
-    reading "対価" "対価（手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価をいう。）"]
-def «第十六条の六の三_読替え後の第三十七条の六第四項の返還義務を満たす»
-    (w : «第五十二条の四十五の二_第三十七条の六の事実») («代理又は媒介» : Ref «第五十二条の四十五の二の代理又は媒介») :
-    Prop :=
-  ∀ _d ∈ («第十六条の六の三_読替え後の第三十七条の六第四項の返還義務» w «代理又は媒介»).toList,
-    «第五十二条の四十五の二_第三十七条の六第四項の返還義務を満たす» w «代理又は媒介»
-
-instance (w : «第五十二条の四十五の二_第三十七条の六の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
-    Decidable («第十六条の六の三_読替え後の第三十七条の六第四項の返還義務を満たす» w a) := by
-  unfold «第十六条の六の三_読替え後の第三十七条の六第四項の返還義務を満たす»; infer_instance
 
 end «銀行法施行令»

@@ -62,13 +62,14 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 共有の語彙 -/
 
 /-- 第一項: 包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことの一の命令。 -/
-@[provision "30_5_3/1", entity]
+@[provision "30_5_3/2", term "前項の規定による命令" en "an order under the preceding paragraph", entity]
 structure «第三十条の五の三の命令» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に係る、
 加入業者についての一の行為等（各条の義務・禁止が受け取る人・実体）。 -/
-@[provision "30_5_3/1"]
+@[provision "30_5_3/1", term "第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定"
+    en "the provisions of Articles 35-3-56 to 35-3-58 or Article 35-3-59(1)"]
 inductive «加入業者の義務に係る事実» where
   /-- 第三十五条の三の五十六第一項（既存の受領契約に係る事項の提供）: 指定信用情報機関、特定信用情報提供契約、
   受領契約。 -/
@@ -82,30 +83,36 @@ inductive «加入業者の義務に係る事実» where
   | «第三十五条の三の五十七第一項» («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為»)
   /-- 第三十五条の三の五十七第二項（受領契約の締結に係る同意の取得）: 加入指定信用情報機関、受領契約。 -/
   | «第三十五条の三の五十七第二項» («加入指定信用情報機関» : Ref «民法».«人») («受領契約» : «信用情報に係る契約»)
-  /-- 第三十五条の三の五十七第三項（第一項の同意に関する記録の作成及び保存）: 依頼、同意。 -/
-  | «第三十五条の三の五十七第三項_第一項の同意» («依頼» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為»)
+  /-- 第三十五条の三の五十七第三項（前二項の同意に関する記録の作成及び保存）: 同意を得た場合（第一項の依頼、又は
+  第二項の加入指定信用情報機関と受領契約）、同意。 -/
+  | «第三十五条の三の五十七第三項»
+      («同意を得た場合» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為» ⊕ (Ref «民法».«人» × «信用情報に係る契約»))
       («同意» : Ref «第三十五条の三の五十七».«第三十五条の三の五十七の同意»)
-  /-- 第三十五条の三の五十七第三項（第二項の同意に関する記録の作成及び保存）: 加入指定信用情報機関、受領契約、
-  同意。 -/
-  | «第三十五条の三の五十七第三項_第二項の同意» («加入指定信用情報機関» : Ref «民法».«人»)
-      («受領契約» : «信用情報に係る契約») («同意» : Ref «第三十五条の三の五十七».«第三十五条の三の五十七の同意»)
   /-- 第三十五条の三の五十八（加入指定信用情報機関の商号等の公表）: 公表の有無を判断する日、加入指定信用情報機関。 -/
   | «第三十五条の三の五十八» («基準日» : Date) («加入指定信用情報機関» : Ref «民法».«人»)
   /-- 第三十五条の三の五十九第一項（目的外使用等の禁止）: 行為。 -/
   | «第三十五条の三の五十九第一項» («行為» : Ref «第三十五条の三の五十九».«第三十五条の三の五十九の行為»)
   deriving Repr, DecidableEq
+attribute [provision "35_3_56/1", term "指定信用情報機関と特定信用情報提供契約を締結したときは、当該特定信用情報提供契約の締結前に締結した購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約で当該特定信用情報提供契約を締結した時点において支払時期の到来していない支払分又は弁済金（支払時期が到来しており、かつ、支払の義務が履行されていないものを含む。）があるものに係る次に掲げる事項を、当該指定信用情報機関に提供しなければならない" en "when it concludes a specified credit information provision contract with a designated credit information agency, must provide that agency with the listed particulars of earlier receivable contracts with amounts not yet due"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十六第一項»
+attribute [provision "35_3_56/2", term "購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結したときは、遅滞なく、当該契約に係る基礎特定信用情報を加入指定信用情報機関（特定信用情報提供契約を締結した指定信用情報機関をいう。以下同じ。）に提供しなければならない" en "when it concludes a receivable contract with a purchaser or service recipient, must without delay provide the basic specified credit information on it to the member designated credit information agency"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十六第二項»
+attribute [provision "35_3_56/3", term "当該提供をした基礎特定信用情報に変更があつたときは、遅滞なく、その変更内容を加入指定信用情報機関に提供しなければならない" en "when the basic specified credit information provided changes, must without delay provide the change to the member designated credit information agency"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十六第三項»
+attribute [provision "35_3_57/1", term "加入指定信用情報機関に利用者又は購入者若しくは役務の提供を受ける者に係る特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）" en "a request to the member designated credit information agency to provide specified credit information on a user, purchaser or service recipient"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十七第一項»
+attribute [provision "35_3_57/2", term "購入者又は役務の提供を受ける者を相手方とする包括信用購入あつせん関係受領契約又は個別信用購入あつせん関係受領契約を締結しようとする場合には、あらかじめ、次に掲げる同意を当該購入者又は当該役務の提供を受ける者から書面又は電磁的方法により得なければならない" en "when about to conclude a receivable contract with a purchaser or service recipient, must obtain the listed consents in advance in writing or by electronic means"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十七第二項»
+attribute [provision "35_3_57/3", term "前二項の同意を得た場合には、経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存しなければならない" en "when it has obtained the consent under the preceding two paragraphs, must prepare and retain a record of it as specified by ordinance"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十七第三項»
+attribute [provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称" en "the trade name or name of the member designated credit information agency"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十八»
+attribute [provision "30_5_3/1", term "第三十五条の三の五十九第一項" en "Article 35-3-59(1)"] «割賦販売法».«加入業者の義務に係る事実».«第三十五条の三の五十九第一項»
 
 /-- 第一項: 加入業者についての第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九
 第一項の規定の判断に必要な事実（各条の事実を拡張する。）。 -/
 @[provision "30_5_3/1", situation]
-structure «加入業者の義務に係る状況» extends «第三十五条の三の五十七».«第三十五条の三の五十七の事実»,
+structure «第三十条の五の三第一項の加入業者の事実» extends «第三十五条の三の五十七».«第三十五条の三の五十七の事実»,
     «第三十五条の三の五十八».«第三十五条の三の五十八の事実», «第三十五条の三の五十六の事実» where
 
 /-- 第一項: 加入業者が、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の
 規定に違反している（その行為等について、各条の義務を満たさず、又は禁止に違反する。依頼・行為は当該業者に係る
 ものに限る。）。 -/
-@[provision "30_5_3/1"]
-def «加入業者の義務に違反している» (w : «加入業者の義務に係る状況»)
+@[provision "30_5_3/1", term "違反している" en "violates (Articles 35-3-56 to 35-3-58 or Article 35-3-59(1))"]
+def «加入業者の義務に違反している» (w : «第三十条の五の三第一項の加入業者の事実»)
     («加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» : Ref «民法».«人»)
     (v : «加入業者の義務に係る事実») : Prop :=
   match v with
@@ -124,12 +131,12 @@ def «加入業者の義務に違反している» (w : «加入業者の義務�
   | .«第三十五条の三の五十七第二項» o k =>
     ¬ «第三十五条の三の五十七».«第二項の同意取得義務を満たす» w.«to第三十五条の三の五十七の事実» o
       «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k
-  | .«第三十五条の三の五十七第三項_第一項の同意» a g =>
+  | .«第三十五条の三の五十七第三項» (.inl a) g =>
     w.«第三十五条の三の五十九_行為に係る業者» a = «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» ∧
-    ¬ «第三十五条の三の五十七».«記録の作成保存義務を満たす» w.«to第三十五条の三の五十七の事実» a g
-  | .«第三十五条の三の五十七第三項_第二項の同意» o k g =>
-    ¬ «第三十五条の三の五十七».«第二項の同意の記録の作成保存義務を満たす» w.«to第三十五条の三の五十七の事実» o
-      «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» k g
+    ¬ «第三十五条の三の五十七».«記録の作成保存義務を満たす» w.«to第三十五条の三の五十七の事実» (.inl a) g
+  | .«第三十五条の三の五十七第三項» (.inr (o, k)) g =>
+    ¬ «第三十五条の三の五十七».«記録の作成保存義務を満たす» w.«to第三十五条の三の五十七の事実»
+      (.inr (o, «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者», k)) g
   | .«第三十五条の三の五十八» d o =>
     ¬ «第三十五条の三の五十八».«公表義務を満たす» d w.«to第三十五条の三の五十八の事実»
       «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» o
@@ -137,7 +144,7 @@ def «加入業者の義務に違反している» (w : «加入業者の義務�
     w.«第三十五条の三の五十九_行為に係る業者» a = «加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» ∧
     «第三十五条の三の五十九».«第一項に違反する» w.«to第三十五条の三の五十九の事実» a
 
-instance (w : «加入業者の義務に係る状況») (p : Ref «民法».«人») (v : «加入業者の義務に係る事実») :
+instance (w : «第三十条の五の三第一項の加入業者の事実») (p : Ref «民法».«人») (v : «加入業者の義務に係る事実») :
     Decidable («加入業者の義務に違反している» w p v) := by
   unfold «加入業者の義務に違反している»; split <;> infer_instance
 
@@ -147,7 +154,7 @@ namespace «第三十条の五の三»
 
 /-- 第一項: 包括信用購入あつせん業者についての、違反の有無を判断する一の行為等（違反を問う条と、その条の規定が
 受け取る人・実体）。 -/
-@[provision "30_5_3/1"]
+@[provision "30_5_3/1", term "第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定" en "the provisions of Article 30-2(1) main clause, (3) or (4), Article 30-2-2 main clause, the preceding Article, Articles 35-3-56 to 35-3-58 or Article 35-3-59(1)"]
 inductive «違反に係る事実» where
   /-- 第三十条の二第一項本文、第三項又は第四項: 利用者と、一の交付等又は増額。 -/
   | «第三十条の二» («利用者» : Ref «民法».«人») («交付等又は増額» : Ref «カード等の交付等又は極度額の増額»)
@@ -158,11 +165,15 @@ inductive «違反に係る事実» where
   /-- 第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項。 -/
   | «加入業者の義務» («事実» : «加入業者の義務に係る事実»)
   deriving Repr, DecidableEq
+attribute [provision "30_5_3/1", term "第三十条の二第一項本文、第三項若しくは第四項" en "Article 30-2(1) main clause, (3) or (4)"] «割賦販売法».«第三十条の五の三».«違反に係る事実».«第三十条の二»
+attribute [provision "30_5_3/1", term "第三十条の二の二本文" en "Article 30-2-2 main clause"] «割賦販売法».«第三十条の五の三».«違反に係る事実».«第三十条の二の二»
+attribute [provision "30_5_3/1", term "前条" en "the preceding Article"] «割賦販売法».«第三十条の五の三».«違反に係る事実».«第三十条の五の二»
+attribute [provision "30_5_3/1", term "第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項" en "Articles 35-3-56 to 35-3-58 or Article 35-3-59(1)"] «割賦販売法».«第三十条の五の三».«違反に係る事実».«加入業者の義務»
 
 /-- 第三十条の五の三の判断に必要な、包括信用購入あつせん業者とこれに対する命令に関する事実（第三十条の二の二、
 前条、第三十五条の三の五十六から第三十五条の三の五十九まで、第四十八条の事実を拡張する。）。 -/
-@[provision "30_5_3/1", situation]
-structure «第三十条の五の三の事実» extends «加入業者の義務に係る状況», «第三十条の二の二の事実»,
+@[provision "30_5_3", situation]
+structure «第三十条の五の三の事実» extends «第三十条の五の三第一項の加入業者の事実», «第三十条の二の二の事実»,
     «第三十条の五の二の事実», «第四十八条の権限の事実» where
   /-- 第一項: その業者について、第一項に掲げる規定に違反しているかを判断する行為等（すべて）。 -/
   «第三十条の五の三_違反の有無を判断する行為等» : Ref «民法».«人» → List «違反に係る事実»
@@ -177,9 +188,12 @@ structure «第三十条の五の三の事実» extends «加入業者の義務�
   /-- 第三項: 内閣総理大臣が、その業者について、利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため
   必要があると認めるか（判断を要する。）。 -/
   «第三十条の五の三_利用者等の利益を保護するため必要があると認める» : Ref «民法».«人» → Bool
-attribute [provision "30_5_3/1", term "違反している規定" paraphrase "の規定に違反していると認める" en "provision violated"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_違反の有無を判断する行為等»
-attribute [provision "30_5_3/1", term "命令をする日" paraphrase "必要な措置をとるべきことを命ずる" en "date of the order"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_命令をする日»
-attribute [provision "30_5_3/2", term "内閣総理大臣に協議した日" actor "経済産業大臣" paraphrase "内閣総理大臣に協議しなければならない" en "date of consulting the Prime Minister"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_内閣総理大臣に協議した日»
+attribute [provision "30_5_3/1", term "認める" en "finds (the acts examined for a violation)"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_違反の有無を判断する行為等»
+attribute [provision "30_5_3/2", term "前項の規定による命令" en "(date of) the order under the preceding paragraph"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_命令をする日»
+attribute [provision "30_5_3/1", term "包括信用購入あつせんに係る業務の運営を改善するため必要な措置" en "measures necessary to improve the operation of comprehensive credit purchase intermediation"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_業務の運営を改善するため必要な措置である»
+attribute [provision "30_5_3/1", term "その必要の限度において" en "to the extent necessary"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_必要の限度におけるものである»
+attribute [provision "30_5_3/3", term "利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるとき" actor "内閣総理大臣" en "when finding it necessary to protect the interests of users, purchasers or service recipients"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_利用者等の利益を保護するため必要があると認める»
+attribute [provision "30_5_3/2", term "内閣総理大臣に協議し" actor "経済産業大臣" en "consults the Prime Minister (date)"] «割賦販売法».«第三十条の五の三».«第三十条の五の三の事実».«第三十条の五の三_内閣総理大臣に協議した日»
 
 end «第三十条の五の三»
 
@@ -199,7 +213,7 @@ instance (w : «第三十条の五の三の事実») (o : Ref «第三十条の�
 
 open «第三十条の五の三» in
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "30_5_3/1", term "その必要の限度において" context "改善命令" en "to the extent necessary (improvement order)"
+@[provision "30_5_3/1", term "その必要の限度において" en "to the extent necessary"
     status "open"]
 def «必要の限度においてする命令» (w : «第三十条の五の三の事実») («命令» : Ref «第三十条の五の三の命令») : Prop :=
   w.«第三十条の五の三_必要の限度におけるものである» «命令» = true
@@ -215,21 +229,19 @@ namespace «第三十条の五の三»
 
 /-- 第一項: 包括信用購入あつせん業者に業務の運営を改善するため必要な措置をとるべきことを命ずる経済産業大臣の
 権限。 -/
-@[provision "30_5_3/1", term "改善命令の権限" context "包括信用購入あつせん業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a comprehensive credit purchase intermediary to take improvement measures"]
+@[provision "30_5_3/1", term "命ずる" en "order"]
 def «第三十条の五の三第一項の命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十条の五の三第一項の命令"
 
 /-- 第一項: 命令をする行政機関（第四十八条により、この権限を当該包括信用購入あつせん業者について行使する行政
 機関）。 -/
-@[provision "30_5_3/1"]
+@[provision "30_5_3/1", term "経済産業大臣" en "the Minister of Economy, Trade and Industry"]
 def «第三十条の五の三_命令をする行政機関» (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十条の五の三第一項の命令の権限» «包括信用購入あつせん業者»
 
 /-- 第二項・第三項: 第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文又は前条の規定に違反して
 いる（その行為等について、当該業者が。）。 -/
-@[provision "30_5_3/2"]
+@[provision "30_5_3/2", term "包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文又は前条の規定に違反している" en "a comprehensive credit purchase intermediary violates Article 30-2(1) main clause, (3) or (4), Article 30-2-2 main clause or the preceding Article"]
 def «第三十条の二等に違反している» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») (v : «違反に係る事実») : Prop :=
   match v with
@@ -251,11 +263,11 @@ instance (r : Rat) (w : «第三十条の五の三の事実») (p : Ref «民法
 
 /-- 第一項: 第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文、前条、第三十五条の三の五十六から
 第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反している。 -/
-@[provision "30_5_3/1"]
+@[provision "30_5_3/1", term "包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反している" en "a comprehensive credit purchase intermediary violates the provisions listed in paragraph 1"]
 def «第一項の規定に違反している» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») (v : «違反に係る事実») : Prop :=
   match v with
-  | .«加入業者の義務» x => «加入業者の義務に違反している» w.«to加入業者の義務に係る状況» «包括信用購入あつせん業者» x
+  | .«加入業者の義務» x => «加入業者の義務に違反している» w.«to第三十条の五の三第一項の加入業者の事実» «包括信用購入あつせん業者» x
   | _ => «第三十条の二等に違反している» «大臣が定める割合» w «包括信用購入あつせん業者» v
 
 instance (r : Rat) (w : «第三十条の五の三の事実») (p : Ref «民法».«人») (v : «違反に係る事実») :
@@ -265,7 +277,7 @@ instance (r : Rat) (w : «第三十条の五の三の事実») (p : Ref «民法
 /-- 第一項: 経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、…又は第三十五条の三の五十九第一項
 の規定に違反していると認めるときは、その必要の限度において、当該包括信用購入あつせん業者に対し、包括信用購入
 あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる（命令をするかは裁量）。 -/
-@[provision "30_5_3/1", term "包括信用購入あつせん業者に対する改善命令" paraphrase "包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "improvement order against a comprehensive credit purchase intermediary"]
+@[provision "30_5_3/1", term "経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文、前条、第三十五条の三の五十六から第三十五条の三の五十八まで又は第三十五条の三の五十九第一項の規定に違反していると認めるときは、その必要の限度において、当該包括信用購入あつせん業者に対し、包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "The Minister of Economy, Trade and Industry may, when finding that a comprehensive credit purchase intermediary violates the listed provisions, order it, to the extent necessary, to take measures necessary to improve the operation of its comprehensive credit purchase intermediation business"]
 def «改善命令をすることができる» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十条の五の三の命令») : Prop :=
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧
@@ -278,7 +290,7 @@ instance (r : Rat) (w : «第三十条の五の三の事実») (p : Ref «民法
   unfold «改善命令をすることができる»; infer_instance
 
 /-- 第一項: 命令をするときは、命令をすることができる場合である。 -/
-@[provision "30_5_3/1"]
+@[provision "30_5_3/1", term "当該包括信用購入あつせん業者に対し、包括信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずる" en "orders that comprehensive credit purchase intermediary to take measures necessary to improve the operation of its comprehensive credit purchase intermediation business"]
 def «命令が第一項に適合する» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十条の五の三の命令») : Prop :=
   ∀ _d ∈ (w.«第三十条の五の三_命令をする日» «命令»).toList,
@@ -293,7 +305,7 @@ instance (r : Rat) (w : «第三十条の五の三の事実») (p : Ref «民法
 /-- 第二項: 経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の
 二の二本文又は前条の規定に違反している場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣
 総理大臣に協議しなければならない（命令をする行政機関が、内閣総理大臣に対して、命令の日に先立つて）。 -/
-@[provision "30_5_3/2", term "改善命令についての内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister on an improvement order"]
+@[provision "30_5_3/2", term "経済産業大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文又は前条の規定に違反している場合において、前項の規定による命令をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない" en "Where a comprehensive credit purchase intermediary violates Article 30-2(1) main clause, (3) or (4), Article 30-2-2 main clause or the preceding Article, the Minister of Economy, Trade and Industry must consult the Prime Minister in advance when about to issue an order under the preceding paragraph"]
 def «第二項の協議義務» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十条の五の三の命令») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -335,7 +347,7 @@ instance (w : «第三十条の五の三の事実») (p : Ref «民法».«人»
 /-- 第三項: 内閣総理大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の
 二の二本文又は前条の規定に違反している場合において、利用者又は購入者若しくは役務の提供を受ける者の利益を保護する
 ため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、必要な意見を述べることができる。 -/
-@[provision "30_5_3/3", term "改善命令に関する内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "Prime Minister's opinion on an improvement order"]
+@[provision "30_5_3/3", term "内閣総理大臣は、包括信用購入あつせん業者が第三十条の二第一項本文、第三項若しくは第四項、第三十条の二の二本文又は前条の規定に違反している場合において、利用者又は購入者若しくは役務の提供を受ける者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、第一項の規定による命令に関し、必要な意見を述べることができる" en "Where a comprehensive credit purchase intermediary violates Article 30-2(1) main clause, (3) or (4), Article 30-2-2 main clause or the preceding Article, the Prime Minister may, when finding it necessary to protect the interests of users, purchasers or service recipients, state necessary opinions to the Minister of Economy, Trade and Industry concerning an order under paragraph 1"]
 def «意見を述べることができる» («大臣が定める割合» : Rat) (w : «第三十条の五の三の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧

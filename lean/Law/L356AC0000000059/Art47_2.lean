@@ -25,7 +25,6 @@ import Law.L356AC0000000059.Art47
   額は判断する時点のものを問い、その時点で基準となる額以上であるかで義務を満たすかを判断する。
 -/
 
--- lint: allow subject 47_2/1 義務は第四十七条第二項の定義 «第四十七条第二項_外国銀行支店»（同項の「外国銀行支店」の本来の符号化）で外国銀行支店に限つている。lint が挙げる «外国銀行支店»（第四十九条・施行規則第十三条の二）や «第四十七条第二項_外国銀行支店である» は営業所一つについての判断であり、外国銀行支店（全体）についての本条の義務には一覧が空でないかで足りる。
 
 open Horei
 
@@ -43,11 +42,14 @@ structure «第四十七条の二の事実» extends «第四十七条の外国�
   «第四十七条の二_政令で定めるところにより算定した国内において保有する資本金に対応する資産の額» :
     («外国銀行支店» : Ref «民法».«人») → Nat
 
+attribute [provision "47_2/1", term "資本金に対応する資産を国内において保有し" en "assets corresponding to stated capital held in Japan (amount computed as specified by Cabinet Order)"]
+  «銀行法».«第四十七条の二の事実».«第四十七条の二_政令で定めるところにより算定した国内において保有する資本金に対応する資産の額»
+
 /-! ## 第一項 -/
 
 /-- 第一項: 外国銀行支店がある（外国銀行が第四十七条第一項の規定により免許を受け、その外国銀行支店が
 一の銀行とみなされる。）。 -/
-@[provision "47_2/1"]
+@[provision "47_2/1", term "外国銀行支店" en "foreign bank branch"]
 def «第四十七条の二_外国銀行支店である» (w : «第四十七条の二の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第四十七条第二項_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ≠ []
 
@@ -57,7 +59,7 @@ instance (w : «第四十七条の二の事実») (f : Ref «民法».«人») :
 
 /-- 第一項: 政令で定めるところにより算定した、外国銀行支店（一の銀行とみなされる者）が国内において保有している
 資本金に対応する資産の額（委任事項）。 -/
-@[provision "47_2/1", term "国内において保有している資本金に対応する資産の額" paraphrase "資本金に対応する資産を国内において保有" en "assets corresponding to stated capital held in Japan, computed as specified by Cabinet Order" status "delegated"]
+@[provision "47_2/1", term "資本金に対応する資産を国内において保有し" en "assets corresponding to stated capital held in Japan, computed as specified by Cabinet Order" status "delegated"]
 def «第四十七条の二_国内において保有する資本金に対応する資産の額» (w : «第四十七条の二の事実»)
     («外国銀行» : Ref «民法».«人») : Nat :=
   w.«第四十七条の二_政令で定めるところにより算定した国内において保有する資本金に対応する資産の額»
@@ -65,24 +67,24 @@ def «第四十七条の二_国内において保有する資本金に対応す�
 
 /-- 第一項: 十億円を下回らない範囲内において政令で定める額（委任事項。誰についての事実でもない値であり、規定の
 引数とする。）。 -/
-@[provision "47_2/1", term "政令で定める額" context "第四十七条の二" en "amount specified by Cabinet Order for assets corresponding to stated capital of a foreign bank branch" status "delegated"]
+@[provision "47_2/1", term "政令で定める額" en "amount specified by Cabinet Order for assets corresponding to stated capital of a foreign bank branch" status "delegated"]
 def «第四十七条の二_政令で定める額» («資本金に対応する資産の額として政令で定める額» : Nat) : Nat :=
   «資本金に対応する資産の額として政令で定める額»
 
 /-- 第一項: 政令で定める額が下回ることのできない額（十億円）。 -/
-@[provision "47_2/1"]
+@[provision "47_2/1", term "十億円" en "one billion yen"]
 def «第四十七条の二_十億円» : Nat := 1000000000
 
 /-- 第一項: 義務の基準となる額。政令で定める額は十億円を下回らない範囲内において定められるので、政令で定める
 額と十億円のうち大きい方とする。 -/
-@[provision "47_2/1"]
+@[provision "47_2/1", term "十億円を下回らない範囲内において政令で定める額" en "an amount specified by Cabinet Order within a range not below one billion yen"]
 def «第四十七条の二_保有すべき資産の額» («資本金に対応する資産の額として政令で定める額» : Nat) : Nat :=
   max («第四十七条の二_政令で定める額» «資本金に対応する資産の額として政令で定める額») «第四十七条の二_十億円»
 
 /-- 第一項: 外国銀行支店は、常時、政令で定めるところにより、十億円を下回らない範囲内において政令で定める額
 以上の資本金に対応する資産を国内において保有していなければならない（常時の義務。一の銀行とみなされた外国銀行
 支店が負い、特定の者に対して負うものではない。）。 -/
-@[provision "47_2/1", term "資本金に対応する資産を国内において保有" en "duty of a foreign bank branch to hold assets corresponding to stated capital in Japan"]
+@[provision "47_2/1", term "外国銀行支店は、常時、政令で定めるところにより、十億円を下回らない範囲内において政令で定める額以上の資本金に対応する資産を国内において保有していなければならない" en "a foreign bank branch shall at all times hold in Japan, as specified by Cabinet Order, assets corresponding to stated capital of at least the amount specified by Cabinet Order within a range not below one billion yen"]
 def «第四十七条の二_資産の国内保有義務» (w : «第四十七条の二の事実») («外国銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第四十七条の二_外国銀行支店である» w «外国銀行» then
@@ -92,7 +94,7 @@ def «第四十七条の二_資産の国内保有義務» (w : «第四十七条
   else none
 
 /-- 第一項: 判断する時点において、国内において保有している資本金に対応する資産の額が基準となる額以上である。 -/
-@[provision "47_2/1"]
+@[provision "47_2/1", term "政令で定めるところにより、十億円を下回らない範囲内において政令で定める額以上の資本金に対応する資産を国内において保有してい" en "holding in Japan, as specified by Cabinet Order, assets corresponding to stated capital of at least the amount specified by Cabinet Order within a range not below one billion yen"]
 def «第四十七条の二_政令で定める額以上の資産を国内において保有している»
     («資本金に対応する資産の額として政令で定める額» : Nat) (w : «第四十七条の二の事実»)
     («外国銀行» : Ref «民法».«人») : Prop :=

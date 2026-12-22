@@ -35,7 +35,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: ある者による一の事業の廃止。 -/
-@[provision "35_7/1", entity]
+@[provision "35_7/1", term "廃止" en "discontinuance", entity]
 structure «第三十五条の七の事業の廃止» where
   deriving Repr, DecidableEq
 
@@ -53,18 +53,17 @@ structure «第三十五条の七の事実» extends «第三十五条の四の�
   «第三十五条の七_廃止を届け出た日» : Ref «第三十五条の七の事業の廃止» → Option Date
   /-- 第一項: 届出が遅滞なくされたか（判断を要する事項）。 -/
   «第三十五条の七_廃止を遅滞なく届け出た» : Ref «第三十五条の七の事業の廃止» → Bool
-attribute [provision "35_7/1", term "事業の廃止" paraphrase "受託事業を廃止したとき" en "discontinuances of business"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_した事業の廃止»
-attribute [provision "35_7/1", term "廃止した受託事業" paraphrase "受託事業を廃止したとき" en "business discontinued"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止した事業»
-attribute [provision "35_7/1", term "受託事業を廃止した日" paraphrase "受託事業を廃止したとき" en "date of discontinuance of the trust business"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_事業を廃止した日»
-attribute [provision "35_7/1", term "その旨を経済産業大臣に届け出た日" paraphrase "その旨を経済産業大臣に届け出なければならない" en "date of notification of the discontinuance to the Minister"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止を届け出た日»
-attribute [provision "35_7/1", term "遅滞なく、その旨を経済産業大臣に届け出た" paraphrase "遅滞なく、その旨を経済産業大臣に届け出なければならない" en "has notified the discontinuance without delay"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止を遅滞なく届け出た»
+attribute [provision "35_7/1", term "廃止した" en "discontinued (the discontinuances it made)"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_した事業の廃止»
+attribute [provision "35_7/1", term "受託事業" en "trust business (the business discontinued)"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止した事業»
+attribute [provision "35_7/1", term "廃止したとき" en "when it discontinued"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_事業を廃止した日»
+attribute [provision "35_7/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止を届け出た日»
+attribute [provision "35_7/1", term "遅滞なく、その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect without delay" status "open"] «割賦販売法».«第三十五条の七の事実».«第三十五条の七_廃止を遅滞なく届け出た»
 
 /-! ## 権限 -/
 
 /-- 第一項: 指定受託機関の受託事業の廃止の届出を受ける経済産業大臣の権限。 -/
-@[provision "35_7/1", term "廃止の届出を受ける権限" context "指定受託機関"
-    paraphrase "その旨を経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of discontinuance (designated trust institution)"]
+@[provision "35_7/1", term "経済産業大臣に届け出"
+    en "notify the Minister of Economy, Trade and Industry (the Minister's authority to receive it)"]
 def «第三十五条の七第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の七第一項の届出の受理"
 
@@ -72,7 +71,7 @@ def «第三十五条の七第一項の届出の受理の権限» : Ref «第四
 
 /-- 第一項: 指定受託機関がその廃止により受託事業を廃止した（その者がした廃止であり、廃止した事業が受託事業で
 ある。）。 -/
-@[provision "35_7/1"]
+@[provision "35_7/1", term "受託事業を廃止したとき" en "when it has discontinued the trust business"]
 def «指定受託機関が受託事業を廃止した» (w : «第三十五条の七の事実») («指定受託機関» : Ref «民法».«人»)
     («廃止» : Ref «第三十五条の七の事業の廃止») : Prop :=
   «割賦販売法».«指定受託機関» w.«to第十八条の三の事実» «指定受託機関» ∧
@@ -85,7 +84,8 @@ instance (w : «第三十五条の七の事実») (p : Ref «民法».«人») (
 
 /-- 第一項: 指定受託機関は、受託事業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければ
 ならない（廃止ごとの義務。届出を受ける権限を第四十八条により行使する行政機関に対して負う。）。 -/
-@[provision "35_7/1", term "受託事業の廃止の届出" paraphrase "受託事業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない" en "notification of discontinuance of trust business"]
+@[provision "35_7/1", term "指定受託機関は、受託事業を廃止したときは、遅滞なく、その旨を経済産業大臣に届け出なければならない"
+    en "a designated trust institution must, when it has discontinued the trust business, notify the Minister of Economy, Trade and Industry to that effect without delay"]
 def «受託事業の廃止届出義務» (w : «第三十五条の七の事実») («指定受託機関» : Ref «民法».«人»)
     («廃止» : Ref «第三十五条の七の事業の廃止») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «指定受託機関が受託事業を廃止した» w «指定受託機関» «廃止» then
@@ -112,7 +112,8 @@ instance (w : «第三十五条の七の事実») (p : Ref «民法».«人») (
 
 /-- 第二項: 前項の規定による届出があつたときは、指定は、その効力を失う（判断の日に、その者がした受託事業の廃止の
 いずれかについて届出の日が到来している。）。 -/
-@[provision "35_7/2", term "指定の失効" context "受託事業の廃止" paraphrase "指定は、その効力を失う" en "lapse of designation (discontinuance of trust business)"]
+@[provision "35_7/2", term "前項の規定による届出があつたときは、指定は、その効力を失う"
+    en "when the notification under the preceding paragraph has been made, the designation ceases to be effective"]
 def «廃止の届出により指定が効力を失つた» («基準日» : Date) (w : «第三十五条の七の事実»)
     («指定受託機関» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第三十五条の七_した事業の廃止» «指定受託機関»,

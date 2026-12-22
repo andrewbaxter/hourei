@@ -25,8 +25,6 @@ import Law.L356AC0000000059.Art52_61_11
   含む。）を値として持つていた。
 -/
 
--- lint: allow party 34_64_18/1 「電子決済等代行業者の利用者が常に容易に閲覧することができる状態」は閲覧に供する方法の要件で、特定の者が利用者であるかを判断しない。«第一項の利用者»・«第三項の利用者»は割賦販売法第二条のカード等の利用者の定義であり、ここでいう「利用者」（電子決済等代行業（者）の利用者）ではない。銀行法には電子決済等代行業の利用者を判定する定義がない（法第五十二条の六十一の二十三の «申出人が電子決済等代行業の利用者» は協会への苦情の申出人についての入力である。）。
-
 open Horei
 
 namespace «銀行法施行規則»
@@ -43,10 +41,11 @@ structure «第三十四条の六十四の十八_基準の公表の事実» exte
   «第三十四条の六十四の十八_電子決済等代行業者及びその利用者が常に容易に閲覧することができる» :
     Ref «民法».«人» → Bool
 attribute [provision "34_64_18/1", term "電子決済等代行業者及び電子決済等代行業者の利用者が常に容易に閲覧することができる" en "can be readily inspected at all times by electronic payment intermediaries and their users"] «銀行法施行規則».«第三十四条の六十四の十八_基準の公表の事実».«第三十四条の六十四の十八_電子決済等代行業者及びその利用者が常に容易に閲覧することができる»
+attribute [provision "34_64_18/1", term "適切な方法" en "the method of publication is appropriate"] «銀行法施行規則».«第三十四条の六十四の十八_基準の公表の事実».«第三十四条の六十四の十八_公表の方法が適切である»
 
 /-- 適切な方法（評価を要する概念）。 -/
-@[provision "34_64_18/1", term "適切な方法" context "銀行による基準の公表"
-    en "appropriate method (publication of a bank's criteria)" status "open"]
+@[provision "34_64_18/1", term "適切な方法"
+    en "appropriate method" status "open"]
 def «第三十四条の六十四の十八_適切な方法» (w : «第三十四条の六十四の十八_基準の公表の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十四の十八_公表の方法が適切である» «銀行» = true
@@ -57,7 +56,7 @@ instance (w : «第三十四条の六十四の十八_基準の公表の事実»)
 
 /-- 基準を、インターネットの利用その他の適切な方法により、電子決済等代行業者及び電子決済等代行業者の利用者が常に
 容易に閲覧することができるよう公表している（法第五十二条の六十一の十一第一項の「内閣府令で定めるところにより」）。 -/
-@[provision "34_64_18/1", term "インターネットの利用その他の適切な方法" en "publication of the criteria by use of the Internet or other appropriate method", defines «銀行法».«第五十二条の六十一の十一第一項_公表が内閣府令で定めるところによる»]
+@[provision "34_64_18/1", term "法第五十二条の六十一の十一第一項に規定する基準を、インターネットの利用その他の適切な方法により、電子決済等代行業者及び電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表" en "publication of the criteria prescribed in Article 52-61-11(1) of the Act by use of the Internet or other appropriate method so as to be always easily viewable by electronic payment intermediaries and their users", defines «銀行法».«第五十二条の六十一の十一第一項_公表が内閣府令で定めるところによる»]
 def «第三十四条の六十四の十八_内閣府令で定めるところによる公表» (w : «第三十四条の六十四の十八_基準の公表の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十一の十一_基準をインターネットの利用その他の方法により公表している» «銀行» = true ∧
@@ -72,13 +71,13 @@ instance (w : «第三十四条の六十四の十八_基準の公表の事実»)
 電子決済等代行業者及び電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表しなければならない
 （期限の定めのない継続的な義務。法第五十二条の六十一の十一第一項の基準の作成及び公表義務と同じく、銀行について
 生じ、銀行が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_64_18/1", term "銀行による基準の公表義務" paraphrase "基準を、インターネットの利用その他の適切な方法により" en "duty of a bank to publish its criteria"]
+@[provision "34_64_18/1", term "銀行は、法第五十二条の六十一の十一第一項に規定する基準を、インターネットの利用その他の適切な方法により、電子決済等代行業者及び電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表しなければならない" en "a bank must publish the criteria prescribed in Article 52-61-11(1) of the Act by use of the Internet or other appropriate method so as to be always easily viewable by electronic payment intermediaries and their users"]
 def «第三十四条の六十四の十八_基準の公表義務» (w : «第三十四条の六十四の十八_基準の公表の事実»)
     («銀行» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «銀行法».«第五十二条の六十一の十一第一項_基準の作成及び公表義務» w.«to第五十二条の六十一の十一の事実» «銀行»
 
 /-- 公表の義務を履行している（義務が生じない場合を含む。）。 -/
-@[provision "34_64_18/1"]
+@[provision "34_64_18/1", term "法第五十二条の六十一の十一第一項に規定する基準を、インターネットの利用その他の適切な方法により、電子決済等代行業者及び電子決済等代行業者の利用者が常に容易に閲覧することができるよう公表しなければならない" en "has published the criteria as required"]
 def «第三十四条の六十四の十八_基準の公表義務を履行している» (w : «第三十四条の六十四の十八_基準の公表の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の六十四の十八_基準の公表義務» w «銀行»).toList,

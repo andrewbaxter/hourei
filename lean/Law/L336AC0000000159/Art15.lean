@@ -50,9 +50,10 @@ import Law.L336AC0000000159.Art48
   刑の執行を終わつていない者（執行中、執行猶予中の者を含む。）を含むと読む（その日がまだ（none）であれば
   該当する。）。執行猶予期間を経過して刑の言渡しが効力を失つた刑は処せられた刑として入力しない。
   拘禁刑以上の刑は日本の法令による刑に限る（外国の法令による刑を含めない。）。
-* 第八号ハの「処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた」は、処分のあつた日より前に
-  役員であつた最後の日（その者と取消しの間の事実）が処分の日の三十日前の日以後にあることと読む。取り消された
-  者は状況の人のうちから探す（取消しの後は許可割賦販売業者でないので、許可割賦販売業者であることは問わない。）。
+* 第八号ハの「その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた」は、その者と取消しの間の
+  事実（`Bool`）として問う。取り消された者は状況の人のうちから探す（取消しの後は許可割賦販売業者でないので、許可割賦販売業者であることは問わない。）。
+* 第二項は、第三号の資産の合計額と負債の合計額の組（`«政令で定めるところにより計算した資産の合計額及び負債の合計額»`）
+  を定め、第三号はその組による。
 * 第三号の「百分の九十に相当する額に満たない」は 10 ×（資産の合計額 − 負債の合計額）< 9 × 資本金
   （整数で計算。負債が資産を超えるときは負の額。）。
 * 第二項（資産・負債の合計額は政令で定めるところにより計算しなければならない）は計算の方法を政令に
@@ -74,7 +75,7 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 /-- 第一項第八号ハ: 第十一条の許可を受けた者（以下「許可割賦販売業者」という。）。 -/
-@[provision "15/1/8/3", term "許可割賦販売業者" en "permitted installment sale business operator"]
+@[provision "15/1/8/3", term "第十一条の許可を受けた者（以下「許可割賦販売業者」という" en "permitted installment sale business operator"]
 def «許可割賦販売業者» (w : «前払式割賦販売の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十一条の許可を受けた者» w «許可割賦販売業者»
 
@@ -95,12 +96,12 @@ namespace «第十五条»
 /-! ## 事実 -/
 
 /-- 前払式割賦販売契約約款（一の約款）。 -/
-@[provision "15/1/5", entity]
+@[provision "15/1/5", term "前払式割賦販売契約約款" en "prepaid installment sale contract terms", entity]
 structure «前払式割賦販売契約約款» where
   deriving Repr, DecidableEq
 
 /-- 第二十三条第一項又は第二項の規定による一の許可の取消し。 -/
-@[provision "15/1/6", entity]
+@[provision "15/1/6", term "取消し" en "revocation", entity]
 structure «第二十三条の規定による許可の取消し» where
   deriving Repr, DecidableEq
 
@@ -115,32 +116,36 @@ structure «第十五条の事実» extends «前払式割賦販売の事実», 
   /-- 第三号・第二項: 政令（割賦販売法施行令）で定めるところにより計算したその法人の負債の合計額（円）。 -/
   «政令で定めるところにより計算した負債の合計額» : Ref «民法».«人» → Nat
   /-- 第四号: その法人がその行おうとする前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎を
-  有するか（判断を要する事項）。 -/
-  «業務を健全に遂行するに足りる財産的基礎を有する» : Ref «民法».«人» → Bool
+  有しないか（判断を要する事項）。 -/
+  «業務を健全に遂行するに足りる財産的基礎を有しない» : Ref «民法».«人» → Bool
   /-- 第五号: その法人の前払式割賦販売契約約款。 -/
   «その者の前払式割賦販売契約約款» : Ref «民法».«人» → Ref «前払式割賦販売契約約款»
-  /-- 第五号: その約款の内容が経済産業省令・内閣府令で定める基準に適合するか（委任事項）。 -/
-  «内容が経済産業省令内閣府令で定める基準に適合する» : Ref «前払式割賦販売契約約款» → Bool
+  /-- 第五号: その約款の内容が経済産業省令・内閣府令で定める基準に適合しないか（委任事項）。 -/
+  «内容が経済産業省令内閣府令で定める基準に適合しない» : Ref «前払式割賦販売契約約款» → Bool
   /-- 第六号・第八号ハ: その者が第二十三条第一項又は第二項の規定により受けた許可の取消し（すべて）。 -/
   «受けた許可の取消し» : Ref «民法».«人» → List (Ref «第二十三条の規定による許可の取消し»)
   /-- 第六号・第八号ハ: その取消しの日（処分のあつた日）。 -/
   «取消しの日» : Ref «第二十三条の規定による許可の取消し» → Date
-  /-- 第八号ハ: その者が、その取消しを受けた許可割賦販売業者の役員であつた最後の日で、処分のあつた日より前の
-  もの（処分のあつた日前に役員であつたことがなければ none）。 -/
-  «処分のあつた日前に役員であつた最後の日» :
+  /-- 第八号ハ: その者が、その取消しの処分のあつた日前三十日以内にその取消しを受けた許可割賦販売業者の役員で
+  あつたか。 -/
+  «処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた» :
     («役員であつた者» : Ref «民法».«人») →
-    («許可の取消し» : Ref «第二十三条の規定による許可の取消し») → Option Date
+    («許可の取消し» : Ref «第二十三条の規定による許可の取消し») → Bool
 attribute [provision "15/1/2", term "資本金又は出資の額" en "amount of stated capital or contributions"] «割賦販売法».«第十五条».«第十五条の事実».«資本金又は出資の額»
-attribute [provision "15/1/5", term "前払式割賦販売契約約款" en "prepaid installment sale contract terms"] «割賦販売法».«第十五条».«第十五条の事実».«その者の前払式割賦販売契約約款»
-attribute [provision "15/1/6", term "許可を取り消され" en "had the permission revoked"] «割賦販売法».«第十五条».«第十五条の事実».«受けた許可の取消し»
+attribute [provision "15/1/5", term "前払式割賦販売契約約款" en "the person's prepaid installment sale contract terms"] «割賦販売法».«第十五条».«第十五条の事実».«その者の前払式割賦販売契約約款»
+attribute [provision "15/1/3", term "資産の合計額" en "total assets"] «割賦販売法».«第十五条».«第十五条の事実».«政令で定めるところにより計算した資産の合計額»
+attribute [provision "15/1/3", term "負債の合計額" en "total liabilities"] «割賦販売法».«第十五条».«第十五条の事実».«政令で定めるところにより計算した負債の合計額»
+attribute [provision "15/1/4", term "業務を健全に遂行するに足りる財産的基礎を有しない" en "does not have a sufficient financial basis to carry out the business soundly"] «割賦販売法».«第十五条».«第十五条の事実».«業務を健全に遂行するに足りる財産的基礎を有しない»
+attribute [provision "15/1/5", term "内容が経済産業省令・内閣府令で定める基準に適合しない" en "the content does not conform to the standards specified by Order of the Ministry of Economy, Trade and Industry and Cabinet Office Order"] «割賦販売法».«第十五条».«第十五条の事実».«内容が経済産業省令内閣府令で定める基準に適合しない»
+attribute [provision "15/1/6", term "第二十三条第一項又は第二項の規定により許可を取り消され" en "had the permission revoked under Article 23(1) or (2)"] «割賦販売法».«第十五条».«第十五条の事実».«受けた許可の取消し»
 attribute [provision "15/1/6", term "取消しの日" en "date of the revocation"] «割賦販売法».«第十五条».«第十五条の事実».«取消しの日»
-attribute [provision "15/1/8/3", term "役員であつた最後の日" paraphrase "その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた" en "last day on which the person was an officer before the date of the disposition"] «割賦販売法».«第十五条».«第十五条の事実».«処分のあつた日前に役員であつた最後の日»
+attribute [provision "15/1/8/3", term "その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた" en "was an officer of that permitted installment sale business operator within thirty days before the date of the disposition"] «割賦販売法».«第十五条».«第十五条の事実».«処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた»
 
 /-! ## 委任事項・判断を要する事項 -/
 
 /-- 第二号: 資本金又は出資の額が購入者の利益を保護するため必要かつ適当であると認められる金額で
 政令で定めるもの（割賦販売法施行令が定める。誰についての事実でもないので規則の引数とする。）。 -/
-@[provision "15/1/2", term "政令で定める資本金又は出資の額" paraphrase "購入者の利益を保護するため必要かつ適当であると認められる金額で政令で定めるもの" en "minimum capital specified by Cabinet Order" status "delegated"]
+@[provision "15/1/2", term "購入者の利益を保護するため必要かつ適当であると認められる金額で政令で定めるもの" en "amount specified by Cabinet Order as necessary and appropriate for protecting purchasers' interests" status "delegated"]
 def «政令で定める金額» («資本金又は出資の額について政令で定める金額» : Nat) : Nat :=
   «資本金又は出資の額について政令で定める金額»
 
@@ -154,34 +159,42 @@ def «資産の合計額» (w : «第十五条の事実») («法人» : Ref «�
 def «負債の合計額» (w : «第十五条の事実») («法人» : Ref «民法».«人») : Nat :=
   w.«政令で定めるところにより計算した負債の合計額» «法人»
 
+/-- 第二項: 前項第三号の資産の合計額及び負債の合計額は、政令で定めるところにより計算しなければならない
+（資産の合計額と負債の合計額の組）。 -/
+@[provision "15/2", term "前項第三号の資産の合計額及び負債の合計額は、政令で定めるところにより計算しなければならない" en "the total assets and total liabilities under item (iii) of the preceding paragraph shall be calculated as specified by Cabinet Order"]
+def «政令で定めるところにより計算した資産の合計額及び負債の合計額» (w : «第十五条の事実») («法人» : Ref «民法».«人») :
+    Nat × Nat :=
+  («資産の合計額» w «法人», «負債の合計額» w «法人»)
+
 -- lint: allow duty-form 15/2 「計算しなければならない」は計算の方法を政令に委ねる規定で、義務者のある義務ではない（委任事項の定義とした。）
 -- lint: allow obligors 15/2 資産の合計額・負債の合計額は計算の対象であつて義務者ではない（計算の方法を政令に委ねる規定。）
 
 /-- 第五号: 前払式割賦販売契約約款の内容が経済産業省令・内閣府令で定める基準（割賦販売法施行規則等が
-定める。）に適合する。 -/
-@[provision "15/1/5", term "経済産業省令・内閣府令で定める基準に適合する" paraphrase "経済産業省令・内閣府令で定める基準に適合しない" en "conforms to the standards specified by Order of the Ministry of Economy, Trade and Industry and Cabinet Office Order" status "delegated"]
-def «約款の内容が基準に適合する» (w : «第十五条の事実») («約款» : Ref «前払式割賦販売契約約款») : Prop :=
-  w.«内容が経済産業省令内閣府令で定める基準に適合する» «約款» = true
+定める。）に適合しない。 -/
+@[provision "15/1/5", term "内容が経済産業省令・内閣府令で定める基準に適合しない" en "the content does not conform to the standards specified by Order of the Ministry of Economy, Trade and Industry and Cabinet Office Order" status "delegated"]
+def «約款の内容が基準に適合しない» (w : «第十五条の事実») («約款» : Ref «前払式割賦販売契約約款») : Prop :=
+  w.«内容が経済産業省令内閣府令で定める基準に適合しない» «約款» = true
 
 instance (w : «第十五条の事実») (y : Ref «前払式割賦販売契約約款») :
-    Decidable («約款の内容が基準に適合する» w y) := by
-  unfold «約款の内容が基準に適合する»; infer_instance
+    Decidable («約款の内容が基準に適合しない» w y) := by
+  unfold «約款の内容が基準に適合しない»; infer_instance
 
-/-- 第四号: その行おうとする前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎を有する
+/-- 第四号: その行おうとする前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎を有しない
 （判断を要する事項）。 -/
-@[provision "15/1/4", term "前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎"
-    en "financial basis sufficient to soundly conduct the prepaid installment sale business" status "open"]
-def «財産的基礎を有する» (w : «第十五条の事実») («法人» : Ref «民法».«人») : Prop :=
-  w.«業務を健全に遂行するに足りる財産的基礎を有する» «法人» = true
+@[provision "15/1/4", term "前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎を有しない"
+    en "does not have a financial basis sufficient to soundly conduct the prepaid installment sale business" status "open"]
+def «財産的基礎を有しない» (w : «第十五条の事実») («法人» : Ref «民法».«人») : Prop :=
+  w.«業務を健全に遂行するに足りる財産的基礎を有しない» «法人» = true
 
-instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidable («財産的基礎を有する» w p) := by
-  unfold «財産的基礎を有する»; infer_instance
+instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidable («財産的基礎を有しない» w p) := by
+  unfold «財産的基礎を有しない»; infer_instance
 
 /-! ## 刑・役員 -/
 
 /-- 第七号・第八号ロ: その刑の執行を終わり、又は執行を受けることがなくなつた日から二年を経過しない（執行を
 終わつていないときを含む。）。 -/
-@[provision "15/1/7"]
+@[provision "15/1/7", term "その刑の執行を終わり、又は執行を受けることがなくなつた日から二年を経過しない"
+    en "two years have not elapsed since the day on which execution of the sentence was completed or ceased to apply"]
 def «執行を終わつた日から二年を経過しない» («日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» k with
   | none => True
@@ -192,7 +205,8 @@ instance («日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».
   unfold «執行を終わつた日から二年を経過しない»; split <;> infer_instance
 
 /-- 第七号・第八号ロ: この法律の規定により罰金の刑に処せられた（その刑）。 -/
-@[provision "15/1/7"]
+@[provision "15/1/7", term "この法律の規定により罰金の刑に処せられ"
+    en "was sentenced to a fine under the provisions of this Act"]
 def «この法律の規定による罰金の刑である» (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
   «刑法».«罰金の刑である» w k ∧ «刑法».«法令の規定に違反した刑である» w k [«この法律»]
 
@@ -202,7 +216,7 @@ instance (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
 
 /-- 第八号: その者がその法人の役員である（業務を執行する社員、取締役、執行役、会計参与、監査役、理事、監事
 又はこれらに準ずる者の地位に就いている。第二章は「役員」を定義しないので通常の意味による。）。 -/
-@[provision "15/1/8"]
+@[provision "15/1/8", term "役員" en "officer"]
 def «第十五条_役員である» (w : «第十五条の事実») («法人» «役員» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «法人» «役員»).any (fun k => decide (k ∈
     [.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事»,
@@ -214,7 +228,7 @@ instance (w : «第十五条の事実») (c p : Ref «民法».«人») : Decida
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 法人でない者。 -/
-@[provision "15/1/1"]
+@[provision "15/1/1", term "法人でない者" en "person that is not a corporation"]
 def «第一項第一号» (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   ¬ «民法».«法人» (w.«人としての事実» «申請者»)
 
@@ -223,7 +237,7 @@ instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidabl
 
 /-- 第一項第二号: 資本金又は出資の額が購入者の利益を保護するため必要かつ適当であると認められる金額で
 政令で定めるものに満たない法人。 -/
-@[provision "15/1/2"]
+@[provision "15/1/2", term "資本金又は出資の額が購入者の利益を保護するため必要かつ適当であると認められる金額で政令で定めるものに満たない法人" en "corporation whose stated capital or contributions are less than the amount specified by Cabinet Order"]
 def «第一項第二号» («資本金又は出資の額について政令で定める金額» : Nat) (w : «第十五条の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
@@ -234,10 +248,11 @@ instance (a : Nat) (w : «第十五条の事実») (p : Ref «民法».«人») 
 
 /-- 第一項第三号: 資産の合計額から負債の合計額を控除した額が資本金又は出資の額の百分の九十に相当
 する額に満たない法人。 -/
-@[provision "15/1/3"]
+@[provision "15/1/3", term "資産の合計額から負債の合計額を控除した額が資本金又は出資の額の百分の九十に相当する額に満たない法人" en "corporation whose total assets minus total liabilities are less than ninety percent of its stated capital or contributions"]
 def «第一項第三号» (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
-  10 * ((«資産の合計額» w «申請者» : Int) - («負債の合計額» w «申請者» : Int)) <
+  10 * (((«政令で定めるところにより計算した資産の合計額及び負債の合計額» w «申請者»).1 : Int) -
+    ((«政令で定めるところにより計算した資産の合計額及び負債の合計額» w «申請者»).2 : Int)) <
     9 * (w.«資本金又は出資の額» «申請者» : Int)
 
 instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidable («第一項第三号» w p) := by
@@ -245,25 +260,25 @@ instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidabl
 
 /-- 第一項第四号: 前二号に掲げるもののほか、その行おうとする前払式割賦販売に係る業務を健全に遂行する
 に足りる財産的基礎を有しない法人。 -/
-@[provision "15/1/4"]
+@[provision "15/1/4", term "前二号に掲げるもののほか、その行おうとする前払式割賦販売に係る業務を健全に遂行するに足りる財産的基礎を有しない法人" en "corporation that, beyond the preceding two items, does not have a sufficient financial basis"]
 def «第一項第四号» (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «民法».«法人» (w.«人としての事実» «申請者») ∧ ¬ «財産的基礎を有する» w «申請者»
+  «民法».«法人» (w.«人としての事実» «申請者») ∧ «財産的基礎を有しない» w «申請者»
 
 instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidable («第一項第四号» w p) := by
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項第五号: 前払式割賦販売契約約款の内容が経済産業省令・内閣府令で定める基準に適合しない法人。 -/
-@[provision "15/1/5"]
+@[provision "15/1/5", term "前払式割賦販売契約約款の内容が経済産業省令・内閣府令で定める基準に適合しない法人" en "corporation whose prepaid installment sale contract terms do not conform to the standards"]
 def «第一項第五号» (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
-  ¬ «約款の内容が基準に適合する» w (w.«その者の前払式割賦販売契約約款» «申請者»)
+  «約款の内容が基準に適合しない» w (w.«その者の前払式割賦販売契約約款» «申請者»)
 
 instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidable («第一項第五号» w p) := by
   unfold «第一項第五号»; infer_instance
 
 /-- 第一項第六号: 第二十三条第一項又は第二項の規定により許可を取り消され、その取消しの日から二年を
 経過しない法人。 -/
-@[provision "15/1/6"]
+@[provision "15/1/6", term "第二十三条第一項又は第二項の規定により許可を取り消され、その取消しの日から二年を経過しない法人" en "corporation whose permission was revoked under Article 23(1) or (2) less than two years ago"]
 def «第一項第六号» («日» : Date) (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ r ∈ w.«受けた許可の取消し» «申請者», notYetElapsedYears (w.«取消しの日» r) 2 «日»
@@ -274,7 +289,7 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
 
 /-- 第一項第七号: この法律の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受ける
 ことがなくなつた日から二年を経過しない法人。 -/
-@[provision "15/1/7"]
+@[provision "15/1/7", term "この法律の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から二年を経過しない法人" en "corporation sentenced to a fine under this Act, less than two years after completion of execution"]
 def «第一項第七号» («日» : Date) (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ k ∈ w.«処せられた刑» «申請者»,
@@ -286,7 +301,7 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
   unfold «第一項第七号»; infer_instance
 
 /-- 第一項第八号イ: 破産手続開始の決定を受けて復権を得ない者。 -/
-@[provision "15/1/8/1"]
+@[provision "15/1/8/1", term "破産手続開始の決定を受けて復権を得ない者" en "person subject to an order commencing bankruptcy proceedings who has not had their rights restored"]
 def «第一項第八号イ» («日» : Date) (w : «第十五条の事実») («役員» : Ref «民法».«人») : Prop :=
   «破産法».«破産手続開始の決定を受けて復権を得ない者» w.«to破産の事実» «日» «役員»
 
@@ -296,7 +311,7 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
 
 /-- 第一項第八号ロ: 拘禁刑以上の刑に処せられ、又はこの法律の規定により罰金の刑に処せられ、その刑の
 執行を終わり、又は執行を受けることがなくなつた日から二年を経過しない者。 -/
-@[provision "15/1/8/2"]
+@[provision "15/1/8/2", term "拘禁刑以上の刑に処せられ、又はこの法律の規定により罰金の刑に処せられ、その刑の執行を終わり、又は執行を受けることがなくなつた日から二年を経過しない者" en "person sentenced to imprisonment or a heavier punishment, or to a fine under this Act, less than two years after completion of execution"]
 def «第一項第八号ロ» («日» : Date) (w : «第十五条の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ k ∈ w.«処せられた刑» «役員»,
     ((w.«外国の法令による刑である» k = false ∧ «刑法».«拘禁刑以上の刑である» w.«to刑の事実» k) ∨
@@ -310,11 +325,10 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
 /-- 第一項第八号ハ: 許可割賦販売業者が第二十三条第一項又は第二項の規定により許可を取り消された場合に
 おいて、その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた者で、その処分のあつた日
 から二年を経過しないもの。取り消された者は状況の人のうちから探す。 -/
-@[provision "15/1/8/3"]
+@[provision "15/1/8/3", term "第十一条の許可を受けた者（以下「許可割賦販売業者」という。）が第二十三条第一項又は第二項の規定により許可を取り消された場合において、その処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた者で、その処分のあつた日から二年を経過しないもの" en "person who was an officer of a permitted installment sale business operator within thirty days before its permission was revoked, less than two years after the disposition"]
 def «第一項第八号ハ» («日» : Date) (w : «第十五条の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ r ∈ w.«受けた許可の取消し» q,
-    (∃ l ∈ (w.«処分のあつた日前に役員であつた最後の日» «役員» r).toList,
-      (w.«取消しの日» r).subDays 30 ≤ l ∧ l < w.«取消しの日» r) ∧
+    w.«処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた» «役員» r = true ∧
     notYetElapsedYears (w.«取消しの日» r) 2 «日»
 
 instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«人») :
@@ -323,7 +337,7 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
 
 /-- 第一項第八号: 役員のうちに次のいずれか（イ・ロ・ハ）に該当する者のある法人。役員は状況の人のうち、その法人
 で役員の地位に就いている者。 -/
-@[provision "15/1/8"]
+@[provision "15/1/8", term "役員のうちに次のいずれかに該当する者のある法人" en "corporation with an officer falling under any of the following"]
 def «第一項第八号» («日» : Date) (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ o ∈ w.«この状況の人», «第十五条_役員である» w «申請者» o ∧
@@ -334,7 +348,7 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
   unfold «第一項第八号»; infer_instance
 
 /-- 第一項: 次の各号のいずれかに該当する。 -/
-@[provision "15/1"]
+@[provision "15/1", term "次の各号のいずれかに該当する" en "falls under any of the following items"]
 def «第一項各号のいずれかに該当する» («日» : Date) («資本金又は出資の額について政令で定める金額» : Nat)
     (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第一項第一号» w «申請者» ∨
@@ -349,13 +363,15 @@ instance («日» : Date) (a : Nat) (w : «第十五条の事実») (p : Ref «�
 /-! ## 申請と処分 -/
 
 /-- 第十一条の許可の申請に対する処分の別。 -/
-@[provision "15/3"]
+@[provision "15/3", term "処分" en "disposition"]
 inductive «第十五条の処分の別» where
   /-- 許可をした。 -/
   | «許可»
   /-- 不許可の処分をした。 -/
   | «不許可»
   deriving Repr, DecidableEq
+attribute [provision "15/1", term "同条の許可" en "the permission under that Article"] «割賦販売法».«第十五条».«第十五条の処分の別».«許可»
+attribute [provision "15/3", term "不許可" en "refusal of permission"] «割賦販売法».«第十五条».«第十五条の処分の別».«不許可»
 
 /-- 第一項・第三項の判断に必要な、第十一条の許可の申請に対する処分と通知に関する事実（申請ごと）。申請者と
 処分があつた日は第十一条の事実、権限を行使する行政機関は第四十八条の事実による。 -/
@@ -370,13 +386,13 @@ structure «第十五条の申請の事実» extends «第十五条の事実», 
   «遅滞なく通知した» : Ref «第十一条».«許可の申請» → Bool
   /-- 第三項: 通知にその理由を示したか。 -/
   «理由を示した» : Ref «第十一条».«許可の申請» → Bool
-attribute [provision "15/3", term "許可又は不許可の処分" paraphrase "不許可の処分" actor "経済産業大臣" en "disposition on the application"] «割賦販売法».«第十五条».«第十五条の申請の事実».«処分の別»
-attribute [provision "15/3", term "不許可の旨を通知した日" paraphrase "その旨を申請者に通知しなければならない" actor "経済産業大臣" en "date of notifying the applicant of the refusal"] «割賦販売法».«第十五条».«第十五条の申請の事実».«不許可の旨を通知した日»
-attribute [provision "15/3", term "遅滞なく通知した" paraphrase "遅滞なく" actor "経済産業大臣" en "has given the notice without delay"] «割賦販売法».«第十五条».«第十五条の申請の事実».«遅滞なく通知した»
-attribute [provision "15/3", term "理由を示した" paraphrase "その理由を示して" actor "経済産業大臣" en "has stated the reasons in the notice"] «割賦販売法».«第十五条».«第十五条の申請の事実».«理由を示した»
+attribute [provision "15/3", term "処分をした" actor "経済産業大臣" en "disposition made"] «割賦販売法».«第十五条».«第十五条の申請の事実».«処分の別»
+attribute [provision "15/3", term "その旨を申請者に通知し" actor "経済産業大臣" en "date of notifying the applicant thereof"] «割賦販売法».«第十五条».«第十五条の申請の事実».«不許可の旨を通知した日»
+attribute [provision "15/3", term "遅滞なく" actor "経済産業大臣" en "without delay" status "open"] «割賦販売法».«第十五条».«第十五条の申請の事実».«遅滞なく通知した»
+attribute [provision "15/3", term "その理由を示し" actor "経済産業大臣" en "has stated the reasons"] «割賦販売法».«第十五条».«第十五条の申請の事実».«理由を示した»
 
 /-- 申請者がその申請をした（第十一条の許可の申請）。 -/
-@[provision "15/3"]
+@[provision "15/1", term "第十一条の許可の申請をした者" en "person who has applied for the permission under Article 11"]
 def «申請をした» (w : «第十五条の申請の事実») («申請者» : Ref «民法».«人»)
     («許可の申請» : Ref «第十一条».«許可の申請») : Prop :=
   «許可の申請» ∈ w.«提出した許可の申請» «申請者»
@@ -387,7 +403,7 @@ instance (w : «第十五条の申請の事実») (p : Ref «民法».«人») (
 
 /-- 第一項: 経済産業大臣は、第十一条の許可の申請をした者が次の各号のいずれかに該当すると認めるときは、
 同条の許可をしてはならない。許可をした日に各号のいずれかに該当する申請者に許可をした（第一項に違反する）。 -/
-@[provision "15/1", term "前払式割賦販売業の許可の基準" paraphrase "同条の許可をしてはならない" en "criteria for permission for prepaid installment sale business"]
+@[provision "15/1", term "経済産業大臣は、第十一条の許可の申請をした者が次の各号のいずれかに該当すると認めるときは、同条の許可をしてはならない" en "the Minister of Economy, Trade and Industry shall not grant the permission under Article 11 when finding that the applicant falls under any of the following items"]
 def «第一項の禁止に違反する» («資本金又は出資の額について政令で定める金額» : Nat) (w : «第十五条の申請の事実»)
     («申請者» : Ref «民法».«人») («許可の申請» : Ref «第十一条».«許可の申請») : Prop :=
   «申請をした» w «申請者» «許可の申請» ∧
@@ -403,7 +419,7 @@ instance (a : Nat) (w : «第十五条の申請の事実») (p : Ref «民法».
 /-- 第三項: 経済産業大臣は、第十一条の許可の申請があつた場合において、不許可の処分をしたときは、
 遅滞なく、その理由を示して、その旨を申請者に通知しなければならない。第十一条の許可の権限を行使する行政機関
 （第四十八条）が申請者に対して負う。 -/
-@[provision "15/3", term "不許可の通知" paraphrase "その旨を申請者に通知しなければならない" en "notice of refusal of permission"]
+@[provision "15/3", term "経済産業大臣は、第十一条の許可の申請があつた場合において、不許可の処分をしたときは、遅滞なく、その理由を示して、その旨を申請者に通知しなければならない" en "when the Minister of Economy, Trade and Industry has refused an application for the permission under Article 11, the Minister shall notify the applicant thereof without delay, stating the reasons"]
 def «第三項の義務» (w : «第十五条の申請の事実») («申請者» : Ref «民法».«人»)
     («許可の申請» : Ref «第十一条».«許可の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -415,7 +431,7 @@ def «第三項の義務» (w : «第十五条の申請の事実») («申請者
   else none
 
 /-- 第三項の義務が生じたときは、遅滞なく、理由を示して通知した。 -/
-@[provision "15/3"]
+@[provision "15/3", term "遅滞なく、その理由を示して、その旨を申請者に通知し" en "notified the applicant without delay, stating the reasons"]
 def «第三項の義務を履行した» (w : «第十五条の申請の事実») («申請者» : Ref «民法».«人»)
     («許可の申請» : Ref «第十一条».«許可の申請») : Prop :=
   ∀ d ∈ («第三項の義務» w «申請者» «許可の申請»).toList,

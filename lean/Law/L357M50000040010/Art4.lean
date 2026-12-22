@@ -23,7 +23,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 第四条 -/
 
 /-- 第四条: 法第四条第三項に規定する内閣府令で定める率は、百分の五十とする（百分率）。 -/
-@[provision "4/1", term "法第四条第三項に規定する内閣府令で定める率" en "ratio applied to total shareholders' voting rights under Article 4(3) of the Act", defines «銀行法».«申請者の総株主の議決権に乗じる率»]
+@[provision "4/1", term "法第四条第三項に規定する内閣府令で定める率は、百分の五十とする" en "the ratio prescribed by Cabinet Office Ordinance under Article 4(3) of the Act is fifty percent", defines «銀行法».«申請者の総株主の議決権に乗じる率»]
 def «第四条_総株主の議決権に乗じる率» : Nat := 50
 
 end «銀行法施行規則»

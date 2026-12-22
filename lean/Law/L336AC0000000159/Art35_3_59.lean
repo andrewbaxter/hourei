@@ -48,7 +48,6 @@ import Law.L336AC0000000159.Art35_3_56
   でない（業者の特定信用情報提供契約が終了し、若しくは機関が指定を取り消され、又は役員若しくは職員がその地位を
   退いた）とき。
 -/
--- lint: allow party 35_3_59/1 「当該利用者又は購入者若しくは役務の提供を受ける者」は依頼に係る特定信用情報の本人であり、その者が利用者又は購入者等であることは第三十条の二第三項の特定信用情報の定義（«特定信用情報»・«基礎特定信用情報»。«目的外の提供の依頼» が呼ぶ）が含む。«利用者又は購入者等» は第三十八条の取引・第三十九条の調査についての定義であり、本項の依頼はそれらに係らない。
 
 open Horei
 
@@ -61,12 +60,12 @@ namespace «第三十五条の三の五十九»
 /-! ## 事実 -/
 
 /-- 加入業者又はその役員若しくは職員がした、特定信用情報に係る一の行為。 -/
-@[provision "35_3_59/1", entity]
+@[provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "the acts of member intermediaries or their officers or employees: requesting provision of, using or providing to a third party specified credit information", entity]
 structure «第三十五条の三の五十九の行為» where
   deriving Repr, DecidableEq
 
 /-- 特定信用情報に係る一の行為の内容。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "what the act is: a request, a use or a provision to a third party"]
 inductive «第三十五条の三の五十九_行為の内容» where
   /-- 加入指定信用情報機関への情報の提供の依頼（依頼した情報、依頼の目的）。 -/
   | «提供の依頼» («依頼した情報» : Ref «信用情報») («目的» : «信用情報を使用する目的»)
@@ -95,17 +94,22 @@ structure «第三十五条の三の五十九の事実» extends «第三十五�
   /-- その行為の内容。 -/
   «第三十五条の三の五十九_行為の内容» :
     Ref «第三十五条の三の五十九の行為» → «第三十五条の三の五十九_行為の内容»
-attribute [provision "35_3_59/1", term "行為をした者" paraphrase "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員" en "person who committed the act"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした者»
-attribute [provision "35_3_59/1", term "行為に係る加入業者" paraphrase "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者" en "member intermediary concerned by the act"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る業者»
-attribute [provision "35_3_59/1", term "行為に係る加入指定信用情報機関" paraphrase "加入指定信用情報機関" en "member designated credit information agency concerned by the act"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る指定信用情報機関»
-attribute [provision "35_3_59/1", term "行為をした日" paraphrase "第三者に提供してはならない" en "date of the act"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした日»
-attribute [provision "35_3_59/1", term "行為の種類" paraphrase "目的に使用し、若しくは第三者に提供" en "type of act (request, use or provision to a third party)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為の内容»
+
+attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員" en "the member intermediaries or their officers or employees (who committed the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした者»
+attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者" en "the member comprehensive or individual credit purchase intermediary (concerned by the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る業者»
+attribute [provision "35_3_59/1", term "加入指定信用情報機関" en "the member designated credit information agency (concerned by the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る指定信用情報機関»
+attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "when the member intermediary or its officer or employee made the request, use or provision"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした日»
+attribute [provision "35_3_59/1", term "支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "what the act is: a request, a use or a provision to a third party"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為の内容»
+attribute [provision "35_3_59/1", term "特定信用情報の提供の依頼" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«提供の依頼»
+attribute [provision "35_3_59/1", term "当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼" en "request for provision of basic specified credit information on that user, purchaser or service recipient held by another designated credit information agency"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«他の機関が保有する情報の提供の依頼»
+attribute [provision "35_3_59/1", term "使用し" en "use"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«使用»
+attribute [provision "35_3_59/1", term "第三者に提供し" en "provide to a third party"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«第三者への提供»
 
 /-! ## 第一項 -/
 
 /-- 第一項: その日に、その者がその法人の役員である（役員の地位に就いているか、その地位を退いた日がその日より後で
 ある。）。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "役員" en "officer (on that day)"]
 def «その日に役員である» («日» : Date) (w : «第三十五条の三の五十九の事実») («法人» «者» : Ref «民法».«人») : Prop :=
   «役員» w.«to第三十二条の役員の事実» «法人» «者» ∨
   ∃ k ∈ [«民法».«法人における地位».«業務を執行する社員», «民法».«法人における地位».«取締役»,
@@ -117,7 +121,7 @@ instance («日» : Date) (w : «第三十五条の三の五十九の事実») (
   unfold «その日に役員である»; infer_instance
 
 /-- 第一項: その日に、その者がその法人の職員である（職員であるか、職員の職を退いた日がその日より後である。）。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "職員" en "employee (on that day)"]
 def «その日に職員である» («日» : Date) (w : «第三十五条の三の五十九の事実») («法人» «者» : Ref «民法».«人») : Prop :=
   w.«法人の職員である» «法人» «者» = true ∨ ∃ e ∈ (w.«職員の職を退いた日» «法人» «者»).toList, «日» < e
 
@@ -127,7 +131,7 @@ instance («日» : Date) (w : «第三十五条の三の五十九の事実») (
 
 /-- 第一項: 基準日に、行為をした者が、加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者（その行為に
 係る指定信用情報機関の加入業者）又はこれらの役員若しくは職員である。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員" en "a member comprehensive or individual credit purchase intermediary or an officer or employee thereof"]
 def «加入業者又はその役員若しくは職員である» («基準日» : Date) (w : «第三十五条の三の五十九の事実»)
     («行為» : Ref «第三十五条の三の五十九の行為») : Prop :=
   («加入包括信用購入あつせん業者» «基準日» w.«to第三十五条の三の四十三の事実»
@@ -146,7 +150,7 @@ instance («基準日» : Date) (w : «第三十五条の三の五十九の事�
 
 /-- 第一項: 加入指定信用情報機関から提供を受けた特定信用情報（提供を受けた日 `r` に機関がその業者の加入指定信用情報
 機関であり、行為の日以前に提供を受けた特定信用情報）。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "加入指定信用情報機関から提供を受けた特定信用情報" en "specified credit information provided by the member designated credit information agency"]
 def «加入指定信用情報機関から提供を受けた特定信用情報» (w : «第三十五条の三の五十九の事実»)
     («行為» : Ref «第三十五条の三の五十九の行為») (r : Date) (i : Ref «信用情報») : Prop :=
   «加入指定信用情報機関» r w.«to第三十五条の三の四十三の事実»
@@ -159,7 +163,7 @@ instance (w : «第三十五条の三の五十九の事実») (a : Ref «第三�
 
 /-- 第一項: 支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者
 若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をする。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし" en "requesting the member designated credit information agency to provide specified credit information for a purpose other than the ability-to-pay investigation (including requests for basic specified credit information held by another agency)"]
 def «目的外の提供の依頼» (w : «第三十五条の三の五十九の事実») («行為» : Ref «第三十五条の三の五十九の行為») : Prop :=
   «加入指定信用情報機関» (w.«第三十五条の三の五十九_行為をした日» «行為») w.«to第三十五条の三の四十三の事実»
     (w.«第三十五条の三の五十九_行為に係る指定信用情報機関» «行為») (w.«第三十五条の三の五十九_行為に係る業者» «行為») ∧
@@ -178,7 +182,7 @@ instance (w : «第三十五条の三の五十九の事実») (a : Ref «第三�
 
 /-- 第一項: 加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に
 提供する。 -/
-@[provision "35_3_59/1"]
+@[provision "35_3_59/1", term "加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "using specified credit information provided by the member agency for a purpose other than the ability-to-pay investigation, or providing it to a third party"]
 def «目的外の使用又は第三者への提供» (w : «第三十五条の三の五十九の事実») («行為» : Ref «第三十五条の三の五十九の行為») :
     Prop :=
   match w.«第三十五条の三の五十九_行為の内容» «行為» with
@@ -194,7 +198,7 @@ instance (w : «第三十五条の三の五十九の事実») (a : Ref «第三�
 能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（…）をし、又は加入指定信用情報機関から
 提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供してはならない。その行為がこれに
 違反する。 -/
-@[provision "35_3_59/1", term "特定信用情報の目的外使用等の禁止" paraphrase "支払能力調査以外の目的に使用し、若しくは第三者に提供してはならない" en "prohibition of use of specified credit information for other purposes"]
+@[provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供してはならない" en "member intermediaries or their officers or employees shall not request provision of specified credit information for a purpose other than the ability-to-pay investigation, nor use it for such other purpose or provide it to a third party"]
 def «第一項に違反する» (w : «第三十五条の三の五十九の事実») («行為» : Ref «第三十五条の三の五十九の行為») : Prop :=
   «加入業者又はその役員若しくは職員である» (w.«第三十五条の三の五十九_行為をした日» «行為») w «行為» ∧
   («目的外の提供の依頼» w «行為» ∨ «目的外の使用又は第三者への提供» w «行為»)
@@ -206,7 +210,7 @@ instance (w : «第三十五条の三の五十九の事実») (a : Ref «第三�
 /-! ## 第二項 -/
 
 /-- 第二項: これらの者に該当しなくなつた後（提供を受けた日 `r` に第一項の者であり、行為の日に第一項の者でない。）。 -/
-@[provision "35_3_59/2"]
+@[provision "35_3_59/2", term "これらの者に該当しなくなつた後" en "after ceasing to be such persons"]
 def «これらの者に該当しなくなつた後» (w : «第三十五条の三の五十九の事実») («行為» : Ref «第三十五条の三の五十九の行為»)
     (r : Date) : Prop :=
   «加入業者又はその役員若しくは職員である» r w «行為» ∧
@@ -219,7 +223,7 @@ instance (w : «第三十五条の三の五十九の事実») (a : Ref «第三�
 /-- 第二項: 加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、加入
 指定信用情報機関から提供を受けた特定信用情報について、これらの者に該当しなくなつた後において、当該特定信用情報を
 使用し、又は第三者に提供してはならない。使用の目的を問わない。その行為がこれに違反する。 -/
-@[provision "35_3_59/2", term "加入業者でなくなつた後の特定信用情報の使用等の禁止" paraphrase "これらの者に該当しなくなつた後において、当該特定信用情報を使用し、又は第三者に提供してはならない" en "prohibition of use of specified credit information after ceasing to be a member"]
+@[provision "35_3_59/2", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、加入指定信用情報機関から提供を受けた特定信用情報について、これらの者に該当しなくなつた後において、当該特定信用情報を使用し、又は第三者に提供してはならない" en "member intermediaries or their officers or employees shall not, after ceasing to be such, use specified credit information provided by the member agency or provide it to a third party"]
 def «第二項に違反する» (w : «第三十五条の三の五十九の事実») («行為» : Ref «第三十五条の三の五十九の行為») : Prop :=
   match w.«第三十五条の三の五十九_行為の内容» «行為» with
   | .«使用» r i _ =>

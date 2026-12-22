@@ -23,7 +23,7 @@ import Law.L357M50000040010.Art34_36
   `«第三十四条の三十七の審査の事実»` と申請者（第二号と柱書は申請書も）を受け取る。状況は第三十四条の三十六の
   `«第三十四条の三十六の事実»`（第三十四条の三十四の添付書類の事実、法第五十二条の三十七の許可申請の事実を含む。）、
   法第五十二条の三十八の `«第五十二条の三十八の事実»`、第五条の `«金融庁長官等の事実»`、刑法の `«刑の事実»`、
-  破産法の `«破産の事実»`、法第十六条の二の `«子会社の範囲に関する事実»`（保険会社）を拡張する。申請者が個人か
+  破産法の `«破産の事実»`、法第十六条の二の `«第十六条の二の事実»`（保険会社）を拡張する。申請者が個人か
   法人かはその人の `«人としての事実»` による（第三十四条の三十四の定義）。
 * 審査をする者は、法第五十二条の三十八第一項の審査の権限（`«第五十二条の三十八第一項の審査の権限»`）を法第五十九条に
   より行う行政機関であり、それが第五条の `«金融庁長官等»` であるときに本条の配慮の義務が生じる（参照符号化は
@@ -31,8 +31,11 @@ import Law.L357M50000040010.Art34_36
   （`«第五十二条の三十八第一項の基準に適合するかどうかを審査した»`）による。参照符号化が法第五十二条の三十八の審査の
   記録を組み立てるために持つていた同条第二項の「公益上必要があると認める」「必要の限度」の欄は、同条の事実と
   なつたので本条には置かない。配慮の義務は期限の定めがないので `.continuing` とし、特定の者に対して負わない。
-* 審査の日（五年の期間の基準日）は規則の引数（`«審査の日»`）であり、その語は一入力の定義
+* 審査の日（五年の期間の基準日）は規則の引数（`«審査の日»`）であり、その語（「審査をする」）は一入力の定義
   `«第三十四条の三十七_審査の日»` に付す。
+* 第四号ニの処分は（１）から（１０）までのいずれかに当たるか（Bool。「次のいずれか」）と、当たるときに限つて問う種類であり、
+  （９）の登録の更新の拒否と取消しは別の種類とした。第四号トの命令の種類は（１）から（１１）までのいずれかであるので、
+  受けた解任等の命令はすべてトに掲げる者に当たる。
 * 「必要な」「十分な」「適切な」「認められる」等の判断（第二号後段、第三号、第六号、第七号の括弧書等）は申請者その他の
   人の事実とし、`status "open"` の定義で読む。
 * 申請者が行おうとする銀行代理業の行為は法第二条第十四項の実体 `«銀行代理行為»`（契約の内容、受け入れる金銭は同条の
@@ -65,8 +68,8 @@ import Law.L357M50000040010.Art34_36
   営業所の所在地）による（参照符号化は真偽値の入力だつた。）。
 -/
 
+-- lint: allow reference 34_37/1/3/1/2 イ（２）は区分に定める者（人の能力）を定め、行為が法第二条第十四項第二号に当たるかは同号の区分（第三号全体に共通の «第三十四条の三十七_貸付け等の特別銀行代理行為を行う»。«貸付け等の代理又は媒介» を呼ぶ。）で判断している。
 -- lint: allow reference 34_37/1/3/2/2 ロ（２）は区分に定める者（人の能力）を定め、行為が法第二条第十四項第二号に当たるかはイ（２）と同じ «第三十四条の三十七_特別銀行代理行為である貸付け等»（«貸付け等の代理又は媒介» を呼ぶ。）で判断している。
--- lint: allow party 34_37/1/7 「所属銀行」は利益相反の評価の対象と担保の差入先を述べるだけで、申請の時点では申請者は未だ銀行代理業者でなく法第二条の «所属銀行» では判断できない（第三十四条の三十六と同じ扱い）。
 
 open Horei «銀行法»
 
@@ -77,18 +80,18 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体・事実 -/
 
 /-- 第四号ニ・ホ・ヘ・第五号イ: 免許、許可、認可若しくは登録の取消し、登録の更新の拒否又は解散の命令一件。 -/
-@[provision "34_37/1/4/4", entity]
+@[provision "34_37/1/4/4", term "取消し" en "revocation (or refusal of renewal, or dissolution order)", entity]
 structure «第三十四条の三十七の取消し等の処分» where
   deriving Repr, DecidableEq
 
 /-- 第四号ト: 解任、改任又は改選の命令一件。 -/
-@[provision "34_37/1/4/7", entity]
+@[provision "34_37/1/4/7", term "その処分" en "the disposition (order of dismissal, replacement or re-election)", entity]
 structure «第三十四条の三十七の解任等の命令» where
   deriving Repr, DecidableEq
 
 /-- 第四号ニ（１）〜（１０）・ホ・ヘ: 国内の法令による免許、許可、認可又は登録の取消し、登録の更新の拒否及び
 解散の命令の種類。 -/
-@[provision "34_37/1/4/4"]
+@[provision "34_37/1/4/4", term "次のいずれか" en "which of the following (the kind of disposition)"]
 inductive «第三十四条の三十七_国内の取消し等の種類» where
   /-- ニ（１）: 法第二十七条若しくは第二十八条の規定による法第四条第一項の免許の取消し。 -/
   | «銀行の免許の取消し»
@@ -143,18 +146,41 @@ inductive «第三十四条の三十七_国内の取消し等の種類» where
   | «農林中央金庫代理業の許可の取消し»
   /-- ニ（８）: 農林中央金庫法第八十六条の規定による解散の命令。 -/
   | «農林中央金庫の解散の命令»
-  /-- ニ（９）・ホ: 貸金業法第六条第一項の規定による同法第三条第一項の登録の更新の拒否又は同法第二十四条の六の四
-  第一項若しくは第二十四条の六の五第一項の規定による同項の登録の取消し。 -/
-  | «貸金業の登録の更新の拒否又は取消し»
+  /-- ニ（９）・ホ: 貸金業法第六条第一項の規定による同法第三条第一項の登録の更新の拒否。 -/
+  | «貸金業の登録の更新の拒否»
+  /-- ニ（９）・ホ: 貸金業法第二十四条の六の四第一項又は第二十四条の六の五第一項の規定による同法第三条第一項の登録の
+  取消し。 -/
+  | «貸金業の登録の取消し»
   /-- ニ（１０）・ホ: 金融サービスの提供及び利用環境の整備等に関する法律第三十八条第一項（第三号及び第四号を除く。）
   の規定による同法第十二条の登録（預金等媒介業務又は貸金業貸付媒介業務の種別に係るものに限る。）の取消し。 -/
   | «金融サービス仲介業の登録の取消し»
-  /-- いずれにも当たらない処分。 -/
-  | «その他の処分»
   deriving Repr, DecidableEq
+attribute [provision "34_37/1/4/4/1", term "法第二十七条若しくは第二十八条の規定により法第四条第一項の免許を取り消され" en "revocation of the licence under Article 4(1) of the Act under Article 27 or 28"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«銀行の免許の取消し»
+attribute [provision "34_37/1/4/4/1", term "法第五十二条の十五第一項の規定により法第五十二条の九第一項若しくは第二項ただし書の認可を取り消され" en "revocation of the authorisation under Article 52-9(1) or (2) proviso under Article 52-15(1)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«銀行主要株主の認可の取消し»
+attribute [provision "34_37/1/4/4/1", term "法第五十二条の三十四第一項の規定により法第五十二条の十七第一項若しくは第三項ただし書の認可を取り消され" en "revocation of the authorisation under Article 52-17(1) or (3) proviso under Article 52-34(1)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«銀行持株会社の認可の取消し»
+attribute [provision "34_37/1/4/4/1", term "法第五十二条の五十六第一項の規定により法第五十二条の三十六第一項の許可を取り消された" en "revocation of the permission under Article 52-36(1) under Article 52-56(1)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«銀行代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/2", term "長期信用銀行法第十七条において準用する法第二十七条若しくは第二十八条の規定により長期信用銀行法第四条第一項の免許を取り消され" en "revocation of the long-term credit bank licence"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«長期信用銀行の免許の取消し»
+attribute [provision "34_37/1/4/4/2", term "同法第十七条において準用する法第五十二条の十五第一項の規定により長期信用銀行法第十六条の二の二第一項若しくは第二項ただし書の認可を取り消され" en "revocation of the long-term credit bank major shareholder authorisation"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«長期信用銀行主要株主の認可の取消し»
+attribute [provision "34_37/1/4/4/2", term "同法第十七条において準用する法第五十二条の三十四第一項の規定により長期信用銀行法第十六条の二の四第一項若しくは第三項ただし書の認可を取り消され" en "revocation of the long-term credit bank holding company authorisation"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«長期信用銀行持株会社の認可の取消し»
+attribute [provision "34_37/1/4/4/2", term "同法第十七条において準用する法第五十二条の五十六第一項の規定により長期信用銀行法第十六条の五第一項の許可を取り消された" en "revocation of the long-term credit bank agency permission"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«長期信用銀行代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/3", term "信用金庫法第八十九条第一項において準用する法第二十七条若しくは第二十八条の規定により信用金庫法第四条の免許を取り消され" en "revocation of the shinkin bank licence"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«信用金庫の免許の取消し»
+attribute [provision "34_37/1/4/4/3", term "同法第八十九条第五項において準用する法第五十二条の五十六第一項の規定により信用金庫法第八十五条の二第一項の許可を取り消された" en "revocation of the shinkin bank agency permission"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«信用金庫代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/4", term "労働金庫法第九十五条の規定により同法第六条の免許を取り消され" en "revocation of the labour bank licence"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«労働金庫の免許の取消し»
+attribute [provision "34_37/1/4/4/4", term "同法第九十四条第三項において準用する法第五十二条の五十六第一項の規定により労働金庫法第八十九条の三第一項の許可を取り消された" en "revocation of the labour bank agency permission"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«労働金庫代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/5", term "中小企業等協同組合法第百六条第二項若しくは協同組合による金融事業に関する法律第六条第一項において準用する法第二十七条若しくは第二十八条の規定により解散を命ぜられ" en "order of dissolution of a credit cooperative"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«信用協同組合等の解散の命令»
+attribute [provision "34_37/1/4/4/5", term "協同組合による金融事業に関する法律第六条の四の二第一項において準用する法第五十二条の五十六第一項の規定により協同組合による金融事業に関する法律第六条の三第一項の許可を取り消された" en "revocation of the credit cooperative agency permission"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«信用協同組合代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/6", term "農業協同組合法第九十二条の四第一項において準用する法第五十二条の五十六第一項の規定により農業協同組合法第九十二条の二第一項の許可を取り消され" en "revocation of the specified credit business agency permission (agricultural cooperatives)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«特定信用事業代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/6", term "同法第九十五条の二の規定により農業協同組合若しくは農業協同組合連合会が解散を命ぜられた" en "order of dissolution of an agricultural cooperative or federation"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«農業協同組合等の解散の命令»
+attribute [provision "34_37/1/4/4/7", term "水産業協同組合法第百八条第一項において準用する法第五十二条の五十六第一項の規定により水産業協同組合法第百六条第一項の許可を取り消され" en "revocation of the specified credit business agency permission (fishery cooperatives)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«水産業協同組合の特定信用事業代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/7", term "同法第百二十四条の二の規定により漁業協同組合、漁業協同組合連合会、水産加工業協同組合若しくは水産加工業協同組合連合会が解散を命ぜられた" en "order of dissolution of a fishery or fishery processing cooperative or federation"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«漁業協同組合等の解散の命令»
+attribute [provision "34_37/1/4/4/8", term "農林中央金庫法第九十五条の四第一項において準用する法第五十二条の五十六第一項の規定により農林中央金庫法第九十五条の二第一項の許可を取り消され" en "revocation of the Norinchukin Bank agency permission"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«農林中央金庫代理業の許可の取消し»
+attribute [provision "34_37/1/4/4/8", term "同法第八十六条の規定により解散を命ぜられた" en "order of dissolution of the Norinchukin Bank"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«農林中央金庫の解散の命令»
+attribute [provision "34_37/1/4/4/9", term "貸金業法第六条第一項の規定により同法第三条第一項の登録の更新を拒否され" en "refusal to renew the money lending registration"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«貸金業の登録の更新の拒否»
+attribute [provision "34_37/1/4/4/9", term "同法第二十四条の六の四第一項若しくは第二十四条の六の五第一項の規定により同法第三条第一項の登録を取り消された" en "revocation of the money lending registration"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«貸金業の登録の取消し»
+attribute [provision "34_37/1/4/4/10", term "金融サービスの提供及び利用環境の整備等に関する法律第三十八条第一項（第三号及び第四号を除く。）の規定により同法第十二条の登録（預金等媒介業務又は貸金業貸付媒介業務（同法第十一条第五項に規定する貸金業貸付媒介業務をいう。ヘにおいて同じ。）の種別に係るものに限る。ホにおいて同じ。）を取り消された" en "revocation of the financial services intermediary registration (deposit or money lending intermediary type)"] «銀行法施行規則».«第三十四条の三十七_国内の取消し等の種類».«金融サービス仲介業の登録の取消し»
 
 /-- 第四号ト（１）〜（１１）: 解任、改任又は改選の命令の種類。 -/
-@[provision "34_37/1/4/7"]
+@[provision "34_37/1/4/7", term "次に掲げる者" en "the persons listed (the kind of order)"]
 inductive «第三十四条の三十七_解任等の命令の種類» where
   /-- ト（１）: 法第二十七条若しくは第五十二条の三十四第一項の規定により解任を命ぜられた取締役、執行役、会計参与、
   監査役、会計監査人若しくは日本における代表者又は法第五十二条の五十六第二項の規定により解任を命ぜられた役員。 -/
@@ -189,12 +215,23 @@ inductive «第三十四条の三十七_解任等の命令の種類» where
   解任。 -/
   | «外国の法令による解任»
   deriving Repr, DecidableEq
+attribute [provision "34_37/1/4/7/1", term "法第二十七条若しくは法第五十二条の三十四第一項の規定により解任を命ぜられた取締役、執行役、会計参与、監査役、会計監査人若しくは日本における代表者又は法第五十二条の五十六第二項の規定により解任を命ぜられた役員" en "dismissal under the Banking Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«銀行法による解任»
+attribute [provision "34_37/1/4/7/2", term "長期信用銀行法第十七条において準用する法第二十七条若しくは法第五十二条の三十四第一項の規定により解任を命ぜられた取締役、執行役、会計参与、監査役若しくは会計監査人又は長期信用銀行法第十七条において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員" en "dismissal under the Long-Term Credit Bank Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«長期信用銀行法による解任»
+attribute [provision "34_37/1/4/7/3", term "信用金庫法第八十九条第一項において準用する法第二十七条の規定により解任を命ぜられた理事、監事若しくは会計監査人又は信用金庫法第八十九条第五項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員" en "dismissal under the Shinkin Bank Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«信用金庫法による解任»
+attribute [provision "34_37/1/4/7/4", term "労働金庫法第九十五条第一項の規定により改任を命ぜられた理事、監事若しくは会計監査人又は労働金庫法第九十四条第三項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員" en "replacement or dismissal under the Labour Bank Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«労働金庫法による改任又は解任»
+attribute [provision "34_37/1/4/7/5", term "協同組合による金融事業に関する法律第六条第一項において準用する法第二十七条の規定により解任を命ぜられた理事、監事若しくは会計監査人又は協同組合による金融事業に関する法律第六条の四の二第一項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員" en "dismissal under the Act on Financial Business by Cooperatives"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«協同組合金融事業法による解任»
+attribute [provision "34_37/1/4/7/6", term "農業協同組合法第九十二条の四第一項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員又は農業協同組合法第九十五条第二項の規定により改選を命ぜられた役員" en "dismissal or re-election under the Agricultural Cooperatives Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«農業協同組合法による解任又は改選»
+attribute [provision "34_37/1/4/7/7", term "水産業協同組合法第百八条第一項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員又は水産業協同組合法第百二十四条第二項の規定により改選を命ぜられた役員" en "dismissal or re-election under the Fishery Cooperatives Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«水産業協同組合法による解任又は改選»
+attribute [provision "34_37/1/4/7/8", term "農林中央金庫法第九十五条の四第一項において準用する法第五十二条の五十六第二項の規定により解任を命ぜられた役員又は農林中央金庫法第八十六条の規定により解任を命ぜられた理事、経営管理委員、監事若しくは会計監査人" en "dismissal under the Norinchukin Bank Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«農林中央金庫法による解任»
+attribute [provision "34_37/1/4/7/9", term "貸金業法第二十四条の六の四第二項の規定により解任を命ぜられた役員" en "dismissal under the Money Lending Business Act"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«貸金業法による解任»
+attribute [provision "34_37/1/4/7/10", term "金融サービスの提供及び利用環境の整備等に関する法律第三十八条第三項（第二号を除く。）の規定により解任を命ぜられた役員" en "dismissal under the Act on Provision of Financial Services"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«金融サービス提供法による解任»
+attribute [provision "34_37/1/4/7/11", term "法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法又は金融サービスの提供及び利用環境の整備等に関する法律に相当する外国の法令の規定により解任を命ぜられた取締役、執行役、会計参与、監査役、会計監査人又はこれらに準ずる者" en "dismissal under equivalent foreign laws"] «銀行法施行規則».«第三十四条の三十七_解任等の命令の種類».«外国の法令による解任»
 
 /-- 金融庁長官等による銀行代理業の許可の申請の審査に関する事実（申請者、その役員・責任者、営業所、行おうとする行為、
 取消し等の処分、解任等の命令、刑ごと）。 -/
-@[provision "34_37/1", situation, term "法第五十二条の三十八第一項の規定による審査" en "examination of bank agency permission"]
+@[provision "34_37/1", situation]
 structure «第三十四条の三十七の審査の事実» extends «第三十四条の三十六の事実», «第五十二条の三十八の事実»,
-    «金融庁長官等の事実», «刑法».«刑の事実», «破産法».«破産の事実», «子会社の範囲に関する事実» where
+    «金融庁長官等の事実», «刑法».«刑の事実», «破産法».«破産の事実», «第十六条の二の事実» where
   /-- 柱書: 金融庁長官等がその申請者について各号に掲げる事項に配慮したか（判断を要する事項）。 -/
   «第三十四条の三十七_各号に掲げる事項に配慮した» : Ref «民法».«人» → Bool
   /-- 第二号: その申請者が銀行代理業開始後三事業年度を通じて前条第一項又は第二項に該当すると見込まれるか。 -/
@@ -266,7 +303,11 @@ structure «第三十四条の三十七の審査の事実» extends «第三十�
     Ref «民法».«人» → Bool
   /-- 第四号ニ・ホ・ヘ・第五号イ: その者が受けた取消し等の処分（すべてを挙げる。）。 -/
   «第三十四条の三十七_受けた取消し等の処分» : Ref «民法».«人» → List (Ref «第三十四条の三十七の取消し等の処分»)
-  /-- その処分の種類（外国の法令によるものは、それと同種類の国内の処分の種類）。 -/
+  /-- その処分が第四号ニ（１）から（１０）までに掲げる処分（外国の法令によるものは、それと同種類のもの）のいずれかで
+  あるか。 -/
+  «第三十四条の三十七_次のいずれかに該当する処分である» : Ref «第三十四条の三十七の取消し等の処分» → Bool
+  /-- その処分が第四号ニ（１）から（１０）までのいずれの処分であるか（外国の法令によるものは、それと同種類の国内の処分。
+  いずれかである場合に限つて問う。）。 -/
   «第三十四条の三十七_処分の種類» : Ref «第三十四条の三十七の取消し等の処分» → «第三十四条の三十七_国内の取消し等の種類»
   /-- その処分が、法等に相当する外国の法令の規定により当該外国において受けている同種類の免許等の取消し又は更新の
   拒否であるか（ニ（１１）・ヘ）。 -/
@@ -309,54 +350,68 @@ structure «第三十四条の三十七の審査の事実» extends «第三十�
   対し、兼業業務における信用の供与の残高その他の重要な事項を告げることとしているか。 -/
   «第三十四条の三十七_同意を得て所属銀行に重要な事項を告げることとしている» : Ref «民法».«人» → Bool
 attribute [provision "34_37/1", term "次に掲げる事項に配慮する" actor "金融庁長官等" en "gives consideration to the listed matters"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_各号に掲げる事項に配慮した»
+attribute [provision "34_37/1/2", term "銀行代理業開始後三事業年度を通じて同条第一項又は第二項に該当すると見込まれる" en "is expected to meet paragraph 1 or 2 of the preceding Article throughout three business years after commencing bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_三事業年度を通じて前条第一項又は第二項に該当すると見込まれる»
+attribute [provision "34_37/1/3", term "十分な業務遂行能力を備えていると認められる" en "is recognised as having sufficient capability to conduct the business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_十分な業務遂行能力を備えている»
+attribute [provision "34_37/1/7", term "銀行代理業として行う" en "acts performed as bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_行おうとする行為»
 attribute [provision "34_37/1/3/1", term "当座預金の受入れを内容とする" en "concerns acceptance of current deposits"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金の受入れを内容とする»
-attribute [provision "34_37/1/6/3", term "事業の用に供するための資金に係るものである" paraphrase "事業の用に供するための資金" en "relates to funds for business use"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_事業の用に供するための資金に係る»
+attribute [provision "34_37/1/6/3", term "事業の用に供するための資金" en "funds for business use"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_事業の用に供するための資金に係る»
 attribute [provision "34_37/1/7/1", term "所属銀行が受け入れたその顧客の預金等又は国債を担保として行う契約に係るものである" en "relates to a contract secured by the customer's deposits, etc. or government bonds accepted by the principal bank"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_顧客の預金等又は国債を担保とする»
-attribute [provision "34_37/1/3/1", term "定型的な貸付契約である" paraphrase "定型的な貸付契約" en "is a standardised loan contract"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_定型的な貸付契約である»
-attribute [provision "34_37/1/6/3", term "規格化された貸付商品である" paraphrase "規格化された貸付商品" en "is a standardised loan product"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_規格化された貸付商品である»
-attribute [provision "34_37/1/6/3", term "貸付けの金額の上限" paraphrase "貸付けの金額が一千万円を上限とする" en "upper limit of the loan amount"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_貸付けの金額の上限»
+attribute [provision "34_37/1/3/1", term "定型的な貸付契約" en "standardised loan contract"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_定型的な貸付契約である»
+attribute [provision "34_37/1/6/3", term "規格化された貸付商品（資金需要者に関する財務情報の機械的処理のみにより、貸付けの可否及び貸付条件が設定されることがあらかじめ決められている貸付商品をいう。次号ロ（２）において同じ。）" en "standardised loan product (a loan product for which it is predetermined that loan approval and terms are set solely by mechanical processing of the borrower's financial information)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_規格化された貸付商品である»
+attribute [provision "34_37/1/6/3", term "貸付けの金額" en "loan amount (the product's maximum)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_貸付けの金額の上限»
 attribute [provision "34_37/1/7/2/2", term "その契約の締結に係る審査に関与する" en "participates in the screening for the conclusion of the contract"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_契約の締結に係る審査に関与する»
 attribute [provision "34_37/1/7/2/1", term "貸付資金で購入する物品又は物件を担保として行う貸付契約に係るものである" en "relates to a loan contract secured by goods or property purchased with the loan funds"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_貸付資金で購入する物品又は物件を担保とする»
-attribute [provision "34_37/1/3/1/1", term "当座預金業務に従事したことがある" paraphrase "当座預金業務若しくは資金の貸付け業務に従事したことのある者" en "has engaged in current deposit business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金業務に従事したことがある»
-attribute [provision "34_37/1/3/1/2", term "資金の貸付け業務に従事したことがある" paraphrase "資金の貸付け業務に従事したことのある者" en "has engaged in lending business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務に従事したことがある»
-attribute [provision "34_37/1/3/1/1", term "同等以上の能力を有すると認められる" context "当座預金業務" en "is recognised as having ability equivalent to or greater than a person who has engaged in current deposit or lending business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金業務等の従事者と同等以上の能力を有する»
+attribute [provision "34_37/1/3/1", term "銀行代理業の業務に関する十分な知識を有する" en "has sufficient knowledge of the bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_銀行代理業の業務に関する十分な知識を有する»
+attribute [provision "34_37/1/3/1/1", term "当座預金業務" "に従事したことのある" en "has engaged in current deposit business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金業務に従事したことがある»
+attribute [provision "34_37/1/3/1/2", term "資金の貸付け業務に従事したことのある" en "has engaged in lending business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務に従事したことがある»
+attribute [provision "34_37/1/3/1/1", term "これと同等以上の能力を有すると認められる" en "is recognised as having ability equivalent to or greater than such a person"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金業務等の従事者と同等以上の能力を有する»
 attribute [provision "34_37/1/3/1/1", term "当座預金業務を的確に遂行することができると認められる" en "is recognised as able to properly conduct current deposit business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当座預金業務を的確に遂行することができる»
-attribute [provision "34_37/1/3/1/2", term "同等以上の能力を有すると認められる" context "資金の貸付け業務" en "is recognised as having ability equivalent to or greater than a person who has engaged in lending business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務の従事者と同等以上の能力を有する»
-attribute [provision "34_37/1/3/1/2", term "資金の貸付け業務を的確に遂行することができると認められる" paraphrase "当該業務を的確に遂行することができると認められる者" en "is recognised as able to properly conduct lending business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務を的確に遂行することができる»
+attribute [provision "34_37/1/3/1/2", term "これと同等以上の能力を有すると認められる" en "is recognised as having ability equivalent to or greater than such a person"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務の従事者と同等以上の能力を有する»
+attribute [provision "34_37/1/3/1/2", term "当該業務を的確に遂行することができると認められる" en "is recognised as able to properly conduct that business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_資金の貸付け業務を的確に遂行することができる»
 attribute [provision "34_37/1/3/2", term "銀行代理業の業務を営む" en "is used to conduct bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_当該営業所等で銀行代理業を営む»
-attribute [provision "34_37/1/3/2", term "当該部署を置いた従たる営業所等" en "secondary office where the department managing this office's bank agency business is placed"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_業務を管理する部署を置いた従たる営業所等»
-attribute [provision "34_37/1/3/2", term "法令等の遵守を確保する業務に係る責任者" paraphrase "当該銀行代理業の業務を営む営業所又は事務所" en "person responsible for ensuring legal compliance placed at the office"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_配置した責任者»
-attribute [provision "34_37/1/3/2", term "統括責任者" paraphrase "主たる営業所又は事務所に" en "chief compliance officer placed at the office"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_配置した統括責任者»
-attribute [provision "34_37/1/3/3", term "銀行代理業の業務の態様に応じ必要な事務処理の体制が整備されている" en "has the necessary administrative processing system in place according to the manner of its bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_必要な事務処理の体制が整備されている»
+attribute [provision "34_37/1/3/2", term "当該部署を置いた従たる営業所等" en "secondary office where the department managing the business is placed"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_業務を管理する部署を置いた従たる営業所等»
+attribute [provision "34_37/1/3/2", term "法令等の遵守を確保する業務に係る責任者" en "person responsible for ensuring legal compliance (placed at the office)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_配置した責任者»
+attribute [provision "34_37/1/3/2", term "当該責任者を指揮し法令等の遵守の確保を統括管理する業務に係る統括責任者" en "chief officer directing those persons and overseeing legal compliance (placed at the office)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_配置した統括責任者»
+attribute [provision "34_37/1/3/3", term "オンライン処理その他の適切な方法により処理する等銀行代理業の業務の態様に応じ必要な事務処理の体制が整備されている" en "has the necessary administrative system in place, such as online processing, according to the manner of its bank agency business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_必要な事務処理の体制が整備されている»
+attribute [provision "34_37/1/3/4", term "銀行代理業に関する社内規則等を定め、これに基づく業務の運営の検証がされる等、法令等を遵守した運営が確保されると認められる" en "is recognised as ensuring operation in compliance with laws, such as by setting internal rules and verifying operations under them"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_法令等を遵守した運営が確保される»
 attribute [provision "34_37/1/3/5", term "人的構成、資本構成又は組織等により、銀行代理業を的確、公正かつ効率的に遂行することについて支障が生じるおそれがある" en "has a risk of impediment to conducting bank agency business properly, fairly and efficiently due to its personnel, capital or organisational structure"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_人的構成等により支障が生じるおそれがある»
 attribute [provision "34_37/1/4/1", term "精神の機能の障害により銀行代理業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことができない" en "is unable, due to a mental impairment, to properly perform the cognition, judgment and communication necessary to conduct bank agency business appropriately"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_銀行代理業を適正に行うに当たつて必要な認知判断及び意思疎通を適切に行うことができない»
 attribute [provision "34_37/1/5/3", term "精神の機能の障害のため銀行代理業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない" en "is unable, due to a mental impairment, to properly perform the cognition, judgment and communication necessary to execute duties relating to bank agency business appropriately"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_職務を適正に執行するに当たつて必要な認知判断及び意思疎通を適切に行うことができない»
-attribute [provision "34_37/1/4/4", term "処分の種類" paraphrase "次のいずれかに該当する場合" en "type of disposition"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_処分の種類»
-attribute [provision "34_37/1/4/4/11", term "外国の法令の規定により同種類の免許等を取り消され、又はその更新を拒否された" paraphrase "相当する外国の法令の規定により当該外国において受けている" en "had an equivalent licence, etc. revoked, or its renewal refused, under foreign laws and regulations"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_外国の法令による処分である»
-attribute [provision "34_37/1/4/4", term "取消しの日" en "date of the revocation"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_取消しの日»
-attribute [provision "34_37/1/4/7", term "命令の種類" paraphrase "次に掲げる者であつて" en "type of order"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_命令の種類»
-attribute [provision "34_37/1/4/7", term "処分を受けた日" en "date of the disposition"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_処分を受けた日»
+attribute [provision "34_37/1/4/4/11", term "取り消され、又は当該免許、許可、認可若しくは登録の更新を拒否された" en "had revoked, or had renewal refused (the dispositions received)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_受けた取消し等の処分»
+attribute [provision "34_37/1/4/4", term "次のいずれかに該当する" en "falls under any of the following"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_次のいずれかに該当する処分である»
+attribute [provision "34_37/1/4/4/11", term "相当する外国の法令の規定により当該外国において受けている" en "received in a foreign state under equivalent foreign laws"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_外国の法令による処分である»
+attribute [provision "34_37/1/4/4", term "その取消しの日（更新の拒否の場合にあつては、当該更新の拒否の処分がなされた日。ヘ及び次号イにおいて同じ。）" en "date of the revocation (for a refusal of renewal, the date of that disposition)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_取消しの日»
+attribute [provision "34_37/1/4/7", term "その処分を受けた" en "received the disposition (the orders received)"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_受けた解任等の命令»
+attribute [provision "34_37/1/4/7", term "次に掲げる者" en "which of the listed persons the order makes the person"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_命令の種類»
+attribute [provision "34_37/1/4/7", term "その処分を受けた日" en "date on which the disposition was received"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_処分を受けた日»
 attribute [provision "34_37/1/4/8", term "これらに相当する外国の法令" en "equivalent foreign laws and regulations"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_チに規定する法律に相当する外国の法令である»
 attribute [provision "34_37/1/7", term "主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務である" en "has a principal side business of extending credit, such as lending, discounting bills, guaranteeing obligations or accepting bills"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_主たる兼業業務が信用の供与を行う業務である»
-attribute [provision "34_37/1/6/3", term "その他の兼業業務における顧客との間の取引関係に照らして、所属銀行と銀行代理業者の利益が相反する取引が行われる可能性があると認められる" en "is recognised, in light of transaction relationships with customers in the side business, as possibly leading to transactions in which the interests of the principal bank and the bank agent conflict"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_その他の取引関係に照らして利益が相反する取引が行われる可能性がある»
+attribute [provision "34_37/1/6/1", term "兼業業務の内容が法令に抵触する" en "the side business conflicts with laws and regulations"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_兼業業務の内容が法令に抵触する»
+attribute [provision "34_37/1/6/2", term "兼業業務の内容が銀行代理業者としての社会的信用を損なうおそれがある" en "the side business risks damaging social credibility as a bank agent"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_兼業業務の内容が社会的信用を損なうおそれがある»
+attribute [provision "34_37/1/6/3", term "その他の兼業業務における顧客との間の取引関係に照らして、所属銀行と銀行代理業者の利益が相反する取引が行われる可能性があると認められる" en "is recognised, in light of other transaction relationships with customers in the side business, as possibly leading to transactions in which the interests of the principal bank and the bank agent conflict"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_その他の取引関係に照らして利益が相反する取引が行われる可能性がある»
+attribute [provision "34_37/1/6/3", term "金融庁長官が定める者" status "delegated" en "is a person designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_申請者が金融庁長官が定める者である»
 attribute [provision "34_37/1/6/3", term "所属銀行から地域における人口の減少等に伴う当該所属銀行の営業所の廃止その他これに類するものを理由として委託を受けて銀行代理業を営む" en "conducts bank agency business on entrustment from the principal bank by reason of the closure of its business office due to regional population decline or similar circumstances"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_営業所の廃止等を理由として委託を受けて銀行代理業を営む»
+attribute [provision "34_37/1/6/4", term "兼業業務による取引上の優越的地位を不当に利用して、銀行代理業に係る顧客の保護に欠ける行為が行われるおそれがあると認められる" en "is recognised as risking acts that fail to protect bank agency customers through unfair use of a dominant bargaining position in the side business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_優越的地位を不当に利用して顧客の保護に欠ける行為が行われるおそれがある»
+attribute [provision "34_37/1/6/5", term "その他銀行代理業の内容に照らして兼業業務を営むことが顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼす行為が行われるおそれがあると認められる" en "is otherwise recognised as risking that conducting the side business fails to protect customers or impairs the sound and proper conduct of the principal bank's business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_その他顧客の保護に欠け又は所属銀行の業務に支障を及ぼすおそれがある»
+attribute [provision "34_37/1/7", term "その業務について所属銀行と銀行代理業者の利益が相反する取引が行われる可能性がないと認められる" en "is recognised as having no possibility of conflict-of-interest transactions between the principal bank and the bank agent in that business"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_利益が相反する取引が行われる可能性がない»
 attribute [provision "34_37/1/7/2/3", term "あらかじめ顧客の書面又は電磁的方法による同意を得て、所属銀行に対し、兼業業務における信用の供与の残高その他の所属銀行が契約の締結の判断に影響を及ぼすこととなる重要な事項を告げることとしている" en "has arranged to notify the principal bank, with the customer's prior written or electronic consent, of the balance of credit extended in the side business and other important matters affecting its decision to conclude the contract"] «銀行法施行規則».«第三十四条の三十七の審査の事実».«第三十四条の三十七_同意を得て所属銀行に重要な事項を告げることとしている»
 
 /-! ## 申請・審査 -/
 
 /-- 柱書: 審査をする日（五年の期間の判断の基準日。規則の引数）。 -/
-@[provision "34_37/1", term "審査の日" paraphrase "審査をするとき" en "date of the examination"]
+@[provision "34_37/1", term "法第五十二条の三十八第一項の規定による審査をする" en "conducts the examination under Article 52-38(1) of the Act (its date)"]
 def «第三十四条の三十七_審査の日» («審査の日» : Date) : Date := «審査の日»
 
 /-- 柱書: 審査をする行政機関（法第五十二条の三十八第一項の審査の権限を法第五十九条により行う行政機関）。 -/
-@[provision "34_37/1", term "審査をする者" paraphrase "金融庁長官等" en "examining authority"]
+@[provision "34_37/1", term "金融庁長官等" en "the Commissioner of the Financial Services Agency, etc. (the examining authority)"]
 def «第三十四条の三十七_審査をする行政機関» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十八第一項の審査の権限» «申請者»
 
 /-- 柱書: 金融庁長官等が、法第五十二条の三十六第一項に規定する許可の申請（その申請書による。）があつた場合において、
 法第五十二条の三十八第一項の規定による審査をする。 -/
-@[provision "34_37/1"]
+@[provision "34_37/1", term "法第五十二条の三十六第一項に規定する許可の申請があつた場合において、法第五十二条の三十八第一項の規定による審査をするとき"
+    en "when, an application for the permission under Article 52-36(1) of the Act having been made, the examination under Article 52-38(1) is conducted"]
 def «第三十四条の三十七_許可の申請について審査をする» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第五十二条の三十六第一項の許可の申請があつた» w.«to第五十二条の三十八の事実» «申請者» ∧
@@ -368,8 +423,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_許可の申請について審査をする» w p a) := by
   unfold «第三十四条の三十七_許可の申請について審査をする»; infer_instance
 
-/-- 申請者が個人である（第三十四条の三十四）。 -/
-@[provision "34_37/1"]
+/-- 第四号: 申請者が個人である（第三十四条の三十四）。 -/
+@[provision "34_37/1/4", term "申請者が個人である" en "the applicant is an individual"]
 def «第三十四条の三十七_申請者が個人である» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十四_申請者が個人である» w.«to第三十四条の三十四の添付書類の事実» «申請者»
@@ -378,8 +433,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_申請者が個人である» w p) := by
   unfold «第三十四条の三十七_申請者が個人である»; infer_instance
 
-/-- 申請者が法人である（第三十四条の三十四）。 -/
-@[provision "34_37/1"]
+/-- 第五号: 申請者が法人である（第三十四条の三十四）。 -/
+@[provision "34_37/1/5", term "申請者が法人である" en "the applicant is a corporation"]
 def «第三十四条の三十七_申請者が法人である» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十四_申請者が法人である» w.«to第三十四条の三十四の添付書類の事実» «申請者»
@@ -390,9 +445,9 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-! ## 第一号 -/
 
-/-- 第一号: 外国法人が国内に事務所を有する（その者の営業所のいずれかの所在地が外国でない。第三十四条の三十四）。 -/
-@[provision "34_37/1/1", term "外国法人で国内に事務所を有する" paraphrase "外国法人で国内に事務所を有しないもの"
-    en "the applicant is a foreign corporation having an office in Japan"]
+/-- 第一号: 国内に事務所を有する（その者の営業所のいずれかの所在地が外国でない。第三十四条の三十四）。「ない」は第一号の事項
+が述べる。 -/
+@[provision "34_37/1/1", term "国内に事務所を有し" en "has an office in Japan"]
 def «第三十四条の三十七_国内に事務所を有する» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十四_国内に営業所等を有する» w.«to第三十四条の三十四の添付書類の事実» «申請者»
@@ -402,7 +457,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七_国内に事務所を有する»; infer_instance
 
 /-- 第一号: 個人又は法人（外国法人で国内に事務所を有しないものを除く。）であること。 -/
-@[provision "34_37/1/1"]
+@[provision "34_37/1/1", term "個人又は法人（外国法人で国内に事務所を有しないものを除く。）であること"
+    en "being an individual or a corporation (excluding a foreign corporation without an office in Japan)"]
 def «第三十四条の三十七第一号の事項» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«個人» (w.«人としての事実» «申請者») ∨
   («民法».«法人» (w.«人としての事実» «申請者») ∧
@@ -427,7 +483,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第二号: 前条第一項又は第二項に該当し（その申請書による。）、かつ、銀行代理業開始後三事業年度を通じて同条第一項
 又は第二項に該当すると見込まれること。 -/
-@[provision "34_37/1/2"]
+@[provision "34_37/1/2", term "前条第一項又は第二項に該当し、かつ、銀行代理業開始後三事業年度を通じて同条第一項又は第二項に該当すると見込まれること"
+    en "meeting paragraph 1 or 2 of the preceding Article and being expected to meet it throughout three business years after commencing bank agency business"]
 def «第三十四条の三十七第二号の事項» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十六_財産的基礎を有する» w.«to第三十四条の三十六の事実» «申請者» «申請書» ∧
@@ -440,7 +497,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-! ## 第三号 -/
 
 /-- 第三号イ: 行為が当座預金の受入れを内容とする契約の締結の代理又は媒介である。 -/
-@[provision "34_37/1/3/1/1"]
+@[provision "34_37/1/3/1", term "当座預金の受入れを内容とする契約の締結の代理若しくは媒介"
+    en "agency or intermediation for concluding a contract for acceptance of current deposits"]
 def «第三十四条の三十七_当座預金の受入れの代理又は媒介» (w : «第三十四条の三十七の審査の事実»)
     («行為» : Ref «銀行代理行為») : Prop :=
   «預金等の受入れの代理又は媒介» w.«to銀行代理業の事実» «行為» ∧
@@ -453,7 +511,8 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
 /-- 第三号イ: 行為が法第二条第十四項第二号に掲げる行為（所属銀行が受け入れたその顧客の預金等又は国債を担保として
 行う貸付契約に係るもの及び事業以外の用に供する資金に係る定型的な貸付契約であつてその契約の締結に係る審査に関与
 しないものを除く。）である。 -/
-@[provision "34_37/1/3/1/2"]
+@[provision "34_37/1/3/1", term "法第二条第十四項第二号に掲げる行為（所属銀行が受け入れたその顧客の預金等又は国債を担保として行う貸付契約に係るもの及び事業以外の用に供する資金に係る定型的な貸付契約であつてその契約の締結に係る審査に関与しないものを除く。）"
+    en "acts listed in Article 2(14)(ii) of the Act (excluding loans secured by deposits or government bonds and standardised non-business loans without involvement in screening)"]
 def «第三十四条の三十七_特別銀行代理行為である貸付け等» (w : «第三十四条の三十七の審査の事実»)
     («行為» : Ref «銀行代理行為») : Prop :=
   «貸付け等の代理又は媒介» w.«to銀行代理業の事実» «行為» ∧
@@ -468,7 +527,8 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
 
 /-- 第三号イ: 「特別銀行代理行為」とは、当座預金の受入れを内容とする契約の締結の代理若しくは媒介又は法第二条第十四項
 第二号に掲げる行為（除くものを除く。）をいう。 -/
-@[provision "34_37/1/3/1", term "特別銀行代理行為" en "special bank agency act"]
+@[provision "34_37/1/3/1", term "特別銀行代理行為（当座預金の受入れを内容とする契約の締結の代理若しくは媒介又は法第二条第十四項第二号に掲げる行為（所属銀行が受け入れたその顧客の預金等又は国債を担保として行う貸付契約に係るもの及び事業以外の用に供する資金に係る定型的な貸付契約であつてその契約の締結に係る審査に関与しないものを除く。）をいう。以下イ及びロにおいて同じ。）"
+    en "special bank agency act (as defined)"]
 def «第三十四条の三十七_特別銀行代理行為» (w : «第三十四条の三十七の審査の事実») («行為» : Ref «銀行代理行為») :
     Prop :=
   «第三十四条の三十七_当座預金の受入れの代理又は媒介» w «行為» ∨
@@ -480,8 +540,8 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
 
 /-- 第三号イ（１）: 当座預金業務若しくは資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると
 認められる者であつて、当座預金業務を的確に遂行することができると認められる者。 -/
-@[provision "34_37/1/3/1/1", term "当座預金業務を的確に遂行することができると認められる者"
-    en "person recognised as able to conduct current-account business properly" status "open"]
+@[provision "34_37/1/3/1/1", term "当座預金業務若しくは資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると認められる者であつて、当座預金業務を的確に遂行することができると認められる者"
+    en "person who has engaged in current deposit or lending business, or is recognised as equally able, and is recognised as able to conduct current deposit business properly" status "open"]
 def «第三十四条の三十七第三号イ（１）に定める者» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   (w.«第三十四条の三十七_当座預金業務に従事したことがある» «者» = true ∨
@@ -495,9 +555,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号イ（２）: 資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると認められる者であつて、
 当該業務を的確に遂行することができると認められる者。 -/
-@[provision "34_37/1/3/1/2", term "資金の貸付け業務を的確に遂行することができると認められる者"
-    paraphrase "当該業務を的確に遂行することができると認められる者"
-    en "person recognised as able to conduct lending business properly" status "open"]
+@[provision "34_37/1/3/1/2", term "資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると認められる者であつて、当該業務を的確に遂行することができると認められる者"
+    en "person who has engaged in lending business, or is recognised as equally able, and is recognised as able to conduct that business properly" status "open"]
 def «第三十四条の三十七第三号イ（２）に定める者» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   (w.«第三十四条の三十七_資金の貸付け業務に従事したことがある» «者» = true ∨
@@ -508,9 +567,9 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七第三号イ（２）に定める者» w p) := by
   unfold «第三十四条の三十七第三号イ（２）に定める者»; infer_instance
 
-/-- 第三号: 銀行代理業の業務に関する十分な知識を有する者である（判断を要する事項）。 -/
-@[provision "34_37/1/3/1", term "銀行代理業の業務に関する十分な知識"
-    en "sufficient knowledge of bank agency business" status "open"]
+/-- 第三号イ・ロ: 銀行代理業の業務に関する十分な知識を有する者である（判断を要する事項）。 -/
+@[provision "34_37/1/3/1", term "銀行代理業の業務に関する十分な知識を有する"
+    en "has sufficient knowledge of the bank agency business" status "open"]
 def «第三十四条の三十七_十分な知識を有する者» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_銀行代理業の業務に関する十分な知識を有する» «者» = true
 
@@ -518,8 +577,10 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_十分な知識を有する者» w p) := by
   unfold «第三十四条の三十七_十分な知識を有する者»; infer_instance
 
-/-- 第三号イ・ロ: 申請者が当座預金の受入れを内容とする特別銀行代理行為を行う。 -/
-@[provision "34_37/1/3/1/1"]
+/-- 第三号イ・ロ（１）: 申請者が当座預金の受入れを内容とする契約の締結の代理又は媒介である特別銀行代理行為を行う
+（（１）の区分）。 -/
+@[provision "34_37/1/3", term "当座預金の受入れを内容とする契約の締結の代理又は媒介"
+    en "agency or intermediation for concluding a contract for acceptance of current deposits (category (1))"]
 def «第三十四条の三十七_当座預金の特別銀行代理行為を行う» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第三十四条の三十七_行おうとする行為» «申請者», «第三十四条の三十七_当座預金の受入れの代理又は媒介» w a
@@ -528,8 +589,9 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_当座預金の特別銀行代理行為を行う» w p) := by
   unfold «第三十四条の三十七_当座預金の特別銀行代理行為を行う»; infer_instance
 
-/-- 第三号イ・ロ: 申請者が法第二条第十四項第二号に掲げる行為である特別銀行代理行為を行う。 -/
-@[provision "34_37/1/3/1/2"]
+/-- 第三号イ・ロ（２）: 申請者が法第二条第十四項第二号に掲げる行為である特別銀行代理行為を行う（（２）の区分）。 -/
+@[provision "34_37/1/3", term "法第二条第十四項第二号に掲げる行為"
+    en "acts listed in Article 2(14)(ii) of the Act (category (2))"]
 def «第三十四条の三十七_貸付け等の特別銀行代理行為を行う» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第三十四条の三十七_行おうとする行為» «申請者», «第三十四条の三十七_特別銀行代理行為である貸付け等» w a
@@ -538,16 +600,22 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_貸付け等の特別銀行代理行為を行う» w p) := by
   unfold «第三十四条の三十七_貸付け等の特別銀行代理行為を行う»; infer_instance
 
-/-- 第三号イ・ロ: 申請者が銀行代理業を営む営業所又は事務所の数。 -/
-@[provision "34_37/1/3/1"]
-def «第三十四条の三十七_銀行代理業を営む営業所等の数» (w : «第三十四条の三十七の審査の事実»)
-    («申請者» : Ref «民法».«人») : Nat :=
-  ((w.«置く営業所» «申請者»).filter (fun o => w.«第三十四条の三十七_当該営業所等で銀行代理業を営む» o)).length
+/-- 第三号イ・ロ: 申請者が二以上の事務所（営業所又は事務所）で銀行代理業を営む。 -/
+@[provision "34_37/1/3/1", term "二以上の事務所で銀行代理業を営む"
+    en "conducts bank agency business at two or more offices"]
+def «第三十四条の三十七_二以上の事務所で銀行代理業を営む» (w : «第三十四条の三十七の審査の事実»)
+    («申請者» : Ref «民法».«人») : Prop :=
+  ((w.«置く営業所» «申請者»).filter (fun o => w.«第三十四条の三十七_当該営業所等で銀行代理業を営む» o)).length ≥ 2
+
+instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
+    Decidable («第三十四条の三十七_二以上の事務所で銀行代理業を営む» w p) := by
+  unfold «第三十四条の三十七_二以上の事務所で銀行代理業を営む»; infer_instance
 
 /-- 第三号イ: 申請者が個人（二以上の事務所で銀行代理業を営む者を除く。）である。 -/
-@[provision "34_37/1/3/1"]
+@[provision "34_37/1/3/1", term "申請者が個人（二以上の事務所で銀行代理業を営む者を除く。）である"
+    en "the applicant is an individual (excluding one conducting bank agency business at two or more offices)"]
 def «第三十四条の三十七第三号イの申請者» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第三十四条の三十七_申請者が個人である» w «申請者» ∧ «第三十四条の三十七_銀行代理業を営む営業所等の数» w «申請者» < 2
+  «第三十四条の三十七_申請者が個人である» w «申請者» ∧ ¬ «第三十四条の三十七_二以上の事務所で銀行代理業を営む» w «申請者»
 
 instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第三号イの申請者» w p) := by
@@ -556,7 +624,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-- 第三号イ: 申請者が個人（二以上の事務所で銀行代理業を営む者を除く。）であるときは、その営む銀行代理業の業務に関する
 十分な知識を有する者であること。ただし、特別銀行代理行為を行う場合にあつては、その内容の区分に応じ（１）又は（２）に
 定める者であること。 -/
-@[provision "34_37/1/3/1"]
+@[provision "34_37/1/3/1", term "申請者が個人（二以上の事務所で銀行代理業を営む者を除く。）であるときは、その営む銀行代理業の業務に関する十分な知識を有する者であること。ただし、特別銀行代理行為（当座預金の受入れを内容とする契約の締結の代理若しくは媒介又は法第二条第十四項第二号に掲げる行為（所属銀行が受け入れたその顧客の預金等又は国債を担保として行う貸付契約に係るもの及び事業以外の用に供する資金に係る定型的な貸付契約であつてその契約の締結に係る審査に関与しないものを除く。）をいう。以下イ及びロにおいて同じ。）を行う場合にあつては、次の（１）又は（２）に掲げる特別銀行代理行為の内容の区分に応じ、当該（１）又は（２）に定める者であること"
+    en "requirement (a) of item 3: an individual applicant has sufficient knowledge; for special bank agency acts, is the person specified in (1) or (2)"]
 def «第三十四条の三十七第三号イ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七第三号イの申請者» w «申請者» →
     «第三十四条の三十七_十分な知識を有する者» w «申請者» ∧
@@ -570,7 +639,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第三号イ»; infer_instance
 
 /-- 第三号ロ（１）: 当座預金の受入れを内容とする契約の締結の代理又は媒介の区分に定める者（イ（１）と同じ。）。 -/
-@[provision "34_37/1/3/2/1"]
+@[provision "34_37/1/3/2/1", term "当座預金業務若しくは資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると認められる者であつて、当座預金業務を的確に遂行することができると認められる者"
+    en "person who has engaged in current deposit or lending business, or is recognised as equally able, and is recognised as able to conduct current deposit business properly"]
 def «第三十四条の三十七第三号ロ（１）に定める者» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十七第三号イ（１）に定める者» w «者»
@@ -580,7 +650,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第三号ロ（１）に定める者»; infer_instance
 
 /-- 第三号ロ（２）: 法第二条第十四項第二号に掲げる行為の区分に定める者（イ（２）と同じ。）。 -/
-@[provision "34_37/1/3/2/2"]
+@[provision "34_37/1/3/2/2", term "資金の貸付け業務に従事したことのある者又はこれと同等以上の能力を有すると認められる者であつて、当該業務を的確に遂行することができると認められる者"
+    en "person who has engaged in lending business, or is recognised as equally able, and is recognised as able to conduct that business properly"]
 def «第三十四条の三十七第三号ロ（２）に定める者» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十七第三号イ（２）に定める者» w «者»
@@ -590,10 +661,11 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第三号ロ（２）に定める者»; infer_instance
 
 /-- 第三号ロ: 申請者が法人（二以上の事務所で銀行代理業を営む個人を含む。）である。 -/
-@[provision "34_37/1/3/2"]
+@[provision "34_37/1/3/2", term "申請者が法人（二以上の事務所で銀行代理業を営む個人を含む。）である"
+    en "the applicant is a corporation (including an individual conducting bank agency business at two or more offices)"]
 def «第三十四条の三十七第三号ロの申請者» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七_申請者が法人である» w «申請者» ∨
-  («第三十四条の三十七_申請者が個人である» w «申請者» ∧ «第三十四条の三十七_銀行代理業を営む営業所等の数» w «申請者» ≥ 2)
+  («第三十四条の三十七_申請者が個人である» w «申請者» ∧ «第三十四条の三十七_二以上の事務所で銀行代理業を営む» w «申請者»)
 
 instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第三号ロの申請者» w p) := by
@@ -609,9 +681,10 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_主たる営業所又は事務所である» w p o) := by
   unfold «第三十四条の三十七_主たる営業所又は事務所である»; infer_instance
 
-/-- 第三号ロ: 営業所等の責任者を配置すべき営業所又は事務所（従たる営業所等に他の従たる営業所等の業務を管理する部署を
-置いた場合にあつては、当該部署を置いた従たる営業所等）。 -/
-@[provision "34_37/1/3/2"]
+/-- 第三号ロ: 責任者を配置すべき営業所又は事務所（従たる営業所等に他の従たる営業所等の業務を管理する部署を置いた場合に
+あつては、当該部署を置いた従たる営業所等）。 -/
+@[provision "34_37/1/3/2", term "当該銀行代理業の業務を営む営業所又は事務所（主たる営業所又は事務所以外の営業所又は事務所（以下ロにおいて「従たる営業所等」という。）に他の従たる営業所等における当該銀行代理業の業務を管理する部署を置いた場合にあつては、当該部署を置いた従たる営業所等）"
+    en "office conducting the bank agency business (or, where a department managing it is placed at another secondary office, that secondary office)"]
 def «第三十四条の三十七_責任者を配置すべき営業所等» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») («営業所» : Ref «商法».«営業所») : Ref «商法».«営業所» :=
   if «第三十四条の三十七_主たる営業所又は事務所である» w «申請者» «営業所» then «営業所»
@@ -619,7 +692,8 @@ def «第三十四条の三十七_責任者を配置すべき営業所等» (w :
 
 /-- 第三号ロ: 銀行代理業の業務を営む営業所等について、配置すべき営業所又は事務所に十分な知識を有する責任者が配置
 されている。 -/
-@[provision "34_37/1/3/2"]
+@[provision "34_37/1/3/2", term "法令等の遵守を確保する業務に係る責任者（当該銀行代理業の業務に関する十分な知識を有するものに限る。）を当該銀行代理業の業務を営む営業所又は事務所（主たる営業所又は事務所以外の営業所又は事務所（以下ロにおいて「従たる営業所等」という。）に他の従たる営業所等における当該銀行代理業の業務を管理する部署を置いた場合にあつては、当該部署を置いた従たる営業所等）ごと"
+    en "a compliance officer (with sufficient knowledge) for each office conducting the business"]
 def «第三十四条の三十七_責任者が配置されている» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Prop :=
   ∃ r ∈ w.«第三十四条の三十七_配置した責任者» («第三十四条の三十七_責任者を配置すべき営業所等» w «申請者» «営業所»),
@@ -629,8 +703,9 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_責任者が配置されている» w p o) := by
   unfold «第三十四条の三十七_責任者が配置されている»; infer_instance
 
-/-- 第三号ロ: 従たる営業所等において銀行代理業を営む（統括責任者の配置を要する）。 -/
-@[provision "34_37/1/3/2"]
+/-- 第三号ロ: 従たる営業所等において銀行代理業を営む（統括責任者の配置を要する。「ない」は本文が述べる。）。 -/
+@[provision "34_37/1/3/2", term "従たる営業所等において銀行代理業を営ま"
+    en "conducts bank agency business at a secondary office"]
 def «第三十四条の三十七_従たる営業所等において銀行代理業を営む» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«置く営業所» «申請者»,
@@ -641,28 +716,24 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七_従たる営業所等において銀行代理業を営む» w p) := by
   unfold «第三十四条の三十七_従たる営業所等において銀行代理業を営む»; infer_instance
 
-/-- 第三号ロ: 申請者が置くすべての営業所又は事務所に配置した責任者。 -/
-@[provision "34_37/1/3/2"]
+/-- 第三号ロただし書: これらの責任者（申請者が置くすべての営業所又は事務所に配置した責任者）。 -/
+@[provision "34_37/1/3/2", term "これらの責任者" en "these compliance officers"]
 def «第三十四条の三十七_配置したすべての責任者» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   (w.«置く営業所» «申請者»).flatMap (fun o => w.«第三十四条の三十七_配置した責任者» o)
 
-/-- 第三号ロ: 主たる営業所又は事務所に配置した統括責任者。 -/
-@[provision "34_37/1/3/2"]
-def «第三十四条の三十七_主たる営業所等の統括責任者» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
-    List (Ref «民法».«人») :=
-  (w.«主たる営業所» «申請者»).toList.flatMap (fun m => w.«第三十四条の三十七_配置した統括責任者» m)
-
 /-- 第三号ロ本文: 責任者（十分な知識を有するものに限る。）を銀行代理業の業務を営む営業所又は事務所ごとに、統括責任者
 （十分な知識を有するものに限る。）を主たる営業所又は事務所に（従たる営業所等において銀行代理業を営まない場合を除く。）、
 それぞれ配置していること。 -/
-@[provision "34_37/1/3/2"]
+@[provision "34_37/1/3/2", term "その営む銀行代理業の業務に係る法令等の遵守を確保する業務に係る責任者（当該銀行代理業の業務に関する十分な知識を有するものに限る。）を当該銀行代理業の業務を営む営業所又は事務所（主たる営業所又は事務所以外の営業所又は事務所（以下ロにおいて「従たる営業所等」という。）に他の従たる営業所等における当該銀行代理業の業務を管理する部署を置いた場合にあつては、当該部署を置いた従たる営業所等）ごとに、当該責任者を指揮し法令等の遵守の確保を統括管理する業務に係る統括責任者（当該銀行代理業の業務に関する十分な知識を有するものに限る。）を主たる営業所又は事務所に（従たる営業所等において銀行代理業を営まない場合を除く。）、それぞれ配置していること"
+    en "having placed compliance officers at each office and a chief officer at the principal office"]
 def «第三十四条の三十七第三号ロ本文» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   (∀ o ∈ w.«置く営業所» «申請者»,
     w.«第三十四条の三十七_当該営業所等で銀行代理業を営む» o = true →
       «第三十四条の三十七_責任者が配置されている» w «申請者» o) ∧
   («第三十四条の三十七_従たる営業所等において銀行代理業を営む» w «申請者» →
-    ∃ r ∈ «第三十四条の三十七_主たる営業所等の統括責任者» w «申請者», «第三十四条の三十七_十分な知識を有する者» w r)
+    ∃ m ∈ (w.«主たる営業所» «申請者»).toList, ∃ r ∈ w.«第三十四条の三十七_配置した統括責任者» m,
+      «第三十四条の三十七_十分な知識を有する者» w r)
 
 instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第三号ロ本文» w p) := by
@@ -670,17 +741,18 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号ロただし書: 特別銀行代理行為を行う場合にあつては、責任者又は統括責任者のうちそれぞれ一名以上は、その内容の
 区分に応じ（１）又は（２）に定める者であること（統括責任者は配置を要する場合に限る。）。 -/
-@[provision "34_37/1/3/2"]
+@[provision "34_37/1/3/2", term "特別銀行代理行為を行う場合にあつては、これらの責任者又は統括責任者のうちそれぞれ一名以上は、次の（１）又は（２）に掲げる特別銀行代理行為の内容の区分に応じ、当該（１）又は（２）に定める者であること"
+    en "where special bank agency acts are performed, at least one officer and one chief officer each is the person specified in (1) or (2)"]
 def «第三十四条の三十七第三号ロただし書» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   («第三十四条の三十七_当座預金の特別銀行代理行為を行う» w «申請者» →
     (∃ r ∈ «第三十四条の三十七_配置したすべての責任者» w «申請者», «第三十四条の三十七第三号ロ（１）に定める者» w r) ∧
     («第三十四条の三十七_従たる営業所等において銀行代理業を営む» w «申請者» →
-      ∃ r ∈ «第三十四条の三十七_主たる営業所等の統括責任者» w «申請者»,
+      ∃ m ∈ (w.«主たる営業所» «申請者»).toList, ∃ r ∈ w.«第三十四条の三十七_配置した統括責任者» m,
         «第三十四条の三十七第三号ロ（１）に定める者» w r)) ∧
   («第三十四条の三十七_貸付け等の特別銀行代理行為を行う» w «申請者» →
     (∃ r ∈ «第三十四条の三十七_配置したすべての責任者» w «申請者», «第三十四条の三十七第三号ロ（２）に定める者» w r) ∧
     («第三十四条の三十七_従たる営業所等において銀行代理業を営む» w «申請者» →
-      ∃ r ∈ «第三十四条の三十七_主たる営業所等の統括責任者» w «申請者»,
+      ∃ m ∈ (w.«主たる営業所» «申請者»).toList, ∃ r ∈ w.«第三十四条の三十七_配置した統括責任者» m,
         «第三十四条の三十七第三号ロ（２）に定める者» w r))
 
 instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
@@ -688,7 +760,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第三号ロただし書»; infer_instance
 
 /-- 第三号ロ: 申請者が法人（二以上の事務所で銀行代理業を営む個人を含む。）であるときは、本文とただし書に該当すること。 -/
-@[provision "34_37/1/3/2"]
+@[provision "34_37/1/3/2", term "申請者が法人（二以上の事務所で銀行代理業を営む個人を含む。）であるときは、その営む銀行代理業の業務に係る法令等の遵守を確保する業務に係る責任者（当該銀行代理業の業務に関する十分な知識を有するものに限る。）を当該銀行代理業の業務を営む営業所又は事務所（主たる営業所又は事務所以外の営業所又は事務所（以下ロにおいて「従たる営業所等」という。）に他の従たる営業所等における当該銀行代理業の業務を管理する部署を置いた場合にあつては、当該部署を置いた従たる営業所等）ごとに、当該責任者を指揮し法令等の遵守の確保を統括管理する業務に係る統括責任者（当該銀行代理業の業務に関する十分な知識を有するものに限る。）を主たる営業所又は事務所に（従たる営業所等において銀行代理業を営まない場合を除く。）、それぞれ配置していること。ただし、特別銀行代理行為を行う場合にあつては、これらの責任者又は統括責任者のうちそれぞれ一名以上は、次の（１）又は（２）に掲げる特別銀行代理行為の内容の区分に応じ、当該（１）又は（２）に定める者であること"
+    en "requirement (b) of item 3: a corporate applicant has placed the compliance officers and chief officer as required"]
 def «第三十四条の三十七第三号ロ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七第三号ロの申請者» w «申請者» →
     «第三十四条の三十七第三号ロ本文» w «申請者» ∧ «第三十四条の三十七第三号ロただし書» w «申請者»
@@ -699,8 +772,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号ハ: 法第二条第十四項第一号及び第三号に規定する行為を行う場合にあつては、オンライン処理その他の適切な方法に
 より処理する等銀行代理業の業務の態様に応じ必要な事務処理の体制が整備されていること（判断を要する事項）。 -/
-@[provision "34_37/1/3/3", term "業務の態様に応じ必要な事務処理の体制" context "銀行代理業"
-    en "administrative system required by the mode of bank agency business" status "open"]
+@[provision "34_37/1/3/3", term "法第二条第十四項第一号及び第三号に規定する行為を行う場合にあつては、オンライン処理その他の適切な方法により処理する等銀行代理業の業務の態様に応じ必要な事務処理の体制が整備されていること"
+    en "where acts in Article 2(14)(i) and (iii) are performed, the necessary administrative system is in place" status "open"]
 def «第三十四条の三十七第三号ハ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   (∃ a ∈ w.«第三十四条の三十七_行おうとする行為» «申請者»,
     «預金等の受入れの代理又は媒介» w.«to銀行代理業の事実» a ∨ «為替取引の代理又は媒介» w.«to銀行代理業の事実» a) →
@@ -712,8 +785,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号ニ: 銀行代理業に関する社内規則等を定め、これに基づく業務の運営の検証がされる等、法令等を遵守した運営が確保
 されると認められること（判断を要する事項）。 -/
-@[provision "34_37/1/3/4", term "法令等を遵守した運営が確保されると認められる"
-    en "is recognised as ensuring operation in compliance with laws and regulations" status "open"]
+@[provision "34_37/1/3/4", term "銀行代理業に関する社内規則等を定め、これに基づく業務の運営の検証がされる等、法令等を遵守した運営が確保されると認められること"
+    en "being recognised as ensuring operation in compliance with laws" status "open"]
 def «第三十四条の三十七第三号ニ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_法令等を遵守した運営が確保される» «申請者» = true
 
@@ -723,7 +796,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号ホ: 人的構成、資本構成又は組織等により、銀行代理業を的確、公正かつ効率的に遂行することについて支障が生じる
 おそれがあると認められないこと（判断を要する事項）。 -/
-@[provision "34_37/1/3/5", term "人的構成、資本構成又は組織等により、銀行代理業を的確、公正かつ効率的に遂行することについて支障が生じるおそれがあると認められない" en "is not recognised as having a risk of impediment to conducting bank agency business properly, fairly and efficiently due to its personnel, capital or organisational structure" status "open"]
+@[provision "34_37/1/3/5", term "人的構成、資本構成又は組織等により、銀行代理業を的確、公正かつ効率的に遂行することについて支障が生じるおそれがあると認められないこと" en "not being recognised as having a risk of impediment to conducting bank agency business properly, fairly and efficiently due to its personnel, capital or organisational structure" status "open"]
 def «第三十四条の三十七第三号ホ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_人的構成等により支障が生じるおそれがある» «申請者» = false
 
@@ -732,8 +805,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第三号ホ»; infer_instance
 
 /-- 第三号: 十分な業務遂行能力を備えていると認められる（判断を要する事項）。 -/
-@[provision "34_37/1/3", term "十分な業務遂行能力" context "銀行代理業"
-    en "sufficient capability to conduct bank agency business" status "open"]
+@[provision "34_37/1/3", term "十分な業務遂行能力を備えていると認められる"
+    en "is recognised as having sufficient capability to conduct the business" status "open"]
 def «第三十四条の三十七第三号_十分な業務遂行能力» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   w.«第三十四条の三十七_十分な業務遂行能力を備えている» «申請者» = true
@@ -744,7 +817,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第三号: 銀行代理業に関する能力を有する者の確保の状況、銀行代理業の業務運営に係る体制等に照らし、イからホまでの要件に
 該当し、十分な業務遂行能力を備えていると認められること。 -/
-@[provision "34_37/1/3"]
+@[provision "34_37/1/3", term "銀行代理業に関する能力を有する者の確保の状況、銀行代理業の業務運営に係る体制等に照らし、次に掲げる要件に該当し、十分な業務遂行能力を備えていると認められること"
+    en "meeting the listed requirements and being recognised as having sufficient capability, in light of staffing and operational systems"]
 def «第三十四条の三十七第三号の事項» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七第三号イ» w «申請者» ∧ «第三十四条の三十七第三号ロ» w «申請者» ∧
   «第三十四条の三十七第三号ハ» w «申請者» ∧ «第三十四条の三十七第三号ニ» w «申請者» ∧
@@ -758,34 +832,38 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第四号ニ（１）: 法第二十七条・第二十八条による免許の取消し、法第五十二条の十五第一項・第五十二条の三十四第一項に
 よる認可の取消し、法第五十二条の五十六第一項による許可の取消し。 -/
-@[provision "34_37/1/4/4/1"]
+@[provision "34_37/1/4/4/1", term "法第二十七条若しくは第二十八条の規定により法第四条第一項の免許を取り消され、法第五十二条の十五第一項の規定により法第五十二条の九第一項若しくは第二項ただし書の認可を取り消され、法第五十二条の三十四第一項の規定により法第五十二条の十七第一項若しくは第三項ただし書の認可を取り消され、又は法第五十二条の五十六第一項の規定により法第五十二条の三十六第一項の許可を取り消された場合"
+    en "the case in item 4(d)(1)"]
 def «第三十四条の三十七第四号ニ（１）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
-  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«銀行の免許の取消し», .«銀行主要株主の認可の取消し»,
-    .«銀行持株会社の認可の取消し», .«銀行代理業の許可の取消し»]
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
+  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«銀行の免許の取消し», .«銀行主要株主の認可の取消し», .«銀行持株会社の認可の取消し», .«銀行代理業の許可の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（１）の処分» w s) := by
   unfold «第三十四条の三十七第四号ニ（１）の処分»; infer_instance
 
 /-- 第四号ニ（２）: 長期信用銀行法第十七条において準用する法の規定による免許・認可・許可の取消し。 -/
-@[provision "34_37/1/4/4/2"]
+@[provision "34_37/1/4/4/2", term "長期信用銀行法第十七条において準用する法第二十七条若しくは第二十八条の規定により長期信用銀行法第四条第一項の免許を取り消され、同法第十七条において準用する法第五十二条の十五第一項の規定により長期信用銀行法第十六条の二の二第一項若しくは第二項ただし書の認可を取り消され、同法第十七条において準用する法第五十二条の三十四第一項の規定により長期信用銀行法第十六条の二の四第一項若しくは第三項ただし書の認可を取り消され、又は同法第十七条において準用する法第五十二条の五十六第一項の規定により長期信用銀行法第十六条の五第一項の許可を取り消された場合"
+    en "the case in item 4(d)(2)"]
 def «第三十四条の三十七第四号ニ（２）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
-  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«長期信用銀行の免許の取消し», .«長期信用銀行主要株主の認可の取消し»,
-    .«長期信用銀行持株会社の認可の取消し», .«長期信用銀行代理業の許可の取消し»]
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
+  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«長期信用銀行の免許の取消し», .«長期信用銀行主要株主の認可の取消し», .«長期信用銀行持株会社の認可の取消し», .«長期信用銀行代理業の許可の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（２）の処分» w s) := by
   unfold «第三十四条の三十七第四号ニ（２）の処分»; infer_instance
 
 /-- 第四号ニ（３）: 信用金庫法の免許・許可の取消し。 -/
-@[provision "34_37/1/4/4/3"]
+@[provision "34_37/1/4/4/3", term "信用金庫法第八十九条第一項において準用する法第二十七条若しくは第二十八条の規定により信用金庫法第四条の免許を取り消され、又は同法第八十九条第五項において準用する法第五十二条の五十六第一項の規定により信用金庫法第八十五条の二第一項の許可を取り消された場合"
+    en "the case in item 4(d)(3)"]
 def «第三十四条の三十七第四号ニ（３）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«信用金庫の免許の取消し», .«信用金庫代理業の許可の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
@@ -793,10 +871,12 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
   unfold «第三十四条の三十七第四号ニ（３）の処分»; infer_instance
 
 /-- 第四号ニ（４）: 労働金庫法の免許・許可の取消し。 -/
-@[provision "34_37/1/4/4/4"]
+@[provision "34_37/1/4/4/4", term "労働金庫法第九十五条の規定により同法第六条の免許を取り消され、又は同法第九十四条第三項において準用する法第五十二条の五十六第一項の規定により労働金庫法第八十九条の三第一項の許可を取り消された場合"
+    en "the case in item 4(d)(4)"]
 def «第三十四条の三十七第四号ニ（４）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«労働金庫の免許の取消し», .«労働金庫代理業の許可の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
@@ -804,10 +884,12 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
   unfold «第三十四条の三十七第四号ニ（４）の処分»; infer_instance
 
 /-- 第四号ニ（５）: 中小企業等協同組合法・協同組合による金融事業に関する法律による解散の命令又は許可の取消し。 -/
-@[provision "34_37/1/4/4/5"]
+@[provision "34_37/1/4/4/5", term "中小企業等協同組合法第百六条第二項若しくは協同組合による金融事業に関する法律第六条第一項において準用する法第二十七条若しくは第二十八条の規定により解散を命ぜられ、又は協同組合による金融事業に関する法律第六条の四の二第一項において準用する法第五十二条の五十六第一項の規定により協同組合による金融事業に関する法律第六条の三第一項の許可を取り消された場合"
+    en "the case in item 4(d)(5)"]
 def «第三十四条の三十七第四号ニ（５）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«信用協同組合等の解散の命令», .«信用協同組合代理業の許可の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
@@ -815,10 +897,12 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
   unfold «第三十四条の三十七第四号ニ（５）の処分»; infer_instance
 
 /-- 第四号ニ（６）: 農業協同組合法による許可の取消し又は解散の命令。 -/
-@[provision "34_37/1/4/4/6"]
+@[provision "34_37/1/4/4/6", term "農業協同組合法第九十二条の四第一項において準用する法第五十二条の五十六第一項の規定により農業協同組合法第九十二条の二第一項の許可を取り消され、又は同法第九十五条の二の規定により農業協同組合若しくは農業協同組合連合会が解散を命ぜられた場合"
+    en "the case in item 4(d)(6)"]
 def «第三十四条の三十七第四号ニ（６）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«特定信用事業代理業の許可の取消し», .«農業協同組合等の解散の命令»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
@@ -826,22 +910,25 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
   unfold «第三十四条の三十七第四号ニ（６）の処分»; infer_instance
 
 /-- 第四号ニ（７）: 水産業協同組合法による許可の取消し又は解散の命令。 -/
-@[provision "34_37/1/4/4/7"]
+@[provision "34_37/1/4/4/7", term "水産業協同組合法第百八条第一項において準用する法第五十二条の五十六第一項の規定により水産業協同組合法第百六条第一項の許可を取り消され、又は同法第百二十四条の二の規定により漁業協同組合、漁業協同組合連合会、水産加工業協同組合若しくは水産加工業協同組合連合会が解散を命ぜられた場合"
+    en "the case in item 4(d)(7)"]
 def «第三十四条の三十七第四号ニ（７）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
-  w.«第三十四条の三十七_処分の種類» «処分» ∈
-    [.«水産業協同組合の特定信用事業代理業の許可の取消し», .«漁業協同組合等の解散の命令»]
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
+  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«水産業協同組合の特定信用事業代理業の許可の取消し», .«漁業協同組合等の解散の命令»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（７）の処分» w s) := by
   unfold «第三十四条の三十七第四号ニ（７）の処分»; infer_instance
 
 /-- 第四号ニ（８）: 農林中央金庫法による許可の取消し又は解散の命令。 -/
-@[provision "34_37/1/4/4/8"]
+@[provision "34_37/1/4/4/8", term "農林中央金庫法第九十五条の四第一項において準用する法第五十二条の五十六第一項の規定により農林中央金庫法第九十五条の二第一項の許可を取り消され、又は同法第八十六条の規定により解散を命ぜられた場合"
+    en "the case in item 4(d)(8)"]
 def «第三十四条の三十七第四号ニ（８）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«農林中央金庫代理業の許可の取消し», .«農林中央金庫の解散の命令»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
@@ -849,11 +936,13 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
   unfold «第三十四条の三十七第四号ニ（８）の処分»; infer_instance
 
 /-- 第四号ニ（９）: 貸金業法による登録の更新の拒否又は登録の取消し。 -/
-@[provision "34_37/1/4/4/9"]
+@[provision "34_37/1/4/4/9", term "貸金業法第六条第一項の規定により同法第三条第一項の登録の更新を拒否され、又は同法第二十四条の六の四第一項若しくは第二十四条の六の五第一項の規定により同法第三条第一項の登録を取り消された場合"
+    en "the case in item 4(d)(9)"]
 def «第三十四条の三十七第四号ニ（９）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
-  w.«第三十四条の三十七_処分の種類» «処分» = .«貸金業の登録の更新の拒否又は取消し»
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
+  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«貸金業の登録の更新の拒否», .«貸金業の登録の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（９）の処分» w s) := by
@@ -861,11 +950,13 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
 
 /-- 第四号ニ（１０）: 金融サービスの提供及び利用環境の整備等に関する法律による登録（預金等媒介業務又は貸金業貸付媒介業務
 の種別に係るもの）の取消し。 -/
-@[provision "34_37/1/4/4/10"]
+@[provision "34_37/1/4/4/10", term "金融サービスの提供及び利用環境の整備等に関する法律第三十八条第一項（第三号及び第四号を除く。）の規定により同法第十二条の登録（預金等媒介業務又は貸金業貸付媒介業務（同法第十一条第五項に規定する貸金業貸付媒介業務をいう。ヘにおいて同じ。）の種別に係るものに限る。ホにおいて同じ。）を取り消された場合"
+    en "the case in item 4(d)(10)"]
 def «第三十四条の三十七第四号ニ（１０）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
-  w.«第三十四条の三十七_処分の種類» «処分» = .«金融サービス仲介業の登録の取消し»
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
+  w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«金融サービス仲介業の登録の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（１０）の処分» w s) := by
@@ -873,18 +964,19 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
 
 /-- 第四号ニ（１１）: 法等に相当する外国の法令の規定により当該外国において受けている（１）から（１０）までに規定する免許、
 許可、認可若しくは登録と同種類のものの取消し又は更新の拒否。 -/
-@[provision "34_37/1/4/4/11"]
+@[provision "34_37/1/4/4/11", term "法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法又は金融サービスの提供及び利用環境の整備等に関する法律に相当する外国の法令の規定により当該外国において受けている（１）から（１０）までに規定する免許、許可、認可若しくは登録（当該免許、許可、認可若しくは登録に類するその他の行政処分を含む。以下この号において同じ。）と同種類の免許、許可、認可若しくは登録を取り消され、又は当該免許、許可、認可若しくは登録の更新を拒否された場合"
+    en "the case in item 4(d)(11)"]
 def «第三十四条の三十七第四号ニ（１１）の処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = true ∧
-  w.«第三十四条の三十七_処分の種類» «処分» ≠ .«その他の処分»
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ニ（１１）の処分» w s) := by
   unfold «第三十四条の三十七第四号ニ（１１）の処分»; infer_instance
 
 /-- 第四号ニ（１）〜（１１）: いずれかに該当する場合の処分。 -/
-@[provision "34_37/1/4/4"]
+@[provision "34_37/1/4/4", term "次のいずれかに該当する場合" en "where any of the following applies"]
 def «第三十四条の三十七第四号ニに規定する処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   «第三十四条の三十七第四号ニ（１）の処分» w «処分» ∨ «第三十四条の三十七第四号ニ（２）の処分» w «処分» ∨
@@ -901,15 +993,17 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
 /-- 第四号ホ: ホに掲げる処分（法第五十二条の十五第一項による認可の取消し、法第五十二条の五十六第一項（各法において準用
 する場合を含む。）による許可の取消し、長期信用銀行法において準用する法第五十二条の十五第一項による認可の取消し、貸金業法
 による登録の更新の拒否・取消し、金融サービスの提供及び利用環境の整備等に関する法律による登録の取消し）。 -/
-@[provision "34_37/1/4/5"]
+@[provision "34_37/1/4/5", term "法第五十二条の十五第一項の規定により法第五十二条の九第一項若しくは第二項ただし書の認可を取り消された場合、法第五十二条の五十六第一項（長期信用銀行法第十七条、信用金庫法第八十九条第五項、労働金庫法第九十四条第三項、協同組合による金融事業に関する法律第六条の四の二第一項、農業協同組合法第九十二条の四第一項、水産業協同組合法第百八条第一項及び農林中央金庫法第九十五条の四第一項において準用する場合を含む。）の規定により法第五十二条の三十六第一項の許可、長期信用銀行法第十六条の五第一項の許可、信用金庫法第八十五条の二第一項の許可、労働金庫法第八十九条の三第一項の許可、協同組合による金融事業に関する法律第六条の三第一項の許可、農業協同組合法第九十二条の二第一項の許可、水産業協同組合法第百六条第一項の許可若しくは農林中央金庫法第九十五条の二第一項の許可を取り消された場合、長期信用銀行法第十七条において準用する法第五十二条の十五第一項の規定により長期信用銀行法第十六条の二の二第一項若しくは第二項ただし書の認可を取り消された場合、貸金業法第六条第一項の規定により同法第三条第一項の登録の更新を拒否され、若しくは同法第二十四条の六の四第一項若しくは第二十四条の六の五第一項の規定により同法第三条第一項の登録を取り消された場合又は金融サービスの提供及び利用環境の整備等に関する法律第三十八条第一項（第三号及び第四号を除く。）の規定により同法第十二条の登録を取り消された場合"
+    en "the dispositions listed in item 4(e)"]
 def «第三十四条の三十七第四号ホに規定する処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = false ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«銀行主要株主の認可の取消し», .«銀行代理業の許可の取消し»,
     .«長期信用銀行代理業の許可の取消し», .«信用金庫代理業の許可の取消し», .«労働金庫代理業の許可の取消し»,
     .«信用協同組合代理業の許可の取消し», .«特定信用事業代理業の許可の取消し»,
     .«水産業協同組合の特定信用事業代理業の許可の取消し», .«農林中央金庫代理業の許可の取消し»,
-    .«長期信用銀行主要株主の認可の取消し», .«貸金業の登録の更新の拒否又は取消し», .«金融サービス仲介業の登録の取消し»]
+    .«長期信用銀行主要株主の認可の取消し», .«貸金業の登録の更新の拒否», .«貸金業の登録の取消し», .«金融サービス仲介業の登録の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ホに規定する処分» w s) := by
@@ -918,146 +1012,24 @@ instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第�
 /-- 第四号ヘ: 法に相当する外国の法令の規定により当該外国において受けている法第五十二条の九第一項若しくは第二項ただし書
 若しくは法第五十二条の三十六第一項、貸金業法第三条第一項若しくは金融サービスの提供及び利用環境の整備等に関する法律
 第十二条と同種類の認可、許可若しくは登録の取消し又は更新の拒否。 -/
-@[provision "34_37/1/4/6"]
+@[provision "34_37/1/4/6", term "法に相当する外国の法令の規定により当該外国において受けている法第五十二条の九第一項若しくは第二項ただし書若しくは法第五十二条の三十六第一項、貸金業法第三条第一項若しくは金融サービスの提供及び利用環境の整備等に関する法律第十二条と同種類の認可、許可若しくは登録（同条と同種類の登録にあつては、預金等媒介業務又は貸金業貸付媒介業務の種別と同種類の種別に係るものに限る。）を取り消され、又は当該認可、許可若しくは登録の更新を拒否された場合"
+    en "the foreign dispositions listed in item 4(f)"]
 def «第三十四条の三十七第四号ヘに規定する処分» (w : «第三十四条の三十七の審査の事実»)
     («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
   w.«第三十四条の三十七_外国の法令による処分である» «処分» = true ∧
+  w.«第三十四条の三十七_次のいずれかに該当する処分である» «処分» = true ∧
   w.«第三十四条の三十七_処分の種類» «処分» ∈ [.«銀行主要株主の認可の取消し», .«銀行代理業の許可の取消し»,
-    .«貸金業の登録の更新の拒否又は取消し», .«金融サービス仲介業の登録の取消し»]
+    .«貸金業の登録の更新の拒否», .«貸金業の登録の取消し», .«金融サービス仲介業の登録の取消し»]
 
 instance (w : «第三十四条の三十七の審査の事実») (s : Ref «第三十四条の三十七の取消し等の処分») :
     Decidable («第三十四条の三十七第四号ヘに規定する処分» w s) := by
   unfold «第三十四条の三十七第四号ヘに規定する処分»; infer_instance
 
-/-- 第四号ト（１）: 命令の種類が（１）に掲げるもの（銀行法による解任）である。 -/
-@[provision "34_37/1/4/7/1"]
-def «第三十四条の三十七第四号ト（１）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«銀行法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（１）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（１）の命令»; infer_instance
-
-/-- 第四号ト（２）: 命令の種類が（２）に掲げるもの（長期信用銀行法による解任）である。 -/
-@[provision "34_37/1/4/7/2"]
-def «第三十四条の三十七第四号ト（２）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«長期信用銀行法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（２）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（２）の命令»; infer_instance
-
-/-- 第四号ト（３）: 命令の種類が（３）に掲げるもの（信用金庫法による解任）である。 -/
-@[provision "34_37/1/4/7/3"]
-def «第三十四条の三十七第四号ト（３）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«信用金庫法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（３）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（３）の命令»; infer_instance
-
-/-- 第四号ト（４）: 命令の種類が（４）に掲げるもの（労働金庫法による改任又は解任）である。 -/
-@[provision "34_37/1/4/7/4"]
-def «第三十四条の三十七第四号ト（４）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«労働金庫法による改任又は解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（４）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（４）の命令»; infer_instance
-
-/-- 第四号ト（５）: 命令の種類が（５）に掲げるもの（協同組合金融事業法による解任）である。 -/
-@[provision "34_37/1/4/7/5"]
-def «第三十四条の三十七第四号ト（５）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«協同組合金融事業法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（５）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（５）の命令»; infer_instance
-
-/-- 第四号ト（６）: 命令の種類が（６）に掲げるもの（農業協同組合法による解任又は改選）である。 -/
-@[provision "34_37/1/4/7/6"]
-def «第三十四条の三十七第四号ト（６）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«農業協同組合法による解任又は改選»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（６）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（６）の命令»; infer_instance
-
-/-- 第四号ト（７）: 命令の種類が（７）に掲げるもの（水産業協同組合法による解任又は改選）である。 -/
-@[provision "34_37/1/4/7/7"]
-def «第三十四条の三十七第四号ト（７）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«水産業協同組合法による解任又は改選»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（７）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（７）の命令»; infer_instance
-
-/-- 第四号ト（８）: 命令の種類が（８）に掲げるもの（農林中央金庫法による解任）である。 -/
-@[provision "34_37/1/4/7/8"]
-def «第三十四条の三十七第四号ト（８）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«農林中央金庫法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（８）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（８）の命令»; infer_instance
-
-/-- 第四号ト（９）: 命令の種類が（９）に掲げるもの（貸金業法による解任）である。 -/
-@[provision "34_37/1/4/7/9"]
-def «第三十四条の三十七第四号ト（９）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«貸金業法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（９）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（９）の命令»; infer_instance
-
-/-- 第四号ト（１０）: 命令の種類が（１０）に掲げるもの（金融サービス提供法による解任）である。 -/
-@[provision "34_37/1/4/7/10"]
-def «第三十四条の三十七第四号ト（１０）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«金融サービス提供法による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（１０）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（１０）の命令»; infer_instance
-
-/-- 第四号ト（１１）: 命令の種類が（１１）に掲げるもの（外国の法令による解任）である。 -/
-@[provision "34_37/1/4/7/11"]
-def «第三十四条の三十七第四号ト（１１）の命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  w.«第三十四条の三十七_命令の種類» «命令» = .«外国の法令による解任»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号ト（１１）の命令» w m) := by
-  unfold «第三十四条の三十七第四号ト（１１）の命令»; infer_instance
-
-/-- 第四号ト: （１）から（１１）までに掲げる命令。 -/
-@[provision "34_37/1/4/7"]
-def «第三十四条の三十七第四号トに掲げる命令» (w : «第三十四条の三十七の審査の事実»)
-    («命令» : Ref «第三十四条の三十七の解任等の命令») : Prop :=
-  «第三十四条の三十七第四号ト（１）の命令» w «命令» ∨ «第三十四条の三十七第四号ト（２）の命令» w «命令» ∨
-  «第三十四条の三十七第四号ト（３）の命令» w «命令» ∨ «第三十四条の三十七第四号ト（４）の命令» w «命令» ∨
-  «第三十四条の三十七第四号ト（５）の命令» w «命令» ∨ «第三十四条の三十七第四号ト（６）の命令» w «命令» ∨
-  «第三十四条の三十七第四号ト（７）の命令» w «命令» ∨ «第三十四条の三十七第四号ト（８）の命令» w «命令» ∨
-  «第三十四条の三十七第四号ト（９）の命令» w «命令» ∨ «第三十四条の三十七第四号ト（１０）の命令» w «命令» ∨
-  «第三十四条の三十七第四号ト（１１）の命令» w «命令»
-
-instance (w : «第三十四条の三十七の審査の事実») (m : Ref «第三十四条の三十七の解任等の命令») :
-    Decidable («第三十四条の三十七第四号トに掲げる命令» w m) := by
-  unfold «第三十四条の三十七第四号トに掲げる命令»; infer_instance
-
 /-- 第四号チ: 法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、
 農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法、出資の受入れ、預り金及び金利等の取締りに関する法律
 若しくは金融サービスの提供及び利用環境の整備等に関する法律（`named%` の法令）。 -/
-@[provision "34_37/1/4/8"]
+@[provision "34_37/1/4/8", term "法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法、出資の受入れ、預り金及び金利等の取締りに関する法律（昭和二十九年法律第百九十五号）若しくは金融サービスの提供及び利用環境の整備等に関する法律"
+    en "the laws listed in item 4(h)"]
 def «第三十四条の三十七第四号チに規定する法律» : List (Ref «刑法».«法令») :=
   [named% "銀行法", named% "長期信用銀行法", named% "信用金庫法", named% "労働金庫法", named% "中小企業等協同組合法",
    named% "協同組合による金融事業に関する法律", named% "農業協同組合法", named% "水産業協同組合法",
@@ -1066,7 +1038,8 @@ def «第三十四条の三十七第四号チに規定する法律» : List (Ref
 
 /-- 第四号チ・第五号ロ: その刑が、チに規定する法律又はこれらに相当する外国の法令の規定に違反し処せられた罰金の刑
 （これに相当する外国の法令による刑を含む。）である。 -/
-@[provision "34_37/1/4/8"]
+@[provision "34_37/1/4/8", term "法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法、出資の受入れ、預り金及び金利等の取締りに関する法律（昭和二十九年法律第百九十五号）若しくは金融サービスの提供及び利用環境の整備等に関する法律又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ"
+    en "sentenced to a fine for violating the listed laws or equivalent foreign laws"]
 def «第三十四条の三十七_チに規定する法令の規定に違反した罰金の刑» (w : «第三十四条の三十七の審査の事実»)
     («刑» : Ref «刑法».«刑») : Prop :=
   «刑法».«罰金の刑である» w.«to刑の事実» «刑» ∧
@@ -1080,8 +1053,8 @@ instance (w : «第三十四条の三十七の審査の事実») (k : Ref «刑�
 
 /-- 第四号ハ・チ: その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない（執行を終わつて
 いないときを含む。）。 -/
-@[provision "34_37/1/4/3", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日"
-    en "date on which execution of the sentence was completed or ceased to apply"]
+@[provision "34_37/1/4/3", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない"
+    en "five years have not passed since execution of the sentence was completed or ceased to apply"]
 def «第三十四条の三十七_執行を終わつた日から五年を経過しない» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
     («刑» : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» «刑» with
@@ -1096,7 +1069,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (k :
 
 /-- 第四号イ: 精神の機能の障害により銀行代理業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことが
 できない者。 -/
-@[provision "34_37/1/4/1"]
+@[provision "34_37/1/4/1", term "精神の機能の障害により銀行代理業を適正に行うに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者"
+    en "person unable, due to a mental impairment, to properly perform the cognition, judgment and communication necessary for bank agency business"]
 def «第三十四条の三十七第四号イ» (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_銀行代理業を適正に行うに当たつて必要な認知判断及び意思疎通を適切に行うことができない» «者» = true
 
@@ -1105,7 +1079,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第四号イ»; infer_instance
 
 /-- 第四号ロ: 破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者（審査の日において）。 -/
-@[provision "34_37/1/4/2"]
+@[provision "34_37/1/4/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者"
+    en "person subject to bankruptcy proceedings who has not been rehabilitated, or treated likewise under foreign law"]
 def «第三十四条の三十七第四号ロ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   «破産法».«破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者»
@@ -1117,7 +1092,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-- 第四号ハ: 拘禁刑以上の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の
 執行を受けることがなくなつた日から五年を経過しない者。 -/
-@[provision "34_37/1/4/3"]
+@[provision "34_37/1/4/3", term "拘禁刑以上の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "person sentenced to imprisonment or heavier within the last five years"]
 def «第三十四条の三十七第四号ハ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   ∃ k ∈ w.«処せられた刑» «者»,
@@ -1130,15 +1106,15 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-- 第四号ニ: 取締役、執行役、会計参与、監査役、会計監査人、理事、監事若しくはこれらに準ずる者又は日本における代表者
 （役員等）に当たる地位。 -/
-@[provision "34_37/1/4/4"]
+@[provision "34_37/1/4/4", term "取締役、執行役、会計参与、監査役、会計監査人、理事、監事若しくはこれらに準ずる者又は日本における代表者"
+    en "director, executive officer, accounting advisor, company auditor, financial auditor, board member, auditor or equivalent, or representative in Japan"]
 def «第三十四条の三十七第四号ニの役員等の地位» : List «民法».«法人における地位» :=
   [.«取締役», .«執行役», .«会計参与», .«監査役», .«会計監査人», .«理事», .«監事», .«これらに準ずる者»,
    .«日本における代表者»]
 
 /-- 第四号ニ: その者がその取消しの日前三十日以内にその法人の役員等であつた（現にその地位に就いているか、その地位を
 退いた日が取消しの日前三十日の日以後である。）。 -/
-@[provision "34_37/1/4/4", term "取消しの日前三十日以内にその法人の取締役、執行役、会計参与、監査役、会計監査人、理事、監事若しくはこれらに準ずる者又は日本における代表者であつた"
-    paraphrase "前三十日以内にその法人の取締役"
+@[provision "34_37/1/4/4", term "その取消しの日（更新の拒否の場合にあつては、当該更新の拒否の処分がなされた日。ヘ及び次号イにおいて同じ。）前三十日以内にその法人の取締役、執行役、会計参与、監査役、会計監査人、理事、監事若しくはこれらに準ずる者又は日本における代表者（法第四十七条第二項に規定する日本における代表者をいう。ト（１）において同じ。）であつた"
     en "was an officer, etc. of the corporation within thirty days before the date of revocation"]
 def «第三十四条の三十七_取消しの日前三十日以内に役員等であつた» (w : «第三十四条の三十七の審査の事実»)
     («法人» «者» : Ref «民法».«人») («処分» : Ref «第三十四条の三十七の取消し等の処分») : Prop :=
@@ -1152,7 +1128,8 @@ instance (w : «第三十四条の三十七の審査の事実») (c p : Ref «�
 
 /-- 第四号ニ: （１）から（１１）までのいずれかに該当する場合（取消し等の処分を受けた法人を状況の人から探す。）において、
 その取消しの日前三十日以内にその法人の役員等であつた者でその取消しの日から五年を経過しない者。 -/
-@[provision "34_37/1/4/4"]
+@[provision "34_37/1/4/4", term "次のいずれかに該当する場合において、その取消しの日（更新の拒否の場合にあつては、当該更新の拒否の処分がなされた日。ヘ及び次号イにおいて同じ。）前三十日以内にその法人の取締役、執行役、会計参与、監査役、会計監査人、理事、監事若しくはこれらに準ずる者又は日本における代表者（法第四十七条第二項に規定する日本における代表者をいう。ト（１）において同じ。）であつた者でその取消しの日から五年を経過しない者"
+    en "officer of a corporation whose licence etc. was revoked, within five years of the revocation"]
 def «第三十四条の三十七第四号ニ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   ∃ c ∈ w.«この状況の人», ∃ s ∈ w.«第三十四条の三十七_受けた取消し等の処分» c,
@@ -1165,7 +1142,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
   unfold «第三十四条の三十七第四号ニ»; infer_instance
 
 /-- 第四号ホ: ホに掲げる処分を受けた場合において、その取消しの日から五年を経過しない者。 -/
-@[provision "34_37/1/4/5"]
+@[provision "34_37/1/4/5", term "法第五十二条の十五第一項の規定により法第五十二条の九第一項若しくは第二項ただし書の認可を取り消された場合、法第五十二条の五十六第一項（長期信用銀行法第十七条、信用金庫法第八十九条第五項、労働金庫法第九十四条第三項、協同組合による金融事業に関する法律第六条の四の二第一項、農業協同組合法第九十二条の四第一項、水産業協同組合法第百八条第一項及び農林中央金庫法第九十五条の四第一項において準用する場合を含む。）の規定により法第五十二条の三十六第一項の許可、長期信用銀行法第十六条の五第一項の許可、信用金庫法第八十五条の二第一項の許可、労働金庫法第八十九条の三第一項の許可、協同組合による金融事業に関する法律第六条の三第一項の許可、農業協同組合法第九十二条の二第一項の許可、水産業協同組合法第百六条第一項の許可若しくは農林中央金庫法第九十五条の二第一項の許可を取り消された場合、長期信用銀行法第十七条において準用する法第五十二条の十五第一項の規定により長期信用銀行法第十六条の二の二第一項若しくは第二項ただし書の認可を取り消された場合、貸金業法第六条第一項の規定により同法第三条第一項の登録の更新を拒否され、若しくは同法第二十四条の六の四第一項若しくは第二十四条の六の五第一項の規定により同法第三条第一項の登録を取り消された場合又は金融サービスの提供及び利用環境の整備等に関する法律第三十八条第一項（第三号及び第四号を除く。）の規定により同法第十二条の登録を取り消された場合において、その取消しの日から五年を経過しない者"
+    en "person whose authorisation etc. was revoked within the last five years"]
 def «第三十四条の三十七第四号ホ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   ∃ s ∈ w.«第三十四条の三十七_受けた取消し等の処分» «者»,
@@ -1177,7 +1155,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
   unfold «第三十四条の三十七第四号ホ»; infer_instance
 
 /-- 第四号ヘ: ヘに掲げる外国の法令による処分を受けた場合において、その取消しの日から五年を経過しない者。 -/
-@[provision "34_37/1/4/6"]
+@[provision "34_37/1/4/6", term "法に相当する外国の法令の規定により当該外国において受けている法第五十二条の九第一項若しくは第二項ただし書若しくは法第五十二条の三十六第一項、貸金業法第三条第一項若しくは金融サービスの提供及び利用環境の整備等に関する法律第十二条と同種類の認可、許可若しくは登録（同条と同種類の登録にあつては、預金等媒介業務又は貸金業貸付媒介業務の種別と同種類の種別に係るものに限る。）を取り消され、又は当該認可、許可若しくは登録の更新を拒否された場合において、その取消しの日から五年を経過しない者"
+    en "person whose equivalent foreign authorisation etc. was revoked within the last five years"]
 def «第三十四条の三十七第四号ヘ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   ∃ s ∈ w.«第三十四条の三十七_受けた取消し等の処分» «者»,
@@ -1188,12 +1167,13 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
     Decidable («第三十四条の三十七第四号ヘ» d w p) := by
   unfold «第三十四条の三十七第四号ヘ»; infer_instance
 
-/-- 第四号ト: （１）から（１１）までに掲げる者であつて、その処分を受けた日から五年を経過しない者。 -/
-@[provision "34_37/1/4/7"]
+/-- 第四号ト: （１）から（１１）までに掲げる者（受けた解任等の命令はいずれもその種類（`«第三十四条の三十七_命令の種類»`）
+により（１）から（１１）までのいずれかに当たる。）であつて、その処分を受けた日から五年を経過しない者。 -/
+@[provision "34_37/1/4/7", term "次に掲げる者であつて、その処分を受けた日から五年を経過しない者"
+    en "person listed who received the disposition within the last five years"]
 def «第三十四条の三十七第四号ト» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
     Prop :=
   ∃ m ∈ w.«第三十四条の三十七_受けた解任等の命令» «者»,
-    «第三十四条の三十七第四号トに掲げる命令» w m ∧
     notYetElapsedYears (w.«第三十四条の三十七_処分を受けた日» m) 5 «審査の日»
 
 instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
@@ -1202,29 +1182,20 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-- 第四号チ・第五号ロ: チに規定する法律又はこれらに相当する外国の法令の規定に違反し、罰金の刑（相当する外国の法令による
 刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者。 -/
-@[provision "34_37/1/4/8"]
-def «第三十四条の三十七_チの罰金の刑から五年を経過しない» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
-    («者» : Ref «民法».«人») : Prop :=
+@[provision "34_37/1/4/8", term "法、長期信用銀行法、信用金庫法、労働金庫法、中小企業等協同組合法、協同組合による金融事業に関する法律、農業協同組合法、水産業協同組合法、農林中央金庫法、貸金業法、出資の受入れ、預り金及び金利等の取締りに関する法律（昭和二十九年法律第百九十五号）若しくは金融サービスの提供及び利用環境の整備等に関する法律又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "person fined for violating the listed laws within the last five years"]
+def «第三十四条の三十七第四号チ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
+    Prop :=
   ∃ k ∈ w.«処せられた刑» «者»,
     «第三十四条の三十七_チに規定する法令の規定に違反した罰金の刑» w k ∧
     «第三十四条の三十七_執行を終わつた日から五年を経過しない» «審査の日» w k
 
 instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の三十七_チの罰金の刑から五年を経過しない» d w p) := by
-  unfold «第三十四条の三十七_チの罰金の刑から五年を経過しない»; infer_instance
-
-/-- 第四号チ: その者について。 -/
-@[provision "34_37/1/4/8"]
-def «第三十四条の三十七第四号チ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («者» : Ref «民法».«人») :
-    Prop :=
-  «第三十四条の三十七_チの罰金の刑から五年を経過しない» «審査の日» w «者»
-
-instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第四号チ» d w p) := by
   unfold «第三十四条の三十七第四号チ»; infer_instance
 
-/-- 第四号ロからチまでのいずれかに該当する。 -/
-@[provision "34_37/1/4"]
+/-- 第五号ニ・第四号: 前号（第四号）ロからチまでのいずれかに該当する者。 -/
+@[provision "34_37/1/5/4", term "前号ロからチまでのいずれかに該当する者" en "person falling under any of (b) to (h) of the preceding item"]
 def «第三十四条の三十七第四号ロからチまでのいずれか» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
     («者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七第四号ロ» «審査の日» w «者» ∨ «第三十四条の三十七第四号ハ» «審査の日» w «者» ∨
@@ -1237,7 +1208,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
   unfold «第三十四条の三十七第四号ロからチまでのいずれか»; infer_instance
 
 /-- 第四号: 申請者が個人であるときは、イからチまでのいずれにも該当しないこと。 -/
-@[provision "34_37/1/4"]
+@[provision "34_37/1/4", term "申請者が個人であるときは、次のいずれにも該当しないこと"
+    en "if the applicant is an individual, falling under none of the following"]
 def «第三十四条の三十七第四号の事項» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七_申請者が個人である» w «申請者» →
@@ -1251,7 +1223,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 /-! ## 第五号 法人である申請者 -/
 
 /-- 第五号イ: 前号ニ（１）から（１１）までのいずれかに該当する場合において、その取消しの日から五年を経過しない者。 -/
-@[provision "34_37/1/5/1"]
+@[provision "34_37/1/5/1", term "前号ニ（１）から（１１）までのいずれかに該当する場合において、その取消しの日から五年を経過しない者"
+    en "corporation whose licence etc. was revoked within the last five years"]
 def «第三十四条の三十七第五号イ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   ∃ s ∈ w.«第三十四条の三十七_受けた取消し等の処分» «申請者»,
@@ -1264,10 +1237,11 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-- 第五号ロ: 前号チに規定する法律の規定又はこれらに相当する外国の法令の規定に違反し、罰金の刑に処せられ、その刑の執行を
 終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者。 -/
-@[provision "34_37/1/5/2"]
+@[provision "34_37/1/5/2", term "前号チに規定する法律の規定又はこれらに相当する外国の法令の規定に違反し、罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
+    en "corporation fined for violating the listed laws within the last five years"]
 def «第三十四条の三十七第五号ロ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
-  «第三十四条の三十七_チの罰金の刑から五年を経過しない» «審査の日» w «申請者»
+  «第三十四条の三十七第四号チ» «審査の日» w «申請者»
 
 instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第五号ロ» d w p) := by
@@ -1275,7 +1249,7 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-- 第五号ハ・ニ: その者が申請者の役員（第三十四条の三十四第一項第二号イ。役員が法人であるときは、その職務を行うべき者を
 含む。）である。 -/
-@[provision "34_37/1/5/3"]
+@[provision "34_37/1/5/3", term "役員" en "officer"]
 def «第三十四条の三十七_役員» (w : «第三十四条の三十七の審査の事実») («申請者» «役員» : Ref «民法».«人») : Prop :=
   «第三十四条の三十四_役員» w.«to第三十四条の三十四の添付書類の事実» «申請者» «役員»
 
@@ -1285,7 +1259,8 @@ instance (w : «第三十四条の三十七の審査の事実») (c p : Ref «�
 
 /-- 第五号ハ: 役員のうちに精神の機能の障害のため銀行代理業に係る職務を適正に執行するに当たつて必要な認知、判断及び
 意思疎通を適切に行うことができない者のある者（役員は状況の人から探す。）。 -/
-@[provision "34_37/1/5/3"]
+@[provision "34_37/1/5/3", term "役員のうちに精神の機能の障害のため銀行代理業に係る職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者のある者"
+    en "corporation having among its officers a person unable, due to a mental impairment, to perform duties properly"]
 def «第三十四条の三十七第五号ハ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«この状況の人», «第三十四条の三十七_役員» w «申請者» r ∧
     w.«第三十四条の三十七_職務を適正に執行するに当たつて必要な認知判断及び意思疎通を適切に行うことができない» r = true
@@ -1295,7 +1270,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第五号ハ»; infer_instance
 
 /-- 第五号ニ: 役員のうちに前号ロからチまでのいずれかに該当する者のある者（役員は状況の人から探す。）。 -/
-@[provision "34_37/1/5/4"]
+@[provision "34_37/1/5/4", term "役員のうちに前号ロからチまでのいずれかに該当する者のある者"
+    en "corporation having among its officers a person falling under any of (b) to (h) of the preceding item"]
 def «第三十四条の三十七第五号ニ» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   ∃ r ∈ w.«この状況の人», «第三十四条の三十七_役員» w «申請者» r ∧
@@ -1306,7 +1282,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
   unfold «第三十四条の三十七第五号ニ»; infer_instance
 
 /-- 第五号: 申請者が法人であるときは、イからニまでのいずれにも該当しないこと。 -/
-@[provision "34_37/1/5"]
+@[provision "34_37/1/5", term "申請者が法人であるときは、次のいずれにも該当しないこと"
+    en "if the applicant is a corporation, falling under none of the following"]
 def «第三十四条の三十七第五号の事項» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の三十七_申請者が法人である» w «申請者» →
@@ -1321,20 +1298,34 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 
 /-! ## 第六号 -/
 
-/-- 第六号・第七号: 申請者が銀行代理業のほかに業務（兼業業務）を営み、主たる兼業業務の内容が信用の供与を行う業務で
-ある（b = true）か、それ以外である（b = false）。 -/
-@[provision "34_37/1/6"]
-def «第三十四条の三十七_主たる兼業業務の区分» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人»)
-    (b : Bool) : Prop :=
+/-- 第六号: 申請者が銀行代理業のほかに業務（兼業業務）を営み、主たる兼業業務の内容が資金の貸付け、手形の割引、債務の
+保証又は手形の引受けその他の信用の供与を行う業務以外である場合。 -/
+@[provision "34_37/1/6", term "主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務以外である場合"
+    en "where the principal side business is other than extending credit"]
+def «第三十四条の三十七第六号_信用の供与を行う業務以外である場合» (w : «第三十四条の三十七の審査の事実»)
+    («申請者» : Ref «民法».«人») : Prop :=
   w.«銀行代理業のほかに業務を営む» «申請者» = true ∧
-  w.«第三十四条の三十七_主たる兼業業務が信用の供与を行う業務である» «申請者» = b
+  w.«第三十四条の三十七_主たる兼業業務が信用の供与を行う業務である» «申請者» = false
 
-instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») (b : Bool) :
-    Decidable («第三十四条の三十七_主たる兼業業務の区分» w p b) := by
-  unfold «第三十四条の三十七_主たる兼業業務の区分»; infer_instance
+instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
+    Decidable («第三十四条の三十七第六号_信用の供与を行う業務以外である場合» w p) := by
+  unfold «第三十四条の三十七第六号_信用の供与を行う業務以外である場合»; infer_instance
+
+/-- 第七号: 申請者が銀行代理業のほかに業務（兼業業務）を営み、主たる兼業業務の内容が資金の貸付け、手形の割引、債務の
+保証又は手形の引受けその他の信用の供与を行う業務である場合。 -/
+@[provision "34_37/1/7", term "主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務である場合"
+    en "where the principal side business is extending credit"]
+def «第三十四条の三十七第七号_信用の供与を行う業務である場合» (w : «第三十四条の三十七の審査の事実»)
+    («申請者» : Ref «民法».«人») : Prop :=
+  w.«銀行代理業のほかに業務を営む» «申請者» = true ∧
+  w.«第三十四条の三十七_主たる兼業業務が信用の供与を行う業務である» «申請者» = true
+
+instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
+    Decidable («第三十四条の三十七第七号_信用の供与を行う業務である場合» w p) := by
+  unfold «第三十四条の三十七第七号_信用の供与を行う業務である場合»; infer_instance
 
 /-- 第六号イ: 兼業業務の内容が法令に抵触するものであること。 -/
-@[provision "34_37/1/6/1", term "兼業業務の内容が法令に抵触する" en "side business conflicting with laws"
+@[provision "34_37/1/6/1", term "兼業業務の内容が法令に抵触するものであること" en "the side business conflicting with laws"
     status "open"]
 def «第三十四条の三十七第六号イ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_兼業業務の内容が法令に抵触する» «申請者» = true
@@ -1344,8 +1335,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
   unfold «第三十四条の三十七第六号イ»; infer_instance
 
 /-- 第六号ロ: 兼業業務の内容が銀行代理業者としての社会的信用を損なうおそれがあること。 -/
-@[provision "34_37/1/6/2", term "銀行代理業者としての社会的信用を損なうおそれ"
-    en "risk of damaging social credibility as a bank agent" status "open"]
+@[provision "34_37/1/6/2", term "兼業業務の内容が銀行代理業者としての社会的信用を損なうおそれがあること"
+    en "the side business risking damage to social credibility as a bank agent" status "open"]
 def «第三十四条の三十七第六号ロ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_兼業業務の内容が社会的信用を損なうおそれがある» «申請者» = true
 
@@ -1353,40 +1344,26 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七第六号ロ» w p) := by
   unfold «第三十四条の三十七第六号ロ»; infer_instance
 
-/-- 第六号ハ: 規格化された貸付商品の貸付けの金額の上限（一千万円）。 -/
-@[provision "34_37/1/6/3"]
-def «第三十四条の三十七第六号ハの貸付けの金額の上限» : Nat := 10000000
-
-/-- 第六号ハ: 「規格化された貸付商品」（資金需要者に関する財務情報の機械的処理のみにより、貸付けの可否及び貸付条件が
-設定されることがあらかじめ決められている貸付商品）であつて、その契約の締結に係る審査に関与しないもの。 -/
-@[provision "34_37/1/6/3", term "規格化された貸付商品" en "standardised loan product"]
-def «第三十四条の三十七_規格化された貸付商品であつて審査に関与しない» (w : «第三十四条の三十七の審査の事実»)
-    («行為» : Ref «銀行代理行為») : Prop :=
-  w.«第三十四条の三十七_規格化された貸付商品である» «行為» = true ∧
-  w.«第三十四条の三十七_契約の締結に係る審査に関与する» «行為» = false
-
-instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀行代理行為») :
-    Decidable («第三十四条の三十七_規格化された貸付商品であつて審査に関与しない» w a) := by
-  unfold «第三十四条の三十七_規格化された貸付商品であつて審査に関与しない»; infer_instance
-
 /-- 第六号ハ: 事業の用に供するための資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介（所属銀行が受け入れた
 その顧客の預金等又は国債を担保として行う契約に係るもの及び規格化された貸付商品（貸付けの金額が一千万円を上限とする
 ものに限る。）であつてその契約の締結に係る審査に関与しないものを除く。）。 -/
-@[provision "34_37/1/6/3"]
+@[provision "34_37/1/6/3", term "事業の用に供するための資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介（所属銀行が受け入れたその顧客の預金等又は国債を担保として行う契約に係るもの及び規格化された貸付商品（資金需要者に関する財務情報の機械的処理のみにより、貸付けの可否及び貸付条件が設定されることがあらかじめ決められている貸付商品をいう。次号ロ（２）において同じ。）（貸付けの金額が一千万円を上限とするものに限る。）であつてその契約の締結に係る審査に関与しないものを除く。）"
+    en "agency or intermediation for business loans or bill discounting (with the stated exclusions)"]
 def «第三十四条の三十七第六号ハの事業性貸付けの代理又は媒介» (w : «第三十四条の三十七の審査の事実»)
     («行為» : Ref «銀行代理行為») : Prop :=
   «貸付け等の代理又は媒介» w.«to銀行代理業の事実» «行為» ∧
   w.«第三十四条の三十七_事業の用に供するための資金に係る» «行為» = true ∧
   ¬ w.«第三十四条の三十七_顧客の預金等又は国債を担保とする» «行為» = true ∧
-  ¬ («第三十四条の三十七_規格化された貸付商品であつて審査に関与しない» w «行為» ∧
-    w.«第三十四条の三十七_貸付けの金額の上限» «行為» ≤ «第三十四条の三十七第六号ハの貸付けの金額の上限»)
+  ¬ (w.«第三十四条の三十七_規格化された貸付商品である» «行為» = true ∧
+    w.«第三十四条の三十七_貸付けの金額の上限» «行為» ≤ 10000000 ∧
+    w.«第三十四条の三十七_契約の締結に係る審査に関与する» «行為» = false)
 
 instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀行代理行為») :
     Decidable («第三十四条の三十七第六号ハの事業性貸付けの代理又は媒介» w a) := by
   unfold «第三十四条の三十七第六号ハの事業性貸付けの代理又は媒介»; infer_instance
 
 /-- 第六号ハ括弧書: 金融庁長官が定める者（委任事項）。 -/
-@[provision "34_37/1/6/3", term "金融庁長官が定める者" context "第六号ハ"
+@[provision "34_37/1/6/3", term "金融庁長官が定める者"
     en "is a person designated by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第三十四条の三十七第六号ハ_金融庁長官が定める者» (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
@@ -1398,9 +1375,10 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第六号ハ括弧書: 申請者が保険会社その他金融庁長官が定める者である場合及び所属銀行から地域における人口の減少等に伴う
 当該所属銀行の営業所の廃止その他これに類するものを理由として委託を受けて銀行代理業を営む場合。 -/
-@[provision "34_37/1/6/3"]
+@[provision "34_37/1/6/3", term "申請者が保険会社その他金融庁長官が定める者である場合及び所属銀行から地域における人口の減少等に伴う当該所属銀行の営業所の廃止その他これに類するものを理由として委託を受けて銀行代理業を営む場合"
+    en "where the applicant is an insurance company or other designated person, or conducts the business on entrustment after a branch closure"]
 def «第三十四条の三十七第六号ハの除外» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
-  («第三十四条の三十七_申請者が法人である» w «申請者» ∧ «保険会社» w.«to子会社の範囲に関する事実» «申請者») ∨
+  («第三十四条の三十七_申請者が法人である» w «申請者» ∧ «保険会社» w.«to第十六条の二の事実» «申請者») ∨
   «第三十四条の三十七第六号ハ_金融庁長官が定める者» w «申請者» ∨
   w.«第三十四条の三十七_営業所の廃止等を理由として委託を受けて銀行代理業を営む» «申請者» = true
 
@@ -1411,7 +1389,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-- 第六号ハ: 銀行代理業の内容が事業性の貸付け等の代理又は媒介であることその他の兼業業務における顧客との間の取引関係に
 照らして、所属銀行と銀行代理業者の利益が相反する取引が行われる可能性があると認められるものであること（除外の場合を
 除く。）。 -/
-@[provision "34_37/1/6/3", term "所属銀行と銀行代理業者の利益が相反する取引が行われる可能性"
+@[provision "34_37/1/6/3", term "銀行代理業の内容が、事業の用に供するための資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介（所属銀行が受け入れたその顧客の預金等又は国債を担保として行う契約に係るもの及び規格化された貸付商品（資金需要者に関する財務情報の機械的処理のみにより、貸付けの可否及び貸付条件が設定されることがあらかじめ決められている貸付商品をいう。次号ロ（２）において同じ。）（貸付けの金額が一千万円を上限とするものに限る。）であつてその契約の締結に係る審査に関与しないものを除く。）であることその他の兼業業務における顧客との間の取引関係に照らして、所属銀行と銀行代理業者の利益が相反する取引が行われる可能性があると認められるものであること（申請者が保険会社その他金融庁長官が定める者である場合及び所属銀行から地域における人口の減少等に伴う当該所属銀行の営業所の廃止その他これに類するものを理由として委託を受けて銀行代理業を営む場合を除く。）"
     en "possibility of conflict-of-interest transactions between the principal bank and the bank agent" status "open"]
 def «第三十四条の三十七第六号ハ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   ¬ «第三十四条の三十七第六号ハの除外» w «申請者» ∧
@@ -1424,7 +1402,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第六号ニ: 兼業業務による取引上の優越的地位を不当に利用して、銀行代理業に係る顧客の保護に欠ける行為が行われるおそれが
 あると認められること。 -/
-@[provision "34_37/1/6/4", term "兼業業務による取引上の優越的地位を不当に利用して、銀行代理業に係る顧客の保護に欠ける行為が行われるおそれがあると認められる" en "is recognised as risking acts that fail to protect bank agency customers through unfair use of a dominant bargaining position in the side business" status "open"]
+@[provision "34_37/1/6/4", term "兼業業務による取引上の優越的地位を不当に利用して、銀行代理業に係る顧客の保護に欠ける行為が行われるおそれがあると認められること" en "is recognised as risking acts that fail to protect bank agency customers through unfair use of a dominant bargaining position in the side business" status "open"]
 def «第三十四条の三十七第六号ニ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_優越的地位を不当に利用して顧客の保護に欠ける行為が行われるおそれがある» «申請者» = true
 
@@ -1434,7 +1412,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第六号ホ: その他銀行代理業の内容に照らして兼業業務を営むことが顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な
 遂行に支障を及ぼす行為が行われるおそれがあると認められること。 -/
-@[provision "34_37/1/6/5", term "兼業業務を営むことが顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼす行為が行われるおそれがあると認められる" en "is recognised as risking that conducting the side business fails to protect customers or impairs the sound and proper conduct of the principal bank's business" status "open"]
+@[provision "34_37/1/6/5", term "その他銀行代理業の内容に照らして兼業業務を営むことが顧客の保護に欠け、又は所属銀行の業務の健全かつ適切な遂行に支障を及ぼす行為が行われるおそれがあると認められること" en "is recognised as risking that conducting the side business fails to protect customers or impairs the sound and proper conduct of the principal bank's business" status "open"]
 def «第三十四条の三十七第六号ホ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_その他顧客の保護に欠け又は所属銀行の業務に支障を及ぼすおそれがある» «申請者» = true
 
@@ -1442,8 +1420,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
     Decidable («第三十四条の三十七第六号ホ» w p) := by
   unfold «第三十四条の三十七第六号ホ»; infer_instance
 
-/-- 第六号イからホまでのいずれかに該当する。 -/
-@[provision "34_37/1/6"]
+/-- 第六号・第七号括弧書: 第六号イからホまでのいずれかに該当する（「ない」は第六号・第七号の事項が述べる。）。 -/
+@[provision "34_37/1/7", term "前号イからホまでのいずれにも該当し" en "falling under any of (a) to (e) of the preceding item"]
 def «第三十四条の三十七第六号イからホまでのいずれか» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   «第三十四条の三十七第六号イ» w «申請者» ∨ «第三十四条の三十七第六号ロ» w «申請者» ∨ «第三十四条の三十七第六号ハ» w «申請者» ∨
@@ -1455,9 +1433,10 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第六号: 主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務以外
 である場合においては、イからホまでのいずれにも該当しないこと。 -/
-@[provision "34_37/1/6"]
+@[provision "34_37/1/6", term "主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務以外である場合においては、次のいずれにも該当しないこと"
+    en "where the principal side business is other than extending credit, falling under none of the following"]
 def «第三十四条の三十七第六号の事項» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第三十四条の三十七_主たる兼業業務の区分» w «申請者» false → ¬ «第三十四条の三十七第六号イからホまでのいずれか» w «申請者»
+  «第三十四条の三十七第六号_信用の供与を行う業務以外である場合» w «申請者» → ¬ «第三十四条の三十七第六号イからホまでのいずれか» w «申請者»
 
 instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の三十七第六号の事項» w p) := by
@@ -1466,7 +1445,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-! ## 第七号 -/
 
 /-- 第七号イ: 所属銀行が受け入れたその顧客の預金等又は国債を担保として行う契約に係るものであること。 -/
-@[provision "34_37/1/7/1"]
+@[provision "34_37/1/7/1", term "所属銀行が受け入れたその顧客の預金等又は国債を担保として行う契約に係るものであること"
+    en "relating to a contract secured by the customer's deposits or government bonds"]
 def «第三十四条の三十七第七号イ» (w : «第三十四条の三十七の審査の事実») («行為» : Ref «銀行代理行為») : Prop :=
   w.«第三十四条の三十七_顧客の預金等又は国債を担保とする» «行為» = true
 
@@ -1475,7 +1455,8 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
   unfold «第三十四条の三十七第七号イ»; infer_instance
 
 /-- 第七号ロ（１）: 貸付資金で購入する物品又は物件を担保として行う貸付契約に係るものであること。 -/
-@[provision "34_37/1/7/2/1"]
+@[provision "34_37/1/7/2/1", term "貸付資金で購入する物品又は物件を担保として行う貸付契約に係るものであること"
+    en "relating to a loan contract secured by goods purchased with the loan"]
 def «第三十四条の三十七第七号ロ（１）» (w : «第三十四条の三十七の審査の事実») («行為» : Ref «銀行代理行為») : Prop :=
   w.«第三十四条の三十七_貸付資金で購入する物品又は物件を担保とする» «行為» = true
 
@@ -1484,9 +1465,11 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
   unfold «第三十四条の三十七第七号ロ（１）»; infer_instance
 
 /-- 第七号ロ（２）: 規格化された貸付商品であつてその契約の締結に係る審査に関与するものでないこと。 -/
-@[provision "34_37/1/7/2/2"]
+@[provision "34_37/1/7/2/2", term "規格化された貸付商品であつてその契約の締結に係る審査に関与するものでないこと"
+    en "being a standardised loan product without involvement in the screening"]
 def «第三十四条の三十七第七号ロ（２）» (w : «第三十四条の三十七の審査の事実») («行為» : Ref «銀行代理行為») : Prop :=
-  «第三十四条の三十七_規格化された貸付商品であつて審査に関与しない» w «行為»
+  w.«第三十四条の三十七_規格化された貸付商品である» «行為» = true ∧
+  w.«第三十四条の三十七_契約の締結に係る審査に関与する» «行為» = false
 
 instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀行代理行為») :
     Decidable («第三十四条の三十七第七号ロ（２）» w a) := by
@@ -1495,7 +1478,8 @@ instance (w : «第三十四条の三十七の審査の事実») (a : Ref «銀�
 /-- 第七号ロ（３）: 兼業業務として信用の供与を行つている顧客に対し、銀行代理業に係る資金の貸付け又は手形の割引を内容と
 する契約の締結の代理又は媒介を行うときは、あらかじめ顧客の書面又は電磁的方法による同意を得て、所属銀行に対し、兼業業務
 における信用の供与の残高その他の重要な事項を告げることとしていること。 -/
-@[provision "34_37/1/7/2/3"]
+@[provision "34_37/1/7/2/3", term "兼業業務として信用の供与を行つている顧客に対し、銀行代理業に係る資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介を行うときは、あらかじめ顧客の書面又は電磁的方法による同意を得て、所属銀行に対し、兼業業務における信用の供与の残高その他の所属銀行が契約の締結の判断に影響を及ぼすこととなる重要な事項を告げることとしていること"
+    en "having arranged to notify the principal bank of important matters with the customer's consent"]
 def «第三十四条の三十七第七号ロ（３）» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の三十七_同意を得て所属銀行に重要な事項を告げることとしている» «申請者» = true
 
@@ -1505,7 +1489,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第七号ロ: 事業の用に供するための資金の貸付け又は手形の割引以外を内容とする契約の締結の代理又は媒介であつて、（１）
 から（３）までのいずれにも該当すること（イに該当する場合を除く。）。 -/
-@[provision "34_37/1/7/2"]
+@[provision "34_37/1/7/2", term "事業の用に供するための資金の貸付け又は手形の割引以外を内容とする契約の締結の代理又は媒介であつて、次のいずれにも該当すること（イに該当する場合を除く。）"
+    en "agency or intermediation for contracts other than business loans or bill discounting, meeting all of the following"]
 def «第三十四条の三十七第七号ロ» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人»)
     («行為» : Ref «銀行代理行為») : Prop :=
   ¬ «第三十四条の三十七第七号イ» w «行為» ∧
@@ -1519,7 +1504,8 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第七号: 銀行代理業として行う法第二条第十四項第二号に掲げる行為の内容及び方法が、いずれもイ又はロのいずれかに該当
 する。 -/
-@[provision "34_37/1/7"]
+@[provision "34_37/1/7", term "銀行代理業として行う法第二条第十四項第二号に掲げる行為の内容及び方法が次のいずれかに該当する"
+    en "the content and method of the acts in Article 2(14)(ii) performed as bank agency business fall under either of the following"]
 def «第三十四条の三十七第七号_貸付け等の内容及び方法» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   ∀ a ∈ w.«第三十四条の三十七_行おうとする行為» «申請者»,
@@ -1532,7 +1518,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 
 /-- 第七号括弧書: その業務について所属銀行と銀行代理業者の利益が相反する取引が行われる可能性がないと認められる
 （判断を要する事項）。 -/
-@[provision "34_37/1/7", term "利益が相反する取引が行われる可能性がないと認められる場合"
+@[provision "34_37/1/7", term "その業務について所属銀行と銀行代理業者の利益が相反する取引が行われる可能性がないと認められる場合"
     en "case where no possibility of conflict-of-interest transactions is recognised" status "open"]
 def «第三十四条の三十七第七号_利益相反の可能性がない» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») :
     Prop :=
@@ -1545,9 +1531,10 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-- 第七号: 主たる兼業業務の内容が信用の供与を行う業務である場合においては、前号イ、ロ、ニ及びホのいずれにも該当せず、
 かつ、法第二条第十四項第二号に掲げる行為の内容及び方法がイ又はロのいずれかに該当すること（その業務について利益が相反
 する取引が行われる可能性がないと認められる場合にあつては、前号イからホまでのいずれにも該当しないこと。）。 -/
-@[provision "34_37/1/7"]
+@[provision "34_37/1/7", term "主たる兼業業務の内容が資金の貸付け、手形の割引、債務の保証又は手形の引受けその他の信用の供与を行う業務である場合においては、前号イ、ロ、ニ及びホのいずれにも該当せず、かつ、銀行代理業として行う法第二条第十四項第二号に掲げる行為の内容及び方法が次のいずれかに該当すること（その業務について所属銀行と銀行代理業者の利益が相反する取引が行われる可能性がないと認められる場合にあつては、前号イからホまでのいずれにも該当しないこと。）"
+    en "where the principal side business is extending credit, the conditions of item 7"]
 def «第三十四条の三十七第七号の事項» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第三十四条の三十七_主たる兼業業務の区分» w «申請者» true →
+  «第三十四条の三十七第七号_信用の供与を行う業務である場合» w «申請者» →
     if «第三十四条の三十七第七号_利益相反の可能性がない» w «申請者» then
       ¬ «第三十四条の三十七第六号イからホまでのいずれか» w «申請者»
     else
@@ -1562,7 +1549,7 @@ instance (w : «第三十四条の三十七の審査の事実») (p : Ref «民�
 /-! ## 柱書 配慮の義務 -/
 
 /-- 柱書: 各号に掲げる事項のすべてに該当する（第二号はその申請書による。）。 -/
-@[provision "34_37/1"]
+@[provision "34_37/1", term "次に掲げる事項" en "the matters listed"]
 def «第三十四条の三十七各号の事項に該当する» («審査の日» : Date) (w : «第三十四条の三十七の審査の事実»)
     («申請者» : Ref «民法».«人») («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十七第一号の事項» w «申請者» ∧ «第三十四条の三十七第二号の事項» w «申請者» «申請書» ∧
@@ -1577,8 +1564,8 @@ instance (d : Date) (w : «第三十四条の三十七の審査の事実») (p :
 /-- 柱書: 金融庁長官等は、法第五十二条の三十六第一項に規定する許可の申請があつた場合において、法第五十二条の三十八第一項の
 規定による審査をするときは、次に掲げる事項に配慮するものとする。義務を負うのはその審査の権限を法第五十九条により行う
 行政機関（金融庁長官等であるとき）であり、期限の定めはなく、特定の者に対して負うものではない。 -/
-@[provision "34_37/1", term "次に掲げる事項に配慮する" context "銀行代理業の許可の審査"
-    en "considerations in examining bank agency permission"]
+@[provision "34_37/1", term "金融庁長官等は、法第五十二条の三十六第一項に規定する許可の申請があつた場合において、法第五十二条の三十八第一項の規定による審査をするときは、次に掲げる事項に配慮するものとする"
+    en "the duty to consider the listed matters when examining an application for bank agency permission"]
 def «第三十四条の三十七の配慮義務» (w : «第三十四条の三十七の審査の事実») («申請者» : Ref «民法».«人»)
     («申請書» : Ref «銀行代理業の許可申請書») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の三十七_許可の申請について審査をする» w «申請者» «申請書» then

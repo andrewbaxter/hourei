@@ -24,7 +24,7 @@ import Law.L336AC0000000159.Art35_3_60
   ものを含み、取消し等によつて登録が効力を失つたものを含まない。）をその者の事実とする。
 * 法人であるかは `«民法».«人の事実»` の `«人としての事実»` により `«民法».«法人»` による。
 * ただし書の「第三十五条の三の六十第一項第四号の団体」は同条の `«第三十五条の三の六十».«第一項第四号の団体»`
-  をその者について呼ぶ（第八条の人の事実 `«国、地方公共団体又は団体の別»` による。）。
+  をその者について呼ぶ（第八条の人の事実 `«国又は地方公共団体である»`・`«次の団体である»`・`«団体の別»` による。）。
 * 第三十五条の三の六十第一項（適用除外）: 「業として営む」は第三十条の `«包括信用購入あつせん業者»` で判断し、同項の
   適用除外はその定義（主体として行う取引のうち適用除外に当たらない包括信用購入あつせんだけを数える。第十一条と
   同じ。）を通じて入る。国・地方公共団体（同項第三号）や、構成員に対してだけ行う団体（同項第四号）は登録を要しない。
@@ -38,7 +38,7 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 /-- 第一項: 包括信用購入あつせん業者登録簿。 -/
-@[provision "31/1", entity]
+@[provision "31/1", term "登録簿" en "register", entity]
 structure «包括信用購入あつせん業者登録簿の実体» where
   deriving Repr, DecidableEq
 
@@ -58,8 +58,8 @@ attribute [provision "31/1", term "包括信用購入あつせん業者登録簿
 
 /-- 第一項: 「登録包括信用購入あつせん業者」とは、経済産業省に備える包括信用購入あつせん業者登録簿に
 登録を受けた法人をいう。 -/
-@[provision "31/1", term "登録包括信用購入あつせん業者"
-    en "registered comprehensive credit purchase intermediary"]
+@[provision "31/1", term "経済産業省に備える包括信用購入あつせん業者登録簿に登録を受けた法人（以下「登録包括信用購入あつせん業者」という。）"
+    en "a juridical person registered in the register of comprehensive credit purchase intermediaries kept at the Ministry of Economy, Trade and Industry (hereinafter a \"registered comprehensive credit purchase intermediary\")"]
 def «登録包括信用購入あつせん業者» (w : «包括信用購入あつせんの登録に関する事実»)
     («登録包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «登録包括信用購入あつせん業者») ∧
@@ -73,7 +73,7 @@ namespace «第三十一条»
 
 /-- 第一項ただし書: ただし、第三十五条の三の六十第一項第四号の団体については、この限りでない（その者が
 同号の団体である。）。 -/
-@[provision "31/1"]
+@[provision "31/1", term "ただし、第三十五条の三の六十第一項第四号の団体については、この限りでない" en "provided that this does not apply to an organization under Article 35-3-60(1)(iv)"]
 def «ただし書» (w : «包括信用購入あつせんの登録に関する事実») («団体» : Ref «民法».«人») : Prop :=
   «第三十五条の三の六十».«第一項第四号の団体» w.«to第三章の適用除外に係る事実» «団体»
 
@@ -84,7 +84,8 @@ instance (w : «包括信用購入あつせんの登録に関する事実») (p 
 法人（登録包括信用購入あつせん業者）でなければ、業として営んではならない（ただし書の団体を除く。）。
 この禁止に違反する: その者が包括信用購入あつせんを業とする者（包括信用購入あつせん業者）であり、登録包括信用
 購入あつせん業者でなく、ただし書の団体でもない。 -/
-@[provision "31/1", term "包括信用購入あつせん業者の登録" paraphrase "業として営んではならない" en "registration of comprehensive credit purchase intermediaries"]
+@[provision "31/1", term "包括信用購入あつせんは、経済産業省に備える包括信用購入あつせん業者登録簿に登録を受けた法人（以下「登録包括信用購入あつせん業者」という。）でなければ、業として営んではならない"
+    en "no one other than a registered comprehensive credit purchase intermediary may engage in comprehensive credit purchase intermediation as a business"]
 def «禁止に違反する» (w : «包括信用購入あつせんの登録に関する事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧

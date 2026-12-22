@@ -58,16 +58,18 @@ namespace «第三十五条の三の二十七»
 /-! ## 事実 -/
 
 /-- 第一項: 現在の登録の有効期間の始まり。 -/
-@[provision "35_3_27/1"]
+@[provision "35_3_27/1", term "三年ごと" en "every three years (where the current three-year period of validity starts)"]
 inductive «有効期間の始まり» where
   /-- 第三十五条の三の二十三の登録（当初の登録）をした日。 -/
   | «第三十五条の三の二十三の登録» («登録の日» : Date)
   /-- 登録の更新がされた登録（従前の登録の有効期間の満了の日）。 -/
   | «登録の更新» («従前の登録の有効期間の満了の日» : Date)
   deriving Repr, DecidableEq
+attribute [provision "35_3_27/1", term "第三十五条の三の二十三の登録" en "the registration under Article 35-3-23 (the initial registration, by its date)"] «割賦販売法».«第三十五条の三の二十七».«有効期間の始まり».«第三十五条の三の二十三の登録»
+attribute [provision "35_3_27/4", term "登録の更新" en "renewal of the registration (by the expiry date of the prior period of validity)"] «割賦販売法».«第三十五条の三の二十七».«有効期間の始まり».«登録の更新»
 
 /-- 第三十五条の三の二十七の判断に要する、登録の有効期間と更新の申請に関する事実。 -/
-@[provision "35_3_27/1", situation]
+@[provision "35_3_27", situation]
 structure «第三十五条の三の二十七の事実» extends «第三十五条の三の二十五».«第三十五条の三の二十五の事実» where
   /-- 第一項: その者の現在の登録の有効期間の始まり。 -/
   «第三十五条の三の二十七_有効期間の始まり» : Ref «民法».«人» → «有効期間の始まり»
@@ -77,48 +79,49 @@ structure «第三十五条の三の二十七の事実» extends «第三十五�
   «第三十五条の三の二十七_更新の申請の日» : Ref «第三十五条の三の二十四の登録の申請» → Date
   /-- 第五項: その申請について納めた手数料の額（納めていなければ none）。 -/
   «第三十五条の三の二十七_納めた手数料の額» : Ref «第三十五条の三の二十四の登録の申請» → Option Nat
-attribute [provision "35_3_27/3", term "登録の有効期間の始まり" paraphrase "登録の有効期間" en "start of the current period of validity of the registration"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_有効期間の始まり»
-attribute [provision "35_3_27/3", term "第一項の更新の申請" paraphrase "第一項の更新の申請があつた場合" en "application for renewal"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_更新の申請»
-attribute [provision "35_3_27/3", term "更新の申請の日" paraphrase "第一項の更新の申請があつた場合" en "date of the renewal application"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_更新の申請の日»
-attribute [provision "35_3_27/5", term "納めた手数料の額" paraphrase "政令で定める額の手数料を納めなければならない" en "amount of the fee paid"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_納めた手数料の額»
+attribute [provision "35_3_27/3", term "同項の期間" en "the period under paragraph (1) (where the person's current period of validity starts)"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_有効期間の始まり»
+attribute [provision "35_3_27/3", term "第一項の更新の申請" en "application for renewal"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_更新の申請»
+attribute [provision "35_3_27/3", term "更新の申請" en "the application for renewal (its date)"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_更新の申請の日»
+attribute [provision "35_3_27/5", term "手数料を納め" en "pay the fee (the amount paid)"] «割賦販売法».«第三十五条の三の二十七».«第三十五条の三の二十七の事実».«第三十五条の三の二十七_納めた手数料の額»
 
 /-! ## 第一項・第四項 有効期間 -/
 
 /-- 第一項: 登録は三年ごとにその更新を受けなければならない（三年）。 -/
-@[provision "35_3_27/1", term "登録の更新の期間" context "個別信用購入あつせん業者" paraphrase "三年ごとにその更新を受けなければ" en "renewal period of registration"]
+@[provision "35_3_27/1", term "三年" en "three years"]
 def «更新の期間» : Period := .years 3
 
 /-- 第一項: 当初の登録の有効期間の満了の日（登録の日から三年。初日不算入。）。 -/
-@[provision "35_3_27/1"]
+@[provision "35_3_27/1", term "その期間の経過" en "the lapse of that period (the last day of the initial three years)"]
 def «当初の登録の有効期間の満了の日» («登録の日» : Date) : Date :=
   Period.lastDay «登録の日» «更新の期間»
 
 /-- 第四項: 登録の更新がされたときは、その登録の有効期間は、従前の登録の有効期間の満了の日の翌日から起算する
 （三年）。 -/
-@[provision "35_3_27/4"]
+@[provision "35_3_27/4", term "その登録の有効期間は、従前の登録の有効期間の満了の日の翌日から起算する"
+    en "the period of validity of that registration is counted from the day following the expiry of the prior period of validity"]
 def «更新後の登録の有効期間の満了の日» («従前の満了の日» : Date) : Date :=
   Period.endFrom («従前の満了の日».addDays 1) «更新の期間»
 
 /-- 第三項: その者の第一項の期間（「登録の有効期間」）の満了の日。 -/
-@[provision "35_3_27/3", term "登録の有効期間" context "個別信用購入あつせん業者"
-    en "period of validity of registration (individual credit purchase intermediary)"]
+@[provision "35_3_27/3", term "同項の期間（以下この条において「登録の有効期間」という。）の満了の日"
+    en "the expiry date of the period under that paragraph (the \"period of validity of registration\")"]
 def «登録の有効期間の満了の日» (w : «第三十五条の三の二十七の事実») («者» : Ref «民法».«人») : Date :=
   match w.«第三十五条の三の二十七_有効期間の始まり» «者» with
   | .«第三十五条の三の二十三の登録» d => «当初の登録の有効期間の満了の日» d
   | .«登録の更新» e => «更新後の登録の有効期間の満了の日» e
 
 /-- 更新の申請に対する処分の日（処分をしていなければ none）。 -/
-@[provision "35_3_27/3"]
+@[provision "35_3_27/3", term "その申請に対する処分" en "the disposition on that application (its date)"]
 def «更新の申請に対する処分の日» (w : «第三十五条の三の二十七の事実»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») : Option Date :=
   match w.«第三十五条の三の二十六_処分» «更新の申請» with
-  | .«登録» d => some d
-  | .«登録の拒否» d => some d
-  | .«処分をしていない» => none
+  | some (.«登録» d) => some d
+  | some (.«登録の拒否» d) => some d
+  | none => none
 
 /-- 第一項・第三項: その者について第一項の更新の申請があつた（第三十五条の三の二十四の準用により申請書を提出した
 者が、登録の有効期間の満了の日までに申請をした。）。 -/
-@[provision "35_3_27/3"]
+@[provision "35_3_27/3", term "第一項の更新の申請があつた" en "an application for renewal under paragraph (1) has been filed"]
 def «更新の申請があつた» (w : «第三十五条の三の二十七の事実») («申請者» : Ref «民法».«人»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «第三十五条の三の二十六».«第三十五条の三の二十四第一項の申請書を提出した者»
@@ -132,7 +135,8 @@ instance (w : «第三十五条の三の二十七の事実») (p : Ref «民法�
 /-- 第三項: 第一項の更新の申請があつた場合において、登録の有効期間の満了の日までにその申請に対する処分がされない
 ときは、従前の登録は、登録の有効期間の満了後もその処分がされるまでの間は、なおその効力を有する（基準日に
 ついて）。 -/
-@[provision "35_3_27/3", term "処分がされるまでの間の従前の登録の効力" context "個別信用購入あつせん業者" paraphrase "その処分がされるまでの間は、なおその効力を有する" en "continued validity of the prior registration pending disposition"]
+@[provision "35_3_27/3", term "第一項の更新の申請があつた場合において、同項の期間（以下この条において「登録の有効期間」という。）の満了の日までにその申請に対する処分がされないときは、従前の登録は、登録の有効期間の満了後もその処分がされるまでの間は、なおその効力を有する"
+    en "where an application for renewal under paragraph (1) has been filed and no disposition on it is made by the expiry of the period of validity, the prior registration remains in effect after that expiry until the disposition is made"]
 def «第三項_従前の登録がなお効力を有する» («基準日» : Date) (w : «第三十五条の三の二十七の事実»)
     («者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ (w.«第三十五条の三の二十七_更新の申請» «者»).toList,
@@ -146,7 +150,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十七の事�
 
 /-- 第一項・第四項: 基準日に、登録の更新がされて更新後の登録が効力を有する（更新をした日以後で、更新後の登録の
 有効期間の満了の日まで）。 -/
-@[provision "35_3_27/4"]
+@[provision "35_3_27/4", term "前項の場合において、登録の更新がされたときは、その登録の有効期間は、従前の登録の有効期間の満了の日の翌日から起算するものとする"
+    en "in the case of the preceding paragraph, where the registration is renewed, its period of validity is counted from the day following the expiry of the prior period of validity"]
 def «更新後の登録が効力を有する» («基準日» : Date) (w : «第三十五条の三の二十七の事実»)
     («者» : Ref «民法».«人») : Prop :=
   ∃ a ∈ (w.«第三十五条の三の二十七_更新の申請» «者»).toList,
@@ -161,8 +166,8 @@ instance («基準日» : Date) (w : «第三十五条の三の二十七の事�
 /-- 第一項: 第三十五条の三の二十三の登録は、三年ごとにその更新を受けなければ、その期間の経過によつて、その効力を
 失う。基準日に効力を失つている: 登録の有効期間の満了の日を過ぎ、第三項により従前の登録がなお効力を有するもの
 でも、更新後の登録が効力を有するものでもない。 -/
-@[provision "35_3_27/1", term "登録の更新" context "個別信用購入あつせん業者"
-    en "renewal of registration (individual credit purchase intermediary)"]
+@[provision "35_3_27/1", term "第三十五条の三の二十三の登録は、三年ごとにその更新を受けなければ、その期間の経過によつて、その効力を失う"
+    en "the registration under Article 35-3-23 ceases to be effective by the lapse of the period unless renewed every three years"]
 def «期間の経過によつて効力を失つている» («基準日» : Date) (w : «第三十五条の三の二十七の事実»)
     («者» : Ref «民法».«人») : Prop :=
   «登録の有効期間の満了の日» w «者» < «基準日» ∧
@@ -175,22 +180,30 @@ instance («基準日» : Date) (w : «第三十五条の三の二十七の事�
 
 /-! ## 第二項 準用 -/
 
+/-- 第二項: 第十五条第二項及び第三項、第三十五条の三の二十四、第三十五条の三の二十五並びに前条第一項の規定は、
+前項の登録の更新に準用する（一の適用。読替えの定めはない。）。 -/
+@[provision "35_3_27/2", term "第十五条第二項及び第三項、第三十五条の三の二十四、第三十五条の三の二十五並びに前条第一項の規定は、前項の登録の更新に準用する"
+    en "Article 15(2) and (3), Article 35-3-24, Article 35-3-25 and paragraph (1) of the preceding Article apply mutatis mutandis to the renewal of registration under the preceding paragraph", entity]
+structure «第三十五条の三の二十七第二項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第二項（第十五条第二項の準用）: 資産の合計額は、政令で定めるところにより計算する（第三十五条の三の二十六
 第二項と同じ財務の事実による。）。 -/
-@[provision "35_3_27/2", applies "15/2"]
+@[provision "35_3_27/2", applies "15/2", term "資産の合計額" en "total assets"]
 def «第十五条第二項の準用_資産の合計額» (w : «第三十五条の三の二十六».«第三十五条の三の二十六の事実»)
     («法人» : Ref «民法».«人») : Nat :=
   «第三十五条の三の二十六».«資産の合計額» w «法人»
 
 /-- 第二項（第十五条第二項の準用）: 負債の合計額は、政令で定めるところにより計算する。 -/
-@[provision "35_3_27/2", applies "15/2"]
+@[provision "35_3_27/2", applies "15/2", term "負債の合計額" en "total liabilities"]
 def «第十五条第二項の準用_負債の合計額» (w : «第三十五条の三の二十六».«第三十五条の三の二十六の事実»)
     («法人» : Ref «民法».«人») : Nat :=
   «第三十五条の三の二十六».«負債の合計額» w «法人»
 
 /-- 第二項（第三十五条の三の二十四第一項の準用）: 登録の更新を受けようとする者は、同項各号の事項を記載した
 申請書を経済産業大臣に提出しなければならない。 -/
-@[provision "35_3_27/2", applies "35_3_24/1"]
+@[provision "35_3_27/2", applies "35_3_24/1", term "前条の登録を受けようとする者は、次の事項を記載した申請書を経済産業大臣に提出しなければならない"
+    en "a person seeking the registration under the preceding Article shall submit to the Minister of Economy, Trade and Industry an application stating the following matters (applied to renewal)"]
 def «第三十五条の三の二十四第一項の準用_義務» (w : «第三十五条の三の二十七の事実») («申請者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第三十五条の三の二十四第一項の義務» w.«to第三十五条の三の二十四の事実» «申請者»
@@ -207,7 +220,8 @@ instance (w : «第三十五条の三の二十七の事実») (p : Ref «民法�
 
 /-- 第二項（第三十五条の三の二十四第二項・第三項の準用）: 更新の申請書には、定款（電磁的記録を含む。）、登記事項
 証明書その他経済産業省令で定める書類を添付しなければならない。 -/
-@[provision "35_3_27/2", applies "35_3_24/2"]
+@[provision "35_3_27/2", applies "35_3_24/2", term "前項の申請書には、定款、登記事項証明書その他経済産業省令で定める書類を添付しなければならない。ただし、経済産業省令で定める場合は、登記事項証明書の添付を省略することができる"
+    en "the application shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by METI Order; the certificate may be omitted in cases specified by METI Order (applied to renewal)"]
 def «第三十五条の三の二十四第二項の準用_義務» (w : «第三十五条の三の二十七の事実») («申請者» : Ref «民法».«人»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -225,7 +239,8 @@ instance (w : «第三十五条の三の二十七の事実») (p : Ref «民法�
 
 /-- 第二項（第三十五条の三の二十四第三項の準用）: 定款が電磁的記録で作られているときは、書面に代えて電磁的記録を
 添付することができる。 -/
-@[provision "35_3_27/2", applies "35_3_24/3"]
+@[provision "35_3_27/2", applies "35_3_24/3", term "定款が電磁的記録で作られているときは"
+    en "where the articles of incorporation are made in an electronic or magnetic record (applied to renewal)"]
 def «第三十五条の三の二十四第三項の準用» (w : «第三十五条の三の二十七の事実»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «第三十五条の三の二十四第三項_電磁的記録を添付することができる» w.«to第三十五条の三の二十四の事実»
@@ -237,33 +252,34 @@ instance (w : «第三十五条の三の二十七の事実») (a : Ref «第三�
 
 /-- 第二項（第三十五条の三の二十六第一項の準用）: 経済産業大臣は、更新の申請書を提出した者が同項各号のいずれか
 に該当するとき等は、登録の更新を拒否しなければならない。 -/
-@[provision "35_3_27/2", applies "35_3_26/1"]
+@[provision "35_3_27/2", applies "35_3_26/1", term "経済産業大臣は、第三十五条の三の二十四第一項の申請書を提出した者が次の各号のいずれかに該当するとき、又は当該申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けているときは、その登録を拒否しなければならない"
+    en "the Minister shall refuse the registration where the applicant falls under any of the items or the application or attachments contain false statements or omissions of material facts (applied to renewal)"]
 def «第三十五条の三の二十六第一項の準用_拒否の義務» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (w : «第三十五条の三の二十七の事実»)
+    (w : «第三十五条の三の二十七の事実»)
     («申請者» : Ref «民法».«人») («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第三十五条の三の二十六».«登録を拒否する義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額»
-    v w.«to第三十五条の三の二十六の申請の事実» «申請者» «更新の申請»
+    w.«to第三十五条の三の二十六の登録の拒否の事実» «申請者» «更新の申請»
 
 /-- 第二項（第三十五条の三の二十六第一項の準用）の義務を満たす。 -/
 @[provision "35_3_27/2", applies "35_3_26/1"]
 def «第三十五条の三の二十六第一項の準用_拒否の義務を満たす» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (w : «第三十五条の三の二十七の事実»)
+    (w : «第三十五条の三の二十七の事実»)
     («申請者» : Ref «民法».«人») («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «第三十五条の三の二十六».«登録を拒否する義務を満たす» «基準日»
-    «個別信用購入あつせん業者の登録の基準として政令で定める金額» v w.«to第三十五条の三の二十六の申請の事実»
-    «申請者» «更新の申請»
+    «個別信用購入あつせん業者の登録の基準として政令で定める金額»
+    w.«to第三十五条の三の二十六の登録の拒否の事実» «申請者» «更新の申請»
 
-instance («基準日» : Date) (n : Nat) (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実»)
-    (w : «第三十五条の三の二十七の事実») (p : Ref «民法».«人») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十六第一項の準用_拒否の義務を満たす» «基準日» n v w p a) := by
+instance («基準日» : Date) (n : Nat) (w : «第三十五条の三の二十七の事実») (p : Ref «民法».«人») (a : Ref «第三十五条の三の二十四の登録の申請») :
+    Decidable («第三十五条の三の二十六第一項の準用_拒否の義務を満たす» «基準日» n w p a) := by
   unfold «第三十五条の三の二十六第一項の準用_拒否の義務を満たす»; infer_instance
 
 /-- 第二項（第十五条第三項の準用）: 登録の更新を拒否したときは、遅滞なく、その理由を示して、その旨を申請者に
 通知しなければならない（第三十五条の三の二十六第二項と同じ読み方による。）。 -/
-@[provision "35_3_27/2", applies "15/3"]
+@[provision "35_3_27/2", applies "15/3", term "経済産業大臣は、第十一条の許可の申請があつた場合において、不許可の処分をしたときは、遅滞なく、その理由を示して、その旨を申請者に通知しなければならない"
+    en "where the Minister has made a disposition of refusal on an application, the Minister shall notify the applicant without delay, stating the reasons (applied to renewal)"]
 def «第十五条第三項の準用_通知の義務» (w : «第三十五条の三の二十七の事実») («申請者» : Ref «民法».«人»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -281,32 +297,33 @@ instance (w : «第三十五条の三の二十七の事実») (p : Ref «民法�
 
 /-- 第二項（第三十五条の三の二十五第一項の準用）: 経済産業大臣は、更新の申請があつたときは、拒否する場合を除き、
 登録簿に登録しなければならない。 -/
-@[provision "35_3_27/2", applies "35_3_25/1"]
+@[provision "35_3_27/2", applies "35_3_25/1", term "経済産業大臣は、前条第一項の規定による登録の申請があつたときは、次条第一項の規定により登録を拒否する場合を除くほか、前条第一項各号に掲げる事項及び登録年月日を個別信用購入あつせん業者登録簿に登録しなければならない"
+    en "on an application, the Minister shall, unless refusing it, enter the listed matters and the date of registration in the register (applied to renewal)"]
 def «第三十五条の三の二十五第一項の準用_義務» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (w : «第三十五条の三の二十七の事実»)
+    (w : «第三十五条の三の二十七の事実»)
     («申請者» : Ref «民法».«人») («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第三十五条の三の二十五».«第一項の義務» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額»
-    v w.«to第三十五条の三の二十五の事実» «申請者» «更新の申請»
+    w.«to第三十五条の三の二十五の事実» «申請者» «更新の申請»
 
 /-- 第二項（第三十五条の三の二十五第一項の準用）の義務を満たす。 -/
 @[provision "35_3_27/2", applies "35_3_25/1"]
 def «第三十五条の三の二十五第一項の準用_義務を満たす» («基準日» : Date)
     («個別信用購入あつせん業者の登録の基準として政令で定める金額» : Nat)
-    (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実») (w : «第三十五条の三の二十七の事実»)
+    (w : «第三十五条の三の二十七の事実»)
     («申請者» : Ref «民法».«人») («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») : Prop :=
   «第三十五条の三の二十五».«第一項の義務を満たす» «基準日» «個別信用購入あつせん業者の登録の基準として政令で定める金額»
-    v w.«to第三十五条の三の二十五の事実» «申請者» «更新の申請»
+    w.«to第三十五条の三の二十五の事実» «申請者» «更新の申請»
 
-instance («基準日» : Date) (n : Nat) (v : «第三十五条の三の二十六».«第三十五条の三の二十六の事実»)
-    (w : «第三十五条の三の二十七の事実») (p : Ref «民法».«人») (a : Ref «第三十五条の三の二十四の登録の申請») :
-    Decidable («第三十五条の三の二十五第一項の準用_義務を満たす» «基準日» n v w p a) := by
+instance («基準日» : Date) (n : Nat) (w : «第三十五条の三の二十七の事実») (p : Ref «民法».«人») (a : Ref «第三十五条の三の二十四の登録の申請») :
+    Decidable («第三十五条の三の二十五第一項の準用_義務を満たす» «基準日» n w p a) := by
   unfold «第三十五条の三の二十五第一項の準用_義務を満たす»; infer_instance
 
 /-- 第二項（第三十五条の三の二十五第二項の準用）: 登録の更新をしたときは、遅滞なく、その旨を申請者に通知しなければ
 ならない。 -/
-@[provision "35_3_27/2", applies "35_3_25/2"]
+@[provision "35_3_27/2", applies "35_3_25/2", term "経済産業大臣は、第三十五条の三の二十三の登録をしたときは、遅滞なく、その旨を当該登録の申請をした者に通知しなければならない"
+    en "having made the registration, the Minister shall notify the applicant without delay (applied to renewal)"]
 def «第三十五条の三の二十五第二項の準用_義務» (w : «第三十五条の三の二十七の事実») («申請者» : Ref «民法».«人»)
     («更新の申請» : Ref «第三十五条の三の二十四の登録の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -325,14 +342,15 @@ instance (w : «第三十五条の三の二十七の事実») (p : Ref «民法�
 /-! ## 第五項 手数料 -/
 
 /-- 第五項: 実費を勘案して政令で定める額（割賦販売法施行令が定める。規則の引数を読む。）。 -/
-@[provision "35_3_27/5", term "実費を勘案して政令で定める額" context "個別信用購入あつせん業者の登録の更新" en "amount of the renewal fee" status "delegated"]
+@[provision "35_3_27/5", term "実費を勘案して政令で定める額" en "amount of the renewal fee" status "delegated"]
 def «手数料の額» («登録の更新の手数料として政令で定める額» : Nat) : Nat :=
   «登録の更新の手数料として政令で定める額»
 
 /-- 第五項: 第一項の登録の更新を受けようとする者（第三十五条の三の二十四の準用により申請書を提出する義務を
 負う者）は、実費を勘案して政令で定める額の手数料を納めなければならない（期限の定めはない。申請書の提出を受ける
 行政機関に対して負う。）。 -/
-@[provision "35_3_27/5", term "登録の更新の手数料の納付" context "個別信用購入あつせん業者" paraphrase "政令で定める額の手数料を納めなければならない" en "payment of the renewal fee"]
+@[provision "35_3_27/5", term "第一項の登録の更新を受けようとする者は、実費を勘案して政令で定める額の手数料を納めなければならない"
+    en "a person seeking renewal of the registration under paragraph (1) shall pay a fee in the amount specified by Cabinet Order in consideration of actual costs"]
 def «第五項の義務» (w : «第三十五条の三の二十七の事実») («登録の更新を受けようとする者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前条の登録を受けようとする者» w.«to第三十五条の三の二十四の事実» «登録の更新を受けようとする者» then

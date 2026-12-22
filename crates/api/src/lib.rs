@@ -1470,6 +1470,8 @@ pub struct Term {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub paraphrase: Option<String>,
     pub source: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub spans: Vec<String>,
     pub status: TermStatus,
     #[serde(default)]
     pub translations: Vec<(String, String)>,

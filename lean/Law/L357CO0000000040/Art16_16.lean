@@ -12,7 +12,7 @@ import Law.L356AC0000000059.Art52_77
 読み方（関係による符号化、`Horei.Relation`）:
 
 * 指定を受けた者は人（`Ref «民法».«人»`）であり、各号の定義と柱書の定義はその者について判断する（規定は
-  その者を `«指定を受けた者»` として受け取る。法第五十二条の七十七の `«名称の使用制限の事実»` と同じく、人についての
+  その者を `«指定を受けた者»` として受け取る。法第五十二条の七十七の `«第五十二条の七十七の事実»` と同じく、人についての
   事実で答える。）。
 * 各号の指定は他の法律（無尽業法、金融機関の信託業務の兼営等に関する法律、農業協同組合法、水産業協同組合法、
   中小企業等協同組合法、協同組合による金融事業に関する法律、信用金庫法、長期信用銀行法、労働金庫法、貸金業法、
@@ -32,7 +32,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 事実 -/
 
 /-- 第一項各号: 他の法律の規定による指定の種類。 -/
-@[provision "16_16/1"]
+@[provision "16_16/1", term "次に掲げる指定" en "the following designations"]
 inductive «第十六条の十六の他の法律の規定による指定» where
   /-- 第一号: 無尽業法（昭和六年法律第四十二号）第三十五条の二第一項の規定による指定。 -/
   | «無尽業法第三十五条の二第一項の規定による指定»
@@ -70,13 +70,31 @@ inductive «第十六条の十六の他の法律の規定による指定» where
   | «事業性融資推進法第五十五条第一項の規定による指定»
   deriving Repr, DecidableEq
 
+attribute [provision "16_16/1/1", term "無尽業法（昭和六年法律第四十二号）第三十五条の二第一項の規定による指定" en "designation under Article 35-2(1) of the Mujin Business Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«無尽業法第三十五条の二第一項の規定による指定»
+attribute [provision "16_16/1/2", term "金融機関の信託業務の兼営等に関する法律第十二条の二第一項の規定による指定" en "designation under Article 12-2(1) of the Act on Concurrent Operation of Trust Business by Financial Institutions"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«兼営法第十二条の二第一項の規定による指定»
+attribute [provision "16_16/1/3", term "農業協同組合法第九十二条の六第一項の規定による指定" en "designation under Article 92-6(1) of the Agricultural Cooperatives Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«農業協同組合法第九十二条の六第一項の規定による指定»
+attribute [provision "16_16/1/4", term "水産業協同組合法第百十八条第一項の規定による指定" en "designation under Article 118(1) of the Fishery Cooperatives Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«水産業協同組合法第百十八条第一項の規定による指定»
+attribute [provision "16_16/1/5", term "中小企業等協同組合法第六十九条の二第一項の規定による指定" en "designation under Article 69-2(1) of the Small and Medium-Sized Enterprise Cooperatives Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«中小企業等協同組合法第六十九条の二第一項の規定による指定»
+attribute [provision "16_16/1/6", term "協同組合による金融事業に関する法律第六条の五の十二第一項の規定による指定" en "designation under Article 6-5-12(1) of the Act on Financial Businesses by Cooperatives"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«協同組合金融事業法第六条の五の十二第一項の規定による指定»
+attribute [provision "16_16/1/7", term "信用金庫法（昭和二十六年法律第二百三十八号）第八十五条の十二第一項の規定による指定" en "designation under Article 85-12(1) of the Shinkin Bank Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«信用金庫法第八十五条の十二第一項の規定による指定»
+attribute [provision "16_16/1/8", term "長期信用銀行法第十六条の八第一項の規定による指定" en "designation under Article 16-8(1) of the Long-Term Credit Bank Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«長期信用銀行法第十六条の八第一項の規定による指定»
+attribute [provision "16_16/1/9", term "労働金庫法第八十九条の十三第一項の規定による指定" en "designation under Article 89-13(1) of the Labor Bank Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«労働金庫法第八十九条の十三第一項の規定による指定»
+attribute [provision "16_16/1/10", term "貸金業法（昭和五十八年法律第三十二号）第四十一条の三十九第一項の規定による指定" en "designation under Article 41-39(1) of the Money Lending Business Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«貸金業法第四十一条の三十九第一項の規定による指定»
+attribute [provision "16_16/1/11", term "保険業法第三百八条の二第一項の規定による指定" en "designation under Article 308-2(1) of the Insurance Business Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«保険業法第三百八条の二第一項の規定による指定»
+attribute [provision "16_16/1/12", term "金融サービスの提供及び利用環境の整備等に関する法律第五十一条第一項の規定による指定" en "designation under Article 51(1) of the Act on the Provision of Financial Services and the Development of the Usage Environment"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«金融サービス提供法第五十一条第一項の規定による指定»
+attribute [provision "16_16/1/13", term "農林中央金庫法第九十五条の六第一項の規定による指定" en "designation under Article 95-6(1) of the Norinchukin Bank Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«農林中央金庫法第九十五条の六第一項の規定による指定»
+attribute [provision "16_16/1/14", term "信託業法（平成十六年法律第百五十四号）第八十五条の二第一項の規定による指定" en "designation under Article 85-2(1) of the Trust Business Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«信託業法第八十五条の二第一項の規定による指定»
+attribute [provision "16_16/1/15", term "株式会社商工組合中央金庫法第六十条の三十五第一項の規定による指定" en "designation under Article 60-35(1) of the Shoko Chukin Bank Limited Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«商工組合中央金庫法第六十条の三十五第一項の規定による指定»
+attribute [provision "16_16/1/16", term "資金決済に関する法律（平成二十一年法律第五十九号）第九十九条第一項の規定による指定" en "designation under Article 99(1) of the Payment Services Act"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«資金決済法第九十九条第一項の規定による指定»
+attribute [provision "16_16/1/17", term "事業性融資の推進等に関する法律（令和六年法律第五十二号）第五十五条第一項の規定による指定" en "designation under Article 55(1) of the Act on the Promotion of Business-Based Lending"] «銀行法施行令».«第十六条の十六の他の法律の規定による指定».«事業性融資推進法第五十五条第一項の規定による指定»
+
 /-- 第一項: 人が受けている他の法律の規定による指定に関する事実。 -/
 @[provision "16_16/1", situation]
 structure «第十六条の十六の事実» where
   /-- その者が受けている、第一項各号に掲げる他の法律の規定による指定（すべてを挙げる。各法律は未符号化）。 -/
   «第十六条の十六_受けている他の法律の規定による指定» :
     Ref «民法».«人» → List «第十六条の十六の他の法律の規定による指定»
-attribute [provision "16_16/1", term "受けている他の法律の規定による指定" paraphrase "次に掲げる指定" en "designation under another Act that it has received"] «銀行法施行令».«第十六条の十六の事実».«第十六条の十六_受けている他の法律の規定による指定»
+attribute [provision "16_16/1", term "次に掲げる指定" en "the designations listed (those it has received)"] «銀行法施行令».«第十六条の十六の事実».«第十六条の十六_受けている他の法律の規定による指定»
 
 /-! ## 第一項各号 -/
 
@@ -254,7 +272,7 @@ instance (w : «第十六条の十六の事実») (p : Ref «民法».«人») :
 
 /-- 第一項: 法第五十二条の七十七に規定する政令で定めるもの（指定紛争解決機関に類する者）は、次に掲げる指定の
 いずれかを受けた者とする。 -/
-@[provision "16_16/1", term "政令で定めるもの" context "指定紛争解決機関に類する者" en "person similar to a designated dispute resolution organization specified by Cabinet Order", defines «銀行法».«第五十二条の七十七の政令で定めるもの»]
+@[provision "16_16/1", term "法第五十二条の七十七に規定する政令で定めるものは、次に掲げる指定のいずれかを受けた者とする" en "what is specified by Cabinet Order under Article 52-77 of the Act is a person who has received any of the following designations", defines «銀行法».«第五十二条の七十七の政令で定めるもの»]
 def «第十六条の十六_政令で定めるもの» (w : «第十六条の十六の事実») («指定を受けた者» : Ref «民法».«人») : Prop :=
   «第十六条の十六第一号_無尽業法第三十五条の二第一項の規定による指定を受けた者» w «指定を受けた者» ∨
   «第十六条の十六第二号_兼営法第十二条の二第一項の規定による指定を受けた者» w «指定を受けた者» ∨

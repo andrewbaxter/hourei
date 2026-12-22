@@ -15,9 +15,10 @@ import Law.L357M50000040010.Art34_64_9
 * 電子決済等代行業者は法第二条第二十二項の `«電子決済等代行業者»`、法第二条第二十一項各号に掲げる行為（第一条の三の三に
   定める行為を除く。）を行うかは前条の `«第三十四条の六十四の九_法第二条第二十一項各号に掲げる行為を行う»`（同項の
   `«第一号行為»`・`«第二号行為»` と第一条の三の三の `«第一条の三の三_内閣府令で定める行為»` による。）で判断する。
-* 説明は行為を行う「あらかじめ」であり、行為を行う日に対する `.inAdvanceOf` とする。説明の方法と「適切な方法」は
-  同じ文言の第三十四条の六十三の十四（電子決済等取扱業者）の `«第三十四条の六十三の十四_説明の方法»`・
-  `«第三十四条の六十三の十四_適切な方法»` を用いる。
+* 説明は行為を行う「あらかじめ」であり、行為を行う日に対する `.inAdvanceOf` とする。説明の方法は、映像面に表示させる
+  方法により説明したか、その他の適切な方法により説明したか（適切であるかは判断を要する事項）の二つの事実として問う
+  （同じ文言の第三十四条の六十三の十四（電子決済等取扱業者）と同じ構成。旧符号化は同条の方法の列挙と
+  `«第三十四条の六十三の十四_適切な方法»` を用いていた。）。
 * ただし書: 電子決済等代行業再委託者（前条第三項）の委託を受けて行う場合は、当該電子決済等代行業再委託者又は法第二条
   第二十一項各号の銀行を介して説明を行うことができる。委託を受けて行うかは前条の
   `«第三十四条の六十四の九_電子決済等代行業再委託者の委託を受けて行う»` で、介した者がその再委託者であるかは前条第三項の
@@ -38,8 +39,6 @@ import Law.L357M50000040010.Art34_64_9
   その実施の再委託者であることを確かめる。
 -/
 
--- lint: allow party 34_64_10/1 本条の利用者は実施の相手方（法第五十二条の六十一の八の «行為の相手方である利用者»）であり、行為が法第二条第二十一項各号の行為であることを前条の定義（«第一号行為»・«第二号行為»）で判断している。銀行法には電子決済等代行業の利用者を判定する定義がない。
-
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -56,19 +55,22 @@ structure «第三十四条の六十四の十の事実» extends «第三十四�
   行つていなければ none。 -/
   «第三十四条の六十四の十_銀行が営むものではないことの説明を行つた日» :
     Ref «利用者に対する行為の実施» → Option Date
-  /-- その実施の当該説明の方法。 -/
-  «第三十四条の六十四の十_説明の方法» : Ref «利用者に対する行為の実施» → «第三十四条の六十三の十四_説明の方法»
+  /-- その実施の当該説明を、インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法により行つたか。 -/
+  «第三十四条の六十四の十_映像面に表示させる方法により説明を行つた» : Ref «利用者に対する行為の実施» → Bool
+  /-- その実施の当該説明を、映像面に表示させる方法以外の適切な方法により行つたか（適切であるかは判断を要する事項）。 -/
+  «第三十四条の六十四の十_その他の適切な方法により説明を行つた» : Ref «利用者に対する行為の実施» → Bool
   /-- その実施の当該説明を介した者（電子決済等代行業再委託者又は銀行）。自ら行つたときは none。 -/
   «第三十四条の六十四の十_説明を介した者» : Ref «利用者に対する行為の実施» → Option (Ref «民法».«人»)
-attribute [provision "34_64_10/1", term "銀行が営むものではないことの説明を行つた日" paraphrase "銀行が営むものではないことの説明を行わなければならない" en "date on which it was explained that the business is not conducted by a bank"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_銀行が営むものではないことの説明を行つた日»
-attribute [provision "34_64_10/1", term "説明の方法" paraphrase "インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法その他の適切な方法" en "method of explanation"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_説明の方法»
-attribute [provision "34_64_10/1", term "説明の経路" paraphrase "当該電子決済等代行業再委託者又は同項各号の銀行を介して当該説明を行う" en "channel through which the explanation was given"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_説明を介した者»
+attribute [provision "34_64_10/1", term "電子決済等代行業者の業務を銀行が営むものではないことの説明を行" en "date on which the explanation that the electronic payment intermediary service provider's business is not conducted by a bank was given"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_銀行が営むものではないことの説明を行つた日»
+attribute [provision "34_64_10/1", term "インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法" en "explained by display on the screen of the electronic device used by the user via the internet"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_映像面に表示させる方法により説明を行つた»
+attribute [provision "34_64_10/1", term "その他の適切な方法" en "explained by another appropriate method" status "open"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_その他の適切な方法により説明を行つた»
+attribute [provision "34_64_10/1", term "当該電子決済等代行業再委託者又は同項各号の銀行を介して" en "through the electronic payment intermediary re-entrusting party or the bank under the items of that paragraph"] «銀行法施行規則».«第三十四条の六十四の十の事実».«第三十四条の六十四の十_説明を介した者»
 
 /-! ## 本文 -/
 
 /-- 第一項: 電子決済等代行業の利用者との間で法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）
 を行う（前条の定義による。）。 -/
-@[provision "34_64_10/1"]
+@[provision "34_64_10/1", term "電子決済等代行業の利用者との間で法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う" en "carries out an act listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) with a user of electronic payment intermediary services"]
 def «第三十四条の六十四の十_第二条第二十一項各号に掲げる行為を行う» (w : «第三十四条の六十四の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第三十四条の六十四の九_法第二条第二十一項各号に掲げる行為を行う» w.«to第三十四条の六十四の九の事実»
@@ -82,7 +84,7 @@ instance (w : «第三十四条の六十四の十の事実») (p : Ref «民法�
 
 /-- 本文・ただし書: 説明を行つた経路が許される。自ら行えば足り、電子決済等代行業再委託者の委託を受けて行う場合に
 おいては、当該電子決済等代行業再委託者又は法第二条第二十一項各号の銀行を介して行うことができる。 -/
-@[provision "34_64_10/1"]
+@[provision "34_64_10/1", term "ただし、電子決済等代行業再委託者（前条第三項に規定する電子決済等代行業再委託者をいう。以下同じ。）の委託を受けて、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合においては、当該電子決済等代行業再委託者又は同項各号の銀行を介して当該説明を行うことができる" en "however, when carrying out such an act on entrustment by an electronic payment intermediary re-entrusting party, the explanation may be given through that party or the bank under the items of that paragraph"]
 def «第三十四条の六十四の十_説明の経路が許される» (w : «第三十四条の六十四の十の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   ∀ r ∈ (w.«第三十四条の六十四の十_説明を介した者» e).toList,
@@ -98,12 +100,13 @@ instance (w : «第三十四条の六十四の十の事実») (e : Ref «利用�
 
 /-- 第一項（義務の内容）: 行為を行う日までに（あらかじめ）、適切な方法により、許される経路で、電子決済等代行業者の
 業務を銀行が営むものではないことの説明を行つた。説明をする者の地位は問わない。 -/
-@[provision "34_64_10/1", term "電子決済等代行業者の業務を銀行が営むものではないことの説明を行つた" paraphrase "電子決済等代行業者の業務を銀行が営むものではないことの説明を行わなければならない" en "has explained in advance, by an appropriate method, that its business is not conducted by a bank"]
+@[provision "34_64_10/1", term "あらかじめ、当該利用者に対し、インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法その他の適切な方法により、電子決済等代行業者の業務を銀行が営むものではないことの説明を行" en "has explained to the user in advance, by display on the user's device screen via the internet or another appropriate method, that its business is not conducted by a bank"]
 def «第三十四条の六十四の十_あらかじめ適切な方法で説明を行つた» (w : «第三十四条の六十四の十の事実»)
     (e : Ref «利用者に対する行為の実施») : Prop :=
   (∃ f ∈ (w.«第三十四条の六十四の十_銀行が営むものではないことの説明を行つた日» e).toList,
     (Deadline.inAdvanceOf (w.«利用者に対して行為を行う日» e)).metBy f false = true) ∧
-  «第三十四条の六十三の十四_適切な方法» (w.«第三十四条の六十四の十_説明の方法» e) ∧
+  (w.«第三十四条の六十四の十_映像面に表示させる方法により説明を行つた» e = true ∨
+    w.«第三十四条の六十四の十_その他の適切な方法により説明を行つた» e = true) ∧
   «第三十四条の六十四の十_説明の経路が許される» w e
 
 instance (w : «第三十四条の六十四の十の事実») (e : Ref «利用者に対する行為の実施») :
@@ -115,7 +118,7 @@ instance (w : «第三十四条の六十四の十の事実») (e : Ref «利用�
 電子機器の映像面に表示させる方法その他の適切な方法により、電子決済等代行業者の業務を銀行が営むものではないことの
 説明を行わなければならない。電子決済等代行業者がその実施の相手方である利用者に対して負い、期限は行為を行う日
 （あらかじめ）。 -/
-@[provision "34_64_10/1", term "電子決済等代行業者の業務を銀行が営むものではないことの説明を行わなければならない" en "electronic payment intermediary's duty to explain that its business is not banking"]
+@[provision "34_64_10/1", term "電子決済等代行業者は、電子決済等代行業の利用者との間で法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合には、あらかじめ、当該利用者に対し、インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法その他の適切な方法により、電子決済等代行業者の業務を銀行が営むものではないことの説明を行わなければならない" en "an electronic payment intermediary service provider carrying out an act listed in Article 2(21) of the Act with a user must explain to the user in advance, by display on the user's device screen via the internet or another appropriate method, that its business is not conducted by a bank"]
 def «第三十四条の六十四の十の説明義務» (w : «第三十四条の六十四の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -139,7 +142,7 @@ instance (w : «第三十四条の六十四の十の事実») (p : Ref «民法�
 /-- 法第五十二条の六十一の八第二項の誤認を防止するための情報の利用者への提供（内閣府令で定めるところによるもの）:
 電子決済等代行業者が利用者との間で行う行為の実施について、本条の説明義務を満たしている（実施ごと。参照符号化は
 実施の記録の一覧を受け取つていた。）。 -/
-@[provision "34_64_10/1", defines part «銀行法».«第五十二条の六十一の八第二項の内閣府令で定めるところによる»]
+@[provision "34_64_10/1", term "電子決済等代行業者は、電子決済等代行業の利用者との間で法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合には、あらかじめ、当該利用者に対し、インターネットを利用して当該利用者が使用する電子機器の映像面に表示させる方法その他の適切な方法により、電子決済等代行業者の業務を銀行が営むものではないことの説明を行わなければならない。ただし、電子決済等代行業再委託者（前条第三項に規定する電子決済等代行業再委託者をいう。以下同じ。）の委託を受けて、法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合においては、当該電子決済等代行業再委託者又は同項各号の銀行を介して当該説明を行うことができる" en "the provider gives the user the explanation as required, directly or through a permitted channel (part of the measures under Article 52-61-8(2) of the Act)", defines part «銀行法».«第五十二条の六十一の八第二項の内閣府令で定めるところによる»]
 def «第三十四条の六十四の十_誤認防止のための情報の利用者への提供» (w : «第三十四条の六十四の十の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   «第三十四条の六十四の十の説明義務を満たす» w «電子決済等代行業者» e

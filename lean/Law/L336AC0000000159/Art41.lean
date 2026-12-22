@@ -30,7 +30,7 @@ import Law.L336AC0000000159.Art40
   あること（`«営業所又は事務所に立ち入る»`）。「その職員に」は、立入検査をする職員のすべてが、その立入検査をさせる
   行政機関の職員であること（`«当該職員による»`。銀行法第二十五条と同じ。）。
 * 立入検査の権限は項ごとの `Ref «第四十八条の権限»` の定数（`named% "割賦販売法第四十一条第N項の立入検査"`）とし、
-  立入検査をさせる行政機関は第四十八条の `«第四十八条_行使者»` で相手方について定める（参照符号化の `«させる大臣»` に
+  立入検査をさせる行政機関（「その職員に」の「その」）は第四十八条の `«第四十八条_行使者»` で相手方について定める（参照符号化の `«させる大臣»` に
   当たる。前条と同じく、項が名指す大臣はその権限の事実（`«権限を有する大臣»`）による。）。
 * 参照符号化が前条から借りた「必要な限度において」「この法律の施行のため特に必要があると認めるとき」「特定信用情報
   提供等業務の適正な運営を確保するため特に必要があると認めるとき」は、前条の定義が報告の徴収について問うものになつた
@@ -55,37 +55,20 @@ namespace «第四十一条»
 /-! ## 立入検査 -/
 
 /-- 一の立入検査（職員に営業所又は事務所に立ち入らせ、帳簿、書類その他の物件の検査をさせること）。 -/
-@[provision "41/1", entity]
+@[provision "41/7", term "立入検査" en "on-site inspection", entity]
 structure «第四十一条の立入検査» where
-  deriving Repr, DecidableEq
-
-/-- 立入検査の根拠とする本条の項。 -/
-@[provision "41/1"]
-inductive «第四十一条の項» where
-  /-- 第一項。 -/
-  | «第一項»
-  /-- 第二項。 -/
-  | «第二項»
-  /-- 第三項。 -/
-  | «第三項»
-  /-- 第四項。 -/
-  | «第四項»
-  /-- 第五項。 -/
-  | «第五項»
-  /-- 第六項。 -/
-  | «第六項»
   deriving Repr, DecidableEq
 
 /-- 第四十一条の判断に必要な、立入検査に関する事実（第四十八条の権限の事実、行政機関の職員の事実、営業所の事実を
 拡張する。）。 -/
-@[provision "41/1", situation]
+@[provision "41", situation]
 structure «第四十一条の立入検査の事実» extends «第四十八条の権限の事実», «国家行政組織法».«行政機関の職員の事実»,
     «商法».«営業所の事実» where
-  /-- その立入検査の根拠とする項。 -/
-  «第四十一条_根拠となる項» : Ref «第四十一条の立入検査» → «第四十一条の項»
-  /-- 立入検査をする日。 -/
+  /-- その立入検査の権限（第一項〜第六項のいずれの規定による権限としてするか）。 -/
+  «第四十一条_立入検査の権限» : Ref «第四十一条の立入検査» → Ref «第四十八条の権限»
+  /-- 立入検査をする日（立入検査をしようとするとき）。 -/
   «第四十一条_立入検査をする日» : Ref «第四十一条の立入検査» → Date
-  /-- 職員が立ち入る場所。 -/
+  /-- 職員が立ち入る営業所又は事務所。 -/
   «第四十一条_立ち入る場所» : Ref «第四十一条の立入検査» → Ref «商法».«営業所»
   /-- 検査が帳簿、書類その他の物件の検査であるか。 -/
   «第四十一条_帳簿書類その他の物件の検査である» : Ref «第四十一条の立入検査» → Bool
@@ -99,10 +82,15 @@ structure «第四十一条の立入検査の事実» extends «第四十八条�
   /-- 第六項: 経済産業大臣が、特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるか。 -/
   «第四十一条_特定信用情報提供等業務の適正な運営を確保するため特に必要があると認める» :
     Ref «第四十一条の立入検査» → Bool
-  /-- 第三項〜第六項: 検査が、根拠の項の括弧書の範囲（クレジットカード番号等の適切な管理等の状況、その委託を受けた
-  包括信用購入あつせんに係る業務、個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の
-  遵守の状況、当該指定信用情報機関の業務又は財産）に係るものであるか。 -/
-  «第四十一条_検査が根拠の項の限定する範囲に係る» : Ref «第四十一条の立入検査» → Bool
+  /-- 第三項: 検査が、クレジットカード番号等の適切な管理等の状況に係るものであるか。 -/
+  «第四十一条_クレジットカード番号等の適切な管理等の状況に係る» : Ref «第四十一条の立入検査» → Bool
+  /-- 第四項: 検査が、その委託を受けた包括信用購入あつせんに係る業務に係るものであるか。 -/
+  «第四十一条_委託を受けた包括信用購入あつせんに係る業務に係る» : Ref «第四十一条の立入検査» → Bool
+  /-- 第五項: 検査が、個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の遵守の状況に係る
+  ものであるか。 -/
+  «第四十一条_規定の遵守の状況に係る» : Ref «第四十一条の立入検査» → Bool
+  /-- 第六項: 検査が、当該指定信用情報機関の業務又は財産に係るものであるか。 -/
+  «第四十一条_指定信用情報機関の業務又は財産に係る» : Ref «第四十一条の立入検査» → Bool
   /-- 立入検査をする職員（すべて）。 -/
   «第四十一条_立入検査をする職員» : Ref «第四十一条の立入検査» → List (Ref «民法».«人»)
   /-- 第七項: その職員が、その身分を示す証明書を携帯したか。 -/
@@ -117,20 +105,29 @@ structure «第四十一条の立入検査の事実» extends «第四十八条�
   «第四十一条_犯罪捜査のためにする» : Ref «第四十一条の立入検査» → Bool
   /-- 第九項: その立入検査について経済産業大臣に協議した日（協議していなければ none）。 -/
   «第四十一条_経済産業大臣に協議した日» : Ref «第四十一条の立入検査» → Option Date
-attribute [provision "41/8", term "立入検査の根拠となる規定" paraphrase "第一項から第六項までの規定による立入検査" en "provision on which the on-site inspection is based"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_根拠となる項»
-attribute [provision "41/7", term "立入検査をする日" paraphrase "立入検査をする" en "date of the on-site inspection"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立入検査をする日»
-attribute [provision "41/1", term "帳簿、書類その他の物件の検査である" paraphrase "帳簿、書類その他の物件の検査" en "is an inspection of books, documents or other articles"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_帳簿書類その他の物件の検査である»
-attribute [provision "41/7", term "立入検査をする職員" paraphrase "立入検査をする職員" en "officials conducting the on-site inspection"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立入検査をする職員»
-attribute [provision "41/7", term "立入検査をする職員が、その身分を示す証明書を携帯した" paraphrase "その身分を示す証明書を携帯し" en "is one in which the inspecting official carried a certificate showing their status"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_職員が身分を示す証明書を携帯した»
-attribute [provision "41/7", term "関係人" context "第四十一条" en "persons concerned with the on-site inspection"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_関係人»
-attribute [provision "41/7", term "立入検査をする職員が、その証明書を関係人に提示した" paraphrase "関係人に提示しなければならない" en "is one in which the inspecting official presented the certificate to the persons concerned"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_職員が証明書を関係人に提示した»
-attribute [provision "41/8", term "犯罪捜査のためにする" paraphrase "犯罪捜査のために" en "is conducted for a criminal investigation"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_犯罪捜査のためにする»
-attribute [provision "41/9", term "経済産業大臣に協議した日" context "立入検査" actor "内閣総理大臣" paraphrase "経済産業大臣に協議しなければならない" en "date of consulting the Minister of Economy, Trade and Industry (on-site inspection)"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_経済産業大臣に協議した日»
+attribute [provision "41/8", term "立入検査の権限" en "authority for the on-site inspection (the authority under which it is conducted)"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立入検査の権限»
+attribute [provision "41/9", term "立入検査をしようとするとき" en "when it is going to conduct the on-site inspection (its date)"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立入検査をする日»
+attribute [provision "41/1", term "営業所又は事務所" en "business office or other office (entered)"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立ち入る場所»
+attribute [provision "41/1", term "帳簿、書類その他の物件の検査" en "inspection of books, documents or other articles"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_帳簿書類その他の物件の検査である»
+attribute [provision "41/1", term "必要な限度において" en "to the extent necessary (on-site inspection)" status "open"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_必要な限度においてする»
+attribute [provision "41/2", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益を保護するため特に必要があると認めるとき" actor "内閣総理大臣" en "when deemed particularly necessary to protect the interests of users, purchasers or service recipients, or recipients of designated services" status "open"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_利用者等の利益を保護するため特に必要があると認める»
+attribute [provision "41/4", term "この法律の施行のため特に必要があると認めるとき" actor "経済産業大臣" en "when deemed particularly necessary for the enforcement of this Act (on-site inspection)" status "open"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_この法律の施行のため特に必要があると認める»
+attribute [provision "41/6", term "特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるとき" actor "経済産業大臣" en "when deemed particularly necessary to ensure proper operation of specified credit information provision services (on-site inspection)" status "open"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_特定信用情報提供等業務の適正な運営を確保するため特に必要があると認める»
+attribute [provision "41/3", term "クレジットカード番号等の適切な管理等の状況に係るもの" en "one relating to the status of appropriate management, etc. of credit card numbers, etc."] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_クレジットカード番号等の適切な管理等の状況に係る»
+attribute [provision "41/4", term "その委託を受けた包括信用購入あつせんに係る業務に係るもの" en "one relating to the comprehensive credit purchase intermediation business entrusted to it"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_委託を受けた包括信用購入あつせんに係る業務に係る»
+attribute [provision "41/5", term "個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の遵守の状況に係るもの" en "one relating to the status of compliance by the individual credit purchase intermediary with Article 35-3-5 and the main clause of Article 35-3-7"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_規定の遵守の状況に係る»
+attribute [provision "41/6", term "当該指定信用情報機関の業務又は財産に係るもの" en "one relating to the business or property of the designated credit information agency"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_指定信用情報機関の業務又は財産に係る»
+attribute [provision "41/7", term "立入検査をする職員" en "officials conducting the on-site inspection"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_立入検査をする職員»
+attribute [provision "41/7", term "その身分を示す証明書を携帯し" en "carry a certificate showing their status"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_職員が身分を示す証明書を携帯した»
+attribute [provision "41/7", term "関係人" en "persons concerned with the on-site inspection"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_関係人»
+attribute [provision "41/7", term "関係人に提示" en "present it to the persons concerned"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_職員が証明書を関係人に提示した»
+attribute [provision "41/8", term "犯罪捜査のため" en "for a criminal investigation"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_犯罪捜査のためにする»
+attribute [provision "41/9", term "経済産業大臣に協議し" actor "内閣総理大臣" en "consult the Minister of Economy, Trade and Industry"] «割賦販売法».«第四十一条».«第四十一条の立入検査の事実».«第四十一条_経済産業大臣に協議した日»
 
 /-! ## 判断を要する事項 -/
 
 /-- 第一項等: この法律の施行に必要な限度において／その必要な限度において（判断を要する事項）。 -/
-@[provision "41/1", term "必要な限度において" context "立入検査" en "to the extent necessary (on-site inspection)"
+@[provision "41/1", term "必要な限度において" en "to the extent necessary (on-site inspection)"
     status "open"]
 def «必要な限度においてする» (v : «第四十一条の立入検査の事実») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
   v.«第四十一条_必要な限度においてする» «立入検査» = true
@@ -143,7 +140,7 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
 必要があると認めるとき（判断を要する事項）。 -/
 @[provision "41/2", term "利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益を保護するため特に必要があると認めるとき"
     actor "内閣総理大臣"
-    en "when deemed particularly necessary to protect the interests of users, purchasers or service recipients"
+    en "when deemed particularly necessary to protect the interests of users, purchasers or service recipients, or recipients of designated services"
     status "open"]
 def «利用者等の利益を保護するため特に必要がある» (v : «第四十一条の立入検査の事実»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
@@ -154,7 +151,7 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
   unfold «利用者等の利益を保護するため特に必要がある»; infer_instance
 
 /-- 第四項・第五項: この法律の施行のため特に必要があると認めるとき（判断を要する事項）。 -/
-@[provision "41/4", term "この法律の施行のため特に必要があると認めるとき" context "立入検査" actor "経済産業大臣"
+@[provision "41/4", term "この法律の施行のため特に必要があると認めるとき" actor "経済産業大臣"
     en "when deemed particularly necessary for the enforcement of this Act (on-site inspection)" status "open"]
 def «この法律の施行のため特に必要がある» (v : «第四十一条の立入検査の事実»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
@@ -166,7 +163,7 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
 
 /-- 第六項: 特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるとき（判断を要する事項）。 -/
 @[provision "41/6", term "特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるとき"
-    context "立入検査" actor "経済産業大臣"
+    actor "経済産業大臣"
     en "when deemed particularly necessary to ensure proper operation of specified credit information provision services (on-site inspection)"
     status "open"]
 def «特定信用情報提供等業務の適正な運営の確保のため特に必要がある» (v : «第四十一条の立入検査の事実»)
@@ -177,86 +174,61 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
     Decidable («特定信用情報提供等業務の適正な運営の確保のため特に必要がある» v x) := by
   unfold «特定信用情報提供等業務の適正な運営の確保のため特に必要がある»; infer_instance
 
-/-- 第三項〜第六項: 検査が根拠の項の括弧書の範囲に係るものである。 -/
-@[provision "41/3"]
-def «検査が限定された範囲に係る» (v : «第四十一条の立入検査の事実») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_検査が根拠の項の限定する範囲に係る» «立入検査» = true
-
-instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十一条の立入検査») :
-    Decidable («検査が限定された範囲に係る» v x) := by
-  unfold «検査が限定された範囲に係る»; infer_instance
-
-/-! ## 権限と、立入検査をさせる行政機関 -/
+/-! ## 権限 -/
 
 /-- 第一項: 許可割賦販売業者等の営業所又は事務所に職員を立ち入らせ検査をさせる経済産業大臣の権限。 -/
-@[provision "41/1", term "立入検査をさせる権限" context "第四十一条第一項" paraphrase "経済産業大臣は"
-    en "authority for on-site inspection (Article 41(1))"]
+@[provision "41/1", term "その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、指定信用情報機関、第三十五条の三の六十一の許可を受けた者、指定受託機関、クレジットカード番号等取扱契約締結事業者又は認定割賦販売協会の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる"
+    en "may have its officials enter the business offices or other offices of permitted installment sellers, … or certified installment sales associations and inspect books, documents or other articles"]
 def «第四十一条第一項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第一項の立入検査"
 
 /-- 第二項: 許可割賦販売業者等の営業所又は事務所に職員を立ち入らせ検査をさせる内閣総理大臣の権限。 -/
-@[provision "41/2", term "立入検査をさせる権限" context "第四十一条第二項" paraphrase "内閣総理大臣は"
-    en "authority for on-site inspection (Article 41(2))"]
+@[provision "41/2", term "その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者又は第三十五条の三の六十一の許可を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる"
+    en "may have its officials enter the business offices or other offices of permitted installment sellers, comprehensive or individual credit purchase intermediaries or persons permitted under Article 35-3-61 and inspect books, documents or other articles"]
 def «第四十一条第二項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第二項の立入検査"
 
 /-- 第三項: クレジットカード番号等取扱業者等の営業所又は事務所に職員を立ち入らせ検査をさせる経済産業大臣の権限。 -/
-@[provision "41/3", term "立入検査をさせる権限" context "第四十一条第三項" paraphrase "経済産業大臣は"
-    en "authority for on-site inspection (Article 41(3))"]
+@[provision "41/3", term "その職員に、クレジットカード番号等取扱業者又はクレジットカード番号等取扱受託業者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（クレジットカード番号等の適切な管理等の状況に係るものに限る。）をさせることができる"
+    en "may have its officials enter the business offices or other offices of credit card number handlers or their contractors and inspect books, documents or other articles (limited to the status of appropriate management, etc. of credit card numbers, etc.)"]
 def «第四十一条第三項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第三項の立入検査"
 
 /-- 第四項: 包括信用購入あつせん業者の受託者の営業所又は事務所に職員を立ち入らせ検査をさせる経済産業大臣の権限。 -/
-@[provision "41/4", term "立入検査をさせる権限" context "第四十一条第四項" paraphrase "経済産業大臣は"
-    en "authority for on-site inspection (Article 41(4))"]
+@[provision "41/4", term "その職員に、包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（その委託を受けた包括信用購入あつせんに係る業務に係るものに限る。）をさせることができる"
+    en "may have its officials enter the business offices or other offices of persons entrusted by comprehensive credit purchase intermediaries and inspect books, documents or other articles (limited to the entrusted business)"]
 def «第四十一条第四項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第四項の立入検査"
 
 /-- 第五項: 密接関係者の営業所又は事務所に職員を立ち入らせ検査をさせる経済産業大臣の権限。 -/
-@[provision "41/5", term "立入検査をさせる権限" context "第四十一条第五項" paraphrase "経済産業大臣は"
-    en "authority for on-site inspection (Article 41(5))"]
+@[provision "41/5", term "その職員に、密接関係者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の遵守の状況に係るものに限る。）をさせることができる"
+    en "may have its officials enter the business offices or other offices of closely related persons and inspect books, documents or other articles (limited to compliance with Article 35-3-5 and the main clause of Article 35-3-7)"]
 def «第四十一条第五項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第五項の立入検査"
 
 /-- 第六項: 指定信用情報機関を利用する者等の営業所又は事務所に職員を立ち入らせ検査をさせる経済産業大臣の権限。 -/
-@[provision "41/6", term "立入検査をさせる権限" context "第四十一条第六項" paraphrase "経済産業大臣は"
-    en "authority for on-site inspection (Article 41(6))"]
+@[provision "41/6", term "その職員に、加入包括信用購入あつせん業者、加入個別信用購入あつせん業者その他の指定信用情報機関を利用する者又は第三十五条の三の四十二各項の規定による委託を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（当該指定信用情報機関の業務又は財産に係るものに限る。）をさせることができる"
+    en "may have its officials enter the business offices or other offices of users of a designated credit information agency or persons entrusted under Article 35-3-42 and inspect books, documents or other articles (limited to the agency's business or property)"]
 def «第四十一条第六項の立入検査の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第四十一条第六項の立入検査"
 
-/-- 根拠とする項の権限。 -/
-@[provision "41/1"]
-def «第四十一条_項の権限» («項» : «第四十一条の項») : Ref «第四十八条の権限» :=
-  match «項» with
-  | .«第一項» => «第四十一条第一項の立入検査の権限»
-  | .«第二項» => «第四十一条第二項の立入検査の権限»
-  | .«第三項» => «第四十一条第三項の立入検査の権限»
-  | .«第四項» => «第四十一条第四項の立入検査の権限»
-  | .«第五項» => «第四十一条第五項の立入検査の権限»
-  | .«第六項» => «第四十一条第六項の立入検査の権限»
-
-/-- 立入検査をさせる行政機関: 根拠とする項の権限を、その相手方について第四十八条により行使する行政機関。 -/
-@[provision "41/1", term "立入検査をさせる大臣" paraphrase "検査をさせることができる" en "organ that has the on-site inspection conducted"]
-def «第四十一条_立入検査をさせる行政機関» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
-    («立入検査» : Ref «第四十一条の立入検査») : Ref «国家行政組織法».«行政機関» :=
-  «第四十八条_行使者» v.«to第四十八条の権限の事実» («第四十一条_項の権限» (v.«第四十一条_根拠となる項» «立入検査»))
-    «相手方»
-
-/-- 「その職員に」: 立入検査をする職員がおり、そのすべてが、その立入検査をさせる行政機関の職員である。 -/
-@[provision "41/1"]
+/-- 「その職員に」: 立入検査をする職員がおり、そのすべてが、その立入検査の権限をその相手方について第四十八条により
+行使する行政機関の職員である。 -/
+@[provision "41/1", term "その職員に" en "(have) its officials"]
 def «当該職員による» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
   v.«第四十一条_立入検査をする職員» «立入検査» ≠ [] ∧
   ∀ s ∈ v.«第四十一条_立入検査をする職員» «立入検査»,
-    v.«職員である» s («第四十一条_立入検査をさせる行政機関» v «相手方» «立入検査») = true
+    v.«職員である» s
+      («第四十八条_行使者» v.«to第四十八条の権限の事実» (v.«第四十一条_立入検査の権限» «立入検査») «相手方») = true
 
 instance (v : «第四十一条の立入検査の事実») (p : Ref «民法».«人») (x : Ref «第四十一条の立入検査») :
     Decidable («当該職員による» v p x) := by
   unfold «当該職員による»; infer_instance
 
 /-- 職員が立ち入る場所が、相手方の営業所又は事務所（その者の置く営業所）である。 -/
-@[provision "41/1", term "営業所又は事務所に立ち入る" paraphrase "営業所又は事務所に立ち入り"
-    en "enters the business office or other office of the other party"]
+@[provision "41/1", term "営業所又は事務所に立ち入り"
+    en "enter the business office or other office (of the other party)"]
 def «営業所又は事務所に立ち入る» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
   v.«第四十一条_立ち入る場所» «立入検査» ∈ v.«置く営業所» «相手方»
@@ -266,7 +238,8 @@ instance (v : «第四十一条の立入検査の事実») (p : Ref «民法».�
   unfold «営業所又は事務所に立ち入る»; infer_instance
 
 /-- その職員に、相手方の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせる。 -/
-@[provision "41/1"]
+@[provision "41/1", term "その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、指定信用情報機関、第三十五条の三の六十一の許可を受けた者、指定受託機関、クレジットカード番号等取扱契約締結事業者又は認定割賦販売協会の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査"
+    en "have its officials enter the business office or other office of the other party and inspect books, documents or other articles"]
 def «営業所等に立ち入り物件の検査をする» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
   «当該職員による» v «相手方» «立入検査» ∧ «営業所又は事務所に立ち入る» v «相手方» «立入検査» ∧
@@ -288,7 +261,8 @@ structure «第四十一条第一項の事実» extends «認定割賦販売協�
 /-- 第一項: 許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、指定信用情報機関、第三十五条の三
 の六十一の許可を受けた者、指定受託機関、クレジットカード番号等取扱契約締結事業者又は認定割賦販売協会（指定信用情報
 機関であるかは基準日に判断する。）。 -/
-@[provision "41/1"]
+@[provision "41/1", term "許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、指定信用情報機関、第三十五条の三の六十一の許可を受けた者、指定受託機関、クレジットカード番号等取扱契約締結事業者又は認定割賦販売協会"
+    en "permitted installment sellers, comprehensive credit purchase intermediaries, individual credit purchase intermediaries, designated credit information agencies, persons permitted under Article 35-3-61, designated trust institutions, credit card number handling contract concluding businesses or certified installment sales associations"]
 def «第一項の相手方に当たる» («基準日» : Date) (w : «第四十一条第一項の事実») («相手方» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «相手方» ∨
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «相手方» ∨
@@ -302,36 +276,67 @@ def «第一項の相手方に当たる» («基準日» : Date) (w : «第四�
 instance (d : Date) (w : «第四十一条第一項の事実») (p : Ref «民法».«人») : Decidable («第一項の相手方に当たる» d w p) := by
   unfold «第一項の相手方に当たる»; infer_instance
 
-/-- 第二項: 前条第二項、第四項又は第六項に規定する場合における、許可割賦販売業者、包括信用購入あつせん業者、個別
-信用購入あつせん業者又は第三十五条の三の六十一の許可を受けた者（前条第四項の相手方は基準日に判断する。同項の大臣が
-定める割合・政令で定める金額は引数。）。 -/
-@[provision "41/2"]
-def «第二項の相手方に当たる» («基準日» : Date) («大臣が定める割合» : Rat) («極度額の上限として政令で定める金額» : Nat)
-    (w2 : «第二十条の二».«第二十条の二の事実») (w4 : «第四十条».«第四十条第四項の包括信用購入あつせん業者の事実»)
-    (u4 : «第三十五条の三の三十二の事実») (w6 : «第四十条».«第四十条第六項の事実») («相手方» : Ref «民法».«人») : Prop :=
-  «第四十条».«第二項の相手方に当たる» w2 «相手方» ∨
-  «第四十条».«第四項の相手方に当たる» «基準日» «大臣が定める割合» «極度額の上限として政令で定める金額» w4 u4 «相手方» ∨
-  «第四十条».«第六項の相手方に当たる» w6 «相手方»
+/-- 第二項の相手方（前条第二項、第四項又は第六項の相手方）の判断に必要な事実。 -/
+@[provision "41/2", situation]
+structure «第四十一条第二項の相手方の事実» extends «第四十条».«第四十条第四項の相手方の事実»,
+    «第四十条».«第四十条第六項の事実» where
 
-instance (d : Date) (r : Rat) (g : Nat) (w2 : «第二十条の二».«第二十条の二の事実»)
-    (w4 : «第四十条».«第四十条第四項の包括信用購入あつせん業者の事実») (u4 : «第三十五条の三の三十二の事実»)
-    (w6 : «第四十条».«第四十条第六項の事実») (p : Ref «民法».«人») :
-    Decidable («第二項の相手方に当たる» d r g w2 w4 u4 w6 p) := by
+/-- 第二項: 前条第二項、第四項又は第六項に規定する場合（その相手方が、前条第二項、第四項又は第六項の相手方に当たる。
+前条第四項の相手方は基準日に判断する。同項の大臣が定める割合・政令で定める金額は引数。）。 -/
+@[provision "41/2", term "前条第二項、第四項又は第六項に規定する場合"
+    en "a case specified in paragraph (2), (4) or (6) of the preceding Article"]
+def «第二項の相手方に当たる» («基準日» : Date) («大臣が定める割合» : Rat) («極度額の上限として政令で定める金額» : Nat)
+    (w : «第四十一条第二項の相手方の事実») («相手方» : Ref «民法».«人») : Prop :=
+  «第四十条».«第二項の相手方に当たる» w.«to第二十条の二の事実» «相手方» ∨
+  «第四十条».«第四項の相手方に当たる» «基準日» «大臣が定める割合» «極度額の上限として政令で定める金額»
+    w.«to第四十条第四項の相手方の事実» «相手方» ∨
+  «第四十条».«第六項の相手方に当たる» w.«to第四十条第六項の事実» «相手方»
+
+instance (d : Date) (r : Rat) (g : Nat) (w : «第四十一条第二項の相手方の事実») (p : Ref «民法».«人») :
+    Decidable («第二項の相手方に当たる» d r g w p) := by
   unfold «第二項の相手方に当たる»; infer_instance
+
+
+/-! ## 各項の事実 -/
+
+/-- 第一項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/1", situation]
+structure «第四十一条第一項の立入検査の事実» extends «第四十一条第一項の事実», «第四十一条の立入検査の事実» where
+
+/-- 第二項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/2", situation]
+structure «第四十一条第二項の立入検査の事実» extends «第四十一条第二項の相手方の事実», «第四十一条の立入検査の事実» where
+
+/-- 第三項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/3", situation]
+structure «第四十一条第三項の立入検査の事実» extends «第三十五条の十六の事実», «第四十一条の立入検査の事実» where
+
+/-- 第四項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/4", situation]
+structure «第四十一条第四項の立入検査の事実» extends «第四十条».«第四十条第九項の事実», «第四十一条の立入検査の事実» where
+
+/-- 第五項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/5", situation]
+structure «第四十一条第五項の立入検査の事実» extends «第四十条».«第四十条第十項の事実», «第四十一条の立入検査の事実» where
+
+/-- 第六項の判断に必要な事実（相手方の事実と立入検査の事実を合わせたもの）。 -/
+@[provision "41/6", situation]
+structure «第四十一条第六項の立入検査の事実» extends «第四十条».«第四十条第十二項の事実», «第四十一条の立入検査の事実» where
 
 /-! ## 第一項〜第六項 -/
 
 /-- 第一項: 経済産業大臣は、この法律の施行に必要な限度において、その職員に、許可割賦販売業者、…又は認定割賦販売
 協会の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる。 -/
-@[provision "41/1", term "許可割賦販売業者等に対する立入検査" paraphrase "営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる" en "on-site inspection of permitted operators and other regulated persons"]
-def «第一項_立入検査をさせることができる» (v : «第四十一条の立入検査の事実») (w : «第四十一条第一項の事実»)
+@[provision "41/1", term "経済産業大臣は、この法律の施行に必要な限度において、その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、指定信用情報機関、第三十五条の三の六十一の許可を受けた者、指定受託機関、クレジットカード番号等取扱契約締結事業者又は認定割賦販売協会の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる"
+    en "the Minister of Economy, Trade and Industry may, to the extent necessary for the enforcement of this Act, have its officials enter the business offices or other offices of permitted installment sellers, … or certified installment sales associations and inspect books, documents or other articles"]
+def «第一項_立入検査をさせることができる» (w : «第四十一条第一項の立入検査の事実»)
     («相手方» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第一項» ∧
-  «第一項の相手方に当たる» (v.«第四十一条_立入検査をする日» «立入検査») w «相手方» ∧
-  «必要な限度においてする» v «立入検査» ∧ «営業所等に立ち入り物件の検査をする» v «相手方» «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第一項の立入検査の権限» ∧
+  «第一項の相手方に当たる» (w.«to第四十一条の立入検査の事実».«第四十一条_立入検査をする日» «立入検査») w.«to第四十一条第一項の事実» «相手方» ∧
+  «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «相手方» «立入検査»
 
-instance (v : «第四十一条の立入検査の事実») (w : «第四十一条第一項の事実») (p : Ref «民法».«人»)
-    (x : Ref «第四十一条の立入検査») : Decidable («第一項_立入検査をさせることができる» v w p x) := by
+instance (w : «第四十一条第一項の立入検査の事実») (p : Ref «民法».«人»)
+    (x : Ref «第四十一条の立入検査») : Decidable («第一項_立入検査をさせることができる» w p x) := by
   unfold «第一項_立入検査をさせることができる»; infer_instance
 
 /-- 第二項: 内閣総理大臣は、前条第二項、第四項又は第六項に規定する場合において利用者又は購入者若しくは役務の提供を
@@ -339,90 +344,94 @@ instance (v : «第四十一条の立入検査の事実») (w : «第四十一�
 その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者又は第三十五条の三の六十一の許可を
 受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる（前条第四項の相手方の基準日
 は立入検査をする日。）。 -/
-@[provision "41/2", term "内閣総理大臣による立入検査" paraphrase "営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる" en "on-site inspection by the Prime Minister"]
+@[provision "41/2", term "内閣総理大臣は、前条第二項、第四項又は第六項に規定する場合において利用者又は購入者若しくは役務の提供を受ける者若しくは指定役務の提供を受ける者の利益を保護するため特に必要があると認めるときは、その必要な限度において、その職員に、許可割賦販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者又は第三十五条の三の六十一の許可を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査をさせることができる"
+    en "the Prime Minister may, in a case specified in paragraph (2), (4) or (6) of the preceding Article, when deeming it particularly necessary to protect the interests of users, purchasers or service recipients, or recipients of designated services, have its officials, to the extent necessary, enter the business offices or other offices of the persons listed and inspect books, documents or other articles"]
 def «第二項_立入検査をさせることができる» («大臣が定める割合» : Rat) («極度額の上限として政令で定める金額» : Nat)
-    (v : «第四十一条の立入検査の事実») (w2 : «第二十条の二».«第二十条の二の事実»)
-    (w4 : «第四十条».«第四十条第四項の包括信用購入あつせん業者の事実») (u4 : «第三十五条の三の三十二の事実»)
-    (w6 : «第四十条».«第四十条第六項の事実») («相手方» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») :
+    (w : «第四十一条第二項の立入検査の事実») («相手方» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») :
     Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第二項» ∧
-  «第二項の相手方に当たる» (v.«第四十一条_立入検査をする日» «立入検査») «大臣が定める割合»
-    «極度額の上限として政令で定める金額» w2 w4 u4 w6 «相手方» ∧
-  «利用者等の利益を保護するため特に必要がある» v «立入検査» ∧ «必要な限度においてする» v «立入検査» ∧
-  «営業所等に立ち入り物件の検査をする» v «相手方» «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第二項の立入検査の権限» ∧
+  «第二項の相手方に当たる» (w.«to第四十一条の立入検査の事実».«第四十一条_立入検査をする日» «立入検査») «大臣が定める割合»
+    «極度額の上限として政令で定める金額» w.«to第四十一条第二項の相手方の事実» «相手方» ∧
+  «利用者等の利益を保護するため特に必要がある» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧
+  «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «相手方» «立入検査»
 
-instance (r : Rat) (g : Nat) (v : «第四十一条の立入検査の事実») (w2 : «第二十条の二».«第二十条の二の事実»)
-    (w4 : «第四十条».«第四十条第四項の包括信用購入あつせん業者の事実») (u4 : «第三十五条の三の三十二の事実»)
-    (w6 : «第四十条».«第四十条第六項の事実») (p : Ref «民法».«人») (x : Ref «第四十一条の立入検査») :
-    Decidable («第二項_立入検査をさせることができる» r g v w2 w4 u4 w6 p x) := by
+instance (r : Rat) (g : Nat) (w : «第四十一条第二項の立入検査の事実») (p : Ref «民法».«人») (x : Ref «第四十一条の立入検査») :
+    Decidable («第二項_立入検査をさせることができる» r g w p x) := by
   unfold «第二項_立入検査をさせることができる»; infer_instance
 
 /-- 第三項: 経済産業大臣は、この法律の施行に必要な限度において、その職員に、クレジットカード番号等取扱業者（包括信用
 購入あつせん業者を除く。）又はクレジットカード番号等取扱受託業者の営業所又は事務所に立ち入り、帳簿、書類その他の物件
 の検査（クレジットカード番号等の適切な管理等の状況に係るものに限る。）をさせることができる。 -/
-@[provision "41/3", term "クレジットカード番号等取扱業者等に対する立入検査" paraphrase "クレジットカード番号等取扱業者又はクレジットカード番号等取扱受託業者の営業所又は事務所に立ち入り" en "on-site inspection of credit card number handlers and their contractors"]
-def «第三項_立入検査をさせることができる» (v : «第四十一条の立入検査の事実») (w : «第三十五条の十六の事実»)
+@[provision "41/3", term "経済産業大臣は、この法律の施行に必要な限度において、その職員に、クレジットカード番号等取扱業者又はクレジットカード番号等取扱受託業者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（クレジットカード番号等の適切な管理等の状況に係るものに限る。）をさせることができる"
+    en "the Minister of Economy, Trade and Industry may, to the extent necessary for the enforcement of this Act, have its officials enter the business offices or other offices of credit card number handlers or their contractors and inspect books, documents or other articles (limited to the management of credit card numbers, etc.)"]
+def «第三項_立入検査をさせることができる» (w : «第四十一条第三項の立入検査の事実»)
     («相手方» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第三項» ∧
-  «第四十条».«第七項の相手方に当たる» w «相手方» ∧
-  «必要な限度においてする» v «立入検査» ∧ «営業所等に立ち入り物件の検査をする» v «相手方» «立入検査» ∧
-  «検査が限定された範囲に係る» v «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第三項の立入検査の権限» ∧
+  «第四十条».«第七項の相手方に当たる» w.«to第三十五条の十六の事実» «相手方» ∧
+  «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «相手方» «立入検査» ∧
+  w.«to第四十一条の立入検査の事実».«第四十一条_クレジットカード番号等の適切な管理等の状況に係る» «立入検査» = true
 
-instance (v : «第四十一条の立入検査の事実») (w : «第三十五条の十六の事実») (p : Ref «民法».«人»)
-    (x : Ref «第四十一条の立入検査») : Decidable («第三項_立入検査をさせることができる» v w p x) := by
+instance (w : «第四十一条第三項の立入検査の事実») (p : Ref «民法».«人»)
+    (x : Ref «第四十一条の立入検査») : Decidable («第三項_立入検査をさせることができる» w p x) := by
   unfold «第三項_立入検査をさせることができる»; infer_instance
 
 /-- 第四項: 経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、その職員に、
 包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者の営業所又は事務所に立ち入り、帳簿、書類
 その他の物件の検査（その委託を受けた包括信用購入あつせんに係る業務に係るものに限る。）をさせることができる。 -/
-@[provision "41/4", term "包括信用購入あつせん業者の受託者に対する立入検査" paraphrase "包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者の営業所又は事務所に立ち入り" en "on-site inspection of persons entrusted by comprehensive credit purchase intermediaries"]
-def «第四項_立入検査をさせることができる» (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第九項の事実»)
+@[provision "41/4", term "経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、その職員に、包括信用購入あつせん業者から包括信用購入あつせんに係る業務の委託を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（その委託を受けた包括信用購入あつせんに係る業務に係るものに限る。）をさせることができる"
+    en "the Minister of Economy, Trade and Industry may, when deeming it particularly necessary for the enforcement of this Act, have its officials, to the extent necessary, enter the business offices or other offices of persons entrusted by comprehensive credit purchase intermediaries and inspect books, documents or other articles (limited to the entrusted business)"]
+def «第四項_立入検査をさせることができる» (w : «第四十一条第四項の立入検査の事実»)
     («包括信用購入あつせん業者» «委託を受けた者» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第四項» ∧
-  «第四十条».«包括信用購入あつせん業者から業務の委託を受けた者» w «包括信用購入あつせん業者» «委託を受けた者» ∧
-  «この法律の施行のため特に必要がある» v «立入検査» ∧ «必要な限度においてする» v «立入検査» ∧
-  «営業所等に立ち入り物件の検査をする» v «委託を受けた者» «立入検査» ∧ «検査が限定された範囲に係る» v «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第四項の立入検査の権限» ∧
+  «第四十条».«包括信用購入あつせん業者から業務の委託を受けた者» w.«to第四十条第九項の事実» «包括信用購入あつせん業者» «委託を受けた者» ∧
+  «この法律の施行のため特に必要がある» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧
+  «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «委託を受けた者» «立入検査» ∧ w.«to第四十一条の立入検査の事実».«第四十一条_委託を受けた包括信用購入あつせんに係る業務に係る» «立入検査» = true
 
-instance (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第九項の事実») (p q : Ref «民法».«人»)
-    (x : Ref «第四十一条の立入検査») : Decidable («第四項_立入検査をさせることができる» v w p q x) := by
+instance (w : «第四十一条第四項の立入検査の事実») (p q : Ref «民法».«人»)
+    (x : Ref «第四十一条の立入検査») : Decidable («第四項_立入検査をさせることができる» w p q x) := by
   unfold «第四項_立入検査をさせることができる»; infer_instance
 
 /-- 第五項: 経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、その職員に、
 密接関係者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（個別信用購入あつせん業者の第三十五条の三の五
 及び第三十五条の三の七本文の規定の遵守の状況に係るものに限る。）をさせることができる。 -/
-@[provision "41/5", term "密接関係者に対する立入検査" paraphrase "密接関係者の営業所又は事務所に立ち入り" en "on-site inspection of closely related persons"]
-def «第五項_立入検査をさせることができる» (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第十項の事実»)
+@[provision "41/5", term "経済産業大臣は、この法律の施行のため特に必要があると認めるときは、その必要な限度において、その職員に、密接関係者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（個別信用購入あつせん業者の第三十五条の三の五及び第三十五条の三の七本文の規定の遵守の状況に係るものに限る。）をさせることができる"
+    en "the Minister of Economy, Trade and Industry may, when deeming it particularly necessary for the enforcement of this Act, have its officials, to the extent necessary, enter the business offices or other offices of closely related persons and inspect books, documents or other articles (limited to compliance with Article 35-3-5 and the main clause of Article 35-3-7)"]
+def «第五項_立入検査をさせることができる» (w : «第四十一条第五項の立入検査の事実»)
     («個別信用購入あつせん業者» «密接関係者» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第五項» ∧
-  «第四十条».«密接関係者» w «個別信用購入あつせん業者» «密接関係者» ∧
-  «この法律の施行のため特に必要がある» v «立入検査» ∧ «必要な限度においてする» v «立入検査» ∧
-  «営業所等に立ち入り物件の検査をする» v «密接関係者» «立入検査» ∧ «検査が限定された範囲に係る» v «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第五項の立入検査の権限» ∧
+  «第四十条».«密接関係者» w.«to第四十条第十項の事実» «個別信用購入あつせん業者» «密接関係者» ∧
+  «この法律の施行のため特に必要がある» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧
+  «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «密接関係者» «立入検査» ∧ w.«to第四十一条の立入検査の事実».«第四十一条_規定の遵守の状況に係る» «立入検査» = true
 
-instance (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第十項の事実») (a p : Ref «民法».«人»)
-    (x : Ref «第四十一条の立入検査») : Decidable («第五項_立入検査をさせることができる» v w a p x) := by
+instance (w : «第四十一条第五項の立入検査の事実») (a p : Ref «民法».«人»)
+    (x : Ref «第四十一条の立入検査») : Decidable («第五項_立入検査をさせることができる» w a p x) := by
   unfold «第五項_立入検査をさせることができる»; infer_instance
 
 /-- 第六項: 経済産業大臣は、特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるときは、その必要な
 限度において、その職員に、加入包括信用購入あつせん業者、…又は第三十五条の三の四十二各項の規定による委託を受けた者の
 営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（当該指定信用情報機関の業務又は財産に係るものに限る。）を
 させることができる（相手方の基準日は立入検査をする日。）。 -/
-@[provision "41/6", term "指定信用情報機関の利用者等に対する立入検査" paraphrase "指定信用情報機関を利用する者又は第三十五条の三の四十二各項の規定による委託を受けた者の営業所又は事務所に立ち入り" en "on-site inspection of users and contractors of a designated credit information agency"]
-def «第六項_立入検査をさせることができる» (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第十二項の事実»)
+@[provision "41/6", term "経済産業大臣は、特定信用情報提供等業務の適正な運営を確保するため特に必要があると認めるときは、その必要な限度において、その職員に、加入包括信用購入あつせん業者、加入個別信用購入あつせん業者その他の指定信用情報機関を利用する者又は第三十五条の三の四十二各項の規定による委託を受けた者の営業所又は事務所に立ち入り、帳簿、書類その他の物件の検査（当該指定信用情報機関の業務又は財産に係るものに限る。）をさせることができる"
+    en "the Minister of Economy, Trade and Industry may, when deeming it particularly necessary to ensure proper operation of specified credit information provision services, have its officials, to the extent necessary, enter the business offices or other offices of users of a designated credit information agency or persons entrusted under Article 35-3-42 and inspect books, documents or other articles (limited to the agency's business or property)"]
+def «第六項_立入検査をさせることができる» (w : «第四十一条第六項の立入検査の事実»)
     («指定信用情報機関» «相手方» : Ref «民法».«人») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» = .«第六項» ∧
-  «第四十条».«第十二項の相手方に当たる» (v.«第四十一条_立入検査をする日» «立入検査») w «指定信用情報機関» «相手方» ∧
-  «特定信用情報提供等業務の適正な運営の確保のため特に必要がある» v «立入検査» ∧
-  «必要な限度においてする» v «立入検査» ∧ «営業所等に立ち入り物件の検査をする» v «相手方» «立入検査» ∧
-  «検査が限定された範囲に係る» v «立入検査»
+  w.«to第四十一条の立入検査の事実».«第四十一条_立入検査の権限» «立入検査» = «第四十一条第六項の立入検査の権限» ∧
+  «第四十条».«第十二項の相手方に当たる» (w.«to第四十一条の立入検査の事実».«第四十一条_立入検査をする日» «立入検査») w.«to第四十条第十二項の事実» «指定信用情報機関» «相手方» ∧
+  «特定信用情報提供等業務の適正な運営の確保のため特に必要がある» w.«to第四十一条の立入検査の事実» «立入検査» ∧
+  «必要な限度においてする» w.«to第四十一条の立入検査の事実» «立入検査» ∧ «営業所等に立ち入り物件の検査をする» w.«to第四十一条の立入検査の事実» «相手方» «立入検査» ∧
+  w.«to第四十一条の立入検査の事実».«第四十一条_指定信用情報機関の業務又は財産に係る» «立入検査» = true
 
-instance (v : «第四十一条の立入検査の事実») (w : «第四十条».«第四十条第十二項の事実») (m p : Ref «民法».«人»)
-    (x : Ref «第四十一条の立入検査») : Decidable («第六項_立入検査をさせることができる» v w m p x) := by
+instance (w : «第四十一条第六項の立入検査の事実») (m p : Ref «民法».«人»)
+    (x : Ref «第四十一条の立入検査») : Decidable («第六項_立入検査をさせることができる» w m p x) := by
   unfold «第六項_立入検査をさせることができる»; infer_instance
 
-/-- 第一項から第六項までの規定による立入検査（第一項〜第六項のいずれかを根拠としてする立入検査）。 -/
-@[provision "41/7"]
+/-- 第一項から第六項までの規定による立入検査の権限（その立入検査の権限が第一項〜第六項のいずれかの権限である。）。 -/
+@[provision "41/8", term "第一項から第六項までの規定による立入検査の権限"
+    en "authority for on-site inspection under paragraphs (1) to (6)"]
 def «前各項の規定による立入検査» (v : «第四十一条の立入検査の事実») («立入検査» : Ref «第四十一条の立入検査») : Prop :=
-  v.«第四十一条_根拠となる項» «立入検査» ∈ [.«第一項», .«第二項», .«第三項», .«第四項», .«第五項», .«第六項»]
+  v.«第四十一条_立入検査の権限» «立入検査» ∈ [«第四十一条第一項の立入検査の権限», «第四十一条第二項の立入検査の権限»,
+    «第四十一条第三項の立入検査の権限», «第四十一条第四項の立入検査の権限», «第四十一条第五項の立入検査の権限»,
+    «第四十一条第六項の立入検査の権限»]
 
 instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十一条の立入検査») :
     Decidable («前各項の規定による立入検査» v x) := by
@@ -432,7 +441,8 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
 
 /-- 第七項: 前各項の規定により立入検査をする職員は、その身分を示す証明書を携帯し、関係人に提示しなければならない
 （その職員が、その関係人に対して負う、立入検査の間を通じた義務）。 -/
-@[provision "41/7", term "立入検査をする職員の身分を示す証明書の携帯及び提示" paraphrase "その身分を示す証明書を携帯し、関係人に提示しなければならない" en "carrying and presenting identification by inspecting officials"]
+@[provision "41/7", term "前各項の規定により立入検査をする職員は、その身分を示す証明書を携帯し、関係人に提示しなければならない"
+    en "officials conducting an on-site inspection under the preceding paragraphs must carry a certificate showing their status and present it to the persons concerned"]
 def «第七項の義務» (v : «第四十一条の立入検査の事実») («職員» «関係人» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «前各項の規定による立入検査» v «立入検査» ∧ «職員» ∈ v.«第四十一条_立入検査をする職員» «立入検査» ∧
@@ -456,7 +466,8 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
 
 /-- 第八項: 第一項から第六項までの規定による立入検査の権限は、犯罪捜査のために認められたものと解釈してはならない。
 この定義は、当該立入検査がこれらの規定の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "41/8", term "立入検査の権限" context "第四十一条" en "authority for on-site inspection (Article 41)"]
+@[provision "41/8", term "第一項から第六項までの規定による立入検査の権限は、犯罪捜査のために認められたものと解釈してはならない"
+    en "the authority for on-site inspection under paragraphs (1) to (6) must not be construed as granted for criminal investigation"]
 def «第八項_立入検査が権限の範囲内である» (v : «第四十一条の立入検査の事実») («立入検査» : Ref «第四十一条の立入検査») :
     Prop :=
   «前各項の規定による立入検査» v «立入検査» ∧ v.«第四十一条_犯罪捜査のためにする» «立入検査» = false
@@ -469,26 +480,22 @@ instance (v : «第四十一条の立入検査の事実») (x : Ref «第四十�
 
 /-- 第九項: 内閣総理大臣は、第二項の規定による立入検査をしようとするときは、あらかじめ、経済産業大臣に協議しなければ
 ならない（第二項の権限を第四十八条により行使する行政機関が、経済産業大臣に対して、立入検査をする日に先立つて）。 -/
-@[provision "41/9", term "立入検査についての経済産業大臣への協議" paraphrase "あらかじめ、経済産業大臣に協議しなければならない" en "consultation with the Minister of Economy, Trade and Industry on on-site inspection"]
+@[provision "41/9", term "内閣総理大臣は、第二項の規定による立入検査をしようとするときは、あらかじめ、経済産業大臣に協議しなければならない"
+    en "the Prime Minister must consult the Minister of Economy, Trade and Industry in advance when going to conduct an on-site inspection under paragraph (2)"]
 def «第九項の協議義務» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if v.«第四十一条_根拠となる項» «立入検査» = .«第二項» then
-    some { obligor := .organ («第四十一条_立入検査をさせる行政機関» v «相手方» «立入検査»)
+  if v.«第四十一条_立入検査の権限» «立入検査» = «第四十一条第二項の立入検査の権限» then
+    some { obligor := .organ («第四十八条_行使者» v.«to第四十八条の権限の事実» «第四十一条第二項の立入検査の権限» «相手方»)
            owedTo := .organ «経済産業省設置法».«経済産業大臣»
            deadline := .inAdvanceOf (v.«第四十一条_立入検査をする日» «立入検査») }
   else none
-
-/-- 第九項: 経済産業大臣に協議した日。 -/
-@[provision "41/9"]
-def «第九項_協議した日» (v : «第四十一条の立入検査の事実») («立入検査» : Ref «第四十一条の立入検査») : Option Date :=
-  v.«第四十一条_経済産業大臣に協議した日» «立入検査»
 
 /-- 第九項の義務を満たす: 立入検査をする日に先立つて協議した。 -/
 @[provision "41/9"]
 def «第九項の協議義務を満たす» (v : «第四十一条の立入検査の事実») («相手方» : Ref «民法».«人»)
     («立入検査» : Ref «第四十一条の立入検査») : Prop :=
   ∀ d ∈ («第九項の協議義務» v «相手方» «立入検査»).toList,
-    ∃ f ∈ («第九項_協議した日» v «立入検査»).toList, d.deadline.metBy f false = true
+    ∃ f ∈ (v.«第四十一条_経済産業大臣に協議した日» «立入検査»).toList, d.deadline.metBy f false = true
 
 instance (v : «第四十一条の立入検査の事実») (p : Ref «民法».«人») (x : Ref «第四十一条の立入検査») :
     Decidable («第九項の協議義務を満たす» v p x) := by

@@ -34,7 +34,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第十六条の八の八の判断に必要な、協同組合による金融事業に関する法律による認定と協会の社員であることに関する
 事実（人ごと。同法は未符号化）。 -/
-@[provision "16_8_8/1", situation]
+@[provision "16_8_8", situation]
 structure «第十六条の八の八の事実» extends «民法».«人の事実» where
   /-- 第一項: その者が協同組合による金融事業に関する法律第六条の四の六（認定信用協同組合電子決済等取扱事業者
   協会の認定）の規定による認定を受けているか。 -/
@@ -42,6 +42,8 @@ structure «第十六条の八の八の事実» extends «民法».«人の事�
   /-- 第二項: その者が協同組合による金融事業に関する法律第六条の四の七に規定する認定信用協同組合電子決済等
   取扱事業者協会（同法第六条の四の六の規定による認定を受けた一般社団法人）の社員であるか。 -/
   «認定信用協同組合電子決済等取扱事業者協会の社員である» : Ref «民法».«人» → Bool
+attribute [provision "16_8_8/1", term "協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の四の六の規定による認定を受けた者" en "person certified under Article 6-4-6 of the Act on Financial Businesses by Cooperatives"] «銀行法施行令».«第十六条の八の八の事実».«協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けている»
+attribute [provision "16_8_8/2", term "認定信用協同組合電子決済等取扱事業者協会の社員である者" en "member of a certified association of credit cooperative electronic payment handling service providers"] «銀行法施行令».«第十六条の八の八の事実».«認定信用協同組合電子決済等取扱事業者協会の社員である»
 
 /-! ## 第一項 -/
 
@@ -62,7 +64,8 @@ instance (w : «第十六条の八の八の事実») (p : Ref «民法».«人»
 
 /-- 第一項: 法第五十二条の六十の二十七第二項に規定する政令で定めるもの（認定電子決済等取扱事業者協会に
 類する者）は、協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者とする。 -/
-@[provision "16_8_8/1", defines «銀行法».«第五十二条の六十の二十七第二項の政令で定めるもの»]
+@[provision "16_8_8/1", term "法第五十二条の六十の二十七第二項に規定する政令で定めるものは、協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の四の六の規定による認定を受けた者とする"
+    en "the persons specified by Cabinet Order under Article 52-60-27(2) of the Act are persons certified under Article 6-4-6 of the Act on Financial Businesses by Cooperatives (Act No. 183 of 1949)", defines «銀行法».«第五十二条の六十の二十七第二項の政令で定めるもの»]
 def «第十六条の八の八第一項の政令で定めるもの» (w : «第十六条の八の八の事実») (p : Ref «民法».«人») : Prop :=
   «協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者» w p
 
@@ -90,7 +93,8 @@ instance (w : «第十六条の八の八の事実») (p : Ref «民法».«人»
 /-- 第二項: 法第五十二条の六十の二十七第三項に規定する政令で定めるもの（認定信用金庫電子決済等取扱事業者協会の
 社員に類する者）は、協同組合による金融事業に関する法律第六条の四の七に規定する認定信用協同組合電子決済等
 取扱事業者協会の社員である者とする。 -/
-@[provision "16_8_8/2", defines «銀行法».«第五十二条の六十の二十七第三項の政令で定めるもの»]
+@[provision "16_8_8/2", term "法第五十二条の六十の二十七第三項に規定する政令で定めるものは、協同組合による金融事業に関する法律第六条の四の七に規定する認定信用協同組合電子決済等取扱事業者協会の社員である者とする"
+    en "the persons specified by Cabinet Order under Article 52-60-27(3) of the Act are members of a certified association of credit cooperative electronic payment handling service providers prescribed in Article 6-4-7 of the Act on Financial Businesses by Cooperatives", defines «銀行法».«第五十二条の六十の二十七第三項の政令で定めるもの»]
 def «第十六条の八の八第二項の政令で定めるもの» (w : «第十六条の八の八の事実») (p : Ref «民法».«人») : Prop :=
   «認定信用協同組合電子決済等取扱事業者協会の社員である者» w p
 

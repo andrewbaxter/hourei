@@ -36,16 +36,18 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第三十四条の十八の判断に必要な、会社の営む業務に関する事実。業務を営む者、業務の記述及び附帯の対象は第十七条の三の
 事実による。 -/
-@[provision "34_18/1", situation]
+@[provision "34_18/1/2", situation]
 structure «第三十四条の十八の事実» extends «第十七条の三の事実» where
   /-- 第二号: 当該業務が、第十七条の三第二項第一号から第十八号の五までに掲げる業務に準ずるものとして金融庁長官が定める
   業務（第三十四条の十八第二号）に当たるか（金融庁長官の定めに委ねられる。）。 -/
   «第三十四条の十八_金融庁長官が定める業務に該当する» : Ref «銀行法».«業務» → Bool
+attribute [provision "34_18/1/2", term "前号に掲げる業務に準ずるものとして金融庁長官が定める業務" en "falls under business specified by the Commissioner as equivalent to the business in the preceding item"] «銀行法施行規則».«第三十四条の十八の事実».«第三十四条の十八_金融庁長官が定める業務に該当する»
 
 /-! ## 第一号 -/
 
 /-- 第一号: 第十七条の三第二項第一号から第十八号の五までに掲げる業務（第十七条の四の二第一号と同じ範囲）。 -/
-@[provision "34_18/1/1"]
+@[provision "34_18/1/1", term "第十七条の三第二項第一号から第十八号の五までに掲げる業務"
+    en "business listed in Article 17-3(2)(i) to (xviii)-5"]
 def «第三十四条の十八第一項第一号の業務» (w : «第十七条の三の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第十七条の四の二第一項第一号の業務» w u
 
@@ -56,7 +58,7 @@ instance (w : «第十七条の三の事実») (u : Ref «銀行法».«業務»
 /-! ## 第二号 -/
 
 /-- 第二号: その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務（金融庁長官の定めに委ねられる。）。 -/
-@[provision "34_18/1/2", term "前号に掲げる業務に準ずるものとして金融庁長官が定める業務" en "business specified by the Commissioner of the Financial Services Agency as equivalent to the business in the preceding item" status "delegated"]
+@[provision "34_18/1/2", term "その他前号に掲げる業務に準ずるものとして金融庁長官が定める業務" en "other business specified by the Commissioner of the Financial Services Agency as equivalent to the business in the preceding item" status "delegated"]
 def «第三十四条の十八第一項第二号の業務» (w : «第三十四条の十八の事実») (u : Ref «銀行法».«業務») : Prop :=
   w.«第三十四条の十八_金融庁長官が定める業務に該当する» u = true
 
@@ -64,8 +66,8 @@ instance (w : «第三十四条の十八の事実») (u : Ref «銀行法».«�
     Decidable («第三十四条の十八第一項第二号の業務» w u) := by
   unfold «第三十四条の十八第一項第二号の業務»; infer_instance
 
-/-- 第一号又は第二号に掲げる業務。 -/
-@[provision "34_18/1"]
+/-- 第三号: 前二号（第一号又は第二号）に掲げる業務。 -/
+@[provision "34_18/1/3", term "前二号に掲げる業務" en "business listed in the preceding two items"]
 def «第三十四条の十八第一項第一号又は第二号の業務» (w : «第三十四条の十八の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八第一項第一号の業務» w.«to第十七条の三の事実» u ∨ «第三十四条の十八第一項第二号の業務» w u
 
@@ -77,7 +79,8 @@ instance (w : «第三十四条の十八の事実») (u : Ref «銀行法».«�
 
 /-- 第三号: 第十七条の三第二項第三十九号に掲げる業務のうち、前二号に掲げる業務に附帯する業務に係るもの（附帯の対象は
 同じ者が営むものに限る。）。 -/
-@[provision "34_18/1/3"]
+@[provision "34_18/1/3", term "第十七条の三第二項第三十九号に掲げる業務のうち、前二号に掲げる業務に附帯する業務に係るもの"
+    en "business listed in Article 17-3(2)(xxxix) that relates to business incidental to the business listed in the preceding two items"]
 def «第三十四条の十八第一項第三号の業務» (w : «第三十四条の十八の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第十七条の三第二項第三十九号の業務» w.«to第十七条の三の事実» u ∧
     ∃ m ∈ «第十七条の三_附帯の対象となる業務» w.«to第十七条の三の事実» u,
@@ -91,8 +94,8 @@ instance (w : «第三十四条の十八の事実») (u : Ref «銀行法».«�
 
 /-- 第一項: 法第五十二条の二十三第三項に規定する内閣府令で定めるもの（銀行業に付随し、又は関連する業務）は、
 第一号から第三号までに掲げる業務とする。 -/
-@[provision "34_18/1", term "法第五十二条の二十三第三項に規定する内閣府令で定めるもの"
-    en "business specified by Cabinet Office Order under Article 52-23(3) of the Act", defines part «銀行法».«第五十二条の二十三_第十号イの業務又は銀行業に付随する業務を専ら営む会社»]
+@[provision "34_18/1", term "法第五十二条の二十三第三項に規定する内閣府令で定めるものは、次に掲げる業務とする"
+    en "the business specified by Cabinet Office Order under Article 52-23(3) of the Act is the business listed below", defines part «銀行法».«第五十二条の二十三_第十号イの業務又は銀行業に付随する業務を専ら営む会社»]
 def «第三十四条の十八の業務» (w : «第三十四条の十八の事実») (u : Ref «銀行法».«業務») : Prop :=
   «第三十四条の十八第一項第一号又は第二号の業務» w u ∨ «第三十四条の十八第一項第三号の業務» w u
 

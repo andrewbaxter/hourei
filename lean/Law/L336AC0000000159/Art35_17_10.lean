@@ -11,7 +11,8 @@ import Law.L336AC0000000159.Art35_17_11
 /-!
 # 割賦販売法 第三十五条の十七の十（改善命令） — クレジットカード番号等取扱契約締結事業者に対する業務の運営の改善命令
 
-* 「前二条の規定に違反している」は、第三十五条の十七の八の `«第三十五条の十七の八».«規定に違反している»` と
+* 「前二条の規定に違反している」は、第三十五条の十七の八の各項の定義（第一項・第三項・第四項・第五項の義務を
+  満たさないこと、第二項の締結してはならない場合に締結したこと）と
   第三十五条の十七の九の `«第三十五条の十七の九».«措置の義務を満たす»` で判断する。
 * 「第三十五条の十七の五第一項第八号の規定に該当することとなつた」は、同号の定義 `«第三十五条の十七の五».«第八号»`
   を事業者について呼ぶ（定義 `«第三十五条の十七の五第一項第八号に該当することとなつた»`）。
@@ -54,18 +55,18 @@ structure «第三十五条の十七の十の事実» extends «第三十五条�
   /-- その命令が、その必要の限度において、クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な
   措置をとるべきことを命ずるものであるか（判断を要する。）。 -/
   «第三十五条の十七の十_必要の限度において必要な措置を命ずるものである» : Ref «第三十五条の十七の十の命令» → Bool
+attribute [provision "35_17_10/1", term "その必要の限度において、当該クレジットカード番号等取扱契約締結事業者に対し、クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な措置をとるべきことを命ずる" en "orders, to the extent necessary, that business operator to take measures necessary to improve the operation of its business of concluding credit card number handling contracts" status "open"]
+  «割賦販売法».«第三十五条の十七の十の事実».«第三十五条の十七の十_必要の限度において必要な措置を命ずるものである»
 
 namespace «第三十五条の十七の十»
 
 /-- 第一項: クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な措置をとるべきことを命ずる経済
 産業大臣の権限。 -/
-@[provision "35_17_10/1", term "改善命令の権限" context "クレジットカード番号等取扱契約締結事業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a credit card number handling contract concluding business operator to take improvement measures"]
+@[provision "35_17_10/1", term "命ずる" en "order"]
 def «改善命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の十七の十の命令"
 
 /-- 第三十五条の十七の五第一項第八号の規定に該当することとなつた。 -/
-@[provision "35_17_10/1"]
+@[provision "35_17_10/1", term "第三十五条の十七の五第一項第八号の規定に該当することとなつた" en "has come to fall under Article 35-17-5(1)(viii)"]
 def «第三十五条の十七の五第一項第八号に該当することとなつた» (w : «第三十五条の十七の十の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
   «第三十五条の十七の五».«第八号» w.«to第三十五条の十七の五の事実» «クレジットカード番号等取扱契約締結事業者»
@@ -75,10 +76,19 @@ instance (w : «第三十五条の十七の十の事実») (p : Ref «民法».�
   unfold «第三十五条の十七の五第一項第八号に該当することとなつた»; infer_instance
 
 /-- 前二条（第三十五条の十七の八・第三十五条の十七の九）の規定に違反している。 -/
-@[provision "35_17_10/1"]
+@[provision "35_17_10/1", term "前二条の規定に違反している" en "violates the provisions of the preceding two Articles"]
 def «前二条の規定に違反している» (w : «第三十五条の十七の十の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
-  «第三十五条の十七の八».«規定に違反している» w.«to第三十五条の十七の八の事実»
+  (∃ c ∈ w.«業として締結する取扱いを認める契約» «クレジットカード番号等取扱契約締結事業者»,
+      ¬ «第三十五条の十七の八».«第一項の義務を満たす» w.«to第三十五条の十七の八の事実»
+          «クレジットカード番号等取扱契約締結事業者» c ∨
+        («第三十五条の十七の八».«締結してはならない» w.«to第三十五条の十七の八の事実»
+            «クレジットカード番号等取扱契約締結事業者» c ∧ w.«取扱契約を締結した» c = true) ∨
+        ¬ «第三十五条の十七の八».«第三項の義務を満たす» w.«to第三十五条の十七の八の事実»
+          «クレジットカード番号等取扱契約締結事業者» c ∨
+        ¬ «第三十五条の十七の八».«第四項の義務を満たす» w.«to第三十五条の十七の八の事実»
+          «クレジットカード番号等取扱契約締結事業者» c) ∨
+    ¬ «第三十五条の十七の八».«第五項の義務を満たす» w.«to第三十五条の十七の八の事実»
       «クレジットカード番号等取扱契約締結事業者» ∨
     ¬ «第三十五条の十七の九».«措置の義務を満たす» w.«to第三十五条の十七の九の事実»
       «クレジットカード番号等取扱契約締結事業者»
@@ -89,7 +99,7 @@ instance (w : «第三十五条の十七の十の事実») (p : Ref «民法».�
 
 /-- 経済産業大臣は、クレジットカード番号等取扱契約締結事業者が第三十五条の十七の五第一項第八号の規定に該当する
 こととなつたと認めるとき、又は前二条の規定に違反していると認めるときは、改善命令をすることができる。 -/
-@[provision "35_17_10/1", term "改善命令" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずる" en "business improvement order"]
+@[provision "35_17_10/1", term "クレジットカード番号等取扱契約締結事業者が第三十五条の十七の五第一項第八号の規定に該当することとなつたと認めるとき、又は前二条の規定に違反していると認めるとき" en "when finding that a credit card number handling contract concluding business operator has come to fall under Article 35-17-5(1)(viii), or violates the provisions of the preceding two Articles"]
 def «命ずることができる» (w : «第三十五条の十七の十の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«クレジットカード番号等取扱契約締結事業者» w.«to第三十五条の十七の二の事実»
@@ -102,7 +112,7 @@ instance (w : «第三十五条の十七の十の事実») (p : Ref «民法».�
 
 /-- その必要の限度において、クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な措置をとる
 べきことを命ずるものである（判断を要する事項。命令の事実。）。 -/
-@[provision "35_17_10/1", term "その必要の限度において" en "to the extent necessary" status "open"]
+@[provision "35_17_10/1", term "その必要の限度において、当該クレジットカード番号等取扱契約締結事業者に対し、クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な措置をとるべきことを命ずる" en "orders, to the extent necessary, that business operator to take measures necessary to improve the operation of its business of concluding credit card number handling contracts" status "open"]
 def «必要の限度において必要な措置を命ずる» (w : «第三十五条の十七の十の事実»)
     («命令» : Ref «第三十五条の十七の十の命令») : Prop :=
   w.«第三十五条の十七の十_必要の限度において必要な措置を命ずるものである» «命令» = true
@@ -113,7 +123,7 @@ instance (w : «第三十五条の十七の十の事実») (o : Ref «第三十�
 
 /-- 命令がこの条の要件を満たす: 事業者が受けた本条の命令のそれぞれについて、命ずることができる場合であり、その必要の
 限度において必要な措置を命じた（命令を受けていなければ満たす。）。 -/
-@[provision "35_17_10/1"]
+@[provision "35_17_10/1", term "経済産業大臣は、クレジットカード番号等取扱契約締結事業者が第三十五条の十七の五第一項第八号の規定に該当することとなつたと認めるとき、又は前二条の規定に違反していると認めるときは、その必要の限度において、当該クレジットカード番号等取扱契約締結事業者に対し、クレジットカード番号等取扱契約の締結に係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "The Minister of Economy, Trade and Industry may, when finding that a credit card number handling contract concluding business operator has come to fall under Article 35-17-5(1)(viii), or violates the provisions of the preceding two Articles, order that business operator, to the extent necessary, to take measures necessary to improve the operation of its business of concluding credit card number handling contracts"]
 def «命令が本条の要件を満たす» (w : «第三十五条の十七の十の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«第三十五条の十七の十一_受けた第三十五条の十七の十の命令» «クレジットカード番号等取扱契約締結事業者»,
@@ -124,7 +134,7 @@ instance (w : «第三十五条の十七の十の事実») (p : Ref «民法».�
 
 /-- 命令をする行政機関（第四十八条により、この権限を当該クレジットカード番号等取扱契約締結事業者について行う行政
 機関）。 -/
-@[provision "35_17_10/1"]
+@[provision "35_17_10/1", term "経済産業大臣" en "the Minister of Economy, Trade and Industry"]
 def «命令をする行政機関» (w : «第三十五条の十七の十の事実»)
     («クレジットカード番号等取扱契約締結事業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «改善命令の権限» «クレジットカード番号等取扱契約締結事業者»

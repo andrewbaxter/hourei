@@ -44,21 +44,20 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 法第五十二条の五十七第三号の規定による承認についての一の申請。 -/
-@[provision "34_62/1", entity]
+@[provision "34_62/2", term "承認の申請" en "application for approval", entity]
 structure «第三十四条の六十二の承認の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 法第五十二条の五十七第三号の規定による承認をする権限（内閣総理大臣の権限。法第五十九条により委任
 される。）。 -/
-@[provision "34_62/1", term "法第五十二条の五十七第三号の規定による承認をする権限"
-    paraphrase "法第五十二条の五十七第三号の規定による承認"
+@[provision "34_62/1", term "法第五十二条の五十七第三号の規定による承認"
     en "authority to approve under Article 52-57(iii) of the Act"]
 def «第五十二条の五十七第三号の承認の権限» : Ref «権限» := named% "銀行法第五十二条の五十七第三号の承認"
 
 /-- 第一項・第二項: 法第五十二条の五十七第三号の承認の申請と審査に関する事実。許可を受けた者の事実は法第五十二条の
 五十七の `«第五十二条の五十七の事実»`、権限を行う行政機関は法第五十九条の `«権限の委任の事実»`、金融庁長官等は
 第五条の `«金融庁長官等の事実»` による。 -/
-@[provision "34_62/1", situation]
+@[provision "34_62", situation]
 structure «第三十四条の六十二の事実» extends «第五十二条の五十七の事実», «権限の委任の事実», «金融庁長官等の事実» where
   /-- 第一項: その者がその申請により法第五十二条の五十七第三号の規定による承認を受けようとするか。 -/
   «法第五十二条の五十七第三号の承認を受けようとする» :
@@ -78,15 +77,17 @@ structure «第三十四条の六十二の事実» extends «第五十二条の�
   /-- 第二項: その申請について、金融庁長官等が各号の基準に適合するかどうかを審査したか。 -/
   «法第五十二条の五十七第三号の承認の基準に適合するかどうかを審査した» : Ref «第三十四条の六十二の承認の申請» → Bool
 attribute [provision "34_62/1", term "法第五十二条の五十七第三号の規定による承認を受けようとする" en "seeks approval under Article 52-57(iii) of the Act"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認を受けようとする»
-attribute [provision "34_62/1", term "承認申請書を提出した先" paraphrase "金融庁長官等に提出しなければならない" en "authority to which the application for approval was submitted"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認申請書を提出した先»
-attribute [provision "34_62/1", term "承認申請書に理由書を添付した" paraphrase "承認申請書に理由書を添付して" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認申請書に理由書を添付した»
-attribute [provision "34_62/2", term "次に掲げる基準に適合するかどうかを審査した" actor "金融庁長官等" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "has been examined as to whether it meets the criteria listed in the items of paragraph 2"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認の基準に適合するかどうかを審査した»
+attribute [provision "34_62/1", term "金融庁長官等に提出" en "submitted to the Commissioner of the Financial Services Agency, etc. (authority submitted to)"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認申請書を提出した先»
+attribute [provision "34_62/1", term "承認申請書に理由書を添付" en "has attached a statement of reasons to the application for approval"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認申請書に理由書を添付した»
+attribute [provision "34_62/2", term "次に掲げる基準に適合するかどうかを審査" actor "金融庁長官等" en "has been examined as to whether it meets the criteria listed in the items of paragraph 2"] «銀行法施行規則».«第三十四条の六十二の事実».«法第五十二条の五十七第三号の承認の基準に適合するかどうかを審査した»
+attribute [provision "34_62/2/2", term "合理的な期間内に銀行代理業を開始することができると見込まれる" en "is expected to be able to commence bank agency services within a reasonable period"] «銀行法施行規則».«第三十四条の六十二の事実».«合理的な期間内に銀行代理業を開始することができると見込まれる»
+attribute [provision "34_62/2/3", term "当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに重大な変更がないと見込まれる" en "no material change is expected, by the time bank agency services are expected to commence, in the matters on which the examination at the time of the permission was based"] «銀行法施行規則».«第三十四条の六十二の事実».«許可の審査の基礎となつた事項に銀行代理業開始見込時期まで重大な変更がないと見込まれる»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 法第五十二条の三十六第一項の許可を受けた者が、その申請により法第五十二条の五十七第三号の規定による
 承認を受けようとする。 -/
-@[provision "34_62/1"]
+@[provision "34_62/1", term "法第五十二条の三十六第一項の許可を受けた者は、法第五十二条の五十七第三号の規定による承認を受けようとする" en "a person who has obtained the permission under Article 52-36(1) of the Act seeks approval under Article 52-57(iii) of the Act"]
 def «第三十四条の六十二_許可を受けた者が法第五十二条の五十七第三号の承認を受けようとする»
     (w : «第三十四条の六十二の事実») («許可を受けた者» : Ref «民法».«人»)
     («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
@@ -98,7 +99,7 @@ instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«�
   unfold «第三十四条の六十二_許可を受けた者が法第五十二条の五十七第三号の承認を受けようとする»; infer_instance
 
 /-- 第一項: その申請の承認申請書を金融庁長官等に提出した。 -/
-@[provision "34_62/1"]
+@[provision "34_62/1", term "金融庁長官等に提出" en "has submitted (the application for approval) to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の六十二_承認申請書を金融庁長官等に提出した» (w : «第三十四条の六十二の事実»)
     («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
   ∃ o ∈ (w.«法第五十二条の五十七第三号の承認申請書を提出した先» «申請»).toList,
@@ -111,7 +112,7 @@ instance (w : «第三十四条の六十二の事実») (a : Ref «第三十四�
 /-- 第一項: 法第五十二条の三十六第一項の許可を受けた者は、法第五十二条の五十七第三号の規定による承認を
 受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない。期限の定めはない。
 許可を受けた者が、承認の権限を行う行政機関（法第五十九条）に対して負う。 -/
-@[provision "34_62/1", term "許可の効力に係る承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "filing of the application for approval concerning the effect of a bank agency permission"]
+@[provision "34_62/1", term "法第五十二条の三十六第一項の許可を受けた者は、法第五十二条の五十七第三号の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "a person who has obtained the permission under Article 52-36(1) of the Act must, when seeking approval under Article 52-57(iii) of the Act, submit a written application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の六十二第一項の承認申請書の提出義務» (w : «第三十四条の六十二の事実»)
     («許可を受けた者» : Ref «民法».«人») («申請» : Ref «第三十四条の六十二の承認の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -138,7 +139,7 @@ instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«�
 
 /-- 第二項: 前項の規定による承認の申請があつた（許可を受けた者が承認を受けようとして承認申請書を
 金融庁長官等に提出した。）。 -/
-@[provision "34_62/2"]
+@[provision "34_62/2", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の六十二第一項の規定による承認の申請があつた» (w : «第三十四条の六十二の事実»)
     («許可を受けた者» : Ref «民法».«人») («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
   «第三十四条の六十二_許可を受けた者が法第五十二条の五十七第三号の承認を受けようとする» w «許可を受けた者» «申請» ∧
@@ -150,7 +151,7 @@ instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«�
 
 /-- 第二項第一号: 法第五十二条の三十六第一項の許可を受けた日から六月以内に銀行代理業を開始することができない
 ことについてやむを得ないと認められる理由があること（法第五十二条の五十七第三号のやむを得ない理由。不確定概念）。 -/
-@[provision "34_62/2/1"]
+@[provision "34_62/2/1", term "法第五十二条の三十六第一項の許可を受けた日から六月以内に銀行代理業を開始することができないことについてやむを得ないと認められる理由があること" en "there is a reason found unavoidable for being unable to commence bank agency services within six months from the day of obtaining the permission under Article 52-36(1) of the Act"]
 def «第三十四条の六十二第二項第一号の基準» (w : «第三十四条の六十二の事実») («許可を受けた者» : Ref «民法».«人») :
     Prop :=
   «第五十二条の五十七第三号のやむを得ない理由» w.«to第五十二条の五十七の事実» «許可を受けた者»
@@ -160,8 +161,8 @@ instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«�
   unfold «第三十四条の六十二第二項第一号の基準»; infer_instance
 
 /-- 第二項第二号: 合理的な期間内に銀行代理業を開始することができると見込まれること（不確定概念）。 -/
-@[provision "34_62/2/2", term "合理的な期間内に銀行代理業を開始することができると見込まれる"
-    en "expected to commence bank agency services within a reasonable period" status "open"]
+@[provision "34_62/2/2", term "合理的な期間内に銀行代理業を開始することができると見込まれること"
+    en "being expected to commence bank agency services within a reasonable period" status "open"]
 def «第三十四条の六十二第二項第二号の基準» (w : «第三十四条の六十二の事実»)
     («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
   w.«合理的な期間内に銀行代理業を開始することができると見込まれる» «申請» = true
@@ -172,7 +173,7 @@ instance (w : «第三十四条の六十二の事実») (a : Ref «第三十四�
 
 /-- 第二項第三号: 当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに
 重大な変更がないと見込まれること（不確定概念）。 -/
-@[provision "34_62/2/3", term "当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに重大な変更がないと見込まれる" en "no material change expected in the matters on which the permission examination was based" status "open"]
+@[provision "34_62/2/3", term "当該許可の際に審査の基礎となつた事項について銀行代理業の開始が見込まれる時期までに重大な変更がないと見込まれること" en "no material change being expected, by the time bank agency services are expected to commence, in the matters on which the examination at the time of the permission was based" status "open"]
 def «第三十四条の六十二第二項第三号の基準» (w : «第三十四条の六十二の事実»)
     («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
   w.«許可の審査の基礎となつた事項に銀行代理業開始見込時期まで重大な変更がないと見込まれる» «申請» = true
@@ -183,7 +184,7 @@ instance (w : «第三十四条の六十二の事実») (a : Ref «第三十四�
 
 /-- 第二項: 次に掲げる基準（第一号〜第三号）のすべてに適合する。第一号は申請をした許可を受けた者について、
 第二号・第三号はその申請について判断する。 -/
-@[provision "34_62/2", term "次に掲げる基準に適合する" context "許可の効力に係る承認" en "meets the criteria listed in the items of paragraph 2"]
+@[provision "34_62/2", term "次に掲げる基準に適合する" en "meets the criteria listed in the items of paragraph 2"]
 def «第三十四条の六十二第二項の基準に適合する» (w : «第三十四条の六十二の事実»)
     («許可を受けた者» : Ref «民法».«人») («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
   «第三十四条の六十二第二項第一号の基準» w «許可を受けた者» ∧ «第三十四条の六十二第二項第二号の基準» w «申請» ∧
@@ -195,7 +196,7 @@ instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«�
 
 /-- 第二項: 金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを
 審査するものとする。期限の定めはない。承認の権限を行う行政機関（法第五十九条）が申請をした者に対して負う。 -/
-@[provision "34_62/2", term "次に掲げる基準に適合するかどうかを審査する" context "許可の効力に係る承認" paraphrase "次に掲げる基準に適合するかどうかを審査するものとする" en "examines whether the application meets the criteria listed in the items of paragraph 2"]
+@[provision "34_62/2", term "金融庁長官等は、前項の規定による承認の申請があつたときは、次に掲げる基準に適合するかどうかを審査するものとする" en "when an application for approval under the preceding paragraph has been filed, the Commissioner of the Financial Services Agency, etc. shall examine whether it meets the following criteria"]
 def «第三十四条の六十二第二項の審査義務» (w : «第三十四条の六十二の事実»)
     («許可を受けた者» : Ref «民法».«人») («申請» : Ref «第三十四条の六十二の承認の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -217,16 +218,5 @@ def «第三十四条の六十二第二項の審査義務を満たす» (w : «�
 instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«人») (a : Ref «第三十四条の六十二の承認の申請») :
     Decidable («第三十四条の六十二第二項の審査義務を満たす» w p a) := by
   unfold «第三十四条の六十二第二項の審査義務を満たす»; infer_instance
-
-/-- 第二項: 承認の申請があり、審査の結果、各号の基準のすべてに適合する。 -/
-@[provision "34_62/2"]
-def «第三十四条の六十二第二項の審査において基準に適合する» (w : «第三十四条の六十二の事実»)
-    («許可を受けた者» : Ref «民法».«人») («申請» : Ref «第三十四条の六十二の承認の申請») : Prop :=
-  «第三十四条の六十二第一項の規定による承認の申請があつた» w «許可を受けた者» «申請» ∧
-  «第三十四条の六十二第二項の基準に適合する» w «許可を受けた者» «申請»
-
-instance (w : «第三十四条の六十二の事実») (p : Ref «民法».«人») (a : Ref «第三十四条の六十二の承認の申請») :
-    Decidable («第三十四条の六十二第二項の審査において基準に適合する» w p a) := by
-  unfold «第三十四条の六十二第二項の審査において基準に適合する»; infer_instance
 
 end «銀行法施行規則»

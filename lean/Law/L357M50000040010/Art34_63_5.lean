@@ -56,14 +56,14 @@ structure «第三十四条の六十三の五の事実» extends «第五十二�
   行政機関で表す。すべてを挙げる。）。 -/
   «第三十四条の六十三の五_登録簿を備え置いている財務局等» :
     Ref «民法».«人» → List (Ref «国家行政組織法».«行政機関»)
-attribute [provision "34_63_5/1", term "登録をした金融庁長官等" paraphrase "金融庁長官等は、その登録をした" en "authority that made the registration"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_登録をした行政機関»
-attribute [provision "34_63_5/1", term "国内における主たる営業所" context "電子決済等取扱業者登録簿の縦覧" en "principal business office in Japan"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_国内における主たる営業所»
-attribute [provision "34_63_5/1", term "電子決済等取扱業者登録簿を備え置いている財務局" paraphrase "に備え置き" en "local finance bureau where the register is kept"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_登録簿を備え置いている財務局等»
+attribute [provision "34_63_5/1", term "その登録をした" en "the authority that made the registration"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_登録をした行政機関»
+attribute [provision "34_63_5/1", term "国内における主たる営業所" en "principal business office in Japan"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_国内における主たる営業所»
+attribute [provision "34_63_5/1", term "備え置き" en "the local finance bureaus where the register is kept"] «銀行法施行規則».«第三十四条の六十三の五の事実».«第三十四条の六十三の五_登録簿を備え置いている財務局等»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 金融庁長官等がその登録をした電子決済等取扱業者である。 -/
-@[provision "34_63_5/1"]
+@[provision "34_63_5/1", term "その登録をした電子決済等取扱業者" en "electronic payment handling service provider that it has registered"]
 def «第三十四条の六十三の五_金融庁長官等が登録をした電子決済等取扱業者» (w : «第三十四条の六十三の五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -75,7 +75,8 @@ instance (w : «第三十四条の六十三の五の事実») (p : Ref «民法�
 
 /-- 第一項: 当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）。
 ないときは none。 -/
-@[provision "34_63_5/1"]
+@[provision "34_63_5/1", term "当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）"
+    en "the principal business office of the provider (for a foreign provider, its principal business office in Japan)"]
 def «第三十四条の六十三の五_主たる営業所» (w : «第三十四条の六十三の五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Ref «商法».«営業所») :=
   if «外国電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» then
@@ -85,8 +86,8 @@ def «第三十四条の六十三の五_主たる営業所» (w : «第三十四
 /-- 第一項: 主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務局
 （当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局）。その長である行政機関で表す（主たる
 営業所がないか外国にあるときは none）。 -/
-@[provision "34_63_5/1", term "主たる営業所の所在地を管轄する財務局" paraphrase "の所在地を管轄する財務局"
-    en "local finance bureau with jurisdiction over the location of the principal business office"]
+@[provision "34_63_5/1", term "当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務局（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局）"
+    en "the local finance bureau with jurisdiction over the location of that principal business office (Fukuoka Local Finance Branch Bureau where within its district)"]
 def «第三十四条の六十三の五_主たる営業所の所在地を管轄する財務局等» (w : «第三十四条の六十三の五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
   («第三十四条の六十三の五_主たる営業所» w «電子決済等取扱業者»).bind (fun o =>
@@ -96,7 +97,7 @@ def «第三十四条の六十三の五_主たる営業所の所在地を管轄�
 主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務局（当該所在地が
 福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局）に備え置き、公衆の縦覧に供するものとする。期限の定めの
 ない継続的な義務であり、その登録をした金融庁長官等が負う（特定の者に対して負うものではない。）。 -/
-@[provision "34_63_5/1", term "電子決済等取扱業者登録簿の備置き及び縦覧" paraphrase "備え置き、公衆の縦覧に供する" en "keeping and public inspection of the register of electronic payment handling service providers"]
+@[provision "34_63_5/1", term "金融庁長官等は、その登録をした電子決済等取扱業者に係る電子決済等取扱業者登録簿を当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務局（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局）に備え置き、公衆の縦覧に供するものとする" en "the Commissioner of the Financial Services Agency, etc. shall keep the register of the providers it has registered at the local finance bureau with jurisdiction over the principal business office and make it available for public inspection"]
 def «第三十四条の六十三の五第一項の縦覧義務» (w : «第三十四条の六十三の五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の六十三の五_金融庁長官等が登録をした電子決済等取扱業者» w «電子決済等取扱業者» then
@@ -106,7 +107,8 @@ def «第三十四条の六十三の五第一項の縦覧義務» (w : «第三�
   else none
 
 /-- 第一項: 登録簿を主たる営業所の所在地を管轄する財務局等に備え置いている。 -/
-@[provision "34_63_5/1"]
+@[provision "34_63_5/1", term "電子決済等取扱業者登録簿を当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務局（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局）に備え置き"
+    en "has kept the register at the local finance bureau with jurisdiction over the location of the principal business office"]
 def «第三十四条の六十三の五_所在地を管轄する財務局等に備え置いている» (w : «第三十四条の六十三の五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ k ∈ («第三十四条の六十三の五_主たる営業所の所在地を管轄する財務局等» w «電子決済等取扱業者»).toList,

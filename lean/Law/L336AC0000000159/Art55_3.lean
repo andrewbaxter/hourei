@@ -31,13 +31,15 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 structure «第五十五条の三の事実» extends «第三十五条の三の四十九の事実», «第三十五条の十九の事実» where
 
 /-- 第一項: 違反の別。いずれの規定の違反か（第三十五条の三の四十九にあつては、文字を用いた日を持つ。）。 -/
-@[provision "55_3/1"]
+@[provision "55_3/1", term "第三十五条の三の四十九又は第三十五条の十九第二項" en "Article 35-3-49 or Article 35-19, paragraph 2"]
 inductive «第五十五条の三の事案» where
   /-- 第三十五条の三の四十九: 文字を用いた日（指定信用情報機関であるかを判断する日）。 -/
   | «第三十五条の三の四十九» («文字を用いた日» : Date)
   /-- 第三十五条の十九第二項。 -/
   | «第三十五条の十九第二項»
   deriving Repr, DecidableEq
+attribute [provision "55_3/1", term "第三十五条の三の四十九" en "Article 35-3-49"] «割賦販売法».«第五十五条の三の事案».«第三十五条の三の四十九»
+attribute [provision "55_3/1", term "第三十五条の十九第二項" en "Article 35-19, paragraph 2"] «割賦販売法».«第五十五条の三の事案».«第三十五条の十九第二項»
 
 namespace «第五十五条の三»
 
@@ -56,12 +58,12 @@ instance (w : «第五十五条の三の事実») (p : Ref «民法».«人») (
   unfold «第一項に該当する»; split <;> infer_instance
 
 /-- 第一項の過料: 十万円以下の過料に処する。 -/
-@[provision "55_3/1"]
+@[provision "55_3/1", term "十万円以下の過料" en "non-penal fine of not more than 100,000 yen"]
 def «過料» : Sanction := .administrativeFine 100000
 
 /-- 第一項: 第三十五条の三の四十九又は第三十五条の十九第二項の規定に違反した者は、十万円以下の過料に処する。
 該当しなければ none。 -/
-@[provision "55_3/1"]
+@[provision "55_3/1", term "第三十五条の三の四十九又は第三十五条の十九第二項の規定に違反した者は、十万円以下の過料に処する" en "a person who has violated Article 35-3-49 or Article 35-19, paragraph 2 is punished by a non-penal fine of not more than 100,000 yen"]
 def «第一項の過料» (w : «第五十五条の三の事実») («違反した者» : Ref «民法».«人») (a : «第五十五条の三の事案») :
     Option Sanction :=
   if «第一項に該当する» w «違反した者» a then some «過料» else none

@@ -61,17 +61,12 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 @[provision "34_2_17/1", situation]
 structure «第三十四条の二の十七の事実» extends «第十四条の五の広告の事実», «第十四条の十一の十七の事実»
 
-/-- 情報の提供をする者（第三号ロの「外国銀行代理銀行」であるかを問う者）。 -/
-@[provision "34_2_17/1/3/2"]
-def «第三十四条の二の十七_情報の提供をする者» (w : «第三十四条の二の十七の事実»)
-    («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Ref «民法».«人» :=
-  w.«広告をした銀行» «情報の提供»
-
 /-! ## 第一号〜第三号 除かれる方法 -/
 
 /-- 第一号: 法令又は法令に基づく行政官庁の処分に基づき作成された書類を配布する方法（第十四条の十一の十七第一号と
 同じ。）。 -/
-@[provision "34_2_17/1/1"]
+@[provision "34_2_17/1/1", term "法令又は法令に基づく行政官庁の処分に基づき作成された書類を配布する方法"
+  en "distributing documents prepared under laws and regulations or dispositions of administrative agencies based on them"]
 def «第三十四条の二の十七第一号の方法» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十七第一号の方法» w.«to第十四条の十一の十七の事実» «情報の提供»
@@ -82,7 +77,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
 
 /-- 第二号: 個別の企業の分析及び評価に関する資料であつて、特定預金等契約の締結の勧誘に使用しないものを配布する
 方法（第十四条の十一の十七第二号と同じ。）。 -/
-@[provision "34_2_17/1/2"]
+@[provision "34_2_17/1/2", term "個別の企業の分析及び評価に関する資料であつて、特定預金等契約の締結の勧誘に使用しないものを配布する方法"
+  en "distributing materials on the analysis and evaluation of individual companies that are not used to solicit specified deposit contracts"]
 def «第三十四条の二の十七第二号の方法» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十七第二号の方法» w.«to第十四条の十一の十七の事実» «情報の提供»
@@ -92,7 +88,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
   unfold «第三十四条の二の十七第二号の方法»; infer_instance
 
 /-- 第三号イ: 商品の名称（通称を含む。）（第十四条の十一の十七第三号イと同じ。）。 -/
-@[provision "34_2_17/1/3/1"]
+@[provision "34_2_17/1/3/1", term "商品の名称（通称を含む。）"
+  en "the name of the product (including its common name)"]
 def «第三十四条の二の十七第三号イの事項を表示した» (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十四条の十一の十七第三号イの事項を表示した» p
 
@@ -103,12 +100,13 @@ instance (p : «第十四条の十一の十七_物品の表示») :
 /-- 第三号ロ: この号に規定する方法により多数の者に対して同様の内容で行う情報の提供をする外国銀行代理銀行の商号又は
 その通称（情報の提供をする者が、情報の提供に係る契約の締結の代理又は媒介がされる外国銀行代理業務を営む外国銀行代理
 銀行であつて、物品の表示の商号の欄を、外国銀行代理銀行の商号又はその通称を表示したかとして問う。）。 -/
-@[provision "34_2_17/1/3/2"]
+@[provision "34_2_17/1/3/2", term "この号に規定する方法により多数の者に対して同様の内容で行う情報の提供をする外国銀行代理銀行の商号又はその通称"
+  en "the trade name or common name of the foreign bank agency bank providing information with the same content to many persons by the method in this item"]
 def «第三十四条の二の十七第三号ロの事項を表示した» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   (∃ u, w.«第五十二条の二の五_代理又は媒介に係る外国銀行代理業務» (w.«第三十七条の広告に係る契約» «情報の提供») = some u ∧
     «第五十二条の二の五_外国銀行代理銀行» w.«to第五十二条の二の二の事実»
-      («第三十四条の二の十七_情報の提供をする者» w «情報の提供») u) ∧
+      (w.«広告をした銀行» «情報の提供») u) ∧
   p.«第十四条の十一の十七_銀行の商号又はその通称を表示した» = true
 
 instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三条の四_第三十七条の広告»)
@@ -120,7 +118,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
 ある場合にあつては、当該おそれがある旨）（当該事項の文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きな
 ものと著しく異ならない大きさで表示されているものに限る。大きさの判断は第十四条の十一の十七第三号ハと同じ。）。
 おそれがない場合は表示すべき事項がない。 -/
-@[provision "34_2_17/1/3/3"]
+@[provision "34_2_17/1/3/3", term "令第十四条の五第二項第一号に掲げる事項（当該事項の文字又は数字が当該事項以外の事項の文字又は数字のうち最も大きなものと著しく異ならない大きさで表示されているものに限る。）"
+  en "the matter in Article 14-5(2)(i) of the Order (limited to where its characters or numbers are displayed in a size not significantly different from the largest characters or numbers of the other matters)"]
 def «第三十四条の二の十七第三号ハの事項を表示した» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十四条の五第二項第一号の事項を表示した» w.«to第十四条の五の広告の事実» «情報の提供» ∧
@@ -135,7 +134,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
 
 /-- 第三号ニ: 第三十四条の二の二十三第一項に規定する方法により提供される情報を十分に確認すべき旨（物品の表示の欄を
 この文言で問う。第十四条の十一の十七第三号ニの定義を呼ぶ。）。 -/
-@[provision "34_2_17/1/3/4"]
+@[provision "34_2_17/1/3/4", term "第三十四条の二の二十三第一項に規定する方法により提供される情報を十分に確認すべき旨"
+  en "that the information provided by the method in Article 34-2-23(1) should be fully checked"]
 def «第三十四条の二の十七第三号ニの事項を表示した» (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第十四条の十一の十七第三号ニの事項を表示した» p
 
@@ -146,14 +146,15 @@ instance (p : «第十四条の十一の十七_物品の表示») :
 /-- 第三号: 次に掲げる事項（イ〜ニ）の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について
 明瞭かつ正確に表示されているものに限る。判断は第十四条の十一の十七第三号と同じ。）（表示されていない事項を表示した
 他の物品と一体のものとして提供するものを含む。）。 -/
-@[provision "34_2_17/1/3"]
+@[provision "34_2_17/1/3", term "次に掲げる事項の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について明瞭かつ正確に表示されているものに限る。）"
+  en "a premium or other article on which all and only the following matters are displayed (limited to one on which the matters in (b) to (d) are displayed clearly and accurately)"]
 def «第三十四条の二の十七第三号の物品» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») (p : «第十四条の十一の十七_物品の表示») : Prop :=
   «第三十四条の二の十七第三号イの事項を表示した» p ∧
   «第三十四条の二の十七第三号ロの事項を表示した» w «情報の提供» p ∧
   «第三十四条の二の十七第三号ハの事項を表示した» w «情報の提供» p ∧
   «第三十四条の二の十七第三号ニの事項を表示した» p ∧
-  p.«第十四条の十一の十七_イからニまでに掲げる事項以外の事項を表示した» = false ∧
+  p.«第十四条の十一の十七_次に掲げる事項のみが表示されている» = true ∧
   «第十四条の十一の十七第三号_明瞭かつ正確に表示されている» p
 
 instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三条の四_第三十七条の広告»)
@@ -162,7 +163,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
   unfold «第三十四条の二の十七第三号の物品»; infer_instance
 
 /-- 第三号: その景品その他の物品を提供する方法。 -/
-@[provision "34_2_17/1/3"]
+@[provision "34_2_17/1/3", term "次に掲げる事項の全てのみが表示されている景品その他の物品（ロからニまでに掲げる事項について明瞭かつ正確に表示されているものに限る。）を提供する方法（当該事項のうち景品その他の物品に表示されていない事項がある場合にあつては、当該景品その他の物品と当該事項が表示されている他の物品とを一体のものとして提供する方法を含む。）"
+  en "providing a premium or other article on which all and only the following matters are displayed (limited to one on which (b) to (d) are displayed clearly and accurately), including, where some of those matters are not displayed on it, providing it together with another article displaying them as one"]
 def «第三十四条の二の十七第三号の方法» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   match w.«第十四条の十一の十七_配布し又は提供するもの» «情報の提供» with
@@ -176,7 +178,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
 /-! ## 柱書 広告類似行為 -/
 
 /-- 柱書: 多数の者に対して同様の内容で行う情報の提供である（第十四条の十一の十七と同じ。）。 -/
-@[provision "34_2_17/1"]
+@[provision "34_2_17/1", term "多数の者に対して同様の内容で行う情報の提供"
+  en "provision of information with the same content to many persons"]
 def «第三十四条の二の十七_多数の者に対して同様の内容で行う情報の提供» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十七_多数の者に対して同様の内容で行う情報の提供» w.«to第十四条の十一の十七の事実» «情報の提供»
@@ -190,7 +193,8 @@ instance (w : «第三十四条の二の十七の事実») (a : Ref «第十三�
 方法（次に掲げるもの（第一号〜第三号）を除く。）により多数の者に対して同様の内容で行う情報の提供とする。準用の対象
 （外国銀行代理銀行がその行う外国銀行代理業務に係る特定預金等契約の締結の代理又は媒介の業務の内容についてするもの）
 に限る。 -/
-@[provision "34_2_17/1", term "内閣府令で定める行為" context "第三十四条の二の十七" en "act similar to advertising specified by Cabinet Office Ordinance (foreign bank agency bank)", defines part «銀行法».«第十三条の四_第三十七条の広告等»]
+@[provision "34_2_17/1", term "法第五十二条の二の五において準用する金融商品取引法第三十七条各項に規定する内閣府令で定める行為は、郵便、信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又はパンフレットを配布する方法その他の方法（次に掲げるものを除く。）により多数の者に対して同様の内容で行う情報の提供とする"
+  en "the act specified by Cabinet Office Ordinance referred to in each paragraph of Article 37 of the FIEA as applied mutatis mutandis by Article 52-2-5 of the Act is the provision of information with the same content to many persons by mail, correspondence delivery, facsimile, e-mail, distribution of leaflets or pamphlets or other methods (excluding the following)", defines part «銀行法».«第十三条の四_第三十七条の広告等»]
 def «第三十四条の二の十七_広告類似行為» (w : «第三十四条の二の十七の事実»)
     («情報の提供» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第五十二条の二の五_代理又は媒介の業務についての広告» w.«to第五十二条の二の五_第三十七条の広告の事実»

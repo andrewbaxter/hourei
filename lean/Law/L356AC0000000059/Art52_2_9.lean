@@ -32,19 +32,16 @@ import Law.L356AC0000000059.Art57
   全ての営業所」は、外国銀行代理銀行が置く営業所（`«置く営業所»`）のうち当該外国銀行代理業務を営むもの（営業所と
   業務の事実）とする。同じ所属外国銀行に係る外国銀行代理業務が複数あれば、それぞれの業務について規則が営業所を
   求める。
-* 外国銀行代理銀行が外国銀行支店であるかは、この状況の人のうち、第四十七条第二項により外国銀行支店が一の銀行と
-  みなされる外国銀行であつて、その一の銀行とみなされる外国銀行支店（第四十七条の `«第四十七条第二項_一の銀行と
-  みなされる外国銀行支店»`）がその外国銀行代理銀行であるものがあるかで判断する。第一項括弧書の除外は、所属外国銀行
-  自身の外国銀行支店が外国銀行代理銀行である場合である。第三項の公告方法は、外国銀行支店であれば第四十九条の二の
-  `«第四十九条の二_定めた公告方法»`、そうでなければ第五十七条の `«定款で定めた公告方法»` で判断する（参照符号化は
-  これを構成子の別として入力していた。）。
+* 第一項括弧書の除外は、所属外国銀行の外国銀行支店が第四十七条第二項により一の銀行とみなされ、その一の銀行と
+  みなされる外国銀行支店（第四十七条の `«第四十七条第二項_一の銀行とみなされる外国銀行支店»`）が外国銀行代理銀行で
+  ある場合である。第三項の公告方法は、第四十九条の二の `«第四十九条の二_定めた公告方法»` 又は第五十七条の
+  `«定款で定めた公告方法»` のいずれかが日刊新聞紙に掲載する方法であるかで判断する。
 * 第一項の届出の義務は、外国銀行代理銀行が、届出を受理する権限（`«第五十二条の二の九第一項の届出の受理の権限»`）を
   行う行政機関（第五十九条の `«権限を行う行政機関»`）に対して負う。公告・掲示・閲覧の義務は特定の者に対して負う
   ものではない（参照符号化は `Option Deadline` を返していた。）。
 * 届出・公告・閲覧には法律上の期限の定めがなく（「…したときは」）、`.continuing` とし、内閣府令で定めるところ
-  によりしたかを委任事項の入力とする。掲示は、営業所ごとに掲示を開始した日から一月（初日不算入）の末日まで
-  掲示したかを計算し、「公衆の目につきやすい場所」であるかは判断を要する入力とする。第三項の自動公衆送信も
-  開始した日から一月の末日まで行つたかを計算する。
+  によりしたかを委任事項の入力とする。掲示は、営業所ごとに一月を下らない期間掲示したか、公衆の目につきやすい場所に
+  掲示したか（判断を要する。）を入力とする。第三項の自動公衆送信も、閲覧に供したかと同項の期間したかを入力とする。
 -/
 
 open Horei
@@ -55,13 +52,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 実体と事実 -/
 
-/-- 第一項: 所属外国銀行に生じた一の事由。 -/
-@[provision "52_2_9/1", entity]
+/-- 第一項: 所属外国銀行が次の各号のいずれかに該当すること（一の事由）。 -/
+@[provision "52_2_9/1", term "次の各号のいずれかに該当する" en "falling under any of the following items (one occurrence)", entity]
 structure «第五十二条の二の九の事由» where
   deriving Repr, DecidableEq
 
 /-- 第一項各号: 所属外国銀行に生じた事由の種類。 -/
-@[provision "52_2_9/1"]
+@[provision "52_2_9/1", term "次の各号" en "the following items"]
 inductive «第五十二条の二の九_所属外国銀行の事由の種類» where
   /-- 第一号: 資本金又は出資の額を変更した。 -/
   | «資本金又は出資の額の変更»
@@ -71,29 +68,45 @@ inductive «第五十二条の二の九_所属外国銀行の事由の種類» w
   | «合併»
   /-- 第三号: 会社分割により事業を承継させ、又は承継した。 -/
   | «会社分割による事業の承継»
-  /-- 第三号: 事業の全部又は重要な一部の譲渡又は譲受けをした。当該外国銀行支店のみに係るものであるかを伴う。 -/
-  | «事業の全部又は重要な一部の譲渡又は譲受け» («第五十二条の二の九_当該外国銀行支店のみに係るもの» : Bool)
-  /-- 第四号: 解散をした。合併によるものであるかを伴う。 -/
-  | «解散» («第五十二条の二の九_合併による解散» : Bool)
+  /-- 第三号: 事業の全部又は重要な一部の譲渡又は譲受けをした。 -/
+  | «事業の全部又は重要な一部の譲渡又は譲受け»
+  /-- 第四号: 解散をした。 -/
+  | «解散»
   /-- 第四号: 銀行業の廃止をした。 -/
   | «銀行業の廃止»
   /-- 第五号: 銀行業に係る免許（当該免許に類する許可、登録その他の行政処分を含む。）を取り消された。 -/
   | «銀行業に係る免許の取消し»
   /-- 第六号: 破産手続開始の決定があつた。 -/
   | «破産手続開始の決定»
-  /-- 第七号: その他の事由。第七号の内閣府令で定める場合に該当するか（委任事項）を伴う。 -/
-  | «その他の事由» («第五十二条の二の九第一項第七号の内閣府令で定める場合に該当する» : Bool)
+  /-- 第七号: その他の事由。 -/
+  | «その他の事由»
   deriving Repr, DecidableEq
+attribute [provision "52_2_9/1/1", term "資本金又は出資の額を変更したとき" en "when it has changed the amount of its stated capital or contributions"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«資本金又は出資の額の変更»
+attribute [provision "52_2_9/1/2", term "商号又は本店の所在地を変更したとき" en "when it has changed its trade name or the location of its head office"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«商号又は本店の所在地の変更»
+attribute [provision "52_2_9/1/3", term "合併をし" en "has effected a merger"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«合併»
+attribute [provision "52_2_9/1/3", term "会社分割により事業を承継させ、若しくは承継し" en "has had its business succeeded to, or has succeeded to a business, through a company split"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«会社分割による事業の承継»
+attribute [provision "52_2_9/1/3", term "事業の全部若しくは重要な一部の譲渡若しくは譲受け" en "transfer or acquisition of the whole or an important part of a business"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«事業の全部又は重要な一部の譲渡又は譲受け»
+attribute [provision "52_2_9/1/4", term "解散" en "dissolution"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«解散»
+attribute [provision "52_2_9/1/4", term "銀行業の廃止" en "discontinuance of banking business"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«銀行業の廃止»
+attribute [provision "52_2_9/1/5", term "銀行業に係る免許（当該免許に類する許可、登録その他の行政処分を含む。）を取り消されたとき" en "when it has had its licence for banking business (including a permission, registration or other administrative disposition similar to that licence) revoked"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«銀行業に係る免許の取消し»
+attribute [provision "52_2_9/1/6", term "破産手続開始の決定があつたとき" en "when an order commencing bankruptcy proceedings has been made"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«破産手続開始の決定»
+attribute [provision "52_2_9/1/7", term "その他内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九_所属外国銀行の事由の種類».«その他の事由»
 
 /-- 第五十二条の二の九の判断に必要な、外国銀行代理銀行・所属外国銀行・外国銀行代理業務、所属外国銀行に生じた
 事由と、それについての届出・公告・掲示・閲覧に関する事実。 -/
-@[provision "52_2_9/1", situation]
+@[provision "52_2_9", situation]
 structure «第五十二条の二の九の事実» extends «第五十二条の二の二の事実», «第四十九条の二の事実», «第五十七条の事実» where
   /-- 第一項: その外国銀行（所属外国銀行）に生じた事由（すべて）。 -/
   «第五十二条の二の九_所属外国銀行に生じた事由» : Ref «民法».«人» → List (Ref «第五十二条の二の九の事由»)
   /-- 第一項各号: その事由の種類。 -/
   «第五十二条の二の九_事由の種類» : Ref «第五十二条の二の九の事由» → «第五十二条の二の九_所属外国銀行の事由の種類»
-  /-- 第一項: その事由が生じた日。 -/
+  /-- 第一項第三号: その事業の譲渡又は譲受けが当該外国銀行支店のみに係るものであるか。 -/
+  «第五十二条の二の九_当該外国銀行支店のみに係るものである» : Ref «第五十二条の二の九の事由» → Bool
+  /-- 第一項第四号: その解散が合併によるものであるか。 -/
+  «第五十二条の二の九_合併による解散である» : Ref «第五十二条の二の九の事由» → Bool
+  /-- 第一項第七号: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
+  «第五十二条の二の九第一項第七号の内閣府令で定める場合に該当する» : Ref «第五十二条の二の九の事由» → Bool
+  /-- 第一項: その事由が生じた日（次の各号のいずれかに該当した日）。 -/
   «第五十二条の二の九_事由が生じた日» : Ref «第五十二条の二の九の事由» → Date
   /-- 第一項: 外国銀行代理銀行がその事由について内閣総理大臣に届け出た日（届け出ていなければ none）。 -/
   «第五十二条の二の九_届出の日» :
@@ -110,45 +123,41 @@ structure «第五十二条の二の九の事実» extends «第五十二条の�
   /-- 第二項: その営業所がその外国銀行代理業務を営む営業所であるか。 -/
   «第五十二条の二の九_外国銀行代理業務を営む営業所である» :
     («営業所» : Ref «商法».«営業所») → («外国銀行代理業務» : Ref «業務») → Bool
-  /-- 第二項: その事由についての届出をした内容をその営業所に掲示することを開始した日（掲示していなければ
-  none）。 -/
-  «第五十二条の二の九_掲示を開始した日» :
-    («事由» : Ref «第五十二条の二の九の事由») → («営業所» : Ref «商法».«営業所») → Option Date
-  /-- 第二項: その営業所に継続して掲示をした最後の日。 -/
-  «第五十二条の二の九_継続して掲示をした最後の日» :
-    («事由» : Ref «第五十二条の二の九の事由») → («営業所» : Ref «商法».«営業所») → Date
+  /-- 第二項: その事由についての届出をした内容をその営業所に一月を下らない期間掲示したか。 -/
+  «第五十二条の二の九_一月を下らない期間掲示した» :
+    («事由» : Ref «第五十二条の二の九の事由») → («営業所» : Ref «商法».«営業所») → Bool
   /-- 第二項: 掲示をした場所が公衆の目につきやすい場所であるか（判断を要する。）。 -/
   «第五十二条の二の九_公衆の目につきやすい場所に掲示した» :
     («事由» : Ref «第五十二条の二の九の事由») → («営業所» : Ref «商法».«営業所») → Bool
-  /-- 第三項: 外国銀行代理銀行がその事由についての掲示の内容を自動公衆送信により公衆の閲覧に供することを開始した
-  日（していなければ none）。 -/
-  «第五十二条の二の九_自動公衆送信を開始した日» :
-    («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Option Date
-  /-- 第三項: 継続して自動公衆送信により公衆の閲覧に供した最後の日。 -/
-  «第五十二条の二の九_継続して自動公衆送信をした最後の日» :
-    («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Date
+  /-- 第三項: 外国銀行代理銀行がその事由についての掲示の内容を自動公衆送信により公衆の閲覧に供したか。 -/
+  «第五十二条の二の九_自動公衆送信により閲覧に供した» :
+    («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Bool
+  /-- 第三項: 前項の期間（一月を下らない期間）閲覧に供したか。 -/
+  «第五十二条の二の九_同項の期間閲覧に供した» :
+    («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Bool
   /-- 第三項: 内閣府令で定めるところにより公衆の閲覧に供したか（委任事項）。 -/
   «第五十二条の二の九_内閣府令で定めるところにより閲覧に供した» :
     («外国銀行代理銀行» : Ref «民法».«人») → («事由» : Ref «第五十二条の二の九の事由») → Bool
-attribute [provision "52_2_9/1", term "所属外国銀行に生じた事由" paraphrase "その所属外国銀行" en "events concerning the principal foreign bank"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_所属外国銀行に生じた事由»
-attribute [provision "52_2_9/1", term "事由の種類" paraphrase "次の各号のいずれかに該当するとき" en "type of the event"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_事由の種類»
-attribute [provision "52_2_9/1", term "事由が生じた日" paraphrase "次の各号のいずれかに該当するとき" en "date on which the event occurred"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_事由が生じた日»
-attribute [provision "52_2_9/1", term "届け出た日" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "date of notification"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_届出の日»
-attribute [provision "52_2_9/1", term "内閣府令で定めるところにより届け出た" paraphrase "内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "has given notification as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより届け出た»
-attribute [provision "52_2_9/2", term "公告した日" paraphrase "その届出をした内容を公告する" en "date of public notice"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_公告の日»
-attribute [provision "52_2_9/2", term "内閣府令で定めるところにより公告し、掲示した" paraphrase "内閣府令で定めるところにより、その届出をした内容を公告する" en "has given public notice and posted it as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより公告し掲示した»
-attribute [provision "52_2_9/2", term "外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所" paraphrase "外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所" en "business offices of the foreign bank agency bank carrying on the foreign bank agency services"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_外国銀行代理業務を営む営業所である»
-attribute [provision "52_2_9/2", term "掲示を開始した日" paraphrase "一月を下らない期間" en "date on which posting began"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_掲示を開始した日»
-attribute [provision "52_2_9/2", term "継続して掲示をした最後の日" paraphrase "一月を下らない期間" en "last day of continuous posting"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_継続して掲示をした最後の日»
-attribute [provision "52_2_9/2", term "公衆の目につきやすい場所に掲示した" paraphrase "公衆の目につきやすい場所に掲示しなければならない" en "has been posted in a place easily visible to the public"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_公衆の目につきやすい場所に掲示した»
-attribute [provision "52_2_9/3", term "自動公衆送信により公衆の閲覧に供することを開始した日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "date on which availability for public inspection by automatic public transmission began"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_自動公衆送信を開始した日»
-attribute [provision "52_2_9/3", term "継続して自動公衆送信により公衆の閲覧に供した最後の日" paraphrase "自動公衆送信により公衆の閲覧に供しなければならない" en "last day of continuous availability by automatic public transmission"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_継続して自動公衆送信をした最後の日»
-attribute [provision "52_2_9/3", term "内閣府令で定めるところにより公衆の閲覧に供した" paraphrase "内閣府令で定めるところにより、同項の期間" en "has made it available for public inspection as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより閲覧に供した»
+attribute [provision "52_2_9/1", term "その所属外国銀行（外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行支店に係る外国銀行に限る。）を除く。）が次の各号のいずれかに該当する" en "its principal foreign bank falls under any of the following items"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_所属外国銀行に生じた事由»
+attribute [provision "52_2_9/1", term "次の各号" en "which of the following items"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_事由の種類»
+attribute [provision "52_2_9/1/3", term "当該外国銀行支店のみに係るもの" en "one pertaining only to that foreign bank branch"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_当該外国銀行支店のみに係るものである»
+attribute [provision "52_2_9/1/4", term "合併によるもの" en "one resulting from a merger"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_合併による解散である»
+attribute [provision "52_2_9/1/7", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九第一項第七号の内閣府令で定める場合に該当する»
+attribute [provision "52_2_9/1", term "該当するとき" en "when it falls under (date of the event)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_事由が生じた日»
+attribute [provision "52_2_9/1", term "その旨を内閣総理大臣に届け出" en "notify the Prime Minister to that effect (date)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_届出の日»
+attribute [provision "52_2_9/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the notification)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより届け出た»
+attribute [provision "52_2_9/2", term "その届出をした内容を公告" en "give public notice of the content of the notification (date)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_公告の日»
+attribute [provision "52_2_9/2", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public notice and posting)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより公告し掲示した»
+attribute [provision "52_2_9/2", term "外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所" en "business offices of the foreign bank agency bank carrying on the foreign bank agency services"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_外国銀行代理業務を営む営業所である»
+attribute [provision "52_2_9/2", term "一月を下らない期間" en "for a period of not less than one month (the posting)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_一月を下らない期間掲示した»
+attribute [provision "52_2_9/2", term "公衆の目につきやすい場所" en "a place easily visible to the public"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_公衆の目につきやすい場所に掲示した»
+attribute [provision "52_2_9/3", term "同項の規定による掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "make the content of the posting under that paragraph available for public inspection by automatic public transmission"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_自動公衆送信により閲覧に供した»
+attribute [provision "52_2_9/3", term "同項の期間" en "for the period under that paragraph"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_同項の期間閲覧に供した»
+attribute [provision "52_2_9/3", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the public inspection)"] «銀行法».«第五十二条の二の九の事実».«第五十二条の二の九_内閣府令で定めるところにより閲覧に供した»
 
 /-- 第一項: 所属外国銀行に関する届出を受理する権限（内閣総理大臣の権限。第五十九条により委任される。）。 -/
-@[provision "52_2_9/1", term "届出" context "所属外国銀行に関する届出の受理"
-    paraphrase "その旨を内閣総理大臣に届け出なければならない"
-    en "authority to receive notifications concerning a principal foreign bank"]
+@[provision "52_2_9/1", term "内閣総理大臣に届け出" actor "内閣総理大臣"
+    en "notify the Prime Minister (authority to receive the notification)"]
 def «第五十二条の二の九第一項の届出の受理の権限» : Ref «権限» := named% "銀行法第五十二条の二の九第一項の届出の受理"
 
 /-! ## 外国銀行代理銀行・所属外国銀行 -/
@@ -166,29 +175,16 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
   unfold «第五十二条の二の九_外国銀行代理銀行»; infer_instance
 
 /-- その外国銀行代理業務に係る所属外国銀行（その業務により代理又は媒介をする業務を営む外国銀行）。 -/
-@[provision "52_2_9/1"]
+@[provision "52_2_9/1", term "所属外国銀行" en "principal foreign bank"]
 def «第五十二条の二の九_所属外国銀行» (w : «第五十二条の二の九の事実») («外国銀行代理業務» : Ref «業務») :
     Ref «民法».«人» :=
   «第五十二条の二の二_所属外国銀行» w.«to第五十二条の二の二の事実» «外国銀行代理業務»
 
-/-- その者が外国銀行支店（第四十七条第二項により一の銀行とみなされる外国銀行支店）である: この状況の人のうちに、
-外国銀行支店が一の銀行とみなされる外国銀行であつて、その一の銀行とみなされる外国銀行支店がその者であるものがある。 -/
-@[provision "52_2_9/1"]
-def «第五十二条の二の九_外国銀行支店である» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人») :
-    Prop :=
-  ∃ f ∈ w.«この状況の人»,
-    «第四十七条第二項_外国銀行支店を一の銀行とみなす» w.«to第五十二条の二の二の事実».«to第四十七条の外国銀行の事実» f ∧
-    «第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第五十二条の二の二の事実».«to第四十七条の外国銀行の事実» f =
-      «外国銀行代理銀行»
-
-instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») :
-    Decidable («第五十二条の二の九_外国銀行支店である» w b) := by
-  unfold «第五十二条の二の九_外国銀行支店である»; infer_instance
-
 /-- 第一項括弧書: 外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行
 支店に係る外国銀行に限る。）である（届出の対象から除かれる。）: 所属外国銀行の外国銀行支店が一の銀行とみなされ、
 その一の銀行とみなされる外国銀行支店が外国銀行代理銀行である。 -/
-@[provision "52_2_9/1"]
+@[provision "52_2_9/1", term "外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行支店に係る外国銀行に限る。）"
+    en "a principal foreign bank pertaining to foreign bank agency services carried on by a foreign bank agency bank that is a foreign bank branch (limited to the foreign bank to which that branch belongs)"]
 def «第五十二条の二の九第一項括弧書_外国銀行支店に係る外国銀行である所属外国銀行» (w : «第五十二条の二の九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第四十七条第二項_外国銀行支店を一の銀行とみなす» w.«to第五十二条の二の二の事実».«to第四十七条の外国銀行の事実»
@@ -201,7 +197,8 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
   unfold «第五十二条の二の九第一項括弧書_外国銀行支店に係る外国銀行である所属外国銀行»; infer_instance
 
 /-- 第一項: 外国銀行代理銀行のその所属外国銀行（括弧書の場合を除く。）である。 -/
-@[provision "52_2_9/1"]
+@[provision "52_2_9/1", term "その所属外国銀行（外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行支店に係る外国銀行に限る。）を除く。）"
+    en "its principal foreign bank (excluding a principal foreign bank pertaining to foreign bank agency services carried on by a foreign bank agency bank that is a foreign bank branch, limited to the foreign bank to which that branch belongs)"]
 def «第五十二条の二の九第一項_届出の対象となる所属外国銀行» (w : «第五十二条の二の九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の九_外国銀行代理銀行» w «外国銀行代理銀行» «外国銀行代理業務» ∧
@@ -217,125 +214,79 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
 
 /-! ## 第一項各号 -/
 
-/-- 第一項第一号: 資本金又は出資の額を変更したとき。 -/
-@[provision "52_2_9/1/1"]
-def «第五十二条の二の九第一項第一号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  k = .«資本金又は出資の額の変更»
-
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第一号該当» k) := by
-  unfold «第五十二条の二の九第一項第一号該当»; infer_instance
-
-/-- 第一項第二号: 商号又は本店の所在地を変更したとき。 -/
-@[provision "52_2_9/1/2"]
-def «第五十二条の二の九第一項第二号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  k = .«商号又は本店の所在地の変更»
-
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第二号該当» k) := by
-  unfold «第五十二条の二の九第一項第二号該当»; infer_instance
-
 /-- 第一項第三号: 合併をし、会社分割により事業を承継させ、若しくは承継し、又は事業の全部若しくは重要な一部の
 譲渡若しくは譲受け（当該外国銀行支店のみに係るものを除く。）をしたとき。 -/
-@[provision "52_2_9/1/3"]
-def «第五十二条の二の九第一項第三号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  match k with
-  | .«合併» => True
-  | .«会社分割による事業の承継» => True
-  | .«事業の全部又は重要な一部の譲渡又は譲受け» b => b = false
-  | _ => False
+@[provision "52_2_9/1/3", term "合併をし、会社分割により事業を承継させ、若しくは承継し、又は事業の全部若しくは重要な一部の譲渡若しくは譲受け（当該外国銀行支店のみに係るものを除く。）をしたとき"
+    en "when it has effected a merger, has had its business succeeded to or has succeeded to a business through a company split, or has transferred or acquired the whole or an important part of a business (excluding one pertaining only to that foreign bank branch)"]
+def «第五十二条の二の九第一項第三号該当» (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
+  w.«第五十二条の二の九_事由の種類» «事由» = .«合併» ∨ w.«第五十二条の二の九_事由の種類» «事由» = .«会社分割による事業の承継» ∨
+    (w.«第五十二条の二の九_事由の種類» «事由» = .«事業の全部又は重要な一部の譲渡又は譲受け» ∧
+      w.«第五十二条の二の九_当該外国銀行支店のみに係るものである» «事由» = false)
 
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第三号該当» k) := by
-  unfold «第五十二条の二の九第一項第三号該当»; split <;> infer_instance
+instance (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
+    Decidable («第五十二条の二の九第一項第三号該当» w «事由») := by
+  unfold «第五十二条の二の九第一項第三号該当»; infer_instance
 
 /-- 第一項第四号: 解散（合併によるものを除く。）をし、又は銀行業の廃止をしたとき。 -/
-@[provision "52_2_9/1/4"]
-def «第五十二条の二の九第一項第四号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  match k with
-  | .«解散» b => b = false
-  | .«銀行業の廃止» => True
-  | _ => False
+@[provision "52_2_9/1/4", term "解散（合併によるものを除く。）をし、又は銀行業の廃止をしたとき"
+    en "when it has dissolved (other than by merger) or discontinued its banking business"]
+def «第五十二条の二の九第一項第四号該当» (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
+  (w.«第五十二条の二の九_事由の種類» «事由» = .«解散» ∧ w.«第五十二条の二の九_合併による解散である» «事由» = false) ∨
+    w.«第五十二条の二の九_事由の種類» «事由» = .«銀行業の廃止»
 
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第四号該当» k) := by
-  unfold «第五十二条の二の九第一項第四号該当»; split <;> infer_instance
-
-/-- 第一項第五号: 銀行業に係る免許（当該免許に類する許可、登録その他の行政処分を含む。）を取り消されたとき。 -/
-@[provision "52_2_9/1/5"]
-def «第五十二条の二の九第一項第五号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  k = .«銀行業に係る免許の取消し»
-
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第五号該当» k) := by
-  unfold «第五十二条の二の九第一項第五号該当»; infer_instance
-
-/-- 第一項第六号: 破産手続開始の決定があつたとき。 -/
-@[provision "52_2_9/1/6"]
-def «第五十二条の二の九第一項第六号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  k = .«破産手続開始の決定»
-
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第六号該当» k) := by
-  unfold «第五十二条の二の九第一項第六号該当»; infer_instance
+instance (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
+    Decidable («第五十二条の二の九第一項第四号該当» w «事由») := by
+  unfold «第五十二条の二の九第一項第四号該当»; infer_instance
 
 /-- 第一項第七号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "52_2_9/1/7", term "内閣府令で定める場合" context "所属外国銀行に関する届出" en "other cases specified by Cabinet Office Order (notification concerning a principal foreign bank)" status "delegated"]
-def «第五十二条の二の九第一項第七号該当» (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  match k with
-  | .«その他の事由» b => b = true
-  | _ => False
+@[provision "52_2_9/1/7", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+def «第五十二条の二の九第一項第七号該当» (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
+  w.«第五十二条の二の九_事由の種類» «事由» = .«その他の事由» ∧ w.«第五十二条の二の九第一項第七号の内閣府令で定める場合に該当する» «事由» = true
 
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第七号該当» k) := by
-  unfold «第五十二条の二の九第一項第七号該当»; split <;> infer_instance
+instance (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
+    Decidable («第五十二条の二の九第一項第七号該当» w «事由») := by
+  unfold «第五十二条の二の九第一項第七号該当»; infer_instance
 
-/-- 第一項（第二号から第六号までに係る部分）: 第二号から第六号までのいずれかに該当する。 -/
-@[provision "52_2_9/1"]
+/-- 第二項: 前項の第二号から第六号までに係る部分（第二号から第六号までのいずれかに該当する。）。 -/
+@[provision "52_2_9/2", term "第二号から第六号までに係る部分に限る" en "limited to the part concerning items (ii) to (vi)"]
 def «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する»
-    (k : «第五十二条の二の九_所属外国銀行の事由の種類») : Prop :=
-  «第五十二条の二の九第一項第二号該当» k ∨ «第五十二条の二の九第一項第三号該当» k ∨
-    «第五十二条の二の九第一項第四号該当» k ∨ «第五十二条の二の九第一項第五号該当» k ∨
-    «第五十二条の二の九第一項第六号該当» k
+    (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
+  w.«第五十二条の二の九_事由の種類» «事由» = .«商号又は本店の所在地の変更» ∨
+    «第五十二条の二の九第一項第三号該当» w «事由» ∨ «第五十二条の二の九第一項第四号該当» w «事由» ∨
+    w.«第五十二条の二の九_事由の種類» «事由» = .«銀行業に係る免許の取消し» ∨
+    w.«第五十二条の二の九_事由の種類» «事由» = .«破産手続開始の決定»
 
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» k) := by
+instance (w : «第五十二条の二の九の事実») («事由» : Ref «第五十二条の二の九の事由») :
+    Decidable («第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» w «事由») := by
   unfold «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する»; infer_instance
-
-/-- 第一項: 所属外国銀行が次の各号のいずれかに該当する。 -/
-@[provision "52_2_9/1"]
-def «第五十二条の二の九第一項各号のいずれかに該当する» (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Prop :=
-  «第五十二条の二の九第一項第一号該当» k ∨
-    «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» k ∨
-    «第五十二条の二の九第一項第七号該当» k
-
-instance (k : «第五十二条の二の九_所属外国銀行の事由の種類») :
-    Decidable («第五十二条の二の九第一項各号のいずれかに該当する» k) := by
-  unfold «第五十二条の二の九第一項各号のいずれかに該当する»; infer_instance
 
 /-! ## 第一項 届出 -/
 
-/-- 第一項: その事由が当該外国銀行代理業務に係る所属外国銀行に生じた事由である。 -/
-@[provision "52_2_9/1"]
-def «第五十二条の二の九_所属外国銀行に生じた» (w : «第五十二条の二の九の事実») («外国銀行代理業務» : Ref «業務»)
-    («事由» : Ref «第五十二条の二の九の事由») : Prop :=
-  «事由» ∈ w.«第五十二条の二の九_所属外国銀行に生じた事由» («第五十二条の二の九_所属外国銀行» w «外国銀行代理業務»)
+/-- 第一項: 外国銀行代理銀行の、その所属外国銀行（括弧書のものを除く。）が次の各号のいずれかに該当するとき
+（その事由が当該外国銀行代理業務に係る所属外国銀行に生じ、第一号から第七号までのいずれかに当たる。）。 -/
+@[provision "52_2_9/1", term "外国銀行代理銀行は、その所属外国銀行（外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行支店に係る外国銀行に限る。）を除く。）が次の各号のいずれかに該当するとき"
+    en "when the principal foreign bank of a foreign bank agency bank (other than the excluded one) falls under any of the following items"]
+def «第五十二条の二の九第一項の場合» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
+    («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») : Prop :=
+  «第五十二条の二の九第一項_届出の対象となる所属外国銀行» w «外国銀行代理銀行» «外国銀行代理業務» ∧
+    «事由» ∈ w.«第五十二条の二の九_所属外国銀行に生じた事由» («第五十二条の二の九_所属外国銀行» w «外国銀行代理業務») ∧
+    (w.«第五十二条の二の九_事由の種類» «事由» = .«資本金又は出資の額の変更» ∨
+      «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» w «事由» ∨
+      «第五十二条の二の九第一項第七号該当» w «事由»)
 
-instance (w : «第五十二条の二の九の事実») (u : Ref «業務») (e : Ref «第五十二条の二の九の事由») :
-    Decidable («第五十二条の二の九_所属外国銀行に生じた» w u e) := by
-  unfold «第五十二条の二の九_所属外国銀行に生じた»; infer_instance
+instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») (u : Ref «業務») (e : Ref «第五十二条の二の九の事由») :
+    Decidable («第五十二条の二の九第一項の場合» w b u e) := by
+  unfold «第五十二条の二の九第一項の場合»; infer_instance
 
 /-- 第一項: 外国銀行代理銀行は、その所属外国銀行（括弧書のものを除く。）が次の各号のいずれかに該当するときは、
 内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない。法律に期限の定めはないので
 `.continuing` とする。外国銀行代理銀行が、届出を受理する権限を行う行政機関（第五十九条）に対して負う。 -/
-@[provision "52_2_9/1", term "所属外国銀行に関する届出" paraphrase "その旨を内閣総理大臣に届け出なければならない" en "notification concerning a principal foreign bank"]
+@[provision "52_2_9/1", term "外国銀行代理銀行は、その所属外国銀行（外国銀行代理銀行（外国銀行支店に限る。）が営む外国銀行代理業務に係る所属外国銀行（当該外国銀行支店に係る外国銀行に限る。）を除く。）が次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない"
+    en "a foreign bank agency bank must, when its principal foreign bank (other than the excluded one) falls under any of the following items, notify the Prime Minister to that effect as specified by Cabinet Office Order"]
 def «第五十二条の二の九第一項の届出義務» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十二条の二の九第一項_届出の対象となる所属外国銀行» w «外国銀行代理銀行» «外国銀行代理業務» ∧
-      «第五十二条の二の九_所属外国銀行に生じた» w «外国銀行代理業務» «事由» ∧
-      «第五十二条の二の九第一項各号のいずれかに該当する» (w.«第五十二条の二の九_事由の種類» «事由») then
+  if «第五十二条の二の九第一項の場合» w «外国銀行代理銀行» «外国銀行代理業務» «事由» then
     some { obligor := .person «外国銀行代理銀行»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の二の九第一項の届出の受理の権限»
              «外国銀行代理銀行»)
@@ -360,25 +311,23 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
 /-! ## 第二項 公告及び掲示 -/
 
 /-- 第二項: 外国銀行代理銀行が、前項（第二号から第六号までに係る部分に限る。）の規定による届出をしたとき。 -/
-@[provision "52_2_9/2"]
+@[provision "52_2_9/2", term "前項（第二号から第六号までに係る部分に限る。）の規定による届出をしたとき"
+    en "when it has given notification under the preceding paragraph (limited to the part concerning items (ii) to (vi))"]
 def «第五十二条の二の九第二項_第二号から第六号までに係る届出をした» (w : «第五十二条の二の九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») :
     Prop :=
   («第五十二条の二の九第一項の届出義務» w «外国銀行代理銀行» «外国銀行代理業務» «事由»).isSome = true ∧
-    «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» (w.«第五十二条の二の九_事由の種類» «事由») ∧
+    «第五十二条の二の九第一項第二号から第六号までのいずれかに該当する» w «事由» ∧
     (w.«第五十二条の二の九_届出の日» «外国銀行代理銀行» «事由»).isSome = true
 
 instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») (u : Ref «業務») (e : Ref «第五十二条の二の九の事由») :
     Decidable («第五十二条の二の九第二項_第二号から第六号までに係る届出をした» w b u e) := by
   unfold «第五十二条の二の九第二項_第二号から第六号までに係る届出をした»; infer_instance
 
-/-- 第二項: 一月を下らない期間（掲示を開始した日から一月）。 -/
-@[provision "52_2_9/2"]
-def «第五十二条の二の九第二項の掲示の期間» : Period := .months 1
-
 /-- 第二項: 外国銀行代理銀行は、届出をした内容を、内閣府令で定めるところにより公告しなければならない。期限の
 定めはないので `.continuing` とする。特定の者に対して負うものではない。 -/
-@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の公告" paraphrase "その届出をした内容を公告する" en "public notice of a notification concerning a principal foreign bank"]
+@[provision "52_2_9/2", term "外国銀行代理銀行は、前項（第二号から第六号までに係る部分に限る。）の規定による届出をしたときは、内閣府令で定めるところにより、その届出をした内容を公告する" "しなければならない"
+    en "a foreign bank agency bank that has given notification under the preceding paragraph (items (ii) to (vi)) must give public notice of the content of the notification as specified by Cabinet Office Order"]
 def «第五十二条の二の九第二項の公告義務» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -389,7 +338,8 @@ def «第五十二条の二の九第二項の公告義務» (w : «第五十二�
 /-- 第二項: 外国銀行代理銀行は、届出をした内容を、一月を下らない期間、当該届出に係る所属外国銀行に係る外国
 銀行代理業務を営む当該外国銀行代理銀行の全ての営業所の公衆の目につきやすい場所に掲示しなければならない。
 特定の者に対して負うものではない。 -/
-@[provision "52_2_9/2", term "所属外国銀行に関する届出の内容の掲示" paraphrase "公衆の目につきやすい場所に掲示しなければならない" en "posting of a notification concerning a principal foreign bank"]
+@[provision "52_2_9/2", term "外国銀行代理銀行は、前項（第二号から第六号までに係る部分に限る。）の規定による届出をしたときは、内閣府令で定めるところにより、" "一月を下らない期間、当該届出に係る所属外国銀行に係る外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所の公衆の目につきやすい場所に掲示しなければならない"
+    en "a foreign bank agency bank that has given notification under the preceding paragraph (items (ii) to (vi)) must, as specified by Cabinet Office Order, post it for not less than one month at a place easily visible to the public in all of its business offices carrying on the foreign bank agency services pertaining to the principal foreign bank concerned"]
 def «第五十二条の二の九第二項の掲示義務» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -397,9 +347,10 @@ def «第五十二条の二の九第二項の掲示義務» (w : «第五十二�
     some { obligor := .person «外国銀行代理銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項: 当該外国銀行代理業務を営む当該外国銀行代理銀行の営業所である（外国銀行代理銀行が置く営業所のうち
-当該外国銀行代理業務を営むもの）。 -/
-@[provision "52_2_9/2"]
+/-- 第二項: 当該届出に係る所属外国銀行に係る外国銀行代理業務を営む当該外国銀行代理銀行の営業所である（外国銀行
+代理銀行が置く営業所のうち当該外国銀行代理業務を営むもの）。 -/
+@[provision "52_2_9/2", term "当該届出に係る所属外国銀行に係る外国銀行代理業務を営む当該外国銀行代理銀行の全ての営業所"
+    en "all business offices of the foreign bank agency bank carrying on the foreign bank agency services pertaining to the principal foreign bank concerned by the notification"]
 def «第五十二条の二の九第二項_外国銀行代理業務を営む営業所» (w : «第五十二条の二の九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») («営業所» : Ref «商法».«営業所») : Prop :=
   «営業所» ∈ w.«置く営業所» «外国銀行代理銀行» ∧
@@ -409,22 +360,9 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
     Decidable («第五十二条の二の九第二項_外国銀行代理業務を営む営業所» w b u o) := by
   unfold «第五十二条の二の九第二項_外国銀行代理業務を営む営業所»; infer_instance
 
-/-- 第二項: その営業所に、公衆の目につきやすい場所に、開始した日から一月を下らない期間掲示した。 -/
-@[provision "52_2_9/2"]
-def «第五十二条の二の九第二項_一月を下らない期間掲示した» (w : «第五十二条の二の九の事実»)
-    («事由» : Ref «第五十二条の二の九の事由») («営業所» : Ref «商法».«営業所») : Prop :=
-  ∃ s ∈ (w.«第五十二条の二の九_掲示を開始した日» «事由» «営業所»).toList,
-    w.«第五十二条の二の九_公衆の目につきやすい場所に掲示した» «事由» «営業所» = true ∧
-    Period.lastDay s «第五十二条の二の九第二項の掲示の期間» ≤
-      w.«第五十二条の二の九_継続して掲示をした最後の日» «事由» «営業所»
-
-instance (w : «第五十二条の二の九の事実») (e : Ref «第五十二条の二の九の事由») (o : Ref «商法».«営業所») :
-    Decidable («第五十二条の二の九第二項_一月を下らない期間掲示した» w e o) := by
-  unfold «第五十二条の二の九第二項_一月を下らない期間掲示した»; infer_instance
-
 /-- 第二項の義務を満たす: 所属外国銀行に生じた事由のうち公告義務・掲示義務が生ずるもののすべてについて、事由が
-生じた日以後に内閣府令で定めるところにより公告し、当該外国銀行代理業務を営む全ての営業所で一月を下らない期間
-掲示した。 -/
+生じた日以後に内閣府令で定めるところにより公告し、当該外国銀行代理業務を営む全ての営業所の公衆の目につきやすい
+場所に一月を下らない期間掲示した。 -/
 @[provision "52_2_9/2"]
 def «第五十二条の二の九第二項の義務を満たす» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -438,7 +376,8 @@ def «第五十二条の二の九第二項の義務を満たす» (w : «第五�
       w.«第五十二条の二の九_内閣府令で定めるところにより公告し掲示した» «外国銀行代理銀行» e = true ∧
       ∀ o ∈ w.«置く営業所» «外国銀行代理銀行»,
         «第五十二条の二の九第二項_外国銀行代理業務を営む営業所» w «外国銀行代理銀行» «外国銀行代理業務» o →
-          «第五十二条の二の九第二項_一月を下らない期間掲示した» w e o)
+          w.«第五十二条の二の九_一月を下らない期間掲示した» e o = true ∧
+          w.«第五十二条の二の九_公衆の目につきやすい場所に掲示した» e o = true)
 
 instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第五十二条の二の九第二項の義務を満たす» w b u) := by
@@ -447,15 +386,13 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
 /-! ## 第三項 自動公衆送信 -/
 
 /-- 第三項: 第四十九条の二第一項の規定により公告方法として同項第一号に掲げる方法を定め、又は第五十七条の規定に
-より公告方法として同条第一号に掲げる方法を定めている外国銀行代理銀行である（外国銀行支店であれば第四十九条の二、
-そうでなければ第五十七条による。）。 -/
-@[provision "52_2_9/3"]
+より公告方法として同条第一号に掲げる方法を定めている外国銀行代理銀行である。 -/
+@[provision "52_2_9/3", term "第四十九条の二第一項の規定により公告方法として同項第一号に掲げる方法を定め、又は第五十七条の規定により公告方法として同条第一号に掲げる方法を定めている"
+    en "has specified, as its method of public notice, the method listed in item (i) of Article 49-2(1), or the method listed in item (i) of Article 57"]
 def «第五十二条の二の九第三項_日刊新聞紙に掲載する方法を定めている» (w : «第五十二条の二の九の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») : Prop :=
-  if «第五十二条の二の九_外国銀行支店である» w «外国銀行代理銀行» then
-    ∃ m ∈ w.«第四十九条の二_定めた公告方法» «外国銀行代理銀行», «第四十九条の二第一項第一号_日刊新聞紙に掲載する方法» m
-  else
-    ∃ m ∈ w.«定款で定めた公告方法» «外国銀行代理銀行», «第五十七条第一項第一号_日刊新聞紙に掲載する方法» m
+  (∃ m ∈ w.«第四十九条の二_定めた公告方法» «外国銀行代理銀行», «第四十九条の二第一項第一号_日刊新聞紙に掲載する方法» m) ∨
+    ∃ m ∈ w.«定款で定めた公告方法» «外国銀行代理銀行», m = .«時事に関する事項を掲載する日刊新聞紙に掲載する方法»
 
 instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») :
     Decidable («第五十二条の二の九第三項_日刊新聞紙に掲載する方法を定めている» w b) := by
@@ -465,7 +402,8 @@ instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«�
 規定によるもののほか、内閣府令で定めるところにより、同項の期間、同項の規定による掲示の内容を電気通信回線に
 接続して行う自動公衆送信により公衆の閲覧に供しなければならない。期限の定めはないので `.continuing` とする。
 特定の者に対して負うものではない。 -/
-@[provision "52_2_9/3", term "掲示の内容の自動公衆送信による閲覧" paraphrase "掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない" en "making the posted content available by automatic public transmission"]
+@[provision "52_2_9/3", term "前項の場合において、第四十九条の二第一項の規定により公告方法として同項第一号に掲げる方法を定め、又は第五十七条の規定により公告方法として同条第一号に掲げる方法を定めている外国銀行代理銀行は、前項の規定によるもののほか、内閣府令で定めるところにより、同項の期間、同項の規定による掲示の内容を電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供しなければならない"
+    en "in the case of the preceding paragraph, a foreign bank agency bank that has specified the method in item (i) of Article 49-2(1) or of Article 57 as its method of public notice must, in addition, make the content of the posting available for public inspection by automatic public transmission for the period under that paragraph, as specified by Cabinet Office Order"]
 def «第五十二条の二の九第三項の閲覧義務» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») («事由» : Ref «第五十二条の二の九の事由») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -474,18 +412,16 @@ def «第五十二条の二の九第三項の閲覧義務» (w : «第五十二�
     some { obligor := .person «外国銀行代理銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第三項の義務を満たす: 閲覧義務が生ずる事由のすべてについて、内閣府令で定めるところにより、自動公衆送信を
-開始した日から前項の期間（一月）の末日まで公衆の閲覧に供した。 -/
+/-- 第三項の義務を満たす: 閲覧義務が生ずる事由のすべてについて、内閣府令で定めるところにより、前項の期間（一月を
+下らない期間）、掲示の内容を自動公衆送信により公衆の閲覧に供した。 -/
 @[provision "52_2_9/3"]
 def «第五十二条の二の九第三項の義務を満たす» (w : «第五十二条の二の九の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   ∀ e ∈ w.«第五十二条の二の九_所属外国銀行に生じた事由» («第五十二条の二の九_所属外国銀行» w «外国銀行代理業務»),
-    ∀ d ∈ («第五十二条の二の九第三項の閲覧義務» w «外国銀行代理銀行» «外国銀行代理業務» e).toList,
-      ∃ s ∈ (w.«第五十二条の二の九_自動公衆送信を開始した日» «外国銀行代理銀行» e).toList,
-        d.deadline.metBy s
-          (w.«第五十二条の二の九_内閣府令で定めるところにより閲覧に供した» «外国銀行代理銀行» e) = true ∧
-        Period.lastDay s «第五十二条の二の九第二項の掲示の期間» ≤
-          w.«第五十二条の二の九_継続して自動公衆送信をした最後の日» «外国銀行代理銀行» e
+    ∀ _d ∈ («第五十二条の二の九第三項の閲覧義務» w «外国銀行代理銀行» «外国銀行代理業務» e).toList,
+      w.«第五十二条の二の九_自動公衆送信により閲覧に供した» «外国銀行代理銀行» e = true ∧
+      w.«第五十二条の二の九_同項の期間閲覧に供した» «外国銀行代理銀行» e = true ∧
+      w.«第五十二条の二の九_内閣府令で定めるところにより閲覧に供した» «外国銀行代理銀行» e = true
 
 instance (w : «第五十二条の二の九の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第五十二条の二の九第三項の義務を満たす» w b u) := by

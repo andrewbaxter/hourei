@@ -40,7 +40,9 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-- 第十四条の二: 法第四十九条の二の規定において外国銀行支店が電子公告により法又は他の法律の規定による公告
 （会社法の規定による公告を除く。）をする場合について会社法第九百四十条第三項及び第九百四十一条の規定を準用する
 場合。 -/
-@[provision "14_2/1"]
+@[provision "14_2/1",
+    term "法第四十九条の二の規定において外国銀行支店が電子公告により法又は他の法律の規定による公告（会社法（平成十七年法律第八十六号）の規定による公告を除く。）をする場合について会社法第九百四十条第三項及び第九百四十一条の規定を準用する場合"
+    en "where Articles 940(3) and 941 of the Companies Act apply mutatis mutandis under Article 49-2 of the Act when a foreign bank branch gives public notice under the Act or other laws (excluding public notice under the Companies Act (Act No. 86 of 2005)) by electronic public notice"]
 def «第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第四十九条の二_外国銀行支店が電子公告により公告をする場合» w «外国銀行» «公告»
@@ -58,7 +60,9 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 @[provision "14_2/1", applies "417AC0000000086:940/3/1"
     reading "会社が"
       "銀行法第四十七条第二項に規定する外国銀行支店（以下この号及び次条において「外国銀行支店」という。）が"
-    reading "会社に" "外国銀行支店に"]
+    reading "会社に" "外国銀行支店に",
+  term "公告の中断が生ずることにつき銀行法第四十七条第二項に規定する外国銀行支店（以下この号及び次条において「外国銀行支店」という。）が善意でかつ重大な過失がないこと又は外国銀行支店に正当な事由があること"
+    en "the foreign bank branch prescribed in Article 47(2) of the Banking Act (\"foreign bank branch\" in this item and the following Article) was in good faith and without gross negligence as to the interruption of the public notice, or the foreign bank branch has justifiable grounds"]
 def «第十四条の二_読替え第一行第二行_外国銀行支店が善意無重過失又は外国銀行支店に正当な事由がある»
     (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» w «外国銀行» «公告» ∧
@@ -76,7 +80,9 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 @[provision "14_2/1", applies "417AC0000000086:940/3"
     reading "会社が"
       "銀行法第四十七条第二項に規定する外国銀行支店（以下この号及び次条において「外国銀行支店」という。）が"
-    reading "会社に" "外国銀行支店に"]
+    reading "会社に" "外国銀行支店に",
+  term "その公告の中断は、当該公告の効力に影響を及ぼさない"
+    en "the interruption of the public notice does not affect the validity of the public notice"]
 def «第十四条の二_読み替えた第九百四十条第三項により中断が効力に影響を及ぼさない»
     (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第十四条の二_読替え第一行第二行_外国銀行支店が善意無重過失又は外国銀行支店に正当な事由がある» w «外国銀行» «公告» ∧
@@ -90,7 +96,8 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 
 /-- 表第三行（会社法第九百四十一条、「この法律」を「銀行法」と読み替える。）: 銀行法又は他の法律の規定による公告を
 電子公告によりしようとする（外国銀行支店が電子公告により法又は他の法律の規定による公告をする場合）。 -/
-@[provision "14_2/1", applies "417AC0000000086:941" reading "この法律" "銀行法"]
+@[provision "14_2/1", applies "417AC0000000086:941" reading "この法律" "銀行法",
+  term "銀行法又は他の法律の規定による公告" en "public notice under the provisions of the Banking Act or other laws"]
 def «第十四条の二_読替え第三行_銀行法又は他の法律の規定による公告を電子公告によりする»
     (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» w «外国銀行» «公告»
@@ -102,7 +109,9 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 /-- 表第四行（会社法第九百四十一条、「第四百四十条第一項」を「銀行法第十六条第一項及び第二十条第四項」と読み替える。）:
 当該公告が銀行法第十六条第一項及び第二十条第四項の規定による公告でない（これらの公告は除かれる。）。 -/
 @[provision "14_2/1", applies "417AC0000000086:941"
-    reading "第四百四十条第一項" "銀行法第十六条第一項及び第二十条第四項"]
+    reading "第四百四十条第一項" "銀行法第十六条第一項及び第二十条第四項",
+  term "銀行法第十六条第一項及び第二十条第四項の規定による公告を除く"
+    en "excluding public notice under Article 16(1) and Article 20(4) of the Banking Act"]
 def «第十四条の二_読替え第四行_銀行法第十六条第一項及び第二十条第四項の規定による公告を除く»
     (w : «第四十九条の二の事実») («公告» : Ref «第五十七条の二の公告») : Prop :=
   ¬ «第九条_第十六条第一項又は第二十条第四項の規定による公告» (w.«第五十七条の二_公告の根拠» «公告»)
@@ -121,8 +130,8 @@ instance (w : «第四十九条の二の事実») (a : Ref «第五十七条の�
     reading "この法律" "銀行法"
     reading "第四百四十条第一項" "銀行法第十六条第一項及び第二十条第四項"
     reading "会社" "外国銀行支店",
-  term "外国銀行支店の電子公告調査の求め（施行令第十四条の二）"
-    en "request for investigation of electronic notice by a foreign bank branch (Cabinet Order Art. 14-2)"]
+  term "銀行法又は他の法律の規定による公告（銀行法第十六条第一項及び第二十条第四項の規定による公告を除く。以下この節において同じ。）を電子公告によりしようとする外国銀行支店は、公告期間中、当該公告の内容である情報が不特定多数の者が提供を受けることができる状態に置かれているかどうかについて、法務省令で定めるところにより、法務大臣の登録を受けた者（以下この節において「調査機関」という。）に対し、調査を行うことを求めなければならない"
+    en "a foreign bank branch that intends to give public notice under the Banking Act or other laws (excluding public notice under Article 16(1) and Article 20(4) of the Banking Act; the same applies in this Section) by electronic public notice must, during the public notice period, request a person registered by the Minister of Justice (\"investigation body\") to investigate, as specified by Order of the Ministry of Justice, whether the information that is the content of the public notice is placed in a state where many and unspecified persons can receive it"]
 def «第十四条の二_読替え第五行_外国銀行支店の電子公告調査を求める義務»
     (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -136,7 +145,8 @@ def «第十四条の二_読替え第五行_外国銀行支店の電子公告調
 
 /-- 会社法第九百四十一条（読替え後）: 義務が生ずるときは、外国銀行支店がいずれかの調査機関に電子公告調査を求めて
 いる。 -/
-@[provision "14_2/1", applies "417AC0000000086:941"]
+@[provision "14_2/1", applies "417AC0000000086:941" reading "会社" "外国銀行支店",
+  term "調査を行うことを求め" en "request that an investigation be conducted"]
 def «第十四条の二_外国銀行支店の電子公告調査を求める義務を履行している»
     (w : «第四十九条の二の事実») («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   ∀ _d ∈ («第十四条の二_読替え第五行_外国銀行支店の電子公告調査を求める義務» w «外国銀行» «公告»).toList,
@@ -151,7 +161,10 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
 /-- 第十四条の二: 技術的読替えによる要件を満たす。準用する場合において、公告の中断がないか読み替えた会社法第九百四十条
 第三項により中断が効力に影響を及ぼさず、かつ、読み替えた同法第九百四十一条の電子公告調査を求める義務を履行している。
 準用する場合でなければ要件はない。 -/
-@[provision "14_2/1", defines «銀行法».«第四十九条の二第二項の政令で定める技術的読替えによる»]
+@[provision "14_2/1",
+  term "法第四十九条の二の規定において外国銀行支店が電子公告により法又は他の法律の規定による公告（会社法（平成十七年法律第八十六号）の規定による公告を除く。）をする場合について会社法第九百四十条第三項及び第九百四十一条の規定を準用する場合におけるこれらの規定に係る技術的読替えは、次の表のとおりとする"
+    en "the technical replacement of terms concerning Articles 940(3) and 941 of the Companies Act, where they apply mutatis mutandis under Article 49-2 of the Act when a foreign bank branch gives public notice under the Act or other laws (excluding public notice under the Companies Act (Act No. 86 of 2005)) by electronic public notice, is as in the following table",
+  defines «銀行法».«第四十九条の二第二項の政令で定める技術的読替えによる»]
 def «第十四条の二_技術的読替えによる要件を満たす» (w : «第四十九条の二の事実»)
     («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
   «第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» w «外国銀行» «公告» →

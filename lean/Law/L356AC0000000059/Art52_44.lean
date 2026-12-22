@@ -39,12 +39,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 銀行代理業者が顧客との関係で行う一の銀行代理行為（契約の締結の代理又は媒介）。 -/
-@[provision "52_44/1", entity]
+@[provision "52_44/1", term "銀行代理行為"
+    en "bank agency act", entity]
 structure «第五十二条の四十四の銀行代理行為» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の四十四の判断に必要な、銀行代理行為と、銀行代理業者が講じている措置に関する事実。 -/
-@[provision "52_44/1", situation]
+@[provision "52_44", situation]
 structure «第五十二条の四十四の事実» extends «銀行代理業の事実», «第十三条の四の特定預金等契約の事実» where
   /-- 銀行代理行為を行う者（銀行代理業者であるかは第二条第十五項で判断する。）。 -/
   «第五十二条の四十四_銀行代理行為を行う者» : Ref «第五十二条の四十四の銀行代理行為» → Ref «民法».«人»
@@ -75,25 +76,36 @@ structure «第五十二条の四十四の事実» extends «銀行代理業の�
     Ref «民法».«人» → Bool
   /-- 第三項: 内閣府令で定めるところにより、その他の健全かつ適切な運営を確保するための措置を講じているか。 -/
   «第五十二条の四十四_銀行代理業のその他の健全かつ適切な運営を確保するための措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "52_44/1", term "銀行代理行為を行う日" paraphrase "銀行代理行為を行うとき" en "date of performing the bank agency act"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理行為を行う日»
-attribute [provision "52_44/1", term "次に掲げる事項を明らかにした日" paraphrase "次に掲げる事項を明らかに" en "date on which the listed matters were made clear to the customer"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_第一項各号の事項を顧客に明らかにした日»
-attribute [provision "52_44/1/1", term "所属銀行の商号を明らかにした" paraphrase "所属銀行の商号" en "has made clear the trade name of the principal bank"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_所属銀行の商号を明らかにした»
-attribute [provision "52_44/1/2", term "契約の締結を代理するか、又は媒介するかの別を明らかにした" paraphrase "第二条第十四項各号に規定する契約の締結を代理するか、又は媒介するかの別" en "has made clear whether it acts as agent or as intermediary for the conclusion of the contract"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_契約の締結を代理するか媒介するかの別を明らかにした»
+attribute [provision "52_44/1", term "銀行代理業者は、銀行代理行為を行う" en "the bank agent performing the act"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理行為を行う者»
+attribute [provision "52_44/1", term "銀行代理行為" en "the kind of act under Article 2, paragraph 14"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_行為»
+attribute [provision "52_44/1", term "銀行代理行為を行う" en "date of performing the bank agency act"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理行為を行う日»
+attribute [provision "52_44/1", term "次に掲げる事項を明らかに" en "date on which the listed matters were clarified"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_第一項各号の事項を顧客に明らかにした日»
+attribute [provision "52_44/1/1", term "所属銀行の商号" en "has clarified the trade name of the principal bank"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_所属銀行の商号を明らかにした»
+attribute [provision "52_44/1/2", term "第二条第十四項各号に規定する契約の締結を代理するか、又は媒介するかの別" en "has clarified whether it acts as agent or as intermediary in concluding the contract"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_契約の締結を代理するか媒介するかの別を明らかにした»
+attribute [provision "52_44/1/3", term "その他内閣府令で定める事項" en "has clarified the other matters specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四第一項第三号の内閣府令で定める事項を明らかにした»
+attribute [provision "52_44/1/2", term "第二条第十四項各号に規定する契約の締結を代理するか、又は媒介する" en "the contract whose conclusion is brokered or concluded as agent"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_代理又は媒介する契約»
+attribute [provision "52_44/2", term "内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行" en "has provided the information useful to depositors, etc. as specified by Cabinet Office Order"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた»
+attribute [provision "52_44/3", term "その銀行代理行為に係る重要な事項の顧客への説明" en "has taken measures to explain important matters of its bank agency acts to customers"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理行為に係る重要な事項の顧客への説明の措置を講じている»
+attribute [provision "52_44/3", term "その銀行代理行為に関して取得した顧客に関する情報の適正な取扱い" en "has taken measures for proper handling of customer information"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置を講じている»
+attribute [provision "52_44/3", term "その他の健全かつ適切な運営を確保するための措置" en "has taken other measures to ensure sound and appropriate operation"] «銀行法».«第五十二条の四十四の事実».«第五十二条の四十四_銀行代理業のその他の健全かつ適切な運営を確保するための措置を講じている»
 
 /-- 銀行代理行為を行う者。 -/
-@[provision "52_44/1"]
+@[provision "52_44/1", term "銀行代理業者"
+    en "bank agent"]
 def «第五十二条の四十四_銀行代理業者» (w : «第五十二条の四十四の事実») (x : Ref «第五十二条の四十四の銀行代理行為») :
     Ref «民法».«人» :=
   w.«第五十二条の四十四_銀行代理行為を行う者» x
 
 /-- 第一項: 顧客（代理又は媒介する契約の相手方。第十三条の四の契約の事実による。）。 -/
-@[provision "52_44/1"]
+@[provision "52_44/1", term "顧客"
+    en "customer"]
 def «第五十二条の四十四_顧客» (w : «第五十二条の四十四の事実») (x : Ref «第五十二条の四十四の銀行代理行為») :
     Ref «民法».«人» :=
   w.«取引の相手方たる顧客» (w.«第五十二条の四十四_代理又は媒介する契約» x)
 
 /-- 銀行代理業者がその顧客に対して負う義務（期限 `d`）。 -/
-@[provision "52_44/1"]
+@[provision "52_44/1", term "顧客に対し"
+    en "owed to the customer"]
 def «第五十二条の四十四_銀行代理業者が顧客に負う義務» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») (d : Deadline) : Duty «民法».«人» «国家行政組織法».«行政機関» :=
   { obligor := .person («第五十二条の四十四_銀行代理業者» w x),
@@ -102,11 +114,12 @@ def «第五十二条の四十四_銀行代理業者が顧客に負う義務» (
 /-! ## 第一項 顧客に対する明示 -/
 
 /-- 第一項: 銀行代理業者が、その営業として、銀行のために第二条第十四項各号に掲げる行為（銀行代理行為）を行う。 -/
-@[provision "52_44/1"]
+@[provision "52_44/1", term "銀行代理業者は、銀行代理行為を行う"
+    en "a bank agent performs a bank agency act"]
 def «第五十二条の四十四の銀行代理業者が銀行代理行為を行う» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») : Prop :=
-  «銀行代理業者» w.«to銀行代理業の事実» («第五十二条の四十四_銀行代理業者» w x) ∧
-  w.«第五十二条の四十四_行為» x ∈ w.«営業として行う代理又は媒介» («第五十二条の四十四_銀行代理業者» w x) ∧
+  «銀行代理業者» w.«to銀行代理業の事実» (w.«第五十二条の四十四_銀行代理行為を行う者» x) ∧
+  w.«第五十二条の四十四_行為» x ∈ w.«営業として行う代理又は媒介» (w.«第五十二条の四十四_銀行代理行為を行う者» x) ∧
   «銀行のために行う第十四項各号の行為» w.«to銀行代理業の事実» (w.«第五十二条の四十四_行為» x)
 
 instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二条の四十四の銀行代理行為») :
@@ -115,7 +128,8 @@ instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二�
 
 /-- 第一項: 銀行代理業者は、銀行代理行為を行うときは、あらかじめ、顧客に対し、同項各号に掲げる事項を
 明らかにしなければならない（銀行代理業者が顧客に対して負う。）。 -/
-@[provision "52_44/1", term "顧客に対する事項の明示" paraphrase "次に掲げる事項を明らかに" en "disclosure of matters to customers"]
+@[provision "52_44/1", term "銀行代理業者は、銀行代理行為を行うときは、あらかじめ、顧客に対し、次に掲げる事項を明らかにしなければならない"
+    en "when performing a bank agency act, a bank agent must clarify the following matters to the customer in advance"]
 def «第五十二条の四十四第一項の明示義務» (w : «第五十二条の四十四の事実») (x : Ref «第五十二条の四十四の銀行代理行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の四十四の銀行代理業者が銀行代理行為を行う» w x then
@@ -124,7 +138,8 @@ def «第五十二条の四十四第一項の明示義務» (w : «第五十二�
   else none
 
 /-- 第一項第一号: 所属銀行（当該銀行代理行為により契約において受入れ等を行う銀行）の商号を明らかにした。 -/
-@[provision "52_44/1/1"]
+@[provision "52_44/1/1", term "所属銀行の商号"
+    en "the trade name of the principal bank"]
 def «第五十二条の四十四第一項第一号の事項を明らかにした» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») : Prop :=
   «所属銀行» w.«to銀行代理業の事実» («第五十二条の四十四_銀行代理業者» w x)
@@ -136,7 +151,8 @@ instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二�
   unfold «第五十二条の四十四第一項第一号の事項を明らかにした»; infer_instance
 
 /-- 第一項第二号: 第二条第十四項各号に規定する契約の締結を代理するか、又は媒介するかの別を明らかにした。 -/
-@[provision "52_44/1/2"]
+@[provision "52_44/1/2", term "第二条第十四項各号に規定する契約の締結を代理するか、又は媒介するかの別"
+    en "whether it acts as agent or as intermediary in concluding the contract referred to in the items of Article 2, paragraph 14"]
 def «第五十二条の四十四第一項第二号の事項を明らかにした» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») : Prop :=
   «銀行のために行う第十四項各号の行為» w.«to銀行代理業の事実» (w.«第五十二条の四十四_行為» x) ∧
@@ -175,7 +191,8 @@ instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二�
 
 /-- 第二項括弧書: 特定預金等契約（第十三条の四に規定する、特定預金等の受入れを内容とする契約）の締結の代理
 又は媒介。代理又は媒介する契約について同条の定義で判断する。 -/
-@[provision "52_44/2", term "特定預金等契約" en "specified deposit, etc. contract"]
+@[provision "52_44/2", term "特定預金等契約の締結の代理及び媒介"
+    en "agency and intermediation for the conclusion of specified deposit, etc. contracts"]
 def «第五十二条の四十四の特定預金等契約の締結の代理又は媒介» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») : Prop :=
   «第十三条の四の特定預金等契約» w.«to第十三条の四の特定預金等契約の事実» (w.«第五十二条の四十四_代理又は媒介する契約» x)
@@ -188,8 +205,8 @@ instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二�
 に関し、預金者等の保護に資するため、内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他
 預金者等に参考となるべき情報の提供を行わなければならない。時期と方法は内閣府令で定めるところによる（銀行代理業者が
 顧客に対して負う。）。 -/
-@[provision "52_44/2", term "預金者等に参考となるべき情報の提供"
-    en "provision of information useful to depositors, etc."]
+@[provision "52_44/2", term "銀行代理業者は、第二条第十四項第一号に掲げる行為（特定預金等契約の締結の代理及び媒介を除く。）に関し、預金者等の保護に資するため、内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行わなければならない"
+    en "a bank agent must, for the acts listed in Article 2, paragraph 14, item 1 (excluding agency and intermediation for specified deposit, etc. contracts), provide information useful to depositors, etc. such as the content of contracts for deposits or installment savings, as specified by Cabinet Office Order, to protect depositors, etc."]
 def «第五十二条の四十四第二項の情報提供義務» (w : «第五十二条の四十四の事実») (x : Ref «第五十二条の四十四の銀行代理行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の四十四の銀行代理業者が銀行代理行為を行う» w x ∧
@@ -200,7 +217,8 @@ def «第五十二条の四十四第二項の情報提供義務» (w : «第五�
 
 /-- 第二項: 内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の
 提供を行つた（委任事項）。 -/
-@[provision "52_44/2", term "預金者等に参考となるべき情報の提供" en "provision of information useful to depositors" status "delegated"]
+@[provision "52_44/2", term "内閣府令で定めるところにより、預金又は定期積金等に係る契約の内容その他預金者等に参考となるべき情報の提供を行"
+    en "provides, as specified by Cabinet Office Order, the content of contracts for deposits or installment savings, etc. and other information useful to depositors, etc." status "delegated"]
 def «第五十二条の四十四第二項の内閣府令で定めるところによる情報の提供» (w : «第五十二条の四十四の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») : Prop :=
   w.«第五十二条の四十四_預金者等に参考となるべき情報の提供を内閣府令で定めるところにより行つた» x = true
@@ -224,8 +242,8 @@ instance (w : «第五十二条の四十四の事実») (x : Ref «第五十二�
 
 /-- 第三項: その銀行代理行為に係る重要な事項の顧客への説明の措置を講じている（何が重要な事項かは判断を要する。
 内閣府令で定めるところによる。）。 -/
-@[provision "52_44/3", term "銀行代理行為に係る重要な事項" en "important matters concerning bank agency acts"
-    status "open"]
+@[provision "52_44/3", term "その銀行代理行為に係る重要な事項の顧客への説明"
+    en "explanation to customers of important matters concerning its bank agency acts" status "open"]
 def «第五十二条の四十四第三項の重要な事項の説明の措置» (w : «第五十二条の四十四の事実») (p : Ref «民法».«人») : Prop :=
   w.«第五十二条の四十四_銀行代理行為に係る重要な事項の顧客への説明の措置を講じている» p = true
 
@@ -235,7 +253,8 @@ instance (w : «第五十二条の四十四の事実») (p : Ref «民法».«�
 
 /-- 第三項: 内閣府令で定めるところにより、その銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置を
 講じている（委任事項）。 -/
-@[provision "52_44/3", term "銀行代理行為に関して取得した顧客に関する情報の適正な取扱い" en "proper handling of customer information obtained in bank agency acts" status "delegated"]
+@[provision "52_44/3", term "その銀行代理行為に関して取得した顧客に関する情報の適正な取扱い"
+    en "proper handling of customer information obtained in connection with its bank agency acts" status "delegated"]
 def «第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置» (w : «第五十二条の四十四の事実»)
     (p : Ref «民法».«人») : Prop :=
   w.«第五十二条の四十四_銀行代理行為に関して取得した顧客に関する情報の適正な取扱いの措置を講じている» p = true
@@ -245,7 +264,8 @@ instance (w : «第五十二条の四十四の事実») (p : Ref «民法».«�
   unfold «第五十二条の四十四第三項の顧客に関する情報の適正な取扱いの措置»; infer_instance
 
 /-- 第三項: 内閣府令で定めるところにより、その他の健全かつ適切な運営を確保するための措置を講じている（委任事項）。 -/
-@[provision "52_44/3", term "その他の健全かつ適切な運営を確保するための措置" en "other measures to ensure sound and appropriate operation of bank agency business" status "delegated"]
+@[provision "52_44/3", term "その他の健全かつ適切な運営を確保するための措置"
+    en "other measures to ensure sound and appropriate operation" status "delegated"]
 def «第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置» (w : «第五十二条の四十四の事実»)
     (p : Ref «民法».«人») : Prop :=
   w.«第五十二条の四十四_銀行代理業のその他の健全かつ適切な運営を確保するための措置を講じている» p = true
@@ -258,8 +278,8 @@ instance (w : «第五十二条の四十四の事実») (p : Ref «民法».«�
 定めるところにより、その銀行代理行為に係る重要な事項の顧客への説明、その銀行代理行為に関して取得した顧客に
 関する情報の適正な取扱いその他の健全かつ適切な運営を確保するための措置を講じなければならない（期限の定めの
 ない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "52_44/3", term "健全かつ適切な運営を確保するための措置"
-    en "measures to ensure sound and appropriate operation"]
+@[provision "52_44/3", term "前二項及び第五十二条の四十五の二並びに他の法律に定めるもののほか、銀行代理業者は、内閣府令で定めるところにより、その銀行代理行為に係る重要な事項の顧客への説明、その銀行代理行為に関して取得した顧客に関する情報の適正な取扱いその他の健全かつ適切な運営を確保するための措置を講じなければならない"
+    en "in addition to the preceding two paragraphs, Article 52-45-2 and other laws, a bank agent must, as specified by Cabinet Office Order, take measures to explain important matters of its bank agency acts to customers, handle customer information properly, and otherwise ensure sound and appropriate operation"]
 def «第五十二条の四十四第三項の措置義務» (w : «第五十二条の四十四の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» then

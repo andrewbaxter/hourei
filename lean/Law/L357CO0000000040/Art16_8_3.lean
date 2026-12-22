@@ -48,6 +48,15 @@ namespace «銀行法施行令»
 
 instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令" "銀行法施行令"
 
+/-! ## 準用 -/
+
+/-- 第四条の三の規定は、電子決済等取扱業者が準用金融商品取引法第三十四条の二第四項の規定により同項に規定する事項を
+提供しようとするときについて準用する（この準用を表す実体。準用される各規定はこの文の中にある。）。 -/
+@[provision "16_8_3/1", term "第四条の三の規定は、電子決済等取扱業者が法第五十二条の六十の十七において準用する金融商品取引法（以下この条から第十六条の八の五までにおいて「準用金融商品取引法」という。）第三十四条の二第四項（準用金融商品取引法第三十四条の三第十二項（準用金融商品取引法第三十四条の四第六項において準用する場合を含む。）及び第三十四条の四第三項において準用する場合を含む。以下この条において同じ。）の規定により準用金融商品取引法第三十四条の二第四項に規定する事項を提供しようとするときについて準用する"
+    en "Article 4-3 applies mutatis mutandis where an electronic payment handling service provider intends to provide the matters prescribed in Article 34-2(4) of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 52-60-17 of the Act, under that paragraph (including as applied under Articles 34-3(12) and 34-4(3))", entity]
+structure «第十六条の八の三の準用» where
+  deriving Repr, DecidableEq
+
 /-! ## 事実 -/
 
 /-- 電子決済等取扱業者が、準用金融商品取引法第三十四条の二第四項（第三十四条の三第十二項（第三十四条の四第六項に
@@ -60,12 +69,14 @@ structure «第十六条の八の三の事実» extends «第四条の三の提�
   /-- 事項の提供が係る特定預金等契約の締結の媒介（法第五十二条の六十の十七の取引）。 -/
   «第十六条の八の三_提供に係る取引» :
     Ref «第四条の三の電磁的方法による提供» → Ref «第五十二条の六十の十七の取引»
-attribute [provision "16_8_3/1", term "事項の提供が係る取引" paraphrase "準用金融商品取引法第三十四条の二第四項に規定する事項を提供しようとするとき" en "transaction to which the provision of the matters relates"] «銀行法施行令».«第十六条の八の三の事実».«第十六条の八の三_提供に係る取引»
+attribute [provision "16_8_3/1", term "法第五十二条の六十の十七において準用する金融商品取引法" en "the transaction under Article 52-60-17 of the Act (through which the Financial Instruments and Exchange Act applies) to which the provision of the matters relates"] «銀行法施行令».«第十六条の八の三の事実».«第十六条の八の三_提供に係る取引»
 
 /-- 電子決済等取扱業者が準用金融商品取引法第三十四条の二第四項の規定により同項に規定する事項を提供しようとするとき
 （提供が係る取引が法第五十二条の六十の十七の準用の対象となる取引であり、提供する者がその媒介を行う電子決済等取扱
 業者である）。 -/
-@[provision "16_8_3/1"]
+@[provision "16_8_3/1",
+  term "電子決済等取扱業者が法第五十二条の六十の十七において準用する金融商品取引法（以下この条から第十六条の八の五までにおいて「準用金融商品取引法」という。）第三十四条の二第四項（準用金融商品取引法第三十四条の三第十二項（準用金融商品取引法第三十四条の四第六項において準用する場合を含む。）及び第三十四条の四第三項において準用する場合を含む。以下この条において同じ。）の規定により準用金融商品取引法第三十四条の二第四項に規定する事項を提供しようとするとき"
+    en "where an electronic payment handling service provider intends to provide the matters prescribed in Article 34-2(4) of the Financial Instruments and Exchange Act as applied under Article 52-60-17 of the Act"]
 def «第十六条の八の三_電子決済等取扱業者が準用金融商品取引法により提供する» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») : Prop :=
   «第五十二条の六十の十七の準用の対象となる取引» w.«to第五十二条の六十の十七の取引の事実»
@@ -79,24 +90,14 @@ instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三�
 
 /-! ## 第四条の三第一項の準用 -/
 
-/-- 第四条の三第一項の準用: 内閣府令で定めるところにより（施行規則第三十四条の六十三の三十二）、電子決済等取扱業者
-が相手方に対し、その用いる電磁的方法の種類及び内容を示した。 -/
+/-- 第四条の三第一項の準用: 提供する者が当該提供の相手方に、内閣府令で定めるところにより（施行規則第三十四条の
+六十三の三十二）その用いる電磁的方法の種類及び内容を示した。 -/
 @[provision "16_8_3/1", applies "4_3/1",
-  term "内閣府令で定めるところにより電磁的方法の種類及び内容を示した" context "電子決済等取扱業者の提供" paraphrase "の種類及び内容を示し" en "has indicated the kinds and contents of the electronic means as specified by Cabinet Office Ordinance"]
-def «第十六条の八の三_内閣府令で定めるところにより種類及び内容を示した»
-    (w : «銀行法施行規則».«第三十四条の六十三の三十二の事実») («電子決済等取扱業者» «相手方» : Ref «民法».«人») :
-    Prop :=
-  «銀行法施行規則».«第三十四条の六十三の三十二第一項_示すべき種類及び内容を示した» w «電子決済等取扱業者» «相手方»
-
-instance (w : «銀行法施行規則».«第三十四条の六十三の三十二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の八の三_内閣府令で定めるところにより種類及び内容を示した» w b c) := by
-  unfold «第十六条の八の三_内閣府令で定めるところにより種類及び内容を示した»; infer_instance
-
-/-- 第四条の三第一項の準用: 提供する者が当該提供の相手方に、内閣府令で定めるところにより種類及び内容を示した。 -/
-@[provision "16_8_3/1", applies "4_3/1"]
+  term "当該事項を提供する相手方に対し、その用いる同項に規定する方法（以下この条において「電磁的方法」という。）の種類及び内容を示し"
+    en "indicates to the counterparty to whom the matters are provided the kinds and contents of the method it uses (electronic means)"]
 def «第十六条の八の三_種類及び内容を示した» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») : Prop :=
-  «第十六条の八の三_内閣府令で定めるところにより種類及び内容を示した»
+  «銀行法施行規則».«第三十四条の六十三の三十二第一項_示すべき種類及び内容を示した»
     w.«to第三十四条の六十三の三十二の事実»
     (w.«第四条の三_提供する者» «電磁的方法による提供») (w.«第四条の三_提供の相手方» «電磁的方法による提供»)
 
@@ -109,7 +110,8 @@ instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三�
 電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない（提供しようとする日に先立つて
 行う。電子決済等取扱業者が相手方に対して負う。）。 -/
 @[provision "16_8_3/1", applies "4_3/1",
-  term "種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない" context "電子決済等取扱業者の提供" en "duty to indicate the kinds and contents of the electronic means and obtain consent"]
+  term "内閣府令で定めるところにより、あらかじめ、当該事項を提供する相手方に対し、その用いる同項に規定する方法（以下この条において「電磁的方法」という。）の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない"
+    en "shall, as specified by Cabinet Office Order, indicate in advance to the counterparty the kinds and contents of the electronic means it uses and obtain consent in writing or by electronic means"]
 def «第十六条の八の三_第四条の三第一項の義務» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -126,8 +128,11 @@ def «第十六条の八の三_第四条の三第一項の義務» (w : «第十
 def «第十六条の八の三_第四条の三第一項の義務を満たす» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») : Prop :=
   ∀ _d ∈ («第十六条の八の三_第四条の三第一項の義務» w «電磁的方法による提供»).toList,
-    «第四条の三第一項_あらかじめ示し承諾を得た» w.«to第四条の三の提供の事実» «電磁的方法による提供»
-      (decide («第十六条の八の三_種類及び内容を示した» w «電磁的方法による提供»))
+    «第十六条の八の三_種類及び内容を示した» w «電磁的方法による提供» ∧
+    ∃ c ∈ (w.«第四条の三_相手方の承諾を得た日» «電磁的方法による提供»).toList,
+      (∃ s ∈ (w.«第四条の三_種類及び内容を示した日» «電磁的方法による提供»).toList, s ≤ c) ∧
+      c ≤ w.«第四条の三_電磁的方法により提供する日» «電磁的方法による提供» ∧
+      («第四条の三第一項_あらかじめ» w.«to第四条の三の提供の事実» «電磁的方法による提供»).metBy c false = true
 
 instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三の電磁的方法による提供») :
     Decidable («第十六条の八の三_第四条の三第一項の義務を満たす» w x) := by
@@ -140,12 +145,22 @@ instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三�
 規定する事項の提供を電磁的方法によつてしてはならない。ただし、当該相手方が再び前項の規定による承諾をした場合は、
 この限りでない。その違反（申出の後に電磁的方法により提供した）。 -/
 @[provision "16_8_3/1", applies "4_3/2",
-  term "申出の後に事項の提供を電磁的方法によつてした" context "電子決済等取扱業者の提供" paraphrase "事項の提供を電磁的方法によつてしてはならない" en "has provided the matters by electronic means after a request not to receive them that way"]
+  term "前項の規定による承諾を得た銀行は、当該相手方から書面又は電磁的方法により電磁的方法による提供を受けない旨の申出があつたときは、当該相手方に対し、準用金融商品取引法第三十四条の二第四項に規定する事項の提供を電磁的方法によつてしてはならない。ただし、当該相手方が再び前項の規定による承諾をした場合は、この限りでない"
+    en "a provider that has obtained consent under the preceding paragraph shall not provide the matters by electronic means to the counterparty once the counterparty has requested in writing or by electronic means not to receive them that way, unless the counterparty consents again (violation)"]
 def «第十六条の八の三_第四条の三第二項に違反する» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») : Prop :=
   «第十六条の八の三_電子決済等取扱業者が準用金融商品取引法により提供する» w «電磁的方法による提供» ∧
-  «第四条の三第二項_電磁的方法による提供をしてはならない» w.«to第四条の三の提供の事実» «電磁的方法による提供»
-    (decide («第十六条の八の三_種類及び内容を示した» w «電磁的方法による提供»))
+  unless'
+    (∃ m ∈ (w.«第四条の三_電磁的方法による提供を受けない旨の申出があつた日» «電磁的方法による提供»).toList,
+      «第十六条の八の三_種類及び内容を示した» w «電磁的方法による提供» ∧
+      (∃ c ∈ (w.«第四条の三_相手方の承諾を得た日» «電磁的方法による提供»).toList,
+        (∃ s ∈ (w.«第四条の三_種類及び内容を示した日» «電磁的方法による提供»).toList, s ≤ c) ∧ c ≤ m) ∧
+      m ≤ w.«第四条の三_電磁的方法により提供する日» «電磁的方法による提供»)
+    (∃ m ∈ (w.«第四条の三_電磁的方法による提供を受けない旨の申出があつた日» «電磁的方法による提供»).toList,
+      ∃ r ∈ (w.«第四条の三_相手方が再び承諾をした日» «電磁的方法による提供»).toList,
+        m ≤ r ∧ «第十六条の八の三_種類及び内容を示した» w «電磁的方法による提供» ∧
+        (∃ s ∈ (w.«第四条の三_種類及び内容を示した日» «電磁的方法による提供»).toList, s ≤ r) ∧
+        r ≤ w.«第四条の三_電磁的方法により提供する日» «電磁的方法による提供»)
 
 instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三の電磁的方法による提供») :
     Decidable («第十六条の八の三_第四条の三第二項に違反する» w x) := by
@@ -157,7 +172,7 @@ instance (w : «第十六条の八の三の事実») (x : Ref «第四条の三�
 得て」（電子決済等取扱業者）: 提供する日に、第四条の三第一項の承諾を得ており、かつ同条第二項により電磁的方法による
 提供が禁じられていない。 -/
 @[provision "16_8_3/1", applies "4_3/1",
-  term "承諾を得た" context "電子決済等取扱業者の提供" en "has obtained consent as prescribed by Cabinet Order", defines part «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»]
+  term "書面又は電磁的方法による承諾を得" en "has obtained consent in writing or by electronic means (as prescribed by Cabinet Order)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の二第四項の方法による提供»]
 def «第十六条の八の三_政令で定めるところにより承諾を得た» (w : «第十六条の八の三の事実»)
     («電磁的方法による提供» : Ref «第四条の三の電磁的方法による提供») : Prop :=
   «第十六条の八の三_電子決済等取扱業者が準用金融商品取引法により提供する» w «電磁的方法による提供» ∧

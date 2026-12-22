@@ -63,14 +63,14 @@ structure «第三十四条の六十四の十一の事実» extends «第三十�
   /-- ただし書: その通知を介した者（直接通知したときは none）。 -/
   «第三十四条の六十四の十一_通知を介した者» :
     («実施» : Ref «利用者に対する行為の実施») → («預金者» : Ref «民法».«人») → Option (Ref «民法».«人»)
-attribute [provision "34_64_11/1", term "為替取引の結果の通知をした" paraphrase "為替取引の結果の通知をしなければならない" en "has notified the depositor of the result of the funds transfer"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_為替取引の結果を預金者に通知した»
-attribute [provision "34_64_11/1", term "遅滞なく通知した" paraphrase "遅滞なく、当該行為を委託した預金者に対し" en "gave the notice without delay"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_遅滞なく通知した»
-attribute [provision "34_64_11/1", term "通知の経路" paraphrase "同号の銀行又は電子決済等代行業再委託者" en "channel through which the notice was given"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_通知を介した者»
+attribute [provision "34_64_11/1", term "当該行為に基づき銀行が行つた預金者が当該銀行に開設している口座に係る資金を移動させる為替取引の結果の通知をし" en "has given notice of the result of the funds transfer, made by the bank on the basis of that act, moving funds in the depositor's account at that bank"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_為替取引の結果を預金者に通知した»
+attribute [provision "34_64_11/1", term "遅滞なく" en "without delay" status "open"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_遅滞なく通知した»
+attribute [provision "34_64_11/1", term "同号の銀行又は電子決済等代行業再委託者（電子決済等代行業再委託者にあつては、電子決済等代行業者が電子決済等代行業再委託者の委託を受けて、同号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合に限る。）を介して" en "through the bank under that item or an electronic payment intermediary re-entrusting party"] «銀行法施行規則».«第三十四条の六十四の十一の事実».«第三十四条の六十四の十一_通知を介した者»
 
 /-! ## 第三十四条の六十四の十一 -/
 
 /-- 法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）である。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）" en "act listed in Article 2(21)(i) of the Act (excluding acts specified in Article 1-3-3)"]
 def «第三十四条の六十四の十一_通知を要する行為» (w : «第一条の三の三の事実») (x : Ref «行為») : Prop :=
   «第一号行為» w.«to電子決済等代行業の事実» x ∧ ¬ «第一条の三の三_内閣府令で定める行為» w x
 
@@ -79,7 +79,7 @@ instance (w : «第一条の三の三の事実») (x : Ref «行為») : Decidab
 
 /-- 電子決済等代行業者がその実施において、その営む行為であつて法第二条第二十一項第一号に掲げる行為（第一条の三の三に
 定める行為を除く。）を行つた。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行つた" en "has carried out an act listed in Article 2(21)(i) of the Act (excluding acts specified in Article 1-3-3)"]
 def «第三十四条の六十四の十一_通知を要する行為を行つた» (w : «第三十四条の六十四の十一の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=
   w.«利用者に対して行う行為» e ∈ w.«営む行為» «電子決済等代行業者» ∧
@@ -90,7 +90,7 @@ instance (w : «第三十四条の六十四の十一の事実») (p : Ref «民�
   unfold «第三十四条の六十四の十一_通知を要する行為を行つた»; infer_instance
 
 /-- 当該行為を委託した預金者: その実施の行為の委託をした者（第一条の三の三の行為の事実）に含まれる。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "当該行為を委託した預金者" en "the depositor who entrusted that act"]
 def «第三十四条の六十四の十一_当該行為を委託した預金者» (w : «第三十四条の六十四の十一の事実»)
     (e : Ref «利用者に対する行為の実施») («預金者» : Ref «民法».«人») : Prop :=
   «預金者» ∈ w.«第一条の三の三_委託をした者» (w.«利用者に対して行う行為» e)
@@ -101,7 +101,7 @@ instance (w : «第三十四条の六十四の十一の事実») (e : Ref «利�
 
 /-- 電子決済等代行業再委託者（第三十四条の六十四の九第三項に規定する電子決済等代行業再委託者。同項各号のいずれかに
 該当する者をいう。）。その実施について同項の定義を呼ぶ（その者がその実施の行為を委託したことを含む。）。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "電子決済等代行業再委託者（電子決済等代行業再委託者にあつては、電子決済等代行業者が電子決済等代行業再委託者の委託を受けて、同号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合に限る。）" en "electronic payment intermediary re-entrusting party (only where the provider carries out the act on its entrustment)"]
 def «第三十四条の六十四の十一_電子決済等代行業再委託者» (w : «第三十四条の六十四の十一の事実»)
     (e : Ref «利用者に対する行為の実施») («電子決済等代行業再委託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の九_電子決済等代行業再委託者» w.«to第三十四条の六十四の九の事実» e «電子決済等代行業再委託者»
@@ -111,7 +111,7 @@ instance (w : «第三十四条の六十四の十一の事実») (e : Ref «利�
   unfold «第三十四条の六十四の十一_電子決済等代行業再委託者»; infer_instance
 
 /-- ただし書: 同号の銀行（その実施の行為について指図を伝達する銀行であつて、法第二条第一項の銀行である。）。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "同号の銀行" en "the bank under that item"]
 def «第三十四条の六十四の十一_同号の銀行» (w : «第三十四条の六十四の十一の事実»)
     (e : Ref «利用者に対する行為の実施») («銀行» : Ref «民法».«人») : Prop :=
   «銀行» = w.«当該各号の銀行» (w.«利用者に対して行う行為» e) ∧
@@ -124,7 +124,7 @@ instance (w : «第三十四条の六十四の十一の事実») (e : Ref «利�
 /-- ただし書: 通知は、直接行うほか、同号の銀行又は電子決済等代行業再委託者（電子決済等代行業者が電子決済等代行業
 再委託者の委託を受けて同号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合に限る。）を介して行うことが
 できる（通知を介した者があれば、その者が同号の銀行又はその実施の電子決済等代行業再委託者である。）。 -/
-@[provision "34_64_11/1"]
+@[provision "34_64_11/1", term "ただし、電子決済等代行業者は、当該通知を、同号の銀行又は電子決済等代行業再委託者（電子決済等代行業再委託者にあつては、電子決済等代行業者が電子決済等代行業再委託者の委託を受けて、同号に掲げる行為（第一条の三の三に定める行為を除く。）を行う場合に限る。）を介して行うことができる" en "however, the provider may give the notice through the bank under that item or an electronic payment intermediary re-entrusting party (for the latter, only where the provider carries out the act on its entrustment)"]
 def «第三十四条の六十四の十一ただし書_通知を行うことができる経路» (w : «第三十四条の六十四の十一の事実»)
     (e : Ref «利用者に対する行為の実施») («預金者» : Ref «民法».«人») : Prop :=
   ∀ r ∈ (w.«第三十四条の六十四の十一_通知を介した者» e «預金者»).toList,
@@ -136,7 +136,7 @@ instance (w : «第三十四条の六十四の十一の事実») (e : Ref «利�
 
 /-- 当該行為を委託した預金者に対し、当該行為に基づき銀行が行つた為替取引の結果の通知を、本条の認める経路により
 した（通知をする者の地位は問わない。）。 -/
-@[provision "34_64_11/1", term "為替取引の結果の通知" en "notice of the result of the funds transfer"]
+@[provision "34_64_11/1", term "当該行為を委託した預金者に対し、当該行為に基づき銀行が行つた預金者が当該銀行に開設している口座に係る資金を移動させる為替取引の結果の通知をし" en "has given the depositor who entrusted the act notice of the result of the funds transfer"]
 def «第三十四条の六十四の十一_為替取引の結果の通知をした» (w : «第三十四条の六十四の十一の事実»)
     (e : Ref «利用者に対する行為の実施») («預金者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十四の十一_為替取引の結果を預金者に通知した» e «預金者» = true ∧
@@ -149,7 +149,7 @@ instance (w : «第三十四条の六十四の十一の事実») (e : Ref «利�
 /-- 電子決済等代行業者は、法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行つたときは、
 遅滞なく、当該行為を委託した預金者に対し、為替取引の結果の通知をしなければならない（電子決済等代行業者が預金者に
 対して負う。）。 -/
-@[provision "34_64_11/1", term "為替取引の結果の通知をしなければならない" en "duty to notify the result of the funds transfer (electronic payment intermediary)"]
+@[provision "34_64_11/1", term "電子決済等代行業者は、法第二条第二十一項第一号に掲げる行為（第一条の三の三に定める行為を除く。）を行つたときは、遅滞なく、当該行為を委託した預金者に対し、当該行為に基づき銀行が行つた預金者が当該銀行に開設している口座に係る資金を移動させる為替取引の結果の通知をしなければならない" en "an electronic payment intermediary service provider that has carried out an act listed in Article 2(21)(i) of the Act must, without delay, notify the depositor who entrusted the act of the result of the funds transfer made by the bank on the basis of that act"]
 def «第三十四条の六十四の十一_通知義務» (w : «第三十四条の六十四の十一の事実»)
     («電子決済等代行業者» «預金者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

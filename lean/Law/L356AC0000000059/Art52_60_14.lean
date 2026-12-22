@@ -39,7 +39,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 電子決済等取扱業者が委託銀行との間で締結する一の電子決済等取扱業に係る契約。 -/
-@[provision "52_60_14/1", entity]
+@[provision "52_60_14/1", term "電子決済等取扱業に係る契約" en "contract on electronic payment handling services", entity]
 structure «電子決済等取扱業に係る契約» where
   deriving Repr, DecidableEq
 
@@ -62,17 +62,18 @@ structure «第五十二条の六十の十四の事実» extends «電子決済�
   «契約に内閣府令で定める事項を定めている» : Ref «電子決済等取扱業に係る契約» → Bool
   /-- 当該契約に従つて当該委託銀行に係る電子決済等取扱業を営んでいるか。 -/
   «契約に従つて委託銀行に係る電子決済等取扱業を営んでいる» : Ref «電子決済等取扱業に係る契約» → Bool
-attribute [provision "52_60_14/1", term "電子決済等取扱業を営み始める日" paraphrase "電子決済等取扱業を営む場合" en "date of starting electronic payment handling services for the entrusting bank"] «銀行法».«第五十二条の六十の十四の事実».«委託銀行に係る電子決済等取扱業を営み始める日»
-attribute [provision "52_60_14/1", term "委託銀行との間で締結した電子決済等取扱業に係る契約" paraphrase "委託銀行との間で" en "contracts on electronic payment handling services concluded with the entrusting bank"] «銀行法».«第五十二条の六十の十四の事実».«委託銀行との間で締結した電子決済等取扱業に係る契約»
-attribute [provision "52_60_14/1", term "電子決済等取扱業に係る契約を締結した日" paraphrase "電子決済等取扱業に係る契約を締結し" en "date of concluding the contract on electronic payment handling services"] «銀行法».«第五十二条の六十の十四の事実».«電子決済等取扱業に係る契約を締結した日»
-attribute [provision "52_60_14/1", term "賠償責任の分担に関する事項を定めている" paraphrase "賠償責任の分担に関する事項" en "provides in the contract for the allocation of liability for damages suffered by customers"] «銀行法».«第五十二条の六十の十四の事実».«契約に顧客の損害の賠償責任の分担に関する事項を定めている»
-attribute [provision "52_60_14/1", term "契約に従つて電子決済等取扱業を営んでいる" paraphrase "これに従つて当該委託銀行に係る電子決済等取扱業を営まなければならない" en "conducts electronic payment handling services in accordance with the contract"] «銀行法».«第五十二条の六十の十四の事実».«契約に従つて委託銀行に係る電子決済等取扱業を営んでいる»
+attribute [provision "52_60_14/1", term "電子決済等取扱業を営む" en "conducting electronic payment handling services (date of starting them for the entrusting bank)"] «銀行法».«第五十二条の六十の十四の事実».«委託銀行に係る電子決済等取扱業を営み始める日»
+attribute [provision "52_60_14/1", term "委託銀行との間で、顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約を締結し" en "contracts on electronic payment handling services concluded with the entrusting bank"] «銀行法».«第五十二条の六十の十四の事実».«委託銀行との間で締結した電子決済等取扱業に係る契約»
+attribute [provision "52_60_14/1", term "締結し" en "concluded (date of concluding the contract)"] «銀行法».«第五十二条の六十の十四の事実».«電子決済等取扱業に係る契約を締結した日»
+attribute [provision "52_60_14/1", term "顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項" en "provides in the contract for the allocation of liability for damages suffered by customers"] «銀行法».«第五十二条の六十の十四の事実».«契約に顧客の損害の賠償責任の分担に関する事項を定めている»
+attribute [provision "52_60_14/1", term "これに従つて当該委託銀行に係る電子決済等取扱業を営ま" en "conducts electronic payment handling services for the entrusting bank in accordance with the contract"] «銀行法».«第五十二条の六十の十四の事実».«契約に従つて委託銀行に係る電子決済等取扱業を営んでいる»
+attribute [provision "52_60_14/1", term "内閣府令で定める事項" en "matters specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十四の事実».«契約に内閣府令で定める事項を定めている»
 
 /-! ## 第五十二条の六十の十四 -/
 
 /-- 電子決済等取扱業者が、電子決済等取扱業として、当該委託銀行に係る電子決済等取扱業を営む（営業として行う
 第二条第十七項の行為のいずれかについて、その委託をした銀行が当該委託銀行である。）。 -/
-@[provision "52_60_14/1"]
+@[provision "52_60_14/1", term "電子決済等取扱業を営む場合" en "where it conducts electronic payment handling services (for the entrusting bank)"]
 def «第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営む» (w : «第五十二条の六十の十四の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -85,7 +86,7 @@ instance (w : «第五十二条の六十の十四の事実») (p b : Ref «民�
 
 /-- 契約に、顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との
 賠償責任の分担に関する事項を定めている。 -/
-@[provision "52_60_14/1"]
+@[provision "52_60_14/1", term "顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項" en "matters concerning the allocation between the entrusting bank and the provider of liability for damage suffered by customers"]
 def «第五十二条の六十の十四_賠償責任の分担に関する事項を定めている» (w : «第五十二条の六十の十四の事実»)
     («契約» : Ref «電子決済等取扱業に係る契約») : Prop :=
   w.«契約に顧客の損害の賠償責任の分担に関する事項を定めている» «契約» = true
@@ -96,7 +97,7 @@ instance (w : «第五十二条の六十の十四の事実») (c : Ref «電子�
 
 /-- 契約に、その他の内閣府令で定める事項を定めている（銀行法施行規則への委任。同規則が符号化される
 までは入力とする。）。 -/
-@[provision "52_60_14/1", term "内閣府令で定める事項" en "matters specified by Cabinet Office Order for the contract on electronic payment handling services" status "delegated"]
+@[provision "52_60_14/1", term "内閣府令で定める事項" en "matters specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十四_内閣府令で定める事項を定めている» (w : «第五十二条の六十の十四の事実»)
     («契約» : Ref «電子決済等取扱業に係る契約») : Prop :=
   w.«契約に内閣府令で定める事項を定めている» «契約» = true
@@ -106,7 +107,7 @@ instance (w : «第五十二条の六十の十四の事実») (c : Ref «電子�
   unfold «第五十二条の六十の十四_内閣府令で定める事項を定めている»; infer_instance
 
 /-- 契約に定めるべき事項（賠償責任の分担に関する事項その他の内閣府令で定める事項）をすべて定めている。 -/
-@[provision "52_60_14/1"]
+@[provision "52_60_14/1", term "顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項その他の内閣府令で定める事項を定め" en "providing for the allocation of liability for damage to customers and other matters specified by Cabinet Office Order"]
 def «第五十二条の六十の十四_契約に定めるべき事項を定めている» (w : «第五十二条の六十の十四の事実»)
     («契約» : Ref «電子決済等取扱業に係る契約») : Prop :=
   «第五十二条の六十の十四_賠償責任の分担に関する事項を定めている» w «契約» ∧
@@ -118,7 +119,7 @@ instance (w : «第五十二条の六十の十四の事実») (c : Ref «電子�
 
 /-- 第五十二条の六十の十四の契約: 電子決済等取扱業者が委託銀行との間で締結した、定めるべき事項を定めた
 電子決済等取扱業に係る契約（第五十三条第五項等の「第五十二条の六十の十四の契約」）。 -/
-@[provision "52_60_14/1", term "電子決済等取扱業に係る契約" context "第五十二条の六十の十四" en "contract under Article 52-60-14"]
+@[provision "52_60_14/1", term "委託銀行との間で、顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約" en "contract on electronic payment handling services with the entrusting bank providing for the allocation of liability and other matters specified by Cabinet Office Order"]
 def «第五十二条の六十の十四の契約» (w : «第五十二条の六十の十四の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») («契約» : Ref «電子決済等取扱業に係る契約») : Prop :=
   «第五十二条の六十の十四_委託銀行に係る電子決済等取扱業を営む» w «電子決済等取扱業者» «委託銀行» ∧
@@ -132,7 +133,7 @@ instance (w : «第五十二条の六十の十四の事実») (p b : Ref «民�
 /-- 電子決済等取扱業者は、電子決済等取扱業を営む場合には、委託銀行との間で、賠償責任の分担に関する事項
 その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約を締結しなければならない（当該委託銀行に
 係る電子決済等取扱業を営み始めるまでに。特定の者に対して負うものではない。）。 -/
-@[provision "52_60_14/1", term "委託銀行との契約締結義務" paraphrase "電子決済等取扱業に係る契約を締結し" en "duty of an electronic payment handling service provider to conclude a contract with the entrusting bank"]
+@[provision "52_60_14/1", term "電子決済等取扱業者は、電子決済等取扱業を営む場合には、委託銀行との間で、顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約を締結し" en "an electronic payment handling service provider conducting the business shall conclude with the entrusting bank a contract providing for the allocation of liability and other matters specified by Cabinet Office Order"]
 def «第五十二条の六十の十四_契約締結義務» (w : «第五十二条の六十の十四の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -157,7 +158,7 @@ instance (w : «第五十二条の六十の十四の事実») (p b : Ref «民�
 
 /-- 電子決済等取扱業者は、これ（当該契約）に従つて当該委託銀行に係る電子決済等取扱業を営まなければ
 ならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "52_60_14/1", term "契約に従つて電子決済等取扱業を営む義務" paraphrase "これに従つて当該委託銀行に係る電子決済等取扱業を営まなければならない" en "duty to conduct electronic payment handling services in accordance with the contract"]
+@[provision "52_60_14/1", term "電子決済等取扱業者は、電子決済等取扱業を営む場合には、委託銀行との間で、顧客に損害が生じた場合における当該損害についての当該委託銀行と当該電子決済等取扱業者との賠償責任の分担に関する事項その他の内閣府令で定める事項を定めた電子決済等取扱業に係る契約を締結し、これに従つて当該委託銀行に係る電子決済等取扱業を営まなければならない" en "an electronic payment handling service provider shall conclude the contract with the entrusting bank and conduct the business for that bank in accordance with it"]
 def «第五十二条の六十の十四_契約に従つて営む義務» (w : «第五十二条の六十の十四の事実»)
     («電子決済等取扱業者» «委託銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

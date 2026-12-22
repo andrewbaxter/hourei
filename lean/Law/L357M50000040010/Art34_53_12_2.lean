@@ -50,7 +50,8 @@ attribute [provision "34_53_12_2/1", term "情報の提供を要しない旨の�
 
 /-- 第一項: その締結の代理又は媒介を行う特定預金等契約が外貨預金等（第十四条の十一の二十六の二）に係るものである
 （その契約により受け入れる金銭が外貨預金等である。）。 -/
-@[provision "34_53_12_2/1"]
+@[provision "34_53_12_2/1", term "その締結の代理又は媒介を行う特定預金等契約が外貨預金等に係るもの"
+    en "the specified deposit contract whose conclusion is brokered or represented relates to foreign currency deposits etc."]
 def «第三十四条の五十三の十二の二_外貨預金等に係る» (w : «第三十四条の五十三の十二の二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   ∃ r, w.«契約により受け入れる金銭» (w.«第五十二条の四十五の二_代理又は媒介に係る契約» a) = some r ∧
@@ -63,7 +64,7 @@ instance (w : «第三十四条の五十三の十二の二の事実») (a : Ref 
 /-- 第一項: その締結の代理又は媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号
 （第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合
 に限る。）。 -/
-@[provision "34_53_12_2/1", term "特定預金等契約が外貨預金等に係るものである場合" context "銀行代理業者" en "case of the special rule for specified deposit contracts relating to foreign currency deposits (bank agent)"]
+@[provision "34_53_12_2/1", term "その締結の代理又は媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）" en "where the specified deposit contract whose conclusion is brokered or represented relates to foreign currency deposits etc. (limited to where the customer has expressed the intention not to require information on the matters in the items of the preceding Article other than items 1, 11, 17 and 18)"]
 def «第三十四条の五十三の十二の二の場合» (w : «第三十四条の五十三の十二の二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二の二_外貨預金等に係る» w a ∧
@@ -75,7 +76,8 @@ instance (w : «第三十四条の五十三の十二の二の事実») (a : Ref 
 
 /-- 第一項: 本条の場合における内閣府令で定める事項は、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び
 第十八号に掲げる事項とする。それらを提供した（条件付きの号は、その条件に当たる場合に限る。）。 -/
-@[provision "34_53_12_2/1"]
+@[provision "34_53_12_2/1", term "同条第一号、第十一号、第十七号及び第十八号に掲げる事項"
+    en "the matters listed in items 1, 11, 17 and 18 of that Article"]
 def «第三十四条の五十三の十二の二_第一号第十一号第十七号及び第十八号の事項を提供した»
     (w : «第三十四条の五十三の十二の二の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   «第三十四条の五十三の十二第一号の事項を提供した» w.«to第三十四条の五十三の十二の事実» a ∧
@@ -90,11 +92,11 @@ instance (w : «第三十四条の五十三の十二の二の事実») (a : Ref 
 /-- 第一項・前条: 法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で
 定める事項を提供した。本条の場合には、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる
 事項を、それ以外の場合には前条各号に掲げる事項をすべて提供した（いずれも当該銀行代理業者の所属銀行の取引について。）。 -/
-@[provision "34_53_12_2/1", term "内閣府令で定める事項" context "銀行代理業者・外貨預金等の特則" en "matters to be provided before conclusion of a specified deposit contract, including the foreign currency deposit rule (bank agent)", defines part «銀行法».«第五十二条の四十五の二_第三十七条の三第一項第七号の事項を提供した»]
+@[provision "34_53_12_2/1", term "その締結の代理又は媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）における法第五十二条の四十五の二において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項とする。" en "Where the specified deposit contract relates to foreign currency deposits etc. (and the customer has waived information on the other items), the matters specified by Cabinet Office Ordinance under Article 37-3(1)(vii) of the Financial Instruments and Exchange Act as applied under Article 52-45-2 of the Act are, notwithstanding the preceding Article, the matters in items 1, 11, 17 and 18 of that Article", defines part «銀行法».«第五十二条の四十五の二_第三十七条の三第一項第七号の事項を提供した»]
 def «第三十四条の五十三の十二の二_内閣府令で定める事項を提供した» (w : «第三十四条の五十三の十二の二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Prop :=
   if «第三十四条の五十三の十二の二の場合» w a then
-    «第三十四条の五十三の十二_当該銀行代理業者の所属銀行の取引» w.«to第三十四条の五十三の十二の事実» a ∧
+    «第五十二条の四十五の二の準用の対象となる代理又は媒介» w.«to第三十四条の五十三の十二の事実».«to第五十二条の四十五の二の事実» a ∧
     «第三十四条の五十三の十二の二_第一号第十一号第十七号及び第十八号の事項を提供した» w a
   else
     «第三十四条の五十三の十二の内閣府令で定める事項をすべて提供した» w.«to第三十四条の五十三の十二の事実» a

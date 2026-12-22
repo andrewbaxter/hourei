@@ -11,7 +11,7 @@ import Law.L336AC0000000159.Art46
 関係による符号化（`Horei.Relation`）:
 * この法律による一の権限は実体（`«第四十八条の権限»`）であり、その権限を有する大臣（行政機関
   `«国家行政組織法».«行政機関»`）、その権限をこの法律が主務大臣に与えているか（その事項は第四十六条の
-  `«第四十六条».«事項»`）、大臣を名指して与えているか（`«第四十八条の権限の付与»`）は、その権限についての事実
+  `«第四十六条».«事項»`。大臣を名指して与えている権限では none）は、その権限についての事実
   （`«第四十八条の権限の事実»`）として問う。参照符号化の列挙型の大臣（`«第四十六条».«大臣»`）は行政機関の実体に
   置き換えた（第四十六条の移行による。）。
 * 主務大臣に与えられた権限は、その大臣が当該事項の主務大臣であるとき（第四十六条の `«第四十六条».«主務大臣である»`）
@@ -45,27 +45,19 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 def «消費者庁長官» : Ref «国家行政組織法».«行政機関» := named% "消費者庁長官"
 
 /-- この法律による一の権限。 -/
-@[provision "48", entity]
+@[provision "48/1", term "権限" en "authority", entity]
 structure «第四十八条の権限» where
-  deriving Repr, DecidableEq
-
-/-- この法律が権限を与える相手の別。 -/
-@[provision "48"]
-inductive «第四十八条の権限の付与» where
-  /-- 主務大臣に与えられた権限（「主務大臣は、…」）。その権限が係る事項（第四十六条）。 -/
-  | «主務大臣に付与» («事項» : Ref «第四十六条».«事項»)
-  /-- 大臣を名指して与えられた権限（「経済産業大臣は、…」「内閣総理大臣は、…」）。 -/
-  | «大臣を名指して付与»
   deriving Repr, DecidableEq
 
 /-- 第四十八条の判断に必要な、この法律による権限とその委任に関する事実。主務大臣であるかは第四十六条の事項の
 事実で判断する。 -/
 @[provision "48", situation]
-structure «第四十八条の権限の事実» extends «第四十六条».«事項の事実» where
+structure «第四十八条の権限の事実» extends «第四十六条».«第四十六条の事実» where
   /-- その権限を有する大臣。 -/
   «権限を有する大臣» : Ref «第四十八条の権限» → Ref «国家行政組織法».«行政機関»
-  /-- この法律がその権限を主務大臣に与えているか、大臣を名指して与えているか。 -/
-  «権限の付与» : Ref «第四十八条の権限» → «第四十八条の権限の付与»
+  /-- この法律がその権限を主務大臣に与えているときは、その権限が係る事項（第四十六条）。大臣を名指して与えて
+  いる権限（「経済産業大臣は、…」「内閣総理大臣は、…」）では none。 -/
+  «主務大臣の権限に係る事項» : Ref «第四十八条の権限» → Option (Ref «第四十六条».«事項»)
   /-- 第一項: その者に係るその権限が、政令で定めるところにより地方支分部局の長に行わせることとされた権限で
   あるか（委任事項。主務大臣又は経済産業大臣の権限についてだけ問う。）。 -/
   «政令で定めるところにより地方支分部局の長に行わせることとされている» :
@@ -76,29 +68,32 @@ structure «第四十八条の権限の事実» extends «第四十六条».«�
   /-- 第二項括弧書: 消費者庁長官に委任されない権限として政令で定めるものに該当するか（委任事項。
   内閣総理大臣の権限についてだけ問う。）。 -/
   «政令で消費者庁長官への委任から除かれる権限に該当する» : Ref «第四十八条の権限» → Bool
-attribute [provision "48/1", term "権限を有する大臣" paraphrase "主務大臣又は経済産業大臣の権限" en "minister holding the authority"] «割賦販売法».«第四十八条の権限の事実».«権限を有する大臣»
-attribute [provision "48/1", term "権限の付与" paraphrase "主務大臣又は経済産業大臣の権限に属する事項" en "manner in which the authority is conferred"] «割賦販売法».«第四十八条の権限の事実».«権限の付与»
-attribute [provision "48/1", term "地方支分部局の長" paraphrase "地方支分部局の長に行わせることができる" en "head of the local branch bureau exercising the authority"] «割賦販売法».«第四十八条の権限の事実».«権限を行わせる地方支分部局の長»
+attribute [provision "48/1", term "主務大臣又は経済産業大臣の権限" en "minister (competent minister or Minister of Economy, Trade and Industry) whose authority it is"] «割賦販売法».«第四十八条の権限の事実».«権限を有する大臣»
+attribute [provision "48/1", term "主務大臣" "の権限" en "matter for which the authority is the competent minister's"] «割賦販売法».«第四十八条の権限の事実».«主務大臣の権限に係る事項»
+attribute [provision "48/1", term "政令で定めるところにより" en "is so prescribed by Cabinet Order"] «割賦販売法».«第四十八条の権限の事実».«政令で定めるところにより地方支分部局の長に行わせることとされている»
+attribute [provision "48/2", term "政令で定めるもの" en "is specified by Cabinet Order"] «割賦販売法».«第四十八条の権限の事実».«政令で消費者庁長官への委任から除かれる権限に該当する»
+attribute [provision "48/1", term "地方支分部局の長" en "head of the local branch bureau exercising the authority"] «割賦販売法».«第四十八条の権限の事実».«権限を行わせる地方支分部局の長»
 
 /-- その大臣がこの法律によりその権限を有する: 主務大臣に与えられた権限はその大臣が当該事項の主務大臣で
 あるとき（第四十六条）、名指しの権限はその大臣の権限である。 -/
-@[provision "48"]
+@[provision "48/2", term "この法律による権限" en "authority under this Act"]
 def «第四十八条_大臣の権限である» (w : «第四十八条の権限の事実») («権限» : Ref «第四十八条の権限») : Prop :=
-  match w.«権限の付与» «権限» with
-  | .«主務大臣に付与» m => «第四十六条».«主務大臣である» w.«to事項の事実» m (w.«権限を有する大臣» «権限»)
-  | .«大臣を名指して付与» => True
+  match w.«主務大臣の権限に係る事項» «権限» with
+  | some m => «第四十六条».«主務大臣である» w.«to第四十六条の事実» m (w.«権限を有する大臣» «権限»)
+  | none => True
 
 instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条の権限») :
     Decidable («第四十八条_大臣の権限である» w k) := by
   unfold «第四十八条_大臣の権限である»; split <;> infer_instance
 
 /-- 第一項: この法律により主務大臣又は経済産業大臣の権限に属する事項である。 -/
-@[provision "48/1"]
+@[provision "48/1", term "この法律により主務大臣又は経済産業大臣の権限に属する事項"
+    en "matter within the authority of the competent minister or the Minister of Economy, Trade and Industry under this Act"]
 def «第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» (w : «第四十八条の権限の事実»)
     («権限» : Ref «第四十八条の権限») : Prop :=
-  match w.«権限の付与» «権限» with
-  | .«主務大臣に付与» m => «第四十六条».«主務大臣である» w.«to事項の事実» m (w.«権限を有する大臣» «権限»)
-  | .«大臣を名指して付与» => w.«権限を有する大臣» «権限» = «経済産業省設置法».«経済産業大臣»
+  match w.«主務大臣の権限に係る事項» «権限» with
+  | some m => «第四十六条».«主務大臣である» w.«to第四十六条の事実» m (w.«権限を有する大臣» «権限»)
+  | none => w.«権限を有する大臣» «権限» = «経済産業省設置法».«経済産業大臣»
 
 instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条の権限») :
     Decidable («第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» w k) := by
@@ -106,7 +101,7 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
 
 /-- 第一項: 政令で定めるところにより地方支分部局の長に行わせる（委任事項。政令が符号化されるまでは
 入力）。 -/
-@[provision "48/1", term "政令で定めるところにより" context "地方支分部局の長に行わせる権限"
+@[provision "48/1", term "政令で定めるところにより"
     en "as prescribed by Cabinet Order (authority exercised by heads of local branch bureaus)"
     status "delegated"]
 def «第四十八条第一項_政令で定めるところにより» (w : «第四十八条の権限の事実»)
@@ -119,7 +114,8 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
 
 /-- 第一項: この法律により主務大臣又は経済産業大臣の権限に属する事項は、政令で定めるところにより、
 地方支分部局の長に行わせることができる。 -/
-@[provision "48/1", term "地方支分部局の長に行わせる権限" paraphrase "地方支分部局の長に行わせることができる" en "authority exercised by heads of local branch bureaus"]
+@[provision "48/1", term "この法律により主務大臣又は経済産業大臣の権限に属する事項は、政令で定めるところにより、地方支分部局の長に行わせることができる"
+    en "matters within the authority of the competent minister or the Minister of Economy, Trade and Industry under this Act may, as prescribed by Cabinet Order, be exercised by the heads of local branch bureaus"]
 def «第四十八条第一項_地方支分部局の長に行わせる» (w : «第四十八条の権限の事実»)
     («権限» : Ref «第四十八条の権限») («権限に係る者» : Ref «民法».«人») : Prop :=
   «第四十八条第一項_主務大臣又は経済産業大臣の権限に属する事項» w «権限» ∧
@@ -131,7 +127,7 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
 
 /-- 第二項括弧書: 消費者庁長官に委任されない権限として政令で定めるもの（委任事項。政令が符号化される
 までは入力）。 -/
-@[provision "48/2", term "政令で定めるもの" context "消費者庁長官への委任から除く権限"
+@[provision "48/2", term "政令で定めるもの"
     en "authority specified by Cabinet Order as not delegated to the Commissioner of the Consumer Affairs Agency"
     status "delegated"]
 def «第四十八条第二項_委任除外の権限» (w : «第四十八条の権限の事実») («権限» : Ref «第四十八条の権限») : Prop :=
@@ -143,7 +139,8 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
 
 /-- 第二項: 内閣総理大臣は、この法律による権限（主務大臣としてのものを含む。政令で定めるものを除く。）を
 消費者庁長官に委任する。 -/
-@[provision "48/2", term "消費者庁長官への権限の委任" paraphrase "消費者庁長官に委任する" en "delegation of authority to the Commissioner of the Consumer Affairs Agency"]
+@[provision "48/2", term "内閣総理大臣は、この法律による権限（政令で定めるものを除く。）を消費者庁長官に委任する"
+    en "the Prime Minister delegates the authority under this Act (excluding that specified by Cabinet Order) to the Commissioner of the Consumer Affairs Agency"]
 def «第四十八条第二項_消費者庁長官に委任された権限» (w : «第四十八条の権限の事実»)
     («権限» : Ref «第四十八条の権限») : Prop :=
   w.«権限を有する大臣» «権限» = «内閣法».«内閣総理大臣» ∧
@@ -157,7 +154,7 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
 /-- 第四十八条: その者に係るその権限を行使する行政機関。政令で地方支分部局の長に行わせることとされた主務大臣
 又は経済産業大臣の権限はその長が（第一項）、内閣総理大臣の権限（政令で除くものを除く。）は消費者庁長官が
 （第二項）、その他は権限を有する大臣が行使する。 -/
-@[provision "48", term "権限を行使する行政機関" paraphrase "地方支分部局の長に行わせることができる" en "organ exercising the authority"]
+@[provision "48", term "地方支分部局の長に行わせる" en "organ that exercises the authority (the head of a local branch bureau made to exercise it, the Commissioner to whom it is delegated, or the minister)"]
 def «第四十八条_行使者» (w : «第四十八条の権限の事実») («権限» : Ref «第四十八条の権限»)
     («権限に係る者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   if «第四十八条第一項_地方支分部局の長に行わせる» w «権限» «権限に係る者» then

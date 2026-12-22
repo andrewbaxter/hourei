@@ -24,22 +24,22 @@ import Law.L336AC0000000159.Art22
   （`«第二十条第一項の命令»`・`«第二十条の二第一項の命令»`）であり、業者が受けた命令（すべて）は業者の事実、命令の日・
   第二十条第二項の規定により取り消された日・違反したか・第二十条の二第一項第三号に該当するかは命令の事実である。
   第二十条・第二十条の二・第二十七条はこれらを用いる（命令をすべき又はすることができる場合は各条が定める。）。
-  第二十条の二第一項の命令の日は、第二十条の二で命令をすることができるかを判断する命令を含むので、命令をして
-  いなければ none とし、受けた命令（第二項第四号・第三項）は命令の日のあるものに限る。参照符号化の
+  第二十条の二第一項の命令の日と財産の状況が同項第三号に該当するかは本条の文言になく、第二十条の二の事実に移した
+  （term の移行）。第二項第四号・第三項の受けた命令は、命令の日の有無を問わずその違反を問う。参照符号化の
   `«命令の取消し»`（取り消されていない・取り消された日）は取り消された日（`Option Date`）にした。
 * 第二項第一号は第十六条第三項（`«第十六条».«第三項の規定に違反して営業を開始した»`）と、業者の営業所又は代理店
   （`«置く営業所»`・第十七条の `«第十七条_代理店»`）ごとの第十八条第二項（`«第十八条».«第二項_第十六条第三項の準用に
   違反する»`）による。第二号は第十八条の三第一項の禁止（`«第十八条の三».«第一項の禁止に違反する»`）を一の基準日
   （規則の引数 `«基準日»`）とその基準日の状況（第十七条の状況。規則の引数）について判断する（状況は一の時点の世界
   なので、参照符号化の基準日ごとの事実のリストに代え、基準日ごとに問う。）。第三号は第十九条第三項の命令
-  （`«第十九条».«第三項の命令に違反した»`）による。
+  （第十九条の事実の `«第十九条_受けた第三項の命令»` と本条の `«第二十三条_第十九条第三項の命令に違反した»`）による。
 * 第五号・第六号は、業者の保証金について実行された権利（第二十二条の実体 `«第二十二条の権利の実行»`。その一覧は
   第二十二条の移行が本条に委ねた事実 `«第二十三条_保証金について実行された権利»`）のいずれかについて、処分の日に
   第二十二条第一項・第二項の義務が生じていて履行されていないこととする。第六号の直前の基準日の状況（第十七条の
   状況）は第二十二条と同じく規則の引数とする。
 * 許可の取消しは第十五条の実体 `«第十五条».«第二十三条の規定による許可の取消し»`（業者が受けた取消しと取消しの日は
   同条の事実）であり、第一項によるか第二項によるかはその取消しの事実とする。第二項の契約締結禁止命令は実体
-  （`«第二項の契約締結禁止命令»`）であり、命令の日・期間の初日・末日はその事実である。第二項の処分
+  （`«第二項の契約締結禁止命令»`）であり、命令の日・定めた期間（初日と末日の組。term の移行で一の事実にした。）はその事実である。第二項の処分
   （`«第二項の処分»`）はいずれかの実体を持つ。参照符号化の `«処分»`（日を値として持つ列挙型）は廃した。
   「三月以内の期間」は初日から起算する三月の期間（初日算入）の末日以前に末日があることと読む。
 * 第一項の取消しの義務、第三項の協議の義務、第五項の通知の義務は経済産業大臣の権限の行使に係り、その権限
@@ -70,45 +70,52 @@ namespace «第二十三条»
 
 /-- 第一項第二号・第三号: 第二十条第一項の規定による命令（前払式割賦販売の契約を締結してはならない旨の命令）の
 一件。 -/
-@[provision "23/1/2", entity]
+@[provision "23/1/2", term "第二十条第一項の規定による命令" en "order under Article 20(1)", entity]
 structure «第二十条第一項の命令» where
   deriving Repr, DecidableEq
 
 /-- 第二項第四号・第三項: 第二十条の二第一項の規定による命令（改善命令）の一件（第二十条の二で、命令をすることが
 できるかを判断する命令を含む。）。 -/
-@[provision "23/2/4", entity]
+@[provision "23/2/4", term "第二十条の二第一項の規定による命令" en "order under Article 20-2(1)", entity]
 structure «第二十条の二第一項の命令» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 第二項の規定による前払式割賦販売の契約を締結してはならない旨の命令の一件。 -/
-@[provision "23/2", entity]
+@[provision "23/2", term "前払式割賦販売の契約を締結してはならない旨"
+    en "order to the effect that the seller must not conclude prepaid installment sale contracts", entity]
 structure «第二項の契約締結禁止命令» where
   deriving Repr, DecidableEq
 
-/-- 第一項・第二項: 許可の取消しがいずれの項の規定によるものか。 -/
-@[provision "23/2"]
+/-- 第五項: 許可の取消しがいずれの項（第一項又は第二項）の規定によるものか。 -/
+@[provision "23/5", term "第一項又は第二項の規定により" en "under paragraph (1) or paragraph (2)"]
 inductive «取消しの根拠となる項» where
   /-- 第一項の規定による取消し。 -/
   | «第一項»
   /-- 第二項の規定による取消し。 -/
   | «第二項»
   deriving Repr, DecidableEq
+attribute [provision "23/5", term "第一項" en "paragraph (1)"] «割賦販売法».«第二十三条».«取消しの根拠となる項».«第一項»
+attribute [provision "23/5", term "第二項" en "paragraph (2)"] «割賦販売法».«第二十三条».«取消しの根拠となる項».«第二項»
 
-/-- 第二項の規定による処分（許可の取消し又は契約締結禁止命令）。 -/
-@[provision "23/2"]
+/-- 前項（第二項）の規定による処分（許可の取消し又は契約締結禁止命令）。 -/
+@[provision "23/3", term "前項の規定による処分" en "disposition under the preceding paragraph"]
 inductive «第二項の処分» where
   /-- 第二項の規定による許可の取消し。 -/
   | «許可の取消し» («取消し» : Ref «第十五条».«第二十三条の規定による許可の取消し»)
   /-- 第二項の規定による前払式割賦販売の契約を締結してはならない旨の命令。 -/
   | «契約締結禁止命令» («命令» : Ref «第二項の契約締結禁止命令»)
   deriving Repr, DecidableEq
+attribute [provision "23/2", term "その許可を取り消す" en "revoke the permission"] «割賦販売法».«第二十三条».«第二項の処分».«許可の取消し»
+attribute [provision "23/2", term "前払式割賦販売の契約を締結してはならない旨を命じ"
+    en "order that the seller must not conclude prepaid installment sale contracts"]
+  «割賦販売法».«第二十三条».«第二項の処分».«契約締結禁止命令»
 
 /-- 第二十三条の判断に必要な、許可割賦販売業者が受けた命令と処分、内閣総理大臣との協議と意見、取消しの通知に
 関する事実（第二十二条・第十九条・第十八条の事実を拡張する。）。 -/
-@[provision "23/1", situation]
+@[provision "23", situation]
 structure «第二十三条の事実» extends «第二十二条».«第二十二条の事実», «第十九条».«第十九条の事実»,
     «第十八条».«第十八条の事実» where
-  /-- 第一項第二号・第三号: その者が受けた第二十条第一項の規定による命令（すべて）。 -/
+  /-- 第一項第二号・第三号: その者に対してあつた第二十条第一項の規定による命令（すべて）。 -/
   «第二十三条_受けた第二十条第一項の命令» : Ref «民法».«人» → List (Ref «第二十条第一項の命令»)
   /-- 第一項第二号: その命令の日。 -/
   «第二十三条_第二十条第一項の命令の日» : Ref «第二十条第一項の命令» → Date
@@ -118,32 +125,28 @@ structure «第二十三条の事実» extends «第二十二条».«第二十�
   «第二十三条_第二十条第一項の命令に違反した» : Ref «第二十条第一項の命令» → Bool
   /-- 第一項第四号: その者が不正の手段により第十一条の許可を受けたか。 -/
   «第二十三条_不正の手段により許可を受けた» : Ref «民法».«人» → Bool
+  /-- 第二項第三号: 第十九条第三項の規定による命令に違反したか。 -/
+  «第二十三条_第十九条第三項の命令に違反した» : Ref «第十九条».«第十九条第三項の命令» → Bool
   /-- 第二項第四号・第三項: その者が受けた第二十条の二第一項の規定による命令（すべて）。 -/
   «第二十三条_受けた第二十条の二第一項の命令» : Ref «民法».«人» → List (Ref «第二十条の二第一項の命令»)
-  /-- 第二項第四号: その命令の日（命令をしていなければ none）。 -/
-  «第二十三条_第二十条の二第一項の命令の日» : Ref «第二十条の二第一項の命令» → Option Date
-  /-- 第二十条の二第一項第三号: 購入者の利益を保護するため財産の状況につき是正を加えることが必要な場合として
-  経済産業省令で定める場合に該当するか（委任事項）。 -/
-  «第二十三条_財産の状況につき是正を加えることが必要な場合として経済産業省令で定める場合に該当する» :
-    Ref «第二十条の二第一項の命令» → Bool
-  /-- 第二十条の二第一項第三号・第三項・第四項、本条第三項: 購入者の利益を保護するため前払式割賦販売に係る業務の
-  運営につき是正を加えることが必要な場合として経済産業省令で定める場合に該当するか（委任事項）。 -/
+  /-- 第三項括弧書（第二十条の二第一項第三号・第三項・第四項）: その命令が、前払式割賦販売に係る業務の運営が
+  第二十条の二第一項第三号（購入者の利益を保護するため前払式割賦販売に係る業務の運営につき是正を加えることが
+  必要な場合として経済産業省令で定める場合）に該当する場合におけるものか（委任事項）。 -/
   «第二十三条_業務の運営につき是正を加えることが必要な場合として経済産業省令で定める場合に該当する» :
     Ref «第二十条の二第一項の命令» → Bool
-  /-- 第二項第四号: その命令に違反したか（命令をした場合に限つて問う。）。 -/
+  /-- 第二項第四号: その命令に違反したか。 -/
   «第二十三条_第二十条の二第一項の命令に違反した» : Ref «第二十条の二第一項の命令» → Bool
-  /-- 第二項第五号・第六号: その者の営業保証金又は前受業務保証金について実行された権利（すべて）。 -/
+  /-- 第二項第五号・第六号: その者の営業保証金又は前受業務保証金について実行された権利（第二十二条第一項の規定に
+  よる供託をすべき場合を生ずるもの。すべて）。 -/
   «第二十三条_保証金について実行された権利» : Ref «民法».«人» → List (Ref «第二十二条».«第二十二条の権利の実行»)
-  /-- 第一項・第二項: その許可の取消しがいずれの項の規定によるものか。 -/
+  /-- 第五項: その許可の取消しがいずれの項の規定によるものか。 -/
   «第二十三条_取消しの根拠» : Ref «第十五条».«第二十三条の規定による許可の取消し» → «取消しの根拠となる項»
-  /-- 第二項: その者が受けた第二項の規定による契約締結禁止命令（すべて）。 -/
+  /-- 第二項: 当該許可割賦販売業者に対してした第二項の規定による契約締結禁止命令（すべて）。 -/
   «第二十三条_受けた契約締結禁止命令» : Ref «民法».«人» → List (Ref «第二項の契約締結禁止命令»)
-  /-- 第二項: その契約締結禁止命令の日。 -/
+  /-- 第二項: その契約締結禁止命令を命じた日。 -/
   «第二十三条_契約締結禁止命令の日» : Ref «第二項の契約締結禁止命令» → Date
-  /-- 第二項: その契約締結禁止命令で定めた期間の初日。 -/
-  «第二十三条_契約締結禁止命令の期間の初日» : Ref «第二項の契約締結禁止命令» → Date
-  /-- 第二項: その契約締結禁止命令で定めた期間の末日。 -/
-  «第二十三条_契約締結禁止命令の期間の末日» : Ref «第二項の契約締結禁止命令» → Date
+  /-- 第二項: その契約締結禁止命令で定めた期間（初日, 末日）。 -/
+  «第二十三条_契約締結禁止命令で定めた期間» : Ref «第二項の契約締結禁止命令» → Date × Date
   /-- 第三項: その者に対する第二項の規定による処分について内閣総理大臣に協議した日（協議していなければ none）。 -/
   «第二十三条_内閣総理大臣に協議した日» : Ref «民法».«人» → Option Date
   /-- 第四項: 内閣総理大臣が、その者について、購入者の利益を保護するため必要があると認めるか（判断を要する
@@ -155,36 +158,42 @@ structure «第二十三条の事実» extends «第二十二条».«第二十�
   «第二十三条_遅滞なく通知した» : Ref «第十五条».«第二十三条の規定による許可の取消し» → Bool
   /-- 第五項: 通知にその理由を示したか。 -/
   «第二十三条_理由を示した» : Ref «第十五条».«第二十三条の規定による許可の取消し» → Bool
-attribute [provision "23/1/2", term "命令の日" context "第二十条第一項の規定による命令" en "date of the order"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条第一項の命令の日»
+attribute [provision "23/1/2", term "第二十条第一項の規定による命令があつた" en "an order under Article 20(1) has been issued"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_受けた第二十条第一項の命令»
+attribute [provision "23/1/2", term "命令の日" en "date of the order"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条第一項の命令の日»
 attribute [provision "23/1/2", term "取消し" context "同条第二項の規定による取消し" en "revocation of the order under Article 20(2)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条第二項の規定により取り消された日»
-attribute [provision "23/1/3", term "命令に違反した" context "第二十条第一項の規定による命令" en "has been violated"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条第一項の命令に違反した»
+attribute [provision "23/1/3", term "命令に違反した" en "has violated the order"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条第一項の命令に違反した»
 attribute [provision "23/1/4", term "不正の手段により第十一条の許可を受けた" en "has obtained the permission under Article 11 by wrongful means"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_不正の手段により許可を受けた»
-attribute [provision "23/1/2", term "命令の日" context "第二十条の二第一項の規定による命令" en "date of the order"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条の二第一項の命令の日»
-attribute [provision "23/2/4", term "命令に違反した" context "第二十条の二第一項の規定による命令" en "has been violated"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条の二第一項の命令に違反した»
-attribute [provision "23/3", term "処分" en "disposition made by the Minister of Economy, Trade and Industry"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_取消しの根拠»
-attribute [provision "23/3", term "内閣総理大臣に協議した日" paraphrase "内閣総理大臣に協議しなければならない" en "date of the consultation with the Prime Minister"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_内閣総理大臣に協議した日»
-attribute [provision "23/4", term "購入者の利益を保護するため必要があると認める" context "内閣総理大臣" actor "内閣総理大臣" en "is a case where the Prime Minister finds it necessary to protect the interests of purchasers"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_内閣総理大臣が購入者の利益を保護するため必要があると認める»
-attribute [provision "23/5", term "取消しの旨を通知した日" paraphrase "その旨を当該許可割賦販売業者であつた者に通知しなければならない" en "date of the notice of revocation"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_取消しの旨を通知した日»
-attribute [provision "23/5", term "遅滞なく通知した" paraphrase "遅滞なく、その理由を示して、その旨を当該許可割賦販売業者であつた者に通知" en "has given the notice without delay"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_遅滞なく通知した»
-attribute [provision "23/5", term "理由を示した" paraphrase "その理由を示して" en "has stated the reasons in the notice"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_理由を示した»
+attribute [provision "23/2/3", term "命令に違反した" en "has violated the order"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第十九条第三項の命令に違反した»
+attribute [provision "23/3", term "前項第四号の命令" en "order under item (iv) of the preceding paragraph"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_受けた第二十条の二第一項の命令»
+attribute [provision "23/3", term "前払式割賦販売に係る業務の運営が第二十条の二第一項第三号に該当する" en "the operation of the prepaid installment sale business falls under Article 20-2(1)(iii)" status "delegated"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_業務の運営につき是正を加えることが必要な場合として経済産業省令で定める場合に該当する»
+attribute [provision "23/2/4", term "第二十条の二第一項の規定による命令に違反した" en "has violated the order under Article 20-2(1)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_第二十条の二第一項の命令に違反した»
+attribute [provision "23/2/5", term "第二十二条第一項の規定による供託" en "deposit under Article 22(1) (the exercises of rights that call for it)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_保証金について実行された権利»
+attribute [provision "23/5", term "第一項又は第二項の規定により許可を取り消した" en "has revoked the permission under paragraph (1) or (2)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_取消しの根拠»
+attribute [provision "23/2", term "当該許可割賦販売業者に対し" en "against the licensed installment seller"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_受けた契約締結禁止命令»
+attribute [provision "23/2", term "命じ" en "order (date the order was given)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_契約締結禁止命令の日»
+attribute [provision "23/2", term "期間" en "period (first day, last day)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_契約締結禁止命令で定めた期間»
+attribute [provision "23/3", term "内閣総理大臣に協議" actor "経済産業大臣" en "consult the Prime Minister (recorded by the date of consultation)"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_内閣総理大臣に協議した日»
+attribute [provision "23/4", term "購入者の利益を保護するため必要があると認める" actor "内閣総理大臣" en "the Prime Minister finds it necessary to protect the interests of purchasers"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_内閣総理大臣が購入者の利益を保護するため必要があると認める»
+attribute [provision "23/5", term "その旨を当該許可割賦販売業者であつた者に通知" en "notify the former licensed installment seller to that effect"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_取消しの旨を通知した日»
+attribute [provision "23/5", term "遅滞なく" en "without delay"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_遅滞なく通知した»
+attribute [provision "23/5", term "その理由を示して" en "stating the reasons"] «割賦販売法».«第二十三条».«第二十三条の事実».«第二十三条_理由を示した»
 
 /-! ## 権限 -/
 
 /-- 第一項: 許可割賦販売業者の許可を取り消す経済産業大臣の権限。 -/
-@[provision "23/1", term "許可を取り消す権限" context "許可割賦販売業者" paraphrase "その許可を取り消さなければならない"
-    en "authority to revoke the permission (mandatory)"]
+@[provision "23/1", term "その許可を取り消さ" en "revoke the permission"]
 def «第二十三条第一項の許可の取消しの権限» : Ref «第四十八条の権限» := named% "割賦販売法第二十三条第一項の許可の取消し"
 
 /-- 第二項: 契約締結禁止命令又は許可の取消しをする経済産業大臣の権限。 -/
-@[provision "23/2", term "契約締結禁止命令又は許可の取消しの権限"
-    paraphrase "前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す"
-    en "authority to order suspension of contracts or revoke the permission"]
+@[provision "23/2", term "三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す"
+    en "order the seller, setting a period of no more than three months, not to conclude prepaid installment sale contracts, or revoke the permission"]
 def «第二十三条第二項の処分の権限» : Ref «第四十八条の権限» := named% "割賦販売法第二十三条第二項の処分"
 
 /-! ## 第一項 -/
 
 /-- 第一項第一号: 第十五条第一項第二号、第七号又は第八号の規定に該当することとなつたとき。 -/
-@[provision "23/1/1"]
+@[provision "23/1/1", term "第十五条第一項第二号、第七号又は第八号の規定に該当することとなつたとき"
+    en "when the seller has come to fall under Article 15(1)(ii), (vii) or (viii)"]
 def «第一項第一号» («資本金又は出資の額について政令で定める金額» : Nat) («日» : Date) (w : «第二十三条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十五条».«第一項第二号» «資本金又は出資の額について政令で定める金額» w.«to第十五条の事実» «許可割賦販売業者» ∨
@@ -195,27 +204,23 @@ instance (a : Nat) («日» : Date) (w : «第二十三条の事実») (p : Ref 
     Decidable («第一項第一号» a «日» w p) := by
   unfold «第一項第一号»; infer_instance
 
-/-- 第一項第二号: 命令の日から六月の期間の末日までに第二十条第二項の規定による取消しがされた。 -/
-@[provision "23/1/2"]
-def «六月以内に取り消された» (w : «第二十三条の事実») («命令» : Ref «第二十条第一項の命令») : Prop :=
-  ∃ d ∈ (w.«第二十三条_第二十条第二項の規定により取り消された日» «命令»).toList,
-    d ≤ Period.lastDay (w.«第二十三条_第二十条第一項の命令の日» «命令») (.months 6)
-
-instance (w : «第二十三条の事実») (o : Ref «第二十条第一項の命令») : Decidable («六月以内に取り消された» w o) := by
-  unfold «六月以内に取り消された»; infer_instance
-
 /-- 第一項第二号: 第二十条第一項の規定による命令があつた場合において、その命令の日から六月以内に同条
-第二項の規定による取消しがされないとき（「日」に六月の期間が経過している。）。 -/
-@[provision "23/1/2"]
+第二項の規定による取消しがされないとき（「日」に六月の期間が経過していて、その期間の末日までに取り消されて
+いない。）。 -/
+@[provision "23/1/2", term "第二十条第一項の規定による命令があつた場合において、その命令の日から六月以内に同条第二項の規定による取消しがされないとき"
+    en "when, an order under Article 20(1) having been issued, it has not been revoked under paragraph (2) of that Article within six months from the date of the order"]
 def «第一項第二号» («日» : Date) (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«第二十三条_受けた第二十条第一項の命令» «許可割賦販売業者»,
-    Period.lastDay (w.«第二十三条_第二十条第一項の命令の日» o) (.months 6) < «日» ∧ ¬ «六月以内に取り消された» w o
+    Period.lastDay (w.«第二十三条_第二十条第一項の命令の日» o) (.months 6) < «日» ∧
+    ¬ (∃ d ∈ (w.«第二十三条_第二十条第二項の規定により取り消された日» o).toList,
+        d ≤ Period.lastDay (w.«第二十三条_第二十条第一項の命令の日» o) (.months 6))
 
 instance («日» : Date) (w : «第二十三条の事実») (p : Ref «民法».«人») : Decidable («第一項第二号» «日» w p) := by
   unfold «第一項第二号»; infer_instance
 
 /-- 第一項第三号: 第二十条第一項の規定による命令に違反したとき。 -/
-@[provision "23/1/3"]
+@[provision "23/1/3", term "第二十条第一項の規定による命令に違反したとき"
+    en "when the seller has violated an order under Article 20(1)"]
 def «第一項第三号» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«第二十三条_受けた第二十条第一項の命令» «許可割賦販売業者»,
     w.«第二十三条_第二十条第一項の命令に違反した» o = true
@@ -224,7 +229,8 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
   unfold «第一項第三号»; infer_instance
 
 /-- 第一項第四号: 不正の手段により第十一条の許可を受けたとき。 -/
-@[provision "23/1/4"]
+@[provision "23/1/4", term "不正の手段により第十一条の許可を受けたとき"
+    en "when the seller has obtained the permission under Article 11 by wrongful means"]
 def «第一項第四号» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十一条の許可を受けた者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
     w.«第二十三条_不正の手段により許可を受けた» «許可割賦販売業者» = true
@@ -233,7 +239,8 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項: 許可割賦販売業者が次の各号の一に該当するとき。 -/
-@[provision "23/1"]
+@[provision "23/1", term "許可割賦販売業者が次の各号の一に該当するとき"
+    en "when a licensed installment seller falls under any of the following items"]
 def «第一項の事由» («資本金又は出資の額について政令で定める金額» : Nat) («日» : Date) (w : «第二十三条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
@@ -248,7 +255,8 @@ instance (a : Nat) («日» : Date) (w : «第二十三条の事実») (p : Ref 
 /-- 第一項: 経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、その許可を取り消さなければ
 ならない（期限の定めはない。取消しの権限を第四十八条により行使する行政機関が負い、特定の者に対して負うもの
 ではない。）。 -/
-@[provision "23/1", term "許可の取消し" paraphrase "その許可を取り消さなければならない" en "revocation of permission"]
+@[provision "23/1", term "経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、その許可を取り消さなければならない"
+    en "the Minister of Economy, Trade and Industry must revoke the permission of a licensed installment seller that falls under any of the following items"]
 def «第一項の義務» («資本金又は出資の額について政令で定める金額» : Nat) («日» : Date) (w : «第二十三条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第一項の事由» «資本金又は出資の額について政令で定める金額» «日» w «許可割賦販売業者» then
@@ -258,20 +266,12 @@ def «第一項の義務» («資本金又は出資の額について政令で�
            deadline := .continuing }
   else none
 
-/-- その者が第一項の規定による許可の取消しを受けた。 -/
-@[provision "23/1"]
-def «第一項による許可の取消しをした» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
-  ∃ r ∈ w.«受けた許可の取消し» «許可割賦販売業者», w.«第二十三条_取消しの根拠» r = .«第一項»
-
-instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decidable («第一項による許可の取消しをした» w p) := by
-  unfold «第一項による許可の取消しをした»; infer_instance
-
-/-- 第一項の義務が生じたときは、第一項の規定により許可を取り消した。 -/
-@[provision "23/1"]
+/-- 第一項の義務が生じたときは、その許可を取り消した（その者が第一項の規定による許可の取消しを受けた。）。 -/
+@[provision "23/1", term "その許可を取り消さなければならない" en "has revoked the permission as required"]
 def «第一項の義務を履行した» («資本金又は出資の額について政令で定める金額» : Nat) («日» : Date)
     (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第一項の義務» «資本金又は出資の額について政令で定める金額» «日» w «許可割賦販売業者»).toList,
-    «第一項による許可の取消しをした» w «許可割賦販売業者»
+    ∃ r ∈ w.«受けた許可の取消し» «許可割賦販売業者», w.«第二十三条_取消しの根拠» r = .«第一項»
 
 instance (a : Nat) («日» : Date) (w : «第二十三条の事実») (p : Ref «民法».«人») :
     Decidable («第一項の義務を履行した» a «日» w p) := by
@@ -281,7 +281,8 @@ instance (a : Nat) («日» : Date) (w : «第二十三条の事実») (p : Ref 
 
 /-- 第二項第一号: 第十六条第三項（第十八条第二項において準用する場合を含む。）の規定に違反して営業を
 開始したとき（第十八条第二項の準用は、その者の営業所又は代理店のいずれかについて）。 -/
-@[provision "23/2/1"]
+@[provision "23/2/1", term "第十六条第三項（第十八条第二項において準用する場合を含む。）の規定に違反して営業を開始したとき"
+    en "when the seller has commenced business in violation of Article 16(3) (including as applied mutatis mutandis under Article 18(2))"]
 def «第二項第一号» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十六条».«第三項の規定に違反して営業を開始した» w.«to第十六条の事実» «許可割賦販売業者» ∨
   ∃ o ∈ w.«置く営業所» «許可割賦販売業者» ++ w.«第十七条_代理店» «許可割賦販売業者»,
@@ -292,7 +293,8 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
 
 /-- 第二項第二号: 第十八条の三第一項の規定に違反して新たに前払式割賦販売の契約を締結したとき（基準日
 `«基準日»` について。その基準日の状況は `«基準日における状況»`）。 -/
-@[provision "23/2/2"]
+@[provision "23/2/2", term "第十八条の三第一項の規定に違反して新たに前払式割賦販売の契約を締結したとき"
+    en "when the seller has newly concluded prepaid installment sale contracts in violation of Article 18-3(1)"]
 def «第二項第二号» («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十三条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第十八条の三».«第一項の禁止に違反する» «基準日» «基準日における状況» w.«to第十八条の三の事実»
@@ -303,18 +305,19 @@ instance («基準日» : Date) (s : «第十七条».«第十七条の事実»)
   unfold «第二項第二号»; infer_instance
 
 /-- 第二項第三号: 第十九条第三項の規定による命令に違反したとき。 -/
-@[provision "23/2/3"]
+@[provision "23/2/3", term "第十九条第三項の規定による命令に違反したとき"
+    en "when the seller has violated an order under Article 19(3)"]
 def «第二項第三号» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
-  «第十九条».«第三項の命令に違反した» w.«to第十九条の事実» «許可割賦販売業者»
+  ∃ o ∈ w.«第十九条_受けた第三項の命令» «許可割賦販売業者», w.«第二十三条_第十九条第三項の命令に違反した» o = true
 
 instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decidable («第二項第三号» w p) := by
   unfold «第二項第三号»; infer_instance
 
-/-- 第二項第四号: 第二十条の二第一項の規定による命令に違反したとき（命令の日のある命令について）。 -/
-@[provision "23/2/4"]
+/-- 第二項第四号: 第二十条の二第一項の規定による命令に違反したとき。 -/
+@[provision "23/2/4", term "第二十条の二第一項の規定による命令に違反したとき"
+    en "when the seller has violated an order under Article 20-2(1)"]
 def «第二項第四号» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«第二十三条_受けた第二十条の二第一項の命令» «許可割賦販売業者»,
-    (w.«第二十三条_第二十条の二第一項の命令の日» o).isSome = true ∧
     w.«第二十三条_第二十条の二第一項の命令に違反した» o = true
 
 instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decidable («第二項第四号» w p) := by
@@ -322,7 +325,8 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
 
 /-- 第二項第五号: 第二十二条第一項の規定による供託をしないとき（「日」に、その者の保証金について実行された権利の
 いずれかにつき、同項の義務が生じていて履行されていない。）。 -/
-@[provision "23/2/5"]
+@[provision "23/2/5", term "第二十二条第一項の規定による供託をしないとき"
+    en "when the seller fails to make the deposit under Article 22(1)"]
 def «第二項第五号» («日» : Date) (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«第二十三条_保証金について実行された権利» «許可割賦販売業者»,
     ¬ «第二十二条».«第一項の義務を履行した» «日» w.«to第二十二条の事実» «許可割賦販売業者» r
@@ -333,7 +337,8 @@ instance («日» : Date) (w : «第二十三条の事実») (p : Ref «民法»
 /-- 第二項第六号: 第二十二条第二項の規定による前受金保全措置を講じないとき（「日」に、その者の保証金について
 実行された権利のいずれかにつき、同項の義務が生じていて履行されていない。直前の基準日の状況は
 `«直前の基準日における状況»`）。 -/
-@[provision "23/2/6"]
+@[provision "23/2/6", term "第二十二条第二項の規定による前受金保全措置を講じないとき"
+    en "when the seller fails to take the advance payment protection measures under Article 22(2)"]
 def «第二項第六号» («日» : Date) («直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«第二十三条_保証金について実行された権利» «許可割賦販売業者»,
@@ -346,7 +351,8 @@ instance («日» : Date) (s : «第十七条».«第十七条の事実») (w : 
 
 /-- 第二項: 許可割賦販売業者が次の各号の一に該当するとき（「日」において。第二号は基準日 `«基準日»` について、
 第六号は直前の基準日の状況について）。 -/
-@[provision "23/2"]
+@[provision "23/2", term "許可割賦販売業者が次の各号の一に該当するとき"
+    en "when a licensed installment seller falls under any of the following items"]
 def «第二項の事由» («日» «基準日» : Date) («基準日における状況» «直前の基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
@@ -360,17 +366,11 @@ instance («日» «基準日» : Date) (s t : «第十七条».«第十七条�
     (p : Ref «民法».«人») : Decidable («第二項の事由» «日» «基準日» s t w p) := by
   unfold «第二項の事由»; infer_instance
 
-/-- 第二項の規定による処分をした日（許可の取消しの日又は契約締結禁止命令の日）。 -/
-@[provision "23/2"]
-def «第二項の処分の日» (w : «第二十三条の事実») («処分» : «第二項の処分») : Date :=
-  match «処分» with
-  | .«許可の取消し» r => w.«取消しの日» r
-  | .«契約締結禁止命令» m => w.«第二十三条_契約締結禁止命令の日» m
-
 /-- 第二項: 経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、当該許可割賦販売業者に
 対し、三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す
 ことができる。処分がこの項の処分として許される（処分の日に事由があり、命令の期間は初日から三月の期間内）。 -/
-@[provision "23/2", term "契約締結禁止命令又は許可の取消し" paraphrase "三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消す" en "order prohibiting conclusion of contracts or revocation of permission"]
+@[provision "23/2", term "経済産業大臣は、許可割賦販売業者が次の各号の一に該当するときは、当該許可割賦販売業者に対し、三月以内の期間を定めて前払式割賦販売の契約を締結してはならない旨を命じ、又はその許可を取り消すことができる"
+    en "where a licensed installment seller falls under any of the following items, the Minister of Economy, Trade and Industry may order it, setting a period of no more than three months, not to conclude prepaid installment sale contracts, or revoke its permission"]
 def «第二項の処分をすることができる» («基準日» : Date)
     («基準日における状況» «直前の基準日における状況» : «第十七条».«第十七条の事実») (w : «第二十三条の事実»)
     («許可割賦販売業者» : Ref «民法».«人») («処分» : «第二項の処分») : Prop :=
@@ -382,9 +382,9 @@ def «第二項の処分をすることができる» («基準日» : Date)
   | .«契約締結禁止命令» m =>
     «第二項の事由» (w.«第二十三条_契約締結禁止命令の日» m) «基準日» «基準日における状況»
       «直前の基準日における状況» w «許可割賦販売業者» ∧
-    w.«第二十三条_契約締結禁止命令の期間の初日» m ≤ w.«第二十三条_契約締結禁止命令の期間の末日» m ∧
-    w.«第二十三条_契約締結禁止命令の期間の末日» m ≤
-      Period.endFrom (w.«第二十三条_契約締結禁止命令の期間の初日» m) (.months 3)
+    (w.«第二十三条_契約締結禁止命令で定めた期間» m).1 ≤ (w.«第二十三条_契約締結禁止命令で定めた期間» m).2 ∧
+    (w.«第二十三条_契約締結禁止命令で定めた期間» m).2 ≤
+      Period.endFrom (w.«第二十三条_契約締結禁止命令で定めた期間» m).1 (.months 3)
 
 instance («基準日» : Date) (s t : «第十七条».«第十七条の事実») (w : «第二十三条の事実») (p : Ref «民法».«人»)
     (x : «第二項の処分») : Decidable («第二項の処分をすることができる» «基準日» s t w p x) := by
@@ -394,10 +394,10 @@ instance («基準日» : Date) (s t : «第十七条».«第十七条の事実�
 
 /-- 第三項括弧書: 前項第四号の命令（当該許可割賦販売業者の前払式割賦販売に係る業務の運営が第二十条の
 二第一項第三号に該当する場合におけるものに限る。次項及び第四十条第二項において同じ。）に違反した。 -/
-@[provision "23/3"]
+@[provision "23/3", term "前項第四号の命令（当該許可割賦販売業者の前払式割賦販売に係る業務の運営が第二十条の二第一項第三号に該当する場合におけるものに限る。次項及び第四十条第二項において同じ。）に違反した"
+    en "has violated an order under item (iv) of the preceding paragraph (limited to one given where the operation of its prepaid installment sale business falls under Article 20-2(1)(iii); the same applies in the following paragraph and Article 40(2))"]
 def «第三号の場合の改善命令に違反した» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∃ o ∈ w.«第二十三条_受けた第二十条の二第一項の命令» «許可割賦販売業者»,
-    (w.«第二十三条_第二十条の二第一項の命令の日» o).isSome = true ∧
     w.«第二十三条_業務の運営につき是正を加えることが必要な場合として経済産業省令で定める場合に該当する» o = true ∧
     w.«第二十三条_第二十条の二第一項の命令に違反した» o = true
 
@@ -407,8 +407,9 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
 /-- 第三項: 経済産業大臣は、許可割賦販売業者が前項第四号の命令（第二十条の二第一項第三号に該当する場合
 におけるものに限る。）に違反した場合において、前項の規定による処分をしようとするときは、あらかじめ、
 内閣総理大臣に協議しなければならない（第二項の処分の権限を第四十八条により行使する行政機関が、内閣総理大臣に
-対して、処分の日以前に）。 -/
-@[provision "23/3", term "内閣総理大臣への協議" paraphrase "あらかじめ、内閣総理大臣に協議しなければならない" en "consultation with the Prime Minister"]
+対して、処分の日（許可の取消しの日又は契約締結禁止命令の日）以前に）。 -/
+@[provision "23/3", term "経済産業大臣は、許可割賦販売業者が前項第四号の命令（当該許可割賦販売業者の前払式割賦販売に係る業務の運営が第二十条の二第一項第三号に該当する場合におけるものに限る。次項及び第四十条第二項において同じ。）に違反した場合において、前項の規定による処分をしようとするときは、あらかじめ、内閣総理大臣に協議しなければならない"
+    en "where a licensed installment seller has violated such an order, the Minister of Economy, Trade and Industry must consult the Prime Minister in advance before making a disposition under the preceding paragraph"]
 def «第三項の義務» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») («処分» : «第二項の処分») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
@@ -416,11 +417,13 @@ def «第三項の義務» (w : «第二十三条の事実») («許可割賦販
     some { obligor := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
              «第二十三条第二項の処分の権限» «許可割賦販売業者»)
            owedTo := .organ «内閣法».«内閣総理大臣»
-           deadline := .inAdvanceOf («第二項の処分の日» w «処分») }
+           deadline := .inAdvanceOf (match «処分» with
+             | .«許可の取消し» r => w.«取消しの日» r
+             | .«契約締結禁止命令» m => w.«第二十三条_契約締結禁止命令の日» m) }
   else none
 
 /-- 第三項の義務が生じたときは、処分の日以前に協議した。 -/
-@[provision "23/3"]
+@[provision "23/3", term "あらかじめ、内閣総理大臣に協議" en "consult the Prime Minister in advance"]
 def «第三項の義務を履行した» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («処分» : «第二項の処分») : Prop :=
   ∀ d ∈ («第三項の義務» w «許可割賦販売業者» «処分»).toList,
@@ -433,7 +436,8 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») (x : «
 /-- 第四項: 内閣総理大臣は、許可割賦販売業者が第二項第四号の命令（前項括弧書の命令）に違反した場合に
 おいて、購入者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、同項の規定による処分に
 関し、必要な意見を述べることができる。 -/
-@[provision "23/4", term "内閣総理大臣の意見" paraphrase "必要な意見を述べることができる" en "opinion of the Prime Minister"]
+@[provision "23/4", term "内閣総理大臣は、許可割賦販売業者が第二項第四号の命令に違反した場合において、購入者の利益を保護するため必要があると認めるときは、経済産業大臣に対し、同項の規定による処分に関し、必要な意見を述べることができる"
+    en "where a licensed installment seller has violated such an order under paragraph (2)(iv) and the Prime Minister finds it necessary to protect purchasers, the Prime Minister may state necessary opinions to the Minister of Economy, Trade and Industry on the disposition under that paragraph"]
 def «第四項_意見を述べることができる» (w : «第二十三条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   «第三号の場合の改善命令に違反した» w «許可割賦販売業者» ∧
@@ -444,30 +448,27 @@ instance (w : «第二十三条の事実») (p : Ref «民法».«人») : Decid
 
 /-! ## 第五項 -/
 
-/-- 第五項: 取消しをした権限（第一項又は第二項）。 -/
-@[provision "23/5"]
-def «取消しの権限» (w : «第二十三条の事実») («取消し» : Ref «第十五条».«第二十三条の規定による許可の取消し») :
-    Ref «第四十八条の権限» :=
-  match w.«第二十三条_取消しの根拠» «取消し» with
-  | .«第一項» => «第二十三条第一項の許可の取消しの権限»
-  | .«第二項» => «第二十三条第二項の処分の権限»
-
 /-- 第五項: 経済産業大臣は、第一項又は第二項の規定により許可を取り消したときは、遅滞なく、その理由を
-示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない（取消しの権限を第四十八条により行使する
-行政機関が、取消しを受けた者に対して負う。）。 -/
-@[provision "23/5", term "許可の取消しの通知" paraphrase "その理由を示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない" en "notice of revocation of permission"]
+示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない（取消しをした権限（第一項又は第二項）を
+第四十八条により行使する行政機関が、取消しを受けた者に対して負う。）。 -/
+@[provision "23/5", term "経済産業大臣は、第一項又は第二項の規定により許可を取り消したときは、遅滞なく、その理由を示して、その旨を当該許可割賦販売業者であつた者に通知しなければならない"
+    en "when the Minister of Economy, Trade and Industry has revoked a permission under paragraph (1) or (2), the Minister must notify the former licensed installment seller to that effect without delay, stating the reasons"]
 def «第五項の義務» (w : «第二十三条の事実») («許可割賦販売業者であつた者» : Ref «民法».«人»)
     («取消し» : Ref «第十五条».«第二十三条の規定による許可の取消し») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «取消し» ∈ w.«受けた許可の取消し» «許可割賦販売業者であつた者» then
-    some { obligor := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実» («取消しの権限» w «取消し»)
+    some { obligor := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
+             (match w.«第二十三条_取消しの根拠» «取消し» with
+              | .«第一項» => «第二十三条第一項の許可の取消しの権限»
+              | .«第二項» => «第二十三条第二項の処分の権限»)
              «許可割賦販売業者であつた者»)
            owedTo := .person «許可割賦販売業者であつた者»
            deadline := .withoutDelay }
   else none
 
 /-- 第五項の義務が生じたときは、遅滞なく、理由を示して通知した。 -/
-@[provision "23/5"]
+@[provision "23/5", term "遅滞なく、その理由を示して、その旨を当該許可割賦販売業者であつた者に通知"
+    en "notify without delay, stating the reasons"]
 def «第五項の義務を履行した» (w : «第二十三条の事実») («許可割賦販売業者であつた者» : Ref «民法».«人»)
     («取消し» : Ref «第十五条».«第二十三条の規定による許可の取消し») : Prop :=
   ∀ d ∈ («第五項の義務» w «許可割賦販売業者であつた者» «取消し»).toList,

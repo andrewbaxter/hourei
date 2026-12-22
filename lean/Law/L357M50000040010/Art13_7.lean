@@ -1,6 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L356AC0000000059.Art12_2
 
 /-! # 銀行法施行規則 第十三条の七（社内規則等）
 
@@ -18,7 +19,7 @@ import Law.L356AC0000000059.Art2
   その者の定めた規則をすべて挙げ、規則ごとにその別（社内規則・これに準ずるもの・そのいずれでもないもの）と、
   それが関する措置を問う（旧符号化は銀行の記録に規則の記録の一覧を持たせていた。）。他の者が定めた規則は、
   その銀行の社内規則等とならない。
-* 「社内規則等」（社内規則その他これに準ずるもの。以下同じ。）は、規則の別で判断する `«社内規則等»` とする。
+* 「社内規則等」（社内規則その他これに準ずるもの。以下同じ。）は、規則が社内規則その他これに準ずるものであるか（`«第十三条の七_社内規則その他これに準ずるものである»`）で判断する `«社内規則等»` とする。
 * 社内規則等が対象とする措置（括弧書で含むとされる、書面の交付その他の適切な方法による商品又は取引の内容及び
   リスクの説明、当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明、犯罪を防止するための措置を含む。）は、
   一の規則がその措置に関するものであるかの事実とし、銀行の定めた社内規則等のいずれかが各措置に関するものであるかで
@@ -26,7 +27,6 @@ import Law.L356AC0000000059.Art2
   記す。）。法第十二条の三第一項の措置の内容は説明の対象として名指されるだけで、その措置を講じているかは判断しない。
 * 「十分な体制」を整備しているかは判断を要する事項（`status "open"`）とし、銀行の事実とする。 -/
 
--- lint: allow reference 13_7/1 「当該銀行が講ずる法第十二条の三第一項に定める措置の内容」は社内規則等が定めるべき説明の対象を名指すにとどまり、本条の義務はその措置を講じているか（同項の定義が判断する。）に依存しない。社内規則等がその措置の内容の説明に関するものであるかを事実とする。
 
 open Horei «銀行法»
 
@@ -36,19 +36,8 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 銀行が定めた規則の別。 -/
-@[provision "13_7/1"]
-inductive «第十三条の七_規則の別» where
-  /-- 社内規則。 -/
-  | «社内規則»
-  /-- 社内規則に準ずるもの。 -/
-  | «社内規則に準ずるもの»
-  /-- そのいずれでもないもの。 -/
-  | «その他のもの»
-  deriving Repr, DecidableEq
-
-/-- 第一項: 銀行が定めた一の規則（社内規則、これに準ずるものその他のもの）。 -/
-@[provision "13_7/1", entity]
+/-- 第一項: 銀行が定めた一の規則（社内規則等であるかは問わない。）。 -/
+@[provision "13_7/1", term "社内規則等" en "a rule (internal rules, etc.) the bank has established", entity]
 structure «第十三条の七の定めた規則» where
   deriving Repr, DecidableEq
 
@@ -58,8 +47,8 @@ structure «第十三条の七の定めた規則» where
 structure «第十三条の七の事実» extends «銀行の事実» where
   /-- その者が定めた規則（すべてを挙げる。）。 -/
   «第十三条の七_定めた規則の一覧» : Ref «民法».«人» → List (Ref «第十三条の七の定めた規則»)
-  /-- その規則の別。 -/
-  «第十三条の七_定めた規則の別» : Ref «第十三条の七の定めた規則» → «第十三条の七_規則の別»
+  /-- その規則が社内規則その他これに準ずるものであるか。 -/
+  «第十三条の七_社内規則その他これに準ずるものである» : Ref «第十三条の七の定めた規則» → Bool
   /-- その規則が、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明に関する
   ものであるか（「重要な」は判断を含む。）。 -/
   «第十三条の七_顧客の知識等を踏まえた重要な事項の説明に関する» : Ref «第十三条の七の定めた規則» → Bool
@@ -78,26 +67,28 @@ structure «第十三条の七の事実» extends «銀行の事実» where
   /-- その者が、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備して
   いるか（「十分な」は判断を要する。）。 -/
   «第十三条の七_社内規則等に基づいて業務が運営されるための十分な体制を整備している» : Ref «民法».«人» → Bool
-attribute [provision "13_7/1", term "社内規則等の別" paraphrase "社内規則その他これに準ずるもの" en "whether it is internal rules or an equivalent"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_定めた規則の別»
-attribute [provision "13_7/1", term "重要な事項の顧客に対する説明に関するものである" paraphrase "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明" en "concerns explaining important matters to customers in light of their knowledge, experience, financial situation and purpose of the transaction"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_顧客の知識等を踏まえた重要な事項の説明に関する»
-attribute [provision "13_7/1", term "商品又は取引の内容及びリスクの説明に関するものである" paraphrase "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "concerns explaining the content and risks of products or transactions by delivering documents or other appropriate means"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_商品又は取引の内容及びリスクの説明に関する»
-attribute [provision "13_7/1", term "法第十二条の三第一項に定める措置の内容の説明に関するものである" paraphrase "法第十二条の三第一項に定める措置の内容の説明" en "concerns explaining the measures the bank takes under Article 12-3(1) of the Act"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_法第十二条の三第一項に定める措置の内容の説明に関する»
-attribute [provision "13_7/1", term "犯罪を防止するための措置に関するものである" paraphrase "犯罪を防止するための措置" en "concerns measures to prevent crime"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_犯罪を防止するための措置に関する»
-attribute [provision "13_7/1", term "健全かつ適切な業務の運営を確保するための措置に関するものである" paraphrase "健全かつ適切な業務の運営を確保するための措置" en "concerns other measures to ensure sound and appropriate business operations suited to the nature and methods of the bank's business"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_業務の内容及び方法に応じた健全かつ適切な業務の運営を確保するための措置に関する»
+attribute [provision "13_7/1", term "社内規則等（社内規則その他これに準ずるものをいう。以下同じ。）を定め" en "the rules it has established"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_定めた規則の一覧»
+attribute [provision "13_7/1", term "社内規則その他これに準ずるもの" en "is internal rules or something equivalent"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_社内規則その他これに準ずるものである»
+attribute [provision "13_7/1", term "顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明" en "concerns explaining important matters to customers in light of their knowledge, experience, financial situation and purpose of the transaction"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_顧客の知識等を踏まえた重要な事項の説明に関する»
+attribute [provision "13_7/1", term "書面の交付その他の適切な方法による商品又は取引の内容及びリスク" en "concerns (explaining) the content and risks of products or transactions by delivering documents or other appropriate means"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_商品又は取引の内容及びリスクの説明に関する»
+attribute [provision "13_7/1", term "当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明" en "concerns explaining the content of the measures the bank takes under Article 12-3(1) of the Act"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_法第十二条の三第一項に定める措置の内容の説明に関する»
+attribute [provision "13_7/1", term "犯罪を防止するための措置" en "concerns measures to prevent crime"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_犯罪を防止するための措置に関する»
+attribute [provision "13_7/1", term "健全かつ適切な業務の運営を確保するための措置" en "concerns other measures to ensure sound and appropriate business operations"] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_業務の内容及び方法に応じた健全かつ適切な業務の運営を確保するための措置に関する»
+attribute [provision "13_7/1", term "従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備し" en "has established an adequate framework, such as employee training, for operating business based on the internal rules, etc."] «銀行法施行規則».«第十三条の七の事実».«第十三条の七_社内規則等に基づいて業務が運営されるための十分な体制を整備している»
 
 /-! ## 第一項 -/
 
 /-- 第一項括弧書: 「社内規則等」とは、社内規則その他これに準ずるものをいう（以下同じ。）。 -/
-@[provision "13_7/1", term "社内規則等" en "internal rules, etc."]
+@[provision "13_7/1", term "社内規則等（社内規則その他これに準ずるものをいう。以下同じ。）" en "internal rules, etc. (internal rules or something equivalent)"]
 def «社内規則等» (w : «第十三条の七の事実») (r : Ref «第十三条の七の定めた規則») : Prop :=
-  w.«第十三条の七_定めた規則の別» r ∈ [.«社内規則», .«社内規則に準ずるもの»]
+  w.«第十三条の七_社内規則その他これに準ずるものである» r = true
 
 instance (w : «第十三条の七の事実») (r : Ref «第十三条の七の定めた規則») : Decidable («社内規則等» w r) := by
   unfold «社内規則等»; infer_instance
 
 /-- 第一項: 健全かつ適切な業務の運営を確保するための措置（括弧書の措置を含む。）の各々について、その銀行が
 それに関する社内規則等を定めている。 -/
-@[provision "13_7/1"]
+@[provision "13_7/1", term "その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な方法による商品又は取引の内容及びリスク並びに当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止するための措置を含む。）に関する社内規則等（社内規則その他これに準ずるものをいう。以下同じ。）を定め" en "establishes internal rules, etc. on the measures to ensure sound and appropriate business operations according to the nature and methods of its business"]
 def «第十三条の七_措置に関する社内規則等を定めている» (w : «第十三条の七の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   (∃ r ∈ w.«第十三条の七_定めた規則の一覧» «銀行», «社内規則等» w r ∧
@@ -117,8 +108,8 @@ instance (w : «第十三条の七の事実») (b : Ref «民法».«人») :
 
 /-- 第一項: 従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制（「十分な」は判断を
 要する。）。 -/
-@[provision "13_7/1", term "社内規則等に基づいて業務が運営されるための十分な体制"
-    en "adequate framework for operating business based on internal rules" status "open"]
+@[provision "13_7/1", term "従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備し"
+    en "has established an adequate framework, such as employee training, for operating business based on the internal rules, etc." status "open"]
 def «第十三条の七_十分な体制を整備している» (w : «第十三条の七の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«第十三条の七_社内規則等に基づいて業務が運営されるための十分な体制を整備している» «銀行» = true
 
@@ -128,7 +119,7 @@ instance (w : «第十三条の七の事実») (b : Ref «民法».«人») :
 
 /-- 第一項（義務の内容。その者の地位を問わない）: 措置に関する社内規則等を定めるとともに、十分な体制を整備して
 いる。 -/
-@[provision "13_7/1"]
+@[provision "13_7/1", term "その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な方法による商品又は取引の内容及びリスク並びに当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止するための措置を含む。）に関する社内規則等（社内規則その他これに準ずるものをいう。以下同じ。）を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備し" en "establishes the internal rules, etc. and an adequate framework"]
 def «第十三条の七_社内規則等を定め体制を整備している» (w : «第十三条の七の事実») («銀行» : Ref «民法».«人») :
     Prop :=
   «第十三条の七_措置に関する社内規則等を定めている» w «銀行» ∧ «第十三条の七_十分な体制を整備している» w «銀行»
@@ -143,7 +134,7 @@ instance (w : «第十三条の七の事実») (b : Ref «民法».«人») :
 ための措置を含む。）に関する社内規則等を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営
 されるための十分な体制を整備しなければならない（期限の定めがないので継続的な義務。銀行が負い、特定の者に対して
 負うものではない。）。 -/
-@[provision "13_7/1", term "社内規則等を定めるとともに、十分な体制を整備しなければならない" paraphrase "十分な体制を整備しなければならない" en "duty to establish internal rules and an adequate framework", defines part «銀行法».«第十二条の二第二項の重要な事項の顧客への説明», part «銀行法».«第十二条の二第二項のその他の健全かつ適切な運営の確保»]
+@[provision "13_7/1", term "銀行は、その営む業務の内容及び方法に応じ、顧客の知識、経験、財産の状況及び取引を行う目的を踏まえた重要な事項の顧客に対する説明その他の健全かつ適切な業務の運営を確保するための措置（書面の交付その他の適切な方法による商品又は取引の内容及びリスク並びに当該銀行が講ずる法第十二条の三第一項に定める措置の内容の説明並びに犯罪を防止するための措置を含む。）に関する社内規則等（社内規則その他これに準ずるものをいう。以下同じ。）を定めるとともに、従業員に対する研修その他の当該社内規則等に基づいて業務が運営されるための十分な体制を整備しなければならない" en "a bank must establish internal rules, etc. on measures to ensure sound and appropriate business operations and an adequate framework for operating business based on them", defines part «銀行法».«第十二条の二第二項の重要な事項の顧客への説明», part «銀行法».«第十二条の二第二項のその他の健全かつ適切な運営の確保»]
 def «第十三条の七第一項の義務» (w : «第十三条の七の事実») («銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» then

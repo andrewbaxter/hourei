@@ -53,7 +53,7 @@ attribute [provision "34_2_36/1", term "いずれの所属外国銀行に係る�
 /-- 法第五十二条の二の十において準用する法第五十二条の四十三の内閣府令で定めるところによる分別管理: 管理場所を
 区別することその他の方法により、外国銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産で
 あるか、又はいずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理している。 -/
-@[provision "34_2_36/1", term "直ちに判別できる状態で管理している" context "外国銀行代理銀行" paraphrase "直ちに判別できる状態で管理しなければならない" en "manages it in a state where it can be immediately distinguished", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより分別して管理»]
+@[provision "34_2_36/1", term "管理場所を区別することその他の方法により外国銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理し" en "manages money and other property delivered by customers in connection with foreign bank agency acts, by separating the places of management or other methods, in a state where it can be immediately determined whether it is its own property or which affiliated foreign bank it relates to", defines «銀行法».«第五十二条の二の十_内閣府令で定めるところにより分別して管理»]
 def «第三十四条の二の三十六_直ちに判別できる状態で管理している» (w : «第三十四条の二の三十六の分別管理の事実»)
     («交付» : Ref «顧客からの財産の交付») : Prop :=
   w.«第三十四条の四十二_固有財産であるかが直ちに判別できる» «交付» = true ∧
@@ -67,7 +67,7 @@ instance (w : «第三十四条の二の三十六の分別管理の事実») (x 
 行為に関して顧客から交付を受けた金銭その他の財産を、自己の固有財産であるか、又はいずれの所属外国銀行に係るもので
 あるかが直ちに判別できる状態で管理しなければならない（期限の定めのない継続的な義務。交付をした顧客に対して
 負う。）。義務が生ずる場面は法第五十二条の二の十の義務による。 -/
-@[provision "34_2_36/1", term "直ちに判別できる状態で管理しなければならない" en "duty of segregated management"]
+@[provision "34_2_36/1", term "外国銀行代理銀行は、法第五十二条の二の十において準用する法第五十二条の四十三の規定に基づき、管理場所を区別することその他の方法により外国銀行代理行為に関して顧客から交付を受けた金銭その他の財産が自己の固有財産であるか、又はいずれの所属外国銀行に係るものであるかが直ちに判別できる状態で管理しなければならない" en "a foreign bank agency bank must, under Article 52-43 of the Act as applied mutatis mutandis by Article 52-2-10, manage money and other property delivered by customers in connection with foreign bank agency acts, by separating the places of management or other methods, in a state where it can be immediately determined whether it is its own property or which affiliated foreign bank it relates to"]
 def «第三十四条の二の三十六_分別管理義務» (w : «第三十四条の二の三十六の分別管理の事実»)
     («外国銀行代理銀行» «顧客» : Ref «民法».«人») («交付» : Ref «顧客からの財産の交付»)
     («外国銀行代理業務» : Ref «業務») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

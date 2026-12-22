@@ -18,7 +18,7 @@ import Law.L336AC0000000159.Art18_3
   （講じた措置、届出の日、第四十八条の権限の事実を含む。）を拡張する。参照符号化の記録 `«事実»`（業者の記録、
   基準日の状況・前の基準日の状況の記録を値として持つ。）は廃した。基準日は規定の引数、基準日の営業保証金の額は
   第十八条の三と同じく基準日の状況（`«基準日における状況» : «第十七条».«第十七条の事実»`）を別の引数とする。
-* 前の基準日は基準日から定まる（`«前の基準日»`: 三月三十一日の前は前年九月三十日、九月三十日の前は同年三月
+* 前の基準日は基準日から定まる（`«新たな前受金保全措置»` の中で: 三月三十一日の前は前年九月三十日、九月三十日の前は同年三月
   三十一日）。前の基準日に係る届出と措置は、同じ業者のその基準日についての第十八条の三の事実で問う（参照符号化の
   「前の基準日における状況」の入力は要しない。）。
 * 一の前受金保全措置（`«第十八条の四の前受金保全措置»`）は第十八条の三の実体を持つ: 前受業務保証金の供託
@@ -39,50 +39,49 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 namespace «第十八条の四»
 
 /-- 第二項: 届出の書面に添附する書類の別。 -/
-@[provision "18_4/2"]
+@[provision "18_4/2", term "供託物受入れの記載のある供託書の写しを、供託委託契約の締結であるときは当該契約書の写し" en "the documents to attach: a copy of the deposit certificate or a copy of the contract"]
 inductive «書類» where
   /-- 供託物受入れの記載のある供託書の写し。 -/
   | «供託物受入れの記載のある供託書の写し»
   /-- 供託委託契約の契約書の写し。 -/
   | «契約書の写し»
   deriving Repr, DecidableEq
+attribute [provision "18_4/2", term "供託物受入れの記載のある供託書の写し" en "a copy of the deposit certificate stating the receipt of the deposited property"] «割賦販売法».«第十八条の四».«書類».«供託物受入れの記載のある供託書の写し»
+attribute [provision "18_4/2", term "当該契約書の写し" en "a copy of that contract"] «割賦販売法».«第十八条の四».«書類».«契約書の写し»
 
 /-- 第二項: 一の前受金保全措置（前受業務保証金の供託又は供託委託契約の締結）。 -/
-@[provision "18_4/2"]
+@[provision "18_4/2", term "当該前受金保全措置" en "the measure to secure advance payments concerned"]
 inductive «第十八条の四の前受金保全措置» where
   /-- 前受業務保証金の供託（その供託）。 -/
   | «前受業務保証金の供託» («供託» : Ref «第十六条».«営業保証金の供託»)
   /-- 供託委託契約の締結（その契約）。 -/
   | «供託委託契約の締結» («契約» : Ref «第十八条の三».«第十八条の三の供託委託契約»)
   deriving Repr, DecidableEq
+attribute [provision "18_4/2", term "前受業務保証金の供託" en "deposit of the advance-payment business security deposit"] «割賦販売法».«第十八条の四».«第十八条の四の前受金保全措置».«前受業務保証金の供託»
+attribute [provision "18_4/2", term "供託委託契約の締結" en "conclusion of a deposit entrustment contract"] «割賦販売法».«第十八条の四».«第十八条の四の前受金保全措置».«供託委託契約の締結»
 
 /-- 第十八条の四の判断に必要な、許可割賦販売業者の基準日ごとの届出（書面、添附した写し）に関する事実。 -/
-@[provision "18_4/1", situation]
+@[provision "18_4", situation]
 structure «第十八条の四の事実» extends «第十八条の三».«第十八条の三の事実» where
   /-- 第一項: 当該基準日に係る基準額についての前受金保全措置につき、書面で届け出たか。 -/
   «第十八条の四_書面で届け出た» : («許可割賦販売業者» : Ref «民法».«人») → («基準日» : Date) → Bool
-  /-- 第二項: 当該基準日に係る届出の書面に、その前受業務保証金の供託の供託物受入れの記載のある供託書の写しを
-  添附したか。 -/
-  «第十八条の四_供託書の写しを添附した» : («許可割賦販売業者» : Ref «民法».«人») → («基準日» : Date) →
-    («供託» : Ref «第十六条».«営業保証金の供託») → Bool
-  /-- 第二項: 当該基準日に係る届出の書面に、その供託委託契約の契約書の写しを添附したか。 -/
-  «第十八条の四_契約書の写しを添附した» : («許可割賦販売業者» : Ref «民法».«人») → («基準日» : Date) →
-    («契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») → Bool
-attribute [provision "18_4/1", term "書面で届け出た" paraphrase "書面で、経済産業大臣に届け出なければならない" en "has made the notification in writing"] «割賦販売法».«第十八条の四».«第十八条の四の事実».«第十八条の四_書面で届け出た»
-attribute [provision "18_4/2", term "供託物受入れの記載のある供託書の写しを添附した" paraphrase "供託物受入れの記載のある供託書の写し" en "has attached a copy of the deposit certificate stating the receipt of the deposited property"] «割賦販売法».«第十八条の四».«第十八条の四の事実».«第十八条の四_供託書の写しを添附した»
-attribute [provision "18_4/2", term "契約書の写しを添附した" paraphrase "当該契約書の写し" en "has attached a copy of the contract"] «割賦販売法».«第十八条の四».«第十八条の四の事実».«第十八条の四_契約書の写しを添附した»
+  /-- 第二項: 当該基準日に係る届出の書面に、その前受金保全措置の書類の写し（供託であるときは供託物受入れの記載の
+  ある供託書の写し、供託委託契約であるときは当該契約書の写し）を添附したか。 -/
+  «第十八条の四_書類を添附した» : («許可割賦販売業者» : Ref «民法».«人») → («基準日» : Date) →
+    («措置» : «第十八条の四の前受金保全措置») → Bool
+attribute [provision "18_4/1", term "書面で" en "in writing (the notification was made in writing)"] «割賦販売法».«第十八条の四».«第十八条の四の事実».«第十八条の四_書面で届け出た»
+attribute [provision "18_4/2", term "同項の書面に添附" en "has attached (the document for the measure) to the written notification under that paragraph"] «割賦販売法».«第十八条の四».«第十八条の四の事実».«第十八条の四_書類を添附した»
 
 /-- 第一項: 前受金保全措置の届出を受ける経済産業大臣の権限。 -/
-@[provision "18_4/1", term "届出を受理する権限" context "前受金保全措置"
-    paraphrase "経済産業大臣に届け出なければならない"
-    en "authority to receive the notification of measures to secure advance payments"]
+@[provision "18_4/1", term "経済産業大臣"
+    en "the Minister of Economy, Trade and Industry (authority to receive the notification of measures to secure advance payments)"]
 def «第十八条の四第一項の届出の受理の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第十八条の四第一項の届出の受理"
 
 /-! ## 第一項 -/
 
 /-- 第一項: 前受金保全措置を講じた許可割賦販売業者（「日」までに、当該基準日に係る基準額について）。 -/
-@[provision "18_4/1"]
+@[provision "18_4/1", term "前受金保全措置を講じた許可割賦販売業者" en "a licensed instalment seller that has taken measures to secure advance payments"]
 def «第一項_前受金保全措置を講じた許可割賦販売業者» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の四の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
@@ -98,7 +97,7 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 /-- 第一項: 前受金保全措置を講じた許可割賦販売業者は、基準日ごとに、当該基準日に係る基準額についての前受金
 保全措置につき、書面で、経済産業大臣に届け出なければならない（期限の定めはない。届出を受ける権限を第四十八条に
 より行使する行政機関に対して負う。）。 -/
-@[provision "18_4/1", term "前受金保全措置の届出" paraphrase "書面で、経済産業大臣に届け出なければならない" en "notification of measures to secure advance payments"]
+@[provision "18_4/1", term "前受金保全措置を講じた許可割賦販売業者は、基準日ごとに、当該基準日に係る基準額についての前受金保全措置につき、書面で、経済産業大臣に届け出なければならない" en "a licensed instalment seller that has taken measures to secure advance payments shall notify the Minister of Economy, Trade and Industry in writing, for each reference date, of the measures for the reference amount of that date"]
 def «第一項の義務» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -110,7 +109,7 @@ def «第一項の義務» («日» : Date) («基準日» : Date) («基準日�
   else none
 
 /-- 第一項の義務が生じたときは、書面で届け出た。 -/
-@[provision "18_4/1"]
+@[provision "18_4/1", term "書面で、経済産業大臣に届け出" en "notified the Minister of Economy, Trade and Industry in writing"]
 def «第一項の義務を履行した» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   ∀ d ∈ («第一項の義務» «日» «基準日» «基準日における状況» w «許可割賦販売業者»).toList,
@@ -123,13 +122,8 @@ instance («日» «基準日» : Date) (s : «第十七条».«第十七条の�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 前の基準日（三月三十一日の前は前年の九月三十日、九月三十日の前は同年の三月三十一日）。 -/
-@[provision "18_4/2"]
-def «前の基準日» («基準日» : Date) : Date :=
-  if «基準日».month = 3 then ⟨«基準日».year - 1, 9, 30⟩ else ⟨«基準日».year, 3, 31⟩
-
 /-- 第二項: 当該基準日に係る基準額について講じた前受金保全措置である。 -/
-@[provision "18_4/2"]
+@[provision "18_4/1", term "当該基準日に係る基準額についての前受金保全措置" en "measures to secure advance payments for the reference amount of that reference date"]
 def «当該基準日に係る措置» (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») («基準日» : Date)
     (m : «第十八条の四の前受金保全措置») : Prop :=
   match m with
@@ -141,12 +135,14 @@ instance (w : «第十八条の四の事実») (p : Ref «民法».«人») (d :
   unfold «当該基準日に係る措置»; split <;> infer_instance
 
 /-- 第二項: 措置 m が新たな前受金保全措置である（前の基準日に係る届出をしたときは、その基準日に係る措置に
-含まれない。）。 -/
+含まれない。）。前の基準日は、三月三十一日の前は前年の九月三十日、九月三十日の前は同年の三月三十一日。 -/
 @[provision "18_4/2", term "新たな前受金保全措置" en "new measure to secure advance payments"]
 def «新たな前受金保全措置» (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») («基準日» : Date)
     (m : «第十八条の四の前受金保全措置») : Prop :=
-  ∀ _f ∈ (w.«第十八条の三_届出の日» «許可割賦販売業者» («前の基準日» «基準日»)).toList,
-    ¬ «当該基準日に係る措置» w «許可割賦販売業者» («前の基準日» «基準日») m
+  let «前の基準日» : Date :=
+    if «基準日».month = 3 then ⟨«基準日».year - 1, 9, 30⟩ else ⟨«基準日».year, 3, 31⟩
+  ∀ _f ∈ (w.«第十八条の三_届出の日» «許可割賦販売業者» «前の基準日»).toList,
+    ¬ «当該基準日に係る措置» w «許可割賦販売業者» «前の基準日» m
 
 instance (w : «第十八条の四の事実») (p : Ref «民法».«人») (d : Date) (m : «第十八条の四の前受金保全措置») :
     Decidable («新たな前受金保全措置» w p d m) := by
@@ -154,32 +150,17 @@ instance (w : «第十八条の四の事実») (p : Ref «民法».«人») (d :
 
 /-- 第二項: 当該前受金保全措置が、前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、
 供託委託契約の締結であるときは当該契約書の写しを添附する。 -/
-@[provision "18_4/2"]
+@[provision "18_4/2", term "前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、供託委託契約の締結であるときは当該契約書の写し" en "a copy of the deposit certificate where the measure is a deposit, a copy of the contract where it is a deposit entrustment contract"]
 def «添附すべき書類» (m : «第十八条の四の前受金保全措置») : «書類» :=
   match m with
   | .«前受業務保証金の供託» _ => .«供託物受入れの記載のある供託書の写し»
   | .«供託委託契約の締結» _ => .«契約書の写し»
 
-/-- 第二項: 当該基準日に係る届出の書面に、措置 m についてその書類を添附した。 -/
-@[provision "18_4/2"]
-def «書類を添附した» (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») («基準日» : Date)
-    (m : «第十八条の四の前受金保全措置») (s : «書類») : Prop :=
-  match m, s with
-  | .«前受業務保証金の供託» k, .«供託物受入れの記載のある供託書の写し» =>
-      w.«第十八条の四_供託書の写しを添附した» «許可割賦販売業者» «基準日» k = true
-  | .«供託委託契約の締結» c, .«契約書の写し» =>
-      w.«第十八条の四_契約書の写しを添附した» «許可割賦販売業者» «基準日» c = true
-  | _, _ => False
-
-instance (w : «第十八条の四の事実») (p : Ref «民法».«人») (d : Date) (m : «第十八条の四の前受金保全措置»)
-    (s : «書類») : Decidable («書類を添附した» w p d m s) := by
-  unfold «書類を添附した»; split <;> infer_instance
-
 /-- 第二項: 許可割賦販売業者が新たな前受金保全措置を講じて前項の規定による届出をする場合においては、当該
 前受金保全措置が、前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、供託委託契約の
 締結であるときは当該契約書の写しをそれぞれ同項の書面に添附しなければならない（新たな措置 m ごと。届出と
 ともに、届出を受ける行政機関に対して）。 -/
-@[provision "18_4/2", term "前受金保全措置の届出の添附書類" paraphrase "同項の書面に添附しなければならない" en "documents attached to the notification of measures to secure advance payments"]
+@[provision "18_4/2", term "許可割賦販売業者が新たな前受金保全措置を講じて前項の規定による届出をする場合においては、当該前受金保全措置が、前受業務保証金の供託であるときは供託物受入れの記載のある供託書の写しを、供託委託契約の締結であるときは当該契約書の写しをそれぞれ同項の書面に添附しなければならない" en "where a licensed instalment seller takes a new measure to secure advance payments and makes the notification under the preceding paragraph, it shall attach to the written notification a copy of the deposit certificate or a copy of the contract, according to the measure"]
 def «第二項の義務» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») (m : «第十八条の四の前受金保全措置») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -191,21 +172,22 @@ def «第二項の義務» («日» : Date) («基準日» : Date) («基準日�
       else none
   | none => none
 
-/-- 第二項の義務が生じたときは、届出の書面に措置 m の書類の写しを添附した。 -/
-@[provision "18_4/2"]
+/-- 第二項の義務が生じたときは、届出の書面に措置 m の書類の写し（措置が供託であるときは供託書の写し、供託委託契約であるときは契約書の写し）を添附した。 -/
+@[provision "18_4/2", term "同項の書面に添附" en "attached to the written notification under that paragraph"]
 def «第二項の義務を履行した» («日» : Date) («基準日» : Date) («基準日における状況» : «第十七条».«第十七条の事実»)
     (w : «第十八条の四の事実») («許可割賦販売業者» : Ref «民法».«人») (m : «第十八条の四の前受金保全措置») :
     Prop :=
   ∀ _d ∈ («第二項の義務» «日» «基準日» «基準日における状況» w «許可割賦販売業者» m).toList,
-    «書類を添附した» w «許可割賦販売業者» «基準日» m («添附すべき書類» m)
+    w.«第十八条の四_書類を添附した» «許可割賦販売業者» «基準日» m = true
 
 instance («日» «基準日» : Date) (s : «第十七条».«第十七条の事実») (w : «第十八条の四の事実»)
     (p : Ref «民法».«人») (m : «第十八条の四の前受金保全措置») :
     Decidable («第二項の義務を履行した» «日» «基準日» s w p m) := by
-  unfold «第二項の義務を履行した»; infer_instance
+  unfold «第二項の義務を履行した»
+  infer_instance
 
 /-- 第二項: 当該基準日に係る新たな前受金保全措置の全て（供託と供託委託契約）について、書類を添附した。 -/
-@[provision "18_4/2"]
+@[provision "18_4/2", term "それぞれ同項の書面に添附" en "attached each to the written notification under that paragraph (for every new measure)"]
 def «第二項の義務を全て履行した» («日» : Date) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») (w : «第十八条の四の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=

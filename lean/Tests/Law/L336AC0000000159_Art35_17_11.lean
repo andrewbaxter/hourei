@@ -193,15 +193,11 @@ example : «第三項の義務» («不正登録取消» true) «事業者» «�
 example : «第三項の義務を満たす» («不正登録取消» true) «事業者» «取消しA» := by decide
 example : ¬ «第三項の義務を満たす» («不正登録取消» false) «事業者» «取消しA» := by decide
 example : ¬ «第三項の義務を満たす» «第二項による取消» «事業者» «取消しA» := by decide
-example : «遅滞なく理由を示して通知した» .withoutDelay («不正登録取消» true) «取消しA» := by decide
-example : ¬ «遅滞なく理由を示して通知した» .withoutDelay «平常» «取消しA» := by decide
 
 /-- 関係による符号化で言えること: 通知は取消しを受けた者に対して負う。事業者の取消しについて、別の人（未登録者）に
 対する通知の義務は生じない。 -/
 example : «第三項の義務» («不正登録取消» true) «未登録者» «取消しA» = none := by decide
 
-#vector «遅滞なく理由を示して通知した» .withoutDelay («不正登録取消» true) «取消しA»
-#vector «遅滞なく理由を示して通知した» .withoutDelay «平常» «取消しA»
 #vector «前二項の規定により登録を取り消した» («不正登録取消» true) «事業者» «取消しA»
 #vector «前二項の規定により登録を取り消した» «平常» «事業者» «取消しA»
 #vector «前二項の規定により登録を取り消した» («不正登録取消» true) «未登録者» «取消しA»

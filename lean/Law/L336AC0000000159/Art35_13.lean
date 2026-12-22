@@ -15,16 +15,14 @@ import Law.L336AC0000000159.Art48
 * 指定受託機関は人（`Ref «民法».«人»`）であり、規定はその人を `«指定受託機関»` として受け取る。指定受託機関で
   あることは第三十五条の五の `«指定受託機関»`（第十八条の三の指定）、第三十五条の五第二号〜第四号の該当性は同条の
   各号の定義による（申請者について問うのと同じ問い）。参照符号化の `«受託機関の事実»` の記録は廃した。
-* 経済産業大臣がする一の命令は実体（`«第三十五条の十三の命令»`。参照符号化では同名の記録）であり、命令の日、
+* 経済産業大臣がする一の命令は実体（`«第三十五条の十三の命令»`。参照符号化では同名の記録）であり、
   命ずる措置が「財産の状況又はその事業の運営を改善するため必要な措置」であるか（判断を要する事項、
-  `status "open"`）、命令に違反したかはその命令の事実である。指定受託機関が受けた命令（すべて）はその者の事実
+  `status "open"`）はその命令の事実である（命令の違反は第三十五条の十四第二項第三号の事実）。指定受託機関が受けた命令（すべて）はその者の事実
   `«第三十五条の十三_受けた命令»` とする（第三十五条の十七と同じ形）。
 * 本条は経済産業大臣の権限（「できる」）である。命令の権限は定数（`«第三十五条の十三の命令の権限»`、
-  `named% "割賦販売法第三十五条の十三の命令"`）とし、命令をする行政機関は第四十八条の `«第四十八条_行使者»` で定める。
-* 本条による命令とその違反は、第三十五条の十四第二項第三号（前条の規定による命令に違反したとき）が用いる
-  （`«第三十五条の十三の命令に違反した»`）。
-* 参照符号化の `lint: allow duplicate-field`（第十九条の命令の違反との区別）は、事実の名を本条に固有のもの
-  （`«第三十五条の十三_命令に違反した»`）にしたので外した。
+  `named% "割賦販売法第三十五条の十三の命令"`）とし、その権限を行う行政機関は第四十八条の `«第四十八条_行使者»` による。
+* 本条による命令は、第三十五条の十四第二項第三号（前条の規定による命令に違反したとき）が用い、その違反は同号の
+  事実（`«第三十五条の十四_前条の規定による命令に違反した»`）とする。
 -/
 
 open Horei
@@ -36,7 +34,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 第三十五条の十三 -/
 
 /-- 第三十五条の十三: 経済産業大臣が指定受託機関に対してする一の命令。 -/
-@[provision "35_13/1", entity]
+@[provision "35_13/1", term "命ずる" actor "経済産業大臣" en "order (one order)", entity]
 structure «第三十五条の十三の命令» where
   deriving Repr, DecidableEq
 
@@ -46,35 +44,24 @@ structure «第三十五条の十三の命令» where
 structure «第三十五条の十三の事実» extends «第三十五条の五の事実» where
   /-- その者が経済産業大臣から受けた本条の命令（すべて。受けていなければ空）。 -/
   «第三十五条の十三_受けた命令» : Ref «民法».«人» → List (Ref «第三十五条の十三の命令»)
-  /-- 命令の日。 -/
-  «第三十五条の十三_改善命令の日» : Ref «第三十五条の十三の命令» → Date
   /-- 命ずる措置が財産の状況又はその事業の運営を改善するため必要な措置であるか（判断を要する事項）。 -/
   «財産の状況又は事業の運営を改善するため必要な措置である» : Ref «第三十五条の十三の命令» → Bool
-  /-- 当該指定受託機関がその命令に違反したか。 -/
-  «第三十五条の十三_命令に違反した» : Ref «第三十五条の十三の命令» → Bool
-attribute [provision "35_13/1", term "命令の日" paraphrase "命ずる" actor "経済産業大臣" en "date of the order"] «割賦販売法».«第三十五条の十三の事実».«第三十五条の十三_改善命令の日»
-attribute [provision "35_13/1", term "命令に違反した" paraphrase "命ずることができる" en "the order has been violated"] «割賦販売法».«第三十五条の十三の事実».«第三十五条の十三_命令に違反した»
+attribute [provision "35_13/1", term "財産の状況又はその事業の運営を改善するため必要な措置"
+    en "measures necessary to improve the financial condition or the operation of the business (designated trust institution)"
+    status "open"] «割賦販売法».«第三十五条の十三の事実».«財産の状況又は事業の運営を改善するため必要な措置である»
+attribute [provision "35_13/1", term "当該指定受託機関に対し" en "against the designated trust institution (the orders it has received)"] «割賦販売法».«第三十五条の十三の事実».«第三十五条の十三_受けた命令»
 
 /-- 第三十五条の十三: 財産の状況又はその事業の運営を改善するため必要な措置をとるべきことを命ずる経済産業大臣の
 権限。 -/
-@[provision "35_13/1", term "改善命令の権限" context "指定受託機関"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a designated trust institution to take improvement measures"]
+@[provision "35_13/1", term "財産の状況又はその事業の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    actor "経済産業大臣"
+    en "may order it to take measures necessary to improve its financial condition or the operation of its business"]
 def «第三十五条の十三の命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の十三の命令"
-
-/-- 第三十五条の十三: 財産の状況又はその事業の運営を改善するため必要な措置（判断を要する事項）。 -/
-@[provision "35_13/1", term "財産の状況又はその事業の運営を改善するため必要な措置" context "指定受託機関"
-    en "measures necessary to improve the financial condition or operation of business (designated trust institution)"
-    status "open"]
-def «改善するため必要な措置» (w : «第三十五条の十三の事実») («命令» : Ref «第三十五条の十三の命令») : Prop :=
-  w.«財産の状況又は事業の運営を改善するため必要な措置である» «命令» = true
-
-instance (w : «第三十五条の十三の事実») (o : Ref «第三十五条の十三の命令») : Decidable («改善するため必要な措置» w o) := by
-  unfold «改善するため必要な措置»; infer_instance
 
 /-- 第三十五条の十三: 指定受託機関が第三十五条の五第二号から第四号までの規定に該当することと
 なつた。 -/
-@[provision "35_13/1"]
+@[provision "35_13/1", term "指定受託機関が第三十五条の五第二号から第四号までの規定に該当することとなつたと認めるときは"
+    en "when it finds that a designated trust institution has come to fall under Article 35-5(ii) to (iv)"]
 def «第三十五条の五第二号から第四号までに該当する指定受託機関» (w : «第三十五条の五の事実»)
     («指定受託機関» : Ref «民法».«人») : Prop :=
   «割賦販売法».«指定受託機関» w.«to第十八条の三の事実» «指定受託機関» ∧
@@ -88,31 +75,15 @@ instance (w : «第三十五条の五の事実») (p : Ref «民法».«人») :
 /-- 第三十五条の十三: 経済産業大臣は、指定受託機関が第三十五条の五第二号から第四号までの規定に
 該当することとなつたと認めるときは、当該指定受託機関に対し、財産の状況又はその事業の運営を改善
 するため必要な措置をとるべきことを命ずることができる（その命令について。命令をするかは裁量）。 -/
-@[provision "35_13/1", term "改善命令" context "指定受託機関" paraphrase "財産の状況又はその事業の運営を改善するため必要な措置をとるべきことを命ずる" en "business improvement order (designated trust institution)"]
+@[provision "35_13/1", term "経済産業大臣は、指定受託機関が第三十五条の五第二号から第四号までの規定に該当することとなつたと認めるときは、当該指定受託機関に対し、財産の状況又はその事業の運営を改善するため必要な措置をとるべきことを命ずることができる"
+    en "where the Minister of Economy, Trade and Industry finds that a designated trust institution has come to fall under Article 35-5(ii) to (iv), the Minister may order it to take measures necessary to improve its financial condition or the operation of its business"]
 def «第三十五条の十三の命令をすることができる» (w : «第三十五条の十三の事実») («指定受託機関» : Ref «民法».«人»)
     («命令» : Ref «第三十五条の十三の命令») : Prop :=
   «第三十五条の五第二号から第四号までに該当する指定受託機関» w.«to第三十五条の五の事実» «指定受託機関» ∧
-  «改善するため必要な措置» w «命令»
+  w.«財産の状況又は事業の運営を改善するため必要な措置である» «命令» = true
 
 instance (w : «第三十五条の十三の事実») (p : Ref «民法».«人») (o : Ref «第三十五条の十三の命令») :
     Decidable («第三十五条の十三の命令をすることができる» w p o) := by
   unfold «第三十五条の十三の命令をすることができる»; infer_instance
-
-/-- 第三十五条の十三: 命令をする行政機関（第四十八条により、この権限を当該指定受託機関について行う行政機関。
-経済産業大臣、又は政令で行わせることとされた地方支分部局の長）。 -/
-@[provision "35_13/1"]
-def «第三十五条の十三_命令をする行政機関» (w : «第三十五条の十三の事実») («指定受託機関» : Ref «民法».«人») :
-    Ref «国家行政組織法».«行政機関» :=
-  «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の十三の命令の権限» «指定受託機関»
-
-/-- 第三十五条の十三（第三十五条の十四第二項第三号が用いる。）: 前条（本条）の規定による命令に
-違反した（その者が受けた命令のいずれかに違反した。）。 -/
-@[provision "35_13/1"]
-def «第三十五条の十三の命令に違反した» (w : «第三十五条の十三の事実») («指定受託機関» : Ref «民法».«人») : Prop :=
-  ∃ o ∈ w.«第三十五条の十三_受けた命令» «指定受託機関», w.«第三十五条の十三_命令に違反した» o = true
-
-instance (w : «第三十五条の十三の事実») (p : Ref «民法».«人») :
-    Decidable («第三十五条の十三の命令に違反した» w p) := by
-  unfold «第三十五条の十三の命令に違反した»; infer_instance
 
 end «割賦販売法»

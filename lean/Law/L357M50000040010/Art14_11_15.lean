@@ -50,9 +50,10 @@ structure «第十四条の十一の十五の期限日の公表の事実» exten
   /-- 第一項: 銀行の公表が当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法によるものであるか
   （判断）。 -/
   «第十四条の十一の十五_営業所の公衆の見やすい場所への掲示その他の適切な方法による» : Ref «民法».«人» → Bool
-attribute [provision "14_11_15/1", term "銀行が定めた一定の日" paraphrase "銀行が一定の日を定め" en "date set by the bank"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_銀行が定めた日»
-attribute [provision "14_11_15/1/1", term "当該日を公表している" paraphrase "当該日" en "has published the date"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_当該日を公表している»
-attribute [provision "14_11_15/1/2", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次項に規定する日を期限日" en "has published that the date provided in the following paragraph is the expiry date"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_次項に規定する日を期限日とする旨を公表している»
+attribute [provision "14_11_15/1", term "銀行が一定の日を定め" en "the bank sets a certain date"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_銀行が定めた日»
+attribute [provision "14_11_15/1/1", term "当該日" en "the said date (published)"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_当該日を公表している»
+attribute [provision "14_11_15/1/2", term "次項に規定する日を期限日（法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第十四条の十一の十六の二において同じ。）とする旨" en "the fact that the date provided in the following paragraph is the expiry date (published)"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_次項に規定する日を期限日とする旨を公表している»
+attribute [provision "14_11_15/1", term "営業所の公衆の見やすい場所への掲示その他の適切な方法" en "posting in a place easily visible to the public at the business office or other appropriate means"] «銀行法施行規則».«第十四条の十一の十五の期限日の公表の事実».«第十四条の十一の十五_営業所の公衆の見やすい場所への掲示その他の適切な方法による»
 
 /-! ## 第一項 -/
 
@@ -70,7 +71,7 @@ instance (w : «第十四条の十一の十五の期限日の公表の事実») 
   unfold «第十四条の十一の十五_適切な方法による公表»; infer_instance
 
 /-- 第一項第一号: 当該銀行が当該日（銀行が定めた日）を公表している。 -/
-@[provision "14_11_15/1/1"]
+@[provision "14_11_15/1/1", term "当該日" en "the said date (published)"]
 def «第十四条の十一の十五第一項第一号の事項を公表している» (w : «第十四条の十一の十五の期限日の公表の事実»)
     («当該銀行» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の十五_銀行が定めた日» «当該銀行» ≠ [] ∧
@@ -82,7 +83,7 @@ instance (w : «第十四条の十一の十五の期限日の公表の事実») 
 
 /-- 第一項第二号: 当該銀行が、次項に規定する日を期限日（法第十三条の四において準用する金融商品取引法第三十四条の
 四第六項において準用する同法第三十四条の三第二項第二号に規定する期限日）とする旨を公表している。 -/
-@[provision "14_11_15/1/2"]
+@[provision "14_11_15/1/2", term "次項に規定する日を期限日（法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第十四条の十一の十六の二において同じ。）とする旨" en "the fact that the date provided in the following paragraph is the expiry date (published)"]
 def «第十四条の十一の十五第一項第二号の事項を公表している» (w : «第十四条の十一の十五の期限日の公表の事実»)
     («当該銀行» : Ref «民法».«人») : Prop :=
   w.«第十四条の十一の十五_次項に規定する日を期限日とする旨を公表している» «当該銀行» = true
@@ -96,7 +97,7 @@ instance (w : «第十四条の十一の十五の期限日の公表の事実») 
 する日を期限日とする旨）を当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合
 とする。契約の顧客（申出者）が個人であり、第三十四条の四第六項による準用がある場合に限る。銀行は契約の当事者で
 ある。 -/
-@[provision "14_11_15/1", term "個人の申出者の期限日を一年を経過する日前とすることができる場合" paraphrase "同法第三十四条の三第二項に規定する内閣府令で定める場合" en "case where the expiry date for an individual applicant may precede one year"]
+@[provision "14_11_15/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項に規定する内閣府令で定める場合は、銀行が一定の日を定め、次に掲げる事項を当該銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする" en "the case specified by Cabinet Office Ordinance under Article 34-3(2) of the FIEA as applied mutatis mutandis is where a bank sets a certain date and publishes the following matters by posting at its business offices or other appropriate means"]
 def «第十四条の十一の十五第一項の場合» (w : «第十四条の十一の十五の期限日の公表の事実»)
     («契約» : Ref «第十三条の四の契約») : Prop :=
   «第十三条の四_第三十四条の四第六項_個人の申出者に準用される» w.«to第十三条の四_第三十四条の三の申出の事実» «契約» ∧
@@ -112,7 +113,7 @@ instance (w : «第十四条の十一の十五の期限日の公表の事実») 
 /-! ## 第二項 -/
 
 /-- 第二項: 日の一覧のうち最も遅い日（一覧が空なら none）。 -/
-@[provision "14_11_15/2"]
+@[provision "14_11_15/2", term "最も遅い日" en "the latest date"]
 def «第十四条の十一の十五_最も遅い日» (ds : List Date) : Option Date :=
   ds.foldl (fun acc d => match acc with
     | none => some d
@@ -120,7 +121,7 @@ def «第十四条の十一の十五_最も遅い日» (ds : List Date) : Option
 
 /-- 第二項: 当該銀行が前項の規定により定めた日であつて、承諾日 a から起算して一年以内の日（承諾日以後、承諾日
 から起算して一年を経過する日まで）。 -/
-@[provision "14_11_15/2"]
+@[provision "14_11_15/2", term "銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日" en "dates set by the bank under the preceding paragraph that fall within one year from the date of consent"]
 def «第十四条の十一の十五_承諾日から起算して一年以内の定めた日» (w : «第十四条の十一の十五の期限日の公表の事実»)
     («当該銀行» : Ref «民法».«人») (a : Date) : List Date :=
   (w.«第十四条の十一の十五_銀行が定めた日» «当該銀行»).filter
@@ -130,7 +131,7 @@ def «第十四条の十一の十五_承諾日から起算して一年以内の�
 第二項に規定する内閣府令で定める日は、銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち
 最も遅い日とする。申出は契約の顧客がその銀行にしたものであること。前項の場合に当たらないとき、申出が契約の顧客の
 その銀行に対するものでないとき、承諾をしていないとき、又は一年以内に定めた日がないときは none。 -/
-@[provision "14_11_15/2", term "一年以内の日のうち最も遅い日" context "個人" en "date specified by Cabinet Office Ordinance as the expiry date (individual applicant)", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
+@[provision "14_11_15/2", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第二項に規定する内閣府令で定める日は、銀行が前項の規定により定めた日であつて承諾日から起算して一年以内の日のうち最も遅い日とする" en "the date specified by Cabinet Office Ordinance under Article 34-3(2) of the FIEA as applied mutatis mutandis is the latest of the dates set by the bank under the preceding paragraph that fall within one year from the date of consent", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第十四条の十一の十五第二項の日» (w : «第十四条の十一の十五の期限日の公表の事実»)
     («契約» : Ref «第十三条の四の契約») («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Option Date :=
   if «第十四条の十一の十五第一項の場合» w «契約» ∧

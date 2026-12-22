@@ -40,10 +40,11 @@ structure «第三十四条の五十二の事実» extends «銀行法».«第�
   取引又は行為。すべてを挙げる。係るものがなければ空）。 -/
   «第三十四条の五十二_行為が係る取引又は行為» :
     Ref «銀行法».«第五十二条の四十五の行為» → List (Ref «銀行法».«第十三条の二の取引又は行為»)
-attribute [provision "34_52/1", term "承認を受けた取引又は行為に係るものである" paraphrase "所属銀行が法第十三条の二ただし書の規定による承認を受けた取引又は行為に係るもの" en "relates to a transaction or act for which the principal bank has obtained approval under the proviso to Article 13-2 of the Act"] «銀行法施行規則».«第三十四条の五十二の事実».«第三十四条の五十二_行為が係る取引又は行為»
+attribute [provision "34_52/1", term "取引又は行為に係るもの" en "relates to a transaction or act"] «銀行法施行規則».«第三十四条の五十二の事実».«第三十四条の五十二_行為が係る取引又は行為»
 
 /-- 第一項: 所属銀行（「当該銀行」）が当該取引又は行為について法第十三条の二ただし書の規定による承認を受けた。 -/
-@[provision "34_52/1"]
+@[provision "34_52/1", term "所属銀行が法第十三条の二ただし書の規定による承認を受けた"
+    en "the principal bank has obtained approval under the proviso to Article 13-2 of the Act"]
 def «第三十四条の五十二_法第十三条の二ただし書の承認を受けた» (w : «銀行法».«第十三条の二の取引又は行為の事実»)
     («所属銀行» : Ref «民法».«人») (t : Ref «銀行法».«第十三条の二の取引又は行為») : Prop :=
   «第十三条の二ただし書_やむを得ない理由による承認» w t ∨
@@ -58,8 +59,8 @@ instance (w : «銀行法».«第十三条の二の取引又は行為の事実»
 ものとして内閣府令で定めるものは、所属銀行が法第十三条の二ただし書の規定による承認を受けた取引又は行為に係る
 ものとする。行為 x が代理又は媒介する契約の当事者である銀行が行為をした銀行代理業者の所属銀行であり、x が係る
 取引又は行為のうちに、その所属銀行がするものであつて承認を受けたものがある。 -/
-@[provision "34_52/1", term "所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないもの" context "第三十四条の五十二"
-    en "cases posing no risk to the principal bank's sound and appropriate operation (Article 34-52)", defines «銀行法».«第五十二条の四十五第四号の除外»]
+@[provision "34_52/1", term "法第五十二条の四十五第四号に規定する所属銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれがないものとして内閣府令で定めるものは、所属銀行が法第十三条の二ただし書の規定による承認を受けた取引又は行為に係るものとする"
+    en "acts specified under Article 52-45(iv) of the Act as posing no risk to the sound and appropriate operation of the principal bank are those relating to a transaction or act for which the principal bank has obtained approval under the proviso to Article 13-2 of the Act", defines «銀行法».«第五十二条の四十五第四号の除外»]
 def «第三十四条の五十二_内閣府令で定めるもの» (w : «第三十四条の五十二の事実»)
     (x : Ref «銀行法».«第五十二条の四十五の行為») : Prop :=
   «行為が係る所属銀行がある» w.«to第五十二条の四十五の事実» x ∧

@@ -28,8 +28,8 @@ import Law.L356AC0000000059.Art52_23_2
   一年（初日不算入）の末日までとする（`Deadline.within`）。持株特定子会社でなくなつた日は第五十二条の二十三の二の
   銀行持株会社と会社の間の事実（`«持株特定子会社でなくなつた日»`）による。義務は銀行持株会社が負い、特定の者に対して
   負うものではない。引き続き持株特定子会社とすることの認可は銀行持株会社と会社の間の事実とする。
-* 第二項の義務をすべての会社について満たすかは、この状況の人（`«この状況の人»`）のうち当該会社に当たるものについて
-  判断する（参照符号化は会社の記録の一覧を持たせていた。）。
+* 第二項の義務は持株特定子会社としている会社ごとに生じ、会社ごとに満たすかを判断する（すべての会社についての集計は
+  本文に文言がないので置かない。）。
 -/
 
 open Horei
@@ -41,23 +41,27 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣が認定銀行持株会社に対してする処分の内容。 -/
-@[provision "52_34_2/1"]
+@[provision "52_34_2/1", term "措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる"
+    en "may, indicating a time limit for taking measures, order it to take the measures necessary to conform to the standards, or revoke the certification"]
 inductive «第五十二条の三十四の二第一項の処分の内容» where
   /-- 措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令（示した期限）。 -/
   | «基準に適合させるために必要な措置をとるべき旨の命令» («第五十二条の三十四の二_措置を講ずべき期限» : Date)
   /-- 第五十二条の二十三の二第七項の認定の取消し。 -/
   | «認定の取消し»
   deriving Repr, DecidableEq
+attribute [provision "52_34_2/1", term "措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし" en "ordering, indicating a time limit for taking measures, that measures necessary to conform to the standards be taken"] «銀行法».«第五十二条の三十四の二第一項の処分の内容».«基準に適合させるために必要な措置をとるべき旨の命令»
+attribute [provision "52_34_2/1", term "同項の認定を取り消す" en "revoking the certification under that paragraph"] «銀行法».«第五十二条の三十四の二第一項の処分の内容».«認定の取消し»
 
 /-- 第一項: 内閣総理大臣の一の処分（措置命令又は認定の取消し）。 -/
-@[provision "52_34_2/1", entity]
+@[provision "52_34_2/1", term "当該認定銀行持株会社に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる"
+    en "a disposition against the certified bank holding company: an order to take measures or revocation of the certification", entity]
 structure «第五十二条の三十四の二第一項の処分» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の三十四の二の判断に必要な事実（処分の時点のもの）。第五十二条の二十三の二の状況（認定、持株特定
 子会社、会社の営む業務、持株特定子会社でなくなつた日 …）を拡張し、処分についての事実と、引き続き持株特定子会社と
 することの認可を加える。 -/
-@[provision "52_34_2/1", situation]
+@[provision "52_34_2", situation]
 structure «第五十二条の三十四の二の事実» extends «第五十二条の二十三の二の事実» where
   /-- その処分の相手方。 -/
   «第五十二条の三十四の二_処分の相手方» : Ref «第五十二条の三十四の二第一項の処分» → Ref «民法».«人»
@@ -73,36 +77,35 @@ structure «第五十二条の三十四の二の事実» extends «第五十二�
   /-- 第二項: その会社を引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けたか。 -/
   «第五十二条の三十四の二第二項の引き続き持株特定子会社とすることの認可を受けた» :
     («銀行持株会社» : Ref «民法».«人») → («会社» : Ref «民法».«人») → Bool
-attribute [provision "52_34_2/1", term "処分の相手方" paraphrase "当該認定銀行持株会社に対し" en "addressee of the disposition"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の相手方»
-attribute [provision "52_34_2/1", term "処分の日" paraphrase "命令をし、又は同項の認定を取り消す" en "date of the disposition"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の日»
-attribute [provision "52_34_2/1", term "処分の内容" paraphrase "命令をし、又は同項の認定を取り消す" en "content of the disposition"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の内容»
+attribute [provision "52_34_2/1", term "当該認定銀行持株会社に対し" en "against the certified bank holding company (addressee of the disposition)"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の相手方»
+attribute [provision "52_34_2/1", term "当該認定銀行持株会社に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる" en "date of the disposition"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の日»
+attribute [provision "52_34_2/1", term "措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる" en "content of the disposition"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_処分の内容»
+attribute [provision "52_34_2/1", term "当該基準に適合させるために必要な措置" en "measures necessary to conform to the standards (whether the ordered measures are)"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二_命ずる措置が基準に適合させるために必要である»
 attribute [provision "52_34_2/2", term "引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けた" en "has obtained authorization from the Prime Minister to keep the company as a holding-company special subsidiary"] «銀行法».«第五十二条の三十四の二の事実».«第五十二条の三十四の二第二項の引き続き持株特定子会社とすることの認可を受けた»
 
 /-! ## 内閣総理大臣の権限 -/
 
 /-- 第一項: 当該基準に適合させるために必要な措置をとるべき旨の命令をする権限。 -/
-@[provision "52_34_2/1", term "措置をとるべき旨の命令をする権限" context "認定銀行持株会社"
-    paraphrase "当該基準に適合させるために必要な措置をとるべき旨の命令をし"
-    en "authority to order a certified bank holding company to take measures to conform to the standards"]
+@[provision "52_34_2/1", term "当該基準に適合させるために必要な措置をとるべき旨の命令をし"
+    en "order a certified bank holding company to take measures to conform to the standards"]
 def «第五十二条の三十四の二第一項の命令の権限» : Ref «権限» := named% "銀行法第五十二条の三十四の二第一項の命令"
 
 /-- 第一項: 第五十二条の二十三の二第七項の認定を取り消す権限。 -/
-@[provision "52_34_2/1", term "認定を取り消す権限" context "認定銀行持株会社"
-    paraphrase "同項の認定を取り消すことができる" en "authority to revoke the certification of a certified bank holding company"]
+@[provision "52_34_2/1", term "同項の認定を取り消すことができる" en "may revoke the certification under that paragraph"]
 def «第五十二条の三十四の二第一項の認定の取消しの権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十四の二第一項の認定の取消し"
 
 /-- 第二項: 引き続き持株特定子会社とすることについて認可をする権限。 -/
-@[provision "52_34_2/2", term "引き続き持株特定子会社とすることの認可をする権限" context "認定を取り消された銀行持株会社"
-    paraphrase "引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けた"
-    en "authority to authorize keeping a company as a holding-company special subsidiary after revocation of certification"]
+@[provision "52_34_2/2", term "引き続き持株特定子会社とすることについて内閣総理大臣の認可"
+    en "authorization by the Prime Minister for keeping a company as a holding-company special subsidiary after revocation of certification"]
 def «第五十二条の三十四の二第二項の認可の権限» : Ref «権限» := named% "銀行法第五十二条の三十四の二第二項の認可"
 
 /-! ## 第一項 -/
 
 /-- 第一項: 認定銀行持株会社が第五十二条の二十三の二第七項に規定する基準に適合しなくなつたと認めるとき（処分の時点で
 認定銀行持株会社であり、基準に適合しない。）。 -/
-@[provision "52_34_2/1"]
+@[provision "52_34_2/1", term "認定銀行持株会社が第五十二条の二十三の二第七項に規定する基準に適合しなくなつたと認めるとき"
+    en "when the Prime Minister finds that the certified bank holding company no longer conforms to the standards under Article 52-23-2(7)"]
 def «第五十二条の三十四の二_基準に適合しなくなつた» (w : «第五十二条の三十四の二の事実»)
     («認定銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行法».«認定銀行持株会社» w.«to第五十二条の二十三の二の事実» «認定銀行持株会社» ∧
@@ -122,37 +125,29 @@ instance (w : «第五十二条の三十四の二の事実») (k : Ref «第五�
     Decidable («第五十二条の三十四の二_基準に適合させるために必要な措置» w k) := by
   unfold «第五十二条の三十四の二_基準に適合させるために必要な措置»; infer_instance
 
-/-- 第一項: 処分の内容ごとの要件。命令は措置を講ずべき期限（処分の日以後）を示して、当該基準に適合させるために
-必要な措置を命ずること。認定の取消しには内容上の要件はない。 -/
-@[provision "52_34_2/1"]
-def «第五十二条の三十四の二第一項の処分の要件» (w : «第五十二条の三十四の二の事実»)
-    («処分» : Ref «第五十二条の三十四の二第一項の処分») : Prop :=
+/-- 第一項: 内閣総理大臣は、認定銀行持株会社が第五十二条の二十三の二第七項に規定する基準に適合しなくなつたと
+認めるときは、当該認定銀行持株会社に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置を
+とるべき旨の命令をし、又は同項の認定を取り消すことができる。処分の相手方は当該認定銀行持株会社である。命令は
+措置を講ずべき期限（処分の日以後）を示して、当該基準に適合させるために必要な措置を命ずるものであり、認定の取消しには
+内容上の要件はない。 -/
+@[provision "52_34_2/1", term "内閣総理大臣は、認定銀行持株会社が第五十二条の二十三の二第七項に規定する基準に適合しなくなつたと認めるときは、当該認定銀行持株会社に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる"
+    en "When the Prime Minister finds that a certified bank holding company no longer conforms to the standards under Article 52-23-2(7), the Prime Minister may, indicating a time limit for taking measures, order it to take the measures necessary to conform to those standards, or revoke the certification"]
+def «第五十二条の三十四の二第一項の処分をすることができる» (w : «第五十二条の三十四の二の事実»)
+    («認定銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分») : Prop :=
+  «第五十二条の三十四の二_基準に適合しなくなつた» w «認定銀行持株会社» ∧
+  w.«第五十二条の三十四の二_処分の相手方» «処分» = «認定銀行持株会社» ∧
   match w.«第五十二条の三十四の二_処分の内容» «処分» with
   | .«基準に適合させるために必要な措置をとるべき旨の命令» t =>
     w.«第五十二条の三十四の二_処分の日» «処分» ≤ t ∧ «第五十二条の三十四の二_基準に適合させるために必要な措置» w «処分»
   | .«認定の取消し» => True
 
-instance (w : «第五十二条の三十四の二の事実») (k : Ref «第五十二条の三十四の二第一項の処分») :
-    Decidable («第五十二条の三十四の二第一項の処分の要件» w k) := by
-  unfold «第五十二条の三十四の二第一項の処分の要件»; split <;> infer_instance
-
-/-- 第一項: 内閣総理大臣は、認定銀行持株会社が第五十二条の二十三の二第七項に規定する基準に適合しなくなつたと
-認めるときは、当該認定銀行持株会社に対し、措置を講ずべき期限を示して、当該基準に適合させるために必要な措置を
-とるべき旨の命令をし、又は同項の認定を取り消すことができる。処分の相手方は当該認定銀行持株会社である。 -/
-@[provision "52_34_2/1", term "認定銀行持株会社に対する措置命令又は認定の取消し" paraphrase "当該基準に適合させるために必要な措置をとるべき旨の命令をし、又は同項の認定を取り消すことができる" en "order to or revocation of certification of a certified bank holding company"]
-def «第五十二条の三十四の二第一項の処分をすることができる» (w : «第五十二条の三十四の二の事実»)
-    («認定銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分») : Prop :=
-  «第五十二条の三十四の二_基準に適合しなくなつた» w «認定銀行持株会社» ∧
-  w.«第五十二条の三十四の二_処分の相手方» «処分» = «認定銀行持株会社» ∧
-  «第五十二条の三十四の二第一項の処分の要件» w «処分»
-
 instance (w : «第五十二条の三十四の二の事実») (p : Ref «民法».«人»)
     (k : Ref «第五十二条の三十四の二第一項の処分») :
     Decidable («第五十二条の三十四の二第一項の処分をすることができる» w p k) := by
-  unfold «第五十二条の三十四の二第一項の処分をすることができる»; infer_instance
+  unfold «第五十二条の三十四の二第一項の処分をすることができる»; split <;> infer_instance
 
 /-- 第一項: 処分をする行政機関（第五十九条により、命令又は認定の取消しの権限を行う行政機関）。 -/
-@[provision "52_34_2/1"]
+@[provision "52_34_2/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の三十四の二第一項の処分をする行政機関» (w : «第五十二条の三十四の二の事実»)
     («処分» : Ref «第五十二条の三十四の二第一項の処分») : Ref «国家行政組織法».«行政機関» :=
   match w.«第五十二条の三十四の二_処分の内容» «処分» with
@@ -165,7 +160,8 @@ def «第五十二条の三十四の二第一項の処分をする行政機関»
 
 /-- 第一項: 前項の規定により第五十二条の二十三の二第七項の認定を取り消された（認定銀行持株会社に対し、同項の
 基準に適合しなくなつたとしてした取消し）。 -/
-@[provision "52_34_2/1"]
+@[provision "52_34_2/2", term "前項の規定により第五十二条の二十三の二第七項の認定を取り消された"
+    en "whose certification under Article 52-23-2(7) has been revoked under the preceding paragraph"]
 def «第五十二条の三十四の二第一項により認定を取り消された» (w : «第五十二条の三十四の二の事実»)
     («銀行持株会社» : Ref «民法».«人») («処分» : Ref «第五十二条の三十四の二第一項の処分») : Prop :=
   «第五十二条の三十四の二_基準に適合しなくなつた» w «銀行持株会社» ∧
@@ -180,7 +176,8 @@ instance (w : «第五十二条の三十四の二の事実») (p : Ref «民法�
 /-! ## 第二項 -/
 
 /-- 第二項: 銀行持株会社が持株特定子会社としている特例銀行業高度化等業務を専ら営む会社（取消しの時点で判断する）。 -/
-@[provision "52_34_2/2"]
+@[provision "52_34_2/2", term "その持株特定子会社としている特例銀行業高度化等業務を専ら営む会社"
+    en "a company exclusively conducting special advanced banking business etc. that it holds as a holding-company special subsidiary"]
 def «第五十二条の三十四の二第二項_持株特定子会社としている特例銀行業高度化等業務を専ら営む会社»
     (w : «第五十二条の三十四の二の事実») («銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
   «持株特定子会社» w.«to第五十二条の二十三の二の事実» «銀行持株会社» «当該会社» ∧
@@ -195,7 +192,8 @@ instance (w : «第五十二条の三十四の二の事実») (b c : Ref «民�
 している特例銀行業高度化等業務を専ら営む会社を引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けた
 場合を除き、当該認定を取り消された日から一年を経過する日までに当該会社が持株特定子会社でなくなるよう、所要の
 措置を講じなければならない。銀行持株会社が負い、特定の者に対して負うものではない。 -/
-@[provision "52_34_2/2", term "認定を取り消された銀行持株会社の持株特定子会社でなくなるよう措置を講ずる義務" paraphrase "当該会社が持株特定子会社でなくなるよう、所要の措置を講じなければならない" en "duty of a bank holding company whose certification was revoked to cause a company to cease to be a holding-company special subsidiary"]
+@[provision "52_34_2/2", term "前項の規定により第五十二条の二十三の二第七項の認定を取り消された銀行持株会社は、その持株特定子会社としている特例銀行業高度化等業務を専ら営む会社を引き続き持株特定子会社とすることについて内閣総理大臣の認可を受けた場合を除き、当該認定を取り消された日から一年を経過する日までに当該会社が持株特定子会社でなくなるよう、所要の措置を講じなければならない"
+    en "A bank holding company whose certification under Article 52-23-2(7) has been revoked under the preceding paragraph must, unless it has obtained the authorization of the Prime Minister to keep the company exclusively conducting special advanced banking business etc. that it holds as a holding-company special subsidiary as such, take the necessary measures so that the company ceases to be a holding-company special subsidiary by the day on which one year elapses from the day of the revocation"]
 def «第五十二条の三十四の二第二項の措置義務» (w : «第五十二条の三十四の二の事実»)
     («処分» : Ref «第五十二条の三十四の二第一項の処分») («銀行持株会社» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -209,7 +207,7 @@ def «第五十二条の三十四の二第二項の措置義務» (w : «第五�
            deadline := Deadline.within (w.«第五十二条の三十四の二_処分の日» «処分») (.years 1) }
   else none
 
-/-- 第二項の義務を満たす: 期限までに当該会社が持株特定子会社でなくなつた。 -/
+/-- 第二項の義務を満たす: 所要の措置を講じ、期限までに当該会社が持株特定子会社でなくなつた。 -/
 @[provision "52_34_2/2"]
 def «第五十二条の三十四の二第二項の措置義務を満たす» (w : «第五十二条の三十四の二の事実»)
     («処分» : Ref «第五十二条の三十四の二第一項の処分») («銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
@@ -221,17 +219,5 @@ instance (w : «第五十二条の三十四の二の事実») (k : Ref «第五�
     (b c : Ref «民法».«人») :
     Decidable («第五十二条の三十四の二第二項の措置義務を満たす» w k b c) := by
   unfold «第五十二条の三十四の二第二項の措置義務を満たす»; infer_instance
-
-/-- 第二項: 当該銀行持株会社が持株特定子会社としているすべての会社（この状況の人のうち義務の生ずるもの）について、
-第二項の義務を満たす。 -/
-@[provision "52_34_2/2"]
-def «第五十二条の三十四の二第二項の措置義務をすべて満たす» (w : «第五十二条の三十四の二の事実»)
-    («処分» : Ref «第五十二条の三十四の二第一項の処分») («銀行持株会社» : Ref «民法».«人») : Prop :=
-  ∀ c ∈ w.«この状況の人», «第五十二条の三十四の二第二項の措置義務を満たす» w «処分» «銀行持株会社» c
-
-instance (w : «第五十二条の三十四の二の事実») (k : Ref «第五十二条の三十四の二第一項の処分»)
-    (b : Ref «民法».«人») :
-    Decidable («第五十二条の三十四の二第二項の措置義務をすべて満たす» w k b) := by
-  unfold «第五十二条の三十四の二第二項の措置義務をすべて満たす»; infer_instance
 
 end «銀行法»

@@ -25,7 +25,7 @@ import Law.L336AC0000000159.Art35_3_60
 * 「登録を受けた」は現に登録簿に登録を受けているか（登録の更新（第三十五条の三の二十七）により
   効力を保つものを含み、取消し等によつて登録が効力を失つたものを含まない。）を入力とする。
 * ただし書の「第三十五条の三の六十第二項第四号の団体」は同条の `«第三十五条の三の六十».«第二項第四号の団体»`
-  をその人について呼ぶ（その者の別は第八条の人の事実 `«国、地方公共団体又は団体の別»` による。）。
+  をその人について呼ぶ（その者の別は第八条の人の事実 `«国又は地方公共団体である»`・`«次の団体である»`・`«団体の別»` による。）。
 * 第三十五条の三の六十第二項（適用除外）: 本条は個別の取引ではなく、個別信用購入あつせんを業として営む
   ことを規制する。適用除外は「業とする」の判断に入る: 第三十五条の三の二の `«個別信用購入あつせん業者»`
   は、業として行う取引のうち同項の適用除外に当たらない個別信用購入あつせんがあるかで判断する（同条の
@@ -40,7 +40,7 @@ namespace «割賦販売法»
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
 /-- 第一項: 経済産業省に備える個別信用購入あつせん業者登録簿。 -/
-@[provision "35_3_23/1", entity]
+@[provision "35_3_23/1", term "登録簿" en "register", entity]
 structure «個別信用購入あつせん業者登録簿の実体» where
   deriving Repr, DecidableEq
 
@@ -56,12 +56,12 @@ def «個別信用購入あつせん業者登録簿» : Ref «個別信用購入
 structure «個別信用購入あつせんの登録に関する事実» extends «個別信用購入あつせん業者の事実» where
   /-- その者が経済産業省に備える個別信用購入あつせん業者登録簿に登録を受けているか（現に効力を有する登録）。 -/
   «個別信用購入あつせん業者登録簿に登録を受けている» : Ref «民法».«人» → Bool
-attribute [provision "35_3_23/1", term "個別信用購入あつせん業者登録簿に登録を受けている" paraphrase "個別信用購入あつせん業者登録簿に登録を受けた" en "is registered in the register of individual credit purchase intermediaries"] «割賦販売法».«個別信用購入あつせんの登録に関する事実».«個別信用購入あつせん業者登録簿に登録を受けている»
+attribute [provision "35_3_23/1", term "個別信用購入あつせん業者登録簿に登録を受けた" en "has been registered in the register of individual credit purchase intermediaries"] «割賦販売法».«個別信用購入あつせんの登録に関する事実».«個別信用購入あつせん業者登録簿に登録を受けている»
 
 /-- 第一項: 「登録個別信用購入あつせん業者」とは、経済産業省に備える個別信用購入あつせん業者登録簿に
 登録を受けた法人をいう。 -/
-@[provision "35_3_23/1", term "登録個別信用購入あつせん業者"
-    en "registered individual credit purchase intermediary"]
+@[provision "35_3_23/1", term "経済産業省に備える個別信用購入あつせん業者登録簿に登録を受けた法人（以下「登録個別信用購入あつせん業者」という。）"
+    en "a juridical person registered in the register of individual credit purchase intermediaries kept at the Ministry of Economy, Trade and Industry (hereinafter a \"registered individual credit purchase intermediary\")"]
 def «登録個別信用購入あつせん業者» (w : «個別信用購入あつせんの登録に関する事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «登録個別信用購入あつせん業者») ∧
@@ -73,7 +73,7 @@ instance (w : «個別信用購入あつせんの登録に関する事実») (p 
 
 /-- 第一項ただし書: ただし、第三十五条の三の六十第二項第四号の団体については、この限りでない（その者の
 別による。）。 -/
-@[provision "35_3_23/1"]
+@[provision "35_3_23/1", term "ただし、第三十五条の三の六十第二項第四号の団体については、この限りでない" en "provided that this does not apply to an organization under Article 35-3-60(2)(iv)"]
 def «第三十五条の三の二十三ただし書» (w : «個別信用購入あつせんの登録に関する事実»)
     («団体» : Ref «民法».«人») : Prop :=
   «第三十五条の三の六十».«第二項第四号の団体» w.«to第三章の適用除外に係る事実» «団体»
@@ -86,7 +86,8 @@ instance (w : «個別信用購入あつせんの登録に関する事実») (p 
 法人（登録個別信用購入あつせん業者）でなければ、業として営んではならない（ただし書の団体を除く。）。
 この禁止に違反する: 個別信用購入あつせんを業とする者（個別信用購入あつせん業者）が登録個別信用購入
 あつせん業者でなく、ただし書の団体でもない。 -/
-@[provision "35_3_23/1", term "個別信用購入あつせん業者の登録" paraphrase "業として営んではならない" en "registration of individual credit purchase intermediaries"]
+@[provision "35_3_23/1", term "個別信用購入あつせんは、経済産業省に備える個別信用購入あつせん業者登録簿に登録を受けた法人（以下「登録個別信用購入あつせん業者」という。）でなければ、業として営んではならない"
+    en "no one other than a registered individual credit purchase intermediary may engage in individual credit purchase intermediation as a business"]
 def «第三十五条の三の二十三の禁止に違反する» (w : «個別信用購入あつせんの登録に関する事実»)
     («個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «個別信用購入あつせん業者» ∧

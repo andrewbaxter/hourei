@@ -34,13 +34,13 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 一の指定紛争解決機関の一の事業年度に係る紛争解決等業務に関する報告書。 -/
-@[provision "52_80/1", entity]
+@[provision "52_80/1", term "紛争解決等業務に関する報告書" en "report on dispute resolution services", entity]
 structure «紛争解決等業務に関する報告書» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項の判断に必要な、紛争解決等業務に関する報告書の作成・提出に関する事実。指定紛争解決機関で
 あるかは第二条の事実で判断し、提出を受ける行政機関は第五十九条の事実で定める。 -/
-@[provision "52_80/1", situation]
+@[provision "52_80", situation]
 structure «第五十二条の八十の報告書の事実» extends «紛争解決等業務の事実», «権限の委任の事実» where
   /-- その報告書を作成し提出すべき者（その者の事業年度に係る報告書である。）。 -/
   «第五十二条の八十_報告書を作成する機関» : Ref «紛争解決等業務に関する報告書» → Ref «民法».«人»
@@ -54,18 +54,22 @@ structure «第五十二条の八十の報告書の事実» extends «紛争解�
   «第五十二条の八十_内閣府令で定めるその他必要な事項に従つた» : Ref «紛争解決等業務に関する報告書» → Bool
   /-- その報告書を作成し内閣総理大臣に提出した日（提出していなければ none）。 -/
   «第五十二条の八十_報告書を内閣総理大臣に提出した日» : Ref «紛争解決等業務に関する報告書» → Option Date
-attribute [provision "52_80/1", term "内閣総理大臣に提出した日" paraphrase "内閣総理大臣に提出しなければならない" en "date of submission of the report to the Prime Minister"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_報告書を内閣総理大臣に提出した日»
+attribute [provision "52_80/1", term "指定紛争解決機関は、事業年度ごとに、当該事業年度に係る紛争解決等業務に関する報告書を作成し" en "the designated dispute resolution organization prepares, for each business year, the report on dispute resolution services for that business year (who prepares the report)"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_報告書を作成する機関»
+attribute [provision "52_80/2", term "提出期日" en "submission due date" status "delegated"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_内閣府令で定める提出期日»
+attribute [provision "52_80/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report under the preceding paragraph" status "delegated"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_内閣府令で定める記載事項を記載した»
+attribute [provision "52_80/2", term "その他必要な事項" en "other necessary matters" status "delegated"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_内閣府令で定めるその他必要な事項に従つた»
+attribute [provision "52_80/1", term "内閣総理大臣に提出" en "(the date of) submission to the Prime Minister"] «銀行法».«第五十二条の八十の報告書の事実».«第五十二条の八十_報告書を内閣総理大臣に提出した日»
 
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の報告書の提出期日は、内閣府令で定める（委任事項）。 -/
-@[provision "52_80/2", term "提出期日" context "紛争解決等業務に関する報告書" en "submission due date of the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "提出期日" en "submission due date" status "delegated"]
 def «第五十二条の八十第二項の提出期日» (w : «第五十二条の八十の報告書の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Date :=
   w.«第五十二条の八十_内閣府令で定める提出期日» «報告書»
 
 /-- 第二項: 前項の報告書に関する記載事項は、内閣府令で定める（委任事項）。報告書にその記載事項を記載した。 -/
-@[provision "52_80/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "前項の報告書に関する記載事項" en "matters to be stated in the report under the preceding paragraph" status "delegated"]
 def «第五十二条の八十第二項の記載事項を記載した» (w : «第五十二条の八十の報告書の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   w.«第五十二条の八十_内閣府令で定める記載事項を記載した» «報告書» = true
@@ -75,7 +79,7 @@ instance (w : «第五十二条の八十の報告書の事実») (r : Ref «紛�
   unfold «第五十二条の八十第二項の記載事項を記載した»; infer_instance
 
 /-- 第二項: 前項の報告書に関するその他必要な事項は、内閣府令で定める（委任事項）。報告書がその事項に従う。 -/
-@[provision "52_80/2", term "紛争解決等業務に関する報告書に関するその他必要な事項" paraphrase "提出期日その他必要な事項" en "other necessary matters concerning the report on dispute resolution services" status "delegated"]
+@[provision "52_80/2", term "その他必要な事項" en "other necessary matters" status "delegated"]
 def «第五十二条の八十第二項のその他必要な事項に従う» (w : «第五十二条の八十の報告書の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   w.«第五十二条の八十_内閣府令で定めるその他必要な事項に従つた» «報告書» = true
@@ -84,21 +88,36 @@ instance (w : «第五十二条の八十の報告書の事実») (r : Ref «紛�
     Decidable («第五十二条の八十第二項のその他必要な事項に従う» w r) := by
   unfold «第五十二条の八十第二項のその他必要な事項に従う»; infer_instance
 
+/-- 第二項: 前項の報告書に関する記載事項、提出期日その他必要な事項は、内閣府令で定める。報告書が内閣府令で
+定める記載事項を記載し、その他必要な事項に従い、その提出期日（義務の期限）までに提出された。 -/
+@[provision "52_80/2", term "前項の報告書に関する記載事項、提出期日その他必要な事項は、内閣府令で定める"
+    en "the matters to be stated in the report under the preceding paragraph, its submission due date and other necessary matters are specified by Cabinet Office Order"]
+def «第五十二条の八十第二項の内閣府令で定めるところにより提出した» (w : «第五十二条の八十の報告書の事実»)
+    («報告書» : Ref «紛争解決等業務に関する報告書») (d : Duty «民法».«人» «国家行政組織法».«行政機関») : Prop :=
+  «第五十二条の八十第二項の記載事項を記載した» w «報告書» ∧
+  «第五十二条の八十第二項のその他必要な事項に従う» w «報告書» ∧
+  ∃ f ∈ (w.«第五十二条の八十_報告書を内閣総理大臣に提出した日» «報告書»).toList,
+    d.deadline.metBy f false = true
+
+instance (w : «第五十二条の八十の報告書の事実») (r : Ref «紛争解決等業務に関する報告書»)
+    (d : Duty «民法».«人» «国家行政組織法».«行政機関») :
+    Decidable («第五十二条の八十第二項の内閣府令で定めるところにより提出した» w r d) := by
+  unfold «第五十二条の八十第二項の内閣府令で定めるところにより提出した»; infer_instance
+
 /-! ## 第一項 -/
 
 /-- 第一項: 紛争解決等業務に関する報告書の提出を受ける権限（第五十九条により、その権限を行う行政機関が
 受ける。）。 -/
-@[provision "52_80/1", term "報告書の受理" context "紛争解決等業務に関する報告書"
-    paraphrase "内閣総理大臣に提出しなければならない"
-    en "authority to receive the report on dispute resolution services"]
+@[provision "52_80/1", term "内閣総理大臣に提出しなければならない"
+    en "shall submit to the Prime Minister (the authority to receive it)"]
 def «第五十二条の八十の報告書の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の八十第一項の報告書の受理"
 
 /-- 第一項: 指定紛争解決機関は、事業年度ごとに、当該事業年度に係る紛争解決等業務に関する報告書を作成し、内閣
 総理大臣に提出しなければならない。期限は次項により内閣府令で定める提出期日。その者の報告書について、提出を受ける
 権限を行う行政機関に対して負う。 -/
-@[provision "52_80/1", term "紛争解決等業務に関する報告書"
-    en "report on dispute resolution services"]
+@[provision "52_80/1", term "指定紛争解決機関は、事業年度ごとに、当該事業年度に係る紛争解決等業務に関する報告書を作成し、内閣総理大臣に提出しなければならない"
+    en "a designated dispute resolution organization must, for each business year, prepare a report on dispute resolution services for that business year and submit it to the Prime Minister"]
 def «第五十二条の八十第一項の報告書の提出義務» (w : «第五十二条の八十の報告書の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -116,10 +135,7 @@ def «第五十二条の八十第一項の報告書の提出義務» (w : «第�
 def «第五十二条の八十第一項の提出義務を満たす» (w : «第五十二条の八十の報告書の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («報告書» : Ref «紛争解決等業務に関する報告書») : Prop :=
   ∀ d ∈ («第五十二条の八十第一項の報告書の提出義務» w «指定紛争解決機関» «報告書»).toList,
-    «第五十二条の八十第二項の記載事項を記載した» w «報告書» ∧
-    «第五十二条の八十第二項のその他必要な事項に従う» w «報告書» ∧
-    ∃ f ∈ (w.«第五十二条の八十_報告書を内閣総理大臣に提出した日» «報告書»).toList,
-      d.deadline.metBy f false = true
+    «第五十二条の八十第二項の内閣府令で定めるところにより提出した» w «報告書» d
 
 instance (w : «第五十二条の八十の報告書の事実») (p : Ref «民法».«人»)
     (r : Ref «紛争解決等業務に関する報告書») :

@@ -45,32 +45,36 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 役員等がその職務に関して知り得た一の秘密又は情報。 -/
-@[provision "52_60_31/1", entity]
+@[provision "52_60_31/2", term "情報" en "information", entity]
 structure «第五十二条の六十の三十一_情報» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 役員等による一の情報の利用。 -/
-@[provision "52_60_31/2", entity]
+@[provision "52_60_31/2", term "利用" en "use (of information)", entity]
 structure «第五十二条の六十の三十一第二項_情報の利用» where
   deriving Repr, DecidableEq
 
 /-- 第二項: 情報を利用した目的（どの業務の用に供したか）。 -/
-@[provision "52_60_31/2"]
+@[provision "52_60_31/2", term "用に供する目的" en "purpose of use"]
 inductive «第五十二条の六十の三十一第二項_利用の目的» where
-  /-- 当該協会の業務（第五十二条の六十の二十五第一項の業務の別による。）の用に供する目的。 -/
-  | «協会の業務の用» (u : «取扱事業者協会の業務»)
+  /-- 認定業務（第五十二条の六十の二十五第一項）の用に供する目的。 -/
+  | «認定業務の用»
   /-- 当該一般社団法人の信用金庫法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務
   の用に供する目的。 -/
   | «信用金庫法第八十五条の三の五に規定する業務の用»
-  /-- その他の業務の用に供する目的（政令で定める業務に当たるかは別に問う。）。 -/
+  /-- その他これに類する業務の用に供する目的（政令で定める業務に当たるかは別に問う。）。 -/
   | «その他の業務の用»
-  /-- 業務の用に供する以外の目的。 -/
+  /-- 以上の業務の用に供する目的以外の目的（認定業務でない協会の業務の用を含む。）。 -/
   | «業務以外の目的»
   deriving Repr, DecidableEq
+attribute [provision "52_60_31/2", term "認定業務" en "certified services"] «銀行法».«第五十二条の六十の三十一第二項_利用の目的».«認定業務の用»
+attribute [provision "52_60_31/2", term "当該業務" en "that business (under Article 85-3-5 of the Shinkin Bank Act)"] «銀行法».«第五十二条の六十の三十一第二項_利用の目的».«信用金庫法第八十五条の三の五に規定する業務の用»
+attribute [provision "52_60_31/2", term "その他これに類する業務として政令で定める業務" en "other business similar thereto specified by Cabinet Order"] «銀行法».«第五十二条の六十の三十一第二項_利用の目的».«その他の業務の用»
+attribute [provision "52_60_31/2", term "以外" en "other than (a purpose other than any business)"] «銀行法».«第五十二条の六十の三十一第二項_利用の目的».«業務以外の目的»
 
 /-- 第五十二条の六十の三十一の判断に必要な、協会とその役員等、職務に関して知り得た情報とその漏えい・盗用・利用に
 関する事実。 -/
-@[provision "52_60_31/1", situation]
+@[provision "52_60_31", situation]
 structure «第五十二条の六十の三十一の事実» extends «第五十二条の六十の二十七の事実» where
   /-- 第一項: その者（第二引数）がその協会（第一引数）の職員であるか。 -/
   «第五十二条の六十の三十一_職員である» : («協会» : Ref «民法».«人») → («者» : Ref «民法».«人») → Bool
@@ -103,18 +107,22 @@ structure «第五十二条の六十の三十一の事実» extends «第五十�
   関する法律第六条の四の六の認定を受けた一般社団法人の同法第六条の四の七各号に掲げる業務で、役員等がこれに従事する
   場合のもの）に当たるか（委任事項）。 -/
   «第五十二条の六十の三十一第二項の政令で定める業務に当たる» : Ref «第五十二条の六十の三十一第二項_情報の利用» → Bool
-attribute [provision "52_60_31/1", term "職員" context "認定電子決済等取扱事業者協会" en "employee"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一_職員である»
-attribute [provision "52_60_31/1", term "これらの職にあつた者" context "職員" en "former employee"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一_職員の職にあつた»
+attribute [provision "52_60_31/1", term "職員" context "役員若しくは職員" en "employee"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一_職員である»
+attribute [provision "52_60_31/1", term "これらの職にあつた者" en "former employee"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一_職員の職にあつた»
 attribute [provision "52_60_31/1", term "職務に関して知り得た" en "has learned it in the course of duties"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一_職務に関して知り得た»
-attribute [provision "52_60_31/1", term "漏らした" paraphrase "秘密を漏らし" en "has divulged it"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第一項_漏らした»
-attribute [provision "52_60_31/1", term "盗用した" paraphrase "盗用してはならない" en "has misappropriated it"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第一項_盗用した»
-attribute [provision "52_60_31/2", term "利用した" paraphrase "目的以外に利用してはならない" en "person who used the information"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項_利用した者»
-attribute [provision "52_60_31/2", term "利用の目的" paraphrase "用に供する目的以外に利用" en "purpose of use"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項_利用の目的»
+attribute [provision "52_60_31/1", term "漏らし" en "has divulged it"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第一項_漏らした»
+attribute [provision "52_60_31/1", term "盗用" en "has misappropriated it"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第一項_盗用した»
+attribute [provision "52_60_31/2", term "認定電子決済等取扱事業者協会の役員等は、その職務に関して知り得た情報を、認定業務（当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合における当該業務その他これに類する業務として政令で定める業務を含む。）の用に供する目的以外に利用" en "the officer, etc. who used the information"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項_利用した者»
+attribute [provision "52_60_31/2", term "用に供する目的" en "purpose of use"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項_利用の目的»
+attribute [provision "52_60_31/1", term "秘密" en "is a secret"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第一項_秘密である»
+attribute [provision "52_60_31/2", term "当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である" en "is an officer, etc. engaged in the business under Article 85-3-5 of the same Act of that general incorporated association"] «銀行法».«第五十二条の六十の三十一の事実».«信用金庫法第八十五条の三の五に規定する業務に従事する役員等である»
+attribute [provision "52_60_31/2", term "情報を、認定業務（当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合における当該業務その他これに類する業務として政令で定める業務を含む。）の用に供する目的以外に利用" en "the information used"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項_利用した情報»
+attribute [provision "52_60_31/2", term "これに類する業務として政令で定める業務" en "is business similar thereto specified by Cabinet Order"] «銀行法».«第五十二条の六十の三十一の事実».«第五十二条の六十の三十一第二項の政令で定める業務に当たる»
 
 /-! ## 役員等 -/
 
 /-- 第一項: 認定電子決済等取扱事業者協会の役員（協会は一般社団法人であり、その役員は理事及び監事である。）。 -/
-@[provision "52_60_31/1", term "役員" context "認定電子決済等取扱事業者協会" en "officer (certified association)"]
+@[provision "52_60_31/1", term "役員" context "役員若しくは職員" en "officer (certified association)"]
 def «第五十二条の六十の三十一_協会の役員である» (w : «第五十二条の六十の三十一の事実»)
     («協会» «者» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «協会» «者»).any (fun k => k ∈ [«民法».«法人における地位».«理事», .«監事»]) = true
@@ -123,21 +131,11 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
     Decidable («第五十二条の六十の三十一_協会の役員である» w c p) := by
   unfold «第五十二条の六十の三十一_協会の役員である»; infer_instance
 
-/-- 第一項: 協会の役員の職にあつた者（理事又は監事を退いた。）。 -/
-@[provision "52_60_31/1"]
-def «第五十二条の六十の三十一_協会の役員の職にあつた» (w : «第五十二条の六十の三十一の事実»)
-    («協会» «者» : Ref «民法».«人») : Prop :=
-  [«民法».«法人における地位».«理事», .«監事»].any (fun k => (w.«地位を退いた日» «協会» «者» k).isSome) = true
-
-instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «民法».«人») :
-    Decidable («第五十二条の六十の三十一_協会の役員の職にあつた» w c p) := by
-  unfold «第五十二条の六十の三十一_協会の役員の職にあつた»; infer_instance
-
 /-- 第一項: その協会の役員又は職員の職にあつた者（「これらの職にあつた者」）である。 -/
 @[provision "52_60_31/1", term "これらの職にあつた者" en "former holder of such a position"]
 def «第五十二条の六十の三十一_これらの職にあつた者» (w : «第五十二条の六十の三十一の事実»)
     («協会» «者» : Ref «民法».«人») : Prop :=
-  «第五十二条の六十の三十一_協会の役員の職にあつた» w «協会» «者» ∨
+  [«民法».«法人における地位».«理事», .«監事»].any (fun k => (w.«地位を退いた日» «協会» «者» k).isSome) = true ∨
   w.«第五十二条の六十の三十一_職員の職にあつた» «協会» «者» = true
 
 instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «民法».«人») :
@@ -159,8 +157,8 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 
 /-- 第一項: 「役員等」とは、認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者をいう
 （次項において同じ。）。 -/
-@[provision "52_60_31/1", term "役員等" context "認定電子決済等取扱事業者協会"
-    en "officers, etc. (certified association of electronic payment handling service providers)"]
+@[provision "52_60_31/1", term "認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者（次項において「役員等」という"
+    en "officers or employees of a certified association, or former holders of such positions (referred to as \"officers, etc.\" in the following paragraph)"]
 def «第五十二条の六十の三十一_役員等» (w : «第五十二条の六十の三十一の事実»)
     («認定電子決済等取扱事業者協会» «役員等» : Ref «民法».«人») : Prop :=
   «銀行法».«認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «認定電子決済等取扱事業者協会» ∧
@@ -183,7 +181,7 @@ instance (w : «第五十二条の六十の三十一の事実») (x : Ref «第�
   unfold «第五十二条の六十の三十一第一項_秘密»; infer_instance
 
 /-- 第一項（禁止の内容）: その者がその協会における職務に関して知り得た秘密を漏らし、又は盗用する。 -/
-@[provision "52_60_31/1"]
+@[provision "52_60_31/1", term "その職務に関して知り得た秘密を漏らし、又は盗用" en "divulging or misappropriating a secret learned in the course of duties"]
 def «第五十二条の六十の三十一第一項_職務上知り得た秘密を漏らし又は盗用する» (w : «第五十二条の六十の三十一の事実»)
     («協会» «者» : Ref «民法».«人») («情報» : Ref «第五十二条の六十の三十一_情報») : Prop :=
   w.«第五十二条の六十の三十一_職務に関して知り得た» «者» «協会» «情報» = true ∧
@@ -197,7 +195,7 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 
 /-- 第一項: 認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者は、その職務に関して知り得た
 秘密を漏らし、又は盗用してはならない。役員等がこれをすれば本項に違反する。 -/
-@[provision "52_60_31/1", term "認定電子決済等取扱事業者協会の役員等の秘密保持義務" paraphrase "その職務に関して知り得た秘密を漏らし、又は盗用してはならない" en "duty of confidentiality of officers, etc. of a certified association"]
+@[provision "52_60_31/1", term "認定電子決済等取扱事業者協会の役員若しくは職員又はこれらの職にあつた者（次項において「役員等」という。）は、その職務に関して知り得た秘密を漏らし、又は盗用してはならない" en "officers or employees of a certified association, or former holders of such positions, shall not divulge or misappropriate secrets learned in the course of their duties"]
 def «第五十二条の六十の三十一第一項違反» (w : «第五十二条の六十の三十一の事実»)
     («認定電子決済等取扱事業者協会» «役員等» : Ref «民法».«人») («情報» : Ref «第五十二条の六十の三十一_情報») : Prop :=
   «第五十二条の六十の三十一_役員等» w «認定電子決済等取扱事業者協会» «役員等» ∧
@@ -213,7 +211,7 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 -- PLACEHOLDER 326AC1000000238:85_3_5 «信用金庫法第八十五条の三の五に規定する業務に従事する役員等»
 /-- 第二項括弧書: 当該一般社団法人の信用金庫法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に
 規定する業務に従事する役員等である（同法は未符号化であり入力とする。）。 -/
-@[provision "52_60_31/2", term "信用金庫法第八十五条の三の五に規定する業務に従事する役員等"
+@[provision "52_60_31/2", term "当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である"
     en "officer, etc. engaged in the business under Article 85-3-5 of the Shinkin Bank Act" status "external"]
 def «信用金庫法第八十五条の三の五に規定する業務に従事する役員等» (w : «第五十二条の六十の三十一の事実»)
     («一般社団法人» «役員等» : Ref «民法».«人») : Prop :=
@@ -228,7 +226,7 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 -- PLACEHOLDER 357CO0000000040:16_8_9 «第五十二条の六十の三十一第二項の政令で定める業務»
 /-- 第二項括弧書: その他これに類する業務として政令で定める業務（銀行法施行令第十六条の八の九。同条は本条を
 import するので呼べず、入力とする。）。その利用の目的である業務が、これに当たる。 -/
-@[provision "52_60_31/2", term "これに類する業務として政令で定める業務" context "信用金庫法第八十五条の三の五" en "business similar thereto specified by Cabinet Order" status "delegated"]
+@[provision "52_60_31/2", term "これに類する業務として政令で定める業務" en "business similar thereto specified by Cabinet Order" status "delegated"]
 def «第五十二条の六十の三十一第二項の政令で定める業務» (w : «第五十二条の六十の三十一の事実»)
     («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=
   w.«第五十二条の六十の三十一第二項の政令で定める業務に当たる» «利用» = true
@@ -239,7 +237,8 @@ instance (w : «第五十二条の六十の三十一の事実») (u : Ref «第�
 
 /-- 第二項括弧書: 当該協会が信用金庫法第八十五条の三の四の認定を受けた一般社団法人であつて、当該役員等が当該
 一般社団法人の同法第八十五条の三の五に規定する業務に従事する役員等である場合（このとき当該業務を認定業務に含める。）。 -/
-@[provision "52_60_31/2"]
+@[provision "52_60_31/2", term "当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合"
+    en "where the certified association is a general incorporated association certified under Article 85-3-4 of the Shinkin Bank Act and the officer, etc. is engaged in the business under Article 85-3-5 of that Act"]
 def «第五十二条の六十の三十一第二項_信用金庫法の業務を含める場合» (w : «第五十二条の六十の三十一の事実»)
     («協会» «役員等» : Ref «民法».«人») : Prop :=
   «一般社団法人» w.«to人及び法人の事実» «協会» ∧
@@ -251,11 +250,12 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
   unfold «第五十二条の六十の三十一第二項_信用金庫法の業務を含める場合»; infer_instance
 
 /-- 第二項: 利用の目的が、認定業務（括弧書により含める業務を含む。）の用に供する目的である。 -/
-@[provision "52_60_31/2"]
+@[provision "52_60_31/2", term "認定業務（当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合における当該業務その他これに類する業務として政令で定める業務を含む。）の用に供する目的"
+    en "purpose of using it for certified services (including the business under the parenthetical)"]
 def «第五十二条の六十の三十一第二項_認定業務の用に供する目的» (w : «第五十二条の六十の三十一の事実»)
     («協会» «役員等» : Ref «民法».«人») («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=
   match w.«第五十二条の六十の三十一第二項_利用の目的» «利用» with
-  | .«協会の業務の用» u => «取扱事業者協会の認定業務» u
+  | .«認定業務の用» => True
   | .«信用金庫法第八十五条の三の五に規定する業務の用» =>
       «第五十二条の六十の三十一第二項_信用金庫法の業務を含める場合» w «協会» «役員等»
   | .«その他の業務の用» => «第五十二条の六十の三十一第二項の政令で定める業務» w «利用»
@@ -268,7 +268,8 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 
 /-- 第二項（禁止の内容）: その者がその協会における職務に関して知り得た情報を、認定業務の用に供する目的以外に
 利用する。 -/
-@[provision "52_60_31/2"]
+@[provision "52_60_31/2", term "その職務に関して知り得た情報を、認定業務（当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合における当該業務その他これに類する業務として政令で定める業務を含む。）の用に供する目的以外に利用"
+    en "using information learned in the course of duties for a purpose other than certified services"]
 def «第五十二条の六十の三十一第二項_職務上知り得た情報を目的外に利用する» (w : «第五十二条の六十の三十一の事実»)
     («協会» «役員等» : Ref «民法».«人») («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=
   w.«第五十二条の六十の三十一第二項_利用した者» «利用» = «役員等» ∧
@@ -283,7 +284,7 @@ instance (w : «第五十二条の六十の三十一の事実») (c p : Ref «�
 
 /-- 第二項: 認定電子決済等取扱事業者協会の役員等は、その職務に関して知り得た情報を、認定業務（括弧書の業務を含む。）
 の用に供する目的以外に利用してはならない。役員等がこれをすれば本項に違反する。 -/
-@[provision "52_60_31/2", term "認定電子決済等取扱事業者協会の役員等の情報の目的外利用の禁止" paraphrase "用に供する目的以外に利用してはならない" en "prohibition on use of information for other purposes by officers, etc. of a certified association"]
+@[provision "52_60_31/2", term "認定電子決済等取扱事業者協会の役員等は、その職務に関して知り得た情報を、認定業務（当該認定電子決済等取扱事業者協会が信用金庫法第八十五条の三の四（認定信用金庫電子決済等取扱事業者協会の認定）の認定を受けた一般社団法人であつて、当該役員等が当該一般社団法人の同法第八十五条の三の五（認定信用金庫電子決済等取扱事業者協会の業務）に規定する業務に従事する役員等である場合における当該業務その他これに類する業務として政令で定める業務を含む。）の用に供する目的以外に利用してはならない" en "officers, etc. of a certified association shall not use information learned in the course of their duties for purposes other than certified services"]
 def «第五十二条の六十の三十一第二項違反» (w : «第五十二条の六十の三十一の事実»)
     («認定電子決済等取扱事業者協会» «役員等» : Ref «民法».«人»)
     («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=

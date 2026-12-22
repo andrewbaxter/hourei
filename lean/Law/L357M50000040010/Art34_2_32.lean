@@ -24,10 +24,10 @@ import Law.L357M50000040010.Art19_4
   事業の概況、貸借対照表及び損益計算書を、顧客の求めごとに日本語で記載した書面又は電磁的記録で示すことと
   する。期限の定めがないので `.continuing` とする。
 * 承認は第一項の期間の末日まで（あらかじめ）に受けたときに限り効力を持ち、縦覧の開始の期限は承認された期限までと
-  なる。第四項の承認申請書の提出は第一項の期間の末日に対する `Deadline.inAdvanceOf`、第五項の審査は期限の定めが
-  ないので `.continuing` とする。
+  なる。第四項の承認申請書の提出は承認を受けること自体のための申請で、本文に期限の定めがないので `.continuing`、
+  第五項の審査も期限の定めがないので `.continuing` とする（承認の効力は第三項の「あらかじめ」が定める。）。
 * 第六項は法第五十二条の二の六第二項の委任（`«銀行法».«第五十二条の二の六第二項_内閣府令で定める措置»`）に
-  答える（`defines` 属性）。措置の方法は第十九条の四第五項の `«第十九条の四第五項の措置の方法»` で問う。
+  答える（`defines` 属性）。措置が第十九条の四第五項の方法によるかは `Bool` で問う。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -39,7 +39,7 @@ import Law.L357M50000040010.Art19_4
 * 書面に係る事業年度の末日は書面の事実、縦覧を開始した日・縦覧に供し続けたか・顧客の求め・延期の承認と承認申請書は
   外国銀行代理銀行と書面の間の事実とする（状況 `«第三十四条の二の三十二の事実»`。法第五十二条の二の六の
   `«第五十二条の二の六の事実»` と第十九条の四の `«第十九条の四の事実»` を拡張する。）。
-* 顧客の求めは実体（`«第三十四条の二の三十二の顧客の求め»`）であり、求めをした顧客（人）、示したものの別と日本語で
+* 顧客の求めは実体（`«第三十四条の二の三十二の顧客の求め»`）であり、求めをした顧客（人）、示したかと日本語で
   示した事項はその求めの事実である。第二項の提示の義務は求めごとに、求めをした顧客に対して負う（参照符号化は求めを
   記録の一覧とし、誰に負う義務かを問わなかつた。）。
 * 延期の承認と承認申請書は第十九条の四の実体（`«第十九条の四の延期の承認»`、`«第十九条の四の承認申請書»`）と
@@ -64,7 +64,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 第二項: 日本語で示すべき事項（書類を作成した所属外国銀行又は外国銀行持株会社に係るもの）。 -/
-@[provision "34_2_32/2"]
+@[provision "34_2_32/2", term "その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書" en "the overview of business, balance sheet and profit and loss statement of the principal foreign bank and its foreign bank holding company"]
 inductive «第三十四条の二の三十二_日本語で示す事項» where
   /-- 事業の概況。 -/
   | «事業の概況»
@@ -73,27 +73,19 @@ inductive «第三十四条の二の三十二_日本語で示す事項» where
   /-- 損益計算書。 -/
   | «損益計算書»
   deriving Repr, DecidableEq
-
-/-- 第二項: 顧客の求めに応じて示したものの別。 -/
-@[provision "34_2_32/2"]
-inductive «第三十四条の二の三十二_示したものの別» where
-  /-- 日本語で記載された書面。 -/
-  | «日本語で記載された書面»
-  /-- 当該書面に記載すべき事項を記録した電磁的記録。 -/
-  | «記載すべき事項を記録した電磁的記録»
-  /-- そのいずれでもないもの（示さなかつた場合を含む。）。 -/
-  | «その他»
-  deriving Repr, DecidableEq
+attribute [provision "34_2_32/2", term "事業の概況" en "overview of business"] «銀行法施行規則».«第三十四条の二の三十二_日本語で示す事項».«事業の概況»
+attribute [provision "34_2_32/2", term "貸借対照表" en "balance sheet"] «銀行法施行規則».«第三十四条の二の三十二_日本語で示す事項».«貸借対照表»
+attribute [provision "34_2_32/2", term "損益計算書" en "profit and loss statement"] «銀行法施行規則».«第三十四条の二の三十二_日本語で示す事項».«損益計算書»
 
 /-- 第二項: 英語の縦覧書類についての顧客の一の求め。 -/
-@[provision "34_2_32/2", entity]
+@[provision "34_2_32/2", term "顧客の求め" en "request of a customer", entity]
 structure «第三十四条の二の三十二の顧客の求め» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の二の三十二の判断に必要な、外国銀行代理銀行による所属外国銀行等の書面の縦覧、顧客の求め、縦覧の
 開始の延期の承認と営業所における措置に関する事実（書面ごと、外国銀行代理銀行と書面ごと、求めごと、営業所ごと）。
 書面は法第五十二条の二の六の事実、延期の承認と承認申請書は第十九条の四の事実による。 -/
-@[provision "34_2_32/1", situation]
+@[provision "34_2_32", situation]
 structure «第三十四条の二の三十二の事実» extends «第五十二条の二の六の事実», «第十九条の四の事実» where
   /-- 第一項: その書面を作成した所属外国銀行又は外国銀行持株会社の当該事業年度の末日。 -/
   «第三十四条の二の三十二_書面に係る事業年度の末日» : Ref «第五十二条の二の六の書面» → Date
@@ -109,9 +101,9 @@ structure «第三十四条の二の三十二の事実» extends «第五十二�
       List (Ref «第三十四条の二の三十二の顧客の求め»)
   /-- 第二項: その求めをした顧客。 -/
   «第三十四条の二の三十二_求めをした顧客» : Ref «第三十四条の二の三十二の顧客の求め» → Ref «民法».«人»
-  /-- 第二項: その求めに応じて示したものの別。 -/
-  «第三十四条の二の三十二_示したもの» :
-    Ref «第三十四条の二の三十二の顧客の求め» → «第三十四条の二の三十二_示したものの別»
+  /-- 第二項: その求めに応じて日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録（いずれでも
+  よい。）を示したか。 -/
+  «第三十四条の二の三十二_示した» : Ref «第三十四条の二の三十二の顧客の求め» → Bool
   /-- 第二項: その求めに応じて示したものに日本語で記載し又は記録した事項。 -/
   «第三十四条の二の三十二_日本語で示した事項» :
     Ref «第三十四条の二の三十二の顧客の求め» → List «第三十四条の二の三十二_日本語で示す事項»
@@ -129,25 +121,27 @@ structure «第三十四条の二の三十二の事実» extends «第五十二�
   «第三十四条の二の三十二_承認申請書» :
     («外国銀行代理銀行» : Ref «民法».«人») → («縦覧書類» : Ref «第五十二条の二の六の書面») →
       List (Ref «第十九条の四の承認申請書»)
-  /-- 第六項: 外国銀行代理銀行がその営業所においてとつた電磁的記録に係る措置の方法。 -/
+  /-- 第六項: 外国銀行代理銀行がその営業所においてとつた電磁的記録に係る措置が、紙面又は映像面に表示する方法
+  （電磁的記録に記録された事項又はウェブサイトのアドレスを表示する方法）によるか。 -/
   «第三十四条の二の三十二_営業所においてとつた措置» :
-    Ref «商法».«営業所» → «第十九条の四第五項の措置の方法»
-attribute [provision "34_2_32/1", term "事業年度の末日" paraphrase "事業年度経過後六月以内" en "last day of the business year to which the document relates"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_書面に係る事業年度の末日»
-attribute [provision "34_2_32/1", term "縦覧を開始した日" paraphrase "事業年度経過後六月以内に開始し" en "date public inspection began"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_縦覧を開始した日»
-attribute [provision "34_2_32/1", term "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供した" paraphrase "当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "has kept the documents available for public inspection until inspection of the next business year's documents began"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_翌事業年度の縦覧書類の縦覧開始まで縦覧に供した»
-attribute [provision "34_2_32/2", term "顧客の求め" paraphrase "顧客の求めに応じ" en "requests of customers"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_顧客の求め»
-attribute [provision "34_2_32/2", term "求めをした顧客" paraphrase "顧客の求めに応じ" en "customer who made the request"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_求めをした顧客»
-attribute [provision "34_2_32/2", term "示したものの別" paraphrase "日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録" en "kind of item shown"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_示したもの»
-attribute [provision "34_2_32/2", term "日本語で示した事項" paraphrase "事業の概況並びに貸借対照表及び損益計算書" en "matters shown in Japanese"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_日本語で示した事項»
-attribute [provision "34_2_32/4", term "承認を受けようとする" paraphrase "前項の規定による承認を受けようとするとき" en "intends to obtain the approval of postponement"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_延期の承認を受けようとする»
-attribute [provision "34_2_32/3", term "縦覧の開始の延期の承認" actor "金融庁長官" paraphrase "承認を受けて、当該縦覧の開始を延期することができる" en "approvals of postponing the start of public inspection"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_縦覧の開始の延期の承認»
-attribute [provision "34_2_32/4", term "承認申請書" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出" en "written applications for approval submitted"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_承認申請書»
-attribute [provision "34_2_32/6", term "措置の方法" paraphrase "紙面又は映像面に表示する方法" en "method of the measure"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_営業所においてとつた措置»
+    Ref «商法».«営業所» → Bool
+attribute [provision "34_2_32/1", term "当該所属外国銀行又は当該所属外国銀行を子会社とする外国銀行持株会社の事業年度経過" en "the end of the business year of the principal foreign bank or its foreign bank holding company"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_書面に係る事業年度の末日»
+attribute [provision "34_2_32/1", term "開始し" en "start (public inspection)"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_縦覧を開始した日»
+attribute [provision "34_2_32/1", term "当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供し" en "keep available for public inspection until public inspection of the respective documents for the next business year starts"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_翌事業年度の縦覧書類の縦覧開始まで縦覧に供した»
+attribute [provision "34_2_32/2", term "顧客の求め" en "requests of customers"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_顧客の求め»
+attribute [provision "34_2_32/2", term "顧客" en "customer"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_求めをした顧客»
+attribute [provision "34_2_32/2", term "日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示" en "show a document written in Japanese or an electronic or magnetic record of the matters to be stated in it"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_示した»
+attribute [provision "34_2_32/2", term "その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書" en "the overview of business, balance sheet and profit and loss statement of the principal foreign bank and its foreign bank holding company (matters shown)"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_日本語で示した事項»
+attribute [provision "34_2_32/3", term "やむを得ない理由により第一項に規定する期間までに縦覧書類の縦覧を開始できない" en "cannot start public inspection of the documents by the period prescribed in paragraph (1) for an unavoidable reason"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_やむを得ない理由により縦覧を開始できない»
+attribute [provision "34_2_32/4", term "承認を受けようとする" en "intends to obtain the approval"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_延期の承認を受けようとする»
+attribute [provision "34_2_32/3", term "承認を受け" actor "金融庁長官" en "obtain the approval"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_縦覧の開始の延期の承認»
+attribute [provision "34_2_32/4", term "承認申請書" en "written applications for approval"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_承認申請書»
+attribute [provision "34_2_32/6", term "方法" en "method (of the measure taken at the business office)"] «銀行法施行規則».«第三十四条の二の三十二の事実».«第三十四条の二の三十二_営業所においてとつた措置»
 
 /-! ## 第一項 縦覧書類 -/
 
 /-- 第一項: 縦覧をする者がその外国銀行代理業務を営む外国銀行代理銀行である。 -/
-@[provision "34_2_32/1"]
+@[provision "34_2_32/1", term "外国銀行代理銀行" en "foreign bank agency bank"]
 def «第三十四条の二の三十二_外国銀行代理銀行» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の六_外国銀行代理銀行» w.«to第五十二条の二の六の事実» «外国銀行代理銀行» «外国銀行代理業務»
@@ -160,8 +154,8 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 （法第五十二条の二の六第一項）がその事業年度ごとに作成した書面であつて、その業務及び財産の状況に関する事項を
 記載したもの（法第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類
 又はこれに類するものであつて、日本語又は英語により記載したものに限る。）をいう。 -/
-@[provision "34_2_32/1", term "縦覧書類" context "所属外国銀行"
-    en "documents for public inspection (principal foreign bank)"]
+@[provision "34_2_32/1", term "その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社（法第五十二条の二の六第一項に規定する外国銀行持株会社をいう。以下この条において同じ。）がその事業年度ごとに作成した書面であつて、当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（法第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は英語により記載したものに限る。以下この条において「縦覧書類」という"
+    en "documents prepared by the principal foreign bank and its foreign bank holding company for each business year stating matters on their business and assets (limited to explanatory documents or the like in Japanese or English; \"documents for public inspection\")"]
 def «第三十四条の二の三十二_縦覧書類» (w : «第三十四条の二の三十二の事実») («外国銀行代理業務» : Ref «業務»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=
   «第五十二条の二の六第一項_縦覧に供すべき書面» w.«to第五十二条の二の六の事実» «外国銀行代理業務» «書面»
@@ -171,12 +165,12 @@ instance (w : «第三十四条の二の三十二の事実») (u : Ref «業務�
   unfold «第三十四条の二の三十二_縦覧書類»; infer_instance
 
 /-- 第一項: 縦覧の開始の期間（事業年度経過後六月以内）。 -/
-@[provision "34_2_32/1", term "事業年度経過後六月以内" context "所属外国銀行の縦覧書類"
-    en "within six months after the end of the business year (principal foreign bank documents)"]
+@[provision "34_2_32/1", term "当該所属外国銀行又は当該所属外国銀行を子会社とする外国銀行持株会社の事業年度経過後六月以内"
+    en "within six months after the end of the business year of the principal foreign bank or its foreign bank holding company"]
 def «第三十四条の二の三十二第一項の縦覧開始期間» : Period := .months 6
 
 /-- 第一項に規定する期間の末日（書類を作成した者の事業年度の経過後六月の末日）。 -/
-@[provision "34_2_32/1"]
+@[provision "34_2_32/3", term "第一項に規定する期間" en "the period prescribed in paragraph (1)"]
 def «第三十四条の二の三十二第一項の期間の末日» (w : «第三十四条の二の三十二の事実»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Date :=
   Period.lastDay (w.«第三十四条の二の三十二_書面に係る事業年度の末日» «縦覧書類»)
@@ -185,7 +179,7 @@ def «第三十四条の二の三十二第一項の期間の末日» (w : «第�
 /-! ## 第三項 延期 -/
 
 /-- 第三項: やむを得ない理由により第一項に規定する期間までに縦覧書類の縦覧を開始できない（判断を要する。）。 -/
-@[provision "34_2_32/3", term "やむを得ない理由" context "所属外国銀行の縦覧書類" en "unavoidable reason (principal foreign bank documents)" status "open"]
+@[provision "34_2_32/3", term "やむを得ない理由により第一項に規定する期間までに縦覧書類の縦覧を開始できない" en "cannot start public inspection by the period prescribed in paragraph (1) for an unavoidable reason" status "open"]
 def «第三十四条の二の三十二_縦覧を開始できないやむを得ない理由» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («縦覧書類» : Ref «第五十二条の二の六の書面») : Prop :=
   w.«第三十四条の二の三十二_やむを得ない理由により縦覧を開始できない» «外国銀行代理銀行» «縦覧書類» = true
@@ -197,7 +191,7 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 /-- 第三項: その承認が、あらかじめ（第一項の期間の末日までに）金融庁長官（金融庁長官の指定する銀行以外の外国銀行
 代理銀行にあつては、本店所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては、福岡財務支局長））がした
 延期の承認である。 -/
-@[provision "34_2_32/3"]
+@[provision "34_2_32/3", term "あらかじめ金融庁長官（金融庁長官の指定する銀行以外の外国銀行代理銀行にあつては、当該外国銀行代理銀行の本店所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受け" en "obtain in advance the approval of the Commissioner of the Financial Services Agency (or the competent Director-General)"]
 def «第三十四条の二の三十二第三項の承認» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («縦覧書類» : Ref «第五十二条の二の六の書面»)
     («承認» : Ref «第十九条の四の延期の承認») : Prop :=
@@ -212,7 +206,8 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 
 /-- 第三項: 外国銀行代理銀行は、やむを得ない理由により第一項に規定する期間までに縦覧書類の縦覧を開始できない
 場合には、あらかじめ金融庁長官等の承認を受けて、縦覧の開始を延期することができる。延期が認められる。 -/
-@[provision "34_2_32/3", term "所属外国銀行の縦覧書類の縦覧の開始の延期" paraphrase "当該縦覧の開始を延期することができる" en "postponement of public inspection of principal foreign bank documents"]
+@[provision "34_2_32/3", term "外国銀行代理銀行は、やむを得ない理由により第一項に規定する期間までに縦覧書類の縦覧を開始できない場合には、あらかじめ金融庁長官（金融庁長官の指定する銀行以外の外国銀行代理銀行にあつては、当該外国銀行代理銀行の本店所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にあつては、福岡財務支局長））の承認を受けて、当該縦覧の開始を延期することができる"
+    en "a foreign bank agency bank that cannot start public inspection by the period for an unavoidable reason may, with prior approval, postpone the start"]
 def «第三十四条の二の三十二第三項の延期が認められる» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Prop :=
@@ -228,7 +223,7 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 
 /-- 第一項・第三項: 縦覧の開始の期限。延期が認められるときは承認により延期された期限（最初の承認による。）、
 そうでなければ第一項の期間の末日。 -/
-@[provision "34_2_32/3"]
+@[provision "34_2_32/3", term "当該縦覧の開始を延期することができる" en "may postpone the start of the public inspection"]
 def «第三十四条の二の三十二の縦覧開始の期限» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Date :=
@@ -244,7 +239,8 @@ def «第三十四条の二の三十二の縦覧開始の期限» (w : «第三�
 /-- 第一項: 外国銀行代理銀行は、縦覧書類の縦覧を、当該所属外国銀行又は外国銀行持株会社の事業年度経過後六月
 以内（第三項の延期が認められるときは延期された期限まで）に開始しなければならない。公衆に対するもので、特定の
 者に対して負うものではない。 -/
-@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の開始" paraphrase "事業年度経過後六月以内に開始し" en "start of public inspection of principal foreign bank documents"]
+@[provision "34_2_32/1", term "外国銀行代理銀行は、その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社（法第五十二条の二の六第一項に規定する外国銀行持株会社をいう。以下この条において同じ。）がその事業年度ごとに作成した書面であつて、当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（法第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は英語により記載したものに限る。以下この条において「縦覧書類」という。）の縦覧を、当該所属外国銀行又は当該所属外国銀行を子会社とする外国銀行持株会社の事業年度経過後六月以内に開始し"
+    en "a foreign bank agency bank shall start public inspection of the documents within six months after the end of the business year"]
 def «第三十四条の二の三十二第一項の縦覧開始義務» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -272,7 +268,8 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 
 /-- 第一項: 外国銀行代理銀行は、縦覧を開始したときは、当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を
 開始するまでの間、公衆の縦覧に供しなければならない（期限のない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "34_2_32/1", term "所属外国銀行の縦覧書類の縦覧の継続" paraphrase "翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない" en "continued public inspection of principal foreign bank documents"]
+@[provision "34_2_32/1", term "外国銀行代理銀行は、その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社（法第五十二条の二の六第一項に規定する外国銀行持株会社をいう。以下この条において同じ。）がその事業年度ごとに作成した書面であつて、当該所属外国銀行又は当該外国銀行持株会社の業務及び財産の状況に関する事項を記載したもの（法第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するものであつて、日本語又は英語により記載したものに限る。以下この条において「縦覧書類」という。）の縦覧を、当該所属外国銀行又は当該所属外国銀行を子会社とする外国銀行持株会社の事業年度経過後六月以内に開始し、当該事業年度の翌事業年度に係るそれぞれの縦覧書類の縦覧を開始するまでの間、公衆の縦覧に供しなければならない"
+    en "a foreign bank agency bank shall start public inspection within six months and keep the documents available until public inspection of the next business year's documents starts"]
 def «第三十四条の二の三十二第一項の縦覧継続義務» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -300,11 +297,11 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 /-! ## 第二項 日本語の書面等の提示 -/
 
 /-- 第二項: 縦覧書類が英語で記載されたものである。 -/
-@[provision "34_2_32/2"]
+@[provision "34_2_32/2", term "縦覧書類が英語で記載されたものである" en "the documents for public inspection are written in English"]
 def «第三十四条の二の三十二第二項_英語の縦覧書類» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理業務» : Ref «業務») («縦覧書類» : Ref «第五十二条の二の六の書面») : Prop :=
   «第三十四条の二の三十二_縦覧書類» w «外国銀行代理業務» «縦覧書類» ∧
-  w.«第五十二条の二の六_記載した言語» «縦覧書類» = .«英語»
+  w.«第五十二条の二の六_記載した言語» «縦覧書類» = some .«英語»
 
 instance (w : «第三十四条の二の三十二の事実») (u : Ref «業務») (d : Ref «第五十二条の二の六の書面») :
     Decidable («第三十四条の二の三十二第二項_英語の縦覧書類» w u d) := by
@@ -314,7 +311,8 @@ instance (w : «第三十四条の二の三十二の事実») (u : Ref «業務�
 銀行及び外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書について、顧客の求めに応じ、日本語で
 記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示さなければならない（その求めをした顧客に
 対して負う、期限の定めのない義務）。 -/
-@[provision "34_2_32/2", term "英語の縦覧書類に係る日本語の書面等の提示" paraphrase "日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示さなければならない" en "presentation of Japanese documents for English-language inspection documents"]
+@[provision "34_2_32/2", term "縦覧書類が英語で記載されたものである場合には、外国銀行代理銀行は、当該縦覧書類に加え、その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書について、顧客の求めに応じ、日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示さなければならない"
+    en "where the documents are in English, the foreign bank agency bank shall, at a customer's request, show in Japanese the overview of business, balance sheet and profit and loss statement"]
 def «第三十四条の二の三十二第二項の提示義務» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») («求め» : Ref «第三十四条の二の三十二の顧客の求め») :
@@ -329,11 +327,11 @@ def «第三十四条の二の三十二第二項の提示義務» (w : «第三�
 
 /-- 第二項: 一の顧客の求めに応じ、日本語で記載された書面又は電磁的記録により、事業の概況、貸借対照表及び
 損益計算書を示した。 -/
-@[provision "34_2_32/2"]
+@[provision "34_2_32/2", term "その所属外国銀行及び当該所属外国銀行を子会社とする外国銀行持株会社に係る事業の概況並びに貸借対照表及び損益計算書について、顧客の求めに応じ、日本語で記載された書面又は当該書面に記載すべき事項を記録した電磁的記録を示"
+    en "show, at the customer's request, the overview of business, balance sheet and profit and loss statement in a Japanese document or record"]
 def «第三十四条の二の三十二第二項_求めに応じて示した» (w : «第三十四条の二の三十二の事実»)
     («求め» : Ref «第三十四条の二の三十二の顧客の求め») : Prop :=
-  w.«第三十四条の二の三十二_示したもの» «求め» ∈
-    [.«日本語で記載された書面», .«記載すべき事項を記録した電磁的記録»] ∧
+  w.«第三十四条の二の三十二_示した» «求め» = true ∧
   .«事業の概況» ∈ w.«第三十四条の二の三十二_日本語で示した事項» «求め» ∧
   .«貸借対照表» ∈ w.«第三十四条の二の三十二_日本語で示した事項» «求め» ∧
   .«損益計算書» ∈ w.«第三十四条の二の三十二_日本語で示した事項» «求め»
@@ -359,9 +357,10 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 /-! ## 第四項 承認申請書の提出 -/
 
 /-- 第四項: 外国銀行代理銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して
-金融庁長官等に提出しなければならない。承認を受けるべき前項の時（第一項の期間の末日）に先立つて行う。前項の
+金融庁長官等に提出しなければならない。期限の定めはない（`.continuing`）。前項の
 承認をする者に対して負う。 -/
-@[provision "34_2_32/4", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認申請書の提出" paraphrase "承認申請書に理由書を添付して金融庁長官等に提出しなければならない" en "submission of the application for approval of postponement (principal foreign bank documents)"]
+@[provision "34_2_32/4", term "外国銀行代理銀行は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない"
+    en "a foreign bank agency bank seeking the approval shall submit an application with a statement of reasons to the Commissioner of the Financial Services Agency, etc."]
 def «第三十四条の二の三十二第四項の承認申請書提出義務» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -371,20 +370,20 @@ def «第三十四条の二の三十二第四項の承認申請書提出義務»
            owedTo := match «第十九条の四第二項の承認をする者» w.«to第十九条の四の事実» «外国銀行代理銀行» with
              | some o => .organ o
              | none => .none
-           deadline := .inAdvanceOf («第三十四条の二の三十二第一項の期間の末日» w «縦覧書類») }
+           deadline := .continuing }
   else none
 
-/-- 第四項の義務を満たす: 期限内に、理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を
+/-- 第四項の義務を満たす: 理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を
 含む。）。 -/
 @[provision "34_2_32/4"]
 def «第三十四条の二の三十二第四項の承認申請書提出義務を満たす» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») : Prop :=
-  ∀ d ∈ («第三十四条の二の三十二第四項の承認申請書提出義務» w «外国銀行代理銀行» «外国銀行代理業務»
+  ∀ _d ∈ («第三十四条の二の三十二第四項の承認申請書提出義務» w «外国銀行代理銀行» «外国銀行代理業務»
       «縦覧書類»).toList,
     ∃ a ∈ w.«第三十四条の二の三十二_承認申請書» «外国銀行代理銀行» «縦覧書類»,
-      d.deadline.metBy (w.«第十九条の四_承認申請書を提出した日» a) false = true ∧
-      «第十九条の四_理由書を添付して金融庁長官等に提出した» w.«to第十九条の四の事実» a
+      «金融庁長官等» w.«to金融庁長官等の事実» (w.«第十九条の四_承認申請書を提出した先» a) ∧
+      w.«第十九条の四_承認申請書に理由書を添付した» a = true
 
 instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法».«人») (u : Ref «業務»)
     (d : Ref «第五十二条の二の六の書面») :
@@ -395,7 +394,7 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 
 /-- 第五項: 前項の規定による承認の申請があつた（外国銀行代理銀行が、承認を受けようとして、その承認申請書を
 金融庁長官等に提出した。）。 -/
-@[provision "34_2_32/5"]
+@[provision "34_2_32/5", term "前項の規定による承認の申請があつた" en "an application for approval under the preceding paragraph has been filed"]
 def «第三十四条の二の三十二第四項の承認の申請があつた» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») («承認申請書» : Ref «第十九条の四の承認申請書») : Prop :=
@@ -412,7 +411,8 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 /-- 第五項: 金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした外国銀行代理銀行が第一項の
 規定による縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査するものとする。期限の定めは
 ない。申請書の提出を受けた金融庁長官等が、申請をした外国銀行代理銀行に対して負う。 -/
-@[provision "34_2_32/5", term "所属外国銀行の縦覧書類の縦覧の開始の延期の承認の審査" paraphrase "やむを得ない理由があるかどうかを審査するものとする" en "examination of an application for approval of postponement (principal foreign bank documents)"]
+@[provision "34_2_32/5", term "金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした外国銀行代理銀行が第一項の規定による縦覧の開始を延期することについてやむを得ない理由があるかどうかを審査するものとする"
+    en "on an application, the Commissioner of the Financial Services Agency, etc. shall examine whether the applicant has an unavoidable reason for postponing the start of public inspection"]
 def «第三十四条の二の三十二第五項の審査義務» (w : «第三十四条の二の三十二の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («縦覧書類» : Ref «第五十二条の二の六の書面») («承認申請書» : Ref «第十九条の四の承認申請書») :
@@ -444,12 +444,11 @@ instance (w : «第三十四条の二の三十二の事実») (p : Ref «民法�
 /-- 第六項: 法第五十二条の二の六第二項に規定する内閣府令で定めるものは、電磁的記録に記録された事項又は当該
 電磁的記録に記録された事項を掲載したウェブサイトのアドレス（二次元コードその他のこれに代わるものを含む。）を
 紙面又は映像面に表示する方法とする。その営業所においてとつた措置がこれに当たる。 -/
-@[provision "34_2_32/6", term "法第五十二条の二の六第二項に規定する内閣府令で定めるもの"
-    en "measures specified by Cabinet Office Ordinance under Article 52-2-6(2) of the Act", defines «銀行法».«第五十二条の二の六第二項_内閣府令で定める措置»]
+@[provision "34_2_32/6", term "法第五十二条の二の六第二項に規定する内閣府令で定めるものは、電磁的記録に記録された事項又は当該電磁的記録に記録された事項を掲載したウェブサイトのアドレス（二次元コードその他のこれに代わるものを含む。）を紙面又は映像面に表示する方法とする"
+    en "the measures specified by Cabinet Office Order under Article 52-2-6(2) of the Act are the method of displaying on paper or a screen the matters recorded in the electromagnetic record or the address of the website carrying them (including a two-dimensional code or other substitute)", defines «銀行法».«第五十二条の二の六第二項_内閣府令で定める措置»]
 def «法第五十二条の二の六第二項の内閣府令で定める措置» (w : «第三十四条の二の三十二の事実»)
     («営業所» : Ref «商法».«営業所») : Prop :=
-  w.«第三十四条の二の三十二_営業所においてとつた措置» «営業所» ∈
-    [.«記録された事項を紙面又は映像面に表示する», .«ウェブサイトのアドレスを紙面又は映像面に表示する»]
+  w.«第三十四条の二の三十二_営業所においてとつた措置» «営業所» = true
 
 instance (w : «第三十四条の二の三十二の事実») (o : Ref «商法».«営業所») :
     Decidable («法第五十二条の二の六第二項の内閣府令で定める措置» w o) := by

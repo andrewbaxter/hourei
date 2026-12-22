@@ -17,7 +17,7 @@ import Law.L357CO0000000040.Art12_2
 * 法第四十七条の二の義務は同条の `«第四十七条の二_資産の国内保有義務»` 等を、本条により算定した額を入れた
   同条の状況と本条の額について呼ぶ。
 * 第二号の特殊の関係のある者（第十二条の二第一号から第五号までに掲げる者）は施行令第十二条の二の
-  `«第十二条の二_第一号から第n号までの要件のいずれか»`（n = 5）で判断する。第一号から第五号までに掲げる者の
+  第一号から第五号までの定義（`«第十二条の二第一号の要件»`〜`«第十二条の二第五号に掲げる者»`）の論理和で判断する。第一号から第五号までに掲げる者の
   全体は除外前の各号の要件の論理和に等しい。
 * 「金融庁長官が別に定める国内の金融機関」（告示）と第九号の「内閣府令で定めるもの」は委任事項、第十号の
   「金融庁長官が適当と認める」は判断を要する事項とする。
@@ -51,12 +51,12 @@ open «銀行法»
 /-! ## 事実 -/
 
 /-- 第一項: 外国銀行支店が保有する資産の一（預け金、預金、債券、受益権、貸付金等の一つ一つ）。 -/
-@[provision "13/1", entity]
+@[provision "13/1", term "外国銀行支店の資産" en "asset of the foreign bank branch", entity]
 structure «第十三条_外国銀行支店の資産» where
   deriving Repr, DecidableEq
 
 /-- 第一項各号: 外国銀行支店が保有する資産の種類。 -/
-@[provision "13/1"]
+@[provision "13/1", term "次に掲げる資産" en "the following assets"]
 inductive «第十三条_資産の種類» where
   /-- 第一号: 日本銀行に対する預け金。 -/
   | «日本銀行に対する預け金»
@@ -81,6 +81,17 @@ inductive «第十三条_資産の種類» where
   /-- 第一号から第九号までに掲げる種類以外の資産。 -/
   | «その他の資産»
   deriving Repr, DecidableEq
+attribute [provision "13/1/1", term "日本銀行に対する預け金" en "deposits with the Bank of Japan"] «銀行法施行令».«第十三条_資産の種類».«日本銀行に対する預け金»
+attribute [provision "13/1/2", term "現金" en "cash"] «銀行法施行令».«第十三条_資産の種類».«現金»
+attribute [provision "13/1/2", term "預金及び貯金" en "deposits and savings"] «銀行法施行令».«第十三条_資産の種類».«金融機関に対する預金又は貯金»
+attribute [provision "13/1/3", term "国債" en "national government bonds"] «銀行法施行令».«第十三条_資産の種類».«国債»
+attribute [provision "13/1/4", term "地方債" en "local government bonds"] «銀行法施行令».«第十三条_資産の種類».«地方債»
+attribute [provision "13/1/5", term "特別の法律により法人の発行する債券" en "bonds issued by a corporation under a special Act"] «銀行法施行令».«第十三条_資産の種類».«特別の法律により法人の発行する債券»
+attribute [provision "13/1/6", term "特別の法律により設立された法人の発行する出資証券" en "investment securities issued by a corporation established under a special Act"] «銀行法施行令».«第十三条_資産の種類».«特別の法律により設立された法人の発行する出資証券»
+attribute [provision "13/1/7", term "金銭信託の受益権" en "beneficial interests in money trusts"] «銀行法施行令».«第十三条_資産の種類».«金銭信託の受益権»
+attribute [provision "13/1/8", term "担保付社債" en "secured corporate bonds"] «銀行法施行令».«第十三条_資産の種類».«担保付社債»
+attribute [provision "13/1/9", term "貸付金" en "loans"] «銀行法施行令».«第十三条_資産の種類».«貸付金»
+attribute [provision "13/1/10", term "その他金融庁長官が適当と認める資産" en "other assets the Commissioner of the Financial Services Agency finds appropriate"] «銀行法施行令».«第十三条_資産の種類».«その他の資産»
 
 /-- 第十三条の判断に必要な、外国銀行支店とその保有する資産に関する事実（第十二条の二の状況を拡張する。）。 -/
 @[provision "13/1", situation]
@@ -111,25 +122,20 @@ structure «第十三条の外国銀行支店の資産の事実» extends «第�
   «第十三条_内閣府令で定める貸付金に該当する» : Ref «第十三条_外国銀行支店の資産» → Bool
   /-- 第十号: 金融庁長官がその資産を適当と認めるか（判断を要する事項）。 -/
   «第十三条_金融庁長官が適当と認める» : Ref «第十三条_外国銀行支店の資産» → Bool
-attribute [provision "13/1", term "資産の種類" paraphrase "次に掲げる資産" en "kind of asset"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_資産の種類の別»
-attribute [provision "13/1", term "資産の額" paraphrase "次に掲げる資産" en "amount of the asset"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_資産の額»
+attribute [provision "13/1", term "外国銀行支店の資産" en "assets of the foreign bank branch"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_保有する資産»
+attribute [provision "13/1", term "次に掲げる資産" en "which of the following assets it is"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_資産の種類の別»
+attribute [provision "13/1", term "外国銀行支店の資産の保有" en "amount of the asset held by the foreign bank branch"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_資産の額»
 attribute [provision "13/1", term "国内において保有する" en "is held in Japan"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_国内において保有している»
-attribute [provision "13/1/2", term "預入先の金融機関" paraphrase "金融庁長官が別に定める国内の金融機関" en "financial institution with which the deposit is made"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_預入先の金融機関»
-attribute [provision "13/1/8", term "担保付社債を発行する会社" paraphrase "国内の会社の担保付社債" en "company issuing the secured bonds"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_担保付社債の発行会社»
-attribute [provision "13/1/9", term "貸付けの相手方" paraphrase "国内に住所又は居所を有する者に対する貸付金" en "borrower of the loan"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_貸付けの相手方»
+attribute [provision "13/1/2", term "金融庁長官が別に定める国内の金融機関（当該外国銀行支店に係る第十二条の二に規定する特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）を除く。）に対する預金及び貯金" en "the financial institution with which the deposit or savings is made"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_預入先の金融機関»
+attribute [provision "13/1/2", term "金融庁長官が別に定める国内の金融機関" en "is a domestic financial institution separately specified by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_金融庁長官が別に定める国内の金融機関である»
+attribute [provision "13/1/7", term "金融機関の信託業務の兼営等に関する法律（昭和十八年法律第四十三号）第六条の規定により元本の補塡の契約をしている" en "with a contract for compensation of principal under Article 6 of the Act on Concurrent Operation of Trust Business by Financial Institutions"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_兼営法第六条の規定により元本の補塡の契約をしている»
+attribute [provision "13/1/8", term "金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行する" en "issues shares listed on a financial instruments exchange prescribed in Article 2(16) of the Financial Instruments and Exchange Act"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_金融商品取引所に上場されている株式を発行している»
+attribute [provision "13/1/9", term "内閣府令で定めるもの" en "is specified by Cabinet Office Order"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_内閣府令で定める貸付金に該当する»
+attribute [provision "13/1/8", term "国内の会社の担保付社債" en "the company whose secured corporate bonds they are"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_担保付社債の発行会社»
+attribute [provision "13/1/9", term "国内に住所又は居所を有する者に対する貸付金" en "the borrower of the loan"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_貸付けの相手方»
 attribute [provision "13/1/10", term "金融庁長官が適当と認める" actor "金融庁長官" en "found appropriate by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十三条の外国銀行支店の資産の事実».«第十三条_金融庁長官が適当と認める»
 
 /-! ## 第一項各号 -/
-
-/-- 第一項第一号: 日本銀行に対する預け金。 -/
-@[provision "13/1/1"]
-def «第十三条第一項第一号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_資産の種類の別» «資産» = .«日本銀行に対する預け金»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第一号» w a) := by
-  unfold «第十三条第一項第一号»; infer_instance
 
 /-- 第一項第二号: 金融庁長官が別に定める国内の金融機関（告示。委任事項）。 -/
 @[provision "13/1/2", term "金融庁長官が別に定める国内の金融機関"
@@ -145,10 +151,14 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (p : Ref 
 
 /-- 第一項第二号括弧書: 預入先が、当該外国銀行支店に係る第十二条の二に規定する特殊の関係のある者
 （同条第一号から第五号までに掲げる者に限る。）である。 -/
-@[provision "13/1/2"]
+@[provision "13/1/2", term "当該外国銀行支店に係る第十二条の二に規定する特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）"
+    en "a person having a special relationship with the foreign bank branch prescribed in Article 12-2 (limited to persons listed in items 1 through 5 of that Article)"]
 def «第十三条_預入先が特殊の関係のある者である» (w : «第十三条の外国銀行支店の資産の事実»)
     («外国銀行» «金融機関» : Ref «民法».«人») : Prop :=
-  «第十二条の二_第一号から第n号までの要件のいずれか» w.«to第十二条の二の事実» 5 «外国銀行» «金融機関»
+  let v := w.«to第十二条の二の事実»
+  «第十二条の二第一号の要件» v «外国銀行» «金融機関» ∨ «第十二条の二第二号の要件» v «外国銀行» «金融機関» ∨
+    «第十二条の二第三号に掲げる者» v «外国銀行» «金融機関» ∨ «第十二条の二第四号の要件» v «外国銀行» «金融機関» ∨
+    «第十二条の二第五号に掲げる者» v «外国銀行» «金融機関»
 
 instance (w : «第十三条の外国銀行支店の資産の事実») (f p : Ref «民法».«人») :
     Decidable («第十三条_預入先が特殊の関係のある者である» w f p) := by
@@ -156,7 +166,8 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (f p : Re
 
 /-- 第一項第二号: 現金並びに金融庁長官が別に定める国内の金融機関（当該外国銀行支店に係る第十二条の二に
 規定する特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）を除く。）に対する預金及び貯金。 -/
-@[provision "13/1/2"]
+@[provision "13/1/2", term "現金並びに金融庁長官が別に定める国内の金融機関（当該外国銀行支店に係る第十二条の二に規定する特殊の関係のある者（同条第一号から第五号までに掲げる者に限る。）を除く。）に対する預金及び貯金"
+    en "cash, and deposits and savings with domestic financial institutions separately specified by the Commissioner of the Financial Services Agency (excluding persons having a special relationship with the foreign bank branch prescribed in Article 12-2 (limited to persons listed in items 1 through 5 of that Article))"]
 def «第十三条第一項第二号» (w : «第十三条の外国銀行支店の資産の事実») («外国銀行» : Ref «民法».«人»)
     («資産» : Ref «第十三条_外国銀行支店の資産») : Prop :=
   w.«第十三条_資産の種類の別» «資産» = .«現金» ∨
@@ -168,51 +179,11 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (f : Ref 
     (a : Ref «第十三条_外国銀行支店の資産») : Decidable («第十三条第一項第二号» w f a) := by
   unfold «第十三条第一項第二号»; infer_instance
 
-/-- 第一項第三号: 国債。 -/
-@[provision "13/1/3"]
-def «第十三条第一項第三号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_資産の種類の別» «資産» = .«国債»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第三号» w a) := by
-  unfold «第十三条第一項第三号»; infer_instance
-
-/-- 第一項第四号: 地方債。 -/
-@[provision "13/1/4"]
-def «第十三条第一項第四号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_資産の種類の別» «資産» = .«地方債»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第四号» w a) := by
-  unfold «第十三条第一項第四号»; infer_instance
-
-/-- 第一項第五号: 特別の法律により法人の発行する債券。 -/
-@[provision "13/1/5"]
-def «第十三条第一項第五号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_資産の種類の別» «資産» = .«特別の法律により法人の発行する債券»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第五号» w a) := by
-  unfold «第十三条第一項第五号»; infer_instance
-
-/-- 第一項第六号: 特別の法律により設立された法人の発行する出資証券。 -/
-@[provision "13/1/6"]
-def «第十三条第一項第六号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_資産の種類の別» «資産» = .«特別の法律により設立された法人の発行する出資証券»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第六号» w a) := by
-  unfold «第十三条第一項第六号»; infer_instance
-
 -- PLACEHOLDER 318AC0000000043:6 «第十三条_兼営法第六条の元本の補塡の契約をしている金銭信託»
 /-- 金融機関の信託業務の兼営等に関する法律第六条の規定により元本の補塡の契約をしている金銭信託（同法は
 未符号化。それまでは入力による。）。 -/
-@[provision "13/1/7", term "元本の補塡の契約をしている金銭信託（兼営法第六条）"
-    en "money trust with a contract for compensation of principal (Art. 6 of the Act on Concurrent Operation of Trust Business)"
+@[provision "13/1/7", term "金融機関の信託業務の兼営等に関する法律（昭和十八年法律第四十三号）第六条の規定により元本の補塡の契約をしている"
+    en "with a contract for compensation of principal under Article 6 of the Act on Concurrent Operation of Trust Business by Financial Institutions (Act No. 43 of 1943)"
     status "external"]
 def «第十三条_兼営法第六条の元本の補塡の契約をしている金銭信託» (w : «第十三条の外国銀行支店の資産の事実»)
     («資産» : Ref «第十三条_外国銀行支店の資産») : Prop :=
@@ -224,7 +195,8 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref 
 
 /-- 第一項第七号: 金融機関の信託業務の兼営等に関する法律第六条の規定により元本の補塡の契約をしている
 金銭信託の受益権。 -/
-@[provision "13/1/7"]
+@[provision "13/1/7", term "金融機関の信託業務の兼営等に関する法律（昭和十八年法律第四十三号）第六条の規定により元本の補塡の契約をしている金銭信託の受益権"
+    en "beneficial interests in money trusts with a contract for compensation of principal under Article 6 of the Act on Concurrent Operation of Trust Business by Financial Institutions (Act No. 43 of 1943)"]
 def «第十三条第一項第七号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
     Prop :=
   w.«第十三条_資産の種類の別» «資産» = .«金銭信託の受益権» ∧
@@ -237,8 +209,8 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref 
 -- PLACEHOLDER 323AC0000000025:2/16 «第十三条_金融商品取引所に上場されている株式を発行する»
 /-- 金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行する（同法は未符号化。
 それまでは入力による。）。 -/
-@[provision "13/1/8", term "金融商品取引所に上場されている株式を発行する"
-    en "issuing shares listed on a financial instruments exchange" status "external"]
+@[provision "13/1/8", term "金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行する"
+    en "issuing shares listed on a financial instruments exchange prescribed in Article 2(16) of the Financial Instruments and Exchange Act" status "external"]
 def «第十三条_金融商品取引所に上場されている株式を発行する» (w : «第十三条の外国銀行支店の資産の事実»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十三条_金融商品取引所に上場されている株式を発行している» «会社» = true
@@ -249,7 +221,8 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (p : Ref 
 
 /-- 第一項第八号: 金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行する
 国内の会社の担保付社債。 -/
-@[provision "13/1/8"]
+@[provision "13/1/8", term "金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行する国内の会社の担保付社債"
+    en "secured corporate bonds of domestic companies issuing shares listed on a financial instruments exchange prescribed in Article 2(16) of the Financial Instruments and Exchange Act"]
 def «第十三条第一項第八号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
     Prop :=
   w.«第十三条_資産の種類の別» «資産» = .«担保付社債» ∧
@@ -261,8 +234,7 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref 
   unfold «第十三条第一項第八号»; infer_instance
 
 /-- 第一項第九号: 内閣府令で定める貸付金（委任事項）。 -/
-@[provision "13/1/9", term "国内に住所又は居所を有する者に対する貸付金であつて内閣府令で定めるもの"
-    en "loans to persons domiciled or resident in Japan specified by Cabinet Office Ordinance"
+@[provision "13/1/9", term "内閣府令で定めるもの" en "those specified by Cabinet Office Order"
     status "delegated"]
 def «第十三条_内閣府令で定める貸付金» (w : «第十三条の外国銀行支店の資産の事実»)
     («資産» : Ref «第十三条_外国銀行支店の資産») : Prop :=
@@ -273,7 +245,8 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref 
   unfold «第十三条_内閣府令で定める貸付金»; infer_instance
 
 /-- 第一項第九号: 国内に住所又は居所を有する者に対する貸付金であつて内閣府令で定めるもの。 -/
-@[provision "13/1/9"]
+@[provision "13/1/9", term "国内に住所又は居所を有する者に対する貸付金であつて内閣府令で定めるもの"
+    en "loans to persons domiciled or resident in Japan that are specified by Cabinet Office Order"]
 def «第十三条第一項第九号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
     Prop :=
   w.«第十三条_資産の種類の別» «資産» = .«貸付金» ∧
@@ -285,43 +258,24 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref 
     Decidable («第十三条第一項第九号» w a) := by
   unfold «第十三条第一項第九号»; infer_instance
 
-/-- 第一項第十号: その他金融庁長官が適当と認める資産（判断を要する事項）。 -/
-@[provision "13/1/10", term "金融庁長官が適当と認める資産"
-    en "assets the Commissioner of the Financial Services Agency finds appropriate" status "open"]
-def «第十三条第一項第十号» (w : «第十三条の外国銀行支店の資産の事実») («資産» : Ref «第十三条_外国銀行支店の資産») :
-    Prop :=
-  w.«第十三条_金融庁長官が適当と認める» «資産» = true
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (a : Ref «第十三条_外国銀行支店の資産») :
-    Decidable («第十三条第一項第十号» w a) := by
-  unfold «第十三条第一項第十号»; infer_instance
-
 /-! ## 第一項 -/
 
-/-- 第一項: 資産が次に掲げる資産（第一号から第十号まで）のいずれかである。 -/
-@[provision "13/1"]
-def «第十三条第一項各号に掲げる資産» (w : «第十三条の外国銀行支店の資産の事実») («外国銀行» : Ref «民法».«人»)
-    («資産» : Ref «第十三条_外国銀行支店の資産») : Prop :=
-  «第十三条第一項第一号» w «資産» ∨
-  «第十三条第一項第二号» w «外国銀行» «資産» ∨
-  «第十三条第一項第三号» w «資産» ∨
-  «第十三条第一項第四号» w «資産» ∨
-  «第十三条第一項第五号» w «資産» ∨
-  «第十三条第一項第六号» w «資産» ∨
-  «第十三条第一項第七号» w «資産» ∨
-  «第十三条第一項第八号» w «資産» ∨
-  «第十三条第一項第九号» w «資産» ∨
-  «第十三条第一項第十号» w «資産»
-
-instance (w : «第十三条の外国銀行支店の資産の事実») (f : Ref «民法».«人»)
-    (a : Ref «第十三条_外国銀行支店の資産») : Decidable («第十三条第一項各号に掲げる資産» w f a) := by
-  unfold «第十三条第一項各号に掲げる資産»; infer_instance
-
 /-- 第一項: 資産が、各号に掲げる資産であつて国内において保有しているものである。 -/
-@[provision "13/1"]
+@[provision "13/1", term "次に掲げる資産を国内において保有する"
+    en "hold the following assets in Japan"]
 def «第十三条第一項_国内において保有する各号に掲げる資産» (w : «第十三条の外国銀行支店の資産の事実»)
     («外国銀行» : Ref «民法».«人») («資産» : Ref «第十三条_外国銀行支店の資産») : Prop :=
-  w.«第十三条_国内において保有している» «資産» = true ∧ «第十三条第一項各号に掲げる資産» w «外国銀行» «資産»
+  w.«第十三条_国内において保有している» «資産» = true ∧
+  (w.«第十三条_資産の種類の別» «資産» = .«日本銀行に対する預け金» ∨
+    «第十三条第一項第二号» w «外国銀行» «資産» ∨
+    w.«第十三条_資産の種類の別» «資産» = .«国債» ∨
+    w.«第十三条_資産の種類の別» «資産» = .«地方債» ∨
+    w.«第十三条_資産の種類の別» «資産» = .«特別の法律により法人の発行する債券» ∨
+    w.«第十三条_資産の種類の別» «資産» = .«特別の法律により設立された法人の発行する出資証券» ∨
+    «第十三条第一項第七号» w «資産» ∨
+    «第十三条第一項第八号» w «資産» ∨
+    «第十三条第一項第九号» w «資産» ∨
+    (w.«第十三条_資産の種類の別» «資産» = .«その他の資産» ∧ w.«第十三条_金融庁長官が適当と認める» «資産» = true))
 
 instance (w : «第十三条の外国銀行支店の資産の事実») (f : Ref «民法».«人»)
     (a : Ref «第十三条_外国銀行支店の資産») :
@@ -331,7 +285,9 @@ instance (w : «第十三条の外国銀行支店の資産の事実») (f : Ref 
 /-- 第一項: 法第四十七条の二の規定による外国銀行支店の資産の保有は、次に掲げる資産を国内において保有する
 ことにより行わなければならない。同条の資産の額は、外国銀行支店（一の銀行とみなされる者）が保有する資産の
 うち各号に掲げる資産で国内において保有しているものの額の合計とする（円）。 -/
-@[provision "13/1", defines «銀行法».«第四十七条の二_国内において保有する資本金に対応する資産の額»]
+@[provision "13/1", term "外国銀行支店の資産の保有"
+    en "the holding of assets by the foreign bank branch (its amount)",
+    defines «銀行法».«第四十七条の二_国内において保有する資本金に対応する資産の額»]
 def «第十三条第一項_国内において保有する資産の額» (w : «第十三条の外国銀行支店の資産の事実»)
     («外国銀行» : Ref «民法».«人») : Nat :=
   (((w.«第十三条_保有する資産» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)).filter
@@ -341,14 +297,15 @@ def «第十三条第一項_国内において保有する資産の額» (w : «
 /-! ## 第二項 -/
 
 /-- 第二項: 法第四十七条の二に規定する政令で定める額は、二十億円とする。 -/
-@[provision "13/2", term "法第四十七条の二に規定する政令で定める額"
-    en "amount specified by Cabinet Order under Art. 47-2 of the Act", defines «銀行法».«第四十七条の二_政令で定める額»]
+@[provision "13/2", term "法第四十七条の二に規定する政令で定める額は、二十億円とする"
+    en "the amount specified by Cabinet Order under Article 47-2 of the Act is two billion yen", defines «銀行法».«第四十七条の二_政令で定める額»]
 def «第十三条第二項_政令で定める額» : Nat := 2000000000
 
 /-! ## 法第四十七条の二の適用 -/
 
 /-- 本条により算定した額を入れた法第四十七条の二の状況（外国銀行支店の算定額を本条で算定する。）。 -/
-@[provision "13/1"]
+@[provision "13/1", term "法第四十七条の二の規定による外国銀行支店の資産の保有"
+    en "the holding of assets by the foreign bank branch under Article 47-2 of the Act"]
 def «第十三条_法第四十七条の二の事実» (w : «第十三条の外国銀行支店の資産の事実») («外国銀行» : Ref «民法».«人») :
     «第四十七条の二の事実» :=
   { «to第四十七条の外国銀行の事実» := w.«to第四十七条の外国銀行の事実»
@@ -357,14 +314,15 @@ def «第十三条_法第四十七条の二の事実» (w : «第十三条の外
 
 /-- 第一項: 外国銀行支店は、法第四十七条の二の資産の保有を、各号に掲げる資産を国内において保有することに
 より行わなければならない（法第四十七条の二と同じく常時の義務）。 -/
-@[provision "13/1", term "次に掲げる資産を国内において保有すること" en "holding of the listed assets in Japan"]
+@[provision "13/1", term "法第四十七条の二の規定による外国銀行支店の資産の保有は、次に掲げる資産を国内において保有することにより行わなければならない"
+    en "the holding of assets by a foreign bank branch under Article 47-2 of the Act must be done by holding the following assets in Japan"]
 def «第十三条第一項_資産の保有の義務» (w : «第十三条の外国銀行支店の資産の事実») («外国銀行» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第四十七条の二_資産の国内保有義務» («第十三条_法第四十七条の二の事実» w «外国銀行») «外国銀行»
 
 /-- 第一項・第二項: 外国銀行支店が、各号に掲げる資産を国内において、二十億円以上保有している
 （法第四十七条の二の義務を満たす。）。 -/
-@[provision "13/2"]
+@[provision "13/1"]
 def «第十三条_資産の保有の義務を満たす» (w : «第十三条の外国銀行支店の資産の事実») («外国銀行» : Ref «民法».«人») :
     Prop :=
   «第四十七条の二_資産の国内保有義務を満たす» «第十三条第二項_政令で定める額»

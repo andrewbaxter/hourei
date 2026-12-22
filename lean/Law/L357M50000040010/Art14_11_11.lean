@@ -34,7 +34,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第十四条の十一の十一: 特定投資家として取り扱うよう申し出た法人（申出者）が同意を行う書面の記載に関する事実
 （申出ごと）。 -/
-@[provision "14_11_11/1", situation]
+@[provision "14_11_11", situation]
 structure «第十四条の十一の十一の同意を行う書面の事実» extends «第十三条の四_第三十四条の三の申出の事実» where
   /-- 第一項: 法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる
   規定は、対象契約に関して申出者が当該各号に定める者である場合（同条ただし書に規定する場合を除く。）には
@@ -53,9 +53,10 @@ structure «第十四条の十一の十一の同意を行う書面の事実» ex
   第九項の規定による申出ができる旨を書面に記載したか。 -/
   «第十四条の十一の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した» :
     Ref «第十三条の四_特定投資家として取り扱う申出» → Bool
-attribute [provision "14_11_11/2/1", term "期限日以前に締結した対象契約に関して行う行為については期限日後も申出者を特定投資家として取り扱う旨を記載した" paraphrase "申出者を特定投資家として取り扱う旨" en "has stated that, for acts relating to target contracts concluded on or before the expiry date, the applicant will be treated as a professional investor even after the expiry date"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_期限日以前に締結した対象契約に基づく行為は期限日後も特定投資家として取り扱う旨を記載した»
-attribute [provision "14_11_11/2/2", term "申出者は承諾を行つた銀行のみから特定投資家として取り扱われることになる旨を記載した" paraphrase "申出者は、法第十三条の四において準用する金融商品取引法第三十四条の三第二項の規定による承諾を行つた銀行のみから対象契約に関して特定投資家として取り扱われることになる旨" en "has stated that the applicant will be treated as a professional investor only by the bank that gave its consent"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_承諾を行つた銀行のみから特定投資家として取り扱われる旨を記載した»
-attribute [provision "14_11_11/2/3", term "申出者は承諾日以後いつでも第三十四条の三第九項の規定による申出ができる旨を記載した" paraphrase "申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の三第九項の規定による申出ができる旨" en "has stated that the applicant may make a request under Article 34-3(9) of the Financial Instruments and Exchange Act at any time on or after the consent date"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した»
+attribute [provision "14_11_11/1", term "法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約（同項第二号に規定する対象契約をいう。次項及び第十四条の十一の十二の二において同じ。）に関して申出者（法第十三条の四において準用する金融商品取引法第三十四条の三第二項に規定する申出者をいう。次項において同じ。）が当該各号に定める者である場合（法第十三条の四において準用する金融商品取引法第四十五条ただし書に規定する場合を除く。）には適用されない旨" en "that the provisions listed in the items of Article 45 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act (excluding items 3 and 4) do not apply where, in relation to the target contract, the applicant is a person specified in those items (excluding the cases under the proviso to that Article)"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_第四十五条各号の規定が対象契約に関して適用されない旨を記載した»
+attribute [provision "14_11_11/2/1", term "期限日以前に締結した対象契約に関して法令の規定又は契約の定めに基づいて行う行為については、期限日後に行うものであつても、申出者を特定投資家として取り扱う旨" en "that, for acts performed under laws and regulations or contract terms in relation to target contracts concluded on or before the expiry date, the applicant is treated as a professional investor even if the acts are performed after the expiry date"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_期限日以前に締結した対象契約に基づく行為は期限日後も特定投資家として取り扱う旨を記載した»
+attribute [provision "14_11_11/2/2", term "申出者は、法第十三条の四において準用する金融商品取引法第三十四条の三第二項の規定による承諾を行つた銀行のみから対象契約に関して特定投資家として取り扱われることになる旨" en "that the applicant will be treated as a professional investor in relation to target contracts only by the bank that gave consent under Article 34-3, paragraph 2 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_承諾を行つた銀行のみから特定投資家として取り扱われる旨を記載した»
+attribute [provision "14_11_11/2/3", term "申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の三第九項の規定による申出ができる旨" en "that the applicant may, at any time on or after the consent date, make a request under Article 34-3, paragraph 9 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act"] «銀行法施行規則».«第十四条の十一の十一の同意を行う書面の事実».«第十四条の十一の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した»
 
 /-! ## 第一項 -/
 
@@ -63,7 +64,7 @@ attribute [provision "14_11_11/2/3", term "申出者は承諾日以後いつで�
 事項は、法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、
 対象契約（同項第二号に規定する対象契約をいう。）に関して申出者（同条第二項に規定する申出者をいう。）が当該各号に
 定める者である場合（同条ただし書に規定する場合を除く。）には適用されない旨とする。申出 r の書面にその旨を記載した。 -/
-@[provision "14_11_11/1", term "特定投資家として取り扱う場合の適用の特例の内容として内閣府令で定める事項" context "法人" paraphrase "第三十四条の三第二項第四号イに規定する内閣府令で定める事項" en "matters on the special application of the Act specified by Cabinet Office Ordinance", defines «銀行法».«第十三条の四_第三十四条の三第二項第四号イの事項を記載した»]
+@[provision "14_11_11/1", term "法第十三条の四において準用する金融商品取引法第三十四条の三第二項第四号イに規定する内閣府令で定める事項は、法第十三条の四において準用する金融商品取引法第四十五条各号（第三号及び第四号を除く。）に掲げる規定は、対象契約（同項第二号に規定する対象契約をいう。次項及び第十四条の十一の十二の二において同じ。）に関して申出者（法第十三条の四において準用する金融商品取引法第三十四条の三第二項に規定する申出者をいう。次項において同じ。）が当該各号に定める者である場合（法第十三条の四において準用する金融商品取引法第四十五条ただし書に規定する場合を除く。）には適用されない旨とする" en "the matters specified by Cabinet Office Order under Article 34-3, paragraph 2, item 4 (a) of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act are that the provisions listed in the items of Article 45 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act (excluding items 3 and 4) do not apply where, in relation to the target contract, the applicant is a person specified in those items (excluding the cases under the proviso to that Article)", defines «銀行法».«第十三条の四_第三十四条の三第二項第四号イの事項を記載した»]
 def «第十四条の十一の十一第一項の事項を記載した» (w : «第十四条の十一の十一の同意を行う書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十一_第四十五条各号の規定が対象契約に関して適用されない旨を記載した» r = true
@@ -76,7 +77,7 @@ instance (w : «第十四条の十一の十一の同意を行う書面の事実�
 
 /-- 第二項第一号: 期限日以前に締結した対象契約に関して法令の規定又は契約の定めに基づいて行う行為については、
 期限日後に行うものであつても、申出者を特定投資家として取り扱う旨を記載した。 -/
-@[provision "14_11_11/2/1"]
+@[provision "14_11_11/2/1", term "期限日以前に締結した対象契約に関して法令の規定又は契約の定めに基づいて行う行為については、期限日後に行うものであつても、申出者を特定投資家として取り扱う旨" en "that, for acts performed under laws and regulations or contract terms in relation to target contracts concluded on or before the expiry date, the applicant is treated as a professional investor even if the acts are performed after the expiry date (stated in the document)"]
 def «第十四条の十一の十一第二項第一号の事項を記載した» (w : «第十四条の十一の十一の同意を行う書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十一_期限日以前に締結した対象契約に基づく行為は期限日後も特定投資家として取り扱う旨を記載した»
@@ -88,7 +89,7 @@ instance (w : «第十四条の十一の十一の同意を行う書面の事実�
 
 /-- 第二項第二号: 申出者は、法第十三条の四において準用する金融商品取引法第三十四条の三第二項の規定による承諾を
 行つた銀行のみから対象契約に関して特定投資家として取り扱われることになる旨を記載した。 -/
-@[provision "14_11_11/2/2"]
+@[provision "14_11_11/2/2", term "申出者は、法第十三条の四において準用する金融商品取引法第三十四条の三第二項の規定による承諾を行つた銀行のみから対象契約に関して特定投資家として取り扱われることになる旨" en "that the applicant will be treated as a professional investor in relation to target contracts only by the bank that gave consent under Article 34-3, paragraph 2 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act (stated in the document)"]
 def «第十四条の十一の十一第二項第二号の事項を記載した» (w : «第十四条の十一の十一の同意を行う書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十一_承諾を行つた銀行のみから特定投資家として取り扱われる旨を記載した» r = true
@@ -99,7 +100,7 @@ instance (w : «第十四条の十一の十一の同意を行う書面の事実�
 
 /-- 第二項第三号: 申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の三
 第九項の規定による申出ができる旨を記載した。 -/
-@[provision "14_11_11/2/3"]
+@[provision "14_11_11/2/3", term "申出者は、承諾日以後いつでも、法第十三条の四において準用する金融商品取引法第三十四条の三第九項の規定による申出ができる旨" en "that the applicant may, at any time on or after the consent date, make a request under Article 34-3, paragraph 9 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act (stated in the document)"]
 def «第十四条の十一の十一第二項第三号の事項を記載した» (w : «第十四条の十一の十一の同意を行う書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   w.«第十四条の十一の十一_承諾日以後いつでも第三十四条の三第九項の申出ができる旨を記載した» r = true
@@ -110,7 +111,7 @@ instance (w : «第十四条の十一の十一の同意を行う書面の事実�
 
 /-- 第二項: 法第十三条の四において準用する金融商品取引法第三十四条の三第二項第七号に規定する内閣府令で定める事項
 は、次に掲げる事項とする。書面に第一号から第三号までの事項をすべて記載した。 -/
-@[provision "14_11_11/2", term "特定投資家として取り扱う場合の同意書面のその他の記載事項" context "法人" paraphrase "第三十四条の三第二項第七号に規定する内閣府令で定める事項" en "other matters to be stated in the consent document", defines «銀行法».«第十三条の四_第三十四条の三第二項第七号の事項を記載した»]
+@[provision "14_11_11/2", term "法第十三条の四において準用する金融商品取引法第三十四条の三第二項第七号に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Order under Article 34-3, paragraph 2, item 7 of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act are the following", defines «銀行法».«第十三条の四_第三十四条の三第二項第七号の事項を記載した»]
 def «第十四条の十一の十一第二項の事項をすべて記載した» (w : «第十四条の十一の十一の同意を行う書面の事実»)
     (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Prop :=
   «第十四条の十一の十一第二項第一号の事項を記載した» w r ∧

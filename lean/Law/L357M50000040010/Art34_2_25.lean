@@ -38,7 +38,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-- 第一項本文: 手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の
 種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。）及び
 当該金額の合計額若しくはその上限額又はこれらの計算方法に係る情報を提供した（第十四条の十一の二十五本文と同じ。）。 -/
-@[provision "34_2_25/1"]
+@[provision "34_2_25/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法" en "the amount, its upper limit or the method of calculation for each type of fees, etc. payable by the customer in connection with the specified deposit contract, whatever they are called (including a ratio to the principal), and the total of those amounts, its upper limit or the method of calculation"]
 def «第三十四条の二の二十五_種類ごとの金額等及び合計額等を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十五_種類ごとの金額等及び合計額等を提供した» w «特定預金等契約»
@@ -49,7 +49,7 @@ instance (w : «第十四条の十一の二十五の対価の情報の事実») 
 
 /-- 第一項ただし書: これらの事項に係る情報の提供をすることができない場合（判断を要する。第十四条の十一の二十五の
 語と同じ。）。 -/
-@[provision "34_2_25/1"]
+@[provision "34_2_25/1", term "これらの事項に係る情報の提供をすることができない場合" en "case where information on these matters cannot be provided" status "open"]
 def «第三十四条の二の二十五_情報の提供をすることができない場合» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十五_情報の提供をすることができない場合» w «特定預金等契約»
@@ -59,7 +59,7 @@ instance (w : «第十四条の十一の二十五の対価の情報の事実») 
   unfold «第三十四条の二の二十五_情報の提供をすることができない場合»; infer_instance
 
 /-- 第一項ただし書: その旨及びその理由に係る情報を提供した（第十四条の十一の二十五ただし書と同じ。）。 -/
-@[provision "34_2_25/1"]
+@[provision "34_2_25/1", term "その旨及びその理由" en "a statement to that effect and the reason therefor"]
 def «第三十四条の二の二十五_その旨及びその理由を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十五_その旨及びその理由を提供した» w «特定預金等契約»
@@ -73,7 +73,7 @@ instance (w : «第十四条の十一の二十五の対価の情報の事実») 
 ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条に
 おいて同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の
 提供をすることができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
-@[provision "34_2_25/1", term "内閣府令で定めるもの" context "第三十四条の二の二十五" en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (foreign bank agency bank, specified deposit contract)", defines part «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
+@[provision "34_2_25/1", term "法第五十二条の二の五において準用する金融商品取引法第三十七条の三第一項第四号に規定する内閣府令で定めるものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の提供をすることができない場合にあつては、その旨及びその理由とする。" en "What is specified by Cabinet Office Order under Article 37-3(1)(iv) of the FIEA as applied under Article 52-2-5 of the Act is the amount, its upper limit or the method of calculation for each type of fees, etc. payable by the customer in connection with the specified deposit contract, whatever they are called (including a ratio to the principal), and the total, its upper limit or the method of calculation; however, where information on these matters cannot be provided, a statement to that effect and the reason therefor.", defines part «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
 def «第三十四条の二の二十五の対価に関する事項を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   if «第三十四条の二の二十五_情報の提供をすることができない場合» w «特定預金等契約» then

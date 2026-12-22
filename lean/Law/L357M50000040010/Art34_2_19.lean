@@ -51,7 +51,7 @@ structure «第三十四条の二の十九の対価の表示の事実»
 /-- 第一項本文: 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に
 対する割合を含む。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要を表示した
 （第十四条の十一の十九と同じ。）。 -/
-@[provision "34_2_19/1"]
+@[provision "34_2_19/1", term "手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要" en "an outline of the amount, its upper limit or the method of calculation for each type of fees, etc. and of the total amount, its upper limit or the method of calculation"]
 def «第三十四条の二の十九_種類ごとの金額等及び合計額等を表示した» (w : «第三十四条の二の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十九_種類ごとの金額等及び合計額等を表示した» w.«to第十四条の十一の十九の対価の表示の事実» «広告等»
@@ -61,7 +61,7 @@ instance (w : «第三十四条の二の十九の対価の表示の事実») (a 
   unfold «第三十四条の二の十九_種類ごとの金額等及び合計額等を表示した»; infer_instance
 
 /-- 第一項ただし書: これらの表示をすることができない場合（判断を要する。第十四条の十一の十九と同じ。）。 -/
-@[provision "34_2_19/1"]
+@[provision "34_2_19/1", term "これらの表示をすることができない場合" en "case where these displays cannot be made" status "open"]
 def «第三十四条の二の十九_表示をすることができない場合» (w : «第三十四条の二の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十九_表示をすることができない場合» w.«to第十四条の十一の十九の対価の表示の事実» «広告等»
@@ -71,7 +71,7 @@ instance (w : «第三十四条の二の十九の対価の表示の事実») (a 
   unfold «第三十四条の二の十九_表示をすることができない場合»; infer_instance
 
 /-- 第一項ただし書: その旨及びその理由を表示した（第十四条の十一の十九と同じ。）。 -/
-@[provision "34_2_19/1"]
+@[provision "34_2_19/1", term "その旨及びその理由" en "that fact and the reason"]
 def «第三十四条の二の十九_その旨及びその理由を表示した» (w : «第三十四条の二の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第十四条の十一の十九_その旨及びその理由を表示した» w.«to第十四条の十一の十九の対価の表示の事実» «広告等»
@@ -85,7 +85,7 @@ instance (w : «第三十四条の二の十九の対価の表示の事実») (a 
 計算方法の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をする
 ことができない場合にあつては、その旨及びその理由とする。外国銀行代理銀行がその行う特定預金等契約の締結の代理又は
 媒介の業務の内容についてする広告等において、それを表示した。 -/
-@[provision "34_2_19/1", term "内閣府令で定めるもの" context "第三十四条の二の十九" en "matters concerning fees payable by customers specified by Cabinet Office Ordinance (advertising, foreign bank agency bank)", defines «銀行法施行令».«第十四条の五第一項第一号の事項を表示した»]
+@[provision "34_2_19/1", term "令第十四条の五第一項第一号に規定する内閣府令で定めるものは、手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）の概要及び当該金額の合計額若しくはその上限額又はこれらの計算方法の概要とする。ただし、これらの表示をすることができない場合にあつては、その旨及びその理由とする" en "the matters specified by Cabinet Office Ordinance under Article 14-5(1)(i) of the Order are an outline of the amount or upper limit or calculation method for each type of fees, etc. and of the total; where these cannot be displayed, that fact and the reason", defines «銀行法施行令».«第十四条の五第一項第一号の事項を表示した»]
 def «第三十四条の二の十九の対価に関する事項を表示した» (w : «第三十四条の二の十九の対価の表示の事実»)
     («広告等» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   «第五十二条の二の五_代理又は媒介の業務についての広告» w.«to第五十二条の二の五_第三十七条の広告の事実» «広告等» ∧

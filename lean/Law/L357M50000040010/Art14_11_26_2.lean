@@ -42,11 +42,12 @@ structure «第十四条の十一の二十六の二の事実» extends «第十�
   /-- 当該顧客から、その特定預金等契約について前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる
   事項に係る情報の提供を要しない旨の意思の表明があつたか。 -/
   «第十四条の十一の二十六の二_情報の提供を要しない旨の意思の表明があつた» : Ref «第十三条の四の契約» → Bool
-attribute [provision "14_11_26_2/1", term "情報の提供を要しない旨の意思の表明があつた" actor "顧客" en "has received the customer's statement that the information is not required"] «銀行法施行規則».«第十四条の十一の二十六の二の事実».«第十四条の十一の二十六の二_情報の提供を要しない旨の意思の表明があつた»
+attribute [provision "14_11_26_2/1", term "当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた" actor "顧客" en "the customer has expressed the intention not to require provision of information on the matters in the items of the preceding Article (excluding items (i), (xi), (xvii) and (xviii))"] «銀行法施行規則».«第十四条の十一の二十六の二の事実».«第十四条の十一の二十六の二_情報の提供を要しない旨の意思の表明があつた»
 
 /-- 第一項括弧書: 「外貨預金等」とは、第十四条の十一の四第二号に掲げるもの（外国通貨で表示される預金等）のうち、
 同条第一号又は第三号に掲げるものに該当するものを除いたものをいう。 -/
-@[provision "14_11_26_2/1", term "外貨預金等" en "foreign currency deposits, etc."]
+@[provision "14_11_26_2/1", term "第十四条の十一の四第二号に掲げるもの（同条第一号又は第三号に掲げるものに該当するものを除く。以下「外貨預金等」という"
+    en "those listed in Article 14-11-4(ii) (excluding those falling under item (i) or (iii) of that Article; hereinafter \"foreign currency deposits, etc.\")"]
 def «第十四条の十一の二十六の二_外貨預金等» (w : «第十四条の十一の四の預金等の事実»)
     (r : Ref «受け入れる金銭») : Prop :=
   «第十二条の二第一項の預金等» w.«to金銭の受入れの事実» r ∧
@@ -59,7 +60,8 @@ instance (w : «第十四条の十一の四の預金等の事実») (r : Ref «�
 
 /-- 第一項: その締結しようとする特定預金等契約が外貨預金等に係るものである（その契約により受け入れる金銭が外貨
 預金等である。）。 -/
-@[provision "14_11_26_2/1"]
+@[provision "14_11_26_2/1", term "その締結しようとする特定預金等契約が第十四条の十一の四第二号に掲げるもの（同条第一号又は第三号に掲げるものに該当するものを除く。以下「外貨預金等」という。）に係るもの"
+    en "the specified deposit contract to be concluded relates to foreign currency deposits, etc."]
 def «第十四条の十一の二十六の二_外貨預金等に係る» (w : «第十四条の十一の二十六の二の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   ∃ r, w.«契約により受け入れる金銭» «特定預金等契約» = some r ∧
@@ -71,7 +73,8 @@ instance (w : «第十四条の十一の二十六の二の事実») (c : Ref «�
 
 /-- 第一項: 締結しようとする特定預金等契約が外貨預金等に係るものである場合であつて、当該顧客から前条各号（第一号、
 第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合。 -/
-@[provision "14_11_26_2/1"]
+@[provision "14_11_26_2/1", term "その締結しようとする特定預金等契約が第十四条の十一の四第二号に掲げるもの（同条第一号又は第三号に掲げるものに該当するものを除く。以下「外貨預金等」という。）に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）"
+    en "where the contract relates to foreign currency deposits, etc. (limited to where the customer has expressed the intention not to require the information)"]
 def «第十四条の十一の二十六の二の場合» (w : «第十四条の十一の二十六の二の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十六の二_外貨預金等に係る» w «特定預金等契約» ∧
@@ -83,7 +86,8 @@ instance (w : «第十四条の十一の二十六の二の事実») (c : Ref «�
 
 /-- 第一項: その場合の内閣府令で定める事項は、前条第一号、第十一号、第十七号及び第十八号に掲げる事項とする。それら
 を提供した。 -/
-@[provision "14_11_26_2/1"]
+@[provision "14_11_26_2/1", term "同条第一号、第十一号、第十七号及び第十八号に掲げる事項"
+    en "the matters listed in items (i), (xi), (xvii) and (xviii) of that Article"]
 def «第十四条の十一の二十六の二の事項を提供した» (w : «第十四条の十一の二十六の二の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十六第一号の事項を提供した» w.«to第十四条の十一の二十六の事実» «特定預金等契約» ∧
@@ -98,7 +102,9 @@ instance (w : «第十四条の十一の二十六の二の事実») (c : Ref «�
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、
 本条の場合には前条の規定にかかわらず同条第一号、第十一号、第十七号及び第十八号に掲げる事項、それ以外の場合には
 前条各号に掲げる事項であり、それらを提供した。 -/
-@[provision "14_11_26_2/1", defines part «銀行法».«第十三条の四_第三十七条の三第一項第七号の事項を提供した»]
+@[provision "14_11_26_2/1", term "その締結しようとする特定預金等契約が第十四条の十一の四第二号に掲げるもの（同条第一号又は第三号に掲げるものに該当するものを除く。以下「外貨預金等」という。）に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）における法第十三条の四において準用する金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項とする"
+    en "in that case, the matters specified by Cabinet Office Ordinance under Article 37-3(1)(vii) of the FIEA as applied by Article 13-4 of the Act are, notwithstanding the preceding Article, the matters in its items (i), (xi), (xvii) and (xviii)",
+    defines part «銀行法».«第十三条の四_第三十七条の三第一項第七号の事項を提供した»]
 def «第十四条の十一の二十六の二_内閣府令で定める事項をすべて提供した» (w : «第十四条の十一の二十六の二の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   if «第十四条の十一の二十六の二の場合» w «特定預金等契約» then

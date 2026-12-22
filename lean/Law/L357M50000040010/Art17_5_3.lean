@@ -16,10 +16,7 @@ import Law.L356AC0000000059.Art16_3
   `«第十六条の三第二項第三号_法令適合確保の体制の整備»`、
   `«第十六条の三第二項第四号_健全かつ適切な運営の確保に資するもの»` は入力（委任事項）のままであり、本条の
   `«第十七条の五の三第一項の方針の策定及び適正な実施の確保»`、`«第十七条の五の三第二項の体制の整備»`、
-  `«第十七条の五の三第三項の再建計画の策定及び適正な実施の確保»` がそれぞれ `defines` で答える。本条の
-  `«銀行グループの経営管理を行つている_第十七条の五の三による»` は、同条第二項第二号に本条の三つを併せた
-  経営管理の判断であり、`«第十七条の五の三による経営管理の義務を履行している»` は同条第一項の義務の履行を
-  これで判断する。
+  `«第十七条の五の三第三項の再建計画の策定及び適正な実施の確保»` がそれぞれ `defines` で答える。
 * 第一項各号の方針は、法第十六条の三第二項第一号の文言どおり、その策定及びその適正な実施の確保を銀行が
   行つているかを方針ごとの銀行の事実とする。
 * 第二項の体制は、当該銀行と当該銀行グループに属する会社の組ごとの事実（当該銀行が、その会社の取締役、
@@ -41,7 +38,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第十七条の五の三の判断に必要な、銀行による銀行グループの経営管理の内容に関する事実（銀行ごと）。銀行・
 子会社・銀行グループの判断は法第十六条の三の事実による。 -/
-@[provision "17_5_3/1", situation]
+@[provision "17_5_3", situation]
 structure «第十七条の五の三の事実» extends «銀行法».«第十六条の三の事実» where
   /-- 第一項第一号: その銀行が、銀行グループの収支、資本の分配及び自己資本の充実に係る方針その他のリスク管理に
   係る方針の策定及びその適正な実施の確保を行つているか。 -/
@@ -61,15 +58,18 @@ structure «第十七条の五の三の事実» extends «銀行法».«第十�
   /-- 第三項: その銀行が、当該銀行グループの再建計画を策定し、その適正な実施を確保しているか。指定を受けた場合に
   限つて問う。 -/
   «銀行グループの再建計画を策定しその適正な実施を確保している» : Ref «民法».«人» → Bool
-attribute [provision "17_5_3/2", term "職務の執行が法令に適合することを確保するための体制を整備している会社" paraphrase "職務の執行が法令に適合することを確保するための体制" en "companies for which a system to ensure that the execution of duties complies with laws and regulations has been established"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループに属する会社の職務の執行の法令適合を確保する体制を整備している»
-attribute [provision "17_5_3/3", term "金融庁長官が指定した" actor "金融庁長官" paraphrase "策定が必要なものとして金融庁長官が指定したもの" en "designated by the Commissioner of the FSA as requiring a recovery plan"] «銀行法施行規則».«第十七条の五の三の事実».«再建計画の策定が必要なものとして金融庁長官が指定した銀行グループである»
-attribute [provision "17_5_3/3", term "再建計画を策定し、その適正な実施を確保する" en "has formulated a recovery plan for the bank group and ensures its proper implementation"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループの再建計画を策定しその適正な実施を確保している»
+attribute [provision "17_5_3/1/1", term "銀行グループ（法第十六条の三第一項に規定する銀行グループをいう。以下同じ。）の収支、資本の分配及び自己資本の充実に係る方針その他のリスク管理に係る方針" en "policy on the income and expenditure, capital allocation and enhancement of capital adequacy of the bank group (as defined in Article 16-3(1) of the Act) and other risk management policies"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループのリスク管理に係る方針の策定及び適正な実施の確保を行つている»
+attribute [provision "17_5_3/1/2", term "災害その他の事象が発生した場合における銀行グループの危機管理に係る体制の整備に係る方針" en "policy on developing the bank group's crisis management system in the event of a disaster or other event"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループの危機管理に係る体制の整備に係る方針の策定及び適正な実施の確保を行つている»
+attribute [provision "17_5_3/2", term "当該銀行における当該銀行グループに属する会社の取締役、執行役、業務を執行する社員、会社法第五百九十八条第一項の職務を行うべき者その他これらの者に相当する者及び使用人の職務の執行が法令に適合することを確保するための体制" en "system at the bank for ensuring that the execution of duties by directors, executive officers, members executing business, persons to perform duties under Article 598(1) of the Companies Act, other equivalent persons and employees of companies belonging to the bank group complies with laws and regulations"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループに属する会社の職務の執行の法令適合を確保する体制を整備している»
+attribute [provision "17_5_3/3", term "再建計画（業務の運営又は財産の状況に関し改善が必要な場合における銀行グループの経営の再建のための計画をいう。以下この項において同じ。）の策定が必要なものとして金融庁長官が指定した" actor "金融庁長官" en "designated by the Commissioner of the FSA as one requiring the formulation of a recovery plan (a plan for rebuilding the management of the bank group where improvement is needed in its business operation or financial condition)"] «銀行法施行規則».«第十七条の五の三の事実».«再建計画の策定が必要なものとして金融庁長官が指定した銀行グループである»
+attribute [provision "17_5_3/3", term "再建計画を策定し、その適正な実施を確保する" en "formulate a recovery plan and ensure its proper implementation"] «銀行法施行規則».«第十七条の五の三の事実».«銀行グループの再建計画を策定しその適正な実施を確保している»
 
 /-! ## 第一項 方針 -/
 
 /-- 第一項第一号: 銀行グループ（法第十六条の三第一項に規定する銀行グループ）の収支、資本の分配及び自己資本の
 充実に係る方針その他のリスク管理に係る方針（の策定及びその適正な実施の確保）。 -/
-@[provision "17_5_3/1/1", term "リスク管理に係る方針" en "risk management policy"]
+@[provision "17_5_3/1/1", term "銀行グループ（法第十六条の三第一項に規定する銀行グループをいう。以下同じ。）の収支、資本の分配及び自己資本の充実に係る方針その他のリスク管理に係る方針"
+    en "policy on the income and expenditure, capital allocation and enhancement of capital adequacy of the bank group and other risk management policies"]
 def «第十七条の五の三第一項第一号_リスク管理に係る方針» (w : «第十七条の五の三の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«銀行グループのリスク管理に係る方針の策定及び適正な実施の確保を行つている» «銀行» = true
@@ -80,8 +80,8 @@ instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人»
 
 /-- 第一項第二号: 災害その他の事象が発生した場合における銀行グループの危機管理に係る体制の整備に係る方針
 （の策定及びその適正な実施の確保）。 -/
-@[provision "17_5_3/1/2", term "危機管理に係る体制の整備に係る方針"
-    en "policy on development of crisis management systems"]
+@[provision "17_5_3/1/2", term "災害その他の事象が発生した場合における銀行グループの危機管理に係る体制の整備に係る方針"
+    en "policy on developing the bank group's crisis management system in the event of a disaster or other event"]
 def «第十七条の五の三第一項第二号_危機管理に係る体制の整備に係る方針» (w : «第十七条の五の三の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
   w.«銀行グループの危機管理に係る体制の整備に係る方針の策定及び適正な実施の確保を行つている» «銀行» = true
@@ -93,6 +93,8 @@ instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人»
 /-- 第一項: 法第十六条の三第二項第一号に規定する方針として内閣府令で定めるものは、次に掲げる方針とする。
 その全部について策定及びその適正な実施の確保を行つている。 -/
 @[provision "17_5_3/1",
+  term "法第十六条の三第二項第一号に規定する方針として内閣府令で定めるものは、次に掲げる方針とする"
+    en "the policies specified by Cabinet Office Ordinance referred to in Article 16-3(2)(i) of the Act are the following policies",
   defines «銀行法».«第十六条の三第二項第一号_基本方針等の策定及び適正な実施の確保»]
 def «第十七条の五の三第一項の方針の策定及び適正な実施の確保» (w : «第十七条の五の三の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
@@ -109,8 +111,8 @@ instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人»
 属する会社の取締役、執行役、業務を執行する社員、会社法第五百九十八条第一項の職務を行うべき者その他これらの
 者に相当する者及び使用人の職務の執行が法令に適合することを確保するための体制とする。当該銀行グループに
 属するすべての会社（当該銀行及びその子会社のうち会社であるもの）についてその体制を整備している。 -/
-@[provision "17_5_3/2", term "職務の執行が法令に適合することを確保するための体制"
-    en "system for ensuring that the execution of duties complies with laws and regulations",
+@[provision "17_5_3/2", term "法第十六条の三第二項第三号に規定する内閣府令で定める体制は、当該銀行における当該銀行グループに属する会社の取締役、執行役、業務を執行する社員、会社法第五百九十八条第一項の職務を行うべき者その他これらの者に相当する者及び使用人の職務の執行が法令に適合することを確保するための体制とする"
+    en "the system specified by Cabinet Office Ordinance referred to in Article 16-3(2)(iii) of the Act is the system at the bank for ensuring that the execution of duties by the officers and employees of companies belonging to the bank group complies with laws and regulations",
   defines «銀行法».«第十六条の三第二項第三号_法令適合確保の体制の整備»]
 def «第十七条の五の三第二項の体制の整備» (w : «第十七条の五の三の事実») («当該銀行» : Ref «民法».«人») :
     Prop :=
@@ -124,57 +126,20 @@ instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人»
 
 /-! ## 第三項 再建計画 -/
 
-/-- 第三項括弧書: 再建計画（業務の運営又は財産の状況に関し改善が必要な場合における銀行グループの経営の
-再建のための計画）の策定が必要なものとして金融庁長官が指定した銀行グループである。 -/
-@[provision "17_5_3/3", term "再建計画" en "recovery plan"]
-def «再建計画の策定が必要なものとして指定された銀行グループ» (w : «第十七条の五の三の事実»)
-    («銀行» : Ref «民法».«人») : Prop :=
-  w.«再建計画の策定が必要なものとして金融庁長官が指定した銀行グループである» «銀行» = true
-
-instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人») :
-    Decidable («再建計画の策定が必要なものとして指定された銀行グループ» w p) := by
-  unfold «再建計画の策定が必要なものとして指定された銀行グループ»; infer_instance
-
 /-- 第三項: 法第十六条の三第二項第四号に規定する内閣府令で定めるものは、当該銀行グループ（金融庁長官が指定
 したものに限る。）の再建計画を策定し、その適正な実施を確保することとする。指定を受けていない銀行グループ
 については求めるものはない。 -/
 @[provision "17_5_3/3",
+  term "法第十六条の三第二項第四号に規定する内閣府令で定めるものは、当該銀行グループ（再建計画（業務の運営又は財産の状況に関し改善が必要な場合における銀行グループの経営の再建のための計画をいう。以下この項において同じ。）の策定が必要なものとして金融庁長官が指定したものに限る。）の再建計画を策定し、その適正な実施を確保することとする"
+    en "the matters specified by Cabinet Office Ordinance referred to in Article 16-3(2)(iv) of the Act are to formulate a recovery plan for the bank group (limited to one designated by the Commissioner of the FSA as requiring a recovery plan) and to ensure its proper implementation",
   defines «銀行法».«第十六条の三第二項第四号_健全かつ適切な運営の確保に資するもの»]
 def «第十七条の五の三第三項の再建計画の策定及び適正な実施の確保» (w : «第十七条の五の三の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
-  «再建計画の策定が必要なものとして指定された銀行グループ» w «銀行» →
+  w.«再建計画の策定が必要なものとして金融庁長官が指定した銀行グループである» «銀行» = true →
     w.«銀行グループの再建計画を策定しその適正な実施を確保している» «銀行» = true
 
 instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人») :
     Decidable («第十七条の五の三第三項の再建計画の策定及び適正な実施の確保» w p) := by
   unfold «第十七条の五の三第三項の再建計画の策定及び適正な実施の確保»; infer_instance
-
-/-! ## 法第十六条の三への当てはめ -/
-
-/-- 法第十六条の三第二項の経営管理（第一号・第三号・第四号を本条第一項〜第三項として判断する。）を
-行つている。 -/
-@[provision "17_5_3/1"]
-def «銀行グループの経営管理を行つている_第十七条の五の三による» (w : «第十七条の五の三の事実»)
-    («銀行» : Ref «民法».«人») : Prop :=
-  «第十七条の五の三第一項の方針の策定及び適正な実施の確保» w «銀行» ∧
-  «第十六条の三第二項第二号_利益相反の必要な調整» w.«to第十六条の三の事実» «銀行» ∧
-  «第十七条の五の三第二項の体制の整備» w «銀行» ∧
-  «第十七条の五の三第三項の再建計画の策定及び適正な実施の確保» w «銀行»
-
-instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人») :
-    Decidable («銀行グループの経営管理を行つている_第十七条の五の三による» w p) := by
-  unfold «銀行グループの経営管理を行つている_第十七条の五の三による»; infer_instance
-
-/-- 法第十六条の三第一項の経営管理の義務を、本条による経営管理の内容で履行している（義務が生じない場合を
-含む。）。 -/
-@[provision "17_5_3/1"]
-def «第十七条の五の三による経営管理の義務を履行している» (w : «第十七条の五の三の事実»)
-    («銀行» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第十六条の三第一項の経営管理の義務» w.«to第十六条の三の事実» «銀行»).toList,
-    «銀行グループの経営管理を行つている_第十七条の五の三による» w «銀行»
-
-instance (w : «第十七条の五の三の事実») (p : Ref «民法».«人») :
-    Decidable («第十七条の五の三による経営管理の義務を履行している» w p) := by
-  unfold «第十七条の五の三による経営管理の義務を履行している»; infer_instance
 
 end «銀行法施行規則»

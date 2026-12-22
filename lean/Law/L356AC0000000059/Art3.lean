@@ -25,7 +25,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第三条括弧書: その者のその受入れが前条第二項第一号に掲げる行為（預金又は定期積金の受入れと
 資金の貸付け又は手形の割引とを併せ行うこと）に該当する。 -/
-@[provision "3/1"]
+@[provision "3/1", term "前条第二項第一号に掲げる行為に該当するもの"
+    en "those falling under the acts listed in item (i) of paragraph (2) of the preceding Article"]
 def «前条第二項第一号に掲げる行為に該当する受入れ» (w : «銀行の事実») («営む者» : Ref «民法».«人»)
     (r : Ref «受け入れる金銭») : Prop :=
   («預金» w.«to金銭の受入れの事実» r ∨ «定期積金» w.«to金銭の受入れの事実» r) ∧
@@ -50,7 +51,8 @@ instance (w : «銀行の事実») (p : Ref «民法».«人») (r : Ref «受�
 
 /-- 第三条: 預金又は定期積金等の受入れ（前条第二項第一号に掲げる行為に該当するものを除く。）を
 行う営業は、銀行業とみなす（その者が営業として受け入れる金銭のいずれかがこれに当たる。）。 -/
-@[provision "3/1", term "銀行業とみなす営業" paraphrase "銀行業とみなして" en "business deemed to be banking business"]
+@[provision "3/1", term "預金又は定期積金等の受入れ（前条第二項第一号に掲げる行為に該当するものを除く。）を行う営業"
+    en "business of accepting deposits or installment savings, etc. (excluding acts under Article 2(2)(i))"]
 def «銀行業とみなされる営業» (w : «銀行の事実») («営む者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«営業として受け入れる金銭» «営む者», «みなし銀行業に当たる受入れ» w «営む者» r
 
@@ -59,7 +61,8 @@ instance (w : «銀行の事実») (p : Ref «民法».«人») : Decidable («�
 
 /-- 第三条: この法律の適用上、その者の営業が銀行業（第二条第二項）であるか、又は銀行業とみなされる営業で
 ある。 -/
-@[provision "3/1", term "この法律の適用上の銀行業" paraphrase "銀行業とみなして、この法律を適用する" en "banking business for the purposes of this Act"]
+@[provision "3/1", term "預金又は定期積金等の受入れ（前条第二項第一号に掲げる行為に該当するものを除く。）を行う営業は、銀行業とみなして、この法律を適用する"
+    en "a business of accepting deposits or installment savings, etc. (excluding acts under Article 2(2)(i)) is deemed banking business and this Act applies"]
 def «この法律の適用上の銀行業» (w : «銀行の事実») («営む者» : Ref «民法».«人») : Prop :=
   «銀行業» w «営む者» ∨ «銀行業とみなされる営業» w «営む者»
 

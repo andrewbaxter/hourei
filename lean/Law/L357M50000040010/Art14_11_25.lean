@@ -32,7 +32,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 特定預金等契約に関して顧客が支払うべき対価（手数料等）の一の種類。 -/
-@[provision "14_11_25/1", entity]
+@[provision "14_11_25/1", term "手数料等の種類" en "type of fees, etc.", entity]
 structure «第十四条の十一の二十五_手数料等の種類» where
   deriving Repr, DecidableEq
 
@@ -57,23 +57,25 @@ structure «第十四条の十一の二十五の対価の情報の事実» where
   «第十四条の十一の二十五_情報の提供をすることができない旨を提供した» : Ref «第十三条の四の契約» → Bool
   /-- ただし書: 情報の提供をすることができない理由を提供したか。 -/
   «第十四条の十一の二十五_情報の提供をすることができない理由を提供した» : Ref «第十三条の四の契約» → Bool
-attribute [provision "14_11_25/1", term "種類ごとの金額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "種類ごとの金額若しくはその上限額又はこれらの計算方法" en "has provided information on the amount, its upper limit or the method of calculation for that type of fee"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した»
-attribute [provision "14_11_25/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法を提供した" paraphrase "当該金額の合計額若しくはその上限額又はこれらの計算方法" en "has provided information on the total amount, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_合計額若しくはその上限額又は計算方法を提供した»
-attribute [provision "14_11_25/1", term "情報の提供をすることができない旨を提供した" paraphrase "その旨及びその理由" en "has provided a statement that the information cannot be provided"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_情報の提供をすることができない旨を提供した»
-attribute [provision "14_11_25/1", term "情報の提供をすることができない理由を提供した" paraphrase "その旨及びその理由" en "has provided the reason why the information cannot be provided"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_情報の提供をすることができない理由を提供した»
+attribute [provision "14_11_25/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類" en "the types of fees, etc. payable by the customer in connection with the specified deposit contract, whatever they are called: fees, remuneration, expenses or otherwise"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_顧客が支払うべき対価の種類»
+attribute [provision "14_11_25/1", term "金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）" en "the amount, its upper limit or the method of calculation (for that type; including a ratio to the principal of the specified deposit contract; the same applies hereinafter in this article)"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_種類ごとの金額若しくは上限額又は計算方法を提供した»
+attribute [provision "14_11_25/1", term "当該金額の合計額若しくはその上限額又はこれらの計算方法" en "the total of those amounts, its upper limit or the method of calculation"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_合計額若しくはその上限額又は計算方法を提供した»
+attribute [provision "14_11_25/1", term "これらの事項に係る情報の提供をすることができない場合" en "case where information on these matters cannot be provided"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_これらの事項に係る情報の提供をすることができない»
+attribute [provision "14_11_25/1", term "その旨" en "a statement to that effect"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_情報の提供をすることができない旨を提供した»
+attribute [provision "14_11_25/1", term "その理由" en "the reason therefor"] «銀行法施行規則».«第十四条の十一の二十五の対価の情報の事実».«第十四条の十一の二十五_情報の提供をすることができない理由を提供した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 「手数料等」とは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が
 支払うべき対価をいう（その契約についての種類のすべて）。 -/
-@[provision "14_11_25/1", term "手数料等" en "fees, etc."]
+@[provision "14_11_25/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類" en "the types of fees, etc. payable by the customer in connection with the specified deposit contract, whatever they are called: fees, remuneration, expenses or otherwise"]
 def «第十四条の十一の二十五_手数料等» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : List (Ref «第十四条の十一の二十五_手数料等の種類») :=
   w.«第十四条の十一の二十五_顧客が支払うべき対価の種類» «特定預金等契約»
 
 /-- 第一項本文: 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に
 対する割合を含む。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法に係る情報を提供した。 -/
-@[provision "14_11_25/1"]
+@[provision "14_11_25/1", term "手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法" en "the amount, its upper limit or the method of calculation for each type of fees, etc. payable by the customer, and the total of those amounts, its upper limit or the method of calculation"]
 def «第十四条の十一の二十五_種類ごとの金額等及び合計額等を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   (∀ k ∈ «第十四条の十一の二十五_手数料等» w «特定預金等契約»,
@@ -95,7 +97,7 @@ instance (w : «第十四条の十一の二十五の対価の情報の事実») 
   unfold «第十四条の十一の二十五_情報の提供をすることができない場合»; infer_instance
 
 /-- 第一項ただし書: その旨及びその理由に係る情報を提供した。 -/
-@[provision "14_11_25/1"]
+@[provision "14_11_25/1", term "その旨及びその理由" en "a statement to that effect and the reason therefor"]
 def «第十四条の十一の二十五_その旨及びその理由を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   w.«第十四条の十一の二十五_情報の提供をすることができない旨を提供した» «特定預金等契約» = true ∧
@@ -109,7 +111,7 @@ instance (w : «第十四条の十一の二十五の対価の情報の事実») 
 手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を
 含む。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の提供を
 することができない場合にあつては、その旨及びその理由とする。それに係る情報を提供した。 -/
-@[provision "14_11_25/1", term "顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" context "特定預金等契約" paraphrase "第三十七条の三第一項第四号に規定する内閣府令で定めるもの" en "matters concerning consideration payable by customers specified by Cabinet Office Ordinance (specified deposit contract)", defines «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
+@[provision "14_11_25/1", term "法第十三条の四において準用する金融商品取引法第三十七条の三第一項第四号に規定する内閣府令で定めるものは、手数料、報酬、費用その他いかなる名称によるかを問わず、特定預金等契約に関して顧客が支払うべき手数料等の種類ごとの金額若しくはその上限額又はこれらの計算方法（当該特定預金等契約に係る元本の額に対する割合を含む。以下この条において同じ。）及び当該金額の合計額若しくはその上限額又はこれらの計算方法とする。ただし、これらの事項に係る情報の提供をすることができない場合にあつては、その旨及びその理由とする。" en "What is specified by Cabinet Office Ordinance under Article 37-3(1)(iv) of the Financial Instruments and Exchange Act as applied mutatis mutandis under Article 13-4 of the Act is the amount, its upper limit or the method of calculation for each type of fees, etc. payable by the customer in connection with the specified deposit contract, whatever they are called (including a ratio to the principal), and the total, its upper limit or the method of calculation; however, where information on these matters cannot be provided, a statement to that effect and the reason therefor.", defines «銀行法».«第十三条の四_第三十七条の三第一項第四号の事項を提供した»]
 def «第十四条の十一の二十五の対価に関する事項を提供した» (w : «第十四条の十一の二十五の対価の情報の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
   if «第十四条の十一の二十五_情報の提供をすることができない場合» w «特定預金等契約» then

@@ -55,23 +55,23 @@ structure «第三十四条の六十三の四十四の交付する書面の事�
   規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨を書面に記載したか。 -/
   «第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した» :
     Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Bool
-attribute [provision "34_63_44/1/1", term "承諾をする日" en "date of consent stated in the document"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_書面に承諾日として記載した日»
-attribute [provision "34_63_44/1/2", term "対象契約が特定預金等契約である旨を記載した" paraphrase "対象契約が特定預金等契約である旨" en "has stated that the covered contracts are specified deposit, etc. contracts"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_対象契約が特定預金等契約である旨を記載した»
-attribute [provision "34_63_44/1/3", term "申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した" paraphrase "申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "has stated that the individual that made the request will again be treated as a customer other than a professional investor from the consent date"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
+attribute [provision "34_63_44/1/1", term "承諾日" en "consent date stated in the document"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_書面に承諾日として記載した日»
+attribute [provision "34_63_44/1/2", term "対象契約が特定預金等契約である旨" en "that the target contract is a specified deposit contract"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_対象契約が特定預金等契約である旨を記載した»
+attribute [provision "34_63_44/1/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、準用金融商品取引法第三十四条の四第四項の規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "that, when soliciting or concluding a target contract on or after the consent date, the individual who made the request under the applied Article 34-4(4) will again be treated as a customer other than a professional investor"] «銀行法施行規則».«第三十四条の六十三の四十四の交付する書面の事実».«第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
 
 /-! ## 第一号 承諾日 -/
 
 /-- 第一号: 「承諾日」とは、準用金融商品取引法第三十四条の四第五項の規定により承諾をする日をいう（第三号において
 同じ。）。申出 r について承諾をしていなければ none。 -/
-@[provision "34_63_44/1/1", term "承諾日" context "個人の特定投資家以外の顧客への復帰申出・電子決済等取扱業者"
-    en "date of acceptance (individual's request to return to non-professional treatment, electronic payment handling service provider)"]
+@[provision "34_63_44/1/1", term "準用金融商品取引法第三十四条の四第五項の規定により承諾をする日（第三号において「承諾日」という"
+    en "the date on which consent is given under the applied Article 34-4(5) (referred to as the consent date in item 3)"]
 def «第三十四条の六十三の四十四の承諾日» (w : «第三十四条の六十三の四十四の交付する書面の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Option Date :=
   w.«第三十四条の三第九項の申出を承諾した日» r
 
 /-- 第一号: 承諾日を記載した（承諾をする日があり、書面に記載した日がその日である。第十四条の十一の十六の三第一号と
 同じ。）。 -/
-@[provision "34_63_44/1/1"]
+@[provision "34_63_44/1/1", term "準用金融商品取引法第三十四条の四第五項の規定により承諾をする日" en "the date on which consent is given under the applied Article 34-4(5)"]
 def «第三十四条の六十三の四十四第一号の事項を記載した» (w : «第三十四条の六十三の四十四の交付する書面の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Prop :=
   ∃ a, «第三十四条の六十三の四十四の承諾日» w r = some a ∧
@@ -84,7 +84,7 @@ instance (w : «第三十四条の六十三の四十四の交付する書面の�
 /-! ## 第二号・第三号 -/
 
 /-- 第二号: 対象契約が特定預金等契約である旨を記載した（第十四条の十一の十六の三第二号と同じ。）。 -/
-@[provision "34_63_44/1/2"]
+@[provision "34_63_44/1/2", term "対象契約が特定預金等契約である旨" en "that the target contract is a specified deposit contract"]
 def «第三十四条の六十三の四十四第二号の事項を記載した» (w : «第三十四条の六十三の四十四の交付する書面の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Prop :=
   w.«第三十四条の六十三の四十四_対象契約が特定預金等契約である旨を記載した» r = true
@@ -96,7 +96,7 @@ instance (w : «第三十四条の六十三の四十四の交付する書面の�
 /-- 第三号: 承諾日以後に対象契約の締結の勧誘又は締結をする場合において、準用金融商品取引法第三十四条の四第四項の
 規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した（第十四条の十一の十六の三第三号と
 同じ。）。 -/
-@[provision "34_63_44/1/3"]
+@[provision "34_63_44/1/3", term "承諾日以後に対象契約の締結の勧誘又は締結をする場合において、準用金融商品取引法第三十四条の四第四項の規定による申出をした個人を再び特定投資家以外の顧客として取り扱う旨" en "that the requesting individual will again be treated as a customer other than a professional investor on or after the consent date"]
 def «第三十四条の六十三の四十四第三号の事項を記載した» (w : «第三十四条の六十三の四十四の交付する書面の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Prop :=
   w.«第三十四条の六十三の四十四_承諾日以後に申出をした個人を再び特定投資家以外の顧客として取り扱う旨を記載した»
@@ -112,7 +112,7 @@ instance (w : «第三十四条の六十三の四十四の交付する書面の�
 内閣府令で定める事項は、次に掲げる事項とする。申出 r について交付する書面に第一号から第三号までの事項をすべて
 記載した。 -/
 @[provision "34_63_44/1",
-  term "内閣府令で定める事項" context "第三十四条の六十三の四十四" en "matters to be stated in the document delivered to an individual requesting to return to non-professional treatment (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
+  term "準用金融商品取引法第三十四条の四第六項において準用する金融商品取引法第三十四条の三第十一項に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Ordinance under the applied Article 34-3(11) as applied under Article 34-4(6) are the matters listed below (electronic payment handling service provider)", defines part «銀行法».«第五十二条の六十の十七_第三十四条の三第十一項の事項を記載した»]
 def «第三十四条の六十三の四十四の内閣府令で定める事項をすべて記載した»
     (w : «第三十四条の六十三の四十四の交付する書面の事実»)
     (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Prop :=

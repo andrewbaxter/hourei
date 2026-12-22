@@ -53,8 +53,9 @@ structure «第三十五条の三の四十の事実» extends «第三十五条�
   /-- その業務を認可を受けた業務規程（第三十五条の三の四十三）の定めるところにより行つたか。 -/
   «第三十五条の三の四十_業務規程の定めるところにより行つた» :
     Ref «第三十五条の三の三十六の信用情報に関する業務» → Bool
-attribute [provision "35_3_40/1", term "この節の規定の定めるところにより行つた" paraphrase "この節の規定及び業務規程の定めるところにより" en "was carried out as provided in the provisions of this Section"] «割賦販売法».«第三十五条の三の四十の事実».«第三十五条の三の四十_この節の規定の定めるところにより行つた»
-attribute [provision "35_3_40/1", term "業務規程の定めるところにより行つた" paraphrase "業務規程の定めるところにより" en "was carried out as provided in the operational rules"] «割賦販売法».«第三十五条の三の四十の事実».«第三十五条の三の四十_業務規程の定めるところにより行つた»
+attribute [provision "35_3_40/1", term "特定信用情報提供等業務を行う" en "business carried out by the agency"] «割賦販売法».«第三十五条の三の四十の事実».«第三十五条の三の四十_機関が行つた業務»
+attribute [provision "35_3_40/1", term "この節の規定" "の定めるところにより" en "as provided in the provisions of this Section"] «割賦販売法».«第三十五条の三の四十の事実».«第三十五条の三の四十_この節の規定の定めるところにより行つた»
+attribute [provision "35_3_40/1", term "業務規程の定めるところにより" en "as provided in the operational rules"] «割賦販売法».«第三十五条の三の四十の事実».«第三十五条の三の四十_業務規程の定めるところにより行つた»
 
 namespace «第三十五条の三の四十»
 
@@ -62,7 +63,8 @@ namespace «第三十五条の三の四十»
 
 /-- 第一項: 指定信用情報機関は、この節の規定及び業務規程の定めるところにより、特定信用情報提供等業務を行うものと
 する。期限の定めがないので継続的な義務とし、当該機関が負い、特定の者に対して負うものではない。 -/
-@[provision "35_3_40/1", term "特定信用情報提供等業務を行うものとする" en "duty of a designated credit information agency to carry out the specified credit information provision business"]
+@[provision "35_3_40/1", term "指定信用情報機関は、この節の規定及び業務規程の定めるところにより、特定信用情報提供等業務を行うものとする"
+    en "a designated credit information agency shall carry out the specified credit information provision business as provided in the provisions of this Section and its operational rules"]
 def «業務を行う義務» («基準日» : Date) (w : «第三十五条の三の四十の事実») («指定信用情報機関» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«指定信用情報機関» «基準日» w.«to指定信用情報機関の事実» «指定信用情報機関» then
@@ -71,7 +73,8 @@ def «業務を行う義務» («基準日» : Date) (w : «第三十五条の�
 
 /-- 第一項: 業務がこの節の規定及び業務規程の定めるところにより行われた（基準日に認可を受けた業務規程が
 ある。）。 -/
-@[provision "35_3_40/1"]
+@[provision "35_3_40/1", term "この節の規定及び業務規程の定めるところにより"
+    en "as provided in the provisions of this Section and the operational rules"]
 def «この節の規定及び業務規程の定めるところにより行つた» («基準日» : Date) (w : «第三十五条の三の四十の事実»)
     («指定信用情報機関» : Ref «民法».«人») («業務» : Ref «第三十五条の三の三十六の信用情報に関する業務») : Prop :=
   w.«第三十五条の三の四十_この節の規定の定めるところにより行つた» «業務» = true ∧

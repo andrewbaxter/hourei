@@ -40,7 +40,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 経済産業大臣が登録個別信用購入あつせん業者に対してする一の改善命令。 -/
-@[provision "35_3_31/1", entity]
+@[provision "35_3_31/1", term "命ずる" en "order (one improvement order)", entity]
 structure «第三十五条の三の三十一の命令» where
   deriving Repr, DecidableEq
 
@@ -53,21 +53,20 @@ structure «第三十五条の三の三十一の事実» extends «第三十五�
   «第三十五条の三の三十一_業務の運営を改善するため必要な措置である» : Ref «第三十五条の三の三十一の命令» → Bool
   /-- 命令がその必要の限度においてされるものであるか（判断を要する。）。 -/
   «第三十五条の三の三十一_必要の限度におけるものである» : Ref «第三十五条の三の三十一の命令» → Bool
-attribute [provision "35_3_31/1", term "個別信用購入あつせんに係る業務の運営を改善するため必要な措置である" paraphrase "個別信用購入あつせんに係る業務の運営を改善するため必要な措置" en "is a measure necessary to improve the operation of the individual credit purchase intermediation business"] «割賦販売法».«第三十五条の三の三十一の事実».«第三十五条の三の三十一_業務の運営を改善するため必要な措置である»
-attribute [provision "35_3_31/1", term "その必要の限度におけるものである" paraphrase "その必要の限度において" en "is within the limit of necessity"] «割賦販売法».«第三十五条の三の三十一の事実».«第三十五条の三の三十一_必要の限度におけるものである»
+attribute [provision "35_3_31/1", term "個別信用購入あつせんに係る業務の運営を改善するため必要な措置" en "measures necessary to improve the operation of the individual credit purchase intermediation business" status "open"] «割賦販売法».«第三十五条の三の三十一の事実».«第三十五条の三の三十一_業務の運営を改善するため必要な措置である»
+attribute [provision "35_3_31/1", term "その必要の限度において" en "to the extent necessary" status "open"] «割賦販売法».«第三十五条の三の三十一の事実».«第三十五条の三の三十一_必要の限度におけるものである»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 登録個別信用購入あつせん業者に業務の運営の改善のため必要な措置をとるべきことを命ずる経済産業大臣の
 権限。 -/
-@[provision "35_3_31/1", term "改善命令の権限" context "登録個別信用購入あつせん業者"
-    paraphrase "必要な措置をとるべきことを命ずることができる"
-    en "authority to order a registered individual credit purchase intermediary to take improvement measures"]
+@[provision "35_3_31/1", term "命ずることができる" actor "経済産業大臣"
+    en "may order (authority to order a registered individual credit purchase intermediary to take improvement measures)"]
 def «第三十五条の三の三十一の命令の権限» : Ref «第四十八条の権限» := named% "割賦販売法第三十五条の三の三十一の命令"
 
 /-- 第一項: 登録個別信用購入あつせん業者が第三十五条の三の二十六第一項第九号の規定に該当することとなつたと
 認めるとき（同号の定義を当該業者について呼ぶ。）。 -/
-@[provision "35_3_31/1"]
+@[provision "35_3_31/1", term "登録個別信用購入あつせん業者が第三十五条の三の二十六第一項第九号の規定に該当することとなつたと認める" en "finds that the registered individual credit purchase intermediary has come to fall under Article 35-3-26(1)(ix)"]
 def «第三十五条の三の三十一_第三十五条の三の二十六第一項第九号に該当することとなつたと認める»
     (w : «第三十五条の三の三十一の事実») («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «第三十五条の三の二十六».«第九号» w.«to第三十五条の三の二十六の事実» «登録個別信用購入あつせん業者»
@@ -78,8 +77,8 @@ instance (w : «第三十五条の三の三十一の事実») (p : Ref «民法�
 
 /-- 第一項: その必要の限度において、個別信用購入あつせんに係る業務の運営を改善するため必要な措置（判断を
 要する。）。 -/
-@[provision "35_3_31/1", term "業務の運営を改善するため必要な措置" context "登録個別信用購入あつせん業者"
-    en "measures necessary to improve business operation (registered individual credit purchase intermediary)"
+@[provision "35_3_31/1", term "その必要の限度において、当該登録個別信用購入あつせん業者に対し、個別信用購入あつせんに係る業務の運営を改善するため必要な措置"
+    en "to the extent necessary, measures for the registered individual credit purchase intermediary necessary to improve the operation of its individual credit purchase intermediation business"
     status "open"]
 def «第三十五条の三の三十一_必要の限度において業務の運営を改善するため必要な措置»
     (w : «第三十五条の三の三十一の事実») («命令» : Ref «第三十五条の三の三十一の命令») : Prop :=
@@ -94,7 +93,7 @@ instance (w : «第三十五条の三の三十一の事実») (o : Ref «第三�
 こととなつたと認めるときは、その必要の限度において、当該登録個別信用購入あつせん業者に対し、個別信用購入
 あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる。その命令をすることが
 できる（命令をするかは裁量）。 -/
-@[provision "35_3_31/1", term "改善命令" context "登録個別信用購入あつせん業者" paraphrase "業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "business improvement order"]
+@[provision "35_3_31/1", term "経済産業大臣は、登録個別信用購入あつせん業者が第三十五条の三の二十六第一項第九号の規定に該当することとなつたと認めるときは、その必要の限度において、当該登録個別信用購入あつせん業者に対し、個別信用購入あつせんに係る業務の運営を改善するため必要な措置をとるべきことを命ずることができる" en "the Minister of Economy, Trade and Industry, when finding that a registered individual credit purchase intermediary has come to fall under Article 35-3-26(1)(ix), may order it, to the extent necessary, to take measures necessary to improve the operation of its individual credit purchase intermediation business"]
 def «第三十五条の三の三十一の改善命令をすることができる» (w : «第三十五条の三の三十一の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») («命令» : Ref «第三十五条の三の三十一の命令») : Prop :=
   «割賦販売法».«登録個別信用購入あつせん業者» w.«to個別信用購入あつせんの登録に関する事実»
@@ -109,7 +108,7 @@ instance (w : «第三十五条の三の三十一の事実») (p : Ref «民法�
 
 /-- 第一項: 命令をする行政機関（第四十八条により、この権限を当該登録個別信用購入あつせん業者について行う行政
 機関。経済産業大臣、又は政令で行わせることとされた地方支分部局の長）。 -/
-@[provision "35_3_31/1"]
+@[provision "35_3_31/1", term "経済産業大臣" en "Minister of Economy, Trade and Industry (the administrative organ issuing the order, per Article 48)"]
 def «第三十五条の三の三十一_命令をする行政機関» (w : «第三十五条の三の三十一の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «第四十八条_行使者» w.«to第四十八条の権限の事実» «第三十五条の三の三十一の命令の権限»

@@ -29,7 +29,6 @@ namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
--- lint: allow reference 35_23/1 第三十五条の十八第一項第二号の定款の定め・同条第二項第一号の規則は「のほか」「違反した社員」の内容として現れるだけで、本条の義務の要件ではない（前者は認定の要件、後者は社員の違反の対象）。
 
 namespace «第三十五条の二十三»
 
@@ -40,12 +39,13 @@ structure «第三十五条の二十三の事実» extends «認定割賦販売�
   十八第二項第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨を
   定めているか。 -/
   «違反した社員に対し権利の停止若しくは制限を命じ又は除名する旨の定めがある» : Ref «民法».«人» → Bool
-attribute [provision "35_23/1", term "違反した社員に対し権利の停止若しくは制限を命じ、又は除名する旨の定めがある" paraphrase "違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨を定め" en "contains a provision for suspending or restricting the rights of, or expelling, members who have committed violations"] «割賦販売法».«第三十五条の二十三».«第三十五条の二十三の事実».«違反した社員に対し権利の停止若しくは制限を命じ又は除名する旨の定めがある»
+attribute [provision "35_23/1", term "この法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく処分又は同条第二項第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨" en "to the effect that a member who has violated the provisions of this Act, orders under this Act or dispositions under them, or the rules under item (i) of paragraph (2) of that Article shall be ordered to have the member's rights specified in the articles of incorporation suspended or restricted, or shall be expelled"] «割賦販売法».«第三十五条の二十三».«第三十五条の二十三の事実».«違反した社員に対し権利の停止若しくは制限を命じ又は除名する旨の定めがある»
 
 /-- 第一項: 認定割賦販売協会は、その定款において、この法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく
 処分又は第三十五条の十八第二項第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、
 又は除名する旨を定めなければならない（期限の定めのない継続的な義務。特定の者に対して負うものではない。）。 -/
-@[provision "35_23/1"]
+@[provision "35_23/1", term "一般社団法人及び一般財団法人に関する法律（平成十八年法律第四十八号）第十一条第一項各号に掲げる事項及び第三十五条の十八第一項第二号に規定する定款の定めのほか、認定割賦販売協会は、その定款において、この法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく処分又は同条第二項第一号の規則に違反した社員に対し、定款で定める社員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない"
+    en "in addition to the matters listed in the items of Article 11(1) of the Act on General Incorporated Associations and General Incorporated Foundations (Act No. 48 of 2006) and the provisions of the articles of incorporation prescribed in Article 35-18(1)(ii), a certified installment sales association shall provide in its articles of incorporation that a member who has violated the provisions of this Act, orders under this Act or dispositions under them, or the rules under item (i) of paragraph (2) of that Article shall be ordered to have the member's rights specified in the articles suspended or restricted, or shall be expelled"]
 def «定款に定める義務» (w : «第三十五条の二十三の事実») («認定割賦販売協会» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«認定割賦販売協会» w.«to認定割賦販売協会の事実» «認定割賦販売協会» then

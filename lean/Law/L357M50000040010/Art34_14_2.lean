@@ -34,11 +34,16 @@ structure «第三十四条の十四の二_銀行持株会社の取締役等の�
   «第三十四条の十四の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
 
+attribute [provision "34_14_2/1",
+  term "精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない"
+    en "unable, due to a mental disorder, to properly carry out the cognition, judgment and communication necessary to properly execute the duties"]
+  «第三十四条の十四の二_銀行持株会社の取締役等の精神の機能に関する事実».«第三十四条の十四の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
+
 /-- 第三十四条の十四の二: 法第五十二条の十九第三項第一号に規定する内閣府令で定める者は、精神の機能の障害のため
 職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "34_14_2/1",
-  term "法第五十二条の十九第三項第一号に規定する内閣府令で定める者"
-    en "person specified by Cabinet Office Ordinance under Article 52-19(3)(i) of the Act", defines «銀行法».«第五十二条の十九第三項第一号_心身の故障のため職務を適正に執行できない者»]
+  term "法第五十二条の十九第三項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
+    en "the person specified by Cabinet Office Ordinance under Article 52-19(3)(i) of the Act is a person who is unable, due to a mental disorder, to properly carry out the cognition, judgment and communication necessary to properly execute the duties", defines «銀行法».«第五十二条の十九第三項第一号_心身の故障のため職務を適正に執行できない者»]
 def «第三十四条の十四の二_心身の故障のため職務を適正に執行することができない者»
     (w : «第三十四条の十四の二_銀行持株会社の取締役等の精神の機能に関する事実») («取締役等» : Ref «民法».«人») :
     Prop :=

@@ -2,6 +2,7 @@ import Horei
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L356AC0000000059.Art52_44
 import Law.L357M50000040010.Art13_6_6
 import Law.L357M50000040010.Art13_6_7
 
@@ -45,7 +46,6 @@ import Law.L357M50000040010.Art13_6_7
   満たすかの定義に `defines part`）。
 -/
 
--- lint: allow party 34_48/1 使用人の定義 «第十六条の八の二_使用人»（電子決済等取扱業者と密接な関係を有する者の判断の状況）・«使用人である»（指定紛争解決機関の子会社等の判断の状況）は他の条の状況についてのもので、銀行代理業者の使用人には呼べない。両者が用いる共通の事実 `«法人の職員である»` で使用人であるかを判断している（«第三十四条の四十八_役員又は使用人が職務上知り得た»）。
 
 open Horei «銀行法»
 
@@ -55,33 +55,19 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 事実 -/
 
-/-- 第一項: 情報が顧客のどのような事項に関するものであるかの別。 -/
-@[provision "34_48/1"]
-inductive «第三十四条の四十八_情報の対象の別» where
-  /-- 顧客の預金等に関する情報。 -/
-  | «預金等»
-  /-- 顧客の為替取引に関する情報。 -/
-  | «為替取引»
-  /-- 顧客の資金の借入れに関する情報。 -/
-  | «資金の借入れ»
-  /-- その他の顧客の金融取引又は資産に関する情報。 -/
-  | «その他の金融取引又は資産»
-  /-- 顧客の金融取引又は資産に関しない情報。 -/
-  | «金融取引又は資産に関しない»
-  deriving Repr, DecidableEq
-
 /-- 本条の判断に必要な、銀行代理業者とその取り扱う顧客に関する情報及び措置に関する事実。情報は第十三条の六の七、
 返済能力情報は第十三条の六の六、銀行代理業者・所属銀行は法第二条第十四項〜第十六項、銀行持株会社・子会社は
 同条第八項・第十三項の事実による。 -/
-@[provision "34_48/1", situation]
+@[provision "34_48", situation]
 structure «第三十四条の四十八の事実» extends «第十三条の六の七の事実», «第十三条の六の六の事実», «持株会社の事実»,
     «銀行代理業の事実» where
   /-- 当該情報が他の者から提供を受けた情報であるときは、その提供を受けた情報（第十三条の六の六の実体）。
   提供を受けた情報でなければ none。 -/
   «第三十四条の四十八_提供を受けた情報としての実体» :
     Ref «第十三条の六の七_顧客に関する情報» → Option (Ref «第十三条の六の六_提供を受けた情報»)
-  /-- 第一項: 当該情報が顧客のどのような事項に関するものであるか。 -/
-  «第三十四条の四十八_情報の対象» : Ref «第十三条の六の七_顧客に関する情報» → «第三十四条の四十八_情報の対象の別»
+  /-- 第一項: 当該情報が、顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する
+  ものであるか。 -/
+  «第三十四条の四十八_顧客の金融取引又は資産に関する» : Ref «第十三条の六の七_顧客に関する情報» → Bool
   /-- 第一項: 当該情報を、その者（第二引数）がその職務上知り得たか（その者が役員又は使用人であるかは共通の事実で
   判断する。）。 -/
   «第三十四条の四十八_職務上知り得た» :
@@ -105,7 +91,11 @@ structure «第三十四条の四十八の事実» extends «第十三条の六�
   /-- 第三項: その者が、非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に
   提供されないことを確保するための措置を講じているか（判断を要する。）。 -/
   «非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "34_48/1", term "情報の対象" paraphrase "顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する" en "subject matter of the information"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_情報の対象»
+attribute [provision "34_48/1", term "顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する" en "concerns the customer's deposits, etc., exchange transactions or borrowing of funds, or other financial transactions or assets of the customer"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_顧客の金融取引又は資産に関する»
+attribute [provision "34_48/1", term "前条において準用する第十三条の六の六に規定する情報" en "the information provided by others, as the information prescribed in Article 13-6-6 as applied by the preceding Article"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_提供を受けた情報としての実体»
+attribute [provision "34_48/1", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that the information is not used in the side business (excluding insurance solicitation and insurance intermediary business) without the customer's prior consent in writing or by other appropriate means"] «銀行法施行規則».«第三十四条の四十八の事実».«非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている»
+attribute [provision "34_48/2", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that the information is not used in bank agency business and business incidental to it without the customer's prior consent in writing or by other appropriate means"] «銀行法施行規則».«第三十四条の四十八の事実».«非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置を講じている»
+attribute [provision "34_48/3", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じ" en "has taken measures to ensure that the information is not provided to the principal bank without the customer's prior consent in writing or by other appropriate means"] «銀行法施行規則».«第三十四条の四十八の事実».«非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている»
 attribute [provision "34_48/1", term "職務上知り得た" en "was learned in the course of duties"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_職務上知り得た»
 attribute [provision "34_48/2", term "その兼業業務上知り得た" en "was learned in the course of the side business"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_兼業業務上知り得た»
 attribute [provision "34_48/1", term "銀行代理業において取り扱う" en "is handled in bank agency business"] «銀行法施行規則».«第三十四条の四十八の事実».«第三十四条の四十八_銀行代理業において取り扱う»
@@ -115,7 +105,8 @@ attribute [provision "34_48/2", term "兼業業務において取り扱う" en "
 
 /-- 第一項括弧書: 所属銀行又は所属銀行を子会社とする銀行持株会社の子会社である銀行代理業者（本条の銀行代理業者から
 除かれる。以下この条において同じ。）。 -/
-@[provision "34_48/1"]
+@[provision "34_48/1", term "所属銀行又は所属銀行を子会社とする銀行持株会社の子会社であるもの"
+    en "one that is the principal bank or a subsidiary of a bank holding company having the principal bank as its subsidiary"]
 def «第三十四条の四十八_除かれる銀行代理業者» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   (∃ q ∈ w.«この状況の人», «所属銀行» w.«to銀行代理業の事実» q «銀行代理業者») ∨
@@ -128,7 +119,8 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
   unfold «第三十四条の四十八_除かれる銀行代理業者»; infer_instance
 
 /-- 第一項: 本条の銀行代理業者（所属銀行又は所属銀行を子会社とする銀行持株会社の子会社であるものを除く。）。 -/
-@[provision "34_48/1", term "銀行代理業者" en "bank agent"]
+@[provision "34_48/1", term "銀行代理業者（所属銀行又は所属銀行を子会社とする銀行持株会社の子会社であるものを除く。以下この条において同じ。）"
+    en "bank agent (excluding one that is the principal bank or a subsidiary of a bank holding company having the principal bank as its subsidiary; the same applies hereinafter in this Article)"]
 def «第三十四条の四十八の銀行代理業者» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
   ¬ «第三十四条の四十八_除かれる銀行代理業者» w «銀行代理業者»
@@ -140,7 +132,8 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-- 第一項・第二項括弧書: 前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に
 規定する特別の非公開情報（非公開金融情報及び非公開情報から除かれる。第十三条の六の七は、その銀行代理業者について
 読む。）。 -/
-@[provision "34_48/1"]
+@[provision "34_48/1", term "前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く"
+    en "excluding the information prescribed in Article 13-6-6 and the special non-public information prescribed in Article 13-6-7, as applied by the preceding Article"]
 def «第三十四条の四十八_除かれる情報» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   (∃ j ∈ (w.«第三十四条の四十八_提供を受けた情報としての実体» i).toList,
@@ -152,7 +145,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
   unfold «第三十四条の四十八_除かれる情報»; infer_instance
 
 /-- 第一項・第二項: 公表されていない情報である。 -/
-@[provision "34_48/1"]
+@[provision "34_48/1", term "公表されていない" en "not made public"]
 def «第三十四条の四十八_公表されていない» (w : «第三十四条の四十八の事実»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   w.«第十三条の六の七_公表されている» i = false
@@ -178,11 +171,12 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-- 第一項: 「非公開金融情報」とは、その役員又は使用人が職務上知り得た顧客の預金等、為替取引又は資金の借入れに関する
 情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条において準用する第十三条の六の六に規定する情報
 及び第十三条の六の七に規定する特別の非公開情報を除く。）をいう。 -/
-@[provision "34_48/1", term "非公開金融情報" en "non-public financial information"]
+@[provision "34_48/1", term "非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。）"
+    en "non-public financial information (information on the customer's financial transactions or assets learned by its officers or employees in the course of their duties and not made public, with exclusions)"]
 def «第三十四条の四十八_非公開金融情報» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   «第三十四条の四十八_役員又は使用人が職務上知り得た» w «銀行代理業者» i ∧
-  w.«第三十四条の四十八_情報の対象» i ≠ .«金融取引又は資産に関しない» ∧
+  w.«第三十四条の四十八_顧客の金融取引又は資産に関する» i = true ∧
   «第三十四条の四十八_公表されていない» w i ∧
   ¬ «第三十四条の四十八_除かれる情報» w «銀行代理業者» i
 
@@ -193,7 +187,8 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-! ## 第一項 措置義務 -/
 
 /-- 第一項: 銀行代理業において取り扱う顧客に関する非公開金融情報がある。 -/
-@[provision "34_48/1"]
+@[provision "34_48/1", term "銀行代理業において取り扱う顧客に関する非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。）"
+    en "non-public financial information on customers handled in bank agency business"]
 def «第三十四条の四十八第一項の情報を取り扱う» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行代理業者»,
@@ -206,7 +201,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 
 /-- 第一項: 非公開金融情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく兼業業務（保険募集及び
 保険媒介業務に係る業務を除く。）に利用されないことを確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/1", term "非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public financial information is not used in the side business without the customer's consent" status "open"]
+@[provision "34_48/1", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public financial information is not used in the side business without the customer's prior consent" status "open"]
 def «第三十四条の四十八第一項の措置を講じている» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   w.«非公開金融情報が同意なく兼業業務に利用されないことを確保するための措置を講じている» «銀行代理業者» = true
@@ -218,7 +213,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-- 第一項: 銀行代理業者は、銀行代理業において取り扱う顧客に関する非公開金融情報が、事前に書面その他の適切な方法に
 より当該顧客の同意を得ることなく兼業業務に利用されないことを確保するための措置を講じなければならない（期限の定めが
 ないので継続的な義務。銀行代理業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_48/1", term "非公開金融情報の兼業業務への利用に係る措置" paraphrase "当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public financial information in concurrent business"]
+@[provision "34_48/1", term "銀行代理業者（所属銀行又は所属銀行を子会社とする銀行持株会社の子会社であるものを除く。以下この条において同じ。）は、銀行代理業において取り扱う顧客に関する非公開金融情報（その役員又は使用人が職務上知り得た顧客の預金等、為替取引又は資金の借入れに関する情報その他の顧客の金融取引又は資産に関する公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。）が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく兼業業務（保険募集及び保険媒介業務に係る業務を除く。次項において同じ。）に利用されないことを確保するための措置を講じなければならない" en "a bank agent must take measures to ensure that non-public financial information on customers handled in bank agency business is not used in the side business without the customer's prior consent"]
 def «第三十四条の四十八第一項の措置義務» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十八の銀行代理業者» w «銀行代理業者» ∧
@@ -241,7 +236,8 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 
 /-- 第二項: 「非公開情報」とは、その兼業業務上知り得た公表されていない情報（前条において準用する第十三条の六の六に
 規定する情報及び第十三条の六の七に規定する特別の非公開情報を除く。）をいう（次項において同じ。）。 -/
-@[provision "34_48/2", term "非公開情報" en "non-public information"]
+@[provision "34_48/2", term "非公開情報（その兼業業務上知り得た公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。次項において同じ。）"
+    en "non-public information (information learned in the course of the side business and not made public, with exclusions; the same applies in the following paragraph)"]
 def «第三十四条の四十八_非公開情報» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人»)
     (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
   w.«第三十四条の四十八_兼業業務上知り得た» i «銀行代理業者» = true ∧
@@ -253,7 +249,8 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
   unfold «第三十四条の四十八_非公開情報»; infer_instance
 
 /-- 第二項・第三項: 兼業業務において取り扱う顧客に関する非公開情報がある。 -/
-@[provision "34_48/2"]
+@[provision "34_48/2", term "兼業業務において取り扱う顧客に関する非公開情報（その兼業業務上知り得た公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。次項において同じ。）"
+    en "non-public information on customers handled in the side business"]
 def «第三十四条の四十八_兼業業務の非公開情報を取り扱う» (w : «第三十四条の四十八の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «銀行代理業者»,
@@ -266,7 +263,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 
 /-- 第二項: 非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく銀行代理業及び銀行代理業に
 付随する業務に利用されないことを確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/2", term "非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not used in bank agency business and incidental business without the customer's consent" status "open"]
+@[provision "34_48/2", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not used in bank agency business and incidental business without the customer's prior consent" status "open"]
 def «第三十四条の四十八第二項の措置を講じている» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   w.«非公開情報が同意なく銀行代理業等に利用されないことを確保するための措置を講じている» «銀行代理業者» = true
@@ -278,7 +275,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-- 第二項: 銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に書面その他の適切な方法により
 当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じなければ
 ならない（期限の定めがないので継続的な義務。銀行代理業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_48/2", term "非公開情報の銀行代理業等への利用に係る措置" paraphrase "当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じなければならない" en "duty on use of non-public information in bank agency business"]
+@[provision "34_48/2", term "銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報（その兼業業務上知り得た公表されていない情報（前条において準用する第十三条の六の六に規定する情報及び前条において準用する第十三条の六の七に規定する特別の非公開情報を除く。）をいう。次項において同じ。）が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく銀行代理業及び銀行代理業に付随する業務に利用されないことを確保するための措置を講じなければならない" en "a bank agent must take measures to ensure that non-public information on customers handled in the side business is not used in bank agency business and incidental business without the customer's prior consent"]
 def «第三十四条の四十八第二項の措置義務» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十八の銀行代理業者» w «銀行代理業者» ∧
@@ -300,7 +297,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-! ## 第三項 -/
 
 /-- 第三項: 銀行代理業者に所属銀行（法第二条第十六項）がある（この状況の人のうちから探す。）。 -/
-@[provision "34_48/3"]
+@[provision "34_48/3", term "所属銀行" en "principal bank"]
 def «第三十四条の四十八_所属銀行がある» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∃ b ∈ w.«この状況の人», «所属銀行» w.«to銀行代理業の事実» «銀行代理業者» b
 
@@ -310,7 +307,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 
 /-- 第三項: 非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に提供されないことを
 確保するための措置（判断を要する。）を講じている。 -/
-@[provision "34_48/3", term "非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている" paraphrase "当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not provided to the principal bank without the customer's consent" status "open"]
+@[provision "34_48/3", term "事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じ" en "has taken measures to ensure that non-public information is not provided to the principal bank without the customer's prior consent" status "open"]
 def «第三十四条の四十八第三項の措置を講じている» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   w.«非公開情報が同意なく所属銀行に提供されないことを確保するための措置を講じている» «銀行代理業者» = true
@@ -322,7 +319,7 @@ instance (w : «第三十四条の四十八の事実») (p : Ref «民法».«�
 /-- 第三項: 銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に書面その他の適切な方法により
 当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じなければならない（期限の定めがない
 ので継続的な義務。銀行代理業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_48/3", term "非公開情報の所属銀行への提供に係る措置" paraphrase "当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じなければならない" en "duty on provision of non-public information to the principal bank"]
+@[provision "34_48/3", term "銀行代理業者は、兼業業務において取り扱う顧客に関する非公開情報が、事前に書面その他の適切な方法により当該顧客の同意を得ることなく所属銀行に提供されないことを確保するための措置を講じなければならない" en "a bank agent must take measures to ensure that non-public information on customers handled in the side business is not provided to the principal bank without the customer's prior consent"]
 def «第三十四条の四十八第三項の措置義務» (w : «第三十四条の四十八の事実») («銀行代理業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の四十八の銀行代理業者» w «銀行代理業者» ∧ «第三十四条の四十八_所属銀行がある» w «銀行代理業者» ∧

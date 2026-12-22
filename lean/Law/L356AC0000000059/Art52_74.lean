@@ -46,10 +46,12 @@ inductive «第五十二条の七十四_認可又は取消し» where
   /-- 第五十二条の八十四第一項の規定による第五十二条の六十二第一項の指定の取消し（その処分又は命令）。 -/
   | «指定の取消し» («処分又は命令» : Ref «第五十二条の八十四の処分又は命令»)
   deriving Repr, DecidableEq
+attribute [provision "52_74/2", term "指定紛争解決機関の紛争解決等業務の廃止が第五十二条の八十三第一項の規定により認可され" en "the abolition of the dispute resolution services of a designated dispute resolution organization is approved under Article 52-83, paragraph 1"] «銀行法».«第五十二条の七十四_認可又は取消し».«廃止の認可»
+attribute [provision "52_74/2", term "第五十二条の六十二第一項の規定による指定が第五十二条の八十四第一項の規定により取り消され" en "the designation under Article 52-62, paragraph 1 is revoked under Article 52-84, paragraph 1"] «銀行法».«第五十二条の七十四_認可又は取消し».«指定の取消し»
 
 /-- 第五十二条の七十四の判断に必要な、紛争解決手続の申立てと訴えの提起、紛争解決委員による終了、廃止の認可又は
 指定の取消しの通知に関する事実。第五十二条の七十三・第五十二条の八十三・第五十二条の八十四の状況を拡張する。 -/
-@[provision "52_74/1", situation]
+@[provision "52_74", situation]
 structure «第五十二条の七十四の事実» extends «第五十二条の七十三の紛争解決手続の事実»,
     «第五十二条の八十三の休廃止の事実», «第五十二条の八十四の事実» where
   /-- 第一項: 当該紛争解決手続における請求をした日。 -/
@@ -84,24 +86,25 @@ structure «第五十二条の七十四の事実» extends «第五十二条の�
   «第五十二条の七十四_指定の取消しを知つた日» :
     («処分又は命令» : Ref «第五十二条の八十四の処分又は命令») → («当事者» : Ref «民法».«人») → Option Date
 attribute [provision "52_74/1", term "紛争解決手続における請求の時" en "date of the claim in the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_紛争解決手続における請求の日»
-attribute [provision "52_74/1", term "当該紛争解決手続を終了した紛争解決委員" paraphrase "紛争解決委員が当該紛争解決手続を終了した" en "dispute resolution commissioner who terminated the procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_終了した紛争解決委員»
+attribute [provision "52_74/1", term "紛争解決委員が当該紛争解決手続を終了した" en "the dispute resolution commissioner terminated the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_終了した紛争解決委員»
+attribute [provision "52_74/1", term "紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがない" en "there is no prospect of settlement between the parties to the banking-related dispute through the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_和解が成立する見込みがないことを理由に終了した»
 attribute [provision "52_74/1", term "その旨の通知を受けた日" en "date on which notice of the termination was received"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_終了の通知を受けた日»
-attribute [provision "52_74/1", term "訴えを提起した日" paraphrase "訴えを提起した" en "date of filing the action"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えを提起した日»
-attribute [provision "52_74/1", term "当該紛争解決手続の目的となつた請求についてのものである" paraphrase "当該紛争解決手続の目的となつた請求について訴えを提起した" en "concerns the claim that was the subject of the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えが紛争解決手続の目的となつた請求についてのものである»
-attribute [provision "52_74/2", term "第五十二条の八十三第三項の規定による通知を受けた日" paraphrase "第五十二条の八十三第三項若しくは第五十二条の八十四第三項の規定による通知を受けた日" en "date of receiving the notice under Article 52-83(3)"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_第五十二条の八十三第三項の規定による通知を受けた日»
-attribute [provision "52_74/2", term "第五十二条の八十四第三項の規定による通知を受けた日" en "date of receiving the notice under Article 52-84(3)"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_第五十二条の八十四第三項の規定による通知を受けた日»
-attribute [provision "52_74/2", term "当該認可を知つた日" paraphrase "当該認可若しくは取消しを知つた日" en "date of learning of the approval of abolition"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_廃止の認可を知つた日»
-attribute [provision "52_74/2", term "当該取消しを知つた日" paraphrase "当該認可若しくは取消しを知つた日" en "date of learning of the revocation"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_指定の取消しを知つた日»
+attribute [provision "52_74/1", term "訴えを提起した" en "date of filing the action"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えを提起した日»
+attribute [provision "52_74/1", term "当該紛争解決手続の目的となつた請求について訴えを提起した" en "filed an action concerning the claim that was the subject of the dispute resolution procedure"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_訴えが紛争解決手続の目的となつた請求についてのものである»
+attribute [provision "52_74/2", term "第五十二条の八十三第三項" "の規定による通知を受けた日" en "date of receiving the notice under Article 52-83, paragraph 3"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_第五十二条の八十三第三項の規定による通知を受けた日»
+attribute [provision "52_74/2", term "第五十二条の八十四第三項の規定による通知を受けた日" en "date of receiving the notice under Article 52-84, paragraph 3"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_第五十二条の八十四第三項の規定による通知を受けた日»
+attribute [provision "52_74/2", term "当該認可" "を知つた日" en "date of learning of the approval"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_廃止の認可を知つた日»
+attribute [provision "52_74/2", term "当該" "取消しを知つた日" en "date of learning of the revocation"] «銀行法».«第五十二条の七十四の事実».«第五十二条の七十四_指定の取消しを知つた日»
 
 /-! ## 共通 -/
 
 /-- 「一月以内」（訴えの提起の期間）。 -/
-@[provision "52_74/1"]
+@[provision "52_74/1", term "一月以内" en "within one month"]
 def «第五十二条の七十四_訴えの提起の期間» : Period := .months 1
 
 /-- 申立てをした者が、当該銀行業務等関連紛争の当事者であり、その申立てが銀行業務等関連紛争についての紛争解決手続の
 申立てである。 -/
-@[provision "52_74/1"]
+@[provision "52_74/1", term "当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者" en "the party to the banking-related dispute who filed the petition for the dispute resolution procedure"]
 def «第五十二条の七十四_申立てをした当該銀行業務等関連紛争の当事者» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   «当事者» w.«to第五十二条の七十三の紛争解決手続の事実» «申立て» (w.«第五十二条の七十三_申立てをした者» «申立て») ∧
@@ -114,7 +117,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
   unfold «第五十二条の七十四_申立てをした当該銀行業務等関連紛争の当事者»; infer_instance
 
 /-- 起算日 d から一月以内に、当該紛争解決手続の目的となつた請求について訴えを提起した。 -/
-@[provision "52_74/1"]
+@[provision "52_74/1", term "一月以内に当該紛争解決手続の目的となつた請求について訴えを提起した" en "filed, within one month, an action concerning the claim that was the subject of the dispute resolution procedure"]
 def «第五十二条の七十四_一月以内に訴えを提起した» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») (d : Date) : Prop :=
   w.«第五十二条の七十四_訴えが紛争解決手続の目的となつた請求についてのものである» «申立て» = true ∧
@@ -128,7 +131,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 /-! ## 第一項 -/
 
 /-- 第一項: 紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがない（判断を要する。）。 -/
-@[provision "52_74/1", term "和解が成立する見込みがない" en "no prospect of settlement" status "open"]
+@[provision "52_74/1", term "紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがない" en "there is no prospect of settlement between the parties to the banking-related dispute through the dispute resolution procedure" status "open"]
 def «第五十二条の七十四_和解が成立する見込みがない» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   w.«第五十二条の七十四_和解が成立する見込みがないことを理由に終了した» «申立て» = true
@@ -139,7 +142,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 
 /-- 第一項: 和解が成立する見込みがないことを理由に紛争解決委員（第五十二条の七十三第四項）が当該紛争解決手続を
 終了した。 -/
-@[provision "52_74/1"]
+@[provision "52_74/1", term "紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがないことを理由に紛争解決委員が当該紛争解決手続を終了した" en "the dispute resolution commissioner terminated the procedure on the ground that there is no prospect of settlement"]
 def «第五十二条の七十四第一項_紛争解決委員が終了した» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   (∃ m ∈ (w.«第五十二条の七十四_終了した紛争解決委員» «申立て»).toList,
@@ -153,7 +156,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 /-- 第一項: 紛争解決委員が和解が成立する見込みがないことを理由に紛争解決手続を終了した場合において、当該紛争解決
 手続の申立てをした当該銀行業務等関連紛争の当事者がその旨の通知を受けた日から一月以内に当該紛争解決手続の目的と
 なつた請求について訴えを提起した。 -/
-@[provision "52_74/1"]
+@[provision "52_74/1", term "紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがないことを理由に紛争解決委員が当該紛争解決手続を終了した場合において、当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者がその旨の通知を受けた日から一月以内に当該紛争解決手続の目的となつた請求について訴えを提起した" en "where the commissioner terminated the procedure for lack of prospect of settlement and the petitioning party filed an action on the claim within one month of receiving notice thereof"]
 def «第五十二条の七十四第一項に該当する» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   «第五十二条の七十四第一項_紛争解決委員が終了した» w «申立て» ∧
@@ -167,17 +170,9 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 認可又は取消しを受けた指定紛争解決機関（廃止をする機関、又は処分を受けた者）。 -/
-@[provision "52_74/2"]
-def «第五十二条の七十四第二項_認可又は取消しを受けた機関» (w : «第五十二条の七十四の事実»)
-    («認可又は取消し» : «第五十二条の七十四_認可又は取消し») : Ref «民法».«人» :=
-  match «認可又は取消し» with
-  | .«廃止の認可» x => w.«第五十二条の八十三_休止又は廃止をする機関» x
-  | .«指定の取消し» x => w.«第五十二条の八十四_処分又は命令を受けた者» x
-
 /-- 第二項: 指定紛争解決機関の紛争解決等業務の廃止が第五十二条の八十三第一項の規定により認可され、又は第五十二条の
 六十二第一項の規定による指定が第五十二条の八十四第一項の規定により取り消された日。いずれでもなければ none。 -/
-@[provision "52_74/2"]
+@[provision "52_74/2", term "認可又は取消しの日" en "date of the approval or revocation"]
 def «第五十二条の七十四第二項_認可又は取消しの日» (w : «第五十二条の七十四の事実»)
     («認可又は取消し» : «第五十二条の七十四_認可又は取消し») : Option Date :=
   match «認可又は取消し» with
@@ -208,7 +203,7 @@ def «第五十二条の七十四第二項_第三項の規定による通知を�
     then w.«第五十二条の七十四_第五十二条の八十四第三項の規定による通知を受けた日» x «当事者» else none
 
 /-- 第二項: その当事者が当該認可若しくは取消しを知つた日。 -/
-@[provision "52_74/2"]
+@[provision "52_74/2", term "当該認可若しくは取消しを知つた日" en "date of learning of the approval or revocation"]
 def «第五十二条の七十四第二項_認可又は取消しを知つた日» (w : «第五十二条の七十四の事実»)
     («認可又は取消し» : «第五十二条の七十四_認可又は取消し») («当事者» : Ref «民法».«人») : Option Date :=
   match «認可又は取消し» with
@@ -216,7 +211,7 @@ def «第五十二条の七十四第二項_認可又は取消しを知つた日�
   | .«指定の取消し» x => w.«第五十二条の七十四_指定の取消しを知つた日» x «当事者»
 
 /-- 第二項: 通知を受けた日又は当該認可若しくは取消しを知つた日のいずれか早い日。いずれもなければ none。 -/
-@[provision "52_74/2"]
+@[provision "52_74/2", term "第五十二条の八十三第三項若しくは第五十二条の八十四第三項の規定による通知を受けた日又は当該認可若しくは取消しを知つた日のいずれか早い日" en "whichever is earlier: the date of receiving the notice under Article 52-83(3) or 52-84(3), or the date of learning of the approval or revocation"]
 def «第五十二条の七十四第二項_いずれか早い日» (w : «第五十二条の七十四の事実»)
     («認可又は取消し» : «第五十二条の七十四_認可又は取消し») («当事者» : Ref «民法».«人») : Option Date :=
   match «第五十二条の七十四第二項_第三項の規定による通知を受けた日» w «認可又は取消し» «当事者»,
@@ -232,7 +227,9 @@ def «第五十二条の七十四第二項_いずれか早い日» (w : «第五
 def «第五十二条の七十四第二項_認可又は取消しの日に紛争解決手続が実施されていた» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») («認可又は取消し» : «第五十二条の七十四_認可又は取消し») :
     Prop :=
-  «第五十二条の七十四第二項_認可又は取消しを受けた機関» w «認可又は取消し» = w.«第五十二条の七十三_申立先» «申立て» ∧
+  (match «認可又は取消し» with
+    | .«廃止の認可» x => w.«第五十二条の八十三_休止又は廃止をする機関» x
+    | .«指定の取消し» x => w.«第五十二条の八十四_処分又は命令を受けた者» x) = w.«第五十二条の七十三_申立先» «申立て» ∧
   ∃ d ∈ («第五十二条の七十四第二項_認可又は取消しの日» w «認可又は取消し»).toList,
     w.«第五十二条の八十三_その日に実施されていた»
       («申立てに係る手続» w.«to第五十二条の七十三の紛争解決手続の事実» «申立て») d = true
@@ -245,7 +242,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 /-- 第二項: 廃止の認可又は指定の取消しがあり、その日に紛争解決手続が実施されていた銀行業務等関連紛争がある場合に
 おいて、当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者が通知を受けた日又は当該認可若しくは取消しを
 知つた日のいずれか早い日から一月以内に当該紛争解決手続の目的となつた請求について訴えを提起した。 -/
-@[provision "52_74/2"]
+@[provision "52_74/2", term "指定紛争解決機関の紛争解決等業務の廃止が第五十二条の八十三第一項の規定により認可され、又は第五十二条の六十二第一項の規定による指定が第五十二条の八十四第一項の規定により取り消され、かつ、その認可又は取消しの日に紛争解決手続が実施されていた銀行業務等関連紛争がある場合において、当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者が第五十二条の八十三第三項若しくは第五十二条の八十四第三項の規定による通知を受けた日又は当該認可若しくは取消しを知つた日のいずれか早い日から一月以内に当該紛争解決手続の目的となつた請求について訴えを提起した" en "where the abolition is approved or the designation revoked, a procedure was being conducted on that date, and the petitioning party filed an action on the claim within one month of the earlier of the notice or learning of it"]
 def «第五十二条の七十四第二項に該当する» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») («認可又は取消し» : «第五十二条の七十四_認可又は取消し») :
     Prop :=
@@ -263,7 +260,7 @@ instance (w : «第五十二条の七十四の事実») (a : Ref «第五十二�
 
 /-- 第一項: 時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつたものとみなす。第一項に
 該当しなければ none。 -/
-@[provision "52_74/1", term "紛争解決手続における請求による時効の完成猶予" paraphrase "時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつたものとみなす" en "suspension of completion of prescription by a claim in the dispute resolution procedure"]
+@[provision "52_74/1", term "紛争解決手続によつては銀行業務等関連紛争の当事者間に和解が成立する見込みがないことを理由に紛争解決委員が当該紛争解決手続を終了した場合において、当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者がその旨の通知を受けた日から一月以内に当該紛争解決手続の目的となつた請求について訴えを提起したときは、時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつたものとみなす" en "where the commissioner terminated the procedure for lack of prospect of settlement and the petitioning party files an action on the claim within one month of the notice, the action is deemed filed, for the suspension of completion of prescription, at the time of the claim in the dispute resolution procedure"]
 def «第五十二条の七十四第一項_訴えの提起があつたものとみなされる時» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Option Date :=
   if «第五十二条の七十四第一項に該当する» w «申立て»
@@ -271,24 +268,11 @@ def «第五十二条の七十四第一項_訴えの提起があつたものと�
 
 /-- 第二項: 前項と同様とする（時効の完成猶予に関しては、当該紛争解決手続における請求の時に、訴えの提起があつた
 ものとみなす。）。第二項に該当しなければ none。 -/
-@[provision "52_74/2"]
+@[provision "52_74/2", term "指定紛争解決機関の紛争解決等業務の廃止が第五十二条の八十三第一項の規定により認可され、又は第五十二条の六十二第一項の規定による指定が第五十二条の八十四第一項の規定により取り消され、かつ、その認可又は取消しの日に紛争解決手続が実施されていた銀行業務等関連紛争がある場合において、当該紛争解決手続の申立てをした当該銀行業務等関連紛争の当事者が第五十二条の八十三第三項若しくは第五十二条の八十四第三項の規定による通知を受けた日又は当該認可若しくは取消しを知つた日のいずれか早い日から一月以内に当該紛争解決手続の目的となつた請求について訴えを提起したときも、前項と同様とする" en "the preceding paragraph likewise applies where the abolition is approved or the designation revoked and the party files an action within one month of the earlier of the notice or learning of it"]
 def «第五十二条の七十四第二項_訴えの提起があつたものとみなされる時» (w : «第五十二条の七十四の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») («認可又は取消し» : «第五十二条の七十四_認可又は取消し») :
     Option Date :=
   if «第五十二条の七十四第二項に該当する» w «申立て» «認可又は取消し»
   then some (w.«第五十二条の七十四_紛争解決手続における請求の日» «申立て») else none
-
-/-- 第一項・第二項: 時効の完成猶予に関して訴えの提起があつたものとみなされる時（いずれかの項に該当する場合。
-第二項は、申立先の機関についてされた認可又は取消しがあればそれについて判断する。）。 -/
-@[provision "52_74/1"]
-def «第五十二条の七十四_時効の完成猶予に関し訴えの提起があつたものとみなされる時»
-    (w : «第五十二条の七十四の事実») («申立て» : Ref «第五十二条の七十三第一項の申立て»)
-    («認可又は取消し» : Option «第五十二条の七十四_認可又は取消し») : Option Date :=
-  match «第五十二条の七十四第一項_訴えの提起があつたものとみなされる時» w «申立て» with
-  | some d => some d
-  | none =>
-    match «認可又は取消し» with
-    | some k => «第五十二条の七十四第二項_訴えの提起があつたものとみなされる時» w «申立て» k
-    | none => none
 
 end «銀行法»

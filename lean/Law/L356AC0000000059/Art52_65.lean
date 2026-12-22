@@ -17,7 +17,7 @@ import Law.L356AC0000000059.Art2
 
 関係による符号化（`Horei.Relation`）:
 
-* 指定紛争解決機関、加入銀行業関係業者、顧客、報酬を支払う者、報酬を受ける者（機関又はその紛争解決
+* 指定紛争解決機関、加入銀行業関係業者、顧客、報酬を受ける者（機関又はその紛争解決
   委員）はいずれも人（`Ref «民法».«人»`）であり、規定は役割の語で名付けた引数として受け取る。
 * 機関が行つた手続（第二条の `«苦情処理等の手続»`）、機関が締結した契約（第二条の `«締結される契約»`）、
   報酬の受領（`«報酬の受領»`、本条の実体）は実体であり、機関ごとの一覧の事実で挙げる。
@@ -29,6 +29,8 @@ import Law.L356AC0000000059.Art2
 * 旧符号化は報酬を受ける者の別（機関自身・紛争解決委員）を問うだけで判断に用いていなかつた。本符号化は
   報酬を受ける者が当該機関又はその紛争解決委員であることを確かめる（「指定紛争解決機関（紛争解決委員を
   含む。）は」）。
+* 本文は報酬を支払う者を定めていない（契約の相手方は当事者でも当事者以外の者でもよい）ので、旧符号化の
+  「報酬を支払う者」の事実と、それが契約の相手方であることの確認は除いた。
 -/
 
 open Horei
@@ -40,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 指定紛争解決機関又はその紛争解決委員が受ける一の報酬（負担金又は料金その他の報酬）の受領。 -/
-@[provision "52_65/2", entity]
+@[provision "52_65/2", term "負担金又は料金その他の報酬" en "contributions, fees or other remuneration", entity]
 structure «報酬の受領» where
   deriving Repr, DecidableEq
 
@@ -61,31 +63,33 @@ structure «指定紛争解決機関の業務の事実» extends «紛争解決�
   «顧客である» : («顧客» : Ref «民法».«人») → («銀行業関係業者» : Ref «民法».«人») → Bool
   /-- 第二項: その者が、その機関の紛争解決委員であるか。 -/
   «紛争解決委員である» : («紛争解決委員» : Ref «民法».«人») → («指定紛争解決機関» : Ref «民法».«人») → Bool
-  /-- 第二項: その契約が、紛争解決等業務を行うことに関し受ける負担金又は料金その他の報酬を定めているか。 -/
+  /-- 第二項: その契約が、紛争解決等業務を行うことに関し受ける負担金又は料金その他の報酬を定めているか
+  （報酬をその契約で定めるところにより受けるか）。 -/
   «紛争解決等業務を行うことに関する報酬を定めている» : Ref «締結される契約» → Bool
   /-- 第二項: 報酬を受けた者（機関自身又はその紛争解決委員）。 -/
   «報酬を受ける者» : Ref «報酬の受領» → Ref «民法».«人»
-  /-- 第二項: 報酬を支払う者。 -/
-  «報酬を支払う者» : Ref «報酬の受領» → Ref «民法».«人»
   /-- 第二項: 報酬が紛争解決等業務を行うことに関して受けるものであるか。 -/
   «紛争解決等業務を行うことに関し受ける» : Ref «報酬の受領» → Bool
-  /-- 第二項: 報酬の根拠となる契約（支払者との手続実施基本契約その他の契約）。なければ空。 -/
+  /-- 第二項: 報酬の根拠となる契約（当事者又は当事者以外の者との手続実施基本契約その他の契約）。なければ空。 -/
   «報酬の根拠となる契約» : Ref «報酬の受領» → List (Ref «締結される契約»)
-attribute [provision "52_65/1", term "この法律及び業務規程の定めるところにより行つた" paraphrase "この法律及び業務規程の定めるところにより、紛争解決等業務を行う" en "was carried out as provided by this Act and the operational rules"] «銀行法».«指定紛争解決機関の業務の事実».«この法律及び業務規程の定めるところにより行つた»
-attribute [provision "52_65/2", term "当事者である" paraphrase "当事者である加入銀行業関係業者" en "is a party (to the dispute resolution services of the organization)"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務の当事者である»
-attribute [provision "52_65/2", term "その顧客" paraphrase "若しくはその顧客" en "is a customer of the operator"] «銀行法».«指定紛争解決機関の業務の事実».«顧客である»
-attribute [provision "52_65/2", term "紛争解決委員" paraphrase "指定紛争解決機関（紛争解決委員を含む。）" en "is a dispute resolution commissioner of the organization"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決委員である»
-attribute [provision "52_65/2", term "紛争解決等業務を行うことに関する報酬を定めている" paraphrase "契約で定めるところにより、紛争解決等業務を行うことに関し、負担金又は料金その他の報酬を受ける" en "provides for remuneration to be received in connection with carrying out dispute resolution services"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務を行うことに関する報酬を定めている»
-attribute [provision "52_65/2", term "報酬を受ける者" paraphrase "報酬を受けることができる" en "recipient of the remuneration"] «銀行法».«指定紛争解決機関の業務の事実».«報酬を受ける者»
-attribute [provision "52_65/2", term "報酬を支払う者" paraphrase "手続実施基本契約その他の契約" en "person paying the remuneration"] «銀行法».«指定紛争解決機関の業務の事実».«報酬を支払う者»
-attribute [provision "52_65/2", term "紛争解決等業務を行うことに関し受ける" paraphrase "紛争解決等業務を行うことに関し、負担金又は料金その他の報酬を受ける" en "is received in connection with carrying out dispute resolution services"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務を行うことに関し受ける»
+attribute [provision "52_65/1", term "紛争解決等業務を行う" en "carries out dispute resolution services (procedures carried out by the organization)"] «銀行法».«指定紛争解決機関の業務の事実».«機関が行つた手続»
+attribute [provision "52_65/1", term "この法律及び業務規程の定めるところにより" en "as provided by this Act and the operational rules"] «銀行法».«指定紛争解決機関の業務の事実».«この法律及び業務規程の定めるところにより行つた»
+attribute [provision "52_65/2", term "手続実施基本契約を締結した" en "concluded a basic contract for implementation of procedures"] «銀行法».«指定紛争解決機関の業務の事実».«機関が締結した契約»
+attribute [provision "52_65/2", term "当事者である" en "is a party (to the dispute resolution services of the organization)"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務の当事者である»
+attribute [provision "52_65/2", term "その顧客" en "is a customer of the operator"] «銀行法».«指定紛争解決機関の業務の事実».«顧客である»
+attribute [provision "52_65/2", term "紛争解決委員" en "is a dispute resolution commissioner of the organization"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決委員である»
+attribute [provision "52_65/2", term "手続実施基本契約その他の契約で定めるところにより" en "as provided by a basic contract for implementation of procedures or other contract"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務を行うことに関する報酬を定めている»
+attribute [provision "52_65/2", term "負担金又は料金その他の報酬を受ける" en "receives contributions, fees or other remuneration"] «銀行法».«指定紛争解決機関の業務の事実».«報酬を受ける者»
+attribute [provision "52_65/2", term "紛争解決等業務を行うことに関し" en "in connection with carrying out dispute resolution services"] «銀行法».«指定紛争解決機関の業務の事実».«紛争解決等業務を行うことに関し受ける»
+attribute [provision "52_65/2", term "手続実施基本契約その他の契約" en "basic contract for implementation of procedures or other contract"] «銀行法».«指定紛争解決機関の業務の事実».«報酬の根拠となる契約»
 
 /-! ## 第一項 紛争解決等業務を行う義務 -/
 
 /-- 第一項: 指定紛争解決機関は、この法律及び業務規程の定めるところにより、紛争解決等業務を
 行うものとする。期限の定めがないので継続的な義務とし、当該機関が負い、特定の者に対して負うもの
 ではない。 -/
-@[provision "52_65/1", term "紛争解決等業務を行う義務" paraphrase "紛争解決等業務を行うものとする" en "duty to carry out dispute resolution services"]
+@[provision "52_65/1", term "指定紛争解決機関は、この法律及び業務規程の定めるところにより、紛争解決等業務を行うものとする"
+    en "a designated dispute resolution organization shall carry out dispute resolution services as provided by this Act and the operational rules"]
 def «第五十二条の六十五第一項の紛争解決等業務を行う義務» (w : «指定紛争解決機関の業務の事実»)
     («指定紛争解決機関» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» then
@@ -112,7 +116,8 @@ instance (w : «指定紛争解決機関の業務の事実») (p : Ref «民法�
 銀行業関係業者をいう（以下この章において同じ。）。機関が締結した契約のうちに、機関を一方の当事者、
 その者を他方の当事者とする手続実施基本契約（第二条第三十二項。他方の当事者が銀行業関係業者である
 ことを含む。）がある。 -/
-@[provision "52_65/2", term "加入銀行業関係業者" en "member banking-related business operator"]
+@[provision "52_65/2", term "加入銀行業関係業者（手続実施基本契約を締結した相手方である銀行業関係業者をいう。以下この章において同じ。）"
+    en "member banking-related business operator (a banking-related business operator that is the counterparty to a basic contract for implementation of procedures; the same applies in this Chapter)"]
 def «第五十二条の六十五第二項の加入銀行業関係業者» (w : «指定紛争解決機関の業務の事実»)
     («指定紛争解決機関» «銀行業関係業者» : Ref «民法».«人») : Prop :=
   ∃ c ∈ w.«機関が締結した契約» «指定紛争解決機関»,
@@ -126,7 +131,8 @@ instance (w : «指定紛争解決機関の業務の事実») (a n : Ref «民�
 /-- 第二項: 「当事者」とは、当事者である加入銀行業関係業者若しくはその顧客をいう（以下この章に
 おいて単に「当事者」という。）。その者がその機関の紛争解決等業務の当事者であり、かつ、その機関の
 加入銀行業関係業者であるか、その機関の加入銀行業関係業者（この状況の人から探す。）の顧客である。 -/
-@[provision "52_65/2", term "当事者" en "party"]
+@[provision "52_65/2", term "当事者である加入銀行業関係業者（手続実施基本契約を締結した相手方である銀行業関係業者をいう。以下この章において同じ。）若しくはその顧客（以下この章において単に「当事者」という"
+    en "a member banking-related business operator that is a party, or its customer (referred to simply as a \"party\" in this Chapter)"]
 def «第五十二条の六十五第二項の当事者» (w : «指定紛争解決機関の業務の事実»)
     («指定紛争解決機関» «当事者» : Ref «民法».«人») : Prop :=
   w.«紛争解決等業務の当事者である» «当事者» «指定紛争解決機関» = true ∧
@@ -139,16 +145,17 @@ instance (w : «指定紛争解決機関の業務の事実») (a p : Ref «民�
     Decidable («第五十二条の六十五第二項の当事者» w a p) := by
   unfold «第五十二条の六十五第二項の当事者»; infer_instance
 
-/-- 第二項: 報酬が、支払者（当事者又は当事者以外の者）との手続実施基本契約その他の契約で
-定めるところによるものである: 報酬の根拠となる契約のうちに、当該機関を一方の当事者、支払者を他方の
-当事者とする契約で、紛争解決等業務を行うことに関する報酬を定めているものがある。契約は手続実施
-基本契約（第二条第三十二項）でもその他の契約でもよい。 -/
-@[provision "52_65/2"]
+/-- 第二項: 報酬が、当事者又は当事者以外の者との手続実施基本契約その他の契約で定めるところによる
+ものである: 報酬の根拠となる契約のうちに、当該機関を一方の当事者とする契約で、紛争解決等業務を行うこと
+に関する報酬を定めているものがある。契約は手続実施基本契約（第二条第三十二項）でもその他の契約でもよい。
+相手方は当事者でも当事者以外の者でもよい（すなわち誰でもよい）ので、相手方は問わない。本文は報酬を支払う者を
+定めていないので、支払者が契約の相手方であることも問わない。 -/
+@[provision "52_65/2", term "当事者である加入銀行業関係業者（手続実施基本契約を締結した相手方である銀行業関係業者をいう。以下この章において同じ。）若しくはその顧客（以下この章において単に「当事者」という。）又は当事者以外の者との手続実施基本契約その他の契約で定めるところにより"
+    en "as provided by a basic contract for implementation of procedures or other contract with a party (a member operator that is a party or its customer) or a person other than a party"]
 def «第五十二条の六十五第二項の契約で定めるところによる» (w : «指定紛争解決機関の業務の事実»)
     («指定紛争解決機関» : Ref «民法».«人») (r : Ref «報酬の受領») : Prop :=
   ∃ k ∈ w.«報酬の根拠となる契約» r,
     w.«契約の一方の当事者» k = «指定紛争解決機関» ∧
-    w.«契約の他方の当事者» k = w.«報酬を支払う者» r ∧
     w.«紛争解決等業務を行うことに関する報酬を定めている» k = true
 
 instance (w : «指定紛争解決機関の業務の事実») (a : Ref «民法».«人») (r : Ref «報酬の受領») :
@@ -157,10 +164,10 @@ instance (w : «指定紛争解決機関の業務の事実») (a : Ref «民法�
 
 /-- 第二項: 指定紛争解決機関（紛争解決委員を含む。）は、当事者又は当事者以外の者との手続実施
 基本契約その他の契約で定めるところにより、紛争解決等業務を行うことに関し、負担金又は料金
-その他の報酬を受けることができる。受ける者は当該機関又はその紛争解決委員であり、支払者は当事者
+その他の報酬を受けることができる。受ける者は当該機関又はその紛争解決委員であり、契約の相手方は当事者
 （`«第五十二条の六十五第二項の当事者»`）でも当事者以外の者でもよい。 -/
-@[provision "52_65/2", term "負担金又は料金その他の報酬を受けることができる"
-    en "may receive contributions, fees or other remuneration"]
+@[provision "52_65/2", term "指定紛争解決機関（紛争解決委員を含む。）は、当事者である加入銀行業関係業者（手続実施基本契約を締結した相手方である銀行業関係業者をいう。以下この章において同じ。）若しくはその顧客（以下この章において単に「当事者」という。）又は当事者以外の者との手続実施基本契約その他の契約で定めるところにより、紛争解決等業務を行うことに関し、負担金又は料金その他の報酬を受けることができる"
+    en "a designated dispute resolution organization (including dispute resolution commissioners) may receive contributions, fees or other remuneration in connection with carrying out dispute resolution services, as provided by a basic contract for implementation of procedures or other contract with a party or a person other than a party"]
 def «第五十二条の六十五第二項の報酬を受けることができる» (w : «指定紛争解決機関の業務の事実»)
     («指定紛争解決機関» : Ref «民法».«人») (r : Ref «報酬の受領») : Prop :=
   «銀行法».«指定紛争解決機関» w.«to紛争解決等業務の事実» «指定紛争解決機関» ∧

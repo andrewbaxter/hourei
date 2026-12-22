@@ -56,16 +56,17 @@ structure «第三十四条の二の十の期限日の定め» extends «第五�
   あるか（判断事項）。 -/
   «第三十四条の二の十_営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している» :
     («外国銀行代理業務» : Ref «業務») → Bool
-attribute [provision "34_2_10/1", term "外国銀行代理銀行が定めた一定の日" paraphrase "外国銀行代理銀行が一定の日を定め" en "fixed date set by the foreign bank agency bank"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_外国銀行代理銀行が定めた一定の日»
-attribute [provision "34_2_10/1", term "当該日を公表している" paraphrase "次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している" en "has made the date public"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_当該日を公表している»
-attribute [provision "34_2_10/1", term "次項に規定する日を期限日とする旨を公表している" paraphrase "次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している" en "has made public that the date specified in the following paragraph is the expiry date"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_次項に規定する日を期限日とする旨を公表している»
+attribute [provision "34_2_10/1", term "外国銀行代理銀行が一定の日を定め" en "the foreign bank agency bank sets a certain date"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_外国銀行代理銀行が定めた一定の日»
+attribute [provision "34_2_10/1/1", term "当該日" en "the said date (published)"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_当該日を公表している»
+attribute [provision "34_2_10/1/2", term "次項に規定する日を期限日（法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第三十四条の二の十二において同じ。）とする旨" en "that the date provided in the following paragraph is the expiry date (published)"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_次項に規定する日を期限日とする旨を公表している»
+attribute [provision "34_2_10/1", term "当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法" en "posting in a place easily visible to the public at the foreign bank agency bank's business offices or another appropriate method"] «銀行法施行規則».«第三十四条の二の十の期限日の定め».«第三十四条の二の十_営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 公表の方法が、当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法である
 （適切さは判断に委ねられる。）。 -/
-@[provision "34_2_10/1", term "営業所の公衆の見やすい場所への掲示その他の適切な方法"
-    en "posting in a place at the business office easily visible to the public or other appropriate method"
+@[provision "34_2_10/1", term "当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法"
+    en "posting in a place easily visible to the public at the foreign bank agency bank's business offices or another appropriate method"
     status "open"]
 def «第三十四条の二の十_適切な方法により公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -77,7 +78,7 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
   unfold «第三十四条の二の十_適切な方法により公表している»; infer_instance
 
 /-- 第一項第一号: 当該日（外国銀行代理銀行が定めた一定の日）を定め、これを公表している。 -/
-@[provision "34_2_10/1/1"]
+@[provision "34_2_10/1/1", term "当該日" en "the said date (set and published)"]
 def «第三十四条の二の十第一項第一号の事項を公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   w.«第三十四条の二の十_外国銀行代理銀行が定めた一定の日» «外国銀行代理業務» ≠ [] ∧
@@ -89,7 +90,7 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
 
 /-- 第一項第二号: 次項に規定する日を期限日（法第五十二条の二の五において準用する金融商品取引法第三十四条の三
 第二項第二号に規定する期限日）とする旨を公表している。 -/
-@[provision "34_2_10/1/2"]
+@[provision "34_2_10/1/2", term "次項に規定する日を期限日（法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項第二号に規定する期限日をいう。次条第二項第一号及び第三十四条の二の十二において同じ。）とする旨" en "that the date provided in the following paragraph is the expiry date (published)"]
 def «第三十四条の二の十第一項第二号の事項を公表している» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   w.«第三十四条の二の十_次項に規定する日を期限日とする旨を公表している» «外国銀行代理業務» = true
@@ -102,7 +103,7 @@ instance (w : «第三十四条の二の十の期限日の定め») (u : Ref «�
 は、外国銀行代理銀行が一定の日を定め、次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示
 その他の適切な方法により公表している場合とする（外国銀行代理銀行がその外国銀行代理業務について定め公表した日）。 -/
 @[provision "34_2_10/1",
-  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合" en "case in which the expiry date may precede the one-year date (foreign bank agency bank)"]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める場合は、外国銀行代理銀行が一定の日を定め、次に掲げる事項を当該外国銀行代理銀行の営業所の公衆の見やすい場所への掲示その他の適切な方法により公表している場合とする" en "the case specified by Cabinet Office Order under Article 34-3, paragraph 2 of the Financial Instruments and Exchange Act as applied under Article 52-2-5 of the Act is the case where the foreign bank agency bank sets a certain date and publishes the following matters by posting in a place easily visible to the public at its business offices or another appropriate method"]
 def «第三十四条の二の十第一項の場合» (w : «第三十四条の二の十の期限日の定め») («外国銀行代理銀行» : Ref «民法».«人»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の五_外国銀行代理銀行» w.«to第五十二条の二の二の事実» «外国銀行代理銀行» «外国銀行代理業務» ∧
@@ -116,18 +117,13 @@ instance (w : «第三十四条の二の十の期限日の定め») (b : Ref «�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 定めた日 d が、承諾日 a から起算して一年以内の日（承諾日以後、承諾日から起算して一年を経過する日
-以前の日）であるか。 -/
-@[provision "34_2_10/2"]
-def «第三十四条の二の十_承諾日から起算して一年以内の日である» (a d : Date) : Bool :=
-  decide (a ≤ d ∧ d ≤ Period.endFrom a (.years 1))
-
 /-- 第二項: 前項の規定により定めた日であつて承諾日 a から起算して一年以内の日のうち最も遅い日（なければ none）。 -/
-@[provision "34_2_10/2"]
+@[provision "34_2_10/2", term "外国銀行代理銀行が前項の規定により定めた日であつて承諾日（同条第二項第一号に規定する承諾日をいう。次条第二項第三号及び第三十四条の二の十二において同じ。）から起算して一年以内の日のうち最も遅い日" en "the latest of the dates the foreign bank agency bank set under the preceding paragraph that fall within one year counting from the consent date"]
 def «第三十四条の二の十_一年以内の定めた日のうち最も遅い日» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理業務» : Ref «業務») (a : Date) : Option Date :=
   ((w.«第三十四条の二の十_外国銀行代理銀行が定めた一定の日» «外国銀行代理業務»).filter
-      («第三十四条の二の十_承諾日から起算して一年以内の日である» a)).foldl
+      -- 承諾日から起算して一年以内の日: 承諾日以後、承諾日から起算して一年を経過する日以前。
+      (fun d => decide (a ≤ d ∧ d ≤ Period.endFrom a (.years 1)))).foldl
     (fun acc d => match acc with
       | none => some d
       | some e => if e < d then some d else some e)
@@ -138,7 +134,7 @@ def «第三十四条の二の十_一年以内の定めた日のうち最も遅�
 の日のうち最も遅い日とする。外国銀行代理銀行がその外国銀行代理業務について受けた申出 r について求める。前項の場合に
 当たらないとき、申出を承諾していないとき、又は該当する日がないときは none。 -/
 @[provision "34_2_10/2",
-  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める日" en "expiry date specified by Cabinet Office Ordinance (foreign bank agency bank)", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
+  term "法第五十二条の二の五において準用する金融商品取引法第三十四条の三第二項に規定する内閣府令で定める日は、外国銀行代理銀行が前項の規定により定めた日であつて承諾日（同条第二項第一号に規定する承諾日をいう。次条第二項第三号及び第三十四条の二の十二において同じ。）から起算して一年以内の日のうち最も遅い日とする" en "the date specified by Cabinet Office Order under Article 34-3, paragraph 2 of the Financial Instruments and Exchange Act as applied under Article 52-2-5 of the Act is the latest of the dates the foreign bank agency bank set under the preceding paragraph that fall within one year counting from the consent date", defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第二項の内閣府令で定める期限日»]
 def «第三十四条の二の十第二項の内閣府令で定める日» (w : «第三十四条の二の十の期限日の定め»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務»)
     («申出» : Ref «第十三条の四_特定投資家として取り扱う申出») : Option Date :=

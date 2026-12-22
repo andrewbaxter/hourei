@@ -42,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第三項: 電子決済等代行業者についてあつた一の変更。 -/
-@[provision "52_61_6/1", entity]
+@[provision "52_61_6/1", term "変更" en "change", entity]
 structure «第五十二条の六十一の六の変更» where
   deriving Repr, DecidableEq
 
@@ -65,31 +65,30 @@ structure «第五十二条の六十一の六の事実» extends «電子決済�
   «第五十二条の六十一の六_業務の内容又は方法の変更を遅滞なく届け出た» : Ref «第五十二条の六十一の六の変更» → Bool
   /-- 第二項: 内閣総理大臣が、その変更について届出があつた事項を電子決済等代行業者登録簿に登録したか。 -/
   «第五十二条の六十一の六第二項_届出があつた事項を登録簿に登録した» : Ref «第五十二条の六十一の六の変更» → Bool
-attribute [provision "52_61_6/1", term "変更があつた" paraphrase "第五十二条の六十一の三第一項各号に掲げる事項について変更があつた" en "change in the registered matters"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_登録事項の変更»
-attribute [provision "52_61_6/3", term "業務の内容又は方法について変更があつた" en "there has been a change in the content or method of business"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_業務の内容又は方法の変更»
-attribute [provision "52_61_6/1", term "変更があつた日" paraphrase "その日から三十日以内に" en "date of the change in the registered matters"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_変更の日»
-attribute [provision "52_61_6/1", term "変更の届出をした日" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "date of notification of the change"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_変更の届出日»
-attribute [provision "52_61_6/2", term "届出があつた事項を電子決済等代行業者登録簿に登録した" actor "内閣総理大臣" paraphrase "届出があつた事項を電子決済等代行業者登録簿に登録しなければならない" en "the notified matters have been entered in the register"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六第二項_届出があつた事項を登録簿に登録した»
+attribute [provision "52_61_6/1", term "第五十二条の六十一の三第一項各号に掲げる事項について変更があつた" en "changes in the matters listed in the items of Article 52-61-3(1) that occurred"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_登録事項の変更»
+attribute [provision "52_61_6/3", term "第五十二条の六十一の三第二項第三号に掲げる書類に記載した業務の内容又は方法について変更があつた" en "changes in the content or method of business stated in the document listed in Article 52-61-3(2)(iii) that occurred"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_業務の内容又は方法の変更»
+attribute [provision "52_61_6/1", term "その日" en "that day (the day of the change)"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_変更の日»
+attribute [provision "52_61_6/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order (whether the change falls under them)" status "delegated"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_内閣府令で定める届出不要の場合に該当する»
+attribute [provision "52_61_6/1", term "その旨を内閣総理大臣に届け出" en "notify the Prime Minister thereof (date notified)"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_変更の届出日»
+attribute [provision "52_61_6/3", term "遅滞なく、その旨を内閣総理大臣に届け出" en "notify the Prime Minister thereof without delay (whether so)"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六_業務の内容又は方法の変更を遅滞なく届け出た»
+attribute [provision "52_61_6/2", term "届出があつた事項を電子決済等代行業者登録簿に登録し" actor "内閣総理大臣" en "register the notified matters in the register of electronic payment intermediate service providers (whether registered)"] «銀行法».«第五十二条の六十一の六の事実».«第五十二条の六十一の六第二項_届出があつた事項を登録簿に登録した»
 
 /-! ## 権限 -/
 
 /-- 第一項: 変更の届出を受理する権限。 -/
-@[provision "52_61_6/1", term "届出" context "第五十二条の六十一の六第一項"
-    paraphrase "その旨を内閣総理大臣に届け出なければならない"
+@[provision "52_61_6/1", term "内閣総理大臣に届け出"
     en "authority to receive notification of change (electronic payment intermediary service provider)"]
 def «第五十二条の六十一の六第一項の届出の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の六第一項の届出の受理"
 
 /-- 第二項: 届出があつた事項を電子決済等代行業者登録簿に登録する権限。 -/
-@[provision "52_61_6/2", term "登録" context "第五十二条の六十一の六第二項"
-    paraphrase "届出があつた事項を電子決済等代行業者登録簿に登録しなければならない"
+@[provision "52_61_6/2", term "電子決済等代行業者登録簿に登録"
     en "authority to enter notified changes in the register (electronic payment intermediary service provider)"]
 def «第五十二条の六十一の六第二項の登録の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の六第二項の登録"
 
 /-- 第三項: 業務の内容又は方法の変更の届出を受理する権限。 -/
-@[provision "52_61_6/3", term "届出" context "第五十二条の六十一の六第三項"
-    paraphrase "遅滞なく、その旨を内閣総理大臣に届け出なければならない"
+@[provision "52_61_6/3", term "内閣総理大臣に届け出"
     en "authority to receive notification of change in business (electronic payment intermediary service provider)"]
 def «第五十二条の六十一の六第三項の届出の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の六第三項の届出の受理"
@@ -97,7 +96,8 @@ def «第五十二条の六十一の六第三項の届出の受理の権限» : 
 /-! ## 第一項 -/
 
 /-- 第一項: その者について、第五十二条の六十一の三第一項各号に掲げる事項についてその変更があつた。 -/
-@[provision "52_61_6/1", term "変更があつたとき" en "when a registered matter has changed"]
+@[provision "52_61_6/1", term "第五十二条の六十一の三第一項各号に掲げる事項について変更があつたとき"
+    en "when there has been a change in the matters listed in the items of Article 52-61-3(1)"]
 def «登録事項に変更があった» (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   «変更» ∈ w.«第五十二条の六十一の六_登録事項の変更» «電子決済等代行業者»
@@ -107,34 +107,17 @@ instance (w : «第五十二条の六十一の六の事実») (p : Ref «民法�
   unfold «登録事項に変更があった»; infer_instance
 
 /-- 第一項: 届出の期間（変更があつた日から三十日）。 -/
-@[provision "52_61_6/1"]
+@[provision "52_61_6/1", term "三十日" en "thirty days"]
 def «第五十二条の六十一の六第一項の期間» : Period := .days 30
 
-/-- 第一項: 届出期限の繰延べに用いる、変更があつた日から四十五日間のうち行政機関の休日に当たる日。 -/
-@[provision "52_61_6/1"]
-def «第五十二条の六十一の六第一項_期間中の行政機関の休日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (d : Date) : List Date :=
-  ((List.range 45).map d.addDays).filter (fun e =>
-    decide («銀行法施行令».«第十五条の二_行政機関の休日» h e))
-
 /-- 第一項: 変更があつた日から三十日以内（末日が行政機関の休日に当たるときは翌開庁日まで。行政機関の休日に関する
-法律第二条）。 -/
+法律第二条。変更があつた日から四十五日間のうち行政機関の休日に当たる日で繰り延べる。）。 -/
 @[provision "52_61_6/1", term "その日から三十日以内" en "within thirty days from that day"]
 def «第五十二条の六十一の六第一項の期限» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
     (w : «第五十二条の六十一の六の事実») («変更» : Ref «第五十二条の六十一の六の変更») : Deadline :=
   Deadline.withinRolled (w.«第五十二条の六十一の六_変更の日» «変更») «第五十二条の六十一の六第一項の期間»
-    («第五十二条の六十一の六第一項_期間中の行政機関の休日» h (w.«第五十二条の六十一の六_変更の日» «変更»))
-
-/-- 第一項: 届出が変更の日から三十日以内（末日が行政機関の休日に当たるときは翌開庁日まで）に行われている。 -/
-@[provision "52_61_6/1", term "三十日以内" en "within thirty days"]
-def «三十日以内に届け出た» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第五十二条の六十一の六の事実») («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  ∃ f ∈ (w.«第五十二条の六十一の六_変更の届出日» «変更»).toList,
-    («第五十二条の六十一の六第一項の期限» h w «変更»).metBy f false = true
-
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第五十二条の六十一の六の事実»)
-    (c : Ref «第五十二条の六十一の六の変更») : Decidable («三十日以内に届け出た» h w c) := by
-  unfold «三十日以内に届け出た»; infer_instance
+    (((List.range 45).map (w.«第五十二条の六十一の六_変更の日» «変更»).addDays).filter (fun e =>
+      decide («銀行法施行令».«第十五条の二_行政機関の休日» h e)))
 
 /-- 第一項: 内閣府令で定める場合（委任事項）。 -/
 @[provision "52_61_6/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance" status "delegated"]
@@ -147,12 +130,13 @@ instance (w : «第五十二条の六十一の六の事実») (c : Ref «第五�
 
 /-- 第一項: 登録事項に変更があったときは、内閣府令で定める場合を除き、三十日以内に届け出なければならない（その変更に
 ついての条件）。 -/
-@[provision "52_61_6/1", term "変更の届出" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of changes"]
+@[provision "52_61_6/1"]
 def «第一項の届出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
     (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   unless' («登録事項に変更があった» w «電子決済等代行業者» «変更») («届出不要の場合» w «変更») →
-    «三十日以内に届け出た» h w «変更»
+    ∃ f ∈ (w.«第五十二条の六十一の六_変更の届出日» «変更»).toList,
+      («第五十二条の六十一の六第一項の期限» h w «変更»).metBy f false = true
 
 instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第五十二条の六十一の六の事実»)
     (p : Ref «民法».«人») (c : Ref «第五十二条の六十一の六の変更») :
@@ -162,7 +146,9 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
 /-- 第一項: 電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、
 内閣府令で定める場合を除き、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない（末日が
 行政機関の休日に当たるときは翌開庁日まで）。届出の受理の権限を行う行政機関に対して負う。 -/
-@[provision "52_61_6/1", term "変更の届出" context "電子決済等代行業者" paraphrase "その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない" en "notification of change (electronic payment intermediate service provider)"]
+@[provision "52_61_6/1",
+  term "電子決済等代行業者は、第五十二条の六十一の三第一項各号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない"
+    en "an electronic payment intermediate service provider must, when there has been a change in the matters listed in the items of Article 52-61-3(1), except in cases specified by Cabinet Office Order, notify the Prime Minister thereof within thirty days from that day as specified by Cabinet Office Order"]
 def «第五十二条の六十一の六第一項の届出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
     (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -190,7 +176,8 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の規定による届出を受理した（同項の届出義務が生じ、その届出があつた。）。 -/
-@[provision "52_61_6/2"]
+@[provision "52_61_6/2", term "前項の規定による届出を受理した" actor "内閣総理大臣"
+    en "has received a notification under the preceding paragraph"]
 def «第五十二条の六十一の六第二項_前項の規定による届出を受理した»
     (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第五十二条の六十一の六の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
@@ -204,7 +191,9 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
 
 /-- 第二項: 内閣総理大臣は、前項の規定による届出を受理したときは、届出があつた事項を電子決済等代行業者登録簿に
 登録しなければならない（期限の定めはない。登録の権限を行う行政機関が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_61_6/2", term "変更の届出に係る登録簿への登録" context "電子決済等代行業者" paraphrase "届出があつた事項を電子決済等代行業者登録簿に登録しなければならない" en "entry of notified changes in the register (electronic payment intermediate service provider)"]
+@[provision "52_61_6/2",
+  term "内閣総理大臣は、前項の規定による届出を受理したときは、届出があつた事項を電子決済等代行業者登録簿に登録しなければならない"
+    en "the Prime Minister, upon receiving a notification under the preceding paragraph, must register the notified matters in the register of electronic payment intermediate service providers"]
 def «第五十二条の六十一の六第二項の登録義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
     (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -240,7 +229,7 @@ instance (w : «第五十二条の六十一の六の事実») (c : Ref «第五�
   unfold «遅滞なく届け出た»; infer_instance
 
 /-- 第三項: 業務の内容又は方法に変更があったときは、遅滞なく届け出なければならない（その変更についての条件）。 -/
-@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出" paraphrase "業務の内容又は方法について変更があつたときは" en "notification of a change in the content or method of business"]
+@[provision "52_61_6/3"]
 def «第三項の届出義務を満たす» (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   «変更» ∈ w.«第五十二条の六十一の六_業務の内容又は方法の変更» «電子決済等代行業者» → «遅滞なく届け出た» w «変更»
@@ -249,22 +238,12 @@ instance (w : «第五十二条の六十一の六の事実») (p : Ref «民法�
     Decidable («第三項の届出義務を満たす» w p c) := by
   unfold «第三項の届出義務を満たす»; infer_instance
 
-/-- 第五十二条の六十一の六の届出義務（第一項及び第三項）をその変更についてすべて満たす。 -/
-@[provision "52_61_6"]
-def «変更の届出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第五十二条の六十一の六の事実») («電子決済等代行業者» : Ref «民法».«人»)
-    («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
-  «第一項の届出義務を満たす» h w «電子決済等代行業者» «変更» ∧ «第三項の届出義務を満たす» w «電子決済等代行業者» «変更»
-
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第五十二条の六十一の六の事実»)
-    (p : Ref «民法».«人») (c : Ref «第五十二条の六十一の六の変更») :
-    Decidable («変更の届出義務を満たす» h w p c) := by
-  unfold «変更の届出義務を満たす»; infer_instance
-
 /-- 第三項: 電子決済等代行業者は、第五十二条の六十一の三第二項第三号に掲げる書類に記載した業務の内容又は方法に
 ついて変更があつたときは、遅滞なく、その旨を内閣総理大臣に届け出なければならない。届出の受理の権限を行う行政機関に
 対して負う。 -/
-@[provision "52_61_6/3", term "業務の内容又は方法の変更の届出" context "電子決済等代行業者" paraphrase "業務の内容又は方法について変更があつたときは" en "notification of a change in the content or method of business (electronic payment intermediate service provider)"]
+@[provision "52_61_6/3",
+  term "電子決済等代行業者は、第五十二条の六十一の三第二項第三号に掲げる書類に記載した業務の内容又は方法について変更があつたときは、内閣府令で定めるところにより、遅滞なく、その旨を内閣総理大臣に届け出なければならない"
+    en "an electronic payment intermediate service provider must, when there has been a change in the content or method of business stated in the document listed in Article 52-61-3(2)(iii), notify the Prime Minister thereof without delay as specified by Cabinet Office Order"]
 def «第五十二条の六十一の六第三項の届出義務» (w : «第五十二条の六十一の六の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («変更» : Ref «第五十二条の六十一の六の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

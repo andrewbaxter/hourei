@@ -82,7 +82,9 @@ def «世界» («R締結日» : Date) («T届出日» : Option Date) : «第三
   «国内に住所を有する» := fun _ => false
   «国内に居所を有する» := fun _ => false
   «日本の国籍を有する» := fun _ => false
-  «組織の形態» := fun p => if p = «協会K» then .«一般社団法人» else .«株式会社»
+  «会社である» := fun p => if p = «協会K» then false else true
+  «株式会社である» := fun p => if p = «協会K» then false else true
+  «一般社団法人である» := fun p => decide (p = «協会K»)
   «総株主又は総出資者の議決権の数» := fun _ => 0
   «特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数» := fun _ => 0
   «営む行為» := fun p =>
@@ -91,6 +93,7 @@ def «世界» («R締結日» : Date) («T届出日» : Option Date) : «第三
     else if p = «仲介業者G2» then [«行為G2»] else if p = «除外者X» then [«行為X»]
     else if p = «登録業者S» then [«行為S»] else if p = «会員M» then [«行為M»]
     else if p = «未知者U» then [«行為U»] else if p = «登録業者Y» then [«行為Y», «行為Y2»] else []
+  «預金者等の委託を受けた» := fun _ => true
   «委託をした者の別» := fun _ => «銀行法».«委託者».«預金者»
   «電子情報処理組織を使用する» := fun _ => true
   «為替取引の指図の伝達を受け銀行に伝達する» := fun _ => false
@@ -144,7 +147,7 @@ def «世界» («R締結日» : Date) («T届出日» : Option Date) : «第三
   «受けた罰金刑» := fun _ => []
   «日本における代表者を定めている» := fun _ => false
   «役員» := fun _ => []
-  «自然人としての事実» := fun _ => ⟨false, false, none, [], [], [], [], []⟩
+  «自然人としての事実» := fun _ => ⟨false, false, none, [], []⟩
   «個人である申請者としての事実» := fun _ => ⟨false, false, false⟩
   «申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» := fun _ => false
   «政令で定める委任除外の権限に該当する» := fun _ => false
@@ -187,9 +190,7 @@ def «世界» («R締結日» : Date) («T届出日» : Option Date) : «第三
     else if i = «情報S» then some «登録業者S» else if i = «情報U» then some «未知者U»
     else if i = «情報Y» then some «登録業者Y» else none
   «第三十四条の六十四の二十五_情報の内容» := fun i =>
-    if i = «情報R» then .«当該者が行う電子決済等代行業に係る業務に関する情報»
-    else if i = «情報N無関係» ∨ i = «情報その他» then .«当該者及びその業務に関しない情報»
-    else .«氏名住所及び電話番号等»
+    !(i = «情報N無関係» ∨ i = «情報その他»)
   «第三十四条の六十四の二十五_会員が当該者を知つた» := fun m p => m == «会員M» && p != «未知者U»
   «第三十四条の六十四の二十五_金融サービス提供法第十八条第三項の規定による届出をした金融サービス仲介業者である» := fun p =>
     p == «仲介業者G»

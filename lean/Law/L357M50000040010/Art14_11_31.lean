@@ -16,8 +16,9 @@ import Law.L129AC0000000089.Persons
 * 体制は特定預金等契約を締結した銀行のものであるので、体制の整備はその者（`Ref «民法».«人»`）についての
   事実とする。第三十四条の六十三の六十は電子決済等取扱業者について同じ事実をその者について問う（同じ者の
   同じ事実は一度問えば足りる。）。
-* いずれの規定の適用が問題となるかは誰かについての事実ではなく、規定の判断の対象（規則の引数）とする。
-  参照符号化では判断の構造の欄であった。 -/
+* 本条は「第三十七条の四の規定の適用について」の場合を定める。これは本条の定義が答える範囲（同条の適用について
+  第四十五条ただし書を判断する規定が本条を呼ぶ。）であつて判断される事実ではないので、引数にも事実にもしない
+  （旧符号化は「第三十七条の四の規定の適用であるか」を `Bool` の引数としていた。）。 -/
 
 open Horei
 
@@ -27,57 +28,37 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-! ## 第十四条の十一の三十一（行為規制の適用除外の例外） -/
 
-/-- 第十四条の十一の三十一: 法第十三条の四において準用する金融商品取引法第四十五条により
-特定投資家について適用が除外される規定のうち、いずれの規定の適用が問題となるか。 -/
-@[provision "14_11_31/1"]
-inductive «適用が問題となる規定» where
-  /-- 法第十三条の四において準用する金融商品取引法第三十七条の四（契約締結時等の書面の交付）。 -/
-  | «金融商品取引法第三十七条の四»
-  /-- 法第十三条の四において準用する金融商品取引法第四十五条各号に掲げるその他の規定。 -/
-  | «その他の規定»
-  deriving Repr, DecidableEq
-
 /-- 第十四条の十一の三十一の判断に必要な、特定投資家である顧客と特定預金等契約を締結した
 者（銀行）に関する事実。 -/
 @[provision "14_11_31/1", situation]
-structure «適用除外の例外の事実» where
+structure «第十四条の十一の三十一の事実» where
   /-- その者において、顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が
   整備されているか（不確定概念）。 -/
   «照会に対して速やかに回答できる体制が整備されている» : Ref «民法».«人» → Bool
-
-/-- 第十四条の十一の三十一: 適用が問題となる規定が、法第十三条の四において準用する金融商品取引法
-第三十七条の四の規定である（同条の規定の適用について）。 -/
-@[provision "14_11_31/1", term "適用が問題となる規定" paraphrase "金融商品取引法第三十七条の四の規定の適用"
-    en "provision whose application is in question"]
-def «第三十七条の四の規定の適用について» («規定» : «適用が問題となる規定») : Prop :=
-  «規定» = .«金融商品取引法第三十七条の四»
-
-instance (b : «適用が問題となる規定») : Decidable («第三十七条の四の規定の適用について» b) := by
-  unfold «第三十七条の四の規定の適用について»; infer_instance
+attribute [provision "14_11_31/1", term "顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が整備されて" en "a system able to respond promptly to inquiries about specified deposit contracts concluded by customers is in place"] «銀行法施行規則».«第十四条の十一の三十一の事実».«照会に対して速やかに回答できる体制が整備されている»
 
 /-- 第十四条の十一の三十一: 顧客の締結した特定預金等契約に関する照会に対して速やかに回答
 できる体制が整備されている。整備の程度は判断に委ねられるので入力とする。 -/
-@[provision "14_11_31/1", term "照会に対して速やかに回答できる体制" en
-    "a system able to respond promptly to inquiries" status "open"]
-def «速やかに回答できる体制が整備されている» (w : «適用除外の例外の事実») («銀行» : Ref «民法».«人») : Prop :=
+@[provision "14_11_31/1", term "顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が整備されて" en
+    "a system able to respond promptly to inquiries about specified deposit contracts concluded by customers is in place" status "open"]
+def «速やかに回答できる体制が整備されている» (w : «第十四条の十一の三十一の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«照会に対して速やかに回答できる体制が整備されている» «銀行» = true
 
-instance (w : «適用除外の例外の事実») (p : Ref «民法».«人») :
+instance (w : «第十四条の十一の三十一の事実») (p : Ref «民法».«人») :
     Decidable («速やかに回答できる体制が整備されている» w p) := by
   unfold «速やかに回答できる体制が整備されている»; infer_instance
 
 /-- 第十四条の十一の三十一: 法第十三条の四において準用する金融商品取引法第四十五条ただし書に
 規定する内閣府令で定める場合は、法第十三条の四において準用する同法第三十七条の四の規定の
 適用について、顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が
-整備されていない場合とする。 -/
-@[provision "14_11_31/1", term "内閣府令で定める場合" en
-    "cases specified by Cabinet Office Ordinance (exception to the exemption for professional investors)"]
-def «内閣府令で定める場合» («規定» : «適用が問題となる規定») (w : «適用除外の例外の事実»)
-    («銀行» : Ref «民法».«人») : Prop :=
-  «第三十七条の四の規定の適用について» «規定» ∧ ¬ «速やかに回答できる体制が整備されている» w «銀行»
+整備されていない場合とする（同条の規定の適用について第四十五条ただし書を判断する規定が呼ぶ。）。 -/
+@[provision "14_11_31/1", term "法第十三条の四において準用する金融商品取引法第四十五条ただし書に規定する内閣府令で定める場合は、法第十三条の四において準用する金融商品取引法第三十七条の四の規定の適用について、顧客の締結した特定預金等契約に関する照会に対して速やかに回答できる体制が整備されていない場合とする" en
+    "the cases specified by Cabinet Office Order under the proviso of Article 45 of the FIEA as applied by Article 13-4 of the Act are, with regard to the application of Article 37-4, cases where no system able to respond promptly to inquiries about specified deposit contracts concluded by customers is in place"]
+def «内閣府令で定める場合» (w : «第十四条の十一の三十一の事実») («銀行» : Ref «民法».«人») : Prop :=
+  ¬ «速やかに回答できる体制が整備されている» w «銀行»
 
-instance (b : «適用が問題となる規定») (w : «適用除外の例外の事実») (p : Ref «民法».«人») :
-    Decidable («内閣府令で定める場合» b w p) := by
+instance (w : «第十四条の十一の三十一の事実») (p : Ref «民法».«人») :
+    Decidable («内閣府令で定める場合» w p) := by
   unfold «内閣府令で定める場合»; infer_instance
 
 end «銀行法施行規則»

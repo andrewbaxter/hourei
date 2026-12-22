@@ -80,8 +80,8 @@ open «銀行法»
 
 /-- 第五号: 法第五十二条の三十七第一項の規定による書類（許可申請書）の受理をする権限（同条は定数を置いていないので、
 本条に置く。）。 -/
-@[provision "17_4/1/5", term "法第五十二条の三十七第一項" context "書類の受理"
-    paraphrase "法第五十二条の三十七第一項" en "receipt of documents under Article 52-37(1) of the Act"]
+@[provision "17_4/1/5", term "法第五十二条の三十七第一項" "の規定による書類の受理"
+ en "receipt of documents under Article 52-37(1) of the Act"]
 def «第五十二条の三十七第一項の書類の受理の権限» : Ref «権限» :=
   named% "銀行法第五十二条の三十七第一項の書類の受理"
 
@@ -89,13 +89,13 @@ def «第五十二条の三十七第一項の書類の受理の権限» : Ref «
 
 /-- 第一項: 申請者又は銀行代理業者に関する長官権限の一の行使（許可、承認、届出又は書類の受理、縦覧、報告の求め、
 立入検査、命令、処分など）。 -/
-@[provision "17_4/1", entity]
+@[provision "17_4/1", term "長官権限" en "exercise of the Commissioner's authority", entity]
 structure «第十七条の四の長官権限の行使» where
   deriving Repr, DecidableEq
 
 /-- 第十七条の四第一項から第四項までの判断に必要な、申請者又は銀行代理業者に関する長官権限の行使と、申請者、銀行
 代理業者（みなされた銀行等を含む。）、その営業所等及び権限の委任に関する事実。 -/
-@[provision "17_4/1", situation]
+@[provision "17_4", situation]
 structure «第十七条の四の事実» extends «第五十二条の六十の二の銀行等の事実», «銀行代理業の許可申請の事実»,
     «商法».«営業所の事実» where
   /-- 第一項: その行使に係る長官権限。 -/
@@ -118,17 +118,17 @@ structure «第十七条の四の事実» extends «第五十二条の六十の�
   «第十七条の四_金融庁長官の指定するものである» :
     («長官権限» : Ref «権限») → («権限に係る者» : Ref «民法».«人») → Bool
 attribute [provision "17_4/1", term "長官権限" en "Commissioner's authority exercised"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_行使する長官権限»
-attribute [provision "17_4/1", term "権限の対象となる者" paraphrase "銀行代理業者" en "person subject to the authority"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_権限に係る者»
+attribute [provision "17_4/1", term "申請者（法第五十二条の三十七第一項に規定する申請者をいう。）又は銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。以下この条において同じ。）" en "applicant or bank agent concerned"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_権限に係る者»
 attribute [provision "17_4/1/2", term "前号に掲げる許可" en "permission concerned"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_係る許可»
-attribute [provision "17_4/3", term "権限の相手方" paraphrase "当該主たる営業所等又は当該従たる営業所等以外の従たる営業所等" en "party against whom the authority is exercised"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_相手方である営業所等»
-attribute [provision "17_4/3", term "前項の規定により、銀行代理業者の従たる営業所等に対して報告若しくは資料の提出の求め又は質問若しくは立入検査" paraphrase "前項の規定により、銀行代理業者の従たる営業所等に対して報告若しくは資料の提出の求め又は質問若しくは立入検査" en "inspections etc. conducted earlier under the preceding paragraph (bank agents)"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_前項の規定により先に行つた検査等»
-attribute [provision "17_4/3", term "検査等の必要を認めた" actor "財務局長又は福岡財務支局長" paraphrase "検査等の必要を認めたとき" en "deemed inspections etc. necessary (bank agents)"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_検査等の必要を認めた»
+attribute [provision "17_4/2", term "銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設（以下この条において「従たる営業所等」という。）に関するもの" en "the facility the exercise concerns"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_相手方である営業所等»
+attribute [provision "17_4/3", term "前項の規定により、銀行代理業者の従たる営業所等に対して報告若しくは資料の提出の求め又は質問若しくは立入検査（以下この項において「検査等」という。）を行つた" en "having conducted, under the preceding paragraph, requests for reports or materials or questioning or on-site inspections (\"inspections etc.\") of the bank agent's secondary business offices etc."] «銀行法施行令».«第十七条の四の事実».«第十七条の四_前項の規定により先に行つた検査等»
+attribute [provision "17_4/3", term "検査等の必要を認めた" actor "財務局長又は福岡財務支局長" en "deemed inspections etc. necessary (bank agents)"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_検査等の必要を認めた»
 attribute [provision "17_4/4", term "金融庁長官の指定する" actor "金融庁長官" en "is designated by the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十七条の四の事実».«第十七条の四_金融庁長官の指定するものである»
 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 法第五十二条の三十六第一項の規定による許可。 -/
-@[provision "17_4/1/1"]
+@[provision "17_4/1/1", term "法第五十二条の三十六第一項の規定による許可" en "permission under Article 52-36(1) of the Act"]
 def «第十七条の四第一項第一号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» = «第五十二条の三十六第一項の許可の権限»
 
@@ -137,7 +137,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第一�
 
 /-- 第二号: 法第五十二条の三十八第二項の規定による前号に掲げる許可の条件の付加及びこれの変更（条件を付し、又は変更
 する許可（他の行使）が前号に掲げる許可である。）。 -/
-@[provision "17_4/1/2"]
+@[provision "17_4/1/2", term "法第五十二条の三十八第二項の規定による前号に掲げる許可の条件の付加及びこれの変更" en "attaching conditions to, and changing conditions of, the permission in the preceding item under Article 52-38(2) of the Act"]
 def «第十七条の四第一項第二号の長官権限の行使» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   w.«第十七条の四_行使する長官権限» «行使» = «第五十二条の三十八第二項の条件の権限» ∧
@@ -149,7 +149,7 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第三号: 第一号に掲げる許可に係る法第五十二条の五十七第三号の規定による承認（承認が係る許可（他の行使）が第一号に
 掲げる許可である。）。 -/
-@[provision "17_4/1/3"]
+@[provision "17_4/1/3", term "第一号に掲げる許可に係る法第五十二条の五十七第三号の規定による承認" en "approval under Article 52-57(iii) of the Act concerning the permission in item (i)"]
 def «第十七条の四第一項第三号の長官権限の行使» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   w.«第十七条の四_行使する長官権限» «行使» = «銀行法施行規則».«第五十二条の五十七第三号の承認の権限» ∧
@@ -160,7 +160,7 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
   unfold «第十七条の四第一項第三号の長官権限の行使»; infer_instance
 
 /-- 第四号: 法第五十二条の四十二第一項の規定及び第十六条の七第二項第二号イの規定による承認。 -/
-@[provision "17_4/1/4"]
+@[provision "17_4/1/4", term "法第五十二条の四十二第一項の規定及び第十六条の七第二項第二号イの規定による承認" en "approval under Article 52-42(1) of the Act and Article 16-7(2)(ii)(a)"]
 def «第十七条の四第一項第四号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» ∈ [«第五十二条の四十二第一項の承認の権限», «銀行法施行規則».«令第十六条の七第二項第二号イの承認の権限»]
 
@@ -170,7 +170,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第四�
 /-- 第五号: 法第五十二条の三十九、第五十二条の四十七第一項、第五十二条の五十二、第五十二条の六十の二第三項及び第
 五十三条第四項の規定並びに第十六条の七第二項第二号ロの規定による届出の受理並びに法第五十二条の三十七第一項及び第
 五十二条の五十第一項の規定による書類の受理。 -/
-@[provision "17_4/1/5"]
+@[provision "17_4/1/5", term "法第五十二条の三十九、第五十二条の四十七第一項、第五十二条の五十二、第五十二条の六十の二第三項及び第五十三条第四項の規定並びに第十六条の七第二項第二号ロの規定による届出の受理並びに法第五十二条の三十七第一項及び第五十二条の五十第一項の規定による書類の受理" en "receipt of notifications under Articles 52-39, 52-47(1), 52-52, 52-60-2(3) and 53(4) of the Act and Article 16-7(2)(ii)(b), and receipt of documents under Articles 52-37(1) and 52-50(1) of the Act"]
 def «第十七条の四第一項第五号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» ∈ [«第五十二条の三十九第一項の届出の受理の権限», «第五十二条の三十九第二項の届出の受理の権限»,
     «第五十二条の四十七第一項の届出の受理の権限», «第五十二条の五十二第一項の届出の受理の権限»,
@@ -182,7 +182,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第五�
   unfold «第十七条の四第一項第五号の長官権限»; infer_instance
 
 /-- 第六号: 法第五十二条の五十第二項の規定による公衆への縦覧。 -/
-@[provision "17_4/1/6"]
+@[provision "17_4/1/6", term "法第五十二条の五十第二項の規定による公衆への縦覧" en "public inspection under Article 52-50(2) of the Act"]
 def «第十七条の四第一項第六号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» = «第五十二条の五十第二項の縦覧の権限»
 
@@ -190,7 +190,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第六�
   unfold «第十七条の四第一項第六号の長官権限»; infer_instance
 
 /-- 第七号: 法第五十二条の五十三の規定による報告及び資料の提出の求め。 -/
-@[provision "17_4/1/7"]
+@[provision "17_4/1/7", term "法第五十二条の五十三の規定による報告及び資料の提出の求め" en "requests for reports and materials under Article 52-53 of the Act"]
 def «第十七条の四第一項第七号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» = «第五十二条の五十三の報告又は資料の提出の求めの権限»
 
@@ -198,7 +198,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第七�
   unfold «第十七条の四第一項第七号の長官権限»; infer_instance
 
 /-- 第八号: 法第五十二条の五十四第一項の規定による質問及び立入検査。 -/
-@[provision "17_4/1/8"]
+@[provision "17_4/1/8", term "法第五十二条の五十四第一項の規定による質問及び立入検査" en "questioning and on-site inspection under Article 52-54(1) of the Act"]
 def «第十七条の四第一項第八号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» = «第五十二条の五十四の立入検査の権限»
 
@@ -206,7 +206,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第八�
   unfold «第十七条の四第一項第八号の長官権限»; infer_instance
 
 /-- 第九号: 法第五十二条の五十五の規定による命令。 -/
-@[provision "17_4/1/9"]
+@[provision "17_4/1/9", term "法第五十二条の五十五の規定による命令" en "orders under Article 52-55 of the Act"]
 def «第十七条の四第一項第九号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» = «第五十二条の五十五の命令の権限»
 
@@ -215,7 +215,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第九�
 
 /-- 第十号: 法第五十二条の五十六の規定による処分（第一項の許可の取消し・業務の停止の命令、第二項の役員の解任の
 命令）。 -/
-@[provision "17_4/1/10"]
+@[provision "17_4/1/10", term "法第五十二条の五十六の規定による処分" en "dispositions under Article 52-56 of the Act"]
 def «第十七条の四第一項第十号の長官権限» («長官権限» : Ref «権限») : Prop :=
   «長官権限» ∈ [«第五十二条の五十六第一項の許可の取消しの権限», «第五十二条の五十六第一項の停止の命令の権限»,
     «第五十二条の五十六第二項の解任の命令の権限»]
@@ -226,7 +226,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項第十�
 /-! ## 第一項 -/
 
 /-- 第一項: 次に掲げる長官権限（第一号〜第十号）。 -/
-@[provision "17_4/1"]
+@[provision "17_4/1", term "次に掲げる長官権限" en "the following authority of the Commissioner"]
 def «第十七条の四第一項各号に掲げる長官権限の行使» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の四第一項第一号の長官権限» (w.«第十七条の四_行使する長官権限» «行使») ∨
@@ -246,7 +246,7 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第一項括弧書: 銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。
 以下この条において同じ。）である。 -/
-@[provision "17_4/1", term "銀行代理業者" context "みなされた銀行等を含む。"
+@[provision "17_4/1", term "銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。以下この条において同じ。）"
     en "bank agent (including banks etc. deemed to be bank agents)"]
 def «第十七条の四_銀行代理業者» (w : «第十七条の四の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∨
@@ -257,17 +257,20 @@ instance (w : «第十七条の四の事実») (p : Ref «民法».«人») : De
 
 /-- 第一項: 権限に係る者が、申請者（法第五十二条の三十七第一項に規定する申請者）又は銀行代理業者（みなされた
 銀行等を含む。）である。 -/
-@[provision "17_4/1"]
-def «第十七条の四_申請者又は銀行代理業者» (w : «第十七条の四の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第五十二条の三十六第一項の許可を受けようとする者» w.«to銀行代理業の許可申請の事実» «申請者» ∨
-  «第十七条の四_銀行代理業者» w «申請者»
+@[provision "17_4/1", term "申請者（法第五十二条の三十七第一項に規定する申請者をいう。）又は銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。以下この条において同じ。）" en "applicant (as defined in Article 52-37(1) of the Act) or bank agent (including banks etc. deemed bank agents)"]
+def «第十七条の四_申請者又は銀行代理業者» (w : «第十七条の四の事実»)
+    («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
+  «第五十二条の三十六第一項の許可を受けようとする者» w.«to銀行代理業の許可申請の事実»
+    (w.«第十七条の四_権限に係る者» «行使») ∨
+  «第十七条の四_銀行代理業者» w (w.«第十七条の四_権限に係る者» «行使»)
 
-instance (w : «第十七条の四の事実») (p : Ref «民法».«人») : Decidable («第十七条の四_申請者又は銀行代理業者» w p) := by
+instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の長官権限の行使») :
+    Decidable («第十七条の四_申請者又は銀行代理業者» w e) := by
   unfold «第十七条の四_申請者又は銀行代理業者»; infer_instance
 
 /-- 第四項: 前三項の規定は、第一項各号に掲げる長官権限のうち金融庁長官の指定するものについては、適用しない。 -/
-@[provision "17_4/4", term "金融庁長官の指定するもの" context "銀行代理業者" actor "金融庁長官"
-    en "authority designated by the Commissioner of the Financial Services Agency (bank agents)"]
+@[provision "17_4/4", term "前三項の規定は、第一項各号に掲げる長官権限のうち金融庁長官の指定するものについては、適用しない" actor "金融庁長官"
+    en "the preceding three paragraphs do not apply to the authority under the items of paragraph (1) that the Commissioner designates"]
 def «第十七条の四第四項_金融庁長官の指定するもの» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の四第一項各号に掲げる長官権限の行使» w «行使» ∧
@@ -280,12 +283,11 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第一項本文: 申請者又は銀行代理業者に係る長官権限のうち第一項各号に掲げるもの（第四項の指定するものを除く。）は、
 主たる営業所等の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては福岡財務支局長）に委任する。 -/
-@[provision "17_4/1", term "銀行代理業者に関する長官権限の財務局長等への委任"
-    paraphrase "財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する"
-    en "delegation of Commissioner's authority over bank agents to bureau chiefs", defines part «銀行法».«政令による再委任»]
+@[provision "17_4/1", term "次に掲げる長官権限は、申請者（法第五十二条の三十七第一項に規定する申請者をいう。）又は銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。以下この条において同じ。）の主たる営業所又は事務所（以下この条において「主たる営業所等」という。）の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）に委任する"
+    en "the following authority of the Commissioner is delegated to the director of the local finance bureau with jurisdiction over the location of the principal business office etc. of the applicant or bank agent", defines part «銀行法».«政令による再委任»]
 def «第十七条の四第一項_財務局長等に委任される» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
-  «第十七条の四_申請者又は銀行代理業者» w (w.«第十七条の四_権限に係る者» «行使») ∧
+  «第十七条の四_申請者又は銀行代理業者» w «行使» ∧
   «第十七条の二_長官権限» w.«to権限の委任の事実» (w.«第十七条の四_行使する長官権限» «行使») ∧
   «第十七条の四第一項各号に掲げる長官権限の行使» w «行使» ∧
   ¬ «第十七条の四第四項_金融庁長官の指定するもの» w «行使»
@@ -297,31 +299,23 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 /-! ## 主たる営業所等・財務局長等 -/
 
 /-- 第一項: 主たる営業所又は事務所（「主たる営業所等」。ないときは none）。 -/
-@[provision "17_4/1", term "主たる営業所等" paraphrase "主たる営業所又は事務所"
-    en "principal business office, etc."]
+@[provision "17_4/1", term "主たる営業所又は事務所（以下この条において「主たる営業所等」という。）"
+    en "principal business office or office (\"principal business office etc.\")"]
 def «第十七条の四_主たる営業所等» (w : «第十七条の四の事実») («申請者» : Ref «民法».«人») :
     Option (Ref «商法».«営業所») :=
   w.«主たる営業所» «申請者»
 
 /-- 第一項: 主たる営業所等の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、
 福岡財務支局長）。 -/
-@[provision "17_4/1", term "主たる営業所等の所在地を管轄する財務局長" paraphrase "所在地を管轄する財務局長"
+@[provision "17_4/1", term "申請者（法第五十二条の三十七第一項に規定する申請者をいう。）又は銀行代理業者（法第五十二条の六十の二第二項の規定により銀行代理業者とみなされた銀行等を含む。以下この条において同じ。）の主たる営業所又は事務所（以下この条において「主たる営業所等」という。）の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）"
     en "director of the local finance bureau with jurisdiction over the location of the principal business office, etc."]
 def «第十七条の四第一項_主たる営業所等の所在地を管轄する財務局長等» (w : «第十七条の四の事実»)
     («申請者» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
   («第十七条の四_主たる営業所等» w «申請者»).bind
     (fun o => «第十七条の二_所在地を管轄する財務局長等» (w.«営業所の所在地» o))
 
-/-- 第一項本文: 長官権限の行使の委任を受けた財務局長又は福岡財務支局長（委任されないときは none）。 -/
-@[provision "17_4/1"]
-def «第十七条の四第一項_委任を受けた財務局長等» (w : «第十七条の四の事実»)
-    («行使» : Ref «第十七条の四の長官権限の行使») : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第十七条の四第一項_財務局長等に委任される» w «行使» then
-    «第十七条の四第一項_主たる営業所等の所在地を管轄する財務局長等» w (w.«第十七条の四_権限に係る者» «行使»)
-  else none
-
 /-- 第一項ただし書・第二項: 第七号及び第八号に掲げる権限（検査等）。 -/
-@[provision "17_4/1"]
+@[provision "17_4/1", term "第七号及び第八号に掲げる権限" en "the authority in items (vii) and (viii)"]
 def «第十七条の四第一項ただし書の権限» («長官権限» : Ref «権限») : Prop :=
   «第十七条の四第一項第七号の長官権限» «長官権限» ∨ «第十七条の四第一項第八号の長官権限» «長官権限»
 
@@ -329,7 +323,7 @@ instance (k : Ref «権限») : Decidable («第十七条の四第一項ただ�
   unfold «第十七条の四第一項ただし書の権限»; infer_instance
 
 /-- 第一項: 金融庁長官が自ら行うことができる（長官権限のうち、委任されないもの、又はただし書の権限）。 -/
-@[provision "17_4/1"]
+@[provision "17_4/1", term "ただし、第七号及び第八号に掲げる権限は、金融庁長官が自ら行うことを妨げない" actor "金融庁長官" en "however, this does not preclude the Commissioner from exercising the authority in items (vii) and (viii) personally"]
 def «第十七条の四_金融庁長官が自ら行うことができる» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の二_長官権限» w.«to権限の委任の事実» (w.«第十七条の四_行使する長官権限» «行使») ∧
@@ -343,8 +337,8 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 /-! ## 第二項 -/
 
 /-- 第二項: 銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設（「従たる営業所等」）である。 -/
-@[provision "17_4/2", term "従たる営業所等" context "銀行代理業者"
-    en "secondary business offices, etc. (bank agents)"]
+@[provision "17_4/2", term "銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設（以下この条において「従たる営業所等」という。）"
+    en "the bank agent's offices or other facilities other than the principal business office etc. (\"secondary business offices etc.\")"]
 def «第十七条の四第二項_従たる営業所等である» (w : «第十七条の四の事実») («銀行代理業者» : Ref «民法».«人»)
     («施設» : Ref «商法».«営業所») : Prop :=
   «施設» ∈ w.«置く営業所» «銀行代理業者» ∧ «第十七条の四_主たる営業所等» w «銀行代理業者» ≠ some «施設»
@@ -354,7 +348,7 @@ instance (w : «第十七条の四の事実») (p : Ref «民法».«人») (o :
   unfold «第十七条の四第二項_従たる営業所等である»; infer_instance
 
 /-- 第二項: 長官権限の行使の相手方が当該銀行代理業者の従たる営業所等である（従たる営業所等に関するもの）。 -/
-@[provision "17_4/2"]
+@[provision "17_4/2", term "銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設（以下この条において「従たる営業所等」という。）に関するもの" en "concerning the bank agent's secondary business offices etc."]
 def «第十七条の四第二項_相手方が従たる営業所等である» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の四第二項_従たる営業所等である» w (w.«第十七条の四_権限に係る者» «行使»)
@@ -366,7 +360,7 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第二項: 当該従たる営業所等の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、
 福岡財務支局長）。 -/
-@[provision "17_4/2", term "従たる営業所等の所在地を管轄する財務局長" paraphrase "当該従たる営業所等の所在地を管轄する財務局長"
+@[provision "17_4/2", term "当該従たる営業所等の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）"
     en "director of the local finance bureau with jurisdiction over the location of the secondary business office, etc."]
 def «第十七条の四第二項_従たる営業所等の所在地を管轄する財務局長等» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») : Option (Ref «国家行政組織法».«行政機関») :=
@@ -375,7 +369,7 @@ def «第十七条の四第二項_従たる営業所等の所在地を管轄す�
 /-- 第二項: 前項第七号及び第八号に掲げる権限で銀行代理業者の従たる営業所等に関するものについては、前項に規定する
 財務局長又は福岡財務支局長のほか、当該従たる営業所等の所在地を管轄する財務局長（福岡財務支局の管轄区域内にあつては
 福岡財務支局長）も行うことができる。 -/
-@[provision "17_4/2"]
+@[provision "17_4/2", term "前項第七号及び第八号に掲げる権限で銀行代理業者の主たる営業所等以外の営業所又は事務所その他の施設（以下この条において「従たる営業所等」という。）に関するものについては、前項に規定する財務局長又は福岡財務支局長のほか、当該従たる営業所等の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）も行うことができる" en "may also be exercised by the director of the local finance bureau with jurisdiction over the location of the secondary business office etc."]
 def «第十七条の四第二項_従たる営業所等の所在地を管轄する財務局長等も行うことができる» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») («財務局長等» : Ref «国家行政組織法».«行政機関») : Prop :=
   «第十七条の四第一項_財務局長等に委任される» w «行使» ∧
@@ -392,8 +386,8 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第三項: 先の検査等を行つた財務局長又は福岡財務支局長が、当該銀行代理業者の主たる営業所等又は当該従たる営業所等
 以外の従たる営業所等に対して検査等の必要を認めた（判断を要する。）。 -/
-@[provision "17_4/3", term "検査等の必要を認めたとき" context "銀行代理業者" actor "財務局長又は福岡財務支局長"
-    en "when deemed necessary to conduct inspections, etc. (bank agents)" status "open"]
+@[provision "17_4/3", term "当該銀行代理業者の主たる営業所等又は当該従たる営業所等以外の従たる営業所等に対して検査等の必要を認めたとき" actor "財務局長又は福岡財務支局長"
+    en "when finding inspections etc. necessary for the bank agent's principal business office etc. or other secondary business offices etc." status "open"]
 def «第十七条の四第三項_検査等の必要を認めた» (w : «第十七条の四の事実»)
     («検査等» : Ref «第十七条の四の長官権限の行使») : Prop :=
   w.«第十七条の四_検査等の必要を認めた» «検査等» = true
@@ -404,7 +398,7 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
 
 /-- 第三項: 相手方が当該銀行代理業者の主たる営業所等、又は先に検査等を行つた従たる営業所等以外の従たる営業所等で
 ある。 -/
-@[provision "17_4/3"]
+@[provision "17_4/3", term "当該主たる営業所等又は当該従たる営業所等以外の従たる営業所等に対し" en "to the principal business office etc. or secondary business offices etc. other than that one"]
 def «第十七条の四第三項_主たる営業所等又は当該従たる営業所等以外の従たる営業所等» (w : «第十七条の四の事実»)
     («行使» «検査等» : Ref «第十七条の四の長官権限の行使») : Prop :=
   «第十七条の四_主たる営業所等» w (w.«第十七条の四_権限に係る者» «行使») =
@@ -419,7 +413,7 @@ instance (w : «第十七条の四の事実») (e f : Ref «第十七条の四�
 /-- 第三項: 前項の規定により、銀行代理業者の従たる営業所等に対して検査等（報告若しくは資料の提出の求め又は質問
 若しくは立入検査）を行つた財務局長又は福岡財務支局長は、当該銀行代理業者の主たる営業所等又は当該従たる営業所等
 以外の従たる営業所等に対して検査等の必要を認めたときは、これらに対し、検査等を行うことができる。 -/
-@[provision "17_4/3"]
+@[provision "17_4/3", term "前項の規定により、銀行代理業者の従たる営業所等に対して報告若しくは資料の提出の求め又は質問若しくは立入検査（以下この項において「検査等」という。）を行つた財務局長又は福岡財務支局長は、当該銀行代理業者の主たる営業所等又は当該従たる営業所等以外の従たる営業所等に対して検査等の必要を認めたときは、当該主たる営業所等又は当該従たる営業所等以外の従たる営業所等に対し、検査等を行うことができる" en "may conduct inspections etc. there"]
 def «第十七条の四第三項_検査等を行うことができる» (w : «第十七条の四の事実»)
     («行使» : Ref «第十七条の四の長官権限の行使») («財務局長等» : Ref «国家行政組織法».«行政機関») : Prop :=
   «第十七条の四第一項_財務局長等に委任される» w «行使» ∧
@@ -435,30 +429,13 @@ instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の�
     Decidable («第十七条の四第三項_検査等を行うことができる» w e o) := by
   unfold «第十七条の四第三項_検査等を行うことができる»; infer_instance
 
-/-! ## 権限を行う行政機関 -/
-
-/-- 第一項〜第四項: その行政機関がその長官権限の行使をすることができる（金融庁長官が自ら行うことができるとき、
-委任を受けた主たる営業所等の所在地を管轄する財務局長等、第二項の従たる営業所等の所在地を管轄する財務局長等、第三項
-の財務局長等）。 -/
-@[provision "17_4/1"]
-def «第十七条の四_長官権限を行うことができる» (w : «第十七条の四の事実»)
-    («行使» : Ref «第十七条の四の長官権限の行使») («行政機関» : Ref «国家行政組織法».«行政機関») : Prop :=
-  («行政機関» = «金融庁設置法».«金融庁長官» ∧ «第十七条の四_金融庁長官が自ら行うことができる» w «行使») ∨
-  «第十七条の四第一項_委任を受けた財務局長等» w «行使» = some «行政機関» ∨
-  «第十七条の四第二項_従たる営業所等の所在地を管轄する財務局長等も行うことができる» w «行使» «行政機関» ∨
-  «第十七条の四第三項_検査等を行うことができる» w «行使» «行政機関»
-
-instance (w : «第十七条の四の事実») (e : Ref «第十七条の四の長官権限の行使») (o : Ref «国家行政組織法».«行政機関») :
-    Decidable («第十七条の四_長官権限を行うことができる» w e o) := by
-  unfold «第十七条の四_長官権限を行うことができる»; infer_instance
-
 /-! ## 第五項 -/
 
 /-- 第五項: 金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更
 したときも、同様とする（第十七条の二第五項と同じ文言。指定に関する行為は同項の実体で表す。期限の定めはなく、
 特定の者に対して負うものではない。）。 -/
-@[provision "17_4/5", term "指定の告示" context "銀行代理業者" paraphrase "その旨を告示する"
-    en "public notice of designation"]
+@[provision "17_4/5", term "金融庁長官は、前項の規定による指定をした場合には、その旨を告示するものとする。これを廃止し、又は変更したときも、同様とする" actor "金融庁長官"
+    en "the Commissioner gives public notice of a designation, and of its abolition or change"]
 def «第十七条の四第五項_告示義務» (w : «第十七条の二第五項の事実») («指定» : Ref «第十七条の二第四項の指定») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第十七条の二第五項_告示義務» w «指定»

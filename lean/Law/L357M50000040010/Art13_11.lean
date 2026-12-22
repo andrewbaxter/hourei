@@ -17,14 +17,14 @@ import Law.L357M50000040010.Art1_5
   事実（第一項第一号括弧書の除かれる者）又は受信者連結基準法人等と他の法人等の間の事実として置く（旧符号化は
   前条の法人等の記録と、他の法人等の番号を持つ組の記録を受け取つていた。）。
 * 受信者連結基準法人等であるか、前条第一号に掲げる者（連結財務諸表提出会社）であるかは、前条（Art13_10）の
-  `«第十三条の十の受信者連結基準法人等»`・`«第十三条の十第一項第一号該当»` による。
+  `«第十三条の十の受信者連結基準法人等»`・`«第十三条の十の連結財務諸表提出会社»` による。
 * 第一項第一号括弧書で除かれる者（財務諸表等規則第一条の三の外国会社、連結財務諸表規則第三百十二条の指定国際会計
   基準特定会社のうち当該基準に従うもの、同規則第三百十四条の修正国際基準特定会社のうち当該基準に従うもの、同規則
   第三百十六条により米国式の用語、様式及び作成方法によるもの）、財務諸表等規則第八条第四項の意思決定機関の支配は、
   各規則が未符号化のため、それぞれ一つの事実を読む外部の定義とする（PLACEHOLDER 338M50000040059・
   351M50000040028。文言は extlaws の e-Gov データによる。）。
 * 連結財務諸表規則第二条第七号の関連会社は財務諸表等規則第八条第五項に規定する関連会社であり、第一条の五が会社と
-  会社等の間の事実（`«第一条の五_財務諸表等規則上の関係»`）として既に問うので、その外部の定義
+  会社等の間の事実（`«第一条の五_関連会社である»`）として既に問うので、その外部の定義
   `«第一条の五_財務諸表等規則第八条第五項の関連会社»` を呼ぶ（同じ事実を二度問わない。）。財務諸表等規則第八条第四項
   の意思決定機関の支配は、同条第三項の子会社（みなしにより子会社とされるものを含む。）とは異なる問いなので、本条の
   事実とする。
@@ -38,7 +38,6 @@ import Law.L357M50000040010.Art1_5
   ので、逆向きは問わない。）。
 -/
 
--- lint: allow party 13_11/2 「受信合算対象者にあつては」は、令第四条第三項の合算関連法人等を同条第一項の受信合算対象者の判定に用いる場面での除外を述べる。受信合算対象者であるかは令第四条第一項がこの合算関連法人等（本条の関係）から求めるので、ここで «受信合算対象者» を呼ぶと循環する。金融庁長官が定める者であるかは組ごとの入力とする。
 
 open Horei «銀行法»
 
@@ -50,7 +49,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 第一項・第二項: 受信者連結基準法人等と他の法人等についての本条の事実（第一条の五の事実（第十三条の十の事実を
 含む。）に加えて問うもの）。 -/
-@[provision "13_11/1", situation]
+@[provision "13_11", situation]
 structure «第十三条の十一の事実» extends «第一条の五の事実» where
   /-- 第一項第一号括弧書: その者が財務諸表等規則第一条の三に規定する外国会社であるか。 -/
   «第十三条の十一_財務諸表等規則第一条の三に規定する外国会社である» : Ref «民法».«人» → Bool
@@ -84,12 +83,22 @@ structure «第十三条の十一の事実» extends «第一条の五の事実�
   «第十三条の十一_受信合算対象者について金融庁長官が定める者である» :
     («受信者連結基準法人等» : Ref «民法».«人») → («他の法人等» : Ref «民法».«人») → Bool
 
+attribute [provision "13_11/1/1", term "財務諸表等規則第一条の三に規定する外国会社" en "foreign company prescribed in Article 1-3 of the Financial Statements Regulation (is one)"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_財務諸表等規則第一条の三に規定する外国会社である»
+attribute [provision "13_11/1/1", term "連結財務諸表規則第三百十二条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する指定国際会計基準に従うことができるとされる同条の指定国際会計基準特定会社のうち当該基準に従うもの" en "specified IFRS company that follows designated IFRS (is one)"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_指定国際会計基準特定会社であつて当該基準に従う»
+attribute [provision "13_11/1/1", term "連結財務諸表規則第三百十四条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する修正国際基準に従うことができるとされる同条の修正国際基準特定会社のうち当該基準に従うもの" en "specified JMIS company that follows JMIS (is one)"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_修正国際基準特定会社であつて当該基準に従う»
+attribute [provision "13_11/1/1", term "連結財務諸表規則第三百十六条の規定により提出する連結財務諸表の用語、様式及び作成方法が米国預託証券の発行等に関して要請されている用語、様式及び作成方法によることができるとされる連結財務諸表提出会社のうち当該用語、様式及び作成方法によるもの" en "consolidated filer using the terminology, forms and methods required for issuing American depositary receipts (is one)"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_米国預託証券の発行等に関して要請されている用語様式及び作成方法による»
+attribute [provision "13_11/1/1", term "財務諸表等規則第八条第四項の規定により他の会社等（財務諸表等規則第一条第三項第五号に規定する会社等をいう。以下この項において同じ。）の意思決定機関（財務諸表等規則第八条第三項に規定する意思決定機関をいう。以下この項において同じ。）を支配している" en "controls the decision-making body of another company, etc. under Article 8(4) of the Financial Statements Regulation"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_財務諸表等規則第八条第四項の規定により意思決定機関を支配している»
+attribute [provision "13_11/1/1", term "財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが明らかであると認められる" en "found clearly not to control the decision-making body of the other company, etc. in light of financial, sales or business relations"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_支配していないことが明らかであると認められる»
+attribute [provision "13_11/1/2", term "同号に定める者に類する者" en "person similar to the one specified in that item"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_第一項第一号に定める者に類する»
+attribute [provision "13_11/2/2", term "前号に定める者に類する者" en "person similar to the one specified in the preceding item"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_第二項第一号に定める者に類する»
+attribute [provision "13_11/2", term "金融庁長官が定める者" en "person specified by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十三条の十一の事実».«第十三条の十一_受信合算対象者について金融庁長官が定める者である»
+
 /-! ## 参照される未符号化の規定 -/
 
 -- PLACEHOLDER 338M50000040059:1_3 «第十三条の十一_財務諸表等規則第一条の三の外国会社»
 /-- 財務諸表等規則第一条の三に規定する外国会社（同規則は未符号化であり入力とする。）。 -/
-@[provision "13_11/1/1", term "外国会社（財務諸表等規則第一条の三）"
-    en "foreign company (Article 1-3 of the Financial Statements Regulation)" status "external"]
+@[provision "13_11/1/1", term "財務諸表等規則第一条の三に規定する外国会社"
+    en "foreign company prescribed in Article 1-3 of the Financial Statements Regulation" status "external"]
 def «第十三条の十一_財務諸表等規則第一条の三の外国会社» (w : «第十三条の十一の事実») («会社» : Ref «民法».«人») :
     Prop :=
   w.«第十三条の十一_財務諸表等規則第一条の三に規定する外国会社である» «会社» = true
@@ -101,8 +110,8 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
 -- PLACEHOLDER 351M50000040028:312 «第十三条の十一_指定国際会計基準に従う指定国際会計基準特定会社»
 /-- 連結財務諸表規則第三百十二条の規定により提出する連結財務諸表の用語、様式及び作成方法が指定国際会計基準に従う
 ことができるとされる指定国際会計基準特定会社のうち当該基準に従うもの（同規則は未符号化であり入力とする。）。 -/
-@[provision "13_11/1/1", term "指定国際会計基準に従う指定国際会計基準特定会社"
-    en "specified IFRS company following designated IFRS" status "external"]
+@[provision "13_11/1/1", term "連結財務諸表規則第三百十二条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する指定国際会計基準に従うことができるとされる同条の指定国際会計基準特定会社のうち当該基準に従うもの"
+    en "specified IFRS company whose consolidated statements may follow designated IFRS under Article 312 of the Consolidated Financial Statements Regulation, that follows them" status "external"]
 def «第十三条の十一_指定国際会計基準に従う指定国際会計基準特定会社» (w : «第十三条の十一の事実»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_指定国際会計基準特定会社であつて当該基準に従う» «会社» = true
@@ -114,8 +123,8 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
 -- PLACEHOLDER 351M50000040028:314 «第十三条の十一_修正国際基準に従う修正国際基準特定会社»
 /-- 連結財務諸表規則第三百十四条の規定により提出する連結財務諸表の用語、様式及び作成方法が修正国際基準に従う
 ことができるとされる修正国際基準特定会社のうち当該基準に従うもの（同規則は未符号化であり入力とする。）。 -/
-@[provision "13_11/1/1", term "修正国際基準に従う修正国際基準特定会社"
-    en "specified JMIS company following JMIS" status "external"]
+@[provision "13_11/1/1", term "連結財務諸表規則第三百十四条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する修正国際基準に従うことができるとされる同条の修正国際基準特定会社のうち当該基準に従うもの"
+    en "specified JMIS company whose consolidated statements may follow JMIS under Article 314 of the Consolidated Financial Statements Regulation, that follows them" status "external"]
 def «第十三条の十一_修正国際基準に従う修正国際基準特定会社» (w : «第十三条の十一の事実»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_修正国際基準特定会社であつて当該基準に従う» «会社» = true
@@ -128,8 +137,8 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
 /-- 連結財務諸表規則第三百十六条の規定により提出する連結財務諸表の用語、様式及び作成方法が米国預託証券の発行等に
 関して要請されている用語、様式及び作成方法によることができるとされる連結財務諸表提出会社のうち当該用語、様式及び
 作成方法によるもの（同規則は未符号化であり入力とする。）。 -/
-@[provision "13_11/1/1", term "米国式の連結財務諸表による連結財務諸表提出会社"
-    en "consolidated filer using US-style consolidated financial statements" status "external"]
+@[provision "13_11/1/1", term "連結財務諸表規則第三百十六条の規定により提出する連結財務諸表の用語、様式及び作成方法が米国預託証券の発行等に関して要請されている用語、様式及び作成方法によることができるとされる連結財務諸表提出会社のうち当該用語、様式及び作成方法によるもの"
+    en "consolidated filer whose consolidated statements may use the terminology, forms and methods required for issuing ADRs under Article 316 of the Consolidated Financial Statements Regulation, that uses them" status "external"]
 def «第十三条の十一_米国式の連結財務諸表による連結財務諸表提出会社» (w : «第十三条の十一の事実»)
     («会社» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_米国預託証券の発行等に関して要請されている用語様式及び作成方法による» «会社» = true
@@ -141,8 +150,8 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
 -- PLACEHOLDER 338M50000040059:8/4 «第十三条の十一_財務諸表等規則第八条第四項の意思決定機関の支配»
 /-- 財務諸表等規則第八条第四項の規定により他の会社等（同規則第一条第三項第五号）の意思決定機関（同規則第八条第三項:
 株主総会その他これに準ずる機関）を支配している（同規則は未符号化であり入力とする。）。 -/
-@[provision "13_11/1/1", term "意思決定機関を支配している会社等（財務諸表等規則第八条第四項）"
-    en "entity controlling the decision-making body (Article 8(4) of the Financial Statements Regulation)"
+@[provision "13_11/1/1", term "財務諸表等規則第八条第四項の規定により他の会社等（財務諸表等規則第一条第三項第五号に規定する会社等をいう。以下この項において同じ。）の意思決定機関（財務諸表等規則第八条第三項に規定する意思決定機関をいう。以下この項において同じ。）を支配している"
+    en "controls the decision-making body of another company, etc. (Article 1(3)(v)) under Article 8(4) of the Financial Statements Regulation"
     status "external"]
 def «第十三条の十一_財務諸表等規則第八条第四項の意思決定機関の支配» (w : «第十三条の十一の事実»)
     («会社» «他の会社等» : Ref «民法».«人») : Prop :=
@@ -155,8 +164,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 -- PLACEHOLDER 351M50000040028:2/7 «第十三条の十一_連結財務諸表規則第二条第七号の関連会社»
 /-- 連結財務諸表規則第二条第七号に規定する関連会社（財務諸表等規則第八条第五項に規定する関連会社をいう。同規則は
 未符号化であり、第一条の五の同項の関連会社の外部の定義（会社と会社等の間の事実）による。）。 -/
-@[provision "13_11/2/1", term "関連会社（連結財務諸表規則第二条第七号）"
-    en "affiliate (Article 2(vii) of the Consolidated Financial Statements Regulation)" status "external"]
+@[provision "13_11/2/1", term "関連会社（連結財務諸表規則第二条第七号に規定する関連会社をいう。）"
+    en "affiliate (as prescribed in Article 2(vii) of the Consolidated Financial Statements Regulation)" status "external"]
 def «第十三条の十一_連結財務諸表規則第二条第七号の関連会社» (w : «第十三条の十一の事実»)
     («会社» «関連会社» : Ref «民法».«人») : Prop :=
   «第一条の五_財務諸表等規則第八条第五項の関連会社» w.«to第一条の五の事実» «会社» «関連会社»
@@ -169,7 +178,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 
 /-- 第一項第一号括弧書: 除かれる者（外国会社、指定国際会計基準に従う指定国際会計基準特定会社、修正国際基準に従う
 修正国際基準特定会社、米国式の連結財務諸表による連結財務諸表提出会社）である。 -/
-@[provision "13_11/1/1"]
+@[provision "13_11/1/1", term "財務諸表等規則第一条の三に規定する外国会社、連結財務諸表規則第三百十二条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する指定国際会計基準に従うことができるとされる同条の指定国際会計基準特定会社のうち当該基準に従うもの、連結財務諸表規則第三百十四条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する修正国際基準に従うことができるとされる同条の修正国際基準特定会社のうち当該基準に従うもの及び連結財務諸表規則第三百十六条の規定により提出する連結財務諸表の用語、様式及び作成方法が米国預託証券の発行等に関して要請されている用語、様式及び作成方法によることができるとされる連結財務諸表提出会社のうち当該用語、様式及び作成方法によるもの"
+    en "foreign companies, specified IFRS companies following designated IFRS, specified JMIS companies following JMIS and consolidated filers using ADR-style statements"]
 def «第十三条の十一第一項第一号の除かれる者» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十一_財務諸表等規則第一条の三の外国会社» w «受信者連結基準法人等» ∨
@@ -182,10 +192,11 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
   unfold «第十三条の十一第一項第一号の除かれる者»; infer_instance
 
 /-- 第一項第一号: 受信者連結基準法人等が前条第一号に掲げる者（括弧書の者を除く。）である場合。 -/
-@[provision "13_11/1/1"]
+@[provision "13_11/1/1", term "前条第一号に掲げる者（財務諸表等規則第一条の三に規定する外国会社、連結財務諸表規則第三百十二条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する指定国際会計基準に従うことができるとされる同条の指定国際会計基準特定会社のうち当該基準に従うもの、連結財務諸表規則第三百十四条の規定により提出する連結財務諸表の用語、様式及び作成方法が同条に規定する修正国際基準に従うことができるとされる同条の修正国際基準特定会社のうち当該基準に従うもの及び連結財務諸表規則第三百十六条の規定により提出する連結財務諸表の用語、様式及び作成方法が米国預託証券の発行等に関して要請されている用語、様式及び作成方法によることができるとされる連結財務諸表提出会社のうち当該用語、様式及び作成方法によるものを除く。）の場合"
+    en "where it is a person listed in item (i) of the preceding article (excluding foreign companies and the others listed)"]
 def «第十三条の十一第一項第一号の場合» (w : «第十三条の十一の事実») («受信者連結基準法人等» : Ref «民法».«人») :
     Prop :=
-  «第十三条の十第一項第一号該当» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
+  «第十三条の十の連結財務諸表提出会社» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
     ¬ «第十三条の十一第一項第一号の除かれる者» w «受信者連結基準法人等»
 
 instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») : Decidable («第十三条の十一第一項第一号の場合» w p) := by
@@ -193,8 +204,8 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
 
 /-- 第一項第一号括弧書: 財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが
 明らかであると認められる（判断を要する）。 -/
-@[provision "13_11/1/1", term "意思決定機関を支配していないことが明らか" context "第十三条の十一"
-    en "clearly not controlling the decision-making body (Article 13-11)" status "open"]
+@[provision "13_11/1/1", term "財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが明らかであると認められる"
+    en "found clearly not to control the decision-making body of the other company, etc. in light of financial, sales or business relations" status "open"]
 def «第十三条の十一_支配していないことが明らか» (w : «第十三条の十一の事実») («会社» «他の会社等» : Ref «民法».«人») :
     Prop :=
   w.«第十三条の十一_支配していないことが明らかであると認められる» «会社» «他の会社等» = true
@@ -206,7 +217,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 /-- 第一項第一号に定める者: 財務諸表等規則第八条第四項の規定により他の会社等の意思決定機関を支配している連結財務
 諸表提出会社（支配していないことが明らかであると認められるものを除く。）。連結財務諸表提出会社であることは第一号の
 場合であることによる。 -/
-@[provision "13_11/1/1"]
+@[provision "13_11/1/1", term "財務諸表等規則第八条第四項の規定により他の会社等（財務諸表等規則第一条第三項第五号に規定する会社等をいう。以下この項において同じ。）の意思決定機関（財務諸表等規則第八条第三項に規定する意思決定機関をいう。以下この項において同じ。）を支配している連結財務諸表提出会社（財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関を支配していないことが明らかであると認められる連結財務諸表提出会社を除く。）"
+    en "consolidated filer controlling the decision-making body of another company, etc. under Article 8(4) of the Financial Statements Regulation (excluding one clearly not controlling it)"]
 def «第十三条の十一第一項第一号に定める者» (w : «第十三条の十一の事実») («会社» «他の会社等» : Ref «民法».«人») :
     Prop :=
   «第十三条の十一_財務諸表等規則第八条第四項の意思決定機関の支配» w «会社» «他の会社等» ∧
@@ -217,7 +229,7 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
   unfold «第十三条の十一第一項第一号に定める者»; infer_instance
 
 /-- 第一項第二号: 前号に掲げる場合以外の場合。 -/
-@[provision "13_11/1/2"]
+@[provision "13_11/1/2", term "前号に掲げる場合以外の場合" en "cases other than the case listed in the preceding item"]
 def «第十三条の十一第一項第二号の場合» (w : «第十三条の十一の事実») («受信者連結基準法人等» : Ref «民法».«人») :
     Prop :=
   ¬ «第十三条の十一第一項第一号の場合» w «受信者連結基準法人等»
@@ -226,7 +238,7 @@ instance (w : «第十三条の十一の事実») (p : Ref «民法».«人») :
   unfold «第十三条の十一第一項第二号の場合»; infer_instance
 
 /-- 第一項第二号: 同号（第一号）に定める者に類する者であるか（判断を要する）。 -/
-@[provision "13_11/1/2", term "同号に定める者に類する者" context "第十三条の十一第一項" en "person similar to that specified in item (i) (Article 13-11(1))" status "open"]
+@[provision "13_11/1/2", term "同号に定める者に類する者" en "person similar to the one specified in that item" status "open"]
 def «第十三条の十一第一項第二号_類する者» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_第一項第一号に定める者に類する» «受信者連結基準法人等» «他の法人等» = true
@@ -235,21 +247,11 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
     Decidable («第十三条の十一第一項第二号_類する者» w p c) := by
   unfold «第十三条の十一第一項第二号_類する者»; infer_instance
 
-/-- 第一項第二号に定める者: 同号（第一号）に定める者に類する者（第一号に定める者の要件を満たす者を含む。）。 -/
-@[provision "13_11/1/2"]
-def «第十三条の十一第一項第二号に定める者» (w : «第十三条の十一の事実»)
-    («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
-  «第十三条の十一第一項第一号に定める者» w «受信者連結基準法人等» «他の法人等» ∨
-    «第十三条の十一第一項第二号_類する者» w «受信者連結基準法人等» «他の法人等»
-
-instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人») :
-    Decidable («第十三条の十一第一項第二号に定める者» w p c) := by
-  unfold «第十三条の十一第一項第二号に定める者»; infer_instance
-
 /-- 第一項: 令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、受信者
 連結基準法人等の区分に応じ、第一号（前条第一号に掲げる者の場合）又は第二号（それ以外の場合）に定める者とする。
 受信者連結基準法人等が他の法人等の意思決定機関を支配している法人等に当たる。 -/
-@[provision "13_11/1", term "内閣府令で定める他の法人等の意思決定機関を支配している法人等" context "受信合算" en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order (credit aggregation)"]
+@[provision "13_11/1", term "次の各号に掲げる受信者連結基準法人等（同項第一号に規定する受信者連結基準法人等をいう。以下この条において同じ。）の区分に応じ、当該各号に定める者"
+    en "the person specified in each item according to the category of the base entity for consolidation listed there"]
 def «第十三条の十一_意思決定機関を支配している法人等» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十の受信者連結基準法人等» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
@@ -257,21 +259,24 @@ def «第十三条の十一_意思決定機関を支配している法人等» (
   ((«第十三条の十一第一項第一号の場合» w «受信者連結基準法人等» ∧
       «第十三条の十一第一項第一号に定める者» w «受信者連結基準法人等» «他の法人等») ∨
     («第十三条の十一第一項第二号の場合» w «受信者連結基準法人等» ∧
-      «第十三条の十一第一項第二号に定める者» w «受信者連結基準法人等» «他の法人等»))
+      («第十三条の十一第一項第一号に定める者» w «受信者連結基準法人等» «他の法人等» ∨
+        «第十三条の十一第一項第二号_類する者» w «受信者連結基準法人等» «他の法人等»)))
 
 instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人») :
     Decidable («第十三条の十一_意思決定機関を支配している法人等» w p c) := by
   unfold «第十三条の十一_意思決定機関を支配している法人等»; infer_instance
 
 /-- 第一項: 関係（令第四条の二の `«法人等の間の関係»`）の相手方である他の法人等。 -/
-@[provision "13_11/1", term "他の法人等" context "第十三条の十一" en "other entity"]
+@[provision "13_11/1", term "他の法人等" en "other entity"]
 def «第十三条の十一_他の法人等» (w : «第十三条の十一の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
     Ref «民法».«人» :=
   w.«相手方の法人等» r
 
 /-- 第一項: 一の関係が、令第四条第二項第一号の内閣府令で定める意思決定機関の支配の関係（受信者連結基準法人等が
 単独で支配する者であり、相手方の他の法人等について意思決定機関を支配している法人等に当たる。）である。 -/
-@[provision "13_11/1", defines part «銀行法施行令».«実質子法人等»]
+@[provision "13_11/1", term "令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等"
+    en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order under Article 4(2)(i) of the Order",
+  defines part «銀行法施行令».«実質子法人等»]
 def «第十三条の十一_意思決定機関の支配の関係» (w : «第十三条の十一の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
   ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
@@ -284,7 +289,8 @@ instance (w : «第十三条の十一の事実») (r : Ref «銀行法施行令�
 /-- 第一項: この状況の人のうち、受信者連結基準法人等が他の法人等の意思決定機関を支配している法人等に当たる組は
 すべて、令の入力（その受信者連結基準法人等の `«意思決定機関の支配の関係»`）に、その者が単独で支配する関係として
 挙げられている。 -/
-@[provision "13_11/1"]
+@[provision "13_11/1", term "令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、次の各号に掲げる受信者連結基準法人等（同項第一号に規定する受信者連結基準法人等をいう。以下この条において同じ。）の区分に応じ、当該各号に定める者とする"
+    en "the entity controlling the decision-making body of another entity specified by Cabinet Office Order under Article 4(2)(i) of the Order is the person specified in each item (the Order's input conforms)"]
 def «第十三条の十一_意思決定機関の支配の関係の入力が本条に適合する» (w : «第十三条の十一の事実») : Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
     «第十三条の十一_意思決定機関を支配している法人等» w f c →
@@ -297,7 +303,8 @@ instance (w : «第十三条の十一の事実») :
 /-! ## 第二項 合算関連法人等 -/
 
 /-- 第二項第一号に定める者: 受信者連結基準法人等の関連会社（連結財務諸表規則第二条第七号に規定する関連会社）。 -/
-@[provision "13_11/2/1"]
+@[provision "13_11/2/1", term "受信者連結基準法人等の関連会社（連結財務諸表規則第二条第七号に規定する関連会社をいう。）"
+    en "affiliate of the base entity for consolidation (as prescribed in Article 2(vii) of the Consolidated Financial Statements Regulation)"]
 def «第十三条の十一第二項第一号に定める者» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十一_連結財務諸表規則第二条第七号の関連会社» w «受信者連結基準法人等» «他の法人等»
@@ -307,7 +314,7 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
   unfold «第十三条の十一第二項第一号に定める者»; infer_instance
 
 /-- 第二項第二号: 前号に定める者に類する者であるか（判断を要する）。 -/
-@[provision "13_11/2/2", term "前号に定める者に類する者" context "第十三条の十一第二項" en "person similar to that specified in item (i) (Article 13-11(2))" status "open"]
+@[provision "13_11/2/2", term "前号に定める者に類する者" en "person similar to the one specified in the preceding item" status "open"]
 def «第十三条の十一第二項第二号_類する者» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_第二項第一号に定める者に類する» «受信者連結基準法人等» «他の法人等» = true
@@ -317,7 +324,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
   unfold «第十三条の十一第二項第二号_類する者»; infer_instance
 
 /-- 第二項第二号: 前項第二号に掲げる場合に、前号に定める者に類する者（前号に定める者の要件を満たす者を含む。）。 -/
-@[provision "13_11/2/2"]
+@[provision "13_11/2/2", term "前項第二号に掲げる場合" "前号に定める者に類する者"
+    en "in the case listed in item (ii) of the preceding paragraph: a person similar to the one specified in the preceding item"]
 def «第十三条の十一第二項第二号» (w : «第十三条の十一の事実») («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   «第十三条の十一第一項第二号の場合» w «受信者連結基準法人等» ∧
@@ -329,7 +337,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
   unfold «第十三条の十一第二項第二号»; infer_instance
 
 /-- 第二項第一号: 前項第一号に掲げる場合に、受信者連結基準法人等の関連会社。 -/
-@[provision "13_11/2/1"]
+@[provision "13_11/2/1", term "前項第一号に掲げる場合" "受信者連結基準法人等の関連会社（連結財務諸表規則第二条第七号に規定する関連会社をいう。）"
+    en "in the case listed in item (i) of the preceding paragraph: an affiliate of the base entity for consolidation"]
 def «第十三条の十一第二項第一号» (w : «第十三条の十一の事実») («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») :
     Prop :=
   «第十三条の十一第一項第一号の場合» w «受信者連結基準法人等» ∧
@@ -340,7 +349,7 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
   unfold «第十三条の十一第二項第一号»; infer_instance
 
 /-- 第二項括弧書: 受信合算対象者（令第四条第一項）にあつては、金融庁長官が定める者を除く（金融庁長官の定めによる）。 -/
-@[provision "13_11/2", term "金融庁長官が定める者" context "受信合算対象者" en "persons specified by the Commissioner for credit-aggregated persons" status "delegated"]
+@[provision "13_11/2", term "金融庁長官が定める者" en "person specified by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第十三条の十一_金融庁長官が定める者» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   w.«第十三条の十一_受信合算対象者について金融庁長官が定める者である» «受信者連結基準法人等» «他の法人等» = true
@@ -352,7 +361,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 /-- 第二項: 令第四条第三項に規定する内閣府令で定めるものは、前項各号に掲げる場合の区分に応じ、第一号（前項第一号に
 掲げる場合）又は第二号（前項第二号に掲げる場合）に定める者（受信合算対象者にあつては、金融庁長官が定める者を
 除く。）とする。他の法人等が受信者連結基準法人等についてこれに当たる。 -/
-@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるもの" context "合算関連法人等" en "aggregated affiliated entity specified by Cabinet Office Order"]
+@[provision "13_11/2", term "次の各号に掲げる場合の区分に応じ、当該各号に定める者（受信合算対象者（同条第一項に規定する受信合算対象者をいう。）にあつては、金融庁長官が定める者を除く。）"
+    en "the person specified in each item according to the case listed there (for a credit-aggregated person, excluding persons specified by the Commissioner of the Financial Services Agency)"]
 def «第十三条の十一_合算関連法人等として内閣府令で定めるもの» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十の受信者連結基準法人等» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
@@ -367,7 +377,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 
 /-- 第二項: 一の関係が、令第四条第三項の内閣府令で定める重要な影響の関係（受信者連結基準法人等が単独で影響を与える
 者であり、相手方の他の法人等が合算関連法人等として内閣府令で定めるものに当たる。）である。 -/
-@[provision "13_11/2", defines part «銀行法施行令».«合算関連法人等»]
+@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるもの"
+    en "what is specified by Cabinet Office Order under Article 4(3) of the Order", defines part «銀行法施行令».«合算関連法人等»]
 def «第十三条の十一_重要な影響の関係» (w : «第十三条の十一の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
   ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
@@ -380,7 +391,8 @@ instance (w : «第十三条の十一の事実») (r : Ref «銀行法施行令�
 /-- 第二項: この状況の人のうち、他の法人等が受信者連結基準法人等について合算関連法人等として内閣府令で定めるものに
 当たる組はすべて、令の入力（その受信者連結基準法人等の `«重要な影響の関係»`）に、その者が単独で影響を与える関係と
 して挙げられている。 -/
-@[provision "13_11/2"]
+@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるものは、次の各号に掲げる場合の区分に応じ、当該各号に定める者（受信合算対象者（同条第一項に規定する受信合算対象者をいう。）にあつては、金融庁長官が定める者を除く。）とする"
+    en "what is specified by Cabinet Office Order under Article 4(3) of the Order is the person specified in each item (the Order's input conforms)"]
 def «第十三条の十一_重要な影響の関係の入力が本条に適合する» (w : «第十三条の十一の事実») : Prop :=
   ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
     «第十三条の十一_合算関連法人等として内閣府令で定めるもの» w f c →

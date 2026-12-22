@@ -107,23 +107,28 @@ structure «第十四条の十一の二十九の事実»
   行つているか。 -/
   «第十四条の十一の二十九_金融サービス仲介業者が第三十七条の四本文の規定により情報の提供を行つている» :
     Ref «第十三条の四_第三十七条の四の契機» → Bool
-attribute [provision "14_11_29/1/1", term "情報の提供を要しない旨の意思の表明があつた" actor "顧客" en "the customer has expressed an intention not to require the information to be stated in the post-contract document"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_締結時の情報の提供を要しない旨の意思の表明があつた»
-attribute [provision "14_11_29/1/2", term "当該特定預金等契約と同一の内容である" paraphrase "当該特定預金等契約と同一の内容の特定預金等契約" en "has the same content as the specified deposit contract"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_同一の内容である»
+attribute [provision "14_11_29/1/1", term "当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた" actor "顧客" en "the customer has expressed an intention not to require the provision of information on the matters to be stated in the post-contract document"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_締結時の情報の提供を要しない旨の意思の表明があつた»
+attribute [provision "14_11_29/1/2", term "当該特定預金等契約と同一の内容" en "the same content as the specified deposit contract"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_同一の内容である»
+attribute [provision "14_11_29/1/1", term "当該顧客に対し" en "to the customer"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_当該顧客に係る特定預金等契約»
+attribute [provision "14_11_29/1/2", term "当該顧客に対し" en "to the customer"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_当該顧客に係る契機»
+attribute [provision "14_11_29/1/4", term "当該銀行を所属銀行とする銀行代理業者" en "a bank agent whose principal bank is the bank"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_当該特定預金等契約に係る銀行代理業者の契機»
+attribute [provision "14_11_29/1/4", term "当該銀行を委託銀行とする電子決済等取扱業者" en "an electronic payment handling service provider whose entrusting bank is the bank"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_当該特定預金等契約に係る電子決済等取扱業者の契機»
+attribute [provision "14_11_29/1/4", term "金融サービス仲介業者（預金等媒介業務を行う者に限る。）が金融サービスの提供及び利用環境の整備等に関する法律第三十一条第二項において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し金融サービス仲介業者等に関する内閣府令第九十九条の三第一項に規定する方法による同項に規定する情報の提供を行つている" en "a financial service intermediary (limited to one conducting deposit intermediation business) is providing the customer, under the main clause of Article 37-4 of the FIEA as applied under Article 31(2) of the Act on Provision of Financial Services, with the information by the method in Article 99-3(1) of the Cabinet Office Order on Financial Service Intermediaries"] «銀行法施行規則».«第十四条の十一の二十九の事実».«第十四条の十一の二十九_金融サービス仲介業者が第三十七条の四本文の規定により情報の提供を行つている»
 
 /-- 当該特定預金等契約（契機に係る契約）。 -/
-@[provision "14_11_29/1"]
+@[provision "14_11_29/1/2", term "当該特定預金等契約" en "the specified deposit contract"]
 def «第十四条の十一の二十九_当該特定預金等契約» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Ref «第十三条の四の契約» :=
   «第十四条の十一の二十八_当該特定預金等契約» w.«to第十四条の十一の二十八の事実» «契機»
 
 /-- 当該顧客（契機に係る契約の相手方）。 -/
-@[provision "14_11_29/1"]
+@[provision "14_11_29/1/4", term "当該顧客" en "the customer"]
 def «第十四条の十一の二十九_当該顧客» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Ref «民法».«人» :=
   w.«取引の相手方たる顧客» («第十四条の十一の二十九_当該特定預金等契約» w «契機»)
 
 /-- 当該銀行（契機に係る契約の当事者たる銀行）。 -/
-@[provision "14_11_29/1"]
+@[provision "14_11_29/1/4", term "当該銀行" en "the bank"]
 def «第十四条の十一の二十九_当該銀行» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Ref «民法».«人» :=
   w.«取引の当事者たる銀行» («第十四条の十一の二十九_当該特定預金等契約» w «契機»)
@@ -138,7 +143,7 @@ def «第十四条の十一の二十九_締結の日» (w : «第十四条の十
 
 /-- 第一項柱書: 特定預金等契約が成立したとき（銀行が締結する特定預金等契約であつて（準用の対象となる取引）、法第十三条の
 四において準用する金融商品取引法第三十七条の四の内閣府令で定めるときに当たる事由ではなく、成立の日があるとき）。 -/
-@[provision "14_11_29/1"]
+@[provision "14_11_29/1", term "特定預金等契約が成立したとき" en "when a specified deposit contract has been concluded"]
 def «第十四条の十一の二十九_特定預金等契約が成立したとき» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十四条の十一の二十八_特定預金等契約が成立したとき» w.«to第十四条の十一の二十八の事実» «契機»
@@ -147,37 +152,27 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
     Decidable («第十四条の十一の二十九_特定預金等契約が成立したとき» w k) := by
   unfold «第十四条の十一の二十九_特定預金等契約が成立したとき»; infer_instance
 
-/-- 第二号・第二項・第三項: 契機 k' が、当該契機とは別の、当該銀行と当該顧客との間の特定預金等契約の成立である（過去の
-契約）。 -/
-@[provision "14_11_29/1/2"]
-def «第十四条の十一の二十九_過去の契約の成立である» (w : «第十四条の十一の二十九の事実»)
-    («契機» «過去の契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
-  «過去の契機» ≠ «契機» ∧
-  «第十四条の十一の二十九_当該銀行» w «過去の契機» = «第十四条の十一の二十九_当該銀行» w «契機» ∧
-  «第十四条の十一の二十九_当該顧客» w «過去の契機» = «第十四条の十一の二十九_当該顧客» w «契機» ∧
-  «第十四条の十一の二十九_特定預金等契約が成立したとき» w «過去の契機»
-
-instance (w : «第十四条の十一の二十九の事実») (k k' : Ref «第十三条の四_第三十七条の四の契機») :
-    Decidable («第十四条の十一の二十九_過去の契約の成立である» w k k') := by
-  unfold «第十四条の十一の二十九_過去の契約の成立である»; infer_instance
-
-/-- 当該顧客との過去の契約の成立（当該顧客に係る契機のうち、過去の契約の成立であるもの）。 -/
-@[provision "14_11_29/1/2"]
+/-- 当該顧客に対し: 当該顧客に係る契機のうち、当該契機とは別の、当該銀行と当該顧客との間の特定預金等契約の成立であるもの
+（過去の契約）。 -/
+@[provision "14_11_29/1/2", term "当該顧客に対し" en "to the customer"]
 def «第十四条の十一の二十九_過去の契約» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : List (Ref «第十三条の四_第三十七条の四の契機») :=
   (w.«第十四条の十一の二十九_当該顧客に係る契機» («第十四条の十一の二十九_当該顧客» w «契機»)).filter
-    (fun k' => decide («第十四条の十一の二十九_過去の契約の成立である» w «契機» k'))
+    (fun k' => decide (k' ≠ «契機» ∧
+      «第十四条の十一の二十九_当該銀行» w k' = «第十四条の十一の二十九_当該銀行» w «契機» ∧
+      «第十四条の十一の二十九_当該顧客» w k' = «第十四条の十一の二十九_当該顧客» w «契機» ∧
+      «第十四条の十一の二十九_特定預金等契約が成立したとき» w k'))
 
 /-! ## 第一項第一号・第二項 -/
 
 /-- 第一号: 一年以内（提供の日から一年。民法の期間計算による。）。 -/
-@[provision "14_11_29/1/1"]
+@[provision "14_11_29/1/1", term "一年" en "one year"]
 def «第十四条の十一の二十九_一年» : Period := .years 1
 
 /-- 第一号: 特定預金等契約 c について、当該銀行が当該顧客に対し、法第十三条の四において準用する金融商品取引法第三十七条の
 三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を
 行つた。 -/
-@[provision "14_11_29/1/1"]
+@[provision "14_11_29/2", term "法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供" en "provision of information on the matters to be stated in the pre-contract document by the method in Article 14-11-23(1) under Article 37-3(1) of the FIEA as applied under Article 13-4 of the Act"]
 def «第十四条の十一の二十九_第一号の提供に当たる» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») (c : Ref «第十三条の四の契約») : Prop :=
   w.«取引の当事者たる銀行» c = «第十四条の十一の二十九_当該銀行» w «契機» ∧
@@ -190,7 +185,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
   unfold «第十四条の十一の二十九_第一号の提供に当たる»; infer_instance
 
 /-- 第一号: 契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（第二項によりみなされた日を含まない。）。 -/
-@[provision "14_11_29/1/1"]
+@[provision "14_11_29/2", term "法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日" en "the date on which that information was provided"]
 def «第十四条の十一の二十九_第一号の提供を行つた日» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : List Date :=
   ((w.«第十四条の十一の二十九_当該顧客に係る特定預金等契約» («第十四条の十一の二十九_当該顧客» w «契機»)).filter
@@ -199,7 +194,7 @@ def «第十四条の十一の二十九_第一号の提供を行つた日» (w :
 
 /-- 第一号・第二項: その特定預金等契約が第十四条の十一の二十六の二に規定する場合（外貨預金等に係るもの）であつて、当該
 顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた。 -/
-@[provision "14_11_29/1/1"]
+@[provision "14_11_29/1/1", term "第十四条の十一の二十六の二に規定する場合であつて、当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた" en "it is a case prescribed in Article 14-11-26-2 and the customer has expressed an intention not to require the post-contract information"]
 def «第十四条の十一の二十九_特則の場合で意思の表明があつた» (w : «第十四条の十一の二十九の事実»)
     (c : Ref «第十三条の四の契約») : Prop :=
   «第十四条の十一の二十六の二の場合» w.«to第十四条の十一の二十六の二の事実» c ∧
@@ -211,7 +206,7 @@ instance (w : «第十四条の十一の二十九の事実») (c : Ref «第十�
 
 /-- 第二項: 過去の契約 k' が、第十四条の十一の二十六の二に規定する場合における外貨預金等に係る特定預金等契約の締結で
 あつて、当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた場合である。 -/
-@[provision "14_11_29/2"]
+@[provision "14_11_29/2", term "外貨預金等に係る特定預金等契約の締結を行つたとき（当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）" en "a specified deposit contract relating to foreign currency deposits, etc. has been concluded (limited to where the customer has expressed an intention not to require the post-contract information)"]
 def «第十四条の十一の二十九第二項の締結» (w : «第十四条の十一の二十九の事実»)
     («過去の契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十四条の十一の二十九_特則の場合で意思の表明があつた» w («第十四条の十一の二十九_当該特定預金等契約» w «過去の契機»)
@@ -222,7 +217,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 
 /-- 第二項: 既に提供を行つた（又はみなされた）日の一覧 ds に、それらの日から一年以内に行つた第二項の締結の日（当該締結の
 日において提供を行つたものとみなされる日）を加える。 -/
-@[provision "14_11_29/2"]
+@[provision "14_11_29/2", term "第十四条の十一の二十六の二に規定する場合において、法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（この項の規定により当該情報の提供を行つたものとみなされた日を含む。）から一年以内に外貨預金等に係る特定預金等契約の締結を行つたとき（当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）には、当該締結の日において同項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つたものとみなして、前項第一号の規定を適用する" en "in a case prescribed in Article 14-11-26-2, where a contract relating to foreign currency deposits is concluded within one year from the day of the pre-contract provision (including a deemed day), the pre-contract information is deemed provided on the conclusion date, and item 1 of the preceding paragraph applies"]
 def «第十四条の十一の二十九第二項_みなされた日を加える» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») (ds : List Date) : List Date :=
   ds ++ ((«第十四条の十一の二十九_過去の契約» w «契機»).filter (fun k' =>
@@ -232,7 +227,7 @@ def «第十四条の十一の二十九第二項_みなされた日を加える�
 
 /-- 第一号・第二項: 契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（第二項により当該情報の提供を行つた
 ものとみなされた日を含む。みなしの連鎖は過去の契約の数＋一回の繰返しで閉じる。）。 -/
-@[provision "14_11_29/2"]
+@[provision "14_11_29/2", term "法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つた日（この項の規定により当該情報の提供を行つたものとみなされた日を含む。）" en "the day on which the pre-contract information was provided (including a day on which it is deemed provided under this paragraph)"]
 def «第十四条の十一の二十九第二項_提供を行つた日» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : List Date :=
   (List.range ((«第十四条の十一の二十九_過去の契約» w «契機»).length + 1)).foldl
@@ -243,7 +238,7 @@ def «第十四条の十一の二十九第二項_提供を行つた日» (w : «
 取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項
 に係る情報の提供を行つている場合（第十四条の十一の二十六の二に規定する場合であつて、当該顧客から契約締結時交付書面に記載
 すべき事項に係る情報の提供を要しない旨の意思の表明があつたときに限る。）。 -/
-@[provision "14_11_29/1/1"]
+@[provision "14_11_29/1/1", term "外貨預金等に係る特定預金等契約の締結前一年以内に当該顧客に対し法第十三条の四において準用する金融商品取引法第三十七条の三第一項の規定により第十四条の十一の二十三第一項に規定する方法による契約締結前交付書面に記載すべき事項に係る情報の提供を行つている場合（第十四条の十一の二十六の二に規定する場合であつて、当該顧客から契約締結時交付書面に記載すべき事項に係る情報の提供を要しない旨の意思の表明があつたときに限る。）" en "where the pre-contract information has been provided to the customer within one year before the conclusion of a contract relating to foreign currency deposits (limited to a case under Article 14-11-26-2 where the customer has waived the post-contract information)"]
 def «第十四条の十一の二十九第一号の場合» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十四条の十一の二十九_特則の場合で意思の表明があつた» w («第十四条の十一の二十九_当該特定預金等契約» w «契機») ∧
@@ -258,8 +253,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 
 /-- 第二号: 過去の契約 k' について、当該顧客に対し第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に
 記載すべき事項に係る情報の提供を行つた日と、第一号の規定により当該情報の提供を行わない場合における当該契約の締結の日。 -/
-@[provision "14_11_29/1/2", term "契約締結時の情報の提供の扱い"
-    paraphrase "契約締結時交付書面に記載すべき事項に係る情報の提供を行つている" en "treatment of the post-contract information"]
+@[provision "14_11_29/3", term "第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つた日（第一項第一号の規定により特定預金等契約について当該情報の提供を行わない場合における当該特定預金等契約の締結の日" en "the day on which the post-contract information was provided by the method in Article 14-11-27(1) (including the conclusion date of a contract for which it is not provided under item 1 of paragraph 1)"]
 def «第十四条の十一の二十九第二号_提供を行つた日» (w : «第十四条の十一の二十九の事実»)
     («過去の契機» : Ref «第十三条の四_第三十七条の四の契機») : List Date :=
   (if «第十四条の十一の二十七_成立時の第三十七条の四の規定による情報の提供» w.«to第十四条の十一の二十七の事実» «過去の契機» ∧
@@ -269,8 +263,7 @@ def «第十四条の十一の二十九第二号_提供を行つた日» (w : «
   (if «第十四条の十一の二十九第一号の場合» w «過去の契機» then «第十四条の十一の二十九_締結の日» w «過去の契機» else [])
 
 /-- 第二号: 当該特定預金等契約と同一の内容の過去の特定預金等契約（の成立）。 -/
-@[provision "14_11_29/1/2", term "特定預金等契約の締結の日" paraphrase "特定預金等契約の締結前一年以内"
-    en "date of conclusion of the earlier contract"]
+@[provision "14_11_29/1/2", term "当該特定預金等契約と同一の内容の特定預金等契約" en "a specified deposit contract with the same content as the specified deposit contract"]
 def «第十四条の十一の二十九第二号_同一の内容の契約» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : List (Ref «第十三条の四_第三十七条の四の契機») :=
   («第十四条の十一の二十九_過去の契約» w «契機»).filter (fun k' =>
@@ -279,7 +272,7 @@ def «第十四条の十一の二十九第二号_同一の内容の契約» (w :
 
 /-- 第三項: 既に提供を行つた（又はみなされた）日の一覧 ds に、それらの日から一年以内に締結した同一の内容の特定預金等契約の
 締結の日（当該締結の日において当該情報の提供を行つたものとみなされる日）を加える。 -/
-@[provision "14_11_29/3"]
+@[provision "14_11_29/3", term "第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つた日（第一項第一号の規定により特定預金等契約について当該情報の提供を行わない場合における当該特定預金等契約の締結の日及びこの項の規定により当該情報の提供を行つたものとみなされた日を含む。）から一年以内に当該情報の提供に係る特定預金等契約と同一の内容の特定預金等契約の締結を行つた場合には、当該締結の日において当該情報の提供を行つたものとみなして、第一項第二号の規定を適用する" en "where a contract with the same content is concluded within one year from the day of the post-contract provision (including the days so included), the information is deemed provided on the conclusion date, and item 2 of paragraph 1 applies"]
 def «第十四条の十一の二十九第三項_みなされた日を加える» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») (ds : List Date) : List Date :=
   ds ++ («第十四条の十一の二十九第二号_同一の内容の契約» w «契機»).flatMap (fun k' =>
@@ -289,7 +282,7 @@ def «第十四条の十一の二十九第三項_みなされた日を加える�
 /-- 第二号・第三項: 同一の内容の特定預金等契約について契約締結時交付書面に記載すべき事項に係る情報の提供を行つた日（第一号
 の規定により当該情報の提供を行わない場合における締結の日及び第三項により当該情報の提供を行つたものとみなされた日を
 含む。みなしの連鎖は同一の内容の契約の数＋一回の繰返しで閉じる。）。 -/
-@[provision "14_11_29/3"]
+@[provision "14_11_29/3", term "第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つた日（第一項第一号の規定により特定預金等契約について当該情報の提供を行わない場合における当該特定預金等契約の締結の日及びこの項の規定により当該情報の提供を行つたものとみなされた日を含む。）" en "the day on which the post-contract information was provided (including the conclusion date of a contract for which it is not provided under item 1 of paragraph 1 and a day on which it is deemed provided under this paragraph)"]
 def «第十四条の十一の二十九第三項_提供を行つた日» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : List Date :=
   (List.range ((«第十四条の十一の二十九第二号_同一の内容の契約» w «契機»).length + 1)).foldl
@@ -301,7 +294,7 @@ def «第十四条の十一の二十九第三項_提供を行つた日» (w : «
 第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つている場合
 （前号の規定により当該同一の内容の特定預金等契約について同項に規定する方法による情報の提供を行つていない場合を
 含む。）。 -/
-@[provision "14_11_29/1/2"]
+@[provision "14_11_29/1/2", term "特定預金等契約の締結前一年以内に当該顧客に対し当該特定預金等契約と同一の内容の特定預金等契約に係る第十四条の十一の二十七第一項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つている場合（前号の規定により当該同一の内容の特定預金等契約について同項に規定する方法による契約締結時交付書面に記載すべき事項に係る情報の提供を行つていない場合を含む。）" en "where the post-contract information on a contract with the same content has been provided to the customer within one year before the conclusion (including where it was not provided under the preceding item)"]
 def «第十四条の十一の二十九第二号の場合» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   ∃ d ∈ «第十四条の十一の二十九_締結の日» w «契機»,
@@ -316,7 +309,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 /-- 第一項第三号: 既に成立している特定預金等契約の一部の変更をすることを内容とする特定預金等契約が成立した場合において、
 当該変更に伴い既に成立している特定預金等契約に係る法第十三条の四において準用する金融商品取引法第三十七条の四に規定する
 事項に変更すべきものがないとき。 -/
-@[provision "14_11_29/1/3"]
+@[provision "14_11_29/1/3", term "既に成立している特定預金等契約の一部の変更をすることを内容とする特定預金等契約が成立した場合において、当該変更に伴い既に成立している特定預金等契約に係る法第十三条の四において準用する金融商品取引法第三十七条の四に規定する事項に変更すべきものがないとき" en "where a contract changing part of an existing contract is concluded and nothing in the matters under Article 37-4 for the existing contract needs to change"]
 def «第十四条の十一の二十九第三号の場合» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十三_既に成立している特定預金等契約の一部の変更をすることを内容とする»
@@ -332,7 +325,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 /-- 第四号: 銀行代理業者の契機 ka について、当該銀行を所属銀行（法第二条第十六項）とする銀行代理業者（同条第十五項）が、
 当該特定預金等契約の締結について、法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四本文の規定により
 当該顧客に対し第三十四条の五十三の十四第一項に規定する方法により同項に規定する情報の提供を行つた。 -/
-@[provision "14_11_29/1/4"]
+@[provision "14_11_29/1/4", term "当該銀行を所属銀行とする銀行代理業者が法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し第三十四条の五十三の十四第一項に規定する方法による同項に規定する情報の提供を行つている" en "a bank agent whose principal bank is the bank is providing the customer with the information under Article 37-4 of the FIEA as applied under Article 52-45-2 of the Act by the method in Article 34-53-14(1)"]
 def «第十四条の十一の二十九第四号_銀行代理業者による提供に当たる» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») (ka : Ref «第五十二条の四十五の二_第三十七条の四の契機») : Prop :=
   «第三十四条の五十三の十五_当該特定預金等契約» w.«to第三十四条の五十三の十五の事実» ka =
@@ -351,7 +344,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 行為の委託銀行）とする電子決済等取扱業者（同条第十八項）が、当該特定預金等契約の締結について、法第五十二条の六十の十七に
 おいて準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し第三十四条の六十三の五十五第一項に規定する方法に
 より同項に規定する情報の提供を行つた。 -/
-@[provision "14_11_29/1/4"]
+@[provision "14_11_29/1/4", term "当該銀行を委託銀行とする電子決済等取扱業者が法第五十二条の六十の十七において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し第三十四条の六十三の五十五第一項に規定する方法による同項に規定する情報の提供を行つている" en "an electronic payment handling service provider whose entrusting bank is the bank is providing the customer with the information under Article 37-4 of the FIEA as applied under Article 52-60-17 of the Act by the method in Article 34-63-55(1)"]
 def «第十四条の十一の二十九第四号_電子決済等取扱業者による提供に当たる» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») (ke : Ref «第五十二条の六十の十七_第三十七条の四の契機») : Prop :=
   «第三十四条の六十三の五十五_当該特定預金等契約» w.«to第三十四条の六十三の五十五の事実» ke =
@@ -371,8 +364,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 行う者に限る。）が同法第三十一条第二項において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し金融
 サービス仲介業者等に関する内閣府令第九十九条の三第一項に規定する方法による同項に規定する情報の提供を行つている（他の
 法令の未符号化の規定であり、入力とする。）。 -/
-@[provision "14_11_29/1/4", term "金融サービス仲介業者による契約締結時の情報の提供"
-    en "post-contract information provided by a financial service intermediary" status "external"]
+@[provision "14_11_29/1/4", term "金融サービス仲介業者（預金等媒介業務を行う者に限る。）が金融サービスの提供及び利用環境の整備等に関する法律第三十一条第二項において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し金融サービス仲介業者等に関する内閣府令第九十九条の三第一項に規定する方法による同項に規定する情報の提供を行つている" en "a financial service intermediary (limited to one conducting deposit intermediation business) is providing the customer with the information under Article 37-4 of the FIEA as applied under Article 31(2) of the Act on Provision of Financial Services" status "external"]
 def «第十四条の十一の二十九_金融サービス仲介業者が情報の提供を行つている» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   w.«第十四条の十一の二十九_金融サービス仲介業者が第三十七条の四本文の規定により情報の提供を行つている» «契機» = true
@@ -384,7 +376,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 /-- 第一項第四号: 一の特定預金等契約の締結について、当該銀行を所属銀行とする銀行代理業者、当該銀行を委託銀行とする電子
 決済等取扱業者又は金融サービス仲介業者（預金等媒介業務を行う者に限る。）が、それぞれ準用する金融商品取引法第三十七条の
 四本文の規定により当該顧客に対し所定の方法による情報の提供を行つている場合。 -/
-@[provision "14_11_29/1/4"]
+@[provision "14_11_29/1/4", term "一の特定預金等契約の締結について、当該銀行を所属銀行とする銀行代理業者が法第五十二条の四十五の二において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し第三十四条の五十三の十四第一項に規定する方法による同項に規定する情報の提供を行つている場合、当該銀行を委託銀行とする電子決済等取扱業者が法第五十二条の六十の十七において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し第三十四条の六十三の五十五第一項に規定する方法による同項に規定する情報の提供を行つている場合又は金融サービス仲介業者（預金等媒介業務を行う者に限る。）が金融サービスの提供及び利用環境の整備等に関する法律第三十一条第二項において準用する金融商品取引法第三十七条の四本文の規定により当該顧客に対し金融サービス仲介業者等に関する内閣府令第九十九条の三第一項に規定する方法による同項に規定する情報の提供を行つている場合" en "where, for the conclusion of the contract, a bank agent, an electronic payment handling service provider or a financial service intermediary is providing the customer with the information"]
 def «第十四条の十一の二十九第四号の場合» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   (∃ ka ∈ w.«第十四条の十一の二十九_当該特定預金等契約に係る銀行代理業者の契機»
@@ -403,7 +395,7 @@ instance (w : «第十四条の十一の二十九の事実») (k : Ref «第十�
 
 /-- 第一項: 特定預金等契約が成立したときにおける法第十三条の四において準用する金融商品取引法第三十七条の四ただし書に
 規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第四号）とする。 -/
-@[provision "14_11_29/1", term "契約締結時の情報の提供を要しない場合" context "特定預金等契約の成立" paraphrase "金融商品取引法第三十七条の四ただし書に規定する内閣府令で定める場合" en "case in which information need not be provided on conclusion of the contract", defines part «銀行法».«第十三条の四_第三十七条の四ただし書の場合»]
+@[provision "14_11_29/1", term "特定預金等契約が成立したときにおける法第十三条の四において準用する金融商品取引法第三十七条の四ただし書に規定する内閣府令で定める場合は、次に掲げる場合とする" en "the cases specified by Cabinet Office Order under the proviso to Article 37-4 of the FIEA as applied under Article 13-4 of the Act when a specified deposit contract has been concluded are the following", defines part «銀行法».«第十三条の四_第三十七条の四ただし書の場合»]
 def «第十四条の十一の二十九_契約締結時の情報の提供を要しない場合» (w : «第十四条の十一の二十九の事実»)
     («契機» : Ref «第十三条の四_第三十七条の四の契機») : Prop :=
   «第十四条の十一の二十九_特定預金等契約が成立したとき» w «契機» ∧

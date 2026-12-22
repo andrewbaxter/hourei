@@ -31,7 +31,6 @@ import Law.L356AC0000000059.Art47
   課す。
 -/
 
--- lint: allow subject 47_3/1 義務は第四十七条第二項の定義 «第四十七条第二項_外国銀行支店»（同項の「外国銀行支店」の本来の符号化）で外国銀行支店に限つている。lint が挙げる «外国銀行支店»（第四十九条・施行規則第十三条の二）や «第四十七条第二項_外国銀行支店である» は営業所一つについての判断であり、外国銀行支店（全体）についての本条の義務には一覧が空でないかで足りる。
 
 open Horei
 
@@ -42,7 +41,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第四十七条の三: 従たる外国銀行支店についてしようとする行為の種類。 -/
-@[provision "47_3/1"]
+@[provision "47_3/1", term "設置、種類の変更又は廃止" en "establishment, change of type or closure"]
 inductive «第四十七条の三_行為の種類» where
   /-- 従たる外国銀行支店の設置。 -/
   | «設置»
@@ -52,8 +51,12 @@ inductive «第四十七条の三_行為の種類» where
   | «廃止»
   deriving Repr, DecidableEq
 
+attribute [provision "47_3/1", term "設置" en "establishment"] «銀行法».«第四十七条の三_行為の種類».«設置»
+attribute [provision "47_3/1", term "種類の変更" en "change of type"] «銀行法».«第四十七条の三_行為の種類».«種類の変更»
+attribute [provision "47_3/1", term "廃止" en "closure"] «銀行法».«第四十七条の三_行為の種類».«廃止»
+
 /-- 第四十七条の三: 外国銀行支店が従たる外国銀行支店についてしようとする一の設置、種類の変更又は廃止。 -/
-@[provision "47_3/1", entity]
+@[provision "47_3/1", term "従たる外国銀行支店の設置、種類の変更又は廃止" en "establishment, change of type or closure of a secondary foreign bank branch", entity]
 structure «第四十七条の三_設置等の行為» where
 
 /-- 第四十七条の三: 外国銀行支店が従たる外国銀行支店についてしようとする行為と、その認可に関する事実（行為ごと）。
@@ -77,21 +80,23 @@ structure «第四十七条の三の事実» extends «第四十七条の外国�
   /-- 内閣府令で定めるところにより認可を受けたか（委任事項）。 -/
   «第四十七条の三_内閣府令で定めるところにより認可を受けた» :
     Ref «第四十七条の三_設置等の行為» → Bool
+attribute [provision "47_3/1", term "外国銀行支店は、従たる外国銀行支店の設置、種類の変更又は廃止をしようとするとき" en "when the foreign bank branch intends to establish, change the type of or close a secondary foreign bank branch (the foreign bank whose branch intends the act)"] «銀行法».«第四十七条の三の事実».«第四十七条の三_行為をしようとする外国銀行»
+attribute [provision "47_3/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order"] «銀行法».«第四十七条の三の事実».«第四十七条の三_内閣府令で定める場合に該当する»
+attribute [provision "47_3/1", term "内閣府令で定めるところにより" en "in the manner specified by Cabinet Office Order"] «銀行法».«第四十七条の三の事実».«第四十七条の三_内閣府令で定めるところにより認可を受けた»
 attribute [provision "47_3/1", term "設置、種類の変更又は廃止" en "establishment, change of type or closure"] «銀行法».«第四十七条の三の事実».«第四十七条の三_しようとする行為の種類»
 attribute [provision "47_3/1", term "従たる外国銀行支店" en "secondary foreign bank branch concerned"] «銀行法».«第四十七条の三の事実».«第四十七条の三_対象の営業所»
-attribute [provision "47_3/1", term "設置、種類の変更又は廃止をしようとする日" paraphrase "設置、種類の変更又は廃止をしようとするとき" en "date on which the act is to be done"] «銀行法».«第四十七条の三の事実».«第四十七条の三_行為をしようとする日»
-attribute [provision "47_3/1", term "認可を受けた日" paraphrase "内閣総理大臣の認可を受け" en "date of the authorization"] «銀行法».«第四十七条の三の事実».«第四十七条の三_従たる外国銀行支店の設置等の認可を受けた日»
+attribute [provision "47_3/1", term "従たる外国銀行支店の設置、種類の変更又は廃止をしようとするとき" en "when it intends to establish, change the type of or close a secondary foreign bank branch (date of the intended act)"] «銀行法».«第四十七条の三の事実».«第四十七条の三_行為をしようとする日»
+attribute [provision "47_3/1", term "内閣総理大臣の認可を受け" en "obtaining the authorization of the Prime Minister (date obtained)"] «銀行法».«第四十七条の三の事実».«第四十七条の三_従たる外国銀行支店の設置等の認可を受けた日»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 従たる外国銀行支店の設置、種類の変更又は廃止を認可する内閣総理大臣の権限。 -/
-@[provision "47_3/1", term "従たる外国銀行支店の設置等を認可する権限"
-    paraphrase "内閣総理大臣の認可を受けなければならない"
+@[provision "47_3/1", term "内閣総理大臣の認可"
     en "authority to authorize establishment etc. of secondary branches of a foreign bank"]
 def «第四十七条の三の認可の権限» : Ref «権限» := named% "銀行法第四十七条の三の認可"
 
 /-- 第一項: 外国銀行支店である（外国銀行が第四十七条第一項の規定により免許を受け、その外国銀行支店がある。）。 -/
-@[provision "47_3/1"]
+@[provision "47_3/1", term "外国銀行支店" en "foreign bank branch"]
 def «第四十七条の三_外国銀行支店である» (w : «第四十七条の三の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第四十七条第二項_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ≠ []
 
@@ -100,7 +105,7 @@ instance (w : «第四十七条の三の事実») (f : Ref «民法».«人») :
   unfold «第四十七条の三_外国銀行支店である»; infer_instance
 
 /-- 第一項: 認可を要しない内閣府令で定める場合（委任事項であり入力とする。）。 -/
-@[provision "47_3/1", term "内閣府令で定める場合" context "第四十七条の三" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of secondary branches of a foreign bank" status "delegated"]
+@[provision "47_3/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order exempt from authorization of establishment etc. of secondary branches of a foreign bank" status "delegated"]
 def «第四十七条の三_内閣府令で定める場合» (w : «第四十七条の三の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_内閣府令で定める場合に該当する» «設置等» = true
@@ -110,7 +115,7 @@ instance (w : «第四十七条の三の事実») (a : Ref «第四十七条の�
   unfold «第四十七条の三_内閣府令で定める場合»; infer_instance
 
 /-- 第一項: 内閣府令で定めるところにより認可を受けた（委任事項）。 -/
-@[provision "47_3/1", term "内閣府令で定めるところにより認可を受けた" paraphrase "内閣府令で定めるところにより、内閣総理大臣の認可を受け" en "has obtained the authorization in the manner specified by Cabinet Office Order" status "delegated"]
+@[provision "47_3/1", term "内閣府令で定めるところにより" en "in the manner specified by Cabinet Office Order" status "delegated"]
 def «第四十七条の三_内閣府令で定めるところによる» (w : «第四十七条の三の事実»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_内閣府令で定めるところにより認可を受けた» «設置等» = true
@@ -121,7 +126,7 @@ instance (w : «第四十七条の三の事実») (a : Ref «第四十七条の�
 
 /-- 第一項: しようとする行為が当該外国銀行の従たる外国銀行支店の設置、種類の変更又は廃止である（種類の変更又は
 廃止は対象の営業所がその従たる外国銀行支店であるものに限る。）。 -/
-@[provision "47_3/1"]
+@[provision "47_3/1", term "従たる外国銀行支店の設置、種類の変更又は廃止をしようとする" en "intending to establish, change the type of or close a secondary foreign bank branch"]
 def «第四十七条の三_従たる外国銀行支店の設置等» (w : «第四十七条の三の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   w.«第四十七条の三_しようとする行為の種類» «設置等» = .«設置» ∨
@@ -135,7 +140,7 @@ instance (w : «第四十七条の三の事実») (f : Ref «民法».«人»)
 
 /-- 第一項: 認可を要する行為。従たる外国銀行支店の設置、種類の変更又は廃止をしようとするとき（内閣府令で
 定める場合を除く。）。外国銀行支店であるかは問わない（義務の側で問う。）。 -/
-@[provision "47_3/1"]
+@[provision "47_3/1", term "外国銀行支店は、従たる外国銀行支店の設置、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き" en "when a foreign bank branch intends to establish, change the type of or close a secondary foreign bank branch, except in cases specified by Cabinet Office Order"]
 def «第四十七条の三_認可を要する行為» (w : «第四十七条の三の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») : Prop :=
   unless' («第四十七条の三_従たる外国銀行支店の設置等» w «外国銀行» «設置等»)
@@ -150,7 +155,7 @@ instance (w : «第四十七条の三の事実») (f : Ref «民法».«人»)
 定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない。「しようとする
 とき」の認可であり、当該行為をする日までに（あらかじめ）受ける。義務は一の銀行とみなされる外国銀行支店が、
 認可の権限を第五十九条により行う行政機関に対して負う。 -/
-@[provision "47_3/1", term "従たる外国銀行支店の設置等の認可" paraphrase "内閣総理大臣の認可を受けなければならない" en "authorization of establishment etc. of secondary branches of a foreign bank"]
+@[provision "47_3/1", term "外国銀行支店は、従たる外国銀行支店の設置、種類の変更又は廃止をしようとするときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、内閣総理大臣の認可を受けなければならない" en "a foreign bank branch intending to establish, change the type of or close a secondary foreign bank branch shall, except in cases specified by Cabinet Office Order, obtain the authorization of the Prime Minister in the manner specified by Cabinet Office Order"]
 def «第四十七条の三_認可を受ける義務» (w : «第四十七条の三の事実») («外国銀行» : Ref «民法».«人»)
     («設置等» : Ref «第四十七条の三_設置等の行為») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

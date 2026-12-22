@@ -22,8 +22,8 @@ import Law.L356AC0000000059.Art52_84
 * 本条は第十二条の三（銀行についての同じ規定）と同じ形であり、本条の状況は同条の状況 `«第十二条の三の事実»` を
   拡張して、同条の事実を用いる: 指定に係る紛争解決等業務の種別（`«指定に係る紛争解決等業務の種別である»`。
   参照版は指定ごとの記録の一覧であつた。）、機関と業者の間の契約（第五十二条の六十五の `«機関が締結した契約»`）、
-  認証紛争解決手続（手続の実体と同条の外部の定義 `«認証紛争解決手続»`、PLACEHOLDER）、第三項の事由（実体
-  `«第十二条の三第三項の事由»` とその種類・種別・日・内閣総理大臣が定めた期間の末日）。苦情処理措置・紛争解決
+  認証紛争解決手続（手続の実体と同条の外部の定義 `«認証紛争解決手続»`、PLACEHOLDER）、第三項の処分（機関ごとの
+  紛争解決等業務の廃止の認可・指定の取消し・指定の一覧。各処分はその時に内閣総理大臣が定めた期間で表す。）。苦情処理措置・紛争解決
   措置・公表は電子決済等取扱業務についての業者の事実として本条に置く（銀行業務についての第十二条の三の事実とは
   別の事実である。）。参照版の措置の記録の一覧（助言又は指導を行う一人の記録、内閣府令で定める措置の記録）は、
   業者が助言又は指導を行わせている者（人の一覧）と、内閣府令で定める措置を講じているかの業者の事実とした。
@@ -35,8 +35,8 @@ import Law.L356AC0000000059.Art52_84
   する（参照版は「処分を受けた機関以外に機関が存在したか」「業者が処分を受けた機関と契約していたか」を処分の記録の
   入力としていた。いまは機関の指定と契約の事実から定まる。）。第五十二条の八十三第一項の廃止の認可、第五十二条の
   八十四第一項の指定の取消し、第五十二条の六十二第一項の指定は、期間の始期となる処分を名指すのみで、その要件の
-  判定を求めない（処分の種類と日を事由の事実とする。）。期間は事由の日から内閣総理大臣が定めた末日まで（両端を
-  含む。）とする。 -/
+  判定を求めない。処分に係る指定の種別はその機関の指定に係る種別による。期間は内閣総理大臣が定めた初日から末日まで
+  （両端を含む。）とする。 -/
 
 open Horei
 
@@ -48,7 +48,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第五十二条の六十の十五の判断に必要な、電子決済等取扱業者と指定紛争解決機関、業者の措置及び指定に係る処分に
 関する事実。第十二条の三の事実を拡張する。 -/
-@[provision "52_60_15/1", situation]
+@[provision "52_60_15", situation]
 structure «第五十二条の六十の十五の事実» extends «第十二条の三の事実» where
   /-- 第一項第二号: 業者が、顧客からの苦情の処理の業務に従事する使用人その他の従業者に対する電子決済等取扱業務に
   関する助言又は指導を行わせている者（すべてを挙げる。第五十二条の七十三第三項第三号に掲げる者であるかを判定
@@ -69,18 +69,17 @@ structure «第五十二条の六十の十五の事実» extends «第十二条�
   /-- 第二項: 業者がその指定電子決済等取扱業務紛争解決機関の商号又は名称を公表しているか。 -/
   «第五十二条の六十の十五_商号又は名称を公表している» :
     («電子決済等取扱業者» : Ref «民法».«人») → («指定電子決済等取扱業務紛争解決機関» : Ref «民法».«人») → Bool
-attribute [provision "52_60_15/1/2", term "従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせる" context "電子決済等取扱業務" en "has persons listed in Article 52-73(3)(iii) give advice or guidance to employees handling customer complaints (electronic payment handling services)"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_助言又は指導を行わせている者»
-attribute [provision "52_60_15/2", term "相手方の商号又は名称を公表している" paraphrase "商号又は名称を公表しなければならない" en "has published the trade name or name of the counterparty to the basic contract for implementation of procedures"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_商号又は名称を公表している»
-
-/-- 第一項: 判断の基準日（規則の引数。措置を講ずべき義務を判断する日。）。 -/
-@[provision "52_60_15/1", term "基準日" paraphrase "当該各号に定める措置を講じなければならない" en "reference date"]
-def «第五十二条の六十の十五_基準日» («基準日» : Date) : Date := «基準日»
+attribute [provision "52_60_15/1/2", term "顧客からの苦情の処理の業務に従事する使用人その他の従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせる" en "has persons listed in Article 52-73(3)(iii) give advice or guidance to employees and other workers engaged in handling complaints from customers"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_助言又は指導を行わせている者»
+attribute [provision "52_60_15/1/2", term "これに準ずるものとして内閣府令で定める措置" context "第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずるものとして内閣府令で定める措置" en "measure equivalent thereto specified by Cabinet Office Order (complaint handling)"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_内閣府令で定める苦情処理措置を講じている»
+attribute [provision "52_60_15/1/2", term "顧客との紛争の解決を認証紛争解決手続（裁判外紛争解決手続の利用の促進に関する法律第二条第三号（定義）に規定する認証紛争解決手続をいう。）により図る" en "seeks resolution of disputes with customers through a procedure (a certified dispute resolution procedure)"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_顧客との紛争の解決を図る手続»
+attribute [provision "52_60_15/1/2", term "これに準ずるものとして内閣府令で定める措置" context "により図ること又はこれに準ずるものとして内閣府令で定める措置" en "measure equivalent thereto specified by Cabinet Office Order (dispute resolution)"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_内閣府令で定める紛争解決措置を講じている»
+attribute [provision "52_60_15/2", term "指定電子決済等取扱業務紛争解決機関の商号又は名称を公表" en "publish the trade name or name of the designated dispute resolution organization for electronic payment handling services"] «銀行法».«第五十二条の六十の十五の事実».«第五十二条の六十の十五_商号又は名称を公表している»
 
 /-! ## 第一項 -/
 
 /-- 第一項第一号括弧書: 「指定電子決済等取扱業務紛争解決機関」とは、指定紛争解決機関であつてその
 紛争解決等業務の種別が電子決済等取扱業務であるものをいう（以下この条において同じ。）。 -/
-@[provision "52_60_15/1/1", term "指定電子決済等取扱業務紛争解決機関"
+@[provision "52_60_15/1/1", term "指定電子決済等取扱業務紛争解決機関（指定紛争解決機関であつてその紛争解決等業務の種別が電子決済等取扱業務であるものをいう。以下この条において同じ。）"
     en "designated dispute resolution organization for electronic payment handling operations"]
 def «指定電子決済等取扱業務紛争解決機関» (w : «第五十二条の六十の十五の事実») (p : Ref «民法».«人») : Prop :=
   «指定紛争解決機関» w.«to紛争解決等業務の事実» p ∧
@@ -91,7 +90,7 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
   unfold «指定電子決済等取扱業務紛争解決機関»; infer_instance
 
 /-- 第一項第一号: 指定電子決済等取扱業務紛争解決機関が存在する場合。 -/
-@[provision "52_60_15/1/1"]
+@[provision "52_60_15/1/1", term "指定電子決済等取扱業務紛争解決機関（指定紛争解決機関であつてその紛争解決等業務の種別が電子決済等取扱業務であるものをいう。以下この条において同じ。）が存在する場合" en "where a designated dispute resolution organization for electronic payment handling operations exists"]
 def «第五十二条の六十の十五第一項第一号に掲げる場合» (w : «第五十二条の六十の十五の事実») : Prop :=
   ∃ m ∈ w.«この状況の人», «指定電子決済等取扱業務紛争解決機関» w m
 
@@ -100,7 +99,7 @@ instance (w : «第五十二条の六十の十五の事実») :
   unfold «第五十二条の六十の十五第一項第一号に掲げる場合»; infer_instance
 
 /-- 第一項第二号: 指定電子決済等取扱業務紛争解決機関が存在しない場合。 -/
-@[provision "52_60_15/1/2"]
+@[provision "52_60_15/1/2", term "指定電子決済等取扱業務紛争解決機関が存在しない場合" en "where no designated dispute resolution organization for electronic payment handling operations exists"]
 def «第五十二条の六十の十五第一項第二号に掲げる場合» (w : «第五十二条の六十の十五の事実») : Prop :=
   ¬ ∃ m ∈ w.«この状況の人», «指定電子決済等取扱業務紛争解決機関» w m
 
@@ -110,7 +109,7 @@ instance (w : «第五十二条の六十の十五の事実») :
 
 /-- 第一項第一号: 当該業者と指定電子決済等取扱業務紛争解決機関との間の手続実施基本契約がある（機関が締結した
 契約のうち、当該機関と当該業者の間の手続実施基本契約）。 -/
-@[provision "52_60_15/1/1"]
+@[provision "52_60_15/1/1", term "指定電子決済等取扱業務紛争解決機関との間で手続実施基本契約" en "basic contract for implementation of procedures with a designated dispute resolution organization for electronic payment handling operations"]
 def «第五十二条の六十の十五_機関との手続実施基本契約» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» «指定電子決済等取扱業務紛争解決機関» : Ref «民法».«人») : Prop :=
   «銀行法».«指定電子決済等取扱業務紛争解決機関» w «指定電子決済等取扱業務紛争解決機関» ∧
@@ -125,8 +124,8 @@ instance (w : «第五十二条の六十の十五の事実») (p m : Ref «民�
 
 /-- 第一項第一号に定める措置: 一の指定電子決済等取扱業務紛争解決機関との間で手続実施基本契約を締結する措置を
 講じている。 -/
-@[provision "52_60_15/1/1", term "手続実施基本契約を締結する措置"
-    en "measure of concluding a basic contract for implementation of procedures"]
+@[provision "52_60_15/1/1", term "一の指定電子決済等取扱業務紛争解決機関との間で手続実施基本契約を締結する措置"
+    en "measure of concluding a basic contract for implementation of procedures with one designated dispute resolution organization for electronic payment handling operations"]
 def «第五十二条の六十の十五第一項第一号に定める措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∃ m ∈ w.«この状況の人», «第五十二条の六十の十五_機関との手続実施基本契約» w «電子決済等取扱業者» m
@@ -137,7 +136,7 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
 
 /-- 第一項第二号: 苦情処理措置に準ずるものとして内閣府令で定める措置。府令への委任事項であり、
 府令が符号化されるまでは入力とする。 -/
-@[provision "52_60_15/1/2", term "苦情処理措置に準ずるものとして内閣府令で定める措置" paraphrase "これに準ずるものとして内閣府令で定める措置" en "measure equivalent to complaint handling measures specified by Cabinet Office Order" status "delegated"]
+@[provision "52_60_15/1/2", term "これに準ずるものとして内閣府令で定める措置" context "第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずるものとして内閣府令で定める措置" en "measure equivalent thereto specified by Cabinet Office Order (complaint handling)" status "delegated"]
 def «第五十二条の六十の十五_苦情処理措置に準ずる措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十の十五_内閣府令で定める苦情処理措置を講じている» «電子決済等取扱業者» = true
@@ -148,7 +147,7 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
 
 /-- 第一項第二号: 紛争解決措置に準ずるものとして内閣府令で定める措置。府令への委任事項であり、
 府令が符号化されるまでは入力とする。 -/
-@[provision "52_60_15/1/2", term "紛争解決措置に準ずるものとして内閣府令で定める措置" paraphrase "これに準ずるものとして内閣府令で定める措置" en "measure equivalent to dispute resolution measures specified by Cabinet Office Order" status "delegated"]
+@[provision "52_60_15/1/2", term "これに準ずるものとして内閣府令で定める措置" context "により図ること又はこれに準ずるものとして内閣府令で定める措置" en "measure equivalent thereto specified by Cabinet Office Order (dispute resolution)" status "delegated"]
 def «第五十二条の六十の十五_紛争解決措置に準ずる措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十の十五_内閣府令で定める紛争解決措置を講じている» «電子決済等取扱業者» = true
@@ -160,8 +159,8 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
 /-- 第一項第二号: 電子決済等取扱業務に関する苦情処理措置（顧客からの苦情の処理の業務に従事する使用人その他の
 従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずるものと
 して内閣府令で定める措置）を講じている。 -/
-@[provision "52_60_15/1/2", term "苦情処理措置" context "第五十二条の六十の十五"
-    en "complaint handling measures (Article 52-60-15)"]
+@[provision "52_60_15/1/2", term "苦情処理措置（顧客からの苦情の処理の業務に従事する使用人その他の従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずるものとして内閣府令で定める措置をいう。）"
+    en "complaint handling measures (having persons listed in Article 52-73(3)(iii) give advice or guidance to employees and other workers engaged in handling complaints from customers, or measures equivalent thereto specified by Cabinet Office Order)"]
 def «第五十二条の六十の十五_苦情処理措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   (∃ r ∈ w.«第五十二条の六十の十五_助言又は指導を行わせている者» «電子決済等取扱業者»,
@@ -174,8 +173,8 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
 
 /-- 第一項第二号: 電子決済等取扱業務に関する紛争解決措置（顧客との紛争の解決を認証紛争解決手続により図ること
 又はこれに準ずるものとして内閣府令で定める措置）を講じている。 -/
-@[provision "52_60_15/1/2", term "紛争解決措置" context "第五十二条の六十の十五"
-    en "dispute resolution measures (Article 52-60-15)"]
+@[provision "52_60_15/1/2", term "紛争解決措置（顧客との紛争の解決を認証紛争解決手続（裁判外紛争解決手続の利用の促進に関する法律第二条第三号（定義）に規定する認証紛争解決手続をいう。）により図ること又はこれに準ずるものとして内閣府令で定める措置をいう。）"
+    en "dispute resolution measures (seeking resolution of disputes with customers through certified dispute resolution procedures, or measures equivalent thereto specified by Cabinet Office Order)"]
 def «第五十二条の六十の十五_紛争解決措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   (∃ t ∈ w.«第五十二条の六十の十五_顧客との紛争の解決を図る手続» «電子決済等取扱業者»,
@@ -187,7 +186,7 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
   unfold «第五十二条の六十の十五_紛争解決措置»; infer_instance
 
 /-- 第一項第二号に定める措置: 電子決済等取扱業務に関する苦情処理措置及び紛争解決措置を講じている。 -/
-@[provision "52_60_15/1/2"]
+@[provision "52_60_15/1/2", term "電子決済等取扱業務に関する苦情処理措置（顧客からの苦情の処理の業務に従事する使用人その他の従業者に対する助言若しくは指導を第五十二条の七十三第三項第三号に掲げる者に行わせること又はこれに準ずるものとして内閣府令で定める措置をいう。）及び紛争解決措置（顧客との紛争の解決を認証紛争解決手続（裁判外紛争解決手続の利用の促進に関する法律第二条第三号（定義）に規定する認証紛争解決手続をいう。）により図ること又はこれに準ずるものとして内閣府令で定める措置をいう。）" en "complaint handling measures and dispute resolution measures relating to electronic payment handling services"]
 def «第五十二条の六十の十五第一項第二号に定める措置» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の十五_苦情処理措置» w «電子決済等取扱業者» ∧
@@ -199,50 +198,26 @@ instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法�
 
 /-! ## 第三項 -/
 
-/-- 第三項: 事由が電子決済等取扱業務に係る指定の紛争解決等業務の廃止の認可（第五十二条の八十三第一項）又は
-指定の取消し（第五十二条の八十四第一項）である。 -/
-@[provision "52_60_15/3"]
-def «第五十二条の六十の十五_機関が存在しなくなる処分» (w : «第五十二条の六十の十五の事実»)
-    (e : Ref «第十二条の三第三項の事由») : Prop :=
-  (w.«第十二条の三_事由である処分の種類» e = .«紛争解決等業務の廃止の認可» ∨
-    w.«第十二条の三_事由である処分の種類» e = .«指定の取消し») ∧
-  w.«第十二条の三_事由に係る指定の種別» e = .«電子決済等取扱業務»
-
-instance (w : «第五十二条の六十の十五の事実») (e : Ref «第十二条の三第三項の事由») :
-    Decidable («第五十二条の六十の十五_機関が存在しなくなる処分» w e) := by
-  unfold «第五十二条の六十の十五_機関が存在しなくなる処分»; infer_instance
-
-/-- 第三項各号: 基準日が、事由の時に措置を講ずるために必要な期間として内閣総理大臣が定めた期間内にある（事由の
-日から定めた末日まで）。 -/
-@[provision "52_60_15/3", term "措置を講ずるために必要な期間として内閣総理大臣が定める期間"
-    en "period specified by the Prime Minister as necessary to take the measures"]
-def «第五十二条の六十の十五_内閣総理大臣が定める期間内» («基準日» : Date) (w : «第五十二条の六十の十五の事実»)
-    (e : Ref «第十二条の三第三項の事由») : Prop :=
-  w.«第十二条の三_事由の日» e ≤ «第五十二条の六十の十五_基準日» «基準日» ∧
-  «第五十二条の六十の十五_基準日» «基準日» ≤ w.«第十二条の三_内閣総理大臣が定めた期間の末日» e
-
-instance («基準日» : Date) (w : «第五十二条の六十の十五の事実») (e : Ref «第十二条の三第三項の事由») :
-    Decidable («第五十二条の六十の十五_内閣総理大臣が定める期間内» «基準日» w e) := by
-  unfold «第五十二条の六十の十五_内閣総理大臣が定める期間内»; infer_instance
-
 /-- 第三項第一号: 第一項第一号に掲げる場合に該当していた場合において（指定電子決済等取扱業務紛争解決機関の
 廃止の認可又は指定の取消しにより）、同項第二号に掲げる場合に該当することとなつたとき。 -/
-@[provision "52_60_15/3/1"]
+@[provision "52_60_15/3/1", term "第一項第一号に掲げる場合に該当していた場合において、同項第二号に掲げる場合に該当することとなつたとき" en "where, having fallen under item (i) of paragraph (1), the case comes to fall under item (ii) of that paragraph"]
 def «第五十二条の六十の十五第三項第一号に掲げる場合» (w : «第五十二条の六十の十五の事実»)
-    (e : Ref «第十二条の三第三項の事由») : Prop :=
-  «第五十二条の六十の十五_機関が存在しなくなる処分» w e ∧ «第五十二条の六十の十五第一項第二号に掲げる場合» w
+    (m : Ref «民法».«人») : Prop :=
+  (w.«第十二条の三_紛争解決等業務の廃止の認可» m ≠ [] ∨ w.«第十二条の三_指定の取消し» m ≠ []) ∧
+  w.«指定に係る紛争解決等業務の種別である» m .«電子決済等取扱業務» = true ∧
+  «第五十二条の六十の十五第一項第二号に掲げる場合» w
 
-instance (w : «第五十二条の六十の十五の事実») (e : Ref «第十二条の三第三項の事由») :
+instance (w : «第五十二条の六十の十五の事実») (e : Ref «民法».«人») :
     Decidable («第五十二条の六十の十五第三項第一号に掲げる場合» w e) := by
   unfold «第五十二条の六十の十五第三項第一号に掲げる場合»; infer_instance
 
 /-- 第三項第一号: 第五十二条の八十三第一項の規定による紛争解決等業務の廃止の認可又は第五十二条の八十四第一項の
 規定による指定の取消しの時に、第一項第二号に定める措置を講ずるために必要な期間として内閣総理大臣が定める期間。 -/
-@[provision "52_60_15/3/1"]
+@[provision "52_60_15/3/1", term "第五十二条の八十三第一項の規定による紛争解決等業務の廃止の認可又は第五十二条の八十四第一項の規定による指定の取消しの時に、同号に定める措置を講ずるために必要な期間として内閣総理大臣が定める期間" actor "内閣総理大臣" en "the period specified by the Prime Minister, at the time of the approval of abolition of dispute resolution business under Article 52-83(1) or the revocation of designation under Article 52-84(1), as necessary for taking the measures specified in that item"]
 def «第五十二条の六十の十五第三項第一号に定める期間» («基準日» : Date) (w : «第五十二条の六十の十五の事実») : Prop :=
-  ∃ m ∈ w.«この状況の人», ∃ e ∈ w.«第十二条の三_機関について生じた事由» m,
-    «第五十二条の六十の十五第三項第一号に掲げる場合» w e ∧
-    «第五十二条の六十の十五_内閣総理大臣が定める期間内» «基準日» w e
+  ∃ m ∈ w.«この状況の人», «第五十二条の六十の十五第三項第一号に掲げる場合» w m ∧
+    ∃ p ∈ w.«第十二条の三_紛争解決等業務の廃止の認可» m ++ w.«第十二条の三_指定の取消し» m,
+      p.1 ≤ «基準日» ∧ «基準日» ≤ p.2
 
 instance («基準日» : Date) (w : «第五十二条の六十の十五の事実») :
     Decidable («第五十二条の六十の十五第三項第一号に定める期間» «基準日» w) := by
@@ -253,26 +228,27 @@ instance («基準日» : Date) (w : «第五十二条の六十の十五の事�
 八十三第一項の規定により認可されたとき、又はその第五十二条の六十二第一項の規定による指定が第五十二条の八十四
 第一項の規定により取り消されたとき（前号に掲げる場合を除く。）。処分の後は m は指定紛争解決機関でないので、
 契約は第二条第三十二項の事実で判定する。 -/
-@[provision "52_60_15/3/2"]
+@[provision "52_60_15/3/2", term "第一項第一号に掲げる場合に該当していた場合において、同号の一の指定電子決済等取扱業務紛争解決機関の紛争解決等業務の廃止が第五十二条の八十三第一項の規定により認可されたとき、又は同号の一の指定電子決済等取扱業務紛争解決機関の第五十二条の六十二第一項の規定による指定が第五十二条の八十四第一項の規定により取り消されたとき（前号に掲げる場合を除く。）" en "where, having fallen under item (i) of paragraph (1), the abolition of the dispute resolution business of the one designated organization is approved, or its designation is revoked (excluding the case in the preceding item)"]
 def «第五十二条の六十の十五第三項第二号に掲げる場合» (w : «第五十二条の六十の十五の事実»)
-    («電子決済等取扱業者» : Ref «民法».«人») (m : Ref «民法».«人») (e : Ref «第十二条の三第三項の事由») : Prop :=
-  «第五十二条の六十の十五_機関が存在しなくなる処分» w e ∧
+    («電子決済等取扱業者» : Ref «民法».«人») (m : Ref «民法».«人») : Prop :=
+  (w.«第十二条の三_紛争解決等業務の廃止の認可» m ≠ [] ∨ w.«第十二条の三_指定の取消し» m ≠ []) ∧
+  w.«指定に係る紛争解決等業務の種別である» m .«電子決済等取扱業務» = true ∧
   (∃ c ∈ w.«機関が締結した契約» m, w.«紛争解決等業務の実施に関する» c = true ∧
     w.«契約の一方の当事者» c = m ∧ w.«契約の他方の当事者» c = «電子決済等取扱業者») ∧
-  ¬ «第五十二条の六十の十五第三項第一号に掲げる場合» w e
+  ¬ «第五十二条の六十の十五第三項第一号に掲げる場合» w m
 
-instance (w : «第五十二条の六十の十五の事実») (p m : Ref «民法».«人») (e : Ref «第十二条の三第三項の事由») :
-    Decidable («第五十二条の六十の十五第三項第二号に掲げる場合» w p m e) := by
+instance (w : «第五十二条の六十の十五の事実») (p m : Ref «民法».«人») :
+    Decidable («第五十二条の六十の十五第三項第二号に掲げる場合» w p m) := by
   unfold «第五十二条の六十の十五第三項第二号に掲げる場合»; infer_instance
 
 /-- 第三項第二号: その認可又は取消しの時に、第一項第一号に定める措置を講ずるために必要な期間として内閣総理大臣
 が定める期間。 -/
-@[provision "52_60_15/3/2"]
+@[provision "52_60_15/3/2", term "その認可又は取消しの時に、第一項第一号に定める措置を講ずるために必要な期間として内閣総理大臣が定める期間" actor "内閣総理大臣" en "the period specified by the Prime Minister, at the time of the approval or revocation, as necessary for taking the measures specified in item (i) of paragraph (1)"]
 def «第五十二条の六十の十五第三項第二号に定める期間» («基準日» : Date) (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  ∃ m ∈ w.«この状況の人», ∃ e ∈ w.«第十二条の三_機関について生じた事由» m,
-    «第五十二条の六十の十五第三項第二号に掲げる場合» w «電子決済等取扱業者» m e ∧
-    «第五十二条の六十の十五_内閣総理大臣が定める期間内» «基準日» w e
+  ∃ m ∈ w.«この状況の人», «第五十二条の六十の十五第三項第二号に掲げる場合» w «電子決済等取扱業者» m ∧
+    ∃ p ∈ w.«第十二条の三_紛争解決等業務の廃止の認可» m ++ w.«第十二条の三_指定の取消し» m,
+      p.1 ≤ «基準日» ∧ «基準日» ≤ p.2
 
 instance («基準日» : Date) (w : «第五十二条の六十の十五の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の十五第三項第二号に定める期間» «基準日» w p) := by
@@ -281,27 +257,26 @@ instance («基準日» : Date) (w : «第五十二条の六十の十五の事�
 /-- 第三項第三号: 第一項第二号に掲げる場合に該当していた場合において、（機関 m の電子決済等取扱業務に係る指定に
 より）同項第一号に掲げる場合に該当することとなつたとき。指定の前の状態（m の指定を除いた状況）において同項
 第二号に掲げる場合に該当していた。 -/
-@[provision "52_60_15/3/3"]
-def «第五十二条の六十の十五第三項第三号に掲げる場合» (w : «第五十二条の六十の十五の事実») (m : Ref «民法».«人»)
-    (e : Ref «第十二条の三第三項の事由») : Prop :=
-  w.«第十二条の三_事由である処分の種類» e = .«指定» ∧
-  w.«第十二条の三_事由に係る指定の種別» e = .«電子決済等取扱業務» ∧
+@[provision "52_60_15/3/3", term "第一項第二号に掲げる場合に該当していた場合において、同項第一号に掲げる場合に該当することとなつたとき" en "where, having fallen under item (ii) of paragraph (1), the case comes to fall under item (i) of that paragraph"]
+def «第五十二条の六十の十五第三項第三号に掲げる場合» (w : «第五十二条の六十の十五の事実») (m : Ref «民法».«人») :
+    Prop :=
+  w.«第十二条の三_指定» m ≠ [] ∧
+  w.«指定に係る紛争解決等業務の種別である» m .«電子決済等取扱業務» = true ∧
   «第五十二条の六十の十五第一項第一号に掲げる場合» w ∧
   «第五十二条の六十の十五第一項第二号に掲げる場合»
     { w with «第五十二条の六十二第一項の指定を受けている» := fun n =>
         n != m && w.«第五十二条の六十二第一項の指定を受けている» n }
 
-instance (w : «第五十二条の六十の十五の事実») (m : Ref «民法».«人») (e : Ref «第十二条の三第三項の事由») :
-    Decidable («第五十二条の六十の十五第三項第三号に掲げる場合» w m e) := by
+instance (w : «第五十二条の六十の十五の事実») (m : Ref «民法».«人») :
+    Decidable («第五十二条の六十の十五第三項第三号に掲げる場合» w m) := by
   unfold «第五十二条の六十の十五第三項第三号に掲げる場合»; infer_instance
 
 /-- 第三項第三号: 第五十二条の六十二第一項の規定による指定の時に、第一項第一号に定める措置を講ずるために必要な
 期間として内閣総理大臣が定める期間。 -/
-@[provision "52_60_15/3/3"]
+@[provision "52_60_15/3/3", term "第五十二条の六十二第一項の規定による指定の時に、同号に定める措置を講ずるために必要な期間として内閣総理大臣が定める期間" actor "内閣総理大臣" en "the period specified by the Prime Minister, at the time of the designation under Article 52-62(1), as necessary for taking the measures specified in that item"]
 def «第五十二条の六十の十五第三項第三号に定める期間» («基準日» : Date) (w : «第五十二条の六十の十五の事実») : Prop :=
-  ∃ m ∈ w.«この状況の人», ∃ e ∈ w.«第十二条の三_機関について生じた事由» m,
-    «第五十二条の六十の十五第三項第三号に掲げる場合» w m e ∧
-    «第五十二条の六十の十五_内閣総理大臣が定める期間内» «基準日» w e
+  ∃ m ∈ w.«この状況の人», «第五十二条の六十の十五第三項第三号に掲げる場合» w m ∧
+    ∃ p ∈ w.«第十二条の三_指定» m, p.1 ≤ «基準日» ∧ «基準日» ≤ p.2
 
 instance («基準日» : Date) (w : «第五十二条の六十の十五の事実») :
     Decidable («第五十二条の六十の十五第三項第三号に定める期間» «基準日» w) := by
@@ -309,7 +284,7 @@ instance («基準日» : Date) (w : «第五十二条の六十の十五の事�
 
 /-- 第三項: 第一項の規定は、次の各号に掲げる場合の区分に応じ、当該各号に定める期間においては、適用しない（基準日
 がそのいずれかの期間内にある。）。 -/
-@[provision "52_60_15/3"]
+@[provision "52_60_15/3", term "第一項の規定は、次の各号に掲げる場合の区分に応じ、当該各号に定める期間においては、適用しない" en "paragraph (1) does not apply during the period specified in each of the following items according to the category of case listed therein"]
 def «第五十二条の六十の十五第一項を適用しない期間内» («基準日» : Date) (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十の十五第三項第一号に定める期間» «基準日» w ∨
@@ -325,7 +300,7 @@ instance («基準日» : Date) (w : «第五十二条の六十の十五の事�
 /-- 第一項: 電子決済等取扱業者は、次の各号に掲げる場合の区分に応じ、当該各号に定める措置を講じなければ
 ならない（期限の定めのない継続的な義務。第三項の期間においては適用しない。業者が負い、特定の者に対して負う
 ものではない。）。 -/
-@[provision "52_60_15/1", term "指定紛争解決機関との契約締結義務等" context "電子決済等取扱業者" paraphrase "当該各号に定める措置を講じなければならない" en "duty to conclude a contract with a designated dispute resolution organization, etc."]
+@[provision "52_60_15/1", term "電子決済等取扱業者は、次の各号に掲げる場合の区分に応じ、当該各号に定める措置を講じなければならない" en "an electronic payment handling service provider shall take the measures specified in each of the following items according to the category of case listed therein"]
 def «第五十二条の六十の十五第一項の措置義務» («基準日» : Date) (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
@@ -333,26 +308,15 @@ def «第五十二条の六十の十五第一項の措置義務» («基準日»
     some { obligor := .person «電子決済等取扱業者», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第一項: 区分に応じて定める措置を講じている（第一号に掲げる場合には第一号に定める措置、第二号に
-掲げる場合には第二号に定める措置）。 -/
-@[provision "52_60_15/1"]
-def «第五十二条の六十の十五_区分に応じた措置を講じている» (w : «第五十二条の六十の十五の事実»)
-    («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  («第五十二条の六十の十五第一項第一号に掲げる場合» w →
-    «第五十二条の六十の十五第一項第一号に定める措置» w «電子決済等取扱業者») ∧
-  («第五十二条の六十の十五第一項第二号に掲げる場合» w →
-    «第五十二条の六十の十五第一項第二号に定める措置» w «電子決済等取扱業者»)
-
-instance (w : «第五十二条の六十の十五の事実») (p : Ref «民法».«人») :
-    Decidable («第五十二条の六十の十五_区分に応じた措置を講じている» w p) := by
-  unfold «第五十二条の六十の十五_区分に応じた措置を講じている»; infer_instance
-
-/-- 第一項: 措置義務が果たされている。 -/
+/-- 第一項: 措置義務が果たされている（場合の区分に応じ、当該各号に定める措置を講じている。）。 -/
 @[provision "52_60_15/1"]
 def «第五十二条の六十の十五第一項の措置義務を満たす» («基準日» : Date) (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の六十の十五第一項の措置義務» «基準日» w «電子決済等取扱業者»).toList,
-    «第五十二条の六十の十五_区分に応じた措置を講じている» w «電子決済等取扱業者»
+    («第五十二条の六十の十五第一項第一号に掲げる場合» w →
+      «第五十二条の六十の十五第一項第一号に定める措置» w «電子決済等取扱業者») ∧
+    («第五十二条の六十の十五第一項第二号に掲げる場合» w →
+      «第五十二条の六十の十五第一項第二号に定める措置» w «電子決済等取扱業者»)
 
 instance («基準日» : Date) (w : «第五十二条の六十の十五の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の十五第一項の措置義務を満たす» «基準日» w p) := by
@@ -363,7 +327,7 @@ instance («基準日» : Date) (w : «第五十二条の六十の十五の事�
 /-- 第二項: 電子決済等取扱業者は、前項の規定により手続実施基本契約を締結する措置を講じた場合には、
 当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称を公表しなければ
 ならない（期限の定めのない継続的な義務。業者が負う。）。 -/
-@[provision "52_60_15/2", term "指定紛争解決機関の商号又は名称の公表" paraphrase "商号又は名称を公表しなければならない" en "publication of the trade name or name of the designated dispute resolution organization"]
+@[provision "52_60_15/2", term "電子決済等取扱業者は、前項の規定により手続実施基本契約を締結する措置を講じた場合には、当該手続実施基本契約の相手方である指定電子決済等取扱業務紛争解決機関の商号又は名称を公表しなければならない" en "an electronic payment handling service provider that has taken the measure of concluding a basic contract for implementation of procedures under the preceding paragraph shall publish the trade name or name of the designated dispute resolution organization for electronic payment handling services that is the counterparty to the contract"]
 def «第五十二条の六十の十五第二項の公表義務» (w : «第五十二条の六十の十五の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧

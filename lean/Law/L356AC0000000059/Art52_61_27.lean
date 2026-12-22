@@ -43,7 +43,8 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 内閣総理大臣がとる措置の別。 -/
-@[provision "52_61_27/1"]
+@[provision "52_61_27/1", term "その業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させ"
+    en "a measure: order to report or submit materials, entry, questioning or inspection"]
 inductive «第五十二条の六十一の二十七の措置» where
   /-- 業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命ずること。 -/
   | «報告又は資料の提出の命令»
@@ -54,15 +55,20 @@ inductive «第五十二条の六十一の二十七の措置» where
   /-- 当該職員に帳簿書類その他の物件を検査させること。 -/
   | «検査»
   deriving Repr, DecidableEq
+attribute [provision "52_61_27/1", term "報告若しくは資料の提出を命じ" en "order to report or submit materials"] «銀行法».«第五十二条の六十一の二十七の措置».«報告又は資料の提出の命令»
+attribute [provision "52_61_27/1", term "立ち入らせ" en "have (officials) enter"] «銀行法».«第五十二条の六十一の二十七の措置».«立入り»
+attribute [provision "52_61_27/1", term "質問させ" en "have (officials) ask questions"] «銀行法».«第五十二条の六十一の二十七の措置».«質問»
+attribute [provision "52_61_27/1", term "検査させ" en "have (officials) inspect"] «銀行法».«第五十二条の六十一の二十七の措置».«検査»
 
 /-- 第一項: 内閣総理大臣がとる一の報告若しくは資料の提出の命令又は当該職員にさせる立入り、質問若しくは検査。 -/
-@[provision "52_61_27/1", entity]
+@[provision "52_61_27/1", term "認定電子決済等代行事業者協会に対し、その業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させ"
+    en "a measure taken against a certified association: order to report or submit materials, entry, questioning or inspection", entity]
 structure «第五十二条の六十一の二十七の立入検査等» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の六十一の二十七の判断に必要な、認定電子決済等代行事業者協会の事実（第二条）、権限の委任の事実
 （第五十九条）、行政機関の職員の事実と、内閣総理大臣がとる報告徴収又は立入検査等に関する事実。 -/
-@[provision "52_61_27/1", situation]
+@[provision "52_61_27", situation]
 structure «第五十二条の六十一の二十七の立入検査等の事実» extends «電子決済等代行業の事実», «権限の委任の事実»,
     «国家行政組織法».«行政機関の職員の事実» where
   /-- 措置の別。 -/
@@ -87,27 +93,27 @@ structure «第五十二条の六十一の二十七の立入検査等の事実»
       («関係人» : Ref «民法».«人») → Bool
   /-- 第三項: 措置が犯罪捜査のために行われるものであるか。 -/
   «第五十二条の六十一の二十七_措置が犯罪捜査のために行われる» : Ref «第五十二条の六十一の二十七の立入検査等» → Bool
-attribute [provision "52_61_27/1", term "立入検査等の措置" paraphrase "報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させる" en "type of measure"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置»
-attribute [provision "52_61_27/1", term "業務若しくは財産に関するものである" paraphrase "その業務若しくは財産に関し参考となるべき報告若しくは資料" en "concerns the business or assets of the association"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_業務又は財産に関するものである»
-attribute [provision "52_61_27/1", term "当該職員" context "認定電子決済等代行事業者協会に対する立入検査等" actor "内閣総理大臣" paraphrase "当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ" en "officials made to carry out the measure"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置をする職員»
-attribute [provision "52_61_27/2", term "その身分を示す証明書を携帯している" paraphrase "その身分を示す証明書を携帯し" en "the official carries identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が身分を示す証明書を携帯している»
+attribute [provision "52_61_27/1", term "その業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させ" en "which measure it is (order to report or submit materials, entry, questioning or inspection)"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置»
+attribute [provision "52_61_27/1", term "その業務若しくは財産に関し参考となるべき" "その業務若しくは財産の状況に関して" en "useful as reference concerning its business or property / concerning the status of its business or property"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_業務又は財産に関するものである»
+attribute [provision "52_61_27/1", term "この法律の施行に必要な限度において" en "to the extent necessary for the enforcement of this Act" status "open"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_この法律の施行に必要な限度においてのものである»
+attribute [provision "52_61_27/1", term "当該職員" en "the officials concerned"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置をする職員»
+attribute [provision "52_61_27/2", term "その身分を示す証明書を携帯" en "the official carries identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が身分を示す証明書を携帯している»
 attribute [provision "52_61_27/2", term "関係人の請求があつた" en "a person concerned has requested presentation of the identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_証明書の提示を請求した関係人»
-attribute [provision "52_61_27/2", term "証明書を提示した" paraphrase "これを提示しなければならない" en "the official has presented the identification"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が証明書を提示した»
-attribute [provision "52_61_27/3", term "犯罪捜査のために行われる" paraphrase "犯罪捜査のために認められたもの" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置が犯罪捜査のために行われる»
+attribute [provision "52_61_27/2", term "これを提示" en "present it"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_当該職員が証明書を提示した»
+attribute [provision "52_61_27/3", term "犯罪捜査のため" en "is carried out for a criminal investigation"] «銀行法».«第五十二条の六十一の二十七の立入検査等の事実».«第五十二条の六十一の二十七_措置が犯罪捜査のために行われる»
 
 /-! ## 権限 -/
 
 /-- 第一項: 認定電子決済等代行事業者協会に対し報告若しくは資料の提出を命じ、又は当該職員に立ち入らせ、質問させ、
 若しくは検査させる権限。 -/
-@[provision "52_61_27/1", term "立入検査等の権限" context "認定電子決済等代行事業者協会"
-    paraphrase "報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させることができる"
-    en "authority to collect reports from and inspect a certified association of electronic payment intermediary service providers"]
+@[provision "52_61_27/1", term "認定電子決済等代行事業者協会に対し、その業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させることができる"
+    en "may order a certified association to report or submit materials concerning its business or property, or have officials enter its office, ask questions or inspect books, documents or other articles"]
 def «第五十二条の六十一の二十七の立入検査等の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十一の二十七第一項の報告若しくは資料の提出の命令又は立入り、質問若しくは検査"
 
 /-- 第一項・第五十九条: 協会について立入検査等をする行政機関（内閣総理大臣の権限を、第五十九条の委任により行う
 行政機関）。 -/
-@[provision "52_61_27/1"]
+@[provision "52_61_27/1", term "内閣総理大臣" en "the Prime Minister (organ taking the measure, under Article 59)"]
 def «第五十二条の六十一の二十七の立入検査等をする行政機関» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の六十一の二十七の立入検査等の権限»
@@ -117,8 +123,8 @@ def «第五十二条の六十一の二十七の立入検査等をする行政�
 
 /-- 第一項: この法律の施行に必要な限度において（評価を要する概念）。 -/
 @[provision "52_61_27/1",
-    term "この法律の施行に必要な限度において" context "認定電子決済等代行事業者協会に対する立入検査等"
-    en "to the extent necessary for the enforcement of this Act (inspection of certified intermediary associations)"
+    term "この法律の施行に必要な限度において"
+    en "to the extent necessary for the enforcement of this Act"
     status "open"]
 def «第五十二条の六十一の二十七第一項_この法律の施行に必要な限度» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等») : Prop :=
@@ -128,30 +134,20 @@ instance (w : «第五十二条の六十一の二十七の立入検査等の事�
     Decidable («第五十二条の六十一の二十七第一項_この法律の施行に必要な限度» w x) := by
   unfold «第五十二条の六十一の二十七第一項_この法律の施行に必要な限度»; infer_instance
 
-/-- 第一項: 報告等の命令又は質問であるときは、当該協会の業務若しくは財産に関するものである（立入り・検査
-については問わない。）。 -/
-@[provision "52_61_27/1"]
-def «第五十二条の六十一の二十七第一項_所定の事項に関する» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
-    («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等») : Prop :=
-  (w.«第五十二条の六十一の二十七_措置» «立入検査等» = .«報告又は資料の提出の命令» ∨
-      w.«第五十二条の六十一の二十七_措置» «立入検査等» = .«質問») →
-    w.«第五十二条の六十一の二十七_業務又は財産に関するものである» «立入検査等» = true
-
-instance (w : «第五十二条の六十一の二十七の立入検査等の事実») (x : Ref «第五十二条の六十一の二十七の立入検査等») :
-    Decidable («第五十二条の六十一の二十七第一項_所定の事項に関する» w x) := by
-  unfold «第五十二条の六十一の二十七第一項_所定の事項に関する»; infer_instance
-
 /-- 第一項: 内閣総理大臣は、この法律の施行に必要な限度において、認定電子決済等代行事業者協会に対し、その業務
 若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会
 の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させる
 ことができる。 -/
-@[provision "52_61_27/1", term "立入検査等" context "認定電子決済等代行事業者協会" paraphrase "当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ" en "collection of reports from and on-site inspection of certified associations of electronic payment intermediary service providers"]
+@[provision "52_61_27/1", term "内閣総理大臣は、この法律の施行に必要な限度において、認定電子決済等代行事業者協会に対し、その業務若しくは財産に関し参考となるべき報告若しくは資料の提出を命じ、又は当該職員に当該認定電子決済等代行事業者協会の事務所に立ち入らせ、その業務若しくは財産の状況に関して質問させ、若しくは帳簿書類その他の物件を検査させることができる"
+    en "the Prime Minister may, to the extent necessary for the enforcement of this Act, order a certified association to report or submit materials concerning its business or property, or have officials enter its office, ask questions concerning the status of its business or property, or inspect books, documents or other articles"]
 def «第五十二条の六十一の二十七第一項_立入検査等をすることができる» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等») :
     Prop :=
   «銀行法».«認定電子決済等代行事業者協会» w.«to電子決済等代行業の事実» «認定電子決済等代行事業者協会» ∧
   «第五十二条の六十一の二十七第一項_この法律の施行に必要な限度» w «立入検査等» ∧
-  «第五十二条の六十一の二十七第一項_所定の事項に関する» w «立入検査等»
+  ((w.«第五十二条の六十一の二十七_措置» «立入検査等» = .«報告又は資料の提出の命令» ∨
+      w.«第五十二条の六十一の二十七_措置» «立入検査等» = .«質問») →
+    w.«第五十二条の六十一の二十七_業務又は財産に関するものである» «立入検査等» = true)
 
 instance (w : «第五十二条の六十一の二十七の立入検査等の事実») (a : Ref «民法».«人»)
     (x : Ref «第五十二条の六十一の二十七の立入検査等») :
@@ -161,7 +157,7 @@ instance (w : «第五十二条の六十一の二十七の立入検査等の事�
 /-! ## 第二項 -/
 
 /-- 第二項: 前項の場合（前項の規定により当該職員に立ち入らせ、質問させ、又は検査させる場合）である。 -/
-@[provision "52_61_27/2"]
+@[provision "52_61_27/2", term "前項の場合において" en "in the case under the preceding paragraph"]
 def «第五十二条の六十一の二十七第二項_前項の規定による立入検査等» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等») :
     Prop :=
@@ -174,7 +170,7 @@ instance (w : «第五十二条の六十一の二十七の立入検査等の事�
   unfold «第五十二条の六十一の二十七第二項_前項の規定による立入検査等»; infer_instance
 
 /-- 第二項: 当該職員である（その立入検査等をさせられた職員で、協会について権限を行う行政機関の職員である。）。 -/
-@[provision "52_61_27/2"]
+@[provision "52_61_27/2", term "当該職員" en "the officials concerned"]
 def «第五十二条の六十一の二十七第二項_当該職員である» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等»)
     («当該職員» : Ref «民法».«人») : Prop :=
@@ -189,7 +185,7 @@ instance (w : «第五十二条の六十一の二十七の立入検査等の事�
 
 /-- 第二項: 前項の場合において、当該職員は、その身分を示す証明書を携帯しなければならない（期限の定めのない、
 立入検査等の間を通じての義務。当該職員が負い、特定の者に対して負うものではない。）。 -/
-@[provision "52_61_27/2", term "身分を示す証明書の携帯" context "認定電子決済等代行事業者協会" paraphrase "その身分を示す証明書を携帯し" en "carrying identification by officials inspecting certified intermediary associations"]
+@[provision "52_61_27/2", term "当該職員は、その身分を示す証明書を携帯し" en "the officials concerned shall carry a certificate showing their status"]
 def «第五十二条の六十一の二十七第二項_証明書の携帯義務» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等»)
     («当該職員» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -200,7 +196,7 @@ def «第五十二条の六十一の二十七第二項_証明書の携帯義務�
 
 /-- 第二項: 関係人の請求があつたときは、当該職員は、証明書を提示しなければならない（請求した関係人に対して
 負う。）。 -/
-@[provision "52_61_27/2", term "身分を示す証明書の提示" context "認定電子決済等代行事業者協会" paraphrase "関係人の請求があつたときは、これを提示しなければならない" en "presentation of identification by officials inspecting certified intermediary associations"]
+@[provision "52_61_27/2", term "関係人の請求があつたときは、これを提示しなければならない" en "shall present it when requested by a person concerned"]
 def «第五十二条の六十一の二十七第二項_証明書の提示義務» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等»)
     («当該職員» «関係人» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -232,7 +228,8 @@ instance (w : «第五十二条の六十一の二十七の立入検査等の事�
 
 /-- 第三項: 第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない。この定義は、当該
 措置が同項の権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
-@[provision "52_61_27/3", term "第一項の規定による権限" context "第五十二条の六十一の二十七" en "authority for inspection (Article 52-61-27)"]
+@[provision "52_61_27/3", term "第一項の規定による権限は、犯罪捜査のために認められたものと解してはならない"
+    en "the authority under paragraph 1 must not be construed as granted for criminal investigation"]
 def «第五十二条の六十一の二十七第三項_権限の範囲内である» (w : «第五十二条の六十一の二十七の立入検査等の事実»)
     («認定電子決済等代行事業者協会» : Ref «民法».«人») («立入検査等» : Ref «第五十二条の六十一の二十七の立入検査等») :
     Prop :=

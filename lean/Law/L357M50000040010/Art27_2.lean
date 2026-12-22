@@ -31,12 +31,13 @@ structure «第二十七条の二_清算人の精神の機能に関する事実�
   ことができないか。 -/
   «第二十七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない» :
     Ref «民法».«人» → Bool
+attribute [provision "27_2/1", term "精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者" en "a person who, due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute the duties"] «銀行法施行規則».«第二十七条の二_清算人の精神の機能に関する事実».«第二十七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»
 
 /-- 第二十七条の二: 法第四十四条第三項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に
 執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする。 -/
 @[provision "27_2/1",
-  term "法第四十四条第三項第一号に規定する内閣府令で定める者"
-    en "person specified by Cabinet Office Ordinance under Article 44(3)(i) of the Act"]
+  term "法第四十四条第三項第一号に規定する内閣府令で定める者は、精神の機能の障害のため職務を適正に執行するに当たつて必要な認知、判断及び意思疎通を適切に行うことができない者とする"
+    en "the person specified by Cabinet Office Ordinance under Article 44(3)(i) of the Act is a person who, due to a mental disorder, cannot properly perform the cognition, judgment and communication necessary to properly execute the duties"]
 def «第二十七条の二_心身の故障のため職務を適正に執行することができない者»
     (w : «第二十七条の二_清算人の精神の機能に関する事実») («清算人» : Ref «民法».«人») : Prop :=
   w.«第二十七条の二_精神の機能の障害のため職務の執行に必要な認知判断及び意思疎通を適切に行うことができない»

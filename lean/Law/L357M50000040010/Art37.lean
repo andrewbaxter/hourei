@@ -44,8 +44,7 @@ import Law.L357M50000040010.Art18
   小樽出張所長・北見出張所長は本条が名指すので定数を置く（財務事務所長は個別に名指されないので定数を置かない。）。
 * 提出の事実の状況は第十八条の状況（令第十七条の二、法第十九条の報告書、外国銀行支店の事実を含む。）、令第十七条の三
   の状況（持株会社）及び法第二条の銀行主要株主の事実を拡張する。銀行代理業者・電子決済等取扱業者・電子決済等代行業者
-  の事実は令第十七条の四・第十七条の四の二・第十七条の五の状況であり、一つの状況に合わせると構成子の欄が多すぎるので、
-  規則の別の引数とした（第四十条と同じ）。令第十七条の二・第十七条の三の指定は会社分割等の後の状況も要する。
+  の事実は令第十七条の四・第十七条の四の二・第十七条の五の状況であり、本条の状況がこれらを拡張する（第四十条と同じ）。令第十七条の二・第十七条の三の指定は会社分割等の後の状況も要する。
 * 第一項: 銀行は法第二条の `«銀行»`、外国銀行支店を除くことは施行規則第十三条の二の `«外国銀行支店»` でないことで
   表す。本店は令第十七条の二の `«第十七条の二_本店»`。ただし書の「令第十七条の二第四項の規定により金融庁長官が指定
   するもの」は申請書等に係る令第十七条の二の長官権限の行使について同条の `«第十七条の二第四項_金融庁長官の指定する
@@ -56,7 +55,7 @@ import Law.L357M50000040010.Art18
   中間業務報告書又は業務報告書であるものとする（旧符号化の `«第十八条_報告書の別»` は第十八条の移行でなくなり、
   報告書の種類は法第十九条の `«第十九条の報告書の種類»` による。）。
 * 第四項: 申請書等を提出する者の主要株主としての別（保有者になろうとする者、保有者である法人を設立しようとする者、
-  保有者）と対象の銀行は提出の事実とし、現に保有者であるかは法第二条の
+  保有者）のいずれかとして提出するか（Bool）と、そのときの別と対象の銀行は提出の事実とし、現に保有者であるかは法第二条の
   `«銀行の主要株主基準値以上の数の議決権の保有者»` で判断する。「金融庁長官が別に定める銀行」は銀行についての事実。
 * 第五項: 銀行を子会社とする持株会社（であつた会社を含む。）は令第十七条の三の
   `«第十七条の三_銀行を子会社とする持株会社又はであつた会社»`、主たる事務所は `«商法».«主たる営業所»`。
@@ -91,33 +90,8 @@ def «北見出張所長» : Ref «国家行政組織法».«行政機関» := n
 /-! ## 事実 -/
 
 /-- 第一項〜第十項: 一の申請書等の提出。 -/
-@[provision "37/1", entity]
+@[provision "37/1", term "提出" en "submission", entity]
 structure «第三十七条の申請書等の提出» where
-  deriving Repr, DecidableEq
-
-/-- 第一項〜第九項: 提出する書面の別。 -/
-@[provision "37/1"]
-inductive «第三十七条_書面の別» where
-  /-- 第三項: 法第十九条の報告書（中間業務報告書、業務報告書等。その他の項の申請書等でもある。）。 -/
-  | «第十九条の報告書» («第三十七条_提出する報告書» : Ref «第十九条の報告書»)
-  /-- 申請書、報告書（業務報告書、銀行代理業に関する報告書等）その他この府令に規定する書面（法第五十二条の三十七第一項・
-  第五十二条の六十の四第一項・第五十二条の六十一の三第一項の規定による申請書を含む。）。 -/
-  | «その他この府令に規定する書面»
-  /-- この府令に規定する書面でない。 -/
-  | «この府令に規定する書面でない»
-  deriving Repr, DecidableEq
-
-/-- 第一項・第五項・第六項ただし書: 申請書等に係る長官権限の行使（令第十七条の二〜第十七条の四の実体）。 -/
-@[provision "37/1"]
-inductive «第三十七条_申請書等に係る長官権限» where
-  /-- 令第十七条の二の長官権限の行使（銀行に関するもの）。 -/
-  | «令第十七条の二» («第三十七条_令第十七条の二の行使» : Ref «第十七条の二の長官権限の行使»)
-  /-- 令第十七条の三の長官権限の行使（銀行を子会社とする持株会社等に関するもの）。 -/
-  | «令第十七条の三» («第三十七条_令第十七条の三の行使» : Ref «第十七条の二の長官権限の行使»)
-  /-- 令第十七条の四の長官権限の行使（申請者又は銀行代理業者に関するもの）。 -/
-  | «令第十七条の四» («第三十七条_令第十七条の四の行使» : Ref «第十七条の四の長官権限の行使»)
-  /-- 令第十七条の二〜第十七条の四の長官権限の行使に係るものでない。 -/
-  | «その他»
   deriving Repr, DecidableEq
 
 /-- 第四項: 申請書等を提出する者の、銀行の主要株主基準値以上の数の議決権の保有に係る別（対象の銀行を伴う）。 -/
@@ -129,23 +103,35 @@ inductive «第三十七条第四項_主要株主の別» where
   | «保有者である法人を設立しようとする者» («第三十七条第四項_設立する法人が保有する銀行» : Ref «民法».«人»)
   /-- その銀行の主要株主基準値以上の数の議決権の保有者として提出する者（保有者であるかは法第二条で判断する。）。 -/
   | «保有者» («第三十七条第四項_保有している銀行» : Ref «民法».«人»)
-  /-- いずれでもない。 -/
-  | «いずれでもない»
   deriving Repr, DecidableEq
+attribute [provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" en "person intending to become a holder of voting rights in a bank at or above the major shareholder threshold"] «銀行法施行規則».«第三十七条第四項_主要株主の別».«保有者になろうとする者»
+attribute [provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人を設立しようとする者" en "person intending to incorporate a company or other corporation holding voting rights in a bank at or above the major shareholder threshold"] «銀行法施行規則».«第三十七条第四項_主要株主の別».«保有者である法人を設立しようとする者»
+attribute [provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者" en "holder of voting rights in a bank at or above the major shareholder threshold"] «銀行法施行規則».«第三十七条第四項_主要株主の別».«保有者»
 
 /-- 第三十七条の判断に必要な、申請書等の提出とその経由に関する事実、財務事務所等の管轄、外国銀行支店に対する指定、
 主要株主と金融庁長官が別に定める銀行に関する事実。第十八条の状況（令第十七条の二の事実、法第十九条の報告書を含む。）、
-令第十七条の三の状況及び法第二条の銀行主要株主の事実を拡張する。 -/
-@[provision "37/1", situation]
-structure «第三十七条の提出の事実» extends «第十八条の事実», «第十七条の三の事実», «銀行主要株主の事実» where
+令第十七条の三の状況、法第二条の銀行主要株主の事実並びに令第十七条の四・第十七条の四の二・第十七条の五の状況（銀行代理業者・
+電子決済等取扱業者・電子決済等代行業者とその営業所の事実）を拡張する。 -/
+@[provision "37", situation]
+structure «第三十七条の提出の事実» extends «第十八条の事実», «第十七条の三の事実», «銀行主要株主の事実»,
+    «銀行法施行令».«第十七条の四の事実», «銀行法施行令».«第十七条の四の二の事実», «銀行法施行令».«第十七条の五の事実» where
   /-- 申請書等を提出する者。 -/
   «第三十七条_提出する者» : Ref «第三十七条の申請書等の提出» → Ref «民法».«人»
-  /-- 提出する書面の別。 -/
-  «第三十七条_提出する書面» : Ref «第三十七条の申請書等の提出» → «第三十七条_書面の別»
+  /-- 提出する書面が、申請書、業務報告書その他この府令に規定する書面であるか。 -/
+  «第三十七条_この府令に規定する書面» : Ref «第三十七条の申請書等の提出» → Bool
+  /-- 第三項: 提出する書面である法第十九条の報告書（法第十九条の報告書でなければ none）。 -/
+  «第三十七条第三項_提出する報告書» : Ref «第三十七条の申請書等の提出» → Option (Ref «第十九条の報告書»)
   /-- 提出先（金融庁長官、財務局長又は福岡財務支局長）。 -/
   «第三十七条_提出先» : Ref «第三十七条の申請書等の提出» → Ref «国家行政組織法».«行政機関»
-  /-- 当該申請書等に係る長官権限の行使。 -/
-  «第三十七条_申請書等に係る長官権限の行使» : Ref «第三十七条の申請書等の提出» → «第三十七条_申請書等に係る長官権限»
+  /-- 第一項ただし書: 当該申請書等に係る令第十七条の二の長官権限の行使（係るものがなければ none）。 -/
+  «第三十七条第一項_申請書等に係る令第十七条の二の長官権限の行使» :
+    Ref «第三十七条の申請書等の提出» → Option (Ref «第十七条の二の長官権限の行使»)
+  /-- 第五項ただし書: 当該申請書等に係る令第十七条の三の長官権限の行使（係るものがなければ none）。 -/
+  «第三十七条第五項_申請書等に係る令第十七条の三の長官権限の行使» :
+    Ref «第三十七条の申請書等の提出» → Option (Ref «第十七条の二の長官権限の行使»)
+  /-- 第六項ただし書: 当該申請書等に係る令第十七条の四の長官権限の行使（係るものがなければ none）。 -/
+  «第三十七条第六項_申請書等に係る令第十七条の四の長官権限の行使» :
+    Ref «第三十七条の申請書等の提出» → Option (Ref «第十七条の四の長官権限の行使»)
   /-- 当該申請書等が、金融庁長官が別に定めるもの（告示）に係るものであるか（委任事項）。 -/
   «第三十七条_金融庁長官が別に定めるものに係る申請書等である» : Ref «第三十七条の申請書等の提出» → Bool
   /-- 経由した行政機関（経由せずに提出したときは none）。 -/
@@ -156,62 +142,54 @@ structure «第三十七条の提出の事実» extends «第十八条の事実�
     Ref «商法».«営業所» → Option (Ref «国家行政組織法».«行政機関»)
   /-- 第三項ただし書: 金融庁長官が、当該外国銀行支店を指定しているか。 -/
   «第三十七条第三項_金融庁長官が指定している» : Ref «民法».«人» → Bool
-  /-- 第四項: 申請書等を提出する者の主要株主としての別と対象の銀行。 -/
-  «第三十七条第四項_提出する者の主要株主としての別» : Ref «第三十七条の申請書等の提出» → «第三十七条第四項_主要株主の別»
+  /-- 第四項: 申請書等を提出する者が、銀行の主要株主基準値以上の数の議決権の保有者になろうとする者、その保有者である
+  会社その他の法人を設立しようとする者又はその保有者のいずれかとして提出するか。 -/
+  «第三十七条第四項_提出する者が主要株主等である» : Ref «第三十七条の申請書等の提出» → Bool
+  /-- 第四項: 申請書等を提出する者の主要株主としての別と対象の銀行（主要株主等であるときにのみ読む。）。 -/
+  «第三十七条第四項_提出する者の主要株主としての別» :
+    Ref «第三十七条の申請書等の提出» → «第三十七条第四項_主要株主の別»
   /-- 第四項ただし書: その銀行が、金融庁長官が別に定める銀行（告示）であるか（委任事項）。 -/
   «第三十七条第四項_金融庁長官が別に定める銀行である» : Ref «民法».«人» → Bool
-attribute [provision "37/1", term "申請書等を提出する者" paraphrase "申請書等を金融庁長官に提出する" en "person submitting the documents"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_提出する者»
-attribute [provision "37/1", term "申請書等" en "application or other documents submitted"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_提出する書面»
-attribute [provision "37/2", term "申請書等の提出先" paraphrase "申請書等を財務局長又は福岡財務支局長に提出する" en "authority to which the documents are submitted"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_提出先»
-attribute [provision "37/1", term "申請書等に係る長官権限の行使" paraphrase "金融庁長官が別に定めるものに係る申請書等" en "exercise of the Commissioner's authority to which the documents relate"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_申請書等に係る長官権限の行使»
-attribute [provision "37/1", term "金融庁長官が別に定めるものに係る申請書等である" actor "金融庁長官" paraphrase "金融庁長官が別に定めるものに係る申請書等" en "documents relate to matters specified separately by the Commissioner" status "delegated"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_金融庁長官が別に定めるものに係る申請書等である»
-attribute [provision "37/1", term "経由した者" paraphrase "経由して提出しなければならない" en "authority through which the documents were submitted"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_経由した行政機関»
-attribute [provision "37/1", term "財務事務所長等" paraphrase "当該財務事務所長又は出張所長" en "head of the local finance office etc. having jurisdiction over the location"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_所在地を管轄する財務事務所長等»
-attribute [provision "37/3", term "金融庁長官が指定している" actor "金融庁長官" paraphrase "金融庁長官の指定する外国銀行支店" en "has been designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第三項_金融庁長官が指定している»
-attribute [provision "37/4", term "主要株主としての別" paraphrase "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者" en "capacity in relation to major shareholding"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第四項_提出する者の主要株主としての別»
-attribute [provision "37/4", term "金融庁長官が別に定める銀行である" actor "金融庁長官" paraphrase "金融庁長官が別に定める銀行" en "is a bank specified separately by the Commissioner" status "delegated"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第四項_金融庁長官が別に定める銀行である»
+attribute [provision "37/4", term "申請書等を金融庁長官に提出する" en "submits the applications etc. to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_提出する者»
+attribute [provision "37/1", term "申請書、業務報告書その他この府令に規定する書面" en "applications, business reports and other documents provided for in this Ordinance"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_この府令に規定する書面»
+attribute [provision "37/3", term "第十八条第一項に規定する中間業務報告書又は同条第二項に規定する業務報告書" en "interim business report under Article 18(1) or business report under paragraph (2) of that Article"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第三項_提出する報告書»
+attribute [provision "37/2", term "申請書等を財務局長又は福岡財務支局長に提出する" en "submits the applications etc. to the Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_提出先»
+attribute [provision "37/1", term "令第十七条の二第四項の規定により金融庁長官が指定するもの" en "those designated by the Commissioner under Article 17-2(4) of the Order"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第一項_申請書等に係る令第十七条の二の長官権限の行使»
+attribute [provision "37/5", term "令第十七条の三第四項の規定により金融庁長官が指定するもの" en "those designated by the Commissioner under Article 17-3(4) of the Order"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第五項_申請書等に係る令第十七条の三の長官権限の行使»
+attribute [provision "37/6", term "令第十七条の四第四項の規定により金融庁長官が指定するもの" en "those designated by the Commissioner under Article 17-4(4) of the Order"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第六項_申請書等に係る令第十七条の四の長官権限の行使»
+attribute [provision "37/1", term "金融庁長官が別に定めるもの" actor "金融庁長官" en "those specified separately by the Commissioner of the Financial Services Agency" status "delegated"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_金融庁長官が別に定めるものに係る申請書等である»
+attribute [provision "37/1", term "を経由して提出" en "submitted through"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_経由した行政機関»
+attribute [provision "37/1", term "当該所在地が財務事務所、小樽出張所又は北見出張所（以下この条において「財務事務所等」という。）の管轄区域内にある場合にあつては当該財務事務所長又は出張所長（以下この条において「財務事務所長等」という" en "where the location is within the jurisdiction of a local finance office, the Otaru Branch Office or the Kitami Branch Office (finance offices etc.), the head of that office (heads of finance offices etc.)"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条_所在地を管轄する財務事務所長等»
+attribute [provision "37/3", term "金融庁長官の指定する外国銀行支店" actor "金融庁長官" en "foreign bank branch designated by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第三項_金融庁長官が指定している»
+attribute [provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人を設立しようとする者若しくは銀行の主要株主基準値以上の数の議決権の保有者" en "is a person intending to become a holder of voting rights in a bank at or above the major shareholder threshold, a person intending to incorporate a company or other corporation that is such a holder, or such a holder"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第四項_提出する者が主要株主等である»
+attribute [provision "37/4", term "金融庁長官が別に定める銀行" actor "金融庁長官" en "bank specified separately by the Commissioner of the Financial Services Agency" status "delegated"] «銀行法施行規則».«第三十七条の提出の事実».«第三十七条第四項_金融庁長官が別に定める銀行である»
 
 /-! ## 共通 -/
 
 /-- 第一項括弧書: 所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内に
 ある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等と
 する。）。営業所（所在地 l にあるもの）について（定まらないときは none）。 -/
-@[provision "37/1", term "所在地を管轄する財務局長" context "経由官庁"
-    en "regional finance bureau director etc. having jurisdiction over the location (routing)"]
+@[provision "37/1", term "所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所、小樽出張所又は北見出張所（以下この条において「財務事務所等」という。）の管轄区域内にある場合にあつては当該財務事務所長又は出張所長（以下この条において「財務事務所長等」という。）とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the location (or the Fukuoka Local Finance Branch Bureau, or the head of the finance office etc.)"]
 def «第三十七条_所在地を管轄する財務局長等» (w : «第三十七条の提出の事実») («所在地» : «商法».«所在地»)
     («営業所» : Ref «商法».«営業所») : Option (Ref «国家行政組織法».«行政機関») :=
   match w.«第三十七条_所在地を管轄する財務事務所長等» «営業所» with
   | some o => some o
   | none => «第十七条の二_所在地を管轄する財務局長等» «所在地»
 
-/-- 第一項・第六項括弧書: 申請書等（申請書、報告書その他この府令に規定する書面）である。 -/
-@[provision "37/1", term "申請書等" context "経由官庁" en "applications etc. (routing)"]
+/-- 第一項括弧書: 申請書等（申請書、業務報告書その他この府令に規定する書面。第六項及び第七項を除く。）である。 -/
+@[provision "37/1", term "申請書、業務報告書その他この府令に規定する書面（第六項及び第七項を除き、以下この条において「申請書等」という"
+    en "applications, business reports and other documents provided for in this Ordinance (\"applications etc.\")"]
 def «第三十七条_申請書等» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  w.«第三十七条_提出する書面» «提出» ≠ .«この府令に規定する書面でない»
+  w.«第三十七条_この府令に規定する書面» «提出» = true
 
 instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条_申請書等» w x) := by
   unfold «第三十七条_申請書等»; infer_instance
 
-/-- その者が当該申請書等を提出する者である。 -/
-@[provision "37/1"]
-def «第三十七条_提出する者である» (w : «第三十七条の提出の事実») («者» : Ref «民法».«人»)
-    («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  w.«第三十七条_提出する者» «提出» = «者»
-
-instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人») (x : Ref «第三十七条の申請書等の提出») :
-    Decidable («第三十七条_提出する者である» w p x) := by
-  unfold «第三十七条_提出する者である»; infer_instance
-
-/-- 第一項・第三項〜第六項: 金融庁長官に提出するときは、所在地を管轄する財務局長等（m）を経由する（経由すべき者。
-金融庁長官に提出するのでなければ none）。 -/
-@[provision "37/1"]
-def «第三十七条_金融庁長官への提出の経由先» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出»)
-    (m : Option (Ref «国家行政組織法».«行政機関»)) : Option (Ref «国家行政組織法».«行政機関») :=
-  if w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then m else none
-
-/-- 第二項・第七項〜第九項: 財務局長又は福岡財務支局長（沖縄総合事務局長を除く。）に提出する。 -/
-@[provision "37/2"]
+/-- 第二項・第七項〜第九項: 申請書等を財務局長又は福岡財務支局長（沖縄総合事務局長を除く。）に提出する場合において。 -/
+@[provision "37/2", term "申請書等を財務局長又は福岡財務支局長に提出する場合において"
+    en "where submitting the applications etc. to the Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau"]
 def «第三十七条_財務局長又は福岡財務支局長に提出する» (w : «第三十七条の提出の事実»)
     («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
   «財務省設置法».«財務局長又は財務支局長» (w.«第三十七条_提出先» «提出») ∧
@@ -221,37 +199,9 @@ instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条�
     Decidable («第三十七条_財務局長又は福岡財務支局長に提出する» w x) := by
   unfold «第三十七条_財務局長又は福岡財務支局長に提出する»; infer_instance
 
-/-- 第二項・第七項〜第十項: 申請書等を財務局長又は福岡財務支局長に提出する場合において、営業所又は事務所 o の所在地を
-管轄する財務事務所長等があるときは、当該財務事務所長等を経由する（経由すべき者。該当しなければ none）。 -/
-@[provision "37/2"]
-def «第三十七条_財務事務所長等を経由する内容» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出»)
-    (o : Option (Ref «商法».«営業所»)) : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
-    o.bind w.«第三十七条_所在地を管轄する財務事務所長等»
-  else none
-
-/-- 経由すべき者 o があるときは、その者を経由して提出した（各項の義務の履行）。 -/
-@[provision "37/1"]
-def «第三十七条_経由義務を満たす» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出»)
-    (o : Option (Ref «国家行政組織法».«行政機関»)) : Prop :=
-  ∀ k, o = some k → w.«第三十七条_経由した行政機関» «提出» = some k
-
-instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条の申請書等の提出»)
-    (o : Option (Ref «国家行政組織法».«行政機関»)) : Decidable («第三十七条_経由義務を満たす» w x o) := by
-  unfold «第三十七条_経由義務を満たす»; infer_instance
-
-/-- 各項の義務: 経由すべき者があるときは、提出する者が、提出先に対し、その者を経由して提出する（期限の定めがない。）。 -/
-@[provision "37/1"]
-def «第三十七条_経由の義務» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出»)
-    (o : Option (Ref «国家行政組織法».«行政機関»)) : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  o.map (fun _ =>
-    { obligor := .person (w.«第三十七条_提出する者» «提出»)
-      owedTo := .organ (w.«第三十七条_提出先» «提出»)
-      deadline := .continuing })
-
 /-- 金融庁長官が別に定めるもの（告示）に係る申請書等である（第一項・第五項・第六項ただし書。委任事項）。 -/
-@[provision "37/1", term "金融庁長官が別に定めるもの" context "経由を要しない申請書等"
-    en "documents specified separately by the Commissioner (exempt from routing)" status "delegated"]
+@[provision "37/1", term "金融庁長官が別に定めるもの" actor "金融庁長官"
+    en "those specified separately by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第三十七条_金融庁長官が別に定めるもの» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出») :
     Prop :=
   w.«第三十七条_金融庁長官が別に定めるものに係る申請書等である» «提出» = true
@@ -263,7 +213,8 @@ instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条�
 /-! ## 第一項・第二項 銀行 -/
 
 /-- 第一項括弧書: 銀行（外国銀行支店を除く。以下この条において同じ。）である。 -/
-@[provision "37/1"]
+@[provision "37/1", term "銀行（外国銀行支店を除く。以下この条において同じ。）"
+    en "bank (excluding foreign bank branches; the same applies hereinafter in this Article)"]
 def «第三十七条_銀行» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ ¬ «外国銀行支店» w.«to第四十七条の外国銀行の事実» «銀行»
 
@@ -271,89 +222,105 @@ instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人»
   unfold «第三十七条_銀行»; infer_instance
 
 /-- 第一項: 当該銀行の本店の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）。 -/
-@[provision "37/1", term "本店の所在地を管轄する財務局長" paraphrase "当該銀行の本店の所在地を管轄する財務局長"
-    en "regional finance bureau director having jurisdiction over the head office"]
+@[provision "37/1", term "当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所、小樽出張所又は北見出張所（以下この条において「財務事務所等」という。）の管轄区域内にある場合にあつては当該財務事務所長又は出張所長（以下この条において「財務事務所長等」という。）とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the location of the bank's head office (or the Fukuoka Local Finance Branch Bureau, or the head of the finance office etc.)"]
 def «第三十七条第一項_本店の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人») :
     Option (Ref «国家行政組織法».«行政機関») :=
   («第十七条の二_本店» w.«to第十七条の二の事実» «銀行»).bind
     (fun o => «第三十七条_所在地を管轄する財務局長等» w (w.«営業所の所在地» o) o)
 
 /-- 第一項ただし書: 令第十七条の二第四項の規定により金融庁長官が指定するものに係る申請書等である。 -/
-@[provision "37/1"]
+@[provision "37/1", term "令第十七条の二第四項の規定により金融庁長官が指定するもの"
+    en "those designated by the Commissioner under Article 17-2(4) of the Order"]
 def «第三十七条第一項_令第十七条の二第四項の指定に係る» (w : «第三十七条の提出の事実»)
-    («会社分割等の後» : «子会社の範囲に関する事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  match w.«第三十七条_申請書等に係る長官権限の行使» «提出» with
-  | .«令第十七条の二» e => «第十七条の二第四項_金融庁長官の指定するもの» w.«to第十七条の二の事実» «会社分割等の後» e
-  | _ => False
+    («会社分割等の後» : «第十六条の二の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
+  match w.«第三十七条第一項_申請書等に係る令第十七条の二の長官権限の行使» «提出» with
+  | some e => «第十七条の二第四項_金融庁長官の指定するもの» w.«to第十七条の二の事実» «会社分割等の後» e
+  | none => False
 
-instance (w : «第三十七条の提出の事実») (u : «子会社の範囲に関する事実») (x : Ref «第三十七条の申請書等の提出») :
+instance (w : «第三十七条の提出の事実») (u : «第十六条の二の事実») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条第一項_令第十七条の二第四項の指定に係る» w u x) := by
   unfold «第三十七条第一項_令第十七条の二第四項の指定に係る»; split <;> infer_instance
 
 /-- 第一項ただし書: 令第十七条の二第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る
 申請書等については、この限りでない。 -/
-@[provision "37/1"]
-def «第三十七条第一項ただし書» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
+@[provision "37/1", term "ただし、令第十七条の二第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "provided, however, that this does not apply to applications etc. relating to those designated by the Commissioner under Article 17-2(4) of the Order or otherwise specified separately by the Commissioner"]
+def «第三十七条第一項ただし書» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
     («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
   «第三十七条第一項_令第十七条の二第四項の指定に係る» w «会社分割等の後» «提出» ∨
   «第三十七条_金融庁長官が別に定めるもの» w «提出»
 
-instance (w : «第三十七条の提出の事実») (u : «子会社の範囲に関する事実») (x : Ref «第三十七条の申請書等の提出») :
+instance (w : «第三十七条の提出の事実») (u : «第十六条の二の事実») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条第一項ただし書» w u x) := by
   unfold «第三十七条第一項ただし書»; infer_instance
 
-/-- 第一項: 銀行（外国銀行支店を除く。）は、申請書等を金融庁長官に提出するときは、当該銀行の本店の所在地を管轄する
-財務局長（福岡財務支局長、財務事務所長等）を経由して提出しなければならない。ただし書の申請書等を除く。経由すべき者。 -/
-@[provision "37/1"]
-def «第三十七条第一項_経由先» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
-    («銀行» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
-    Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «銀行» «提出» ∧ «第三十七条_銀行» w «銀行» ∧ «第三十七条_申請書等» w «提出» ∧
-      ¬ «第三十七条第一項ただし書» w «会社分割等の後» «提出» then
-    «第三十七条_金融庁長官への提出の経由先» w «提出» («第三十七条第一項_本店の所在地を管轄する財務局長等» w «銀行»)
+/-- 第一項本文: 銀行（外国銀行支店を除く。）は、申請書等を金融庁長官に提出するときは、当該銀行の本店の所在地を管轄する
+財務局長（福岡財務支局長、財務事務所長等）を経由する。経由すべき者（該当しなければ none）。ただし書は義務で判断する。 -/
+@[provision "37/1", term "銀行（外国銀行支店を除く。以下この条において同じ。）は、申請書、業務報告書その他この府令に規定する書面（第六項及び第七項を除き、以下この条において「申請書等」という。）を金融庁長官に提出するときは、当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所、小樽出張所又は北見出張所（以下この条において「財務事務所等」という。）の管轄区域内にある場合にあつては当該財務事務所長又は出張所長（以下この条において「財務事務所長等」という。）とする。）"
+    en "a bank submitting applications etc. to the Commissioner, through the Director-General of the Local Finance Bureau having jurisdiction over its head office"]
+def «第三十七条第一項_経由先» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人»)
+    («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
+  if w.«第三十七条_提出する者» «提出» = «銀行» ∧ «第三十七条_銀行» w «銀行» ∧ «第三十七条_申請書等» w «提出» ∧
+      w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then
+    «第三十七条第一項_本店の所在地を管轄する財務局長等» w «銀行»
   else none
 
-/-- 第一項: 本店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/1", term "財務局長等を経由する提出" context "銀行" paraphrase "当該銀行の本店の所在地を管轄する財務局長" en "submission through the regional finance bureau (bank)"]
-def «第三十七条第一項_経由義務» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
+/-- 第一項: 銀行は、申請書等を金融庁長官に提出するときは、当該銀行の本店の所在地を管轄する財務局長等を経由して提出
+しなければならない（期限の定めがない。）。ただし書の申請書等については、この限りでない。 -/
+@[provision "37/1", term "銀行（外国銀行支店を除く。以下この条において同じ。）は、申請書、業務報告書その他この府令に規定する書面（第六項及び第七項を除き、以下この条において「申請書等」という。）を金融庁長官に提出するときは、当該銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所、小樽出張所又は北見出張所（以下この条において「財務事務所等」という。）の管轄区域内にある場合にあつては当該財務事務所長又は出張所長（以下この条において「財務事務所長等」という。）とする。）を経由して提出しなければならない。ただし、令第十七条の二第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "a bank must submit applications etc. to the Commissioner through the Director-General of the Local Finance Bureau having jurisdiction over its head office, except those designated or specified separately by the Commissioner"]
+def «第三十七条第一項_経由義務» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
     («銀行» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第一項_経由先» w «会社分割等の後» «銀行» «提出»)
+  if «第三十七条第一項ただし書» w «会社分割等の後» «提出» then none
+  else («第三十七条第一項_経由先» w «銀行» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-- 第二項: 銀行は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行の本店の所在地を管轄する
-財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない。経由すべき者。 -/
-@[provision "37/2"]
+財務事務所長等があるときは、当該財務事務所長等を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/2", term "銀行は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行の本店の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等"
+    en "a bank submitting applications etc. to a Local Finance Bureau, through the head of the finance office etc. having jurisdiction over its head office"]
 def «第三十七条第二項_経由先» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «銀行» «提出» ∧ «第三十七条_銀行» w «銀行» ∧ «第三十七条_申請書等» w «提出» then
-    «第三十七条_財務事務所長等を経由する内容» w «提出» («第十七条の二_本店» w.«to第十七条の二の事実» «銀行»)
+  if w.«第三十七条_提出する者» «提出» = «銀行» ∧ «第三十七条_銀行» w «銀行» ∧ «第三十七条_申請書等» w «提出» ∧
+      «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
+    («第十七条の二_本店» w.«to第十七条の二の事実» «銀行»).bind w.«第三十七条_所在地を管轄する財務事務所長等»
   else none
 
 /-- 第二項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/2", term "財務事務所長等を経由する提出" context "銀行" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (bank)"]
+@[provision "37/2", term "銀行は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行の本店の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない"
+    en "a bank must submit applications etc. to a Local Finance Bureau through the head of the finance office etc. having jurisdiction over its head office, if any"]
 def «第三十七条第二項_経由義務» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第二項_経由先» w «銀行» «提出»)
+  («第三十七条第二項_経由先» w «銀行» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第三項 外国銀行支店 -/
 
 /-- 第三項: 第十八条第一項に規定する中間業務報告書又は同条第二項に規定する業務報告書（法第十九条の報告書で、当該
 外国銀行支店が作成するもの）である。 -/
-@[provision "37/3"]
+@[provision "37/3", term "第十八条第一項に規定する中間業務報告書又は同条第二項に規定する業務報告書"
+    en "interim business report under Article 18(1) or business report under paragraph (2) of that Article"]
 def «第三十七条第三項_業務報告書等» (w : «第三十七条の提出の事実») («外国銀行支店» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  match w.«第三十七条_提出する書面» «提出» with
-  | .«第十九条の報告書» r =>
+  match w.«第三十七条第三項_提出する報告書» «提出» with
+  | some r =>
     w.«業務報告書を作成する者» r = «外国銀行支店» ∧
     (w.«第十九条_報告書の種類» r = .«中間業務報告書» ∨ w.«第十九条_報告書の種類» r = .«業務報告書»)
-  | _ => False
+  | none => False
 
 instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条第三項_業務報告書等» w p x) := by
   unfold «第三十七条第三項_業務報告書等»; split <;> infer_instance
 
 /-- 第三項ただし書: 金融庁長官の指定する外国銀行支店である。 -/
-@[provision "37/3"]
+@[provision "37/3", term "金融庁長官の指定する外国銀行支店" actor "金融庁長官"
+    en "foreign bank branch designated by the Commissioner of the Financial Services Agency"]
 def «第三十七条第三項_金融庁長官の指定する外国銀行支店» (w : «第三十七条の提出の事実»)
     («外国銀行支店» : Ref «民法».«人») : Prop :=
   w.«第三十七条第三項_金融庁長官が指定している» «外国銀行支店» = true
@@ -362,69 +329,66 @@ instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人»
     Decidable («第三十七条第三項_金融庁長官の指定する外国銀行支店» w p) := by
   unfold «第三十七条第三項_金融庁長官の指定する外国銀行支店»; infer_instance
 
+/-- 第三項ただし書: 金融庁長官の指定する外国銀行支店については、この限りでない。 -/
+@[provision "37/3", term "ただし、金融庁長官の指定する外国銀行支店については、この限りでない"
+    en "provided, however, that this does not apply to a foreign bank branch designated by the Commissioner"]
+def «第三十七条第三項ただし書» (w : «第三十七条の提出の事実») («外国銀行支店» : Ref «民法».«人») : Prop :=
+  «第三十七条第三項_金融庁長官の指定する外国銀行支店» w «外国銀行支店»
+
+instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人») : Decidable («第三十七条第三項ただし書» w p) := by
+  unfold «第三十七条第三項ただし書»; infer_instance
+
 /-- 第三項: 主たる外国銀行支店の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）。主たる外国銀行支店は
 令第十七条の二の本店（外国銀行支店にあつては主たる外国銀行支店）。 -/
-@[provision "37/3", term "主たる外国銀行支店の所在地を管轄する財務局長" paraphrase "主たる外国銀行支店の所在地を管轄する財務局長"
-    en "regional finance bureau director having jurisdiction over the principal foreign bank branch"]
+@[provision "37/3", term "主たる外国銀行支店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the principal foreign bank branch (or the Fukuoka Local Finance Branch Bureau, or the head of the finance office etc.)"]
 def «第三十七条第三項_主たる外国銀行支店の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実»)
     («外国銀行支店» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
   («第十七条の二_本店» w.«to第十七条の二の事実» «外国銀行支店»).bind
     (fun o => «第三十七条_所在地を管轄する財務局長等» w (w.«営業所の所在地» o) o)
 
-/-- 第三項: 外国銀行支店（金融庁長官の指定するものを除く。）は、中間業務報告書又は業務報告書を金融庁長官に提出すると
-きは、主たる外国銀行支店の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）を経由して提出しなければならない。
-経由すべき者。 -/
-@[provision "37/3"]
+/-- 第三項本文: 外国銀行支店は、中間業務報告書又は業務報告書を金融庁長官に提出するときは、主たる外国銀行支店の所在地を
+管轄する財務局長（福岡財務支局長、財務事務所長等）を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/3", term "外国銀行支店は、第十八条第一項に規定する中間業務報告書又は同条第二項に規定する業務報告書を金融庁長官に提出するときは、主たる外国銀行支店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "a foreign bank branch submitting interim or annual business reports to the Commissioner, through the Director-General having jurisdiction over its principal branch"]
 def «第三十七条第三項_経由先» (w : «第三十七条の提出の事実») («外国銀行支店» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «外国銀行支店» «提出» ∧
+  if w.«第三十七条_提出する者» «提出» = «外国銀行支店» ∧
       «銀行法施行規則».«外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行支店» ∧
       «第三十七条第三項_業務報告書等» w «外国銀行支店» «提出» ∧
-      ¬ «第三十七条第三項_金融庁長官の指定する外国銀行支店» w «外国銀行支店» then
-    «第三十七条_金融庁長官への提出の経由先» w «提出»
-      («第三十七条第三項_主たる外国銀行支店の所在地を管轄する財務局長等» w «外国銀行支店»)
+      w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then
+    «第三十七条第三項_主たる外国銀行支店の所在地を管轄する財務局長等» w «外国銀行支店»
   else none
 
-/-- 第三項: 主たる外国銀行支店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/3", term "財務局長等を経由する提出" context "外国銀行支店" paraphrase "主たる外国銀行支店の所在地を管轄する財務局長" en "submission through the regional finance bureau (foreign bank branch)"]
+/-- 第三項: 主たる外国銀行支店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。ただし書の外国
+銀行支店については、この限りでない。 -/
+@[provision "37/3", term "外国銀行支店は、第十八条第一項に規定する中間業務報告書又は同条第二項に規定する業務報告書を金融庁長官に提出するときは、主たる外国銀行支店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）を経由して提出しなければならない。ただし、金融庁長官の指定する外国銀行支店については、この限りでない"
+    en "a foreign bank branch must submit interim or annual business reports to the Commissioner through the Director-General having jurisdiction over its principal branch, unless designated by the Commissioner"]
 def «第三十七条第三項_経由義務» (w : «第三十七条の提出の事実») («外国銀行支店» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第三項_経由先» w «外国銀行支店» «提出»)
+  if «第三十七条第三項ただし書» w «外国銀行支店» then none
+  else («第三十七条第三項_経由先» w «外国銀行支店» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第四項 主要株主等 -/
 
-/-- 第四項: 主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行（いずれでもないときは none）。 -/
-@[provision "37/4", term "保有しようとする銀行又は保有している銀行" paraphrase "主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行"
-    en "bank whose voting rights are or are to be held"]
+/-- 第四項: 主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行（提出する者が主要株主等でないときは none）。 -/
+@[provision "37/4", term "主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行"
+    en "bank in which voting rights at or above the major shareholder threshold are to be held or are held"]
 def «第三十七条第四項_保有に係る銀行» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «民法».«人») :=
-  match w.«第三十七条第四項_提出する者の主要株主としての別» «提出» with
-  | .«保有者になろうとする者» b => some b
-  | .«保有者である法人を設立しようとする者» b => some b
-  | .«保有者» b => some b
-  | .«いずれでもない» => none
-
-/-- 第四項: 銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要株主基準値以上の数の議決権の
-保有者である会社その他の法人を設立しようとする者若しくは銀行の主要株主基準値以上の数の議決権の保有者である（対象は
-銀行に限る。保有者であるかは法第二条第九項による。）。 -/
-@[provision "37/4"]
-def «第三十七条第四項_主要株主等である» (w : «第三十七条の提出の事実») («保有者» : Ref «民法».«人»)
-    («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  match w.«第三十七条第四項_提出する者の主要株主としての別» «提出» with
-  | .«保有者になろうとする者» b => «銀行法».«銀行» w.«to銀行の事実» b
-  | .«保有者である法人を設立しようとする者» b => «銀行法».«銀行» w.«to銀行の事実» b
-  | .«保有者» b =>
-    «銀行法».«銀行» w.«to銀行の事実» b ∧
-    «銀行の主要株主基準値以上の数の議決権の保有者» w.«to銀行主要株主の事実» «保有者» b
-  | .«いずれでもない» => False
-
-instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人») (x : Ref «第三十七条の申請書等の提出») :
-    Decidable («第三十七条第四項_主要株主等である» w p x) := by
-  unfold «第三十七条第四項_主要株主等である»; split <;> infer_instance
+  if w.«第三十七条第四項_提出する者が主要株主等である» «提出» = true then
+    match w.«第三十七条第四項_提出する者の主要株主としての別» «提出» with
+    | .«保有者になろうとする者» b => some b
+    | .«保有者である法人を設立しようとする者» b => some b
+    | .«保有者» b => some b
+  else none
 
 /-- 第四項ただし書: 金融庁長官が別に定める銀行（告示。委任事項）。 -/
-@[provision "37/4", term "金融庁長官が別に定める銀行" context "経由を要しない"
-    en "banks specified separately by the Commissioner (exempt from routing)" status "delegated"]
+@[provision "37/4", term "金融庁長官が別に定める銀行" actor "金融庁長官"
+    en "bank specified separately by the Commissioner of the Financial Services Agency" status "delegated"]
 def «第三十七条第四項_金融庁長官が別に定める銀行» (w : «第三十七条の提出の事実») («銀行» : Ref «民法».«人») : Prop :=
   w.«第三十七条第四項_金融庁長官が別に定める銀行である» «銀行» = true
 
@@ -432,8 +396,9 @@ instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人»
     Decidable («第三十七条第四項_金融庁長官が別に定める銀行» w p) := by
   unfold «第三十七条第四項_金融庁長官が別に定める銀行»; infer_instance
 
-/-- 第四項ただし書: 金融庁長官が別に定める銀行に係る申請書等である。 -/
-@[provision "37/4"]
+/-- 第四項ただし書: 金融庁長官が別に定める銀行に係る申請書等については、この限りでない。 -/
+@[provision "37/4", term "ただし、金融庁長官が別に定める銀行に係る申請書等については、この限りでない"
+    en "provided, however, that this does not apply to applications etc. relating to banks specified separately by the Commissioner"]
 def «第三十七条第四項ただし書» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
   ∃ b, «第三十七条第四項_保有に係る銀行» w «提出» = some b ∧ «第三十七条第四項_金融庁長官が別に定める銀行» w b
 
@@ -442,34 +407,51 @@ instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条�
   unfold «第三十七条第四項ただし書»; infer_instance
 
 /-- 第四項: 保有しようとする銀行又は保有している銀行の本店の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）。 -/
-@[provision "37/4"]
+@[provision "37/4", term "主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the head office of the bank whose voting rights are to be held or are held"]
 def «第三十七条第四項_銀行の本店の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
   («第三十七条第四項_保有に係る銀行» w «提出»).bind (fun b => «第三十七条第一項_本店の所在地を管轄する財務局長等» w b)
 
-/-- 第四項: 主要株主等は、申請書等を金融庁長官に提出するときは、主要株主基準値以上の数の議決権を保有しようとする銀行
-又は保有している銀行の本店の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）を経由して提出しなければならない。
-ただし、金融庁長官が別に定める銀行に係る申請書等を除く。経由すべき者。 -/
-@[provision "37/4"]
+/-- 第四項本文: 銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要株主基準値以上の数の議決権の
+保有者である会社その他の法人を設立しようとする者若しくは銀行の主要株主基準値以上の数の議決権の保有者（対象は銀行に
+限る。保有者であるかは法第二条第九項による。）は、申請書等を金融庁長官に提出するときは、その銀行の本店の所在地を管轄
+する財務局長（福岡財務支局長、財務事務所長等）を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人を設立しようとする者若しくは銀行の主要株主基準値以上の数の議決権の保有者は、申請書等を金融庁長官に提出するときは、主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "a (prospective) major shareholder of a bank submitting applications etc. to the Commissioner, through the Director-General having jurisdiction over the bank's head office"]
 def «第三十七条第四項_経由先» (w : «第三十七条の提出の事実») («保有者» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «保有者» «提出» ∧ «第三十七条第四項_主要株主等である» w «保有者» «提出» ∧
-      «第三十七条_申請書等» w «提出» ∧ ¬ «第三十七条第四項ただし書» w «提出» then
-    «第三十七条_金融庁長官への提出の経由先» w «提出» («第三十七条第四項_銀行の本店の所在地を管轄する財務局長等» w «提出»)
+  let «主要株主等» : Bool :=
+    w.«第三十七条第四項_提出する者が主要株主等である» «提出» &&
+    match w.«第三十七条第四項_提出する者の主要株主としての別» «提出» with
+    | .«保有者になろうとする者» b => decide («銀行法».«銀行» w.«to銀行の事実» b)
+    | .«保有者である法人を設立しようとする者» b => decide («銀行法».«銀行» w.«to銀行の事実» b)
+    | .«保有者» b =>
+      decide («銀行法».«銀行» w.«to銀行の事実» b ∧
+        «銀行の主要株主基準値以上の数の議決権の保有者» w.«to銀行主要株主の事実» «保有者» b)
+  if w.«第三十七条_提出する者» «提出» = «保有者» ∧ «主要株主等» = true ∧ «第三十七条_申請書等» w «提出» ∧
+      w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then
+    «第三十七条第四項_銀行の本店の所在地を管轄する財務局長等» w «提出»
   else none
 
-/-- 第四項: 銀行の本店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/4", term "財務局長等を経由する提出" context "主要株主等" paraphrase "保有している銀行の本店の所在地を管轄する財務局長" en "submission through the regional finance bureau (major shareholders etc.)"]
+/-- 第四項: 銀行の本店の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。ただし書の申請書等に
+ついては、この限りでない。 -/
+@[provision "37/4", term "銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人を設立しようとする者若しくは銀行の主要株主基準値以上の数の議決権の保有者は、申請書等を金融庁長官に提出するときは、主要株主基準値以上の数の議決権を保有しようとする銀行又は保有している銀行の本店の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）を経由して提出しなければならない。ただし、金融庁長官が別に定める銀行に係る申請書等については、この限りでない"
+    en "a (prospective) major shareholder of a bank must submit applications etc. to the Commissioner through the Director-General having jurisdiction over the bank's head office, except for banks specified separately by the Commissioner"]
 def «第三十七条第四項_経由義務» (w : «第三十七条の提出の事実») («保有者» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第四項_経由先» w «保有者» «提出»)
+  if «第三十七条第四項ただし書» w «提出» then none
+  else («第三十七条第四項_経由先» w «保有者» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第五項・第十項 銀行を子会社とする持株会社 -/
 
 /-- 第五項括弧書: 銀行を子会社とする持株会社（銀行を子会社とする持株会社であつた会社を含む。）である（令第十七条の三
 の判断による。）。 -/
-@[provision "37/5", term "銀行を子会社とする持株会社" context "であつた会社を含む。経由官庁"
-    en "holding company with a bank subsidiary (including former, routing)"]
+@[provision "37/5", term "銀行を子会社とする持株会社（銀行を子会社とする持株会社であつた会社を含む。次項において同じ。）"
+    en "bank holding company (including a company that was a bank holding company)"]
 def «第三十七条第五項_銀行を子会社とする持株会社» (w : «第三十七条の提出の事実») («持株会社» : Ref «民法».«人») : Prop :=
   «第十七条の三_銀行を子会社とする持株会社又はであつた会社» w.«to第十七条の三の事実» «持株会社»
 
@@ -478,77 +460,104 @@ instance (w : «第三十七条の提出の事実») (p : Ref «民法».«人»
   unfold «第三十七条第五項_銀行を子会社とする持株会社»; infer_instance
 
 /-- 第五項: 当該銀行を子会社とする持株会社の主たる事務所（ないときは none）。 -/
-@[provision "37/5", term "主たる事務所" context "経由官庁" en "principal office (routing)"]
+@[provision "37/5", term "主たる事務所" en "principal office"]
 def «第三十七条第五項_主たる事務所» (w : «第三十七条の提出の事実») («持株会社» : Ref «民法».«人») :
     Option (Ref «商法».«営業所») :=
   w.«主たる営業所» «持株会社»
 
-/-- 第五項ただし書: 令第十七条の三第四項の規定により金融庁長官が指定するものに係る申請書等である。 -/
-@[provision "37/5"]
-def «第三十七条第五項_令第十七条の三第四項の指定に係る» (w : «第三十七条の提出の事実»)
-    («会社分割等の後» : «子会社の範囲に関する事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  match w.«第三十七条_申請書等に係る長官権限の行使» «提出» with
-  | .«令第十七条の三» e => «第十七条の三第四項_金融庁長官の指定するもの» w.«to第十七条の三の事実» «会社分割等の後» e
-  | _ => False
+/-- 第五項: 当該銀行を子会社とする持株会社の主たる事務所の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）。 -/
+@[provision "37/5", term "当該銀行を子会社とする持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the principal office of the bank holding company"]
+def «第三十七条第五項_主たる事務所の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実»)
+    («持株会社» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
+  («第三十七条第五項_主たる事務所» w «持株会社»).bind
+    (fun o => «第三十七条_所在地を管轄する財務局長等» w (w.«営業所の所在地» o) o)
 
-instance (w : «第三十七条の提出の事実») (u : «子会社の範囲に関する事実») (x : Ref «第三十七条の申請書等の提出») :
+/-- 第五項ただし書: 令第十七条の三第四項の規定により金融庁長官が指定するものに係る申請書等である。 -/
+@[provision "37/5", term "令第十七条の三第四項の規定により金融庁長官が指定するもの"
+    en "those designated by the Commissioner under Article 17-3(4) of the Order"]
+def «第三十七条第五項_令第十七条の三第四項の指定に係る» (w : «第三十七条の提出の事実»)
+    («会社分割等の後» : «第十六条の二の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
+  match w.«第三十七条第五項_申請書等に係る令第十七条の三の長官権限の行使» «提出» with
+  | some e => «第十七条の三第四項_金融庁長官の指定するもの» w.«to第十七条の三の事実» «会社分割等の後» e
+  | none => False
+
+instance (w : «第三十七条の提出の事実») (u : «第十六条の二の事実») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条第五項_令第十七条の三第四項の指定に係る» w u x) := by
   unfold «第三十七条第五項_令第十七条の三第四項の指定に係る»; split <;> infer_instance
 
 /-- 第五項ただし書: 令第十七条の三第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る
 申請書等については、この限りでない。 -/
-@[provision "37/5"]
-def «第三十七条第五項ただし書» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
+@[provision "37/5", term "ただし、令第十七条の三第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "provided, however, that this does not apply to applications etc. relating to those designated by the Commissioner under Article 17-3(4) of the Order or otherwise specified separately by the Commissioner"]
+def «第三十七条第五項ただし書» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
     («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
   «第三十七条第五項_令第十七条の三第四項の指定に係る» w «会社分割等の後» «提出» ∨
   «第三十七条_金融庁長官が別に定めるもの» w «提出»
 
-instance (w : «第三十七条の提出の事実») (u : «子会社の範囲に関する事実») (x : Ref «第三十七条の申請書等の提出») :
+instance (w : «第三十七条の提出の事実») (u : «第十六条の二の事実») (x : Ref «第三十七条の申請書等の提出») :
     Decidable («第三十七条第五項ただし書» w u x) := by
   unfold «第三十七条第五項ただし書»; infer_instance
 
-/-- 第五項: 銀行を子会社とする持株会社は、申請書等を金融庁長官に提出するときは、主たる事務所の所在地を管轄する財務局長
-（福岡財務支局長、財務事務所長等）を経由して提出しなければならない。ただし書の申請書等を除く。経由すべき者。 -/
-@[provision "37/5"]
-def «第三十七条第五項_経由先» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
-    («持株会社» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
-    Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «持株会社» «提出» ∧ «第三十七条第五項_銀行を子会社とする持株会社» w «持株会社» ∧
-      «第三十七条_申請書等» w «提出» ∧ ¬ «第三十七条第五項ただし書» w «会社分割等の後» «提出» then
-    «第三十七条_金融庁長官への提出の経由先» w «提出»
-      ((«第三十七条第五項_主たる事務所» w «持株会社»).bind
-        (fun o => «第三十七条_所在地を管轄する財務局長等» w (w.«営業所の所在地» o) o))
+/-- 第五項本文: 銀行を子会社とする持株会社は、申請書等を金融庁長官に提出するときは、主たる事務所の所在地を管轄する
+財務局長（福岡財務支局長、財務事務所長等）を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/5", term "銀行を子会社とする持株会社（銀行を子会社とする持株会社であつた会社を含む。次項において同じ。）は、申請書等を金融庁長官に提出するときは、当該銀行を子会社とする持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "a bank holding company submitting applications etc. to the Commissioner, through the Director-General having jurisdiction over its principal office"]
+def «第三十七条第五項_経由先» (w : «第三十七条の提出の事実») («持株会社» : Ref «民法».«人»)
+    («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
+  if w.«第三十七条_提出する者» «提出» = «持株会社» ∧ «第三十七条第五項_銀行を子会社とする持株会社» w «持株会社» ∧
+      «第三十七条_申請書等» w «提出» ∧ w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then
+    «第三十七条第五項_主たる事務所の所在地を管轄する財務局長等» w «持株会社»
   else none
 
-/-- 第五項: 主たる事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/5", term "財務局長等を経由する提出" context "持株会社" paraphrase "持株会社の主たる事務所の所在地を管轄する財務局長" en "submission through the regional finance bureau (holding company)"]
-def «第三十七条第五項_経由義務» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
+/-- 第五項: 主たる事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。ただし書の申請書等に
+ついては、この限りでない。 -/
+@[provision "37/5", term "銀行を子会社とする持株会社（銀行を子会社とする持株会社であつた会社を含む。次項において同じ。）は、申請書等を金融庁長官に提出するときは、当該銀行を子会社とする持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）を経由して提出しなければならない。ただし、令第十七条の三第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "a bank holding company must submit applications etc. to the Commissioner through the Director-General having jurisdiction over its principal office, except those designated or specified separately by the Commissioner"]
+def «第三十七条第五項_経由義務» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
     («持株会社» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第五項_経由先» w «会社分割等の後» «持株会社» «提出»)
+  if «第三十七条第五項ただし書» w «会社分割等の後» «提出» then none
+  else («第三十七条第五項_経由先» w «持株会社» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
-/-- 第十項: 第二項の規定は、銀行を子会社とする持株会社について準用する（「本店」を「主たる事務所」と読み替える。）。
-持株会社は、申請書等を財務局長又は福岡財務支局長に提出する場合において、主たる事務所の所在地を管轄する財務事務所長等が
-あるときは、当該財務事務所長等を経由して提出しなければならない。経由すべき者。 -/
-@[provision "37/10", applies "37/2" reading "本店" "主たる事務所"]
+/-- 第十項: 第二項の規定は、銀行を子会社とする持株会社について準用する。この場合において「本店」とあるのは、「主たる
+事務所」と読み替えるものとする。 -/
+@[provision "37/10", term "第二項の規定は、銀行を子会社とする持株会社について準用する。この場合において「本店」とあるのは、「主たる事務所」と読み替えるものとする"
+    en "paragraph (2) applies mutatis mutandis to bank holding companies, reading \"head office\" as \"principal office\"", entity]
+structure «第三十七条第十項の準用» where
+  deriving Repr, DecidableEq
+
+/-- 第十項（第二項の準用）: 持株会社は、申請書等を財務局長又は福岡財務支局長に提出する場合において、主たる事務所の
+所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/10", applies "37/2" reading "本店" "主たる事務所",
+  term "銀行は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行の主たる事務所の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等"
+    en "a bank holding company submitting applications etc. to a Local Finance Bureau, through the head of the finance office etc. having jurisdiction over its principal office"]
 def «第三十七条第十項_経由先» (w : «第三十七条の提出の事実») («持株会社» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «持株会社» «提出» ∧ «第三十七条第五項_銀行を子会社とする持株会社» w «持株会社» ∧
-      «第三十七条_申請書等» w «提出» then
-    «第三十七条_財務事務所長等を経由する内容» w «提出» («第三十七条第五項_主たる事務所» w «持株会社»)
+  if w.«第三十七条_提出する者» «提出» = «持株会社» ∧ «第三十七条第五項_銀行を子会社とする持株会社» w «持株会社» ∧
+      «第三十七条_申請書等» w «提出» ∧ «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
+    («第三十七条第五項_主たる事務所» w «持株会社»).bind w.«第三十七条_所在地を管轄する財務事務所長等»
   else none
 
 /-- 第十項（第二項の準用）: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
 @[provision "37/10", applies "37/2" reading "本店" "主たる事務所",
-  term "財務事務所長等を経由する提出" context "持株会社" paraphrase "銀行を子会社とする持株会社について準用する" en "submission through the local finance office (holding company)"]
+  term "銀行は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行の主たる事務所の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない"
+    en "a bank holding company must submit applications etc. to a Local Finance Bureau through the head of the finance office etc. having jurisdiction over its principal office, if any"]
 def «第三十七条第十項_経由義務» (w : «第三十七条の提出の事実») («持株会社» : Ref «民法».«人»)
     («提出» : Ref «第三十七条の申請書等の提出») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第十項_経由先» w «持株会社» «提出»)
+  («第三十七条第十項_経由先» w «持株会社» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第六項・第七項 銀行代理業者 -/
 
 /-- 第六項括弧書: 銀行代理業者（外国に主たる営業所又は事務所を有するものを除く。以下この項及び次項において同じ。）。 -/
-@[provision "37/6"]
+@[provision "37/6", term "銀行代理業者（外国に主たる営業所又は事務所を有するものを除く。以下この項及び次項において同じ。）"
+    en "bank agent (excluding those with a principal business office or office in a foreign country; the same applies in this and the following paragraph)"]
 def «第三十七条第六項_銀行代理業者» (v : «第十七条の四の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» v.«to銀行代理業の事実» «銀行代理業者» ∧
   ¬ «商法».«外国に主たる営業所を有する» v.«to営業所の事実» «銀行代理業者»
@@ -556,103 +565,132 @@ def «第三十七条第六項_銀行代理業者» (v : «第十七条の四の
 instance (v : «第十七条の四の事実») (p : Ref «民法».«人») : Decidable («第三十七条第六項_銀行代理業者» v p) := by
   unfold «第三十七条第六項_銀行代理業者»; infer_instance
 
-/-- 第六項ただし書: 令第十七条の四第四項の規定により金融庁長官が指定するものに係る申請書等である。 -/
-@[provision "37/6"]
-def «第三十七条第六項_令第十七条の四第四項の指定に係る» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
-    («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  match w.«第三十七条_申請書等に係る長官権限の行使» «提出» with
-  | .«令第十七条の四» e => «第十七条の四第四項_金融庁長官の指定するもの» v e
-  | _ => False
+/-- 第六項括弧書: 申請書等（法第五十二条の三十七第一項の規定による申請書、銀行代理業に関する報告書その他この府令に
+規定する書面。第六項及び第七項において。）である。 -/
+@[provision "37/6", term "法第五十二条の三十七第一項の規定による申請書、銀行代理業に関する報告書その他この府令に規定する書面（以下この項及び次項において「申請書等」という"
+    en "application under Article 52-37(1) of the Act, reports on bank agency services and other documents provided for in this Ordinance (\"applications etc.\")"]
+def «第三十七条第六項_申請書等» (w : «第三十七条の提出の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
+  w.«第三十七条_この府令に規定する書面» «提出» = true
 
-instance (w : «第三十七条の提出の事実») (v : «第十七条の四の事実») (x : Ref «第三十七条の申請書等の提出») :
-    Decidable («第三十七条第六項_令第十七条の四第四項の指定に係る» w v x) := by
+instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条の申請書等の提出») :
+    Decidable («第三十七条第六項_申請書等» w x) := by
+  unfold «第三十七条第六項_申請書等»; infer_instance
+
+/-- 第六項ただし書: 令第十七条の四第四項の規定により金融庁長官が指定するものに係る申請書等である。 -/
+@[provision "37/6", term "令第十七条の四第四項の規定により金融庁長官が指定するもの"
+    en "those designated by the Commissioner under Article 17-4(4) of the Order"]
+def «第三十七条第六項_令第十七条の四第四項の指定に係る» (w : «第三十七条の提出の事実»)
+    («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
+  match w.«第三十七条第六項_申請書等に係る令第十七条の四の長官権限の行使» «提出» with
+  | some e => «第十七条の四第四項_金融庁長官の指定するもの» w.«to第十七条の四の事実» e
+  | none => False
+
+instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条の申請書等の提出») :
+    Decidable («第三十七条第六項_令第十七条の四第四項の指定に係る» w x) := by
   unfold «第三十七条第六項_令第十七条の四第四項の指定に係る»; split <;> infer_instance
 
 /-- 第六項ただし書: 令第十七条の四第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る
 申請書等については、この限りでない。 -/
-@[provision "37/6"]
-def «第三十七条第六項ただし書» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
+@[provision "37/6", term "ただし、令第十七条の四第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "provided, however, that this does not apply to applications etc. relating to those designated by the Commissioner under Article 17-4(4) of the Order or otherwise specified separately by the Commissioner"]
+def «第三十七条第六項ただし書» (w : «第三十七条の提出の事実»)
     («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  «第三十七条第六項_令第十七条の四第四項の指定に係る» w v «提出» ∨ «第三十七条_金融庁長官が別に定めるもの» w «提出»
+  «第三十七条第六項_令第十七条の四第四項の指定に係る» w «提出» ∨ «第三十七条_金融庁長官が別に定めるもの» w «提出»
 
-instance (w : «第三十七条の提出の事実») (v : «第十七条の四の事実») (x : Ref «第三十七条の申請書等の提出») :
-    Decidable («第三十七条第六項ただし書» w v x) := by
+instance (w : «第三十七条の提出の事実») (x : Ref «第三十七条の申請書等の提出») :
+    Decidable («第三十七条第六項ただし書» w x) := by
   unfold «第三十七条第六項ただし書»; infer_instance
 
 /-- 第六項: 銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（福岡財務支局長、財務事務所長等）。 -/
-@[provision "37/6", term "主たる営業所又は事務所の所在地を管轄する財務局長" paraphrase "当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長"
-    en "regional finance bureau director having jurisdiction over the principal office (bank agent)"]
-def «第三十七条第六項_主たる営業所等の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実»)
-    (v : «第十七条の四の事実») («銀行代理業者» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
-  («第十七条の四_主たる営業所等» v «銀行代理業者»).bind
-    (fun o => «第三十七条_所在地を管轄する財務局長等» w (v.«営業所の所在地» o) o)
+@[provision "37/6", term "当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "Director-General of the Local Finance Bureau having jurisdiction over the bank agent's principal business office or office"]
+def «第三十七条第六項_主たる営業所等の所在地を管轄する財務局長等» (w : «第三十七条の提出の事実») («銀行代理業者» : Ref «民法».«人») : Option (Ref «国家行政組織法».«行政機関») :=
+  («第十七条の四_主たる営業所等» w.«to第十七条の四の事実» «銀行代理業者»).bind
+    (fun o => «第三十七条_所在地を管轄する財務局長等» w (w.«営業所の所在地» o) o)
 
-/-- 第六項: 銀行代理業者は、申請書等（法第五十二条の三十七第一項の規定による申請書、銀行代理業に関する報告書その他
-この府令に規定する書面）を金融庁長官に提出するときは、主たる営業所又は事務所の所在地を管轄する財務局長（福岡財務支局長、
-財務事務所長等）を経由して提出しなければならない。ただし書の申請書等を除く。経由すべき者。 -/
-@[provision "37/6"]
-def «第三十七条第六項_経由先» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
+/-- 第六項本文: 銀行代理業者は、申請書等を金融庁長官に提出するときは、主たる営業所又は事務所の所在地を管轄する財務局長
+（福岡財務支局長、財務事務所長等）を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/6", term "銀行代理業者（外国に主たる営業所又は事務所を有するものを除く。以下この項及び次項において同じ。）は、法第五十二条の三十七第一項の規定による申請書、銀行代理業に関する報告書その他この府令に規定する書面（以下この項及び次項において「申請書等」という。）を金融庁長官に提出するときは、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）"
+    en "a bank agent submitting applications etc. to the Commissioner, through the Director-General having jurisdiction over its principal office"]
+def «第三十七条第六項_経由先» (w : «第三十七条の提出の事実»)
     («銀行代理業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «銀行代理業者» «提出» ∧ «第三十七条第六項_銀行代理業者» v «銀行代理業者» ∧
-      «第三十七条_申請書等» w «提出» ∧ ¬ «第三十七条第六項ただし書» w v «提出» then
-    «第三十七条_金融庁長官への提出の経由先» w «提出»
-      («第三十七条第六項_主たる営業所等の所在地を管轄する財務局長等» w v «銀行代理業者»)
+  if w.«第三十七条_提出する者» «提出» = «銀行代理業者» ∧ «第三十七条第六項_銀行代理業者» w.«to第十七条の四の事実» «銀行代理業者» ∧
+      «第三十七条第六項_申請書等» w «提出» ∧ w.«第三十七条_提出先» «提出» = «金融庁設置法».«金融庁長官» then
+    «第三十七条第六項_主たる営業所等の所在地を管轄する財務局長等» w «銀行代理業者»
   else none
 
-/-- 第六項: 主たる営業所又は事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/6", term "財務局長等を経由する提出" context "銀行代理業者" paraphrase "当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長" en "submission through the regional finance bureau (bank agent)"]
-def «第三十七条第六項_経由義務» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
+/-- 第六項: 主たる営業所又は事務所の所在地を管轄する財務局長等を経由して提出する義務（期限の定めがない。）。ただし書の
+申請書等については、この限りでない。 -/
+@[provision "37/6", term "銀行代理業者（外国に主たる営業所又は事務所を有するものを除く。以下この項及び次項において同じ。）は、法第五十二条の三十七第一項の規定による申請書、銀行代理業に関する報告書その他この府令に規定する書面（以下この項及び次項において「申請書等」という。）を金融庁長官に提出するときは、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域（財務事務所の管轄区域を除く。）内にある場合にあつては福岡財務支局長とし、当該所在地が財務事務所等の管轄区域内にある場合にあつては当該財務事務所長等とする。）を経由して提出しなければならない。ただし、令第十七条の四第四項の規定により金融庁長官が指定するものその他の金融庁長官が別に定めるものに係る申請書等については、この限りでない"
+    en "a bank agent must submit applications etc. to the Commissioner through the Director-General having jurisdiction over its principal office, except those designated or specified separately by the Commissioner"]
+def «第三十七条第六項_経由義務» (w : «第三十七条の提出の事実»)
     («銀行代理業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第六項_経由先» w v «銀行代理業者» «提出»)
+  if «第三十七条第六項ただし書» w «提出» then none
+  else («第三十七条第六項_経由先» w «銀行代理業者» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-- 第七項: 銀行代理業者は、申請書等を財務局長又は福岡財務支局長に提出する場合において、主たる営業所又は事務所の所在地を
-管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない。経由すべき者。 -/
-@[provision "37/7"]
-def «第三十七条第七項_経由先» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
+管轄する財務事務所長等があるときは、当該財務事務所長等を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/7", term "銀行代理業者は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等"
+    en "a bank agent submitting applications etc. to a Local Finance Bureau, through the head of the finance office etc. having jurisdiction over its principal office"]
+def «第三十七条第七項_経由先» (w : «第三十七条の提出の事実»)
     («銀行代理業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «銀行代理業者» «提出» ∧ «第三十七条第六項_銀行代理業者» v «銀行代理業者» ∧
-      «第三十七条_申請書等» w «提出» then
-    «第三十七条_財務事務所長等を経由する内容» w «提出» («第十七条の四_主たる営業所等» v «銀行代理業者»)
+  if w.«第三十七条_提出する者» «提出» = «銀行代理業者» ∧ «第三十七条第六項_銀行代理業者» w.«to第十七条の四の事実» «銀行代理業者» ∧
+      «第三十七条第六項_申請書等» w «提出» ∧ «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
+    («第十七条の四_主たる営業所等» w.«to第十七条の四の事実» «銀行代理業者»).bind w.«第三十七条_所在地を管轄する財務事務所長等»
   else none
 
 /-- 第七項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/7", term "財務事務所長等を経由する提出" context "銀行代理業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (bank agent)"]
-def «第三十七条第七項_経由義務» (w : «第三十七条の提出の事実») (v : «第十七条の四の事実»)
+@[provision "37/7", term "銀行代理業者は、申請書等を財務局長又は福岡財務支局長に提出する場合において、当該銀行代理業者の主たる営業所又は事務所の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない"
+    en "a bank agent must submit applications etc. to a Local Finance Bureau through the head of the finance office etc. having jurisdiction over its principal office, if any"]
+def «第三十七条第七項_経由義務» (w : «第三十七条の提出の事実»)
     («銀行代理業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第七項_経由先» w v «銀行代理業者» «提出»)
+  («第三十七条第七項_経由先» w «銀行代理業者» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第八項 電子決済等取扱業者 -/
 
 /-- 第八項: 電子決済等取扱業者は、法第五十二条の六十の四第一項の規定による申請書、電子決済等取扱業に関する報告書その他
 この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、主たる営業所（外国電子決済等取扱業者にあつて
 は、国内における主たる営業所。令第十七条の四の二の主たる営業所）の所在地を管轄する財務事務所長等があるときは、当該財務
-事務所長等を経由して提出しなければならない。経由すべき者。 -/
-@[provision "37/8"]
-def «第三十七条第八項_経由先» (w : «第三十七条の提出の事実») (v : «第十七条の四の二の事実»)
+事務所長等を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/8", term "電子決済等取扱業者は、法第五十二条の六十の四第一項の規定による申請書、電子決済等取扱業に関する報告書その他この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等"
+    en "an electronic payment handling service provider submitting documents to a Local Finance Bureau, through the head of the finance office etc. having jurisdiction over its principal business office"]
+def «第三十七条第八項_経由先» (w : «第三十七条の提出の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «電子決済等取扱業者» «提出» ∧
-      «銀行法».«電子決済等取扱業者» v.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
-      «第三十七条_申請書等» w «提出» then
-    «第三十七条_財務事務所長等を経由する内容» w «提出» («第十七条の四の二_主たる営業所» v «電子決済等取扱業者»)
+  if w.«第三十七条_提出する者» «提出» = «電子決済等取扱業者» ∧
+      «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
+      w.«第三十七条_この府令に規定する書面» «提出» = true ∧
+      «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
+    («第十七条の四の二_主たる営業所» w.«to第十七条の四の二の事実» «電子決済等取扱業者»).bind w.«第三十七条_所在地を管轄する財務事務所長等»
   else none
 
 /-- 第八項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/8", term "財務事務所長等を経由する提出" context "電子決済等取扱業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (electronic payment handling service provider)"]
-def «第三十七条第八項_経由義務» (w : «第三十七条の提出の事実») (v : «第十七条の四の二の事実»)
+@[provision "37/8", term "電子決済等取扱業者は、法第五十二条の六十の四第一項の規定による申請書、電子決済等取扱業に関する報告書その他この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、当該電子決済等取扱業者の主たる営業所（外国電子決済等取扱業者にあつては、国内における主たる営業所）の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない"
+    en "an electronic payment handling service provider must submit documents to a Local Finance Bureau through the head of the finance office etc. having jurisdiction over its principal business office, if any"]
+def «第三十七条第八項_経由義務» (w : «第三十七条の提出の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第八項_経由先» w v «電子決済等取扱業者» «提出»)
+  («第三十七条第八項_経由先» w «電子決済等取扱業者» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 第九項 電子決済等代行業者 -/
 
 /-- 第九項括弧書: 電子決済等代行業者（外国法人又は外国に住所を有する個人であつて国内に営業所又は事務所を有しない者を
 除く。）である。 -/
-@[provision "37/9"]
+@[provision "37/9", term "電子決済等代行業者（外国法人又は外国に住所を有する個人であつて国内に営業所又は事務所を有しない者を除く。）"
+    en "electronic payment intermediary service provider (excluding foreign corporations or individuals domiciled abroad with no business office or office in Japan)"]
 def «第三十七条第九項_電子決済等代行業者» (v : «第十七条の五の事実») («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等代行業者» v.«to電子決済等代行業の事実» «電子決済等代行業者» ∧
   ¬ («第十七条の五_外国法人又は外国に住所を有する個人» v «電子決済等代行業者» ∧
@@ -663,54 +701,61 @@ instance (v : «第十七条の五の事実») (p : Ref «民法».«人») : De
 
 /-- 第九項: 電子決済等代行業者は、法第五十二条の六十一の三第一項の規定による申請書、電子決済等代行業に関する報告書その他
 この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、主たる営業所等の所在地を管轄する財務事務所長等
-があるときは、当該財務事務所長等を経由して提出しなければならない。経由すべき者。 -/
-@[provision "37/9"]
-def «第三十七条第九項_経由先» (w : «第三十七条の提出の事実») (v : «第十七条の五の事実»)
+があるときは、当該財務事務所長等を経由する。経由すべき者（該当しなければ none）。 -/
+@[provision "37/9", term "電子決済等代行業者（外国法人又は外国に住所を有する個人であつて国内に営業所又は事務所を有しない者を除く。）は、法第五十二条の六十一の三第一項の規定による申請書、電子決済等代行業に関する報告書その他この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、当該電子決済等代行業者の主たる営業所等の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等"
+    en "an electronic payment intermediary service provider submitting documents to a Local Finance Bureau, through the head of the finance office etc. having jurisdiction over its principal business office etc."]
+def «第三十七条第九項_経由先» (w : «第三十七条の提出の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «国家行政組織法».«行政機関») :=
-  if «第三十七条_提出する者である» w «電子決済等代行業者» «提出» ∧
-      «第三十七条第九項_電子決済等代行業者» v «電子決済等代行業者» ∧ «第三十七条_申請書等» w «提出» then
-    «第三十七条_財務事務所長等を経由する内容» w «提出» («第十七条の五_主たる営業所等» v «電子決済等代行業者»)
+  if w.«第三十七条_提出する者» «提出» = «電子決済等代行業者» ∧
+      «第三十七条第九項_電子決済等代行業者» w.«to第十七条の五の事実» «電子決済等代行業者» ∧
+      w.«第三十七条_この府令に規定する書面» «提出» = true ∧
+      «第三十七条_財務局長又は福岡財務支局長に提出する» w «提出» then
+    («第十七条の五_主たる営業所等» w.«to第十七条の五の事実» «電子決済等代行業者»).bind w.«第三十七条_所在地を管轄する財務事務所長等»
   else none
 
 /-- 第九項: 財務事務所長等を経由して提出する義務（期限の定めがない。）。 -/
-@[provision "37/9", term "財務事務所長等を経由する提出" context "電子決済等代行業者" paraphrase "当該財務事務所長等を経由して提出しなければならない" en "submission through the local finance office (electronic payment intermediary service provider)"]
-def «第三十七条第九項_経由義務» (w : «第三十七条の提出の事実») (v : «第十七条の五の事実»)
+@[provision "37/9", term "電子決済等代行業者（外国法人又は外国に住所を有する個人であつて国内に営業所又は事務所を有しない者を除く。）は、法第五十二条の六十一の三第一項の規定による申請書、電子決済等代行業に関する報告書その他この府令に規定する書面を財務局長又は福岡財務支局長に提出する場合において、当該電子決済等代行業者の主たる営業所等の所在地を管轄する財務事務所長等があるときは、当該財務事務所長等を経由して提出しなければならない"
+    en "an electronic payment intermediary service provider must submit documents to a Local Finance Bureau through the head of the finance office etc. having jurisdiction over its principal business office etc., if any"]
+def «第三十七条第九項_経由義務» (w : «第三十七条の提出の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第三十七条_経由の義務» w «提出» («第三十七条第九項_経由先» w v «電子決済等代行業者» «提出»)
+  («第三十七条第九項_経由先» w «電子決済等代行業者» «提出»).map (fun _ =>
+    { obligor := .person (w.«第三十七条_提出する者» «提出»)
+      owedTo := .organ (w.«第三十七条_提出先» «提出»)
+      deadline := .continuing })
 
 /-! ## 全体 -/
 
-/-- 第一項〜第十項: 当該提出について経由すべき者（いずれの項の義務も生じないときは none。各項は提出する者・提出先が
-異なり、重ならない。）。銀行代理業者・電子決済等取扱業者・電子決済等代行業者の事実は令第十七条の四・第十七条の四の二・
-第十七条の五の状況で判断する。 -/
-@[provision "37/1"]
-def «第三十七条_経由先» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
-    («令第十七条の四の状況» : «第十七条の四の事実») («令第十七条の四の二の状況» : «第十七条の四の二の事実»)
-    («令第十七条の五の状況» : «第十七条の五の事実») («提出» : Ref «第三十七条の申請書等の提出») :
+/-- 第一項〜第十項: 当該提出について経由すべき官庁（いずれの項の義務も生じないときは none。各項は提出する者・提出先が
+異なり、重ならない。ただし書に当たるときは当該項の経由を要しない。）。銀行代理業者・電子決済等取扱業者・電子決済等
+代行業者の事実は本条の状況が拡張する令第十七条の四・第十七条の四の二・第十七条の五の状況で判断する。 -/
+@[provision "37", term "経由して提出" en "submit through (the authority through which documents are to be submitted)"]
+def «第三十七条_経由先» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
+    («提出» : Ref «第三十七条の申請書等の提出») :
     Option (Ref «国家行政組織法».«行政機関») :=
   let p := w.«第三十七条_提出する者» «提出»
-  ([«第三十七条第一項_経由先» w «会社分割等の後» p «提出», «第三十七条第二項_経由先» w p «提出»,
-    «第三十七条第三項_経由先» w p «提出», «第三十七条第四項_経由先» w p «提出»,
-    «第三十七条第五項_経由先» w «会社分割等の後» p «提出»,
-    «第三十七条第六項_経由先» w «令第十七条の四の状況» p «提出»,
-    «第三十七条第七項_経由先» w «令第十七条の四の状況» p «提出»,
-    «第三十七条第八項_経由先» w «令第十七条の四の二の状況» p «提出»,
-    «第三十七条第九項_経由先» w «令第十七条の五の状況» p «提出»,
+  ([if «第三十七条第一項ただし書» w «会社分割等の後» «提出» then none else «第三十七条第一項_経由先» w p «提出»,
+    «第三十七条第二項_経由先» w p «提出»,
+    if «第三十七条第三項ただし書» w p then none else «第三十七条第三項_経由先» w p «提出»,
+    if «第三十七条第四項ただし書» w «提出» then none else «第三十七条第四項_経由先» w p «提出»,
+    if «第三十七条第五項ただし書» w «会社分割等の後» «提出» then none else «第三十七条第五項_経由先» w p «提出»,
+    if «第三十七条第六項ただし書» w «提出» then none
+    else «第三十七条第六項_経由先» w p «提出»,
+    «第三十七条第七項_経由先» w p «提出»,
+    «第三十七条第八項_経由先» w p «提出»,
+    «第三十七条第九項_経由先» w p «提出»,
     «第三十七条第十項_経由先» w p «提出»].filterMap (fun o => o)).head?
 
-/-- 第一項〜第十項: 当該提出が、各項の経由の義務を満たす。 -/
-@[provision "37/1"]
-def «第三十七条_経由の義務を満たす» (w : «第三十七条の提出の事実») («会社分割等の後» : «子会社の範囲に関する事実»)
-    («令第十七条の四の状況» : «第十七条の四の事実») («令第十七条の四の二の状況» : «第十七条の四の二の事実»)
-    («令第十七条の五の状況» : «第十七条の五の事実») («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
-  «第三十七条_経由義務を満たす» w «提出»
-    («第三十七条_経由先» w «会社分割等の後» «令第十七条の四の状況» «令第十七条の四の二の状況» «令第十七条の五の状況» «提出»)
+/-- 第一項〜第十項: 当該提出が、経由すべき官庁があるときは、これを経由して提出したものである（各項の義務を満たす。）。 -/
+@[provision "37"]
+def «第三十七条_経由の義務を満たす» (w : «第三十七条の提出の事実») («会社分割等の後» : «第十六条の二の事実»)
+    («提出» : Ref «第三十七条の申請書等の提出») : Prop :=
+  ∀ k, «第三十七条_経由先» w «会社分割等の後» «提出» =
+    some k → w.«第三十七条_経由した行政機関» «提出» = some k
 
-instance (w : «第三十七条の提出の事実») (u : «子会社の範囲に関する事実») (v4 : «第十七条の四の事実»)
-    (v42 : «第十七条の四の二の事実») (v5 : «第十七条の五の事実») (x : Ref «第三十七条の申請書等の提出») :
-    Decidable («第三十七条_経由の義務を満たす» w u v4 v42 v5 x) := by
+instance (w : «第三十七条の提出の事実») (u : «第十六条の二の事実») (x : Ref «第三十七条の申請書等の提出») :
+    Decidable («第三十七条_経由の義務を満たす» w u x) := by
   unfold «第三十七条_経由の義務を満たす»; infer_instance
 
 end «銀行法施行規則»

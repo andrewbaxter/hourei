@@ -40,14 +40,14 @@ structure «第三十四条の二の三十五の事実» extends «第五十二�
   当該外国銀行代理銀行（その者）のウェブサイトに掲載する方法によりしているか。 -/
   «第三十四条の二の三十五_当該外国銀行代理銀行のウェブサイトに掲載する方法により閲覧に供している» :
     Ref «民法».«人» → Bool
-attribute [provision "34_2_35/2", term "ウェブサイトに掲載する方法により閲覧に供する措置をしている" paraphrase "ウェブサイトに掲載する方法によりしなければならない" en "makes the documents available for inspection by posting them on its website"] «銀行法施行規則».«第三十四条の二の三十五の事実».«第三十四条の二の三十五_当該外国銀行代理銀行のウェブサイトに掲載する方法により閲覧に供している»
+attribute [provision "34_2_35/2", term "当該外国銀行代理銀行のウェブサイトに掲載する方法により" en "by the method of posting on the foreign bank agency bank's website"] «銀行法施行規則».«第三十四条の二の三十五の事実».«第三十四条の二の三十五_当該外国銀行代理銀行のウェブサイトに掲載する方法により閲覧に供している»
 
 /-! ## 第一項 標識の様式 -/
 
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の四十第一項に規定する内閣府令で定める様式は、
 別紙様式第十号の二に定めるものとする。営業所又は事務所に掲示している標識が別紙様式第十号の二（本文データなし）に
 よるものであるかは、法第五十二条の二の十の入力による。 -/
-@[provision "34_2_35/1", term "別紙様式第十号の二の標識" paraphrase "別紙様式第十号の二に定めるもの" en "sign in Appended Form No. 10-2"]
+@[provision "34_2_35/1", term "法第五十二条の二の十において準用する法第五十二条の四十第一項に規定する内閣府令で定める様式は、別紙様式第十号の二に定めるものとする" en "the form specified by Cabinet Office Ordinance under Article 52-40(1) of the Act as applied mutatis mutandis by Article 52-2-10 is that set out in Appended Form No. 10-2"]
 def «第三十四条の二の三十五第一項_別紙様式第十号の二の標識» (w : «第五十二条の二の十_標識及び閲覧の事実»)
     (o : Ref «商法».«営業所») : Prop :=
   «第五十二条の二の十_内閣府令で定める様式の標識» w o
@@ -62,7 +62,7 @@ instance (w : «第五十二条の二の十_標識及び閲覧の事実») (o : 
 供する措置をするときは、当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない。措置をしている
 間の継続的な義務（特定の者に対して負うものではない。）。外国銀行代理銀行であるかは、その外国銀行代理業務について
 判断する。 -/
-@[provision "34_2_35/2", term "ウェブサイトに掲載する方法" en "posting on its website"]
+@[provision "34_2_35/2", term "外国銀行代理銀行は、法第五十二条の二の十において準用する法第五十二条の四十第二項の規定による閲覧に供する措置をするときは、当該外国銀行代理銀行のウェブサイトに掲載する方法によりしなければならない" en "when a foreign bank agency bank takes the measure of making documents available for inspection under Article 52-40(2) of the Act as applied mutatis mutandis by Article 52-2-10, it must do so by posting them on its website"]
 def «第三十四条の二の三十五第二項_ウェブサイトに掲載する義務» (w : «第三十四条の二の三十五の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

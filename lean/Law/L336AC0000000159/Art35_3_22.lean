@@ -48,7 +48,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第一項・第二項の判断に必要な、第三十五条の三の八・第三十五条の三の九の書面の交付義務と、それらの書面に代えて
 した電磁的方法による提供に関する事実。 -/
-@[provision "35_3_22/1", situation]
+@[provision "35_3_22", situation]
 structure «第三十五条の三の二十二の事実» extends «第三十五条の三の九の事実», «第四条の二の電磁的方法による提供の事実» where
   /-- 第一項: その受領契約に係る販売契約等について、第三十五条の三の八の書面の交付に代えてした電磁的方法による提供
   （すべてを挙げる。）。 -/
@@ -67,15 +67,18 @@ structure «第三十五条の三の二十二の事実» extends «第三十五�
   /-- 第二項: 購入者又は役務の提供を受ける者の使用に係る電子計算機に備えられたファイルへの記録がされた日（されて
   いなければ none）。 -/
   «第三十五条の三の二十二_ファイルへの記録がされた日» : Ref «第四条の二の電磁的方法による提供» → Option Date
-attribute [provision "35_3_22/2", term "代えた書面" paraphrase "第三十五条の三の九第一項又は第三項の規定による書面の交付に代えて" en "document whose delivery the provision replaced"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_第三十五条の三の九第一項の書面に代えた提供»
-attribute [provision "35_3_22/2", term "ファイルへの記録がされた日" paraphrase "ファイルへの記録がされた時" en "date on which the record was made in the file"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_ファイルへの記録がされた日»
+attribute [provision "35_3_22/1", term "第三十五条の三の八" "の規定による書面の交付に代えて" en "in lieu of delivery of the document under Article 35-3-8"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_第三十五条の三の八の書面に代えた提供»
+attribute [provision "35_3_22/1", term "第三十五条の三の九第一項" "の規定による書面の交付に代えて" en "in lieu of delivery of the document under Article 35-3-9(1)"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_第三十五条の三の九第一項の書面に代えた提供»
+attribute [provision "35_3_22/1", term "第三項の規定による書面の交付に代えて" en "in lieu of delivery of the document under paragraph (3) (of Article 35-3-9)"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_第三十五条の三の九第三項の書面に代えた提供»
+attribute [provision "35_3_22/2", term "経済産業省令・内閣府令で定める方法" en "method specified by ordinance of METI and the Cabinet Office" status "delegated"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_府令で定める方法である»
+attribute [provision "35_3_22/2", term "購入者又は役務の提供を受ける者の使用に係る電子計算機に備えられたファイルへの記録がされた時" en "time at which the record is made in a file stored on the computer used by the purchaser or service recipient"] «割賦販売法».«第三十五条の三の二十二の事実».«第三十五条の三の二十二_ファイルへの記録がされた日»
 
 namespace «第三十五条の三の二十二»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 政令で定めるところにより（提供する）。 -/
-@[provision "35_3_22/1", term "政令で定めるところ" context "第三十五条の三の二十二" en "manner specified by Cabinet Order (Art. 35-3-22)" status "delegated"]
+@[provision "35_3_22/1", term "政令で定めるところ" en "manner specified by Cabinet Order (Art. 35-3-22)" status "delegated"]
 def «政令で定めるところによる» (w : «第四条の二の電磁的方法による提供の事実»)
     (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
   w.«政令で定めるところにより提供した» p = true
@@ -87,7 +90,8 @@ instance (w : «第四条の二の電磁的方法による提供の事実») (p 
 /-- 第一項前段: 第三十五条の三の八又は第三十五条の三の九第一項若しくは第三項の規定による書面の交付に代えて、
 政令で定めるところにより、当該購入者又は当該役務の提供を受ける者の承諾を得て、当該書面に記載すべき事項を
 電磁的方法により提供した。 -/
-@[provision "35_3_22/1"]
+@[provision "35_3_22/1", term "政令で定めるところにより、当該購入者又は当該役務の提供を受ける者の承諾を得て、当該書面に記載すべき事項を電磁的方法により提供"
+    en "providing, as specified by Cabinet Order and with the consent of the purchaser or service recipient, the matters to be stated in the document by electronic or magnetic means"]
 def «書面の交付に代えて電磁的方法により提供した» (w : «第四条の二の電磁的方法による提供の事実»)
     (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
   «政令で定めるところによる» w p ∧ w.«承諾を得た» p = true ∧ «電磁的方法» w p ∧
@@ -99,24 +103,25 @@ instance (w : «第四条の二の電磁的方法による提供の事実») (p 
 
 /-- 第一項後段: この場合において、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務
 提供事業者又は当該個別信用購入あつせん業者は、当該書面を（提供した日に）交付したものとみなす。書面の交付の義務の
-期限 `d` を提供により満たす（`timely` は遅滞なくの判断の入力）。 -/
-@[provision "35_3_22/1", term "当該書面を交付したものとみなす" context "第三十五条の三の二十二" en "deemed delivery of the document (Art. 35-3-22)"]
-def «書面を交付したものとみなす» (d : Deadline) (timely : Bool) (w : «第四条の二の電磁的方法による提供の事実»)
+期限 `d` を提供により満たす（遅滞なくは提供ごとの事実 `«電磁的方法により遅滞なく提供した»` で判断する。）。 -/
+@[provision "35_3_22/1", term "当該書面を交付したものとみなす" en "is deemed to have delivered the document"]
+def «書面を交付したものとみなす» (d : Deadline) (w : «第四条の二の電磁的方法による提供の事実»)
     (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
-  «書面の交付に代えて電磁的方法により提供した» w p ∧ d.metBy (w.«電磁的方法により提供した日» p) timely = true
+  «書面の交付に代えて電磁的方法により提供した» w p ∧
+    d.metBy (w.«電磁的方法により提供した日» p) (w.«電磁的方法により遅滞なく提供した» p) = true
 
-instance (d : Deadline) (timely : Bool) (w : «第四条の二の電磁的方法による提供の事実»)
-    (p : Ref «第四条の二の電磁的方法による提供») : Decidable («書面を交付したものとみなす» d timely w p) := by
+instance (d : Deadline) (w : «第四条の二の電磁的方法による提供の事実»)
+    (p : Ref «第四条の二の電磁的方法による提供») : Decidable («書面を交付したものとみなす» d w p) := by
   unfold «書面を交付したものとみなす»; infer_instance
 
 /-- 第一項: 書面を交付すべき者が交付を受けるべき者に対してした、書面に代わる提供 `p` により、その義務 `d` を満たす
 （遅滞なく提供したかは提供ごとに判断する。）。 -/
-@[provision "35_3_22/1"]
+@[provision "35_3_22/1", term "個別信用購入あつせん関係販売業者若しくは個別信用購入あつせん関係役務提供事業者又は個別信用購入あつせん業者は、第三十五条の三の八又は第三十五条の三の九第一項若しくは第三項の規定による書面の交付に代えて、政令で定めるところにより、当該購入者又は当該役務の提供を受ける者の承諾を得て、当該書面に記載すべき事項を電磁的方法により提供することができる。この場合において、当該個別信用購入あつせん関係販売業者若しくは当該個別信用購入あつせん関係役務提供事業者又は当該個別信用購入あつせん業者は、当該書面を交付したものとみなす"
+    en "an individual-credit-purchase-intermediation-related seller or service provider, or an individual credit purchase intermediary, may, in lieu of delivering the document under Article 35-3-8 or Article 35-3-9(1) or (3), provide the matters to be stated in it by electronic or magnetic means with the consent of the purchaser or service recipient, as specified by Cabinet Order; in this case it is deemed to have delivered the document"]
 def «提供により交付したものとみなす» (w : «第三十五条の三の二十二の事実») (d : Duty «民法».«人» «国家行政組織法».«行政機関»)
     («交付すべき者» «相手方» : Ref «民法».«人») (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
-  «当事者の間の提供である» w.«to第四条の二の電磁的方法による提供の事実» «交付すべき者» «相手方» p ∧
-  «書面を交付したものとみなす» d.deadline (w.«電磁的方法により遅滞なく提供した» p)
-    w.«to第四条の二の電磁的方法による提供の事実» p
+  w.«電磁的方法による提供をした者» p = «交付すべき者» ∧ w.«電磁的方法による提供を受けた者» p = «相手方» ∧
+  «書面を交付したものとみなす» d.deadline w.«to第四条の二の電磁的方法による提供の事実» p
 
 instance (w : «第三十五条の三の二十二の事実») (d : Duty «民法».«人» «国家行政組織法».«行政機関»)
     (a b : Ref «民法».«人») (p : Ref «第四条の二の電磁的方法による提供») :
@@ -171,18 +176,10 @@ instance (w : «第三十五条の三の二十二の事実») (a b : Ref «民�
 
 /-! ## 第二項 -/
 
-/-- 第二項括弧書: 経済産業省令・内閣府令で定める方法（府令が定める。）。 -/
-@[provision "35_3_22/2", term "経済産業省令・内閣府令で定める方法" context "第三十五条の三の二十二第二項" en "method specified by ordinance (Art. 35-3-22(2))" status "delegated"]
-def «府令で定める方法» (w : «第三十五条の三の二十二の事実») (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
-  w.«第三十五条の三の二十二_府令で定める方法である» p = true
-
-instance (w : «第三十五条の三の二十二の事実») (p : Ref «第四条の二の電磁的方法による提供») :
-    Decidable («府令で定める方法» w p) := by
-  unfold «府令で定める方法»; infer_instance
-
 /-- 第二項: 第三十五条の三の九第一項又は第三項の規定による書面（提供をした者が受けた者に対して当該項の書面の交付の
 義務を負うもの）の交付に代えて行われた提供である。 -/
-@[provision "35_3_22/2"]
+@[provision "35_3_22/2", term "第三十五条の三の九第一項又は第三項の規定による書面の交付に代えて行われた"
+    en "made in lieu of delivery of the document under Article 35-3-9(1) or (3)"]
 def «第三十五条の三の九第一項又は第三項の書面に代えた» (w : «第三十五条の三の二十二の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
   (p ∈ w.«第三十五条の三の二十二_第三十五条の三の九第一項の書面に代えた提供» c ∧
@@ -199,12 +196,13 @@ instance (w : «第三十五条の三の二十二の事実») (c : Ref «個別�
 
 /-- 第二項: 前項前段に規定する方法（府令で定める方法を除く。）により第三十五条の三の九第一項又は第三項の規定に
 よる書面の交付に代えて行われた当該書面に記載すべき事項の提供である。 -/
-@[provision "35_3_22/2"]
+@[provision "35_3_22/2", term "前項前段に規定する方法（経済産業省令・内閣府令で定める方法を除く。）により第三十五条の三の九第一項又は第三項の規定による書面の交付に代えて行われた当該書面に記載すべき事項の提供"
+    en "provision of the matters to be stated in the document under Article 35-3-9(1) or (3), made in lieu of its delivery by the method under the first sentence of the preceding paragraph (excluding methods specified by ordinance)"]
 def «第二項の提供» (w : «第三十五条の三の二十二の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (p : Ref «第四条の二の電磁的方法による提供») : Prop :=
   «第三十五条の三の九第一項又は第三項の書面に代えた» w c p ∧
   «書面の交付に代えて電磁的方法により提供した» w.«to第四条の二の電磁的方法による提供の事実» p ∧
-  ¬ «府令で定める方法» w p
+  w.«第三十五条の三の二十二_府令で定める方法である» p = false
 
 instance (w : «第三十五条の三の二十二の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (p : Ref «第四条の二の電磁的方法による提供») : Decidable («第二項の提供» w c p) := by
@@ -213,7 +211,8 @@ instance (w : «第三十五条の三の二十二の事実») (c : Ref «個別�
 /-- 第二項: その提供は、購入者又は役務の提供を受ける者の使用に係る電子計算機に備えられたファイルへの記録が
 された時に当該購入者又は当該役務の提供を受ける者に到達したものとみなす（到達したものとみなす日。本項の提供で
 ないとき、又は記録がされていないときは none）。 -/
-@[provision "35_3_22/2", term "到達したものとみなす" context "第三十五条の三の二十二第二項" en "deemed arrival upon recording (Art. 35-3-22(2))"]
+@[provision "35_3_22/2", term "前項前段に規定する方法（経済産業省令・内閣府令で定める方法を除く。）により第三十五条の三の九第一項又は第三項の規定による書面の交付に代えて行われた当該書面に記載すべき事項の提供は、購入者又は役務の提供を受ける者の使用に係る電子計算機に備えられたファイルへの記録がされた時に当該購入者又は当該役務の提供を受ける者に到達したものとみなす"
+    en "a provision of the matters to be stated in the document under Article 35-3-9(1) or (3), made in lieu of its delivery by the method under the first sentence of the preceding paragraph (excluding methods specified by ordinance), is deemed to have reached the purchaser or service recipient when it is recorded in a file stored on the computer used by them"]
 def «第二項_到達したものとみなす日» (w : «第三十五条の三の二十二の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     (p : Ref «第四条の二の電磁的方法による提供») : Option Date :=
   if «第二項の提供» w c p then w.«第三十五条の三の二十二_ファイルへの記録がされた日» p else none

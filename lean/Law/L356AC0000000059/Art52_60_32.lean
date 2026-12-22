@@ -44,7 +44,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第五十二条の六十の三十二: 会員の違反の別。 -/
-@[provision "52_60_32/1"]
+@[provision "52_60_32/1", term "この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二条の六十の二十六第三号の規則に違反" en "violation of this Act, an order under this Act, a disposition under these, or the rules under Article 52-60-26(iii)"]
 inductive «第五十二条の六十の三十二の違反» where
   /-- この法律に違反した。 -/
   | «この法律に違反»
@@ -54,12 +54,14 @@ inductive «第五十二条の六十の三十二の違反» where
   | «これらに基づく処分に違反»
   /-- 第五十二条の六十の二十六第三号の規則に違反した。 -/
   | «第五十二条の六十の二十六第三号の規則に違反»
-  /-- その他の違反（定款の定めの対象とすることが求められない。）。 -/
-  | «その他の違反»
   deriving Repr, DecidableEq
+attribute [provision "52_60_32/1", term "この法律" en "this Act"] «銀行法».«第五十二条の六十の三十二の違反».«この法律に違反»
+attribute [provision "52_60_32/1", term "この法律に基づく命令" en "an order under this Act"] «銀行法».«第五十二条の六十の三十二の違反».«この法律に基づく命令に違反»
+attribute [provision "52_60_32/1", term "これらに基づく処分" en "a disposition under these"] «銀行法».«第五十二条の六十の三十二の違反».«これらに基づく処分に違反»
+attribute [provision "52_60_32/1", term "第五十二条の六十の二十六第三号の規則" en "the rules under Article 52-60-26(iii)"] «銀行法».«第五十二条の六十の三十二の違反».«第五十二条の六十の二十六第三号の規則に違反»
 
 /-- 第五十二条の六十の三十二: 違反した会員に対して命ずる措置。 -/
-@[provision "52_60_32/1"]
+@[provision "52_60_32/1", term "停止若しくは制限を命じ、又は除名する" en "order suspension or restriction, or expel (measure)"]
 inductive «第五十二条の六十の三十二の措置» where
   /-- 定款で定める会員の権利の停止を命ずる。 -/
   | «権利の停止»
@@ -68,6 +70,9 @@ inductive «第五十二条の六十の三十二の措置» where
   /-- 除名する。 -/
   | «除名»
   deriving Repr, DecidableEq
+attribute [provision "52_60_32/1", term "停止" en "suspension"] «銀行法».«第五十二条の六十の三十二の措置».«権利の停止»
+attribute [provision "52_60_32/1", term "制限" en "restriction"] «銀行法».«第五十二条の六十の三十二の措置».«権利の制限»
+attribute [provision "52_60_32/1", term "除名" en "expulsion"] «銀行法».«第五十二条の六十の三十二の措置».«除名»
 
 /-- 第五十二条の六十の三十二の判断に必要な、協会の定款に関する事実（協会ごと）。協会とその社員、第五十二条の
 六十の二十五第二号の定款の定めは同条の状況による。 -/
@@ -83,17 +88,18 @@ structure «第五十二条の六十の三十二の事実» extends «取扱事�
   «第五十二条の六十の三十二_定めに掲げる措置» : Ref «民法».«人» → List «第五十二条の六十の三十二の措置»
   /-- その協会が、停止又は制限の対象となる会員の権利を定款で定めているか。 -/
   «第五十二条の六十の三十二_停止又は制限の対象となる会員の権利を定款で定めている» : Ref «民法».«人» → Bool
-attribute [provision "52_60_32/1", term "対象とする違反" paraphrase "第五十二条の六十の二十六第三号の規則に違反した" en "violation covered"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_定めの対象とする違反»
-attribute [provision "52_60_32/1", term "定款に掲げる措置" paraphrase "会員の権利の停止若しくは制限を命じ、又は除名する" en "measure provided for in the articles"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_定めに掲げる措置»
-attribute [provision "52_60_32/1", term "会員の権利を定款で定めている" paraphrase "定款で定める会員の権利" en "has specified in its articles the members' rights subject to suspension or restriction"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_停止又は制限の対象となる会員の権利を定款で定めている»
+attribute [provision "52_60_32/1", term "この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二条の六十の二十六第三号の規則に違反した会員に対し" en "violations covered (members who violated them)"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_定めの対象とする違反»
+attribute [provision "52_60_32/1", term "停止若しくは制限を命じ、又は除名する" en "measures provided for in the articles"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_定めに掲げる措置»
+attribute [provision "52_60_32/1", term "定款で定める会員の権利" en "has specified in its articles the members' rights subject to suspension or restriction"] «銀行法».«第五十二条の六十の三十二の事実».«第五十二条の六十の三十二_停止又は制限の対象となる会員の権利を定款で定めている»
+attribute [provision "52_60_32/1", term "一般社団法人及び一般財団法人に関する法律（平成十八年法律第四十八号）第十一条第一項各号（定款の記載又は記録事項）に掲げる事項" en "has stated or recorded the matters listed in the items of Article 11(1) of the Act on General Incorporated Associations"] «銀行法».«第五十二条の六十の三十二の事実».«一般社団法人法第十一条第一項各号に掲げる事項を記載し又は記録している»
 
 /-! ## 一般社団法人及び一般財団法人に関する法律第十一条第一項 -/
 
 -- PLACEHOLDER 418AC0000000048:11/1 «一般社団法人法第十一条第一項各号に掲げる事項の記載»
 /-- 一般社団法人及び一般財団法人に関する法律第十一条第一項: 一般社団法人の定款には、同項各号に掲げる事項を
 記載し、又は記録しなければならない。その協会の定款がこれらを記載し、又は記録している。 -/
-@[provision "52_60_32/1", term "一般社団法人及び一般財団法人に関する法律第十一条第一項各号に掲げる事項"
-    en "matters listed in Article 11(1) of the Act on General Incorporated Associations" status "external"]
+@[provision "52_60_32/1", term "一般社団法人及び一般財団法人に関する法律（平成十八年法律第四十八号）第十一条第一項各号（定款の記載又は記録事項）に掲げる事項"
+    en "matters listed in the items of Article 11(1) of the Act on General Incorporated Associations (Act No. 48 of 2006) (matters stated or recorded in articles)" status "external"]
 def «一般社団法人法第十一条第一項各号に掲げる事項の記載» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
   w.«一般社団法人法第十一条第一項各号に掲げる事項を記載し又は記録している» «認定電子決済等取扱事業者協会» = true
@@ -104,30 +110,9 @@ instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民�
 
 /-! ## 第一項 -/
 
-/-- 第五十二条の六十の三十二: 違反が、この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二
-条の六十の二十六第三号の規則の違反である。 -/
-@[provision "52_60_32/1"]
-def «第五十二条の六十の三十二_定款の定めの対象となる違反» (v : «第五十二条の六十の三十二の違反») : Prop :=
-  v = .«この法律に違反» ∨ v = .«この法律に基づく命令に違反» ∨ v = .«これらに基づく処分に違反» ∨
-    v = .«第五十二条の六十の二十六第三号の規則に違反»
-
-instance (v : «第五十二条の六十の三十二の違反») :
-    Decidable («第五十二条の六十の三十二_定款の定めの対象となる違反» v) := by
-  unfold «第五十二条の六十の三十二_定款の定めの対象となる違反»; infer_instance
-
-/-- 第五十二条の六十の三十二: その者が、協会の会員であつて、違反 v（この法律等又は規則の違反）をした会員である。 -/
-@[provision "52_60_32/1"]
-def «第五十二条の六十の三十二_違反した会員» (w : «第五十二条の六十の三十二の事実»)
-    («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人») (v : «第五十二条の六十の三十二の違反») : Prop :=
-  «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» «認定電子決済等取扱事業者協会» «会員» ∧
-    «第五十二条の六十の三十二_定款の定めの対象となる違反» v
-
-instance (w : «第五十二条の六十の三十二の事実») (a m : Ref «民法».«人») (v : «第五十二条の六十の三十二の違反») :
-    Decidable («第五十二条の六十の三十二_違反した会員» w a m v) := by
-  unfold «第五十二条の六十の三十二_違反した会員»; infer_instance
-
 /-- 第五十二条の六十の三十二: 協会の定款の定めが、法律・命令・処分・規則の違反のいずれをも対象とする。 -/
-@[provision "52_60_32/1"]
+@[provision "52_60_32/1", term "この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二条の六十の二十六第三号の規則に違反した会員に対し"
+    en "against members who violated this Act, an order under this Act, a disposition under these, or the rules under Article 52-60-26(iii)"]
 def «第五十二条の六十の三十二_定めが全ての違反を対象とする» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
   .«この法律に違反» ∈ w.«第五十二条の六十の三十二_定めの対象とする違反» «認定電子決済等取扱事業者協会» ∧
@@ -142,7 +127,8 @@ instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民�
 
 /-- 第五十二条の六十の三十二: 定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨（いずれかの措置を
 定め、停止又は制限を定めるときは、その対象となる会員の権利を定款で定めている。）。 -/
-@[provision "52_60_32/1"]
+@[provision "52_60_32/1", term "定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨"
+    en "to the effect that it orders suspension or restriction of members' rights specified in the articles, or expels them"]
 def «第五十二条の六十の三十二_停止制限又は除名の定め» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十の三十二_定めに掲げる措置» «認定電子決済等取扱事業者協会» ≠ [] ∧
@@ -155,23 +141,11 @@ instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民�
     Decidable («第五十二条の六十の三十二_停止制限又は除名の定め» w p) := by
   unfold «第五十二条の六十の三十二_停止制限又は除名の定め»; infer_instance
 
-/-- 第五十二条の六十の三十二: 定款において、この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は
-第五十二条の六十の二十六第三号の規則に違反した会員に対し、定款で定める会員の権利の停止若しくは制限を命じ、又は
-除名する旨を定めている（義務の内容。主体の地位を問わない。）。 -/
-@[provision "52_60_32/1", term "違反した会員に対する権利の停止若しくは制限又は除名の定款の定め" paraphrase "定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨を定め" en "articles of incorporation provision on suspension, restriction or expulsion of violating members"]
-def «第五十二条の六十の三十二_違反した会員に対する措置を定めている» (w : «第五十二条の六十の三十二の事実»)
-    («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
-  «第五十二条の六十の三十二_定めが全ての違反を対象とする» w «認定電子決済等取扱事業者協会» ∧
-  «第五十二条の六十の三十二_停止制限又は除名の定め» w «認定電子決済等取扱事業者協会»
-
-instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民法».«人») :
-    Decidable («第五十二条の六十の三十二_違反した会員に対する措置を定めている» w p) := by
-  unfold «第五十二条の六十の三十二_違反した会員に対する措置を定めている»; infer_instance
-
 /-- 第五十二条の六十の三十二: 認定電子決済等取扱事業者協会は、その定款において、違反した会員に対し、定款で定める
 会員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない。期限の定めがないので、協会である間の
 継続的な義務とする。協会が負い、特定の者に対して負うものではない。協会でなければ none。 -/
-@[provision "52_60_32/1", term "認定電子決済等取扱事業者協会の定款の必要的記載事項" paraphrase "除名する旨を定めなければならない" en "mandatory provisions of the articles of a certified association of electronic payment handling service providers"]
+@[provision "52_60_32/1", term "一般社団法人及び一般財団法人に関する法律（平成十八年法律第四十八号）第十一条第一項各号（定款の記載又は記録事項）に掲げる事項及び第五十二条の六十の二十五第二号に規定する定款の定めのほか、認定電子決済等取扱事業者協会は、その定款において、この法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は第五十二条の六十の二十六第三号の規則に違反した会員に対し、定款で定める会員の権利の停止若しくは制限を命じ、又は除名する旨を定めなければならない"
+    en "in addition to the matters listed in Article 11(1) of the Act on General Incorporated Associations and the provision under Article 52-60-25(ii), a certified association shall provide in its articles that members who violated this Act, orders, dispositions or its rules are ordered suspension or restriction of rights specified in the articles, or expelled"]
 def «第五十二条の六十の三十二_定款に定める義務» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «認定電子決済等取扱事業者協会» then
@@ -184,7 +158,8 @@ def «第五十二条の六十の三十二_定款に定める義務» (w : «第
 def «第五十二条の六十の三十二_定款に定める義務を満たす» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の六十の三十二_定款に定める義務» w «認定電子決済等取扱事業者協会»).toList,
-    «第五十二条の六十の三十二_違反した会員に対する措置を定めている» w «認定電子決済等取扱事業者協会»
+    «第五十二条の六十の三十二_定めが全ての違反を対象とする» w «認定電子決済等取扱事業者協会» ∧
+    «第五十二条の六十の三十二_停止制限又は除名の定め» w «認定電子決済等取扱事業者協会»
 
 instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の三十二_定款に定める義務を満たす» w p) := by
@@ -193,12 +168,14 @@ instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民�
 /-- 第五十二条の六十の三十二: 協会の定款が、一般社団法人及び一般財団法人に関する法律第十一条第一項各号に掲げる
 事項、第五十二条の六十の二十五第二号に規定する定款の定め及び本条の定めのいずれをも備えている（定款の必要的記載
 事項を全て記載している。）。 -/
-@[provision "52_60_32/1"]
+@[provision "52_60_32/1", term "一般社団法人及び一般財団法人に関する法律（平成十八年法律第四十八号）第十一条第一項各号（定款の記載又は記録事項）に掲げる事項及び第五十二条の六十の二十五第二号に規定する定款の定めのほか"
+    en "in addition to the matters listed in Article 11(1) of the Act on General Incorporated Associations and the provision under Article 52-60-25(ii) (all mandatory matters of the articles)"]
 def «第五十二条の六十の三十二_定款の必要的記載事項を備える» (w : «第五十二条の六十の三十二の事実»)
     («認定電子決済等取扱事業者協会» : Ref «民法».«人») : Prop :=
   «一般社団法人法第十一条第一項各号に掲げる事項の記載» w «認定電子決済等取扱事業者協会» ∧
   «取扱事業者協会_第二号_定款の定め» w.«to取扱事業者協会の認定の事実» «認定電子決済等取扱事業者協会» ∧
-  «第五十二条の六十の三十二_違反した会員に対する措置を定めている» w «認定電子決済等取扱事業者協会»
+  «第五十二条の六十の三十二_定めが全ての違反を対象とする» w «認定電子決済等取扱事業者協会» ∧
+  «第五十二条の六十の三十二_停止制限又は除名の定め» w «認定電子決済等取扱事業者協会»
 
 instance (w : «第五十二条の六十の三十二の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の三十二_定款の必要的記載事項を備える» w p) := by

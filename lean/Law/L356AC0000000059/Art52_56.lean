@@ -30,6 +30,8 @@ import Law.L356AC0000000059.Art52_84
   停止の命令が期限の日を持つことで表す。）、解任を命ずる役員はその処分又は命令の事実とする。
 * 許可の取消し、停止の命令、解任の命令は内閣総理大臣の権限（定数）であり、処分又は命令をする行政機関は
   第五十九条の `«権限を行う行政機関»` による。
+* 第一項（許可の取消し・停止の命令）と第二項（役員の解任の命令）は、それぞれの規則
+  （`«第五十二条の五十六の処分をすることができる»`、`«第五十二条の五十六第二項_解任を命ずることができる»`）とする。
 -/
 
 open Horei
@@ -41,30 +43,28 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 権限 -/
 
 /-- 第一項: 第五十二条の三十六第一項の許可を取り消す権限。 -/
-@[provision "52_56/1", term "許可を取り消す権限" context "銀行代理業者"
-    paraphrase "第五十二条の三十六第一項の許可を取り消し"
-    en "authority to revoke the permission of a bank agent"]
+@[provision "52_56/1", term "第五十二条の三十六第一項の許可を取り消し"
+    en "revoke the permission under Article 52-36(1)"]
 def «第五十二条の五十六第一項の許可の取消しの権限» : Ref «権限» :=
   named% "銀行法第五十二条の五十六第一項の許可の取消し"
 
 /-- 第一項: 期限を付して銀行代理業の全部又は一部の停止を命ずる権限。 -/
-@[provision "52_56/1", term "銀行代理業の停止を命ずる権限" context "銀行代理業者"
-    paraphrase "期限を付して銀行代理業の全部若しくは一部の停止を命ずる"
-    en "authority to order suspension of bank agency service"]
+@[provision "52_56/1", term "期限を付して銀行代理業の全部若しくは一部の停止を命ずる"
+    en "order suspension of all or part of the bank agency services with a time limit"]
 def «第五十二条の五十六第一項の停止の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の五十六第一項の停止の命令"
 
 /-- 第二項: 銀行代理業者に対し役員の解任を命ずる権限。 -/
-@[provision "52_56/2", term "役員の解任を命ずる権限" context "銀行代理業者"
-    paraphrase "当該銀行代理業者に対し当該役員の解任を命ずることができる"
-    en "authority to order a bank agent to dismiss an officer"]
+@[provision "52_56/2", term "当該銀行代理業者に対し当該役員の解任を命ずることができる"
+    en "may order that bank agent to dismiss that officer"]
 def «第五十二条の五十六第二項の解任の命令の権限» : Ref «権限» :=
   named% "銀行法第五十二条の五十六第二項の解任の命令"
 
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 内閣総理大臣がする処分又は命令の内容。 -/
-@[provision "52_56/1"]
+@[provision "52_56/1", term "第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずる"
+    en "revoking the permission or ordering suspension of the bank agency services (content of the disposition or order)"]
 inductive «第五十二条の五十六の処分» where
   /-- 第一項: 第五十二条の三十六第一項の許可を取り消すこと。 -/
   | «銀行代理業の許可の取消し»
@@ -73,15 +73,19 @@ inductive «第五十二条の五十六の処分» where
   /-- 第二項: 当該銀行代理業者に対し、役員の解任を命ずること（解任を命ずる役員は処分又は命令の事実）。 -/
   | «銀行代理業者の役員の解任の命令»
   deriving Repr, DecidableEq
+attribute [provision "52_56/1", term "許可を取り消し" en "revoking the permission"] «銀行法».«第五十二条の五十六の処分».«銀行代理業の許可の取消し»
+attribute [provision "52_56/1", term "銀行代理業の全部若しくは一部の停止" en "suspension of all or part of the bank agency services"] «銀行法».«第五十二条の五十六の処分».«銀行代理業の停止の命令»
+attribute [provision "52_56/2", term "当該役員の解任" en "dismissal of that officer"] «銀行法».«第五十二条の五十六の処分».«銀行代理業者の役員の解任の命令»
 
 /-- 第一項・第二項: 内閣総理大臣が銀行代理業者に対してし、又はしようとする一の処分又は命令。 -/
-@[provision "52_56/1", entity]
+@[provision "52_56/1", term "第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずることができる"
+    en "a disposition or order the Prime Minister may make (revoking the permission or ordering suspension)", entity]
 structure «第五十二条の五十六の処分又は命令» where
   deriving Repr, DecidableEq
 
 /-- 第五十二条の五十六の判断に必要な、内閣総理大臣が処分をする時の、銀行代理業者とその役員、これに対する処分又は
 命令に関する事実。第一号の基準は第五十二条の三十八の状況、銀行代理業者であるかは第二条の状況による。 -/
-@[provision "52_56/1", situation]
+@[provision "52_56", situation]
 structure «第五十二条の五十六の事実» extends «第五十二条の三十八の事実», «銀行代理業の事実» where
   /-- 第二号: 不正の手段によりその者が第五十二条の三十六第一項の許可を受けたことが判明したか。 -/
   «不正の手段により第五十二条の三十六第一項の許可を受けたことが判明した» : Ref «民法».«人» → Bool
@@ -100,32 +104,30 @@ structure «第五十二条の五十六の事実» extends «第五十二条の�
 attribute [provision "52_56/1/2", term "不正の手段により第五十二条の三十六第一項の許可を受けたことが判明した" en "has been found to have obtained the permission under Article 52-36(1) by wrongful means"] «銀行法».«第五十二条の五十六の事実».«不正の手段により第五十二条の三十六第一項の許可を受けたことが判明した»
 attribute [provision "52_56/1/3", term "第五十二条の三十六第一項の許可に付した条件に違反した" en "has violated a condition attached to the permission"] «銀行法».«第五十二条の五十六の事実».«第五十二条の三十六第一項の許可に付した条件に違反した»
 attribute [provision "52_56/1/4", term "法令又は法令に基づく内閣総理大臣の処分に違反した" en "has violated laws and regulations or a disposition of the Prime Minister based on them"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_法令又は法令に基づく内閣総理大臣の処分に違反した»
-attribute [provision "52_56/1", term "処分又は命令の相手方" paraphrase "当該銀行代理業者に対し" en "addressee of the disposition or order"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_処分又は命令の相手方»
-attribute [provision "52_56/2", term "解任を命ずる役員" paraphrase "当該役員の解任" en "officer concerned"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_解任を命ずる役員»
-
-/-- 第一項・第二項: 処分又は命令をする権限（内容による。）。 -/
-@[provision "52_56/1"]
-def «第五十二条の五十六_処分又は命令の権限» (s : «第五十二条の五十六の処分») : Ref «権限» :=
-  match s with
-  | .«銀行代理業の許可の取消し» => «第五十二条の五十六第一項の許可の取消しの権限»
-  | .«銀行代理業の停止の命令» _ _ => «第五十二条の五十六第一項の停止の命令の権限»
-  | .«銀行代理業者の役員の解任の命令» => «第五十二条の五十六第二項の解任の命令の権限»
+attribute [provision "52_56/1/5", term "公益を害する行為をした" en "has committed an act harmful to the public interest" status "open"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_公益を害する行為をした»
+attribute [provision "52_56/1", term "当該銀行代理業者に対し" en "against that bank agent"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_処分又は命令の相手方»
+attribute [provision "52_56/1", term "第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずる" en "revoking the permission or ordering suspension (content of the disposition or order)"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_処分又は命令の内容»
+attribute [provision "52_56/2", term "当該役員" en "that officer (whose dismissal is ordered)"] «銀行法».«第五十二条の五十六の事実».«第五十二条の五十六_解任を命ずる役員»
 
 /-- 第一項・第二項: 処分又は命令をする行政機関（第五十九条により、その権限を当該銀行代理業者について行う
 行政機関）。 -/
-@[provision "52_56/1"]
+@[provision "52_56/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の五十六の処分又は命令をする行政機関» (w : «第五十二条の五十六の事実»)
     («銀行代理業者» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の五十六の処分又は命令») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実»
-    («第五十二条の五十六_処分又は命令の権限» (w.«第五十二条の五十六_処分又は命令の内容» «処分又は命令»))
+    (match w.«第五十二条の五十六_処分又は命令の内容» «処分又は命令» with
+      | .«銀行代理業の許可の取消し» => «第五十二条の五十六第一項の許可の取消しの権限»
+      | .«銀行代理業の停止の命令» _ _ => «第五十二条の五十六第一項の停止の命令の権限»
+      | .«銀行代理業者の役員の解任の命令» => «第五十二条の五十六第二項の解任の命令の権限»)
     «銀行代理業者»
 
 /-! ## 第一項各号 -/
 
 /-- 第一号: 第五十二条の三十八第一項各号に掲げる基準に適合しなくなつたとき（処分をする時の事実に照らして、
 基準に適合しない。）。 -/
-@[provision "52_56/1/1"]
+@[provision "52_56/1/1", term "第五十二条の三十八第一項各号に掲げる基準に適合しなくなつたとき"
+    en "has ceased to conform to the standards listed in the items of Article 52-38(1)"]
 def «第五十二条の五十六第一号_基準に適合しなくなつた» (w : «第五十二条の五十六の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ¬ «第五十二条の三十八第一項の基準に適合する» w.«to第五十二条の三十八の事実» «銀行代理業者»
@@ -135,7 +137,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の五十六第一号_基準に適合しなくなつた»; infer_instance
 
 /-- 第二号: 不正の手段により第五十二条の三十六第一項の許可を受けたことが判明したとき。 -/
-@[provision "52_56/1/2"]
+@[provision "52_56/1/2", term "不正の手段により第五十二条の三十六第一項の許可を受けたことが判明したとき"
+    en "when it has been found to have obtained the permission under Article 52-36(1) by wrongful means"]
 def «第五十二条の五十六第二号_不正の手段による許可» (w : «第五十二条の五十六の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   w.«不正の手段により第五十二条の三十六第一項の許可を受けたことが判明した» «銀行代理業者» = true
@@ -145,7 +148,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の五十六第二号_不正の手段による許可»; infer_instance
 
 /-- 第三号: 第五十二条の三十六第一項の許可に付した条件に違反したとき（第二項で役員にも当てはめる。）。 -/
-@[provision "52_56/1/3"]
+@[provision "52_56/1/3", term "第五十二条の三十六第一項の許可に付した条件に違反したとき"
+    en "when it has violated a condition attached to the permission under Article 52-36(1)"]
 def «第五十二条の五十六第三号_条件違反» (w : «第五十二条の五十六の事実») («該当する者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の三十六第一項の許可に付した条件に違反した» «該当する者» = true
 
@@ -154,7 +158,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の五十六第三号_条件違反»; infer_instance
 
 /-- 第四号: 法令又は法令に基づく内閣総理大臣の処分に違反したとき（第二項で役員にも当てはめる。）。 -/
-@[provision "52_56/1/4"]
+@[provision "52_56/1/4", term "法令又は法令に基づく内閣総理大臣の処分に違反したとき"
+    en "when it has violated laws and regulations or a disposition of the Prime Minister based on them"]
 def «第五十二条の五十六第四号_法令等違反» (w : «第五十二条の五十六の事実») («該当する者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の五十六_法令又は法令に基づく内閣総理大臣の処分に違反した» «該当する者» = true
 
@@ -163,8 +168,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の五十六第四号_法令等違反»; infer_instance
 
 /-- 第五号: 公益を害する行為をしたとき（判断を要する事項。第二項で役員にも当てはめる。）。 -/
-@[provision "52_56/1/5", term "公益を害する行為" context "銀行代理業者"
-    en "act harmful to the public interest (bank agent)" status "open"]
+@[provision "52_56/1/5", term "公益を害する行為をしたとき"
+    en "when it has committed an act harmful to the public interest" status "open"]
 def «第五十二条の五十六第五号_公益を害する行為» (w : «第五十二条の五十六の事実») («該当する者» : Ref «民法».«人») :
     Prop :=
   w.«第五十二条の五十六_公益を害する行為をした» «該当する者» = true
@@ -174,7 +179,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
   unfold «第五十二条の五十六第五号_公益を害する行為»; infer_instance
 
 /-- 第一項第三号から第五号までのいずれかに該当する（第二項で役員にも当てはめる。）。 -/
-@[provision "52_56/1"]
+@[provision "52_56/2", term "前項第三号から第五号までのいずれかに該当する"
+    en "falls under any of items 3 to 5 of the preceding paragraph"]
 def «第五十二条の五十六第三号から第五号までのいずれかに該当する» (w : «第五十二条の五十六の事実»)
     («該当する者» : Ref «民法».«人») : Prop :=
   «第五十二条の五十六第三号_条件違反» w «該当する者» ∨ «第五十二条の五十六第四号_法令等違反» w «該当する者» ∨
@@ -187,7 +193,8 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行代理業者が次の各号（第一号〜第五号）のいずれかに該当する。 -/
-@[provision "52_56/1"]
+@[provision "52_56/1", term "銀行代理業者が次の各号のいずれかに該当する"
+    en "the bank agent falls under any of the following items"]
 def «第五十二条の五十六第一項の事由» (w : «第五十二条の五十六の事実») («銀行代理業者» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
   («第五十二条の五十六第一号_基準に適合しなくなつた» w «銀行代理業者» ∨
@@ -202,7 +209,7 @@ instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«�
 
 /-- 第二項: その者が銀行代理業者の役員である（この法律は銀行代理業者の役員を定義しないので、第五十二条の
 六十二の役員に当たる地位のいずれかに就いている者とする。）。 -/
-@[provision "52_56/2", term "役員" context "銀行代理業者" paraphrase "銀行代理業者の役員" en "officer (bank agent)"]
+@[provision "52_56/2", term "銀行代理業者の役員" en "an officer of the bank agent"]
 def «第五十二条の五十六_役員である» (w : «第五十二条の五十六の事実») («銀行代理業者» «役員» : Ref «民法».«人») :
     Prop :=
   (w.«就いている地位» «銀行代理業者» «役員»).any (fun k => decide (k ∈ «第五十二条の六十二_役員の地位») ) = true
@@ -212,7 +219,8 @@ instance (w : «第五十二条の五十六の事実») (p r : Ref «民法».«
   unfold «第五十二条の五十六_役員である»; infer_instance
 
 /-- 第二項: 銀行代理業者の役員が、前項第三号から第五号までのいずれかに該当することとなつた。 -/
-@[provision "52_56/2"]
+@[provision "52_56/2", term "銀行代理業者の役員が、前項第三号から第五号までのいずれかに該当することとなつた"
+    en "an officer of the bank agent has come to fall under any of items 3 to 5 of the preceding paragraph"]
 def «第五十二条の五十六第二項の事由» (w : «第五十二条の五十六の事実») («銀行代理業者» «役員» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者» ∧
@@ -225,34 +233,37 @@ instance (w : «第五十二条の五十六の事実») (p r : Ref «民法».«
 
 /-! ## 処分をすることができる場合 -/
 
-/-- 第一項・第二項: 処分又は命令の内容ごとの事由。許可の取消しと停止の命令は第一項の事由、役員の解任の命令は
-解任を命ずる役員についての第二項の事由。 -/
-@[provision "52_56/1"]
-def «第五十二条の五十六の内容ごとの事由» (w : «第五十二条の五十六の事実») («銀行代理業者» : Ref «民法».«人»)
-    («処分又は命令» : Ref «第五十二条の五十六の処分又は命令») : Prop :=
-  match w.«第五十二条の五十六_処分又は命令の内容» «処分又は命令» with
-  | .«銀行代理業の許可の取消し» => «第五十二条の五十六第一項の事由» w «銀行代理業者»
-  | .«銀行代理業の停止の命令» _ _ => «第五十二条の五十六第一項の事由» w «銀行代理業者»
-  | .«銀行代理業者の役員の解任の命令» =>
-    «第五十二条の五十六第二項の事由» w «銀行代理業者» (w.«第五十二条の五十六_解任を命ずる役員» «処分又は命令»)
-
-instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«人») (o : Ref «第五十二条の五十六の処分又は命令») :
-    Decidable («第五十二条の五十六の内容ごとの事由» w p o) := by
-  unfold «第五十二条の五十六の内容ごとの事由»; split <;> infer_instance
-
 /-- 第一項: 内閣総理大臣は、銀行代理業者が次の各号のいずれかに該当するときは、当該銀行代理業者に対し、
 第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずる
-ことができる。第二項: 内閣総理大臣は、銀行代理業者の役員が、前項第三号から第五号までのいずれかに該当する
-こととなつたときは、当該銀行代理業者に対し当該役員の解任を命ずることができる。この処分又は命令について
-（相手方が当該銀行代理業者であり、内容に応じた事由がある。）。 -/
-@[provision "52_56/1", term "銀行代理業者に対する監督上の処分" paraphrase "許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずることができる" en "supervisory dispositions against a bank agent"]
+ことができる。この処分又は命令について（相手方が当該銀行代理業者であり、内容が許可の取消し又は停止の命令で
+あり、第一項の事由がある。）。 -/
+@[provision "52_56/1", term "内閣総理大臣は、銀行代理業者が次の各号のいずれかに該当するときは、当該銀行代理業者に対し、第五十二条の三十六第一項の許可を取り消し、又は期限を付して銀行代理業の全部若しくは一部の停止を命ずることができる"
+    en "the Prime Minister may, when a bank agent falls under any of the following items, revoke the permission under Article 52-36(1) of that bank agent or order suspension of all or part of its bank agency services with a time limit"]
 def «第五十二条の五十六の処分をすることができる» (w : «第五十二条の五十六の事実») («銀行代理業者» : Ref «民法».«人»)
     («処分又は命令» : Ref «第五十二条の五十六の処分又は命令») : Prop :=
   w.«第五十二条の五十六_処分又は命令の相手方» «処分又は命令» = «銀行代理業者» ∧
-  «第五十二条の五十六の内容ごとの事由» w «銀行代理業者» «処分又は命令»
+  match w.«第五十二条の五十六_処分又は命令の内容» «処分又は命令» with
+  | .«銀行代理業の許可の取消し» => «第五十二条の五十六第一項の事由» w «銀行代理業者»
+  | .«銀行代理業の停止の命令» _ _ => «第五十二条の五十六第一項の事由» w «銀行代理業者»
+  | .«銀行代理業者の役員の解任の命令» => False
 
 instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«人») (o : Ref «第五十二条の五十六の処分又は命令») :
     Decidable («第五十二条の五十六の処分をすることができる» w p o) := by
-  unfold «第五十二条の五十六の処分をすることができる»; infer_instance
+  unfold «第五十二条の五十六の処分をすることができる»; split <;> infer_instance
+
+/-- 第二項: 内閣総理大臣は、銀行代理業者の役員が、前項第三号から第五号までのいずれかに該当することとなつた
+ときは、当該銀行代理業者に対し当該役員の解任を命ずることができる。この命令について（相手方が当該銀行代理業者
+であり、内容が役員の解任の命令であり、解任を命ずる役員について第二項の事由がある。）。 -/
+@[provision "52_56/2", term "内閣総理大臣は、銀行代理業者の役員が、前項第三号から第五号までのいずれかに該当することとなつたときは、当該銀行代理業者に対し当該役員の解任を命ずることができる"
+    en "the Prime Minister may, when an officer of a bank agent has come to fall under any of items 3 to 5 of the preceding paragraph, order that bank agent to dismiss that officer"]
+def «第五十二条の五十六第二項_解任を命ずることができる» (w : «第五十二条の五十六の事実»)
+    («銀行代理業者» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の五十六の処分又は命令») : Prop :=
+  w.«第五十二条の五十六_処分又は命令の相手方» «処分又は命令» = «銀行代理業者» ∧
+  w.«第五十二条の五十六_処分又は命令の内容» «処分又は命令» = .«銀行代理業者の役員の解任の命令» ∧
+  «第五十二条の五十六第二項の事由» w «銀行代理業者» (w.«第五十二条の五十六_解任を命ずる役員» «処分又は命令»)
+
+instance (w : «第五十二条の五十六の事実») (p : Ref «民法».«人») (o : Ref «第五十二条の五十六の処分又は命令») :
+    Decidable («第五十二条の五十六第二項_解任を命ずることができる» w p o) := by
+  unfold «第五十二条の五十六第二項_解任を命ずることができる»; infer_instance
 
 end «銀行法»

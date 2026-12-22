@@ -57,7 +57,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項第六号イ〜ハ: 顧客に対し明らかにする事項。 -/
-@[provision "34_63_21/1/6"]
+@[provision "34_63_21/1/6", term "次に掲げる事項" en "the following matters"]
 inductive «第三十四条の六十三の二十一第六号_明らかにする事項» where
   /-- イ: 電子決済等取扱業者の商号及び登録番号。 -/
   | «商号及び登録番号»
@@ -66,23 +66,26 @@ inductive «第三十四条の六十三の二十一第六号_明らかにする�
   /-- ハ: 受領年月日。 -/
   | «受領年月日»
   deriving Repr, DecidableEq
+attribute [provision "34_63_21/1/6/1", term "電子決済等取扱業者の商号及び登録番号" en "the trade name and registration number of the electronic payment handling service provider"] «銀行法施行規則».«第三十四条の六十三の二十一第六号_明らかにする事項».«商号及び登録番号»
+attribute [provision "34_63_21/1/6/2", term "当該顧客から受領した金銭の額" en "the amount of money received from the customer"] «銀行法施行規則».«第三十四条の六十三の二十一第六号_明らかにする事項».«受領した金銭の額»
+attribute [provision "34_63_21/1/6/3", term "受領年月日" en "the date of receipt"] «銀行法施行規則».«第三十四条の六十三の二十一第六号_明らかにする事項».«受領年月日»
 
 /-- 第一項第六号: 電子決済等取扱業者が、その営む電子決済等取扱業に関し、電子決済等取扱業の顧客から金銭を
 受領した一の受領。 -/
-@[provision "34_63_21/1/6", entity]
+@[provision "34_63_21/1/6", term "金銭を受領" en "a receipt of money", entity]
 structure «第三十四条の六十三の二十一第六号の金銭の受領» where
   deriving Repr, DecidableEq
 
 /-- 第一項第七号: 電子決済等取扱業者が電子決済等取扱業の顧客との間で行う、法第二条第十七項各号に掲げる行為に
 係る一の取引。 -/
-@[provision "34_63_21/1/7", entity]
+@[provision "34_63_21/1/7", term "法第二条第十七項各号に掲げる行為に係る取引" en "a transaction pertaining to acts listed in the items of Article 2(17) of the Act", entity]
 structure «第三十四条の六十三の二十一第七号の顧客との取引» where
   deriving Repr, DecidableEq
 
 /-- 第三十四条の六十三の二十一: 電子決済等取扱業者が講じている措置と、顧客からの金銭の受領及び顧客との取引に
 関する事実。措置義務は法第五十二条の六十の十一の `«取扱業者の運営確保措置の事実»`、協会の社員は法第五十二条の
 六十の二十五の `«取扱事業者協会の認定の事実»` による。 -/
-@[provision "34_63_21/1", situation]
+@[provision "34_63_21", situation]
 structure «第三十四条の六十三の二十一の事実» extends «取扱業者の運営確保措置の事実», «取扱事業者協会の認定の事実» where
   /-- 第一号: その者が、取引の内容その他の事情に応じ、顧客の保護を図り、及び電子決済等取扱業の適正かつ確実な
   遂行を確保するために必要な体制を整備する措置を講じているか。 -/
@@ -150,34 +153,33 @@ structure «第三十四条の六十三の二十一の事実» extends «取扱�
   /-- 第二項括弧書: その者が、協会の規則に準ずる内容の社内規則に違反する行為であつて、同様のおそれがあるものを
   することを防止するために必要な措置を講じているか。協会に加入しない法人である場合に限つて問う。 -/
   «第三十四条の六十三の二十一第二項_社内規則に違反する行為を防止する措置を講じている» : Ref «民法».«人» → Bool
+attribute [provision "34_63_21/1/1", term "電子決済等取扱業者が、その営む電子決済等取扱業について、取引の内容その他の事情に応じ、顧客の保護を図り、及び電子決済等取扱業の適正かつ確実な遂行を確保するために必要な体制を整備する措置" en "has taken measures to establish the systems necessary to protect customers and ensure proper and secure conduct of the business"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第一号_必要な体制を整備する措置を講じている»
+attribute [provision "34_63_21/1/2", term "電子決済等取扱業者が、その営む電子決済等取扱業に係る取引について、捜査機関等から当該電子決済等取扱業に係る取引が詐欺等の犯罪行為に利用された旨の情報の提供があることその他の事情を勘案して犯罪行為が行われた疑いがあると認めるときは、当該電子決済等取扱業に係る取引の停止等を行う措置" en "has taken measures to suspend transactions when it finds that a crime is suspected"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第二号_取引の停止等を行う措置を講じている»
 attribute [provision "34_63_21/1/3", term "電気通信回線に接続している電子計算機を利用して、顧客と電子決済等取扱業に係る取引を行う" en "conducts transactions with customers using an electronic computer connected to a telecommunications line"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第三号_電子計算機を利用して顧客と取引を行う»
+attribute [provision "34_63_21/1/3", term "当該顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置" en "has taken appropriate measures to prevent customers from mistaking the provider for another person"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第三号_他の者との誤認を防止するための措置を講じている»
 attribute [provision "34_63_21/1/4", term "顧客から電気通信回線に接続している電子計算機を利用して電子決済等取扱業に係る取引に係る指図を受ける" en "receives instructions on transactions from customers via an electronic computer connected to a telecommunications line"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第四号_電子計算機を利用して顧客から指図を受ける»
-attribute [provision "34_63_21/1/5", term "貸借対照表及び損益計算書又はこれらに代わる書面を公表する措置を講じている" paraphrase "貸借対照表及び損益計算書又はこれらに代わる書面を公表する措置" en "has taken measures to publish the balance sheet and profit and loss statement, or substitute documents, attached to the report"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第五号_報告書に添付した貸借対照表等を公表する措置を講じている»
-attribute [provision "34_63_21/1/6", term "顧客から金銭を受領した" paraphrase "電子決済等取扱業の顧客から金銭を受領したとき" en "money received from the customer"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_顧客から受領した金銭»
-attribute [provision "34_63_21/1/6/3", term "受領年月日" en "date of receipt of the money"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_金銭を受領した日»
-attribute [provision "34_63_21/1/6", term "明らかにした事項" paraphrase "次に掲げる事項を明らかにする" en "matters disclosed to the customer"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_明らかにした事項»
-attribute [provision "34_63_21/1/6", term "事項を明らかにした日" paraphrase "次に掲げる事項を明らかにする" en "date on which the matters were disclosed"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_事項を明らかにした日»
-attribute [provision "34_63_21/1/6", term "遅滞なく明らかにした" paraphrase "遅滞なく、当該顧客に対し" en "has disclosed them without delay"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_遅滞なく明らかにした»
-attribute [provision "34_63_21/1/7", term "顧客との間で取引を行う" paraphrase "顧客との間で法第二条第十七項各号に掲げる行為に係る取引を継続的に又は反復して行う" en "transactions conducted with the customer"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_顧客との間で行う取引»
+attribute [provision "34_63_21/1/4", term "当該指図の内容を、当該顧客が当該指図に係る電子計算機の操作を行う際に容易に確認し及び訂正することができるようにするための適切な措置" en "has taken appropriate measures enabling customers to easily confirm and correct the content of instructions"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第四号_指図の内容を確認し訂正できるようにする措置を講じている»
+attribute [provision "34_63_21/1/5", term "電子決済等取扱業者が、法第五十二条の六十の十九第一項の報告書に添付して金融庁長官等に提出した貸借対照表及び損益計算書又はこれらに代わる書面を公表する措置" en "has taken measures to publish the balance sheet and profit and loss statement, or substitute documents, attached to the report"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第五号_報告書に添付した貸借対照表等を公表する措置を講じている»
+attribute [provision "34_63_21/1/6", term "その営む電子決済等取扱業に関し、電子決済等取扱業の顧客から金銭を受領した" en "money received from a customer of the electronic payment handling business it operates"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_顧客から受領した金銭»
+attribute [provision "34_63_21/1/6", term "顧客から金銭を受領した" en "date on which money was received from the customer"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_金銭を受領した日»
+attribute [provision "34_63_21/1/6", term "次に掲げる事項を明らかにする" en "matters disclosed to the customer"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_明らかにした事項»
+attribute [provision "34_63_21/1/6", term "明らかにする" en "disclose (date of disclosure)"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_事項を明らかにした日»
+attribute [provision "34_63_21/1/6", term "遅滞なく" en "has disclosed them without delay"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_遅滞なく明らかにした»
+attribute [provision "34_63_21/1/6", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により" en "has disclosed them by displaying on the customer's device via the internet or another appropriate method"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第六号_適切な方法により明らかにした»
+attribute [provision "34_63_21/1/7", term "電子決済等取扱業の顧客との間で法第二条第十七項各号に掲げる行為に係る取引" en "transactions with a customer of the electronic payment handling business pertaining to acts listed in Article 2(17) of the Act"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_顧客との間で行う取引»
+attribute [provision "34_63_21/1/7", term "法第二条第十七項各号に掲げる行為" en "the act listed in the items of Article 2(17) of the Act to which the transaction pertains"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_取引に係る行為»
 attribute [provision "34_63_21/1/7", term "継続的に又は反復して行う" en "is conducted continuously or repeatedly"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_継続的に又は反復して行う»
-attribute [provision "34_63_21/1/7", term "取引を開始した日" paraphrase "継続的に又は反復して行う" en "date on which the transactions began"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_取引を開始した日»
-attribute [provision "34_63_21/1/7", term "取引の記録を明らかにした日" paraphrase "取引の記録を明らかにする" en "date on which the transaction record was disclosed"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_取引の記録を明らかにした日»
-
-/-- 措置を講ずる者が電子決済等取扱業者（法第二条第十八項）である。 -/
-@[provision "34_63_21/1"]
-def «第三十四条の六十三の二十一_電子決済等取扱業者である» (w : «第三十四条の六十三の二十一の事実»)
-    («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者»
-
-instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の二十一_電子決済等取扱業者である» w p) := by
-  unfold «第三十四条の六十三の二十一_電子決済等取扱業者である»; infer_instance
+attribute [provision "34_63_21/1/7", term "行う" en "conduct (date the transactions began to be conducted)"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_取引を開始した日»
+attribute [provision "34_63_21/1/7", term "取引の記録を明らかにする" en "dates on which the transaction record was disclosed"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_取引の記録を明らかにした日»
+attribute [provision "34_63_21/1/7", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により" en "has disclosed the record by displaying on the customer's device via the internet or another appropriate method"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第七号_適切な方法により明らかにした»
+attribute [provision "34_63_21/2", term "認定電子決済等取扱事業者協会の定款その他の規則（顧客の保護又は電子決済等取扱業の適正かつ確実な遂行に関するものに限り" en "has taken measures necessary to prevent violations of the articles of incorporation or other rules of the certified association"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第二項_協会の規則に違反する行為を防止する措置を講じている»
+attribute [provision "34_63_21/2", term "これに準ずる内容の社内規則" en "has taken measures necessary to prevent violations of internal rules equivalent to them"] «銀行法施行規則».«第三十四条の六十三の二十一の事実».«第三十四条の六十三の二十一第二項_社内規則に違反する行為を防止する措置を講じている»
 
 /-! ## 第一項各号 -/
 
 /-- 第一項第一号: 取引の内容その他の事情に応じ、顧客の保護を図り、及び電子決済等取扱業の適正かつ確実な
 遂行を確保するために必要な体制を整備する措置（判断を要する）。 -/
-@[provision "34_63_21/1/1", term "顧客の保護を図り、及び電子決済等取扱業の適正かつ確実な遂行を確保するために必要な体制を整備する措置" en "measures to establish systems necessary for customer protection" status "open"]
+@[provision "34_63_21/1/1", term "電子決済等取扱業者が、その営む電子決済等取扱業について、取引の内容その他の事情に応じ、顧客の保護を図り、及び電子決済等取扱業の適正かつ確実な遂行を確保するために必要な体制を整備する措置" en "measures to establish the systems necessary to protect customers and ensure proper and secure conduct of the business" status "open"]
 def «第三十四条の六十三の二十一第一号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第一号_必要な体制を整備する措置を講じている» «電子決済等取扱業者» = true
@@ -188,7 +190,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第二号: 犯罪行為が行われた疑いがあると認めるときは、当該電子決済等取扱業に係る取引の停止等を
 行う措置（判断を要する）。 -/
-@[provision "34_63_21/1/2", term "犯罪行為が行われた疑いがあると認めるときの取引の停止等を行う措置" paraphrase "犯罪行為が行われた疑いがあると認めるときは、当該電子決済等取扱業に係る取引の停止等を行う措置" en "measures to suspend transactions suspected of criminal use" status "open"]
+@[provision "34_63_21/1/2", term "電子決済等取扱業者が、その営む電子決済等取扱業に係る取引について、捜査機関等から当該電子決済等取扱業に係る取引が詐欺等の犯罪行為に利用された旨の情報の提供があることその他の事情を勘案して犯罪行為が行われた疑いがあると認めるときは、当該電子決済等取扱業に係る取引の停止等を行う措置" en "measures to suspend transactions when the provider finds that a crime is suspected" status "open"]
 def «第三十四条の六十三の二十一第二号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第二号_取引の停止等を行う措置を講じている» «電子決済等取扱業者» = true
@@ -199,7 +201,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第三号: 顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置
 （判断を要する）。 -/
-@[provision "34_63_21/1/3", term "当該顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置" en "measures to prevent customers mistaking the provider for another person" status "open"]
+@[provision "34_63_21/1/3", term "当該顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置" en "appropriate measures to prevent customers mistaking the provider for another person" status "open"]
 def «第三十四条の六十三の二十一第三号の適切な措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第三号_他の者との誤認を防止するための措置を講じている» «電子決済等取扱業者» = true
@@ -210,7 +212,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第三号: 電気通信回線に接続している電子計算機を利用して、顧客と電子決済等取扱業に係る取引を行う
 場合には、当該顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置。 -/
-@[provision "34_63_21/1/3"]
+@[provision "34_63_21/1/3", term "電子決済等取扱業者が、電気通信回線に接続している電子計算機を利用して、顧客と電子決済等取扱業に係る取引を行う場合には、当該顧客が当該電子決済等取扱業者と他の者を誤認することを防止するための適切な措置" en "when conducting transactions via an online computer, appropriate measures to prevent customers mistaking the provider for another person"]
 def «第三十四条の六十三の二十一第三号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第三号_電子計算機を利用して顧客と取引を行う» «電子決済等取扱業者» = true →
@@ -222,7 +224,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第四号: 指図の内容を、顧客が電子計算機の操作を行う際に容易に確認し及び訂正することができるように
 するための適切な措置（判断を要する）。 -/
-@[provision "34_63_21/1/4", term "指図の内容を容易に確認し及び訂正することができるようにするための適切な措置" paraphrase "容易に確認し及び訂正することができるようにするための適切な措置" en "measures enabling customers to easily confirm and correct instructions" status "open"]
+@[provision "34_63_21/1/4", term "当該指図の内容を、当該顧客が当該指図に係る電子計算機の操作を行う際に容易に確認し及び訂正することができるようにするための適切な措置" en "measures enabling customers to easily confirm and correct instructions" status "open"]
 def «第三十四条の六十三の二十一第四号の適切な措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第四号_指図の内容を確認し訂正できるようにする措置を講じている»
@@ -234,7 +236,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第四号: 顧客から電気通信回線に接続している電子計算機を利用して取引に係る指図を受ける場合には、
 当該指図の内容を容易に確認し及び訂正することができるようにするための適切な措置。 -/
-@[provision "34_63_21/1/4"]
+@[provision "34_63_21/1/4", term "電子決済等取扱業者が、顧客から電気通信回線に接続している電子計算機を利用して電子決済等取扱業に係る取引に係る指図を受ける場合には、当該指図の内容を、当該顧客が当該指図に係る電子計算機の操作を行う際に容易に確認し及び訂正することができるようにするための適切な措置" en "when receiving instructions via an online computer, appropriate measures enabling customers to easily confirm and correct them"]
 def «第三十四条の六十三の二十一第四号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第四号_電子計算機を利用して顧客から指図を受ける» «電子決済等取扱業者» = true →
@@ -246,7 +248,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第五号: 法第五十二条の六十の十九第一項の報告書に添付して金融庁長官等に提出した貸借対照表及び
 損益計算書又はこれらに代わる書面を公表する措置。 -/
-@[provision "34_63_21/1/5"]
+@[provision "34_63_21/1/5", term "電子決済等取扱業者が、法第五十二条の六十の十九第一項の報告書に添付して金融庁長官等に提出した貸借対照表及び損益計算書又はこれらに代わる書面を公表する措置" en "measures to publish the balance sheet and profit and loss statement, or substitute documents, submitted with the report"]
 def «第三十四条の六十三の二十一第五号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第五号_報告書に添付した貸借対照表等を公表する措置を講じている»
@@ -260,7 +262,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 
 /-- 第一項第六号: インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な
 方法（判断を要する）。 -/
-@[provision "34_63_21/1/6", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法" context "第六号" en "display on the customer's device via the internet or another appropriate method" status "open"]
+@[provision "34_63_21/1/6", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により" en "display on the customer's device via the internet or another appropriate method" status "open"]
 def «第三十四条の六十三の二十一第六号の適切な方法» (w : «第三十四条の六十三の二十一の事実»)
     («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») : Prop :=
   w.«第三十四条の六十三の二十一第六号_適切な方法により明らかにした» «受領» = true
@@ -269,43 +271,13 @@ instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «�
     Decidable («第三十四条の六十三の二十一第六号の適切な方法» w r) := by
   unfold «第三十四条の六十三の二十一第六号の適切な方法»; infer_instance
 
-/-- 第一項第六号イ: 電子決済等取扱業者の商号及び登録番号を明らかにした。 -/
-@[provision "34_63_21/1/6/1"]
-def «第三十四条の六十三の二十一第六号イの事項を明らかにした» (w : «第三十四条の六十三の二十一の事実»)
-    («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») : Prop :=
-  .«商号及び登録番号» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領»
-
-instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «第三十四条の六十三の二十一第六号の金銭の受領») :
-    Decidable («第三十四条の六十三の二十一第六号イの事項を明らかにした» w r) := by
-  unfold «第三十四条の六十三の二十一第六号イの事項を明らかにした»; infer_instance
-
-/-- 第一項第六号ロ: 当該顧客から受領した金銭の額を明らかにした。 -/
-@[provision "34_63_21/1/6/2"]
-def «第三十四条の六十三の二十一第六号ロの事項を明らかにした» (w : «第三十四条の六十三の二十一の事実»)
-    («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») : Prop :=
-  .«受領した金銭の額» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領»
-
-instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «第三十四条の六十三の二十一第六号の金銭の受領») :
-    Decidable («第三十四条の六十三の二十一第六号ロの事項を明らかにした» w r) := by
-  unfold «第三十四条の六十三の二十一第六号ロの事項を明らかにした»; infer_instance
-
-/-- 第一項第六号ハ: 受領年月日を明らかにした。 -/
-@[provision "34_63_21/1/6/3"]
-def «第三十四条の六十三の二十一第六号ハの事項を明らかにした» (w : «第三十四条の六十三の二十一の事実»)
-    («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») : Prop :=
-  .«受領年月日» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領»
-
-instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «第三十四条の六十三の二十一第六号の金銭の受領») :
-    Decidable («第三十四条の六十三の二十一第六号ハの事項を明らかにした» w r) := by
-  unfold «第三十四条の六十三の二十一第六号ハの事項を明らかにした»; infer_instance
-
 /-- 第一項第六号: 次に掲げる事項（イ〜ハ）をすべて明らかにした。 -/
-@[provision "34_63_21/1/6"]
+@[provision "34_63_21/1/6", term "次に掲げる事項を明らかにする" en "has disclosed all the following matters"]
 def «第三十四条の六十三の二十一第六号の事項をすべて明らかにした» (w : «第三十四条の六十三の二十一の事実»)
     («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») : Prop :=
-  «第三十四条の六十三の二十一第六号イの事項を明らかにした» w «受領» ∧
-  «第三十四条の六十三の二十一第六号ロの事項を明らかにした» w «受領» ∧
-  «第三十四条の六十三の二十一第六号ハの事項を明らかにした» w «受領»
+  .«商号及び登録番号» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領» ∧
+  .«受領した金銭の額» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領» ∧
+  .«受領年月日» ∈ w.«第三十四条の六十三の二十一第六号_明らかにした事項» «受領»
 
 instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «第三十四条の六十三の二十一第六号の金銭の受領») :
     Decidable («第三十四条の六十三の二十一第六号の事項をすべて明らかにした» w r) := by
@@ -314,11 +286,11 @@ instance (w : «第三十四条の六十三の二十一の事実») (r : Ref «�
 /-- 第一項第六号: 電子決済等取扱業者が、その営む電子決済等取扱業に関し、電子決済等取扱業の顧客から金銭を
 受領したときは、遅滞なく、当該顧客に対し、適切な方法により、イ〜ハの事項を明らかにする。金銭の受領ごとに、
 電子決済等取扱業者が当該顧客に対して負う。 -/
-@[provision "34_63_21/1/6", term "金銭の受領時に顧客に明らかにする措置" paraphrase "顧客から金銭を受領したときは、遅滞なく" en "disclosure to the customer upon receipt of money"]
+@[provision "34_63_21/1/6", term "電子決済等取扱業者が、その営む電子決済等取扱業に関し、電子決済等取扱業の顧客から金銭を受領したときは、遅滞なく、当該顧客に対し、インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により、次に掲げる事項を明らかにする" en "when the provider receives money from a customer, it must disclose the following matters to the customer without delay by an appropriate method"]
 def «第三十四条の六十三の二十一第六号の明示義務» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» «顧客» : Ref «民法».«人») («受領» : Ref «第三十四条の六十三の二十一第六号の金銭の受領») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三十四条の六十三の二十一_電子決済等取扱業者である» w «電子決済等取扱業者» ∧
+  if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» ∧
       «受領» ∈ w.«第三十四条の六十三の二十一第六号_顧客から受領した金銭» «電子決済等取扱業者» «顧客» then
     some { obligor := .person «電子決済等取扱業者», owedTo := .person «顧客», deadline := .withoutDelay }
   else none
@@ -343,7 +315,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p c : Ref �
 
 /-- 第一項第六号: 顧客から金銭を受領したときは遅滞なく事項を明らかにする措置（この状況の人のうちの顧客からの
 すべての受領について明らかにしている。）。 -/
-@[provision "34_63_21/1/6"]
+@[provision "34_63_21/1/6", term "電子決済等取扱業者が、その営む電子決済等取扱業に関し、電子決済等取扱業の顧客から金銭を受領したときは、遅滞なく、当該顧客に対し、インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により、次に掲げる事項を明らかにする措置" en "measures to disclose the following matters to the customer without delay upon receiving money"]
 def «第三十四条の六十三の二十一第六号の措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ c ∈ w.«この状況の人»,
@@ -357,7 +329,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
 /-! ### 第七号 取引の記録を三月を超えない期間ごとに明らかにする措置 -/
 
 /-- 第一項第七号: 法第二条第十七項各号に掲げる行為に係る取引を継続的に又は反復して行う。 -/
-@[provision "34_63_21/1/7"]
+@[provision "34_63_21/1/7", term "電子決済等取扱業の顧客との間で法第二条第十七項各号に掲げる行為に係る取引を継続的に又は反復して行う" en "conducts transactions pertaining to acts listed in Article 2(17) of the Act with a customer continuously or repeatedly"]
 def «第三十四条の六十三の二十一第七号の取引» (w : «第三十四条の六十三の二十一の事実»)
     («取引» : Ref «第三十四条の六十三の二十一第七号の顧客との取引») : Prop :=
   («第十七項第一号の行為» w.«to電子決済等取扱業の事実» (w.«第三十四条の六十三の二十一第七号_取引に係る行為» «取引») ∨
@@ -370,12 +342,12 @@ instance (w : «第三十四条の六十三の二十一の事実») (c : Ref «�
   unfold «第三十四条の六十三の二十一第七号の取引»; infer_instance
 
 /-- 第一項第七号: 三月を超えない期間。 -/
-@[provision "34_63_21/1/7"]
+@[provision "34_63_21/1/7", term "三月を超えない期間" en "a period not exceeding three months"]
 def «第三十四条の六十三の二十一第七号の期間» : Period := .months 3
 
 /-- 第一項第七号: 前に明らかにした日（又は取引を開始した日）`prev` から、時の順に並べた明らかにした日 `ds` を
 たどり、どの期間も三月を超えず、判断の日 `asOf` において最後に明らかにした日から三月を超えていない。 -/
-@[provision "34_63_21/1/7"]
+@[provision "34_63_21/1/7", term "三月を超えない期間ごとに" en "has disclosed at intervals not exceeding three months"]
 def «第三十四条の六十三の二十一第七号_三月を超えない期間ごとに明らかにした»
     (prev : Date) (ds : List Date) (asOf : Date) : Bool :=
   match ds with
@@ -388,7 +360,7 @@ def «第三十四条の六十三の二十一第七号_三月を超えない期�
 
 /-- 第一項第七号: インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な
 方法（判断を要する）。 -/
-@[provision "34_63_21/1/7", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法" context "第七号" en "appropriate method of disclosing the transaction record" status "open"]
+@[provision "34_63_21/1/7", term "インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により" en "appropriate method of disclosing the transaction record" status "open"]
 def «第三十四条の六十三の二十一第七号の適切な方法» (w : «第三十四条の六十三の二十一の事実»)
     («取引» : Ref «第三十四条の六十三の二十一第七号の顧客との取引») : Prop :=
   w.«第三十四条の六十三の二十一第七号_適切な方法により明らかにした» «取引» = true
@@ -400,7 +372,7 @@ instance (w : «第三十四条の六十三の二十一の事実») (c : Ref «�
 /-- 第一項第七号: 電子決済等取扱業の顧客との間で法第二条第十七項各号に掲げる行為に係る取引を継続的に又は
 反復して行うときは、三月を超えない期間ごとに、当該顧客に対し、適切な方法により、取引の記録を明らかにする
 （判断の日において）。 -/
-@[provision "34_63_21/1/7"]
+@[provision "34_63_21/1/7", term "電子決済等取扱業の顧客との間で法第二条第十七項各号に掲げる行為に係る取引を継続的に又は反復して行うときは、三月を超えない期間ごとに、当該顧客に対し、インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により、取引の記録を明らかにする" en "when transactions are conducted continuously or repeatedly, has disclosed the transaction record to the customer at intervals not exceeding three months by an appropriate method"]
 def «第三十四条の六十三の二十一第七号の取引について措置を講じている» («判断の日» : Date)
     (w : «第三十四条の六十三の二十一の事実») («取引» : Ref «第三十四条の六十三の二十一第七号の顧客との取引») : Prop :=
   «第三十四条の六十三の二十一第七号の取引» w «取引» →
@@ -415,7 +387,7 @@ instance («判断の日» : Date) (w : «第三十四条の六十三の二十�
   unfold «第三十四条の六十三の二十一第七号の取引について措置を講じている»; infer_instance
 
 /-- 第一項第七号: この状況の人のうちの顧客との取引のすべてについて、取引の記録を明らかにする措置を講じている。 -/
-@[provision "34_63_21/1/7"]
+@[provision "34_63_21/1/7", term "電子決済等取扱業者が、電子決済等取扱業の顧客との間で法第二条第十七項各号に掲げる行為に係る取引を継続的に又は反復して行うときは、三月を超えない期間ごとに、当該顧客に対し、インターネットを利用して当該顧客が使用する電子機器の映像面に表示させる方法その他の適切な方法により、取引の記録を明らかにする措置" en "measures to disclose the transaction record to customers at intervals not exceeding three months"]
 def «第三十四条の六十三の二十一第七号の措置» («判断の日» : Date) (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ c ∈ w.«この状況の人»,
@@ -428,38 +400,29 @@ instance («判断の日» : Date) (w : «第三十四条の六十三の二十�
 
 /-! ## 第一項柱書 -/
 
-/-- 第一項: 第一号から第七号までの措置をすべて講じている（判断の日において）。 -/
-@[provision "34_63_21/1"]
-def «第三十四条の六十三の二十一第一項各号の措置を講じている» («判断の日» : Date)
-    (w : «第三十四条の六十三の二十一の事実») («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  «第三十四条の六十三の二十一第一号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第二号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第三号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第四号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第五号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第六号の措置» w «電子決済等取扱業者» ∧
-  «第三十四条の六十三の二十一第七号の措置» «判断の日» w «電子決済等取扱業者»
-
-instance («判断の日» : Date) (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の二十一第一項各号の措置を講じている» «判断の日» w p) := by
-  unfold «第三十四条の六十三の二十一第一項各号の措置を講じている»; infer_instance
-
 /-- 第一項: 電子決済等取扱業者は、その営む電子決済等取扱業に関し、電子決済等取扱業の健全かつ適切な運営を
 確保するため、次に掲げる措置を講じなければならない。期限の定めのない継続的な義務で、特定の者に対して負う
 ものではない。 -/
-@[provision "34_63_21/1", term "電子決済等取扱業の健全かつ適切な運営を確保するための措置" paraphrase "電子決済等取扱業の健全かつ適切な運営を確保するため、次に掲げる措置" en "measures to ensure sound and appropriate operation of electronic payment handling services"]
+@[provision "34_63_21/1", term "電子決済等取扱業者は、その営む電子決済等取扱業に関し、電子決済等取扱業の健全かつ適切な運営を確保するため、次に掲げる措置を講じなければならない" en "an electronic payment handling service provider must take the following measures to ensure sound and appropriate operation of the business"]
 def «第三十四条の六十三の二十一第一項の措置義務» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三十四条の六十三の二十一_電子決済等取扱業者である» w «電子決済等取扱業者» then
+  if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» then
     some { obligor := .person «電子決済等取扱業者», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第一項: 措置義務が果たされている（義務が生じない場合を含む。）。 -/
+/-- 第一項: 措置義務が果たされている（第一号から第七号までの措置をすべて講じている（判断の日において）。義務が
+生じない場合を含む。）。 -/
 @[provision "34_63_21/1"]
 def «第三十四条の六十三の二十一第一項の措置義務を満たす» («判断の日» : Date) (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の二十一第一項の措置義務» w «電子決済等取扱業者»).toList,
-    «第三十四条の六十三の二十一第一項各号の措置を講じている» «判断の日» w «電子決済等取扱業者»
+    «第三十四条の六十三の二十一第一号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第二号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第三号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第四号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第五号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第六号の措置» w «電子決済等取扱業者» ∧
+    «第三十四条の六十三の二十一第七号の措置» «判断の日» w «電子決済等取扱業者»
 
 instance («判断の日» : Date) (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十一第一項の措置義務を満たす» «判断の日» w p) := by
@@ -467,33 +430,22 @@ instance («判断の日» : Date) (w : «第三十四条の六十三の二十�
 
 /-! ## 第二項 協会の規則等に違反する行為を防止するための措置 -/
 
-/-- 第二項: その協会が、当該電子決済等取扱業者が加入している認定電子決済等取扱事業者協会（法第二条第二十項）
-である（その者を社員とする。）。 -/
-@[provision "34_63_21/2"]
-def «第三十四条の六十三の二十一第二項_加入している協会» (w : «第三十四条の六十三の二十一の事実»)
-    («電子決済等取扱業者» «協会» : Ref «民法».«人») : Prop :=
-  «認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» «協会» ∧
-  «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» «協会» «電子決済等取扱業者»
-
-instance (w : «第三十四条の六十三の二十一の事実») (p a : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の二十一第二項_加入している協会» w p a) := by
-  unfold «第三十四条の六十三の二十一第二項_加入している協会»; infer_instance
-
-/-- 第二項: 当該電子決済等取扱業者が認定電子決済等取扱事業者協会に加入している（この状況の人のうちに、その者が
-加入している認定電子決済等取扱事業者協会がある。）。 -/
-@[provision "34_63_21/2"]
+/-- 第二項: 当該電子決済等取扱業者が認定電子決済等取扱事業者協会（法第二条第二十項）に加入している（この状況の人の
+うちに、その者を社員とする認定電子決済等取扱事業者協会がある。）。本文の「加入しない」の否定は第二項の措置義務を
+満たすの定義がする。 -/
+@[provision "34_63_21/2", term "認定電子決済等取扱事業者協会に加入し" en "is a member of a certified electronic payment handling business association"]
 def «第三十四条の六十三の二十一第二項_協会に加入している» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  ∃ a ∈ w.«この状況の人», «第三十四条の六十三の二十一第二項_加入している協会» w «電子決済等取扱業者» a
+  ∃ a ∈ w.«この状況の人», «認定電子決済等取扱事業者協会» w.«to電子決済等取扱業の事実» a ∧
+    «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» a «電子決済等取扱業者»
 
 instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十一第二項_協会に加入している» w p) := by
   unfold «第三十四条の六十三の二十一第二項_協会に加入している»; infer_instance
 
 /-- 第二項: 協会の定款その他の規則（顧客の保護又は電子決済等取扱業の適正かつ確実な遂行に関するものに限る。）
-に違反する行為であつて、顧客の保護に欠け、又は適正かつ確実な遂行に支障を及ぼすおそれがあるものをすることを
-防止するために必要な措置（判断を要する）。 -/
-@[provision "34_63_21/2", term "協会の規則に違反する行為を防止するために必要な措置" paraphrase "認定電子決済等取扱事業者協会の定款その他の規則" en "measures to prevent violations of the association's rules" status "open"]
+に違反する行為…をすることを防止するために必要な措置を講じている（判断を要する）。 -/
+@[provision "34_63_21/2", term "認定電子決済等取扱事業者協会の定款その他の規則（顧客の保護又は電子決済等取扱業の適正かつ確実な遂行に関するものに限り" en "measures to prevent violations of the articles of incorporation or other rules of the certified association (limited to those on customer protection or proper and secure conduct of the business)" status "open"]
 def «第三十四条の六十三の二十一第二項の協会の規則についての措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第二項_協会の規則に違反する行為を防止する措置を講じている» «電子決済等取扱業者» = true
@@ -502,9 +454,9 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
     Decidable («第三十四条の六十三の二十一第二項の協会の規則についての措置» w p) := by
   unfold «第三十四条の六十三の二十一第二項の協会の規則についての措置»; infer_instance
 
-/-- 第二項括弧書: 認定電子決済等取扱事業者協会に加入しない法人にあつては、これに準ずる内容の社内規則に違反
-する行為であつて、同様のおそれがあるものをすることを防止するために必要な措置（判断を要する）。 -/
-@[provision "34_63_21/2", term "社内規則に違反する行為を防止するために必要な措置" paraphrase "これに準ずる内容の社内規則" en "measures to prevent violations of internal rules" status "open"]
+/-- 第二項括弧書: これに準ずる内容の社内規則に違反する行為…をすることを防止するために必要な措置を講じている
+（判断を要する）。 -/
+@[provision "34_63_21/2", term "これに準ずる内容の社内規則" en "measures to prevent violations of internal rules equivalent to them" status "open"]
 def «第三十四条の六十三の二十一第二項の社内規則についての措置» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十三の二十一第二項_社内規則に違反する行為を防止する措置を講じている» «電子決済等取扱業者» = true
@@ -513,37 +465,28 @@ instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «�
     Decidable («第三十四条の六十三の二十一第二項の社内規則についての措置» w p) := by
   unfold «第三十四条の六十三の二十一第二項の社内規則についての措置»; infer_instance
 
-/-- 第二項: 協会に加入している者は協会の規則について、加入しない法人は準ずる内容の社内規則について、
-違反する行為を防止するために必要な措置を講じている。 -/
-@[provision "34_63_21/2"]
-def «第三十四条の六十三の二十一第二項の措置を講じている» (w : «第三十四条の六十三の二十一の事実»)
-    («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
-  if «第三十四条の六十三の二十一第二項_協会に加入している» w «電子決済等取扱業者» then
-    «第三十四条の六十三の二十一第二項の協会の規則についての措置» w «電子決済等取扱業者»
-  else
-    «民法».«法人» (w.«人としての事実» «電子決済等取扱業者») →
-      «第三十四条の六十三の二十一第二項の社内規則についての措置» w «電子決済等取扱業者»
-
-instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
-    Decidable («第三十四条の六十三の二十一第二項の措置を講じている» w p) := by
-  unfold «第三十四条の六十三の二十一第二項の措置を講じている»; infer_instance
-
 /-- 第二項: 前項の規定によるもののほか、電子決済等取扱業者は、当該電子決済等取扱業者又はその役員若しくは
 使用人が協会の規則（又は社内規則）に違反する行為…をすることを防止するために必要な措置を講じなければならない。
 期限の定めのない継続的な義務で、特定の者に対して負うものではない。 -/
-@[provision "34_63_21/2", term "協会の規則等に違反する行為を防止するための措置" paraphrase "をすることを防止するために必要な措置を講じなければならない" en "measures to prevent violations of association or internal rules"]
+@[provision "34_63_21/2", term "前項の規定によるもののほか、電子決済等取扱業者は、当該電子決済等取扱業者又はその役員若しくは使用人が認定電子決済等取扱事業者協会の定款その他の規則（顧客の保護又は電子決済等取扱業の適正かつ確実な遂行に関するものに限り、認定電子決済等取扱事業者協会に加入しない法人にあつては、これに準ずる内容の社内規則）に違反する行為であつて、顧客の保護に欠け、又は電子決済等取扱業の適正かつ確実な遂行に支障を及ぼすおそれがあるものをすることを防止するために必要な措置を講じなければならない" en "in addition, an electronic payment handling service provider must take the measures necessary to prevent violations of the association's rules (or equivalent internal rules) by itself or its officers or employees"]
 def «第三十四条の六十三の二十一第二項の措置義務» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三十四条の六十三の二十一_電子決済等取扱業者である» w «電子決済等取扱業者» then
+  if «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者» then
     some { obligor := .person «電子決済等取扱業者», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項: 措置義務が果たされている（義務が生じない場合を含む。）。 -/
+/-- 第二項: 措置義務が果たされている。協会に加入している者は協会の規則について、加入しない法人は準ずる内容の
+社内規則について、違反する行為を防止するために必要な措置を講じている（加入しない法人でない者には括弧書の社内規則
+が求められない。義務が生じない場合を含む。）。 -/
 @[provision "34_63_21/2"]
 def «第三十四条の六十三の二十一第二項の措置義務を満たす» (w : «第三十四条の六十三の二十一の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第三十四条の六十三の二十一第二項の措置義務» w «電子決済等取扱業者»).toList,
-    «第三十四条の六十三の二十一第二項の措置を講じている» w «電子決済等取扱業者»
+    if «第三十四条の六十三の二十一第二項_協会に加入している» w «電子決済等取扱業者» then
+      «第三十四条の六十三の二十一第二項の協会の規則についての措置» w «電子決済等取扱業者»
+    else
+      «民法».«法人» (w.«人としての事実» «電子決済等取扱業者») →
+        «第三十四条の六十三の二十一第二項の社内規則についての措置» w «電子決済等取扱業者»
 
 instance (w : «第三十四条の六十三の二十一の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十一第二項の措置義務を満たす» w p) := by

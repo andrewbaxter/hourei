@@ -7,13 +7,12 @@ import Horei
 事項は、経済産業省令で定める。
 
 * 委任の範囲（指定、指定受託機関の業務・財務・会計に関する事項で、この章に定めるもの以外のもの）
-  を事項の別として問い、経済産業省令で定める事項であるかは `status "delegated"` の入力とする。
+  を事項についての事実として問い、経済産業省令で定める事項であるかは `status "delegated"` の入力とする。
   割賦販売法施行規則が符号化されたときは、その定義が本条の語を `defines` で埋める。
 
-関係による符号化（`Horei.Relation`）: 一の事項は実体（`«第三十五条の十五の事項»`）であり、それが関する
-対象、この章に定めるものであるか及び経済産業省令で定める必要な事項であるかは、その事項についての事実
-（`«第三十五条の十五の事項の事実»`）として問う。規定は事項を `«事項»` として受け取る。事項の対象のうち
-「指定受託機関の業務」等は事項の別であり、本条はどの指定受託機関の事項であるかを判断に用いないので、
+関係による符号化（`Horei.Relation`）: 一の事項は実体（`«第三十五条の十五の事項»`）であり、それが指定並びに
+指定受託機関の業務、財務及び会計に関するものであるか、この章に定めるものであるか及び経済産業省令で定める必要な事項であるかは、その事項についての事実
+（`«第三十五条の十五の事項の事実»`）として問う。規定は事項を `«事項»` として受け取る。本条はどの指定受託機関の事項であるかを判断に用いないので、
 指定受託機関（人）との関係は置かない。
 -/
 
@@ -25,37 +24,23 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-! ## 第三十五条の十五 -/
 
-/-- 第三十五条の十五: 事項が関する対象。 -/
-@[provision "35_15/1"]
-inductive «第三十五条の十五の事項の対象» where
-  /-- 指定。 -/
-  | «指定»
-  /-- 指定受託機関の業務。 -/
-  | «指定受託機関の業務»
-  /-- 指定受託機関の財務。 -/
-  | «指定受託機関の財務»
-  /-- 指定受託機関の会計。 -/
-  | «指定受託機関の会計»
-  /-- その他。 -/
-  | «その他»
-  deriving Repr, DecidableEq
-
 /-- 第三十五条の十五: 経済産業省令で定めるかが問われる一の事項。 -/
-@[provision "35_15/1", entity]
+@[provision "35_15/1", term "事項" en "matter", entity]
 structure «第三十五条の十五の事項» where
   deriving Repr, DecidableEq
 
 /-- 第三十五条の十五: 事項に関する事実。 -/
 @[provision "35_15/1", situation]
 structure «第三十五条の十五の事項の事実» where
-  /-- その事項が関する対象。 -/
-  «対象» : Ref «第三十五条の十五の事項» → «第三十五条の十五の事項の対象»
   /-- その事項がこの章（第三章の四）に定めるものであるか。 -/
-  «この章に定めるものである» : Ref «第三十五条の十五の事項» → Bool
+  «この章に定めるもの» : Ref «第三十五条の十五の事項» → Bool
+  /-- その事項が指定並びに指定受託機関の業務、財務及び会計に関するものであるか。 -/
+  «指定並びに指定受託機関の業務、財務及び会計に関し» : Ref «第三十五条の十五の事項» → Bool
   /-- その事項が経済産業省令で定める必要な事項であるか（委任事項）。 -/
   «経済産業省令で定める必要な事項である» : Ref «第三十五条の十五の事項» → Bool
-attribute [provision "35_15/1", term "対象" paraphrase "指定並びに指定受託機関の業務、財務及び会計に関し" en "subject matter"] «割賦販売法».«第三十五条の十五の事項の事実».«対象»
-attribute [provision "35_15/1", term "この章に定めるものである" paraphrase "この章に定めるもの" en "is provided for in this Chapter"] «割賦販売法».«第三十五条の十五の事項の事実».«この章に定めるものである»
+attribute [provision "35_15/1", term "この章に定めるもの" en "what is provided for in this Chapter"] «割賦販売法».«第三十五条の十五の事項の事実».«この章に定めるもの»
+attribute [provision "35_15/1", term "指定並びに指定受託機関の業務、財務及び会計に関し" en "concerning designation and the business, finance and accounting of designated trust institutions"] «割賦販売法».«第三十五条の十五の事項の事実».«指定並びに指定受託機関の業務、財務及び会計に関し»
+attribute [provision "35_15/1", term "指定並びに指定受託機関の業務、財務及び会計に関し必要な事項" en "necessary matters concerning designation and the business, finance and accounting of designated trust institutions"] «割賦販売法».«第三十五条の十五の事項の事実».«経済産業省令で定める必要な事項である»
 
 /-- 第三十五条の十五: 経済産業省令で定める必要な事項（委任事項。施行規則が符号化されるまでは入力。）。 -/
 @[provision "35_15/1", term "指定並びに指定受託機関の業務、財務及び会計に関し必要な事項" en "necessary matters concerning designation and the business, finance and accounting of designated trust institutions" status "delegated"]
@@ -69,10 +54,11 @@ instance (w : «第三十五条の十五の事項の事実») (m : Ref «第三�
 
 /-- 第三十五条の十五: この章に定めるもののほか、指定並びに指定受託機関の業務、財務及び会計に関し
 必要な事項は、経済産業省令で定める（その事項は委任の範囲にあり、経済産業省令で定められている。）。 -/
-@[provision "35_15/1", term "経済産業省令への委任" context "指定受託機関" paraphrase "経済産業省令で定める" en "delegation to Ordinance of METI (designated trust institutions)"]
+@[provision "35_15/1", term "この章に定めるもののほか、指定並びに指定受託機関の業務、財務及び会計に関し必要な事項は、経済産業省令で定める" en "beyond what is provided for in this Chapter, necessary matters concerning designation and the business, finance and accounting of designated trust institutions are specified by Order of the Ministry of Economy, Trade and Industry"]
 def «第三十五条の十五により経済産業省令で定める事項» (w : «第三十五条の十五の事項の事実»)
     («事項» : Ref «第三十五条の十五の事項») : Prop :=
-  w.«この章に定めるものである» «事項» = false ∧ w.«対象» «事項» ≠ .«その他» ∧
+  w.«この章に定めるもの» «事項» = false ∧
+  w.«指定並びに指定受託機関の業務、財務及び会計に関し» «事項» = true ∧
   «第三十五条の十五_経済産業省令で定める事項» w «事項»
 
 instance (w : «第三十五条の十五の事項の事実») (m : Ref «第三十五条の十五の事項») :

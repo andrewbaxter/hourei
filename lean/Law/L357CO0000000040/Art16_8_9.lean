@@ -47,6 +47,8 @@ structure «第十六条の八の九の事実» extends «第五十二条の六�
   第六条の四の七各号に掲げる業務であるか（同法は未符号化）。 -/
   «協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務の用に供する» :
     («一般社団法人» : Ref «民法».«人») → («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») → Bool
+attribute [provision "16_8_9/1", term "協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務に従事する役員等" en "officer, etc. engaged in the business listed in the items of Article 6-4-7 of the Act on Financial Businesses by Cooperatives"] «銀行法施行令».«第十六条の八の九の事実».«協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務に従事する役員等である»
+attribute [provision "16_8_9/1", term "協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務" en "business listed in the items of Article 6-4-7 of the Act on Financial Businesses by Cooperatives (the purpose of the use)"] «銀行法施行令».«第十六条の八の九の事実».«協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務の用に供する»
 
 /-! ## 協同組合による金融事業に関する法律（未符号化） -/
 
@@ -89,7 +91,8 @@ instance (w : «第十六条の八の九の事実») (c p : Ref «民法».«人
 第六条の四の七各号に掲げる業務に従事する役員等である場合における当該業務とする（その利用の目的である業務が
 これに当たる。）。 -/
 @[provision "16_8_9/1",
-  term "政令で定める業務" context "法第五十二条の六十の三十一第二項" en "business specified by Cabinet Order for which officers, etc. of a certified association may use information", defines «銀行法».«第五十二条の六十の三十一第二項の政令で定める業務»]
+  term "法第五十二条の六十の三十一第二項に規定する政令で定める業務は、法第二条第二十項に規定する認定電子決済等取扱事業者協会が協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた一般社団法人であつて、当該認定電子決済等取扱事業者協会の役員等（法第五十二条の六十の三十一第一項に規定する役員等をいう。以下この条において同じ。）が当該一般社団法人の協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務に従事する役員等である場合における当該業務とする"
+    en "the business specified by Cabinet Order under Article 52-60-31(2) of the Act is, where a certified association under Article 2(20) of the Act is a general incorporated association certified under Article 6-4-6 of the Act on Financial Businesses by Cooperatives and an officer, etc. of the association is an officer, etc. of that association engaged in the business listed in the items of Article 6-4-7 of that Act, that business", defines «銀行法».«第五十二条の六十の三十一第二項の政令で定める業務»]
 def «第十六条の八の九の政令で定める業務» (w : «第十六条の八の九の事実»)
     («認定電子決済等取扱事業者協会» «役員等» : Ref «民法».«人»)
     («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=

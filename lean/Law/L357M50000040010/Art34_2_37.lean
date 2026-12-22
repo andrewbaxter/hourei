@@ -40,7 +40,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 第三十四条の二の三十七: 外国銀行代理銀行が顧客との関係で行う一の外国銀行代理行為。 -/
-@[provision "34_2_37/1", entity]
+@[provision "34_2_37/1/1", term "外国銀行代理行為" en "foreign bank agency act", entity]
 structure «第三十四条の二の三十七の外国銀行代理行為» where
   deriving Repr, DecidableEq
 
@@ -77,71 +77,51 @@ structure «第三十四条の二の三十七の事実» extends «第五十二�
   /-- 第四号: 顧客の取引の相手方となる所属外国銀行の商号又は名称を顧客に明らかにしたか。 -/
   «取引の相手方となる所属外国銀行の商号又は名称を明らかにした» :
     Ref «第三十四条の二の三十七の外国銀行代理行為» → Bool
+attribute [provision "34_2_37/1/1", term "外国銀行代理行為" en "foreign bank agency act (the foreign bank agency business it belongs to)"] «銀行法施行規則».«第三十四条の二の三十七の事実».«第三十四条の二の三十七_外国銀行代理行為が属する業務»
 attribute [provision "34_2_37/1/1", term "外国銀行代理行為に関して顧客から金銭その他の財産の交付を受ける" en "receives money or other property from the customer in connection with the foreign bank agency act"] «銀行法施行規則».«第三十四条の二の三十七の事実».«外国銀行代理行為に関して顧客から金銭その他の財産の交付を受ける»
-attribute [provision "34_2_37/1/1", term "所属外国銀行からの権限の付与がある旨を明らかにした" paraphrase "当該交付を受けることについての所属外国銀行からの権限の付与がある旨" en "has made clear to the customer that it has been granted authority by the affiliated foreign bank to receive the property"] «銀行法施行規則».«第三十四条の二の三十七の事実».«財産の交付を受けることについての所属外国銀行からの権限の付与がある旨を明らかにした»
-attribute [provision "34_2_37/1/2", term "顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる" en "the fee payable by the customer differs from the fee payable to another affiliated foreign bank for the same type of contract"] «銀行法施行規則».«第三十四条の二の三十七の事実».«顧客が支払うべき手数料と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる»
-attribute [provision "34_2_37/1/2", term "手数料が異なる旨を明らかにした" paraphrase "手数料が異なるときは、その旨" en "has made clear to the customer that the fees differ"] «銀行法施行規則».«第三十四条の二の三十七の事実».«所属外国銀行間で手数料が異なる旨を明らかにした»
-attribute [provision "34_2_37/1/3", term "同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている" en "acts as agent or intermediary in concluding the same type of contract for another affiliated foreign bank"] «銀行法施行規則».«第三十四条の二の三十七の事実».«同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている»
-attribute [provision "34_2_37/1/3", term "同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている旨を明らかにした" paraphrase "他の所属外国銀行のために行つているときは、その旨" en "has made clear to the customer that it acts as agent or intermediary for another affiliated foreign bank in the same type of contract"] «銀行法施行規則».«第三十四条の二の三十七の事実».«他の所属外国銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
-attribute [provision "34_2_37/1/4", term "取引の相手方となる所属外国銀行の商号又は名称を明らかにした" paraphrase "顧客の取引の相手方となる所属外国銀行の商号又は名称" en "has made clear the trade name or name of the affiliated foreign bank that is the customer's counterparty"] «銀行法施行規則».«第三十四条の二の三十七の事実».«取引の相手方となる所属外国銀行の商号又は名称を明らかにした»
+attribute [provision "34_2_37/1/1", term "当該交付を受けることについての所属外国銀行からの権限の付与がある旨" en "that authority to receive it has been granted by the affiliated foreign bank"] «銀行法施行規則».«第三十四条の二の三十七の事実».«財産の交付を受けることについての所属外国銀行からの権限の付与がある旨を明らかにした»
+attribute [provision "34_2_37/1/2", term "顧客が締結しようとする外国銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる" en "the fee payable by the customer for the contract the customer intends to conclude through the foreign bank agency act differs from the fee payable to another affiliated foreign bank for the same type of contract"] «銀行法施行規則».«第三十四条の二の三十七の事実».«顧客が支払うべき手数料と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる»
+attribute [provision "34_2_37/1/2", term "その旨" en "that fact"] «銀行法施行規則».«第三十四条の二の三十七の事実».«所属外国銀行間で手数料が異なる旨を明らかにした»
+attribute [provision "34_2_37/1/3", term "顧客が締結しようとする外国銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている" en "acts as agent or intermediary for another affiliated foreign bank in concluding contracts of the same type as the contract the customer intends to conclude through the foreign bank agency act"] «銀行法施行規則».«第三十四条の二の三十七の事実».«同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている»
+attribute [provision "34_2_37/1/3", term "その旨" en "that fact"] «銀行法施行規則».«第三十四条の二の三十七の事実».«他の所属外国銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
+attribute [provision "34_2_37/1/4", term "顧客の取引の相手方となる所属外国銀行の商号又は名称" en "the trade name or name of the affiliated foreign bank that is the customer's counterparty"] «銀行法施行規則».«第三十四条の二の三十七の事実».«取引の相手方となる所属外国銀行の商号又は名称を明らかにした»
 
 /-! ## 外国銀行代理銀行と所属外国銀行 -/
 
-/-- 外国銀行代理行為を行う外国銀行代理銀行（その行為が属する外国銀行代理業務を営む者）。 -/
-@[provision "34_2_37/1"]
-def «第三十四条の二の三十七_外国銀行代理銀行» (w : «第三十四条の二の三十七の事実»)
-    (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Ref «民法».«人» :=
-  w.«業務を営む者» (w.«第三十四条の二の三十七_外国銀行代理行為が属する業務» x)
-
 /-- 第四号: 顧客の取引の相手方となる所属外国銀行（その行為が属する外国銀行代理業務により代理又は媒介をする
 業務を営む外国銀行）。 -/
-@[provision "34_2_37/1/4"]
+@[provision "34_2_37/1/4", term "顧客の取引の相手方となる所属外国銀行" en "the affiliated foreign bank that is the customer's counterparty"]
 def «第三十四条の二の三十七_取引の相手方となる所属外国銀行» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Ref «民法».«人» :=
   w.«代理又は媒介に係る業務を営む者» (w.«第三十四条の二の三十七_外国銀行代理行為が属する業務» x)
 
 /-- 法第五十二条の二第一項: 外国銀行代理銀行の所属外国銀行（外国銀行代理業務の委託を受ける旨の契約の相手方で
-ある外国銀行）。外国銀行代理銀行が営む業務のうち外国銀行代理業務であるものの所属外国銀行を重複なく挙げる。 -/
-@[provision "34_2_37/1"]
+ある外国銀行）。外国銀行代理行為を行う外国銀行代理銀行（その行為が属する外国銀行代理業務を営む者）が営む業務の
+うち外国銀行代理業務であるものの所属外国銀行を重複なく挙げる。 -/
+@[provision "34_2_37/1/2", term "所属外国銀行" en "affiliated foreign banks"]
 def «第三十四条の二の三十七の所属外国銀行の一覧» (w : «第三十四条の二の三十七の事実»)
-    («外国銀行代理銀行» : Ref «民法».«人») : List (Ref «民法».«人») :=
-  ((w.«第十二条_銀行が営む業務» «外国銀行代理銀行»).filterMap (fun u =>
+    (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : List (Ref «民法».«人») :=
+  ((w.«第十二条_銀行が営む業務» (w.«業務を営む者» (w.«第三十四条の二の三十七_外国銀行代理行為が属する業務» x))).filterMap (fun u =>
     if «第五十二条の二の所属外国銀行» w.«to第十条の事実» u (w.«代理又は媒介に係る業務を営む者» u) then
       some (w.«代理又は媒介に係る業務を営む者» u)
     else none)).eraseDups
 
-/-- 法第五十二条の二第一項: 外国銀行代理行為を行う外国銀行代理銀行の所属外国銀行の数。 -/
-@[provision "34_2_37/1"]
-def «第三十四条の二の三十七の所属外国銀行の数» (w : «第三十四条の二の三十七の事実»)
-    (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Nat :=
-  («第三十四条の二の三十七の所属外国銀行の一覧» w («第三十四条の二の三十七_外国銀行代理銀行» w x)).length
-
 /-- 第二号から第四号まで: 所属外国銀行が二以上ある場合。 -/
-@[provision "34_2_37/1"]
+@[provision "34_2_37/1/2", term "所属外国銀行が二以上ある" en "there are two or more affiliated foreign banks"]
 def «第三十四条の二の三十七の所属外国銀行が二以上ある» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
-  «第三十四条の二の三十七の所属外国銀行の数» w x ≥ 2
+  («第三十四条の二の三十七の所属外国銀行の一覧» w x).length ≥ 2
 
 instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三十四条の二の三十七の外国銀行代理行為») :
     Decidable («第三十四条の二の三十七の所属外国銀行が二以上ある» w x) := by
   unfold «第三十四条の二の三十七の所属外国銀行が二以上ある»; infer_instance
 
-/-- 第一号: 権限の付与をする所属外国銀行（法第五十二条の二第一項の `«第五十二条の二の所属外国銀行»`）がある。 -/
-@[provision "34_2_37/1/1"]
-def «第三十四条の二の三十七の所属外国銀行がある» (w : «第三十四条の二の三十七の事実»)
-    (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
-  «第三十四条の二の三十七の所属外国銀行の数» w x ≥ 1
-
-instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三十四条の二の三十七の外国銀行代理行為») :
-    Decidable («第三十四条の二の三十七の所属外国銀行がある» w x) := by
-  unfold «第三十四条の二の三十七の所属外国銀行がある»; infer_instance
-
 /-- 第二号・第三号: c が他の所属外国銀行である（外国銀行代理銀行の所属外国銀行であつて、顧客の取引の相手方と
 なる所属外国銀行でない。）。 -/
-@[provision "34_2_37/1/2"]
+@[provision "34_2_37/1/2", term "他の所属外国銀行" en "another affiliated foreign bank"]
 def «第三十四条の二の三十七の他の所属外国銀行» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») (c : Ref «民法».«人») : Prop :=
-  c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w («第三十四条の二の三十七_外国銀行代理銀行» w x) ∧
+  c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w x ∧
     c ≠ «第三十四条の二の三十七_取引の相手方となる所属外国銀行» w x
 
 instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三十四条の二の三十七の外国銀行代理行為»)
@@ -152,10 +132,10 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
 
 /-- 第一号: 外国銀行代理行為に関して顧客から金銭その他の財産の交付を受けるときは、当該交付を受けることに
 ついての所属外国銀行からの権限の付与がある旨が明示事項となる（権限を付与しうる所属外国銀行があることを要する。）。 -/
-@[provision "34_2_37/1/1"]
+@[provision "34_2_37/1/1", term "外国銀行代理行為に関して顧客から金銭その他の財産の交付を受けるときは" en "when money or other property is received from the customer in connection with the foreign bank agency act"]
 def «第三十四条の二の三十七第一号の事項がある» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
-  «第三十四条の二の三十七の所属外国銀行がある» w x ∧
+  («第三十四条の二の三十七の所属外国銀行の一覧» w x).length ≥ 1 ∧
     w.«外国銀行代理行為に関して顧客から金銭その他の財産の交付を受ける» x = true
 
 instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三十四条の二の三十七の外国銀行代理行為») :
@@ -163,7 +143,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
   unfold «第三十四条の二の三十七第一号の事項がある»; infer_instance
 
 /-- 第一号: 第一号の事項があるときは、権限の付与がある旨を明らかにした。 -/
-@[provision "34_2_37/1/1"]
+@[provision "34_2_37/1/1", term "外国銀行代理行為に関して顧客から金銭その他の財産の交付を受けるときは、当該交付を受けることについての所属外国銀行からの権限の付与がある旨" en "when property is received, that authority to receive it has been granted by the affiliated foreign bank (made clear)"]
 def «第三十四条の二の三十七第一号の事項を明らかにした» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第一号の事項がある» w x →
@@ -176,11 +156,11 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
 /-- 第二号: 所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約につき
 顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なるときは、
 その旨が明示事項となる（手数料が異なる他の所属外国銀行がある。）。 -/
-@[provision "34_2_37/1/2"]
+@[provision "34_2_37/1/2", term "所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なるときは" en "where there are two or more affiliated foreign banks and the fees differ"]
 def «第三十四条の二の三十七第二号の事項がある» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七の所属外国銀行が二以上ある» w x ∧
-    ∃ c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w («第三十四条の二の三十七_外国銀行代理銀行» w x),
+    ∃ c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w x,
       «第三十四条の二の三十七の他の所属外国銀行» w x c ∧
       w.«顧客が支払うべき手数料と同種の契約につき他の所属外国銀行に支払うべき手数料が異なる» x c = true
 
@@ -189,7 +169,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
   unfold «第三十四条の二の三十七第二号の事項がある»; infer_instance
 
 /-- 第二号: 第二号の事項があるときは、手数料が異なる旨を明らかにした。 -/
-@[provision "34_2_37/1/2"]
+@[provision "34_2_37/1/2", term "所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属外国銀行に支払うべき手数料が異なるときは、その旨" en "where there are two or more affiliated foreign banks and the fees differ, that fact (made clear)"]
 def «第三十四条の二の三十七第二号の事項を明らかにした» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第二号の事項がある» w x →
@@ -201,11 +181,11 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
 
 /-- 第三号: 所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約と
 同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つているときは、その旨が明示事項となる。 -/
-@[provision "34_2_37/1/3"]
+@[provision "34_2_37/1/3", term "所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つているときは" en "where there are two or more affiliated foreign banks and it acts as agent or intermediary for another of them in the same type of contract"]
 def «第三十四条の二の三十七第三号の事項がある» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七の所属外国銀行が二以上ある» w x ∧
-    ∃ c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w («第三十四条の二の三十七_外国銀行代理銀行» w x),
+    ∃ c ∈ «第三十四条の二の三十七の所属外国銀行の一覧» w x,
       «第三十四条の二の三十七の他の所属外国銀行» w x c ∧
       w.«同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つている» x c = true
 
@@ -214,7 +194,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
   unfold «第三十四条の二の三十七第三号の事項がある»; infer_instance
 
 /-- 第三号: 第三号の事項があるときは、その旨を明らかにした。 -/
-@[provision "34_2_37/1/3"]
+@[provision "34_2_37/1/3", term "所属外国銀行が二以上ある場合において、顧客が締結しようとする外国銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属外国銀行のために行つているときは、その旨" en "where it acts as agent or intermediary for another affiliated foreign bank in the same type of contract, that fact (made clear)"]
 def «第三十四条の二の三十七第三号の事項を明らかにした» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第三号の事項がある» w x →
@@ -226,7 +206,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
 
 /-- 第四号: 所属外国銀行が二以上ある場合は、顧客の取引の相手方となる所属外国銀行の商号又は名称が
 明示事項となる。 -/
-@[provision "34_2_37/1/4"]
+@[provision "34_2_37/1/4", term "所属外国銀行が二以上ある場合は" en "where there are two or more affiliated foreign banks"]
 def «第三十四条の二の三十七第四号の事項がある» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七の所属外国銀行が二以上ある» w x
@@ -236,7 +216,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
   unfold «第三十四条の二の三十七第四号の事項がある»; infer_instance
 
 /-- 第四号: 第四号の事項があるときは、取引の相手方となる所属外国銀行の商号又は名称を明らかにした。 -/
-@[provision "34_2_37/1/4"]
+@[provision "34_2_37/1/4", term "所属外国銀行が二以上ある場合は、顧客の取引の相手方となる所属外国銀行の商号又は名称" en "where there are two or more affiliated foreign banks, the trade name or name of the counterparty foreign bank (made clear)"]
 def «第三十四条の二の三十七第四号の事項を明らかにした» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第四号の事項がある» w x →
@@ -250,7 +230,7 @@ instance (w : «第三十四条の二の三十七の事実») (x : Ref «第三�
 
 /-- 第一項: 法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号に規定する内閣府令で定める
 事項は、次に掲げる事項とする。各号の事項のうち要件に該当するもののすべてを顧客に明らかにした。 -/
-@[provision "34_2_37/1", term "法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号に規定する内閣府令で定める事項" en "matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) as applied by Art. 52-2-10"]
+@[provision "34_2_37/1", term "法第五十二条の二の十において準用する法第五十二条の四十四第一項第三号に規定する内閣府令で定める事項は、次に掲げる事項とする" en "the matters specified by Cabinet Office Ordinance under Art. 52-44(1)(iii) as applied by Art. 52-2-10 are the following"]
 def «第三十四条の二の三十七の明示事項をすべて明らかにした» (w : «第三十四条の二の三十七の事実»)
     (x : Ref «第三十四条の二の三十七の外国銀行代理行為») : Prop :=
   «第三十四条の二の三十七第一号の事項を明らかにした» w x ∧

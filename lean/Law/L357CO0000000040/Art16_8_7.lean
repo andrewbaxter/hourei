@@ -35,7 +35,7 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 法第五十二条の六十の二十五の規定による認定の申請の申請書に関する事実（申請ごと）。 -/
-@[provision "16_8_7/1", situation]
+@[provision "16_8_7", situation]
 structure «第十六条の八の七の認定申請書の事実» extends «取扱事業者協会の認定の事実» where
   /-- 第一項: その申請の申請書を金融庁長官に提出したか。 -/
   «取扱事業者協会の認定申請書を金融庁長官に提出した» : Ref «取扱事業者協会の認定の申請» → Bool
@@ -54,18 +54,20 @@ structure «第十六条の八の七の認定申請書の事実» extends «取�
   «取扱事業者協会の認定申請書に登記事項証明書を添付した» : Ref «取扱事業者協会の認定の申請» → Bool
   /-- 第二項: その申請の申請書にその他内閣府令で定める書類を添付したか（委任事項）。 -/
   «取扱事業者協会の認定申請書に内閣府令で定める書類を添付した» : Ref «取扱事業者協会の認定の申請» → Bool
-attribute [provision "16_8_7/1", term "申請書を金融庁長官に提出した" paraphrase "申請書を金融庁長官に提出して" en "has submitted the application to the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書を金融庁長官に提出した»
-attribute [provision "16_8_7/1/1", term "名称を記載した" paraphrase "名称" en "has stated the name"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に名称を記載した»
-attribute [provision "16_8_7/1/2", term "事務所の所在地を記載した" paraphrase "事務所の所在地" en "has stated the location of the office"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に事務所の所在地を記載した»
-attribute [provision "16_8_7/1/3", term "役員の氏名を記載した" paraphrase "役員の氏名" en "has stated the names of the officers"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に役員の氏名を記載した»
-attribute [provision "16_8_7/1/4", term "氏名又は名称を記載した会員" paraphrase "会員の氏名又は名称" en "member whose name is stated"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に会員の氏名又は名称を記載した»
-attribute [provision "16_8_7/2", term "定款を添付した" paraphrase "定款" en "has attached the articles of incorporation"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に定款を添付した»
-attribute [provision "16_8_7/2", term "登記事項証明書を添付した" paraphrase "登記事項証明書" en "has attached a certificate of registered matters"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に登記事項証明書を添付した»
+attribute [provision "16_8_7/1", term "申請書を金融庁長官に提出し" en "submitting the application to the Commissioner of the Financial Services Agency"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書を金融庁長官に提出した»
+attribute [provision "16_8_7/1/1", term "名称" en "name (stated)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に名称を記載した»
+attribute [provision "16_8_7/1/2", term "事務所の所在地" en "location of the office (stated)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に事務所の所在地を記載した»
+attribute [provision "16_8_7/1/3", term "役員の氏名" en "names of the officers (stated)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に役員の氏名を記載した»
+attribute [provision "16_8_7/1/4", term "会員の氏名又は名称" en "name of the member (stated)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に会員の氏名又は名称を記載した»
+attribute [provision "16_8_7/2", term "定款" en "articles of incorporation (attached)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に定款を添付した»
+attribute [provision "16_8_7/2", term "登記事項証明書" en "certificate of registered matters (attached)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に登記事項証明書を添付した»
+attribute [provision "16_8_7/2", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Order (attached)"] «銀行法施行令».«第十六条の八の七の認定申請書の事実».«取扱事業者協会の認定申請書に内閣府令で定める書類を添付した»
 
 /-! ## 第一項 申請書の記載事項と提出 -/
 
 /-- 第一項: その申請をした者である（申請者がその申請をした。）。 -/
-@[provision "16_8_7/1"]
+@[provision "16_8_7/1", term "法第五十二条の六十の二十五の規定による認定の申請"
+    en "application for authorization under Article 52-60-25 of the Act"]
 def «第十六条の八の七_申請をした» (w : «第十六条の八の七の認定申請書の事実») («申請者» : Ref «民法».«人»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«認定の申請をした者» «申請» = «申請者»
@@ -74,39 +76,10 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
     Decidable («第十六条の八の七_申請をした» w p a) := by
   unfold «第十六条の八の七_申請をした»; infer_instance
 
-/-- 第一項第一号: 名称を記載した。 -/
-@[provision "16_8_7/1/1"]
-def «第十六条の八の七第一項第一号の記載» (w : «第十六条の八の七の認定申請書の事実»)
-    («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  w.«取扱事業者協会の認定申請書に名称を記載した» «申請» = true
-
-instance (w : «第十六条の八の七の認定申請書の事実») (a : Ref «取扱事業者協会の認定の申請») :
-    Decidable («第十六条の八の七第一項第一号の記載» w a) := by
-  unfold «第十六条の八の七第一項第一号の記載»; infer_instance
-
-/-- 第一項第二号: 事務所の所在地を記載した。 -/
-@[provision "16_8_7/1/2"]
-def «第十六条の八の七第一項第二号の記載» (w : «第十六条の八の七の認定申請書の事実»)
-    («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  w.«取扱事業者協会の認定申請書に事務所の所在地を記載した» «申請» = true
-
-instance (w : «第十六条の八の七の認定申請書の事実») (a : Ref «取扱事業者協会の認定の申請») :
-    Decidable («第十六条の八の七第一項第二号の記載» w a) := by
-  unfold «第十六条の八の七第一項第二号の記載»; infer_instance
-
-/-- 第一項第三号: 役員の氏名を記載した。 -/
-@[provision "16_8_7/1/3"]
-def «第十六条の八の七第一項第三号の記載» (w : «第十六条の八の七の認定申請書の事実»)
-    («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  w.«取扱事業者協会の認定申請書に役員の氏名を記載した» «申請» = true
-
-instance (w : «第十六条の八の七の認定申請書の事実») (a : Ref «取扱事業者協会の認定の申請») :
-    Decidable («第十六条の八の七第一項第三号の記載» w a) := by
-  unfold «第十六条の八の七第一項第三号の記載»; infer_instance
-
 /-- 第一項第四号: 法第五十二条の六十の二十五第二号に規定する会員（申請者の社員）のすべてについて、
 その氏名又は名称を記載した。 -/
-@[provision "16_8_7/1/4"]
+@[provision "16_8_7/1/4", term "法第五十二条の六十の二十五第二号に規定する会員の氏名又は名称"
+    en "names of the members prescribed in Article 52-60-25(ii) of the Act"]
 def «第十六条の八の七第一項第四号の記載» (w : «第十六条の八の七の認定申請書の事実») («申請者» : Ref «民法».«人»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   ∀ m ∈ w.«社員» «申請者», «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» «申請者» m →
@@ -117,11 +90,11 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
   unfold «第十六条の八の七第一項第四号の記載»; infer_instance
 
 /-- 第一項: 申請書に次に掲げる事項（第一号から第四号まで）を記載した。 -/
-@[provision "16_8_7/1"]
+@[provision "16_8_7/1", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第十六条の八の七第一項各号の事項を記載した» (w : «第十六条の八の七の認定申請書の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  «第十六条の八の七第一項第一号の記載» w «申請» ∧ «第十六条の八の七第一項第二号の記載» w «申請» ∧
-  «第十六条の八の七第一項第三号の記載» w «申請» ∧ «第十六条の八の七第一項第四号の記載» w «申請者» «申請»
+  w.«取扱事業者協会の認定申請書に名称を記載した» «申請» = true ∧ w.«取扱事業者協会の認定申請書に事務所の所在地を記載した» «申請» = true ∧
+  w.«取扱事業者協会の認定申請書に役員の氏名を記載した» «申請» = true ∧ «第十六条の八の七第一項第四号の記載» w «申請者» «申請»
 
 instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref «民法».«人») (a : Ref «取扱事業者協会の認定の申請») :
     Decidable («第十六条の八の七第一項各号の事項を記載した» w p a) := by
@@ -129,7 +102,8 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
 
 /-- 第一項: 法第五十二条の六十の二十五の規定による認定の申請は、次に掲げる事項を記載した申請書を金融庁長官に
 提出してしなければならない（申請をする者が金融庁長官に対して負う。期限の定めはない。）。 -/
-@[provision "16_8_7/1", term "申請書を金融庁長官に提出" context "認定電子決済等取扱事業者協会" en "submission of the application to the Commissioner of the Financial Services Agency"]
+@[provision "16_8_7/1", term "次に掲げる事項を記載した申請書を金融庁長官に提出してしなければならない"
+    en "shall be made by submitting to the Commissioner of the Financial Services Agency an application stating the following matters"]
 def «第十六条の八の七第一項の申請書提出義務» (w : «第十六条の八の七の認定申請書の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -152,7 +126,7 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
 /-! ## 第二項 添付書類 -/
 
 /-- 第二項: その他内閣府令で定める書類を添付した（委任事項。内閣府令が符号化されるまでは入力）。 -/
-@[provision "16_8_7/2", term "その他内閣府令で定める書類" context "認定電子決済等取扱事業者協会" en "other documents specified by Cabinet Office Ordinance" status "delegated"]
+@[provision "16_8_7/2", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Order" status "delegated"]
 def «第十六条の八の七第二項の内閣府令で定める書類を添付した» (w : «第十六条の八の七の認定申請書の事実»)
     («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«取扱事業者協会の認定申請書に内閣府令で定める書類を添付した» «申請» = true
@@ -163,7 +137,8 @@ instance (w : «第十六条の八の七の認定申請書の事実») (a : Ref 
 
 /-- 第二項: 前項の申請書には、定款、登記事項証明書その他内閣府令で定める書類を添付しなければならない（申請を
 する者が金融庁長官に対して負う。期限の定めはない。）。 -/
-@[provision "16_8_7/2", term "定款、登記事項証明書その他内閣府令で定める書類" context "認定電子決済等取扱事業者協会" en "articles of incorporation, certificate of registered matters and other documents specified by Cabinet Office Ordinance"]
+@[provision "16_8_7/2", term "前項の申請書には、定款、登記事項証明書その他内閣府令で定める書類を添付しなければならない"
+    en "the application under the preceding paragraph shall be accompanied by the articles of incorporation, a certificate of registered matters and other documents specified by Cabinet Office Order"]
 def «第十六条の八の七第二項の添付義務» (w : «第十六条の八の七の認定申請書の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -188,7 +163,8 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
 
 /-- 第一項・第二項: 認定の申請が政令で定めるところによる（申請者がその申請をし、第一項の申請書を提出し、第二項の
 書類を添付した）。法第五十二条の六十の二十五の `«取扱事業者協会の認定の政令で定める申請»` に答える。 -/
-@[provision "16_8_7/1", defines «銀行法».«取扱事業者協会の認定の政令で定める申請»]
+@[provision "16_8_7/1", term "法第五十二条の六十の二十五の規定による認定の申請は、次に掲げる事項を記載した申請書を金融庁長官に提出してしなければならない"
+    en "an application for authorization under Article 52-60-25 of the Act shall be made by submitting to the Commissioner of the Financial Services Agency an application stating the following matters", defines «銀行法».«取扱事業者協会の認定の政令で定める申請»]
 def «第十六条の八の七の政令で定めるところによる申請» (w : «第十六条の八の七の認定申請書の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   «第十六条の八の七_申請をした» w «申請者» «申請» ∧

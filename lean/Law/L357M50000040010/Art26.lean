@@ -36,7 +36,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第二十六条: 廃業等の公告、掲示及び閲覧に供する措置の方法に関する事実（法第三十八条の事実を拡張する。）。 -/
-@[provision "26/1", situation]
+@[provision "26", situation]
 structure «第二十六条の事実» extends «第三十八条の事実» where
   /-- 第一項: その事項についての公告及び掲示において、預金等に係る取引の処理の方針を示したか。 -/
   «第二十六条_預金等に係る取引の処理の方針を示した» : («事項» : Ref «第三十七条の事項») → Bool
@@ -45,14 +45,15 @@ structure «第二十六条の事実» extends «第三十八条の事実» wher
   «第二十六条_金融庁長官が定める業務に係る取引の処理の方針を示した» : («事項» : Ref «第三十七条の事項») → Bool
   /-- 第二項: その事項についての閲覧に供する措置を当該銀行のウェブサイトに掲載する方法によりしたか。 -/
   «第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した» : («事項» : Ref «第三十七条の事項») → Bool
-attribute [provision "26/1", term "取引の処理の方針を示した" paraphrase "預金等その他金融庁長官が定める業務に係る取引の処理の方針を示す" en "has indicated the policy for handling transactions relating to deposits, etc."] «銀行法施行規則».«第二十六条の事実».«第二十六条_預金等に係る取引の処理の方針を示した»
-attribute [provision "26/2", term "当該銀行のウェブサイトに掲載する方法により閲覧に供した" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "has made it available for inspection by posting it on its website"] «銀行法施行規則».«第二十六条の事実».«第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した»
+attribute [provision "26/1", term "預金等" en "(has indicated the policy for handling transactions relating to) deposits, etc."] «銀行法施行規則».«第二十六条の事実».«第二十六条_預金等に係る取引の処理の方針を示した»
+attribute [provision "26/1", term "金融庁長官が定める業務" en "(has indicated the policy for handling transactions relating to) business specified by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第二十六条の事実».«第二十六条_金融庁長官が定める業務に係る取引の処理の方針を示した»
+attribute [provision "26/2", term "当該銀行のウェブサイトに掲載する方法" en "(has made it available for inspection by) the method of posting it on the bank's website"] «銀行法施行規則».«第二十六条の事実».«第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 銀行が法第三十八条第一項の規定による公告及び掲示をするとき（同項の場合において、その事項について
 公告をし、又はいずれかの営業所に掲示をした。）。 -/
-@[provision "26/1"]
+@[provision "26/1", term "銀行は、法第三十八条第一項の規定による公告及び掲示をするとき" en "a bank makes the public notice and posting under Article 38(1) of the Act"]
 def «第二十六条第一項_公告及び掲示をするとき» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   «第三十八条第一項の場合» w.«to第三十八条の事実» «銀行» «事項» ∧
@@ -64,7 +65,7 @@ instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Re
   unfold «第二十六条第一項_公告及び掲示をするとき»; infer_instance
 
 /-- 第一項: 金融庁長官が定める業務に係る取引の処理の方針を示した（その業務は金融庁長官の告示への委任事項）。 -/
-@[provision "26/1", term "金融庁長官が定める業務" context "廃業等の公告"
+@[provision "26/1", term "金融庁長官が定める業務"
     en "business specified by the Commissioner of the Financial Services Agency (public notice of discontinuance)"
     status "delegated"]
 def «第二十六条第一項_金融庁長官が定める業務に係る取引の処理の方針を示した» (w : «第二十六条の事実»)
@@ -76,7 +77,7 @@ instance (w : «第二十六条の事実») (x : Ref «第三十七条の事項�
   unfold «第二十六条第一項_金融庁長官が定める業務に係る取引の処理の方針を示した»; infer_instance
 
 /-- 第一項: 預金等その他金融庁長官が定める業務に係る取引の処理の方針を示した。 -/
-@[provision "26/1"]
+@[provision "26/1", term "預金等その他金融庁長官が定める業務に係る取引の処理の方針を示す" en "indicate the policy for handling transactions relating to deposits, etc. and other business specified by the Commissioner of the Financial Services Agency"]
 def «第二十六条第一項_取引の処理の方針を示した» (w : «第二十六条の事実») («事項» : Ref «第三十七条の事項») :
     Prop :=
   w.«第二十六条_預金等に係る取引の処理の方針を示した» «事項» = true ∧
@@ -88,7 +89,7 @@ instance (w : «第二十六条の事実») (x : Ref «第三十七条の事項�
 
 /-- 第一項: 銀行は、法第三十八条第一項の規定による公告及び掲示をするときは、預金等その他金融庁長官が定める業務に
 係る取引の処理の方針を示すものとする（期限の定めなし。公衆に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "26/1", term "廃業等の公告及び掲示における取引の処理の方針の明示" paraphrase "取引の処理の方針を示すものとする" en "statement of the policy for handling transactions in the public notice and posting of discontinuance"]
+@[provision "26/1", term "銀行は、法第三十八条第一項の規定による公告及び掲示をするときは、預金等その他金融庁長官が定める業務に係る取引の処理の方針を示すものとする" en "when making the public notice and posting under Article 38(1) of the Act, a bank shall indicate the policy for handling transactions relating to deposits, etc. and other business specified by the Commissioner of the Financial Services Agency"]
 def «第二十六条第一項_方針を示す義務» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第二十六条第一項_公告及び掲示をするとき» w «銀行» «事項» then
@@ -109,13 +110,13 @@ instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Re
 /-! ## 第二項 -/
 
 /-- 第二項: 法第三十八条第二項の銀行（同条第一項の場合において、第五十七条第一号の公告方法を定めている銀行）が、
-同項の規定による閲覧に供する措置をするとき（その事項について自動公衆送信により閲覧に供し始めた。）。 -/
-@[provision "26/2"]
+同項の規定による閲覧に供する措置をするとき（その事項について自動公衆送信により閲覧に供した。）。 -/
+@[provision "26/2", term "法第三十八条第二項の銀行は、同項の規定による閲覧に供する措置をするとき" en "the bank referred to in Article 38(2) of the Act takes the measure for public inspection under that paragraph"]
 def «第二十六条第二項_閲覧に供する措置をするとき» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   «第三十八条第一項の場合» w.«to第三十八条の事実» «銀行» «事項» ∧
   «第三十八条第二項_第五十七条第一号の公告方法を定めている» w.«to第三十八条の事実» «銀行» ∧
-  (w.«第三十八条_自動公衆送信により閲覧に供し始めた日» «事項»).isSome = true
+  w.«第三十八条_自動公衆送信により閲覧に供した» «事項» = true
 
 instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
     Decidable («第二十六条第二項_閲覧に供する措置をするとき» w b x) := by
@@ -123,7 +124,7 @@ instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Re
 
 /-- 第二項: 法第三十八条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、当該銀行のウェブサイトに
 掲載する方法によりしなければならない（期限の定めなし。公衆に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "26/2", term "廃業等の閲覧のウェブサイト掲載" paraphrase "当該銀行のウェブサイトに掲載する方法によりしなければならない" en "posting on the bank's website for public inspection upon discontinuance"]
+@[provision "26/2", term "法第三十八条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、当該銀行のウェブサイトに掲載する方法によりしなければならない" en "when taking the measure for public inspection under Article 38(2) of the Act, the bank referred to in that paragraph must do so by posting on its website"]
 def «第二十六条第二項_ウェブサイト掲載義務» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第二十六条第二項_閲覧に供する措置をするとき» w «銀行» «事項» then

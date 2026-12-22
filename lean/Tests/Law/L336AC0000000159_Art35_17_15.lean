@@ -23,11 +23,9 @@ def «販売店の義務» : Duty «民法».«人» «国家行政組織法».�
 def «役務事業者の義務» : Duty «民法».«人» «国家行政組織法».«行政機関» :=
   { obligor := .person «役務事業者», owedTo := .none, deadline := .continuing }
 
-example : «関係販売業者の措置の義務» («状況» false false) «販売店» = some «販売店の義務» := by decide
-example : «関係販売業者の措置の義務» («状況» false false) «役務事業者» = none := by decide
-example : «関係役務提供事業者の措置の義務» («状況» false false) «役務事業者» = some «役務事業者の義務» := by decide
-example : «関係役務提供事業者の措置の義務» («状況» false false) «販売店» = none := by decide
-example : «関係販売業者の措置の義務» «非加盟店» «販売店» = none := by decide
+example : «措置の義務» («状況» false false) «販売店» = some «販売店の義務» := by decide
+example : «措置の義務» («状況» false false) «役務事業者» = some «役務事業者の義務» := by decide
+example : «措置の義務» «非加盟店» «販売店» = none := by decide
 
 example : «措置の義務を満たす» («状況» true false) «販売店» := by decide
 example : ¬ «措置の義務を満たす» («状況» false false) «販売店» := by decide
@@ -37,10 +35,9 @@ example : «措置の義務を満たす» «非加盟店» «販売店» := by d
 example : ¬ «措置の義務を満たす» («状況» true false) «役務事業者» := by decide
 example : «措置の義務を満たす» («状況» true true) «役務事業者» := by decide
 
-#vector «関係販売業者の措置の義務» («状況» false false) «販売店»
-#vector «関係販売業者の措置の義務» «非加盟店» «販売店»
-#vector «関係役務提供事業者の措置の義務» («状況» false false) «役務事業者»
-#vector «関係役務提供事業者の措置の義務» («状況» false false) «販売店»
+#vector «措置の義務» («状況» false false) «販売店»
+#vector «措置の義務» «非加盟店» «販売店»
+#vector «措置の義務» («状況» false false) «役務事業者»
 #vector «措置の義務を満たす» («状況» true false) «販売店»
 #vector «措置の義務を満たす» («状況» false false) «販売店»
 #vector «措置の義務を満たす» («状況» false false) «役務事業者»

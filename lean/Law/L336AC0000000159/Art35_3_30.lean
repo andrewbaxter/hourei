@@ -41,7 +41,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 登録個別信用購入あつせん業者がその名義を他人に使用させて営業を営ませる一の場合。 -/
-@[provision "35_3_30/1", entity]
+@[provision "35_3_30/1", term "名義" en "name (one case of letting it be used)", entity]
 structure «第三十五条の三の三十の名義の使用» where
   deriving Repr, DecidableEq
 
@@ -58,14 +58,16 @@ structure «第三十五条の三の三十の事実» extends «個別信用購�
   購入あつせんに当たるかは第二条第四項による。）。 -/
   «第三十五条の三の三十_名義をもつて業として行う取引» :
     Ref «第三十五条の三の三十の名義の使用» → List (Ref «取引»)
-attribute [provision "35_3_30/1", term "他人" context "名義貸しの禁止（個別信用購入あつせん）" en "other person"] «割賦販売法».«第三十五条の三の三十の事実».«第三十五条の三の三十_名義を使用して営業を営む者»
+attribute [provision "35_3_30/1", term "自己の名義をもつて" en "under one's own name (the cases of letting one's name be used)"] «割賦販売法».«第三十五条の三の三十の事実».«第三十五条の三の三十_名義の使用»
+attribute [provision "35_3_30/1", term "業として" en "as a business (the transactions carried on under the name)"] «割賦販売法».«第三十五条の三の三十の事実».«第三十五条の三の三十_名義をもつて業として行う取引»
+attribute [provision "35_3_30/1", term "他人" en "other person"] «割賦販売法».«第三十五条の三の三十の事実».«第三十五条の三の三十_名義を使用して営業を営む者»
 
 /-! ## 第一項 -/
 
 /-- 第一項: 当該名義をもつて営む営業が個別信用購入あつせんを業とするものである（その営業として行う取引の
 うちに、第二条第四項の個別信用購入あつせんに当たり、第三十五条の三の六十第二項の適用除外に当たらないものが
 ある。）。 -/
-@[provision "35_3_30/1"]
+@[provision "35_3_30/1", term "個別信用購入あつせんを業として営" en "conduct individual credit purchase intermediation as a business"]
 def «第三十五条の三の三十_名義をもつて個別信用購入あつせんを業として営む» (w : «第三十五条の三の三十の事実»)
     (u : Ref «第三十五条の三の三十の名義の使用») : Prop :=
   ∃ t ∈ w.«第三十五条の三の三十_名義をもつて業として行う取引» u,
@@ -78,7 +80,7 @@ instance (w : «第三十五条の三の三十の事実») (u : Ref «第三十�
 
 /-- 第一項: 自己の名義をもつて他人に個別信用購入あつせんを業として営ませること。名義を使用する者がその者
 自身でなく（他人であり）、その者が当該名義をもつて個別信用購入あつせんを業として営む。 -/
-@[provision "35_3_30/1"]
+@[provision "35_3_30/1", term "自己の名義をもつて、他人に個別信用購入あつせんを業として営ませ" en "let another person conduct individual credit purchase intermediation as a business under one's own name"]
 def «第三十五条の三の三十_自己の名義をもつて他人に営ませる» (w : «第三十五条の三の三十の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   ∃ u ∈ w.«第三十五条の三の三十_名義の使用» «登録個別信用購入あつせん業者»,
@@ -92,7 +94,7 @@ instance (w : «第三十五条の三の三十の事実») (p : Ref «民法».�
 /-- 第一項: 登録個別信用購入あつせん業者は、自己の名義をもつて、他人に個別信用購入あつせんを業として
 営ませてはならない。この禁止に違反する: 登録個別信用購入あつせん業者が、自己の名義をもつて、他人に
 個別信用購入あつせんを業として営ませた。 -/
-@[provision "35_3_30/1", term "名義貸しの禁止" context "登録個別信用購入あつせん業者" paraphrase "自己の名義をもつて、他人に個別信用購入あつせんを業として営ませてはならない" en "prohibition of name lending"]
+@[provision "35_3_30/1", term "登録個別信用購入あつせん業者は、自己の名義をもつて、他人に個別信用購入あつせんを業として営ませてはならない" en "a registered individual credit purchase intermediary must not let another person conduct individual credit purchase intermediation as a business under its own name"]
 def «第三十五条の三の三十の禁止に違反する» (w : «第三十五条の三の三十の事実»)
     («登録個別信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«登録個別信用購入あつせん業者» w.«to個別信用購入あつせんの登録に関する事実»

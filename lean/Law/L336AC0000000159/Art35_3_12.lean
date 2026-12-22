@@ -21,10 +21,11 @@ import Law.L336AC0000000159.Art35_3_10
   三の十の `«受領契約の個別信用購入あつせん業者»`・`«受領契約の販売業者等»` で判断する。
 * 状況 `«第三十五条の三の十二の事実»` は第三十五条の三の十の `«申込みの撤回等の事実»` を拡張する。
   特定商取引に関する法律の過量販売に当たるか、同法の規定による撤回又は解除とその時期は取引（特定契約）の事実、
-  特別の事情は取引と申込者等の事実、本条の申込みの撤回等をした日は受領契約と申込者等の事実、交付を受けた金額・
-  受領している金銭とそれらの返還は受領契約の事実とする。
+  特別の事情は取引と申込者等の事実、本条の申込みの撤回等があつた時（日）は受領契約と申込者等の事実、交付を受けた
+  金額・金銭を受領しているか・それらの返還は受領契約の事実とする。同法の規定による撤回又は解除は、本条の申込みの
+  撤回等があつた時前のもの（第四項・第五項ただし書）と時以後のもの（第七項）を別の事実とする。
 * 第八項の特約は実体 `«第三十五条の三の十二の特約»` とし、その受領契約、規定に反するか、申込者等に不利かを問う
-  （第三十五条の三の十第十五項と同じ形）。
+  （第三十五条の三の十第十五項と同じ形）。特約に係る受領契約は、第八項の「申込者等」を定める受領契約である。
 * 本条の「特定契約」は第三十五条の三の五の特定契約とは別の語（本条限り）であり、本条の名前空間に置く。
 
 参照符号化からの変更:
@@ -57,11 +58,12 @@ import Law.L336AC0000000159.Art35_3_10
   あつたことを要件とするので、第一項の権利（`«第一項_申込みの撤回等を行うことができる»`）と第八項
   （`«第八項_特約は無効»`）を、受領契約がそのいずれにも当たらないこと（第三十五条の三の五の
   `«第三十五条の三の六十第二項の適用除外に当たる»`・`«第三十五条の三の六十第三項の適用除外に当たる»` を呼ぶ
-  `«第三十五条の三の六十第二項又は第三項の適用除外に当たる»`、第三十五条の三の十）で限定する（条件を先に置く。）。本条の語 `«特定契約»` は
+  `«第三十五条の三の六十第二項の適用除外に当たる»`・`«第三十五条の三の六十第三項の適用除外に当たる»`、第三十五条の三の十）で限定する（条件を先に置く。）。本条の語 `«特定契約»` は
   限定しない（定義であつて、適用除外は規定の適用の問題である。）。
 -/
 
 -- lint: allow duty-form 35_3_12/2 第二項の「一年以内に行使しなければならない」は権利の行使期間の制限であり、何者かに行為を義務付けるものではない（期間を過ぎれば第一項の権利を行使できない。`«第二項_期間内である»`）。
+-- lint: allow reference 35_3_12/2 第二項は第一項の権利の行使期間を定めるものであり、第一項の規則（`«第一項_申込みの撤回等を行うことができる»`）がこの期間を呼ぶ（第二項から第一項を呼べば循環する。）。
 -- lint: allow reference 35_3_12/8 第八項は第一項から第四項まで及び第六項の規定に反する特約の有無を問うものであり、各項の効果は判断しない（特約の内容は入力。適用の範囲は第一項の特定契約で画する。）。
 
 open Horei
@@ -74,26 +76,14 @@ namespace «第三十五条の三の十二»
 
 /-! ## 事実 -/
 
-/-- 特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定による特定
-契約の申込みの撤回又は解除の有無と、その時期。 -/
-@[provision "35_3_12/4"]
-inductive «特定商取引に関する法律の規定による撤回等» where
-  /-- 本条の申込みの撤回等があつた時前に撤回され、又は解除された。 -/
-  | «申込みの撤回等があつた時前»
-  /-- 本条の申込みの撤回等があつた時以後に撤回され、又は解除された。 -/
-  | «申込みの撤回等があつた時以後»
-  /-- 撤回も解除もされていない。 -/
-  | «されていない»
-  deriving Repr, DecidableEq
-
 /-- 第八項: 受領契約又は特定契約に係る一の特約。 -/
-@[provision "35_3_12/8", entity]
+@[provision "35_3_12/8", term "特約" en "special agreement", entity]
 structure «第三十五条の三の十二の特約» where
   deriving Repr, DecidableEq
 
-/-- 第三十五条の三の十二の判断に必要な事実: 販売契約等が過量販売に当たるか、特別の事情、本条の申込みの撤回等をした
-日、特定商取引に関する法律の規定による撤回等、撤回等に伴う返還、第八項の特約。 -/
-@[provision "35_3_12/1", situation]
+/-- 第三十五条の三の十二の判断に必要な事実: 販売契約等が過量販売に当たるか、特別の事情、本条の申込みの撤回等が
+あつた時、特定商取引に関する法律の規定による撤回又は解除とその時期、撤回等に伴う返還、第八項の特約。 -/
+@[provision "35_3_12", situation]
 structure «第三十五条の三の十二の事実» extends «申込みの撤回等の事実» where
   /-- 販売契約等（取引）が特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に
   該当するか。 -/
@@ -101,38 +91,45 @@ structure «第三十五条の三の十二の事実» extends «申込みの撤�
   /-- 第一項ただし書: その者に当該特定契約（取引）の締結を必要とする特別の事情があつたか（判断を入力する）。 -/
   «申込者等に特定契約の締結を必要とする特別の事情があつた» :
     («特定契約» : Ref «取引») → («申込者等» : Ref «民法».«人») → Bool
-  /-- その者がその受領契約について本条の申込みの撤回等の意思表示をした日（していなければ none）。 -/
+  /-- その者がその受領契約について本条の申込みの撤回等をした時（日。していなければ none）。 -/
   «第三十五条の三の十二の申込みの撤回等をした日» :
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») → («申込者等» : Ref «民法».«人») → Option Date
-  /-- 特定商取引に関する法律の規定による特定契約（取引）の申込みの撤回又は解除の有無と時期。 -/
-  «特定商取引に関する法律の規定による特定契約の撤回等» : Ref «取引» → «特定商取引に関する法律の規定による撤回等»
+  /-- 第四項・第五項ただし書: 本条の申込みの撤回等があつた時前に特定商取引に関する法律の規定により特定契約（取引）の
+  申込みが撤回され、又は特定契約が解除されたか。 -/
+  «第三十五条の三の十二_申込みの撤回等があつた時前に特定商取引に関する法律の規定により撤回され又は解除された» :
+    Ref «取引» → Bool
+  /-- 第七項: 本条の申込みの撤回等があつた時以後、特定商取引に関する法律の規定により特定契約（取引）の申込みが
+  撤回され又は特定契約が解除されたか。 -/
+  «第三十五条の三の十二_申込みの撤回等があつた時以後に特定商取引に関する法律の規定により撤回され又は解除された» :
+    Ref «取引» → Bool
   /-- 第五項: 販売業者等がその受領契約の個別信用購入あつせん業者から既に交付を受けた代金又は対価の全部又は一部に
   相当する金額（円）。 -/
   «第三十五条の三の十二_販売業者等が交付を受けた金額» : Ref «個別信用購入あつせん関係受領契約» → Nat
   /-- 第五項: 本条の申込みの撤回等に伴い、販売業者等がその金額を個別信用購入あつせん業者に返還したか。 -/
   «第三十五条の三の十二_販売業者等が交付を受けた金額を返還した» : Ref «個別信用購入あつせん関係受領契約» → Bool
-  /-- 第六項: 個別信用購入あつせん業者が申込者等から受領契約に関連して受領している金銭の額（円）。 -/
-  «第三十五条の三の十二_個別信用購入あつせん業者が申込者等から受領している金銭の額» :
-    Ref «個別信用購入あつせん関係受領契約» → Nat
+  /-- 第六項: 個別信用購入あつせん業者が申込者等から受領契約に関連して金銭を受領しているか。 -/
+  «第三十五条の三の十二_個別信用購入あつせん業者が申込者等から金銭を受領している» :
+    Ref «個別信用購入あつせん関係受領契約» → Bool
   /-- 第六項: 個別信用購入あつせん業者が速やかに返還したか（判断を入力する）。 -/
   «第三十五条の三の十二_個別信用購入あつせん業者が速やかに返還した» : Ref «個別信用購入あつせん関係受領契約» → Bool
-  /-- 第八項: その特約が係る受領契約。 -/
+  /-- 第八項: その特約がどの受領契約の申込者等に係るものか。 -/
   «第三十五条の三の十二の特約に係る受領契約» : Ref «第三十五条の三の十二の特約» → Ref «個別信用購入あつせん関係受領契約»
   /-- 第八項: その特約が第一項から第四項まで又は第六項の規定に反するものか。 -/
   «第三十五条の三の十二第八項に掲げる規定に反する特約である» : Ref «第三十五条の三の十二の特約» → Bool
   /-- 第八項: その特約が申込者等に不利なものであるか。 -/
   «第三十五条の三の十二第八項の特約が申込者等に不利である» : Ref «第三十五条の三の十二の特約» → Bool
-attribute [provision "35_3_12/1", term "特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当する" paraphrase "特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの" en "falls under a contract listed in the items of Article 9-2(1) or Article 24-2(1) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当する»
-attribute [provision "35_3_12/1", term "当該特定契約の締結を必要とする特別の事情があつた" paraphrase "当該特定契約の締結を必要とする特別の事情があつた" en "there were special circumstances requiring the specified contract"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«申込者等に特定契約の締結を必要とする特別の事情があつた»
-attribute [provision "35_3_12/7", term "申込みの撤回等をした日" paraphrase "申込みの撤回等があつた時" en "date of the withdrawal or cancellation"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二の申込みの撤回等をした日»
-attribute [provision "35_3_12/4", term "特定商取引に関する法律の規定による特定契約の申込みの撤回又は解除" paraphrase "特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された" en "withdrawal or cancellation of the specified contract under the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«特定商取引に関する法律の規定による特定契約の撤回等»
+attribute [provision "35_3_12/1", term "特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当する" en "falls under a contract listed in the items of Article 9-2(1) or Article 24-2(1) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当する»
+attribute [provision "35_3_12/1", term "当該特定契約の締結を必要とする特別の事情があつた" en "there were special circumstances requiring the specified contract"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«申込者等に特定契約の締結を必要とする特別の事情があつた»
+attribute [provision "35_3_12/7", term "申込みの撤回等があつた時" en "time when the withdrawal or cancellation was made"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二の申込みの撤回等をした日»
+attribute [provision "35_3_12/4", term "申込みの撤回等があつた時前に特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された" en "before the withdrawal or cancellation, the offer for the specified contract was withdrawn, or the specified contract was cancelled, under Article 9(1), 9-2(1), 24(1) or 24-2(1) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_申込みの撤回等があつた時前に特定商取引に関する法律の規定により撤回され又は解除された»
+attribute [provision "35_3_12/7", term "申込みの撤回等があつた時以後、特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され又は当該特定契約が解除された" en "after the withdrawal or cancellation, the offer for the specified contract was withdrawn or the specified contract was cancelled under Article 9(1), 9-2(1), 24(1) or 24-2(1) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_申込みの撤回等があつた時以後に特定商取引に関する法律の規定により撤回され又は解除された»
 attribute [provision "35_3_12/5", term "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額" actor "個別信用購入あつせん関係販売業者" en "amount corresponding to all or part of the price or consideration received from the intermediary"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_販売業者等が交付を受けた金額»
-attribute [provision "35_3_12/5", term "交付を受けた金額を返還した" paraphrase "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還し" actor "個別信用購入あつせん関係販売業者" en "the seller or service provider has returned the amount received to the intermediary"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_販売業者等が交付を受けた金額を返還した»
-attribute [provision "35_3_12/6", term "申込者等から当該個別信用購入あつせん関係受領契約に関連して受領している金銭の額" paraphrase "申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領している" actor "個別信用購入あつせん業者" en "amount of money the intermediary has received from the applicant in connection with the receipt contract"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_個別信用購入あつせん業者が申込者等から受領している金銭の額»
-attribute [provision "35_3_12/6", term "速やかに、これを返還した" paraphrase "当該申込者等に対し、速やかに、これを返還し" actor "個別信用購入あつせん業者" en "the intermediary has promptly returned the money"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_個別信用購入あつせん業者が速やかに返還した»
-attribute [provision "35_3_12/8", term "特約に係る受領契約" paraphrase "規定に反する特約" en "receipt contract the special agreement belongs to"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二の特約に係る受領契約»
-attribute [provision "35_3_12/8", term "第一項から第四項まで及び第六項の規定に反する特約である" paraphrase "第一項から第四項まで及び第六項の規定に反する特約" en "is a special agreement contrary to the provisions listed in paragraph 8"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二第八項に掲げる規定に反する特約である»
-attribute [provision "35_3_12/8", term "申込者等に不利なものである" paraphrase "申込者等に不利なもの" en "the special agreement is disadvantageous to the applicant"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二第八項の特約が申込者等に不利である»
+attribute [provision "35_3_12/5", term "返還し" actor "個別信用購入あつせん関係販売業者" en "returned"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_販売業者等が交付を受けた金額を返還した»
+attribute [provision "35_3_12/6", term "申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領している" actor "個別信用購入あつせん業者" en "has received money from the applicant in connection with the receipt contract"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_個別信用購入あつせん業者が申込者等から金銭を受領している»
+attribute [provision "35_3_12/6", term "速やかに、これを返還し" actor "個別信用購入あつせん業者" en "promptly returned it"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二_個別信用購入あつせん業者が速やかに返還した»
+attribute [provision "35_3_12/8", term "申込者等" en "the applicant (whose receipt contract the special agreement concerns)"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二の特約に係る受領契約»
+attribute [provision "35_3_12/8", term "第一項から第四項まで及び第六項の規定に反する" en "is contrary to the provisions of paragraphs 1 to 4 and 6"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二第八項に掲げる規定に反する特約である»
+attribute [provision "35_3_12/8", term "申込者等に不利な" en "disadvantageous to the applicant"] «割賦販売法».«第三十五条の三の十二».«第三十五条の三の十二の事実».«第三十五条の三の十二第八項の特約が申込者等に不利である»
 
 /-! ## 他の法律の語 -/
 
@@ -154,11 +151,12 @@ instance (w : «第三十五条の三の十二の事実») (t : Ref «取引») 
 /-- 第四項・第五項ただし書: 申込みの撤回等があつた時前に特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条
 第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された（同法が
 符号化されるまでは取引の入力による。）。 -/
-@[provision "35_3_12/4", term "特定商取引に関する法律の規定による特定契約の申込みの撤回又は解除"
-    en "withdrawal or cancellation under the Act on Specified Commercial Transactions" status "external"]
+@[provision "35_3_12/4", term "申込みの撤回等があつた時前に特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された"
+    en "before the withdrawal or cancellation, withdrawn or cancelled under the Act on Specified Commercial Transactions"
+    status "external"]
 def «特定商取引に関する法律の規定により申込みの撤回等があつた時前に撤回され又は解除された»
     (w : «第三十五条の三の十二の事実») (t : Ref «取引») : Prop :=
-  w.«特定商取引に関する法律の規定による特定契約の撤回等» t = .«申込みの撤回等があつた時前»
+  w.«第三十五条の三の十二_申込みの撤回等があつた時前に特定商取引に関する法律の規定により撤回され又は解除された» t = true
 
 instance (w : «第三十五条の三の十二の事実») (t : Ref «取引») :
     Decidable («特定商取引に関する法律の規定により申込みの撤回等があつた時前に撤回され又は解除された» w t) := by
@@ -167,12 +165,12 @@ instance (w : «第三十五条の三の十二の事実») (t : Ref «取引») 
 -- PLACEHOLDER 351AC0000000057:24/1 «第三十五条の三の十二».«特定商取引に関する法律の規定により申込みの撤回等があつた時以後に撤回され又は解除された»
 /-- 第七項: 申込みの撤回等があつた時以後、特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は
 第二十四条の二第一項の規定により当該特定契約の申込みが撤回され又は当該特定契約が解除された（取引の入力による。）。 -/
-@[provision "35_3_12/7", term "申込みの撤回等があつた時以後の特定商取引に関する法律の規定による撤回又は解除"
-    en "withdrawal or cancellation under the Act on Specified Commercial Transactions after the withdrawal"
+@[provision "35_3_12/7", term "申込みの撤回等があつた時以後、特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され又は当該特定契約が解除された"
+    en "after the withdrawal or cancellation, withdrawn or cancelled under the Act on Specified Commercial Transactions"
     status "external"]
 def «特定商取引に関する法律の規定により申込みの撤回等があつた時以後に撤回され又は解除された»
     (w : «第三十五条の三の十二の事実») (t : Ref «取引») : Prop :=
-  w.«特定商取引に関する法律の規定による特定契約の撤回等» t = .«申込みの撤回等があつた時以後»
+  w.«第三十五条の三の十二_申込みの撤回等があつた時以後に特定商取引に関する法律の規定により撤回され又は解除された» t = true
 
 instance (w : «第三十五条の三の十二の事実») (t : Ref «取引») :
     Decidable («特定商取引に関する法律の規定により申込みの撤回等があつた時以後に撤回され又は解除された» w t) := by
@@ -184,7 +182,8 @@ instance (w : «第三十五条の三の十二の事実») (t : Ref «取引») 
 関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの（以下この条において「特定
 契約」という。）に係る受領契約である（第三十五条の三の十第一項各号に掲げる場合であり、その取引が過量販売に
 当たる。）。 -/
-@[provision "35_3_12/1", term "特定契約" context "第三十五条の三の十二" en "specified contract (Art. 35-3-12)"]
+@[provision "35_3_12/1", term "当該各号の個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約であつて特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの（以下この条において「特定契約」という"
+    en "the individual credit purchase intermediation-related sales or service contract under the relevant item that falls under a contract listed in the items of Art. 9-2(1) or 24-2(1) of the Act on Specified Commercial Transactions (\"specified contract\" in this Article)"]
 def «特定契約» (w : «第三十五条の三の十二の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第三十五条の三の十».«第一項各号に掲げる場合» w.«to申込みの撤回等の事実» c ∧
   «特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約» w
@@ -208,7 +207,8 @@ instance (w : «第三十五条の三の十二の事実») (p : Ref «民法».�
 
 /-- 第二項: 前項の規定による権利は、当該個別信用購入あつせん関係受領契約の締結の時から一年以内に行使しなければならない
 （`asOf` の日がその期間内である。受領契約が締結されていなければ期間は進行しない。）。 -/
-@[provision "35_3_12/2", term "申込みの撤回等の行使期間" context "過量販売" paraphrase "締結の時から一年以内に行使しなければならない" en "period for exercising the right of withdrawal"]
+@[provision "35_3_12/2", term "前項の規定による権利は、当該個別信用購入あつせん関係受領契約の締結の時から一年以内に行使しなければならない"
+    en "The right under the preceding paragraph must be exercised within one year from the conclusion of the receipt contract"]
 def «第二項_期間内である» (asOf : Date) (w : «第三十五条の三の十二の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   w.«個別信用購入あつせん関係受領契約を締結した» c = true →
@@ -221,10 +221,12 @@ instance (asOf : Date) (w : «第三十五条の三の十二の事実») (c : Re
 /-- 第一項: 第三十五条の三の十第一項各号に掲げる場合において、当該各号に定める者（申込者等）は、特定契約に係る個別信用
 購入あつせん関係受領契約の申込みの撤回又は解除（申込みの撤回等）を行うことができる。ただし、特別の事情があつたときは、
 この限りでない（`asOf` の日において。第二項の期間内に限る。）。 -/
-@[provision "35_3_12/1", term "申込みの撤回等" context "過量販売に係る個別信用購入あつせん関係受領契約" en "withdrawal or cancellation of a receipt contract for an excessive-quantity sale"]
+@[provision "35_3_12/1", term "第三十五条の三の十第一項各号に掲げる場合において、当該各号に定める者（以下この条において「申込者等」という。）は、当該各号の個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約であつて特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの（以下この条において「特定契約」という。）に係る個別信用購入あつせん関係受領契約の申込みの撤回又は特定契約に係る個別信用購入あつせん関係受領契約の解除（以下この条において「申込みの撤回等」という。）を行うことができる。ただし、申込者等に当該特定契約の締結を必要とする特別の事情があつたときは、この限りでない"
+    en "In the cases listed in the items of Art. 35-3-10(1), the person specified in the item (\"applicant\") may withdraw the offer for, or cancel, the receipt contract for a sales or service contract under the item that falls under a contract listed in Art. 9-2(1) or 24-2(1) of the Act on Specified Commercial Transactions (\"specified contract\") (\"withdrawal or cancellation\"); this does not apply where the applicant had special circumstances requiring the specified contract"]
 def «第一項_申込みの撤回等を行うことができる» (asOf : Date) (w : «第三十五条の三の十二の事実»)
     («申込者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  ¬ «第三十五条の三の六十第二項又は第三項の適用除外に当たる» w.«to申込みの撤回等の事実» c ∧
+  ¬ («割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∨
+    «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)) ∧
   «特定契約» w c ∧
   «第三十五条の三の十».«申込者等» w.«to申込みの撤回等の事実» c «申込者等» ∧
   ¬ «ただし書» w «申込者等» c ∧ «第二項_期間内である» asOf w c
@@ -235,7 +237,7 @@ instance (asOf : Date) (w : «第三十五条の三の十二の事実») (p : Re
   unfold «第一項_申込みの撤回等を行うことができる»; infer_instance
 
 /-- 第一項の規定による申込みの撤回等があつた（申込者等が撤回等をした日に行うことができた。）。 -/
-@[provision "35_3_12/1"]
+@[provision "35_3_12/3", term "申込みの撤回等があつた" en "a withdrawal or cancellation has been made"]
 def «申込みの撤回等があつた» (w : «第三十五条の三の十二の事実») («申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ∃ d, w.«第三十五条の三の十二の申込みの撤回等をした日» c «申込者等» = some d ∧
@@ -249,7 +251,8 @@ instance (w : «第三十五条の三の十二の事実») (p : Ref «民法».�
 
 /-- 第三項: 申込みの撤回等があつた場合においては、個別信用購入あつせん業者（その受領契約の個別信用購入あつせん業者）は、
 当該申込みの撤回等に伴う損害賠償又は違約金の支払を請求することができない。 -/
-@[provision "35_3_12/3", term "損害賠償等の請求の制限" context "過量販売に係る申込みの撤回等" paraphrase "当該申込みの撤回等に伴う損害賠償又は違約金の支払を請求することができない" en "no claim for damages or penalties upon withdrawal"]
+@[provision "35_3_12/3", term "申込みの撤回等があつた場合においては、個別信用購入あつせん業者は、当該申込みの撤回等に伴う損害賠償又は違約金の支払を請求することができない"
+    en "Where a withdrawal or cancellation has been made, the intermediary may not claim damages or a penalty in connection with it"]
 def «第三項_損害賠償又は違約金の支払を請求することができない» (w : «第三十五条の三の十二の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
@@ -261,28 +264,19 @@ instance (w : «第三十五条の三の十二の事実») (p q : Ref «民法»
     Decidable («第三項_損害賠償又は違約金の支払を請求することができない» w p q c) := by
   unfold «第三項_損害賠償又は違約金の支払を請求することができない»; infer_instance
 
-/-- 第四項ただし書・第五項ただし書: 申込みの撤回等があつた時前に特定商取引に関する法律の規定により特定契約の申込みが
-撤回され、又は解除された場合。 -/
-@[provision "35_3_12/4"]
-def «第四項ただし書» (w : «第三十五条の三の十二の事実») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
-  «特定商取引に関する法律の規定により申込みの撤回等があつた時前に撤回され又は解除された» w
-    («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)
-
-instance (w : «第三十五条の三の十二の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («第四項ただし書» w c) := by
-  unfold «第四項ただし書»; infer_instance
-
 /-- 第四項: 個別信用購入あつせん業者は、申込みの撤回等があつた場合には、既に販売業者等への交付をしたときにおいても、
 申込者等に対し、交付をした代金又は対価の全部又は一部に相当する金額その他当該個別信用購入あつせんにより得られた
 利益に相当する金銭の支払を請求することができない。ただし、申込みの撤回等があつた時前に特定商取引に関する法律の
 規定により特定契約の申込みが撤回され、又は解除された場合は、この限りでない。 -/
-@[provision "35_3_12/4", term "交付をした金額等の請求の制限" context "過量販売に係る申込みの撤回等" paraphrase "当該個別信用購入あつせんにより得られた利益に相当する金銭の支払を請求することができない" en "no claim for amounts paid to the seller upon withdrawal"]
+@[provision "35_3_12/4", term "個別信用購入あつせん業者は、申込みの撤回等があつた場合には、既に商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額の個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者への交付をしたときにおいても、申込者等に対し、当該個別信用購入あつせん関係販売業者又は当該個別信用購入あつせん関係役務提供事業者に対して交付をした当該商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額その他当該個別信用購入あつせんにより得られた利益に相当する金銭の支払を請求することができない。ただし、申込みの撤回等があつた時前に特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された場合は、この限りでない"
+    en "Even where it has already paid the seller or service provider, the intermediary may not claim from the applicant the amount paid or any money corresponding to the benefit obtained by the intermediation; this does not apply where the specified contract was withdrawn or cancelled under the Act on Specified Commercial Transactions before the withdrawal or cancellation"]
 def «第四項_交付をした金額等の支払を請求することができない» (w : «第三十五条の三の十二の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
   «申込みの撤回等があつた» w «申込者等» c ∧
   «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
-  ¬ «第四項ただし書» w c
+  ¬ «特定商取引に関する法律の規定により申込みの撤回等があつた時前に撤回され又は解除された» w
+    («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c)
 
 instance (w : «第三十五条の三の十二の事実») (p q : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») :
@@ -293,7 +287,8 @@ instance (w : «第三十五条の三の十二の事実») (p q : Ref «民法»
 申込みの撤回等があつた場合において、個別信用購入あつせん業者から既に交付を受けたときは、当該個別信用購入あつせん業者
 に対し、交付を受けた金額を返還しなければならない（期限の定めがない。）。ただし、第四項ただし書と同じ場合は、この
 限りでない。 -/
-@[provision "35_3_12/5", term "交付を受けた金額の返還" context "過量販売に係る申込みの撤回等" paraphrase "当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還しなければならない" en "refund by the seller to the intermediary upon withdrawal"]
+@[provision "35_3_12/5", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者は、申込みの撤回等があつた場合において、個別信用購入あつせん業者から既に商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額の交付を受けたときは、当該個別信用購入あつせん業者に対し、当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還しなければならない。ただし、申込みの撤回等があつた時前に特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され、又は当該特定契約が解除された場合は、この限りでない"
+    en "Where a withdrawal or cancellation has been made and the seller or service provider has already received from the intermediary an amount corresponding to the price or consideration, it must return that amount to the intermediary; this does not apply where the specified contract was withdrawn or cancelled under the Act on Specified Commercial Transactions before the withdrawal or cancellation"]
 def «第五項の義務» (w : «第三十五条の三の十二の事実»)
     («販売業者等» «個別信用購入あつせん業者» «申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -301,13 +296,15 @@ def «第五項の義務» (w : «第三十五条の三の十二の事実»)
       «受領契約の販売業者等» w.«to申込みの撤回等の事実» c «販売業者等» ∧
       «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
       0 < w.«第三十五条の三の十二_販売業者等が交付を受けた金額» c ∧
-      ¬ «第四項ただし書» w c then
+      ¬ «特定商取引に関する法律の規定により申込みの撤回等があつた時前に撤回され又は解除された» w
+        («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) then
     some { obligor := .person «販売業者等», owedTo := .person «個別信用購入あつせん業者»,
            deadline := .continuing }
   else none
 
 /-- 第五項の義務が生じたときは、返還した。 -/
-@[provision "35_3_12/5"]
+@[provision "35_3_12/5", term "当該個別信用購入あつせん業者に対し、当該交付を受けた商品若しくは権利の代金又は役務の対価の全部又は一部に相当する金額を返還し"
+    en "returned the amount received to the intermediary"]
 def «第五項の義務を履行した» (w : «第三十五条の三の十二の事実»)
     («販売業者等» «個別信用購入あつせん業者» «申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
@@ -321,19 +318,20 @@ instance (w : «第三十五条の三の十二の事実») (p q r : Ref «民法
 /-- 第六項: 個別信用購入あつせん業者（その受領契約の個別信用購入あつせん業者）は、申込みの撤回等があつた場合において、
 申込者等から当該受領契約に関連して金銭を受領しているときは、当該申込者等に対し、速やかに、これを返還しなければ
 ならない。 -/
-@[provision "35_3_12/6", term "受領した金銭の返還" context "過量販売に係る申込みの撤回等" paraphrase "当該申込者等に対し、速やかに、これを返還しなければならない" en "refund by the intermediary upon withdrawal"]
+@[provision "35_3_12/6", term "個別信用購入あつせん業者は、申込みの撤回等があつた場合において、申込者等から当該個別信用購入あつせん関係受領契約に関連して金銭を受領しているときは、当該申込者等に対し、速やかに、これを返還しなければならない"
+    en "Where a withdrawal or cancellation has been made and the intermediary has received money from the applicant in connection with the receipt contract, it must promptly return it to the applicant"]
 def «第六項の義務» (w : «第三十五条の三の十二の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «申込みの撤回等があつた» w «申込者等» c ∧
       «受領契約の個別信用購入あつせん業者» w.«to申込みの撤回等の事実» c «個別信用購入あつせん業者» ∧
-      0 < w.«第三十五条の三の十二_個別信用購入あつせん業者が申込者等から受領している金銭の額» c then
+      w.«第三十五条の三の十二_個別信用購入あつせん業者が申込者等から金銭を受領している» c = true then
     some { obligor := .person «個別信用購入あつせん業者», owedTo := .person «申込者等»,
            deadline := .promptly }
   else none
 
 /-- 第六項の義務が生じたときは、速やかに返還した。 -/
-@[provision "35_3_12/6"]
+@[provision "35_3_12/6", term "当該申込者等に対し、速やかに、これを返還し" en "promptly returned the money to the applicant"]
 def «第六項の義務を履行した» (w : «第三十五条の三の十二の事実»)
     («個別信用購入あつせん業者» «申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
@@ -350,7 +348,8 @@ instance (w : «第三十五条の三の十二の事実») (p q : Ref «民法»
 契約が解除された場合（同法第九条第六項・第二十四条第六項（準用する場合を含む。）中「金銭」とあるのは「金銭（割賦
 販売法第三十五条の三の二第一項に規定する個別信用購入あつせん業者から交付されたものを除く。）」と読み替えて適用
 する場合。読み替えられる同法の規定は未符号化。）。 -/
-@[provision "35_3_12/7", term "特定商取引に関する法律第九条第六項等の読替え" paraphrase "同法第九条第六項及び第二十四条第六項中" en "modified application of Art. 9(6) and 24(6) of the Act on Specified Commercial Transactions"]
+@[provision "35_3_12/7", term "申込みの撤回等があつた時以後、特定商取引に関する法律第九条第一項、第九条の二第一項、第二十四条第一項又は第二十四条の二第一項の規定により当該特定契約の申込みが撤回され又は当該特定契約が解除された場合においては、同法第九条第六項（同法第九条の二第三項において準用する場合を含む。）及び第二十四条第六項（同法第二十四条の二第三項において準用する場合を含む。）の規定の適用については、同法第九条第六項及び第二十四条第六項中「金銭」とあるのは、「金銭（割賦販売法第三十五条の三の二第一項に規定する個別信用購入あつせん業者から交付されたものを除く。）」とする"
+    en "Where, after the withdrawal or cancellation, the specified contract is withdrawn or cancelled under the Act on Specified Commercial Transactions, \"money\" in Art. 9(6) and 24(6) of that Act (including as applied mutatis mutandis) is read as \"money (excluding money paid by an individual credit purchase intermediary under Art. 35-3-2(1) of the Installment Sales Act)\""]
 def «第七項_読み替えて適用する場合» (w : «第三十五条の三の十二の事実») («申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «申込みの撤回等があつた» w «申込者等» c ∧
@@ -363,10 +362,12 @@ instance (w : «第三十五条の三の十二の事実») (p : Ref «民法».�
 
 /-- 第八項: 第一項から第四項まで及び第六項の規定に反する特約であつて申込者等に不利なものは、無効とする（その特約が係る
 受領契約が特定契約に係るものであり、その申込者等について）。 -/
-@[provision "35_3_12/8", term "特約の無効" context "第三十五条の三の十二" paraphrase "規定に反する特約であつて申込者等に不利なものは、無効とする" en "nullity of agreements contrary to the withdrawal provisions"]
+@[provision "35_3_12/8", term "第一項から第四項まで及び第六項の規定に反する特約であつて申込者等に不利なものは、無効とする"
+    en "A special agreement contrary to paragraphs 1 to 4 and 6 that is disadvantageous to the applicant is void"]
 def «第八項_特約は無効» (w : «第三十五条の三の十二の事実») («申込者等» : Ref «民法».«人»)
     (k : Ref «第三十五条の三の十二の特約») : Prop :=
-  ¬ «第三十五条の三の六十第二項又は第三項の適用除外に当たる» w.«to申込みの撤回等の事実» (w.«第三十五条の三の十二の特約に係る受領契約» k) ∧
+  ¬ («割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» (w.«第三十五条の三の十二の特約に係る受領契約» k)) ∨
+    «割賦販売法».«第三十五条の三の六十».«第三項の適用除外» w.«to申込みの撤回等の事実».«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» (w.«第三十五条の三の十二の特約に係る受領契約» k))) ∧
   «特定契約» w (w.«第三十五条の三の十二の特約に係る受領契約» k) ∧
   «第三十五条の三の十».«申込者等» w.«to申込みの撤回等の事実» (w.«第三十五条の三の十二の特約に係る受領契約» k)
     «申込者等» ∧

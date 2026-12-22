@@ -40,12 +40,12 @@ structure «第三十五条の三の五十八の事実» extends «第三十五�
   /-- その業者が、その機関（加入指定信用情報機関）の商号又は名称を公表しているか。 -/
   «第三十五条の三の五十八_加入指定信用情報機関の商号又は名称を公表している» :
     («加入業者» : Ref «民法».«人») → («加入指定信用情報機関» : Ref «民法».«人») → Bool
-attribute [provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称を公表している" paraphrase "加入指定信用情報機関の商号又は名称を公表しなければならない" en "publishes the trade name or name of its member designated credit information agency"] «割賦販売法».«第三十五条の三の五十八».«第三十五条の三の五十八の事実».«第三十五条の三の五十八_加入指定信用情報機関の商号又は名称を公表している»
+attribute [provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称を公表し" en "publishes the trade name or name of the member designated credit information agency"] «割賦販売法».«第三十五条の三の五十八».«第三十五条の三の五十八の事実».«第三十五条の三の五十八_加入指定信用情報機関の商号又は名称を公表している»
 
 /-- 第一項: 加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、加入指定信用情報機関の商号又は名称を
 公表しなければならない。基準日に、業者がその機関の加入業者であり、機関がその業者の加入指定信用情報機関である
 とき、業者が負う期限の定めのない継続的な義務（特定の者に対して負うものではない。）。 -/
-@[provision "35_3_58/1", term "加入指定信用情報機関の商号又は名称の公表" paraphrase "加入指定信用情報機関の商号又は名称を公表しなければならない" en "publication of the trade name of the member designated credit information agency"]
+@[provision "35_3_58/1", term "加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者は、加入指定信用情報機関の商号又は名称を公表しなければならない" en "a member comprehensive or individual credit purchase intermediary shall publish the trade name or name of its member designated credit information agency"]
 def «公表義務» («基準日» : Date) (w : «第三十五条の三の五十八の事実»)
     («加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者» «加入指定信用情報機関» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

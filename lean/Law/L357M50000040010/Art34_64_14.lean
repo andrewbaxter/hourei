@@ -12,10 +12,11 @@ import Law.L357M50000040010.Art13_6_7
 講じなければならない。
 
 * 銀行について同文を定める第十三条の六の七（Art13_6_7）と、電子決済等取扱業者について同文を定める第三十四条の
-  六十三の十八が符号化済み。「特別の非公開情報」の定義（括弧書を含む。）は同文なので、第十三条の六の七の情報の実体
-  `«第十三条の六の七_顧客に関する情報»` とその事実（本条では電子決済等代行業者が取り扱う電子決済等代行業の利用者に
-  関する情報として問う。「顧客」は「利用者」と読む。）及び定義 `«第十三条の六の七_個人である顧客に関する特別の
-  非公開情報»` を用いる。
+  六十三の十八が符号化済み。情報の実体 `«第十三条の六の七_顧客に関する情報»` とその事実（本条では電子決済等代行業者が
+  取り扱う電子決済等代行業の利用者に関する情報として問う。）は第十三条の六の七のものを用いるが、「個人である電子決済等
+  代行業の利用者に関する…特別の非公開情報」は本条の文言なので、本条の定義
+  `«第三十四条の六十四の十四_個人である利用者に関する特別の非公開情報»` とし、その中身（特別の情報であるか、業務上
+  知り得た公表されていない情報であるか）は同条の定義を呼ぶ。
 * 電子決済等代行業者は法第二条第二十二項の `«電子決済等代行業者»` で判断する。
 * 措置の内容（必要と認められる目的以外の目的のために利用しないことを確保するに足りるか）は判断を要するので
   `status "open"` の入力とし、主体の判定（`«第三十四条の六十四の十四の措置義務»`）と分ける。
@@ -44,14 +45,27 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 @[provision "34_64_14/1", situation]
 structure «第三十四条の六十四の十四の事実» extends «第十三条の六の七の事実», «電子決済等代行業の事実»
 
-/-- 第一項: その取り扱う個人である電子決済等代行業の利用者に関する特別の非公開情報（人種、信条、門地、本籍地、
-保健医療又は犯罪経歴についての情報その他の特別の情報で、その業務上知り得た公表されていないもの）を取り扱う。
-定義は第十三条の六の七と同文。 -/
-@[provision "34_64_14/1"]
+/-- 第一項: 個人である電子決済等代行業の利用者に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報
+その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）。情報が関する利用者が個人であり、特別の
+情報であり、その電子決済等代行業者がその業務上知り得た公表されていない情報である（第十三条の六の七の定義による。）。 -/
+@[provision "34_64_14/1", term "個人である電子決済等代行業の利用者に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）" en "special non-public information (information learned in the course of its business and not made public) on an individual user of electronic payment intermediary services: information on race, creed, family origin, registered domicile, health care or criminal record, or other special information"]
+def «第三十四条の六十四の十四_個人である利用者に関する特別の非公開情報» (w : «第三十四条の六十四の十四の事実»)
+    («電子決済等代行業者» : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») : Prop :=
+  «民法».«個人» (w.«人としての事実» (w.«第十三条の六の七_情報が関する顧客» i)) ∧
+  «第十三条の六の七_特別の情報» w.«to第十三条の六の七の事実» i ∧
+  «第十三条の六の七_非公開情報» w.«to第十三条の六の七の事実» «電子決済等代行業者» i
+
+instance (w : «第三十四条の六十四の十四の事実») (p : Ref «民法».«人») (i : Ref «第十三条の六の七_顧客に関する情報») :
+    Decidable («第三十四条の六十四の十四_個人である利用者に関する特別の非公開情報» w p i) := by
+  unfold «第三十四条の六十四の十四_個人である利用者に関する特別の非公開情報»; infer_instance
+
+/-- 第一項: その取り扱う個人である電子決済等代行業の利用者に関する特別の非公開情報を取り扱う（取り扱う情報に本条の
+特別の非公開情報がある。）。 -/
+@[provision "34_64_14/1", term "その取り扱う個人である電子決済等代行業の利用者に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱う" en "handles special non-public information (information on race, creed, family origin, registered domicile, health care or criminal record, or other special non-public information, of individual users) that it handles"]
 def «第三十四条の六十四の十四_特別の非公開情報を取り扱う» (w : «第三十四条の六十四の十四の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   ∃ i ∈ w.«取り扱う顧客に関する情報» «電子決済等代行業者»,
-    «第十三条の六の七_個人である顧客に関する特別の非公開情報» w.«to第十三条の六の七の事実» «電子決済等代行業者» i
+    «第三十四条の六十四の十四_個人である利用者に関する特別の非公開情報» w «電子決済等代行業者» i
 
 instance (w : «第三十四条の六十四の十四の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十四の十四_特別の非公開情報を取り扱う» w p) := by
@@ -59,7 +73,7 @@ instance (w : «第三十四条の六十四の十四の事実») (p : Ref «民�
 
 /-- 第一項: 特別の非公開情報を、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを
 確保するための措置（必要と認められる目的か、確保するに足りるかは判断を要する。）を講じている。 -/
-@[provision "34_64_14/1", term "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置" context "電子決済等代行業者" en "measures ensuring that special non-public information is not used for purposes other than ensuring proper business operation or other purposes found necessary" status "open"]
+@[provision "34_64_14/1", term "適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置" en "measures ensuring that special non-public information is not used for purposes other than ensuring proper business operation or other purposes found necessary" status "open"]
 def «第三十四条の六十四の十四_目的外利用をしないことを確保するための措置を講じている»
     (w : «第三十四条の六十四の十四の事実») («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«特別の非公開情報を目的外に利用しないことを確保するための措置を講じている» «電子決済等代行業者» = true
@@ -70,7 +84,7 @@ instance (w : «第三十四条の六十四の十四の事実») (p : Ref «民�
 
 /-- 第一項: 電子決済等代行業者は、特別の非公開情報を取り扱うときは、目的外に利用しないことを確保するための措置を
 講じなければならない（期限の定めがないので継続的な義務。業者が負い、特定の者に対して負うものではない。）。 -/
-@[provision "34_64_14/1", term "特別の非公開情報の取扱いに係る措置義務" context "電子決済等代行業者" paraphrase "目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "duty to take measures on handling special non-public information"]
+@[provision "34_64_14/1", term "電子決済等代行業者は、その取り扱う個人である電子決済等代行業の利用者に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報（その業務上知り得た公表されていない情報をいう。）を取り扱うときは、適切な業務の運営の確保その他必要と認められる目的以外の目的のために利用しないことを確保するための措置を講じなければならない" en "an electronic payment intermediary service provider, when handling special non-public information, must take measures ensuring it is not used for purposes other than ensuring proper business operation or other purposes found necessary"]
 def «第三十四条の六十四の十四の措置義務» (w : «第三十四条の六十四の十四の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧

@@ -46,13 +46,13 @@ structure «第三十四条の六十四の十五の事実» extends «第五十�
   管理に係る業務であるか。 -/
   «第三十四条の六十四の十五_委託する業務が利用者に関する情報の適正な取扱い及び安全管理に係る業務である» :
     Ref «民法».«人» → Bool
-attribute [provision "34_64_15/1", term "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務である" paraphrase "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務" en "concerns business pertaining to the proper handling and security management of user information acquired in relation to electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の十五の事実».«第三十四条の六十四の十五_委託する業務が利用者に関する情報の適正な取扱い及び安全管理に係る業務である»
+attribute [provision "34_64_15/1", term "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務" en "concerns business pertaining to the proper handling and security management of user information acquired in relation to electronic payment intermediary services"] «銀行法施行規則».«第三十四条の六十四の十五の事実».«第三十四条の六十四の十五_委託する業務が利用者に関する情報の適正な取扱い及び安全管理に係る業務である»
 
 /-! ## 第三十四条の六十四の十五 -/
 
 /-- 括弧書: 法第二条第二十一項第二号に掲げる行為のみを行う場合（営む行為のうちに同項第一号に掲げる行為（同項の
 内閣府令で定める行為を除く。）がない。）。 -/
-@[provision "34_64_15/1"]
+@[provision "34_64_15/1", term "法第二条第二十一項第二号に掲げる行為のみを行う場合" en "where it performs only the acts listed in Article 2(21)(ii) of the Act"]
 def «第三十四条の六十四の十五_第二号に掲げる行為のみを行う» (w : «第三十四条の六十四の十五の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   ¬ (∃ a ∈ w.«営む行為» «電子決済等代行業者»,
@@ -64,7 +64,7 @@ instance (w : «第三十四条の六十四の十五の事実») (p : Ref «民�
 
 /-- その業務（法第二条第二十一項第二号に掲げる行為のみを行う場合には、電子決済等代行業に関して取得した利用者に
 関する情報の適正な取扱い及び安全管理に係る業務に限る。）を第三者に委託する場合。 -/
-@[provision "34_64_15/1"]
+@[provision "34_64_15/1", term "その業務（法第二条第二十一項第二号に掲げる行為のみを行う場合には、電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務に限る。）を第三者に委託する場合" en "where it outsources its business (limited, where it performs only the acts listed in Article 2(21)(ii) of the Act, to business pertaining to the proper handling and security management of user information acquired in relation to electronic payment intermediary services) to a third party"]
 def «第三十四条の六十四の十五_業務を第三者に委託する場合» (w : «第三十四条の六十四の十五の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   w.«電子決済等代行業の業務を第三者に委託している» «電子決済等代行業者» = true ∧
@@ -78,7 +78,7 @@ instance (w : «第三十四条の六十四の十五の事実») (p : Ref «民�
 
 /-- 当該業務の内容に応じ、当該業務の的確な遂行を確保するための措置（内容に応じたものであるかは判断を要する。）を
 講じている。 -/
-@[provision "34_64_15/1", term "当該業務の的確な遂行を確保するための措置" context "電子決済等代行業者" en "measures to ensure proper performance of outsourced business" status "open"]
+@[provision "34_64_15/1", term "当該業務の内容に応じ、当該業務の的確な遂行を確保するための措置" en "measures, according to the content of the business, to ensure proper performance of the outsourced business" status "open"]
 def «第三十四条の六十四の十五_的確な遂行を確保するための措置を講じている» (w : «第三十四条の六十四の十五の事実»)
     (p : Ref «民法».«人») : Prop :=
   w.«委託した業務の的確な遂行の措置を講じた» p = true
@@ -90,7 +90,7 @@ instance (w : «第三十四条の六十四の十五の事実») (p : Ref «民�
 /-- 電子決済等代行業者は、その業務（括弧書の限定あり）を第三者に委託する場合には、当該業務の内容に応じ、当該業務の
 的確な遂行を確保するための措置を講じなければならない（期限の定めのない継続的な義務。代行業者が負い、特定の者に
 対して負うものではない。）。 -/
-@[provision "34_64_15/1", term "委託業務の的確な遂行を確保するための措置義務" context "電子決済等代行業者" paraphrase "当該業務の的確な遂行を確保するための措置を講じなければならない" en "duty to take measures ensuring proper performance of outsourced business"]
+@[provision "34_64_15/1", term "電子決済等代行業者は、その業務（法第二条第二十一項第二号に掲げる行為のみを行う場合には、電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理に係る業務に限る。）を第三者に委託する場合には、当該業務の内容に応じ、当該業務の的確な遂行を確保するための措置を講じなければならない" en "an electronic payment intermediary service provider that outsources its business to a third party must take measures, according to the content of the business, to ensure its proper performance"]
 def «第三十四条の六十四の十五_措置義務» (w : «第三十四条の六十四の十五の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者» ∧

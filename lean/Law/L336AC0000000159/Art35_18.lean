@@ -37,9 +37,11 @@ import Law.L336AC0000000159.Art48
   判断する。）、又は割賦販売等に係る取引の購入者等であること）を実体で示して判断する
   （`«利用者等であることの根拠»`）。
 * `«認定業務»`（第一項括弧書: 次項に規定する業務）は協会の行う一の業務（実体 `«協会の行う業務»`）について、
-  第二項各号の業務の別で判断する。
-* 第二項の業務は「行うものとする」であり、号ごとに、認定割賦販売協会が負う期限の定めのない継続的な義務
-  （`.continuing`、特定の者に対して負うものではない。）とした。行つているかは号ごとの協会の事実（判断を要する）。
+  それが次項に規定する業務であるかの事実で判断する（参照符号化は第二項各号の業務の別と「その他の業務」の列挙だつた
+  が、各号の文言は協会が行つているかの事実の語であり、「その他の業務」は本文にない。）。
+* 第二項の業務は「行うものとする」であり、認定割賦販売協会が負う期限の定めのない継続的な一の義務
+  （`.continuing`、特定の者に対して負うものではない。）とした。各号の業務を行つているかは号ごとの協会の事実
+  （判断を要する）で、義務を満たすのはそのすべてを行つているとき。
 
 借用概念: 一般社団法人（一般社団法人及び一般財団法人に関する法律）は符号化されておらず、`«民法»` にも置き場が
 ないので、一つの事実を読む `status "external"` の定義とした（PLACEHOLDER 行を付す。）。一般社団法人を設立した者・
@@ -64,7 +66,6 @@ open Horei
 
 -- lint: allow reference 35_18/1/3 「次項に規定する業務」は判断の対象（認定業務）を示すだけで、業務の実施の方法が適正かつ確実に行うに必要なものかは次項の定義では決まらない評価事項（status "open"）。
 -- lint: allow reference 35_18/1/4 「次項に規定する業務」は判断の対象（認定業務）を示すだけで、知識及び能力並びに財産的基礎が足りるかは次項の定義では決まらない評価事項（status "open"）。
--- lint: allow duplicate-field 35_18/1 一致したのは銀行法の別の協会（認定電子決済等代行事業者協会・認定資金移動事業者協会等）の認定の申請の事実で、本条の認定割賦販売協会の認定（割賦販売法施行令への委任、本条の認定業務）とは別の問いである。
 
 namespace «割賦販売法»
 
@@ -82,20 +83,12 @@ structure «割賦販売業者等の事実» extends «第三十五条の十七�
 
 namespace «第三十五条の十八»
 
-/-- 第一項: 包括信用購入あつせん業者。 -/
-@[provision "35_18/1"]
-def «包括信用購入あつせん業者である» (w : «割賦販売業者等の事実») (p : Ref «民法».«人») : Prop :=
-  «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» p
-
-instance (w : «割賦販売業者等の事実») (p : Ref «民法».«人») :
-    Decidable («包括信用購入あつせん業者である» w p) := by
-  unfold «包括信用購入あつせん業者である»; infer_instance
-
 /-- 第一項: クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）。 -/
-@[provision "35_18/1"]
+@[provision "35_18/1", term "クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）"
+    en "credit card purchase intermediaries (excluding comprehensive credit purchase intermediaries)"]
 def «包括信用購入あつせん業者を除くクレジットカード等購入あつせん業者» (w : «割賦販売業者等の事実»)
     (p : Ref «民法».«人») : Prop :=
-  ¬ «包括信用購入あつせん業者である» w p ∧
+  ¬ «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» p ∧
     «クレジットカード等購入あつせん業者» w.«to第三十五条の十六の事実» p
 
 instance (w : «割賦販売業者等の事実») (p : Ref «民法».«人») :
@@ -103,10 +96,11 @@ instance (w : «割賦販売業者等の事実») (p : Ref «民法».«人») :
   unfold «包括信用購入あつせん業者を除くクレジットカード等購入あつせん業者»; infer_instance
 
 /-- 第一項: 第三十五条の十六第一項第三号から第七号までに掲げる者。 -/
-@[provision "35_18/1"]
+@[provision "35_18/1", term "第三十五条の十六第一項第三号から第七号までに掲げる者"
+    en "persons listed in Article 35-16(1)(iii) to (vii)"]
 def «第三十五条の十六第一項第三号から第七号までに掲げる者» (w : «割賦販売業者等の事実»)
     (p : Ref «民法».«人») : Prop :=
-  «第三十五条の十六».«第一項第三号» w.«to第三十五条の十六の事実» p ∨
+  «割賦販売法».«立替払取次業者» w.«to第三十五条の十六の事実» p ∨
     «第三十五条の十六».«第一項第四号» w.«to第三十五条の十六の事実» p ∨
     «第三十五条の十六».«第一項第五号» w.«to第三十五条の十六の事実» p ∨
     «第三十五条の十六».«第一項第六号» w.«to第三十五条の十六の事実» p ∨
@@ -122,11 +116,12 @@ end «第三十五条の十八»
 クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）、第三十五条の十六第一項第三号から
 第七号までに掲げる者又はクレジットカード番号等取扱契約締結事業者（以下この章において「割賦販売業者等」と
 総称する。）。 -/
-@[provision "35_18/1", term "割賦販売業者等" en "installment sellers, etc."]
+@[provision "35_18/1", term "割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）、第三十五条の十六第一項第三号から第七号までに掲げる者又はクレジットカード番号等取扱契約締結事業者（以下この章において「割賦販売業者等」と総称する。）"
+    en "installment sellers, loan-tie-up sellers, comprehensive credit purchase intermediaries, individual credit purchase intermediaries, credit card purchase intermediaries (excluding comprehensive credit purchase intermediaries), persons listed in Article 35-16(1)(iii) to (vii) or credit card number handling contract concluding business operators (hereinafter in this Chapter collectively \"installment sellers, etc.\")"]
 def «割賦販売業者等» (w : «割賦販売業者等の事実») («割賦販売業者等» : Ref «民法».«人») : Prop :=
   «割賦販売業者» w.«to割賦販売業者の事実» «割賦販売業者等» ∨
     «ローン提携販売業者» w.«toローン提携販売業者の事実» «割賦販売業者等» ∨
-    «第三十五条の十八».«包括信用購入あつせん業者である» w «割賦販売業者等» ∨
+    «包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «割賦販売業者等» ∨
     «個別信用購入あつせん業者» w.«to個別信用購入あつせん業者の事実» «割賦販売業者等» ∨
     «第三十五条の十八».«包括信用購入あつせん業者を除くクレジットカード等購入あつせん業者» w «割賦販売業者等» ∨
     «第三十五条の十八».«第三十五条の十六第一項第三号から第七号までに掲げる者» w «割賦販売業者等» ∨
@@ -139,8 +134,8 @@ instance (w : «割賦販売業者等の事実») (p : Ref «民法».«人») :
 
 /-- 第一項第一号: 割賦販売、ローン提携販売、包括信用購入あつせん又は個別信用購入あつせんに係る取引
 （以下この章において「割賦販売等に係る取引」という。）。 -/
-@[provision "35_18/1/1", term "割賦販売等に係る取引"
-    en "transactions related to installment sales, etc."]
+@[provision "35_18/1/1", term "割賦販売、ローン提携販売、包括信用購入あつせん又は個別信用購入あつせんに係る取引（以下この章において「割賦販売等に係る取引」という。）"
+    en "transactions related to installment sales, loan-tie-up sales, comprehensive credit purchase intermediation or individual credit purchase intermediation (hereinafter in this Chapter \"transactions related to installment sales, etc.\")"]
 def «割賦販売等に係る取引» (w : «取引の事実») (t : Ref «取引») : Prop :=
   «割賦販売» w t ∨ «ローン提携販売» w t ∨ «包括信用購入あつせん» w t ∨ «個別信用購入あつせん» w t
 
@@ -150,18 +145,22 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («割賦販
 /-- 第一項第一号: ある人が利用者等であることの根拠。利用者（第二条第一項第二号・第三項第一号）として判断される、
 その人が受けたカード等の交付又は付与か、その人が購入者又は役務の提供を受ける者である取引（割賦販売等に係る
 取引であるかは本条の定義による。）か。 -/
-@[provision "35_18/1/1"]
+@[provision "35_18/1/1", term "利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）又は購入者若しくは役務の提供を受ける者"
+    en "users (as defined) or purchasers or recipients of services"]
 inductive «利用者等であることの根拠» where
   /-- その人が受けたカード等の交付又は付与（利用者であるかは第二条の定義による。）。 -/
   | «カード等の交付又は付与» («交付又は付与» : Ref «カード等の交付又は付与»)
   /-- その人が購入者又は役務の提供を受ける者である取引。 -/
   | «取引» («取引» : Ref «取引»)
   deriving Repr, DecidableEq
+attribute [provision "35_18/1/1", term "利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）" en "users (as prescribed in Article 2(1)(ii) and Article 2(3)(i))"] «割賦販売法».«利用者等であることの根拠».«カード等の交付又は付与»
+attribute [provision "35_18/1/1", term "購入者若しくは役務の提供を受ける者" en "purchasers or recipients of services"] «割賦販売法».«利用者等であることの根拠».«取引»
 
 /-- 第一項第一号: 利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）
 又は購入者若しくは役務の提供を受ける者（以下この章において「利用者等」という。）。その人が、根拠 `b`
 （カード等の交付又は付与、又は取引）について利用者等であるか。 -/
-@[provision "35_18/1/1", term "利用者等" en "users, etc."]
+@[provision "35_18/1/1", term "利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）又は購入者若しくは役務の提供を受ける者（以下この章において「利用者等」という。）"
+    en "users (as defined) or purchasers or recipients of services (hereinafter in this Chapter \"users, etc.\")"]
 def «利用者等» (w : «取引の事実») («利用者等» : Ref «民法».«人») (b : «利用者等であることの根拠») : Prop :=
   match b with
   | .«カード等の交付又は付与» k =>
@@ -175,41 +174,19 @@ instance (w : «取引の事実») (p : Ref «民法».«人») (b : «利用者
 
 /-! ## 協会 -/
 
-/-- 第二項各号: 協会の行う業務の別。 -/
-@[provision "35_18/2"]
-inductive «協会の業務の別» where
-  /-- 第一号: 割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な管理等を図るために必要な
-  規則の制定。 -/
-  | «規則の制定»
-  /-- 第二号: 会員の法令等又は規則の遵守の状況の調査。 -/
-  | «遵守の状況の調査»
-  /-- 第三号: 会員に法令等又は規則を遵守させるための会員に対する指導又は勧告その他の業務。 -/
-  | «会員に対する指導勧告等»
-  /-- 第四号: 利用者等の利益を保護するために必要な情報の収集、整理及び提供。 -/
-  | «情報の収集整理及び提供»
-  /-- 第五号: 会員の行う業務に関する利用者等からの苦情の処理。 -/
-  | «苦情の処理»
-  /-- 第六号: 利用者等に対する広報その他認定割賦販売協会の目的を達成するため必要な業務。 -/
-  | «広報その他目的を達成するため必要な業務»
-  /-- 第七号: 前各号に掲げるもののほか、クレジットカード番号等の適切な管理等に資する業務。 -/
-  | «クレジットカード番号等の適切な管理等に資する業務»
-  /-- 第二項各号のいずれにも当たらない業務。 -/
-  | «その他の業務»
-  deriving Repr, DecidableEq
-
-/-- 協会の行う一の業務。 -/
-@[provision "35_18/2", entity]
+/-- 第二項: 協会の行う一の業務。 -/
+@[provision "35_18/2", term "業務" en "business (conducted by the association)", entity]
 structure «協会の行う業務» where
   deriving Repr, DecidableEq
 
 /-- 第一項の認定の一の申請（割賦販売業者等が設立した一般社団法人による。）。 -/
-@[provision "35_18/1", entity]
+@[provision "35_18/1", term "申請" en "application for certification", entity]
 structure «認定割賦販売協会の認定の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項・第二項: 認定割賦販売協会に当たるかを判断される一般社団法人と、その設立者・社員、認定の申請及び
 協会の業務に関する事実。 -/
-@[provision "35_18/1", situation]
+@[provision "35_18", situation]
 structure «認定割賦販売協会の事実» extends «割賦販売業者等の事実» where
   /-- その者が一般社団法人及び一般財団法人に関する法律により設立された一般社団法人であるか（同法は未符号化）。 -/
   «一般社団法人及び一般財団法人に関する法律による一般社団法人である» : Ref «民法».«人» → Bool
@@ -232,8 +209,8 @@ structure «認定割賦販売協会の事実» extends «割賦販売業者等�
   /-- 第四号: その者が認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有するか
   （判断を要する）。 -/
   «認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する» : Ref «民法».«人» → Bool
-  /-- 第二項各号: その業務が第二項各号のいずれの業務に当たるか。 -/
-  «協会の行う業務の別» : Ref «協会の行う業務» → «協会の業務の別»
+  /-- 第一項括弧書: その業務が次項（第二項各号）に規定する業務であるか。 -/
+  «次項に規定する業務である» : Ref «協会の行う業務» → Bool
   /-- 第二項第一号: その協会が割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な管理等を図るために
   必要な規則の制定を行つているか（判断を要する）。 -/
   «規則の制定を行つている» : Ref «民法».«人» → Bool
@@ -254,21 +231,24 @@ structure «認定割賦販売協会の事実» extends «割賦販売業者等�
   /-- 第二項第七号: その協会が前各号に掲げるもののほか、クレジットカード番号等の適切な管理等に資する業務を行つて
   いるか（判断を要する）。 -/
   «クレジットカード番号等の適切な管理等に資する業務を行つている» : Ref «民法».«人» → Bool
-attribute [provision "35_18/1", term "一般社団法人である" paraphrase "設立した一般社団法人" en "is a general incorporated association"] «割賦販売法».«認定割賦販売協会の事実».«一般社団法人及び一般財団法人に関する法律による一般社団法人である»
-attribute [provision "35_18/1", term "設立した" paraphrase "が設立した一般社団法人" en "founder"] «割賦販売法».«認定割賦販売協会の事実».«一般社団法人を設立した者»
+attribute [provision "35_18/2", term "一般社団法人" en "general incorporated association (whether the person is one)"] «割賦販売法».«認定割賦販売協会の事実».«一般社団法人及び一般財団法人に関する法律による一般社団法人である»
+attribute [provision "35_18/1", term "政令で定める" en "prescribed by Cabinet Order (whether the application follows it)"] «割賦販売法».«認定割賦販売協会の事実».«認定割賦販売協会の認定の政令で定めるところによる申請である»
+attribute [provision "35_18/1", term "設立した" en "founder"] «割賦販売法».«認定割賦販売協会の事実».«一般社団法人を設立した者»
 attribute [provision "35_18/1/2", term "社員" en "member"] «割賦販売法».«認定割賦販売協会の事実».«一般社団法人の社員»
-attribute [provision "35_18/2", term "第一項の規定により認定されている" paraphrase "前項の規定により認定された" en "has been certified under paragraph 1"] «割賦販売法».«認定割賦販売協会の事実».«第三十五条の十八第一項の規定により認定されている»
-attribute [provision "35_18/1", term "申請" context "認定割賦販売協会の認定" paraphrase "その申請により" en "person who filed the application for certification"] «割賦販売法».«認定割賦販売協会の事実».«認定割賦販売協会の認定の申請をした者»
-attribute [provision "35_18/1/1", term "割賦販売等に係る取引の健全な発達及び利用者等の利益の保護に資することを目的とする" paraphrase "利益の保護に資することを目的とすること" en "has as its purpose contributing to the sound development of installment sale transactions and the protection of the interests of users, etc."] «割賦販売法».«認定割賦販売協会の事実».«取引の健全な発達及び利用者等の利益の保護に資することを目的とする»
-attribute [provision "35_18/1/2", term "割賦販売業者等を社員とする旨の定款の定めがある" en "has a provision in its articles of incorporation making installment sellers, etc. its members"] «割賦販売法».«認定割賦販売協会の事実».«割賦販売業者等を社員とする旨の定款の定めがある»
-attribute [provision "35_18/2", term "業務の別" paraphrase "次に掲げる業務" en "category of business"] «割賦販売法».«認定割賦販売協会の事実».«協会の行う業務の別»
-attribute [provision "35_18/2/1", term "必要な規則の制定を行つている" paraphrase "割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な管理等を図るために必要な規則の制定" en "establishes the rules necessary to ensure fair installment sale transactions and proper management of credit card numbers, etc."] «割賦販売法».«認定割賦販売協会の事実».«規則の制定を行つている»
-attribute [provision "35_18/2/2", term "遵守の状況の調査を行つている" paraphrase "前号の規則の遵守の状況の調査" en "investigates members' compliance with this Act, orders and dispositions under it, and the rules"] «割賦販売法».«認定割賦販売協会の事実».«遵守の状況の調査を行つている»
-attribute [provision "35_18/2/3", term "会員に対する指導又は勧告その他の業務を行つている" paraphrase "会員に対する指導又は勧告その他の業務" en "gives members guidance, recommendations and other assistance to secure compliance"] «割賦販売法».«認定割賦販売協会の事実».«会員に対する指導勧告等を行つている»
-attribute [provision "35_18/2/4", term "利用者等の利益を保護するために必要な情報の収集、整理及び提供を行つている" paraphrase "利用者等の利益を保護するために必要な情報の収集、整理及び提供" en "collects, organizes and provides information necessary to protect the interests of users, etc."] «割賦販売法».«認定割賦販売協会の事実».«情報の収集整理及び提供を行つている»
-attribute [provision "35_18/2/5", term "利用者等からの苦情の処理を行つている" paraphrase "会員の行う業務に関する利用者等からの苦情の処理" en "handles complaints from users, etc. about members' business"] «割賦販売法».«認定割賦販売協会の事実».«苦情の処理を行つている»
-attribute [provision "35_18/2/6", term "広報その他認定割賦販売協会の目的を達成するため必要な業務を行つている" paraphrase "利用者等に対する広報その他認定割賦販売協会の目的を達成するため必要な業務" en "carries out public relations for users, etc. and other business necessary to achieve its purpose"] «割賦販売法».«認定割賦販売協会の事実».«広報その他目的を達成するため必要な業務を行つている»
-attribute [provision "35_18/2/7", term "クレジットカード番号等の適切な管理等に資する業務を行つている" paraphrase "クレジットカード番号等の適切な管理等に資する業務" en "carries out other business contributing to the proper management of credit card numbers, etc."] «割賦販売法».«認定割賦販売協会の事実».«クレジットカード番号等の適切な管理等に資する業務を行つている»
+attribute [provision "35_18/2", term "前項の規定により認定された" en "certified under the preceding paragraph"] «割賦販売法».«認定割賦販売協会の事実».«第三十五条の十八第一項の規定により認定されている»
+attribute [provision "35_18/1", term "その申請" en "the applicant's own application (person who filed it)"] «割賦販売法».«認定割賦販売協会の事実».«認定割賦販売協会の認定の申請をした者»
+attribute [provision "35_18/1/1", term "割賦販売、ローン提携販売、包括信用購入あつせん又は個別信用購入あつせんに係る取引（以下この章において「割賦販売等に係る取引」という。）の健全な発達及び利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）又は購入者若しくは役務の提供を受ける者（以下この章において「利用者等」という。）の利益の保護に資することを目的とすること" en "having as its purpose contributing to the sound development of transactions related to installment sales, etc. and to the protection of the interests of users, etc."] «割賦販売法».«認定割賦販売協会の事実».«取引の健全な発達及び利用者等の利益の保護に資することを目的とする»
+attribute [provision "35_18/1/2", term "割賦販売業者等を社員とする旨の定款の定めがあること" en "having a provision in its articles of incorporation making installment sellers, etc. its members"] «割賦販売法».«認定割賦販売協会の事実».«割賦販売業者等を社員とする旨の定款の定めがある»
+attribute [provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法を定めているものであること" en "having established methods of operation necessary to perform the business prescribed in the following paragraph properly and reliably"] «割賦販売法».«認定割賦販売協会の事実».«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
+attribute [provision "35_18/1/4", term "次項に規定する業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有するものであること" en "having knowledge, ability and a financial basis sufficient to perform the business prescribed in the following paragraph properly and reliably"] «割賦販売法».«認定割賦販売協会の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する»
+attribute [provision "35_18/1", term "次項に規定する業務" en "business prescribed in the following paragraph"] «割賦販売法».«認定割賦販売協会の事実».«次項に規定する業務である»
+attribute [provision "35_18/2/1", term "割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な管理等を図るために必要な規則の制定" en "establishes the rules necessary to ensure fair transactions related to installment sales, etc. and proper management of credit card numbers, etc."] «割賦販売法».«認定割賦販売協会の事実».«規則の制定を行つている»
+attribute [provision "35_18/2/2", term "会員のこの法律の規定若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigates members' compliance with the provisions of this Act, orders under this Act or dispositions under them, or the rules under the preceding item"] «割賦販売法».«認定割賦販売協会の事実».«遵守の状況の調査を行つている»
+attribute [provision "35_18/2/3", term "会員にこの法律の規定若しくはこの法律に基づく命令又は第一号の規則を遵守させるための会員に対する指導又は勧告その他の業務" en "guidance, recommendations and other business directed at members to have them comply with the provisions of this Act, orders under this Act or the rules under item 1"] «割賦販売法».«認定割賦販売協会の事実».«会員に対する指導勧告等を行つている»
+attribute [provision "35_18/2/4", term "利用者等の利益を保護するために必要な情報の収集、整理及び提供" en "collection, organization and provision of information necessary to protect the interests of users, etc."] «割賦販売法».«認定割賦販売協会の事実».«情報の収集整理及び提供を行つている»
+attribute [provision "35_18/2/5", term "会員の行う業務に関する利用者等からの苦情の処理" en "handling of complaints from users, etc. concerning the business conducted by members"] «割賦販売法».«認定割賦販売協会の事実».«苦情の処理を行つている»
+attribute [provision "35_18/2/6", term "利用者等に対する広報その他認定割賦販売協会の目的を達成するため必要な業務" en "public relations for users, etc. and other business necessary to achieve the purpose of the certified installment sales association"] «割賦販売法».«認定割賦販売協会の事実».«広報その他目的を達成するため必要な業務を行つている»
+attribute [provision "35_18/2/7", term "前各号に掲げるもののほか、クレジットカード番号等の適切な管理等に資する業務" en "beyond what is listed in the preceding items, business contributing to the proper management of credit card numbers, etc."] «割賦販売法».«認定割賦販売協会の事実».«クレジットカード番号等の適切な管理等に資する業務を行つている»
 
 -- PLACEHOLDER 418AC0000000048:2/1 «一般社団法人»
 /-- 第一項: 一般社団法人（一般社団法人及び一般財団法人に関する法律）。同法が符号化されるまでは事実による。 -/
@@ -281,7 +261,8 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
   unfold «一般社団法人»; infer_instance
 
 /-- 第二項: 前項の規定により認定された一般社団法人（以下「認定割賦販売協会」という。）。 -/
-@[provision "35_18/2", term "認定割賦販売協会" en "certified installment sales association"]
+@[provision "35_18/2", term "前項の規定により認定された一般社団法人（以下「認定割賦販売協会」という。）"
+    en "a general incorporated association certified under the preceding paragraph (hereinafter a \"certified installment sales association\")"]
 def «認定割賦販売協会» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
   «一般社団法人» w «認定割賦販売協会» ∧
     w.«第三十五条の十八第一項の規定により認定されている» «認定割賦販売協会» = true
@@ -290,7 +271,7 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
   unfold «認定割賦販売協会»; infer_instance
 
 /-- 第二項第二号（第一項第二号）: 会員（認定割賦販売協会の社員である割賦販売業者等）。 -/
-@[provision "35_18/2/2", term "会員" context "認定割賦販売協会" en "member (of a certified installment sales association)"]
+@[provision "35_18/2/2", term "会員" en "member (of a certified installment sales association)"]
 def «会員» (w : «認定割賦販売協会の事実») («認定割賦販売協会» «会員» : Ref «民法».«人») : Prop :=
   «割賦販売法».«認定割賦販売協会» w «認定割賦販売協会» ∧ «会員» ∈ w.«一般社団法人の社員» «認定割賦販売協会» ∧
     «割賦販売業者等» w.«to割賦販売業者等の事実» «会員»
@@ -301,9 +282,9 @@ instance (w : «認定割賦販売協会の事実») (a m : Ref «民法».«人
 /-! ## 認定業務 -/
 
 /-- 第一項: 次項に規定する業務（以下「認定業務」という。）。第二項各号に掲げる業務である。 -/
-@[provision "35_18/1", term "認定業務" en "certified services"]
+@[provision "35_18/1", term "次項に規定する業務（以下「認定業務」という。）" en "the business prescribed in the following paragraph (hereinafter \"certified services\")"]
 def «認定業務» (w : «認定割賦販売協会の事実») (g : Ref «協会の行う業務») : Prop :=
-  w.«協会の行う業務の別» g ≠ .«その他の業務»
+  w.«次項に規定する業務である» g = true
 
 instance (w : «認定割賦販売協会の事実») (g : Ref «協会の行う業務») : Decidable («認定業務» w g) := by
   unfold «認定業務»; infer_instance
@@ -314,13 +295,14 @@ namespace «第三十五条の十八»
 
 /-- 第一項: 割賦販売業者等が設立した一般社団法人を認定業務を行う者として認定する権限（経済産業大臣。第四十八条
 により行使する行政機関が行う。）。 -/
-@[provision "35_18/1", term "認定する権限" context "認定割賦販売協会"
-    paraphrase "行う者として認定することができる" en "authority to certify an installment sales association"]
+@[provision "35_18/1", term "を行う者として認定することができる" actor "経済産業大臣"
+    en "may certify as a person conducting (the certified services)"]
 def «第三十五条の十八第一項の認定の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の十八第一項の認定"
 
 /-- 第一項: 割賦販売業者等が設立した一般社団法人である（設立した者が一以上あり、いずれも割賦販売業者等）。 -/
-@[provision "35_18/1"]
+@[provision "35_18/1", term "割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）、第三十五条の十六第一項第三号から第七号までに掲げる者又はクレジットカード番号等取扱契約締結事業者（以下この章において「割賦販売業者等」と総称する。）が設立した一般社団法人"
+    en "a general incorporated association founded by installment sellers, etc."]
 def «割賦販売業者等が設立した一般社団法人» (w : «認定割賦販売協会の事実») («一般社団法人» : Ref «民法».«人») :
     Prop :=
   «割賦販売法».«一般社団法人» w «一般社団法人» ∧ w.«一般社団法人を設立した者» «一般社団法人» ≠ [] ∧
@@ -331,7 +313,7 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
   unfold «割賦販売業者等が設立した一般社団法人»; infer_instance
 
 /-- 第一項: 政令で定めるところによる申請（割賦販売法施行令への委任）。 -/
-@[provision "35_18/1", term "政令で定めるところにより" context "認定割賦販売協会の認定の申請"
+@[provision "35_18/1", term "政令で定めるところにより"
     en "as prescribed by Cabinet Order (application for certification of an association)"
     status "delegated"]
 def «政令で定めるところによる申請» (w : «認定割賦販売協会の事実») («申請» : Ref «認定割賦販売協会の認定の申請») :
@@ -342,25 +324,9 @@ instance (w : «認定割賦販売協会の事実») (a : Ref «認定割賦販�
     Decidable («政令で定めるところによる申請» w a) := by
   unfold «政令で定めるところによる申請»; infer_instance
 
-/-- 第一項第一号: 割賦販売等に係る取引の健全な発達及び利用者等の利益の保護に資することを目的とすること。 -/
-@[provision "35_18/1/1"]
-def «第一項第一号» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
-  w.«取引の健全な発達及び利用者等の利益の保護に資することを目的とする» «申請者» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第一項第一号» w p) := by
-  unfold «第一項第一号»; infer_instance
-
-/-- 第一項第二号: 割賦販売業者等を社員とする旨の定款の定めがあること。 -/
-@[provision "35_18/1/2"]
-def «第一項第二号» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
-  w.«割賦販売業者等を社員とする旨の定款の定めがある» «申請者» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第一項第二号» w p) := by
-  unfold «第一項第二号»; infer_instance
-
 /-- 第一項第三号: 次項に規定する業務（認定業務）を適正かつ確実に行うに必要な業務の実施の方法を定めている
 ものであること。 -/
-@[provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法" context "認定割賦販売協会" en "methods of operation necessary to perform the certified services properly and reliably" status "open"]
+@[provision "35_18/1/3", term "次項に規定する業務を適正かつ確実に行うに必要な業務の実施の方法" en "methods of operation necessary to perform the business prescribed in the following paragraph properly and reliably" status "open"]
 def «第一項第三号» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» «申請者» = true
 
@@ -369,7 +335,7 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
 
 /-- 第一項第四号: 次項に規定する業務（認定業務）を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を
 有するものであること。 -/
-@[provision "35_18/1/4", term "次項に規定する業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎" context "認定割賦販売協会" en "knowledge, ability and financial basis sufficient to perform the certified services" status "open"]
+@[provision "35_18/1/4", term "次項に規定する業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎" en "knowledge, ability and a financial basis sufficient to perform the business prescribed in the following paragraph properly and reliably" status "open"]
 def «第一項第四号» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
   w.«認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有する» «申請者» = true
 
@@ -377,9 +343,11 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
   unfold «第一項第四号»; infer_instance
 
 /-- 第一項: 次に掲げる要件（各号）のすべてに該当する。 -/
-@[provision "35_18/1"]
+@[provision "35_18/1", term "次に掲げる要件に該当すると認められる" en "found to meet the following requirements"]
 def «第一項各号に掲げる要件» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «第一項第一号» w «申請者» ∧ «第一項第二号» w «申請者» ∧ «第一項第三号» w «申請者» ∧ «第一項第四号» w «申請者»
+  w.«取引の健全な発達及び利用者等の利益の保護に資することを目的とする» «申請者» = true ∧
+    w.«割賦販売業者等を社員とする旨の定款の定めがある» «申請者» = true ∧ «第一項第三号» w «申請者» ∧
+    «第一項第四号» w «申請者»
 
 instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第一項各号に掲げる要件» w p) := by
   unfold «第一項各号に掲げる要件»; infer_instance
@@ -387,7 +355,8 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
 /-- 第一項: 経済産業大臣は、政令で定めるところにより、割賦販売業者等が設立した一般社団法人であつて、各号の
 要件に該当すると認められるものを、その申請により、認定業務を行う者として認定することができる（認定する
 かどうかは裁量）。申請はその一般社団法人がしたものであることを要する。 -/
-@[provision "35_18/1"]
+@[provision "35_18/1", term "経済産業大臣は、政令で定めるところにより、割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者、個別信用購入あつせん業者、クレジットカード等購入あつせん業者（包括信用購入あつせん業者を除く。）、第三十五条の十六第一項第三号から第七号までに掲げる者又はクレジットカード番号等取扱契約締結事業者（以下この章において「割賦販売業者等」と総称する。）が設立した一般社団法人であつて、次に掲げる要件に該当すると認められるものを、その申請により、次項に規定する業務（以下「認定業務」という。）を行う者として認定することができる"
+    en "the Minister of Economy, Trade and Industry may, as prescribed by Cabinet Order, certify a general incorporated association founded by installment sellers, etc. that is found to meet the following requirements, upon its application, as a person conducting the business prescribed in the following paragraph (certified services)"]
 def «認定することができる» (w : «認定割賦販売協会の事実») («申請者» : Ref «民法».«人»)
     («申請» : Ref «認定割賦販売協会の認定の申請») : Prop :=
   w.«認定割賦販売協会の認定の申請をした者» «申請» = «申請者» ∧
@@ -401,134 +370,25 @@ instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人»
 
 /-! ## 第二項 認定割賦販売協会の業務 -/
 
-/-- 第二項: 認定割賦販売協会が次に掲げる業務を行う義務（期限の定めのない継続的な義務。特定の者に対して負う
-ものではない。）。各号の義務はこれによる。 -/
-@[provision "35_18/2"]
+/-- 第二項: 認定割賦販売協会が次に掲げる業務（第一号から第七号まで）を行う義務（期限の定めのない継続的な義務。
+特定の者に対して負うものではない。）。 -/
+@[provision "35_18/2", term "前項の規定により認定された一般社団法人（以下「認定割賦販売協会」という。）は、次に掲げる業務を行うものとする"
+    en "a general incorporated association certified under the preceding paragraph (certified installment sales association) shall conduct the following business"]
 def «第二項の業務を行う義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «割賦販売法».«認定割賦販売協会» w «認定割賦販売協会» then
     some { obligor := .person «認定割賦販売協会», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項第一号: 認定割賦販売協会は、割賦販売等に係る取引の公正の確保及びクレジットカード番号等の適切な
-管理等を図るために必要な規則の制定を行うものとする（継続的な義務）。 -/
-@[provision "35_18/2/1"]
-def «第二項第一号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第一号: 義務が生じているときは、規則の制定を行つている。 -/
-@[provision "35_18/2/1"]
-def «第二項第一号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第一号の義務» w «認定割賦販売協会»).toList,
-    w.«規則の制定を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第一号の義務を満たす» w p) := by
-  unfold «第二項第一号の義務を満たす»; infer_instance
-
-/-- 第二項第二号: 認定割賦販売協会は、会員のこの法律の規定若しくはこの法律に基づく命令若しくはこれらに
-基づく処分又は前号の規則の遵守の状況の調査を行うものとする（継続的な義務）。 -/
-@[provision "35_18/2/2"]
-def «第二項第二号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第二号: 義務が生じているときは、遵守の状況の調査を行つている。 -/
-@[provision "35_18/2/2"]
-def «第二項第二号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第二号の義務» w «認定割賦販売協会»).toList,
-    w.«遵守の状況の調査を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第二号の義務を満たす» w p) := by
-  unfold «第二項第二号の義務を満たす»; infer_instance
-
-/-- 第二項第三号: 認定割賦販売協会は、会員にこの法律の規定若しくはこの法律に基づく命令又は第一号の規則を
-遵守させるための会員に対する指導又は勧告その他の業務を行うものとする（継続的な義務）。 -/
-@[provision "35_18/2/3"]
-def «第二項第三号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第三号: 義務が生じているときは、会員に対する指導又は勧告その他の業務を行つている。 -/
-@[provision "35_18/2/3"]
-def «第二項第三号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第三号の義務» w «認定割賦販売協会»).toList,
-    w.«会員に対する指導勧告等を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第三号の義務を満たす» w p) := by
-  unfold «第二項第三号の義務を満たす»; infer_instance
-
-/-- 第二項第四号: 認定割賦販売協会は、利用者等の利益を保護するために必要な情報の収集、整理及び提供を行う
-ものとする（継続的な義務）。 -/
-@[provision "35_18/2/4"]
-def «第二項第四号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第四号: 義務が生じているときは、情報の収集、整理及び提供を行つている。 -/
-@[provision "35_18/2/4"]
-def «第二項第四号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第四号の義務» w «認定割賦販売協会»).toList,
-    w.«情報の収集整理及び提供を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第四号の義務を満たす» w p) := by
-  unfold «第二項第四号の義務を満たす»; infer_instance
-
-/-- 第二項第五号: 認定割賦販売協会は、会員の行う業務に関する利用者等からの苦情の処理を行うものとする
-（継続的な義務）。 -/
-@[provision "35_18/2/5"]
-def «第二項第五号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第五号: 義務が生じているときは、苦情の処理を行つている。 -/
-@[provision "35_18/2/5"]
-def «第二項第五号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第五号の義務» w «認定割賦販売協会»).toList,
-    w.«苦情の処理を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第五号の義務を満たす» w p) := by
-  unfold «第二項第五号の義務を満たす»; infer_instance
-
-/-- 第二項第六号: 認定割賦販売協会は、利用者等に対する広報その他認定割賦販売協会の目的を達成するため必要な
-業務を行うものとする（継続的な義務）。 -/
-@[provision "35_18/2/6"]
-def «第二項第六号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第六号: 義務が生じているときは、広報その他目的を達成するため必要な業務を行つている。 -/
-@[provision "35_18/2/6"]
-def «第二項第六号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第六号の義務» w «認定割賦販売協会»).toList,
-    w.«広報その他目的を達成するため必要な業務を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第六号の義務を満たす» w p) := by
-  unfold «第二項第六号の義務を満たす»; infer_instance
-
-/-- 第二項第七号: 認定割賦販売協会は、前各号に掲げるもののほか、クレジットカード番号等の適切な管理等に資する
-業務を行うものとする（継続的な義務）。 -/
-@[provision "35_18/2/7"]
-def «第二項第七号の義務» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») :
-    Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  «第二項の業務を行う義務» w «認定割賦販売協会»
-
-/-- 第二項第七号: 義務が生じているときは、クレジットカード番号等の適切な管理等に資する業務を行つている。 -/
-@[provision "35_18/2/7"]
-def «第二項第七号の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  ∀ _d ∈ («第二項第七号の義務» w «認定割賦販売協会»).toList,
-    w.«クレジットカード番号等の適切な管理等に資する業務を行つている» «認定割賦販売協会» = true
-
-instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項第七号の義務を満たす» w p) := by
-  unfold «第二項第七号の義務を満たす»; infer_instance
-
 /-- 第二項: 認定割賦販売協会は、次に掲げる業務（第一号〜第七号）を行うものとされ、そのいずれも行つている。 -/
 @[provision "35_18/2"]
 def «第二項の義務を満たす» (w : «認定割賦販売協会の事実») («認定割賦販売協会» : Ref «民法».«人») : Prop :=
-  «第二項第一号の義務を満たす» w «認定割賦販売協会» ∧ «第二項第二号の義務を満たす» w «認定割賦販売協会» ∧
-    «第二項第三号の義務を満たす» w «認定割賦販売協会» ∧ «第二項第四号の義務を満たす» w «認定割賦販売協会» ∧
-    «第二項第五号の義務を満たす» w «認定割賦販売協会» ∧ «第二項第六号の義務を満たす» w «認定割賦販売協会» ∧
-    «第二項第七号の義務を満たす» w «認定割賦販売協会»
+  ∀ _d ∈ («第二項の業務を行う義務» w «認定割賦販売協会»).toList,
+    w.«規則の制定を行つている» «認定割賦販売協会» = true ∧ w.«遵守の状況の調査を行つている» «認定割賦販売協会» = true ∧
+    w.«会員に対する指導勧告等を行つている» «認定割賦販売協会» = true ∧
+    w.«情報の収集整理及び提供を行つている» «認定割賦販売協会» = true ∧ w.«苦情の処理を行つている» «認定割賦販売協会» = true ∧
+    w.«広報その他目的を達成するため必要な業務を行つている» «認定割賦販売協会» = true ∧
+    w.«クレジットカード番号等の適切な管理等に資する業務を行つている» «認定割賦販売協会» = true
 
 instance (w : «認定割賦販売協会の事実») (p : Ref «民法».«人») : Decidable («第二項の義務を満たす» w p) := by
   unfold «第二項の義務を満たす»; infer_instance

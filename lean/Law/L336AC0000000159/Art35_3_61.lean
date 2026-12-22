@@ -16,7 +16,7 @@ import Law.L336AC0000000159.Art35_3_62
   指定役務ごとの指定の時期、人と指定役務の間の事実）を加える。参照符号化の `«第三十五条の三の六十一の営業»`
   （一つの取引と業者の記録・契約の記録・新たな指定の記録を持つ記録）は廃した。
 * 政令で定める一の指定役務は実体（`«第三十五条の三の六十一の指定役務の種類»`）であり、第二号・第三号は指定役務
-  ごとに判断する（第十一条の指定商品と同じ扱い。指定の時期は第十一条の `«第十一条».«指定の時期»` を用いる。）。
+  ごとに判断する（第十一条の指定商品と同じ扱い。指定の時期は第十一条と同じく、新たに定められたときのその定められた日（`Option Date`）とする。）。
 * 第二号括弧書の「次条において準用する第十二条第一項の申請書」による申請は第十一条の許可の申請の実体
   （`«第十一条».«許可の申請»`。次条の `«第三十五条の三の六十一の許可の申請»` が挙げる。）であり、申請書を提出した日と
   許可又は不許可の処分があつた日はその実体について第十一条が置く事実による（状況は第十一条の事実も拡張する。）。
@@ -44,6 +44,7 @@ import Law.L336AC0000000159.Art35_3_62
 * 第一項の禁止は、許可を受けていない者が前払式特定取引を業として営み、営む前払式特定取引の契約のいずれかに
   ついてただし書のいずれにも当たらないときに違反となる。
 -/
+
 open Horei
 
 namespace «割賦販売法»
@@ -53,7 +54,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項第二号: 政令で定める一の指定役務（役務の種類）。第二号・第三号は指定役務ごとに判断する。 -/
-@[provision "35_3_61/1/2", entity]
+@[provision "35_3_61/1/2", term "指定役務" en "designated service", entity]
 structure «第三十五条の三の六十一の指定役務の種類» where
   deriving Repr, DecidableEq
 
@@ -69,9 +70,9 @@ structure «第三十五条の三の六十一の事実» extends «前払式特�
   /-- 第二号・第三号: その契約に係る指定役務（契約が第二条第六項第二号の前払式特定取引であるときに限り問う。）。 -/
   «第三十五条の三の六十一_取引の指定役務» :
     Ref «前払式の取引» → Ref «第三十五条の三の六十一の指定役務の種類»
-  /-- 第二号: その指定役務の指定の時期（新たに定められたものであるときは、その定められた日）。 -/
+  /-- 第二号: その指定役務の指定の時期（新たに定められたものであるときは、その定められた日。そうでないときは none）。 -/
   «第三十五条の三の六十一_指定役務の指定の時期» :
-    Ref «第三十五条の三の六十一の指定役務の種類» → «第十一条».«指定の時期»
+    Ref «第三十五条の三の六十一の指定役務の種類» → Option Date
   /-- 第二号: その者が、その指定役務が定められた日に、現に当該指定役務につき前払式特定取引の方法による取引を
   業として営んでいた者であるか。 -/
   «第三十五条の三の六十一_現に前払式特定取引の方法による取引を業として営んでいた» :
@@ -81,16 +82,18 @@ structure «第三十五条の三の六十一の事実» extends «前払式特�
     («業者» : Ref «民法».«人») → («指定役務» : Ref «第三十五条の三の六十一の指定役務の種類») → Bool
 attribute [provision "35_3_61/1/2", term "前払式特定取引の方法による取引を業として営んでいる" en "conducts prepaid specified transactions as a business"] «割賦販売法».«第三十五条の三の六十一の事実».«前払式特定取引を業として営む»
 attribute [provision "35_3_61/1/1", term "前払式特定取引の方法による年間の取引額" en "annual transaction amount by way of prepaid specified transactions"] «割賦販売法».«第三十五条の三の六十一の事実».«前払式特定取引の方法による年間の取引額»
-attribute [provision "35_3_61/1/2", term "指定役務の新たな定め" paraphrase "指定役務が新たに定められた場合" en "new specification of the designated service"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_指定役務の指定の時期»
+attribute [provision "35_3_61/1/2", term "その定められた日" en "the date on which the service was designated (if newly designated)"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_指定役務の指定の時期»
 attribute [provision "35_3_61/1/2", term "現に当該指定役務につき前払式特定取引の方法による取引を業として営んでいる" en "has actually been conducting prepaid specified transactions in the designated service as a business as of the date of designation"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_現に前払式特定取引の方法による取引を業として営んでいた»
-attribute [provision "35_3_61/1/3", term "取引を結了する目的の範囲内で営む" context "前払式特定取引" en "carries on the business only within the scope of completing the transactions (prepaid specified transactions)"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_取引を結了する目的の範囲内で営む»
+attribute [provision "35_3_61/1/3", term "取引を結了する目的の範囲内で営む" en "carries on the business within the scope of the purpose of completing the transactions"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_取引を結了する目的の範囲内で営む»
+
+attribute [provision "35_3_61/1/3", term "同号の指定役務" en "the designated service of that item"] «割賦販売法».«第三十五条の三の六十一の事実».«第三十五条の三の六十一_取引の指定役務»
 
 /-- 第一項第二号: 取引をした日（取引をする日。規則が判断する日）。 -/
-@[provision "35_3_61/1/2", term "取引をした日" paraphrase "当該指定役務につき取引をするとき" en "date of the transaction"]
+@[provision "35_3_61/1/2", term "取引をする" en "conducts a transaction (on that date)"]
 def «第三十五条の三の六十一_取引をした日» («取引をした日» : Date) : Date := «取引をした日»
 
 /-- 第一項第三号: その前払式特定取引の契約を締結した日（次条の事実による。）。 -/
-@[provision "35_3_61/1/3", term "前払式特定取引の契約を締結した日" paraphrase "その期間の末日までに締結した同号の指定役務についての前払式特定取引の契約" en "date on which the prepaid specified transaction contract was concluded"]
+@[provision "35_3_61/1/3", term "締結した" en "concluded (date of conclusion of the contract)"]
 def «第三十五条の三の六十一_前払式特定取引の契約を締結した日» (w : «第三十五条の三の六十一の事実»)
     («契約» : Ref «前払式の取引») : Date :=
   w.«前払式特定取引の契約を締結した日» «契約»
@@ -106,7 +109,7 @@ def «第三十五条の三の六十一第一項第一号の政令で定める�
 
 /-- 第一項第一号: 商品又は指定役務の前払式特定取引の方法による年間の取引額が政令で定める金額
 に満たない場合。 -/
-@[provision "35_3_61/1/1"]
+@[provision "35_3_61/1/1", term "商品又は指定役務の前払式特定取引の方法による年間の取引額が政令で定める金額に満たない場合" en "where the annual amount of prepaid specified transactions in goods or designated services is less than the amount specified by Cabinet Order"]
 def «第三十五条の三の六十一第一項第一号» («前払式特定取引の年間の取引額について政令で定める金額» : Nat)
     (w : «第三十五条の三の六十一の事実») («業者» : Ref «民法».«人») : Prop :=
   w.«前払式特定取引の方法による年間の取引額» «業者» <
@@ -117,13 +120,13 @@ instance (a : Nat) (w : «第三十五条の三の六十一の事実») (p : Ref
   unfold «第三十五条の三の六十一第一項第一号»; infer_instance
 
 /-- 第一項第二号: その定められた日から六月間の末日（初日を算入する。第十一条第一項第二号の同じ文言の期間による。）。 -/
-@[provision "35_3_61/1/2"]
+@[provision "35_3_61/1/2", term "その定められた日から六月間" en "six months from the date of designation"]
 def «第三十五条の三の六十一_六月間の末日» («定められた日» : Date) : Date :=
   «第十一条».«六月の末日» «定められた日»
 
 /-- 第一項第二号括弧書: その者がした第三十五条の三の六十一の許可の申請（次条において準用する第十二条第一項の
 申請書によるもの）ごとの、申請書を提出した日と許可又は不許可の処分があつた日。 -/
-@[provision "35_3_61/1/2"]
+@[provision "35_3_61/1/2", term "その申請につき許可又は不許可の処分がある" en "the disposition granting or refusing permission on that application"]
 def «第三十五条の三の六十一_申請の日と処分の日» (w : «第三十五条の三の六十一の事実»)
     («業者» : Ref «民法».«人») : List (Date × Option Date) :=
   (w.«第三十五条の三の六十一の許可の申請» «業者»).map
@@ -132,7 +135,7 @@ def «第三十五条の三の六十一_申請の日と処分の日» (w : «第
 /-- 第一項第二号: 日 `d` が、その定められた日から六月間（その期間内に次条において準用する
 第十二条第一項の申請書を提出した場合には、その申請につき許可又は不許可の処分があるまでの間を
 含む。）の末日以前である（第十一条第一項第二号の同じ文言の期間による。）。 -/
-@[provision "35_3_61/1/2"]
+@[provision "35_3_61/1/2", term "その定められた日から六月間（その期間内に次条において準用する第十二条第一項の申請書を提出した場合には、その申請につき許可又は不許可の処分があるまでの間を含む。）当該指定役務につき取引をする" en "conducts transactions in the designated service during six months from the date of designation (extended until the disposition on an application submitted within it)"]
 def «第三十五条の三の六十一_第二号の期間の末日以前» («定められた日» : Date)
     («申請» : List (Date × Option Date)) (d : Date) : Prop :=
   «第十一条».«第二号の期間の末日以前» «定められた日» «申請» d
@@ -146,18 +149,18 @@ instance (n : Date) (l : List (Date × Option Date)) (d : Date) :
 準用する第十二条第一項の申請書を提出した場合には、その申請につき許可又は不許可の処分がある
 までの間を含む。）当該指定役務につき取引をするとき（その契約が第二条第六項第二号の前払式特定取引であり、その
 指定役務について。）。 -/
-@[provision "35_3_61/1/2"]
+@[provision "35_3_61/1/2", term "指定役務が新たに定められた場合において、現に当該指定役務につき前払式特定取引の方法による取引を業として営んでいる者が、その定められた日から六月間（その期間内に次条において準用する第十二条第一項の申請書を提出した場合には、その申請につき許可又は不許可の処分があるまでの間を含む。）当該指定役務につき取引をするとき" en "where a designated service is newly designated and a person actually conducting prepaid specified transactions in it as a business conducts transactions in it during six months from the date of designation (extended until the disposition on an application submitted within it)"]
 def «第三十五条の三の六十一第一項第二号» («取引をした日» : Date) (w : «第三十五条の三の六十一の事実»)
     («業者» : Ref «民法».«人») («契約» : Ref «前払式の取引») : Prop :=
   «第六項第二号» w.«to前払式の取引の事実» «契約» ∧
   match w.«第三十五条の三の六十一_指定役務の指定の時期» (w.«第三十五条の三の六十一_取引の指定役務» «契約») with
-  | .«新たに定められた» n =>
+  | some n =>
       w.«第三十五条の三の六十一_現に前払式特定取引の方法による取引を業として営んでいた» «業者»
         (w.«第三十五条の三の六十一_取引の指定役務» «契約») = true ∧
       n ≤ «第三十五条の三の六十一_取引をした日» «取引をした日» ∧
       «第三十五条の三の六十一_第二号の期間の末日以前» n («第三十五条の三の六十一_申請の日と処分の日» w «業者»)
         («第三十五条の三の六十一_取引をした日» «取引をした日»)
-  | .«新たに定められたものではない» => False
+  | none => False
 
 instance (d : Date) (w : «第三十五条の三の六十一の事実») (p : Ref «民法».«人») (c : Ref «前払式の取引») :
     Decidable («第三十五条の三の六十一第一項第二号» d w p c) := by
@@ -165,12 +168,12 @@ instance (d : Date) (w : «第三十五条の三の六十一の事実») (p : Re
 
 /-- 第一項第三号: 前号の期間が経過した後において、その期間の末日までに締結した同号の指定役務
 についての前払式特定取引の契約に基づく取引を結了する目的の範囲内で営む場合。 -/
-@[provision "35_3_61/1/3"]
+@[provision "35_3_61/1/3", term "前号の期間が経過した後において、その期間の末日までに締結した同号の指定役務についての前払式特定取引の契約に基づく取引を結了する目的の範囲内で営む場合" en "where, after the period in item (ii) has elapsed, the person carries on business only within the scope of completing transactions under contracts of prepaid specified transactions in that designated service concluded by the last day of that period"]
 def «第三十五条の三の六十一第一項第三号» («取引をした日» : Date) (w : «第三十五条の三の六十一の事実»)
     («業者» : Ref «民法».«人») («契約» : Ref «前払式の取引») : Prop :=
   «第六項第二号» w.«to前払式の取引の事実» «契約» ∧
   match w.«第三十五条の三の六十一_指定役務の指定の時期» (w.«第三十五条の三の六十一_取引の指定役務» «契約») with
-  | .«新たに定められた» n =>
+  | some n =>
       w.«第三十五条の三の六十一_現に前払式特定取引の方法による取引を業として営んでいた» «業者»
         (w.«第三十五条の三の六十一_取引の指定役務» «契約») = true ∧
       ¬ «第三十五条の三の六十一_第二号の期間の末日以前» n («第三十五条の三の六十一_申請の日と処分の日» w «業者»)
@@ -179,7 +182,7 @@ def «第三十五条の三の六十一第一項第三号» («取引をした�
         («第三十五条の三の六十一_前払式特定取引の契約を締結した日» w «契約») ∧
       w.«第三十五条の三の六十一_取引を結了する目的の範囲内で営む» «業者»
         (w.«第三十五条の三の六十一_取引の指定役務» «契約») = true
-  | .«新たに定められたものではない» => False
+  | none => False
 
 instance (d : Date) (w : «第三十五条の三の六十一の事実») (p : Ref «民法».«人») (c : Ref «前払式の取引») :
     Decidable («第三十五条の三の六十一第一項第三号» d w p c) := by
@@ -187,7 +190,7 @@ instance (d : Date) (w : «第三十五条の三の六十一の事実») (p : Re
 
 /-- 第一項ただし書: 次の場合（第一号から第三号までのいずれか）は、この限りでない（第一号は営業全体について、
 第二号・第三号はその契約の指定役務について判断する。）。 -/
-@[provision "35_3_61/1"]
+@[provision "35_3_61/1", term "ただし、次の場合は、この限りでない" en "provided that this does not apply in the following cases"]
 def «第三十五条の三の六十一第一項ただし書» («取引をした日» : Date)
     («前払式特定取引の年間の取引額について政令で定める金額» : Nat) (w : «第三十五条の三の六十一の事実»)
     («業者» : Ref «民法».«人») («契約» : Ref «前払式の取引») : Prop :=
@@ -203,7 +206,7 @@ instance (d : Date) (a : Nat) (w : «第三十五条の三の六十一の事実�
 
 /-- 第一項: その者が営む前払式特定取引の契約である（第八条の準用により適用除外となる前払式特定取引には本条は
 適用されない。）。 -/
-@[provision "35_3_61/1"]
+@[provision "35_3_61/1/3", term "前払式特定取引の契約" en "contract of prepaid specified transaction"]
 def «第三十五条の三の六十一_営む前払式特定取引の契約である» (w : «第三十五条の三の六十一の事実»)
     («業者» : Ref «民法».«人») («契約» : Ref «前払式の取引») : Prop :=
   ¬ «第三十五条の三の六十二».«第八条の準用» w.«to前払式特定取引業の事実» «業者» «契約» ∧
@@ -217,7 +220,7 @@ instance (w : «第三十五条の三の六十一の事実») (p : Ref «民法�
 ただし、次の場合は、この限りでない。取引をする日に、許可を受けていない者が前払式特定取引を業として営み、
 営む前払式特定取引の契約（第八条の準用により適用除外となるものを除く。）のいずれかについてただし書のいずれにも
 当たらない（第一項に違反する）。 -/
-@[provision "35_3_61/1", term "許可を受けずに前払式特定取引を業として営む" paraphrase "前払式特定取引は、経済産業大臣の許可を受けた者でなければ、業として営んではならない" en "conducting prepaid specified transactions as a business without a permit"]
+@[provision "35_3_61/1", term "前払式特定取引は、経済産業大臣の許可を受けた者でなければ、業として営んではならない" en "prepaid specified transactions shall not be carried on as a business except by a person who has obtained the permission of the Minister of Economy, Trade and Industry"]
 def «許可を受けずに前払式特定取引を業として営む» («取引をした日» : Date)
     («前払式特定取引の年間の取引額について政令で定める金額» : Nat) (w : «第三十五条の三の六十一の事実»)
     («前払式特定取引業者» : Ref «民法».«人») : Prop :=

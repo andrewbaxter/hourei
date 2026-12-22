@@ -30,7 +30,6 @@ import Law.L356AC0000000059.Art59
   （`«認定電子決済等取扱事業者協会»`）が定める。
 -/
 
--- lint: allow duplicate-field 52_60_25/1 «認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» は本条の認定業務（次条（第五十二条の六十の二十六）に規定する業務）についての判断で、割賦販売法第三十五条の十八の «認定割賦販売協会の事実» の同名の項目は別の法律の認定業務（割賦販売等に関する業務）についての別の判断である。文言が同じであるにとどまり、同じ問いではない。
 
 
 open Horei
@@ -43,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 一般社団法人が行う業務の別。「次条に規定する業務」は第五十二条の六十の二十六
 第一項各号の業務である。 -/
-@[provision "52_60_25/1"]
+@[provision "52_60_25/1", term "次条に規定する業務" en "business prescribed in the following Article (kind of business of the association)"]
 inductive «取扱事業者協会の業務» where
   /-- 次条第一号: 会員に法令及び規則を遵守させるための指導、勧告その他の業務。 -/
   | «次条第一号の業務»
@@ -63,20 +62,28 @@ inductive «取扱事業者協会の業務» where
   | «次条第七号の業務»
   /-- 次条第八号: 前各号のほか、電子決済等取扱業の健全な発展及び顧客の保護に資する業務。 -/
   | «次条第八号の業務»
-  /-- 次条に規定する業務以外の業務。 -/
-  | «その他の業務»
   deriving Repr, DecidableEq
+attribute [provision "52_60_26/1/1", term "会員が電子決済等取扱業を営むに当たり、この法律その他の法令の規定及び第三号の規則を遵守させるための会員に対する指導、勧告その他の業務" en "guidance, recommendations and other business directed at members to have them comply with this Act, other laws and regulations and the rules under item 3 in conducting electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第一号の業務»
+attribute [provision "52_60_26/1/2", term "会員の営む電子決済等取扱業に関し、契約の内容の適正化その他電子決済等取扱業の顧客の利益の保護を図るために必要な指導、勧告その他の業務" en "guidance, recommendations and other business necessary to make contract terms appropriate and otherwise protect the interests of customers of the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の業務».«次条第二号の業務»
+attribute [provision "52_60_26/1/3", term "会員の営む電子決済等取扱業の適正化並びにその取り扱う情報の適正な取扱い及び安全管理のために必要な規則の制定" en "establishment of rules necessary for the proper conduct of members' electronic payment handling services and the proper handling and security management of the information they handle"] «銀行法».«取扱事業者協会の業務».«次条第三号の業務»
+attribute [provision "52_60_26/1/4", term "会員のこの法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigation of members' compliance with this Act, orders under this Act, dispositions under them or the rules under the preceding item"] «銀行法».«取扱事業者協会の業務».«次条第四号の業務»
+attribute [provision "52_60_26/1/5", term "電子決済等取扱業の顧客の利益を保護するために必要な情報の収集、整理及び提供" en "collection, organization and provision of information necessary to protect the interests of customers of electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第五号の業務»
+attribute [provision "52_60_26/1/6", term "会員の営む電子決済等取扱業に関する顧客からの苦情の処理" en "handling of complaints from customers concerning the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の業務».«次条第六号の業務»
+attribute [provision "52_60_26/1/7", term "電子決済等取扱業の顧客に対する広報" en "public relations for customers of electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第七号の業務»
+attribute [provision "52_60_26/1/8", term "前各号に掲げるもののほか、電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務" en "beyond what is listed in the preceding items, business contributing to the sound development of electronic payment handling services and the protection of their customers"] «銀行法».«取扱事業者協会の業務».«次条第八号の業務»
 
 /-- 第一項: 「認定業務」とは、次条（第五十二条の六十の二十六）に規定する業務をいう
-（この節において）。 -/
-@[provision "52_60_25/1", term "認定業務" en "certified business"]
-def «取扱事業者協会の認定業務» (u : «取扱事業者協会の業務») : Prop := u ≠ .«その他の業務»
+（この節において）。「次条に規定する業務」はすべて `«取扱事業者協会の業務»` に列挙されているので、そのいずれも
+認定業務である（ある業務が認定業務であるかは、それを問う規定がその業務について Bool の事実として問う。）。 -/
+-- lint: allow constant 52_60_25/1 「認定業務」は次条に規定する業務の総称であり、`«取扱事業者協会の業務»` の構成子は次条の各号の業務そのものであるから、その値はすべて認定業務である（本文がそう定義する定数）。
+@[provision "52_60_25/1", term "次条に規定する業務（以下この節において「認定業務」という。）" en "the business prescribed in the following Article (hereinafter in this Section \"certified business\")"]
+def «取扱事業者協会の認定業務» (_u : «取扱事業者協会の業務») : Prop := True
 
 instance (u : «取扱事業者協会の業務») : Decidable («取扱事業者協会の認定業務» u) := by
   unfold «取扱事業者協会の認定業務»; infer_instance
 
 /-- 第一項: 内閣総理大臣に対する一の認定の申請。 -/
-@[provision "52_60_25/1", entity]
+@[provision "52_60_25/1", term "申請" en "application (for certification)", entity]
 structure «取扱事業者協会の認定の申請» where
   deriving Repr, DecidableEq
 
@@ -103,11 +110,15 @@ structure «取扱事業者協会の認定の事実» extends «電子決済等�
   «認定業務を適正かつ確実に行うに足りる知識及び能力を有する» : Ref «民法».«人» → Bool
   /-- 第四号: 認定業務を適正かつ確実に行うに足りる財産的基礎を有するか（不確定概念）。 -/
   «認定業務を適正かつ確実に行うに足りる財産的基礎を有する» : Ref «民法».«人» → Bool
-attribute [provision "52_60_25/1", term "設立した者" paraphrase "電子決済等取扱業者が設立した" en "founder"] «銀行法».«取扱事業者協会の認定の事実».«設立した者»
+attribute [provision "52_60_25/1", term "設立した" en "founder (who established it)"] «銀行法».«取扱事業者協会の認定の事実».«設立した者»
+attribute [provision "52_60_25/1", term "政令で定めるところにより" en "as prescribed by Cabinet Order (whether the application follows it)"] «銀行法».«取扱事業者協会の認定の事実».«政令で定めるところによる申請である»
 attribute [provision "52_60_25/1/2", term "社員" en "member"] «銀行法».«取扱事業者協会の認定の事実».«社員»
-attribute [provision "52_60_25/1", term "申請をした" paraphrase "その申請により" en "has filed an application"] «銀行法».«取扱事業者協会の認定の事実».«認定の申請をした者»
+attribute [provision "52_60_25/1", term "その申請" en "the applicant's own application (person who filed it)"] «銀行法».«取扱事業者協会の認定の事実».«認定の申請をした者»
 attribute [provision "52_60_25/1/1", term "電子決済等取扱業の業務の適正を確保し、並びにその健全な発展及び顧客の利益の保護に資することを目的とする" en "has the purpose of ensuring the proper conduct of electronic payment handling services and contributing to their sound development and the protection of customers' interests"] «銀行法».«取扱事業者協会の認定の事実».«業務の適正確保健全な発展及び顧客の利益の保護に資することを目的とする»
-attribute [provision "52_60_25/1/2", term "電子決済等取扱業者を社員に含む旨の定款の定めがある" paraphrase "含む旨の定款の定めがある" en "has a provision in its articles of incorporation including electronic payment handling service providers as members"] «銀行法».«取扱事業者協会の認定の事実».«電子決済等取扱業者を社員に含む旨の定款の定めがある»
+attribute [provision "52_60_25/1/3", term "認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている" en "has established methods of conducting business necessary to perform the certified business properly and reliably"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている»
+attribute [provision "52_60_25/1/4", term "知識及び能力" en "knowledge and ability (whether sufficient for the certified business)"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに足りる知識及び能力を有する»
+attribute [provision "52_60_25/1/4", term "財産的基礎" en "financial basis (whether sufficient for the certified business)"] «銀行法».«取扱事業者協会の認定の事実».«認定業務を適正かつ確実に行うに足りる財産的基礎を有する»
+attribute [provision "52_60_25/1/2", term "電子決済等取扱業者を社員（以下この節及び第六十三条の三第五号において「会員」という。）に含む旨の定款の定めがある" en "has a provision in its articles of incorporation including electronic payment handling service providers as members"] «銀行法».«取扱事業者協会の認定の事実».«電子決済等取扱業者を社員に含む旨の定款の定めがある»
 
 /-- 第一項: 政令で定めるところによる申請である（銀行法施行令が定める。）。 -/
 @[provision "52_60_25/1", term "政令で定めるところにより" en "as prescribed by Cabinet Order"
@@ -134,7 +145,7 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
 
 /-- 第二号: 「会員」とは、認定電子決済等取扱事業者協会の社員をいう（この節及び第六十三条の三
 第五号において）。その者は協会の会員である。 -/
-@[provision "52_60_25/1/2", term "会員" en "member"]
+@[provision "52_60_25/1/2", term "社員（以下この節及び第六十三条の三第五号において「会員」という。）" en "member (hereinafter in this Section and Article 63-3(v) \"member\")"]
 def «取扱事業者協会の会員» (w : «取扱事業者協会の認定の事実») («協会» «会員» : Ref «民法».«人») : Prop :=
   «会員» ∈ w.«社員» «協会»
 
@@ -143,7 +154,8 @@ instance (w : «取扱事業者協会の認定の事実») (a m : Ref «民法»
 
 /-- 第一号: 電子決済等取扱業の業務の適正を確保し、並びにその健全な発展及び顧客の利益の保護に
 資することを目的とすること。 -/
-@[provision "52_60_25/1/1"]
+@[provision "52_60_25/1/1", term "電子決済等取扱業の業務の適正を確保し、並びにその健全な発展及び顧客の利益の保護に資することを目的とすること"
+    en "having as its purpose ensuring the proper conduct of electronic payment handling services and contributing to their sound development and the protection of customers' interests"]
 def «取扱事業者協会_第一号_目的» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») : Prop :=
   w.«業務の適正確保健全な発展及び顧客の利益の保護に資することを目的とする» p = true
 
@@ -151,7 +163,8 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_第一号_目的»; infer_instance
 
 /-- 第二号: 電子決済等取扱業者を社員（会員）に含む旨の定款の定めがあること。 -/
-@[provision "52_60_25/1/2"]
+@[provision "52_60_25/1/2", term "電子決済等取扱業者を社員（以下この節及び第六十三条の三第五号において「会員」という。）に含む旨の定款の定めがあること"
+    en "having a provision in its articles of incorporation including electronic payment handling service providers as members"]
 def «取扱事業者協会_第二号_定款の定め» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») : Prop :=
   w.«電子決済等取扱業者を社員に含む旨の定款の定めがある» p = true
 
@@ -159,8 +172,8 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_第二号_定款の定め»; infer_instance
 
 /-- 第三号: 認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めていること（不確定概念）。 -/
-@[provision "52_60_25/1/3", term "認定業務を適正かつ確実に行うに必要な業務の実施の方法"
-    en "methods of conducting business necessary for proper and reliable certified business"
+@[provision "52_60_25/1/3", term "認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めていること"
+    en "having established methods of conducting business necessary to perform the certified business properly and reliably"
     status "open"]
 def «取扱事業者協会_第三号_業務の実施の方法» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») : Prop :=
   w.«認定業務を適正かつ確実に行うに必要な業務の実施の方法を定めている» p = true
@@ -170,8 +183,8 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_第三号_業務の実施の方法»; infer_instance
 
 /-- 第四号: 認定業務を適正かつ確実に行うに足りる知識及び能力（不確定概念）。 -/
-@[provision "52_60_25/1/4", term "認定業務を適正かつ確実に行うに足りる知識及び能力"
-    en "knowledge and ability sufficient for proper and reliable certified business"
+@[provision "52_60_25/1/4", term "知識及び能力"
+    en "knowledge and ability (sufficient for the certified business)"
     status "open"]
 def «取扱事業者協会_認定業務を行うに足りる知識及び能力» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») :
     Prop :=
@@ -182,7 +195,7 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_認定業務を行うに足りる知識及び能力»; infer_instance
 
 /-- 第四号: 認定業務を適正かつ確実に行うに足りる財産的基礎（不確定概念）。 -/
-@[provision "52_60_25/1/4", term "認定業務を適正かつ確実に行うに足りる財産的基礎" paraphrase "認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎" en "financial basis sufficient for proper and reliable certified business" status "open"]
+@[provision "52_60_25/1/4", term "財産的基礎" en "financial basis (sufficient for the certified business)" status "open"]
 def «取扱事業者協会_認定業務を行うに足りる財産的基礎» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») :
     Prop :=
   w.«認定業務を適正かつ確実に行うに足りる財産的基礎を有する» p = true
@@ -192,7 +205,8 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_認定業務を行うに足りる財産的基礎»; infer_instance
 
 /-- 第四号: 認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有すること。 -/
-@[provision "52_60_25/1/4"]
+@[provision "52_60_25/1/4", term "認定業務を適正かつ確実に行うに足りる知識及び能力並びに財産的基礎を有すること"
+    en "having knowledge, ability and a financial basis sufficient to perform the certified business properly and reliably"]
 def «取扱事業者協会_第四号_知識能力及び財産的基礎» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») :
     Prop :=
   «取扱事業者協会_認定業務を行うに足りる知識及び能力» w p ∧ «取扱事業者協会_認定業務を行うに足りる財産的基礎» w p
@@ -202,7 +216,7 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会_第四号_知識能力及び財産的基礎»; infer_instance
 
 /-- 第一項各号: 次に掲げる要件（第一号から第四号まで）を備える。 -/
-@[provision "52_60_25/1"]
+@[provision "52_60_25/1", term "次に掲げる要件を備える" en "meets the following requirements"]
 def «取扱事業者協会の認定の要件を備える» (w : «取扱事業者協会の認定の事実») (p : Ref «民法».«人») : Prop :=
   «取扱事業者協会_第一号_目的» w p ∧ «取扱事業者協会_第二号_定款の定め» w p ∧
     «取扱事業者協会_第三号_業務の実施の方法» w p ∧ «取扱事業者協会_第四号_知識能力及び財産的基礎» w p
@@ -212,16 +226,16 @@ instance (w : «取扱事業者協会の認定の事実») (p : Ref «民法».�
   unfold «取扱事業者協会の認定の要件を備える»; infer_instance
 
 /-- 第一項: 認定業務を行う者として認定する権限。 -/
-@[provision "52_60_25/1", term "認定する権限" context "認定電子決済等取扱事業者協会"
-    paraphrase "行う者として認定することができる"
-    en "authority to certify an association of electronic payment handling service providers"]
+@[provision "52_60_25/1", term "を行う者として認定することができる" actor "内閣総理大臣"
+    en "may certify as a person conducting (the certified business)"]
 def «第五十二条の六十の二十五第一項の認定の権限» : Ref «権限» :=
   named% "銀行法第五十二条の六十の二十五第一項の認定"
 
 /-- 第一項: 内閣総理大臣は、政令で定めるところにより、電子決済等取扱業者が設立した一般社団法人
 であつて、次に掲げる要件を備える者を、その申請により、認定業務を行う者として認定することが
 できる。 -/
-@[provision "52_60_25/1", term "認定電子決済等取扱事業者協会の認定" paraphrase "行う者として認定することができる" en "certification of an association of electronic payment handling service providers"]
+@[provision "52_60_25/1", term "内閣総理大臣は、政令で定めるところにより、電子決済等取扱業者が設立した一般社団法人であつて、次に掲げる要件を備える者を、その申請により、次条に規定する業務（以下この節において「認定業務」という。）を行う者として認定することができる"
+    en "The Prime Minister may, as prescribed by Cabinet Order and upon application, certify a general incorporated association established by electronic payment handling service providers that meets the following requirements as a person conducting the business prescribed in the following Article (certified business)"]
 def «認定電子決済等取扱事業者協会として認定することができる» (w : «取扱事業者協会の認定の事実»)
     («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
   w.«認定の申請をした者» «申請» = «申請者» ∧ «取扱事業者協会の認定の政令で定める申請» w «申請» ∧

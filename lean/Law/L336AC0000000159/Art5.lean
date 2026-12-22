@@ -12,7 +12,7 @@ import Law.L336AC0000000159.Art3
 関係による符号化（`Horei.Relation`）:
 * 割賦販売の契約は第二条の取引（`Ref «取引»`）である。木構造の `«割賦販売の契約»`（価格の組）は
   本条の判断に用いないので受け取らない。
-* 割賦販売業者がする解除又は請求は実体 `«第五条の解除等»` とし、その別、した者、した日、係る契約
+* 割賦販売業者がする解除又は請求は実体 `«第五条の解除等»` とし、した者、した日、係る契約
   （取引）、遅滞を理由とするか、支払の義務が履行されていないかをその事実として問う（状況
   `«第五条の事実»`。第八条の `«適用除外に係る事実»` と第三条の `«割賦販売業者の事実»` を拡張する。）。
   第一項の規則は割賦販売業者（人）と解除等を受け取り、解除等をした者が割賦販売業者であつて、
@@ -22,7 +22,7 @@ import Law.L336AC0000000159.Art3
   ので、第三十条の二の四・第三十条の五の七・第三十五条の三の十七が同じ事実と定義を用いる。）。
   割賦販売の契約についてした催告は取引についての事実（催告の一覧）とする。木構造は解除等に
   催告を一つ持たせていたが、催告は契約について割賦販売業者がするものであるので、契約から辿る。
-* 特約は実体 `«第五条の特約»`、その内容は状況 `«第五条の特約の事実»`（他の条も用いる。）に、
+* 特約は実体 `«第五条の特約»`、その内容は状況 `«第五条の特約の事実»` に、
   どの契約の特約であるかは本条の状況に置く。
 
 読み方の判断:
@@ -36,10 +36,15 @@ import Law.L336AC0000000159.Art3
 * 第一項の割賦販売は第二条第一項の割賦販売（第一号・第二号。指定商品等であることを含む。）で、
   第二号の割賦販売では賦払金に代えて弁済金の支払の義務について判断する（括弧書。事実の入力は
   同じ欄で問う。）。
-* 第二項の「前項の規定に反する特約」は、賦払金（弁済金）の支払の遅滞を理由として解除又は期限前の
-  請求をすることができる旨の特約で、書面による催告を要しないもの、催告の期間が二十日に満たない
-  もの、催告がないもの、又は期間内に履行されたときも解除等ができるものとする。期間が「相当」で
-  あるかは個々の催告について第一項で判断するので、特約については問わない。
+* 第二項の「前項の規定に反する特約」は、賦払金（弁済金）の支払の遅滞を理由とする解除又は期限前の請求についての
+  特約で、書面による催告を要しないもの、催告の期間が二十日に満たないもの又は期間を定めないもの、期間内に履行
+  されたときも解除等ができるものとする（`«前項の規定に反する»`）。特約の内容の欄は、比べる第一項の語句を引用する。
+  期間が「相当」であるかは個々の催告について第一項で判断するので、特約については問わない。
+* 割賦販売の契約についてした催告（関係）は、催告が契約の支払についてのものであることを言う「その支払」に置く。
+* 特約が係る契約は第二項の「特約」に置く（状況は第一項・第二項の事実を持つので条を引用する。）。
+* 解除又は請求の別（列挙型 `«解除等の行為»` と事実 `«行為»`）はどの規則も用いないので廃した。第一項の要件の
+  組合せ（参照符号化の `«遅滞を理由とする解除等»`）は本文の語句を持たない補助であるので、`«第一項_することができない»`
+  の本体に入れた。
 * 第八条（適用除外）: 本条は特定の割賦販売の契約の解除等と特約について定めるので、第一項・第二項を
   契約（取引）ごとに `¬ «第八条の適用除外»` で限定する。
 * 参照符号化の `lint: allow duplicate-field 5/1`（第三十条の二の四の同名の解除等の事実は別の契約に
@@ -57,7 +62,7 @@ namespace «第五条»
 /-! ## 書面による催告と特約（契約の種類によらない事実） -/
 
 /-- 第一項: 支払の義務の履行を書面で求める一の催告。 -/
-@[provision "5/1", entity]
+@[provision "5/1", term "その支払を書面で催告し" en "written demand for payment", entity]
 structure «第五条の書面による催告» where
   deriving Repr, DecidableEq
 
@@ -72,58 +77,49 @@ structure «第五条の書面による催告の事実» where
   «定めた期間が相当である» : Ref «第五条の書面による催告» → Bool
   /-- その期間内に支払の義務が履行されたか。 -/
   «期間内に支払の義務が履行された» : Ref «第五条の書面による催告» → Bool
-attribute [provision "5/1", term "書面による催告が到達した日" paraphrase "その支払を書面で催告し" en "date on which the written demand arrived"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«書面による催告が到達した日»
-attribute [provision "5/1", term "催告に定めた期間の日数" paraphrase "二十日以上の相当な期間" en "number of days of the period set in the demand"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«催告に定めた期間の日数»
-attribute [provision "5/1", term "その期間内にその義務が履行された" paraphrase "その期間内にその義務が履行されない" en "has had the payment obligation performed within that period"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«期間内に支払の義務が履行された»
+attribute [provision "5/1", term "その支払を書面で催告し" en "(date on which) the written demand for payment (arrived)"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«書面による催告が到達した日»
+attribute [provision "5/1", term "二十日以上の相当な期間を定めて" en "setting a reasonable period of twenty days or more (its number of days)"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«催告に定めた期間の日数»
+attribute [provision "5/1", term "その期間内にその義務が履行され" en "the obligation is performed within that period"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«期間内に支払の義務が履行された»
+attribute [provision "5/1", term "相当な期間" en "reasonable period" status "open"] «割賦販売法».«第五条».«第五条の書面による催告の事実».«定めた期間が相当である»
 
 /-- 第二項: 割賦販売の契約の一の特約。 -/
-@[provision "5/2", entity]
+@[provision "5/2", term "特約" en "special agreement", entity]
 structure «第五条の特約» where
   deriving Repr, DecidableEq
 
-/-- 第二項: 特約の内容についての事実（特約ごと）。 -/
-@[provision "5/2", situation]
+/-- 第二項: 特約の内容についての事実（特約ごと）。前項の規定に反するかは、特約の内容を第一項の要件と比べて
+判断する（`«前項の規定に反する»`）ので、内容の欄は第一項の語句を引用する。 -/
+@[provision "5/1", situation]
 structure «第五条の特約の事実» where
-  /-- 賦払金（弁済金）の支払の遅滞を理由として契約を解除し、又は支払時期の到来していない賦払金の
-  支払を請求することができる旨の特約か。 -/
-  «遅滞を理由として解除等ができる旨の特約である» : Ref «第五条の特約» → Bool
-  /-- その解除等に書面による催告を要するとしているか。 -/
-  «書面による催告を要する» : Ref «第五条の特約» → Bool
-  /-- その解除等に要する催告の期間の日数（催告を要しないときは none）。 -/
-  «催告の期間の日数» : Ref «第五条の特約» → Option Nat
-  /-- 催告の期間内に義務が履行されたときも解除等ができるとしているか。 -/
-  «期間内に履行されたときも解除等ができる» : Ref «第五条の特約» → Bool
-attribute [provision "5/1", term "賦払金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない賦払金の支払を請求することができる旨の特約である" paraphrase "賦払金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない賦払金の支払を請求することができない" en "is a special agreement allowing cancellation of the contract, or a claim for installment payments not yet due, on the grounds of delay in payment"] «割賦販売法».«第五条».«第五条の特約の事実».«遅滞を理由として解除等ができる旨の特約である»
-attribute [provision "5/1", term "書面で催告することを要する" paraphrase "その支払を書面で催告し" en "requires a written demand"] «割賦販売法».«第五条».«第五条の特約の事実».«書面による催告を要する»
-attribute [provision "5/1", term "催告の期間の日数" paraphrase "二十日以上の相当な期間" en "number of days of the demand period"] «割賦販売法».«第五条».«第五条の特約の事実».«催告の期間の日数»
-attribute [provision "5/1", term "その期間内にその義務が履行されたときも解除等ができる" paraphrase "その期間内にその義務が履行されないときでなければ" en "allows cancellation or a claim even when the obligation is performed within the period"] «割賦販売法».«第五条».«第五条の特約の事実».«期間内に履行されたときも解除等ができる»
+  /-- 賦払金（弁済金）の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない賦払金の
+  支払を請求することについての特約か。 -/
+  «遅滞を理由とする解除等についての特約である» : Ref «第五条の特約» → Bool
+  /-- その特約が、解除又は請求の前に支払を書面で催告することを要するか。 -/
+  «特約が書面で催告することを要する» : Ref «第五条の特約» → Bool
+  /-- その特約が要する催告に定める期間の日数（期間を定めることを要しないときは none）。 -/
+  «特約が要する期間の日数» : Ref «第五条の特約» → Option Nat
+  /-- その特約が、その期間内に義務が履行されないときに限り解除又は請求をすることができるとするか。 -/
+  «特約が期間内に履行されないときに限る» : Ref «第五条の特約» → Bool
+attribute [provision "5/1", term "賦払金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "(special agreement about) cancelling the contract or claiming installment payments not yet due on the grounds of delay in payment"] «割賦販売法».«第五条».«第五条の特約の事実».«遅滞を理由とする解除等についての特約である»
+attribute [provision "5/1", term "書面で催告" en "(the special agreement requires) a written demand"] «割賦販売法».«第五条».«第五条の特約の事実».«特約が書面で催告することを要する»
+attribute [provision "5/1", term "二十日以上" en "(number of days of the period the special agreement requires, compared with) twenty days or more"] «割賦販売法».«第五条».«第五条の特約の事実».«特約が要する期間の日数»
+attribute [provision "5/1", term "ときでなければ" en "(the special agreement allows it) only when (the obligation is not performed within that period)"] «割賦販売法».«第五条».«第五条の特約の事実».«特約が期間内に履行されないときに限る»
 
 /-! ## 第一項 -/
 
-/-- 第一項: 割賦販売業者がする行為。 -/
-@[provision "5/1"]
-inductive «解除等の行為» where
-  /-- 契約を解除する。 -/
-  | «契約の解除»
-  /-- 支払時期の到来していない賦払金（弁済金）の支払を請求する。 -/
-  | «支払時期の到来していない賦払金の支払の請求»
-  deriving Repr, DecidableEq
-
 /-- 第一項: 割賦販売の契約についてされる一の解除又は請求。 -/
-@[provision "5/1", entity]
+@[provision "5/1", term "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "cancelling the contract or claiming installment payments not yet due", entity]
 structure «第五条の解除等» where
 
 /-- 第一項・第二項の判断に必要な、割賦販売の契約（取引）、その解除又は請求、催告及び特約に関する
 事実。第八条の適用除外の事実（取引の事実を含む。）と割賦販売を業とするかの事実を拡張する。 -/
-@[provision "5/1", situation]
+@[provision "5", situation]
 structure «第五条の事実» extends «適用除外に係る事実», «割賦販売業者の事実»,
     «第五条の書面による催告の事実», «第五条の特約の事実» where
   /-- その解除又は請求が係る割賦販売の契約（取引）。 -/
   «解除等に係る契約» : Ref «第五条の解除等» → Ref «取引»
   /-- その解除又は請求をした者。 -/
   «解除又は請求をした者» : Ref «第五条の解除等» → Ref «民法».«人»
-  /-- 解除又は請求の別。 -/
-  «行為» : Ref «第五条の解除等» → «解除等の行為»
   /-- 解除又は請求をした日。 -/
   «解除又は請求をした日» : Ref «第五条の解除等» → Date
   /-- 賦払金（第二条第一項第二号の割賦販売の方法による契約にあつては弁済金）の支払の義務が履行
@@ -135,11 +131,13 @@ structure «第五条の事実» extends «適用除外に係る事実», «割�
   «契約についてした書面による催告» : Ref «取引» → List (Ref «第五条の書面による催告»)
   /-- その特約が定められた割賦販売の契約（取引）。 -/
   «特約に係る契約» : Ref «第五条の特約» → Ref «取引»
-attribute [provision "5/1", term "支払の義務が履行されない" en "has the payment obligation not performed"] «割賦販売法».«第五条».«第五条の事実».«賦払金の支払の義務が履行されない»
-attribute [provision "5/1", term "解除又は請求の別" paraphrase "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "whether it is a cancellation or a claim"] «割賦販売法».«第五条».«第五条の事実».«行為»
-attribute [provision "5/1", term "解除又は請求をした日" paraphrase "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "date of the cancellation or claim"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした日»
-attribute [provision "5/1", term "賦払金の支払の遅滞を理由とする" paraphrase "賦払金の支払の遅滞を理由として" en "is based on delay in payment of the installments"] «割賦販売法».«第五条».«第五条の事実».«賦払金の支払の遅滞を理由とする»
-attribute [provision "5/1", term "その支払を書面で催告し" actor "割賦販売業者" en "written demands for payment made under the contract"] «割賦販売法».«第五条».«第五条の事実».«契約についてした書面による催告»
+attribute [provision "5/1", term "賦払金（第二条第一項第二号に規定する割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定役務を提供する契約にあつては、弁済金。以下この項において同じ。）の支払の義務が履行されない" en "the obligation to pay the installments (or, for paragraph (1)(ii) instalment sales, the repayments) is not performed"] «割賦販売法».«第五条».«第五条の事実».«賦払金の支払の義務が履行されない»
+attribute [provision "5/1", term "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "(date of) cancelling the contract or claiming installment payments not yet due"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした日»
+attribute [provision "5/1", term "賦払金の支払の遅滞を理由として" en "is based on delay in payment of the installments"] «割賦販売法».«第五条».«第五条の事実».«賦払金の支払の遅滞を理由とする»
+attribute [provision "5/1", term "割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定役務を提供する契約について" en "concerning a contract for selling designated goods or rights, or providing designated services, by the instalment-sale method"] «割賦販売法».«第五条».«第五条の事実».«解除等に係る契約»
+attribute [provision "5/1", term "割賦販売業者は" "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "the instalment seller ... cancels the contract or claims installment payments not yet due"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした者»
+attribute [provision "5/2", term "特約" en "(the instalment-sale contract of the) special agreement"] «割賦販売法».«第五条».«第五条の事実».«特約に係る契約»
+attribute [provision "5/1", term "その支払" actor "割賦販売業者" en "(written demands made for) that payment (under the contract)"] «割賦販売法».«第五条».«第五条の事実».«契約についてした書面による催告»
 
 /-- 第一項: 相当な期間（判断を要する。）。 -/
 @[provision "5/1", term "相当な期間" en "reasonable period" status "open"]
@@ -150,15 +148,15 @@ instance (w : «第五条の書面による催告の事実») (m : Ref «第五�
     Decidable («相当な期間» w m) := by
   unfold «相当な期間»; infer_instance
 
-/-- 第一項: 催告に定めた期間の末日（到達の日の翌日から起算する。）。 -/
-@[provision "5/1"]
+/-- 第一項: その期間内（催告に定めた期間の末日。到達の日の翌日から起算する。）。 -/
+@[provision "5/1", term "その期間内" en "within that period (its last day)"]
 def «期間の末日» (w : «第五条の書面による催告の事実») (m : Ref «第五条の書面による催告») : Date :=
   Period.lastDay (w.«書面による催告が到達した日» m) (.days (w.«催告に定めた期間の日数» m))
 
 /-- 第一項: 二十日以上の相当な期間を定めてその支払を書面で催告し、その期間内にその義務が履行
 されない（その期間が経過した後に解除又は請求をする）とき。催告はその解除等が係る契約について
 したものに限る。 -/
-@[provision "5/1"]
+@[provision "5/1", term "二十日以上の相当な期間を定めてその支払を書面で催告し、その期間内にその義務が履行されない" en "a written demand for payment setting a reasonable period of twenty days or more has been made and the obligation is not performed within that period"]
 def «催告を経て期間内に履行されない» (w : «第五条の事実») («解除等» : Ref «第五条の解除等») : Prop :=
   ∃ m ∈ w.«契約についてした書面による催告» (w.«解除等に係る契約» «解除等»),
     20 ≤ w.«催告に定めた期間の日数» m ∧ «相当な期間» w.«to第五条の書面による催告の事実» m ∧
@@ -169,12 +167,14 @@ instance (w : «第五条の事実») (a : Ref «第五条の解除等») :
     Decidable («催告を経て期間内に履行されない» w a) := by
   unfold «催告を経て期間内に履行されない»; infer_instance
 
-/-- 第一項: 割賦販売業者が、割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定
-役務を提供する契約（その者が販売業者等であるもの）について賦払金（弁済金）の支払の義務が履行され
-ない場合において、賦払金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない
-賦払金の支払を請求する（第八条の適用除外に当たる割賦販売を除く。）。 -/
-@[provision "5/1"]
-def «遅滞を理由とする解除等» (w : «第五条の事実») («割賦販売業者» : Ref «民法».«人»)
+/-- 第一項: 割賦販売業者は、割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定
+役務を提供する契約について賦払金（第二条第一項第二号に規定する割賦販売の方法による契約にあつては
+弁済金）の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面で
+催告し、その期間内にその義務が履行されないときでなければ、賦払金の支払の遅滞を理由として、契約を
+解除し、又は支払時期の到来していない賦払金の支払を請求することができない。その要件を欠く解除又は
+請求をする（禁止に当たる）。 -/
+@[provision "5/1", term "割賦販売業者は、割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定役務を提供する契約について賦払金（第二条第一項第二号に規定する割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定役務を提供する契約にあつては、弁済金。以下この項において同じ。）の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面で催告し、その期間内にその義務が履行されないときでなければ、賦払金の支払の遅滞を理由として、契約を解除し、又は支払時期の到来していない賦払金の支払を請求することができない" en "an instalment seller may not, on the grounds of delay in payment, cancel a contract for selling designated goods or rights or providing designated services by the instalment-sale method, or claim installment payments not yet due, unless the obligation to pay the installments (repayments) is not performed, the seller has demanded payment in writing setting a reasonable period of twenty days or more, and the obligation is not performed within that period"]
+def «第一項_することができない» (w : «第五条の事実») («割賦販売業者» : Ref «民法».«人»)
     («解除等» : Ref «第五条の解除等») : Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» (w.«解除等に係る契約» «解除等») ∧
   «割賦販売法».«割賦販売業者» w.«to割賦販売業者の事実» «割賦販売業者» ∧
@@ -182,22 +182,8 @@ def «遅滞を理由とする解除等» (w : «第五条の事実») («割賦
   w.«販売業者等» (w.«解除等に係る契約» «解除等») = «割賦販売業者» ∧
   «割賦販売» w.«to取引の事実» (w.«解除等に係る契約» «解除等») ∧
   w.«賦払金の支払の義務が履行されない» «解除等» = true ∧
-  w.«賦払金の支払の遅滞を理由とする» «解除等» = true
-
-instance (w : «第五条の事実») (p : Ref «民法».«人») (a : Ref «第五条の解除等») :
-    Decidable («遅滞を理由とする解除等» w p a) := by
-  unfold «遅滞を理由とする解除等»; infer_instance
-
-/-- 第一項: 割賦販売業者は、割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定
-役務を提供する契約について賦払金（第二条第一項第二号に規定する割賦販売の方法による契約にあつては
-弁済金）の支払の義務が履行されない場合において、二十日以上の相当な期間を定めてその支払を書面で
-催告し、その期間内にその義務が履行されないときでなければ、賦払金の支払の遅滞を理由として、契約を
-解除し、又は支払時期の到来していない賦払金の支払を請求することができない。その要件を欠く解除又は
-請求をする（禁止に当たる）。 -/
-@[provision "5/1", term "契約の解除等の制限" paraphrase "契約を解除し、又は支払時期の到来していない賦払金の支払を請求することができない" en "restriction on cancellation for default"]
-def «第一項_することができない» (w : «第五条の事実») («割賦販売業者» : Ref «民法».«人»)
-    («解除等» : Ref «第五条の解除等») : Prop :=
-  «遅滞を理由とする解除等» w «割賦販売業者» «解除等» ∧ ¬ «催告を経て期間内に履行されない» w «解除等»
+  w.«賦払金の支払の遅滞を理由とする» «解除等» = true ∧
+  ¬ «催告を経て期間内に履行されない» w «解除等»
 
 instance (w : «第五条の事実») (p : Ref «民法».«人») (a : Ref «第五条の解除等») :
     Decidable («第一項_することができない» w p a) := by
@@ -205,27 +191,28 @@ instance (w : «第五条の事実») (p : Ref «民法».«人») (a : Ref «�
 
 /-! ## 第二項 -/
 
-/-- 第二項: 前項の規定に反する特約である。 -/
-@[provision "5/2"]
-def «前項の規定に反する特約» (w : «第五条の特約の事実») («特約» : Ref «第五条の特約») : Prop :=
-  w.«遅滞を理由として解除等ができる旨の特約である» «特約» = true ∧
-  (w.«書面による催告を要する» «特約» = false ∨
-    (match w.«催告の期間の日数» «特約» with
+/-- 第二項: 前項の規定に反する（特約が、遅滞を理由とする解除又は請求について、第一項の要件（書面による催告、
+二十日以上の期間、期間内に履行されないこと）のいずれかを要しないとする）。期間が「相当」であるかは個々の催告に
+ついて第一項（`«相当な期間»`）で判断するので、特約については問わない。 -/
+@[provision "5/2", term "前項の規定に反する" en "contrary to the preceding paragraph"]
+def «前項の規定に反する» (w : «第五条の特約の事実») («特約» : Ref «第五条の特約») : Prop :=
+  w.«遅滞を理由とする解除等についての特約である» «特約» = true ∧
+  (w.«特約が書面で催告することを要する» «特約» = false ∨
+    (match w.«特約が要する期間の日数» «特約» with
       | none => True
       | some n => n < 20) ∨
-    w.«期間内に履行されたときも解除等ができる» «特約» = true)
+    w.«特約が期間内に履行されないときに限る» «特約» = false)
 
-instance (w : «第五条の特約の事実») (k : Ref «第五条の特約») :
-    Decidable («前項の規定に反する特約» w k) := by
-  unfold «前項の規定に反する特約»; split <;> infer_instance
+instance (w : «第五条の特約の事実») (k : Ref «第五条の特約») : Decidable («前項の規定に反する» w k) := by
+  unfold «前項の規定に反する»; split <;> infer_instance
 
 /-- 第二項: 前項の規定に反する特約は、無効とする（第八条の適用除外に当たる割賦販売の契約の特約を
 除く。）。 -/
-@[provision "5/2", term "前項の規定に反する特約の無効" paraphrase "前項の規定に反する特約は、無効とする" en "nullity of special agreements contrary to paragraph 1"]
+@[provision "5/2", term "前項の規定に反する特約は、無効とする" en "a special agreement contrary to the preceding paragraph is void"]
 def «第二項_無効» (w : «第五条の事実») («特約» : Ref «第五条の特約») : Prop :=
   ¬ «第八条の適用除外» w.«to適用除外に係る事実» (w.«特約に係る契約» «特約») ∧
   «割賦販売» w.«to取引の事実» (w.«特約に係る契約» «特約») ∧
-  «前項の規定に反する特約» w.«to第五条の特約の事実» «特約»
+  «前項の規定に反する» w.«to第五条の特約の事実» «特約»
 
 instance (w : «第五条の事実») (k : Ref «第五条の特約») : Decidable («第二項_無効» w k) := by
   unfold «第二項_無効»; infer_instance
