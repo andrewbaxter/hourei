@@ -133,6 +133,50 @@ Rules:
   `@[provision "52_61_6/3", term "遅滞なく" en "without delay" status "open"]`.
   Two `@[…]` blocks on one declaration, `, status "open"` and a bare `"open"`
   do not parse.
+- **A term is a span of the cited text.** The Japanese term is copied exactly
+  from the provision the declaration cites, or from the sentence that
+  introduces it (a paragraph's lead-in for its items), after any 読み替え.
+  Never reword, shorten into a label, negate or conjugate it: encode the
+  concept the way the text states it (if the text says 「有しない」, the
+  definition is the 「有しない」 one and its term is 「有しない」). One occurrence
+  of wording is one declaration. Only when the same words occur more than once
+  in the provision may each occurrence carry its own declaration; then
+  `context "…"` is the surrounding wording, copied exactly, that occurs once in
+  the provision and contains the span once (never a label or a note). A check
+  that a duty was met is a function of the duty, not a second declaration on
+  its span. A catch-all exists only where the text says 「その他」: 「Aその他のB」
+  is one concept B with A as one case of it; 「A、Bその他C」 has a constructor
+  spanning 「その他C」; a closed 「次に掲げる…」 list has none (ask whether the
+  case is one of them, and which one only behind that; the "which one" field
+  takes no span of its own when each kind spans its own item, so never trim or
+  pad wording to make room for it). 「Aその他のB」 means A is one of the Bs: where
+  the text asks whether something is a B, permits a B, or makes the Bs the
+  means of something else (「…その他の方法により」), A is enough; where
+  it imposes a duty to do the Bs, A is always required, together with the
+  other Bs that apply (a fact true when there are none). Wording that is not contiguous (the 合併 approval in
+  「銀行業の廃止、合併又は解散の認可」) is several spans in text order:
+  `term "合併" "の認可"`. Every declaration exists because the text says it, so
+  its span exists; if you cannot find one, the declaration is invented: remodel
+  it as what the text states, or remove it. Four consequences: a participant
+  the text never names (the applicant, an order's addressee) is a rule
+  parameter, never a field with a borrowed span, and is tied to the act only
+  where the text names them; a list is one kind per case (an enum) only where
+  the text partitions (「…区分に応じ、当該各号に定める…」) or lists events, since
+  exclusivity is legal content, and otherwise its items are independent facts
+  or a list of kinds; an event and the item that states it are one declaration
+  (「とき」 is not content), and a constructor argument carries only identity
+  data, never a `Bool` judgement (state that as a spanned fact of the entity);
+  and a situation, being a bundle of facts, cites the provision holding them
+  and carries no span of its own, whatever its name. Two corollaries: a cited
+  definition never takes a truth value (`Bool`/`Prop`) as a parameter, since
+  that lets the caller decide what the text decides; it computes the judgement
+  from the situation or asks it as a spanned fact (a `Bool` that only selects a
+  variant is two declarations or a kind). A cited definition takes one
+  situation: where it reads several provisions' facts it takes a situation that
+  `extends` theirs (field names are article-prefixed so unions never clash; a
+  before/after pair is one type twice or the later type extending the earlier).
+  And where a situation would exceed the structure-field limit, split it into
+  sub-situations with the same provision and `extends` them.
 - **A term nothing encoded decides is a definition over one input.** For a
   delegated term, write the cited definition that reads the input and nothing
   else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
@@ -170,15 +214,13 @@ Rules:
   how the text is organised; a 項 that lists alternatives becomes a disjunction
   of the item definitions. Keep the docstring of each definition a faithful
   paraphrase of the provision, in Japanese.
-- **Purpose clauses** (「この法律は、…を目的とする。」) decide nothing. Encode the
-  purpose as one open term over one input, with the docstring quoting the
-  whole clause, so later provisions that refer to the purpose (「この法律の目的に
-  照らし」) can use it; do not split it into separate aims or conditions:
-  ```lean
-  /-- 第一条第一項: この法律は、…もつて国民経済の健全な発展に資することを目的とする。 -/
-  @[provision "1/1", term "この法律の目的" en "purpose of this Act" status "open"]
-  def «この法律の目的に適う» (x : «目的に照らした判断») : Prop := x.«この法律の目的に適う»
-  ```
+- **Purpose clauses** (「この法律は、…を目的とする。」) are text, so they are
+  encoded like any other: the purpose is one entity the law names
+  (`@[provision "1/1", term "目的" …, entity] structure «目的»` and
+  `@[provision "1/1", term "<the whole sentence>" …] def «この法律の目的» : Ref «目的» := named% "…"`).
+  It guides how the rest is read and decides nothing from facts, so no rule
+  computes with it. Encode only what the text states; nothing is added in
+  case a later provision might refer to it.
 - **Scope.** Encode the whole assigned article: substantive conditions, amounts,
   procedural duties (including duties of authorities), and penalties, using the
   vocabulary in **Dates, periods, duties and sanctions**. Do not
@@ -194,7 +236,11 @@ Rules:
   - Write one cited definition per applied provision, citing the 準用 provision
     with `provision` and naming the applied one with `applies`:
     `@[provision "52_2_10/1", applies "52_45/5" reading "所属銀行の業務" "外国銀行代理業務"]`.
-    List every 読み替え the text states, in order. Across laws, prefix the
+    List every 読み替え the text states, in order, and also the readings the
+    準用 itself implies: applying a provision to Y reads its subject
+    (「当該銀行」) as Y (`reading "当該銀行" "当該銀行持株会社"`). The replacement is
+    always wording of the applying provision, so the applied rule fits Y
+    instead of never applying. Across laws, prefix the
     法令ID: `applies "335AC0000000025:209_4/3"`.
   - Its body calls the applied definition with Y's facts. When Y's facts have a
     different structure from the original subject's, build the original
@@ -266,6 +312,12 @@ Never put a person inside another value. (Background: `plan-relational.md`.)
   subject other than the entity it is asked of, record it:
   `term "登録を拒否した" actor "内閣総理大臣"` (asked of the applicant; the
   minister refuses). The forms then ask 「Aについて、内閣総理大臣が登録を拒否したか。」.
+- **Deadlines come from the text.** 「Xしようとするときは、…届け出なければならない」
+  requires filing before X when X is an act of the subject with its own date
+  (変更, 合併): keep X's date, spanned on X's verb, with `.inAdvanceOf`. When X
+  is obtaining the approval applied for (「認可を受けようとするときは、申請書を…提出」),
+  there is no time limit: no intended-date field, and nothing can be filed
+  late. Other deadlines exist only where stated (「あらかじめ」「遅滞なく」「…以内に」).
 - **Duties name both sides.** A duty is `Option (Duty «民法».«人» «国家行政組織法».«行政機関»)`:
   `some { obligor, owedTo, deadline }`, each side `.person r`, `.organ o` or
   `.none` (owed to no one in particular). The obligor of a power the 行政庁
@@ -434,7 +486,7 @@ After a clean build, the module is checked against the parsed statute and the
 rest of the corpus (`horei-agents lint <lawId> [article]` runs the same checks
 and shows the parse). Each finding is reported as a build problem:
 
-- `coverage` — every paragraph of the article, and every item of a paragraph
+- `coverage` — every paragraph of the article (purpose clauses too), and every item of a paragraph
   whose rule turns on its items (「次の各号のいずれかに該当する」「当該各号に定める」),
   is cited by some declaration.
 - `reference` — where the text relies on another provision (「第二条第二十一項各号に掲げる行為」,
@@ -455,7 +507,22 @@ and shows the parse). Each finding is reported as a build problem:
 - `situation-only-facts` — every field of a situation is a fact of some entity
   (a function of `Ref`s), and a rule that takes a situation takes persons only
   as `Ref`, never inside another parameter.
-- `term-text` — a term, its `paraphrase` and its `actor` are in the cited text.
+- `term-text` — a term is a span of the cited provision (with its lead-in),
+  copied exactly; its `actor` is in the article.
+- `term-missing` — every declaration, field and constructor that states
+  something about the law has a term. A situation named after its provision
+  (「第二十五条の事実」) is tied by its `provision` instead; one named after a
+  concept has the concept's term.
+- `situation-span` — a situation named after its provision cites exactly the
+  provision whose facts it holds, and its own fields cite provisions inside it.
+- `span-overlap` — spans nest and never cross; two declarations do not share
+  one span in one provision (unless `context` tells the meanings apart).
+- `text-coverage` — the spans of the declarations citing a provision cover
+  all its wording; the declaration that combines parts (a rule, a condition)
+  has the span that covers the words joining them (「又は」「及び」「場合において」).
+- `pass-through` — a definition that only restates one fact is used by some
+  other declaration (or answers a delegation); otherwise it adds nothing and
+  is removed.
 - `holiday` — a filing with an authority within a number of days rolls its
   last day off the authority's holidays (`Date.rollForward`).
 - `field-is-defined`, `duplicate-field`, `duplicate-definition` — a field
